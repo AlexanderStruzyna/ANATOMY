@@ -1,0 +1,138 @@
+# Differentials for the round 9 lung cases (2026-12-27, cases9.js). US English.
+
+## l9-gpa | Cavitating lung nodules with kidney failure and a destroyed nose
+@ lungs: gpa
+- !Lung cancer (squamous) with spread | One dominant thick-walled mass, smoker, no kidney or nose disease; biopsy shows tumor.
+- !Tuberculosis or fungal infection | Upper lobe cavities, night sweats, positive sputum or antigen tests; no red cell casts in the urine.
+- !Anti-GBM disease | Lung bleeding with kidney failure but no nodules or nose disease; anti-GBM antibody positive, linear deposits on biopsy.
+- Septic emboli from right-sided endocarditis | Fever, positive blood cultures, a valve vegetation, injection drug use or an infected line.
+- Microscopic polyangiitis | Lung bleeding and kidney failure with p-ANCA (MPO), without granulomas, nodules or nose destruction.
+- Cocaine cut with levamisole | Septum destruction and ANCA positivity with skin death of the ears and cheeks; urine drug screen.
+- Lupus | Positive ANA and anti-dsDNA, low complement, full-house antibody deposits on kidney biopsy.
+= Nose crusting with a perforated septum, cavitating nodules, red cell casts with a rising creatinine and a high PR3 antibody.
+* Treat on clinical grounds: do not wait for the biopsy when the lungs are bleeding and the kidneys are failing.
+
+## l9-hanta | Fever and muscle aches, then sudden lung edema and shock in a young adult
+@ lungs: hanta
+- !Septic shock from bacterial pneumonia | Productive cough, a lobar shadow, high procalcitonin; hematocrit not raised.
+- !Pneumonic plague or tularemia (same region) | Bloody sputum, swollen tender nodes, exposure to rodents or rabbits; Gram stain and culture.
+- Influenza or COVID-19 with ARDS | Runny nose, sore throat and cough from the first day; positive viral test; platelets usually normal.
+- Heart failure from myocarditis | Raised neck veins, large heart, high troponin and BNP; low hematocrit rather than high.
+- Leptospirosis | Jaundice, red eyes, kidney failure, water exposure.
+- Acute HIV or dengue | Rash, travel, low white count; no lung flood.
+= Rodent exposure 2 weeks before, no upper airway symptoms, then lung edema over hours with low platelets, a high hematocrit and immunoblasts on the film.
+* Call an ECMO center early and keep fluids to a minimum.
+
+## l9-histo | Fever and diffuse small nodules after disturbing bird or bat droppings
+@ lungs: histo
+- !Miliary tuberculosis | Slower, with weeks of weight loss; nodules are finer (1 to 3 mm); sputum or tissue shows TB.
+- Community-acquired bacterial pneumonia | Lobar shadow, productive cough, responds to antibiotics within 3 days.
+- Blastomycosis | Same region, but skin sores and mass-like lung shadows; broad-based budding yeast.
+- Hypersensitivity pneumonitis (bird fancier) | Repeated exposure, ground glass and air trapping rather than nodules and big nodes; no positive antigen.
+- Sarcoidosis | Enlarged nodes on both sides without fever or a cluster of ill contacts; biopsy with clean granulomas and negative fungal tests.
+- Psittacosis | Contact with pet birds, headache, a slow pulse for the fever; responds to doxycycline.
+- Spread of cancer to the lungs | Nodules of different sizes, known tumor, no fever.
+= Several people ill 1 to 3 weeks after the same dusty job, nodules with enlarged hilar nodes, and a positive urine Histoplasma antigen.
+
+## l9-pleuraltb | One-sided lymphocyte-rich exudate with weeks of fever
+@ lungs: pleural-tb
+- !Malignant effusion | Older, weight loss without fever, often bloody; cytology or biopsy shows tumor; adenosine deaminase low.
+- !Empyema or parapneumonic effusion | Neutrophils, pH under 7.2, low glucose, pus or bacteria; a pneumonia next to it.
+- Lymphoma | Enlarged nodes, very high LDH; flow cytometry on the fluid. Adenosine deaminase can also be high.
+- Rheumatoid effusion | Known arthritis, glucose under 30 mg/dL, very high LDH.
+- Pulmonary embolism with infarction | Small, often bloody effusion with sudden pain; CT angiogram.
+- Lupus pleurisy | Both sides, joint pain, positive ANA.
+- Heart failure after diuretics | Both sides, large heart, high BNP; protein raised only by the diuretic.
+= A young adult from a high-TB country with fever, a lymphocytic exudate with almost no mesothelial cells and adenosine deaminase 78 U/L; granulomas on pleural biopsy.
+
+## l9-lam | Repeated pneumothorax in a young woman who has never smoked
+@ lungs: lam
+- Primary spontaneous pneumothorax | Tall thin young men, smokers; a few blebs at the apex and otherwise normal lung on CT.
+- Langerhans cell histiocytosis | Smokers; odd-shaped cysts with nodules in the upper lungs that spare the bases.
+- Birt-Hogg-Dubé syndrome | Family history of pneumothorax, skin bumps on the face, kidney tumors; cysts low and next to the pleura.
+- Catamenial pneumothorax (endometriosis) | Right-sided, within 3 days of the start of each period.
+- Emphysema or alpha-1 antitrypsin deficiency | Holes without walls, smoker or low alpha-1 level.
+- Lymphoid interstitial pneumonia | Sjögren syndrome, few cysts with ground glass.
+- Asthma | Variable wheeze that responds to inhalers, normal DLCO and CT.
+= A woman of 34 with a second pneumothorax, diffuse round thin-walled cysts, a kidney angiomyolipoma and VEGF-D over 800 pg/mL.
+
+## l9-corpulm | Swollen legs and resting hypoxemia in severe stable COPD
+@ lungs: cor-pulm
+- !Left heart failure | Orthopnea, crackles, large left ventricle or stiff filling on echo, very high BNP.
+- !Chronic thromboembolic pulmonary hypertension | Past clot, mismatched defects on a V/Q scan.
+- !COPD exacerbation | A change over days in cough, sputum or breathlessness; she is at her baseline.
+- Sleep apnea overlap | Snoring, witnessed pauses, obesity; overnight study with obstructive events.
+- Leg swelling from amlodipine or venous disease | Normal neck veins and oxygen.
+- Kidney or liver disease | Low albumin, protein in the urine, ascites out of proportion.
+- Lung cancer | New mass, weight loss, clubbing.
+= Raised neck veins, loud second sound, right ventricular enlargement with a normal left ventricle, PaO2 51 and hematocrit 56% on two tests 3 weeks apart.
+* Long-term oxygen needs two stable measurements; it must be used 15 hours a day or more.
+
+## l9-pjpsteroid | Fast-rising oxygen need with ground glass in a patient on long steroids
+@ lungs: pjp-steroid
+- !Pulmonary embolism | Brain tumor and steroids both raise the risk; clear lungs on CT with a clot on the angiogram.
+- !Bacterial pneumonia | Lobar consolidation, productive cough, high procalcitonin.
+- Viral pneumonia (influenza, COVID-19, CMV) | Positive viral test; CMV after transplant with a high blood viral load.
+- Drug lung injury from temozolomide or radiation | Timing with the drug, negative PCR and beta-D-glucan.
+- Heart failure | Raised neck veins, effusions, high BNP.
+- Diffuse alveolar hemorrhage | Falling hemoglobin, bloodier fluid with each wash at bronchoscopy.
+- Invasive fungal infection (Aspergillus) | Nodules with a halo, low neutrophils, positive galactomannan.
+= Weeks of dexamethasone with low lymphocytes and no prevention, a quiet chest with severe hypoxemia, high LDH and beta-D-glucan, ground glass on CT and a positive PCR.
+* Anyone on prednisone 20 mg a day or more for a month with another immune problem needs Pneumocystis prevention.
+
+## l9-myco | A dry cough for over a week in a young adult who looks well
+@ lungs: mycoplasma
+- Viral bronchitis | Cough with a normal film; no crackles, no response needed.
+- Pneumococcal pneumonia | Sudden high fever, rusty sputum, lobar consolidation, high white count; responds to amoxicillin.
+- Whooping cough | Coughing fits with a whoop or vomiting, lasting weeks; film normal; PCR of a nose swab.
+- Influenza or COVID-19 | Abrupt onset with muscle aches; viral test positive.
+- Chlamydia pneumoniae | Same picture with hoarseness; separated only by PCR.
+- !Tuberculosis | Weeks of sweats and weight loss, upper lobe shadow, exposure.
+- Asthma (cough variant) | Cough at night and with exercise, no fever, normal film.
+- Infectious mononucleosis | Sore throat with large nodes and spleen; given amoxicillin, a widespread rash.
+= Dormitory contacts with the same cough, no response to amoxicillin, a film worse than the examination, cold agglutinins and a positive throat PCR.
+
+## l9-kypho | Drowsiness with a high carbon dioxide and a severely curved spine
+@ lungs: kypho-niv
+- COPD exacerbation | Smoker, wheeze, over-inflated lungs rather than small ones.
+- Obesity hypoventilation | BMI over 30; same blood gas pattern.
+- !Sedative or opioid effect | Small pupils, slow rate, recent drug; responds to naloxone.
+- Neuromuscular disease (ALS, myasthenia, late effects of polio) | Weak limbs, swallowing or cough, low mouth pressures with a normal chest shape. Can coexist here.
+- !Brainstem stroke | Sudden, with other brainstem signs.
+- Hypothyroidism | Slow, cold, high TSH.
+- Pneumonia on small lungs | Fever, new shadow; may be the trigger, not the cause.
+= A curve of 110°, vital capacity 0.9 L, a year of morning headaches, bicarbonate 35, and worsening after oxygen at 4 L/min.
+* The treatment is ventilation at night; oxygen alone raises the carbon dioxide.
+
+## l9-selfext | After an unplanned extubation: who needs the tube back
+@ lungs: self-extub
+- !Upper airway swelling (post-extubation stridor) | Noisy breathing in, hoarse or absent voice, starting within minutes to hours.
+- !Respiratory muscle fatigue | Rate over 35, neck muscles working, belly moving in on breathing in, rising CO2.
+- !Retained secretions and lobar collapse | Weak cough, rattling chest, sudden fall in oxygen, a white lobe on film.
+- Aspiration at the time of extubation | Feed or vomit in the mouth, new right-sided shadow, fever within a day.
+- Agitated delirium or withdrawal | Pulling at lines, not following commands; breathing itself adequate.
+- Heart failure unmasked by losing positive pressure | Crackles, frothy sputum, high blood pressure soon after the tube is out.
+= Awake, following commands, strong cough, no stridor, pH 7.41 and PaO2 74 on 40%, and he passed a breathing trial the day before.
+
+## l9-pneumomed | Chest pain with air under the skin of the neck after coughing
+@ lungs: pneumomed
+- !Esophageal rupture (Boerhaave) | Forceful vomiting first, then severe pain, fever and a left effusion; looks ill. Contrast swallow.
+- !Tension pneumothorax | One silent side, low blood pressure, trachea pushed across.
+- !Tracheal or bronchial tear | After an injury or a procedure; large or growing air leak.
+- Simple pneumothorax | Lung edge visible on the film; can coexist.
+- Pericarditis | Pain eased by leaning forward, a rub (not a crunch), ECG changes.
+- Heart attack or aortic dissection | Older, risk factors, ECG or troponin changes, unequal pulses.
+- Gas-forming neck infection | Fever, redness, toxic; after dental infection.
+= A young person with asthma, a coughing fit, no vomiting, a crunch with the heartbeat, air outlining the heart on the film and no fluid on CT.
+
+## l9-chlorine | Burning eyes, cough and wheeze after mixing cleaning products
+@ lungs: chlorine
+- Chloramine from bleach and ammonia | Same picture; the products mixed tell them apart.
+- Asthma attack triggered by fumes | Known asthma, wheeze only, no eye or throat burn, normal film later.
+- !Carbon monoxide or cyanide (fire or closed-space exposure) | Headache, confusion, high lactate, raised carboxyhemoglobin; normal lungs.
+- !Upper airway burn with swelling | Hoarseness getting worse, stridor, drooling: secure the airway early.
+- Anaphylaxis | Hives, swelling of lips and tongue, low blood pressure.
+- Anxiety with hyperventilation | Tingling, normal oxygen and chest.
+- !Phosgene or nitrogen dioxide (industrial, silo) | Few symptoms at first, then lung edema hours later.
+= Bleach mixed with an acid cleaner in a closed room, immediate eye and throat burning, wheeze and low oxygen at 2 hours, and haze on the film at 8 hours.
+* Anyone with lung findings stays for 24 hours: edema can come late.

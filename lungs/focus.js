@@ -4,6 +4,18 @@
 // vq: V/Q colours; mus: breathing muscles; ribs: chest wall; hi: lobes to flash.
 const PE = {see:1, vq:1, view:'front', look:'Clots (dark red) sit in the pulmonary arteries. V/Q colors: blue lung is ventilated but gets no blood (dead space); green is matched.'};
 export const FOCUS = {
+  'gpa':{cut:'cor', d:0.5, look:'Nodules in both lungs, two of them hollow (cavities), with bleeding into the left lower lobe around them.'},
+  'hanta':{cut:'ax', d:-2, look:'CT slice: both lungs flooded with leaked plasma, small effusions on both sides, and a heart of normal size.'},
+  'histo':{view:'front', see:1, look:'Many small patches scattered through both lungs: each is a cluster of granulomas around inhaled yeast.'},
+  'pleural-tb':{cut:'cor', d:1, look:'A moderate right effusion presses on the right lower lobe. The lung above looks clear: the focus that caused it is tiny.'},
+  'lam':{view:'front', see:1, look:'The left lung has pulled away from the chest wall (air in the pleural space). Both lungs are over-inflated by cysts.'},
+  'cor-pulm':{view:'front', see:1, flow:'blood', look:'Large over-inflated lungs with emphysema and wide central pulmonary arteries. Turn on Blood flow: the right heart pushes against narrowed lung arteries.'},
+  'pjp-steroid':{cut:'ax', d:-1, look:'CT slice: ground glass through both lungs with no effusions. The chest sounds almost clear while the oxygen is very low.'},
+  'mycoplasma':{view:'front', see:1, look:'Patchy inflammation around the airways of the left lower lobe and near the right lung root, with mucus in the small airways.'},
+  'kypho-niv':{view:'front', ribs:1, look:'A stiff chest wall and small lungs with collapsed bases: each breath is small and costly. The numbers show a high carbon dioxide.'},
+  'self-extub':{view:'front', see:1, look:'No tube in the windpipe. The right lower lobe is still consolidated, with some mucus in the airways. Watch the breathing rate and oxygen.'},
+  'pneumomed':{view:'front', look:'The lungs are a little over-inflated with narrowed airways, and neither lung has collapsed. The leaked air lies around the heart and in the neck, outside the lungs.'},
+  'chlorine':{view:'front', see:1, look:'Narrowed, red, swollen airways from the windpipe to the small branches, with early fluid at the lung bases.'},
   'postintub-crash':{view:'front', see:1, flow:'blood', look:'Over-inflated lungs with trapped air squeeze the heart and the great veins: little blood returns, so little is pumped. Turn on Blood flow to see it slow.'},
   'ards-acp':{cut:'ax', d:-1, look:'CT slice: dense wet lung at the back, a small aerated "baby lung" in front. The right ventricle (front of the heart) is swollen against the pressure.'},
   'baro-air':{view:'front', look:'Left lung partly collapsed by air in the pleural space; both lungs over-inflated with trapped air and narrowed, red airways.'},

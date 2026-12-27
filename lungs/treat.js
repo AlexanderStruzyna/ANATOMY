@@ -5,8 +5,8 @@
 import {WHY7} from './cases7.js?v=571';
 import {Sx, onVent, estPplat} from './phys.js?v=536';
 import {VS} from './path.js?v=571';
-import {TX, ramp} from './tx.js?v=571';
-import {CASES, VENT_ACTIONS} from './cases.js?v=574';
+import {TX, ramp} from './tx.js?v=575';
+import {CASES, VENT_ACTIONS} from './cases.js?v=575';
 
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };

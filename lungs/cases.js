@@ -4,6 +4,7 @@ import {MORE4} from './cases4.js?v=384';
 import {MORE5} from './cases5.js?v=571';
 import {MORE7} from './cases7.js?v=571';
 import {MORE8} from './cases8.js?v=571';
+import {MORE9} from './cases9.js?v=575';
 import {DEEP8} from './casedeep8.js?v=574';
 import {MORE6} from './cases6.js?v=571';
 // ICU lung cases. pat: physiology overrides; start: support at the start; vs: what the 3D lungs show;
@@ -517,7 +518,7 @@ export const CASES = [
   key:['situp', 'pain', 'hfnc'], harm:{abx:'Low-grade fever on day 1 is not pneumonia: antibiotics are not needed.', lasix:'No fluid overload.'},
   pearls:['Atelectasis is the commonest cause of low oxygen after surgery: pain, opioids, lying flat and a heavy abdomen close the bases.', 'Sit up, treat pain (regional blocks spare opioids), incentive spirometry, early mobilization; CPAP or HFNC if needed.', 'In ventilated obese patients, use PEEP (often 10 or more) and lung-protective volumes by predicted, not actual, body weight.']},
 ];
-CASES.push(...MORE, ...MORE3, ...MORE4, ...MORE5, ...MORE6, ...MORE7, ...MORE8);
+CASES.push(...MORE, ...MORE3, ...MORE4, ...MORE5, ...MORE6, ...MORE7, ...MORE8, ...MORE9);
 for (const c of CASES) { const d = DEEP8[c.id]; if (d) for (const k in d) if (!c[k]) c[k] = d[k]; }   // history, tests and course for the older cases
 
 // actions that exist only for the Treat tab (they set ventilator values the right way)
