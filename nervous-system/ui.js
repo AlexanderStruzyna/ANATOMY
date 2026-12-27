@@ -10,7 +10,7 @@ import {popup} from './xsec.js?v=384';
 import {CASEMORE} from './casemore.js?v=476';
 import {vitals, hasVitals, whyTx} from './casefit.js?v=530';
 import {XCATS, XP} from './examdata.js?v=530';
-import * as STG from './stage3d.js?v=530';
+import * as STG from './stage3d.js?v=540';
 import {ACT} from './stagecases.js?v=530';
 const {THREE, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

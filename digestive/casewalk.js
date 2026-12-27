@@ -144,7 +144,8 @@
       // every sign in full: long ones take two or three lines, and the words get a little smaller before the boxes reach the patient
       const items = (p.signs || []).slice(0, 4).map(String), c = G.ctx, bw = 590; let fs = Math.round(15 * G.fk), L, tot;
       const lay = () => { c.font = `600 ${fs}px system-ui,sans-serif`; L = items.map(s => { const o = []; let ln = ''; for (const w of s.split(' ')) { const t = ln ? ln + ' ' + w : w; if (ln && c.measureText(t).width > bw - 26) { o.push(ln); ln = w; } else ln = t; } o.push(ln); return o; }); tot = L.reduce((q, l) => q + l.length * fs * 1.22 + fs * .75 + 7, 0); };
-      c.save(); const ph = G.fk > 1.3, f0 = fs; for (lay(); tot > 262 && fs > 14; fs--, lay()) if (ph && fs < 19 && items.length > 2) { items.pop(); fs = f0 + 1; }   // on a phone fewer signs in readable letters: all of them are in the text below
+      c.save(); const ph = G.fk > 1.3, f0 = fs; const most = p.posture === 'upright' ? 165 : p.posture === 'semi' ? 185 : 236;   // room above the head, which is higher when the bed is raised
+      for (lay(); tot > most && fs > 14; fs--, lay()) if (ph && fs < 19 && items.length > 2) { items.pop(); fs = f0 + 1; }   // on a phone fewer signs in readable letters: all of them are in the text below
       let y = 50;
       L.forEach((ls, i) => { const a = G.k(.4 + i * .5, 1 + i * .5), lh = fs * 1.22, bh = ls.length * lh + fs * .75, tw = Math.min(bw, Math.max(...ls.map(l => c.measureText(l).width)) + 26);
         c.globalAlpha = a; c.fillStyle = 'rgba(10,20,28,.85)'; c.strokeStyle = '#3a5566'; c.lineWidth = 1.5; c.fillRect(24, y, tw, bh); c.strokeRect(24, y, tw, bh);
@@ -309,6 +310,8 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #cwpan .ctl{display:flex;gap:6px;align-items:center;padding:7px 9px;border-top:1px solid #1e2d38;flex-wrap:wrap}
 #cwpan .ctl .dots{display:flex;gap:4px;flex:1;justify-content:center;min-width:60px;flex-wrap:wrap}
 #cwpan .ctl .dots i{width:10px;height:10px;border-radius:50%;background:#2a3d4a;cursor:pointer}#cwpan .ctl .dots i.on{background:#7fd6e8}#cwpan .ctl .dots i.done{background:#3f7f90}#cwpan .ctl .dots i.tx{box-shadow:0 0 0 2px #2f6a45}
+@media(min-width:601px){#cwpan .ctl>*{order:5}#cwpan .ctl::before{content:"";order:4;flex:0 0 100%;height:0;margin-top:-6px}#cwpan .ctl .bk{order:1}#cwpan .ctl .dots{order:2}#cwpan .ctl .nx{order:3;border-color:#2bc4e0}
+#cwpan .ctl .dots{align-items:center;gap:7px}#cwpan .ctl .m3b{flex:0 1 auto;white-space:normal;text-align:left}#cwpan .ctl .alhost:empty{display:none}}
 #cwpan .nar{padding:8px 12px 12px;overflow-y:auto;flex:1 1 0;min-height:64px;border-top:1px solid #1e2d38;overscroll-behavior:contain}
 #cwpan .nar b.st{color:#7fd6e8;font-size:15.5px}#cwpan .nar p{margin:5px 0 0}#cwpan .nar ul{margin:5px 0 0;padding-left:20px}#cwpan .nar li{margin:2px 0}
 #cwpan .nar .tip{margin-top:7px;background:#12301e;border-left:3px solid #5fd08a;padding:5px 8px;border-radius:4px}

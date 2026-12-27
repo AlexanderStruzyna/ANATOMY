@@ -57,7 +57,7 @@
       const strip = t => t.split(/(?<=[.!?])\s+/).filter(z => !/\bHR \d+/.test(z) && !/\bBP \d+\/\d+/.test(z)).join(' ');
       let m = main; if (hr) m = m.replace(/\bHR \d+/, 'HR ' + hr[0]); if (bp) m = m.replace(/\bBP \d+\/\d+/, 'BP ' + bp[0] + '/' + bp[1]); if (rr) m = m.replace(/\bbreathing \d+ a minute/, 'breathing ' + rr[0] + ' a minute'); if (o2) m = m.replace(/\boxygen \d+%/, 'oxygen ' + o2[0] + '%');
       return [m, rest.map(/\bHR \d+/.test(main) ? strip : t => t)]; }
-    const low = t => t && !/^[A-Z][A-Z0-9]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t;
+    const low = t => t && !/^([A-Z][A-Z0-9]|(Miller|Guillain|Bell|Horner|Brown|Lambert|Erb|Klumpke|Parkinson|Charcot|Wernicke|Lyme|Cushing|Graves|Addison|Hashimoto|Conn|Sheehan|Crohn|Mallory|Boerhaave|Budd|Meckel|Hirschsprung|Zenker|Barrett|Ogilvie|Wilson|Wolff|Brugada|Dressler|Ebstein|Eisenmenger|Marfan|Kawasaki|Takayasu|Buerger|Raynaud|May|Leriche|Baker|Colles|Smith|Achilles|Jones|Lisfranc|Monteggia|Galeazzi|Pott|Maisonneuve|Segond|Bankart|Hill|Jefferson|Chance|Legg|Goodpasture|Alport|Fanconi|Bartter|Gitelman|Ludwig|Fournier|Stevens|Bartholin|Asherman|Peyronie|Doppler)\b)/.test(t) ?   /* initials and people's names keep their capital */ t.charAt(0).toLowerCase() + t.slice(1) : t;
     function ctx(spec, pt, H) {
       const W = WH[spec.what] || WH[first], fl = fields(spec), s = spec.side || 'L', F = pt.sex === 'F';
       const x = {spec, pt, H, G: H.g, I: window.CASEIMG, W, s, sn: s === 'R' ? 'right' : 'left', Sn: s === 'R' ? 'Right' : 'Left',
