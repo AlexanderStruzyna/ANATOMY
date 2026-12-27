@@ -156,6 +156,7 @@
     if (S.kind === 'venous') return [0, 30];
     if (S.kind === 'hern') return S.type === 'edh' ? [0, 105] : S.type === 'csdh' ? [0, .8 * m] : S.type === 'diffuse' ? [0, 34] : [0, 125];
     if (S.kind === 'tbi') return [0, Math.min(m, 40)];
+    if (S.kind === 'emerg' && S.type === 'hyg') return [0, 6];   // the fluid as found; later it shrinks by itself, which would not match the 9 mm in the text
     return [0, .6 * m];
   }
   // everything about the open case that the acts need: lesion position at its worst, side, mass effect
@@ -404,7 +405,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
   function clotP(I) { const P = [PM.sdhL, PM.sdhR].find(m => m.visible && m.geometry.userData.sdh); if (!P || typeof SDHC === 'undefined') return null; const U = P.geometry.userData.sdh, C = v3(SDHC[0], SDHC[1], SDHC[2]), q = (I.L ? I.L.clone() : v3(I.side * 5, 2, .5));
       if (typeof secActive === 'function' && SEC.on && secActive()) q.addScaledVector(clipPlane.normal, -(clipPlane.normal.dot(q) + clipPlane.constant)); const d = q.sub(C); d.x = I.side * Math.max(Math.abs(d.x), 2.5); d.y = Math.max(d.y, 1.5); if (typeof secActive === 'function' && SEC.on && secActive()) { const n = clipPlane.normal, c = C.clone().addScaledVector(n, -(n.dot(C) + clipPlane.constant)); d.addScaledVector(n, -n.dot(d)); const L = d.length() || 1; d.multiplyScalar(1 / L); let r = 9; for (let k = 0; k < 40 && r > 1; k++, r -= .2) { const x = c.x + d.x * r, y = c.y + d.y * r, z = c.z + d.z * r; if (Math.hypot(x - C.x, y - C.y, z - C.z) < U.env(x, y, z) - .12) return v3(x, y, z); } return null; }
       d.normalize(); const e = C.clone().addScaledVector(d, 5); return C.addScaledVector(d, U.env(e.x, e.y, e.z) - .1); }
-  function lesionLabel(I) { const S = I.S, n = {ich: 'Clot', hern: S.type === 'sink' ? 'Sunken flap' : S.type === 'edh' ? 'Epidural clot' : S.type === 'csdh' ? 'Old subdural blood' : 'Subdural clot', tumor: 'Tumor', tbi: S.type === 'mix' && window.MIX && MIX.mainQ(S) ? MIX.nameOf(MIX.mainQ(S).it) : 'Injury', venous: 'Congested brain', sah: 'Aneurysm', aneu: 'Aneurysm'}[S.kind]; 
+  function lesionLabel(I) { const S = I.S, n = {ich: 'Clot', hern: S.type === 'sink' ? 'Sunken flap' : S.type === 'edh' ? 'Epidural clot' : S.type === 'csdh' ? 'Old subdural blood' : 'Subdural clot', tumor: 'Tumor', tbi: S.type === 'mix' && window.MIX && MIX.mainQ(S) ? MIX.nameOf(MIX.mainQ(S).it) : ({cont: 'Bruised brain (contusion)', bsf: 'Skull base fracture', dai: 'Sheared nerve fibers', dep: 'Depressed fracture', tsah: 'Blood in the grooves of the brain'})[S.type] || 'Injury', venous: 'Congested brain', sah: 'Aneurysm', aneu: 'Aneurysm'}[S.kind]; 
     return n && S.type !== 'diffuse' ? {n, p: () => hemP() || (S.kind === 'hern' && clotP(I)) || (S.kind === 'hern' && !X7(S) ? v3(I.side * 6.0, 1.7, .7) : I.L), key: 1, t: ''} : null; }
   // the slice through the lesion that shows most: coronal above the tentorium, beside the midline below it
   function cutFor(I, half) {
@@ -430,9 +431,35 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
     return {labels: l.filter(Boolean), arrows: a.filter(Boolean)};
   }
   function targets(I) { const w = WHERE[typeOf(I.S)] || WHERE[I.S.kind]; if (!w) return null; const s = I.side < 0; return w.map(([n, t]) => ({n: s ? n.replace(/^Left/, 'Right') : n, title: n.replace(/^(Left|Right) /, '').replace(/^./, c => c.toUpperCase()), t, cut: false})); }
+  // A case with one place of its own (a narrowed artery, a clot, a bleed, a dead patch of brain): show and name that place.
+  // Before, these steps fell back to one label "Affected area" on a see-through brain full of deep parts, which showed nothing in particular.
+  const STEN = S => S.kind === 'ischemic' && !(S.occl || []).length && S.sten ? Object.keys(S.sten).filter(k => EI[k]).sort((a, b) => S.sten[b] - S.sten[a]) : [];
+  function fedBy(id) { const s = id[1] === '_' ? (id[0] === 'L' ? 1 : -1) : 0, sn = SN2(s || 1);
+    return /BA|VA|PICA|AICA|SCA|pon/.test(id) ? ['Pons', 'Brainstem fed by this artery'] : /P1|P2/.test(id) ? [sn + ' occipital lobe', 'Visual brain fed by this artery'] : /A1|A2/.test(id) ? [sn + ' superior frontal gyrus', 'Leg area fed by this artery'] : [sn + ' precentral gyrus', /ICA/.test(id) ? 'Hand and face area: the far end of this artery\'s supply' : 'Hand and face area fed by this artery']; }
+  function stenAct(I, say, extra) {
+    const S = I.S, ids = STEN(S); if (!ids.length) return null;
+    const nm = id => { const e = EI[id]; return String(e.label || e.name || id).replace(/\s*\([^)]*\)/g, '').replace(/ICA communicating segment and terminus|ICA terminus/, 'internal carotid artery, top end').replace(/^./, c => c.toUpperCase()); }, mid = id => EI[id].curve.getPointAt(.5), pct = id => Math.round(S.sten[id] * 100);
+    const l = ids.slice(0, phone() ? 2 : 3).map((id, i) => ({n: nm(id), p: () => mid(id), t: ids.length === 1 ? 'Narrowed by about ' + pct(id) + '%' : 'Narrowed here: less blood gets past', key: 1, cut: false, at: .6 + i * .7}));
+    const f = fedBy(ids[0]), fp = at(f[0]); if (fp) l.push({n: f[0], title: 'Brain at risk', p: () => fp, t: f[1], cut: false, at: .6 + l.length * .7});
+    const ps = l.map(x => x.p()), c = ps.reduce((a, q) => a.add(q), v3(0, 0, 0)).multiplyScalar(1 / ps.length), sp = Math.max(2.4, ...ps.map(q => q.distanceTo(c))), w = ids[0][1] === '_' ? (ids[0][0] === 'L' ? 1 : -1) : 1;
+    return Object.assign({still: 1, view: {th: .62 * w, ph: 1.72, half: cl(sp + 2.2, 4.6, 7.6), tg: c, op: .1, on: 'art flow', drift: .14}, segs: [{d: 7, t: [I.sp[1], I.sp[1]], amp: [1, 1], say: say || 'Where the artery is narrowed'}], labels: l,
+      fx: () => ids.slice(0, 3).map(id => halo(mid(id), .38, 0xffb14a)).concat(fp ? [halo(fp, .7)] : [])}, extra);
+  }
+  function spotAct(I, say, extra) {
+    const S = I.S; if (STEN(S).length) return stenAct(I, say, extra);
+    if (/ischemic|watershed|venous/.test(S.kind) && I.L) { const occ = S.kind === 'ischemic' && (S.occl || []).find(x => EI[x]), R = occ && safe(() => route(occ, 1), null);
+      const eye = /OA|oph/i.test(occ || '');
+      const l = [{n: S.kind === 'venous' ? 'Congested brain' : eye ? 'Area without blood flow' : 'Brain without blood flow', p: () => I.L, t: S.kind === 'venous' ? 'Blood cannot drain: swelling and small bleeds' : 'Magenta has died, amber can still be saved', key: 1, cut: false, at: .6}];
+      if (R) l.push({n: 'Clot', p: () => R.c.getPointAt(R.stop), t: EI[occ].label ? 'Blocks the ' + String(EI[occ].label).replace(/\s*\([^)]*\)/g, '').replace(/^./, c => c.toLowerCase()) : 'Blocks the artery', cut: false, at: 1.4});
+      return Object.assign({still: 1, view: Object.assign(V.close(I.L, 6.8, 1, S.kind === 'venous' ? 'vein' : 'art'), {cortv: 1, drift: .12}), segs: [{d: 7, t: [I.sp[1], I.sp[1]], amp: [1, 1], say}], labels: l, fx: () => [halo(I.L, .6)]}, extra); }
+    if (S.type === 'mix' && window.MIX) { const c = causeAct(I); c.still = 1; c.segs = [{d: 7, t: [I.sp[1], I.sp[1]], amp: [1, 1], say}]; c.labels.forEach((x, i) => { x.at = .6 + i * .5; }); return Object.assign(c, extra); }
+    const ll = lesionLabel(I); if (!ll || ll.n === 'Injury') return null;
+    const v = V.close(I.L, cl(I.r * 2 + 3.4, 4.6, 6.4), .14, 'deep vent'); v.drift = .2;
+    return Object.assign({still: 1, view: v, segs: [{d: 7, t: [I.sp[1], I.sp[1]], amp: [1, 1], say}], labels: [Object.assign(ll, {cut: false, key: 1, at: .6})], fx: () => [halo((ll.p && ll.p()) || I.L, Math.max(.5, I.r * 1.15))]}, extra);
+  }
   function whereAct(I, say, extra) {
     const l = targets(I) || I.defs.slice(0, 4).map(d => ({n: d.name, p: () => regAt(REG.findIndex(r => ((r.side === 'M' ? '' : SN[r.side] + ' ') + r.name.charAt(0).toLowerCase() + r.name.slice(1)) === d.name)), t: d.list[0], cut: false}));
-    if (!l.some(x => typeof x.p === 'function' ? x.p() : at(x.n))) l.push({n: 'Affected area', p: () => I.L, key: 1, cut: false});
+    if (!l.some(x => typeof x.p === 'function' ? x.p() : at(x.n))) { const sa = safe(() => spotAct(I, say, extra), null); if (sa) return sa; l.push({n: 'Affected area', p: () => I.L, key: 1, cut: false}); }
     const ps = l.map(x => typeof x.p === 'function' ? x.p() : at(x.n)).filter(Boolean); const c = ps.reduce((a, p) => a.add(p), v3(0, 0, 0)).multiplyScalar(1 / Math.max(1, ps.length)); if (!ps.length) c.set(0, -1.4, -.3);
     const sp = Math.max(3.2, ...ps.map(p => p.distanceTo(c))), sd = I.side || (c.x < -.4 ? -1 : 1), nerves = /mg|gbs|vs|pit|bsf/.test(typeOf(I.S));
     return Object.assign({view: {th: sd * .95, ph: 1.32, half: cl(sp + 2.4, 5, 8), tg: c, op: .13, clot: .14, on: 'deep vent' + (nerves ? ' land' : ''), drift: .22}, segs: [grow(I, .55, 1, say, 5, [1, 1])], labels: l.slice(0, 5), fx: () => ps.slice(0, 5).map(p => halo(p, .42))}, extra);
@@ -481,6 +508,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
         labels: L.slice(0, 7).map((q, i) => ({n: MIX.nameOf(q.it), p: () => q.c, t: MIX.sizeTxt(q.it) + (/^(vas|inf)$/.test(q.it.k) || q.it.v === 'del' ? '' : ' on the first CT'), key: i === 0 ? 1 : 0, cut: false, at: .8 + i * .9}))};
     }
     if (WHERE[typeOf(S)] && !/tumor|tbi/.test(S.kind)) return whereAct(I, 'Where it happens');
+    if (STEN(S).length) return stenAct(I, 'The artery is narrowed: flow beyond it depends on blood pressure');
     const v = V.close(I.L, 4.6, .14, WHERE[typeOf(S)] ? 'land deep' : 'deep'); v.drift = .25;
     return {view: v, segs: [grow(I, 0, 1, S.kind === 'tumor' ? 'The tumor grows and swelling spreads around it' : 'The injury develops over hours', 9)], labels: [Object.assign(lesionLabel(I) || {n: 'Lesion', p: () => I.L, key: 1}, {cut: false}), ...(targets(I) || []).slice(0, 3).map((x, i) => Object.assign(x, {at: 3 + i}))]};
   }
