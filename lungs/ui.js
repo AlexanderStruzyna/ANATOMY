@@ -1,27 +1,27 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
-import * as C from './core.js?v=384';
+import * as C from './core.js?v=571';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import * as Ph from './phys.js?v=536';
 import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=536';
-import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=384';
+import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=571';
 import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=536';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=536';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=403';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=571';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=571';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
 import {MEDS} from './meds.js?v=384';
 import {IMG} from './images.js?v=477';
-import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=536';
+import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=571';
 import {initVentConsole, openVentConsole} from './ventui.js?v=536';
 import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=536';
 import {initBehave, openBehave, behTick, behReset} from './behave.js?v=536';
 import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=536';
-import {lookFor} from './focus.js?v=384';
-import {initDevBest} from './devbest.js?v=384';
-import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=536';
-import {initAlveoli, openAlveoli} from './alv.js?v=536';
-import {setFlow, flowTick, flowState} from './flow.js?v=1';
+import {lookFor} from './focus.js?v=571';
+import {initDevBest} from './devbest.js?v=571';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=571';
+import {initAlveoli, openAlveoli} from './alv.js?v=571';
+import {setFlow, flowTick, flowState} from './flow.js?v=571';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
