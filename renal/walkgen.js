@@ -568,7 +568,7 @@
     ['diuretic', /furosemide|diuretic|bumetanide|thiazide|torsemide|chlorthalidone|spironolactone|acetazolamide|mannitol/i],
     ['steroid', /steroid|hydrocortisone|prednison|methylpred|dexameth|fludrocort|budesonide|cortisone/i],
     ['scope', /endoscop|\begd\b|ercp|colonoscop|banding|clip|sclerother|cystoscop|bronchoscop|arthroscop/i],
-    ['fixation', /\borif\b|\bplate\b|screws?\b|intramedullary nail|\bnail\b(?! bed)|fixation|arthroplasty|joint replacement|hip replacement|knee replacement|spinal fusion|\bfusion\b|pinning|k.?wire/i],
+    ['fixation', /\borif\b|\bplate\b|\bscrews?\b|intramedullary nail|\bnail\b(?! bed)|fixation|arthroplasty|joint replacement|hip replacement|knee replacement|spinal fusion|\bfusion\b|pinning|k.?wire/i],
     ['reduce', /closed reduction|open reduction|reduc(e|tion)( of)?( the)? (fracture|joint|dislocation|shoulder|hip|elbow|knee|patella|finger|ankle)|realign|relocat|traction/i], ['splint', /splint|cast|sling|brace|boot|immobili|collar|crutch|non.?weight|walker/i],
     ['surgery', /surger|surgical|operat|resect|ectomy|otomy|repair|decompress|laminect|discectomy|fasciotomy|amputat|debride|transplant|bypass|graft|ligation|excision|tips\b/i],
     ['drain', /drain|aspirat|paracentesis|thoracentesis|nephrostomy|catheter|foley|tap\b|chest tube|stent/i],
@@ -585,7 +585,8 @@
     ['rehab', /physio|physical therapy|rehab|exercise|strength|range of motion|mobiliz|occupational|stretch|weight.?bearing|walk/i],
     ['assess', /\babc\b|airway, breathing|monitor|assess|exam|history|labs|imaging|\bct\b|mri|ultrasound|x.?ray|ecg|blood gas|cultures|check|neuro check|screen|consult|refer|educat|counsel|follow.?up|stop the|hold the|avoid/i],
   ];
-  const FIRST = [['assess', /^(volume (exam|status)|airway|abc|a-?b-?c|assess|monitor|check|blood gas|labs?\b|history|exam|confirm|look for|stop |hold |avoid |patient education|education|consult|refer|cbc|bmp|cmp|coag|type and|blood culture|cultures|lactate|ecg|ekg|ct\b|mri|ultrasound|x-?ray|imaging|pocus|bladder scan|urinalysis|urine|serial|neuro check|vbg|abg|poc|point-of-care|glasgow|score|stool|biopsy|lp\b|lumbar puncture|eeg|emg|nerve conduction|echo|duplex|doppler)/i],
+  const FIRST = [['assess', /^(volume (exam|status)|airway|abc|a-?b-?c|assess|monitor|check|blood gas|labs?\b|history|exam|confirm|look for|stop |hold |avoid |patient education|education|consult|refer|cbc|bmp|cmp|coag|type and|blood culture|cultures|lactate|ecg|ekg|ct\b|mri|ultrasound|x-?ray|imaging|pocus|bladder scan|urinalysis|urine|serial|neuro check|vbg|abg|poc|point-of-care|glasgow|score|stool|biopsy|lp\b|lumbar puncture|eeg|emg|nerve conduction|echo|duplex|doppler|(urgent )?upper gi (contrast|series)|contrast (study|swallow)|barium|npo\b|nothing by mouth)/i],
+    ['drain', /^(nasogastric|orogastric|gastric|ng) tube|^ngt\b/i], ['surgery', /^ladd\b/i],
     ['glucose', /dextrose|\bd50\b|\bd10\b|glucose gel|oral glucose|glucagon/i]];
   function txAnim(name, why) {
     const s = name + ' ' + (why || '');
@@ -598,6 +599,7 @@
   function txStep(t, i, ctx) {
     const k = txAnim(t.n, t.why), m = TXMAP[k], key = m ? m[0] : 'tx_' + k, p = Object.assign({drug: t.n, n: t.n}, m ? m[1] : {});
     if (k === 'electrolyte') { p.ion = ionOf(t.n + ' ' + (t.why || '')); p.down = /lower|shift|remove|binder|kayexalate|patiromer|zirconium|insulin|albuterol/i.test(t.n + ' ' + t.why) && !/replace|give potassium|add potassium|kcl/i.test(t.n); }
+    if (k === 'drain' && /(gastric|ng) tube|ngt\b/i.test(t.n)) { p.title = 'A tube through the nose empties the stomach: the pressure falls and vomiting settles'; p.col = '#8ab04a'; }
     if (k === 'assess') { p.items = [t.n, ...(ctx.dx || []).slice(0, 3)].map(x => short(x, 240)); p.v = ctx.mon; }
     if (k === 'fixation') p.kind = /arthroplast|replacement|hemiarthro/i.test(t.n) ? 'replace' : /fusion/i.test(t.n) ? 'fusion' : /nail|intramedullary|cephalomedullary|\bim\b/i.test(t.n) ? 'nail' : /pinning|k.?wire|\bpins?\b/i.test(t.n) ? 'wire' : /screw/i.test(t.n) && !/plate/i.test(t.n) ? 'screw' : 'plate';
     if (k === 'splint' && ctx.mt && !/fracture|dislocate/.test(ctx.mt)) p.soft = 1;
@@ -667,7 +669,7 @@
     // the whole treatment as an ordered list, when the case has one
     if (c.plan?.length) { const at = steps.findIndex(s => s.tx); steps.splice(at < 0 ? steps.length : at, 0, {t: 'The treatment, in order', lv: 'Treatment', anim: 'findings', p: {title: 'The treatment, in order', signs: c.plan.map((x, i) => (i + 1) + '. ' + x), labs: []}, li: c.plan.map(esc), sy: {k: 'wide'}}); }
     // the scene's treatment switch, when the cell scene has one: show the treatment working at cell level
-    if (cellS?.tx && c.sc?.tx !== 0 && (c.tx || []).length) { let at = steps.findIndex(s => s.tx && s.anim !== 'tx_assess'); if (at < 0) at = steps.findIndex(s => s.tx); steps.splice(at + 1, 0, {t: 'Inside the cells: ' + short(cellS.tx.on, 50), lv: 'Cell level', anim: 'scene', p: {id: cellS.id, from: Math.max(0, cellS.tx.at ?? cellS.steps.length - 1), tx: 1}, d: cellS.tx.d, tx: true, sy: {k: 'tx', i: 0, tx: c.tx[0]?.k}}); }
+    if (cellS?.tx && c.sc?.tx !== 0 && (c.tx || []).length) { let at = steps.findIndex(s => s.tx && s.anim !== 'tx_assess'); if (at < 0) at = steps.findIndex(s => s.tx); steps.splice(at + 1, 0, {t: 'Inside the cells: ' + short(cellS.tx.on, 50), lv: 'Cell level', anim: 'scene', p: {id: cellS.id, from: Math.max(0, cellS.tx.at ?? cellS.steps.length - 1), to: cellS.tx.to, tx: 1}, d: cellS.tx.d, tx: true, sy: {k: 'tx', i: 0, tx: c.tx[0]?.k}}); }
     if (healS) steps.push({t: 'Healing: ' + short(healS.title, 60), lv: healS.lv + ' level', anim: 'scene', p: {id: healS.id, from: 0, per: 3.6}, d: esc(healS.steps.map(x => x.t).join(' → ')), sy: {k: 'after'}});
     // last: afterward
     const after = c.after || {};

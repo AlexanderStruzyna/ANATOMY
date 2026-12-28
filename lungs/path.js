@@ -43,7 +43,9 @@ export function measureLandmarks() {
   L.eso = centreline('FMA7131', 1, 16, -10, 14);
   L.rij = centreline('FMA4754', 1, 22, 13.5, 6); L.svc = centreline('FMA4720', 1, 12.5, 4, 5);
   L.lobeC = [0, 1, 2, 3, 4].map(k => V(lm['cen' + k])); L.hil = [0, 1, 2, 3, 4].map(k => V(lm['hil' + k]));
-  L.ics2 = [V(lm.ics2R), V(lm.ics2L)]; L.ics5 = [V(lm.ics5R), V(lm.ics5L)]; L.apex = [V(lm.apexR), V(lm.apexL)]; L.hilum = [V(lm.hilumR), V(lm.hilumL)];
+  L.ics2 = [V(lm.ics2R), V(lm.ics2L)]; L.ics5 = [V(lm.ics5R), V(lm.ics5L)];
+  // adult needle decompression site: 4th space just in front of the mid-axillary line, over the top of the 5th rib (read off the rib meshes)
+  L.ndl = [new THREE.Vector3(-11.6, -0.5, 3.4), new THREE.Vector3(11.3, -0.5, 3.4)]; L.apex = [V(lm.apexR), V(lm.apexL)]; L.hilum = [V(lm.hilumR), V(lm.hilumL)];
   // nearest point on each lobe surface (for lesions that should show on the pleura)
   L.lobeV = LOBE_IDS.map(id => verts(id));
   buildFluidTables();
@@ -136,11 +138,11 @@ export function buildDevices() {
     const f = tube('Drain contents', [out, e.clone().add(new THREE.Vector3(sg * 1.5, -0.3, 0.4))], 0.28, new THREE.MeshPhysicalMaterial({color:0xb02020, roughness:0.2, transparent:true, opacity:0.9}));
     f.userData.fluid = true; g.add(f); g.userData.fluid = f;
   }
-  // needle decompression catheters
+  // needle decompression catheters: from the side, straight through the 4th space into the air around the lung
   for (const s of [0, 1]) {
-    const g = group('needle' + s), e = L.ics2[s];
-    const n = tube('Needle decompression catheter', [e.clone().add(new THREE.Vector3(0, 0.1, 4.5)), e.clone().add(new THREE.Vector3(0, 0, 0.8)), e.clone().add(new THREE.Vector3(0, 0, -2.6))], 0.12, new THREE.MeshStandardMaterial({color:0xcfd6dc, metalness:0.9, roughness:0.25}));
-    g.add(n); const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.25, 1.4, 14), plastic(0x9a5bd6, 0.95)); hub.position.copy(e.clone().add(new THREE.Vector3(0, 0.1, 5.1))); hub.rotation.x = Math.PI / 2; g.add(hub);
+    const g = group('needle' + s), e = L.ndl[s], out = new THREE.Vector3(s ? 1 : -1, 0, 0.35).normalize(), at = d => e.clone().addScaledVector(out, d);
+    g.add(tube('Needle decompression catheter', [at(4.4), at(1), at(-2.2)], 0.12, new THREE.MeshStandardMaterial({color:0xcfd6dc, metalness:0.9, roughness:0.25})));
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.25, 1.4, 14), plastic(0x9a5bd6, 0.95)); hub.position.copy(at(5)); hub.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), out); g.add(hub); g.userData.tip = at(-2.2);
   }
   // right internal jugular central line, tip at the cavo-atrial junction
   { const g = group('cvc'); const pts = [new THREE.Vector3(L.rij[0].x - 1.2, L.rij[0].y + 1.5, L.rij[0].z + 3), ...L.rij, ...L.svc];

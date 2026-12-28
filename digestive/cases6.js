@@ -109,7 +109,7 @@ export const MORE6 = [
     pearl:'A baby who screams in waves and is limp in between needs an ultrasound, not a diagnosis of colic.',
     tx:{steps:[['fluids'], ['npo'], ['us'], ['airenema']], harm:{lopera:'It paralyzes an infant\'s bowel and is dangerous under age 2.', feed:'Feeding a blocked bowel causes vomiting and aspiration before an anesthetic.', metoclo:'Pushing against the block worsens it.'}}},
 
-  {id:'volvulusnb', sc:{s:['ischaemia'], k:'ischemia', tx:0}, g:GROUP6, n:'Green vomit on day 5 of life: malrotation with volvulus', sum:'Bilious vomiting in a newborn is a twisted bowel until an urgent contrast study says no.',
+  {id:'volvulusnb', sc:{s:['midgut'], k:'ischemia'}, g:GROUP6, n:'Green vomit on day 5 of life: malrotation with volvulus', sum:'Bilious vomiting in a newborn is a twisted bowel until an urgent contrast study says no.',
     story:'5-day-old girl, born at term, fed well until this morning. She has vomited bright green three times. Her belly was flat and soft at first; now it is tender and she is pale and gray, HR 190, with one bloody stool. An upper GI study shows the duodenum not crossing to the left and a corkscrew. Surgeons take her straight to the OR.',
     v:v({hr:190, sbp:52, dbp:28, rr:62, spo2:93, t:36.0}), g2:{hr:145, sbp:68, dbp:40, rr:44, spo2:97, t:36.8}, lab:{Lactate:'7.4 mmol/L', pH:'7.18', HCO3:'13 mEq/L', Glucose:'48 mg/dL', Platelets:'92'},
     fx:[{from:'sto', to:'d2', type:1, amt:0.8}, {from:'d3', to:'tc', type:3, amt:0.85}], les:[{t:'twist', at:'jej', off:[-0.6, 3.2, 0.9], r:1.6, n:[0.2, 0.2, 1], key:'Midgut twisted around its artery'}],
@@ -130,7 +130,7 @@ export const MORE6 = [
     pearl:'Constipation that began at birth is not a diet problem until the rectum has been biopsied.',
     tx:{steps:[['ngt'], ['cenema'], ['washout'], ['rbiopsy'], ['pullthrough']], harm:{lopera:'It traps stool and gas and can set off enterocolitis.', fibre:'Fiber cannot help bowel that has no nerve cells.', neostig:'Drugs cannot make this segment relax.'}}},
 
-  {id:'nec', sc:{s:['ischaemia'], k:'ischemia', tx:0}, g:GROUP6, n:'Swollen belly in a 28-week preterm baby: necrotizing enterocolitis', sum:'Three weeks old, on formula, now with bloody stool and gas inside the bowel wall.',
+  {id:'nec', sc:{s:['nec'], k:'ischemia'}, g:GROUP6, n:'Swollen belly in a 28-week preterm baby: necrotizing enterocolitis', sum:'Three weeks old, on formula, now with bloody stool and gas inside the bowel wall.',
     story:'A baby girl born at 28 weeks (980 g) is 19 days old and was up to full formula feeds. Tonight she has green gastric residuals, a tense belly, a bloody stool, and pauses in breathing. HR 186, temperature 35.9 °C. X-ray: bubbles in the bowel wall and gas in the portal vein, no free gas.',
     v:v({hr:186, sbp:42, dbp:22, rr:64, spo2:89, t:35.9}), g2:{hr:156, sbp:52, dbp:30, rr:48, spo2:94, t:36.7}, lab:{Platelets:'78', pH:'7.19', Lactate:'5.8 mmol/L', Na:'128', WBC:'3.1'},
     fx:[{from:'jej', to:'ile', type:3, amt:0.55}, {from:'jej', to:'asc', type:8, amt:0.7}, {from:'ile', to:'asc', type:2, amt:0.7}], view:'sb', hl:['Terminal ileum', 'Cecum', 'Ileum'], keys:['Ileocolic artery', 'Portal vein'], img:'pneumat',
