@@ -377,8 +377,19 @@
       s = String(s ?? ''); if (!s) return;
       ctx.save(); ctx.globalAlpha *= o.a ?? 1; drawWords(fitWords(x, y, s, Object.assign({}, o, {a: 1}), false), o.col || '#e8eef5'); ctx.restore();
     };
+    // How many turns something has made: a heartbeat, a breath, a particle on its path. key names it within the picture, rate is
+    // turns per second and may change while the picture plays. (G.t * rate) must not be used for that: when a treatment slowed the
+    // heart from 120 to 90 it rewound through every beat since the window opened, so the heart raced for a few seconds.
+    const TURN = new Map(); let scene = '', seen = {};
+    G.turn = (key, rate) => {
+      key = scene + '|' + key; let s = TURN.get(key);
+      if (!s) { if (TURN.size > 600) TURN.clear(); TURN.set(key, s = {v: G.t * rate, t: G.t}); }
+      const d = G.t - s.t; if (d > 0 && d < 1) s.v += d * rate; s.t = G.t; return s.v;
+    };
+    // G.scene names the picture being drawn; the player sets it
+    { const begin = G.begin; G.begin = key => { scene = G.scene || ''; seen = {}; begin(key); }; }
     // particles flowing along a path f(u)->[x,y]; draw(x,y,i,u)
-    G.flow = (n, seed, f, speed, draw) => { for (let i = 0; i < n; i++) { const u = ((hash(i + seed) + G.t * speed) % 1 + 1) % 1; const [x, y] = f(u, i); draw(x, y, i, u); } };
+    G.flow = (n, seed, f, speed, draw) => { const k = seen[seed] = (seen[seed] || 0) + 1, run = G.turn('flow' + seed + '.' + k, speed); for (let i = 0; i < n; i++) { const u = ((hash(i + seed) + run) % 1 + 1) % 1; const [x, y] = f(u, i); draw(x, y, i, u); } };
     // particles drifting inside a box
     G.swarm = (n, seed, x, y, w, h, draw, j = 6) => { for (let i = 0; i < n; i++) { const px = x + hash(i * 2 + seed) * w + Math.sin(G.t * (.7 + hash(i + seed * 3)) + i) * j, py = y + hash(i * 2 + 1 + seed) * h + Math.cos(G.t * (.6 + hash(i * 5 + seed)) + i * 1.7) * j; draw(px, py, i); } };
     // longitudinal vessel / tube between x1 and x2 at y with radius r
@@ -581,7 +592,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     const s = Math.min(cw / W, ch / H); ctx.setTransform(s, 0, 0, s, (cw - W * s) / 2, (ch - H * s) / 2);
     { const css = s / (window.devicePixelRatio || 1); G.ts = css < .66 ? Math.min(1.75, .66 / css) : 1; }
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
-    G.begin(cur.id + step + (txOn ? 't' : '') + G.ts.toFixed(2)); G.t = t; G.step = step; G.on = i => i < 0 ? 1 : ease(sv[i] ?? 0); G.only = i => ease(sv[i] ?? 0) * (1 - ease(sv[i + 1] ?? 0)); G.tx = ease(txv); G.n = cur.steps.length;
+    G.scene = cur.id; G.begin(cur.id + step + (txOn ? 't' : '') + G.ts.toFixed(2)); G.t = t; G.step = step; G.on = i => i < 0 ? 1 : ease(sv[i] ?? 0); G.only = i => ease(sv[i] ?? 0) * (1 - ease(sv[i + 1] ?? 0)); G.tx = ease(txv); G.n = cur.steps.length;
     if (zr) G.taken(...zr);
     G._rw = true; try { cur.draw(G); } catch (e) { console.warn('cellview', cur.id, e); } G._rw = false; G.done();
     try { G.post(); } catch (e) {}

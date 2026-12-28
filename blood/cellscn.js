@@ -612,7 +612,7 @@
       G.text(80, my - 150, 'blood', {fs: 18, col: '#f0a0b0'});
       G.text(80, my + 170, 'inside the cell', {fs: 18, col: '#9ae6b4'});
       // the pump
-      const px = 500, pump = .55 + .45 * Math.sin(G.t * (G.on(3) || G.tx ? 5 : 1.6));
+      const px = 500, pump = .55 + .45 * Math.sin(G.turn('pump', G.on(3) || G.tx ? 5 : 1.6));
       G.channel(px, my, {col: '#4aa8d8', open: .5 + pump * .4, h: 58, w: 46});
       G.text(px, my - 54, 'Na\u207a/K\u207a ATPase', {fs: 14, col: '#8fd4e8'});
       // populations
