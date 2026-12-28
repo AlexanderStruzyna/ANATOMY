@@ -21,7 +21,7 @@
           twice('Remove', 'Tap again: students and their results stay', async b => { const r = await call('DELETE', 'groups', { id: c.id }); if (r.error) { fail(r.error); b.disabled = false; } else { if (editing === c) $('#form').hidden = true; load(); } })));
     }));
     const n = B.people.length; $('#count').textContent = n === 1 ? '1 student' : n + ' students';
-    $('#how').replaceChildren(...(B.admin ? ['Add students and set instructors on the ', el('a', { href: 'organization' }, 'Organization page'), '.'] : ['New students are added to your organization by its administrator. Then you put them in classes here.']));
+    $('#how').textContent = 'EVBOhealth adds new students to the organization. Then you put them in classes here.';
     $('#table').replaceChildren(n ? table(['Student', 'Classes'], B.people.map(p => [person(p), B.classes.filter(c => c.people.includes(p.id)).map(c => c.name).join(', ') || 'None yet'])) : '');
   }
   async function load() { const r = await call('GET', at); if (r.error) return fail(r.error); B = r; draw(); }

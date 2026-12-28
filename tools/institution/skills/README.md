@@ -27,7 +27,7 @@ src: name | https://...                  under a question it goes to the page be
 @walk 0 1 7                              pages from the case itself, as in the guided lesson
 ```
 
-Pictures: `g3` step 3 of the case on the 3D model, `g3p` the step's own picture, `g3b` both, `c:chest/2` a cutaway at step 2,
+Pictures: `g3` step 3 of the case on the 3D model, `g3p` the step's own picture, `g3b` both side by side on a large screen, otherwise one after the other as two buttons, `c:chest/2` a cutaway at step 2,
 `heart/hf-neuro/1` a close-up at step 1 (`1+` with treatment). Cases mostly run: 0 the patient, 1 the cause, 2 the organ, then body, findings,
 treatments, and last what to watch.
 - `g1@renal:postobs` the same from another case, also of another simulator (`g2@reproductive:sui`); it opens beside the lesson in a frame of its own.
