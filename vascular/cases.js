@@ -1,5 +1,5 @@
 import {MORE} from './cases2.js?v=536';
-import {MORE4} from './cases4.js?v=536';
+import {MORE4} from './cases4.js?v=605';
 import {MORE5} from './cases5.js?v=384';
 import {MORE6} from './cases6.js?v=536';
 import {MORE7} from './cases7.js?v=536';

@@ -13,21 +13,21 @@ const STOP_OF = {n_art:'art', n_aff:'aff', n_jg:'aff', n_glom:'glom', n_bc:'glom
 import {openCell, CELLS} from './cell.js?v=384';
 import {buildPins, KP} from './kpins.js?v=384';
 import {P, reset, step, drawMonitor, ECG, NORMAL, derive} from './phys.js?v=527';
-import {CASES, GROUPS, caseById} from './cases.js?v=527';
+import {CASES, GROUPS, caseById} from './cases.js?v=605';
 import {INFO, infoKey, cellSVG} from './info.js?v=384';
 import {IMG, imgFig} from './images.js?v=477';
 import {initRail} from './rail.js?v=384';
 import {LABINFO} from './labinfo.js?v=384';
-import {initTreat} from './treat.js?v=527';
-import {initQuiz} from './quiz.js?v=527';
+import {initTreat} from './treat.js?v=605';
+import {initQuiz} from './quiz.js?v=605';
 import {initDial} from './dial.js?v=527';
 import {openDemo, DEMOS} from './devdemo.js?v=384';
 import {openCut, hasCut} from './cutaway.js?v=384';
 import {initDevBest, devBest} from './devbest.js?v=527';
 import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=384';
-import './casesmore.js?v=527';
-import './cases3.js?v=527';
-import './cases4.js?v=527'; import './cases5.js?v=527';
+import './casesmore.js?v=605';
+import './cases3.js?v=605';
+import './cases4.js?v=605'; import './cases5.js?v=605';
 import './tl1.js?v=384';
 import './tl2.js?v=384';
 import './tl3.js?v=384';
@@ -534,7 +534,7 @@ initSteps({UI, P, derive, popup, focusKey,
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {
-  let RTX = {}; import('./tx.js?v=395').then(m => { RTX = m.TX; }).catch(() => {});
+  let RTX = {}; import('./tx.js?v=605').then(m => { RTX = m.TX; }).catch(() => {});
   const targets = c => (TL[c.id] || []).map(s => Array.isArray(s) ? s[4] : s.go).filter(Boolean).map(String);
   const show = () => document.querySelector('#cshow')?.click();
   const stop = id => { const i = STOPS.findIndex(x => x.id === id); if (i >= 0) { C.setLevel('nephron', true); goStop(i, {open:false}); return true; } return false; };
