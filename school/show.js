@@ -3,10 +3,11 @@
 //   {set:{hr, vit, vis, mods, dev}}   changes the patient on top of the case (same shape as `set` in the simulator's treatments)
 //   {tx:0} the simulator's own treatment, {stage:1} a stage of the case
 //   {scene:'tamp', step:2, treat:1}   a What's happening close-up      {walk:6}   a Step by step picture
+// Any picture can also name another simulator: {sim:'lungs', home:'normal', air:1} opens the lungs beside this case (see case.js).
 //   {cut:'pericard', step:3}   an insertion cutaway      {echo:'Sub'}   the live ultrasound (plain:1 without labels)      {listen:'erb'}   heart sounds      {ecg:1}   the 12-lead      {mon:1}   a big monitor      {lungs:1}   the lungs around the heart
 // LUNGS and KIDNEY simulators (and any other with Step by step): {cond:'normal'} another case, {walk:3} a Step by step step acted out on the
 // 3D model, {walk:3, pic:1} its animated picture, {scene, step, treat}, {cut, step} where the simulator has cutaways, and in the lungs
-// {view:'left'}, {act:'needleL'} a treatment, {vq:1} ventilation and blood flow colors, {air:1} moving air; in the kidneys {act:'calcium'} a treatment, {wait:40} time passing before it and {mins:30} after it, {labs:1} the
+// {view:'left'}, {act:'needleL'} a treatment, {vq:1} ventilation and blood flow colors, {air:1} moving air; in the kidneys {level:'nephron', view:'Collecting duct'} a level and one of its views, {act:'calcium'} a treatment, {wait:40} time passing before it and {mins:30} after it, {labs:1} the
 // blood results under the monitor; in the lungs {hide:1} the chest drawn as if nothing were wrong yet.
 (() => {
 function heart(frame, home) {
@@ -26,7 +27,9 @@ header,aside,#pgrip,#chip,#bctrav,#stagebtns,#bbig,#pnlTab,#qtx,#views,#cuts,#cu
 #m12 .box{left:0!important;top:0!important;width:100%!important;max-width:none!important;height:calc(100% - ${MONV})!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}#m12 canvas{height:100%!important}
 #echobox .eb,#echobox .hbody{height:100%!important;padding:0!important;overflow:hidden!important}#echobox canvas{height:100%!important}
 #listen .lssites,#listen .lsman,#listen .lsvol,#listen .lsdet{display:none!important}#listen{top:auto!important;bottom:${MONV}!important;height:96px!important}#listen .eb{padding:0!important}#listen canvas{height:96px!important;width:100%!important}
-body.bigmon .stagecol .mon{height:62%!important}`;
+body.bigmon .stagecol .mon{height:62%!important}
+#labels .lbl:not(.call):not(.lstag){display:none!important}
+body.guest .stagecol .mon,body.guest #monrow,body.guest #monbox,body.guest #labs{display:none!important}body.guest #cvpan,body.guest #cwpan,body.guest #popCut.cutpop,body.guest .hbx,body.guest #m12 .box{height:100%!important}body.guest #listen{bottom:0!important}`;
   if (!q('#schoolcss')) d.head.append(Object.assign(d.createElement('style'), {id: 'schoolcss', textContent: css}));
 
   let timers = [], turn = 0;
@@ -60,7 +63,7 @@ body.bigmon .stagecol .mon{height:62%!important}`;
   }
   const show = function (o) {
     clear(); const mine = turn, on = f => () => { if (turn === mine) f(); };
-    setPatient(o);
+    setPatient(o); pace();
     if (o.scene) {
       w.CellView.open(o.scene);
       // the scene remembers where it was: go back to its start, then step to the wanted moment so that it plays in
@@ -75,18 +78,22 @@ body.bigmon .stagecol .mon{height:62%!important}`;
     else { model(o); if (o.listen) { w.__hs.listenOpen(); w.__hs.listenSite(o.listen); } }
   };
   // half speed for the beating 3D heart and its monitor
-  show.slow = on => { const sp = w.__ui.sp; sp.value = on ? 0.5 : 1; sp.dispatchEvent(new w.Event('change')); };
+  // the simulator goes back to real time whenever it loads a case, so the chosen speed is set again after every picture
+  let slowOn = false; const pace = () => { const sp = w.__ui.sp, v = slowOn ? 0.5 : 1; if (+sp.value !== v) { sp.value = v; sp.dispatchEvent(new w.Event('change')); } };
+  show.slow = on => { slowOn = on; pace(); };
   return show;
 }
 
 // Simulators that share the Step by step player. `load` opens a case, `more` does what only that simulator can.
 const KINDS = {
-  lungs: {mon: '#monrow', load: (S, id) => S.APP.loadCase(id),
+  lungs: {mon: '#monrow', calm: true, load: (S, id) => S.APP.loadCase(id),
     more(S, o) { if (o.hide) { S.VS.col[0] = S.VS.col[1] = S.VS.ten[0] = S.VS.ten[1] = 0; S.VS.shift = 0; }   // the chest before anyone knows what is wrong inside it
       S.APP.vq(!!o.vq); S.APP.setFlow('air', !!o.air); if (o.view) S.APP.view(o.view); for (const k of [].concat(o.act || [])) S.APP.act(k); return !!(o.act || o.hide); }},
   // the kidney simulator's own clock is stopped, so the patient only changes when a picture gives a treatment (act) or lets time pass (mins)
   renal: {mon: '#monbox', load(S, id) { S.loadCase(id); S.UI.running = false; },
-    more(S, o, d, id) { if (!o.act && !o.mins && !o.wait) return false;
+    more(S, o, d, id) { const lv = o.level || 'body', v = (S.C.VIEWS?.[lv] || []).find(x => x[0] === o.view);
+      if (S.C.S.level !== lv) S.C.setLevel(lv); if (v) S.C.view(v); else if (o.view === undefined && lv === 'body') S.C.home?.();
+      if (!o.act && !o.mins && !o.wait) return false;
       if (o.act) { d.dispatchEvent(new d.defaultView.CustomEvent('treatgo', {detail: id})); S.UI.running = false; }
       for (let i = 0; i < (o.wait || 0); i++) S.step(1);
       for (const k of [].concat(o.act || [])) { d.querySelector(`#tlist [data-t="${k}"]`)?.click(); S.step(3); }
@@ -96,7 +103,7 @@ function walker(frame, home, K) {
   const w = frame.contentWindow, d = frame.contentDocument, S = w.__sim, q = s => d.querySelector(s);
   const MON = 'clamp(96px,30%,210px)', MONV = 'clamp(96px,30vh,210px)';
   const css = `html,body{height:100%;margin:0;overflow:hidden!important}
-header,aside,.pop,#qtx,#views,#cuts,#cutrow,#tools,#travel,#labs,#look,#pos,#lens,#bbig,#bctrav,#chip,#lvbar,#clock,#rail,#key,#simnav,#simnavfl,#ssplit,#pgrip,#asplit,.sdock,#ventbox,#alarm,#m3hint,.blrow,#vqkey,.bcv-ctl,.bcv-big,.bcv-hide,.bcv-row,#monbox button{display:none!important}
+header,aside,.pop,#qtx,#views,#cuts,#cutrow,#tools,#travel,#labs,#look,#pos,#lens,#bbig,#bctrav,#chip,#lvbar,#clock,#rail,#key,#simnav,#simnavfl,#ssplit,#pgrip,#asplit,.sdock,#ventbox,#alarm,#flowkey,#m3hint,.blrow,#vqkey,.bcv-ctl,.bcv-big,.bcv-hide,.bcv-row,#monbox button{display:none!important}
 .wrap{display:block!important;height:100%!important;padding:0!important;margin:0!important;max-width:none!important}
 .stagecol{display:flex!important;flex-direction:column;height:100%!important;gap:0!important}
 #stage{flex:1 1 0!important;height:auto!important;min-height:0!important;border:0!important;border-radius:0!important}
@@ -106,10 +113,17 @@ ${K.mon}{flex:none;display:block!important;height:${MON}!important;border-width:
 #cvpan .cvw,#cwpan .cww{flex:1 1 0!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;min-height:0!important}
 #popCut .cpb{padding:0!important;overflow:hidden!important}#popCut .cutwrap{height:100%!important;max-height:none!important;border:0!important;border-radius:0!important}
 body.on3d #cwpan{opacity:0!important;pointer-events:none!important}
+body.calm #labels .lbl:not(.les):not(.dev){display:none!important}
 body.labs #labs{display:grid!important;flex:none;padding:3px;pointer-events:none}
-@media(max-width:600px){body.labs #labs{grid-template-columns:repeat(4,1fr)!important}body.labs #labs>:nth-child(n+9){display:none!important}}`;
+@media(max-width:600px){body.labs #labs{grid-template-columns:repeat(4,1fr)!important}body.labs #labs>:nth-child(n+9){display:none!important}}
+body.guest .stagecol .mon,body.guest #monrow,body.guest #monbox,body.guest #labs{display:none!important}body.guest #cvpan,body.guest #cwpan,body.guest #popCut.cutpop,body.guest .hbx,body.guest #m12 .box{height:100%!important}body.guest #listen{bottom:0!important}`;
   if (!q('#schoolcss')) d.head.append(Object.assign(d.createElement('style'), {id: 'schoolcss', textContent: css}));
+  d.body.classList.toggle('calm', !!K.calm);   // name tags riding on a breathing chest shake, so they are left off there
   let turn = 0, at = home, used = true, timers = [];   // used: the first picture loads the case afresh, with this page's settings
+  // the model never sits still: it sways slowly from side to side until the learner takes hold of it
+  const ctl = S.C?.get?.().controls; let sway = 0;
+  const swing = on => { clearInterval(sway); if (!ctl || !K.calm) return; ctl.autoRotate = on; ctl.autoRotateSpeed = 0.4; if (on) { let n = 0; sway = setInterval(() => { ctl.autoRotateSpeed = (++n % 4 < 2 ? -0.4 : 0.4); }, 4000); } };
+  d.addEventListener('pointerdown', () => swing(false), true);
   const press = (n, sel) => { const b = q(sel); for (let i = 0; b && i < n; i++) b.click(); };
   return function show(o) {
     const mine = ++turn, id = o.cond || home; timers.forEach(clearTimeout); timers = [];
@@ -119,7 +133,7 @@ body.labs #labs{display:grid!important;flex:none;padding:3px;pointer-events:none
     else if (o.walk !== undefined) { d.body.classList.toggle('on3d', !o.pic); w.CaseWalk.open(id); w.CaseWalk.go(o.walk); used = true; }
     else if (o.cut) w.__cut.open(o.cut).then(() => { if (turn !== mine) return q('#popCut')?.classList.remove('on'); press(1, `#cutdots [data-i="${o.step || 0}"]`); w.dispatchEvent(new w.Event('resize')); });
     else used = K.more(S, o, d, id);
-    d.body.classList.toggle('labs', !!o.labs); w.dispatchEvent(new w.Event('resize'));
+    d.body.classList.toggle('labs', !!o.labs); w.dispatchEvent(new w.Event('resize')); swing(!w.matchMedia('(prefers-reduced-motion:reduce)').matches);
   };
 }
 const kind = frame => frame.contentWindow.location.pathname.split('/').at(-2);
