@@ -1,7 +1,7 @@
 // Injury dynamics engine: fractures, dislocations, ligament and tendon tears, swelling, markers, hardware and monitors.
 // Every effect is driven by one progression value t (0 = uninjured, 1 = full injury) plus treatment toggles.
-import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=661';
-import {STRUCT, lm, NV_ALIAS} from './struct.js?v=661';
+import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=663';
+import {STRUCT, lm, NV_ALIAS} from './struct.js?v=663';
 
 const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -409,7 +409,7 @@ function rebuildDrawn(L, t) {
   if (L.rings) { const g = loftGeo(...L.rings.map(R => R.map(x => xfPoint(x.base, x.p, t))), 0.14); L.mesh.geometry.dispose(); L.mesh.geometry = g; return; }
   if (L.capIdx) { const pos = new Float32Array(L.pts.length * 3); L.pts.forEach((x, i) => { const q = xfPoint(x.base, x.p, t); pos[i*3] = q.x; pos[i*3+1] = q.y; pos[i*3+2] = q.z; });
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(L.capIdx); g.computeVertexNormals(); L.mesh.geometry.dispose(); L.mesh.geometry = g; return; }
-  if (L.spec.dots) { const gs = L.pts.map((x, i) => { const q = xfPoint(x.base, x.p, t); const g = new THREE.SphereGeometry(L.spec.rs ? L.spec.rs[i] : L.spec.r, 14, 10); if (L.spec.sq) g.scale(...L.spec.sq); return g.translate(q.x, q.y, q.z); });
+  if (L.spec.dots) { const gs = L.pts.map((x, i) => { const q = xfPoint(x.base, x.p, t); const g = new THREE.SphereGeometry(L.spec.rs ? L.spec.rs[i] : L.spec.r, 32, 22); if (L.spec.sq) g.scale(...L.spec.sq); return g.translate(q.x, q.y, q.z); });
     L.mesh.geometry.dispose(); L.mesh.geometry = mergeGeos(gs); return; }
   if (L.paths && L.paths.length > 1) { const gs = L.paths.map((pp, i) => { const Q = pp.map(x => xfPoint(x.base, x.p, t)); return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Q), Math.max(24, Q.length * 10), L.spec.rs ? L.spec.rs[i] : L.spec.r, 8, false); });
     L.mesh.geometry.dispose(); L.mesh.geometry = mergeGeos(gs); return; }

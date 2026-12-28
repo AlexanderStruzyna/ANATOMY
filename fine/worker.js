@@ -292,13 +292,32 @@ else (typeof self !== 'undefined' ? self : this).MeshoptDecoder = MeshoptDecoder
     if (H.getUint32(0, true) !== 0x454e4946) throw new Error('not a detail file');
     function blob(l) { var r = b.subarray(p, p + l); p += (l + 3) & ~3; return r; }
     for (var k = 0; k < n; k++) {
-      var h = [0, 1, 2, 3, 4, 5].map(function (i) { return H.getUint32(p + i * 4, true); }), v = h[0], lo = [H.getFloat32(p + 24, true), H.getFloat32(p + 28, true), H.getFloat32(p + 32, true)], s = H.getFloat32(p + 36, true); p += 40;
+      var h = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return H.getUint32(p + i * 4, true); }), v = h[0], lo = [H.getFloat32(p + 28, true), H.getFloat32(p + 32, true), H.getFloat32(p + 36, true)], s = H.getFloat32(p + 40, true), c = null; p += 44;
       var I = new Uint32Array(h[1] * 3), J = new Uint32Array(h[2] * 3); D.decodeIndexBuffer(new Uint8Array(I.buffer), h[1] * 3, 4, blob(h[3])); if (h[2]) D.decodeIndexBuffer(new Uint8Array(J.buffer), h[2] * 3, 4, blob(h[4]));
       var q = new Uint16Array(v * 4); D.decodeVertexBuffer(new Uint8Array(q.buffer), v, 8, blob(h[5]));
-      var P = new Float32Array(v * 3); for (var i = 0; i < v; i++) { P[i * 3] = lo[0] + q[i * 4] * s; P[i * 3 + 1] = lo[1] + q[i * 4 + 1] * s; P[i * 3 + 2] = lo[2] + q[i * 4 + 2] * s; }
-      out.push({p: P, i: I, j: J});
+      var P = new Float32Array(v * 3), w = new Uint16Array(v); for (var i = 0; i < v; i++) { w[i] = q[i * 4 + 3]; P[i * 3] = lo[0] + q[i * 4] * s; P[i * 3 + 1] = lo[1] + q[i * 4 + 1] * s; P[i * 3 + 2] = lo[2] + q[i * 4 + 2] * s; }
+      if (h[6]) { c = new Int16Array(v * 2); D.decodeVertexBuffer(new Uint8Array(c.buffer), v, 4, blob(h[6])); }
+      out.push({p: P, i: I, j: J, c: c, w: w});
     }
     return out;
+  }
+  // The fibers of a muscle as fibers.py laid them: every point has a number across the fibers (it stays the same along a fiber)
+  // and one along them. The shader also needs the direction of the fibers and the side on which the first number grows.
+  function fibers(f, N) {
+    var P = f.p, I = f.i, C = f.c, n = P.length / 3, D = new Float32Array(n * 3), G = new Float32Array(n * 3), S = new Float32Array(n * 3), Q = new Float32Array(n * 3), A = new Int8Array(n * 4), t, i, k, q;
+    for (t = 0; t < I.length; t += 3) {
+      var a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3, ex = P[b] - P[a], ey = P[b + 1] - P[a + 1], ez = P[b + 2] - P[a + 2], fx = P[c] - P[a], fy = P[c + 1] - P[a + 1], fz = P[c + 2] - P[a + 2], nx = ey * fz - ez * fy, ny = ez * fx - ex * fz, nz = ex * fy - ey * fx, l = Math.sqrt(nx * nx + ny * ny + nz * nz); if (l < 1e-9) continue; nx /= l; ny /= l; nz /= l;
+      var i0 = I[t] * 2, i1 = I[t + 1] * 2, i2 = I[t + 2] * 2, c1 = C[i1] - C[i0], c2 = C[i2] - C[i0], s1 = C[i1 + 1] - C[i0 + 1], s2 = C[i2 + 1] - C[i0 + 1];
+      // slopes of both numbers on the triangle (times twice its area)
+      var ux = c2 * ex - c1 * fx, uy = c2 * ey - c1 * fy, uz = c2 * ez - c1 * fz, vx = s2 * ex - s1 * fx, vy = s2 * ey - s1 * fy, vz = s2 * ez - s1 * fz, gx = ny * uz - nz * uy, gy = nz * ux - nx * uz, gz = nx * uy - ny * ux, hx = ny * vz - nz * vy, hy = nz * vx - nx * vz, hz = nx * vy - ny * vx;
+      for (k = 0; k < 3; k++) { q = I[t + k] * 3; var sg = D[q] * ux + D[q + 1] * uy + D[q + 2] * uz < 0 ? -1 : 1; D[q] += ux * sg; D[q + 1] += uy * sg; D[q + 2] += uz * sg; G[q] += gx; G[q + 1] += gy; G[q + 2] += gz; S[q] += hx; S[q + 1] += hy; S[q + 2] += hz; }
+    }
+    for (i = 0; i < n; i++) {
+      q = i * 3; var x = D[q], y = D[q + 1], z = D[q + 2]; l = Math.sqrt(x * x + y * y + z * z) || 1; if (x * S[q] + y * S[q + 1] + z * S[q + 2] < 0) l = -l; x /= l; y /= l; z /= l;
+      l = 126 * (0.4 + 0.6 * (f.w[i] >> 8) / 31); A[i * 4] = Math.round(x * l); A[i * 4 + 1] = Math.round(y * l); A[i * 4 + 2] = Math.round(z * l);              // the length says how close the fibers run
+      Q[q] = C[i * 2] * 0.01; Q[q + 1] = C[i * 2 + 1] * 0.02; Q[q + 2] = (y * N[q + 2] - z * N[q + 1]) * G[q] + (z * N[q] - x * N[q + 2]) * G[q + 1] + (x * N[q + 1] - y * N[q]) * G[q + 2] < 0 ? -1 : 1;
+    }
+    return [A, Q];
   }
   function fit(f, d) {                                   // one shape, set onto a simulator's light one
     var n = f.p.length / 3, P = new Float32Array(n * 3), N = normals(f.p, f.i), i, k, at = near(d.p, d.i), M = d.p.length / 3 > 65535 ? new Uint32Array(n * 3) : new Uint16Array(n * 3), G = new Uint8Array(n * 3), worst = 0, r, a, b;
@@ -307,7 +326,8 @@ else (typeof self !== 'undefined' ? self : this).MeshoptDecoder = MeshoptDecoder
       r = at(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], N[i * 3], N[i * 3 + 1], N[i * 3 + 2]); worst = Math.max(worst, r.d);
       for (k = 0; k < 3; k++) M[i * 3 + k] = d.i[r.t * 3 + k]; a = Math.round(r.u * 255); b = Math.min(255 - a, Math.round(r.v * 255)); G[i * 3] = a; G[i * 3 + 1] = b; G[i * 3 + 2] = 255 - a - b;
     }
-    return {p: P, n: N, i: n > 65535 ? f.i.slice() : new Uint16Array(f.i), j: n > 65535 ? f.j.slice() : new Uint16Array(f.j), m: M, g: G, far: Math.sqrt(worst)};
+    var F = f.c ? fibers(f, N) : [new Int8Array(n * 4), null]; for (i = 0; i < n; i++) F[0][i * 4 + 3] = Math.round((0.2 + 0.6 * (f.w[i] & 255) / 63) * 127);              // the fourth value is the depth, 0.2 ridge to 0.8 groove (see section 5 of real3d.js)
+    return {p: P, n: N, i: n > 65535 ? f.i.slice() : new Uint16Array(f.i), j: n > 65535 ? f.j.slice() : new Uint16Array(f.j), m: M, g: G, a: F[0], q: F[1], far: Math.sqrt(worst)};
   }
   S.FineShapes = {normals: normals, near: near, unpack: unpack, fit: fit};
   if (typeof S.postMessage !== 'function' || typeof S.document !== 'undefined' || typeof process !== 'undefined' && process.versions && process.versions.node) return;
@@ -322,7 +342,7 @@ else (typeof self !== 'undefined' ? self : this).MeshoptDecoder = MeshoptDecoder
     var d = e.data; if (d.drop) { delete FILES[d.drop]; return; }
     load(d.url).then(function (L) {
       if (d.k === undefined) return S.postMessage({id: d.id, n: L.length});
-      var r = fit(L[d.k], d); r.id = d.id; S.postMessage(r, [r.p.buffer, r.n.buffer, r.i.buffer, r.j.buffer, r.m.buffer, r.g.buffer]);
+      var r = fit(L[d.k], d); r.id = d.id; S.postMessage(r, [r.p, r.n, r.i, r.j, r.m, r.g, r.a, r.q].filter(Boolean).map(function (x) { return x.buffer; }));
     }).catch(function (x) { S.postMessage({id: d.id, err: String(x && x.message || x)}); });
   };
 })(typeof self !== 'undefined' ? self : globalThis);
