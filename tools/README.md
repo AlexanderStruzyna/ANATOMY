@@ -163,3 +163,13 @@ Blood, digestive, endocrine and renal pick the "What goes wrong" pictures and th
 - Scenes are drawn in `heart/walkheart8.js`, `walkheart9.js` and `walkheart10.js` (names end in 8). `H.mgmt` in walkmap.js covers cases that have general management and no single treatment. No heart case should end on `tx_generic`.
 - Lungs: `lungs/walklung10.js` has scenes for single treatments; `LUNG7.own['case:treatment']` gives one case its own picture. A new heart case with a `course` needs one line in `H.prog`; without it the stages fall back to the four-chamber picture.
 - Animations whose rate changes while they play must use `G.turn(key, turnsPerSecond)`. Never write `(G.t * rate) % 1`: when the rate changes, every beat since the window opened is replayed at once and the heart seems to race.
+
+### senses/tex/ (photo surfaces, 2026-12-28)
+
+`senses/tex/*.jpg` are real photographs used as surfaces: `fundus.jpg` (retina, Mikael Häggström, CC0), `iris.jpg`
+(gray structure map from "Eye I", Thomas Tolkien, CC BY 2.0), `skin.jpg` (seamless skin relief tile, "Human Skin", CC0),
+`dermis.jpg` and `epi.jpg` (mirror tiles cut from "Histology of collagen of skin - low magnification", Mikael Häggström,
+CC0). `kit.js` loads them with `tex()`, `img()` and `texI()`; `tissue({det})` samples the skin tile on three planes so it
+needs no UVs. The fundus picture is placed so the optic disc sits on the model's nerve head (629, 512 in a 1024 canvas).
+`stage.js` gives every model soft shadows (off in light mode); a mesh opts out with `userData.noShadow`.
+Only CC BY, CC BY-SA or CC0 pictures; credit them in the About text (`ui.js`) and in `references.html`.
