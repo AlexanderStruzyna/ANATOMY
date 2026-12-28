@@ -43,13 +43,15 @@
     $('#count').textContent = rows.length === 1 ? '1 person' : rows.length + ' people';
     $('#list').replaceChildren(...rows.map(p => {
       const li = el('li'), who = el('div'), row = el('div', '', 'row');
-      const s = el('small', (p.role === 'admin' ? 'Admin. ' : '') + (p.lastSignIn ? 'Last signed in ' + day(p.lastSignIn) : 'Has not signed in yet'));
+      const s = el('small', (p.role === 'admin' ? 'Admin. ' : '') + (p.instructor ? 'Instructor. ' : '') + (p.lastSignIn ? 'Last signed in ' + day(p.lastSignIn) : 'Has not signed in yet'));
       who.append(el('b', p.email), s); li.append(who, row);
       if (D.orgs.length) {
         const o = el('select'); o.setAttribute('aria-label', 'Organization of ' + p.email); options(o, [['', 'No organization']], p.orgId || '');
         o.onchange = async () => { o.disabled = true; err('#perr', (await call('PATCH', { id: p.id, orgId: o.value || null })).error); load(); };
         row.append(o);
       }
+      // an instructor builds modules and sees results for their own organization; admins can for every organization
+      if (p.role !== 'admin' && (p.orgId || p.instructor)) row.append(button(p.instructor ? 'Remove as instructor' : 'Make instructor', 'quiet', async x => { x.disabled = true; err('#perr', (await call('PATCH', { id: p.id, instructor: !p.instructor })).error); load(); }, (p.instructor ? 'Remove as instructor: ' : 'Make instructor: ') + p.email));
       if (p.id === D.me) { s.textContent += '. This is you'; return li; }
       row.append(
         button(p.role === 'admin' ? 'Remove as admin' : 'Make admin', 'quiet', async x => { x.disabled = true; err('#perr', (await call('PATCH', { id: p.id, role: p.role === 'admin' ? 'member' : 'admin' })).error); load(); }),

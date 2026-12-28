@@ -69,3 +69,16 @@ footer p{max-width:34em}footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 .people li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;padding:14px 0;border-top:1px solid #252b32}
 .people div:first-child{flex:1 1 260px;min-width:0}.people b{font-weight:600;overflow-wrap:anywhere}.people small{display:block;color:#a3aeb8;font-size:15px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* the account and people pages in the look of the class pages: black header, white page */
+.light{background:#f7f8f8;color:#14181c;color-scheme:light}
+.light .top{max-width:none;background:#0a0b0d;padding:12px max(5vw,20px)}
+.light .top nav a{color:#e8eef2}.light .top nav a:hover{color:#54cfe6}
+.light .page{padding-top:36px}
+.light a{color:#0b6b80}.light .brand{color:#f3f6f8}
+.light .panel{background:#fff;border-color:#dde2e5}.light .panel p{color:#4d5861}.light .panel .err{color:#a3201a}.light .panel .ok{color:#0b6b46}
+.light .panel :is(input,textarea,select){background:#fff;color:#14181c;border-color:#76828c}
+.light .sub,.light .people li{border-color:#dde2e5}.light .people small{color:#4d5861}
+.light .quiet{border-color:#76828c;color:#14181c;background:#fff}.light .quiet:hover:enabled{background:#eef1f2}
+.light .danger{border-color:#b3261e;color:#8f1d17}.light .danger.sure{background:#b3261e;color:#fff}
+.light .panel p b{color:#14181c}
