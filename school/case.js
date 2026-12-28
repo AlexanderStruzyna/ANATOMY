@@ -14,15 +14,15 @@
 
   frame.addEventListener('load', () => {
     const w = frame.contentWindow, d = frame.contentDocument, t0 = Date.now(), poll = setInterval(() => {
-      if (w.__sim?.cur && w.CaseWalk && w.CellView && w.__cut && w.__hbox && w.__hs && !d.querySelector('#load')?.offsetParent) {
-        clearInterval(poll); draw = window.SchoolShow(frame, C.home); draw.slow(slow); w.dispatchEvent(new w.Event('resize')); $('#wait').hidden = true; if (now) draw(now);
-      } else if (Date.now() - t0 > 60000) { clearInterval(poll); $('#wait').textContent = 'The 3D heart did not load. You can still answer the questions, or reload the page to try again.'; }
+      if (window.SchoolShow.ready(frame)) {
+        clearInterval(poll); draw = window.SchoolShow.make(frame, C.home); draw.slow?.(slow); w.dispatchEvent(new w.Event('resize')); $('#wait').hidden = true; if (now) draw(now);
+      } else if (Date.now() - t0 > 60000) { clearInterval(poll); $('#wait').textContent = 'The 3D model did not load. You can still answer the questions, or reload the page to try again.'; }
     }, 200);
   });
 
   // what is on screen: one picture, buttons to choose between several, or a few that play one after the other
   let now = null, reel = [], slow = false;
-  const slowBtn = el('button', {class: 'view slow', 'aria-pressed': 'false', on: {click: () => { slow = !slow; slowBtn.setAttribute('aria-pressed', slow); draw?.slow(slow); }}}, 'Slow motion');
+  const slowBtn = el('button', {class: 'view slow', 'aria-pressed': 'false', on: {click: () => { slow = !slow; slowBtn.setAttribute('aria-pressed', slow); draw?.slow?.(slow); }}}, 'Slow motion');
   const put = o => { now = o; draw?.(o); };
   function show(s) {
     if (!s) return;
@@ -30,7 +30,7 @@
     const list = Array.isArray(s) ? s : s.then || [], views = $('#views');
     const btns = list.map(([name, o]) => el('button', {class: 'view', 'aria-pressed': 'false', on: {click: () => { reel.forEach(clearTimeout); put(o); mark(o); }}}, name));
     const mark = o => btns.forEach((b, i) => b.setAttribute('aria-pressed', list[i][1] === o));
-    views.replaceChildren(...btns, slowBtn);
+    views.replaceChildren(...btns, ...(C.slow === false ? [] : [slowBtn]));
     if (!s.play) { const o = list.length ? list[0][1] : s; put(o); return mark(o); }
     let t = 0; for (const [o, ms] of s.play) { if (t) reel.push(setTimeout(() => { put(o); if (!ms) mark(list[0][1]); }, t)); else put(o); t += ms; }
   }

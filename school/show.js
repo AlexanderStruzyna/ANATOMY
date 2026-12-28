@@ -1,10 +1,15 @@
-// What a school case can put on screen. It uses what the simulators already have, inside the frame, so no simulator file changes:
+// What a school case can put on screen. HEART simulator: It uses what the simulators already have, inside the frame, so no simulator file changes:
 //   {view:'4ch', cond:'hypovol', flow:1, see:1, focus:['peri', 'Fluid'], calls:[['cRV', 'text']]}   the live 3D model
 //   {set:{hr, vit, vis, mods, dev}}   changes the patient on top of the case (same shape as `set` in the simulator's treatments)
 //   {tx:0} the simulator's own treatment, {stage:1} a stage of the case
 //   {scene:'tamp', step:2, treat:1}   a What's happening close-up      {walk:6}   a Step by step picture
 //   {cut:'pericard', step:3}   an insertion cutaway      {echo:'Sub'}   the live ultrasound (plain:1 without labels)      {listen:'erb'}   heart sounds      {ecg:1}   the 12-lead      {mon:1}   a big monitor      {lungs:1}   the lungs around the heart
-window.SchoolShow = (frame, home) => {
+// LUNGS and KIDNEY simulators (and any other with Step by step): {cond:'normal'} another case, {walk:3} a Step by step step acted out on the
+// 3D model, {walk:3, pic:1} its animated picture, {scene, step, treat}, {cut, step} where the simulator has cutaways, and in the lungs
+// {view:'left'}, {act:'needleL'} a treatment, {vq:1} ventilation and blood flow colors, {air:1} moving air; in the kidneys {act:'calcium'} a treatment, {wait:40} time passing before it and {mins:30} after it, {labs:1} the
+// blood results under the monitor; in the lungs {hide:1} the chest drawn as if nothing were wrong yet.
+(() => {
+function heart(frame, home) {
   const w = frame.contentWindow, d = frame.contentDocument, S = w.__sim, q = s => d.querySelector(s);
   const MON = 'clamp(96px,30%,210px)', MONV = 'clamp(96px,30vh,210px)';
   // only the picture and the monitor stay on screen: menus and titles would give the answer away, and the words are on this page
@@ -72,4 +77,55 @@ body.bigmon .stagecol .mon{height:62%!important}`;
   // half speed for the beating 3D heart and its monitor
   show.slow = on => { const sp = w.__ui.sp; sp.value = on ? 0.5 : 1; sp.dispatchEvent(new w.Event('change')); };
   return show;
+}
+
+// Simulators that share the Step by step player. `load` opens a case, `more` does what only that simulator can.
+const KINDS = {
+  lungs: {mon: '#monrow', load: (S, id) => S.APP.loadCase(id),
+    more(S, o) { if (o.hide) { S.VS.col[0] = S.VS.col[1] = S.VS.ten[0] = S.VS.ten[1] = 0; S.VS.shift = 0; }   // the chest before anyone knows what is wrong inside it
+      S.APP.vq(!!o.vq); S.APP.setFlow('air', !!o.air); if (o.view) S.APP.view(o.view); for (const k of [].concat(o.act || [])) S.APP.act(k); return !!(o.act || o.hide); }},
+  // the kidney simulator's own clock is stopped, so the patient only changes when a picture gives a treatment (act) or lets time pass (mins)
+  renal: {mon: '#monbox', load(S, id) { S.loadCase(id); S.UI.running = false; },
+    more(S, o, d, id) { if (!o.act && !o.mins && !o.wait) return false;
+      if (o.act) { d.dispatchEvent(new d.defaultView.CustomEvent('treatgo', {detail: id})); S.UI.running = false; }
+      for (let i = 0; i < (o.wait || 0); i++) S.step(1);
+      for (const k of [].concat(o.act || [])) { d.querySelector(`#tlist [data-t="${k}"]`)?.click(); S.step(3); }
+      for (let i = 0; i < (o.mins || 0); i++) S.step(1); return true; }},
 };
+function walker(frame, home, K) {
+  const w = frame.contentWindow, d = frame.contentDocument, S = w.__sim, q = s => d.querySelector(s);
+  const MON = 'clamp(96px,30%,210px)', MONV = 'clamp(96px,30vh,210px)';
+  const css = `html,body{height:100%;margin:0;overflow:hidden!important}
+header,aside,.pop,#qtx,#views,#cuts,#cutrow,#tools,#travel,#labs,#look,#pos,#lens,#bbig,#bctrav,#chip,#lvbar,#clock,#rail,#key,#simnav,#simnavfl,#ssplit,#pgrip,#asplit,.sdock,#ventbox,#alarm,#m3hint,.blrow,#vqkey,.bcv-ctl,.bcv-big,.bcv-hide,.bcv-row,#monbox button{display:none!important}
+.wrap{display:block!important;height:100%!important;padding:0!important;margin:0!important;max-width:none!important}
+.stagecol{display:flex!important;flex-direction:column;height:100%!important;gap:0!important}
+#stage{flex:1 1 0!important;height:auto!important;min-height:0!important;border:0!important;border-radius:0!important}
+${K.mon}{flex:none;display:block!important;height:${MON}!important;border-width:1px 0 0!important;border-radius:0!important;margin:0!important}${K.mon} .mon{height:100%!important;border:0!important;border-radius:0!important}
+#cvpan,#cwpan,#popCut.cutpop{position:fixed!important;left:0!important;top:0!important;right:0!important;bottom:auto!important;width:100%!important;max-width:none!important;height:calc(100% - ${MONV})!important;max-height:none!important;min-height:0!important;border:0!important;border-radius:0!important;resize:none!important;transform:none!important;margin:0!important;box-shadow:none!important}
+#cvpan .hd,#cvpan .ctl,#cvpan .nar,#cvpan .zm,#cwpan .hd,#cwpan .vm,#cwpan .ctl,#cwpan .nar,#cwpan .lv,#popCut .cph,#popCut .cutnav,#popCut #cutdots,#popCut #cutwhy,#popCut #cuthow,#popCut #cutinfo,#popCut details,#popCut .cuthint,#popCut .cutseg,#popCut .cutzoom,.wdk .rsz{display:none!important}
+#cvpan .cvw,#cwpan .cww{flex:1 1 0!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;min-height:0!important}
+#popCut .cpb{padding:0!important;overflow:hidden!important}#popCut .cutwrap{height:100%!important;max-height:none!important;border:0!important;border-radius:0!important}
+body.on3d #cwpan{opacity:0!important;pointer-events:none!important}
+body.labs #labs{display:grid!important;flex:none;padding:3px;pointer-events:none}
+@media(max-width:600px){body.labs #labs{grid-template-columns:repeat(4,1fr)!important}body.labs #labs>:nth-child(n+9){display:none!important}}`;
+  if (!q('#schoolcss')) d.head.append(Object.assign(d.createElement('style'), {id: 'schoolcss', textContent: css}));
+  let turn = 0, at = home, used = true, timers = [];   // used: the first picture loads the case afresh, with this page's settings
+  const press = (n, sel) => { const b = q(sel); for (let i = 0; b && i < n; i++) b.click(); };
+  return function show(o) {
+    const mine = ++turn, id = o.cond || home; timers.forEach(clearTimeout); timers = [];
+    w.CellView.close(); w.CaseWalk.close(); q('#popCut')?.classList.remove('on'); d.body.classList.remove('on3d');
+    if (id !== at || used) { K.load(S, id); at = id; used = false; }   // a step or a treatment changed the patient: start this picture from the untreated case
+    if (o.scene) { w.CellView.open(o.scene); press(9, '#cvpan .bk'); press(o.step || 0, '#cvpan .nx'); if (o.treat) timers.push(setTimeout(() => q('#cvpan button.tx')?.click(), 1200)); }
+    else if (o.walk !== undefined) { d.body.classList.toggle('on3d', !o.pic); w.CaseWalk.open(id); w.CaseWalk.go(o.walk); used = true; }
+    else if (o.cut) w.__cut.open(o.cut).then(() => { if (turn !== mine) return q('#popCut')?.classList.remove('on'); press(1, `#cutdots [data-i="${o.step || 0}"]`); w.dispatchEvent(new w.Event('resize')); });
+    else used = K.more(S, o, d, id);
+    d.body.classList.toggle('labs', !!o.labs); w.dispatchEvent(new w.Event('resize'));
+  };
+}
+const kind = frame => frame.contentWindow.location.pathname.split('/').at(-2);
+window.SchoolShow = {
+  ready(frame) { const w = frame.contentWindow, k = kind(frame), base = w.__sim && w.CaseWalk && w.CellView && !frame.contentDocument.querySelector('#load')?.offsetParent;
+    return !!(base && (k !== 'heart' || (w.__sim.cur && w.__cut && w.__hbox && w.__hs)) && (k !== 'lungs' || w.__sim.APP?.case) && (k !== 'renal' || w.__ready)); },
+  make: (frame, home) => kind(frame) === 'heart' ? heart(frame, home) : walker(frame, home, KINDS[kind(frame)]),
+};
+})();
