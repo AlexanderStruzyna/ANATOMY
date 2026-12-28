@@ -438,7 +438,7 @@ export const CASES = [
     view:'body', hl:[],
     find:['Loss of sympathetic tone above T6: vasodilation and unopposed vagal bradycardia', 'Warm, dry skin below the injury (unlike hemorrhagic shock)', 'Exclude bleeding first in trauma'],
     dx:['CT spine; FAST to exclude hemorrhage'],
-    mgmt:['Spinal precautions; fluids carefully', 'Vasopressor with chronotropy (norepinephrine), atropine or pacing for bradycardia', 'MAP 85–90 for 7 days is often targeted for cord perfusion'],
+    mgmt:['Spinal precautions; fluids carefully', 'Vasopressor with chronotropy (norepinephrine), atropine or pacing for bradycardia', 'MAP at least 75 to 80 and no higher than 90 to 95 mmHg for 3 to 7 days, for cord perfusion'],
     pearl:'Hypotension with bradycardia in trauma: think neurogenic, but find the bleeding first.',
     tx:{steps:[['ocs'], ['echo'], ['fluids'], ['atropine'], ['norepi']], harm:{esmolol:'Worsens bradycardia and hypotension.'}}},
   {id:'anaph', g:'Shock states', n:'Anaphylactic shock', sum:'Hives, wheeze and collapse after IV antibiotic.',

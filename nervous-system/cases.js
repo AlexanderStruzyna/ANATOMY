@@ -16,7 +16,7 @@ export const GROUPS = [['rad', 'Radiculopathy (nerve roots)'], ['sci', 'Spinal c
 
 // treatment and test catalogue for the Treat tab
 export const TX = {
-  smr:'Spinal motion restriction: collar, log roll, flat', mri:'Urgent MRI of the whole spine', ct:'CT of the spine', ctP:'CT of the abdomen and pelvis', ctHip:'CT of the hip after reduction', map:'MAP goal 85 to 90 mmHg for 7 days (fluids, then norepinephrine)',
+  smr:'Spinal motion restriction: collar, log roll, flat', mri:'Urgent MRI of the whole spine', ct:'CT of the spine', ctP:'CT of the abdomen and pelvis', ctHip:'CT of the hip after reduction', map:'MAP goal at least 75 to 80 and no higher than 90 to 95 mmHg for 3 to 7 days (fluids, then norepinephrine)',
   atro:'Atropine or pacing for symptomatic bradycardia', vc:'Serial vital capacity and NIF', intub:'Early elective intubation', decomp:'Urgent surgical decompression and stabilization (within 24 h)',
   mp:'High-dose methylprednisolone (NASCIS protocol)', dex:'Dexamethasone 16 mg/day with PPI', rt:'Radiotherapy (oncology)', abx:'IV antibiotics after cultures (vancomycin + ceftriaxone or cefepime)', rev:'Stop and reverse anticoagulation',
   cath:'Bladder scan, then indwelling catheter', ivig:'IVIG 0.4 g/kg/day for 5 days', plex:'Plasma exchange (5 exchanges)', steroidG:'Corticosteroids for GBS', dvt:'DVT prophylaxis (LMWH) and compression',
@@ -87,7 +87,7 @@ export const CASES = [
     tx:{steps:['smr', 'intub', 'map', 'ct', 'mri', 'decomp'], ok:['atro', 'cath', 'dvt', 'turn', 'ecg', 'rehab'], harm:['mp', 'sux']}, q:[{q:'Which roots supply the diaphragm?', a:['C1-C2', 'C3-C5', 'C5-C7', 'T1-T6'], c:1, why:'The phrenic nerve is C3, C4 and C5.'}]}),
   C('sci_c5', 'sci', 'C5 complete spinal cord injury', {sum:'Shoulder shrug and some elbow flexion; no wrist extension', story:'A 31-year-old motorcyclist has a C5 burst fracture. He shrugs and bends the elbows weakly but cannot extend the wrists. Sensation stops at the shoulders.',
     les:[{type:'cord', level:'C5', syn:'complete'}], phase:'acute', view:'spine', cut:1,
-    key:['Neurological level = lowest segment with normal sensation and antigravity (3/5) power when the level above is 5/5.', 'C5: deltoid and biceps work (diaphragm intact but intercostals are not: vital capacity may halve; watch for fatigue over days 2 to 5).', 'Maintain MAP 85 to 90 mmHg for 7 days, early decompression within 24 hours.'],
+    key:['Neurological level = lowest segment with normal sensation and antigravity (3/5) power when the level above is 5/5.', 'C5: deltoid and biceps work (diaphragm intact but intercostals are not: vital capacity may halve; watch for fatigue over days 2 to 5).', 'Maintain MAP at least 75 to 80 and no higher than 90 to 95 mmHg for 3 to 7 days, early decompression within 24 hours.'],
     tx:{steps:['smr', 'vc', 'map', 'ct', 'mri', 'decomp'], ok:['intub', 'atro', 'cath', 'dvt', 'turn', 'bowel', 'ecg', 'rehab'], harm:['mp']}, q:[{q:'Why does a C5 patient need serial vital capacity checks?', a:['Phrenic nerve injury', 'Intercostal and abdominal paralysis causes fatigue as secretions build', 'Aspiration only', 'Sedation'], c:1, why:'Diaphragm works but accessory and expiratory muscles are lost; ascending edema can climb 1-2 levels.'}]}),
   C('sci_c6', 'sci', 'C6 complete spinal cord injury', {sum:'Wrist extension works: tenodesis grip', story:'A 19-year-old rugby player has a C6 level. He extends the wrists, which passively closes his fingers.',
     les:[{type:'cord', level:'C6', syn:'complete'}], phase:'chronic', view:'arm',

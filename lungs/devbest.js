@@ -21,7 +21,7 @@ const SPEC = {
     fit:() => [LM.ics5[s].clone().add(V(s ? 8 : -8, -4, 2)), LM.apex[s], LM.ics5[s].clone().add(V(0, -6, 0)), LM.hilum[s]],
     lab:g => [['5th intercostal space', LM.ics5[s]], ['Tip toward the apex', () => g.userData.tip], ['Lung apex', LM.apex[s].clone().add(V(0, 1.5, 0))], ['Hilum (lung root)', LM.hilum[s]], ['To the drain bottle', LM.ics5[s].clone().add(V(s ? 7 : -7, -3, 2))]], flow:'drain', side:s}),
   needle: s => ({t:'Needle decompression (' + (s ? 'left' : 'right') + ')', g:'needle' + s, dir:[s ? 0.35 : -0.35, 0.05, 1], lay:{ribs:true}, see:true,
-    note:'2nd space mid-clavicular line (or 4th–5th mid-axillary); a bridge to a chest drain',
+    note:'Adults: 4th or 5th space just in front of the mid-axillary line; the 2nd space mid-clavicular line shown here is the alternative. A bridge to a chest drain',
     fit:() => [LM.ics2[s].clone().add(V(0, 0, 5)), LM.apex[s], LM.hilum[s], LM.carina],
     lab:() => [['2nd intercostal space', LM.ics2[s]], ['Air escaping', LM.ics2[s].clone().add(V(0, 0.4, 5.5))], ['Lung apex', LM.apex[s]], ['Hilum', LM.hilum[s]]], flow:'air-out', side:s}),
   cvc: () => ({t:'Central line (right IJ)', g:'cvc', dir:[-0.35, 0.12, 1], lay:{ribs:true, heart:true}, see:true,

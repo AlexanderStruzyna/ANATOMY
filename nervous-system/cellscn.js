@@ -79,7 +79,7 @@ S.push({id: 'cord-organ', sim: 'nervous-system', lv: 'Organ', title: 'Cutaway: s
     {t: 'Primary injury', d: 'A burst fracture or dislocation crushes the cord. Axons tear and small vessels in the gray matter rupture: hemorrhage starts in the center, where the gray matter is.'},
     {t: 'Secondary injury: swelling and ischemia', d: 'Over hours, edema, loss of autoregulation, low blood pressure, glutamate and inflammation spread the damage outward and up and down the cord. This is the part that can still be limited.'},
     {t: 'Neurogenic shock', d: 'Injury above about T6 cuts sympathetic outflow: vessels relax (hypotension) and unopposed vagal tone slows the heart (bradycardia). Skin stays warm and dry, unlike hemorrhagic shock.'}],
-  tx: {on: 'Protect the cord (MAP 85–90, immobilize, decompress)', d: 'Keep the spine still, give fluid then norepinephrine to hold MAP around 85–90 mmHg for the first days, treat bradycardia (atropine, pacing), avoid hypoxia, and decompress surgically when indicated. Better perfusion limits the spread of secondary injury.', at: 1},
+  tx: {on: 'Protect the cord (MAP 75–95, immobilize, decompress)', d: 'Keep the spine still, give fluid then norepinephrine to hold MAP at least 75 to 80 and no higher than 90 to 95 mmHg for the first 3 to 7 days, treat bradycardia (atropine, pacing), avoid hypoxia, and decompress surgically when indicated. Better perfusion limits the spread of secondary injury.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#121418', '#040506');
     const inj = G.on(1), sec = G.on(2) * (1 - G.tx * .6), ns = G.on(3) * (1 - G.tx * .7);
     const cx = 400, cy = 300;
