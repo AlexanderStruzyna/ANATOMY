@@ -1,12 +1,12 @@
 // Quiz mode: questions in four tracks (anatomy, pathophysiology, bedside care, acute care), built from the 212 scenarios, the
 // muscle cards, the drawn nerves, vessels and ligaments, and a hand-written core bank. One question at a time with
 // instant feedback, a rationale for every option, scores by track and body region, and retry of missed questions.
-import * as C from './core.js?v=490';
-import * as FX from './fx.js?v=561';
-import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=561';
-import {INFO} from './anatomy.js?v=282';
-import {STRUCT} from './struct.js?v=490';
-import {BANK} from './quizbank.js?v=490';
+import * as C from './core.js?v=626';
+import * as FX from './fx.js?v=626';
+import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=626';
+import {INFO} from './anatomy.js?v=626';
+import {STRUCT} from './struct.js?v=626';
+import {BANK} from './quizbank.js?v=626';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
 export const TRACKS = {anat:'Anatomy (med school)', patho:'Pathophysiology', nurse:'Bedside care', crit:'Acute care and management'};
@@ -15,9 +15,11 @@ export const TRACKS = {anat:'Anatomy (med school)', patho:'Pathophysiology', nur
 function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function rng(seed) { let a = hash(String(seed)); return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const shuffle = (arr, r = Math.random) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const words = s => new Set(String(s).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3).map(w => w.slice(0, 6)));
+// the same few hundred texts are compared with each other many thousands of times, so each is split into words (and tidied) once
+const WORDS = new Map(), CLEAN = new Map();
+const words = s => { s = String(s); let w = WORDS.get(s); if (!w) { w = new Set(s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3).map(w => w.slice(0, 6))); WORDS.set(s, w); } return w; };
 function overlap(a, b) { const A = words(a), B = words(b); if (!A.size || !B.size) return 0; let n = 0; for (const w of A) if (B.has(w)) n++; return n / Math.min(A.size, B.size); }
-const clean = s => String(s).trim().replace(/\s+/g, ' ').replace(/([^.?!])$/, '$1.');
+const clean = s => { s = String(s); let c = CLEAN.get(s); if (c === undefined) { c = s.trim().replace(/\s+/g, ' ').replace(/([^.?!])$/, '$1.'); CLEAN.set(s, c); } return c; };
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const lc = s => /^[A-Z][a-z]/.test(s) && !/^(ACL|PCL|MCL|LCL|TFCC|SLAP|Achilles|Lisfranc|Jones|Colles|Smith|Bennett|Monteggia|Galeazzi|Maisonneuve|Chance|Jefferson|Perthes|Paget|Ewing|Charcot|Kienb|Osgood|Sever|Baker|Morton|Dupuytren|De Quervain|Salter|Le Fort|Down|Marfan|Ehlers|Duchenne|Erb|Gout|Weber|Pilon|Hangman|Clay|Boxer|Gamekeeper|Mallet|Jersey|Turf)/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s;
 
@@ -290,14 +292,14 @@ function mount() {
 @media (max-width:420px){.tabs .tab{font-size:14px;padding:10px 2px}}`;
   document.head.appendChild(st);
   // tab switching (ui.js wires the existing tabs; this one joins them)
-  b.onclick = () => { document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t === b)); document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p === pane)); try { localStorage.setItem('msk.tab', 'pQ'); } catch (e) {} };
+  let drawn = false;
+  b.onclick = () => { if (!drawn) { drawn = true; renderSetup(); } document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t === b)); document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p === pane)); try { localStorage.setItem('msk.tab', 'pQ'); } catch (e) {} };
   tabs.querySelectorAll('.tab').forEach(t => { if (t !== b) t.addEventListener('click', () => { b.setAttribute('aria-selected', 'false'); pane.classList.remove('on'); }); });
   // keyboard: 1 to 4 or A to D answers, Enter moves on
   addEventListener('keydown', e => { if (!pane.classList.contains('on') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
     const k = e.key.toUpperCase(), i = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'ABCD'.indexOf(k);
     if (i >= 0 && k.length === 1 && pane.querySelector(`[data-qo="${i}"]:not(:disabled)`)) { e.preventDefault(); answer(i); }
     else if (e.key === 'Enter' && $('#qzNext') && document.activeElement?.id !== 'qzNext') { e.preventDefault(); $('#qzNext').click(); } });
-  renderSetup();
   let t0 = null; try { t0 = localStorage.getItem('msk.tab'); } catch (e) {}
   if (t0 === 'pQ') b.click();
 }

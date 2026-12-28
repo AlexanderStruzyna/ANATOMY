@@ -2,9 +2,9 @@
 // The strip and the heart run from the same beat list (rhythm.js), so tapping a beat freezes the strip and replays that one
 // beat slowly on the heart. Three ways to use it: Learn (library), Read it (five guided steps), Name it (scored practice).
 // Files: ekgrhythms.js (rhythms, criteria, treatment), ekg3d.js (marks on the heart). Opens from the 📈 EKG tab or ?ekg=<rhythm id>.
-import {Engine, EXTRA} from './rhythm.js?v=615';
-import {EKG, BY, GROUPS, LEVEL, STEPS} from './ekgrhythms.js?v=615';
-import * as H3 from './ekg3d.js?v=615';
+import {Engine, EXTRA} from './rhythm.js?v=626';
+import {EKG, BY, GROUPS, LEVEL, STEPS} from './ekgrhythms.js?v=626';
+import * as H3 from './ekg3d.js?v=626';
 
 const $ = s => document.querySelector(s);
 const el = (tag, a, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(a || {})) { if (k === 'on') for (const [n, f] of Object.entries(v)) e.addEventListener(n, f); else if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v); }

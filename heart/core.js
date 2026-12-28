@@ -1,7 +1,7 @@
 // Core viewer: loads the BodyParts3D heart meshes, builds realistic materials, beats the heart with a
 // shared vertex-shader deformation field, and renders solid (stencil-capped) cutaways.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=615';
+import {OrbitControls} from './OrbitControls.js?v=626';
 export {THREE};
 
 export const LAYERS = [
@@ -193,7 +193,7 @@ export async function init(stage, onProgress) {
   renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, stencil:true, powerPreference:'high-performance'});
   if (!renderer.getContext()) throw new Error('WebGL is not available in this browser');
   renderer.debug.onShaderError = (gl, prog, vs, fs) => { const log = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || ''); emit('error', 'Graphics shader failed: ' + log.slice(0, 300)); };
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=615').then(m => m.tune(renderer, redraw)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=626').then(m => m.tune(renderer, redraw)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   renderer.localClippingEnabled = true;
   stage.prepend(renderer.domElement);
@@ -246,7 +246,7 @@ export async function init(stage, onProgress) {
 
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=615')).unpackMesh('heart.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=626')).unpackMesh('heart.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   // 1) the raw .bin (GitHub Pages, local); only trusted if it is exactly the expected size
   try {
     const res = await fetch('heart.bin?v=3');
@@ -432,11 +432,17 @@ export function moveCut(d) { S.cut.d = d; clipPlane.constant = d; placeCaps(); }
 // do the slow one-time work (cut-face fields, see-through and cut shaders) quietly after loading, not on the first tap
 export function warm() {
   const idle = window.requestIdleCallback ? f => requestIdleCallback(f, {timeout:4000}) : f => setTimeout(f, 200);
-  idle(() => { if (!distTex) buildDistTex(); idle(() => { if (!vesTex) buildVesTex(); idle(() => {
-    const ms = SEEM.map(k => MATS[k]).filter(Boolean), was = ms.map(m => [m.transparent, m.depthWrite]); if (S.see) return;
-    ms.forEach(m => { m.transparent = true; m.depthWrite = false; m.needsUpdate = true; }); try { renderer.compile(scene, camera); } catch (e) {}
-    ms.forEach((m, i) => { m.transparent = was[i][0]; m.depthWrite = was[i][1]; m.needsUpdate = true; });
-  }); }); });
+  // the two cut-face fields are worked out off the main thread (0.4 s each, which froze the turning heart twice just after it
+  // opened); a cut made before they arrive builds them at once, as before
+  idle(() => {
+    if (!distTex) fieldLater(distIn(), d => { if (distTex) return; if (d) distTex = fieldTex(d); else idle(() => { if (!distTex) buildDistTex(); }); });
+    if (!vesTex) fieldLater(vesIn(), d => { if (vesTex) return; if (d) vesTex = fieldTex(d); else idle(() => { if (!vesTex) buildVesTex(); }); });
+    idle(() => {
+      const ms = SEEM.map(k => MATS[k]).filter(Boolean), was = ms.map(m => [m.transparent, m.depthWrite]); if (S.see) return;
+      ms.forEach(m => { m.transparent = true; m.depthWrite = false; m.needsUpdate = true; }); try { renderer.compile(scene, camera); } catch (e) {}
+      ms.forEach((m, i) => { m.transparent = was[i][0]; m.depthWrite = was[i][1]; m.needsUpdate = true; });
+    });
+  });
 }
 const SEEM = ['wall', 'pap', 'aorta', 'cava', 'pa', 'pv'];
 // Cut faces of the heart wall: a 3D distance field to the wall surfaces (built once on the first cut) tells the cap how far
@@ -444,7 +450,7 @@ const SEEM = ['wall', 'pap', 'aorta', 'cava', 'pa', 'pv'];
 // The cap shader turns that into a thin glistening endocardium, trabeculated inner muscle, mid-wall fibres running around the
 // LV, and a band of yellow epicardial fat where the surface has fat. It undoes the beat's deformation so the bands stay put.
 let distTex = null; const DLO = new THREE.Vector3(-6.4, -6.4, -6.4), DSZ = 12.8, DN = 96;
-function buildDistTex() {
+function distIn() {
   const P = [], F = [], O = [], cs = ['cRA', 'cRV', 'cLA', 'cLV'].map(k => U[k].value);
   for (const m of S.meshes) { const c = m.userData.cat; if (c !== 'wall' && c !== 'pap') continue;
     const g = m.geometry, pos = g.attributes.position, nor = g.attributes.normal, aw = g.attributes.aw;
@@ -453,39 +459,59 @@ function buildDistTex() {
         const cc = cs[best]; outer = nor.getX(i) * (x - cc.x) + nor.getY(i) * (y - cc.y) + nor.getZ(i) * (z - cc.z) > 0 ? 1 : 0;
         if (S.outer && pos.count >> 3 < S.outer.length) outer = S.outer[i >> 3] >> (i & 7) & 1; fat = outer ? aw.getZ(i) : 0; }
       P.push(x, y, z); F.push(fat); O.push(outer); } }
-  distTex = makeField(P, F, O);
+  return [P, F, O];
 }
-function makeField(P, F, O) {
-  const N = DN, vs = DSZ / N, ids = new Int32Array(N * N * N).fill(-1), dist = new Float32Array(N * N * N).fill(1e9);
-  const at = (ix, iy, iz) => (iz * N + iy) * N + ix, cx = i => DLO.x + (i + 0.5) * vs;
-  const nP = P.length / 3;
-  for (let k = 0; k < nP; k++) { const x = P[3 * k], y = P[3 * k + 1], z = P[3 * k + 2], ix = Math.floor((x - DLO.x) / vs), iy = Math.floor((y - DLO.y) / vs), iz = Math.floor((z - DLO.z) / vs);
-    for (let dz = -1; dz <= 1; dz++) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const a = ix + dx, b = iy + dy, c = iz + dz; if (a < 0 || b < 0 || c < 0 || a >= N || b >= N || c >= N) continue;
-      const d = (cx(a) - x) ** 2 + (DLO.y + (b + 0.5) * vs - y) ** 2 + (DLO.z + (c + 0.5) * vs - z) ** 2, j = at(a, b, c); if (d < dist[j]) { dist[j] = d; ids[j] = k; } } }
+function buildDistTex() { distTex = makeField(...distIn()); }
+// Plain loops over flat arrays and nothing from outside the function: it is 885,000 cells times 13 neighbors, twice, and the
+// same text also runs in a worker (fieldLater), so the page does not freeze while it is worked out.
+function fieldData(P, F, O, N, SZ, lx, ly, lz) {
+  const N2 = N * N, N3 = N2 * N, vs = SZ / N, ids = new Int32Array(N3).fill(-1), dist = new Float32Array(N3).fill(1e9), nP = P.length / 3;
+  for (let k = 0; k < nP; k++) { const x = P[3 * k], y = P[3 * k + 1], z = P[3 * k + 2], ix = Math.floor((x - lx) / vs), iy = Math.floor((y - ly) / vs), iz = Math.floor((z - lz) / vs);
+    for (let dz = -1; dz <= 1; dz++) { const c = iz + dz; if (c < 0 || c >= N) continue; const ez = lz + (c + 0.5) * vs - z;
+      for (let dy = -1; dy <= 1; dy++) { const b = iy + dy; if (b < 0 || b >= N) continue; const ey = ly + (b + 0.5) * vs - y;
+        for (let dx = -1; dx <= 1; dx++) { const a = ix + dx; if (a < 0 || a >= N) continue; const ex = lx + (a + 0.5) * vs - x;
+          const d = ex * ex + ey * ey + ez * ez, j = (c * N + b) * N + a; if (d < dist[j]) { dist[j] = d; ids[j] = k; } } } } }
   // two sweeps carrying the nearest surface point (a vector distance transform), limited to a band near the wall
-  const NB = [[-1,0,0],[0,-1,0],[0,0,-1],[-1,-1,0],[1,-1,0],[-1,0,-1],[1,0,-1],[0,-1,-1],[0,1,-1],[-1,-1,-1],[1,-1,-1],[-1,1,-1],[1,1,-1]], LIM = 1.1 * 1.1;
+  const NB = new Int8Array([-1,0,0, 0,-1,0, 0,0,-1, -1,-1,0, 1,-1,0, -1,0,-1, 1,0,-1, 0,-1,-1, 0,1,-1, -1,-1,-1, 1,-1,-1, -1,1,-1, 1,1,-1]), LIM = 1.1 * 1.1;
   const sweep = sgn => { const r0 = sgn > 0 ? 0 : N - 1, r1 = sgn > 0 ? N : -1;
-    for (let z = r0; z !== r1; z += sgn) for (let y = r0; y !== r1; y += sgn) for (let x = r0; x !== r1; x += sgn) { const j = at(x, y, z); let bd = dist[j], bi = ids[j];
-      const px = cx(x), py = DLO.y + (y + 0.5) * vs, pz = DLO.z + (z + 0.5) * vs;
-      for (const [a, b, c] of NB) { const X = x + a * sgn, Y = y + b * sgn, Z = z + c * sgn; if (X < 0 || Y < 0 || Z < 0 || X >= N || Y >= N || Z >= N) continue;
-        const k = ids[at(X, Y, Z)]; if (k < 0 || k === bi) continue; const d = (P[3 * k] - px) ** 2 + (P[3 * k + 1] - py) ** 2 + (P[3 * k + 2] - pz) ** 2; if (d < bd && d < LIM) { bd = d; bi = k; } }
-      dist[j] = bd; ids[j] = bi; } };
+    for (let z = r0; z !== r1; z += sgn) { const pz = lz + (z + 0.5) * vs;
+      for (let y = r0; y !== r1; y += sgn) { const py = ly + (y + 0.5) * vs;
+        for (let x = r0; x !== r1; x += sgn) { const j = (z * N + y) * N + x, px = lx + (x + 0.5) * vs; let bd = dist[j], bi = ids[j];
+          for (let q = 0; q < 39; q += 3) { const X = x + NB[q] * sgn, Y = y + NB[q + 1] * sgn, Z = z + NB[q + 2] * sgn; if (X < 0 || Y < 0 || Z < 0 || X >= N || Y >= N || Z >= N) continue;
+            const k = ids[(Z * N + Y) * N + X]; if (k < 0 || k === bi) continue;
+            const ex = P[3 * k] - px, ey = P[3 * k + 1] - py, ez = P[3 * k + 2] - pz, d = ex * ex + ey * ey + ez * ez; if (d < bd && d < LIM) { bd = d; bi = k; } }
+          dist[j] = bd; ids[j] = bi; } } } };
   sweep(1); sweep(-1);
-  const data = new Uint8Array(N * N * N * 4);
-  for (let j = 0; j < N * N * N; j++) { const k = ids[j], d = k < 0 ? 1 : Math.min(1, Math.sqrt(dist[j]) / 0.9);
+  const data = new Uint8Array(N3 * 4);
+  for (let j = 0; j < N3; j++) { const k = ids[j], d = k < 0 ? 1 : Math.min(1, Math.sqrt(dist[j]) / 0.9);
     data[4 * j] = d * 255; data[4 * j + 1] = k < 0 ? 0 : F[k] * 255; data[4 * j + 2] = k < 0 ? 0 : O[k] * 255; data[4 * j + 3] = 255; }
   // soften the inner/outer and fat flags between neighbouring cells, so the cut face has smooth bands and not little squares
-  for (const c of [1, 2]) for (const st of [4, 4 * N, 4 * N * N]) for (let pass = 0; pass < 2; pass++) { const src = data.slice(); for (let i = st + c; i < data.length - st; i += 4) data[i] = (src[i - st] + 2 * src[i] + src[i + st]) >> 2; }
+  const src = new Uint8Array(data.length);
+  for (const c of [1, 2]) for (const st of [4, 4 * N, 4 * N2]) for (let pass = 0; pass < 2; pass++) { src.set(data); for (let i = st + c, n = data.length - st; i < n; i += 4) data[i] = (src[i - st] + 2 * src[i] + src[i + st]) >> 2; }
+  return data;
+}
+function fieldTex(data) { const N = DN;
   const t = new THREE.Data3DTexture(data, N, N, N); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType;
   t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = t.wrapR = THREE.ClampToEdgeWrapping; t.unpackAlignment = 1; t.needsUpdate = true; return t;
 }
+function makeField(P, F, O) { return fieldTex(fieldData(P, F, O, DN, DSZ, DLO.x, DLO.y, DLO.z)); }
+// the same field worked out in a worker; done(null) where a worker cannot be started, and the caller then builds it the old way
+function fieldLater(a, done) { let w = null, url = '';
+  const end = d => { try { if (w) w.terminate(); if (url) URL.revokeObjectURL(url); } catch (e) {} const f = done; done = null; if (f) f(d); };
+  try { url = URL.createObjectURL(new Blob(['onmessage = e => { const m = e.data, d = (' + fieldData.toString() + ')(m.P, m.F, m.O, m.N, m.S, m.x, m.y, m.z); postMessage(d, [d.buffer]); };'], {type:'text/javascript'}));
+    w = new Worker(url); w.onmessage = e => end(e.data instanceof Uint8Array && e.data.length === DN * DN * DN * 4 ? e.data : null); w.onerror = () => end(null);
+    const P = new Float64Array(a[0]), F = new Float64Array(a[1]), O = new Uint8Array(a[2]);
+    w.postMessage({P, F, O, N:DN, S:DSZ, x:DLO.x, y:DLO.y, z:DLO.z}, [P.buffer, F.buffer, O.buffer]);
+  } catch (e) { end(null); }
+}
 // vessels: distance to the nearest vessel surface, and whether it is an artery (thick pale wall) or a vein (thin wall)
 let vesTex = null; const VES = new Set(['aorta', 'pa', 'pv', 'cava', 'cor', 'vein', 'patree', 'pvtree']), ART = new Set(['aorta', 'pa', 'cor', 'patree']);
-function buildVesTex() { const P = [], F = [], O = [];
+function vesIn() { const P = [], F = [], O = [];
   for (const m of S.meshes) { const c = m.userData.cat; if (!VES.has(c)) continue; const pos = m.geometry.attributes.position;
     for (let i = 0; i < pos.count; i++) { P.push(pos.getX(i), pos.getY(i), pos.getZ(i)); F.push(ART.has(c) ? 1 : 0); O.push(1); } }
-  vesTex = makeField(P, F, O);
+  return [P, F, O];
 }
+function buildVesTex() { vesTex = makeField(...vesIn()); }
 const CAPFRAG = INFARCT + `uniform vec4 uInf;
 float ch(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
 float cn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
