@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Tissue surfaces: test bench</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Developer page (not shipped): every tissue of ../../real3d.js on simple shapes, lit like the simulators.
+     Open through a local server: tools/tex/bench.html   ?r3d=0 shows the plain materials, ?k=muscle,bone picks tissues. -->
+<script src="../../lite.js"></script><script src="../../real3d.js" data-three="../../heart/three.module.min.js"></script>
+<style>html,body{margin:0;height:100%;background:#0b0f14;color:#cfd8e0;font:13px system-ui,sans-serif}canvas{display:block;width:100vw;height:100vh}#lab div{position:absolute;transform:translate(-50%,0);text-shadow:0 1px 3px #000;pointer-events:none}</style>
+</head><body><canvas id="cv"></canvas><div id="lab"></div>
+<script type="module">
+import * as THREE from '../../heart/three.module.min.js';
+import {OrbitControls} from '../../heart/OrbitControls.js';
+// category word the simulators use, typical base color, shape
+const ALL = [
+  ['muscle', 'muscle', 0xa2463c, 'belly'], ['tendon', 'lig', 0xdfe9ec, 'belly'], ['bone', 'bone', 0xe3d8c0, 'bone'], ['tooth', 'tooth', 0xf3ecd8, 'ball'],
+  ['cartilage', 'cart', 0xb5c2bc, 'ball'], ['fat', 'pfat', 0xf2d27a, 'ball'], ['organ', 'liver', 0x7d3326, 'ball'], ['gland', 'gland', 0xd99aa6, 'ball'],
+  ['gut', 'eso', 0xd9a08a, 'tube'], ['mucosa', 'vulva', 0xd98d8a, 'ball'], ['brain', 'brain', 0xe6b3bb, 'ball'], ['vessel', 'art', 0xb42318, 'tube'],
+  ['vein', 'vein', 0x3d3a8a, 'tube'], ['nerve', 'nerve', 0xf2e08a, 'thin'], ['skin', 'skin', 0xd9a88c, 'ball'], ['lung', 'lung', 0xe8a0a8, 'ball'],
+  ['membrane', 'peri', 0xe9d9b0, 'ball'], ['valve', 'valve', 0xeadcc4, 'ball'], ['heart', 'heart', 0x8e2a26, 'ball'], ['clot', 'x', 0x5b0a0c, 'ball']];
+const q = new URLSearchParams(location.search), pick = q.get('k') ? q.get('k').split(',') : null, LIST = pick ? ALL.filter(a => pick.includes(a[0])) : ALL;
+const cv = document.getElementById('cv'), renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0f14);
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 2000), controls = new OrbitControls(camera, cv);
+// the simulators' usual light: sky and ground, a key from the upper left front, two fills, a studio room for reflections
+scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3f4a, 0.75));
+const key = new THREE.DirectionalLight(0xfff4e6, 1.7); key.position.set(-40, 70, 90); scene.add(key);
+const f1 = new THREE.DirectionalLight(0xdde8ff, 0.9); f1.position.set(70, 20, 40); scene.add(f1);
+const f2 = new THREE.DirectionalLight(0xffffff, 0.7); f2.position.set(0, -30, -80); scene.add(f2);
+{ const pm = new THREE.PMREMGenerator(renderer), rs = new THREE.Scene(); rs.background = new THREE.Color(0x30363e);
+  const box = (c, i, p, s) => { const m = new THREE.Mesh(new THREE.BoxGeometry(...s), new THREE.MeshBasicMaterial({color: new THREE.Color(c).multiplyScalar(i)})); m.position.set(...p); rs.add(m); };
+  box(0xffffff, 6, [-6, 8, 6], [6, 0.2, 6]); box(0xcfe0ff, 3, [9, 2, 2], [0.2, 5, 5]); box(0xffe6cc, 1.5, [0, -8, 0], [12, 0.2, 12]);
+  scene.environment = pm.fromScene(rs, 0.04).texture; }
+const cols = Math.min(LIST.length, pick ? 4 : 7), rows = Math.ceil(LIST.length / cols), GAP = 17, lab = document.getElementById('lab'), items = [];
+function shape(kind) {
+  if (kind === 'belly') { const g = new THREE.SphereGeometry(4, 96, 64); g.scale(0.8, 1.7, 0.7); g.rotateZ(0.35); return g; }
+  if (kind === 'bone') { const g = new THREE.CapsuleGeometry(2.2, 8, 24, 64); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), k = 1 + 0.55 * Math.pow(Math.abs(y) / 6.2, 3); p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } g.computeVertexNormals(); return g; }
+  if (kind === 'tube' || kind === 'thin') { const c = new THREE.CatmullRomCurve3([[-6, -5, 0], [-2, -1, 2], [0, 3, -1], [3, 1, 1], [6, 5, 0]].map(v => new THREE.Vector3(...v))); return new THREE.TubeGeometry(c, 160, kind === 'thin' ? 0.7 : 1.8, 40, false); }
+  const g = new THREE.SphereGeometry(5.5, 128, 96), p = g.attributes.position, v = new THREE.Vector3();   // a lumpy ball
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = 1 + 0.07 * Math.sin(v.x * 0.9 + 1) * Math.cos(v.y * 1.1) + 0.05 * Math.sin(v.z * 1.7 + v.x); v.multiplyScalar(k); p.setXYZ(i, v.x, v.y, v.z); }
+  g.computeVertexNormals(); return g;
+}
+LIST.forEach((a, i) => {
+  const m = new THREE.Mesh(shape(a[3]), new THREE.MeshPhysicalMaterial({color: a[2], roughness: 0.5, metalness: 0, side: THREE.DoubleSide, transparent: i % 2 === 0, opacity: 1}));
+  m.userData.cat = a[1]; m.userData.name = a[0] === 'clot' ? 'Clot' : a[0] + ' sample';
+  m.position.set((i % cols - (cols - 1) / 2) * GAP, ((rows - 1) / 2 - Math.floor(i / cols)) * GAP, 0); scene.add(m);
+  const d = document.createElement('div'); d.textContent = a[0]; lab.appendChild(d); items.push([m, d]);
+});
+window.__X3D = {THREE, scene, camera, controls, renderer, redraw: null};
+function size() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; const need = Math.max(rows * GAP / 2 / Math.tan(camera.fov * Math.PI / 360), cols * GAP / 2 / Math.tan(camera.fov * Math.PI / 360) / camera.aspect); camera.position.set(0, 0, need * 1.02 * (+q.get('far') || 1)); camera.updateProjectionMatrix(); controls.update(); }
+addEventListener('resize', size); size();
+const v = new THREE.Vector3();
+(function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera);
+  for (const [m, d] of items) { v.copy(m.position); v.y -= GAP * 0.42; v.project(camera); d.style.left = (v.x * 0.5 + 0.5) * innerWidth + 'px'; d.style.top = (-v.y * 0.5 + 0.5) * innerHeight + 'px'; } })();
+</script></body></html>
