@@ -37,6 +37,12 @@ export default {
   },
 };
 
+/** Where someone starts: learners whose organization has modules on their classes, everyone else on the simulators. */
+async function home(user) {
+  const m = await env.DB.prepare("SELECT 1 FROM user u JOIN module m ON m.orgId = u.orgId WHERE u.id = ? AND u.role != 'admin' LIMIT 1").bind(user.id).first();
+  return m ? '/welcome/classes' : '/';
+}
+
 async function handle(request) {
   if (!env.AUTH_SECRET || env.AUTH_SECRET.length < 32) return say('Sign-in is not set up yet.', 503);
   const url = new URL(request.url), path = url.pathname;
@@ -45,7 +51,7 @@ async function handle(request) {
 
   const wantsPage = request.headers.get('sec-fetch-mode') === 'navigate' || (request.headers.get('accept') || '').includes('text/html');
   if (OPEN.has(path)) {
-    if (path === '/welcome/' && await session(request)) return go('/');
+    const u = path === '/welcome/' && await session(request); if (u) return go(await home(u));
     return open(await env.ASSETS.fetch(request), path);
   }
   // pages are checked against the database every time; the many files behind a page may use a check up to a minute old
@@ -53,6 +59,10 @@ async function handle(request) {
   if (!me) {
     if (!wantsPage) return say('Please sign in.', 401);
     return go(path === '/' ? '/welcome/' : '/welcome/?next=' + encodeURIComponent(path + url.search));
+  }
+  // opening the site itself (typed, bookmarked, from a link elsewhere) starts on the first page; its own links to / always reach the simulators
+  if (path === '/' && !url.search && /^(none|same-site|cross-site)$/.test(request.headers.get('sec-fetch-site')) && request.headers.get('cache-control') !== 'max-age=0') {   // max-age=0: a reload
+    const h = await home(me); if (h !== '/') return go(h);
   }
   if (/^\/welcome\/people(\.html)?\/?$/.test(path) && me.role !== 'admin') return go('/');
   if (/^\/welcome\/(results|builder)(\.html)?\/?$/.test(path) && !await isStaff(me)) return go('/welcome/classes');
@@ -189,7 +199,7 @@ async function api(request, url, path) {
       await env.DB.prepare('DELETE FROM session WHERE userId = ?').bind(user.id).run();
       return say(`Access for ${over} has ended. Ask your school or workplace, or write to support@evbohealth.com.`, 403);
     }
-    const res = json({ ok: true });
+    const res = json({ ok: true, home: await home(user) });
     for (const c of r.headers.getSetCookie()) res.headers.append('set-cookie', c);
     return res;
   }
