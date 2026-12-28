@@ -16,7 +16,7 @@ function regionGeo(g, part, rid) {   // only the faces of one gut region (e.g. s
   RGEO.set(key, s); return s;
 }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=647';
+import {OrbitControls} from './OrbitControls.js?v=660';
 export {THREE};
 
 export const S = {hidden:new Set(), parts:[], meta:null, lm:{}, regions:[], layer:{}, listeners:{}, see:2, t:0, peri:0.6, fx:[], org:{}, hl:[], drawn:[], lesions:[], dev:{}, labels:[], segMode:false, cut:null};
@@ -138,7 +138,7 @@ function plainMat(kind, mat) {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvO = position;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vO; uniform float uJaund;' + NOISE)
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + ({
-        skin:'float n=fbm(vO*2.2); diffuseColor.rgb*=0.93+0.1*n; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93,0.78,0.3), uJaund*0.55);',
+        skin:'\n#ifdef R3D_TONE\nfloat n=0.5;\n#else\nfloat n=fbm(vO*2.2);\n#endif\ndiffuseColor.rgb*=0.93+0.1*n; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93,0.78,0.3), uJaund*0.55);',
         eye:'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95,0.85,0.3), uJaund*0.8);',
         bone:'float g=fbm(vO*4.0); diffuseColor.rgb*=0.9+0.14*g;',
         muscle:'float s = 0.85+0.25*vn(vO*vec3(14.0,2.0,14.0)); diffuseColor.rgb*=s;'}[kind] || ''));
@@ -202,7 +202,7 @@ const SEGCOL = [[0, 0, 0], [0.95, 0.45, 0.25], [0.2, 0.6, 0.95], [0.4, 0.85, 0.9
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=647').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=660').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -241,7 +241,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=3')).json(); S.meta = meta; S.lm = meta.lm; S.regions = meta.regions;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=647')).unpackMesh('gi.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=660')).unpackMesh('gi.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('gi.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }

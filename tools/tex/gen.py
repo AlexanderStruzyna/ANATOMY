@@ -255,18 +255,20 @@ def nerve(n=N, s=121):
     return C, H, O, 1.9
 
 def skin(n=N, s=131):
-    f1, f2, idm = cells(n, 38, s, 0.85)
-    line = smooth(0.0, 0.13, f2 - f1)                                    # the fine lines that cut skin into small fields
-    f1b, f2b, _ = cells(n, 11, s + 1, 0.9)
+    """5 cm of skin: fine lines that cut it into small fields, pores, slightly redder patches. Nothing in it may be as wide as
+    the picture itself, or the picture shows as a grid on the chest"""
+    f1, f2, idm = cells(n, 62, s, 0.85)
+    line = smooth(0.0, 0.13, f2 - f1)
+    f1b, f2b, _ = cells(n, 18, s + 1, 0.9)
     line2 = smooth(0.0, 0.07, f2b - f1b)
-    pore = smooth(0.12, 0.03, cells(n, 60, s + 2, 1.0)[0])
-    cloud = field(n, power(2.5, 1, 8), s + 3)
+    pore = smooth(0.12, 0.03, cells(n, 98, s + 2, 1.0)[0])
+    cloud = field(n, band(18, 9), s + 3)
     fine = field(n, band(120, 60), s + 4)
-    H = (line - 1) * 0.6 + (line2 - 1) * 0.5 - pore * 0.5 + cloud * 0.25 + fine * 0.05
-    blot = field(n, band(6, 4), s + 5)
-    lum = (line - 1) * 0.06 + (line2 - 1) * 0.05 - pore * 0.07 + cloud * 0.03 + fine * 0.008
-    C = tint(n, lum, warm=blot * 0.03, red=blot * 0.045 + cloud * 0.02)
-    O = smooth(0.8, 2.2, blot) * 0.6                                      # redder, better perfused patches
+    H = (line - 1) * 0.6 + (line2 - 1) * 0.5 - pore * 0.5 + cloud * 0.12 + fine * 0.05
+    blot = field(n, band(16, 9), s + 5)
+    lum = (line - 1) * 0.06 + (line2 - 1) * 0.05 - pore * 0.07 + cloud * 0.012 + fine * 0.008
+    C = tint(n, lum, warm=blot * 0.012, red=blot * 0.022 + cloud * 0.010)
+    O = smooth(0.8, 2.2, blot) * 0.35                                     # redder, better perfused patches
     return C, H, O, 2.2
 
 def lung(n=1024, s=141):

@@ -38,6 +38,22 @@
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) {} return null; }
   var ON = /[?&]r3d=1\b/.test(Q) ? true : !(/[?&]r3d=0\b/.test(Q) || ls('anat.r3d') === 'off' || ss('anat.r3d.err'));
+  var TOUCH = false; try { TOUCH = matchMedia('(pointer: coarse)').matches; } catch (e) {}
+  // A way back. The mark anat.r3d.try stands while the first pictures are drawn with windows and bundles (sections 8 and 9)
+  // and goes after a few good seconds, or when the page is left in the normal way. If it still stands when the same tab opens
+  // the simulator again, the graphics have died over it: for three days this device then does without those two (?r3d=1 ends that).
+  var TRY = 'anat.r3d.try:' + SIM, SAFE = (function () {
+    try {
+      var now = Date.now(), t = +sessionStorage.getItem(TRY) || 0; sessionStorage.removeItem(TRY);
+      if (/[?&]r3d=1\b/.test(Q)) localStorage.removeItem('anat.r3d.safe'); else if (t && now - t < 6e5) localStorage.setItem('anat.r3d.safe', String(now));
+      return now - (+localStorage.getItem('anat.r3d.safe') || 0) < 2592e5;
+    } catch (e) { return false; }
+  })();
+  function trial(r) {                                    // with the first picture; not in frames, where a page may end several simulators at once
+    if (trial.on || SAFE || W !== W.top) return; trial.on = true; var off = function () { try { sessionStorage.removeItem(TRY); } catch (e) {} };
+    try { sessionStorage.setItem(TRY, String(Date.now())); } catch (e) { return; }
+    W.addEventListener('pagehide', off); setTimeout(off, 12000);
+  }
   function lite() { return !!(W.__lite && W.__lite.on); }
   function look() { return ON && !lite(); }
 
@@ -63,7 +79,7 @@
     brain:     {t: 'brain',     cm: 5.0, n: 0.5,  c: 0.9,  o: 0.9,  c2: 0x9e1a1f, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.4],    cr: 0.22, cs: 0.4},
     vessel:    {t: 'vessel',    cm: 3.0, n: 0.8,  c: 1.0,  o: 0.3,  c2: 0xd9a798, r: 0.6,  f: 0.55, fs: 0.13, w: 0.45, s: 0.8,  st: [1, 0.3, 0.25],   cr: 0.3,  cs: 0.6, thin: 0.45},
     nerve:     {t: 'nerve',     cm: 1.6, n: 1.0,  c: 1.0,  o: 0.6,  c2: 0xf3e6c4, r: 0.4,  f: 0.6,  fs: 0.11, w: 0.5,  s: 0.6,  st: [1, 0.75, 0.4],   cr: 0.3,  cs: 0.35, fib: 1, ax: 1},
-    skin:      {t: 'skin',      cm: 3.0, n: 0.55, c: 0.9,  o: 0.5,  c2: 0xc97a70, r: 0.3,  f: 0.22, fs: 0.30, w: 0.4,  s: 0.7,  st: [1, 0.35, 0.25],  cr: 0.2,  cs: 0.4},
+    skin:      {t: 'skin',      cm: 5.0, n: 0.55, c: 0.9,  o: 0.5,  c2: 0xc97a70, r: 0.3,  f: 0.22, fs: 0.30, w: 0.4,  s: 0.7,  st: [1, 0.35, 0.25],  cr: 0.2,  cs: 0.4},
     lung:      {t: 'lung',      cm: 7.0, n: 0.6,  c: 1.0,  o: 0.8,  c2: 0x3a3a44, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.35],   cr: 0.2,  cs: 0.45},
     membrane:  {t: 'membrane',  cm: 5.0, n: 0.5,  c: 0.9,  o: 0.7,  c2: 0xa32a26, r: 0.3,  f: 0.85, fs: 0.07, w: 0.5,  s: 0.6,  st: [1, 0.6, 0.5],    cr: 0.25, cs: 0.35},
     valve:     {t: 'membrane',  cm: 3.0, n: 0.3,  c: 0.6,  o: 0.2,  c2: 0xa32a26, r: 0.2,  f: 0.7,  fs: 0.08, w: 0.6,  s: 0.8,  st: [1, 0.7, 0.55],   cr: 0.3,  cs: 0.3},
@@ -109,7 +125,7 @@
     vascular: {win: {bone: [0.25, 2], cartilage: [0.25, 2], organ: [0.3, 1], gut: [0.3, 1], gland: [0.3, 1], brain: [0.5, 1]}},
     endocrine: {win: {bone: [0.2, 2], cartilage: [0.2, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.4, 1], gut: [0.2, 1], gland: [0.4, 1], brain: [0.2, 1], heart: [0.4, 1], vessel: [0.6, 1], lung: [0.1, 1], fat: [0.4, 2]}}
   };
-  var CFG = SIMS[SIM] || {}, WIN = CFG.win || null;
+  var CFG = SIMS[SIM] || {}, WIN = !SAFE && CFG.win || null;
   if (CFG.cats) for (var ck in CFG.cats) { CATS[ck] = CFG.cats[ck]; delete BROAD[ck]; }
 
   // names. PRE is asked before the category words: things that are never tissue, whatever category they sit in.
@@ -320,12 +336,12 @@
   // an opacity of 3: its glass share, which are the points with an organ right behind them
   var A_OUT = '#include <opaque_fragment>';
   var W_DECL = '\nuniform highp sampler2D r3dW;\nuniform vec4 r3dWp;\nfloat r3dWin = 0.0;\n';
-  var W_MAIN = '\nif ( opacity > 1.5 ) {\n' +
+  var WTAPS = TOUCH ? 10 : 16, W_MAIN = '\nif ( opacity > 1.5 ) {\n' +
     '  vec2 r3wu = gl_FragCoord.xy * r3dWp.xy; float r3wz = gl_FragCoord.z, r3wd = texture2D( r3dW, r3wu ).x;\n' +
     '  if ( ( opacity > 2.5 ) != ( r3wd > r3wz && r3wd < 0.999999 ) ) discard;\n' +
     '  float r3ws = 0.0, r3wk = 0.001, r3wn = opacity > 2.5 ? 1.0 : 0.0, r3wm = 1.0;\n' +
-    '  for ( int i = 0; i < 16; i ++ ) {\n' +
-    '    float a = ( float( i ) + 0.5 ) / 16.0, th = float( i ) * 2.39996, k = 1.0 - 0.7 * a;\n' +
+    '  for ( int i = 0; i < ' + WTAPS + '; i ++ ) {\n' +
+    '    float a = ( float( i ) + 0.5 ) / ' + WTAPS + '.0, th = float( i ) * 2.39996, k = 1.0 - 0.7 * a;\n' +
     '    float t = texture2D( r3dW, r3wu + vec2( cos( th ), sin( th ) ) * ( sqrt( a ) * r3dWp.z ) * r3dWp.xy ).x;\n' +
     '    if ( t > r3wz ) { float b = t < 0.999999 ? 1.0 : 0.0; r3wk += k; r3ws += b * k; if ( i < 5 ) { r3wn += b; r3wm += 1.0; } }\n' +      // where the organ comes through to the front it has no say
 
@@ -831,7 +847,7 @@
     var o = {format: T.RGBAFormat, type: T.UnsignedByteType, minFilter: T.NearestFilter, magFilter: T.NearestFilter, depthBuffer: false, stencilBuffer: false, generateMipmaps: false};
     AO.rt = rt; AO.a = new T.WebGLRenderTarget(hw, hh, o); AO.b = new T.WebGLRenderTarget(hw, hh, o); AO.w = w; AO.h = h; AO.fresh = true;
     if (AO.mesh) return;
-    var touch = false; try { touch = matchMedia('(pointer: coarse)').matches; } catch (e) {}
+    var touch = TOUCH;
     function mat(name, fs, u, depth) {
       var m = new T.ShaderMaterial({name: name, vertexShader: FS_V, fragmentShader: fs, uniforms: u, depthTest: !!depth, depthWrite: !!depth, toneMapped: false});
       m.blending = T.NoBlending; if (depth) m.depthFunc = T.AlwaysDepth; return m;
@@ -1015,7 +1031,7 @@
   // See-through parts have to be drawn one by one, far to near, so only solid ones and those of section 8 are bundled.
   // Bundles are put together in the pauses between pictures, a few at a time, and only when a picture asked for them.
   // Switch: ?bunch=0 in the address.
-  var BU = W.__BU = {all: [], list: [], on: [], held: [], n: 0, off: /[?&]bunch=0\b/.test(Q) || typeof WeakMap !== 'function', box: null, wait: 0, tick: 0};
+  var BU = W.__BU = {all: [], list: [], on: [], held: [], n: 0, off: SAFE || /[?&]bunch=0\b/.test(Q) || typeof WeakMap !== 'function', box: null, wait: 0, tick: 0};
   var UIDS = BU.off ? null : new WeakMap(), uidN = 0, KINDS = {}, kindN = 0;
   // the shader values that three keeps for every material; any other one belongs to a simulator or to this file and is compared by
   // itself (a simulator marks a value that this look does not use with r3dOwn: true)
@@ -1184,7 +1200,7 @@
     if (++SH.n >= 60) { var slow = SH.acc / SH.n > 22; SH.n = SH.acc = 0; if (slow) { SH.slow = true; ss('anat.sharp.slow', '1'); sharpSet(r, st); } }
   }
   function draw(r, self, inner, args, sc, cam) {
-    var ok = aoOk(r, sc, cam); BU.n++;
+    var ok = aoOk(r, sc, cam); if (!BU.n++ && (WIN || !BU.off)) trial(r);
     if (!BU.off) try { bunchOn(r, sc, ok); } catch (e) { bunchOff(sc); bunchDrop(e); }
     try { return ok ? aoDraw(r, self, inner, args, sc, cam) : inner.apply(self, args); }
     finally { BU.last = BU.held.length; if (BU.on.length) bunchOff(sc); }
@@ -1243,7 +1259,7 @@
     depth: function (v) { if (v === undefined) return !AO.off && !AO.bad; AO.off = !v; try { if (v) localStorage.removeItem('anat.r3d.ao'); else localStorage.setItem('anat.r3d.ao', 'off'); } catch (e) {} if (!v) aoDrop(); poke(); },
     stats: function () {
       var k = {}, o; for (o in STATE) k[o] = STATE[o].n;
-      return {on: ON, look: look(), sim: SIM, three: T ? T.REVISION : null, sharp: SHARP ? (SH.slow ? 'too slow here' : SHARP) : 'off', seen: seen, taken: taken, depth: AO.off ? 'off' : AO.bad ? 'failed' : AO.n, solidCopy: AO.noSnap ? 'off' : !!AO.snapped, fibersLeft: axQueue.length + axOpen, fiberJobs: [axQueue.length, axOpen, axBusy, !!axW], bundles: BU.off ? 'off' : [BU.list.filter(function (c) { return c.mesh; }).length, BU.last], kinds: k, pictures: Object.keys(PICS).filter(function (p) { return PICS[p].c && PICS[p].n; }), left: Object.keys(UNK)};
+      return {on: ON, look: look(), safe: SAFE, sim: SIM, three: T ? T.REVISION : null, sharp: SHARP ? (SH.slow ? 'too slow here' : SHARP) : 'off', seen: seen, taken: taken, depth: AO.off ? 'off' : AO.bad ? 'failed' : AO.n, solidCopy: AO.noSnap ? 'off' : !!AO.snapped, fibersLeft: axQueue.length + axOpen, fiberJobs: [axQueue.length, axOpen, axBusy, !!axW], bundles: BU.off ? 'off' : [BU.list.filter(function (c) { return c.mesh; }).length, BU.last], kinds: k, pictures: Object.keys(PICS).filter(function (p) { return PICS[p].c && PICS[p].n; }), left: Object.keys(UNK)};
     },
     kindOf: kindOf, nameOf: nameOf
   };
