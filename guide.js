@@ -22,7 +22,7 @@
   const body = (o) => [
     {t: 'What this simulator is for', d: o.intro + '<br><br>This tour takes about a minute. Use <b>Next</b>, or tap <b>Show me</b> to open each part as we go. You can reopen it any time from <b>🧭 Start here</b>.'},
     {el: sel('canvas'), t: 'The 3D model', d: '<b>Drag</b> to turn it, <b>pinch or scroll</b> to zoom, two-finger drag to move. <b>Tap any part</b> for an info card; the card has <b>Best view</b> (turns the model to the clearest angle) and <b>On its own</b> (hides everything else). <b>Double-tap</b> empty space to take the skin off or put it back.'},
-    o.views || {el: sel('.vfmore'), t: 'Views', d: 'The pinned buttons jump to the most useful views. <b>More views</b> lists every view: cut-throughs, close-ups and regional views. Tap ☆ to pin your favorites.'},
+    o.views || {el: sel('.vfmore'), t: 'Views', d: 'This button opens the list of every view: cut-throughs, close-ups and regional views. Tap ☆ to pin your favorites.'},
     ...(o.afterViews || []),
     {el: tab('exp'), go: click(tab('exp')), t: 'Explore', d: o.explore || 'Turn layers on and off and search any structure by name, abbreviation or everyday word. Picking a result lights it up on the model.'},
     {el: tab('cases'), go: click(tab('cases')), t: 'Cases', d: 'Pick a patient. The problem lights up on the model, the vitals change, and the case card walks you through the story, the findings and what to do next. Search cases by name, sign or drug.' + (o.cases ? ' ' + o.cases : '')},

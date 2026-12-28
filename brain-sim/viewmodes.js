@@ -36,7 +36,7 @@ body.bigx #vmor,body.bigx #vmlab,body.s3on #vmor,body.s3on #vmlab,body.s3on #vmk
 #vmpan p{margin:5px 0 0;font-size:13px;color:#b9c9d6}
 .hud>div:first-child{background:linear-gradient(90deg,#0a0e13d9 60%,#0a0e1300);border-radius:10px;box-shadow:-14px 0 0 #0a0e13d9}
 @media(min-width:601px){.stage .hud{flex-wrap:nowrap}.hud>div:first-child{flex:0 1 auto;min-width:0}.stage .hudr{flex:0 1 auto;max-width:60%;min-width:300px}}
-@media(max-width:600px){.hud>div:first-child{background:none;box-shadow:none}#vmor{font-size:12px;max-width:60%;left:8px;bottom:8px}#vmbtn{min-height:32px}#vmpan{position:static;width:auto;max-height:none;margin-top:8px;box-shadow:none}}`;
+@media(max-width:600px){.hud>div:first-child{background:none;box-shadow:none}#vmor{font-size:12px;max-width:60%;left:8px;bottom:8px}.app.full #vmor{bottom:46px}#vmbtn{min-height:32px}#vmpan{position:static;width:auto;max-height:none;margin-top:8px;box-shadow:none}}`;
 document.head.appendChild(css);
 const cv=document.createElement('canvas');cv.id='vmlab';cv.setAttribute('aria-hidden','true');cv3.after(cv);const cx=cv.getContext('2d');
 const OR=document.createElement('div');OR.id='vmor';stage.appendChild(OR);
