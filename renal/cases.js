@@ -43,7 +43,7 @@ export const CASES = [
     dx:['Drug levels; area-under-the-curve dosing for vancomycin (AUC 400-600)', 'FENa over 2%'],
     mgmt:['Switch to a less nephrotoxic regimen or dose by level', 'Renally dose every drug', 'Replace Mg and K', 'Avoid NSAIDs, contrast'],
     pearl:'Vancomycin with piperacillin-tazobactam raises AKI risk compared with vancomycin plus cefepime or meropenem.',
-    tx:{steps:[['bmp', 'ua'], ['stopnephro', 'stopdrug'], ['mg']], harm:{analgesia:'NSAIDs add a further nephrotoxin.', furo:'Diuretics do not help ATN and risk volume depletion.'}}},
+    tx:{steps:[['bmp', 'ua'], ['stopnephro', 'stopdrug']], harm:{analgesia:'NSAIDs add a further nephrotoxin.', furo:'Diuretics do not help ATN and risk volume depletion.'}}},
   {id:'ain', g:'Acute kidney injury', n:'Acute interstitial nephritis from a drug', sum:'Fever, rash, eosinophilia and AKI a week after starting a drug.',
     story:'60-year-old woman (store manager) started on omeprazole and, 10 days ago, ampicillin for sinusitis. Now low-grade fever, faint maculopapular rash, flank ache. Creatinine 3.1 (baseline 0.9).',
     v:{temp:38.0, hr:92}, lab:{cr:3.1, bun:40, k:5.0, hco3:20, wbc:11}, p:{gfrT:0.25, frac:0.03, dx:'ain', cr0:0.9},

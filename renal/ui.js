@@ -578,7 +578,7 @@ initSteps({UI, P, derive, popup, focusKey,
         mech:[c.mech || c.sum, ...(TL[c.id] || []).slice(0, 3).map(s => Array.isArray(s) ? s[2] : s.x)].filter(Boolean).join(' '),
         find:c.find || [], signs:c.find || [], dx:c.dx || [], pearl:c.pearl,
         labs:Object.entries(c.lab || {}).map(([k, v]) => [({cr:'Creatinine', bun:'BUN', na:'Sodium', k:'Potassium', hco3:'HCO3', cl:'Chloride', glu:'Glucose', ca:'Calcium', phos:'Phosphate', mg:'Magnesium', hgb:'Hgb', ph:'pH', lac:'Lactate', ck:'CK', alb:'Albumin', wbc:'WBC', osm:'Osm', uo:'Urine mL/h'})[k] || k, v]),
-        tx:(c.tx?.steps || []).map(s => s.filter(k => RTX[k])).filter(s => s.length).map(s => ({n:s.map(k => RTX[k].n).slice(0, 2).join(' or '), why:RTX[s[0]].why || '', k:s[0]}))}),
+        tx:(c.tx?.steps || []).map(s => s.filter(k => RTX[k])).filter(s => s.length).map(s => ({n:RTX[s[0]].n, why:RTX[s[0]].why || '', k:s[0], more:s.length > 1 ? ' At the same step: ' + s.slice(1).map(k => (window.TXFIT?.[c.id]?.[k]?.[0]) || RTX[k].n).join('; ') + '.' : ''})).map(t => ({...t, why:t.why + t.more}))}),
       sync:(sy, c) => {
         if (UI.caseId !== c.id) return; const T = targets(c), first = re => T.find(g => re.test(g)); if (sy.k !== 'cause') nephHold(c);
         if (sy.k === 'wide' || sy.k === 'after') { stopTravel(); C.setLevel('body', true); show(); if ((c.level || 'body') !== 'body') C.setLevel('body', true); }

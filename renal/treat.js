@@ -79,7 +79,7 @@ export function initTreat(UI) {
     if (c.tx.harm?.[k]) { G.stab -= G.L.harm; G.harm++; res = ['bad', `✗ ${t.n}: ${c.tx.harm[k]}`]; G.used.set(k, 'harm'); }
     else if (si >= 0) {
       const ni = nextIdx(); G.done[si] = true; G.stab = Math.min(100, G.stab + 14); G.used.set(k, 'ok');
-      res = ['ok', `✓ ${t.n}${si > ni && G.lvl !== 'easy' ? ' (good, though something more urgent was still waiting)' : ''}. ${t.why}`];
+      res = ['ok', `✓ ${t.n}${si > ni && G.lvl !== 'easy' ? ' (good, though something more urgent was still waiting)' : ''}. ${window.TXFIT?.[c.id]?.[k]?.[1] || t.why}`];
       if (si > ni && G.lvl !== 'easy') G.stab -= 4;
     }
     else if (G.ev && G.ev.fix.includes(k)) { res = ['ok', `✓ ${t.n} fixed it. ${G.ev.why}`]; G.ev = null; G.stab = Math.min(100, G.stab + 8); }

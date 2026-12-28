@@ -66,5 +66,5 @@ CASES.push(
     dx:['Three early-morning urine samples for AFB culture and TB PCR; CT urogram (calyceal irregularity, strictures, calcification)'],
     mgmt:['Standard 6-month TB therapy (rifampin, isoniazid, pyrazinamide, ethambutol)', 'Stent or nephrostomy for strictures; check for HIV'],
     pearl:'Persistent pyuria with negative cultures needs urine sent for TB.',
-    tx:{steps:[['ua'], ['cultures'], ['ctcon']], harm:{steroid:'Steroids without TB treatment can spread the infection.'}}}
+    tx:{steps:[['ua'], ['cultures'], ['ctcon'], ['tbdrugs']], harm:{steroid:'Steroids without TB treatment can spread the infection.'}}}
 );
