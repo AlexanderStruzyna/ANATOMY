@@ -20,6 +20,7 @@
    exactly as they were. Works with three r160 (modules) and with the brain's older build.
 
    Switches: localStorage anat.r3d = "off" (Settings on the home page), or ?r3d=0 in the address for one visit.
+   Phones can try full sharpness (3 pixels per point) with ?sharp=3, see section 8.
    In light mode (lite.js) only the speed part runs. If a patched shader fails to build on some device, everything is
    put back and stays off for that visit.
 
@@ -682,6 +683,36 @@
     } finally { info.autoReset = ar; }
     return out;
   }
+  // ---------------------------------------------------------------- 8. full sharpness on phones (a switch for now)
+  // Phones have 3 pixels per point and the simulators draw 2 at most. With the switch on, a renderer that asks for its full
+  // sharpness gets the phone's own, as long as the phone keeps up: under about 45 pictures a second it goes back to what the
+  // simulator asked for, and stays there for this visit. Off by default until it has been tried on real phones.
+  // Switch: ?sharp=3 in the address (remembered as localStorage anat.sharp), ?sharp=0 to end it.
+  var SHARP = (function () {
+    try {
+      var q = /[?&]sharp=([\d.]+)/.exec(Q);
+      if (q) { if (+q[1] > 2) localStorage.setItem('anat.sharp', String(Math.min(3, +q[1]))); else localStorage.removeItem('anat.sharp'); }
+    } catch (e) {}
+    var v = +ls('anat.sharp') || 0; return v > 2 ? Math.min(3, v) : 0;
+  })();
+  var SH = {slow: !!ss('anat.sharp.slow'), n: 0, acc: 0, last: 0};
+  function sharpTop() {                                  // the most this screen can show, within a memory limit
+    if (!SHARP || SH.slow || !look()) return 0;
+    var d = W.devicePixelRatio || 1; if (d < 2.05) return 0;
+    return Math.min(d, SHARP, Math.sqrt(3.4e6 / Math.max(1, W.innerWidth * W.innerHeight)));
+  }
+  function sharpSet(r, st) {                             // st.asked is what the simulator wants; full sharpness is 2 there
+    var top = st.asked >= 1.99 ? sharpTop() : 0, want = top > st.asked ? top : st.asked;
+    if (Math.abs(want - r.getPixelRatio()) >= 0.01) st.set.call(r, want);
+  }
+  function sharpTick(r, st) {                            // one main picture was drawn: is the phone keeping up?
+    if (lite()) return;
+    var t = performance.now(), dt = t - SH.last; SH.last = t;
+    if (r.getPixelRatio() <= st.asked + 0.01) { SH.n = SH.acc = 0; if (t - (st.t || 0) > 1000) { st.t = t; sharpSet(r, st); } return; }
+    if (dt > 250 || D.hidden) return;                    // pictures on demand, or the page was away: no measure
+    SH.acc += dt;
+    if (++SH.n >= 60) { var slow = SH.acc / SH.n > 22; SH.n = SH.acc = 0; if (slow) { SH.slow = true; ss('anat.sharp.slow', '1'); sharpSet(r, st); } }
+  }
   function attach(r) {
     if (!r || r.__r3d || typeof r.render !== 'function' || !r.domElement) return;
     r.__r3d = 1; var inner = r.render, armed = null;
@@ -695,9 +726,19 @@
         return aoDraw(r, this, core, arguments, sc, cam);
       };
     }
+    var sh = null;
+    if (SHARP && typeof r.setPixelRatio === 'function' && typeof r.getPixelRatio === 'function') {
+      sh = {set: r.setPixelRatio, asked: r.getPixelRatio(), t: 0};
+      r.setPixelRatio = function (v) {
+        if (typeof v !== 'number' || !(v > 0)) return sh.set.apply(this, arguments);
+        sh.asked = v; if (lite()) return sh.set.apply(this, arguments);   // light mode sets its own sharpness
+        try { sharpSet(r, sh); } catch (e) { return sh.set.apply(this, arguments); }
+      };
+    }
     r.render = function (sc, cam) {
       var go = false; try { go = pre(r, sc); } catch (e) { fail(e); }
       if (!go) return inner.apply(this, arguments);
+      if (sh) try { sharpTick(r, sh); } catch (e) {}
       armed = sc;
       try { return st || !aoOk(r, sc, cam) ? inner.apply(this, arguments) : aoDraw(r, this, inner, arguments, sc, cam); }
       finally { armed = null; try { post(r); } catch (e) {} }
@@ -726,7 +767,7 @@
     depth: function (v) { if (v === undefined) return !AO.off && !AO.bad; AO.off = !v; try { if (v) localStorage.removeItem('anat.r3d.ao'); else localStorage.setItem('anat.r3d.ao', 'off'); } catch (e) {} if (!v) aoDrop(); poke(); },
     stats: function () {
       var k = {}, o; for (o in STATE) k[o] = STATE[o].n;
-      return {on: ON, look: look(), sim: SIM, three: T ? T.REVISION : null, seen: seen, taken: taken, depth: AO.off ? 'off' : AO.bad ? 'failed' : AO.n, solidCopy: AO.noSnap ? 'off' : !!AO.snapped, kinds: k, pictures: Object.keys(PICS).filter(function (p) { return PICS[p].c && PICS[p].n; }), left: Object.keys(UNK)};
+      return {on: ON, look: look(), sim: SIM, three: T ? T.REVISION : null, sharp: SHARP ? (SH.slow ? 'too slow here' : SHARP) : 'off', seen: seen, taken: taken, depth: AO.off ? 'off' : AO.bad ? 'failed' : AO.n, solidCopy: AO.noSnap ? 'off' : !!AO.snapped, kinds: k, pictures: Object.keys(PICS).filter(function (p) { return PICS[p].c && PICS[p].n; }), left: Object.keys(UNK)};
     },
     kindOf: kindOf, nameOf: nameOf
   };
