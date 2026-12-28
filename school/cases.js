@@ -6,6 +6,7 @@
 (() => {
   // Before the diagnosis the 3D heart must not show the fluid. The vital signs, ECG and heart sounds stay the patient's own.
   const HIDDEN = {vis: {eff: 0, col: 0, swing: 0}, layers: {peri: false}};
+  const NOCLOT = {vis: {inf: {lad: 0}, clot: []}};   // the heart drawn without the answer, before the diagnosis
   const bedside = o => Object.assign({view: 'front', set: HIDDEN}, o);
   const cut = o => Object.assign({view: '4ch', flow: 1}, o);
   const healthy = ['Healthy heart', cut({cond: 'normal'})];
@@ -366,6 +367,192 @@
           ['About 35 mL', 'The usual floor is 0.5 mL/kg each hour: 0.5 × 70 = 35 mL.'],
           ['About 150 mL', 'That is a generous output, not the minimum.'],
           ['About 300 mL', 'That much every hour would be far above normal.']]},
+      ]},
+
+    // ---------------------------------------------------------------- HEART 3: heart attack (anterior STEMI)
+    chestpain: {
+      sim: '../heart/?case=antstemi', home: 'antstemi', category: 'Heart', module: 'Heart attack', name: 'Crushing chest pain',
+      diagnosis: 'Heart attack: a blocked artery at the front of the heart (anterior STEMI)',
+      again: [['Step by step, start to finish', '../heart/?case=antstemi']],
+      steps: [
+        {stage: 'Learn', kind: 'lesson', title: 'What a blocked coronary artery does', text: ['A fatty plaque in the artery wall cracks open. A clot forms on it within minutes and can block the artery completely.', 'The muscle beyond the block stops squeezing within about a minute. It starts to die after about 20 minutes, from the inside of the wall outward. Most of what can be saved is saved in the first few hours.'],
+          clues: ['Pressure or tightness in the chest, often spreading to the arm or jaw', 'Sweating, nausea, shortness of breath', 'Women, older adults and people with diabetes may have little or no chest pain'],
+          show: [['A blocked artery', {view: 'front'}], ['The clot forms', {walk: 1}], ['In the muscle', {walk: 2}], ['The pump weakens', {walk: 3}], ['Plaque to clot, close up', {scene: 'mi-cell', step: 1}], ['Healthy heart', {cond: 'normal', view: 'front'}]]},
+        {kind: 'lesson', title: 'Which artery, which wall', text: ['The left anterior descending artery runs down the front of the heart. It feeds the front wall, the front of the wall between the ventricles, and the tip.', 'The ECG shows where the damage is. ST elevation in the chest leads V1 to V4 points to the front wall.'],
+          table: {head: ['Artery', 'Wall', 'ST elevation in'], rows: [['Left anterior descending', 'Front and tip', 'V1 to V4'], ['Right coronary', 'Underside', 'II, III, aVF'], ['Circumflex', 'Side and back', 'I, aVL, V5, V6']]},
+          show: [['The arteries, left side', {cond: 'normal', view: 'left'}], ['Front', {cond: 'normal', view: 'front'}], ['Underside', {cond: 'normal', view: 'below'}], ['The first minutes on the ECG', {walk: 4}], ['Hours to days', {walk: 6}]]},
+        {kind: 'ask', topic: 'Coronary arteries', q: 'Which artery feeds the front wall of the left ventricle?', answer: 1, show: [['Front', {cond: 'normal', view: 'front'}], ['Left side', {cond: 'normal', view: 'left'}], ['Underside', {cond: 'normal', view: 'below'}]], options: [
+          ['The right coronary artery', 'It usually feeds the underside of the heart and the right ventricle.'],
+          ['The left anterior descending artery', 'It runs down the groove between the ventricles at the front. A block near its start puts a large part of the left ventricle at risk.'],
+          ['The circumflex artery', 'It wraps around to the side and back of the left ventricle.'],
+          ['The pulmonary artery', 'It carries blue blood to the lungs. It does not feed the heart muscle.']]},
+        {stage: 'Patient', kind: 'read', title: 'Meet the patient', show: {view: 'front', set: NOCLOT}, go: 'Go to the bedside',
+          text: ['A 58-year-old man comes in with crushing pressure in the center of his chest that started 40 minutes ago while he was carrying boxes. It spreads to his left arm. He smokes and has high blood pressure.', 'He is pale, sweating and frightened.'],
+          facts: [['Heart rate', '104'], ['Blood pressure', '98/64'], ['Breathing', '22 a minute'], ['SpO₂', '94% on room air']]},
+        {stage: 'Examine', kind: 'look', title: 'Examine him', text: ['Check whatever you want, in any order. The clock is running.'], done: 'You examined', go: 'Continue', items: [
+          {in: 'Look', n: 'Skin', t: 'Pale, cool and wet with sweat. This is the body’s alarm response.', show: {view: 'apex', set: NOCLOT}},
+          {in: 'Feel', n: 'Pulse', t: 'Fast and regular at 104. The hands are cool.', show: {view: 'left', set: NOCLOT}},
+          {in: 'Feel', n: 'Chest wall', key: 1, t: 'Pressing on the chest does not bring on the pain. Pain from the chest wall usually does.', show: {view: 'right', set: NOCLOT}},
+          {in: 'Listen', n: 'Heart', t: 'Fast, regular, no murmur and no rub.', show: {view: 'base', listen: 'erb', set: NOCLOT}},
+          {in: 'Listen', n: 'Lungs', key: 1, t: 'Fine crackles at both bases. The left ventricle is starting to back up into the lungs.', show: {sim: 'lungs', home: 'normal', view: 'back'}},
+          {in: 'Listen', n: 'Both arms', t: 'Blood pressure is the same in both arms, which makes a tear in the aorta less likely.', show: {view: 'back', set: NOCLOT}}]},
+        {stage: 'Tests', kind: 'ask', topic: 'First test', q: 'Which test comes first, and how fast?', answer: 3, show: {view: 'below', set: NOCLOT},
+          after: [['His 12-lead ECG', {ecg: 1}], ['What the ECG shows over time', {walk: 4}], ['What you find', {walk: 7}]], options: [
+          ['A troponin blood test, repeated in three hours', 'Troponin takes hours to rise and can be normal this early. Waiting for it costs muscle.', {scene: 'mi-cell', step: 2}],
+          ['A chest X-ray, read by a radiologist', 'An X-ray cannot show a blocked coronary artery.', {sim: 'lungs', home: 'normal', view: 'front'}],
+          ['An ultrasound of the heart at the bedside', 'It can show a wall that is not moving, but it must not delay the ECG.', {echo: 'A4C'}],
+          ['A 12-lead ECG within 10 minutes of arrival', 'The ECG is the test that decides treatment. Current guidelines ask for it, and a reading, within 10 minutes of first medical contact.']]},
+        {stage: 'Diagnose', kind: 'ask', topic: 'Recognize', q: 'The ECG shows ST elevation in V1 to V4, with ST depression in II, III and aVF. What is this?', answer: 0, show: {ecg: 1},
+          after: [['His heart', {view: 'front'}], ['The clot', {walk: 1}], ['The front wall stops moving', {scene: 'mi-organ', step: 1}], ['Cut open', {view: '4ch', flow: 1}], ['Healthy heart', {cond: 'normal', view: '4ch', flow: 1}]], options: [
+          ['A blocked artery at the front of the heart', 'ST elevation in neighboring chest leads with matching depression in the opposite leads is a heart attack from a blocked artery until proven otherwise. The left anterior descending artery is blocked.'],
+          ['Inflammation of the sac around the heart', 'That gives ST elevation in nearly every lead, without the opposite depression, and pain that changes with position.', {cond: 'pericarditis', view: 'front'}],
+          ['A clot in the arteries of the lungs', 'That strains the right side and usually gives a fast rate, not ST elevation over the front wall.', {cond: 'pe', view: '4ch', flow: 1}],
+          ['A tear in the wall of the aorta', 'Pain is usually tearing and goes to the back, with different pressures in the two arms.', {view: 'back'}]]},
+        {stage: 'Treat', kind: 'ask', topic: 'Act first', act: 1, q: 'The hospital has a catheter lab that can be ready in 30 minutes. What do you do?', answer: 2, show: [['His heart', {view: 'apex'}], ['Front', {view: 'front'}], ['The blocked artery on X-ray', {walk: 8}]],
+          after: [['The artery is opened', {walk: 9}], ['After the stent', {tx: 0, view: 'front'}], ['Cut open', {tx: 0, view: '4ch', flow: 1}], ['Before', {view: 'front'}]], options: [
+          ['Wait for the troponin result before calling anyone', 'The ECG has already made the diagnosis. Every 30 minutes of delay costs muscle and raises the risk of death.', {walk: 5}],
+          ['Give a clot-dissolving drug through the vein now', 'Clot-dissolving drugs are for when a catheter lab cannot be reached within 120 minutes. Here it can, and opening the artery directly works better and bleeds less.', {walk: 8}],
+          ['Chewed aspirin now and straight to the catheter lab', 'Aspirin 162 to 325 mg, chewed, and the artery opened with a balloon and stent. The target is 90 minutes or less from first medical contact to opening the artery.'],
+          ['Admit him for pain relief, oxygen and monitoring', 'Comfort does not reopen the artery. The front wall is dying while he waits.', {scene: 'mi-organ', step: 2}]]},
+        {kind: 'ask', topic: 'Oxygen', q: 'His SpO₂ is 94% on room air. Should he get oxygen?', answer: 1, show: [['His lungs', {sim: 'lungs', home: 'normal', vq: 1}], ['His heart', {view: 'left'}]], options: [
+          ['Yes, high-flow oxygen by mask for every heart attack', 'Routine oxygen does not help when the level is normal, and may cause harm by narrowing the coronary arteries.'],
+          ['No, only if his SpO₂ falls below 90%', 'Guidelines recommend oxygen only for low oxygen levels, breathlessness or heart failure. At 94% he does not need it.'],
+          ['Yes, but only two liters by nasal prongs', 'A small dose is still routine oxygen without a reason.'],
+          ['No, oxygen is never used in a heart attack', 'It is used when the level is low, usually below 90%.']]},
+        {kind: 'ask', topic: 'Nitroglycerin', q: 'He still has pain. In which patient is nitroglycerin dangerous?', answer: 3, show: [['Another patient: right side', {cond: 'infstemi', view: 'right'}], ['Another patient: underside', {cond: 'infstemi', view: 'below'}], ['Back to his heart', {view: 'front'}]], options: [
+          ['One whose pain started less than an hour ago', 'Timing of the pain does not make nitroglycerin unsafe.'],
+          ['One who has already chewed an aspirin', 'The two are often given together.'],
+          ['One whose heart attack is at the front wall', 'A front wall heart attack is not itself the problem. Low pressure is.'],
+          ['One with a right ventricle heart attack or low blood pressure', 'Nitroglycerin lowers the filling of the heart. A damaged right ventricle depends on that filling, so the pressure can collapse. It is also avoided after recent erectile dysfunction drugs.']]},
+        {stage: 'Understand', kind: 'ask', topic: 'Explain', q: 'Why does opening the artery in the first hours matter so much?', answer: 0, show: [['His heart, cut open', {view: '4ch', flow: 1}], ['20 minutes to 6 hours', {walk: 5}], ['Inside the muscle', {walk: 2}], ['After the stent', {tx: 0, view: '4ch', flow: 1}]], options: [
+          ['Muscle dies steadily from the inside of the wall outward', 'Death of the muscle spreads through the wall over about six hours. Flow restored early leaves a small scar and a pump that still works.'],
+          ['The clot grows until it blocks the other arteries', 'The clot stays where the plaque cracked.'],
+          ['After a few hours the stent can no longer be placed', 'A stent can be placed later, but far less muscle is saved.'],
+          ['The pain itself damages the heart muscle', 'Pain raises the heart’s work, but the damage comes from lack of blood flow.']]},
+        {stage: 'Follow up', kind: 'ask', topic: 'Going home', q: 'The stent is in and he is well on day three. What does he go home on?', answer: 2, show: [['After the stent', {tx: 0, view: 'left'}], ['How the ventricle changes shape', {scene: 'remodel', step: 1}], ['What to watch', {walk: 10}]], options: [
+          ['Aspirin alone, with a statin only if cholesterol is high', 'A new stent needs two antiplatelet drugs, and a statin helps whatever the cholesterol level.'],
+          ['Ibuprofen for chest soreness and a daily aspirin', 'Anti-inflammatory painkillers such as ibuprofen raise the risk of another heart attack and are avoided.'],
+          ['Aspirin, a second antiplatelet drug and a high-dose statin', 'Two antiplatelet drugs, usually for 12 months, keep the stent open. A high-intensity statin, a beta blocker, and an ACE inhibitor after a large front wall attack lower the risk of another event. Add cardiac rehabilitation and help to stop smoking.'],
+          ['Two antiplatelet drugs for one month, then nothing', 'Stopping early is the main cause of a clot inside the stent.']]},
+      ]},
+
+    // ---------------------------------------------------------------- LUNGS 3: severe asthma attack
+    wheeze: {
+      sim: '../lungs/?case=asthma', home: 'asthma', category: 'Lungs', module: 'Asthma', name: 'Cannot finish a sentence', slow: false,
+      diagnosis: 'Severe asthma attack', again: [['Step by step, start to finish', '../lungs/?case=asthma']],
+      steps: [
+        {stage: 'Learn', kind: 'lesson', title: 'What narrows the airway', text: ['In asthma the small airways are inflamed and twitchy. A trigger such as a cold, smoke or pollen makes three things happen at once: the muscle around the airway tightens, the lining swells, and thick mucus plugs the opening.', 'Air gets in more easily than it gets out. Each breath traps a little more air, so the chest over-inflates and breathing becomes hard work.'],
+          clues: ['Wheeze, mostly on breathing out', 'A long breath out', 'Using the neck muscles to breathe', 'Speaking in words, not sentences'],
+          show: [['Her lungs', {view: 'hilumR', air: 1}], ['A small airway, healthy', {scene: 'bronchospasm', step: 0}], ['The trigger', {scene: 'bronchospasm', step: 1}], ['The muscle clamps down', {scene: 'bronchospasm', step: 2}], ['Air is trapped', {scene: 'bronchospasm', step: 3}], ['Healthy lungs', {cond: 'normal', air: 1}]]},
+        {kind: 'lesson', title: 'How bad is it?', text: ['Severity is judged at the bedside in the first minute. The signs in the last row mean the patient is running out of strength.', 'Loud wheeze needs moving air. A chest that goes quiet in a struggling patient is worse, not better.'],
+          table: {head: ['', 'Speaks in', 'Breaths', 'SpO₂ on air'], rows: [['Mild or moderate', 'Phrases', 'Up to 30', '90 to 95%'], ['Severe', 'Words', 'Over 30', 'Under 90%'], ['Life-threatening', 'Cannot speak', 'Tiring', 'Falling']]},
+          show: [['Air meets blood', {vq: 1, view: 'below'}], ['Her chest', {walk: 1}], ['Oxygen and carbon dioxide', {walk: 2}], ['How the body reacts', {walk: 3}]]},
+        {kind: 'ask', topic: 'Asthma', q: 'In an asthma attack, why is breathing out harder than breathing in?', answer: 2, show: [['Her chest', {view: 'hilumL', air: 1}], ['Air is trapped', {scene: 'bronchospasm', step: 3}]], options: [
+          ['The diaphragm is too weak to push the air out', 'The diaphragm pulls air in. Breathing out at rest is the lung springing back.'],
+          ['The air sacs are filled with fluid and pus', 'That is pneumonia. In asthma the air sacs are open but the tubes leading to them are narrow.'],
+          ['Narrowed airways close further as the chest squeezes', 'Breathing in pulls the airways open. Breathing out presses on them, so already narrow airways close early and trap air.'],
+          ['A clot is blocking blood flow through the lungs', 'That is a pulmonary embolism, and the airways are clear.']]},
+        {stage: 'Patient', kind: 'read', title: 'Meet the patient', show: {walk: 0, pic: 1}, go: 'Go to the bedside',
+          text: ['A 24-year-old civil engineer with asthma has had a cold for two days and a worsening wheeze. She has used her rescue inhaler about 20 times today without relief.', 'She is sitting bolt upright, gripping the bed rail, and can say only one or two words between breaths.'],
+          facts: [['Heart rate', '132'], ['Breathing', '34 a minute'], ['SpO₂', '89% on room air'], ['Peak flow', '30% of her best']]},
+        {stage: 'Examine', kind: 'look', title: 'Examine her', text: ['Check whatever you want, in any order.'], done: 'You examined', go: 'Continue', items: [
+          {in: 'Look', n: 'Posture and neck', key: 1, t: 'Upright, leaning forward. The neck muscles stand out with every breath and the skin pulls in between the ribs.', show: {view: 'front', air: 1}},
+          {in: 'Look', n: 'Chest shape', t: 'The chest looks full and barely gets smaller when she breathes out. Air is trapped.', show: {view: 'left', air: 1}},
+          {in: 'Listen', n: 'Lungs', key: 1, t: 'Faint wheeze at the top. At the bases almost nothing can be heard. Very little air is moving.', show: {view: 'back', air: 1}},
+          {in: 'Listen', n: 'Heart', t: 'Fast and regular. No murmur.', show: {sim: 'heart', home: 'normal', view: 'front'}},
+          {in: 'Tests', n: 'Chest X-ray', t: 'Over-inflated lungs with flat diaphragms. No collapsed lung and no pneumonia.', show: {walk: 4, pic: 1}},
+          {in: 'Tests', n: 'Air and blood matching', t: 'Many parts of the lung get blood but little air, which is why her oxygen is low.', show: {vq: 1, view: 'front'}}]},
+        {stage: 'Diagnose', kind: 'ask', topic: 'Recognize', q: 'Which finding worries you most?', answer: 3, show: {view: 'top', air: 1},
+          after: [['Her airways', {scene: 'bronchospasm', step: 2}], ['What went wrong', {walk: 1, pic: 1}], ['Her chest', {view: 'front', air: 1}], ['Healthy lungs', {cond: 'normal', air: 1}]], options: [
+          ['Her heart rate of 132', 'It is high and partly from her inhaler. It matters, but something else is more urgent.'],
+          ['Twenty puffs of her inhaler today', 'Heavy use shows the attack is severe, but it is history, not her state now.'],
+          ['Wheeze heard on breathing out', 'Wheeze means air is still moving through narrow tubes.'],
+          ['An almost silent chest with words only', 'A quiet chest in a patient who is working this hard means almost no air is moving. Together with single words and a falling oxygen level, this is life-threatening asthma.']]},
+        {stage: 'Treat', kind: 'ask', topic: 'Act first', act: 1, q: 'What do you start right now?', answer: 0, show: [['Her chest', {view: 'right', air: 1}], ['Her airways', {scene: 'bronchospasm', step: 2}]],
+          after: [['Oxygen', {walk: 5, pic: 1}], ['Albuterol', {walk: 6, pic: 1}], ['Ipratropium', {walk: 7, pic: 1}], ['On treatment', {act: ['nrb', 'alb', 'ipra'], air: 1}], ['The airway opens', {scene: 'bronchospasm', step: 2, treat: 1}]], options: [
+          ['Oxygen, with albuterol and ipratropium by nebulizer', 'Oxygen to keep SpO₂ at 93 to 95%, albuterol back to back or continuously, and ipratropium added in a severe attack. The two inhaled drugs relax the airway muscle in different ways.'],
+          ['A sedative to slow her breathing and calm her', 'Her fast breathing is keeping her alive. Sedating a severe asthma attack can stop it.', {act: 'sedate'}],
+          ['A breathing tube and ventilator straight away', 'A ventilator is the last resort in asthma. Trapped air makes it risky, and most patients turn around with drugs.', {act: 'intubate'}],
+          ['Antibiotics for the chest infection behind it', 'Most attacks are set off by viruses. Antibiotics are not routine and do nothing for the narrowed airways.', {act: 'abx'}]]},
+        {kind: 'ask', topic: 'Steroids', act: 1, q: 'A steroid takes hours to work. When should she get it?', answer: 1, show: [['On treatment', {act: ['nrb', 'alb', 'ipra'], view: 'left', air: 1}], ['The swollen lining', {scene: 'bronchospasm', step: 1}]],
+          after: [['The steroid', {walk: 8, pic: 1}], ['On treatment', {act: ['nrb', 'alb', 'ipra', 'steroid'], air: 1}]], options: [
+          ['Tomorrow, if she is still wheezing', 'A day’s delay leaves the swelling untreated and makes a relapse more likely.'],
+          ['Within the first hour', 'Because it takes hours, it is started early. A steroid by mouth or vein within the first hour settles the swelling, speeds recovery and prevents relapse.'],
+          ['Only if she needs a ventilator', 'Early steroids are one of the things that keep patients off the ventilator.'],
+          ['After the nebulizers are finished', 'There is no reason to wait. It is given alongside them.']]},
+        {kind: 'ask', topic: 'Not improving', act: 1, q: 'After an hour of nebulizers she is only a little better. What do you add?', answer: 2, show: [['On treatment', {act: ['nrb', 'alb', 'ipra', 'steroid'], view: 'back', air: 1}], ['Her airways', {scene: 'bronchospasm', step: 3}]],
+          after: [['Magnesium', {walk: 9, pic: 1}], ['With magnesium', {act: ['nrb', 'alb', 'ipra', 'steroid', 'mag'], air: 1}], ['What to watch', {walk: 10, pic: 1}]], options: [
+          ['A second, larger dose of steroid', 'More steroid does not act any faster.'],
+          ['A cough medicine to clear the mucus', 'Cough medicines do not help an asthma attack.'],
+          ['Magnesium sulfate 2 g into the vein over 20 minutes', 'Magnesium relaxes airway muscle. One dose is recommended for a severe attack that has not responded to the first hour of treatment.'],
+          ['A fluid bolus of two liters', 'Fluid is only for dehydration and does not open the airways.', {act: 'fluids'}]]},
+        {stage: 'Understand', kind: 'ask', topic: 'Blood gas', q: 'Her blood gas shows a carbon dioxide level of 42 mmHg, which is in the normal range. What does that mean here?', answer: 3, show: [['Air meets blood', {vq: 1, view: 'back'}], ['Oxygen and carbon dioxide', {walk: 2, pic: 1}]], options: [
+          ['She is recovering and can go home soon', 'Check how she looks. A normal number does not fit a patient breathing 34 times a minute.'],
+          ['The sample was probably taken from a vein', 'A vein sample reads a little higher, but that does not explain the picture.'],
+          ['Her kidneys are correcting the acid level', 'The kidneys take days to respond.'],
+          ['She is tiring and may soon stop coping', 'Breathing this fast should blow carbon dioxide off to a low level. A normal or rising level means she can no longer keep up. Get senior help and be ready to support her breathing.']]},
+        {stage: 'Follow up', kind: 'ask', topic: 'Going home', q: 'Two days later she is well. What should she leave with?', answer: 0, show: [['Her lungs now', {cond: 'normal', air: 1}], ['A small airway, healthy', {scene: 'bronchospasm', step: 0}]], options: [
+          ['A steroid-containing inhaler, a short steroid course and a written plan', 'Every adult with asthma should have an inhaler that contains a steroid. Add 5 to 7 days of steroid tablets, a written action plan, a check of inhaler technique and follow-up within a week.'],
+          ['Her rescue inhaler alone, to use when she needs it', 'A rescue inhaler on its own is no longer recommended. It relieves symptoms but leaves the inflammation untreated and raises the risk of a severe attack.'],
+          ['Antibiotics for a week and a cough medicine', 'Neither treats asthma.'],
+          ['Steroid tablets every day for the next year', 'Long courses of steroid tablets cause harm. The inhaler delivers the steroid where it is needed.']]},
+      ]},
+
+    // ---------------------------------------------------------------- KIDNEYS 3: acute kidney injury from low blood flow
+    dry: {
+      sim: '../renal/?case=prerenal', home: 'prerenal', category: 'Kidneys', module: 'Kidney injury', name: 'Three days of vomiting', slow: false,
+      diagnosis: 'Acute kidney injury from low blood flow (prerenal)', again: [['Step by step, start to finish', '../renal/?case=prerenal']],
+      steps: [
+        {stage: 'Learn', kind: 'lesson', title: 'How the filter keeps its pressure', text: ['Each filter has a vessel bringing blood in and a narrower vessel taking it out. The pressure between them pushes fluid through the filter.', 'When blood flow to the kidney falls, two defenses hold that pressure up. Prostaglandins keep the vessel going in wide open. Angiotensin II tightens the vessel going out.'],
+          show: [['Filters in the cortex', {level: 'lobule', view: 'Cortex and lobule'}], ['One filter', {level: 'nephron', view: 'Glomerulus'}], ['Sensing low pressure', {scene: 'raas', step: 0}], ['Angiotensin II', {scene: 'raas', step: 2}]]},
+        {kind: 'lesson', title: 'Three places an injury can start', text: ['Acute kidney injury means the kidneys stopped clearing waste over hours to days. The first question is always where the problem is.', 'Too little flow reaching the kidney is the most common cause and reverses fully if it is fixed in time.'],
+          table: {head: ['Where', 'Examples', 'Urine'], rows: [['Before the kidney', 'Fluid loss, bleeding, weak heart', 'Concentrated, little sodium'], ['In the kidney', 'Long low flow, toxins, sepsis', 'Dilute, muddy brown casts'], ['After the kidney', 'Enlarged prostate, stones', 'Bladder or kidney swollen on ultrasound']]},
+          clues: ['Creatinine up by 0.3 mg/dL in two days, or to 1.5 times the usual level in a week', 'Less than 0.5 mL/kg of urine each hour for six hours'],
+          show: [['A kidney, cut', {level: 'kidney', view: 'Cut face'}], ['What goes wrong', {walk: 1, pic: 1}], ['Damaged tubules', {scene: 'atn', step: 1}], ['A block lower down', {level: 'bladder', view: 'Outlet and prostate'}]]},
+        {kind: 'ask', topic: 'The filter', q: 'Blood flow to the kidney falls. What keeps the filter working?', answer: 1, show: [['The filter', {level: 'nephron', view: 'Glomerulus'}], ['The filter, drawn', {scene: 'glomerulus', step: 0}]], options: [
+          ['The vessel leaving the filter relaxes', 'That would let the pressure in the filter drop.'],
+          ['The vessel leaving the filter tightens', 'Angiotensin II narrows the way out, so pressure inside the filter holds even though less blood is arriving.'],
+          ['The vessel entering the filter tightens', 'That would cut the flow further. Prostaglandins keep it open.'],
+          ['The tubule stops taking back salt and water', 'It does the opposite and takes back more, to restore the volume.']]},
+        {stage: 'Patient', kind: 'read', title: 'Meet the patient', show: {view: 'Front'}, go: 'Go to the bedside',
+          text: ['A 72-year-old retired professor has had vomiting and diarrhea for three days. She kept taking her lisinopril and furosemide, and took ibuprofen for stomach cramps.', 'She feels dizzy when she stands and has passed very little urine since yesterday. Her usual creatinine is 0.9 mg/dL.'],
+          facts: [['Heart rate', '112'], ['Blood pressure', '92/54'], ['Temperature', '99.3 °F'], ['Urine', 'Dark, very little']]},
+        {stage: 'Examine', kind: 'look', title: 'Examine her', text: ['Check whatever you want, in any order.'], done: 'You examined', go: 'Continue', items: [
+          {in: 'Look', n: 'Mouth and skin', key: 1, t: 'Dry tongue, dry armpits. Skin on the forearm stays tented when pinched.', show: {view: 'Back'}},
+          {in: 'Feel', n: 'Pulse, lying and standing', key: 1, t: 'Pulse 112 lying down, 134 on standing. Pressure drops from 92 to 74. She is short of fluid.', show: {sim: 'heart', home: 'hypovol', view: '4ch', flow: 1}},
+          {in: 'Feel', n: 'Lower belly', t: 'Soft. The bladder cannot be felt. A full bladder would suggest a block.', show: {view: 'Pelvis'}},
+          {in: 'Listen', n: 'Lungs', t: 'Clear. No sign of fluid overload.', show: {sim: 'lungs', home: 'normal', view: 'back'}},
+          {in: 'Tests', n: 'Blood tests', key: 1, t: 'Creatinine 2.1 mg/dL, urea nitrogen 58 mg/dL, potassium 5.1 mEq/L, bicarbonate 19 mEq/L.', show: {labs: 1, view: 'Kidneys'}},
+          {in: 'Tests', n: 'Ultrasound', t: 'Both kidneys are normal in size with no swelling. The bladder is nearly empty. The large vein in the belly collapses with each breath.', show: {level: 'kidney', view: 'Hilum'}},
+          {in: 'Tests', n: 'Urine', key: 1, t: 'Dark and concentrated, with almost no sodium and no cells or casts.', show: {level: 'nephron', view: 'Collecting duct'}}]},
+        {stage: 'Diagnose', kind: 'ask', topic: 'Recognize', q: 'Which result best shows that the kidneys are short of flow, not damaged?', answer: 2, show: {level: 'nephron', view: 'Proximal tubule'},
+          after: [['What goes wrong', {walk: 1, pic: 1}], ['How the body reacts', {walk: 3, pic: 1}], ['What you find', {walk: 4, pic: 1}], ['Her nephron', {level: 'nephron', view: 'Whole nephron'}]], options: [
+          ['Creatinine of 2.1 mg/dL', 'It shows that the kidneys are failing, but not why.', {labs: 1}],
+          ['Potassium of 5.1 mEq/L', 'Potassium rises in any kind of kidney injury.', {labs: 1, level: 'nephron', view: 'Distal tubule'}],
+          ['Concentrated urine with very little sodium', 'Healthy tubules that sense low flow hold on to every bit of salt and water. Damaged tubules cannot. Because she takes a diuretic, the urea version of this test is more reliable than the sodium one.'],
+          ['Bicarbonate of 19 mEq/L', 'Mild acid build-up is from the diarrhea and the kidney injury together. It does not tell you the cause.', {labs: 1, level: 'lobule', view: 'Medulla'}]]},
+        {stage: 'Treat', kind: 'ask', topic: 'Act first', act: 1, q: 'What do you do first?', answer: 3, show: [['Her kidneys', {view: 'Kidneys'}], ['Her heart, short of volume', {sim: 'heart', home: 'hypovol', view: 'sax', flow: 1}]],
+          after: [['Fluid, step by step', {walk: 7, pic: 1}], ['After the fluid', {act: ['lr', 'bolusSmall'], mins: 120, level: 'nephron', view: 'Glomerulus'}], ['Her labs later', {act: ['lr', 'bolusSmall'], mins: 240, labs: 1, view: 'Kidneys'}]], options: [
+          ['Furosemide into the vein to get urine flowing', 'A diuretic removes more fluid from a patient who has too little. The injury gets worse.', {act: 'furo', mins: 120, level: 'nephron', view: 'Loop of Henle'}],
+          ['Dialysis through a line in the neck', 'Dialysis is for dangerous potassium, acid, fluid overload or uremia that does not respond. She has none of these and should recover with fluid.', {scene: 'dialysis', step: 0}],
+          ['Restrict fluids and recheck the labs tomorrow', 'Another day of low flow can turn a reversible problem into damaged tubules.', {wait: 240, level: 'nephron', view: 'Proximal tubule'}],
+          ['Fluid into the vein in small boluses, checking after each', 'Isotonic fluid such as lactated Ringer’s, 250 to 500 mL at a time, looking at pulse, pressure, lungs and urine after each one.']]},
+        {kind: 'ask', topic: 'Her medicines', act: 1, q: 'Which of her medicines do you hold today?', answer: 0, show: [['Her nephron', {level: 'nephron', view: 'Loop of Henle'}], ['Where each drug acts', {scene: 'nephron-drugs', step: 0}]],
+          after: [['Holding them', {walk: 8, pic: 1}], ['Fluid given, drugs held', {act: ['lr', 'bolusSmall', 'holdace', 'stopnephro'], mins: 240, level: 'kidney', view: 'Cut face'}]], options: [
+          ['Lisinopril, furosemide and ibuprofen', 'All three. Each one removes a defense the kidney is relying on right now. They can be restarted when she is eating and drinking and the creatinine is back down.'],
+          ['Only the ibuprofen', 'Ibuprofen should stop, but the other two are also harming her today.'],
+          ['Only the furosemide', 'It should stop, but so should the other two.'],
+          ['None, because stopping them raises her pressure', 'Her pressure is low. This is the time to hold them.']]},
+        {stage: 'Understand', kind: 'ask', topic: 'Explain', q: 'Why is an ACE inhibitor plus ibuprofen so risky when a patient is dehydrated?', answer: 1, show: [['The filter up close', {level: 'lobule', view: 'Juxtamedullary glomerulus'}], ['The filter, drawn', {scene: 'glomerulus', step: 1}], ['Angiotensin II', {scene: 'raas', step: 2}]], options: [
+          ['Both drugs are removed by the kidney and build up', 'Build-up is not the main problem here.'],
+          ['One narrows the way in and the other opens the way out', 'Ibuprofen blocks the prostaglandins that hold the incoming vessel open. The ACE inhibitor blocks the angiotensin II that tightens the outgoing vessel. With low volume as well, pressure in the filter collapses.'],
+          ['Together they damage the tubule cells directly', 'The tubules are still healthy at this stage. The problem is pressure in the filter.'],
+          ['They cause crystals that block the collecting ducts', 'Neither drug does that.']]},
+        {stage: 'Follow up', kind: 'ask', topic: 'Follow up', q: 'She has had fluid and the drugs are held. What tells you it worked?', answer: 2, show: [['Her labs later', {act: ['lr', 'bolusSmall', 'holdace', 'stopnephro'], mins: 480, labs: 1, view: 'Front'}], ['What to watch', {walk: 9, pic: 1}]], options: [
+          ['Her potassium falls below 3.5 mEq/L', 'That would be a new problem, not a sign of recovery.'],
+          ['Her weight goes up by five kilograms', 'That much weight is fluid overload.'],
+          ['More urine within hours, creatinine falling in one to three days', 'Urine output of at least 0.5 mL/kg each hour comes first. Creatinine follows over 24 to 72 hours. If it does not fall, the tubules may be damaged and the cause needs another look.'],
+          ['Her urine turns dark brown', 'Dark brown urine with muddy casts points to damaged tubules.', {scene: 'atn', step: 1}]]},
       ]},
   };
 })();

@@ -1,0 +1,349 @@
+// 📈 EKG section of the heart simulator: a live rhythm strip under the beating 3D heart.
+// The strip and the heart run from the same beat list (rhythm.js), so tapping a beat freezes the strip and replays that one
+// beat slowly on the heart. Three ways to use it: Learn (library), Read it (five guided steps), Name it (scored practice).
+// Files: ekgrhythms.js (rhythms, criteria, treatment), ekg3d.js (marks on the heart). Opens from the 📈 EKG tab or ?ekg=<rhythm id>.
+import {Engine, EXTRA} from './rhythm.js?v=601';
+import {EKG, BY, GROUPS, LEVEL, STEPS} from './ekgrhythms.js?v=601';
+import * as H3 from './ekg3d.js?v=601';
+
+const $ = s => document.querySelector(s);
+const el = (tag, a, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(a || {})) { if (k === 'on') for (const [n, f] of Object.entries(v)) e.addEventListener(n, f); else if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v); }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c); return e; };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {get:(k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set:(k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+const COL = {p:'#6db8ff', pr:'#b9c4cf', q:'#ffb14a', t:'#6fdc94'};
+const smooth01 = x => Math.max(0, Math.min(1, x));
+
+let sim = null, eng = null, on = false, cur = BY.nsr, mystery = false, back = null, mine = null, mineSt = null;
+const setState = first => { sim.runState(mine, first); mineSt = sim.st; };
+let frozen = false, tHead = null, sel = null, replay = null, scrub = null;
+const opt = Object.assign({lab:true, lad:true, meas:false, pulse:true, v1:false, cal:false, beep:false}, store.get('heart.ekgopt', {}), {cal:false, beep:false});
+const cal = {a:null, b:null};
+
+// ------------------------------------------------------------ rhythm on, rhythm off
+const vitals = x => { const [s, d] = x.bp || [118, 72], hr = x.hr, low = s < 60, co = low ? Math.max(0.3, s / 60) : Math.min(5.6, 5.2 * (s / 118)); return {hr, sbp:s, dbp:d, cvp:low ? 10 : 6, pas:24, pad:10, paop:10, co, ci:co / 1.8, svr:1150, svo2:low ? 35 : 70, spo2:low ? 78 : 97, rr:14}; };
+function run(x, hide) {
+  cur = x; mystery = !!hide; unfreeze(); sim.dropFocus();
+  mine = {rhythm:x.r, hr:x.hr, vit:vitals(x), mods:Object.assign({}, x.m || {}), dev:hide ? [] : x.dev || []};
+  setState(true); buf.gen = -1; opt.cal = false; cal.a = cal.b = null; H3.show(x, hide); chipText(); syncBar(); caption();
+  if (eng.t < 12) buf.gen = -1;
+}
+const chipText = () => { const c = $('#chip'); if (c) c.textContent = mystery ? 'Which rhythm is this?' : cur.name; };
+function enter() {
+  if (on || !sim) return; on = true; document.body.classList.add('ekg'); document.body.classList.remove('drawer', 'solo', 'big', 'full');
+  back = {see:sim.S.see, cond:!!sim.S.layer.cond}; sim.S.layer.cond = true; sim.setCond(true); if (!sim.S.see) sim.toggleSee(true);
+  sim.goView('front'); zoom(); play(true); run(cur, mystery); draw(); fitSoon();
+}
+function exit() {
+  if (!on) return; unfreeze(); on = false; document.body.classList.remove('ekg'); H3.show(null); mystery = false;
+  sim.setCond(back.cond); if (sim.S.see !== back.see) sim.toggleSee(back.see); speed(1);
+  if (sim.st === mineSt) sim.restoreCase();   // a newly picked case has already set its own state
+  sim.goView(sim.cur?.view || 'front'); fitSoon();
+}
+// closer than the standard front view: the EKG section is about the heart muscle, not the great vessels
+function zoom() { const C = window.__simC; if (!C?.flyTo) return; setTimeout(() => { if (on) C.flyTo(new C.THREE.Vector3(0.5, -0.6, 0.3), new C.THREE.Vector3(0.12, 0.14, 1), C.defaultDist() * 0.7); }, 60); }
+const fitSoon = () => { for (const d of [30, 250]) setTimeout(() => window.dispatchEvent(new Event('resize')), d); };
+const ui = () => window.__ui || {};
+function play(v) { const b = ui().play; if (b && (b.getAttribute('aria-pressed') === 'true') !== v) b.click(); }
+function speed(v) { const s = ui().sp; if (s) { s.value = String(v); s.dispatchEvent(new Event('change')); } const m = $('#ekspd'); if (m) m.value = String(v); }
+
+// ------------------------------------------------------------ the dock under the heart
+const PH = [['sa', 'Starts', '#ffe07a'], ['p', 'P wave: atria', COL.p], ['pr', 'PR: AV node', COL.pr], ['q', 'QRS: ventricles', COL.q], ['t', 'T wave: recovery', COL.t]];
+let cv, ctx, capEl, W = 0, HH = 0, grid = null;
+function buildDock() {
+  const tog = (k, text, title) => el('button', {class:'ekb', type:'button', 'data-ek':k, title, on:{click:() => { opt[k] = !opt[k]; if (k === 'cal') { if (opt.cal) { freeze(); const t = eng.t, w = win(); cal.a = t - w * 0.6; cal.b = t - w * 0.4; snapCal(); } } else if (k !== 'beep') store.set('heart.ekgopt', {lab:opt.lab, lad:opt.lad, meas:opt.meas, pulse:opt.pulse, v1:opt.v1}); if (k === 'beep' && opt.beep) beep(0); syncBar(); caption(); }}}, text);
+  const d = el('div', {id:'ekdock'},
+    el('div', {class:'ekbar'},
+      el('button', {class:'ekb main', type:'button', id:'ekfrz', on:{click:() => frozen ? unfreeze() : freeze()}}, '⏸ Freeze'),
+      el('button', {class:'ekb', type:'button', title:'Beat before', 'aria-label':'Beat before', on:{click:() => stepBeat(-1)}}, '◀ Beat'), el('button', {class:'ekb', type:'button', title:'Next beat', 'aria-label':'Next beat', on:{click:() => stepBeat(1)}}, 'Beat ▶'),
+      el('select', {class:'ekb', id:'ekspd', 'aria-label':'Speed', on:{change:e => speed(+e.target.value)}}, el('option', {value:1}, 'Real time'), el('option', {value:0.5}, 'Half speed'), el('option', {value:0.2}, 'Slow motion')),
+      el('span', {class:'eksp'}),
+      tog('lab', 'P QRS T', 'Name and color the waves'), tog('meas', 'Measure', 'Show the R to R, PR and QRS times'), tog('cal', 'Calipers', 'Drag two points to measure and march out a rhythm'), tog('lad', 'Ladder', 'Ladder diagram: how each impulse travels from atria to ventricles'), tog('pulse', 'Pulse', 'Arterial pressure: does each beat make a pulse?'), tog('v1', 'V1', 'Add lead V1'), tog('beep', '🔊', 'Beep with each QRS')),
+    el('div', {class:'ekph'}, PH.map(([k, t, c]) => el('button', {type:'button', class:'ekp', 'data-ph':k, style:'--c:' + c, title:'Freeze on this moment of the beat', on:{click:() => toPhase(k)}}, t))),
+    cv = el('canvas', {id:'ekc', tabindex:'0', role:'img', 'aria-label':'Live rhythm strip. Tap a beat to replay it slowly on the heart.'}), capEl = el('div', {class:'ekcap', 'aria-live':'polite'}));
+  $('.stagecol').append(d); ctx = cv.getContext('2d');
+  cv.addEventListener('pointerdown', e => { const t = tAt(e); scrub = {x:e.clientX, t, moved:false, id:e.pointerId}; if (opt.cal) { scrub.cal = Math.abs(t - cal.a) < Math.abs(t - cal.b) ? 'a' : 'b'; } });
+  cv.addEventListener('pointermove', e => { if (!scrub || e.pointerId !== scrub.id) return; if (!scrub.moved && Math.abs(e.clientX - scrub.x) < 5) return;
+    if (!scrub.moved) { scrub.moved = true; try { cv.setPointerCapture(e.pointerId); } catch (_) {} freeze(); }
+    const t = tAt(e); if (scrub.cal) cal[scrub.cal] = t; else { replay = null; sel = null; tHead = t; } caption(); });
+  const up = e => { if (!scrub) return; const s = scrub; scrub = null; if (e.type === 'pointercancel') return; if (!s.moved && !s.cal) pickBeat(s.t); else if (s.cal) { if (!s.moved) cal[s.cal] = s.t; snapCal(s.cal); caption(); } };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { stepBeat(-1); e.preventDefault(); } if (e.key === 'ArrowRight') { stepBeat(1); e.preventDefault(); } if (e.key === ' ') { frozen ? unfreeze() : freeze(); e.preventDefault(); } });
+}
+function syncBar() {
+  document.querySelectorAll('[data-ek]').forEach(b => { b.setAttribute('aria-pressed', !!opt[b.dataset.ek]); if (['lab', 'lad', 'meas'].includes(b.dataset.ek)) b.disabled = mystery && !hintOn; });
+  const f = $('#ekfrz'); if (f) { f.textContent = frozen ? '▶ Run' : '⏸ Freeze'; f.setAttribute('aria-pressed', frozen); }
+}
+let hintOn = false;   // in practice the learner can ask for the labels
+const show = k => opt[k] && (!mystery || hintOn);
+
+// ------------------------------------------------------------ freeze, scrub, replay one beat
+function freeze() { if (frozen) return; frozen = true; play(false); tHead = eng.t - 0.02; syncBar(); }
+function unfreeze() { if (!frozen) { return; } frozen = false; tHead = null; sel = replay = null; opt.cal = false; play(true); syncBar(); caption(); }
+const beatT = b => b.q ?? b.p ?? b.spike;
+const events = () => { const t0 = eng.t - win() + 0.1; return eng.beats.filter(b => !b.mute && beatT(b) != null && (b.p ?? b.q ?? b.spike) > t0 && beatT(b) < eng.t - 0.35 && !hiddenP(b)).sort((x, y) => beatT(x) - beatT(y)); };
+// a P wave buried inside a wide beat, or one of the marching P waves of a rhythm whose beats have their own entry
+const hiddenP = b => b.q == null && b.p != null && eng.beats.some(c => c.q != null && b.p > c.q - 0.1 && b.p < c.q + (c.wide ? 0.34 : 0.14));
+function pickBeat(t) { freeze(); const l = events(); if (!l.length) { tHead = t; caption(); return; } sel = l.reduce((a, b) => Math.abs((b.q != null ? b.q + 0.08 : beatT(b)) - t) < Math.abs((a.q != null ? a.q + 0.08 : beatT(a)) - t) ? b : a); startReplay(); }
+function stepBeat(d) { freeze(); const l = events(); if (!l.length) return; let i = l.indexOf(sel); i = i < 0 ? (d < 0 ? l.length - 1 : 0) : Math.max(0, Math.min(l.length - 1, i + d)); sel = l[i]; startReplay(); }
+function span(b) { const a = (b.p ?? b.aspike ?? b.q ?? b.spike) - 0.08, q = b.q, qt = QT(); let z = q != null ? q + (b.wide ? qt * 0.95 + 0.14 : qt * 0.78 + 0.14) : beatT(b) + 0.4; const nx = eng.beats.filter(c => !c.mute && c.q != null && c.q > (q ?? beatT(b)) + 0.05).map(c => (c.p != null && c.p > a + 0.1 ? c.p : c.q) - 0.03); z = Math.min(z, eng.t, ...nx); return [a, Math.max(z, a + 0.2)]; }
+function startReplay() { const [a, b] = span(sel); replay = {a, b, at:performance.now()}; caption(); }
+function toPhase(k) {
+  if (mystery && !hintOn) return; const l = events().filter(b => b.q != null && (k === 'q' || k === 't' || b.p != null)); freeze(); if (!l.length) return; const b = l.includes(sel) ? sel : l[l.length - 1]; sel = b; replay = null;
+  tHead = k === 'sa' ? (b.p ?? b.q) + 0.01 : k === 'p' ? b.p + 0.07 : k === 'pr' ? (b.p + 0.1 + b.q) / 2 : k === 'q' ? b.q + 0.05 : b.q + QT() * 0.78; caption(k);
+}
+const QT = () => { const rr = 60 / Math.max(eng.hr, 30), m = eng.mods; return Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1); };
+const qrsW = b => b.wide ? 0.16 * Math.min(1.5, b.sw || 1) : eng.mods.lbbb ? 0.15 : eng.mods.rbbb ? 0.14 : eng.mods.delta ? 0.12 : 0.09;
+const phaseAt = t => { let r = null; for (const b of eng.beats) { if (b.mute) continue; if (b.q != null) { const x = t - b.q; if (x >= -0.01 && x < qrsW(b)) return 'q'; if (x >= qrsW(b) + 0.03 && x < QT() * 0.78 + 0.1) r = r || 't'; if (b.p != null && t > b.p + 0.11 && x < -0.01) r = 'pr'; } if (b.p != null) { const x = t - b.p; if (x >= -0.02 && x < 0.02) return 'sa'; if (x >= 0.02 && x <= 0.11) return 'p'; } } return r; };
+
+// what the learner is looking at, in words
+const s2 = x => x.toFixed(2) + ' s', box = x => (x / 0.2).toFixed(1).replace('.0', '') + ' large boxes';
+function describe(b) {
+  const out = [], l = eng.beats.filter(c => c.q != null && !c.mute).sort((x, y) => x.q - y.q), i = l.indexOf(b), rr = i > 0 ? b.q - l[i - 1].q : null;
+  if (b.q == null) if (b.spike != null && cur.id === 'undersense') return 'The pacemaker fired without seeing the heart’s own beat. The muscle had just fired, so nothing happens this time. A spike on a T wave can start VT or VF.';
+  return b.p != null ? 'P wave with no QRS after it: the impulse was blocked, so only the atria squeeze.' : 'Pacing spike with no QRS after it: no capture, so the heart does not respond.';
+  const name = tagOf(b); if (name) out.push(name + '.');
+  if (b.p != null) out.push(`P wave, then PR ${s2(b.pr)}${b.pr > 0.2 ? ' (long)' : ''}.`); else if (b.aspike == null) out.push(['af', 'flutter'].includes(eng.kind) ? 'No P wave in front.' : b.rp || ['junc', 'svt'].includes(eng.kind) ? 'No P wave in front: the atria are activated backward, during or just after the QRS.' : 'No P wave in front.');
+  if (!(eng.mods.sine)) out.push(`QRS about ${s2(qrsW(b))}, ${qrsW(b) >= 0.12 ? 'wide' : 'narrow'}.`);
+  if (rr) out.push(`${s2(rr)} since the last QRS.`);
+  out.push(b.stroke > 0.6 ? 'Full squeeze.' : b.stroke > 0 ? 'Weak squeeze: little time to fill.' : 'No squeeze and no pulse.'); return out.join(' ');
+}
+const tagOf = b => b.ect || b.esc || (b.pace ? b.q == null ? '' : 'Paced' : b.q == null && b.spike != null ? cur.id === 'undersense' ? 'Mistimed spike' : 'No capture' : cur.id === 'pac' && b.pv ? 'PAC' : cur.id === 'pvc' && b.wide ? 'PVC' : b.q == null && b.p != null && ['mob1', 'mob2', 'avb21', 'hgavb'].includes(cur.id) ? 'Dropped' : '');
+const PTXT = {sa:'The beat starts. The SA node fires at the top of the right atrium. It is too small to show on the EKG.', p:'P wave: the impulse crosses both atria, and they squeeze a moment later.', pr:'PR segment: the impulse waits in the AV node. The line is flat while the ventricles finish filling.', q:'QRS: the impulse races down the bundles and the ventricles start to squeeze. The valves to the arteries open.', t:'T wave: the ventricles recover and relax, ready to fill again.'};
+function caption(ph) {
+  if (!capEl) return; capEl.innerHTML = '';
+  if (opt.cal && cal.a != null) { const d = Math.abs(cal.b - cal.a); capEl.append(el('b', {}, `${Math.round(d * 1000)} ms`), ` = ${(d / 0.04).toFixed(1)} small boxes, ${box(d)}. As an R to R gap: ${Math.round(60 / Math.max(d, 0.05))} a minute. The thin lines march the same gap along the strip.`); return; }
+  if (!frozen) { capEl.append(mystery ? 'Read the strip and watch the heart. Tap any beat to replay it slowly.' : 'Tap any beat to freeze it and replay it slowly on the heart. Drag along the strip to move through time.'); return; }
+  if (ph && PTXT[ph]) capEl.append(PTXT[ph]); else if (sel) { const l = events(), i = l.indexOf(sel); capEl.append(el('b', {}, i >= 0 ? `Beat ${i + 1} of ${l.length}: ` : 'This beat: '), mystery && !hintOn ? 'watch the atria, then the ventricles.' : describe(sel)); }
+  else { const p = mystery && !hintOn ? null : phaseAt(tHead); capEl.append(p ? PTXT[p] : 'Between beats: the heart is relaxed and filling.'); }
+}
+
+// ------------------------------------------------------------ drawing
+const buf = {dt:0.004, N:2700, k1:null, gen:-1, L:{II:new Float32Array(2700), V1:new Float32Array(2700), art:new Float32Array(2700)}};
+function fill() {
+  const {dt, N} = buf, k = Math.floor(eng.t / dt); if (buf.gen !== eng.gen || buf.k1 == null || k - buf.k1 > N || k < buf.k1) buf.k1 = k - N;
+  for (let j = buf.k1 + 1; j <= k; j++) { const t = j * dt, i = ((j % N) + N) % N; buf.L.II[i] = eng.ecg(t, 'II'); buf.L.V1[i] = eng.ecg(t, 'V1'); buf.L.art[i] = eng.art(t); }
+  buf.k1 = k; buf.gen = eng.gen;
+}
+const mmOf = w => Math.max(2.9, Math.min(5.2, w / (25 * (w < 520 ? 4.6 : 7))));
+const win = () => Math.min(10.4, (W || 700) / (25 * mmOf(W || 700)));
+const tAt = e => { const r = cv.getBoundingClientRect(); return eng.t - win() + (e.clientX - r.left) / r.width * win(); };
+function paper(c, w, h, mm) { c.fillStyle = '#0e1318'; c.fillRect(0, 0, w, h); for (const [s, col] of [[1, 'rgba(255,110,110,.075)'], [5, 'rgba(255,95,95,.24)']]) { c.strokeStyle = col; c.lineWidth = 1; c.beginPath(); for (let x = 0; x < w; x += mm * s) { c.moveTo(x, 0); c.lineTo(x, h); } for (let y = 0; y < h; y += mm * s) { c.moveTo(0, y); c.lineTo(w, y); } c.stroke(); } }
+// everything drawn over the paper, shared by the live strip and the still comparison strips. S: {ctx, w, mm, t0, t1, E, x}
+function marksOn(S, y0, y1) {
+  const {c, t0, t1, E} = S, X = t => (t - t0) * 25 * S.mm, font = Math.max(11, Math.min(13, S.mm * 2.7));
+  c.font = `700 ${font}px system-ui,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'top'; let last = {p:-99, q:-99, t:-99};
+  const af = ['af', 'vf', 'asys'].includes(E.kind), qt = (() => { const rr = 60 / Math.max(E.hr, 30); return Math.min(0.48, 0.4 * Math.sqrt(rr)); })();
+  const band = (a, b, col) => { c.fillStyle = col + '1f'; c.fillRect(X(a), y0, Math.max(1, X(b) - X(a)), y1 - y0); };
+  const txt = (s, t, k) => { const x = X(t), w = c.measureText(s).width; if (x < 4 || x > S.w - 4 || Object.values(last).some(v => Math.abs(v - x) < w / 2 + 9)) return; c.fillStyle = COL[k]; c.fillText(s, x, y0 + 3); last[k] = x; };
+  const L = E.beats.filter(b => !b.mute && (b.q ?? b.p ?? 0) > t0 - 0.8 && (b.p ?? b.q ?? 1e9) < t1).sort((a, b) => (a.p ?? a.q) - (b.p ?? b.q));
+  if (E.mods.sine || E.kind === 'tdp' || E.kind === 'pmvt' || af && E.kind !== 'af') return;
+  for (const b of L) { if (b.q != null) { band(b.q - 0.005, b.q + S.qw(b), COL.q); txt('QRS', b.q + 0.045, 'q'); } if (b.p != null) { band(b.p - 0.01, b.p + 0.11, COL.p); txt('P', b.p + 0.05, 'p'); } if (b.q != null && b.p != null && b.q - b.p > 0.13) band(b.p + 0.11, b.q - 0.005, COL.pr); }
+  if (60 / Math.max(E.hr, 30) > 0.52 && E.kind !== 'flutter') for (const b of L) if (b.q != null) { const tc = b.q + (b.wide ? qt * 0.95 : qt * 0.78); band(tc - 0.09, tc + 0.1, COL.t); txt('T', tc, 't'); }
+}
+function ladder(S, h) {
+  const {c, t0, t1, E} = S, X = t => (t - t0) * 25 * S.mm, a0 = 3, a1 = h * 0.33, v0 = h * 0.67, v1 = h - 3, K = E.kind;
+  c.fillStyle = '#0a1016'; c.fillRect(0, 0, S.w, h); c.strokeStyle = '#33424f'; c.lineWidth = 1; c.beginPath(); for (const y of [a1, v0, h]) { c.moveTo(0, Math.round(y) + 0.5); c.lineTo(S.w, Math.round(y) + 0.5); } c.stroke();
+  const line = (ta, ya, tb, yb, col, w) => { c.strokeStyle = col; c.lineWidth = w || 2; c.beginPath(); c.moveTo(X(ta), ya); c.lineTo(X(tb), yb); c.stroke(); };
+  const star = (t, y, col) => { c.fillStyle = col; c.beginPath(); c.arc(X(t), y, 3.2, 0, 7); c.fill(); };
+  if (K === 'af' || (E.rhythm === 'sss')) { c.strokeStyle = COL.p; c.lineWidth = 1.4; c.beginPath(); let up = false; for (let t = t0; t < t1; t += 0.012) { const ph = ((t % 16) + 16) % 16; if (E.rhythm === 'sss' && ph >= 6.2) { up = false; continue; } const y = (a0 + a1) / 2 + (a1 - a0) * 0.32 * Math.sin(t * 47) * Math.sin(t * 13 + 1); up ? c.lineTo(X(t), y) : c.moveTo(X(t), y); up = true; } c.stroke(); }
+  if (K === 'flutter') { const per = 60 / (EXTRA[E.rhythm]?.fr || 300), k0 = Math.floor((t0 - (E.flOff || 0)) / per); for (let k = k0; k * per + (E.flOff || 0) < t1; k++) { const t = k * per + (E.flOff || 0); line(t, a0, t + 0.05, a1, COL.p); const hit = E.beats.some(b => b.q != null && b.q - t > 0.06 && b.q - t < per + 0.06); if (!hit) { line(t + 0.05, a1, t + 0.09, (a1 + v0) / 2, COL.pr, 1.4); } else line(t + 0.05, a1, E.beats.find(b => b.q != null && b.q - t > 0.06 && b.q - t < per + 0.06).q, v0, COL.pr, 1.6); } }
+  if (K === 'vf') { c.strokeStyle = COL.q; c.lineWidth = 1.4; c.beginPath(); for (let t = t0; t < t1; t += 0.012) { const y = (v0 + v1) / 2 + (v1 - v0) * 0.4 * Math.sin(t * 41) * Math.sin(t * 11); t === t0 ? c.moveTo(0, y) : c.lineTo(X(t), y); } c.stroke(); return; }
+  for (const b of E.beats) { if (b.mute || (b.q ?? b.p ?? b.spike ?? 0) < t0 - 0.5 || (b.p ?? b.q ?? b.spike ?? 1e9) > t1) continue; const mid = (a1 + v0) / 2, junc = b.q != null && b.p == null && !b.wide && !['af', 'flutter'].includes(K);
+    if (b.p != null) { line(b.p, a0, b.p + 0.07, a1, COL.p); star(b.p, a0 + 1, b.pv || b.ect && b.q == null ? '#ff9f43' : '#ffe07a');
+      if (b.q != null) line(b.p + 0.07, a1, b.q, v0, COL.pr, 1.7); else { const deep = ['mob2', 'hgavb', 'chb'].includes(E.rhythm) ? 0.85 : 0.5, y = a1 + (v0 - a1) * deep, x = b.p + 0.07 + 0.06 * deep * 2; line(b.p + 0.07, a1, x, y, COL.pr, 1.7); if (!hidIn(E, b)) line(x - 0.03, y, x + 0.03, y, '#ff5b4d', 3); } }
+    if (b.q != null) { if (b.pre) { line(b.q - 0.04, a1, b.q, v0, '#ff6fa3', 2); line(b.q, v0, b.q + 0.09, v1, COL.q); }
+      else if (b.wide) { line(b.q, v1, b.q + 0.09, v0, COL.q); star(b.q, v1 - 1, b.pace ? '#fff' : '#ff9f43'); }
+      else if (junc) { star(b.q - 0.03, mid, '#ff9f43'); line(b.q - 0.03, mid, b.q, v0, COL.pr, 1.7); line(b.q, v0, b.q + 0.07, v1, COL.q); if (K !== 'chb') { const r = b.rp ?? (K === 'svt' ? 0.05 : 0.08); line(b.q - 0.03, mid, b.q + r, a1, COL.pr, 1.4); line(b.q + r, a1, b.q + r + 0.06, a0, COL.p); } }
+      else { if (K === 'af' && b.p == null) line(b.q - 0.11, a1, b.q, v0, COL.pr, 1.6); line(b.q, v0, b.q + 0.07, v1, COL.q); } }
+    if (b.spike != null) star(b.spike, v1 - 1, '#fff'); }
+  c.fillStyle = '#0a1016cc'; c.fillRect(0, 0, 58, h); c.font = '600 11px system-ui,sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
+  c.fillStyle = COL.p; c.fillText('Atria', 4, h / 6); c.fillStyle = COL.pr; c.fillText('AV node', 4, h / 2); c.fillStyle = COL.q; c.fillText('Ventricles', 4, h * 5 / 6);
+}
+const hidIn = (E, b) => E.beats.some(c => c.q != null && c.wide && b.p > c.q - 0.2 && b.p < c.q + 0.3);
+function measures(S, y) {
+  const {c, t0, t1, E} = S, X = t => (t - t0) * 25 * S.mm; if (['vf', 'asys'].includes(E.kind)) return;
+  const q = E.beats.filter(b => b.q != null && !b.mute && b.q > t0 - 3 && b.q < t1).sort((a, b) => a.q - b.q); c.font = '600 11.5px system-ui,sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'center'; c.lineWidth = 1.3;
+  for (let i = 1; i < q.length; i++) { const a = X(q[i - 1].q + 0.03), b = X(q[i].q + 0.03), d = q[i].q - q[i - 1].q, m = (Math.max(a, 0) + b) / 2; c.strokeStyle = '#e6edf3'; c.beginPath(); c.moveTo(a, y - 4); c.lineTo(a, y + 4); c.moveTo(a, y); c.lineTo(b, y); c.moveTo(b, y - 4); c.lineTo(b, y + 4); c.stroke();
+    const s = b - a > 92 ? `${d.toFixed(2)} s = ${Math.round(60 / d)}/min` : b - a > 34 ? d.toFixed(2) : ''; if (s && b - Math.max(a, 0) > c.measureText(s).width + 6) { const w = c.measureText(s).width + 6; c.fillStyle = '#0e1318'; c.fillRect(m - w / 2, y - 8, w, 16); c.fillStyle = '#fff'; c.fillText(s, m, y); } }
+  let lx = -99; for (const b of q) { if (E.kind === 'tdp' || E.kind === 'pmvt') break; const x = X(b.q); if (x - lx < 92) continue; lx = x; const s = (b.p != null ? 'PR ' + b.pr.toFixed(2) + '  ' : '') + 'QRS ' + S.qw(b).toFixed(2); c.fillStyle = '#cfe3ee'; if (x > 30 && x < S.w - 40) c.fillText(s, x, y + 14); }
+}
+function tags(S, y) {
+  const {c, t0, t1, E} = S, X = t => (t - t0) * 25 * S.mm; c.font = '700 12px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; let lx = -99;
+  for (const b of E.beats) { if (b.mute) continue; const t = b.q ?? b.p ?? b.spike; if (t == null || t < t0 || t > t1) continue; const s = tagOf(b); if (!s) continue; const w = c.measureText(s).width + 10, x = Math.max(w / 2 + 2, Math.min(S.w - w / 2 - 2, X(t + 0.06))); if (x - lx < w + 4) continue; lx = x; c.fillStyle = '#3a2a08e6'; c.beginPath(); c.roundRect(x - w / 2, y - 9, w, 18, 6); c.fill(); c.fillStyle = '#ffd76a'; c.fillText(s, x, y); }
+}
+function draw() {
+  if (!on) return; requestAnimationFrame(draw);
+  if (sim.st !== mineSt) { document.querySelector('.tab[data-p=cases]')?.click(); return; }   // a case was opened from a search or a link: hand the heart back
+  const r = cv.getBoundingClientRect(); if (r.width < 60 || r.height < 40) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(r.width), h = Math.round(r.height), mm = mmOf(w);
+  if (w !== W || h !== HH || !grid) { W = w; HH = h; cv.width = w * dpr; cv.height = h * dpr; grid = document.createElement('canvas'); grid.width = w * dpr; grid.height = h * dpr; const g = grid.getContext('2d'); g.scale(dpr, dpr); paper(g, w, h, mm); }
+  if (replay) { const len = (replay.b - replay.a) / 0.22 * 1000, k = (performance.now() - replay.at) % (len + 500); tHead = replay.a + Math.min(1, k / len) * (replay.b - replay.a); }
+  fill(); const c = ctx, t1 = eng.t, t0 = t1 - win(), S = {c, w, mm, t0, t1, E:eng, qw:qrsW}; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(grid, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const lad = show('lad') ? Math.min(54, h * 0.24) : 0, art = opt.pulse ? Math.min(46, h * 0.2) : 0, two = opt.v1 || (cur.v1 && h > 200), eh = h - lad - art, lh = two ? eh / 2 : eh, X = t => (t - t0) * 25 * mm;
+  if (show('lab')) marksOn(S, lad, lad + eh);
+  if (sel && frozen) { const [a, b] = span(sel); c.fillStyle = 'rgba(43,196,224,.14)'; c.fillRect(X(a), 0, X(b) - X(a), h); c.strokeStyle = '#2bc4e0'; c.lineWidth = 1.5; c.strokeRect(X(a), 1, X(b) - X(a), h - 2); }
+  const trace = (k, y0, sc, col, lw) => { const B = buf.L[k], {dt, N} = buf; c.strokeStyle = col; c.lineWidth = lw; c.lineJoin = 'round'; c.beginPath(); let col0 = null, mn, mx, kn, kx, st = true;
+    const put = () => { for (const [j, v] of kn < kx ? [[kn, mn], [kx, mx]] : [[kx, mx], [kn, mn]]) { const x = X(j * dt), y = y0 - v * sc; st ? c.moveTo(x, y) : c.lineTo(x, y); st = false; } };
+    for (let j = Math.ceil(t0 / dt); j <= buf.k1; j++) { const v = B[((j % N) + N) % N], q = Math.floor(X(j * dt)); if (q !== col0) { if (col0 !== null) put(); col0 = q; mn = mx = v; kn = kx = j; } else { if (v < mn) { mn = v; kn = j; } if (v > mx) { mx = v; kx = j; } } } if (col0 !== null) put(); c.stroke(); };
+  const mv = Math.min(mm * 10, lh * 0.36);
+  c.save(); c.beginPath(); c.rect(0, lad, w, eh); c.clip(); trace('II', lad + lh * 0.62, mv, '#eaf4f7', 1.9); if (two) trace('V1', lad + lh * 1.5, mv, '#eaf4f7', 1.9); c.restore();
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '700 13px system-ui,sans-serif'; c.fillStyle = '#9fe3f2'; c.fillText('II', 6, lad + lh * 0.62 + 18); if (two) c.fillText('V1', 6, lad + lh * 1.5 + 18);
+  if (show('lab')) tags(S, lad + eh - (show('meas') ? 34 : 12)); if (show('meas')) measures(S, lad + eh - 23);
+  if (art) { const y = h - art; c.fillStyle = '#0b0f13'; c.fillRect(0, y, w, art); c.save(); c.beginPath(); c.rect(0, y, w, art); c.clip(); if (++artN % 12 === 1) { let a = 1e9, z = -1e9; const B = buf.L.art, {dt, N} = buf; for (let j = Math.ceil(t0 / dt); j <= buf.k1; j += 3) { const v = B[((j % N) + N) % N]; if (v < a) a = v; if (v > z) z = v; } artR = [a, z]; }
+    const flat = artR[1] - artR[0] < 9, lo = Math.min(20, artR[0] - 6), hi = Math.max(lo + 60, artR[1] + 8), k = (art - 6) / (hi - lo); trace('art', h - 3 + lo * k, k, '#ff6b62', 1.6); c.restore(); c.fillStyle = '#ff8a82'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '600 11.5px system-ui,sans-serif'; const s = flat ? 'Pressure: no pulse' : `Pressure ${Math.round(artR[1])}/${Math.round(artR[0])}`; c.fillStyle = '#0b0f13cc'; c.fillRect(2, y + 1, c.measureText(s).width + 8, 15); c.fillStyle = '#ff8a82'; c.fillText(s, 6, y + 12); }
+  if (lad) ladder(S, lad);
+  if (opt.cal && cal.a != null) { const d = cal.b - cal.a; c.lineWidth = 1; c.strokeStyle = 'rgba(255,225,74,.35)'; if (Math.abs(d) > 0.06) for (let k = -40; k <= 40; k++) { const t = cal.a + k * d; if (t > t0 && t < t1) { c.beginPath(); c.moveTo(X(t), lad); c.lineTo(X(t), h - art); c.stroke(); } }
+    c.strokeStyle = '#ffe14a'; c.lineWidth = 2; for (const t of [cal.a, cal.b]) { c.beginPath(); c.moveTo(X(t), lad); c.lineTo(X(t), h - art); c.stroke(); c.fillStyle = '#ffe14a'; c.beginPath(); c.arc(X(t), h - art - 9, 8, 0, 7); c.fill(); } const y = lad + eh * 0.9; c.beginPath(); c.moveTo(X(cal.a), y); c.lineTo(X(cal.b), y); c.stroke(); }
+  else if (frozen && tHead != null) { c.strokeStyle = '#2bc4e0'; c.lineWidth = 2; c.beginPath(); c.moveTo(X(tHead), 0); c.lineTo(X(tHead), h); c.stroke(); }
+  const ph = mystery && !hintOn ? null : phaseAt(frozen ? tHead : t1); if (ph !== lastPh) { lastPh = ph; document.querySelectorAll('.ekp').forEach(b => b.classList.toggle('lit', b.dataset.ph === ph)); }
+  if (replay) return; if (frozen) return; const hb = eng.beats.find(b => b.q != null && !b.mute && b.q <= t1 && b.q > lastQ); if (hb) { lastQ = hb.q; if (opt.beep) beep(1); } if (lastQ > t1) lastQ = t1;
+}
+let lastPh = '', lastQ = -1, ac = null, artN = 0, artR = [60, 120];
+function beep(go) { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); if (!go) return; const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.12, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.09); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.1); } catch (e) {} }
+function snapCal(k) { const pts = eng.beats.flatMap(b => [b.q != null && !b.mute ? b.q + 0.032 : null, b.p != null ? b.p + 0.05 : null]).filter(t => t != null); for (const n of k ? [k] : ['a', 'b']) { let best = null; for (const t of pts) if (Math.abs(t - cal[n]) < (k ? 0.05 : 0.5) && t < eng.t && (best == null || Math.abs(t - cal[n]) < Math.abs(best - cal[n]))) best = t; if (best != null) cal[n] = best; }
+  if (!k && Math.abs(cal.a - cal.b) < 0.05) cal.b = cal.a + 0.2; }
+
+// a still strip of another rhythm, for side-by-side comparison
+function still(x) {
+  const c = el('canvas', {class:'ekstill', role:'img', 'aria-label':'Rhythm strip: ' + x.name}); const go = () => { const w = c.clientWidth, h = c.clientHeight; if (!w) return; const d = Math.min(devicePixelRatio || 1, 2); c.width = w * d; c.height = h * d; const g = c.getContext('2d'); g.scale(d, d); const secs = 6, mm = w / (25 * secs);
+    const E = new Engine(); E.t = 20; E.setVitals(vitals(x)); E.set({rhythm:x.r, hr:x.hr, mods:x.m || {}, st:{}, prefill:true});
+    const special = b => b.ect || b.pv && x.id === 'pac' || b.wide && x.id === 'pvc' || b.spike != null || b.p != null && b.q == null; const wants = E.beats.some(special);
+    for (let i = 0; i < 40 && (x.id === 'sss' ? !(((E.t - secs) % 16) < 3.5 && ((E.t - secs) % 16) > 2.5) : wants && !E.beats.some(b => special(b) && (b.p ?? b.q ?? b.spike) > E.t - 4.6 && (b.p ?? b.q ?? b.spike) < E.t - 1.8)); i++) for (let k = 0; k < 20; k++) E.step(0.02);
+    paper(g, w, h, mm); const t0 = E.t - secs; g.strokeStyle = '#eaf4f7'; g.lineWidth = 1.6; g.beginPath(); for (let i = 0; i <= w * 2; i++) { const t = t0 + i / 2 / w * secs, y = h * 0.64 - E.ecg(t, x.v1 ? 'V1' : 'II') * Math.min(mm * 10, h * 0.4); i ? g.lineTo(i / 2, y) : g.moveTo(0, y); } g.stroke(); g.fillStyle = '#9fe3f2'; g.font = '700 12px system-ui,sans-serif'; g.fillText(x.v1 ? 'V1' : 'II', 5, h - 6); };
+  new ResizeObserver(go).observe(c); return c;
+}
+
+// ------------------------------------------------------------ side panel
+let pane, body, mode = 'learn';
+const MODES = [['learn', '📖 Learn'], ['read', '🔎 Read it'], ['name', '🎯 Name it']];
+function buildPane() {
+  pane = $('#p-ekg'); pane.innerHTML = '';
+  pane.append(el('h2', {}, 'EKG rhythms'), el('p', {class:'small'}, 'The strip under the heart and the 3D heart run from the same beats. Tap a beat to replay it slowly.'), el('div', {class:'seg ekmodes', role:'group', 'aria-label':'EKG mode'}, MODES.map(([k, t]) => el('button', {class:'btn', type:'button', 'data-em':k, on:{click:() => setMode(k)}}, t))), body = el('div', {id:'ekbody'}),
+    el('details', {class:'small eksrc'}, el('summary', {}, 'Sources and limits'), el('p', {}, 'Criteria and treatment follow the 2025 AHA adult advanced life support guideline and algorithms, the 2018 ACC/AHA/HRS bradycardia and conduction guideline, the 2015 ACC/AHA/HRS supraventricular tachycardia guideline, the 2017 AHA/ACC/HRS ventricular arrhythmia guideline, the 2023 ACC/AHA/ACCP/HRS atrial fibrillation guideline, the AHA/ACCF/HRS recommendations for reading the electrocardiogram, and StatPearls (NIH Bookshelf) for junctional and escape rates.'), el('p', {}, 'The strips are generated by the simulator, so they are cleaner than real recordings. Teaching model, not for clinical decisions. Follow your local protocols.')));
+  const rt = $('#p-rhy'); if (rt && !rt.querySelector('.ekgo')) rt.prepend(el('button', {class:'btn ekgo', type:'button', style:'width:100%;margin-bottom:8px;white-space:normal', on:{click:() => document.querySelector('.tab[data-p=ekg]')?.click()}}, '📈 Learn and practice reading these: open the EKG section'));
+}
+function setMode(m, x) { mode = m; hintOn = false; document.querySelectorAll('[data-em]').forEach(b => b.setAttribute('aria-pressed', b.dataset.em === m)); if (m === 'learn') learn(x || (mystery ? BY.nsr : cur)); else if (m === 'read') { rd = null; readNew(); } else quizHome(); }
+const top = () => { pane.scrollTop = 0; };
+const isDone = id => { const s = stats().s['ekg:' + id]; return s && !s[2]; };
+
+function card(x, o) {
+  o = o || {}; const b = el('div', {class:'ekcard'});
+  b.append(el('h3', {class:'ekname'}, x.name), el('p', {class:'ekkey'}, el('b', {}, 'Look for: '), x.key));
+  b.append(el('table', {class:'hd ekt'}, ['Rate', 'Rhythm', 'P waves', 'PR interval', 'QRS'].map((k, i) => el('tr', {}, el('th', {scope:'row'}, k), el('td', {}, x.c[i])))));
+  b.append(el('h4', {}, 'Why the strip looks this way'), el('p', {}, x.why), el('h4', {}, 'What the heart does'), el('p', {}, x.heart));
+  if (!o.plain && window.Mol3D) b.append(el('button', {class:'btn ekmol', type:'button', on:{click:() => window.Mol3D.open('ap')}}, '🧬 The action potential behind each wave, in 3D'));
+  b.append(el('h4', {}, 'Causes'), el('p', {}, x.cause), el('h4', {}, 'What to do'), el('p', {}, x.rx));
+  if (x.vs.length) { const out = el('div', {class:'ekcmp'}); b.append(el('h4', {}, 'Do not confuse it with'), el('p', {class:'small'}, 'Tap one to see the two strips together.'), el('div', {class:'ekvs'}, x.vs.map(([id, d]) => el('button', {class:'btn', type:'button', on:{click:e => { b.querySelectorAll('.ekvs .btn').forEach(q => q.setAttribute('aria-pressed', q === e.currentTarget)); compare(out, x, BY[id], d); }}}, BY[id].name))), out); }
+  return b;
+}
+function compare(out, x, y, d) { out.innerHTML = ''; out.append(el('b', {}, x.name), still(x), el('b', {}, y.name), still(y), el('p', {}, el('b', {}, 'The difference: '), `in ${y.name.replace(/^([A-Z])(?=[a-z])/, m => m.toLowerCase()).replace(/^(mobitz|wolff)/, m => m[0].toUpperCase() + m.slice(1))}, ${d}.`), el('button', {class:'btn', type:'button', on:{click:() => { setMode('learn', y); }}}, 'Run this one on the heart')); }
+
+function learn(x) {
+  if (x !== cur || mystery || !mine) run(x, false); else { mystery = false; H3.show(x); chipText(); syncBar(); }
+  body.innerHTML = ''; const i = EKG.indexOf(x), go = d => { learn(EKG[(i + d + EKG.length) % EKG.length]); top(); };
+  body.append(el('div', {class:'eknav'}, el('button', {class:'btn', type:'button', 'aria-label':'Previous rhythm', on:{click:() => go(-1)}}, '◀'), el('span', {class:'small'}, `${i + 1} of ${EKG.length} · ${GROUPS[x.g]}`), el('button', {class:'btn', type:'button', 'aria-label':'Next rhythm', on:{click:() => go(1)}}, '▶')), card(x));
+  const q = el('input', {type:'search', class:'chq', placeholder:'Find a rhythm: afib, wide, pause, digoxin', 'aria-label':'Find a rhythm'}), list = el('div', {class:'eklist'}); q.oninput = () => fillList(list, q.value);
+  body.append(el('h3', {}, 'All rhythms'), q, list); fillList(list, '');
+}
+const ALIAS = {af:'afib a-fib', afrvr:'afib a-fib rvr', flutter:'aflutter a-flutter', svt:'psvt reentry', vt:'vtach v-tach', vf:'vfib v-fib', chb:'third degree 3rd', chbn:'third degree 3rd', mob1:'wenckebach second degree type 1', mob2:'second degree type 2', avb1:'first degree 1st', pvc:'pvcs vpc extrasystole', pac:'pacs apc', asys:'flatline', tdp:'long qt', aivr:'reperfusion', wpw:'delta', hyperk:'potassium', sine:'potassium', biv:'crt'};
+const plain = s => s.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ');
+function fillList(box, q) {
+  box.innerHTML = ''; const w = plain(q).split(' ').filter(Boolean), hay = x => plain([x.name, ALIAS[x.id], GROUPS[x.g], x.c.join(' '), x.key, x.cause].join(' '));
+  const hits = EKG.filter(x => w.every(k => hay(x).includes(k))); if (!hits.length) { box.append(el('p', {class:'small'}, 'Nothing matches. Try one word, such as "irregular" or "block".')); return; }
+  for (const [g, t] of Object.entries(GROUPS)) { const l = hits.filter(x => x.g === g); if (!l.length) continue;
+    box.append(el('details', {class:'gbox', open:!!w.length || g === cur.g}, el('summary', {}, t, el('span', {class:'gn'}, String(l.length))), el('div', {class:'rl'}, l.map(x => el('button', {class:'btn', type:'button', 'aria-pressed':x === cur, on:{click:() => { learn(x); top(); }}}, (isDone(x.id) ? '✓ ' : '') + x.name))))); }
+}
+
+// practice bookkeeping: saved in the same place and form as the simulator's exam, so My progress counts it
+const KEY = 'examx:heart';
+const stats = () => { const s = store.get(KEY, {}) || {}; s.s ||= {}; s.m ||= {}; s.h ||= []; return s; };
+function record(x, ok) { const s = stats(), k = 'ekg:' + x.id, v = s.s[k] || [0, 0, 0]; s.s[k] = [v[0] + 1, v[1] + (ok ? 0 : 1), ok ? 0 : 1]; s.m[k] = 'EKG: ' + GROUPS[x.g]; store.set(KEY, s); }
+// pairs that one strip cannot tell apart are never offered against each other
+const SAME = [['svt', 'jtach'], ['vt', 'svtab'], ['avrt', 'jtach'], ['tdp', 'pmvt'], ['vtcap', 'svtab'], ['avb21', 'hgavb']];
+const same = (a, b) => SAME.some(p => p.includes(a) && p.includes(b));
+function options(x) { const l = shuffle(x.vs.map(v => v[0])), more = shuffle(EKG.filter(y => y.g === x.g).map(y => y.id)), any = shuffle(EKG.filter(y => y.lv === 1).map(y => y.id)), out = [x.id]; for (const id of [...l, ...more, ...any]) { if (out.length === 4) break; if (!out.includes(id) && !out.some(o => same(o, id))) out.push(id); } return shuffle(out).map(i => BY[i]); }
+let lv = store.get('heart.ekglv', 1);
+const pool = l => EKG.filter(x => l === 0 || x.lv <= l);
+const levels = go => el('div', {class:'ekvs'}, [[1, 'Core'], [2, 'Core + intermediate'], [0, 'Everything']].map(([k, t]) => el('button', {class:'btn', type:'button', 'aria-pressed':k === lv, on:{click:() => { lv = k; store.set('heart.ekglv', k); go(); }}}, `${t} (${pool(k).length})`)));
+const hintBtn = () => el('button', {class:'btn', type:'button', on:{click:e => { hintOn = true; e.currentTarget.disabled = true; syncBar(); caption(); }}}, '💡 Name the waves');
+let seen = [];
+function pickNext(l, avoid) { const s = stats().s, w = l.filter(x => !avoid.includes(x)); const c = w.length ? w : l, wt = c.map(x => { const v = s['ekg:' + x.id]; return !v ? 2 : v[2] ? 4 : 1; }); let r = Math.random() * wt.reduce((a, b) => a + b, 0); for (let i = 0; i < c.length; i++) if ((r -= wt[i]) <= 0) return c[i]; return c[c.length - 1]; }
+const nameBtns = (x, done) => { const o = options(x), box = el('div', {class:'ekans'}); o.forEach((y, i) => box.append(el('button', {class:'btn', type:'button', 'data-id':y.id, on:{click:() => { if (box.dataset.done) return; box.dataset.done = 1; const ok = y === x; box.querySelectorAll('.btn').forEach(b => { b.disabled = true; if (b.dataset.id === x.id) b.classList.add('right'); else if (b.dataset.id === y.id) b.classList.add('wrong'); }); done(ok, y); }}}, el('b', {}, 'ABCD'[i] + '  '), y.name))); return box; };
+function reveal(x, ok, y) {
+  mystery = false; hintOn = false; Object.assign(mine, {dev:x.dev || []}); setState(false); H3.show(x); chipText(); syncBar(); caption(); const d = !ok && (x.vs.find(v => v[0] === y.id)?.[1]);
+  const back2 = !ok && !d && y.vs.find(v => v[0] === x.id)?.[1];
+  return el('div', {class:'ekfb ' + (ok ? 'ok' : 'bad')}, el('b', {}, ok ? 'Correct. ' : `Not quite: this is ${x.name}. `), ok ? '' : d ? `You chose ${y.name}. There, ${d}. ` : back2 ? `You chose ${y.name}. Here, ${back2}. ` : `You chose ${y.name}. For that you would look for this: ${y.key} `);
+}
+
+// ---- Read it: five steps, then the name
+let rd = null;
+function readNew() { const x = pickNext(pool(lv), seen.slice(-6)); seen.push(x); hintOn = false; rd = {x, i:0, right:0}; run(x, true); readDraw(); top(); }
+function readDraw() {
+  const {x} = rd; body.innerHTML = '';
+  body.append(el('p', {class:'small'}, 'Read every strip the same way: rate, rhythm, P waves, PR, QRS. Then name it.'), levels(readNew));
+  const box = el('div', {class:'eksteps'}); body.append(box);
+  const ask = i => {
+    if (i === 5) { const b = el('div', {class:'ekstep'}, el('h4', {}, '6. Name the rhythm')); b.append(nameBtns(x, (ok, y) => { record(x, ok); b.append(reveal(x, ok, y), el('button', {class:'btn go', type:'button', on:{click:readNew}}, 'Next strip ▶'), card(x)); b.scrollIntoView({block:'nearest', behavior:'smooth'}); })); box.append(b); if (i) b.scrollIntoView({block:'nearest', behavior:'smooth'}); return; }
+    const s = STEPS[i], want = String(x.a[i]), b = el('div', {class:'ekstep'}, el('h4', {}, `${i + 1}. ${s.q}`), el('details', {class:'small'}, el('summary', {}, 'How to check'), el('p', {}, s.how))), row = el('div', {class:'ekans'});
+    for (const [k, t] of Object.entries(s.o)) row.append(el('button', {class:'btn', type:'button', on:{click:e => { if (row.dataset.done) return; row.dataset.done = 1; const ok = want.includes(k); row.querySelectorAll('.btn').forEach(q => { q.disabled = true; if (want.includes(q.dataset.k)) q.classList.add('right'); }); if (!ok) e.currentTarget.classList.add('wrong'); rd.right += ok ? 1 : 0;
+      b.append(el('p', {class:'ekfb ' + (ok ? 'ok' : 'bad')}, el('b', {}, ok ? 'Right. ' : 'Look again. '), x.c[i] + '.')); ask(i + 1); }}, 'data-k':k}, t));
+    b.append(row); box.append(b); if (i) b.scrollIntoView({block:'nearest', behavior:'smooth'});
+  };
+  ask(0);
+}
+
+// ---- Name it: a scored round
+let qz = null;
+function quizHome() {
+  mystery = false; if (mine) { H3.show(cur); chipText(); syncBar(); caption(); }
+  const s = stats().s, done = EKG.filter(x => s['ekg:' + x.id]), miss = EKG.filter(x => s['ekg:' + x.id]?.[2]); body.innerHTML = '';
+  body.append(el('p', {}, 'A rhythm runs on the strip and on the heart. Name it from four choices. Rhythms you miss come back more often.'), levels(quizHome));
+  body.append(el('div', {class:'ekvs'}, [10, 20].map(n => el('button', {class:'btn go', type:'button', on:{click:() => quizStart(pool(lv), n)}}, `Start ${n} strips`)), miss.length ? el('button', {class:'btn', type:'button', on:{click:() => quizStart(miss, miss.length)}}, `Retry ${miss.length} missed`) : ''));
+  if (done.length) { body.append(el('h3', {}, 'So far')); for (const [g, t] of Object.entries(GROUPS)) { const l = done.filter(x => x.g === g); if (!l.length) continue; const r = l.filter(x => !s['ekg:' + x.id][2]).length; body.append(el('div', {class:'ekbarrow'}, el('span', {}, t), el('span', {class:'ekm'}, el('i', {style:`width:${Math.round(100 * r / l.length)}%`})), el('span', {}, `${r}/${l.length}`))); } body.append(el('p', {class:'small'}, 'Right the last time you saw them. Saved on this device and counted in My progress.')); }
+}
+function quizStart(l, n) { qz = {l, n:Math.min(n, Math.max(n, 1)), i:0, ok:0, used:[], res:[]}; quizNext(); }
+function quizNext() {
+  if (qz.i >= qz.n) return quizEnd(); const fresh = qz.l.filter(x => !qz.used.includes(x)), x = fresh.length ? pickNext(fresh, []) : pickNext(qz.l, qz.used.slice(-1)); qz.used.push(x); qz.i++; hintOn = false; run(x, true); body.innerHTML = '';
+  const b = el('div', {class:'ekstep'}, el('h4', {}, 'Which rhythm is this?')); b.append(nameBtns(x, (ok, y) => { record(x, ok); qz.ok += ok ? 1 : 0; qz.res.push([x, ok]); tl.querySelector('b').textContent = qz.ok; hb.remove(); b.append(reveal(x, ok, y), el('button', {class:'btn go', type:'button', on:{click:quizNext}}, qz.i < qz.n ? 'Next strip ▶' : 'See the score ▶'), card(x)); b.querySelector('.ekfb').scrollIntoView({block:'nearest', behavior:'smooth'}); }));
+  const tl = el('div', {class:'eknav'}, el('span', {}, `Strip ${qz.i} of ${qz.n}`), el('span', {}, 'Right: ', el('b', {}, String(qz.ok))), el('button', {class:'btn', type:'button', on:{click:() => { mystery = false; quizHome(); }}}, 'Stop')), hb = hintBtn(); body.append(tl, b, hb); top();
+}
+function quizEnd() {
+  const p = Math.round(100 * qz.ok / qz.n), miss = [...new Set(qz.res.filter(r => !r[1]).map(r => r[0]))]; const st = stats(); st.h.push({d:Date.now(), n:qz.n, c:qz.ok}); store.set(KEY, st); body.innerHTML = '';
+  body.append(el('h3', {}, `${qz.ok} of ${qz.n} right (${p}%)`)); if (miss.length) body.append(el('p', {}, 'Look at these again:'), el('div', {class:'rl'}, miss.map(x => el('button', {class:'btn', type:'button', on:{click:() => { setMode('learn', x); top(); }}}, x.name)))); else body.append(el('p', {}, 'Nothing missed.'));
+  body.append(el('div', {class:'ekvs', style:'margin-top:12px'}, miss.length ? el('button', {class:'btn go', type:'button', on:{click:() => quizStart(miss, miss.length)}}, `Retry ${miss.length} missed`) : '', el('button', {class:'btn', type:'button', on:{click:quizHome}}, 'New round'))); top();
+}
+
+// ------------------------------------------------------------ styles and start
+const css = `
+#ekdock{display:none;flex-direction:column;gap:6px;flex:none}body.ekg #ekdock{display:flex}
+body.ekg :is(#views,#cuts,#cutrow,#tools,#qtx,.mon,#stagebtns,#vhud,#phase,#bctrav,#bbig,#explain,#w3cap,.focuslbl,#m3hint){display:none!important}
+body.ekg #labels .lbl:not(.ekglbl){display:none!important}.ekglbl{margin:0!important;pointer-events:none;border-color:#ff9f43!important;font-size:13px}.ekglbl.bad{border-color:#ff5b4d!important}
+.ekbar,.ekph{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.eksp{flex:1}
+.ekb{background:var(--chip,#17212b);border:1px solid var(--line,#2a3744);color:var(--ink,#e6edf3);border-radius:9px;padding:5px 9px;min-height:34px;font:600 13px system-ui,sans-serif;cursor:pointer}.ekb[aria-pressed=true]{border-color:#2bc4e0;background:#123b46}.ekb.main{background:#2bc4e0;color:#04222b;border-color:#2bc4e0}.ekb:disabled{opacity:.4;cursor:default}
+.ekb:focus-visible,.ekp:focus-visible,#ekc:focus-visible{outline:2px solid var(--acc,#2bc4e0);outline-offset:2px}
+.ekp{flex:1 1 auto;background:#10171e;border:1px solid var(--line,#2a3744);border-bottom:3px solid var(--c);color:#cfd9e1;border-radius:8px;padding:4px 7px;font:600 12.5px system-ui,sans-serif;cursor:pointer;min-height:30px}.ekp.lit{background:var(--c);color:#0a1016}
+#ekc{width:100%;height:clamp(210px,33vh,330px);display:block;border:1px solid var(--line,#2a3744);border-radius:10px;touch-action:pan-y;cursor:crosshair}
+.ekcap{font-size:13.5px;line-height:1.4;color:#cfd9e1;min-height:2.8em}
+.ekcard h4,.ekstep h4{margin:12px 0 3px;font-size:14.5px;color:#cfe3ee}.ekcard p{margin:3px 0}.ekname{font-size:18px!important;text-transform:none!important;letter-spacing:0!important;margin:6px 0 4px!important;color:var(--ink)!important}
+.ekkey{background:#14262c;border:1px solid #1f4550;border-radius:9px;padding:8px 10px;margin:6px 0 8px!important}
+.ekt th{text-align:left;color:var(--mute);font-weight:600;padding:4px 8px 4px 0;vertical-align:top;white-space:nowrap;border-bottom:1px solid var(--line)}table.hd.ekt td{text-align:left!important;font-weight:500}
+.ekvs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ekvs .btn,.ekans .btn{white-space:normal;text-align:left}.ekans{display:grid;gap:6px;margin:6px 0}.ekans .btn:disabled{opacity:.75;cursor:default}.ekans .btn.right{border-color:#38a169;background:#12331f;opacity:1}.ekans .btn.wrong{border-color:#d0505a;background:#3a1518;opacity:1}
+.ekstill{width:100%;height:92px;display:block;border-radius:8px;border:1px solid var(--line);margin:3px 0 8px}.ekcmp:not(:empty){margin-top:8px}
+.eknav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
+.ekfb{border-radius:9px;padding:8px 10px;margin:6px 0 8px!important;border:1px solid #2e6b46;background:#10301f}.ekfb.bad{border-color:#8a3a40;background:#331316}
+.ekbarrow{display:grid;grid-template-columns:minmax(0,1fr) 84px 40px;gap:8px;align-items:center;font-size:14px;margin:4px 0}.ekm{height:8px;background:#22303b;border-radius:5px;overflow:hidden}.ekm i{display:block;height:100%;background:#38a169}
+@media (max-width:960px){body.ekg #stage,body.ekg #stagerow #stage{height:40vh;min-height:220px}
+body.ekg .stagecol{position:sticky;top:0;z-index:40;background:var(--bg,#0b1117);padding-bottom:4px}}
+@media (max-width:620px){body.ekg #stage,body.ekg #stagerow #stage{height:27vh;height:27dvh;min-height:180px}#ekdock{gap:4px}#ekc{height:22vh;height:22dvh;min-height:150px}
+.ekbar{gap:4px}.ekb{padding:4px 7px;min-height:32px;font-size:12.5px}.eksp{display:none}.ekph{display:none}.ekcap{font-size:13px;min-height:2.8em;max-height:4.2em;overflow:auto}.ekglbl{font-size:12px}}
+`;
+function start() {
+  sim = window.__sim; eng = sim.eng; document.head.append(el('style', {id:'ekgcss'}, css)); buildDock(); buildPane();
+  const p = $('#p-ekg'), look = () => { const v = p.classList.contains('on'); if (v && !on) { enter(); setMode(mode); } else if (!v && on) exit(); };
+  new MutationObserver(look).observe(p, {attributes:true, attributeFilter:['class']});
+  const q = new URLSearchParams(location.search), id = q.get('ekg'); if (id) { if (BY[id]) cur = BY[id]; if (MODES.some(m => m[0] === id)) mode = id; document.querySelector('.tab[data-p=ekg]')?.click(); } look();
+}
+window.__ekg = {get on() { return on; }, get mystery() { return on && mystery; }, get title() { return mystery ? 'Which rhythm is this?' : cur.name; }, get time() { return on && frozen ? tHead : null; }, frame:t => { if (on) H3.frame(eng, t); },
+  open:id => { const x = BY[id] || cur; if (!on) { cur = x; mode = 'learn'; document.querySelector('.tab[data-p=ekg]')?.click(); } else setMode('learn', x); }, list:() => EKG.map(x => [x.id, x.name]), get cur() { return cur.id; }, setMode, freeze, pickBeat, events};
+const w8 = setInterval(() => { if (window.__sim && window.__ready && $('#p-ekg')) { clearInterval(w8); start(); } }, 120);
