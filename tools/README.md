@@ -173,3 +173,7 @@ CC0). `kit.js` loads them with `tex()`, `img()` and `texI()`; `tissue({det})` sa
 needs no UVs. The fundus picture is placed so the optic disc sits on the model's nerve head (629, 512 in a 1024 canvas).
 `stage.js` gives every model soft shadows (off in light mode); a mesh opts out with `userData.noShadow`.
 Only CC BY, CC BY-SA or CC0 pictures; credit them in the About text (`ui.js`) and in `references.html`.
+
+## Version stamps (`?v=`)
+
+Browsers keep every stamped file, so a changed file needs a new stamp everywhere it is asked for, and so does every module that imports it. If only `core.js` gets a new stamp, a returning visitor runs two copies of it and the simulator stops ("Cannot read properties of null"). After changing a module, run `python3 stamp.py <new number>` in the simulator's folder, then `python3 tools/check_stamps.py` from the root: it lists files that changed but kept their old stamp.
