@@ -1,0 +1,36 @@
+# Several injuries
+1|The first hour of trauma|Work in the order of what kills first, and check again after each step.|poly-classic poly-stab poly-fall young-compensate
+2|Two goals that disagree|Balance a pressure high enough for the brain with bleeding elsewhere.|poly-head-shock poly-bike poly-rollover poly-hang
+2|Chest and belly together|Decide which cavity to open first.|poly-gun cx-stab-multi cx-three-cav poly-aorta poly-bus
+3|Crush, blast and machines|Prepare for potassium, hidden injury and lost limbs.|poly-truck poly-blast poly-farm cx-farm cx-blast crush-quake cx-crush-bldg
+3|Children, cord and crash|Adapt care for the young patient and the injured spine.|poly-ped-kid poly-dive cx-gun-cord cx-ped-suv cx-bike
+# Injury in a patient who was already sick
+1|Blood thinners and injury|Name the drug, reverse it, and plan the restart.|apix-fall warf-spleen dapt-head cx-old-anticoag cx-truck
+2|A weak or stiff heart and injury|Give enough blood without flooding the lungs.|chf-poly hfref-chest as-hip pacer-hip bb-shock cad-pelvis
+2|Failing kidneys and injury|Plan fluid, potassium and contrast in kidney disease.|esrd-crush esrd-fall ckd-contrast trach-bleed cx-esrd-fall
+2|Cirrhosis, alcohol and injury|Recognize bleeding that will not clot, and withdrawal.|cirr-liver cirr-femur etoh-head cx-stairs
+2|Lungs, weight, steroids and diabetes|Change the plan for the patient behind the injury.|copd-ribs obese-chest steroid-crash dm-foot sp-immune
+3|Did the illness cause the crash?|Look for the glucose, the heart and the aorta before and after a crash.|cx-dka-trauma cx-old-crash afib-aorta cx-anaph-trauma cc-icd-fall cc-hypogly-tbi
+# Older adults and pregnancy
+1|Older adults who look fine|Recognize danger behind normal numbers.|old-normal-bp old-ribs old-sdh-warf old-cspine
+2|Falls, blackouts and broken hips|Find the reason for the fall, and prepare for surgery in the right order.|old-syncope old-hip-as cx-postop cx-sepsis-old
+1|Injured while pregnant|Treat the mother first, move the uterus, and watch the baby.|preg-crash preg-poly cx-preg-crash sep-preg
+# Sepsis with other illness
+1|Sepsis in a weak heart, kidney or liver|Give fluid, antibiotics and pressors when another organ is failing.|sep-chf sep-esrd sep-cirr pna-hfpef
+3|Sepsis that spreads|Find and remove the source while the organs are supported.|obese-sep cx-dialysis-sepsis cx-liver-sepsis panc-ards cx-panc-etoh
+# Heart, lungs and brain
+1|Heart, lungs or both?|Sort breathlessness and low pressure at the bedside.|adhf-copd stemi-rv cc-cshock opioid-copd
+2|A heart attack with a complication|Weigh the clot against the bleeding.|stemi-gib gib-cad cx-mi-gib cs-aki
+2|Lung clots when lysis is dangerous|Choose the catheter or surgery when the brain or a wound could bleed.|pe-trauma pe-stroke cx-pe-trauma
+2|Brain emergencies with another illness|Treat a stroke and a seizure when the heart or an injury complicates it.|stroke-af stroke-mi status-tbi
+2|Heart failure, kidneys and devices|Follow congestion, low sodium and a pacemaker that stops helping.|cc-cardiorenal cc-cardiorenal-shock cc-icd-storm cc-crt-lead
+# Metabolism, kidneys and dialysis
+1|Glucose emergencies|Treat very low and very high glucose, and the acid that hides.|cc-hypogly cc-hhs cc-eudka dka-sep
+2|Diabetes with failing organs|Change the ketoacidosis plan when kidneys, foot and heart fail.|dka-esrd cc-dfoot cc-dm-all
+1|Missed dialysis|Protect the heart first, then remove fluid and potassium.|cc-uremia cc-access cc-dialysis-all
+3|Continuous dialysis|Solve pressure, calcium and clotting problems at the machine.|cc-crrt-dry cc-crrt-citrate cc-crrt-clot
+2|Poisons, sodium and muscle|Find the drug behind a slow pulse, a seizure or a long lie.|cc-digoxin cc-hyponat hyperk-rhabdo cx-overdose anaph-bb
+# Heat, cold and burns
+2|Burns|Calculate fluid, protect the airway, and look for other injuries.|burn-big burn-fall hfpef-burn old-burn cx-burn-chf cx-fire-fall
+2|Cold and water|Warm the patient, and do not stop too early.|cold-arrest drown-cold cx-cold-water
+2|Heat and electricity|Cool first, and look for muscle and heart damage.|heat-rhabdo cx-heat-run elec-fall

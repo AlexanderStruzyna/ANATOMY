@@ -1,0 +1,70 @@
+# Nerve roots
+1|Pinched roots in the neck|Name the root from pain, reflex and weak muscle, and know who needs surgery.|c5rad c6rad c7rad c8rad
+1|Pinched roots in the back|Examine L3 to S1, and explain why most discs heal without surgery.|l3rad l4rad l5rad s1rad x4_farlat
+2|Narrow canal and slipped vertebra|Tell nerve pain on walking from artery pain, and choose exercise, injection or surgery.|lss dspond lipo
+2|Roots hurt by virus, sugar and germs|Recognize root pain without a disc.|zoster x5_phn x4_tdiab lyme dlrpn
+# Spinal cord injury
+1|The level decides: complete injuries of the neck|Predict breathing, arm function and care from the level of the injury.|sci_c3 sci_c4 sci_c5 sci_c6 sci_c7
+2|Complete injuries of the chest|Recognize neurogenic shock and autonomic dysreflexia, and treat them in minutes.|sci_t4 sci_t6 sci_t10 x9_t67cut
+1|Partial cord syndromes|Find which part of the cord is hurt from what is lost and what is left.|central anterior brown posterior asia_c asia_d
+2|Neck injuries on the field and in children|Protect the spine, and recognize a cord injury with normal X-rays.|x9_neurap sciwora x9_disc stinger
+3|Neck injuries that are easy to miss|Recognize ligament tears, bleeding in the cord, and fractures in a stiff spine.|x9_c34lig x9_contus x9_ascend asfx opll
+3|Lower spine injuries|Recognize a hurt conus and cauda equina, and time the surgery.|conus x9_l3burst x9_gsw x9_fce
+3|Years after the injury, and after a dive|Recognize late weakness from a cyst, and cord symptoms after diving.|x9_ptsyr syrinx dcs
+# Spine emergencies
+1|Squeezed cord and cauda equina|Recognize the red flags of back pain, and get an MRI the same day.|ces cesi mscc
+2|Blood and pus in the canal|Recognize fever, back pain and new weakness, and reverse blood thinners in time.|abscess hematoma x9_sdh x5_discitis x5_pott
+# Slow disease of the cord
+1|The worn neck|Recognize clumsy hands and unsteady walking before it is permanent.|cssm dcm raaa
+2|Inflamed cord|Tell multiple sclerosis, neuromyelitis optica and other myelitis apart.|tm nmosd msmy
+2|Missing vitamins and minerals|Recognize a cord that lacks B12 or copper, and treat it early.|scd copper
+3|Rare causes of slow stiff legs|Think of vessels, viruses, genes, radiation and the brain itself.|davf x4_tabes x4_htlv x4_hsp x4_radmy pls parasag
+3|Tumors in and around the canal|Recognize spread of a cancer to the roots, and slow growth at the end of the cord.|x4_lepto x4_epend x4_lsplex
+# After spine surgery
+2|The first hours and days|Recognize the complication that cannot wait after neck and back surgery.|postlamh csfleak ssi acdfrln c5palsy
+3|New deficit after a spine operation|Find a misplaced screw or a cord that lost its blood supply.|screw scolim
+2|Pain that comes back later|Find the reason for pain months and years after an operation.|redisc nonunion adjseg fbss vfall
+# The plexus
+2|Brachial plexus|Tell upper, lower and complete injury apart, and think of a tumor at the top of the lung.|erb klumpke flail pancoast pta
+3|Plexus injuries in the hospital|Prevent stretch from positioning, surgery and radiation.|x4_prone x4_sternbp rtplex ntos x4_lstrunk
+# Nerves of the arm
+1|Median nerve|Tell a nerve trapped at the wrist from one at the elbow.|cts x4_acts medelb ain x4_pronsyn x4_brachline
+1|Ulnar and radial nerves|Recognize claw hand and wrist drop, and find the place of the injury.|ulnar guyon radial pin crutch x4_wart
+2|Shoulder nerves|Examine the shoulder nerves after a dislocation, a biopsy or a fall.|axillary musc winging ssn cn11
+3|A limb short of blood|Recognize nerve injury from pressure and from stolen blood flow.|x4_volk x4_imn acs x4_antcomp
+# Nerves of the leg
+1|Foot drop and the sciatic nerve|Tell a root, the sciatic and the fibular nerve apart.|fibular sciatic kdisl x4_sfnent x4_pirif
+2|Femoral and other nerves of the groin|Recognize weakness of the knee and numbness after surgery or bleeding.|femoral obturator meralgia saph iin
+2|Hip, pelvis and foot|Recognize nerve injury after positioning and around the hip and foot.|tgait pud x4_lith tarsal x5_morton
+# Nerve disease in the whole body
+1|Neuropathy from the feet up|Work up numb feet, and protect them.|dpn x5_alcneur x4_sfn cipn x5_rls
+1|Climbing weakness|Recognize Guillain-Barré syndrome, measure the breathing and treat in time.|gbs mfs tick
+3|Long-lasting and patchy neuropathy|Recognize the forms that respond to treatment.|cidp x4_mmn vasc x4_cmt x4_lepr
+3|Rare causes that must not be missed|Think of lead, porphyria, cancer and mosquitoes.|x4_lead x4_porph x4_hu x4_wnv
+2|Weak after intensive care|Recognize nerve and muscle weakness of critical illness, and explain recovery.|cip x4_cim x4_phos
+2|Motor neuron disease|Recognize mixed signs, and plan breathing and nutrition early.|als x5_sma x4_pseudob
+3|Pain and weakness without a lesion|Recognize complex regional pain and functional weakness, and explain them with respect.|x4_crps x4_fnd x4_todd
+# Junction and muscle
+1|Myasthenia gravis|Recognize weakness that grows with use, and act before breathing fails.|x5_mg mg lems
+2|Poisons at the junction|Recognize toxins that block or flood the junction, and give the antidote.|botulism op x4_tet x6_snakebite x4_hmg
+2|Muscle disease|Tell inflamed, inherited and drug-damaged muscle apart.|x4_myos x5_statin x5_dmd x5_dm1 x5_ibm hpp
+# Cranial nerves
+1|The face|Tell Bell palsy from a stroke in one look, and protect the eye.|bell umn7 ramsay x4_sarc
+1|Eyes that do not move together|Tell a dangerous third nerve palsy from a harmless one.|cn3c cn3d uncal cn4 cn6 ino
+2|Sight and pressure|Recognize optic neuritis, high pressure and a small pupil with neck pain.|optn x4_iih x4_horn x4_parin
+2|Face pain and numbness|Recognize trigeminal pain, shingles near the eye and a numb chin.|tn zostV1 x4_chin
+2|Voice, swallowing and tongue|Find the nerve behind a hoarse voice, and prevent aspiration.|rln vernet cn12 phrenic
+3|Infection at the base of the skull|Recognize the nerve signs of a spreading infection.|cavs gradenigo
+1|Dizziness and hearing|Tell inner ear from brain in three bedside steps.|x8_bppv x4_vest x8_men x8_ssnhl cpa
+# Brainstem and brain
+3|Crossed signs|Find the level in the brainstem from one cranial nerve and the opposite side of the body.|weber mg_mg dejer wallenberg x4_ods
+2|Small strokes seen from the nerves|Recognize a pure motor and a pure sensory stroke, and a brain without thiamine.|x4_lac x4_thal x4_wern
+# Poisonings and withdrawal
+1|Toxidromes|Recognize five patterns from pupils, skin and pulse, and give the right antidote.|x6_opioid x6_anticholinergic x6_sympathomimetic x6_serotonin x7_benzo
+2|Withdrawal and iron|Recognize what was stopped or swallowed, and treat before the crisis.|x7_opioidwd x7_baclofen x7_iron
+# Mental health
+1|Low mood and safety|Ask about suicide directly, and make a safety plan.|x8_mdd x8_suic x8_anx x8_ptsd
+2|Psychosis, mania and catatonia|Recognize the pattern, keep the patient safe, and start treatment.|x8_psychosis x8_mania x8_cat
+2|Eating, attention and addiction|Recognize medical danger in anorexia, and start treatment for opioid use the same day.|x8_an x8_oud x8_adhd
+# Children
+2|Nerves and spine from birth|Explain spina bifida and cerebral palsy to a family, and plan the care.|x8_sbif x8_cp

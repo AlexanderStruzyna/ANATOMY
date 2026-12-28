@@ -1,0 +1,50 @@
+# Normal labor and following the baby
+1|Normal labor and the baby on the monitor|Follow the stages of labor, read the heart rate tracing, and act on it.|labour variable tachysys gbslabour
+2|Labor that stalls, breech and twins|Decide between waiting, oxytocin, turning and a cesarean.|stalled breech twins
+# Early pregnancy
+1|Bleeding in early pregnancy|Use hCG and ultrasound to tell a threatened from a lost pregnancy, and never miss an ectopic.|threat miscarriage ectstable ectopic
+2|Loss, infection and unusual pregnancies|Recognize an infected loss, a molar pregnancy, and a pregnancy in a scar.|septicab recloss mole gtn scarectopic
+1|Sick in pregnancy|Treat severe vomiting, itching with bile acids, and high glucose.|hg icp gdm
+# High blood pressure in pregnancy
+1|From high pressure to pre-eclampsia|Classify it, choose safe drugs, and time the birth.|chtn ghtn preeclampsia
+2|Eclampsia, HELLP and magnesium|Stop and prevent seizures, and recognize magnesium toxicity.|eclampsia hellp magtox
+# Problems before birth
+1|Born too early|Slow labor for steroids, protect the baby's brain, and choose antibiotics.|ptl pprom insuff
+2|Bleeding late in pregnancy|Never examine with fingers before the placenta is located.|previa abruption vasaprevia accreta
+2|Infection, blood group and growth|Prevent harm from infection, antibodies and a failing placenta.|chorio syphilis hivpreg rhd rfm
+3|When a baby dies|Care for a family after a stillbirth, and find the cause.|stillb
+# Emergencies at birth
+1|The first minutes|Practice the steps for a stuck shoulder and a fallen cord.|dystocia cordprolapse
+3|Collapse during birth|Recognize rupture, embolism and arrest, and call the whole team.|rupture afe arrest inversion
+# After birth
+1|Heavy bleeding after birth|Measure the loss, massage, give drugs in order, and think of the four causes.|pph retained secpph pphhtn
+2|Fever and wounds after birth|Recognize sepsis early, and repair and follow a severe tear.|endometritis gassepsis ovvt oasis mastitis
+2|Heart, head and hormones after birth|Recognize heart failure, a spinal headache and a failed pituitary.|ppcm pdph sheehan
+1|Mood after birth|Ask, listen, and recognize the emergency of psychosis.|pnd ppsych
+# Pelvic pain
+1|Sudden pelvic pain|Rule out pregnancy, then torsion and infection.|ovtorsion cystrupture pid toa
+2|Pain that lasts|Recognize endometriosis and other causes of long-term pain.|endometriosis adenomyosis pelvcong vulvodynia dermoid
+# Bleeding, cycle and hormones
+1|Heavy, irregular and missing periods|Work up bleeding by age, and missing periods by hormones.|fibroids pcos endopolyp vwd fha
+2|Hormones that stop too early or too late|Recognize early menopause and high prolactin, and treat symptoms safely.|poi menopause gsm prolactinoma drugprl
+3|Scars, tension and overstimulated ovaries|Recognize complications of treatment and cycle-linked mood change.|asherman ohss pmdd
+# Infection and skin
+1|Discharge, sores and warts|Test, treat, and treat the partner.|vaginitis chlamydia gcm hsv gwarts
+2|The vulva and toxic shock|Recognize an abscess, a skin disease with cancer risk, and toxin shock.|bartholin lichen tss
+# Cancer and screening
+1|Cervix, uterus and ovary|Explain screening, and work up bleeding after sex and after menopause.|cin cxca pmb ovca ectropion
+1|Breast lumps|Use exam, imaging and biopsy together.|fibroadenoma brcyst dcis brca nipdis
+3|Unusual breast cancer|Recognize cancer that looks like infection or eczema, and cancer in men.|ibc paget malebc
+# Pelvic floor, contraception and care
+2|Pelvic floor|Treat leaking and prolapse, starting with training.|sui prolapse
+1|Contraception|Match the method to the risk, and solve problems with it.|contramig ec iudperf vasectomy
+2|Care that needs special respect|Give medical care, evidence and safety after assault, cutting and in transgender patients.|assault fgm transmasc transfem
+# Testis, penis and prostate
+1|The painful testis|Recognize torsion within six hours, also when the pain is in the belly.|ttorsion ttorsabd epididymitis appendixtestis testrupture
+1|Lumps in the scrotum|Tell fluid, veins, hernia and cancer apart by feel and light.|tca varicocele hydrocele spermatocele hernia
+2|Emergencies of the penis and urethra|Know the clock for each emergency.|priapism paraphimosis penfx urethral fournier
+1|The prostate|Relieve retention, treat infection, and discuss screening for cancer.|bph prostatitis cpps prca
+2|Hormones, sex and fertility in men and couples|Work up low testosterone, erection problems and infertility.|hypog ed peyronie gynaecomastia infert
+# From birth to puberty
+2|Found at birth|Recognize differences at birth, and the one that is a salt emergency.|cah hypospadias cryptorchid phimosis
+2|Puberty that is early, late or blocked|Recognize the cause by hormones, ultrasound and chromosomes.|precocious hymenimp turner klinefelter mrkh cais

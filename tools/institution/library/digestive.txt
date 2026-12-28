@@ -1,0 +1,51 @@
+# Bleeding
+1|Bleeding from above|Estimate the loss, restore volume, and time the endoscopy.|pud mw syncgib warf
+2|Bleeding from cirrhosis|Give octreotide and antibiotics early, protect the airway, and plan banding or TIPS.|var
+1|Bleeding from below|Tell fast from slow bleeding, and choose scope or angiography.|div angio haem ischcol
+3|Bleeding that is hard to find|Think of the small vessel, the graft and the diverticulum.|dieul aef meckel sucicu
+# The esophagus
+1|Heartburn and trouble swallowing|Tell reflux, narrowing, allergy and cancer apart.|gerd esostrict eoe achal oescancer
+2|Emergencies of the esophagus|Recognize a tear, a battery and a stuck bolus, and know the clock for each.|boerh battery food caustic
+3|Pouches and hernias|Recognize the stomach in the chest before it twists.|zenker paraeso gvolv
+# The stomach
+1|Ulcer and H. pylori|Test, treat, and prove that it is gone.|hpyl perf
+2|A stomach that does not empty|Tell a blockage from weak muscle.|goo gp pyloric smas
+3|Tumors of the stomach|Recognize early signs of cancer and a tumor that makes acid.|gca zes
+# The painful belly
+1|Appendix and diverticula|Use exam, score and scan, and choose drugs, drain or surgery.|appy appypreg diverticulitis
+2|The bowel is dying|Recognize pain out of proportion, and act before the bowel is lost.|ami nomi pneumat typhlitis
+2|Injury of the belly|Watch a solid organ safely, and find the bowel injury the first scan missed.|bluntspl liverlac pancduo seatbelt splrup
+2|A belly under pressure|Measure the bladder pressure, and treat a tight belly.|acs
+# Blocked bowel
+1|Small bowel obstruction|Decompress, replace fluid, and recognize strangulation.|sbo hernia femhernia
+2|Large bowel obstruction|Tell a tumor, a twist and a paralyzed colon apart.|lbo volv cvolv ogilvie
+3|Unusual blockage|Recognize a gallstone, an intussusception, an internal hernia and a full rectum.|gsileus intus rygbih impaction ileusspine
+# Gallbladder and bile ducts
+1|Gallstones|Follow a stone from colic to infected ducts, and time the surgery.|chole cbdcolic cholang
+2|Gallbladder trouble in special cases|Recognize inflammation without stones, a leak and a squeezed duct.|acalc bileleak mirizzi
+3|Bile duct disease|Recognize painless jaundice, and long-term inflammation of the ducts.|klatskin psc pbc
+# Pancreas
+1|Acute pancreatitis|Judge severity, give moderate fluid, and feed early.|panc gpanc
+2|Pancreatitis with a special cause|Find fat, calcium and procedures behind it.|htg hypercalpanc pepanc
+3|After pancreatitis, and cancer|Treat dead tissue, a cyst, lost enzymes and a tumor.|necpanc pseudo cpanc pdac
+# Liver
+1|Hepatitis from viruses|Read the serology, and explain spread, vaccine and cure.|hepa hepb hepc
+1|Fat, alcohol and iron|Stage the damage, and start what reverses it.|masld ah hh gilbert
+1|Cirrhosis and its complications|Tap every new ascites, and treat infection, confusion and kidney failure.|ascca sbp he hrs refasc
+2|The liver that fails suddenly|Recognize acute liver failure, give acetylcysteine and call a transplant center.|apap wilson shockliv aflp
+2|Immune, drug and inherited liver disease|Use pattern and antibodies to find the cause.|aih dili a1at
+3|Vessels, pus and tumors of the liver|Recognize a blocked vein, an abscess and a cancer in cirrhosis.|budd pvt abscess hcc
+# Inflamed bowel and diarrhea
+1|Inflammatory bowel disease|Tell Crohn disease from ulcerative colitis, and treat a severe flare.|crohn asuc
+1|Infectious diarrhea|Replace fluid, isolate, and know when antibiotics harm.|gastroaki stec giardia cdi
+2|Long-term diarrhea and poor absorption|Work up bloating and loose stools step by step.|coeliac lactose sibo ibs microcol
+# Colon, rectum and anus
+2|Cancer and polyps|Explain screening, and follow a family with polyps.|crc rectca fap carcinoid
+1|Pain and lumps at the anus|Recognize what needs a cut today and what needs fiber.|thromhaem fissure perianal
+# After surgery, tubes and nutrition
+2|After bowel surgery and endoscopy|Recognize a leak or a hole early.|leak coloperf
+2|Feeding tubes and stomas|Prove the position of a tube, and replace losses.|ngtlung pegout hos shortbowel refeed
+# Newborns and children
+1|The vomiting or crying infant|Recognize green vomit as an emergency.|volvulusnb intussus hirsch
+2|Born with it|Protect the bowel and the airway in the first hours.|gastrosch tef nec
+2|The yellow newborn|Tell harmless from dangerous jaundice by day and color.|kernict bilatresia

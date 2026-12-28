@@ -1,6 +1,6 @@
 // For instructors: the modules of a class, and the builder that puts cases, simulators and quizzes in order.
 (async () => {
-  const { $, el, call, SIMS, CATS, note, day, tabs, fail, twice, whom, assignBox, assignButton, orgPick } = window.CLS;
+  const { $, el, call, SIMS, AREAS, CATS, note, day, tabs, fail, twice, whom, assignBox, assignButton, orgPick } = window.CLS;
   const P = new URLSearchParams(location.search);
   const B = await call('GET', 'modules?org=' + encodeURIComponent(P.get('org') || ''));
   if (B.error) return fail(B.error);
@@ -9,7 +9,10 @@
   if (!P.get('id') && !P.get('new')) orgPick(B, 'builder');
   const editing = P.get('id') ? B.modules.find(m => m.id === P.get('id')) : null;
   if (P.get('id') && !editing) fail('That module is not there any more.');
-  const [fromSim, fromN] = (P.get('from') || '').split('.'), from = !editing && Object.hasOwn(window.SUGGESTED, fromSim) && window.SUGGESTED[fromSim][fromN];
+  // the ready-made modules of a body system: the short course (suggest.js), then every topic in depth (library.js): [{topic, mods: [[name, goal, steps, level]]}]
+  const topics = sim => [...(window.SUGGESTED[sim] ? [{ topic: 'Short course', mods: window.SUGGESTED[sim] }] : []), ...(window.LIBRARY[sim] || []).map(([topic, mods]) => ({ topic, mods }))];
+  const [fromSim, fromN] = (P.get('from') || '').split('.'), from = !editing && Object.hasOwn(AREAS, fromSim) && topics(fromSim).flatMap(t => t.mods)[fromN];
+  const LONG = { 'brain-sim': 20, whole: 25, surgery: 20 }, LEVELS = ['', 'Foundations', 'Core', 'Advanced'];   // a guided lesson takes about 15 minutes, some longer
   let redraw = () => {};   // the ready-made list says who has a module, so it follows a change above it
   if (!editing && !P.get('new')) { list(); return suggest(); }
   if (from) try { await names(); } catch { fail('The suggested module did not load. Reload the page.'); }
@@ -17,18 +20,18 @@
 
   // ---------- ready-made modules (suggest.js) ----------
   function names() { return Promise.all([window.CLS.script('/institution/cases.js'), window.CLS.script('/caseindex.js')]); }
-  /** A line of suggest.js as a module that can be saved. */
+  /** A line of suggest.js or library.js as a module that can be saved. */
   function ready(sim, [name, goal, list]) {
     const steps = list.split(' ').map(r => r === 'sim' ? { kind: 'sim', ref: sim, name: `Explore ${SIMS[sim][1]} in 3D`, mins: 10 }
       : /^q\d0$/.test(r) ? { kind: 'quiz', ref: sim, name: `Practice quiz: ${SIMS[sim][0]}`, set: 'practice', n: +r.slice(1), mins: +r.slice(1) }
-        : r[0] === '@' ? { kind: 'case', ref: r.slice(1), name: window.SCHOOL_CASES[r.slice(1)].name, mins: 20 }
-          : { kind: 'simcase', ref: sim + ':' + r, name: (window.CASEINDEX[sim].find(c => c[0] === r) || [r, r])[1].slice(0, 200), mins: 15 });
-    return { name, category: SIMS[sim][0], goal, steps };
+        : r[0] === '@' ? { kind: 'case', ref: r.slice(1), name: window.SCHOOL_CASES[r.slice(1)].name, mins: window.SCHOOL_CASES[r.slice(1)].mins || 20 }
+          : { kind: 'simcase', ref: sim + ':' + r, name: (window.CASEINDEX[sim].find(c => c[0] === r) || [r, r])[1].slice(0, 200), mins: LONG[sim] || 15 });
+    return { name, category: AREAS[sim][0], goal, steps };
   }
   async function suggest() {
     try { await names(); } catch { return fail('The suggested modules did not load. Reload the page.'); }
     $('#suggest').hidden = false;
-    let now = Object.keys(SIMS)[0], busy = false;
+    let now = Object.keys(AREAS)[0], busy = false, level = 0; const opened = new Set();
     const pick = $('#sugto'), to = () => ({ all: pick.value === 'all', classes: pick.value.startsWith('c:') ? [pick.value.slice(2)] : [], people: [] });
     pick.append(...[['all', 'Everyone in the organization'], ...B.classes.map(c => ['c:' + c.id, c.name]), ['', 'Nobody yet, only add it']].map(([v, t]) => el('option', { value: v }, t)));
     if (B.classes.length === 1) pick.value = 'c:' + B.classes[0].id;
@@ -36,7 +39,11 @@
     const had = m => B.modules.find(x => x.name === m.name && x.category === m.category);
     // already in the organization and, when a class is chosen, already for that class
     const has = m => { const x = had(m), t = to(); return !!x && (x.to.all || (!t.all && t.classes.every(c => x.to.classes.includes(c)))); };
-    $('#systems').append(...Object.entries(SIMS).map(([sim, [c]]) => el('button', { type: 'button', on: { click: () => { if (busy) return; now = sim; $('#added').hidden = true; draw(); } } }, c)));
+    $('#systems').append(...Object.entries(AREAS).map(([sim, [c]]) => el('button', { type: 'button', on: { click: () => { if (busy) return; now = sim; $('#sugfind').value = ''; $('#added').hidden = true; opened.clear(); draw(); } } }, c)));
+    $('#levels').append(...['Every level', ...LEVELS.slice(1)].map((t, i) => el('button', { type: 'button', on: { click: () => { if (!busy) { level = i; draw(); } } } }, t)));
+    $('#sugfind').addEventListener('input', () => { if (!busy) draw(); });
+    const every = Object.keys(AREAS).flatMap(sim => { let n = 0; return topics(sim).map(t => ({ sim, topic: t.topic, mods: t.mods.map(l => ({ m: ready(sim, l), level: l[3] || 0, from: sim + '.' + n++ })) })); });
+    for (const t of every) for (const x of t.mods) x.words = `${t.topic}. ${x.m.name}. ${x.m.goal}`;
     const said = t => { $('#added').textContent = t; $('#added').hidden = false; };
     async function add(list) {
       if (busy) return; busy = true; fail(''); draw();
@@ -56,18 +63,27 @@
       busy = false; list0(); draw();
       if (n) said((n === 1 ? `${list[0].name} is` : `${n} modules are`) + end); else $('#added').hidden = true;
     }
+    /** The cases of a module that a search found, so it is clear why the module is in the list. */
+    const hits = m => { const l = m.steps.filter(s => s.kind !== 'quiz' && window.SMARTFIND.score($('#sugfind').value, s.name)).slice(0, 4); return l.length ? el('p', { class: 'hits' }, 'Has: ' + l.map(s => s.name).join('; ')) : null; };
     function draw() {
-      const verb = pick.value ? 'Assign' : 'Add', all = window.SUGGESTED[now].map(l => ready(now, l)), left = all.filter(m => !has(m));
-      [...$('#systems').children].forEach((b, i) => b.setAttribute('aria-pressed', String(Object.keys(SIMS)[i] === now)));
-      $('#sysname').textContent = `${SIMS[now][0]}: ${all.length} modules`;
-      $('#addall').hidden = !left.length; $('#addall').disabled = busy; $('#addall').textContent = `${verb} ` + (left.length === all.length ? `all ${all.length}` : left.length === 1 ? 'the last one' : `the other ${left.length}`);
-      $('#addall').onclick = () => add(left);
-      $('#ready').replaceChildren(...all.map((m, i) => el('li', {},
-        el('div', {}, el('b', {}, m.name), el('p', {}, m.goal),
-          el('details', {}, el('summary', {}, `${m.steps.length} steps, about ${m.steps.reduce((t, s) => t + s.mins, 0)} min`), el('ol', {}, ...m.steps.map(s => el('li', {}, s.name, el('small', {}, ' ' + note(s))))))),
-        has(m) ? el('span', { class: 'muted' }, 'Added, for ' + whom(had(m).to, B))
-          : el('div', { class: 'row' }, had(m) ? el('span', { class: 'muted' }, 'Added, for ' + whom(had(m).to, B)) : null, el('button', { type: 'button', class: 'quiet small', disabled: busy, 'aria-label': `${verb} ${m.name}`, on: { click: () => add([m]) } }, verb),
-            had(m) ? null : el('a', { class: 'quiet small', href: 'builder' + q({ new: 1, from: now + '.' + i }), 'aria-label': `Change ${m.name} first` }, 'Change first')))));
+      const verb = pick.value ? 'Assign' : 'Add', find = $('#sugfind').value.trim(), search = find.length > 1, match = window.SMARTFIND.score;
+      // the words have to be together in what the module is about, or in the name of one of its cases
+      const plain = t => window.SMARTFIND.norm(t).includes(window.SMARTFIND.norm(find)) ? 3 : 1;
+      const score = x => { const l = [match(find, x.words, x.m.name) * plain(x.words), ...x.m.steps.filter(s => s.kind !== 'quiz').map(s => match(find, s.name, s.name) * plain(s.name))].filter(Boolean); return l.length && Math.max(...l) * (1 + l.length / 5); };   // the typed words themselves count more than words that mean the same
+      const shown = every.filter(t => search || t.sim === now).map(t => ({ ...t, mods: t.mods.filter(x => (!level || x.level === level) && (!search || (x.score = score(x)))) })).filter(t => t.mods.length), n = shown.reduce((a, t) => a + t.mods.length, 0);
+      if (search) { for (const t of shown) t.mods.sort((a, b) => b.score - a.score); shown.sort((a, b) => b.mods[0].score - a.mods[0].score); }   // best match first
+      [...$('#systems').children].forEach((b, i) => b.setAttribute('aria-pressed', String(!search && Object.keys(AREAS)[i] === now))); [...$('#levels').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === level)));
+      $('#sysname').textContent = search ? n ? `${n} ${n === 1 ? 'module' : 'modules'} found` : 'Nothing found. Try fewer words.' : `${AREAS[now][0]}: ${n} modules in ${shown.length} ${shown.length === 1 ? 'topic' : 'topics'}`;
+      $('#ready').replaceChildren(...shown.map((t, k) => { const key = t.sim + t.topic, left = t.mods.map(x => x.m).filter(m => !has(m));
+        const box = el('details', { class: 'topic', open: (search && n < 40) || level > 0 || opened.has(key) || (!search && k === 0 && !opened.has('-' + key)) }, el('summary', {}, el('b', {}, search ? `${AREAS[t.sim][0]}: ${t.topic}` : t.topic), el('small', {}, t.mods.length === 1 ? '1 module' : t.mods.length + ' modules')),
+          left.length > 1 ? el('div', { class: 'row' }, el('button', { class: 'quiet small all', type: 'button', disabled: busy, on: { click: () => add(left) } }, `${verb} ` + (left.length === t.mods.length ? `all ${left.length}` : `the other ${left.length}`))) : null,
+          el('ul', { class: 'mlist' }, ...t.mods.map(({ m, level: l, from: f }) => el('li', {},
+            el('div', {}, el('b', {}, m.name), l ? el('small', {}, LEVELS[l]) : null, el('p', {}, m.goal), search ? hits(m) : null,
+              el('details', {}, el('summary', {}, `${m.steps.length} steps, about ${m.steps.reduce((a, s) => a + s.mins, 0)} min`), el('ol', {}, ...m.steps.map(s => el('li', {}, s.name, el('small', {}, ' ' + note(s))))))),
+            has(m) ? el('span', { class: 'muted' }, 'Added, for ' + whom(had(m).to, B))
+              : el('div', { class: 'row' }, had(m) ? el('span', { class: 'muted' }, 'Added, for ' + whom(had(m).to, B)) : null, el('button', { type: 'button', class: 'quiet small', disabled: busy, 'aria-label': `${verb} ${m.name}`, on: { click: () => add([m]) } }, verb),
+                had(m) ? null : el('a', { class: 'quiet small', href: 'builder' + q({ new: 1, from: f }), 'aria-label': `Change ${m.name} first` }, 'Change first'))))));
+        box.addEventListener('toggle', () => { if (search || level) return; opened.delete(key); opened.delete('-' + key); opened.add(box.open ? key : '-' + key); }); return box; }));
     }
     draw(); redraw = draw;
   }

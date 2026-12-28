@@ -1,0 +1,54 @@
+# Airways that narrow
+1|Asthma from mild to life-threatening|Grade an attack by speech, effort and oxygen, treat in the right order, and step long-term treatment up and down.|normal asthma-step asthma peds-asthma
+2|COPD: stable, worse and very sick|Choose inhalers, treat an exacerbation, and aim for the right oxygen and carbon dioxide.|copd-stable copd copd-pna cor-pulm
+3|Looks like asthma, but is not|Recognize the vocal cords, a fungus, a tumor or an inherited lack when inhalers fail.|vcd abpa a1at bronchitis
+2|Damaged airways and thick mucus|Clear mucus, choose antibiotics by the last culture, and recognize the collapse behind a plug.|bronchiect cf-exac mucus sci-plug
+# Infection
+1|Pneumonia: the common forms|Judge how severe a pneumonia is, choose the place of care and the first antibiotics, and recheck on day 2 to 3.|cap-rll pna-confused mycoplasma legionella
+2|Pneumonia after a swallow or a stroke|Prevent, recognize and treat aspiration, and tell an abscess from a simple pneumonia.|aspiration aspir-stroke abscess
+2|Viruses that fill the lungs|Recognize silent low oxygen, the bacteria that follow the flu, and when to call for ECMO.|covid mrsa-flu flu-ards-ecmo hanta
+2|Tuberculosis and its relatives|Isolate early, test the right sample, and tell tuberculosis from its look-alikes.|tb pleural-tb ntm-mac
+3|Fungi and the weakened patient|Think of the place, the hobby and the immune system when antibiotics do not help.|cocci histo pcp pjp-steroid ipa
+2|Pus and fluid beside a pneumonia|Decide from the ultrasound and the fluid tests which effusion needs a drain today.|para-eff empyema
+# Clots and other emboli
+1|Pulmonary embolism by risk|Sort a PE by blood pressure, right ventricle and troponin, and match blood thinner, lysis or catheter to it.|pe-lowrisk pe-submassive pe-massive pe-infarct
+2|PE in special patients|Adapt the plan in pregnancy, after spine surgery, on the ventilator and when lysis is forbidden.|pe-pregnancy pe-spine pe-nolysis pe-vent pe-syncope pe-arrest
+3|Fat, air, pus and amniotic fluid|Recognize emboli that are not clots, and the first move for each of them.|fat-embolism air-embolism septic-emboli afe
+3|High pressure in the lung arteries|Explain how the right heart fails, and know which form can be cured with surgery.|pah cteph
+# Around the lung
+1|Air around the lung|Tell simple from tension by the patient, not the film, and choose watching, needle or tube.|ptx-primary tension ptx-secondary iatroptx
+2|Fluid around the lung|Find the cause of an effusion from the first tap and take fluid off safely.|effusion hf-effusions hep-hydrothorax reexp-edema
+3|Fluid that keeps coming back|Recognize cancer, lymph fluid and a lung that will not open again, and plan for comfort.|eff-mal-left trapped-lung chylo meso
+3|Leaks and tears in the chest|Recognize a torn airway, diaphragm or esophagus, and a leak that will not stop.|air-leak bronch-rupture diaph-rupture boerhaave pneumomed
+2|Chest injury|Find the blood, the broken ribs and the bruised lung, and treat pain early so the patient keeps breathing.|hemothorax hemo-delayed flail
+# Water and inflammation in the lung
+1|Water in the lungs|Tell a failing heart from leaking lungs, and use sitting up, pressure and nitrates in the right order.|cardiogenic hf-orthop npe hape
+2|ARDS|Protect the lung with small breaths, choose PEEP, turn the patient, and support the right heart.|ards ards-acp drowning
+3|Lungs hurt by blood, drugs and smoke|Look for the exposure behind white lungs, and stop it first.|trali evali amio-lung ici-pneumonitis chlorine
+3|Bleeding into the lungs|Protect the good lung, find the source, and recognize small vessel disease.|hemoptysis dah gpa avm-hht
+# Scarred and inflamed lungs
+2|Stiff lungs from dust, birds and unknown causes|Take a work and home history, read the pattern on the scan, and know what still helps.|ipf hp silicosis sarcoid
+3|Rare lung diseases worth knowing|Recognize pneumonias that are not infections, and collapses that are not chance.|aep cop lam
+# Growths
+2|A spot on the lung|Plan the follow-up of a nodule, and recognize a tumor that blocks an airway or a great vein.|nodule lungca cao-tumor
+# The upper airway
+1|The airway is closing|Recognize the patient who must not lie down, and call for the right help before the first attempt.|anaphylaxis epiglottitis ludwig ace-angio fbody
+2|After the tube and around the tracheostomy|Solve stridor, a blocked, displaced or bleeding tracheostomy in the first minute.|postext-stridor trach-block trach-disp trach-bleed trach-stenosis
+# Not enough breathing
+1|Drive, nerves and muscles|Recognize a rising carbon dioxide before the oxygen falls, and treat the cause.|opioid opioid-pca mg gbs-lung
+2|Slow failure at night|Recognize morning headaches and sleepiness as breathing failure, and start pressure support in time.|osa ohs als-niv kypho-niv phrenic
+2|Collapsed lung bases after surgery|Prevent and treat collapse after an operation, and explain odd changes with position.|atelect hps
+# Poisons and blood gases
+2|Breathing fast for another reason|Read the blood gas, and find the acid or the poison behind deep breaths.|dka salicylate organophos
+2|Blood that cannot carry oxygen|Know when the oxygen probe lies, and give the antidote.|co methb
+3|Sickle cell and the lungs|Recognize an acute chest syndrome early and treat it before it spreads.|acs-sickle
+# The ventilator
+1|First steps on the ventilator|Set volume, rate, oxygen and PEEP for this patient, and read the first pressures.|normal-vent postintub-crash
+1|Sudden trouble: displaced, blocked, air, equipment|Work through a sudden alarm in a fixed order, starting with the patient and a bag.|dope-disp dope-obst dope-ptx dope-equip
+2|Pressures, leaks and trapped air|Tell stiff lungs from narrow airways on the ventilator screen, and correct the settings.|asthma-vent cuffleak mainstem baro-air abd-acs
+2|Getting off the ventilator|Judge who is ready, run a breathing trial, and handle a tube pulled out early.|wean wean-fail self-extub vap
+3|Burns and the airway|Secure a burned airway early and free a chest that cannot move.|burn-airway burn-eschar
+3|After a lung transplant, and at the end of life|Recognize early graft failure, and withdraw a ventilator with comfort and dignity.|lungtx-pgd comfort-wd
+# Babies and children
+1|Noisy breathing in small children|Tell the level of the blockage from the sound, and know which child must stay in the hospital.|croup bronchiolitis pertussis
+2|The newborn who cannot breathe|Tell immature, dirty and displaced lungs apart in the first hour of life.|rds meconium cdh

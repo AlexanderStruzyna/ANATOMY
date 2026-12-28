@@ -1,0 +1,66 @@
+# Ischemic stroke
+1|Large vessel strokes of the front circulation|Place a stroke from face, arm, speech and gaze, read the CT and CTA, and start thrombolysis and thrombectomy in parallel.|lm1 rm1 lica lt tand
+1|Reading the cortex|Connect aphasia, neglect and hand or leg weakness to one branch of an artery.|lm2s lm2i rm2s broca gerst rpar lmcent rm1d ldom
+2|The front and back of the hemispheres|Recognize leg weakness, loss of drive and loss of half the visual field.|raca laca baca lpca rpca lcalc anton
+1|Small deep strokes|Recognize pure motor and pure sensory strokes, and prevent the next one.|lac thl capw acha cadasil
+2|Stroke of the brainstem|Find the level in the brainstem from the crossed signs.|weber perch wall vadis aica locked
+2|Stroke of the cerebellum|Recognize a stroke in a patient who is only dizzy, and watch for swelling on day 2 to 4.|lsca rsca rpica vdizzy
+2|Basilar artery|Recognize the coming and going signs of a closing basilar artery, and act late when others stop.|ba btip bas bas12
+1|Time and tissue|Decide who still benefits after 6, 16 and 24 hours by looking at the core and the collaterals.|wake slow fast lcore old90
+2|Before the big one: narrow arteries and TIA|Recognize warning attacks, and choose drugs, stent or surgery within days.|tia lics lm1s licah oph minor vdiplo
+3|Stroke with an unusual cause|Look for the hole, the tear, the clotting disease or the infection behind a stroke.|pfo endo canc moya rcvs sickle rcad emb
+2|Stroke in the hospital and its complications|Handle a stroke after surgery, bleeding or swelling of the tongue after thrombolysis, and dangerous swelling.|inhosp postop ichtpa angioed ws malig
+# Bleeding inside the brain
+1|Deep bleeds from high pressure|Recognize a deep bleed, lower the pressure smoothly to the right goal, and predict the course.|ich ichsm ichcd ichrc ichl ichrth ichbig vbp
+2|Bleeding on blood thinners|Name the drug, give the right reversal, and plan when to restart.|ichw ichap ichdb ichrt ichlp ichplt
+2|Bleeds near the surface|Use age and place of the bleed to find amyloid, a tumor or a vessel malformation.|ichaa ichavm ichmel ichfr ichoc ichol vseiz
+3|Bleeds in the back of the brain|Recognize the bleed that needs surgery, not watching.|ichc ichlc ichrca ichver cblh ichpo ichmid ichmed
+3|Bleeds with a special story|Think of cocaine, infection, pregnancy and blood that is only in the ventricles.|ichcoc ichmyc ichecl ichivh xcavm xdavf
+# Subarachnoid hemorrhage and aneurysms
+1|The worst headache of life|Recognize a ruptured aneurysm, grade it, and prevent a second bleed.|sah asent vcollapse sahlm sahrebl
+2|Where did it bleed?|Predict the aneurysm from the place of the blood and the nerve that fails.|sahp arpc amca armca abt sahpica sahperi sahicat sahoph
+2|The days after: spasm, sodium and water|Watch for spasm from day 4, treat low sodium and hydrocephalus, and support the stunned heart.|vsp abvs sahvm8 sahrp5 ana5 sahlpc sahheart
+3|High grade and special patients|Treat a poor-grade bleed and an aneurysm in pregnancy.|apg sahbt4 sahrm2
+2|Aneurysms found by chance|Weigh size, place and patient, and explain the choice between watching and closing.|unrp unacm unbt para
+3|Blood that is not from an aneurysm|Recognize the harmless pattern in front of the midbrain and the one on the surface.|sahpm sahcvx
+# Clotted veins
+2|Clots in the veins of the brain|Recognize headache, seizures and bleeding from a blocked vein, and explain why blood thinners are still right.|cvst tsst cvt ssspp
+3|Deep veins and infected veins|Recognize drowsiness from the deep veins, and a clot that started in the ear.|dvt icvt otit
+# Head injury
+1|Concussion and first care|Decide who needs a scan, plan the return to school and sport, and explain the second injury.|tconc sis vdrunk
+1|Epidural hematoma|Recognize the lucid interval, and tell surgery from watching.|tedh edh ledh edhkid
+3|Epidurals in unusual places|Recognize an epidural that hides at the front, back or top of the head.|edhfr edhoc edhvx edhpf
+1|Acute subdural hematoma|Recognize a fresh subdural, reverse blood thinners and prepare for the operating room.|tsdh sdh lsdh sdhdapt
+2|Chronic subdural and its look-alikes|Recognize the slow bleed in older adults, and choose burr hole, embolization or watching.|tcsdh csdh csdhmma sdhaoc xhyg vconf
+3|Subdurals that are easy to miss|Look along the falx and the tentorium, and recognize the abused infant.|sdhfalx sdhtent sdhkid
+2|Contusions and torn fibers|Explain why bruises grow on day 2, and why a coma can come with a nearly normal CT.|tcont tich tanti ttsah ttsahw tdai
+2|Skull fractures|Recognize a leak, air and an infection risk after a fracture of the skull.|tbsf tdep
+3|Several injuries at once|Read a scan with many findings and decide what matters first.|mxsah mxsdh mxbil mxedh mxfuji mxdai mxold mxpf
+# Pressure, shift and herniation
+1|Swelling and high pressure|Explain the pressure in a closed skull, and use the steps that lower it, in order.|tdif edema alf dkaed xpsh
+2|Midline shift, millimeter by millimeter|Link the shift to alertness, and know when surgery cannot wait.|mls3 mls6 mls12 mls18
+3|Shift that surprises|Explain a shift that is larger, smaller or on the other side than expected.|mlsswl mlsbil mlsmca mlsich mlsgbm mlssnk
+2|Blocked spinal fluid|Recognize a blocked ventricle or shunt, and a drain that got infected.|ehyd shunt xvent
+3|The end of brain function|Explain the steps of a brain death examination, and care for the brain after cardiac arrest.|hie ebd vcoma
+# Seizures
+1|Stopping a seizure|Treat status epilepticus by the clock, and find the seizure that cannot be seen.|ese ncse eawsz
+2|Epilepsy from infancy to adulthood|Recognize the type of epilepsy by age and appearance, and explain first aid.|xfebr xabsn xspas xfoce
+# Infection and inflammation
+1|Meningitis and encephalitis|Give antibiotics and steroids before the scan when needed, and read the spinal fluid.|emen mening listeria ehsv
+2|Slow and unusual infections|Think of tuberculosis, fungus and parasites when the course is slow or the immune system weak.|xtbm xcrypt xtoxo
+2|Pus inside the skull|Recognize an abscess or empyema, and call the surgeon early.|xabs xsde vfever
+3|The immune system attacks the brain|Recognize encephalitis without infection, and start treatment before all tests are back.|xnmda xadem ms cis
+# Tumors
+1|Tumors of the brain|Match age, place and scan to the tumor, and use dexamethasone correctly.|gbm lgg menin mets brmet
+2|Tumors in tight places|Recognize the tumor by the nerve or pathway it presses on.|pit vsch pft xpcnsl
+# Thinking, movement and headache
+1|Dementia|Tell the main dementias apart, and find the treatable cause.|ad vad dlb ftd nph
+3|Dementia in younger people|Recognize early, fast or inherited forms.|eoad ftdals hd vchange
+1|Movement disorders|Tell a tremor from Parkinson disease, and act when its drugs are stopped.|pd xetre phs
+1|Headache|Tell the common headaches apart, and recognize the headache that needs a scan.|xmigr xtens xclus xsih xchia
+2|Spells that are not strokes|Recognize odd attacks of memory, sleep and speech.|xtga xnarc vvision vspeech
+# The brain in a sick body
+1|Confusion in the hospital|Recognize loud and quiet delirium, prevent it, and treat alcohol withdrawal.|ecam ecamhypo eawd xwern
+2|Metabolism and poisons|Recognize what sodium, ammonia, gas and pressure do to the brain.|eods xhe xco epres
+3|Hot and stiff: drug reactions|Tell neuroleptic malignant from serotonin syndrome, and treat both.|xnms xss
+2|Weakness that reaches the breathing|Measure the vital capacity, and plan the airway early.|xmg xgbs

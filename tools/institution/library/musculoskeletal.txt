@@ -1,0 +1,70 @@
+# Shoulder and arm
+1|Collarbone, shoulder joint and dislocation|Examine and image the shoulder, and check the axillary nerve before and after a reduction.|clavicle-midshaft ac-separation shoulder-anterior shoulder-posterior sc-dislocation
+1|The painful shoulder|Tell cuff, frozen and worn shoulder apart by movement.|impingement rotator-cuff-tear frozen-shoulder gh-oa calcific-tendinitis
+2|Fractures of the shoulder and upper arm|Decide between a sling and surgery, and test the radial nerve.|proximal-humerus humeral-shaft scapula-body
+3|Tendons, labrum and nerves of the shoulder|Recognize less common tears, and shoulder pain in special groups.|biceps-long-head pec-major slap winged-scapula thoracic-outlet wheelchair-shoulder
+# Elbow and forearm
+1|Overuse and swelling at the elbow|Treat tendon pain with load, and recognize an infected bursa.|lateral-epicondylitis medial-epicondylitis olecranon-bursitis cubital-tunnel
+2|Fractures and dislocations at the elbow|Recognize unstable patterns, and start moving early.|elbow-posterior radial-head olecranon terrible-triad distal-humerus-elderly
+2|Forearm fractures|Always X-ray the joint above and below.|forearm-both-bone monteggia galeazzi
+2|Torn tendons at the elbow|Recognize the tear that needs early surgery.|distal-biceps triceps-rupture
+# Wrist and hand
+1|Wrist fractures|Reduce, splint, and treat the bone behind the fall.|colles smith scaphoid
+3|Wrist injuries an X-ray can hide|Recognize torn ligaments and small bones.|scapholunate lunate-dislocation tfcc hamate-hook kienbock
+1|Finger and thumb injuries|Test each tendon and ligament, and splint in the right position.|boxers mallet jersey-finger pip-dislocation gamekeeper bennett boutonniere
+1|Hand pain without injury|Recognize common tendon, nerve and joint problems.|carpal-tunnel de-quervain trigger-finger cmc-oa ganglion dupuytren
+2|Infected and injected hands|Recognize the hand that needs the operating room tonight.|flexor-tenosynovitis fight-bite felon injection-injury
+# Hip and thigh
+1|Hip fractures|Treat pain, operate early, and prevent the next fracture.|nof intertroch acetabulum periprosthetic
+2|Thigh bone and dislocated hip|Recognize an emergency for the hip and the circulation.|femoral-shaft distal-femur hip-posterior gunshot-femur
+1|Pain around the hip|Tell joint, tendon, nerve and labrum apart.|hip-oa troch-bursitis hip-labral piriformis meralgia
+2|Muscle strains and bruises|Grade a strain, and plan the return to sport.|hamstring hamstring-avulsion adductor-strain quad-contusion heterotopic
+3|Bone that breaks without a fall|Think of drugs, tumor, lost blood supply and overload.|aff pathological-fracture avn-hip femoral-neck-stress
+# Knee
+1|Knee ligaments|Test each ligament, and plan the first weeks.|acl pcl mcl unhappy-triad
+2|Severe knee injuries|Check the artery first.|knee-dislocation plc patella-dislocation
+1|Meniscus, wear and pain in front|Choose exercise first, and know when surgery helps.|meniscus knee-oa pfps patellar-tendinopathy
+2|The knee that cannot straighten|Recognize a torn tendon and a broken kneecap.|quad-tendon patellar-tendon patella-fracture tibial-plateau
+2|Swelling and pain around the knee|Tell bursa, cyst and band apart from a clot.|prepatellar-bursitis baker-cyst itb pes-anserine ocd-knee
+# Leg, ankle and foot
+1|Ankle sprain or fracture?|Use the Ottawa rules, and recognize an unstable ankle.|ankle-sprain weber-a weber-b weber-c bimalleolar
+2|Ankle injuries that are easy to miss|Look higher and deeper than the ankle.|high-ankle maisonneuve pilon talus-neck
+2|Foot fractures|Recognize the fracture that ends walking when missed.|lisfranc calcaneus jones fifth-mt-avulsion metatarsal-stress
+1|Calf and heel|Test the Achilles tendon, and treat heel pain with load.|achilles achilles-tendinopathy gastroc-tear plantar-fasciitis mtss
+2|The front of the foot and trapped nerves|Recognize toe deformity, sprain and nerve pain.|hallux-valgus hallux-rigidus turf-toe morton tarsal-tunnel foot-drop pttd
+2|Tibia fractures|Cover an open fracture, give antibiotics within an hour, and watch the compartments.|tibial-shaft open-fracture
+2|The foot in diabetes|Protect a foot without feeling.|diabetic-foot charcot amputation-residual
+# Emergencies
+1|Compartment syndrome|Recognize pain out of proportion, and open in time.|leg-compartment deep-post-compartment thigh-compartment gluteal-compartment forearm-compartment
+1|Infections that cannot wait|Aspirate the joint, take cultures, and call the surgeon.|septic-knee nec-fasc osteomyelitis pyomyositis pji-knee
+2|Crushed and broken muscle|Give fluid early, and treat potassium.|rhabdo crush fat-embolism
+2|The unstable pelvis|Bind it, transfuse, and stop the bleeding.|pelvis-apc pelvis-lc pelvis-vs sacral-insufficiency
+3|Hot, stiff and dangerous|Recognize drug reactions that attack muscle.|malignant-hyperthermia nms serotonin pris
+2|Muscles and skin after a long illness|Prevent weakness and pressure injury.|icu-weakness pressure-injury
+# Chest and face
+2|Ribs and breastbone|Treat pain so the patient can breathe and cough.|rib-fractures flail-chest sternal costochondritis
+2|Broken face and jaw|Protect the airway and the eye.|mandible zygoma orbital-floor lefort nasal tmj
+# Neck and back
+1|Neck injuries|Clear a neck with rules, and recognize unstable fractures.|whiplash jumped-facets hangman odontoid jefferson clay-shoveler
+1|Back and neck pain|Find red flags, keep moving, and explain the scan.|nslbp l4l5-disc cervical-radiculopathy lumbar-stenosis coccydynia l4l5-annular wryneck
+2|Torn ligaments at the back of the neck and back|Recognize a spine that looks normal on X-ray and is still unstable.|c34-ligtear c56-plc t12l1-plc t12l1-fxdis
+3|Broken necks by mechanism: bent forward, back and sideways|Explain the mechanism, tell stable from unstable, and time decompression.|c5-flex-teardrop c5-burst c2-ext-teardrop c56-ext-rupture c67-unifacet c5-latmass
+3|Injuries where the head meets the neck|Recognize rare injuries of the top of the spine, and move the head as little as possible.|aod tal-rupture occ-condyle aars-child
+2|Broken back|Tell stable from unstable, and treat weak bone.|compression-t12 burst-l1 chance as-fracture tp-fracture sacral-u dish-fracture
+2|Cord and roots in danger|Recognize what cannot wait until tomorrow.|central-cord neurogenic-shock cauda-equina thoracic-disc
+2|Infection and tumor in the spine|Take cultures, scan the whole spine, and keep it stable.|epidural-abscess discitis pott spinal-mets
+2|Spine surgery and its follow-up|Explain common operations, and recognize trouble after them.|microdiscectomy laminectomy dcm-acdf cervical-lamfusion degen-spondy-fusion spondylolisthesis
+3|Trouble after spine surgery|Recognize a hematoma, an infection and a fusion that did not heal.|acdf-hematoma postop-epidural-hematoma postop-spine-ssi pseudarthrosis adjacent-segment
+# Joint and bone disease
+3|Arthritis with fever, rash and ulcers|Recognize joint pain that is part of a disease of the whole body.|still-adult behcet
+1|Gout and other hot joints|Look at the fluid under the microscope.|gout gout-knee pseudogout reactive
+2|Inflammatory arthritis|Recognize the pattern of joints, and start treatment early.|ra-hand ra-c1c2 psoriatic-dactylitis ankylosing-spondylitis lupus-flare jia
+1|Weak bone and pain everywhere|Treat osteoporosis, and recognize pain without inflammation.|osteoporosis paget fibromyalgia pmr dermatomyositis
+2|Bone tumors|Recognize night pain and warning signs on the X-ray.|osteosarcoma ewing myeloma osteoid-osteoma fibrous-dysplasia exostoses gct-bone
+2|Pregnancy, blood and bone|Treat pelvic pain in pregnancy and bone pain in blood disease.|preg-pelvic sickle-crisis haemophilia
+# Children
+1|Fractures in children|Recognize growth plate injuries, and fractures that raise concern.|buckle greenstick salter-harris supracondylar toddlers nursemaid nai-fractures lateral-condyle
+1|The limping child|Rule out infection, then look at age and hip.|transient-synovitis perthes scfe ddh
+2|Growing pains with a name|Recognize overload at a growth plate.|osgood sever little-league-elbow spondylolysis scoliosis scheuermann growing-pains
+2|Born with it: bones|Recognize the condition, and plan care with the family.|clubfoot erb-palsy achondroplasia oi nf1-pseudarthrosis rickets
+3|Inherited conditions of muscle and connective tissue|Look beyond the joint: heart, eyes, nerves and neck.|marfan eds dmd cmt down-aai

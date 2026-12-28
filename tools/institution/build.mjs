@@ -45,13 +45,26 @@ const lines = NOTES.map(n => {
   return o.why || o.steps ? `{re:${n.re}${n.not ? `,not:${n.not}` : ''},${JSON.stringify(o).slice(1)}` : `{re:${n.re}${n.not ? `,not:${n.not}` : ''}}`;
 });
 const know = `// Made by tools/institution/build.mjs from notes.mjs and whole/moreinfo.js. Do not edit by hand.\nwindow.GUIDE_KNOW={seq:${JSON.stringify(Object.fromEntries(SEQ))},tx:[\n${lines.join(',\n')}\n]};\n`;
+// the ready-made modules in depth (library/<simulator>.txt): every case of every simulator belongs to exactly one of them
+const library = {}; (0, eval)(read('institution/cases.js'));
+for (const f of fs.readdirSync(at('tools/institution/library')).filter(f => f.endsWith('.txt'))) {
+  const sim = f.slice(0, -4), topics = library[sim] = [], seen = new Map(), names = new Set(), cases = new Set((window.CASEINDEX[sim] || []).map(c => c[0]));
+  for (const line of read(`tools/institution/library/${f}`).split('\n')) {
+    if (!line.trim()) continue; if (line.startsWith('# ')) { topics.push([line.slice(2).trim(), []]); continue; }
+    const [level, name, goal, steps] = line.split('|'); if (!steps || !/^[123]$/.test(level) || names.has(name)) throw Error(`library/${f}: ${line}`); names.add(name);
+    for (const id of steps.split(' ')) { if (id[0] === '@' ? !window.SCHOOL_CASES[id.slice(1)] : !cases.has(id) || seen.has(id)) throw Error(`library/${f}: ${id} in "${name}" ${seen.has(id) ? 'is also in ' + seen.get(id) : 'does not exist'}`); seen.set(id, name); }
+    topics.at(-1)[1].push([name, goal, steps, +level]);
+  }
+  const left = [...cases].filter(c => !seen.has(c)); if (left.length) console.log(`library/${f}: in no module yet: ${left.join(' ')}`);
+}
+const lib = `// Made by tools/institution/build.mjs from tools/institution/library/*.txt. Do not edit by hand.\n// {system: [[topic, [[name, goal, steps, level], ...]], ...]}, level 1 Foundations, 2 Core, 3 Advanced; steps as in suggest.js.\nwindow.LIBRARY=${JSON.stringify(library).replace(/\],\[\["/g, '],\n[["').replace(/\],"/g, '],\n"')};\n`;
 fs.rmSync(tmp, { recursive: true });
 if (process.argv[2] === '--check') {
-  let bad = 0; for (const [f, text] of [['institution/scenes.js', out], ['institution/know.js', know]]) if (!fs.existsSync(at(f)) || read(f) !== text) { console.log(`${f} is out of date: node tools/institution/build.mjs`); bad = 1; }
+  let bad = 0; for (const [f, text] of [['institution/scenes.js', out], ['institution/know.js', know], ['welcome/library.js', lib]]) if (!fs.existsSync(at(f)) || read(f) !== text) { console.log(`${f} is out of date: node tools/institution/build.mjs`); bad = 1; }
   const cut = read('whole/cutaway.js'), st = read('institution/stage.js');
   for (const f of ['cutlib.js', 'cutlib2.js']) { const v = cut.match(new RegExp(`\\./${f}\\?v=(\\w+)`))[1]; if (!st.includes(`../whole/${f}?v=${v}`)) { console.log(`institution/stage.js must import whole/${f}?v=${v}, the copy that whole/cutaway.js uses`); bad = 1; } }
-  if (!bad) console.log('scenes.js and know.js are up to date');
+  if (!bad) console.log('scenes.js, know.js and library.js are up to date');
   process.exit(bad);
 }
-fs.writeFileSync(at('institution/scenes.js'), out); fs.writeFileSync(at('institution/know.js'), know);
-console.log(`${cells.length} close-ups with ${cells.reduce((a, s) => a + s.steps.length, 0)} steps, ${Object.keys(cuts).length} cutaways with ${Object.values(cuts).reduce((a, s) => a + s.steps.length, 0)} steps, ${Math.round(out.length / 1024)} KB`);
+fs.writeFileSync(at('institution/scenes.js'), out); fs.writeFileSync(at('institution/know.js'), know); fs.writeFileSync(at('welcome/library.js'), lib);
+console.log(`${cells.length} close-ups with ${cells.reduce((a, s) => a + s.steps.length, 0)} steps, ${Object.keys(cuts).length} cutaways with ${Object.values(cuts).reduce((a, s) => a + s.steps.length, 0)} steps, ${Math.round(out.length / 1024)} KB; ${Object.values(library).flat().reduce((a, t) => a + t[1].length, 0)} modules`);
