@@ -48,6 +48,38 @@ function readSTL(id) {                                   // the original, with i
   }
   return {p: new Float32Array(P), i: I.slice(0, w * 3), t: T.slice(0, w)};
 }
+// The linea alba of the scans lies in a trench, and the cut edges of the two belly sheaths stand up on both sides of it. In a body
+// the sheaths are woven into it without a step: its front is brought forward to them (seen from the front that closes a ragged gap).
+function flush(m) {
+  const rim = {}, own = {}, add = (T, y, v) => { (T[Math.round(y)] ||= []).push(v); };
+  for (const [id, side] of [['FMA13336', 1], ['FMA13337', -1]]) { const e = {}, q = readSTL(id).p; for (let k = 0; k < q.length; k += 3) if (q[k + 2] > 12) add(e, q[k + 1], [q[k] * side, q[k + 2]]); for (const y in e) { const x = Math.max(...e[y].map(v => v[0])); if (x > -2) add(rim, +y, Math.max(...e[y].filter(v => v[0] > x - 0.25).map(v => v[1]))); } }
+  for (let k = 0; k < m.p.length; k += 3) add(own, m.p[k + 1], m.p[k + 2]);
+  const Y = Object.keys(own).map(Number).sort((a, b) => a - b), F = Y.map(y => Math.max(...own[y])); let D = Y.map((y, i) => rim[y] && rim[y].length > 1 ? Math.min(0.7, Math.max(0, Math.min(...rim[y]) - 0.05 - F[i])) : NaN);
+  D = D.map((d, i) => { for (let n = 0; isNaN(d) && n < Y.length; n++) d = D[i + n] >= 0 ? D[i + n] : D[i - n]; return d; }); D = D.map((d, i) => (D[Math.max(0, i - 1)] + 2 * d + D[Math.min(D.length - 1, i + 1)]) / 4); console.log('linea alba brought forward by', D.map(d => d.toFixed(2)).join(' '));
+  for (let k = 0; k < m.p.length; k += 3) { const y = m.p[k + 1] - Y[0], i = Math.max(0, Math.min(Y.length - 2, Math.floor(y))), t = Math.max(0, Math.min(1, y - i)), mix = T => T[i] * (1 - t) + T[i + 1] * t; m.p[k + 2] += mix(D) * Math.max(0, Math.min(1, 1 - (mix(F) - m.p[k + 2] - 0.35) / 0.4)); }
+}
+// the share of tendon of every point of the muscles in the bones simulator (musculoskeletal/tendon.js), for those that have any
+const HAS = (() => {
+  const T = zlib.gunzipSync(Buffer.from(fs.readFileSync(path.join(root, 'musculoskeletal/tendon.js'), 'utf8').match(/export default "([^"]+)"/)[1], 'base64')), R = {}; let at = 0;
+  for (const m of readSim('musculoskeletal')) if (m.c === 'muscle') { const w = T.subarray(at, at += m.v); if (w.some(x => x > 70)) R[m.id] = Object.assign(m, {w}); } return R;
+})();
+// A white tendon sheet is smooth and shiny. The originals carry the relief of the muscle bundles on into it, which looks like fur in
+// white. There the relief is taken off: what is finer than CALM (cm), pits and tiny tunnels with it. Only on sheets: where ironing the
+// ironed surface once more would still move it (by more than FLAT cm), it is a round tendon or an edge, and that keeps its shape.
+const CALM = 0.3, FLAT = 0.012, soft = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+function calm(m, b) {
+  const n = m.p.length / 3, q = near(b.p, b.i), I = m.i, c = new Uint32Array(n + 1), J = new Uint32Array(I.length * 2); let e = 0, k;
+  for (k = 0; k < I.length; k++) c[I[k] + 1] += 2; for (let i = 0; i < n; i++) c[i + 1] += c[i]; const at = c.slice();
+  for (k = 0; k < I.length; k += 3) for (let j = 0; j < 3; j++) { const a = I[k + j]; J[at[a]++] = I[k + (j + 1) % 3]; J[at[a]++] = I[k + (j + 2) % 3]; }
+  for (k = 0; k < I.length; k += 3) e += Math.hypot(m.p[I[k] * 3] - m.p[I[k + 1] * 3], m.p[I[k] * 3 + 1] - m.p[I[k + 1] * 3 + 1], m.p[I[k] * 3 + 2] - m.p[I[k + 1] * 3 + 2]); e /= I.length / 3;
+  const steps = Math.max(6, Math.min(150, Math.round(4 * CALM * CALM / (e * e)))), iron = P => {
+    let A = Float32Array.from(P), B = new Float32Array(A.length); for (let t = 0; t < steps; t++) { for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) { let v = 0; for (k = c[i]; k < c[i + 1]; k++) v += A[J[k] * 3 + j]; B[i * 3 + j] = c[i + 1] > c[i] ? 0.5 * A[i * 3 + j] + 0.5 * v / (c[i + 1] - c[i]) : A[i * 3 + j]; } [A, B] = [B, A]; } return A; };
+  const A = iron(m.p), B = iron(A), N = normals(A, I);
+  for (let i = 0; i < n; i++) {
+    const x = i * 3, bend = (B[x] - A[x]) * N[x] + (B[x + 1] - A[x + 1]) * N[x + 1] + (B[x + 2] - A[x + 2]) * N[x + 2]; let f = 1 - soft(FLAT, FLAT * 3, Math.abs(bend)); if (!f) continue;
+    const r = q(A[x], A[x + 1], A[x + 2], N[x], N[x + 1], N[x + 2]); k = r.t * 3; f *= soft(0.4, 0.8, (b.w[b.i[k]] * r.u + b.w[b.i[k + 1]] * r.v + b.w[b.i[k + 2]] * r.w) / 255); if (f > 0) for (let j = 0; j < 3; j++) m.p[x + j] += (2 * A[x + j] - B[x + j] - m.p[x + j]) * f;
+  }
+}
 function pieces(I, nv, least) {                          // without loose crumbs of fewer than `least` triangles
   const up = Int32Array.from({length: nv}, (_, i) => i), find = a => { while (up[a] !== a) a = up[a] = up[up[a]]; return a; }, n = new Map();
   for (let t = 0; t < I.length; t += 3) { const a = find(I[t]); up[find(I[t + 1])] = a; up[find(I[t + 2])] = a; }
@@ -63,9 +95,10 @@ function reduce(m, I, err, border) { return S.simplifyWithAttributes(I.slice(), 
 const USE = {}, CLASS = {};                              // original -> the light shapes made from it
 for (const sim in SIMS) for (const s of readSim(sim)) if (fs.existsSync(STL + s.id + '.stl')) { (USE[s.id] ||= []).push(Object.assign(s, {sim})); CLASS[s.id] ||= FAMILY[s.c] || 'other'; }
 const ids = Object.keys(USE).sort((a, b) => fs.statSync(STL + b + '.stl').size - fs.statSync(STL + a + '.stl').size);
+if (job !== undefined && process.env.ONLY) ids.splice(0, ids.length, ...process.env.ONLY.split(','));       // a helper by hand, for a few shapes: ONLY=FMA13336,FMA13337 node fine/build.mjs <folder> 0
 if (job !== undefined) {                                 // one of the helpers: every JOBS-th shape
   for (let k = +job; k < ids.length; k += JOBS) {
-    const id = ids[k], m = readSTL(id), fam = CLASS[id]; m.n = normals(m.p, m.i); let I;
+    const id = ids[k], m = readSTL(id), fam = CLASS[id]; if (id === 'FMA11336') flush(m); else if (HAS[id]) calm(m, HAS[id]); m.n = normals(m.p, m.i); let I;
     if (fam === 'skin') {
       const seen = fs.readFileSync(path.join(TMP, 'outer.bin')), O = [], N = []; for (let t = 0; t < m.t.length; t++) (seen[m.t[t]] ? O : N).push(m.i[t * 3], m.i[t * 3 + 1], m.i[t * 3 + 2]);
       const a = reduce(m, new Uint32Array(O), ERR.skin, true), b = reduce(m, new Uint32Array(N), INNER, true); I = new Uint32Array(a.length + b.length); I.set(a); I.set(b, a.length); console.log('skin: seen', a.length / 3, 'inner wall', b.length / 3);
@@ -119,8 +152,6 @@ for (const s in SIMS) { fs.writeFileSync(path.join(out, s + '.json'), JSON.strin
 // white tendons for the simulators whose muscles do not know theirs: taken over from the bones simulator (musculoskeletal/tendon.js),
 // where the same muscle lies in the same place. <sim>.ten, gzip: number of shapes, then for each one points, triangles (uint32),
 // lowest corner (float32), then the share of tendon of every point (0 to 255), one shape after the other.
-const TEN = zlib.gunzipSync(Buffer.from(fs.readFileSync(path.join(root, 'musculoskeletal/tendon.js'), 'utf8').match(/export default "([^"]+)"/)[1], 'base64')), HAS = {}; let at0 = 0;
-for (const m of readSim('musculoskeletal')) if (m.c === 'muscle') { const w = TEN.subarray(at0, at0 += m.v); if (w.some(x => x > 70)) HAS[m.id] = Object.assign(m, {w}); }
 for (const sim of ['digestive', 'renal', 'endocrine', 'reproductive', 'lungs']) {
   const L = readSim(sim).filter(s => HAS[s.id] && FAMILY[s.c] === 'muscle'), d = SIMS[sim][1] || [0, 0, 0], head = [new Uint32Array([L.length])], body = [];
   for (const s of L) {

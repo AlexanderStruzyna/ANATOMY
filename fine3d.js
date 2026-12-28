@@ -14,11 +14,12 @@
   var MAX = H.touch ? 6e5 : 2.4e6;                       // triangles of detail in a picture; what is kept ready may be twice that
   var NEED = H.touch ? 1.2 : 0.5;                        // how far off (in points of the screen) a light shape may be; the middle one half as much again.
                                                          // Half a point does not show in the outline, but the fibers and grooves of a muscle do (a computer draws them at almost no cost: 85 shapes 0.1 ms)
+  var FIB = 0.07;                                        // a light muscle counts as at least so far off (cm): its outline is good, but its fibers are not the real ones
   var GIVE = 1.6e5, MS = 5;                              // triangles handed to the graphics chip in one picture, and the time (ms) for carrying over
   var aimed = -1e9, camSig = '', came = 0, carried = 0, total = 0, err = null;
 
   fetch(BASE + H.sim + '.json?v=' + V).then(function (r) { if (!r.ok) throw new Error('no list ' + r.status); return r.json(); }).then(function (d) {
-    KEYS = {}; OFF = d.off; d.parts.forEach(function (p) { var k = p[0] + '/' + p[1]; (KEYS[k] = KEYS[k] || []).push({lo: [p[2], p[3], p[4]], file: p[5], k: p[6], tri: p[7], mid: p[8], e: p[9] / 1000, name: p[10], size: [p[11], p[12], p[13]], em: p[14] / 1000}); });
+    KEYS = {}; OFF = d.off; d.parts.forEach(function (p) { var k = p[0] + '/' + p[1]; (KEYS[k] = KEYS[k] || []).push({lo: [p[2], p[3], p[4]], file: p[5], k: p[6], tri: p[7], mid: p[8], e: Math.max(p[9] / 1000, /^muscle/.test(p[5]) ? FIB : 0), name: p[10], size: [p[11], p[12], p[13]], em: p[14] / 1000}); });
     H.changed();
   }).catch(stop);
   function stop(e) { err = String(e && e.message || e); ON.length = 0; LIST.length = 0; KEYS = null; if (worker) { worker.terminate(); worker = null; } H.poke(); }

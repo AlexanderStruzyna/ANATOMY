@@ -89,7 +89,7 @@ def one(job):
     v0, f0 = read_stl(stl, np.fromfile(os.path.join(tmp, 'outer.bin'), np.uint8) if fam == 'skin' else None); close = np.zeros(len(v)); r = None; far, j = cKDTree(v0).query(v)
     if fam != 'muscle': h = np.where(far < 0.01, hollow(v0, f0)[j], 0)
     else:
-        known = L[cKDTree(L[:, :3]).query(v0)[1], 3:] if len(L) else np.zeros_like(v0); d, clear, relief, h = direction(v0, f0, known); h = h[j]
+        known = L[cKDTree(L[:, :3]).query(v0)[1], 3:] if len(L) else np.zeros_like(v0); d, clear, relief, h = direction(v0, f0, known); h = h[j] * np.clip(1 - far / 0.01, 0, 1)
         used = np.linalg.norm(known, axis=1) > 0.5; turn = np.degrees(np.arccos(np.clip(np.abs((d * unit(known)).sum(1)), 0, 1)))[used] if used.any() else np.zeros(1); q, close, info = lay(v, f, d[j])
         np.clip(np.round(q / [STEP_C, STEP_S]), -32767, 32767).astype(np.int16).tofile(at('.lay'))
         r = dict(id=i, points=len(v), relief=round(relief, 2), clear=round(float(np.mean(clear)), 2), off_known=round(float(np.median(turn)), 1), area=info and round(info[0]), off=info and [round(x, 1) for x in info[1:3]], step=info and [round(x, 2) for x in info[3:]], s=round(time.time() - t0, 1))
