@@ -14,7 +14,7 @@ const cells = [];
 globalThis.window = {}; globalThis.document = { createElement: () => ({ getContext: () => ({}), style: {} }), querySelector: () => null, addEventListener() {} };
 for (const sim of fs.readdirSync(ROOT).filter(d => fs.existsSync(at(d + '/cellscn.js')))) for (const f of fs.readdirSync(at(sim)).filter(f => /^cellscn\d*\.js$/.test(f)).sort()) {
   window.CellScenes = []; (0, eval)(read(`${sim}/${f}`));
-  for (const s of window.CellScenes) cells.push({ ref: `${sim}/${s.id}`, f: `${sim}/${f}`, lv: s.lv, t: s.title, kw: s.kw ? s.kw.source : '', steps: s.steps.map(x => [x.t, x.d]), tx: s.tx ? [s.tx.on, s.tx.off, s.tx.d, s.tx.at ?? null] : null, src: s.src || [] });
+  for (const s of window.CellScenes) cells.push({ ref: `${sim}/${s.id}`, f: `${sim}/${f}`, lv: s.lv, t: s.title, kw: s.kw ? s.kw.source : '', steps: s.steps.map(x => [x.t, x.d]), tx: s.tx ? [s.tx.on, s.tx.off, s.tx.d, s.tx.at ?? null] : null, src: Array.isArray(s.src) ? s.src : []});
 }
 const cuts = {}, { CUT } = await mod('whole/cutlib.js'), { CUT2 } = await mod('whole/cutlib2.js'), K = (await mod('renal/cutspecs.js')).CUT;
 const put = (ref, s) => { cuts[ref] = { n: s.n, w: String(s.sum || ''), layers: (s.layers || []).map(l => [l.n, l.t]), steps: s.steps.map(x => [x.t, x.x || '', x.phys || '']), more: s.more || [] }; };

@@ -105,7 +105,7 @@ window.GuideCase = (() => {
     const once = h => { if (C.sim !== 'whole' || !h) return h; const d = new DOMParser().parseFromString(h, 'text/html');
       for (const x of d.querySelectorAll('.nxb')) { for (const q of x.querySelectorAll('p')) { const t = q.textContent; if (read.has(t)) q.remove(); else read.add(t); } for (const q of x.querySelectorAll('h3')) if (q.nextElementSibling?.tagName !== 'P') q.remove(); }
       return d.body.innerHTML; };
-    const card = (s, i, first) => ({ kind: 'step', tag: s.tag, title: name(s.t), html: once(here(s.html)), li: s.li, why: s.why, warn: s.warn, tip: here(s.tip), watch: s.watch, table: s.table && { head: ['Test', 'Result'], rows: s.table }, detail: s.detail && { name: 'In detail', html: s.detail }, tools: s.tools, vit: s.vit, facts: s.facts, no: s.no, show: view(i, s, first), src: s });
+    const card = (s, i, first) => ({ kind: 'step', tag: s.tag, title: name(s.t), html: once(here(s.html)), li: s.li, why: s.why, warn: s.warn, tip: here(s.tip), watch: s.watch, table: s.table && { head: ['Test', 'Result'], rows: s.table }, detail: s.detail && { name: 'In detail', html: s.detail }, tools: s.tools, vit: s.vit, facts: s.facts, no: s.no, show: view(i, s, first) });
     const note = (c, text) => { const k = K().tx.find(x => x.re.test(text) && !x.not?.test(text)); if (k && !told.has(k)) { told.add(k); c.note = k; c.how = { why: c.why ? '' : k.why, num: k.num, err: k.err, steps: k.steps }; } };
 
     const [pt, pi] = by(['patient'])[0] || [steps[0], 0];
