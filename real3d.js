@@ -1,5 +1,5 @@
 /* real3d.js: real tissue surfaces for the 3D simulators. One shared file, loaded right after lite.js:
-     <script src="../real3d.js?v=1" data-three="three.module.min.js"></script>
+     <script src="../real3d.js?v=N" data-three="three.module.min.js"></script>
 
    The simulators draw their anatomy with plain three.js materials: one flat color per part. This file finds every
    lit tissue material in a simulator's main scene and adds, in the material's own shader:
@@ -334,22 +334,35 @@
     if (m.map || m.alphaMap || m.wireframe || m.transmission > 0 || (m.blending !== undefined && m.blending !== 1) || m.depthTest === false) return null;
     if (o.isInstancedMesh || o.isSkinnedMesh) return null;
     if (o.userData && o.userData.ghost || o.name === 'device overlay') return null;   // drawn on top on purpose (heart devices)
-    var f = m.onBeforeCompile;
+    // what the simulator itself gave this material, under the older speckle from anat3d.js if that is on
+    var b = m.userData && m.userData.x3b, bumped = !!(b && typeof b.ob === 'function');
+    var f = bumped ? b.ob : m.onBeforeCompile, ck = bumped ? (b.hadKey ? b.ok : null) : own(m, 'customProgramCacheKey') ? m.customProgramCacheKey : null;
     if (f && f.__r3d) {                                // a copy that was handed our hook: same tissue, same shader
-      m.customProgramCacheKey = keyFn; var s0 = f.__r3d; s0.K && s0.K.n++; return {K: s0.K, shared: f, known: s0.known, alpha: s0.alpha};
+      if (bumped) unbump(m);
+      var s0 = f.__r3d; m.customProgramCacheKey = s0.kf; s0.K && s0.K.n++; return {K: s0.K, shared: f, known: s0.known, alpha: s0.alpha};
+    }
+    if (ck && ck.__r3d) {                              // a copy that was handed our shader name and calls our hook from inside its own
+      if (bumped) unbump(m);                           // (a selected part, a part with its own motion): it already gets the surface
+      var s1 = ck.__r3d; s1.K && s1.K.n++; return {K: s1.K, shared: m.onBeforeCompile, known: false, alpha: false};   // through that hook
     }
     var key = kindOf(o, m); if (!key) return null;
     unbump(m);                                         // the older speckle from anat3d.js steps aside
-    var s = {K: tissue(key), known: false, alpha: false, drawn: false};
+    var s = {K: tissue(key), known: false, alpha: false, drawn: false}, busy = false;
     s.orig = m.onBeforeCompile; s.hadKey = own(m, 'customProgramCacheKey'); s.keyFn = s.hadKey ? m.customProgramCacheKey : null;
     var w = function (sh, r) { s.orig.call(this, sh, r); if (ON) { try { inject(sh, s, this); } catch (e) { fail(e); } } };
     w.__r3d = s;
-    w.toString = function () { return (s.keyFn ? s.keyFn.call(m) : String(s.orig)) + '|' + (ON ? TAG + (look() ? 'L' : 'S') + (GAMMA ? 'g' : '') : ''); };
-    m.onBeforeCompile = w; m.customProgramCacheKey = keyFn;
+    // The shader's name. It never asks the material it sits on: a copy may carry this name together with another hook, and
+    // the two would then ask each other forever ("Maximum call stack size exceeded" on every picture).
+    w.toString = function () {
+      if (busy) return String(s.orig); busy = true;    // asked from inside its own answer (a name that reads the hook): the hook underneath
+      try { return (s.keyFn ? s.keyFn.call(m) : String(s.orig)) + '|' + (ON ? TAG + (look() ? 'L' : 'S') + (GAMMA ? 'g' : '') : ''); }
+      finally { busy = false; }
+    };
+    s.kf = function () { return w.toString(); }; s.kf.__r3d = s;
+    m.onBeforeCompile = w; m.customProgramCacheKey = s.kf;
     s.K.n++; m.needsUpdate = true;
     return s;
   }
-  function keyFn() { return String(this.onBeforeCompile); }
   function unbump(m) {
     var b = m.userData && m.userData.x3b; if (!b || typeof b.ob !== 'function') return false;
     m.onBeforeCompile = b.ob; if (b.hadKey && typeof b.ok === 'function') m.customProgramCacheKey = b.ok; else delete m.customProgramCacheKey;
