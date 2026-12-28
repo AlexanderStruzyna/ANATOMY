@@ -23,7 +23,7 @@ export function keyItems(ST, S, o) {
   if (mus && !S.stageMap) {
     if (ST.musCol) { const h = ST.musCol().toString(16).padStart(6, '0'); if (o.D > 0.2) add('#' + h, MUSW[h] || 'Sick muscle'); }
     else if (o.tint && o.D > 0.2) { const seen = new Set(); for (const w of ST.weak) if (w.p.mesh.visible) seen.add(Math.max(0, Math.min(4, Math.floor(w.g)))); for (const g of [...seen].sort()) add(hex(o.MRC[g]), o.short ? `Power ${g}/5` : `Power ${g}/5: ${GRADE[g]}`); }
-    if (out.length) add('#a2463c', 'Normal muscle');
+    if (out.length) add('#8e3b32', 'Normal muscle');
   }
   let hero = 0; const sick = new Map();
   for (const ob of S.nerveList) { if (!ob.hero || !ob.mesh.visible) continue; hero++; if (ob.state && o.D > 0.15) for (const s of ob.state) { const [k, t] = nerveWord(s.col, ST.fire); if (!sick.has(k)) sick.set(k, [s.col, t]); } }
