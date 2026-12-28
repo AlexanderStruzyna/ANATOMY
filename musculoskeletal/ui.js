@@ -224,7 +224,7 @@ UI.txFor = txFor;
 // move the camera so that all of what the treatment added is in the picture
 function viewTx(k, s) {
   const v = FX.txView(k); if (!v || !isFinite(v.c.x)) return; const cam = C.get().camera, t = Math.tan(cam.fov * Math.PI / 360), a = Math.min(1.5, cam.aspect || 1);
-  const d = Math.min(260, Math.max(/hand|foot|wrist/.test(s.r) ? 15 : 26, 1.16 * Math.max(v.h / 2 / t, v.w / 2 / t / a) + v.w / 2)); C.focusAt(v.c, d / (a < 0.8 ? 1.25 / Math.max(a, 0.45) * 0.75 : 1), v.dir || txDir(k, s));
+  const d = Math.min(260, Math.max(/hand|foot|wrist/.test(s.r) ? v.near ? 9 : 15 : v.near ? 18 : 26, 1.16 * Math.max(v.h / 2 / t, v.w / 2 / t / a) + v.w / 2)); C.focusAt(v.c, d / (a < 0.8 ? 1.25 / Math.max(a, 0.45) * 0.75 : 1), v.dir || txDir(k, s));
 }
 // over solid skin the thigh would hide a hand seen from the body's side: look from the front and a little from there
 function txDir(k, s) { const d = sideDir(s, UI.side), m = UI.side === 'L' ? 'right' : 'left'; return OUTER.has(k) && ARMR.test(s.r) && d === m ? new C.THREE.Vector3(UI.side === 'L' ? -0.5 : 0.5, 0.06, 1) : d; }

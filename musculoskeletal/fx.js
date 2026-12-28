@@ -9,6 +9,7 @@ import {stump} from './stump.js?v=653';
 import {implant, hipScrew, hipStem, hipPlane, cement} from './implants.js?v=653';
 import {onlyInside} from './opening.js?v=653';
 import {aid, aidLook, incision} from './aids.js?v=653';
+import {repair, repairLook} from './repairs.js?v=653';
 
 const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -91,7 +92,7 @@ const ST = {scn:null, t:0, tx:new Set(), effects:[], touched:new Set(), ligs:[],
 let PIECE = 0, pieceLock = false;
 const REDUCES = new Set(['reduce', 'plate', 'nail', 'screws', 'kwire', 'exfix', 'cast', 'splint', 'traction', 'rods']);
 /** Whether a treatment also puts the bones back in place. A sling does not, except after a shoulder dislocation: it is put on once the joint is in. */
-const reduces = x => REDUCES.has(x) || x === 'brace' && !/spine/.test(ST.scn?.r || 'spine') || !!ST.scn?.txReduce?.includes(x) || x === 'sling' && !!ST.scn?.fx?.some(e => e.dis === 'humerus');
+const reduces = x => REDUCES.has(x) || x === 'repair' && ST.scn?.id !== 'gunshot-femur' || x === 'brace' && !/spine/.test(ST.scn?.r || 'spine') || !!ST.scn?.txReduce?.includes(x) || x === 'sling' && !!ST.scn?.fx?.some(e => e.dis === 'humerus');
 export const state = ST;
 // colour key for what is on screen now: [colour, name, kind] ; kind 'solid' | 'glow' | 'metal' | 'line'
 export function legend() {
@@ -440,8 +441,8 @@ function addDrawn(key, side, kind, amb) {
   let paths = null, rings = null;
   if (spec.bundle) { const join = (spec.join || []).map(([b, s]) => lm(b, side, s)); paths = spec.bundle.map(r => r.map(([b, s]) => lm(b, side, s)).concat(join)); pts = paths[0]; if (paths.flat().some(x => !x.p)) return null; }
   if (spec.loft) { rings = spec.loft(side); if (!rings || rings.flat().some(x => !x.p)) return null; pts = rings[0]; }
-  let capIdx = null;
-  if (spec.cap) { const c = spec.cap(side); if (!c) return null; pts = c.pts; capIdx = c.idx; }
+  let capIdx = null, line = null;
+  if (spec.cap) { const c = spec.cap(side); if (!c) return null; pts = c.pts; capIdx = c.idx; line = c.line; }
   if (!pts || pts.length < (spec.dots || capIdx ? 1 : 2) || pts.some(x => !x.p)) { if (spec.amb || STRUCT[key]) console.warn('skipped drawn structure', key, side, pts && pts.length); return null; }
   const mat = new THREE.MeshStandardMaterial({color:spec.col || '#e9e3d4', roughness:spec.col ? 0.45 : 0.22, metalness:0.05, emissive:new THREE.Color(spec.col || '#a8977a').multiplyScalar(0.12), side:spec.loft || /muscle|bone|cartilage/.test(spec.kind) ? THREE.DoubleSide : THREE.FrontSide});
   mat.userData.base = mat.color.clone(); onlyInside(mat, /nerve|artery|vein|vessel/.test(layerOf(spec, kind)));
@@ -449,7 +450,7 @@ function addDrawn(key, side, kind, amb) {
   mesh.userData = {layer:layerOf(spec, kind), mat, pick:true, label:spec.n, drawn:true, info:key};
   if (spec.op) mesh.userData.op = spec.op;
   if (spec.loft) mesh.renderOrder = 4;
-  const L = {key, spec, side, pts, paths, rings, mesh, g:0, kind, capIdx};
+  const L = {key, spec, side, pts, paths, rings, mesh, g:0, kind, capIdx, line};
   get().fxGroup.add(mesh); (amb ? ST.amb : ST.ligs).push(L);
   return L;
 }
@@ -665,6 +666,10 @@ function surfaceOffset(p, at, dir) {
 // nail: radius, where it ends, where it goes in, and the part of the bone that is opened (parts of the bone's length)
 const NAIL = {femur:[0.52, 0.92, 0.035, 0.13, 0.9], tibia:[0.46, 0.95, 0.012, 0.07, 0.92], humerus:[0.4, 0.88, 0.01, 0.1, 0.87], fibula:[0.17, 0.9, 0.02, 0.1, 0.88], radius:[0.17, 0.92, 0.04, 0.12, 0.88], ulna:[0.18, 0.9, 0.02, 0.12, 0.88], clavicle:[0.16, 0.88, 0.05, 0.12, 0.85]};
 const TOOLS = {target:() => txTarget()?.p.clone(), woundAt:() => { const o = ST.scn?.wound && opening(true); return o ? o.c.clone() : null; }, put:(g, mat, label, u) => { const m = softMesh(g, mat, label); Object.assign(m.userData, {wrap:1}, u); return m; }, soft:(...a) => softMesh(...a), hw:(...a) => hwMesh(...a), tube:(...a) => tubeAlong(...a), env:() => envMap(), glass:(c, op) => Object.assign(GLASS(c, op), {envMap:envMap(), envMapIntensity:0.9, roughness:0.08}), plastic:(c, r = 0.45) => new THREE.MeshStandardMaterial({color:c, roughness:r, metalness:0, envMap:envMap(), envMapIntensity:0.45, side:THREE.DoubleSide}), group(f) { PIECE++; pieceLock = true; f(); pieceLock = false; }, view:(d, pts, only) => { (ST.look ||= {})[CURTX] = {d:d.clone().normalize(), pts, only}; }, tint:P => { (ST.tint ||= []).push(...P); }, hide:P => { for (const p of P) if (!p.forceHide) { p.forceHide = true; (ST.gone ||= []).push(p); } },   // aids.js
+  /** a ligament, nerve or vessel that is drawn, by its key; hideDrawn takes some away while a treatment is on */
+  drawn:key => ST.ligs.find(l => l.key === key) || ST.amb.find(l => l.key === key && l.side === ST.side) || null, hideDrawn:keys => { for (const L of [...ST.ligs, ...ST.amb]) if (keys.includes(L.key) && L.side === ST.side && !L.mesh.userData.off) { L.mesh.userData.off = true; (ST.goneL ||= []).push(L.mesh); } },
+  /** nerves and vessels that would hang in front of a repair */
+  hideNV(c, R, keep) { for (const L of [...ST.ligs, ...ST.amb]) if (!keep?.test(L.key) && /nerve|artery|vein|vessel/.test(L.mesh.userData.layer) && !L.mesh.userData.off && (L.paths ? L.paths.flat() : L.rings ? L.rings.flat() : L.pts).some((x, i, a) => x.base.distanceTo(c) < R || i && a[i-1].base.clone().lerp(x.base, 0.5).distanceTo(c) < R)) { L.mesh.userData.off = true; (ST.goneL ||= []).push(L.mesh); } },
   worn(kind, scn, base, side) { const b = find1(base, side); return !!b && dress(kind, scn, b, side, boneFrame, wearing(kind, scn, base, side)); },
   frame:p => boneFrame(p), hwMesh:(...a) => hwMesh(...a), softMesh:(...a) => softMesh(...a), METAL:(...a) => METAL(...a), CARBON:() => CARBON(), lumpy, FABRIC:c => FABRIC(c), cyl:(...a) => cyl(...a), screw:(...a) => screw(...a), tubeAlong:(...a) => tubeAlong(...a), ribbon:(...a) => ribbon(...a), lag,
   open:(p, a, b, o) => Object.assign(openBone(p, boneFrame(p), Math.max(0.01, a), Math.min(0.985, b)), o), flat:(ps, at, n, sweep, o) => { const c = cutFlat(ps, at, n, sweep, {cls:p => p.frag?.cls && !p.frag.soft ? p.frag.cls : null}); Object.assign(c, o, {parts:ps}); ST.cuts.push(c); return c; }, look:(d, pts, near) => { (ST.look ||= {})[CURTX] = {d:d.clone().normalize(), pts, near}; if (near) (ST.spot ||= {})[CURTX] = near; }, side:x => { (ST.near ||= {})[CURTX] = x; }, local:() => { (ST.local ||= {})[CURTX] = 1; },
@@ -687,7 +692,7 @@ function closeCuts() { for (const c of ST.cuts.splice(0)) c.off(); }
 export const cutOpen = () => ST.cuts.length > 0;
 /** The labels of this case's treatments, set by ui.js: what is shown follows them. */
 export const setLabels = o => { ST.txt = o; };
-export const lookFor = k => aidLook(k, ST.scn || {}, ST.txt?.[k]);
+export const lookFor = k => k === 'repair' ? repairLook(ST.scn || {}) : aidLook(k, ST.scn || {}, ST.txt?.[k]);
 /** Spine implants lie beside the midline: where the cut through the body has to be so that the near row of screws is seen (cm from the middle), or null. */
 export const spineCut = () => { for (const k of ST.tx) if (ST.near?.[k] != null) return ST.near[k]; return null; };
 export const wholeMetal = on => { WHOLE.value = on ? 1 : 0; };
@@ -1210,13 +1215,13 @@ const TX2 = new Set(['inject', 'arthroscopy', 'brace', 'traction', 'harness', 't
 
 let CURTX = null, ANIM = null;
 /** Muscles an exercise works on are shown in green (aids.js); this takes the green away again. */
-function untint() { for (const p of ST.tint || []) { p.mat.emissive?.set(0); p.mat.emissiveIntensity = 1; if (!ST.touched.has(p)) p.hl = false; } ST.tint = null; for (const p of ST.gone || []) p.forceHide = false; ST.gone = null; }
+function untint() { for (const p of ST.tint || []) { p.mat.emissive?.set(0); p.mat.emissiveIntensity = 1; if (!ST.touched.has(p)) p.hl = false; } ST.tint = null; for (const p of ST.gone || []) p.forceHide = false; ST.gone = null; for (const m of ST.goneL || []) m.userData.off = false; ST.goneL = null; }
 export function toggleTx(kind, on) {
   const wasRed = [...ST.tx].some(reduces);
   if (on) ST.tx.add(kind); else ST.tx.delete(kind);
   closeCuts(); untint(); for (const m of ST.hw.splice(0)) { get().fxGroup.remove(m); m.geometry.dispose(); }
   const bld = k => { CURTX = k; if (TX2.has(k)) buildTx2(k, ST.side); else if (!['reduce', 'repair', 'kypho'].includes(k) || k === 'reduce' && ST.scn?.r === 'pelvis') buildHardware(k, ST.side);
-    if (k === 'arthro') buildTx2('cup', ST.side); if (k === 'repair') buildTx2('repairStitches', ST.side); if (k === 'kypho') { const e = ST.effects.find(x => x.kind === 'wedge'); if (e) cement(TOOLS, e.p); } CURTX = null; };
+    if (k === 'arthro') buildTx2('cup', ST.side); if (k === 'repair' && !repair(ST.scn, ST.side, ST.txt?.repair, TOOLS)) buildTx2('repairStitches', ST.side); if (k === 'kypho') { const e = ST.effects.find(x => x.kind === 'wedge'); if (e) cement(TOOLS, e.p); } CURTX = null; };
   for (const k of ST.tx) bld(k); buildOld(); section(); measureTx(); for (const p of ST.tint || []) { p.mat.emissive?.set('#1f8a3c'); p.mat.emissiveIntensity = 0.55; p.hl = true; }
   const nowRed = [...ST.tx].some(reduces); setHeal(null);
   stopAnim(); ST.redA = nowRed ? 0 : 1;
@@ -1307,7 +1312,7 @@ function slideIn(list, slide) {
 /** The view that shows a treatment: the middle and the size of what it added, and where to look from (a direction, or null for the case's own). */
 export function txView(kind) {
   const box = ST.boxes?.[kind], L = ST.look?.[kind]; if (!box && !L?.only) return null; const b = L?.only ? new THREE.Box3() : box.clone(), at = L?.only ? null : injuryCenter(); if (at && !L?.near && at.distanceTo(b.getCenter(V())) < 40) b.expandByPoint(at); for (const p of L?.pts || []) b.expandByPoint(p);
-  const s = b.getSize(V()); return {c:b.getCenter(V()), h:s.y, w:Math.hypot(s.x, s.z), dir:L?.d || null};
+  const s = b.getSize(V()); return {c:b.getCenter(V()), h:s.y, w:Math.hypot(s.x, s.z), dir:L?.d || null, near:!!L?.only};
 }
 // measured before anything moves in
 function measureTx() { ST.boxes = {}; for (const m of ST.hw) { if (!m.userData.tx || m.userData.tool) continue; m.updateMatrix(); m.geometry.computeBoundingBox(); (ST.boxes[m.userData.tx] ||= new THREE.Box3()).union(m.geometry.boundingBox.clone().applyMatrix4(m.matrix)); } }
