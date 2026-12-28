@@ -1,0 +1,35 @@
+# Skill lessons
+
+One text file for each group of lessons. `node tools/institution/build.mjs` (from the repository root) checks them and writes
+`institution/skills.js` and `institution/skills/<id>.json`; `--check` only says whether they are up to date. Files that start with `ekg`
+go into the category EKG, all others into Skills and devices. Every lesson must be in a module of `../library/skills.txt` or `../library/ekg.txt`.
+
+```
+=== skill-chest | Chest tube for air | 2 | 25 | lungs:ptx-secondary | Drains and tubes
+    id          | name               | level 1 to 3 | minutes | the simulator case behind it | group
+goal: One sentence.
+
+# Stage                                  the steps along the top of the page
+## Page title | g4b;g4                   a page and its pictures, the first one opens
+A paragraph. - list item                 (each on its own line)
+why: | tip: | watch: | warn:             a box under the text
+num: a ; b      how: a ; b      err: a ; b       numbers to know, how it is done, common mistakes
+table: head | head      row: cell | cell
+src: name | https://...                  under a question it goes to the page before
+
+? Question | topic | pictures            one "+ right || why" and three "- wrong || why"; the build shuffles them
+~ Match these | topic | pictures         a => b, at least three
+> Put in order | topic | pictures        one item on each line
+! Title | exercise | topic               hands on: an exercise of institution/hands.js
+
+@cut c:chest 0-3 | name                  pages from an insertion cutaway, one for each step; +1 watch: ... adds to step 1
+@cell heart/reentry 0-2 | name           pages from a close-up
+@walk 0 1 7                              pages from the case itself, as in the guided lesson
+```
+
+Pictures: `g3` step 3 of the case on the 3D model, `g3p` the step's own picture, `g3b` both, `c:chest/2` a cutaway at step 2,
+`heart/hf-neuro/1` a close-up at step 1 (`1+` with treatment). Cases mostly run: 0 the patient, 1 the cause, 2 the organ, then body, findings,
+treatments, and last what to watch.
+
+Rules: no page opens on the picture of the page before; the right answer is not the obviously longest; every number follows a current
+national guideline or an NIH source; plain words, US drug names and units.

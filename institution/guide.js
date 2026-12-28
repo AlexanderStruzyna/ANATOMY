@@ -160,6 +160,33 @@ window.GuideCase = (() => {
   }
 
   // questions from a simulator's own extra material
+  // ---------- skill lessons (skills/<id>.json, written in tools/institution/skills/*.txt) ----------
+  /** Turns a written lesson into the steps the player knows. Pictures: g3 (a step of the case, 3D), g3p (its animated picture), g3b (both), and "c:chest/2" or "heart/hf-neuro/1+" (close-ups, + is with treatment). */
+  function skill(C, D) {
+    const phone = matchMedia('(max-width:860px)').matches, out = []; let turn = 0;
+    const pic = x => { const g = /^g(\d+)([pb]?)$/.exec(x); if (g) { const i = Math.min(+g[1], C.steps.length - 1), m = !C.steps[i].pic ? '3d' : g[2] === 'p' ? 'pic' : g[2] === 'b' && !phone ? 'both' : '3d'; return [m === 'pic' ? 'Step picture' : m === 'both' ? 'Both' : C.view, { g: i, m }]; }
+      const c = /^(.+)\/(\d+)(\+?)$/.exec(x); return [c[3] ? 'With treatment' : /^[ck]:/.test(x) ? 'Cutaway' : 'Close-up', { s: c[1], step: +c[2], ...(c[3] ? { tx: 1 } : {}) }]; };
+    const pics = l => { if (!l?.length) return null; const v = l.map(pic), seen = {}; for (const x of v) { seen[x[0]] = (seen[x[0]] || 0) + 1; } const n = {}; return v.map(([t, o]) => [seen[t] > 1 ? `${t} ${n[t] = (n[t] || 0) + 1}` : t, o]); };
+    const push = (s, stage) => { if (stage) s.stage = stage; out.push(s); };
+    const card = s => ({ kind: 'step', tag: s.tag, title: s.t, html: s.h, li: s.li, why: s.why, watch: s.watch, tip: s.tip, warn: s.warn, table: s.table, src: s.src, how: s.num || s.err || s.how ? { num: s.num, err: s.err, steps: s.how } : null, show: pics(s.pics) });
+    for (const s of D.steps) {
+      if (s.k === 'p') push(card(s), s.stage);
+      else if (s.k === 'cut' || s.k === 'cell') {
+        const c = s.k === 'cut' ? S().cuts[s.ref] : S().cells.find(x => x.ref === s.ref), from = s.from || 0, l = c.steps.slice(from, s.to === undefined ? undefined : s.to + 1);
+        l.forEach(([t, h, phys], j) => { const i = j + from, x = s.add?.[i] || {};
+          push({ kind: 'step', tag: `${s.name || (s.k === 'cut' ? 'Step by step' : c.t)}, ${j + 1} of ${l.length}`, title: t, html: h + (x.h || ''), li: x.li, why: x.why || phys, whyName: x.why ? 'Why' : 'What is happening in the body', watch: x.watch, tip: x.tip, warn: x.warn, how: x.num || x.err ? { num: x.num, err: x.err } : null, src: c.src,
+            detail: j === 0 && c.layers?.length ? { name: 'Layers it passes through', list: c.layers.map(y => `<b>${y[0]}</b>: ${y[1]}`) } : null, show: [[s.k === 'cut' ? 'Cutaway' : 'Close-up', { s: s.ref, step: i }], ...(pics(x.pics) || []), [C.view, { g: 1 + (turn++ % Math.max(1, C.steps.length - 1)), m: '3d' }]] }, j ? null : s.stage); });
+      } else if (s.k === 'walk') s.list.forEach((i, j) => { const x = C.steps[i]; if (x) push({ kind: 'step', tag: x.tag, title: x.t, html: x.html, li: x.li, why: x.why, warn: x.warn, tip: x.tip, watch: x.watch, vit: x.vit, facts: x.facts, show: pics([phone ? `g${i}` : `g${i}b`, `g${i}`, `g${i}p`].slice(0, x.pic ? 3 : 1)) }, j ? null : s.stage); });
+      else if (s.k === 'ask') push({ kind: 'ask', q: s.q, topic: s.topic, options: s.o, answer: s.a, show: pics(s.pics) }, s.stage);
+      else if (s.k === 'match') push({ kind: 'match', q: s.q, topic: s.topic, pairs: s.pairs, show: pics(s.pics) }, s.stage);
+      else if (s.k === 'order') push({ kind: 'order', q: s.q, topic: s.topic, items: s.items, shows: s.ref ? s.items.map((_, i) => ({ s: s.ref, step: i })) : undefined, show: pics(s.pics) }, s.stage);
+      else if (s.k === 'do') push({ kind: 'do', q: s.t, title: s.t, html: s.h, ex: s.ex, topic: s.topic || 'Hands on', show: null }, s.stage);
+    }
+    // a page without a picture of its own opens on the 3D model at a step its neighbors do not show
+    out.forEach((s, k) => { if (s.show || s.kind === 'do') return; const near = [out[k - 1], out[k + 1]].map(x => x?.show?.[0]?.[1]?.g); let i; do i = turn++ % C.steps.length; while (near.includes(i) && C.steps.length > 3); s.show = pics([C.steps[i].pic && k % 2 ? `g${i}p` : `g${i}`]); });
+    return { guide: true, skill: true, sim: C.sim, home: C.id, category: D.category, module: D.group, name: D.name, diagnosis: D.name, slow: false, steps: out, nsteps: out.filter(s => s.kind === 'step').length, again: [['Open the simulator', C.sim === 'musculoskeletal' ? `../${C.sim}/#${C.id}` : `../${C.sim}/?case=${C.id}`]] };
+  }
+
   function own(C, rnd) {
     const at = {}, end = [], M = C.more || {}, tx = C.steps.filter(s => s.kind === 'tx'), op = C.steps.filter(s => s.kind === 'op');
     if (C.sim === 'senses' && M.wrong?.length >= 3) for (const s of shuffle(tx, rnd).slice(0, 2)) {
@@ -194,5 +221,5 @@ window.GuideCase = (() => {
     const hits = B.filter(q => Array.isArray(q[2]) && q[2].length === 4 && !q[5]).map(q => { const a = words(q[1]), b = words(q[2][0]); let n = 0; for (const w of mine) n += a.has(w) ? 2 : b.has(w) ? 1 : 0; return [n, q]; }).filter(x => x[0] >= 2).sort((a, b) => b[0] - a[0]).slice(0, 2);
     return hits.map(([, q]) => { const opts = shuffle(q[2].map((t, i) => [t, i ? (q[4]?.[i - 1] || 'Not this one.') : `Yes. ${q[3]}`, !i]), rnd); return { kind: 'ask', topic: q[0], q: q[1], options: opts.map(o => [o[0], o[1]]), answer: opts.findIndex(o => o[2]) }; });
   }
-  return { build, NAMES, plain };
+  return { build, skill, NAMES, plain };
 })();

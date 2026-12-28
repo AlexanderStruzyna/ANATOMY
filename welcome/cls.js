@@ -12,7 +12,7 @@ window.CLS = (() => {
     digestive: ['Digestive', 'the digestive system'], reproductive: ['Reproductive', 'the reproductive system'], musculoskeletal: ['Bones and joints', 'the bones and joints'],
     senses: ['Eyes, ears and skin', 'the eyes, ears and skin'], surgery: ['Surgery', 'operations step by step'], whole: ['Whole patient', 'the whole patient'] };
   // what modules are sorted by: the body systems, and two that go across them (lessons in institution/, not simulators of their own)
-  const AREAS = { ...SIMS };
+  const AREAS = { ...SIMS, skills: ['Skills and devices'] };
   const CATS = Object.values(AREAS).map(s => s[0]);
 
   const call = async (method, path, body) => {
@@ -31,7 +31,7 @@ window.CLS = (() => {
     if (s.kind === 'sim') return `/${s.ref}/?${w}`;
     return `/institution/case.html?guide=${encodeURIComponent(s.ref).replace('%3A', ':')}&${w}`;   // one case of a simulator, played as a guided lesson
   };
-  const kind = s => s.kind === 'case' ? 'Case with questions' : s.kind === 'sim' ? 'Simulator' : s.kind === 'simcase' ? 'Guided lesson' : `${s.n} questions`;
+  const kind = s => s.kind === 'case' ? /^skill-/.test(s.ref) ? 'Skill lesson' : 'Case with questions' : s.kind === 'sim' ? 'Simulator' : s.kind === 'simcase' ? 'Guided lesson' : `${s.n} questions`;
   const note = s => kind(s) + (s.mins ? `, ${s.mins} min` : '');
 
   const time = sec => sec < 60 ? (sec ? 'Under 1 min' : 'None yet') : sec < 3600 ? Math.round(sec / 60) + ' min' : `${Math.floor(sec / 3600)} h ${Math.round(sec % 3600 / 60)} min`;
