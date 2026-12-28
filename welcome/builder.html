@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="class.css?v=1">
+<title>Build modules · Anatomy+</title>
+<script src="cls.js?v=1" defer></script>
+<script src="builder.js?v=1" defer></script>
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/"><img src="icon.png" alt="" width="36" height="36">Anatomy+</a><nav aria-label="Main"><a href="/">Simulators</a><a href="classes" aria-current="page">Classes</a><a href="account">Account</a></nav></div></header>
+<main class="wrap">
+<nav class="tabs" id="tabs" aria-label="Class" hidden></nav>
+<div class="head"><h1 id="h1">Modules</h1><div class="row" id="acts"></div></div>
+<p class="err" id="err" role="alert" hidden></p>
+<div class="pick" id="picks" hidden></div>
+<section class="card" id="all" hidden><ul class="mlist" id="list"></ul><p class="muted" id="empty" hidden>This class has no modules yet. A module is a short list of steps in order: a first quiz, a simulator to explore, cases, a last quiz.</p></section>
+<form class="card" id="form" hidden>
+<div class="fields">
+<div class="wide"><label for="name">Name</label><input id="name" maxlength="120" autocomplete="off" required></div>
+<div><label for="category">Category</label><select id="category"></select></div>
+<div><label for="opens">Opens (optional)</label><input id="opens" type="date" min="2026-01-01" max="2099-12-31"></div>
+<div><label for="due">Due (optional)</label><input id="due" type="date" min="2026-01-01" max="2099-12-31"></div>
+<div class="wide"><label for="goal">Goal (optional)</label><textarea id="goal" rows="2" maxlength="600" placeholder="What learners should be able to do after this module"></textarea></div>
+</div>
+<h2>Steps, in order</h2>
+<p class="muted" id="nosteps">No steps yet. Add them from the list below.</p>
+<ol class="order" id="steps" hidden></ol>
+<p class="muted small">Planned minutes are optional: the report for each step compares them with the real time. Taking a step out also removes what learners did on it.</p>
+<div class="row"><button class="go" type="submit" id="save">Save module</button><button class="quiet" type="button" id="preview">Preview as a learner</button><a class="quiet" id="cancel" href="builder">Back to all modules</a></div>
+<p id="said" role="status" hidden></p>
+</form>
+<section class="card" id="adder" hidden>
+<h2>Add a step</h2>
+<div class="fields">
+<div><label for="find">Search</label><input id="find" type="search" autocomplete="off" placeholder="For example sepsis, chest pain, quiz"></div>
+<div><label for="incat">Category</label><select id="incat"></select></div>
+</div>
+<div class="chips" id="kinds" role="group" aria-label="Kind of step"></div>
+<p class="muted small" id="shown" role="status"></p>
+<ul class="found" id="found"></ul>
+<div class="row"><button class="quiet" type="button" id="more" hidden>Show more</button></div>
+</section>
+</main>
+</body>
+</html>

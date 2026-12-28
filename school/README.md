@@ -19,7 +19,9 @@ so another simulator can be added with a few lines in `KINDS`.
 `show.js` works through what the simulator already exposes (`__sim`, `CaseWalk`, `CellView`, `__cut`, `__hbox`, `__hs`) and hides
 the simulator's own menus with a style sheet. If one of those is renamed, the pictures stop appearing here, so play the case after changing them.
 
-This is a sample. Answers and times stay on the page and are gone when it closes: nothing is saved or sent yet.
+Opened on its own, a case is a sample: answers and times stay on the page and are gone when it closes. Opened as a step of a
+class module (the address has `work=<module>.<step>`, see `accounts/README.md`), the score, the first answer to each question and
+the time go to the learner's instructor when the report appears.
 
 Rules the cases follow (Alex, 2026-12-28): the 3D changes at every step and every thing to check; the realistic 3D model comes first and
 flat diagrams second; a case may open another body system beside it (`{sim: 'lungs', home: 'normal', ...}`); procedures play one step at a

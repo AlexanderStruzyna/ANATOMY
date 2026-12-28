@@ -70,3 +70,5 @@ body.list h1{font-size:30px;line-height:1.2;margin:14px 0 6px}.lead{color:#c6d0d
 @media(max-width:700px){header .all{font-size:13.5px}header #where{display:none}body.list header #where{display:none}}
 #cap{margin:0;padding:8px 14px;background:#11161b;color:#e6edf2;font-size:14.5px;line-height:1.4;border-top:1px solid #22303a;max-height:7.2em;overflow:auto}#cap b{color:#8fd8ff}
 @media(max-width:700px){#cap{font-size:13px;max-height:3.1em;padding:5px 10px}}
+
+.ends{display:flex;flex-wrap:wrap;gap:12px}.go.quiet{background:#fff;color:#14181c;border:1px solid #76828c}.go.quiet:hover:enabled{background:#eef1f2}
