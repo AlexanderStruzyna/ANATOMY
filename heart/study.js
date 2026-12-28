@@ -1,7 +1,7 @@
 // Study notes per case: how the condition progresses over time (some stages change the 3D heart and monitor),
 // and which drugs to choose or avoid, with the reason. Typical adult teaching content; follow local protocols.
-import {STUDY6} from './scen6.js?v=641';
-import {STUDY7} from './scen7.js?v=641';
+import {STUDY6} from './scen6.js?v=642';
+import {STUDY7} from './scen7.js?v=642';
 export const STUDY = {
   ...STUDY6, ...STUDY7,
   normal:{course:[
