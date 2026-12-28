@@ -113,7 +113,7 @@
     alcapa: [loop('fetal', 1, 1, {hole: 'Opening between the atria'}), e('normal', 'qwave', {lead: 'aVL'}), re('dilate')],
   };
   // treatments: by case and number, then by name. Returns [scene, parameters] or null to keep the scene chosen in walkheart.js
-  const g = (drug, title) => ['tx_generic', {drug, title}], press = (drug, title) => ['tx_pressor', {drug, title}];
+  const press = (drug, title) => ['tx_pressor', {drug, title}];
   const TX = {
     stabtampo: [['evac8', {st: 'Stitches close the hole in the right ventricle', title: 'Open the chest and the sac: clot out, finger on the hole, then stitches'}]],
     postopbleed: [['evac8', {title: 'Back to surgery: reopen the chest, take the clot out and stop the bleeding'}]],
@@ -125,20 +125,28 @@
     cabg: [['plaque8', {k: 'spasm', l1: 'Mammary graft in spasm', say: 'Nitroglycerin or nicardipine opens it'}], lad('af'), null],
     pericarditis: [['immune8', {k: 'tcell', calm: 1}]], takotsubo: [re('recover')], rvfcrisis: [null, null, ['ino8', {drug: 'Low-dose dobutamine'}]], lvnc: [null, re('recover')], tachycm: [null, null, cell('wake')],
     wellens: [e('normal', 'biph')], dewinter: [null, lad('normal')], aivr: [heal('heal', 0, .3)], mat: [null, lad('normal')], brugada: [lad('vtvf')], transplant: [null, ['ino8', {drug: 'Isoproterenol', r: 'Beta receptor: works without nerves'}]],
-    hypercal: [['tx_fluids', {}]], neoresus: [['lung8', {dry: 1}], ['tx_cpr', {}], null], burnshock: [['tx_fluids', {}], g('Albumin 5%', 'Albumin holds water inside the vessels once the leak slows down'), press('Norepinephrine', 'Norepinephrine tightens the vessels, so less fluid is needed')],
+    hypercal: [['tx_fluids', {}]], neoresus: [['lung8', {dry: 1}], ['tx_cpr', {}], null], burnshock: [['tx_fluids', {}], ['alb8', {title: 'Albumin holds water inside the vessels once the leak slows down'}], press('Norepinephrine', 'Norepinephrine tightens the vessels, so less fluid is needed')],
     dtaf: [null, ['tx_ion', {kind: 'k'}], ['tx_ratectl', {kind: 'bb', pat: 'af'}]], typeb: [null, ['tx_vasodil', {drug: 'Nicardipine', l1: 'Beta-blocker first: the heart rate is under 60', l2: 'Then the arterioles are opened', l3: 'Target: systolic 100 to 120'}]],
     oversense: [['tx_pace', {kind: 'ppm', title: 'Magnet on: the pacemaker stops listening and paces at a fixed rate'}], ['lead8', {k: 'scar'}]], undersense: [['lead8', {k: 'scar'}]],
     cpvt: [null, ['tx_ratectl', {kind: 'bb'}], null, ['ladder8', {k: 'normal'}]], myocarditis: [['tx_mcs', {kind: 'impella'}]], 
     icimyo: [null, null, ['immune8', {k: 'tcell', calm: 1}]], rejection: [null, ['immune8', {k: 'tcell', calm: 1}]], dynlvoto: [['tx_fluids', {}]], hlhs: [loop('duct', 1.8, 1.1, {open: 1, good: 1, small: 1})], devinfect: [null, null, ['lead8', {k: 'scar'}]], lvadsuction: [['tx_fluids', {}]], aefistula: [['tx_abx', {}]],
     vasoplegia: [press('Vasopressin', 'Vasopressin works on its own receptor, which still answers'), null, art('tight', {say: 'Methylene blue blocks the nitric oxide signal: the muscle can squeeze again'})],
     septic: [press('Norepinephrine', 'Norepinephrine tightens arteries and veins, and fluid fills them')], pah: [['tx_vasodil', {drug: 'Inhaled nitric oxide', l1: 'Reaches only the open parts of the lung', l2: 'Lung arteries relax: less load on the right ventricle', l3: 'Norepinephrine keeps the coronary arteries fed'}]], rosc: [press('Norepinephrine', 'Norepinephrine keeps blood flowing to the injured brain: mean pressure over 65')],
-    mediastinitis: [null, bio('skin', {kill: 1, title: 'Back to surgery: wires, pus and dead bone out, so antibiotics can reach the rest'})],
-    last: [null, level([[0, .95], [.2, .5], [.5, .25], [1, .15]], [[0, 'Bolus'], [.5, '10 min'], [1, '30 min']], {y: 'Drug left in the heart (sketch)', zone: .55, zn: 'Channels blocked', hr: 44, title: 'Fat droplets soak up the drug, pull it off the heart and carry it to muscle and liver', note: 'Keep the infusion going at least 10 minutes after the pulse is stable'}), press('Epinephrine', 'Small doses only: big ones make the poisoned heart worse')], pmt: [null, lad('normal')],
+    mediastinitis: [null, bio('skin', {kill: 1, title: 'Back to surgery: wires, pus and dead bone out, so antibiotics can reach the rest'}), ['flap8', {title: 'Muscle or omentum fills the space and brings its own blood supply'}]],
+    uremicperi: [['dial8', {title: 'Dialysis takes urea out of the blood: the inflamed sac around the heart settles'}]], ebstein: [null, ['abl8', {title: 'Catheter ablation: heat closes the extra pathway at the edge of the tricuspid valve'}]],
+    pheo: [['tx_vasodil', {drug: 'Phentolamine', l1: 'Blocks alpha-1 receptors: the squeezed arterioles relax', l2: 'Blood pressure falls within minutes', l3: 'Only then is a beta-blocker added, with care', title: 'Alpha blocker first: a beta-blocker given alone would push the pressure even higher'}]], amyloid: [['tx_diuretic', {}]], hypok: [['tx_ion', {kind: 'k'}]],
+    last: [['trap8', {title: 'Oxygen and normal CO₂ keep the drug from being trapped inside the cells'}], level([[0, .95], [.2, .5], [.5, .25], [1, .15]], [[0, 'Bolus'], [.5, '10 min'], [1, '30 min']], {y: 'Drug left in the heart (sketch)', zone: .55, zn: 'Channels blocked', hr: 44, title: 'Fat droplets soak up the drug, pull it off the heart and carry it to muscle and liver', note: 'Keep the infusion going at least 10 minutes after the pulse is stable'}), press('Epinephrine', 'Small doses only: big ones make the poisoned heart worse')], pmt: [null, lad('normal')],
   };
   H.tx = (t, s, i) => { const x = TX[s.id]?.[i]; if (x) return x; const L = t.label;
     if (!t.wa && /pericardiocentesis/i.test(L)) return ['tap8', {}];
     if (!t.wa && /norepinephrine/i.test(L)) return press('Norepinephrine');
     return null; };
+  // cases with general management and no single treatment to apply
+  H.mgmt = {
+    normal: ['valve8', {k: 'open', to: .2, l1: 'Three thin leaflets', l2: 'They open wide, then close tight'}],
+    lvad: ['tx_cpr', {title: 'Unresponsive with no flow: start compressions while someone else checks the pump'}],
+    ecmo: ['organs8', {up: 1, lo: .3, lac: 6, title: 'Pump flow of 3 to 5 L/min feeds the organs again: mean pressure 65 or more'}],
+  };
   // pump step: which cases already show the four chambers in "What went wrong" and get the short axis slice with the pressure-volume loop instead
   H.pump8 = new Set(['pump', 'tamponade', 'valve', 'cardiomyo', 'shock_vol', 'pericard', 'pe_rv', 'congenital', 'pea', 'support', 'lvot7', 'trab7', 'press7', 'harl7', 'suck7']);
 
