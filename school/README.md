@@ -9,7 +9,9 @@ A simulator runs in a frame beside the text, and each step puts one of the simul
 - `cases.js`: the cases, as data (stages, lessons, things to check, questions, what each answer does, what to show).
 - `show.js`: puts the simulator's own 3D views, cutaways, close-ups, Step by step pictures, ultrasound, ECG and heart sounds on the screen. Its header lists what a case can ask for.
 - `case.js`: plays any case from `cases.js`. Address: `/school/case.html?case=tamponade` (heart), `?case=breathless` (lungs), `?case=weak` (kidneys).
-- `index.html`: the list of cases by category, built from `cases.js`.
+- `index.html`: the pathways, built from `cases.js`. Each category (Heart, Lungs, Kidneys) is one pathway: the entry marked `first: true` is the healthy organ ("Start here": `?case=heart`, `?case=lungs`, `?case=kidneys`, lessons and questions only, no patient), then the cases in the order they are written. The report of each one links to the next.
+- A healthy module may open a simulator with no case (`home: ''`, kidneys). On the heart, the simulator's busy corner box is replaced by two fixed words, Filling and Squeezing, with a soft highlight.
+- Rule: every step opens on a different picture from the step before (Alex: the 3D must change at every step).
 
 The heart has its own driver in `show.js`. Lungs and kidneys share one (`walker`) that needs only `CaseWalk`, `CellView` and a way to load a case,
 so another simulator can be added with a few lines in `KINDS`.
