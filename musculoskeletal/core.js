@@ -6,7 +6,7 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE, {kick: () => { S.dirty = true; }}); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=652';
+import {OrbitControls} from './OrbitControls.js?v=653';
 export {THREE};
 
 export const LAYERS = [
@@ -31,7 +31,7 @@ export const on = (ev, fn) => (S.listeners[ev] ||= []).push(fn);
 export const emit = (ev, d) => (S.listeners[ev] || []).forEach(f => f(d));
 export const redraw = () => { S.dirty = true; };
 
-const COL = {bone:0xe6dcc4, muscle:0xa8392f, connective:0xe4ddcf, cartilage:0xbfd6dc, skin:0xd9a68c, organ:0xf2efe8, lig:0xeae4d4};
+const COL = {bone:0xe6dcc4, muscle:0x9e372e, connective:0xe4ddcf, cartilage:0xbfd6dc, skin:0xd9a68c, organ:0xf2efe8, lig:0xeae4d4};
 
 let renderer, scene, camera, controls, clipPlane, xrayBone, xraySoft, xrayHw, fxGroup, light;
 export const get = () => ({renderer, scene, camera, controls, fxGroup});
@@ -60,11 +60,20 @@ function muscleMat(axis, hue) {
     sh.fragmentShader = 'varying vec3 vOP; varying float vT; uniform vec3 uU; uniform vec3 uV; uniform vec2 uShow;\n' + sh.fragmentShader.replace('#include <color_fragment>',
       `#include <color_fragment>
        float tk = smoothstep(0.3, 0.6, vT);
-       if (tk > 0.5 ? uShow.y < 0.5 : uShow.x < 0.5) discard;
+       if (uShow.x < 0.5) {                                // muscles hidden: the tendon ends in strands of uneven length, all of it tendon
+         float sd = floor((dot(vOP,uU) + dot(vOP,uV)*0.7)*13.0), s2 = floor((dot(vOP,uU)*0.6 - dot(vOP,uV))*4.0);
+         if (vT < 0.3 + 0.3*fract(sin(sd*12.9898)*43758.5453) + 0.25*fract(sin(s2*78.233)*24634.6345)) discard; tk = 1.0;
+       }
+       if (tk > 0.5 && uShow.y < 0.5) discard;
+#ifdef R3D_TONE
+ #define R3D_SOFT tk   // real3d.js draws the fibers; on tendon they are finer and paler
+       diffuseColor.rgb = mix(diffuseColor.rgb, uTenCol, tk);
+#else
        float a1 = dot(vOP,uU)*9.0, a2 = dot(vOP,uV)*9.0;
        float st = 0.5+0.5*sin(a1+1.7*sin(a2*0.37))*sin(a2*1.13+0.8*sin(a1*0.41));
        diffuseColor.rgb *= 0.86 + 0.2*st*(1.0-tk);
        diffuseColor.rgb = mix(diffuseColor.rgb, uTenCol * (0.93 + 0.1*sin(dot(vOP,uU)*30.0)), tk);
+#endif
        if(!gl_FrontFacing) diffuseColor.rgb *= 0.55;`).replace('#include <normal_fragment_maps>',
       `#include <normal_fragment_maps>
        float rimK = 1.0 - abs(dot(normal, normalize(vViewPosition)));
@@ -105,10 +114,10 @@ export function principal(pos) {
 }
 
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=652')).json();
+  const meta = await (await fetch('meta.json?v=653')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=652')).unpackMesh('body.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=653')).unpackMesh('body.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('body.bin?v=24'); if (!res.ok) res = null; } catch (e) { res = null; }
@@ -148,20 +157,20 @@ export async function load(onProgress) {
   }
   // tendon portions of each muscle (precomputed per vertex: thin parts near the muscle ends)
   try {
-    const b64 = (await import('./tendon.js?v=652')).default;
+    const {default:b64, FLAT} = await import('./tendon.js?v=653');
     const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
     const w = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
     let o = 0;
     for (const part of S.parts) { if (part.c !== 'muscle') continue; const n = part.geo.attributes.position.count, a = new Float32Array(n); let t = 0;
       for (let i = 0; i < n; i++) { a[i] = w[o + i] / 255; if (a[i] > 0.5) t++; } o += n;
-      part.geo.setAttribute('aT', new THREE.BufferAttribute(a, 1)); part.ten = t > 8; }
+      part.geo.setAttribute('aT', new THREE.BufferAttribute(a, 1)); part.ten = t > 8 && !FLAT.has(part.id); }
   } catch (e) { console.warn('tendon data', e); }
   for (const part of S.parts) if (part.c === 'muscle' && !part.geo.attributes.aT) part.geo.setAttribute('aT', new THREE.BufferAttribute(new Float32Array(part.geo.attributes.position.count), 1));
 }
 
 export function build(canvas) {
   renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); import('./perf.js?v=652').then(m => m.tune(renderer, () => { S.dirty = true; })).catch(() => {});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); import('./perf.js?v=653').then(m => m.tune(renderer, () => { S.dirty = true; })).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.localClippingEnabled = true;
@@ -507,7 +516,7 @@ export function setMuscleColors(mode) {
       if (g < 0) c.setHex(0x9a8f88); else c.setHex(MGROUPS[g][1]);
       c.offsetHSL(0, 0, ((h % 7) - 3) * 0.018);
     } else {
-      c.setHex(COL.muscle); c.offsetHSL(((h % 21) - 10) / 380, ((h >>> 5) % 9 - 4) * 0.025, ((h >>> 10) % 11 - 5) * 0.016);
+      c.setHex(COL.muscle); c.offsetHSL(((h % 21) - 10) / 2000, ((h >>> 5) % 9 - 4) * 0.014, ((h >>> 10) % 11 - 5) * 0.009);   // fresh muscle: one deep red, a little lighter or darker from belly to belly
     }
     p.mat.userData.base = c;
     if (!p.hl) p.mat.color.copy(c);
@@ -535,7 +544,7 @@ export function zoneLabel(key) {
   const s = sk && z.subs.find(x => x[0] === sk); return s ? `${s[1]} (${z.n.toLowerCase()})` : z.n;
 }
 S.zoneMap = null; S.zone = null;
-export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=652')).json(); } catch (e) { S.zoneMap = {}; } }
+export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=653')).json(); } catch (e) { S.zoneMap = {}; } }
 export function showZone(key, dir) {
   S.zone = key || null;
   if (!key) { S.iso = null; applyLayers(); reExplode(); curRegion = null; view(dir || 'front'); emit('zone', null); return; }

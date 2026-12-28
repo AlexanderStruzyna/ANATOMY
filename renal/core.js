@@ -14,7 +14,7 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=384';
+import {OrbitControls} from './OrbitControls.js?v=646';
 export {THREE};
 
 export const S = {parts:[], byK:{}, byId:{}, listeners:{}, level:'body', layer:{}, meta:null, vis:{}, t:0, kidCut:true, kidVes:true, kidFat:true, hydroView:false};
@@ -70,7 +70,13 @@ const SHADE = {
   ure:`col*=0.88+0.14*fbm(vL*2.5); float ln=0.5+0.5*sin(vL.y*2.2+fbm(vL*1.5)*4.0); col*=0.95+0.07*ln;`,
   fat:`float lob=smoothstep(0.2,0.5,cells(vL*4.5)); col*=0.85+0.2*lob;`,
   skin:`col*=0.93+0.1*fbm(vW*2.2);`, bone:`col*=0.9+0.14*fbm(vW*4.0);`, organ:`col*=0.85+0.25*fbm(vW*3.0);`,
-  muscle:`float f=0.5+0.5*sin(dot(vW,vec3(0.4,3.0,0.3))*5.0+fbm(vW*2.0)*3.0); col*=0.78+0.22*f;`,
+  muscle:`
+#ifdef R3D_TONE
+ col*=0.89;   // the fibers are drawn by real3d.js
+#else
+ float f=0.5+0.5*sin(dot(vW,vec3(0.4,3.0,0.3))*5.0+fbm(vW*2.0)*3.0); col*=0.78+0.22*f;
+#endif
+`,
   bladder:`float rg=fbm(vL*2.6); col*=0.82+0.3*rg;`, prost:`col*=0.85+0.2*fbm(vL*4.0); float g=smoothstep(0.2,0.05,cells(vL*5.0)); col=mix(col,col*1.2,g*0.5);`, plain:''};
 function smat(kind, params) {
   const m = new THREE.MeshPhysicalMaterial(params);
@@ -156,7 +162,7 @@ const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', muscle:'muscle', organ:
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=384').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=646').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -195,7 +201,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json(); S.meta = meta;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=384')).unpackMesh('renal.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=646')).unpackMesh('renal.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('renal.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }

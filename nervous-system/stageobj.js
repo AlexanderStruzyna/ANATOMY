@@ -1,9 +1,9 @@
 // Builders for stage3d.js: each one makes one real problem on the body (a slipped disc, pus in the canal, a swollen nerve ...).
 // OB[name](cx, ...args) -> {f focus point, R size of the close-up, labs, up(t, L, T, D, dist), paint(), off()} or a list of these.
-import * as C from './core.js?v=384';
-import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, many, glow} from './stagekit.js?v=384';
-import {SITE_U} from './lesion.js?v=530';
-import {NERVES} from './data.js?v=384';
+import * as C from './core.js?v=646';
+import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, many, glow} from './stagekit.js?v=646';
+import {SITE_U} from './lesion.js?v=646';
+import {NERVES} from './data.js?v=646';
 const {THREE, S} = C, UP = V(0, 1, 0);
 export const OB = {};
 let VES = {}; export const setVessels = v => { VES = v; };
@@ -252,7 +252,7 @@ OB.fx = (cx, what) => {
 };
 const CP = {leg:['tibialis anterior', 'extensor digitorum longus', 'extensor hallucis longus', 'fibularis tertius'], arm:['flexor carpi radialis', 'palmaris longus', 'flexor carpi ulnaris', 'flexor digitorum profundus', 'flexor pollicis longus', 'flexor digitorum superficialis', 'pronator quadratus']};
 const musP = (list, s) => S.parts.filter(p => p.c === 'muscle' && p.side === s && list.some(n => p.base.includes(n)));
-OB.compart = (cx, w) => { const s = cx.c.side, ps = musP(CP[w], s); cx.ST.mus = new Set(ps); const b = new THREE.Box3(); ps.forEach(p => b.union(box(p))); const c = b.getCenter(V(0, 0, 0)), z = b.getSize(V(0, 0, 0)), o = arrows(cx, c.clone().add(V(0, 0, z.z * .3)), [V(1, 0, .6).normalize(), V(-1, 0, .6).normalize(), V(0, 0, 1)], 1.6, 0xff5a3a, true), col = new THREE.Color(0xd02a24), own = new THREE.Color(0xa2463c); return {f:c, R:Math.max(8, z.y * .32), labs:[lab(c.clone().add(V(0, z.y * .2, z.z * .4)), 'Swollen muscles in a tight space', {c:'r', d:1})], up:(t, L, T, D) => { o(t, D); ps.forEach(p => p.mesh.material.color.copy(own).lerp(col, D)); }, off:() => ps.forEach(p => p.mesh.material.color.copy(own))}; };
+OB.compart = (cx, w) => { const s = cx.c.side, ps = musP(CP[w], s); cx.ST.mus = new Set(ps); const b = new THREE.Box3(); ps.forEach(p => b.union(box(p))); const c = b.getCenter(V(0, 0, 0)), z = b.getSize(V(0, 0, 0)), o = arrows(cx, c.clone().add(V(0, 0, z.z * .3)), [V(1, 0, .6).normalize(), V(-1, 0, .6).normalize(), V(0, 0, 1)], 1.6, 0xff5a3a, true), col = new THREE.Color(0xd02a24), own = new THREE.Color(0x8e3b32); return {f:c, R:Math.max(8, z.y * .32), labs:[lab(c.clone().add(V(0, z.y * .2, z.z * .4)), 'Swollen muscles in a tight space', {c:'r', d:1})], up:(t, L, T, D) => { o(t, D); ps.forEach(p => p.mesh.material.color.copy(own).lerp(col, D)); }, off:() => ps.forEach(p => p.mesh.material.color.copy(own))}; };
 OB.showm = (cx, n) => { const ps = musP([n], cx.c.side); cx.ST.mus = new Set(ps); return {labs:ps.length ? [lab(box(ps[0]).getCenter(V(0, 0, 0)), n[0].toUpperCase() + n.slice(1) + ' muscle', {c:'w'})] : []}; };
 OB.bladder = cx => { const m = mesh(blobGeo(3, .08, 1.4, 40), mat(0xe8c860, {op:.72, r:.2, cc:1}), V(0, 82, 12.4), cx.g, 2); return {labs:[lab(V(0, 84, 14), 'Full bladder that cannot empty', {c:'o', at:'wide', d:1})], up:(t, L, T, D) => { const e = 1.9 + 2.6 * ez(D); m.scale.set(e, e * .95, e * .85); m.position.y = 80 + e * .8; }}; };
 OB.symp = (cx, how) => { const y = lesY(cx), ks = S.nerveList.filter(o => o.d.g === 'auto' && /^(symp_|n_gsn|n_lsn|n_lesn|n_lumsp)/.test(o.d.k)).map(o => o.d.k), v = ['desc', 'eia', 'sfa'].flatMap(k => ['R', 'L'].map(s => vessel(k, s))).filter((x, i, a) => x && a.findIndex(e => e.p === x.p) === i), T1 = v.map(x => { const p = x.p.map(q => V(...q)); return [p, tube(p, Math.max(.28, (Array.isArray(x.r) ? x.r[0] : x.r) || .3), P.art(), cx.g, 60, 12)]; }); cx.ST.fire = how === 'off' ? 0 : 1; cx.ST.showVes = 1; return {labs:[lab(nv('symp_R')?.curve.getPointAt(.6) || V(-2, 115, 5), how === 'off' ? 'Sympathetic chain, silent' : 'Sympathetic chain, firing without a brake', {c:'o', at:'wide'}), lab(V(1.4, 104, 11), how === 'off' ? 'Vessels wide open' : 'Vessels clamped tight', {c:'r', at:'wide'})], paint:() => ks.forEach(k => { cx.hero(k); const n = nv(k), u = cl(n.curve.getPointAt(0).y > y && n.curve.getPointAt(1).y < y ? .35 : 0); C.setNerveState(k, [{from:u, to:1, col:how === 'off' ? SLATE : [1, .35, .1]}]); }), up:(t, L, T, D) => T1.forEach(([p, m]) => { m.visible = cx.ST.at === 'wide'; squeeze(m, p, how === 'off' ? 1 + .6 * D : 1 - .55 * D * (1 + .1 * Math.sin(t * 5))); })}; };

@@ -1,21 +1,21 @@
-import * as C from './core.js?v=652';
+import * as C from './core.js?v=653';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as FX from './fx.js?v=652';
-import {buildIndex, search, esc, highlight} from './search.js?v=652';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=652';
-import {MSKPT} from './mskpatients.js?v=652';
-import {INFO, infoFor} from './anatomy.js?v=652';
-import {describe, story, viewsFor, sideDir} from './views.js?v=652';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=652';
-import {IMG, imgKey, imgFits} from './images.js?v=652';
-import {TXG} from './txguide.js?v=652';
-import {txPic} from './txpics.js?v=652';
-import {OIPIC} from './oipics.js?v=652';
+import * as FX from './fx.js?v=653';
+import {buildIndex, search, esc, highlight} from './search.js?v=653';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=653';
+import {MSKPT} from './mskpatients.js?v=653';
+import {INFO, infoFor} from './anatomy.js?v=653';
+import {describe, story, viewsFor, sideDir} from './views.js?v=653';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=653';
+import {IMG, imgKey, imgFits} from './images.js?v=653';
+import {TXG} from './txguide.js?v=653';
+import {txPic} from './txpics.js?v=653';
+import {OIPIC} from './oipics.js?v=653';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(!s.cbpt && OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=652';
+import {initBuilder} from './builder.js?v=653';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -433,7 +433,7 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=652').then(() => import('./drag.js?v=652')).then(() => import('./resize.js?v=652')).then(() => import('./exam.js?v=652')).then(() => import('./quiz.js?v=652')).then(() => import('./bodymap.js?v=652')).then(() => import('./regions.js?v=652'));
+import('./explore.js?v=653').then(() => import('./drag.js?v=653')).then(() => import('./resize.js?v=653')).then(() => import('./exam.js?v=653')).then(() => import('./quiz.js?v=653')).then(() => import('./bodymap.js?v=653')).then(() => import('./regions.js?v=653'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {

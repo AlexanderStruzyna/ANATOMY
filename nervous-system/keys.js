@@ -2,9 +2,9 @@
 // lesion states, cord, impulses, the skin and muscle maps) and the clinical grading scales used in the cases:
 // MRC muscle power 0 to 5 (Medical Research Council, "Aids to the examination of the peripheral nervous system"),
 // tendon reflexes 0 to 4+ (NINDS myotatic reflex scale), ISNCSCI sensory scores 0 to 2 and the ASIA Impairment Scale A to E.
-import {NCOL, STATE_COL} from './core.js?v=384';
-import {DERM_COL, CUT_COL} from './data.js?v=384';
-import {popup, TRACTS} from './xsec.js?v=384';
+import {NCOL, STATE_COL} from './core.js?v=646';
+import {DERM_COL, CUT_COL} from './data.js?v=646';
+import {popup, TRACTS} from './xsec.js?v=646';
 
 const $ = s => document.querySelector(s);
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null && k !== false) e.append(k); return e; };
@@ -56,7 +56,7 @@ function secMap() {
   s.append(el('h3', {}, 'Skin and muscle maps' + (m !== 'none' ? ' (showing: ' + {derm:'Dermatomes', cut:'Cutaneous nerves', myo:'Myotomes', def:'Sensory loss', weak:'Weakness'}[m] + ')' : '')));
   s.append(el('p', {class:'small'}, 'Pick a map with the Map buttons under the body. Skin is normal skin color where nothing is painted.'));
   s.append(el('b', {}, 'Sensory loss map'), grid([row('#e51a14', 'Absent', 'cannot feel it (0)'), row('#ff9e1a', 'Reduced or altered', '(1)'), row('#d9a88c', 'Normal', '(2)')]));
-  s.append(el('b', {}, 'Weakness map (muscles by MRC grade)'), grid([row('#2a2f3a', '0', 'no contraction'), row('#4a5a78', '1', 'flicker'), row('#9b6bd6', '2', 'moves with gravity removed'), row('#d9c23a', '3', 'against gravity only'), row('#e08a2c', '4', 'against some resistance'), row('#a2463c', '5', 'normal muscle color')]));
+  s.append(el('b', {}, 'Weakness map (muscles by MRC grade)'), grid([row('#2a2f3a', '0', 'no contraction'), row('#4a5a78', '1', 'flicker'), row('#9b6bd6', '2', 'moves with gravity removed'), row('#d9c23a', '3', 'against gravity only'), row('#e08a2c', '4', 'against some resistance'), row('#8e3b32', '5', 'normal muscle color')]));
   s.append(el('b', {}, 'Dermatomes and myotomes (one color per root; colors repeat every 10 levels, so read the label)'));
   s.append(el('div', {class:'dmkey'}, ...Object.entries(DERM_COL).map(([k, c]) => el('span', {style:`background:${c};color:#0b0e12;font-weight:700;border-radius:6px;padding:2px 4px;font-size:12px;text-align:center`}, k))));
   s.append(el('p', {class:'small'}, 'V1, V2, V3 are the trigeminal divisions on the face. Myotome map: each muscle takes the color of its main root.'));

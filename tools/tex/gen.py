@@ -43,27 +43,26 @@ def muscle(n=1024, s=11):
     mid = warp(fibres(n, s + 3, 24, 80, 1.2, 0.6), dx, 0)
     cloud = field(n, power(2.3, 1, 10), s + 3)
     H = belly * 0.85 + fine * 0.2 + mid * 0.12 - groove * 0.35 + cloud * 0.12
-    lum = fine * 0.04 + mid * 0.03 + (belly - 0.8) * 0.10 - groove * 0.20 + (idm - 0.5) * 0.14 + cloud * 0.05
-    C = tint(n, lum, warm=cloud * 0.04 + (idm - 0.5) * 0.04, red=(idm - 0.5) * 0.08 - groove * 0.06)
+    lum = fine * 0.04 + mid * 0.03 + (belly - 0.8) * 0.10 - groove * 0.20 + (idm - 0.5) * 0.08 + cloud * 0.018
+    C = tint(n, lum, warm=cloud * 0.02 + (idm - 0.5) * 0.03, red=(idm - 0.5) * 0.05 - groove * 0.06)
     wisp = warp(fibres(n, s + 4, 3, 26, 1.0, 1.2), dx, 0)
     film = smooth(1.3, 2.8, wisp) * (0.4 + 0.6 * pct(field(n, power(2.2, 1, 5), s + 6)))   # thin pale fascia here and there
     O = np.clip(film * 0.38 + groove * 0.22, 0, 1)
     return C, H, O, 2.6
 
 def tendon(n=N, s=21):
-    bend = field(n, power(2.6, 1, 4), s + 5)
-    dx = bend * 5.0
-    fine = warp(fibres(n, s, 30, 170, 1.5, 0.45), dx, 0)
-    wide = warp(fibres(n, s + 1, 6, 30, 1.0, 0.8), dx, 0)
+    """tendon, ligament, aponeurosis: straight parallel bundles, satin smooth, with the fine cross banding real tendon has"""
+    dx = field(n, power(2.6, 1, 3), s + 5) * 1.6                           # almost straight: waves this size look like cloth
+    fine = warp(fibres(n, s, 60, 230, 1.2, 0.5), dx, 0)
+    mid = warp(fibres(n, s + 1, 16, 60, 0.9, 0.7), dx, 0)                  # bundles, about half a millimeter to a millimeter wide
+    wide = warp(fibres(n, s + 4, 4, 14, 0.5, 0.9), dx, 0)
     y = np.mgrid[0:n, 0:n][0] / n
-    ph = field(n, power(2.5, 1, 6), s + 2) * 1.3
-    crimp = np.sin(2 * np.pi * (y * 40 + ph + wide * 0.3))              # the fine cross banding of tendon, barely there
-    cloud = field(n, power(2.4, 1, 10), s + 3)
-    H = fine * 0.35 + wide * 0.5 + crimp * 0.035 + cloud * 0.1
-    lum = fine * 0.03 + wide * 0.035 + crimp * 0.008 + cloud * 0.03
-    C = tint(n, lum, warm=cloud * 0.035 + wide * 0.02, red=cloud * 0.01)
-    O = smooth(1.0, 2.4, wide) * 0.35
-    return C, H, O, 2.0
+    crimp = np.sin(2 * np.pi * (y * 44 + field(n, power(2.5, 1, 6), s + 2) * 1.1 + mid * 0.3))
+    H = fine * 0.22 + mid * 0.42 + wide * 0.16 + crimp * 0.03
+    lum = fine * 0.02 + mid * 0.03 + wide * 0.016 + crimp * 0.007
+    C = tint(n, lum, warm=wide * 0.02 + mid * 0.012)
+    O = smooth(1.2, 2.6, mid) * 0.3                                        # the thin glassy tissue between bundles
+    return C, H, O, 1.5
 
 def bone(n=1024, s=31):
     """cortical bone: fine grain along the shaft, vessel holes of many sizes that gather in patches, short open grooves, uneven ivory"""
