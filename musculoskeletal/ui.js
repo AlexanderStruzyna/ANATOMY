@@ -61,7 +61,7 @@ const PRESET = {
 function setPreset(name) {
   const p = PRESET[name] || PRESET.all, open = /^(bone|implant|frame)$/.test(name) && UI.scn && FX.opening(name !== 'bone');
   const cut = UI.scn?.cut, sc = name === 'implant' && /spine/.test(UI.scn?.r) ? FX.spineCut() : null;   // spine implants lie beside the midline, a bone that is opened itself needs no cut through the whole body
-  if (sc != null) C.setClip(true, 'x', sc / (C.bodyBox().getSize(new C.THREE.Vector3()).x / 2)); else if (cut) { const on = !(name === 'implant' && FX.cutOpen()); if (C.S.clip.on !== on || C.S.clip.pos !== cut[1]) C.setClip(on, cut[0], cut[1]); } else if (UI.spine) C.setClip(false); UI.spine = sc != null; FX.wholeMetal(UI.spine);
+  if (sc != null) C.setClip(true, 'x', sc / (C.bodyBox().getSize(new C.THREE.Vector3()).x / 2)); else if (cut) { const on = !(name === 'implant' && FX.cutOpen()) && !/^(skinFull|frame)$/.test(name); if (C.S.clip.on !== on || C.S.clip.pos !== cut[1]) C.setClip(on, cut[0], cut[1]); } else if (UI.spine) C.setClip(false); UI.spine = sc != null; FX.wholeMetal(UI.spine);
   for (const [k, [on, op]] of Object.entries(p)) { C.S.layer[k].on = on; if (op !== undefined) C.S.layer[k].op = open && /muscle|connective/.test(k) || k === 'bone' && (FX.cutOpen() || sc != null) ? 1 : op; }
   C.S.cover = name === 'skinFull'; C.S.thin = open && name === 'implant' ? 0.3 : 0;   // nerves and vessels step back while an implant is shown
   UI.noExtra = C.S.cover || C.S.thin || name === 'frame' || !!open && open.nv === false; extras();
@@ -231,8 +231,9 @@ function txDir(k, s) { const d = sideDir(s, UI.side), m = UI.side === 'L' ? 'rig
 function renderTx(s) {
   const tx = txFor(s);
   $('#txbar').innerHTML = tx.length ? `<span class="lbl" style="align-self:center;font-size:14px;color:var(--mute)">Treatment:</span>` + tx.map(k => `<button class="btn" data-tx="${k}" aria-pressed="false">${esc(txFit(k, s)?.[0] || TXN[k] || k)}</button>`).join('') : '';
+  FX.setLabels(Object.fromEntries(tx.map(k => [k, txFit(k, s)?.[0] || TXN[k] || k])));
   $$('[data-tx]').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); FX.toggleTx(b.dataset.tx, on); if (FX.state.t < 0.99) setT(1);
-    if (on && !C.S.xray) { setPreset(b.dataset.tx === 'exfix' && !/pelvis/.test(s.r) ? 'frame' : INNER.has(b.dataset.tx) ? 'implant' : OUTER.has(b.dataset.tx) ? 'skinFull' : b.dataset.tx === 'reduce' && /fracture|dislocation/.test(s.k) ? 'bone' : 'deep'); viewTx(b.dataset.tx, s); }
+    if (on && !C.S.xray) { const own = FX.lookFor(b.dataset.tx); setPreset(own ? own : b.dataset.tx === 'exfix' && !/pelvis/.test(s.r) ? 'frame' : INNER.has(b.dataset.tx) ? 'implant' : OUTER.has(b.dataset.tx) ? 'skinFull' : b.dataset.tx === 'reduce' && /fracture|dislocation/.test(s.k) ? 'bone' : 'deep'); viewTx(b.dataset.tx, s); }
     TG.k = on ? b.dataset.tx : [...FX.state.tx].pop() || null; TG.p = on ? 0 : 1; renderGuide(); renderKey(); stageText(); renderInset(); });
   TG.k = null; renderGuide();
 }

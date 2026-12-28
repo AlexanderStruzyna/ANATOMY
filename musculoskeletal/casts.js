@@ -8,13 +8,13 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), NA = 72;
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 /** The outline of the skin (its outer surface; the mesh has an inner one too) in the plane through c with normal n: distance from its middle in NA directions, starting at the direction ref. */
-export function skinLoop(c, n, ref, own, all) {
+export function skinLoop(c, n, ref, own, all, noarm) {
   const sk = S.parts.find(p => p.c === 'skin'); if (!sk) return null;
   const a = sk.geo.userData.base || sk.geo.attributes.position.array, ix = sk.geo.index.array, nv = a.length / 3, d = n.dot(c), h = skinLoop.h ||= new Float32Array(nv);
   for (let i = 0; i < nv; i++) h[i] = a[i*3] * n.x + a[i*3+1] * n.y + a[i*3+2] * n.z - d;
   const w = V().crossVectors(n, ref).normalize(), u = V().crossVectors(w, n).normalize(), pt = new Map(), nb = new Map(), key = (i, j) => i < j ? i * nv + j : j * nv + i;
   const cross = (i, j) => { const k = key(i, j); if (!pt.has(k)) { const e = h[i] / (h[i] - h[j]), x = a[i*3] + (a[j*3] - a[i*3]) * e - c.x, y = a[i*3+1] + (a[j*3+1] - a[i*3+1]) * e - c.y, z = a[i*3+2] + (a[j*3+2] - a[i*3+2]) * e - c.z; pt.set(k, [x * u.x + y * u.y + z * u.z, x * w.x + y * w.y + z * w.z]); nb.set(k, []); } return k; };
-  for (let t = 0; t < ix.length; t += 3) { const i = ix[t], j = ix[t+1], k = ix[t+2], A = h[i] >= 0, B = h[j] >= 0, C = h[k] >= 0; if (A === B && B === C) continue;
+  const of = noarm && sk.geo.userData.limb; for (let t = 0; t < ix.length; t += 3) { const i = ix[t], j = ix[t+1], k = ix[t+2]; if (of && of[i] && of[j] && of[k]) continue; const A = h[i] >= 0, B = h[j] >= 0, C = h[k] >= 0; if (A === B && B === C) continue;
     const [p, q] = A === B ? [cross(j, k), cross(k, i)] : B === C ? [cross(i, j), cross(k, i)] : [cross(i, j), cross(j, k)]; nb.get(p).push(q); nb.get(q).push(p); }
   const seen = new Set(), loops = []; for (const k0 of pt.keys()) { if (seen.has(k0)) continue; const L = []; let k = k0; while (k !== undefined && !seen.has(k)) { seen.add(k); L.push(pt.get(k)); k = nb.get(k).find(x => !seen.has(x)); } if (L.length > 7) loops.push(L); }
   let best = null, bs = Infinity; for (const L of loops) { let inn = false, ar = 0, cx = 0, cy = 0, W = 0; for (let i = 0, j = L.length - 1; i < L.length; j = i++) { const [x1, y1] = L[i], [x2, y2] = L[j]; if ((y1 > 0) !== (y2 > 0) && 0 < (x2 - x1) * -y1 / (y2 - y1) + x1) inn = !inn; ar += x1 * y2 - x2 * y1; const l = Math.hypot(x1 - x2, y1 - y2); cx += (x1 + x2) / 2 * l; cy += (y1 + y2) / 2 * l; W += l; }
@@ -28,7 +28,7 @@ export function skinLoop(c, n, ref, own, all) {
 /** Measures the limb at stations [{c, n}] and smooths the result. ref: the direction that counts as the front. A station with thumb (the side it is on, 1 or -1) leaves the thumb out:
  *  that side is held to the width of the other one. most: leave out the stations at either end that are much wider than the usual one (where a thumb joins the palm, or the arm the chest). */
 export function limb(st, ref = V(0, 0, 1), {most} = {}) {
-  let R = []; for (const s of st) { const l = skinLoop(s.c, s.n, s.ref || ref, s.thumb || s.all, s.all); if (l) { l.thumb = s.thumb; R.push(l); } } if (R.length < 3) return null;
+  let R = []; for (const s of st) { const l = skinLoop(s.c, s.n, s.ref || ref, s.thumb || s.all || s.own, s.all, s.noarm); if (l) { l.thumb = s.thumb; R.push(l); } } if (R.length < 3) return null;
   if (most) { const q = R.map(l => l.ar).sort((x, y) => x - y), a = q[Math.floor(q.length * 0.4)]; let i = R.length - 1; while (i > 0 && R[i].ar > a * most) i--; R.length = i + 1; while (i > 0 && R[i-1].ar < a * most) i--; R = R.slice(i); if (R.length < 3) return null; }
   for (const l of R) if (l.thumb) { const q = l.r.slice(); for (let j = 0; j < NA; j++) if (Math.sin(j / NA * 2 * Math.PI) * l.thumb > 0) l.r[j] = Math.min(q[j], q[(NA - j) % NA] * 1.08 + 0.15); }
   for (const l of R) { const o = [...l.r].sort((x, y) => x - y), md = o[NA >> 1]; for (let j = 0; j < NA; j++) l.r[j] ||= md; l.raw = l.r.slice(); }
@@ -50,16 +50,19 @@ export function sleeve(R, {s0 = 0, s1 = R.len, pad = 0.6, base = 0.1, round = 0.
   return g;
 }
 
+const clamp01 = x => Math.min(1, Math.max(0, x));
+/** Evens a measured limb out, as a stiff shell does: small bumps of the skin disappear under it. */
+export function stiffen(R, n = 6) { for (let k = 0; k < n; k++) { const q = R.map(l => l.r.slice()); for (let i = 0; i < R.length; i++) for (let j = 0; j < NA; j++) R[i].r[j] = (q[Math.max(0, i-1)][j] + q[Math.min(R.length-1, i+1)][j] + q[i][(j+1) % NA] + q[i][(j+NA-1) % NA] + q[i][j]) / 5; } for (const l of R) l.raw = l.r; return R; }
 /** A shell over the measured limb. Its two edges may rise and fall around it: lo and hi are places along the limb (cm) for a turn f (0 the front, 0.5 the back).
  *  f0, hw: middle and half width in turns when it does not go all the way around (hw also for a place s); thick: cm, or a function (s, f, x, y) with x along and y around from -1 to 1;
- *  span: it is stiff and bridges hollows between its two edges; most: never further out than this. */
+ *  span: it is stiff and bridges hollows between its two edges (or between the edges {lo, hi} given here); most: never further out than this. */
 export function shell(R, {lo = () => 0, hi = () => R.len, f0 = 0, hw = 0.5, thick = 0.9, base = 0.05, round = 0.3, nv = 26, nc, span, most, tile = 6} = {}) {
   const W = typeof hw === 'function' ? hw : () => hw, full = typeof hw !== 'function' && hw >= 0.5, NC = nc || (full ? NA : Math.max(14, Math.round(W(R.len / 2) * 2 * NA))), pos = [], uv = [], idx = [], ends = [0, 0.06, 0.25, 0.55, 1];
   const rad = (L, f) => { const x = ((f % 1) + 1) % 1 * NA, i = Math.floor(x) % NA, k = x - Math.floor(x), j = (i + 1) % NA; return Math.max(L.r(i) + (L.r(j) - L.r(i)) * k, L.raw(i) + (L.raw(j) - L.raw(i)) * k - 0.12); }, NR = nv + 2 * ends.length - 1;
   for (let i = 0; i < NR; i++) for (let j = 0; j <= NC; j++) {
     const y = j / NC * 2 - 1, mid = (lo(f0) + hi(f0)) / 2; let f = full ? j / NC + f0 - 0.5 : f0 + W(mid) * y; const a = lo(f), b = hi(f), rr = Math.min(round, (b - a) / 2.2), s = i < ends.length ? a + ends[i] * rr : i >= NR - ends.length ? b - ends[NR - 1 - i] * rr : a + rr + (b - a - 2 * rr) * (i - ends.length + 1) / (nv + 1); if (typeof hw === 'function') f = f0 + W(s) * y;
     const L = lerpRow(R, s), r0 = rad(L, f), e = Math.min(1, Math.max(0, Math.min(s - a, b - s)) / rr), g = full ? 1 : Math.min(1, (1 - Math.abs(y)) * W(s) * 2 * Math.PI * r0 / rr), k = Math.sqrt(1 - (1 - e) ** 2) * Math.sqrt(1 - (1 - g) ** 2);
-    const t = typeof thick === 'function' ? thick(s, f, (s - a) / (b - a) * 2 - 1, full ? 0 : y) : thick; let q = r0; if (span) { const u = (s - a) / Math.max(1e-6, b - a), ra = rad(lerpRow(R, a), f), rb = rad(lerpRow(R, b), f); q = Math.max(q, ra + (rb - ra) * u); } if (most) q = Math.min(q, most); q += base + (t - base) * k;
+    const t = typeof thick === 'function' ? thick(s, f, (s - a) / (b - a) * 2 - 1, full ? 0 : y) : thick; let q = r0; if (span) { const a1 = span.lo ? span.lo(f) : a, b1 = span.hi ? span.hi(f) : b, u = clamp01((s - a1) / Math.max(1e-6, b1 - a1)), ra = rad(lerpRow(R, a1), f), rb = rad(lerpRow(R, b1), f); q = Math.max(q, ra + (rb - ra) * u); } if (most) q = Math.min(q, most); q += base + (t - base) * k;
     const an = f * 2 * Math.PI, P = L.c.clone().addScaledVector(L.u, Math.cos(an) * q).addScaledVector(L.w, Math.sin(an) * q); pos.push(P.x, P.y, P.z); uv.push(tile ? full ? j / NC * Math.round(2 * Math.PI * 6 / tile) : (f - f0) * 2 * Math.PI * r0 / tile : j / NC, tile ? s / tile : 1 - (s - a) / (b - a)); }
   const m = NC + 1; for (let i = 0; i < NR - 1; i++) for (let j = 0; j < NC; j++) { const a = i * m + j; idx.push(a, a + 1, a + m, a + 1, a + m + 1, a + m); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
@@ -106,7 +109,7 @@ export function paths(fr, side) {
       for (let i = 1; i <= N; i++) { const f = i / N * Math.PI / 2 * 0.92, n = N0.clone().multiplyScalar(Math.cos(f)).addScaledVector(fwd, Math.sin(f)).normalize(), into = fwd.clone().multiplyScalar(-Math.cos(f)).addScaledVector(V(0, -1, 0), Math.sin(f)); st.push({c:piv.clone().addScaledVector(into, 4.6), n, ref:into.clone().negate()}); }
       const last = st[st.length - 1], q0 = last.c, end = mt.at(toe), n1 = end.clone().sub(q0).normalize(); for (let i = 1; i <= 16; i++) { const k = i / 16; st.push({c:q0.clone().lerp(end, k), n:last.n.clone().lerp(n1, Math.min(1, k * 1.6)).normalize(), ref:V(0, 1, 0)}); } return st; },
     /** trunk from the height top to the height low (both thighs as one below the crotch), and one thigh from there down to the part b of the femur */
-    trunk(top, low) { const z = B('femur') ? F('femur').at(0.1).z : 5, n = Math.round((top - low) / 0.9); return Array.from({length:n + 1}, (_, i) => ({c:V(0, top - (top - low) * i / n, z), n:V(0, -1, 0), all:17})); },
+    trunk(top, low) { const z = B('femur') ? F('femur').at(0.1).z : 5, n = Math.round((top - low) / 0.9); return Array.from({length:n + 1}, (_, i) => ({c:V(0, top - (top - low) * i / n, z), n:V(0, -1, 0), all:17, noarm:1})); },
     thigh(s, from, b) { const h = fr(find1('femur', s)), y = h.at(b).y, n = Math.round((from - y) / 0.8), a = h.at(0.2), e = h.at(b); return Array.from({length:n + 1}, (_, i) => { const Y = from - (from - y) * i / n, k = (Y - a.y) / (e.y - a.y); return {c:a.clone().lerp(e, k), n:V(0, -1, 0)}; }); },
     /** a finger or thumb between two bones' places */
     digit(list) { return along(list.map(([n, k]) => F(n).at(k)), 0.25); },

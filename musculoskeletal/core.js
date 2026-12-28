@@ -109,7 +109,7 @@ function muscleMat(axis, hue) {
 }
 function plainMat(c, rough = 0.4, soft = false) {
   const m = new THREE.MeshStandardMaterial({color:c, roughness:rough, metalness:0, side:THREE.DoubleSide});
-  if (soft) { m.onBeforeCompile = sh => openWindow(sh); m.customProgramCacheKey = () => 'soft'; }   // fascia and tendon sheets: cut open together with the muscles
+  if (soft) { m.onBeforeCompile = sh => openWindow(sh, true, 'true', true); m.customProgramCacheKey = () => 'soft'; }   // fascia and tendon sheets: cut open together with the muscles
   return m;
 }
 // smooth noise for skin and eyes

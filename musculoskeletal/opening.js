@@ -4,23 +4,24 @@
 //   setWindow({c, a, l, w, z, blood}) or setWindow(null)   c center, a long axis of the oval, l and w half length and half width in cm,
 //                                                          z how far in front of the middle of the bone the bed of muscle ends, blood 0..1,
 //                                                          arm: the injury is in an arm (else the arms hanging in front of the hip keep their skin), skin: the skin is on,
-//                                                          dir: a direction, for a wound that stays in its place instead of turning with the eye, rag: how ragged the edge is (1), raw: 1 a fresh wound with blood and bruising around it, 2 a pressure injury, 3 flesh-eating infection,
+//                                                          dir: a direction, for a wound that stays in its place instead of turning with the eye, rag: how ragged the edge is (1), raw: 1 a fresh wound with blood and bruising around it, 2 a pressure injury, 3 flesh-eating infection, 4 a clean surgical cut,
+//                                                          keep: only skin and fascia are cut, the muscles under them swell out through the cut, far: nothing further out than this is cut (the other leg),
 //                                                          nv: false leaves out the drawn nerves, vessels and ligaments in front of the bone as well, pl: {n, d} a flat cut (bonecut.js): nothing drawn in front of it is shown
 //   openWindow(shader)   gives a material the opening (called from its onBeforeCompile);  onlyInside(material)   while the skin is on, only what lies in the opening is drawn;  inWindow(point, camera)   is this point cut away?
 import * as THREE from './three.module.min.js';
 
-const U = {uWinC:{value:new THREE.Vector3()}, uWinA:{value:new THREE.Vector3(0, 1, 0)}, uWinS:{value:new THREE.Vector4(6, 4, 0.05, 0)}, uWinZ:{value:new THREE.Vector2(-0.4, 0)}, uWinArm:{value:0}, uWinSkin:{value:0}, uWinDir:{value:new THREE.Vector4(0, 0, 1, 0)}, uWinRag:{value:1}, uWinRaw:{value:0}, uWinNV:{value:0}, uWinPl:{value:new THREE.Vector4(0, 0, 1, 1e4)}};
+const U = {uWinC:{value:new THREE.Vector3()}, uWinA:{value:new THREE.Vector3(0, 1, 0)}, uWinS:{value:new THREE.Vector4(6, 4, 0.05, 0)}, uWinZ:{value:new THREE.Vector2(-0.4, 0)}, uWinArm:{value:0}, uWinSkin:{value:0}, uWinDir:{value:new THREE.Vector4(0, 0, 1, 0)}, uWinRag:{value:1}, uWinRaw:{value:0}, uWinNV:{value:0}, uWinKeep:{value:0}, uWinFar:{value:1e3}, uWinPl:{value:new THREE.Vector4(0, 0, 1, 1e4)}};
 export const WIN = {on:false, U};
 const FLARE = 0.05;
 
 export function setWindow(o) {
   WIN.on = !!o; U.uWinS.value.w = o ? 1 : 0; if (!o) return;
   U.uWinC.value.copy(o.c); U.uWinA.value.copy(o.a || new THREE.Vector3(0, 1, 0)).normalize(); U.uWinS.value.set(o.l, o.w, o.flare ?? FLARE, 1); U.uWinZ.value.set(o.z ?? -0.4, o.blood || 0); U.uWinArm.value = o.arm ? 1 : 0; U.uWinSkin.value = o.skin ? 1 : 0;
-  if (o.dir) U.uWinDir.value.set(o.dir.x, o.dir.y, o.dir.z, 1); else U.uWinDir.value.w = 0; U.uWinRag.value = o.rag ?? 1; U.uWinRaw.value = o.raw || 0; U.uWinNV.value = o.nv === false ? 1 : 0; if (o.pl) U.uWinPl.value.set(o.pl.n.x, o.pl.n.y, o.pl.n.z, o.pl.d); else U.uWinPl.value.set(0, 0, 1, 1e4);
+  if (o.dir) U.uWinDir.value.set(o.dir.x, o.dir.y, o.dir.z, 1); else U.uWinDir.value.w = 0; U.uWinRag.value = o.rag ?? 1; U.uWinRaw.value = o.raw || 0; U.uWinKeep.value = o.keep ? 1 : 0; U.uWinFar.value = o.far ?? 1e3; U.uWinNV.value = o.nv === false ? 1 : 0; if (o.pl) U.uWinPl.value.set(o.pl.n.x, o.pl.n.y, o.pl.n.z, o.pl.d); else U.uWinPl.value.set(0, 0, 1, 1e4);
 }
 
 const HEAD = `
-varying vec3 vWinP; uniform vec3 uWinC; uniform vec3 uWinA; uniform vec4 uWinS; uniform vec2 uWinZ; uniform vec4 uWinDir; uniform float uWinRag; uniform float uWinRaw;
+varying vec3 vWinP; uniform vec3 uWinC; uniform vec3 uWinA; uniform vec4 uWinS; uniform vec2 uWinZ; uniform vec4 uWinDir; uniform float uWinRag; uniform float uWinRaw; uniform float uWinKeep;
 vec3 winAt() {   // x: distance from the cut edge (below 0: inside the opening), y: height above the middle of the bone in cm, z: place in the oval (1 = its border)
   bool fix = uWinDir.w > 0.5; vec3 v = fix ? uWinDir.xyz : cameraPosition - uWinC; float D = length(v); v /= D;
   float ca = dot(uWinA, v); vec3 a = uWinA - v * ca; float la = length(a); a = la > 0.08 ? a / la : normalize(cross(v, vec3(0.31, 0.2, 0.93)));
@@ -48,6 +49,11 @@ float winH(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.
 float winN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(winH(i), winH(i + vec3(1, 0, 0)), f.x), mix(winH(i + vec3(0, 1, 0)), winH(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(winH(i + vec3(0, 0, 1)), winH(i + vec3(1, 0, 1)), f.x), mix(winH(i + vec3(0, 1, 1)), winH(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
 vec3 winSkin(vec3 col, vec3 w) {   // skin: its inside is the yellow fat under it, its cut edge is pale
   if (!gl_FrontFacing) { vec2 g = (vWinP.xy + vWinP.zz * vec2(0.6, 0.35)) * 2.6, c = fract(g + 0.3 * sin(g.yx * 2.1)) - 0.5; return mix(vec3(0.55, 0.33, 0.12), vec3(0.80, 0.58, 0.27), 1.0 - smoothstep(0.2, 0.5, length(c))) * (0.62 + 0.38 * smoothstep(-2.0, 5.0, w.y)); }
+  if (uWinRaw > 3.5) {   // a clean cut: the thin edge of the skin, the yellow fat under it, a little redness around it
+    vec2 g = (vWinP.xy + vWinP.zz * vec2(0.6, 0.35)) * 5.5, c = fract(g + 0.3 * sin(g.yx * 2.1)) - 0.5; float e = w.x * min(uWinS.x, uWinS.y), near = smoothstep(uWinZ.x - 1.0, uWinZ.x + 0.4, w.y);
+    col = mix(col, col * vec3(1.02, 0.80, 0.76), 0.7 * (1.0 - smoothstep(0.3, 1.5, e)) * near); col = mix(col, vec3(0.50, 0.07, 0.06), (1.0 - smoothstep(0.34, 0.42, e)) * near);
+    return mix(col, mix(vec3(0.62, 0.36, 0.13), vec3(0.86, 0.66, 0.32), 1.0 - smoothstep(0.15, 0.5, length(c))), (1.0 - smoothstep(0.26, 0.31, e)) * near);
+  }
   if (uWinRaw > 0.5 && w.y > uWinZ.x - 1.5) {
     float n = 2.0 * winN(vWinP * 1.6) - 1.0 + 0.7 * (2.0 * winN(vWinP * 4.3) - 1.0), front = smoothstep(uWinZ.x - 1.2, uWinZ.x + 0.2, w.y);
     if (uWinRaw < 1.5) {
@@ -69,11 +75,12 @@ vec3 winSkin(vec3 col, vec3 w) {   // skin: its inside is the yellow fat under i
 }
 `;
 /** Adds the opening to a shader. flesh: also color its edge and its inside. only: a condition (GLSL) for the points that may be cut away at all. */
-export function openWindow(sh, flesh = true, only = 'true') {
-  Object.assign(sh.uniforms, U);
-  sh.vertexShader = 'varying vec3 vWinP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWinP = (modelMatrix * vec4(position, 1.0)).xyz;');
-  sh.fragmentShader = HEAD + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\n vec3 winW = vec3(9.0); if (uWinS.w > 0.5) { winW = winAt(); if ((${only}) && winW.x < 0.0 && winW.y > uWinZ.x) discard; }`)
-    .replace('#include <roughnessmap_fragment>', (flesh ? 'if (uWinS.w > 0.5) diffuseColor.rgb = winFlesh(diffuseColor.rgb, winW, 1.0);\n' : '') + '#include <roughnessmap_fragment>');
+export function openWindow(sh, flesh = true, only = 'true', sheet) {   // sheet: fascia, which is cut together with the skin even when the muscles are kept
+  Object.assign(sh.uniforms, U); if (flesh && !sheet) only = `(${only}) && uWinKeep < 0.5`;
+  sh.vertexShader = (flesh ? 'uniform vec3 uWinC; uniform vec3 uWinA; uniform vec4 uWinS; uniform vec4 uWinDir; uniform float uWinKeep;\n' : '') + 'varying vec3 vWinP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWinP = (modelMatrix * vec4(position, 1.0)).xyz;' + (flesh ? `
+ if (uWinKeep > 0.5 && uWinS.w > 0.5) { vec3 bv = uWinDir.xyz, bq = vWinP - uWinC, ba = normalize(uWinA - bv * dot(uWinA, bv)), bb = cross(bv, ba); float bz = dot(bq, bv), br = length(vec2(dot(bq, ba) / uWinS.x, dot(bq, bb) / uWinS.y)); transformed += bv * 0.95 * (1.0 - smoothstep(0.15, 1.25, br)) * smoothstep(1.0, 3.0, bz); }` : ''));
+  sh.fragmentShader = 'uniform float uWinFar;\n' + HEAD + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\n vec3 winW = vec3(9.0); if (uWinS.w > 0.5) { winW = winAt(); if ((${only}) && winW.x < 0.0 && winW.y > uWinZ.x && winW.y < uWinFar) discard; }`)
+    .replace('#include <roughnessmap_fragment>', (flesh ? 'if (uWinS.w > 0.5 && uWinKeep < 0.5) diffuseColor.rgb = winFlesh(diffuseColor.rgb, winW, 1.0);\n' : '') + '#include <roughnessmap_fragment>');
 }
 
 /** Drawn parts (nerves, vessels, ligaments). While the skin is on, only what lies in the opening is seen, because they run just under it or a little outside. In front of a flat cut nothing is left,
