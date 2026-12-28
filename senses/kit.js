@@ -62,3 +62,85 @@ export function needle(len = 5) { const g = new THREE.Group(), st = mat('#dfe6ea
   c(.035, len, len / 2, st, .035); c(.16, .5, len + .2, mat('#3a9ad0')); c(.42, 3.4, len + 2.1, pl); const liq = c(.36, 2.2, len + 1.6, mat('#f1d58a', {transparent: true, opacity: .85})); c(.08, 2, len + 4.2, mat('#e8eef0')); c(.42, .12, len + 5.2, mat('#e8eef0')); c(.7, .12, len + 3.85, mat('#e8eef0')); g.userData.liq = liq; return g; }
 export const aim = (o, tip, from) => { const d = V(...from).sub(V(...tip)).normalize(); o.position.set(...tip); o.quaternion.setFromUnitVectors(V(0, 1, 0), d); return o; };
 export function drop(c = '#9fdcff') { const p = []; for (let i = 0; i <= 16; i++) { const t = i / 16; p.push(new THREE.Vector2(.32 * Math.sin(Math.PI * t) * (1 - t * .55), -.32 + t * .95)); } return new THREE.Mesh(new THREE.LatheGeometry(p, 20), glass(c, .75)); }
+
+// ---------- real meshes and living tissue ----------
+// The real surfaces (face, skull, teeth, body, ear) come packed in ./m/<name>.mpk; ./m/parts.json lists the parts of each pack.
+// Every vertex carries its baked shading (`ao`: how much surrounding tissue shades it), some also a painted color.
+import {unpackMesh} from '../surgery/meshpack.js';
+const PV = 600, PK = {}; let IDX = null;
+export function pack(name, onP) {
+  return PK[name] || (PK[name] = (async () => {
+    IDX = IDX || fetch('./m/parts.json?v=' + PV).then(r => r.json()); const meta = (await IDX)[name], buf = await unpackMesh('./m/' + name + '.mpk?v=' + PV, onP), out = {}; let off = 0; const lin = x => x < .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4);
+    for (const m of meta) { const q = new Uint16Array(buf, off, m.v * 3); off += m.v * 6; const ix = new Uint16Array(buf, off, m.t * 3); off += m.t * 6; const at = new Uint8Array(buf, off, m.v * m.a); off += m.v * m.a; if (off % 2) off++;
+      const P = new Float32Array(m.v * 3), A = new Float32Array(m.v), C = m.a >= 4 ? new Float32Array(m.v * 3) : null; for (let i = 0; i < m.v; i++) { for (let j = 0; j < 3; j++) { P[i * 3 + j] = m.lo[j] + q[i * 3 + j] * (m.hi[j] - m.lo[j]) / 65535; if (C) C[i * 3 + j] = lin(at[i * m.a + 1 + j] / 255); } A[i] = at[i * m.a] / 255; }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('ao', new THREE.BufferAttribute(A, 1)); if (C) g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.setIndex(new THREE.BufferAttribute(ix.slice(), 1)); g.computeVertexNormals(); g.computeBoundingSphere(); out[m.n] = g; }
+    return out; })());
+}
+// A surface that looks like tissue instead of plastic: mottled color, fine bumps, a soft glow at grazing angles (light that
+// passes through thin tissue) and the baked shading. Options: mot (how blotchy, 0-1), tint (color of the blotches), scale (blotch
+// size), bump, sss (glow color), ao (the mesh has baked shading), fib ([x, y, z] direction of fibers, for muscle).
+const TN = `float th(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
+float tn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mix(th(i), th(i + vec3(1,0,0)), f.x), mix(th(i + vec3(0,1,0)), th(i + vec3(1,1,0)), f.x), f.y), mix(mix(th(i + vec3(0,0,1)), th(i + vec3(1,0,1)), f.x), mix(th(i + vec3(0,1,1)), th(i + vec3(1,1,1)), f.x), f.y), f.z); }
+float tf(vec3 p){ return tn(p) * .55 + tn(p * 2.3 + 7.) * .3 + tn(p * 5.1 + 3.) * .15; }
+vec3 tbump(vec3 sp, vec3 n, float h){ vec3 sx = dFdx(sp), sy = dFdy(sp), r1 = cross(sy, n), r2 = cross(n, sx); float det = dot(sx, r1); vec3 g = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2); return normalize(abs(det) * n - g); }`;
+export function tissue(c, o = {}) {
+  const {mot = .22, tint = '#7a2a22', scale = 1, bump = .35, sss = '#000000', ao = false, fib = null, hook = null, p0 = false, ...rest} = o, m = mat(c, rest);
+  const U = m.userData.U = {uTS: {value: scale}, uTM: {value: mot}, uTT: {value: col(tint)}, uTB: {value: bump}, uTR: {value: col(sss)}, uTF: {value: V(...(fib || [0, 0, 0]))}, ...(hook ? hook.uniforms : {})}; m.defines = {...m.defines, ...(ao ? {TAO: 1} : {}), ...(fib ? {TFIB: 1} : {})};
+  m.onBeforeCompile = s => { Object.assign(s.uniforms, U);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vTP;\n#ifdef TAO\nattribute float ao; varying float vAo;\n#endif\n#ifdef TP0\nattribute vec3 p0;\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef TP0\nvTP = p0;\n#else\nvTP = position;\n#endif\n#ifdef TAO\nvAo = ao;\n#endif');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vTP; uniform float uTS, uTM, uTB; uniform vec3 uTT, uTR, uTF;\n#ifdef TAO\nvarying float vAo;\n#endif\n' + TN + (hook ? hook.pars : ''))
+      .replace('#include <color_fragment>', `#include <color_fragment>
+  float tH = tf(vTP * uTS);
+  #ifdef TFIB
+  { vec3 q = vTP * uTS; float along = dot(q, uTF); vec3 ac = q - uTF * along; float f = tn(ac * 9. + along * .25); tH = mix(tH, f, .7); }
+  #endif
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * uTT * 1.6, smoothstep(.32, .72, tH) * uTM);
+  ${hook ? hook.color : ''}`)
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n  if (uTB > 0.) normal = tbump(-vViewPosition, normal, (tH + tn(vTP * uTS * 9.) * .35) * uTB * .25);')
+      .replace('#include <aomap_fragment>', `#include <aomap_fragment>
+  float tA = 1.;
+  #ifdef TAO
+  tA = vAo;
+  #endif
+  reflectedLight.indirectDiffuse *= tA; reflectedLight.directDiffuse *= mix(1., tA, .6); reflectedLight.indirectSpecular *= tA * tA; reflectedLight.directSpecular *= mix(1., tA, .7);
+  reflectedLight.indirectDiffuse += uTR * pow(1. - saturate(dot(normal, normalize(vViewPosition))), 2.2) * (.35 + .65 * tA);
+  #ifdef USE_CLEARCOAT
+  clearcoatSpecularDirect *= tA; clearcoatSpecularIndirect *= tA * tA;
+  #endif`);
+  };
+  m.customProgramCacheKey = () => 'tis' + (ao ? 1 : 0) + (fib ? 1 : 0) + (o.p0 ? 1 : 0) + (hook ? hook.key : ''); if (p0) m.defines.TP0 = 1; return m;
+}
+export const mesh = (g, m, n) => { const o = new THREE.Mesh(g, m); if (n) o.userData.name = n; return o; };
+// critically damped follower, for motion that settles without a jerk
+export const ease = (cur, to, dt, k = 6) => cur + (to - cur) * (1 - Math.exp(-dt * k));
+// Skin with up to 6 painted patches (redness, bruises, pus): m.spot(i, [x, y, z], radius, color, strength). With `head: 1` it also
+// paints the lips, eyebrows and short scalp hair of the real head (head coordinates, see head()).
+// GLSL that paints lips and eyebrows; expects `p` (head coordinates), `ax` = abs(p.x) and HAIRC (a vec3)
+export const FACEP = `    float lw = 1. - pow(ax / 2.75, 2.), ly = p.y + 5.05 + .1 * ax, lip = step(0., lw) * smoothstep(.0, .12, lw) * (1. - smoothstep(.55 * lw + .12, .8 * lw + .2, ly > 0. ? ly * 1.25 : -ly)) * step(2.6, p.z); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.62, .26, .25), diffuseColor.rgb * vec3(1.05, .6, .62), .55) * (.85 + .3 * tn(p * 9.)), lip * .7);
+    float by = 2.95 + .38 * sin(clamp((ax - .9) / 4.3, 0., 1.) * 3.1416) - .1 * max(0., ax - 3.6), bw = .34 * smoothstep(.8, 1.5, ax) * (1. - smoothstep(4.4, 5.3, ax)); float brow = (1. - smoothstep(bw * .5, bw, abs(p.y - by))) * step(.001, bw) * step(1.5, p.z) * smoothstep(.3, .55, tn(vec3(p.x * 16. + p.y * 9., p.y * 4., p.z * 3.)));
+    diffuseColor.rgb = mix(diffuseColor.rgb, HAIRC * (.55 + .9 * tn(vec3(p.x * 9., p.y * 2.2, p.z * 9.))), brow * .9);
+`;
+export function skinM(c, o = {}) {
+  const S = Array.from({length: 6}, () => new THREE.Vector4(0, 0, 0, 1)), K = Array.from({length: 6}, () => new THREE.Vector4(1, 0, 0, 0)), {head: hd = 0, ...rest} = o, uHd = {value: new THREE.Vector4(.1, .065, .045, hd ? 1 : 0)};
+  const m = tissue(c, {mot: .14, tint: '#b0604f', scale: .9, bump: .22, sss: '#55180e', roughness: .6, clearcoat: .06, ao: true, ...rest, hook: {key: 'sk' + hd, uniforms: {uSp: {value: S}, uSk: {value: K}, uHd}, pars: 'uniform vec4 uSp[6], uSk[6], uHd;\n#define HAIRC uHd.rgb\n', color: `${hd ? `{ vec3 p = vTP; float ax = abs(p.x);
+${FACEP}
+    float hl = 8.4 - smoothstep(4.6, 1.2, p.z) * 4.4 - smoothstep(-3., -10., p.z) * 6.5 + (tn(p * 1.6) - .5) * .5; float ear = 1. - smoothstep(1.6, 2.6, distance(p, vec3(-7.6 * sign(p.x) * -1., 1.2, -1.4)) * .55); float hair = smoothstep(hl, hl + .5, p.y) * (1. - ear) * uHd.w;
+    vec3 hc = uHd.rgb * (.55 + .9 * tn(vec3(p.x * 9., p.y * 2.2, p.z * 9.))); diffuseColor.rgb = mix(diffuseColor.rgb, hc, hair * .94); }` : ''}
+  if (!gl_FrontFacing) diffuseColor.rgb = vec3(.74, .33, .31) * (.8 + .4 * tH);
+  for (int i = 0; i < 6; i++) { if (uSk[i].a > 0.) { float d = distance(vTP, uSp[i].xyz) / uSp[i].w + (tH - .5) * .45; diffuseColor.rgb = mix(diffuseColor.rgb, uSk[i].rgb, uSk[i].a * (1. - smoothstep(.4, 1., d))); } }`}});
+  m.spot = (i, p, r, c2, a) => { S[i].set(p[0], p[1], p[2], r); const q = col(c2); K[i].set(q.r, q.g, q.b, a); }; m.hair = (c2, on = 1) => { const q = col(c2); uHd.value.set(q.r, q.g, q.b, on); }; return m;
+}
+// An eyeball that looks out along +z: white with fine vessels, a textured iris, a black pupil and a clear cornea.
+export function eyeball(r = 1.3, iris = '#5d4630') {
+  const g = new THREE.Group(), q = rng(11), T = canvasTex(256, 256, (c, w) => { const C = w / 2, b = c.createRadialGradient(C, C, 8, C, C, C); const k = col(iris), h = x => '#' + x.getHexString(); b.addColorStop(0, h(k.clone().lerp(col('#d9a860'), .35))); b.addColorStop(.55, h(k)); b.addColorStop(.9, h(k.clone().multiplyScalar(.55))); b.addColorStop(1, '#1c1410'); c.fillStyle = b; c.fillRect(0, 0, w, w);
+    for (let i = 0; i < 260; i++) { const a = q() * 6.283, r0 = C * (.2 + q() * .2), r1 = C * (.6 + q() * .38); c.strokeStyle = q() < .5 ? `rgba(255,236,200,${.05 + q() * .14})` : `rgba(20,10,5,${.08 + q() * .16})`; c.lineWidth = .6 + q() * 1.6; c.beginPath(); c.moveTo(C + Math.cos(a) * r0, C + Math.sin(a) * r0); c.lineTo(C + Math.cos(a + (q() - .5) * .1) * r1, C + Math.sin(a) * r1); c.stroke(); } }); T.redraw();
+  const sc = new THREE.Mesh(new THREE.SphereGeometry(r, 40, 28, 0, 6.2832, .475, Math.PI - .475).rotateX(Math.PI / 2), tissue('#f3eee6', {mot: .5, tint: '#d98a80', scale: 2.4 / r, bump: 0, roughness: .22, clearcoat: 1, clearcoatRoughness: .1})), ir = new THREE.Mesh(new THREE.CircleGeometry(r * .47, 40), mat('#fff', {map: T.t, roughness: .5, clearcoat: 0})), pu = new THREE.Mesh(new THREE.CircleGeometry(1, 32), new THREE.MeshBasicMaterial({color: '#040404'})), co = new THREE.Mesh(new THREE.SphereGeometry(r * .62, 36, 14, 0, 6.2832, 0, .86), glass('#ffffff', .16, {roughness: .03}));
+  ir.position.z = r * .872; pu.position.z = r * .878; pu.scale.setScalar(r * .17); co.rotation.x = Math.PI / 2; co.position.z = r * .47; g.add(sc, ir, pu, co); g.userData = {sclera: sc, iris: ir, pupil: pu, cornea: co, r}; return g;
+}
+// The real head (BodyParts3D skin surface): x to the person's left, y up, z forward, in cm, eyes at (±3.06, 1.0, 1.6).
+// Returns the group, the skin material and the geometry (a private copy with `own`, for models that reshape it).
+export const EYE = [[-3.06, 1.0, 1.6], [3.06, 1.0, 1.6]];
+export async function head(o = {}) {
+  const P = await pack('face', o.onP), geo = o.own ? P.face.clone() : P.face, m = skinM(o.skin || '#c99a7a', {head: 1, ...(o.mat || {})}), g = new THREE.Group(), sk = mesh(geo, m, 'Skin'); g.add(sk);
+  const eyes = EYE.map((c, i) => { const e = eyeball(1.29, o.iris); e.position.set(...c); e.userData.name = i ? 'Left eye' : 'Right eye'; g.add(e); return e; }); return {g, m, geo, sk, eyes, P};
+}
