@@ -682,6 +682,8 @@
   }
   var SOLID = WIN ? 0.79 : 0.995;                      // around organs that are drawn as windows, a nearly solid part is solid
   function solidNow(m) { return !!(m.userData && typeof m.userData.solid === 'function' && m.userData.solid()); }      // a simulator's own word on it
+  // glass in the simulator's own look, solid in this one (section 8). cutcap.js asks too: then the part gets a real cut face
+  function solidly(m) { var s = m && m.__r3d; return !!(ON && WIN && look() && s && s.K && WIN[s.K.key] && m.opacity >= WIN[s.K.key][0]); }
   function pre(r, sc) {
     if (!ON || sc !== mainScene() || (r.getRenderTarget && r.getRenderTarget())) return false;
     if (!findT() && look()) return false;
@@ -691,10 +693,12 @@
       try { if (r.capabilities && r.capabilities.getMaxAnisotropy) aniso = Math.min(4, r.capabilities.getMaxAnisotropy() || 1); GAMMA = !!(T && +T.REVISION < 140 && r.outputEncoding !== undefined && r.outputEncoding !== 3001); } catch (e) {}
       scan(sc, r);
     }
-    // parts that are fully solid right now are handed over as solid, for this picture only
+    // parts that are fully solid right now are handed over as solid, for this picture only. So is a body that has been cut
+    // open: it needs no windows, its organs lie open on the cut
+    var open = !!(WIN && r.clippingPlanes && r.clippingPlanes.length);
     for (var i = 0; i < SOL.length; i++) {
       var m = SOL[i], s = m.__r3d;
-      if (m.transparent === true && m.opacity >= SOLID && s && s.known && (!s.alpha || solidNow(m)) && !(s.K && COVER[s.K.key])) { TMP.push(m, m.depthWrite, m.opacity); m.transparent = false; m.depthWrite = true; m.opacity = 1; }
+      if (m.transparent === true && (m.opacity >= (s && s.K && COVER[s.K.key] ? 0.995 : SOLID) || open && solidly(m)) && s && s.known && (!s.alpha || solidNow(m))) { TMP.push(m, m.depthWrite, m.opacity); m.transparent = false; m.depthWrite = true; m.opacity = 1; }
     }
     return true;
   }
@@ -924,7 +928,7 @@
   // The simulator does not notice: its materials are switched for one picture and put back. A part that it fades more than
   // usual (below the value in SIMS.win) keeps the simulator's own see-through look.
   var CTX = [], SUB = [], WM = [], WO = [], WP = [], winN = 0, winU = {d: {value: null}, p: {value: [0, 0, 0, 0]}};
-  var winM1 = null, winM2 = null, winMg = null, winSc = null, winTw = null, winWall = null, winGo = null, winV = null, COVER = {skin: 1, fat: 1};      // skin and fat never open a window
+  var winM1 = null, winM2 = null, winMg = null, winSc = null, winTw = null, winWall = null, winGo = null, winNo = null, winV = null, COVER = {skin: 1, fat: 1};      // skin and fat never open a window
   function shown(o) { for (; o; o = o.parent) if (!o.visible) return false; return true; }
   function blend(m) { m.transparent = false; m.blending = T.CustomBlending; m.blendSrc = T.SrcAlphaFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendSrcAlpha = T.OneFactor; m.blendDstAlpha = T.OneMinusSrcAlphaFactor; }
   function winOn(r, self, inner, sc, cam, w, h) {
@@ -970,7 +974,11 @@
     }
     function inside(rr, scene, c) {                      // draw into the copy, in the middle of the main picture
       var was = rr.getRenderTarget(), ac = rr.autoClear, ar = rr.info.autoReset; rr.autoClear = false; rr.info.autoReset = false;
-      try { rr.setRenderTarget(AO.snap); inner.call(self, scene, c); } finally { rr.autoClear = ac; rr.info.autoReset = ar; rr.setRenderTarget(was); }
+      try {
+        rr.setRenderTarget(AO.snap); inner.call(self, scene, c);
+        // a body that is cut open: three.js keeps the cutting planes as this last camera saw them, so it has to see them again as ours
+        if (c !== cam && rr.clippingPlanes && rr.clippingPlanes.length) inner.call(self, winNo || (winNo = new T.Scene()), cam);
+      } finally { rr.autoClear = ac; rr.info.autoReset = ar; rr.setRenderTarget(was); }
     }
     winGo = !WP.length ? null : function (rr) {
       winSc.children = WP; winSc.overrideMaterial.clippingPlanes = WP[0].material.clippingPlanes || null;
@@ -1231,6 +1239,7 @@
       poke();
     },
     rescan: function () { dirty = true; scanT = -1e9; },
+    solid: solidly,
     depth: function (v) { if (v === undefined) return !AO.off && !AO.bad; AO.off = !v; try { if (v) localStorage.removeItem('anat.r3d.ao'); else localStorage.setItem('anat.r3d.ao', 'off'); } catch (e) {} if (!v) aoDrop(); poke(); },
     stats: function () {
       var k = {}, o; for (o in STATE) k[o] = STATE[o].n;

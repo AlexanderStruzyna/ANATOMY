@@ -170,7 +170,7 @@ function mats() {
   MAT.portal = new THREE.MeshPhysicalMaterial({color:0x7d4a96, roughness:0.35, clearcoat:0.6});
   MAT.bile = new THREE.MeshPhysicalMaterial({color:0x6fa23a, roughness:0.35, clearcoat:0.7});
   MAT.pduct = new THREE.MeshPhysicalMaterial({color:0xf2d27a, roughness:0.35, clearcoat:0.6});
-  MAT.gland = organMat(0xdc9f88, 'panc', {roughness:0.5, clearcoat:0.2});
+  MAT.gland = organMat(0xdcaa90, 'panc', {roughness:0.5, clearcoat:0.2, vertexColors:false});   // these shapes carry no colors per point: with the flag on they drew black
   MAT.tongue = organMat(0xc8605a, 'plain', {roughness:0.6});
   MAT.phar = organMat(0xc77a70, 'plain', {opacity:0.75});
   MAT.sph = new THREE.MeshPhysicalMaterial({color:0xff9a60, roughness:0.4, clearcoat:0.5, emissive:0x401000});

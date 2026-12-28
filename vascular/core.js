@@ -482,7 +482,7 @@ function paintBrain() {
     const c = p.geo.attributes.color, at = p.attr;
     for (let i = 0; i < c.count; i++) {
       const ob = S.ves[at[i]]; const f = ob ? minFlow(ob.k) : 1;
-      let col = [0.84, 0.40, 0.46];                       // clearly pink
+      let col = [0.82, 0.33, 0.40];                       // clearly pink
       if (S.terr && ob) { const t = TERR[ob.k.replace(/\d*_[RL]$/, '')] || [0.9, 0.9, 0.9]; col = mixc(col, t, 0.7); }
       if (f < 0.6) col = mixc(col, [0.35, 0.22, 0.3], clamp((0.6 - f) / 0.5, 0, 1));
       c.setXYZ(i, col[0], col[1], col[2]);

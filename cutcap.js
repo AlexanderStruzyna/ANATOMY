@@ -8,8 +8,8 @@
 (function () {
   if (window.CutCap) return;
   var X, T, U, MATS = {}, CAPS = [], plane = null, on = true, ccPl, ccReal, uOn = {value: 0};
-  var KINDS = {organ: 0, bone: 1, muscle: 2, fat: 3, hollow: 4, lob: 5};
-  var BY_C = {bone: ['bone', 0xe9dcc0, 0x8f3f34], cart: ['organ', 0xcfd8dc, 0xaab8c0], cartilage: ['organ', 0xcfd8dc, 0xaab8c0], tooth: ['bone', 0xf2ecdc, 0xc9a58f],
+  var KINDS = {organ: 0, bone: 1, muscle: 2, fat: 3, hollow: 4, lob: 5, lung: 6};
+  var BY_C = {lung: ['lung', 0xd99a96, 0x6e2a2c], bone: ['bone', 0xe9dcc0, 0x8f3f34], cart: ['organ', 0xcfd8dc, 0xaab8c0], cartilage: ['organ', 0xcfd8dc, 0xaab8c0], tooth: ['bone', 0xf2ecdc, 0xc9a58f],
     skin: ['fat', 0xe8c77a, 0xd9a58c], wall: ['muscle', 0x9c3f38, 0xd8b9a0], floor: ['muscle', 0x9c3f38, 0xd8b9a0], muscle: ['muscle', 0x9c3f38, 0xd8b9a0], diaph: ['muscle', 0x9c3f38, 0xd8b9a0], mouthm: ['muscle', 0xa3483f, 0xd8b9a0], heart: ['muscle', 0x8a2f2a, 0x4a0f12],
     gut: ['hollow', 0xd9938c, 0x5a2326], gb: ['hollow', 0x7d9a45, 0x33501a], blad: ['hollow', 0xd8b0a0, 0xb9a040], liver: ['organ', 0x7c2f24, 0x4a1a16], spleen: ['organ', 0x5a2238, 0x3a1424], kid: ['organ', 0x8a3a2c, 0xc98a6a], adr: ['organ', 0xd8a24a, 0x7a4a2a],
     panc: ['lob', 0xe0b98c, 0xb98a5a], art: ['hollow', 0xe0b0a0, 0x8a0f14], vein: ['hollow', 0x8a90c0, 0x3a1038], portal: ['hollow', 0xa98ab8, 0x3a1038], pduct: ['hollow', 0xf2d27a, 0x8a6a20],
@@ -31,6 +31,9 @@
         '  else if (ccK < 2.5) { rim = 1.0 - smoothstep(0.0, 0.25, th); float c = ccC(uv * 3.2); col = mix(ccA * 1.12, ccA * 0.74, smoothstep(0.15, 0.6, c)) * (0.9 + 0.2 * ccN(uv * 16.0)); col = mix(col, ccB, smoothstep(0.62, 0.72, c) * 0.55); col = mix(col, ccB, rim * 0.6); }',
         '  else if (ccK < 3.5) { rim = 1.0 - smoothstep(0.1, 0.3, th); float c = ccC(uv * 2.6); col = mix(ccA * 1.06, ccA * 0.8, smoothstep(0.5, 0.74, c)); col = mix(col, ccB, rim); }',
         '  else if (ccK < 4.5) { rim = 1.0 - smoothstep(0.18, 0.5, th); col = mix(ccB * (0.75 + 0.4 * ccF(uv * 3.0)), ccA * (0.9 + 0.2 * ccN(uv * 8.0)), rim); }',
+        '  else if (ccK > 5.5) { rim = 1.0 - smoothstep(0.0, 0.16, th); float c = ccC(uv * 5.5), g = ccC(uv * 1.15 + 3.7);',          // lung: a fine sponge with cut airways and vessels
+        '    col = ccA * (0.86 + 0.26 * ccF(uv * 1.7)) * (0.94 + 0.12 * ccN(uv * 14.0)); col = mix(col, ccB, smoothstep(0.34, 0.16, c) * 0.62);',
+        '    float q = ccH(floor(uv * 1.15 + 3.7)); col = mix(col, mix(vec3(0.80, 0.62, 0.56), vec3(0.42, 0.05, 0.06), step(0.5, q)), smoothstep(0.17, 0.14, g)); col = mix(col, vec3(0.10, 0.02, 0.03), smoothstep(0.115, 0.085, g)); col = mix(col, ccA * 0.8, rim * 0.6); }',
         '  else { rim = 1.0 - smoothstep(0.0, 0.3, th); float c = ccC(uv * 3.6); col = mix(ccA * 1.06, ccB, smoothstep(0.55, 0.8, c)) * (0.92 + 0.14 * ccN(uv * 12.0)); col = mix(col, ccB * 0.9, rim * 0.5); }',
         '  vec3 v = -rd; float s = sign(dot(n, v)); float ndv = abs(dot(n, v)); col *= 0.7 + 0.3 * ndv;',
         '  vec3 hv = normalize(normalize(v + vec3(0.25, 0.6, 0.2)) + v); col += pow(max(dot(hv, n * s), 0.0), 42.0) * 0.16 * ccReal * (0.6 + 0.8 * ccN(uv * 7.0));'].join('\n');
@@ -60,11 +63,13 @@
     return ['organ', col, d];
   }
   function planeOf(m) { var mp = m.material.clippingPlanes; return (mp && mp.length === 1 && mp[0]) || (X.renderer.clippingPlanes.length === 1 && X.renderer.clippingPlanes[0]) || null; }
+  // drawn solid now? (real3d.js shows a body solid that its simulator draws as thin glass)
+  function solid(a) { return !(a.transparent && a.opacity < 0.3) || !!(window.Real3D && window.Real3D.solid && window.Real3D.solid(a)); }
   function eligible(m) {
     if (!m.isMesh || m.isInstancedMesh || m.isSkinnedMesh || m.userData.cutcap || Array.isArray(m.material)) return false;
     var a = m.material; if (!a || a.visible === false || a.colorWrite === false || a.wireframe) return false;
     if (a.side === T.BackSide || (a.side === T.DoubleSide && !(m.userData.part && /muscle|bone|cartilage|skin/.test(m.userData.part.c || '') && !a.userData.noCap)) || a.isMeshBasicMaterial || a.isShaderMaterial || a.isMeshDepthMaterial || a.isLineBasicMaterial) return false;
-    if (a.transparent && a.opacity < 0.3) return false;
+    if (!solid(a)) return false;
     if (m.userData.x3d && (m.userData.x3d.holder || (m.userData.x3d.it && m.userData.x3d.it.type === 'sheet'))) return false;
     var g = m.geometry; if (!g || !g.attributes || !g.attributes.position || g.attributes.position.count < 24) return false;
     return true;
@@ -91,7 +96,7 @@
     X.scene.traverse(function (m) {
       if (!m.isMesh || m.userData.cutcap) return;
       var a0 = m.material;
-      if (on && a0 && !Array.isArray(a0) && a0.side === T.DoubleSide && m.userData.part && !a0.userData._capW && (a0.isMeshStandardMaterial || a0.isMeshPhysicalMaterial) && !(a0.transparent && a0.opacity < 0.3) && !/muscle|bone|cartilage|skin|lung|perit/.test(m.userData.part.c || '') && planeOf(m)) { var k0 = kindOf(m); if (k0) wrap(a0, k0); else a0.userData._capW = 1; }
+      if (on && a0 && !Array.isArray(a0) && a0.side === T.DoubleSide && m.userData.part && !a0.userData._capW && (a0.isMeshStandardMaterial || a0.isMeshPhysicalMaterial) && solid(a0) && (!/muscle|bone|cartilage|skin|lung|perit|diaph/.test(m.userData.part.c || '') || m.userData.part.c === 'lung' && window.Real3D && window.Real3D.solid && window.Real3D.solid(a0)) && planeOf(m)) { var k0 = kindOf(m); if (k0) wrap(a0, k0); else a0.userData._capW = 1; }
       if (a0 && a0.userData && a0.userData._capW && planeOf(m)) found = found || planeOf(m);
       var cap = m.userData._cap, pl = on && eligible(m) ? planeOf(m) : null;
       if (pl) { found = found || pl; if (!cap) { var k = kindOf(m); if (!k) { m.userData._cap = cap = false; } else { var late = m.material.side === T.DoubleSide; cap = new T.Mesh(m.geometry, matFor(k[0], k[1], k[2], late)); cap.userData.cutcap = true; cap.raycast = function () {}; cap.matrixAutoUpdate = false; cap.frustumCulled = m.frustumCulled; cap.renderOrder = late ? (m.renderOrder || 0) + 0.01 : -1; m.add(cap); m.userData._cap = cap; CAPS.push(cap);
