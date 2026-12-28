@@ -94,9 +94,9 @@ function build(c) {
   if (l) {
     const others = (c.les || []).filter(x => x !== l && S.vk[x.v]).map(x => `${leg(x) ? 'widened vein' : {sten:'narrowing', occl:'block', clot:'clot', aneur:'aneurysm', dissect:'dissection', spasm:'spasm', bleed:'bleeding', compress:'compression', comp:'compression', rev:'reversed flow'}[x.t] || x.t} in the ${short(S.vk[x.v].name).toLowerCase()}`);
     st.push({k:'where', t:'Where the problem is', txt:`The main problem is in the ${esc(ob.name.toLowerCase())}.` + (others.length > 4 ? ` The same happens in ${others.length} other vessels.` : others.length ? ` Also: ${esc(others.join('; '))}.` : '') + ' The route shows how blood gets there' + (kind === 'a' ? ' from the heart.' : ' and back to the heart.'), anim:'route', l, cam:'lesion'});
-    st.push({k:'mech', t:'What is going wrong', txt:c.mech || (leg(l) ? MECH.varix : MECH[ty]) || MECH.occl, scene:c.scene, list:(c.find || []).slice(0, 1), anim:'vessel', type:ty, kind, l, grow:true, cam:'lesion'});
+    st.push({k:'mech', t:'What is going wrong', txt:c.mech || window.VMECH?.[c.id]?.m || (leg(l) ? MECH.varix : MECH[ty]) || MECH.occl, scene:c.scene, list:(c.find || []).slice(0, 1), anim:'vessel', type:ty, kind, l, grow:true, cam:'lesion'});
     const dk = downKind(c, l);
-    st.push({k:'down', t:'What it does downstream', txt:c.down || DOWN[dk], scene:c.scene, list:(c.find || []).slice(1, 3), anim:'down', dk, l, cam:'pulse'});
+    st.push({k:'down', t:'What it does downstream', txt:c.down || window.VMECH?.[c.id]?.d || DOWN[dk], scene:c.scene, list:(c.find || []).slice(1, 3), anim:'down', dk, l, cam:'pulse'});
   }
   st.push({k:'exam', t:'At the bedside', list:(c.find || []).slice(l ? 3 : 0).concat(c.find && c.find.length <= 3 ? c.find.slice(-1) : []), txt:'Pulses on both sides, with the Doppler trace of the most affected one next to the normal side.', anim:'pulses', cam:'pulse', diff:/(different|unequal|lower|higher)[^.;]*(BP|pressure)|(BP|pressure)[^.;]*(differ|unequal|lower in|higher in)/i.test((c.find || []).join('; '))});
   { const q = {k:'tests', t:'Tests', l, list:c.dx || [], anim:'test', mod:pickModality((c.dx || []).join(' '), ob, ty), type:ty, kind, cam:'lesion'};
