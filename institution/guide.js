@@ -117,7 +117,7 @@ window.GuideCase = (() => {
       const c = S().cells.find(x => x.ref === ref), tail = c.tx && c.tx[2];
       c.steps.forEach(([t, d], i) => push({ kind: 'step', tag: `${c.lv === 'Cell' ? 'Inside the cells' : c.lv === 'Tissue' ? 'Inside the tissue' : 'The organ, cut open'}, step ${i + 1} of ${c.steps.length}`, title: t, html: d, src: c.src, show: [['Close-up', { s: ref, step: i }], [C.view, { g: spot(i), m: '3d' }]] }, i === 0 ? stage : null)); stage = null;
       if (tail) push({ kind: 'step', tag: 'What treatment changes here', title: c.tx[0], html: tail, show: [['With treatment', { s: ref, step: c.steps.length - 1, tx: 1 }], ['Without', { s: ref, step: c.steps.length - 1 }]] });
-      const n = K().seq[ref]; if (n) push({ ...orderOf(c.steps.map(x => cap(x[0].replace(/\s*\([^)]*\)/, '').replace(/^(day|week|month|next week|in some|phase)[^:]*: /i, ''))), 'Put what you just saw in order', 'How it happens', n), shows: c.steps.slice(0, n).map((_, i) => ({ s: ref, step: i })) });
+      const n = K().seq[ref]; if (n) push({ ...orderOf(c.steps.map(x => cap(x[0].replace(/\s*\([^)]*\)/, '').replace(/^(day|week|month|next week|in some|phase)[^:]*: /i, ''))), `Put what you just saw in order: ${low(cap(c.t))}`, 'How it happens', n), shows: c.steps.slice(0, n).map((_, i) => ({ s: ref, step: i })) });
     }
     let st2 = 'In this patient';
     for (const [s, i] of by(['cause', 'organ', 'body'])) { push(card(s, i, s.kind === 'cause' ? '3d' : 'pic'), st2); st2 = null; }

@@ -27,10 +27,9 @@ window.CLS = (() => {
     if (s.kind === 'case') return `/institution/case.html?case=${encodeURIComponent(s.ref)}&${w}`;
     if (s.kind === 'quiz') return `/welcome/quiz?${w}`;
     if (s.kind === 'sim') return `/${s.ref}/?${w}`;
-    const [sim, id] = s.ref.split(':');
-    return sim === 'musculoskeletal' ? `/${sim}/?${w}#${encodeURIComponent(id)}` : `/${sim}/?case=${encodeURIComponent(id)}&${w}`;
+    return `/institution/case.html?guide=${encodeURIComponent(s.ref).replace('%3A', ':')}&${w}`;   // one case of a simulator, played as a guided lesson
   };
-  const kind = s => s.kind === 'case' ? 'Case with questions' : s.kind === 'sim' ? 'Simulator' : s.kind === 'simcase' ? 'Case' : `${s.n} questions`;
+  const kind = s => s.kind === 'case' ? 'Case with questions' : s.kind === 'sim' ? 'Simulator' : s.kind === 'simcase' ? 'Guided lesson' : `${s.n} questions`;
   const note = s => kind(s) + (s.mins ? `, ${s.mins} min` : '');
 
   const time = sec => sec < 60 ? (sec ? 'Under 1 min' : 'None yet') : sec < 3600 ? Math.round(sec / 60) + ' min' : `${Math.floor(sec / 3600)} h ${Math.round(sec % 3600 / 60)} min`;

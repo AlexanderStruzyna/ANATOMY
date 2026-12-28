@@ -28,9 +28,11 @@
     if (!w?.detail) return [];
     if (s.kind === 'case') { const a = asks(s); return (w.detail.q || []).filter(x => a[x[0]]).map(x => ({ key: x[0], topic: a[x[0]].topic, right: x[1] === a[x[0]].answer, pick: x[1] })); }
     if (s.kind === 'quiz') { const b = banks[s.ref] || []; return (w.detail.a || []).filter(x => b[x[0]]).map(x => ({ key: x[0], topic: b[x[0]][0], right: x[1] === 0, pick: x[1] })); }
+    // a guided lesson sends its questions in words: [topic, right the first time, question, what was chosen first, best answer, tries, seconds]
+    if (s.kind === 'simcase') return (w.detail.g || []).map(x => ({ key: x[2], topic: x[0], right: x[1] === 1, pick: x[1] === 1 ? x[4] || 'All in the right order' : x[3] || 'Another answer', best: x[4] || 'All in the right order' }));
     return [];
   };
-  const question = (s, key) => s.kind === 'case' ? { text: asks(s)[key].q, options: asks(s)[key].options.map(o => o[0]), best: asks(s)[key].answer } : { text: banks[s.ref][key][1], options: banks[s.ref][key][2], best: 0 };
+  const question = (s, key, x) => s.kind === 'simcase' ? { text: key, options: [...new Set([x[3], ...Object.keys(x[2])])], best: 0 } : s.kind === 'case' ? { text: asks(s)[key].q, options: asks(s)[key].options.map(o => o[0]), best: asks(s)[key].answer } : { text: banks[s.ref][key][1], options: banks[s.ref][key][2], best: 0 };
 
   const people = R.people.filter(p => !cls || cls.people.includes(p.id)), steps = M.steps, n = people.length;
   const fin = (p, s) => !!p.work[s.id]?.finishedAt, count = p => steps.filter(s => fin(p, s)).length, all = p => steps.length > 0 && count(p) === steps.length;
@@ -42,7 +44,7 @@
   const median = list => { const a = [...list].sort((x, y) => x - y); return a.length ? a.length % 2 ? a[(a.length - 1) / 2] : Math.round((a[a.length / 2 - 1] + a[a.length / 2]) / 2) : 0; };
   // topics: the last quiz replaces the first quiz for a person who has finished both
   const topicsOf = (p, only) => { const t = new Map();
-    for (const s of only || steps) { if (!only && s.set === 'first' && q2 && fin(p, q2)) continue; for (const a of answers(s, p.work[s.id])) { const k = !only && s.kind === 'case' ? `${s.name}: ${a.topic.toLowerCase()}` : a.topic, x = t.get(k) || [0, 0]; x[1]++; if (a.right) x[0]++; t.set(k, x); } }
+    for (const s of only || steps) { if (!only && s.set === 'first' && q2 && fin(p, q2)) continue; for (const a of answers(s, p.work[s.id])) { const k = !only && (s.kind === 'case' || s.kind === 'simcase') ? `${s.name}: ${a.topic.toLowerCase()}` : a.topic, x = t.get(k) || [0, 0]; x[1]++; if (a.right) x[0]++; t.set(k, x); } }
     return t; };
   const add = (into, t) => { for (const [k, [r, a]] of t) { const x = into.get(k) || [0, 0]; x[0] += r; x[1] += a; into.set(k, x); } return into; };
   const lowest = t => [...t].map(([k, [r, a]]) => [k, pct(r, a)]).sort((a, b) => a[1] - b[1]);
@@ -88,9 +90,9 @@
     $('#h1').textContent = s.name; picks.hidden = true;
     const ws = people.map(p => [p, p.work[s.id]]).filter(x => x[1]), f = ws.filter(x => x[1].finishedAt), mid = median(ws.map(x => x[1].seconds));
     const each = new Map();   // question -> [right first, asked, {option: times chosen first}]
-    for (const [, w] of ws) for (const a of answers(s, w)) { const x = each.get(a.key) || [0, 0, {}]; x[1]++; if (a.right) x[0]++; x[2][a.pick] = (x[2][a.pick] || 0) + 1; each.set(a.key, x); }
-    const worst = [...each].sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1])[0], Q = worst && question(s, worst[0]);
-    const firstPick = w => { const a = worst && answers(s, w).find(x => x.key === worst[0]); return a ? Q.options[a.pick] : 'No answer yet'; };
+    for (const [, w] of ws) for (const a of answers(s, w)) { const x = each.get(a.key) || [0, 0, {}]; x[1]++; if (a.right) x[0]++; x[2][a.pick] = (x[2][a.pick] || 0) + 1; if (a.best) x[3] = a.best; each.set(a.key, x); }
+    const worst = [...each].sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1])[0], Q = worst && question(s, worst[0], worst[1]), opt = i => s.kind === 'simcase' ? Q.options[i] : i, asked = s.kind !== 'sim';
+    const firstPick = w => { const a = worst && answers(s, w).find(x => x.key === worst[0]); return a ? s.kind === 'simcase' ? a.pick : Q.options[a.pick] : 'No answer yet'; };
     const stepTopics = lowest(people.reduce((t, p) => add(t, topicsOf(p, [s])), new Map()));
     body.append(
       el('div', { class: 'row' }, el('a', { class: 'quiet', href: link({ module: M.id }) }, `All results for ${M.name}`)),
@@ -98,11 +100,11 @@
       el('p', { class: 'muted' }, `${kind(s)}. Time counts only while the step is open and in use: it pauses after 2 idle minutes.`),
       worst ? el('div', { class: 'two' },
         el('section', { class: 'card' }, el('h2', {}, 'Most missed question'), el('p', {}, el('b', {}, Q.text)), el('p', {}, `${worst[1][0]} of ${worst[1][1]} got it right the first time.`),
-          el('h3', {}, 'What they chose first'), el('ul', { class: 'split' }, ...Q.options.map((o, i) => el('li', { class: i === Q.best ? 'best' : null }, el('span', {}, o + (i === Q.best ? ' (best answer)' : '')), el('b', { class: 'num' }, String(worst[1][2][i] || 0)))))),
+          el('h3', {}, 'What they chose first'), el('ul', { class: 'split' }, ...Q.options.map((o, i) => el('li', { class: i === Q.best ? 'best' : null }, el('span', {}, o + (i === Q.best ? ' (best answer)' : '')), el('b', { class: 'num' }, String(worst[1][2][opt(i)] || 0)))))),
         el('section', { class: 'card' }, el('h2', {}, 'Topics in this step'), stepTopics.length ? [bars(stepTopics.slice(0, 8)), none('First answers that were right, lowest first.')] : none('No answers yet.'))) : null,
-      el('section', { class: 'card' }, el('h2', {}, 'Students'), n ? table(['Student', 'Finished', 'Time spent', 'Times opened', ...(s.kind === 'case' || s.kind === 'quiz' ? ['Questions right', 'First answer to the most missed'] : [])], people.map(p => {
+      el('section', { class: 'card' }, el('h2', {}, 'Students'), n ? table(['Student', 'Finished', 'Time spent', 'Times opened', ...(asked ? ['Questions right', 'First answer to the most missed'] : [])], people.map(p => {
         const w = p.work[s.id];
-        return [person(p), w?.finishedAt ? when(w.finishedAt) : w ? 'Started' : 'Not started', time(w?.seconds || 0), String(w?.tries || 0), ...(s.kind === 'case' || s.kind === 'quiz' ? [w?.finishedAt && w.total ? `${w.score} of ${w.total}` : 'None yet', w ? firstPick(w) : 'No answer yet'] : [])];
+        return [person(p), w?.finishedAt ? when(w.finishedAt) : w ? 'Started' : 'Not started', time(w?.seconds || 0), String(w?.tries || 0), ...(asked ? [w?.finishedAt && w.total ? `${w.score} of ${w.total}` : 'None yet', w ? firstPick(w) : 'No answer yet'] : [])];
       })) : none(cls ? 'This module is not assigned to anyone in this class.' : 'This module is not assigned to anyone yet.')));
   }
 })();

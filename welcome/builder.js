@@ -22,7 +22,7 @@
     const steps = list.split(' ').map(r => r === 'sim' ? { kind: 'sim', ref: sim, name: `Explore ${SIMS[sim][1]} in 3D`, mins: 10 }
       : /^q\d0$/.test(r) ? { kind: 'quiz', ref: sim, name: `Practice quiz: ${SIMS[sim][0]}`, set: 'practice', n: +r.slice(1), mins: +r.slice(1) }
         : r[0] === '@' ? { kind: 'case', ref: r.slice(1), name: window.SCHOOL_CASES[r.slice(1)].name, mins: 20 }
-          : { kind: 'simcase', ref: sim + ':' + r, name: (window.CASEINDEX[sim].find(c => c[0] === r) || [r, r])[1].slice(0, 200), mins: 10 });
+          : { kind: 'simcase', ref: sim + ':' + r, name: (window.CASEINDEX[sim].find(c => c[0] === r) || [r, r])[1].slice(0, 200), mins: 15 });
     return { name, category: SIMS[sim][0], goal, steps };
   }
   async function suggest() {
@@ -133,13 +133,13 @@
     $('#preview').addEventListener('click', async () => { if (!$('#form').reportValidity()) return; if ((dirty || !id) && !await save()) return; location.href = 'classes?preview=' + id; });
 
     // ---------- what can be added ----------
-    const KINDS = [['', 'Everything'], ['case', 'Cases with questions'], ['sim', 'Simulators'], ['quiz', 'Quizzes'], ['simcase', 'Simulator cases']];
+    const KINDS = [['', 'Everything'], ['case', 'Cases with questions'], ['sim', 'Simulators'], ['quiz', 'Quizzes'], ['simcase', 'Guided lessons']];
     let kindNow = '', cat = [], many = 12;
     if (!start) try { await names(); } catch { fail('The list of cases did not load. Reload the page.'); }
     for (const [ref, c] of Object.entries(window.SCHOOL_CASES || {})) cat.push({ kind: 'case', ref, name: c.name, category: c.category, about: c.first ? 'Lesson on the healthy organ, with questions' : `Case with questions. Students are not told the diagnosis: ${c.diagnosis}` });
     for (const [ref, [c, what]] of Object.entries(SIMS)) cat.push({ kind: 'sim', ref, name: `Explore ${what} in 3D`, category: c, about: 'Simulator, free exploring' });
     for (const [ref, [c, what]] of Object.entries(SIMS)) cat.push({ kind: 'quiz', ref, name: `Quiz on ${what}`, category: c, about: 'First, last or practice quiz with 10, 20 or 30 questions' });
-    for (const [sim, cases] of Object.entries(window.CASEINDEX || {})) if (SIMS[sim]) for (const [cid, name] of cases) cat.push({ kind: 'simcase', ref: sim + ':' + cid, name, category: SIMS[sim][0], about: 'Case in the simulator' });
+    for (const [sim, cases] of Object.entries(window.CASEINDEX || {})) if (SIMS[sim]) for (const [cid, name] of cases) cat.push({ kind: 'simcase', ref: sim + ':' + cid, name, category: SIMS[sim][0], about: 'Step by step lesson on this case, with 3D at every step and questions' });
     for (const c of cat) c.words = (c.name + ' ' + c.category + ' ' + c.about).toLowerCase();
     $('#incat').append(el('option', { value: '' }, 'Any category'), ...CATS.map(c => el('option', { value: c }, c)));
     $('#incat').value = (m || start || { category: '' }).category;
