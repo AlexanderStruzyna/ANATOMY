@@ -8,7 +8,7 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=646';
+import {OrbitControls} from './OrbitControls.js?v=660';
 export {THREE};
 
 export const S = {parts:[], byId:{}, glands:{}, lines:{}, anchors:{}, layer:{}, listeners:{}, see:2, sex:'m', t:0, flows:[], labelsOn:true, focus:false, state:{}};
@@ -42,7 +42,7 @@ float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
 float fbm(vec3 p){ return vn(p)*0.5+vn(p*2.03+3.1)*0.3+vn(p*4.07+7.7)*0.2; }`;
 // tissue texture by kind: lobulated glands, gyri-like brain, mottled liver, trabecular bone
 const TEX = {
-  skin:'float n=fbm(vW*2.2); diffuseColor.rgb*=0.93+0.1*n;',
+  skin:'\n#ifdef R3D_TONE\nfloat n=0.5;\n#else\nfloat n=fbm(vW*2.2);\n#endif\ndiffuseColor.rgb*=0.93+0.1*n;',
   bone:'float g=fbm(vW*4.0); diffuseColor.rgb*=0.9+0.14*g;',
   organ:'float n=fbm(vW*3.0); diffuseColor.rgb*=0.84+0.26*n;',
   gland:'float lob=1.0-abs(fbm(vW*9.0)*2.0-1.0); float n=fbm(vW*22.0); diffuseColor.rgb*=0.78+0.22*smoothstep(0.2,0.9,lob)+0.12*n; float vs=abs(fbm(vW*4.0+2.3)-0.5); diffuseColor.rgb=mix(diffuseColor.rgb, vec3(0.42,0.06,0.07), smoothstep(0.035,0.0,vs)*0.6); float vs2=abs(fbm(vW*9.0+7.1)-0.5); diffuseColor.rgb=mix(diffuseColor.rgb, vec3(0.5,0.1,0.1), smoothstep(0.02,0.0,vs2)*0.35);',
@@ -78,7 +78,7 @@ function mats() {
   MAT.deep = phys({color:0xcf9aa6, roughness:0.5, transparent:true, opacity:0.55, depthWrite:false}, 'brain');
   MAT.csf = new THREE.MeshPhysicalMaterial({color:0x7fc3e6, roughness:0.2, transparent:true, opacity:0.35, depthWrite:false});
   MAT.nerve = new THREE.MeshPhysicalMaterial({color:0xf2e08a, roughness:0.4, clearcoat:0.4});
-  MAT.lung = new THREE.MeshPhysicalMaterial({color:0xe8a0a8, roughness:0.6, transparent:true, opacity:0.14, depthWrite:false, side:THREE.DoubleSide});
+  MAT.lung = new THREE.MeshPhysicalMaterial({color:0xc67c7c, roughness:0.6, transparent:true, opacity:0.14, depthWrite:false, side:THREE.DoubleSide});
   MAT.organ = phys({color:0xffffff, roughness:0.45, clearcoat:0.35, transparent:true, opacity:0.55, depthWrite:false}, 'organ');
   MAT.gut = phys({color:0xd9a08a, roughness:0.5, clearcoat:0.3, transparent:true, opacity:0.22, depthWrite:false}, 'organ');
   MAT.uro = phys({color:0xd8b04a, roughness:0.4, clearcoat:0.4, transparent:true, opacity:0.5, depthWrite:false}, 'organ');
@@ -103,7 +103,7 @@ const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', eye:'bone', muscle:'mus
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=646').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=660').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -142,7 +142,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=1')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=646')).unpackMesh('endo.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=660')).unpackMesh('endo.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('endo.bin?v=1'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }

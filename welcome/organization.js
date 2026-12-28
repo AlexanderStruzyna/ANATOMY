@@ -1,4 +1,4 @@
-// The Organization page: the person's institution, name and ID, and signing out. Admins have their own page, people.html, which uses the sign-out part.
+// The Organization page: the person's institution, name and ID, and signing out. The same page for everyone. The EVBOhealth admin page (admin.html) uses the sign-out part.
 (() => {
   const $ = s => document.querySelector(s);
   const call = (path, method, body) => fetch(path, { method, headers: method === 'GET' ? {} : { 'content-type': 'application/json' }, body: method === 'GET' ? undefined : JSON.stringify(body || {}) });
@@ -13,6 +13,7 @@
     if (r.status === 401) return location.replace('/welcome/');
     const d = await r.json(); $('#who').textContent = d.email;
     if (!$('#me')) return;
+    $('#del').hidden = d.role === 'admin';   // an admin can only be removed by another admin
     const o = d.org, day = o?.endsOn && new Date(...o.endsOn.split('-').map((x, i) => x - (i === 1))).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
     $('#oname').textContent = o ? o.name : 'No organization yet';
     $('#about').textContent = o ? `You are ${d.staff ? 'an instructor' : 'a student'} here${d.classes.length ? ', in ' + d.classes.join(' and ') : ''}.` + (day ? ` Your access lasts through ${day}.` : '') : 'Your email is not linked to an institution. Every simulator is open for you to use on your own.';

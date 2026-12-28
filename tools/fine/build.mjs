@@ -1,0 +1,103 @@
+// Builds /fine: detailed body shapes for all simulators (read by fine3d.js), from the original BodyParts3D meshes.
+//   git clone --depth 1 https://github.com/Kevin-Mattheus-Moerman/BodyParts3D <folder>      (1.8 GB, CC BY-SA 2.1 JP)
+//   python3 tools/fine/outer.py <folder>                    which triangles of the skin can be seen (the rest is its inner wall)
+//   cd tools && npm i meshoptimizer@1.3.0 && node fine/build.mjs <folder>                   (about a minute and a half)
+// The simulators' own shapes (heart.bin, renal.bin ...) were cut down hard to load fast: muscles keep 1 in 48 of the original
+// triangles, and with them went the muscle bundles, the face and the fine marks on bones. Here every original is reduced only as
+// far as ERR allows (cm between the reduced and the original surface), and once more, MID times as far, for the view from a little
+// farther away: a second list of triangles over the same points. Nothing in the simulators has to change: fine/<sim>.json
+// tells which detailed shape belongs to which of the simulator's shapes (number of points and triangles, and where it lies).
+import {MeshoptSimplifier as S, MeshoptEncoder as E} from 'meshoptimizer';
+import fs from 'fs'; import os from 'os'; import path from 'path'; import url from 'url'; import vm from 'vm'; import zlib from 'zlib'; import {spawn} from 'child_process';
+const here = path.dirname(url.fileURLToPath(import.meta.url)), root = path.join(here, '..', '..'), out = path.join(root, 'fine');
+const [src, job] = process.argv.slice(2), STL = path.join(src || '', 'assets/BodyParts3D_data/stl/'), TMP = path.join(os.tmpdir(), 'anatomy-fine'), JOBS = 4;
+if (!src || !fs.existsSync(STL)) { console.log('usage: node fine/build.mjs <BodyParts3D folder>'); process.exit(1); }
+fs.mkdirSync(TMP, {recursive: true}); await S.ready; await E.ready;
+vm.runInThisContext(fs.readFileSync(path.join(here, 'worker-src.js'), 'utf8')); const {normals, near} = globalThis.FineShapes;
+
+// the simulators, their shape file, and where their body stands (cm) against the original: x = X / 10, y = Z / 10, z = -Y / 10
+const SIMS = {digestive: ['gi.bin'], renal: ['renal.bin'], vascular: ['vasc.bin'], endocrine: ['endo.bin'], musculoskeletal: ['body.bin'], 'nervous-system': ['ns.bin'], reproductive: ['repro.bin'], lungs: ['lungs.bin', [0, -124, -10.6]], heart: ['heart.bin', [-2, -123.7, -12.2]]};
+const ERR = {skin: 0.008, muscle: 0.012, bone: 0.008, brain: 0.01, gut: 0.01, other: 0.008}, MID = 2.5, INNER = 0.25, NORMAL = 0.02;     // NORMAL: cm that a normal turned by 1 counts
+const FAMILY = {wall: 'muscle', mouthm: 'muscle', muscle: 'muscle', floor: 'muscle', abd: 'muscle', acc: 'muscle', icm: 'muscle', diaph: 'muscle', connective: 'muscle', lig: 'muscle', skin: 'skin', bone: 'bone', cartilage: 'bone', cart: 'bone', cart2: 'bone', rib: 'bone', vert: 'bone', tooth: 'bone',
+  gyr: 'brain', wm: 'brain', bs: 'brain', cbl: 'brain', brain: 'brain', deep: 'brain', vent: 'brain', csf: 'brain', cn2: 'brain', gut: 'gut', bowel: 'gut'};
+const MIN_GAIN = 0.012, SIZE = 190e3;                     // a light shape that is this close to the original (cm) stays; bytes in a file
+
+function readSim(sim) {                                  // the light shapes of a simulator, in its own space
+  let meta = JSON.parse(fs.readFileSync(path.join(root, sim, 'meta.json'))), layout = 0; const msk = sim === 'musculoskeletal';
+  if (!Array.isArray(meta)) { meta = meta.parts; layout = 1; } else if ('w' in meta[0]) layout = 2;
+  const buf = fs.readFileSync(path.join(root, sim, SIMS[sim][0])), ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length), al = x => (x + 3) & ~3; let off = 0;
+  return meta.map(m => {
+    const q = new Uint16Array(ab.slice(off, off + m.v * 6)); off += m.v * 6; if (layout === 2) off = al(off);
+    const w = m.w ? 4 : 2, i = Uint32Array.from(w === 4 ? new Uint32Array(ab.slice(off, off + m.t * 12)) : new Uint16Array(ab.slice(off, off + m.t * 6))); off += m.t * 3 * w; if (layout === 2) off = al(off);
+    if (m.a) { off += m.v * m.a; if (layout === 1 && off % 2) off++; if (layout === 2) off = al(off); }
+    const p = new Float32Array(m.v * 3); for (let k = 0; k < m.v; k++) { const c = [0, 1, 2].map(j => m.lo[j] + q[k * 3 + j] * (m.hi[j] - m.lo[j]) / 65535); if (msk) { p[k * 3] = c[0] * 0.1; p[k * 3 + 1] = c[2] * 0.1; p[k * 3 + 2] = -c[1] * 0.1; } else p.set(c, k * 3); }
+    return {id: m.id, n: m.n, c: m.c, v: m.v, t: m.t, p, i};
+  });
+}
+function box(p) { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let k = 0; k < p.length; k += 3) for (let j = 0; j < 3; j++) { lo[j] = Math.min(lo[j], p[k + j]); hi[j] = Math.max(hi[j], p[k + j]); } return [lo, hi]; }
+function readSTL(id) {                                   // the original, with its corners joined, in the simulators' space
+  const b = fs.readFileSync(STL + id + '.stl'), n = b.readUInt32LE(80), dv = new DataView(b.buffer, b.byteOffset), M = new Map(), P = [], I = new Uint32Array(n * 3), T = new Uint32Array(n); let w = 0;
+  for (let t = 0; t < n; t++) {
+    const q = []; for (let k = 0; k < 3; k++) { const o = 96 + t * 50 + k * 12, x = dv.getFloat32(o, true), y = dv.getFloat32(o + 4, true), z = dv.getFloat32(o + 8, true), s = x + ',' + y + ',' + z; let i = M.get(s); if (i === undefined) { i = P.length / 3; M.set(s, i); P.push(x * 0.1, z * 0.1, -y * 0.1); } q.push(i); }
+    if (q[0] !== q[1] && q[1] !== q[2] && q[0] !== q[2]) { I.set(q, w * 3); T[w++] = t; }
+  }
+  return {p: new Float32Array(P), i: I.slice(0, w * 3), t: T.slice(0, w)};
+}
+function pieces(I, nv, least) {                          // without loose crumbs of fewer than `least` triangles
+  const up = Int32Array.from({length: nv}, (_, i) => i), find = a => { while (up[a] !== a) a = up[a] = up[up[a]]; return a; }, n = new Map();
+  for (let t = 0; t < I.length; t += 3) { const a = find(I[t]); up[find(I[t + 1])] = a; up[find(I[t + 2])] = a; }
+  for (let t = 0; t < I.length; t += 3) { const a = find(I[t]); n.set(a, (n.get(a) || 0) + 1); }
+  return I.filter((_, k) => n.get(find(I[k - k % 3])) >= least);
+}
+function order(I) {                                      // triangles of the lighter list, in the order of their points
+  const T = Array.from({length: I.length / 3}, (_, t) => t), k = t => Math.min(I[t * 3], I[t * 3 + 1], I[t * 3 + 2]); T.sort((a, b) => k(a) - k(b)); const O = new Uint32Array(I.length); T.forEach((t, i) => O.set(I.subarray(t * 3, t * 3 + 3), i * 3)); return O;
+}
+function reduce(m, I, err, border) { return S.simplifyWithAttributes(I.slice(), m.p, 3, m.n, 3, [NORMAL, NORMAL, NORMAL], null, 0, err, border ? ['ErrorAbsolute', 'LockBorder'] : ['ErrorAbsolute'])[0]; }
+
+const USE = {}, CLASS = {};                              // original -> the light shapes made from it
+for (const sim in SIMS) for (const s of readSim(sim)) if (fs.existsSync(STL + s.id + '.stl')) { (USE[s.id] ||= []).push(Object.assign(s, {sim})); CLASS[s.id] ||= FAMILY[s.c] || 'other'; }
+const ids = Object.keys(USE).sort((a, b) => fs.statSync(STL + b + '.stl').size - fs.statSync(STL + a + '.stl').size);
+if (job !== undefined) {                                 // one of the helpers: every JOBS-th shape
+  for (let k = +job; k < ids.length; k += JOBS) {
+    const id = ids[k], m = readSTL(id), fam = CLASS[id]; m.n = normals(m.p, m.i); let I;
+    if (fam === 'skin') {
+      const seen = fs.readFileSync(path.join(TMP, 'outer.bin')), O = [], N = []; for (let t = 0; t < m.t.length; t++) (seen[m.t[t]] ? O : N).push(m.i[t * 3], m.i[t * 3 + 1], m.i[t * 3 + 2]);
+      const a = reduce(m, new Uint32Array(O), ERR.skin, true), b = reduce(m, new Uint32Array(N), INNER, true); I = new Uint32Array(a.length + b.length); I.set(a); I.set(b, a.length); console.log('skin: seen', a.length / 3, 'inner wall', b.length / 3);
+    } else I = reduce(m, USE[id].some(s => s.c === 'lobe') ? pieces(m.i, m.p.length / 3, 300) : m.i, ERR[fam]);
+    let J = reduce(m, I, ERR[fam] * MID); if (J.length > I.length * 0.8) J = new Uint32Array(0);
+    const [map, nv] = E.reorderMesh(I, true, true), P = new Float32Array(nv * 3); for (let i = 0; i < map.length; i++) if (map[i] !== 0xffffffff) P.set(m.p.subarray(i * 3, i * 3 + 3), map[i] * 3);
+    J = order(J.map(i => map[i]));
+    const [lo, hi] = box(P), step = Math.max((hi[0] - lo[0]) / 65535, (hi[1] - lo[1]) / 65535, (hi[2] - lo[2]) / 65535, 0.0012), q = new Uint16Array(nv * 4); for (let i = 0; i < nv; i++) for (let j = 0; j < 3; j++) q[i * 4 + j] = Math.round((P[i * 3 + j] - lo[j]) / step);
+    const bI = E.encodeIndexBuffer(new Uint8Array(I.buffer, I.byteOffset, I.byteLength), I.length, 4), bJ = J.length ? E.encodeIndexBuffer(new Uint8Array(J.buffer), J.length, 4) : new Uint8Array(0), bV = E.encodeVertexBufferLevel(new Uint8Array(q.buffer), nv, 8, 3, 1), H = Buffer.alloc(40);
+    [nv, I.length / 3, J.length / 3, bI.length, bJ.length, bV.length].forEach((x, i) => H.writeUInt32LE(x, i * 4)); [...lo, step].forEach((x, i) => H.writeFloatLE(x, 24 + i * 4)); const pad = b => [Buffer.from(b), Buffer.alloc(((b.length + 3) & ~3) - b.length)], blob = Buffer.concat([H, ...pad(bI), ...pad(bJ), ...pad(bV)]);
+    // how far each light shape is from the original (what 95 of 100 places stay under), and whether it is the same shape at all
+    const O = box(m.p), far = [], pick = Math.max(1, Math.floor(m.p.length / 3 / 2500));
+    for (const s of USE[id]) {
+      const d = SIMS[s.sim][1] || [0, 0, 0], B = box(s.p); let gap = 0; for (let j = 0; j < 3; j++) gap = Math.max(gap, Math.abs(B[0][j] - d[j] - O[0][j]), Math.abs(B[1][j] - d[j] - O[1][j]));
+      const at = near(s.p, s.i), e = []; for (let i = 0; i < m.p.length / 3; i += pick) e.push(Math.sqrt(at(m.p[i * 3] + d[0], m.p[i * 3 + 1] + d[1], m.p[i * 3 + 2] + d[2]).d)); e.sort((a, b) => a - b); far.push([s.sim, s.v, s.t, ...B[0], e[Math.floor(e.length * 0.95)], gap, s.n, ...[0, 1, 2].map(j => B[1][j] - B[0][j])]);
+    }
+    fs.writeFileSync(path.join(TMP, id + '.bin'), blob); fs.writeFileSync(path.join(TMP, id + '.json'), JSON.stringify({id, fam, t0: m.i.length / 3, t: I.length / 3, t1: J.length / 3, v: nv, bytes: zlib.gzipSync(blob).length, mid: [0, 1, 2].map(j => (lo[j] + hi[j]) / 2), far}));
+  }
+  process.exit(0);
+}
+if (!process.env.KEEP) await Promise.all(Array.from({length: JOBS}, (_, k) => new Promise((ok, no) => spawn(process.execPath, [url.fileURLToPath(import.meta.url), src, String(k)], {stdio: 'inherit'}).on('exit', c => c ? no(new Error('helper ' + k + ' failed')) : ok()))));
+
+// files: shapes of one kind that the same simulators need and that lie near each other
+const parts = ids.map(id => JSON.parse(fs.readFileSync(path.join(TMP, id + '.json')))), groups = {}, files = [], sims = {}; let left = 0;
+for (const s in SIMS) sims[s] = [];
+for (const p of parts) {
+  p.use = p.far.filter(f => { const ok = f[7] < 0.35 && f[6] >= MIN_GAIN && f[6] < 0.6 && p.t > f[2] * 0.6; if (!ok) left++; return ok; }); if (!p.use.length) continue;
+  const who = [...new Set(p.use.map(f => f[0]))].filter(s => s !== 'musculoskeletal' && s !== 'nervous-system').sort().join('+'); (groups[p.fam + '|' + who] ||= []).push(p);
+}
+function split(L) { const n = L.reduce((a, p) => a + p.bytes, 0); if (n <= SIZE || L.length < 2) { files.push(L); return; } let ax = 0, best = -1; for (let j = 0; j < 3; j++) { const q = L.map(p => p.mid[j]), r = Math.max(...q) - Math.min(...q); if (r > best) { best = r; ax = j; } } L.sort((a, b) => a.mid[ax] - b.mid[ax]); let h = 0, k = 0; while (h < n / 2) h += L[k++].bytes; k = Math.max(1, Math.min(L.length - 1, k)); split(L.slice(0, k)); split(L.slice(k)); }
+for (const g of Object.keys(groups).sort()) split(groups[g]);
+fs.mkdirSync(out, {recursive: true}); for (const f of fs.readdirSync(out)) if (/\.(bin|json)$/.test(f)) fs.unlinkSync(path.join(out, f));
+let bytes = 0; const no = {};
+files.forEach(L => {
+  const head = Buffer.alloc(8); head.writeUInt32LE(0x454e4946, 0); head.writeUInt32LE(L.length, 4); const name = L[0].fam + String(no[L[0].fam] = (no[L[0].fam] || 0) + 1).padStart(2, '0');
+  const gz = zlib.gzipSync(Buffer.concat([head, ...L.map(p => fs.readFileSync(path.join(TMP, p.id + '.bin')))]), {level: 9}); fs.writeFileSync(path.join(out, name + '.bin'), gz); bytes += gz.length;
+  L.forEach((p, k) => p.use.forEach(f => sims[f[0]].push([f[1], f[2], +f[3].toFixed(3), +f[4].toFixed(3), +f[5].toFixed(3), name, k, p.t, p.t1, Math.round(f[6] * 1000), f[8], ...f.slice(9).map(x => +x.toFixed(3)), Math.round(ERR[p.fam] * MID * 1000)])));
+});
+for (const s in SIMS) { fs.writeFileSync(path.join(out, s + '.json'), JSON.stringify({off: SIMS[s][1] || [0, 0, 0], parts: sims[s]}).replace(/\],\[/g, '],\n[')); console.log(s, sims[s].length, 'shapes,', sims[s].reduce((a, p) => a + p[1], 0), 'triangles become', sims[s].reduce((a, p) => a + p[7], 0), 'or, a little farther away,', sims[s].reduce((a, p) => a + (p[8] || p[7]), 0)); }
+fs.writeFileSync(path.join(out, 'worker.js'), fs.readFileSync(path.join(here, '..', 'node_modules/meshoptimizer/meshopt_decoder.cjs'), 'utf8') + fs.readFileSync(path.join(here, 'worker-src.js'), 'utf8'));
+console.log(files.length, 'files', (bytes / 1e6).toFixed(1), 'MB, light shapes left as they are:', left);

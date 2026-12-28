@@ -46,7 +46,7 @@ export default [
  mgmt:['Do not start antibiotics before joint aspiration (unless septic)', 'Early or acute (under about 4 weeks of symptoms) with a well-fixed implant: DAIR (debridement, antibiotics, change of the plastic insert, implant retention)', 'Chronic: two-stage revision (remove implant, antibiotic spacer, re-implant later) or one-stage revision', '6 to 12 weeks of antibiotics, often with rifampin for staphylococci'],
  comp:['Sepsis, bone loss, failed revision, amputation or fusion in the worst cases'],
  pearl:'A painful replaced joint is infected until proved otherwise: aspirate it before giving antibiotics.',
- fx:[{mark:'femur', at:{sl:[0,0.06], f:[0.5,0.5,0.85]}, k:'pus', r:[3.1,1.6,1.5]}, {col:['vastus medialis','vastus lateralis'], c:'#d6603e', k:0.35}], tx:['drain','abx'], old:'knee', open:[7, 5.6], mon:[['Temperature',37,38.6,'°C',37.2],['CRP',3,160,'mg/L',30]], layers:'bone', view:'knee', related:['septic-knee','knee-oa']},
+ fx:[{mark:'femur', at:{sl:[0,0.06], f:[0.5,0.5,0.85]}, k:'pus', r:[3.4,3,2.4]}, {col:['vastus medialis','vastus lateralis'], c:'#d6603e', k:0.35}], tx:['drain','abx'], mon:[['Temperature',37,38.6,'°C',37.2],['CRP',3,160,'mg/L',30]], layers:'muscle', view:'knee', related:['septic-knee','knee-oa']},
 
 {id:'aff', t:'Thigh ache, then a snap: atypical femoral fracture on a bisphosphonate', r:'thigh', k:'fracture', a:'E', syn:'atypical femoral fracture AFF bisphosphonate alendronate transverse subtrochanteric prodromal thigh pain beaking',
  sum:'A woman on alendronate for 9 years had weeks of aching in the thigh, then her femur broke straight across while walking.',
@@ -79,7 +79,7 @@ export default [
  mgmt:['Early paronychia: warm soaks and oral antibiotics (dicloxacillin or cephalexin)', 'Pus: drain (lift the nail fold; incise a felon over the point of maximum tenderness, avoiding the pad)', 'Herpetic whitlow: antiviral, no incision'],
  comp:['Untreated felon: osteomyelitis of the distal phalanx, septic DIP joint, flexor tenosynovitis'],
  pearl:'Vesicles on a fingertip in a healthcare worker or a child who sucks fingers are herpes: an incision spreads it.',
- zoom:0.42, fx:[{mark:'distal phalanx of index finger', at:{f:[0.5,0.5,1]}, k:'pus', r:[0.45,0.6,0.45]}], tx:['drain','abx'], layers:'skin', view:'hand', related:['flexor-tenosynovitis','fight-bite']},
+ fx:[{mark:'distal phalanx of index finger', at:{f:[0.5,0.5,1]}, k:'pus', r:[0.45,0.6,0.45]}], tx:['drain','abx'], layers:'skin', view:'hand', related:['flexor-tenosynovitis','fight-bite']},
 
 {id:'fibromyalgia', t:'Pain everywhere, exhausted, normal tests: fibromyalgia', r:'whole', k:'systemic', a:'R', syn:'fibromyalgia chronic widespread pain central sensitization fatigue sleep fibro fog',
  sum:'A 45-year-old with years of widespread aching, poor sleep, fatigue and poor concentration; the examination and blood tests are normal.',

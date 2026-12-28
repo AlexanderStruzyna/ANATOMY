@@ -5,13 +5,13 @@ page and sign-in instead of Cloudflare Access.
 
 - `src/index.js` checks every request. Signed out: only the exact addresses in `OPEN`. Add a file there only if anyone may see it.
 - `src/auth.js` signs people in with a 6-digit code by email (Better Auth, hashed codes, 10 minutes, 3 tries). Only emails on the list get one.
-- `../welcome/` has the pages: welcome, organization (institution, name, ID, sign-out), people (the admins' organization page) and `sync.js`, which saves study progress to the account.
+- `../welcome/` has the pages: welcome, organization (institution, name, ID, sign-out), admin (EVBOhealth admins only: organizations, people, who is an instructor; linked only from the admin's front page) and `sync.js`, which saves study progress to the account.
   `src/index.js` adds `sync.js` to each simulator page, so the simulators need no changes. What is saved: `SAVED` in both files.
-- Organizations (institutions) have a name, seats and a last day of access, all set on the people page. `ended()` in
+- Organizations (institutions) have a name, seats and a last day of access, all set on the admin page. `ended()` in
   `src/index.js` keeps their people out after that day; nothing is erased. Only an empty organization can be removed.
 - Classes (`src/classes.js`, pages `classes`, `students`, `quiz`, `results`, `builder` in `../welcome/`, shared `cls.js` and `class.css`):
   an organization has any number of classes (table `classgroup`), and a student can be in several. Its instructors (set on the
-  people page; admins count for every organization) make the classes, and all of them see all of them. They build modules: ordered steps that open a case with questions, a simulator, one simulator case, or a quiz of 10, 20 or 30 questions from a
+  admin page; admins count for every organization) make the classes, and all of them see all of them. They build modules: ordered steps that open a case with questions, a simulator, one simulator case, or a quiz of 10, 20 or 30 questions from a
   simulator's `qx.js`. A module is assigned to everyone (`module.toAll`), or to classes and
   single students (table `assigned`); students see only what is assigned to them. On the Classes page students get their
   modules, and staff get `teach.js`: who each module is for and how a class is doing.
