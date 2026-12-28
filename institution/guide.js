@@ -82,11 +82,14 @@ window.GuideCase = (() => {
   }
   const orderOf = (steps, q, topic, n = 5) => ({ kind: 'order', topic, q, items: steps.slice(0, n) });
 
-  /** The pictures of one step of the simulator, the one to open on first. first: '3d' the model alone, 'pic' or 'tx' with the animated picture beside it (on a phone: 'pic' the picture, 'tx' the model). */
-  function views(C, i, s, first, phone) {
+  /** Is there room for the 3D model and the animated picture side by side, each of them large? On a laptop there is not: then one of them gets the whole frame. */
+  const roomy = () => { const f = document.querySelector('#screen'); return !!f && f.clientWidth >= 1240 && f.clientHeight >= 600; };
+  /** The pictures of one step of the simulator, the one to open on first. first: 'pic' the animated picture, '3d' or 'tx' the model; with room for both, 'pic' and 'tx' open on the two together. */
+  function views(C, i, s, first) {
     const both = ['Both', { g: i, m: 'both' }], td = [C.view, { g: i, m: '3d' }], pic = ['Step picture', { g: i, m: 'pic' }]; if (!s.pic) return [td];
-    if (C.sim === 'blood') return phone || !['find', 'test'].includes(s.kind) ? [pic, td] : [both, td, pic];   // no body there: its lab view says the same on most pages
-    return phone ? (first === 'pic' ? [pic, td] : [td, pic]) : first === '3d' ? [td, both, pic] : [both, td, pic];
+    if (C.sim === 'blood') return !['find', 'test'].includes(s.kind) ? [pic, td] : roomy() ? [both, td, pic] : [td, pic];   // no body there: its lab view says the same on most pages
+    if (roomy()) return first === '3d' ? [td, both, pic] : [both, td, pic];
+    return first === 'pic' ? [pic, td] : [td, pic];
   }
   /** The page before a device goes in: the whole body with the device in place, or null when no simulator shows it. */
   function inBody(C, ref, tag) {
@@ -96,9 +99,9 @@ window.GuideCase = (() => {
 
   // ---------- the lesson ----------
   function build(C) {
-    const rnd = seeded(C.sim + ':' + C.id), phone = matchMedia('(max-width:860px)').matches, out = [], recap = [];
+    const rnd = seeded(C.sim + ':' + C.id), out = [], recap = [];
     const Q = [];
-    const view = (i, s, first) => views(C, i, s, first, phone);
+    const view = (i, s, first) => views(C, i, s, first);
     const push = (s, stage) => { if (stage) s.stage = stage; out.push(s); return s; };
     const where = C.steps.map((s, i) => i).filter(i => ['cause', 'organ', 'body', 'find'].includes(C.steps[i].kind)), spot = i => where.length ? where[i % where.length] : 0;   // 3D views to show beside a close-up
     const used = new Set(), told = new Set();
@@ -123,7 +126,7 @@ window.GuideCase = (() => {
     const note = (c, text, all = []) => { const k = fits(text); if (!k || told.has(k) || inside(text) && all.some(t => !inside(t) && fits(t) === k)) return; told.add(k); c.note = k; c.src ||= k.src; c.how = { why: c.why ? '' : k.why, num: k.num, err: k.err, steps: k.steps }; };
 
     const [pt, pi] = by(['patient'])[0] || [steps[0], 0];
-    const p0 = push(card(pt, pi, 'pic'), 'The patient'); if (!p0.li?.length && pt.signs?.length) p0.li = pt.signs.filter(x => x !== C.name);
+    const p0 = push(card(pt, pi, '3d'), 'The patient'); if (!p0.li?.length && pt.signs?.length) p0.li = pt.signs.filter(x => x !== C.name);
     for (const [s, i] of by(['patient']).slice(1)) push(card(s, i));
 
     const ups = closeups(C); let stage = 'How it happens';
@@ -131,7 +134,7 @@ window.GuideCase = (() => {
       const c = S().cells.find(x => x.ref === ref), tail = c.tx && c.tx[2];
       c.steps.forEach(([t, d], i) => push({ kind: 'step', tag: `${c.lv === 'Cell' ? 'Inside the cells' : c.lv === 'Tissue' ? 'Inside the tissue' : 'The organ, cut open'}, step ${i + 1} of ${c.steps.length}`, title: t, html: d, src: c.src, show: [['Close-up', { s: ref, step: i }], [C.view, { g: spot(i), m: '3d' }]] }, i === 0 ? stage : null)); stage = null;
       if (tail) push({ kind: 'step', tag: 'What treatment changes here', title: c.tx[0], html: tail, show: [['With treatment', { s: ref, step: c.steps.length - 1, tx: 1 }], ['Without', { s: ref, step: c.steps.length - 1 }]] });
-      const n = K().seq[ref]; if (n) push({ ...orderOf(c.steps.map(x => cap(x[0].replace(/\s*\([^)]*\)/, '').replace(/^(day|week|month|next week|in some|phase)[^:]*: /i, ''))), `Put what you just saw in order: ${low(cap(c.t))}`, 'How it happens', n), shows: c.steps.slice(0, n).map((_, i) => ({ s: ref, step: i })) });
+      const n = K().seq[ref]; if (n) push({ ...orderOf(c.steps.map(x => cap(x[0].replace(/\s*\([^)]*\)/, '').replace(/^(day|week|month|next week|in some|phase)[^:]*: /i, ''))), `Put what you just saw in order: ${low(cap(c.t))}`, 'How it happens', n), shows: c.steps.slice(0, n).map((_, i) => ({ s: ref, step: i })), show: [['Close-up', { s: ref, step: tail ? c.steps.length - 1 : 1 }]] });
     }
     let st2 = 'In this patient';
     for (const [s, i] of by(['cause', 'organ', 'body'])) { push(card(s, i, s.kind === 'body' ? 'pic' : '3d'), st2); st2 = null; }
@@ -168,7 +171,7 @@ window.GuideCase = (() => {
     if (sum.length) push({ kind: 'step', tag: 'Remember', title: 'What to take with you', html: '', li: sum, show: null }, 'Remember');
     // every question opens on a view of its own: the 3D model at another step of the case than the page before and after it shows
     const all = C.steps.map((s, i) => i).filter(i => i && C.steps[i].kind !== 'harm'); let turn = 0;
-    out.forEach((s, k) => { if (s.show !== undefined && s.show !== null || !all.length) return; const near = [out[k - 1], out[k + 1]].map(x => x?.show?.[0]?.[1]?.g); let i = all[turn++ % all.length]; for (let n = 0; near.includes(i) && n < all.length; n++) i = all[turn++ % all.length]; s.show = view(i, C.steps[i], k % 2 ? '3d' : 'pic'); });
+    out.forEach((s, k) => { if (s.show !== undefined && s.show !== null || !all.length) return; const near = [out[k - 1], out[k + 1]].map(x => x?.show?.[0]?.[1]?.g); let i = all[turn++ % all.length]; for (let n = 0; near.includes(i) && n < all.length; n++) i = all[turn++ % all.length]; s.show = view(i, C.steps[i], '3d'); });
     const nsteps = out.filter(s => s.kind === 'step').length;
     return { guide: true, sim: C.sim, home: C.id, category: NAMES[C.sim], module: 'Guided case', name: C.name, diagnosis: C.name, slow: false, steps: out, nsteps, again: [['Open this case in the simulator', C.sim === 'musculoskeletal' ? `../${C.sim}/#${C.id}` : `../${C.sim}/?case=${C.id}`]] };
   }
@@ -177,12 +180,12 @@ window.GuideCase = (() => {
   // ---------- skill lessons (skills/<id>.json, written in tools/institution/skills/*.txt) ----------
   /** Turns a written lesson into the steps the player knows. Pictures: g3 (a step of the case, 3D), g3p (its animated picture), g3b (both), "c:chest/2" or "heart/hf-neuro/1+" (close-ups, + is with treatment), and "x:evdin/3" (a view of LIVE in live.js). "@vascular" or "@lungs:covid" after a picture takes it from another simulator. */
   function skill(C, D) {
-    const phone = matchMedia('(max-width:860px)').matches, out = []; let turn = 0;
+    const out = []; let turn = 0;
     const pic = ref => { const [x, far] = ref.split('@'), [sim, home] = (far || '').split(':'); if (far) { const [t, o] = near(x, 1); return [t, { ...o, sim, home }]; } return near(x); };
-    const near = (x, far) => { const g = /^g(\d+)([pb]?)$/.exec(x); if (g && far) return ['Another part of the body', { g: +g[1], m: g[2] === 'p' ? 'pic' : '3d' }]; if (g) { const i = Math.min(+g[1], C.steps.length - 1), m = !C.steps[i].pic ? '3d' : g[2] === 'p' ? 'pic' : g[2] === 'b' && !phone ? 'both' : '3d'; return [m === 'pic' ? 'Step picture' : m === 'both' ? 'Both' : C.view, { g: i, m }]; }
+    const near = (x, far) => { const g = /^g(\d+)([pb]?)$/.exec(x); if (g && far) return ['Another part of the body', { g: +g[1], m: g[2] === 'p' ? 'pic' : '3d' }]; if (g) { const i = Math.min(+g[1], C.steps.length - 1), m = !C.steps[i].pic ? '3d' : g[2] === 'p' ? 'pic' : g[2] === 'b' ? 'both' : '3d'; return [m === 'pic' ? 'Step picture' : m === 'both' ? 'Both' : C.view, { g: i, m }]; }
       const v = /^x:(\w+)\/([\w-]+)$/.exec(x); if (v) return [window.LIVE[v[1]].name, { x: v[1], n: v[2] }];
       const c = /^(.+)\/(\d+)(\+?)$/.exec(x); return [c[3] ? 'With treatment' : /^[ck]:/.test(x) ? 'Cutaway' : 'Close-up', { s: c[1], step: +c[2], ...(c[3] ? { tx: 1 } : {}) }]; };
-    const pics = l => { if (!l?.length) return null; const v = l.map(pic), seen = {}; for (const x of v) { seen[x[0]] = (seen[x[0]] || 0) + 1; } const n = {}; return v.map(([t, o]) => [seen[t] > 1 ? `${t} ${n[t] = (n[t] || 0) + 1}` : t, o]); };
+    const pics = l => { if (!l?.length) return null; const v = l.flatMap(x => /^g\d+b$/.test(x) && !roomy() ? [x.slice(0, -1), x.slice(0, -1) + 'p'] : [x]).map(pic), seen = {}; for (const x of v) { seen[x[0]] = (seen[x[0]] || 0) + 1; } const n = {}; return v.map(([t, o]) => [seen[t] > 1 ? `${t} ${n[t] = (n[t] || 0) + 1}` : t, o]); };
     const push = (s, stage) => { if (stage) s.stage = stage; out.push(s); };
     const live = new Set(D.steps.flatMap(s => [...(s.pics || []), ...Object.values(s.add || {}).flatMap(a => a.pics || [])]).filter(x => x.startsWith('x:')).map(x => x.slice(2).split('@')[0].replace(/^ins\/(\w+)-\d$/, 'dev/$1')));   // devices this lesson shows on the body itself
     const card = s => ({ kind: 'step', tag: s.tag, title: s.t, html: s.h, li: s.li, why: s.why, watch: s.watch, tip: s.tip, warn: s.warn, table: s.table, src: s.src, how: s.num || s.err || s.how ? { num: s.num, err: s.err, steps: s.how } : null, show: pics(s.pics) });
@@ -194,7 +197,7 @@ window.GuideCase = (() => {
         l.forEach(([t, h, phys], j) => { const i = j + from, x = s.add?.[i] || {};
           push({ kind: 'step', tag: `${s.name || (s.k === 'cut' ? 'Step by step' : c.t)}, ${j + 1} of ${l.length}`, title: t, html: h + (x.h || ''), li: x.li, why: x.why || phys, whyName: x.why ? 'Why' : 'What is happening in the body', watch: x.watch, tip: x.tip, warn: x.warn, how: x.num || x.err ? { num: x.num, err: x.err } : null, src: c.src,
             detail: j === 0 && c.layers?.length ? { name: 'Layers it passes through', list: c.layers.map(y => `<b>${y[0]}</b>: ${y[1]}`) } : null, show: [[s.k === 'cut' ? 'Cutaway' : 'Close-up', { s: s.ref, step: i }], ...(pics(x.pics) || []), [C.view, { g: 1 + (turn++ % Math.max(1, C.steps.length - 1)), m: '3d' }]] }, j || at ? null : s.stage); });
-      } else if (s.k === 'walk') s.list.forEach((i, j) => { const x = C.steps[i], seen = x?.kind === 'tx' && window.liveOf?.(C.sim, x.t); if (x) push({ kind: 'step', tag: x.tag, title: x.t, html: x.html, li: x.li, why: x.why, warn: x.warn, tip: x.tip, watch: x.watch, vit: x.vit, facts: x.facts, show: [...(seen && !live.has('dev/' + seen.n) ? [[window.LIVE.dev.name, seen]] : []), ...views(C, i, x, ['cause', 'organ'].includes(x.kind) ? '3d' : 'tx', phone)] }, j ? null : s.stage); });
+      } else if (s.k === 'walk') s.list.forEach((i, j) => { const x = C.steps[i], seen = x?.kind === 'tx' && window.liveOf?.(C.sim, x.t); if (x) push({ kind: 'step', tag: x.tag, title: x.t, html: x.html, li: x.li, why: x.why, warn: x.warn, tip: x.tip, watch: x.watch, vit: x.vit, facts: x.facts, show: [...(seen && !live.has('dev/' + seen.n) ? [[window.LIVE.dev.name, seen]] : []), ...views(C, i, x, ['cause', 'organ'].includes(x.kind) ? '3d' : 'tx')] }, j ? null : s.stage); });
       else if (s.k === 'ask') push({ kind: 'ask', q: s.q, topic: s.topic, options: s.o, answer: s.a, show: pics(s.pics) }, s.stage);
       else if (s.k === 'match') push({ kind: 'match', q: s.q, topic: s.topic, pairs: s.pairs, show: pics(s.pics) }, s.stage);
       else if (s.k === 'order') push({ kind: 'order', q: s.q, topic: s.topic, items: s.items, shows: s.ref ? s.items.map((_, i) => ({ s: s.ref, step: i })) : undefined, show: pics(s.pics) }, s.stage);
