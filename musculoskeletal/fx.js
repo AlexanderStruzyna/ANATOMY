@@ -1,7 +1,7 @@
 // Injury dynamics engine: fractures, dislocations, ligament and tendon tears, swelling, markers, hardware and monitors.
 // Every effect is driven by one progression value t (0 = uninjured, 1 = full injury) plus treatment toggles.
-import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=626';
-import {STRUCT, lm, NV_ALIAS} from './struct.js?v=626';
+import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=644';
+import {STRUCT, lm, NV_ALIAS} from './struct.js?v=644';
 
 const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -100,7 +100,7 @@ export function legend() {
   for (const L of ST.ligs) {
     if (L.kind === 'nv' || L.spec?.col) { const c = L.spec.col; add(c, c === '#c4232e' ? 'Artery (drawn)' : c === '#f3e3a0' ? 'Spinal cord (drawn)' : 'Nerve (drawn)', 'line'); continue; }
     if (L.g && inj) add(ST.tx.has('repair') ? '#f1e7c9' : L.g >= 3 ? '#c22a35' : L.g === 2 ? '#d4544f' : '#de8a74', ST.tx.has('repair') ? 'Repaired ligament' : L.g >= 3 ? 'Ligament torn through (grade 3)' : L.g === 2 ? 'Ligament partly torn (grade 2)' : 'Ligament stretched (grade 1)', 'line');
-    else add('#dfe9ec', 'Ligament or tendon (healthy)', 'line');
+    else add('#e9e3d4', 'Ligament or tendon (healthy)', 'line');
   }
   if (inj) for (const M of ST.marks) { const [c] = MK[M.e.k] || MK.effusion; add(c, M.e.label || markerLabel(M.e.k), 'glow'); }
   const T = ST.tx;
@@ -378,7 +378,7 @@ function addDrawn(key, side, kind, amb) {
   let capIdx = null;
   if (spec.cap) { const c = spec.cap(side); if (!c) return null; pts = c.pts; capIdx = c.idx; }
   if (!pts || pts.length < (spec.dots || capIdx ? 1 : 2) || pts.some(x => !x.p)) { if (spec.amb || STRUCT[key]) console.warn('skipped drawn structure', key, side, pts && pts.length); return null; }
-  const mat = new THREE.MeshStandardMaterial({color:spec.col || '#dfe9ec', roughness:spec.col ? 0.45 : 0.22, metalness:0.05, emissive:new THREE.Color(spec.col || '#7fa9b8').multiplyScalar(spec.col ? 0.12 : 0.18), side:spec.loft || /muscle|bone|cartilage/.test(spec.kind) ? THREE.DoubleSide : THREE.FrontSide});
+  const mat = new THREE.MeshStandardMaterial({color:spec.col || '#e9e3d4', roughness:spec.col ? 0.45 : 0.22, metalness:0.05, emissive:new THREE.Color(spec.col || '#a8977a').multiplyScalar(0.12), side:spec.loft || /muscle|bone|cartilage/.test(spec.kind) ? THREE.DoubleSide : THREE.FrontSide});
   mat.userData.base = mat.color.clone();
   const mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat);
   mesh.userData = {layer:layerOf(spec, kind), mat, pick:true, label:spec.n, drawn:true, info:key};

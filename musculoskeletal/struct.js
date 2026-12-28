@@ -2,8 +2,8 @@
 // peripheral nerves, arteries and the veins used for vascular access. Every path is anchored to bone landmarks
 // (bone, slice of its height, fractions of that slice's box, offset in cm), so it follows fractures and pull apart.
 // Paths are approximate teaching drawings, not surgical anatomy.
-import {THREE, find1, landmark} from './core.js?v=626';
-import {INFO} from './anatomy.js?v=626';
+import {THREE, find1, landmark} from './core.js?v=644';
+import {INFO} from './anatomy.js?v=644';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 // P(bone, [slice from, to], [medial 0=lateral..1=medial, up, anterior], [lateral cm, up cm, anterior cm])
@@ -425,32 +425,61 @@ Object.assign(STRUCT, {
 });
 
 // ---------- regional detail: joint cartilage, menisci, bursae, extra ligaments, ear, face ----------
-const BURSA = 'bursa', ORG = 'organ', CONN = 'connective', CARTC = '#a9d4e2', BCOLR = '#7fb8e0', FAT = '#e8cf7a';
+const BURSA = 'bursa', ORG = 'organ', CONN = 'connective', CARTC = '#c3dce2', BCOLR = '#7fb8e0', FAT = '#e8cf7a';
 const RD = (n, kind, reg, path, r, info, more = {}) => ({n, kind, reg, amb:1, pts:typeof path === 'function' ? path : path ? pts(path) : undefined, r, info,
   col:{bursa:BCOLR, cartilage:CARTC, organ:'#d9a38c', connective:'#efe7d4', nerve:YEL}[kind], ...more});
 const blob = (n, reg, at, r, sq, info, more = {}) => RD(n, BURSA, reg, [at], r, info, {dots:1, sq, op:0.6, ...more});
 // articular cartilage: a thin shell over the joint surface, lifted off the bone along its surface normals
-function shell(p, ok, th) {
-  const a = verts(p), nr = p.geo.attributes.normal.array, ix = p.geo.index ? p.geo.index.array : Uint32Array.from({length: a.length / 3}, (_, i) => i), keep = new Int32Array(a.length / 3).fill(-1), out = [], idx = [];
-  for (let t = 0; t < ix.length; t += 3) { const A3 = ix[t], B3 = ix[t+1], C3 = ix[t+2]; if (!ok[A3] || !ok[B3] || !ok[C3]) continue;
-    for (const v of [A3, B3, C3]) { if (keep[v] < 0) { keep[v] = out.length; out.push({p, base:V(a[v*3] + nr[v*3] * th, a[v*3+1] + nr[v*3+1] * th, a[v*3+2] + nr[v*3+2] * th)}); } idx.push(keep[v]); } }
+// `f` says for every corner of the bone how far inside the joint surface it lies: 1 well inside, 0.5 on the rim, 0 well outside.
+// The sheet is cut along the 0.5 line, through the triangles. Taking whole triangles gave the rim a saw-tooth outline.
+function shell(p, f0, th) {
+  const a = verts(p), nr = p.geo.attributes.normal.array, nv = a.length / 3, ix = p.geo.index ? p.geo.index.array : Uint32Array.from({length: nv}, (_, i) => i);
+  // corners at the same place count as one, so the sheet also runs across seams in the model
+  let W = p.geo.userData.weld; if (!W || W.n !== nv) { const cls = new Int32Array(nv), seen = new Map(); let nc = 0;
+    for (let v = 0; v < nv; v++) { const k = Math.round(a[v*3] * 500) + '_' + Math.round(a[v*3+1] * 500) + '_' + Math.round(a[v*3+2] * 500); let c = seen.get(k); if (c === undefined) { c = nc++; seen.set(k, c); } cls[v] = c; }
+    W = p.geo.userData.weld = {n: nv, cls, nc}; }
+  const cls = W.cls, nc = W.nc, sum0 = new Float32Array(nc), n0 = new Uint16Array(nc); for (let v = 0; v < nv; v++) { sum0[cls[v]] += f0[v]; n0[cls[v]]++; }
+  let f = sum0.map((x, c) => x / n0[c]);
+  for (let it = 0; it < 4; it++) { const sum = new Float32Array(nc), cnt = new Uint16Array(nc);
+    for (let t = 0; t < ix.length; t += 3) for (let k = 0; k < 3; k++) { const u = cls[ix[t + k]], w = cls[ix[t + (k + 1) % 3]]; sum[u] += f[w]; cnt[u]++; sum[w] += f[u]; cnt[w]++; }
+    f = f.map((x, c) => cnt[c] ? 0.5 * x + 0.5 * sum[c] / cnt[c] : x); }
+  // only the real joint surfaces: small islands elsewhere on the bone are dropped
+  const up = Int32Array.from({length: nc}, (_, i) => i), root = c => { while (up[c] !== c) c = up[c] = up[up[c]]; return c; }, size = new Map(); let big = 0;
+  for (let t = 0; t < ix.length; t += 3) { const q = [cls[ix[t]], cls[ix[t+1]], cls[ix[t+2]]].filter(c => f[c] >= 0.5); for (let k = 1; k < q.length; k++) up[root(q[k])] = root(q[0]); }
+  for (let c = 0; c < nc; c++) if (f[c] >= 0.5) { const r = root(c), n = (size.get(r) || 0) + 1; size.set(r, n); if (n > big) big = n; }
+  for (let c = 0; c < nc; c++) if (f[c] >= 0.5 && size.get(root(c)) < big * 0.12) f[c] = 0;
+  const lift = x => th * (0.4 + 0.6 * Math.min(1, Math.max(0, (x - 0.5) / 0.35)));          // thinner toward the rim, so the sheet meets the bone instead of floating as a plate
+  const out = [], idx = [], keep = new Map();
+  const corner = v => { const c = cls[v]; let i = keep.get(c); if (i === undefined) { const h = lift(f[c]); i = out.length; keep.set(c, i); out.push({p, base:V(a[v*3] + nr[v*3] * h, a[v*3+1] + nr[v*3+1] * h, a[v*3+2] + nr[v*3+2] * h)}); } return i; };
+  const cross = (u, w) => { const cu = cls[u], cw = cls[w], k = cu < cw ? cu + '|' + cw : cw + '|' + cu; let i = keep.get(k);
+    if (i === undefined) { const t = (0.5 - f[cu]) / (f[cw] - f[cu]), h = lift(0.5), q = j => a[u*3+j] + (a[w*3+j] - a[u*3+j]) * t, n = V(nr[u*3] + (nr[w*3] - nr[u*3]) * t, nr[u*3+1] + (nr[w*3+1] - nr[u*3+1]) * t, nr[u*3+2] + (nr[w*3+2] - nr[u*3+2]) * t).normalize();
+      i = out.length; keep.set(k, i); out.push({p, base:V(q(0) + n.x * h, q(1) + n.y * h, q(2) + n.z * h)}); } return i; };
+  for (let t = 0; t < ix.length; t += 3) { const tri = [ix[t], ix[t+1], ix[t+2]], inn = tri.map(v => f[cls[v]] >= 0.5); if (!inn[0] && !inn[1] && !inn[2]) continue;
+    const poly = []; for (let k = 0; k < 3; k++) { const u = tri[k], w = tri[(k + 1) % 3]; if (inn[k]) poly.push(corner(u)); if (inn[k] !== inn[(k + 1) % 3]) poly.push(cross(u, w)); }
+    for (let k = 1; k + 1 < poly.length; k++) if (poly[0] !== poly[k] && poly[k] !== poly[k + 1] && poly[0] !== poly[k + 1]) idx.push(poly[0], poly[k], poly[k + 1]); }
+  // round the corners of the rim: every rim point moves toward the middle of its two neighbors along the rim
+  const use = new Map(); for (let t = 0; t < idx.length; t += 3) for (let k = 0; k < 3; k++) { const u = idx[t + k], w = idx[t + (k + 1) % 3], e = u < w ? u * 65536 + w : w * 65536 + u; use.set(e, (use.get(e) || 0) + 1); }
+  const nb = new Map(); for (const [e, n] of use) if (n === 1) { const u = Math.floor(e / 65536), w = e % 65536; (nb.get(u) || nb.set(u, []).get(u)).push(w); (nb.get(w) || nb.set(w, []).get(w)).push(u); }
+  for (let it = 0; it < 4; it++) { const to = []; for (const [i, q] of nb) if (q.length === 2) to.push([i, out[q[0]].base.clone().add(out[q[1]].base).multiplyScalar(0.25).addScaledVector(out[i].base, 0.5)]); for (const [i, q] of to) out[i].base.copy(q); }
   return out.length > 8 ? {pts:out, idx} : null;
 }
+const inside = x => Math.min(1, Math.max(0, 0.5 + x));      // x: how far inside a limit, measured in widths of its soft edge
 // joint surface by a height slice of the bone and the directions it faces (x of each direction = lateral for that side)
 function capSlice(name, sl, dirs, th = 0.14, min = 0.35) { return side => { const p = find1(name, side === 'M' ? 'R' : side); if (!p) return null;
-  const a = verts(p), nr = p.geo.attributes.normal.array, H = p.box.max.y - p.box.min.y, ya = p.box.min.y + sl[0] * H, yb = p.box.min.y + sl[1] * H, sg = side === 'L' ? 1 : -1;
-  const D = dirs.map(d => V(d[0] * sg, d[1], d[2]).normalize()), ok = new Uint8Array(a.length / 3);
-  for (let v = 0; v < ok.length; v++) { const y = a[v*3+1]; if (y < ya || y > yb) continue; const n = V(nr[v*3], nr[v*3+1], nr[v*3+2]); ok[v] = D.some(d => n.dot(d) > min) ? 1 : 0; }
-  return shell(p, ok, th); }; }
+  const a = verts(p), nr = p.geo.attributes.normal.array, H = p.box.max.y - p.box.min.y, ya = p.box.min.y + sl[0] * H, yb = p.box.min.y + sl[1] * H, sg = side === 'L' ? 1 : -1, soft = Math.min(0.8, (yb - ya) * 0.4);
+  const D = dirs.map(d => V(d[0] * sg, d[1], d[2]).normalize()), f = new Float32Array(a.length / 3);
+  for (let v = 0; v < f.length; v++) { const y = a[v*3+1], h = Math.min(sl[0] > 0 ? (y - ya) / soft : 9, sl[1] < 1 ? (yb - y) / soft : 9); if (h < -0.5) continue;
+    const n = V(nr[v*3], nr[v*3+1], nr[v*3+2]); f[v] = Math.min(inside(h), inside((Math.max(...D.map(d => n.dot(d))) - min) / 0.5)); }
+  return shell(p, f, th); }; }
 // ball and socket surfaces of the hip and shoulder, from the fitted head centre
 function capJoint(kind, head, th = 0.15) { return side => { const J = joint(kind, side); if (!J) return null;
   const p = head ? (J.fem || J.hum) : (J.hip || J.sca), hb = J.fem || J.hum, out = V().copy(J.axis).negate();
   const ha = verts(hb), ds = []; for (let i = 0; i < ha.length; i += 3) { const d = V(ha[i], ha[i+1], ha[i+2]).sub(J.c); const L = d.length(); if (L < 4 && d.dot(out) > 0.5 * L) ds.push(L); }
   ds.sort((x, y) => x - y); const rH = ds.length ? ds[ds.length >> 1] : 2.4;
-  const a = verts(p), nr = p.geo.attributes.normal.array, ok = new Uint8Array(a.length / 3);
+  const a = verts(p), nr = p.geo.attributes.normal.array, ok = new Float32Array(a.length / 3);
   for (let v = 0; v < ok.length; v++) { const d = V(a[v*3], a[v*3+1], a[v*3+2]).sub(J.c), L = d.length(); if (L < 1e-6) continue; const f = d.dot(out) / L;
-    if (head) ok[v] = L < rH * 1.12 && f > (kind === 'hip' ? -0.35 : -0.05) ? 1 : 0;
-    else ok[v] = L < rH + 0.9 && f > (kind === 'hip' ? 0.05 : 0.55) && (nr[v*3] * d.x + nr[v*3+1] * d.y + nr[v*3+2] * d.z) < 0 ? 1 : 0; }
+    if (head) ok[v] = Math.min(inside((rH * 1.12 - L) / (rH * 0.2)), inside((f - (kind === 'hip' ? -0.35 : -0.05)) / 0.4));
+    else ok[v] = Math.min(inside((rH + 0.9 - L) / 0.8), inside((f - (kind === 'hip' ? 0.05 : 0.55)) / 0.4), inside(-(nr[v*3] * d.x + nr[v*3+1] * d.y + nr[v*3+2] * d.z) / L / 0.6)); }
   return shell(p, ok, th); }; }
 // menisci: a C (medial) or near-O (lateral) ring on the outer part of each tibial plateau
 function meniscus(med) { return side => { const p = find1('tibia', side); if (!p) return [{p:null}];

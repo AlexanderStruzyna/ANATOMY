@@ -65,18 +65,35 @@ def tendon(n=N, s=21):
     O = smooth(1.0, 2.4, wide) * 0.35
     return C, H, O, 2.0
 
-def bone(n=N, s=31):
-    grit = field(n, band(130, 60), s)
-    grain = fibres(n, s + 1, 14, 90, 3.0, 0.9)                         # faint lengthwise grain of cortical bone
-    cloud = field(n, power(2.7, 1, 8), s + 2)
-    stain = field(n, power(2.4, 1, 10), s + 3)
-    f1, f2, idm = cells(n, 26, s + 4, 1.0)
-    pit = smooth(0.13, 0.03, f1) * (idm > 0.78)                         # a few small vessel holes
-    H = grit * 0.05 + grain * 0.12 + cloud * 0.4 - pit * 1.2
-    lum = grit * 0.008 + grain * 0.012 + cloud * 0.035 - pit * 0.22 + stain * 0.02
-    C = tint(n, lum, warm=stain * 0.06 + cloud * 0.03 + pit * 0.08, red=0)
-    O = np.clip(smooth(0.9, 2.6, field(n, power(2.6, 1, 6), s + 6)) * 0.3 + pit * 0.4, 0, 1)   # faintly pinker patches
-    return C, H, O, 1.3
+def bone(n=1024, s=31):
+    """cortical bone: fine grain along the shaft, vessel holes of many sizes that gather in patches, short open grooves, uneven ivory"""
+    r = rng(s + 9)
+    bend = field(n, power(2.6, 1, 4), s + 6) * 5
+    grain = warp(fibres(n, s + 1, 40, 260, 16.0, 0.55), bend, 0)            # lamellae: hair-fine, short
+    broad = warp(fibres(n, s + 2, 5, 40, 4.0, 0.9), bend * 1.5, 0)
+    grit = field(n, band(230, 120), s)
+    lumps = field(n, power(1.9, 5, 90), s + 3)                             # slightly uneven surface, no large dents
+    cloud = field(n, power(2.4, 1, 7), s + 4)
+    stain = field(n, power(2.1, 2, 24), s + 5)
+    gather = smooth(0.1, 1.7, field(n, power(2.6, 1, 6), s + 7))           # where vessel holes gather
+    pit = np.zeros((n, n)); deep = np.zeros((n, n))
+    y, x = np.mgrid[-24:25, -24:25].astype(np.float64)
+    placed = 0
+    while placed < 2400:
+        cx, cy = r.random(2) * n
+        if r.random() > 0.05 + 0.95 * gather[int(cy), int(cx)] ** 1.5: continue
+        placed += 1
+        rad = min(5.0, 0.7 * np.exp(r.normal() * 0.6 + 0.1)); ln = 1.2 + r.random() * 1.6; tilt = r.normal() * 0.25
+        u = (x + y * tilt) / rad; v = y / (rad * ln); d = np.hypot(u, v)
+        a = np.clip(1.35 - d, 0, 1) ** 1.2 * min(1.0, 0.35 + rad / 4.0)
+        X = (np.arange(-24, 25) + int(cx)) % n; Y = (np.arange(-24, 25) + int(cy)) % n; ix = np.ix_(Y, X)
+        pit[ix] = np.maximum(pit[ix], a); deep[ix] = np.maximum(deep[ix], a * rad / 4.0)
+    slit = smooth(1.9, 3.2, warp(fibres(n, s + 8, 60, 200, 9.0, 0.3), bend, 0)) * (0.25 + 0.75 * gather)   # short open grooves along the grain
+    H = grain * 0.04 + broad * 0.03 + grit * 0.008 + lumps * 0.2 + cloud * 0.12 - np.clip(deep, 0, 1.2) * 1.5 - slit * 0.28
+    lum = grain * 0.016 + broad * 0.02 + cloud * 0.035 + stain * 0.028 - slit * 0.05
+    C = tint(n, lum, warm=np.clip(stain * 0.06 + cloud * 0.045 + 0.02, -0.01, 0.3) - 0.04, red=0)     # ivory to yellow, never bluish
+    O = np.clip(pit * 0.85 + slit * 0.4 + smooth(1.2, 3.2, stain) * 0.16, 0, 1)       # second color: brown in holes, grooves and a few stains
+    return C, H, O, 1.35
 
 def cartilage(n=N, s=41):
     cloud = field(n, power(2.8, 1, 8), s)
@@ -193,21 +210,27 @@ def vessel(n=N, s=111):
     return C, H, O, 1.5
 
 def nerve(n=N, s=121):
+    """nerve trunk: bundles (fascicles) side by side under a thin wet sheath, faint cross bands, a few hair-thin vessels"""
     bend = field(n, power(2.6, 1, 4), s + 6)
-    dx = bend * 6.0
-    fasc = warp(fibres(n, s, 4, 22, 0.9, 0.9), dx, 0)                    # fascicles: a few gentle ridges
-    fine = warp(fibres(n, s + 1, 24, 140, 1.8, 0.5), dx, 0)
+    dx = bend * 9.0
+    d1, w1, i1 = strands(n, 7, s + 11, dx, 0.8)                            # fascicles run the whole length
+    d2, w2, i2 = strands(n, 9, s + 12, dx * 1.2 + field(n, power(2.4, 1, 3), s + 8) * 8.0)
+    m = smooth(-0.35, 0.35, field(n, power(2.6, 1, 3), s + 9))             # here and there they swap places, as in a real plexus of bundles
+    belly = mix(np.sqrt(np.clip(1 - (1 - 2 * d1 / w1) ** 2, 0, 1)), np.sqrt(np.clip(1 - (1 - 2 * d2 / w2) ** 2, 0, 1)), m)
+    groove = mix(smooth(5.0, 0.5, d1), smooth(5.0, 0.5, d2), m); idm = mix(i1, i2, m)
+    fine = warp(fibres(n, s + 1, 30, 170, 1.8, 0.5), dx, 0)
     y = np.mgrid[0:n, 0:n][0] / n
-    ph = field(n, power(2.4, 1, 5), s + 2) * 0.9
-    font = np.sin(2 * np.pi * (y * 34 + ph + fasc * 0.4))                # bands of Fontana
-    groove = smooth(0.5, 1.8, -fasc)
+    ph = field(n, power(2.4, 1, 5), s + 2) * 1.1
+    font = np.sin(2 * np.pi * (y * 30 + ph + idm * 3.0))                   # bands of Fontana
     cloud = field(n, power(2.4, 1, 8), s + 3)
-    H = fasc * 0.3 + fine * 0.1 + font * 0.03 - groove * 0.1 + cloud * 0.2
-    lum = fasc * 0.016 + fine * 0.01 + font * 0.006 - groove * 0.03 + cloud * 0.035
-    C = tint(n, lum, warm=cloud * 0.035 + groove * 0.03, red=groove * 0.02)
-    v = vessels(n, s + 4, trunks=6, r0=1.15, wander=0.2, branch=0.05, rmin=0.36, length=460, bias=np.pi / 2)
-    O = np.clip(blur(v, 0.5) * 0.8, 0, 1)
-    return C, H, O, 1.7
+    H = belly * 0.75 + fine * 0.07 + font * 0.02 - groove * 0.25 + cloud * 0.12
+    lum = (belly - 0.8) * 0.17 + fine * 0.025 + font * 0.014 * belly - groove * 0.17 + (idm - 0.5) * 0.07 + cloud * 0.03
+    C = tint(n, lum, warm=cloud * 0.03 + groove * 0.05, red=groove * 0.03)
+    v = blur(vessels(n, s + 4, trunks=5, r0=1.2, wander=0.16, branch=0.04, rmin=0.36, length=460, bias=np.pi / 2), 0.55)
+    C = C * (1 - np.clip(v, 0, 1)[..., None] * np.array([0.22, 0.55, 0.45])[None, None, :])
+    sheath = smooth(0.3, 2.2, warp(fibres(n, s + 5, 3, 24, 1.6, 0.9), dx, 0) * 0.7 + field(n, power(2.2, 1, 5), s + 7) * 0.8)
+    O = np.clip(sheath * 0.6 + groove * 0.12, 0, 1)                        # second color: the pale, thin epineurium
+    return C, H, O, 1.9
 
 def skin(n=N, s=131):
     f1, f2, idm = cells(n, 38, s, 0.85)
