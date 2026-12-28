@@ -10,15 +10,15 @@
     {id: 'light', n: 'Light', d: 'Same anatomy, drawn less often and a little softer while it moves. Sharp when still.'}];
   function gfx() { var v = null; try { v = localStorage.getItem('anat.gfx'); } catch (e) {} return v === 'full' || v === 'light' ? v : 'auto'; }
   var st = document.createElement('style');
-  st.textContent = '#gearbtn{width:32px;height:32px;padding:0;border-radius:50%;background:#121212;border:1px solid #e8e8e8;color:#fff;font-size:15px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}#gearbtn:hover{background:#262626}' +
+  st.textContent = '#gearbtn{width:32px;height:32px;padding:0;border-radius:50%;background:#000;border:1px solid #e8e8e8;color:#fff;font-size:15px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}#gearbtn:hover{background:#262626}' +
     '#setbg{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}' +
-    '#setbox{width:min(420px,100%);background:#121212;border:1px solid #e8e8e8;border-radius:16px;padding:18px 18px 16px;color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.6)}' +
+    '#setbox{width:min(420px,100%);background:#000;border:1px solid #e8e8e8;border-radius:16px;padding:18px 18px 16px;color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.6)}' +
     '#setbox h2{margin:0 0 14px;font-size:20px;display:flex;justify-content:space-between;align-items:center}' +
-    '#setbox h2 button{background:none;border:0;color:#b8b8b8;font-size:24px;cursor:pointer;padding:0 4px}' +
-    '#setbox h3{margin:0 0 10px;font-size:14px;color:#b8b8b8;font-weight:600;text-transform:uppercase;letter-spacing:.04em}' +
-    '.icrow{display:flex;gap:14px}.icopt{flex:1;background:#121212;border:2px solid #e8e8e8;border-radius:14px;padding:12px;text-align:center;cursor:pointer;color:#fff;font:600 15px system-ui,-apple-system,sans-serif}' +
+    '#setbox h2 button{background:none;border:0;color:#dcdcdc;font-size:24px;cursor:pointer;padding:0 4px}' +
+    '#setbox h3{margin:0 0 10px;font-size:14px;color:#dcdcdc;font-weight:600;text-transform:uppercase;letter-spacing:.04em}' +
+    '.icrow{display:flex;gap:14px}.icopt{flex:1;background:#000;border:2px solid #e8e8e8;border-radius:14px;padding:12px;text-align:center;cursor:pointer;color:#fff;font:600 15px system-ui,-apple-system,sans-serif}' +
     '.icopt img{width:84px;height:84px;border-radius:19px;display:block;margin:0 auto 8px}.icopt[aria-pressed="true"]{border-color:#fff;background:#262626}' +
-    '#icnote{margin:12px 0 0;font-size:13px;color:#a3a3a3;min-height:1em}';
+    '#icnote{margin:12px 0 0;font-size:13px;color:#d0d0d0;min-height:1em}';
   document.head.appendChild(st);
   var g = document.createElement('button'); g.id = 'gearbtn'; g.textContent = '⚙️'; g.setAttribute('aria-label', 'Settings'); g.title = 'Settings';
   var lg = document.getElementById('legal'); if (lg) lg.insertBefore(g, lg.firstChild); else { g.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:55'; document.body.appendChild(g); }
@@ -38,8 +38,8 @@
         return '<button class="icopt" data-id="' + i.id + '" aria-pressed="' + (cur() === i.id) + '"><img src="app-icons/' + i.id + '-180.png" alt="">' + i.n + '</button>';
       }).join('') + '</div><p id="icnote"></p>' +
       (sub() ? '<h3 style="margin-top:18px">Subscription</h3><div class="icrow"><button class="icopt subbtn" data-act="manage">Manage subscription</button><button class="icopt subbtn" data-act="restore">Restore purchases</button></div>' +
-        '<p id="subnote" style="margin:10px 0 0;font-size:13px;color:#a3a3a3">Change plan or cancel at least 24 hours before renewal. <a href="terms.html" style="color:#fff">Terms of use</a> · <a href="privacy.html" style="color:#fff">Privacy policy</a></p>' : '') +
-      '<h3 style="margin-top:18px">3D graphics</h3><div class="icrow">' + GFX.map(function (i) { return '<button class="icopt" data-gfx="' + i.id + '" aria-pressed="' + (gfx() === i.id) + '">' + i.n + '</button>'; }).join('') + '</div><p id="gfxnote" style="margin:10px 0 0;font-size:13px;color:#a3a3a3">' + GFX.filter(function (i) { return i.id === gfx(); })[0].d + '</p>' +
+        '<p id="subnote" style="margin:10px 0 0;font-size:13px;color:#d0d0d0">Change plan or cancel at least 24 hours before renewal. <a href="terms.html" style="color:#fff">Terms of use</a> · <a href="privacy.html" style="color:#fff">Privacy policy</a></p>' : '') +
+      '<h3 style="margin-top:18px">3D graphics</h3><div class="icrow">' + GFX.map(function (i) { return '<button class="icopt" data-gfx="' + i.id + '" aria-pressed="' + (gfx() === i.id) + '">' + i.n + '</button>'; }).join('') + '</div><p id="gfxnote" style="margin:10px 0 0;font-size:13px;color:#d0d0d0">' + GFX.filter(function (i) { return i.id === gfx(); })[0].d + '</p>' +
       '</div>';
     document.body.appendChild(bg);
     bg.querySelectorAll('[data-gfx]').forEach(function (b) { b.onclick = function () {
