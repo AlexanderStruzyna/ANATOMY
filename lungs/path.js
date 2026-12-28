@@ -1,6 +1,6 @@
 // Disease and device visuals. A visual state (VS) holds targets; every frame the shader uniforms ease toward them,
 // so collapse, re-expansion, fluid draining, clots dissolving and tubes moving are all animated.
-import {THREE, U, S, addPart} from './core.js?v=571';
+import {THREE, U, S, addPart} from './core.js?v=623';
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const LOBES = ['Right upper lobe', 'Right middle lobe', 'Right lower lobe', 'Left upper lobe', 'Left lower lobe'];
@@ -61,36 +61,47 @@ export function lobePoint(k, dir, inset = 0.8) {
 
 // ---------------------------------------------------------------- pleural fluid: level from volume (mL) by clipping the cavity mesh
 const FT = {};
-function volBelow(pos, idx, g, h) {
-  const O = g.clone().multiplyScalar(h); let vol = 0;
-  const P = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
-  const tet = (a, b, c) => { const A = a.clone().sub(O), B = b.clone().sub(O), C = c.clone().sub(O); return A.dot(B.cross(C)) / 6; };
-  for (let t = 0; t < idx.count; t += 3) {
-    for (let k = 0; k < 3; k++) { const i = idx.getX(t + k); P[k].set(pos.getX(i), pos.getY(i), pos.getZ(i)); }
-    const d = P.map(p => p.dot(g) - h); const poly = [];
-    for (let k = 0; k < 3; k++) { const a = P[k], b = P[(k + 1) % 3], da = d[k], db = d[(k + 1) % 3];
-      if (da <= 0) poly.push(a); if ((da < 0) !== (db < 0)) poly.push(a.clone().lerp(b, da / (da - db))); }
-    for (let k = 1; k + 1 < poly.length; k++) vol += tet(poly[0], poly[k], poly[k + 1]);
+function volBelow(pos, idx, g, h) {                     // volume of the cavity below the plane g.p = h (plain numbers: this runs 300 times per opening)
+  const gx = g.x, gy = g.y, gz = g.z, ox = gx * h, oy = gy * h, oz = gz * h;
+  const A = pos.array, plain = !!A && pos.itemSize === 3 && !pos.isInterleavedBufferAttribute && !pos.normalized;
+  const P = new Float64Array(9), d = new Float64Array(3), Q = new Float64Array(18); let vol = 0;
+  for (let t = 0, n = idx.count; t < n; t += 3) {
+    for (let k = 0; k < 3; k++) { const i = idx.getX(t + k), o = k * 3;
+      if (plain) { P[o] = A[i * 3]; P[o + 1] = A[i * 3 + 1]; P[o + 2] = A[i * 3 + 2]; } else { P[o] = pos.getX(i); P[o + 1] = pos.getY(i); P[o + 2] = pos.getZ(i); }
+      d[k] = P[o] * gx + P[o + 1] * gy + P[o + 2] * gz - h; }
+    if (d[0] > 0 && d[1] > 0 && d[2] > 0) continue;       // wholly above the level
+    let m = 0;                                            // the part of the triangle at or below the level
+    for (let k = 0; k < 3; k++) { const j = (k + 1) % 3, da = d[k], db = d[j], a = k * 3, b = j * 3;
+      if (da <= 0) { Q[m * 3] = P[a]; Q[m * 3 + 1] = P[a + 1]; Q[m * 3 + 2] = P[a + 2]; m++; }
+      if ((da < 0) !== (db < 0)) { const s = da / (da - db); Q[m * 3] = P[a] + (P[b] - P[a]) * s; Q[m * 3 + 1] = P[a + 1] + (P[b + 1] - P[a + 1]) * s; Q[m * 3 + 2] = P[a + 2] + (P[b + 2] - P[a + 2]) * s; m++; } }
+    const ax = Q[0] - ox, ay = Q[1] - oy, az = Q[2] - oz;
+    for (let k = 1; k + 1 < m; k++) { const b = k * 3, bx = Q[b] - ox, by = Q[b + 1] - oy, bz = Q[b + 2] - oz, cx = Q[b + 3] - ox, cy = Q[b + 4] - oy, cz = Q[b + 5] - oz;
+      vol += (ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx)) / 6; }
   }
   return Math.abs(vol);
 }
-function buildFluidTables() {
+const FSRC = [null, null];
+function buildFluidTables() {                             // only keeps the two cavity shapes; each table is worked out when it is first asked for
   for (const [side, id] of [[0, 'PLR'], [1, 'PLL']]) {
-    const m = S.byId[id]; if (!m) continue; const pos = m.geometry.attributes.position, idx = m.geometry.index;
-    for (const [k, g] of Object.entries(GRAV)) {
-      const gv = new THREE.Vector3(...g).normalize(); let lo = 1e9, hi = -1e9;
-      for (let i = 0; i < pos.count; i++) { const h = pos.getX(i) * gv.x + pos.getY(i) * gv.y + pos.getZ(i) * gv.z; lo = Math.min(lo, h); hi = Math.max(hi, h); }
-      const tab = []; for (let j = 0; j <= 24; j++) { const h = lo + (hi - lo) * j / 24; tab.push([h, volBelow(pos, idx, gv, h)]); }
-      FT[side + k] = tab;
-    }
+    const m = S.byId[id]; if (!m) continue;
+    FSRC[side] = {pos:m.geometry.attributes.position.clone(), idx:m.geometry.index.clone()};
   }
 }
+function fluidTable(side, k) {
+  const key = side + k; if (key in FT) return FT[key];
+  const src = FSRC[side], g = GRAV[k]; if (!src || !g) return undefined;
+  const pos = src.pos, idx = src.idx, gv = new THREE.Vector3(...g).normalize(); let lo = 1e9, hi = -1e9;
+  for (let i = 0; i < pos.count; i++) { const h = pos.getX(i) * gv.x + pos.getY(i) * gv.y + pos.getZ(i) * gv.z; lo = Math.min(lo, h); hi = Math.max(hi, h); }
+  const tab = []; for (let j = 0; j <= 24; j++) { const h = lo + (hi - lo) * j / 24; tab.push([h, volBelow(pos, idx, gv, h)]); }
+  return (FT[key] = tab);
+}
 export function levelFor(side, ml, posture) {
-  const tab = FT[side + posture]; if (!tab || ml <= 5) return -99;
+  if (ml <= 5) return -99;
+  const tab = fluidTable(side, posture); if (!tab) return -99;
   for (let j = 1; j < tab.length; j++) if (tab[j][1] >= ml) { const [h0, v0] = tab[j - 1], [h1, v1] = tab[j]; return h0 + (h1 - h0) * (ml - v0) / Math.max(1, v1 - v0); }
   return tab[tab.length - 1][0];
 }
-export const cavityML = side => { const t = FT[side + 'upright']; return t ? t[t.length - 1][1] : 0; };
+export const cavityML = side => { const t = fluidTable(side, 'upright'); return t ? t[t.length - 1][1] : 0; };
 
 // ---------------------------------------------------------------- devices (drawn): tubes, drains, needle, lines, clots
 const DEV = {};
