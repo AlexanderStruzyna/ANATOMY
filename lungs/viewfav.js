@@ -5,7 +5,7 @@
    stand-ins that click the real button. The real buttons keep their own click code, so nothing about how they work changes.
    Pins are kept in memory and saved per simulator and per row on this device where the browser allows it.
    Copy this file into each sim folder and load it after the page scripts:
-   <script src="viewfav.js?v=626" data-sim="lungs" defer></script>                                             */
+   <script src="viewfav.js?v=214" data-sim="lungs" defer></script>                                             */
 (() => {
   if (window.__viewfav) return; window.__viewfav = 1;
   const me = document.currentScript;
@@ -15,13 +15,17 @@
      shown and not in the menu, def = default pins (start of the button text, case ignored), groups = menu sections,
      extra = other rows folded into this one bar: act shows a switched-on button even when it is not pinned (except
      plain "off" states), keepRow leaves the row itself (for its sliders or lists) and only folds its buttons */
+  /* slide:true = where the row floats over the 3D picture it shrinks to one "☰ Views" button, and the menu slides out from
+     the nearest side of the picture (Alex, 2026-12-28: the buttons got in the way of the view). Pinned views come first in it.
+     slidePin = always-shown buttons that join the menu there, keep = buttons that stay visible while switched on.
+     Where the row sits outside the picture (brain on a phone) it stays a normal row. */
   const OFF = /^(off|plain|none|normal)\b/i;
   const CFG = {
-    'brain-sim': [{sel: '#views', name: 'Views', pin: '#sugBtn,#vMore', def: ['↺ Whole brain', 'Front', 'Slice'],
-      groups: [['Camera angles', /^(Whole brain|Front|Left|Right|Top|Base|Back|Medial)/i], ['Show inside', /^(See-through|Slice|Arteries|Angiogram|Nerves|.*Symptoms)/i], ['Screen', /./]]}],
+    'brain-sim': [{sel: '#views', name: 'Views', pin: '#bestBtn,#vMore', slide: true, tab: 'Views', slidePin: '#bestBtn', keep: '#fullv', def: ['↺ Whole brain', 'Front', 'Slice'],
+      groups: [['Camera angles', /^(Best view|Whole brain|Front|Left|Right|Top|Base|Back|Medial)/i], ['Show inside', /^(See-through|Slice|Arteries|Angiogram|Nerves|.*Symptoms)/i], ['Screen', /./]]}],
     'heart': [{heart: true}],
     'lungs': [
-      {sel: '#lens', name: 'Focus', ml: 'More focus views', def: ['🔍 Show the problem', '🫁 Whole lung', '🎛 Ventilator']},
+      {sel: '#lens', name: 'Focus', ml: 'More focus views', slide: true, tab: 'Focus views', def: ['🔍 Show the problem', '🫁 Whole lung', '🎛 Ventilator']},
       {sel: '#views', name: 'View', def: ['Front', 'Airway tree'], extra: [
         {sel: '#cuts', name: 'Slice', act: true, def: []},
         {sel: '#tools', name: 'Display', def: ['See-through']}]}],
@@ -65,6 +69,12 @@
 @media(max-width:620px){#vfpop{left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto;max-height:62vh;border-radius:14px 14px 0 0}}
 .vfstar{display:inline-block;margin-left:6px;padding:0 3px;color:#9db3c4;font-size:15px;line-height:1;cursor:pointer}.vfstar.on{color:#f2c14e}
 .vfpinr{display:contents}`;
+  css.textContent += `
+#vfpop.sl{display:block;width:min(270px,calc(100vw - 72px));border-radius:0 12px 12px 0;border-left:0;visibility:hidden;transform:translateX(-100%);clip-path:inset(0 0 0 100%);transition:transform .22s ease,clip-path .22s ease,visibility 0s .22s}
+#vfpop.sl .vfhd{white-space:nowrap}
+#vfpop.sl.rt{border-radius:12px 0 0 12px;border-left:1px solid #3c5568;border-right:0;transform:translateX(100%);clip-path:inset(0 100% 0 0)}
+#vfpop.sl.on{visibility:visible;transform:none;clip-path:inset(-40px -40px -40px 0);transition:transform .22s ease,clip-path .22s ease}#vfpop.sl.rt.on{clip-path:inset(-40px 0 -40px -40px)}
+@media (prefers-reduced-motion:reduce){#vfpop.sl{transition:none!important}}`;
   document.head.appendChild(css);
 
   const clean = s => (s || '').replace(/[←-⇿⌀-➿⬀-⯿\u{1f000}-\u{1faff}️★☆▾▴]/gu, '').replace(/\s+/g, ' ').trim();
@@ -83,6 +93,7 @@
   function views(r) {
     const el = document.querySelector(r.sel); if (!el) return [];
     const pin = r.pin ? new Set(el.querySelectorAll(r.pin)) : new Set();
+    if (r.sl && r.slidePin) el.querySelectorAll(r.slidePin).forEach(b => pin.delete(b));
     return [...el.querySelectorAll(r.pick || B)].filter(b => !pin.has(b) && !b.classList.contains('vfmore') && !b.classList.contains('vfpx') && !b.closest('#vfpop'));
   }
   function pins(r, list) {
@@ -98,11 +109,13 @@
   function apply(bar) {
     const el = document.querySelector(bar.sel); if (!el) return;
     if (sim === 'brain-sim') { el.classList.remove('vless'); const vm = el.querySelector('#vMore'); if (vm && !vm.classList.contains('vfh')) vm.classList.add('vfh'); }
+    const sl = !!bar.slide && getComputedStyle(el).position === 'absolute';
+    if (bar.sl !== sl) { if (popR === bar) popClose(); if (!sl && bar.slidePin) el.querySelectorAll(bar.slidePin).forEach(b => b.classList.remove('vfh')); bar.sl = sl; }
     const list = views(bar); if (!list.length) return;
     let hid = 0;
     /* main row: fold in place */
     const p = pins(bar, list);
-    for (const b of list) { const s = shown(bar, b, p); if (b.classList.contains('vfh') === s) b.classList.toggle('vfh', !s); if (!s && !gone(b)) hid++; }
+    for (const b of list) { const s = sl ? !!bar.keep && b.matches(bar.keep) && isOn(b) : shown(bar, b, p); if (b.classList.contains('vfh') === s) b.classList.toggle('vfh', !s); if (!s && !gone(b)) hid++; }
     /* other rows: fold the row (or its buttons) and put stand-ins for pinned / switched-on buttons in the main row */
     const want = [];
     for (const x of bar.extra || []) {
@@ -137,7 +150,8 @@
       const on = isOn(b); if (c.classList.contains('on') !== on) c.classList.toggle('on', on);
       if (c.getAttribute('aria-pressed') !== String(on)) c.setAttribute('aria-pressed', String(on));
     }
-    const txt = '▾ ' + (bar.ml || 'More views') + (hid ? ' (' + hid + ')' : '');
+    const cur = sl && list.find(b => isOn(b) && !gone(b) && !(bar.keep && b.matches(bar.keep)));
+    const txt = sl ? '☰ ' + bar.tab + (cur ? ': ' + label(cur) : '') : '▾ ' + (bar.ml || 'More views') + (hid ? ' (' + hid + ')' : '');
     if (bar.more.textContent !== txt) bar.more.textContent = txt;
     if (popR === bar) popRender();
   }
@@ -183,16 +197,30 @@
       for (const b of list) { const t = label(b); (groups.find(g => g[1].test(t)) || groups[groups.length - 1])[2].push(b); }
       for (const g of groups) if (g[2].length) sections.push([g[0], g[2].map(b => { const pn = p.has(keyOf(b)); if (pn) n++; return [ri + '|' + keyOf(b), b, pn]; })]);
     });
+    if (bar.sl) { const top = []; for (const g of sections) { top.push(...g[1].filter(i => i[2])); g[1] = g[1].filter(i => !i[2]); }
+      for (let i = sections.length; i--;) if (!sections[i][1].length) sections.splice(i, 1);
+      if (top.length) sections.unshift(['Pinned', top]); }
+    const row = bar.sl ? 'to the top' : 'to the row', offr = bar.sl ? 'from the top' : 'from the row';
     const many = sections.length > 1;
-    const html = `<div class="vfhd">${esc(bar.extra ? 'Views and display' : (bar.name === 'View' ? 'Views' : bar.name))} <small>tap ☆ to pin to the row</small><button class="vfx" aria-label="Close">✕</button></div>` +
+    const html = `<div class="vfhd">${esc(bar.sl ? bar.tab : bar.extra ? 'Views and display' : (bar.name === 'View' ? 'Views' : bar.name))} <small>${bar.sl ? '☆ pins to the top' : 'tap ☆ to pin to the row'}</small><button class="vfx" aria-label="Close">✕</button></div>` +
       sections.map(([nm, items]) => (many ? `<div class="vfg">${esc(nm)}</div>` : '') + items.map(([k, b, pn]) =>
-        `<div class="vfi"><button type="button" class="vfgo${isOn(b) ? ' on' : ''}" data-k="${esc(k)}">${esc(label(b))}</button><button type="button" class="vfs${pn ? ' on' : ''}" data-k="${esc(k)}" aria-pressed="${pn}" title="${pn ? 'Unpin from the row' : 'Pin to the row'}" aria-label="${pn ? 'Unpin' : 'Pin'} ${esc(label(b))}">${pn ? '★' : '☆'}</button></div>`
+        `<div class="vfi"><button type="button" class="vfgo${isOn(b) ? ' on' : ''}" data-k="${esc(k)}">${esc(label(b))}</button><button type="button" class="vfs${pn ? ' on' : ''}" data-k="${esc(k)}" aria-pressed="${pn}" title="${pn ? 'Unpin ' + offr : 'Pin ' + row}" aria-label="${pn ? 'Unpin' : 'Pin'} ${esc(label(b))}">${pn ? '★' : '☆'}</button></div>`
       ).join('')).join('') +
-      `<div class="vfft">${n} pinned${n > 4 ? ' (2 to 4 keeps the row tidy)' : ''}<button type="button" class="vfrs">Reset pins</button></div>`;
+      `<div class="vfft">${n} pinned${n > 4 && !bar.sl ? ' (2 to 4 keeps the row tidy)' : ''}<button type="button" class="vfrs">Reset pins</button></div>`;
     /* only rebuild when something changed: rebuilding mid-tap swallows the tap on phones */
     if (html !== pop._html) { pop._html = html; pop.innerHTML = html; }
   }
   function place() {
+    const st = pop.style, set = (k, v) => st.setProperty(k, v, 'important');
+    ['left', 'right', 'top', 'bottom', 'max-height'].forEach(k => st.removeProperty(k));
+    if (popR && popR.sl) {
+      const el = document.querySelector(popR.sel), S = (el.offsetParent || el.parentElement).getBoundingClientRect(), b = popBtn.getBoundingClientRect();
+      const rt = b.left + b.width / 2 > S.left + S.width / 2, down = b.top + b.height / 2 < S.top + S.height / 2; pop.classList.toggle('rt', rt);
+      set(rt ? 'right' : 'left', Math.max(0, rt ? document.documentElement.clientWidth - S.right : S.left) + 'px'); set(rt ? 'left' : 'right', 'auto');
+      const room = down ? innerHeight - b.bottom - 14 : b.top - Math.max(8, S.top) - 6;
+      if (down) { set('top', b.bottom + 6 + 'px'); set('bottom', 'auto'); } else { set('bottom', innerHeight - b.top + 6 + 'px'); set('top', 'auto'); }
+      set('max-height', Math.max(180, Math.min(520, room)) + 'px'); return;
+    }
     if (innerWidth <= 620) { pop.style.left = pop.style.top = ''; return; }
     const rc = popBtn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
     pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, rc.right - w)) + 'px';
@@ -200,7 +228,9 @@
   }
   function popOpen(bar, btn) {
     popEl(); if (pop.classList.contains('on') && popR === bar) return popClose();
-    popR = bar; popBtn = btn; pop._html = ''; popRender(); pop.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); place();
+    /* when the picture fills the screen, only things inside it can be seen */
+    const host = document.fullscreenElement || document.webkitFullscreenElement || document.body; if (pop.parentNode !== host) host.appendChild(pop);
+    popR = bar; popBtn = btn; pop._html = ''; popRender(); pop.classList.toggle('sl', !!bar.sl); pop.scrollTop = 0; place(); void pop.offsetWidth; pop.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); place();
   }
   function popClose() { if (!pop) return; pop.classList.remove('on'); if (popBtn) popBtn.setAttribute('aria-expanded', 'false'); popR = null; }
 
@@ -241,5 +271,7 @@
     for (const r of rows) { if (r.ok) continue; r.ok = r.heart ? heart(r) : watch(r); if (!r.ok) done = false; }
     if (done || ++tries > 240) clearInterval(t);
   }, 500);
+  /* a row can move in or out of the picture when the window changes size or the picture fills the screen */
+  let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => rows.forEach(r => r.slide && r.obs && apply(r)), 250); });
   window.VIEWFAV = {rows, apply: () => rows.forEach(r => r.obs && apply(r))};
 })();
