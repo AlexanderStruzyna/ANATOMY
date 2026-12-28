@@ -11,7 +11,7 @@
   const ASKED = new URLSearchParams(location.search), frame = $('#frame'), card = $('#card'), report = $('#report');
   const own = Object.hasOwn(window.SCHOOL_CASES, ASKED.get('case') || '') ? window.SCHOOL_CASES[ASKED.get('case')] : null, SKILL = own?.skill ? own : null;   // a skill lesson: written pages on one case of a simulator (skills.js)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=15', 'know.js?v=15', 'drive.js?v=15', 'guide.js?v=15', ...(SKILL ? ['hands.js?v=15'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=15', 'know.js?v=15', 'drive.js?v=16', 'guide.js?v=16', ...(SKILL ? ['hands.js?v=16'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {
@@ -67,7 +67,7 @@
   function paint(o) {
     if (G) {
       clearTimeout(capT); $('#cap').hidden = true; if (o.s) return closeup(o);
-      close?.f.classList.remove('on'); draw(o); const t = o.m === 'pic' ? '' : G.say(); if (t) { $('#cap').textContent = t; $('#cap').hidden = false; } return;
+      close?.f.classList.remove('on'); if (o.x) return G.live(o); draw(o); const t = o.m === 'pic' ? '' : G.say(); if (t) { $('#cap').textContent = t; $('#cap').hidden = false; } return;
     }
     const g = o.sim && o.sim !== KIND ? guest(o) : null;
     for (const x of Object.values(guests)) x.f.classList.toggle('on', x === g);
@@ -239,7 +239,7 @@
       try {
         draw();
         for (const [test, text, back] of X.slips || []) if (told !== text && test(w, k)) { told = text; slips++; said.replaceChildren(rich(text, 'p', {class: 'no'}), ...(back ? [el('button', {class: 'go', on: {click: reset}}, 'Start over')] : [])); said.scrollIntoView({block: 'nearest'}); if (back) ready = false; return; }
-        const was = k; while (k < X.tasks.length && X.tasks[k].ok(w)) k++; if (k !== was) { show1(); if (k < X.tasks.length) said.replaceChildren(X.tasks[k - 1].say ? rich(X.tasks[k - 1].say, 'p') : ''); else { done(); draw(); } }
+        const was = k; while (k < X.tasks.length && X.tasks[k].ok(w)) X.tasks[k++].then?.(w); if (k !== was) { show1(); if (k < X.tasks.length) said.replaceChildren(X.tasks[k - 1].say ? rich(X.tasks[k - 1].say, 'p') : ''); else { done(); draw(); } }
       } catch (e) { console.warn(e); }
     }, 250);
   }

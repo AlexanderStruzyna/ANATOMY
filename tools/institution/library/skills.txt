@@ -21,3 +21,14 @@
 1|Lines in the arm and in the bone|Choose the smallest line that does the job, and get into the blood within a minute when veins have collapsed.|@skill-picc @skill-io blood:clabsi_sa heart:hypovol
 2|Arterial lines and the groin after a catheter|Trust or distrust the pressure curve, and find the complications of a punctured artery.|@skill-aline @skill-sheath vascular:radocc vascular:avfem
 3|The catheter in the lung artery|Float the catheter by its curves and use the numbers to name the shock.|@skill-pac heart:cshock
+# Drips and circulatory support
+2|Drugs that raise the blood pressure|Start norepinephrine early, know when a second drug is needed, and add dobutamine when the pump is weak.|@skill-pressors @skill-inotropes heart:septic heart:cshock
+2|Drugs that open the vessels|Lower a dangerous pressure fast in flash lung edema, and know how far to go in each emergency.|@skill-vasodil heart:flash heart:dissection
+3|Pumps inside the aorta and the heart|Time a balloon pump by its curve, watch a small pump in the left ventricle, and find trouble in the leg.|@skill-iabp @skill-impella heart:cshock
+3|ECMO for the heart and the lungs|Follow the blood through both circuits, read the numbers, and work through a falling flow and a cold leg.|@skill-vaecmo @skill-vvecmo heart:ecmo lungs:flu-ards-ecmo
+# Brain, spine and nerve blocks
+3|Pressure in the skull|Place and run a drain in the ventricle, read the pressure wave, and climb the ladder of treatment.|@skill-evd @skill-bolt brain-sim:ehyd brain-sim:tdif
+1|Spinal tap|Decide who needs a CT first, take fluid safely, read it, and treat the headache that can follow.|@skill-lp @skill-bloodpatch brain-sim:emen reproductive:pdph
+3|Saving the spinal cord after a stent in the aorta|Raise the pressure at the top and lower the fluid pressure around the cord.|@skill-lumbardrain vascular:scitevar
+2|Spinal and epidural pain relief|Know the height of a block, treat a falling pressure, and find a bleed around the cord in time.|@skill-spinal @skill-epidural musculoskeletal:nof lungs:flail
+2|Nerve blocks with ultrasound|Block the shoulder or a broken hip, keep the dose safe, and expect the side effects.|@skill-isb @skill-hipblock nervous-system:phrenic musculoskeletal:nof

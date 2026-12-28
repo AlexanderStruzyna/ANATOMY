@@ -20,11 +20,12 @@ window.GuideDrive = (() => {
 .gd :is(#cwpan .cww,#cvpan .cvw){display:block!important;flex:1 1 0!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;min-height:0!important}
 .gd #vstp .vb{padding:0!important;overflow:hidden!important;display:flex!important;align-items:center;justify-content:center;height:100%}.gd #vstp canvas{width:auto!important;height:100%!important;max-width:100%!important;object-fit:contain;border-radius:0!important}
 .gd :is(#s3key,#bctrav,#vstp .v3k),.gd #vstp .vb>:not(canvas){display:none!important}
-.gd.g-3d :is(#cwpan,#vstp,#cvpan):not(.gx){opacity:0!important;pointer-events:none!important;top:0!important;z-index:-1!important}
+.gd.g-3d :is(#cwpan,#vstp,#cvpan):not(.gx){opacity:0!important;pointer-events:none!important;top:0!important;left:-300vw!important;right:auto!important;width:100vw!important;z-index:-1!important}
 .gd.g-do [data-gp]{display:flex!important;flex-direction:column!important;visibility:visible!important;opacity:1!important;position:fixed!important;left:auto!important;right:0!important;top:0!important;bottom:0!important;width:58%!important;height:auto!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;transform:none!important;border:0!important;border-left:1px solid #22303a!important;border-radius:0!important;box-shadow:none!important;resize:none!important;overflow:auto!important;z-index:9000!important;background:#10161b!important}
 .gd.g-do [data-gp]>:is(.eh,.grip){display:none!important}.gd.g-do [data-gp]>.eb{display:block!important;flex:1 1 auto!important;max-height:none!important;overflow:auto!important}
 .gd.g-do [data-gs]{width:42%!important;right:auto!important;height:100%!important}.gd.g-do :is(#cwpan,#vstp,#cvpan){display:none!important}
 .gd [data-gp] .rsz,.gd #defib .dfrow:has(.wave),.gd #defib:not(.pacing) .dfpace,.gd #defib.pacing .dfside>.dfrow{display:none!important}.gd #defib .dfb{min-height:40px}
+.gd #ntw:is(.hx,.hr)>:is(.nth,.ntt,.ntrz),.gd #ntw:is(.hx,.hr) :is(.ntcase,.drs),.gd #ntw.hx .ntbd,.gd #ntw.hr #ntslot,.gd #ntw.hx label:has(#evdbed),.gd #ntw.hx #evdbox button:not(#evdopen){display:none!important}
 .gd.g-do .g-lit{outline:3px solid #ffd24a!important;outline-offset:3px!important;animation:glit 1.2s ease-in-out infinite}@keyframes glit{50%{outline-color:#ffd24a55}}
 @media(max-width:640px){.gd.g-do [data-gp]{left:0!important;width:100%!important;top:30%!important;border-left:0!important;border-top:1px solid #22303a!important}.gd.g-do [data-gs]{width:100%!important;height:30%!important}}
 .gd.g-pic{--g3:0px!important}.gd.g-pic [data-gs]{visibility:hidden!important}.gd.g-pic :is(#w3lay,#walay){display:none!important}`;
@@ -160,14 +161,17 @@ window.GuideDrive = (() => {
     const nudge = () => w.dispatchEvent(new w.Event('resize'));
     /** mode: both, 3d or pic. */
     C.show = async (i, mode) => {
-      if (C.hand) { C.handsOff(); C.now = null; const turn = C.turn = {}; await H.open(w, id); if (C.turn !== turn || C.hand) return; }   // back from a device to the case, as it was
+      if (C.hand || C.odd) { C.handsOff(); C.alive(); C.now = null; const turn = C.turn = {}; await H.open(w, id); if (C.turn !== turn || C.hand || C.odd) return; }   // back from a device to the case, as it was
       const same = C.now === i; C.now = i; C.mode(mode); if (!same && frame.contentWindow && frame.contentDocument === d) H.go(w, i, C);   // not when the lesson has ended and the frame is empty
     };
     C.mode = mode => { const s = C.steps[C.now ?? 0]; if (mode !== '3d' && s && !s.pic) mode = '3d'; R.classList.toggle('g-3d', mode === '3d'); R.classList.toggle('g-pic', mode === 'pic'); R.style.setProperty('--g3', mode === 'both' ? '56%' : '100%'); nudge(); setTimeout(nudge, 350); };
     C.replay = () => { const i = C.now; if (sim === 'surgery') return H.go(w, i, C); if (w.CaseWalk?.replay && H.go === walk.go) w.CaseWalk.replay(); else H.go(w, i, C); };
+    /** A view the simulator can show outside its cases (LIVE in hands.js), such as a drain going in or a heart rhythm. */
+    C.live = async o => { const X = window.LIVE[o.x], turn = C.turn = {}; if (C.hand) C.handsOff(); if (C.odd !== X) { C.alive(); C.now = null; w.CaseWalk?.close?.(); C.odd = X; C.mode('3d'); await X.open?.(w, d); } else C.mode('3d'); if (C.turn === turn) X.go(w, o.n, d); };
+    C.alive = () => { const X = C.odd; C.odd = null; try { X?.shut?.(w, d); } catch { /* closed already */ } };
     /** Hands on: the simulator's own device panel (see hands.js) next to the 3D model, on a patient that answers. */
     C.hands = async X => {
-      if (C.hand) C.handsOff(); C.hand = X; C.turn = null; R.classList.remove('g-pic', 'g-3d'); R.style.setProperty('--g3', '100%'); w.CaseWalk?.close?.(); await X.open(w, d); if (C.hand !== X) return;
+      if (C.hand) C.handsOff(); C.alive(); C.hand = X; C.turn = null; R.classList.remove('g-pic', 'g-3d'); R.style.setProperty('--g3', '100%'); w.CaseWalk?.close?.(); await X.open(w, d); if (C.hand !== X) return;
       const p = await (async () => { for (let i = 0; i < 40; i++) { const e = d.querySelector(X.panel); if (e) return e; await wait(100); } throw Error('no panel'); })();
       for (let e = p; e && e !== d.body; e = e.parentElement) if (e.parentElement === d.body || chainOf(d).includes(e.parentElement)) { e.removeAttribute('data-gh'); e.setAttribute('data-gp', ''); }
       R.classList.add('g-do'); nudge(); setTimeout(nudge, 400);
