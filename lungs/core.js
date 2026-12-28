@@ -1,7 +1,7 @@
 // Core viewer: loads the BodyParts3D thorax (lobes, airways, pulmonary vessels, heart, chest wall), builds realistic
 // materials, moves everything with one shared breathing/disease deformation field, and renders solid stencil-capped slices.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=643';
+import {OrbitControls} from './OrbitControls.js?v=646';
 export {THREE};
 
 export const LAYERS = [
@@ -255,9 +255,14 @@ function makeMat(cat) {
       diffuseColor.rgb = mix(diffuseColor.rgb*(0.85+0.25*nz), vec3(0.78,0.6,0.28)*(0.85+0.3*vn(vOP*9.0)), fm*0.75);
       diffuseColor.rgb *= 0.4+0.6*ao; bh = nz*0.6 + fm*vn(vOP*9.0); rk=0.035;`;
     else if (['diaph', 'icm', 'acc', 'abd'].includes(cat)) body += `
+
+#ifdef R3D_TONE
+      diffuseColor.rgb *= 0.94;   // the fibers are drawn by real3d.js
+#else
       float st = 0.5+0.5*sin(dot(vOP, vec3(${cat === 'diaph' ? '2.0,1.0,3.0' : '1.0,9.0,2.0'})*2.4) + 2.0*vn(vOP*2.0));
       diffuseColor.rgb *= 0.82+0.24*st; bh=st*0.7; rk=0.03;
-      ${cat === 'diaph' ? 'float tend=smoothstep(4.5,1.5,length(vOP.xz-vec2(0.5,1.0))); diffuseColor.rgb=mix(diffuseColor.rgb, vec3(0.86,0.82,0.74), tend*0.8);' : ''}
+#endif
+      ${cat === 'diaph' ? 'float tend=smoothstep(4.5,1.5,length(vOP.xz-vec2(0.5,1.0))); diffuseColor.rgb=mix(diffuseColor.rgb, vec3(0.86,0.82,0.74), tend*0.8);\n#define R3D_SOFT tend\n' : ''}
       ${cat === 'acc' ? 'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0,0.25,0.15), uAcc*(0.35+0.45*uInsp));' : ''}
       ${cat === 'abd' ? 'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0,0.25,0.15), uAbd*(0.3+0.5*(1.0-uInsp)));' : ''}
       diffuseColor.rgb *= 0.45+0.55*ao;`;
@@ -312,7 +317,7 @@ export async function init(stage, onProgress) {
   renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, stencil:true, powerPreference:'high-performance'});
   if (!renderer.getContext()) throw new Error('WebGL is not available in this browser');
   renderer.debug.onShaderError = (gl, prog, vs, fs) => { const log = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || ''); emit('error', 'Graphics shader failed: ' + log.slice(0, 400)); };
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=643').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=646').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
   renderer.localClippingEnabled = true;
   stage.prepend(renderer.domElement);
@@ -355,7 +360,7 @@ export async function init(stage, onProgress) {
 }
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=643')).unpackMesh('lungs.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=646')).unpackMesh('lungs.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   try {
     const res = await fetch('lungs.bin?v=2');
     const ct = res.headers.get('content-type') || '';

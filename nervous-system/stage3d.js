@@ -1,14 +1,14 @@
 // The case on the real body. For every case it builds the actual problem (disc, clot, tumor, swollen nerve, dying tract ...) at the
 // real place, lights up the nerves and muscles that suffer, adds a magnified view (stagemag.js) and acts out each step of the player.
 // stagecases.js says which builders (OB) a case uses. L = how far the disease has gone, T = how far treatment has gone, D = L * (1 - T).
-import * as C from './core.js?v=384';
-import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=384';
-import {MAG} from './stagemag.js?v=399';
-import {STAGE, ACT} from './stagecases.js?v=561';
-import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=561';
-import {OV} from './stageact.js?v=605';
-import {MUSC, CRANIAL} from './data.js?v=384';
-import {keyItems, nerveWord} from './stagekey.js?v=563';
+import * as C from './core.js?v=646';
+import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=646';
+import {MAG} from './stagemag.js?v=646';
+import {STAGE, ACT} from './stagecases.js?v=646';
+import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=646';
+import {OV} from './stageact.js?v=646';
+import {MUSC, CRANIAL} from './data.js?v=646';
+import {keyItems, nerveWord} from './stagekey.js?v=646';
 const {THREE, S} = C;
 let APP = null, H = {}, ST = null, VES = null, hold = false;
 const $ = s => document.querySelector(s);
@@ -52,7 +52,7 @@ export const shift = (m, x, y, z) => { moved.set(m, 1); m.position.set(x, y, z);
 
 // ---------------- who is weak ----------------
 const MRC = [0x2a2f3a, 0x4a5a78, 0x9b6bd6, 0xd9c23a, 0xe08a2c];
-const mOwn = new THREE.Color(0xa2463c), mCol = new THREE.Color();
+const mOwn = new THREE.Color(0x8e3b32), mCol = new THREE.Color();
 function weakList() {
   const out = []; for (const p of S.parts) if (p.c === 'muscle') { const o = APP.st.motor[p.base]; if (!o) continue; const g = p.side === 'M' ? Math.min(o.R, o.L) : o[p.side]; if (g < 5) out.push({p, g}); } return out;
 }

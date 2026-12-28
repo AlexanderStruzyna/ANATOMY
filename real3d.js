@@ -31,7 +31,7 @@
   var W = window, D = document;
   if (W.Real3D) return;
   var me = D.currentScript, BASE = W.REAL3D_BASE || (me && me.src ? me.src.replace(/[^/]*$/, '') : '../');
-  var TEXV = '5';                                      // bump when the pictures in ../tex change
+  var TEXV = '6';                                      // bump when the pictures in ../tex change
   var SIM = (location.pathname.replace(/[^/]*$/, '').match(/([a-z0-9-]+)\/$/i) || [])[1] || '';
   var Q = location.search || '';
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -50,8 +50,8 @@
   // fib fibers run along one axis (the face across the fibers is left out)        ax  find that axis for each mesh
   // thin tubes thinner than about this radius (cm) lose the second color and most of the color changes: a sheath on a fine vessel reads as stripes
   var KIND = {
-    muscle:    {t: 'muscle',    cm: 5.0, n: 0.95, c: 1.0,  o: 0.4,  c2: 0xd9b3a6, r: 0.5,  f: 0.55, fs: 0.10, w: 0.45, s: 0.8,  st: [1, 0.28, 0.2],   cr: 0.27, cs: 0.5,  fib: 1, ax: 1},
-    tendon:    {t: 'tendon',    cm: 3.5, n: 0.7,  c: 0.9,  o: 0.5,  c2: 0xd99a8a, r: 0.4,  f: 0.5,  fs: 0.12, w: 0.3,  s: 0.5,  st: [1, 0.6, 0.45],   cr: 0.3,  cs: 0.35, fib: 1, ax: 1},
+    muscle:    {t: 'muscle',    cm: 5.0, n: 0.95, c: 1.0,  o: 0.4,  c2: 0xd9b3a6, r: 0.5,  f: 0.55, fs: 0.10, w: 0.45, s: 0.8,  st: [1, 0.28, 0.2],   cr: 0.27, cs: 0.28, fib: 1, ax: 1},
+    tendon:    {t: 'tendon',    cm: 3.5, n: 0.7,  c: 0.9,  o: 0.45, c2: 0xc9ab9c, r: 0.4,  f: 0.5,  fs: 0.12, w: 0.3,  s: 0.5,  st: [1, 0.6, 0.45],   cr: 0.3,  cs: 0.35, fib: 1, ax: 1},
     bone:      {t: 'bone',      cm: 8.0, n: 0.75, c: 1.0,  o: 0.8,  c2: 0x5a3d2a, r: 0.5,  f: 0.16, fs: 0.28, w: 0.15, s: 0.12, st: [1, 0.7, 0.5],    cr: 0.21, cs: 0.5},
     tooth:     {t: 'cartilage', cm: 2.0, n: 0.15, c: 0.3,  o: 0.0,  c2: 0xffffff, r: 0.1,  f: 0.8,  fs: 0.06, w: 0.3,  s: 0.3,  st: [1, 0.9, 0.8],    cr: 0.3,  cs: 0.2},
     cartilage: {t: 'cartilage', cm: 4.0, n: 0.4,  c: 0.8,  o: 0.5,  c2: 0xe9d9c9, r: 0.3,  f: 0.6,  fs: 0.10, w: 0.5,  s: 0.6,  st: [0.95, 0.8, 0.75], cr: 0.3, cs: 0.4},
@@ -234,18 +234,21 @@
 
   // ---------------------------------------------------------------- 3. the shader
   var TAG = 'r3d4';
-  var V_DECL = '\nvarying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nattribute vec3 r3dAx;\n';
+  var V_DECL = '\nvarying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nattribute vec4 r3dAx;\nattribute vec3 r3dQ;\n';
   var V_MAIN = '\n{ float r3s = length( modelMatrix[ 0 ].xyz );\n' +
-    '  vec3 r3a = r3dAx; float r3l = dot( r3a, r3a );\n' +
+    '  vec3 r3a = r3dAx.xyz; float r3l = dot( r3a, r3a );\n' +
     '  r3a = r3l > 0.1 ? r3a * inversesqrt( r3l ) : vec3( 0.0, 1.0, 0.0 );\n' +
-    '  vec3 r3t = normalize( cross( r3a, abs( r3a.z ) < 0.9 ? vec3( 0.0, 0.0, 1.0 ) : vec3( 1.0, 0.0, 0.0 ) ) );\n' +
+    // the frame across the fibers; along a followed course it is built from the axis that course never runs along (section 5)
+    '  bool r3f = r3l > 0.1 && r3dAx.w < -0.1;\n' +
+    '  vec3 r3r = r3f ? ( r3dAx.w > -0.5 ? vec3( 1.0, 0.0, 0.0 ) : r3dAx.w > -0.8 ? vec3( 0.0, 1.0, 0.0 ) : vec3( 0.0, 0.0, 1.0 ) ) : ( abs( r3a.z ) < 0.9 ? vec3( 0.0, 0.0, 1.0 ) : vec3( 1.0, 0.0, 0.0 ) );\n' +
+    '  vec3 r3t = normalize( cross( r3a, r3r ) + vec3( 1e-6, 0.0, 1e-6 ) );\n' +
     '  vec3 r3b = cross( r3t, r3a ); vec3 r3p = position * r3s;\n' +
-    '  vR3dP = vec3( dot( r3p, r3t ), dot( r3p, r3a ), dot( r3p, r3b ) );\n' +
+    '  vR3dP = r3f ? r3dQ * r3s : vec3( dot( r3p, r3t ), dot( r3p, r3a ), dot( r3p, r3b ) );\n' +
     '  vR3dN = vec3( dot( normal, r3t ), dot( normal, r3a ), dot( normal, r3b ) );\n' +
     '  vR3dT = normalize( normalMatrix * r3t ); vR3dA = normalize( normalMatrix * r3a ); vR3dB = normalize( normalMatrix * r3b ); }\n';
   var F_DECL = '\nuniform sampler2D r3dC;\nuniform sampler2D r3dN;\nuniform vec4 r3dA;\nuniform vec4 r3dB;\nuniform vec4 r3dF;\nuniform vec4 r3dS;\nuniform vec4 r3dM;\n' +
     'varying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\n' +
-    'vec3 r3dNs = vec3( 0.0, 0.0, 1.0 );\nvec3 r3dNf = vec3( 0.0, 0.0, 1.0 );\nfloat r3dOn = 0.0;\nfloat r3dFd = 1.0;\nfloat r3dVar = 0.0;\n' +
+    'vec3 r3dNs = vec3( 0.0, 0.0, 1.0 );\nvec3 r3dNf = vec3( 0.0, 0.0, 1.0 );\nfloat r3dOn = 0.0;\nfloat r3dFd = 1.0;\nfloat r3dVar = 0.0;\nfloat r3dSo = 0.0;\n' +
     // two soft lamps that stay with the camera (view space): a large one up and to the left, a small one to the right
     'vec3 r3dLamp( vec3 d, float k, float g ) {\n' +
     '  float a = dot( d, vec3( -0.45, 0.72, 0.53 ) ), b = dot( d, vec3( 0.74, 0.28, 0.61 ) );\n' +
@@ -264,15 +267,16 @@
     '  vec3 r3c = ( texture2D( r3dC, r3ux ).rgb * r3w.x + texture2D( r3dC, r3uy ).rgb * r3w.y + texture2D( r3dC, r3uz ).rgb * r3w.z ) * 2.0;\n' +
     '  vec3 r3q = r3p * r3dM.x;\n' +
     '  float r3g = ( texture2D( r3dC, r3q.zy + 0.19 ).g * r3w.x + texture2D( r3dC, r3q.xz + 0.63 ).g * r3w.y + texture2D( r3dC, r3q.xy + 0.41 ).g * r3w.z ) * 2.0;\n' +
-    '  float r3th = 1.0;\n' +
+    '  float r3th = 1.0, r3so = 1.0;\n' +
+    '  #ifdef R3D_SOFT\n    r3dSo = R3D_SOFT; r3so = 1.0 - 0.6 * R3D_SOFT; roughnessFactor *= 1.0 - 0.25 * R3D_SOFT;\n  #endif\n' +          // a simulator's own share of tendon in a muscle
     '  if ( r3dM.z > 0.0 ) {\n' +                        // how sharply the surface curves here, about 1 / radius of a tube, in 1 / cm
     '    vec3 r3nn = normalize( vR3dN ), r3ka = dFdx( r3nn ), r3kb = dFdy( r3nn ), r3pa = dFdx( vR3dP ), r3pb = dFdy( vR3dP );\n' +
     '    r3th = 1.0 - smoothstep( 0.6 / r3dM.z, 1.2 / r3dM.z, sqrt( ( dot( r3ka, r3ka ) + dot( r3kb, r3kb ) ) / ( dot( r3pa, r3pa ) + dot( r3pb, r3pb ) + 1e-9 ) ) );\n' +
     '  }\n' +
-    '  r3c = mix( vec3( 1.0 ), r3c, r3dA.z * ( 0.4 + 0.6 * r3th ) ) * mix( 1.0, r3g, r3dM.y );\n' +
+    '  r3c = mix( vec3( 1.0 ), r3c, r3dA.z * r3so * ( 0.4 + 0.6 * r3th ) ) * mix( 1.0, r3g, r3dM.y * r3so );\n' +
     '  diffuseColor.rgb *= R3D_TONE( r3c );\n' +
     '  float r3o = r3nx.b * r3w.x + r3ny.b * r3w.y + r3nz.b * r3w.z;\n' +
-    '  diffuseColor.rgb = mix( diffuseColor.rgb, r3dB.rgb, saturate( r3o * r3dA.w * r3th ) );\n' +
+    '  diffuseColor.rgb = mix( diffuseColor.rgb, r3dB.rgb, saturate( r3o * r3dA.w * r3th * r3so ) );\n' +
     '  roughnessFactor = clamp( roughnessFactor * ( 1.0 + r3dB.w * ( 1.0 - r3c.g ) * 3.0 ), 0.05, 1.0 );\n' +
     '}\n';
   // relief: the three projected slopes are turned into one change of the surface direction, in view space
@@ -281,6 +285,7 @@
     '  vec2 r3tx = r3nx.rg * 2.0 - 1.0, r3ty = r3ny.rg * 2.0 - 1.0, r3tz = r3nz.rg * 2.0 - 1.0;\n' +
     '  vec3 r3d = vec3( 0.0, r3tx.y, r3tx.x ) * r3w.x + vec3( r3ty.x, 0.0, r3ty.y ) * r3w.y + vec3( r3tz.x, r3tz.y, 0.0 ) * r3w.z;\n' +
     '  float r3s = r3dA.y * r3dFd;\n' +
+    '  #ifdef R3D_SOFT\n    r3s *= 1.0 - 0.35 * R3D_SOFT;\n  #endif\n' +
     '  #ifdef DOUBLE_SIDED\n    r3s *= gl_FrontFacing ? 1.0 : -1.0;\n  #endif\n' +
     '  #ifdef FLIP_SIDED\n    r3s = -r3s;\n  #endif\n' +
     '  vec3 r3v = ( normalize( vR3dT ) * r3d.x + normalize( vR3dA ) * r3d.y + normalize( vR3dB ) * r3d.z ) * r3s;\n' +
@@ -308,7 +313,7 @@
       '  float r3k = saturate( ( r3n + r3dF.z ) / ( 1.0 + r3dF.z ) ) - saturate( r3n );\n' +
       '  vec3 r3i = directLight.color * ( r3k * r3dF.w * r3dOn );\n' +
       (old ? '  #ifndef PHYSICALLY_CORRECT_LIGHTS\n    r3i *= PI;\n  #endif\n' : '') +
-      '  reflectedLight.directDiffuse += r3i * r3dS.rgb * ' + lam + '( material.diffuseColor );\n}\n' +
+      '  reflectedLight.directDiffuse += r3i * mix( r3dS.rgb, vec3( 1.0, 0.76, 0.55 ), r3dSo ) * ' + lam + '( material.diffuseColor );\n}\n' +
       '#undef RE_Direct\n#define RE_Direct RE_Direct_R3d\n';
     return hookCache;
   }
@@ -384,51 +389,184 @@
   }
 
   // ---------------------------------------------------------------- 5. fiber direction of each belly
-  // Parts whose fibers run along their length (muscle, tendon, nerve): every connected piece of the mesh gets its long
-  // axis as a per-point value (r3dAx). The shader lays the fibers along it. Pieces without a clear long axis keep "up".
+  // Muscle, tendon and nerve have fibers along their length. Every connected piece of a mesh gets its own fiber course:
+  // - a long piece (most muscles, all tendons and nerves) is followed from end to end: rings of equal distance from one tip
+  //   give a center line that bends and forks with it, and the fibers run along that line and draw together where it narrows
+  // - a broad piece gets one direction, the way it is longest
+  // - the broad and ring-shaped muscles are known by name (FIBERS); a simulator can say more in geometry.userData.fiber:
+  //   {dir: [x, y, z]} straight; {tip: [x, y, z]} a fan from the end of the part that lies in this direction; {from: [x, y, z]}
+  //   a fan from a point; {trunk: pitch} around the trunk, rising by pitch degrees toward the back (above 0: down and forward);
+  //   {around: 1} in rings about the middle of the part (axis 0 = x, 1 = y, 2 = z); {dome: 1} from the top down its sides
+  // Result: r3dAx = fiber direction, its fourth value tells the shader what it holds (1 nothing, 0 straight, below 0 the
+  // place along and across the fibers is in r3dQ, and which axis the frame was built from).
+  var FIBERS = [                          // dir and tip are for the right side (negative x) and are turned over for the left
+    [/external oblique|external intercostal/, {trunk: 48}], [/internal oblique/, {trunk: -42}], [/(internal|innermost) intercostal/, {trunk: -48}],
+    [/transversus abdominis/, {trunk: 0}], [/transversus thoracis/, {trunk: -55}], [/serratus anterior/, {trunk: 18}], [/diaphragm/, {dome: 1}],
+    [/deltoid/, {tip: [0, -1, 0]}], [/pectoralis major/, {tip: [-1, 0.2, 0]}], [/pectoralis minor/, {tip: [-0.6, 1, 0]}], [/latissimus/, {tip: [-0.8, 1, 0.3]}],
+    [/descending part of trapezius/, {tip: [-1, -0.4, 0]}], [/transverse part of trapezius/, {dir: [-1, -0.08, 0.35]}], [/ascending part of trapezius/, {tip: [-0.5, 1, 0]}],
+    [/(supra|infra)spinatus|subscapularis/, {tip: [-1, 0.35, 0.3]}], [/rhomboid/, {dir: [-1, -0.7, 0]}],
+    [/serratus posterior superior/, {dir: [-1, -0.75, 0]}], [/serratus posterior inferior/, {dir: [-1, 0.5, 0.1]}],
+    [/gluteus maximus/, {dir: [-0.78, -0.62, 0.05]}], [/gluteus (medius|minimus)/, {tip: [-0.5, -1, 0]}], [/iliacus/, {tip: [0, -1, 0]}],
+    [/adductor magnus/, {tip: [0.6, 1, 0]}], [/obturator externus/, {tip: [-1, 0, 0]}], [/quadratus femoris|pronator quadratus/, {dir: [1, 0, 0.15]}],
+    [/quadratus lumborum|platysma|frontalis|occipitalis/, {dir: [0, 1, 0.05]}], [/masseter/, {dir: [0, 1, 0.35]}], [/temporalis/, {tip: [0, -1, 0.25]}],
+    [/mylohyoid/, {dir: [1, -0.25, -0.2]}], [/buccinator/, {dir: [0.4, 0, 1]}], [/orbicularis/, {around: 2}], [/anal sphincter/, {around: 1}]
+  ];
+  var TRUNK = [0, 0, SIM === 'lungs' ? -4.6 : 6];          // the upright axis of the trunk in the simulator's own space
+  function hint(name) {
+    var nm = clean(name || '').replace(/\b(right|left)\b ?/g, ''), i, k, r = null;
+    for (i = 0; i < FIBERS.length; i++) if (FIBERS[i][0].test(nm)) { r = {side: 1}; for (k in FIBERS[i][1]) r[k] = FIBERS[i][1][k]; break; }
+    return r;
+  }
   var axQueue = [], axBusy = false;
-  function wantAxis(g) { if (g.__r3dAx || !g.attributes || !g.attributes.position) return; g.__r3dAx = 1; axQueue.push(g); if (!axBusy) { axBusy = true; setTimeout(axRun, 0); } }
+  function wantAxis(g, name, kind) {
+    if (g.__r3dAx || !g.attributes || !g.attributes.position) return; g.__r3dAx = 1;
+    if (kind === 'muscle' && !g.userData.fiber) g.userData.fiber = hint(name);
+    axQueue.push(g); if (!axBusy) { axBusy = true; setTimeout(axRun, 0); }
+  }
   function axRun() {
     var t0 = performance.now(), did = false;
-    while (axQueue.length && performance.now() - t0 < 7) { var g = axQueue.shift(); try { did = axis(g) || did; } catch (e) {} }
+    while (axQueue.length && performance.now() - t0 < 8) { var g = axQueue.shift(); try { did = fibers(g) || did; } catch (e) { try { console.warn('real3d: fibers', e); } catch (x) {} } }
     if (did) poke();
-    if (axQueue.length) setTimeout(axRun, 16); else axBusy = false;
+    if (axQueue.length) setTimeout(axRun, 10); else axBusy = false;
   }
-  function axis(g) {
+  function fibers(g) {
     var pos = g.attributes.position; if (!pos || pos.isInterleavedBufferAttribute || !pos.array || pos.itemSize !== 3 || !T) return false;
-    var a = pos.array, n = pos.count, i, j; if (n < 12 || n > 400000) return false;
-    // join points that share a place, then pieces that share a triangle
-    var par = new Int32Array(n), size = 1; while (size < n * 2) size <<= 1;
-    var tab = new Int32Array(size).fill(-1), mask = size - 1;
-    for (i = 0; i < n; i++) {
-      var x = a[i * 3], y = a[i * 3 + 1], z = a[i * 3 + 2];
-      var h = (Math.imul(Math.round(x * 400), 73856093) ^ Math.imul(Math.round(y * 400), 19349663) ^ Math.imul(Math.round(z * 400), 83492791)) & mask;
-      for (;;) { j = tab[h]; if (j < 0) { tab[h] = i; par[i] = i; break; } if (Math.abs(a[j * 3] - x) < 2e-3 && Math.abs(a[j * 3 + 1] - y) < 2e-3 && Math.abs(a[j * 3 + 2] - z) < 2e-3) { par[i] = j; break; } h = (h + 1) & mask; }
+    var a = pos.array, n = pos.count, i, j, k; if (n < 12 || n > 400000) return false;
+    var AX = new Int8Array(n * 4), Q = null, any = false, H = g.userData && g.userData.fiber;
+    if (H) { Q = H.dir ? null : new Float32Array(n * 3); given(a, n, H, AX, Q); any = true; }
+    else {
+      // join points that share a place
+      var rep = new Int32Array(n), size = 1; while (size < n * 2) size <<= 1;
+      var tab = new Int32Array(size).fill(-1), mask = size - 1, m = 0, vid = new Int32Array(n);
+      for (i = 0; i < n; i++) {
+        var x = a[i * 3], y = a[i * 3 + 1], z = a[i * 3 + 2];
+        var h = (Math.imul(Math.round(x * 400), 73856093) ^ Math.imul(Math.round(y * 400), 19349663) ^ Math.imul(Math.round(z * 400), 83492791)) & mask;
+        for (;;) { j = tab[h]; if (j < 0) { tab[h] = i; rep[i] = i; vid[i] = m++; break; } if (Math.abs(a[j * 3] - x) < 2e-3 && Math.abs(a[j * 3 + 1] - y) < 2e-3 && Math.abs(a[j * 3 + 2] - z) < 2e-3) { rep[i] = j; vid[i] = vid[j]; break; } h = (h + 1) & mask; }
+      }
+      var P = new Float64Array(m * 3); for (i = 0; i < n; i++) if (rep[i] === i) { P[vid[i] * 3] = a[i * 3]; P[vid[i] * 3 + 1] = a[i * 3 + 1]; P[vid[i] * 3 + 2] = a[i * 3 + 2]; }
+      // neighbors of each point, and the skin area it stands for
+      var ix = g.index ? g.index.array : null, nt = Math.floor((ix ? ix.length : n) / 3), deg = new Int32Array(m + 1), ar = new Float64Array(m), tri = new Int32Array(nt * 3), t, u0, u1, u2;
+      for (t = 0; t < nt; t++) {
+        u0 = vid[ix ? ix[t * 3] : t * 3]; u1 = vid[ix ? ix[t * 3 + 1] : t * 3 + 1]; u2 = vid[ix ? ix[t * 3 + 2] : t * 3 + 2];
+        if (u0 === u1 || u1 === u2 || u0 === u2) { tri[t * 3] = -1; continue; }
+        tri[t * 3] = u0; tri[t * 3 + 1] = u1; tri[t * 3 + 2] = u2; deg[u0] += 2; deg[u1] += 2; deg[u2] += 2;
+        var ax = P[u1 * 3] - P[u0 * 3], ay = P[u1 * 3 + 1] - P[u0 * 3 + 1], az = P[u1 * 3 + 2] - P[u0 * 3 + 2], bx = P[u2 * 3] - P[u0 * 3], by = P[u2 * 3 + 1] - P[u0 * 3 + 1], bz = P[u2 * 3 + 2] - P[u0 * 3 + 2];
+        var cx = ay * bz - az * by, cy = az * bx - ax * bz, cz = ax * by - ay * bx, S = Math.sqrt(cx * cx + cy * cy + cz * cz) / 6; ar[u0] += S; ar[u1] += S; ar[u2] += S;
+      }
+      var st = new Int32Array(m + 1); for (i = 0; i < m; i++) st[i + 1] = st[i] + deg[i];
+      var nb = new Int32Array(st[m]), fill = st.slice(); 
+      for (t = 0; t < nt; t++) { u0 = tri[t * 3]; if (u0 < 0) continue; u1 = tri[t * 3 + 1]; u2 = tri[t * 3 + 2]; nb[fill[u0]++] = u1; nb[fill[u0]++] = u2; nb[fill[u1]++] = u0; nb[fill[u1]++] = u2; nb[fill[u2]++] = u0; nb[fill[u2]++] = u1; }
+      var G = {m: m, P: P, st: st, nb: nb, ar: ar, d: new Float64Array(m).fill(-1), AX: new Float32Array(m * 4), Q: new Float32Array(m * 3)}, seenV = new Uint8Array(m);
+      for (i = 0; i < m; i++) if (!seenV[i]) { var list = walk(G, i, seenV); if (list.length >= 8 && course(G, list)) any = true; }
+      if (!any) return false;
+      Q = new Float32Array(n * 3);
+      for (i = 0; i < n; i++) { j = vid[i]; for (k = 0; k < 4; k++) AX[i * 4 + k] = Math.round(G.AX[j * 4 + k] * 127); for (k = 0; k < 3; k++) Q[i * 3 + k] = G.Q[j * 3 + k]; }
     }
-    function find(v) { while (par[v] !== v) { par[v] = par[par[v]]; v = par[v]; } return v; }
-    function join(p, q) { p = find(p); q = find(q); if (p !== q) par[q] = p; }
-    var ix = g.index ? g.index.array : null, nt = ix ? ix.length : n;
-    for (i = 0; i + 2 < nt; i += 3) { var i0 = ix ? ix[i] : i, i1 = ix ? ix[i + 1] : i + 1, i2 = ix ? ix[i + 2] : i + 2; join(i0, i1); join(i1, i2); }
-    // long axis of each piece: the direction its points spread most (first principal axis)
-    var id = new Int32Array(n), nc = 0, root = new Int32Array(n).fill(-1);
-    for (i = 0; i < n; i++) { var r = find(i); if (root[r] < 0) root[r] = nc++; id[i] = root[r]; }
-    var S = new Float64Array(nc * 10);
-    for (i = 0; i < n; i++) { var o = id[i] * 10, px = a[i * 3], py = a[i * 3 + 1], pz = a[i * 3 + 2]; S[o]++; S[o + 1] += px; S[o + 2] += py; S[o + 3] += pz; S[o + 4] += px * px; S[o + 5] += py * py; S[o + 6] += pz * pz; S[o + 7] += px * py; S[o + 8] += px * pz; S[o + 9] += py * pz; }
-    var AX = new Float32Array(nc * 3), any = false;
-    for (var c = 0; c < nc; c++) {
-      var q = c * 10, k = S[q]; if (k < 8) continue;
-      var mx = S[q + 1] / k, my = S[q + 2] / k, mz = S[q + 3] / k;
-      var xx = S[q + 4] / k - mx * mx, yy = S[q + 5] / k - my * my, zz = S[q + 6] / k - mz * mz, xy = S[q + 7] / k - mx * my, xz = S[q + 8] / k - mx * mz, yz = S[q + 9] / k - my * mz;
-      var vx = 0.3, vy = 1, vz = 0.2, lam = 0;
-      for (var it = 0; it < 24; it++) { var nx = xx * vx + xy * vy + xz * vz, ny = xy * vx + yy * vy + yz * vz, nz = xz * vx + yz * vy + zz * vz; lam = Math.sqrt(nx * nx + ny * ny + nz * nz); if (lam < 1e-12) break; vx = nx / lam; vy = ny / lam; vz = nz / lam; }
-      var rest = xx + yy + zz - lam;
-      if (lam > 1e-9 && lam > rest * 1.15) { AX[c * 3] = vx; AX[c * 3 + 1] = vy; AX[c * 3 + 2] = vz; any = true; }
-    }
-    if (!any) return false;
-    var out = new Int8Array(n * 3);
-    for (i = 0; i < n; i++) { var e = id[i] * 3; out[i * 3] = Math.round(AX[e] * 127); out[i * 3 + 1] = Math.round(AX[e + 1] * 127); out[i * 3 + 2] = Math.round(AX[e + 2] * 127); }
-    g.setAttribute('r3dAx', new T.BufferAttribute(out, 3, true));
+    g.setAttribute('r3dAx', new T.BufferAttribute(AX, 4, true)); if (Q) g.setAttribute('r3dQ', new T.BufferAttribute(Q, 3));
     return true;
+  }
+  function walk(G, s, seenV) { var L = [s], q = 0; seenV[s] = 1; while (q < L.length) { var v = L[q++]; for (var e = G.st[v]; e < G.st[v + 1]; e++) { var w = G.nb[e]; if (!seenV[w]) { seenV[w] = 1; L.push(w); } } } return L; }
+  function dist(G, list, s) {              // shortest way over the surface from s to every point of the piece (binary heap); returns the farthest point
+    var d = G.d, P = G.P, st = G.st, nb = G.nb, hv = [s], hd = [0], i, far = s; for (i = 0; i < list.length; i++) d[list[i]] = 1e30; d[s] = 0;
+    while (hv.length) {
+      var v = hv[0], dv = hd[0], lv = hv.pop(), ld = hd.pop(), len = hv.length;
+      if (len) { i = 0; for (;;) { var c = i * 2 + 1; if (c >= len) break; if (c + 1 < len && hd[c + 1] < hd[c]) c++; if (hd[c] >= ld) break; hd[i] = hd[c]; hv[i] = hv[c]; i = c; } hd[i] = ld; hv[i] = lv; }
+      if (dv > d[v]) continue; if (dv > d[far]) far = v;
+      for (var e = st[v]; e < st[v + 1]; e++) {
+        var w = nb[e], x = P[w * 3] - P[v * 3], y = P[w * 3 + 1] - P[v * 3 + 1], z = P[w * 3 + 2] - P[v * 3 + 2], nd = dv + Math.sqrt(x * x + y * y + z * z);
+        if (nd < d[w] - 1e-9) { d[w] = nd; i = hv.length; hv.push(w); hd.push(nd); while (i > 0) { var p = (i - 1) >> 1; if (hd[p] <= nd) break; hd[i] = hd[p]; hv[i] = hv[p]; i = p; } hd[i] = nd; hv[i] = w; }
+      }
+    }
+    return far;
+  }
+  function course(G, L) {
+    var P = G.P, ar = G.ar, d = G.d, i, j, k, v, e, w;
+    // middle, long axis and skin area of the piece
+    var W0 = 0, mx = 0, my = 0, mz = 0; for (i = 0; i < L.length; i++) { v = L[i]; w = ar[v]; W0 += w; mx += w * P[v * 3]; my += w * P[v * 3 + 1]; mz += w * P[v * 3 + 2]; }
+    if (!(W0 > 0)) return false; mx /= W0; my /= W0; mz /= W0;
+    var xx = 0, yy = 0, zz = 0, xy = 0, xz = 0, yz = 0, far = L[0], fd = -1;
+    for (i = 0; i < L.length; i++) { v = L[i]; w = ar[v] / W0; var px = P[v * 3] - mx, py = P[v * 3 + 1] - my, pz = P[v * 3 + 2] - mz; xx += w * px * px; yy += w * py * py; zz += w * pz * pz; xy += w * px * py; xz += w * px * pz; yz += w * py * pz; var q = px * px + py * py + pz * pz; if (q > fd) { fd = q; far = v; } }
+    var vx = 0.3, vy = 1, vz = 0.2, lam = 0;
+    for (var it = 0; it < 24; it++) { var nx = xx * vx + xy * vy + xz * vz, ny = xy * vx + yy * vy + yz * vz, nz = xz * vx + yz * vy + zz * vz; lam = Math.sqrt(nx * nx + ny * ny + nz * nz); if (lam < 1e-12) break; vx = nx / lam; vy = ny / lam; vz = nz / lam; }
+    var clear = lam > 1e-9 && lam > (xx + yy + zz - lam) * 1.15;
+    // from one tip to the other; a piece much longer than it is around is followed, any other gets its long axis
+    far = dist(G, L, far); far = dist(G, L, far); far = dist(G, L, far); var top = 0; for (i = 0; i < L.length; i++) if (d[L[i]] > top) top = d[L[i]];
+    if (!(top > 0) || W0 / top > 0.72 * top) {
+      if (!clear) return false;
+      for (i = 0; i < L.length; i++) { v = L[i]; G.AX[v * 4] = vx; G.AX[v * 4 + 1] = vy; G.AX[v * 4 + 2] = vz; G.AX[v * 4 + 3] = -0.33 * (1 + frame([vx, vy, vz])); put(G, v, [0, 0, 0], [vx, vy, vz], 0, 1, frame([vx, vy, vz])); }
+      return true;
+    }
+    // rings: points at the same distance that touch each other
+    var edge = 0, ne = 0; for (i = 0; i < L.length; i++) { v = L[i]; for (e = G.st[v]; e < G.st[v + 1]; e++) { w = G.nb[e]; edge += Math.abs(d[v] - d[w]); ne++; } }
+    var h = Math.max(top / 60, 2.4 * edge / Math.max(ne, 1)), node = G.node || (G.node = new Int32Array(G.m).fill(-1)), N = [], stack = [];
+    for (i = 0; i < L.length; i++) node[L[i]] = -1;
+    for (i = 0; i < L.length; i++) {
+      if (node[L[i]] >= 0) continue; var b = Math.floor(d[L[i]] / h), id = N.length, R = {b: b, w: 0, c: [0, 0, 0], a: null, r: 0, s: 0, up: {}, dn: {}}; N.push(R); node[L[i]] = id; stack.push(L[i]);
+      while (stack.length) { v = stack.pop(); w = ar[v] + 1e-9; R.w += w; R.c[0] += w * P[v * 3]; R.c[1] += w * P[v * 3 + 1]; R.c[2] += w * P[v * 3 + 2]; for (e = G.st[v]; e < G.st[v + 1]; e++) { j = G.nb[e]; if (node[j] < 0 && Math.floor(d[j] / h) === b) { node[j] = id; stack.push(j); } } }
+      R.c[0] /= R.w; R.c[1] /= R.w; R.c[2] /= R.w;
+    }
+    for (i = 0; i < L.length; i++) { v = L[i]; var nv = node[v]; for (e = G.st[v]; e < G.st[v + 1]; e++) { j = node[G.nb[e]]; if (j !== nv) { if (N[j].b > N[nv].b) N[nv].up[j] = 1; else N[nv].dn[j] = 1; } } }
+    for (i = 0; i < N.length; i++) { N[i].up = Object.keys(N[i].up).map(Number); N[i].dn = Object.keys(N[i].dn).map(Number); }
+    var order = N.map(function (_, q) { return q; }).sort(function (p, q) { return N[p].b - N[q].b; });
+    // a small side ring that leads nowhere is a bump on the surface: it goes with the ring it sits on
+    for (i = order.length - 1; i >= 0; i--) { var R1 = N[order[i]]; R1.len = 1; for (j = 0; j < R1.up.length; j++) R1.len = Math.max(R1.len, 1 + N[R1.up[j]].len); }
+    for (i = 0; i < order.length; i++) { R = N[order[i]]; if (R.dn.length) { var big = R.dn[0]; for (j = 1; j < R.dn.length; j++) if (N[R.dn[j]].w > N[big].w) big = R.dn[j]; R.on = big; var sib = 0; for (j = 0; j < N[big].up.length; j++) { var o = N[N[big].up[j]]; if (o !== R && o.w * o.len > sib) sib = o.w * o.len; } R.bump = N[big].bump || (R.len < 4 && R.w * R.len < 0.35 * sib); } }
+    var live = function (z) { return !N[z].bump; }, mean = function (l, f) { var r = [0, 0, 0], ww = 0; for (var z = 0; z < l.length; z++) { var o = N[l[z]], q = o.w; ww += q; var c = f(o); r[0] += q * c[0]; r[1] += q * c[1]; r[2] += q * c[2]; } return [r[0] / ww, r[1] / ww, r[2] / ww]; };
+    for (i = 0; i < N.length; i++) { N[i].U = N[i].up.filter(live); N[i].D = N[i].dn.filter(live); }
+    var getC = function (o) { return o.c; };
+    for (k = 0; k < 4; k++) { var nc = N.map(function (R) { if (R.bump || !R.U.length || !R.D.length) return R.c; var p = mean(R.U, getC), q = mean(R.D, getC); return [R.c[0] * 0.4 + (p[0] + q[0]) * 0.3, R.c[1] * 0.4 + (p[1] + q[1]) * 0.3, R.c[2] * 0.4 + (p[2] + q[2]) * 0.3]; }); for (i = 0; i < N.length; i++) N[i].c = nc[i]; }
+    for (i = 0; i < order.length; i++) {
+      R = N[order[i]]; if (R.bump) continue; var p1 = R.U.length ? mean(R.U, getC) : R.c, p0 = R.D.length ? mean(R.D, getC) : R.c, dx = p1[0] - p0[0], dy = p1[1] - p0[1], dz = p1[2] - p0[2], dl = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      R.a = dl > 1e-6 ? [dx / dl, dy / dl, dz / dl] : [vx, vy, vz]; if (R.D.length) { var s0 = mean(R.D, function (o) { return [o.s, 0, 0]; })[0]; R.s = s0 + Math.sqrt(Math.pow(R.c[0] - p0[0], 2) + Math.pow(R.c[1] - p0[1], 2) + Math.pow(R.c[2] - p0[2], 2)); }
+    }
+    for (k = 0; k < 2; k++) { var na = N.map(function (R) { if (R.bump) return null; var l = R.U.concat(R.D); if (!l.length) return R.a; var q = mean(l, function (o) { return o.a; }), r = [R.a[0] + q[0], R.a[1] + q[1], R.a[2] + q[2]], z = Math.sqrt(r[0] * r[0] + r[1] * r[1] + r[2] * r[2]); return z > 1e-3 ? [r[0] / z, r[1] / z, r[2] / z] : R.a; }); for (i = 0; i < N.length; i++) N[i].a = na[i]; }
+    for (i = 0; i < order.length; i++) { R = N[order[i]]; if (R.bump) { var B = N[R.on]; while (B.bump) B = N[B.on]; R.c = B.c; R.a = B.a; R.s = B.s; R.src = B; } }
+    // how thick each ring is, and the reference axis that no part of the course runs along
+    var worst = [0, 0, 0];
+    for (i = 0; i < L.length; i++) { v = L[i]; R = N[node[v]]; var ex = P[v * 3] - R.c[0], ey = P[v * 3 + 1] - R.c[1], ez = P[v * 3 + 2] - R.c[2], al = ex * R.a[0] + ey * R.a[1] + ez * R.a[2]; R.r += ar[v] * Math.max(ex * ex + ey * ey + ez * ez - al * al, 0); }
+    var rmax = 1e-6; for (i = 0; i < N.length; i++) { R = N[i]; R.r = Math.sqrt(R.r / R.w); if (!R.bump) { if (R.r > rmax) rmax = R.r; for (k = 0; k < 3; k++) worst[k] += R.w * Math.pow(Math.abs(R.a[k]), 6); } }
+    for (i = 0; i < N.length; i++) if (N[i].bump) N[i].r = N[i].src.r;
+    for (k = 0; k < 3; k++) { var nr = N.map(function (R) { var l = R.U.concat(R.D); if (R.bump || !l.length) return R.r; return 0.5 * R.r + 0.5 * mean(l, function (o) { return [o.r, 0, 0]; })[0]; }); for (i = 0; i < N.length; i++) N[i].r = nr[i]; }
+    var ref = worst[0] <= worst[1] && worst[0] <= worst[2] ? 0 : worst[2] <= worst[1] ? 2 : 1;
+    for (i = 0; i < L.length; i++) {
+      v = L[i]; R = N[node[v]]; var f = d[v] / h - R.b - 0.5, l2 = R.bump ? [] : f > 0 ? R.U : R.D, c1 = R.c, a1 = R.a, r1 = R.r, s1 = R.s; f = Math.min(Math.abs(f), 0.5);
+      if (l2.length && f > 0) { var c2 = mean(l2, getC), a2 = mean(l2, function (o) { return o.a; }), rs = mean(l2, function (o) { return [o.r, o.s, 0]; }), g1 = 1 - f; c1 = [c1[0] * g1 + c2[0] * f, c1[1] * g1 + c2[1] * f, c1[2] * g1 + c2[2] * f]; a1 = [a1[0] * g1 + a2[0] * f, a1[1] * g1 + a2[1] * f, a1[2] * g1 + a2[2] * f]; r1 = r1 * g1 + rs[0] * f; s1 = s1 * g1 + rs[1] * f; var al1 = Math.sqrt(a1[0] * a1[0] + a1[1] * a1[1] + a1[2] * a1[2]) || 1; a1 = [a1[0] / al1, a1[1] / al1, a1[2] / al1]; }
+      G.AX[v * 4] = a1[0]; G.AX[v * 4 + 1] = a1[1]; G.AX[v * 4 + 2] = a1[2]; G.AX[v * 4 + 3] = -0.33 * (1 + ref);
+      put(G, v, c1, a1, s1, Math.sqrt(rmax / Math.max(r1, rmax * 0.12)), ref);
+    }
+    return true;
+  }
+  function frame(a) { var x = Math.abs(a[0]), y = Math.abs(a[1]), z = Math.abs(a[2]); return x <= y && x <= z ? 0 : z <= y ? 2 : 1; }
+  // the frame across the fibers, as the shader builds it: t = a x R, b = t x a (R = the reference axis)
+  function across(a, ref) { var t = ref === 0 ? [0, a[2], -a[1]] : ref === 1 ? [-a[2], 0, a[0]] : [a[1], -a[0], 0], l = Math.sqrt(t[0] * t[0] + t[1] * t[1] + t[2] * t[2]) || 1; t = [t[0] / l, t[1] / l, t[2] / l]; return [t, [t[1] * a[2] - t[2] * a[1], t[2] * a[0] - t[0] * a[2], t[0] * a[1] - t[1] * a[0]]]; }
+  function put(G, v, c, a, s, k, ref) {
+    var x = G.P[v * 3] - c[0], y = G.P[v * 3 + 1] - c[1], z = G.P[v * 3 + 2] - c[2], F = across(a, ref), t = F[0], b = F[1];
+    G.Q[v * 3] = (x * t[0] + y * t[1] + z * t[2]) * k; G.Q[v * 3 + 1] = s + x * a[0] + y * a[1] + z * a[2]; G.Q[v * 3 + 2] = (x * b[0] + y * b[1] + z * b[2]) * k;
+  }
+  function given(a, n, H, AX, Q) {         // a course that is known: by name, or from the simulator
+    var i, k, x, y, z, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], m = [0, 0, 0];
+    for (i = 0; i < n; i++) for (k = 0; k < 3; k++) { x = a[i * 3 + k]; m[k] += x / n; if (x < lo[k]) lo[k] = x; if (x > hi[k]) hi[k] = x; }
+    var over = function (d) { return H.side && m[0] > TRUNK[0] ? [-d[0], d[1], d[2]] : d; };
+    var set = function (i, d, ref) { var l = Math.sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]) || 1; AX[i * 4] = Math.round(d[0] / l * 127); AX[i * 4 + 1] = Math.round(d[1] / l * 127); AX[i * 4 + 2] = Math.round(d[2] / l * 127); AX[i * 4 + 3] = ref === undefined ? 0 : Math.round(-42 * (1 + ref)); };
+    if (H.dir) { var dr = over(H.dir); for (i = 0; i < n; i++) set(i, dr); return; }
+    if (H.trunk !== undefined || H.around !== undefined) {
+      var tr = H.trunk !== undefined, A = tr ? 1 : H.around, c = tr ? TRUNK : m, U = (A + 1) % 3, V = (A + 2) % 3, ph = (tr ? H.trunk : 0) * Math.PI / 180, C = Math.cos(ph), S = Math.sin(ph), r0 = 0;
+      for (i = 0; i < n; i++) r0 += Math.sqrt(Math.pow(a[i * 3 + U] - c[U], 2) + Math.pow(a[i * 3 + V] - c[V], 2)) / n;
+      for (i = 0; i < n; i++) {
+        x = a[i * 3 + U] - c[U]; y = a[i * 3 + V] - c[V]; var r = Math.sqrt(x * x + y * y) || 1e-6, sg = tr && a[i * 3] < c[0] ? -1 : 1, th = Math.atan2(y, x), d = [0, 0, 0]; d[U] = -y / r * C * sg; d[V] = x / r * C * sg; d[A] = S; set(i, d, A);
+        var arc = th * r0 * sg, up = a[i * 3 + A] - c[A]; Q[i * 3] = r; Q[i * 3 + 1] = arc * C + up * S; Q[i * 3 + 2] = up * C - arc * S;
+      }
+      return;
+    }
+    var F = H.from || [(lo[0] + hi[0]) / 2, hi[1] + 0.12 * (hi[1] - lo[1]), (lo[2] + hi[2]) / 2], q = 0, D;
+    if (H.dome) {                                       // from the top of a dome down its sides, all around
+      for (i = 0; i < n; i++) q += Math.sqrt(Math.pow(a[i * 3] - F[0], 2) + Math.pow(a[i * 3 + 2] - F[2], 2)) / n;
+      for (i = 0; i < n; i++) { x = a[i * 3] - F[0]; y = a[i * 3 + 1] - F[1]; z = a[i * 3 + 2] - F[2]; set(i, [x, y * 1.4, z], 1); Q[i * 3] = Math.atan2(z, x) * q; Q[i * 3 + 1] = Math.sqrt(x * x + y * y + z * z); Q[i * 3 + 2] = Q[i * 3 + 1] * 0.5; }
+      return;
+    }
+    if (H.tip) { var tp = over(H.tip), bv = -1e30, bi = 0; for (i = 0; i < n; i++) { x = a[i * 3] * tp[0] + a[i * 3 + 1] * tp[1] + a[i * 3 + 2] * tp[2]; if (x > bv) { bv = x; bi = i; } } F = [0, 1, 2].map(function (k) { return a[bi * 3 + k] * 1.06 - m[k] * 0.06; }); }
+    D = [m[0] - F[0], m[1] - F[1], m[2] - F[2]]; q = Math.sqrt(D[0] * D[0] + D[1] * D[1] + D[2] * D[2]) || 1; D = [D[0] / q, D[1] / q, D[2] / q]; k = frame(D); var E = across(D, k), t = E[0], b = E[1];
+    for (i = 0; i < n; i++) { x = a[i * 3] - F[0]; y = a[i * 3 + 1] - F[1]; z = a[i * 3 + 2] - F[2]; var al = Math.max(x * D[0] + y * D[1] + z * D[2], q * 0.05); set(i, [x, y, z], k); Q[i * 3] = Math.atan2(x * t[0] + y * t[1] + z * t[2], al) * q; Q[i * 3 + 1] = Math.sqrt(x * x + y * y + z * z); Q[i * 3 + 2] = Math.atan2(x * b[0] + y * b[1] + z * b[2], al) * q; }
   }
 
   // ---------------------------------------------------------------- 6. watching the main scene
@@ -463,7 +601,7 @@
     }
     if (!s) return; taken++;
     SOL.push(m);
-    if (s.K && s.K.d.ax && look()) wantAxis(o.geometry);
+    if (s.K && s.K.d.ax && look()) wantAxis(o.geometry, nameOf(o), s.K.key);
   }
   function pre(r, sc) {
     if (!ON || sc !== mainScene() || (r.getRenderTarget && r.getRenderTarget())) return false;

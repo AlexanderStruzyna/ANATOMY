@@ -2,7 +2,7 @@
 // dura, roots, ganglia, plexuses and nerves as tubes from nerves.json, colours the skin by dermatome / cutaneous nerve /
 // deficit, colours muscles by root or weakness, and animates nerve impulses travelling along the real paths.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=384';
+import {OrbitControls} from './OrbitControls.js?v=646';
 export {THREE};
 
 export const S = {parts:[], byId:{}, meshes:[], nerves:{}, nerveList:[], cord:null, layer:{}, listeners:{}, skin:null, meta:null, N:null,
@@ -35,17 +35,24 @@ float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
              mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float fbm(vec3 p){ return vn(p)*0.5+vn(p*2.03+3.1)*0.3+vn(p*4.07+7.7)*0.2; }`;
-export const U = {uT:{value:0}, uSkinA:{value:1}, uOver:{value:0}, uSee:{value:0}, uGlass:{value:0}};
+export const U = {uT:{value:0}, uSkinA:{value:1}, uOver:{value:0}, uSee:{value:0}, uGlass:{value:0}, uTenCol:{value:new THREE.Color(0xd6cdba)}};
+const MUSCLE = 0x8e3b32;
 function surface(mat, kind) {
   // procedural micro-detail: pores on skin, fibres on muscle, fascicles on nerves, gyral sheen on brain
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;' + (kind === 'skin' ? '\nattribute vec4 ovc; varying vec4 vOv;' : ''))
-      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;' + (kind === 'skin' ? '\nvOv = ovc;' : ''));
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uT,uOver,uSee,uGlass;' + (kind === 'skin' ? '\nvarying vec4 vOv;' : '') + NOISE)
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;' + (kind === 'skin' ? '\nattribute vec4 ovc; varying vec4 vOv;' : kind === 'muscle' ? '\nattribute float aT; varying float vT;' : ''))
+      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;' + (kind === 'skin' ? '\nvOv = ovc;' : kind === 'muscle' ? '\nvT = aT;' : ''));
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uT,uOver,uSee,uGlass;' + (kind === 'skin' ? '\nvarying vec4 vOv;' : kind === 'muscle' ? '\nvarying float vT; uniform vec3 uTenCol;' : '') + NOISE)
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + ({
         skin:`float n=fbm(vW*2.2); diffuseColor.rgb*=0.93+0.1*n; diffuseColor.rgb=mix(diffuseColor.rgb, vOv.rgb, vOv.a*uOver); diffuseColor.a=mix(diffuseColor.a, mix(0.07, 0.72, vOv.a), uGlass);`,
-        muscle:`float f=vn(vec3(vW.x*1.5,vW.y*9.0,vW.z*1.5)); diffuseColor.rgb*=0.8+0.3*f;`,
+        muscle:`float tk=smoothstep(0.3,0.6,vT);
+#ifdef R3D_TONE
+ #define R3D_SOFT tk
+#else
+ float f=vn(vec3(vW.x*1.5,vW.y*9.0,vW.z*1.5)); diffuseColor.rgb*=0.8+0.3*f;
+#endif
+ diffuseColor.rgb=mix(diffuseColor.rgb,uTenCol,tk);`,
         nerve:`float f=vn(vec3(vW.x*14.0,vW.y*3.0,vW.z*14.0)); diffuseColor.rgb*=0.86+0.22*f;`,
         brain:`float g=fbm(vW*3.5); diffuseColor.rgb*=0.82+0.28*g;`,
         bone:`float g=fbm(vW*4.0); diffuseColor.rgb*=0.9+0.14*g;`}[kind] || ''));
@@ -58,6 +65,7 @@ function mats() {
   MAT.skin = surface(new THREE.MeshPhysicalMaterial({color:0xd9a88c, roughness:0.62, sheen:0.4, sheenColor:new THREE.Color(0xffd0c0), sheenRoughness:0.6, transparent:true, opacity:1, side:THREE.FrontSide}), 'skin');
   MAT.bone = surface(new THREE.MeshStandardMaterial({color:0xc9c0ad, roughness:0.75, metalness:0, transparent:true, opacity:1}), 'bone');
   MAT.cart = surface(new THREE.MeshStandardMaterial({color:0xaeb9b4, roughness:0.45, transparent:true, opacity:1}), 'bone');
+  MAT.ten = surface(new THREE.MeshStandardMaterial({color:0xf0e9dc, roughness:0.5, transparent:true, opacity:1}), 'bone');
   MAT.brain = surface(new THREE.MeshPhysicalMaterial({color:0xe3a3ad, roughness:0.5, clearcoat:0.25, clearcoatRoughness:0.5}), 'brain');
   MAT.wm = surface(new THREE.MeshStandardMaterial({color:0xcf8f9a, roughness:0.6}), 'brain');
   MAT.cbl = surface(new THREE.MeshPhysicalMaterial({color:0xd99aa3, roughness:0.5, clearcoat:0.2}), 'brain');
@@ -81,7 +89,7 @@ export const STATE_COL = {ok:null, hl:[0.25, 0.95, 1.0], les:[1.0, 0.16, 0.12], 
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=384').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=646').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
@@ -108,13 +116,13 @@ function resize() {
 
 // ---------------- loading ----------------
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=384')).json(); S.meta = meta;
+  const meta = await (await fetch('meta.json?v=646')).json(); S.meta = meta;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=384')).unpackMesh('ns.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=646')).unpackMesh('ns.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
-    try { res = await fetch('ns.bin?v=384'); if (!res.ok) res = null; } catch (e) { res = null; }
+    try { res = await fetch('ns.bin?v=646'); if (!res.ok) res = null; } catch (e) { res = null; }
     if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
       onProgress(0.2); const b64 = (await import('./nsbin.js')).default; onProgress(0.6);
       const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
@@ -141,18 +149,28 @@ export async function load(onProgress) {
     S.parts.push(part); S.byId[p.id] = part;
   }
   build();
-  const N = await (await fetch('nerves.json?v=384')).json(); S.N = N;
+  const N = await (await fetch('nerves.json?v=646')).json(); S.N = N;
   buildNerves(N); onProgress(1);
   applyLayers(); emit('loaded');
+  tendons().catch(e => console.warn('tendon data', e));
+}
+// which part of every muscle is tendon: the muscles are the same meshes, in the same order, as in the bones simulator
+async function tendons() {
+  const {default:b64} = await import('../musculoskeletal/tendon.js?v=646');
+  const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const w = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  let o = 0;
+  for (const p of S.parts) if (p.c === 'muscle') { const n = p.geo.attributes.position.count; p.geo.setAttribute('aT', new THREE.BufferAttribute(Float32Array.from(w.subarray(o, o + n), x => x / 255), 1)); o += n; }
 }
 const LAYER_OF = c => ({skin:'skin', bone:'bone', cartilage:'bone', connective:'muscle', muscle:'muscle', organ:'brain', wm:'brain', cbl:'brain', bs:'brain', deep:'brain', vent:'brain', cn2:'cranial', gyr:'brain'}[c] || 'bone');
 function build() {
   for (const p of S.parts) {
     let m;
     if (p.c === 'skin') { m = MAT.skin; const n = p.geo.attributes.position.count; p.geo.setAttribute('ovc', new THREE.BufferAttribute(new Float32Array(n * 4), 4)); S.skin = p; }
-    else if (p.c === 'muscle') { m = surface(new THREE.MeshStandardMaterial({color:0xa2463c, roughness:0.55}), 'muscle'); }
+    else if (p.c === 'muscle') { m = surface(new THREE.MeshStandardMaterial({color:MUSCLE, roughness:0.55}), 'muscle'); }
     else if (p.c === 'organ') m = MAT.eye;
-    else if (p.c === 'cartilage' || p.c === 'connective') m = MAT.cart;
+    else if (p.c === 'cartilage') m = MAT.cart;
+    else if (p.c === 'connective') m = MAT.ten;
     else if (p.c === 'gyr') m = MAT.brain;
     else m = MAT[p.c] || MAT.bone;
     const mesh = new THREE.Mesh(p.geo, m); mesh.userData.part = p; p.mesh = mesh; p.layer = LAYER_OF(p.c);
@@ -244,7 +262,7 @@ export function applyLayers() {
   for (const ob of S.nerveList) { const v = !!S.layer[ob.layer]; ob.mesh.visible = v; if (ob.drg) ob.drg.visible = v; }
   if (S.cord) { S.cord.visible = S.filum.visible = S.layer.cord; S.dura.visible = S.layer.cord && !S.noDura; }
   MAT.skin.opacity = S.see ? 0.28 : 1; MAT.skin.depthWrite = !S.see; MAT.skin.needsUpdate = true;
-  for (const k of ['bone', 'cart']) { MAT[k].opacity = S.ghost ? 0.22 : 1; MAT[k].depthWrite = !S.ghost; }
+  for (const k of ['bone', 'cart', 'ten']) { MAT[k].opacity = S.ghost ? 0.22 : 1; MAT[k].depthWrite = !S.ghost; }
   S.stageVis && S.stageVis();   // an open case decides what is glass, hidden or solid (stage3d.js)
 }
 export function setSee(v) { S.see = v; applyLayers(); }
@@ -257,7 +275,7 @@ export function paintSkin(fn) {
   a.needsUpdate = true; U.uOver.value = fn ? 1 : 0;
 }
 export function paintMuscles(fn) {   // fn(part) -> hex colour or null
-  for (const p of S.parts) if (p.c === 'muscle') { const c = fn ? fn(p) : null; p.mesh.material.color.set(c ?? 0xa2463c); }
+  for (const p of S.parts) if (p.c === 'muscle') { const c = fn ? fn(p) : null; p.mesh.material.color.set(c ?? MUSCLE); }
 }
 
 // ---------------- cut plane ----------------
@@ -266,7 +284,7 @@ export function setCut(on, normal, d) {
   cutPlane.normal.copy(S.cut.n); cutPlane.constant = S.cut.d;
   const planes = on ? [cutPlane] : [];
   for (const m of S.meshes) if (m.userData.part.c !== 'gyr' || true) { m.material.clippingPlanes = planes; m.material.clipShadows = true; }
-  for (const k of ['skin', 'bone', 'cart', 'brain', 'wm', 'cbl', 'bs', 'deep', 'vent']) { MAT[k].clippingPlanes = planes; MAT[k].needsUpdate = true; }
+  for (const k of ['skin', 'bone', 'cart', 'ten', 'brain', 'wm', 'cbl', 'bs', 'deep', 'vent']) { MAT[k].clippingPlanes = planes; MAT[k].needsUpdate = true; }
   MAT.dura.clippingPlanes = planes; MAT.dura.needsUpdate = true;
 }
 
