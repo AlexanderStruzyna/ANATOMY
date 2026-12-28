@@ -200,7 +200,7 @@
     c.strokeStyle = '#bcdcf0'; c.lineWidth = 4; c.beginPath(); c.moveTo(145, 212); c.quadraticCurveTo(150, 360, 330, 380); c.stroke();
     const dy = (G.t * 140) % 50; G.dot(145, 250 + dy, 5, col, 6);
     // vessel filling: lumen widens, pressure rises
-    const r = 40 + 40 * f; G.tube(330, 960, 380, r, {wall: '#8a3040', lum: '#2a0c12'});
+    const r = 40 + 40 * f; G.tube(330, 1000, 380, r, {wall: '#8a3040', lum: '#2a0c12'});
     G.flow(60, 4, u => [330 + u * 630, 380 + (Math.sin(u * 40 + 3) * .6) * r * .7], .12 + .25 * f, (x, y, i) => G.rbc(x, y, 12, G.t + i, '#c8242c'));
     if (!p.blood) G.flow(30, 7, u => [330 + u * 630, 380 + Math.cos(u * 33) * r * .6], .14 + .25 * f, (x, y) => G.dot(x, y, 4, '#9fd8ff', 4, .8));
     G.bar(860, 90, 36, 160, .3 + .5 * f, f > .5 ? '#5fe08a' : '#ffb04a', 'MAP');
@@ -209,16 +209,10 @@
   // vasopressor: alpha-1 receptors make the arteriole smooth muscle contract
   A.tx_pressor = (G, p) => {
     G.bg('#1a1418', '#08060a');
-    const f = G.k(1, 5), r = 120 - 45 * f, c = G.ctx;
-    c.save(); c.translate(500, 320);
-    for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; c.save(); c.rotate(a); c.fillStyle = G.mix('#b0606a', '#d04050', f); c.beginPath(); c.ellipse(r + 26, 0, 22, 9, 0, 0, TAU); c.fill(); c.restore(); }
-    c.fillStyle = '#e8c0b8'; c.beginPath(); c.arc(0, 0, r + 8, 0, TAU); c.fill();
-    c.fillStyle = '#3a0c14'; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill();
-    c.restore();
-    G.swarm(14, 5, 380, 200, 240, 240, (x, y, i) => { const d = Math.hypot(x - 500, y - 320); if (d < r - 14) G.rbc(x, y, 14, G.t + i); }, 8);
-    G.flow(16, 2, u => { const a = u * TAU; return [500 + Math.cos(a) * (r + 70), 320 + Math.sin(a) * (r + 70)]; }, .05, (x, y) => G.dot(x, y, 6, '#ffd34a', 8));
+    const f = G.k(1, 5), r = 120; G.tissue(0, 0, 1000, 600, '#5c2c36', 6, 240, .45); G.artery(500, 318, 205, .1 + .85 * f, {cells: 16});
+    G.flow(16, 2, u => { const a = u * TAU; return [500 + Math.cos(a) * (r + 136), 320 + Math.sin(a) * (r + 122)]; }, .05, (x, y) => G.dot(x, y, 6, '#ffd34a', 8));
     G.bar(860, 120, 36, 200, .25 + .55 * f, f > .5 ? '#5fe08a' : '#ffb04a', 'MAP');
-    if (G.lab) { G.label(500 + r + 30, 320, 'Smooth muscle contracts', 700, 520, {}); G.title(p.title || (p.drug || 'Norepinephrine') + ': alpha-1 receptors squeeze the arterioles, resistance and blood pressure rise'); }
+    if (G.lab) { G.label(500 + r + 40, 330, 'Muscle cells squeeze', 780, 540, {}); G.title(p.title || (p.drug || 'Norepinephrine') + ': alpha-1 receptors squeeze the arterioles, resistance and blood pressure rise'); }
   };
   // loop diuretic in the nephron: water follows the salt into the urine
   A.tx_diuretic = (G, p) => {
@@ -247,13 +241,16 @@
   // chest compressions
   A.tx_cpr = (G, p) => {
     G.bg('#1a1216', '#06050a');
-    const c = G.ctx, ph = (G.t * 110 / 60) % 1, d = Math.sin(Math.min(ph, .5) * TAU) * (ph < .5 ? 1 : 0);
-    c.fillStyle = '#7fa6c8'; c.beginPath(); c.ellipse(500, 420 + d * 30, 300, 110 - d * 30, 0, Math.PI, TAU); c.fill(); c.fillRect(200, 420, 600, 60);
-    // heart squeezed between sternum and spine
-    G.cell(500, 400 + d * 14, 90 - d * 10, 70 - d * 22, {fill: '#a83a3a', edge: '#5a1418', nuc: false});
-    c.fillStyle = '#e7c9a6'; c.fillRect(430, 290 + d * 30, 140, 22); c.fillStyle = '#d8b894'; c.fillRect(440, 520, 120, 26);
-    // hands
-    c.fillStyle = '#e0b090'; c.beginPath(); c.ellipse(500, 270 + d * 32, 60, 24, 0, 0, TAU); c.fill(); c.fillRect(470, 80 + d * 32, 60, 190);
+    const c = G.ctx, ph = (G.t * 110 / 60) % 1, d = Math.sin(Math.min(ph, .5) * TAU) * (ph < .5 ? 1 : 0), dy = d * 34;
+    // chest cut across: skin and fat, muscle, ribs, lungs, the heart between breastbone and spine
+    const oval = (rx, ry, col, yy = 0) => { c.beginPath(); for (let i = 0; i <= 80; i++) { const a = i / 80 * TAU, up = Math.sin(a) < 0, dent = up ? Math.exp(-((Math.cos(a) / .42) ** 2)) * dy : 0; c.lineTo(500 + Math.cos(a) * rx, 400 + yy + Math.sin(a) * ry + dent); } c.closePath(); c.fillStyle = col; c.fill(); };
+    oval(372, 168, '#e2b391'); oval(362, 159, '#efd08a'); oval(346, 146, '#a8434b'); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU + .22, up = Math.sin(a) < 0, dent = up ? Math.exp(-((Math.cos(a) / .42) ** 2)) * dy : 0; c.save(); c.translate(500 + Math.cos(a) * 334, 400 + Math.sin(a) * 135 + dent); c.rotate(a + Math.PI / 2); c.beginPath(); c.ellipse(0, 0, 30, 10, 0, 0, TAU); c.fillStyle = '#eadcc0'; c.fill(); c.restore(); }
+    oval(318, 120, '#40141b'); for (const q of [-1, 1]) { G.blobPath(500 + q * 200, 402, 104, 100 - d * 8, 3 + q, .03); c.fillStyle = '#cf8d92'; c.fill(); }
+    c.fillStyle = '#eadcc0'; c.beginPath(); c.roundRect(444, 484, 112, 62, 22); c.fill(); c.beginPath(); c.moveTo(478, 546); c.lineTo(500, 584); c.lineTo(522, 546); c.fill(); c.beginPath(); c.arc(500, 553, 11, 0, TAU); c.fillStyle = '#e9c9b0'; c.fill();
+    if (!G.art('heartsax', 508, 388 + dy * .55, 186 + d * 26, {sy: 1 - d * .34})) G.cell(500, 400 + d * 14, 90, 70, {fill: '#a83a3a', edge: '#5a1418', nuc: false});
+    c.beginPath(); c.roundRect(440, 262 + dy, 120, 26, 12); c.fillStyle = '#eadcc0'; c.fill();
+    // two hands, heel on the breastbone, arms straight
+    c.save(); c.translate(500, 206 + dy); for (const [y, col, w] of [[0, '#d9a07c', 74], [-24, '#e5b08d', 66]]) { c.beginPath(); c.roundRect(-w, y, w * 2, 26, 13); c.fillStyle = col; c.fill(); for (let i = 0; i < 4; i++) { c.beginPath(); c.roundRect(w - 26, y + 1 + i * 6, 40, 6.5, 3); c.fill(); } } for (const q of [-1, 1]) { c.beginPath(); c.moveTo(q * 6, -20); c.lineTo(q * 48, -24); c.lineTo(q * 120, -250); c.lineTo(q * 66, -250); c.closePath(); c.fillStyle = q < 0 ? '#e0a985' : '#e8b692'; c.fill(); } c.restore();
     if (d > .3) G.flow(10, 4, u => [560 + u * 380, 380 - u * 220], .9, (x, y, i) => G.rbc(x, y, 10, i));
     G.text(140, 90, '100–120 / min', {fs: 22, w: 800, col: '#ffd34a', al: 'left'}); G.text(140, 124, '5–6 cm deep, full recoil', {fs: 17, al: 'left'});
     if (G.lab) G.title(p.title || 'Compressions squeeze the heart between sternum and spine and push blood to the brain and heart');
@@ -273,21 +270,21 @@
     G.bg('#121822', '#05080c');
     const f = G.k(.5, 5);
     const N = {brain: [500, 130], sens: [230, 200], heart: [500, 330], ves: [790, 300], kid: [790, 410], lung: [220, 350]};
-    G.cell(...N.brain, 90, 50, {fill: '#c89aa8', edge: '#7a4a5a', nuc: false}); G.text(...N.brain, 'Brainstem', {fs: 15, col: '#20101a', w: 700});
-    G.cell(...N.heart, 62 + 5 * Math.sin(G.t * TAU * (p.hr || 90) / 60), 50, {fill: '#b04040', edge: '#5a1418', nuc: false});
+    if (!G.art('brain', N.brain[0] + 8, N.brain[1] - 14, 172)) G.cell(...N.brain, 90, 50, {fill: '#c89aa8', edge: '#7a4a5a', nuc: false}); G.text(N.brain[0] - 100, N.brain[1] + 34, 'Brainstem', {fs: 16, al: 'right', w: 700});
+    if (!G.art('heart', N.heart[0], N.heart[1], 122 + 6 * Math.sin(G.turn('hb', (p.hr || 90) / 60) * TAU))) G.cell(...N.heart, 62, 50, {fill: '#b04040', edge: '#5a1418', nuc: false});
     G.tube(700, 880, N.ves[1], 22 - (p.vaso ? 10 * f : 0), {wall: '#a04050', lum: '#40101a', wt: 6});
-    G.cell(...N.kid, 42, 28, {fill: '#9a4a40', edge: '#5a2420', nuc: false});
-    G.cell(...N.lung, 70 + (p.breath ? 8 * Math.sin(G.t * TAU * 26 / 60) * f : 0), 52, {fill: '#d8a0a8', edge: '#8a4a5a', nuc: false});
+    if (!G.art('kidney', N.kid[0], N.kid[1] - 4, 58)) G.cell(...N.kid, 42, 28, {fill: '#9a4a40', edge: '#5a2420', nuc: false});
+    if (!G.art('lungs', N.lung[0], N.lung[1], 150 + (p.breath ? 12 * Math.sin(G.t * TAU * 26 / 60) * f : 0))) G.cell(...N.lung, 70, 52, {fill: '#d8a0a8', edge: '#8a4a5a', nuc: false});
     G.dot(...N.sens, 14, '#5fd0ff', 12);
     const sig = (a, b, col, n, sp) => G.flow(n, a[0] + b[1], u => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u], sp, (x, y) => G.dot(x, y, 5, col, 8));
     sig(N.sens, N.brain, '#5fd0ff', 5, .5);
     if (f > .2) { sig(N.brain, N.heart, '#ff7a3a', 6, .6); sig(N.brain, N.ves, '#ff7a3a', 6, .6); if (p.kidney !== false) sig(N.brain, N.kid, '#ff7a3a', 4, .5); if (p.breath) sig(N.brain, N.lung, '#ffe066', 6, .7); }
     if (G.lab) {
       G.text(N.sens[0], N.sens[1] - 28, p.sensor || 'Carotid sensors', {fs: 14, col: '#9fe0ff'});
-      G.text(N.heart[0], N.heart[1] + 68, 'Heart: faster, stronger', {fs: 14, col: '#ffb0a0'});
+      G.text(N.heart[0], N.heart[1] + 92, 'Heart: faster, stronger', {fs: 14, col: '#ffb0a0'});
       G.text(N.ves[0], N.ves[1] - 38, p.vaso ? 'Arterioles squeeze' : 'Arterioles', {fs: 14, col: '#ffb0a0'});
       if (p.kidney !== false) G.text(N.kid[0], N.kid[1] + 44, 'Kidney keeps salt and water', {fs: 13, col: '#ffb0a0'});
-      if (p.breath) G.text(N.lung[0], N.lung[1] + 70, 'Breathe faster and deeper', {fs: 14, col: '#ffe9a0'});
+      if (p.breath) G.text(N.lung[0], N.lung[1] + 92, 'Breathe faster and deeper', {fs: 14, col: '#ffe9a0'});
       const L = p.lines || []; if (L.length) { G.ctx.save(); G.ctx.fillStyle = 'rgba(5,10,14,.86)'; G.ctx.fillRect(30, 468, 940, 18 + L.length * 30); G.ctx.restore(); }
       L.forEach((l, i) => G.text(500, 490 + i * 30, l, {fs: 15, a: G.k(1.5 + i * .7, 2.2 + i * .7), col: '#ffd7a8'}));
       G.title(p.title || 'The body defends oxygen delivery and blood pressure');
