@@ -432,7 +432,7 @@
         {stage: 'Follow up', kind: 'ask', topic: 'Going home', q: 'The stent is in and he is well on day three. What does he go home on?', answer: 2, show: [['After the stent', {tx: 0, view: 'left'}], ['How the ventricle changes shape', {scene: 'remodel', step: 1}], ['What to watch', {walk: 10}]], options: [
           ['Aspirin alone, with a statin only if cholesterol is high', 'A new stent needs two antiplatelet drugs, and a statin helps whatever the cholesterol level.'],
           ['Ibuprofen for chest soreness and a daily aspirin', 'Anti-inflammatory painkillers such as ibuprofen raise the risk of another heart attack and are avoided.'],
-          ['Aspirin, a second antiplatelet drug and a high-dose statin', 'Two antiplatelet drugs, usually for 12 months, keep the stent open. A high-intensity statin, a beta blocker, and an ACE inhibitor after a large front wall attack lower the risk of another event. Add cardiac rehabilitation and help to stop smoking.'],
+          ['Aspirin, a second antiplatelet drug and a high-dose statin', 'Two antiplatelet drugs, for at least 12 months unless his bleeding risk is high, keep the stent open. A high-intensity statin for everyone, usually a beta blocker, and an ACE inhibitor after a large front wall attack lower the risk of another event. Add cardiac rehabilitation and help to stop smoking.'],
           ['Two antiplatelet drugs for one month, then nothing', 'Stopping early is the main cause of a clot inside the stent.']]},
       ]},
 
@@ -444,8 +444,8 @@
         {stage: 'Learn', kind: 'lesson', title: 'What narrows the airway', text: ['In asthma the small airways are inflamed and twitchy. A trigger such as a cold, smoke or pollen makes three things happen at once: the muscle around the airway tightens, the lining swells, and thick mucus plugs the opening.', 'Air gets in more easily than it gets out. Each breath traps a little more air, so the chest over-inflates and breathing becomes hard work.'],
           clues: ['Wheeze, mostly on breathing out', 'A long breath out', 'Using the neck muscles to breathe', 'Speaking in words, not sentences'],
           show: [['Her lungs', {view: 'hilumR', air: 1}], ['A small airway, healthy', {scene: 'bronchospasm', step: 0}], ['The trigger', {scene: 'bronchospasm', step: 1}], ['The muscle clamps down', {scene: 'bronchospasm', step: 2}], ['Air is trapped', {scene: 'bronchospasm', step: 3}], ['Healthy lungs', {cond: 'normal', air: 1}]]},
-        {kind: 'lesson', title: 'How bad is it?', text: ['Severity is judged at the bedside in the first minute. The signs in the last row mean the patient is running out of strength.', 'Loud wheeze needs moving air. A chest that goes quiet in a struggling patient is worse, not better.'],
-          table: {head: ['', 'Speaks in', 'Breaths', 'SpO₂ on air'], rows: [['Mild or moderate', 'Phrases', 'Up to 30', '90 to 95%'], ['Severe', 'Words', 'Over 30', 'Under 90%'], ['Life-threatening', 'Cannot speak', 'Tiring', 'Falling']]},
+        {kind: 'lesson', title: 'How bad is it?', text: ['Severity is judged at the bedside in the first minute. Any one sign in the severe row makes the attack severe. The signs in the last row mean the patient is running out of strength.', 'Loud wheeze needs moving air. A chest that goes quiet in a struggling patient is worse, not better.'],
+          table: {head: ['', 'Speech', 'Breathing', 'SpO₂ on air'], rows: [['Mild', 'Sentences', 'Normal or a little fast', '94% or more'], ['Moderate', 'Phrases', 'Faster, some neck muscle use', '92% or more'], ['Severe', 'Hardly able to speak', 'Over 30 a minute', 'Under 92%'], ['Life-threatening', 'Drowsy or confused', 'Silent chest', 'Blue lips']]},
           show: [['Air meets blood', {vq: 1, view: 'below'}], ['Her chest', {walk: 1}], ['Oxygen and carbon dioxide', {walk: 2}], ['How the body reacts', {walk: 3}]]},
         {kind: 'ask', topic: 'Asthma', q: 'In an asthma attack, why is breathing out harder than breathing in?', answer: 2, show: [['Her chest', {view: 'hilumL', air: 1}], ['Air is trapped', {scene: 'bronchospasm', step: 3}]], options: [
           ['The diaphragm is too weak to push the air out', 'The diaphragm pulls air in. Breathing out at rest is the lung springing back.'],
@@ -467,10 +467,10 @@
           ['Her heart rate of 132', 'It is high and partly from her inhaler. It matters, but something else is more urgent.'],
           ['Twenty puffs of her inhaler today', 'Heavy use shows the attack is severe, but it is history, not her state now.'],
           ['Wheeze heard on breathing out', 'Wheeze means air is still moving through narrow tubes.'],
-          ['An almost silent chest with words only', 'A quiet chest in a patient who is working this hard means almost no air is moving. Together with single words and a falling oxygen level, this is life-threatening asthma.']]},
+          ['An almost silent chest with words only', 'A quiet chest in a patient who is working this hard means almost no air is moving. With an oxygen level under 92% and only single words, this attack is severe and close to life-threatening.']]},
         {stage: 'Treat', kind: 'ask', topic: 'Act first', act: 1, q: 'What do you start right now?', answer: 0, show: [['Her chest', {view: 'right', air: 1}], ['Her airways', {scene: 'bronchospasm', step: 2}]],
           after: [['Oxygen', {walk: 5, pic: 1}], ['Albuterol', {walk: 6, pic: 1}], ['Ipratropium', {walk: 7, pic: 1}], ['On treatment', {act: ['nrb', 'alb', 'ipra'], air: 1}], ['The airway opens', {scene: 'bronchospasm', step: 2, treat: 1}]], options: [
-          ['Oxygen, with albuterol and ipratropium by nebulizer', 'Oxygen to keep SpO₂ at 93 to 95%, albuterol back to back or continuously, and ipratropium added in a severe attack. The two inhaled drugs relax the airway muscle in different ways.'],
+          ['Oxygen, with albuterol and ipratropium by nebulizer', 'Oxygen to keep SpO₂ at 92 to 95%, with albuterol and ipratropium together, repeated up to three times 20 to 30 minutes apart. The two inhaled drugs relax the airway muscle in different ways.'],
           ['A sedative to slow her breathing and calm her', 'Her fast breathing is keeping her alive. Sedating a severe asthma attack can stop it.', {act: 'sedate'}],
           ['A breathing tube and ventilator straight away', 'A ventilator is the last resort in asthma. Trapped air makes it risky, and most patients turn around with drugs.', {act: 'intubate'}],
           ['Antibiotics for the chest infection behind it', 'Most attacks are set off by viruses. Antibiotics are not routine and do nothing for the narrowed airways.', {act: 'abx'}]]},
@@ -484,7 +484,7 @@
           after: [['Magnesium', {walk: 9, pic: 1}], ['With magnesium', {act: ['nrb', 'alb', 'ipra', 'steroid', 'mag'], air: 1}], ['What to watch', {walk: 10, pic: 1}]], options: [
           ['A second, larger dose of steroid', 'More steroid does not act any faster.'],
           ['A cough medicine to clear the mucus', 'Cough medicines do not help an asthma attack.'],
-          ['Magnesium sulfate 2 g into the vein over 20 minutes', 'Magnesium relaxes airway muscle. One dose is recommended for a severe attack that has not responded to the first hour of treatment.'],
+          ['Magnesium sulfate 2 g into the vein over 20 minutes', 'Magnesium relaxes airway muscle. It is not routine. A single dose is considered when a severe attack has not responded to the first treatment and the oxygen level stays low.'],
           ['A fluid bolus of two liters', 'Fluid is only for dehydration and does not open the airways.', {act: 'fluids'}]]},
         {stage: 'Understand', kind: 'ask', topic: 'Blood gas', q: 'Her blood gas shows a carbon dioxide level of 42 mmHg, which is in the normal range. What does that mean here?', answer: 3, show: [['Air meets blood', {vq: 1, view: 'back'}], ['Oxygen and carbon dioxide', {walk: 2, pic: 1}]], options: [
           ['She is recovering and can go home soon', 'Check how she looks. A normal number does not fit a patient breathing 34 times a minute.'],
@@ -529,7 +529,7 @@
           after: [['What goes wrong', {walk: 1, pic: 1}], ['How the body reacts', {walk: 3, pic: 1}], ['What you find', {walk: 4, pic: 1}], ['Her nephron', {level: 'nephron', view: 'Whole nephron'}]], options: [
           ['Creatinine of 2.1 mg/dL', 'It shows that the kidneys are failing, but not why.', {labs: 1}],
           ['Potassium of 5.1 mEq/L', 'Potassium rises in any kind of kidney injury.', {labs: 1, level: 'nephron', view: 'Distal tubule'}],
-          ['Concentrated urine with very little sodium', 'Healthy tubules that sense low flow hold on to every bit of salt and water. Damaged tubules cannot. Because she takes a diuretic, the urea version of this test is more reliable than the sodium one.'],
+          ['Concentrated urine with very little sodium', 'Healthy tubules that sense low flow hold on to every bit of salt and water. Damaged tubules cannot. Because she takes a diuretic, the urea version of this test is more reliable than the sodium one. These tests are a guide, not proof: recovery with fluid over the next hours confirms it.'],
           ['Bicarbonate of 19 mEq/L', 'Mild acid build-up is from the diarrhea and the kidney injury together. It does not tell you the cause.', {labs: 1, level: 'lobule', view: 'Medulla'}]]},
         {stage: 'Treat', kind: 'ask', topic: 'Act first', act: 1, q: 'What do you do first?', answer: 3, show: [['Her kidneys', {view: 'Kidneys'}], ['Her heart, short of volume', {sim: 'heart', home: 'hypovol', view: 'sax', flow: 1}]],
           after: [['Fluid, step by step', {walk: 7, pic: 1}], ['After the fluid', {act: ['lr', 'bolusSmall'], mins: 120, level: 'nephron', view: 'Glomerulus'}], ['Her labs later', {act: ['lr', 'bolusSmall'], mins: 240, labs: 1, view: 'Kidneys'}]], options: [
