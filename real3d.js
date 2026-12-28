@@ -518,24 +518,28 @@
   var G_UP = 'float r3up( vec3 e ) { return dot( e, vec3( 1.0, 0.00392156863, 0.0000153787005 ) ); }\n';
   var AO_F = 'uniform highp sampler2D tD;\nuniform mat4 uPI;\nuniform vec4 uA;\nuniform vec4 uR;\nuniform vec2 uPx;\nvarying vec2 vUv;\n' +
     'float dep( vec2 u ) { return texture2D( tD, u ).x; }\n' +
+    'vec2 mid( vec2 u ) { return ( floor( u / uPx ) + 0.5 ) * uPx; }\n' +
     'vec3 vpos( vec2 u, float d ) { vec4 v = uPI * vec4( u * 2.0 - 1.0, d * 2.0 - 1.0, 1.0 ); return v.xyz / v.w; }\n' +
     'vec3 pk( float v ) { vec3 e = fract( v * vec3( 1.0, 255.0, 65025.0 ) ); e.xy -= e.yz * 0.00392156863; return e; }\n' +
     'void main() {\n' +
-    '  float d0 = dep( vUv );\n' +
+    // the picture this pass draws is half the size, so its points fall exactly between two points of the depth picture, and
+    // rounding picked the left or the right one column by column: dark upright bars on slanted parts. Start from a real point.
+    '  vec2 uv = mid( vUv + uPx * 0.25 );\n' +
+    '  float d0 = dep( uv );\n' +
     '  if ( d0 >= 0.999999 || d0 < 0.05 ) { gl_FragColor = vec4( 1.0 ); return; }\n' +   // background, and overlays drawn into the very front of the depth range
 
-    '  vec3 P = vpos( vUv, d0 );\n' +
+    '  vec3 P = vpos( uv, d0 );\n' +
     '  vec2 ex = vec2( uPx.x, 0.0 ), ey = vec2( 0.0, uPx.y );\n' +
-    '  float dl = dep( vUv - ex ), dr = dep( vUv + ex ), db = dep( vUv - ey ), du = dep( vUv + ey );\n' +
-    '  vec3 gx = abs( dl - d0 ) < abs( dr - d0 ) ? P - vpos( vUv - ex, dl ) : vpos( vUv + ex, dr ) - P;\n' +
-    '  vec3 gy = abs( db - d0 ) < abs( du - d0 ) ? P - vpos( vUv - ey, db ) : vpos( vUv + ey, du ) - P;\n' +
+    '  float dl = dep( uv - ex ), dr = dep( uv + ex ), db = dep( uv - ey ), du = dep( uv + ey );\n' +
+    '  vec3 gx = abs( dl - d0 ) < abs( dr - d0 ) ? P - vpos( uv - ex, dl ) : vpos( uv + ex, dr ) - P;\n' +
+    '  vec3 gy = abs( db - d0 ) < abs( du - d0 ) ? P - vpos( uv - ey, db ) : vpos( uv + ey, du ) - P;\n' +
     '  vec3 N = normalize( cross( gx, gy ) );\n' +
     '  float z = - P.z, span = uA.y > 0.5 ? uA.x : uA.x * z;\n' +
     '  float R = clamp( span * uR.x, uR.y, uR.z ), R2 = R * R, ruv = R / span;\n' +
     '  float ang = fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ) * 6.2831853, sum = 0.0;\n' +
     '  for ( int i = 0; i < TAPS; i ++ ) {\n' +
     '    float a = ( float( i ) + 0.5 ) / float( TAPS ), th = a * 6.2831853 * TURNS + ang;\n' +
-    '    vec2 u = vUv + vec2( cos( th ) * uA.w, sin( th ) ) * ( a * ruv );\n' +
+    '    vec2 u = mid( uv + vec2( cos( th ) * uA.w, sin( th ) ) * ( a * ruv ) );\n' +
     '    vec3 v = vpos( u, dep( u ) ) - P; float vv = dot( v, v ), vn = dot( v, N ), f = max( R2 - vv, 0.0 );\n' +
     '    sum += f * f * f * max( ( vn - 0.03 * R ) / ( vv + 0.0009 * R2 ), 0.0 );\n' +
     '  }\n' +
@@ -543,7 +547,7 @@
     // a point on a front edge (the surface drops away steeply within two pixels on some side) is a thread-thin part, such
     // as a nerve, or the rim of a part: nothing in front of it can be judged at this size, so it stays unshaded, not speckled
     '  vec2 e2 = ex * 2.0, f2 = ey * 2.0;\n' +
-    '  float zf = max( max( - vpos( vUv - e2, dep( vUv - e2 ) ).z, - vpos( vUv + e2, dep( vUv + e2 ) ).z ), max( - vpos( vUv - f2, dep( vUv - f2 ) ).z, - vpos( vUv + f2, dep( vUv + f2 ) ).z ) );\n' +
+    '  float zf = max( max( - vpos( uv - e2, dep( uv - e2 ) ).z, - vpos( uv + e2, dep( uv + e2 ) ).z ), max( - vpos( uv - f2, dep( uv - f2 ) ).z, - vpos( uv + f2, dep( uv + f2 ) ).z ) );\n' +
     '  A = mix( 1.0, A, 1.0 - smoothstep( 2.0, 4.0, ( zf - z ) / ( span * 2.0 * uPx.y ) ) );\n' +
     '  gl_FragColor = vec4( A, pk( min( z / uA.z, 0.99999 ) ) );\n' +
     '}\n';
