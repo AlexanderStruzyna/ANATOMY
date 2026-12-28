@@ -175,16 +175,22 @@ def brain(n=N, s=101):
     return C, H, O, 1.6
 
 def vessel(n=N, s=111):
-    """outer coat of an artery or vein: fine lengthwise wisps, a few vasa vasorum"""
+    """outer coat of an artery or vein as it lies in the body: a smooth wall under loose, pale connective tissue that runs
+    along it in wisps, a few vasa vasorum and an uneven colour (a plain even tube reads as plastic)"""
     bend = field(n, power(2.6, 1, 4), s + 6)
     fine = warp(fibres(n, s, 16, 120, 2.0, 0.7), bend * 6, 0)
+    coarse = warp(fibres(n, s + 1, 3, 26, 1.4, 0.9), bend * 9, 0)        # broad strands of the sheath
     cloud = field(n, power(2.5, 1, 8), s + 2)
-    H = fine * 0.035 + cloud * 0.5
-    lum = fine * 0.006 + cloud * 0.045
-    C = tint(n, lum, warm=cloud * 0.03, red=cloud * 0.012)
-    v = vessels(n, s + 4, trunks=7, r0=1.1, wander=0.3, branch=0.06, rmin=0.36, length=340, bias=np.pi / 2)
-    O = np.clip(blur(v, 0.5) * 0.55, 0, 1)
-    return C, H, O, 1.3
+    patch = field(n, power(2.2, 1, 5), s + 3)
+    sheath = smooth(0.25, 1.9, coarse * 0.7 + patch * 0.9 + fine * 0.25)  # where the pale sheath lies over the wall
+    v = vessels(n, s + 4, trunks=7, r0=1.3, wander=0.3, branch=0.06, rmin=0.38, length=420, bias=np.pi / 2)
+    vb = np.clip(blur(v, 0.6), 0, 1)
+    H = fine * 0.05 + coarse * 0.12 + cloud * 0.45 + sheath * 0.25 + vb * 0.1
+    lum = fine * 0.012 + cloud * 0.09 + patch * 0.05
+    C = tint(n, lum, warm=cloud * 0.04, red=cloud * 0.02)
+    C = C * (1 - vb[..., None] * np.array([0.16, 0.38, 0.38])[None, None, :])  # vasa vasorum drawn straight into the colour, dark red
+    O = np.clip(blur(sheath * (0.3 + 0.7 * norm01(fine)), 0.8), 0, 1)
+    return C, H, O, 1.5
 
 def nerve(n=N, s=121):
     bend = field(n, power(2.6, 1, 4), s + 6)

@@ -31,7 +31,7 @@
   var W = window, D = document;
   if (W.Real3D) return;
   var me = D.currentScript, BASE = W.REAL3D_BASE || (me && me.src ? me.src.replace(/[^/]*$/, '') : '../');
-  var TEXV = '3';                                      // bump when the pictures in ../tex change
+  var TEXV = '4';                                      // bump when the pictures in ../tex change
   var SIM = (location.pathname.replace(/[^/]*$/, '').match(/([a-z0-9-]+)\/$/i) || [])[1] || '';
   var Q = location.search || '';
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -48,6 +48,7 @@
   // f   wet film strength                 fs   softness of its highlights         w   how far light wraps into shadow
   // s   strength of the soaked-in light   st   its tint                           cr, cs  coarse copy: scale and strength
   // fib fibers run along one axis (the face across the fibers is left out)        ax  find that axis for each mesh
+  // thin tubes thinner than about this radius (cm) lose the second color and most of the color changes: a sheath on a fine vessel reads as stripes
   var KIND = {
     muscle:    {t: 'muscle',    cm: 5.0, n: 0.95, c: 1.0,  o: 0.4,  c2: 0xd9b3a6, r: 0.5,  f: 0.55, fs: 0.10, w: 0.45, s: 0.8,  st: [1, 0.28, 0.2],   cr: 0.27, cs: 0.5,  fib: 1, ax: 1},
     tendon:    {t: 'tendon',    cm: 3.5, n: 0.7,  c: 0.9,  o: 0.5,  c2: 0xd99a8a, r: 0.4,  f: 0.5,  fs: 0.12, w: 0.3,  s: 0.5,  st: [1, 0.6, 0.45],   cr: 0.3,  cs: 0.35, fib: 1, ax: 1},
@@ -60,7 +61,7 @@
     gut:       {t: 'gut',       cm: 7.0, n: 0.5,  c: 1.0,  o: 1.0,  c2: 0x991a1a, r: 0.3,  f: 0.8,  fs: 0.08, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.22],   cr: 0.23, cs: 0.5},
     mucosa:    {t: 'mucosa',    cm: 3.5, n: 0.6,  c: 1.0,  o: 0.7,  c2: 0x8f1c22, r: 0.3,  f: 0.9,  fs: 0.07, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.25],   cr: 0.27, cs: 0.4},
     brain:     {t: 'brain',     cm: 5.0, n: 0.5,  c: 0.9,  o: 0.9,  c2: 0x9e1a1f, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.4],    cr: 0.22, cs: 0.4},
-    vessel:    {t: 'vessel',    cm: 3.0, n: 0.5,  c: 0.9,  o: 0.6,  c2: 0x7a1414, r: 0.3,  f: 0.75, fs: 0.08, w: 0.4,  s: 0.7,  st: [1, 0.3, 0.25],   cr: 0.3,  cs: 0.35},
+    vessel:    {t: 'vessel',    cm: 3.0, n: 0.8,  c: 1.0,  o: 0.3,  c2: 0xd9a798, r: 0.6,  f: 0.55, fs: 0.13, w: 0.45, s: 0.8,  st: [1, 0.3, 0.25],   cr: 0.3,  cs: 0.6, thin: 0.45},
     nerve:     {t: 'nerve',     cm: 2.2, n: 0.6,  c: 0.9,  o: 0.8,  c2: 0xa83228, r: 0.3,  f: 0.5,  fs: 0.10, w: 0.5,  s: 0.7,  st: [1, 0.75, 0.4],   cr: 0.3,  cs: 0.35, fib: 1, ax: 1},
     skin:      {t: 'skin',      cm: 3.0, n: 0.55, c: 0.9,  o: 0.5,  c2: 0xc97a70, r: 0.3,  f: 0.22, fs: 0.30, w: 0.4,  s: 0.7,  st: [1, 0.35, 0.25],  cr: 0.2,  cs: 0.4},
     lung:      {t: 'lung',      cm: 5.0, n: 0.6,  c: 1.0,  o: 0.8,  c2: 0x3a3a44, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.35],   cr: 0.2,  cs: 0.45},
@@ -217,7 +218,7 @@
     K = STATE[key] = {key: key, d: d, n: 0,
       uC: {value: blankC}, uN: {value: blankN},
       uA: {value: [1 / d.cm, d.n, d.c, d.o]}, uB: {value: [c2[0], c2[1], c2[2], d.r]},
-      uF: {value: [d.f * film, d.fs, d.w, d.s]}, uS: {value: [d.st[0], d.st[1], d.st[2], 0]}, uM: {value: [d.cr, d.cs, 0, d.fib ? 0 : 1]}};
+      uF: {value: [d.f * film, d.fs, d.w, d.s]}, uS: {value: [d.st[0], d.st[1], d.st[2], 0]}, uM: {value: [d.cr, d.cs, d.thin || 0, d.fib ? 0 : 1]}};
     var T2 = PICS[d.t] || (PICS[d.t] = {users: [], c: null, n: null});
     T2.users.push(K);
     if (T2.c) K.uC.value = T2.c; if (T2.n) K.uN.value = T2.n;
@@ -263,10 +264,15 @@
     '  vec3 r3c = ( texture2D( r3dC, r3ux ).rgb * r3w.x + texture2D( r3dC, r3uy ).rgb * r3w.y + texture2D( r3dC, r3uz ).rgb * r3w.z ) * 2.0;\n' +
     '  vec3 r3q = r3p * r3dM.x;\n' +
     '  float r3g = ( texture2D( r3dC, r3q.zy + 0.19 ).g * r3w.x + texture2D( r3dC, r3q.xz + 0.63 ).g * r3w.y + texture2D( r3dC, r3q.xy + 0.41 ).g * r3w.z ) * 2.0;\n' +
-    '  r3c = mix( vec3( 1.0 ), r3c, r3dA.z ) * mix( 1.0, r3g, r3dM.y );\n' +
+    '  float r3th = 1.0;\n' +
+    '  if ( r3dM.z > 0.0 ) {\n' +                        // how sharply the surface curves here, about 1 / radius of a tube, in 1 / cm
+    '    vec3 r3nn = normalize( vR3dN ), r3ka = dFdx( r3nn ), r3kb = dFdy( r3nn ), r3pa = dFdx( vR3dP ), r3pb = dFdy( vR3dP );\n' +
+    '    r3th = 1.0 - smoothstep( 0.6 / r3dM.z, 1.2 / r3dM.z, sqrt( ( dot( r3ka, r3ka ) + dot( r3kb, r3kb ) ) / ( dot( r3pa, r3pa ) + dot( r3pb, r3pb ) + 1e-9 ) ) );\n' +
+    '  }\n' +
+    '  r3c = mix( vec3( 1.0 ), r3c, r3dA.z * ( 0.4 + 0.6 * r3th ) ) * mix( 1.0, r3g, r3dM.y );\n' +
     '  diffuseColor.rgb *= R3D_TONE( r3c );\n' +
     '  float r3o = r3nx.b * r3w.x + r3ny.b * r3w.y + r3nz.b * r3w.z;\n' +
-    '  diffuseColor.rgb = mix( diffuseColor.rgb, r3dB.rgb, saturate( r3o * r3dA.w ) );\n' +
+    '  diffuseColor.rgb = mix( diffuseColor.rgb, r3dB.rgb, saturate( r3o * r3dA.w * r3th ) );\n' +
     '  roughnessFactor = clamp( roughnessFactor * ( 1.0 + r3dB.w * ( 1.0 - r3c.g ) * 3.0 ), 0.05, 1.0 );\n' +
     '}\n';
   // relief: the three projected slopes are turned into one change of the surface direction, in view space
