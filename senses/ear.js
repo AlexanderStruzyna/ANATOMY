@@ -1,7 +1,7 @@
 // The ear: a frontal cut through the right ear, seen from the front. x runs inwards (outer ear at the left), y up, z to the viewer.
 // One unit is half a centimeter. The outer ear and the skin are the real surface (BodyParts3D); the bone with its marrow and
 // mastoid air cells, the small bones, the cochlea and the balance canals were sculpted for this model (tools/README.md).
-import {THREE, V, col, clamp, lerp, smooth, rng, mat, glass, canvasTex, tube, ball, many, needle, aim, drop, pack, tissue, skinM, mesh, head} from './kit.js?v=601';
+import {THREE, V, col, clamp, lerp, smooth, rng, mat, glass, canvasTex, tube, ball, many, needle, aim, drop, pack, tissue, skinM, mesh, head} from './kit.js?v=602';
 export const EAR_DEF = {red: 0, bulge: 0, fluid: 0, pus: 0, perf: 0, canal: 0, debris: 0, block: 0, wick: 0, tubev: 0, bone: 0, wave: 1, scope: 0, tm: 0, prop: '', skin: '#d9a582'};
 // center line of the ear canal: x, y, radius
 const CN = [-6.97, .01, 1.06, -6.66, .08, .98, -6.35, .17, .98, -6.04, .26, .97, -5.74, .32, .96, -5.43, .35, .94, -5.12, .32, .92, -4.81, .26, .89, -4.5, .19, .87, -4.19, .15, .84, -3.87, .15, .82, -3.56, .18, .79, -3.25, .22, .77, -2.93, .25, .75, -2.62, .24, .73, -2.31, .2, .72, -2.01, .13, .72, -1.7, .04, .72, -1.39, -.05, .72, -1.09, -.14, .72, -.78, -.22, .73, -.47, -.28, .78, -.16, -.3, .83];
