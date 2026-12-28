@@ -31,7 +31,7 @@
   var W = window, D = document;
   if (W.Real3D) return;
   var me = D.currentScript, BASE = W.REAL3D_BASE || (me && me.src ? me.src.replace(/[^/]*$/, '') : '../');
-  var TEXV = '4';                                      // bump when the pictures in ../tex change
+  var TEXV = '5';                                      // bump when the pictures in ../tex change
   var SIM = (location.pathname.replace(/[^/]*$/, '').match(/([a-z0-9-]+)\/$/i) || [])[1] || '';
   var Q = location.search || '';
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -52,7 +52,7 @@
   var KIND = {
     muscle:    {t: 'muscle',    cm: 5.0, n: 0.95, c: 1.0,  o: 0.4,  c2: 0xd9b3a6, r: 0.5,  f: 0.55, fs: 0.10, w: 0.45, s: 0.8,  st: [1, 0.28, 0.2],   cr: 0.27, cs: 0.5,  fib: 1, ax: 1},
     tendon:    {t: 'tendon',    cm: 3.5, n: 0.7,  c: 0.9,  o: 0.5,  c2: 0xd99a8a, r: 0.4,  f: 0.5,  fs: 0.12, w: 0.3,  s: 0.5,  st: [1, 0.6, 0.45],   cr: 0.3,  cs: 0.35, fib: 1, ax: 1},
-    bone:      {t: 'bone',      cm: 5.0, n: 0.7,  c: 1.0,  o: 1.0,  c2: 0xc99684, r: 0.3,  f: 0.18, fs: 0.25, w: 0.15, s: 0.2,  st: [1, 0.7, 0.5],    cr: 0.21, cs: 0.6},
+    bone:      {t: 'bone',      cm: 8.0, n: 0.75, c: 1.0,  o: 0.8,  c2: 0x5a3d2a, r: 0.5,  f: 0.16, fs: 0.28, w: 0.15, s: 0.12, st: [1, 0.7, 0.5],    cr: 0.21, cs: 0.5},
     tooth:     {t: 'cartilage', cm: 2.0, n: 0.15, c: 0.3,  o: 0.0,  c2: 0xffffff, r: 0.1,  f: 0.8,  fs: 0.06, w: 0.3,  s: 0.3,  st: [1, 0.9, 0.8],    cr: 0.3,  cs: 0.2},
     cartilage: {t: 'cartilage', cm: 4.0, n: 0.4,  c: 0.8,  o: 0.5,  c2: 0xe9d9c9, r: 0.3,  f: 0.6,  fs: 0.10, w: 0.5,  s: 0.6,  st: [0.95, 0.8, 0.75], cr: 0.3, cs: 0.4},
     fat:       {t: 'fat',       cm: 3.2, n: 1.0,  c: 1.0,  o: 0.9,  c2: 0xb32a1e, r: 0.4,  f: 0.6,  fs: 0.10, w: 0.6,  s: 0.9,  st: [1, 0.6, 0.25],   cr: 0.22, cs: 0.5},
@@ -62,7 +62,7 @@
     mucosa:    {t: 'mucosa',    cm: 3.5, n: 0.6,  c: 1.0,  o: 0.7,  c2: 0x8f1c22, r: 0.3,  f: 0.9,  fs: 0.07, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.25],   cr: 0.27, cs: 0.4},
     brain:     {t: 'brain',     cm: 5.0, n: 0.5,  c: 0.9,  o: 0.9,  c2: 0x9e1a1f, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.4],    cr: 0.22, cs: 0.4},
     vessel:    {t: 'vessel',    cm: 3.0, n: 0.8,  c: 1.0,  o: 0.3,  c2: 0xd9a798, r: 0.6,  f: 0.55, fs: 0.13, w: 0.45, s: 0.8,  st: [1, 0.3, 0.25],   cr: 0.3,  cs: 0.6, thin: 0.45},
-    nerve:     {t: 'nerve',     cm: 2.2, n: 0.6,  c: 0.9,  o: 0.8,  c2: 0xa83228, r: 0.3,  f: 0.5,  fs: 0.10, w: 0.5,  s: 0.7,  st: [1, 0.75, 0.4],   cr: 0.3,  cs: 0.35, fib: 1, ax: 1},
+    nerve:     {t: 'nerve',     cm: 1.6, n: 1.0,  c: 1.0,  o: 0.6,  c2: 0xf3e6c4, r: 0.4,  f: 0.6,  fs: 0.11, w: 0.5,  s: 0.6,  st: [1, 0.75, 0.4],   cr: 0.3,  cs: 0.35, fib: 1, ax: 1},
     skin:      {t: 'skin',      cm: 3.0, n: 0.55, c: 0.9,  o: 0.5,  c2: 0xc97a70, r: 0.3,  f: 0.22, fs: 0.30, w: 0.4,  s: 0.7,  st: [1, 0.35, 0.25],  cr: 0.2,  cs: 0.4},
     lung:      {t: 'lung',      cm: 5.0, n: 0.6,  c: 1.0,  o: 0.8,  c2: 0x3a3a44, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.35],   cr: 0.2,  cs: 0.45},
     membrane:  {t: 'membrane',  cm: 5.0, n: 0.5,  c: 0.9,  o: 0.7,  c2: 0xa32a26, r: 0.3,  f: 0.85, fs: 0.07, w: 0.5,  s: 0.6,  st: [1, 0.6, 0.5],    cr: 0.25, cs: 0.35},
