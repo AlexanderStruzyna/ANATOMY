@@ -6,7 +6,7 @@ import {Monitor} from './monitor.js?v=474';
 import {panes} from './ui2.js?v=474';
 import {SHOT, PV, turn, sig} from './shots.js?v=474';
 import {READ, table, tidy, pictures, hasPictures} from './tests.js?v=485';
-import {MORE} from './more.js?v=545';
+import {MORE} from './more.js?v=608';
 import {TX as DTX, PB as DPB} from './moreinfo.js?v=605';
 import {info as scnInfo, open as openScene} from './scenes.js?v=546';
 const WB = window.WB, P = WB.P, T = WB.T, INFO = window.WB_INFO, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
