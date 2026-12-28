@@ -1,0 +1,589 @@
+=== skill-defib | Defibrillation | 1 | 25 | heart:vf | Shocks, pacing and arrest
+goal: Recognize a rhythm that needs an unsynchronized shock, and deliver it safely with almost no pause in compressions.
+# The problem
+## A heart that quivers instead of beating | g1b;g2
+In ventricular fibrillation thousands of small waves of electricity run around the ventricles at once. Every muscle cell still contracts, but never together, so no blood moves. The patient loses the pulse at once and consciousness within about 10 seconds.
+why: A shock does not start the heart. It makes nearly all the muscle fire at the same moment, so the chaos has nowhere left to run. In the pause that follows, the sinus node can take the lead again.
+num: Chance of survival falls about 7 to 10% for each minute without CPR and a shock ; With bystander CPR it falls about half as fast, 3 to 4% a minute
+@cell heart/myo-ap 0-2 | One healthy beat inside the cell
+## The rhythms you shock, and the ones you do not | g7p;g7
+table: Rhythm | What you see | What to do
+row: Ventricular fibrillation | Chaotic line, no QRS, no pulse | Shock, not synchronized
+row: Pulseless ventricular tachycardia | Fast, wide and regular, no pulse | Shock, not synchronized
+row: Polymorphic VT or torsades, no pulse or unstable | Wide complexes that change shape and twist | Shock, not synchronized
+row: Asystole | Flat line in two leads | No shock: CPR, epinephrine, find the cause
+row: Pulseless electrical activity | An organized rhythm without a pulse | No shock: CPR, epinephrine, find the cause
+tip: A flat line can be a loose lead or a low gain. Check the leads, the gain and a second lead before you call it asystole.
+~ Match each rhythm in an unconscious patient with no pulse to what it needs | Choosing the shock | g7
+Ventricular fibrillation => A shock, not synchronized, as soon as possible
+Asystole => CPR and epinephrine now, no shock
+An organized rhythm without a pulse => CPR while you look for a cause such as bleeding
+A flat line in a patient who is talking => New electrodes: the lead has come off
+# Get ready
+## Pads: where they go and why | g8;g8p
+- <b>Front and side:</b> one pad under the right collarbone, the other below and to the left of the left nipple, in the line of the armpit.
+- <b>Front and back:</b> one pad left of the breastbone, the other between the left shoulder blade and the spine.
+- Dry a wet chest. Shave or clip thick hair. Take off medicine patches and wipe the skin.
+- Keep a pad at least 8 cm (3 inches) away from an implanted pacemaker or ICD. Do not delay the shock to look for one.
+- Move a bra or clothing if it is in the way. Do not leave it as a reason to place the pads wrong.
+why: Current takes the easiest path. The heart has to lie between the two pads, or most of the current runs through the chest wall instead.
+warn: Air under a pad raises the resistance and can burn the skin. Roll the pad on from one edge and press it down firmly.
+## Keep the pause short | g3b;g3
+Every pause in compressions lets the pressure in the coronary arteries fall to almost nothing, and it takes several compressions to build it up again. So the machine is charged while someone is still compressing.
+- Compress while the device charges.
+- Stop only to clear and shock: aim for less than 10 seconds, best under 5.
+- Start compressions again at once. Do not stop to look at the rhythm or feel for a pulse.
+- Check the rhythm after 2 minutes.
+num: Compressions: 100 to 120 a minute, at least 5 cm (2 inches) deep, full release ; Compressing at least 60%, better 80%, of the time ; Change the person who compresses every 2 minutes
+> Put the shock in order | Order of the shock | g8
+Pads on, rhythm seen: ventricular fibrillation
+Choose the energy and charge while compressions go on
+Say "clear" and look from head to toe
+Shock
+Compress again at once, for 2 minutes
+Look at the rhythm and feel for a pulse
+# Do it
+! Defibrillate this patient | defib-vf | Hands on: defibrillation
+<p>The patient has no pulse. The pads are on. Someone is compressing while you work the device.</p>
+## Clear means everyone, and the oxygen | g8p;g8
+- Say it out loud: "I am clear, you are clear, everyone is clear." Look while you say it.
+- Nobody touches the patient, the bed or metal parts of the bed.
+- Take an oxygen mask or a bag at least 1 meter (3 feet) away. A breathing tube that is connected to a closed circuit can stay on.
+warn: Oxygen flowing over the chest can catch fire when a spark jumps from a badly fixed pad.
+# After the shock
+## If it does not work | g4b;g4
+- Give 2 minutes of CPR, then look again. Shock again if it is still a rhythm to shock.
+- <b>Energy:</b> the dose the maker gives for a biphasic device, usually 120 to 200 J first, then the same or higher. If you do not know the dose, use the highest. Older monophasic devices: 360 J.
+- <b>Epinephrine 1 mg</b> into a vein every 3 to 5 minutes, after the first shocks have failed.
+- <b>Amiodarone 300 mg</b> after the third shock, then 150 mg once. Lidocaine 1 to 1.5 mg/kg is the other choice.
+- Check the pads: pressed down, right place, no air. Press firmly or move them front to back.
+watch: After three failed shocks think of the cause: a blocked coronary artery, potassium, cooling, a drug. Ask early about ECMO or the catheter lab.
+src: 2025 AHA guidelines, adult advanced life support | https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support
+## When the pulse comes back | g9b;g9
+A sudden rise in end-tidal carbon dioxide, an arterial wave between compressions, coughing or movement: the heart is pumping again.
+- Oxygen: aim for a saturation of 90 to 98%, not 100%.
+- Mean arterial pressure at least 65 mmHg.
+- 12-lead EKG at once. ST elevation: catheter lab.
+- Breaths: about 10 a minute. Too many breaths lower the blood pressure and the blood flow to the brain.
+- Not following orders: control the temperature, 32 to 37.5 °C, for at least 36 hours, and prevent fever.
+# Check yourself
+? The monitor shows ventricular fibrillation. You charged with SYNC still on from the last patient, press SHOCK, and nothing happens. Why? | Sync or not | g1
++ The machine is waiting for an R wave that never comes || Right. In fibrillation there is no R wave to follow. Turn SYNC off and shock.
+- The battery is empty, so it cannot deliver the charge || A machine that charged has the energy. It is holding the shock back.
+- The energy is too low to pass through the chest || Low energy still fires. It just does not work as well.
+- The rhythm has changed back, so the machine refuses || A manual device does not judge the rhythm. Only an AED does that.
+? The shock was delivered and the line on the screen now looks organized. What do you do in the next second? | After the shock | g3
++ Go straight back to chest compressions for 2 minutes || Right. A heart that has just been shocked is stunned and rarely pumps well at first.
+- Feel for a pulse for 10 seconds before you do anything || This pause costs blood flow. The pulse check comes after 2 minutes, unless the patient clearly wakes.
+- Give a second shock in case the rhythm comes back || A second shock is only for a rhythm that needs it.
+- Record a 12-lead EKG while the rhythm is still there || Important, but after the pulse is back. Now the heart still needs help.
+? What does the shock do to the muscle of the heart? | How it works | g2
++ It makes nearly all cells fire at once, so the chaos stops || Right. After that, the sinus node can lead again.
+- It gives the sinus node the energy it needs to start again || The cells keep their own energy. The shock only resets them.
+- It opens the coronary arteries, so the muscle gets blood || It does nothing to the arteries. Compressions do that part.
+- It warms the muscle, so that it can contract more strongly || Heat is only waste here, and it can injure the muscle.
+# Remember
+## What to take with you | g9
+- No pulse and a chaotic or fast wide rhythm: shock, SYNC off, as soon as you can.
+- Charge while someone compresses. Hands off for less than 10 seconds.
+- After the shock: compress for 2 minutes, then look.
+- A flat line or an organized rhythm without a pulse is not shocked. Look for the cause.
+- After three failed shocks ask why, and call for more help.
+
+=== skill-cardiovert | Synchronized cardioversion | 2 | 25 | heart:vtpulse | Shocks, pacing and arrest
+goal: Decide who needs a synchronized shock, choose the energy for the rhythm, and avoid causing ventricular fibrillation.
+# The problem
+@walk 0 1
+## A vulnerable moment in every beat | g2b;g2
+Each heartbeat has a dangerous instant: the top of the T wave, when some muscle cells have recovered and others have not. A shock that lands there can split into many small waves and start ventricular fibrillation. This is called R on T.
+why: Synchronizing makes the machine read the R wave and fire a few milliseconds after it, when all the muscle is already busy and cannot be thrown into chaos.
+@cell heart/reentry | How one beat gets caught in a loop
+# Who needs it now
+## Fast and unstable: shock. Fast and stable: think first | g7b;g7
+Ask one question: is the fast rhythm itself making this patient unstable?
+- Low blood pressure
+- New confusion
+- Signs of shock: cold, gray, wet skin
+- Chest pain from too little blood flow
+- Acute heart failure: wet lungs
+tip: Sinus tachycardia is never shocked. A rate up to about 220 minus the age is usually the answer to something else: bleeding, sepsis, pain, a clot in the lungs. Treat that.
+? A 60-year-old with pneumonia has a regular narrow rhythm of 128, P waves before each QRS, and a blood pressure of 88/50. What does the heart need? | Choosing patients | g6b
++ No shock: treat the infection and the low volume || Right. This is sinus tachycardia. The rate is keeping the blood pressure up.
+- A synchronized shock of 100 J, because the pressure is low || The low pressure comes from sepsis, not from the rhythm. A shock does not help.
+- Adenosine 6 mg as a fast push to slow it down || Adenosine blocks a circuit in the AV node. There is no circuit here.
+- A beta blocker into a vein until the rate is under 100 || Slowing this heart takes away what is holding up the pressure.
+## The energy for each rhythm | g8;g8p
+table: Rhythm | First shock, biphasic | Why
+row: Atrial fibrillation | At least 200 J | Many circuits: more muscle has to be reached at once
+row: Atrial flutter | 200 J | One large circuit; a lower energy can also work, but fails more often
+row: Regular narrow tachycardia (SVT) | 100 J | One small circuit
+row: Regular wide tachycardia with a pulse | 100 J | One circuit around a scar
+row: Irregular wide, or changing shape | Defibrillation dose, SYNC off | No steady R wave to follow
+tip: No success? Raise the energy step by step, and turn SYNC on again before every shock.
+src: 2025 AHA guidelines, adult advanced life support | https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support
+~ Match the rhythm to the first shock | Energy | g8
+Atrial fibrillation, blood pressure 74/40 => 200 J, synchronized
+Regular wide tachycardia with a weak pulse => 100 J, synchronized
+Polymorphic ventricular tachycardia, no pulse => Full defibrillation dose, not synchronized
+Sinus tachycardia with a fever => No shock at all
+# Get ready
+## Before you press anything | g0;g0p
+- Tell the patient what will happen. Awake patients need sedation: for example a small dose of etomidate, or midazolam, given by someone who can manage the airway. Do not let this delay a dying patient.
+- Oxygen, suction, a bag and mask, an intravenous line, blood pressure every few minutes.
+- Pads front and back give the best path through the atria.
+- Atrial fibrillation for more than 48 hours, or unknown: a clot may sit in the left atrium. If the patient is stable, give an anticoagulant for at least 3 weeks first, or look with a scope through the esophagus. If unstable, shock now and start the anticoagulant right away.
+warn: Check potassium, magnesium and digoxin. With digoxin poisoning a shock can cause a rhythm that cannot be stopped.
+> Put the cardioversion in order | Order of the shock | g8p
+Pads on, oxygen and airway help ready, sedation given
+Dial to DEFIB, then SYNC on
+See a marker on every R wave
+Set the energy for this rhythm and charge
+Everyone clear
+Hold SHOCK until the machine fires
+Look at the rhythm and feel for a pulse
+# Do it
+! Cardiovert this patient | cardiovert-vt | Hands on: ventricular tachycardia
+<p>A 71-year-old man, awake but gray, with a wide fast rhythm. He has been sedated. The pads are on.</p>
+! Now atrial fibrillation | cardiovert-af | Hands on: atrial fibrillation
+<p>A new patient: fast atrial fibrillation with a falling blood pressure. She takes an anticoagulant.</p>
+# After the shock
+## Look again, every time | g9b;g9
+- Rhythm, pulse, blood pressure, breathing.
+- SYNC turns itself off after each shock on most machines. That is on purpose: if the patient goes into ventricular fibrillation, the next shock must not wait.
+- 12-lead EKG.
+- Watch until the patient is fully awake and can swallow.
+watch: If the rhythm comes back within minutes, more shocks will not hold it. Give a drug such as amiodarone, correct potassium and magnesium, and look for ischemia.
+## When it goes wrong | g5b;g5
+table: What you see | What to do
+row: Ventricular fibrillation right after the shock | SYNC off, defibrillate at once, start CPR
+row: A long pause, then a slow rhythm | Wait a few seconds, then pace through the pads
+row: The machine does not fire | R waves too small: change the lead or raise the gain; still unstable: SYNC off and defibrillate
+row: Burned skin under a pad | Cool cream, better contact next time
+# Check yourself
+? You press SHOCK and the machine does not fire for two seconds. What is most likely? | Using the device | g8
++ It is waiting for the next R wave, so keep holding || Right. Keep both thumbs down until it goes.
+- The battery is flat and the device has to be changed || A flat battery would not have let it charge.
+- The pads have fallen off, so the shock was cancelled || You would see "check pads" and a flat line.
+- The shock was delivered, but this rhythm did not respond || You would see the patient jerk and a pause on the screen.
+? After the shock the screen shows ventricular fibrillation and the patient stops breathing. SYNC has gone off by itself. What now? | When it goes wrong | g4
++ Charge to the full dose and shock at once, SYNC off || Right. This rhythm has no R wave to follow. Someone starts compressions while it charges.
+- Turn SYNC back on and repeat the same energy || With SYNC on the machine never fires in fibrillation.
+- Give amiodarone and wait a minute for the effect || Every second without a shock lowers the chance. Drugs come later.
+- Record a 12-lead EKG first to be certain of the rhythm || No pulse and a chaotic line: that is certain enough.
+? A stable patient has had atrial fibrillation for 5 days and takes no anticoagulant. What makes a planned shock today dangerous? | Clots | g3
++ A clot in the left atrium may be thrown out into the brain || Right. When the atrium starts to squeeze again, a clot can come loose. Anticoagulate for 3 weeks first, or look with a scope.
+- The atrium is so stretched that the shock can tear its wall || Stretch makes the rhythm come back, but the wall does not tear.
+- After 48 hours the shock always causes complete heart block || A slow rhythm can follow, but this is not the reason to wait.
+- The energy needed after 5 days is above what a device can give || It may take more energy, but the device can deliver it.
+# Remember
+## What to take with you | g9
+- Unstable because of the rhythm, with a pulse: synchronized shock. No pulse: defibrillate.
+- SYNC on, marker on every R wave, hold the button.
+- 200 J for atrial fibrillation and flutter, 100 J for regular narrow and regular wide rhythms.
+- Press SYNC again before every new shock.
+- More than 48 hours of atrial fibrillation: think of a clot.
+
+=== skill-svt | Vagal maneuvers and adenosine | 2 | 20 | heart:svt | Shocks, pacing and arrest
+goal: Stop a regular narrow tachycardia step by step: maneuver, adenosine, shock.
+# The problem
+@walk 0 1
+## Two roads through one small gate | g2b;g2
+In most of these patients the AV node has two paths: one fast that recovers slowly, one slow that recovers fast. An early beat finds the fast path closed, goes down the slow one and comes back up the fast one. Now the signal runs in a circle and fires the ventricles each time around.
+why: The gate is the weak point. Whatever closes the AV node for a few seconds breaks the circle. That is why a maneuver, adenosine and a shock all work.
+? Why does blocking the AV node for 5 seconds end this rhythm, but not atrial fibrillation? | How it works | g2
++ Here the circuit runs through the AV node itself || Right. In atrial fibrillation the circuits are in the atria. Blocking the node only slows the ventricles.
+- Atrial fibrillation starts in the ventricles, below the node || It starts in the atria, often near the pulmonary veins.
+- In atrial fibrillation the AV node has no nerve supply || It has the same nerves.
+- Here the sinus node is the one that fires too fast || That is sinus tachycardia. It slows a little and comes back.
+# Is it really this rhythm?
+## Read the strip first | g5p;g5
+- Regular, narrow QRS, 150 to 250 a minute.
+- No P waves, or small ones hidden at the end of the QRS.
+- Started suddenly, like a switch. Sinus tachycardia builds up slowly and varies.
+warn: Irregular and wide is dangerous: atrial fibrillation with an extra pathway. Adenosine, diltiazem, beta blockers and digoxin can turn it into ventricular fibrillation. Give procainamide if stable, a shock if not.
+table: Rhythm | Regular? | Clue
+row: AV nodal circuit | Yes | Sudden start, no P waves
+row: Flutter with 2 to 1 block | Yes | Rate close to 150, sawtooth in II
+row: Sinus tachycardia | Yes | P before each QRS, rate drifts
+row: Atrial fibrillation | No | No P waves, wavy line
+# Step 1: the maneuver
+## The modified Valsalva maneuver | g6;g6p
+- Sit the patient half up.
+- Blow hard for 15 seconds, enough to just move the plunger of a 10 mL syringe (about 40 mmHg).
+- Then at once lie flat and lift both legs to 45 degrees for 15 seconds.
+- Sit back up. Look at the strip.
+why: Blowing lowers the return of blood. Lying flat with the legs up sends a wave of blood back to the heart. The pressure rises, the sensors in the neck and aorta fire, and the vagus nerve slows the AV node.
+num: Works in about 4 of 10 patients; the old way, without lifting the legs, in fewer than 2 of 10
+src: REVERT trial, Lancet 2015 | https://pubmed.ncbi.nlm.nih.gov/26314489/
+tip: Neck massage: listen for a murmur over the artery first. Not after a stroke or with a narrow carotid artery. One side only.
+# Step 2: adenosine
+## Six milligrams, very fast, very close | g6b;g6
+Adenosine is gone from the blood in under 10 seconds. It has to reach the heart before that.
+- Large vein, elbow or higher, right arm if you can.
+- 6 mg as fast as you can push, followed at once by 20 mL of saline. Lift the arm.
+- No effect after 1 to 2 minutes: 12 mg, the same way.
+- Run a paper strip or press record while you push: the pause often shows what the rhythm really is.
+- Warn the patient: for a few seconds the chest feels tight and it feels like something terrible will happen. It passes.
+warn: Not during a severe asthma attack. Use 3 mg through a central line, after a heart transplant, or with dipyridamole or carbamazepine. Caffeine and theophylline weaken it.
+watch: A few seconds of flat line are expected. Keep the pads close.
+> Put the treatment in order for a patient who is stable | Order | g6
+Record a 12-lead EKG
+Modified Valsalva, legs up
+Adenosine 6 mg, fast push, 20 mL flush
+Adenosine 12 mg
+Diltiazem or a beta blocker into the vein
+? You push 6 mg of adenosine through a small vein on the hand and nothing at all happens, not even a pause. What is the best explanation? | Giving adenosine | g6
++ The drug was used up before it reached the heart || Right. Use a large vein near the elbow, push faster, flush with 20 mL, then give 12 mg.
+- The patient is allergic to the drug and needs another one || An allergy does not hide the effect.
+- The rhythm must be coming from the ventricles || A regular narrow rhythm hardly ever does. And even then you would see a small pause.
+- The dose has to be given slowly over two minutes instead || Slowly given, it never arrives at all.
+# Step 3: the shock
+## Unstable, or nothing helped | g7b;g7
+Low pressure, confusion, chest pain or wet lungs because of the rate: synchronized shock, 100 J to start.
+! Cardiovert a patient who did not respond | cardiovert-svt | Hands on: regular narrow tachycardia
+<p>Two doses of adenosine did not hold, and the blood pressure is falling. Sedation is in, the pads are on.</p>
+# Afterward
+## Keep it from coming back | g7p;g7
+- 12-lead EKG in normal rhythm: a short PR interval and a slurred start of the QRS (delta wave) mean an extra pathway.
+- Teach the patient the maneuver for home.
+- Coffee, alcohol and lack of sleep can start it.
+- Attacks that come back: burning the slow path away with a catheter cures more than 95 of 100 patients.
+? After the rhythm stops, the EKG shows a PR of 90 ms and a slurred start of the QRS. Which rhythm would now be the dangerous one? | Extra pathway | g1
++ Atrial fibrillation running down the extra pathway || Right. The pathway has no brake like the AV node, so the ventricles can follow at 250 or more.
+- Sinus tachycardia during heavy exercise || This is normal and harmless here.
+- A slow junctional rhythm during sleep || Slow rhythms do not use the pathway in a dangerous way.
+- Single early beats from the atria || They can start the circuit but are not dangerous themselves.
+# Remember
+## What to take with you | g7
+- Regular, narrow, sudden, no P waves: a circuit through the AV node.
+- Maneuver with the legs up first, then adenosine 6 and 12 mg into a big vein with a fast flush.
+- Unstable: synchronized shock, 100 J.
+- Irregular and wide: no drugs that block the AV node.
+
+=== skill-tcp | Pacing through the skin | 2 | 25 | heart:chb | Shocks, pacing and arrest
+goal: Keep a patient with a dangerously slow heart alive with the pads until a wire is in, and tell true capture from a false one.
+# The problem
+@walk 0 1
+## Too few beats, not enough flow | g2b;g2
+The atria and ventricles have lost contact. Below the block a backup pacemaker takes over at 20 to 40 beats a minute. It is slow, it does not speed up when the body needs more, and it can stop without a warning.
+why: Flow is rate times the volume of each beat. The heart can fill more and squeeze harder, but not enough to make up for a rate of 30.
+@walk 7
+# Who needs it
+## Slow is a number. Unstable is the reason | g6b;g6
+Treat when the slow rate causes low pressure, confusion, chest pain, shock or heart failure.
+- Atropine 1 mg into the vein, again every 3 to 5 minutes, up to 3 mg.
+- If it does not work: pacing through the skin, or a drip: dopamine 5 to 20 mcg/kg/min or epinephrine 2 to 10 mcg/min.
+- Do not wait for atropine in Mobitz II or complete block with a wide QRS, or after a heart transplant: it rarely works there.
+- Think of the cause at once: beta blocker, calcium channel blocker, digoxin, high potassium, heart attack at the bottom of the heart, cold, Lyme disease.
+? Why does atropine often fail in complete block with a wide QRS? | Choosing the treatment | g1
++ The block lies below the AV node, where the vagus nerve has little say || Right. Atropine only takes the vagus brake off. The bundle branches hardly feel that brake.
+- The dose that is safe in adults is too small to reach the heart || 1 mg reaches the heart easily. It acts in the wrong place.
+- It can only work when the patient also has a fever || Temperature has nothing to do with it.
+- It blocks the backup pacemaker and slows the rhythm further || It does not block it. In Mobitz II it can make more P waves arrive at a gate that is broken.
+# Get ready
+## Pads front and back, and something for the pain | g8;g8p
+- Pads front and back: the heart lies between them and less chest muscle twitches.
+- Leave the EKG leads of the device on as well: it needs them to see the patient's own beats.
+- Say what will happen. Each pulse feels like a punch. Give pain relief and light sedation as soon as the pressure allows.
+- Someone calls for the transvenous wire now.
+# Do it
+! Pace this patient | pace-chb | Hands on: pacing through the skin
+<p>Rate 32, blood pressure low, drowsy. The pads are on the chest and back.</p>
+## Electrical capture is not enough | g8b;g8
+table: | Electrical capture | Mechanical capture
+row: What it means | The muscle was triggered | The heart pumped
+row: How you see it | Every spike has a wide QRS with a broad T wave behind it | A pulse at the paced rate, better color, a blood pressure
+row: Where to look | On the screen | Femoral pulse, oxygen wave, arterial line, ultrasound
+warn: The neck twitches with every pulse of current. A "carotid pulse" during pacing can be only muscle. Feel in the groin, or look at the oxygen wave.
+@cell heart/myo-ap 0-2 | What a captured beat does inside the cell
+? The screen shows a spike and a wide complex at 70 a minute. The oxygen wave shows only 32 beats. What is true? | True capture | g8p
++ The heart is not pumping with the spikes || Right. Either the "QRS" is only the trace of the current, or the muscle fires without a beat. Raise the output, then feel the groin again.
+- Capture is good, and the finger probe is too cold || A cold finger gives a poor wave, not exactly the old rate of 32.
+- The rate should be lowered to match the pulse || You would only hide the problem.
+- The patient has two pulses, which is usual with pads || There is one heart. It beats 32 times.
+~ What do you do? | Trouble | g5
+Spikes, but no wide QRS behind them => Raise the output, press the pads down, move them front to back
+Capture, but the patient cries with every beat => More pain relief, and hurry with the transvenous wire
+The pacer fires on top of the patient's own beats => Raise the sensitivity (a lower number in millivolts), better EKG lead
+No capture at the highest output => Epinephrine or dopamine drip, look for acid, potassium, air or fluid around the heart
+# Afterward
+## A bridge, not a treatment | g9b;g9
+- Set the output about 10 mA above the level that captured.
+- Rate 60 to 80, enough for a good pressure. More is not better in a heart attack.
+- Check pulse, skin under the pads and sedation again and again. Change the pads after about 8 hours or as the maker says.
+- Next: the transvenous wire, then the cause, then the question of a permanent pacemaker.
+src: 2025 AHA guidelines, adult advanced life support | https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support
+# Remember
+## What to take with you | g9
+- Unstable because of a slow rate: atropine once, then pace. Do not wait in a wide complete block.
+- Raise the output until every spike has a wide QRS, then feel the groin.
+- Capture level plus about 10 mA.
+- It hurts. Treat the pain.
+- The wire and the cause come next.
+
+=== skill-tvp | Temporary pacing wire through the neck | 3 | 25 | heart:mob2 | Shocks, pacing and arrest
+goal: Follow a pacing wire from the neck to the tip of the right ventricle, set the box, and fix the three classic problems.
+# The problem
+@walk 0 1 2
+## When the pads are not enough | g6b;g6
+A wire inside the right ventricle needs a hundred times less current than pads on the skin. It does not hurt and can stay for days.
+- Unstable slow rhythm that does not answer to atropine
+- Pads capture, but the patient suffers or the capture comes and goes
+- Mobitz II or complete block after a heart attack at the front of the heart
+- Pauses that lead to torsades: pacing faster stops them
+warn: Not through a mechanical tricuspid valve. Think twice with a very cold heart: a touch can start ventricular fibrillation.
+# The way in
+@cut c:ijpace | The wire goes in
++0 tip: The right internal jugular vein gives the straightest way to the right ventricle.
++4 watch: Short runs of extra beats when the tip touches the wall are expected. A long run: pull back a little.
+> Put the steps in order | Device skill | g3
+Find the vein with ultrasound and place the sheath
+Pass the wire with the balloon up into the right atrium
+Cross the tricuspid valve and float to the tip of the right ventricle
+Turn the box on and look for capture
+Lower the output to find the threshold
+Set the output to two to three times the threshold and fix the wire
+# The box
+## Three dials | g6;g6p
+table: Dial | What it does | Usual start
+row: Rate | Beats a minute | 60 to 80, or 10 to 20 above the patient's own rate to test
+row: Output (mA) | How strong each pulse is | 5 to 10 mA, then down to find the threshold
+row: Sensitivity (mV) | How small a beat the box can see | 2 to 3 mV; a lower number sees more
+why: The sensitivity dial confuses everyone. Think of a fence: the higher the number, the higher the fence, and the less the box can see over it.
+num: Good threshold under 1 mA ; Keep the output at two to three times the threshold ; Check the threshold at least once a day
+## Failure to pace, capture or sense | g4b;g4
+table: What you see | Name | What to do
+row: No spike where one should be | Failure to pace (or oversensing) | Battery, cable, connections; raise the millivolt number so the box ignores noise
+row: Spike, but no QRS behind it | Failure to capture | Raise the output; turn the patient to the left; check the wire on the X-ray
+row: Spikes on top of the patient's own beats | Failure to sense (undersensing) | Lower the millivolt number; check the position
+~ Match the strip to the first move | Trouble | g5
+Spikes march on without a QRS behind them => Raise the output
+Spikes land on the patient's own T waves => Lower the millivolt number, so the box sees the beats
+Long gaps without a spike while the patient shivers => Raise the millivolt number, so the box ignores the muscle noise
+No spikes and a dark display => New battery, and pace with the pads meanwhile
+? The wire has worked for a day at 3 mA. Now there are spikes without a QRS, and the blood pressure is 70/40. What comes first? | Failure to capture | g3
++ Turn the output up to the highest and get the pads ready || Right. This is the fastest step. Then find out why: a moved wire, acid, potassium, a drug.
+- Send the patient for an X-ray to see where the tip is || Useful, but after the patient has a heartbeat again.
+- Lower the millivolt number so the box sees more beats || Sensing is not the problem: the box fires, the heart does not answer.
+- Pull the wire out and put in a new one through the groin || You may need it later. First try what takes one second.
+# When it goes wrong
+## Complications to look for | g7b;g7
+- <b>Hole in the right ventricle:</b> chest pain, a rub, hiccups in time with the pacer, low pressure. Ultrasound for fluid around the heart.
+- <b>Pneumothorax</b> from the puncture.
+- <b>The wire moves:</b> the QRS changes shape, capture is lost.
+- <b>Infection and clots</b> after several days: take it out as soon as you can.
+? The day after the wire went in, the patient hiccups 70 times a minute, exactly as often as the pacer fires. What does this suggest? | Complications | g2
++ The tip has gone through the wall and is pacing the diaphragm || Right. Look for fluid around the heart with ultrasound at once.
+- The patient swallowed air during the procedure || Those hiccups would not follow the pacer.
+- The sensitivity is set too low for this patient || Poor sensing does not make the diaphragm jump.
+- The balloon at the tip was left full of air || That can move the wire, but does not cause hiccups in step with it.
+# Remember
+## What to take with you | g7
+- QRS with a left bundle branch pattern: the tip is in the right ventricle, where it belongs.
+- Output two to three times the threshold.
+- Spike without QRS: more output. Spike on top of beats: lower millivolt number.
+- Hiccups in time with the pacer: the wire has gone through.
+
+=== skill-ppm | Pacemakers and ICDs at the bedside | 3 | 25 | heart:pacefail | Shocks, pacing and arrest
+goal: Read a paced strip, understand how the leads sit, and know what to do when a device fails or shocks again and again.
+# The problem
+@walk 0 1
+## What the letters mean | g2b;g2
+Three letters tell what a pacemaker does: the chamber it paces, the chamber it senses, and what it does when it sees a beat.
+table: Code | Plain words | Typical use
+row: VVI | Paces and senses the ventricle; waits when it sees a beat | Atrial fibrillation with slow beats
+row: DDD | Paces and senses both chambers, in the right order | Heart block with a working sinus node
+row: AAI | Atrium only | Sinus node disease with a healthy AV node
+row: VOO | Paces the ventricle no matter what | What a magnet does to most pacemakers
+# How it goes in
+@cut c:pacer | The pocket and the leads
+> Put the steps in order | Device skill | g4
+Make a pocket under the left collarbone
+Enter the vein under ultrasound
+Lead to the right ventricle, tested for threshold and sensing
+Second lead to the right atrium
+Connect the leads to the device and close the pocket
+Chest X-ray for the lungs and the tips
+## The first weeks | g8b;g8
+- Do not lift the elbow above the shoulder on that side for 4 to 6 weeks: the leads need time to grow in.
+- Keep the wound dry for a week.
+- Swelling, redness, warmth or a leak over the pocket: call at once. Never put a needle into it.
+- Carry the device card. Airport gates are safe to walk through. Keep a phone on the other side of the body.
+# Trouble
+@walk 6 7
+## A magnet: two devices, two effects | g6b;g6
+table: Device | What the magnet does | When you use it
+row: Pacemaker | Fires at a fixed rate and ignores what it sees | Surgery with electric cutting, or a pacer that is fooled by noise
+row: ICD | Stops looking for fast rhythms: no more shocks. Pacing goes on as before | Shocks that are not needed; end of life; surgery
+warn: With the magnet on an ICD the patient has no protection. Put pads on and keep a monitor on.
+? A patient's ICD fires again and again. The strip shows sinus rhythm and he is awake and terrified. What do you do? | ICD shocks | g5
++ Put a magnet over the device, pads on the chest, and call for a check || Right. These shocks are not needed, often because of a broken lead. The magnet stops them.
+- Give amiodarone into the vein until the shocks stop || The rhythm is normal. The device is wrong, not the heart.
+- Wait, because the device is always right about the rhythm || A cracked lead makes noise that looks like ventricular fibrillation to the device.
+- Cut the lead in the pocket so that no current flows || This would also end the pacing and any help he may need.
+## A paced heart can hide a heart attack | g3b;g3
+In a paced rhythm the ST segment normally points away from the QRS. Look for the opposite:
+- ST elevation of 1 mm or more in the same direction as the QRS
+- ST depression of 1 mm or more in V1 to V3
+- ST elevation out of proportion: more than a quarter of the depth of the S wave
+tip: Compare with an old EKG, and take the pain seriously even when the strip does not help.
+~ Match the finding to the likely cause | Trouble | g3
+Spikes without a QRS, first week => The lead has moved
+Spikes without a QRS, after ten years => Worn battery or a scar at the tip
+Pauses each time the patient lifts something => Noise from a cracked lead or muscle fools the device
+Fever and a red pocket => Infection: blood cultures, and usually all the hardware has to come out
+? A pacemaker patient has a potassium of 7.4. The spikes are there, but every second one has no QRS behind it. What is the best treatment? | Failure to capture | g2
++ Calcium into the vein now, then lower the potassium || Right. High potassium raises the level the heart needs to respond. The device is fine.
+- Change the battery of the device today || The spikes are there, so the battery works.
+- Move the lead to another place in the ventricle || The lead has not moved. The muscle is the problem.
+- Put a magnet on, so that it paces faster || More spikes do not help a muscle that cannot answer.
+# Remember
+## What to take with you | g8
+- First letter paces, second senses, third is what it does with what it sees.
+- Magnet: a pacemaker paces without looking, an ICD stops shocking.
+- Spikes without beats: think of the lead, the output, potassium, acid and drugs.
+- A red pocket is an infected device until shown otherwise. No needle.
+
+=== skill-arrest | Running a cardiac arrest | 2 | 25 | heart:pea | Shocks, pacing and arrest
+goal: Lead or join a team through an arrest: compressions that work, a clear rhythm check every 2 minutes, and a search for the cause.
+# The problem
+@walk 0 1 2
+
+# Compressions that work
+## The five things that count | g3b;g3
+- <b>Depth:</b> at least 5 cm (2 inches), not more than 6 cm (2.4 inches).
+- <b>Rate:</b> 100 to 120 a minute.
+- <b>Release:</b> let the chest come all the way up. Leaning keeps the heart from filling.
+- <b>Pauses:</b> under 10 seconds. Compress at least 60%, better 80%, of the time.
+- <b>Breaths:</b> 30 to 2 with a mask. With a tube: one breath every 6 seconds while compressions go on.
+tip: Firm surface, heel of the hand on the lower half of the breastbone, shoulders above the hands. Change every 2 minutes, before you feel tired.
+warn: Too many breaths are the most common mistake. High pressure in the chest keeps blood from coming back to the heart.
+## Let the carbon dioxide tell you | g4b;g4
+End-tidal carbon dioxide shows how much blood reaches the lungs, so it is a live meter for the compressions.
+num: Under 10 mmHg: push harder, change the person, look at the tube ; Sudden jump to 35 to 45: the heart may be beating again ; Under 10 after 20 minutes with a tube in place: one sign, together with others, that further CPR will not help
+? In minute 6 the carbon dioxide falls slowly from 18 to 8. The tube is in the right place. What is the first thing to change? | Quality | g2
++ The person who compresses, then depth and release || Right. A slow fall usually means a tired rescuer.
+- The number of breaths, up to 20 a minute || More breaths wash out carbon dioxide and raise the chest pressure. Both make it worse.
+- The dose of epinephrine, up to 5 mg || High doses do not improve survival.
+- The breathing tube, for one size larger || The size of the tube does not change this.
+# The two roads
+## Shock or no shock | g6b;g6
+table: | Shock: VF or pulseless VT | No shock: asystole or PEA
+row: First | Shock at once | CPR and epinephrine at once
+row: Epinephrine 1 mg | After the first shocks fail, then every 3 to 5 min | As soon as there is a line, then every 3 to 5 min
+row: Amiodarone 300 mg, then 150 mg | After the third shock | No place
+row: Main job | Next good shock | Find the cause
+tip: Try for a line in a vein first. Into the bone is the next choice if a vein is not found quickly.
+src: 2025 AHA guidelines, adult advanced life support | https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support
+> Put the first minutes in order for a patient with an organized rhythm and no pulse | Order | g4
+Call for help, start compressions
+Pads on, look at the rhythm: no shock
+Line in, epinephrine 1 mg
+Two minutes of CPR, then rhythm and pulse
+Look for the cause with ultrasound during the check
+Treat the cause while CPR goes on
+# Find the cause
+## Eight causes you can fix | g7b;g7
+table: Cause | Clue | What to do
+row: Too little volume | Bleeding, flat veins, small heart on ultrasound | Fluid, blood, stop the bleeding
+row: Too little oxygen | Blue, airway trouble before | Tube, 100% oxygen, both lungs moving
+row: Acid | Kidney failure, long shock | Breaths, treat the cause; bicarbonate in chosen cases
+row: Potassium high or low | Dialysis, wide QRS | High: calcium, insulin with glucose. Low: potassium and magnesium
+row: Too cold | Found outside | Warm up, ECMO if you can
+row: Tension pneumothorax | One silent side, hard to bag | Needle or finger, then a tube
+row: Tamponade | Fluid around the heart | Drain it
+row: Clot in lung or heart | Swollen leg, big right ventricle; chest pain | Clot-dissolving drug, catheter lab
+row: Poison | Pill bottles, slow or wide rhythm | The antidote, long CPR
+~ Match the story to the treatment that can bring the pulse back | Causes | g7
+Dialysis patient who missed two sessions, wide QRS => Calcium into the vein now
+Hard to bag, no breath sounds on the left, swollen neck veins => Let the air out of the left chest
+Hip surgery last week, large right ventricle on ultrasound => A clot-dissolving drug
+Stab wound left of the breastbone, fluid around the heart => Open or drain the sac around the heart
+? The ultrasound probe is on the chest during the rhythm check. What is the most important rule? | Pauses | g3
++ Record a clip and look at it after compressions have started again || Right. The probe must never make the pause longer than 10 seconds.
+- Take as long as you need, because the cause decides everything || Each extra second lowers the blood flow to the heart and brain.
+- Use it only when the pulse has come back || The causes it finds are the reason to use it now.
+- Hold the probe on during compressions and press harder || You see almost nothing and get in the way.
+# The team
+## Eight people, one voice | g8b;g8
+- One leader stands back, hands off, and speaks.
+- Closed loop: "Sam, epinephrine 1 mg now." "Epinephrine 1 mg is in."
+- Someone keeps the time and says "two minutes" 15 seconds early, so the machine can be charged before the pause.
+- Say the causes out loud every cycle.
+- Offer the family a place in the room, with someone at their side.
+## When to stop | g5b;g5
+No single number decides. Think together: how long, was it seen, first rhythm, carbon dioxide after 20 minutes, no movement of the heart on ultrasound, a cause that can be fixed, and what this person wanted. Go on longer in cold patients, poisoning, and pregnancy.
+? A patient in arrest is 32 weeks pregnant. What has to happen besides normal CPR? | Special cases | g1
++ Push the uterus to the left by hand, and prepare to deliver within 5 minutes || Right. The uterus presses on the large veins. Delivery can save both.
+- Tilt the bed by 45 degrees and compress from the side || Compressions do not work on a tilted patient. Move the uterus, not the mother.
+- Use half of the usual shock energy to protect the baby || The normal energy is used. It is safe for the baby.
+- Give no epinephrine, because it closes the vessels of the uterus || The mother gets the same drugs. She comes first.
+# Remember
+## What to take with you | g8
+- Deep, fast, full release, almost no pauses, not too many breaths.
+- No shock for asystole or PEA: epinephrine early, and find the cause.
+- End-tidal carbon dioxide is your meter.
+- Charge before the pause. Speak in closed loops.
+
+=== skill-rosc | The first day after a cardiac arrest | 3 | 20 | heart:rosc | Shocks, pacing and arrest
+goal: Protect the brain and the heart in the hours after the pulse comes back.
+# The problem
+@walk 0 1 2 3
+## A second injury begins when the blood returns | g3b;g3
+The brain, the heart and the vessels were without blood for minutes. When blood comes back, calcium and oxygen radicals flood the cells, the heart is stunned for a day or two, and the vessels go slack as in sepsis. Low pressure or a fever now does new damage.
+@cell brain-sim/stroke-cell | Inside a brain cell without blood
+# The first hour
+## Targets on one card | g4b;g4
+table: What | Target | Why
+row: Mean arterial pressure | At least 65 mmHg | The injured brain cannot protect its own flow
+row: Oxygen saturation | 90 to 98% | Too much oxygen feeds the second injury
+row: Carbon dioxide | 35 to 45 mmHg | Low values close the brain vessels
+row: Temperature | 32 to 37.5 °C, at least 36 hours | Fever makes the brain injury worse
+row: Glucose | About 140 to 180 mg/dL, never low | Both ends hurt the brain
+src: 2025 AHA guidelines, post-cardiac arrest care | https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/post-cardiac-arrest-care
+> What comes first? Put it in order | Order | g5
+Tube in place, breaths about 10 a minute
+Blood pressure up with fluid and norepinephrine
+12-lead EKG
+ST elevation: catheter lab at once
+Head CT if the cause is not clear
+Temperature control and sedation
+@walk 5 6
+? The 12-lead, taken 3 minutes after the pulse came back, shows ST elevation. What is the trap? | Heart | g6
++ It can be a false alarm this early: repeat it after about 8 minutes || Right. Right after an arrest the muscle is short of blood everywhere. If it is still there, go to the catheter lab at once.
+- ST elevation has no meaning in a patient after an arrest || It has: many of these patients have a blocked artery.
+- It means the ribs were broken during compressions || Broken ribs do not lift the ST segment.
+- The catheter lab must wait until the patient wakes up || Heart and brain are treated at the same time.
+# The brain
+## Temperature control, step by step | g5b;g5
+- For patients who do not follow orders after the pulse is back.
+- Choose one temperature between 32 and 37.5 °C and hold it for at least 36 hours.
+- Measure inside: bladder or esophagus.
+- Warm back up slowly, no faster than 0.5 °C an hour.
+- Then keep fever away.
+- Shivering burns oxygen. Warm the hands and the face, give acetaminophen, magnesium, then sedation.
+## Seizures you cannot see | g3p;g3
+Sedation and muscle relaxants hide seizures. Record an EEG as soon as you can in every patient who does not wake up, and treat what you find.
+? A patient after an arrest does not move and has small twitches of the face. What do you do? | Brain | g2
++ EEG now, and treat seizures if it shows them || Right. Twitches can be seizures, and they harm the brain.
+- Tell the family that the brain has died || Never on the first day. This needs time and several tests.
+- Give a muscle relaxant so that the twitching stops || The twitching stops, but a seizure would go on unseen.
+- Wait for 72 hours before any test of the brain || The EEG is for treatment, not only for the outlook.
+## How will it end? Wait before you judge | g7b;g7
+No decision about the outlook before at least 72 hours with normal temperature and without sedation. Use several tests that point the same way: pupils and corneal reflex, EEG, evoked potentials, a blood marker of nerve cells, CT and MRI.
+~ Match the problem to the action | Care | g7
+Mean pressure 54 after 1 liter of fluid => Norepinephrine
+Saturation 100% on 100% oxygen => Turn the oxygen down
+Carbon dioxide 26 mmHg => Fewer breaths
+Temperature 38.4 °C on day 2 => Cool now, and look for an infection
+? On day 1 there are no pupil reflexes. The family asks if there is any hope. What is honest? | Outlook | g7
++ It is too early to know; you will look again after 3 days with several tests || Right. Early signs mislead, and sedation adds to it.
+- There is no hope, and the treatment should end today || Some patients with this sign on day 1 recover.
+- He will recover, because the heart is strong again || The heart and the brain recover separately.
+- Only an MRI on the first day can answer this || No single test can, and not this early.
+# Remember
+## What to take with you | g7
+- Mean pressure at least 65, saturation 90 to 98%, normal carbon dioxide, no fever.
+- EKG at once, and again after 8 minutes if it was very early.
+- Not awake: temperature control for at least 36 hours and an EEG.
+- No verdict on the brain before 72 hours.

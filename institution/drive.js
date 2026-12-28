@@ -21,14 +21,21 @@ window.GuideDrive = (() => {
 .gd #vstp .vb{padding:0!important;overflow:hidden!important;display:flex!important;align-items:center;justify-content:center;height:100%}.gd #vstp canvas{width:auto!important;height:100%!important;max-width:100%!important;object-fit:contain;border-radius:0!important}
 .gd :is(#s3key,#bctrav,#vstp .v3k),.gd #vstp .vb>:not(canvas){display:none!important}
 .gd.g-3d :is(#cwpan,#vstp,#cvpan):not(.gx){opacity:0!important;pointer-events:none!important;top:0!important;z-index:-1!important}
+.gd.g-do [data-gp]{display:flex!important;flex-direction:column!important;visibility:visible!important;opacity:1!important;position:fixed!important;left:auto!important;right:0!important;top:0!important;bottom:0!important;width:58%!important;height:auto!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;transform:none!important;border:0!important;border-left:1px solid #22303a!important;border-radius:0!important;box-shadow:none!important;resize:none!important;overflow:auto!important;z-index:9000!important;background:#10161b!important}
+.gd.g-do [data-gp]>:is(.eh,.grip){display:none!important}.gd.g-do [data-gp]>.eb{display:block!important;flex:1 1 auto!important;max-height:none!important;overflow:auto!important}
+.gd.g-do [data-gs]{width:42%!important;right:auto!important;height:100%!important}.gd.g-do :is(#cwpan,#vstp,#cvpan){display:none!important}
+.gd [data-gp] .rsz,.gd #defib .dfrow:has(.wave),.gd #defib:not(.pacing) .dfpace,.gd #defib.pacing .dfside>.dfrow{display:none!important}.gd #defib .dfb{min-height:40px}
+.gd.g-do .g-lit{outline:3px solid #ffd24a!important;outline-offset:3px!important;animation:glit 1.2s ease-in-out infinite}@keyframes glit{50%{outline-color:#ffd24a55}}
+@media(max-width:640px){.gd.g-do [data-gp]{left:0!important;width:100%!important;top:30%!important;border-left:0!important;border-top:1px solid #22303a!important}.gd.g-do [data-gs]{width:100%!important;height:30%!important}}
 .gd.g-pic{--g3:0px!important}.gd.g-pic [data-gs]{visibility:hidden!important}.gd.g-pic :is(#w3lay,#walay){display:none!important}`;
+  const chainOf = d => [...d.querySelectorAll('[data-gc]'), d.body];
   function isolate(d, stage, over) {
     const w = d.defaultView, R = d.documentElement, chain = [];
     if (!d.querySelector('#gdcss')) d.head.append(Object.assign(d.createElement('style'), { id: 'gdcss', textContent: CSS + (over.css || '') }));
     R.classList.add('gd');
     for (let e = stage.parentElement; e && e !== R; e = e.parentElement) chain.push(e);
     const tidy = () => {
-      for (const p of chain) for (const c of p.children) if (c !== stage && !chain.includes(c) && !c.matches(KEEP) && !c.hasAttribute('data-gh')) c.setAttribute('data-gh', '');
+      for (const p of chain) for (const c of p.children) if (c !== stage && !chain.includes(c) && !c.matches(KEEP) && !c.hasAttribute('data-gh') && !c.hasAttribute('data-gp')) c.setAttribute('data-gh', '');
       for (const c of stage.children) if (!c.matches('canvas,' + over.stage) && !c.querySelector(':scope>canvas:only-child') && !c.hasAttribute('data-gh')) c.setAttribute('data-gh', '');
     };
     for (const p of chain) if (p !== d.body) p.setAttribute('data-gc', '');
@@ -152,11 +159,21 @@ window.GuideDrive = (() => {
     C.key = w.DDX_DATA?.C?.[id] || ''; C.ddx = w.DDX_DATA?.E?.[C.key] || null;
     const nudge = () => w.dispatchEvent(new w.Event('resize'));
     /** mode: both, 3d or pic. */
-    C.show = (i, mode) => {
+    C.show = async (i, mode) => {
+      if (C.hand) { C.handsOff(); C.now = null; const turn = C.turn = {}; await H.open(w, id); if (C.turn !== turn || C.hand) return; }   // back from a device to the case, as it was
       const same = C.now === i; C.now = i; C.mode(mode); if (!same && frame.contentWindow && frame.contentDocument === d) H.go(w, i, C);   // not when the lesson has ended and the frame is empty
     };
     C.mode = mode => { const s = C.steps[C.now ?? 0]; if (mode !== '3d' && s && !s.pic) mode = '3d'; R.classList.toggle('g-3d', mode === '3d'); R.classList.toggle('g-pic', mode === 'pic'); R.style.setProperty('--g3', mode === 'both' ? '56%' : '100%'); nudge(); setTimeout(nudge, 350); };
     C.replay = () => { const i = C.now; if (sim === 'surgery') return H.go(w, i, C); if (w.CaseWalk?.replay && H.go === walk.go) w.CaseWalk.replay(); else H.go(w, i, C); };
+    /** Hands on: the simulator's own device panel (see hands.js) next to the 3D model, on a patient that answers. */
+    C.hands = async X => {
+      if (C.hand) C.handsOff(); C.hand = X; C.turn = null; R.classList.remove('g-pic', 'g-3d'); R.style.setProperty('--g3', '100%'); w.CaseWalk?.close?.(); await X.open(w, d); if (C.hand !== X) return;
+      const p = await (async () => { for (let i = 0; i < 40; i++) { const e = d.querySelector(X.panel); if (e) return e; await wait(100); } throw Error('no panel'); })();
+      for (let e = p; e && e !== d.body; e = e.parentElement) if (e.parentElement === d.body || chainOf(d).includes(e.parentElement)) { e.removeAttribute('data-gh'); e.setAttribute('data-gp', ''); }
+      R.classList.add('g-do'); nudge(); setTimeout(nudge, 400);
+    };
+    C.handsOff = () => { const X = C.hand; C.hand = null; R.classList.remove('g-do'); C.light(null); for (const e of d.querySelectorAll('[data-gp]')) { e.removeAttribute('data-gp'); e.setAttribute('data-gh', ''); } try { X?.shut?.(w, d); } catch { /* the simulator has closed it already */ } };
+    C.light = sel => { d.querySelectorAll('.g-lit').forEach(e => e.classList.remove('g-lit')); if (!sel) return; const e = typeof sel === 'function' ? sel(w, d) : d.querySelector(sel); if (e) { e.classList.add('g-lit'); e.scrollIntoView({ block: 'nearest' }); } };
     C.say = () => C.steps[C.now]?.three || '';
     C.win = w;
     return C;

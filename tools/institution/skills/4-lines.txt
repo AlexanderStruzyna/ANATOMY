@@ -1,0 +1,429 @@
+=== skill-ij | Central line in the neck | 2 | 30 | heart:septic | Lines and monitoring
+goal: Place a line in the internal jugular vein with ultrasound, without hitting the artery, losing the wire or bringing in germs.
+# The reason
+@walk 0 1
+## Do you need it? | g8b;g8
+- Norepinephrine at a higher dose, or for longer
+- Drugs that burn small veins: concentrated potassium, some chemotherapy, nutrition
+- Dialysis, a pacing wire, a catheter for the lung artery
+- Not a reason: "so we have it"
+tip: Norepinephrine may start through a good vein in the forearm. Do not wait an hour for the line while the pressure is 60.
+~ Match the place to its strong side | Which vein | g8
+Internal jugular, right => Straight way to the heart, easy to see with ultrasound
+Subclavian => Fewest infections, but the lung is close and you cannot press on it
+Femoral => Fast, also during CPR, but soon out again
+Arm (PICC) => Weeks of treatment
+? A patient has platelets of 12,000 and an INR of 3.4. The line cannot wait. Which place do you avoid? | Which vein | g7
++ Subclavian: the collarbone keeps you from pressing on it || Right. In the neck and the groin you can press.
+- Internal jugular: the neck always bleeds more || You can see and press on it.
+- Femoral: the bleeding goes into the belly || Only if the needle goes in above the ligament.
+- All of them: a line is not allowed || With ultrasound it is, when the need is great.
+# Get ready
+## Five things that prevent infection | g8p;g8
+- Wash hands
+- Cap, mask, gown, gloves, and a drape from head to foot
+- Chlorhexidine in alcohol: let it dry for 30 seconds
+- Best place for this patient
+- Ask every day: can it come out?
+why: These five steps together cut infections from lines by up to two thirds in more than 100 ICUs. Anyone in the room may stop the procedure if one is missed.
+src: Pronovost and colleagues, 2006 | https://pubmed.ncbi.nlm.nih.gov/17192537/
+# Step by step
+@cut c:ij | From the skin to the heart
++0 how: Press lightly: the vein closes, the artery does not ; Follow the vein down to the collarbone: is it open? ; Head turned only a little: turned far, the vein slides over the artery
++1 err: Needle through the back wall ; Losing the needle tip on the screen: move the probe, not only the needle ; Pushing the needle deeper than the vein was on the screen
++2 watch: See the wire in the vein on ultrasound before anything wide goes in. A needle in the artery is a small problem. A dilator in the artery is a big one.
++4 warn: One hand is on the wire until it is out. Say "wire is out" aloud and write it down.
+> Put the steps in order | Device skill | g8
+Time-out, full drape, head down
+Ultrasound: vein closes, artery does not
+Needle in with suction, dark blood
+Wire, look at the monitor
+See the wire in the vein
+Small cut, dilator, catheter
+Wire out, all channels aspirate and flush
+Sew, dress, X-ray
+? The wire goes in 25 cm and the monitor shows short runs of wide beats. What do you do? | Safety | g7
++ Pull the wire back a few centimeters || Right. It touches the right ventricle. The beats stop at once.
+- Give amiodarone and go on || The cause is in your hand.
+- Take everything out and start on the other side || No need to give up a good vein.
+- Shock, because it could turn into fibrillation || First take the cause away.
+? You have dilated, and the blood is bright red and pulses. The catheter is in. What now? | Safety | g7
++ Leave it in place and call a vascular surgeon || Right. Pulling a wide catheter out of the carotid can cause a stroke or a bleed that closes the airway.
+- Pull it out and press for 20 minutes || Fine for a thin needle, not for a wide catheter.
+- Use it as an arterial line || Drugs or clots would go straight to the brain.
+- Flush it well and take an X-ray first || Do not flush. Time counts.
+# After it is in
+## Check, use, take out | g9b;g9
+- X-ray: tip where the large vein meets the right atrium, no air around the lung.
+- Ultrasound can show both faster: a splash of bubbles in the right atrium within 2 seconds of a flush.
+- Removal: head down, breathe out, press, airtight dressing. Lie flat for 30 minutes.
+watch: Sudden shortness of breath as the line comes out or a cap is loose: air in the vein. Left side down, head down, 100% oxygen.
+? Two hours after the line the patient is short of breath and the oxygen falls. What do you think of first? | Trouble | g9
++ Air around the lung on the side of the line || Right. The first X-ray can be normal. Look with ultrasound.
+- An infection of the line || It takes days.
+- The tip lies too deep || That gives extra beats, not low oxygen.
+- A clot in the arm || That gives a thick arm after days.
+# Remember
+## What to take with you | g9
+- Full drape, ultrasound, see the wire in the vein before you dilate.
+- Never let go of the wire.
+- Bright pulsing blood after the dilator: leave it in, call for help.
+- Ask daily if it can come out.
+
+=== skill-subfem | Central line at the collarbone or the groin | 3 | 25 | lungs:iatroptx | Lines and monitoring
+goal: Know what is different at each place, and see the complications that belong to it.
+# The problem
+@walk 0 1 2
+## Three places, three prices | g3b;g3
+table: | Neck | Collarbone | Groin
+row: Infection | Middle | Lowest | Highest, mostly in large patients
+row: Clot | Middle | Lowest | Highest
+row: Air around the lung | Rare with ultrasound | 1 to 2 of 100 | None
+row: Can you press on it? | Yes | No | Yes
+src: 3SITES trial, 2015 | https://pubmed.ncbi.nlm.nih.gov/26398070/
+~ Match the patient to the place | Which vein | g4
+CPR is running, no vein to be found => Groin, or bone
+Two weeks of nutrition through the vein => Collarbone or arm
+Kidney failure, will need a fistula => Neck, never the collarbone
+One lung works, 80% oxygen => Neck with ultrasound, or groin
+why: A line under the collarbone can scar the vein shut. A fistula in that arm then has no way out, and the arm swells. In kidney patients, keep these veins free.
+# The collarbone
+@cut c:sc | Under the collarbone
++1 err: Needle pointing down: the lung is 5 mm behind the vein ; Many tries: after three, let someone else do it ; Pressing the needle through the space between collarbone and rib: the catheter is pinched there and can break
+> Put the steps in order | Device skill | g5
+Head down, arm at the side
+Full drape
+Needle under the outer third of the collarbone
+Flat toward the notch above the breastbone
+Dark blood, then the wire with the tip pointing down
+Dilator only as deep as the vein
+Catheter 15 to 20 cm, X-ray
+# The groin
+@cut c:fem | Below the ligament
++0 tip: From outside to inside: nerve, artery, vein, empty space, lymph (NAVEL).
++1 watch: Below the ligament, always. Above it the blood runs behind the belly, where you cannot see it or press on it.
+? A femoral line was hard to place. Six hours later the back hurts, the pressure is 86/50 and the groin looks normal. What is it? | Complications | g3
++ Bleeding behind the belly || Right. The needle went in above the ligament. CT, blood, and call vascular surgery.
+- A blocked line || It does not lower the pressure.
+- An infection of the line || Six hours is too early.
+- Air around the lung || The groin is far away from the lung.
+? The X-ray after a subclavian line shows the tip pointing up into the neck. What do you do? | Tip | g5
++ Do not use it for pressors; move it over a wire || Right. The wire is guided down again. Drugs would run toward the brain.
+- Use it, because blood comes back || Blood comes back from every vein.
+- Pull it back 5 cm and leave it || The tip still points up, or lies too high.
+- Take it out and use the other side at once || Never try both sides without an X-ray in between.
+# When the lung is hit
+@walk 5 6 7
+## Small or large? | g5p;g5
+Stable, small, breathing without a machine: oxygen, watch, X-ray after 4 to 6 hours. On a ventilator or short of breath: chest tube.
+? The left side failed. You want to try the right side. What must happen in between? | Safety | g4
++ An X-ray or ultrasound of the chest || Right. Air on both sides can kill within minutes.
+- A second dose of local anesthetic || It does not protect the lung.
+- 30 minutes of rest || Time alone shows nothing.
+- A larger needle || It makes a larger hole.
+# Remember
+## What to take with you | g7
+- Collarbone: fewest infections, but the lung is near and you cannot press.
+- Groin: below the ligament, out within days.
+- Never both sides without a picture in between.
+- Kidney patients: spare the collarbone.
+
+=== skill-picc | PICC and midline in the arm | 1 | 20 | blood:clabsi_sa | Lines and monitoring
+goal: Choose the smallest line that does the job, place it with ultrasound, and keep germs and clots away.
+# The problem
+@walk 0 1 2
+## Which line for how long? | g3b;g3
+table: Line | Ends in | How long | Not for
+row: IV in the forearm | Small vein | Up to 4 to 7 days | Strong acids, nutrition over 900 mOsm/L
+row: Midline | Armpit | 1 to 4 weeks | Vesicant drugs, nutrition
+row: PICC | Next to the heart | Weeks to months | Kidney patients
+row: Tunneled line or port | Next to the heart | Months to years |
+~ Match the need to the line | Choosing | g4
+2 days of fluid => IV in the forearm
+10 days of ceftriaxone => Midline
+6 weeks of vancomycin at home => PICC
+Chemotherapy once a month for a year => Port
+? A patient with a GFR of 18 needs 6 weeks of antibiotics. Why no PICC? | Choosing | g3
++ It can scar the arm veins that a fistula will need || Right. Ask the kidney doctor. A small tunneled line in the neck saves the arms.
+- Antibiotics do not work through a PICC in kidney failure || They work the same way.
+- The kidneys cannot clear the material of the line || Nothing of it goes into the blood.
+- It is not allowed over 4 weeks || It may stay for months.
+# Step by step
+@cut c:picc | From the arm to the heart
++0 how: Right arm: shorter and straighter way ; Vein at least 3 times as wide as the catheter ; Full drape as for a neck line
++3 watch: Resistance: do not push. Pull back, turn the head toward the arm, flush while you push.
+> Put the steps in order | Device skill | g5
+Ultrasound: a vein three times as wide as the catheter
+Measure the length
+Clean, full drape, numb
+Needle into the vein above the elbow
+Wire, sheath
+Catheter in slowly, head turned to the arm
+P wave on the EKG shows the tip
+Fix, dress, write down the length outside
+# Every day
+## Clean, flush, look | g8b;g8
+- Scrub the cap for 5 to 15 seconds with alcohol and let it dry. Every time.
+- 10 mL of saline, push and pause. No syringe smaller than 10 mL: the pressure can split the line.
+- Clear dressing every 7 days, gauze every 2 days, at once if wet or loose.
+- Compare the length outside. More outside than yesterday: do not use it until an X-ray.
+? The arm with the PICC is thick and hurts, and ultrasound shows a clot. The line works and is still needed. What now? | Clot | g2
++ Leave it in, start a blood thinner || Right. Treat for at least 3 months, or as long as the line is in.
+- Take it out at once and place one in the other arm || The new one clots too, and pieces can break off.
+- Flush hard until the clot is gone || It could travel to the lung.
+- Raise the arm and wait for a week || The clot grows.
+# Infection
+@walk 5 6 7
+? Fever and chills start 20 minutes after each flush of the PICC. How do you prove where it comes from? | Infection | g5
++ Blood from the line and from the other arm at the same time || Right. If the line turns positive at least 2 hours earlier, the line is the source.
+- A swab of the skin around the line || The skin has germs in any case.
+- One culture from the line only || You cannot tell a germ in the cap from one in the blood.
+- An X-ray of the line || It shows the place, not the germ.
+? Staph aureus grows in both bottles. What happens to the line? | Infection | g6
++ Out today || Right. The same for yeast and Pseudomonas. Then repeat cultures, an echo of the heart and at least 14 days of treatment.
+- It stays, with vancomycin locked inside || Not for Staph aureus: the risk for the heart valves is too high.
+- Changed over a wire || The germs in the track stay.
+- Out after the course of antibiotics || The source keeps feeding the blood.
+@walk 8 9 10
+# Remember
+## What to take with you | g10
+- Smallest line, fewest channels, shortest time.
+- Kidney patients: no PICC.
+- Scrub the cap every time. 10 mL syringe.
+- Staph aureus or yeast: the line comes out.
+
+=== skill-io | Needle in the bone and fast blood | 1 | 20 | heart:hypovol | Lines and monitoring
+goal: Get a way into the blood within a minute when veins have collapsed, and give blood fast and in the right mix.
+# The problem
+@walk 0 1 2
+@walk 4 5
+## Short and wide wins | g8p;g8
+Flow grows with the fourth power of the radius. Twice as wide means 16 times as much. Twice as long means half as much.
+table: Line | Flow
+row: 14 gauge, 5 cm | About 250 to 300 mL/min
+row: 16 gauge | About 180 to 200 mL/min
+row: 18 gauge | About 90 to 100 mL/min
+row: 20 gauge | About 60 mL/min
+row: Central line, long and thin | 30 to 60 mL/min for each channel
+row: 8.5 Fr sheath | Over 500 mL/min
+? Which line fills a bleeding patient fastest? | Flow | g8
++ Two 14 gauge IVs in the arms || Right. Short and wide. A wide sheath is even faster.
+- A three-channel central line in the neck || Long and thin: slower than a single 18 gauge.
+- A PICC, because it ends next to the heart || The longest and thinnest of all.
+- A 22 gauge in each hand || Very thin.
+# Into the bone
+## When and where | g7b;g7
+No vein after two tries or 90 seconds in arrest or shock: go into the bone.
+- <b>Shin:</b> easy to find, away from the chest compressions.
+- <b>Upper arm:</b> faster flow, closer to the heart. Keep the arm turned in.
+- Not in a broken bone, through infected skin, or where a needle was within two days.
+@cut c:io | Through the shinbone
++2 how: Awake patient: lidocaine 40 mg slowly into the bone, wait a minute, then flush. The pain is from the pressure, not from the drill
++3 watch: Calf gets thick and hard: fluid runs next to the bone. Stop at once, the muscle can die.
+> Put the steps in order | Device skill | g8
+Find the flat bone below the knee
+Clean the skin
+Needle through the skin down to the bone: one black line must be visible
+Drill until it gives
+Needle stands by itself, take the inside out
+Flush 10 mL fast
+Pressure bag, watch the calf
+? A needle in the bone does not run, although it stands firmly. What do you try first? | Trouble | g8
++ A fast flush of 10 mL of saline || Right. "No flush, no flow": it opens the marrow.
+- Pull it back 2 cm || Then it is out of the marrow.
+- A second needle in the same bone || Fluid would leak out of the first hole.
+- Drill in deeper up to the end || You would go through the back of the bone.
+? How long may a needle stay in the bone? | Safety | g9
++ 24 hours at most || Right. Better only until a vein is found. After that the risk of a bone infection grows.
+- 5 minutes || It works as long as it is needed for the emergency.
+- 7 days, like a vein catheter || Bone infection would be likely.
+- Until the patient goes home || See above.
+# Give blood
+## The right mix | g8b;g8
+- Red cells, plasma and platelets 1 : 1 : 1, or whole blood.
+- Tranexamic acid 2 g, or 1 g and then 1 g over 8 hours, within 3 hours of the injury.
+- Calcium: 1 g with the first units. Citrate in the bags binds it.
+- Warm everything. Cold blood does not clot.
+- Pressure of 80 to 90 is enough until the bleeding is stopped, but not with a brain injury.
+~ Match the danger to the fix | Massive transfusion | g8
+Ionized calcium 0.8, weak heart => Calcium chloride 1 g
+Temperature 34 °C => Blood warmer and warm blankets
+Potassium 6.6 after old red cells => Calcium, insulin, fresher units
+Fibrinogen 90 => Cryoprecipitate
+@walk 9
+# Remember
+## What to take with you | g9
+- Two tries or 90 seconds: bone.
+- Flush hard, pressure bag, watch the calf.
+- Short and wide beats long and thin.
+- 1 : 1 : 1, calcium, warm, tranexamic acid early.
+
+=== skill-aline | Arterial line and the pressure curve | 2 | 25 | vascular:radocc | Lines and monitoring
+goal: Place an arterial line, trust or distrust the number it gives, and save the hand when it goes wrong.
+# The problem
+@walk 0 1 2
+## Who needs one | g5b;g5
+- Pressors, or blood pressure that changes by the minute
+- Blood gases several times a day
+- Blood pressure that has to stay within narrow limits: aortic tear, brain bleed
+tip: If the only reason is that it was placed in the emergency room, it can come out.
+# Step by step
+@cut c:art | At the wrist
++0 how: Roll under the wrist, thumb taped down ; Ultrasound raises the chance of a first hit ; Look at the hand: is it warm, does color come back in 2 seconds?
++1 err: Through and through the artery is fine if you know it: pull back slowly until it spurts, then the wire ; Same spot again and again: the artery goes into spasm. Go a little higher
+> Put the steps in order | Device skill | g5
+Check the hand, bend the wrist back
+Clean, drape, numb
+Needle at 30 to 45 degrees until bright blood shows
+Lower the needle, wire in without force
+Catheter over the wire
+Connect, no bubbles
+Level with the heart, zero, look at the curve
+? The wire stops after 1 cm. What do you do? | Placing it | g3
++ Do not push: change the angle a little or start higher || Right. Force makes a tear in the wall.
+- Push harder, because the artery has a bend here || It has none at this place.
+- Slide the catheter over the short piece of wire || It goes into the wall.
+- Take a stiffer wire || It goes through the wall.
+# Read the curve
+## Is the number true? | g4p;g4
+<b>Level:</b> the sensor belongs at the height of the heart (4th space, middle of the chest from the side). 10 cm too low reads 7 mmHg too high. 10 cm too high reads 7 too low.
+<b>Flush test:</b> open the fast flush and let go. The curve should bounce one or two times.
+table: | Too few bounces (overdamped) | Too many (underdamped)
+row: Curve | Flat and round | Sharp and high
+row: Top number | Too low | Too high
+row: Mean | Nearly true | Nearly true
+row: Look for | Bubble, clot, kink, empty bag | Long or stiff tubing, fast heart
+why: The mean hardly changes in either case. Treat the mean.
+~ Match the finding to the cause | The curve | g4
+Arterial line 78/60, cuff 118/64, curve is flat => Air bubble or clot in the tubing
+Arterial line 190/60, cuff 150/70, sharp peak => Underdamped tubing
+All values 15 lower after the bed was raised => Sensor hangs in the wrong place
+Curve gone, hand is cold => Artery is closed: take it out
+? The bed was raised by 20 cm, but the sensor stayed on its pole. What does the monitor show now? | Level | g4
++ A pressure that is 15 mmHg too high || Right. The sensor now lies below the heart, and the column of water adds pressure.
+- A pressure that is 15 mmHg too low || That happens when the sensor is above the heart.
+- The same pressure as before || 13.6 mm of water count for 1 mmHg, so 20 cm matter.
+- Nothing until it is zeroed again || It shows a number, only a wrong one.
+# When the hand turns white
+@walk 3 4
+## The clock is running | g6b;g6
+- Pale, cold, painful fingers: take the catheter out at once.
+- Warm the hand, no pressors in this arm.
+- Heparin if there is no reason against it. Vascular surgery now.
+warn: Never give drugs through an arterial line. Red cap, red label. If it happens: leave the catheter in, saline, heparin, vascular surgery.
+@walk 7 8 9 10
+# Remember
+## What to take with you | g10
+- Level with the heart, flush test, then believe the number.
+- Mean over top number.
+- Flat curve: bubble, clot or kink.
+- White hand: out at once.
+
+=== skill-pac | Catheter in the lung artery | 3 | 30 | heart:cshock | Lines and monitoring
+goal: Float a Swan-Ganz catheter by its pressure curves and turn its numbers into a treatment.
+# The problem
+@walk 0 1 2
+## Which shock is it? | g7b;g7
+table: Shock | Right atrium (2 to 6) | Wedge (6 to 12) | Cardiac index (2.5 to 4) | Resistance (800 to 1200)
+row: Weak left heart | Normal or high | Over 15 | Under 2.2 | High
+row: Weak right heart | High | Normal or low | Low | High
+row: Bleeding | Low | Low | Low | High
+row: Sepsis | Low or normal | Low or normal | High | Low
+row: Tamponade | High, all alike | High, all alike | Low | High
+tip: It does not make patients live longer by itself. It helps when the picture is mixed, and when a pump is being considered.
+~ Match the numbers to the shock | Reading | g7
+RA 14, wedge 26, index 1.6 => Weak heart on both sides
+RA 18, wedge 8, index 1.7 => Weak right heart
+RA 3, wedge 5, index 1.9 => Bleeding or dry
+RA 5, wedge 9, index 4.6 => Sepsis
+# Step by step
+@cut c:ijswan 4-5 | Floating with the blood
++4 how: Balloon up with 1.5 mL of air in the right atrium, at about 20 cm ; Forward with each beat ; Balloon down before every pull back
+> The catheter goes forward. Put the curves in order | Curves | g8
+Small waves, 2 to 6: right atrium
+High peak, down to zero: right ventricle
+Same peak, but the bottom rises and shows a notch: lung artery
+Small waves again, 6 to 12: wedge
+? The curve has been showing 28/3 for a minute and there are many extra beats. Where is the tip? | Curves | g3
++ In the right ventricle: move on or pull back || Right. The bottom number near zero gives it away. Do not leave it there.
+- In the lung artery: fix it here || There the bottom number would be 8 to 15, with a notch.
+- In the wedge position: let the air out || The wedge has small waves, not a high peak.
+- In the right atrium: push on 10 cm || There is no high peak in the atrium.
+# Use it
+## Four numbers for every round | g9p;g9
+num: Cardiac index = output / body surface: under 2.2 is shock ; Mixed venous saturation 65 to 75%: under 60 means the tissue is starving ; Resistance = (mean pressure − RA) / output × 80 ; Power = mean pressure × output / 451: under 0.6 W is a sign of high risk ; PAPi = (PA top − PA bottom) / RA: under 0.9 to 1 speaks for a weak right heart
+? Mean pressure 62, output 3.0 L/min. What is the cardiac power, and what does it mean? | Reading | g5
++ 0.41 W: high risk, think of a pump early || Right. 62 × 3.0 / 451 = 0.41.
+- 0.41 W: normal, no change needed || Normal is about 1 W at rest.
+- 186 W: too high || Divide by 451.
+- It cannot be worked out without the wedge || Only mean pressure and output are needed.
+@walk 9 10
+# Dangers
+## Three rules for the balloon | g9b;g9
+- Never fill it for longer than 15 seconds or two breaths.
+- Never fill it with more than 1.5 mL, and never with fluid.
+- Wedge curve while the balloon is empty: the tip has moved too far. Pull it back at once.
+? After the balloon was filled the patient coughs up bright blood. What has happened? | Dangers | g3
++ The lung artery is torn || Right. Bleeding side down, tube into the good lung, call for angiography or surgery. Most die if it is missed.
+- A nose bleed from the oxygen || Not right after the balloon.
+- Fluid in the lungs || Pink foam, not bright blood, and not this suddenly.
+- The catheter hurt the tricuspid valve || That does not cause coughing blood.
+@walk 11 12
+# Remember
+## What to take with you | g12
+- Atrium, ventricle, artery, wedge: know the four curves.
+- Balloon up to go in, down to come out.
+- Low index and high wedge: weak left heart.
+- Two breaths in the wedge, never longer.
+
+=== skill-sheath | Groin after a heart catheter | 2 | 20 | vascular:avfem | Lines and monitoring
+goal: Take a sheath out safely and recognize the four complications of an artery that has been punctured.
+# The problem
+@walk 0 1 2
+@cut c:sheath 0-3 | How the sheath got there
++0 watch: Too high: bleeding behind the belly. Too low: false aneurysm or a link to the vein. The right place lies over the head of the thigh bone, where you can press against bone.
+# Take it out
+## Before you pull | g5b;g5
+- Clotting time (ACT) under about 170 seconds, or 4 to 6 hours after the last heparin.
+- Pressure under 160, bladder empty, pain treated.
+- Good IV line and atropine at hand: the pull can slow the pulse.
+> Put the steps in order | Device skill | g5
+Check clotting time, pressure and pulses of the foot
+Two fingers 1 to 2 cm above the hole in the skin
+Pull while the patient breathes out
+Press hard for 10 minutes, then less and less for 10 more
+Look, feel, listen
+Flat for 4 to 6 hours, leg straight
+why: The hole in the artery is higher than the hole in the skin, because the needle went in at an angle. Pressing on the skin hole misses it.
+? While you press, the pulse falls to 38 and the pressure to 70/40. The patient is pale and sick. What is it? | Trouble | g4
++ A vagus reflex: legs up, atropine, fluid, press a little less || Right. Then look for bleeding if it does not pass quickly.
+- A heart attack: back to the lab || Possible, but look at the pulse and what you are doing.
+- Bleeding behind the belly: CT at once || Then the pulse would be fast.
+- An allergy to the contrast: epinephrine || This comes earlier, with a rash and a fast pulse.
+# Four complications
+## Look, feel, listen | g4b;g4
+table: You find | It is | Do
+row: Back or flank pain, low pressure, normal groin | Bleeding behind the belly | Blood, CT, stop the blood thinner
+row: Pulsing lump, sound with each beat | False aneurysm | Ultrasound; thrombin injection
+row: Humming sound without a pause | Link between artery and vein | Ultrasound; many close, large ones are repaired
+row: Cold, pale foot without pulse | Clot or tear | Vascular surgery now
+~ Match the finding to the diagnosis | Complications | g4
+Humming without a pause, thrill => Arteriovenous fistula
+Soft lump that pulses, day 2 => False aneurysm
+Pressure 82/48, flank pain, flat groin => Bleeding behind the belly
+Foot is white and has no feeling => Closed artery
+@walk 5
+? An ultrasound shows a false aneurysm of 3.5 cm with a long, thin neck. What is the best treatment? | Complications | g5
++ Thrombin injected into it under ultrasound || Right. It closes in seconds in more than 9 of 10 patients.
+- Surgery today || Only if it grows fast, the skin is in danger, or thrombin fails.
+- Wait, because all of them close alone || Those under 2 cm often do. This one can burst.
+- Press on it with a sandbag overnight || Sandbags do not close anything.
+@walk 6 7 8
+## The wrist instead | g8p;g8
+Through the wrist there is less bleeding, the patient can walk at once, and in heart attacks fewer patients die. It is the first choice when it is possible.
+# Remember
+## What to take with you | g8
+- Press above the hole in the skin.
+- Flat groin and falling pressure: think of the space behind the belly.
+- Listen: a sound with each beat, or a hum without a pause.
+- Check the foot every 15 minutes for the first hour.

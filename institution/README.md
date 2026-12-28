@@ -25,6 +25,15 @@ questions and a report. No lesson is written by hand: it is put together when th
 - The place in an unfinished lesson is remembered on the device only (localStorage `lesson:...`). As a step of a class module the instructor gets each question in words, with the first answer (`detail.g`, read by `welcome/results.js`).
 - Rule: no two pages in a row open on the same picture, and the right answer must not be the obviously longest.
 
+## Skill lessons (devices, procedures, EKG)
+
+`case.html?case=skill-defib` plays a lesson about something the student does: a shock, a ventilator setting, a chest tube. The words are
+written in `tools/institution/skills/*.txt` (how: `tools/institution/skills/README.md`) and built into `skills.js` (the list, joins `SCHOOL_CASES`)
+and `skills/<id>.json` (one lesson each). `guide.js` (`skill`) turns the file into pages, on top of one of the simulators' own cases.
+
+- `hands.js`: the hands-on exercises. The simulator's own device (defibrillator, pacer, ventilator, oxygen) opens beside the 3D model, the page lists the tasks, checks them on the simulator, gives hints and answers mistakes. Done without a hint or a mistake counts as right.
+- A new device panel needs an entry in `hands.js` and, if its box has another id, nothing else: `drive.js` (`hands`) puts it in place.
+
 The heart has its own driver in `show.js`. Lungs and kidneys share one (`walker`) that needs only `CaseWalk`, `CellView` and a way to load a case,
 so another simulator can be added with a few lines in `KINDS`.
 

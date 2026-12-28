@@ -19,13 +19,14 @@
   return edit(editing, from && window.SCHOOL_CASES && window.CASEINDEX ? ready(fromSim, from) : null);
 
   // ---------- ready-made modules (suggest.js) ----------
-  function names() { return Promise.all([window.CLS.script('/institution/cases.js'), window.CLS.script('/caseindex.js')]); }
+  async function names() { await Promise.all([window.CLS.script('/institution/cases.js'), window.CLS.script('/caseindex.js')]); await window.CLS.script('/institution/skills.js'); }   // skills.js adds to cases.js
+  function oneCase(sim, id) { return { kind: 'simcase', ref: sim + ':' + id, name: (window.CASEINDEX[sim].find(c => c[0] === id) || [id, id])[1].slice(0, 200), mins: LONG[sim] || 15 }; }
   /** A line of suggest.js or library.js as a module that can be saved. */
   function ready(sim, [name, goal, list]) {
     const steps = list.split(' ').map(r => r === 'sim' ? { kind: 'sim', ref: sim, name: `Explore ${SIMS[sim][1]} in 3D`, mins: 10 }
       : /^q\d0$/.test(r) ? { kind: 'quiz', ref: sim, name: `Practice quiz: ${SIMS[sim][0]}`, set: 'practice', n: +r.slice(1), mins: +r.slice(1) }
         : r[0] === '@' ? { kind: 'case', ref: r.slice(1), name: window.SCHOOL_CASES[r.slice(1)].name, mins: window.SCHOOL_CASES[r.slice(1)].mins || 20 }
-          : { kind: 'simcase', ref: sim + ':' + r, name: (window.CASEINDEX[sim].find(c => c[0] === r) || [r, r])[1].slice(0, 200), mins: LONG[sim] || 15 });
+          : oneCase(...(r.includes(':') ? r.split(':') : [sim, r])));
     return { name, category: AREAS[sim][0], goal, steps };
   }
   async function suggest() {
@@ -70,8 +71,11 @@
       // the words have to be together in what the module is about, or in the name of one of its cases
       const plain = t => window.SMARTFIND.norm(t).includes(window.SMARTFIND.norm(find)) ? 3 : 1;
       const score = x => { const l = [match(find, x.words, x.m.name) * plain(x.words), ...x.m.steps.filter(s => s.kind !== 'quiz').map(s => match(find, s.name, s.name) * plain(s.name))].filter(Boolean); return l.length && Math.max(...l) * (1 + l.length / 5); };   // the typed words themselves count more than words that mean the same
-      const shown = every.filter(t => search || t.sim === now).map(t => ({ ...t, mods: t.mods.filter(x => (!level || x.level === level) && (!search || (x.score = score(x)))) })).filter(t => t.mods.length), n = shown.reduce((a, t) => a + t.mods.length, 0);
-      if (search) { for (const t of shown) t.mods.sort((a, b) => b.score - a.score); shown.sort((a, b) => b.mods[0].score - a.mods[0].score); }   // best match first
+      let shown = every.filter(t => search || t.sim === now).map(t => ({ ...t, mods: t.mods.filter(x => (!level || x.level === level) && (!search || (x.score = score(x)))) })).filter(t => t.mods.length), n = 0;
+      if (search) { const top = Math.max(0, ...shown.flatMap(t => t.mods.map(x => x.score)));   // far weaker matches are left out
+        shown = shown.map(t => ({ ...t, mods: t.mods.filter(x => x.score > top / 5) })).filter(t => t.mods.length);
+        for (const t of shown) t.mods.sort((a, b) => b.score - a.score); shown.sort((a, b) => b.mods[0].score - a.mods[0].score); }   // best match first
+      n = shown.reduce((a, t) => a + t.mods.length, 0);
       [...$('#systems').children].forEach((b, i) => b.setAttribute('aria-pressed', String(!search && Object.keys(AREAS)[i] === now))); [...$('#levels').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === level)));
       $('#sysname').textContent = search ? n ? `${n} ${n === 1 ? 'module' : 'modules'} found` : 'Nothing found. Try fewer words.' : `${AREAS[now][0]}: ${n} modules in ${shown.length} ${shown.length === 1 ? 'topic' : 'topics'}`;
       $('#ready').replaceChildren(...shown.map((t, k) => { const key = t.sim + t.topic, left = t.mods.map(x => x.m).filter(m => !has(m));
@@ -149,10 +153,10 @@
     $('#preview').addEventListener('click', async () => { if (!$('#form').reportValidity()) return; if ((dirty || !id) && !await save()) return; location.href = 'classes?preview=' + id; });
 
     // ---------- what can be added ----------
-    const KINDS = [['', 'Everything'], ['case', 'Cases with questions'], ['sim', 'Simulators'], ['quiz', 'Quizzes'], ['simcase', 'Guided lessons']];
+    const KINDS = [['', 'Everything'], ['case', 'Cases with questions'], ['skill', 'Skill lessons'], ['sim', 'Simulators'], ['quiz', 'Quizzes'], ['simcase', 'Guided lessons']];
     let kindNow = '', cat = [], many = 12;
     if (!start) try { await names(); } catch { fail('The list of cases did not load. Reload the page.'); }
-    for (const [ref, c] of Object.entries(window.SCHOOL_CASES || {})) cat.push({ kind: 'case', ref, name: c.name, category: c.category, about: c.first ? 'Lesson on the healthy organ, with questions' : `Case with questions. Students are not told the diagnosis: ${c.diagnosis}` });
+    for (const [ref, c] of Object.entries(window.SCHOOL_CASES || {})) cat.push({ kind: 'case', ref, skill: c.skill, name: c.name, category: c.category, about: c.skill ? c.goal : c.first ? 'Lesson on the healthy organ, with questions' : `Case with questions. Students are not told the diagnosis: ${c.diagnosis}` });
     for (const [ref, [c, what]] of Object.entries(SIMS)) cat.push({ kind: 'sim', ref, name: `Explore ${what} in 3D`, category: c, about: 'Simulator, free exploring' });
     for (const [ref, [c, what]] of Object.entries(SIMS)) cat.push({ kind: 'quiz', ref, name: `Quiz on ${what}`, category: c, about: 'First, last or practice quiz with 10, 20 or 30 questions' });
     for (const [sim, cases] of Object.entries(window.CASEINDEX || {})) if (SIMS[sim]) for (const [cid, name] of cases) cat.push({ kind: 'simcase', ref: sim + ':' + cid, name, category: SIMS[sim][0], about: 'Step by step lesson on this case, with 3D at every step and questions' });
@@ -168,7 +172,7 @@
     }
     function drawFound() {
       const words = $('#find').value.toLowerCase().split(/\s+/).filter(Boolean), inCat = $('#incat').value;
-      const hits = cat.filter(c => (!kindNow || c.kind === kindNow) && (!inCat || c.category === inCat) && words.every(w => c.words.includes(w))), show = hits.slice(0, many);
+      const hits = cat.filter(c => (!kindNow || (c.skill ? 'skill' : c.kind) === kindNow) && (!inCat || c.category === inCat) && words.every(w => c.words.includes(w))), show = hits.slice(0, many);
       $('#shown').textContent = !hits.length ? 'Nothing matches. Try fewer words or another category.' : hits.length > show.length ? `Showing ${show.length} of ${hits.length}. Type a word to narrow it down.` : hits.length === 1 ? '1 match' : hits.length + ' matches';
       $('#found').replaceChildren(...show.map(c => { const n = c.kind === 'quiz' ? 0 : steps.filter(s => s.kind === c.kind && s.ref === c.ref).length;
         return el('li', {}, el('div', {}, el('b', {}, c.name), el('small', {}, `${c.category}. ${c.about}` + (n ? '. Already in this module' : ''))),
