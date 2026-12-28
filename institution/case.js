@@ -11,7 +11,7 @@
   const ASKED = new URLSearchParams(location.search), frame = $('#frame'), card = $('#card'), report = $('#report');
   const own = Object.hasOwn(window.SCHOOL_CASES, ASKED.get('case') || '') ? window.SCHOOL_CASES[ASKED.get('case')] : null, SKILL = own?.skill ? own : null;   // a skill lesson: written pages on one case of a simulator (skills.js)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=15', 'know.js?v=15', 'drive.js?v=17', 'guide.js?v=17', ...(SKILL ? ['hands.js?v=17', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=15', 'know.js?v=18', 'live.js?v=18', 'eye.js?v=18', 'drive.js?v=18', 'guide.js?v=18', ...(SKILL ? ['hands.js?v=18', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {
@@ -30,7 +30,7 @@
   const asks = C.steps.filter(s => ['ask', 'match', 'order', 'do'].includes(s.kind));
   let at = 0, draw = null, log = [];
 
-  if (G) { draw = o => G.show(o.g, o.m); $('#wait').hidden = true; } else frame.addEventListener('load', () => {
+  if (G) { draw = o => G.show(o.g, o.m, at); $('#wait').hidden = true; } else frame.addEventListener('load', () => {
     const w = frame.contentWindow, d = frame.contentDocument, t0 = Date.now(), poll = setInterval(() => {
       if (window.SchoolShow.ready(frame)) {
         clearInterval(poll); draw = window.SchoolShow.make(frame, C.home); draw.slow?.(slow); w.dispatchEvent(new w.Event('resize')); $('#wait').hidden = true; if (now) paint(now);
@@ -58,7 +58,7 @@
   // The close-ups and the insertion cutaways of a guided lesson have a frame of their own (stage.html), over the simulator.
   function closeup(o) {
     if (!close) {
-      const f = el('iframe', {class: 'guest full', title: 'Animated close-up', src: 'stage.html'}); $('#screen').append(f);
+      const f = el('iframe', {class: 'guest full', title: 'Animated close-up', src: 'stage.html?v=18'}); $('#screen').append(f);
       close = {f, up: new Promise(ok => f.addEventListener('load', () => { const poll = setInterval(() => { if (f.contentWindow?.GStage) { clearInterval(poll); f.classList.add('ready'); ok(f.contentWindow.GStage); } }, 80); }))};
       f.addEventListener('load', () => { for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel']) f.contentWindow.addEventListener(e, active, {passive: true}); });
     }
@@ -72,7 +72,7 @@
       return {f, up: window.GuideDrive.make(f, o.sim, o.home).then(D => { f.classList.add('ready'); for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel']) f.contentWindow.addEventListener(e, active, {passive: true}); return D; })};
     })();
     r.f.classList.add('on'); if (!r.f.classList.contains('ready')) { $('#wait').textContent = 'Opening the 3D body.'; $('#wait').hidden = false; }
-    r.up.then(D => { if (now !== o) return; $('#wait').hidden = true; return o.x ? D.live(o) : D.show(o.g, o.m); }).catch(e => { console.error(e); if (now === o) $('#wait').textContent = 'This 3D view did not open. Choose another picture above, or go on.'; });
+    r.up.then(D => { if (now !== o) return; $('#wait').hidden = true; return o.x ? D.live(o) : D.show(o.g, o.m, at); }).catch(e => { console.error(e); if (now === o) $('#wait').textContent = 'This 3D view did not open. Choose another picture above, or go on.'; });
   }
   function paint(o) {
     if (G) {
@@ -298,7 +298,7 @@
     }
   }
 
-  if (window.__TEST) { window.__go = go; window.__live = o => { now = o; paint(o); }; }   // for tests: jump to a step
+  if (window.__TEST) { window.__go = go; window.__C = C; window.__live = o => { now = o; paint(o); }; }   // for tests: jump to a step
   $('#where').textContent = `${C.category}: ${C.name}`;
   if (!G) frame.src = C.sim;
   else try { const old = JSON.parse(localStorage.getItem(KEEP) || 'null'); if (old && old.at > 1 && old.at < C.steps.length) {

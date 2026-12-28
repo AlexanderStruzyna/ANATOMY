@@ -1,0 +1,79 @@
+# The injured spine
+=== /spinal motion restriction|log ?roll|rigid neck collar|^neck collar/i | not: /with upright films|for about 6/i
+why: A broken neck or back can still hold a working cord. The bones shift with every careless turn, and a few millimeters can finish the damage. Restriction keeps head, neck and trunk in one line until pictures show that it is safe.
+how: Hold the head in line with both hands until a collar of the right size is on.
+how: Flat on a firm mattress. The hard board is only for moving the patient: take it away soon.
+how: Turn with at least four people. The one at the head gives the command.
+how: Breathing comes first: jaw thrust, suction, and a tube with the head held still.
+how: Check strength and feeling before and after each move, and write it down.
+how: Clear the neck as soon as you can: CT, and an examination if the patient is awake.
+num: Skin pressed by a board or a collar can start to break down within 2 hours.
+err: Forcing a stiff, bent neck straight, as in ankylosing spondylitis. Support it the way it is.
+src: Joint position statement on spinal motion restriction | https://pubmed.ncbi.nlm.nih.gov/30091939/
+
+=== /MAP goal|mean arterial pressure at least 75|blood pressure support for the cord|\bMAP (85|75|of at least)/i | on: /cord|spine|spinal|cervical|\bC[1-7]\b|\bT\d|\bL\d|burst|facet|teardrop|fracture|dislocat|syndrome|tetra|para/i
+why: The first blow is over in a second. In the hours after it the cord swells and gets less blood, and more cells die. The injured cord can no longer hold its own flow steady, so it depends on the pressure you give it.
+how: Arterial line and urinary catheter.
+how: Low pressure after an injury is bleeding until proved otherwise. Shock from the cord itself is warm, with a slow pulse.
+how: Fill the vessels to normal, then norepinephrine.
+how: Phenylephrine alone can slow the heart even more in a high injury.
+how: Examine arms, legs and feeling every hour at first. Lost ground: check the pressure, then take a new picture.
+num: AO Spine 2024: at least 75 to 80 mm Hg, not pushed above 90 to 95, for 3 to 7 days. The proof behind the exact number is weak.
+err: Fluid without end. A patient who cannot cough well ends up with wet lungs.
+src: AO Spine guideline 2024, blood pressure | https://pubmed.ncbi.nlm.nih.gov/38526923/
+
+=== /red flags/i | sim: nervous-system musculoskeletal
+why: Most back and neck pain gets better by itself, and a picture does not speed it up. A few causes cannot wait: pressure on the nerves to the bladder, an infection, a cancer, a break. The red flags find them with a few questions and two hands.
+how: Ask: numb when wiping, trouble starting or holding urine, weakness in both legs?
+how: Ask: cancer before, weight loss, pain that wakes you, fever, needles, a fall, steroids for months?
+how: Test: walk on heels and toes, lift the big toe, knee and ankle reflex, feeling between the legs.
+how: Scan the bladder after passing urine.
+how: Any sign of pressure on the nerves to the bladder: MRI today, not next week.
+how: No red flag: keep moving, and come back if one appears or if it is no better after 6 weeks.
+num: More than 200 mL left in the bladder makes trouble likely. Less does not rule it out: in one series half of the proven cases had less.
+err: Waiting until the bladder overflows. By then the chance of recovery has fallen.
+src: Bladder scans in 50 proven cases | https://pubmed.ncbi.nlm.nih.gov/35182176/
+
+# Weak nerves and muscles
+=== /vital capacity|\bNIF\b|negative inspiratory/i
+why: The diaphragm is a muscle with its own nerve. When it gets weak the breaths become small and fast, while the oxygen stays normal until the end. Vital capacity shows how much air can still be moved, the negative inspiratory force how hard the patient can pull.
+how: Sitting up, nose closed, lips tight. Three tries, and the best one counts. A weak face leaks: use a mask.
+how: Every 2 to 4 hours while it is getting worse. The trend counts more than one number.
+how: Without a device: count out loud on one breath. Under about 20 is weak.
+how: Look: neck muscles working, belly sinking in with each breath in, weak cough, wet voice.
+how: Plan the breathing tube early, by day, in calm. Do not use succinylcholine in someone who has been weak for days: it can stop the heart with potassium.
+num: The 20-30-40 rule: vital capacity under 20 mL per kg, pull weaker than 30, push weaker than 40 cm of water. Or a fall of 30%.
+err: Feeling safe with a saturation of 98%. It falls last, and rising carbon dioxide is late as well.
+src: EAN and PNS guideline on Guillain-Barré syndrome | https://pubmed.ncbi.nlm.nih.gov/37814552/
+
+=== /nerve conduction|\bEMG\b|electrodiagnos/i | not: /plus MRI|antibodies|skin biopsy/i
+why: Small currents show where a nerve is blocked and what is broken. Slow signals mean a damaged coat (myelin), weak signals mean lost wires (axons). The needle listens in the muscle for fibers that have lost their nerve. Together they answer where, how bad and how old.
+how: Warm hands and feet first. Cold slows a healthy nerve and looks like disease.
+how: Short electric taps on the skin. Uncomfortable, and quickly over.
+how: Then a thin needle in a few muscles, at rest and while the patient pulls.
+how: Say so beforehand if the patient takes a blood thinner or has a pacemaker or defibrillator.
+how: Read it together with the examination. Disease of the thinnest fibers has a normal test.
+num: After a nerve is cut, the far end still carries a current for some days, and the needle needs about 3 weeks to show the loss.
+num: A nerve grows back about 1 mm a day, an inch a month.
+err: Testing on day 2, calling it normal, and not testing again.
+
+=== /neuropathic pain|gabapentin|pregabalin|duloxetine/i | not: /spasm|withdraw|stop|then pregabalin|SSRI|alpha-2-delta/i | sim: nervous-system musculoskeletal endocrine digestive renal
+why: This pain comes from the injured nerve itself, which fires without a reason. Common painkillers hardly reach it. Gabapentin and pregabalin quiet the calcium channels at the end of the nerve. Duloxetine and amitriptyline strengthen the brake that runs down from the brain.
+how: Start low in the evening and go up every few days.
+how: Judge it after 4 to 8 weeks at a full dose. A third less pain is a success.
+how: No help: change to the other kind, or combine two kinds in lower doses.
+how: Weak kidneys need less gabapentin and pregabalin. Duloxetine is not for a sick liver, amitriptyline not for a sick heart or an old, confused patient.
+how: Warn about dizziness, sleepiness, driving and falls. With opioids the breathing can weaken.
+how: Never stop suddenly. Go down over one to several weeks.
+err: Giving up after a week, or staying for months on a dose that was only meant for the start.
+src: Drugs for neuropathic pain, review for the 2025 recommendations | https://pubmed.ncbi.nlm.nih.gov/40252663/
+
+=== /ankle-foot orthosis|foot drop|\bAFO\b/i
+why: When the nerve or the muscle that lifts the foot fails, the toes catch on the ground. The brace holds the ankle at a right angle, so that the patient walks safely and the calf does not shorten while the nerve recovers.
+how: Test first: can the foot be lifted, turned out, turned in? That tells where the nerve is hurt.
+how: Fit it with the shoe the patient will wear.
+how: Look at the skin after the first hour, then every day, most of all when feeling is lost.
+how: Stretch the calf twice a day.
+how: Keep pressure off the outside of the knee: no crossed legs, no pillow under it.
+how: Test the strength every few weeks. No sign of recovery after about 3 months: ask a nerve surgeon.
+err: Leaving the foot hanging down in bed. A short calf stays, even when the nerve comes back.

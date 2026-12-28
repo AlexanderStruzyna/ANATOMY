@@ -73,29 +73,41 @@ window.GuideCase = (() => {
     }
     return good.length >= 3 ? { kind: 'match', topic: 'Treatment', q: 'Match each treatment to what it does for this patient', pairs: shuffle(good, rnd).slice(0, 4) } : null;
   }
-  // the usual mistake with this treatment or test, among the mistakes of others of its kind (know.js keeps related ones together)
+  // the usual mistake with this treatment or test, among the mistakes of others that belong to the same kind of patient, but not to the same problem (fam: file * 100 + heading in tools/institution/notes; the older entries: their neighbors)
   function mistake(k, title, rnd) {
-    const T = K().tx, at = T.indexOf(k), text = first(plain(k.err[0])), others = T.filter((x, i) => x !== k && x.err?.length && Math.abs(i - at) < 14).map(x => [first(plain(x.err[0])), 'A real mistake, but it belongs to another treatment or test.']);
+    const T = K().tx, at = T.indexOf(k), text = first(plain(k.err[0])), from = test => T.filter((x, i) => x !== k && x.err?.length && test(x, i)), book = x => Math.floor(x.fam / 100);
+    let L = k.fam === undefined ? from((x, i) => x.fam === undefined && Math.abs(i - at) < 14) : from(x => x.fam !== undefined && x.fam !== k.fam && book(x) === book(k)); if (k.fam !== undefined && L.length < 3) L = from(x => x.fam !== undefined && x.fam !== k.fam);
+    const others = L.map(x => [first(plain(x.err[0])), 'A real mistake, but it belongs to another treatment or test.']);
     return pickOne('Easy mistakes', `Which mistake is easy to make here: ${low(cap(title))}?`, text, `Yes. ${dot(plain(k.err[0]))}`, others, rnd);
   }
   const orderOf = (steps, q, topic, n = 5) => ({ kind: 'order', topic, q, items: steps.slice(0, n) });
+
+  /** The pictures of one step of the simulator, the one to open on first. first: '3d' the model alone, 'pic' or 'tx' with the animated picture beside it (on a phone: 'pic' the picture, 'tx' the model). */
+  function views(C, i, s, first, phone) {
+    const both = ['Both', { g: i, m: 'both' }], td = [C.view, { g: i, m: '3d' }], pic = ['Step picture', { g: i, m: 'pic' }]; if (!s.pic) return [td];
+    if (C.sim === 'blood') return phone || !['find', 'test'].includes(s.kind) ? [pic, td] : [both, td, pic];   // no body there: its lab view says the same on most pages
+    return phone ? (first === 'pic' ? [pic, td] : [td, pic]) : first === '3d' ? [td, both, pic] : [both, td, pic];
+  }
+  /** The page before a device goes in: the whole body with the device in place, or null when no simulator shows it. */
+  function inBody(C, ref, tag) {
+    const k = ref === 'c:ecmo' && /\bV-?A\b|arterial|shock|arrest|myocard|heart/i.test(C.name) ? ref + '+va' : ref, o = window.liveCut?.(C.sim, k), c = S().cuts[ref]; if (!o || !c) return null;
+    return { kind: 'step', tag, title: 'See it in the body first', html: `<p>${window.LIVE_CUT[k][2]}</p>`, tip: 'Turn the model with a finger or the mouse. Find where it goes in and where it ends before you go on.', show: [[window.LIVE.dev.name, o], ['Cutaway', { s: ref, step: c.steps.length - 1 }]] };
+  }
 
   // ---------- the lesson ----------
   function build(C) {
     const rnd = seeded(C.sim + ':' + C.id), phone = matchMedia('(max-width:860px)').matches, out = [], recap = [];
     const Q = [];
-    const view = (i, s, first) => {   // the pictures of one step of the simulator: both together, or one of them large
-      const v = s.pic ? [['Both', { g: i, m: 'both' }], [C.view, { g: i, m: '3d' }], ['Step picture', { g: i, m: 'pic' }]] : [[C.view, { g: i, m: '3d' }]];
-      return phone && s.pic ? (first === 'pic' ? [v[2], v[1]] : [v[1], v[2]]) : v;
-    };
+    const view = (i, s, first) => views(C, i, s, first, phone);
     const push = (s, stage) => { if (stage) s.stage = stage; out.push(s); return s; };
     const where = C.steps.map((s, i) => i).filter(i => ['cause', 'organ', 'body', 'find'].includes(C.steps[i].kind)), spot = i => where.length ? where[i % where.length] : 0;   // 3D views to show beside a close-up
     const used = new Set(), told = new Set();
     const cutSteps = ref => {
       const c = S().cuts[ref]; if (!c || used.has(ref) || used.size > 1) return; used.add(ref);
       const label = c.n.replace(/ \(.*\)$/, '').replace(/^[A-Z][a-z]/, m => /^(Impella|Foley|Minnesota|Bakri|Coud)/.test(c.n) ? m : m.toLowerCase());
+      const at = inBody(C, ref, `How it goes in: ${label}`); if (at) push(at);
       c.steps.forEach(([t, x, phys], i) => push({ kind: 'step', tag: `How it goes in: ${label}, step ${i + 1} of ${c.steps.length}`, title: t, html: x, why: phys, whyName: 'What is happening in the body', detail: i === 0 && c.layers.length ? { name: 'Layers it passes through', list: c.layers.map(l => `<b>${l[0]}</b>: ${l[1]}`) } : i === c.steps.length - 1 && c.more.length ? { name: 'Device facts and checks', html: c.more.map(([h, m]) => `<b>${h}</b><br>${m.replace(/\n/g, '<br>')}`).join('<br><br>') } : null, show: [['Cutaway', { s: ref, step: i }]] }));
-      if (c.steps.length >= 4) push({ ...orderOf(c.steps.map(x => x[0]), `Put the steps in order: ${label}`, 'Device skill', 6), shows: c.steps.map((_, i) => ({ s: ref, step: i })) });
+      if (c.steps.length >= 4) push({ ...orderOf(c.steps.map(x => x[0]), `Put the steps in order: ${label}`, 'Device skill', 6), shows: c.steps.map((_, i) => ({ s: ref, step: i })), show: at ? [at.show[0]] : [['Cutaway', { s: ref, step: 0 }]] });
     };
 
     // the case, stage by stage
@@ -106,7 +118,9 @@ window.GuideCase = (() => {
       for (const x of d.querySelectorAll('.nxb')) { for (const q of x.querySelectorAll('p')) { const t = q.textContent; if (read.has(t)) q.remove(); else read.add(t); } for (const q of x.querySelectorAll('h3')) if (q.nextElementSibling?.tagName !== 'P') q.remove(); }
       return d.body.innerHTML; };
     const card = (s, i, first) => ({ kind: 'step', tag: s.tag, title: name(s.t), html: once(here(s.html)), li: s.li, why: s.why, warn: s.warn, tip: here(s.tip), watch: s.watch, table: s.table && { head: ['Test', 'Result'], rows: s.table }, detail: s.detail && { name: 'In detail', html: s.detail }, tools: s.tools, vit: s.vit, facts: s.facts, no: s.no, show: view(i, s, first) });
-    const note = (c, text) => { const k = K().tx.find(x => x.re.test(text) && !x.not?.test(text)); if (k && !told.has(k)) { told.add(k); c.note = k; c.how = { why: c.why ? '' : k.why, num: k.num, err: k.err, steps: k.steps }; } };
+    const fits = text => K().tx.find(x => x.re.test(text) && (!x.sim || x.sim.includes(C.sim)) && (!x.on || x.on.test(C.name)) && !x.not?.test(x.on ? C.name + ' ' + text : text)), inside = t => /^inside /i.test(t);
+    // each explanation is shown once; a close-up ("Inside the cells: ...") leaves it to the page of the treatment itself
+    const note = (c, text, all = []) => { const k = fits(text); if (!k || told.has(k) || inside(text) && all.some(t => !inside(t) && fits(t) === k)) return; told.add(k); c.note = k; c.src ||= k.src; c.how = { why: c.why ? '' : k.why, num: k.num, err: k.err, steps: k.steps }; };
 
     const [pt, pi] = by(['patient'])[0] || [steps[0], 0];
     const p0 = push(card(pt, pi, 'pic'), 'The patient'); if (!p0.li?.length && pt.signs?.length) p0.li = pt.signs.filter(x => x !== C.name);
@@ -120,7 +134,7 @@ window.GuideCase = (() => {
       const n = K().seq[ref]; if (n) push({ ...orderOf(c.steps.map(x => cap(x[0].replace(/\s*\([^)]*\)/, '').replace(/^(day|week|month|next week|in some|phase)[^:]*: /i, ''))), `Put what you just saw in order: ${low(cap(c.t))}`, 'How it happens', n), shows: c.steps.slice(0, n).map((_, i) => ({ s: ref, step: i })) });
     }
     let st2 = 'In this patient';
-    for (const [s, i] of by(['cause', 'organ', 'body'])) { push(card(s, i, s.kind === 'cause' ? '3d' : 'pic'), st2); st2 = null; }
+    for (const [s, i] of by(['cause', 'organ', 'body'])) { push(card(s, i, s.kind === 'body' ? 'pic' : '3d'), st2); st2 = null; }
 
     let st3 = 'Exam and tests';
     for (const [s, i] of by(['find', 'test'])) { const c = push(card(s, i, 'pic'), st3); st3 = null; if (s.labs?.length && !c.table) c.table = { head: ['Test', 'Result'], rows: s.labs.map(l => [l[0], `${l[1]}${l[2] === 'hi' ? ' (high)' : l[2] === 'lo' ? ' (low)' : ''}`]) }; note(c, c.title); const dev = DEVICE.find(([re]) => re.test(s.t)); if (dev && !NOTDEV.test(s.t)) cutSteps(typeof dev[1] === 'string' ? dev[1] : dev[1](s.t + C.name)); }
@@ -135,7 +149,7 @@ window.GuideCase = (() => {
     let st4 = C.sim === 'surgery' ? 'The operation' : 'Treatment';
     const txs = by(['tx', 'op']); let mist = 0;
     for (const [k, [s, i]] of txs.entries()) {
-      const c = push(card(s, i, '3d'), st4); st4 = null; note(c, c.title);
+      const c = push(card(s, i, 'tx'), st4); st4 = null; note(c, c.title, txs.map(([x]) => name(x.t))); const seen = s.kind === 'tx' && window.liveOf?.(C.sim, s.t); if (seen) c.show = [[window.LIVE.dev.name, seen], ...c.show];
       const dev = s.kind === 'tx' && DEVICE.find(([re]) => re.test(s.t)); if (dev && !NOTDEV.test(s.t)) cutSteps(typeof dev[1] === 'string' ? dev[1] : dev[1](s.t + ' ' + C.name + ' ' + (C.ddx?.t || '')));
       for (const q of extra.at[k] || []) push(q);
       if (c.note?.err?.length && mist < 2 && C.sim !== 'whole' && !/^inside /i.test(name(s.t))) { const q = mistake(c.note, name(s.t), rnd); if (q) { push(q); mist++; } }
@@ -161,7 +175,7 @@ window.GuideCase = (() => {
 
   // questions from a simulator's own extra material
   // ---------- skill lessons (skills/<id>.json, written in tools/institution/skills/*.txt) ----------
-  /** Turns a written lesson into the steps the player knows. Pictures: g3 (a step of the case, 3D), g3p (its animated picture), g3b (both), "c:chest/2" or "heart/hf-neuro/1+" (close-ups, + is with treatment), and "x:evdin/3" (a view of LIVE in hands.js). "@vascular" or "@lungs:covid" after a picture takes it from another simulator. */
+  /** Turns a written lesson into the steps the player knows. Pictures: g3 (a step of the case, 3D), g3p (its animated picture), g3b (both), "c:chest/2" or "heart/hf-neuro/1+" (close-ups, + is with treatment), and "x:evdin/3" (a view of LIVE in live.js). "@vascular" or "@lungs:covid" after a picture takes it from another simulator. */
   function skill(C, D) {
     const phone = matchMedia('(max-width:860px)').matches, out = []; let turn = 0;
     const pic = ref => { const [x, far] = ref.split('@'), [sim, home] = (far || '').split(':'); if (far) { const [t, o] = near(x, 1); return [t, { ...o, sim, home }]; } return near(x); };
@@ -170,15 +184,17 @@ window.GuideCase = (() => {
       const c = /^(.+)\/(\d+)(\+?)$/.exec(x); return [c[3] ? 'With treatment' : /^[ck]:/.test(x) ? 'Cutaway' : 'Close-up', { s: c[1], step: +c[2], ...(c[3] ? { tx: 1 } : {}) }]; };
     const pics = l => { if (!l?.length) return null; const v = l.map(pic), seen = {}; for (const x of v) { seen[x[0]] = (seen[x[0]] || 0) + 1; } const n = {}; return v.map(([t, o]) => [seen[t] > 1 ? `${t} ${n[t] = (n[t] || 0) + 1}` : t, o]); };
     const push = (s, stage) => { if (stage) s.stage = stage; out.push(s); };
+    const live = new Set(D.steps.flatMap(s => [...(s.pics || []), ...Object.values(s.add || {}).flatMap(a => a.pics || [])]).filter(x => x.startsWith('x:')).map(x => x.slice(2).split('@')[0].replace(/^ins\/(\w+)-\d$/, 'dev/$1')));   // devices this lesson shows on the body itself
     const card = s => ({ kind: 'step', tag: s.tag, title: s.t, html: s.h, li: s.li, why: s.why, watch: s.watch, tip: s.tip, warn: s.warn, table: s.table, src: s.src, how: s.num || s.err || s.how ? { num: s.num, err: s.err, steps: s.how } : null, show: pics(s.pics) });
     for (const s of D.steps) {
       if (s.k === 'p') push(card(s), s.stage);
       else if (s.k === 'cut' || s.k === 'cell') {
         const c = s.k === 'cut' ? S().cuts[s.ref] : S().cells.find(x => x.ref === s.ref), from = s.from || 0, l = c.steps.slice(from, s.to === undefined ? undefined : s.to + 1);
+        const at = s.k === 'cut' && !live.has('dev/' + window.LIVE_CUT[s.ref]?.[0]) && inBody(C, s.ref, s.name || 'Step by step'); if (at) { live.add('dev/' + window.LIVE_CUT[s.ref][0]); push(at, s.stage); }
         l.forEach(([t, h, phys], j) => { const i = j + from, x = s.add?.[i] || {};
           push({ kind: 'step', tag: `${s.name || (s.k === 'cut' ? 'Step by step' : c.t)}, ${j + 1} of ${l.length}`, title: t, html: h + (x.h || ''), li: x.li, why: x.why || phys, whyName: x.why ? 'Why' : 'What is happening in the body', watch: x.watch, tip: x.tip, warn: x.warn, how: x.num || x.err ? { num: x.num, err: x.err } : null, src: c.src,
-            detail: j === 0 && c.layers?.length ? { name: 'Layers it passes through', list: c.layers.map(y => `<b>${y[0]}</b>: ${y[1]}`) } : null, show: [[s.k === 'cut' ? 'Cutaway' : 'Close-up', { s: s.ref, step: i }], ...(pics(x.pics) || []), [C.view, { g: 1 + (turn++ % Math.max(1, C.steps.length - 1)), m: '3d' }]] }, j ? null : s.stage); });
-      } else if (s.k === 'walk') s.list.forEach((i, j) => { const x = C.steps[i]; if (x) push({ kind: 'step', tag: x.tag, title: x.t, html: x.html, li: x.li, why: x.why, warn: x.warn, tip: x.tip, watch: x.watch, vit: x.vit, facts: x.facts, show: pics([phone ? `g${i}` : `g${i}b`, `g${i}`, `g${i}p`].slice(0, x.pic ? 3 : 1)) }, j ? null : s.stage); });
+            detail: j === 0 && c.layers?.length ? { name: 'Layers it passes through', list: c.layers.map(y => `<b>${y[0]}</b>: ${y[1]}`) } : null, show: [[s.k === 'cut' ? 'Cutaway' : 'Close-up', { s: s.ref, step: i }], ...(pics(x.pics) || []), [C.view, { g: 1 + (turn++ % Math.max(1, C.steps.length - 1)), m: '3d' }]] }, j || at ? null : s.stage); });
+      } else if (s.k === 'walk') s.list.forEach((i, j) => { const x = C.steps[i], seen = x?.kind === 'tx' && window.liveOf?.(C.sim, x.t); if (x) push({ kind: 'step', tag: x.tag, title: x.t, html: x.html, li: x.li, why: x.why, warn: x.warn, tip: x.tip, watch: x.watch, vit: x.vit, facts: x.facts, show: [...(seen && !live.has('dev/' + seen.n) ? [[window.LIVE.dev.name, seen]] : []), ...views(C, i, x, ['cause', 'organ'].includes(x.kind) ? '3d' : 'tx', phone)] }, j ? null : s.stage); });
       else if (s.k === 'ask') push({ kind: 'ask', q: s.q, topic: s.topic, options: s.o, answer: s.a, show: pics(s.pics) }, s.stage);
       else if (s.k === 'match') push({ kind: 'match', q: s.q, topic: s.topic, pairs: s.pairs, show: pics(s.pics) }, s.stage);
       else if (s.k === 'order') push({ kind: 'order', q: s.q, topic: s.topic, items: s.items, shows: s.ref ? s.items.map((_, i) => ({ s: s.ref, step: i })) : undefined, show: pics(s.pics) }, s.stage);

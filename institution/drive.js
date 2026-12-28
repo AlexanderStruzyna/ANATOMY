@@ -32,6 +32,8 @@ window.GuideDrive = (() => {
 .gd :is(.dvCap,#dbCap) button,.gd #dins,.gd #dvChip{display:none!important}.gd :is(.dvCap,#dbCap).on{pointer-events:none}
 .gd.g-do .g-lit{outline:3px solid #ffd24a!important;outline-offset:3px!important;animation:glit 1.2s ease-in-out infinite}@keyframes glit{50%{outline-color:#ffd24a55}}
 @media(max-width:640px){.gd.g-do [data-gp]{left:0!important;width:100%!important;top:30%!important;border-left:0!important;border-top:1px solid #22303a!important}.gd.g-do [data-gs]{width:100%!important;height:30%!important}.gd.g-do.g-two [data-gp]{top:30%!important}.gd.g-do [data-gq]{width:100%!important;height:30%!important;border:0!important}}
+@media(max-width:640px){.gd #walay:has(.wl~.wl~.wl) .wl :is(small,em),.gd body.waon .lbl.find{display:none!important}.gd #walay .wl{max-width:42vw;padding:3px 8px}}
+.gd .dvLab .dl{white-space:normal!important;overflow:visible!important;text-align:center;width:max-content;max-width:min(46%,220px)!important}
 .gd.g-pic{--g3:0px!important}.gd.g-pic [data-gs]{visibility:hidden!important}.gd.g-pic :is(#w3lay,#walay){display:none!important}`;
   const chainOf = d => [...d.querySelectorAll('[data-gc]'), d.body];
   function isolate(d, stage, over) {
@@ -63,7 +65,7 @@ window.GuideDrive = (() => {
     if (/organ|over time|progress|tissue|brain$/i.test(t)) return 'organ';
     return 'cause';
   };
-  const vitOf = p => p && (p.hr || p.bp || p.spo2) ? { hr: num(p.hr), bp: num(p.bp), spo2: num(p.spo2), rr: num(p.rr), temp: num(p.temp) } : null;
+  const vitOf = p => p && (p.hr || p.bp || p.spo2 || p.temp) ? { hr: num(p.hr), bp: num(p.bp), spo2: num(p.spo2), rr: num(p.rr), temp: num(p.temp) } : null;
 
   // ---------- one adapter for each way a simulator plays its steps ----------
   // Step by step (casewalk.js): heart, lungs, kidneys, brain, nerves, blood, hormones, digestive, bones
@@ -74,7 +76,7 @@ window.GuideDrive = (() => {
       try { w.localStorage.setItem('cw:follow', '1'); } catch { /* private window */ }
       for (let i = 0; i < 60; i++) { try { w.CaseWalk.open(id); } catch { /* the simulator is still building its page */ } if (w.CaseWalk.cur?.steps?.length && (w.CaseWalk.cur.id === undefined || w.CaseWalk.cur.id === id)) break; await wait(300); }
       const c = w.CaseWalk.cur; if (!c?.steps?.length) throw Error('no steps');
-      return { name: c.title, steps: c.steps.map(s => ({ kind: kindOf(s), tag: s.lv, t: s.t, html: sent(s.d), li: (s.li || []).map(String), tip: s.tip, warn: s.warn, vit: vitOf(s.p), signs: s.p && s.p.signs, labs: s.p && s.p.labs, three: s.three, pic: true })) };
+      return { name: c.title, steps: c.steps.map(s => ({ kind: kindOf(s), tag: s.lv, t: s.t, html: sent(s.d), li: (s.li || []).map(String), tip: s.tip, warn: s.warn, vit: s.p && s.p.plain ? null : vitOf(s.p), signs: s.p && s.p.signs, labs: s.p && s.p.labs, three: s.three, pic: true })) };
     },
     go(w, i) { w.CaseWalk.go(i); },
   };
@@ -98,9 +100,11 @@ window.GuideDrive = (() => {
       const mk = ({ s, i, br }) => ({ kind: i === 0 && br === 't' ? 'patient' : s.br === 't' ? 'tx' : s.br === 'u' ? 'harm' : /test|scan|ultrasound|exam|lab|find/i.test(s.t + ' ' + s.h) ? 'test' : 'cause', tag: s.t, t: s.h, html: esc(s.d), li: [], watch: s.w, at: i, br,
         vit: s.v ? vitOf({ hr: s.v.hr, bp: s.v.sbp ? s.v.sbp + '/' + s.v.dbp : null, spo2: s.v.spo2, rr: s.v.rr, temp: s.v.t }) : null, table: s.lab ? Object.entries(s.lab) : null, cell: T.scene(s), pic: !!T.scene(s) });
       const steps = list.map(mk); if (un.length) { const before = T.all().filter(s => !s.br).length; steps.push(...un.map((s, k) => mk({ s, i: before + k, br: 'u' }))); }
+      const nth = {}; for (const s of steps) if (s.cell) { const k = s.cell + (s.kind === 'tx'); s.nth = nth[k] = (nth[k] ?? -1) + 1; }   // several stages share one close-up: each one shows a further step of it
       return { name: T.name(), steps };
     },
-    go(w, i, C) { const s = C.steps[i]; w.CellView.close(); w.__tl.branch(s.br); w.__tl.go(s.at); if (s.cell) w.CellView.open(s.cell); },
+    go(w, i, C) { const s = C.steps[i]; w.CellView.close(); w.__tl.branch(s.br); w.__tl.go(s.at); if (!s.cell) return; w.CellView.open(s.cell);
+      const q = x => w.document.querySelectorAll('#cvpan ' + x), dots = q('.dots i'), tx = q('button.tx')[0], n = dots.length; dots[s.kind === 'tx' ? Math.max(0, n - 1 - s.nth % 2) : Math.min(s.nth, n - 1)]?.click(); if (s.kind === 'tx' && tx && !tx.disabled && !tx.classList.contains('on') && tx.getAttribute('aria-pressed') !== 'true') tx.click(); },
   };
   const senses = {
     stageKeep: '#labels,#lay,#cv', ready: w => !!w.__sen?.A && !!w.SEN_CASES !== null && !!w.__simBuild,
@@ -130,7 +134,7 @@ window.GuideDrive = (() => {
     go(w, i, C) { const s = C.steps[i], G = w.__surg; G.stop(); if (s.play) { G.show(s.at, 0); setTimeout(() => G.play(), 500); } else G.show(s.at, s.end ? 1 : 0); },
   };
   const body = {
-    stageKeep: '#labels,#lay,#cv,#mon', css: '.gd #mon{left:auto!important;right:8px!important;top:8px!important}.gd #mon .mh button{display:none!important}', ready: w => !!w.__wb && !!w.WB?.CASES && !!w.__wb.steps?.length,
+    stageKeep: '#labels,#lay,#cv,#mon', css: '.gd #mon{left:auto!important;right:8px!important;top:8px!important}.gd #mon .mh button{display:none!important}.gd #mon:not(.big) .mn{grid-template-columns:.85fr 1.65fr .95fr .8fr}', ready: w => !!w.__wb && !!w.WB?.CASES && !!w.__wb.steps?.length,
     async open(w, id) {
       const A = w.__wb, c = w.WB.CASES.find(x => x.id === id); if (!c) throw Error('no case'); if (A.c !== c) A.openCase(c); await wait(100);
       const steps = A.steps.map((s, i) => { A.stopAuto?.(); return { raw: s, i }; });
@@ -143,6 +147,9 @@ window.GuideDrive = (() => {
     read(w, s, i) {   // this simulator writes its words when a step is opened, so they are read off its own text box
       const n = w.document.querySelector('#nar').cloneNode(true); n.querySelectorAll('button,select,input,a,.pager').forEach(x => x.remove());
       const h = n.querySelector('h2'), t = (s.n || h?.textContent || '').trim(); h?.remove();
+      n.querySelectorAll('.scans,.nx,[data-xb=cut]').forEach(x => x.remove());
+      for (const x of n.querySelectorAll('.dl')) x.outerHTML = `<ul>${[...x.children].map(r => { const b = r.querySelectorAll('b'); return `<li>${esc(r.querySelector('span')?.textContent)}: <b>${esc(b[0]?.textContent)}</b> → <b>${esc(b[1]?.textContent)}</b></li>`; }).join('')}</ul>`;   // what the treatment changed
+      for (const x of n.querySelectorAll('.rule')) { const q = c => esc(x.querySelector(c)?.textContent.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '').replace(/\s+/g, ' ').trim()); x.outerHTML = `<p><b>${q('.ab')}: ${q(':scope>b')}.</b> ${q('p')} <i>${q('em')}</i></p>`; }   // systems that act on each other
       const K = { hx: 'patient', prob: 'cause', link: 'body', avoid: 'tx', hold: 'tx' };
       return { kind: i === 0 ? 'patient' : K[s.kind] || (s.ph >= 5 ? 'watch' : 'tx'), tag: null, t, html: n.innerHTML, li: [], no: s.kind === 'avoid' || s.kind === 'hold', pic: false };
     },
@@ -162,20 +169,21 @@ window.GuideDrive = (() => {
     const R = d.documentElement; R.classList.add('g-3d');
     const C = id ? await H.open(w, id) : { steps: [] }; C.id = id; C.sim = sim; C.view = H.view || '3D model';
     C.key = w.DDX_DATA?.C?.[id] || ''; C.ddx = w.DDX_DATA?.E?.[C.key] || null;
-    const nudge = () => w.dispatchEvent(new w.Event('resize'));
-    /** mode: both, 3d or pic. */
-    C.show = async (i, mode) => {
+    const nudge = () => w.dispatchEvent(new w.Event('resize')), eye = window.GuideEye(w, sim);
+    /** mode: both, 3d or pic. page: the page of the lesson, so that no two pages show the model from the same side (eye.js). */
+    C.show = async (i, mode, page = i) => {
       if (C.hand || C.odd) { C.handsOff(); C.alive(); C.now = null; const turn = C.turn = {}; await (C.busy = H.open(w, id)); if (C.turn !== turn || C.hand || C.odd) return; }   // back from a device to the case, as it was
-      const same = C.now === i; C.now = i; C.mode(mode); if (!same && frame.contentWindow && frame.contentDocument === d) H.go(w, i, C);   // not when the lesson has ended and the frame is empty
+      const same = C.now === i; C.now = i; C.mode(mode); if (!frame.contentWindow || frame.contentDocument !== d) return;   // the lesson has ended and the frame is empty
+      if (!same) H.go(w, i, C); if (mode !== 'pic' || !C.steps[i]?.pic) eye?.page(page, !same); else eye?.stop();
     };
     C.mode = mode => { const s = C.steps[C.now ?? 0]; if (mode !== '3d' && s && !s.pic) mode = '3d'; R.classList.toggle('g-3d', mode === '3d'); R.classList.toggle('g-pic', mode === 'pic'); R.style.setProperty('--g3', mode === 'both' ? '56%' : '100%'); nudge(); setTimeout(nudge, 350); };
     C.replay = () => { const i = C.now; if (sim === 'surgery') return H.go(w, i, C); if (w.CaseWalk?.replay && H.go === walk.go) w.CaseWalk.replay(); else H.go(w, i, C); };
-    /** A view the simulator can show outside its cases (LIVE in hands.js), such as a drain going in or a heart rhythm. */
-    C.live = async o => { const X = window.LIVE[o.x], turn = C.turn = {}; if (C.hand) C.handsOff(); if (C.odd !== X) { C.alive(); C.now = null; if (id) w.CaseWalk?.close?.(); C.odd = X; C.mode('3d'); await C.busy; await wait(120); await X.open?.(w, d); } else C.mode('3d'); for (let i = 0; i < 14 && C.turn === turn; i++) { try { X.go(w, o.n, d); } catch (e) { if (i > 8) throw e; } await wait(700); if (!X.on || X.on(d)) return; } };   // again when the simulator was still starting
+    /** A view the simulator can show outside its cases (LIVE in live.js), such as a drain going in or a heart rhythm. */
+    C.live = async o => { const X = window.LIVE[o.x], turn = C.turn = {}; eye?.stop(); if (C.hand) C.handsOff(); if (C.odd !== X) { C.alive(); C.now = null; if (id) w.CaseWalk?.close?.(); C.odd = X; C.mode('3d'); await C.busy; await wait(120); await X.open?.(w, d); } else C.mode('3d'); for (let i = 0; i < 14 && C.turn === turn; i++) { try { X.go(w, o.n, d); } catch (e) { if (i > 8) throw e; } await wait(700); if (!X.on || X.on(d)) return; } };   // again when the simulator was still starting
     C.alive = () => { const X = C.odd; C.odd = null; try { X?.shut?.(w, d); } catch { /* closed already */ } };
     /** Hands on: the simulator's own device panel (see hands.js) next to the 3D model, on a patient that answers. */
     C.hands = async X => {
-      if (C.hand) C.handsOff(); C.alive(); C.hand = X; C.turn = null; R.classList.remove('g-pic', 'g-3d'); R.style.setProperty('--g3', '100%'); await C.busy; w.CaseWalk?.close?.(); await X.open(w, d); if (C.hand !== X) return;
+      if (C.hand) C.handsOff(); C.alive(); eye?.stop(); C.hand = X; C.turn = null; R.classList.remove('g-pic', 'g-3d'); R.style.setProperty('--g3', '100%'); await C.busy; w.CaseWalk?.close?.(); await X.open(w, d); if (C.hand !== X) return;
       const p = await (async () => { for (let i = 0; i < 40; i++) { const e = d.querySelector(X.panel); if (e) return e; await wait(100); } throw Error('no panel'); })();
       for (let e = p; e && e !== d.body; e = e.parentElement) if (e.parentElement === d.body || chainOf(d).includes(e.parentElement)) { e.removeAttribute('data-gh'); e.setAttribute('data-gp', ''); }
       const q = X.also && d.querySelector(X.also); if (q) { for (let e = q; e && e !== d.body; e = e.parentElement) e.removeAttribute('data-gh'); q.setAttribute('data-gq', ''); } R.classList.toggle('g-two', !!q);   // a second part of the simulator, such as its monitor, above the panel

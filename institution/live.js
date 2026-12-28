@@ -1,0 +1,76 @@
+// The devices on the whole 3D body, live in the simulators and not as pictures. A skill lesson names one as "x:dev/foley" (skills/README.md). A guided
+// lesson shows it by itself: before a device goes in (LIVE_CUT, by its insertion cutaway) and with a treatment that is a device (LIVE_TX).
+(() => {
+  // Views a simulator can show outside its cases: name on the button, how many there are (or their ids in each simulator), go(w, which, d), shut(w, d)
+  const press = (d, sel) => d.querySelector(sel)?.click(), LUNG = { ett: ['ett', 'trach'], deep: ['ett', 'R'], high: ['ett', 'high'], eso: ['ett', 'eso'], trach: ['trach', 1], drainR: ['ctube', 0], drainL: ['ctube', 1], needleR: ['needle', 0], needleL: ['needle', 1], cvc: ['cvc', 'RIJ'], ngt: ['ngt', 1], bronch: ['bronch', 1] };
+  window.LIVE = {
+    evdin: { name: 'Going in, 3D', sims: ['brain-sim'], n: 9, go: (w, n) => w.EVDREAL.insGo(+n), shut: w => { w.eval('SC&&(SC.dev={})'); } },
+    evdtip: { name: 'Tip in 3D', sims: ['brain-sim'], n: 8, go: (w, n) => w.EVDREAL.placeSet(['ok', 'third', 'contra', 'short', 'lat', 'deep', 'left', 'both'][+n]) },
+    // the device on the body, with the simulator's own best view and labels
+    dev: { name: 'In the body, 3D', ids: { heart: 'cvc pacer ppm icd iabp impella ecmo pleural chest pdrain epi lvad tavr cabg swires pads cpb'.split(' '), lungs: Object.keys(LUNG), renal: 'foley coude cbi spc nephR stentR hd fem avf pd'.split(' '),
+      vascular: 'ij_cvc sc_cvc fem_cvc picc dial swan art_rad art_fem sheath io iabp ecmo_va ecmo_vv ivc_filter evar tevar reboa stent_sfa stent_ica avf tourniquet binder'.split(' '), digestive: 'ngt ngtlung mtube tips ercpstent chcy para rtube pdrain ldrain scope'.split(' '), 'brain-sim': 'evd icp vps omm sdd pbto2'.split(' ') },
+      go(w, id, d) {   // one device at a time: the ones before it are taken away first
+        if (w.__heartBest) { d.querySelectorAll('#p-dev [data-dev][aria-pressed=true]').forEach(b => b.dataset.dev !== id && b.click()); w.__heartBest(id); }
+        else if (w.__devBest) { w.__sim.C.setDevices([id]); w.__devBest(id); }
+        else if (w.__vasBest) { w.__sim.C.clearDevices(); w.__vasBest(id); }
+        else if (w.DEVINFO) w.DEVINFO.show(id);
+        else if (w.__digBest) { const { C, UI } = w.__sim; C.clearDevices(); C.addDevice(id, UI.DEV[id]); w.__digBest.show(id); }
+        else if (w.__lungBest) { const [k, v] = LUNG[id], D = w.__sim.VS.dev, two = k === 'ctube' || k === 'needle'; Object.assign(D, { ett: null, trach: false, cvc: null, ngt: false, bronch: false, ctube: [0, 0], needle: [0, 0] }); if (two) D[k][v] = 1; else D[k] = v; w.__lungBest.show(two || k === 'ett' ? `${k}:${v}` : k); }
+      }, on: d => !!d.querySelector('.dvCap.on,#dbCap.on') || !!d.defaultView.DEVINFO,
+      shut(w, d) { press(d, '.dvCap.on [data-dv=x]'); press(d, '#dbCap.on [data-db=x]'); w.DEVINFO?.hide(); } },
+    // the heart simulator lets its devices grow in from the skin: "iabp-2" is step 2, and it holds there
+    ins: { name: 'Going in, 3D', ids: { heart: ['cvc-3', 'pacer-3', 'ppm-3', 'iabp-3', 'impella-3', 'ecmo-3', 'pleural-3', 'pdrain-3'].flatMap(x => [0, 1, 2, 3].map(i => x.slice(0, -1) + i)) },
+      go(w, ref, d) { const [id, i] = ref.split('-'); clearTimeout(w.__insT); if (w.__insK !== id || !d.querySelector('#dins')) { w.__heartBest(id); w.__insK = id; press(d, '.dvCap [data-dv=x0]'); } d.querySelector(`#dins [data-i="${i}"]`)?.click(); w.__insT = setTimeout(() => press(d, '#dins [data-a=play]'), 5000); },
+      shut(w, d) { clearTimeout(w.__insT); w.__insK = null; press(d, '#dins [data-a=x]'); press(d, '.dvCap.on [data-dv=x]'); } },
+  };
+  // insertion cutaway: [the device on the body, the simulator that has it, where it goes in and where it ends]
+  const V = 'vascular', H = 'heart', L = 'lungs', D = 'digestive', R = 'renal', B = 'brain-sim';
+  const LINE = 'ends where the superior vena cava meets the right atrium', GROIN = 'A long catheter (20 to 25 cm) enters the femoral vein in the groin, so that its tip reaches the inferior vena cava. The machine takes the blood out through one channel and gives it back through the other.';
+  window.LIVE_CUT = {
+    'c:ij': ['ij_cvc', V, `A soft catheter enters the internal jugular vein on the right side of the neck. It runs straight down and ${LINE}.`],
+    'c:ijdial': ['dial', V, `A thick catheter with two channels enters the internal jugular vein on the right side of the neck and ${LINE}. Up to 400 mL of blood leave and come back every minute.`],
+    'c:ijswan': ['swan', V, 'A long catheter with a small balloon at the tip enters the neck vein. The blood carries it through the right atrium, the right ventricle and the pulmonary valve into a branch of the pulmonary artery.'],
+    'c:ijpace': ['pacer', H, 'A thin wire enters a large vein and ends with its tip against the wall of the right ventricle. The box that sends the beats stays outside.'],
+    'c:sc': ['sc_cvc', V, `The needle passes under the collarbone into the subclavian vein. The catheter then turns down and ${LINE}. The top of the lung lies just behind the vein.`],
+    'c:fem': ['fem_cvc', V, 'The catheter enters the femoral vein just below the groin crease, on the inner side of the artery, and ends in the large vein of the pelvis or the belly.'],
+    'c:femdial': ['fem', R, GROIN], 'k:fem': ['fem', R, GROIN],
+    'c:ecmo': ['ecmo_vv', V, 'One thick tube takes dark blood from the large vein near the heart. The pump pushes it through an artificial lung, and the second tube gives it back bright red, into a vein again.'],
+    'c:ecmo+va': ['ecmo_va', V, 'One thick tube takes dark blood from the large vein near the heart. The pump pushes it through an artificial lung and back into the femoral artery, up against the stream that comes from the heart.'],
+    'c:art': ['art_rad', V, 'A short, thin catheter lies in the radial artery at the wrist. The ulnar artery on the other side keeps the hand supplied.'],
+    'c:artfem': ['art_fem', V, 'A longer catheter lies in the femoral artery in the groin and reaches up into the pelvis.'],
+    'c:sheath': ['sheath', V, 'A short, wide tube with a valve stays in the femoral artery. Catheters for the heart, the brain or the legs go through it.'],
+    'c:impella': ['impella', H, 'The pump goes in through the femoral artery, up the aorta and across the aortic valve. It takes blood out of the left ventricle and lets it go in the aorta.'],
+    'c:iabp': ['iabp', V, 'A long balloon goes up from the femoral artery. It lies in the aorta of the chest, below the branch to the left arm and above the arteries of the kidneys.'],
+    'c:picc': ['picc', V, `A thin line enters a vein on the inner side of the upper arm, runs past the shoulder and ${LINE}.`],
+    'c:io': ['io', V, 'A short steel needle goes through the flat inner side of the shin bone, just below the knee. What is given there passes from the marrow into the blood at once.'],
+    'c:chest': ['drainR', L, 'The tube enters between the ribs, in front of the middle of the armpit. It lies between the lung and the chest wall and points up, where air collects.'],
+    'c:chestfluid': ['drainR', L, 'The tube enters between the ribs, in front of the middle of the armpit. It lies between the lung and the chest wall. For blood and fluid the tip points down and back, where they collect.'],
+    'c:needle': ['needleR', L, 'A needle with a soft cannula goes in just over the upper edge of a rib. It lets the air out that presses on the lung and on the heart.'],
+    'c:pericard': ['pdrain', H, 'A thin drain enters below the breastbone and ends in the sac around the heart.'],
+    'c:para': ['para', D, 'The needle enters low on the left side of the belly, away from the artery in the belly wall, and ends in the free fluid.'],
+    'c:pacer': ['ppm', H, 'The battery with the electronics lies under the skin below the left collarbone. Its wires run through the vein to the right side of the heart.'],
+    'c:ett': ['ett', L, 'The tube goes through the mouth and between the vocal cords. Its tip ends 3 to 5 cm above the place where the windpipe divides.'],
+    'c:trach': ['trach', L, 'A short, curved tube enters the front of the neck between two rings of the windpipe, below the voice box.'],
+    'c:ng': ['ngt', L, 'A soft tube runs from the nose, behind the voice box, down the esophagus and ends in the stomach.'],
+    'c:minnesota': ['mtube', D, 'A tube with two balloons goes down the esophagus. The balloon in the stomach is pulled up against the veins that bleed.'],
+    'c:liverabs': ['ldrain', D, 'A thin drain with a curl at its end goes through the skin on the right side into the pus in the liver.'],
+    'c:chcy': ['chcy', D, 'A thin drain goes through the skin and a little liver into the gallbladder.'],
+    'c:pancdrain': ['pdrain', D, 'A drain goes through the skin of the flank into the collection beside the pancreas.'],
+    'c:evd': ['evd', B, 'A thin catheter goes through a small hole in the front of the skull. It ends in the fluid space in the middle of the brain, the ventricle, and drains into a chamber beside the bed.'],
+    'c:bolt': ['icp', B, 'A small bolt in the skull holds a hair-thin pressure sensor. Its tip lies in the white matter, not in a ventricle.'],
+    'k:foley': ['foley', R, 'The catheter follows the urethra, which bends twice in a man, through the prostate. The balloon holds it in the bladder.'],
+    'k:coude': ['coude', R, 'The catheter takes the same way as a straight one, but its tip bends upward and rides over a large prostate.'],
+    'k:cbi': ['cbi', R, 'A thick catheter with three channels: one lets saline in, one lets it out again, and one fills the balloon.'],
+    'k:spc': ['spc', R, 'The tube goes through the belly wall just above the pubic bone, straight into the bladder. The urethra stays free.'],
+    'k:nephR': ['nephR', R, 'A thin drain goes through the back, below the last rib, and curls up in the pelvis of the right kidney.'],
+    'k:stentR': ['stentR', R, 'A soft tube lies inside the ureter. One end curls in the kidney, the other in the bladder.'],
+    'k:hd': ['hd', R, 'The catheter enters the jugular vein in the neck. Its outer part runs under the skin of the chest before it comes out, and its tip lies in the right atrium.'],
+    'k:avf': ['avf', R, 'A vein in the arm is sewn to an artery. The fast blood makes the vein wide enough for two needles.'],
+    'k:pd': ['pd', R, 'A soft tube goes through the belly wall below the navel. Its coiled end lies at the lowest place of the belly.'] };
+  // treatments that are a device but have no cutaway, by their title
+  window.LIVE_TX = [[/defibrillat|cardioversion|\bshock \d+ J|pacing pads|transcutaneous pac/i, 'pads', H], [/\bTAVR\b|transcatheter valve/i, 'tavr', H], [/\bTEVAR\b/i, 'tevar', V], [/\bEVAR\b/i, 'evar', V], [/^(?!.*(draw|no fist)).*\btourniquet\b/i, 'tourniquet', V], [/pelvic binder/i, 'binder', V], [/\bREBOA\b/i, 'reboa', V],
+    [/\bTIPS\b(?!.*inside)/i, 'tips', D], [/ERCP.{0,12}stent/i, 'ercpstent', D], [/\bVP shunt|part of the shunt/i, 'vps', B], [/burr hole/i, 'sdd', B], [/carotid.{0,24}stent|stent \/ endarterectomy/i, 'stent_ica', V], [/\bCRRT\b/i, 'fem', R], [/hemodialysis|(urgent|daily|emergency) dialysis/i, 'hd', R]];
+  /** The device on the body that belongs to a treatment, as a picture for the player, or null. */
+  window.liveOf = (sim, title) => { const x = !/avoid|stop |instead of|next time|plan |remove|^inside /i.test(title) && window.LIVE_TX.find(([re]) => re.test(title)); return x ? { x: 'dev', n: x[1], ...(x[2] === sim ? {} : { sim: x[2] }) } : null; };
+  window.liveCut = (sim, ref) => { const x = window.LIVE_CUT[ref]; return x ? { x: 'dev', n: x[0], ...(x[1] === sim ? {} : { sim: x[1] }) } : null; };
+})();

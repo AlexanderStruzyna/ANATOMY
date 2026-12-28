@@ -151,7 +151,7 @@ function openCase(c, step) {
 A.openCase = openCase;
 // ---------------------------------------------------------------- step by step
 const PHC = {'-1': '#8fa3ae', 0: '#ef5a46', 1: '#f2a33a', 2: '#2bc4e0', 3: '#b48cf0', 4: '#4fcf86', 5: '#e7edf3'}, PHN = {'-1': 'The patient', 0: 'First minutes', 1: 'Resuscitation', 2: 'Find everything', 3: 'Definitive care', 4: 'Intensive care', 5: 'Outcome'};
-const tclock = t => t < 60 ? `${r0(t)} min` : `${Math.floor(t / 60)} h ${String(r0(t % 60)).padStart(2, '0')} min`;
+const tclock = t => { const m = r0(t); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`; };
 const dl = d => d && d.length ? `<div class="dl">${d.map(x => `<div class="${x.up ? 'up' : 'dn2'}"><span>${esc(x.n)}</span><b>${esc(x.a)}</b><s>→</s><b>${esc(x.b)}</b></div>`).join('')}</div>` : '';
 A.dl = dl;
 const rulesH = R => R && R.length ? `<p class="small" style="margin-top:8px">Systems acting on each other now:</p>${R.map(r => `<div class="rule" style="--c:${WB.SYS[r.a][2]}"><span class="ab">${WB.SYS[r.a][1]} ${esc(WB.SYS[r.a][0])} → ${WB.SYS[r.b][1]} ${esc(WB.SYS[r.b][0])}</span><b>${esc(r.n)}</b><p>${esc(r.txt)}</p><em>${esc(r.fix)}</em></div>`).join('')}` : '';
@@ -196,7 +196,7 @@ function go(i, now) {
     h += `<p class="small">${tclock(st.o.t)} after arrival${st.for && st.for.length ? ' · for ' + [...new Set(st.for)].map(pname).map(esc).join(', ') : ''}${Tx.wait ? ` · takes about ${Tx.wait} minutes` : ''}</p><p>${esc(Tx.txt)}</p>`;
     if (st.kind === 'tx' && MORE[st.id]) h += `<p class="more"><b>How:</b> ${esc(MORE[st.id][0])}</p><p class="more"><b>Watch for:</b> ${esc(MORE[st.id][1])}</p>`;
     if (st.kind === 'test' && READ[st.id]) h += `<details class="read" open><summary>How to read it</summary><p>${esc(READ[st.id])}</p></details>`;
-    if (st.why && st.why.length) h += `<p class="why"><b>Here:</b> ${[...new Set(st.why)].map(esc).join('; ')}.</p>`;
+    if (st.why && st.why.length) h += `<p class="why"><b>Here:</b> ${[...new Set(st.why)].map(esc).join('; ').replace(/([^.?!])$/, '$1.')}</p>`;
     if (st.note) h += `<div class="warn">${esc(st.note)}</div>`;
     if (st.warn && st.warn.length) h += `<div class="warn"><b>Because of this patient’s other problems:</b><ul>${st.warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>`;
     if (st.res && st.res.length) h += `<div class="res"><p class="small" style="margin:0 0 4px">In this patient:</p>${st.res.map(r => `<p><b>${esc(r.n)}:</b> ${esc(tidy(r.txt))}</p>`).join('')}</div>`; else if (st.kind === 'test') h += `<div class="res"><p>Nothing abnormal in this patient at this moment. A normal result still counts: it rules out what the test was done for.</p></div>`;
@@ -298,7 +298,7 @@ const Q = new URLSearchParams(location.search);
 if (BY[Q.get('case')]) openCase(BY[Q.get('case')], Math.max(0, (+Q.get('step') || 1) - 1)); else if (Q.get('build') && A.fromCode) { const c = A.fromCode(Q.get('build')); if (c) openCase(c); else tab('build'); } else { $('#nar').innerHTML = '<h2>One body, many problems</h2><p>A patient with a head injury, a broken thigh and a weak heart is not three patients. The blood that is lost, the fluid that is given, the oxygen and the pressure are shared by every organ.</p><p>Pick a case on the right, or build your own patient. The body is see-through at the start: tap any part to read what it does for the whole patient.</p>'; }
 window.__sen = {A, show, openCase, tab};
 // the travel bar up and down the body and double-tap on the skin (shared ../bodyctl.js)
-if (S) window.__simAd = {THREE, camera: S.cam, scene: S.scene, canvas: S.r.domElement, getY: () => S.ctl.target.y, range: () => [2, 164],
+if (S) window.__simAd = {THREE, camera: S.cam, stage: S, scene: S.scene, canvas: S.r.domElement, getY: () => S.ctl.target.y, range: () => [2, 164],
   shiftY(dy) { S.fly = null; S.user = true; S.cam.position.y += dy; S.ctl.target.y += dy; S.ctl.update(); markView(''); },
   isCover: o => o.userData.layer === 'skin', coverOff: () => { A.L.skin = 0; A.userL = true; drawLayers(); S.layers(A.L); return 'Skin'; }};
 // home page search and ?find= links (deeplink.js): the parts of the 3D body by name
