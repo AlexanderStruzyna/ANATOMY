@@ -3,7 +3,7 @@
   const call = async (method, body, path = 'people') => {
     try {
       const r = await fetch('/api/' + path, { method, headers: body ? { 'content-type': 'application/json' } : {}, body: body && JSON.stringify(body) });
-      if (r.status === 401) location.replace('/welcome/?next=/welcome/people');
+      if (r.status === 401) location.replace('/welcome/?next=/welcome/admin');
       const d = await r.json(); return r.ok ? d : { error: d.error || 'Something went wrong.' };
     } catch { return { error: 'No connection. Check your internet and try again.' }; }
   };

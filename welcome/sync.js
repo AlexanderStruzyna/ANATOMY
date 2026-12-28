@@ -94,7 +94,7 @@
   setTimeout(() => fetch('/api/me').then(r => { if (r.status === 401) location.reload(); }).catch(() => {}), 4000);   // keeps the sign-in alive; signed out elsewhere: back to the welcome page
   window.ANATOMY_SYNC = send;
 
-  // 3. on the front page: Classes beside the title, on the right. Admins also get the page with organizations and people.
+  // 3. on the front page: Classes beside the title, on the right. Only EVBOhealth admins also get the way to their admin page, and only here: the class pages have no link to it.
   if (location.pathname === '/' || location.pathname === '/index.html') document.addEventListener('DOMContentLoaded', () => {
     const h1 = document.querySelector('main h1'); if (!h1) return;
     const css = document.createElement('style'), row = document.createElement('div'), nav = document.createElement('nav');
@@ -102,7 +102,7 @@
       + '#titlerow a{display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box;padding:0 16px;border-radius:10px;border:1px solid #e8e8e8;background:#000;color:#fff;text-decoration:none;font-weight:600;font-size:15px}'
       + '#titlerow a:hover,#titlerow a:focus-visible,#titlerow a:active{border-color:#5cc8de}@media(max-width:760px){#titlerow{margin-top:26px}}';   // narrow: below the Simulators button in the corner
     document.head.append(css); row.id = 'titlerow'; nav.setAttribute('aria-label', 'Classes');
-    for (const [t, h] of [['Classes', '/welcome/classes'], ...(me.dataset.role === 'admin' ? [['Organization', '/welcome/organization']] : [])]) {
+    for (const [t, h] of [['Classes', '/welcome/classes'], ...(me.dataset.role === 'admin' ? [['EVBOhealth admin', '/welcome/admin']] : [])]) {
       const a = document.createElement('a'); a.href = h; a.textContent = t; nav.append(a);
     }
     h1.replaceWith(row); row.append(h1, nav);
