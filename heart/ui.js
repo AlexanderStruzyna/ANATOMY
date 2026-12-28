@@ -1,6 +1,6 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=563';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=610';
 import * as LES from './lesion3d.js?v=563';
-import * as __C from './core.js?v=563'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import * as __C from './core.js?v=610'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=601';
 import {RX, DX} from './explain.js?v=384';
 import {SCEN, GROUPS} from './scen.js?v=582';
@@ -11,7 +11,8 @@ const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).joi
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm, PT[id]]) : ''; };
 import * as EX from './extras.js?v=563';
 import * as DV2 from './devices2.js?v=563';
-import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=563';
+import {addOutline, outlineFrame} from './devoutline.js?v=610';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=610';
 import * as FLOW from './flow.js?v=563';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=605';
 import {IMG} from './images.js?v=477';
@@ -92,7 +93,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=563').then(m => m.on('error', showErr));
+import('./core.js?v=610').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -102,7 +103,7 @@ import('./core.js?v=563').then(m => m.on('error', showErr));
   $('#load').remove();
   mon = new Monitor($('#mon'), eng);
   buildLive12(); buildViews(); buildTools(); buildBig(); buildCases(); buildRhythms(); buildExplore(); buildMeds(); buildDevices(); buildChallenge(); buildAbout();
-  initDevBest({show:k => { if (!devShown.has(k) && !(lastState?.dev || []).includes(k)) showDevice(k, true); highlightDevice(k); }, see:v => toggleSee(v), syncLayers:() => syncLayerUI(), glow:o => glow(o), name:k => DEVNAME[k] || k}); qtxRender();
+  initDevBest({show:k => { if (!devShown.has(k) && !(lastState?.dev || []).includes(k)) showDevice(k, true); highlightDevice(k); }, see:v => toggleSee(v), syncLayers:() => syncLayerUI(), name:k => DEVNAME[k] || k}); qtxRender();
   LEADS.forEach(l => $('#lead').append(el('option', {value:l}, l))); $('#lead').value = 'II';
   $('#lead').onchange = () => { mon.lead = $('#lead').value; mon.resize(); };
   const mm = $('#monmode'), setMon = m => { if (!['full', 'ecg', 'num'].includes(m)) m = 'full'; mm.value = m; document.body.classList.toggle('mon-ecg', m === 'ecg'); document.body.classList.toggle('mon-num', m === 'num'); mon.setMode(m); try { localStorage.setItem('heart.monmode', m); } catch (e) {} };
@@ -147,7 +148,7 @@ import('./core.js?v=563').then(m => m.on('error', showErr));
   mon.measure(); requestAnimationFrame(loop);
   LES.build(cutDefs()['4ch']); setTimeout(warm, 1500);
   // nerves, outer vessels and lymph nodes around the heart stay out of cutaways and case views (their switch brings them back)
-  window.__X3D.hideGroups = g => S.cut.on || walking() ? ['nerve', 'ves'] : cur && cur.id !== 'normal' ? ['nerve', 'ves'].filter(k => g[k] !== true) : null;
+  window.__X3D.hideGroups = g => S.quiet ? window.MORE3D.groups.map(x => x.id) : S.cut.on || walking() ? ['nerve', 'ves'] : cur && cur.id !== 'normal' ? ['nerve', 'ves'].filter(k => g[k] !== true) : null;
   window.__ex = EX; window.__sim = {runState:(st, first) => { applyState(Object.assign({st:null, mods:{}, vis:{}, dev:[], layers:{}, show:{}, lead:'II'}, st), first); target.qa = 0; target.qv = 0; hdTable(); }, restoreCase:() => { if (!cur) return; const st = stateOf(cur, curTx); applyState(st); hdTable(st); }, dropFocus:() => { clearFocus(); closePick(); $('#explain')?.classList.remove('on'); }, get curTx() { return curTx; }, setCond:v => { S.layer.cond = v; EX.showCond(v); syncLayerUI(); }, showLayer:k => { S.layer[k] = true; applyVis(); syncLayerUI(); }, callouts, caption, walkSync:v => { walkSync = v; if (v) $('#explain')?.classList.remove('on'); }, LES, snap, goPart:n => goPart(n), restore, shock, FLOW, flowLook, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, makeDrag, explain, mon,
     study:id => STUDY[id], showStage:i => showStage(i), setFlow:on => setFlow(on, true), zoomAt:k => zoomAt(k), focusKey:() => PEARL.case[cur?.id]?.focus, focusOn:(k, l, quiet) => focusOn(k, l, true, quiet),
     get st() { return lastState; }, get cur() { return cur; }, get vit() { return dripVit || medVit || lastState?.vit; }, get paOn() { return paOn; }, removePA:() => { paOn = false; showAllDev(lastState?.dev || []); mon.paMode = null; mon.resize(); }, step:(n, live) => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); if (live) { const mm = eng.mech(eng.t); mm.sys = mm.open > 0; flowStep(1 / 60, mm); } } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
@@ -327,7 +328,7 @@ function buildCases() {
 // a new patient starts clean: nothing from the last case (blood flow, extra devices, a PA catheter, pacing, a picked part,
 // focus rings, open menus or an old picture) is carried over to sit on top of the new heart
 function clearForNewCase() {
-  pmClose(); setFlow(false, true);
+  pmClose(); setFlow(false, true); devExit();
   devShown.clear(); document.querySelectorAll('[data-dev]').forEach(b => b.setAttribute('aria-pressed', 'false'));
   paOn = false; mon.paMode = null; const pw = $('#pawhere'); if (pw) pw.textContent = '';
   S.iso = null; S.picked = null; closePick();
@@ -697,38 +698,25 @@ function shock(J) {
 }
 
 // ---------------------------------------------------------------- device visibility: bright x-ray outlines, highlight on tap
-// each lead or device gets a colour; a ghost copy is drawn on top of the heart so it shows through the walls
+// each lead or device has an outline colour; devoutline.js draws the outline and shows the device in its own colour through the walls
 const DCOL = {pa:0xffd84a, pacer:0x4ad8ff, cvc:0xc08bff, iabp:0xff8a3d, impella:0x5cff9d, tavr:0xd0d8ff, pcent:0xffffff, chest:0xff6b6b, pleural:0xffa06b,
   pdrain:0xfff27a, epi:0x6be0ff, ecmo:0xff5ad1, lvad:0x9dff5a, icd:0xffe14a, pads:0xffffff, ppm:0x3ad7ff, cabg:0xff7ab0, swires:0xe0e0e0, cpb:0xff5a5a};
 // colour individual leads where a device has several (atrial orange, RV cyan, LV green)
 const LEADCOL = {ppm:{2:0xffa53a, 3:0x3ad7ff}, icd:{1:0x3ad7ff, 2:0xffe14a, 3:0x5cff7a}, epi:{0:0xffa53a, 1:0xffa53a, 2:0x3ad7ff, 3:0x3ad7ff}};
-const ghosts = [];
-function devObj(k) { const o = EX.OV[k]; return o?.isObject3D ? o : o?.g?.isObject3D ? o.g : null; }
+function devObj(k) { const o = EX.OV[k === 'impella' ? 'imp' : k]; return o?.isObject3D ? o : o?.g?.isObject3D ? o.g : null; }
 function decorateDevices() {
   for (const [k, col] of Object.entries(DCOL)) {
-    if (k === 'pads') continue;
     const g = devObj(k); if (!g) continue; g.userData.key = k;
-    const meshes = []; g.traverse(o => { if (o.isMesh && o.userData.name) meshes.push(o); });
-    const idx = meshes.map(m => g.children.indexOf(m));
-    meshes.forEach((m, i) => {
-      const c = LEADCOL[k]?.[idx[i]] ?? col;
-      const gm = new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:0.6, depthTest:false, depthWrite:false, toneMapped:false, clippingPlanes:window.__X3D?.clip || null});
-      gm.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed += normal * 0.05;'); };
-      const gh = new THREE.Mesh(m.geometry, gm); gh.renderOrder = 22; gh.raycast = () => {}; gh.userData = {ghost:true, base:0.4};
-      gh.position.copy(m.position); gh.quaternion.copy(m.quaternion); gh.scale.copy(m.scale);
-      (m.parent || g).add(gh); ghosts.push({gh, g, k, col:c, m});
-      if (m.material?.emissive) { m.material = m.material.clone(); m.material.emissive = new THREE.Color(c); m.material.emissiveIntensity = 0.25; }
-    });
+    addOutline(k, g, m => LEADCOL[k]?.[g.children.indexOf(m)] ?? col);
   }
 }
 try { window.__hlOff = localStorage.getItem('hl:off') === '1'; } catch (e) {}
 let hiDev = null, hiUntil = 0;
 function highlightDevice(k) { hiDev = k; hiUntil = performance.now() + 6000; }
 function ghostFrame() {
-  const now = performance.now(), pulse = 0.5 + 0.5 * Math.sin(now / 160);
-  if (hiDev && now > hiUntil) hiDev = null;
-  const off = !!window.__hlOff;   // Highlights switched off: devices look like themselves (no colour ghost through the walls, no tint)
-  for (const x of ghosts) { x.gh.visible = !off; if (x.m?.material?.emissive) x.m.material.emissiveIntensity = off ? 0 : 0.25; if (!off) x.gh.material.opacity = x.k === hiDev ? 0.6 + 0.4 * pulse : hiDev ? 0.2 : 0.6; }
+  if (hiDev && performance.now() > hiUntil) hiDev = null;
+  // a tapped device gets the shared selection outline instead of its own, so there are never two rings
+  outlineFrame({framed:S.quiet || null, hi:hiDev, tapped:GLOW?.selected ? selDev : null, off:!!window.__hlOff, see:S.see});
 }
 // floating device menu over the heart: quick on/off for every device, with colour swatches
 function buildDevMenu() {
@@ -743,7 +731,7 @@ function buildDevMenu() {
     if (['iabp', 'impella'].includes(k) && lastState) eng.dev = {iabp:lastState.dev.includes('iabp'), impella:lastState.dev.includes('impella')};
     if (on) { if (!S.see && !['chest', 'pleural', 'pads', 'swires', 'epi'].includes(k)) toggleSee(true); highlightDevice(k); explain({title:t, what:DX[k]?.what || DEVTXT[k] || '', pearls:PEARL.dev[k]?.tid, sugg:{see:true, focus:k === 'ppm' ? 'ppmV' : k, focusLabel:t, label:t.toLowerCase()}}); if (hasBest(k)) setTimeout(() => devBest(k), 60); } else devExit();
   }}}, el('i', {class:'sw', style:'background:#' + (DCOL[k] ?? 0xffffff).toString(16).padStart(6, '0')}), t));
-  box.append(el('div', {class:'eb'}, el('p', {class:'small'}, 'Tap to show or hide. Devices glow through the heart wall in their color; tap one on the heart to highlight it. Pacemaker leads: atrial orange, RV cyan, LV green.'), grid));
+  box.append(el('div', {class:'eb'}, el('p', {class:'small'}, 'Tap to show or hide. Each device keeps its real color and has a glowing outline, also where it runs inside the heart. Tap one here and the anatomy around it fades back. Pacemaker lead outlines: atrial orange, RV cyan, LV green.'), grid));
   document.body.append(box); makeDrag(box, box.querySelector('.eh'));
   return box;
 }
@@ -1229,8 +1217,8 @@ function keepPickIn() {
   box.style.left = L + 'px'; box.style.top = T + 'px';
 }
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
-let GLOW = null; const wallSub = new Map();
-function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
+let GLOW = null, selDev = null; const wallSub = new Map();
+function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; selDev = null; if (x) GLOW.show(x, o); else GLOW.clear(); }
 function chamberGeo(g, ch) {   // just one chamber of the wall mesh (faces whose chamber tag matches), sharing the wall's buffers
   const key = g.uuid + ch; if (wallSub.has(key)) return wallSub.get(key);
   const aw = g.attributes.aw, ix = g.index ? g.index.array : null, n = ix ? ix.length : g.attributes.position.count, out = [];
@@ -1249,7 +1237,7 @@ function doPick(x, y) {
   if (box.style.display === 'block' && box.dataset.part === partKey) { closePick(); return; }
   box.dataset.part = partKey; S.picked = u.id;
   if (u.cat === 'wall' && o.geometry.attributes.aw) glow([[o, chamberGeo(o.geometry, Math.round(o.geometry.attributes.aw.getX(h.face.a) * 255))]], {rim:'back', xray:0.06});   // a calm glow: the see-through layer drew the chamber's inner ridges as a flickering speckle
-  else if (u.cat === 'dev') { let g = o; while (g && !g.userData.key) g = g.parent; glow(g || o); }
+  else if (u.cat === 'dev') { let g = o; while (g && !g.userData.key) g = g.parent; const k = g?.userData.key; glow(g || o, k ? {color:DCOL[k]} : undefined); selDev = k || null; }
   else if (u.cat === 'node') glow(o, {rim:'both', xray:0.35, basic:true});
   else if (u.cat === 'avx') glow(S.meshes.filter(m => m.userData.cat === 'avx'), {rim:'both', xray:0.35});
   else glow(o);

@@ -1,6 +1,6 @@
 // What a rhythm looks like on the 3D heart, for the EKG section (ekg.js): where each beat starts, the re-entry loop it runs in,
 // where it is blocked, and a wave of light that crosses the muscle with every P wave and QRS.
-import {THREE, S, U, get, project} from './core.js?v=563';
+import {THREE, S, U, get, project} from './core.js?v=610';
 import {EXTRA, PACED} from './rhythm.js?v=601';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);

@@ -3,7 +3,7 @@
 // chest tubes, sternum for wires and drains, the aorta for IABP and ECMO, the subclavian vein for pacemaker leads), a
 // see-through rib cage is drawn round the chest devices, short labels mark the entry, route and tip, and beads move
 // along cannulas and drains to show which way blood or fluid runs.
-import {THREE, S, get, flyTo, project, applyVis} from './core.js?v=563';
+import {THREE, S, get, flyTo, project, applyVis} from './core.js?v=610';
 import {OV} from './extras.js?v=563';
 import {insertDevice, stopInsert, hasInsert} from './devins.js?v=563';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -27,7 +27,7 @@ const SPEC = {
   pacer:{dir:[-0.2, 0.1, 1], fit:[V(-5, -4, -1), V(4, 13, 3)], layers:{great:1}, lab:() => [['Through the tricuspid valve', L('TV')], ['Lead tip at the RV apex', L('cRV').add(V(1.5, -1.5, 0.5))], ['Superior vena cava', V(-3.6, 7, -0.6)]], note:'Each spike should give a QRS and a pulse (capture)'},
   imp:{dir:[-0.25, 0.1, 1], fit:[V(-2, -4, -1), V(5, 7, 2)], lab:() => [['Inlet in the left ventricle', L('cLV')], ['Crosses the aortic valve', L('AV')], ['Outlet in the ascending aorta', V(-0.6, 4.5, 0.6)]], note:'Pulls blood from the LV and pushes it into the aorta', beads:'imp'},
   tavr:{dir:[-0.3, 0.2, 1], fit:[V(-4, -1, -2), V(2, 5, 2)], lab:() => [['New valve expanded inside the old calcified valve', L('AV')], ['Ascending aorta', V(-0.6, 4.5, 0.6)], ['Coronary ostia must stay open', V(-0.6, 2.6, 1.6)]]},
-  cabg:{dir:[0.2, 0.15, 1], fit:[V(-5, -4, -1), V(6, 11, 6)], lab:() => [['LIMA to LAD (artery, best long-term)', V(2.5, 0, 4.5)], ['Vein grafts from the aorta', V(-1, 5, 2.5)], ['Right coronary graft', V(-4, -1, 3)]]},
+  cabg:{keep:['cor'], dir:[0.2, 0.15, 1], fit:[V(-5, -4, -1), V(6, 11, 6)], lab:() => [['LIMA to LAD (artery, best long-term)', V(2.5, 0, 4.5)], ['Vein grafts from the aorta', V(-1, 5, 2.5)], ['Right coronary graft', V(-4, -1, 3)]]},
   swires:{dir:[0.25, 0.1, 1], ribs:1, fit:[V(-6, -5, 2), V(3, 7, 9)], layers:{medi:1}, lab:() => [['Steel wires through the sternum', V(-2, 1, 8.3)], ['Sternum (median sternotomy)', V(-2, 5, 8.4)]]},
   cpb:{dir:[0, 0.1, 1], fit:[V(-5, -5, -1), V(4, 12, 11)], layers:{great:1}, lab:() => [['Aortic cannula (oxygenated blood in)', V(-0.6, 6, 1.5)], ['Venous cannula in the right atrium', L('cRA')], ['Cross-clamp', V(-0.6, 5, 1)], ['Cardioplegia line', V(-0.8, 3.5, 2)]], note:'Venous blood drains to the machine, is oxygenated and returns to the aorta', beads:'cpb'},
 };
@@ -57,13 +57,13 @@ function beads(k) {
   beadsG = new THREE.Group(); beadsG.userData.list = [];
   o.updateMatrixWorld(true);
   o.traverse(m => {
-    if (!m.isMesh || m.geometry?.type !== 'TubeGeometry' || !m.geometry.parameters?.path) return;
+    if (!m.isMesh || m.userData.ghost || m.geometry?.type !== 'TubeGeometry' || !m.geometry.parameters?.path) return;
     const path = m.geometry.parameters.path, len = path.getLength(); if (len < 2) return;
     const red = (m.material?.color?.r ?? 0) > 0.6 && (m.material?.color?.g ?? 0) < 0.5, blue = (m.material?.color?.b ?? 0) > 0.6 && (m.material?.color?.r ?? 0) < 0.4;
     const col = red ? 0xff5040 : blue ? 0x7090ff : k === 'pleural' ? 0xe8f4ff : k === 'chest' || k === 'pdrain' ? 0xd04040 : 0x9fe8ff;
     // drains run out (from the tip end at path start), cannulas: blue drains out, red returns in
     const dir = ['pleural', 'chest', 'pdrain'].includes(k) ? -1 : blue ? -1 : 1;
-    const geo = new THREE.SphereGeometry(Math.max(0.12, (m.geometry.parameters.radius || 0.2) * 0.8), 8, 6), mat = new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:0.95, depthTest:false});
+    const geo = new THREE.SphereGeometry(Math.max(0.12, (m.geometry.parameters.radius || 0.2) * 0.6), 8, 6), mat = new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:0.95, depthTest:false});
     const n = Math.max(6, Math.min(26, Math.round(len * 0.9)));
     for (let i = 0; i < n; i++) { const b = new THREE.Mesh(geo, mat); b.renderOrder = 40; b.userData.u = i / n; beadsG.add(b); beadsG.userData.list.push({b, path, m, dir, sp:3.2 / len}); }
   });
@@ -88,19 +88,20 @@ export function initDevBest(hooks) { H = hooks; window.__heartBest = k => { devB
 export function hasBest(k) { return !!SPEC[k]; }
 export function devBest(k) {
   const s = SPEC[k]; if (!s) return false;
+  if (DVW?.active) DVW.exit(true);   // put the last device's layers back first, or its exit would undo what this one switches on
   H.show?.(k);
   if (!saved) saved = {layer:{...S.layer}, see:S.see};
   for (const [l, v] of Object.entries(s.layers || {})) S.layer[l] = !!v;
   if (!['chest', 'pleural', 'pads', 'swires', 'epi', 'lvad', 'cabg'].includes(k)) H.see?.(true);
+  S.quiet = OVK[k] || k; S.quietKeep = s.keep || []; if (S.quiet === 'imp') S.quiet = 'impella';
   applyVis(); H.syncLayers?.();
   const r = ribs(); r.visible = !!s.ribs;
   const b = box(k), pts = [...HEART, ...(s.fit || [])]; if (b) pts.push(b.min, b.max);
   beads(s.beads ? k : null);
-  H.glow?.(obj(k));
   const ins = () => insertDevice(k, obj(k), {relabel:l => dv().relabel(l), end:() => { dv().relabel(s.lab()); dv().fit(pts, s.dir, H.card?.()); }});
   dv().show({key:k, title:H.name?.(k) || k, note:s.note || '', fit:pts, dir:s.dir, labels:s.lab(), card:H.card?.(), extra:hasInsert(k) ? [{t:'▶ How it goes in', fn:ins}] : [],
-    onExit:() => { stopInsert(); if (r) r.visible = false; if (beadsG) { beadsG.parent?.remove(beadsG); beadsG = null; } H.glow?.(null);
-      if (saved) { Object.assign(S.layer, saved.layer); H.see?.(saved.see); applyVis(); H.syncLayers?.(); saved = null; } }});
+    onExit:() => { stopInsert(); if (r) r.visible = false; if (beadsG) { beadsG.parent?.remove(beadsG); beadsG = null; } S.quiet = null;
+      if (saved) { Object.assign(S.layer, saved.layer); H.see?.(saved.see); saved = null; } applyVis(); H.syncLayers?.(); }});
   return true;
 }
 export function devExit() { DVW?.exit(true); }
