@@ -94,16 +94,17 @@
   setTimeout(() => fetch('/api/me').then(r => { if (r.status === 401) location.reload(); }).catch(() => {}), 4000);   // keeps the sign-in alive; signed out elsewhere: back to the welcome page
   window.ANATOMY_SYNC = send;
 
-  // 3. a way to the class modules and the account page from the home page
+  // 3. on the front page: Classes beside the title, on the right. Admins also get the page with organizations and people.
   if (location.pathname === '/' || location.pathname === '/index.html') document.addEventListener('DOMContentLoaded', () => {
-    const main = document.querySelector('main'); if (!main) return;
-    const nav = document.createElement('nav'); nav.setAttribute('aria-label', 'Account');
-    nav.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px';
-    for (const [t, h] of [['Classes', '/welcome/classes'], ...(me.dataset.role === 'admin' ? [['People', '/welcome/people']] : []), ['Account', '/welcome/account']]) {
-      const a = document.createElement('a'); a.href = h; a.textContent = t;
-      a.style.cssText = 'display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid #e8e8e8;background:#000;color:#fff;text-decoration:none;font-weight:600;font-size:15px';
-      nav.append(a);
+    const h1 = document.querySelector('main h1'); if (!h1) return;
+    const css = document.createElement('style'), row = document.createElement('div'), nav = document.createElement('nav');
+    css.textContent = '#titlerow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px;margin:0 0 8px}#titlerow h1{margin:0}#titlerow nav{display:flex;flex-wrap:wrap;gap:8px}'
+      + '#titlerow a{display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box;padding:0 16px;border-radius:10px;border:1px solid #e8e8e8;background:#000;color:#fff;text-decoration:none;font-weight:600;font-size:15px}'
+      + '#titlerow a:hover,#titlerow a:focus-visible,#titlerow a:active{border-color:#5cc8de}@media(max-width:760px){#titlerow{margin-top:26px}}';   // narrow: below the Simulators button in the corner
+    document.head.append(css); row.id = 'titlerow'; nav.setAttribute('aria-label', 'Classes');
+    for (const [t, h] of [['Classes', '/welcome/classes'], ...(me.dataset.role === 'admin' ? [['Organization', '/welcome/organization']] : [])]) {
+      const a = document.createElement('a'); a.href = h; a.textContent = t; nav.append(a);
     }
-    main.prepend(nav);
+    h1.replaceWith(row); row.append(h1, nav);
   });
 })();

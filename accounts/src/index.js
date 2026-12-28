@@ -50,6 +50,7 @@ async function handle(request) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return say('Not allowed.', 405);
 
   const wantsPage = request.headers.get('sec-fetch-mode') === 'navigate' || (request.headers.get('accept') || '').includes('text/html');
+  if (path === '/school' || path.startsWith('/school/')) return new Response(null, { status: 301, headers: { location: '/institution/' + path.slice(8) + url.search } });   // the old name of that folder
   if (OPEN.has(path)) {
     const u = path === '/welcome/' && await session(request); if (u) return go(await home(u));
     return open(await env.ASSETS.fetch(request), path);
@@ -64,7 +65,9 @@ async function handle(request) {
   if (path === '/' && !url.search && /^(none|same-site|cross-site)$/.test(request.headers.get('sec-fetch-site')) && request.headers.get('cache-control') !== 'max-age=0') {   // max-age=0: a reload
     const h = await home(me); if (h !== '/') return go(h);
   }
-  if (/^\/welcome\/people(\.html)?\/?$/.test(path) && me.role !== 'admin') return go('/');
+  // one Organization page for everyone: admins get the one with all organizations and people
+  if (/^\/welcome\/(organization|account)(\.html)?\/?$/.test(path) && (me.role === 'admin' || path.includes('account'))) return go(me.role === 'admin' ? '/welcome/people' : '/welcome/organization');
+  if (/^\/welcome\/people(\.html)?\/?$/.test(path) && me.role !== 'admin') return go('/welcome/organization');
   if (/^\/welcome\/(results|builder)(\.html)?\/?$/.test(path) && !await isStaff(me)) return go('/welcome/classes');
   return page(request, me);
 }
@@ -93,12 +96,12 @@ async function page(request, me) {
   }
   res.headers.set('cache-control', 'private, no-cache');
   if (own) res.headers.set('content-security-policy', CSP);
-  if (!res.body || res.status !== 200 || (own && !/\/account(\.html)?$/.test(new URL(request.url).pathname))) return res;
+  if (!res.body || res.status !== 200 || (own && !/\/(organization|people)(\.html)?$/.test(new URL(request.url).pathname))) return res;
   const { rev } = await env.DB.prepare('SELECT COALESCE(MAX(rev), 0) AS rev FROM progress WHERE userId = ?').bind(me.id).first();
   res.headers.delete('etag'); res.headers.delete('content-length');
   // a page opened as a step of a class module also gets the script that counts time on it (see welcome/track.js)
-  const tag = `<script src="/welcome/sync.js?v=6" data-u="${encodeURIComponent(me.id)}" data-rev="${rev}" data-role="${me.role === 'admin' ? 'admin' : 'member'}"></script>`
-    + (!own && WORK.test(new URL(request.url).searchParams.get('work') || '') ? '<script src="/welcome/track.js?v=1"></script>' : '');
+  const tag = `<script src="/welcome/sync.js?v=7" data-u="${encodeURIComponent(me.id)}" data-rev="${rev}" data-role="${me.role === 'admin' ? 'admin' : 'member'}"></script>`
+    + (!own && WORK.test(new URL(request.url).searchParams.get('work') || '') ? '<script src="/welcome/track.js?v=2"></script>' : '');
   return new Response(addToHead(res.body, tag), res);
 }
 
@@ -197,7 +200,7 @@ async function api(request, url, path) {
     const over = await ended(user);
     if (over) {
       await env.DB.prepare('DELETE FROM session WHERE userId = ?').bind(user.id).run();
-      return say(`Access for ${over} has ended. Ask your school or workplace, or write to support@evbohealth.com.`, 403);
+      return say(`Access for ${over} has ended. Ask your institution, or write to support@evbohealth.com.`, 403);
     }
     const res = json({ ok: true, home: await home(user) });
     for (const c of r.headers.getSetCookie()) res.headers.append('set-cookie', c);
@@ -217,9 +220,17 @@ async function api(request, url, path) {
     case 'GET /api/me': {
       // the only place a session is extended, so people who keep using the site stay signed in
       const s = await auth().api.getSession({ headers: request.headers, asResponse: true });
-      const res = json({ email: me.email, role: me.role, staff: await isStaff(me) });
+      const u = await env.DB.prepare('SELECT u.name, u.studentId, o.name AS orgName, o.endsOn FROM user u LEFT JOIN organization o ON o.id = u.orgId WHERE u.id = ?').bind(me.id).first();
+      const res = json({ email: me.email, role: me.role, staff: await isStaff(me), name: u.name, studentId: u.studentId, org: u.orgName === null ? null : { name: u.orgName, endsOn: u.endsOn } });
       for (const c of s.headers.getSetCookie()) res.headers.append('set-cookie', c);
       return res;
+    }
+    case 'PATCH /api/me': {
+      const line = (v, max) => typeof v === 'string' && v.length <= max * 4 ? v.replace(/[\p{C}\s]+/gu, ' ').trim() : null;
+      const name = line(body.name, 100), studentId = line(body.studentId, 40);
+      if (name === null || studentId === null || name.length > 100 || studentId.length > 40) return say('Use up to 100 letters for the name and 40 for the ID.', 400);
+      await env.DB.prepare('UPDATE user SET name = ?, studentId = ?, updatedAt = ? WHERE id = ?').bind(name, studentId, new Date().toISOString(), me.id).run();
+      return json({ name, studentId });
     }
     case 'DELETE /api/me':
       if (me.role === 'admin') return say('An admin account can only be removed by another admin.', 409);
@@ -239,7 +250,7 @@ async function api(request, url, path) {
     switch (route) {
       case 'GET /api/people': {
         const [people, orgs] = await env.DB.batch([
-          env.DB.prepare('SELECT id, email, role, orgId, instructor, createdAt, lastSignIn FROM user ORDER BY email'),
+          env.DB.prepare('SELECT id, email, name, studentId, role, orgId, instructor, createdAt, lastSignIn FROM user ORDER BY email'),
           env.DB.prepare('SELECT id, name, seats, endsOn FROM organization ORDER BY name'),
         ]);
         return json({ me: me.id, people: people.results, orgs: orgs.results });

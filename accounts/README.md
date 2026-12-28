@@ -5,17 +5,17 @@ page and sign-in instead of Cloudflare Access.
 
 - `src/index.js` checks every request. Signed out: only the exact addresses in `OPEN`. Add a file there only if anyone may see it.
 - `src/auth.js` signs people in with a 6-digit code by email (Better Auth, hashed codes, 10 minutes, 3 tries). Only emails on the list get one.
-- `../welcome/` has the pages: welcome, account, people (admins) and `sync.js`, which saves study progress to the account.
+- `../welcome/` has the pages: welcome, organization (institution, name, ID, sign-out), people (the admins' organization page) and `sync.js`, which saves study progress to the account.
   `src/index.js` adds `sync.js` to each simulator page, so the simulators need no changes. What is saved: `SAVED` in both files.
-- Organizations (schools, workplaces) have a name, seats and a last day of access, all set on the people page. `ended()` in
+- Organizations (institutions) have a name, seats and a last day of access, all set on the people page. `ended()` in
   `src/index.js` keeps their people out after that day; nothing is erased. Only an empty organization can be removed.
 - Classes (`src/classes.js`, pages `classes`, `quiz`, `results`, `builder` in `../welcome/`, shared `cls.js` and `class.css`):
   an organization is one class. An instructor (set on the people page; admins count for every organization) builds modules for
-  it: ordered steps that open a school case, a simulator, one simulator case, or a quiz of 10, 20 or 30 questions from a
+  it: ordered steps that open a case with questions, a simulator, one simulator case, or a quiz of 10, 20 or 30 questions from a
   simulator's `qx.js`. Everyone in the organization sees its modules on the Classes page.
   - A step opens with `work=<module>.<step>` in its address. For simulator and case pages `src/index.js` then adds
     `../welcome/track.js`, which counts time in use (pauses after 2 idle minutes) and reports it to `POST /api/step`.
-    `../school/case.js` and `quiz.js` call `ANATOMY_STEP.done()` with the score and the first answer to each question.
+    `../institution/case.js` and `quiz.js` call `ANATOMY_STEP.done()` with the score and the first answer to each question.
     Only the first finish of a step is kept. With `preview=1` ("Preview as a learner") nothing is sent.
   - Suggested modules (`../welcome/suggest.js`): ready-made modules for all 14 body systems, added from the Build modules page as
     they are or after changes. They are copied into the class, so later edits to that file do not touch modules already added.

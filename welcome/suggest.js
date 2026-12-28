@@ -1,6 +1,6 @@
 // Ready-made modules for each body system. Instructors add them on the Build modules page, as they are or changed first.
 // Each line: [name, goal, steps]. Steps, in order: "sim" = explore the simulator, "@id" = a case with questions from
-// school/cases.js, "q10"/"q20"/"q30" = practice quiz from that simulator's questions, anything else = the id of a case in
+// institution/cases.js, "q10"/"q20"/"q30" = practice quiz from that simulator's questions, anything else = the id of a case in
 // that simulator (caseindex.js). accounts/test/site.mjs checks that every id exists.
 window.SUGGESTED = {
   heart: [

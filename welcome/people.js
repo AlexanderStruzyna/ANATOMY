@@ -39,12 +39,12 @@
   }
   function draw() {
     const q = $('#find').value.trim().toLowerCase(), only = $('#only').value;
-    const rows = D.people.filter(p => p.email.includes(q) && (only === '*' || (p.orgId || '') === only));
+    const rows = D.people.filter(p => [p.email, p.name, p.studentId].some(t => t.toLowerCase().includes(q)) && (only === '*' || (p.orgId || '') === only));
     $('#count').textContent = rows.length === 1 ? '1 person' : rows.length + ' people';
     $('#list').replaceChildren(...rows.map(p => {
       const li = el('li'), who = el('div'), row = el('div', '', 'row');
       const s = el('small', (p.role === 'admin' ? 'Admin. ' : '') + (p.instructor ? 'Instructor. ' : '') + (p.lastSignIn ? 'Last signed in ' + day(p.lastSignIn) : 'Has not signed in yet'));
-      who.append(el('b', p.email), s); li.append(who, row);
+      who.append(el('b', p.name || p.email), ...(p.name || p.studentId ? [el('small', [p.name && p.email, p.studentId && 'ID ' + p.studentId].filter(Boolean).join(' · '))] : []), s); li.append(who, row);
       if (D.orgs.length) {
         const o = el('select'); o.setAttribute('aria-label', 'Organization of ' + p.email); options(o, [['', 'No organization']], p.orgId || '');
         o.onchange = async () => { o.disabled = true; err('#perr', (await call('PATCH', { id: p.id, orgId: o.value || null })).error); load(); };

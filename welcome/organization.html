@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="welcome.css?v=5">
+<title>Organization · Anatomy+</title>
+<script src="organization.js?v=1" defer></script>
+</head>
+<body class="light">
+<header class="top"><a class="brand" href="/"><img src="icon.png" alt="" width="40" height="40">Anatomy+</a><nav aria-label="Main"><a href="/">Simulators</a><a href="classes">Classes</a><a href="organization" aria-current="page">Organization</a></nav></header>
+<main class="page">
+<h1>Organization</h1>
+<section class="panel" id="org">
+<h2 id="oname">Loading</h2>
+<p id="about"></p>
+</section>
+<form class="panel" id="me">
+<h2>Your details</h2>
+<div class="two">
+<div><label for="name">Full name</label><input id="name" maxlength="100" autocomplete="name"></div>
+<div id="idbox"><label for="sid">Student or employee ID</label><input id="sid" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+</div>
+<p>Signed in as <b id="who"></b></p>
+<p id="seen"></p>
+<div class="row"><button class="go" type="submit">Save</button></div>
+<p id="said" role="status" hidden></p>
+</form>
+<section class="panel" id="leave">
+<h2>Sign out</h2>
+<p>Your exam scores, review questions and favorites stay saved and follow you to any device.</p>
+<div class="row"><button class="quiet" type="button" id="out">Sign out</button><button class="quiet" type="button" id="all">Sign out on every device</button></div>
+<p class="err" role="alert" hidden></p>
+</section>
+<section class="panel" id="del">
+<h2>Delete your access</h2>
+<p>This erases your email, your details and all saved progress from our system. It cannot be undone.</p>
+<div class="row"><button class="quiet danger" type="button" id="rm">Delete my information</button></div>
+<p class="err" role="alert" hidden></p>
+</section>
+</main>
+</body>
+</html>
