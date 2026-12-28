@@ -20,6 +20,9 @@ export const RHYTHMS = {
 };
 // rhythms that a pacemaker drives, and which chambers it paces (for the 3D lead tips and the device to show)
 export const PACED = {vpace:{v:1}, vpacefail:{v:1}, apace:{a:1}, ddd:{a:1, v:1}, biv:{v:1, lv:1}, undersense:{v:1}, tcp:{v:1, tcp:1}};
+// More rhythms, added by ekgrhythms.js for the EKG section. Each entry can bring its own beat scheduler and borrow the
+// waveform, atrial movement and pulse of a basic rhythm through `base`. They stay out of RHYTHMS so its lists do not change.
+export const EXTRA = {};
 export const LEADS = ['I','II','III','aVR','aVL','aVF','V1','V2','V3','V4','V5','V6'];
 // ---- vector ECG. The heart's electrical activity at each instant is one 3D vector (body axes: x = patient's left,
 // y = up, z = anterior). Limb leads come from Einthoven's triangle (III = II - I, aVR = -(I + II)/2 ...), so the frontal
@@ -60,7 +63,11 @@ export const ST_SETS = {
 const g = (x, c, w) => Math.exp(-((x - c) * (x - c)) / (2 * w * w));
 const rnd = (a, b) => a + Math.random() * (b - a);
 
+const VEC = {rvp:W_RVP, vt:W_VT, pvc:W_PVC, esc:W_ESC, fasc:W_FASC, wpw:nrm([0.1, -0.7, 0.7])};   // directions a wide beat can take, for beats that name one (b.u)
+// muscle tremor and a loose electrode: fast irregular noise that comes in bursts and differs from lead to lead (the QRS still marches through)
+const artifact = (t, k) => { const e = 0.35 + 0.65 * Math.max(0, Math.sin(t * 0.8 + k)); return e * (0.2 * Math.sin(t * 37 + k) + 0.16 * Math.sin(t * 51 + Math.sin(t * 7) * 2 + k * 2) + 0.12 * Math.sin(t * 83 + k) + 0.1 * Math.sin(t * 137)); };
 export class Engine {
+  get kind() { return EXTRA[this.rhythm]?.base || this.rhythm; }        // the basic rhythm whose waves and movement apply
   constructor() {
     this.t = 0; this.beats = []; this.nextBeat = 0.3; this.nextP = 0.2; this.cycle = 0; this.st = {}; this.mods = {};
     this.vit = {sbp:120, dbp:75, spo2:98, cvp:6, pas:24, pad:10, paop:10, rr:16}; this.set({rhythm:'nsr', hr:75});
@@ -70,13 +77,13 @@ export class Engine {
     const r = o.rhythm || this.rhythm; this.gen = (this.gen || 0) + 1;   // tells the live 12-lead to redraw its history
     const changed = r !== this.rhythm;
     if (changed) { this.beats = this.beats.filter(b => (b.q ?? b.p) < this.t); this.cycle = 0; this.nextBeat = this.t + 0.15; this.nextP = this.t + 0.1; }
-    this.rhythm = r; this.hr = o.hr ?? RHYTHMS[r].hr; if (o.st) this.st = o.st; if (o.mods) this.mods = o.mods;
-    this.fl = 0; this.cal();
+    this.rhythm = r; this.hr = o.hr ?? (EXTRA[r] || RHYTHMS[r]).hr; if (o.st) this.st = o.st; if (o.mods) this.mods = o.mods;
+    this.fl = 0; this.flOff = 0; this.cal();
     if (o.prefill) { this.beats = []; this.nextBeat = this.t - 10; this.nextP = this.t - 10.1; this.cycle = 0; while (this.t + 1.5 > Math.min(this.nextBeat, this.nextP)) this.schedule(); }
   }
   setVitals(v) { Object.assign(this.vit, v); this.cal(); }
   // external pacer: {on, rate, mA, thr}. Capture needs the output at or above the threshold, and a heart that can respond
-  extCap() { const E = this.ext; return !!(E && E.on && E.mA >= E.thr && !['vf', 'tdp', 'pmvt'].includes(this.rhythm)); }
+  extCap() { const E = this.ext; return !!(E && E.on && E.mA >= E.thr && !['vf', 'tdp', 'pmvt'].includes(this.kind)); }
   // calibrate the arterial model so a regular rhythm reproduces the target systolic and diastolic pressures
   cal() {
     const rr = 60 / Math.max(40, Math.min(this.hr || 75, 180));
@@ -106,6 +113,7 @@ export class Engine {
       return;
     }
     const resp = Math.sin(2 * Math.PI * this.nextBeat * this.vit.rr / 60);
+    if (EXTRA[r]?.sched) { EXTRA[r].sched(this, push, rr, resp); return; }
     if (r === 'vf' || r === 'asys') { this.nextBeat += 0.5; this.nextP = this.nextBeat; return; }
     if (r === 'chb') {           // atria and ventricles independent
       if (this.nextP <= this.nextBeat) { push({p:this.nextP, q:null}); this.nextP += 60 / 82 + rnd(-.02, .02); }
@@ -195,14 +203,15 @@ export class Engine {
   }
   mech(t) {
     let A = 0;
-    const r = this.rhythm, retro = r === 'junc' || r === 'svt';
+    const r = this.kind, X = EXTRA[this.rhythm], retro = r === 'junc' || r === 'svt';
     for (const b of this.beats) {
       if (b.p !== null) { const x = t - (b.p + 0.07); if (x > 0 && x < 0.22) A = Math.max(A, Math.sin(Math.PI * x / 0.22)); }
+      if (b.rp) { const x = t - (b.q + b.rp + 0.03); if (x > 0 && x < 0.2) A = Math.max(A, 0.8 * Math.sin(Math.PI * x / 0.2)); }
       // junctional rhythm and AVNRT: the atria are activated backwards at the same moment as the ventricles and squeeze against shut AV valves (cannon a waves)
       if (retro && b.q !== null) { const x = t - (b.q + 0.02); if (x > 0 && x < 0.2) A = Math.max(A, 0.8 * Math.sin(Math.PI * x / 0.2)); }
     }
     // atrial flutter: the atria contract weakly with every flutter wave (about 300 a minute), not just with each QRS
-    if (r === 'flutter') A = 0.45 * Math.pow(Math.max(0, Math.sin(Math.PI * t * 300 / 60)), 2);
+    if (r === 'flutter') A = 0.45 * Math.pow(Math.max(0, Math.sin(Math.PI * (t - (this.flOff || 0)) * (X?.fr || 300) / 60)), 2);
     // AF (and the AF bursts of sick sinus syndrome): no organised atrial contraction, only a quiver
     const lastQ = [...this.beats].reverse().find(b => b.q !== null && b.q <= t);
     const af = r === 'af' || (r === 'sss' && lastQ?.afib);
@@ -225,6 +234,7 @@ export class Engine {
     }
     // patterns confined to one or two leads (an electrode-local effect the single-vector model cannot place by itself)
     if ((this.mods.brugada || this.mods.wellA) && (lead === 'V1' || lead === 'V2' || lead === 'V3')) v += this.local(t, lead);
+    if (this.mods.artifact) v += artifact(t, LEADS.indexOf(lead));
     return v + 0.015 * Math.sin(t * 2 * Math.PI * this.vit.rr / 60);
   }
   local(t, lead) {
@@ -240,16 +250,16 @@ export class Engine {
   // the heart's electrical vector in mV at time t. Axes: x = patient's left, y = up, z = forward (anterior)
   dip(t) {
     if (this._dt === t) return this._d;
-    const D = [0, 0, 0], add = (u, s) => { D[0] += u[0] * s; D[1] += u[1] * s; D[2] += u[2] * s; }, r = this.rhythm, m = this.mods;
+    const D = [0, 0, 0], add = (u, s) => { D[0] += u[0] * s; D[1] += u[1] * s; D[2] += u[2] * s; }, r = this.kind, m = this.mods, X = EXTRA[this.rhythm];
     this._dt = t; this._d = D;
-    if (r === 'vf') { const e = 0.6 + 0.4 * Math.sin(t * 0.9);
+    if (r === 'vf') { const e = (0.6 + 0.4 * Math.sin(t * 0.9)) * (m.fine ? 0.24 : 1);
       D[0] = 0.4 * e * (Math.sin(t * 31) * Math.sin(t * 7.3 + 1) + 0.6 * Math.sin(t * 23 + Math.sin(t * 3)));
       D[1] = -0.4 * e * (Math.sin(t * 27 + 2) * Math.sin(t * 5.1) + 0.5 * Math.sin(t * 35 + Math.sin(t * 2.3)));
       D[2] = 0.3 * e * (Math.sin(t * 29 + 4) + 0.5 * Math.sin(t * 19 + Math.sin(t * 4))); return D; }
     if (r === 'asys') { D[1] = -0.02 * Math.sin(t * 2.1) - 0.01 * Math.sin(t * 13); return D; }
     // fibrillatory atrial activity is largest in V1 and the inferior leads; flutter waves are negative in II, III, aVF and positive in V1
     if (r === 'af' || (r === 'sss' && (((t % 16) + 16) % 16) < 6.2)) add(F_AF, 0.07 * (Math.sin(t * 41) + 0.7 * Math.sin(t * 53 + 1.3) + 0.5 * Math.sin(t * 37 + Math.sin(t * 5))));
-    if (r === 'flutter') { const ph = (t * 5) % 1; add(F_FL, 0.24 * (ph < 0.8 ? ph / 0.8 : (1 - ph) / 0.2) - 0.1); }
+    if (r === 'flutter') { const ph = ((((t - (this.flOff || 0)) * (X?.fr || 300) / 60) % 1) + 1) % 1; add(F_FL, 0.24 * (ph < 0.8 ? ph / 0.8 : (1 - ph) / 0.2) - 0.1); }
     const rr = 60 / Math.max(this.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1) * (m.dig ? 0.85 : 1);
     const st = this.st && this.st.v ? this.st : null;
     for (const b of this.beats) {
@@ -276,6 +286,7 @@ export class Engine {
       // retrograde P: inverted in II, III, aVF. Junctional rhythm shows it after the QRS; AVNRT hides it at the end of the QRS (pseudo r' in V1)
       if (r === 'junc') add(P_RETRO, 0.13 * g(x, 0.1, 0.02));
       if (r === 'svt') add(P_RETRO, 0.12 * g(x, 0.075, 0.012));
+      if (b.rp) add(P_RETRO, 0.16 * g(x, b.rp, 0.018));
       // ST segment and T wave
       const tc = qt * 0.78, tw = m.peakedT ? 0.034 : 0.055, plat = smooth(x, 0.07, 0.1) * (1 - smooth(x, tc + 0.02, tc + 0.12));
       let tv = T_NORM;
@@ -294,13 +305,14 @@ export class Engine {
   }
   // wide complexes: the impulse spreads muscle to muscle from where it starts, so the vector points away from that site
   wideQRS(b, x, t, qt, amp, add) {
-    const r = this.rhythm, m = this.mods;
+    const r = this.kind, m = this.mods;
     if (b.tdp && b.ax != null) { if (x < 0.24) add([Math.cos(b.ax), -Math.sin(b.ax) * 0.9, 0.6 * Math.sin(b.ax * 1.7)], 1.15 * b.am * Math.sin(2 * Math.PI * x / 0.24)); return; }   // ischaemic polymorphic VT: a new axis every beat, no spindle
     if (b.tdp) { const ph = t * 0.9, env = 0.35 + 0.75 * Math.abs(Math.sin(t * 1.3));
       if (x < 0.26) add([Math.cos(ph), -Math.sin(ph) * 0.9, 0.5 * Math.cos(ph * 0.7)], 1.2 * env * Math.sin(2 * Math.PI * x / 0.26)); return; }
-    const u = b.biv ? W_BIV : b.pace ? W_RVP : r === 'vt' ? (m.rvot ? W_PVC : m.fasc ? W_FASC : W_VT) : r === 'pvc' ? W_PVC : W_ESC;
-    if (m.sine && !b.pace) { if (x < 0.5) add(u, 1.0 * Math.sin(2 * Math.PI * x / 0.5) * (x < 0.5 ? 1 : 0)); return; }
-    const s = m.wideQRS && !b.pace ? 1.25 : m.fasc ? 0.78 : 1;
+    const u = b.u ? VEC[b.u] : b.biv ? W_BIV : b.pace ? W_RVP : r === 'vt' ? (m.rvot ? W_PVC : m.fasc ? W_FASC : W_VT) : r === 'pvc' ? W_PVC : W_ESC;
+    if (m.sine && !b.pace) { const P = b.per || 0.5; if (x >= 0 && x < P) add(u, Math.sin(2 * Math.PI * x / P)); return; }
+    const s = (m.wideQRS && !b.pace ? 1.25 : m.fasc ? 0.78 : 1) * (b.sw || 1);
+    if (b.rp) add(P_RETRO, 0.16 * g(x, b.rp, 0.018));
     if (m.retroP) add(P_RETRO, 0.16 * g(x, 0.21, 0.018));      // the paced beat travels back up through the AV node
     add(u, amp * 1.35 * (g(x, 0.06 * s, 0.03 * s) + 0.5 * g(x, 0.105 * s, 0.022 * s)));
     add(u, -0.4 * g(x, qt * 0.95, 0.07));                       // discordant T wave
@@ -308,7 +320,7 @@ export class Engine {
   spikes(t0, t1) { const out = []; for (const b of this.beats) for (const ts of [b.spike, b.aspike, b.pace && !b.tcp && b.q != null ? b.q - 0.01 : null]) if (ts != null && ts > t0 && ts <= t1) out.push(ts); return out; }
   // ---- pressures (mmHg)
   art(t) {
-    if (this.rhythm === 'vf' || this.rhythm === 'asys') return this.decay(t, this.base);
+    if (this.kind === 'vf' || this.kind === 'asys' || EXTRA[this.rhythm]?.nopulse) return this.decay(t, this.base);
     let s = 0, aug = 0;
     for (const b of this.beats) if (b.q !== null && b.stroke > 0) {
       s += b.stroke * (this.mods.tardus ? artShapeT(t - b.q - 0.06) : artShape(t - b.q - 0.06, 60 / Math.max(this.hr, 30)));
@@ -335,7 +347,7 @@ export class Engine {
         s += a; }
       if (b.q !== null) { const x = t - b.q; s += 1.2 * g(x, 0.06, 0.02) - 1.6 * g(x, 0.16, 0.05) + (this.mods.tr ? 8 : 2.4) * g(x, 0.36, 0.06) - (this.mods.tampo ? 0 : 1.6) * g(x, 0.5, 0.06); }
     }
-    if (this.rhythm === 'af') s += 0.8 * Math.sin(t * 40);
+    if (this.kind === 'af') s += 0.8 * Math.sin(t * 40);
     return v.cvp + s - 1 + res;
   }
   rv(t) { let s = 0; for (const b of this.beats) if (b.q !== null && b.stroke > 0) { const x = t - b.q - 0.04; if (x > 0 && x < 0.34) s = Math.max(s, x < 0.05 ? x / 0.05 : x < 0.25 ? 1 - (x - 0.05) * 0.4 : 0.92 * (1 - (x - 0.25) / 0.09)); }
@@ -345,16 +357,17 @@ export class Engine {
     return this.vit.paop - 1.5 + s + 1.5 * Math.sin(2 * Math.PI * t * this.vit.rr / 60); }
   hrNow() {
     const qs = this.beats.filter(b => b.q !== null && b.q < this.t && b.q > this.t - 8).map(b => b.q);
-    if (this.rhythm === 'vf' || this.rhythm === 'asys') return 0;
+    if (this.kind === 'vf' || this.kind === 'asys' || EXTRA[this.rhythm]?.standstill) return 0;
     if (qs.length < 2) return Math.round(this.hr); return Math.round(60 * (qs.length - 1) / (qs[qs.length - 1] - qs[0]));
   }
   // conduction timing for the 3D conduction system: returns activation 0..1 for each segment
   cond(t) {
     const out = {sa:0, atr:0, avn:0, his:0, bb:0, purk:0, ven:0};
-    if (this.rhythm === 'vf') { out.ven = 0.5 + 0.5 * Math.sin(t * 30); return out; }
+    if (this.kind === 'vf') { out.ven = 0.5 + 0.5 * Math.sin(t * 30); return out; }
     for (const b of this.beats) {
-      if (b.p !== null) { const x = t - b.p; if (x >= 0 && x < 0.1) out.sa = Math.max(out.sa, 1 - x / 0.1); if (x >= 0 && x < 0.1) out.atr = Math.max(out.atr, x / 0.1); if (x > 0.04 && x < b.pr) out.avn = Math.max(out.avn, 1); }
-      if (b.q !== null) { const x = t - b.q; if (x > -0.04 && x < 0.0) out.his = 1; if (x >= 0 && x < 0.03) out.bb = Math.max(out.bb, x / 0.03 + 0.01); if (x >= 0.02 && x < 0.08) out.purk = Math.max(out.purk, (x - 0.02) / 0.06 + 0.01); if (b.wide && x >= 0 && x < 0.16) out.ven = 1 - x / 0.16; }
+      if (b.p !== null) { const x = t - b.p; if (!b.pv && b.aspike == null && x >= 0 && x < 0.1) out.sa = Math.max(out.sa, 1 - x / 0.1); if (x >= 0 && x < 0.1) out.atr = Math.max(out.atr, x / 0.1); if (x > 0.04 && x < b.pr) out.avn = Math.max(out.avn, 1); }
+      if (b.q !== null) { const x = t - b.q; if (b.wide) { if (x >= 0 && x < 0.16) out.ven = 1 - x / 0.16; continue; }   // a beat born in the ventricle spreads through muscle, not down the bundles
+        if (x > -0.04 && x < 0.0) out.his = 1; if (x >= 0 && x < 0.03) out.bb = Math.max(out.bb, x / 0.03 + 0.01); if (x >= 0.02 && x < 0.08) out.purk = Math.max(out.purk, (x - 0.02) / 0.06 + 0.01); }
     }
     return out;
   }
