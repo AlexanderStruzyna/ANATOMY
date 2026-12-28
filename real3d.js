@@ -31,7 +31,7 @@
   var W = window, D = document;
   if (W.Real3D) return;
   var me = D.currentScript, BASE = W.REAL3D_BASE || (me && me.src ? me.src.replace(/[^/]*$/, '') : '../');
-  var TEXV = '7';                                      // bump when the pictures in ../tex change
+  var TEXV = '7', TENV = '1';                          // bump when the pictures in ../tex or the tendon files (fine/*.ten) change
   var SIM = (location.pathname.replace(/[^/]*$/, '').match(/([a-z0-9-]+)\/$/i) || [])[1] || '';
   var Q = location.search || '';
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -64,22 +64,23 @@
   // f   wet film strength                 fs   softness of its highlights         w   how far light wraps into shadow
   // s   strength of the soaked-in light   st   its tint                           cr, cs  coarse copy: scale and strength
   // fib fibers run along one axis (the face across the fibers is left out)        ax  find that axis for each mesh
+  // g   color of the bottom of a groove (times the color of the part), and how much lighter a ridge is (detailed shapes only, section 11)
   // thin tubes thinner than about this radius (cm) lose the second color and most of the color changes: a sheath on a fine vessel reads as stripes
   var KIND = {
-    muscle:    {t: 'muscle',    cm: 5.0, n: 0.95, c: 1.0,  o: 0.4,  c2: 0xd9b3a6, r: 0.5,  f: 0.55, fs: 0.10, w: 0.45, s: 0.8,  st: [1, 0.28, 0.2],   cr: 0.27, cs: 0.28, fib: 1, ax: 1},
-    tendon:    {t: 'tendon',    cm: 3.5, n: 0.7,  c: 0.9,  o: 0.45, c2: 0xc9ab9c, r: 0.4,  f: 0.5,  fs: 0.12, w: 0.3,  s: 0.5,  st: [1, 0.6, 0.45],   cr: 0.3,  cs: 0.35, fib: 1, ax: 1},
-    bone:      {t: 'bone',      cm: 8.0, n: 0.75, c: 1.0,  o: 0.8,  c2: 0x5a3d2a, r: 0.5,  f: 0.16, fs: 0.28, w: 0.15, s: 0.12, st: [1, 0.7, 0.5],    cr: 0.21, cs: 0.5},
+    muscle:    {t: 'muscle',    cm: 5.0, n: 0.95, c: 1.0,  o: 0.4,  c2: 0xd9b3a6, r: 0.5,  f: 0.55, fs: 0.10, w: 0.45, s: 0.8,  st: [1, 0.28, 0.2],   cr: 0.27, cs: 0.28, fib: 1, ax: 1, g: [0.55, 0.45, 0.46, 0.12]},
+    tendon:    {t: 'tendon',    cm: 3.5, n: 0.7,  c: 0.9,  o: 0.45, c2: 0xc9ab9c, r: 0.4,  f: 0.5,  fs: 0.12, w: 0.3,  s: 0.5,  st: [1, 0.6, 0.45],   cr: 0.3,  cs: 0.35, fib: 1, ax: 1, g: [0.76, 0.64, 0.52, 0.05]},
+    bone:      {t: 'bone',      cm: 8.0, n: 0.75, c: 1.0,  o: 0.8,  c2: 0x5a3d2a, r: 0.5,  f: 0.16, fs: 0.28, w: 0.15, s: 0.12, st: [1, 0.7, 0.5],    cr: 0.21, cs: 0.5, g: [0.74, 0.62, 0.48, 0.06]},
     tooth:     {t: 'cartilage', cm: 2.0, n: 0.15, c: 0.3,  o: 0.0,  c2: 0xffffff, r: 0.1,  f: 0.8,  fs: 0.06, w: 0.3,  s: 0.3,  st: [1, 0.9, 0.8],    cr: 0.3,  cs: 0.2},
     cartilage: {t: 'cartilage', cm: 4.0, n: 0.4,  c: 0.8,  o: 0.5,  c2: 0xe9d9c9, r: 0.3,  f: 0.6,  fs: 0.10, w: 0.5,  s: 0.6,  st: [0.95, 0.8, 0.75], cr: 0.3, cs: 0.4},
     fat:       {t: 'fat',       cm: 3.2, n: 1.0,  c: 1.0,  o: 0.9,  c2: 0xb32a1e, r: 0.4,  f: 0.6,  fs: 0.10, w: 0.6,  s: 0.9,  st: [1, 0.6, 0.25],   cr: 0.22, cs: 0.5},
     organ:     {t: 'organ',     cm: 6.0, n: 0.4,  c: 0.6,  o: 0.5,  c2: 0x3f0f14, r: 0.3,  f: 0.9,  fs: 0.07, w: 0.35, s: 0.7,  st: [1, 0.2, 0.15],   cr: 0.2,  cs: 0.35},
     gland:     {t: 'gland',     cm: 3.8, n: 0.75, c: 1.0,  o: 0.7,  c2: 0xe2b878, r: 0.3,  f: 0.75, fs: 0.09, w: 0.5,  s: 0.8,  st: [1, 0.45, 0.3],   cr: 0.25, cs: 0.45},
-    gut:       {t: 'gut',       cm: 7.0, n: 0.5,  c: 1.0,  o: 0.85, c2: 0x8f1a1c, r: 0.3,  f: 0.8,  fs: 0.08, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.22],   cr: 0.23, cs: 0.5, thin: 0.45, ax: 1},
+    gut:       {t: 'gut',       cm: 7.0, n: 0.5,  c: 1.0,  o: 0.85, c2: 0x8f1a1c, r: 0.3,  f: 0.8,  fs: 0.08, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.22],   cr: 0.23, cs: 0.5, thin: 0.45, ax: 1, g: [0.72, 0.48, 0.44, 0.08]},
     mucosa:    {t: 'mucosa',    cm: 3.5, n: 0.6,  c: 1.0,  o: 0.7,  c2: 0x8f1c22, r: 0.3,  f: 0.9,  fs: 0.07, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.25],   cr: 0.27, cs: 0.4},
-    brain:     {t: 'brain',     cm: 5.0, n: 0.5,  c: 0.9,  o: 0.9,  c2: 0x9e1a1f, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.4],    cr: 0.22, cs: 0.4},
+    brain:     {t: 'brain',     cm: 5.0, n: 0.5,  c: 0.9,  o: 0.9,  c2: 0x9e1a1f, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.4],    cr: 0.22, cs: 0.4, g: [0.74, 0.44, 0.44, 0.06]},
     vessel:    {t: 'vessel',    cm: 3.0, n: 0.8,  c: 1.0,  o: 0.3,  c2: 0xd9a798, r: 0.6,  f: 0.55, fs: 0.13, w: 0.45, s: 0.8,  st: [1, 0.3, 0.25],   cr: 0.3,  cs: 0.6, thin: 0.45},
     nerve:     {t: 'nerve',     cm: 1.6, n: 1.0,  c: 1.0,  o: 0.6,  c2: 0xf3e6c4, r: 0.4,  f: 0.6,  fs: 0.11, w: 0.5,  s: 0.6,  st: [1, 0.75, 0.4],   cr: 0.3,  cs: 0.35, fib: 1, ax: 1},
-    skin:      {t: 'skin',      cm: 5.0, n: 0.55, c: 0.9,  o: 0.5,  c2: 0xc97a70, r: 0.3,  f: 0.22, fs: 0.30, w: 0.4,  s: 0.7,  st: [1, 0.35, 0.25],  cr: 0.2,  cs: 0.4},
+    skin:      {t: 'skin',      cm: 5.0, n: 0.55, c: 0.9,  o: 0.5,  c2: 0xc97a70, r: 0.3,  f: 0.22, fs: 0.30, w: 0.4,  s: 0.7,  st: [1, 0.35, 0.25],  cr: 0.2,  cs: 0.4, g: [0.8, 0.6, 0.54, 0.04]},
     lung:      {t: 'lung',      cm: 7.0, n: 0.6,  c: 1.0,  o: 0.8,  c2: 0x3a3a44, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.35],   cr: 0.2,  cs: 0.45},
     membrane:  {t: 'membrane',  cm: 5.0, n: 0.5,  c: 0.9,  o: 0.7,  c2: 0xa32a26, r: 0.3,  f: 0.85, fs: 0.07, w: 0.5,  s: 0.6,  st: [1, 0.6, 0.5],    cr: 0.25, cs: 0.35},
     valve:     {t: 'membrane',  cm: 3.0, n: 0.3,  c: 0.6,  o: 0.2,  c2: 0xa32a26, r: 0.2,  f: 0.7,  fs: 0.08, w: 0.6,  s: 0.8,  st: [1, 0.7, 0.55],   cr: 0.3,  cs: 0.3},
@@ -241,7 +242,7 @@
     K = STATE[key] = {key: key, d: d, n: 0,
       uC: {value: blankC}, uN: {value: blankN},
       uA: {value: [1 / d.cm, d.n, d.c, d.o]}, uB: {value: [c2[0], c2[1], c2[2], d.r]},
-      uF: {value: [d.f * film, d.fs, d.w, d.s]}, uS: {value: [d.st[0], d.st[1], d.st[2], 0]}, uM: {value: [d.cr, d.cs, d.thin || 0, d.eye ? -1 : d.fib ? 0 : 1]}};
+      uF: {value: [d.f * film, d.fs, d.w, d.s]}, uS: {value: [d.st[0], d.st[1], d.st[2], 0]}, uM: {value: [d.cr, d.cs, d.thin || 0, d.eye ? -1 : d.fib ? 0 : 1]}, uG: {value: d.g || [0.66, 0.54, 0.5, 0.1]}};
     var T2 = PICS[d.t] || (PICS[d.t] = {users: [], c: null, n: null});
     T2.users.push(K);
     if (T2.c) K.uC.value = T2.c; if (T2.n) K.uN.value = T2.n;
@@ -256,24 +257,26 @@
   function poke() { try { if (W.__X3D && typeof W.__X3D.redraw === 'function') W.__X3D.redraw(); } catch (e) {} }
 
   // ---------------------------------------------------------------- 3. the shader
-  var TAG = 'r3d4';
-  var V_DECL = '\nvarying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nattribute vec4 r3dAx;\nattribute vec3 r3dQ;\nattribute vec4 r3dK;\nvarying vec3 vR3dK;\nuniform float r3dBk;\n';     // r3dK: section 9
+  var TAG = 'r3d5';
+  var V_DECL = '\nvarying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nattribute vec4 r3dAx;\nattribute vec3 r3dQ;\nattribute vec4 r3dK;\nattribute float r3dT;\nvarying float vR3dS;\nvarying vec3 vR3dK;\nvarying float vR3dL;\nvarying float vR3dR;\nvarying float vR3dE;\nuniform float r3dBk;\n';     // r3dK: section 9
   // Under the skin: thin face muscles and nerves lie so close to it that bits of them came through. While the skin of the body
   // is shown, everything else counts as r3dBk cm deeper than it is (only for what covers what; its place in the picture stays).
   var BACK = {value: 0}, NONE = {value: 0}, A_VIEW = '#include <project_vertex>', V_BACK = A_VIEW + '\nif ( r3dBk > 0.0 ) { vec4 r3n = projectionMatrix * vec4( mvPosition.xyz * ( 1.0 + r3dBk / max( length( mvPosition.xyz ), 0.5 ) ), 1.0 ); gl_Position.z = r3n.z / r3n.w * gl_Position.w; }\n';
-  var V_MAIN = '\nvR3dK = r3dK.a < 0.5 ? r3dK.rgb : vec3( -1.0 );\n{ float r3s = length( modelMatrix[ 0 ].xyz );\n' +
+  var V_MAIN = '\nvR3dS = r3dT; vR3dK = r3dK.a < 0.5 ? r3dK.rgb : vec3( -1.0 );\n{ float r3s = length( modelMatrix[ 0 ].xyz );\n' +
     '  vec3 r3a = r3dAx.xyz; float r3l = dot( r3a, r3a );\n' +
     '  r3a = r3l > 0.1 ? r3a * inversesqrt( r3l ) : vec3( 0.0, 1.0, 0.0 );\n' +
     // the frame across the fibers; along a followed course it is built from the axis that course never runs along (section 5)
-    '  bool r3f = r3l > 0.1 && r3dAx.w < -0.1;\n' +
+    '  bool r3f = r3l > 0.1 && r3dAx.w < -0.1, r3m = r3dAx.w > 0.15 && r3dAx.w < 0.9; vR3dL = r3m && r3l > 0.1 ? 1.0 : 0.0; vR3dR = r3m ? ( r3dAx.w - 0.5 ) / 0.3 : 0.0; vR3dE = ( 0.76 - sqrt( r3l ) ) / 0.12;\n' +
     '  vec3 r3r = r3f ? ( r3dAx.w > -0.5 ? vec3( 1.0, 0.0, 0.0 ) : r3dAx.w > -0.8 ? vec3( 0.0, 1.0, 0.0 ) : vec3( 0.0, 0.0, 1.0 ) ) : ( abs( r3a.z ) < 0.9 ? vec3( 0.0, 0.0, 1.0 ) : vec3( 1.0, 0.0, 0.0 ) );\n' +
     '  vec3 r3t = normalize( cross( r3a, r3r ) + vec3( 1e-6, 0.0, 1e-6 ) );\n' +
     '  vec3 r3b = cross( r3t, r3a ); vec3 r3p = position * r3s;\n' +
     '  vR3dP = r3f ? r3dQ * r3s : vec3( dot( r3p, r3t ), dot( r3p, r3a ), dot( r3p, r3b ) );\n' +
     '  vR3dN = vec3( dot( normal, r3t ), dot( normal, r3a ), dot( normal, r3b ) );\n' +
+    '  if ( vR3dL > 0.5 ) { r3t = cross( r3a, normal ) * r3dQ.z; r3b = normal; vR3dP = vec3( r3dQ.xy * r3s, 0.0 ); vR3dN = vec3( 0.0, 0.0, 1.0 ); }\n' +      // laid fibers: the picture lies on the surface itself
     '  vR3dT = normalize( normalMatrix * r3t ); vR3dA = normalize( normalMatrix * r3a ); vR3dB = normalize( normalMatrix * r3b ); }\n';
   var F_DECL = '\nuniform sampler2D r3dC;\nuniform sampler2D r3dN;\nuniform vec4 r3dA;\nuniform vec4 r3dB;\nuniform vec4 r3dF;\nuniform vec4 r3dS;\nuniform vec4 r3dM;\n' +
-    'varying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nvarying vec3 vR3dK;\n' +
+    'varying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nvarying vec3 vR3dK;\nvarying float vR3dS;\nvarying float vR3dL;\nvarying float vR3dR;\nvarying float vR3dE;\nuniform vec4 r3dG;\n' +
+    '#if __VERSION__ >= 300\n#define R3G( s, u, x, y ) textureGrad( s, u, x, y )\n#else\n#define R3G( s, u, x, y ) texture2D( s, u )\n#endif\n' +
     'vec3 r3dNs = vec3( 0.0, 0.0, 1.0 );\nvec3 r3dNf = vec3( 0.0, 0.0, 1.0 );\nfloat r3dOn = 0.0;\nfloat r3dFd = 1.0;\nfloat r3dVar = 0.0;\nfloat r3dSo = 0.0;\n' +
     // two soft lamps that stay with the camera (view space): a large one up and to the left, a small one to the right
     'vec3 r3dLamp( vec3 d, float k, float g ) {\n' +
@@ -286,15 +289,29 @@
     '  r3dOn = 1.0;\n' +
     '  r3w = abs( normalize( vR3dN ) ); r3w *= r3w; r3w *= r3w; r3w.y *= abs( r3dM.w ); r3w /= ( r3w.x + r3w.y + r3w.z + 1e-5 );\n' +
     '  vec3 r3p = vR3dP * r3dA.x;\n' +
-    '  vec3 r3dx = dFdx( r3p ), r3dy = dFdy( r3p );\n' +
+    '  vec3 r3dx = dFdx( r3p ), r3dy = dFdy( r3p ); if ( vR3dL > 0.5 ) { r3dx.x *= exp2( vR3dE ); r3dy.x *= exp2( vR3dE ); }\n' +
     '  r3dFd = 1.0 - 0.7 * smoothstep( 2.0, 6.5, 0.5 * log2( max( dot( r3dx, r3dx ), dot( r3dy, r3dy ) ) + 1e-12 ) + 10.0 );\n' +
     '  vec2 r3ux = r3p.zy + vec2( 0.37, 0.11 ), r3uy = r3p.xz + vec2( 0.71, 0.53 ), r3uz = r3p.xy;\n' +
-    '  r3nx = texture2D( r3dN, r3ux ).rgb; r3ny = texture2D( r3dN, r3uy ).rgb; r3nz = texture2D( r3dN, r3uz ).rgb;\n' +
-    '  vec3 r3c = ( texture2D( r3dC, r3ux ).rgb * r3w.x + texture2D( r3dC, r3uy ).rgb * r3w.y + texture2D( r3dC, r3uz ).rgb * r3w.z ) * 2.0;\n' +
-    '  vec3 r3q = r3p * r3dM.x;\n' +
-    '  float r3g = ( texture2D( r3dC, r3q.zy + 0.19 ).g * r3w.x + texture2D( r3dC, r3q.xz + 0.63 ).g * r3w.y + texture2D( r3dC, r3q.xy + 0.41 ).g * r3w.z ) * 2.0;\n' +
+    '  vec3 r3q = r3p * r3dM.x, r3c; float r3g;\n' +
+    // laid fibers: one picture on the surface instead of three from the sides. Where the fibers draw together or spread the
+    // picture is taken twice or half as fine across them (vR3dE), so that they are equally thick everywhere
+    '  if ( vR3dL > 0.5 ) {\n' +
+    '    float r3k = clamp( vR3dE, -2.0, 3.0 ) + 8.0, r3kf = smoothstep( 0.3, 0.7, fract( r3k ) ), r3k0 = exp2( floor( r3k ) - 8.0 + step( 1.0, r3kf ) - vR3dE );\n' +
+    '    vec2 r3e = vec2( r3k0 * exp2( vR3dE ), 1.0 ), r3ex = r3dx.xy * vec2( r3k0, 1.0 ), r3ey = r3dy.xy * vec2( r3k0, 1.0 );\n' +
+    '    r3nz = R3G( r3dN, r3uz * r3e, r3ex, r3ey ).rgb; r3c = R3G( r3dC, r3uz * r3e, r3ex, r3ey ).rgb * 2.0; r3g = R3G( r3dC, r3q.xy * r3e + 0.41, r3ex * r3dM.x, r3ey * r3dM.x ).g * 2.0;\n' +
+    '    if ( r3kf > 0.0 && r3kf < 1.0 ) {\n' +
+    '      r3e.x *= 2.0; r3ex.x *= 2.0; r3ey.x *= 2.0;\n' +
+    '      r3nz = mix( r3nz, R3G( r3dN, r3uz * r3e, r3ex, r3ey ).rgb, r3kf ); r3c = mix( r3c, R3G( r3dC, r3uz * r3e, r3ex, r3ey ).rgb * 2.0, r3kf ); r3g = mix( r3g, R3G( r3dC, r3q.xy * r3e + 0.41, r3ex * r3dM.x, r3ey * r3dM.x ).g * 2.0, r3kf );\n' +
+    '    }\n' +
+    '  } else {\n' +
+    '    r3nx = texture2D( r3dN, r3ux ).rgb; r3ny = texture2D( r3dN, r3uy ).rgb; r3nz = texture2D( r3dN, r3uz ).rgb;\n' +
+    '    r3c = ( texture2D( r3dC, r3ux ).rgb * r3w.x + texture2D( r3dC, r3uy ).rgb * r3w.y + texture2D( r3dC, r3uz ).rgb * r3w.z ) * 2.0;\n' +
+    '    r3g = ( texture2D( r3dC, r3q.zy + 0.19 ).g * r3w.x + texture2D( r3dC, r3q.xz + 0.63 ).g * r3w.y + texture2D( r3dC, r3q.xy + 0.41 ).g * r3w.z ) * 2.0;\n' +
+    '  }\n' +
     '  float r3th = 1.0, r3so = 1.0;\n' +
-    '  #ifdef R3D_SOFT\n    r3dSo = R3D_SOFT; r3so = 1.0 - 0.6 * R3D_SOFT; roughnessFactor *= 1.0 - 0.25 * R3D_SOFT;\n  #endif\n' +          // a simulator's own share of tendon in a muscle
+    // tendon in a muscle: a simulator's own share of it, or the one from section 5, where strands of red run out into the white
+    '  #ifdef R3D_SOFT\n    r3dSo = R3D_SOFT;\n  #else\n    if ( vR3dS > 0.02 ) { r3dSo = smoothstep( 0.3, 0.6, vR3dS + ( r3g - 1.0 ) * 0.7 + ( r3c.g - 1.0 ) * 0.25 ); diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.76, 0.70, 0.58 ), r3dSo ); }\n  #endif\n' +
+    '  r3so = 1.0 - 0.6 * r3dSo; roughnessFactor *= 1.0 - 0.25 * r3dSo;\n' +
     '  if ( r3dM.z > 0.0 ) {\n' +                        // how sharply the surface curves here, about 1 / radius of a tube, in 1 / cm
     '    vec3 r3nn = normalize( vR3dN ), r3ka = dFdx( r3nn ), r3kb = dFdy( r3nn ), r3pa = dFdx( vR3dP ), r3pb = dFdy( vR3dP );\n' +
     '    r3th = 1.0 - smoothstep( 0.6 / r3dM.z, 1.2 / r3dM.z, sqrt( ( dot( r3ka, r3ka ) + dot( r3kb, r3kb ) ) / ( dot( r3pa, r3pa ) + dot( r3pb, r3pb ) + 1e-9 ) ) );\n' +
@@ -303,6 +320,7 @@
     '  diffuseColor.rgb *= R3D_TONE( r3c );\n' +
     '  float r3o = r3nx.b * r3w.x + r3ny.b * r3w.y + r3nz.b * r3w.z;\n' +
     '  diffuseColor.rgb = mix( diffuseColor.rgb, r3dB.rgb, saturate( r3o * r3dA.w * r3th * r3so ) );\n' +
+    '  diffuseColor.rgb *= mix( vec3( 1.0 ), r3dG.rgb, saturate( vR3dR ) * r3so ) * ( 1.0 + r3dG.a * saturate( - vR3dR ) );\n' +       // grooves and ridges of a detailed shape
     '  roughnessFactor = clamp( roughnessFactor * ( 1.0 + r3dB.w * ( 1.0 - r3c.g ) * 3.0 ), 0.05, 1.0 );\n' +
     '  if ( r3dM.w < -0.5 ) {\n' +                       // an eyeball: pupil, iris with its fibers and dark rim, white coat (e: degrees off the direction of gaze)
     '    vec3 q = normalize( vR3dP ); float e = degrees( acos( clamp( q.y, -1.0, 1.0 ) ) ), z = atan( q.z, q.x );\n' +
@@ -320,7 +338,7 @@
     '  vec2 r3tx = r3nx.rg * 2.0 - 1.0, r3ty = r3ny.rg * 2.0 - 1.0, r3tz = r3nz.rg * 2.0 - 1.0;\n' +
     '  vec3 r3d = vec3( 0.0, r3tx.y, r3tx.x ) * r3w.x + vec3( r3ty.x, 0.0, r3ty.y ) * r3w.y + vec3( r3tz.x, r3tz.y, 0.0 ) * r3w.z;\n' +
     '  float r3s = r3dA.y * r3dFd;\n' +
-    '  #ifdef R3D_SOFT\n    r3s *= 1.0 - 0.35 * R3D_SOFT;\n  #endif\n' +
+    '  r3s *= 1.0 - 0.35 * r3dSo;\n' +
     '  #ifdef DOUBLE_SIDED\n    r3s *= gl_FrontFacing ? 1.0 : -1.0;\n  #endif\n' +
     '  #ifdef FLIP_SIDED\n    r3s = -r3s;\n  #endif\n' +
     '  vec3 r3v = ( normalize( vR3dT ) * r3d.x + normalize( vR3dA ) * r3d.y + normalize( vR3dB ) * r3d.z ) * r3s;\n' +
@@ -384,7 +402,7 @@
     s.drawn = false;
     if (look() && s.K && T && RE_MAIN.test(vs) && vs.indexOf(A_COMMON) >= 0 && fs.indexOf(A_COLOR) >= 0 && fs.indexOf(A_NORMAL) >= 0 && fs.indexOf(A_FILM) >= 0) {
       var K = s.K, u = sh.uniforms;
-      u.r3dC = K.uC; u.r3dN = K.uN; u.r3dA = K.uA; u.r3dB = K.uB; u.r3dF = K.uF; u.r3dS = K.uS; u.r3dM = K.uM;
+      u.r3dC = K.uC; u.r3dN = K.uN; u.r3dA = K.uA; u.r3dB = K.uB; u.r3dF = K.uF; u.r3dS = K.uS; u.r3dM = K.uM; u.r3dG = K.uG;
       vs = vs.replace(A_COMMON, A_COMMON + V_DECL).replace(RE_MAIN, function (x) { return x + V_MAIN; }).replace(A_VIEW, V_BACK); u.r3dBk = K.key === 'skin' ? NONE : BACK;
       fs = fs.replace('#define r3dOpq 1\n', '#define r3dOpq 1\n#undef USE_CLEARCOAT\n#undef USE_SHEEN\n#define R3D_TONE( c ) ' + (GAMMA ? '( c )' : '( ( c ) * ( c ) )') + '\n' + F_DECL)
         .replace(A_COLOR, F_COLOR + A_COLOR).replace(A_NORMAL, F_NORMAL + A_NORMAL).replace(A_FILM, F_FILM + A_FILM);
@@ -459,6 +477,10 @@
   //   {around: 1} in rings about the middle of the part (axis 0 = x, 1 = y, 2 = z); {dome: 1} from the top down its sides
   // Result: r3dAx = fiber direction, its fourth value tells the shader what it holds (1 nothing, 0 straight, below 0 the
   // place along and across the fibers is in r3dQ, and which axis the frame was built from).
+  // The detailed shapes of section 11 bring their own (tools/fine/fibers.py laid the fibers along the bundles that the
+  // original scans show; these courses here are 6 to 28 degrees off them): a fourth value of 0.2 to 0.8 says how deep the
+  // point lies (0.2 on a ridge, 0.8 down in a groove), the length of the direction how close the fibers are, and r3dQ holds
+  // the place across, the place along (cm) and on which side the frame turns. Bones, gut and skin bring only the depth.
   var FIBERS = [                          // dir and tip are for the right side (negative x) and are turned over for the left
     [/external oblique|external intercostal/, {trunk: 48}], [/internal oblique/, {trunk: -42}], [/(internal|innermost) intercostal/, {trunk: -48}],
     [/transversus abdominis/, {trunk: 0}], [/transversus thoracis/, {trunk: -55}], [/serratus anterior/, {trunk: 18}], [/diaphragm/, {dome: 1}],
@@ -477,9 +499,23 @@
     for (i = 0; i < FIBERS.length; i++) if (FIBERS[i][0].test(nm)) { r = {side: 1}; for (k in FIBERS[i][1]) r[k] = FIBERS[i][1][k]; break; }
     return r;
   }
+  // White tendons for the muscles of the simulators that have none of their own: fine/<sim>.ten (made by tools/fine/build.mjs) holds
+  // the share of tendon at every point of a muscle's light shape. It is fetched right away, so that it is there with the muscles.
+  var TEN = {on: /^(digestive|renal|endocrine|reproductive|lungs)$/.test(SIM) && look() && typeof DecompressionStream !== 'undefined' && !!W.fetch, map: null, wait: []};
+  if (TEN.on) fetch(BASE + 'fine/' + SIM + '.ten?v=' + TENV).then(function (r) { if (!r.ok) throw 0; return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) {
+    var u = new Uint32Array(b, 0, b.byteLength >> 2), f = new Float32Array(b, 0, b.byteLength >> 2), n = u[0], o = 4 + n * 20, i, k; TEN.map = {};
+    for (i = 0; i < n; i++) { k = u[1 + i * 5] + '/' + u[2 + i * 5]; (TEN.map[k] = TEN.map[k] || []).push({lo: [f[3 + i * 5], f[4 + i * 5], f[5 + i * 5]], w: new Uint8Array(b, o, u[1 + i * 5])}); o += u[1 + i * 5]; }
+    TEN.wait.forEach(tendon); TEN.wait = []; dirty = true; poke();
+  }).catch(function () { TEN.on = false; TEN.wait = []; });
+  function tendon(g) {
+    if (!TEN.on) return; if (!TEN.map) { TEN.wait.push(g); return; } var P = g.attributes.position, L = TEN.map[P.count + '/' + (g.index ? g.index.count / 3 : 0)], b, best = null;
+    if (L) { if (!g.boundingBox) g.computeBoundingBox(); b = g.boundingBox.min; L.forEach(function (x) { if (Math.abs(b.x - x.lo[0]) + Math.abs(b.y - x.lo[1]) + Math.abs(b.z - x.lo[2]) < 0.05) best = x; }); }
+    g.setAttribute('r3dT', new T.BufferAttribute(best ? best.w : new Uint8Array(P.count), 1, true));
+  }
   var axQueue = [], axBusy = false;
   function wantAxis(g, name, kind) {
     if (g.__r3dAx || !g.attributes || !g.attributes.position) return; g.__r3dAx = 1;
+    if (kind === 'muscle') tendon(g);
     if (kind === 'muscle' && !g.userData.fiber) g.userData.fiber = hint(name); else if (kind === 'eye') g.userData.fiber = {eye: 1};
     axQueue.push(g); if (!axBusy) { axBusy = true; setTimeout(axRun, 0); }
   }
@@ -1049,12 +1085,12 @@
   function uid(o) { if (!o) return 0; var i = UIDS.get(o); if (!i) UIDS.set(o, i = ++uidN); return i; }
   function kind(t) { return KINDS[t] || (KINDS[t] = ++kindN); }
   function kindOfGeo(g) {                                // which geometries can be joined: same attributes of the same types
-    var L = g.__r3dL, A = g.attributes, k, a, n = 0, t; for (k in A) n++;
+    var A = g.attributes, k, a, n = '', t, f = g.index && g.index.of ? '__r3dF' : '__r3dL', L = g[f]; for (k in A) n += k;             // remembered for the light and the detailed shape (section 11)
     if (L && L.n === n && L.i === (g.index && g.index.of || g.index)) return L.t;
     t = g.index && !g.groups.length && g.drawRange.start === 0 && g.drawRange.count === Infinity && !Object.keys(g.morphAttributes || {}).length ? 'g' : '';
     if (t) for (k in A) { a = A[k]; if (!a.array || a.isInterleavedBufferAttribute || a.isInstancedBufferAttribute) { t = ''; break; } }
     if (t) t = Object.keys(A).sort().map(function (k) { return k + A[k].array.constructor.name + A[k].itemSize + (A[k].normalized ? 'n' : ''); }).join('|');
-    g.__r3dL = {n: n, i: g.index && g.index.of || g.index, t: t ? kind(t) : 0}; return g.__r3dL.t;
+    g[f] = {n: n, i: g.index && g.index.of || g.index, t: t ? kind(t) : 0}; return g[f].t;
   }
   function kindOfMat(m, props) {                         // which materials can stand in for each other: same shader, same extra values, same finish
     var c = m.__r3dS, p, u, k, t; if (c && c.v === m.version) return c.t;
@@ -1155,10 +1191,15 @@
     }
     c.R = R; c.at = at; return n;
   }
+  function old(c) {                                      // has a part got a new kind of value on its points (tendon, fibers) since it was copied?
+    for (var j = 0, k, n, g; j < c.P.length; j++) { g = c.P[j].geometry; if (c.fine && !g.index.of) continue; n = 0; for (k in g.attributes) n++; if (n !== c.K.length) return true; }
+    return false;
+  }
   function bunchOn(r, sc, ok) {
     var i, j, k, c, m, s, e, a, h, V, first = 0;
     for (i = 0; i < BU.list.length; i++) {
       c = BU.list[i]; if (c.P.length < 4 || !c.P[c.r].material) continue;
+      if (c.mesh && old(c)) { c.mesh.geometry.dispose(); BU.list.splice(i--, 1); dirty = true; continue; }
       if (!c.mesh) {                                     // asked for as soon as a few of its parts are on screen
         for (j = k = 0; j < c.P.length && k < 4; j++) if (shown(c.P[j]) && fit(c.P[j].material, ok) && !!c.P[j].geometry.index.of === !!c.fine) k++;
         if (k > 3) { c.want = true; bunchLater(); } continue;
@@ -1203,7 +1244,7 @@
     if (fineStart.on || !look() || SAFE || FQ === '0' || !FSIM.test(SIM) || typeof Worker === 'undefined' || typeof DecompressionStream === 'undefined' || typeof WebAssembly === 'undefined') return; fineStart.on = true;
     var c = navigator.connection; if (FQ !== '1' && (c && (c.saveData || /2g/.test(c.effectiveType || '')) || W.__lite && W.__lite.soft)) return;
     W.__r3dFine = {base: BASE, sim: SIM, touch: TOUCH, three: function () { return T; }, poke: function () { trial(); poke(); }, changed: function () { dirty = true; poke(); }, ready: function (f) { FI = f; dirty = true; poke(); }};
-    var e = D.createElement('script'); e.src = BASE + 'fine3d.js?v=1'; e.async = true; (D.head || D.documentElement).appendChild(e);
+    var e = D.createElement('script'); e.src = BASE + 'fine3d.js?v=2'; e.async = true; (D.head || D.documentElement).appendChild(e);
   }
   function fineDrop(e) { var f = FI; FI = null; try { f.off(); } catch (x) {} BU.list = BU.list.filter(function (c) { return !c.fine; }); try { console.warn('real3d: light shapes only', e); } catch (x) {} }
   // ---------------------------------------------------------------- 10. full sharpness on phones (a switch for now)

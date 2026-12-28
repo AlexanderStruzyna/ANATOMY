@@ -6,8 +6,12 @@ https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en
 The files in this folder are changed versions of those shapes: joined at the corners, reduced to between 1 in 2 and 1 in 10 of
 their triangles (at most 0.012 cm away from the original surface), and packed. They are shared under the same license.
 
+Every point also carries how deep it lies between ridge and groove and, on muscles, its place along and across the fibers,
+both read from the original surface (tools/fine/fibers.py).
+
 Made by tools/fine/build.mjs, read by fine3d.js.
   bone01.bin ...        shapes that belong together, gzip and meshoptimizer compressed
   digestive.json ...    which detailed shape belongs to which shape of a simulator
+  digestive.ten ...     where the muscles of a simulator turn into white tendon (gzip)
   worker.js             unpacks and fits them beside the page; holds the meshoptimizer decoder
                         (MIT license, copyright (c) 2016-2026 Arseny Kapoulkine, https://github.com/zeux/meshoptimizer)

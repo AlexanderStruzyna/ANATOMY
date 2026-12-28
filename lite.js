@@ -19,7 +19,7 @@
   var W = window, now = function () { return performance.now(); };
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  var SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i, DAY = 864e5;
+  var SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i, DAY = 864e5, SLOW = 'anat.gfx.slow2';
   var pref = get('anat.gfx') || 'auto', coarse = false; try { coarse = matchMedia('(pointer: coarse)').matches; } catch (e) {}
   // which graphics does this browser use? asked once per tab
   function gpu() {
@@ -33,7 +33,7 @@
     } catch (e) { n = 'unknown'; }
     try { sessionStorage.setItem('anat.gpu', n); } catch (e) {} return n;
   }
-  var name = gpu(), soft = SOFT.test(name), slow = !coarse && Date.now() - (+get('anat.gfx.slow') || 0) < 3 * DAY;
+  var name = gpu(), soft = SOFT.test(name), slow = !coarse && Date.now() - (+get(SLOW) || 0) < 3 * DAY;
   var on = pref === 'light' || (pref !== 'full' && (soft || slow));
 
   // ---- 1. contexts made in light mode have no multisampling
@@ -236,12 +236,15 @@
   DT.addEventListener('observe', function (e) { try { attach(e.detail); } catch (err) { console.warn('lite', err); } });
 
   // ---- 5. a graphics card that turns out to be too slow: measured, not guessed. Computers only; phones keep their own rules.
+  // A browser may also hand out few pictures by its own choice (a window behind others, a side panel that is not in front, about
+  // one a second then). A card that is really slow is busy for most of the time between two pictures; otherwise nothing is wrong
+  // with it. (2026-12-28: a fast Mac had been put in light mode that way; the mark got a new name so that such old ones are void.)
   var last = 0, mean = 16, t0 = now();
   function watch(st) {
     if (pref !== 'auto' || coarse || document.hidden) { last = 0; return; }
     var t = now(); if (last && t - last > 1 && t - last < 1500) mean = mean * 0.9 + (t - last) * 0.1; last = t;
-    if (t - t0 < 9000 || t - st.seen < 400 || mean < 50) { if (mean < 40) st.slowN = 0; return; }
-    st.seen = t; Promise.resolve().then(function () { fence(st, t, function (ms) { if (ms > 60) { if (++st.slowN >= 8) { put('anat.gfx.slow', Date.now()); start(); } } else st.slowN = 0; }); });
+    if (t - t0 < 9000 || t - st.seen < 400 || mean < 50 || !document.hasFocus()) { if (mean < 40) st.slowN = 0; return; }
+    st.seen = t; Promise.resolve().then(function () { fence(st, t, function (ms) { if (ms > 60 && ms > mean * 0.45) { if (++st.slowN >= 8) { put(SLOW, Date.now()); start(); } } else st.slowN = 0; }); });
   }
   function start() { if (on) return; on = true; look(); ALL.forEach(function (s) { s.want = Math.max(s.want, s.r.getPixelRatio()); s.force = true; }); }
   function look() { document.documentElement.classList.toggle('lite', on); }

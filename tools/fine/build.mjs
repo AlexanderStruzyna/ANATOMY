@@ -1,7 +1,7 @@
 // Builds /fine: detailed body shapes for all simulators (read by fine3d.js), from the original BodyParts3D meshes.
 //   git clone --depth 1 https://github.com/Kevin-Mattheus-Moerman/BodyParts3D <folder>      (1.8 GB, CC BY-SA 2.1 JP)
 //   python3 tools/fine/outer.py <folder>                    which triangles of the skin can be seen (the rest is its inner wall)
-//   cd tools && npm i meshoptimizer@1.3.0 && node fine/build.mjs <folder>                   (about a minute and a half)
+//   cd tools && npm i meshoptimizer@1.3.0 && node fine/build.mjs <folder>                   (about seven minutes; also needs numpy and scipy)
 // The simulators' own shapes (heart.bin, renal.bin ...) were cut down hard to load fast: muscles keep 1 in 48 of the original
 // triangles, and with them went the muscle bundles, the face and the fine marks on bones. Here every original is reduced only as
 // far as ERR allows (cm between the reduced and the original surface), and once more, MID times as far, for the view from a little
@@ -22,6 +22,11 @@ const FAMILY = {wall: 'muscle', mouthm: 'muscle', muscle: 'muscle', floor: 'musc
   gyr: 'brain', wm: 'brain', bs: 'brain', cbl: 'brain', brain: 'brain', deep: 'brain', vent: 'brain', csf: 'brain', cn2: 'brain', gut: 'gut', bowel: 'gut'};
 const MIN_GAIN = 0.012, SIZE = 190e3;                     // a light shape that is this close to the original (cm) stays; bytes in a file
 
+// the fiber course that real3d.js knows for a muscle (its section 5), as the starting point for fibers.py
+const COURSE = (() => {
+  const t = fs.readFileSync(path.join(root, 'real3d.js'), 'utf8'), cut = t.slice(t.indexOf('  var FIBERS = ['), t.indexOf('// ---------------------------------------------------------------- 6.')), clean = t.match(/function clean\(nm\) \{.*\}/)[0];
+  return vm.runInThisContext('(function () { var SIM = "", W = {}, T = null; function poke() {} ' + clean + cut + '\nreturn function (name, p, i) { return fiberData(p, p.length / 3, i, hint(name)); }; })()');
+})();
 function readSim(sim) {                                  // the light shapes of a simulator, in its own space
   let meta = JSON.parse(fs.readFileSync(path.join(root, sim, 'meta.json'))), layout = 0; const msk = sim === 'musculoskeletal';
   if (!Array.isArray(meta)) { meta = meta.parts; layout = 1; } else if ('w' in meta[0]) layout = 2;
@@ -52,6 +57,7 @@ function pieces(I, nv, least) {                          // without loose crumbs
 function order(I) {                                      // triangles of the lighter list, in the order of their points
   const T = Array.from({length: I.length / 3}, (_, t) => t), k = t => Math.min(I[t * 3], I[t * 3 + 1], I[t * 3 + 2]); T.sort((a, b) => k(a) - k(b)); const O = new Uint32Array(I.length); T.forEach((t, i) => O.set(I.subarray(t * 3, t * 3 + 3), i * 3)); return O;
 }
+const pad = b => [Buffer.from(b), Buffer.alloc(((b.length + 3) & ~3) - b.length)];             // files count in steps of four bytes
 function reduce(m, I, err, border) { return S.simplifyWithAttributes(I.slice(), m.p, 3, m.n, 3, [NORMAL, NORMAL, NORMAL], null, 0, err, border ? ['ErrorAbsolute', 'LockBorder'] : ['ErrorAbsolute'])[0]; }
 
 const USE = {}, CLASS = {};                              // original -> the light shapes made from it
@@ -68,22 +74,33 @@ if (job !== undefined) {                                 // one of the helpers: 
     const [map, nv] = E.reorderMesh(I, true, true), P = new Float32Array(nv * 3); for (let i = 0; i < map.length; i++) if (map[i] !== 0xffffffff) P.set(m.p.subarray(i * 3, i * 3 + 3), map[i] * 3);
     J = order(J.map(i => map[i]));
     const [lo, hi] = box(P), step = Math.max((hi[0] - lo[0]) / 65535, (hi[1] - lo[1]) / 65535, (hi[2] - lo[2]) / 65535, 0.0012), q = new Uint16Array(nv * 4); for (let i = 0; i < nv; i++) for (let j = 0; j < 3; j++) q[i * 4 + j] = Math.round((P[i * 3 + j] - lo[j]) / step);
-    const bI = E.encodeIndexBuffer(new Uint8Array(I.buffer, I.byteOffset, I.byteLength), I.length, 4), bJ = J.length ? E.encodeIndexBuffer(new Uint8Array(J.buffer), J.length, 4) : new Uint8Array(0), bV = E.encodeVertexBufferLevel(new Uint8Array(q.buffer), nv, 8, 3, 1), H = Buffer.alloc(40);
-    [nv, I.length / 3, J.length / 3, bI.length, bJ.length, bV.length].forEach((x, i) => H.writeUInt32LE(x, i * 4)); [...lo, step].forEach((x, i) => H.writeFloatLE(x, 24 + i * 4)); const pad = b => [Buffer.from(b), Buffer.alloc(((b.length + 3) & ~3) - b.length)], blob = Buffer.concat([H, ...pad(bI), ...pad(bJ), ...pad(bV)]);
+    const bI = E.encodeIndexBuffer(new Uint8Array(I.buffer, I.byteOffset, I.byteLength), I.length, 4), bJ = J.length ? E.encodeIndexBuffer(new Uint8Array(J.buffer), J.length, 4) : new Uint8Array(0), H = Buffer.alloc(44);
+    [nv, I.length / 3, J.length / 3, bI.length, bJ.length].forEach((x, i) => H.writeUInt32LE(x, i * 4)); [...lo, step].forEach((x, i) => H.writeFloatLE(x, 28 + i * 4));
     // how far each light shape is from the original (what 95 of 100 places stay under), and whether it is the same shape at all
     const O = box(m.p), far = [], pick = Math.max(1, Math.floor(m.p.length / 3 / 2500));
     for (const s of USE[id]) {
       const d = SIMS[s.sim][1] || [0, 0, 0], B = box(s.p); let gap = 0; for (let j = 0; j < 3; j++) gap = Math.max(gap, Math.abs(B[0][j] - d[j] - O[0][j]), Math.abs(B[1][j] - d[j] - O[1][j]));
       const at = near(s.p, s.i), e = []; for (let i = 0; i < m.p.length / 3; i += pick) e.push(Math.sqrt(at(m.p[i * 3] + d[0], m.p[i * 3 + 1] + d[1], m.p[i * 3 + 2] + d[2]).d)); e.sort((a, b) => a - b); far.push([s.sim, s.v, s.t, ...B[0], e[Math.floor(e.length * 0.95)], gap, s.n, ...[0, 1, 2].map(j => B[1][j] - B[0][j])]);
     }
-    fs.writeFileSync(path.join(TMP, id + '.bin'), blob); fs.writeFileSync(path.join(TMP, id + '.json'), JSON.stringify({id, fam, t0: m.i.length / 3, t: I.length / 3, t1: J.length / 3, v: nv, bytes: zlib.gzipSync(blob).length, mid: [0, 1, 2].map(j => (lo[j] + hi[j]) / 2), far}));
+    // for fibers.py: the detailed shape, and for a muscle the known course at the points of a light one
+    const u = USE[id].find(s => !SIMS[s.sim][1]) || USE[id][0], d = SIMS[u.sim][1] || [0, 0, 0], r = fam === 'muscle' && COURSE(u.n, u.p, u.i), L = new Float32Array(r ? u.v * 6 : 0); if (r) for (let i = 0; i < u.v; i++) for (let j = 0; j < 3; j++) { L[i * 6 + j] = u.p[i * 3 + j] - d[j]; L[i * 6 + 3 + j] = r[0][i * 4 + j] / 127; }
+    const put = (ext, ...L) => fs.writeFileSync(path.join(TMP, id + ext), Buffer.concat(L.map(x => Buffer.from(x.buffer, x.byteOffset, x.byteLength))));
+    put('.fib', new Uint32Array([nv, I.length / 3, L.length / 6]), P, I, L); put('.pos', q); put('.bin', H, ...pad(bI), ...pad(bJ));
+    fs.writeFileSync(path.join(TMP, id + '.json'), JSON.stringify({id, fam, t0: m.i.length / 3, t: I.length / 3, t1: J.length / 3, v: nv, mid: [0, 1, 2].map(j => (lo[j] + hi[j]) / 2), far}));
   }
   process.exit(0);
 }
 if (!process.env.KEEP) await Promise.all(Array.from({length: JOBS}, (_, k) => new Promise((ok, no) => spawn(process.execPath, [url.fileURLToPath(import.meta.url), src, String(k)], {stdio: 'inherit'}).on('exit', c => c ? no(new Error('helper ' + k + ' failed')) : ok()))));
 
+// the fibers of the muscles, laid along the bundles of the originals, and the depth of grooves (KEEP=1: everything from the last time, only packed anew)
+if (!process.env.KEEP) await new Promise((ok, no) => spawn('python3', [path.join(here, 'fibers.py'), src, TMP], {stdio: 'inherit', env: {...process.env, JOBS}}).on('exit', c => c ? no(new Error('fibers.py failed')) : ok()));
+function whole(p) {                                      // a shape as it goes into its file: triangles, points with their depth, fibers
+  const at = e => path.join(TMP, p.id + e), head = fs.readFileSync(at('.bin')), q = new Uint16Array(Uint8Array.from(fs.readFileSync(at('.pos'))).buffer), w = new Uint16Array(Uint8Array.from(fs.readFileSync(at('.dep'))).buffer); for (let i = 0; i < p.v; i++) q[i * 4 + 3] = w[i];
+  const V = E.encodeVertexBufferLevel(new Uint8Array(q.buffer), p.v, 8, 3, 1), Q = p.fam === 'muscle' ? E.encodeVertexBufferLevel(Uint8Array.from(fs.readFileSync(at('.lay'))), p.v, 4, 3, 1) : new Uint8Array(0);
+  head.writeUInt32LE(V.length, 20); head.writeUInt32LE(Q.length, 24); return Buffer.concat([head, ...pad(V), ...pad(Q)]);
+}
 // files: shapes of one kind that the same simulators need and that lie near each other
-const parts = ids.map(id => JSON.parse(fs.readFileSync(path.join(TMP, id + '.json')))), groups = {}, files = [], sims = {}; let left = 0;
+const parts = ids.map(id => JSON.parse(fs.readFileSync(path.join(TMP, id + '.json')))), groups = {}, files = [], sims = {}; let left = 0; parts.forEach(p => { p.bytes = zlib.gzipSync(p.all = whole(p)).length; });
 for (const s in SIMS) sims[s] = [];
 for (const p of parts) {
   p.use = p.far.filter(f => { const ok = f[7] < 0.35 && f[6] >= MIN_GAIN && f[6] < 0.6 && p.t > f[2] * 0.6; if (!ok) left++; return ok; }); if (!p.use.length) continue;
@@ -91,13 +108,26 @@ for (const p of parts) {
 }
 function split(L) { const n = L.reduce((a, p) => a + p.bytes, 0); if (n <= SIZE || L.length < 2) { files.push(L); return; } let ax = 0, best = -1; for (let j = 0; j < 3; j++) { const q = L.map(p => p.mid[j]), r = Math.max(...q) - Math.min(...q); if (r > best) { best = r; ax = j; } } L.sort((a, b) => a.mid[ax] - b.mid[ax]); let h = 0, k = 0; while (h < n / 2) h += L[k++].bytes; k = Math.max(1, Math.min(L.length - 1, k)); split(L.slice(0, k)); split(L.slice(k)); }
 for (const g of Object.keys(groups).sort()) split(groups[g]);
-fs.mkdirSync(out, {recursive: true}); for (const f of fs.readdirSync(out)) if (/\.(bin|json)$/.test(f)) fs.unlinkSync(path.join(out, f));
+fs.mkdirSync(out, {recursive: true}); for (const f of fs.readdirSync(out)) if (/\.(bin|json|ten)$/.test(f)) fs.unlinkSync(path.join(out, f));
 let bytes = 0; const no = {};
 files.forEach(L => {
   const head = Buffer.alloc(8); head.writeUInt32LE(0x454e4946, 0); head.writeUInt32LE(L.length, 4); const name = L[0].fam + String(no[L[0].fam] = (no[L[0].fam] || 0) + 1).padStart(2, '0');
-  const gz = zlib.gzipSync(Buffer.concat([head, ...L.map(p => fs.readFileSync(path.join(TMP, p.id + '.bin')))]), {level: 9}); fs.writeFileSync(path.join(out, name + '.bin'), gz); bytes += gz.length;
+  const gz = zlib.gzipSync(Buffer.concat([head, ...L.map(p => p.all)]), {level: 9}); fs.writeFileSync(path.join(out, name + '.bin'), gz); bytes += gz.length;
   L.forEach((p, k) => p.use.forEach(f => sims[f[0]].push([f[1], f[2], +f[3].toFixed(3), +f[4].toFixed(3), +f[5].toFixed(3), name, k, p.t, p.t1, Math.round(f[6] * 1000), f[8], ...f.slice(9).map(x => +x.toFixed(3)), Math.round(ERR[p.fam] * MID * 1000)])));
 });
 for (const s in SIMS) { fs.writeFileSync(path.join(out, s + '.json'), JSON.stringify({off: SIMS[s][1] || [0, 0, 0], parts: sims[s]}).replace(/\],\[/g, '],\n[')); console.log(s, sims[s].length, 'shapes,', sims[s].reduce((a, p) => a + p[1], 0), 'triangles become', sims[s].reduce((a, p) => a + p[7], 0), 'or, a little farther away,', sims[s].reduce((a, p) => a + (p[8] || p[7]), 0)); }
+// white tendons for the simulators whose muscles do not know theirs: taken over from the bones simulator (musculoskeletal/tendon.js),
+// where the same muscle lies in the same place. <sim>.ten, gzip: number of shapes, then for each one points, triangles (uint32),
+// lowest corner (float32), then the share of tendon of every point (0 to 255), one shape after the other.
+const TEN = zlib.gunzipSync(Buffer.from(fs.readFileSync(path.join(root, 'musculoskeletal/tendon.js'), 'utf8').match(/export default "([^"]+)"/)[1], 'base64')), HAS = {}; let at0 = 0;
+for (const m of readSim('musculoskeletal')) if (m.c === 'muscle') { const w = TEN.subarray(at0, at0 += m.v); if (w.some(x => x > 70)) HAS[m.id] = Object.assign(m, {w}); }
+for (const sim of ['digestive', 'renal', 'endocrine', 'reproductive', 'lungs']) {
+  const L = readSim(sim).filter(s => HAS[s.id] && FAMILY[s.c] === 'muscle'), d = SIMS[sim][1] || [0, 0, 0], head = [new Uint32Array([L.length])], body = [];
+  for (const s of L) {
+    const b = HAS[s.id], q = near(b.p, b.i), w = new Uint8Array(s.v), n = normals(s.p, s.i); for (let i = 0; i < s.v; i++) { const r = q(s.p[i * 3] - d[0], s.p[i * 3 + 1] - d[1], s.p[i * 3 + 2] - d[2], n[i * 3], n[i * 3 + 1], n[i * 3 + 2]), k = r.t * 3; w[i] = Math.round((b.w[b.i[k]] * r.u + b.w[b.i[k + 1]] * r.v + b.w[b.i[k + 2]] * r.w) / 8) * 8; }
+    if (w.some(x => x > 70)) { head.push(new Uint32Array([s.v, s.t]), new Float32Array(box(s.p)[0])); body.push(w); }
+  }
+  head[0][0] = body.length; const z = zlib.gzipSync(Buffer.concat([...head, ...body].map(x => Buffer.from(x.buffer, x.byteOffset, x.byteLength))), {level: 9}); fs.writeFileSync(path.join(out, sim + '.ten'), z); console.log('tendons', sim, body.length, 'of', L.length, 'muscles', z.length, 'bytes');
+}
 fs.writeFileSync(path.join(out, 'worker.js'), fs.readFileSync(path.join(here, '..', 'node_modules/meshoptimizer/meshopt_decoder.cjs'), 'utf8') + fs.readFileSync(path.join(here, 'worker-src.js'), 'utf8'));
 console.log(files.length, 'files', (bytes / 1e6).toFixed(1), 'MB, light shapes left as they are:', left);

@@ -2,7 +2,7 @@
 // dura, roots, ganglia, plexuses and nerves as tubes from nerves.json, colours the skin by dermatome / cutaneous nerve /
 // deficit, colours muscles by root or weakness, and animates nerve impulses travelling along the real paths.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=660';
+import {OrbitControls} from './OrbitControls.js?v=662';
 export {THREE};
 
 export const S = {parts:[], byId:{}, meshes:[], nerves:{}, nerveList:[], cord:null, layer:{}, listeners:{}, skin:null, meta:null, N:null,
@@ -49,6 +49,7 @@ function surface(mat, kind) {
         muscle:`float tk=smoothstep(0.3,0.6,vT);
 #ifdef R3D_TONE
  #define R3D_SOFT tk
+ { float qs=vR3dP.x+vR3dP.z*0.7; tk=smoothstep(0.3,0.6,vT+0.2*vn(vec3(qs*4.0,1.5,2.5))+0.14*vn(vec3(qs*13.0,3.5,4.5))-0.17); }      // strands of red run out into the white
 #else
  float f=vn(vec3(vW.x*1.5,vW.y*9.0,vW.z*1.5)); diffuseColor.rgb*=0.8+0.3*f;
 #endif
@@ -89,7 +90,7 @@ export const STATE_COL = {ok:null, hl:[0.25, 0.95, 1.0], les:[1.0, 0.16, 0.12], 
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=660').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=662').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
@@ -116,13 +117,13 @@ function resize() {
 
 // ---------------- loading ----------------
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=660')).json(); S.meta = meta;
+  const meta = await (await fetch('meta.json?v=662')).json(); S.meta = meta;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=660')).unpackMesh('ns.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=662')).unpackMesh('ns.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
-    try { res = await fetch('ns.bin?v=660'); if (!res.ok) res = null; } catch (e) { res = null; }
+    try { res = await fetch('ns.bin?v=662'); if (!res.ok) res = null; } catch (e) { res = null; }
     if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
       onProgress(0.2); const b64 = (await import('./nsbin.js')).default; onProgress(0.6);
       const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
@@ -149,7 +150,7 @@ export async function load(onProgress) {
     S.parts.push(part); S.byId[p.id] = part;
   }
   build();
-  const N = await (await fetch('nerves.json?v=660')).json(); S.N = N;
+  const N = await (await fetch('nerves.json?v=662')).json(); S.N = N;
   buildNerves(N); onProgress(1);
   applyLayers(); emit('loaded');
   tendons().catch(e => console.warn('tendon data', e));

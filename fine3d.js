@@ -10,9 +10,10 @@
 (function () {
   'use strict';
   var W = window, H = W.__r3dFine; if (!H || W.Fine3D) return;
-  var V = 1, BASE = H.base + 'fine/', KEYS = null, OFF = [0, 0, 0], LIST = [], ON = [], IN = [], HERE = [], WAIT = {}, NO = {}, id = 0, open = 0, worker = null, T = null;
+  var V = 2, BASE = H.base + 'fine/', KEYS = null, OFF = [0, 0, 0], LIST = [], ON = [], IN = [], HERE = [], WAIT = {}, NO = {}, id = 0, open = 0, worker = null, T = null;
   var MAX = H.touch ? 6e5 : 2.4e6;                       // triangles of detail in a picture; what is kept ready may be twice that
-  var NEED = H.touch ? 1.4 : 1;                          // how far off (in points of the screen) a light shape may be; the middle one half as much again
+  var NEED = H.touch ? 1.2 : 0.5;                        // how far off (in points of the screen) a light shape may be; the middle one half as much again.
+                                                         // Half a point does not show in the outline, but the fibers and grooves of a muscle do (a computer draws them at almost no cost: 85 shapes 0.1 ms)
   var GIVE = 1.6e5, MS = 5;                              // triangles handed to the graphics chip in one picture, and the time (ms) for carrying over
   var aimed = -1e9, camSig = '', came = 0, carried = 0, total = 0, err = null;
 
@@ -89,7 +90,9 @@
   function take(s, d) {
     T = T || H.three(); if (d.far > 3) { s.state = -1; NO[s.s.name] = 'far ' + d.far.toFixed(2); return; }       // not the same shape after all
     s.full = new T.BufferAttribute(d.i, 1); s.full.of = s.g.index; if (d.j.length) { s.half = new T.BufferAttribute(d.j, 1); s.half.of = s.g.index; } s.ix = s.lod && s.half || s.full; s.m = d.m; s.w = d.g; s.n = d.p.length / 3;
-    s.at = {position: new T.BufferAttribute(d.p, 3), normal: new T.BufferAttribute(d.n, 3)}; s.state = 2; s.t = came = performance.now(); ON.push(s); total += s.s.tri; H.poke();
+    s.at = {position: new T.BufferAttribute(d.p, 3), normal: new T.BufferAttribute(d.n, 3)}; s.own = d.q ? {r3dAx: 1, r3dQ: 1} : {}; s.state = 2;
+    s.at.r3dAx = new T.BufferAttribute(d.a, 4, true); if (d.q) s.at.r3dQ = new T.BufferAttribute(d.q, 3);          // a muscle brings its own fibers, everything else its relief (a nerve or vessel gets the course of the light shape instead)
+    s.t = came = performance.now(); ON.push(s); total += s.s.tri; H.poke();
   }
   function drop(s) {                                     // back to the light shape; three.js frees what a geometry holds when it is disposed of
     var i = ON.indexOf(s), g = s.g; if (s.state === 2) { total -= s.s.tri; if (i >= 0) ON.splice(i, 1); if (s.used && !s.in) { var a = g.attributes, x = g.index; g.attributes = Object.assign({fineI: s.full}, s.half ? {fineJ: s.half} : null, s.at); g.index = s.ix; try { g.dispatchEvent({type: 'dispose'}); } finally { g.attributes = a; g.index = x; } } }
@@ -98,7 +101,7 @@
 
   // ---- carrying over what a simulator keeps on the points
   function label(a) {                                    // numbers that name something (a lobe, a zone) must not be mixed
-    if (a.__fl !== undefined && a.__flv === a.version) return a.__fl; var x = a.array, n = a.count * a.itemSize, S = {}, c = 0, i, r = [], j;
+    if (a.__fl !== undefined && a.__flv === a.version) return a.__fl; if (a.normalized) { a.__flv = a.version; return a.__fl = []; } var x = a.array, n = a.count * a.itemSize, S = {}, c = 0, i, r = [], j;
     for (j = 0; j < a.itemSize; j++) { S = {}; c = 0; for (i = j; i < n; i += a.itemSize) { if (x[i] !== Math.round(x[i])) { c = 99; break; } if (!S[x[i]]) { S[x[i]] = 1; if (++c > 40) break; } } r.push(c > 2 && c <= 40); }
     a.__flv = a.version; return a.__fl = r;
   }
@@ -125,7 +128,7 @@
     var A = s.g.attributes, k, a, t;
     if (A.position !== s.src.position || A.position.version !== s.ver.position || s.g.index !== s.ix.of) { if (++s.busy > 3) s.state = -1; else drop(s); return false; }       // the simulator changed the shape itself
     for (k in A) {
-      if (k === 'position' || k === 'normal') continue; a = A[k]; if (s.src[k] === a && s.ver[k] === a.version) continue;
+      if (k === 'position' || k === 'normal' || s.own[k]) continue; a = A[k]; if (s.src[k] === a && s.ver[k] === a.version) continue;
       if (!a.array || a.isInterleavedBufferAttribute || a.isInstancedBufferAttribute) { s.state = -1; return false; }
       t = performance.now(); if (t - t0 > MS) { late = true; return false; }
       if (s.src[k]) { s.many = t - (s.last || 0) < 400 ? (s.many || 0) + 1 : 0; s.last = t; if (s.many > 40) { s.rest = t + 4000; s.many = 0; } }            // painted anew in every picture: too dear, light shape for a while
@@ -137,12 +140,14 @@
   // ---- before and after each picture
   var late = false, depth = 0, hide = false;
   // Does the device keep up? The time from picture to picture is measured while it draws. Under about 42 a second the detail is
-  // halved, and once more if need be; if that does not make it faster, something else is slow, and the detail comes back.
-  var pace = {on: false, t: 0, n: 0, at: 0, L: [], m: 0, less: 0, max: 0, need: 0};
+  // halved, and once more if need be; if that does not make it faster, something else is slow, and the detail comes back. Later,
+  // when everything runs well again, the detail is given another chance (twice): often it was only the page still loading.
+  var pace = {on: false, t: 0, n: 0, at: 0, L: [], m: 0, less: 0, max: 0, need: 0, cut: 0, good: 0, up: 0};
   function tick(t) {
     var d = t - pace.t, n = pace.n, m; pace.t = t; pace.n = 0; if (performance.now() - pace.at > 400 || pace.less > 8) { pace.on = false; return; } W.requestAnimationFrame(tick);
     if (!n || d > 500 || !ON.length || performance.now() - came < 900) return; pace.L.push(d); if (pace.L.length < 45) return; m = pace.L.sort(function (a, b) { return a - b; })[22]; pace.L = [];
-    if (pace.m && m > pace.m * 0.88) { MAX = pace.max; NEED = pace.need; pace.less = 9; } else if (m > 24 && pace.less < 4) { pace.m = m; pace.max = MAX; pace.need = NEED; pace.less++; MAX *= 0.5; NEED *= 1.4; } else { pace.m = 0; return; }
+    if (pace.m && m > pace.m * 0.88) { MAX = pace.max; NEED = pace.need; pace.less = 9; } else if (m > 24 && pace.less < 4) { pace.m = m; pace.max = MAX; pace.need = NEED; pace.less++; pace.good = 0; pace.cut = performance.now(); MAX *= 0.5; NEED *= 1.4; }
+    else { pace.m = 0; if (m > 19 || !pace.less) { pace.good = 0; return; } if (++pace.good < 4 || pace.up > 1 || performance.now() - pace.cut < 12000) return; pace.up++; pace.less--; pace.good = 0; MAX *= 2; NEED /= 1.4; }
     camSig = ''; aimed = -1e9; came = performance.now();
   }
   function on(first) {                                   // first: a real picture (else the bundles of real3d.js are being put together)
