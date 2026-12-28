@@ -183,7 +183,7 @@ const device = async (o = {}) => { const c = await br.newContext({ viewport: { w
 const snap = async (p, f) => { if (shots) await p.screenshot({ path: path.join(shots, f + '.png'), fullPage: !/^sim/.test(f) }); };
 const enter = async (p, email, to = '/') => {
   const had = mails(email).length; await p.goto(B + to); await p.fill('#email', email); await p.click('#ask button'); await p.waitForSelector('#code:visible'); await snap(p, 'code');
-  await p.fill('#code', await code(email, had)); await p.waitForURL(u => !u.pathname.startsWith('/welcome'), { timeout: 15000 });
+  await p.fill('#code', await code(email, had)); await p.waitForURL(u => u.pathname !== '/welcome/', { timeout: 15000 });
 };
 const A = await device(), P = await device({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 await A.goto(B); await snap(A, 'welcome'); await P.goto(B); await snap(P, 'welcome-phone');
@@ -212,7 +212,7 @@ await A.click('#out'); await A.waitForURL(/\/welcome\/$/);
 ok(await A.evaluate(async () => !localStorage.length && !(await caches.keys()).length), 'sign-out leaves nothing on the computer');
 ok((await A.goto(B + '/heart/')).url().includes('/welcome/'), 'and the simulators are closed again');
 await P.reload(); ok((await get(P, 'examx:heart')).s.last, 'the last answers before sign-out were saved');
-await enter(A, 'admin@example.com'); ok(await get(A, 'examx:heart') === null, 'the next person does not get them');
+await enter(A, 'admin@example.com'); ok(new URL(A.url()).pathname === '/', 'admins start on the simulators'); ok(await get(A, 'examx:heart') === null, 'the next person does not get them');
 await A.goto(B + '/welcome/people'); await A.waitForSelector('#list li');
 await A.click('#new'); await A.fill('#oname', 'Lakeside Nursing School'); await A.fill('#oseats', '40'); await A.fill('#oends', '2027-06-30'); await snap(A, 'org-form'); await A.click('#org .go'); await A.waitForSelector('#org', { state: 'hidden' }); await A.waitForFunction(() => document.querySelector('#to option:checked')?.textContent === 'Lakeside Nursing School');
 ok(/0 of 40 seats used. Access until Jun 30, 2027/.test(await A.textContent('#orglist')), 'people page adds an organization, with the right last day');
@@ -233,7 +233,10 @@ await T.click('#preview'); await T.waitForURL(/classes\?preview=/); await T.wait
 ok((await T.textContent('.steps')).includes('30 questions') && !(await T.locator('#prev').isHidden()), '"Preview as a learner" saves the module and shows it, with 30 questions'); await snap(T, 'class-preview');
 await T.click('.steps a'); await T.waitForSelector('#card button.go'); await T.click('#card button.go'); await T.waitForSelector('.opt'); await T.click('.opt'); await T.click('.row .go'); await T.waitForSelector('.opt');
 ok(!sql("SELECT 1 FROM stepwork s JOIN module m ON m.id = s.moduleId WHERE m.name = 'Rhythms'").length, 'a preview records nothing');
-await enter(L, 'lb@example.edu'); await L.goto(B + '/welcome/classes'); await L.waitForSelector('.steps a'); await snap(L, 'class-modules-phone');
+await enter(L, 'lb@example.edu'); ok(new URL(L.url()).pathname === '/welcome/classes', 'a learner with modules starts on their classes');
+await L.goto(B + '/'); ok(new URL(L.url()).pathname === '/welcome/classes', 'and does again when opening the site later');
+await L.locator('header a', { hasText: 'Simulators' }).click(); await L.waitForSelector('#hq'); await L.reload(); ok(new URL(L.url()).pathname === '/' && await L.locator('nav[aria-label=Account] a').first().textContent() === 'Classes', 'the simulators stay one tap away, also after a reload');
+await L.goto(B + '/welcome/classes'); await L.waitForSelector('.steps a'); await snap(L, 'class-modules-phone');
 ok(await L.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'modules page fits a phone');
 await L.click('#next a'); await L.waitForSelector('#card button.go'); await L.click('#card button.go');
 for (let i = 0; i < 10; i++) { await L.waitForSelector('.opt:enabled'); if (i === 3) await snap(L, 'class-quiz-phone'); await L.locator('.opt').nth(i % 4).click(); await L.click('.row .go'); }
