@@ -554,5 +554,106 @@
           ['More urine within hours, creatinine falling in one to three days', 'Urine output of at least 0.5 mL/kg each hour comes first. Creatinine follows over 24 to 72 hours. If it does not fall, the tubules may be damaged and the cause needs another look.'],
           ['Her urine turns dark brown', 'Dark brown urine with muddy casts points to damaged tubules.', {scene: 'atn', step: 1}]]},
       ]},
+
+    // ---------------------------------------------------------------- DIGESTIVE 1: the healthy digestive system
+    gut: {
+      sim: '../digestive/', home: '', category: 'Digestive', module: 'Start here', name: 'The healthy digestive system', first: true, slow: false,
+      diagnosis: 'The healthy digestive system', again: [['Explore the digestive system freely', '../digestive/']],
+      steps: [
+        {stage: 'The tube', kind: 'lesson', title: 'One tube, mouth to anus', text: ['Food travels through one continuous muscular tube about 9 meters (30 feet) long. Waves of squeezing, called peristalsis, push it along.', 'The esophagus carries each swallow to the stomach in a few seconds. A ring of muscle at its lower end keeps acid from coming back up.'],
+          show: [['Front', {view: 'abd'}], ['Mouth', {view: 'mouth'}], ['Esophagus', {view: 'eso'}], ['Where it meets the stomach', {view: 'gej'}], ['Chest', {view: 'chest'}]]},
+        {kind: 'lesson', title: 'The stomach', text: ['The stomach stores a meal, churns it, and mixes it with acid strong enough to kill most germs. An enzyme, pepsin, starts to break down protein.', 'A thick layer of mucus protects the stomach from its own acid. The meal leaves a little at a time over two to four hours.'],
+          show: [['Stomach', {view: 'sto'}], ['Behind the stomach', {view: 'bed'}], ['A stomach gland', {scene: 'parietal', step: 0}], ['The acid pump', {scene: 'parietal', step: 2}]]},
+        {kind: 'lesson', title: 'The small intestine', text: ['Nearly all digestion and absorption happens here, over about 6 meters. Bile and pancreatic juice enter in the first part, the duodenum.', 'The lining is folded into finger-like villi, which multiply its surface many times over. Sugars and amino acids pass into the blood. Fats go into the lymph.'],
+          show: [['Small bowel', {view: 'sb'}], ['Duodenum', {view: 'duo'}], ['Where bile and pancreatic juice enter', {view: 'amp'}], ['Villi', {scene: 'villus', step: 0}], ['Sugars and amino acids', {scene: 'villus', step: 1}], ['Fats', {scene: 'villus', step: 2}]]},
+        {kind: 'ask', topic: 'Absorption', q: 'Where are most nutrients absorbed?', answer: 1, show: [['Where small bowel meets colon', {view: 'icv'}], ['Small bowel', {view: 'sb'}], ['Villi', {scene: 'villus', step: 0}]], options: [
+          ['In the stomach', 'The stomach mainly stores and breaks down. It absorbs very little.'],
+          ['In the small intestine', 'Its length and its villi give it by far the largest absorbing surface.'],
+          ['In the colon', 'The colon takes back water and salts, not nutrients.'],
+          ['In the esophagus', 'The esophagus only carries food down.']]},
+        {stage: 'The glands', kind: 'lesson', title: 'Liver, gallbladder and pancreas', text: ['The liver makes about a liter of bile a day. Bile breaks fat into tiny droplets so enzymes can reach it. The gallbladder stores bile and squeezes it out after a fatty meal.', 'The pancreas makes the enzymes that digest fat, protein and starch, and bicarbonate that neutralizes stomach acid. It also makes insulin.'],
+          show: [['Liver', {view: 'liv'}], ['Liver from below', {view: 'livu'}], ['Gallbladder and ducts', {view: 'gb'}], ['Pancreas', {view: 'panc'}], ['Bile flow', {scene: 'gallstone', step: 0}]]},
+        {kind: 'ask', topic: 'Bile', q: 'What does bile do?', answer: 3, show: [['Gallbladder and its artery', {view: 'calot'}], ['Bile flow', {scene: 'gallstone', step: 0}], ['Liver', {view: 'liv'}]], options: [
+          ['It kills germs in the food', 'Stomach acid does most of that.'],
+          ['It digests protein into amino acids', 'Pepsin and the pancreatic enzymes do that.'],
+          ['It neutralizes the acid from the stomach', 'Bicarbonate from the pancreas does most of that.'],
+          ['It breaks fat into small droplets', 'Bile salts work like detergent. Enzymes can then reach the fat, and the products can be absorbed.']]},
+        {kind: 'lesson', title: 'Everything goes to the liver first', text: ['Blood leaving the stomach and intestines does not go straight back to the heart. It collects in the portal vein and passes through the liver.', 'The liver stores sugar, builds proteins such as albumin and clotting factors, and clears ammonia, drugs and toxins before the blood reaches the rest of the body.'],
+          table: {head: ['Artery', 'Feeds', 'Pain is felt'], rows: [['Celiac', 'Stomach, liver, pancreas', 'Upper belly'], ['Superior mesenteric', 'Small bowel, appendix, right colon', 'Around the navel'], ['Inferior mesenteric', 'Left colon and rectum', 'Lower belly']]},
+          show: [['Portal system', {view: 'portal'}], ['Gut arteries', {view: 'sma'}], ['Into the liver', {view: 'hilum'}], ['Spleen', {view: 'spl'}]]},
+        {kind: 'ask', topic: 'Portal blood', q: 'Where does blood from the intestines go first?', answer: 0, show: [['Into the liver', {view: 'hilum'}], ['Portal system', {view: 'portal'}]], options: [
+          ['To the liver, through the portal vein', 'Everything absorbed, except most fat, is processed by the liver before it reaches the rest of the body.'],
+          ['To the heart, through the vena cava', 'It reaches the vena cava only after passing through the liver.'],
+          ['To the kidneys, through the renal veins', 'The renal veins carry blood away from the kidneys.'],
+          ['To the lungs, through the pulmonary artery', 'It gets there later, after the liver and the right side of the heart.']]},
+        {stage: 'The colon', kind: 'lesson', title: 'The colon and the way out', text: ['About 1.5 liters of fluid enter the colon each day. It takes back most of the water and salt, and its bacteria ferment what is left.', 'The appendix is a narrow blind pouch at the start of the colon, in the right lower belly. The rectum stores stool until two rings of muscle let it out.'],
+          show: [['Colon', {view: 'col'}], ['Appendix', {view: 'app'}], ['Rectum', {view: 'rec'}], ['The muscle rings', {view: 'anal'}], ['From the back', {view: 'back'}]]},
+        {kind: 'ask', topic: 'Where pain is felt', q: 'The appendix is fed by the same artery as the small bowel. Where is early pain from it felt?', answer: 2, show: [['Root of the gut arteries', {view: 'mesroot'}], ['Appendix', {view: 'app'}], ['Front', {view: 'abd'}]], options: [
+          ['High in the belly, under the breastbone', 'That is where pain from the stomach, liver and pancreas is felt.'],
+          ['In the right lower belly from the start', 'That comes later, once the lining of the belly wall is irritated.'],
+          ['Around the navel', 'Pain from an organ is felt in the midline, at the level of its nerve supply. For the small bowel and appendix that is around the navel.'],
+          ['Low in the belly, above the pubic bone', 'That is where pain from the left colon and rectum is felt.']]},
+      ]},
+
+    // ---------------------------------------------------------------- DIGESTIVE 2: appendicitis in a child
+    bellypain: {
+      sim: '../digestive/?case=appy', home: 'appy', category: 'Digestive', module: 'Appendicitis', name: 'Pain that moved', slow: false,
+      diagnosis: 'Acute appendicitis', again: [['Step by step, start to finish', '../digestive/?case=appy']],
+      steps: [
+        {stage: 'Learn', kind: 'lesson', title: 'Why the pain moves', text: ['The appendix gets blocked, often by a small hard piece of stool or swollen lymph tissue. It keeps making mucus, swells, and bacteria multiply inside it.', 'At first the stretched appendix gives a dull ache around the navel. Hours later the inflammation reaches the lining of the belly wall, and the pain becomes sharp and settles in the right lower belly.'],
+          clues: ['Pain that starts around the navel and moves to the right lower belly', 'Loss of appetite, then nausea or vomiting after the pain starts', 'Low fever', 'Pain on coughing, walking or going over bumps'],
+          show: [['The appendix', {view: 'app'}], ['A healthy appendix', {scene: 'appendicitis', step: 0}], ['Blocked', {scene: 'appendicitis', step: 1}], ['Inflamed through the wall', {scene: 'appendicitis', step: 2}], ['Where it sits', {view: 'icv'}]]},
+        {kind: 'lesson', title: 'What happens if it is left', text: ['The appendix has a single small artery with no backup. As pressure rises inside, its wall loses its blood supply, dies, and can burst, often within one to three days.', 'A burst appendix spills pus into the belly. That causes either a walled-off abscess or infection of the whole belly lining.'],
+          show: [['Its blood supply', {view: 'sma'}], ['Gangrene and perforation', {scene: 'appendicitis', step: 3}], ['How it spreads', {walk: 2, pic: 1}], ['How the body reacts', {walk: 3, pic: 1}]]},
+        {kind: 'ask', topic: 'Pain', q: 'Why is early appendix pain felt around the navel and not over the appendix?', answer: 2, show: [['Small bowel and appendix', {view: 'sb'}], ['Why the pain moves', {walk: 1, pic: 1}]], options: [
+          ['The appendix lies behind the navel at first and then moves', 'The appendix does not move. The source of the pain changes.'],
+          ['The navel has more pain nerves than any other part', 'The skin there is not involved early on.'],
+          ['Organ pain is vague and felt in the midline', 'A stretched organ sends pain through nerves that cannot point to one spot. The brain places it in the midline at the level those nerves enter the spine, which for the appendix is around the navel.'],
+          ['The pain comes from the stomach, which is upset first', 'The stomach is not the source. Nausea follows the pain.']]},
+        {stage: 'Patient', kind: 'read', title: 'Meet the patient', show: {view: 'abd', hide: 1}, go: 'Go to the bedside',
+          text: ['An 11-year-old boy has had belly pain since yesterday. It began around his navel and is now in the right lower belly. He did not want breakfast and has vomited once.', 'The car ride to the hospital hurt at every bump.'],
+          facts: [['Heart rate', '104'], ['Temperature', '100.6 °F'], ['Blood pressure', 'Normal for age'], ['Last ate', 'Yesterday evening']]},
+        {stage: 'Examine', kind: 'look', title: 'Examine him', text: ['Check whatever you want, in any order.'], done: 'You examined', go: 'Continue', items: [
+          {in: 'Look', n: 'How he lies', t: 'Very still, with his right knee drawn up. He does not want to cough or jump.', show: {view: 'back', hide: 1}},
+          {in: 'Feel', n: 'Belly', key: 1, t: 'Most tender in the right lower belly, with muscles that tighten under your hand. Letting go quickly hurts more. Pressing on the left brings pain on the right.', show: {view: 'col', hide: 1}},
+          {in: 'Feel', n: 'Groin and testicles', key: 1, t: 'Normal. A twisted testicle or a trapped hernia can cause the same pain and must be looked for.', show: {view: 'groin', hide: 1}},
+          {in: 'Listen', n: 'Chest', t: 'Clear. Pneumonia at the base of a lung can show up as belly pain in a child.', show: {sim: 'lungs', home: 'normal', view: 'front'}},
+          {in: 'Tests', n: 'Blood tests', key: 1, t: 'White cells 14.8 with 85% neutrophils. C-reactive protein 62 mg/L. Both raised.', show: {view: 'portal', hide: 1}},
+          {in: 'Tests', n: 'Urine', t: 'Normal. No sign of a urine infection or a stone.', show: {sim: 'renal', home: '', view: 'Pelvis'}}]},
+        {stage: 'Diagnose', kind: 'ask', topic: 'Recognize', q: 'What is the most likely diagnosis?', answer: 1, show: {view: 'rec', hide: 1},
+          after: [['His appendix', {view: 'app'}], ['What you find', {walk: 4, pic: 1}], ['Inflamed through the wall', {scene: 'appendicitis', step: 2}], ['Where it sits', {view: 'icv'}]], options: [
+          ['A stomach bug', 'With a stomach bug, vomiting and diarrhea usually come before the pain, and the belly is not tender in one spot.'],
+          ['Appendicitis', 'Pain that moved to the right lower belly, loss of appetite, tenderness in one spot with guarding, low fever and raised white cells.'],
+          ['Constipation', 'Constipation can hurt a lot, but it does not cause fever, guarding or raised white cells.'],
+          ['A urine infection', 'His urine is normal and he has no burning or frequency.']]},
+        {kind: 'ask', topic: 'Imaging', q: 'Which scan comes first for an 11-year-old?', answer: 3, show: [['His colon and appendix', {view: 'col'}], ['His appendix', {view: 'app'}]],
+          after: [['Tests that confirm it', {walk: 5, pic: 1}], ['His appendix', {view: 'app'}]], options: [
+          ['A CT scan with contrast', 'CT is accurate, and is the usual first scan in adults, but it uses radiation. In children it is kept for when ultrasound does not give an answer.'],
+          ['A plain X-ray of the belly', 'An X-ray rarely shows appendicitis.'],
+          ['No scan: straight to the operating room', 'With a clear story a surgeon may decide that, but a scan first avoids removing a normal appendix.'],
+          ['An ultrasound', 'Ultrasound is the first scan in children: no radiation, and accurate in trained hands. If it does not show the appendix, MRI or CT comes next.']]},
+        {stage: 'Treat', kind: 'ask', topic: 'Pain relief', act: 1, q: 'He is crying with pain while he waits for the scan. What about pain relief?', answer: 0, show: [['Deep in his belly', {view: 'retro'}], ['His belly', {view: 'abd'}], ['Inflamed through the wall', {scene: 'appendicitis', step: 2}]],
+          after: [['Pain relief', {walk: 7, pic: 1}], ['His appendix', {view: 'app'}]], options: [
+          ['Give it now, into the vein', 'Pain relief does not hide appendicitis or delay the diagnosis. Withholding it only prolongs suffering.'],
+          ['Hold it until the surgeon has examined him', 'This old habit is not supported by evidence. The examination is just as reliable after pain relief.'],
+          ['Give only acetaminophen by mouth', 'He is being kept without food or drink for a likely operation, and his pain needs more than that.'],
+          ['Give a sedative so that he sleeps', 'Sedation does not treat pain and makes him harder to assess.']]},
+        {kind: 'ask', topic: 'Definitive treatment', act: 1, q: 'Ultrasound shows a swollen appendix that has not burst. What now?', answer: 2, show: [['His appendix', {view: 'icv'}], ['Its blood supply', {view: 'sma'}]],
+          after: [['Antibiotics', {walk: 9, pic: 1}], ['The operation', {walk: 10, pic: 1}], ['Inside the cells', {walk: 8, pic: 1}], ['Afterward', {walk: 11, pic: 1}]], options: [
+          ['Send him home with a laxative and a follow-up visit', 'A laxative does nothing for a blocked, infected appendix, and he could perforate at home.'],
+          ['Admit him and repeat the ultrasound in two days', 'Waiting gives the appendix time to burst.'],
+          ['Antibiotics into the vein and removal of the appendix', 'Antibiotics are started when the diagnosis is made, and the appendix is removed, usually by keyhole surgery within about a day. Antibiotics alone are an option for some simple cases, but the appendicitis comes back more often.'],
+          ['A medicine to slow the bowel and settle the cramps', 'It has no place here and can hide a worsening belly.']]},
+        {stage: 'Understand', kind: 'ask', topic: 'Explain', q: 'Why does a blocked appendix burst so readily?', answer: 3, show: [['Its artery', {view: 'mesroot'}], ['Gangrene and perforation', {scene: 'appendicitis', step: 3}]], options: [
+          ['Stomach acid collects in it and eats through the wall', 'Acid is neutralized long before it reaches the appendix.'],
+          ['Its wall is thinner than the rest of the bowel', 'The wall is not unusually thin. The blood supply is the weak point.'],
+          ['The bowel squeezes hard against the blockage', 'The appendix is a side pouch. Food does not pass through it.'],
+          ['Rising pressure cuts off its only artery', 'Swelling squeezes the single artery shut. The wall dies and gives way.']]},
+        {stage: 'Follow up', kind: 'ask', topic: 'Follow up', q: 'Five days after the operation he has a fever and new pain low in the belly. What do you think of first?', answer: 1, show: [['Low in the belly', {view: 'anal'}], ['What to watch afterward', {walk: 11, pic: 1}]], options: [
+          ['A normal part of healing', 'Fever with new pain on day five is not normal healing.'],
+          ['A pocket of pus in the belly', 'An abscess is the main complication, more often after a burst appendix. An ultrasound or other scan finds it. Treatment is antibiotics, with drainage if it is large.'],
+          ['An allergy to the antibiotic', 'An allergy gives a rash or itching, not belly pain with fever.'],
+          ['A second appendix', 'There is only one.']]},
+      ]},
   };
 })();

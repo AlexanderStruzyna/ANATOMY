@@ -110,12 +110,15 @@ const KINDS = {
       for (let i = 0; i < (o.wait || 0); i++) S.step(1);
       for (const k of [].concat(o.act || [])) { d.querySelector(`#tlist [data-t="${k}"]`)?.click(); S.step(3); }
       for (let i = 0; i < (o.mins || 0); i++) S.step(1); return true; }},
+  // the digestive simulator: one of its own named views for every picture (abd, sto, liv, app...). Its treatment game runs on a timer, so treatments are shown
+  // through Step by step and the close-ups instead
+  digestive: {mon: '#monbox', css: '#monbox{display:flex!important;flex-direction:column;justify-content:center;padding:0 4px!important}#mon{grid-template-columns:repeat(6,minmax(0,1fr))!important}#mon div{padding:6px 2px!important}#mon span{font-size:clamp(9px,1.1vw,12px)!important}#mon b{font-size:clamp(13px,2.4vw,28px)!important}', load: (S, id) => S.loadCase(id, {quiet: true}), more(S, o) { S.goView(o.view || 'abd'); if (o.hide) S.C.clearLesions(); return !!o.hide; }},   // hide: the belly before anyone knows what is wrong inside it
 };
 function walker(frame, home, K) {
   const w = frame.contentWindow, d = frame.contentDocument, S = w.__sim, q = s => d.querySelector(s);
   const MON = 'clamp(96px,30%,210px)', MONV = 'clamp(96px,30vh,210px)';
   const css = `html,body{height:100%;margin:0;overflow:hidden!important}
-header,aside,.pop,#qtx,#views,#cuts,#cutrow,#tools,#travel,#labs,#look,#pos,#lens,#bbig,#bctrav,#chip,#lvbar,#clock,#rail,#key,#simnav,#simnavfl,#ssplit,#pgrip,#asplit,.sdock,#ventbox,#alarm,#flowkey,#m3hint,#gdcard,#gdring,.blrow,#vqkey,.bcv-ctl,.bcv-big,.bcv-hide,.bcv-row,#monbox button{display:none!important}
+header,aside,.pop,#qtx,#views,#cuts,#cutrow,#tools,#travel,#labs,#look,#pos,#lens,#bbig,#bctrav,#chip,#lvbar,#clock,#rail,#key,#simnav,#simnavfl,#ssplit,#pgrip,#asplit,.sdock,#ventbox,#alarm,#flowkey,#m3hint,#gdcard,#gdring,#bmenu,#bmap,.blrow,#vqkey,.bcv-ctl,.bcv-big,.bcv-hide,.bcv-row,#monbox button{display:none!important}
 .wrap{display:block!important;height:100%!important;padding:0!important;margin:0!important;max-width:none!important}
 .stagecol{display:flex!important;flex-direction:column;height:100%!important;gap:0!important}
 #stage{flex:1 1 0!important;height:auto!important;min-height:0!important;border:0!important;border-radius:0!important}
@@ -126,9 +129,11 @@ ${K.mon}{flex:none;display:block!important;height:${MON}!important;border-width:
 #popCut .cpb{padding:0!important;overflow:hidden!important}#popCut .cutwrap{height:100%!important;max-height:none!important;border:0!important;border-radius:0!important}
 body.on3d #cwpan{opacity:0!important;pointer-events:none!important}
 body.calm #labels .lbl:not(.les):not(.dev){display:none!important}
+body.nolesion #labels .lbl.les{display:none!important}
 body.labs #labs{display:grid!important;flex:none;padding:3px;pointer-events:none}
 @media(max-width:600px){body.labs #labs{grid-template-columns:repeat(4,1fr)!important}body.labs #labs>:nth-child(n+9){display:none!important}}
-body.guest .stagecol .mon,body.guest #monrow,body.guest #monbox,body.guest #labs{display:none!important}body.guest #cvpan,body.guest #cwpan,body.guest #popCut.cutpop,body.guest .hbx,body.guest #m12 .box{height:100%!important}body.guest #listen{bottom:0!important}`;
+body.guest .stagecol .mon,body.guest #monrow,body.guest #monbox,body.guest #labs{display:none!important}body.guest #cvpan,body.guest #cwpan,body.guest #popCut.cutpop,body.guest .hbx,body.guest #m12 .box{height:100%!important}body.guest #listen{bottom:0!important}
+${K.css || ''}`;
   if (!q('#schoolcss')) d.head.append(Object.assign(d.createElement('style'), {id: 'schoolcss', textContent: css}));
   d.body.classList.toggle('calm', !!K.calm);   // name tags riding on a breathing chest shake, so they are left off there
   let turn = 0, at = home, used = true, timers = [];   // used: the first picture loads the case afresh, with this page's settings
@@ -145,7 +150,7 @@ body.guest .stagecol .mon,body.guest #monrow,body.guest #monbox,body.guest #labs
     else if (o.walk !== undefined) { d.body.classList.toggle('on3d', !o.pic); w.CaseWalk.open(id); w.CaseWalk.go(o.walk); used = true; }
     else if (o.cut) w.__cut.open(o.cut).then(() => { if (turn !== mine) return q('#popCut')?.classList.remove('on'); press(1, `#cutdots [data-i="${o.step || 0}"]`); w.dispatchEvent(new w.Event('resize')); });
     else used = K.more(S, o, d, id);
-    d.body.classList.toggle('labs', !!o.labs); w.dispatchEvent(new w.Event('resize')); swing(!w.matchMedia('(prefers-reduced-motion:reduce)').matches);
+    d.body.classList.toggle('labs', !!o.labs); d.body.classList.toggle('nolesion', !!o.hide); w.dispatchEvent(new w.Event('resize')); swing(!w.matchMedia('(prefers-reduced-motion:reduce)').matches);
   };
 }
 const kind = frame => frame.contentWindow.location.pathname.split('/').at(-2);
