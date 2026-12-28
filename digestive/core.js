@@ -16,7 +16,7 @@ function regionGeo(g, part, rid) {   // only the faces of one gut region (e.g. s
   RGEO.set(key, s); return s;
 }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=384';
+import {OrbitControls} from './OrbitControls.js?v=647';
 export {THREE};
 
 export const S = {hidden:new Set(), parts:[], meta:null, lm:{}, regions:[], layer:{}, listeners:{}, see:2, t:0, peri:0.6, fx:[], org:{}, hl:[], drawn:[], lesions:[], dev:{}, labels:[], segMode:false, cut:null};
@@ -79,11 +79,19 @@ float n = fbm(vO*2.6); vec3 c = diffuseColor.rgb;
 ${{
   gut:`c *= 0.86 + 0.24*n;
 // serosal vessels: arteries (bright red) and veins (darker, bluish) running round the bowel from the mesentery (vasa recta)
+#ifndef R3D_TONE                                       // real3d.js draws them as branching trees around the tube
 float vas = smoothstep(0.9,0.985,1.0-abs(fbm(vO*1.7+2.0)*2.0-1.0)); c = mix(c, vec3(0.72,0.16,0.16), vas*0.55);
 float ven = smoothstep(0.92,0.99,1.0-abs(fbm(vO*1.3+7.3)*2.0-1.0)); c = mix(c, vec3(0.34,0.16,0.3), ven*0.4);
+#endif
 // colon: yellow fat tags (appendices epiploicae) and a greyer serosa; small bowel: pinker, glistening
 float colz = smoothstep(0.66,0.68,vU)*(1.0-smoothstep(0.955,0.97,vU));
+#ifdef R3D_TONE
+// the three taeniae: bands of lengthwise muscle that shorten the colon into its pouches. The angle is counted from the front
+float tan3 = abs(mod(atan(vR3dP.x, vR3dP.z) + 1.0472, 2.0944) - 1.0472), taen = smoothstep(0.26, 0.10, tan3)*colz;
+c = mix(c, c*vec3(0.92,0.80,0.72), colz); c = mix(c, vec3(0.80,0.62,0.54), taen*0.45);
+#else
 float fatT = smoothstep(0.62,0.72,vn(vO*vec3(2.2,2.2,2.2)+3.1)); c = mix(c, vec3(0.93,0.78,0.42)*(0.9+0.2*n), colz*fatT*0.75);
+#endif
 float sbz = smoothstep(0.24,0.26,vU)*(1.0-smoothstep(0.655,0.67,vU)); c = mix(c, c*vec3(1.04,0.9,0.9), sbz*0.6);
 for (int i=0;i<8;i++){ vec4 f=uFx[i]; if (f.z<0.5) continue; float w = smoothstep(f.x-0.006,f.x+0.006,vU)*(1.0-smoothstep(f.y-0.006,f.y+0.006,vU))*f.w;
   if (abs(f.z-1.0)<0.1) c = mix(c, c*vec3(1.08,0.92,0.92), clamp(w,0.0,1.0)*0.5);
@@ -101,7 +109,7 @@ c = mix(c, vec3(0.86,0.68,0.36)*(0.9+0.2*n), uD*0.78);
 float pt = smoothstep(0.55,0.75,fbm(vO*1.6)); c = mix(c, mix(vec3(0.78,0.62,0.45), vec3(0.3,0.06,0.06), pt), uB*0.8);
 float nut = smoothstep(0.5,0.62,vn(vO*7.0)); c = mix(c, mix(vec3(0.75,0.55,0.35), vec3(0.32,0.05,0.07), nut), uE*0.7);
 if (!gl_FrontFacing) c *= 0.7;`,
-  panc:`c = mix(c, vec3(0.88,0.72,0.5), 0.35); float lb = smoothstep(0.3,0.7,vn(vO*9.0)); c *= 0.8 + 0.32*lb;
+  panc:`c = mix(c, vec3(0.88,0.72,0.5), 0.2); float lb = smoothstep(0.3,0.7,vn(vO*9.0)); c *= 0.8 + 0.32*lb;
 c = mix(c, vec3(0.86,0.36,0.26)*(0.8+0.3*lb), uA*0.8);
 float nk = smoothstep(0.45,0.7,fbm(vO*2.2)); c = mix(c, vec3(0.16,0.1,0.07), uB*nk);
 c = mix(c, vec3(0.92,0.9,0.82), uC*smoothstep(0.5,0.7,vn(vO*3.0)));`,
@@ -115,7 +123,11 @@ c = mix(c, vec3(0.2,0.85,1.0), hl*(0.16+0.1*sin(uT*4.0)));
 if (uBol.w > 0.0) { float bd = 1.0 - smoothstep(uBol.w*0.35, uBol.w, distance(vW, uBol.xyz)); c = mix(c, vec3(1.0,0.78,0.35), bd*0.55); }
 diffuseColor.rgb = c;`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-vec3 dn = vec3(fbm(vO*6.0+1.3), fbm(vO*6.0+7.1), fbm(vO*6.0+3.7)) - 0.5; normal = normalize(normal + dn*${kind === 'liver' ? '(0.22+uC*0.9)' : kind === 'panc' ? '0.55' : '0.3'});`);
+vec3 dn = vec3(fbm(vO*6.0+1.3), fbm(vO*6.0+7.1), fbm(vO*6.0+3.7)) - 0.5; 
+#ifdef R3D_TONE                                        // the surface itself comes from real3d.js
+dn *= ${kind === 'liver' ? '(0.04+uC*0.9)/(0.22+uC*0.9)' : '0.25'};
+#endif
+normal = normalize(normal + dn*${kind === 'liver' ? '(0.22+uC*0.9)' : kind === 'panc' ? '0.55' : '0.3'});`);
   };
   m.customProgramCacheKey = () => 'gi-' + kind;
   return m;
@@ -158,7 +170,7 @@ function mats() {
   MAT.portal = new THREE.MeshPhysicalMaterial({color:0x7d4a96, roughness:0.35, clearcoat:0.6});
   MAT.bile = new THREE.MeshPhysicalMaterial({color:0x6fa23a, roughness:0.35, clearcoat:0.7});
   MAT.pduct = new THREE.MeshPhysicalMaterial({color:0xf2d27a, roughness:0.35, clearcoat:0.6});
-  MAT.gland = organMat(0xe6c39a, 'panc', {roughness:0.6, clearcoat:0.2});
+  MAT.gland = organMat(0xdc9f88, 'panc', {roughness:0.5, clearcoat:0.2});
   MAT.tongue = organMat(0xc8605a, 'plain', {roughness:0.6});
   MAT.phar = organMat(0xc77a70, 'plain', {opacity:0.75});
   MAT.sph = new THREE.MeshPhysicalMaterial({color:0xff9a60, roughness:0.4, clearcoat:0.5, emissive:0x401000});
@@ -190,7 +202,7 @@ const SEGCOL = [[0, 0, 0], [0.95, 0.45, 0.25], [0.2, 0.6, 0.95], [0.4, 0.85, 0.9
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=384').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=647').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -229,7 +241,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=3')).json(); S.meta = meta; S.lm = meta.lm; S.regions = meta.regions;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=384')).unpackMesh('gi.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=647')).unpackMesh('gi.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('gi.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -362,8 +374,13 @@ function tubeMesh(pts, r, mat, key, opts = {}) {
   } else g = new THREE.TubeGeometry(curve, n, r, 10, false);
   const m = new THREE.Mesh(g, mat); m.userData.key = key; m.userData.curve = curve; m.userData.layer = opts.layer; return m;
 }
+function ball(detail) {                                 // a sphere whose triangles share their points, so that it stays smooth when it is bent
+  const p = new THREE.IcosahedronGeometry(1, detail).attributes.position, at = new Map(), P = [], ix = [];
+  for (let i = 0; i < p.count; i++) { const k = [p.getX(i), p.getY(i), p.getZ(i)].map(x => Math.round(x * 1e4)).join(); if (!at.has(k)) { at.set(k, P.length / 3); P.push(p.getX(i), p.getY(i), p.getZ(i)); } ix.push(at.get(k)); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(ix); return g;
+}
 function blob(c, s, mat, key, layer, seed = 1, rough = 0.18) {
-  const g = new THREE.IcosahedronGeometry(1, 3), pos = g.attributes.position;
+  const g = ball(8), pos = g.attributes.position;
   for (let i = 0; i < pos.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(pos, i); const k = 1 + rough * Math.sin(v.x * 3.1 * seed + v.y * 2.3) * Math.cos(v.z * 2.7 + seed); pos.setXYZ(i, v.x * s[0] * k, v.y * s[1] * k, v.z * s[2] * k); }
   g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); m.position.copy(c.isVector3 ? c : V3(c)); m.userData.key = key; m.userData.layer = layer; return m;
 }

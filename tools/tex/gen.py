@@ -133,37 +133,60 @@ def organ(n=N, s=61):
     O = np.clip(blur(v, 0.7) * 0.9, 0, 1)
     return C, H, O, 1.5
 
-def gland(n=N, s=71):
-    """lobulated gland: pancreas, salivary glands, thyroid, thymus, breast"""
-    f1, f2, idm = cells(n, 9, s, 0.95)
-    edge = f2 - f1
-    dome = smooth(0.0, 0.5, edge)
-    f1b, f2b, idb = cells(n, 27, s + 1, 0.95)
-    dome2 = smooth(0.0, 0.4, f2b - f1b)
-    grain = field(n, band(100, 50), s + 2)
-    H = dome * 1.0 + dome2 * 0.55 + grain * 0.07
-    cloud = field(n, power(2.3, 1, 8), s + 3)
-    lum = (dome - 0.75) * 0.2 + (dome2 - 0.75) * 0.1 + (idm - 0.5) * 0.1 + (idb - 0.5) * 0.06 + grain * 0.014 + cloud * 0.03
-    C = tint(n, lum, warm=(idm - 0.5) * 0.1 + cloud * 0.03, red=(idb - 0.5) * 0.06)
-    cleft = smooth(0.16, 0.0, edge)
-    v = vessels(n, s + 4, trunks=4, r0=1.4, wander=0.28, branch=0.05, rmin=0.4, length=380)
-    O = np.clip(cleft * 0.9 + blur(v, 0.6) * 0.5, 0, 1)                # fat and vessels in the clefts
-    return C, H, O, 4.0
+def gland(n=1024, s=71):
+    """lobulated gland: pancreas, salivary glands, thymus. Soft, moist lobules half a centimeter wide with smaller ones inside,
+    thin clefts with a little fat and the finest vessels"""
+    bx = field(n, power(2.4, 1, 14), s + 5) * n * 0.014; by = field(n, power(2.4, 1, 14), s + 6) * n * 0.014
+    f1, f2, idm = cells(n, 7, s, 0.95, dx=bx, dy=by)
+    g1, g2, idg = cells(n, 19, s + 1, 0.95, dx=bx * 0.8, dy=by * 0.8)
+    edge = f2 - f1; fine = g2 - g1
+    dome = np.sqrt(np.clip(1 - np.clip(1 - edge / 0.75, 0, 1) ** 2, 0, 1)); dome2 = np.sqrt(np.clip(1 - np.clip(1 - fine / 0.6, 0, 1) ** 2, 0, 1))
+    grain = field(n, power(1.6, 20, 200), s + 2); cloud = field(n, power(2.3, 1, 8), s + 3)
+    H = blur(dome, 4) * 0.62 + blur(dome2, 2.5) * 0.24 + grain * 0.012 + cloud * 0.16
+    cleft = smooth(0.13, 0.0, edge); cl2 = smooth(0.11, 0.0, fine) * 0.3
+    lum = (dome - 0.75) * 0.10 + (dome2 - 0.75) * 0.05 + (idm - 0.5) * 0.09 + (idg - 0.5) * 0.05 + grain * 0.008 + cloud * 0.03
+    C = tint(n, lum, warm=(idm - 0.5) * 0.10 + cloud * 0.03, red=(idg - 0.5) * 0.06 + (idm - 0.5) * 0.05)
+    v = vessels(n, s + 4, trunks=9, r0=1.9, wander=0.28, branch=0.05, rmin=0.5, length=420)
+    C[..., 0] *= 1 + 0.12 * blur(v, 0.8); C[..., 2] *= 1 - 0.30 * blur(v, 0.8)
+    O = np.clip(blur(cleft, 1.5) * 0.55 + blur(cl2, 1.2) * 0.4, 0, 1)       # second color: fat and shade in the clefts
+    return C, H, O, 2.6
 
-def gut(n=N, s=81):
-    """serosa of bowel, stomach, bladder, uterus: glistening, with fine vessels and faint muscle bands"""
+def gut(n=1024, s=81):
+    """serosa of bowel, stomach, bladder, uterus: smooth and wet. Its vessels run around the tube (the u axis here, the length of
+    the gut is v): each artery with its vein, rising from below, forking at narrow angles and thinning out"""
     cloud = field(n, power(2.5, 1, 8), s)
+    fine = field(n, power(1.8, 12, 160), s + 5)
     bend = field(n, power(2.6, 1, 4), s + 6)
-    bands = warp(fibres(n, s + 1, 5, 40, 1.6, 1.0), bend * 9, 0)
-    v1 = vessels(n, s + 3, trunks=6, r0=2.5, wander=0.17, branch=0.06, rmin=0.4, length=900, twig=0.72, bias=np.pi / 2)
-    v2 = vessels(n, s + 4, trunks=12, r0=1.2, wander=0.34, branch=0.07, rmin=0.36, length=340)
-    v = np.maximum(blur(v1, 0.7), blur(v2, 0.5) * 0.75)
-    H = cloud * 0.5 + bands * 0.1 + blur(v1, 1.4) * 0.5
-    lum = cloud * 0.05 + bands * 0.014
-    halo = blur(v1, 5) * 0.6                                             # a blush around the larger vessels
-    C = tint(n, lum - halo * 0.04, warm=cloud * 0.03, red=halo * 0.12 + cloud * 0.02)
-    O = np.clip(v, 0, 1)
-    return C, H, O, 1.5
+    bands = warp(fibres(n, s + 1, 14, 120, 1.6, 0.8), bend * 14, 0)       # the outer muscle coat, along the gut, seen through the serosa
+    art = np.zeros((n, n)); vein = np.zeros((n, n)); r = rng(s + 3); px = n / 7.0 / 10   # pixels in a millimeter
+    rows = 9
+    for i in range(rows):
+        way = 0.0 if i % 2 else np.pi                                      # from one side, then from the other
+        y0 = (i + 0.5 + (r.random() - 0.5) * 0.7) * n / rows; x0 = r.random() * n; big = 0.75 + 0.5 * r.random()
+        for buf, dy, rad, seed in ((art, 0.0, 0.34, 1), (vein, 0.95 + 0.5 * r.random(), 0.5, 2)):
+            grow(buf, x0, y0 + dy * px, way, rad * px * big, 0.115 * px, (3.6 + 2.2 * r.random()) * 10 * px, rng(s * 100 + i), px)
+    net = vessels(n, s + 4, trunks=34, r0=1.25, wander=0.3, branch=0.06, rmin=0.45, length=260)       # the finest branches between them
+    a = blur(art, 0.8); v = blur(vein, 1.0); c = blur(net, 0.7)
+    blush = blur(np.maximum(art, vein), 16)
+    H = cloud * 0.35 + bands * 0.035 + fine * 0.05 + blur(art, 2.2) * 0.35 + blur(vein, 2.6) * 0.42
+    C = tint(n, cloud * 0.045 + bands * 0.010 + fine * 0.012, warm=cloud * 0.03, red=cloud * 0.02 + blush * 0.10)
+    # arteries bright, veins bluish. The green of this picture is also used enlarged for the large clouds, so it stays free of vessels
+    C[..., 0] *= 1 + 0.10 * a - 0.34 * v; C[..., 2] *= 1 - 0.05 * a + 0.30 * v
+    O = np.clip(a * 0.72 + v * 0.62 * (1 - a) + c * 0.30, 0, 1)
+    return C, H, O, 1.3
+
+def grow(buf, x, y, th, rad, rmin, left, r, px, start=True):
+    """one vessel and its branches, along heading th; starts out of sight and thins out"""
+    n = buf.shape[0]; way = th; step = max(1.0, 0.16 * px); run = 0.0; rad0 = rad; next_ = (3 + 5 * r.random()) * px; side = 1 if r.random() < 0.5 else -1; curl = 0.0
+    while left > 0 and rad > rmin:
+        up = min(1.0, run / (6.0 * px)) if start else 1.0
+        stamp(buf, x % n, y % n, max(rad * (0.55 + 0.45 * up), 0.5), up * min(1.0, 0.55 + 0.45 * rad / (0.3 * px)))
+        curl = curl * 0.9 + (r.random() - 0.5) * 0.055; th += curl + np.sin(way - th) * 0.05
+        x += np.cos(th) * step; y += np.sin(th) * step; run += step; left -= step; rad *= 1 - 0.0042 * step / (0.16 * px)
+        next_ -= step
+        if next_ < 0 and rad > rmin * 1.25:
+            a = 0.35 + 0.45 * r.random(); grow(buf, x, y, th + side * a, rad * (0.62 + 0.16 * r.random()), rmin, left * 0.8, r, px, False)
+            th -= side * a * 0.35; rad *= 0.9; side = -side if r.random() < 0.8 else side; next_ = (3 + 6 * r.random()) * px * (0.6 + 0.8 * rad / rad0)
 
 def mucosa(n=N, s=91):
     f1, f2, idm = cells(n, 52, s, 0.9)
@@ -246,19 +269,24 @@ def skin(n=N, s=131):
     O = smooth(0.8, 2.2, blot) * 0.6                                      # redder, better perfused patches
     return C, H, O, 2.2
 
-def lung(n=N, s=141):
-    f1, f2, idm = cells(n, 7, s, 0.95)
+def lung(n=1024, s=141):
+    """pleural surface: smooth and wet over an uneven pink, the outlines of the lobules in thin broken lines, a little carbon in them"""
+    bx = field(n, power(2.4, 1, 14), s + 5) * n * 0.012; by = field(n, power(2.4, 1, 14), s + 6) * n * 0.012
+    f1, f2, idm = cells(n, 5, s, 0.98, dx=bx, dy=by)                      # secondary lobules, a centimeter or two wide
     edge = f2 - f1
-    sept = smooth(0.09, 0.0, edge)                                        # lines around the secondary lobules
-    f1b, f2b, idb = cells(n, 60, s + 1, 0.95)
-    acini = smooth(0.0, 0.35, f2b - f1b)
-    cloud = field(n, power(2.4, 1, 8), s + 2)
-    soot = smooth(0.5, 1.8, field(n, band(14, 9), s + 3)) * sept           # carbon in the septa
-    H = (smooth(0.0, 0.3, edge) - 0.85) * 0.5 + (acini - 0.8) * 0.18 + cloud * 0.3
-    lum = (acini - 0.8) * 0.05 + (idm - 0.5) * 0.08 + cloud * 0.05 - sept * 0.1
-    C = tint(n, lum, warm=(idm - 0.5) * 0.05, red=cloud * 0.04 + (idm - 0.5) * 0.04)
-    O = np.clip(sept * 0.55 + soot * 0.8, 0, 1)
-    return C, H, O, 2.2
+    g1, g2, idg = cells(n, 15, s + 7, 0.95, dx=bx * 0.7, dy=by * 0.7)      # acini, a few millimeters, hardly visible
+    fine = g2 - g1
+    open_ = smooth(-0.9, 0.7, field(n, power(2.0, 2, 16), s + 8))          # the lines come and go
+    sept = smooth(0.035, 0.0, edge) * (0.08 + 0.92 * open_)
+    thin = smooth(0.09, 0.0, fine) * smooth(0.1, 1.3, field(n, power(2.0, 2, 14), s + 9))
+    cloud = field(n, power(2.3, 1, 9), s + 2); blot = field(n, power(2.0, 3, 30), s + 10)
+    grain = field(n, band(150, 80), s + 1)                                 # the alveoli under the pleura: a very fine stipple
+    soot = smooth(0.6, 2.1, field(n, power(1.5, 6, 40), s + 3)) * smooth(0.10, 0.0, edge)
+    H = smooth(0.0, 0.22, edge) * 0.10 + smooth(0.0, 0.3, fine) * 0.05 + cloud * 0.22 + blot * 0.05 + grain * 0.02
+    lum = (idm - 0.5) * 0.10 + (idg - 0.5) * 0.03 + cloud * 0.05 + blot * 0.035 + grain * 0.012
+    C = tint(n, lum, warm=(idm - 0.5) * 0.04 + blot * 0.02, red=cloud * 0.07 + (idm - 0.5) * 0.12 + blot * 0.05)
+    O = np.clip(blur(sept, 1.0) * 0.42 + blur(thin, 0.8) * 0.13 + blur(soot, 1.2) * 0.6, 0, 1)
+    return C, H, O, 1.1
 
 def membrane(n=N, s=151):
     """thin glistening sheet: peritoneum, pleura, dura, pericardium, fascia"""
@@ -273,22 +301,19 @@ def membrane(n=N, s=151):
     O = np.clip(blur(v, 0.6) * 0.8, 0, 1)
     return C, H, O, 1.3
 
-def heart(n=N, s=161):
-    """epicardial surface: muscle seen through a thin wet coat, small vessels, flecks of fat"""
+def heart(n=1024, s=161):
+    """epicardial surface: red-brown muscle seen through a thin wet coat, its fibers only a hint, fine vessels with a trace of fat"""
     swirl = field(n, power(2.6, 1, 4), s + 1)
-    fib = warp(fibres(n, s, 12, 110, 1.6, 0.6), swirl * 16, swirl * 4)
-    cloud = field(n, power(2.4, 1, 9), s + 3)
-    v = vessels(n, s + 4, trunks=8, r0=1.8, wander=0.22, branch=0.06, rmin=0.38, length=600)
-    patch = smooth(0.9, 0.995, pct(field(n, power(2.4, 1, 9), s + 6)))         # where fat gathers: soft irregular patches
-    lob = field(n, band(14, 40), s + 5)
-    fatm = patch * (0.75 + 0.25 * smooth(-0.5, 0.8, lob))
-    vb = blur(v, 0.6)
-    H = fib * 0.3 * (1 - patch) + cloud * 0.35 + blur(v, 1.1) * 0.45 + fatm * 0.35 + lob * 0.12 * patch
-    lum = fib * 0.04 + cloud * 0.05
-    C = tint(n, lum, warm=cloud * 0.035, red=fib * 0.02 + blur(v, 4) * 0.08)
-    C = C * (1 - vb[..., None] * np.array([0.25, 0.62, 0.62])[None, None, :])  # small vessels drawn straight into the colour, dark red
-    O = np.clip(fatm * 0.8, 0, 1)                                              # second colour: fat
-    return C, H, O, 2.0
+    fib = warp(fibres(n, s, 14, 260, 2.2, 0.75), swirl * 34, swirl * 8)
+    cloud = field(n, power(2.4, 1, 9), s + 3); blot = field(n, power(1.9, 4, 40), s + 5)
+    art = np.zeros((n, n)); r = rng(s + 4); px = n / 6.0 / 10
+    for i in range(7): grow(art, r.random() * n, r.random() * n, np.pi / 2 + (r.random() - 0.5) * 1.6, (0.22 + 0.16 * r.random()) * px, 0.1 * px, (2.5 + 2 * r.random()) * 10 * px, rng(s * 100 + i), px)
+    a = blur(art, 0.9); by = blur(art, 13) * smooth(-0.6, 0.9, field(n, power(1.8, 6, 50), s + 6))
+    H = fib * 0.030 + cloud * 0.40 + blot * 0.07 + blur(art, 2.4) * 0.4 + by * 0.4
+    C = tint(n, fib * 0.013 + cloud * 0.05 + blot * 0.028, warm=cloud * 0.03, red=fib * 0.008 + cloud * 0.03)
+    C[..., 0] *= 1 + 0.30 * a; C[..., 2] *= 1 - 0.35 * a                   # (its green is also used enlarged for the large clouds and stays free of vessels)
+    O = np.clip(by * 1.5 * (1 - a), 0, 0.6)                                # second color: fat along the vessels
+    return C, H, O, 1.5
 
 def clot(n=N, s=171):
     cloud = field(n, power(2.4, 1, 8), s)

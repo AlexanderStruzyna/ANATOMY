@@ -8,7 +8,7 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=627';
+import {OrbitControls} from './OrbitControls.js?v=647';
 export {THREE};
 
 export const S = {parts:[], ves:[], vk:{}, layer:{}, listeners:{}, skin:null, brain:[], organs:[], heart:null, lungs:[], pa:null, pv:null,
@@ -138,7 +138,7 @@ export const COL = {art:[0.62, 0.035, 0.03], artTB:[0.92, 0.1, 0.08], vein:[0.17
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=627').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=647').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
@@ -181,7 +181,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=627')).unpackMesh('vasc.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=647')).unpackMesh('vasc.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('vasc.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -482,7 +482,7 @@ function paintBrain() {
     const c = p.geo.attributes.color, at = p.attr;
     for (let i = 0; i < c.count; i++) {
       const ob = S.ves[at[i]]; const f = ob ? minFlow(ob.k) : 1;
-      let col = [0.93, 0.66, 0.7];
+      let col = [0.84, 0.40, 0.46];                       // clearly pink
       if (S.terr && ob) { const t = TERR[ob.k.replace(/\d*_[RL]$/, '')] || [0.9, 0.9, 0.9]; col = mixc(col, t, 0.7); }
       if (f < 0.6) col = mixc(col, [0.35, 0.22, 0.3], clamp((0.6 - f) / 0.5, 0, 1));
       c.setXYZ(i, col[0], col[1], col[2]);
@@ -493,7 +493,7 @@ function paintBrain() {
 export const CORF = [1, 1, 1];   // RCA, LAD, LCx flow (set by cases)
 function paintHeart() {
   const p = S.heart; if (!p) return; const c = p.geo.attributes.color;
-  for (let i = 0; i < c.count; i++) { const f = CORF[p.attr[i]]; const col = mixc([0.35, 0.16, 0.22], [0.66, 0.22, 0.2], clamp(f, 0, 1)); c.setXYZ(i, col[0], col[1], col[2]); }
+  for (let i = 0; i < c.count; i++) { const f = CORF[p.attr[i]]; const col = mixc([0.20, 0.09, 0.14], [0.44, 0.10, 0.075], clamp(f, 0, 1)); c.setXYZ(i, col[0], col[1], col[2]); }
   c.needsUpdate = true;
 }
 export const LOBEF = [1, 1, 1, 1, 1, 1];   // pulmonary arterial flow per lobe (trunk, RUL, RML, RLL, LUL, LLL)

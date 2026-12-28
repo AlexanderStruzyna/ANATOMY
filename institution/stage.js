@@ -19,7 +19,7 @@ const shut = () => { window.CellView?.close(); for (const id of ['popCut', 'popK
 async function load(ref, file) {
   const [, kind, key] = /^([ck]):(.+)$/.exec(ref) || [];
   if (kind === 'c') { await script('../whole/cutaway.js?v=546', { type: 'module', 'data-sim': 'institution', 'data-three': '../surgery/' }); shut(); await window.__cut.open(key); }
-  else if (kind === 'k') { const K = await import('../renal/cutaway.js?v=646'); shut(); K.openCut(key, kidneyBox); }
+  else if (kind === 'k') { const K = await import('../renal/cutaway.js?v=647'); shut(); K.openCut(key, kidneyBox); }
   else {
     const sim = ref.split('/')[0];
     window.CellScenes ||= []; await script(`../${file || sim + '/cellscn.js'}${V}`);

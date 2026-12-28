@@ -31,7 +31,7 @@
   var W = window, D = document;
   if (W.Real3D) return;
   var me = D.currentScript, BASE = W.REAL3D_BASE || (me && me.src ? me.src.replace(/[^/]*$/, '') : '../');
-  var TEXV = '6';                                      // bump when the pictures in ../tex change
+  var TEXV = '7';                                      // bump when the pictures in ../tex change
   var SIM = (location.pathname.replace(/[^/]*$/, '').match(/([a-z0-9-]+)\/$/i) || [])[1] || '';
   var Q = location.search || '';
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -57,17 +57,19 @@
     cartilage: {t: 'cartilage', cm: 4.0, n: 0.4,  c: 0.8,  o: 0.5,  c2: 0xe9d9c9, r: 0.3,  f: 0.6,  fs: 0.10, w: 0.5,  s: 0.6,  st: [0.95, 0.8, 0.75], cr: 0.3, cs: 0.4},
     fat:       {t: 'fat',       cm: 3.2, n: 1.0,  c: 1.0,  o: 0.9,  c2: 0xb32a1e, r: 0.4,  f: 0.6,  fs: 0.10, w: 0.6,  s: 0.9,  st: [1, 0.6, 0.25],   cr: 0.22, cs: 0.5},
     organ:     {t: 'organ',     cm: 6.0, n: 0.4,  c: 0.6,  o: 0.5,  c2: 0x3f0f14, r: 0.3,  f: 0.9,  fs: 0.07, w: 0.35, s: 0.7,  st: [1, 0.2, 0.15],   cr: 0.2,  cs: 0.35},
-    gland:     {t: 'gland',     cm: 2.6, n: 0.9,  c: 1.0,  o: 0.8,  c2: 0xf0cf8a, r: 0.4,  f: 0.55, fs: 0.10, w: 0.5,  s: 0.8,  st: [1, 0.45, 0.3],   cr: 0.25, cs: 0.45},
-    gut:       {t: 'gut',       cm: 7.0, n: 0.5,  c: 1.0,  o: 1.0,  c2: 0x991a1a, r: 0.3,  f: 0.8,  fs: 0.08, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.22],   cr: 0.23, cs: 0.5},
+    gland:     {t: 'gland',     cm: 3.8, n: 0.75, c: 1.0,  o: 0.7,  c2: 0xe2b878, r: 0.3,  f: 0.75, fs: 0.09, w: 0.5,  s: 0.8,  st: [1, 0.45, 0.3],   cr: 0.25, cs: 0.45},
+    gut:       {t: 'gut',       cm: 7.0, n: 0.5,  c: 1.0,  o: 0.85, c2: 0x8f1a1c, r: 0.3,  f: 0.8,  fs: 0.08, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.22],   cr: 0.23, cs: 0.5, thin: 0.45, ax: 1},
     mucosa:    {t: 'mucosa',    cm: 3.5, n: 0.6,  c: 1.0,  o: 0.7,  c2: 0x8f1c22, r: 0.3,  f: 0.9,  fs: 0.07, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.25],   cr: 0.27, cs: 0.4},
     brain:     {t: 'brain',     cm: 5.0, n: 0.5,  c: 0.9,  o: 0.9,  c2: 0x9e1a1f, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.4],    cr: 0.22, cs: 0.4},
     vessel:    {t: 'vessel',    cm: 3.0, n: 0.8,  c: 1.0,  o: 0.3,  c2: 0xd9a798, r: 0.6,  f: 0.55, fs: 0.13, w: 0.45, s: 0.8,  st: [1, 0.3, 0.25],   cr: 0.3,  cs: 0.6, thin: 0.45},
     nerve:     {t: 'nerve',     cm: 1.6, n: 1.0,  c: 1.0,  o: 0.6,  c2: 0xf3e6c4, r: 0.4,  f: 0.6,  fs: 0.11, w: 0.5,  s: 0.6,  st: [1, 0.75, 0.4],   cr: 0.3,  cs: 0.35, fib: 1, ax: 1},
     skin:      {t: 'skin',      cm: 3.0, n: 0.55, c: 0.9,  o: 0.5,  c2: 0xc97a70, r: 0.3,  f: 0.22, fs: 0.30, w: 0.4,  s: 0.7,  st: [1, 0.35, 0.25],  cr: 0.2,  cs: 0.4},
-    lung:      {t: 'lung',      cm: 5.0, n: 0.6,  c: 1.0,  o: 0.8,  c2: 0x3a3a44, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.35],   cr: 0.2,  cs: 0.45},
+    lung:      {t: 'lung',      cm: 7.0, n: 0.6,  c: 1.0,  o: 0.8,  c2: 0x3a3a44, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.35],   cr: 0.2,  cs: 0.45},
     membrane:  {t: 'membrane',  cm: 5.0, n: 0.5,  c: 0.9,  o: 0.7,  c2: 0xa32a26, r: 0.3,  f: 0.85, fs: 0.07, w: 0.5,  s: 0.6,  st: [1, 0.6, 0.5],    cr: 0.25, cs: 0.35},
     valve:     {t: 'membrane',  cm: 3.0, n: 0.3,  c: 0.6,  o: 0.2,  c2: 0xa32a26, r: 0.2,  f: 0.7,  fs: 0.08, w: 0.6,  s: 0.8,  st: [1, 0.7, 0.55],   cr: 0.3,  cs: 0.3},
-    heart:     {t: 'heart',     cm: 6.0, n: 0.7,  c: 1.0,  o: 0.55, c2: 0xe8d29c, r: 0.4,  f: 0.8,  fs: 0.08, w: 0.4,  s: 0.8,  st: [1, 0.25, 0.18],  cr: 0.23, cs: 0.45},
+    node:      {t: 'organ',     cm: 3.0, n: 0.3,  c: 0.5,  o: 0.4,  c2: 0x8a3a34, r: 0.3,  f: 0.6,  fs: 0.10, w: 0.4,  s: 0.8,  st: [1, 0.4, 0.3],    cr: 0.2,  cs: 0.3},
+    eye:       {t: 'gut',       cm: 2.4, n: 0.04, c: 0.4,  o: 0.3,  c2: 0x9a2c26, r: 0.0,  f: 1.0,  fs: 0.05, w: 0.25, s: 0.5,  st: [1, 0.55, 0.45], cr: 0.2,  cs: 0.15, eye: 1, ax: 1},
+    heart:     {t: 'heart',     cm: 6.0, n: 0.7,  c: 1.0,  o: 0.4,  c2: 0xe8d29c, r: 0.4,  f: 0.8,  fs: 0.08, w: 0.4,  s: 0.8,  st: [1, 0.25, 0.18],  cr: 0.23, cs: 0.45},
     clot:      {t: 'clot',      cm: 3.0, n: 0.8,  c: 1.0,  o: 0.5,  c2: 0x2a0508, r: 0.3,  f: 1.0,  fs: 0.06, w: 0.2,  s: 0.4,  st: [1, 0.1, 0.1],    cr: 0.3,  cs: 0.4}
   };
 
@@ -80,7 +82,7 @@
     pfat: 'fat', kfat: 'fat', breast: 'fat',
     liver: 'organ', spleen: 'organ', kid: 'organ', kidney: 'organ', kcortex: 'organ', kmed: 'organ', kpap: 'organ', kcaps: 'organ',
     gland: 'gland', gland2: 'gland', thymus: 'gland', adr: 'gland', adrenal: 'gland', para: 'gland', panc: 'gland', prostate: 'gland', ptz: 'gland', pcz: 'gland', ppz: 'gland',
-    testis: 'gland', ovary: 'gland', bsv: 'gland', sv: 'gland', epid: 'gland', node: 'gland',
+    testis: 'gland', ovary: 'gland', bsv: 'gland', sv: 'gland', epid: 'gland', node: 'node',
     eso: 'gut', bowel: 'gut', blad: 'gut', bladder: 'gut', bwall: 'gut', ureter: 'gut', urethra: 'gut', tube: 'gut', vas: 'gut', duct: 'gut', pduct: 'gut', gb: 'gut',
     kcalw: 'gut', bejd: 'gut', cord: 'gut', erectile: 'gut', rete: 'gut',
     vulva: 'mucosa', vulva2: 'mucosa', kcal: 'mucosa', btrig: 'mucosa', bveru: 'mucosa', glans: 'mucosa',
@@ -91,7 +93,7 @@
     pa: 'vessel', pv: 'vessel', patree: 'vessel', pvtree: 'vessel', kart: 'vessel', kvein: 'vessel', pvein: 'vessel', portal: 'vessel',
     nerve: 'nerve', n: 'nerve', cn2: 'nerve',
     peri: 'membrane', gerota: 'membrane', broad: 'membrane', tunica: 'membrane', bursa: 'membrane',
-    dev: null, cond: null, nucleus: null, csf: null, vent: null, space: null, pleura: null, kurine: null, burine: null, eye: null, neph: null, lob: null, perit: null
+    dev: null, cond: null, nucleus: null, csf: null, vent: null, space: null, pleura: null, kurine: null, burine: null, eye: 'eye', neph: null, lob: null, perit: null
   };
   // broad category words: the name decides first, this is the fallback
   var BROAD = {organ: 'organ', gut: 'gut', uro: 'gut', male: 'gland', repro: 'gut', deep: 'brain', mouth: 'mucosa', wall: 'muscle', connective: 'tendon', preg: 'gut',
@@ -117,13 +119,13 @@
     [/(rectus|tendon|synovial|carotid|femoral|axillary|fascial|dural|nerve|optic nerve) sheath/, 'membrane'],
     [/catheter|\btubes?\b|\bcuff\b|flange|\bwires?\b|pacing|pacemaker|\bleads?\b|needle|stent|\bpump|cannula|\bdrains?\b|balloon|device|\bclips?\b|suture|staple|implant|screw|\bplate\b|\brod\b|electrode|sensor\b|\bprobe|towel|drape|\bpads?\b|ventilator|circuit|sheath|\bcoil|filter|graft|prosthe|\bmesh\b|\bbag\b|monitor|\bbolt\b|\bshunt|mechanical|oxygenator|scope\b|trocar|\bport\b|occluder/, null],
     [/urine|fluid|\bcsf\b|effusion|ascites|\bbile\b|\bair\b|\bgas\b|\bpus\b|edema|\bwater|lumen|cavity|\bspace\b|lateral ventricle|third ventricle|fourth ventricle|cistern|aqueduct|\bstones?\b|calcul|contents|inguinal ring|\bpouch\b|\bfossa\b(?! fat)/, null],
-    [/eyeball|\beyes?\b|cornea|sclera|\blens\b|\biris\b|\bretina\b|vitreous|pupil/, null]
+    [/eyeball/, 'eye'], [/\beyes?\b|cornea|sclera|\blens\b|\biris\b|\bretina\b|vitreous|pupil/, null]
   ];
   // NAMES is asked after them, first match wins.
   var NAMES = [
     [/clot|thromb|hematoma|hemorrhage|\bbleed|embol|\bblood\b/, 'clot'],
     [/tooth|teeth|incisor|\bmolar|canine|premolar|enamel/, 'tooth'],
-    [/\bnodes?\b|lymph/, 'gland'],
+    [/\bnodes?\b|lymph/, 'node'],
     [/cartilage|\bdis[ck]s?\b|meniscus|labrum|trachea|bronch|larynx|epiglott|cricoid|arytenoid/, 'cartilage'],
     [/choroid plexus/, 'brain'],
     [/arter(y|ies|ial)\b|\bveins?\b|\bvena\b|aorta|venous plexus|pampiniform|hemorrhoid/, 'vessel'],
@@ -154,7 +156,7 @@
   function obj(u) { var k = ['part', 'p', 'ves', 'nerve', 'info', 'x3d'], i; for (i = 0; i < k.length; i++) if (u[k[i]] && typeof u[k[i]] === 'object') return u[k[i]]; return null; }
   function nameOf(o) {
     var u = o.userData || {}, c = obj(u);
-    return str(u.name) || (c && (str(c.n) || str(c.name))) || str(u.n) || str(o.name) || (o.parent ? str(o.parent.name) : '');
+    return str(u.name) || (c && (str(c.n) || str(c.name))) || str(u.n) || str(o.name) || (SIM === 'digestive' && str(u.key)) || (o.parent ? str(o.parent.name) : '');
   }
   function clean(nm) { return nm.toLowerCase().replace(/\([^)]*\)?/g, ' ').replace(/[:;].*$/, '').replace(/\s+/g, ' ').trim(); }
   function words(o, m) {                   // [exact words, layer words]
@@ -223,7 +225,7 @@
     K = STATE[key] = {key: key, d: d, n: 0,
       uC: {value: blankC}, uN: {value: blankN},
       uA: {value: [1 / d.cm, d.n, d.c, d.o]}, uB: {value: [c2[0], c2[1], c2[2], d.r]},
-      uF: {value: [d.f * film, d.fs, d.w, d.s]}, uS: {value: [d.st[0], d.st[1], d.st[2], 0]}, uM: {value: [d.cr, d.cs, d.thin || 0, d.fib ? 0 : 1]}};
+      uF: {value: [d.f * film, d.fs, d.w, d.s]}, uS: {value: [d.st[0], d.st[1], d.st[2], 0]}, uM: {value: [d.cr, d.cs, d.thin || 0, d.eye ? -1 : d.fib ? 0 : 1]}};
     var T2 = PICS[d.t] || (PICS[d.t] = {users: [], c: null, n: null});
     T2.users.push(K);
     if (T2.c) K.uC.value = T2.c; if (T2.n) K.uN.value = T2.n;
@@ -263,7 +265,7 @@
   var F_COLOR = '\nvec3 r3nx = vec3( 0.5, 0.5, 0.0 ), r3ny = r3nx, r3nz = r3nx; vec3 r3w = vec3( 0.0 );\n' +
     'if ( opacity > 0.55 ) {\n' +
     '  r3dOn = 1.0;\n' +
-    '  r3w = abs( normalize( vR3dN ) ); r3w *= r3w; r3w *= r3w; r3w.y *= r3dM.w; r3w /= ( r3w.x + r3w.y + r3w.z + 1e-5 );\n' +
+    '  r3w = abs( normalize( vR3dN ) ); r3w *= r3w; r3w *= r3w; r3w.y *= abs( r3dM.w ); r3w /= ( r3w.x + r3w.y + r3w.z + 1e-5 );\n' +
     '  vec3 r3p = vR3dP * r3dA.x;\n' +
     '  vec3 r3dx = dFdx( r3p ), r3dy = dFdy( r3p );\n' +
     '  r3dFd = 1.0 - 0.7 * smoothstep( 2.0, 6.5, 0.5 * log2( max( dot( r3dx, r3dx ), dot( r3dy, r3dy ) ) + 1e-12 ) + 10.0 );\n' +
@@ -283,10 +285,19 @@
     '  float r3o = r3nx.b * r3w.x + r3ny.b * r3w.y + r3nz.b * r3w.z;\n' +
     '  diffuseColor.rgb = mix( diffuseColor.rgb, r3dB.rgb, saturate( r3o * r3dA.w * r3th * r3so ) );\n' +
     '  roughnessFactor = clamp( roughnessFactor * ( 1.0 + r3dB.w * ( 1.0 - r3c.g ) * 3.0 ), 0.05, 1.0 );\n' +
+    '  if ( r3dM.w < -0.5 ) {\n' +                       // an eyeball: pupil, iris with its fibers and dark rim, white coat (e: degrees off the direction of gaze)
+    '    vec3 q = normalize( vR3dP ); float e = degrees( acos( clamp( q.y, -1.0, 1.0 ) ) ), z = atan( q.z, q.x );\n' +
+    '    float r3i = 0.5 + 0.5 * sin( z * 47.0 + 2.2 * sin( z * 13.0 ) + e * 0.12 * sin( z * 9.0 ) ), r3j = 0.5 + 0.5 * sin( z * 89.0 + 1.7 * sin( z * 31.0 + e * 0.4 ) );\n' +
+    '    vec3 r3k = mix( vec3( 0.22, 0.105, 0.04 ), vec3( 0.085, 0.04, 0.018 ), smoothstep( 13.0, 25.0, e ) ) * ( 0.65 + 0.5 * r3i * r3j + 0.25 * r3j );\n' +
+    '    r3k = mix( vec3( 0.003 ), r3k, smoothstep( 8.6, 9.8, e + 0.5 * r3i ) ) * ( 1.0 - 0.8 * smoothstep( 24.5, 28.5, e ) );\n' +
+    '    diffuseColor.rgb = mix( r3k, diffuseColor.rgb * mix( vec3( 0.86, 0.83, 0.79 ), vec3( 0.80, 0.62, 0.55 ), smoothstep( 40.0, 110.0, e ) ), smoothstep( 28.0, 30.5, e ) );\n' +
+    '    roughnessFactor = 0.15;\n' +
+    '  }\n' +
     '}\n';
   // relief: the three projected slopes are turned into one change of the surface direction, in view space
   var F_NORMAL = '\nr3dNs = normal; r3dNf = normal;\n' +
     'if ( r3dOn > 0.5 ) {\n' +
+    '  if ( r3dM.w < -0.5 ) { vec3 q = normalize( vR3dP ); normal = normalize( vR3dT * q.x + vR3dA * q.y + vR3dB * q.z ); r3dNs = normal; }\n' +      // the eyeball is a ball
     '  vec2 r3tx = r3nx.rg * 2.0 - 1.0, r3ty = r3ny.rg * 2.0 - 1.0, r3tz = r3nz.rg * 2.0 - 1.0;\n' +
     '  vec3 r3d = vec3( 0.0, r3tx.y, r3tx.x ) * r3w.x + vec3( r3ty.x, 0.0, r3ty.y ) * r3w.y + vec3( r3tz.x, r3tz.y, 0.0 ) * r3w.z;\n' +
     '  float r3s = r3dA.y * r3dFd;\n' +
@@ -450,7 +461,7 @@
   var axQueue = [], axBusy = false;
   function wantAxis(g, name, kind) {
     if (g.__r3dAx || !g.attributes || !g.attributes.position) return; g.__r3dAx = 1;
-    if (kind === 'muscle' && !g.userData.fiber) g.userData.fiber = hint(name);
+    if (kind === 'muscle' && !g.userData.fiber) g.userData.fiber = hint(name); else if (kind === 'eye') g.userData.fiber = {eye: 1};
     axQueue.push(g); if (!axBusy) { axBusy = true; setTimeout(axRun, 0); }
   }
   // The courses are worked out beside the page (a worker made from the functions below), so that a simulator with 1,600
@@ -606,6 +617,12 @@
     for (i = 0; i < n; i++) for (k = 0; k < 3; k++) { x = a[i * 3 + k]; m[k] += x / n; if (x < lo[k]) lo[k] = x; if (x > hi[k]) hi[k] = x; }
     var over = function (d) { return H.side && m[0] > TRUNK[0] ? [-d[0], d[1], d[2]] : d; };
     var set = function (i, d, ref) { var l = Math.sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]) || 1; AX[i * 4] = Math.round(d[0] / l * 127); AX[i * 4 + 1] = Math.round(d[1] / l * 127); AX[i * 4 + 2] = Math.round(d[2] / l * 127); AX[i * 4 + 3] = ref === undefined ? 0 : Math.round(-42 * (1 + ref)); };
+    if (H.eye) {                                         // eyeballs, one or both in a mesh: where each one has its center; they look straight ahead
+      var two = hi[0] - lo[0] > 5, md = (lo[0] + hi[0]) / 2, B = [[1e9, -1e9, 1e9, -1e9, 1e9, -1e9], [1e9, -1e9, 1e9, -1e9, 1e9, -1e9]], b1;
+      for (i = 0; i < n; i++) for (b1 = B[two && a[i * 3] > md ? 1 : 0], k = 0; k < 3; k++) { x = a[i * 3 + k]; if (x < b1[k * 2]) b1[k * 2] = x; if (x > b1[k * 2 + 1]) b1[k * 2 + 1] = x; }
+      for (i = 0; i < n; i++) { b1 = B[two && a[i * 3] > md ? 1 : 0]; set(i, [0, 0, 1], 1); Q[i * 3] = (b1[0] + b1[1]) / 2 - a[i * 3]; Q[i * 3 + 1] = a[i * 3 + 2] - (b1[4] + b1[5]) / 2; Q[i * 3 + 2] = a[i * 3 + 1] - (b1[2] + b1[3]) / 2; }
+      return;
+    }
     if (H.dir) { var dr = over(H.dir); for (i = 0; i < n; i++) set(i, dr); return; }
     if (H.trunk !== undefined || H.around !== undefined) {
       var tr = H.trunk !== undefined, A = tr ? 1 : H.around, c = tr ? TRUNK : m, U = (A + 1) % 3, V = (A + 2) % 3, ph = (tr ? H.trunk : 0) * Math.PI / 180, C = Math.cos(ph), S = Math.sin(ph), r0 = 0;
@@ -1123,7 +1140,6 @@
     if (c.used && b.addUpdateRange) b.addUpdateRange(o, n); b.needsUpdate = true; if (c.K[k] === 'position') c.mesh.frustumCulled = false;
   }
   function bunchOff(sc) {
-    if (BU.on.length) BU.last = BU.held.length;                 // how many parts went in bundles in the last picture
     for (var i = 0; i < BU.held.length; i++) BU.held[i].layers.mask = 1; BU.held.length = 0;
     if (BU.box) { i = sc.children.lastIndexOf(BU.box); if (i >= 0) sc.children.splice(i, 1); BU.box.parent = null; }
     BU.on = [];
@@ -1163,7 +1179,7 @@
     var ok = aoOk(r, sc, cam); BU.n++;
     if (!BU.off) try { bunchOn(r, sc, ok); } catch (e) { bunchOff(sc); bunchDrop(e); }
     try { return ok ? aoDraw(r, self, inner, args, sc, cam) : inner.apply(self, args); }
-    finally { if (BU.on.length) bunchOff(sc); }
+    finally { BU.last = BU.held.length; if (BU.on.length) bunchOff(sc); }
   }
   function attach(r) {
     if (!r || r.__r3d || typeof r.render !== 'function' || !r.domElement) return;

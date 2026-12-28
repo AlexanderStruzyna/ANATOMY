@@ -14,7 +14,7 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=646';
+import {OrbitControls} from './OrbitControls.js?v=647';
 export {THREE};
 
 export const S = {parts:[], byK:{}, byId:{}, listeners:{}, level:'body', layer:{}, meta:null, vis:{}, t:0, kidCut:true, kidVes:true, kidFat:true, hydroView:false};
@@ -156,13 +156,19 @@ function mats() {
   MAT.clot = smat('organ', {color:0x4a0a0c, roughness:0.75});
   MAT.hl = new THREE.MeshBasicMaterial({color:0x2bc4e0, transparent:true, opacity:0.35, depthWrite:false});
 }
+// the organs around the kidneys, each in its own color
+const ORGANS = {liver:0x7d2c20, spleen:0x6e2a34, pancreas:0xd6a084, duodenum:0xd49c84, colon:0xd8aa94, stomach:0xd79f8e, gallbladder:0x5d7d46, rectum:0xcf9884};
+function organMat(name) {
+  const k = Object.keys(ORGANS).find(k => name.toLowerCase().includes(k)); if (!k) return MAT.organ;
+  return MAT['o_' + k] || (MAT['o_' + k] = smat('organ', {color:ORGANS[k], roughness:0.45, clearcoat:0.3, transparent:true, opacity:0.28, depthWrite:false}));
+}
 const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', muscle:'muscle', organ:'organ', pfat:'fat', gerota:'fat', art:'art', vein:'vein', pvein:'vein'};
 
 // ---------------- setup ----------------
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=646').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=647').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -201,7 +207,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json(); S.meta = meta;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=646')).unpackMesh('renal.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=647')).unpackMesh('renal.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('renal.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -243,7 +249,7 @@ function build() {
       if (p.k === 'kidR' || p.k === 'kidL') { m = kidMat(0x8e3328); p.kmat = m; }
       else m = MAT[URO_MAT[p.k]];
       layer = URO_LAYER[p.k] || 'uro';
-    } else m = MAT[p.c];
+    } else m = p.c === 'organ' ? organMat(p.name || p.n || '') : MAT[p.c];
     if (!m) continue;
     const mesh = new THREE.Mesh(p.geo, m); mesh.userData.part = p; p.mesh = mesh; p.layer = layer;
     if (p.c === 'skin') mesh.renderOrder = 6; else if (p.c === 'gerota' || p.c === 'pfat') mesh.renderOrder = 5; else if (p.c === 'organ' || p.c === 'muscle') mesh.renderOrder = 4;
