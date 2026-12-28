@@ -101,7 +101,7 @@
     nav.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px';
     for (const [t, h] of [['Classes', '/welcome/classes'], ...(me.dataset.role === 'admin' ? [['People', '/welcome/people']] : []), ['Account', '/welcome/account']]) {
       const a = document.createElement('a'); a.href = h; a.textContent = t;
-      a.style.cssText = 'display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid #e8e8e8;background:#121212;color:#fff;text-decoration:none;font-weight:600;font-size:15px';
+      a.style.cssText = 'display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid #e8e8e8;background:#000;color:#fff;text-decoration:none;font-weight:600;font-size:15px';
       nav.append(a);
     }
     main.prepend(nav);
