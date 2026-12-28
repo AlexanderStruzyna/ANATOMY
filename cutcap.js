@@ -107,14 +107,15 @@
     });
     plane = found; uOn.value = found ? 1 : 0; if (n !== lastN) { lastN = n; if (X.redraw) X.redraw(); }
   }
-  function tick() { if (plane) { ccPl.value.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant); } requestAnimationFrame(tick); }
+  function follow() { if (plane) ccPl.value.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant); }      // before every picture: the faces keep up with the slider
   function start() {
     X = window.__X3D; if (!X || !X.scene || !X.renderer) return false; T = X.THREE; U = (window.MORE3D && window.MORE3D.unit) || 1;
     ccPl = {value: new T.Vector4(0, 1, 0, 1e9)}; ccReal = {value: window.AnimLook && !window.AnimLook.real() ? 0 : 1};
     if (window.AnimLook && window.AnimLook.on) window.AnimLook.on(function () { ccReal.value = window.AnimLook.real() ? 1 : 0; if (X.redraw) X.redraw(); });
-    setInterval(function () { try { scan(); } catch (e) { console.warn('cutcap', e); } }, 220); requestAnimationFrame(tick);
+    var S = X.scene, before = S.onBeforeRender; S.onBeforeRender = function () { follow(); return before && before.apply(this, arguments); };
+    setInterval(function () { try { scan(); } catch (e) { console.warn('cutcap', e); } }, 220);
     return true;
   }
-  window.CutCap = {set: function (v) { on = !!v; scan(); }, scan: function () { scan(); if (plane) ccPl.value.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant); }, count: function () { return CAPS.filter(function (c) { return c.visible; }).length; }};
+  window.CutCap = {set: function (v) { on = !!v; scan(); }, scan: function () { scan(); follow(); }, count: function () { return CAPS.filter(function (c) { return c.visible; }).length; }};
   if (!start()) { var t = setInterval(function () { if (start()) clearInterval(t); }, 400); }
 })();
