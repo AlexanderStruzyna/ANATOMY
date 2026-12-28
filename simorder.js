@@ -29,18 +29,18 @@
 
   var st = document.createElement('style');
   st.textContent = '#sobar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}' +
-    '#sobar button{background:#121212;border:1px solid #e8e8e8;color:#fff;border-radius:999px;padding:9px 14px;font:600 14px system-ui,-apple-system,sans-serif;cursor:pointer;min-height:40px}' +
-    '#sobar button:hover{background:#262626}#sobar .sohint{color:#b8b8b8;font-size:13px;flex:1 1 180px}#sobar .sodone{background:#2e2e2e;border-color:#fff}' +
+    '#sobar button{background:#000;border:1px solid #e8e8e8;color:#fff;border-radius:999px;padding:9px 14px;font:600 14px system-ui,-apple-system,sans-serif;cursor:pointer;min-height:40px}' +
+    '#sobar button:hover{background:#262626}#sobar .sohint{color:#dcdcdc;font-size:13px;flex:1 1 180px}#sobar .sodone{background:#2e2e2e;border-color:#fff}' +
     '.sorow{position:relative}.sorow a.card{padding-right:60px}' +
-    '.sostar{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:1px solid transparent;background:transparent;color:#a3a3a3;font-size:22px;line-height:1;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}' +
+    '.sostar{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:1px solid transparent;background:transparent;color:#d0d0d0;font-size:22px;line-height:1;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}' +
     '.sostar:hover{background:#262626}.sostar[aria-pressed="true"]{color:#fff}' +
-    '.sohead{margin:22px 0 -6px;color:#b8b8b8;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}' +
+    '.sohead{margin:22px 0 -6px;color:#dcdcdc;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}' +
     '.sorow.fav a.card{border-color:#fff}' +
     '.soic{display:none;font-size:22px;margin-right:6px}' +
     'main.soedit .sorow a.card{pointer-events:none;padding:12px 150px 12px 14px;margin-top:8px}main.soedit .sorow a.card span{display:none}main.soedit .soic{display:inline}' +
     'main.soedit .sorow a.card b{font-size:16px}' +
     '.somv{display:none;position:absolute;top:50%;transform:translateY(-50%);right:56px;gap:6px}main.soedit .somv{display:flex}main.soedit .sostar{top:50%;transform:translateY(-50%)}' +
-    '.somv button{width:42px;height:42px;border-radius:10px;border:1px solid #e8e8e8;background:#121212;color:#fff;font-size:18px;cursor:pointer;padding:0}' +
+    '.somv button{width:42px;height:42px;border-radius:10px;border:1px solid #e8e8e8;background:#000;color:#fff;font-size:18px;cursor:pointer;padding:0}' +
     '.somv button:disabled{opacity:.3;cursor:default}.somv button:not(:disabled):hover{background:#262626}' +
     '.sorow.soflash a.card{outline:2px solid #fff}';
   document.head.appendChild(st);

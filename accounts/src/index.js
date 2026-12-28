@@ -87,7 +87,7 @@ async function page(request, me) {
   const { rev } = await env.DB.prepare('SELECT COALESCE(MAX(rev), 0) AS rev FROM progress WHERE userId = ?').bind(me.id).first();
   res.headers.delete('etag'); res.headers.delete('content-length');
   // a page opened as a step of a class module also gets the script that counts time on it (see welcome/track.js)
-  const tag = `<script src="/welcome/sync.js?v=5" data-u="${encodeURIComponent(me.id)}" data-rev="${rev}" data-role="${me.role === 'admin' ? 'admin' : 'member'}"></script>`
+  const tag = `<script src="/welcome/sync.js?v=6" data-u="${encodeURIComponent(me.id)}" data-rev="${rev}" data-role="${me.role === 'admin' ? 'admin' : 'member'}"></script>`
     + (!own && WORK.test(new URL(request.url).searchParams.get('work') || '') ? '<script src="/welcome/track.js?v=1"></script>' : '');
   return new Response(addToHead(res.body, tag), res);
 }
