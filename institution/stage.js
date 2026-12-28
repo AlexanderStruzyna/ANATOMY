@@ -46,7 +46,7 @@ async function load(ref, file) {
     const sim = ref.split('/')[0];
     window.CellScenes ||= []; await script(`../${file || sim + '/cellscn.js'}${V}`);
     for (const s of window.CellScenes) if (!s.gs) { s.gs = 1; s.sim = ''; s.id = sim + '/' + s.id; delete s.zin; delete s.zout; }
-    await script('../cellview.js' + V); shut(); window.CellView.open(ref);
+    await script('../cellview.js' + V); shut(); if (window.CellView.words) window.CellView.clean = true; window.CellView.open(ref);
   }
   open = ref;
 }
@@ -61,5 +61,7 @@ window.GStage = {
       dispatchEvent(new Event('resize'));
     });
   },
+  /** What the close-up on screen says, for the text under it: {title, rows}. */
+  words: () => open && !/^[ck]:/.test(open) && window.CellView?.words?.() || null,
   close: shut,
 };
