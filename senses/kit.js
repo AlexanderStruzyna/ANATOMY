@@ -116,7 +116,7 @@ export const ease = (cur, to, dt, k = 6) => cur + (to - cur) * (1 - Math.exp(-dt
 // Skin with up to 6 painted patches (redness, bruises, pus): m.spot(i, [x, y, z], radius, color, strength). With `head: 1` it also
 // paints the lips, eyebrows and short scalp hair of the real head (head coordinates, see head()).
 // GLSL that paints lips and eyebrows; expects `p` (head coordinates), `ax` = abs(p.x) and HAIRC (a vec3)
-export const FACEP = `    float lw = 1. - pow(ax / 2.75, 2.), ly = p.y + 5.05 + .1 * ax, lip = step(0., lw) * smoothstep(.0, .12, lw) * (1. - smoothstep(.55 * lw + .12, .8 * lw + .2, ly > 0. ? ly * 1.25 : -ly)) * step(2.6, p.z); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.62, .26, .25) * (.85 + .3 * tn(p * 9.)), lip * .62);
+export const FACEP = `    float lw = 1. - pow(ax / 2.75, 2.), ly = p.y + 5.05 + .1 * ax, lip = step(0., lw) * smoothstep(.0, .12, lw) * (1. - smoothstep(.55 * lw + .12, .8 * lw + .2, ly > 0. ? ly * 1.25 : -ly)) * step(2.6, p.z); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.62, .26, .25), diffuseColor.rgb * vec3(1.05, .6, .62), .55) * (.85 + .3 * tn(p * 9.)), lip * .7);
     float by = 2.95 + .38 * sin(clamp((ax - .9) / 4.3, 0., 1.) * 3.1416) - .1 * max(0., ax - 3.6), bw = .34 * smoothstep(.8, 1.5, ax) * (1. - smoothstep(4.4, 5.3, ax)); float brow = (1. - smoothstep(bw * .5, bw, abs(p.y - by))) * step(.001, bw) * step(1.5, p.z) * smoothstep(.3, .55, tn(vec3(p.x * 16. + p.y * 9., p.y * 4., p.z * 3.)));
     diffuseColor.rgb = mix(diffuseColor.rgb, HAIRC * (.55 + .9 * tn(vec3(p.x * 9., p.y * 2.2, p.z * 9.))), brow * .9);
 `;
