@@ -36,8 +36,9 @@ function autoTL(c) {
   if ((c.dx || []).length) st.push({t:'Diagnosis', h:'How it is confirmed', d:(c.dx || []).slice(0, 3).join('. ') + '.', k:1, v:c.v, kind:'dx'});
   st.push({t:'Later', h:'If nothing is done', br:'u', k:1.4, kind:'worse', d:sick ? 'Without treatment the process keeps going: compensation fails, and the patient moves toward shock, organ injury and death or permanent harm. ' + (c.pearl || '') : 'Without treatment it keeps progressing and complications build. ' + (c.pearl || ''), v:sick ? {...c.v, hr:Math.min(160, (c.v.hr || 90) + 22), sbp:Math.max(60, (c.v.sbp || 110) - 24), dbp:Math.max(32, (c.v.dbp || 70) - 14)} : c.v});
   const steps = c.tx?.steps || []; const n = steps.length;
+  const fit = window.RTXFIT?.[c.id] || {}, nOf = k => fit[k]?.[0] || TX[k]?.n || k, wOf = k => fit[k]?.[1] || TX[k]?.why || '';   // txfit.js: this patient's own words
   steps.forEach((s, i) => { const tx = TX[s[0]]; if (!tx) return; const f = (i + 1) / n;
-    st.push({t:`Step ${i + 1}`, h:s.map(k => TX[k]?.n || k).join(' or '), d:tx.why + (s.length > 1 && TX[s[1]] ? ' Or: ' + TX[s[1]].why : ''), br:'t', k:Math.max(0, 1 - f * 1.05), v:mid(c.v, g2, f), kind:'tx', tx:s[0]}); });
+    st.push({t:`Step ${i + 1}`, h:s.map(nOf).join(' or '), d:wOf(s[0]) + (s.length > 1 && TX[s[1]] ? ' Or: ' + wOf(s[1]) : ''), br:'t', k:Math.max(0, 1 - f * 1.05), v:mid(c.v, g2, f), kind:'tx', tx:s[0]}); });
   if (!n) st.push({t:'Treatment', h:'Management', br:'t', d:(c.mgmt || []).join('. ') + '.', k:0.2, v:g2, kind:'tx'});
   st.push({t:'After', h:'Recovery', br:'t', d:(c.mgmt || []).slice(-1)[0] || 'Follow-up and prevention.', k:0, v:g2, kind:'after'});
   return {st, auto:true};
