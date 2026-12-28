@@ -1,0 +1,16 @@
+# School pages
+
+Everything here is for the version schools sign in to. It is left out of the App Store app
+(`xcode/copy-web.sh`) and off the public GitHub Pages site (`_config.yml`), and the simulators don't know about it.
+
+`case.html` plays a case in stages: learn first, meet the patient, examine, tests, questions, report.
+A simulator runs in a frame beside the text, and each step puts one of the simulator's own pictures on it.
+
+- `cases.js`: the cases, as data (stages, lessons, things to check, questions, what each answer does, what to show).
+- `show.js`: puts the simulator's own 3D views, cutaways, close-ups, Step by step pictures, ultrasound, ECG and heart sounds on the screen. Its header lists what a case can ask for.
+- `case.js`: plays any case from `cases.js`. Address: `/school/case.html?case=tamponade`.
+
+`show.js` works through what the simulator already exposes (`__sim`, `CaseWalk`, `CellView`, `__cut`, `__hbox`, `__hs`) and hides
+the simulator's own menus with a style sheet. If one of those is renamed, the pictures stop appearing here, so play the case after changing them.
+
+This is a sample. Answers and times stay on the page and are gone when it closes: nothing is saved or sent yet.
