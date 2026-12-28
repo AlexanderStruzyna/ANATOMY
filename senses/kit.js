@@ -87,7 +87,7 @@ export function tissue(c, o = {}) {
   const {mot = .22, tint = '#7a2a22', scale = 1, bump = .35, sss = '#000000', ao = false, fib = null, hook = null, p0 = false, ...rest} = o, m = mat(c, rest);
   const U = m.userData.U = {uTS: {value: scale}, uTM: {value: mot}, uTT: {value: col(tint)}, uTB: {value: bump}, uTR: {value: col(sss)}, uTF: {value: V(...(fib || [0, 0, 0]))}, ...(hook ? hook.uniforms : {})}; m.defines = {...m.defines, ...(ao ? {TAO: 1} : {}), ...(fib ? {TFIB: 1} : {})};
   m.onBeforeCompile = s => { Object.assign(s.uniforms, U);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vTP;\n#ifdef TAO\nattribute float ao; varying float vAo;\n#endif\n#ifdef TP0\nattribute vec3 p0;\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef TP0\nvTP = p0;\n#else\nvTP = position;\n#endif\n#ifdef TAO\nvAo = ao;\n#endif');
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vTP;\n#ifdef TAO\nattribute float ao; varying float vAo;\n#endif\n#ifdef TP0\nattribute vec3 p0;\n#endif' + (hook && hook.vpars || '')).replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef TP0\nvTP = p0;\n#else\nvTP = position;\n#endif\n#ifdef TAO\nvAo = ao;\n#endif' + (hook && hook.vert || ''));
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vTP; uniform float uTS, uTM, uTB; uniform vec3 uTT, uTR, uTF;\n#ifdef TAO\nvarying float vAo;\n#endif\n' + TN + (hook ? hook.pars : ''))
       .replace('#include <color_fragment>', `#include <color_fragment>
   float tH = tf(vTP * uTS);
