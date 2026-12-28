@@ -15,24 +15,49 @@
   frame.addEventListener('load', () => {
     const w = frame.contentWindow, d = frame.contentDocument, t0 = Date.now(), poll = setInterval(() => {
       if (window.SchoolShow.ready(frame)) {
-        clearInterval(poll); draw = window.SchoolShow.make(frame, C.home); draw.slow?.(slow); w.dispatchEvent(new w.Event('resize')); $('#wait').hidden = true; if (now) draw(now);
+        clearInterval(poll); draw = window.SchoolShow.make(frame, C.home); draw.slow?.(slow); w.dispatchEvent(new w.Event('resize')); $('#wait').hidden = true; if (now) paint(now);
       } else if (Date.now() - t0 > 60000) { clearInterval(poll); $('#wait').textContent = 'The 3D model did not load. You can still answer the questions, or reload the page to try again.'; }
     }, 200);
   });
 
   // what is on screen: one picture, buttons to choose between several, or a few that play one after the other
-  let now = null, reel = [], slow = false;
-  const slowBtn = el('button', {class: 'view slow', 'aria-pressed': 'false', on: {click: () => { slow = !slow; slowBtn.setAttribute('aria-pressed', slow); draw?.slow?.(slow); }}}, 'Slow motion');
-  const put = o => { now = o; draw?.(o); };
+  let now = null, reel = [], slow = C.slow !== false;   // slow motion starts on: a racing heart is hard to follow
+  const slowBtn = el('button', {class: 'view slow', 'aria-pressed': String(slow), on: {click: () => { slow = !slow; slowBtn.setAttribute('aria-pressed', slow); draw?.slow?.(slow); Object.values(guests).forEach(g => g.draw?.slow?.(slow)); }}}, 'Slow motion');
+  // Another body system: a picture that names a different simulator ({sim: 'lungs', home: 'normal', ...}) opens it in its own frame,
+  // the first time it is asked for. It covers the 3D model only, so the patient's own monitor stays in view below it.
+  const KIND = C.sim.split('/').at(-2), guests = {};
+  function guest(o) {
+    let g = guests[o.sim]; if (g) return g;
+    const f = el('iframe', {class: 'guest', title: '3D model of another body system', src: `../${o.sim}/?case=${encodeURIComponent(o.home)}`});
+    g = guests[o.sim] = {f, draw: null, want: null}; $('#screen').append(f);
+    f.addEventListener('load', () => { const t0 = Date.now(), poll = setInterval(() => {
+      if (window.SchoolShow.ready(f)) { clearInterval(poll); f.contentDocument.body.classList.add('guest'); g.draw = window.SchoolShow.make(f, o.home); g.draw.slow?.(slow); f.classList.add('ready'); if (g.want) g.draw(g.want); }
+      else if (Date.now() - t0 > 60000) clearInterval(poll);
+    }, 200); });
+    return g;
+  }
+  let capT = 0;
+  function paint(o) {
+    const g = o.sim && o.sim !== KIND ? guest(o) : null;
+    for (const x of Object.values(guests)) x.f.classList.toggle('on', x === g);
+    if (g) { g.want = o; g.draw?.(o); } else if (frame.contentWindow.__sim) draw(o);
+    clearTimeout(capT); $('#cap').hidden = true; if (o.cut && !g) capT = setTimeout(() => { const d = frame.contentDocument, t = d.querySelector('#cutt')?.textContent, x = d.querySelector('#cutx')?.textContent; if (t) { $('#cap').replaceChildren(el('b', {}, t), x ? ' ' + x : ''); $('#cap').hidden = false; } }, 900);   // the report page closes the simulator
+  }
+  // a new picture fades in, so the model is never seen jumping from one view to the next
+  let fading = 0;
+  const put = o => { const same = now === o; now = o; if (!draw) return; if (same) return paint(o); clearTimeout(fading); $('#screen').classList.add('fade');
+    fading = setTimeout(() => { paint(now); setTimeout(() => $('#screen').classList.remove('fade'), 260); }, 240); };
   function show(s) {
     if (!s) return;
     reel.forEach(clearTimeout); reel = [];
+    // a procedure is shown one step at a time, slowly, with the simulator's own words for each step; the buttons go back to any step
+    if (s.proc) { const steps = Array.from({length: s.n}, (_, i) => [`Step ${i + 1}`, {cut: s.proc, step: i}]); s = {play: [...steps.map(x => [x[1], 6000]), [s.then[0][1], 0]], then: [...steps, ...s.then]}; }
     const list = Array.isArray(s) ? s : s.then || [], views = $('#views');
     const btns = list.map(([name, o]) => el('button', {class: 'view', 'aria-pressed': 'false', on: {click: () => { reel.forEach(clearTimeout); put(o); mark(o); }}}, name));
     const mark = o => btns.forEach((b, i) => b.setAttribute('aria-pressed', list[i][1] === o));
     views.replaceChildren(...btns, ...(C.slow === false ? [] : [slowBtn]));
     if (!s.play) { const o = list.length ? list[0][1] : s; put(o); return mark(o); }
-    let t = 0; for (const [o, ms] of s.play) { if (t) reel.push(setTimeout(() => { put(o); if (!ms) mark(list[0][1]); }, t)); else put(o); t += ms; }
+    let t = 0; for (const [o, ms] of s.play) { if (t) reel.push(setTimeout(() => { put(o); mark(o); }, t)); else { put(o); mark(o); } t += ms * 1.5; }
   }
 
   // time on this step; it stops while the page is hidden or after 2 minutes without a touch or a key

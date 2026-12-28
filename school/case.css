@@ -20,7 +20,9 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
 #sim{display:flex;flex-direction:column;background:#0a0b0d;min-height:0}#screen{position:relative;flex:1;min-height:0}
 #views{flex:none;display:flex;flex-wrap:wrap;gap:8px;padding:4px 14px 10px 20px}
 .view{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #55626b;background:none;color:#f3f6f8;font-size:15px;font-weight:500}.view:hover{background:#1c2328}.slow{margin-left:auto;border-style:dashed}.view[aria-pressed=true]{background:#54cfe6;border-color:#54cfe6;color:#07171c;font-weight:600}
-#frame{display:block;width:100%;height:100%;border:0}
+#frame{display:block;width:100%;height:100%;border:0;transition:opacity .24s ease}#screen.fade #frame{opacity:0}
+.guest{position:absolute;left:0;top:0;width:100%;height:calc(100% - clamp(96px,30%,210px));border:0;background:#0a0b0d;opacity:0;pointer-events:none;transition:opacity .24s ease}.guest.on.ready{opacity:1;pointer-events:auto}#screen.fade .guest{opacity:0}
+@media(prefers-reduced-motion:reduce){#frame{transition:none}}
 #wait{position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center;background:#0a0b0d;color:#c6d0d8}
 #side{background:#f7f8f8;overflow-y:auto;min-height:0}
 #bar{position:sticky;top:0;height:5px;background:#dde3e6}#bar i{display:block;height:100%;background:#0b6b80;transition:width .3s}
@@ -66,3 +68,5 @@ body.list h1{font-size:30px;line-height:1.2;margin:14px 0 6px}.lead{color:#c6d0d
 .casecard{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 18px;border-radius:14px;background:#f6f8f9;color:#14181c;text-decoration:none;border:2px solid transparent}
 .casecard:hover,.casecard:focus-visible{border-color:#19b8e6;outline:none}.casecard small{color:#51606b;font-size:13.5px}.casecard b{font-size:20px;line-height:1.25}.casecard span{color:#3b4852;font-size:14.5px}.casecard .path{color:#51606b;font-size:13px;margin-top:6px}
 @media(max-width:700px){header .all{font-size:13.5px}header #where{display:none}body.list header #where{display:none}}
+#cap{margin:0;padding:8px 14px;background:#11161b;color:#e6edf2;font-size:14.5px;line-height:1.4;border-top:1px solid #22303a;max-height:7.2em;overflow:auto}#cap b{color:#8fd8ff}
+@media(max-width:700px){#cap{font-size:13px;max-height:3.1em;padding:5px 10px}}

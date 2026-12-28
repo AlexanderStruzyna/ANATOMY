@@ -18,3 +18,7 @@ so another simulator can be added with a few lines in `KINDS`.
 the simulator's own menus with a style sheet. If one of those is renamed, the pictures stop appearing here, so play the case after changing them.
 
 This is a sample. Answers and times stay on the page and are gone when it closes: nothing is saved or sent yet.
+
+Rules the cases follow (Alex, 2026-12-28): the 3D changes at every step and every thing to check; the realistic 3D model comes first and
+flat diagrams second; a case may open another body system beside it (`{sim: 'lungs', home: 'normal', ...}`); procedures play one step at a
+time (`{proc: 'needle', n: 4, then: [...]}`); medical lines follow current national guidelines, with the sources in the pull request.
