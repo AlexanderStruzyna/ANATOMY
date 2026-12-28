@@ -602,7 +602,7 @@
     if (k === 'fixation') p.kind = /arthroplast|replacement|hemiarthro/i.test(t.n) ? 'replace' : /fusion/i.test(t.n) ? 'fusion' : /nail|intramedullary|cephalomedullary|\bim\b/i.test(t.n) ? 'nail' : /pinning|k.?wire|\bpins?\b/i.test(t.n) ? 'wire' : /screw/i.test(t.n) && !/plate/i.test(t.n) ? 'screw' : 'plate';
     if (k === 'splint' && ctx.mt && !/fracture|dislocate/.test(ctx.mt)) p.soft = 1;
     if (k === 'scope' || k === 'surgery' || k === 'fixation') p.title = short(t.n, 60) + ': ' + (k === 'scope' ? 'treated through the scope' : k === 'fixation' ? 'the pieces are held in place with metal' : 'the problem is removed or repaired');
-    return {t: short(t.n, 70), lv: 'Treatment', anim: key in A || (window.CaseWalk && key in window.CaseWalk.anims) ? key : 'tx_generic', p, d: esc(t.why || ''), tx: true, sy: {k: 'tx', i, tx: t.k}};
+    return {t: short(t.n, 70), lv: k === 'assess' && !/^(stop|hold|avoid|patient education|education)\b/i.test(t.n.trim()) ? 'Checks and tests' : 'Treatment', anim: key in A || (window.CaseWalk && key in window.CaseWalk.anims) ? key : 'tx_generic', p, d: esc(t.why || ''), tx: true, sy: {k: 'tx', i, tx: t.k}};
   }
   // which test to draw from the words
   function testKind(s) { return /\bct\b|ct scan|cta\b|ct angio/i.test(s) ? 'ct' : /\bmri\b|mra\b/i.test(s) ? 'mri' : /ultrasound|\bus\b|echo|doppler|duplex|fast\b|pocus/i.test(s) ? 'us' : /x.?ray|radiograph|(plain|chest|abdominal|spine|skull|hip|pelvis|neck) films?\b|\bkub\b/i.test(s) ? 'xray' : /\becg\b|\bekg\b/i.test(s) ? 'ecg' : /endoscop|\begd\b|colonoscop|ercp|cystoscop|scope/i.test(s) ? 'scope' : /emg|nerve conduction|\bncs\b/i.test(s) ? 'nerve' : 'lab'; }
@@ -661,6 +661,8 @@
     else if (c.dx?.length) { const k = testKind(c.dx.join(' ')); steps.push({t: 'Tests that confirm it', lv: 'Tests', anim: 'tests', p: {kind: k, ...(window.WalkScan ? window.WalkScan.of(cfg.sim, k, c.title, c.dx.join(' ')) : {}), lines: labs.slice(0, 4).map(([n, val]) => n + ' ' + val), title: short(c.dx.find(l => testKind(l) === k) || c.dx[0], 180)}, li: c.dx.slice(0, 5).map(esc), sy: {k: 'test'}}); }
     // 7.. treatments
     const ctx = {dx: c.dx, mon, mt};
+    // txfit.js of a simulator: the name and the reason of a shared treatment in the words of this patient ({case: {key: [name, reason]}})
+    { const fit = (window.TXFIT || {})[id] || {}; for (const t of c.tx || []) { const f = fit[t.k]; if (f) { if (f[0]) t.n = f[0] + (t.also || ''); if (f[1]) t.why = f[1] + (t.more || ''); } } }
     const seenTx = new Set(); (c.tx || []).filter(t => t.n && !seenTx.has(t.n) && seenTx.add(t.n)).slice(0, 7).forEach((t, i) => steps.push(txStep(t, i, ctx)));
     // the whole treatment as an ordered list, when the case has one
     if (c.plan?.length) { const at = steps.findIndex(s => s.tx); steps.splice(at < 0 ? steps.length : at, 0, {t: 'The treatment, in order', lv: 'Treatment', anim: 'findings', p: {title: 'The treatment, in order', signs: c.plan.map((x, i) => (i + 1) + '. ' + x), labs: []}, li: c.plan.map(esc), sy: {k: 'wide'}}); }

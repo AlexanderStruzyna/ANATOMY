@@ -52,7 +52,7 @@ export const MORE5 = [
   start:{intubated:true, trach:true, ett:{cuff:0.6, size:8}, vent:{VT:420, RR:18, PEEP:5, FiO2:50}},
   vs:{posture:'semi', dev:{trach:true}, les:[{lobe:RLL, dir:[-0.4, -0.2, -0.8], r:4, ty:2}, {lobe:LLL, dir:[0.4, -0.2, -0.8], r:3.4, ty:2}], muc:[0, 0, 0.5, 0, 0.5, 0.7, 0.6, 0.6]},
   dx:{hemoptysis:{side:0}, tif:true}, img:'hemoptysis',
-  key:['cuff', 'blood', 'bronch', 'reintubate'],
+  key:['cuff', 'blood', 'reintubate', 'bronch'],
   harm:{heparin:'Anticoagulation during an arterial bleed.', niv:'The airway is already a tube full of blood: a mask does nothing here.',
     txa:'Tranexamic acid does not stop a hole in an artery. It is not wrong to give, but it is not the treatment.'},
   pearls:['Tracheo-innominate artery fistula: the tube tip or cuff erodes through the front wall of the trachea into the innominate (brachiocephalic) artery, which crosses in front of the trachea at about the 9th to 12th ring. It occurs in under 1% of tracheostomies, most often 1 to 3 weeks after placement, and is fatal in most cases without surgery.',

@@ -2,7 +2,7 @@
 // patient does not worsen. Medium: no suggestions (Hint costs a little) and the patient slowly worsens until you act.
 // Extreme: faster decline, surprise complications, harmful choices cost more. A search box finds any treatment.
 import * as C from './core.js?v=384';
-import {TX, TX_CATS, DEV} from './tx.js?v=527';
+import {TX, TX_CATS, DEV} from './tx.js?v=605';
 import {CASES, caseById} from './cases.js?v=527';
 const {S} = C;
 const $ = s => document.querySelector(s);
@@ -74,7 +74,7 @@ export function initTreat(UI) {
     const idx = c.tx.steps.findIndex((s, i) => !G.done.has(i) && s.includes(k));
     if (idx >= 0) {
       G.done.add(idx); G.stab = clamp(G.stab + 50 / c.tx.steps.length + 4, 0, 100);
-      G.log.push({c:'ok', t:`✓ ${tx.n}: ${tx.why}`}); flash('ok'); UI.txVisual(k, progress());
+      { const f = window.TXFIT?.[c.id]?.[k]; G.log.push({c:'ok', t:`✓ ${f ? f[0] : tx.n}: ${f ? f[1] : tx.why}`}); } flash('ok'); UI.txVisual(k, progress());
       if (G.done.size === c.tx.steps.length) end(true);
     } else if (c.tx.steps.some(s => s.includes(k))) G.log.push({c:'mid', t:`• ${tx.n}: already done.`});
     else { const pen = G.lvl === 'easy' ? 0 : 3; G.stab = clamp(G.stab - pen, 0, 100); G.log.push({c:'mid', t:`• ${tx.n}: not what this patient needs now.${pen ? '' : ' (No penalty on Easy.)'}`}); }
@@ -112,7 +112,7 @@ export function initTreat(UI) {
     const g = $('#tgame'); if (!g || !G) return; const c = G.c, ns = nextStep();
     const focused = document.activeElement?.id === 'tq';
     g.innerHTML = `<h3>${esc(c.n)}</h3><p class="small">${esc(c.story)}</p><div id="tstat"></div>${G.ev ? `<div class="note bad">⚠ ${esc(G.ev.msg)}</div>` : ''}
-      ${G.lvl === 'easy' && ns >= 0 && !G.over ? `<div class="tid"><b>Next:</b> ${c.tx.steps[ns].map(k => esc(TX[k].n)).join(' or ')}. ${esc(TX[c.tx.steps[ns][0]].why)}</div>` : ''}
+      ${G.lvl === 'easy' && ns >= 0 && !G.over ? `<div class="tid"><b>Next:</b> ${c.tx.steps[ns].map(k => esc(window.TXFIT?.[c.id]?.[k]?.[0] || TX[k].n)).join(' or ')}. ${esc(window.TXFIT?.[c.id]?.[c.tx.steps[ns][0]]?.[1] || TX[c.tx.steps[ns][0]].why)}</div>` : ''}
       <div class="bar" style="margin:6px 0">${G.lvl !== 'easy' && !G.over ? '<button class="btn sm" id="thint">Hint</button>' : ''}<button class="btn sm" id="tpop">⧉ Float</button><button class="btn sm" id="tquit">${G.over ? 'New game' : 'Give up'}</button></div>
       ${G.log.length ? `<div class="small chhead">Your choices so far (newest first)</div>` : ''}<ul class="chlog">${G.log.slice().reverse().map(l => `<li class="${l.c}">${esc(l.t)}</li>`).join('')}</ul>
       ${G.over ? '' : `<input type="search" id="tq" placeholder="Search all treatments (e.g. octreotide, ERCP, albumin)" aria-label="Search treatments" value="${esc(G.q)}">`}

@@ -46,7 +46,7 @@
     find: ['Mixed acidosis: metabolic from the arrest, respiratory because ventilation was interrupted', 'Lactate 14 and potassium 6.2, both of which fall as perfusion returns', 'PaO2 72 on 100% oxygen: a P/F ratio of 72'],
     dx: 'Post-arrest mixed acidosis. The metabolic part is a perfusion problem and the respiratory part is a ventilation problem, and both are treated by fixing those, not by buffering.',
     why: 'Bicarbonate generates carbon dioxide, which crosses into cells faster than bicarbonate does and can worsen intracellular acidosis in a patient who cannot increase their minute ventilation. The potassium here is largely a shift and will fall with perfusion; treating it hard risks rebound hypokalemia and arrhythmia.',
-    tx: ['o2', 'titrateo2', 'fluids', 'monitorq6'], bad: ['bicarb', 'kayexalate0', 'moreo2'], smear: 'normo',
+    tx: ['ventpost', 'shockrx', 'o2', 'monitorq6'], bad: ['bicarb', 'kayexalate0', 'moreo2'], smear: 'normo',
     next: [['Now', 'Ventilate to a normal carbon dioxide, not a low one: hyperventilation drops cerebral blood flow.'], ['1 h', 'Titrate oxygen down to a saturation of 90 to 98. Hyperoxia after arrest is associated with worse outcomes.'], ['6 h', 'Lactate and potassium fall together as perfusion returns. Repeat rather than treat the first number.'], ['24 h', 'Troponin and ECG decide whether this was ischemic; the acid-base picture should have resolved.']]});
 
   add('Acute care', {id: 'copd_acute', n: 'Chronic retainer, or acute on chronic?', sex: 'F', age: 72,
@@ -102,12 +102,12 @@
 
   add('Kidney and electrolytes', {id: 'atn', n: 'Muddy brown casts after a long operation', sex: 'M', age: 70,
     story: 'A 70-year-old man (retired mail carrier) had a long aortic operation with a period of hypotension. Two days later the urine output has fallen and the creatinine is climbing despite fluid.',
-    L: {cr: 4.2, bun: 62, k: 5.8, hco3: 17, na: 137, cl: 107, phos: 2.1, ca: 7.8, una: 62, uosm: 308, ucr: 42, ph: 7.29, pco2: 33, hgb: 9.2, rbc: 3.1, plt: 180},
+    L: {cr: 4.2, bun: 62, k: 5.8, hco3: 17, na: 137, cl: 107, phos: 6.5, ca: 7.8, una: 62, uosm: 308, ucr: 42, ph: 7.29, pco2: 33, hgb: 9.2, rbc: 3.1, plt: 180},
     man: ['rbc'], ctx: {urine: 1, abg: 1, sex: 'M'},
     find: ['Urine sodium 62 and urine osmolality 308, the same as plasma: the tubule can no longer concentrate or reabsorb', 'FENa above 2%', 'Hyperkalemia, hyperphosphatemia and a normal anion gap acidosis', 'Fluid has not helped'],
     dx: 'Acute tubular necrosis from ischemia, now in the maintenance phase.',
     why: 'Once the tubule is injured, more fluid does not help and fills the lungs. The injured kidney loses the ability to concentrate (urine osmolality near 300) and to reabsorb sodium, which is exactly what the urine chemistry shows.',
-    tx: ['stopdrug', 'kreplace2', 'crrt', 'monitorq6'], bad: ['fluids2', 'furos'], smear: 'normo',
+    tx: ['stopdrug', 'monitorq6', 'crrt'], bad: ['fluids2', 'furos'], smear: 'normo',
     next: [['Now', 'Stop nephrotoxins, review every drug dose for renal clearance, and stop giving fluid to a patient who is not volume depleted.'], ['6 h', 'Dialysis for the usual reasons: refractory potassium, acidosis, fluid overload, uremic complications.'], ['Day 7\u201314', 'A polyuric recovery phase is common: watch for losing too much potassium and magnesium then.'], ['Week 6', 'Most recover; some do not. Follow the creatinine after discharge.']]});
 
   add('Kidney and electrolytes', {id: 'rta1', n: 'A normal gap acidosis with alkaline urine', sex: 'F', age: 34,
@@ -117,7 +117,7 @@
     find: ['Normal anion gap (139 \u2212 115 \u2212 14 = 10) metabolic acidosis', 'Hypokalemia, not hyperkalemia', 'Positive urine anion gap (Na + K \u2212 Cl = 62): the kidney is not excreting ammonium', 'Urine pH stays above 5.5 despite systemic acidosis'],
     dx: 'Distal (type 1) renal tubular acidosis, here with Sjogren syndrome.',
     why: 'The urine anion gap is the test that separates the gut from the kidney in a normal gap acidosis. Negative (large unmeasured ammonium) means the kidney is working and the bicarbonate went out of the gut. Positive means the kidney cannot excrete acid. Stones and low potassium point to the distal type.',
-    tx: ['urine_lytes', 'kcl_iv', 'bicarb', 'organs'], bad: ['saline2'], smear: 'normo',
+    tx: ['urine_lytes', 'kcl_iv', 'alkali', 'organs'], bad: ['saline2'], smear: 'normo',
     next: [['Now', 'Replace potassium before giving alkali: correcting the acidosis drives potassium into cells and can cause a dangerous fall.'], ['Day 1', 'Oral alkali, usually as potassium citrate, which treats both problems and reduces stones.'], ['Week 2', 'Investigate the cause: autoimmune disease, drugs, hypercalciuria.'], ['Month 3', 'Bone disease and growth failure follow untreated acidosis.']]});
 
   add('Kidney and electrolytes', {id: 'hypona_beer', n: 'Sodium 108 and no obvious cause', sex: 'M', age: 56,
@@ -137,7 +137,7 @@
     find: ['Corrected calcium 13.6 mg/dL with a suppressed phosphate', 'Acute kidney injury and hypernatremia from a calcium-driven water diuresis', 'Raised ALP: bone involvement'],
     dx: 'Hypercalcemia of malignancy, with nephrogenic diabetes insipidus and dehydration.',
     why: 'Calcium blocks the kidney\u2019s response to ADH, so water pours out, the patient dries out, and the calcium climbs further: a loop. Rehydration alone drops the calcium substantially before any specific drug acts.',
-    tx: ['fluids3', 'calcitonin', 'zoledronic', 'organs'], bad: ['furos', 'thiazide'], smear: 'rouleaux',
+    tx: ['saline', 'calcitonin', 'zoledronic', 'organs'], bad: ['furos', 'thiazide'], smear: 'rouleaux',
     next: [['Now', '3 to 4 liters of saline in the first 24 hours: volume is the treatment that works first.'], ['4 h', 'Calcitonin works within hours but wears off in 48. It bridges to the bisphosphonate.'], ['Day 2\u20134', 'Zoledronic acid takes 2 to 4 days to work; adjust for renal function.'], ['Week 1', 'Treat the cancer. Loop diuretics are only for fluid overload, never as primary treatment.']]});
 
   add('Kidney and electrolytes', {id: 'hypomg', n: 'Potassium that will not come up', sex: 'F', age: 61,
@@ -157,7 +157,7 @@
     find: ['Sodium 164 with a concentrated urine: the kidney is working, the patient simply has not drunk', 'Urea out of proportion to creatinine', 'Hemoconcentration'],
     dx: 'Hypernatremic dehydration from inadequate water intake. Almost always a water deficit, not a salt excess.',
     why: 'Hypernatremia in someone with an intact thirst mechanism and access to water is rare: it means they could not ask or could not reach it. The water deficit is roughly 0.5 \u00d7 weight \u00d7 (sodium/140 \u2212 1) in women, about 6 liters here.',
-    tx: ['fluids', 'morefluid', 'monitorq6'], bad: ['hypertonic', 'furos'], smear: 'normo',
+    tx: ['fluids', 'freewater', 'monitorq6'], bad: ['hypertonic', 'furos'], smear: 'normo',
     next: [['Now', 'Restore circulation with isotonic fluid first if she is shocked, then correct the water deficit.'], ['24 h', 'Lower the sodium no faster than 10 to 12 mEq/L per day: the brain has adapted and will swell if it is corrected quickly.'], ['Day 2', 'Enteral water is the safest route when the gut works.'], ['Day 3', 'Look for the reason nobody noticed: that is the part that prevents the next admission.']]});
 
   add('Kidney and electrolytes', {id: 'pseudohypona', n: 'Sodium 122 in someone who looks completely well', sex: 'M', age: 52,
@@ -167,7 +167,7 @@
     find: ['Sodium 122 with a measured osmolality of 288, which is normal', 'Lipemic sample noted by the laboratory', 'No symptoms at all at a level that should cause them'],
     dx: 'Pseudohyponatremia from severe hypertriglyceridemia: a laboratory artifact of indirect ion-selective electrodes, not a real fall in sodium.',
     why: 'Indirect electrodes dilute the sample, so they assume a normal proportion of plasma is water. With huge amounts of lipid or protein, less of the plasma is water and the reported sodium falls while the true concentration is normal. A normal measured osmolality gives it away, and a direct (blood gas) electrode reads the true value.',
-    tx: ['osmo_urine', 'drawless', 'organs'], bad: ['hypertonic', 'saline2', 'restrict'], smear: 'normo',
+    tx: ['osmo_urine', 'triglyc', 'organs'], bad: ['hypertonic', 'saline2', 'restrict'], smear: 'normo',
     next: [['Now', 'Run the sample on a blood gas analyzer: a direct electrode reports the true sodium.'], ['Same day', 'Measure osmolality. Normal osmolality with a low sodium is either this or an added osmole.'], ['Week 1', 'Treat the triglycerides and the diabetes.'], ['Always', 'Do not treat a sodium that does not fit the patient. Confirm it first.']]});
 
 
@@ -179,7 +179,7 @@
     find: ['Thrombocytopenia with fever after travel: think of this first', 'Hemolysis: high LDH and bilirubin, low haptoglobin, raised retic', 'Hypoglycemia, lactic acidosis and kidney injury: markers of severe disease'],
     dx: 'Severe falciparum malaria.',
     why: 'Fever plus thrombocytopenia after travel to an endemic area is malaria until three thick and thin films say otherwise. Severity is defined by the organ picture, not the parasite count alone: impaired consciousness, acidosis, hypoglycemia, renal failure, anemia, parasitemia above 2%.',
-    tx: ['blood_film', 'organs', 'fluids', 'glucose2', 'monitorq6'], bad: ['steroid', 'waitlab'], smear: 'malaria',
+    tx: ['blood_film', 'artesunate', 'glucose2', 'fluids', 'organs'], bad: ['steroid', 'waitlab'], smear: 'malaria',
     next: [['Now', 'Thick and thin films or a rapid antigen test urgently; treat on suspicion while waiting.'], ['1 h', 'Intravenous artesunate for severe disease; it beats quinine on mortality.'], ['6 h', 'Hourly glucose: both the disease and quinine cause hypoglycemia.'], ['Day 3', 'Watch for a delayed post-artesunate hemolysis a week or two later: check the hemoglobin again.']]});
 
   add('Infection', {id: 'ebv', n: 'A sore throat with 60% lymphocytes', sex: 'F', age: 19,
@@ -199,7 +199,7 @@
     find: ['Lymphopenia with mild pancytopenia', 'Raised globulin fraction (total protein high with a normal albumin)', 'A seroconversion illness picture'],
     dx: 'Acute HIV seroconversion.',
     why: 'A profound lymphopenia in a young person with a mononucleosis-like illness should prompt an HIV test, including a p24 antigen or RNA test, because antibodies may not have appeared yet. This is the moment at which transmission risk is highest and treatment changes everything.',
-    tx: ['organs', 'blood_film', 'watch'], bad: ['steroid'], smear: 'normo',
+    tx: ['hivtest', 'blood_film', 'art'], bad: ['steroid'], smear: 'normo',
     next: [['Now', 'Fourth-generation HIV test, and an RNA test if that is negative and suspicion is high.'], ['Day 2', 'Treat early: starting antiretroviral therapy in acute infection improves long-term outcomes.'], ['Week 2', 'Counts recover as viral load falls.'], ['Month 3', 'Partner notification and testing matter as much as the prescription.']]});
 
   add('Infection', {id: 'ie_valve', n: 'Fever, anemia and a new murmur', sex: 'M', age: 46,
@@ -209,7 +209,7 @@
     find: ['Normocytic anemia of inflammation with a very high CRP', 'Kidney injury: immune complex glomerulonephritis is common here', 'Thrombocytopenia from consumption'],
     dx: 'Infective endocarditis.',
     why: 'Three sets of blood cultures from separate sites before antibiotics is the single most important step, because a culture-negative endocarditis is far harder to treat. Fever with a new murmur and an inflammatory anemia should not be treated with a blind course of oral antibiotics.',
-    tx: ['cultures', 'echo', 'abx2', 'organs'], bad: ['abxonly', 'steroid'], smear: 'normo',
+    tx: ['cultures', 'ieabx', 'echo', 'organs'], bad: ['abxonly', 'steroid'], smear: 'normo',
     next: [['Now', 'Three sets of cultures, then empirical antibiotics covering staphylococci.'], ['Day 1', 'Transthoracic echo first; transesophageal if negative and suspicion remains.'], ['Week 1', 'Watch for emboli, heart block on daily ECG, and heart failure: all are surgical triggers.'], ['Week 6', 'Long intravenous courses, and treatment of the reason it happened.']]});
 
   // =================== Pregnancy ===================
@@ -220,7 +220,7 @@
     find: ['Hemolysis, raised liver enzymes and a low platelet count: the three parts of the name', 'Schistocytes on the film', 'Uric acid 7.7 mg/dL: raised for pregnancy and a useful marker here', 'Normal fibrinogen and INR, which separates this from acute fatty liver'],
     dx: 'HELLP syndrome, a severe form of pre-eclampsia.',
     why: 'Epigastric or right upper quadrant pain in late pregnancy is HELLP until the bloods say otherwise, and the pain can precede the hypertension. A falling platelet count with rising LDH is the trend to watch. Delivery is the only cure.',
-    tx: ['organs', 'nsurg', 'steroid3', 'monitorq6'], bad: ['watch', 'plt'], smear: 'schisto',
+    tx: ['mgobst', 'bpobst', 'deliver', 'monitorq6'], bad: ['watch', 'plt'], smear: 'schisto',
     next: [['Now', 'Involve obstetrics immediately. Magnesium sulfate for seizure prophylaxis, control the blood pressure.'], ['6 h', 'Steroids for fetal lung maturity if gestation allows and delivery can wait a little.'], ['24 h', 'Delivery is the treatment. The platelets usually fall further for 24 to 48 hours afterwards before recovering.'], ['Day 4', 'If they do not recover, reconsider: TTP and atypical HUS present this way around delivery.']]});
 
   add('Pregnancy', {id: 'afl_preg', n: 'Jaundice and hypoglycemia at 36 weeks', sex: 'F', age: 32,
@@ -230,7 +230,7 @@
     find: ['Hypoglycemia: unusual in HELLP and typical here', 'A coagulopathy with a LOW fibrinogen and a raised INR: synthetic failure, not just consumption', 'Raised ammonia and a leucocytosis', 'Kidney injury'],
     dx: 'Acute fatty liver of pregnancy.',
     why: 'This is the one that is separated from HELLP by the liver failing rather than being injured: hypoglycemia, a low fibrinogen and a high INR mean the liver is not making things. Both are treated by delivery, but this one needs glucose, correction of coagulopathy and liver follow-up.',
-    tx: ['glucose2', 'organs', 'fib_conc', 'nsurg'], bad: ['watch'], smear: 'normo',
+    tx: ['glucose2', 'deliver', 'fib_conc', 'organs'], bad: ['watch'], smear: 'normo',
     next: [['Now', 'Dextrose infusion and hourly glucose. Correct coagulopathy for delivery.'], ['6 h', 'Deliver: it is both the treatment and the only way the liver recovers.'], ['Day 2', 'Most improve within days; a minority need transfer to a liver unit.'], ['Later', 'Test mother and baby for long-chain fatty acid oxidation defects.']]});
 
   add('Pregnancy', {id: 'preg_norm', n: 'Are these results abnormal, or just pregnant?', sex: 'F', age: 28,
@@ -251,7 +251,7 @@
     find: ['Isolated severe thrombocytopenia: everything else is normal', 'Large platelets (high MPV): the marrow is producing, they are being destroyed', 'A well child with no organomegaly and no blasts'],
     dx: 'Acute immune thrombocytopenia of childhood, after a viral illness.',
     why: 'Isolated thrombocytopenia in a well child is usually immune and usually self-limiting. Anything else on the count, bone pain, organomegaly or lymphadenopathy points at leukemia and makes a marrow examination necessary before steroids.',
-    tx: ['blood_film', 'watch', 'ivig', 'steroid2'], bad: ['plt', 'nsaid'], smear: 'itp',
+    tx: ['blood_film', 'watch', 'ivig', 'steroiditp'], bad: ['plt', 'nsaid'], smear: 'itp',
     next: [['Now', 'Film to exclude leukemia and pseudothrombocytopenia. No marrow needed in a typical case.'], ['Day 1', 'Most children need nothing but advice: avoid contact sport and NSAIDs.'], ['If bleeding', 'IVIG raises the count fastest; steroids are an alternative if leukemia has been excluded.'], ['Month 3', 'Eight in ten children recover completely within six months.']]});
 
   add('Children and young people', {id: 'all_child', n: 'Bone pain, pallor and a limp', sex: 'F', age: 6,
@@ -312,7 +312,7 @@
     find: ['Potassium 7.1 with a completely normal ECG and no symptoms', 'LDH and AST raised with a normal ALT: all three leak from red cells', 'The laboratory has flagged the sample as hemolyzed'],
     dx: 'Pseudohyperkalemia from a hemolyzed sample. The potassium belongs to the tube.',
     why: 'A fine needle, a long tourniquet or fist clenching bursts red cells and releases potassium, LDH and AST. The clue is the pattern, the laboratory flag and the mismatch with the patient. Treating it exposes someone to insulin, calcium and a potassium that was never high.',
-    tx: ['drawless', 'monitorq6', 'waitlab'], bad: ['cagluc0', 'insulin', 'kayexalate0', 'dialysis'], smear: 'normo',
+    tx: ['drawless', 'waitlab'], bad: ['cagluc0', 'insulin', 'kayexalate0', 'dialysis'], smear: 'normo',
     next: [['Now', 'Look at the patient and the ECG, not just the number.'], ['20 min', 'Repeat it properly: free-flowing vein, short tourniquet, straight to the laboratory.'], ['1 h', 'Repeat comes back 4.3. Nothing further needed.'], ['Always', 'If the repeat is also high, believe it and treat: assuming artifact twice is how real hyperkalemia gets missed.']]});
 
   // =================== Hormones ===================
@@ -323,7 +323,7 @@
     find: ['TSH undetectable with a clinical storm: the number does not grade the severity', 'Hypokalemia (can be profound in thyrotoxic periodic paralysis)', 'Mild hypercalcemia and a raised ALP from bone turnover', 'A precipitant: infection'],
     dx: 'Thyroid storm precipitated by infection.',
     why: 'Storm is a clinical diagnosis: the thyroid function tests look the same as uncomplicated thyrotoxicosis. Treatment is in order: block synthesis, then block release at least an hour later, block the peripheral effects, block conversion, and treat the trigger.',
-    tx: ['carbimazole', 'hydrocort2', 'abx', 'kcl_iv', 'organs'], bad: ['waitlab'], smear: 'normo',
+    tx: ['propran', 'carbimazole', 'iodine', 'hydrocort2', 'abx', 'kcl_iv'], bad: ['waitlab'], smear: 'normo',
     next: [['Now', 'Beta blockade for the rate, thionamide to block synthesis.'], ['1 h', 'Iodine only after the thionamide, or it fuels the gland. Steroid blocks conversion and covers relative adrenal insufficiency.'], ['6 h', 'Treat the precipitant and cool actively.'], ['Day 3', 'Mortality is still around 10%: this is an intensive care illness.']]});
 
   add('Hormones', {id: 'myxoedema', n: 'Cold, slow and hyponatremic', sex: 'F', age: 78,
@@ -333,7 +333,7 @@
     find: ['TSH 68 with hypothermia and hypoventilation', 'Hyponatremia (reduced free water clearance) and hypoglycemia', 'Raised CK from a myopathy', 'A respiratory acidosis: the drive is depressed'],
     dx: 'Myxedema coma, with possible coexisting adrenal insufficiency.',
     why: 'Give hydrocortisone before thyroxine. If adrenal insufficiency coexists, thyroid hormone speeds cortisol metabolism and can precipitate an adrenal crisis. The hyponatremia here corrects with thyroid replacement, not with saline.',
-    tx: ['hydrocort2', 'organs', 'warm_blood', 'glucose2'], bad: ['hypertonic', 'saline2'], smear: 'normo',
+    tx: ['hydrocort2', 'levoiv', 'passivewarm', 'glucose2', 'organs'], bad: ['hypertonic', 'saline2'], smear: 'normo',
     next: [['Now', 'Hydrocortisone first, then intravenous thyroid hormone. Take a cortisol before the steroid if it does not delay anything.'], ['6 h', 'Passive rewarming, ventilatory support, treat infection.'], ['Day 1', 'The sodium rises as thyroid hormone is replaced: do not chase it with saline.'], ['Day 3', 'Mortality remains high; most deaths are from the precipitant.']]});
 
   add('Hormones', {id: 'insulinoma', n: 'Hypoglycemia with the wrong insulin level', sex: 'F', age: 37,
@@ -343,7 +343,7 @@
     find: ['Documented hypoglycemia with symptoms relieved by glucose: Whipple triad', 'Suppressed ketones at a glucose of 38 mg/dL: insulin is present and working', 'Normal cortisol, so this is not adrenal'],
     dx: 'Endogenous hyperinsulinism (insulinoma). C-peptide and proinsulin will be inappropriately high, which separates it from injected insulin.',
     why: 'Ketones are the key. In true fasting hypoglycemia without insulin, the body makes ketones. Suppressed ketones with a low glucose means insulin or an insulin-like substance is present, and C-peptide then separates endogenous from injected.',
-    tx: ['glucose2', 'organs', 'dextrose50', 'ct_abdo'], bad: ['waitlab'], smear: 'normo',
+    tx: ['dextrose50', 'glucose2', 'ct_abdo', 'organs'], bad: ['waitlab'], smear: 'normo',
     next: [['Now', 'Take the critical sample during hypoglycemia, before treating: glucose, insulin, C-peptide, proinsulin, ketones, sulfonylurea screen.'], ['1 h', 'Treat the hypoglycemia; the sample is what makes the diagnosis later.'], ['Week 1', 'Supervised 72-hour fast if spontaneous episodes are not captured.'], ['Month 1', 'Imaging and surgery: most are small, single and benign.']]});
 
   // =================== The sample itself ===================
@@ -364,7 +364,7 @@
     find: ['Glucose 757 mg/dL in someone with no symptoms of hyperglycemia', 'Everything else diluted: hemoglobin, albumin, protein, calcium, urea, creatinine all low together', 'Nothing matches yesterday\u2019s results'],
     dx: 'Sample taken above a running infusion: these are the bag\u2019s numbers, diluted with a little blood.',
     why: 'The pattern is the giveaway: one or two values follow the infusion while everything else is uniformly diluted. Nobody is simultaneously profoundly anemic, hypoalbuminemic, hypocalcemic and wildly hyperglycemic without being obviously unwell.',
-    tx: ['drawless', 'waitlab', 'monitorq6'], bad: ['insulin', 'hypertonic', 'prbc', 'kcl_iv'], smear: 'normo',
+    tx: ['drawless', 'waitlab'], bad: ['insulin', 'hypertonic', 'prbc', 'kcl_iv'], smear: 'normo',
     next: [['Now', 'Do not act on any of it. Resample from the other arm.'], ['30 min', 'Repeat normal apart from the mild anemia already known.'], ['Always', 'Label which arm, and never take blood above a running line.'], ['Audit', 'This is one of the commonest serious pre-analytical errors on a ward.']]});
 
   add('The sample itself', {id: 'cold_agg', n: 'A hemoglobin that changes when the sample is warmed', sex: 'M', age: 70,

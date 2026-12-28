@@ -912,7 +912,7 @@ function buildAbout() {
       norm:c => ({sc:c.sc, title:c.n, story:(c.who ? c.who + '. ' : '') + c.story, v:{hr:c.v?.hr, sbp:c.v?.sbp, dbp:c.v?.dbp, rr:c.v?.rr, spo2:c.v?.spo2, temp:c.v?.t},
         signs:c.signs, find:c.signs, mech:c.path, labs:c.labs || [], pearl:c.pearl,
         dx:(c.labs || []).slice(0, 4).map(([n, v]) => n + ': ' + v),
-        tx:(c.tx?.steps || []).map(s => ({n:s.tx.map(k => TX[k]?.n || k).slice(0, 2).join(' or '), why:s.why, k:s.tx[0]})),
+        tx:(c.tx?.steps || []).map(s => ({n:TX[s.tx[0]]?.n || s.tx[0], why:s.why + (s.tx.length > 1 ? ' At the same step: ' + s.tx.slice(1).map(k => TX[k]?.n || k).join('; ') + '.' : ''), k:s.tx[0]})),
         after:{hr:Math.max(70, (c.v?.hr || 80) + (c.tx?.steps || []).reduce((a, s) => a + (s.eff?.hr || 0), 0)), sbp:Math.min(135, (c.v?.sbp || 120) + (c.tx?.steps || []).reduce((a, s) => a + (s.eff?.sbp || 0), 0))}}),
       sync:(sy, c) => {
         if (UI.caseId !== c.id) return;

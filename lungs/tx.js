@@ -163,6 +163,15 @@ export const TX = {
     if (d.postExtStridor) { ramp(P(), 'upper', 0.15, 6); return 'Nebulized epinephrine shrinks swollen laryngeal mucosa after extubation.'; }
     if (d.acei) return {mid:'Little change: this swelling is driven by bradykinin, not histamine. Giving it is reasonable whenever anaphylaxis is possible, but the airway plan must not wait for it.'};
     return {harm:'Epinephrine without an indication: tachycardia, hypertension, ischemia.'}; }},
+  nebepi:{n:'Nebulized epinephrine (1 mg/mL, 5 mL)', grp:'Medication', fx() { const d = DX(); Sx.hrDrug = (Sx.hrDrug || 0) + 8; after(25, () => { Sx.hrDrug -= 8; });
+    if (d.postExtStridor || d.stridorRisk || P().upper > 0.3) { ramp(P(), 'upper', 0.15, 6); return 'Nebulized epinephrine shrinks the swollen lining of the larynx within minutes. It wears off in 1 to 2 hours: watch for the stridor to return.'; }
+    return {mid:'No swelling of the upper airway to treat.'}; }},
+  aspR:{n:'Needle aspiration (right), small cannula and syringe', grp:'Procedure', fx() { const d = DX();
+    if (d.ptx && d.ptx.side === 0 && !d.ptx.tension) { ramp(VS.col, 0, VS.col[0] * 0.35, 5, 0); return 'Needle aspiration of a simple pneumothorax: the first step for a symptomatic primary pneumothorax, with a small drain or valve device if it fails (BTS 2023). Repeat the chest film.'; }
+    if (d.ptx && d.ptx.tension) return {mid:'This is a tension pneumothorax: decompress with a long cannula at once, then a chest drain.'};
+    return {harm:'No pneumothorax on the right: a needle here can cause one.'}; }},
+  bicarb:{n:'Sodium bicarbonate infusion (urine pH 7.5–8)', grp:'Medication', fx() { if (DX().salicylate) { ramp(P(), 'HCO3', Math.min(22, (P().HCO3 || 15) + 5), 20); return 'Alkaline blood keeps salicylate out of the brain, and alkaline urine traps it for excretion. Keep potassium at 4 or above and aim for a urine pH of 7.5 to 8.'; }
+    return {mid:'Bicarbonate is not a routine treatment for acidosis: treat the cause. It has a place at a pH of 7.2 or below with acute kidney injury, and in a few poisonings.'}; }},
   ketamine:{n:'Ketamine', grp:'Medication', fx() { if (DX().asthma) { ramp(P(), 'R', Math.max(6, P().R * 0.9), 8); P().anxiety = 0; return 'Ketamine: the induction agent of choice in severe asthma (bronchodilator, keeps blood pressure).'; } P().sedation = Math.min(1, P().sedation + 0.2); return 'Ketamine: sedation and analgesia with preserved airway reflexes and blood pressure.'; }},
   abx:{n:'Antibiotics (after cultures)', grp:'Medication', fx() {
     const d = DX();

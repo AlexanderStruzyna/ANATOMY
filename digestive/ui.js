@@ -4,11 +4,11 @@ import * as C from './core.js?v=384';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {INFO} from './parts.js?v=384';
 import {CASES, GROUPS, caseById} from './cases.js?v=527';
-import {TX, DEV} from './tx.js?v=527';
+import {TX, DEV} from './tx.js?v=605';
 import {IMG} from './images.js?v=477';
 import {initDevBest} from './devbest.js?v=384';
-import {initTreat} from './treat.js?v=527';
-import {initQuiz} from './quiz.js?v=527';
+import {initTreat} from './treat.js?v=605';
+import {initQuiz} from './quiz.js?v=605';
 import {DEPTH} from './casedepth.js?v=527';
 import {wallPanel, SEG_OF} from './wall.js?v=384';
 import {initTimeline} from './timeline.js?v=384';
@@ -525,7 +525,7 @@ boot().catch(e => showErr(e.message || e));
       norm:c => ({sc:c.sc, title:c.n, story:c.story, v:{hr:c.v?.hr, sbp:c.v?.sbp, dbp:c.v?.dbp, rr:c.v?.rr, spo2:c.v?.spo2, temp:c.v?.t},
         mech:[DEPTH[c.id]?.p || '', c.sum].filter(Boolean).join(' '), find:c.find || [], signs:c.find || [], dx:c.dx || [],
         labs:Object.entries(c.lab || {}), pearl:c.pearl, after:c.g2 || {},
-        tx:(c.tx?.steps || []).map(s => s.filter(k => TX[k])).filter(s => s.length).map(s => ({n:s.map(k => TX[k].n).slice(0, 2).join(' or '), why:TX[s[0]].why || '', k:s[0]}))}),
+        tx:(c.tx?.steps || []).map(s => s.filter(k => TX[k])).filter(s => s.length).map(s => ({n:TX[s[0]].n, why:TX[s[0]].why || '', k:s[0], more:s.length > 1 ? ' At the same step: ' + s.slice(1).map(k => (window.TXFIT?.[c.id]?.[k]?.[0]) || TX[k].n).join('; ') + '.' : ''})).map(t => ({...t, why:t.why + t.more}))}),
       sync:(sy, c) => {
         if (UI.caseId !== c.id) return;
         if (sy.k === 'wide') caseTour(0);

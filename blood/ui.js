@@ -112,15 +112,15 @@
   }
   function popTx(key, changed) {
     const t = TX[key];
-    let h = `<p>${esc(t.d || '')}</p>`;
+    const c = CASES.find(x => x.id === S.caseId), right = c && (c.tx || []).includes(key), fit = c && window.BTXFIT && (window.BTXFIT[c.id] || {})[key];   // fit = the words for this patient (txfit.js)
+    let h = `<p>${esc(fit ? fit[1] : t.d || '')}</p>`;
     if (changed && changed.length) h += `<h3>What changed</h3><ul>${changed.map(([k, a, b]) => `<li>${esc(B.LAB[k].n)}: ${B.fmt(k, a)} \u2192 <b class="${B.flag(k, b) ? 'flag' + B.flag(k, b) : ''}">${B.fmt(k, b)}</b> ${esc(B.LAB[k].u)}</li>`).join('')}</ul>`;
     else h += `<p class="small">No direct change to these labs: this step buys information, time or safety rather than a number.</p>`;
-    if (t.note) h += `<h3>${t.harm ? 'Why this harms' : 'Teaching point'}</h3><p>${esc(t.note)}</p>`;
-    const c = CASES.find(x => x.id === S.caseId);
-    if (c) h += (c.tx || []).includes(key) ? `<div class="note ok">Right call for this case.</div>` : (c.bad || []).includes(key) ? `<div class="note bad">This is one of the traps in this case.</div>` : '';
+    if (t.note && !fit) h += `<h3>${t.harm && !right ? 'Why this harms' : 'Teaching point'}</h3><p>${esc(t.note)}</p>`;
+    if (c) h += right ? `<div class="note ok">Right call for this case.</div>` : (c.bad || []).includes(key) ? `<div class="note bad">This is one of the traps in this case.</div>` : '';
     const sc = (window.BSCENE_TX || {})[key];
     if (sc) h += `<p><button class="btn sm go" data-scn="${sc}">\u25b6 Watch what this does</button></p>`;
-    pop($('#popT'), (t.harm ? '\u26a0 ' : '') + t.n, h);
+    pop($('#popT'), (t.harm && !right ? '\u26a0 ' : '') + (fit ? fit[0] : t.n), h);
     $('#popT').querySelectorAll('[data-scn]').forEach(b => { b.onclick = () => window.CellView && window.CellView.open(b.dataset.scn); });
   }
 
@@ -270,7 +270,7 @@
       if (S.shown.find) h += `<h3>What to notice</h3><ul>${c.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
       if (S.shown.dx) h += `<div class="note"><b>${esc(c.dx)}</b><p>${esc(c.why)}</p></div>`;
       if (S.shown.next) h += `<h3>Hour by hour</h3><ul class="tl">${(c.next || []).map(([t, x]) => `<li><b>${esc(t)}</b>${esc(x)}</li>`).join('')}</ul>`;
-      if (S.shown.dx) h += `<h3>What helps</h3><div class="list">${(c.tx || []).map(k => TX[k] ? `<button class="btn sm" data-tx="${k}">${esc(TX[k].n)}</button>` : '').join('')}</div>` +
+      if (S.shown.dx) h += `<h3>What helps</h3><div class="list">${(c.tx || []).map(k => TX[k] ? `<button class="btn sm" data-tx="${k}">${esc(window.BTXOF ? window.BTXOF(c.id, k).n : TX[k].n)}</button>` : '').join('')}</div>` +
         `<h3>Traps</h3><div class="list">${(c.bad || []).map(k => TX[k] ? `<button class="btn sm harm" data-tx="${k}">${esc(TX[k].n)}</button>` : '').join('')}</div>`;
       h += `<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">`;
     }
@@ -316,7 +316,7 @@
     const c = CASES.find(x => x.id === S.caseId);
     const grps = [...new Set(Object.values(TX).map(t => t.grp))];
     let h = `<h2>Treat</h2><p class="small">${Object.keys(TX).length} treatments and tests. Each one says what it changes and what it does not.</p>`;
-    if (S.given.length) h += `<h3>Given so far</h3><div class="list">${S.given.map((g, i) => `<button class="btn sm ${TX[g.k].harm ? 'harm' : 'done'}" data-tx="${g.k}">${i + 1}. ${esc(TX[g.k].n)}<small>${g.changed.length ? g.changed.map(([k, a, b]) => `${B.LAB[k].s} ${B.fmt(k, a)}\u2192${B.fmt(k, b)}`).join(', ') : 'no direct lab change'}</small></button>`).join('')}</div>
+    if (S.given.length) h += `<h3>Given so far</h3><div class="list">${S.given.map((g, i) => `<button class="btn sm ${TX[g.k].harm && !((CASES.find(x => x.id === S.caseId) || {}).tx || []).includes(g.k) ? 'harm' : 'done'}" data-tx="${g.k}">${i + 1}. ${esc(window.BTXOF && S.caseId ? window.BTXOF(S.caseId, g.k).n : TX[g.k].n)}<small>${g.changed.length ? g.changed.map(([k, a, b]) => `${B.LAB[k].s} ${B.fmt(k, a)}\u2192${B.fmt(k, b)}`).join(', ') : 'no direct lab change'}</small></button>`).join('')}</div>
       <div class="bar"><button class="btn sm" id="txUndo">Undo last</button><button class="btn sm" id="txReset">Back to the start</button></div>`;
     h += `<div id="txlist">`;
     grps.forEach(g => {
@@ -386,7 +386,7 @@
     window.WalkGen.setup({sim: 'blood', host: '#p-cases > h2:first-of-type', current: () => S.caseId, get: id => CASES.find(x => x.id === id),
       norm: c => ({sc: c.sc, title: c.n, story: c.story, mech: [c.why, c.dx].filter(Boolean).join(' '), find: c.find || [], signs: c.find || [],
         labs: Object.entries(c.L || {}).filter(([k]) => B.LAB[k]).map(([k, v]) => [B.LAB[k].s || B.LAB[k].n, B.fmt(k, v) + ' ' + (B.LAB[k].u || ''), fl(k, v)]).sort((a, b) => (b[2] ? 1 : 0) - (a[2] ? 1 : 0)),
-        dx: [c.dx], tx: (c.tx || []).filter(k => TX[k]).map(k => ({n: TX[k].n, why: [TX[k].d, TX[k].note].filter(Boolean).join(' '), k})), pearl: (c.next || []).length ? c.next[c.next.length - 1].join(': ') : '',
+        dx: [c.dx], tx: (c.tx || []).filter(k => TX[k]).map(k => ({...(window.BTXOF ? window.BTXOF(c.id, k) : {n: TX[k].n, why: [TX[k].d, TX[k].note].filter(Boolean).join(' ')}), k})), pearl: (c.next || []).length ? c.next[c.next.length - 1].join(': ') : '',
         watch: (c.next || []).map(([t, x]) => t + ': ' + x).join(' '), stages: (c.next || []).map(x => x[0]).slice(0, 5)}),
       sync: (sy, c) => {
         if (S.caseId !== c.id) return;

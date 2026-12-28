@@ -2,7 +2,7 @@
 // dip", falls on a thiazide, a collapsed marathon runner, sterile pyuria with weight loss) and problems around spine
 // and pelvic surgery and spinal cord injury. Same format as cases.js; appended to CASES. Next-step timelines are
 // built automatically for these cases.
-import {CASES} from './cases.js?v=527';
+import {CASES} from './cases.js?v=605';
 CASES.push(
   {id:'asbconf', g:'Infection', n:'Confused older adult with a "positive urine dip"', sum:'Asymptomatic bacteriuria is not the cause: look for dehydration, drugs and constipation.',
     story:'88-year-old woman in a care home is more confused and sleepy. No fever, no urinary symptoms. The urine dip is positive for leukocytes and nitrites, and the staff ask for antibiotics. She has drunk little for 3 days and is constipated; she was recently started on oxybutynin.',
@@ -66,5 +66,5 @@ CASES.push(
     dx:['Three early-morning urine samples for AFB culture and TB PCR; CT urogram (calyceal irregularity, strictures, calcification)'],
     mgmt:['Standard 6-month TB therapy (rifampin, isoniazid, pyrazinamide, ethambutol)', 'Stent or nephrostomy for strictures; check for HIV'],
     pearl:'Persistent pyuria with negative cultures needs urine sent for TB.',
-    tx:{steps:[['ua'], ['cultures'], ['ctcon']], harm:{steroid:'Steroids without TB treatment can spread the infection.'}}}
+    tx:{steps:[['ua'], ['cultures'], ['ctcon'], ['tbdrugs']], harm:{steroid:'Steroids without TB treatment can spread the infection.'}}}
 );

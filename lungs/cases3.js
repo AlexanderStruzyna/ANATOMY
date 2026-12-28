@@ -8,7 +8,7 @@ export const MORE3 = [
   labs:'Before extubation the cuff leak test showed almost no leak (under 110 mL): a warning sign.',
   pat:{sex:'F', ht:160, upper:0.65, stridor:0.8, drive:1.5, anxiety:0.6, shunt:0.06, fatigue:0.3}, start:{dev:'nrb', devSet:{L:15}}, vs:{posture:'upright'},
   dx:{postExtStridor:true, stridorRisk:true}, img:'epiglottitis',
-  key:['epi', 'steroid', 'situp'], harm:{sedate:'Sedation with a narrowed airway can cause complete obstruction.', supine:'Lying flat worsens upper airway obstruction.', niv:'A mask does not stent the larynx and delays re-intubation if it is failing.'},
+  key:['nebepi', 'steroid', 'situp'], harm:{sedate:'Sedation with a narrowed airway can cause complete obstruction.', supine:'Lying flat worsens upper airway obstruction.', niv:'A mask does not stent the larynx and delays re-intubation if it is failing.'},
   pearls:['Post-extubation stridor affects about 1 in 20 ICU extubations; risk factors are female sex, a large tube for the airway, long intubation, traumatic intubation and high cuff pressures.', 'A failed cuff leak test (leak under 110 mL or under 12 to 24% of the tidal volume) predicts stridor: methylprednisolone 20 mg every 4 hours for 12 to 24 hours before extubation halves it.', 'Treat with nebulized epinephrine (1 mg in 5 mL), IV dexamethasone, sitting up, and heliox if available. If it is worsening, re-intubate early with a smaller tube and the difficult airway kit, ready for a surgical airway.']},
 
 {id:'cf-exac', grp:'Infection', t:'Cystic fibrosis exacerbation (young adult)', sum:'22-year-old woman (graduate student) with cystic fibrosis (F508del), FEV1 normally 55%. A week of more sputum, less energy, weight loss and breathlessness.',

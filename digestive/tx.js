@@ -7,7 +7,7 @@ export const TX_CATS = ['Assess', 'Resuscitate', 'Medicines', 'Endoscopy and IR'
 export const TX = {
   // ---------- assess ----------
   abc:{n:'ABCs, monitor, 2 large-bore IVs', cat:'Assess', why:'Airway, breathing, circulation first: two large-bore IVs (16 to 18G), monitoring and oxygen if hypoxic.'},
-  labs:{n:'CBC, BMP, coags, type and crossmatch', cat:'Assess', why:'Hemoglobin, urea (a high urea to creatinine ratio suggests upper GI blood), INR and platelets, and blood ready to give.'},
+  labs:{n:'CBC, BMP, coags, type and crossmatch', cat:'Assess', why:'Hemoglobin, electrolytes, kidney function, INR and platelets. A high urea to creatinine ratio suggests blood in the upper gut. Blood is cross-matched when bleeding or surgery is possible.'},
   lft:{n:'LFTs, lipase, lactate', cat:'Assess', why:'Hepatocellular (ALT/AST) or cholestatic (ALP/GGT/bilirubin) pattern, lipase over 3 times normal for pancreatitis, lactate for hypoperfusion (a late sign in mesenteric ischemia).'},
   bcx:{n:'Blood cultures', cat:'Assess', why:'Take blood cultures before antibiotics whenever sepsis is possible; do not delay antibiotics to get them.'},
   ecg:{n:'12-lead ECG', cat:'Assess', why:'Atrial fibrillation is the usual source of an SMA embolus; inferior MI can present as epigastric pain; check QT before antiemetics.'},
@@ -29,7 +29,7 @@ export const TX = {
   fluidsbig:{n:'Aggressive large-volume fluids', cat:'Resuscitate', why:'Several liters quickly regardless of response.'},
   rbc:{n:'Packed red cells (restrictive, Hb 7)', cat:'Resuscitate', why:'Transfuse to keep hemoglobin 7 to 8 g/dL (higher, about 8, with heart disease). A restrictive strategy lowers rebleeding and death in upper GI bleeding, especially variceal.'},
   mtp:{n:'Massive transfusion protocol', cat:'Resuscitate', why:'For exsanguinating hemorrhage: red cells, plasma and platelets in a balanced ratio, warmed, with calcium.'},
-  ffp:{n:'FFP to correct the INR', cat:'Resuscitate', why:'Plasma to bring the INR down before procedures.'},
+  ffp:{n:'FFP to correct the INR', cat:'Resuscitate', why:'Replaces clotting factors for bleeding or before a procedure. A high INR alone, without bleeding, is not a reason in liver disease.'},
   plt:{n:'Platelets', cat:'Resuscitate', why:'Give for active bleeding with platelets under 50.'},
   pcc:{n:'Reverse warfarin: 4F-PCC and vitamin K', cat:'Resuscitate', why:'For a life-threatening bleed on warfarin, 4-factor PCC works in minutes; vitamin K 10 mg IV keeps it reversed.'},
   intub:{n:'Intubate for airway protection', cat:'Resuscitate', why:'Massive hematemesis with confusion or encephalopathy (GCS 8 or less) needs a protected airway before endoscopy.'},
@@ -72,7 +72,7 @@ export const TX = {
   txa:{n:'Tranexamic acid', cat:'Medicines', why:'Antifibrinolytic.'},
   metoclo:{n:'Metoclopramide (prokinetic)', cat:'Medicines', why:'Speeds gut transit.'},
   // ---------- endoscopy and IR ----------
-  egd:{n:'Upper endoscopy within 24 h', cat:'Endoscopy and IR', why:'After resuscitation, endoscopy within 24 h diagnoses the source and treats high-risk stigmata. Earlier is not better for stable non-variceal bleeds.'},
+  egd:{n:'Upper endoscopy within 24 h', cat:'Endoscopy and IR', why:'In upper GI bleeding: after resuscitation, endoscopy within 24 h finds the source and treats it. Earlier is not better for stable non-variceal bleeds. Without bleeding it is the test that shows and biopsies the lining of the esophagus, stomach and duodenum.'},
   egdtx:{n:'Endoscopic hemostasis (clips plus epinephrine)', cat:'Endoscopy and IR', why:'For Forrest Ia to IIa ulcers: epinephrine injection must be combined with a second method (clips or thermal coagulation).'},
   evl:{n:'Endoscopic variceal band ligation (within 12 h)', cat:'Endoscopy and IR', why:'Bands strangle the varix. Do it within 12 h of presentation once resuscitated, airway protected and octreotide running.'},
   blakemore:{n:'Balloon tamponade (Minnesota tube)', cat:'Endoscopy and IR', why:'Bridge for uncontrolled variceal bleeding (up to 24 h) until TIPS: the gastric balloon is pulled up against the GE junction; the airway must be protected first.'},
@@ -99,7 +99,7 @@ export const TX = {
   band:{n:'Rubber band ligation', cat:'Surgery', why:'A band above the dentate line (no pain fibers) strangles the hemorrhoid, which falls off in about a week.'},
   iand:{n:'Incision and drainage', cat:'Surgery', why:'An abscess needs drainage; antibiotics alone do not reach the pus.'},
   ipaa:{n:'Planned restorative proctocolectomy (ileal pouch)', cat:'Surgery', why:'Removes the colon and rectum, the at-risk mucosa in polyposis, and keeps continence with an ileal pouch.'},
-  colo:{n:'Colonoscopy (after prep)', cat:'Endoscopy and IR', why:'Diagnose and treat the colonic source within 24 h once the patient is stable and the bowel is prepared.'},
+  colo:{n:'Colonoscopy (after prep)', cat:'Endoscopy and IR', why:'Shows the whole colon and the end of the small bowel, takes biopsies and removes polyps. In lower GI bleeding: within 24 h once the patient is stable and the bowel is prepared.'},
   colodecomp:{n:'Colonoscopic decompression', cat:'Endoscopy and IR', why:'For pseudo-obstruction that fails neostigmine or when neostigmine is contraindicated.'},
   detorsion:{n:'Endoscopic detorsion and rectal tube', cat:'Endoscopy and IR', why:'Untwists a sigmoid volvulus if the bowel is viable (no peritonitis, no dark mucosa); the tube is left to stop it re-twisting, then elective sigmoid resection this admission.'},
   egdremove:{n:'Urgent endoscopy to remove the object', cat:'Endoscopy and IR', why:'Complete esophageal obstruction (drooling, cannot swallow saliva) or a button battery or sharp object: emergent endoscopy (battery within 2 h). Food bolus without complete obstruction: within 24 h. Push or retrieve, then biopsy for eosinophilic esophagitis.'},
