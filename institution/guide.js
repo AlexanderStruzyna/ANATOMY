@@ -1,0 +1,198 @@
+// Builds a guided lesson for one case of a simulator, in the format case.js plays: the patient, how it happens (animated close-ups),
+// what it does here (the 3D model), what you find, the look-alikes, every treatment, each device going in, and what to remember, with questions
+// on the way. Everything said comes from what the simulators already teach: their Step by step (drive.js), their close-ups and cutaways (scenes.js),
+// their look-alikes (ddxdata.js) and the notes in know.js. The questions are made from the same material, always the same for the same case.
+window.GuideCase = (() => {
+  const NAMES = { heart: 'Heart', lungs: 'Lungs', renal: 'Kidneys', 'brain-sim': 'Brain', 'nervous-system': 'Nerves and spine', vascular: 'Blood vessels', blood: 'Blood and labs', endocrine: 'Hormones', digestive: 'Digestive', reproductive: 'Reproductive', musculoskeletal: 'Bones and joints', senses: 'Eyes, ears and skin', surgery: 'Surgery', whole: 'Whole patient' };
+  const plain = h => { const d = new DOMParser().parseFromString(String(h || '').replace(/<(\/?(p|div|li|h\d|tr|br|section|details|summary|dt|dd))\b/gi, ' <$1'), 'text/html'); return d.body.textContent.replace(/\s+/g, ' ').trim(); };
+  const seeded = word => { let h = 2166136261; for (const c of word) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+  const shuffle = (list, rnd) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s, dot = s => /[.!?]$/.test(s) ? s : s + '.';
+  const S = () => window.GUIDE_SCENES, K = () => window.GUIDE_KNOW || { tx: [], seq: {} };
+  const name = t => t.replace(/^(treatment|treat) \d+ of \d+: /i, '').replace(/^(treatment|if needed): /i, '');
+
+  // ---------- which animated close-up explains this case ----------
+  // tools/institution/scene-map.txt names them for every diagnosis; otherwise the simulator's own cell step names its scene in its title
+  function closeups(C) {
+    const M = S().map, own = M[`${C.sim}:${C.id}`] || M[`${C.sim}/${C.key}`] || M[C.key]; if (own) return own.slice(0, 2);
+    const out = []; for (const s of C.steps) for (const c of S().cells) if (c.ref.startsWith(C.sim + '/') && s.t.includes(c.t) && !out.includes(c.ref)) out.push(c.ref);
+    return out.slice(0, 2);
+  }
+  // ---------- which device goes in with this treatment ----------
+  const DEVICE = [[/chest (tube|drain)|tube thoracostomy|pleural drain/i, (t) => /hemothorax|blood|effusion|empyema|pus|fluid/i.test(t) ? 'c:chestfluid' : 'c:chest'], [/needle (chest )?decompress|decompress.{0,20}needle|finger thoracostomy/i, 'c:needle'], [/tracheostomy(?! care)/i, 'c:trach'],
+    [/\bintubat(e|ion)\b|endotracheal tube|rapid sequence/i, 'c:ett'], [/pericardiocentesis|pericardial drain/i, 'c:pericard'], [/transvenous pac|temporary pac.{0,12}wire/i, 'c:ijpace'], [/\b(permanent )?pacemaker\b(?!.{0,20}(check|interrog))|\bICD\b.{0,14}(implant|placement|insert)|dual.chamber pac/i, 'c:pacer'],
+    [/balloon pump|\bIABP\b/i, 'c:iabp'], [/impella/i, 'c:impella'], [/\bECMO\b/i, 'c:ecmo'], [/pulmonary artery catheter|swan/i, 'c:ijswan'], [/arterial line/i, 'c:art'], [/\bPICC\b/i, 'c:picc'], [/intraosseous|\bIO access/i, 'c:io'], [/central (venous )?(line|catheter|access)/i, 'c:ij'],
+    [/external ventricular drain|\bEVD\b|ventriculostomy/i, 'c:evd'], [/ICP (monitor|bolt)|intracranial pressure monitor/i, 'c:bolt'], [/lumbar drain/i, 'c:lumbardrain'], [/lumbar puncture|spinal tap/i, 'c:lp'], [/blood patch/i, 'c:bloodpatch'], [/labor epidural|epidural.{0,20}labor/i, 'c:labourepi'], [/epidural (analges|catheter|anesth)/i, 'c:epidural'], [/spinal anesth/i, 'c:spinal'],
+    [/interscalene/i, 'c:isb'], [/femoral nerve block|fascia iliaca/i, 'c:femblock'], [/paracentesis/i, 'c:para'], [/balloon tamponade.{0,30}(varic|esoph)|minnesota|blakemore/i, 'c:minnesota'], [/cholecystostomy/i, 'c:chcy'], [/nasogastric|\bNG tube|feeding tube/i, 'c:ng'],
+    [/skeletal traction/i, 'c:traction'], [/external fix/i, 'c:exfix'], [/insulin pump/i, 'c:pump'], [/continuous glucose monitor|\bCGM\b/i, 'c:cgm'], [/\bIUD\b|intrauterine device/i, 'c:iud'], [/bakri|uterine balloon|intrauterine balloon/i, 'c:bakri'], [/cervical (ripening )?balloon/i, 'c:cervballoon'],
+    [/suprapubic (catheter|tube)/i, 'k:spc'], [/nephrostomy/i, 'k:nephR'], [/ureter(al|ic) stent|JJ stent|double.J/i, 'k:stentR'], [/bladder irrigation|three.way catheter/i, 'k:cbi'], [/coud[eé]/i, 'k:coude'], [/peritoneal dialysis catheter/i, 'k:pd'], [/tunneled dialysis catheter/i, 'k:hd'], [/(temporary|urgent) dialysis (catheter|access)|dialysis catheter/i, 'k:hd'], [/(bladder|urinary|foley) catheter(?!-)|catheterize the bladder/i, 'k:foley']];
+  const NOTDEV = /avoid|remove|removal|no need|not needed|stop |without|do not|don.t |hold /i;
+
+  // ---------- questions ----------
+  // the right answer must not stand out by its length
+  const fair = opts => { const len = x => plain(x[0]).length, right = opts.find(o => o[2]); return len(right) <= 1.7 * Math.max(...opts.filter(o => o !== right).map(len)); };
+  const nearest = (list, len, rnd) => shuffle(list, rnd).sort((a, b) => Math.abs(a[0].length - len) - Math.abs(b[0].length - len)).slice(0, 3);
+  const first = t => { const x = String(t || '').split(/(?<=[.!?])\s+(?=[A-Z])/); return x[0].length < 45 && x[1] ? x[0] + ' ' + x[1] : x[0] || ''; };
+  /** A question with one right text and three taken from other steps: [text, why it is not this one]. */
+  const pickOne = (topic, q, text, yes, others, rnd) => { const pool = [...new Map(others.filter(o => o[0] && o[0] !== text).map(o => [o[0], o])).values()]; if (!text || pool.length < 3) return null;
+    const opts = shuffle([[text, yes, 1], ...nearest(pool, text.length, rnd)], rnd); return fair(opts) ? { kind: 'ask', topic, q, options: opts.map(o => [o[0], o[1]]), answer: opts.findIndex(o => o[2]) } : null; };
+  /** The parts of a step that start with a bold label: { 'Watch for': '...', 'How': '...' }, the first of each. */
+  const labels = html => { const d = new DOMParser().parseFromString(html || '', 'text/html'), o = {}; for (const b of d.querySelectorAll('p > b:first-child')) { const k = b.textContent.trim(); if (k.endsWith(':') && !(k.slice(0, -1) in o)) o[k.slice(0, -1)] = b.parentElement.textContent.slice(b.parentElement.textContent.indexOf(k) + k.length).trim(); } return o; };
+  function lookalikes(C, rnd) {
+    const D = C.ddx; if (!D || !D.dx?.length) return { asks: [], match: null, settle: null };
+    const all = D.dx.map(([n, c, bad]) => ({ n, c, bad })), asks = [], near = (list, len) => shuffle(list, rnd).sort((a, b) => Math.abs(a[0].length - len) - Math.abs(b[0].length - len)).slice(0, 3);   // wrong answers of about the same length
+    const clue = (x, topic) => {
+      const others = all.filter(o => o !== x).map(o => [o.c, `This one points to ${low(o.n)}.`]); if (others.length < 3 && D.k) others.push([D.k, `This is what settles this patient's own diagnosis: ${low(D.t)}.`]); if (others.length < 3) return null;
+      const opts = shuffle([[x.c, `Yes. ${dot(cap(x.n))} ${dot(cap(x.c))}${D.k ? ` Here, what settles it is this: ${dot(lowFirst(D.k))}` : ''}`, 1], ...near(others, x.c.length)], rnd); if (!fair(opts)) return null;
+      return { kind: 'ask', topic, q: `Which finding would make you think of ${low(x.n)} instead?`, options: opts.map(o => [o[0], o[1]]), answer: opts.findIndex(o => o[2]) };
+    };
+    const danger = all.filter(x => x.bad), calm = all.filter(x => !x.bad);
+    if (danger.length === 1 && calm.length >= 3) {
+      const opts = shuffle([danger[0], ...shuffle(calm, rnd).slice(0, 3)], rnd);
+      asks.push({ kind: 'ask', topic: 'Danger first', q: 'One of these look-alikes must be ruled out before you settle on the diagnosis. Which one?', answer: opts.indexOf(danger[0]), options: opts.map(o => [cap(o.n), o.bad ? `Yes, this is the one not to miss. ${dot(o.c)}` : `It belongs on the list, but it is not the dangerous one here. ${dot(o.c)}`]) });
+    }
+    let settle = null;
+    if (D.k && all.length >= 3) {
+      const cut = D.k.split(/(?<=[.;])\s/)[0].replace(/;$/, '.'), k = cut.length > 40 ? cut : D.k;
+      const opts = shuffle([[k, `Yes. ${D.p ? dot(D.p) : 'This is the finding that decides it.'}`, 1], ...near(all.map(o => [o.c, `That would point to ${low(o.n)}.`]), k.length)], rnd);
+      if (fair(opts)) settle = { kind: 'ask', topic: 'Diagnosis', q: 'Before you compare: what settles the diagnosis in this patient?', options: opts.map(o => [o[0], o[1]]), answer: opts.findIndex(o => o[2]) };
+    }
+    for (const x of [...shuffle(danger, rnd), ...shuffle(calm, rnd)].filter(x => !/ (vs\.?|or|and) /.test(x.n))) { if (asks.filter(q => q.topic === 'Look-alikes').length > 1) break; const q = clue(x, 'Look-alikes'); if (q) asks.push(q); }
+    const m = all.length >= 4 ? { kind: 'match', topic: 'Look-alikes', q: 'Match each look-alike to the clue that gives it away', pairs: shuffle(all, rnd).slice(0, 4).map(x => [cap(x.n), x.c]) } : null;
+    return { asks, match: m, settle };
+  }
+  const KEEPCAP = /^[A-Z0-9]{2,}|^[A-Z][a-z]?\d|^(?:Addison|Alport|Alzheimer|Asherman|Bacterial v|Barrett|Becker|Behçet|Bell|Berger|Brown|Brugada|Budd|Buerger|Burkitt|Charcot|Chagas|Conn|Creutz|Crohn|Cushing|Down|Dressler|Dupuytren|Ebstein|Ehlers|Eisenmenger|Epstein|Escherichia|Ewing|Fabry|Fanconi|Fournier|Gilbert|Goodpasture|Graves|Guillain|Hashimoto|Henoch|Hirschsprung|Hodgkin|Horner|Huntington|Kawasaki|Klinefelter|Lambert|Legionella|Lewy|Lyme|Mallory|Marfan|Meckel|Meniere|Ménière|Miller|Mobitz|Morton|Osgood|Paget|Parkinson|Perthes|Pott|Prinzmetal|Raynaud|Reye|Reiter|Rett|Salmonella|Sheehan|Sjögren|Staphyl|Strep|Stevens|Takayasu|Takotsubo|Tourette|Turner|Wegener|Wernicke|Whipple|Wilson|Wolff|Zollinger|Achilles|Baker|Bartter|Colles|Gitelman|Jones|Lisfranc|Maisonneuve|Monteggia|Galeazzi|Smith|Von|T[- ]|B[- ]|C[- ]|Type [AB])/;
+  const low = s => KEEPCAP.test(s) ? s : s[0].toLowerCase() + s.slice(1), lowFirst = low;
+  // what each treatment is for: only treatments whose own words do not give the answer away
+  function purpose(list, rnd) {
+    const good = [], seen = new Set();
+    for (const s of list) {
+      const n = name(s.t), first = plain(s.html.replace(/<p class="small">.*?<\/p>/, '')).split(/(?<=[.!?])\s+(?=[A-Z])/)[0]; if (!first || first.length < 28 || first.length > 190 || n.length > 90) continue;
+      const words = n.toLowerCase().match(/[a-z]{5,}/g) || []; if (words.some(w => first.toLowerCase().includes(w.slice(0, 6))) || seen.has(first)) continue;
+      seen.add(first); good.push([cap(n), first]);
+    }
+    return good.length >= 3 ? { kind: 'match', topic: 'Treatment', q: 'Match each treatment to what it does for this patient', pairs: shuffle(good, rnd).slice(0, 4) } : null;
+  }
+  // the usual mistake with this treatment or test, among the mistakes of others of its kind (know.js keeps related ones together)
+  function mistake(k, title, rnd) {
+    const T = K().tx, at = T.indexOf(k), text = first(plain(k.err[0])), others = T.filter((x, i) => x !== k && x.err?.length && Math.abs(i - at) < 14).map(x => [first(plain(x.err[0])), 'A real mistake, but it belongs to another treatment or test.']);
+    return pickOne('Easy mistakes', `Which mistake is easy to make here: ${low(cap(title))}?`, text, `Yes. ${dot(plain(k.err[0]))}`, others, rnd);
+  }
+  const orderOf = (steps, q, topic, n = 5) => ({ kind: 'order', topic, q, items: steps.slice(0, n) });
+
+  // ---------- the lesson ----------
+  function build(C) {
+    const rnd = seeded(C.sim + ':' + C.id), phone = matchMedia('(max-width:860px)').matches, out = [], recap = [];
+    const Q = [];
+    const view = (i, s, first) => {   // the pictures of one step of the simulator: both together, or one of them large
+      const v = s.pic ? [['Both', { g: i, m: 'both' }], [C.view, { g: i, m: '3d' }], ['Step picture', { g: i, m: 'pic' }]] : [[C.view, { g: i, m: '3d' }]];
+      return phone && s.pic ? (first === 'pic' ? [v[2], v[1]] : [v[1], v[2]]) : v;
+    };
+    const push = (s, stage) => { if (stage) s.stage = stage; out.push(s); return s; };
+    const where = C.steps.map((s, i) => i).filter(i => ['cause', 'organ', 'body', 'find'].includes(C.steps[i].kind)), spot = i => where.length ? where[i % where.length] : 0;   // 3D views to show beside a close-up
+    const used = new Set(), told = new Set();
+    const cutSteps = ref => {
+      const c = S().cuts[ref]; if (!c || used.has(ref) || used.size > 1) return; used.add(ref);
+      const label = c.n.replace(/ \(.*\)$/, '').replace(/^[A-Z][a-z]/, m => /^(Impella|Foley|Minnesota|Bakri|Coud)/.test(c.n) ? m : m.toLowerCase());
+      c.steps.forEach(([t, x, phys], i) => push({ kind: 'step', tag: `How it goes in: ${label}, step ${i + 1} of ${c.steps.length}`, title: t, html: x, why: phys, whyName: 'What is happening in the body', detail: i === 0 && c.layers.length ? { name: 'Layers it passes through', list: c.layers.map(l => `<b>${l[0]}</b>: ${l[1]}`) } : i === c.steps.length - 1 && c.more.length ? { name: 'Device facts and checks', html: c.more.map(([h, m]) => `<b>${h}</b><br>${m.replace(/\n/g, '<br>')}`).join('<br><br>') } : null, show: [['Cutaway', { s: ref, step: i }]] }));
+      if (c.steps.length >= 4) push({ ...orderOf(c.steps.map(x => x[0]), `Put the steps in order: ${label}`, 'Device skill', 6), shows: c.steps.map((_, i) => ({ s: ref, step: i })) });
+    };
+
+    // the case, stage by stage
+    const steps = C.steps, by = k => steps.map((s, i) => [s, i]).filter(([s]) => k.includes(s.kind));
+    const here = h => h && String(h).replace(/\s*\b(Open|Tap|Press|Use the|See) [^.]*(🩻|🎞|🧬|🔬|🎯|\b(button|tab|panel|window)\b)[^.]*\./g, '');
+    const read = new Set();   // the whole patient repeats the background of a problem at every step: say it once
+    const once = h => { if (C.sim !== 'whole' || !h) return h; const d = new DOMParser().parseFromString(h, 'text/html');
+      for (const x of d.querySelectorAll('.nxb')) { for (const q of x.querySelectorAll('p')) { const t = q.textContent; if (read.has(t)) q.remove(); else read.add(t); } for (const q of x.querySelectorAll('h3')) if (q.nextElementSibling?.tagName !== 'P') q.remove(); }
+      return d.body.innerHTML; };
+    const card = (s, i, first) => ({ kind: 'step', tag: s.tag, title: name(s.t), html: once(here(s.html)), li: s.li, why: s.why, warn: s.warn, tip: here(s.tip), watch: s.watch, table: s.table && { head: ['Test', 'Result'], rows: s.table }, detail: s.detail && { name: 'In detail', html: s.detail }, tools: s.tools, vit: s.vit, facts: s.facts, no: s.no, show: view(i, s, first) });
+    const note = (c, text) => { const k = K().tx.find(x => x.re.test(text) && !x.not?.test(text)); if (k && !told.has(k)) { told.add(k); c.note = k; c.how = { why: c.why ? '' : k.why, num: k.num, err: k.err, steps: k.steps }; } };
+
+    const [pt, pi] = by(['patient'])[0] || [steps[0], 0];
+    const p0 = push(card(pt, pi, 'pic'), 'The patient'); if (!p0.li?.length && pt.signs?.length) p0.li = pt.signs.filter(x => x !== C.name);
+    for (const [s, i] of by(['patient']).slice(1)) push(card(s, i));
+
+    const ups = closeups(C); let stage = 'How it happens';
+    for (const ref of ups) {
+      const c = S().cells.find(x => x.ref === ref), tail = c.tx && c.tx[2];
+      c.steps.forEach(([t, d], i) => push({ kind: 'step', tag: `${c.lv === 'Cell' ? 'Inside the cells' : c.lv === 'Tissue' ? 'Inside the tissue' : 'The organ, cut open'}, step ${i + 1} of ${c.steps.length}`, title: t, html: d, src: c.src, show: [['Close-up', { s: ref, step: i }], [C.view, { g: spot(i), m: '3d' }]] }, i === 0 ? stage : null)); stage = null;
+      if (tail) push({ kind: 'step', tag: 'What treatment changes here', title: c.tx[0], html: tail, show: [['With treatment', { s: ref, step: c.steps.length - 1, tx: 1 }], ['Without', { s: ref, step: c.steps.length - 1 }]] });
+      const n = K().seq[ref]; if (n) push({ ...orderOf(c.steps.map(x => cap(x[0].replace(/\s*\([^)]*\)/, '').replace(/^(day|week|month|next week|in some|phase)[^:]*: /i, ''))), `Put what you just saw in order: ${low(cap(c.t))}`, 'How it happens', n), shows: c.steps.slice(0, n).map((_, i) => ({ s: ref, step: i })) });
+    }
+    let st2 = 'In this patient';
+    for (const [s, i] of by(['cause', 'organ', 'body'])) { push(card(s, i, s.kind === 'cause' ? '3d' : 'pic'), st2); st2 = null; }
+
+    let st3 = 'Exam and tests';
+    for (const [s, i] of by(['find', 'test'])) { const c = push(card(s, i, 'pic'), st3); st3 = null; if (s.labs?.length && !c.table) c.table = { head: ['Test', 'Result'], rows: s.labs.map(l => [l[0], `${l[1]}${l[2] === 'hi' ? ' (high)' : l[2] === 'lo' ? ' (low)' : ''}`]) }; note(c, c.title); const dev = DEVICE.find(([re]) => re.test(s.t)); if (dev && !NOTDEV.test(s.t)) cutSteps(typeof dev[1] === 'string' ? dev[1] : dev[1](s.t + C.name)); }
+
+    const D = C.ddx, L = lookalikes(C, rnd);
+    if (D) {
+      if (L.settle) push(L.settle, 'Tell it apart');
+      push({ kind: 'step', tag: 'Look-alikes', title: 'What else could it be?', html: `Several problems can look like this one. Read what gives each of them away before you answer the questions.`, table: { head: ['Could be', 'What gives it away'], rows: D.dx.map(([n, c, bad]) => [cap(n) + (bad ? ' (do not miss)' : ''), c]) }, tip: D.k && `<b>What settles it here:</b> ${D.k}`, warn: D.p && `<b>Easy to get wrong:</b> ${D.p}`, show: null }, L.settle ? undefined : 'Tell it apart');
+      if (L.match) push(L.match); for (const q of L.asks) push(q);
+    }
+    const extra = own(C, rnd);
+    let st4 = C.sim === 'surgery' ? 'The operation' : 'Treatment';
+    const txs = by(['tx', 'op']); let mist = 0;
+    for (const [k, [s, i]] of txs.entries()) {
+      const c = push(card(s, i, '3d'), st4); st4 = null; note(c, c.title);
+      const dev = s.kind === 'tx' && DEVICE.find(([re]) => re.test(s.t)); if (dev && !NOTDEV.test(s.t)) cutSteps(typeof dev[1] === 'string' ? dev[1] : dev[1](s.t + ' ' + C.name + ' ' + (C.ddx?.t || '')));
+      for (const q of extra.at[k] || []) push(q);
+      if (c.note?.err?.length && mist < 2 && C.sim !== 'whole' && !/^inside /i.test(name(s.t))) { const q = mistake(c.note, name(s.t), rnd); if (q) { push(q); mist++; } }
+    }
+    const pq = purpose(txs.filter(([s]) => s.kind === 'tx' && !s.no).map(x => x[0]), rnd); if (pq) push(pq);
+    for (const q of extra.end) push(q);
+    let st5 = 'Without treatment'; for (const [s, i] of by(['harm'])) { push(card(s, i), st5); st5 = null; }
+    let st6 = 'Afterward'; for (const [s, i] of by(['watch'])) { push(card(s, i, 'pic'), st6); st6 = null; }
+    for (const q of bank(C, rnd)) { push(q, st6); st6 = null; }
+
+    const M = C.more || {}, sum = [];
+    if (D?.k) sum.push(`<b>What settles the diagnosis:</b> ${D.k}`); if (D?.p) sum.push(`<b>Easy to get wrong:</b> ${D.p}`);
+    for (const x of [...(M.key || []), ...(M.num || [])]) sum.push(x); if (M.flags) sum.push(...M.flags.map(x => `<b>Danger sign:</b> ${x}`)); if (M.home) sum.push(...M.home.map(x => `<b>Going home:</b> ${x}`));
+    if (M.risk) sum.push(...M.risk.map(r => `<b>${r[0]}:</b> ${r[1]} <i>What to do:</i> ${r[2]}`));
+    const last = by(['watch']).at(-1);
+    if (sum.length) push({ kind: 'step', tag: 'Remember', title: 'What to take with you', html: '', li: sum, show: null }, 'Remember');
+    // every question opens on a view of its own: the 3D model at another step of the case than the page before and after it shows
+    const all = C.steps.map((s, i) => i).filter(i => i && C.steps[i].kind !== 'harm'); let turn = 0;
+    out.forEach((s, k) => { if (s.show !== undefined && s.show !== null || !all.length) return; const near = [out[k - 1], out[k + 1]].map(x => x?.show?.[0]?.[1]?.g); let i = all[turn++ % all.length]; for (let n = 0; near.includes(i) && n < all.length; n++) i = all[turn++ % all.length]; s.show = view(i, C.steps[i], k % 2 ? '3d' : 'pic'); });
+    const nsteps = out.filter(s => s.kind === 'step').length;
+    return { guide: true, sim: C.sim, home: C.id, category: NAMES[C.sim], module: 'Guided case', name: C.name, diagnosis: C.name, slow: false, steps: out, nsteps, again: [['Open this case in the simulator', C.sim === 'musculoskeletal' ? `../${C.sim}/#${C.id}` : `../${C.sim}/?case=${C.id}`]] };
+  }
+
+  // questions from a simulator's own extra material
+  function own(C, rnd) {
+    const at = {}, end = [], M = C.more || {}, tx = C.steps.filter(s => s.kind === 'tx'), op = C.steps.filter(s => s.kind === 'op');
+    if (C.sim === 'senses' && M.wrong?.length >= 3) for (const s of shuffle(tx, rnd).slice(0, 2)) {
+      const opts = shuffle([[s.t, `Yes. ${s.why || plain(s.html)}`, 1], ...shuffle(M.wrong, rnd).slice(0, 3)], rnd); if (end.some(q => q.options.some(o => o[0] === s.t))) continue;
+      end.push({ kind: 'ask', topic: 'Treatment', q: 'Which of these belongs in the care of this patient?', options: opts.map(o => [o[0], o[1]]), answer: opts.findIndex(o => o[2]) });
+    }
+    if (C.sim === 'surgery') {
+      const pick = op.map((s, i) => [s, i]).filter(([s, i]) => i > 1 && i < op.length - 1 && s.why && s.why.length < 190);
+      for (const [s, i] of shuffle(pick, rnd).slice(0, 3)) { const w = shuffle(pick.filter(x => x[0] !== s), rnd).slice(0, 3); if (w.length < 3) break;
+        const opts = shuffle([[s.why, `Yes. ${s.detail || plain(s.html)}`, 1], ...w.map(([o]) => [o.why, `That is the reason for another step: ${low(o.t)}.`])], rnd); (at[i] = at[i] || []).push({ kind: 'ask', topic: 'Why this step', q: `Why is this step done: ${low(s.t)}?`, options: opts.map(o => [o[0], o[1]]), answer: opts.findIndex(o => o[2]) }); }
+      const nx = op.map((s, i) => i).filter(i => i > 0 && i < op.length - 4); for (const i of shuffle(nx, rnd).slice(0, 2)) { const w = shuffle(op.slice(i + 2), rnd).slice(0, 3); if (w.length < 3) continue;
+        const opts = shuffle([[op[i + 1].t, `Yes. ${plain(op[i + 1].html)}`, 1], ...w.map(o => [o.t, `That comes later. ${o.why || ''}`.trim()])], rnd); (at[i] = at[i] || []).push({ kind: 'ask', topic: 'What comes next', q: 'What comes next in this operation?', options: opts.map(o => [o[0], o[1]]), answer: opts.findIndex(o => o[2]) }); }
+    }
+    if (C.sim === 'whole') {
+      const L = tx.map(s => [s, labels(s.html)]), ask = [['Watch for', 'What to watch', n => `What do you watch for: ${n}?`], ['Easy mistakes', 'Easy mistakes', n => `Which mistake is easy to make here: ${n}?`], ['Numbers to know', 'Numbers', n => `Which numbers belong here: ${n}?`]]; let last = 0, turn = 0;
+      L.forEach(([s, l], i) => { if (i < 2 || i - last < 3 || turn > 5 || s.no) return;
+        for (let k = 0; k < 3; k++) { const [key, topic, say] = ask[(turn + k) % 3]; if (!l[key]) continue; const q = pickOne(topic, say(low(cap(s.t))), first(l[key]), `Yes. ${dot(l[key])}`, L.filter(x => x[0] !== s && x[1][key]).map(x => [first(x[1][key]), `This belongs to another step: ${low(cap(x[0].t))}.`]), rnd); if (q) { (at[i] = at[i] || []).push(q); last = i; turn++; return; } } });
+      const early = tx.filter(s => !s.no).slice(0, 5); if (early.length === 5) (at[tx.indexOf(early[4]) + 1] = at[tx.indexOf(early[4]) + 1] || []).unshift({ kind: 'order', topic: 'What comes first', q: 'Put the first five things in the order they were done', items: early.map(s => cap(s.t)) });
+      const found = C.steps.filter(s => s.kind === 'cause').map(s => [cap(s.t.replace(/\s*\([^)]*\)/g, '')), first(labels(s.html)['What you find'])]).filter(x => x[1]); if (found.length >= 3) end.push({ kind: 'match', topic: 'Findings', q: 'Match each problem to what you find in this patient', pairs: shuffle(found, rnd).slice(0, 4) });
+      const cl = t => cap(t.replace(/^🚫\s*/, '').replace(/^(avoid|hold|do not give|no)\s+/i, '')), yes = tx.filter(s => !s.no), help = new Set(yes.map(s => cl(s.t))), about = s => plain(s.html).split(/ Systems acting| Numbers to know| Easy to miss| How it helps/)[0].slice(0, 420);
+      for (const s of shuffle(tx.filter(s => s.no && !help.has(cl(s.t))), rnd).slice(0, 2)) { const w = shuffle([...new Map(yes.map(o => [cl(o.t), o])).values()], rnd).slice(0, 3); if (w.length < 3) break;
+        const opts = shuffle([[cl(s.t), `Yes. ${about(s)}`, 1], ...w.map(o => [cl(o.t), `This one helps. ${dot(about(o).split(/(?<=[.!?])\s/)[0])}`])], rnd);
+        end.push({ kind: 'ask', topic: 'What to avoid', q: 'Which of these should wait or be avoided in this patient?', options: opts.map(o => [o[0], o[1]]), answer: opts.findIndex(o => o[2]) }); }
+    }
+    return { at, end };
+  }
+  // one or two questions from the simulator's exam bank that are about this same problem
+  const STOP = new Set('with from this that than into after before acute chronic severe disease syndrome patient left right type case failure injury primary secondary simple during without other infection fracture pain blood'.split(' '));
+  function bank(C, rnd) {
+    const B = C.win?.EXAMX_Q; if (!Array.isArray(B)) return [];
+    const words = t => new Set((plain(t).toLowerCase().match(/[a-z]{4,}/g) || []).map(w => w.replace(/s$/, '')).filter(w => !STOP.has(w))), mine = words(`${C.name} ${C.dx || ''} ${C.ddx?.t || ''}`);
+    const hits = B.filter(q => Array.isArray(q[2]) && q[2].length === 4 && !q[5]).map(q => { const a = words(q[1]), b = words(q[2][0]); let n = 0; for (const w of mine) n += a.has(w) ? 2 : b.has(w) ? 1 : 0; return [n, q]; }).filter(x => x[0] >= 2).sort((a, b) => b[0] - a[0]).slice(0, 2);
+    return hits.map(([, q]) => { const opts = shuffle(q[2].map((t, i) => [t, i ? (q[4]?.[i - 1] || 'Not this one.') : `Yes. ${q[3]}`, !i]), rnd); return { kind: 'ask', topic: q[0], q: q[1], options: opts.map(o => [o[0], o[1]]), answer: opts.findIndex(o => o[2]) }; });
+  }
+  return { build, NAMES, plain };
+})();

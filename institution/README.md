@@ -13,6 +13,18 @@ A simulator runs in a frame beside the text, and each step puts one of the simul
 - A healthy module may open a simulator with no case (`home: ''`, kidneys). On the heart, the simulator's busy corner box is replaced by two fixed words, Filling and Squeezing, with a soft highlight.
 - Rule: every step opens on a different picture from the step before (Alex: the 3D must change at every step).
 
+## Guided lessons (every case of every simulator)
+
+`case.html?guide=<simulator>:<case id>` (for example `?guide=heart:hfref`) plays any of the simulators' own cases as a step by step lesson with
+questions and a report. No lesson is written by hand: it is put together when the page opens, from what the simulators already teach.
+
+- `drive.js`: opens the case in the simulator in a frame, hides everything but the 3D and the step pictures, and reads the case (steps, vital signs, look-alikes). One adapter for each kind of simulator in `HOW`.
+- `guide.js`: writes the lesson from that: The patient, How it happens (close-ups), In this patient, Exam and tests, Tell it apart, Treatment (with device cutaways), Without treatment, Afterward, Remember. It also makes the questions, always the same for the same case, so a class can be compared.
+- `stage.html` + `stage.js`: a frame of its own for close-ups and insertion cutaways, over the simulator.
+- `scenes.js` and `know.js` are BUILT: `node tools/institution/build.mjs` (`--check` says if they are out of date). `tools/institution/scene-map.txt` says which close-ups explain which diagnosis, `notes.mjs` how each treatment, test and device is done. Run it again after changing a close-up, a cutaway or `whole/moreinfo.js`.
+- The place in an unfinished lesson is remembered on the device only (localStorage `lesson:...`). As a step of a class module the instructor gets each question in words, with the first answer (`detail.g`, read by `welcome/results.js`).
+- Rule: no two pages in a row open on the same picture, and the right answer must not be the obviously longest.
+
 The heart has its own driver in `show.js`. Lungs and kidneys share one (`walker`) that needs only `CaseWalk`, `CellView` and a way to load a case,
 so another simulator can be added with a few lines in `KINDS`.
 

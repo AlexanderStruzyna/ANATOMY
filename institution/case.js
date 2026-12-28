@@ -1,22 +1,35 @@
 // Plays one case from cases.js: the simulator runs in a frame, and this page pauses it for questions.
 // It drives the simulator only through show.js, so the simulators need no school code of their own.
-(() => {
+// Opened as ?guide=<simulator>:<case> it plays any case of any simulator as a guided lesson: drive.js reads the case, guide.js writes the lesson.
+(async () => {
   const $ = s => document.querySelector(s);
   const el = (tag, props = {}, ...kids) => {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(props)) { if (k === 'on') for (const [e, f] of Object.entries(v)) n.addEventListener(e, f); else if (v !== undefined && v !== false) n.setAttribute(k, v === true ? '' : v); }
     n.append(...kids.filter(k => k !== null && k !== undefined)); return n;
   };
-  const C = Object.hasOwn(window.SCHOOL_CASES, new URLSearchParams(location.search).get('case') || '') ? window.SCHOOL_CASES[new URLSearchParams(location.search).get('case')] : window.SCHOOL_CASES.tamponade;
-  const frame = $('#frame'), card = $('#card'), report = $('#report');
+  const ASKED = new URLSearchParams(location.search), frame = $('#frame'), card = $('#card'), report = $('#report');
+  const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(ASKED.get('guide') || '');
+  if (GUIDE) await Promise.all(['scenes.js?v=13', 'know.js?v=13', 'drive.js?v=13', 'guide.js?v=13'].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
+  let G = null;   // the simulator behind a guided lesson
+  if (guided) {
+    document.body.classList.add('guided'); $('#where').textContent = window.GuideCase.NAMES[GUIDE[1]]; if (!window.ANATOMY_STEP) $('header .sample').textContent = 'Practice: nothing is saved';
+    card.replaceChildren(el('p', {class: 'count'}, 'Guided lesson'), el('h1', {}, 'Getting your lesson ready'), el('p', {}, 'The 3D model is loading. The first time can take up to half a minute.'));
+    frame.src = window.GuideDrive.src(GUIDE[1], GUIDE[2]);
+    try { G = await window.GuideDrive.make(frame, GUIDE[1], GUIDE[2]); } catch (e) {
+      console.error(e); $('#wait').textContent = ''; card.replaceChildren(el('h1', {}, 'This lesson did not open'), el('p', {}, 'The 3D model did not load. Check your internet, then try again.'), el('button', {class: 'go', on: {click: () => location.reload()}}, 'Try again')); return;
+    }
+  }
+  const C = G ? window.GuideCase.build(G) : window.SCHOOL_CASES[Object.hasOwn(window.SCHOOL_CASES, ASKED.get('case') || '') ? ASKED.get('case') : 'tamponade'];
   // the pathway: the healthy organ first, then the cases in the order they are written
-  const ID = Object.keys(window.SCHOOL_CASES).find(k => window.SCHOOL_CASES[k] === C);
-  const path = Object.entries(window.SCHOOL_CASES).filter(([, c]) => c.category === C.category).sort((a, b) => !!b[1].first - !!a[1].first), nextUp = path[path.findIndex(([k]) => k === ID) + 1];
+  const ID = G ? null : Object.keys(window.SCHOOL_CASES).find(k => window.SCHOOL_CASES[k] === C);
+  const path = Object.entries(window.SCHOOL_CASES).filter(([, c]) => c.category === C.category).sort((a, b) => !!b[1].first - !!a[1].first), nextUp = !G && path[path.findIndex(([k]) => k === ID) + 1];
   if (nextUp) C.again = [[`Next in the ${C.category.toLowerCase()} pathway: ${nextUp[1].name}`, 'case.html?case=' + nextUp[0]], ...C.again];
-  const asks = C.steps.filter(s => s.kind === 'ask');
+  const asks = C.steps.filter(s => ['ask', 'match', 'order'].includes(s.kind));
   let at = 0, draw = null, log = [];
 
-  frame.addEventListener('load', () => {
+  if (G) { draw = o => G.show(o.g, o.m); $('#wait').hidden = true; } else frame.addEventListener('load', () => {
     const w = frame.contentWindow, d = frame.contentDocument, t0 = Date.now(), poll = setInterval(() => {
       if (window.SchoolShow.ready(frame)) {
         clearInterval(poll); draw = window.SchoolShow.make(frame, C.home); draw.slow?.(slow); w.dispatchEvent(new w.Event('resize')); $('#wait').hidden = true; if (now) paint(now);
@@ -29,7 +42,7 @@
   const slowBtn = el('button', {class: 'view slow', 'aria-pressed': String(slow), on: {click: () => { slow = !slow; slowBtn.setAttribute('aria-pressed', slow); draw?.slow?.(slow); Object.values(guests).forEach(g => g.draw?.slow?.(slow)); }}}, 'Slow motion');
   // Another body system: a picture that names a different simulator ({sim: 'lungs', home: 'normal', ...}) opens it in its own frame,
   // the first time it is asked for. It covers the 3D model only, so the patient's own monitor stays in view below it.
-  const KIND = C.sim.split('/').at(-2), guests = {};
+  const KIND = G ? '' : C.sim.split('/').at(-2), guests = {};
   function guest(o) {
     let g = guests[o.sim]; if (g) return g;
     const f = el('iframe', {class: 'guest', title: '3D model of another body system', src: `../${o.sim}/?case=${encodeURIComponent(o.home)}`});
@@ -40,8 +53,21 @@
     }, 200); });
     return g;
   }
-  let capT = 0;
+  let capT = 0, close = null;
+  // The close-ups and the insertion cutaways of a guided lesson have a frame of their own (stage.html), over the simulator.
+  function closeup(o) {
+    if (!close) {
+      const f = el('iframe', {class: 'guest full', title: 'Animated close-up', src: 'stage.html'}); $('#screen').append(f);
+      close = {f, up: new Promise(ok => f.addEventListener('load', () => { const poll = setInterval(() => { if (f.contentWindow?.GStage) { clearInterval(poll); f.classList.add('ready'); ok(f.contentWindow.GStage); } }, 80); }))};
+      f.addEventListener('load', () => { for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel']) f.contentWindow.addEventListener(e, active, {passive: true}); });
+    }
+    close.f.classList.add('on'); close.up.then(S => { if (now === o) S.show(o.s, o.step, !!o.tx, window.GUIDE_SCENES.cells.find(c => c.ref === o.s)?.f); });
+  }
   function paint(o) {
+    if (G) {
+      clearTimeout(capT); $('#cap').hidden = true; if (o.s) return closeup(o);
+      close?.f.classList.remove('on'); draw(o); const t = o.m === 'pic' ? '' : G.say(); if (t) { $('#cap').textContent = t; $('#cap').hidden = false; } return;
+    }
     const g = o.sim && o.sim !== KIND ? guest(o) : null;
     for (const x of Object.values(guests)) x.f.classList.toggle('on', x === g);
     if (g) { g.want = o; g.draw?.(o); } else if (frame.contentWindow.__sim) draw(o);
@@ -59,7 +85,7 @@
     const list = Array.isArray(s) ? s : s.then || [], views = $('#views');
     const btns = list.map(([name, o]) => el('button', {class: 'view', 'aria-pressed': 'false', on: {click: () => { reel.forEach(clearTimeout); put(o); mark(o); }}}, name));
     const mark = o => btns.forEach((b, i) => b.setAttribute('aria-pressed', list[i][1] === o));
-    views.replaceChildren(...btns, ...(C.slow === false ? [] : [slowBtn]));
+    views.replaceChildren(...btns, ...(G ? [el('button', {class: 'view slow', on: {click: () => { if (now?.s) { close?.up.then(S => { S.close(); paint(now); }); } else G.replay(); }}}, 'Play again')] : C.slow === false ? [] : [slowBtn]));
     if (!s.play) { const o = list.length ? list[0][1] : s; put(o); return mark(o); }
     let t = 0; for (const [o, ms] of s.play) { if (t) reel.push(setTimeout(() => { put(o); mark(o); }, t)); else { put(o); mark(o); } t += ms * 1.5; }
   }
@@ -69,20 +95,23 @@
   const IDLE = 120000;
   setInterval(() => { if (!document.hidden && Date.now() - last < IDLE) spent++; }, 1000);
   const active = () => { last = Date.now(); };
-  for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel']) { addEventListener(e, active, {passive: true}); frame.addEventListener('load', () => frame.contentWindow.addEventListener(e, active, {passive: true})); }
+  for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel']) { addEventListener(e, active, {passive: true}); if (G) frame.contentWindow.addEventListener(e, active, {passive: true}); else frame.addEventListener('load', () => frame.contentWindow.addEventListener(e, active, {passive: true})); }
   const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
   function page(...kids) { card.replaceChildren(...kids.filter(Boolean)); card.focus({preventScroll: true}); $('#side').scrollTop = 0; }
-  const next = () => { log[at] = Object.assign(log[at] || {}, {time: (log[at]?.time || 0) + spent}); spent = 0; at++; render(); };
+  const go = to => { log[at] = Object.assign(log[at] || {}, {time: (log[at]?.time || 0) + spent}); spent = 0; at = to; render(); }, next = () => go(at + 1);
+  // a guided lesson is long, so this browser remembers where it was left; nothing of it is sent anywhere
+  const KEEP = G && `lesson:${GUIDE[1]}:${GUIDE[2]}:${ASKED.get('work') || ''}:${C.steps.length}`;
+  const keep = done => { if (KEEP) try { if (done) localStorage.removeItem(KEEP); else localStorage.setItem(KEEP, JSON.stringify({at, far, log})); } catch { /* private window */ } };
   const paras = t => (t || []).map(x => el('p', {}, x));
 
   function render() {
     const s = C.steps[at], bar = $('#bar');
     bar.setAttribute('aria-valuemax', C.steps.length); bar.setAttribute('aria-valuenow', at); bar.firstElementChild.style.width = 100 * at / C.steps.length + '%';
     stagebar();
-    if (!s) return finish();
+    if (!s) { keep(true); return finish(); }
     show(s.show);
-    ({lesson, read, look, ask})[s.kind](s);
+    ({lesson, read, look, ask, step, match, order})[s.kind](s); keep();
   }
   // the stages across the top: where you are, and a way back to any stage you have already reached
   const stages = C.steps.map((s, i) => s.stage ? [s.stage, i] : null).filter(Boolean).concat([['Report', C.steps.length]]);
@@ -91,7 +120,7 @@
     far = Math.max(far, at); const cur = stages.findLast(([, i]) => i <= at);
     $('#stages').replaceChildren(...stages.map(([name, i], k) => { const open = i <= far && at < C.steps.length && i < C.steps.length;
       return el('li', {}, el('button', {'aria-current': stages[k] === cur ? 'step' : undefined, class: i < (stages[k + 1]?.[1] ?? 1e9) && (stages[k + 1]?.[1] ?? 1e9) <= far ? 'past' : '', disabled: !open || stages[k] === cur,
-        on: {click: () => { log[at] = Object.assign(log[at] || {}, {time: (log[at]?.time || 0) + spent}); spent = 0; at = i; render(); }}}, el('span', {'aria-hidden': 'true'}, String(k + 1)), name)); }));
+        on: {click: () => go(i)}}, el('span', {'aria-hidden': 'true'}, String(k + 1)), name)); }));
     $('#stages').querySelector('[aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});
   }
   const lessons = C.steps.filter(s => s.kind === 'lesson');
@@ -136,41 +165,106 @@
     function again() {
       show(s.show); btns.forEach((b, i) => { b.disabled = b.classList.contains('wrong'); }); said.replaceChildren(); btns.find(b => !b.disabled).focus();
     }
-    page(el('p', {class: 'count'}, `Question ${n} of ${asks.length}`), el('h1', {}, s.q), el('div', {class: 'opts'}, ...btns), said);
+    page(el('p', {class: 'count'}, `Question ${n} of ${asks.length}`), el('h1', {}, s.q), el('div', {class: 'opts'}, ...btns), said, G && at ? el('button', {class: 'link', on: {click: () => go(at - 1)}}, 'Back') : null);
+  }
+
+  // ---------- the steps of a guided lesson ----------
+  // the simulators' own words, with their bold and line breaks but none of their buttons or styles
+  function rich(html, tag = 'div', props = {}) {
+    const d = new DOMParser().parseFromString(String(html ?? ''), 'text/html'); d.querySelectorAll('script,style,button,select,input,iframe,svg,canvas,img').forEach(x => x.remove());
+    for (const x of d.body.querySelectorAll('*')) for (const a of [...x.attributes]) if (!(x.tagName === 'A' && a.name === 'href' && /^https:/.test(a.value))) x.removeAttribute(a.name);
+    return el(tag, props, ...d.body.childNodes);
+  }
+  const VITALS = [['hr', 'Heart rate', ''], ['bp', 'Blood pressure', ''], ['spo2', 'Oxygen', '%'], ['rr', 'Breaths a minute', ''], ['temp', 'Temperature', ' °C']];
+  const note = (name, html, cls = '') => html ? el('section', {class: 'note ' + cls}, el('h2', {}, name), rich(html)) : null;
+  const fold = (name, ...kids) => el('details', {class: 'fold'}, el('summary', {}, name), ...kids);
+  const list = items => el('ul', {}, ...items.map(x => rich(x, 'li')));
+  function step(s) {
+    const lone = C.steps.filter(x => x.kind === 'step'), n = lone.indexOf(s), h = s.how, facts = s.vit ? VITALS.filter(([k]) => s.vit[k] !== null && s.vit[k] !== undefined).map(([k, name, unit]) => [name, String(s.vit[k]).replace(/%$|\s*°C$/, '') + unit]) : s.facts || [];
+    page(el('p', {class: 'count'}, `Step ${n + 1} of ${lone.length}`, s.tag ? ` · ${s.tag}` : ''), rich(s.title, 'h1'),
+      facts.length ? el('dl', {class: 'facts'}, ...facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {class: String(v).length > 12 ? 'long' : ''}, String(v))))) : null,
+      s.html ? rich(s.html, 'div', {class: 'words'}) : null, s.li?.length ? list(s.li) : null,
+      s.table?.rows?.length ? el('table', {class: 'cmp'}, el('thead', {}, el('tr', {}, ...s.table.head.map(x => el('th', {scope: 'col'}, x)))), el('tbody', {}, ...s.table.rows.map(r => el('tr', {}, ...r.map((c, i) => rich(c, i ? 'td' : 'th', i ? {} : {scope: 'row'})))))) : null,
+      note(s.whyName || 'Why', s.why), h ? note('Why it works', h.why) : null, note('Watch for', s.watch), note('', s.tip, 'tip'), note('', s.warn, 'warn'),
+      h?.steps?.length ? fold(h.stepsName || 'How it is done, step by step', el('ol', {class: 'how'}, ...h.steps.map(x => el('li', {}, rich(x, 'span'))))) : null,
+      h?.num?.length ? fold('Numbers to know', list(h.num)) : null, h?.err?.length ? fold('Easy mistakes', list(h.err)) : null,
+      s.tools?.length ? el('p', {class: 'small'}, el('b', {}, 'In the surgeon\'s hands: '), s.tools.join(', ')) : null,
+      s.detail ? fold(s.detail.name, s.detail.list ? list(s.detail.list) : rich(s.detail.html)) : null,
+      s.src?.length ? el('p', {class: 'small'}, 'Source: ', ...s.src.flatMap(([t, h2], i) => [i ? '; ' : '', el('a', {href: h2, target: '_blank', rel: 'noopener'}, t)])) : null,
+      el('div', {class: 'ends'}, el('button', {class: 'go', on: {click: next}}, C.steps[at + 1] ? 'Next' : 'See my report'), at ? el('button', {class: 'quiet', on: {click: () => go(at - 1)}}, 'Back') : null));
+  }
+  // Two more kinds of question. Both are answered with single taps, one after the other, and count as right when every tap was right the first time.
+  function taps(s, head, intro, items, want, tell) {
+    const n = asks.indexOf(s) + 1, rec = log[at] = Object.assign(log[at] || {}, {picks: log[at]?.picks || []}), redo = rec.picks.length > 0, said = el('div', {class: 'said', role: 'status'}), ask1 = el('p', {class: 'now'}); let k = 0, bad = 0, first = null;
+    const btns = items.map(t => el('button', {class: 'opt', on: {click: () => tap(t)}}, el('b', {}, '·'), rich(t, 'span')));
+    const ask2 = () => { ask1.replaceChildren(...intro(k)); };
+    function tap(t) {
+      const b = btns[items.indexOf(t)];
+      if (t !== want[k]) { bad++; first ||= [want[k], t]; btns.forEach(x => x.classList.remove('wrong')); b.classList.add('wrong'); said.replaceChildren(rich(tell(k, t, false), 'p', {class: 'no'})); return; }
+      btns.forEach(x => x.classList.remove('wrong')); b.classList.add('right'); b.disabled = true; b.firstChild.textContent = String(k + 1); said.replaceChildren(rich(tell(k, t, true), 'p')); if (s.shows?.[k]) show([['Close-up', s.shows[k]]]); k++;
+      if (k < want.length) return ask2();
+      if (!redo) { rec.picks.push(bad ? 1 : 0); rec.first = first; rec.tries = bad + 1; } ask1.replaceChildren(bad ? `All matched, with ${bad} wrong ${bad === 1 ? 'tap' : 'taps'} on the way.` : 'All right the first time.');
+      said.append(el('button', {class: 'go', on: {click: next}}, n === asks.length && !C.steps[at + 1] ? 'See my report' : 'Continue')); said.lastElementChild.focus({preventScroll: true}); said.scrollIntoView({block: 'nearest', behavior: 'smooth'}); keep();
+    }
+    ask2(); page(el('p', {class: 'count'}, `Question ${n} of ${asks.length}`), el('h1', {}, head), ask1, el('div', {class: 'opts'}, ...btns), said, at ? el('button', {class: 'link', on: {click: () => go(at - 1)}}, 'Back') : null);
+  }
+  const mixed = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b.length > 2 && b.every((x, i) => x === a[i]) ? b.reverse() : b; };
+  function match(s) {
+    taps(s, s.q, k => ['Tap the one that belongs to ', el('b', {}, s.pairs[k][0]), ` (${k + 1} of ${s.pairs.length})`], mixed(s.pairs.map(p => p[1])), s.pairs.map(p => p[1]),
+      (k, t, ok) => ok ? `<b>${s.pairs[k][0]}.</b> Right.` : `That one belongs to <b>${s.pairs.find(p => p[1] === t)[0]}</b>. Try again.`);
+  }
+  function order(s) {
+    taps(s, s.q, k => [k ? 'What comes next?' : 'What comes first?', ` (${k + 1} of ${s.items.length})`], mixed(s.items), s.items, (k, t, ok) => ok ? `<b>${k + 1}. ${t}</b>` : `<b>${t}</b> ${s.items.indexOf(t) < k ? 'is done already.' : 'comes later. Think about what has to happen before it.'}`);
   }
 
   function finish() {
-    reel.forEach(clearTimeout); $('#frame').src = 'about:blank';
+    reel.forEach(clearTimeout); $('#frame').src = 'about:blank'; close?.f.remove();
     const rows = C.steps.map((s, i) => ({s, r: log[i] || {}})), qs = rows.filter(x => x.r.picks?.length);   // a question can be skipped with the lessons
-    const first = qs.filter(x => x.r.picks[0] === x.s.answer).length, total = rows.reduce((a, x) => a + (x.r.time || 0), 0);
-    const T = window.ANATOMY_STEP, sent = el('p', {class: 'small', role: 'status'}, !T ? 'This sample does not save or send anything. In a real class, only your instructor would see your results.' : T.preview ? 'Preview: nothing was saved.' : 'Saving your results…');
-    const line = (x, i) => { const ok = x.r.picks[0] === x.s.answer;
+    const best = s => s.kind === 'ask' ? s.answer : 0, first = qs.filter(x => x.r.picks[0] === best(x.s)).length, total = rows.reduce((a, x) => a + (x.r.time || 0), 0);
+    const T = window.ANATOMY_STEP, sent = el('p', {class: 'small', role: 'status'}, !T ? G ? 'This was practice: nothing is saved or sent. As a step of a class module, your instructor sees your first answers.' : 'This sample does not save or send anything. In a real class, only your instructor would see your results.' : T.preview ? 'Preview: nothing was saved.' : 'Saving your results…');
+    const line = (x, i) => { const ok = x.r.picks[0] === best(x.s);
+      if (x.s.kind !== 'ask') return el('li', {class: ok ? 'ok' : 'no'}, el('h3', {}, `${i + 1}. ${x.s.q}`), el('p', {class: 'mark'}, ok ? 'Right the first time' : `${(x.r.tries || 2) - 1} wrong ${x.r.tries === 2 ? 'tap' : 'taps'} on the way`, ` · ${clock(x.r.time || 0)}`),
+        x.s.kind === 'match' ? el('dl', {class: 'pairs'}, ...x.s.pairs.map(([a, b]) => el('div', {}, el('dt', {}, a), rich(b, 'dd')))) : el('ol', {class: 'how'}, ...x.s.items.map(t => el('li', {}, rich(t, 'span')))));
       return el('li', {class: ok ? 'ok' : 'no'}, el('h3', {}, `${i + 1}. ${x.s.q}`),
         el('p', {class: 'mark'}, ok ? 'Right the first time' : `Right on try ${x.r.picks.length}`, ` · ${clock(x.r.time || 0)}`),
         ok ? null : el('p', {}, el('b', {}, 'You first chose: '), x.s.options[x.r.picks[0]][0] + '. ' + x.s.options[x.r.picks[0]][1]),
         el('p', {}, el('b', {}, 'Best answer: '), x.s.options[x.s.answer][0] + '. ' + x.s.options[x.s.answer][1])); };
     const topics = el('table', {}, el('thead', {}, el('tr', {}, ...['Skill', 'First answer', 'Tries', 'Time'].map(t => el('th', {scope: 'col'}, t)))),
-      el('tbody', {}, ...qs.map(x => el('tr', {}, el('th', {scope: 'row'}, x.s.topic), el('td', {}, x.r.picks[0] === x.s.answer ? 'Right' : 'Missed'), el('td', {}, String(x.r.picks.length)), el('td', {}, clock(x.r.time || 0))))));
+      el('tbody', {}, ...qs.map(x => el('tr', {}, el('th', {scope: 'row'}, x.s.topic), el('td', {}, x.r.picks[0] === best(x.s) ? 'Right' : 'Missed'), el('td', {}, String(x.r.tries || x.r.picks.length)), el('td', {}, clock(x.r.time || 0))))));
     const checked = ({s, r}) => { const miss = s.items.filter(x => x.key && !r.seen?.includes(x.n)).map(x => x.n);
       return el('p', {}, el('b', {}, s.done + ': '), (r.seen?.join(', ') || 'nothing') + '.', miss.length ? ` Worth adding: ${miss.join(', ')}.` : ''); };
     report.replaceChildren(el('div', {class: 'in'},
-      el('p', {class: 'count'}, `${C.category} pathway · ${C.module}`), el('h1', {}, C.diagnosis),
+      el('p', {class: 'count'}, G ? `${C.category} · ${C.module}` : `${C.category} pathway · ${C.module}`), el('h1', {}, C.diagnosis),
       el('p', {class: 'score'}, el('b', {}, `${first} of ${qs.length}`), ` right the first time, in ${clock(total)}`),
       el('div', {class: 'two'},
         el('section', {}, el('h2', {}, 'Your answers'), el('ol', {}, ...qs.map(line))),
         el('section', {class: 'teach'}, el('h2', {}, T ? 'What your instructor sees' : 'What your instructor would see'), topics,
-          el('p', {}, el('b', {}, 'Time on the lessons: '), clock(rows.filter(x => x.s.kind === 'lesson').reduce((a, x) => a + (x.r.time || 0), 0))),
+          el('p', {}, el('b', {}, 'Time on the lessons: '), clock(rows.filter(x => ['lesson', 'step'].includes(x.s.kind)).reduce((a, x) => a + (x.r.time || 0), 0))),
           ...rows.filter(x => x.s.kind === 'look').map(checked),
           sent)),
       el('section', {class: 'again'}, el('h2', {}, 'Go over it again in 3D'), el('ul', {}, ...C.again.map(([n, h]) => el('li', {}, el('a', {href: h}, n))))),
       el('div', {class: 'ends'}, T ? el('a', {class: 'go', href: T.back}, 'Back to modules') : null, el('button', {class: T ? 'go quiet' : 'go', on: {click: () => location.reload()}}, 'Play it again'))));
     // opened as a step of a class module (welcome/track.js): the first answers and times go to the instructor, once
-    if (T && !T.preview) T.done({score: first, total: qs.length, detail: {q: qs.map(x => [asks.indexOf(x.s), x.r.picks[0], x.r.picks.length, x.r.time || 0]), lessons: rows.filter(x => x.s.kind === 'lesson').reduce((a, x) => a + (x.r.time || 0), 0)}})
+    if (T && !T.preview) T.done({score: first, total: qs.length, detail: G ? answers(qs, rows) : {q: qs.map(x => [asks.indexOf(x.s), x.r.picks[0], x.r.picks.length, x.r.time || 0]), lessons: rows.filter(x => x.s.kind === 'lesson').reduce((a, x) => a + (x.r.time || 0), 0)}})
       .then(ok => { sent.textContent = ok ? 'Saved. Your instructor sees the first time you finish this case; playing it again is practice.' : 'Your results could not be saved. Check your internet and play the case again.'; });
     $('#sim').hidden = $('#side').hidden = true; report.hidden = false; document.body.classList.add('done'); report.focus({preventScroll: true}); scrollTo(0, 0);
   }
 
+  // What the instructor gets from a guided lesson: each question in words, because these questions are not kept in a file. The server takes 6,000 characters.
+  function answers(qs, rows) {
+    const time = rows.filter(x => x.s.kind === 'step').reduce((a, x) => a + (x.r.time || 0), 0), txt = (t, n) => { const d = rich(t).textContent.trim(); return d.length > n ? d.slice(0, n - 1).trimEnd() + '…' : d; };
+    for (let n = 150; ; n -= 25) {
+      const g = qs.map(({s, r}) => { const ok = r.picks[0] === (s.kind === 'ask' ? s.answer : 0); return [s.topic, ok ? 1 : 0, txt(s.q, n > 50 ? 140 : 70), ok ? '' : s.kind === 'ask' ? txt(s.options[r.picks[0]][0], n) : r.first ? txt(r.first[1], n) : '', s.kind === 'ask' ? txt(s.options[s.answer][0], n) : s.kind === 'order' ? '' : r.first ? txt(s.pairs.find(p => p[1] === r.first[0])[0] + ': ' + r.first[0], n) : '', r.tries || r.picks.length, r.time || 0]; });
+      const out = {g, lessons: time}; if (JSON.stringify(out).length < 5600 || n <= 25) return out;
+    }
+  }
+
+  if (window.__TEST) window.__go = go;   // for tests: jump to a step
   $('#where').textContent = `${C.category}: ${C.name}`;
-  frame.src = C.sim;
+  if (!G) frame.src = C.sim;
+  else try { const old = JSON.parse(localStorage.getItem(KEEP) || 'null'); if (old && old.at > 1 && old.at < C.steps.length) {
+    const start = from => { if (from) { log = old.log.map(x => x || {}); far = old.far; at = old.at; } render(); };
+    show(C.steps[0].show); page(el('p', {class: 'count'}, 'Guided lesson'), el('h1', {}, 'Go on where you left off?'), el('p', {}, `You were at step ${old.at + 1} of ${C.steps.length}. This is remembered on this device only.`), el('div', {class: 'ends'}, el('button', {class: 'go', on: {click: () => start(1)}}, 'Continue'), el('button', {class: 'quiet', on: {click: () => start(0)}}, 'Start from the beginning'))); return;
+  } } catch { /* private window */ }
   render();
 })();

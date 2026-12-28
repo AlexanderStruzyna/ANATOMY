@@ -161,6 +161,8 @@ function setBr(br) {
   const st = stages(); if (cur.i >= 0) { const f = st.findIndex(s => s.br === cur.br); go(f >= 0 ? f : Math.min(cur.i, st.length - 1)); }
 }
 export function start() { if (!cur) return; pause(); go(0); }
+// for the guided lessons (institution/drive.js): the stages of the open case, both endings, and a way to go to one
+window.__tl = {id: () => cur && cur.c.id, name: () => cur && cur.c.n, all: () => cur ? cur.tl.st : [], stages: () => cur ? stages() : [], branch(b) { if (cur) { pause(); cur.br = b; } }, go: i => { if (cur) { pause(); go(i); } }, scene: s => cur && sceneFor(cur.c, s)};
 function stages() { return cur.tl.st.filter(s => !s.br || s.br === cur.br); }
 function chips() { const el = $('#tlChips'); if (!el) return; el.innerHTML = stages().map((s, i) => `<button class="btn sm tlc ${s.br === 'u' ? 'u' : s.br === 't' ? 't' : ''}" data-i="${i}" aria-pressed="${i === cur.i}">${esc(s.t)}</button>`).join(''); el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { pause(); go(+b.dataset.i); }); }
 function play() { if (cur.i >= stages().length - 1) cur.i = -1; go(cur.i + 1); playT = setInterval(() => { if (!cur || cur.i >= stages().length - 1) return pause(); go(cur.i + 1); }, 9000); syncPlay(); }
