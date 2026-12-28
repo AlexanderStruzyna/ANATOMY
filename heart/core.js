@@ -384,6 +384,18 @@ function easeShift(dt) { const x = S.shiftX || 0, y = S.shiftY || 0; if (x === s
 
 const CUTHIDE = /^(Descending aorta|Brachiocephalic|Right common carotid|Left common carotid|Right subclavian|Left subclavian|Right brachiocephalic|Left brachiocephalic|Pulmonary trunk and arteries \(|Pulmonary veins \(in)/;
 // ---------------------------------------------------------------- visibility, highlight, see-through
+// Device view (S.quiet = the framed device): the anatomy around it fades back so the device stands out. Only opacity changes;
+// each material's own values come back when the view closes. S.quietKeep lists tissue that must stay solid (grafts need the coronaries).
+const QSEE = {wall:0.15, pap:0.15, aorta:0.2, cava:0.2, pa:0.16, pv:0.16};
+const QUIET = {cor:0.4, vein:0.18, valve:0.14, avx:0.35, node:0.35, bone:0.3, diaph:0.25, thymus:0.1, eso:0.25, lung:0.2, air:0.25, patree:0.15, pvtree:0.15, peri:0.2};
+const quieted = new Map();
+function quiet() {
+  for (const [m, q] of quieted) { Object.assign(m, q); m.needsUpdate = true; }
+  quieted.clear(); if (!S.quiet) return;
+  if (S.see) for (const [k, op] of Object.entries(QSEE)) if (MATS[k]) MATS[k].opacity = op;
+  for (const o of S.meshes) { const op = QUIET[o.userData.cat], m = o.material; if (op == null || !m || Array.isArray(m) || quieted.has(m) || S.quietKeep?.includes(o.userData.cat)) continue;
+    quieted.set(m, {transparent:m.transparent, opacity:m.opacity, depthWrite:m.depthWrite}); m.transparent = true; m.opacity = Math.min(m.opacity, op); m.depthWrite = false; m.needsUpdate = true; }
+}
 export function applyVis() {
   for (const m of S.meshes) {
     const c = m.userData.cat, lay = LAYERS.find(l => l.cats.includes(c));
@@ -399,6 +411,7 @@ export function applyVis() {
   // see-through: glassy heart muscle and great vessels so valves, conduction system, clots and devices show inside
   for (const [k, op] of [['wall', 0.26], ['pap', 0.4], ['aorta', 0.3], ['cava', 0.3], ['pa', 0.3], ['pv', 0.35]]) if (MATS[k]) {
     const m = MATS[k]; if (m.transparent !== S.see) m.needsUpdate = true; m.transparent = S.see; m.opacity = S.see ? op : 1; m.depthWrite = !S.see; }
+  quiet();
   U.uTeach.value = S.teach ? 1 : 0;
   for (const [cat, c] of Object.entries(TEACH)) if (MATS[cat]) MATS[cat].color.setHex(S.teach ? c : COL[cat]);
   buildCaps(); buildFluid(); placeCaps();
