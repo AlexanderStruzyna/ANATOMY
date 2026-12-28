@@ -14,12 +14,12 @@
   // right side, lad / rca pale muscle, asd / vsd open septum, occ closure device. Made by tools/heart4/atlas.txt.
   // p: dil [RA,RV,LA,LV] (-.1..+.4), eff (0..1.5), sept (0..1 thickness), inf {lad,lcx,rca}, kin, jets {ms,as,ar,mr,tr},
   //    vsd, asd, occ, clot ('laa'|'lv'), veg, rate, col (RV collapse), qa (atria quiver), rvd (septum bows left)
-  const H4 = {}, CELL = 480, K4 = 600, OX = .48, OY = .5;
-  function pic(n) { let i = H4[n]; if (!i) { i = H4[n] = new Image(); i.decoding = 'async'; i.src = 'img/h4/' + n + '.webp?v=1'; } return i.complete && i.naturalWidth ? i : null; }
+  const H4 = {}, K4 = 600, OX = .48, OY = .5;
+  function pic(n) { let i = H4[n]; if (!i) { i = H4[n] = new Image(); i.decoding = 'async'; i.src = 'img/h4/' + n + '.webp?v=2'; } return i.complete && i.naturalWidth ? i : null; }
   let SIL = null;
-  function sil() { if (SIL) return SIL; const im = pic('n'); if (!im) return null; SIL = {}; for (const [k, col] of [['fluid', '#d9b45e'], ['sac', '#efe3bd']]) { const c = document.createElement('canvas'); c.width = c.height = CELL; const x = c.getContext('2d'); x.drawImage(im, 0, 0, CELL, CELL, 0, 0, CELL, CELL); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, CELL, CELL); SIL[k] = c; } return SIL; }
+  function sil() { if (SIL) return SIL; const im = pic('n'); if (!im) return null; const CELL = im.naturalWidth / 3; SIL = {}; for (const [k, col] of [['fluid', '#d9b45e'], ['sac', '#efe3bd']]) { const c = document.createElement('canvas'); c.width = c.height = CELL; const x = c.getContext('2d'); x.drawImage(im, 0, 0, CELL, CELL, 0, 0, CELL, CELL); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, CELL, CELL); SIL[k] = c; } return SIL; }
   function beat(c, im, A, V) {   // the two nearest moments of the beat, blended
-    const cell = i => c.drawImage(im, (i % 3) * CELL, Math.floor(i / 3) * CELL, CELL, CELL, -OX * K4, -OY * K4, K4, K4), a0 = c.globalAlpha;
+    const CELL = im.naturalWidth / 3, cell = i => c.drawImage(im, (i % 3) * CELL, Math.floor(i / 3) * CELL, CELL, CELL, -OX * K4, -OY * K4, K4, K4), a0 = c.globalAlpha;
     const f = V > 0 ? Math.min(.999, V) * 5 : Math.min(.999, A) * 2, i = Math.floor(f), at = j => V > 0 ? (j ? 2 + j : 0) : j;
     cell(at(i)); if (f - i > .03) { c.globalAlpha = a0 * (f - i); cell(at(i + 1)); c.globalAlpha = a0; }
   }
@@ -32,7 +32,7 @@
   }
   function heart4(G, cx, cy, s, p = {}) {
     const c = G.ctx, hr = p.rate || 72, ph = G.turn('h4', hr / 60) % 1, sys = ph > .12 && ph < .45 ? Math.sin((ph - .12) / .33 * Math.PI) : 0, atr = ph < .12 ? Math.sin(ph / .12 * Math.PI) : 0;
-    if (cx >= 280 && cx <= 380) cx = Math.min(cx, 290);   // leaves the right half for the readings
+    if (cx >= 280 && cx <= 380) cx = Math.min(cx, 290); if (G.clean && cy > 300 && cy < 350) { cy = 306; s = Math.max(s, .98); }   // leaves the right half for the readings
     const kin = p.kin ?? 1, V = sys * (kin < .15 ? kin : .3 + .7 * kin), A = p.qa ? .3 + .1 * Math.sin(G.t * 21) + .07 * Math.sin(G.t * 13) : atr;
     c.save(); c.translate(cx, cy); c.scale(s, s);
     // fluid or a thick sac around the heart: the outline of the heart itself, a little larger
@@ -168,7 +168,7 @@
     if (G.lab) { lbl(G, 700 + Math.cos((p.a0 ?? -.5) + .9) * 140, 320 + Math.sin((p.a0 ?? -.5) + .9) * 140, f > .7 ? 'Transmural: full thickness (STEMI)' : 'Starts under the endocardium', 700, 560, G.k(1, 2)); G.text(700, 90, 'LV wall, short axis', {fs: 14, col: '#cfe0ec'}); }
     G.title(p.title || 'Ischemia spreads from the inner wall outward like a wavefront: "time is muscle" (most is lost in the first 2–3 hours)');
   };
-  A.heart4 = (G, p) => { G.bg('#1a1418', '#070507'); heart4(G, 380, 330, .95, p); if (p.side) G.readout(680, 120, 300, p.side, 15); G.title(p.title || 'What it does to the heart'); };
+  A.heart4 = (G, p) => { G.bg('#1a1418', '#070507'); heart4(G, G.clean ? 500 : 380, 330, .95, p); if (p.side) G.readout(680, 120, 300, p.side, 15); G.title(p.title || 'What it does to the heart'); };
   A.pump = (G, p) => {
     G.bg('#16141a', '#060508');
     const f = G.k(.5, 5), k = p.kind || 'sys';
@@ -242,17 +242,15 @@
     G.readout(600, 400, 380, L.map((t, i) => [t, i ? '#cfe0ec' : '#ffd34a']), 14);
     G.title(p.title || 'Re-entry: the impulse chases its own tail round a circuit, firing the heart on every lap');
   };
-  A.af = (G, p) => {
-    G.bg('#141822', '#05070c');
-    const c = G.ctx;
-    c.fillStyle = '#6a3a5a'; G.blobPath(330, 250, 220, 140, 2, .05); c.fill();
-    for (let i = 0; i < 14; i++) { const a = G.t * (2 + (i % 5)) + i * 7, x = 330 + Math.cos(a) * (60 + 120 * ((i * 37) % 10) / 10) * .9, y = 250 + Math.sin(a * 1.3) * 100; G.dot(x, y, 7, '#ffe14a', 10, .8); }
-    c.fillStyle = '#5a0c10'; G.blobPath(520, 170, 30, 22, 3, .2); c.fill();
-    G.dot(330, 410, 16, '#ff9a5a', 10); G.text(330, 440, 'AV node lets some through, irregularly', {fs: 14, col: '#ffd7a8'});
-    G.wave(600, 250, 360, 110, ecgFn('af', p.hr || 140, G), '#5fe08a', 2.5);
-    G.readout(600, 380, 380, [['400–600 chaotic wavelets/min: the atria quiver', '#ffd34a'], ['Irregularly irregular, no P waves', '#cfe0ec'], ['Lost atrial kick: output falls 15–25%', '#cfe0ec'], ['Still blood in the LA appendage → clot → stroke', '#ff9a8a']], 14);
-    if (G.lab) lbl(G, 520, 170, 'LA appendage clot', 520, 90);
-    G.title(p.title || 'Atrial fibrillation: many wavelets from the pulmonary veins whirl through stretched, scarred atria');
+  A.af = (G, p) => {   // the 3D heart opened, waves computed over both atria, the EKG made from the beats that get through (cellscn2.js)
+    G.bg('#1b1116', '#050305');
+    const E = window.HeartAF4 && window.HeartAF4(G, G.clean ? 330 : 290, G.clean ? 306 : 322, G.clean ? 640 : 590, {hr: p.hr || 142}); if (!E) return;
+    const cl = [E.la[0] + 34, E.la[1] - 8], c = G.ctx, j = Math.sin(G.t * 2) * 1.2;   // clot in the mouth of the appendage
+    for (let i = 0; i < 4; i++) { G.blobPath(cl[0] + i + j * .5, cl[1] - i + j, 17 - i * 4, 23 - i * 5, 3 + i, .12); c.fillStyle = ['#38060d', '#5c1019', '#450a12', '#71202a'][i]; c.fill(); }
+    if (G.lab) { lbl(G, E.pv[0], E.pv[1], 'Early beats from the veins', E.pv[0] + 150, 60); lbl(G, cl[0] + 8, cl[1], 'Clot', 600, 190); lbl(G, E.av[0], E.av[1], 'AV node', 560, 330); lbl(G, E.ra[0], E.ra[1], 'Many small waves', 120, 70); }
+    G.ecg(640, G.clean ? 380 : 352, 345, 190, E.beats, 'No P waves, uneven beats', 1);
+    G.readout(640, 100, 345, [['400 to 600 waves a minute: the atria quiver', '#ffd34a'], ['No atrial squeeze: up to 20% less output', '#cfe0ec'], ['Still blood in the appendage: clot, stroke', '#ff9a8a']], 15);
+    G.title(p.title || 'Atrial fibrillation: many small waves from the pulmonary veins whirl through stretched, scarred atria');
   };
   A.block = (G, p) => {
     G.bg('#141822', '#05070c');

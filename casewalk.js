@@ -328,6 +328,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #cwpan .ctl{gap:5px;padding:5px 7px}#cwpan .ctl .w{display:none}#cwpan .ctl .bk,#cwpan .ctl .fw,#cwpan .ctl .rp{min-width:38px}#cwpan .ctl .dots{min-width:48px}
 #cwpan .ctl .alhost:empty{display:none}#cwpan .ctl .alhost{order:9;flex:1 1 100%}#cwpan .nar{min-height:96px}}
 .cwunpin{position:absolute;left:6px;top:70px;z-index:60;background:rgba(10,15,21,.86);color:#e6eef4;border:1px solid #3a5566;border-radius:8px;padding:5px 9px;font:13px system-ui,sans-serif}
+#cwpan .nar .cap .ch{font-weight:600;color:#fff;margin:0 0 5px}#cwpan .nar .cap .cr{display:flex;flex-direction:column;gap:2px;font-weight:600;background:rgba(5,10,14,.7);border-left:3px solid #3a5566;border-radius:4px;padding:6px 9px;margin:0 0 8px}
 #cwpan .vm .vt{display:none}
 html.cwsplit #cwpan{min-height:0!important;left:0!important;right:0!important;top:var(--cwtop)!important;bottom:0!important;height:auto!important;max-height:none!important;border-radius:0;border-width:1px 0 0}
 html.cwsplit #cwpan .vm .vt{display:block}html.cwsplit #cwpan .grip,html.cwsplit #cwpan .fd{display:none}
@@ -429,7 +430,7 @@ html.cwsplit body{overflow:hidden}`;
     q('.dots').innerHTML = cur.steps.map((x, i) => `<i class="${i === step ? 'on' : i < step ? 'done' : ''}${x.tx ? ' tx' : ''}" title="Step ${i + 1}: ${esc(x.t)}"></i>`).join('');
     q('.dots').querySelectorAll('i').forEach((el, i) => el.onclick = () => go(i));
     q('.bk').disabled = step === 0; q('.nx').disabled = step === cur.steps.length - 1;
-    q('.nar').innerHTML = `<b class="st">${step + 1}/${cur.steps.length} · ${esc(s.t)}</b>` + (s.d ? `<p>${s.d}</p>` : '') + (s.li?.length ? `<ul>${s.li.map(x => `<li>${x}</li>`).join('')}</ul>` : '') +
+    q('.nar').innerHTML = `<div class="cap"></div><b class="st">${step + 1}/${cur.steps.length} · ${esc(s.t)}</b>` + (s.d ? `<p>${s.d}</p>` : '') + (s.li?.length ? `<ul>${s.li.map(x => `<li>${x}</li>`).join('')}</ul>` : '') +
       (s.tip ? `<div class="tip">${s.tip}</div>` : '') + (s.warn ? `<div class="warn">${s.warn}</div>` : '') + (s.three && follow ? `<div class="three">🧊 ${s.three}</div>` : '');
     q('.nar').scrollTop = 0;
   }
@@ -445,12 +446,19 @@ html.cwsplit body{overflow:hidden}`;
     tPrev = 0; raf = requestAnimationFrame(fr);
   }
   // one step: the drawing, then the lifelike finish on it (tissuefx.js), then its words
-  let snap = null, snapOn = false;
+  // In a small window the picture keeps only the drawing and its labels: the heading and the values are written as text right under it (cap), so the
+  // drawing gets the room and the words are never tiny.
+  let snap = null, snapOn = false, small = false, capT = '';
+  function cap() {
+    const el = pan.querySelector('.nar .cap'); if (!el) return; const on = small && !window.CaseWalk.clean && G.lab, rows = on ? (G.rows || []).filter(r => String(r[0] || '').trim()) : [];
+    const h = on ? (G.head && G.head !== cur.steps[step].t ? `<div class="ch">${esc(G.head)}</div>` : '') + (rows.length ? `<div class="cr">${rows.map(r => `<span style="color:${esc(r[1] || '#e8eef5')}">${esc(String(r[0]).replace(/ {2,}/g, ' · '))}</span>`).join('')}</div>` : '') : '';
+    if (h !== capT || (h && !el.firstChild)) { capT = h; el.innerHTML = h; }
+  }
   function drawStep(s, lt, now, box) {
     const f = REG.anims[s.anim] || REG.anims.tx_generic; if (!f) return;
     const k = cur.id + '|' + cur.steps.indexOf(s);
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
-    G.fx = !!(window.TissueFX && window.TissueFX.on); G.clean = !!window.CaseWalk.clean; G.rows = []; G.head = '';
+    G.fx = !!(window.TissueFX && window.TissueFX.on); G.clean = !!window.CaseWalk.clean || small; G.rows = []; G.head = '';
     G.scene = k; G.begin(k + '|' + G.fk.toFixed(2)); G.t = (now - t0) / 1000; G.lt = lt; G.p = s.p || {}; G.foot = 0; G.step = 0; G.on = () => 1; G.only = () => 1; G.tx = 0; G.n = 1;
     G._rw = true; try { f(G, s.p || {}, s); } catch (e) { console.warn('casewalk anim', s.anim, e); } G._rw = false;
     if (G.fx) { ctx.restore(); ctx.save(); try { G.finish(box); } catch (e) { console.warn('casewalk finish', e); } } else try { G.post && G.post(); } catch (e) {}
@@ -463,7 +471,7 @@ html.cwsplit body{overflow:hidden}`;
     if (prev && fadeT < 1 && !snapOn) { snap = snap || document.createElement('canvas'); snap.width = cw; snap.height = ch; snap.getContext('2d').drawImage(cv, 0, 0); snapOn = true; }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#05090d'; ctx.fillRect(0, 0, cw, ch);
     const sc = Math.min(cw / W, ch / H), box = {x: (cw - W * sc) / 2, y: (ch - H * sc) / 2, w: W * sc, h: H * sc}; ctx.setTransform(sc, 0, 0, sc, box.x, box.y);
-    drawStep(cur.steps[step], (now - stepT0) / 1000, now, box);
+    small = G.fk > 1; drawStep(cur.steps[step], (now - stepT0) / 1000, now, box); cap();
     if (snapOn) { if (prev && fadeT < 1) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1 - ease(fadeT); ctx.drawImage(snap, 0, 0, cw, ch); ctx.restore(); } else snapOn = false; }
   }
   // Where the window stands when it opens on a computer, until the user moves it.
@@ -539,5 +547,5 @@ html.cwsplit body{overflow:hidden}`;
   }
   // the case changed underneath us: close the box so it never shows the old patient
   function caseChanged(id) { if (cur && cur.id !== id && pan?.classList.contains('on')) { cur = null; close(); } }
-  window.CaseWalk = {clean: false, words: () => cur && G ? {title: G.head || cur.steps[step].t, rows: G.rows || []} : null, register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, get lt() { return (performance.now() - stepT0) / 1000; }, follow: () => follow};
+  window.CaseWalk = {clean: false, steps: id => REG.build ? REG.build(id) : null, words: () => cur && G ? {title: G.head || cur.steps[step].t, rows: G.rows || []} : null, register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, get lt() { return (performance.now() - stepT0) / 1000; }, follow: () => follow};
 })();

@@ -1,4 +1,53 @@
 // Heart close-ups, set 2: heart failure and the body's response, re-entry circuits
+// Living electricity for the heart close-ups: a sheet of excitable tissue computed cell by cell (Barkley's model with the Baer and Eiswirth
+// recovery curve), so waves split at scars, circle, break up and die out as they do in muscle, instead of following a drawn path.
+//   f = new EPField({w, h, nx, inside:(x, y) => bool})   f.excite(x, y, r)   f.block(fn | null)   f.run(seconds of picture time, chaos 0..1)
+//   f.at(x, y) how excited a spot is, f.paint(ctx, alpha) draws front (yellow), firing cells (orange) and resting tail (blue).
+window.EPField = window.EPField || class {
+  constructor(o) { const nx = this.nx = o.nx || 110, dx = this.dx = o.w / nx, ny = this.ny = Math.round(o.h / dx), n = nx * ny; this.w = o.w; this.h = o.h; this.speed = o.speed || 22; this.dd = o.dd || .5;
+    this.u = new Float32Array(n); this.v = new Float32Array(n); this.q = new Float32Array(n); this.m = new Uint8Array(n); this.b = new Uint8Array(n);
+    for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) this.m[j * nx + i] = o.inside((i + .5) * dx, (j + .5) * dx) ? 1 : 0;
+    this.c = document.createElement('canvas'); this.c.width = nx; this.c.height = ny; this.g = this.c.getContext('2d'); this.im = this.g.createImageData(nx, ny); this.left = 0; this.hit = new Map(); }
+  each(f) { for (let j = 0, k = 0; j < this.ny; j++) for (let i = 0; i < this.nx; i++, k++) if (this.m[k]) f((i + .5) * this.dx, (j + .5) * this.dx, k); }
+  clear() { this.u.fill(0); this.v.fill(0); }
+  block(f) { this.b.fill(0); if (f) this.each((x, y, k) => { if (f(x, y)) { this.b[k] = 1; this.u[k] = 0; this.v[k] = 0; } }); }
+  excite(x, y, r) { this.each((a, b, k) => { if (!this.b[k] && (a - x) ** 2 + (b - y) ** 2 < r * r) { this.u[k] = 1; if (this.v[k] > .1) this.v[k] = .1; } }); }
+  // waves cut off in mid run: their loose ends curl up into many small circles
+  shatter() { const k = this.w / (this.nx * .22); this.each((x, y, i) => { const a = Math.sin(x / k + 1.1 + .6 * Math.sin(y / k * .7)), c = Math.sin(y / k * .8 + .4 + .7 * Math.sin(x / k * .6)); this.u[i] = a > .15 ? 1 : 0; this.v[i] = c > 0 ? .5 : 0; }); }
+  at(x, y) { const i = Math.round(x / this.dx - .5), j = Math.round(y / this.dx - .5); return this.u[j * this.nx + i] || 0; }
+  // true once each time a wave reaches the spot
+  arrives(name, x, y) { const a = this.at(x, y) > .5, was = this.hit.get(name); this.hit.set(name, a); return a && was === false; }
+  get alive() { let s = 0; for (let k = 0; k < this.u.length; k += 3) if (this.u[k] > .5) s++; return s; }
+  run(sec, chaos = 0) { const dt = .03, {nx, ny, u, v, q, m, b} = this, eps = .035 + .042 * chaos, A = .84, B = .07, D = dt / (this.dd * this.dd); this.left += Math.min(.12, Math.max(0, sec)) * this.speed / dt; let N = Math.floor(this.left); this.left -= N;
+    while (N-- > 0) { for (let j = 1; j < ny - 1; j++) for (let k = j * nx + 1, e = k + nx - 2; k < e; k++) { if (!m[k] || b[k]) { q[k] = 0; continue; } const c = u[k], f = z => m[z] && !b[z] ? u[z] - c : 0;
+          const L = f(k - 1) + f(k + 1) + f(k - nx) + f(k + nx), w = v[k]; q[k] = c + (c > .0005 || L > .0005 ? dt / eps * c * (1 - c) * (c - (w + B) / A) + D * L : 0); v[k] = w + dt * ((c < 1 / 3 ? 0 : c > 1 ? 1 : 1 - 6.75 * c * (c - 1) * (c - 1)) - w); }
+      for (let k = 0; k < u.length; k++) u[k] = q[k] < 0 ? 0 : q[k] > 1.05 ? 1.05 : q[k]; } }
+  paint(ctx, a = 1, k = 1) { const d = this.im.data, {u, v, m, b} = this; for (let i = 0, p = 0; i < u.length; i++, p += 4) { if (!m[i] || b[i]) { d[p + 3] = 0; continue; } const c = Math.min(1, u[i]), w = Math.min(1, v[i]), f = c * Math.max(0, 1 - w * 2.1), o = c * Math.min(1, w * 2.1), t = (1 - c) * Math.min(1, w * 1.5);
+      const s = f + o + t || 1; d[p] = (255 * f + 255 * o + 70 * t) / s; d[p + 1] = (240 * f + 140 * o + 100 * t) / s; d[p + 2] = (150 * f + 50 * o + 235 * t) / s; d[p + 3] = 255 * Math.min(1, f * 1.05 + o * .72 + t * .5) * k; }
+    this.g.putImageData(this.im, 0, 0); ctx.save(); ctx.globalAlpha *= a; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(this.c, 0, 0, this.w, this.h); ctx.restore(); }
+};
+// Heart muscle under the microscope, cut along its strands: striped branching cells with one nucleus in the middle, steps (intercalated discs)
+// between them, capillaries in the gaps. The strands part around a scar of radius R at cx, cy. Drawn once, then kept.
+window.MyoSheet = window.MyoSheet || (() => { const kept = new Map(); return (o = {}) => {
+  const {cx = 500, cy = 300, R = 0, h: T = 25, seed = 1} = o, key = [cx, cy, R, T, seed].join(); if (kept.has(key)) return kept.get(key);
+  const Z = 1.6, c = document.createElement('canvas'); c.width = 1000 * Z; c.height = 600 * Z; const g = c.getContext('2d'); g.scale(Z, Z); let s = seed * 7919; const rnd = () => (s = (s * 16807) % 2147483647, s / 2147483647), TAU = Math.PI * 2;
+  g.fillStyle = '#571c26'; g.fillRect(0, 0, 1000, 600);
+  const yAt = (x, psi) => { const X = x - cx, up = psi < 0, p = Math.abs(psi); let lo = R * R > X * X ? Math.sqrt(R * R - X * X) : 0, hi = p + R + 4; for (let i = 0; i < 18; i++) { const y = (lo + hi) / 2; if (y * (1 - R * R / (X * X + y * y || 1)) < p) lo = y; else hi = y; } return cy + (up ? -lo : lo) + Math.sin(x / 95 + psi * .021) * 5 * (R ? .4 : 1); };
+  const N = Math.ceil(700 / T), col = ['#b9565e', '#b04c55', '#c0626a', '#aa4750'];
+  for (let n = -N; n <= N; n++) { const a = n * T + 1.6, b = (n + 1) * T - 1.6; if (yAt(0, b) < -30 || yAt(0, a) > 630) continue; const P = [], Q = []; for (let x = -12; x <= 1012; x += 7) { P.push([x, yAt(x, a)]); Q.push([x, yAt(x, b)]); }
+    g.fillStyle = col[(n + 40) % 4]; g.beginPath(); P.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); for (let i = Q.length; i--;) g.lineTo(...Q[i]); g.fill();
+    // lengthwise fibrils, cross stripes
+    g.lineWidth = .7; for (const f of [.2, .4, .6, .8]) { g.strokeStyle = 'rgba(95,18,30,.28)'; g.beginPath(); P.forEach((p, i) => { const y = p[1] + (Q[i][1] - p[1]) * f; i ? g.lineTo(p[0], y) : g.moveTo(p[0], y); }); g.stroke(); }
+    g.lineWidth = 1.1; g.strokeStyle = 'rgba(84,14,26,.42)'; g.beginPath(); for (let i = 1; i < P.length - 1; i++) for (const k of [0, .5]) { const x = P[i][0] + k * 7, y0 = P[i][1] + (P[i + 1][1] - P[i][1]) * k, y1 = Q[i][1] + (Q[i + 1][1] - Q[i][1]) * k, sl = (P[i + 1][1] - P[i][1]) / 7, dx = -sl * (y1 - y0); g.moveTo(x, y0 + .8); g.quadraticCurveTo(x + dx * .5 + 1, (y0 + y1) / 2, x + dx, y1 - .8); } g.stroke();
+    // cells: step-shaped discs, one pale-rimmed nucleus halfway
+    let x = -rnd() * 90; while (x < 1010) { const L = 95 + rnd() * 60, i = Math.max(0, Math.min(P.length - 2, Math.round((x + 12) / 7))), y0 = P[i][1], y1 = Q[i][1], H = y1 - y0; g.strokeStyle = 'rgba(66,8,20,.95)'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(x, y0 + 1); g.lineTo(x + 1, y0 + H * .3); g.lineTo(x + 7, y0 + H * .3); g.lineTo(x + 7, y0 + H * .65); g.lineTo(x + 1, y0 + H * .65); g.lineTo(x + 1, y1 - 1); g.stroke();
+      const xm = x + L / 2, j = Math.max(0, Math.min(P.length - 2, Math.round((xm + 12) / 7))), ym = (P[j][1] + Q[j][1]) / 2, an = Math.atan2(P[j + 1][1] - P[j][1], 7); g.save(); g.translate(xm, ym); g.rotate(an); g.fillStyle = 'rgba(232,170,165,.55)'; g.beginPath(); g.ellipse(0, 0, 15, T * .23, 0, 0, TAU); g.fill(); const gr = g.createRadialGradient(-3, -2, 1, 0, 0, 11); gr.addColorStop(0, '#8d6cb8'); gr.addColorStop(1, '#43246e'); g.fillStyle = gr; g.beginPath(); g.ellipse(0, 0, 10.5, T * .175, 0, 0, TAU); g.fill(); g.fillStyle = 'rgba(30,10,50,.7)'; for (let q = 0; q < 4; q++) { g.beginPath(); g.arc(-6 + q * 4, (rnd() - .5) * T * .16, 1.1, 0, TAU); g.fill(); } g.restore();
+      // a branch across to the next strand
+      if (rnd() < .5) { const bx = x + L * .75, bi = Math.max(0, Math.min(P.length - 5, Math.round((bx + 12) / 7))), y = Q[bi][1]; g.fillStyle = col[(n + 40) % 4]; g.beginPath(); g.moveTo(bx - 6, y - 3); g.quadraticCurveTo(bx + 10, y, bx + 20, y + 7); g.lineTo(bx + 40, y + 7); g.quadraticCurveTo(bx + 24, y, bx + 18, y - 3); g.fill(); }
+      x += L; } }
+  // capillaries with red cells in the gaps
+  for (let k = 0; k < 9; k++) { const n = Math.round((rnd() * 2 - 1) * N * .45) * T, x0 = rnd() * 700, l = 160 + rnd() * 240; g.strokeStyle = '#7d1c28'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); for (let x = x0; x < x0 + l; x += 9) g.lineTo(x, yAt(x, n || 1)); g.stroke(); for (let x = x0 + 4; x < x0 + l - 6; x += 12 + rnd() * 9) { g.fillStyle = '#d23a3c'; g.beginPath(); g.ellipse(x, yAt(x, n || 1), 4.6, 2.6, .1, 0, TAU); g.fill(); } }
+  kept.set(key, c); return c; }; })();
 (() => { const S = window.CellScenes = window.CellScenes || [];
 S.push({id: 'hf-neuro', sim: 'heart', lv: 'Organ', title: 'Heart failure: a weak pump and the hormones that make it worse', zin: 'myo-ap', zout: 'mi-organ',
   kw: /heart failure|hfref|hfpef|cardiomyopathy|ejection fraction|furosemide|diuretic|sacubitril|spironolactone|sglt2|empagliflozin|dapagliflozin|bnp|congestion|pulmonary edema/i,
@@ -49,31 +98,128 @@ S.push({id: 'reentry', sim: 'heart', lv: 'Tissue', title: 'Re-entry: how one bea
     {t: 'It comes back the other way', d: 'By the time the slow wave reaches the far side, the blocked path has woken up. The wave runs <b>backward</b> through it.'},
     {t: 'The loop keeps itself going', d: 'The wave meets cells that have just recovered, again and again. Each lap sends one beat to the rest of the heart: AV node loop 150 to 250 a minute, atrial flutter about 300 laps, scar VT 120 to 250.'}],
   tx: {on: 'Break the loop', d: 'Anything that makes <b>one gap</b> in the circle stops it. <b>Adenosine</b> and the Valsalva maneuver block the AV node for seconds. A <b>synchronized shock</b> makes all cells rest at once. <b>Ablation</b> burns a line across the narrowest part and cures it.', at: 3},
-  draw(G) { const {ctx} = G, T = G.TAU; G.bg('#241014', '#080405'); G.tissue(0, 0, 1000, 600, '#8a3340', 4, 300, .55);
-    const cx = 380, cy = 300, R = 165, tx = G.tx, loop = G.on(3) * (1 - tx);
-    // ring of conducting fibers
-    ctx.save(); ctx.lineWidth = 92; ctx.strokeStyle = '#b8505c'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, T); ctx.stroke(); ctx.strokeStyle = 'rgba(255,200,200,.18)'; ctx.lineWidth = 1.5; for (let k = -4; k <= 4; k++) { ctx.beginPath(); ctx.arc(cx, cy, R + k * 10, 0, T); ctx.stroke(); }
-    ctx.fillStyle = '#b8505c'; ctx.fillRect(cx - 40, 0, 80, 110); ctx.fillRect(cx - 40, 490, 80, 110);
-    ctx.fillStyle = 'rgba(70,35,100,.55)'; for (let i = 0; i < 46; i++) { const a = i / 46 * T, r = R + ((i * 37) % 70) - 35; ctx.save(); ctx.translate(cx + Math.cos(a) * r, cy + Math.sin(a) * r); ctx.rotate(a + Math.PI / 2); ctx.beginPath(); ctx.ellipse(0, 0, 9, 3.4, 0, 0, T); ctx.fill(); ctx.restore(); }
-    // scar core
-    const g = ctx.createRadialGradient(cx - 20, cy - 25, 5, cx, cy, 118); g.addColorStop(0, '#f0e8d8'); g.addColorStop(1, '#a89a88'); ctx.fillStyle = g; G.blobPath(cx, cy, 116, 116, 6, .03); ctx.fill(); ctx.strokeStyle = 'rgba(120,100,80,.5)'; ctx.lineWidth = 2; for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.moveTo(cx - 90 + i * 8, cy - 60 + i * 9); ctx.bezierCurveTo(cx - 30, cy - 40 + i * 8, cx + 20, cy - 70 + i * 14, cx + 80 - i * 3, cy - 40 + i * 8); ctx.stroke(); } ctx.restore();
-    // a wave front at angle a (0 = top, + clockwise), with a refractory tail behind it
-    const front = (a, dir, al = 1, tail = 1.5) => { if (al < .02) return; ctx.save(); ctx.lineWidth = 88; for (let i = 24; i >= 0; i--) { const a0 = a - dir * tail * i / 24 - Math.PI / 2; ctx.strokeStyle = G.rgba(i < 3 ? '#fff0a0' : '#4a70e0', al * (i < 3 ? .85 : .5 * (1 - i / 25))); ctx.beginPath(); ctx.arc(cx, cy, R, Math.min(a0, a0 - dir * tail / 23), Math.max(a0, a0 - dir * tail / 23)); ctx.stroke(); } ctx.restore(); };
-    const stem = (u, top, al = 1) => { if (al > .02) { const y = top ? u * 110 : 490 + u * 110; ctx.fillStyle = G.rgba('#fff0a0', .85 * al); ctx.fillRect(cx - 40, y - 7, 80, 14); G.glow(cx, y, 60, '#fff0a0', .3 * al); } };
-    const p = (G.t * .3) % 1, s0 = G.only(0), s1 = G.only(1), s2 = G.only(2);
-    const nrm = Math.max(s0, tx * G.on(3));
-    if (nrm > .02) { if (p < .15) stem(p / .15, 1, nrm); else if (p < .7) { const u = (p - .15) / .55; front(u * Math.PI, 1, nrm, Math.min(1.5, u * 3)); front(-u * Math.PI, -1, nrm * (tx > .5 ? 0 : 1), Math.min(1.5, u * 3)); } else if (p < .85) stem((p - .7) / .15, 0, nrm); }
-    if (s1 > .02) { if (p < .15) stem(p / .15, 1, s1); else { const u = Math.min(1, (p - .15) / .8); front(-Math.min(u, .12) * Math.PI, -1, s1 * (u < .16 ? 1 : 0), .2); front(u * Math.PI * .75, 1, s1, Math.min(1.5, u * 2.4)); } }
-    if (s2 > .02) front(Math.PI * (.75 + p * 1.1), 1, s2, 1.5);
-    if (loop > .02) { const a = G.t * 3.2; front(a % T, 1, loop, 2.2); const e = (a % T) / T; if (e > .5 && e < .68) stem((e - .5) / .18, 0, loop); if (e > .97 || e < .12) stem(1 - ((e + .03) % 1) / .15, 1, loop * .7); }
-    // blocked spot on the fast path
-    const blk = s1; if (blk > .05) { ctx.save(); ctx.globalAlpha = blk; ctx.strokeStyle = '#ff5a4a'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(cx - 205, cy - 85); ctx.lineTo(cx - 95, cy - 50); ctx.stroke(); ctx.restore(); G.label(cx - 150, cy - 70, 'Still resting: blocked', 120, 70, {fs: 13, col: '#ff9a8a', a: blk}); }
-    if (tx > .05) { ctx.save(); ctx.globalAlpha = tx; for (let i = 0; i < 6; i++) { const x = cx - 212 + i * 22; ctx.fillStyle = '#f4ead8'; G.blobPath(x, cy + 10, 14, 17, i, .06); ctx.fill(); ctx.strokeStyle = '#8a5a3a'; ctx.lineWidth = 3; ctx.stroke(); } ctx.restore(); G.label(cx - 160, cy + 10, 'Ablation line: no way through', 120, 560, {fs: 13, col: '#8affb0', a: tx}); }
-    G.label(cx, cy, 'Tissue that does not conduct', cx, cy, {fs: 13}); G.label(cx + R, cy + 20, 'Slow path', 640, 210, {fs: 13}); G.label(cx - R, cy + 90, 'Fast path', 80, 470, {fs: 13});
-    // ECG
-    ctx.fillStyle = 'rgba(5,10,14,.88)'; ctx.fillRect(690, 300, 295, 200); const rate = loop > .5 ? 190 : 75, n = loop > .5 ? 8 : 3, run = G.turn('ecg', rate / 60);
-    G.wave(705, 420, 265, 70, u => { const q = ((u * n + run) % 1); return q > .45 && q < .5 ? 1 : q >= .5 && q < .54 ? -.3 : loop < .5 && q > .25 && q < .33 ? .16 : q > .68 && q < .85 ? .22 * Math.sin((q - .68) / .17 * Math.PI) : 0; }, '#5fe08a', 2.4);
-    G.text(837, 322, loop > .5 ? 'Fast and regular' : 'Normal rhythm', {fs: 14, col: '#9fb3c2'}); G.text(837, 475, 'Rate ' + rate, {fs: 20, col: rate > 100 ? '#ff7a6a' : '#5fe08a'});
-    G.label(760, 150, 'Yellow: the wave. Blue: cells still resting behind it', 800, 90, {fs: 13});
+  draw(G) { const {ctx} = G, T = G.TAU, tx = G.tx, st = G.step; G.bg('#241014', '#080405');
+    // the strands of muscle part around the scar; the wave is computed on them (EPField)
+    const cx = 430, cy = 262, R = 92; ctx.drawImage(MyoSheet({cx, cy, R, seed: 3}), 0, 0, 1000, 600);
+    const F = this.F = this.F || new EPField({w: 1000, h: 600, nx: 100, speed: 15, inside: (x, y) => (x - cx) ** 2 + (y - cy) ** 2 > (R + 4) ** 2}), S = this.S = this.S || {key: '', t: 0, n: 0, beats: [], last: 0};
+    const key = st + (tx > .5 ? 't' : ''), slow = (x, y) => Math.abs(x - cx + 16) < 12 && y < cy, line = (x, y) => Math.abs(x - cx) < 11 && y > cy; let dt = G.t - S.last; if (dt < 0 || dt > .3) dt = .016; S.last = G.t;
+    if (key !== S.key) { S.key = key; S.t = 0; S.phase = 0; F.clear(); F.block(tx > .5 ? line : st === 1 || st === 2 || st === 3 ? slow : null); }
+    const beat = () => { F.excite(-40, cy, 90); }, was = S.t; S.t += dt; const every = (p, o = 0) => Math.floor((was - o) / p) !== Math.floor((S.t - o) / p) || was === 0 && o === 0;
+    if (st === 0 || tx > .5) { if (every(2.6)) beat(); }
+    else if (st === 1) { if (every(4.4)) { F.clear(); beat(); } }
+    else { if (was === 0) beat(); if (!S.phase && F.at(cx + 34, cy - R - 60) > .4) { S.phase = 1; F.block(null); } if (st === 2 && every(6.5) && was > 1) { F.clear(); F.block(slow); S.phase = 0; beat(); } if (st === 3 && S.phase && F.alive < 3) { F.clear(); F.block(slow); S.phase = 0; beat(); } }
+    if (this.warm !== key) { this.warm = key; for (let i = 0; i < 10; i++) F.run(.1); }
+    F.run(dt); if (F.arrives('out', 900, cy)) S.beats.push(G.t); S.beats = S.beats.filter(b => G.t - b < 8 && b <= G.t);
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; F.paint(ctx, .92); ctx.restore();
+    // scar: pale, dense, wavy collagen with a few lost cells in it
+    const sc = this.sc = this.sc || (() => { const c = document.createElement('canvas'); c.width = c.height = 400; const g = c.getContext('2d'); g.translate(200, 200); g.scale(1.9, 1.9); g.beginPath(); for (let i = 0; i <= 60; i++) { const a = i / 60 * T, r = R + 3 + Math.sin(a * 7) * 3 + Math.sin(a * 13 + 1) * 2; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } const q = g.createRadialGradient(-25, -30, 5, 0, 0, R + 8); q.addColorStop(0, '#efe4d3'); q.addColorStop(.75, '#d3c0ab'); q.addColorStop(1, '#a88876'); g.fillStyle = q; g.fill(); g.clip();
+      for (let i = 0; i < 46; i++) { const y = -R + i * 4.1; g.strokeStyle = i % 3 ? 'rgba(150,120,100,.55)' : 'rgba(255,250,240,.6)'; g.lineWidth = 1 + (i % 4) * .5; g.beginPath(); for (let x = -R - 5; x <= R + 5; x += 5) g.lineTo(x, y + Math.sin(x / 13 + i * .7) * 4 + Math.sin(x / 31 + i) * 5); g.stroke(); }
+      for (let i = 0; i < 15; i++) { g.save(); g.translate((G.hash(i) - .5) * 150, (G.hash(i + 9) - .5) * 150); g.rotate(G.hash(i + 3) - .5); g.fillStyle = '#5c4270'; g.beginPath(); g.ellipse(0, 0, 6.5, 1.5, 0, 0, T); g.fill(); g.restore(); } return c; })(); ctx.drawImage(sc, cx - 105.3, cy - 105.3, 210.6, 210.6);
+    // where the early beat is stopped
+    const blk = G.only(1) + G.only(2) * (S.phase ? 0 : 1); if (blk > .05) { ctx.save(); ctx.globalAlpha *= blk * .85; const g = ctx.createLinearGradient(cx - 50, 0, cx + 20, 0); g.addColorStop(0, 'rgba(70,90,200,0)'); g.addColorStop(.5, 'rgba(70,90,200,.75)'); g.addColorStop(1, 'rgba(70,90,200,0)'); ctx.fillStyle = g; ctx.fillRect(cx - 50, 0, 70, cy - R); ctx.restore(); G.label(cx - 16, 84, 'Still resting: blocked', 190, 46, {fs: 16, col: '#a9b8ff', a: blk}); }
+    if (tx > .05) { for (let i = 0; i < 11; i++) { const y = cy + R + 8 + i * 23; ctx.save(); ctx.globalAlpha *= G.clamp(tx * 14 - i); const g = ctx.createRadialGradient(cx - 3, y - 3, 1, cx, y, 17); g.addColorStop(0, '#f7ecdc'); g.addColorStop(.6, '#d9b79b'); g.addColorStop(1, '#8c4b3c'); ctx.fillStyle = g; G.blobPath(cx + (i % 2 ? 2 : -2), y, 16, 14, i, .06); ctx.fill(); ctx.restore(); } G.label(cx, cy + 190, 'Ablation line: no way through', 200, 545, {fs: 16, col: '#8affb0', a: tx}); }
+    G.label(cx, cy, 'Scar', cx, cy, {fs: 17}); G.label(cx + 70, cy - R - 42, 'Fast path', 640, 56, {fs: 16}); G.label(cx - 60, cy + R + 60, 'Slow path', 150, 440, {fs: 16});
+    // the label rides on the wave front itself: the furthest lit spot on a line below the scar
+    if (st === 0 && tx < .1) { let wx = 0; for (let x = 20; x < 700; x += 10) if (F.at(x, cy + R + 95) > .5) wx = x; if (wx > 60 && wx < 640) G.label(wx, cy + R + 95, 'The wave', wx + 70, 530, {fs: 16, col: '#ffe9a0'}); }
+    G.ecg(660, 430, 325, 155, S.beats.map(b => ({t: b, p: st < 3 || tx > .5, wide: 1})), st === 3 && tx < .5 ? 'Every lap sends out a beat' : 'EKG');
   }});
+
+// The heart cut through all four chambers (the simulator's own 3D heart, heart/img/h4) with atrial fibrillation running over both atria, the AV node
+// letting some waves through and the bundles carrying them to the ventricles. x, y = middle, w = size. Returns the beats it made, so the EKG beside it fits.
+window.HeartAF4 = window.HeartAF4 || (() => { let F = null, S = null; const RA = 'M150 310L185 255 235 200 290 128 345 98 410 112 455 160 470 210 466 320 320 330 190 348Z', LA = 'M512 130L556 128 590 200 622 270 655 322 645 356 498 356 498 300 497 200Z';
+  const RB = [[470, 326], [440, 385], [416, 430], [408, 560], [392, 690], [340, 720], [250, 660], [175, 560]], LB = [[470, 326], [440, 385], [462, 430], [472, 560], [486, 700], [560, 772], [640, 700], [672, 560]];
+  return (G, x, y, w, o = {}) => { const {ctx} = G, k = w / 900, T = G.TAU, P = (a, b) => [x + (a - 432) * k, y + (b - 450) * k];
+    if (!F) { const c = document.createElement('canvas').getContext('2d'), ra = new Path2D(RA), la = new Path2D(LA), br = new Path2D('M440 170L520 150 520 200 450 215Z'); F = new EPField({w: 560, h: 280, nx: 110, dd: .7, speed: 30, inside: (a, b) => c.isPointInPath(ra, a + 120, b + 86) || c.isPointInPath(la, a + 120, b + 86) || c.isPointInPath(br, a + 120, b + 86)}); F.shatter(); for (let i = 0; i < 16; i++) F.run(.1, 1); S = {b: [], next: .4, pv: 0, n: 0, last: G.t}; }
+    let dt = G.t - S.last; if (dt < 0) { S.b = []; dt = .016; } if (dt > .3) dt = .016; S.last = G.t; F.run(dt, 1); if (F.alive < 6) F.shatter(); if (G.t - S.pv > 1.1) { S.pv = G.t; F.excite(430, 72, 16); }
+    const lastB = S.b.length ? S.b[S.b.length - 1].t : -9, mean = 60 / (o.hr || 142); if (F.arrives('av', 338, 226) || G.t - lastB > S.next + .25) { if (G.t - lastB > S.next) { S.b.push({t: G.t}); S.next = mean * (.62 + .76 * G.hash(++S.n * 1.37)); } else S.stop = G.t; } S.b = S.b.filter(b => b.t <= G.t && G.t - b.t < 8);
+    const e = G.t - (S.b.length ? S.b[S.b.length - 1].t : -9), V = e > .1 && e < .36 ? Math.sin((e - .1) / .26 * Math.PI) * .75 : 0, im = window.CellView.art('../heart/img/h4/n');
+    ctx.save(); ctx.translate(...P(0, 0)); ctx.scale(k, k);
+    if (im) { const C = im.naturalWidth / 3, cell = i => ctx.drawImage(im, (i % 3) * C, Math.floor(i / 3) * C, C, C, 0, 0, 900, 900), f = V * 5, i = Math.floor(f), a0 = ctx.globalAlpha, at = j => j ? 2 + j : 0; const qv = Math.sin(G.t * 37) * 1.2; ctx.save(); ctx.translate(qv * .4, 0); cell(at(i)); if (f - i > .03) { ctx.globalAlpha = a0 * (f - i); cell(at(i + 1)); } ctx.restore(); }
+    ctx.save(); ctx.translate(120, 86); ctx.globalCompositeOperation = 'screen'; F.paint(ctx, .95); ctx.restore();
+    // wiring: thin pale fibers, lit as a beat passes
+    ctx.lineCap = ctx.lineJoin = 'round'; for (const B of [RB, LB]) { ctx.beginPath(); ctx.moveTo(...B[0]); for (let i = 1; i < B.length - 1; i++) ctx.quadraticCurveTo(...B[i], (B[i][0] + B[i + 1][0]) / 2, (B[i][1] + B[i + 1][1]) / 2); ctx.lineTo(...B[B.length - 1]); ctx.strokeStyle = 'rgba(70,20,10,.6)'; ctx.lineWidth = 10; ctx.stroke(); ctx.strokeStyle = '#e9c987'; ctx.lineWidth = 5; ctx.stroke(); }
+    const u = e / .2; if (u < 1.25) for (const B of [RB, LB]) for (let i = 0; i < 9; i++) { const q = u - i * .035; if (q > 0 && q < 1) { const [a, b] = G.along(B, q); G.glow(a, b, 34 - i * 2, '#fff1a0', .75 - i * .07); } }
+    if (V > .02) { G.glow(260, 600, 190, '#ffe9a0', .16 * V); G.glow(570, 600, 190, '#ffe9a0', .2 * V); }
+    const on = Math.max(0, 1 - e / .25), no = S.stop ? Math.max(0, 1 - (G.t - S.stop) / .25) : 0; G.glow(470, 326, 60, on > no ? '#fff1a0' : '#ff8a5a', .35 + .6 * Math.max(on, no)); G.dot(470, 326, 15, on > .1 ? '#ffe27a' : '#e08a4a', 8); ctx.restore();
+    return {av: P(470, 326), sa: P(236, 200), la: P(585, 230), ra: P(330, 200), pv: P(550, 158), lv: P(570, 600), beats: S.b, rate: o.hr || 142}; }; })();
+S.push({id: 'af', sim: 'heart', lv: 'Tissue', title: 'Atrial fibrillation: why the atria quiver', zin: 'myo-ap', zout: 'mi-organ',
+  kw: /atrial fibrillation|\bafib\b|\ba-?fib\b|irregularly irregular|left atrial appendage|pulmonary vein|holiday heart/i,
+  src: [['ACC/AHA/ACCP/HRS atrial fibrillation guideline, 2023', 'https://pubmed.ncbi.nlm.nih.gov/38033089/'],
+        ['How atrial fibrillation starts and lasts, review 2026', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12932262/'],
+        ['Clots in atrial fibrillation, review 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10607686/']],
+  steps: [
+    {t: 'Normal rhythm: one wave, one squeeze', d: 'The sinus node fires 60 to 100 times a minute. <b>One smooth wave</b> crosses both atria and they squeeze together. The AV node holds the signal for a moment, then passes every beat on to the ventricles.'},
+    {t: 'Early beats fire from the pulmonary veins', d: 'Thin <b>sleeves of heart muscle</b> reach from the left atrium into the pulmonary veins. Their cells recover quickly and can fire on their own. A burst of early beats from a sleeve runs out into the atrium. Many attacks start this way.'},
+    {t: 'The wave breaks into many', d: 'Stretched and scarred muscle conducts unevenly. The early beats run into patches that are still resting or walled off by scar, split, and turn back on themselves. Now many small waves chase each other, <b>400 to 600 a minute</b>. The walls only quiver, and the P waves are gone.'},
+    {t: 'The AV node lets only some through', d: 'The node needs time to recover, so it passes only some of the waves, at <b>uneven times</b>. The ventricles beat fast and irregularly and have less time to fill. Without the atrial squeeze, cardiac output can fall by up to about 20%.'},
+    {t: 'Day by day the atria adapt to it', d: 'To protect themselves from too much calcium, the racing cells let less of it in. Each beat gets <b>shorter</b>, so the muscle is ready for the next wave sooner. Over months scar grows between the strands. Fibrillation makes more fibrillation.'},
+    {t: 'Still blood clots in the appendage', d: 'Without a squeeze, blood in the <b>left atrial appendage</b> hardly moves. When there is no rheumatic valve disease, about 9 of 10 left atrial clots form there. A piece that breaks off travels with the blood, often to the brain: a stroke.'}],
+  tx: {on: 'Treat it', d: '<b>Rate control</b> with diltiazem or a beta-blocker makes the AV node pass fewer waves. A <b>synchronized shock</b> (biphasic, at least 200 J) makes all atrial cells rest at once, so the sinus node can take over. <b>Ablation</b> closes a ring around the veins, so their early beats cannot get out. <b>Anticoagulation</b> keeps clots from forming. It goes by stroke risk (CHA2DS2-VASc 2 or more in men, 3 or more in women), and it goes on after the rhythm is normal again.', at: 5},
+  draw(G) { const {ctx} = G, T = G.TAU, tx = G.tx, st = G.step; G.bg('#1b1014', '#060304');
+    const wM = G.only(4), wL = G.only(5) * (1 - tx), w4 = G.only(3), wB = Math.max(0, 1 - wM - wL - w4);
+    let dt = G.t - (this.last ?? G.t); if (dt < 0 || dt > .3) dt = .016; this.last = G.t;
+    if (wB > .01) { ctx.save(); ctx.globalAlpha *= wB; this.back(G, dt, st, tx); ctx.restore(); }
+    if (w4 > .01) { ctx.save(); ctx.globalAlpha *= w4; const E = window.HeartAF4(G, 270, 322, 640, {dt, af: 1}); ctx.restore();
+      G.label(E.av[0], E.av[1], 'AV node', 470, 200, {fs: 17, col: '#ffd7a8', a: w4}); G.label(E.sa[0], E.sa[1], 'Sinus node: overrun', 110, 60, {fs: 16, a: w4});
+      if (w4 > .5) { G.ecg(575, 40, 410, 190, E.beats, 'EKG: no P waves, uneven beats', 1); G.readout(575, 262, 410, [['Reach the AV node: 400 to 600 a minute', '#ffe08a'], ['Get through: ' + E.rate + ' a minute, uneven', '#ff9a8a'], ['Cardiac output: up to about 20% lower', '#cfdbe4']], 17); } }
+    if (wM > .01) { ctx.save(); ctx.globalAlpha *= wM; this.muscle(G); ctx.restore(); }
+    if (wL > .01) { ctx.save(); ctx.globalAlpha *= wL; this.pouch(G); ctx.restore(); }
+  },
+  // both atria from behind (a picture of this simulator's 3D heart), with the waves running over them
+  back(G, dt, st, tx) { const {ctx} = G, K = .6, ox = -45, oy = -8, P = (x, y) => [ox + (x - 60) * K, oy + (y - 480) * K];
+    const B = this.B = this.B || (() => { const la = new Path2D('M525 860L600 820 700 780 800 772 900 785 1000 825 1100 890 1165 900 1175 950 1140 1040 1150 1090 1195 1100 1200 1250 1080 1230 1000 1280 930 1340 850 1400 740 1400 620 1330 530 1250 515 1130 560 1090 540 990 510 980Z'), ra = new Path2D('M925 640L1050 645 1180 620 1195 780 1235 950 1240 1050 1205 1250 1170 1380 1130 1435 1000 1440 930 1350 1000 1280 1080 1230 1190 1240 1195 1100 1150 1090 1140 1040 1175 950 1165 900 1100 890 1000 825 915 780Z'), ap = new Path2D('M440 690L530 655 620 668 712 772 600 820 525 860 430 790Z'), pv = new Path2D('M430 790L520 855 510 980 330 990 280 810ZM350 1190L520 1130 530 1210 400 1260Z');
+      const c = document.createElement('canvas').getContext('2d'), hit = (x, y) => { const X = 60 + x, Y = 480 + y; return c.isPointInPath(la, X, Y) || c.isPointInPath(ra, X, Y) || c.isPointInPath(ap, X, Y) || c.isPointInPath(pv, X, Y); };
+      return {F: new EPField({w: 1200, h: 1020, nx: 130, dd: .7, speed: 34, inside: hit}), S: {t: 0, mode: '', ev: [], sa: -9, pv: -9}}; })(), {F, S} = B;
+    const mode = tx > .5 ? 'tx' : st === 0 ? 'nsr' : st === 1 ? 'pv' : 'af', ring = (x, y) => { const X = x + 60, Y = y + 480, e = (cx, cy, a, b) => Math.abs(Math.hypot((X - cx) / a, (Y - cy) / b) - 1) < .13; return X > 500 && e(500, 1060, 130, 260) || X < 1230 && e(1190, 1070, 120, 230); };
+    if (mode !== S.mode) { if (mode === 'af') { F.block(null); F.shatter(); for (let i = 0; i < 14; i++) F.run(.1, 1); } else F.clear(); F.block(mode === 'tx' ? ring : null); if (mode === 'tx') { S.shock = G.t; S.sa = G.t; } else if (mode !== 'af') S.sa = G.t - .55; S.mode = mode; }
+    const per = .82; if (mode !== 'af' && G.t - S.sa > per) { S.sa = G.t; F.excite(1090, 210, 45); S.ev.push({t: G.t, p: 1, q: 0}); S.go = G.t + .17 * 2; }
+    if ((mode === 'pv' || mode === 'tx') && G.t - S.pv > (Math.floor(G.t / 3.3) % 2 ? .42 : 1.9)) { S.pv = G.t; F.excite(400, 440, 42); if (mode === 'pv') { S.ev.push({t: G.t, p: .6, q: 0}); S.go = G.t + .3; } }
+    if (mode === 'af' && F.alive < 6) F.shatter();
+    if (S.go && G.t > S.go) { S.ev.push({t: G.t, p: 0, q: 1}); S.go = 0; } if (mode === 'af' && G.t - (S.v || 0) > (S.gap || .4)) { S.v = G.t; S.gap = .3 + G.hash(Math.floor(G.t * 10)) * .32; S.ev.push({t: G.t, p: 0, q: 1}); } S.ev = S.ev.filter(e => G.t - e.t < 8 && e.t <= G.t);
+    F.run(dt, mode === 'af' ? 1 : 0);
+    const sq = mode === 'af' ? .5 + .5 * Math.sin(G.t * 31) * Math.sin(G.t * 23) : Math.max(0, Math.sin(G.clamp((G.t - S.sa - .25) / .4) * Math.PI)), z = 1 - sq * (mode === 'af' ? .003 : .022);
+    ctx.save(); ctx.translate(...P(840, 1050)); ctx.scale(z, z); ctx.translate(...P(840, 1050).map(v => -v)); const im = G.art('atriaback', ox + 600 * K, oy + 510 * K, 1200 * K, {shadow: false});
+    ctx.translate(ox, oy); ctx.scale(K, K); ctx.save(); ctx.globalCompositeOperation = 'screen'; F.paint(ctx, .9, .95); ctx.restore();
+    if (mode === 'pv' || mode === 'tx') { const a = Math.max(0, 1 - (G.t - S.pv) / .4); G.glow(400, 440, 150, '#fff2a0', .85 * a); }
+    if (tx > .05) for (const [cx, cy, a, b, f, e] of [[440, 580, 130, 260, -1.15, 1.15], [1130, 590, 120, 230, 1.75, 4.45]]) for (let i = 0; i < 17; i++) { const an = f + (e - f) * i / 16, x = cx + Math.cos(an) * a, y = cy + Math.sin(an) * b; ctx.save(); ctx.globalAlpha *= G.clamp(tx * 20 - i); const g = ctx.createRadialGradient(x - 5, y - 6, 1, x, y, 21); g.addColorStop(0, '#fbf1e2'); g.addColorStop(.6, '#dcb79d'); g.addColorStop(1, 'rgba(120,50,40,.9)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 20, 0, G.TAU); ctx.fill(); ctx.restore(); }
+    G.glow(1090, 205, 60, '#ffe58a', mode === 'af' ? .12 : .35 + .6 * Math.max(0, 1 - (G.t - S.sa) / .3)); ctx.restore();
+    if (S.shock && G.t - S.shock < .5 && tx > .02) { ctx.fillStyle = `rgba(255,255,255,${.7 * (1 - (G.t - S.shock) / .5)})`; ctx.fillRect(0, 0, 1000, 600); }
+    const a = ctx.globalAlpha, L = (x, y, t, tx2, ty, o = {}) => G.label(...P(x, y), t, tx2, ty, Object.assign({fs: 16}, o));
+    L(1150, 690, mode === 'af' ? 'Sinus node: overrun' : 'Sinus node', 800, 66, {col: '#ffe9a0'}); L(400, 830, 'Pulmonary veins', 96, 70); if (st === 1 || tx > .5) L(470, 925, tx > .5 ? 'Early beats stay inside the ring' : 'Muscle sleeve fires early', 150, 345, {col: '#ffe08a'}); if (st !== 1 || tx > .5) L(600, 720, 'Left atrial appendage', 330, 36);
+    L(985, 1310, 'AV node (deep in the septum)', 560, 572); L(760, 1000, 'Left atrium', 400, 300, {fs: 17}); L(1215, 1060, 'Right atrium', 800, 300);
+    if (a > .5) { G.ecg(700, 355, 285, 150, S.ev.flatMap(e => e.q ? [{t: e.t}] : [{t: e.t, only: e.p}]), mode === 'af' ? 'EKG: no P waves' : mode === 'pv' ? 'EKG: early beats' : 'EKG: a P wave before every beat', mode === 'af' ? 1 : 0);
+      G.readout(700, 100, 285, mode === 'af' ? [['Atria: 400 to 600 a minute', '#ffe08a'], ['The walls only quiver', '#ff9a8a']] : mode === 'pv' ? [['Bursts from a vein sleeve', '#ffe08a'], ['run out into the atrium', '#cfdbe4']] : [['Atria: ' + Math.round(60 / per) + ' a minute', '#5fe08a'], ['One wave, one squeeze', '#cfdbe4']], 16); }
+  },
+  // the muscle itself after days and months: calcium channels fewer, beats shorter, scar between the strands
+  muscle(G) { const {ctx} = G, k = G.ease(((G.t - (this.mt = G.step === 4 ? this.mt ?? G.t : G.t)) - .5) / 5), H = G.hash; ctx.drawImage(MyoSheet({h: 44, seed: 5}), 0, 0, 1000, 600);
+    for (let i = 0; i < 15; i++) { const y = 26 + i * 44 - 22, x = H(i) * 720 - 60, l = 180 + H(i + 4) * 330; ctx.save(); ctx.globalAlpha *= k; ctx.strokeStyle = '#e9dccb'; ctx.lineCap = 'round'; for (let q = 0; q < 6; q++) { ctx.lineWidth = 3.4 - q * .3; ctx.strokeStyle = q % 2 ? '#d5c2ae' : '#f0e6d8'; ctx.beginPath(); for (let u = 0; u <= 1.001; u += .04) ctx.lineTo(x + l * u, y + Math.sin((x + l * u) / 95) * 5 + (q - 2.5) * 3.4 * Math.sin(u * Math.PI) + Math.sin(u * 26 + q + i) * 2); ctx.stroke(); } ctx.restore(); }
+    // one wave after another runs along the strands
+    const run = G.turn('mw', 1.15); for (let i = -1; i < 3; i++) { const x = ((run + i) % 3) * 420 - 100, g = ctx.createLinearGradient(x - 190, 0, x + 26, 0); g.addColorStop(0, 'rgba(70,100,235,0)'); g.addColorStop(.7, 'rgba(70,100,235,.34)'); g.addColorStop(.88, 'rgba(255,150,60,.5)'); g.addColorStop(.97, 'rgba(255,240,160,.75)'); g.addColorStop(1, 'rgba(255,240,160,0)'); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = g; ctx.fillRect(x - 190, 0, 216, 600); ctx.restore(); }
+    // a strip of cell membrane, much closer
+    ctx.save(); ctx.beginPath(); ctx.roundRect(24, 352, 520, 226, 18); ctx.fillStyle = '#331019'; ctx.fill(); ctx.strokeStyle = '#e8c9b0'; ctx.lineWidth = 3; ctx.stroke(); ctx.clip(); ctx.fillStyle = '#7a2c38'; ctx.fillRect(24, 462, 520, 130); G.membrane(24, 460, 544, 460, {th: 34, sp: 11});
+    for (let i = 0; i < 5; i++) { const shut = i === 1 || i === 3 || i === 4, o = shut ? 1 - k : 1, x = 84 + i * 100; G.channel(x, 460, {col: G.mix('#e0a63c', '#6f6a66', shut ? k * .8 : 0), open: o, h: 58, w: 46}); G.flow(5, i * 7 + 1, u => [x + Math.sin(u * 9 + i) * 5, 378 + u * 176], .4, (px, py, j) => { if (j / 5 < o) G.ion(px, py, 'Ca', '#7fe07a', 10); }); } ctx.restore();
+    G.label(284, 432, 'Calcium channels: fewer let calcium in', 284, 334, {fs: 16, col: '#b8f0b0'}); G.label(H(3) * 720 + 60, 26 + 3 * 44 - 22, 'Scar between the strands', 330, 80, {fs: 16, a: k, col: '#f3e8d8'});
+    if (ctx.globalAlpha > .5) G.later(() => { ctx.fillStyle = 'rgba(5,10,14,.9)'; ctx.fillRect(570, 352, 414, 226); G.taken && G.taken(570, 352, 414, 226); const ap = (u, d) => u < .06 ? 0 : u < .085 ? (u - .06) / .025 : u < d ? 1 - .28 * (u - .085) / (d - .085) : Math.max(0, .72 * (1 - (u - d) / .13));
+      G.wave(590, 548, 374, 130, u => ap(u, .62), '#8fb6c9', 3); G.wave(590, 548, 374, 130, u => ap(u, .62 - .33 * k), '#ffd34a', 4); G.text(590, 376, 'One beat of one cell', {al: 'left', fs: 17, w: 700, raw: 1}); G.text(964, 440, 'Before', {al: 'right', fs: 17, col: '#a9cfe0', raw: 1}); G.text(622, 530, 'Now: shorter', {al: 'left', fs: 17, col: '#ffd34a', raw: 1}); });
+  },
+  // the left atrial appendage opened: comb-like muscle, blood that hardly moves, a layered clot, a piece that leaves
+  pouch(G) { const {ctx} = G, T = G.TAU, w = this.w = this.w || (() => { const Z = 1.6, c = document.createElement('canvas'); c.width = 1600; c.height = 960; const g = c.getContext('2d'); g.scale(Z, Z); const H = G.hash;
+        const wall = new Path2D('M1020 40C860 30 800 90 720 96C620 100 560 40 440 44C300 48 200 80 130 160C50 250 40 400 130 480C220 560 330 520 420 540C540 566 600 500 700 480C800 470 860 570 1020 566Z'), cav = new Path2D('M1020 92C880 84 820 142 730 148C630 152 560 92 446 96C320 100 236 124 178 196C116 272 112 376 172 436C240 498 340 466 430 486C530 508 590 452 700 430C810 416 880 512 1020 512Z');
+        g.fillStyle = '#b4545a'; g.fill(wall); g.save(); g.clip(wall); for (let i = 0; i < 260; i++) { g.strokeStyle = i % 2 ? 'rgba(90,18,30,.3)' : 'rgba(230,150,145,.25)'; g.lineWidth = 1.4; const x = H(i) * 1000, y = H(i + 50) * 600; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 20, y + 5 * Math.sin(i), x + 44, y + 3); g.stroke(); } g.restore();
+        g.strokeStyle = '#e8c66a'; g.lineWidth = 9; g.stroke(wall); g.fillStyle = '#4a1219'; g.fill(cav); g.save(); g.clip(cav);
+        const ridge = (pts, w, d) => { for (const [k, col] of [[1.35, '#2a070c'], [1, '#a34a50'], [.55, '#c26a6c'], [.18, '#dc8f8c']]) { g.strokeStyle = col; g.lineWidth = w * k; g.lineCap = 'round'; g.beginPath(); g.moveTo(...pts[0]); g.bezierCurveTo(...pts[1], ...pts[2], ...pts[3]); g.stroke(); } };
+        for (let i = 0; i < 9; i++) { const x = 205 + i * 58; ridge([[x, 70 + 10 * Math.sin(i)], [x + 30, 170], [x - 26, 250 + 20 * Math.sin(i * 2)], [x + 14, 330 + 30 * Math.sin(i * 1.7)]], 20 - (i % 3) * 3); ridge([[x + 20, 520], [x - 14, 450], [x + 34, 400], [x + 10, 330 + 30 * Math.sin(i * 1.7)]], 16 - (i % 2) * 3); if (i % 2) ridge([[x + 6, 230], [x + 26, 250], [x + 40, 240], [x + 60, 262]], 9); }
+        const sh = g.createRadialGradient(470, 290, 90, 470, 290, 420); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(10,0,2,.45)'); g.fillStyle = sh; g.fillRect(0, 0, 1000, 600);
+        // smooth atrial wall and the mitral valve at the right
+        const la = g.createLinearGradient(700, 0, 800, 0); la.addColorStop(0, 'rgba(128,48,54,0)'); la.addColorStop(1, '#803036'); g.fillStyle = la; g.fillRect(690, 0, 330, 600); g.restore(); return {c, cav}; })();
+    ctx.drawImage(w.c, 0, 0, 1000, 600); ctx.save(); ctx.clip(w.cav);
+    const run = G.turn('sl', .035); for (let i = 0; i < 62; i++) { const a = (G.hash(i) + run * (1.4 - G.hash(i + 3))) * T, r = .25 + .75 * Math.sqrt(G.hash(i + 11)), x = 430 + Math.cos(a) * 235 * r, y = 292 + Math.sin(a) * 150 * r + Math.sin(a * 2 + i) * 12; G.rbc(x, y, 12, a + i, '#b8202a', .93); }
+    G.flow(26, 5, u => [1010 - u * 60 - Math.sin(u * Math.PI) * 190, 130 + u * 360], .3, (x, y, i) => G.rbc(x + G.hash(i) * 70 - 20, y, 12, i, '#dc343a'));
+    // clot: dark red layers with pale lines of platelets and fibrin, seated in the tip
+    const j = Math.sin(G.t * 1.1) * 2; for (let i = 0; i < 8; i++) { G.blobPath(262 + i * 5 + j * .4, 322 - i * 6 + j, 132 - i * 15, 98 - i * 11, 3 + i, .07); ctx.fillStyle = ['#4a0a12', '#5a1018', '#430910', '#641420', '#4e0c15', '#6c1722', '#560f18', '#74202a'][i]; ctx.fill(); ctx.strokeStyle = 'rgba(214,176,150,.5)'; ctx.lineWidth = 1.6; ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(240,222,190,.55)'; ctx.lineWidth = 1.5; for (let i = 0; i < 34; i++) { const a = G.hash(i) * T, r = 40 + G.hash(i + 5) * 74; ctx.beginPath(); ctx.moveTo(268 + Math.cos(a) * r, 316 + Math.sin(a) * r * .74 + j); ctx.quadraticCurveTo(268 + Math.cos(a + .3) * r * 1.1, 316 + Math.sin(a + .3) * r * .8 + j, 268 + Math.cos(a + .6) * r, 316 + Math.sin(a + .6) * r * .74 + j); ctx.stroke(); }
+    const u = (G.turn('emb', .1) % 1), q = G.along([[388, 300], [520, 330], [660, 320], [800, 330], [900, 440], [990, 640]], G.ease(u)); if (u < .98) { G.blobPath(q[0], q[1], 25, 19, 7, .16); ctx.fillStyle = '#6b131d'; ctx.fill(); ctx.strokeStyle = 'rgba(235,205,175,.7)'; ctx.lineWidth = 2; ctx.stroke(); }
+    ctx.restore(); G.label(268, 316, 'Clot in layers', 150, 540, {fs: 17, col: '#ffc9b8'}); G.label(560, 128, 'Comb-like muscle', 640, 40, {fs: 16}); G.label(q[0], q[1], 'A piece breaks off', q[0] + 20, 560, {fs: 16, col: '#ffc9b8', a: u > .12 && u < .8 ? 1 : 0}); G.label(480, 420, 'Blood that hardly moves', 440, 575, {fs: 16, a: u > .12 && u < .8 ? 0 : 1}); G.label(930, 300, 'Left atrium: to the mitral valve', 850, 250, {fs: 16});
+  }});
+
 })();

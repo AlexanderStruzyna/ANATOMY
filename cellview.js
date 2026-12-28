@@ -496,6 +496,13 @@
       lines.forEach(([t, c], i) => G.text(x + 14, y + 22 + i * (fs + 12), t, {al: 'left', fs: f, col: c || '#e8eef5', raw: 1})); G._rw = rw;
     };
     G.wave = (x, y, w, h, fn, col = '#5fe08a', lw = 2.5, a = 1) => { ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); for (let i = 0; i <= 120; i++) { const u = i / 120, v = fn(u); i ? ctx.lineTo(x + u * w, y - v * h) : ctx.moveTo(x + u * w, y - v * h); } ctx.stroke(); ctx.restore(); };
+    // an EKG strip made from the beats a scene has just produced, so the curve always fits the picture. beats = [{t: when, p: with a P wave before it,
+    // only: size of a P wave without a beat, wide: wide beat}], af = fibrillation waves on the baseline
+    G.ecg = (x, y, w, h, beats, name, af = 0) => G.later(() => {
+      ctx.fillStyle = 'rgba(4,10,12,.92)'; ctx.fillRect(x, y, w, h); G.taken(x, y, w, h); ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.strokeStyle = 'rgba(95,224,138,.11)'; ctx.lineWidth = 1; const sec = w / 105, now = G.t; ctx.beginPath(); for (let k = 0; k < sec * 5 + 1; k++) { const px = x + w - ((now * 5) % 1 + k) * 21; ctx.moveTo(px, y); ctx.lineTo(px, y + h); } for (let yy = y + 16; yy < y + h; yy += 21) { ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); } ctx.stroke();
+      const g = (d, c, s) => Math.exp(-((d - c) * (d - c)) / (2 * s * s)), base = y + h * .7, A = h * .42; ctx.strokeStyle = '#6cf09a'; ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.beginPath();
+      for (let px = 0; px <= w; px += 1.5) { const t = now - (w - px) / 105; let v = af ? .05 * Math.sin(t * 41) + .04 * Math.sin(t * 57 + Math.sin(t * 7) * 2) + .03 * Math.sin(t * 33 + 1) : 0; for (const b of beats) { const d = t - b.t; if (d < -.3 || d > .6) continue; if (b.only) { v += .17 * b.only * g(d, .05, .026); continue; } const k = b.wide ? 1.5 : 1; if (b.p) v += .16 * g(d, -.17, .024); v += -.1 * g(d, -.028 * k, .008 * k) + g(d, 0, .011 * k) - .24 * g(d, .03 * k, .011 * k) + .24 * g(d, .25, .042); } const yy = base - v * A; px ? ctx.lineTo(x + px, yy) : ctx.moveTo(x, yy); }
+      ctx.stroke(); ctx.restore(); if (name) G.text(x + 10, y + 15, name, {al: 'left', fs: 15, w: 700, col: '#a8f0c0', raw: 1}); });
     G.bar = (x, y, w, h, v, col, lab) => { ctx.save(); ctx.fillStyle = 'rgba(8,14,20,.8)'; ctx.fillRect(x, y, w, h); ctx.fillStyle = col; ctx.fillRect(x, y + h * (1 - clamp(v)), w, h * clamp(v)); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.strokeRect(x, y, w, h); ctx.restore(); G.taken(x, y, w, h); if (lab) G.text(x + w / 2, y + h + 14, lab, {fs: 12}); };
     for (const k of ['readout', 'wave', 'bar']) { const f = G[k]; G[k] = (...a) => { if (k === 'readout' && G.rows) { G.rows.push(...a[3].map(r => [].concat(r))); if (G.clean) return; } G.later(() => f(...a)); }; }   // flat screens and curves, never lit like tissue
     return G;
@@ -521,6 +528,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #cvpan .ctl .dots{display:flex;gap:4px;flex:1;justify-content:center;min-width:60px}
 #cvpan .ctl .dots i{width:9px;height:9px;border-radius:50%;background:#2a3d4a;cursor:pointer}#cvpan .ctl .dots i.on{background:#7fd6e8}#cvpan .ctl .dots i.done{background:#3f7f90}
 #cvpan .nar{padding:8px 11px 11px;overflow-y:auto;max-height:34%;flex:none;border-top:1px solid #1e2d38;overscroll-behavior:contain}
+#cvpan .nar .cap.on{display:flex;flex-direction:column;gap:2px;font-weight:600;background:rgba(5,10,14,.7);border-left:3px solid #3a5566;border-radius:4px;padding:6px 9px;margin:0 0 8px}
 #cvpan .nar b{color:#7fd6e8;font-size:15px}#cvpan .nar p{margin:4px 0 0}
 #cvpan .nar .txd{margin-top:6px;background:#12301e;border-left:3px solid #5fd08a;padding:5px 8px;border-radius:4px}
 #cvpan .nar .ctx{font-size:12px;color:#9fb3c2;margin-top:6px}
@@ -596,7 +604,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     const zm = q('.zm'); zm.innerHTML = '';
     for (const [k, lab] of [['zout', '− Zoom out'], ['zin', '+ Zoom in']]) if (s[k] && byId(s[k])) { const b = document.createElement('button'); b.type = 'button'; b.textContent = lab + ': ' + byId(s[k]).lv; b.title = byId(s[k]).title; b.onclick = () => load(s[k]); zm.appendChild(b); }
     const st = s.steps[step];
-    q('.nar').innerHTML = `<b>${step + 1}/${s.steps.length} · ${esc(st.t)}</b><p>${st.d}</p>` + (s.tx && txOn ? `<div class="txd"><b style="color:#7fe0a0;font-size:13.5px">${esc(s.tx.on)}:</b> ${s.tx.d}</div>` : '') +
+    q('.nar').innerHTML = `<div class="cap"></div><b>${step + 1}/${s.steps.length} · ${esc(st.t)}</b><p>${st.d}</p>` + (s.tx && txOn ? `<div class="txd"><b style="color:#7fe0a0;font-size:13.5px">${esc(s.tx.on)}:</b> ${s.tx.d}</div>` : '') +
       (Array.isArray(s.src) ? `<div class="ctx">Key facts checked against: ${s.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener" style="color:#8ad0e8">${esc(n)}</a>`).join('; ')}</div>` : step === 0 && s.src ? `<div class="ctx">${esc(s.src)}</div>` : '');
   }
   function loop() {
@@ -625,13 +633,16 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#05090d'; ctx.fillRect(0, 0, cw, ch);
     const s = Math.min(cw / W, ch / H); ctx.setTransform(s, 0, 0, s, (cw - W * s) / 2, (ch - H * s) / 2);
     { const css = s / (window.devicePixelRatio || 1); G.ts = css < .66 ? Math.min(1.75, .66 / css) : 1; }
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); G.fx = !!(window.TissueFX && window.TissueFX.on); G.clean = !!window.CellView.clean; G.rows = [];
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); G.fx = !!(window.TissueFX && window.TissueFX.on); G.clean = !!window.CellView.clean || G.ts > 1; G.rows = [];
     G.scene = cur.id; G.begin(cur.id + step + (txOn ? 't' : '') + G.ts.toFixed(2)); G.t = t; G.step = step; G.on = i => i < 0 ? 1 : ease(sv[i] ?? 0); G.only = i => ease(sv[i] ?? 0) * (1 - ease(sv[i + 1] ?? 0)); G.tx = ease(txv); G.n = cur.steps.length;
     if (zr) G.taken(...zr);
     G._rw = true; try { cur.draw(G); } catch (e) { console.warn('cellview', cur.id, e); } G._rw = false;
     if (G.fx) { ctx.restore(); ctx.save(); G.finish({x: (cw - W * s) / 2, y: (ch - H * s) / 2, w: W * s, h: H * s}); } else try { G.post(); } catch (e) {}
-    G.done(); ctx.restore();
+    G.done(); ctx.restore(); cap();
   }
+  // in a small window the values are written as text under the picture, not over the drawing
+  let capT = '';
+  function cap() { const el = pan.querySelector('.nar .cap'); if (!el) return; const rows = G.ts > 1 && !window.CellView.clean && G.lab ? G.rows.filter(r => String(r[0] || '').trim()) : [], h = rows.map(r => `<span style="color:${esc(r[1] || '#e8eef5')}">${esc(r[0])}</span>`).join(''); if (h !== capT || (h && !el.firstChild)) { capT = h; el.innerHTML = h; el.classList.toggle('on', !!h); } }
   function drag() {
     const hd = pan.querySelector('.hd'), grip = pan.querySelector('.grip');
     const key = 'cv:pos:' + here; let sx, sy, ox, oy, ow, oh, mode = '';
