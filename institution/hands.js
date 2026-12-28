@@ -1,10 +1,11 @@
 // Hands on: what a student does with the device of a simulator inside a skill lesson. case.js shows the list, drive.js puts the simulator's own
 // panel next to the 3D model, and here is written what each exercise asks for and how to tell that it is done. Nothing in the simulators is changed.
-//   panel: the simulator's device window     open(w, d): sets the patient up and opens it     shut(w, d)
+//   panel: the simulator's device window     also: a second part of it, above the panel     open(w, d): sets the patient up and opens it     shut(w, d)
 //   live(w): [[name, value, bad?]] beside the list     tasks: [{t: what to do, ok(w), hint, at: the control to light up, say: words after it}]
 //   (then(w) in a task: what happens to the patient after it)
 //   slips: [[test(w, task number), words, start again?]]     acts: [[button name, f(w)]] things that are not on the panel     done: closing words
-window.HANDS = (() => {
+// Devices that the simulators show only as a picture have their own small panels in bench.js.
+window.HANDS = Object.assign(window.HANDS || {}, (() => {   // bench.js adds its own
   const wait = ms => new Promise(r => setTimeout(r, ms)), txt = (d, sel, t) => [...d.querySelectorAll(sel)].find(b => (t instanceof RegExp ? t : new RegExp('^' + t)).test(b.textContent.trim()));
 
   // ---------- heart: the monitor-defibrillator and pacer ----------
@@ -179,11 +180,63 @@ window.HANDS = (() => {
         { t: 'Do the right thing about it', ok: w => dev(w).pr?.k === 'clot' && dev(w).pr.fixed, hint: 'Never push fluid toward the brain yourself. The neurosurgeon can ease in 1 to 2 mL with sterile technique.', at: chk('Neurosurgeon: gentle'), then: w => w.evdSet({}) }],
       slips: [[w => dev(w).pr?.acts?.some(a => ['hardflush', 'milk', 'pushin', 'reconnect'].includes(a[0])), 'Never do this. Force toward the brain raises the pressure, tears tissue and carries germs in. Read what happened, then go on with the safe way.'], [w => dev(w).pr?.acts?.some(a => a[0] === 'replace'), 'A new catheter means a new path through the brain. It is the last step, after the simple causes and a gentle flush.']],
       done: 'Patient, clamps and stopcocks, kinks, height, filter, then the catheter. A sharp wave with no drip: look outside the head. A flat wave with no drip: the catheter is blocked, call neurosurgery.' }),
+
+    // ---------- the kidney simulator: treating a potassium of 7.8, and the CRRT circuit of its Dialysis tab ----------
+    'kalemia': (() => {
+      const P = w => w.__sim.P, gave = (w, k) => !!w.document.querySelector(`#tlist [data-t="${k}"]:is(.done,.harm)`), row = k => (w, d) => { const q = d.querySelector('#tq'); if (q?.value) { q.value = ''; q.dispatchEvent(new w.Event('input')); } return d.querySelector(`#tlist [data-t="${k}"]`); };
+      return { panel: '#p-chal', also: '#monbox', async open(w, d) {   // again while the simulator is still starting and jumps to the page of the case by itself
+          for (let i = 0; i < 14; i++) { const c = d.querySelector('#tcase'); if (c) { c.value = 'esrdk'; d.querySelector('#tlvl [data-l=easy]').click(); d.querySelector('#tstart').click(); } txt(d, '.tab', /Treat/)?.click(); await wait(500); if (P(w).k > 7 && d.querySelector('#p-chal.on #tlist')) break; }
+          w.__sim.UI.rate = 1.5; },
+        shut(w, d) { d.dispatchEvent(new w.CustomEvent('treatcase', { detail: null })); w.__sim.UI.running = false; txt(d, '.tab', /Cases/)?.click(); },
+        live: w => [['Potassium', P(w).k.toFixed(1) + ' mEq/L', P(w).k > 6], ['ECG', P(w).k >= 7.5 ? P(w).membrane > 0 ? 'Narrow again, tall T' : 'Wide QRS' : P(w).k >= 6 ? 'Tall T waves' : 'Normal', P(w).k >= 7.5 && !(P(w).membrane > 0)], ['Heart is protected', P(w).membrane > 0 ? 'Yes, for a while' : 'No', !(P(w).membrane > 0)]],
+        tasks: [
+          { t: 'Look at the ECG', ok: w => gave(w, 'ecg'), hint: 'Search for ECG in the list of tests and treatments.', at: row('ecg'), say: 'A wide QRS without P waves. The next step after this is a sine wave, then no pulse.' },
+          { t: 'Protect the heart within the next minutes', ok: w => P(w).membrane > 0, hint: 'One drug does not touch the potassium, but makes the heart cell able to work again.', at: row('calcium'), say: 'The QRS gets narrow within 3 minutes. The potassium has not moved. The clock runs: 30 to 60 minutes.' },
+          { t: 'Push potassium into the cells', ok: w => gave(w, 'insdex'), hint: 'The strongest one is given through a vein, together with sugar.', at: row('insdex'), say: 'It starts within 15 minutes and lasts some hours. Without kidneys insulin stays long: check the sugar every hour for 6 hours.' },
+          { t: 'Add a second drug that does the same by another road', ok: w => gave(w, 'albuterol'), hint: 'It is breathed in, at a much higher dose than for asthma.', at: row('albuterol'), say: 'Both together do more than each one alone.' },
+          { t: 'Now get the potassium out of the body', ok: w => gave(w, 'hd'), hint: 'She makes no urine. There is only one way out.', at: row('hd'), say: 'Blood runs along a fluid with little potassium. Watch the number fall.', then: w => { w.__sim.UI.running = true; w.__sim.UI.rate = 14; } },
+          { t: 'Wait until potassium is under 6', ok: w => P(w).k < 6, hint: 'The clock runs faster now. Dialysis needs about one to two hours.', at: null }],
+        slips: [[w => gave(w, 'furo') || gave(w, 'loopK'), 'She has made no urine for years. A water tablet needs a kidney that works.'], [w => ['lr', 'ns', 'bolusSmall'].some(k => gave(w, k)), 'Her lungs are already full of water. More fluid can stop her breathing.'], [w => gave(w, 'kiv') || gave(w, 'kpo'), 'This is potassium. It would stop her heart.'], [(w, k) => k < 2 && !(P(w).membrane > 0) && ['insdex', 'albuterol', 'hd'].some(x => gave(w, x)), 'Right drug, wrong moment. The QRS is wide: protect the heart first. The others need 15 minutes or more.']],
+        done: 'Calcium protects, insulin and albuterol hide, dialysis removes. Take a new sample a few hours after the session: potassium comes back out of the cells. And ask why she missed two sessions.' };
+    })(),
+    'crrt-set': (() => {
+      const q = (w, k) => w.document.querySelector(k), v = (w, k) => +q(w, `#dsl [data-k=${k}]`).value, put = (w, o) => { for (const [k, x] of Object.entries(o)) { const e = q(w, `#dsl [data-k=${k}]`); e.value = x; e.dispatchEvent(new w.Event('input', { bubbles: true })); } };
+      const num = (w, re) => parseFloat(re.exec(q(w, '#dout').textContent)?.[1] || 0), ff = w => num(w, /filtration fraction ([\d.]+)%/), dose = w => num(w, /dose ([\d.]+) mL/), slide = k => (w, d) => d.querySelector(`#dsl [data-k=${k}]`)?.closest('.rowr'), ac = w => q(w, '#dac [aria-pressed=true]')?.dataset.a;
+      return { panel: '#p-dial', async open(w, d) { txt(d, '.tab', /Dialysis/)?.click(); await wait(200); d.querySelector('#p-dial .grp:nth-of-type(3)').open = true; const m = q(w, '#dmode'); m.value = 'cvvhdf'; m.onchange({ target: m }); put(w, { qb: 110, qd: 600, qrPre: 0, qrPost: 1500, uf: 150, wt: 80, hct: 32 }); d.querySelector('#dac [data-a=none]').click(); w.__fix = 0; for (let i = 0; i < 8; i++) { try { window.LIVE.dev.go(w, 'fem', d); } catch { /* the simulator is still starting */ } await wait(500); if (window.LIVE.dev.on(d)) break; } txt(d, '.tab', /Dialysis/)?.click(); },
+        shut(w, d) { txt(d, '.tab', /Cases/)?.click(); window.LIVE.dev.shut(w, d); },
+        live: w => [['Filtration fraction', Math.round(ff(w)) + '%', ff(w) > 25], ['Dose', dose(w).toFixed(0) + ' mL/kg/h', dose(w) < 25 || dose(w) > 35], ['Blood flow', v(w, 'qb') + ' mL/min', v(w, 'qb') < 150]],
+        tasks: [
+          { t: 'Raise the blood flow to 180 to 220', ok: w => v(w, 'qb') >= 180 && v(w, 'qb') <= 220, hint: 'Move the slider Blood flow Qb. At 110 the blood creeps through the filter and gets thick.', at: slide('qb'), say: 'More blood shares the loss of water, so it stays thinner at the end of the filter.' },
+          { t: 'Give the replacement fluid before the filter instead of after it', ok: w => v(w, 'qrPre') >= 800 && v(w, 'qrPost') <= 300, hint: 'Lower Replacement post-filter to 300 or less, and raise Replacement pre-filter to 800 or more.', at: slide('qrPost'), say: 'Fluid before the filter thins the blood on the way in.' },
+          { t: 'Bring the filtration fraction under 20%', ok: w => ff(w) > 0 && ff(w) < 20.5, hint: 'It falls with more blood flow, more fluid before the filter, and less water pushed through.', at: '#dout' },
+          { t: 'Set a dose of 25 to 30, so that 20 to 25 really arrives', ok: w => dose(w) >= 25 && dose(w) <= 31, hint: 'Use Dialysate: it cleans without making the blood thicker.', at: slide('qd'), say: 'Dialysate runs on the other side of the wall. It adds dose and leaves the filtration fraction alone.' },
+          { t: 'Choose the way to stop clotting for a patient who bled last week', ok: w => ac(w) === 'citrate', hint: 'One of them works in the circuit only and leaves the blood of the patient alone.', at: (w, d) => d.querySelector('#dac [data-a=citrate]') },
+          { t: 'Fill it in for the patient', ok: w => /CRRT running/.test(q(w, '#dapn').textContent) && (w.__fix ||= Date.now()) > 0, hint: 'Tap Apply these settings to the current patient.', at: '#dapply' }],
+        slips: [[w => ac(w) === 'heparin', 'Heparin thins the whole patient. She had a bleed in the stomach. Choose the one that works in the circuit only.'], [w => v(w, 'uf') > 250, 'That much water off in an hour drops the pressure of a patient in shock.'], [w => dose(w) > 40, 'More than 35 has not saved more lives. It washes out phosphate and antibiotics.']],
+        done: w => `Dose ${dose(w).toFixed(0)}, filtration fraction ${Math.round(ff(w))}%. The filter now lasts for days instead of hours. Check free calcium after the filter and in the patient within the first two hours, then every 6 hours.` };
+    })(),
   };
-  // Views a simulator can show outside its cases: name on the button, how many there are (or their ids), go(w, which)
+  // Views a simulator can show outside its cases: name on the button, how many there are (or their ids in each simulator), go(w, which, d), shut(w, d)
+  const press = (d, sel) => d.querySelector(sel)?.click(), LUNG = { ett: ['ett', 'trach'], deep: ['ett', 'R'], high: ['ett', 'high'], eso: ['ett', 'eso'], trach: ['trach', 1], drainR: ['ctube', 0], drainL: ['ctube', 1], needleR: ['needle', 0], needleL: ['needle', 1], cvc: ['cvc', 'RIJ'], ngt: ['ngt', 1], bronch: ['bronch', 1] };
   window.LIVE = {
-    evdin: { name: 'Going in, 3D', n: 9, go: (w, n) => w.EVDREAL.insGo(+n), shut: w => { w.eval("SC&&(SC.dev={})"); } },
-    evdtip: { name: 'Tip in 3D', n: 8, go: (w, n) => w.EVDREAL.placeSet(['ok', 'third', 'contra', 'short', 'lat', 'deep', 'left', 'both'][+n]) },
+    evdin: { name: 'Going in, 3D', sims: ['brain-sim'], n: 9, go: (w, n) => w.EVDREAL.insGo(+n), shut: w => { w.eval('SC&&(SC.dev={})'); } },
+    evdtip: { name: 'Tip in 3D', sims: ['brain-sim'], n: 8, go: (w, n) => w.EVDREAL.placeSet(['ok', 'third', 'contra', 'short', 'lat', 'deep', 'left', 'both'][+n]) },
+    // the device on the body, with the simulator's own best view and labels
+    dev: { name: 'In the body, 3D', ids: { heart: 'cvc pacer ppm icd iabp impella ecmo pleural chest pdrain epi lvad tavr cabg swires pads cpb'.split(' '), lungs: Object.keys(LUNG), renal: 'foley coude cbi spc nephR stentR hd fem avf pd'.split(' '),
+      vascular: 'ij_cvc sc_cvc fem_cvc picc dial swan art_rad art_fem sheath io iabp ecmo_va ecmo_vv ivc_filter evar tevar reboa stent_sfa stent_ica avf tourniquet binder'.split(' '), digestive: 'ngt ngtlung mtube tips ercpstent chcy para rtube pdrain ldrain scope'.split(' '), 'brain-sim': 'evd icp vps omm sdd pbto2'.split(' ') },
+      go(w, id, d) {   // one device at a time: the ones before it are taken away first
+        if (w.__heartBest) { d.querySelectorAll('#p-dev [data-dev][aria-pressed=true]').forEach(b => b.dataset.dev !== id && b.click()); w.__heartBest(id); }
+        else if (w.__devBest) { w.__sim.C.setDevices([id]); w.__devBest(id); }
+        else if (w.__vasBest) { w.__sim.C.clearDevices(); w.__vasBest(id); }
+        else if (w.DEVINFO) w.DEVINFO.show(id);
+        else if (w.__digBest) { const { C, UI } = w.__sim; C.clearDevices(); C.addDevice(id, UI.DEV[id]); w.__digBest.show(id); }
+        else if (w.__lungBest) { const [k, v] = LUNG[id], D = w.__sim.VS.dev, two = k === 'ctube' || k === 'needle'; Object.assign(D, { ett: null, trach: false, cvc: null, ngt: false, bronch: false, ctube: [0, 0], needle: [0, 0] }); if (two) D[k][v] = 1; else D[k] = v; w.__lungBest.show(two || k === 'ett' ? `${k}:${v}` : k); }
+      }, on: d => !!d.querySelector('.dvCap.on,#dbCap.on') || !!d.defaultView.DEVINFO,
+      shut(w, d) { press(d, '.dvCap.on [data-dv=x]'); press(d, '#dbCap.on [data-db=x]'); w.DEVINFO?.hide(); } },
+    // the heart simulator lets its devices grow in from the skin: "iabp-2" is step 2, and it holds there
+    ins: { name: 'Going in, 3D', ids: { heart: ['cvc-3', 'pacer-3', 'ppm-3', 'iabp-3', 'impella-3', 'ecmo-3', 'pleural-3', 'pdrain-3'].flatMap(x => [0, 1, 2, 3].map(i => x.slice(0, -1) + i)) },
+      go(w, ref, d) { const [id, i] = ref.split('-'); clearTimeout(w.__insT); if (w.__insK !== id || !d.querySelector('#dins')) { w.__heartBest(id); w.__insK = id; press(d, '.dvCap [data-dv=x0]'); } d.querySelector(`#dins [data-i="${i}"]`)?.click(); w.__insT = setTimeout(() => press(d, '#dins [data-a=play]'), 5000); },
+      shut(w, d) { clearTimeout(w.__insT); w.__insK = null; press(d, '#dins [data-a=x]'); press(d, '.dvCap.on [data-dv=x]'); } },
   };
   return X;
-})();
+})());

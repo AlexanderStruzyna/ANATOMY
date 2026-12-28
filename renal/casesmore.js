@@ -52,7 +52,7 @@ CASES.push(
   {id:'spcfall', g:'Bladder and prostate', n:'Suprapubic catheter fell out', sum:'Long-term suprapubic catheter came out 40 minutes ago.',
     story:'58-year-old man with multiple sclerosis and a suprapubic catheter for 3 years (changed every 8 weeks) caught the tubing and the catheter came out with the balloon still inflated 40 minutes ago. Small amount of blood from the site; he feels his bladder filling.',
     v:{hr:88, sbp:138, dbp:82}, lab:{cr:0.9}, p:{dx:'normal'},
-    iso:false, vis:{bladder:{dist:0.5}, dev:['spc']}, level:'body', focus:'bladder', img:'dysref',
+    iso:false, vis:{bladder:{dist:0.5}, dev:['spc']}, level:'body', focus:'bladder', near:'bladder', view:[0.35, 0.3, 1], img:'dysref',
     find:['A mature track starts to close within about 30-60 minutes', 'In spinal injury above T6 a full bladder can trigger autonomic dysreflexia', 'Bleeding from the track is usually minor'],
     dx:['Bladder scan', 'Check the old catheter is intact (balloon fragments)'],
     mgmt:['Replace with a sterile catheter of the same or one size smaller through the track as soon as possible (patients or carers are often taught to)', 'If it will not pass: a urethral catheter to drain the bladder now, and urology to dilate or re-site', 'Secure the tubing to stop it happening again'],

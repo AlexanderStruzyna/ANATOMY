@@ -11,7 +11,7 @@
   const ASKED = new URLSearchParams(location.search), frame = $('#frame'), card = $('#card'), report = $('#report');
   const own = Object.hasOwn(window.SCHOOL_CASES, ASKED.get('case') || '') ? window.SCHOOL_CASES[ASKED.get('case')] : null, SKILL = own?.skill ? own : null;   // a skill lesson: written pages on one case of a simulator (skills.js)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=15', 'know.js?v=15', 'drive.js?v=16', 'guide.js?v=16', ...(SKILL ? ['hands.js?v=16'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=15', 'know.js?v=15', 'drive.js?v=17', 'guide.js?v=17', ...(SKILL ? ['hands.js?v=17', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {
@@ -64,10 +64,21 @@
     }
     close.f.classList.add('on'); close.up.then(S => { if (now === o) S.show(o.s, o.step, !!o.tx, window.GUIDE_SCENES.cells.find(c => c.ref === o.s)?.f); });
   }
+  // A picture of a guided lesson can come from another simulator (a line shown on the whole body): it opens there, without a case unless one is named.
+  const rooms = {}, small = matchMedia('(max-width:860px)').matches;
+  function room(o) {
+    const key = o.sim + ':' + (o.home || ''), r = rooms[key] ||= (() => {
+      const f = el('iframe', {class: 'guest full', title: '3D model of the body', src: o.home ? window.GuideDrive.src(o.sim, o.home) : `../${o.sim}/`}); $('#screen').append(f);
+      return {f, up: window.GuideDrive.make(f, o.sim, o.home).then(D => { f.classList.add('ready'); for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel']) f.contentWindow.addEventListener(e, active, {passive: true}); return D; })};
+    })();
+    r.f.classList.add('on'); if (!r.f.classList.contains('ready')) { $('#wait').textContent = 'Opening the 3D body.'; $('#wait').hidden = false; }
+    r.up.then(D => { if (now !== o) return; $('#wait').hidden = true; return o.x ? D.live(o) : D.show(o.g, o.m); }).catch(e => { console.error(e); if (now === o) $('#wait').textContent = 'This 3D view did not open. Choose another picture above, or go on.'; });
+  }
   function paint(o) {
     if (G) {
-      clearTimeout(capT); $('#cap').hidden = true; if (o.s) return closeup(o);
-      close?.f.classList.remove('on'); if (o.x) return G.live(o); draw(o); const t = o.m === 'pic' ? '' : G.say(); if (t) { $('#cap').textContent = t; $('#cap').hidden = false; } return;
+      const far = o.sim && o.sim !== GUIDE[1] ? o.sim + ':' + (o.home || '') : ''; for (const [k, r] of Object.entries(rooms)) if (k !== far) { r.f.classList.remove('on'); if (small) { r.f.remove(); delete rooms[k]; } }   // a phone has room for one more simulator, not for two
+      clearTimeout(capT); $('#cap').hidden = true; $('#wait').hidden = true; if (o.s) return closeup(o);
+      close?.f.classList.remove('on'); if (far) return room(o); if (o.x) return G.live(o); draw(o); const t = o.m === 'pic' ? '' : G.say(); if (t) { $('#cap').textContent = t; $('#cap').hidden = false; } return;
     }
     const g = o.sim && o.sim !== KIND ? guest(o) : null;
     for (const x of Object.values(guests)) x.f.classList.toggle('on', x === g);
@@ -86,7 +97,7 @@
     const list = Array.isArray(s) ? s : s.then || [], views = $('#views');
     const btns = list.map(([name, o]) => el('button', {class: 'view', 'aria-pressed': 'false', on: {click: () => { reel.forEach(clearTimeout); put(o); mark(o); }}}, name));
     const mark = o => btns.forEach((b, i) => b.setAttribute('aria-pressed', list[i][1] === o));
-    views.replaceChildren(...btns, ...(G ? [el('button', {class: 'view slow', on: {click: () => { if (now?.s) { close?.up.then(S => { S.close(); paint(now); }); } else G.replay(); }}}, 'Play again')] : C.slow === false ? [] : [slowBtn]));
+    views.replaceChildren(...btns, ...(G ? [el('button', {class: 'view slow', on: {click: () => { if (now?.s) { close?.up.then(S => { S.close(); paint(now); }); } else if (now?.x || now?.sim) paint(now); else G.replay(); }}}, 'Play again')] : C.slow === false ? [] : [slowBtn]));
     if (!s.play) { const o = list.length ? list[0][1] : s; put(o); return mark(o); }
     let t = 0; for (const [o, ms] of s.play) { if (t) reel.push(setTimeout(() => { put(o); mark(o); }, t)); else { put(o); mark(o); } t += ms * 1.5; }
   }
@@ -287,7 +298,7 @@
     }
   }
 
-  if (window.__TEST) window.__go = go;   // for tests: jump to a step
+  if (window.__TEST) { window.__go = go; window.__live = o => { now = o; paint(o); }; }   // for tests: jump to a step
   $('#where').textContent = `${C.category}: ${C.name}`;
   if (!G) frame.src = C.sim;
   else try { const old = JSON.parse(localStorage.getItem(KEEP) || 'null'); if (old && old.at > 1 && old.at < C.steps.length) {
