@@ -39,6 +39,7 @@
       explore: 'Search any part of the heart (valves, chambers, coronary arteries, nodes) and turn layers on and off. Tapping a result lights it up on the model.',
       cases: 'Each case has <b>🎬 Step by step</b>, a walkthrough that animates on the model, plus PV loops, echo views, A-line and PA tracings and a cath lab angiogram for that patient.',
       extra: [{el: tab('rhy'), go: click(tab('rhy')), t: 'Rhythms', d: 'Every common rhythm on the monitor and on the heart, from sinus to VF, heart blocks and pacing, with what to look for and what to do.'},
+        {el: tab('ekg'), go: click(tab('ekg')), t: '📈 EKG', d: 'A live rhythm strip under the beating heart, with 65 rhythms. Tap any beat to replay it slowly on the heart, see where it starts or where it is blocked, then practice: <b>Read it</b> walks through rate, rhythm, P waves, PR and QRS, and <b>Name it</b> scores you.'},
         {el: tab('dev'), go: click(tab('dev')), t: 'Devices', d: 'Pacemakers, ICDs, IABP, Impella, ECMO, LVADs and lines, shown in place with how each one goes in and what it does.'},
         {el: tab('chal'), go: click(tab('chal')), t: '🎯 Treat', d: 'Manage a patient yourself at Easy, Medium or Extreme level: choose drugs, shocks and procedures and watch the monitor answer.'},
         {el: tab('meds'), go: click(tab('meds')), t: 'Meds', d: 'Cardiac drugs and drips with doses, what they do to the heart and the numbers, and titratable infusions you can run on the patient.'}]}),
@@ -241,7 +242,7 @@
   }
   const boot = () => {
     setInterval(addBtn, 1500); addBtn();
-    if (!isOff() && !/[?&](case|cell|part|find|guide=0)/.test(location.search) && !/^#./.test(location.hash)) setTimeout(() => { if (!document.querySelector('#cvpan.on')) open(); }, 3500);
+    if (!isOff() && !/[?&](case|cell|part|find|ekg|guide=0)/.test(location.search) && !/^#./.test(location.hash)) setTimeout(() => { if (!document.querySelector('#cvpan.on')) open(); }, 3500);
     if (/[?&]guide=1/.test(location.search)) setTimeout(open, 1500);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

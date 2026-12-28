@@ -77,7 +77,7 @@ ${simList(simRows)}`;
   function simUrl(k, extra) { return `${k}/index.html?exam=1${extra || ''}`; }
   function topicRow(x) {
     const [ic, nm] = SIMS[x.k] || ['', x.k];
-    return `<div class="row"><span class="nm">${esc(x.t)}<small>${ic} ${esc(nm)} · ${x.c} of ${x.n} right</small></span><span class="bar"><i style="width:${x.p}%;background:${col(x.p)}"></i></span><span class="pct">${x.p}%</span><a class="go" href="${simUrl(x.k, '&extopic=' + encodeURIComponent(x.t))}">Practice</a></div>`;
+    return `<div class="row"><span class="nm">${esc(x.t)}<small>${ic} ${esc(nm)} · ${x.c} of ${x.n} right</small></span><span class="bar"><i style="width:${x.p}%;background:${col(x.p)}"></i></span><span class="pct">${x.p}%</span><a class="go" href="${/^EKG: /.test(x.t) ? x.k + '/index.html?ekg=name' : simUrl(x.k, '&extopic=' + encodeURIComponent(x.t))}">Practice</a></div>`;
   }
   function simList(rows) {
     const have = new Set(rows.map(r => r.k));
