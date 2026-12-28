@@ -24,7 +24,7 @@ window.CLS = (() => {
   /** Where a step opens. The simulators and cases get "work=module.step" so the time on them is counted (track.js). */
   const href = (m, s, preview) => {
     const w = `work=${m.id}.${s.id}` + (preview ? '&preview=1' : '');
-    if (s.kind === 'case') return `/school/case.html?case=${encodeURIComponent(s.ref)}&${w}`;
+    if (s.kind === 'case') return `/institution/case.html?case=${encodeURIComponent(s.ref)}&${w}`;
     if (s.kind === 'quiz') return `/welcome/quiz?${w}`;
     if (s.kind === 'sim') return `/${s.ref}/?${w}`;
     const [sim, id] = s.ref.split(':');
@@ -47,7 +47,7 @@ window.CLS = (() => {
   const tabs = (on, org) => {
     const q = org && org !== 'none' ? '?org=' + encodeURIComponent(org) : org === 'none' ? '?org=none' : '';
     const t = $('#tabs'); t.hidden = false;
-    t.replaceChildren(...[['learn', 'Learner view', 'classes'], ['results', 'Results', 'results' + q], ['build', 'Build modules', 'builder' + q]].map(([k, text, h]) => el('a', { href: h, 'aria-current': k === on ? 'page' : null }, text)));
+    t.replaceChildren(...[['learn', 'Assigned modules', 'classes'], ['build', 'Build modules', 'builder' + q], ['results', 'Results', 'results' + q]].map(([k, text, h]) => el('a', { href: h, 'aria-current': k === on ? 'page' : null }, text)));
   };
   const fail = t => { const e = $('#err'); e.textContent = t || ''; e.hidden = !t; };
   const twice = (text, warn, fn) => { const b = el('button', { type: 'button', class: 'quiet small danger', on: { click: () => {

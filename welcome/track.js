@@ -43,7 +43,7 @@
   const path = location.pathname;
   if (path.startsWith('/welcome/')) return;   // the quiz page has its own words
   document.addEventListener('DOMContentLoaded', () => {
-    if (path.startsWith('/school/')) {   // the case page has a header with room for this
+    if (path.startsWith('/institution/')) {   // the case page has a header with room for this
       const s = document.querySelector('header .sample'), a = document.querySelector('header .all');
       if (s) s.textContent = preview ? 'Preview: nothing is saved' : 'Class step: results go to your instructor';
       if (a) { a.textContent = 'Back to modules'; a.href = back; }

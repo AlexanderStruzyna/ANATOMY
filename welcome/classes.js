@@ -5,7 +5,7 @@
   const D = await call('GET', 'classes' + (preview ? '?module=' + encodeURIComponent(preview) : ''));
   if (D.error) return fail(D.error);
   if (D.preview) { $('#prev').hidden = false; $('#back').href = 'builder?id=' + encodeURIComponent(preview); $('#foot').hidden = true; }
-  else if (D.me.staff) tabs('learn');
+  else if (D.me.staff) { tabs('learn'); $('#build').hidden = !D.modules.some(m => m.steps.length); }
 
   const work = new Map(D.work.map(w => [w.moduleId + '.' + w.stepId, w]));
   const got = (m, s) => work.get(m.id + '.' + s.id), done = (m, s) => !!got(m, s)?.finishedAt;

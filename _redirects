@@ -1,0 +1,3 @@
+# The case pages moved from /school/ to /institution/ on 2026-12-28.
+/school/* /institution/:splat 301
+/school /institution/ 301

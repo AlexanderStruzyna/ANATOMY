@@ -18,7 +18,7 @@
   return edit(editing, from && window.SCHOOL_CASES && window.CASEINDEX ? ready(fromSim, from) : null);
 
   // ---------- ready-made modules (suggest.js) ----------
-  function names() { return Promise.all([window.CLS.script('/school/cases.js'), window.CLS.script('/caseindex.js')]); }
+  function names() { return Promise.all([window.CLS.script('/institution/cases.js'), window.CLS.script('/caseindex.js')]); }
   /** A line of suggest.js as a module that can be saved. */
   function ready(sim, [name, goal, list]) {
     const steps = list.split(' ').map(r => r === 'sim' ? { kind: 'sim', ref: sim, name: `Explore ${SIMS[sim][1]} in 3D`, mins: 10 }

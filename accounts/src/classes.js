@@ -9,7 +9,7 @@ const HOUR = 3600_000;
 
 export const CATEGORIES = ['Heart', 'Lungs', 'Kidneys', 'Brain', 'Nerves and spine', 'Blood vessels', 'Blood and labs', 'Hormones', 'Digestive', 'Reproductive', 'Bones and joints', 'Eyes, ears and skin', 'Surgery', 'Whole patient'];
 const SIMS = ['heart', 'lungs', 'renal', 'brain-sim', 'nervous-system', 'vascular', 'blood', 'endocrine', 'digestive', 'reproductive', 'musculoskeletal', 'senses', 'surgery', 'whole'];
-// what a step may point at: a school case, a simulator, one case in a simulator ("heart:hfref"), or a quiz from a simulator's questions
+// what a step may point at: a case with questions, a simulator, one case in a simulator ("heart:hfref"), or a quiz from a simulator's questions
 const REF = { case: /^[a-z0-9-]{1,40}$/, sim: new RegExp(`^(${SIMS.join('|')})$`), simcase: new RegExp(`^(${SIMS.join('|')}):[\\w.-]{1,80}$`), quiz: new RegExp(`^(${SIMS.join('|')})$`) };
 const MAX_STEPS = 40, MAX_MODULES = 200, MAX_DETAIL = 6000;
 const DAY = /^20\d\d-\d\d-\d\d$/, isDay = d => DAY.test(d) && !isNaN(Date.parse(d));
@@ -80,13 +80,13 @@ export async function classes(route, me, body, url) {
       const base = { admin: w.admin, orgs: await orgsFor(w), org: s.orgId ?? 'none', modules: mods.map(x => ({ id: x.id, name: x.name, category: x.category })) };
       if (!m) return json({ ...base, module: null, people: [] });
       const [people, work] = await env.DB.batch([
-        env.DB.prepare("SELECT id, email, lastSignIn, (role = 'admin' OR instructor = 1) AS staff FROM user WHERE orgId IS ? ORDER BY email").bind(s.orgId),
+        env.DB.prepare("SELECT id, email, name, studentId, lastSignIn, (role = 'admin' OR instructor = 1) AS staff FROM user WHERE orgId IS ? ORDER BY email").bind(s.orgId),
         env.DB.prepare('SELECT userId, stepId, startedAt, finishedAt, seconds, tries, score, total, detail, updatedAt FROM stepwork WHERE moduleId = ?').bind(m.id),
       ]);
       const by = new Map();
       for (const r of work.results) { const { userId, stepId, detail, ...rest } = r; (by.get(userId) || by.set(userId, {}).get(userId))[stepId] = { ...rest, detail: detail ? JSON.parse(detail) : null }; }
       // instructors and admins are listed only once they have done some of the module themselves
-      return json({ ...base, module: out(m), people: people.results.filter(p => !p.staff || by.has(p.id)).map(p => ({ id: p.id, email: p.email, lastSignIn: p.lastSignIn, work: by.get(p.id) || {} })) });
+      return json({ ...base, module: out(m), people: people.results.filter(p => !p.staff || by.has(p.id)).map(p => ({ id: p.id, email: p.email, name: p.name, studentId: p.studentId, lastSignIn: p.lastSignIn, work: by.get(p.id) || {} })) });
     }
   }
   return null;

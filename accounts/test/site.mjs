@@ -76,7 +76,9 @@ const nurse = await login('nurse@example.edu'), gone = await login('gone@example
 ok((await req('/heart/index.html', { headers: { cookie: nurse, accept: 'text/html' } })).status < 400, 'an added person gets in');
 for (const [m, b] of [['GET'], ['POST', { emails: ['a@b.co'] }], ['PATCH', { id: 'adm', role: 'member' }], ['DELETE', { id: 'adm' }]])
   ok((await req('/api/people', { method: m, headers: { ...J, cookie: nurse }, body: b && JSON.stringify(b) })).status === 403, `a member cannot ${m} people`);
-ok((await req('/welcome/people', { headers: { cookie: nurse, accept: 'text/html' } })).headers.get('location') === '/', 'a member is sent away from the people page');
+ok((await req('/welcome/people', { headers: { cookie: nurse, accept: 'text/html' } })).headers.get('location') === '/welcome/organization', 'a member gets their own organization page instead of the people page');
+ok((await req('/welcome/account', { headers: { cookie: nurse, accept: 'text/html' } })).headers.get('location') === '/welcome/organization', 'the old account address leads to it too');
+ok((await req('/school/case.html?case=heart')).headers.get('location') === '/institution/case.html?case=heart', 'old /school/ addresses lead to /institution/');
 ok((await post('/api/people', { id: 'adm' }, { cookie: admin }, 'DELETE')).status === 409, 'an admin cannot remove themselves');
 const put = (c, b) => post('/api/progress', b, { cookie: c }, 'PUT');
 await put(gone, { key: 'qzPos', value: '1', base: 0 });
@@ -192,7 +194,7 @@ await enter(A, 'student@example.edu', '/progress.html');
 ok(new URL(A.url()).pathname.startsWith('/progress'), 'sign-in leads to the page that was asked for');
 ok((await A.textContent('#kept')) === 'Saved to your account.', 'progress page says where progress is saved');
 await enter(P, 'student@example.edu'); await snap(P, 'sim-home-phone');
-ok((await P.locator('nav[aria-label=Account] a').allTextContents()).join() === 'Classes,Account', 'member sees Classes and Account but not People');
+ok((await P.locator('nav[aria-label=Classes] a').allTextContents()).join() === 'Classes', 'a member sees Classes beside the title, nothing for admins');
 const set = (p, k, v) => p.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [k, v]);
 const get = (p, k) => p.evaluate(k => JSON.parse(localStorage.getItem(k)), k);
 await set(A, 'examx:heart', { s: { q1: [1, 0, 0] }, m: { q1: 'T' }, h: [{ d: 1, n: 1, c: 1 }] }); ok(await A.evaluate(() => ANATOMY_SYNC()), 'computer saves');
@@ -207,13 +209,13 @@ await A.goto(B + '/senses/'); await A.waitForSelector('#exbtn', { state: 'attach
 ok(/saved to your account/i.test(await A.textContent('#expanel')), 'exam panel says progress is saved to the account'); await snap(A, 'sim-exam');
 // a shared computer
 await set(A, 'examx:heart', { s: { last: [1, 0, 0] }, h: [] });
-await A.goto(B + '/welcome/account'); await A.waitForFunction(() => document.querySelector('#who').textContent.includes('@')); await snap(A, 'account');
+await A.goto(B + '/welcome/organization'); await A.waitForFunction(() => document.querySelector('#who')?.textContent.includes('@')); ok((await A.textContent('#oname')) === 'No organization yet' && await A.locator('#sid').isHidden(), 'without an organization the page says so and asks for no ID');
 await A.click('#out'); await A.waitForURL(/\/welcome\/$/);
 ok(await A.evaluate(async () => !localStorage.length && !(await caches.keys()).length), 'sign-out leaves nothing on the computer');
 ok((await A.goto(B + '/heart/')).url().includes('/welcome/'), 'and the simulators are closed again');
 await P.reload(); ok((await get(P, 'examx:heart')).s.last, 'the last answers before sign-out were saved');
 await enter(A, 'admin@example.com'); ok(new URL(A.url()).pathname === '/', 'admins start on the simulators'); ok(await get(A, 'examx:heart') === null, 'the next person does not get them');
-await A.goto(B + '/welcome/people'); await A.waitForSelector('#list li');
+await A.goto(B + '/welcome/organization'); ok(A.url().endsWith('/welcome/people'), 'admins get the page with all organizations'); await A.waitForSelector('#list li');
 await A.click('#new'); await A.fill('#oname', 'Lakeside Nursing School'); await A.fill('#oseats', '40'); await A.fill('#oends', '2027-06-30'); await snap(A, 'org-form'); await A.click('#org .go'); await A.waitForSelector('#org', { state: 'hidden' }); await A.waitForFunction(() => document.querySelector('#to option:checked')?.textContent === 'Lakeside Nursing School');
 ok(/0 of 40 seats used. Access until Jun 30, 2027/.test(await A.textContent('#orglist')), 'people page adds an organization, with the right last day');
 ok((await A.locator('#to option:checked').textContent()) === 'Lakeside Nursing School', 'and picks it for adding people');
@@ -234,8 +236,13 @@ ok((await T.textContent('.steps')).includes('30 questions') && !(await T.locator
 await T.click('.steps a'); await T.waitForSelector('#card button.go'); await T.click('#card button.go'); await T.waitForSelector('.opt'); await T.click('.opt'); await T.click('.row .go'); await T.waitForSelector('.opt');
 ok(!sql("SELECT 1 FROM stepwork s JOIN module m ON m.id = s.moduleId WHERE m.name = 'Rhythms'").length, 'a preview records nothing');
 await enter(L, 'lb@example.edu'); ok(new URL(L.url()).pathname === '/welcome/classes', 'a learner with modules starts on their classes');
+await L.waitForSelector('.steps a'); ok((await L.textContent('h1')) === 'Assigned modules' && await L.locator('#build').isHidden() && await L.locator('#tabs').isHidden(), 'learners see assigned modules and nothing to build');
+await L.locator('header a', { hasText: 'Organization' }).click(); await L.waitForFunction(() => document.querySelector('#oname')?.textContent === 'Class A'); ok(await L.locator('#new').count() === 0, 'their organization page names the organization and cannot add one');
+await L.fill('#name', '  Lee   Brown '); await L.fill('#sid', 'S-1042'); await L.click('#me .go'); await L.waitForSelector('#said.ok'); ok(await L.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'organization page fits a phone'); await snap(L, 'organization-phone');
+ok(JSON.stringify(sql("SELECT name, studentId FROM user WHERE email = 'lb@example.edu'")[0]) === '{"name":"Lee Brown","studentId":"S-1042"}', 'name and ID are saved');
+ok((await post('/api/me', { name: 'x'.repeat(101), studentId: '' }, { cookie: await login('lb@example.edu') }, 'PATCH')).status === 400 && (await post('/api/me', { name: 'x', studentId: '' }, {}, 'PATCH')).status === 401, 'too long a name, or nobody signed in, is refused');
 await L.goto(B + '/'); ok(new URL(L.url()).pathname === '/welcome/classes', 'and does again when opening the site later');
-await L.locator('header a', { hasText: 'Simulators' }).click(); await L.waitForSelector('#hq'); await L.reload(); ok(new URL(L.url()).pathname === '/' && await L.locator('nav[aria-label=Account] a').first().textContent() === 'Classes', 'the simulators stay one tap away, also after a reload');
+await L.locator('header a', { hasText: 'Simulators' }).click(); await L.waitForSelector('#hq'); await L.reload(); ok(new URL(L.url()).pathname === '/' && await L.locator('nav[aria-label=Classes] a').first().textContent() === 'Classes', 'the simulators stay one tap away, also after a reload');
 await L.goto(B + '/welcome/classes'); await L.waitForSelector('.steps a'); await snap(L, 'class-modules-phone');
 ok(await L.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'modules page fits a phone');
 await L.click('#next a'); await L.waitForSelector('#card button.go'); await L.click('#card button.go');
@@ -243,11 +250,11 @@ for (let i = 0; i < 10; i++) { await L.waitForSelector('.opt:enabled'); if (i ==
 await L.waitForFunction(() => /^Saved/.test(document.querySelector('#card [role=status]')?.textContent || '')); await snap(L, 'class-quiz-end-phone');
 const quizRow = sql(`SELECT score, total, detail FROM stepwork WHERE moduleId = '${M2}' AND finishedAt IS NOT NULL`)[0];
 ok(quizRow && quizRow.total === 10 && JSON.parse(quizRow.detail).a.length === 10 && (await L.textContent('.score')).includes(`${quizRow.score} of 10`), 'a learner finishes a 10-question quiz and the score is saved');
-await T.goto(B + '/welcome/results?module=' + M2); await T.waitForSelector('a.mail'); await snap(T, 'class-results');
+await T.goto(B + '/welcome/results?module=' + M2); await T.waitForSelector('a.mail'); ok((await T.textContent('#body')).includes('Lee Brown') && (await T.textContent('#body')).includes('ID S-1042'), 'the instructor sees the name and ID in the results'); await snap(T, 'class-results');
 ok((await T.getAttribute('a.mail', 'href')) === 'mailto:lb@example.edu' && /^mailto:\?bcc=lb%40example\.edu&subject=/.test(await T.getAttribute('a.go[href^="mailto:"]', 'href')), 'each learner\'s email is a button that emails them, and the reminder goes to those not finished');
 ok(/1 of 1 finished/.test(await T.textContent('.list li')), 'results show who finished each step');
 const [sheet] = await Promise.all([T.waitForEvent('download'), T.click('#acts button')]);
-ok(/^.Email,Steps finished/.test(fs.readFileSync(await sheet.path(), 'utf8')) && sheet.suggestedFilename() === 'Shock-results.csv', 'the spreadsheet downloads');
+ok(/^.Name,ID,Email,Steps finished/.test(fs.readFileSync(await sheet.path(), 'utf8')) && sheet.suggestedFilename() === 'Shock-results.csv', 'the spreadsheet downloads');
 await T.click('.list a'); await T.waitForSelector('.split'); ok((await T.textContent('.card')).includes('got it right the first time'), 'the report for one step names the most missed question'); await snap(T, 'class-step-report');
 await T.goto(B + '/welcome/builder');
 // suggested modules: every step exists, a whole system can be added at once, and one can be changed before it is saved

@@ -1,14 +1,14 @@
-# School pages
+# Institution pages
 
-Everything here is for the version schools sign in to. It is left out of the App Store app
-(`xcode/copy-web.sh`) and off the public GitHub Pages site (`_config.yml`), and the simulators don't know about it.
+Everything here is for the version institutions sign in to. It is left out of the App Store app
+(`xcode/copy-web.sh`) and off the public GitHub Pages site (`_config.yml`). The folder was called `school` until 2026-12-28; old addresses are forwarded, and the simulators don't know about it.
 
 `case.html` plays a case in stages: learn first, meet the patient, examine, tests, questions, report.
 A simulator runs in a frame beside the text, and each step puts one of the simulator's own pictures on it.
 
 - `cases.js`: the cases, as data (stages, lessons, things to check, questions, what each answer does, what to show).
 - `show.js`: puts the simulator's own 3D views, cutaways, close-ups, Step by step pictures, ultrasound, ECG and heart sounds on the screen. Its header lists what a case can ask for.
-- `case.js`: plays any case from `cases.js`. Address: `/school/case.html?case=tamponade` (heart), `?case=breathless` (lungs), `?case=weak` (kidneys); digestive pathway `?case=gut` (healthy) and `?case=bellypain` (appendicitis in a child), driven through the `digestive` entry of KINDS in show.js; third cases `?case=pillows` (heart failure backing up into the lungs, with the lungs and kidneys beside the heart), `?case=flight` (pulmonary embolism, 2026 AHA/ACC categories) and `?case=blocked` (urinary retention with kidney injury, with the kidney simulator's own Foley cutaway one step at a time); second cases `?case=chestpain` (heart attack), `?case=wheeze` (severe asthma), `?case=dry` (kidney injury from fluid loss).
+- `case.js`: plays any case from `cases.js`. Address: `/institution/case.html?case=tamponade` (heart), `?case=breathless` (lungs), `?case=weak` (kidneys); digestive pathway `?case=gut` (healthy) and `?case=bellypain` (appendicitis in a child), driven through the `digestive` entry of KINDS in show.js; third cases `?case=pillows` (heart failure backing up into the lungs, with the lungs and kidneys beside the heart), `?case=flight` (pulmonary embolism, 2026 AHA/ACC categories) and `?case=blocked` (urinary retention with kidney injury, with the kidney simulator's own Foley cutaway one step at a time); second cases `?case=chestpain` (heart attack), `?case=wheeze` (severe asthma), `?case=dry` (kidney injury from fluid loss).
 - `index.html`: the pathways, built from `cases.js`. Each category (Heart, Lungs, Kidneys) is one pathway: the entry marked `first: true` is the healthy organ ("Start here": `?case=heart`, `?case=lungs`, `?case=kidneys`, lessons and questions only, no patient), then the cases in the order they are written. The report of each one links to the next.
 - A healthy module may open a simulator with no case (`home: ''`, kidneys). On the heart, the simulator's busy corner box is replaced by two fixed words, Filling and Squeezing, with a soft highlight.
 - Rule: every step opens on a different picture from the step before (Alex: the 3D must change at every step).
