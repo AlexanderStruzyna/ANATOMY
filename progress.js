@@ -127,7 +127,7 @@ ${!ok && opts[j][2] ? `<p><b>Why ${L[j]} is wrong:</b> ${esc(opts[j][2])}</p>` :
   }
   function done() {
     const box = document.getElementById('quiz'), n = R.keys.length, c = R.ok; R = null;
-    box.innerHTML = `<div class="qq" style="text-align:center;font-size:22px;color:#ffd27a">${c} / ${n}</div><p style="text-align:center">${c === n ? 'All right: they move on to longer gaps.' : 'The missed ones come back later today.'}</p><div class="nav" style="justify-content:center"><button class="go" id="back">Back to my progress</button></div>`;
+    box.innerHTML = `<div class="qq" style="text-align:center;font-size:22px;color:#fff">${c} / ${n}</div><p style="text-align:center">${c === n ? 'All right: they move on to longer gaps.' : 'The missed ones come back later today.'}</p><div class="nav" style="justify-content:center"><button class="go" id="back">Back to my progress</button></div>`;
     document.getElementById('back').onclick = () => { box.classList.remove('on'); render(); };
   }
   addEventListener('keydown', e => {
