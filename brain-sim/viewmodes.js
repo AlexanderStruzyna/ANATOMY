@@ -90,7 +90,8 @@ function clots(){let i=0;if(S3()){for(const m of PM.clots)m.visible=false;return
  /* a clotted sinus is already painted purple along its whole length, so it gets a name, not a marker */
  for(;i<PM.clots.length;i++)PM.clots[i].visible=false}
 {const _pv=paintVessels;paintVessels=function(){const r=_pv.apply(this,arguments);clots();
- if(VMD.color==='terr'){for(const e of ART)if(!FL.occl.has(e.id))e.mesh.material=FL.R[e.idx]<=0.25?VM.none:AG[agOf(e)][2]}
+ if(window.ARTV&&ARTV.state.open);/* the Arteries view has its own colors (artview.js) */
+ else if(VMD.color==='terr'){for(const e of ART)if(!FL.occl.has(e.id))e.mesh.material=FL.R[e.idx]<=0.25?VM.none:AG[agOf(e)][2]}
  else if(!S3()&&VMD.foc&&VMD.foc.quiet)for(const e of ART)e.mesh.material=QUIET;
  return r}}
 
@@ -121,7 +122,8 @@ function entries(){let out=[];const add=(c,l)=>{if(!out.some(o=>o.l===l))out.pus
  if(S)for(const t of tissue(OLD.filter(o=>TISRX.test(o.l))))add(t.c,(PLAIN.find(p=>p[0].test(t.l))||[0,t.l])[1]);
  if(window.MIX&&S&&S.mix&&!S.hide&&S.t>2&&S.mix.some(i=>i.k==='inf'))add('#b01f86','Stroke (dead brain)');
  if(S)for(const o of OLD){if(TISRX.test(o.l)||KNOWN.test(o.l))continue;const w=o.l.toLowerCase().split(/[ /(]/)[0];if(!out.some(x=>x.l.toLowerCase().includes(w)))add(o.c,o.l)}
- if(G.art.visible){let n={};for(const e of ART){if(!e.mesh.visible)continue;const m=e.mesh.material;if(VMD.color==='terr'&&m!==VM.none){n['g'+agOf(e)]=1}else if(m===VM.spasm)n.sp=1;else if(m===VM.red)n.lo=1;else if(m===VM.none)n.no=1;else if(m===QUIET)n.q=1;else n.ok=1}
+ const AV=window.ARTV&&ARTV.state.open;if(AV)for(const[c,l]of ARTV.key()||[])add(c,l);
+ if(G.art.visible){let n={};for(const e of ART){if(!e.mesh.visible)continue;const m=e.mesh.material;if(AV&&ARTV.ours(m))continue;if(!AV&&VMD.color==='terr'&&m!==VM.none){n['g'+agOf(e)]=1}else if(m===VM.spasm)n.sp=1;else if(m===VM.red)n.lo=1;else if(m===VM.none)n.no=1;else if(m===QUIET)n.q=1;else n.ok=1}
   if(n.sp)add('#f2d024','Spasm (−% = width lost)');if(n.lo)add('#e0802e','Low flow');if(n.no)add('#8a7d86','No flow');if(n.ok)add('#d8283c','Artery');if(n.q)add('#8f656b','Arteries, faded');
   for(const k in AG)if(n['g'+k])add(AG[k][1],AG[k][0])}
  if(MODE==='lobe'&&G.cortex.visible)for(const k in LOBEN)add('#'+new THREE.Color(...LOBEC[k]).getHexString(),LOBEN[k].replace(' (cingulate)',''));
@@ -181,6 +183,7 @@ function collect(){const I=[],seen=new Set(),mode=VMD.labels,F=VMD.foc,tx=stepTe
  if(window.MIX&&SC&&SC.mix&&SC.t>2&&!SC.hide)for(const q of MIX.parts(SC))if(q.it.k==='inf'&&q.c)add('p:inf'+q.i,MIX.nameOf(q.it),()=>q.c.clone(),'#e79be0',8);
  if(typeof CUR!=='undefined'&&CUR&&CUR.name&&CUR.objs&&CUR.objs[0]&&CUR.objs[0].geometry&&shown(CUR.objs[0])){const m=CUR.objs[0],ed=m.userData.edge;if(ed||!m.userData.sim)add('cur',strip(CUR.name),ed?()=>midPt(ed):()=>ctr(m).clone().applyMatrix4(m.matrixWorld),'#b6ff8a',10)}
  if(VFL&&G.vein.visible){const O=[...VFL.occl].map(id=>EI[id]).filter(e=>e&&e.mesh.visible);if(O.length)add('vc','Clotted sinus or vein',()=>{let b=null,bd=9;for(const e of O)for(const u of[0.2,0.5,0.8]){const p=midPt(e,u),v=p.clone().project(camera),d=Math.hypot(v.x-0.15,v.y);if(d<bd){bd=d;b=p}}return b},'#d3a6ff',9)}
+ if(window.ARTV&&ARTV.state.open){for(const n of ARTV.names())add(n.id,n.t,n.get,n.c,n.p);return I}
  if(!all)return I;
  if(inside&&G.art.visible)for(const e of ART){if(e.deco||e.vor||!e.mesh.visible||e.r<0.045)continue;const l=e.label,m=e.id.match(/^([LR])_(ICA|M1|M2|A1|A2|P1|P2|VA|PCom|SCA|AICA|PICA|oph|peri|callo)/);const t=/^BA/.test(e.id)?'Basilar':e.id==='ACom'?'ACom':m?m[1]+' '+({oph:'ophthalmic',peri:'pericallosal',callo:'callosomarginal'}[m[2]]||m[2]):null;if(!t||seen.has('v:'+t))continue;add('v:'+t,t,()=>midPt(e,0.55),VMD.color==='terr'?AG[agOf(e)][1]:'#ffb3bb',2+e.r*6)}
  if(inside&&G.vein.visible)for(const e of VEN){if(!e.mesh.visible||e.r<0.13)continue;const t=strip(e.label).replace(/ (anterior|middle|posterior) (third|part)$/i,'');add('e:'+t,t,()=>midPt(e),'#a9b4ff',1.5+e.r*4)}
@@ -203,7 +206,7 @@ const CAND=[];for(const d of[20,34,52,74,100,130,164])for(let k=0;k<12;k++)CAND.
 function layout(W,H){const P=[];camera.updateMatrixWorld();
  for(const it of VMD.items){const w=it.get();if(!w)continue;const v=w.project(camera);if(v.z>1||Math.abs(v.x)>0.98||Math.abs(v.y)>0.98)continue;const x=(v.x+1)/2*W,y=(1-v.y)/2*H;if(OBS.some(o=>x>o[0]&&x<o[2]&&y>o[1]&&y<o[3]))continue;P.push({it,x,y})}
  if(!P.length)return[];P.sort((a,b)=>b.it.p-a.it.p);
- const cap=VMD.labels==='all'?(small()?12:26):(small()?6:8);if(P.length>cap)P.length=cap;
+ const cap=window.ARTV&&ARTV.state.open?(small()?9:20):VMD.labels==='all'?(small()?12:26):(small()?6:8);if(P.length>cap)P.length=cap;
  let mx=0,my=0;for(const p of P){mx+=p.x;my+=p.y}mx/=P.length;my/=P.length;
  const out=[],boxes=[],lines=[];cx.font=FONT;const h=20,np=new Map();
  for(const p of P){const w=Math.ceil(cx.measureText(p.it.t).width)+12;const oa=Math.atan2(p.y-my,p.x-mx),last=prev.get(p.it.id);let best=null,bs=1e9;
@@ -230,7 +233,7 @@ function draw(){if(S3()){LAST=null;return}const now=performance.now(),W=stage.cl
  const L=VMD.placed=VMD.items.length?layout(W,H):[];
  cx.lineWidth=1.4;for(const l of L){const cxm=(l.b[0]+l.b[2])/2,cym=(l.b[1]+l.b[3])/2,ex=Math.max(l.b[0],Math.min(l.b[2],l.x)),ey=Math.max(l.b[1],Math.min(l.b[3],l.y));cx.strokeStyle='#05080ccc';cx.lineWidth=3.4;cx.beginPath();cx.moveTo(l.x,l.y);cx.lineTo(ex,ey);cx.stroke();cx.strokeStyle=l.c;cx.lineWidth=1.4;cx.stroke();cx.fillStyle=l.c;cx.beginPath();cx.arc(l.x,l.y,2.8,0,7);cx.fill();cx.strokeStyle='#05080c';cx.lineWidth=1;cx.stroke()}
  cx.font=FONT;cx.textAlign='center';cx.textBaseline='middle';for(const l of L){const[a,b,c,d]=l.b;cx.fillStyle='rgba(9,14,20,.88)';cx.strokeStyle=l.c;cx.lineWidth=1;cx.beginPath();const r=6;cx.moveTo(a+r,b);cx.arcTo(c,b,c,d,r);cx.arcTo(c,d,a,d,r);cx.arcTo(a,d,a,b,r);cx.arcTo(a,b,c,b,r);cx.closePath();cx.fill();cx.stroke();cx.fillStyle=l.c;cx.fillText(l.t,(a+c)/2,(b+d)/2+0.5)}}
-VMD.draw=draw;VMD.entries=entries;
+VMD.refresh=()=>{KEYSIG='';VMD.items=null};VMD.draw=draw;VMD.entries=entries;
 G.labels.traverse(o=>{if(o.isSprite){o.layers.mask=0}});
 {const _rs=renderSlice;renderSlice=function(){const r=_rs.apply(this,arguments);try{draw()}catch(e){if(!VMD.err){VMD.err=e;console.warn('labels',e)}}return r}}
 
