@@ -20,6 +20,7 @@ window.GuideDrive = (() => {
 .gd :is(#cwpan .cww,#cvpan .cvw){display:block!important;flex:1 1 0!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;min-height:0!important}
 .gd #vstp .vb{padding:0!important;overflow:hidden!important;display:flex!important;align-items:center;justify-content:center;height:100%}.gd #vstp canvas{width:auto!important;height:100%!important;max-width:100%!important;object-fit:contain;border-radius:0!important}
 .gd :is(#s3key,#bctrav,#vstp .v3k),.gd #vstp .vb>:not(canvas){display:none!important}
+.gd.g-both [data-gs]{width:44%!important;right:auto!important}.gd.g-both :is(#cwpan,#vstp,#cvpan):not(.gx){left:44%!important;top:0!important;width:56%!important;border-top:0!important;border-left:1px solid #22303a!important}
 .gd.g-3d :is(#cwpan,#vstp,#cvpan):not(.gx){opacity:0!important;pointer-events:none!important;top:0!important;left:-300vw!important;right:auto!important;width:100vw!important;z-index:-1!important}
 .gd.g-do [data-gp]{display:flex!important;flex-direction:column!important;visibility:visible!important;opacity:1!important;position:fixed!important;left:auto!important;right:0!important;top:0!important;bottom:0!important;width:58%!important;height:auto!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;transform:none!important;border:0!important;border-left:1px solid #22303a!important;border-radius:0!important;box-shadow:none!important;resize:none!important;overflow:auto!important;z-index:9000!important;background:#10161b!important}
 .gd.g-do [data-gp]>:is(.eh,.grip){display:none!important}.gd.g-do [data-gp]>.eb{display:block!important;flex:1 1 auto!important;max-height:none!important;overflow:auto!important}
@@ -39,7 +40,7 @@ window.GuideDrive = (() => {
   function isolate(d, stage, over) {
     const w = d.defaultView, R = d.documentElement, chain = [];
     if (!d.querySelector('#gdcss')) d.head.append(Object.assign(d.createElement('style'), { id: 'gdcss', textContent: CSS + (over.css || '') }));
-    R.classList.add('gd');
+    R.classList.add('gd'); for (const k of ['CaseWalk', 'CellView']) if (w[k]?.words) w[k].clean = true;
     for (let e = stage.parentElement; e && e !== R; e = e.parentElement) chain.push(e);
     const tidy = () => {
       for (const p of chain) for (const c of p.children) if (c !== stage && !chain.includes(c) && !c.matches(KEEP) && !c.hasAttribute('data-gh') && !c.hasAttribute('data-gp') && !c.hasAttribute('data-gq')) c.setAttribute('data-gh', '');
@@ -176,14 +177,14 @@ window.GuideDrive = (() => {
       const same = C.now === i; C.now = i; C.mode(mode); if (!frame.contentWindow || frame.contentDocument !== d) return;   // the lesson has ended and the frame is empty
       if (!same) H.go(w, i, C); if (mode !== 'pic' || !C.steps[i]?.pic) eye?.page(page, !same); else eye?.stop();
     };
-    C.mode = mode => { const s = C.steps[C.now ?? 0]; if (mode !== '3d' && s && !s.pic) mode = '3d'; R.classList.toggle('g-3d', mode === '3d'); R.classList.toggle('g-pic', mode === 'pic'); R.style.setProperty('--g3', mode === 'both' ? '56%' : '100%'); nudge(); setTimeout(nudge, 350); };
+    C.mode = mode => { const s = C.steps[C.now ?? 0]; if (mode !== '3d' && s && !s.pic) mode = '3d'; R.classList.toggle('g-3d', mode === '3d'); R.classList.toggle('g-pic', mode === 'pic'); R.classList.toggle('g-both', mode === 'both'); R.style.setProperty('--g3', '100%'); nudge(); setTimeout(nudge, 350); };
     C.replay = () => { const i = C.now; if (sim === 'surgery') return H.go(w, i, C); if (w.CaseWalk?.replay && H.go === walk.go) w.CaseWalk.replay(); else H.go(w, i, C); };
     /** A view the simulator can show outside its cases (LIVE in live.js), such as a drain going in or a heart rhythm. */
     C.live = async o => { const X = window.LIVE[o.x], turn = C.turn = {}; eye?.stop(); if (C.hand) C.handsOff(); if (C.odd !== X) { C.alive(); C.now = null; if (id) w.CaseWalk?.close?.(); C.odd = X; C.mode('3d'); await C.busy; await wait(120); await X.open?.(w, d); } else C.mode('3d'); for (let i = 0; i < 14 && C.turn === turn; i++) { try { X.go(w, o.n, d); } catch (e) { if (i > 8) throw e; } await wait(700); if (!X.on || X.on(d)) return; } };   // again when the simulator was still starting
     C.alive = () => { const X = C.odd; C.odd = null; try { X?.shut?.(w, d); } catch { /* closed already */ } };
     /** Hands on: the simulator's own device panel (see hands.js) next to the 3D model, on a patient that answers. */
     C.hands = async X => {
-      if (C.hand) C.handsOff(); C.alive(); eye?.stop(); C.hand = X; C.turn = null; R.classList.remove('g-pic', 'g-3d'); R.style.setProperty('--g3', '100%'); await C.busy; w.CaseWalk?.close?.(); await X.open(w, d); if (C.hand !== X) return;
+      if (C.hand) C.handsOff(); C.alive(); eye?.stop(); C.hand = X; C.turn = null; R.classList.remove('g-pic', 'g-3d', 'g-both'); R.style.setProperty('--g3', '100%'); await C.busy; w.CaseWalk?.close?.(); await X.open(w, d); if (C.hand !== X) return;
       const p = await (async () => { for (let i = 0; i < 40; i++) { const e = d.querySelector(X.panel); if (e) return e; await wait(100); } throw Error('no panel'); })();
       for (let e = p; e && e !== d.body; e = e.parentElement) if (e.parentElement === d.body || chainOf(d).includes(e.parentElement)) { e.removeAttribute('data-gh'); e.setAttribute('data-gp', ''); }
       const q = X.also && d.querySelector(X.also); if (q) { for (let e = q; e && e !== d.body; e = e.parentElement) e.removeAttribute('data-gh'); q.setAttribute('data-gq', ''); } R.classList.toggle('g-two', !!q);   // a second part of the simulator, such as its monitor, above the panel
@@ -191,7 +192,10 @@ window.GuideDrive = (() => {
     };
     C.handsOff = () => { const X = C.hand; C.hand = null; R.classList.remove('g-do'); C.light(null); for (const e of d.querySelectorAll('[data-gp],[data-gq]')) { e.removeAttribute('data-gp'); e.removeAttribute('data-gq'); e.setAttribute('data-gh', ''); } try { X?.shut?.(w, d); } catch { /* the simulator has closed it already */ } };
     C.light = sel => { d.querySelectorAll('.g-lit').forEach(e => e.classList.remove('g-lit')); if (!sel) return; const e = typeof sel === 'function' ? sel(w, d) : d.querySelector(sel); if (e) { e.classList.add('g-lit'); e.scrollIntoView({ block: 'nearest' }); } };
-    C.say = () => C.steps[C.now]?.three || '';
+    const DULL = /^(the 3D (heart|view|heart and monitor) (shows (this|where|the same)|moves|change)|applied to|treatment applied|case loaded|open the|the whole patient|close-up on|the organ around|where the findings|what the test|the treatment on|the problem as it|back to the)/i;   // says only that the model has moved
+    C.say = () => { const t = C.steps[C.now]?.three || ''; return DULL.test(t) ? '' : t; };
+    /** The words that belong to the step picture: {title, rows}. The simulator leaves them out of the drawing here, so that it is as large as the frame and its words are real text. */
+    C.words = () => { const P = w.document.querySelector('#cvpan.on') && w.CellView?.words ? w.CellView : w.CaseWalk; try { return P?.words?.() || null; } catch { return null; } };
     C.win = w;
     return C;
   }

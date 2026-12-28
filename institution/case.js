@@ -11,7 +11,7 @@
   const ASKED = new URLSearchParams(location.search), frame = $('#frame'), card = $('#card'), report = $('#report');
   const own = Object.hasOwn(window.SCHOOL_CASES, ASKED.get('case') || '') ? window.SCHOOL_CASES[ASKED.get('case')] : null, SKILL = own?.skill ? own : null;   // a skill lesson: written pages on one case of a simulator (skills.js)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=15', 'know.js?v=18', 'live.js?v=18', 'eye.js?v=18', 'drive.js?v=18', 'guide.js?v=18', ...(SKILL ? ['hands.js?v=18', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=15', 'know.js?v=18', 'live.js?v=18', 'eye.js?v=18', 'drive.js?v=19', 'guide.js?v=19', ...(SKILL ? ['hands.js?v=18', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {
@@ -58,11 +58,19 @@
   // The close-ups and the insertion cutaways of a guided lesson have a frame of their own (stage.html), over the simulator.
   function closeup(o) {
     if (!close) {
-      const f = el('iframe', {class: 'guest full', title: 'Animated close-up', src: 'stage.html?v=18'}); $('#screen').append(f);
+      const f = el('iframe', {class: 'guest full', title: 'Animated close-up', src: 'stage.html?v=19'}); $('#screen').append(f);
       close = {f, up: new Promise(ok => f.addEventListener('load', () => { const poll = setInterval(() => { if (f.contentWindow?.GStage) { clearInterval(poll); f.classList.add('ready'); ok(f.contentWindow.GStage); } }, 80); }))};
       f.addEventListener('load', () => { for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel']) f.contentWindow.addEventListener(e, active, {passive: true}); });
     }
-    close.f.classList.add('on'); close.up.then(S => { if (now === o) S.show(o.s, o.step, !!o.tx, window.GUIDE_SCENES.cells.find(c => c.ref === o.s)?.f); });
+    close.f.classList.add('on'); close.up.then(S => { if (now !== o) return; S.show(o.s, o.step, !!o.tx, window.GUIDE_SCENES.cells.find(c => c.ref === o.s)?.f); if (S.words) words(o, () => ({ rows: S.words()?.rows })); });
+  }
+  // What a drawn picture says (its title and its values) stands under it as real text, so that the drawing can be as large as the frame. The simulator knows the words once it has drawn the picture.
+  function words(o, get, three = '', n = 0) {
+    clearTimeout(capT); capT = setTimeout(() => {
+      if (now !== o) return; const w = get(), rows = (w?.rows || []).map(r => Array.isArray(r) ? r[0] : r?.t ?? r).filter(Boolean); if (!w?.title && !rows.length) { if (n < 12) words(o, get, three, n + 1); return; }
+      const said = el('div', {}, w.title ? el('b', {}, w.title) : null, rows.length ? el('ul', {}, ...rows.map(r => el('li', {}, String(r)))) : null);
+      $('#cap').replaceChildren(...(three ? [el('div', {}, three)] : []), said); $('#cap').className = three ? 'words two' : 'words'; $('#cap').hidden = false;
+    }, 220);
   }
   // A picture of a guided lesson can come from another simulator (a line shown on the whole body): it opens there, without a case unless one is named.
   const rooms = {}, small = matchMedia('(max-width:860px)').matches;
@@ -77,8 +85,8 @@
   function paint(o) {
     if (G) {
       const far = o.sim && o.sim !== GUIDE[1] ? o.sim + ':' + (o.home || '') : ''; for (const [k, r] of Object.entries(rooms)) if (k !== far) { r.f.classList.remove('on'); if (small) { r.f.remove(); delete rooms[k]; } }   // a phone has room for one more simulator, not for two
-      clearTimeout(capT); $('#cap').hidden = true; $('#wait').hidden = true; if (o.s) return closeup(o);
-      close?.f.classList.remove('on'); if (far) return room(o); if (o.x) return G.live(o); draw(o); const t = o.m === 'pic' ? '' : G.say(); if (t) { $('#cap').textContent = t; $('#cap').hidden = false; } return;
+      clearTimeout(capT); $('#cap').hidden = true; $('#cap').className = ''; $('#wait').hidden = true; if (o.s) return closeup(o);
+      close?.f.classList.remove('on'); if (far) return room(o); if (o.x) return G.live(o); draw(o); const t = o.m === 'pic' ? '' : G.say(); if (t) { $('#cap').textContent = t; $('#cap').hidden = false; } if (o.m !== '3d') words(o, G.words, t); return;
     }
     const g = o.sim && o.sim !== KIND ? guest(o) : null;
     for (const x of Object.values(guests)) x.f.classList.toggle('on', x === g);
