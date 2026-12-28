@@ -3,7 +3,7 @@
 // admins also get the people page.
 import { env, waitUntil } from 'cloudflare:workers';
 import { auth, keyed } from './auth.js';
-import { classes, isStaff } from './classes.js';
+import { classes, isStaff, FOR_ME, leaveGroups } from './classes.js';
 
 // Exact addresses that need no sign-in. Keep this a list of exact names, never a "starts with" test.
 const OPEN = new Set([
@@ -37,9 +37,9 @@ export default {
   },
 };
 
-/** Where someone starts: learners whose organization has modules on their classes, everyone else on the simulators. */
+/** Where someone starts: instructors, and learners with assigned modules, on their classes; everyone else on the simulators. */
 async function home(user) {
-  const m = await env.DB.prepare("SELECT 1 FROM user u JOIN module m ON m.orgId = u.orgId WHERE u.id = ? AND u.role != 'admin' LIMIT 1").bind(user.id).first();
+  const m = await env.DB.prepare(`SELECT 1 FROM user u LEFT JOIN module m ON m.orgId = u.orgId WHERE u.id = ?1 AND u.orgId IS NOT NULL AND u.role != 'admin' AND (u.instructor = 1 OR (m.id IS NOT NULL AND ${FOR_ME})) LIMIT 1`).bind(user.id).first();
   return m ? '/welcome/classes' : '/';
 }
 
@@ -68,7 +68,7 @@ async function handle(request) {
   // one Organization page for everyone: admins get the one with all organizations and people
   if (/^\/welcome\/(organization|account)(\.html)?\/?$/.test(path) && (me.role === 'admin' || path.includes('account'))) return go(me.role === 'admin' ? '/welcome/people' : '/welcome/organization');
   if (/^\/welcome\/people(\.html)?\/?$/.test(path) && me.role !== 'admin') return go('/welcome/organization');
-  if (/^\/welcome\/(results|builder)(\.html)?\/?$/.test(path) && !await isStaff(me)) return go('/welcome/classes');
+  if (/^\/welcome\/(results|builder|students)(\.html)?\/?$/.test(path) && !await isStaff(me)) return go('/welcome/classes');
   return page(request, me);
 }
 
@@ -101,7 +101,7 @@ async function page(request, me) {
   res.headers.delete('etag'); res.headers.delete('content-length');
   // a page opened as a step of a class module also gets the script that counts time on it (see welcome/track.js)
   const tag = `<script src="/welcome/sync.js?v=7" data-u="${encodeURIComponent(me.id)}" data-rev="${rev}" data-role="${me.role === 'admin' ? 'admin' : 'member'}"></script>`
-    + (!own && WORK.test(new URL(request.url).searchParams.get('work') || '') ? '<script src="/welcome/track.js?v=2"></script>' : '');
+    + (!own && WORK.test(new URL(request.url).searchParams.get('work') || '') ? '<script src="/welcome/track.js?v=3"></script>' : '');
   return new Response(addToHead(res.body, tag), res);
 }
 
@@ -220,8 +220,9 @@ async function api(request, url, path) {
     case 'GET /api/me': {
       // the only place a session is extended, so people who keep using the site stay signed in
       const s = await auth().api.getSession({ headers: request.headers, asResponse: true });
-      const u = await env.DB.prepare('SELECT u.name, u.studentId, o.name AS orgName, o.endsOn FROM user u LEFT JOIN organization o ON o.id = u.orgId WHERE u.id = ?').bind(me.id).first();
-      const res = json({ email: me.email, role: me.role, staff: await isStaff(me), name: u.name, studentId: u.studentId, org: u.orgName === null ? null : { name: u.orgName, endsOn: u.endsOn } });
+      const [{ results: [u] }, groups] = await env.DB.batch([env.DB.prepare('SELECT u.name, u.studentId, o.name AS orgName, o.endsOn FROM user u LEFT JOIN organization o ON o.id = u.orgId WHERE u.id = ?').bind(me.id),
+        env.DB.prepare('SELECT g.name FROM groupmember m JOIN classgroup g ON g.id = m.groupId WHERE m.userId = ? ORDER BY g.name COLLATE NOCASE').bind(me.id)]);
+      const res = json({ email: me.email, role: me.role, staff: await isStaff(me), name: u.name, studentId: u.studentId, classes: groups.results.map(g => g.name), org: u.orgName === null ? null : { name: u.orgName, endsOn: u.endsOn } });
       for (const c of s.headers.getSetCookie()) res.headers.append('set-cookie', c);
       return res;
     }
@@ -318,7 +319,7 @@ async function move({ id, orgId }) {
     const full = room(org, 1);
     if (full) return full;
   }
-  await env.DB.prepare('UPDATE user SET orgId = ? WHERE id = ?').bind(orgId, id).run();
+  await env.DB.batch([env.DB.prepare('UPDATE user SET orgId = ? WHERE id = ?').bind(orgId, id), ...(orgId !== u.orgId ? leaveGroups(id) : [])]);
   return json({ ok: true });
 }
 
@@ -344,12 +345,15 @@ async function saveOrg({ id, name, seats = null, endsOn = null }, isNew) {
 /** Only an empty organization can be removed, so nobody loses progress or keeps access by accident. Its modules go with it. */
 async function removeOrg({ id }) {
   if (typeof id !== 'string') return say('Not allowed.', 400);
-  const [, , r] = await env.DB.batch([
+  const none = 'NOT EXISTS (SELECT 1 FROM user WHERE orgId = ?1)', results = await env.DB.batch([
+    env.DB.prepare(`DELETE FROM assigned WHERE moduleId IN (SELECT id FROM module WHERE orgId = ?1) AND ${none}`).bind(id),
+    env.DB.prepare(`DELETE FROM groupmember WHERE groupId IN (SELECT id FROM classgroup WHERE orgId = ?1) AND ${none}`).bind(id),
+    env.DB.prepare(`DELETE FROM classgroup WHERE orgId = ?1 AND ${none}`).bind(id),
     env.DB.prepare('DELETE FROM stepwork WHERE moduleId IN (SELECT id FROM module WHERE orgId = ?1) AND NOT EXISTS (SELECT 1 FROM user WHERE orgId = ?1)').bind(id),
     env.DB.prepare('DELETE FROM module WHERE orgId = ?1 AND NOT EXISTS (SELECT 1 FROM user WHERE orgId = ?1)').bind(id),
     env.DB.prepare('DELETE FROM organization WHERE id = ?1 AND NOT EXISTS (SELECT 1 FROM user WHERE orgId = ?1)').bind(id),
   ]);
-  return r.meta.changes ? json({ ok: true }) : say('It still has people. Move or remove them first, or set a last day to stop their access.', 409);
+  return results.at(-1).meta.changes ? json({ ok: true }) : say('It still has people. Move or remove them first, or set a last day to stop their access.', 409);
 }
 
 /** Instructors build modules and see results for their own organization. */
@@ -371,6 +375,7 @@ async function remove(id) {
   const u = await env.DB.prepare('SELECT email FROM user WHERE id = ?').bind(id).first();
   if (!u) return;
   await env.DB.batch([
+    ...leaveGroups(id),
     env.DB.prepare('DELETE FROM progress WHERE userId = ?').bind(id),
     env.DB.prepare('DELETE FROM stepwork WHERE userId = ?').bind(id),
     env.DB.prepare('DELETE FROM session WHERE userId = ?').bind(id),

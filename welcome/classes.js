@@ -1,11 +1,11 @@
-// The learner's page: modules by category, each with its steps in order and what is finished.
+// The student's page: modules by category, each with its steps in order and what is finished.
 (async () => {
-  const { $, el, call, href, note, time, today, day, pct, opened, tabs, fail } = window.CLS;
+  const { $, el, call, href, note, time, today, day, pct, opened, fail } = window.CLS;
   const preview = new URLSearchParams(location.search).get('preview');
   const D = await call('GET', 'classes' + (preview ? '?module=' + encodeURIComponent(preview) : ''));
   if (D.error) return fail(D.error);
   if (D.preview) { $('#prev').hidden = false; $('#back').href = 'builder?id=' + encodeURIComponent(preview); $('#foot').hidden = true; }
-  else if (D.me.staff) { tabs('learn'); $('#build').hidden = !D.modules.some(m => m.steps.length); }
+  else if (D.me.staff) return window.TEACH();   // teach.js
 
   const work = new Map(D.work.map(w => [w.moduleId + '.' + w.stepId, w]));
   const got = (m, s) => work.get(m.id + '.' + s.id), done = (m, s) => !!got(m, s)?.finishedAt;
@@ -13,7 +13,6 @@
   const mods = D.modules.filter(m => m.steps.length);
   if (!mods.length) {
     $('#none').hidden = false;
-    if (D.me.staff) { $('#nonep').textContent = 'This class has no modules yet. Build the first one: choose cases, simulators and quizzes, and put them in order.'; $('#nonego').textContent = 'Build a module'; $('#nonego').href = 'builder'; }
     return;
   }
 

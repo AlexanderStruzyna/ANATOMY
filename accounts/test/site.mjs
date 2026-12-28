@@ -126,7 +126,7 @@ const idOf = async e => (await all()).people.find(p => p.email === e).id;
 ok((await post('/api/people', { id: await idOf('ta@example.edu'), instructor: true }, { cookie: nurse2 }, 'PATCH')).status === 403, 'a member cannot make an instructor');
 for (const e of ['ta@example.edu', 'tb@example.edu']) await people({ id: await idOf(e), instructor: true }, 'PATCH');
 const la = await login('la@example.edu'), ta = await login('ta@example.edu'), tb = await login('tb@example.edu'), lz = await login('lz@example.edu');
-for (const [m, pth] of [['GET', '/api/modules'], ['POST', '/api/modules'], ['PATCH', '/api/modules'], ['DELETE', '/api/modules'], ['GET', '/api/results']])
+for (const [m, pth] of [['GET', '/api/modules'], ['POST', '/api/modules'], ['PATCH', '/api/modules'], ['DELETE', '/api/modules'], ['GET', '/api/results'], ['POST', '/api/assign'], ['POST', '/api/groups'], ['PATCH', '/api/groups'], ['DELETE', '/api/groups']])
   ok((await req(pth, { method: m, headers: { ...J, cookie: la }, body: m === 'GET' ? undefined : '{}' })).status === 403, `a learner cannot ${m} ${pth}`);
 ok((await req('/api/classes')).status === 401 && (await post('/api/step', { work: 'a.b' })).status === 401, 'signed out: no modules, nothing recorded');
 ok((await (await req('/api/me', { headers: { cookie: ta } })).json()).staff === true && (await (await req('/api/me', { headers: { cookie: la } })).json()).staff === false, 'the account knows who teaches');
@@ -155,18 +155,42 @@ ok(row.work[S[0]].score === 7 && row.work[S[0]].detail.a.length === 2 && row.wor
 ok(res.people.map(p => p.email).join() === 'la@example.edu,lb@example.edu', 'results list the learners of the class, not its instructor');
 ok((await got('/api/classes', la)).work[0].score === 7 && !(await got('/api/classes', lz)).work.length, 'learners get their own work only');
 ok((await got(`/api/results?org=${ca}&module=${M}`, admin)).people.length === 2 && (await got('/api/results', admin)).modules.length === 0, 'an admin can open any class');
+// classes inside an organization, and who a module is assigned to
+const group = (c, b, m = 'POST') => post('/api/groups', b, { cookie: c }, m), assign = (c, id, to) => post('/api/assign', { id, to }, { cookie: c }), sees = async c => (await got('/api/classes', c)).modules.length;
+const ids = Object.fromEntries((await all()).people.map(p => [p.email.split('@')[0], p.id])), lb = await login('lb@example.edu');
+const mon = (await (await group(ta, { name: ' ICU  Monday ', people: [ids.la, ids.lz] })).json()).id, tue = (await (await group(ta, { name: 'ICU Tuesday', people: [ids.lb] })).json()).id;
+let B1 = await got('/api/modules?work=1', ta);
+ok(B1.classes.map(c => c.name).join() === 'ICU Monday,ICU Tuesday' && B1.classes[0].people.join() === ids.la, 'an instructor makes classes, and only people of the organization can be in them');
+ok(B1.people.map(p => p.email).join() === 'la@example.edu,lb@example.edu' && B1.work.some(w => w.userId === ids.la && w.done && w.score === 7) && !(await got('/api/modules', ta)).work.length, 'the overview knows how far each student is');
+ok((await group(ta, { name: 'icu monday' })).status === 409 && (await group(ta, { name: ' ' })).status === 400 && (await group(ta, { name: 'x', people: 'all' })).status === 400, 'the same class name twice, no name or a wrong list is refused');
+ok((await group(tb, { id: mon, name: 'Mine' }, 'PATCH')).status === 404 && (await group(tb, { id: mon }, 'DELETE')).status === 404 && (await got('/api/modules?org=' + ca, tb)).classes.length === 0, 'another organization\'s instructor cannot see, change or remove a class');
+ok(await sees(la) === 1 && await sees(lb) === 1, 'a module for everyone is seen by every student');
+await assign(ta, M, { all: false, classes: [tue], people: [] });
+ok(await sees(la) === 0 && await sees(lb) === 1 && await sees(ta) === 1, 'a module for one class is seen by that class and the instructor only');
+ok((await step(la, { work: W, seconds: 1 })).status === 403 && (await step(lb, { work: W, seconds: 1 })).status === 200, 'and recorded for that class only');
+ok((await got(`/api/results?module=${M}`, ta)).people.some(p => p.id === ids.la), 'work that was done stays in the results');
+await assign(ta, M, { all: false, classes: [], people: [ids.la] }); ok(await sees(la) === 1 && await sees(lb) === 0, 'a module can go to one student');
+await assign(ta, M, { all: false, classes: [], people: [] }); ok(await sees(la) + await sees(lb) === 0, 'or to nobody yet');
+{ const open = c => req('/', { headers: { cookie: c, accept: 'text/html', 'sec-fetch-site': 'none' } }), r = await open(la), t = await open(ta); ok(r.status === 200 && t.status === 302, 'without modules a student starts on the simulators; an instructor starts on the classes'); }
+for (const [why, c, to, want] of [['a class of another organization', tb, { all: false, classes: [mon], people: [] }, 404], ['an unknown class', ta, { all: false, classes: ['nope'], people: [] }, 409], ['a student of another organization', ta, { all: false, classes: [], people: [ids.lz] }, 409], ['nonsense', ta, { all: 'yes' }, 400], ['nothing', ta, undefined, 400]]) ok((await assign(c, M, to)).status === want, 'assigning refused: ' + why);
+await assign(ta, M, { all: false, classes: [mon], people: [] }); await group(ta, { id: mon, people: [ids.la, ids.lb] }, 'PATCH'); ok(await sees(lb) === 1 && (await got('/api/me', lb)).classes.join() === 'ICU Monday,ICU Tuesday', 'a student added to a class gets its modules, and sees the classes on the organization page');
+await group(ta, { id: mon }, 'DELETE'); ok(await sees(la) === 0 && !sql(`SELECT 1 FROM groupmember WHERE groupId = '${mon}'`).length, 'removing a class ends its assignments');
+await people({ id: ids.lb, orgId: cb }, 'PATCH'); ok(!sql(`SELECT 1 FROM groupmember WHERE userId = '${ids.lb}'`).length, 'moving to another organization leaves the classes'); await people({ id: ids.lb, orgId: ca }, 'PATCH');
+await group(ta, { id: tue }, 'DELETE'); await assign(ta, M, { all: true, classes: [], people: [] });
+await mod(ta, { ...base, id: M }, 'PATCH');   // new steps: the work above goes
+await step(la, { work: W, seconds: 1 });
 await mod(ta, { ...base, id: M, opensOn: '2098-01-01' }, 'PATCH');
 ok((await step(la, { work: `${M}.${(await got('/api/modules', ta)).modules[0].steps[0].id}`, seconds: 1 })).status === 403, 'nothing is recorded before a module opens');
 ok(!sql(`SELECT 1 FROM stepwork WHERE moduleId = '${M}'`).length, 'taking a step out of a module removes the work on it');   // the edit above sent new steps without ids
 res = await got('/api/modules', ta); const S2 = res.modules[0].steps.map(x => x.id);
 await mod(ta, { ...base, id: M, steps: res.modules[0].steps }, 'PATCH'); await step(la, { work: `${M}.${S2[1]}`, start: true });
 ok((await got('/api/modules', ta)).modules[0].steps.map(x => x.id).join() === S2.join() && sql(`SELECT 1 FROM stepwork WHERE moduleId = '${M}'`).length === 1, 'saving a module again keeps its steps and their work');
-for (const [who, c, want] of [['a learner', la, 302], ['an instructor', ta, 200], ['an admin', admin, 200]]) for (const pg of ['results', 'builder'])
+for (const [who, c, want] of [['a learner', la, 302], ['an instructor', ta, 200], ['an admin', admin, 200]]) for (const pg of ['results', 'builder', 'students'])
   { const r = await req('/welcome/' + pg, { headers: { cookie: c, accept: 'text/html' } }); ok(r.status === want && (want !== 302 || r.headers.get('location') === '/welcome/classes'), `${who} asking for the ${pg} page gets ${want}`); }
 const withWork = await (await req(`/heart/?case=septic&work=${M}.${S2[3]}`, { headers: { cookie: la, accept: 'text/html' } })).text(), plain = await (await req('/heart/?case=septic', { headers: { cookie: la, accept: 'text/html' } })).text();
 ok(withWork.includes('/welcome/track.js') && !plain.includes('track.js') && !(await (await req('/heart/?work="><script>', { headers: { cookie: la, accept: 'text/html' } })).text()).includes('track.js'), 'only a page opened as a class step counts time');
 await people({ id: await idOf('la@example.edu') }, 'DELETE'); ok(!sql(`SELECT 1 FROM stepwork WHERE moduleId = '${M}'`).length, 'removing a person removes their class work');
-const lb = await login('lb@example.edu'); await step(lb, { work: `${M}.${S2[2]}`, start: true });
+await step(lb, { work: `${M}.${S2[2]}`, start: true });
 ok((await mod(ta, { id: M }, 'DELETE')).status === 200 && !sql('SELECT 1 FROM stepwork UNION SELECT 1 FROM module').length, 'removing a module removes the work on it');
 const M2 = (await (await mod(ta, { ...base, name: 'Shock', steps: [steps0[0], steps0[2], steps0[4]] })).json()).id;
 
@@ -232,11 +256,11 @@ await T.click('#acts a.go'); await T.waitForSelector('#found li'); await T.fill(
 await T.fill('#find', 'quiz'); await T.click('#found li button'); await T.fill('#find', 'tamponade'); await T.click('#kinds button:nth-child(2)'); await T.click('#found li button');
 await T.locator('#steps li').first().locator('select').nth(1).selectOption('30'); await snap(T, 'class-builder');
 await T.click('#preview'); await T.waitForURL(/classes\?preview=/); await T.waitForSelector('.steps a');
-ok((await T.textContent('.steps')).includes('30 questions') && !(await T.locator('#prev').isHidden()), '"Preview as a learner" saves the module and shows it, with 30 questions'); await snap(T, 'class-preview');
+ok((await T.textContent('.steps')).includes('30 questions') && !(await T.locator('#prev').isHidden()), '"Preview as a student" saves the module and shows it, with 30 questions'); await snap(T, 'class-preview');
 await T.click('.steps a'); await T.waitForSelector('#card button.go'); await T.click('#card button.go'); await T.waitForSelector('.opt'); await T.click('.opt'); await T.click('.row .go'); await T.waitForSelector('.opt');
 ok(!sql("SELECT 1 FROM stepwork s JOIN module m ON m.id = s.moduleId WHERE m.name = 'Rhythms'").length, 'a preview records nothing');
 await enter(L, 'lb@example.edu'); ok(new URL(L.url()).pathname === '/welcome/classes', 'a learner with modules starts on their classes');
-await L.waitForSelector('.steps a'); ok((await L.textContent('h1')) === 'Assigned modules' && await L.locator('#build').isHidden() && await L.locator('#tabs').isHidden(), 'learners see assigned modules and nothing to build');
+await L.waitForSelector('.steps a'); ok((await L.textContent('h1')) === 'Assigned modules' && await L.locator('#build').isHidden() && await L.locator('#tabs').isHidden(), 'students see assigned modules and nothing to build');
 await L.locator('header a', { hasText: 'Organization' }).click(); await L.waitForFunction(() => document.querySelector('#oname')?.textContent === 'Class A'); ok(await L.locator('#new').count() === 0, 'their organization page names the organization and cannot add one');
 await L.fill('#name', '  Lee   Brown '); await L.fill('#sid', 'S-1042'); await L.click('#me .go'); await L.waitForSelector('#said.ok'); ok(await L.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'organization page fits a phone'); await snap(L, 'organization-phone');
 ok(JSON.stringify(sql("SELECT name, studentId FROM user WHERE email = 'lb@example.edu'")[0]) === '{"name":"Lee Brown","studentId":"S-1042"}', 'name and ID are saved');
@@ -262,15 +286,27 @@ await T.waitForSelector('#ready li');
 const broken = await T.evaluate(() => Object.entries(SUGGESTED).flatMap(([sim, l]) => l.flatMap(([name, , steps]) => steps.split(' ').filter(r => r !== 'sim' && !/^q[123]0$/.test(r) && !(r[0] === '@' ? SCHOOL_CASES[r.slice(1)] : CASEINDEX[sim].some(c => c[0] === r))).map(r => sim + ' ' + name + ' ' + r))));
 ok(!broken.length && await T.evaluate(() => Object.keys(SUGGESTED).sort().join() === Object.keys(CLS.SIMS).sort().join()), 'every step of the suggested modules exists, for every body system ' + broken);
 const before = await T.locator('#list > li').count(); await T.locator('#systems button', { hasText: 'Eyes, ears and skin' }).click(); await T.click('#addall');
-await T.waitForFunction(() => /5 modules are in the class/.test(document.querySelector('#added').textContent)); await T.reload(); await T.waitForSelector('#ready li');
+await T.waitForFunction(() => /5 modules are assigned to everyone/.test(document.querySelector('#added').textContent)); await T.reload(); await T.waitForSelector('#ready li');
 ok(await T.locator('#list > li').count() === before + 5, 'a whole body system of suggested modules is added at once');
 await T.locator('#systems button', { hasText: 'Eyes, ears and skin' }).click(); ok(await T.locator('#ready > li > .muted').count() === 5 && !await T.isVisible('#addall'), 'modules already in the class are not offered again');
 await T.locator('#systems button', { hasText: 'Lungs' }).click(); await T.locator('#ready a').nth(1).click(); await T.waitForSelector('#steps li');
 ok(await T.inputValue('#name') === 'Asthma and COPD' && await T.inputValue('#category') === 'Lungs' && await T.locator('#steps li').count() === 5, '"Change first" opens the suggested module in the builder');
 await T.fill('#name', 'Asthma week'); await T.click('#save'); await T.waitForSelector('#said.ok'); await T.goto(B + '/welcome/builder'); await T.waitForSelector('#list li');
 ok(await T.locator('#list b', { hasText: 'Asthma week' }).count() === 1, 'a changed suggestion is saved under its new name');
-await T.setViewportSize({ width: 390, height: 844 }); for (const pg of ['results?module=' + M2, 'builder?new=1', 'builder', 'classes'])
-  { await T.goto(B + '/welcome/' + pg); await T.waitForSelector('.lead, #found li, #ready li, .steps, #none:not([hidden])'); ok(await T.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${pg.split('?')[0]} page fits a phone`); await snap(T, 'class-' + pg.split('?')[0] + '-phone'); }
+// the teacher makes a class, assigns a module to it, and looks at how it is doing
+await T.goto(B + '/welcome/students'); await T.waitForSelector('#table tbody tr'); await T.click('#new'); await T.fill('#name', 'ICU Monday'); await T.locator('#pickers label', { hasText: 'Lee Brown' }).click(); await T.click('#save'); await T.waitForSelector('#list li');
+ok(/1 student, \d+ modules assigned/.test(await T.textContent('#list li')) && (await T.textContent('#table')).includes('ICU Monday'), 'a class is made on the Classes and students page'); await snap(T, 'class-students');
+await T.goto(B + '/welcome/classes'); await T.waitForSelector('#on li'); const shock = T.locator('#on > li', { has: T.locator('b', { hasText: /^Shock$/ }) });
+ok((await shock.textContent()).includes('Assigned to everyone') && await T.locator('#who tbody tr').count() === 1, 'the teacher sees every module, who it is for, and every student'); await snap(T, 'class-teacher');
+await shock.locator('button', { hasText: 'Assign' }).click(); await shock.locator('label', { hasText: 'Chosen classes' }).click(); await shock.locator('label', { hasText: 'ICU Monday' }).click(); await snap(T, 'class-assign'); await shock.locator('.go').click();
+await T.waitForFunction(() => /Shock[^]*Assigned to ICU Monday/.test(document.querySelector('#on').textContent)); ok(sql(`SELECT target FROM assigned WHERE moduleId = '${M2}'`).length === 1, 'a module is assigned to one class');
+await T.locator('#groups button', { hasText: 'ICU Monday' }).click(); ok((await T.textContent('#whoh')) === 'Students in ICU Monday' && await T.locator('#who tbody tr').count() === 1 && /1 of 1 finished|0 of 1 finished/.test(await shock.textContent()), 'one class at a time shows only its students'); await snap(T, 'class-one');
+await shock.locator('a', { hasText: 'Results' }).click(); await T.waitForSelector('a.mail'); ok(await T.locator('a.mail').count() === 1 && await T.locator('#cls').evaluate(s => s.selectedOptions[0].textContent) === 'ICU Monday', 'the results open for that class');
+await T.goto(B + '/welcome/builder'); await T.waitForSelector('#ready li'); await T.selectOption('#sugto', ''); await T.locator('#ready button', { hasText: 'Add' }).first().click(); await T.waitForFunction(() => /Nobody sees it/.test(document.querySelector('#added').textContent)); await T.goto(B + '/welcome/classes'); await T.waitForSelector('#off li'); ok(await T.locator('#off > li').count() === 1, 'a module can wait until it is assigned');
+const count = () => sql('SELECT COUNT(*) AS n FROM module')[0].n, had = count(); await T.goto(B + '/welcome/builder'); await T.waitForSelector('#ready li'); await T.selectOption('#sugto', { label: 'ICU Monday' }); await T.locator('#ready button', { hasText: 'Assign' }).first().click(); await T.waitForFunction(() => /assigned to ICU Monday/.test(document.querySelector('#added').textContent)); ok(count() === had && (await T.textContent('#ready li')).includes('Added, for ICU Monday'), 'a ready-made module that is already here is assigned, not copied');
+await L.goto(B + '/welcome/organization'); await L.waitForFunction(() => /in ICU Monday/.test(document.body.textContent)); ok(true, 'a student sees their class on the organization page');
+await T.setViewportSize({ width: 390, height: 844 }); for (const pg of ['results?module=' + M2, 'builder?new=1', 'builder', 'classes', 'students'])
+  { await T.goto(B + '/welcome/' + pg); await T.waitForSelector('.lead, #found li, #ready li, #on li, .steps, #list li, #none:not([hidden])'); ok(await T.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${pg.split('?')[0]} page fits a phone`); await snap(T, 'class-' + pg.split('?')[0] + '-phone'); }
 ok(!errors.length, 'no page errors ' + errors.slice(0, 3));
 await br.close();
 console.log(`${n - bad} of ${n} passed`); process.exit(bad ? 1 : 0);

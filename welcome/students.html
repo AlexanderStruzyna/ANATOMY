@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="class.css?v=4">
+<title>Classes and students · Anatomy+</title>
+<script src="cls.js?v=3" defer></script>
+<script src="students.js?v=1" defer></script>
+</head>
+<body>
+<header class="bar"><div class="in"><a class="brand" href="/"><img src="icon.png" alt="" width="36" height="36">Anatomy+</a><nav aria-label="Main"><a href="/">Simulators</a><a href="classes" aria-current="page">Classes</a><a href="organization">Organization</a></nav></div></header>
+<main class="wrap">
+<nav class="tabs" id="tabs" aria-label="Class" hidden></nav>
+<div class="head"><h1>Classes and students</h1><button class="go" type="button" id="new" hidden>New class</button></div>
+<p class="err" id="err" role="alert" hidden></p>
+<div class="pick" id="picks" hidden></div>
+<form class="card" id="form" hidden>
+<h2 id="formh">New class</h2>
+<div><label for="name">Name</label><input id="name" maxlength="80" autocomplete="off" placeholder="For example ICU, Monday group" required></div>
+<div><h3>Students in this class</h3><div id="pickers"></div></div>
+<div class="row"><button class="go" type="submit" id="save">Save class</button><button class="quiet" type="button" id="cancel">Cancel</button></div>
+</form>
+<section class="card" id="all" hidden>
+<h2>Classes</h2>
+<p class="muted" id="none" hidden>No classes yet. Make one to assign modules to a group of students and see how that group is doing.</p>
+<ul class="mlist" id="list"></ul>
+</section>
+<section class="card" id="people" hidden>
+<h2 id="count"></h2>
+<p class="muted" id="how"></p>
+<div id="table"></div>
+</section>
+</main>
+</body>
+</html>
