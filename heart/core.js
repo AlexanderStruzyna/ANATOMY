@@ -1,7 +1,7 @@
 // Core viewer: loads the BodyParts3D heart meshes, builds realistic materials, beats the heart with a
 // shared vertex-shader deformation field, and renders solid (stencil-capped) cutaways.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=626';
+import {OrbitControls} from './OrbitControls.js?v=641';
 export {THREE};
 
 export const LAYERS = [
@@ -106,8 +106,13 @@ vec3 infarct(vec3 col, vec3 p, vec4 I, float mot, float fine){
   vec3 pale = mix(vec3(0.36,0.17,0.15), vec3(0.22,0.075,0.095), smoothstep(0.35,0.8,mot))*(0.8+0.4*fine);
   col = mix(col, vec3(0.13,0.018,0.028), edge*0.7*a); return mix(col, pale, core*min(1.0,0.35+0.6*a)); }
 `;
-const FRAG_HEAD = HOLE + INFARCT + `uniform float uT,uTeach,uSee; float bumpH=0.0, bumpK=0.0, roughMod=1.0, paceGlow=0.0; uniform vec4 uInf,uHiCh,uHiTe,uPaceA,uPaceV,uPaceL; varying vec4 vAw; varying vec3 vOP;
+const FRAG_HEAD = HOLE + INFARCT + `uniform vec3 apex,avc; uniform float uT,uTeach,uSee; float bumpH=0.0, bumpK=0.0, roughMod=1.0, paceGlow=0.0; uniform vec4 uInf,uHiCh,uHiTe,uPaceA,uPaceV,uPaceL; varying vec4 vAw; varying vec3 vOP;
 float hsh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
+vec3 hsh3(vec3 p){ return fract(sin(vec3(dot(p,vec3(127.1,311.7,74.7)), dot(p,vec3(269.5,183.3,246.1)), dot(p,vec3(113.5,271.9,124.6))))*43758.5453); }
+// soft rounded lobules, like small cushions pressed together: x = 0 in the middle of a lobule, rising into the furrows between them; y = a number for the lobule
+vec2 lobes(vec3 p){ vec3 i=floor(p-0.5), f=p-i; float e=0.0, id=0.0;
+  for(int a=0;a<8;a++){ vec3 o=vec3(float(a&1), float((a>>1)&1), float((a>>2)&1)), h=hsh3(i+o), r=o+0.5+(h-0.5)*0.8-f; float w=exp(-9.0*length(r)); e+=w; id+=h.x*w; }
+  return vec2(-log(e)/9.0, id/e); }
 float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
              mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
@@ -132,20 +137,33 @@ function heartMat(cat) {
     if (cat === 'wall') body += `
       int ch = int(vAw.x*255.0+0.5), te = int(vAw.y*255.0+0.5);
       float fat = vAw.z;
-      float nz = vn(vOP*6.0)*0.6 + vn(vOP*14.0)*0.4;
-      // epicardial fat: lobulated yellow along the grooves and vessels
-      float lob = vn(vOP*7.0);
-      float fm = smoothstep(0.52, 0.82, fat + (nz-0.5)*0.3 + (lob-0.5)*0.3);
-      vec3 fatc = mix(vec3(0.62,0.44,0.18), vec3(0.8,0.6,0.28), lob) * (0.8 + 0.25*vn(vOP*25.0));
-      if(gl_FrontFacing) diffuseColor.rgb = mix(diffuseColor.rgb, fatc*(0.6+0.4*ao), fm*0.78);
-      // muscle grain
-      float st = 0.5+0.5*sin(dot(vOP, vec3(7.0,11.0,5.0)) + 2.0*vn(vOP*3.0));
-      diffuseColor.rgb *= 0.9 + 0.12*st*(1.0-fm);
-      // surface relief: lobulated fat bulges, fine muscle-fiber ripples and small irregularities
-      float fine = vn(vOP*22.0);
-      bumpH = fm*(0.6*vn(vOP*9.0) + 0.4*fine) + (1.0-fm)*(0.25*st + 0.35*fine + 0.4*nz);
-      bumpK = 0.035*(1.0 + fm);
-      roughMod = mix(0.85 + 0.35*fine, 0.7, fm);
+      // how much of the heart one pixel covers, in centimeters: detail finer than a pixel fades out, so it cannot sparkle
+      float px = length(fwidth(vOP)), fk = 1.0 - smoothstep(0.02, 0.07, px);
+      float nz = vn(vOP*6.0)*0.6 + mix(0.5, vn(vOP*14.0), fk)*0.4;
+      // epicardial fat along the grooves and vessels: soft rounded lobules a few millimeters across with darker furrows between them;
+      // its edge follows the lobules and thins out, so the muscle shows through where the fat ends
+      float dome = 0.0, dom2 = 0.0, fm = 0.0; vec3 fatc = vec3(0.8,0.6,0.22);
+      if(fat > 0.24){   // most of the wall carries no fat: the lobules are only worked out where there can be some
+        vec3 wp = vOP + 0.2*(vec3(vn(vOP*1.9), vn(vOP*1.9+5.2), vn(vOP*1.9+9.1)) - 0.5);
+        vec2 lb = lobes(wp*2.3), ls = lobes(wp*5.3+7.3);
+        dome = 1.0 - smoothstep(0.0, 0.5, lb.x); dom2 = 1.0 - smoothstep(0.0, 0.5, ls.x);
+        fm = smoothstep(0.5, 0.76, fat + (dome-0.5)*0.18*smoothstep(0.25, 0.55, fat) + (vn(vOP*1.3)-0.5)*0.22);
+        fatc = mix(vec3(0.74,0.5,0.15), vec3(0.9,0.69,0.29), lb.y*0.5 + dom2*0.5) * (0.7 + 0.3*smoothstep(0.0, 0.6, dome)); }
+      if(gl_FrontFacing) diffuseColor.rgb = mix(diffuseColor.rgb*mix(vec3(0.84,0.8,0.94), vec3(1.08,1.02,0.98), vn(vOP*0.55+3.0)), fatc*(0.6+0.4*ao), fm*0.8);
+      // muscle fibers under the thin outer lining: on the outside of the heart they wind around it as a left-handed spiral, about
+      // 60 degrees from the direction around the ventricle, and meet in a whorl at the apex. Bundles a few millimeters wide, fibers a millimeter and less.
+      vec3 hax = normalize(avc-apex), hr = vOP-apex; float hh = dot(hr,hax); vec3 hrad = hr-hax*hh, he = normalize(cross(hax, vec3(0.0,0.0,1.0)));
+      float hrr = max(length(hrad), 0.05), ph = 34.0*atan(dot(hrad, cross(hax,he)), dot(hrad,he)) + 5.0*hh + 2.4*vn(vOP*1.1) + 0.7*vn(vOP*4.0);
+      float cyc = length(vec2(34.0/hrr, 5.0))*px*0.159;   // waves of the bundle pattern under one pixel
+      float vary = vn(vOP*2.1+4.0), bun = mix(0.5+0.5*sin(ph), 0.5, smoothstep(0.2, 0.45, cyc)), fib = mix(0.5+0.5*sin(ph*5.0 + 1.2*vn(vOP*3.0)), 0.5, smoothstep(0.2, 0.45, cyc*5.0)),
+        fi2 = mix(0.5+0.5*sin(ph*7.5 + 2.0*vn(vOP*2.6+1.0)), 0.5, smoothstep(0.2, 0.45, cyc*7.5)), fi3 = mix(0.5+0.5*sin(ph*13.0 + 1.6*vn(vOP*6.0)), 0.5, smoothstep(0.2, 0.45, cyc*13.0));
+      float fibs = mix(fib, fi2, vary)*0.6 + fi3*0.4, bare = (1.0-fm)*(1.0-fm);
+      diffuseColor.rgb *= 0.9 + (0.07*bun + 0.1*fibs)*(1.0-fm);
+      // surface relief: the fat lobules bulge like small cushions, the fibers make fine ripples under a smooth wet lining
+      float fine = mix(0.5, vn(vOP*22.0), fk);
+      bumpH = fm*(0.8*dome + 0.2*dom2) + bare*(0.16*bun + 0.3*fibs + 0.08*fine + 0.12*nz);
+      bumpK = mix(0.022, 0.1, fm);
+      roughMod = mix(0.85 + 0.35*fine, 0.6, fm);
       if(!gl_FrontFacing){ diffuseColor.rgb = vec3(0.62,0.2,0.18)*(0.45+0.55*ao)*(0.85+0.3*nz);   // endocardium with trabeculae
         float tr = 0.5+0.5*sin(dot(vOP, vec3(2.0,9.0,3.0)) + 4.0*vn(vOP*2.5)); bumpH = tr*0.7 + 0.3*fine; bumpK = 0.06; diffuseColor.rgb *= 0.8 + 0.3*tr; }
       // infarct territory: pale, mottled, dusky edge
@@ -193,7 +211,7 @@ export async function init(stage, onProgress) {
   renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, stencil:true, powerPreference:'high-performance'});
   if (!renderer.getContext()) throw new Error('WebGL is not available in this browser');
   renderer.debug.onShaderError = (gl, prog, vs, fs) => { const log = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || ''); emit('error', 'Graphics shader failed: ' + log.slice(0, 300)); };
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=626').then(m => m.tune(renderer, redraw)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=641').then(m => m.tune(renderer, redraw)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   renderer.localClippingEnabled = true;
   stage.prepend(renderer.domElement);
@@ -246,7 +264,7 @@ export async function init(stage, onProgress) {
 
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=626')).unpackMesh('heart.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=641')).unpackMesh('heart.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   // 1) the raw .bin (GitHub Pages, local); only trusted if it is exactly the expected size
   try {
     const res = await fetch('heart.bin?v=3');
