@@ -9,6 +9,20 @@ page and sign-in instead of Cloudflare Access.
   `src/index.js` adds `sync.js` to each simulator page, so the simulators need no changes. What is saved: `SAVED` in both files.
 - Organizations (schools, workplaces) have a name, seats and a last day of access, all set on the people page. `ended()` in
   `src/index.js` keeps their people out after that day; nothing is erased. Only an empty organization can be removed.
+- Classes (`src/classes.js`, pages `classes`, `quiz`, `results`, `builder` in `../welcome/`, shared `cls.js` and `class.css`):
+  an organization is one class. An instructor (set on the people page; admins count for every organization) builds modules for
+  it: ordered steps that open a school case, a simulator, one simulator case, or a quiz of 10, 20 or 30 questions from a
+  simulator's `qx.js`. Everyone in the organization sees its modules on the Classes page.
+  - A step opens with `work=<module>.<step>` in its address. For simulator and case pages `src/index.js` then adds
+    `../welcome/track.js`, which counts time in use (pauses after 2 idle minutes) and reports it to `POST /api/step`.
+    `../school/case.js` and `quiz.js` call `ANATOMY_STEP.done()` with the score and the first answer to each question.
+    Only the first finish of a step is kept. With `preview=1` ("Preview as a learner") nothing is sent.
+  - Only work done through a module is recorded. Instructors never see practice outside modules. This is written in
+    `../privacy.html`; keep the two in step.
+  - Quizzes are scored in the browser (the questions are in the page), so they suit practice and coursework, not graded exams.
+    Everyone in a module gets the same questions (`quizSet` in `cls.js`); the first quiz shows no answers, the last quiz
+    asks the same questions and explains them. Answers are stored by position in `qx.js`, so reordering a question bank
+    would mislabel old answers on the results page: add new questions at the end.
 - `migrations/` is the database (Cloudflare D1). The first admin is added by hand in the D1 console:
   `INSERT INTO user (id, email, createdAt, updatedAt, role) VALUES ('<any id>', '<email in lower case>', '<ISO time>', '<ISO time>', 'admin');`
 - `AUTH_SECRET` (at least 32 random characters) is a Worker secret. Changing it signs everyone out.

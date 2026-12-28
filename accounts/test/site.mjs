@@ -115,6 +115,59 @@ await org({ id: north, name: 'North College', seats: 2 }, 'PATCH');
 const nurse2 = await login('nurse@example.edu'); ok((await req('/heart/index.html', { headers: { cookie: nurse2, accept: 'text/html' } })).status !== 302, 'extending lets them back in');
 await people({ id: s1, orgId: null }, 'PATCH'); ok((await org({ id: south }, 'DELETE')).status === 200, 'an empty organization can be removed');
 
+// ---------- 3c. classes: modules, steps, results ----------
+const mod = (c, b, m = 'POST') => post('/api/modules', b, { cookie: c }, m), step = (c, b, h = {}) => post('/api/step', b, { cookie: c, ...h });
+const got = async (p, c) => { const r = await req(p, { headers: { cookie: c } }); return r.status === 200 ? r.json() : r.status; };
+const ca = (await (await org({ name: 'Class A' })).json()).id, cb = (await (await org({ name: 'Class B' })).json()).id;
+await people({ emails: ['la@example.edu', 'lb@example.edu', 'ta@example.edu'], orgId: ca }); await people({ emails: ['tb@example.edu', 'lz@example.edu'], orgId: cb });
+const idOf = async e => (await all()).people.find(p => p.email === e).id;
+ok((await post('/api/people', { id: await idOf('ta@example.edu'), instructor: true }, { cookie: nurse2 }, 'PATCH')).status === 403, 'a member cannot make an instructor');
+for (const e of ['ta@example.edu', 'tb@example.edu']) await people({ id: await idOf(e), instructor: true }, 'PATCH');
+const la = await login('la@example.edu'), ta = await login('ta@example.edu'), tb = await login('tb@example.edu'), lz = await login('lz@example.edu');
+for (const [m, pth] of [['GET', '/api/modules'], ['POST', '/api/modules'], ['PATCH', '/api/modules'], ['DELETE', '/api/modules'], ['GET', '/api/results']])
+  ok((await req(pth, { method: m, headers: { ...J, cookie: la }, body: m === 'GET' ? undefined : '{}' })).status === 403, `a learner cannot ${m} ${pth}`);
+ok((await req('/api/classes')).status === 401 && (await post('/api/step', { work: 'a.b' })).status === 401, 'signed out: no modules, nothing recorded');
+ok((await (await req('/api/me', { headers: { cookie: ta } })).json()).staff === true && (await (await req('/api/me', { headers: { cookie: la } })).json()).staff === false, 'the account knows who teaches');
+const steps0 = [{ kind: 'quiz', ref: 'heart', name: 'First quiz', set: 'first', n: 10 }, { kind: 'case', ref: 'tamponade', name: 'Breathless and faint', mins: 15 }, { kind: 'sim', ref: 'heart', name: 'Explore the heart' }, { kind: 'simcase', ref: 'heart:septic', name: 'Septic shock' }, { kind: 'quiz', ref: 'heart', name: 'Last quiz', set: 'last', n: 10 }];
+const base = { name: ' Shock ', category: 'Heart', goal: 'Tell the types apart', dueOn: '2099-01-01', steps: steps0 };
+for (const [why, b] of [['no name', { ...base, name: '' }], ['unknown category', { ...base, category: 'Magic' }], ['due before it opens', { ...base, opensOn: '2099-02-01' }], ['unknown kind', { ...base, steps: [{ kind: 'link', ref: 'heart', name: 'x' }] }],
+  ['a path as a step', { ...base, steps: [{ kind: 'sim', ref: '../accounts', name: 'x' }] }], ['an address as a step', { ...base, steps: [{ kind: 'simcase', ref: 'heart:x/../../y', name: 'x' }] }], ['15 questions', { ...base, steps: [{ ...steps0[0], n: 15 }] }],
+  ['41 steps', { ...base, steps: Array(41).fill(steps0[2]) }], ['a step with no name', { ...base, steps: [{ kind: 'sim', ref: 'heart', name: ' ' }] }]]) ok((await mod(ta, b)).status === 400, 'module refused: ' + why);
+const made = await (await mod(ta, { ...base, org: cb })).json(), M = made.id, S = made.steps.map(x => x.id);
+ok(M && S.length === 5 && new Set(S).size === 5, 'an instructor builds a module');
+ok((await got('/api/modules', tb)).modules.length === 0 && (await got('/api/modules', ta)).modules[0].name === 'Shock', 'it lands in the instructor\'s own class, whatever class the request names');
+ok((await got('/api/classes', la)).modules[0].steps.length === 5 && (await got('/api/classes', lz)).modules.length === 0, 'learners see the modules of their own class only');
+ok(await got('/api/classes?module=' + M, la) === 404 && await got('/api/classes?module=' + M, tb) === 404 && (await got('/api/classes?module=' + M, ta)).preview === true, 'only its instructors can preview a module');
+ok((await mod(tb, { ...base, id: M }, 'PATCH')).status === 404 && (await mod(tb, { id: M }, 'DELETE')).status === 404, 'another class\'s instructor cannot change or remove it');
+ok((await got(`/api/results?org=${ca}&module=${M}`, tb)).modules.length === 0, 'or see its results');
+const W = `${M}.${S[0]}`;
+ok((await step(la, { work: W, start: true })).status === 200 && (await step(la, { work: W, seconds: 30 })).status === 200, 'time on a step is recorded');
+ok(sql(`SELECT seconds FROM stepwork WHERE stepId = '${S[0]}'`)[0].seconds <= 8, 'time cannot add up faster than the clock');
+for (const [why, b, c, want] of [['a huge time', { work: W, seconds: 4000 }, la, 400], ['a score above the total', { work: W, done: true, score: 11, total: 10 }, la, 400], ['an unknown step', { work: M + '.nope' }, la, 404],
+  ['an unknown module', { work: 'nope.' + S[0] }, la, 404], ['someone from another class', { work: W, seconds: 5 }, lz, 403], ['a huge detail', { work: W, done: true, score: 1, total: 1, detail: { a: 'x'.repeat(7000) } }, la, 413]])
+  ok((await step(c, b)).status === want, 'step refused: ' + why);
+ok((await step(la, { work: W, seconds: 1 }, { origin: 'https://evil.example' })).status === 403, 'other websites cannot record steps');
+await step(la, { work: W, done: true, score: 7, total: 10, detail: { a: [[0, 0, 5], [1, 2, 9]] } }); await step(la, { work: W, done: true, score: 10, total: 10, detail: { a: [] } });
+let res = await got(`/api/results?module=${M}`, ta), row = res.people.find(p => p.email === 'la@example.edu');
+ok(row.work[S[0]].score === 7 && row.work[S[0]].detail.a.length === 2 && row.work[S[0]].tries === 1, 'the first finished score is the one that is kept');
+ok(res.people.map(p => p.email).join() === 'la@example.edu,lb@example.edu', 'results list the learners of the class, not its instructor');
+ok((await got('/api/classes', la)).work[0].score === 7 && !(await got('/api/classes', lz)).work.length, 'learners get their own work only');
+ok((await got(`/api/results?org=${ca}&module=${M}`, admin)).people.length === 2 && (await got('/api/results', admin)).modules.length === 0, 'an admin can open any class');
+await mod(ta, { ...base, id: M, opensOn: '2098-01-01' }, 'PATCH');
+ok((await step(la, { work: `${M}.${(await got('/api/modules', ta)).modules[0].steps[0].id}`, seconds: 1 })).status === 403, 'nothing is recorded before a module opens');
+ok(!sql(`SELECT 1 FROM stepwork WHERE moduleId = '${M}'`).length, 'taking a step out of a module removes the work on it');   // the edit above sent new steps without ids
+res = await got('/api/modules', ta); const S2 = res.modules[0].steps.map(x => x.id);
+await mod(ta, { ...base, id: M, steps: res.modules[0].steps }, 'PATCH'); await step(la, { work: `${M}.${S2[1]}`, start: true });
+ok((await got('/api/modules', ta)).modules[0].steps.map(x => x.id).join() === S2.join() && sql(`SELECT 1 FROM stepwork WHERE moduleId = '${M}'`).length === 1, 'saving a module again keeps its steps and their work');
+for (const [who, c, want] of [['a learner', la, 302], ['an instructor', ta, 200], ['an admin', admin, 200]]) for (const pg of ['results', 'builder'])
+  { const r = await req('/welcome/' + pg, { headers: { cookie: c, accept: 'text/html' } }); ok(r.status === want && (want !== 302 || r.headers.get('location') === '/welcome/classes'), `${who} asking for the ${pg} page gets ${want}`); }
+const withWork = await (await req(`/heart/?case=septic&work=${M}.${S2[3]}`, { headers: { cookie: la, accept: 'text/html' } })).text(), plain = await (await req('/heart/?case=septic', { headers: { cookie: la, accept: 'text/html' } })).text();
+ok(withWork.includes('/welcome/track.js') && !plain.includes('track.js') && !(await (await req('/heart/?work="><script>', { headers: { cookie: la, accept: 'text/html' } })).text()).includes('track.js'), 'only a page opened as a class step counts time');
+await people({ id: await idOf('la@example.edu') }, 'DELETE'); ok(!sql(`SELECT 1 FROM stepwork WHERE moduleId = '${M}'`).length, 'removing a person removes their class work');
+const lb = await login('lb@example.edu'); await step(lb, { work: `${M}.${S2[2]}`, start: true });
+ok((await mod(ta, { id: M }, 'DELETE')).status === 200 && !sql('SELECT 1 FROM stepwork UNION SELECT 1 FROM module').length, 'removing a module removes the work on it');
+const M2 = (await (await mod(ta, { ...base, name: 'Shock', steps: [steps0[0], steps0[2], steps0[4]] })).json()).id;
+
 // ---------- 4. saving ----------
 ok((await put(nurse2, { key: 'evil', value: '1', base: 0 })).status === 400, 'unknown items refused');
 ok((await put(nurse2, { key: 'qzN', value: 'x'.repeat(900001), base: 0 })).status === 413, 'huge items refused');
@@ -139,7 +192,7 @@ await enter(A, 'student@example.edu', '/progress.html');
 ok(new URL(A.url()).pathname.startsWith('/progress'), 'sign-in leads to the page that was asked for');
 ok((await A.textContent('#kept')) === 'Saved to your account.', 'progress page says where progress is saved');
 await enter(P, 'student@example.edu'); await snap(P, 'sim-home-phone');
-ok(await P.locator('nav[aria-label=Account] a').count() === 1, 'member sees Account but not People');
+ok((await P.locator('nav[aria-label=Account] a').allTextContents()).join() === 'Classes,Account', 'member sees Classes and Account but not People');
 const set = (p, k, v) => p.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [k, v]);
 const get = (p, k) => p.evaluate(k => JSON.parse(localStorage.getItem(k)), k);
 await set(A, 'examx:heart', { s: { q1: [1, 0, 0] }, m: { q1: 'T' }, h: [{ d: 1, n: 1, c: 1 }] }); ok(await A.evaluate(() => ANATOMY_SYNC()), 'computer saves');
@@ -161,7 +214,7 @@ ok((await A.goto(B + '/heart/')).url().includes('/welcome/'), 'and the simulator
 await P.reload(); ok((await get(P, 'examx:heart')).s.last, 'the last answers before sign-out were saved');
 await enter(A, 'admin@example.com'); ok(await get(A, 'examx:heart') === null, 'the next person does not get them');
 await A.goto(B + '/welcome/people'); await A.waitForSelector('#list li');
-await A.click('#new'); await A.fill('#oname', 'Lakeside Nursing School'); await A.fill('#oseats', '40'); await A.fill('#oends', '2027-06-30'); await snap(A, 'org-form'); await A.click('#org .go'); await A.waitForSelector('#org', { state: 'hidden' });
+await A.click('#new'); await A.fill('#oname', 'Lakeside Nursing School'); await A.fill('#oseats', '40'); await A.fill('#oends', '2027-06-30'); await snap(A, 'org-form'); await A.click('#org .go'); await A.waitForSelector('#org', { state: 'hidden' }); await A.waitForFunction(() => document.querySelector('#to option:checked')?.textContent === 'Lakeside Nursing School');
 ok(/0 of 40 seats used. Access until Jun 30, 2027/.test(await A.textContent('#orglist')), 'people page adds an organization, with the right last day');
 ok((await A.locator('#to option:checked').textContent()) === 'Lakeside Nursing School', 'and picks it for adding people');
 await A.fill('#emails', 'Dr Lee <lee@example.edu>; kim@example.edu\nadmin@example.com'); await A.click('#add .go'); await A.waitForSelector('#said:visible');
@@ -170,6 +223,31 @@ await A.selectOption('#only', { label: 'Lakeside Nursing School' }); ok((await A
 await A.setViewportSize({ width: 390, height: 844 }); ok(await A.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'people page fits a phone'); await snap(A, 'people-phone');
 const li = A.locator('#list li', { hasText: 'student@example.edu' }); await li.locator('.danger').click(); await li.locator('.danger').click(); await A.waitForFunction(() => !document.querySelector('#list').textContent.includes('student@'));
 await P.goto(B + '/heart/'); ok(P.url().includes('/welcome/'), 'removed on the people page: the phone is signed out');
+// classes in a real browser: an instructor builds and previews, a learner takes the quiz, results show it
+const T = await device(), L = await device({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+await enter(T, 'ta@example.edu'); await T.goto(B + '/welcome/builder'); await T.waitForSelector('#list li'); await snap(T, 'class-builder-list');
+await T.click('#acts a'); await T.waitForSelector('#found li'); await T.fill('#name', 'Rhythms'); await T.selectOption('#category', 'Heart');
+await T.fill('#find', 'quiz'); await T.click('#found li button'); await T.fill('#find', 'tamponade'); await T.click('#kinds button:nth-child(2)'); await T.click('#found li button');
+await T.locator('#steps li').first().locator('select').nth(1).selectOption('30'); await snap(T, 'class-builder');
+await T.click('#preview'); await T.waitForURL(/classes\?preview=/); await T.waitForSelector('.steps a');
+ok((await T.textContent('.steps')).includes('30 questions') && !(await T.locator('#prev').isHidden()), '"Preview as a learner" saves the module and shows it, with 30 questions'); await snap(T, 'class-preview');
+await T.click('.steps a'); await T.waitForSelector('#card button.go'); await T.click('#card button.go'); await T.waitForSelector('.opt'); await T.click('.opt'); await T.click('.row .go'); await T.waitForSelector('.opt');
+ok(!sql("SELECT 1 FROM stepwork s JOIN module m ON m.id = s.moduleId WHERE m.name = 'Rhythms'").length, 'a preview records nothing');
+await enter(L, 'lb@example.edu'); await L.goto(B + '/welcome/classes'); await L.waitForSelector('.steps a'); await snap(L, 'class-modules-phone');
+ok(await L.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'modules page fits a phone');
+await L.click('#next a'); await L.waitForSelector('#card button.go'); await L.click('#card button.go');
+for (let i = 0; i < 10; i++) { await L.waitForSelector('.opt:enabled'); if (i === 3) await snap(L, 'class-quiz-phone'); await L.locator('.opt').nth(i % 4).click(); await L.click('.row .go'); }
+await L.waitForFunction(() => /^Saved/.test(document.querySelector('#card [role=status]')?.textContent || '')); await snap(L, 'class-quiz-end-phone');
+const quizRow = sql(`SELECT score, total, detail FROM stepwork WHERE moduleId = '${M2}' AND finishedAt IS NOT NULL`)[0];
+ok(quizRow && quizRow.total === 10 && JSON.parse(quizRow.detail).a.length === 10 && (await L.textContent('.score')).includes(`${quizRow.score} of 10`), 'a learner finishes a 10-question quiz and the score is saved');
+await T.goto(B + '/welcome/results?module=' + M2); await T.waitForSelector('a.mail'); await snap(T, 'class-results');
+ok((await T.getAttribute('a.mail', 'href')) === 'mailto:lb@example.edu' && /^mailto:\?bcc=lb%40example\.edu&subject=/.test(await T.getAttribute('a.go[href^="mailto:"]', 'href')), 'each learner\'s email is a button that emails them, and the reminder goes to those not finished');
+ok(/1 of 1 finished/.test(await T.textContent('.list li')), 'results show who finished each step');
+const [sheet] = await Promise.all([T.waitForEvent('download'), T.click('#acts button')]);
+ok(/^.Email,Steps finished/.test(fs.readFileSync(await sheet.path(), 'utf8')) && sheet.suggestedFilename() === 'Shock-results.csv', 'the spreadsheet downloads');
+await T.click('.list a'); await T.waitForSelector('.split'); ok((await T.textContent('.card')).includes('got it right the first time'), 'the report for one step names the most missed question'); await snap(T, 'class-step-report');
+await T.setViewportSize({ width: 390, height: 844 }); for (const pg of ['results?module=' + M2, 'builder?new=1', 'classes'])
+  { await T.goto(B + '/welcome/' + pg); await T.waitForSelector('.lead, #found li, .steps, #none:not([hidden])'); ok(await T.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${pg.split('?')[0]} page fits a phone`); await snap(T, 'class-' + pg.split('?')[0] + '-phone'); }
 ok(!errors.length, 'no page errors ' + errors.slice(0, 3));
 await br.close();
 console.log(`${n - bad} of ${n} passed`); process.exit(bad ? 1 : 0);

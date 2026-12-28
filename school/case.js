@@ -143,6 +143,7 @@
     reel.forEach(clearTimeout); $('#frame').src = 'about:blank';
     const rows = C.steps.map((s, i) => ({s, r: log[i] || {}})), qs = rows.filter(x => x.r.picks?.length);   // a question can be skipped with the lessons
     const first = qs.filter(x => x.r.picks[0] === x.s.answer).length, total = rows.reduce((a, x) => a + (x.r.time || 0), 0);
+    const T = window.ANATOMY_STEP, sent = el('p', {class: 'small', role: 'status'}, !T ? 'This sample does not save or send anything. In a real class, only your instructor would see your results.' : T.preview ? 'Preview: nothing was saved.' : 'Saving your results…');
     const line = (x, i) => { const ok = x.r.picks[0] === x.s.answer;
       return el('li', {class: ok ? 'ok' : 'no'}, el('h3', {}, `${i + 1}. ${x.s.q}`),
         el('p', {class: 'mark'}, ok ? 'Right the first time' : `Right on try ${x.r.picks.length}`, ` · ${clock(x.r.time || 0)}`),
@@ -157,12 +158,15 @@
       el('p', {class: 'score'}, el('b', {}, `${first} of ${qs.length}`), ` right the first time, in ${clock(total)}`),
       el('div', {class: 'two'},
         el('section', {}, el('h2', {}, 'Your answers'), el('ol', {}, ...qs.map(line))),
-        el('section', {class: 'teach'}, el('h2', {}, 'What your instructor would see'), topics,
+        el('section', {class: 'teach'}, el('h2', {}, T ? 'What your instructor sees' : 'What your instructor would see'), topics,
           el('p', {}, el('b', {}, 'Time on the lessons: '), clock(rows.filter(x => x.s.kind === 'lesson').reduce((a, x) => a + (x.r.time || 0), 0))),
           ...rows.filter(x => x.s.kind === 'look').map(checked),
-          el('p', {class: 'small'}, 'This sample does not save or send anything. In a real class, only your instructor would see your results.'))),
+          sent)),
       el('section', {class: 'again'}, el('h2', {}, 'Go over it again in 3D'), el('ul', {}, ...C.again.map(([n, h]) => el('li', {}, el('a', {href: h}, n))))),
-      el('button', {class: 'go', on: {click: () => location.reload()}}, 'Play it again')));
+      el('div', {class: 'ends'}, T ? el('a', {class: 'go', href: T.back}, 'Back to modules') : null, el('button', {class: T ? 'go quiet' : 'go', on: {click: () => location.reload()}}, 'Play it again'))));
+    // opened as a step of a class module (welcome/track.js): the first answers and times go to the instructor, once
+    if (T && !T.preview) T.done({score: first, total: qs.length, detail: {q: qs.map(x => [asks.indexOf(x.s), x.r.picks[0], x.r.picks.length, x.r.time || 0]), lessons: rows.filter(x => x.s.kind === 'lesson').reduce((a, x) => a + (x.r.time || 0), 0)}})
+      .then(ok => { sent.textContent = ok ? 'Saved. Your instructor sees the first time you finish this case; playing it again is practice.' : 'Your results could not be saved. Check your internet and play the case again.'; });
     $('#sim').hidden = $('#side').hidden = true; report.hidden = false; document.body.classList.add('done'); report.focus({preventScroll: true}); scrollTo(0, 0);
   }
 

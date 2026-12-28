@@ -1,7 +1,9 @@
 // Anatomy+ with accounts. Every request comes here first: signed-out people get the welcome page and the legal pages,
-// signed-in people get the simulators, admins also get the people page.
+// signed-in people get the simulators and their class modules, instructors also get results and the module builder,
+// admins also get the people page.
 import { env, waitUntil } from 'cloudflare:workers';
 import { auth, keyed } from './auth.js';
+import { classes, isStaff } from './classes.js';
 
 // Exact addresses that need no sign-in. Keep this a list of exact names, never a "starts with" test.
 const OPEN = new Set([
@@ -14,6 +16,7 @@ const SAVED = /^(examx:[\w-]{1,40}(:opt)?|qzStats|qzPos|qzN|simOrder|simFavs|mix
 const MAX_VALUE = 900_000, MAX_KEYS = 300, MAX_ADD = 500;
 const EMAIL = /^[^\s@<>"',;:\\()[\]]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)+$/;
 const HOUR = 3600_000;
+const WORK = /^[a-z0-9]{1,16}\.[a-z0-9]{1,16}$/;   // module id, a dot, step id
 
 const json = (data, status = 200, headers = {}) => Response.json(data, { status, headers: { 'cache-control': 'no-store', ...headers } });
 const say = (error, status) => json({ error }, status);
@@ -52,6 +55,7 @@ async function handle(request) {
     return go(path === '/' ? '/welcome/' : '/welcome/?next=' + encodeURIComponent(path + url.search));
   }
   if (/^\/welcome\/people(\.html)?\/?$/.test(path) && me.role !== 'admin') return go('/');
+  if (/^\/welcome\/(results|builder)(\.html)?\/?$/.test(path) && !await isStaff(me)) return go('/welcome/classes');
   return page(request, me);
 }
 
@@ -82,7 +86,9 @@ async function page(request, me) {
   if (!res.body || res.status !== 200 || (own && !/\/account(\.html)?$/.test(new URL(request.url).pathname))) return res;
   const { rev } = await env.DB.prepare('SELECT COALESCE(MAX(rev), 0) AS rev FROM progress WHERE userId = ?').bind(me.id).first();
   res.headers.delete('etag'); res.headers.delete('content-length');
-  const tag = `<script src="/welcome/sync.js?v=1" data-u="${encodeURIComponent(me.id)}" data-rev="${rev}" data-role="${me.role === 'admin' ? 'admin' : 'member'}"></script>`;
+  // a page opened as a step of a class module also gets the script that counts time on it (see welcome/track.js)
+  const tag = `<script src="/welcome/sync.js?v=2" data-u="${encodeURIComponent(me.id)}" data-rev="${rev}" data-role="${me.role === 'admin' ? 'admin' : 'member'}"></script>`
+    + (!own && WORK.test(new URL(request.url).searchParams.get('work') || '') ? '<script src="/welcome/track.js?v=1"></script>' : '');
   return new Response(addToHead(res.body, tag), res);
 }
 
@@ -201,7 +207,7 @@ async function api(request, url, path) {
     case 'GET /api/me': {
       // the only place a session is extended, so people who keep using the site stay signed in
       const s = await auth().api.getSession({ headers: request.headers, asResponse: true });
-      const res = json({ email: me.email, role: me.role });
+      const res = json({ email: me.email, role: me.role, staff: await isStaff(me) });
       for (const c of s.headers.getSetCookie()) res.headers.append('set-cookie', c);
       return res;
     }
@@ -216,18 +222,20 @@ async function api(request, url, path) {
     }
     case 'PUT /api/progress': return save(me, body);
   }
+  const cls = await classes(route, me, body, url);
+  if (cls) return cls;
   if (/ \/api\/(people|orgs)$/.test(route)) {
     if (me.role !== 'admin') return say('Only admins can do this.', 403);
     switch (route) {
       case 'GET /api/people': {
         const [people, orgs] = await env.DB.batch([
-          env.DB.prepare('SELECT id, email, role, orgId, createdAt, lastSignIn FROM user ORDER BY email'),
+          env.DB.prepare('SELECT id, email, role, orgId, instructor, createdAt, lastSignIn FROM user ORDER BY email'),
           env.DB.prepare('SELECT id, name, seats, endsOn FROM organization ORDER BY name'),
         ]);
         return json({ me: me.id, people: people.results, orgs: orgs.results });
       }
       case 'POST /api/people': return add(body);
-      case 'PATCH /api/people': return 'orgId' in body ? move(body) : setRole(me, body);
+      case 'PATCH /api/people': return 'orgId' in body ? move(body) : 'instructor' in body ? setInstructor(body) : setRole(me, body);
       case 'DELETE /api/people':
         if (typeof body.id !== 'string') return say('Not allowed.', 400);
         if (body.id === me.id) return say('You cannot remove yourself. Ask another admin.', 409);
@@ -312,11 +320,22 @@ async function saveOrg({ id, name, seats = null, endsOn = null }, isNew) {
   return json({ id });
 }
 
-/** Only an empty organization can be removed, so nobody loses progress or keeps access by accident. */
+/** Only an empty organization can be removed, so nobody loses progress or keeps access by accident. Its modules go with it. */
 async function removeOrg({ id }) {
   if (typeof id !== 'string') return say('Not allowed.', 400);
-  const r = await env.DB.prepare('DELETE FROM organization WHERE id = ?1 AND NOT EXISTS (SELECT 1 FROM user WHERE orgId = ?1)').bind(id).run();
+  const [, , r] = await env.DB.batch([
+    env.DB.prepare('DELETE FROM stepwork WHERE moduleId IN (SELECT id FROM module WHERE orgId = ?1) AND NOT EXISTS (SELECT 1 FROM user WHERE orgId = ?1)').bind(id),
+    env.DB.prepare('DELETE FROM module WHERE orgId = ?1 AND NOT EXISTS (SELECT 1 FROM user WHERE orgId = ?1)').bind(id),
+    env.DB.prepare('DELETE FROM organization WHERE id = ?1 AND NOT EXISTS (SELECT 1 FROM user WHERE orgId = ?1)').bind(id),
+  ]);
   return r.meta.changes ? json({ ok: true }) : say('It still has people. Move or remove them first, or set a last day to stop their access.', 409);
+}
+
+/** Instructors build modules and see results for their own organization. */
+async function setInstructor({ id, instructor }) {
+  if (typeof id !== 'string' || typeof instructor !== 'boolean') return say('Not allowed.', 400);
+  const r = await env.DB.prepare('UPDATE user SET instructor = ? WHERE id = ?').bind(instructor ? 1 : 0, id).run();
+  return r.meta.changes ? json({ ok: true }) : say('Not found.', 404);
 }
 
 async function setRole(me, { id, role }) {
@@ -332,6 +351,7 @@ async function remove(id) {
   if (!u) return;
   await env.DB.batch([
     env.DB.prepare('DELETE FROM progress WHERE userId = ?').bind(id),
+    env.DB.prepare('DELETE FROM stepwork WHERE userId = ?').bind(id),
     env.DB.prepare('DELETE FROM session WHERE userId = ?').bind(id),
     env.DB.prepare('DELETE FROM account WHERE userId = ?').bind(id),
     env.DB.prepare('DELETE FROM verification WHERE identifier = ?').bind('sign-in-otp-' + u.email),
