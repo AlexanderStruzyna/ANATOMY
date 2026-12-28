@@ -19,6 +19,10 @@
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, u) => a + (b - a) * u;
   const ease = u => (u = clamp(u), u * u * (3 - 2 * u));
+  // pictures of organs, taken from the simulators' own 3D models by tools/art, loaded when a scene first asks for one
+  const ART = {}, TINT = new Map(), ROOT = (() => { const e = document.currentScript; return new URL(/\/(blood|brain-sim|digestive|endocrine|heart|lungs|musculoskeletal|nervous-system|renal|reproductive|senses|surgery|vascular|whole|institution)\/[^/]*$/.test(e && e.src || '') ? '../' : './', e && e.src || location.href).href; })();
+  const artPic = n => { let i = ART[n]; if (!i) { i = ART[n] = new Image(); i.decoding = 'async'; i.src = ROOT + 'art/' + n + '.webp?v=1'; } return i.complete && i.naturalWidth ? i : null; };
+  const artTint = (n, im, col) => { const k = n + col; let c = TINT.get(k); if (!c) { c = document.createElement('canvas'); c.width = im.naturalWidth >> 1; c.height = im.naturalHeight >> 1; const g = c.getContext('2d'); g.drawImage(im, 0, 0, c.width, c.height); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, c.width, c.height); if (TINT.size > 40) TINT.clear(); TINT.set(k, c); } return c; };
   function kit(ctx) {
     const G = {ctx, W, H, TAU, hash, clamp, lerp, ease, t: 0, step: 0, lab: true};
     // realistic look (shared switch in animlook.js): the helpers below add organelles that move, jostling lipids,
@@ -351,6 +355,35 @@
       if (al1 > .2 && !going) keep(P(r), key, o.top, r.lh); return r;
     }
     function keep(p, key, fixed, lh) { const u = {x0: p.x0, x1: p.x1, y0: p.y0, y1: p.y1, key, lh}; FIT.put.push(u); if (fixed) FIT.fixedNow.push(u); }
+    // The lifelike finish (tissuefx.js) lights the finished drawing as if it were real tissue. Words, curves and value boxes must
+    // stay crisp, so while a scene draws with the finish on they wait in a queue and are written on top afterwards (G.finish).
+    const LATER = []; G.fx = false;
+    const later = f => { const m = ctx.getTransform(), a = ctx.globalAlpha; LATER.push(() => { ctx.save(); ctx.setTransform(m); ctx.globalAlpha = a; f(); ctx.restore(); }); };
+    G.later = f => { if (G.fx && G._rw) later(() => { const rw = G._rw; G._rw = false; try { f(); } finally { G._rw = rw; } }); else f(); };
+    // Pictures of the real 3D organs (/art, and the heart's own set) already carry their light and surface. Where one is drawn, a small
+    // mask tells the finish to leave it as it is.
+    let art = null, artOn = false; { const di = ctx.drawImage; ctx.drawImage = function (im, ...a) {
+      if (G.fx && G._rw && im instanceof HTMLImageElement && this.globalAlpha > .3) {
+        const cw = ctx.canvas.width, ch = ctx.canvas.height, w = Math.max(2, cw >> 2), h = Math.max(2, ch >> 2);
+        if (!art) art = document.createElement('canvas'); if (art.width !== w || art.height !== h) { art.width = w; art.height = h; }
+        const g = art.getContext('2d'); if (!artOn) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); artOn = true; }
+        const m = ctx.getTransform(); g.setTransform(m.a * w / cw, m.b * h / ch, m.c * w / cw, m.d * h / ch, m.e * w / cw, m.f * h / ch); g.globalAlpha = this.globalAlpha; g.drawImage(im, ...a); }
+      return di.call(this, im, ...a); }; }
+    // G.art('kidney', x, y, w, {a, rot, sx, sy, tint, k}): the organ's picture centered on x, y and w wide. False while it is still loading, so a scene can
+    // draw its old shape instead. tint = [color, strength]: the color is laid over the organ only (pale, blue, inflamed).
+    G.art = (name, x, y, w, o = {}) => {
+      const im = artPic(name); if (!im) return false; const h = w * im.naturalHeight / im.naturalWidth;
+      ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.translate(x, y); if (o.rot) ctx.rotate(o.rot); ctx.scale((o.flip ? -1 : 1) * (o.sx ?? 1), o.sy ?? 1);
+      if (o.shadow !== false && !G.fx) { ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6; }
+      ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.shadowColor = 'transparent';
+      for (const [col, v, mode] of o.tint ? (Array.isArray(o.tint[0]) ? o.tint : [o.tint]) : []) if (v > .01) { const s = artTint(name, im, col); ctx.save(); ctx.globalAlpha *= Math.min(1, v); ctx.globalCompositeOperation = mode || 'source-over'; ctx.drawImage(s, -w / 2, -h / 2, w, h); ctx.restore(); }
+      ctx.restore(); return h;
+    };
+    { const nat = ctx.fillText; ctx.fillText = function (...a) { if (!(G.fx && G._rw)) return nat.apply(this, a); const {font, fillStyle, textAlign, textBaseline} = this; later(() => { Object.assign(ctx, {font, fillStyle, textAlign, textBaseline}); nat.apply(ctx, a); }); }; }
+    // call before G.done(): puts the finish on what has been drawn so far, then writes the waiting words
+    G.finish = box => {
+      const q = LATER.splice(0); if (G.fx) { const r = window.TissueFX && window.TissueFX.frame(ctx.canvas, box, artOn ? art : null); artOn = false; if (r) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'copy'; ctx.drawImage(r, 0, 0); ctx.restore(); } }
+      for (const f of q) try { f(); } catch (e) {} };
     // words a scene writes itself, straight onto the picture, are kept clear too
     { const ft = ctx.fillText; ctx.fillText = function (t, x, y, mw) {
       if (FIT.on && !FIT.hush && this.globalAlpha > .15 && String(t).length > 3 && ctx.getTransform) { const q = toPic(); if (q) { let w = this.measureText(t).width; if (mw != null) w = Math.min(w, mw); const fs = parseFloat((/([\d.]+)px/.exec(this.font) || [0, 14])[1]), al = this.textAlign, l = al === 'center' ? x - w / 2 : al === 'right' || al === 'end' ? x - w : x, b = this.textBaseline === 'middle' ? y + fs / 2 : y + fs * .2;
@@ -464,6 +497,7 @@
     };
     G.wave = (x, y, w, h, fn, col = '#5fe08a', lw = 2.5, a = 1) => { ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); for (let i = 0; i <= 120; i++) { const u = i / 120, v = fn(u); i ? ctx.lineTo(x + u * w, y - v * h) : ctx.moveTo(x + u * w, y - v * h); } ctx.stroke(); ctx.restore(); };
     G.bar = (x, y, w, h, v, col, lab) => { ctx.save(); ctx.fillStyle = 'rgba(8,14,20,.8)'; ctx.fillRect(x, y, w, h); ctx.fillStyle = col; ctx.fillRect(x, y + h * (1 - clamp(v)), w, h * clamp(v)); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.strokeRect(x, y, w, h); ctx.restore(); G.taken(x, y, w, h); if (lab) G.text(x + w / 2, y + h + 14, lab, {fs: 12}); };
+    for (const k of ['readout', 'wave', 'bar']) { const f = G[k]; G[k] = (...a) => { if (k === 'readout' && G.rows) { G.rows.push(...a[3].map(r => [].concat(r))); if (G.clean) return; } G.later(() => f(...a)); }; }   // flat screens and curves, never lit like tissue
     return G;
   }
 
@@ -591,12 +625,12 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#05090d'; ctx.fillRect(0, 0, cw, ch);
     const s = Math.min(cw / W, ch / H); ctx.setTransform(s, 0, 0, s, (cw - W * s) / 2, (ch - H * s) / 2);
     { const css = s / (window.devicePixelRatio || 1); G.ts = css < .66 ? Math.min(1.75, .66 / css) : 1; }
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); G.fx = !!(window.TissueFX && window.TissueFX.on); G.clean = !!window.CellView.clean; G.rows = [];
     G.scene = cur.id; G.begin(cur.id + step + (txOn ? 't' : '') + G.ts.toFixed(2)); G.t = t; G.step = step; G.on = i => i < 0 ? 1 : ease(sv[i] ?? 0); G.only = i => ease(sv[i] ?? 0) * (1 - ease(sv[i + 1] ?? 0)); G.tx = ease(txv); G.n = cur.steps.length;
     if (zr) G.taken(...zr);
-    G._rw = true; try { cur.draw(G); } catch (e) { console.warn('cellview', cur.id, e); } G._rw = false; G.done();
-    try { G.post(); } catch (e) {}
-    ctx.restore();
+    G._rw = true; try { cur.draw(G); } catch (e) { console.warn('cellview', cur.id, e); } G._rw = false;
+    if (G.fx) { ctx.restore(); ctx.save(); G.finish({x: (cw - W * s) / 2, y: (ch - H * s) / 2, w: W * s, h: H * s}); } else try { G.post(); } catch (e) {}
+    G.done(); ctx.restore();
   }
   function drag() {
     const hd = pan.querySelector('.hd'), grip = pan.querySelector('.grip');
@@ -641,7 +675,8 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     size(); loop(); pan.querySelector('.nx').focus({preventScroll: true});
   }
   function close() { pan?.classList.remove('on'); cancelAnimationFrame(raf); play = false; }
-  window.CellView = {open, close, scenes, suggest, kit};
+  window.CellView = {open, close, scenes, suggest, kit, clean: false, art: artPic,   // clean: the values are left out of the picture (a page that writes them beside it reads words())
+    words: () => cur ? {title: cur.steps[step] ? cur.steps[step].t : cur.title, rows: G && G.rows || []} : null};
 
   // study-dock / heart study-row button
   function addDockBtn() {

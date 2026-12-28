@@ -116,7 +116,7 @@
     c.restore();
   }
   // a bedside monitor with scrolling traces
-  function monitor(G, x, y, w, h, v) {
+  function monitor(G, x, y, w, h, v) { if (G.fx && G._rw) return G.later(() => monitor(G, x, y, w, h, v));
     const fk0 = G.fk, rw = G._rw; G.fk = 1; G._rw = false;   // the monitor stays a flat screen   // the monitor sizes its own numbers from its box
     const c = G.ctx; c.save(); c.fillStyle = '#05080b'; c.strokeStyle = '#3a4a58'; c.lineWidth = 3; c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, 10) : c.rect(x, y, w, h); c.fill(); c.stroke();
     const tw = w * .62, row = h / 4, hr = Math.max(1, v.hr ?? 80), rr = v.rr || 14;
@@ -336,7 +336,7 @@ html.cwsplit.cwpt #cwpan{bottom:auto!important}html.cwsplit.cwpt #cwpan .cww,htm
 html.cwsplit.cwpt aside{position:fixed!important;left:0!important;right:0!important;top:calc(var(--cwtop) + var(--cwhd,84px))!important;bottom:0!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;z-index:9994!important;overflow-y:auto!important;background:#0a0f15;transform:none!important;display:block!important}
 html.cwsplit body{overflow:hidden}`;
 
-  let pan, cv, ctx, G, cur = null, step = 0, t0 = 0, stepT0 = 0, prev = null, prevT0 = 0, fadeT = 1, play = false, playT = 0, raf = 0, tPrev = 0, syncTimer = 0;
+  let pan, cv, ctx, G, cur = null, step = 0, t0 = 0, stepT0 = 0, prev = null, fadeT = 1, play = false, playT = 0, raf = 0, tPrev = 0, syncTimer = 0;
   let follow = store('follow') !== '0';
   function build() {
     if (pan) return;
@@ -357,7 +357,7 @@ html.cwsplit body{overflow:hidden}`;
     G.fk = 1; const tx0 = G.text, lb0 = G.label, rd0 = G.readout;
     G.text = (x, y, s, o = {}) => tx0(x, y, s, G.fk === 1 || o.raw ? o : Object.assign({}, o, {k: G.fk}));
     G.label = (x, y, s, tx, ty, o = {}) => lb0(x, y, s, tx, ty, G.fk === 1 ? o : Object.assign({}, o, {k: G.fk}));
-    G.readout = (x, y, w, lines, fs = 16) => { const k = G.fk; G.fk = 1;
+    G.readout = (x, y, w, lines, fs = 16) => { if (G.rows) G.rows.push(...lines.map(r => [].concat(r))); if (G.clean) return; const k = G.fk, keep = G.rows; G.rows = null; G.fk = 1;
       // the box grows with the words, moves left rather than off the edge, and long lines wrap
       try {
         const c = G.ctx, f = Math.round(fs * k), bw = w <= 420 ? Math.min(w * k, 430) : Math.min(w * k, 980); x = Math.max(8, Math.min(x, 992 - bw)); const out = [];
@@ -365,9 +365,10 @@ html.cwsplit body{overflow:hidden}`;
         for (const [t, col] of lines) { let ln = ''; const ws = String(t).split(/ {2,}/).map(r => c.measureText(r).width <= bw - 30 ? [r] : r.split(' ')).flatMap((r, n) => n ? ['', ...r] : r);   // a value never leaves its name
           for (const q of ws) { const n = ln ? ln + ' ' + q : q; if (ln && c.measureText(n).width > bw - 30) { out.push([ln, col]); ln = q; } else ln = n; } out.push([ln, col]); }
         c.restore(); y = Math.max(4, Math.min(y, 596 - (G.foot || 0) - 16 - out.length * (f + 12))); rd0(x, y, bw, out, f);
-      } finally { G.fk = k; } };
+      } finally { G.fk = k; G.rows = keep; } };
     // a heading across the top, wrapped onto two lines and shrunk to fit, on a dark band so it never clashes with the drawing
-    G.title = (s, y = 8) => { if (!G.lab || !s) return; const c = G.ctx; let fs = Math.round(18 * G.fk), lines;
+    G.title = (s, y = 8) => { if (!s) return; G.head = String(s); if (G.clean || !G.lab) return; G.later(() => title(s, y)); };
+    const title = (s, y) => { const c = G.ctx; let fs = Math.round(18 * G.fk), lines;
       for (; fs >= 13; fs--) { c.font = `700 ${fs}px system-ui,sans-serif`; lines = []; let ln = ''; for (const w of String(s).split(' ')) { const t = ln ? ln + ' ' + w : w; if (c.measureText(t).width > 930 && ln) { lines.push(ln); ln = w; } else ln = t; } lines.push(ln); if (lines.length <= 2) break; }
       c.save(); c.fillStyle = 'rgba(5,9,13,.72)'; c.fillRect(0, y - 4, W, lines.length * (fs + 6) + 10); c.restore();
       lines.slice(0, 3).forEach((l, i) => G.text(W / 2, y + 4 + (fs + 6) * (i + .5), l, {fs, w: 700, raw: 1})); };
@@ -416,7 +417,7 @@ html.cwsplit body{overflow:hidden}`;
   }
   function go(i) {
     if (!cur) return; i = clamp(i, 0, cur.steps.length - 1); if (i === step) return;
-    prev = cur.steps[step]; prevT0 = stepT0; fadeT = 0; step = i; stepT0 = performance.now(); playT = 0;
+    prev = cur.steps[step]; snapOn = false; fadeT = 0; step = i; stepT0 = performance.now(); playT = 0;
     ui(); show3d(); clearTimeout(syncTimer); window.Walk3D && window.Walk3D.hide && window.Walk3D.hide(); syncTimer = setTimeout(doSync, 60);
   }
   // play the step again from its start, in the picture and in the 3D model together
@@ -443,21 +444,27 @@ html.cwsplit body{overflow:hidden}`;
     };
     tPrev = 0; raf = requestAnimationFrame(fr);
   }
-  function drawStep(s, lt, alpha, now) {
+  // one step: the drawing, then the lifelike finish on it (tissuefx.js), then its words
+  let snap = null, snapOn = false;
+  function drawStep(s, lt, now, box) {
     const f = REG.anims[s.anim] || REG.anims.tx_generic; if (!f) return;
-    ctx.save(); ctx.globalAlpha = alpha; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
-    G.scene = (cur && cur.id) + '|' + (cur ? cur.steps.indexOf(s) : 0); G.begin((cur && cur.id) + '|' + (cur ? cur.steps.indexOf(s) : 0) + '|' + G.fk.toFixed(2)); G.t = (now - t0) / 1000; G.lt = lt; G.p = s.p || {}; G.foot = 0; G.step = 0; G.on = () => 1; G.only = () => 1; G.tx = 0; G.n = 1;
-    G._rw = true; try { f(G, s.p || {}, s); } catch (e) { console.warn('casewalk anim', s.anim, e); } G._rw = false; try { G.done(); } catch (e) {}
+    const k = cur.id + '|' + cur.steps.indexOf(s);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+    G.fx = !!(window.TissueFX && window.TissueFX.on); G.clean = !!window.CaseWalk.clean; G.rows = []; G.head = '';
+    G.scene = k; G.begin(k + '|' + G.fk.toFixed(2)); G.t = (now - t0) / 1000; G.lt = lt; G.p = s.p || {}; G.foot = 0; G.step = 0; G.on = () => 1; G.only = () => 1; G.tx = 0; G.n = 1;
+    G._rw = true; try { f(G, s.p || {}, s); } catch (e) { console.warn('casewalk anim', s.anim, e); } G._rw = false;
+    if (G.fx) { ctx.restore(); ctx.save(); try { G.finish(box); } catch (e) { console.warn('casewalk finish', e); } } else try { G.post && G.post(); } catch (e) {}
+    try { G.done(); } catch (e) {}
     ctx.restore();
   }
   function draw(now) {
     const cw = cv.width, ch = cv.height; if (!cur || cw < 2) return;
+    // a new step fades in over the last picture of the step before it
+    if (prev && fadeT < 1 && !snapOn) { snap = snap || document.createElement('canvas'); snap.width = cw; snap.height = ch; snap.getContext('2d').drawImage(cv, 0, 0); snapOn = true; }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#05090d'; ctx.fillRect(0, 0, cw, ch);
-    const sc = Math.min(cw / W, ch / H); ctx.setTransform(sc, 0, 0, sc, (cw - W * sc) / 2, (ch - H * sc) / 2);
-    const s = cur.steps[step];
-    if (prev && fadeT < 1) drawStep(prev, (now - prevT0) / 1000, 1, now);
-    drawStep(s, (now - stepT0) / 1000, prev && fadeT < 1 ? ease(fadeT) : 1, now);
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); try { G.post && G.post(); } catch (e) {} ctx.restore();
+    const sc = Math.min(cw / W, ch / H), box = {x: (cw - W * sc) / 2, y: (ch - H * sc) / 2, w: W * sc, h: H * sc}; ctx.setTransform(sc, 0, 0, sc, box.x, box.y);
+    drawStep(cur.steps[step], (now - stepT0) / 1000, now, box);
+    if (snapOn) { if (prev && fadeT < 1) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1 - ease(fadeT); ctx.drawImage(snap, 0, 0, cw, ch); ctx.restore(); } else snapOn = false; }
   }
   // Where the window stands when it opens on a computer, until the user moves it.
   // - a simulator that registers `beside: '<3D stage selector>'` (brain) gets three across: 3D view, this window, side panel. The panel's vitals stay in
@@ -532,5 +539,5 @@ html.cwsplit body{overflow:hidden}`;
   }
   // the case changed underneath us: close the box so it never shows the old patient
   function caseChanged(id) { if (cur && cur.id !== id && pan?.classList.contains('on')) { cur = null; close(); } }
-  window.CaseWalk = {register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, get lt() { return (performance.now() - stepT0) / 1000; }, follow: () => follow};
+  window.CaseWalk = {clean: false, words: () => cur && G ? {title: G.head || cur.steps[step].t, rows: G.rows || []} : null, register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, get lt() { return (performance.now() - stepT0) / 1000; }, follow: () => follow};
 })();
