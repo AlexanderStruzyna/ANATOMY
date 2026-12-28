@@ -77,6 +77,7 @@ vec3 dn = vec3(fbm(vW*11.0+1.3), fbm(vW*11.0+7.1), fbm(vW*11.0+3.7)) - 0.5; norm
   };
   m.envMapIntensity = 0.8;
   m.customProgramCacheKey = () => 'vas-ves';
+  m.userData.solid = () => U.uDim.value < 0.01;   // for real3d.js: see-through only while a picked vessel fades the others
   return m;
 }
 function surface(mat, kind) {

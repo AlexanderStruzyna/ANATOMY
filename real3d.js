@@ -20,7 +20,7 @@
    exactly as they were. Works with three r160 (modules) and with the brain's older build.
 
    Switches: localStorage anat.r3d = "off" (Settings on the home page), or ?r3d=0 in the address for one visit.
-   Phones can try full sharpness (3 pixels per point) with ?sharp=3, see section 8.
+   Phones can try full sharpness (3 pixels per point) with ?sharp=3, see section 9.
    In light mode (lite.js) only the speed part runs. If a patched shader fails to build on some device, everything is
    put back and stays off for that visit.
 
@@ -100,9 +100,14 @@
   var SIMS = {
     heart: {cats: {wall: null, pap: null, node: null}},
     lungs: {cats: {lobe: null, pleura: null}},                    // the lobes keep their own breathing surface
-    'brain-sim': {def: 'brain', film: 0.7}
+    'brain-sim': {def: 'brain', film: 0.7},
+    // the body around the organs, see section 8: [lowest opacity that still counts as the normal look, layer from the inside out]
+    renal: {win: {bone: [0.3, 2], cartilage: [0.3, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.25, 1], gut: [0.25, 1], gland: [0.25, 1]}},
+    digestive: {win: {bone: [0.3, 2], cartilage: [0.3, 2], muscle: [0.25, 2], tendon: [0.4, 2], lung: [0.15, 1]}},
+    vascular: {win: {bone: [0.25, 2], cartilage: [0.25, 2], organ: [0.3, 1], gut: [0.3, 1], gland: [0.3, 1], brain: [0.5, 1]}},
+    endocrine: {win: {bone: [0.2, 2], cartilage: [0.2, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.4, 1], gut: [0.2, 1], gland: [0.4, 1], brain: [0.2, 1], heart: [0.4, 1], vessel: [0.6, 1], lung: [0.1, 1], fat: [0.4, 2]}}
   };
-  var CFG = SIMS[SIM] || {};
+  var CFG = SIMS[SIM] || {}, WIN = CFG.win || null;
   if (CFG.cats) for (var ck in CFG.cats) { CATS[ck] = CFG.cats[ck]; delete BROAD[ck]; }
 
   // names. PRE is asked before the category words: things that are never tissue, whatever category they sit in.
@@ -300,6 +305,26 @@
     '  float r3lk = 1.0 / ( r3dF.y * r3dF.y ), r3lw = 1.0 / ( 1.0 / r3lk + r3dVar * 0.6 );\n' +
     '  reflectedLight.indirectSpecular += r3dLamp( reflect( - r3e, r3dNf ), r3lw, r3lw / r3lk ) * ( ( 0.04 + 0.96 * r3k2 * r3k2 * r3k ) * r3dF.x );\n' +
     '}\n';
+  // the window in a solid part where an organ lies behind it (section 8). An opacity of 2 says: the solid share of the part,
+  // an opacity of 3: its glass share, which are the points with an organ right behind them
+  var A_OUT = '#include <opaque_fragment>';
+  var W_DECL = '\nuniform highp sampler2D r3dW;\nuniform vec4 r3dWp;\nfloat r3dWin = 0.0;\n';
+  var W_MAIN = '\nif ( opacity > 1.5 ) {\n' +
+    '  vec2 r3wu = gl_FragCoord.xy * r3dWp.xy; float r3wz = gl_FragCoord.z, r3wd = texture2D( r3dW, r3wu ).x;\n' +
+    '  if ( ( opacity > 2.5 ) != ( r3wd > r3wz && r3wd < 0.999999 ) ) discard;\n' +
+    '  float r3ws = 0.0, r3wk = 0.001, r3wn = opacity > 2.5 ? 1.0 : 0.0, r3wm = 1.0;\n' +
+    '  for ( int i = 0; i < 16; i ++ ) {\n' +
+    '    float a = ( float( i ) + 0.5 ) / 16.0, th = float( i ) * 2.39996, k = 1.0 - 0.7 * a;\n' +
+    '    float t = texture2D( r3dW, r3wu + vec2( cos( th ), sin( th ) ) * ( sqrt( a ) * r3dWp.z ) * r3dWp.xy ).x;\n' +
+    '    if ( t > r3wz ) { float b = t < 0.999999 ? 1.0 : 0.0; r3wk += k; r3ws += b * k; if ( i < 5 ) { r3wn += b; r3wm += 1.0; } }\n' +      // where the organ comes through to the front it has no say
+
+    '  }\n' +
+    '  r3dWin = max( 0.5 * smoothstep( 0.02, 0.4, r3ws / r3wk ), smoothstep( 0.08, 0.92, r3wn / r3wm ) );\n' +      // clear over the organ, half clear just around it
+    '}\n';
+  var W_OUT = '\nif ( opacity > 1.5 ) {\n' +
+    '  float r3wr = 1.0 - abs( dot( r3dNs, normalize( vViewPosition ) ) );\n' +
+    '  diffuseColor.a = mix( 1.0, min( r3dWp.w + 0.75 * r3wr * r3wr, 1.0 ), r3dWin );\n' +
+    '}\n';
   var hookCache = null;
   function lightHook() {                   // soaked-in light, added to three's own direct light function (its form differs by version)
     if (hookCache !== null) return hookCache;
@@ -335,6 +360,10 @@
         .replace(A_COLOR, F_COLOR + A_COLOR).replace(A_NORMAL, F_NORMAL + A_NORMAL).replace(A_FILM, F_FILM + A_FILM);
       var hk = lightHook(); if (hk && fs.indexOf(A_LIGHT) >= 0) fs = fs.replace(A_LIGHT, A_LIGHT + hk);
       sh.vertexShader = vs; s.drawn = true;
+    }
+    if (s.drawn && WIN && WIN[s.K.key] !== undefined && fs.indexOf(A_OUT) >= 0) {
+      sh.uniforms.r3dW = winU.d; sh.uniforms.r3dWp = winU.p;
+      fs = fs.replace(A_COMMON, A_COMMON + W_DECL).replace(RE_MAIN, function (x) { return x + W_MAIN; }).replace(A_OUT, W_OUT + A_OUT);
     }
     sh.fragmentShader = fs;
   }
@@ -581,7 +610,7 @@
   }
   function scan(sc, r) {
     var lk = look(), flip = wasLook !== null && wasLook !== lk; wasLook = lk;
-    SOL.length = 0; seen = 0; taken = 0;
+    SOL.length = 0; CTX.length = SUB.length = 0; seen = 0; taken = 0;
     if (lk) blanks();
     sc.traverse(function (o) {
       if (!o.isMesh || !o.geometry) return;
@@ -599,10 +628,13 @@
       if (flip) m.needsUpdate = true;
       if (!s.shared && m.userData && m.userData.x3b && look()) unbump(m);
     }
+    if (WIN && o.material === m) { if (s && s.K && WIN[s.K.key] !== undefined) CTX.push(o); else if (!(s && s.K && COVER[s.K.key]) && !(o.userData && (o.userData.ghost || o.userData.selglowOv)) && o.name !== 'r3d mark') SUB.push(o); }
     if (!s) return; taken++;
     SOL.push(m);
     if (s.K && s.K.d.ax && look()) wantAxis(o.geometry, nameOf(o), s.K.key);
   }
+  var SOLID = WIN ? 0.79 : 0.995;                      // around organs that are drawn as windows, a nearly solid part is solid
+  function solidNow(m) { return !!(m.userData && typeof m.userData.solid === 'function' && m.userData.solid()); }      // a simulator's own word on it
   function pre(r, sc) {
     if (!ON || sc !== mainScene() || (r.getRenderTarget && r.getRenderTarget())) return false;
     if (!findT() && look()) return false;
@@ -615,12 +647,12 @@
     // parts that are fully solid right now are handed over as solid, for this picture only
     for (var i = 0; i < SOL.length; i++) {
       var m = SOL[i], s = m.__r3d;
-      if (m.transparent === true && m.opacity >= 0.995 && s && s.known && !s.alpha) { TMP.push(m, m.depthWrite); m.transparent = false; m.depthWrite = true; }
+      if (m.transparent === true && m.opacity >= SOLID && s && s.known && (!s.alpha || solidNow(m)) && !(s.K && COVER[s.K.key])) { TMP.push(m, m.depthWrite, m.opacity); m.transparent = false; m.depthWrite = true; m.opacity = 1; }
     }
     return true;
   }
   function post(r) {
-    for (var i = 0; i < TMP.length; i += 2) { TMP[i].transparent = true; TMP[i].depthWrite = TMP[i + 1]; }
+    for (var i = 0; i < TMP.length; i += 3) { TMP[i].transparent = true; TMP[i].depthWrite = TMP[i + 1]; TMP[i].opacity = TMP[i + 2]; }
     TMP.length = 0;
     if (checkUntil && r.info && r.info.programs) {       // did every changed shader build? if not, put everything back
       var p = r.info.programs;
@@ -717,7 +749,7 @@
     '}\n';
   function aoDrop() {
     if (AO.rt) { try { AO.rt.dispose(); if (AO.rt.depthTexture) AO.rt.depthTexture.dispose(); AO.a.dispose(); AO.b.dispose(); if (AO.snap) { AO.snap.dispose(); AO.snap.depthTexture.dispose(); } } catch (e) {} }
-    AO.rt = AO.a = AO.b = AO.snap = AO.snapFb = AO.mainFb = null;
+    AO.rt = AO.a = AO.b = AO.snap = AO.snapFb = AO.mainFb = AO.resFb = null;
   }
   function aoMake(r, w, h) {
     aoDrop(); OLD = +T.REVISION < 152;
@@ -742,7 +774,7 @@
       var sn = new T.WebGLRenderTarget(w, h, so); if (OLD && r.outputEncoding !== undefined) sn.texture.encoding = r.outputEncoding;
       var was = r.getRenderTarget(); r.setRenderTarget(sn); r.setRenderTarget(rt); r.setRenderTarget(was);      // three.js builds both now
       var pm = r.properties.get(rt), ps = r.properties.get(sn);
-      AO.mainFb = pm.__webglMultisampledFramebuffer || pm.__webglFramebuffer || null; AO.snapFb = ps.__webglFramebuffer || null; AO.snap = sn;
+      AO.mainFb = pm.__webglMultisampledFramebuffer || pm.__webglFramebuffer || null; AO.snapFb = ps.__webglFramebuffer || null; AO.resFb = pm.__webglFramebuffer; AO.snap = sn;
       if (!AO.mainFb || !AO.snapFb || typeof WebGLFramebuffer === 'undefined' || !(AO.mainFb instanceof WebGLFramebuffer) || !(AO.snapFb instanceof WebGLFramebuffer)) AO.mainFb = AO.snapFb = null;
     } catch (e) { AO.mainFb = AO.snapFb = null; }
     var o = {format: T.RGBAFormat, type: T.UnsignedByteType, minFilter: T.NearestFilter, magFilter: T.NearestFilter, depthBuffer: false, stencilBuffer: false, generateMipmaps: false};
@@ -769,14 +801,15 @@
     AO.sen.onBeforeRender = function (rr) { aoSnap(rr); };
     AO.senG = new T.Group(); AO.senG.renderOrder = -1e30; AO.senG.matrixAutoUpdate = false; AO.senG.add(AO.sen);
   }
-  function aoSnap(r) {                                   // copy the solid picture, leaving every binding as three.js believes it to be
-    if (AO.snapped || !AO.snapFb || AO.noSnap) return;
+  function aoSnap(r) { if (!AO.snapped) { var gl = r.getContext(); AO.snapped = snap(r, gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); } }
+  function snap(r, bits, to) {                           // copy the picture so far, leaving every binding as three.js believes it to be
+    if (!AO.snapFb || AO.noSnap) return false;
     var gl = r.getContext(), rd = gl.getParameter(gl.READ_FRAMEBUFFER_BINDING), dr = gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING);
-    if (dr !== AO.mainFb) return;                        // not our target (a simulator drawing into its own from a callback)
-    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, dr); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, AO.snapFb);
-    gl.blitFramebuffer(0, 0, AO.w, AO.h, 0, 0, AO.w, AO.h, gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT, gl.NEAREST);
+    if (dr !== AO.mainFb) return false;                  // not our target (a simulator drawing into its own from a callback)
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, dr); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, to || AO.snapFb);
+    gl.blitFramebuffer(0, 0, AO.w, AO.h, 0, 0, AO.w, AO.h, bits, gl.NEAREST);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, rd); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, dr);
-    AO.snapped = true;
+    return true;
   }
   function aoOk(r, sc, cam) {
     if (AO.off || AO.bad || !T || +T.REVISION < 120 || !look() || !T.DepthTexture) return false;
@@ -797,12 +830,13 @@
     var fix = !OLD && r.outputColorSpace === 'srgb';
     if (fix && bg && bg.isColor) sc.background = AO.col.copy(bg).convertLinearToSRGB();
     else if (fix && !bg) { cc = r.getClearColor(AO.col2).clone(); ca = r.getClearAlpha(); r.setClearColor(AO.col.copy(cc).convertLinearToSRGB(), ca); }
-    var mark = AO.snapFb && !AO.noSnap && sc.children ? AO.senG : null;
+    var mark = AO.snapFb && !AO.noSnap && sc.children ? AO.senG : null, wn = mark && WIN && winOn(r, self, inner, sc, cam, w, h);
     AO.snapped = false; if (mark) { sc.children.push(mark); mark.parent = sc; }
     r.setRenderTarget(AO.rt);
     try { out = inner.apply(self, args); }
     finally {
       if (mark) { var mi = sc.children.lastIndexOf(mark); if (mi >= 0) sc.children.splice(mi, 1); mark.parent = null; }
+      if (wn) winOff(sc);
       r.setRenderTarget(null); if (fix && bg && bg.isColor) sc.background = bg; else if (cc) r.setClearColor(cc, ca);
     }
     var sd = AO.snapped ? AO.snap.depthTexture : AO.rt.depthTexture;
@@ -831,7 +865,91 @@
     } finally { info.autoReset = ar; }
     return out;
   }
-  // ---------------------------------------------------------------- 8. full sharpness on phones (a switch for now)
+  // ---------------------------------------------------------------- 8. the body around the organs
+  // Kidney, digestive, vessels and hormones show what they are about inside a body that they draw as gray glass, so that it
+  // hides nothing. Here that body is solid, with its real surface, and opens like a window only where a part of it lies in
+  // front of something the simulator is about: there it turns to thin glass with clear edges.
+  // It has two layers (SIMS.win): organs that are only there for orientation, and bones, cartilage and muscles around them.
+  // Order of drawing: everything solid; then for each layer a marker that copies the depth of what has been drawn so far, the
+  // solid share of its parts, and their glass share. The shader looks up in that copy, all around its point, whether
+  // something lies behind it. The glass share is drawn by twins of the parts: same shape, same surface, no depth of its own,
+  // so that nothing behind the glass is hidden and the crease shading falls on the organ.
+  // The simulator does not notice: its materials are switched for one picture and put back. A part that it fades more than
+  // usual (below the value in SIMS.win) keeps the simulator's own see-through look.
+  var CTX = [], SUB = [], WM = [], WO = [], WP = [], winN = 0, winU = {d: {value: null}, p: {value: [0, 0, 0, 0]}};
+  var winM1 = null, winM2 = null, winMg = null, winSc = null, winTw = null, winWall = null, winGo = null, winV = null, COVER = {skin: 1, fat: 1};      // skin and fat never open a window
+  function shown(o) { for (; o; o = o.parent) if (!o.visible) return false; return true; }
+  function blend(m) { m.transparent = false; m.blending = T.CustomBlending; m.blendSrc = T.SrcAlphaFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendSrcAlpha = T.OneFactor; m.blendDstAlpha = T.OneMinusSrcAlphaFactor; }
+  function winOn(r, self, inner, sc, cam, w, h) {
+    var i, o, m, s, u, g, w1 = 0, k, L = []; if (!cam.isPerspectiveCamera) return false; winN++; if (!winV) winV = new T.Vector3();
+    for (i = 0; i < CTX.length; i++) {
+      o = CTX[i]; m = o.material; s = m && m.__r3d; if (!s || !s.K || !shown(o)) continue; k = WIN[s.K.key];
+      if (s.win !== winN) {                                // the first part with this material in this picture
+        if (m.transparent !== true || !(m.opacity >= k[0]) || m.opacity >= (k[1] > 1 ? 0.995 : 0.79)) continue;
+        u = r.properties.get(m).uniforms; if (!u || !u.r3dW) continue;         // not drawn yet, or by a shader without the window
+        if (!s.twin) { s.twin = Object.create(m); Object.defineProperty(s.twin, 'id', {value: 1e6 + m.id}); s.twin.opacity = 3; s.twin.depthWrite = false; blend(s.twin); }
+        WM.push(m, m.opacity, m.depthWrite, m.blending, m.blendSrc, m.blendDst, m.blendSrcAlpha, m.blendDstAlpha); s.win = winN;
+        m.opacity = 2; m.depthWrite = true; blend(m);
+      }
+      g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); if (k[1] < 2) w1++;
+      WO.push({o: o, n: o.renderOrder, l: k[1], s: s, d: winV.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld).applyMatrix4(cam.matrixWorldInverse).z});
+    }
+    if (!WO.length) return false;
+    WO.sort(function (a, b) { return a.l - b.l || a.d - b.d; });        // from the inside out, and the far ones first, so that glass shows what is behind it
+    for (i = 0; i < WO.length; i++) {
+      o = WO[i].o; o.renderOrder = WO[i].l * 1e7 + i;
+      if (!own(o, '__r3dT')) { o.__r3dT = Object.create(o); o.__r3dT.children = []; }
+      g = o.__r3dT; g.material = WO[i].s.twin; g.renderOrder = o.renderOrder + 5e5; L.push(g);
+    }
+    // organs that are see-through themselves leave no depth behind: a plain stand-in of each goes into the copy
+    for (i = 0; i < SUB.length; i++) {
+      o = SUB[i]; m = o.material;
+      if (!(m && m.transparent === true && m.opacity >= 0.5 && m.depthTest !== false && m.colorWrite !== false && !m.wireframe && o.layers.test(cam.layers) && shown(o))) continue;
+      if (!solidNow(m)) { WP.push(o); continue; }
+      // a see-through vessel full of blood: its far wall is drawn solid and dark, so that the bones behind it do not shine through
+      if (!winWall) { winWall = new T.MeshBasicMaterial({vertexColors: true, side: T.BackSide, color: 0x8a6a6a}); winWall.name = 'r3dWall'; winWall.onBeforeCompile = tube; }
+      if (!own(o, '__r3dW')) { o.__r3dW = Object.create(o); o.__r3dW.children = []; o.__r3dW.material = winWall; }
+      L.push(o.__r3dW);
+    }
+    if (!winM1) {
+      winM1 = marker(1e7 - 1, function (rr) { if (snap(rr, rr.getContext().DEPTH_BUFFER_BIT) && winGo) winGo(rr); });
+      winM2 = marker(2e7 - 1, function (rr) { if (winMg.go) winMg.go(rr); else snap(rr, rr.getContext().DEPTH_BUFFER_BIT); });
+      winTw = new T.Object3D(); winTw.name = 'r3d glass'; winTw.updateMatrixWorld = function () {};       // the twins use the places of their originals
+      winSc = new T.Scene(); winSc.matrixWorldAutoUpdate = winSc.autoUpdate = false;
+      m = winSc.overrideMaterial = new T.MeshBasicMaterial({side: T.DoubleSide}); m.colorWrite = false; m.name = 'r3dStand';
+      // vessels of the vessel simulator are drawn around their center line with the width they have right now (tube)
+      m.onBeforeCompile = tube;
+      winMg = new T.ShaderMaterial({name: 'r3dMerge', vertexShader: FS_V, fragmentShader: 'uniform highp sampler2D tD;\nvarying vec2 vUv;\nvoid main() { gl_FragDepth = texture2D( tD, vUv ).x; gl_FragColor = vec4( 0.0 ); }\n', uniforms: {tD: {value: null}}, toneMapped: false}); winMg.blending = T.NoBlending; winMg.colorWrite = false;
+    }
+    function inside(rr, scene, c) {                      // draw into the copy, in the middle of the main picture
+      var was = rr.getRenderTarget(), ac = rr.autoClear, ar = rr.info.autoReset; rr.autoClear = false; rr.info.autoReset = false;
+      try { rr.setRenderTarget(AO.snap); inner.call(self, scene, c); } finally { rr.autoClear = ac; rr.info.autoReset = ar; rr.setRenderTarget(was); }
+    }
+    winGo = !WP.length ? null : function (rr) {
+      winSc.children = WP; winSc.overrideMaterial.clippingPlanes = WP[0].material.clippingPlanes || null;
+      try { inside(rr, winSc, cam); } finally { winSc.children = []; }
+    };
+    // before the outer layer: what the inner one has just drawn joins the copy, keeping the stand-ins
+    winMg.go = !WP.length || !w1 ? null : function (rr) {
+      if (AO.resFb !== AO.mainFb && !snap(rr, rr.getContext().DEPTH_BUFFER_BIT, AO.resFb)) return;
+      winMg.uniforms.tD.value = AO.rt.depthTexture; var mm = AO.mesh.material; AO.mesh.material = winMg;
+      try { inside(rr, AO.scene, AO.cam); } finally { AO.mesh.material = mm; }
+    };
+    winU.d.value = AO.snap.depthTexture; winU.p.value = [1 / w, 1 / h, Math.max(4, h * 0.009), 0.14];
+    winTw.children = L; sc.children.push(winM1, winM2, winTw); winM1.parent = winM2.parent = winTw.parent = sc; return true;
+  }
+  function tube(sh) { sh.vertexShader = sh.vertexShader.replace(A_COMMON, A_COMMON + '\nattribute vec3 aC; attribute float aG;\n').replace('#include <begin_vertex>', '#include <begin_vertex>\nif ( aG > 0.0 ) transformed = aC + ( transformed - aC ) * aG;\n'); }
+  function marker(order, f) {                            // draws nothing; it is there to do something at its place in the drawing order
+    var g = new T.BufferGeometry(), m = new T.MeshBasicMaterial({depthTest: false, depthWrite: false}); g.setAttribute('position', new T.BufferAttribute(new Float32Array(9), 3)); m.colorWrite = false; m.name = 'r3dMark';
+    var o = new T.Mesh(g, m); o.name = 'r3d mark'; o.userData.ghost = true; o.frustumCulled = false; o.renderOrder = order; o.layers.mask = -1; o.matrixAutoUpdate = false; o.onBeforeRender = f; return o;
+  }
+  function winOff(sc) {
+    var i = sc.children.lastIndexOf(winM1), m; if (i >= 0) sc.children.splice(i, 3); winM1.parent = winM2.parent = winTw.parent = null; winTw.children = []; winGo = winMg.go = null;
+    for (i = 0; i < WM.length; i += 8) { m = WM[i]; m.opacity = WM[i + 1]; m.transparent = true; m.depthWrite = WM[i + 2]; m.blending = WM[i + 3]; m.blendSrc = WM[i + 4]; m.blendDst = WM[i + 5]; m.blendSrcAlpha = WM[i + 6]; m.blendDstAlpha = WM[i + 7]; }
+    for (i = 0; i < WO.length; i++) WO[i].o.renderOrder = WO[i].n;
+    WM.length = WO.length = 0; WP = [];
+  }
+  // ---------------------------------------------------------------- 9. full sharpness on phones (a switch for now)
   // Phones have 3 pixels per point and the simulators draw 2 at most. With the switch on, a renderer that asks for its full
   // sharpness gets the phone's own, as long as the phone keeps up: under about 45 pictures a second it goes back to what the
   // simulator asked for, and stays there for this visit. Off by default until it has been tried on real phones.
