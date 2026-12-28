@@ -114,7 +114,7 @@ function result(){const f=q('#fxBan'),t=q('#tour');
 const on=id=>()=>{const e=q('#'+id);if(e)e.classList.add('on')};
 const WIN={cwpan:0,cvpan:0,m3pan:0,scpan:0,oppanel:on('oppanel'),expanel:on('expanel'),popCut:on('popCut'),symf:0,artv:0,h2d:0,devc:0,ntw:()=>NT.show(NT.cur)};
 let shown=[];const back={};
-const isOpen=id=>{const e=q('#'+id);return vis(e)&&!(id==='ntw'&&e.classList.contains('dock'))};
+const isOpen=id=>{const e=q('#'+id);return vis(e)&&!(id==='ntw'&&e.classList.contains('dock'))&&!(id==='artv'&&!e.classList.contains('fl'))};
 function shut(id){const e=q('#'+id);if(id==='ntw')return NT.close();if(id==='oppanel'||id==='expanel'||id==='popCut'){e.classList.remove('on');return}
  const b=e.querySelector('[aria-label^="Close"],[data-a=x],.x,.bx[title*="lose"]');if(b)b.click()}
 function windows(){const now=Object.keys(WIN).filter(isOpen),fresh=now.filter(id=>!shown.includes(id));

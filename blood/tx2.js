@@ -5,7 +5,7 @@
 
   // ---- products and reversal ----
   T('fib_conc', 'Fibrinogen concentrate', 'Blood products', {d: 'Factor concentrate given to lift fibrinogen quickly in bleeding.', eff: {fib: 110}, t: 20,
-    note: 'Aim above 150 mg/dL in bleeding, above 2 in obstetric hemorrhage, where fibrinogen falls earliest and predicts how bad it will get.'});
+    note: 'Aim above 150 mg/dL in bleeding, above 200 in obstetric hemorrhage, where fibrinogen falls earliest and predicts how bad it will get.'});
   T('cryo2', 'Cryoprecipitate, 2 pools', 'Blood products', {d: 'Two pools for a fibrinogen under 150 mg/dL with bleeding.', eff: {fib: 90}, t: 30,
     note: 'Cryoprecipitate carries fibrinogen, factor VIII, von Willebrand factor and factor XIII. Fibrinogen concentrate is standardized; cryoprecipitate is what most places have.'});
   T('idaruc', 'Idarucizumab', 'Reversal', {d: 'Monoclonal antibody that binds dabigatran.', eff: {aptt: -22, inr: -0.6}, t: 10,

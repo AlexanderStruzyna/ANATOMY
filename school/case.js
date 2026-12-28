@@ -9,6 +9,10 @@
   };
   const C = Object.hasOwn(window.SCHOOL_CASES, new URLSearchParams(location.search).get('case') || '') ? window.SCHOOL_CASES[new URLSearchParams(location.search).get('case')] : window.SCHOOL_CASES.tamponade;
   const frame = $('#frame'), card = $('#card'), report = $('#report');
+  // the pathway: the healthy organ first, then the cases in the order they are written
+  const ID = Object.keys(window.SCHOOL_CASES).find(k => window.SCHOOL_CASES[k] === C);
+  const path = Object.entries(window.SCHOOL_CASES).filter(([, c]) => c.category === C.category).sort((a, b) => !!b[1].first - !!a[1].first), nextUp = path[path.findIndex(([k]) => k === ID) + 1];
+  if (nextUp) C.again = [[`Next in the ${C.category.toLowerCase()} pathway: ${nextUp[1].name}`, 'case.html?case=' + nextUp[0]], ...C.again];
   const asks = C.steps.filter(s => s.kind === 'ask');
   let at = 0, draw = null, log = [];
 
@@ -94,12 +98,12 @@
   function lesson(s) {
     const n = lessons.indexOf(s);
     log[at] = log[at] || {};
-    page(el('p', {class: 'count'}, `Learn first, ${n + 1} of ${lessons.length}`), el('h1', {}, s.title), ...paras(s.text),
+    page(el('p', {class: 'count'}, `Lesson ${n + 1} of ${lessons.length}`), el('h1', {}, s.title), ...paras(s.text),
       s.table ? el('table', {class: 'cmp'}, el('thead', {}, el('tr', {}, ...s.table.head.map(h => el('th', {scope: 'col'}, h)))), el('tbody', {}, ...s.table.rows.map(r => el('tr', {}, ...r.map((c, i) => el(i ? 'td' : 'th', i ? {} : {scope: 'row'}, c)))))) : null,
       s.clues ? el('section', {class: 'clues'}, el('h2', {}, 'At the bedside'), el('ul', {}, ...s.clues.map(c => el('li', {}, c)))) : null,
       el('div', {class: 'ends'}, el('button', {class: 'go', on: {click: next}}, 'Next'),
         n ? el('button', {class: 'quiet', on: {click: () => { log[at].time = (log[at].time || 0) + spent; spent = 0; at--; render(); }}}, 'Back') : null,
-        el('button', {class: 'link', on: {click: () => { log[at].time = (log[at].time || 0) + spent; spent = 0; at = C.steps.findIndex(x => x.kind === 'read'); render(); }}}, 'Skip to the patient')));
+        C.steps.some(x => x.kind === 'read') ? el('button', {class: 'link', on: {click: () => { log[at].time = (log[at].time || 0) + spent; spent = 0; at = C.steps.findIndex(x => x.kind === 'read'); render(); }}}, 'Skip to the patient') : null));
   }
   function read(s) {
     page(el('h1', {}, s.title), ...paras(s.text), el('dl', {class: 'facts'}, ...s.facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))),
@@ -149,7 +153,7 @@
     const checked = ({s, r}) => { const miss = s.items.filter(x => x.key && !r.seen?.includes(x.n)).map(x => x.n);
       return el('p', {}, el('b', {}, s.done + ': '), (r.seen?.join(', ') || 'nothing') + '.', miss.length ? ` Worth adding: ${miss.join(', ')}.` : ''); };
     report.replaceChildren(el('div', {class: 'in'},
-      el('p', {class: 'count'}, `${C.category}, ${C.module} module`), el('h1', {}, C.diagnosis),
+      el('p', {class: 'count'}, `${C.category} pathway · ${C.module}`), el('h1', {}, C.diagnosis),
       el('p', {class: 'score'}, el('b', {}, `${first} of ${qs.length}`), ` right the first time, in ${clock(total)}`),
       el('div', {class: 'two'},
         el('section', {}, el('h2', {}, 'Your answers'), el('ol', {}, ...qs.map(line))),

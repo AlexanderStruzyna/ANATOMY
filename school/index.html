@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Cases with questions · Anatomy+</title>
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="case.css?v=6">
+<link rel="stylesheet" href="case.css?v=9">
 </head>
 <body class="list">
 <header>
@@ -14,17 +14,20 @@
   <p id="where"></p>
   <p class="sample">Sample: nothing is saved</p>
 </header>
-<main id="list"><h1>Cases with questions</h1><p class="lead">Each case teaches first, then lets you examine, decide and treat on the live 3D model. Your choices change the patient.</p><div id="cats"></div></main>
-<script src="cases.js?v=6"></script>
+<main id="list"><h1>Pathways</h1><p class="lead">Each pathway starts with the healthy organ on the live 3D model, then builds through cases where you examine, decide and treat. Your choices change the patient.</p><div id="cats"></div></main>
+<script src="cases.js?v=9"></script>
 <script>
 (() => {
   const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [n, v] of Object.entries(a)) e.setAttribute(n, v); e.append(...k); return e; };
   const cats = new Map();
   for (const [id, c] of Object.entries(window.SCHOOL_CASES)) cats.set(c.category, [...(cats.get(c.category) || []), [id, c]]);
-  for (const [cat, list] of cats) document.querySelector('#cats').append(el('section', {class: 'cat'}, el('h2', {}, cat), el('ul', {}, ...list.map(([id, c]) => {
-    const n = k => c.steps.filter(s => s.kind === k).length, stages = c.steps.filter(s => s.stage).map(s => s.stage);
-    return el('li', {}, el('a', {class: 'casecard', href: 'case.html?case=' + id}, el('small', {}, c.module), el('b', {}, c.name), el('span', {}, `${n('lesson')} lessons · ${n('ask')} questions`), el('span', {class: 'path'}, stages.join(' › '))));
-  }))));
+  for (const [cat, all] of cats) {
+    const list = [...all].sort((a, b) => !!b[1].first - !!a[1].first);   // the healthy organ first, then the cases
+    document.querySelector('#cats').append(el('section', {class: 'cat'}, el('h2', {}, cat + ' pathway'), el('ol', {}, ...list.map(([id, c], i) => {
+      const n = k => c.steps.filter(s => s.kind === k).length, stages = c.steps.filter(s => s.stage).map(s => s.stage);
+      return el('li', {}, el('a', {class: 'casecard', href: 'case.html?case=' + id}, el('small', {}, `${i + 1} · ${c.first ? 'Start here' : 'Case: ' + c.module}`), el('b', {}, c.name), el('span', {}, `${n('lesson')} lessons · ${n('ask')} questions`), el('span', {class: 'path'}, stages.join(' › '))));
+    }))));
+  }
 })();
 </script>
 </body>

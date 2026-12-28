@@ -1,7 +1,7 @@
 import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=563';
 import * as LES from './lesion3d.js?v=563';
 import * as __C from './core.js?v=563'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=563';
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=601';
 import {RX, DX} from './explain.js?v=384';
 import {SCEN, GROUPS} from './scen.js?v=582';
 import {PT} from './patients.js?v=563';
@@ -13,13 +13,13 @@ import * as EX from './extras.js?v=563';
 import * as DV2 from './devices2.js?v=563';
 import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=563';
 import * as FLOW from './flow.js?v=563';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=384';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=605';
 import {IMG} from './images.js?v=477';
 import {STUDY} from './study.js?v=582';
-import * as L3 from './leads3d.js?v=563';
+import * as L3 from './leads3d.js?v=601';
 import {PEARL, together} from './pearls.js?v=384';
-import {LEADDIR, leadOf} from './rhythm.js?v=563';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=384';
+import {LEADDIR, leadOf} from './rhythm.js?v=601';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=605';
 import * as CL from './clot.js?v=563';
 import * as HS from './sounds.js?v=403';
 import * as DRP from './drips.js?v=384';
@@ -148,7 +148,7 @@ import('./core.js?v=563').then(m => m.on('error', showErr));
   LES.build(cutDefs()['4ch']); setTimeout(warm, 1500);
   // nerves, outer vessels and lymph nodes around the heart stay out of cutaways and case views (their switch brings them back)
   window.__X3D.hideGroups = g => S.cut.on || walking() ? ['nerve', 'ves'] : cur && cur.id !== 'normal' ? ['nerve', 'ves'].filter(k => g[k] !== true) : null;
-  window.__ex = EX; window.__sim = {setCond:v => { S.layer.cond = v; EX.showCond(v); syncLayerUI(); }, showLayer:k => { S.layer[k] = true; applyVis(); syncLayerUI(); }, callouts, caption, walkSync:v => { walkSync = v; if (v) $('#explain')?.classList.remove('on'); }, LES, snap, goPart:n => goPart(n), restore, shock, FLOW, flowLook, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, makeDrag, explain, mon,
+  window.__ex = EX; window.__sim = {runState:(st, first) => { applyState(Object.assign({st:null, mods:{}, vis:{}, dev:[], layers:{}, show:{}, lead:'II'}, st), first); target.qa = 0; target.qv = 0; hdTable(); }, restoreCase:() => { if (!cur) return; const st = stateOf(cur, curTx); applyState(st); hdTable(st); }, dropFocus:() => { clearFocus(); closePick(); $('#explain')?.classList.remove('on'); }, get curTx() { return curTx; }, setCond:v => { S.layer.cond = v; EX.showCond(v); syncLayerUI(); }, showLayer:k => { S.layer[k] = true; applyVis(); syncLayerUI(); }, callouts, caption, walkSync:v => { walkSync = v; if (v) $('#explain')?.classList.remove('on'); }, LES, snap, goPart:n => goPart(n), restore, shock, FLOW, flowLook, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, makeDrag, explain, mon,
     study:id => STUDY[id], showStage:i => showStage(i), setFlow:on => setFlow(on, true), zoomAt:k => zoomAt(k), focusKey:() => PEARL.case[cur?.id]?.focus, focusOn:(k, l, quiet) => focusOn(k, l, true, quiet),
     get st() { return lastState; }, get cur() { return cur; }, get vit() { return dripVit || medVit || lastState?.vit; }, get paOn() { return paOn; }, removePA:() => { paOn = false; showAllDev(lastState?.dev || []); mon.paMode = null; mon.resize(); }, step:(n, live) => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); if (live) { const mm = eng.mech(eng.t); mm.sys = mm.open > 0; flowStep(1 / 60, mm); } } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
 })();
@@ -167,7 +167,8 @@ function frame(sdt, dt) {
   for (const key of Object.keys(T)) T[key] = Array.isArray(T[key]) ? T[key].map((v, i) => lerp(v, target[key][i])) : lerp(T[key], target[key]);
   U.uInf.value.set(...T.inf); U.uKin.value.set(...T.kin); U.uDil.value.set(...T.dil);
   U.uEff.value = T.eff; U.uCol.value = T.col; U.uRVd.value = T.rvd; U.uSept.value = T.sept; U.uQA.value = T.qa; U.uQV.value = T.qv;
-  const m = (L3.isOn() && L3.mechNow()) || eng.mech(eng.t); m.sys = m.open > 0;
+  const tv = window.__ekg?.time ?? eng.t;   // the EKG section can hold the heart at one moment of a frozen strip
+  const m = (L3.isOn() && L3.mechNow()) || eng.mech(tv); m.sys = m.open > 0;
   U.uA.value = m.A; U.uV.value = m.V; U.uVt.value.set(m.V, m.Vt[0], m.Vt[1], m.Vt[2]); U.uVr.value = m.Vt[3];
   // the quiver follows the rhythm itself (AF, VF, torsades), whatever case or treatment produced it
   U.uQA.value = Math.max(T.qa, m.qa); U.uQV.value = Math.max(T.qv, m.qv);
@@ -179,7 +180,7 @@ function frame(sdt, dt) {
   DV2.valveFrame(U.uAVo.value);
   const vv = lastState?.vis || {}; U.uMRg.value = (vv.mr || eng.mods.mr) ? 0.45 : 0; U.uTRg.value = eng.mods.tr ? 0.4 : 0;
   if (FLOW.isOn()) phaseHud(m);
-  EX.update(eng, eng.t, m); pacingFrame(eng.t); ghostFrame(); focusFrame(); CL.update(sdt || 0.016, performance.now() / 1000); if (CL.isOn() && EX.OV.laa) EX.OV.laa.visible = false; defectFrame();
+  EX.update(eng, tv, m); pacingFrame(tv); window.__ekg?.frame?.(tv); ghostFrame(); focusFrame(); CL.update(sdt || 0.016, performance.now() / 1000); if (CL.isOn() && EX.OV.laa) EX.OV.laa.visible = false; defectFrame();
   if (L3.isOn()) L3.update(eng, eng.st?.v ? eng.st.v.map(x => x * eng.st.m) : null, dt);
   live12Frame(); HS.tick(eng, playing, speed); if (LS.open) listenFrame();
   { const dv = new Set([...(lastState?.dev || []), ...devShown]); LES.frame(sdt, dt, {asd:dv.has('asd'), vsd:dv.has('vsd'), occ:dv.has('asdocc'), clot:cur?.id === 'asd', V:m.V}); }
@@ -1069,7 +1070,7 @@ function live12Frame() {
   if (!live12On || $('#live12').classList.contains('min') && performance.now() - live12T < 500) return; const now = performance.now();
   if (!$('#live12').classList.contains('min')) live12.draw();
   if (now - live12T < 500) return; live12T = now;
-  $('#l12t').textContent = 'Live 12-lead · ' + (cur && cur.id !== 'normal' ? cur.title : patName || RHYTHMS[eng.rhythm].name);
+  $('#l12t').textContent = 'Live 12-lead · ' + (window.__ekg?.on ? window.__ekg.title : cur && cur.id !== 'normal' ? cur.title : patName || RHYTHMS[eng.rhythm].name);
   if (now - live12R > 1500) { live12R = now; const rd = read12(); $('#l12r').innerHTML = rd.filter(x => /Axis|ST segments|QRS|Other/.test(x)).map(x => x.replace(/ Quick check:.*$/, '')).join('<br>'); }
 }
 // pacing: flash the active lead tips and send an activation wave out from them through the heart wall
@@ -1288,7 +1289,7 @@ function goPart(name) {
 function frontFacing(h) { const n = h.face.normal.clone().transformDirection(h.object.matrixWorld); return n.dot(get().camera.position.clone().sub(h.point)) > 0; }
 
 function open12() {
-  m12Win(); $('#m12cap').textContent = '12-lead ECG, 25 mm/s, 10 mm/mV: ' + (cur ? cur.title : RHYTHMS[eng.rhythm].name);
+  m12Win(); $('#m12cap').textContent = '12-lead ECG, 25 mm/s, 10 mm/mV: ' + (window.__ekg?.on ? window.__ekg.title : cur ? cur.title : RHYTHMS[eng.rhythm].name);
   let r = $('#m12read'); if (!r) { r = el('div', {id:'m12read'}); $('#m12 .box').append(r); }
   r.innerHTML = ''; const rd = read12();
   r.append(el('div', {class:'r12h'}, el('b', {}, 'Reading this ECG'), el('span', {}, el('button', {class:'btn', on:{click:() => { $('#m12').classList.remove('on'); setLive12(true); }}}, '↔ Keep it open over the heart'), ' ', el('button', {class:'btn', on:{click:() => { $('#m12').classList.remove('on'); show12OnHeart(true); }}}, '🫀 Show these leads on the heart'))),
@@ -1319,7 +1320,7 @@ function openImg(im) {
 }
 // systematic read of the current 12-lead, calculated from the same heart vector that draws it
 function read12() {
-  const out = [], r = eng.rhythm, m = eng.mods, hr = eng.hrNow();
+  const out = [], r = eng.rhythm, m = eng.mods, hr = eng.hrNow(); if (window.__ekg?.mystery) return ['<b>Other:</b> the reading is hidden while you work it out.'];
   out.push(`<b>Rate and rhythm:</b> ${['vf', 'asys'].includes(r) ? 'no organized rate' : hr + ' a minute'}, ${RHYTHMS[r].name}.`);
   const b = [...eng.beats].reverse().find(x => x.q !== null && x.q < eng.t - 0.6);
   if (b && !['vf', 'asys', 'tdp', 'pmvt'].includes(r)) {

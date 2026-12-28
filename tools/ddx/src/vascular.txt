@@ -174,7 +174,7 @@
 - Spinal shock | Flaccid, areflexic paralysis below the injury; a neurological state that can occur without hypotension.
 - Septic shock | Fever and a source, usually days later.
 - Cardiogenic shock from blunt cardiac injury | Raised JVP, poor ventricle on echo.
-= Hypotension with bradycardia and warm, dry skin below the level of a spinal cord injury at or above T6 (loss of sympathetic tone); treat with fluid, then norepinephrine (MAP 85 to 90 for cord perfusion) and atropine for bradycardia.
+= Hypotension with bradycardia and warm, dry skin below the level of a spinal cord injury at or above T6 (loss of sympathetic tone); treat with fluid, then norepinephrine (MAP at least 75 to 80, no higher than 90 to 95, for 3 to 7 days for cord perfusion) and atropine for bradycardia.
 
 ## htn-emerg | Hypertensive emergency
 @ vascular: htn

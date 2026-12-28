@@ -60,7 +60,7 @@
     find: ['Low potassium with a high bicarbonate and a high-normal sodium, without a diuretic', 'Urine potassium high: the kidney is wasting it', 'Resistant hypertension at a young age'],
     dx: 'Primary aldosteronism (Conn syndrome), until the aldosterone-to-renin ratio says otherwise.',
     why: 'Aldosterone made independently of renin keeps sodium channels open in the collecting duct: sodium and water are kept (hypertension), potassium and acid are lost. Sodium stays high-normal because the volume expansion triggers an escape. It is the commonest curable cause of hypertension and is under-diagnosed; up to half have a normal potassium.',
-    tx: ['kcl', 'spiro', 'genetic'], bad: ['furos', 'thiazide'], smear: 'normo',
+    tx: ['kpo', 'arr', 'spiro'], bad: ['furos', 'thiazide'], smear: 'normo',
     next: [['Now', 'Aldosterone and renin (ratio) in the morning, after correcting potassium.'], ['Weeks', 'Confirm with saline suppression, then CT and adrenal vein sampling to find a one-sided adenoma.'], ['Months', 'Laparoscopic adrenalectomy cures or improves blood pressure in most one-sided cases; otherwise lifelong spironolactone.']]});
 
   add('Ward and ICU chemistry', {id: 'k_raas', n: 'Potassium 6.6 after a tummy bug, on heart failure tablets', sex: 'M', age: 86,
@@ -70,7 +70,7 @@
     find: ['Potassium 6.6 with ECG changes: treat now', 'Creatinine up from a baseline of 1.6: acute kidney injury on chronic kidney disease', 'Mild acidosis adds to the potassium shift out of cells'],
     dx: 'Hyperkalemia from ACE inhibitor plus aldosterone blocker during dehydration (a "sick day" AKI).',
     why: 'The ACE inhibitor lowers aldosterone, spironolactone blocks what is left, and the dehydrated kidney filters less: potassium has no way out. The efferent arteriole, relaxed by the ACE inhibitor, can no longer hold up filtration when blood volume falls.',
-    tx: ['cagluc', 'insulinfirst', 'salbutamol', 'stop_raas', 'fluids', 'binder_k'], bad: ['kcl', 'nsaid'], smear: 'normo',
+    tx: ['cagluc', 'insulin2', 'salbutamol', 'stop_raas', 'fluids', 'binder_k'], bad: ['kcl', 'nsaid'], smear: 'normo',
     next: [['Minutes', 'Calcium gluconate protects the heart; insulin with dextrose and nebulized albuterol shift potassium into cells.'], ['Hours', 'Fluids restore filtration; a binder removes potassium. Dialysis if it will not come down or he stops passing urine.'], ['Later', 'Restart at lower doses; teach sick-day rules.']]});
 
   add('Ward and ICU chemistry', {id: 'dka_eu', n: 'Ketoacidosis with a glucose of 180', sex: 'F', age: 54,
@@ -80,7 +80,7 @@
     find: ['Anion gap 24 with high ketones: ketoacidosis', 'Glucose only 180: the SGLT2 inhibitor is pouring glucose into the urine', 'Not lactate: the gap is ketones'],
     dx: 'Euglycemic diabetic ketoacidosis from an SGLT2 inhibitor around surgery and fasting.',
     why: 'Gliflozins lower glucose by making the kidney excrete it, so insulin falls and glucagon rises even though the blood sugar looks acceptable. Fasting, surgery and vomiting tip the balance to ketone production. A normal-looking glucose delays the diagnosis.',
-    tx: ['stop_sglt2', 'insulin', 'dextrose', 'fluids', 'kreplace'], bad: ['bicarb', 'stopsaline'], smear: 'normo',
+    tx: ['stop_sglt2', 'fluids2', 'kreplace', 'insulin', 'dextrose'], bad: ['bicarb', 'stopsaline'], smear: 'normo',
     next: [['Now', 'Check ketones and a gas in any unwell patient on an SGLT2 inhibitor, whatever the glucose.'], ['Hours', 'Insulin infusion with dextrose from the start (glucose is already low-normal), potassium replacement.'], ['Future', 'Stop gliflozins 3 days before planned surgery and restart only when eating normally.']]});
 
   add('Ward and ICU chemistry', {id: 'aka', n: 'Vomiting after a binge, acidotic with a normal glucose', sex: 'M', age: 47,
@@ -212,7 +212,7 @@
     find: ['High phosphate and low calcium: the failing kidney cannot excrete phosphate or make calcitriol (PTH will be high)', 'Normocytic anemia with adequate ferritin: too little erythropoietin', 'Metabolic acidosis with a raised gap from retained acids', 'Potassium creeping up'],
     dx: 'Chronic kidney disease stage 5 with mineral and bone disorder, anemia of CKD and metabolic acidosis.',
     why: 'Loss of nephrons means phosphate, acid and potassium build up, and less calcitriol and erythropoietin are made. High phosphate and low calcitriol drive PTH up, which dissolves bone and calcifies vessels. Uremic toxins cause itching and anorexia.',
-    tx: ['phos_bind', 'epo', 'bicarb', 'binder_k', 'dialysis'], bad: ['kcl', 'nsaid'], smear: 'normo',
+    tx: ['phos_bind', 'epo', 'alkali', 'binder_k', 'dialysis'], bad: ['kcl', 'nsaid'], smear: 'normo',
     next: [['Now', 'Phosphate binders with meals, oral bicarbonate, check iron then an ESA.'], ['Weeks', 'Plan dialysis access (fistula takes months to mature) or a pre-emptive transplant work-up.'], ['When', 'Start dialysis for symptoms, refractory potassium, acidosis or fluid, not for a number.']]});
 
   add('Bones and minerals', {id: 'nephrotic', n: 'Puffy eyes and frothy urine, albumin 1.7', sex: 'M', age: 58,
@@ -222,7 +222,7 @@
     find: ['Very low albumin with heavy protein loss in urine (protein:creatinine ratio would be above 3,000 mg/g)', 'Low total calcium but normal ionized calcium: the low albumin carries less calcium, the active fraction is fine', 'High fibrinogen and platelets: hypercoagulable state'],
     dx: 'Nephrotic syndrome (in a 58-year-old man, membranous nephropathy is most likely).',
     why: 'Damaged podocytes let albumin pour into the urine. Low oncotic pressure and salt retention cause edema; the liver makes more lipids and clotting factors; antithrombin is lost in urine. Renal vein thrombosis and pulmonary emboli are real risks, especially in membranous disease with albumin under 2.5.',
-    tx: ['albumin_neph', 'genetic'], bad: ['cagluc', 'albumin'], smear: 'normo',
+    tx: ['albumin_neph', 'pla2r'], bad: ['cagluc', 'albumin'], smear: 'normo',
     next: [['Now', 'Urine protein:creatinine ratio, anti-PLA2R antibody, lipids, and a kidney biopsy.'], ['Weeks', 'Diuretic, ACE inhibitor or ARB, statin, consider anticoagulation; rituximab if membranous and not settling.'], ['Watch', 'Leg or flank pain, hematuria or breathlessness: think thrombosis.']]});
 
   // ---------- more blood counts ----------
@@ -243,7 +243,7 @@
     find: ['Very high white count of mature neutrophils and bands, no blasts: a leukemoid reaction, not leukemia', 'Creatinine above 1.5 and WBC above 15: severe C. difficile infection', 'Low albumin and potassium from colitis'],
     dx: 'Severe Clostridioides difficile colitis with a leukemoid reaction.',
     why: 'A leukemoid reaction is a white count over about 50 from a strong stimulus (C. difficile, severe infection, hemorrhage, some tumors). The cells are mature, with toxic granulation, unlike CML (basophils, all stages of maturation) or acute leukemia (blasts).',
-    tx: ['stopdrug', 'abx2', 'fluids', 'kcl'], bad: ['hydroxyurea', 'chemo0'], smear: 'toxic',
+    tx: ['stopdrug', 'vancopo', 'fluids', 'krep2'], bad: ['hydroxyurea', 'chemo0'], smear: 'toxic',
     next: [['Now', 'Stop clindamycin; oral vancomycin or fidaxomicin; contact precautions.'], ['Watch', 'Ileus, rising lactate or distension: CT for toxic megacolon and early surgical review.'], ['Later', 'White count falls over days if treatment is working.']]});
 
   add('More blood counts', {id: 'preop_anaemia', n: 'Hb 9.8 three weeks before a hip replacement', sex: 'M', age: 71,

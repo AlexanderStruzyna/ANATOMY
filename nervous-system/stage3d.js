@@ -6,7 +6,7 @@ import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tub
 import {MAG} from './stagemag.js?v=399';
 import {STAGE, ACT} from './stagecases.js?v=561';
 import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=561';
-import {OV} from './stageact.js?v=561';
+import {OV} from './stageact.js?v=605';
 import {MUSC, CRANIAL} from './data.js?v=384';
 import {keyItems, nerveWord} from './stagekey.js?v=563';
 const {THREE, S} = C;

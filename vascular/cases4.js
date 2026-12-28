@@ -331,7 +331,7 @@ export const MORE4 = [
     view:'chest', hl:['svc', 'ivc'], focusHeart:1,
     find:['Air enters the pleural space and cannot leave: pressure builds, the mediastinum shifts and kinks the venae cavae', 'Obstructive shock: venous return falls, so cardiac output falls', 'Ventilated patients develop it fast because positive pressure keeps pumping air in'],
     dx:['Clinical diagnosis: do not wait for a chest X-ray', 'Bedside ultrasound: no lung sliding, no B-lines, a lung point'],
-    mgmt:['Immediate needle decompression (4th or 5th space mid-axillary, or 2nd space mid-clavicular) or finger thoracostomy', 'Chest drain afterwards', '100% oxygen'],
+    mgmt:['Immediate needle decompression (4th or 5th space just in front of the mid-axillary line, or 2nd space mid-clavicular) or finger thoracostomy', 'Chest drain afterwards', '100% oxygen'],
     pearl:'Hypotension, hypoxia and high airway pressure in a ventilated trauma patient: decompress first, image later.',
     tx:{steps:[['oxy'], ['needle']], harm:{fluids:'Fluid does not fix a mechanical obstruction; decompression does.', ctA:'Sending an unstable tension pneumothorax to the scanner can kill.'}}},
 

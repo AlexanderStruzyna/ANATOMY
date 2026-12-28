@@ -22,7 +22,7 @@
     note: 'The fibrinogen source: 10 units raise it by about 100 mg/dL. Fibrinogen is the first factor to fall in massive bleeding.'});
   T('pcc', '4-factor PCC', 'Blood products', {d: 'Prothrombin complex concentrate, dosed by INR and weight.', eff: {inr: -5, pt: -60}, t: 20,
     note: 'Replaces factors II, VII, IX and X within minutes. Always with vitamin K, because it wears off in 6\u20138 hours while warfarin lasts days.'});
-  T('crossmatch', 'Group, screen and crossmatch', 'Blood products', {d: 'Tell the laboratory autoantibodies are suspected.', t: 45,
+  T('crossmatch', 'Group, screen and crossmatch', 'Blood products', {d: 'Finds the blood group, looks for red cell antibodies and sets units aside.', t: 45,
     note: 'In warm autoimmune hemolysis every unit may be incompatible: the lab issues the least incompatible blood. Never withhold blood from a patient with cardiac ischemia because of the screen.'});
   T('ratio', 'Balanced 1:1:1 transfusion', 'Blood products', {d: 'Red cells, plasma and platelets in equal measure.', eff: {inr: -0.3, fib: 50, plt: 20, hgb: 1}, t: 60,
     note: 'Resuscitate with blood, not crystalloid: balanced ratios reduce death from exsanguination.'});
@@ -135,13 +135,13 @@
     note: 'Glucose without thiamine can precipitate Wernicke encephalopathy, and thiamine lack itself causes a lactic acidosis.'});
   T('slowfeed', 'Halve the feed, build up slowly', 'Electrolytes', {d: '10\u201320 kcal/kg/day at first, up over 4\u20137 days.', t: 1440, note: 'Refeeding syndrome is caused by the feeding rate, so that is what you change.'});
   T('morefeed', 'Increase the feed', 'Electrolytes', {d: 'Push calories to catch up.', harm: 1, eff: {phos: -0.5, k: -0.4, mg: -0.2}, t: 720, note: 'Drives phosphate, potassium and magnesium further into cells.'});
-  T('feed', 'Start feeding', 'Electrolytes', {d: 'Enteral nutrition.', t: 720, note: 'Restores vitamin K intake and gut flora. Introduce carefully in the malnourished.'});
+  T('feed', 'Start feeding', 'Electrolytes', {d: 'Enteral nutrition.', t: 720, note: 'Keeps the gut lining and muscle. Build up slowly in a malnourished patient.'});
   T('bicarb', 'Sodium bicarbonate', 'Electrolytes', {d: 'IV bicarbonate to correct the pH.', harm: 1, eff: {hco3: 4, ph: 0.05, k: -0.2, ica: -0.3, na: 3, pco2: 4},
     t: 30, note: 'Does not improve outcomes in DKA or lactic acidosis above pH 7.0, lowers ionized calcium and potassium, and in tumor lysis it precipitates calcium phosphate. Fix the cause and the ventilation.'});
   T('balanced', 'Switch to a balanced crystalloid', 'Fluids', {d: 'Lactated Ringer\u2019s or Plasma-Lyte.', eff: {cl: -8, hco3: 3}, t: 240,
     note: 'Less chloride, so less hyperchloremic acidosis, and in large volumes slightly better kidney outcomes than saline.'});
   T('stopsaline', 'Stop the saline', 'Fluids', {d: 'No more 0.9% sodium chloride.', eff: {cl: -4, hco3: 2}, t: 240, note: 'Each liter carries 154 mEq of chloride, far more than plasma.'});
-  T('fluids', 'Balanced crystalloid 30 mL/kg', 'Fluids', {d: 'Resuscitation fluid for sepsis.', eff: {lac: -1.2, cr: -0.3, hgb: -0.6, na: 1}, t: 120, note: 'Give it as boluses with reassessment, not as a tick-box.'});
+  T('fluids', 'Balanced crystalloid 30 mL/kg', 'Fluids', {d: 'First fluid for septic shock, over the first 3 hours.', eff: {lac: -1.2, cr: -0.3, hgb: -0.6, na: 1}, t: 120, note: 'Give it as boluses with reassessment, not as a tick-box.'});
   T('fluids2', 'Isotonic fluids first', 'Fluids', {d: '15\u201320 mL/kg in the first hour for DKA or HHS.', eff: {glu: -60, na: 1, cr: -0.4, bun: -6, osm: -8}, t: 60,
     note: 'Rehydration alone lowers the glucose substantially and restores perfusion before insulin goes in.'});
   T('fluids3', 'Crystalloid for myoglobin', 'Fluids', {d: 'Aiming for urine output 200\u2013300 mL/h.', eff: {ck: -8000, cr: -0.6, k: -0.4}, t: 360,
@@ -153,7 +153,7 @@
   T('saline0', 'Isotonic saline for low sodium', 'Fluids', {d: '0.9% saline in SIADH.', harm: 1, eff: {na: -2, uosm: 60}, t: 240,
     note: 'In SIADH the kidney excretes the salt and keeps the water, so the sodium can fall further. Hypertonic saline or fluid restriction instead.'});
   T('hypertonic', '3% saline 100\u2013150 mL', 'Fluids', {d: 'A bolus over 10 minutes, repeated up to three times.', eff: {na: 5, osm: 10}, t: 30,
-    note: 'For seizures, coma or vomiting from hyponatremia: raise by 4\u20136 mEq/L quickly, then stop and hold the day\u2019s total to 8.'});
+    note: 'For seizures, coma or vomiting from hyponatremia: raise by 4\u20136 mEq/L quickly, then stop. No more than 10 to 12 mEq/L in 24 hours in total, or 8 if the risk of osmotic demyelination is high.'});
   T('restrict', 'Fluid restriction', 'Fluids', {d: '800\u20131000 mL a day.', eff: {na: 3, uosm: -40}, t: 1440, note: 'First-line in SIADH; it fails when the urine osmolality is very high.'});
   T('tolvap', 'Urea, salt tablets or a vaptan', 'Fluids', {d: 'Second-line treatments for SIADH.', eff: {na: 4}, t: 1440, note: 'Vaptans must be started in hospital: they can raise the sodium too fast.'});
   T('morefluid', 'More fluid', 'Fluids', {d: 'Continue fluids in a breathless patient.', harm: 1, eff: {bnp: 400, po2: -8}, t: 60, note: 'In circulatory overload the lungs are already wet.'});
@@ -195,7 +195,7 @@
   T('dextrose50', 'IV dextrose', 'Support', {d: '25 g of glucose for hypoglycemia.', eff: {glu: 70, k: -0.2}, t: 10, note: 'Recheck in 15 minutes and then feed: a single bolus wears off.'});
   T('glucose2', 'Glucose infusion', 'Support', {d: '10% dextrose with hourly glucose checks.', eff: {glu: 40}, t: 120, note: 'The failing liver cannot make glucose: hypoglycemia is easy to miss in a confused patient.'});
   T('warm', 'Warm the patient', 'Support', {d: 'Warmed fluids, forced-air blanket.', eff: {inr: -0.2, plt: 10}, t: 60, note: 'Clotting enzymes stop working when cold: hypothermia is part of the lethal triad.'});
-  T('analgesia', 'Analgesia within 30 minutes', 'Support', {d: 'Strong analgesia, usually opioid, by protocol.', t: 30, note: 'In sickle crisis, delay is the commonest failure of care; patients are not drug-seeking.'});
+  T('analgesia', 'Analgesia within 30 minutes', 'Support', {d: 'The right drug for the pain, given early and repeated.', t: 30, note: 'Ask for a pain score again after 15 to 30 minutes and adjust.'});
   T('nonsaid', 'Avoid NSAIDs and IM injections', 'Support', {d: 'Acetaminophen and opioids instead.', t: 10, note: 'NSAIDs block platelets; intramuscular injections cause deep hematomas in a bleeder.'});
   T('im', 'Intramuscular injection', 'Support', {d: 'Give the drug into muscle.', harm: 1, t: 10, note: 'Causes large, painful hematomas in hemophilia and severe thrombocytopenia.'});
   T('nsaid', 'NSAID for the pain', 'Support', {d: 'Ibuprofen or similar.', harm: 1, eff: {cr: 0.5, plt: -10}, t: 240, note: 'Harmful where kidney perfusion depends on prostaglandins (myeloma, cirrhosis, AKI) and in any bleeding disorder.'});
@@ -216,7 +216,7 @@
   T('stopdrug', 'Stop the culprit drug', 'Specific', {d: 'And everything that cross-reacts with it.', eff: {eos: -8, ldh: -200, hapto: 20}, t: 1440, note: 'The single most effective step in drug-induced hemolysis, DRESS and drug-induced cytopenias.'});
   T('stopstatin', 'Stop myotoxic drugs', 'Specific', {d: 'Statins, fibrates and other muscle toxins.', eff: {ck: -4000}, t: 1440, note: 'And review interacting drugs such as macrolides and some antifungals.'});
   T('compartment', 'Check the compartments', 'Tests', {d: 'Examine, and measure pressures if tense.', t: 30, note: 'A crushed limb can need fasciotomy; pain out of proportion and pain on passive stretch come before pulselessness.'});
-  T('monitorq6', 'Electrolytes every 6 hours', 'Tests', {d: 'Potassium, phosphate, calcium, urate, creatinine.', t: 360, note: 'Tumor lysis and rhabdomyolysis move hour to hour: a daily round of bloods is not enough.'});
+  T('monitorq6', 'Electrolytes every 6 hours', 'Tests', {d: 'Potassium, sodium, phosphate, calcium and creatinine.', t: 360, note: 'These numbers move hour to hour here: once a day is not enough.'});
   T('monitorhgb', 'Serial hemoglobin', 'Tests', {d: 'Repeat the count and reticulocytes.', t: 360, note: 'Shows whether hemolysis has stopped and the marrow is answering.'});
   T('mma', 'Methylmalonic acid and homocysteine', 'Tests', {d: 'Sent before replacement.', t: 120, note: 'Both rise in B12 deficiency; homocysteine alone rises in folate deficiency. Useful when B12 is borderline.'});
   T('electro', 'Hemoglobin electrophoresis', 'Tests', {d: 'HPLC or electrophoresis.', t: 1440, note: 'HbA2 over 3.5% confirms beta thalassemia trait; alpha trait needs genetic testing.'});
@@ -225,21 +225,21 @@
   T('flow', 'Flow cytometry', 'Tests', {d: 'Immunophenotype the circulating cells.', t: 720, note: 'Separates CLL from reactive lymphocytosis and types an acute leukemia.'});
   T('marrow', 'Bone marrow aspirate and trephine', 'Tests', {d: 'Marrow for morphology, cytogenetics and hemophagocytosis.', t: 1440, note: 'Needed to diagnose leukemia, myelodysplasia and HLH, and to explain an unexplained pancytopenia.'});
   T('trigger', 'Find the HLH trigger', 'Tests', {d: 'EBV, CMV, HIV, lymphoma, rheumatic disease.', t: 1440, note: 'Treating the trigger is half the treatment.'});
-  T('organs', 'Check for organ damage and call the specialist', 'Tests', {d: 'Look for what this illness has done to the organs it targets, and involve the right team early.', t: 1440, note: 'Which organ matters depends on the diagnosis: read the plan for this patient below.'});
+  T('organs', 'Check for organ damage and call the specialist', 'Tests', {d: 'Look for what this illness has done to the organs it targets, and involve the right team early.', t: 1440, note: 'Which organ matters depends on the diagnosis.'});
   T('organs_dress', 'Screen the organs', 'Tests', {d: 'Liver, kidneys, heart and thyroid in DRESS.', t: 1440, note: 'Thyroiditis can appear up to 3 months later.'});
   T('tox', 'Call poison control and toxicology', 'Specific', {d: 'Expert help now, and a blood level if the lab can run one.', t: 15, note: 'Levels often take hours to come back. Treat on the history, the gas and the gaps.'});
   T('fomepizole', 'Fomepizole 15 mg/kg IV', 'Specific', {d: 'Blocks alcohol dehydrogenase, so methanol and ethylene glycol stop turning into acid.', eff: {hco3: 1, ph: 0.02}, t: 30, note: 'Then 10 mg/kg every 12 hours for 4 doses, then 15 mg/kg every 12 hours; every 4 hours during dialysis, which removes it. Ethanol is the back-up if there is no fomepizole. It does not clear acid that has already formed.'});
   T('folinic', 'Folinic acid (leucovorin) IV', 'Specific', {d: 'Helps clear formate, the methanol product that damages the optic nerve.', t: 60, note: 'Low risk but the evidence is limited. Folic acid if there is no folinic acid. For ethylene glycol, thiamine and pyridoxine are given instead: with an unknown bottle, give all three.'});
   T('dialysis_tox', 'Hemodialysis to clear the poison', 'Specific', {d: 'Removes the poison and its acid, and corrects the pH.', eff: {ph: 0.2, hco3: 12, osm: -45, cr: -1, bun: -10}, t: 240, note: 'For toxic alcohols: severe acidosis, vision loss or kidney injury. For salicylate: confusion, severe acidosis, kidney injury, fluid in the lungs or a very high level.'});
   T('alkalinize', 'Bicarbonate infusion to alkalinize the urine', 'Specific', {d: 'Traps salicylate in the urine and keeps it out of the brain.', eff: {hco3: 4, ph: 0.04, k: -0.3}, t: 240, note: 'Aim for a urine pH of 7.5 to 8. It fails if potassium is low, so replace potassium at the same time.'});
-  T('doppler', 'Ultrasound both legs', 'Tests', {d: 'Look for the thrombosis HIT causes.', t: 120, note: 'Half of patients with HIT have a clot, which changes the duration of treatment.'});
+  T('doppler', 'Ultrasound both legs', 'Tests', {d: 'Looks for a clot in the deep veins.', t: 120, note: 'A clot changes the drug, the dose and how long treatment lasts.'});
   T('ctpa', 'CT pulmonary angiogram', 'Tests', {d: 'Confirm the embolism.', t: 60, note: 'Do not delay anticoagulation for the scan when suspicion is high and bleeding risk is low.'});
-  T('echo', 'Echocardiogram', 'Tests', {d: 'Look at the right ventricle.', t: 120, note: 'Strain in a normotensive patient marks the submassive group that needs watching closely.'});
-  T('scope', 'Endoscopy, upper and lower', 'Tests', {d: 'Find the source of iron loss.', t: 10080, note: 'Iron deficiency in an adult man or a postmenopausal woman is cancer until proven otherwise.'});
+  T('echo', 'Echocardiogram', 'Tests', {d: 'Shows how the ventricles and valves work.', t: 120, note: 'In pulmonary embolism, a strained right ventricle with a normal pressure marks the group that needs close watching.'});
+  T('scope', 'Endoscopy, upper and lower', 'Tests', {d: 'Finds the source of blood loss.', t: 10080, note: 'Iron deficiency in a man or after menopause needs both: cancer has to be ruled out.'});
   T('synacthen', 'Cosyntropin (ACTH) stimulation test', 'Tests', {d: 'Once the patient is stable, on dexamethasone if needed.', t: 1440, note: 'Cortisol at 30 and 60 minutes after 250 \u00b5g cosyntropin.'});
   T('haemonc', 'Hematology, same day', 'Tests', {d: 'Involve hematology urgently.', t: 60, note: 'Acute leukemia, TTP and HLH are all same-day problems.'});
   T('nsurg', 'Neurosurgical review', 'Tests', {d: 'Discuss the intracranial bleed.', t: 60, note: 'Reversal first, then imaging and surgical decision.'});
-  T('watch', 'Watch and wait', 'Tests', {d: 'No treatment, planned review.', t: 10080, note: 'In early CLL, treating before symptoms does not help and causes harm.'});
+  T('watch', 'Watch and wait', 'Tests', {d: 'No treatment, planned review.', t: 10080, note: 'Right when early treatment does not improve the outcome. Agree when to look again and what would change the plan.'});
   T('chemo0', 'Start chemotherapy now', 'Specific', {d: 'Treat the high count itself.', harm: 1, t: 1440, note: 'Mature lymphocytes do not cause leukostasis; treatment is for symptoms, cytopenias or bulky disease.'});
   T('wait', 'Wait for more results', 'Tests', {d: 'Hold treatment until the diagnosis is certain.', harm: 1, t: 240,
     note: 'In APL, febrile neutropenia and septic shock, waiting is the error: treat on suspicion.'});

@@ -2,7 +2,7 @@
 // Easy: the next step is shown on request, no time pressure. Medium: the patient slowly worsens until the next key
 // step is done, harmful choices cost points. Extreme: faster decline, surprise events that need the right response,
 // a time limit and hints cost points. The 💡 Hint button works at every level.
-import {TX, CASES, GROUPS, byId} from './cases.js?v=561';
+import {TX, CASES, GROUPS, byId} from './cases.js?v=605';
 import {popup} from './xsec.js?v=384';
 import {whyTx} from './casefit.js?v=561';
 
@@ -15,7 +15,7 @@ const WHY = {
   smr:'Protect the spine until injury is excluded: collar or blocks, flat, log roll. Prevents a second injury.',
   mri:'MRI shows the cord, discs, hematoma, abscess and ligaments; it is the test for any cord or cauda equina picture.',
   ctP:'Shows the retroperitoneal hematoma, its size and whether it is still bleeding.', ctHip:'Shows a concentric joint, loose fragments and an acetabular fracture after the hip is back in.', ct:'Fast CT of the spine shows fractures and alignment; done first in trauma.',
-  map:'Keep MAP 85 to 90 mmHg for the first week: the injured cord loses autoregulation and hypotension extends the injury.',
+  map:'Keep MAP at least 75 to 80 and no higher than 90 to 95 mmHg for 3 to 7 days: the injured cord loses autoregulation and hypotension extends the injury.',
   atro:'High cord injury removes sympathetic tone (T1-T4 cardiac): vagal bradycardia, worst with suctioning. Atropine ready.',
   vc:'Measure vital capacity and negative inspiratory force every few hours: below 20 mL/kg (or NIF weaker than -30) means the diaphragm is failing.',
   intub:'C3-C5 keeps the diaphragm alive. A lesion at or above C5 often needs early, controlled intubation before failure.',

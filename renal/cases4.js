@@ -2,7 +2,7 @@
 // febrile UTI in a toddler with reflux, normal anion gap acidosis, tenofovir Fanconi syndrome, CKD mineral bone disease,
 // stress incontinence, magnesium toxicity in pre-eclampsia, methanol, a falsely high potassium, Wilms tumour).
 // Same format as cases.js; appended to CASES. Next-step timelines are built automatically for these cases.
-import {CASES} from './cases.js?v=527';
+import {CASES} from './cases.js?v=605';
 CASES.push(
   {id:'cystitis', g:'Infection', n:'Burning and frequency in a young woman: uncomplicated cystitis', sum:'Lower UTI with no fever or flank pain: short antibiotic course, no imaging.',
     story:'24-year-old woman (police dispatcher), sexually active, 2 days of burning on passing urine, frequency, urgency and suprapubic discomfort. No fever, no flank pain, no vaginal discharge. Not pregnant.',
@@ -12,7 +12,7 @@ CASES.push(
     dx:['Clinical diagnosis; a urine dip is optional; send a culture if recurrent, failed treatment, pregnancy, or a man'],
     mgmt:['Nitrofurantoin for 5 days, or fosfomycin single dose, or trimethoprim-sulfamethoxazole for 3 days where resistance is low', 'Avoid fluoroquinolones for simple cystitis (side effects, resistance)', 'Recurrent (3 a year): post-coital or daily prophylaxis, vaginal estrogen after menopause'],
     pearl:'Nitrofurantoin works only in the bladder: never use it for pyelonephritis, and avoid it if eGFR is under 30.',
-    tx:{steps:[['ua'], ['abx']], harm:{ctcon:'Imaging is not needed for simple cystitis.', foley:'A catheter adds infection risk and has no role.'}}},
+    tx:{steps:[['ua'], ['oralabx']], harm:{ctcon:'Imaging is not needed for simple cystitis.', foley:'A catheter adds infection risk and has no role.'}}},
 
   {id:'vurkid', g:'Infection', n:'Fever with no focus in a toddler: febrile UTI and reflux', sum:'A 14-month-old with fever and irritability; the urine is the source; reflux on imaging.',
     story:'14-month-old girl with 2 days of fever to 39.6 °C, irritability, poor feeding and vomiting. No cough, ears and throat normal. A catheter urine sample shows nitrites and many white cells. Second febrile UTI in 6 months.',
@@ -62,7 +62,7 @@ CASES.push(
     dx:['History and a 3-day bladder diary; urine dip to exclude infection; post-void residual', 'Cough stress test; urodynamics only before surgery or if unclear'],
     mgmt:['Supervised pelvic floor muscle training for at least 3 months, weight loss, stop smoking, treat constipation and cough', 'Vaginal estrogen if post-menopausal; continence pessary', 'Surgery if conservative care fails: colposuspension, autologous fascial sling, urethral bulking (mesh slings are restricted in some countries)'],
     pearl:'Anticholinergic bladder drugs treat urge, not stress, incontinence (and can confuse older adults).',
-    tx:{steps:[['ua'], ['bscan']], harm:{foley:'A long-term catheter is not a treatment for stress incontinence.', abx:'No infection.'}}},
+    tx:{steps:[['ua'], ['bscan'], ['pelvicfloor'], ['urology']], harm:{foley:'A long-term catheter is not a treatment for stress incontinence.', abx:'No infection.'}}},
 
   {id:'hypermag', g:'Calcium, magnesium, phosphate', n:'Floppy and slow breathing on a magnesium drip for pre-eclampsia', sum:'Magnesium toxicity: lost reflexes first, then breathing, then the heart. Calcium is the antidote.',
     story:'32-year-old woman (HR manager), 6 hours after delivery, on IV magnesium sulfate for severe pre-eclampsia. Urine output has dropped to 10 mL/h. She is drowsy, her knee reflexes are absent, respiratory rate 8. Magnesium level 11.7 mg/dL.',
@@ -102,7 +102,7 @@ CASES.push(
     dx:['Ultrasound then CT or MRI of the abdomen and CT chest (lung metastases)', 'Do not press hard or repeatedly on the mass: it can rupture'],
     mgmt:['Children\'s cancer center: chemotherapy and nephrectomy (order differs between North American and European protocols), radiotherapy for higher stages', 'Over 90% survival for most stages'],
     pearl:'Feel a child\'s abdomen gently once: a Wilms tumor can rupture and spread with repeated examination.',
-    tx:{steps:[['us'], ['ctcon']], harm:{biopsy:'Percutaneous biopsy risks spilling tumor (upstaging); it is done only in selected cases at a specialist center.'}}},
+    tx:{steps:[['us'], ['ctcon'], ['urology']], harm:{biopsy:'Percutaneous biopsy risks spilling tumor (upstaging); it is done only in selected cases at a specialist center.'}}},
 
   // added 2026-12-22
   {id:'ahus', sc:{s:['glomerulus'], tx:0}, g:'Glomerular disease', n:'Atypical HUS (complement-mediated): kidney failure and low platelets after childbirth', sum:'A clotting storm in the glomerulus with no diarrhea: rule out TTP the same day, then block complement early.',
