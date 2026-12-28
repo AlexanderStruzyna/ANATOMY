@@ -3,7 +3,7 @@ import * as LES from './lesion3d.js?v=563';
 import * as __C from './core.js?v=563'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=563';
 import {RX, DX} from './explain.js?v=384';
-import {SCEN, GROUPS} from './scen.js?v=563';
+import {SCEN, GROUPS} from './scen.js?v=582';
 import {PT} from './patients.js?v=563';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
@@ -15,7 +15,7 @@ import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=563';
 import * as FLOW from './flow.js?v=563';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=384';
 import {IMG} from './images.js?v=477';
-import {STUDY} from './study.js?v=563';
+import {STUDY} from './study.js?v=582';
 import * as L3 from './leads3d.js?v=563';
 import {PEARL, together} from './pearls.js?v=384';
 import {LEADDIR, leadOf} from './rhythm.js?v=563';
@@ -810,8 +810,11 @@ function focusOn(k, label, fly, quiet) {
 }
 // move in on a part without changing the direction of the current view or cut
 function zoomAt(k) {
-  const p = focusPos(k); if (!p) return false; if (S.cut.on) return focusOn(k, null, true, true);
-  const v = VIEWS[curView] || VIEWS.front; flyTo(p.clone().multiplyScalar(0.8), new THREE.Vector3(...v.dir).normalize(), defaultDist() * 0.6); return true;
+  const p = focusPos(k); if (!p) return false; clearFocus();
+  if (S.cut.on) {   // stay square to the cut and go close to the part
+    const cd = cutDefs()[curView], n = S.cut.n, q = p.clone().addScaledVector(n, -(n.dot(p) + S.cut.d)), c0 = cd ? cd.p.clone().addScaledVector(n, -(n.dot(cd.p) + S.cut.d)) : q, dir = cd?.cam ? cd.cam.clone() : n.clone().negate(); if (curView === 'axial') dir.set(0, -1, 0.02);
+    flyTo(c0.lerp(q, 0.75), dir, defaultDist() * ({sax:0.34, aov:0.22, valve:0.4, axial:0.42, '4ch':0.4, lax:0.4}[curView] || 0.55)); return true; }
+  const v = VIEWS[curView] || VIEWS.front; flyTo(p.clone().multiplyScalar(0.8), new THREE.Vector3(...v.dir).normalize(), defaultDist() * (S.see ? 0.82 : 0.6)); return true;
 }
 // labels with a pointer line for the parts a Step by step step talks about
 let calls = [];
