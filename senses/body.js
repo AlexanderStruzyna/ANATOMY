@@ -1,5 +1,5 @@
 // Where on the body: the real skin surface (BodyParts3D) as a plain figure, painted where each rash sits.
-import {THREE, V, col, clamp, lerp, smooth, fbm, noise, mat, tissue, pack, eyeball, FACEP, EYE} from './kit.js?v=600';
+import {THREE, V, col, clamp, lerp, smooth, fbm, noise, mat, tissue, pack, eyeball, FACEP, EYE} from './kit.js?v=601';
 export const BODY_DEF = {rash: 0, kind: 'eczema', skin: '#c99a7a', turn: 0, who: 'man'};
 // spots: [x, y, z, radius, back?]; x is mirrored unless `one`. Heights: feet 0, top of the head 164.
 const Z = {

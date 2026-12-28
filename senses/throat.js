@@ -1,6 +1,6 @@
 // The throat: the open mouth seen from the front. x to the viewer's right (patient's left), y up, z to the viewer.
 // The face, lips, teeth and gums are the real surfaces (BodyParts3D), with the lower jaw swung open; the inside of the mouth is sculpted.
-import {THREE, V, col, clamp, lerp, smooth, rng, noise, fbm, mat, glass, canvasTex, setPos, tube, ball, slab, many, needle, aim, tissue, mesh, head} from './kit.js?v=600';
+import {THREE, V, col, clamp, lerp, smooth, rng, noise, fbm, mat, glass, canvasTex, setPos, tube, ball, slab, many, needle, aim, tissue, mesh, head} from './kit.js?v=601';
 export const THR_DEF = {red: 0, ton: 0, exu: 0, pta: 0, pet: 0, open: 1, uv: 0, coat: 0, thrush: 0, rash: 0, prop: '', out: 0, skin: '#c98f6b'};
 export async function build(onP) {
   const root = new THREE.Group(), R = rng(9), add = (n, o, p) => { o.userData.name = n; (p || root).add(o); return o; };

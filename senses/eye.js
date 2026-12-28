@@ -1,6 +1,6 @@
 // The eye: a whole eye with lids seen from the front, and the same eye cut level (seen from above).
 // z points forward out of the eye, x towards the nose (right eye), y up. Half with y > 0 is hidden in the section.
-import {THREE, V, col, clamp, lerp, smooth, rng, noise, fbm, mat, glass, canvasTex, setPos, halfSolid, tube, ball, many, needle, aim, drop, tissue} from './kit.js?v=600';
+import {THREE, V, col, clamp, lerp, smooth, rng, noise, fbm, mat, glass, canvasTex, setPos, halfSolid, tube, ball, many, needle, aim, drop, tissue} from './kit.js?v=601';
 const S = (r, deg) => [r * Math.sin(deg * Math.PI / 180), r * Math.cos(deg * Math.PI / 180)];
 const arc = (r, a, b, n = 40) => Array.from({length: n + 1}, (_, i) => S(r, lerp(a, b, i / n)));
 const shell = (ro, ri, a, b) => [...arc(ro, a, b), ...arc(ri, b, a)];

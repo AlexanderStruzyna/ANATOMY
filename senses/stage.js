@@ -1,9 +1,9 @@
 // Skin, eyes, ears, nose and throat simulator: the 3D stage. Holds one model at a time, moves it from state to state,
 // flies the camera, and places the labels in two columns with lines to the parts they name.
-import {THREE, V, clamp, lerp} from './kit.js?v=600';
+import {THREE, V, clamp, lerp} from './kit.js?v=601';
 import {OrbitControls} from '../surgery/OrbitControls.js';
 import {tune} from '../surgery/perf.js';
-const LOAD = {eye: () => import('./eye.js?v=600'), ear: () => import('./ear.js?v=600'), throat: () => import('./throat.js?v=600'), face: () => import('./face.js?v=600'), skin: () => import('./skin.js?v=600'), body: () => import('./body.js?v=600')};
+const LOAD = {eye: () => import('./eye.js?v=601'), ear: () => import('./ear.js?v=601'), throat: () => import('./throat.js?v=601'), face: () => import('./face.js?v=601'), skin: () => import('./skin.js?v=601'), body: () => import('./body.js?v=601')};
 function studio() { const s = new THREE.Scene(); s.background = new THREE.Color('#2a343c'); const p = (x, y, z, w, h, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color: new THREE.Color(i, i * .97, i * .93), side: THREE.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); }; p(0, 7, 6, 5, 3, 8); p(7, 4, 4, 2, 4, 5); p(-7, 3, 4, 3, 2, 4); p(0, -8, 2, 9, 2, 1); p(6, -2, -6, 3, 6, 1.4); p(-6, 0, -6, 3, 6, 1.2); return s; }
 export class Stage {
   constructor(el, o = {}) {

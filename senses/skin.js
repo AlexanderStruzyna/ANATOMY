@@ -1,6 +1,6 @@
 // A block of skin, cut on its front and right sides: horny layer, epidermis, dermis and fat, with hair, glands, vessels
 // and nerves. x across, y up, z to the viewer. Depths are stretched so that the thin layers can be read.
-import {THREE, V, col, clamp, lerp, smooth, rng, noise, fbm, mat, glass, canvasTex, setPos, tube, ball, many, needle, aim, drop, tissue} from './kit.js?v=600';
+import {THREE, V, col, clamp, lerp, smooth, rng, noise, fbm, mat, glass, canvasTex, setPos, tube, ball, many, needle, aim, drop, tissue} from './kit.js?v=601';
 export const SKIN_DEF = {skin: '#d9a582', red: 0, thick: 0, rete: 0, horn: 0, scale: 0, dry: 0, ves: 0, wheal: 0, bp: 0, pv: 0, open: 0, vas: 0, lym: 0, eos: 0, neu: 0, mast: 0, hist: 0, abd: 0, abc: 0, mel: 0, deep: 0, nod: 0, inv: 0, dome: 0, ulc: 0, mite: 0, egg: 0, dead: 0, fun: 0, ring: 0, cream: 0, itch: 0, mark: 0, exc: 0, graft: 0, prop: ''};
 const W = 5, D = 5;
 export function build() {
