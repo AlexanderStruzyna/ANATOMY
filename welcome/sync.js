@@ -96,14 +96,11 @@
 
   // 3. a way to the class modules and the account page from the home page
   if (location.pathname === '/' || location.pathname === '/index.html') document.addEventListener('DOMContentLoaded', () => {
-    const main = document.querySelector('main'); if (!main) return;
+    const top = document.getElementById('topnav'); if (!top) return;
     const nav = document.createElement('nav'); nav.setAttribute('aria-label', 'Account');
-    nav.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px';
     for (const [t, h] of [['Classes', '/welcome/classes'], ...(me.dataset.role === 'admin' ? [['People', '/welcome/people']] : []), ['Account', '/welcome/account']]) {
-      const a = document.createElement('a'); a.href = h; a.textContent = t;
-      a.style.cssText = 'display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid #2a4252;background:#12202b;color:#e6eef3;text-decoration:none;font-weight:600;font-size:15px';
-      nav.append(a);
+      const a = document.createElement('a'); a.href = h; a.textContent = t; nav.append(a);
     }
-    main.prepend(nav);
+    top.append(nav);
   });
 })();
