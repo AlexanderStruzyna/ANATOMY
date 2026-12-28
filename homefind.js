@@ -7,9 +7,7 @@
 // "Anatomy and physiology" panel with ?part=<topic>|<part>, or lights up on its 3D model with ?find=<name> (deeplink.js).
 (() => {
   const SIMS = {
-    'brain-sim': ['🧠', 'Brain'], heart: ['🫀', 'Heart'], lungs: ['🫁', 'Lungs'], renal: ['🫘', 'Kidneys'], blood: ['🧪', 'Blood and labs'],
-    'nervous-system': ['⚡', 'Nerves'], vascular: ['🩸', 'Vessels'], digestive: ['🍽️', 'Digestive'], endocrine: ['🦋', 'Endocrine'],
-    musculoskeletal: ['🦴', 'Bones and muscles'], reproductive: ['🤰', 'Reproductive'], surgery: ['🔪', 'Surgery'], senses: ['👁️', 'Skin, eyes and ENT'], whole: ['🧍', 'Whole patient']
+    'brain-sim': 'Brain', heart: 'Heart', lungs: 'Lungs and ventilator', renal: 'Kidneys and bladder', blood: 'Blood and labs', 'nervous-system': 'Nerves and spine', vascular: 'Blood vessels', digestive: 'Digestive system', endocrine: 'Hormones', musculoskeletal: 'Bones and joints', reproductive: 'Reproductive system', surgery: 'Surgery', senses: 'Skin, eyes and ENT', whole: 'Whole patient'
   };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const fmt = n => n.toLocaleString('en-US');
@@ -18,14 +16,14 @@
   // ---------- case counts on the cards and in the tagline ----------
   function counts() {
     const I = window.CASEINDEX; if (!I) return;
-    let total = 0, sims = 0;
+    let total = 0;
     for (const el of document.querySelectorAll('.cnt[data-n]')) {
       const l = I[el.dataset.n]; if (!l || !l.length) continue;
       el.textContent = fmt(l.length) + ' cases';
     }
-    for (const s in I) { if (I[s] && I[s].length) { total += I[s].length; sims++; } }
+    for (const s in I) { if (I[s] && I[s].length) total += I[s].length; }
     const t = document.getElementById('totc');
-    if (t && total) t.textContent = `${sims} simulators and ${fmt(total)} cases`;
+    if (t && total) t.textContent = fmt(total);
   }
 
   // ---------- what can be searched ----------
@@ -94,24 +92,24 @@
     if (filter && !per[filter]) filter = '';
     let h = '';
     if (cs.length) {
-      h += `<h3>Cases (${fmt(cs.length)})</h3>`;
+      h += `<h2>Cases (${fmt(cs.length)})</h2>`;
       if (simsHit.length > 1) {
-        h += `<p class="sum">${cs.partial || cs.fuzzy ? 'Closest matches come from' : 'Taught in'} <b>${simsHit.length} simulators</b>. Tap one to see only its cases.</p>`;
-        h += '<div class="chips">' + simsHit.map(s => `<button type="button" data-f="${s}" aria-pressed="${filter === s}">${SIMS[s] ? SIMS[s][0] + ' ' + esc(SIMS[s][1]) : esc(s)} · ${per[s]}</button>`).join('') + '</div>';
+        h += `<p class="sum">${cs.partial || cs.fuzzy ? 'Closest matches. ' : ''}Pick a simulator to see only its cases.</p>`;
+        h += '<div class="chips">' + simsHit.map(s => `<button type="button" data-f="${s}" aria-pressed="${filter === s}">${esc(SIMS[s] || s)} · ${per[s]}</button>`).join('') + '</div>';
       }
-      const list = filter ? cs.filter(c => c.s === filter) : cs, lim = showAllC ? 300 : 8;
-      h += list.slice(0, lim).map(c => `<a class="r" href="${caseHref(c.s, c.id)}"><i>${SIMS[c.s] ? SIMS[c.s][0] : '•'}</i><span><b>${esc(c.n)}</b><small>${esc(SIMS[c.s] ? SIMS[c.s][1] : c.s)} simulator</small></span></a>`).join('');
+      const list = filter ? cs.filter(c => c.s === filter) : cs, lim = showAllC ? 300 : 6;
+      h += list.slice(0, lim).map(c => `<a class="r" href="${caseHref(c.s, c.id)}"><b>${esc(c.n)}</b><small>${esc(SIMS[c.s] || c.s)}</small></a>`).join('');
       if (list.length > lim) h += `<button type="button" class="more" data-m="c">Show all ${fmt(list.length)} cases</button>`;
     }
     if (ss && ss.length) {
-      const lim = showAllS ? 200 : 6;
-      h += `<h3>Structures and topics (${fmt(ss.length)})</h3>`;
+      const lim = showAllS ? 200 : 4;
+      h += `<h2>Body parts and topics (${fmt(ss.length)})</h2>`;
       h += ss.slice(0, lim).map(e => {
         const at = Object.keys(e.at).sort((a, b) => e.at[a].r - e.at[b].r || Object.keys(SIMS).indexOf(a) - Object.keys(SIMS).indexOf(b));
-        return `<div class="st"><b>${esc(e.n)}${e.topic ? ` <small>· ${esc(e.topic)}</small>` : ''}</b><div class="sims">${at.map(s => `<a href="${e.at[s].href}" title="Open in the ${esc(SIMS[s] ? SIMS[s][1] : s)} simulator">${SIMS[s] ? SIMS[s][0] + ' ' + esc(SIMS[s][1]) : esc(s)}</a>`).join('')}</div></div>`;
+        return `<div class="st"><b>${esc(e.n)}${e.topic ? ` <small>${esc(e.topic)}</small>` : ''}</b><div class="sims">${at.map(s => `<a href="${e.at[s].href}" title="Open in ${esc(SIMS[s] || s)}">${esc(SIMS[s] || s)}</a>`).join('')}</div></div>`;
       }).join('');
-      if (ss.length > lim) h += `<button type="button" class="more" data-m="s">Show all ${fmt(ss.length)} structures</button>`;
-    } else if (!st) h += '<p class="none">Loading structures…</p>';
+      if (ss.length > lim) h += `<button type="button" class="more" data-m="s">Show all ${fmt(ss.length)} body parts and topics</button>`;
+    } else if (!st) h += '<p class="none">Loading body parts</p>';
     if (!cs.length && ss && !ss.length) h = `<p class="none">Nothing found for <b>${esc(q)}</b>. Try another word, an abbreviation or part of a name.</p>`;
     res.innerHTML = h;
     res.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filter = filter === b.dataset.f ? '' : b.dataset.f; render(); });
