@@ -114,11 +114,12 @@ function build(c) {
   if (groups) for (const g of groups) {
     tn++; const keys = g.filter(k => TX[k] || CAT[k]);
     let cat = keys.map(k => CAT[k] || 'support').sort((a, b) => (FIXES.has(b) ? 1 : 0) - (FIXES.has(a) ? 1 : 0))[0] || 'support';
-    const names = keys.map(k => TX[k]?.n || k);
+    const fit = window.VTXFIT?.[c.id] || {}, nOf = k => fit[k]?.[0] || TX[k]?.n || k, wOf = k => fit[k]?.[1] || TX[k]?.why || '';   // txfit.js: this patient's own words
+    const names = keys.map(nOf);
     // draw the treatment on the lesion it actually treats (a thrombectomy acts on the clot, not on the web behind it)
     let tl = l, tty = ty, tkind = kind;
     if (FIXES.has(cat) && !(APPLIES[cat] || []).includes(ty)) { const alt = (c.les || []).find(x => S.vk[x.v] && (APPLIES[cat] || []).includes(lesType(x))); if (alt) { tl = alt; tty = lesType(alt); tkind = S.vk[alt.v].kind === 'a' ? 'a' : 'v'; } else cat = 'support'; }
-    st.push({k:'tx', t:`Treat ${tn} of ${tot}: ${names.join(' + ')}`, list:keys.map(k => `${TX[k]?.n || k}: ${TX[k]?.why || ''}`), txt:c.scene || (cat === 'support' && keys.some(k => TX[k]?.why)) ? '' : CAT_TXT[cat] || '', anim:'tx', cat, type:tty, kind:tkind, l:tl, fx:FIXES.has(cat), scene:c.scene, keys, cam:'lesion', vit, vit2:{...vit, ...(c.g2 || {})}, frac:[(tn - 1) / tot, tn / tot]});
+    st.push({k:'tx', t:`Treat ${tn} of ${tot}: ${names.join(' + ')}`, list:keys.map(k => `${nOf(k)}: ${wOf(k)}`), txt:c.scene || (cat === 'support' && keys.some(k => TX[k]?.why)) ? '' : CAT_TXT[cat] || '', anim:'tx', cat, type:tty, kind:tkind, l:tl, fx:FIXES.has(cat), scene:c.scene, keys, cam:'lesion', vit, vit2:{...vit, ...(c.g2 || {})}, frac:[(tn - 1) / tot, tn / tot]});
   }
   else st.push({k:'tx', t:'Management', list:c.mgmt || [], txt:'', anim:'tx', cat:guessCat((c.mgmt || []).join(' ')), type:ty, kind, l, fx:true, cam:'lesion', vit, vit2:{...vit, ...(c.g2 || {})}, frac:[0, 1]});
   st.push({k:'out', t:'Outcome and pearl', txt:c.pearl ? '<b>Pearl:</b> ' + esc(c.pearl) : '', list:groups ? (c.mgmt || []).slice(0, 3) : [], anim:'monitor', vit:{...vit, ...(c.g2 || {})}, cam:'focus', healed:true});
