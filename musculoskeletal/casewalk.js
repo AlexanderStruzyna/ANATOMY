@@ -446,7 +446,7 @@ html.cwsplit body{overflow:hidden}`;
   function drawStep(s, lt, alpha, now) {
     const f = REG.anims[s.anim] || REG.anims.tx_generic; if (!f) return;
     ctx.save(); ctx.globalAlpha = alpha; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
-    G.begin((cur && cur.id) + '|' + (cur ? cur.steps.indexOf(s) : 0) + '|' + G.fk.toFixed(2)); G.t = (now - t0) / 1000; G.lt = lt; G.p = s.p || {}; G.foot = 0; G.step = 0; G.on = () => 1; G.only = () => 1; G.tx = 0; G.n = 1;
+    G.scene = (cur && cur.id) + '|' + (cur ? cur.steps.indexOf(s) : 0); G.begin((cur && cur.id) + '|' + (cur ? cur.steps.indexOf(s) : 0) + '|' + G.fk.toFixed(2)); G.t = (now - t0) / 1000; G.lt = lt; G.p = s.p || {}; G.foot = 0; G.step = 0; G.on = () => 1; G.only = () => 1; G.tx = 0; G.n = 1;
     G._rw = true; try { f(G, s.p || {}, s); } catch (e) { console.warn('casewalk anim', s.anim, e); } G._rw = false; try { G.done(); } catch (e) {}
     ctx.restore();
   }

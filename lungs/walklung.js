@@ -296,7 +296,7 @@
     const f = G.k(.5, 5), c = G.ctx, k = p.kind || 'opioid';
     G.cell(300, 250, 170, 120, {fill: '#c89aa8', edge: '#7a4a5a', nuc: false}); G.text(300, 210, 'Brainstem breathing center', {fs: 16, col: '#20101a', w: 700});
     if (k === 'opioid') G.swarm(Math.round(16 * f), 4, 180, 220, 240, 100, (x, y) => G.dot(x, y, 8, '#c070ff', 8), 6);
-    const rr = 16 - 11 * f, ph = (G.t * rr / 60) % 1;
+    const rr = 16 - 11 * f, ph = G.turn('breath', rr / 60) % 1;
     G.flow(Math.round(6 - 4 * f) + 1, 1, u => [470 + u * 300, 250 + u * 60], .4 * (1 - .7 * f), (x, y) => G.dot(x, y, 6, '#ffe066', 8));
     G.cell(820, 330, 110, 70 + 25 * Math.sin(ph * TAU) * (1 - .6 * f), {fill: '#d8a0a8', edge: '#8a4a5a', nuc: false}); G.text(820, 330, 'Lungs', {fs: 16, col: '#20101a', w: 700});
     G.bar(140, 430, 40, 130, .3 + .6 * f, '#ffb060', 'CO₂'); G.bar(220, 430, 40, 130, .9 - .35 * f, '#5fd0ff', 'O₂');

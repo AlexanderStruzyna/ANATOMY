@@ -62,7 +62,7 @@
     };
     // ---------------------------------------------------------------- the small artery in high blood pressure
     A.bp6 = (G, p) => {
-      G.bg('#1a1418', '#070507'); const c = G.ctx, drug = p.mode === 'drug', f = drug ? 1 - G.k(1, 5) : G.k(.6, 5), hr = 74, ph = (G.t * hr / 60) % 1, pulse = Math.max(0, Math.sin(ph * TAU));
+      G.bg('#1a1418', '#070507'); const c = G.ctx, drug = p.mode === 'drug', f = drug ? 1 - G.k(1, 5) : G.k(.6, 5), hr = 74, ph = G.turn('beat', hr / 60) % 1, pulse = Math.max(0, Math.sin(ph * TAU));
       const ring = (x, y, ro, ri, name, col) => {
         c.fillStyle = '#7a2f3a'; c.beginPath(); c.arc(x, y, ro, 0, TAU); c.fill();
         const n = 18; for (let k = 0; k < 2; k++) for (let i = 0; i < n; i++) { const a = i / n * TAU + k * .17 + .1, r = ri + (ro - ri) * (.32 + .4 * k); c.save(); c.translate(x + Math.cos(a) * r, y + Math.sin(a) * r); c.rotate(a + Math.PI / 2); c.fillStyle = col; c.beginPath(); c.ellipse(0, 0, r * .17, (ro - ri) * .16, 0, 0, TAU); c.fill(); c.fillStyle = '#5a1824'; c.beginPath(); c.ellipse(0, 0, r * .06, (ro - ri) * .06, 0, 0, TAU); c.fill(); c.restore(); }
@@ -81,7 +81,7 @@
       G.bg('#131a22', '#05080c'); const c = G.ctx, pots = p.kind === 'pots', comp = p.mode === 'compress', up = comp ? 1 : G.k(1, 3), f = comp ? 1 - G.k(1.5, 5) : G.k(2.4, 6);
       const hr = pots ? 76 + 48 * up * (comp ? .3 + .7 * f : 1) : 76 + 6 * up, sbp = pots ? 114 - 2 * f : 146 - 58 * f - (comp ? 24 * (1 - f) : 0);
       // the person, seen from the front, turning from lying to standing about the feet
-      const pool = f, beat = Math.max(0, Math.sin(G.t * TAU * hr / 60));
+      const pool = f, beat = Math.max(0, Math.sin(G.turn('beat', hr / 60) * TAU));
       c.save(); c.translate(250, 540); c.rotate((1 - up) * -Math.PI / 2 * .97); if (up < 1) c.translate(0, 0);
       const skin = '#3a4a58', edge = '#8fb0c4'; c.lineWidth = 3; c.strokeStyle = edge; c.fillStyle = skin;
       const body = () => { c.beginPath(); c.moveTo(-18, -372); c.bezierCurveTo(-60, -360, -66, -340, -66, -300); c.lineTo(-74, -190); c.lineTo(-56, -190); c.lineTo(-48, -290); c.lineTo(-44, -210); c.bezierCurveTo(-52, -170, -46, -90, -40, 0); c.lineTo(-10, 0); c.lineTo(-2, -170); c.lineTo(2, -170); c.lineTo(10, 0); c.lineTo(40, 0); c.bezierCurveTo(46, -90, 52, -170, 44, -210); c.lineTo(48, -290); c.lineTo(56, -190); c.lineTo(74, -190); c.lineTo(66, -300); c.bezierCurveTo(66, -340, 60, -360, 18, -372); c.closePath(); };
@@ -199,7 +199,7 @@
     const HEAD = {hlhs: 'Hypoplastic left heart', triatresia: 'Tricuspid atresia', ebstein: 'Ebstein anomaly', truncus: 'Truncus arteriosus', tapvr: 'Anomalous lung veins (TAPVR)', avcanal: 'Atrioventricular canal defect', ps: 'Pulmonary valve stenosis'};
     const MODE = {open: 'how the blood flows', pge: 'duct reopened', balance: 'lungs and body in balance', norwood: 'after the Norwood operation', glenn: 'after the Glenn operation', fontan: 'after the Fontan operation', shunt: 'after the shunt', cone: 'after the cone repair', repair: 'after the repair', balloon: 'balloon opening'};
     A.chd6 = (G, p) => {
-      G.bg('#161a22', '#06080c'); const c = G.ctx, k = p.kind, md = p.mode || 'open', e = G.k(.5, 2.5), hr = 110, ph = (G.t * hr / 60) % 1, sq = ph < .4 ? Math.sin(ph / .4 * Math.PI) : 0;
+      G.bg('#161a22', '#06080c'); const c = G.ctx, k = p.kind, md = p.mode || 'open', e = G.k(.5, 2.5), hr = 110, ph = G.turn('beat', hr / 60) % 1, sq = ph < .4 ? Math.sin(ph / .4 * Math.PI) : 0;
       const sv = k === 'hlhs' || k === 'triatresia', fix = md === 'repair' || md === 'cone', mx = {hlhs: .55, triatresia: .5, truncus: .72, tapvr: .55}[k], sep = md === 'fontan';
       // oxygen level in each place, 0 blue to 1 red
       const o = {ra: .04, rv: .04, pa: .04, la: 1, lv: 1, ao: 1};

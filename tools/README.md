@@ -154,3 +154,9 @@ Many problems in one body. Nothing in a case is scripted: a case is only a patie
 
 ## Step by step scenes per case (casescn.js)
 Blood, digestive, endocrine and renal pick the "What goes wrong" pictures and the "Inside the cells" treatment from the table in `casescn.js` (format in its header), or from the case's own `sc`. A case with no line gets a drawn mechanism picture and no scene. Add a line for each new case, and use the star only when the scene's treatment is right for that case.
+
+## Heart step by step: one picture and one 3D view per step
+
+- `heart/walkmap.js` holds `H.prog` (the scene for each stage of every case, same order as `course` in the study files), `TX` (scenes for single treatments) and the 3D views (`S`, `POOL`). `H.assign` gives every step a view that the walkthrough has not used yet.
+- Scenes are drawn in `heart/walkheart8.js` and `heart/walkheart9.js` (names end in 8). A new heart case with a `course` needs one line in `H.prog`; without it the stages fall back to the four-chamber picture.
+- Animations whose rate changes while they play must use `G.turn(key, turnsPerSecond)`. Never write `(G.t * rate) % 1`: when the rate changes, every beat since the window opened is replayed at once and the heart seems to race.

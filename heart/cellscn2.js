@@ -11,7 +11,7 @@ S.push({id: 'hf-neuro', sim: 'heart', lv: 'Organ', title: 'Heart failure: a weak
   tx: {on: 'Diuretic plus the four drug groups', d: 'A <b>loop diuretic</b> removes fluid and relieves symptoms. Four groups lengthen life when the ejection fraction is low: <b>ARNI</b> (or ACE inhibitor), <b>beta-blocker</b>, <b>MRA</b> (spironolactone) and <b>SGLT2 inhibitor</b>. They cut the hormone loop, and over months the ventricle gets smaller and stronger.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#1c1014', '#070405');
     const weak = G.on(1) * (1 - G.tx * .45), horm = G.on(2) * (1 - G.tx * .8), wet = G.on(3) * (1 - G.tx * .85), scar = G.on(3) * (1 - G.tx * .4);
-    const hr = 1.1 + horm * .5, ph = (G.t * hr) % 1, sq = (ph < .35 ? Math.sin(ph / .35 * Math.PI) : 0) * (1 - weak * .72);
+    const hr = 1.1 + horm * .5, ph = G.turn('beat', hr) % 1, sq = (ph < .35 ? Math.sin(ph / .35 * Math.PI) : 0) * (1 - weak * .72);
     // lungs behind, filling with fluid
     for (const s of [-1, 1]) { ctx.fillStyle = G.mix('#c88a96', '#6f8fb8', wet * .7); G.blobPath(330 + s * 175, 175, 92, 140, 3 + s, .03); ctx.fill(); ctx.strokeStyle = 'rgba(90,30,50,.6)'; ctx.lineWidth = 3; ctx.stroke(); }
     if (wet > .03) for (const s of [-1, 1]) G.swarm(16, 5 + s, 270 + s * 175, 200, 120, 90, (x, y) => G.dot(x, y, 5, '#9ad0ff', 4, wet), 4);
@@ -71,8 +71,8 @@ S.push({id: 'reentry', sim: 'heart', lv: 'Tissue', title: 'Re-entry: how one bea
     if (tx > .05) { ctx.save(); ctx.globalAlpha = tx; for (let i = 0; i < 6; i++) { const x = cx - 212 + i * 22; ctx.fillStyle = '#f4ead8'; G.blobPath(x, cy + 10, 14, 17, i, .06); ctx.fill(); ctx.strokeStyle = '#8a5a3a'; ctx.lineWidth = 3; ctx.stroke(); } ctx.restore(); G.label(cx - 160, cy + 10, 'Ablation line: no way through', 120, 560, {fs: 13, col: '#8affb0', a: tx}); }
     G.label(cx, cy, 'Tissue that does not conduct', cx, cy, {fs: 13}); G.label(cx + R, cy + 20, 'Slow path', 640, 210, {fs: 13}); G.label(cx - R, cy + 90, 'Fast path', 80, 470, {fs: 13});
     // ECG
-    ctx.fillStyle = 'rgba(5,10,14,.88)'; ctx.fillRect(690, 300, 295, 200); const rate = loop > .5 ? 190 : 75, n = loop > .5 ? 8 : 3;
-    G.wave(705, 420, 265, 70, u => { const q = ((u * n + G.t * rate / 60) % 1); return q > .45 && q < .5 ? 1 : q >= .5 && q < .54 ? -.3 : loop < .5 && q > .25 && q < .33 ? .16 : q > .68 && q < .85 ? .22 * Math.sin((q - .68) / .17 * Math.PI) : 0; }, '#5fe08a', 2.4);
+    ctx.fillStyle = 'rgba(5,10,14,.88)'; ctx.fillRect(690, 300, 295, 200); const rate = loop > .5 ? 190 : 75, n = loop > .5 ? 8 : 3, run = G.turn('ecg', rate / 60);
+    G.wave(705, 420, 265, 70, u => { const q = ((u * n + run) % 1); return q > .45 && q < .5 ? 1 : q >= .5 && q < .54 ? -.3 : loop < .5 && q > .25 && q < .33 ? .16 : q > .68 && q < .85 ? .22 * Math.sin((q - .68) / .17 * Math.PI) : 0; }, '#5fe08a', 2.4);
     G.text(837, 322, loop > .5 ? 'Fast and regular' : 'Normal rhythm', {fs: 14, col: '#9fb3c2'}); G.text(837, 475, 'Rate ' + rate, {fs: 20, col: rate > 100 ? '#ff7a6a' : '#5fe08a'});
     G.label(760, 150, 'Yellow: the wave. Blue: cells still resting behind it', 800, 90, {fs: 13});
   }});

@@ -41,7 +41,7 @@ S.push({id: 'pe-organ', sim: 'vascular', lv: 'Organ', title: 'Cutaway: a pulmona
   tx: {on: 'Thrombolysis / thrombectomy', d: 'In massive PE, systemic alteplase breaks up the clot so the RV can empty again. After recent surgery, stroke or bleeding, a catheter or surgical embolectomy is safer. Give oxygen, small fluid boluses only (an over-stretched RV fails faster), and norepinephrine to protect coronary perfusion.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#14101a', '#050407');
     const lod = G.on(1) * (1 - G.tx), dil = G.on(2) * (1 - G.tx * .8), shock = G.on(3) * (1 - G.tx);
-    const beat = (G.t * (1.1 + dil * .5)) % 1, sq = beat < .35 ? Math.sin(beat / .35 * Math.PI) : 0;
+    const beat = G.turn('beat', 1.1 + dil * .5) % 1, sq = beat < .35 ? Math.sin(beat / .35 * Math.PI) : 0;
     const cx = 380, cy = 360;
     ctx.fillStyle = '#7a2a32'; ctx.beginPath(); ctx.ellipse(cx, cy, 210 + dil * 30, 180, 0, 0, G.TAU); ctx.fill();
     const rv = 1 + dil * .6 - sq * .2 * (1 - dil * .6); ctx.fillStyle = '#3a4a9a'; ctx.beginPath(); ctx.ellipse(cx - 90 - dil * 20, cy + 10, 70 * rv, 120 * Math.min(1.2, rv), .1, 0, G.TAU); ctx.fill();
