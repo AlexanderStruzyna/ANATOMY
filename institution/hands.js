@@ -216,27 +216,5 @@ window.HANDS = Object.assign(window.HANDS || {}, (() => {   // bench.js adds its
         done: w => `Dose ${dose(w).toFixed(0)}, filtration fraction ${Math.round(ff(w))}%. The filter now lasts for days instead of hours. Check free calcium after the filter and in the patient within the first two hours, then every 6 hours.` };
     })(),
   };
-  // Views a simulator can show outside its cases: name on the button, how many there are (or their ids in each simulator), go(w, which, d), shut(w, d)
-  const press = (d, sel) => d.querySelector(sel)?.click(), LUNG = { ett: ['ett', 'trach'], deep: ['ett', 'R'], high: ['ett', 'high'], eso: ['ett', 'eso'], trach: ['trach', 1], drainR: ['ctube', 0], drainL: ['ctube', 1], needleR: ['needle', 0], needleL: ['needle', 1], cvc: ['cvc', 'RIJ'], ngt: ['ngt', 1], bronch: ['bronch', 1] };
-  window.LIVE = {
-    evdin: { name: 'Going in, 3D', sims: ['brain-sim'], n: 9, go: (w, n) => w.EVDREAL.insGo(+n), shut: w => { w.eval('SC&&(SC.dev={})'); } },
-    evdtip: { name: 'Tip in 3D', sims: ['brain-sim'], n: 8, go: (w, n) => w.EVDREAL.placeSet(['ok', 'third', 'contra', 'short', 'lat', 'deep', 'left', 'both'][+n]) },
-    // the device on the body, with the simulator's own best view and labels
-    dev: { name: 'In the body, 3D', ids: { heart: 'cvc pacer ppm icd iabp impella ecmo pleural chest pdrain epi lvad tavr cabg swires pads cpb'.split(' '), lungs: Object.keys(LUNG), renal: 'foley coude cbi spc nephR stentR hd fem avf pd'.split(' '),
-      vascular: 'ij_cvc sc_cvc fem_cvc picc dial swan art_rad art_fem sheath io iabp ecmo_va ecmo_vv ivc_filter evar tevar reboa stent_sfa stent_ica avf tourniquet binder'.split(' '), digestive: 'ngt ngtlung mtube tips ercpstent chcy para rtube pdrain ldrain scope'.split(' '), 'brain-sim': 'evd icp vps omm sdd pbto2'.split(' ') },
-      go(w, id, d) {   // one device at a time: the ones before it are taken away first
-        if (w.__heartBest) { d.querySelectorAll('#p-dev [data-dev][aria-pressed=true]').forEach(b => b.dataset.dev !== id && b.click()); w.__heartBest(id); }
-        else if (w.__devBest) { w.__sim.C.setDevices([id]); w.__devBest(id); }
-        else if (w.__vasBest) { w.__sim.C.clearDevices(); w.__vasBest(id); }
-        else if (w.DEVINFO) w.DEVINFO.show(id);
-        else if (w.__digBest) { const { C, UI } = w.__sim; C.clearDevices(); C.addDevice(id, UI.DEV[id]); w.__digBest.show(id); }
-        else if (w.__lungBest) { const [k, v] = LUNG[id], D = w.__sim.VS.dev, two = k === 'ctube' || k === 'needle'; Object.assign(D, { ett: null, trach: false, cvc: null, ngt: false, bronch: false, ctube: [0, 0], needle: [0, 0] }); if (two) D[k][v] = 1; else D[k] = v; w.__lungBest.show(two || k === 'ett' ? `${k}:${v}` : k); }
-      }, on: d => !!d.querySelector('.dvCap.on,#dbCap.on') || !!d.defaultView.DEVINFO,
-      shut(w, d) { press(d, '.dvCap.on [data-dv=x]'); press(d, '#dbCap.on [data-db=x]'); w.DEVINFO?.hide(); } },
-    // the heart simulator lets its devices grow in from the skin: "iabp-2" is step 2, and it holds there
-    ins: { name: 'Going in, 3D', ids: { heart: ['cvc-3', 'pacer-3', 'ppm-3', 'iabp-3', 'impella-3', 'ecmo-3', 'pleural-3', 'pdrain-3'].flatMap(x => [0, 1, 2, 3].map(i => x.slice(0, -1) + i)) },
-      go(w, ref, d) { const [id, i] = ref.split('-'); clearTimeout(w.__insT); if (w.__insK !== id || !d.querySelector('#dins')) { w.__heartBest(id); w.__insK = id; press(d, '.dvCap [data-dv=x0]'); } d.querySelector(`#dins [data-i="${i}"]`)?.click(); w.__insT = setTimeout(() => press(d, '#dins [data-a=play]'), 5000); },
-      shut(w, d) { clearTimeout(w.__insT); w.__insK = null; press(d, '#dins [data-a=x]'); press(d, '.dvCap.on [data-dv=x]'); } },
-  };
   return X;
 })());

@@ -32,7 +32,9 @@ Pictures: `g3` step 3 of the case on the 3D model, `g3p` the step's own picture,
 treatments, and last what to watch.
 - `g1@renal:postobs` the same from another case, also of another simulator (`g2@reproductive:sui`); it opens beside the lesson in a frame of its own.
 - `x:dev/foley` a device on the whole 3D body, live and not a picture; `@vascular` after it takes it from another simulator (`x:dev/swan@vascular`).
-  The names are in `LIVE` of `institution/hands.js` (`dev` devices, `ins` devices going into the heart, `evdin` and `evdtip` a brain drain).
+  The names are in `LIVE` of `institution/live.js` (`dev` devices, `ins` devices going into the heart, `evdin` and `evdtip` a brain drain).
+  `LIVE_CUT` there says which of them opens before an insertion cutaway in the guided lessons ("See it in the body first"), `LIVE_TX` which
+  one a treatment step shows. `institution/eye.js` moves the camera on when a page would open on the same 3D view as the page before.
 
 Hands-on exercises: `institution/hands.js` drives a device panel that a simulator already has (defibrillator, ventilator, drips, dialysis
 settings), with `panel` the part of the simulator to show and `also` a second part above it. `institution/bench.js` holds the small working

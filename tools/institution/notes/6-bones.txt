@@ -1,0 +1,74 @@
+# Necks that must not be pulled, and necks that may
+=== /head held still, no traction|halo or head held/i
+why: In this injury the ligaments between skull and spine are torn through. Only skin and muscle still hold the head. A pull would lift it off the spine and stretch the brainstem.
+how: Hold the head in line by hand, then with blocks and tape. A collar can push the head away from the spine: look at a film with it on.
+how: Turn and lift the patient in one piece, as rarely as possible.
+how: Watch the breathing. Its center and the nerves to the diaphragm lie right here.
+how: The surgeon can fix the head with a halo until the operation.
+how: Skull and upper neck are joined with rods as soon as the patient is steady.
+err: Weights on the tongs, as for other neck injuries.
+
+=== /halter|chin-strap/i
+why: The first neck bone has turned on the second and got stuck, because the muscles are in spasm after a cold, an operation in the throat or a small injury. A light steady pull, warmth and pain relief let it slide back.
+how: In the first week a soft collar and ibuprofen are often enough.
+how: Longer than that: the strap in bed, with a small weight and a drug that relaxes the muscles.
+how: The pull goes along the neck. Nobody turns the head by hand.
+how: Look at the skin under the chin, at swallowing, and at the strength of arms and legs every few hours.
+how: The head turns freely again: a collar for some weeks, then a new examination.
+how: Stuck for more than a month: it often comes back, and may need a halo or an operation.
+err: Twisting the head straight with force.
+src: Halter traction in children | https://pubmed.ncbi.nlm.nih.gov/34932516/
+
+=== /brace/i | on: /scoliosis/i
+why: Growth drives the curve. The brace presses at three points and holds the spine while the child grows. It does not make it straight. It keeps the curve from reaching the size that needs an operation.
+how: For a child who is still growing, with a curve of about 25 to 40 degrees.
+how: Made to measure, checked with an X-ray in the brace, and again after growth.
+how: 18 hours a day is the goal. A sensor or a diary helps to be honest.
+how: Off for sport, showers and swimming. Exercises keep the back strong.
+how: Check the skin over ribs and hips.
+how: Ask how school and friends are going. That decides whether the brace is worn.
+num: In the BrAIST trial the curve stayed under 50 degrees in 72% with a brace and in 48% without. The more hours, the better.
+err: Wearing it only at night when more hours were agreed, and telling nobody.
+src: BrAIST trial | https://pubmed.ncbi.nlm.nih.gov/24047455/
+
+# Putting it back
+=== /reduction of the nose|nasal (bone )?reduction/i
+why: The thin bones of the nose knit within about two weeks. Until then they can be pushed back into the middle from inside and outside, without a cut.
+how: Look inside first. A blue, soft swelling on the wall in the middle is blood, and it has to be drained today: the cartilage under it dies within days.
+how: Clear fluid that keeps dripping: think of a break in the base of the skull.
+how: Wait 3 to 5 days until the swelling is gone and the shape can be judged.
+how: Then within about 10 days, sooner in a child: numb the nose, lift the bone from inside, press from outside.
+how: A splint on the nose for a week. No ball sports for 6 weeks.
+err: Looking only from outside, and missing the blood in the middle wall.
+
+=== /reduction|spica|harness|pavlik/i | on: /dysplasia of the hip|\bDDH\b|developmental/i
+why: Ball and socket shape each other. When the ball lies outside, the socket stays flat. Brought in early and held there, both become round as the child grows.
+how: Under 6 months a soft harness is usually enough. Later the ball is put back under anesthesia.
+how: Contrast in the joint shows whether it really sits deep, with nothing caught in between.
+how: No force. If it does not go in gently, it takes an operation.
+how: A cast from the waist down holds the hips bent and apart, for about 3 months.
+how: An MRI in the cast shows that the ball is still inside.
+how: Color, warmth and movement of the toes, skin at the edge of the cast, and a safe car seat before going home.
+err: Spreading the legs too far. It shuts off the blood supply of the ball.
+src: Dysplasia of the hip, review | https://pubmed.ncbi.nlm.nih.gov/31598333/
+
+# Tendons and swelling
+=== /barbotage|washout of the calcium/i
+why: The calcium in the tendon hurts most when the body begins to dissolve it. Then it is as soft as toothpaste. A needle breaks it up and washes it out, and the body clears the rest.
+how: Ultrasound finds the spot and leads the needle.
+how: Numb the skin and the bursa.
+how: Push salt water in and let it flow back, white as milk, until it runs clear.
+how: A steroid into the bursa afterward, not into the tendon.
+how: It can hurt more for some days. Ice and ibuprofen help.
+how: Then exercises for the shoulder over weeks.
+err: Needling a hard, quiet lump that does not hurt.
+
+=== /elevate the (limb|leg|arm)|compression and leg elevation|leg elevation/i | not: /rest, ice|mark the edge/i
+why: Blood and water in the veins run downhill. With the hand or foot above the heart they flow home by themselves, the pressure in the vein falls almost to zero, and the swelling goes down.
+how: Higher than the heart: heel above the knee, knee above the hip.
+how: Pillows along the whole length, the heel free.
+how: Move the ankle or make a fist every few minutes. The muscle is the pump.
+how: Check color, warmth and pulse. Pale and cold when raised: the arteries are the problem, so lay it flat.
+how: Compression only when the pulse at the foot is good.
+how: A bleeding vein: lie down, raise the leg, press with one finger. It stops within minutes.
+err: Raising a limb with a tight, painful muscle compartment. That one stays level with the heart.

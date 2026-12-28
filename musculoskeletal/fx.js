@@ -1,7 +1,7 @@
 // Injury dynamics engine: fractures, dislocations, ligament and tendon tears, swelling, markers, hardware and monitors.
 // Every effect is driven by one progression value t (0 = uninjured, 1 = full injury) plus treatment toggles.
-import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=644';
-import {STRUCT, lm, NV_ALIAS} from './struct.js?v=644';
+import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=652';
+import {STRUCT, lm, NV_ALIAS} from './struct.js?v=652';
 
 const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -869,8 +869,28 @@ function buildTx2(kind, side) {
     const lat = V().crossVectors(ax, V(0, 0, 1)).normalize(); if (lat.lengthSq() < 0.1) lat.set(1, 0, 0);
     for (const sg of [1, -1]) { const o = lat.clone().multiplyScalar(sg * (r + 0.4)); ribbon([c.clone().add(o).addScaledVector(ax, -10.5), c.clone().add(o), c.clone().add(o).addScaledVector(ax, 10.5)], 1.1, lat, METAL('ti', 0.35), 'Brace upright');
       const hinge = hwMesh(new THREE.CylinderGeometry(1.1, 1.1, 0.5, 24)); hinge.position.copy(c).add(o); hinge.quaternion.setFromUnitVectors(V(0, 1, 0), lat); hinge.userData.label = 'Brace hinge'; }
+  } else if (kind === 'traction' && scn.r === 'shoulder') {   // counter-pull: a folded sheet around the chest while a helper pulls the arm
+    const box = new THREE.Box3(); for (const n of ['fourth rib', 'fifth rib', 'sixth rib', '4th rib', '5th rib', '6th rib', 'rib 4', 'rib 5', 'rib 6']) for (const sd of ['L', 'R']) { const q = find1(n, sd); if (q) box.union(q.box); }
+    if (box.isEmpty()) return; const c = box.getCenter(V()), h = box.getSize(V()).multiplyScalar(0.5), out = side === 'L' ? -1 : 1, y = box.max.y - 7;
+    const ring = softMesh(new THREE.CylinderGeometry(1, 1.02, 7, 64, 3, true), FABRIC('#e9e5da'), 'Folded sheet around the chest: the counter-pull'); ring.position.set(c.x, y, c.z + 0.6); ring.scale.set(h.x + 2.6, 1, h.z + 3.2);
+    for (const z of [1, -1]) ribbon([V(c.x + out * (h.x * 0.4), y, c.z + 0.6 + z * (h.z + 3)), V(c.x + out * (h.x + 6), y + 1.5, c.z + z * 5), V(c.x + out * (h.x + 24), y + 5, c.z + z * 1.5)], 5, V(0, 0, 1), FABRIC('#e9e5da'), 'Ends of the sheet, held by the helper');
+  } else if (kind === 'traction' && scn.r === 'cspine') {   // skull tongs, or a halter under the chin for a child
+    const tm = sd => find1('temporal bone', sd), R0 = tm('R'), L0 = tm('L'), top = find1('parietal bone', 'R') || R0; if (!R0 || !L0) return; const child = /child/.test(scn.id);
+    const ear = q => q.box.getCenter(V()), y1 = ear(R0).y + 3, z1 = ear(R0).z, xr = Math.max(Math.abs(R0.box.min.x), Math.abs(R0.box.max.x)), up = top.box.max.y, steel = METAL(), rope = FABRIC('#d9c79b'); let peak;
+    if (child) { const jaw = find1('mandible', 'M') || find1('mandible', 'R'); if (!jaw) return; const chin = V(0, jaw.box.min.y - 0.6, jaw.box.max.z - 1.6), occ = V(0, ear(R0).y - 2.5, R0.box.min.z - 7); peak = up + 9;
+      for (const [q, n] of [[chin, 'Soft strap under the chin'], [occ, 'Soft strap under the back of the head']]) ribbon([V(xr + 2.6, peak, z1), V(xr + 1.9, y1 + 2, z1 + (q.z - z1) * 0.12), V(xr * 0.72, (q.y + y1) / 2 - 1.5, z1 + (q.z - z1) * 0.66), q, V(-xr * 0.72, (q.y + y1) / 2 - 1.5, z1 + (q.z - z1) * 0.66), V(-xr - 1.9, y1 + 2, z1 + (q.z - z1) * 0.12), V(-xr - 2.6, peak, z1)], 2.6, V(0, 0, 1), FABRIC('#cfd8df'), n);
+      cyl(0.35, V(-xr - 3, peak, z1), V(xr + 3, peak, z1), steel).userData.label = 'Spreader bar';
+    } else { peak = up + 5; for (const sg of [1, -1]) cyl(0.24, V(sg * (xr + 2.6), y1, z1), V(sg * (xr - 0.3), y1, z1), steel).userData.label = 'Pin in the outer table of the skull, above the ear';
+      tubeAlong([V(xr + 2.4, y1, z1), V(xr + 2.9, y1 + 5, z1), V(xr * 0.6, peak - 0.8, z1), V(0, peak, z1), V(-xr * 0.6, peak - 0.8, z1), V(-xr - 2.9, y1 + 5, z1), V(-xr - 2.4, y1, z1)], 0.34, steel, 'Skull tongs'); }
+    const pul = V(0, peak + 13, z1 - 1.6); tubeAlong([V(0, peak, z1), V(0, peak + 6, z1), V(0, peak + 13.2, z1)], 0.1, rope, 'Cord in line with the spine');
+    const wh = hwMesh(new THREE.TorusGeometry(1.6, 0.35, 12, 36), steel); wh.position.copy(pul); wh.rotation.y = Math.PI / 2; wh.userData.label = 'Pulley at the head of the bed';
+    tubeAlong([V(0, peak + 13.2, z1), V(0, peak + 14.6, z1 - 1.6), V(0, peak + 13, z1 - 3.2), V(0, peak + 1, z1 - 3.2 - 9)], 0.1, rope, 'Cord'); const kg = hwMesh(new THREE.CylinderGeometry(child ? 1.2 : 2, child ? 1.2 : 2, child ? 2.4 : 4.4, 24), new THREE.MeshStandardMaterial({color:'#4a4f57', metalness:0.6, roughness:0.4})); kg.position.set(0, peak - (child ? 0.2 : 1.2), z1 - 12.2); kg.userData.label = child ? 'A few pounds only' : 'Weights, added one step at a time';
+  } else if (kind === 'traction' && scn.r === 'foot') {   // tape around the big toe
+    const mt = find1('first metatarsal bone', side), ph = find1('proximal phalanx of first toe', side) || find1('proximal phalanx of great toe', side) || find1('proximal phalanx of big toe', side); if (!mt || !ph) return;
+    const a = boneFrame(mt), b = boneFrame(ph); softMesh(conform([a.at(0.55), a.at(0.9), b.at(0.15), b.at(0.7)], 0.16).g, new THREE.MeshStandardMaterial({map:crepeTex(), roughness:0.95, side:THREE.DoubleSide}), 'Tape: the toe cannot bend up');
+  } else if (kind === 'traction' && scn.r === 'hand') {   // the finger is pulled straight by hand: nothing stays on
   } else if (kind === 'traction') {
-    const tb = find1('tibia', side); if (!tb) return; const fr = boneFrame(tb); const pin = fr.at(0.12);
+    const hip = scn.r === 'pelvis', tb = find1(hip ? 'femur' : 'tibia', side); if (!tb) return; const fr = boneFrame(tb); const pin = fr.at(hip ? 0.92 : 0.12);
     cyl(0.22, pin.clone().addScaledVector(fr.lat, 8), pin.clone().addScaledVector(fr.lat, -8)).userData.label = 'Traction pin';
     const bow = pin.clone().addScaledVector(fr.ant, 7);
     tubeAlong([pin.clone().addScaledVector(fr.lat, 7.5), bow.clone().addScaledVector(fr.lat, 4), bow, bow.clone().addScaledVector(fr.lat, -4), pin.clone().addScaledVector(fr.lat, -7.5)], 0.18, METAL(), 'Traction bow');

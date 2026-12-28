@@ -1,21 +1,21 @@
-import * as C from './core.js?v=644';
+import * as C from './core.js?v=652';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as FX from './fx.js?v=644';
-import {buildIndex, search, esc, highlight} from './search.js?v=644';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=644';
-import {MSKPT} from './mskpatients.js?v=644';
-import {INFO, infoFor} from './anatomy.js?v=644';
-import {describe, story, viewsFor, sideDir} from './views.js?v=644';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=644';
-import {IMG, imgKey, imgFits} from './images.js?v=644';
-import {TXG} from './txguide.js?v=644';
-import {txPic} from './txpics.js?v=644';
-import {OIPIC} from './oipics.js?v=644';
+import * as FX from './fx.js?v=652';
+import {buildIndex, search, esc, highlight} from './search.js?v=652';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=652';
+import {MSKPT} from './mskpatients.js?v=652';
+import {INFO, infoFor} from './anatomy.js?v=652';
+import {describe, story, viewsFor, sideDir} from './views.js?v=652';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=652';
+import {IMG, imgKey, imgFits} from './images.js?v=652';
+import {TXG} from './txguide.js?v=652';
+import {txPic} from './txpics.js?v=652';
+import {OIPIC} from './oipics.js?v=652';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(!s.cbpt && OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=644';
+import {initBuilder} from './builder.js?v=652';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -191,11 +191,14 @@ const TXK = [['reduce', /\breduc(e|tion)\b|relocat/], ['splint', /splint/], ['ca
   ['plate', /\bplates?\b|orif/], ['nail', /\bnail|intramedullary|telescoping rod/], ['screws', /\bscrews?\b/], ['kwire', /k-wire|pinning/], ['exfix', /external fix|ex-fix/],
   ['rods', /fusion|instrumentation|spinal rod/], ['kypho', /kyphoplasty|vertebroplasty/], ['fasciotomy', /fasciotomy/], ['repair', /\brepair|reconstruct|reattach|tenodesis|tendon transfer/],
   ['inject', /inject/], ['arthroscopy', /arthroscop/], ['brace', /\bbrac(e|ing)\b|orthos[ie]s|insoles?/], ['traction', /traction/], ['harness', /harness/],
-  ['drain', /drain|washout|debride|aspirat|incision and/], ['abx', /antibiotic/], ['factor', /factor (viii|ix|replacement)|clotting factor/], ['rest', /\brest\b|\bice\b|rice|physio|rehab|activity (change|modification)|stretch/]];
+  ['drain', /drain|washout|debride|aspirat|incision and/], ['abx', /antibiotic/], ['factor', /factor (viii|ix|replacement)|clotting factor/], ['rest', /\brest\b|\bice\b|rice|physio\b|physiotherapy|rehab|activity (change|modification)|stretch/]];
+// the text names the treatment only to say that this patient must not or need not have it
+const TXNO = {aod: ['traction'], pttd: ['inject'], 'tp-fracture': ['brace']};
 export function txFor(s) {
   const out = [...(s.tx || [])]; const txt = [].concat(s.mgmt || []).join(' ').toLowerCase(); const bony = (s.fx || []).some(e => e.fr || e.dis || e.wedge);
   for (const [k, re] of TXK) {
     if (out.includes(k) || !re.test(txt)) continue;
+    if (TXNO[s.id]?.includes(k)) continue;
     if (['plate', 'nail', 'screws', 'kwire', 'exfix', 'reduce'].includes(k) && !bony) continue;
     if (k === 'rods' && !/spine/.test(s.r)) continue;
     if (k === 'screws' && s.scan && out.includes('rods')) continue;   // the fusion already names its screws
@@ -430,7 +433,7 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=644').then(() => import('./drag.js?v=644')).then(() => import('./resize.js?v=644')).then(() => import('./exam.js?v=644')).then(() => import('./quiz.js?v=644')).then(() => import('./bodymap.js?v=644')).then(() => import('./regions.js?v=644'));
+import('./explore.js?v=652').then(() => import('./drag.js?v=652')).then(() => import('./resize.js?v=652')).then(() => import('./exam.js?v=652')).then(() => import('./quiz.js?v=652')).then(() => import('./bodymap.js?v=652')).then(() => import('./regions.js?v=652'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {

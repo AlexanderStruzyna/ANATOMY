@@ -1,0 +1,32 @@
+# Food when the gut fails
+=== /\bTPN\b|parenteral nutrition/i
+why: When the gut cannot be used, food goes straight into a large vein: sugar, amino acids, fat, salts and vitamins. It is so concentrated that it would burn a small vein.
+how: Ask first whether part of the gut still works. If so, feed that part too, even a little.
+how: A central line with one channel for the food alone.
+how: Potassium, phosphate, magnesium and thiamine before the first bag. Food after weeks of hunger can empty the blood of them within a day.
+how: Start with about half of the need and reach the full amount over 3 to 5 days.
+how: Glucose every few hours at first, then daily salts, then liver values and fats each week.
+how: Fever: think of the line first.
+err: Starting it because it is easy, in a patient whose gut would have worked.
+
+=== /rectal (washout|irrigation)/i
+why: The last piece of this bowel has no nerve cells and stays closed. Stool and gas pile up behind it, and bacteria enter the wall. Washing it out takes away pressure and germs until the operation.
+how: A soft, wide tube, well greased, goes in past the narrow part.
+how: Warm 0.9% saline in small portions, about 10 to 20 mL per kg.
+how: What went in must come out again. Measure both.
+how: Repeat until it runs clear, two or three times a day.
+how: Fever, explosive foul stool, a tight belly: antibiotics, fluid, and call the surgeon.
+err: Using plain water. The bowel takes it up, the sodium falls, and the child has a seizure.
+src: Guideline on enterocolitis in Hirschsprung disease | https://pubmed.ncbi.nlm.nih.gov/28154902/
+
+# Cold injury
+=== /rapid rewarming|thaw/i | on: /frostbite|frozen/i
+why: Ice crystals tear the cells. When blood comes back, the damaged vessels clot. Thaw once, fast and completely. Slow thawing lets the crystals grow, and freezing again kills the tissue.
+how: Only when it surely will not freeze again.
+how: Moving water at 37 to 39 °C (98.6 to 102 °F), checked with a thermometer, until the skin is soft and red or purple. Often 30 minutes.
+how: Strong pain relief beforehand. Thawing hurts.
+how: No rubbing, no fire, no heating pad: the skin cannot feel a burn.
+how: Dry it gently, pads between the toes, raise it, ibuprofen, tetanus.
+how: Deep frostbite: call a burn center at once. Iloprost, or a clot dissolver within 24 hours, can save fingers and toes.
+err: Cutting early. The line between living and dead tissue shows only after weeks.
+src: Wilderness Medical Society 2024, frostbite | https://pubmed.ncbi.nlm.nih.gov/38577729/
