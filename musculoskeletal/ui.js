@@ -184,7 +184,8 @@ function renderDetail(s) {
   $('#pD').scrollTop = 0;
 }
 const TXN = {inject:'Injection', arthroscopy:'Arthroscopy', brace:'Brace', traction:'Traction', harness:'Pavlik harness', tkr:'Knee replacement', factor:'Clotting factor', reduce:'Reduce', plate:'ORIF plate', nail:'IM nail', screws:'Screw fixation', kwire:'K-wires', exfix:'External fixator', cast:'Cast', splint:'Splint', boot:'Walking boot', sling:'Sling', arthro:'Hip replacement', rods:'Spinal fusion', kypho:'Kyphoplasty', fasciotomy:'Fasciotomy', repair:'Surgical repair', rest:'Rest, ice, elevation', drain:'Drain / washout', abx:'Antibiotics', meds:'Medicine', meds2:'Second medicine'};
-const txName = (k, s = UI.scn) => s?.txn?.[k]?.[0] || TXG[k]?.n || TXN[k] || k, txWhy = (k, s = UI.scn) => s?.txn?.[k]?.[1] || TXG[k]?.why || '';   // a case can name its own treatments (txn)
+const txFit = (k, s) => s?.txn?.[k] || window.MSKTXN?.[s?.id]?.[k];   // the case's own words (txn), then txfit.js
+const txName = (k, s = UI.scn) => txFit(k, s)?.[0] || TXG[k]?.n || TXN[k] || k, txWhy = (k, s = UI.scn) => txFit(k, s)?.[1] || TXG[k]?.why || '';   // a case can name its own treatments (txn)
 // treatments named in the management text get a visual too, so every scenario has some
 const TXK = [['reduce', /\breduc(e|tion)\b|relocat/], ['splint', /splint/], ['cast', /\bcast(ing)?\b/], ['boot', /\bboot\b|walker/], ['sling', /\bsling\b/],
   ['plate', /\bplates?\b|orif/], ['nail', /\bnail|intramedullary|telescoping rod/], ['screws', /\bscrews?\b/], ['kwire', /k-wire|pinning/], ['exfix', /external fix|ex-fix/],
@@ -208,7 +209,7 @@ export function txFor(s) {
 UI.txFor = txFor;
 function renderTx(s) {
   const tx = txFor(s);
-  $('#txbar').innerHTML = tx.length ? `<span class="lbl" style="align-self:center;font-size:14px;color:var(--mute)">Treatment:</span>` + tx.map(k => `<button class="btn" data-tx="${k}" aria-pressed="false">${esc(s.txn?.[k]?.[0] || TXN[k] || k)}</button>`).join('') : '';
+  $('#txbar').innerHTML = tx.length ? `<span class="lbl" style="align-self:center;font-size:14px;color:var(--mute)">Treatment:</span>` + tx.map(k => `<button class="btn" data-tx="${k}" aria-pressed="false">${esc(txFit(k, s)?.[0] || TXN[k] || k)}</button>`).join('') : '';
   $$('[data-tx]').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); FX.toggleTx(b.dataset.tx, on); if (FX.state.t < 0.99) setT(1);
     if (on && !C.S.xray) setPreset(INNER.has(b.dataset.tx) ? 'implant' : OUTER.has(b.dataset.tx) ? 'skinFull' : 'deep');
     TG.k = on ? b.dataset.tx : [...FX.state.tx].pop() || null; TG.p = on ? 0 : 1; renderGuide(); renderKey(); stageText(); renderInset(); });
@@ -296,7 +297,7 @@ function stageText() {
   renderInset();
   const st = s.stages || ['Uninjured', 'Injury developing', 'Full injury'];
   let txt = t < 0.02 ? st[0] : t < 0.98 ? st[1] : st[2];
-  if (FX.state.tx.size) txt += '. Treatment shown: ' + [...FX.state.tx].map(k => UI.scn?.txn?.[k]?.[0] || TXN[k] || k).join(', ');
+  if (FX.state.tx.size) txt += '. Treatment shown: ' + [...FX.state.tx].map(k => txName(k)).join(', ');
   $('#tlab').textContent = txt;
 }
 function setT(t) { FX.setT(t); $('#tt').value = Math.round(t * 1000); stageText(); }

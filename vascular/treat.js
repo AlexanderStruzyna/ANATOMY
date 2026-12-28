@@ -5,6 +5,7 @@ import * as C from './core.js?v=536';
 import {TX, TX_CATS} from './tx.js?v=605';
 import {CASES, caseById} from './cases.js?v=605';
 import {DEV} from './devices.js?v=384';
+const fitN = (c, k) => window.VTXFIT?.[c.id]?.[k]?.[0] || TX[k].n, fitW = (c, k) => window.VTXFIT?.[c.id]?.[k]?.[1] || TX[k].why || '';   // txfit.js: this patient's own words
 const {S} = C;
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -125,7 +126,7 @@ export function initTreat(UI) {
     const g = $('#tgame'); if (!g || !G) return; const c = G.c;
     const ns = nextStep();
     g.innerHTML = `<h3>${esc(c.n)}</h3><p class="small">${esc(c.story)}</p><div id="tstat"></div>${G.ev ? `<div class="note bad">⚠ ${esc(G.ev.msg)}</div>` : ''}
-      ${G.lvl === 'easy' && ns >= 0 && !G.over ? `<div class="tid"><b>Next:</b> ${c.tx.steps[ns].map(k => esc(TX[k].n)).join(' or ')}. ${esc(TX[c.tx.steps[ns][0]].why)}</div>` : ''}
+      ${G.lvl === 'easy' && ns >= 0 && !G.over ? `<div class="tid"><b>Next:</b> ${c.tx.steps[ns].map(k => esc(fitN(c, k))).join(' or ')}. ${esc(fitW(c, c.tx.steps[ns][0]))}</div>` : ''}
       <div class="bar" style="margin:6px 0">${G.lvl !== 'easy' && !G.over ? '<button class="btn sm" id="thint">💡 Hint</button>' : ''}<button class="btn sm" id="tpop">⧉ Float</button><button class="btn sm" id="tquit">${G.over ? 'New game' : 'Give up'}</button></div>
       ${G.log.length ? `<div class="small chhead">Your choices so far (newest first)</div>` : ''}<ul class="chlog">${G.log.slice().reverse().map(l => `<li class="${l.c}">${esc(l.t)}</li>`).join('')}</ul>
       ${G.over ? '' : `<div class="tqbar"><input type="search" id="tq" placeholder="🔎 Search all treatments (e.g. heparin, pressor, fasciotomy)" aria-label="Search treatments" autocomplete="off" value="${esc(G.q || '')}"><span class="small" id="tqn"></span></div>`}
@@ -167,7 +168,7 @@ export function initTreat(UI) {
   function debrief() {
     const c = G.c; const score = Math.max(0, Math.round(G.stab - G.harm * 5 - G.hints * 3));
     return `<div class="note ${G.win ? 'ok' : 'bad'}"><b>${G.win ? 'Well done' : 'Debrief'}</b>${G.win ? ` · score ${score}` : ''}</div>
-      <h3>The plan</h3><ol class="steps">${c.tx.steps.map((s, i) => `<li>${G.done.has(i) ? '✓' : '○'} <b>${s.map(k => esc(TX[k].n)).join(' or ')}</b>: ${esc(TX[s[0]].why)}</li>`).join('')}</ol>
+      <h3>The plan</h3><ol class="steps">${c.tx.steps.map((s, i) => `<li>${G.done.has(i) ? '✓' : '○'} <b>${s.map(k => esc(fitN(c, k))).join(' or ')}</b>: ${esc(fitW(c, s[0]))}</li>`).join('')}</ol>
       ${Object.keys(c.tx.harm || {}).length ? `<h3>Avoid</h3><ul>${Object.entries(c.tx.harm).map(([k, w]) => `<li><b>${esc(TX[k]?.n || k.replace(/_.*/, ''))}</b>: ${esc(w)}</li>`).join('')}</ul>` : ''}
       <div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>`;
   }
