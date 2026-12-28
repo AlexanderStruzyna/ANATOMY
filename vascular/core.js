@@ -8,7 +8,7 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=384';
+import {OrbitControls} from './OrbitControls.js?v=627';
 export {THREE};
 
 export const S = {parts:[], ves:[], vk:{}, layer:{}, listeners:{}, skin:null, brain:[], organs:[], heart:null, lungs:[], pa:null, pv:null,
@@ -137,7 +137,7 @@ export const COL = {art:[0.62, 0.035, 0.03], artTB:[0.92, 0.1, 0.08], vein:[0.17
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=384').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=627').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
@@ -180,7 +180,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=384')).unpackMesh('vasc.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=627')).unpackMesh('vasc.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('vasc.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -619,7 +619,7 @@ export function removeDevice(id) { const g = S.dev[id]; if (g) { root.remove(g);
 export function clearDevices() { for (const id of Object.keys(S.dev)) removeDevice(id); }
 
 // ---------------- blood flow particles ----------------
-const NP = 2600; let pm = null; const PT = [];
+const NP = 2600; let pm = null; const PT = [], UP = new THREE.Vector3(0, 1, 0);
 let venousStarts = [], arterialEnds = {};
 function buildParticles() {
   const g = new THREE.SphereGeometry(1, 8, 6); g.scale(1, 0.42, 1);
@@ -639,8 +639,10 @@ function buildParticles() {
     const p = {ob:null, s:0, a:Math.random() * Math.PI * 2, rr:Math.sqrt(Math.random()) * 0.6, art:true};
     spawnAny(p); PT.push(p);
   }
-  // spread them out at the start
-  for (let k = 0; k < 600; k++) stepParticles(0.05, true);
+  // Spread them out at the start: 30 simulated seconds. 600 steps of 0.05 s took half a second and froze the page while the
+  // simulator opened. 60 steps of 0.5 s leave the cells spread over the 564 vessels the same way: measured, the two differ
+  // from each other no more than two runs of the old loop do (0.17 of the cells, 72% in arteries either way; no warm-up: 0.49).
+  for (let k = 0; k < 60; k++) stepParticles(0.5, true);
 }
 function spawnAny(p) {
   // weight by volume: pick a random vessel in proportion to its length * r^2
@@ -701,7 +703,7 @@ function stepParticles(dt, warm) {
     pos.set(ob.P[i * 3] + (ob.N[i].x * ca + ob.B[i].x * sa) * r, ob.P[i * 3 + 1] + (ob.N[i].y * ca + ob.B[i].y * sa) * r, ob.P[i * 3 + 2] + (ob.N[i].z * ca + ob.B[i].z * sa) * r);
     const vis = S.flowOn && ob.mesh.visible;   // hidden vessels (layers off, or outside focus mode) carry no visible cells
     const size = vis ? Math.min(0.16, Math.max(0.045, ob.R[i] * 0.33)) : 0;
-    q.setFromUnitVectors(new THREE.Vector3(0, 1, 0), ob.T[i]); sc.set(size, size, size); m.compose(pos, q, sc); pm.setMatrixAt(k, m);
+    q.setFromUnitVectors(UP, ob.T[i]); sc.set(size, size, size); m.compose(pos, q, sc); pm.setMatrixAt(k, m);
     if (ob.kind === 'a') col.setRGB(tb ? 1 : 0.95, tb ? 0.15 : 0.12, tb ? 0.1 : 0.1); else col.setRGB(tb ? 0.25 : 0.42, tb ? 0.4 : 0.06, tb ? 1 : 0.16);
     pm.setColorAt(k, col);
   }

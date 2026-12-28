@@ -480,7 +480,9 @@ const ANCH=[];const anc=(p,d,both)=>{ANCH.push([p,d]);if(both)ANCH.push([[-p[0],
 anc([0,5.35,-0.5],[0,0,0]);anc([0,0.8,8.0],[0,-1.5,0]);anc([0,0.8,-8.3],[0,-3.0,-0.9]);anc([6.6,0.6,-1],[0,-1.4,0],1);anc([4.5,-2.6,4.1],[0,-2.4,0.6],1);anc([4.0,-4.0,-1.0],[0,-2.6,1.0],1);
 anc([0,-4.6,0.45],[0,0.1,2.45]);anc([0,-8.8,-2.2],[0,-1.7,-1.1]);anc([0,-2.95,-0.1],[0,0.35,2.4]);anc([0,-6.25,-0.55],[0,0,2.1]);anc([0.85,-7.7,-1.15],[0,0,2.0],1);anc([1.25,-10.2,-1.7],[0,-0.2,0.6],1);anc([1.75,-10.2,1.2],[0,-0.4,1.5],1);anc([1.5,-5.0,1.5],[0,-0.5,1.6],1);anc([0,-4.75,-4.85],[0,-0.95,1.15]);anc([3.5,-4.6,-5.2],[0,-1.0,1.0],1);anc([0,-2.2,-8.3],[0,-2.1,-0.1]);
 anc([0.75,0.55,-0.9],[0,-0.7,1.0],1);anc([0,2.4,0],[0,-0.9,0.3]);anc([1.6,-2.8,1.5],[0,-0.6,1.6],1);anc([5.6,-3.1,-4.3],[0,-2.0,0.4],1);anc([4.2,-9.0,-2.3],[0,-1.5,0],1);anc([3.0,3.5,4.0],[0,-0.8,0],1);anc([3.5,3.0,-4.5],[0,-1.5,-0.4],1);
-function warpD(x,y,z){let a=0,b=0,c=0,w=0;for(const[p,d]of ANCH){const q=(x-p[0])**2+(y-p[1])**2+(z-p[2])**2+2;const k=1/(q*q);a+=d[0]*k;b+=d[1]*k;c+=d[2]*k;w+=k}return[a/w,b/w,c/w]}
+/* the anchors as one flat list (same sums in the same order): this runs a few hundred thousand times while the brain is built */
+const ANCF=new Float64Array(ANCH.length*6);ANCH.forEach(([p,d],i)=>ANCF.set([p[0],p[1],p[2],d[0],d[1],d[2]],i*6));const ANCN=ANCF.length;
+function warpD(x,y,z){let a=0,b=0,c=0,w=0;for(let i=0;i<ANCN;i+=6){const ex=x-ANCF[i],ey=y-ANCF[i+1],ez=z-ANCF[i+2],q=ex*ex+ey*ey+ez*ez+2,k=1/(q*q);a+=ANCF[i+3]*k;b+=ANCF[i+4]*k;c+=ANCF[i+5]*k;w+=k}return[a/w,b/w,c/w]}
 const warp=p=>{const d=warpD(p.x,p.y,p.z);return V(p.x+d[0],p.y+d[1],p.z+d[2])};
 const unwarp=(x,y,z)=>{let qx=x,qy=y,qz=z;for(let i=0;i<4;i++){const d=warpD(qx,qy,qz);qx=x-d[0];qy=y-d[1];qz=z-d[2]}return[qx,qy,qz]};
 function warpGeo(g){const p=g.attributes.position;for(let i=0;i<p.count;i++){const d=warpD(p.getX(i),p.getY(i),p.getZ(i));p.setXYZ(i,p.getX(i)+d[0],p.getY(i)+d[1],p.getZ(i)+d[2])}g.computeVertexNormals();return g}
@@ -490,7 +492,7 @@ function cavity(g,iters){const p=g.attributes.position.array,n=g.attributes.norm
  for(let i=0;i<f.length;i+=3)for(let k=0;k<3;k++){const a=f[i+k],b=f[i+(k+1)%3];sx[a*3]+=p[b*3];sx[a*3+1]+=p[b*3+1];sx[a*3+2]+=p[b*3+2];cnt[a]++;sx[b*3]+=p[a*3];sx[b*3+1]+=p[a*3+1];sx[b*3+2]+=p[a*3+2];cnt[b]++}
  let c=new Float32Array(N);for(let i=0;i<N;i++){if(!cnt[i])continue;const dx=sx[i*3]/cnt[i]-p[i*3],dy=sx[i*3+1]/cnt[i]-p[i*3+1],dz=sx[i*3+2]/cnt[i]-p[i*3+2];c[i]=dx*n[i*3]+dy*n[i*3+1]+dz*n[i*3+2]}
  for(let it=0;it<iters;it++){const c2=new Float32Array(N),w=new Float32Array(N);for(let i=0;i<f.length;i+=3)for(let k=0;k<3;k++){const a=f[i+k],b=f[i+(k+1)%3];c2[a]+=c[b];w[a]++;c2[b]+=c[a];w[b]++}for(let i=0;i<N;i++)c[i]=(c[i]+c2[i])/(1+w[i])}
- let mx=0;for(let i=0;i<N;i++)mx=Math.max(mx,Math.abs(c[i]));const s=[...c].map(Math.abs).sort((a,b)=>a-b)[Math.floor(N*0.95)]||mx;for(let i=0;i<N;i++)c[i]=clamp(c[i]/s,-1,1);return c}
+ let mx=0;for(let i=0;i<N;i++)mx=Math.max(mx,Math.abs(c[i]));const ab=new Float32Array(N);for(let i=0;i<N;i++)ab[i]=Math.abs(c[i]);ab.sort();const s=ab[Math.floor(N*0.95)]||mx;for(let i=0;i<N;i++)c[i]=clamp(c[i]/s,-1,1);return c}
 const CER={};{const{p,f}=BM[0];const N=p.length/3;for(const[S,s]of SIDES){const keep=[];const map=new Int32Array(N).fill(-1);const P=[];
  for(let i=0;i<f.length;i+=3){const cx=p[f[i]*3]+p[f[i+1]*3]+p[f[i+2]*3];if((cx>=0)===(s>0)){for(let k=0;k<3;k++){const v=f[i+k];if(map[v]<0){map[v]=P.length/3;P.push(p[v*3],p[v*3+1],p[v*3+2])}keep.push(map[v])}}}
  CER[S]=meshFrom(new Float32Array(P),new Uint32Array(keep))}}
