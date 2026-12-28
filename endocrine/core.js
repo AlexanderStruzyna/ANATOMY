@@ -78,7 +78,7 @@ function mats() {
   MAT.deep = phys({color:0xcf9aa6, roughness:0.5, transparent:true, opacity:0.55, depthWrite:false}, 'brain');
   MAT.csf = new THREE.MeshPhysicalMaterial({color:0x7fc3e6, roughness:0.2, transparent:true, opacity:0.35, depthWrite:false});
   MAT.nerve = new THREE.MeshPhysicalMaterial({color:0xf2e08a, roughness:0.4, clearcoat:0.4});
-  MAT.lung = new THREE.MeshPhysicalMaterial({color:0xe8a0a8, roughness:0.6, transparent:true, opacity:0.14, depthWrite:false, side:THREE.DoubleSide});
+  MAT.lung = new THREE.MeshPhysicalMaterial({color:0xc67c7c, roughness:0.6, transparent:true, opacity:0.14, depthWrite:false, side:THREE.DoubleSide});
   MAT.organ = phys({color:0xffffff, roughness:0.45, clearcoat:0.35, transparent:true, opacity:0.55, depthWrite:false}, 'organ');
   MAT.gut = phys({color:0xd9a08a, roughness:0.5, clearcoat:0.3, transparent:true, opacity:0.22, depthWrite:false}, 'organ');
   MAT.uro = phys({color:0xd8b04a, roughness:0.4, clearcoat:0.4, transparent:true, opacity:0.5, depthWrite:false}, 'organ');

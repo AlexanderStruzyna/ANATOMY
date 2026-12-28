@@ -164,7 +164,7 @@ function mats() {
   MAT.spleen = organMat(0x6d2a45, 'plain', {roughness:0.4, clearcoat:0.7});
   MAT.kid = organMat(0x8a3a2c, 'plain'); MAT.adr = organMat(0xd8a24a, 'plain'); MAT.blad = organMat(0xd8b0a0, 'plain', {opacity:0.8});
   MAT.heart = organMat(0x9a3a32, 'plain', {opacity:0.85});
-  MAT.lung = new THREE.MeshPhysicalMaterial({color:0xe8a0a8, roughness:0.6, transparent:true, opacity:0.18, depthWrite:false, side:THREE.DoubleSide});
+  MAT.lung = new THREE.MeshPhysicalMaterial({color:0xc67c7c, roughness:0.6, transparent:true, opacity:0.18, depthWrite:false, side:THREE.DoubleSide});
   MAT.art = new THREE.MeshPhysicalMaterial({color:0xb0201a, roughness:0.32, clearcoat:0.7});
   MAT.vein = new THREE.MeshPhysicalMaterial({color:0x3c4f9c, roughness:0.35, clearcoat:0.6});
   MAT.portal = new THREE.MeshPhysicalMaterial({color:0x7d4a96, roughness:0.35, clearcoat:0.6});
