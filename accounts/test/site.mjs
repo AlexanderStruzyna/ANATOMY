@@ -226,7 +226,7 @@ await P.goto(B + '/heart/'); ok(P.url().includes('/welcome/'), 'removed on the p
 // classes in a real browser: an instructor builds and previews, a learner takes the quiz, results show it
 const T = await device(), L = await device({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 await enter(T, 'ta@example.edu'); await T.goto(B + '/welcome/builder'); await T.waitForSelector('#list li'); await snap(T, 'class-builder-list');
-await T.click('#acts a'); await T.waitForSelector('#found li'); await T.fill('#name', 'Rhythms'); await T.selectOption('#category', 'Heart');
+await T.click('#acts a.go'); await T.waitForSelector('#found li'); await T.fill('#name', 'Rhythms'); await T.selectOption('#category', 'Heart');
 await T.fill('#find', 'quiz'); await T.click('#found li button'); await T.fill('#find', 'tamponade'); await T.click('#kinds button:nth-child(2)'); await T.click('#found li button');
 await T.locator('#steps li').first().locator('select').nth(1).selectOption('30'); await snap(T, 'class-builder');
 await T.click('#preview'); await T.waitForURL(/classes\?preview=/); await T.waitForSelector('.steps a');
@@ -246,8 +246,21 @@ ok(/1 of 1 finished/.test(await T.textContent('.list li')), 'results show who fi
 const [sheet] = await Promise.all([T.waitForEvent('download'), T.click('#acts button')]);
 ok(/^.Email,Steps finished/.test(fs.readFileSync(await sheet.path(), 'utf8')) && sheet.suggestedFilename() === 'Shock-results.csv', 'the spreadsheet downloads');
 await T.click('.list a'); await T.waitForSelector('.split'); ok((await T.textContent('.card')).includes('got it right the first time'), 'the report for one step names the most missed question'); await snap(T, 'class-step-report');
-await T.setViewportSize({ width: 390, height: 844 }); for (const pg of ['results?module=' + M2, 'builder?new=1', 'classes'])
-  { await T.goto(B + '/welcome/' + pg); await T.waitForSelector('.lead, #found li, .steps, #none:not([hidden])'); ok(await T.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${pg.split('?')[0]} page fits a phone`); await snap(T, 'class-' + pg.split('?')[0] + '-phone'); }
+await T.goto(B + '/welcome/builder');
+// suggested modules: every step exists, a whole system can be added at once, and one can be changed before it is saved
+await T.waitForSelector('#ready li');
+const broken = await T.evaluate(() => Object.entries(SUGGESTED).flatMap(([sim, l]) => l.flatMap(([name, , steps]) => steps.split(' ').filter(r => r !== 'sim' && !/^q[123]0$/.test(r) && !(r[0] === '@' ? SCHOOL_CASES[r.slice(1)] : CASEINDEX[sim].some(c => c[0] === r))).map(r => sim + ' ' + name + ' ' + r))));
+ok(!broken.length && await T.evaluate(() => Object.keys(SUGGESTED).sort().join() === Object.keys(CLS.SIMS).sort().join()), 'every step of the suggested modules exists, for every body system ' + broken);
+const before = await T.locator('#list > li').count(); await T.locator('#systems button', { hasText: 'Eyes, ears and skin' }).click(); await T.click('#addall');
+await T.waitForFunction(() => /5 modules are in the class/.test(document.querySelector('#added').textContent)); await T.reload(); await T.waitForSelector('#ready li');
+ok(await T.locator('#list > li').count() === before + 5, 'a whole body system of suggested modules is added at once');
+await T.locator('#systems button', { hasText: 'Eyes, ears and skin' }).click(); ok(await T.locator('#ready > li > .muted').count() === 5 && !await T.isVisible('#addall'), 'modules already in the class are not offered again');
+await T.locator('#systems button', { hasText: 'Lungs' }).click(); await T.locator('#ready a').nth(1).click(); await T.waitForSelector('#steps li');
+ok(await T.inputValue('#name') === 'Asthma and COPD' && await T.inputValue('#category') === 'Lungs' && await T.locator('#steps li').count() === 5, '"Change first" opens the suggested module in the builder');
+await T.fill('#name', 'Asthma week'); await T.click('#save'); await T.waitForSelector('#said.ok'); await T.goto(B + '/welcome/builder'); await T.waitForSelector('#list li');
+ok(await T.locator('#list b', { hasText: 'Asthma week' }).count() === 1, 'a changed suggestion is saved under its new name');
+await T.setViewportSize({ width: 390, height: 844 }); for (const pg of ['results?module=' + M2, 'builder?new=1', 'builder', 'classes'])
+  { await T.goto(B + '/welcome/' + pg); await T.waitForSelector('.lead, #found li, #ready li, .steps, #none:not([hidden])'); ok(await T.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${pg.split('?')[0]} page fits a phone`); await snap(T, 'class-' + pg.split('?')[0] + '-phone'); }
 ok(!errors.length, 'no page errors ' + errors.slice(0, 3));
 await br.close();
 console.log(`${n - bad} of ${n} passed`); process.exit(bad ? 1 : 0);
