@@ -20,7 +20,7 @@
    exactly as they were. Works with three r160 (modules) and with the brain's older build.
 
    Switches: localStorage anat.r3d = "off" (Settings on the home page), or ?r3d=0 in the address for one visit.
-   Phones can try full sharpness (3 pixels per point) with ?sharp=3, see section 8.
+   Phones can try full sharpness (3 pixels per point) with ?sharp=3, see section 10.
    In light mode (lite.js) only the speed part runs. If a patched shader fails to build on some device, everything is
    put back and stays off for that visit.
 
@@ -31,13 +31,29 @@
   var W = window, D = document;
   if (W.Real3D) return;
   var me = D.currentScript, BASE = W.REAL3D_BASE || (me && me.src ? me.src.replace(/[^/]*$/, '') : '../');
-  var TEXV = '6';                                      // bump when the pictures in ../tex change
+  var TEXV = '7';                                      // bump when the pictures in ../tex change
   var SIM = (location.pathname.replace(/[^/]*$/, '').match(/([a-z0-9-]+)\/$/i) || [])[1] || '';
   var Q = location.search || '';
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) {} return null; }
   var ON = /[?&]r3d=1\b/.test(Q) ? true : !(/[?&]r3d=0\b/.test(Q) || ls('anat.r3d') === 'off' || ss('anat.r3d.err'));
+  var TOUCH = false; try { TOUCH = matchMedia('(pointer: coarse)').matches; } catch (e) {}
+  // A way back. The mark anat.r3d.try stands while the first pictures are drawn with windows and bundles (sections 8 and 9)
+  // and goes after a few good seconds, or when the page is left in the normal way. If it still stands when the same tab opens
+  // the simulator again, the graphics have died over it: for three days this device then does without those two (?r3d=1 ends that).
+  var TRY = 'anat.r3d.try:' + SIM, SAFE = (function () {
+    try {
+      var now = Date.now(), t = +sessionStorage.getItem(TRY) || 0; sessionStorage.removeItem(TRY);
+      if (/[?&]r3d=1\b/.test(Q)) localStorage.removeItem('anat.r3d.safe'); else if (t && now - t < 6e5) localStorage.setItem('anat.r3d.safe', String(now));
+      return now - (+localStorage.getItem('anat.r3d.safe') || 0) < 2592e5;
+    } catch (e) { return false; }
+  })();
+  function trial(r) {                                    // with the first picture; not in frames, where a page may end several simulators at once
+    if (trial.on || SAFE || W !== W.top) return; trial.on = true; var off = function () { try { sessionStorage.removeItem(TRY); } catch (e) {} };
+    try { sessionStorage.setItem(TRY, String(Date.now())); } catch (e) { return; }
+    W.addEventListener('pagehide', off); setTimeout(off, 12000);
+  }
   function lite() { return !!(W.__lite && W.__lite.on); }
   function look() { return ON && !lite(); }
 
@@ -57,17 +73,19 @@
     cartilage: {t: 'cartilage', cm: 4.0, n: 0.4,  c: 0.8,  o: 0.5,  c2: 0xe9d9c9, r: 0.3,  f: 0.6,  fs: 0.10, w: 0.5,  s: 0.6,  st: [0.95, 0.8, 0.75], cr: 0.3, cs: 0.4},
     fat:       {t: 'fat',       cm: 3.2, n: 1.0,  c: 1.0,  o: 0.9,  c2: 0xb32a1e, r: 0.4,  f: 0.6,  fs: 0.10, w: 0.6,  s: 0.9,  st: [1, 0.6, 0.25],   cr: 0.22, cs: 0.5},
     organ:     {t: 'organ',     cm: 6.0, n: 0.4,  c: 0.6,  o: 0.5,  c2: 0x3f0f14, r: 0.3,  f: 0.9,  fs: 0.07, w: 0.35, s: 0.7,  st: [1, 0.2, 0.15],   cr: 0.2,  cs: 0.35},
-    gland:     {t: 'gland',     cm: 2.6, n: 0.9,  c: 1.0,  o: 0.8,  c2: 0xf0cf8a, r: 0.4,  f: 0.55, fs: 0.10, w: 0.5,  s: 0.8,  st: [1, 0.45, 0.3],   cr: 0.25, cs: 0.45},
-    gut:       {t: 'gut',       cm: 7.0, n: 0.5,  c: 1.0,  o: 1.0,  c2: 0x991a1a, r: 0.3,  f: 0.8,  fs: 0.08, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.22],   cr: 0.23, cs: 0.5},
+    gland:     {t: 'gland',     cm: 3.8, n: 0.75, c: 1.0,  o: 0.7,  c2: 0xe2b878, r: 0.3,  f: 0.75, fs: 0.09, w: 0.5,  s: 0.8,  st: [1, 0.45, 0.3],   cr: 0.25, cs: 0.45},
+    gut:       {t: 'gut',       cm: 7.0, n: 0.5,  c: 1.0,  o: 0.85, c2: 0x8f1a1c, r: 0.3,  f: 0.8,  fs: 0.08, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.22],   cr: 0.23, cs: 0.5, thin: 0.45, ax: 1},
     mucosa:    {t: 'mucosa',    cm: 3.5, n: 0.6,  c: 1.0,  o: 0.7,  c2: 0x8f1c22, r: 0.3,  f: 0.9,  fs: 0.07, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.25],   cr: 0.27, cs: 0.4},
     brain:     {t: 'brain',     cm: 5.0, n: 0.5,  c: 0.9,  o: 0.9,  c2: 0x9e1a1f, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.4],    cr: 0.22, cs: 0.4},
     vessel:    {t: 'vessel',    cm: 3.0, n: 0.8,  c: 1.0,  o: 0.3,  c2: 0xd9a798, r: 0.6,  f: 0.55, fs: 0.13, w: 0.45, s: 0.8,  st: [1, 0.3, 0.25],   cr: 0.3,  cs: 0.6, thin: 0.45},
     nerve:     {t: 'nerve',     cm: 1.6, n: 1.0,  c: 1.0,  o: 0.6,  c2: 0xf3e6c4, r: 0.4,  f: 0.6,  fs: 0.11, w: 0.5,  s: 0.6,  st: [1, 0.75, 0.4],   cr: 0.3,  cs: 0.35, fib: 1, ax: 1},
-    skin:      {t: 'skin',      cm: 3.0, n: 0.55, c: 0.9,  o: 0.5,  c2: 0xc97a70, r: 0.3,  f: 0.22, fs: 0.30, w: 0.4,  s: 0.7,  st: [1, 0.35, 0.25],  cr: 0.2,  cs: 0.4},
-    lung:      {t: 'lung',      cm: 5.0, n: 0.6,  c: 1.0,  o: 0.8,  c2: 0x3a3a44, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.35],   cr: 0.2,  cs: 0.45},
+    skin:      {t: 'skin',      cm: 5.0, n: 0.55, c: 0.9,  o: 0.5,  c2: 0xc97a70, r: 0.3,  f: 0.22, fs: 0.30, w: 0.4,  s: 0.7,  st: [1, 0.35, 0.25],  cr: 0.2,  cs: 0.4},
+    lung:      {t: 'lung',      cm: 7.0, n: 0.6,  c: 1.0,  o: 0.8,  c2: 0x3a3a44, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.35],   cr: 0.2,  cs: 0.45},
     membrane:  {t: 'membrane',  cm: 5.0, n: 0.5,  c: 0.9,  o: 0.7,  c2: 0xa32a26, r: 0.3,  f: 0.85, fs: 0.07, w: 0.5,  s: 0.6,  st: [1, 0.6, 0.5],    cr: 0.25, cs: 0.35},
     valve:     {t: 'membrane',  cm: 3.0, n: 0.3,  c: 0.6,  o: 0.2,  c2: 0xa32a26, r: 0.2,  f: 0.7,  fs: 0.08, w: 0.6,  s: 0.8,  st: [1, 0.7, 0.55],   cr: 0.3,  cs: 0.3},
-    heart:     {t: 'heart',     cm: 6.0, n: 0.7,  c: 1.0,  o: 0.55, c2: 0xe8d29c, r: 0.4,  f: 0.8,  fs: 0.08, w: 0.4,  s: 0.8,  st: [1, 0.25, 0.18],  cr: 0.23, cs: 0.45},
+    node:      {t: 'organ',     cm: 3.0, n: 0.3,  c: 0.5,  o: 0.4,  c2: 0x8a3a34, r: 0.3,  f: 0.6,  fs: 0.10, w: 0.4,  s: 0.8,  st: [1, 0.4, 0.3],    cr: 0.2,  cs: 0.3},
+    eye:       {t: 'gut',       cm: 2.4, n: 0.04, c: 0.4,  o: 0.3,  c2: 0x9a2c26, r: 0.0,  f: 1.0,  fs: 0.05, w: 0.25, s: 0.5,  st: [1, 0.55, 0.45], cr: 0.2,  cs: 0.15, eye: 1, ax: 1},
+    heart:     {t: 'heart',     cm: 6.0, n: 0.7,  c: 1.0,  o: 0.4,  c2: 0xe8d29c, r: 0.4,  f: 0.8,  fs: 0.08, w: 0.4,  s: 0.8,  st: [1, 0.25, 0.18],  cr: 0.23, cs: 0.45},
     clot:      {t: 'clot',      cm: 3.0, n: 0.8,  c: 1.0,  o: 0.5,  c2: 0x2a0508, r: 0.3,  f: 1.0,  fs: 0.06, w: 0.2,  s: 0.4,  st: [1, 0.1, 0.1],    cr: 0.3,  cs: 0.4}
   };
 
@@ -80,7 +98,7 @@
     pfat: 'fat', kfat: 'fat', breast: 'fat',
     liver: 'organ', spleen: 'organ', kid: 'organ', kidney: 'organ', kcortex: 'organ', kmed: 'organ', kpap: 'organ', kcaps: 'organ',
     gland: 'gland', gland2: 'gland', thymus: 'gland', adr: 'gland', adrenal: 'gland', para: 'gland', panc: 'gland', prostate: 'gland', ptz: 'gland', pcz: 'gland', ppz: 'gland',
-    testis: 'gland', ovary: 'gland', bsv: 'gland', sv: 'gland', epid: 'gland', node: 'gland',
+    testis: 'gland', ovary: 'gland', bsv: 'gland', sv: 'gland', epid: 'gland', node: 'node',
     eso: 'gut', bowel: 'gut', blad: 'gut', bladder: 'gut', bwall: 'gut', ureter: 'gut', urethra: 'gut', tube: 'gut', vas: 'gut', duct: 'gut', pduct: 'gut', gb: 'gut',
     kcalw: 'gut', bejd: 'gut', cord: 'gut', erectile: 'gut', rete: 'gut',
     vulva: 'mucosa', vulva2: 'mucosa', kcal: 'mucosa', btrig: 'mucosa', bveru: 'mucosa', glans: 'mucosa',
@@ -91,7 +109,7 @@
     pa: 'vessel', pv: 'vessel', patree: 'vessel', pvtree: 'vessel', kart: 'vessel', kvein: 'vessel', pvein: 'vessel', portal: 'vessel',
     nerve: 'nerve', n: 'nerve', cn2: 'nerve',
     peri: 'membrane', gerota: 'membrane', broad: 'membrane', tunica: 'membrane', bursa: 'membrane',
-    dev: null, cond: null, nucleus: null, csf: null, vent: null, space: null, pleura: null, kurine: null, burine: null, eye: null, neph: null, lob: null, perit: null
+    dev: null, cond: null, nucleus: null, csf: null, vent: null, space: null, pleura: null, kurine: null, burine: null, eye: 'eye', neph: null, lob: null, perit: null
   };
   // broad category words: the name decides first, this is the fallback
   var BROAD = {organ: 'organ', gut: 'gut', uro: 'gut', male: 'gland', repro: 'gut', deep: 'brain', mouth: 'mucosa', wall: 'muscle', connective: 'tendon', preg: 'gut',
@@ -100,9 +118,14 @@
   var SIMS = {
     heart: {cats: {wall: null, pap: null, node: null}},
     lungs: {cats: {lobe: null, pleura: null}},                    // the lobes keep their own breathing surface
-    'brain-sim': {def: 'brain', film: 0.7}
+    'brain-sim': {def: 'brain', film: 0.7},
+    // the body around the organs, see section 8: [lowest opacity that still counts as the normal look, layer from the inside out]
+    renal: {win: {bone: [0.3, 2], cartilage: [0.3, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.25, 1], gut: [0.25, 1], gland: [0.25, 1]}},
+    digestive: {win: {bone: [0.3, 2], cartilage: [0.3, 2], muscle: [0.25, 2], tendon: [0.4, 2], lung: [0.15, 1]}},
+    vascular: {win: {bone: [0.25, 2], cartilage: [0.25, 2], organ: [0.3, 1], gut: [0.3, 1], gland: [0.3, 1], brain: [0.5, 1]}},
+    endocrine: {win: {bone: [0.2, 2], cartilage: [0.2, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.4, 1], gut: [0.2, 1], gland: [0.4, 1], brain: [0.2, 1], heart: [0.4, 1], vessel: [0.6, 1], lung: [0.1, 1], fat: [0.4, 2]}}
   };
-  var CFG = SIMS[SIM] || {};
+  var CFG = SIMS[SIM] || {}, WIN = !SAFE && CFG.win || null;
   if (CFG.cats) for (var ck in CFG.cats) { CATS[ck] = CFG.cats[ck]; delete BROAD[ck]; }
 
   // names. PRE is asked before the category words: things that are never tissue, whatever category they sit in.
@@ -112,13 +135,13 @@
     [/(rectus|tendon|synovial|carotid|femoral|axillary|fascial|dural|nerve|optic nerve) sheath/, 'membrane'],
     [/catheter|\btubes?\b|\bcuff\b|flange|\bwires?\b|pacing|pacemaker|\bleads?\b|needle|stent|\bpump|cannula|\bdrains?\b|balloon|device|\bclips?\b|suture|staple|implant|screw|\bplate\b|\brod\b|electrode|sensor\b|\bprobe|towel|drape|\bpads?\b|ventilator|circuit|sheath|\bcoil|filter|graft|prosthe|\bmesh\b|\bbag\b|monitor|\bbolt\b|\bshunt|mechanical|oxygenator|scope\b|trocar|\bport\b|occluder/, null],
     [/urine|fluid|\bcsf\b|effusion|ascites|\bbile\b|\bair\b|\bgas\b|\bpus\b|edema|\bwater|lumen|cavity|\bspace\b|lateral ventricle|third ventricle|fourth ventricle|cistern|aqueduct|\bstones?\b|calcul|contents|inguinal ring|\bpouch\b|\bfossa\b(?! fat)/, null],
-    [/eyeball|\beyes?\b|cornea|sclera|\blens\b|\biris\b|\bretina\b|vitreous|pupil/, null]
+    [/eyeball/, 'eye'], [/\beyes?\b|cornea|sclera|\blens\b|\biris\b|\bretina\b|vitreous|pupil/, null]
   ];
   // NAMES is asked after them, first match wins.
   var NAMES = [
     [/clot|thromb|hematoma|hemorrhage|\bbleed|embol|\bblood\b/, 'clot'],
     [/tooth|teeth|incisor|\bmolar|canine|premolar|enamel/, 'tooth'],
-    [/\bnodes?\b|lymph/, 'gland'],
+    [/\bnodes?\b|lymph/, 'node'],
     [/cartilage|\bdis[ck]s?\b|meniscus|labrum|trachea|bronch|larynx|epiglott|cricoid|arytenoid/, 'cartilage'],
     [/choroid plexus/, 'brain'],
     [/arter(y|ies|ial)\b|\bveins?\b|\bvena\b|aorta|venous plexus|pampiniform|hemorrhoid/, 'vessel'],
@@ -149,7 +172,7 @@
   function obj(u) { var k = ['part', 'p', 'ves', 'nerve', 'info', 'x3d'], i; for (i = 0; i < k.length; i++) if (u[k[i]] && typeof u[k[i]] === 'object') return u[k[i]]; return null; }
   function nameOf(o) {
     var u = o.userData || {}, c = obj(u);
-    return str(u.name) || (c && (str(c.n) || str(c.name))) || str(u.n) || str(o.name) || (o.parent ? str(o.parent.name) : '');
+    return str(u.name) || (c && (str(c.n) || str(c.name))) || str(u.n) || str(o.name) || (SIM === 'digestive' && str(u.key)) || (o.parent ? str(o.parent.name) : '');
   }
   function clean(nm) { return nm.toLowerCase().replace(/\([^)]*\)?/g, ' ').replace(/[:;].*$/, '').replace(/\s+/g, ' ').trim(); }
   function words(o, m) {                   // [exact words, layer words]
@@ -218,7 +241,7 @@
     K = STATE[key] = {key: key, d: d, n: 0,
       uC: {value: blankC}, uN: {value: blankN},
       uA: {value: [1 / d.cm, d.n, d.c, d.o]}, uB: {value: [c2[0], c2[1], c2[2], d.r]},
-      uF: {value: [d.f * film, d.fs, d.w, d.s]}, uS: {value: [d.st[0], d.st[1], d.st[2], 0]}, uM: {value: [d.cr, d.cs, d.thin || 0, d.fib ? 0 : 1]}};
+      uF: {value: [d.f * film, d.fs, d.w, d.s]}, uS: {value: [d.st[0], d.st[1], d.st[2], 0]}, uM: {value: [d.cr, d.cs, d.thin || 0, d.eye ? -1 : d.fib ? 0 : 1]}};
     var T2 = PICS[d.t] || (PICS[d.t] = {users: [], c: null, n: null});
     T2.users.push(K);
     if (T2.c) K.uC.value = T2.c; if (T2.n) K.uN.value = T2.n;
@@ -234,8 +257,8 @@
 
   // ---------------------------------------------------------------- 3. the shader
   var TAG = 'r3d4';
-  var V_DECL = '\nvarying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nattribute vec4 r3dAx;\nattribute vec3 r3dQ;\n';
-  var V_MAIN = '\n{ float r3s = length( modelMatrix[ 0 ].xyz );\n' +
+  var V_DECL = '\nvarying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nattribute vec4 r3dAx;\nattribute vec3 r3dQ;\nattribute vec4 r3dK;\nvarying vec3 vR3dK;\n';     // r3dK: section 9
+  var V_MAIN = '\nvR3dK = r3dK.a < 0.5 ? r3dK.rgb : vec3( -1.0 );\n{ float r3s = length( modelMatrix[ 0 ].xyz );\n' +
     '  vec3 r3a = r3dAx.xyz; float r3l = dot( r3a, r3a );\n' +
     '  r3a = r3l > 0.1 ? r3a * inversesqrt( r3l ) : vec3( 0.0, 1.0, 0.0 );\n' +
     // the frame across the fibers; along a followed course it is built from the axis that course never runs along (section 5)
@@ -247,7 +270,7 @@
     '  vR3dN = vec3( dot( normal, r3t ), dot( normal, r3a ), dot( normal, r3b ) );\n' +
     '  vR3dT = normalize( normalMatrix * r3t ); vR3dA = normalize( normalMatrix * r3a ); vR3dB = normalize( normalMatrix * r3b ); }\n';
   var F_DECL = '\nuniform sampler2D r3dC;\nuniform sampler2D r3dN;\nuniform vec4 r3dA;\nuniform vec4 r3dB;\nuniform vec4 r3dF;\nuniform vec4 r3dS;\nuniform vec4 r3dM;\n' +
-    'varying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\n' +
+    'varying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nvarying vec3 vR3dK;\n' +
     'vec3 r3dNs = vec3( 0.0, 0.0, 1.0 );\nvec3 r3dNf = vec3( 0.0, 0.0, 1.0 );\nfloat r3dOn = 0.0;\nfloat r3dFd = 1.0;\nfloat r3dVar = 0.0;\nfloat r3dSo = 0.0;\n' +
     // two soft lamps that stay with the camera (view space): a large one up and to the left, a small one to the right
     'vec3 r3dLamp( vec3 d, float k, float g ) {\n' +
@@ -258,7 +281,7 @@
   var F_COLOR = '\nvec3 r3nx = vec3( 0.5, 0.5, 0.0 ), r3ny = r3nx, r3nz = r3nx; vec3 r3w = vec3( 0.0 );\n' +
     'if ( opacity > 0.55 ) {\n' +
     '  r3dOn = 1.0;\n' +
-    '  r3w = abs( normalize( vR3dN ) ); r3w *= r3w; r3w *= r3w; r3w.y *= r3dM.w; r3w /= ( r3w.x + r3w.y + r3w.z + 1e-5 );\n' +
+    '  r3w = abs( normalize( vR3dN ) ); r3w *= r3w; r3w *= r3w; r3w.y *= abs( r3dM.w ); r3w /= ( r3w.x + r3w.y + r3w.z + 1e-5 );\n' +
     '  vec3 r3p = vR3dP * r3dA.x;\n' +
     '  vec3 r3dx = dFdx( r3p ), r3dy = dFdy( r3p );\n' +
     '  r3dFd = 1.0 - 0.7 * smoothstep( 2.0, 6.5, 0.5 * log2( max( dot( r3dx, r3dx ), dot( r3dy, r3dy ) ) + 1e-12 ) + 10.0 );\n' +
@@ -278,10 +301,19 @@
     '  float r3o = r3nx.b * r3w.x + r3ny.b * r3w.y + r3nz.b * r3w.z;\n' +
     '  diffuseColor.rgb = mix( diffuseColor.rgb, r3dB.rgb, saturate( r3o * r3dA.w * r3th * r3so ) );\n' +
     '  roughnessFactor = clamp( roughnessFactor * ( 1.0 + r3dB.w * ( 1.0 - r3c.g ) * 3.0 ), 0.05, 1.0 );\n' +
+    '  if ( r3dM.w < -0.5 ) {\n' +                       // an eyeball: pupil, iris with its fibers and dark rim, white coat (e: degrees off the direction of gaze)
+    '    vec3 q = normalize( vR3dP ); float e = degrees( acos( clamp( q.y, -1.0, 1.0 ) ) ), z = atan( q.z, q.x );\n' +
+    '    float r3i = 0.5 + 0.5 * sin( z * 47.0 + 2.2 * sin( z * 13.0 ) + e * 0.12 * sin( z * 9.0 ) ), r3j = 0.5 + 0.5 * sin( z * 89.0 + 1.7 * sin( z * 31.0 + e * 0.4 ) );\n' +
+    '    vec3 r3k = mix( vec3( 0.22, 0.105, 0.04 ), vec3( 0.085, 0.04, 0.018 ), smoothstep( 13.0, 25.0, e ) ) * ( 0.65 + 0.5 * r3i * r3j + 0.25 * r3j );\n' +
+    '    r3k = mix( vec3( 0.003 ), r3k, smoothstep( 8.6, 9.8, e + 0.5 * r3i ) ) * ( 1.0 - 0.8 * smoothstep( 24.5, 28.5, e ) );\n' +
+    '    diffuseColor.rgb = mix( r3k, diffuseColor.rgb * mix( vec3( 0.86, 0.83, 0.79 ), vec3( 0.80, 0.62, 0.55 ), smoothstep( 40.0, 110.0, e ) ), smoothstep( 28.0, 30.5, e ) );\n' +
+    '    roughnessFactor = 0.15;\n' +
+    '  }\n' +
     '}\n';
   // relief: the three projected slopes are turned into one change of the surface direction, in view space
   var F_NORMAL = '\nr3dNs = normal; r3dNf = normal;\n' +
     'if ( r3dOn > 0.5 ) {\n' +
+    '  if ( r3dM.w < -0.5 ) { vec3 q = normalize( vR3dP ); normal = normalize( vR3dT * q.x + vR3dA * q.y + vR3dB * q.z ); r3dNs = normal; }\n' +      // the eyeball is a ball
     '  vec2 r3tx = r3nx.rg * 2.0 - 1.0, r3ty = r3ny.rg * 2.0 - 1.0, r3tz = r3nz.rg * 2.0 - 1.0;\n' +
     '  vec3 r3d = vec3( 0.0, r3tx.y, r3tx.x ) * r3w.x + vec3( r3ty.x, 0.0, r3ty.y ) * r3w.y + vec3( r3tz.x, r3tz.y, 0.0 ) * r3w.z;\n' +
     '  float r3s = r3dA.y * r3dFd;\n' +
@@ -299,6 +331,26 @@
     '  float r3k = 1.0 - saturate( dot( r3dNf, r3e ) ); float r3k2 = r3k * r3k;\n' +
     '  float r3lk = 1.0 / ( r3dF.y * r3dF.y ), r3lw = 1.0 / ( 1.0 / r3lk + r3dVar * 0.6 );\n' +
     '  reflectedLight.indirectSpecular += r3dLamp( reflect( - r3e, r3dNf ), r3lw, r3lw / r3lk ) * ( ( 0.04 + 0.96 * r3k2 * r3k2 * r3k ) * r3dF.x );\n' +
+    '}\n';
+  // the window in a solid part where an organ lies behind it (section 8). An opacity of 2 says: the solid share of the part,
+  // an opacity of 3: its glass share, which are the points with an organ right behind them
+  var A_OUT = '#include <opaque_fragment>';
+  var W_DECL = '\nuniform highp sampler2D r3dW;\nuniform vec4 r3dWp;\nfloat r3dWin = 0.0;\n';
+  var WTAPS = TOUCH ? 10 : 16, W_MAIN = '\nif ( opacity > 1.5 ) {\n' +
+    '  vec2 r3wu = gl_FragCoord.xy * r3dWp.xy; float r3wz = gl_FragCoord.z, r3wd = texture2D( r3dW, r3wu ).x;\n' +
+    '  if ( ( opacity > 2.5 ) != ( r3wd > r3wz && r3wd < 0.999999 ) ) discard;\n' +
+    '  float r3ws = 0.0, r3wk = 0.001, r3wn = opacity > 2.5 ? 1.0 : 0.0, r3wm = 1.0;\n' +
+    '  for ( int i = 0; i < ' + WTAPS + '; i ++ ) {\n' +
+    '    float a = ( float( i ) + 0.5 ) / ' + WTAPS + '.0, th = float( i ) * 2.39996, k = 1.0 - 0.7 * a;\n' +
+    '    float t = texture2D( r3dW, r3wu + vec2( cos( th ), sin( th ) ) * ( sqrt( a ) * r3dWp.z ) * r3dWp.xy ).x;\n' +
+    '    if ( t > r3wz ) { float b = t < 0.999999 ? 1.0 : 0.0; r3wk += k; r3ws += b * k; if ( i < 5 ) { r3wn += b; r3wm += 1.0; } }\n' +      // where the organ comes through to the front it has no say
+
+    '  }\n' +
+    '  r3dWin = max( 0.5 * smoothstep( 0.02, 0.4, r3ws / r3wk ), smoothstep( 0.08, 0.92, r3wn / r3wm ) );\n' +      // clear over the organ, half clear just around it
+    '}\n';
+  var W_OUT = '\nif ( opacity > 1.5 ) {\n' +
+    '  float r3wr = 1.0 - abs( dot( r3dNs, normalize( vViewPosition ) ) );\n' +
+    '  diffuseColor.a = mix( 1.0, min( r3dWp.w + 0.75 * r3wr * r3wr, 1.0 ), r3dWin );\n' +
     '}\n';
   var hookCache = null;
   function lightHook() {                   // soaked-in light, added to three's own direct light function (its form differs by version)
@@ -333,8 +385,13 @@
       vs = vs.replace(A_COMMON, A_COMMON + V_DECL).replace(RE_MAIN, function (x) { return x + V_MAIN; });
       fs = fs.replace('#define r3dOpq 1\n', '#define r3dOpq 1\n#undef USE_CLEARCOAT\n#undef USE_SHEEN\n#define R3D_TONE( c ) ' + (GAMMA ? '( c )' : '( ( c ) * ( c ) )') + '\n' + F_DECL)
         .replace(A_COLOR, F_COLOR + A_COLOR).replace(A_NORMAL, F_NORMAL + A_NORMAL).replace(A_FILM, F_FILM + A_FILM);
+      fs = fs.replace(/vec4 diffuseColor = vec4\(\s*diffuse,\s*opacity\s*\);/, 'vec4 diffuseColor = vec4( vR3dK.x < -0.5 ? diffuse : vR3dK * vR3dK, opacity );');
       var hk = lightHook(); if (hk && fs.indexOf(A_LIGHT) >= 0) fs = fs.replace(A_LIGHT, A_LIGHT + hk);
       sh.vertexShader = vs; s.drawn = true;
+    }
+    if (s.drawn && WIN && WIN[s.K.key] !== undefined && fs.indexOf(A_OUT) >= 0) {
+      sh.uniforms.r3dW = winU.d; sh.uniforms.r3dWp = winU.p;
+      fs = fs.replace(A_COMMON, A_COMMON + W_DECL).replace(RE_MAIN, function (x) { return x + W_MAIN; }).replace(A_OUT, W_OUT + A_OUT);
     }
     sh.fragmentShader = fs;
   }
@@ -420,19 +477,48 @@
   var axQueue = [], axBusy = false;
   function wantAxis(g, name, kind) {
     if (g.__r3dAx || !g.attributes || !g.attributes.position) return; g.__r3dAx = 1;
-    if (kind === 'muscle' && !g.userData.fiber) g.userData.fiber = hint(name);
+    if (kind === 'muscle' && !g.userData.fiber) g.userData.fiber = hint(name); else if (kind === 'eye') g.userData.fiber = {eye: 1};
     axQueue.push(g); if (!axBusy) { axBusy = true; setTimeout(axRun, 0); }
   }
-  function axRun() {
-    var t0 = performance.now(), did = false;
-    while (axQueue.length && performance.now() - t0 < 8) { var g = axQueue.shift(); try { did = fibers(g) || did; } catch (e) { try { console.warn('real3d: fibers', e); } catch (x) {} } }
-    if (did) poke();
-    if (axQueue.length) setTimeout(axRun, 10); else axBusy = false;
+  // The courses are worked out beside the page (a worker made from the functions below), so that a simulator with 1,600
+  // muscles and nerves turns smoothly from its first second. Where a worker is not allowed the page does it in small bites.
+  var axW = null, axWait = {}, axId = 0, axOpen = 0, axIn = [];
+  function axWorker() {
+    try {
+      var src = 'var TRUNK = ' + JSON.stringify(TRUNK) + ';\n' + [fiberData, walk, dist, course, frame, across, put, given].map(String).join('\n') +
+        '\nonmessage = function (e) { var d = e.data, r = null; try { r = fiberData(d.a, d.n, d.ix, d.H); } catch (x) {} postMessage({id: d.id, r: r}, r ? r.filter(Boolean).map(function (v) { return v.buffer; }) : []); };';
+      var u = URL.createObjectURL(new Blob([src], {type: 'text/javascript'})), w = new Worker(u), up = false;
+      w.onmessage = function (e) {
+        if (!up) { up = true; URL.revokeObjectURL(u); }
+        var g = axWait[e.data.id]; delete axWait[e.data.id]; axOpen--; if (g && e.data.r) axIn.push([g, e.data.r]);
+        if (axIn.length === 1 || !axOpen) setTimeout(axTake, axOpen ? 150 : 0); if (axQueue.length) axRun();
+      };
+      w.onerror = function (e) { e.preventDefault && e.preventDefault(); axW = false; for (var k in axWait) axQueue.push(axWait[k]); axWait = {}; axOpen = 0; axBusy = true; setTimeout(axRun, 0); };
+      return w;
+    } catch (e) { return false; }
   }
-  function fibers(g) {
-    var pos = g.attributes.position; if (!pos || pos.isInterleavedBufferAttribute || !pos.array || pos.itemSize !== 3 || !T) return false;
-    var a = pos.array, n = pos.count, i, j, k; if (n < 12 || n > 400000) return false;
-    var AX = new Int8Array(n * 4), Q = null, any = false, H = g.userData && g.userData.fiber;
+  function axTake() {                                    // finished courses go to their parts, many at once
+    for (var i = 0, n = axIn.length; i < n; i++) give(axIn[i][0], axIn[i][1]);
+    axIn.length = 0; axBusy = !!(axOpen || axQueue.length); if (n) poke();
+    if (axQueue.length && !axOpen) setTimeout(axRun, 0);  // parts that came in the meantime
+  }
+  function axRun() {
+    var t0 = performance.now(), did = false, g, s; if (axW === null) axW = axWorker();
+    while (axQueue.length && performance.now() - t0 < 8 && !(axW && axOpen > 499)) {
+      g = axQueue.shift(); if (!(s = source(g))) continue;
+      if (axW) { s.id = ++axId; axWait[s.id] = g; axOpen++; s.a = s.a.slice(0, s.n * 3); if (s.ix) s.ix = s.ix.slice(); axW.postMessage(s, s.ix ? [s.a.buffer, s.ix.buffer] : [s.a.buffer]); continue; }
+      try { s = fiberData(s.a, s.n, s.ix, s.H); if (s) { give(g, s); did = true; } } catch (e) { try { console.warn('real3d: fibers', e); } catch (x) {} }
+    }
+    if (did) poke();
+    if (axW ? axQueue.length && axOpen < 500 : axQueue.length) setTimeout(axRun, 10); else if (!axOpen) axTake();
+  }
+  function source(g) {
+    var pos = g.attributes.position; if (!pos || pos.isInterleavedBufferAttribute || !pos.array || pos.itemSize !== 3 || !T || pos.count < 12 || pos.count > 400000) return null;
+    return {a: pos.array, n: pos.count, ix: g.index ? g.index.array : null, H: g.userData && g.userData.fiber || null};
+  }
+  function give(g, r) { g.setAttribute('r3dAx', new T.BufferAttribute(r[0], 4, true)); if (r[1]) g.setAttribute('r3dQ', new T.BufferAttribute(r[1], 3)); }
+  function fiberData(a, n, ix, H) {
+    var i, j, k, AX = new Int8Array(n * 4), Q = null, any = false;
     if (H) { Q = H.dir ? null : new Float32Array(n * 3); given(a, n, H, AX, Q); any = true; }
     else {
       // join points that share a place
@@ -445,7 +531,7 @@
       }
       var P = new Float64Array(m * 3); for (i = 0; i < n; i++) if (rep[i] === i) { P[vid[i] * 3] = a[i * 3]; P[vid[i] * 3 + 1] = a[i * 3 + 1]; P[vid[i] * 3 + 2] = a[i * 3 + 2]; }
       // neighbors of each point, and the skin area it stands for
-      var ix = g.index ? g.index.array : null, nt = Math.floor((ix ? ix.length : n) / 3), deg = new Int32Array(m + 1), ar = new Float64Array(m), tri = new Int32Array(nt * 3), t, u0, u1, u2;
+      var nt = Math.floor((ix ? ix.length : n) / 3), deg = new Int32Array(m + 1), ar = new Float64Array(m), tri = new Int32Array(nt * 3), t, u0, u1, u2;
       for (t = 0; t < nt; t++) {
         u0 = vid[ix ? ix[t * 3] : t * 3]; u1 = vid[ix ? ix[t * 3 + 1] : t * 3 + 1]; u2 = vid[ix ? ix[t * 3 + 2] : t * 3 + 2];
         if (u0 === u1 || u1 === u2 || u0 === u2) { tri[t * 3] = -1; continue; }
@@ -458,12 +544,11 @@
       for (t = 0; t < nt; t++) { u0 = tri[t * 3]; if (u0 < 0) continue; u1 = tri[t * 3 + 1]; u2 = tri[t * 3 + 2]; nb[fill[u0]++] = u1; nb[fill[u0]++] = u2; nb[fill[u1]++] = u0; nb[fill[u1]++] = u2; nb[fill[u2]++] = u0; nb[fill[u2]++] = u1; }
       var G = {m: m, P: P, st: st, nb: nb, ar: ar, d: new Float64Array(m).fill(-1), AX: new Float32Array(m * 4), Q: new Float32Array(m * 3)}, seenV = new Uint8Array(m);
       for (i = 0; i < m; i++) if (!seenV[i]) { var list = walk(G, i, seenV); if (list.length >= 8 && course(G, list)) any = true; }
-      if (!any) return false;
+      if (!any) return null;
       Q = new Float32Array(n * 3);
       for (i = 0; i < n; i++) { j = vid[i]; for (k = 0; k < 4; k++) AX[i * 4 + k] = Math.round(G.AX[j * 4 + k] * 127); for (k = 0; k < 3; k++) Q[i * 3 + k] = G.Q[j * 3 + k]; }
     }
-    g.setAttribute('r3dAx', new T.BufferAttribute(AX, 4, true)); if (Q) g.setAttribute('r3dQ', new T.BufferAttribute(Q, 3));
-    return true;
+    return [AX, Q];
   }
   function walk(G, s, seenV) { var L = [s], q = 0; seenV[s] = 1; while (q < L.length) { var v = L[q++]; for (var e = G.st[v]; e < G.st[v + 1]; e++) { var w = G.nb[e]; if (!seenV[w]) { seenV[w] = 1; L.push(w); } } } return L; }
   function dist(G, list, s) {              // shortest way over the surface from s to every point of the piece (binary heap); returns the farthest point
@@ -548,6 +633,12 @@
     for (i = 0; i < n; i++) for (k = 0; k < 3; k++) { x = a[i * 3 + k]; m[k] += x / n; if (x < lo[k]) lo[k] = x; if (x > hi[k]) hi[k] = x; }
     var over = function (d) { return H.side && m[0] > TRUNK[0] ? [-d[0], d[1], d[2]] : d; };
     var set = function (i, d, ref) { var l = Math.sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]) || 1; AX[i * 4] = Math.round(d[0] / l * 127); AX[i * 4 + 1] = Math.round(d[1] / l * 127); AX[i * 4 + 2] = Math.round(d[2] / l * 127); AX[i * 4 + 3] = ref === undefined ? 0 : Math.round(-42 * (1 + ref)); };
+    if (H.eye) {                                         // eyeballs, one or both in a mesh: where each one has its center; they look straight ahead
+      var two = hi[0] - lo[0] > 5, md = (lo[0] + hi[0]) / 2, B = [[1e9, -1e9, 1e9, -1e9, 1e9, -1e9], [1e9, -1e9, 1e9, -1e9, 1e9, -1e9]], b1;
+      for (i = 0; i < n; i++) for (b1 = B[two && a[i * 3] > md ? 1 : 0], k = 0; k < 3; k++) { x = a[i * 3 + k]; if (x < b1[k * 2]) b1[k * 2] = x; if (x > b1[k * 2 + 1]) b1[k * 2 + 1] = x; }
+      for (i = 0; i < n; i++) { b1 = B[two && a[i * 3] > md ? 1 : 0]; set(i, [0, 0, 1], 1); Q[i * 3] = (b1[0] + b1[1]) / 2 - a[i * 3]; Q[i * 3 + 1] = a[i * 3 + 2] - (b1[4] + b1[5]) / 2; Q[i * 3 + 2] = a[i * 3 + 1] - (b1[2] + b1[3]) / 2; }
+      return;
+    }
     if (H.dir) { var dr = over(H.dir); for (i = 0; i < n; i++) set(i, dr); return; }
     if (H.trunk !== undefined || H.around !== undefined) {
       var tr = H.trunk !== undefined, A = tr ? 1 : H.around, c = tr ? TRUNK : m, U = (A + 1) % 3, V = (A + 2) % 3, ph = (tr ? H.trunk : 0) * Math.PI / 180, C = Math.cos(ph), S = Math.sin(ph), r0 = 0;
@@ -581,13 +672,14 @@
   }
   function scan(sc, r) {
     var lk = look(), flip = wasLook !== null && wasLook !== lk; wasLook = lk;
-    SOL.length = 0; seen = 0; taken = 0;
+    SOL.length = 0; CTX.length = SUB.length = BU.all.length = 0; seen = 0; taken = 0;
     if (lk) blanks();
     sc.traverse(function (o) {
       if (!o.isMesh || !o.geometry) return;
       var mm = o.material; if (!mm) return;
       if (Array.isArray(mm)) for (var i = 0; i < mm.length; i++) one(o, mm[i], flip); else one(o, mm, flip);
     });
+    if (lk && !BU.off) try { bunchSort(r); } catch (e) { bunchDrop(e); }
   }
   function one(o, m, flip) {
     if (!m) return; seen++;
@@ -599,10 +691,15 @@
       if (flip) m.needsUpdate = true;
       if (!s.shared && m.userData && m.userData.x3b && look()) unbump(m);
     }
+    if (WIN && o.material === m) { if (s && s.K && WIN[s.K.key] !== undefined) CTX.push(o); else if (!(s && s.K && COVER[s.K.key]) && !(o.userData && (o.userData.ghost || o.userData.selglowOv)) && o.name !== 'r3d mark') SUB.push(o); }
     if (!s) return; taken++;
-    SOL.push(m);
+    SOL.push(m); if (o.material === m) BU.all.push(o);
     if (s.K && s.K.d.ax && look()) wantAxis(o.geometry, nameOf(o), s.K.key);
   }
+  var SOLID = WIN ? 0.79 : 0.995;                      // around organs that are drawn as windows, a nearly solid part is solid
+  function solidNow(m) { return !!(m.userData && typeof m.userData.solid === 'function' && m.userData.solid()); }      // a simulator's own word on it
+  // glass in the simulator's own look, solid in this one (section 8). cutcap.js asks too: then the part gets a real cut face
+  function solidly(m) { var s = m && m.__r3d; return !!(ON && WIN && look() && s && s.K && WIN[s.K.key] && m.opacity >= WIN[s.K.key][0]); }
   function pre(r, sc) {
     if (!ON || sc !== mainScene() || (r.getRenderTarget && r.getRenderTarget())) return false;
     if (!findT() && look()) return false;
@@ -612,15 +709,17 @@
       try { if (r.capabilities && r.capabilities.getMaxAnisotropy) aniso = Math.min(4, r.capabilities.getMaxAnisotropy() || 1); GAMMA = !!(T && +T.REVISION < 140 && r.outputEncoding !== undefined && r.outputEncoding !== 3001); } catch (e) {}
       scan(sc, r);
     }
-    // parts that are fully solid right now are handed over as solid, for this picture only
+    // parts that are fully solid right now are handed over as solid, for this picture only. So is a body that has been cut
+    // open: it needs no windows, its organs lie open on the cut
+    var open = !!(WIN && r.clippingPlanes && r.clippingPlanes.length);
     for (var i = 0; i < SOL.length; i++) {
       var m = SOL[i], s = m.__r3d;
-      if (m.transparent === true && m.opacity >= 0.995 && s && s.known && !s.alpha) { TMP.push(m, m.depthWrite); m.transparent = false; m.depthWrite = true; }
+      if (m.transparent === true && (m.opacity >= (s && s.K && COVER[s.K.key] ? 0.995 : SOLID) || open && solidly(m)) && s && s.known && (!s.alpha || solidNow(m))) { TMP.push(m, m.depthWrite, m.opacity); m.transparent = false; m.depthWrite = true; m.opacity = 1; }
     }
     return true;
   }
   function post(r) {
-    for (var i = 0; i < TMP.length; i += 2) { TMP[i].transparent = true; TMP[i].depthWrite = TMP[i + 1]; }
+    for (var i = 0; i < TMP.length; i += 3) { TMP[i].transparent = true; TMP[i].depthWrite = TMP[i + 1]; TMP[i].opacity = TMP[i + 2]; }
     TMP.length = 0;
     if (checkUntil && r.info && r.info.programs) {       // did every changed shader build? if not, put everything back
       var p = r.info.programs;
@@ -717,7 +816,7 @@
     '}\n';
   function aoDrop() {
     if (AO.rt) { try { AO.rt.dispose(); if (AO.rt.depthTexture) AO.rt.depthTexture.dispose(); AO.a.dispose(); AO.b.dispose(); if (AO.snap) { AO.snap.dispose(); AO.snap.depthTexture.dispose(); } } catch (e) {} }
-    AO.rt = AO.a = AO.b = AO.snap = AO.snapFb = AO.mainFb = null;
+    AO.rt = AO.a = AO.b = AO.snap = AO.snapFb = AO.mainFb = AO.resFb = null;
   }
   function aoMake(r, w, h) {
     aoDrop(); OLD = +T.REVISION < 152;
@@ -742,13 +841,13 @@
       var sn = new T.WebGLRenderTarget(w, h, so); if (OLD && r.outputEncoding !== undefined) sn.texture.encoding = r.outputEncoding;
       var was = r.getRenderTarget(); r.setRenderTarget(sn); r.setRenderTarget(rt); r.setRenderTarget(was);      // three.js builds both now
       var pm = r.properties.get(rt), ps = r.properties.get(sn);
-      AO.mainFb = pm.__webglMultisampledFramebuffer || pm.__webglFramebuffer || null; AO.snapFb = ps.__webglFramebuffer || null; AO.snap = sn;
+      AO.mainFb = pm.__webglMultisampledFramebuffer || pm.__webglFramebuffer || null; AO.snapFb = ps.__webglFramebuffer || null; AO.resFb = pm.__webglFramebuffer; AO.snap = sn;
       if (!AO.mainFb || !AO.snapFb || typeof WebGLFramebuffer === 'undefined' || !(AO.mainFb instanceof WebGLFramebuffer) || !(AO.snapFb instanceof WebGLFramebuffer)) AO.mainFb = AO.snapFb = null;
     } catch (e) { AO.mainFb = AO.snapFb = null; }
     var o = {format: T.RGBAFormat, type: T.UnsignedByteType, minFilter: T.NearestFilter, magFilter: T.NearestFilter, depthBuffer: false, stencilBuffer: false, generateMipmaps: false};
     AO.rt = rt; AO.a = new T.WebGLRenderTarget(hw, hh, o); AO.b = new T.WebGLRenderTarget(hw, hh, o); AO.w = w; AO.h = h; AO.fresh = true;
     if (AO.mesh) return;
-    var touch = false; try { touch = matchMedia('(pointer: coarse)').matches; } catch (e) {}
+    var touch = TOUCH;
     function mat(name, fs, u, depth) {
       var m = new T.ShaderMaterial({name: name, vertexShader: FS_V, fragmentShader: fs, uniforms: u, depthTest: !!depth, depthWrite: !!depth, toneMapped: false});
       m.blending = T.NoBlending; if (depth) m.depthFunc = T.AlwaysDepth; return m;
@@ -769,14 +868,15 @@
     AO.sen.onBeforeRender = function (rr) { aoSnap(rr); };
     AO.senG = new T.Group(); AO.senG.renderOrder = -1e30; AO.senG.matrixAutoUpdate = false; AO.senG.add(AO.sen);
   }
-  function aoSnap(r) {                                   // copy the solid picture, leaving every binding as three.js believes it to be
-    if (AO.snapped || !AO.snapFb || AO.noSnap) return;
+  function aoSnap(r) { if (!AO.snapped) { var gl = r.getContext(); AO.snapped = snap(r, gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); } }
+  function snap(r, bits, to) {                           // copy the picture so far, leaving every binding as three.js believes it to be
+    if (!AO.snapFb || AO.noSnap) return false;
     var gl = r.getContext(), rd = gl.getParameter(gl.READ_FRAMEBUFFER_BINDING), dr = gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING);
-    if (dr !== AO.mainFb) return;                        // not our target (a simulator drawing into its own from a callback)
-    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, dr); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, AO.snapFb);
-    gl.blitFramebuffer(0, 0, AO.w, AO.h, 0, 0, AO.w, AO.h, gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT, gl.NEAREST);
+    if (dr !== AO.mainFb) return false;                  // not our target (a simulator drawing into its own from a callback)
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, dr); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, to || AO.snapFb);
+    gl.blitFramebuffer(0, 0, AO.w, AO.h, 0, 0, AO.w, AO.h, bits, gl.NEAREST);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, rd); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, dr);
-    AO.snapped = true;
+    return true;
   }
   function aoOk(r, sc, cam) {
     if (AO.off || AO.bad || !T || +T.REVISION < 120 || !look() || !T.DepthTexture) return false;
@@ -797,12 +897,13 @@
     var fix = !OLD && r.outputColorSpace === 'srgb';
     if (fix && bg && bg.isColor) sc.background = AO.col.copy(bg).convertLinearToSRGB();
     else if (fix && !bg) { cc = r.getClearColor(AO.col2).clone(); ca = r.getClearAlpha(); r.setClearColor(AO.col.copy(cc).convertLinearToSRGB(), ca); }
-    var mark = AO.snapFb && !AO.noSnap && sc.children ? AO.senG : null;
+    var mark = AO.snapFb && !AO.noSnap && sc.children ? AO.senG : null, wn = mark && WIN && winOn(r, self, inner, sc, cam, w, h);
     AO.snapped = false; if (mark) { sc.children.push(mark); mark.parent = sc; }
     r.setRenderTarget(AO.rt);
     try { out = inner.apply(self, args); }
     finally {
       if (mark) { var mi = sc.children.lastIndexOf(mark); if (mi >= 0) sc.children.splice(mi, 1); mark.parent = null; }
+      if (wn) winOff(sc);
       r.setRenderTarget(null); if (fix && bg && bg.isColor) sc.background = bg; else if (cc) r.setClearColor(cc, ca);
     }
     var sd = AO.snapped ? AO.snap.depthTexture : AO.rt.depthTexture;
@@ -831,7 +932,244 @@
     } finally { info.autoReset = ar; }
     return out;
   }
-  // ---------------------------------------------------------------- 8. full sharpness on phones (a switch for now)
+  // ---------------------------------------------------------------- 8. the body around the organs
+  // Kidney, digestive, vessels and hormones show what they are about inside a body that they draw as gray glass, so that it
+  // hides nothing. Here that body is solid, with its real surface, and opens like a window only where a part of it lies in
+  // front of something the simulator is about: there it turns to thin glass with clear edges.
+  // It has two layers (SIMS.win): organs that are only there for orientation, and bones, cartilage and muscles around them.
+  // Order of drawing: everything solid; then for each layer a marker that copies the depth of what has been drawn so far, the
+  // solid share of its parts, and their glass share. The shader looks up in that copy, all around its point, whether
+  // something lies behind it. The glass share is drawn by twins of the parts: same shape, same surface, no depth of its own,
+  // so that nothing behind the glass is hidden and the crease shading falls on the organ.
+  // The simulator does not notice: its materials are switched for one picture and put back. A part that it fades more than
+  // usual (below the value in SIMS.win) keeps the simulator's own see-through look.
+  var CTX = [], SUB = [], WM = [], WO = [], WP = [], winN = 0, winU = {d: {value: null}, p: {value: [0, 0, 0, 0]}};
+  var winM1 = null, winM2 = null, winMg = null, winSc = null, winTw = null, winWall = null, winGo = null, winNo = null, winV = null, COVER = {skin: 1, fat: 1};      // skin and fat never open a window
+  function shown(o) { for (; o; o = o.parent) if (!o.visible) return false; return true; }
+  function blend(m) { m.transparent = false; m.blending = T.CustomBlending; m.blendSrc = T.SrcAlphaFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendSrcAlpha = T.OneFactor; m.blendDstAlpha = T.OneMinusSrcAlphaFactor; }
+  function winOn(r, self, inner, sc, cam, w, h) {
+    var i, o, m, s, u, g, w1 = 0, k, L = []; if (!cam.isPerspectiveCamera) return false; winN++; if (!winV) winV = new T.Vector3();
+    for (i = 0; i < CTX.length + BU.on.length; i++) {
+      o = i < CTX.length ? CTX[i] : BU.on[i - CTX.length]; m = o.material; s = m && m.__r3d; if (!s || !s.K || o.__r3dH === BU.n || !shown(o)) continue; k = WIN[s.K.key]; if (!k) continue;
+      if (s.win !== winN) {                                // the first part with this material in this picture
+        if (m.transparent !== true || !(m.opacity >= k[0]) || m.opacity >= (k[1] > 1 ? 0.995 : 0.79)) continue;
+        u = r.properties.get(m).uniforms; if (!u || !u.r3dW) continue;         // not drawn yet, or by a shader without the window
+        if (!s.twin) { s.twin = Object.create(m); Object.defineProperty(s.twin, 'id', {value: 1e6 + m.id}); s.twin.opacity = 3; s.twin.depthWrite = false; blend(s.twin); }
+        WM.push(m, m.opacity, m.depthWrite, m.blending, m.blendSrc, m.blendDst, m.blendSrcAlpha, m.blendDstAlpha); s.win = winN;
+        m.opacity = 2; m.depthWrite = true; blend(m);
+      }
+      g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); if (k[1] < 2) w1++;
+      WO.push({o: o, n: o.renderOrder, l: k[1], s: s, d: winV.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld).applyMatrix4(cam.matrixWorldInverse).z});
+    }
+    if (!WO.length) return false;
+    WO.sort(function (a, b) { return a.l - b.l || a.d - b.d; });        // from the inside out, and the far ones first, so that glass shows what is behind it
+    for (i = 0; i < WO.length; i++) {
+      o = WO[i].o; o.renderOrder = WO[i].l * 1e7 + i;
+      if (!own(o, '__r3dT')) { o.__r3dT = Object.create(o); o.__r3dT.children = []; }
+      g = o.__r3dT; g.material = WO[i].s.twin; g.renderOrder = o.renderOrder + 5e5; L.push(g);
+    }
+    // organs that are see-through themselves leave no depth behind: a plain stand-in of each goes into the copy
+    for (i = 0; i < SUB.length + BU.on.length; i++) {
+      o = i < SUB.length ? SUB[i] : BU.on[i - SUB.length]; m = o.material; if (o.__r3dH === BU.n || i >= SUB.length && m.__r3d.win === winN) continue;
+      if (!(m && m.transparent === true && m.opacity >= 0.5 && m.depthTest !== false && m.colorWrite !== false && !m.wireframe && o.layers.test(cam.layers) && shown(o))) continue;
+      if (!solidNow(m)) { WP.push(o); continue; }
+      // a see-through vessel full of blood: its far wall is drawn solid and dark, so that the bones behind it do not shine through
+      if (!winWall) { winWall = new T.MeshBasicMaterial({vertexColors: true, side: T.BackSide, color: 0x8a6a6a}); winWall.name = 'r3dWall'; winWall.onBeforeCompile = tube; }
+      if (!own(o, '__r3dW')) { o.__r3dW = Object.create(o); o.__r3dW.children = []; o.__r3dW.material = winWall; }
+      L.push(o.__r3dW);
+    }
+    if (!winM1) {
+      winM1 = marker(1e7 - 1, function (rr) { if (snap(rr, rr.getContext().DEPTH_BUFFER_BIT) && winGo) winGo(rr); });
+      winM2 = marker(2e7 - 1, function (rr) { if (winMg.go) winMg.go(rr); else snap(rr, rr.getContext().DEPTH_BUFFER_BIT); });
+      winTw = new T.Object3D(); winTw.name = 'r3d glass'; winTw.updateMatrixWorld = function () {};       // the twins use the places of their originals
+      winSc = new T.Scene(); winSc.matrixWorldAutoUpdate = winSc.autoUpdate = false;
+      m = winSc.overrideMaterial = new T.MeshBasicMaterial({side: T.DoubleSide}); m.colorWrite = false; m.name = 'r3dStand';
+      // vessels of the vessel simulator are drawn around their center line with the width they have right now (tube)
+      m.onBeforeCompile = tube;
+      winMg = new T.ShaderMaterial({name: 'r3dMerge', vertexShader: FS_V, fragmentShader: 'uniform highp sampler2D tD;\nvarying vec2 vUv;\nvoid main() { gl_FragDepth = texture2D( tD, vUv ).x; gl_FragColor = vec4( 0.0 ); }\n', uniforms: {tD: {value: null}}, toneMapped: false}); winMg.blending = T.NoBlending; winMg.colorWrite = false;
+    }
+    function inside(rr, scene, c) {                      // draw into the copy, in the middle of the main picture
+      var was = rr.getRenderTarget(), ac = rr.autoClear, ar = rr.info.autoReset; rr.autoClear = false; rr.info.autoReset = false;
+      try {
+        rr.setRenderTarget(AO.snap); inner.call(self, scene, c);
+        // a body that is cut open: three.js keeps the cutting planes as this last camera saw them, so it has to see them again as ours
+        if (c !== cam && rr.clippingPlanes && rr.clippingPlanes.length) inner.call(self, winNo || (winNo = new T.Scene()), cam);
+      } finally { rr.autoClear = ac; rr.info.autoReset = ar; rr.setRenderTarget(was); }
+    }
+    winGo = !WP.length ? null : function (rr) {
+      winSc.children = WP; winSc.overrideMaterial.clippingPlanes = WP[0].material.clippingPlanes || null;
+      try { inside(rr, winSc, cam); } finally { winSc.children = []; }
+    };
+    // before the outer layer: what the inner one has just drawn joins the copy, keeping the stand-ins
+    winMg.go = !WP.length || !w1 ? null : function (rr) {
+      if (AO.resFb !== AO.mainFb && !snap(rr, rr.getContext().DEPTH_BUFFER_BIT, AO.resFb)) return;
+      winMg.uniforms.tD.value = AO.rt.depthTexture; var mm = AO.mesh.material; AO.mesh.material = winMg;
+      try { inside(rr, AO.scene, AO.cam); } finally { AO.mesh.material = mm; }
+    };
+    winU.d.value = AO.snap.depthTexture; winU.p.value = [1 / w, 1 / h, Math.max(4, h * 0.009), 0.14];
+    winTw.children = L; sc.children.push(winM1, winM2, winTw); winM1.parent = winM2.parent = winTw.parent = sc; return true;
+  }
+  function tube(sh) { sh.vertexShader = sh.vertexShader.replace(A_COMMON, A_COMMON + '\nattribute vec3 aC; attribute float aG;\n').replace('#include <begin_vertex>', '#include <begin_vertex>\nif ( aG > 0.0 ) transformed = aC + ( transformed - aC ) * aG;\n'); }
+  function marker(order, f) {                            // draws nothing; it is there to do something at its place in the drawing order
+    var g = new T.BufferGeometry(), m = new T.MeshBasicMaterial({depthTest: false, depthWrite: false}); g.setAttribute('position', new T.BufferAttribute(new Float32Array(9), 3)); m.colorWrite = false; m.name = 'r3dMark';
+    var o = new T.Mesh(g, m); o.name = 'r3d mark'; o.userData.ghost = true; o.frustumCulled = false; o.renderOrder = order; o.layers.mask = -1; o.matrixAutoUpdate = false; o.onBeforeRender = f; return o;
+  }
+  function winOff(sc) {
+    var i = sc.children.lastIndexOf(winM1), m; if (i >= 0) sc.children.splice(i, 3); winM1.parent = winM2.parent = winTw.parent = null; winTw.children = []; winGo = winMg.go = null;
+    for (i = 0; i < WM.length; i += 8) { m = WM[i]; m.opacity = WM[i + 1]; m.transparent = true; m.depthWrite = WM[i + 2]; m.blending = WM[i + 3]; m.blendSrc = WM[i + 4]; m.blendDst = WM[i + 5]; m.blendSrcAlpha = WM[i + 6]; m.blendDstAlpha = WM[i + 7]; }
+    for (i = 0; i < WO.length; i++) WO[i].o.renderOrder = WO[i].n;
+    WM.length = WO.length = 0; WP = [];
+  }
+  // ---------------------------------------------------------------- 9. hundreds of parts in a few drawing steps
+  // A skeleton is over 200 parts, the muscles 400 and the vessel or nerve tree over 500 more, each a drawing step of its own,
+  // and those steps take the processor longer than the shapes take the graphics chip. Parts that look alike (one material, or
+  // materials with the same shader and finish; their colors may differ), stand in one place and have one kind of geometry are
+  // therefore copied together into bundles, sorted by height so that a close-up still skips what is out of view.
+  // For the picture the parts step aside (their layer mask) and the bundles are drawn; everything else (picking, highlights,
+  // hiding a part, a new color or width of a vessel) keeps working on the parts themselves. Before every picture a bundle
+  // looks at its parts: one that is hidden, looks different or has moved is left out of the bundle and drawn by itself.
+  // See-through parts have to be drawn one by one, far to near, so only solid ones and those of section 8 are bundled.
+  // Bundles are put together in the pauses between pictures, a few at a time, and only when a picture asked for them.
+  // Switch: ?bunch=0 in the address.
+  var BU = W.__BU = {all: [], list: [], on: [], held: [], n: 0, off: SAFE || /[?&]bunch=0\b/.test(Q) || typeof WeakMap !== 'function', box: null, wait: 0, tick: 0};
+  var UIDS = BU.off ? null : new WeakMap(), uidN = 0, KINDS = {}, kindN = 0;
+  // the shader values that three keeps for every material; any other one belongs to a simulator or to this file and is compared by
+  // itself (a simulator marks a value that this look does not use with r3dOwn: true)
+  var STDU = /^(diffuse|emissive|specular\w*|opacity|\w*[mM]ap\w*|roughness|metalness|ior|clearcoat\w*|sheen\w*|iridescence\w*|transmission\w*|thickness|attenuation\w*|anisotropy\w*|fog\w*|ambientLight\w*|lightProbe|directional\w*|spot\w*|point\w*|rect\w*|hemi\w*|ltc\w*|reflectivity|refractionRatio|bump\w*|normal\w*|displacement\w*|receiveShadow|toneMapping\w*|alphaTest|shininess|clippingPlanes|uvTransform|uv2Transform)$/;
+  function uid(o) { if (!o) return 0; var i = UIDS.get(o); if (!i) UIDS.set(o, i = ++uidN); return i; }
+  function kind(t) { return KINDS[t] || (KINDS[t] = ++kindN); }
+  function kindOfGeo(g) {                                // which geometries can be joined: same attributes of the same types
+    var L = g.__r3dL, A = g.attributes, k, a, n = 0, t; for (k in A) n++;
+    if (L && L.n === n && L.i === g.index) return L.t;
+    t = g.index && !g.groups.length && g.drawRange.start === 0 && g.drawRange.count === Infinity && !Object.keys(g.morphAttributes || {}).length ? 'g' : '';
+    if (t) for (k in A) { a = A[k]; if (!a.array || a.isInterleavedBufferAttribute || a.isInstancedBufferAttribute) { t = ''; break; } }
+    if (t) t = Object.keys(A).sort().map(function (k) { return k + A[k].array.constructor.name + A[k].itemSize + (A[k].normalized ? 'n' : ''); }).join('|');
+    g.__r3dL = {n: n, i: g.index, t: t ? kind(t) : 0}; return g.__r3dL.t;
+  }
+  function kindOfMat(m, props) {                         // which materials can stand in for each other: same shader, same extra values, same finish
+    var c = m.__r3dS, p, u, k, t; if (c && c.v === m.version) return c.t;
+    p = props.get(m); u = p.uniforms; if (!p.currentProgram || !u) return 'm' + m.id;       // not drawn yet
+    t = 'p' + uid(p.currentProgram); for (k in u) if (!STDU.test(k) && !(u[k] && u[k].r3dOwn)) t += '.' + uid(u[k]);
+    t += '/' + [m.side, m.roughness, m.metalness, uid(m.normalMap), uid(m.roughnessMap), uid(m.envMap), m.envMapIntensity, m.clearcoat, m.clearcoatRoughness, m.sheen, m.sheenRoughness, m.sheenColor && m.sheenColor.getHex(), m.ior, m.specularIntensity, m.specularColor && m.specularColor.getHex(), m.stencilWrite, m.stencilRef, m.polygonOffset, m.polygonOffsetFactor].join();
+    m.__r3dS = {v: m.version, t: kind(t)}; return m.__r3dS.t;
+  }
+  function planes(a, b) { if (a === b) return true; var n = a ? a.length : 0, i; if (n !== (b ? b.length : 0)) return false; for (i = 0; i < n; i++) if (a[i] !== b[i]) return false; return true; }
+  function looks(a, b) {                                 // do two materials look alike right now, but for the color?
+    return a.opacity === b.opacity && a.transparent === b.transparent && a.visible === b.visible && a.side === b.side && a.depthWrite === b.depthWrite && a.depthTest === b.depthTest && a.depthFunc === b.depthFunc &&
+      a.colorWrite === b.colorWrite && a.blending === b.blending && a.wireframe === b.wireframe && a.roughness === b.roughness && a.metalness === b.metalness && a.emissiveIntensity === b.emissiveIntensity &&
+      a.emissive.r === b.emissive.r && a.emissive.g === b.emissive.g && a.emissive.b === b.emissive.b && a.map === b.map && a.normalMap === b.normalMap && a.envMap === b.envMap && a.envMapIntensity === b.envMapIntensity &&
+      a.clearcoat === b.clearcoat && a.clearcoatRoughness === b.clearcoatRoughness && a.sheen === b.sheen && a.sheenRoughness === b.sheenRoughness && a.stencilWrite === b.stencilWrite && a.stencilRef === b.stencilRef && a.stencilFunc === b.stencilFunc && a.stencilZPass === b.stencilZPass &&
+      a.polygonOffset === b.polygonOffset && a.polygonOffsetFactor === b.polygonOffsetFactor && a.polygonOffsetUnits === b.polygonOffsetUnits && a.alphaTest === b.alphaTest && a.vertexColors === b.vertexColors && a.flatShading === b.flatShading && planes(a.clippingPlanes, b.clippingPlanes);
+  }
+  function sameShader(e, m, R, props) {                  // the same shader with the same extra values; asked again only after a change
+    if (e.m === m && e.R === R && e.mv === m.version && e.Rv === R.version) return e.ok;
+    var p = props.get(m), q = props.get(R), u = p.uniforms, w = q.uniforms, k, ok = !!(p.currentProgram && u && w) && p.__version === m.version && q.__version === R.version;
+    if (!ok) { e.m = null; return false; }               // three has not seen the change yet: by itself once more
+    ok = p.currentProgram === q.currentProgram; if (ok) for (k in u) if (u[k] !== w[k] && !STDU.test(k) && !(u[k] && u[k].r3dOwn)) { ok = false; break; }
+    e.m = m; e.R = R; e.mv = m.version; e.Rv = R.version; return e.ok = ok;
+  }
+  function bunchSort(r) {                                // after every look through the scene: which parts belong together
+    var M = new Map(), out = [], i, o, t, k, q, old = {}, fresh = false;
+    for (i = 0; i < BU.all.length; i++) {
+      o = BU.all[i]; if (o.isInstancedMesh || o.isSkinnedMesh || o.isBatchedMesh || own(o, 'onBeforeRender') || own(o, 'onAfterRender') || !(t = kindOfGeo(o.geometry))) continue;
+      k = kindOfMat(o.material, r.properties) + '/' + t + '/' + o.renderOrder + (o.castShadow ? 'c' : '') + (o.receiveShadow ? 'r' : ''); if (!(q = M.get(k))) M.set(k, q = {L: [], h: 0}); q.L.push(o); q.h = (q.h * 31 + o.id * 7 + o.geometry.id) | 0;
+    }
+    BU.list.forEach(function (c) { old[c.key] = (old[c.key] || []).concat(c); });
+    M.forEach(function (q, k) {
+      var L = q.L, key = k + '/' + L.length + '/' + q.h, c = null, i, n = 0; if (L.length < 8) return;
+      if (old[key]) { out = out.concat(old[key]); delete old[key]; return; }
+      L = L.map(function (o) { var g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); return {o: o, y: (g.boundingBox.min.y + g.boundingBox.max.y) / 2}; }).sort(function (a, b) { return a.y - b.y; });
+      for (i = 0; i < L.length; i++) {
+        if (!c || n > 1.8e5) { fresh = true; c = {key: key, geo: kindOfGeo(L[i].o.geometry), P: [], G: [], mesh: null, vis: -1, r: 0, same: true, ro: L[i].o.renderOrder}; out.push(c); n = 0; }
+        o = L[i].o; c.P.push(o); if (o.material !== c.P[0].material) c.same = false; n += o.geometry.index.count;
+      }
+    });
+    for (k in old) old[k].forEach(function (c) { if (c.mesh) c.mesh.geometry.dispose(); });
+    if (fresh) BU.wait = performance.now() + 700; BU.list = out;
+  }
+  function bunchLater() { if (!BU.tick && !BU.off) BU.tick = setTimeout(bunchIdle, 60); }
+  function bunchIdle() {
+    BU.tick = 0; var t = performance.now(), i, c; if (BU.off) return;
+    if (!axBusy && t > BU.wait) for (i = 0; i < BU.list.length && performance.now() - t < 6; i++) if ((c = BU.list[i]).want && !c.mesh) try { bunchMake(c); } catch (e) { return bunchDrop(e); }
+    for (i = 0; i < BU.list.length; i++) if (BU.list[i].want && !BU.list[i].mesh) return bunchLater();
+  }
+  function bunchMake(c) {                                // copy the parts of one bundle together
+    var nv = 0, ni = 0, g = new T.BufferGeometry(), A = c.P[0].geometry.attributes, box = new T.Box3();
+    if (c.P.some(function (o) { return kindOfGeo(o.geometry) !== c.geo; })) { c.want = false; dirty = true; return; }       // changed since (new fiber courses): sorted again first
+    c.G = c.P.map(function (o) { var q = o.geometry; if (!q.boundingBox) q.computeBoundingBox(); box.union(q.boundingBox); var e = {g: q, v: nv, n: q.attributes.position.count, A: [], ver: [], cr: -1, cg: -1, cb: -1, m: null, R: null, mv: 0, Rv: 0, ok: false}; nv += e.n; ni += q.index.count; return e; });
+    c.K = Object.keys(A);
+    c.K.forEach(function (k) {
+      var a = A[k], b = new T.BufferAttribute(new a.array.constructor(nv * a.itemSize), a.itemSize, a.normalized);
+      c.G.forEach(function (e) { var q = e.g.attributes[k]; b.array.set(q.array.length === q.count * q.itemSize ? q.array : q.array.subarray(0, q.count * q.itemSize), e.v * a.itemSize); e.A.push(q); e.ver.push(q.version); });
+      g.setAttribute(k, b);
+    });
+    if (!c.same) g.setAttribute('r3dK', new T.BufferAttribute(new Uint8Array(nv * 4), 4, true));
+    g.setIndex(new T.BufferAttribute(new Uint32Array(ni), 1)); g.boundingBox = box; g.boundingSphere = box.getBoundingSphere(new T.Sphere());
+    var o = c.P[0], b = c.mesh = new T.Mesh(g, o.material); b.name = 'r3d bundle'; b.userData.ghost = true; b.matrixAutoUpdate = false; b.raycast = function () {}; b.renderOrder = c.ro; b.frustumCulled = o.frustumCulled; b.castShadow = o.castShadow; b.receiveShadow = o.receiveShadow;
+    c.V = new Uint8Array(c.P.length); c.vis = -1;
+  }
+  function paint(c, e, k) {                              // the color of a part, on its points (the root of it, which keeps dark colors fine in 8 bits)
+    var b = c.mesh.geometry.attributes.r3dK, a = b.array, i = e.v * 4, z = i + e.n * 4, r = Math.round(Math.sqrt(Math.min(Math.max(k.r, 0), 1)) * 255), g = Math.round(Math.sqrt(Math.min(Math.max(k.g, 0), 1)) * 255), q = Math.round(Math.sqrt(Math.min(Math.max(k.b, 0), 1)) * 255);
+    for (; i < z; i += 4) { a[i] = r; a[i + 1] = g; a[i + 2] = q; }
+    if (c.used && b.addUpdateRange) b.addUpdateRange(e.v * 4, e.n * 4); b.needsUpdate = true; e.cr = k.r; e.cg = k.g; e.cb = k.b;
+  }
+  function samePlace(a, b) { if (a === b) return true; a = a.elements; b = b.elements; for (var i = 14; i >= 0; i--) if (a[i] !== b[i]) return false; return true; }
+  function members(c, props) {                           // which parts of a bundle go together in this picture: their number
+    var P = c.P, G = c.G, V = c.V, tries = 0, R, j, o, e, m, n, q, bad, miss, par, pv, at;
+    for (;;) {
+      R = P[c.r].material; par = at = null; pv = false; n = bad = 0; miss = -1;
+      for (j = 0; j < P.length; j++) {
+        o = P[j]; e = G[j]; if (o.parent !== par) { par = o.parent; pv = !!par && shown(par); }
+        q = pv && o.visible && o.geometry === e.g && o.layers.mask === 1 && o.renderOrder === c.ro && e.g.drawRange.count === Infinity;
+        if (q && (m = o.material) !== R && (c.same || !m || !m.__r3d || !looks(m, R) || !sameShader(e, m, R, props))) { q = false; bad++; if (miss < 0) miss = j; }
+        if (q) { if (!at) at = o.matrixWorld; else if (!samePlace(o.matrixWorld, at)) q = false; }
+        if (q) n++; V[j] = q ? 1 : 0;
+      }
+      if (bad <= n || ++tries > 2) break; c.r = miss;    // most of them look like another one: that one leads
+    }
+    c.R = R; c.at = at; return n;
+  }
+  function bunchOn(r, sc, ok) {
+    var i, j, k, c, m, s, e, a, h, V, first = 0;
+    for (i = 0; i < BU.list.length; i++) {
+      c = BU.list[i]; if (c.P.length < 4 || !c.P[c.r].material) continue;
+      if (!c.mesh) {                                     // asked for as soon as a few of its parts are on screen
+        for (j = k = 0; j < c.P.length && k < 4; j++) if (shown(c.P[j]) && fit(c.P[j].material, ok)) k++;
+        if (k > 3) { c.want = true; bunchLater(); } continue;
+      }
+      if (!c.used && first > 2) continue;                // the graphics chip gets at most three new ones in a picture
+      if (members(c, r.properties) < 4 || !fit(c.R, ok)) continue;
+      for (j = h = 0, V = c.V; j < V.length; j++) {
+        h = (h * 33 + (V[j] ? 2 + c.G[j].g.index.version : 1)) | 0; if (!V[j]) continue; e = c.G[j];
+        for (k = 0; k < c.K.length; k++) { a = e.g.attributes[c.K[k]]; if (a !== e.A[k] || a.version !== e.ver[k]) { fresh(c, e, k, a); e.A[k] = a; e.ver[k] = a.version; } }
+        if (!c.same) { m = c.P[j].material.color; if (m.r !== e.cr || m.g !== e.cg || m.b !== e.cb) paint(c, e, m); }
+      }
+      if (h !== c.vis) {                                 // another choice of visible parts
+        var X = c.mesh.geometry.index, x = X.array, w = 0, y, v, q;
+        for (j = 0; j < V.length; j++) if (V[j]) { y = c.G[j].g.index; v = c.G[j].v; q = y.array; for (k = 0; k < y.count; k++) x[w++] = q[k] + v; }
+        c.vis = h; X.needsUpdate = true; c.mesh.geometry.setDrawRange(0, w);
+      }
+      for (j = 0; j < V.length; j++) if (V[j]) { c.P[j].layers.mask = 0; c.P[j].__r3dH = BU.n; BU.held.push(c.P[j]); }
+      if (!c.used) { c.used = true; first++; } c.mesh.matrixWorld = c.at; c.mesh.material = c.R; BU.on.push(c.mesh);
+    }
+    if (!BU.on.length) return;
+    if (!BU.box) { BU.box = new T.Object3D(); BU.box.name = 'r3d bundles'; BU.box.updateMatrixWorld = function () {}; }
+    BU.box.children = BU.on; sc.children.push(BU.box); BU.box.parent = sc;
+  }
+  function fit(m, ok) {                                  // solid right now, or drawn as a window or with a far wall by section 8
+    var s = m && m.__r3d; return !!s && m.visible && (m.transparent === false || !!(ok && AO.snapFb && !AO.noSnap && WIN && s.K && (WIN[s.K.key] ? m.opacity >= WIN[s.K.key][0] : solidNow(m))));
+  }
+  function fresh(c, e, k, a) {                           // a part has a new color, width ...: the same in the bundle
+    var g = c.mesh.geometry, b = g.attributes[c.K[k]], o = e.v * a.itemSize, n = Math.min(a.count, e.n) * a.itemSize; b.array.set(a.array.length === n ? a.array : a.array.subarray(0, n), o);
+    if (c.used && b.addUpdateRange) b.addUpdateRange(o, n); b.needsUpdate = true; if (c.K[k] === 'position') c.mesh.frustumCulled = false;
+  }
+  function bunchOff(sc) {
+    for (var i = 0; i < BU.held.length; i++) BU.held[i].layers.mask = 1; BU.held.length = 0;
+    if (BU.box) { i = sc.children.lastIndexOf(BU.box); if (i >= 0) sc.children.splice(i, 1); BU.box.parent = null; }
+    BU.on = [];
+  }
+  function bunchDrop(e) { BU.off = true; BU.err = String(e && e.stack || e); BU.list = []; BU.all.length = 0; try { console.warn('real3d: parts are drawn one by one', e); } catch (x) {} }
+  // ---------------------------------------------------------------- 10. full sharpness on phones (a switch for now)
   // Phones have 3 pixels per point and the simulators draw 2 at most. With the switch on, a renderer that asks for its full
   // sharpness gets the phone's own, as long as the phone keeps up: under about 45 pictures a second it goes back to what the
   // simulator asked for, and stays there for this visit. Off by default until it has been tried on real phones.
@@ -861,6 +1199,12 @@
     SH.acc += dt;
     if (++SH.n >= 60) { var slow = SH.acc / SH.n > 22; SH.n = SH.acc = 0; if (slow) { SH.slow = true; ss('anat.sharp.slow', '1'); sharpSet(r, st); } }
   }
+  function draw(r, self, inner, args, sc, cam) {
+    var ok = aoOk(r, sc, cam); if (!BU.n++ && (WIN || !BU.off)) trial(r);
+    if (!BU.off) try { bunchOn(r, sc, ok); } catch (e) { bunchOff(sc); bunchDrop(e); }
+    try { return ok ? aoDraw(r, self, inner, args, sc, cam) : inner.apply(self, args); }
+    finally { BU.last = BU.held.length; if (BU.on.length) bunchOff(sc); }
+  }
   function attach(r) {
     if (!r || r.__r3d || typeof r.render !== 'function' || !r.domElement) return;
     r.__r3d = 1; var inner = r.render, armed = null;
@@ -870,8 +1214,7 @@
     if (st) {
       var core = st._r;
       st._r = function (sc, cam) {
-        if (armed !== sc || st.dry || r.getRenderTarget() || !aoOk(r, sc, cam)) return core.apply(this, arguments);
-        return aoDraw(r, this, core, arguments, sc, cam);
+        return armed !== sc || st.dry || r.getRenderTarget() ? core.apply(this, arguments) : draw(r, this, core, arguments, sc, cam);
       };
     }
     var sh = null;
@@ -888,7 +1231,7 @@
       if (!go) return inner.apply(this, arguments);
       if (sh) try { sharpTick(r, sh); } catch (e) {}
       armed = sc;
-      try { return st || !aoOk(r, sc, cam) ? inner.apply(this, arguments) : aoDraw(r, this, inner, arguments, sc, cam); }
+      try { return st ? inner.apply(this, arguments) : draw(r, this, inner, arguments, sc, cam); }
       finally { armed = null; try { post(r); } catch (e) {} }
     };
   }
@@ -912,10 +1255,11 @@
       poke();
     },
     rescan: function () { dirty = true; scanT = -1e9; },
+    solid: solidly,
     depth: function (v) { if (v === undefined) return !AO.off && !AO.bad; AO.off = !v; try { if (v) localStorage.removeItem('anat.r3d.ao'); else localStorage.setItem('anat.r3d.ao', 'off'); } catch (e) {} if (!v) aoDrop(); poke(); },
     stats: function () {
       var k = {}, o; for (o in STATE) k[o] = STATE[o].n;
-      return {on: ON, look: look(), sim: SIM, three: T ? T.REVISION : null, sharp: SHARP ? (SH.slow ? 'too slow here' : SHARP) : 'off', seen: seen, taken: taken, depth: AO.off ? 'off' : AO.bad ? 'failed' : AO.n, solidCopy: AO.noSnap ? 'off' : !!AO.snapped, kinds: k, pictures: Object.keys(PICS).filter(function (p) { return PICS[p].c && PICS[p].n; }), left: Object.keys(UNK)};
+      return {on: ON, look: look(), safe: SAFE, sim: SIM, three: T ? T.REVISION : null, sharp: SHARP ? (SH.slow ? 'too slow here' : SHARP) : 'off', seen: seen, taken: taken, depth: AO.off ? 'off' : AO.bad ? 'failed' : AO.n, solidCopy: AO.noSnap ? 'off' : !!AO.snapped, fibersLeft: axQueue.length + axOpen, fiberJobs: [axQueue.length, axOpen, axBusy, !!axW], bundles: BU.off ? 'off' : [BU.list.filter(function (c) { return c.mesh; }).length, BU.last], kinds: k, pictures: Object.keys(PICS).filter(function (p) { return PICS[p].c && PICS[p].n; }), left: Object.keys(UNK)};
     },
     kindOf: kindOf, nameOf: nameOf
   };
