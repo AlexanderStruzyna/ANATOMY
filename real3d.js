@@ -29,7 +29,7 @@
   'use strict';
   var W = window, D = document;
   if (W.Real3D) return;
-  var me = D.currentScript, BASE = me && me.src ? me.src.replace(/[^/]*$/, '') : '../';
+  var me = D.currentScript, BASE = W.REAL3D_BASE || (me && me.src ? me.src.replace(/[^/]*$/, '') : '../');
   var TEXV = '3';                                      // bump when the pictures in ../tex change
   var SIM = (location.pathname.replace(/[^/]*$/, '').match(/([a-z0-9-]+)\/$/i) || [])[1] || '';
   var Q = location.search || '';
