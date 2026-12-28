@@ -6,7 +6,7 @@ import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=536'
 import {makeTX7} from './cases7.js?v=571';
 import {makeTX8} from './cases8.js?v=571';
 import {makeTX9} from './cases9.js?v=575';
-import {VS} from './path.js?v=571';
+import {VS} from './path.js?v=607';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // ---------------------------------------------------------------- ramps and timers (real seconds)
@@ -85,7 +85,7 @@ export const TX = {
     if (!Sx.intubated) return TX.intubate.fx();
     if (Sx.ett.pos === 'out' || Sx.ett.pos === 'eso' || Sx.ett.pos === 'high') { Sx.ett.pos = 'trach'; Sx.ett.cuff = 1; VS.dev.ett = 'trach'; return 'Re-intubated: capnography waveform is back, both sides rise.'; }
     return {mid:'The tube was in the right place. Re-intubation carries its own risk.'}; }},
-  cuff:{n:'Re-inflate the cuff (20–30 cmH2O)', grp:'Airway', fx() { Sx.ett.cuff = 1; if (Sx.ett.pos === 'high') return {mid:'The cuff leak persists because the tube is too high: advance it.'}; return 'Cuff pressure 25 cmH2O: VTe matches VTi again.'; }},
+  cuff:{n:'Re-inflate the cuff (20–30 cmH2O)', grp:'Airway', fx() { Sx.ett.cuff = 1; if (DX().tif) return 'Cuff overinflated on purpose, up to 50 mL of air: it presses on the artery and the bleeding slows. This buys minutes. Surgeon and massive transfusion now.'; if (Sx.ett.pos === 'high') return {mid:'The cuff leak persists because the tube is too high: advance it.'}; return 'Cuff pressure 25 cmH2O: VTe matches VTi again.'; }},
   advance:{n:'Advance the tube 2 cm', grp:'Airway', fx() { if (Sx.ett.pos === 'high') { Sx.ett.pos = 'trach'; Sx.ett.depth += 3; Sx.ett.cuff = 1; VS.dev.ett = 'trach'; return 'Tube advanced: cuff now below the cords.'; } if (Sx.ett.pos === 'trach') { Sx.ett.pos = 'R'; VS.dev.ett = 'R'; ramp(VS.lob, 3, 0.85, 8, 3); ramp(VS.lob, 4, 0.9, 8, 4); return {harm:'Too deep: the tube is now in the right main bronchus and the left lung collapses.'}; } return 'No change.'; }},
   biteblock:{n:'Bite block and more sedation', grp:'Airway', fx() { ramp(Sx.ett, 'kink', 0, 1); P().sedation = Math.min(1, P().sedation + 0.15); return 'Bite block in: the patient can no longer occlude the tube.'; }},
   trach:{n:'Tracheostomy', grp:'Airway', fx() { if (!Sx.intubated) return 'Needs an airway first.'; Sx.trach = true; VS.dev.trach = true; VS.dev.ett = null; Sx.ett.size = 8; P().R = Math.max(4, P().R - 2); return 'Tracheostomy: less dead space and resistance, less sedation needed, easier weaning. Usually considered after 1–2 weeks of ventilation.'; }},

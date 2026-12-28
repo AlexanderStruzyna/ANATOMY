@@ -4,8 +4,8 @@
 // plugs, oxygen failure, vomiting) and harmful choices count against you.
 import {WHY7} from './cases7.js?v=571';
 import {Sx, onVent, estPplat} from './phys.js?v=536';
-import {VS} from './path.js?v=571';
-import {TX, ramp} from './tx.js?v=605';
+import {VS} from './path.js?v=607';
+import {TX, ramp} from './tx.js?v=607';
 import {CASES, VENT_ACTIONS} from './cases.js?v=605';
 
 const $ = s => document.querySelector(s);

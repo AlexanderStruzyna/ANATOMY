@@ -2,7 +2,7 @@
 // Tapping it frames the device with the anatomy needed to judge its position (ribs, carina, SVC, diaphragm...),
 // pins labels and runs moving beads (air, drainage, infusion). Uses the shared DevView overlay (devview.js).
 import * as C from './core.js?v=571';
-import {VS, LM, devGroups} from './path.js?v=571';
+import {VS, LM, devGroups} from './path.js?v=607';
 const {THREE, S} = C;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
@@ -20,10 +20,10 @@ const SPEC = {
     note:'Safe triangle: 4th–5th space, mid-axillary line, just above a rib; aimed up for air, down and back for fluid',
     fit:() => [LM.ics5[s].clone().add(V(s ? 8 : -8, -4, 2)), LM.apex[s], LM.ics5[s].clone().add(V(0, -6, 0)), LM.hilum[s]],
     lab:g => [['5th intercostal space', LM.ics5[s]], ['Tip toward the apex', () => g.userData.tip], ['Lung apex', LM.apex[s].clone().add(V(0, 1.5, 0))], ['Hilum (lung root)', LM.hilum[s]], ['To the drain bottle', LM.ics5[s].clone().add(V(s ? 7 : -7, -3, 2))]], flow:'drain', side:s}),
-  needle: s => ({t:'Needle decompression (' + (s ? 'left' : 'right') + ')', g:'needle' + s, dir:[s ? 0.35 : -0.35, 0.05, 1], lay:{ribs:true}, see:true,
-    note:'Adults: 4th or 5th space just in front of the mid-axillary line; the 2nd space mid-clavicular line shown here is the alternative. A bridge to a chest drain',
-    fit:() => [LM.ics2[s].clone().add(V(0, 0, 5)), LM.apex[s], LM.hilum[s], LM.carina],
-    lab:() => [['2nd intercostal space', LM.ics2[s]], ['Air escaping', LM.ics2[s].clone().add(V(0, 0.4, 5.5))], ['Lung apex', LM.apex[s]], ['Hilum', LM.hilum[s]]], flow:'air-out', side:s}),
+  needle: s => ({t:'Needle decompression (' + (s ? 'left' : 'right') + ')', g:'needle' + s, dir:[s ? 0.85 : -0.85, 0.1, 0.65], lay:{ribs:true}, see:true,
+    note:'Adults: 4th or 5th space, just in front of the mid-axillary line. A chest drain must follow',
+    fit:() => [LM.ndl[s].clone().add(V(s ? 6 : -6, -3, 2)), LM.apex[s], LM.ndl[s].clone().add(V(0, -7, 0)), LM.hilum[s]],
+    lab:g => [['4th intercostal space', LM.ndl[s]], ['Air escaping', LM.ndl[s].clone().add(V(s ? 6 : -6, 0.6, 2.1))], ['Tip in the trapped air', () => g.userData.tip], ['Lung apex', LM.apex[s]], ['Hilum (lung root)', LM.hilum[s]]], flow:'air-out', side:s}),
   cvc: () => ({t:'Central line (right IJ)', g:'cvc', dir:[-0.35, 0.12, 1], lay:{ribs:true, heart:true}, see:true,
     note:'Internal jugular → brachiocephalic → SVC; tip at the cavo-atrial junction, about at the carina level or just below',
     fit:() => [LM.rij[0], LM.svc[LM.svc.length - 1].clone().add(V(0, -4, 0)), LM.apex[0].clone().add(V(-3, 0, 0)), LM.apex[1]],

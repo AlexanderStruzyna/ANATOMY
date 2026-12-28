@@ -160,5 +160,6 @@ Blood, digestive, endocrine and renal pick the "What goes wrong" pictures and th
 ## Heart step by step: one picture and one 3D view per step
 
 - `heart/walkmap.js` holds `H.prog` (the scene for each stage of every case, same order as `course` in the study files), `TX` (scenes for single treatments) and the 3D views (`S`, `POOL`). `H.assign` gives every step a view that the walkthrough has not used yet.
-- Scenes are drawn in `heart/walkheart8.js` and `heart/walkheart9.js` (names end in 8). A new heart case with a `course` needs one line in `H.prog`; without it the stages fall back to the four-chamber picture.
+- Scenes are drawn in `heart/walkheart8.js`, `walkheart9.js` and `walkheart10.js` (names end in 8). `H.mgmt` in walkmap.js covers cases that have general management and no single treatment. No heart case should end on `tx_generic`.
+- Lungs: `lungs/walklung10.js` has scenes for single treatments; `LUNG7.own['case:treatment']` gives one case its own picture. A new heart case with a `course` needs one line in `H.prog`; without it the stages fall back to the four-chamber picture.
 - Animations whose rate changes while they play must use `G.turn(key, turnsPerSecond)`. Never write `(G.t * rate) % 1`: when the rate changes, every beat since the window opened is replayed at once and the heart seems to race.
