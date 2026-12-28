@@ -32,3 +32,12 @@
 3|Saving the spinal cord after a stent in the aorta|Raise the pressure at the top and lower the fluid pressure around the cord.|@skill-lumbardrain vascular:scitevar
 2|Spinal and epidural pain relief|Know the height of a block, treat a falling pressure, and find a bleed around the cord in time.|@skill-spinal @skill-epidural musculoskeletal:nof lungs:flail
 2|Nerve blocks with ultrasound|Block the shoulder or a broken hip, keep the dose safe, and expect the side effects.|@skill-isb @skill-hipblock nervous-system:phrenic musculoskeletal:nof
+# Kidneys and bladder
+1|The bladder catheter|Decide who needs one, pass it without force, and know what to do when it stops or when a clot fills the bladder.|@skill-foley @skill-cbi renal:postopret renal:cauti
+2|Catheters above the pubic bone|Care for a tube through the belly wall, put it back in time when it falls out, and stop a pressure crisis.|@skill-spc renal:dysref
+3|Draining a blocked kidney|Choose between a tube from the back and a stent from the bladder, and find out why either one stops working.|@skill-neph @skill-stent renal:colic renal:malobs
+# Dialysis
+2|Access for dialysis|Place and protect a dialysis catheter, listen to a fistula, and act before it clots or bleeds.|@skill-hdcath @skill-fistula renal:avfsteal
+2|A dialysis session|Read the machine, answer its alarms, and treat a dangerous potassium before the dialysis starts.|@skill-hd renal:hyperk renal:diseq
+3|Continuous dialysis in intensive care|Set the dose, keep the filter open with citrate or heparin, and find the reason when it clots.|@skill-crrt renal:citrate
+2|Dialysis through the belly|Do a clean exchange, read a cloudy bag, and treat peritonitis the same day.|@skill-pd renal:uraemic

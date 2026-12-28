@@ -1,0 +1,464 @@
+=== skill-hdcath | Dialysis catheter in the neck or groin | 3 | 30 | renal:hdline | Dialysis
+goal: Choose the vein, place a large catheter safely, keep germs out, and act at the first chill.
+# Which vein?
+## First, second, third choice | x:dev/hd;x:dev/fem
+table: Vein | Why
+row: 1. Right neck (internal jugular) | A straight way down to the heart, 15 cm of catheter
+row: 2. Groin (femoral) | Quick, no lung nearby, patient may sit up; 24 cm or longer, so that the tip reaches the large vein in the belly
+row: 3. Left neck | Two bends on the way, 20 cm, more clots
+row: 4. Under the collarbone | Last: the vein narrows later and ruins the arm for a fistula
+warn: Before you choose, ask about the arm for a later fistula. No line and no needle there, not even in the forearm.
+src: Acute kidney injury: catheter, dose and anticoagulation, KDIGO 2012 | https://kdigo.org/guidelines/acute-kidney-injury/
+? A man of 58 will need dialysis for months. A fistula is planned in the left arm. Where does the long-term catheter go? | Which vein | x:dev/hd
++ Right internal jugular vein || Right. The straight way, and it spares the left arm.
+- Left subclavian vein || It narrows in up to half of patients. The arm then swells, and the fistula fails.
+- Left internal jugular vein || Two bends, and it drains close to the vessels of that arm.
+- Right femoral vein || Good for days, not for months: he has to walk, and the groin is hard to keep clean.
+## Short stay or long stay | k:hd/5;k:hd/4
+table: | Without a tunnel | With a tunnel and a cuff
+row: For | Days, up to 2 weeks | Weeks to months
+row: Placed | At the bedside | X-ray room
+row: Tip | Where the large vein meets the heart | In the right atrium
+row: Germs in the blood | 2 to 3 times as often | Less often
+why: The cuff sits in the tunnel, 2 cm from the opening. Tissue grows into it within 2 to 3 weeks and closes the road for germs.
+# Into the neck
+@cut k:hd | From the skin to the heart
++0 how: Mask, cap, sterile gown, large drape ; Chlorhexidine in alcohol, 30 seconds, let it dry ; Ultrasound before and during the puncture
++1 err: Dark blood is not proof in a patient with low oxygen: look for the wire in the vein, or measure the pressure, before you widen
++2 warn: One hand on the wire at all times. Extra beats on the monitor: pull it back 2 cm.
++3 err: The dilator pushed in up to the handle: it can go through the vein and into the chest
++4 tip: Both sides must fill a 20 mL syringe within 3 seconds. If not, the machine will not get enough blood.
++6 watch: Blood is sucked from the red side and returned on the blue side, which ends deeper. The other way round, 15% or more of the clean blood goes around again.
+> Put the steps in order | Device skill | k:hd/2
+Ultrasound of the vein, sterile field
+Needle into the vein, dark blood
+Wire in, watch the monitor, see it in the vein on ultrasound
+Small cut, widen in steps
+Catheter over the wire, take the wire out and show it
+Test both sides with a syringe
+X-ray, then fill both sides with the lock
+# Into the groin
+@cut k:fem 3-6 | The short way for a few days
+? CRRT runs over the left groin with a 15 cm catheter. It takes in its own clean blood, and the alarm rings whenever he bends the leg. What solves it? | Trouble | k:fem/4
++ A catheter of 24 cm or more, on the right side of the neck if possible || Right. The tip has to reach the large vein, where blood flows fast.
+- A higher blood flow || It sucks harder on the vein wall and mixes more.
+- Tie the leg down || It adds clots and pressure injuries.
+- Swap red and blue for good || It is a rescue for an hour. It makes the mixing worse.
+# Germs in the line
+@walk 0 1 2 3 4
+? Twenty minutes into the session he shakes, 39.2 °C. What comes first? | Infection | g4b
++ Blood cultures from the line and from a vein, then antibiotics within the hour || Right. The pump has just washed the germs out of the catheter.
+- Warm blankets, and go on with the session || Chills on dialysis with a catheter mean germs in the blood until proven otherwise.
+- Vancomycin first, cultures afterward || Then you may never know the germ. He needs it by name for weeks of treatment.
+- Cool the dialysis fluid || Fever has a cause that needs treatment.
+@walk 6 7 8 9
+~ Match the germ to the plan | Infection | g7
+Staphylococcus aureus => Line out, ultrasound of the heart, 4 to 6 weeks
+Skin staphylococcus, fever gone in 2 days => Change over a wire or lock with antibiotic, 10 to 14 days
+Candida => Line out, look into the eyes, 2 weeks after the first clean culture
+Pus along the tunnel => Line out, new line at another place
+src: Catheter-related infection, IDSA 2009 | https://pubmed.ncbi.nlm.nih.gov/19489710/
+src: Vascular access, KDOQI 2019 | https://pubmed.ncbi.nlm.nih.gov/32778223/
+# Every connection
+## Six habits that prevent most infections | k:hd/7;k:hd/6
+how: Mask for you and for the patient ; Clean hands, clean gloves ; Rub the connection for 15 seconds and let it dry ; Never leave a side open to the air ; New dry dressing, ointment at the opening ; Lock with exactly the volume printed on the clamp
+- Only the dialysis team uses this line. Not for blood samples, not for drips.
+- The lock is strong heparin or citrate: pull 5 mL back and throw it away before the next use.
+- No shower and no swimming with an open tunnel. Ask every month: is the fistula ready?
+src: Preventing bloodstream infections in hemodialysis, 2020 | https://pubmed.ncbi.nlm.nih.gov/31806658/
+## The cap comes off | g3b
+A large catheter in the neck is an open door for air. One deep breath in a sitting patient can draw 100 mL into the heart.
+how: Clamp the line or bend it ; Left side, head down ; 100% oxygen ; Try to draw air back through the line ; Call the resuscitation team if there is no pulse
+? He sits in the chair. The blue cap has fallen off, he gasps and turns gray. What do you do first? | Trouble | k:hd/7
++ Clamp the catheter || Right. Stop more air from coming in, then left side and head down.
+- Call for an X-ray || It shows nothing that helps you now.
+- Look for a new cap || Air goes in while you search.
+- Raise the backrest || The higher the opening above the heart, the more air is sucked in.
+# Remember
+@walk 10
+## What to take with you | k:hd/5
+- Right neck, groin, left neck. Not under the collarbone.
+- See the wire in the vein before you widen.
+- Both sides give 20 mL in 3 seconds.
+- Chills on dialysis: cultures, antibiotics, think of the line.
+- Open line: clamp first.
+
+=== skill-fistula | Fistula: needles, checks and trouble | 2 | 25 | renal:avfthromb | Dialysis
+goal: Check a dialysis fistula with eyes, fingers and ears, place two needles well, and see a clot, a narrowing or a dangerous bleed early.
+# What it is
+## An artery that flows into a vein | x:dev/avf;k:avf/0
+A surgeon joins the artery at the wrist or elbow to a vein next to it. Blood takes the short way. The vein gets the pressure of the artery, grows wide and gets a thick wall. After 6 to 12 weeks it can take two needles three times a week.
+num: 6 mm wide or more ; Less than 6 mm under the skin ; Flow above 600 mL a minute ; Look at it 6 weeks after surgery
+table: | Fistula | Graft (plastic tube) | Catheter
+row: Ready after | 2 to 4 months | 2 to 3 weeks, some at once | At once
+row: Germs in the blood | Rare | Sometimes | Often
+row: Lasts | Many years | 2 to 3 years | Months
+src: Vascular access, KDOQI 2019 | https://pubmed.ncbi.nlm.nih.gov/32778223/
+? Why does the vein change after the surgery? | How it works | k:avf/0
++ High flow and pressure stretch it and thicken its wall || Right. This takes weeks, and squeezing a ball helps.
+- The artery grows into the vein || They are only sewn together.
+- Blood in it clots and makes it firm || A clot is the end of a fistula.
+- Oxygen in the blood makes it grow || The push of the blood does it.
+# Look, feel, listen
+@cut k:avf 0-0 | Before every session
+## What your fingers tell you | g3b;g3
+table: You feel or hear | It means
+row: A soft buzz, a low sound through the whole heartbeat | Healthy
+row: A hard pulse like an artery, no buzz | Narrow place farther up the arm
+row: A high, short, whistling sound | Narrow place right here
+row: Very weak, vein flat | Narrow place at the joint with the artery
+row: Nothing, a firm cord | Clot
+how: Raise the arm above the heart: a healthy vein falls flat. If it stays full, blood cannot leave ; Press the vein shut in the middle: the part below must pulse harder. If not, too little comes in
+~ Match what you find to what it means | Checks | g3
+Buzz gone, no sound, firm cord => Clot
+Stays full when the arm is raised, bleeds long after the needles => Narrow place on the way out
+Cold, pale hand that hurts during dialysis => The hand gets too little blood (steal)
+Bulge with thin shiny skin and a scab => It can burst: surgeon today
+# Two needles
+@cut k:avf 1-4 | In, run, out
++1 how: Clean the skin, let it dry ; Angle of about 25 degrees, hole of the needle up ; At least 3 cm away from the joint with the artery ; New places each time, up and down the vein like a rope ladder
++1 err: Always the same place: the wall gets thin and bulges ; Through the back wall: swelling, bruise, lost session
++2 why: The needles are 5 cm apart so that clean blood is not sucked in again.
++3 num: Red side about −100 to −200 mmHg, never beyond −250 ; Blue side 100 to 200 mmHg ; New fistula: thin needles and 200 to 250 mL a minute for the first sessions
++4 tip: Take the needle out first, then press. Pressing on a needle that is still inside cuts the vein.
+? The blue side shows 260 mmHg, last month it was 140. After the needles are out he bleeds for 25 minutes. What does this say? | Checks | k:avf/3
++ A narrow place farther up toward the chest || Right. Ultrasound or X-ray with contrast, and widen it before it clots.
+- Too much heparin || Possible once. The rising pressure over a month points to a narrowing.
+- The needle is too thick || It was the same needle last month.
+- The fistula has grown well || Pressure stays low in a wide vein.
+! The machine rings: find out why | hd-alarm | Hands on: pressures at the machine
+<p>A session with a fistula. Three alarms, one after the other. Read the two pressures, look at the arm, and choose.</p>
+# The buzz is gone
+@walk 0 1 2 3 4
+? He calls from home: the buzz is gone since this morning. When should he be seen? | Clot | g3b
++ Today || Right. Opened within a day or two, most fistulas can be saved. Every hour makes the clot harder.
+- At the next session in two days || The clot grows and sticks to the wall. And without a fistula there is no session.
+- When the arm hurts || It may never hurt.
+- He should rub it firmly for a day || It can push the clot toward the lungs.
+@walk 5 6 7
+> Put the next steps in order | Clot | g6
+Feel and listen, ultrasound if you are not sure
+Potassium and ECG: when was the last session?
+Call the access team
+Open it with a catheter or by surgery, widen the narrow place
+If potassium or fluid cannot wait: a catheter in the neck, not under the collarbone
+# Dangers
+## A fistula that bleeds can kill in minutes | x:dev/avf
+600 to 1,500 mL a minute flow through it. Most deadly bleeds begin at home, from a thin place with a scab.
+how: One finger on the hole, firmly, with a small pad or a bottle cap ; Arm up, lie down ; Call 911 ; Do not lift the finger to look ; It does not stop: a tourniquet above it, with the time written down
+warn: A towel around the arm only hides the blood. It does not stop it.
+src: Fatal dialysis access bleeding, 2017 | https://pubmed.ncbi.nlm.nih.gov/28673467/
+? Blood sprays from a scab over the fistula at home. What should the patient do? | Dangers | x:dev/avf
++ Press one finger on the hole, arm up, call 911 || Right. It is a small hole. One finger closes it.
+- Wrap a thick towel around the arm and drive to the clinic || The towel soaks up a liter while they look for the keys.
+- Put the arm under cold water || It keeps bleeding, and nobody presses.
+- Loosely cover it and lie down || Without pressure it does not stop.
+## The hand pays the price | g1@renal:avfsteal;g2@renal:avfsteal
+Blood takes the easy way into the vein, and the hand gets too little. Diabetes and an elbow fistula add to the risk.
+- Cold and pale during dialysis: watch, warm glove.
+- Pain at rest, weakness, wounds on the fingers: surgeon this week. Strong pain and paralysis right after the surgery: tonight.
+## The arm belongs to the fistula | g8
+- No blood pressure, no blood samples, no IV, no tight sleeve or watch, no heavy bag over the elbow.
+- Feel it every day. No buzz: call at once.
+? Which of these is allowed on the fistula arm? | Daily care | g8b
++ Light exercise with a soft ball || Right. It helps the vein grow.
+- A blood pressure cuff for one quick reading || One squeeze can start a clot.
+- A blood sample from the back of the hand || Each needle leaves a scar in a vein that may be needed.
+- An IV line for antibiotics || Use the other hand.
+# Remember
+## What to take with you | k:avf/4
+- Buzz: good. Hard pulse: narrow. Nothing: clot.
+- Clot: today, not at the next session.
+- New needle places each time.
+- Spraying blood: one finger, arm up, 911.
+- Cold, painful hand: surgeon.
+
+=== skill-hd | A dialysis session from start to finish | 2 | 35 | renal:esrdk | Dialysis
+goal: Know who cannot wait for dialysis, protect the heart from potassium until the machine runs, set up a safe session, and handle what goes wrong.
+# The problem
+@walk 0 1
+# Potassium cannot wait
+## Three steps, always in this order | g3b;g3
+table: Step | What | Works after | Lasts
+row: 1. Protect the heart | Calcium gluconate 3 g through a vein, over 5 minutes | 3 minutes | 30 to 60 minutes
+row: 2. Hide it in the cells | Insulin 5 to 10 units with 25 to 50 g dextrose; albuterol 10 to 20 mg to breathe in | 15 to 30 minutes | 2 to 6 hours
+row: 3. Get it out | Dialysis. A water tablet or binder only if the kidneys or the bowel work | 1 hour | Until the next meal
+warn: Steps 1 and 2 do not remove a single milligram of potassium. They buy time.
+@walk 4 5 6 7
+! Keep this heart beating until the machine runs | kalemia | Hands on: potassium 7.8
+<p>She missed two sessions. The QRS is wide. All drugs are on the list, the wrong ones too. Watch the potassium and the ECG after each choice.</p>
+? The ECG looks normal again three minutes after calcium. Potassium is 7.8. What does that mean? | Potassium | g7
++ The heart is protected for half an hour, nothing more || Right. Use the time: insulin, albuterol, dialysis.
+- The potassium has fallen || Calcium does not move it. Measure it and you will see.
+- The first value was wrong || The wide QRS proved it.
+- She can wait for the regular session tomorrow || The effect ends long before that.
+@walk 9 10
+# Who needs dialysis now?
+## Five letters: A E I O U | g11b;g11
+table: Letter | Now, if treatment does not help
+row: A, acid | pH under 7.1 to 7.2
+row: E, electrolytes | Potassium above 6.5, or ECG changes that come back
+row: I, intoxication | Methanol, ethylene glycol, lithium, aspirin, metformin
+row: O, overload | Fluid in the lungs without urine
+row: U, uremia | Fluid around the heart, confusion, bleeding
+? A man in the ICU has a creatinine of 5.2 and makes 30 mL of urine an hour. Potassium 5.0, pH 7.31, 2 liters of oxygen, clear head. Dialysis today? | Who needs it | g5
++ Not yet: look again every day || Right. Large trials show no gain from an early start, and some kidneys recover while you wait.
+- Yes, because creatinine is above 5 || The number alone is no reason.
+- Yes, before potassium rises || It is safe now, and it can be treated and watched.
+- Yes, so that his kidneys can rest || Dialysis does not rest them. Falling pressure can hurt them again.
+src: Timing of renal replacement therapy (STARRT-AKI), 2020 | https://pubmed.ncbi.nlm.nih.gov/32668114/
+# In the filter
+@cell renal/dialysis 0-2 | Blood on one side, clean fluid on the other
++1 why: Potassium, urea and acid move from where there is much to where there is little. The machine keeps the fluid fresh, so the slope stays steep.
++2 why: Water does not follow a slope here. The pump pulls it through the wall.
+## What you set | x:dev/avf;x:dev/hd
+table: Setting | Usual | Watch out
+row: Time | 3 to 4 hours | First session: 2 hours
+row: Blood flow | 300 to 450 mL a minute | First session: 200 to 250
+row: Fluid flow | 500 to 800 mL a minute |
+row: Potassium in the fluid | 2 to 3 mEq/L | 1 is rarely right: rhythm trouble
+row: Water taken off | Up to 13 mL per kg and hour | More: cramps, falling pressure, heart damage
+src: Hemodialysis adequacy, KDOQI 2015 | https://pubmed.ncbi.nlm.nih.gov/26498416/
+? She weighs 70 kg and is 4.5 kg above her dry weight. How do you take it off? | Settings | g2
++ Stay under about 900 mL an hour: longer today, and again tomorrow || Right. 13 mL times 70 kg. 4.5 L in 4 hours would be 16 mL per kg and hour.
+- All 4.5 L in 3 hours, she cannot breathe || The pressure falls after an hour, and the session ends early.
+- Furosemide 200 mg first || No urine, no effect.
+- Only 1 L, to be safe || Then the lungs stay wet.
+# Trouble at the machine
+## The pressure falls | renal/dialysis/2;g3p
+The pump takes water out of the blood faster than it can come back from the tissue. A stiff heart, a meal during the session and pressure pills before it make it worse.
+how: Stop taking off water ; Legs up, head down ; 100 to 250 mL of saline ; Oxygen, blood sugar, ECG ; Then go on slower, with fluid cooled to 35.5 to 36 °C
+watch: Chest pain, fever, a dry cough, bleeding, or a fall within the first minutes: this is more than lost water.
+src: Low blood pressure during dialysis, 2020 | https://pubmed.ncbi.nlm.nih.gov/33391741/
+~ Match the scene to its cause | Trouble | g12
+Falls after 2 hours, cramps, yawning => Too much water, too fast
+Chest and back pain, wheezing in the first 5 minutes => Reaction to the filter: stop, do not give the blood back
+Cough, blue lips, foam in the blue tube => Air in the blood: clamp, left side, head down
+Headache, vomiting, confused after her very first session => Water has moved into the brain
+Pressure falls every time, neck veins full => Fluid around the heart
+## Too clean, too fast | renal/dialysis/3;g1@renal:diseq
+Urea leaves the blood quickly, the brain only slowly. Water follows the urea into the brain.
+- At risk: the first session, urea nitrogen above 175 mg/dL, children, earlier brain damage.
+how: 2 hours, blood flow 200, small filter ; The next day a little more ; Headache or confusion: stop, and 3% saline or mannitol if it is severe
+src: Dialysis disequilibrium syndrome, 2019 | https://pubmed.ncbi.nlm.nih.gov/31118737/
+? A 24-year-old man has his first session. BUN 210. After 3 hours at full speed he vomits, then has a seizure. What happened? | Trouble | g2@renal:diseq
++ Water moved into the brain, because urea was taken out too quickly || Right. Preventable: short, slow, small filter.
+- Low blood sugar || Check it, but this story has a better reason.
+- Bleeding in the head from heparin || Must be ruled out with a CT, but it is less common.
+- Potassium too low || It would show in the ECG, not as a seizure.
+## A needle slips out | k:avf/2
+At 400 mL a minute a person loses a liter of blood in under 3 minutes. The alarm for the blue side can stay silent, because the narrow needle itself keeps the pressure up.
+tip: Tape in a cross over each needle, loop fixed to the arm, arm never under the blanket.
+src: Hemodialysis emergencies, AJKD Core Curriculum 2021 | https://pubmed.ncbi.nlm.nih.gov/33771393/
+> The chair is full of blood, the blue needle hangs loose. Put your moves in order | Trouble | k:avf/3
+Stop the pump and clamp both lines
+Press on the hole
+Call for help, legs up
+Saline or blood through the red needle
+Pressure, oxygen, hemoglobin, blood bank
+Find out why: tape, movement, itching
+# Afterward
+@walk 11 12
+## The hours after | g12b
+- Potassium climbs again for 4 to 6 hours, because it comes back from the cells. Do not trust a sample from the first minutes.
+- Give antibiotics after the session, not before: many are washed out.
+- Weigh, pressure sitting and standing, look at the needle holes.
+- Ask why she missed two sessions: a ride, a job, fear, pain. That is the real treatment.
+# Remember
+## What to take with you | g11p
+- Calcium, then insulin and albuterol, then get it out.
+- A E I O U, not the creatinine.
+- Not more than 13 mL per kg and hour.
+- First session: short and slow.
+- Arm and needles in sight, always.
+
+=== skill-crrt | Slow dialysis around the clock (CRRT) with citrate | 3 | 35 | renal:crrtclot | Dialysis
+goal: Follow the blood through the circuit, set a dose that is really delivered, keep the filter open with citrate, and notice when citrate piles up.
+# The problem
+@walk 0 1 2 3 4
+# Slow or fast?
+## Which patient needs the slow way? | x:dev/fem;k:fem/5
+table: | Session of 4 hours | Around the clock
+row: For | Stable patients, dangerous potassium, poisons | Shock, swelling of the brain, liver failure
+row: Water off | 2 to 4 L in 4 hours | 50 to 200 mL an hour
+row: Speed of cleaning | Fast | About 10 times slower
+row: Price | Blood pressure can fall | Tied to the bed, anticoagulation, cold, phosphate falls
+Survival is the same. The state of the circulation decides, and what the team does well.
+? Which patient should not get the slow form? | Slow or fast | g5
++ Potassium 8.1 with a wide QRS and a normal blood pressure || Right. A session removes in 2 hours what the slow form needs a day for.
+- Septic shock on norepinephrine, no urine || Here slow is right.
+- Brain injury with high pressure in the skull || Quick shifts of water would raise it more.
+- Liver failure waiting for a transplant || The brain swells easily there. Slow.
+# Through the circuit
+## Follow the blood | k:fem/5;renal/dialysis/0
+Red side of the catheter, blood pump, citrate goes in, filter, air trap, blue side. Calcium goes into the patient through another line.
+table: Pressure | Normal | Out of range
+row: Before the pump | −50 to −150 mmHg | Below −200: catheter at the wall, kinked, patient too dry
+row: Return | 50 to 150 mmHg | High: kink or clot on the blue side. Near zero: a line is open, look for blood
+row: Across the filter wall | Under 150 to 200 mmHg | Climbs over hours: the filter is closing
+@cell renal/dialysis 1-2 | Two ways through the wall
+~ Match the letters to what the machine does | Words | renal/dialysis/1
+SCUF => Takes off water only
+CVVH => Pushes water through and drags waste along (convection)
+CVVHD => Clean fluid on the other side pulls waste over (diffusion)
+CVVHDF => Both at once
+# The dose
+## What counts is what arrives | g2b;g2
+All fluid that leaves the filter in an hour, divided by the weight.
+num: Goal: 20 to 25 mL per kg and hour, really delivered ; Prescribe 25 to 30, because the machine stands still for scans and changes ; More than 35 does not save more lives
+src: Acute kidney injury, KDIGO 2012 | https://kdigo.org/guidelines/acute-kidney-injury/
+src: Intensity of renal replacement in the ICU (RENAL), 2009 | https://pubmed.ncbi.nlm.nih.gov/19846848/
+? She weighs 80 kg. The machine makes 2,000 mL an hour, but it ran only 14 of the last 24 hours. Did she get enough? | Dose | g6
++ No: about 15 mL per kg and hour arrived || Right. 2,000 × 14 ÷ 24 ÷ 80. The clots cost her more than a third of the treatment.
+- Yes: 25 mL per kg and hour || That is only the order.
+- Too much || More than 35 would be too much.
+- It cannot be said without the creatinine || The dose is a matter of volume and time.
+# Why filters clot
+## Thick blood at the end of the filter | g1b;g1
+Water is taken out along the way, so the blood gets thicker from one end to the other. The part of the plasma water that is taken out is the filtration fraction.
+num: Keep it under 20 to 25%
+how: Raise the blood flow to 150 to 250 mL a minute ; Give replacement fluid before the filter, not after it ; Use more clean fluid on the other side instead of pushing water through ; Fix the catheter first: every stop of the pump is a small clot
+? The access pressure falls to −260 each time she is turned, and the pump stops. What do you do first? | Trouble | k:fem/4
++ Leg straight, look for a kink, turn the catheter a little || Right. Nothing on the machine helps as long as no blood comes.
+- Raise the blood flow || It sucks the vein wall onto the holes.
+- Raise the alarm limit || The alarm is right.
+- Change the filter || The trouble is before the pump.
+! Build a circuit that does not clot | crrt-set | Hands on: the settings
+<p>These are the settings that cost three filters. Change one thing at a time. The numbers under the sliders follow at once.</p>
+# Citrate
+## Take the calcium away, then give it back | g7b;g7
+Blood cannot clot without free calcium. Citrate goes in before the filter and holds the calcium. Most of it leaves with the waste fluid. The rest is burned by the liver and becomes bicarbonate. Calcium is given back into a vein.
+table: Where you measure free calcium | Goal | If not
+row: After the filter | 0.25 to 0.35 mmol/L, some protocols up to 0.5 | Too high: more citrate
+row: In the patient | 1.0 to 1.2 mmol/L (4.0 to 4.8 mg/dL) | Too low: more calcium
+why: Citrate thins only the blood in the circuit. The patient bleeds no more than without it, and filters last longer than with heparin.
+@walk 6 7 8
+## Citrate piles up | g1@renal:citrate;g2@renal:citrate
+A failing liver, or muscle without oxygen in severe shock, cannot burn it. Citrate then holds the calcium of the patient as well.
+- Free calcium falls although you give more and more
+- Total calcium rises, because it counts the bound part too
+- Lactate and acid rise
+num: Total divided by free calcium above 2.5, and climbing: think of it ; Every 6 hours, more often in liver failure
+src: Recognizing citrate accumulation, Critical Care 2026 | https://pubmed.ncbi.nlm.nih.gov/42983500/
+? Total calcium 12 mg/dL (3.0 mmol/L), free calcium 0.92 mmol/L, lactate 8. Calcium drip doubled since this morning. What is it? | Citrate | g5@renal:citrate
++ Citrate piles up: less citrate, more clean fluid || Right. The ratio is 3.3. Lower the blood flow and with it the citrate, raise the dialysate, or change the method.
+- Too little calcium is given: triple the drip || It would pile up as calcium citrate.
+- Too much calcium is given: stop the drip || Free calcium is already too low. Pressure and heart would fail.
+- A lab error || The ratio, the lactate and the rising need fit together.
+~ Match the numbers to the next move | Citrate | g7@renal:citrate
+After the filter 0.6, patient 1.1 => More citrate
+After the filter 0.3, patient 0.85, ratio 2.1 => More calcium
+pH 7.52, bicarbonate 36, ratio 2.0 => Citrate is burned well, too much of it: less citrate, more dialysate
+Free calcium falls, ratio 3.1, lactate 9 => Citrate is not burned: reduce or stop it
+# Every hour
+## What else falls | g9b;g9
+table: | Why | What to do
+row: Temperature | Blood runs outside the body. It also hides fever | Warmer on the return line, look for infection by other signs
+row: Phosphate, potassium, magnesium | They are washed out | Every 6 to 8 hours, replace
+row: Antibiotics | Washed out too: levels too low | Higher dose, ask the pharmacist
+row: Protein | 10 to 20 g lost each day | Up to 2 g per kg of protein in the food
+row: Fluid balance | A small error each hour is liters in a day | Add up in and out every hour
+? On day 4 of CRRT the patient is weak and cannot be weaned from the ventilator. Phosphate 0.9 mg/dL. What does it tell you? | Every hour | g9
++ CRRT washes phosphate out, and weak breathing muscles follow || Right. Replace it, and use fluid that contains phosphate.
+- The dose of CRRT is too low || It would leave phosphate in.
+- She eats too much milk || That raises it.
+- The value does not matter in the ICU || Below 1, muscles, heart and red cells fail.
+# Remember
+## What to take with you | g7p
+- Shock: slow. Deadly potassium: fast.
+- 20 to 25 delivered, not ordered.
+- Filter clots: look at the catheter, blood flow, filtration fraction, then citrate.
+- Ratio above 2.5: citrate piles up.
+- Watch phosphate, temperature, antibiotic doses.
+
+=== skill-pd | Dialysis through the belly | 2 | 30 | renal:pdperi | Dialysis
+goal: Understand how the lining of the belly cleans the blood, do one exchange without germs, and treat a cloudy bag within the hour.
+# How it works
+## A filter you were born with | x:dev/pd;k:pd/4
+The belly is lined with a thin skin, as large as the skin outside, full of small vessels. Fluid with sugar rests on it for hours. Waste moves over, and the sugar pulls water.
+- At home, without needles and without a machine beside the bed all day
+- Slow and gentle: the pressure stays steady, and the rest of the kidney function lasts longer
+@cut k:pd | Through the wall and into the pelvis
++0 tip: Mark the exit while the patient sits and stands, in their own trousers.
++1 err: Used in the first two weeks with a full belly: it leaks
++2 watch: The tip belongs into the lowest point of the pelvis. When it floats up, fluid runs in but not out.
++4 num: 2 to 2.5 L in an adult ; 4 to 6 hours by day, 8 to 10 hours at night
+## Weak or strong bags | k:pd/4;k:pd/3
+table: Sugar | Takes off in 4 hours, about | Use
+row: 1.5% | 200 mL | Dry or normal
+row: 2.5% | 400 mL | Slightly too wet
+row: 4.25% | 700 mL or more | Fluid in the lungs; not every day
+row: Icodextrin 7.5% | Slowly, up to 12 hours | The long night
+warn: With icodextrin some glucose meters read much too high. Insulin given for that number can kill. Use a meter that measures only glucose.
+? He wakes up short of breath, 3 kg heavier. His bags so far: 1.5%. What do you change? | Settings | k:pd/4
++ Stronger bags, and look for what was forgotten: salt, drinks, missed exchanges || Right. More sugar pulls more water.
+- Weaker bags, because of the sugar || They pull less.
+- Longer rest of the 1.5% bag || After some hours the sugar has gone into the blood, and the water comes back.
+- Stop drinking completely || It lasts a day. The dose must fit.
+# One exchange
+## Out, rinse, in | k:pd/5;k:pd/3
+how: Window closed, animals out, mask on ; Wash hands for 30 seconds, dry them ; Bag: date, strength, clear, no leak, warm ; Connect without touching the open end ; Old fluid out first ; Rinse the line from the new bag into the drain bag for 5 seconds ; New fluid in, 10 minutes ; New cap with disinfectant
+why: The rinse carries away germs that fell in while you were connecting. This single step halved the infections.
+! Do one exchange | pd-ex | Hands on: the three clamps
+<p>The old fluid has been in the belly for 5 hours. The bags are connected. Three clamps, one after the other. A wrong one sends air or germs into the belly.</p>
+> Put the exchange in order | Device skill | k:pd/3
+Mask and clean hands
+Check the bag
+Connect
+Drain the old fluid
+Rinse the line for 5 seconds
+Fill
+New cap, look at the old fluid, weigh it
+? The open end of his line touched the table for a second. What does he do? | Infection | g1b
++ Close the clamp, new cap, call the clinic for a new end piece and an antibiotic || Right. Some germs are in already. One dose into the bag now prevents days of pain.
+- Wipe it with alcohol and go on || The germs are inside the hole.
+- Rinse it with fresh fluid into the belly || That is where the germs must not go.
+- Wait and see if the bag turns cloudy || By then the infection is there.
+# The bag is cloudy
+@walk 0 1 2 3 4 5
+## Two of three is enough | g6b;g6
+table: | Sign
+row: 1 | Pain in the belly, or cloudy fluid
+row: 2 | More than 100 white cells per µL, more than half of them neutrophils (after at least 2 hours of rest)
+row: 3 | A germ in the culture
+warn: Do not wait for the culture. Start with the first cloudy bag.
+@walk 6 7
+? The fluid has 1,850 white cells, 88% neutrophils. How does the antibiotic get in? | Infection | g7b
++ Into the dialysis bag, against gram-positive and gram-negative germs || Right. There it reaches the germs in high amounts. Vancomycin or cefazolin plus ceftazidime, or cefepime alone.
+- Through a vein only || Less of it arrives. Only with sepsis is the vein needed as well.
+- As tablets at home || Too weak for a start.
+- Not before the culture is back || Two days of delay cost catheters and lives.
+~ Match the finding to the plan | Infection | g8
+Several gut germs at once => Think of a hole in the bowel: CT and surgeon
+Yeast => Catheter out now
+Fluid still cloudy after 5 days of the right drug => Catheter out, dialysis through the blood
+Red skin and pus at the exit, clear fluid => Swab, tablets, more care at the exit
+src: Peritonitis in peritoneal dialysis, ISPD 2022 | https://pubmed.ncbi.nlm.nih.gov/35264029/
+src: Infections of the catheter and exit site, ISPD 2023 | https://pubmed.ncbi.nlm.nih.gov/37232412/
+## The first call | g3b;g3
+- "Bring the cloudy bag with you."
+- One or two quick exchanges ease the pain. Heparin in the bag stops the threads that block the holes.
+- With each course of antibiotics: nystatin by mouth against yeast.
+- Potassium is often low in these patients. Low potassium lets more germs through the bowel wall.
+# It does not run
+## In well, out badly | k:pd/5;x:dev/pd
+The most common reason sits next to the catheter: a full bowel.
+how: Ask when the last stool was ; Turn over, sit, stand up ; Look for kinks and closed clamps ; Laxative ; X-ray: where is the tip ; White threads: heparin into the bag
+~ Match the trouble to its reason | Trouble | k:pd/2
+In well, out badly, no stool for 4 days => The bowel pushes on the catheter
+In and out both slow, white threads => Fibrin in the holes
+Short of breath, fluid only on the right side of the chest => A gap in the diaphragm: stop, use the blood way
+Swelling of the scrotum => A hernia or a leak
+? 2 L went in, only 700 mL came out, twice in a row. He feels full. What do you do before the X-ray? | Trouble | k:pd/5
++ Change position, look for kinks, treat constipation || Right. It solves most cases within a day.
+- Put in another 2 L to push it free || The pressure rises, he cannot breathe, and a hernia can open.
+- Pull on the catheter || It tears the cuff loose.
+- Remove the catheter || The last step, not the first.
+@walk 8
+# Remember
+## What to take with you | k:pd/4
+- Out, rinse, in.
+- Cloudy means infection until proven otherwise: sample, then antibiotic into the bag.
+- Not clear after 5 days, or yeast: catheter out.
+- Runs in, not out: think of the bowel.
+- Sugar pulls water. Watch weight, not only blood pressure.

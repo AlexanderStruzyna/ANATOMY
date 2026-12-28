@@ -26,8 +26,12 @@ window.GuideDrive = (() => {
 .gd.g-do [data-gs]{width:42%!important;right:auto!important;height:100%!important}.gd.g-do :is(#cwpan,#vstp,#cvpan){display:none!important}
 .gd [data-gp] .rsz,.gd #defib .dfrow:has(.wave),.gd #defib:not(.pacing) .dfpace,.gd #defib.pacing .dfside>.dfrow{display:none!important}.gd #defib .dfb{min-height:40px}
 .gd #ntw:is(.hx,.hr)>:is(.nth,.ntt,.ntrz),.gd #ntw:is(.hx,.hr) :is(.ntcase,.drs),.gd #ntw.hx .ntbd,.gd #ntw.hr #ntslot,.gd #ntw.hx label:has(#evdbed),.gd #ntw.hx #evdbox button:not(#evdopen){display:none!important}
+.gd.g-do aside[data-gp]>:not(.pane.on),.gd.g-do :is(#p-chal>:not(#tgame),#tgame>:is(.note,.chbar,#tstat,#tcat,#tend,#tfloat),#p-dial>:not(.grp:nth-of-type(3)),#p-dial .grp:nth-of-type(3)>:is(summary,#dmode,.small)){display:none!important}
+.gd.g-do aside[data-gp]>.pane.on{display:block!important;flex:1 1 auto!important;height:auto!important;max-height:none!important;overflow:auto!important;padding:10px 12px!important}.gd.g-do #tlist{max-height:none!important}.gd.g-do #tlist .hint{border-color:var(--line,#2a3a44)!important;box-shadow:none!important}
+.gd.g-do.g-two [data-gp]{top:34%!important}.gd.g-do [data-gq]{display:block!important;position:fixed!important;left:auto!important;right:0!important;top:0!important;bottom:auto!important;width:58%!important;height:34%!important;min-height:0!important;max-height:none!important;margin:0!important;border:0!important;border-left:1px solid #22303a!important;border-radius:0!important;z-index:8999!important;background:#05090d!important}.gd.g-do [data-gq] canvas{width:100%!important;height:100%!important}.gd.g-do [data-gq] button{display:none!important}
+.gd :is(.dvCap,#dbCap) button,.gd #dins,.gd #dvChip{display:none!important}.gd :is(.dvCap,#dbCap).on{pointer-events:none}
 .gd.g-do .g-lit{outline:3px solid #ffd24a!important;outline-offset:3px!important;animation:glit 1.2s ease-in-out infinite}@keyframes glit{50%{outline-color:#ffd24a55}}
-@media(max-width:640px){.gd.g-do [data-gp]{left:0!important;width:100%!important;top:30%!important;border-left:0!important;border-top:1px solid #22303a!important}.gd.g-do [data-gs]{width:100%!important;height:30%!important}}
+@media(max-width:640px){.gd.g-do [data-gp]{left:0!important;width:100%!important;top:30%!important;border-left:0!important;border-top:1px solid #22303a!important}.gd.g-do [data-gs]{width:100%!important;height:30%!important}.gd.g-do.g-two [data-gp]{top:30%!important}.gd.g-do [data-gq]{width:100%!important;height:30%!important;border:0!important}}
 .gd.g-pic{--g3:0px!important}.gd.g-pic [data-gs]{visibility:hidden!important}.gd.g-pic :is(#w3lay,#walay){display:none!important}`;
   const chainOf = d => [...d.querySelectorAll('[data-gc]'), d.body];
   function isolate(d, stage, over) {
@@ -36,8 +40,8 @@ window.GuideDrive = (() => {
     R.classList.add('gd');
     for (let e = stage.parentElement; e && e !== R; e = e.parentElement) chain.push(e);
     const tidy = () => {
-      for (const p of chain) for (const c of p.children) if (c !== stage && !chain.includes(c) && !c.matches(KEEP) && !c.hasAttribute('data-gh') && !c.hasAttribute('data-gp')) c.setAttribute('data-gh', '');
-      for (const c of stage.children) if (!c.matches('canvas,' + over.stage) && !c.querySelector(':scope>canvas:only-child') && !c.hasAttribute('data-gh')) c.setAttribute('data-gh', '');
+      for (const p of chain) for (const c of p.children) if (c !== stage && !chain.includes(c) && !c.matches(KEEP) && !c.hasAttribute('data-gh') && !c.hasAttribute('data-gp') && !c.hasAttribute('data-gq')) c.setAttribute('data-gh', '');
+      for (const c of stage.children) if (!c.matches('canvas,.dvLab,.dvCap,#dbLab,#dbCap,' + over.stage) && !c.querySelector(':scope>canvas:only-child') && !c.hasAttribute('data-gh')) c.setAttribute('data-gh', '');
     };
     for (const p of chain) if (p !== d.body) p.setAttribute('data-gc', '');
     stage.setAttribute('data-gs', ''); tidy();
@@ -150,33 +154,34 @@ window.GuideDrive = (() => {
   /** The address a simulator opens a case at. */
   const src = (sim, id) => sim === 'musculoskeletal' ? `../${sim}/#${encodeURIComponent(id)}` : `../${sim}/?case=${encodeURIComponent(id)}`;
 
-  /** Waits for the simulator in the frame, opens the case and returns it as a lesson source. */
+  /** Waits for the simulator in the frame, opens the case and returns it as a lesson source. Without a case it only gives the views of LIVE. */
   async function make(frame, sim, id) {
     const H = HOW[sim], t0 = Date.now(); let w, d;
     for (;;) { w = frame.contentWindow; d = frame.contentDocument; try { if (d?.body && H.ready(w) && (d.querySelector('#stage,div.stage'))) break; } catch { /* still loading */ } if (Date.now() - t0 > 90000) throw Error('slow'); await wait(200); }
     const stage = d.querySelector('#stage') || d.querySelector('div.stage'); isolate(d, stage, { stage: H.stageKeep, css: H.css });
     const R = d.documentElement; R.classList.add('g-3d');
-    const C = await H.open(w, id); C.id = id; C.sim = sim; C.view = H.view || '3D model';
+    const C = id ? await H.open(w, id) : { steps: [] }; C.id = id; C.sim = sim; C.view = H.view || '3D model';
     C.key = w.DDX_DATA?.C?.[id] || ''; C.ddx = w.DDX_DATA?.E?.[C.key] || null;
     const nudge = () => w.dispatchEvent(new w.Event('resize'));
     /** mode: both, 3d or pic. */
     C.show = async (i, mode) => {
-      if (C.hand || C.odd) { C.handsOff(); C.alive(); C.now = null; const turn = C.turn = {}; await H.open(w, id); if (C.turn !== turn || C.hand || C.odd) return; }   // back from a device to the case, as it was
+      if (C.hand || C.odd) { C.handsOff(); C.alive(); C.now = null; const turn = C.turn = {}; await (C.busy = H.open(w, id)); if (C.turn !== turn || C.hand || C.odd) return; }   // back from a device to the case, as it was
       const same = C.now === i; C.now = i; C.mode(mode); if (!same && frame.contentWindow && frame.contentDocument === d) H.go(w, i, C);   // not when the lesson has ended and the frame is empty
     };
     C.mode = mode => { const s = C.steps[C.now ?? 0]; if (mode !== '3d' && s && !s.pic) mode = '3d'; R.classList.toggle('g-3d', mode === '3d'); R.classList.toggle('g-pic', mode === 'pic'); R.style.setProperty('--g3', mode === 'both' ? '56%' : '100%'); nudge(); setTimeout(nudge, 350); };
     C.replay = () => { const i = C.now; if (sim === 'surgery') return H.go(w, i, C); if (w.CaseWalk?.replay && H.go === walk.go) w.CaseWalk.replay(); else H.go(w, i, C); };
     /** A view the simulator can show outside its cases (LIVE in hands.js), such as a drain going in or a heart rhythm. */
-    C.live = async o => { const X = window.LIVE[o.x], turn = C.turn = {}; if (C.hand) C.handsOff(); if (C.odd !== X) { C.alive(); C.now = null; w.CaseWalk?.close?.(); C.odd = X; C.mode('3d'); await X.open?.(w, d); } else C.mode('3d'); if (C.turn === turn) X.go(w, o.n, d); };
+    C.live = async o => { const X = window.LIVE[o.x], turn = C.turn = {}; if (C.hand) C.handsOff(); if (C.odd !== X) { C.alive(); C.now = null; if (id) w.CaseWalk?.close?.(); C.odd = X; C.mode('3d'); await C.busy; await wait(120); await X.open?.(w, d); } else C.mode('3d'); for (let i = 0; i < 14 && C.turn === turn; i++) { try { X.go(w, o.n, d); } catch (e) { if (i > 8) throw e; } await wait(700); if (!X.on || X.on(d)) return; } };   // again when the simulator was still starting
     C.alive = () => { const X = C.odd; C.odd = null; try { X?.shut?.(w, d); } catch { /* closed already */ } };
     /** Hands on: the simulator's own device panel (see hands.js) next to the 3D model, on a patient that answers. */
     C.hands = async X => {
-      if (C.hand) C.handsOff(); C.alive(); C.hand = X; C.turn = null; R.classList.remove('g-pic', 'g-3d'); R.style.setProperty('--g3', '100%'); w.CaseWalk?.close?.(); await X.open(w, d); if (C.hand !== X) return;
+      if (C.hand) C.handsOff(); C.alive(); C.hand = X; C.turn = null; R.classList.remove('g-pic', 'g-3d'); R.style.setProperty('--g3', '100%'); await C.busy; w.CaseWalk?.close?.(); await X.open(w, d); if (C.hand !== X) return;
       const p = await (async () => { for (let i = 0; i < 40; i++) { const e = d.querySelector(X.panel); if (e) return e; await wait(100); } throw Error('no panel'); })();
       for (let e = p; e && e !== d.body; e = e.parentElement) if (e.parentElement === d.body || chainOf(d).includes(e.parentElement)) { e.removeAttribute('data-gh'); e.setAttribute('data-gp', ''); }
+      const q = X.also && d.querySelector(X.also); if (q) { for (let e = q; e && e !== d.body; e = e.parentElement) e.removeAttribute('data-gh'); q.setAttribute('data-gq', ''); } R.classList.toggle('g-two', !!q);   // a second part of the simulator, such as its monitor, above the panel
       R.classList.add('g-do'); nudge(); setTimeout(nudge, 400);
     };
-    C.handsOff = () => { const X = C.hand; C.hand = null; R.classList.remove('g-do'); C.light(null); for (const e of d.querySelectorAll('[data-gp]')) { e.removeAttribute('data-gp'); e.setAttribute('data-gh', ''); } try { X?.shut?.(w, d); } catch { /* the simulator has closed it already */ } };
+    C.handsOff = () => { const X = C.hand; C.hand = null; R.classList.remove('g-do'); C.light(null); for (const e of d.querySelectorAll('[data-gp],[data-gq]')) { e.removeAttribute('data-gp'); e.removeAttribute('data-gq'); e.setAttribute('data-gh', ''); } try { X?.shut?.(w, d); } catch { /* the simulator has closed it already */ } };
     C.light = sel => { d.querySelectorAll('.g-lit').forEach(e => e.classList.remove('g-lit')); if (!sel) return; const e = typeof sel === 'function' ? sel(w, d) : d.querySelector(sel); if (e) { e.classList.add('g-lit'); e.scrollIntoView({ block: 'nearest' }); } };
     C.say = () => C.steps[C.now]?.three || '';
     C.win = w;

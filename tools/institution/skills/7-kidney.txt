@@ -1,0 +1,461 @@
+=== skill-foley | Bladder catheter, straight and curved tip | 1 | 30 | renal:bph | Kidneys and bladder
+goal: Place a bladder catheter without hurting the urethra, know when to stop, and take it out as early as you can.
+# The problem
+@walk 0 1 2 3 4
+? He has passed no urine for 14 hours. What is the first test? | Recognition | g5
++ Ultrasound scan of the bladder at the bedside || Right. It takes a minute, does not hurt, and tells an empty bladder from a full one that cannot empty.
+- Creatinine and potassium || Needed soon after, but they do not tell you where the problem is.
+- A CT scan with contrast || Contrast could hurt kidneys that are already failing, and the answer lies under your hand.
+- A liter of fluid, then wait for urine || With a blocked outlet this only stretches the bladder more.
+# Is it needed?
+## Good reasons, bad reasons | g5b;g5
+table: A catheter is right for | Find another way for
+row: A bladder that cannot empty | A wet bed: pads, a cup on the outside, regular trips to the toilet
+row: Urine measured every hour in shock | A urine sample from someone who can pass urine
+row: Long surgery, or surgery on the bladder | Saving time for the staff
+row: A deep wound at the sacrum that gets wet | "It was already in"
+row: Comfort at the end of life | Water tablets in someone who can walk
+src: Prevention of catheter-associated urinary tract infections, CDC/HICPAC 2009 | https://pubmed.ncbi.nlm.nih.gov/20156062/
+? An 82-year-old woman gets furosemide for heart failure. She can walk to the toilet with help. How do you follow her fluid balance? | Is it needed? | g7
++ Daily weight, and a measuring cup in the toilet || Right. Weight is the better measure anyway, and she keeps her legs and her freedom.
+- A catheter for the first two days || Two days become five. Each day adds to the risk of infection.
+- A catheter only at night || It would have to be placed every evening.
+- No need to follow it at all || Weight, blood pressure and potassium have to be watched when she loses this much fluid.
+# The path
+## See it on the body first | x:dev/foley;k:foley/0
+In a man the catheter travels 18 to 22 cm and turns twice. The first bend is outside the body and goes away when you lift the penis. The second lies under the pubic bone and stays.
+num: Men 14 to 16 French ; Women 12 to 14 French ; Clots 20 to 24 French, three channels ; 3 French = 1 mm across
+@cut k:foley | From the opening to the bladder
++1 how: Clean hands, open the set, sterile gloves ; One hand holds the penis and stays there: it is no longer sterile ; Clean from the opening outward ; 10 mL of lidocaine gel, then wait 3 to 5 minutes
++1 err: No waiting time after the gel: it hurts, the muscle closes, the catheter stops
++3 tip: Do not push against a closed muscle. Hold light, steady pressure and wait. Within a few breaths it opens.
++5 warn: Urine in the tube is not the sign to fill the balloon. Go in up to the fork first.
++5 err: Balloon filled with saline: crystals can block its channel, use sterile water ; Balloon filled against pain or resistance
++6 err: Foreskin left behind the head of the penis ; Bag hung above the bladder ; Tube pulled tight across the thigh
+> Put the steps in order | Device skill | k:foley/1
+Check the reason, ask about earlier trouble and allergies
+Clean, drape, lidocaine gel, wait
+Lift the penis, advance slowly
+Go in to the fork, urine flows
+Fill the balloon with 10 mL of sterile water
+Pull back until it stops, fix to the thigh, foreskin forward
+Write down size, balloon volume and the first amount
+? Urine comes at 18 cm in a man. You feel light resistance when you start to fill the balloon, and it hurts. What now? | Device skill | k:foley/5
++ Empty the balloon, go in to the fork, then fill it again || Right. The balloon was still in the prostate. Pain means the wrong place.
+- Fill it slowly, the pain will pass || The urethra tears. It bleeds now, and a scar narrows it for life.
+- Fill it with only 5 mL || Even half of it tears a channel that is 8 mm wide.
+- Pull back until the pain stops, then fill it || That moves the balloon farther away from the bladder.
+# When it does not pass
+## Where does it stop? | k:foley/2;k:foley/3
+- <b>After 12 to 15 cm, at the bend:</b> lift the penis higher, pull it straight, try again slowly.
+- <b>At 16 to 18 cm, at the muscle:</b> wait. Ask the patient to breathe out or to try to pass urine.
+- <b>Just before the bladder:</b> the prostate. Change to a curved tip.
+warn: Two careful tries. Then stop and call urology. Each forced try makes a false channel deeper.
+## The curved tip | x:dev/coude
+The last centimeters bend upward. They ride over the enlarged middle lobe that catches a straight tip. The marker on the funnel shows where the tip points: it has to look at the belly all the way in.
+tip: In men with a large prostate, take 16 or 18 French with a curved tip at once. A thinner catheter is softer and folds.
+@cut k:coude 4-6 | Over the prostate
+? A man was hit by a car. The pelvis is broken, and a drop of blood stands at the opening of the penis. He needs to pass urine. What do you do? | When not to | g1@renal:bladrup
++ No catheter yet: X-ray of the urethra with contrast first || Right. The urethra may be torn. A catheter can turn a partial tear into a complete one.
+- A thin catheter, very gently || Even a soft tip finds the tear.
+- A curved tip, because it steers better || It steers over a prostate, not around a gap.
+- Wait until he can pass urine alone || The urine leaks into the tissue. He needs the X-ray now, then a tube above the bone if it is torn.
+## In women | g2@reproductive:sui
+The urethra is only 3 to 4 cm long. The hard part is to find it: it opens just above the vagina, sometimes a little inside its front wall. More light, knees apart, or lying on the side with the upper knee pulled up.
+tip: The first catheter went into the vagina? Leave it there as a marker, take a new one and aim above it.
+# Urine flows. What now?
+## Let it run | g6b;g6
+Empty the bladder in one go. Clamping after 500 mL does not prevent bleeding or a fall in blood pressure, and it leaves the kidneys under pressure.
+- A little blood in the first day is common and stops by itself.
+- Write down how much came in the first 15 minutes. Here it was 1.4 L.
+src: Rapid versus gradual bladder decompression, 2017 | https://pubmed.ncbi.nlm.nih.gov/29118535/
+## The flood afterward | g1@renal:postobs;g2@renal:postobs
+Kidneys that were blocked on both sides cannot hold water and salt for a day or two. Part of it is healthy: they get rid of what has piled up.
+num: Watch closely above 200 mL an hour for 2 hours, or 3 L a day ; Weight, sodium and potassium every 6 to 12 hours ; Replace about half of what is lost, by mouth if possible
+? Six hours later he makes 450 mL an hour. Pressure 104/60, pulse 104, sodium 147. What do you do? | Afterward | g5@renal:postobs
++ Give back about half of the hourly loss, and check sodium and potassium again || Right. He is getting dry. Giving back all of it would keep the flood going.
+- Give back every milliliter with saline || The kidneys pass on what you give. The flood has no end.
+- Clamp the catheter for an hour || That blocks the kidneys again.
+- Nothing, a lot of urine is a good sign || A fast pulse and a rising sodium say that he loses too much.
+@walk 7 8
+## The way out | g8
+- Stop what closed the bladder: diphenhydramine and other drugs that dry the mouth, decongestants, opioids. Treat constipation.
+- Tamsulosin or another alpha-blocker for at least 3 days, then take the catheter out in the morning.
+- Scan after he has passed urine. More than about 300 mL left, or pain: talk to urology.
+src: Surgical management of BPH, AUA guideline amended 2023 | https://pubmed.ncbi.nlm.nih.gov/37706750/
+# Every day
+@cell renal/pyelo 0-3 | How germs climb
+## Five habits | k:foley/6
+- Ask every morning: does he still need it? The safest catheter is the one that is out.
+- Never open the connection between catheter and tube.
+- Bag below the bladder, not on the floor. Empty it before it is two thirds full.
+- Fixed to the thigh, without a loop that hangs down.
+- Soap and water once a day. No disinfectant, no routine flushing, no fixed day for a change.
+? The urine in the bag is cloudy and smells. No fever, no pain, clear head. What do you do? | Infection | g9
++ Nothing except asking if the catheter can come out || Right. After a month nearly every catheter grows germs. Without complaints they need no culture and no drug.
+- Urine culture, then antibiotics for 7 days || That treats a finding, not a person. The next germ will resist the drug.
+- Flush the catheter with disinfectant || It opens the system and hurts the bladder.
+- Change the catheter every 3 days || Each change carries germs in again.
+src: Catheter-associated urinary tract infection, IDSA 2009 | https://pubmed.ncbi.nlm.nih.gov/20175247/
+## Fever with a catheter | g1@renal:cauti;g2@renal:cauti
+- Look for another source as well: lungs, lines, wounds, gallbladder.
+- In place for more than 2 weeks: change it first, then take the culture from the new one. Always from the port, never from the bag.
+- Drug for 7 days if the patient gets better quickly, also with germs in the blood.
+src: Complicated urinary tract infection, IDSA 2025: how long to treat | https://pubmed.ncbi.nlm.nih.gov/41419448/
+~ Match the trouble to the next step | Trouble | g4
+No urine, and the scan shows a full bladder => Look for a kink, then flush, then change the catheter
+Urine leaks beside the catheter => Spasm, clots or constipation: not a thicker catheter
+The foreskin is stuck behind a swollen head => Press the swelling out and bring it forward now
+The balloon will not empty => Leave a syringe on it, do not cut, call urology
+# Remember
+## What to take with you | g9b
+- Scan first. A full bladder is found in one minute.
+- Gel, wait, go in to the fork, then fill the balloon.
+- Two tries, then the curved tip or urology.
+- Blood at the opening after an accident: hands off.
+- Every morning: can it come out?
+
+=== skill-cbi | Clots in the bladder: wash out, then irrigate | 2 | 25 | renal:clot | Kidneys and bladder
+goal: Clear a bladder full of clots by hand, run the irrigation by the color, and act at once when nothing comes out.
+# The problem
+@walk 0 1 2 3
+## Why it gets worse by itself | g2b;g2
+Blood that stands still clots. Clots block the holes of the catheter. The bladder stretches, and the stretched vessels bleed more.
+why: The bladder has to be empty to stop bleeding. An empty bladder squeezes its own vessels shut, like the uterus after birth.
+@walk 4 5 6
+? Clots in the tube, a hard and painful lower belly, and no urine for two hours. What comes first? | Recognition | g4
++ Free the bladder of clots by hand || Right. Until the clots are out, nothing else can work.
+- Start fast irrigation || Liters run into a bladder that has no way out.
+- Give a drug against bladder spasm || The spasm comes from the clots.
+- Wait for the hemoglobin || The bladder can tear before the result is back.
+# The right catheter
+## Three channels | x:dev/cbi;k:cbi/5
+One channel drains, one fills the balloon, one lets saline in. The wall between them takes room, so the catheter has to be thick.
+num: 22 to 24 French ; Balloon 30 mL after prostate surgery ; Saline 0.9% in 3-L bags at room temperature
+err: A normal 16 French catheter: clots do not fit through ; A balloon of 10 mL in the hollow left after prostate surgery: it slips down
+@cut k:cbi 3-5 | Past the muscle, past the prostate
+# Wash out by hand
+## With a large syringe | g7p;g7
+how: Stop the irrigation ; 60 mL syringe with a cone tip, sterile saline ; Push 50 mL in, pull it back at once, firmly ; Turn the catheter a little and repeat until no more clots come ; Often 1 to 2 liters are needed
+warn: In but not out? Stop after 100 to 150 mL. Turn the catheter, move it 1 cm, try once more. Then urology.
+why: Pulling matters more than pushing. The clots leave through the syringe.
+> Put the steps in order | Device skill | k:cbi/3
+Stop the inflow
+Pain relief, tell the patient what comes
+Push 50 mL in, pull back firmly
+Repeat until the fluid comes back without clots
+Connect the irrigation and the bag
+Set the drops by the color
+# Then irrigate
+## The color sets the speed | k:cbi/6;x:dev/cbi
+table: Color in the tube | What to do
+row: Dark red, ketchup, clots | Stop, wash out by hand again, call urology
+row: Red like wine | Open the clamp more
+row: Light pink like rosé | Leave it as it is
+row: Clear for several hours | Slow down step by step, then stop
+- Bags hang 60 to 90 cm above the bladder and run by gravity.
+warn: Never use a pump. It keeps pushing when the way out is blocked, and the bladder tears.
+! Set the speed by the color | cbi-run | Hands on: bladder irrigation
+<p>Six hours after prostate surgery. The bag hangs, the clamp is nearly closed. Watch the color, the amount that comes out and the patient.</p>
+? In 4 hours 4,000 mL of saline went in and 4,600 mL came out. How much urine does the patient make? | Numbers | k:cbi/6
++ 150 mL an hour || Right. 600 mL in 4 hours. Always take away what went in.
+- 1,150 mL an hour || That counts the saline as urine.
+- 600 mL an hour || That is the amount for all 4 hours.
+- It cannot be known during irrigation || In and out are both measured. That is why every bag is written down.
+# Nothing comes out
+## This is an emergency | g1@renal:cbiblock;g2@renal:cbiblock
+Saline runs in with 200 to 500 mL an hour. If nothing leaves, the bladder holds a liter more after two to three hours.
+- Pain, urge, a hard lower belly, fluid beside the catheter
+- Pulse and pressure go up. In spinal cord injury the pressure can go up dangerously.
+> No outflow for 40 minutes. Put your moves in order | Trouble | g4@renal:cbiblock
+Close the inflow
+Look for a kink and at the height of the bag
+Feel and scan the bladder
+Flush and pull back by hand
+Irrigate again only when it runs freely
+Call urology if it does not open
+## The salt water problem | blood/osmo/2;g8@renal:cbiblock
+Fluid can be pressed into open veins of the prostate bed. Saline then overloads the heart. Fluid without salt, still used with some instruments, thins the blood.
+watch: Restless, sick, confused, slow pulse, blurred vision within hours after surgery: sodium at once.
+? Two hours after prostate surgery with a salt-free fluid he is confused. Pulse 48, sodium 116. What is it? | Trouble | blood/osmo/3
++ Water has entered the blood and swells the brain || Right. Stop the fluid, give 3% saline if he seizes or is hard to wake.
+- Delirium after the anesthetic || Never settle for that before you know the sodium.
+- A stroke || Possible, but the sodium explains everything here.
+- Blood loss || The pulse would be fast.
+# Look for the source
+@walk 7 8 9
+## Red urine always needs an answer | g1@renal:bladca;g2@renal:bladca
+Visible blood is cancer in up to one of five older adults. A look into the bladder and a CT of the kidneys and ureters follow when it has calmed down.
+warn: "He takes a blood thinner" does not explain it. The drug shows the bleeding, it does not cause the tumor.
+src: Microhematuria, AUA/SUFU guideline update 2025 | https://pubmed.ncbi.nlm.nih.gov/40013563/
+~ Match the finding to what it means | Trouble | g9
+Outflow equals inflow for hours => The patient makes no urine: look at the kidneys and the pressure
+Outflow stops, belly hard => The catheter is blocked: close the inflow
+Bright red and clots in spite of full speed => A vessel bleeds: urology, back to the operating room
+Fluid beside the catheter with cramps => Bladder spasm, often from a small clot
+? He is on apixaban and has had red urine twice. It is clear now. What follows? | Look for the source | g1@renal:bladca
++ A look into the bladder and pictures of the upper tract || Right. The same as for someone without the drug.
+- Stop apixaban and see if it comes back || It may stay away while the tumor grows.
+- Urine culture and antibiotics || Without complaints of infection this only costs weeks.
+- Nothing, it is a known side effect || It is a warning that came early thanks to the drug.
+# Remember
+## What to take with you | g9b
+- Clots out by hand first, then irrigation.
+- Rosé is the goal. Gravity, never a pump.
+- No outflow: close the inflow before anything else.
+- Urine = out minus in.
+- Red urine always needs a look inside.
+
+=== skill-spc | Catheter through the belly wall (suprapubic) | 2 | 25 | renal:spcfall | Kidneys and bladder
+goal: Know who needs a tube above the pubic bone, follow it in, and save the track when it falls out.
+# Why above the bone?
+## When the lower way is closed | x:dev/spc;g1@renal:bladrup
+- Torn urethra after a broken pelvis
+- A scar that no catheter passes
+- Years with a catheter: the urethra stays whole, sitting and sex are easier
+- An infected prostate that must not be touched
+table: | Through the urethra | Through the belly wall
+row: Placed by | Anyone trained, at the bedside | Urology, with ultrasound
+row: Pain while sitting | Common | Rare
+row: Harm to the urethra | Grows with the years | None
+row: Infection | Same in the long run | Same in the long run
+row: Main danger | False channel | Bowel injury
+src: Suprapubic catheters, British Association of Urological Surgeons 2020 | https://pubmed.ncbi.nlm.nih.gov/32463982/
+? For whom is this tube the better choice from the start? | Who needs one | g2@renal:bladrup
++ A man with a broken pelvis and a torn urethra || Right. It drains the bladder and leaves the tear alone.
+- A woman who needs one for a two-hour operation || The urethra is short and healthy.
+- A man with a bladder tumor || Tumor cells can be carried into the belly wall.
+- Someone who takes a full dose of a blood thinner today || Stop and reverse first, or use the lower way.
+# Step by step
+@cut k:spc | Into a full bladder
++0 how: Fill the bladder, at least 300 mL ; Ultrasound: where is the bladder, is there bowel in front ; Bed tipped head down so that the bowel moves away
++0 warn: No full bladder on the picture, no puncture.
++1 err: Too far up: the needle meets the fold of the belly lining and bowel ; Straight down into the pubic bone
++3 why: The balloon must be in the bladder, not in the track. Urine has to run before it is filled.
++4 watch: Pain in the belly, fever or stool-colored fluid in the first two days: bowel injury until proven otherwise.
+? The scan shows only 120 mL. There is a scar from an earlier operation on the lower belly. What now? | Placement | k:spc/0
++ Wait or fill the bladder, then ultrasound guidance or an open operation || Right. Scars hold bowel in front of the bladder.
+- Go in 2 cm higher than usual || There the bowel is even closer.
+- Use a thinner needle || A thin hole in the bowel leaks as well.
+- Aim toward the pubic bone || The bladder hides behind it when it is empty.
+# It fell out
+@walk 0 1 2 3 4
+## The clock is running | g2b;g2
+The channel is a scar without a skeleton. It starts to shrink within minutes and can be closed after an hour or a few.
+@walk 5 6
+> Put the rescue in order | Device skill | g6
+Is the old catheter complete, balloon and tip?
+Clean the opening, lidocaine gel
+Same size, or one or two sizes smaller, into the same track
+Go in as deep as the old one, wait for urine
+Only then 10 mL of sterile water into the balloon
+Pull back gently, fix it to the belly
+? It will not go in, 90 minutes after the accident. He has a full bladder. What now? | Trouble | g5
++ A catheter through the urethra if it is open, and urology for the track || Right. First the bladder has to be emptied, then the track is opened again over a wire.
+- Push harder with a stiff metal guide || It makes a new channel, perhaps through the bowel.
+- Wait until morning, he does not feel pain || In spinal cord disease missing pain is no comfort. The pressure harms the kidneys.
+- Puncture the bladder at the bedside with the largest needle you have || Only as a last step with ultrasound, by someone who does this.
+## A new track is different | k:spc/2
+In the first 4 weeks there is no firm channel yet. A catheter pushed in blindly can end between the bladder and the belly wall, or in the belly.
+warn: Fell out in the first month: cover it, call urology, do not try it yourself.
+# Life with the tube
+## Good habits | k:spc/4
+- Change every 6 to 12 weeks, sooner if it blocks.
+- Fixed to the belly with a loop, so that a pull does not reach the balloon.
+- Drink enough for light yellow urine. Stones and crusts grow in dark urine.
+- A spare set travels with the patient, with size and balloon volume on a card.
+~ Match the trouble to its reason | Trouble | g3
+Stool-colored fluid or a hard belly => Bowel was hit
+Urine at the skin, none in the bag => Blocked or bent catheter
+A ring of moist red tissue => Harmless scar tissue: keep dry
+Blocks every two weeks => Crusts from germs that split urea, or a stone
+## A full bladder can be deadly: spinal cord injury | g1@renal:dysref;g2@renal:dysref
+With an injury at T6 or above, a full bladder sets off a storm in the nerves below. The vessels close, the pressure shoots up. The brain cannot send its answer past the injury, it can only slow the pulse.
+- Pounding headache, sweat and red skin above the injury, pale and cold below
+num: 20 to 40 mmHg above the usual pressure is enough for the diagnosis: many of these patients live with 90 to 110
+how: Sit up, legs down ; Loosen everything tight ; Unblock or change the catheter, with lidocaine gel ; Pressure every 2 to 5 minutes ; Still 150 or more: nitroglycerin paste, which can be wiped off (not after sildenafil or tadalafil)
+src: Evaluation and management of autonomic dysreflexia, PVA 2020 | https://pubmed.ncbi.nlm.nih.gov/34270391/
+? A man with a spinal cord injury at C6 has a pounding headache. Pressure 188/104, usually 100/60. Pulse 52. What first? | Trouble | g3@renal:dysref
++ Sit him up and check the catheter || Right. The full bladder is the cause in most cases. Once it runs, the pressure falls within minutes.
+- Labetalol through a vein || The pressure falls when the cause is gone. With this drug it then falls much too far, and the pulse is already slow.
+- CT of the head || The headache comes from the pressure. Minutes count.
+- Lay him flat and raise the legs || It pushes even more pressure to the head.
+# Remember
+## What to take with you | g7
+- Full bladder on ultrasound, or no puncture.
+- Out of an old track: a tube back in within the hour.
+- Out of a new track: urology.
+- Balloon only when urine runs.
+- Headache with a cord injury at T6 or above: sit up, unblock.
+
+=== skill-neph | Drain into a blocked kidney through the back | 3 | 30 | renal:infstone | Kidneys and bladder
+goal: Recognize pus under pressure in a blocked kidney, choose between a stent and a nephrostomy, and look after the tube.
+# The problem
+@walk 0 1 2 3 4 5
+? What makes this an emergency? | Recognition | g1b
++ Infection behind a blocked ureter || Right. Pus under pressure is pushed into the blood, and antibiotics hardly reach it.
+- The size of the stone || An 8 mm stone without fever can wait for days.
+- Blood in the urine || Nearly every stone bleeds a little.
+- The pain || Pain alone is treated with ketorolac and patience.
+# The first hour
+@walk 6 7 9 10
+## Two ways to open it | x:dev/nephR;x:dev/stentR
+table: | Tube through the back | Stent from below
+row: Placed by | Radiology, X-ray and ultrasound | Urology, through the bladder
+row: Sleep | Local anesthetic, light sedation | Usually general anesthesia
+row: Better when | Too sick for anesthesia, stone cannot be passed, transplant | Blood does not clot, very large body, pregnancy with a dilated kidney is possible both ways
+row: Shows pus and output | Yes, hour by hour | No, it mixes in the bladder
+Both work equally well. The faster one is the better one.
+src: Surgical management of kidney and ureteral stones, AUA 2026 | https://pubmed.ncbi.nlm.nih.gov/41263323/
+src: Late drainage of infected, blocked kidneys and death, 2020 | https://pubmed.ncbi.nlm.nih.gov/32501124/
+? Antibiotics are running. The stone is still there. When do you drain? | Timing | g8b
++ As soon as the team can, day or night || Right. Every hour of delay costs lives. The drugs only work after the pressure is off.
+- After 48 hours if the fever stays || The fever will stay, because the pus stays.
+- When the urine culture is back || It takes a day or two and does not change the need to drain.
+- After the stone has been broken with shock waves || Never during infection: it floods the blood with germs.
+@walk 8
+# Step by step
+@cut k:nephR | From the back into the kidney
++0 how: INR 1.5 or less, platelets above 50,000 ; Antibiotic already running ; Lying on the belly or on the side, with someone who watches the breathing
++0 why: A strip along the back edge of the kidney has few large vessels, because the front and the back branch of the artery meet there. The needle aims for it.
++1 err: Straight into the wide middle of the kidney: large vessels lie there ; Above the 12th rib: the lung ; Too far to the side: the colon
++2 tip: Take a sample for culture before contrast goes in. This urine tells you more than the urine in the bladder.
++3 warn: Only a little contrast. Filling a kidney full of pus pushes germs into the blood.
++4 err: Curl not locked: the tube slides out with the first turn in bed
++5 watch: Chills and falling pressure within the first hours are common after draining pus. Fluids and norepinephrine should be ready before you start.
+src: Bleeding risk in procedures guided by imaging, SIR 2019 | https://pubmed.ncbi.nlm.nih.gov/31229333/
+> Put the steps in order | Device skill | k:nephR/1
+Cultures, antibiotic, clotting
+On the belly, ultrasound of the kidney
+Needle through the back edge into a lower calyx
+Urine comes, sample for culture
+Wire down, needle out
+Widen the track
+Tube over the wire, curl it, lock it
+Fix it, bag on, write down the first amount
+# Looking after the tube
+## What is normal, what is not | k:nephR/5;x:dev/nephR
+table: You see | It means
+row: Pink urine for a day or two | Normal
+row: Bright red blood, clots, falling pressure | A vessel in the kidney is hurt: CT, radiology
+row: No urine, flank pain | Kinked, blocked or moved
+row: Urine at the skin | Blocked, or the holes are outside the kidney
+- Its own bag, its own column in the chart. Do not add it to the bladder urine.
+- Change every 8 to 12 weeks.
+how: To flush, only when ordered: 5 to 10 mL of sterile saline, slowly, by hand ; Let it run back by itself, do not pull
+why: The hollow of a normal kidney holds only 5 to 10 mL. More than that pushes germs into the blood.
+src: Nephrostomy tubes in the emergency department, 2021 | https://pubmed.ncbi.nlm.nih.gov/34592566/
+? The tube has given nothing for 4 hours. The flank hurts. What first? | Trouble | k:nephR/4
++ Follow the tube from the skin to the bag, then flush 5 mL gently || Right. A kink under the back is the most common cause. If that fails: X-ray with contrast through the tube.
+- Flush 50 mL with force || It bursts the hollow or washes germs into the blood.
+- Pull the tube back 2 cm || Then the curl hangs outside the kidney.
+- Wait, the kidney makes less at night || A kidney makes urine all night. Pain means that it is under pressure.
+? The tube comes out while the patient turns in bed, 5 days after placement. What do you do? | Trouble | k:nephR/3
++ Dry dressing, call radiology at once || Right. The track is still open for some hours. A wire can find it again.
+- Push the tube back in || It is not sterile, and it goes anywhere but into the kidney.
+- Wait and see if urine leaks || By then the track is closed and needs a new puncture.
+- Take out the stitches and send the patient home || The kidney is blocked again.
+~ Match the finding to the danger | Trouble | g13
+Short of breath after a high puncture => Air or fluid around the lung
+Stool-colored drainage => The colon was passed
+Dark red urine 10 days later, comes and goes => A weak spot on an artery in the kidney: it can burst
+6 liters of urine on the first day => Flood after the blockage: salt, potassium, fluid
+# What comes next
+@walk 11 12 13
+## The stone stays for now | g12b;g12
+The stone is removed when the infection has been treated and the patient has recovered, usually after 1 to 2 weeks or more. Until then the tube keeps the kidney dry.
+? Three days later the fever is gone. The patient asks when the stone comes out. | What comes next | g12
++ After the antibiotic course, in a planned procedure || Right. The tube stays in until then.
+- Today, because the fever is gone || Germs still sit in and around the stone.
+- Never, it will pass || 8 mm in the upper ureter rarely passes.
+- As soon as the tube falls out || It must not fall out.
+# Remember
+## What to take with you | g13b
+- Fever and a blocked kidney: drain tonight.
+- Stent or tube through the back: the faster one.
+- Expect chills after the first pus.
+- Flush little, never pull.
+- Tube out: radiology within hours.
+
+=== skill-stent | Stent in the ureter | 2 | 25 | renal:stentforgot | Kidneys and bladder
+goal: Follow a double-J stent past a stone, tell normal complaints from dangerous ones, and never lose track of a stent.
+# What it does
+## A straw past the stone | x:dev/stentR;g1@renal:colic
+A soft tube with a curl at each end. One curl sits in the kidney, the other in the bladder. Urine flows through it and beside it.
+- The stone stays where it is. The pressure is gone.
+- After a while the ureter widens around the stent, and the stone can be reached more easily.
+num: 24 to 28 cm long, 6 French ; Stays days to 3 months, some special ones longer
+# Who needs one?
+## Most stones pass alone | renal/stone/1;renal/stone/0
+table: Size, lower ureter | Passes by itself
+row: Under 5 mm | About 7 of 10 or more
+row: 5 to 10 mm | About half; tamsulosin helps a little
+row: Over 10 mm | Hardly ever
+tip: Wait up to 4 to 6 weeks when pain is controlled, there is no fever and the kidneys work.
+? Which of these patients cannot wait? | Who needs one | renal/stone/2
++ One kidney, a 5 mm stone and no urine since yesterday || Right. Nothing is left to do the work.
+- Two kidneys, a 4 mm stone, pain gone after ketorolac || Drink normally, strain the urine, come back for a picture.
+- Blood in the urine with a 6 mm stone || Blood is normal here.
+- A 3 mm stone found by chance in the kidney || It does not block anything.
+~ Match the patient to the plan | Who needs one | renal/stone/3
+Fever and a blocked kidney => Drain at once: stent or tube through the back
+Pain that no drug controls => Stent or removal of the stone, within a day
+4 mm stone, pain under control => Go home with ketorolac or ibuprofen and a strainer
+12 mm stone in the upper ureter => Planned removal through a scope
+src: Surgical management of kidney and ureteral stones, AUA 2026 | https://pubmed.ncbi.nlm.nih.gov/41263323/
+# Step by step
+@cut k:stentR | From the bladder up to the kidney
++0 how: Antibiotic before the scope ; Urine free of infection, unless this is the emergency drain ; Radiation shield, X-ray in the room
++1 err: The wire goes beside the stone through the wall: contrast outside the ureter ; Pushing against resistance
++2 tip: A stent that is too short climbs up, one that is too long pokes the bladder. Body height gives a first guess.
++3 watch: Look for both curls on the X-ray before the scope comes out. A straight end is not in place.
++4 warn: Write the date of removal into the chart now, with a name behind it.
+> Put the steps in order | Device skill | k:stentR/1
+Scope through the urethra into the bladder
+Find the opening of the ureter
+Wire past the stone into the kidney
+Push the stent over the wire
+Pull the wire: both ends curl
+X-ray: a curl in the kidney, a curl in the bladder
+# Living with it
+## It bothers most people | k:stentR/4;x:dev/stentR
+table: Normal, and annoying | Call today
+row: Passing urine often, with urge | Fever or chills
+row: Pink urine after walking | Clots, or no urine
+row: Pull in the flank while passing urine | Strong pain that stays
+row: Burning at the end | The string or the stent comes out
+why: The lower curl rubs on the most sensitive spot of the bladder. When the bladder squeezes, urine runs back up through the stent, and the flank hurts.
+tip: Tamsulosin, a drug against urge, ibuprofen if the kidneys allow it, and enough to drink.
+? Two days after the stent he passes urine every hour, slightly pink, with a pull in the flank each time. No fever. What do you tell him? | Living with it | k:stentR/4
++ This comes from the stent; tamsulosin helps, and here is what to call for || Right. Name the warning signs: fever, clots, no urine, strong pain.
+- The stent has moved and must come out || Everything he tells fits a stent in the right place.
+- He has an infection and needs an antibiotic || Without fever the complaints come from the curl. The urine test is always abnormal with a stent.
+- He should drink less so that he has to go less often || Dark urine builds crusts.
+# Forgotten
+@walk 0 1 2 3 4 5
+## Stone grows on the stent | g2b;g2
+Germs form a film on the surface. Salts from the urine settle on it. After 3 months the first crusts can be seen, after a year many stents are blocked, and both curls may sit in stones.
+@walk 6 7 8
+? The stent has been in for 14 months. Both curls are covered with stone. The team suggests pulling it out in the office. What do you say? | Forgotten | g4
++ No: treat the infection, drain the kidney, then remove it in stages || Right. Pulling can tear the ureter off.
+- Yes, with extra lidocaine gel || Pain is not the problem. The curl is a stone now.
+- Yes, but slowly || Slow force breaks the stent or the ureter as well.
+- Leave it, since it still drains a little || It is already destroying the kidney.
+@walk 9 10
+## Make it impossible to forget | g10
+- A list of all stents in the clinic, checked every week
+- The date on the discharge paper, and in the phone of the patient
+- For a few days only: a stent with a string that the patient can pull
+> Put the plan for this kidney in order | Forgotten | g9
+Cultures, then antibiotics
+Tube through the back drains the kidney
+Wait until the infection is gone
+Break the crust on both curls with laser or shock waves
+Take the stent out
+Check how much function is left
+# Remember
+## What to take with you | g10b
+- The stent takes the pressure away, not the stone.
+- Two curls on the X-ray, or it is not in place.
+- Urge, pink urine and a pull in the flank are normal. Fever is not.
+- Every stent has a date and a name.

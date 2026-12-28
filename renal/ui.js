@@ -25,7 +25,7 @@ import {openDemo, DEMOS} from './devdemo.js?v=384';
 import {openCut, hasCut} from './cutaway.js?v=384';
 import {initDevBest, devBest} from './devbest.js?v=527';
 import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=384';
-import './casesmore.js?v=605';
+import './casesmore.js?v=626';
 import './cases3.js?v=605';
 import './cases4.js?v=605'; import './cases5.js?v=605';
 import './tl1.js?v=384';
@@ -332,7 +332,7 @@ export function loadCase(id, opt = {}) {
   if (c.focus && c.level === 'kidney') setTimeout(() => { C.home(); const m = C.findMesh(KEYMESH[c.focus] || c.focus); C.highlight(m && !C.findings().length ? m : null); }, 30);
   else if (c.focus && c.level === 'bladder') setTimeout(() => focusKey(c.focus), 30);
   if (c.cbuilt && (c.level || 'body') === 'body') setTimeout(() => { const all = C.findings(), st = all.filter(o => /stone|clot|mass|tumou?r/i.test(String(o.userData.info && (o.userData.info.n || o.userData.info[0]) || ''))), f = st.length ? st : all; if (f.length) C.frameObjects(f, [0, 0.1, 1], 2.4, 20); }, 1600);   // a built case: bring its stone or clot into view
-  else if (c.focus && c.level === 'body' && !cf) setTimeout(() => focusKey(c.focus), 30);
+  else if (c.focus && c.level === 'body' && !cf && (LV_OF(c.focus) || 'body') === 'body') setTimeout(() => focusKey(c.focus), 30);
   setTimeout(() => { UI.caseFocusLock = false; }, 200);
   if (c.level === 'body') setTimeout(() => caseFrame(c, cf), 60);
   if (c.level === 'nephron' && c.focus) setTimeout(() => { C.view(C.VIEWS.nephron.find(v => v[1] === c.focus) || C.VIEWS.nephron[0]); nephFocus(c); }, 60);
@@ -345,7 +345,7 @@ export function loadCase(id, opt = {}) {
 // body-level case camera: frame the outlined organs and any findings; device cases frame the device
 function caseFrame(c, cf) {
   const f = C.findings(), dev = (c.vis?.dev || []).map(k => C.devMesh(k)).filter(Boolean);
-  if (c.iso === false && dev.length) { C.frameObjects(dev, c.view || [0.2, 0.1, 1], 2.2, 14); return; }
+  if (c.iso === false && dev.length) { const near = c.near && S.byK[c.near]?.mesh; C.frameObjects(near ? [near] : dev, c.view || [0.2, 0.1, 1], near ? 3.2 : 2.2, 14); return; }   // near: this organ, not the bag that hangs from the device
   // a small finding (a stone, a clot): frame it closely so it is what you see; larger findings keep their organ in view
   if (f.length) { const fb = new C.THREE.Box3(); for (const o of f) fb.expandByObject(o); if (fb.getSize(new C.THREE.Vector3()).length() < 5) { const x = fb.getCenter(new C.THREE.Vector3()).x;
     C.frameObjects(f, c.view || [x > 0 ? 0.35 : x < 0 ? -0.35 : 0, 0.15, 1], 3.4, 24); C.outline([...(cf?.outline || []), ...f]); return; } }
