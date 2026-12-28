@@ -444,12 +444,8 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
   }
   var pend = [], tm = 0, rowTm = 0;
   function flush() { tm = 0; var p = pend; pend = []; for (var i = 0; i < p.length; i++) if (p[i].isConnected) walk(p[i]); }
-  function rowSoon() { if (!rowTm) rowTm = setTimeout(function () { rowTm = 0; rows(document.body); under(); }, 700); }
-  // overlays that sat under a row that now wraps to two lines (kidney colour key under the level buttons) move down with it
-  var UNDER = [['#lvbar', '#key']];
-  function under() { UNDER.forEach(function (u) { var a = document.querySelector(u[0]), b = document.querySelector(u[1]); if (!a || !b || a.offsetParent !== b.offsetParent || !a.offsetHeight) return;
-    var want = a.offsetTop + a.offsetHeight + 6; if (b.offsetTop < want - 1) b.style.setProperty('top', want + 'px', 'important'); }); }
-  function all() { walk(document.body); rows(document.body); under(); }
+  function rowSoon() { if (!rowTm) rowTm = setTimeout(function () { rowTm = 0; rows(document.body); }, 700); }
+  function all() { walk(document.body); rows(document.body); }
   function start() {
     all();
     new MutationObserver(function (ms) {
@@ -458,7 +454,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
     }).observe(document.body, {childList: true, subtree: true});
     var rz = 0; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(all, 300); });
     // late layout (3D loaded, panels shown): look for sideways rows a few more times
-    [1500, 4000, 9000, 20000].forEach(function (t) { setTimeout(function () { rows(document.body); under(); }, t); });
+    [1500, 4000, 9000, 20000].forEach(function (t) { setTimeout(function () { rows(document.body); }, t); });
   }
   function set(id) { mem = id; try { localStorage.setItem(KEY, id); } catch (e) {} all(); label(); }
   function label() { var b = document.querySelector('#simnav .tsm b'); if (b) b.textContent = 'Aa Text size: ' + step().t; }
@@ -518,17 +514,22 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
       e.classList.toggle('__lbx', hit); if (!hit) kept.push(r);
     });
   }, 250);
-  // the note, color key and clock over the 3D view sit below the button rows instead of under them (rows wrap on small screens)
+  // the note, color key and clock over the 3D view sit below the button rows instead of under them (rows wrap on small screens).
+  // This is the only code that places them: a second routine moving the kidney key made it jump up and down (2026-12-28).
+  var kx = document.createElement('style'); kx.textContent = '#key.__k2{display:grid;grid-template-columns:auto auto;column-gap:12px}'; (document.head || document.documentElement).appendChild(kx);
   setInterval(function () {
     var st = document.getElementById('stage') || (document.getElementById('chip') || {}).parentElement; if (!st || document.hidden) return;
     var S = st.getBoundingClientRect(); if (S.width < 50 || S.bottom < 0 || S.top > innerHeight) return;
-    var bs = [].filter.call(st.querySelectorAll('button,select,#focusbar'), function (b) { return b.offsetParent && !b.closest('#labels,#chip,#key,#clock,#pick,[role=dialog]') && b.getBoundingClientRect().top < S.top + S.height * .5; }).map(function (b) { return b.getBoundingClientRect(); });
+    var bs = [].filter.call(st.querySelectorAll('button,select,#focusbar'), function (b) { return b.offsetParent && !b.closest('#labels,#chip,#key,#clock,#pick,.lvslide,[role=dialog]') && b.getBoundingClientRect().top < S.top + S.height * .5; }).map(function (b) { return b.getBoundingClientRect(); });
     ['clock', 'chip', 'key'].forEach(function (id) {
       var e = document.getElementById(id); if (!e || e.dataset.moved || !st.contains(e) || !e.getClientRects().length || getComputedStyle(e).position !== 'absolute') return;
-      var was = e.style.top; e.style.removeProperty('top'); var r = e.getBoundingClientRect(), t = r.top, h = r.height, go = true;
+      e.style.removeProperty('top'); if (id === 'key') e.classList.remove('__k2'); var r = e.getBoundingClientRect(), t = r.top, h = r.height, go = true;
       if (r.width < 4 || r.top > S.top + S.height * .5) { return; }
-      for (var n = 0; go && n < 8; n++) { go = false; bs.forEach(function (q) { if (r.left < q.right - 1 && r.right > q.left + 1 && t < q.bottom - 1 && t + h > q.top + 1) { t = q.bottom + 5; go = true; } }); }
-      if (t !== r.top && t + h < S.top + S.height * .7) { var v = Math.round(e.offsetTop + t - r.top) + 'px'; e.style.setProperty('top', v, 'important'); bs.push({left: r.left, right: r.right, top: t, bottom: t + h}); } else bs.push(r);
+      var clear = function () { t = r.top; h = r.height; go = true; for (var n = 0; go && n < 8; n++) { go = false; bs.forEach(function (q) { if (r.left < q.right - 1 && r.right > q.left + 1 && t < q.bottom - 1 && t + h > q.top + 1) { t = q.bottom + 5; go = true; } }); } };
+      clear();
+      // a color key too tall for the room left under the buttons uses two columns; it always stays clear of the buttons
+      var max = S.top + S.height * .7; if (id === 'key') { max = Infinity; if (t + h > S.bottom - 6) { e.classList.add('__k2'); r = e.getBoundingClientRect(); clear(); } }
+      if (t !== r.top && t + h < max) { var v = Math.round(e.offsetTop + t - r.top) + 'px'; e.style.setProperty('top', v, 'important'); bs.push({left: r.left, right: r.right, top: t, bottom: t + h}); } else bs.push(r);
     });
   }, 400);
   window.__readable = {set: set, get: get, refresh: all};

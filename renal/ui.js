@@ -60,19 +60,26 @@ C.load(f => { $('#lbar').style.width = Math.round(f * 100) + '%'; }).then(() => 
 // ---------------- levels, views, tools ----------------
 const LVL_ICON = {body:'🧍', kidney:'🫘', lobule:'🔺', nephron:'🔬', bladder:'💧'};
 function buildLevels() {
-  const bar = $('#lvbar');
+  const bar = $('#lvbar'), tab = $('#lvtab');
+  // the level buttons live in a menu that slides out from the left edge, so nothing but one small button covers the 3D view
+  const slide = on => { bar.classList.toggle('open', on); tab.setAttribute('aria-expanded', on); };
+  tab.onclick = () => slide(!bar.classList.contains('open'));
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('#lvbar,#lvtab')) slide(false); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) { slide(false); if (bar.contains(document.activeElement)) tab.focus(); } });
   bar.innerHTML = Object.entries(C.LEVELS).map(([k, n]) => `<button class="btn" data-l="${k}" aria-pressed="${k === S.level}">${LVL_ICON[k]} ${n}</button>`).join('');
-  bar.onclick = e => { const b = e.target.closest('[data-l]'); if (b) C.setLevel(b.dataset.l); };
+  bar.onclick = e => { const b = e.target.closest('[data-l]'); if (b) { if (bar.classList.contains('open')) tab.focus(); slide(false); C.setLevel(b.dataset.l); } };
   // phones: the level buttons sit in their own row above the picture instead of on top of the 3D labels
   const mq = matchMedia('(max-width:640px)'), home = () => { const st = $('#stage'), full = document.body.classList.contains('full');
-    if (mq.matches && !full) { if (bar.parentElement === st) { st.before(bar); bar.classList.add('lvout'); } }
-    else if (bar.parentElement !== st) { st.insertBefore(bar, $('#clock')); bar.classList.remove('lvout'); } };
+    if (mq.matches && !full) { if (bar.parentElement === st) { slide(false); st.before(bar); bar.classList.add('lvout'); bar.classList.remove('lvslide'); } }
+    else if (bar.parentElement !== st) { st.insertBefore(bar, $('#clock')); bar.classList.remove('lvout'); bar.classList.add('lvslide'); }
+    tab.hidden = bar.classList.contains('lvout'); };
   home(); mq.addEventListener ? mq.addEventListener('change', home) : mq.addListener(home);
   new MutationObserver(home).observe(document.body, {attributes: true, attributeFilter: ['class']});
 }
 C.on('focus', () => { if (S.level === 'body') buildTools(); });
 C.on('level', l => {
   $$('#lvbar .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  $('#lvtab').innerHTML = `☰ Views: ${LVL_ICON[l]} ${C.LEVELS[l]}`;
   const v = $('#views'); v.innerHTML = '<span class="lab">View</span>';
   C.VIEWS[l].forEach(w => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = w[0]; b.onclick = () => { stopTravel(); C.view(w); }; v.appendChild(b); });
   buildTools();
