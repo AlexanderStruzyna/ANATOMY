@@ -3,7 +3,7 @@
 // z forward, in cm; the eyes sit at (±3.06, 1.0, 1.6).
 import {THREE, V, col, clamp, lerp, smooth, rng, mat, glass, setPos, tube, ball, many, fbm, needle, aim, pack, tissue, skinM, mesh, eyeball, EYE} from './kit.js?v=600';
 export const FACE_DEF = {maxR: 0, maxL: 0, eth: 0, fro: 0, sph: 0, turb: 0, orb: 0, push: 0, cav: 0, nec: 0, lid: 0, poly: 0, scope: 0, bone: .3, brain: .25, cut: 0, prop: '', out: 0, vir: 0, skin: '#c99a7a'};
-const WIN = [[-2.75, -1.7, 4.0, 1.75], [2.75, -1.7, 4.0, 1.75], [0, 3.7, 5.7, 1.95], [-1.75, .9, 1.3, 1.2], [1.75, .9, 1.3, 1.2], [-6.6, 1.2, -3.2, 4.6], [-3.0, 3.9, 1.6, 2.1], [0, 0, 0, 0]];
+const WIN = [[-2.75, -1.7, 4.0, 1.75], [2.75, -1.7, 4.0, 1.75], [0, 3.7, 5.25, 2.0], [-1.75, .9, 1.3, 1.2], [1.75, .9, 1.3, 1.2], [-6.6, 1.2, -3.2, 4.6], [-3.0, 3.9, 1.6, 2.1], [0, 0, 0, 0]];
 export async function build(onP) {
   const root = new THREE.Group(), add = (n, o, p) => { o.userData.name = n; (p || root).add(o); return o; }, R = rng(5), P = await pack('skull', onP), F = await pack('face', onP), E = EYE;
   // ---- bone with windows

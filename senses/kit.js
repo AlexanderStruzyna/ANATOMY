@@ -84,7 +84,7 @@ float tn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); re
 float tf(vec3 p){ return tn(p) * .55 + tn(p * 2.3 + 7.) * .3 + tn(p * 5.1 + 3.) * .15; }
 vec3 tbump(vec3 sp, vec3 n, float h){ vec3 sx = dFdx(sp), sy = dFdy(sp), r1 = cross(sy, n), r2 = cross(n, sx); float det = dot(sx, r1); vec3 g = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2); return normalize(abs(det) * n - g); }`;
 export function tissue(c, o = {}) {
-  const {mot = .22, tint = '#7a2a22', scale = 1, bump = .35, sss = '#000000', ao = false, fib = null, hook = null, ...rest} = o, m = mat(c, rest);
+  const {mot = .22, tint = '#7a2a22', scale = 1, bump = .35, sss = '#000000', ao = false, fib = null, hook = null, p0 = false, ...rest} = o, m = mat(c, rest);
   const U = m.userData.U = {uTS: {value: scale}, uTM: {value: mot}, uTT: {value: col(tint)}, uTB: {value: bump}, uTR: {value: col(sss)}, uTF: {value: V(...(fib || [0, 0, 0]))}, ...(hook ? hook.uniforms : {})}; m.defines = {...m.defines, ...(ao ? {TAO: 1} : {}), ...(fib ? {TFIB: 1} : {})};
   m.onBeforeCompile = s => { Object.assign(s.uniforms, U);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vTP;\n#ifdef TAO\nattribute float ao; varying float vAo;\n#endif\n#ifdef TP0\nattribute vec3 p0;\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef TP0\nvTP = p0;\n#else\nvTP = position;\n#endif\n#ifdef TAO\nvAo = ao;\n#endif');
@@ -108,20 +108,25 @@ export function tissue(c, o = {}) {
   clearcoatSpecularDirect *= tA; clearcoatSpecularIndirect *= tA * tA;
   #endif`);
   };
-  m.customProgramCacheKey = () => 'tis' + (ao ? 1 : 0) + (fib ? 1 : 0) + (o.p0 ? 1 : 0) + (hook ? hook.key : ''); if (o.p0) { m.defines.TP0 = 1; delete m.p0; } return m;
+  m.customProgramCacheKey = () => 'tis' + (ao ? 1 : 0) + (fib ? 1 : 0) + (o.p0 ? 1 : 0) + (hook ? hook.key : ''); if (p0) m.defines.TP0 = 1; return m;
 }
 export const mesh = (g, m, n) => { const o = new THREE.Mesh(g, m); if (n) o.userData.name = n; return o; };
 // critically damped follower, for motion that settles without a jerk
 export const ease = (cur, to, dt, k = 6) => cur + (to - cur) * (1 - Math.exp(-dt * k));
 // Skin with up to 6 painted patches (redness, bruises, pus): m.spot(i, [x, y, z], radius, color, strength). With `head: 1` it also
 // paints the lips, eyebrows and short scalp hair of the real head (head coordinates, see head()).
+// GLSL that paints lips and eyebrows; expects `p` (head coordinates), `ax` = abs(p.x) and HAIRC (a vec3)
+export const FACEP = `    float lw = 1. - pow(ax / 2.75, 2.), ly = p.y + 5.05 + .1 * ax, lip = step(0., lw) * smoothstep(.0, .12, lw) * (1. - smoothstep(.55 * lw + .12, .8 * lw + .2, ly > 0. ? ly * 1.25 : -ly)) * step(2.6, p.z); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.62, .26, .25) * (.85 + .3 * tn(p * 9.)), lip * .62);
+    float by = 2.95 + .38 * sin(clamp((ax - .9) / 4.3, 0., 1.) * 3.1416) - .1 * max(0., ax - 3.6), bw = .34 * smoothstep(.8, 1.5, ax) * (1. - smoothstep(4.4, 5.3, ax)); float brow = (1. - smoothstep(bw * .5, bw, abs(p.y - by))) * step(.001, bw) * step(1.5, p.z) * smoothstep(.3, .55, tn(vec3(p.x * 16. + p.y * 9., p.y * 4., p.z * 3.)));
+    diffuseColor.rgb = mix(diffuseColor.rgb, HAIRC * (.55 + .9 * tn(vec3(p.x * 9., p.y * 2.2, p.z * 9.))), brow * .9);
+`;
 export function skinM(c, o = {}) {
   const S = Array.from({length: 6}, () => new THREE.Vector4(0, 0, 0, 1)), K = Array.from({length: 6}, () => new THREE.Vector4(1, 0, 0, 0)), {head: hd = 0, ...rest} = o, uHd = {value: new THREE.Vector4(.1, .065, .045, hd ? 1 : 0)};
-  const m = tissue(c, {mot: .14, tint: '#b0604f', scale: .9, bump: .22, sss: '#55180e', roughness: .6, clearcoat: .06, ao: true, ...rest, hook: {key: 'sk' + hd, uniforms: {uSp: {value: S}, uSk: {value: K}, uHd}, pars: 'uniform vec4 uSp[6], uSk[6], uHd;', color: `${hd ? `{ vec3 p = vTP; float ax = abs(p.x);
-    float lw = 1. - pow(ax / 2.75, 2.), ly = p.y + 5.05 + .1 * ax, lip = step(0., lw) * smoothstep(.0, .12, lw) * (1. - smoothstep(.55 * lw + .12, .8 * lw + .2, ly > 0. ? ly * 1.25 : -ly)) * step(2.6, p.z); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.62, .26, .25) * (.85 + .3 * tn(p * 9.)), lip * .62);
-    float by = 2.95 + .38 * sin(clamp((ax - .9) / 4.3, 0., 1.) * 3.1416) - .1 * max(0., ax - 3.6), bw = .34 * smoothstep(.8, 1.5, ax) * (1. - smoothstep(4.4, 5.3, ax)); float brow = (1. - smoothstep(bw * .5, bw, abs(p.y - by))) * step(.001, bw) * step(1.5, p.z) * smoothstep(.3, .55, tn(vec3(p.x * 16. + p.y * 9., p.y * 4., p.z * 3.)));
+  const m = tissue(c, {mot: .14, tint: '#b0604f', scale: .9, bump: .22, sss: '#55180e', roughness: .6, clearcoat: .06, ao: true, ...rest, hook: {key: 'sk' + hd, uniforms: {uSp: {value: S}, uSk: {value: K}, uHd}, pars: 'uniform vec4 uSp[6], uSk[6], uHd;\n#define HAIRC uHd.rgb\n', color: `${hd ? `{ vec3 p = vTP; float ax = abs(p.x);
+${FACEP}
     float hl = 8.4 - smoothstep(4.6, 1.2, p.z) * 4.4 - smoothstep(-3., -10., p.z) * 6.5 + (tn(p * 1.6) - .5) * .5; float ear = 1. - smoothstep(1.6, 2.6, distance(p, vec3(-7.6 * sign(p.x) * -1., 1.2, -1.4)) * .55); float hair = smoothstep(hl, hl + .5, p.y) * (1. - ear) * uHd.w;
-    vec3 hc = uHd.rgb * (.55 + .9 * tn(vec3(p.x * 9., p.y * 2.2, p.z * 9.))); diffuseColor.rgb = mix(diffuseColor.rgb, hc, max(brow * .9 * step(.5, uHd.w + .6), hair * .94)); }` : ''}
+    vec3 hc = uHd.rgb * (.55 + .9 * tn(vec3(p.x * 9., p.y * 2.2, p.z * 9.))); diffuseColor.rgb = mix(diffuseColor.rgb, hc, hair * .94); }` : ''}
+  if (!gl_FrontFacing) diffuseColor.rgb = vec3(.74, .33, .31) * (.8 + .4 * tH);
   for (int i = 0; i < 6; i++) { if (uSk[i].a > 0.) { float d = distance(vTP, uSp[i].xyz) / uSp[i].w + (tH - .5) * .45; diffuseColor.rgb = mix(diffuseColor.rgb, uSk[i].rgb, uSk[i].a * (1. - smoothstep(.4, 1., d))); } }`}});
   m.spot = (i, p, r, c2, a) => { S[i].set(p[0], p[1], p[2], r); const q = col(c2); K[i].set(q.r, q.g, q.b, a); }; m.hair = (c2, on = 1) => { const q = col(c2); uHd.value.set(q.r, q.g, q.b, on); }; return m;
 }
