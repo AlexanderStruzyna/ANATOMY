@@ -1,4 +1,4 @@
-/* Home page Settings (in the footer): app icon choice (Brain / Heart), and in the app Manage subscription / Restore purchases. Kept simple so more settings can be added later.
+/* Home page ⚙️ Settings: app icon choice (Brain / Heart), and in the app Manage subscription / Restore purchases. Kept simple so more settings can be added later.
    In the iOS app, the native side should handle the message and call
    UIApplication.shared.setAlternateIconName(name == "brain" ? nil : "Heart").
    Supported bridges: window.webkit.messageHandlers.setAppIcon (WKWebView) or Capacitor Plugins.AppIcon. */
@@ -10,17 +10,18 @@
     {id: 'light', n: 'Light', d: 'Same anatomy, drawn less often and a little softer while it moves. Sharp when still.'}];
   function gfx() { var v = null; try { v = localStorage.getItem('anat.gfx'); } catch (e) {} return v === 'full' || v === 'light' ? v : 'auto'; }
   var st = document.createElement('style');
-  st.textContent = '#setbg{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}' +
-    '#setbox{width:min(460px,100%);max-height:100%;overflow:auto;background:#fff;color:#14181c;border-radius:8px;padding:22px}' +
-    '#setbox h2{margin:0 0 18px;font-size:22px;letter-spacing:-.015em;font-weight:600;display:flex;justify-content:space-between;align-items:center}' +
-    '#setbox h2 button{background:none;border:0;color:#14181c;font-size:28px;line-height:1;cursor:pointer;width:44px;height:44px;margin:-8px -10px -8px 0}' +
-    '#setbox h3{margin:26px 0 10px;font-size:17px;font-weight:600}#setbox h2+h3{margin-top:0}' +
-    '#setbox p{margin:10px 0 0;font-size:15px;color:#4d5861}#setbox p:empty{display:none}#setbox p a{color:#14181c}' +
-    '.icrow{display:flex;flex-wrap:wrap;gap:10px}#setbox .icopt{flex:1 1 90px;background:#fff;border:1.5px solid #76828c;border-radius:6px;min-height:46px;padding:10px 6px;text-align:center;cursor:pointer;color:#14181c;font-size:16px;font-weight:600}' +
-    '#setbox .icopt:hover{background:#eef1f2}.icopt img{width:76px;height:76px;border-radius:17px;display:block;margin:4px auto 8px}#setbox .icopt[aria-pressed="true"]{border-color:#14181c;background:#14181c;color:#fff}';
+  st.textContent = '#gearbtn{width:32px;height:32px;padding:0;border-radius:50%;background:#121212;border:1px solid #5c5c5c;color:#fff;font-size:15px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}#gearbtn:hover{background:#262626}' +
+    '#setbg{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}' +
+    '#setbox{width:min(420px,100%);background:#121212;border:1px solid #383838;border-radius:16px;padding:18px 18px 16px;color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.6)}' +
+    '#setbox h2{margin:0 0 14px;font-size:20px;display:flex;justify-content:space-between;align-items:center}' +
+    '#setbox h2 button{background:none;border:0;color:#b8b8b8;font-size:24px;cursor:pointer;padding:0 4px}' +
+    '#setbox h3{margin:0 0 10px;font-size:14px;color:#b8b8b8;font-weight:600;text-transform:uppercase;letter-spacing:.04em}' +
+    '.icrow{display:flex;gap:14px}.icopt{flex:1;background:#121212;border:2px solid #383838;border-radius:14px;padding:12px;text-align:center;cursor:pointer;color:#fff;font:600 15px system-ui,-apple-system,sans-serif}' +
+    '.icopt img{width:84px;height:84px;border-radius:19px;display:block;margin:0 auto 8px}.icopt[aria-pressed="true"]{border-color:#fff;background:#262626}' +
+    '#icnote{margin:12px 0 0;font-size:13px;color:#a3a3a3;min-height:1em}';
   document.head.appendChild(st);
-  var g = document.createElement('button'); g.id = 'gearbtn'; g.type = 'button'; g.textContent = 'Settings';
-  var lg = document.getElementById('legal'); (lg || document.body).appendChild(g);
+  var g = document.createElement('button'); g.id = 'gearbtn'; g.textContent = '⚙️'; g.setAttribute('aria-label', 'Settings'); g.title = 'Settings';
+  var lg = document.getElementById('legal'); if (lg) lg.insertBefore(g, lg.firstChild); else { g.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:55'; document.body.appendChild(g); }
   function cur() { try { return localStorage.getItem(KEY) || 'brain'; } catch (e) { return 'brain'; } }
   function setIcon(id) {
     try { localStorage.setItem(KEY, id); } catch (e) {}
@@ -36,19 +37,18 @@
       '<h3>App icon</h3><div class="icrow">' + ICONS.map(function (i) {
         return '<button class="icopt" data-id="' + i.id + '" aria-pressed="' + (cur() === i.id) + '"><img src="app-icons/' + i.id + '-180.png" alt="">' + i.n + '</button>';
       }).join('') + '</div><p id="icnote"></p>' +
-      (sub() ? '<h3>Subscription</h3><div class="icrow"><button class="icopt subbtn" data-act="manage">Manage subscription</button><button class="icopt subbtn" data-act="restore">Restore purchases</button></div>' +
-        '<p id="subnote">Change plan or cancel at least 24 hours before renewal. <a href="terms.html">Terms of use</a> · <a href="privacy.html">Privacy policy</a></p>' : '') +
-      '<h3>3D graphics</h3><div class="icrow">' + GFX.map(function (i) { return '<button class="icopt" data-gfx="' + i.id + '" aria-pressed="' + (gfx() === i.id) + '">' + i.n + '</button>'; }).join('') + '</div><p id="gfxnote">' + GFX.filter(function (i) { return i.id === gfx(); })[0].d + '</p>' +
+      (sub() ? '<h3 style="margin-top:18px">Subscription</h3><div class="icrow"><button class="icopt subbtn" data-act="manage">Manage subscription</button><button class="icopt subbtn" data-act="restore">Restore purchases</button></div>' +
+        '<p id="subnote" style="margin:10px 0 0;font-size:13px;color:#a3a3a3">Change plan or cancel at least 24 hours before renewal. <a href="terms.html" style="color:#fff">Terms of use</a> · <a href="privacy.html" style="color:#fff">Privacy policy</a></p>' : '') +
+      '<h3 style="margin-top:18px">3D graphics</h3><div class="icrow">' + GFX.map(function (i) { return '<button class="icopt" data-gfx="' + i.id + '" aria-pressed="' + (gfx() === i.id) + '">' + i.n + '</button>'; }).join('') + '</div><p id="gfxnote" style="margin:10px 0 0;font-size:13px;color:#a3a3a3">' + GFX.filter(function (i) { return i.id === gfx(); })[0].d + '</p>' +
       '</div>';
     document.body.appendChild(bg);
     bg.querySelectorAll('[data-gfx]').forEach(function (b) { b.onclick = function () {
       try { localStorage.setItem('anat.gfx', b.dataset.gfx); if (b.dataset.gfx === 'auto') localStorage.removeItem('anat.gfx.slow'); } catch (e) {}
       bg.querySelectorAll('[data-gfx]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
       bg.querySelector('#gfxnote').textContent = GFX.filter(function (i) { return i.id === b.dataset.gfx; })[0].d; }; });
-    function close() { bg.remove(); g.focus(); }
+    function close() { bg.remove(); }
     bg.onclick = function (e) { if (e.target === bg) close(); };
-    bg.onkeydown = function (e) { if (e.key === 'Escape') close(); };
-    var x = bg.querySelector('h2 button'); x.onclick = close; x.focus();
+    bg.querySelector('h2 button').onclick = close;
     bg.querySelectorAll('.icopt[data-id]').forEach(function (b) {
       b.onclick = function () {
         bg.querySelectorAll('.icopt[data-id]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });

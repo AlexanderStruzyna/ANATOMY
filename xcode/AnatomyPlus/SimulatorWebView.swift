@@ -211,7 +211,7 @@ struct SimulatorWebView: UIViewRepresentable {
         // Dynamic Island or home bar, where iPhone keeps taps for itself
         web.scrollView.contentInsetAdjustmentBehavior = .never
         web.isOpaque = false
-        web.backgroundColor = UIColor(red: 0.039, green: 0.043, blue: 0.051, alpha: 1)
+        web.backgroundColor = UIColor(red: 0, green: 0, blue: 0, alpha: 1)
         return web
     }
     func updateUIView(_ view: WKWebView, context: Context) {}
