@@ -484,8 +484,13 @@
   // The main picture is drawn into an off-screen copy of the screen (same colors, same smooth edges). From its depth
   // a second, half-size picture says how enclosed each point is: a crease, the gap between two muscles, the underside of
   // a rib. That shade is smoothed and multiplied into the picture, warm rather than gray, because the light that reaches
-  // the bottom of a crease in flesh has passed through tissue. Left out in light mode, on WebGL 1, with the brain's older
-  // three.js, and for any picture a simulator builds up in several passes (those pass straight through).
+  // the bottom of a crease in flesh has passed through tissue. Left out in light mode, on WebGL 1, and for any picture a
+  // simulator builds up in several passes (those pass straight through).
+  // See-through parts must neither cast this shade nor be dirtied by it. So the solid part of the picture is copied (color
+  // and depth) at the moment three.js has finished the solid surfaces and is about to start the see-through ones: an
+  // invisible marker object, sorted to the very front of the see-through list, makes that copy. The shade is worked out
+  // from the copied depth, and it fades wherever the finished picture differs from the copy, which is exactly where
+  // something was painted over the solid surface afterwards (a see-through rib cage, a lung drawn without depth, a glow).
   // Switches: localStorage anat.r3d.ao = "off", or ?ao=0 in the address.
   var AO = {off: /[?&]ao=0\b/.test(Q) || ls('anat.r3d.ao') === 'off' || CFG.ao === 0, bad: false, rt: null, w: 0, h: 0, fresh: false, n: 0};
   var OLD = false;                                     // three.js before its color management (r152): the brain's r128
@@ -515,6 +520,11 @@
     '    sum += f * f * f * max( ( vn - 0.03 * R ) / ( vv + 0.0009 * R2 ), 0.0 );\n' +
     '  }\n' +
     '  float A = max( 0.0, 1.0 - sum * R * uR.w / ( R2 * R2 * R2 * float( TAPS ) ) );\n' +
+    // a point on a front edge (the surface drops away steeply within two pixels on some side) is a thread-thin part, such
+    // as a nerve, or the rim of a part: nothing in front of it can be judged at this size, so it stays unshaded, not speckled
+    '  vec2 e2 = ex * 2.0, f2 = ey * 2.0;\n' +
+    '  float zf = max( max( - vpos( vUv - e2, dep( vUv - e2 ) ).z, - vpos( vUv + e2, dep( vUv + e2 ) ).z ), max( - vpos( vUv - f2, dep( vUv - f2 ) ).z, - vpos( vUv + f2, dep( vUv + f2 ) ).z ) );\n' +
+    '  A = mix( 1.0, A, 1.0 - smoothstep( 2.0, 4.0, ( zf - z ) / ( span * 2.0 * uPx.y ) ) );\n' +
     '  gl_FragColor = vec4( A, pk( min( z / uA.z, 0.99999 ) ) );\n' +
     '}\n';
   var BL_F = 'uniform sampler2D tA;\nuniform vec2 uDir;\nvarying vec2 vUv;\n' + G_UP +
@@ -527,23 +537,25 @@
     '  }\n' +
     '  gl_FragColor = vec4( s / w, c.gba );\n' +
     '}\n';
-  var OUT_F = 'uniform sampler2D tC;\nuniform highp sampler2D tD;\nuniform sampler2D tA;\nuniform mat4 uPI;\nuniform vec4 uA;\nuniform vec2 uAp;\nuniform vec4 uS;\nvarying vec2 vUv;\n' + G_UP +
+  var OUT_F = 'uniform sampler2D tC;\nuniform highp sampler2D tD;\nuniform highp sampler2D tD2;\nuniform sampler2D tS;\nuniform float uK;\nuniform sampler2D tA;\nuniform mat4 uPI;\nuniform vec4 uA;\nuniform vec2 uAp;\nuniform vec4 uS;\nvarying vec2 vUv;\n' + G_UP +
     'void main() {\n' +
-    '  vec4 c = texture2D( tC, vUv ); float d = texture2D( tD, vUv ).x; gl_FragDepth = d;\n' +
-    '  float ao = 1.0;\n' +
+    '  vec4 c = texture2D( tC, vUv ); gl_FragDepth = texture2D( tD, vUv ).x;\n' +
+    '  float ao = 1.0, d = texture2D( tD2, vUv ).x;\n' +
     '  if ( d < 0.999999 && d >= 0.05 ) {\n' +
     '    vec4 v = uPI * vec4( vUv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0 ); float k = min( - v.z / v.w / uA.z, 0.99999 );\n' +
     '    vec2 f = vUv / uAp - 0.5, b = ( floor( f ) + 0.5 ) * uAp; f = fract( f );\n' +
     '    vec4 t00 = texture2D( tA, b ), t10 = texture2D( tA, b + vec2( uAp.x, 0.0 ) ), t01 = texture2D( tA, b + vec2( 0.0, uAp.y ) ), t11 = texture2D( tA, b + uAp );\n' +
     '    vec4 wq = vec4( ( 1.0 - f.x ) * ( 1.0 - f.y ), f.x * ( 1.0 - f.y ), ( 1.0 - f.x ) * f.y, f.x * f.y ) + 0.01;\n' +
-    '    wq *= max( vec4( 0.002 ), 1.0 - abs( vec4( r3up( t00.gba ), r3up( t10.gba ), r3up( t01.gba ), r3up( t11.gba ) ) - k ) / ( k * 0.012 ) );\n' +
-    '    ao = dot( wq, vec4( t00.r, t10.r, t01.r, t11.r ) ) / ( wq.x + wq.y + wq.z + wq.w );\n' +
+    '    wq *= max( vec4( 0.0 ), 1.0 - abs( vec4( r3up( t00.gba ), r3up( t10.gba ), r3up( t01.gba ), r3up( t11.gba ) ) - k ) / ( k * 0.005 ) );\n' +
+    '    float sw = wq.x + wq.y + wq.z + wq.w;\n' +
+    '    ao = mix( 1.0, dot( wq, vec4( t00.r, t10.r, t01.r, t11.r ) ) / max( sw, 0.00001 ), smoothstep( 0.0, 0.04, sw ) );\n' +
+    '    if ( uK > 0.5 ) ao = mix( ao, 1.0, smoothstep( 0.03, 0.2, distance( c.rgb, texture2D( tS, vUv ).rgb ) ) );\n' +
     '  }\n' +
     '  gl_FragColor = uS.w > 0.5 ? vec4( vec3( ao ), 1.0 ) : vec4( c.rgb * pow( vec3( ao ), uS.xyz ), c.a );\n' +
     '}\n';
   function aoDrop() {
-    if (AO.rt) { try { AO.rt.dispose(); if (AO.rt.depthTexture) AO.rt.depthTexture.dispose(); AO.a.dispose(); AO.b.dispose(); } catch (e) {} }
-    AO.rt = AO.a = AO.b = null;
+    if (AO.rt) { try { AO.rt.dispose(); if (AO.rt.depthTexture) AO.rt.depthTexture.dispose(); AO.a.dispose(); AO.b.dispose(); if (AO.snap) { AO.snap.dispose(); AO.snap.depthTexture.dispose(); } } catch (e) {} }
+    AO.rt = AO.a = AO.b = AO.snap = AO.snapFb = AO.mainFb = null;
   }
   function aoMake(r, w, h) {
     aoDrop(); OLD = +T.REVISION < 152;
@@ -560,6 +572,17 @@
       rt.isXRRenderTarget = true;      // three.js then writes the same finished screen colors into it as it does on the screen itself
     }
     try { r.properties.get(rt).__useRenderToTexture = false; } catch (e) {}
+    // the copy of the solid picture: same formats as the main target, so a plain copy between the two is allowed
+    try {
+      var dt2 = new T.DepthTexture(w, h); dt2.type = dt.type; dt2.format = dt.format;
+      var so = {depthBuffer: true, stencilBuffer: st, depthTexture: dt2, format: T.RGBAFormat, type: T.UnsignedByteType, minFilter: T.NearestFilter, magFilter: T.NearestFilter, generateMipmaps: false};
+      if (!OLD) { so.colorSpace = r.outputColorSpace; so.internalFormat = 'RGBA8'; }
+      var sn = new T.WebGLRenderTarget(w, h, so); if (OLD && r.outputEncoding !== undefined) sn.texture.encoding = r.outputEncoding;
+      var was = r.getRenderTarget(); r.setRenderTarget(sn); r.setRenderTarget(rt); r.setRenderTarget(was);      // three.js builds both now
+      var pm = r.properties.get(rt), ps = r.properties.get(sn);
+      AO.mainFb = pm.__webglMultisampledFramebuffer || pm.__webglFramebuffer || null; AO.snapFb = ps.__webglFramebuffer || null; AO.snap = sn;
+      if (!AO.mainFb || !AO.snapFb || typeof WebGLFramebuffer === 'undefined' || !(AO.mainFb instanceof WebGLFramebuffer) || !(AO.snapFb instanceof WebGLFramebuffer)) AO.mainFb = AO.snapFb = null;
+    } catch (e) { AO.mainFb = AO.snapFb = null; }
     var o = {format: T.RGBAFormat, type: T.UnsignedByteType, minFilter: T.NearestFilter, magFilter: T.NearestFilter, depthBuffer: false, stencilBuffer: false, generateMipmaps: false};
     AO.rt = rt; AO.a = new T.WebGLRenderTarget(hw, hh, o); AO.b = new T.WebGLRenderTarget(hw, hh, o); AO.w = w; AO.h = h; AO.fresh = true;
     if (AO.mesh) return;
@@ -572,11 +595,26 @@
     AO.mAO = mat('r3dAO', '#define TAPS ' + (touch ? 9 : 13) + '\n#define TURNS ' + (touch ? '5.0' : '7.0') + '\n' + AO_F,
       {tD: {value: null}, uPI: AO.uPI, uA: AO.uA, uR: {value: new T.Vector4(0.035, 0.15, 5.0, (CFG.aoK || 1.0) * 1.8)}, uPx: {value: new T.Vector2()}});
     AO.mBl = mat('r3dBlur', BL_F, {tA: {value: null}, uDir: {value: new T.Vector2()}});
-    AO.mOut = mat('r3dOut', OUT_F, {tC: {value: null}, tD: {value: null}, tA: {value: null}, uPI: AO.uPI, uA: AO.uA, uAp: {value: new T.Vector2()}, uS: {value: new T.Vector4(1.0, 1.3, 1.45, /[?&]ao=show\b/.test(Q) ? 1 : 0)}}, true);
+    AO.mOut = mat('r3dOut', OUT_F, {tC: {value: null}, tD: {value: null}, tD2: {value: null}, tS: {value: null}, uK: {value: 0}, tA: {value: null}, uPI: AO.uPI, uA: AO.uA, uAp: {value: new T.Vector2()}, uS: {value: new T.Vector4(1.0, 1.3, 1.45, /[?&]ao=show\b/.test(Q) ? 1 : 0)}}, true);
     var g = new T.BufferGeometry();
     g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array([0, 0, 2, 0, 0, 2]), 2));
     AO.mesh = new T.Mesh(g, AO.mAO); AO.mesh.frustumCulled = false; AO.scene = new T.Scene(); AO.scene.add(AO.mesh); AO.cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     AO.v2 = new T.Vector2(); AO.v2b = new T.Vector2(); AO.v4 = new T.Vector4(); AO.col = new T.Color(); AO.col2 = new T.Color();
+    // the marker: draws nothing, and is the first thing in the see-through list
+    var g0 = new T.BufferGeometry(); g0.setAttribute('position', new T.BufferAttribute(new Float32Array(9), 3));
+    var sm = new T.MeshBasicMaterial({transparent: true, depthTest: false, depthWrite: false}); sm.colorWrite = false; sm.name = 'r3dMark';
+    AO.sen = new T.Mesh(g0, sm); AO.sen.name = 'r3d mark'; AO.sen.userData.ghost = true; AO.sen.frustumCulled = false; AO.sen.renderOrder = -1e30; AO.sen.layers.mask = -1; AO.sen.matrixAutoUpdate = false;
+    AO.sen.onBeforeRender = function (rr) { aoSnap(rr); };
+    AO.senG = new T.Group(); AO.senG.renderOrder = -1e30; AO.senG.matrixAutoUpdate = false; AO.senG.add(AO.sen);
+  }
+  function aoSnap(r) {                                   // copy the solid picture, leaving every binding as three.js believes it to be
+    if (AO.snapped || !AO.snapFb || AO.noSnap) return;
+    var gl = r.getContext(), rd = gl.getParameter(gl.READ_FRAMEBUFFER_BINDING), dr = gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING);
+    if (dr !== AO.mainFb) return;                        // not our target (a simulator drawing into its own from a callback)
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, dr); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, AO.snapFb);
+    gl.blitFramebuffer(0, 0, AO.w, AO.h, 0, 0, AO.w, AO.h, gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT, gl.NEAREST);
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, rd); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, dr);
+    AO.snapped = true;
   }
   function aoOk(r, sc, cam) {
     if (AO.off || AO.bad || !T || +T.REVISION < 120 || !look() || !T.DepthTexture) return false;
@@ -597,23 +635,30 @@
     var fix = !OLD && r.outputColorSpace === 'srgb';
     if (fix && bg && bg.isColor) sc.background = AO.col.copy(bg).convertLinearToSRGB();
     else if (fix && !bg) { cc = r.getClearColor(AO.col2).clone(); ca = r.getClearAlpha(); r.setClearColor(AO.col.copy(cc).convertLinearToSRGB(), ca); }
+    var mark = AO.snapFb && !AO.noSnap && sc.children ? AO.senG : null;
+    AO.snapped = false; if (mark) { sc.children.push(mark); mark.parent = sc; }
     r.setRenderTarget(AO.rt);
     try { out = inner.apply(self, args); }
-    finally { r.setRenderTarget(null); if (fix && bg && bg.isColor) sc.background = bg; else if (cc) r.setClearColor(cc, ca); }
+    finally {
+      if (mark) { var mi = sc.children.lastIndexOf(mark); if (mi >= 0) sc.children.splice(mi, 1); mark.parent = null; }
+      r.setRenderTarget(null); if (fix && bg && bg.isColor) sc.background = bg; else if (cc) r.setClearColor(cc, ca);
+    }
+    var sd = AO.snapped ? AO.snap.depthTexture : AO.rt.depthTexture;
     info.autoReset = false;
     try {
       var P = cam.projectionMatrix.elements, far = cam.far || 1000;
       AO.uPI.value.copy(cam.projectionMatrixInverse); AO.uA.value.set(2 / P[5], cam.isOrthographicCamera ? 1 : 0, far, h / w);
-      var u = AO.mAO.uniforms; u.tD.value = AO.rt.depthTexture; u.uPx.value.set(1 / w, 1 / h);
+      var u = AO.mAO.uniforms; u.tD.value = sd; u.uPx.value.set(1 / w, 1 / h);
       AO.mesh.material = AO.mAO; r.setRenderTarget(AO.a); raw.call(r, AO.scene, AO.cam);
       u = AO.mBl.uniforms; AO.mesh.material = AO.mBl;
       u.tA.value = AO.a.texture; u.uDir.value.set(1 / AO.a.width, 0); r.setRenderTarget(AO.b); raw.call(r, AO.scene, AO.cam);
       u.tA.value = AO.b.texture; u.uDir.value.set(0, 1 / AO.a.height); r.setRenderTarget(AO.a); raw.call(r, AO.scene, AO.cam);
-      u = AO.mOut.uniforms; u.tC.value = AO.rt.texture; u.tD.value = AO.rt.depthTexture; u.tA.value = AO.a.texture; u.uAp.value.set(1 / AO.a.width, 1 / AO.a.height);
+      u = AO.mOut.uniforms; u.tC.value = AO.rt.texture; u.tD.value = AO.rt.depthTexture; u.tD2.value = sd; u.tS.value = AO.snapped ? AO.snap.texture : AO.rt.texture; u.uK.value = AO.snapped ? 1 : 0; u.tA.value = AO.a.texture; u.uAp.value.set(1 / AO.a.width, 1 / AO.a.height);
       AO.mesh.material = AO.mOut; r.setRenderTarget(null); raw.call(r, AO.scene, AO.cam);
       AO.n++;
       if (AO.fresh) {                                      // first picture with new buffers: did everything build and draw?
         AO.fresh = false; var gl = r.getContext(), bad = gl.getError() !== 0, pr = info.programs || [];
+        if (bad && AO.snapFb && !AO.noSnap) { AO.noSnap = true; bad = false; AO.fresh = true; try { console.warn('real3d: the solid-picture copy is not possible here'); } catch (x) {} }
         for (var i = 0; i < pr.length; i++) if (/^r3d/.test(pr[i].name || '') && pr[i].diagnostics && pr[i].diagnostics.runnable === false) bad = true;
         if (bad) throw new Error('depth shading could not be drawn');
       }
@@ -668,7 +713,7 @@
     depth: function (v) { if (v === undefined) return !AO.off && !AO.bad; AO.off = !v; try { if (v) localStorage.removeItem('anat.r3d.ao'); else localStorage.setItem('anat.r3d.ao', 'off'); } catch (e) {} if (!v) aoDrop(); poke(); },
     stats: function () {
       var k = {}, o; for (o in STATE) k[o] = STATE[o].n;
-      return {on: ON, look: look(), sim: SIM, three: T ? T.REVISION : null, seen: seen, taken: taken, depth: AO.off ? 'off' : AO.bad ? 'failed' : AO.n, kinds: k, pictures: Object.keys(PICS).filter(function (p) { return PICS[p].c && PICS[p].n; }), left: Object.keys(UNK)};
+      return {on: ON, look: look(), sim: SIM, three: T ? T.REVISION : null, seen: seen, taken: taken, depth: AO.off ? 'off' : AO.bad ? 'failed' : AO.n, solidCopy: AO.noSnap ? 'off' : !!AO.snapped, kinds: k, pictures: Object.keys(PICS).filter(function (p) { return PICS[p].c && PICS[p].n; }), left: Object.keys(UNK)};
     },
     kindOf: kindOf, nameOf: nameOf
   };
