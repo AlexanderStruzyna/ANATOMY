@@ -9,7 +9,7 @@ import {setWounds} from './wound.js?v=627';
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
 import {DEV, DEV_GROUPS} from './devices.js?v=627';
-import {initDevBest, devBest, devExit} from './devbest.js?v=627';
+import {initDevBest, devBest, devExit} from './devbest.js?v=651';
 import {drawXsec, stopXsec} from './xsec.js?v=627';
 import {playDoppler, dopplerKind} from './audio.js?v=627';
 import {initTreat} from './treat.js?v=627';

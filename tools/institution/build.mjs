@@ -39,14 +39,32 @@ const out = `// Made by tools/institution/build.mjs from the simulators' own sce
 // notes for tests and treatments; the simulators' texts are plain, notes.mjs may use <b>
 const { NOTES, SEQ } = await import('./notes.mjs'), { TX } = await mod('whole/moreinfo.js'), esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 for (const [ref, n] of SEQ) { const c = cells.find(x => x.ref === ref); if (!c || c.steps.length < n) throw Error(`notes.mjs: SEQ ${ref} ${n}`); }
-const lines = NOTES.map(n => {
-  if (n.from && !TX[n.from]) throw Error(`notes.mjs: no ${n.from} in whole/moreinfo.js`);
-  const t = n.from ? TX[n.from] : [], o = { why: t[0] && esc(t[0]), num: t[1] && [].concat(t[1]).map(esc), err: t[2] && [].concat(t[2]).map(esc), steps: n.steps };
-  return o.why || o.steps ? `{re:${n.re}${n.not ? `,not:${n.not}` : ''},${JSON.stringify(o).slice(1)}` : `{re:${n.re}${n.not ? `,not:${n.not}` : ''}}`;
+// notes/*.txt first (how they are written: notes/README.md), then notes.mjs; a family is everything under one # heading: number of the file * 100 + number of the heading
+let book = 0; const TEXT = [], fams = [], own = { why: 'why', num: 'num', err: 'err', how: 'steps', src: 'src' };
+for (const f of fs.readdirSync(at('tools/institution/notes')).filter(f => f.endsWith('.txt')).sort()) {
+  let n = null, i = 0; book++; fams.length = 0; const stop = w => { throw Error(`notes/${f}:${i}: ${w}`); };
+  for (const l of read(`tools/institution/notes/${f}`).split('\n').map(l => l.trim())) {
+    i++; if (!l || l.startsWith('//')) continue;
+    if (l.startsWith('# ')) { fams.push(l.slice(2)); n = null; continue; }
+    if (l.startsWith('=== ')) {
+      const [re, ...rest] = l.slice(4).split(' | '), o = Object.fromEntries(rest.map(x => { const m = /^(on|not|sim|from): (.+)$/.exec(x); return m ? [m[1], m[2]] : stop(`"${x}" is not on:, not:, sim: or from:`); }));
+      for (const x of [re, o.on, o.not]) if (x !== undefined && !/^\/.+\/i?$/.test(x)) stop(`${x} is not a pattern`); if (!fams.length) stop('no # family above'); for (const x of o.sim?.split(' ') || []) if (!window.CASEINDEX[x]) stop(`no simulator ${x}`);
+      for (const x of [re, o.on, o.not]) if (x) new RegExp(x.replace(/^\/|\/i?$/g, '')); TEXT.push(n = { ...o, re, sim: o.sim?.split(' '), fam: book * 100 + fams.length, num: [], err: [], steps: [], src: [] }); continue;
+    }
+    const m = /^(why|num|err|how|src): (.+)$/.exec(l); if (!m || !n) stop(l.slice(0, 60)); const k = own[m[1]], v = m[2];
+    if (k === 'why') n.why = v; else if (k === 'src') { const [t, u] = v.split(' | '); if (!/^https:/.test(u || '')) stop('src: name | https://…'); n.src.push([t, u]); } else n[k].push(v);
+  }
+}
+const lines = [...TEXT, ...NOTES].map(n => {
+  if (n.from && !TX[n.from]) throw Error(`notes: no ${n.from} in whole/moreinfo.js`);
+  const t = n.from ? TX[n.from] : [], list = (mine, theirs) => { const l = mine?.length ? mine : theirs ? [].concat(theirs) : []; return l.length ? l.map(n.fam === undefined ? esc : x => x) : undefined; };
+  const why = n.why || t[0], o = { sim: n.sim, fam: n.fam, why: why && (n.fam === undefined ? esc(why) : why), num: list(n.num, t[1]), err: list(n.err, t[2]), steps: n.steps?.length ? n.steps : undefined, src: n.src?.length ? n.src : undefined };
+  const when = `{re:${n.re}${n.on ? `,on:${n.on}` : ''}${n.not ? `,not:${n.not}` : ''}`, rest = JSON.stringify(o).slice(1);
+  return rest === '}' ? `${when}}` : `${when},${rest}`;
 });
-const know = `// Made by tools/institution/build.mjs from notes.mjs and whole/moreinfo.js. Do not edit by hand.\nwindow.GUIDE_KNOW={seq:${JSON.stringify(Object.fromEntries(SEQ))},tx:[\n${lines.join(',\n')}\n]};\n`;
+const know = `// Made by tools/institution/build.mjs from notes/*.txt, notes.mjs and whole/moreinfo.js. Do not edit by hand.\nwindow.GUIDE_KNOW={seq:${JSON.stringify(Object.fromEntries(SEQ))},tx:[\n${lines.join(',\n')}\n]};\n`;
 // the skill lessons and the EKG course (skills/*.txt; how they are written: skills/README.md): one file for each lesson, and a list of them that joins SCHOOL_CASES
-const shelf = {}, files = {}, cellOf = new Map(cells.map(c => [c.ref, c])); (0, eval)(read('institution/cases.js')); (0, eval)(read('institution/hands.js')); (0, eval)(read('institution/bench.js'));
+const shelf = {}, files = {}, cellOf = new Map(cells.map(c => [c.ref, c])); (0, eval)(read('institution/cases.js')); (0, eval)(read('institution/live.js')); (0, eval)(read('institution/hands.js')); (0, eval)(read('institution/bench.js'));
 const FIELD = { why: 'why', watch: 'watch', tip: 'tip', warn: 'warn', tag: 'tag' }, LISTS = { num: 'num', err: 'err', how: 'how' };
 const seat = (() => { let n = 0; const o = []; return () => { if (!o.length) { o.push(0, 1, 2, 3); for (let i = 3; i > 0; i--) { n = (n * 9301 + 49297) % 233280; const j = Math.floor(n / 233280 * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } } return o.pop(); }; })();
 for (const f of fs.readdirSync(at('tools/institution/skills')).filter(f => f.endsWith('.txt')).sort()) {

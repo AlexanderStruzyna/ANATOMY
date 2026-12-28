@@ -61,6 +61,59 @@
   const BG = (G, a = '#16202a', b = '#06090d') => G.bg(a, b);
   const vessel = (G, y, r, o = {}) => { G.tube(0, W, y, r, {wall: o.wall || '#a8505a', lum: o.lum || '#3a0e14', wt: 9}); };
   const tis = (G, x, y, w, h, col, seed) => G.tissue(x, y, w, h, col, seed, 150, 1);
+  // ---------- bone, muscle, fat, tendon and cartilage for the bone and joint pictures: each texture is drawn once and then tiled
+  const PT = {};
+  function pat(c, key) {
+    if (!PT[key]) { const S = 256, q = document.createElement('canvas'); q.width = q.height = S; const x = q.getContext('2d'); let sd = 11; const R = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+      const wrap = (px, py, r, f) => { for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) if (px + ox > -r && px + ox < S + r && py + oy > -r && py + oy < S + r) { x.save(); x.translate(px + ox, py + oy); f(); x.restore(); } };
+      const lines = (n, col, w, a, amp) => { x.strokeStyle = col; x.globalAlpha = a; for (let i = 0; i < n; i++) { const y = (i + R() * .7) * S / n, ph = R() * TAU, k = 1 + Math.floor(R() * 2); x.lineWidth = w * (.5 + R()); x.beginPath(); for (let u = 0; u <= S; u += 16) x.lineTo(u, y + Math.sin(u / S * TAU * k + ph) * amp); x.stroke(); } x.globalAlpha = 1; };
+      if (key === 'spongy') { x.fillStyle = '#efdfbd'; x.fillRect(0, 0, S, S); const n = 11, d = S / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const px = (i + .5 + (R() - .5) * .6 + (j % 2) * .5) * d, py = (j + .5 + (R() - .5) * .5) * d, r = d * (.36 + R() * .14), a0 = R() * 3, red = R(), e = .75 + R() * .5; wrap(px % S, py, r * 1.5, () => { x.rotate(a0); x.scale(e, 1 / e); const g = x.createRadialGradient(-r * .3, -r * .3, 1, 0, 0, r); g.addColorStop(0, red > .45 ? '#d9745a' : '#eab273'); g.addColorStop(1, red > .45 ? '#8e3226' : '#b56a36'); x.fillStyle = g; x.beginPath(); for (let k = 0; k < 9; k++) { const t = k / 9 * TAU, rr = r * (.88 + .16 * Math.sin(k * 2.3 + a0)); x.lineTo(Math.cos(t) * rr, Math.sin(t) * rr); } x.closePath(); x.fill(); }); } }
+      else if (key === 'cortex') { x.fillStyle = '#f0e5cb'; x.fillRect(0, 0, S, S); lines(26, '#cdb78c', 1.6, .5, 1.5); lines(12, '#fffaf0', 1.6, .8, 1.5); x.fillStyle = '#b08a5a'; x.globalAlpha = .5; for (let i = 0; i < 60; i++) x.fillRect(R() * S, R() * S, 5, 1.4); x.globalAlpha = 1; }
+      else if (key === 'marrow') { x.fillStyle = '#d99a4e'; x.fillRect(0, 0, S, S); for (let i = 0; i < 190; i++) { const r = 9 + R() * 6, red = R() > .82; wrap(R() * S, R() * S, r, () => { const g = x.createRadialGradient(-r * .3, -r * .3, 1, 0, 0, r); g.addColorStop(0, red ? '#e08a66' : '#f8dc9c'); g.addColorStop(1, red ? '#a8432c' : '#dfa659'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fill(); x.strokeStyle = 'rgba(140,80,30,.35)'; x.lineWidth = 1; x.stroke(); }); } }
+      else if (key === 'muscle') { x.fillStyle = '#8d2f2b'; x.fillRect(0, 0, S, S); for (let i = 0; i < 16; i++) { const y = i * 16, g = x.createLinearGradient(0, y, 0, y + 16); g.addColorStop(0, '#6e201f'); g.addColorStop(.35 + R() * .3, i % 3 ? '#b34a42' : '#c25c50'); g.addColorStop(1, '#6e201f'); x.fillStyle = g; x.fillRect(0, y, S, 16); } lines(46, '#e58d7c', 1, .22, 2); x.fillStyle = 'rgba(40,5,5,.13)'; for (let u = 0; u < S; u += 8) x.fillRect(u, 0, 3, S); }
+      else if (key === 'fat') { x.fillStyle = '#d3a748'; x.fillRect(0, 0, S, S); for (let i = 0; i < 230; i++) { const r = 11 + R() * 8; wrap(R() * S, R() * S, r, () => { const g = x.createRadialGradient(-r * .3, -r * .35, 1, 0, 0, r); g.addColorStop(0, '#fff0b8'); g.addColorStop(1, '#e6bd5e'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fill(); x.strokeStyle = 'rgba(150,100,30,.4)'; x.lineWidth = 1; x.stroke(); }); } }
+      else if (key === 'tendon') { x.fillStyle = '#e4dac4'; x.fillRect(0, 0, S, S); lines(30, '#b7a783', 1.7, .55, 3); lines(22, '#fffdf6', 2, .8, 3); }
+      else { x.fillStyle = '#c9dfe6'; x.fillRect(0, 0, S, S); for (let i = 0; i < 70; i++) { const r = 4 + R() * 3; wrap(R() * S, R() * S, r, () => { x.fillStyle = 'rgba(120,160,178,.6)'; x.beginPath(); x.ellipse(0, 0, r, r * .7, 0, 0, TAU); x.fill(); x.fillStyle = 'rgba(60,90,120,.6)'; x.beginPath(); x.arc(0, 0, r * .3, 0, TAU); x.fill(); }); } }
+      PT[key] = q; }
+    return c.createPattern(PT[key], 'repeat');
+  }
+  const shadeV = (c, y0, y1, a = 1) => { const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, `rgba(255,250,235,${.3 * a})`); g.addColorStop(.35, 'rgba(255,255,255,0)'); g.addColorStop(1, `rgba(30,8,4,${.45 * a})`); return g; };
+  // a limb cut open lengthwise: skin, fat, fascia, muscle
+  function limb(G, o = {}) {
+    const c = G.ctx, t = o.top ?? 96, b = o.bot ?? 504, x0 = o.x0 ?? 0, w = (o.x1 ?? W) - x0;
+    c.fillStyle = pat(c, 'muscle'); c.fillRect(x0, t, w, b - t); c.fillStyle = shadeV(c, t, b, .7); c.fillRect(x0, t, w, b - t);
+    for (const [y, s] of [[t, 1], [b, -1]]) { const f0 = s > 0 ? y : y - 42, k0 = s > 0 ? y - 12 : y; c.fillStyle = pat(c, 'fat'); c.fillRect(x0, f0, w, 42); c.fillStyle = 'rgba(245,236,220,.85)'; c.fillRect(x0, s > 0 ? y + 41 : y - 45, w, 4); const g = c.createLinearGradient(0, k0, 0, k0 + 13); g.addColorStop(0, s > 0 ? '#efc4a6' : '#c98f70'); g.addColorStop(1, s > 0 ? '#c98f70' : '#e2b294'); c.fillStyle = g; c.fillRect(x0, k0, w, 13); }
+  }
+  const limbUp = (G, o) => { const c = G.ctx; c.save(); c.translate(W, 0); c.rotate(Math.PI / 2); limb(G, {x0: 0, x1: 620, ...o}); c.restore(); };
+  // a long bone cut open lengthwise. o.k0, o.k1: that end is a joint end (wide, spongy, with cartilage); o.j0, o.j1: that end is broken
+  function shaft(G, x0, x1, y, r, o = {}) {
+    const c = G.ctx, N = 40, ZIG = [0, 15, -7, 19, 3, 23, -3, 13, 0], sm = u => { u = clamp(u); return u * u * (3 - 2 * u); }, L = x1 - x0, cx = o.cx ?? (x0 + x1) / 2;
+    const h = (x, thin) => { let v = r; for (const [k, d] of [[o.k0, x - x0], [o.k1, x1 - x]]) if (k) { v = Math.max(v, r * (1 + .75 * sm(1 - d / 130))); } if (thin) { const near = Math.max(o.k0 ? 1 - (x - x0) / 120 : 0, o.k1 ? 1 - (x1 - x) / 120 : 0); v -= r * (.36 - .26 * sm(near * 1.5)); } const cap = 34; for (const [k, d] of [[o.k0, x - x0], [o.k1, x1 - x]]) if (k && d < cap) v *= Math.sqrt(Math.max(0, 1 - ((cap - d) / cap) ** 2)) * .55 + .45; return v; };
+    const path = thin => { c.beginPath(); const a = x0 + (thin && !o.j0 ? 8 : 0), b = x1 - (thin && !o.j1 ? 8 : 0); for (let i = 0; i <= N; i++) { const x = a + (b - a) * i / N; c.lineTo(x + (i === N && o.j1 ? ZIG[0] : 0), y - h(x, thin)); } if (o.j1) for (let i = 1; i < 8; i++) c.lineTo(b + ZIG[i], y - h(b, thin) * (1 - i / 4)); for (let i = N; i >= 0; i--) { const x = a + (b - a) * i / N; c.lineTo(x, y + h(x, thin)); } if (o.j0) for (let i = 7; i > 0; i--) c.lineTo(a + ZIG[i], y - h(a, thin) * (1 - i / 4)); c.closePath(); };
+    c.save(); c.translate(cx + (o.dx || 0), y + (o.dy || 0)); c.rotate(o.rot || 0); c.translate(-cx, -y);
+    path(0); c.fillStyle = pat(c, 'cortex'); c.fill(); c.strokeStyle = '#d58d80'; c.lineWidth = 3.5; c.stroke();
+    path(1); c.save(); c.clip(); c.fillStyle = pat(c, 'marrow'); c.fillRect(x0 - 30, y - r * 2, L + 60, r * 4);
+    for (const [k, xa, xb] of [[o.k0, x0 - 10, x0 + 150], [o.k1, x1 - 150, x1 + 10]]) if (k) { c.fillStyle = pat(c, 'spongy'); c.fillRect(xa, y - r * 2, xb - xa, r * 4); } if (o.all) { c.fillStyle = pat(c, 'spongy'); c.fillRect(x0 - 30, y - r * 2, L + 60, r * 4); } c.restore();
+    path(0); c.fillStyle = shadeV(c, y - r * 1.5, y + r * 1.5); c.fill();
+    for (const [k, x, s] of [[o.k0, x0, 1], [o.k1, x1, -1]]) if (k && o.cart !== 0) { c.strokeStyle = '#d6eaf0'; c.lineWidth = 11 * (o.cart ?? 1); c.lineCap = 'round'; c.beginPath(); for (let i = -7; i <= 7; i++) { const yy = i / 7 * r * 1.25, q = Math.abs(i / 7); c.lineTo(x + s * (4 + 26 * q ** 3.2), y + yy); } c.stroke(); }
+    if (o.over) o.over(c); c.restore();
+  }
+  // blood that has collected
+  function clotIn(G, x, y, rx, ry, a = 1) { const c = G.ctx; if (rx < 2 || a <= 0) return; c.save(); c.globalAlpha = a; const g = c.createRadialGradient(x - rx * .3, y - ry * .3, 4, x, y, Math.max(rx, ry)); g.addColorStop(0, '#a3202a'); g.addColorStop(.6, '#6e0f18'); g.addColorStop(1, '#43070d'); c.fillStyle = g; c.beginPath(); for (let i = 0; i <= 40; i++) { const t = i / 40 * TAU, k = 1 + .07 * Math.sin(t * 5 + 1) + .05 * Math.sin(t * 9 + G.t * .5); c.lineTo(x + Math.cos(t) * rx * k, y + Math.sin(t) * ry * k); } c.fill(); c.fillStyle = 'rgba(255,190,180,.2)'; c.beginPath(); c.ellipse(x - rx * .3, y - ry * .42, rx * .34, ry * .13, -.3, 0, TAU); c.fill(); c.restore(); }
+  const steel = (c, x0, y0, x1, y1) => { const g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#f4f8fb'); g.addColorStop(.35, '#b9c6d1'); g.addColorStop(.7, '#7e8d9a'); g.addColorStop(1, '#c4d0d9'); return g; };
+  // a threaded screw from (x, y) along an angle
+  function screw(c, x, y, ang, len, w = 13) { if (len < 4) return; c.save(); c.translate(x, y); c.rotate(ang); c.fillStyle = steel(c, -w / 2, 0, w / 2, 0); c.fillRect(-w * .36, 0, w * .72, len); c.strokeStyle = 'rgba(60,72,84,.75)'; c.lineWidth = 2; for (let i = 10; i < len - 4; i += 8) { c.beginPath(); c.moveTo(-w / 2, i); c.lineTo(w / 2, i + 4); c.stroke(); } c.beginPath(); c.moveTo(-w * .36, len); c.lineTo(0, len + 9); c.lineTo(w * .36, len); c.fill(); c.beginPath(); c.roundRect(-w * .95, -9, w * 1.9, 11, 4); c.fill(); c.restore(); }
+  // a ball and its socket, both cut open. f: 0 in place, 1 out
+  function ballJoint(G, f, o = {}) {
+    const c = G.ctx; limb(G, {top: 84, bot: 530}); const sx = 330, sy = 300, bx = sx + 84 + 118 * f, by = sy + 104 * f;
+    c.save(); c.beginPath(); c.moveTo(-10, 170); c.lineTo(sx - 40, 190); c.quadraticCurveTo(sx + 26, 196, sx + 34, 206); c.arc(sx + 96, sy, 112, -2.18, 2.18, true); c.quadraticCurveTo(sx + 26, 404, sx - 40, 410); c.lineTo(-10, 430); c.closePath(); c.fillStyle = pat(c, 'spongy'); c.fill(); c.strokeStyle = '#f3ead2'; c.lineWidth = 13; c.stroke(); c.restore();
+    c.strokeStyle = '#d6eaf0'; c.lineWidth = 12; c.beginPath(); c.arc(sx + 96, sy, 100, Math.PI - .86, Math.PI + .86); c.stroke();
+    c.fillStyle = '#e8dcc0'; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(sx + 22, sy + s * 98); c.lineTo(sx + 58, sy + s * (s > 0 && o.torn ? 98 : 88)); c.lineTo(sx + 18, sy + s * 70); c.fill(); }
+    c.fillStyle = 'rgba(190,215,150,.35)'; c.beginPath(); c.arc(sx + 96, sy, 94, Math.PI - .8, Math.PI + .8); c.arc(bx, by, 92, Math.PI + .7, Math.PI - .7, true); c.fill();
+    const col = G.mix('#e7d9b8', '#e8806a', f); for (const s of [-1, 1]) { c.strokeStyle = col; c.lineWidth = 13 - 5 * f; c.lineCap = 'round'; c.beginPath(); c.moveTo(sx + 14, sy + s * 104); c.bezierCurveTo(sx + 90, sy + s * (128 + 10 * f), bx + 20, by + s * 118, bx + 92, by + s * 66); c.stroke(); }
+    c.save(); c.translate(bx, by); c.rotate(.1 * f); const g = () => { c.beginPath(); c.arc(0, 0, 88, .62, TAU - .62); c.lineTo(180, -46); c.lineTo(700, -46); c.lineTo(700, 46); c.lineTo(180, 46); c.closePath(); }; g(); c.fillStyle = pat(c, 'cortex'); c.fill(); c.save(); c.beginPath(); c.arc(0, 0, 80, 0, TAU); c.rect(60, -30, 640, 60); c.clip(); c.fillStyle = pat(c, 'marrow'); c.fillRect(-90, -90, 800, 180); c.beginPath(); c.arc(0, 0, 80, 0, TAU); c.rect(40, -30, 150, 60); c.fillStyle = pat(c, 'spongy'); c.fill(); c.restore(); g(); c.fillStyle = shadeV(c, -90, 90); c.fill(); c.strokeStyle = '#d6eaf0'; c.lineWidth = 11; c.beginPath(); c.arc(0, 0, 88, Math.PI * .5, Math.PI * 1.5); c.stroke(); c.restore();
+    return [bx, by];
+  }
   const M = {};
   M.infect = (G, p) => { BG(G, '#1d1618', '#080506');
     const late = p.late ? 1 : 0, g = clamp(G.k(.3, 6) + late * .6);
@@ -132,15 +185,13 @@
     if (G.lab) { G.label(480, 300, 'Cells divide without stopping', 220, 520, {}); if (p.late) G.label(800, 320, 'Spread or pressure on neighbors', 820, 520, {}); G.title(p.title || 'Abnormal cells keep dividing: the mass grows, presses on what is around it and may make hormones'); }
   };
   M.compress = (G, p) => { BG(G, '#151a20', '#05080b');
-    const f = clamp(G.k(.5, 5) + (p.late ? .6 : 0)), sq = 1 - .55 * Math.min(1, f);
-    const c = G.ctx;
-    // a nerve (bundle of axons) squeezed between a mass or disc and bone
-    c.fillStyle = '#e8d8a8'; c.beginPath(); c.moveTo(0, 300 - 40); for (let x = 0; x <= W; x += 20) c.lineTo(x, 300 - 40 * (Math.abs(x - 500) < 120 ? sq : 1)); for (let x = W; x >= 0; x -= 20) c.lineTo(x, 300 + 40 * (Math.abs(x - 500) < 120 ? sq : 1)); c.fill();
-    c.fillStyle = '#d8d0c0'; c.fillRect(380, 180 - 60 * (1 - f), 240, 80 + 50 * f * 0 ); G.cell(500, 190 + 30 * f, 130, 50, {fill: '#7aa0c8', edge: '#3a5a7a', nuc: false});
-    c.fillStyle = '#e6e0d2'; c.fillRect(360, 360, 280, 60);
-    // nerve signals: they slow and fade where the nerve is squeezed
-    G.flow(10, 2, u => [u * W, 300], .18, (x, y) => { const inZ = Math.abs(x - 500) < 120, past = x > 620; G.dot(x, y, 7, '#5fd0ff', 10, past ? 1 - .9 * Math.min(1, f) : 1); });
-    if (G.lab) { G.label(500, 190 + 30 * f, p.what || 'Disc, bone spur or swelling presses in', 800, 120, {}); G.label(800, 300, 'Signals weaken beyond the pinch', 820, 460, {}); G.title(p.title || 'Pressure on a nerve or tube: signals or flow get through less and less'); }
+    const f = clamp(G.k(.6, 5.4) + (p.late ? .6 : 0)), q = Math.min(1, f), sq = x => 1 - .6 * q * Math.exp(-(((x - 500) / 105) ** 2)), c = G.ctx; limb(G, {top: 80, bot: 540});
+    c.fillStyle = pat(c, 'spongy'); c.beginPath(); c.roundRect(300, 372, 400, 116, 18); c.fill(); c.strokeStyle = '#f0e5cb'; c.lineWidth = 12; c.stroke();
+    const edge = (y0, k) => { c.beginPath(); for (let x = 0; x <= W; x += 20) c.lineTo(x, y0 - k * sq(x)); for (let x = W; x >= 0; x -= 20) c.lineTo(x, y0 + k * sq(x)); c.closePath(); };
+    edge(306, 58); c.fillStyle = '#c8b06a'; c.fill(); edge(306, 50); c.fillStyle = pat(c, 'tendon'); c.fill(); c.lineWidth = 2; for (let i = -4; i <= 4; i++) { c.strokeStyle = i % 2 ? 'rgba(120,95,40,.55)' : 'rgba(255,246,210,.7)'; c.beginPath(); for (let x = 0; x <= W; x += 20) c.lineTo(x, 306 + i * 10.5 * sq(x)); c.stroke(); } edge(306, 58); c.fillStyle = shadeV(c, 250, 364); c.fill();
+    const y = 168 + 62 * q; c.fillStyle = pat(c, 'cartilage'); c.beginPath(); c.moveTo(372, 100); c.bezierCurveTo(352, y - 10, 420, y + 34, 500, y + 36); c.bezierCurveTo(580, y + 34, 648, y - 10, 628, 100); c.closePath(); c.fill(); c.fillStyle = shadeV(c, 100, y + 36); c.fill(); c.strokeStyle = '#9ab4c0'; c.lineWidth = 3; for (let i = 1; i < 5; i++) { c.beginPath(); c.moveTo(372 + i * 12, 100); c.bezierCurveTo(352 + i * 14, y - 10 - i * 7, 420 + i * 8, y + 34 - i * 11, 500, y + 36 - i * 12); c.bezierCurveTo(580 - i * 8, y + 34 - i * 11, 648 - i * 14, y - 10 - i * 7, 628 - i * 12, 100); c.stroke(); }
+    G.flow(12, 2, u => [u * W, 306 + Math.sin(u * 40) * 14 * sq(u * W)], .16, (x, yy) => G.dot(x, yy, 7, '#5fd0ff', 11, x > 580 ? 1 - .92 * q : 1)); G.glow(500, 270, 90, '#ff5a3a', .4 * q);
+    if (G.lab) { G.label(500, y, p.what || 'Disc, bone spur or swelling presses in', 800, 130, {}); G.label(800, 306, 'Signals weaken beyond the pinch', 820, 510, {}); G.title(p.title || 'Pressure on a nerve or tube: signals or flow get through less and less'); }
   };
   M.obstruct = (G, p) => { BG(G, '#161a1e', '#06080a');
     const f = clamp(G.k(.5, 6) + (p.late ? .7 : 0)), up = 30 + 30 * Math.min(1, f);
@@ -188,36 +239,32 @@
     if (G.lab) { G.label(340, 300, 'Myelin (insulation) damaged', 340, 440, {}); G.label(780, 300, 'Signal slows, weakens or stops', 760, 160, {}); G.title(p.title || 'The nerve fiber is damaged: signals travel slowly or not at all, so muscles weaken and feeling fades'); }
   };
   M.fracture = (G, p) => { BG(G, '#151a20', '#05080b');
-    const f = G.k(.6, 2.2), d = p.late ? 1 : f, c = G.ctx;
-    tis(G, 0, 120, W, 360, '#b07070', 4);
-    const bone = (x0, x1, dy, rot) => { c.save(); c.translate((x0 + x1) / 2, 300 + dy); c.rotate(rot); c.fillStyle = '#efe6d2'; c.fillRect(-(x1 - x0) / 2, -55, x1 - x0, 110); c.fillStyle = '#c9a070'; c.fillRect(-(x1 - x0) / 2, -35, x1 - x0, 70); c.restore(); };
-    bone(40, 490, 0, 0); bone(510, 960, 30 * d, .12 * d);
-    G.cell(500, 300 + 15 * d, 30 + 70 * d, 60 + 50 * d, {fill: '#6a0e18', edge: '#3a0408', nuc: false, alpha: .85 * d});
-    if (G.lab) { G.label(500, 300, 'Break: fragments shift, bleeding forms a hematoma', 500, 520, {}); G.title(p.title || 'The bone breaks: the pieces are pulled out of line by the muscles, and blood collects around the break'); }
+    const f = G.k(.9, 3.2), d = p.late ? 1 : f; limb(G);
+    G.flow(9, 3, u => [u * W, 470 + Math.sin(u * 9) * 5], .06, (x, y, i) => G.rbc(x, y, 8, G.t + i));
+    shaft(G, 520 - 26 * d, 1040, 300, 58, {j0: 1, rot: .13 * d, dx: -10 * d, dy: 34 * d, cx: 760}); shaft(G, -40, 494, 300, 58, {j1: 1});
+    clotIn(G, 506, 312 + 10 * d, 26 + 66 * d, 40 + 66 * d, .82 * d);
+    const pu = clamp(d * 1.4 - .3); if (pu > 0) { G.arrow(900, 190, 780, 190, '#ffd34a', 5, pu); G.arrow(110, 420, 230, 420, '#ffd34a', 5, pu); }
+    if (G.lab) { G.label(506, 300 + 10 * d, 'Break: fragments shift, bleeding forms a hematoma', 500, 556, {}); if (pu > .9) G.label(840, 190, 'The muscles pull the pieces past each other', 780, 112, {}); G.title(p.title || 'The bone breaks: the pieces are pulled out of line by the muscles, and blood collects around the break'); }
   };
   M.dislocate = (G, p) => { BG(G, '#151a20', '#05080b');
-    const f = p.late ? 1 : G.k(.6, 2.4), c = G.ctx;
-    c.fillStyle = '#e8dcc4'; c.beginPath(); c.arc(420, 300, 120, -1.2, 1.2); c.lineTo(420, 300); c.fill();
-    c.fillStyle = '#05080b'; c.beginPath(); c.arc(420, 300, 90, -1.1, 1.1); c.lineTo(420, 300); c.fill();
-    c.fillStyle = '#efe6d2'; const bx = 470 + 140 * f, by = 300 + 90 * f; c.beginPath(); c.arc(bx, by, 80, 0, TAU); c.fill(); c.fillRect(bx, by - 40, 420, 80);
-    c.strokeStyle = G.mix('#e0c0a0', '#ff6a5a', f); c.lineWidth = 6; c.beginPath(); c.moveTo(510, 210); c.quadraticCurveTo(600, 220, bx, by - 70); c.stroke();
-    if (G.lab) { G.label(bx, by, 'Ball out of its socket', 760, 520, {}); G.label(560, 215, 'Capsule and ligaments stretched or torn', 650, 110, {}); G.title(p.title || 'The joint surfaces lose contact: capsule, ligaments, nerves and vessels around it are stretched'); }
+    const f = p.late ? 1 : G.k(.8, 3), [bx, by] = ballJoint(G, f, {torn: 1});
+    if (G.lab) { G.label(bx, by, 'Ball out of its socket', 800, 560, {}); G.label(480, 190, 'Capsule and ligaments stretched or torn', 660, 116, {}); G.title(p.title || 'The joint surfaces lose contact: capsule, ligaments, nerves and vessels around it are stretched'); }
   };
   M.tear = (G, p) => { BG(G, '#18141a', '#060508');
-    const f = p.late ? 1 : G.k(.6, 3), c = G.ctx;
-    for (let i = 0; i < 16; i++) { const y = 200 + i * 13, cut = i / 16 < f * .85; c.strokeStyle = '#f0d8c0'; c.lineWidth = 7;
-      c.beginPath(); c.moveTo(60, y); c.lineTo(cut ? 470 - 30 * f * (i % 3) : 940, y); c.stroke();
-      if (cut) { c.beginPath(); c.moveTo(530 + 30 * f * (i % 2), y); c.lineTo(940, y); c.stroke(); } }
-    G.cell(500, 300, 60 * f, 90 * f, {fill: '#7a1420', edge: '#3a0408', nuc: false, alpha: .8});
-    if (G.lab) { G.label(500, 300, 'Fibers torn, bleeding and swelling', 500, 520, {}); G.title(p.title || 'Collagen fibers of the ligament or tendon pull apart: the joint loses its restraint or the muscle its pull'); }
+    const f = p.late ? 1 : G.k(.7, 3.6), c = G.ctx, gap = 74 * f; limb(G, {top: 90, bot: 540}); shaft(G, -60, 1060, 446, 40, {});
+    clotIn(G, 500, 292, 20 + 74 * f, 40 + 62 * f, .75 * f);
+    for (const s of [-1, 1]) { c.save(); c.beginPath(); const e = 500 + s * gap / 2; c.moveTo(s < 0 ? -20 : 1020, 224); c.lineTo(e, 224); for (let i = 1; i < 12; i++) c.lineTo(e - s * f * (i % 2 ? 34 : 4 + 7 * (i % 3)), 224 + i * 12); c.lineTo(e, 368); c.lineTo(s < 0 ? -20 : 1020, 368); c.closePath(); c.fillStyle = pat(c, 'tendon'); c.fill(); c.fillStyle = shadeV(c, 224, 368); c.fill(); c.restore(); }
+    if (f < .98) { c.strokeStyle = '#efe6d2'; for (let i = 0; i < 12; i++) if (i / 12 > f) { c.lineWidth = 9; c.beginPath(); c.moveTo(500 - gap / 2 - 30, 230 + i * 12); c.lineTo(500 + gap / 2 + 30, 230 + i * 12); c.stroke(); } }
+    G.swarm(Math.round(20 * f), 5, 430, 230, 140, 130, (x, y, i) => G.rbc(x, y, 8, i));
+    if (G.lab) { G.label(500, 296, 'Fibers torn, bleeding and swelling', 500, 520, {}); G.title(p.title || 'Collagen fibers of the ligament or tendon pull apart: the joint loses its restraint or the muscle its pull'); }
   };
   M.degen = (G, p) => { BG(G, '#151a20', '#05080b');
-    const f = clamp(G.k(.5, 6) + (p.late ? .6 : 0)), c = G.ctx, gap = 60 - 45 * Math.min(1, f);
-    c.fillStyle = '#efe6d2'; c.fillRect(150, 60, 700, 200 - gap / 2); c.fillRect(150, 340 + gap / 2, 700, 200);
-    c.fillStyle = G.mix('#a8d8e8', '#c8b890', f); c.fillRect(150, 260 - gap / 2, 700, 22 * (1 - .7 * f)); c.fillRect(150, 318 + gap / 2, 700, 22 * (1 - .7 * f));
-    for (let i = 0; i < 5 * f; i++) { c.fillStyle = '#e8e0cc'; c.beginPath(); c.moveTo(150 + i * 160, 260 - gap / 2); c.lineTo(170 + i * 160, 290); c.lineTo(190 + i * 160, 260 - gap / 2); c.fill(); }
-    G.swarm(Math.round(12 * f), 3, 200, 280, 600, 40, (x, y) => G.dot(x, y, 4, '#ffb050', 4, .8));
-    if (G.lab) { G.label(500, 300, 'Cartilage thins, bone rubs and spurs grow', 500, 570, {}); G.title(p.title || 'Slow wear and tear: the cushioning wears away and the bone underneath reacts'); }
+    const f = clamp(G.k(.6, 6.5) + (p.late ? .6 : 0)), c = G.ctx, gap = 26, th = 34 * (1 - .82 * f); limbUp(G, {top: 28, bot: 972});
+    c.fillStyle = 'rgba(214,220,150,.55)'; c.fillRect(150, 290 - gap, 700, gap * 2);
+    const end = s => { const y = v => 300 + s * (gap / 2 + v), sp = 46 * f; c.beginPath(); c.moveTo(210, y(300)); c.lineTo(210, y(150)); c.bezierCurveTo(205, y(90), 150, y(80), 150, y(th + 20)); if (sp > 2) c.lineTo(150 - sp, y(th - 2)); c.quadraticCurveTo(200, y(th), 260, y(th + 4 * Math.sin(1 + f * 5))); for (let i = 1; i < 9; i++) c.lineTo(260 + i * 60, y(th + (i % 2 ? 7 : 0) * f)); if (sp > 2) c.lineTo(850 + sp, y(th - 2)); c.lineTo(850, y(th + 20)); c.bezierCurveTo(850, y(80), 795, y(90), 790, y(150)); c.lineTo(790, y(300)); c.closePath(); c.fillStyle = pat(c, 'spongy'); c.fill(); c.strokeStyle = G.mix('#f0e5cb', '#fffaf0', f); c.lineWidth = 9 + 9 * f; c.stroke(); };
+    for (const s of [-1, 1]) { end(s); c.save(); c.beginPath(); c.moveTo(156, 300 + s * gap / 2); for (let i = 0; i <= 14; i++) { const u = i / 14, wear = f * (u > .3 && u < .7 ? 1 : .5); c.lineTo(156 + u * 688, 300 + s * (gap / 2 + (i % 2 ? 9 : 0) * f + th * wear * .6)); } for (let i = 14; i >= 0; i--) c.lineTo(156 + i / 14 * 688, 300 + s * (gap / 2 + th)); c.closePath(); c.fillStyle = pat(c, 'cartilage'); c.fill(); c.restore(); }
+    G.swarm(Math.round(14 * f), 3, 200, 288, 600, 24, (x, y) => G.dot(x, y, 4, '#e6f2f6', 2, .9)); G.glow(500, 300, 190, '#ff5a3a', .32 * f);
+    if (G.lab) { G.label(500, 300, 'Cartilage thins, bone rubs and spurs grow', 500, 566, {}); G.title(p.title || 'Slow wear and tear: the cushioning wears away and the bone underneath reacts'); }
   };
   A.mech = (G, p) => {
     const f = M[p.m] || M.inflam; if (!p.lb) return f(G, p);   // p.lb: the case's own words for the picture's labels, in drawing order
@@ -394,52 +441,55 @@
     if (G.lab) G.title(p.title || 'Through the scope: the bleeding point is injected, clipped or burned, or the blockage removed, with no cut in the skin');
   });
   T_('splint', (G, p) => { BG(G, '#151a20', '#05080b');
-    const f = G.k(.6, 5), c = G.ctx; const off = 30 * (1 - f);
+    const f = G.k(.6, 5), c = G.ctx, on = clamp(f * 1.5), shell = () => { for (const s of [-1, 1]) { const y = s < 0 ? 104 : 512, dy = s * 60 * (1 - on); c.save(); c.globalAlpha = on; c.translate(0, dy); c.fillStyle = '#f7f4ec'; c.fillRect(60, s < 0 ? y + 24 : y, 880, 14); const g = c.createLinearGradient(0, y, 0, y + 38); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#c4ccd3'); c.fillStyle = g; c.beginPath(); c.roundRect(50, s < 0 ? y - 8 : y + 12, 900, 34, 10); c.fill(); c.strokeStyle = 'rgba(120,132,144,.55)'; c.lineWidth = 2; for (let x = 60; x < 936; x += 22) { c.beginPath(); c.moveTo(x, s < 0 ? y - 6 : y + 14); c.lineTo(x + 14, s < 0 ? y + 24 : y + 44); c.stroke(); } c.restore(); } };
+    limb(G, {top: 144, bot: 512, x0: 40, x1: 960});
     if (p.soft) {   // nothing is broken: the sore tendon, ligament or joint is rested, and calms down
-      c.fillStyle = '#efe6d2'; c.fillRect(80, 318, 385, 56); c.fillRect(505, 318, 415, 56); c.fillStyle = '#e8dcc8'; c.beginPath(); c.moveTo(80, 262); c.quadraticCurveTo(500, 236, 920, 262); c.lineTo(920, 290); c.quadraticCurveTo(500, 268, 80, 290); c.fill();
-      G.glow(500, 268, 90, '#ff5a3a', .55 * (1 - .8 * f)); c.fillStyle = G.rgba('#f0f0f0', .3 * f); c.fillRect(60, 200, 880, 200); c.strokeStyle = G.rgba('#ffffff', .6 * f); c.lineWidth = 3; for (let x = 70; x < 940; x += 36) { c.beginPath(); c.moveTo(x, 200); c.lineTo(x + 20, 400); c.stroke(); }
-      if (G.lab) { G.label(500, 268, 'Sore tissue rests and calms down', 500, 500, {}); G.title(p.title || 'Splint, sling, brace or boot: takes the strain off while the soft tissue heals'); } return; }
-    c.fillStyle = '#efe6d2'; c.fillRect(80, 270, 400, 60); c.save(); c.translate(720, 300 + off); c.rotate(.1 * (1 - f)); c.fillRect(-200, -30, 400, 60); c.restore();
-    c.fillStyle = G.rgba('#f0f0f0', .35 * f); c.fillRect(60, 200, 880, 200); c.strokeStyle = G.rgba('#ffffff', .7 * f); c.lineWidth = 3; for (let x = 70; x < 940; x += 36) { c.beginPath(); c.moveTo(x, 200); c.lineTo(x + 20, 400); c.stroke(); }
-    G.glow(500, 300, 60 + 20 * G.pulse(.5), '#5fe08a', .3 * clamp(G.k(4, 7)));
-    if (G.lab) { G.label(500, 300, 'Held still in line: callus can bridge the gap', 500, 520, {}); G.title(p.title || 'Splint, sling or cast: keeps the pieces still and in line while they heal over weeks'); }
+      shaft(G, 40, 488, 366, 42, {k1: 1}); shaft(G, 512, 960, 366, 42, {k0: 1}); c.fillStyle = pat(c, 'tendon'); c.beginPath(); c.moveTo(40, 262); c.quadraticCurveTo(500, 222, 960, 262); c.lineTo(960, 292); c.quadraticCurveTo(500, 258, 40, 292); c.fill();
+      G.glow(500, 256, 110, '#ff4a2a', .75 * (1 - .85 * f)); G.swarm(Math.round(16 * (1 - f)), 3, 400, 200, 200, 100, (x, y) => G.dot(x, y, 6, '#ffb050', 6)); shell();
+      if (G.lab) { G.label(500, 256, 'Sore tissue rests and calms down', 500, 484, {}); G.title(p.title || 'Splint, sling, brace or boot: takes the strain off while the soft tissue heals'); } return; }
+    const off = 26 * (1 - f); clotIn(G, 500, 330, 84, 84 - 28 * f, .7 * (1 - .6 * f)); shaft(G, 506, 960, 326, 52, {j0: 1, dy: off, rot: .08 * (1 - f), cx: 740}); shaft(G, 40, 494, 326, 52, {j1: 1});
+    const h = clamp(G.k(4, 8)); if (h > 0) { c.save(); c.globalAlpha = h * .85; c.fillStyle = pat(c, 'cartilage'); for (const s of [-1, 1]) { c.beginPath(); c.moveTo(430, 326 + s * 52); c.quadraticCurveTo(500, 326 + s * 108, 570, 326 + s * 52); c.fill(); } c.restore(); }
+    shell(); G.glow(500, 326, 70 + 16 * G.pulse(.4), '#5fe08a', .25 * h);
+    if (G.lab) { G.label(500, 326, 'Held still in line: callus can bridge the gap', 500, 484, {}); G.title(p.title || 'Splint, sling or cast: keeps the pieces still and in line while they heal over weeks'); }
   });
   T_('fixation', (G, p) => { BG(G, '#151a20', '#05080b');
     const f = G.k(.6, 6), c = G.ctx, kind = p.kind || 'plate';
-    if (kind === 'replace') {
-      c.fillStyle = '#efe6d2'; c.fillRect(420, 300, 160, 260); c.beginPath(); c.arc(500, 250, 80, 0, 7); c.fillStyle = '#05080b'; c.fill();
-      c.fillStyle = '#efe6d2'; c.beginPath(); c.arc(500, 130, 120, 0, Math.PI); c.fill();
-      const y = 470 - 220 * Math.min(1, f * 1.2); c.fillStyle = '#9ab0c4'; c.fillRect(478, y, 44, 230); c.beginPath(); c.arc(500, y - 20, 62, 0, 7); c.fillStyle = '#d6dee6'; c.fill();
-      if (G.lab) { G.label(500, y - 20, p.what || 'A metal stem and ball replace the broken joint surface', 760, 470, {}); G.title(p.title || 'Joint replacement: the damaged joint is swapped for metal and plastic parts'); }
+    if (kind === 'replace') { limbUp(G, {top: 60, bot: 1100});
+      c.save(); c.beginPath(); c.moveTo(-10, 90); c.lineTo(760, 90); c.quadraticCurveTo(720, 200, 640, 262); c.arc(500, 250, 132, .1, Math.PI - .1, true); c.quadraticCurveTo(300, 200, -10, 190); c.closePath(); c.fillStyle = pat(c, 'spongy'); c.fill(); c.strokeStyle = '#f0e5cb'; c.lineWidth = 12; c.stroke(); c.restore();
+      const cup = clamp(f * 2.4), st = clamp(f * 2 - .5); c.save(); c.globalAlpha = cup; c.strokeStyle = steel(c, 380, 140, 620, 260); c.lineWidth = 17; c.beginPath(); c.arc(500, 250, 116, Math.PI + .08, -.08); c.stroke(); c.strokeStyle = '#f6f3ea'; c.lineWidth = 15; c.beginPath(); c.arc(500, 250, 99, Math.PI + .08, -.08); c.stroke(); c.restore();
+      c.save(); c.beginPath(); c.moveTo(412, 610); c.lineTo(404, 470); c.quadraticCurveTo(392, 400, 440, 380); c.lineTo(566, 356); c.quadraticCurveTo(604, 372, 596, 470); c.lineTo(588, 610); c.closePath(); c.fillStyle = pat(c, 'cortex'); c.fill(); c.beginPath(); c.moveTo(440, 610); c.lineTo(436, 470); c.quadraticCurveTo(436, 410, 462, 398); c.lineTo(552, 378); c.quadraticCurveTo(572, 392, 566, 470); c.lineTo(560, 610); c.closePath(); c.fillStyle = pat(c, 'spongy'); c.fill(); c.restore();
+      const y = 160 * (1 - st); c.save(); c.translate(0, -y); c.globalAlpha = clamp(st * 3); c.fillStyle = steel(c, 460, 0, 548, 0); c.beginPath(); c.moveTo(488, 620); c.lineTo(462, 420); c.lineTo(486, 330); c.lineTo(516, 330); c.lineTo(546, 404); c.lineTo(520, 620); c.fill(); const g = c.createRadialGradient(470, 216, 8, 500, 250, 90); g.addColorStop(0, '#ffffff'); g.addColorStop(.4, '#d5dde4'); g.addColorStop(1, '#7c8b98'); c.fillStyle = g; c.beginPath(); c.arc(500, 250, 86, 0, TAU); c.fill(); c.restore();
+      if (G.lab) { G.label(500, 250 - y, p.what || 'A metal stem and ball replace the broken joint surface', 770, 470, {}); G.title(p.title || 'Joint replacement: the damaged joint is swapped for metal and plastic parts'); }
       return; }
-    if (kind === 'fusion') {
-      for (let i = 0; i < 3; i++) { c.fillStyle = '#efe6d2'; c.fillRect(380, 90 + i * 150, 240, 100); if (i < 2) { c.fillStyle = f > .5 ? '#c9b98f' : '#6a5a7a'; c.fillRect(395, 190 + i * 150, 210, 50); } }
-      for (let i = 0; i < 3; i++) { const d = clamp(f * 2 - i * .2); c.fillStyle = '#c8d4de'; c.fillRect(330, 130 + i * 150, 60 * d, 14); c.fillRect(670 - 60 * d, 130 + i * 150, 60 * d, 14); }
-      c.fillStyle = '#9ab0c4'; const h = 320 * clamp(f * 1.4 - .3); c.fillRect(320, 130, 14, h); c.fillRect(666, 130, 14, h);
-      if (G.lab) { G.label(500, 300, p.what || 'Screws and rods lock the bones together while bone graft grows across', 790, 540, {}); G.title(p.title || 'Spinal fusion: the moving segment is held still until it heals into one bone'); }
+    if (kind === 'fusion') { limbUp(G, {top: 26, bot: 1100}); c.fillStyle = '#e9d9a8'; c.fillRect(674, 0, 54, 600); c.strokeStyle = '#c9ae62'; c.lineWidth = 3; c.strokeRect(674, -10, 54, 620);
+      for (let i = 0; i < 3; i++) { const y = 92 + i * 160; c.beginPath(); c.moveTo(352, y); c.lineTo(648, y); c.quadraticCurveTo(622, y + 56, 648, y + 112); c.lineTo(352, y + 112); c.quadraticCurveTo(378, y + 56, 352, y); c.fillStyle = pat(c, 'spongy'); c.fill(); c.strokeStyle = '#f0e5cb'; c.lineWidth = 9; c.stroke(); c.fillStyle = pat(c, 'cortex'); c.beginPath(); c.roundRect(732, y + 26, 150, 58, 20); c.fill();
+        if (i < 2) { c.fillStyle = f > .45 ? pat(c, 'spongy') : pat(c, 'cartilage'); c.beginPath(); c.roundRect(364, y + 119, 272, 34, 12); c.fill(); } }
+      for (let i = 0; i < 3; i++) { c.save(); c.globalAlpha = clamp(f * 6 - i); screw(c, 846, 148 + i * 160, Math.PI / 2, 380 * clamp(f * 2.2 - i * .25), 17); c.restore(); }
+      const h = 322 * clamp(f * 1.7 - .7); c.fillStyle = steel(c, 846, 0, 868, 0); if (h > 2) { c.beginPath(); c.roundRect(846, 146, 22, h, 10); c.fill(); }
+      if (G.lab) { G.label(857, 300, p.what || 'Screws and rods lock the bones together while bone graft grows across', 700, 560, {}); G.title(p.title || 'Spinal fusion: the moving segment is held still until it heals into one bone'); }
       return; }
-    c.fillStyle = '#efe6d2'; c.fillRect(80, 270, 830, 60); c.fillStyle = '#05080b'; c.fillRect(495, 266, 10 * (1 - f), 68);
-    if (kind === 'nail') {
-      c.fillStyle = '#9ab0c4'; c.fillRect(80, 290, 830 * Math.min(1, f * 1.3), 20);
-      for (let i = 0; i < 2; i++) { const d = clamp(f * 2 - .8 - i * .2); c.fillStyle = '#c8d4de'; c.fillRect(160 + i * 640, 250, 12, 100 * d); }
-      if (G.lab) { G.label(500, 300, p.what || 'A rod runs down the middle of the bone, locked with screws at each end', 500, 480, {}); G.title(p.title || 'Intramedullary nail: a rod inside the bone carries the load while it heals'); }
+    limb(G); const close = clamp(f * 1.6), gapx = 14 * (1 - close); clotIn(G, 500, 304, 74, 84, .55 * (1 - .5 * f)); shaft(G, 500 + gapx, 1040, 300, 56, {j0: 1, dy: 18 * (1 - close), rot: .05 * (1 - close), cx: 760}); shaft(G, -40, 488, 300, 56, {j1: 1});
+    if (kind === 'nail') { const L = 960 * clamp(f * 1.35); c.fillStyle = steel(c, 0, 282, 0, 318); c.beginPath(); c.roundRect(20, 282, L, 36, 16); c.fill(); for (const [i, x] of [120, 180, 830, 890].entries()) screw(c, x, 214, 0, 168 * clamp(f * 2.6 - 1.4 - i * .12), 14);
+      if (G.lab) { G.label(500, 300, p.what || 'A rod runs down the middle of the bone, locked with screws at each end', 500, 556, {}); G.title(p.title || 'Intramedullary nail: a rod inside the bone carries the load while it heals'); }
       return; }
-    if (kind === 'screw') {
-      for (let i = 0; i < 3; i++) { const d = clamp(f * 2 - .3 - i * .25); c.save(); c.translate(430 + i * 70, 220); c.rotate(.5); c.fillStyle = '#c8d4de'; c.fillRect(0, 0, 14, 170 * d); c.fillStyle = '#e8eef4'; c.fillRect(-8, -6, 30, 10); c.restore(); }
-      if (G.lab) { G.label(500, 300, p.what || 'Screws cross the break and squeeze the pieces together', 500, 480, {}); G.title(p.title || 'Screw fixation: compression across the fracture so it knits'); }
+    if (kind === 'screw') { for (let i = 0; i < 3; i++) { const d = clamp(f * 2 - .3 - i * .25); if (d > 0) screw(c, 372 + i * 78, 208 - 40 * (1 - d), -.86, 206 * d, 16); }
+      if (G.lab) { G.label(500, 300, p.what || 'Screws cross the break and squeeze the pieces together', 500, 556, {}); G.title(p.title || 'Screw fixation: compression across the fracture so it knits'); }
       return; }
-    if (kind === 'wire') {
-      for (let i = 0; i < 3; i++) { const d = clamp(f * 2 - .3 - i * .25); c.strokeStyle = '#c8d4de'; c.lineWidth = 6; c.beginPath(); c.moveTo(380 + i * 80, 200); c.lineTo(380 + i * 80 + 160 * d, 200 + 200 * d); c.stroke(); }
-      if (G.lab) { G.label(500, 300, p.what || 'Thin wires pin the pieces in line through the skin', 500, 480, {}); G.title(p.title || 'Pinning: wires hold the fragments until they knit'); }
+    if (kind === 'wire') { for (let i = 0; i < 3; i++) { const d = clamp(f * 2 - .3 - i * .25), x = 330 + i * 78; c.strokeStyle = steel(c, x, 60, x + 12, 72); c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, 62); c.lineTo(x + 236 * d, 62 + 288 * d); c.stroke(); }
+      if (G.lab) { G.label(500, 268, p.what || 'Thin wires pin the pieces in line through the skin', 500, 556, {}); G.title(p.title || 'Pinning: wires hold the fragments until they knit'); }
       return; }
-    c.fillStyle = '#9ab0c4'; c.fillRect(260, 238, 480 * Math.min(1, f * 1.3), 26);
-    for (let i = 0; i < 6; i++) { const d = clamp(f * 2 - .3 - i * .1); c.fillStyle = '#c8d4de'; c.fillRect(290 + i * 80, 210, 12, 40 + 90 * d); }
-    if (G.lab) { G.label(500, 250, p.what || 'Plate and screws hold the pieces exactly in place', 500, 480, {}); G.title(p.title || 'Surgical fixation: the fragments are lined up and held with metal so the bone heals straight'); }
+    c.save(); c.globalAlpha = clamp(f * 4); c.fillStyle = steel(c, 0, 222, 0, 244); c.beginPath(); c.roundRect(236, 220 - 40 * (1 - clamp(f * 3)), 528, 25, 9); c.fill(); c.restore();
+    for (let i = 0; i < 6; i++) screw(c, 280 + i * 88, 222, 0, 136 * clamp(f * 2.2 - .5 - i * .16), 15);
+    if (G.lab) { G.label(500, 232, p.what || 'Plate and screws hold the pieces exactly in place', 500, 556, {}); G.title(p.title || 'Surgical fixation: the fragments are lined up and held with metal so the bone heals straight'); }
   });
   T_('reduce', (G, p) => { BG(G, '#151a20', '#05080b');
-    const f = G.k(.8, 4), c = G.ctx; c.fillStyle = '#efe6d2'; c.fillRect(80, 270, 400, 60); c.save(); c.translate(720 - 20 * f, 300 + 60 * (1 - f)); c.rotate(.25 * (1 - f)); c.fillRect(-220, -30, 420, 60); c.restore();
-    G.arrow(860, 450, 860, 330, '#ffd34a', 5, 1 - f); G.arrow(940, 300, 990, 300, '#ffd34a', 5, 1 - f);
-    if (G.lab) G.title(p.title || 'Reduction: gentle traction pulls the pieces (or the joint) back into line, under pain relief or sedation');
+    const pull = G.k(.6, 3), f = G.k(2.6, 6), hint = 1 - G.k(6.5, 7.5);
+    if (p.joint) { const [bx, by] = ballJoint(G, 1 - f); G.arrow(800, by + 80, 800 + 130 * pull, by + 92 - 30 * f, '#ffd34a', 7, hint);
+      if (G.lab) { G.label(bx, by, f > .6 ? 'Back in its socket' : 'Out of its socket', 800, 566, {}); G.title(p.title || 'Reduction: a slow, steady pull tires the muscles, then the ball slides back into its socket'); } return; }
+    limb(G); clotIn(G, 504, 312, 88 - 16 * f, 100 - 24 * f, .75); const over = 60 * (1 - pull);
+    shaft(G, 512 - over, 1040, 300, 56, {j0: 1, dy: 46 * (1 - f), rot: .15 * (1 - f), dx: over * .4, cx: 770}); shaft(G, -40, 494, 300, 56, {j1: 1});
+    G.arrow(820, 440, 820 + 130 * pull, 440, '#ffd34a', 7, hint); G.arrow(560, 430, 560, 430 - 60 * f, '#ffd34a', 6, hint * clamp(f * 3));
+    if (G.lab) { G.label(504, 304, f > .6 ? 'The ends meet again' : 'First out to length, then in line', 420, 556, {}); G.title(p.title || 'Reduction: gentle traction pulls the pieces back into line, under pain relief or sedation'); }
   });
   T_('anticoag', (G, p) => { BG(G, '#16141c', '#06060a');
     const f = G.k(.8, 7), r = 90, cl = 130 * (1 - (p.lysis ? f : f * .15)); G.tube(0, W, 300, r, {wall: '#a8505a', lum: '#3a0e14', wt: 9});
@@ -510,11 +560,13 @@
     if (G.lab) G.title(p.title || 'Calming or clearing the immune attack: the harmful antibodies and immune cells are removed, blocked or turned down');
   });
   T_('rehab', (G, p) => { BG(G, '#141c20', '#05080a');
-    const f = G.k(.5, 8), c = G.ctx, a = Math.sin(G.t * 1.6) * .7 * (.4 + .6 * f);
-    c.strokeStyle = '#efe6d2'; c.lineWidth = 24; c.lineCap = 'round'; c.beginPath(); c.moveTo(300, 200); c.lineTo(500, 360); c.stroke(); c.beginPath(); c.moveTo(500, 360); c.lineTo(500 + Math.cos(-.6 + a) * 220, 360 + Math.sin(-.6 + a) * 220); c.stroke();
-    G.cell(400, 270, 90 * (0.8 + .3 * f), 30 * (0.8 + .3 * f), {fill: '#c0504a', edge: '#6a2a2a', nuc: false});
-    G.bar(860, 120, 34, 200, .2 + .7 * f, '#5fe08a', 'Strength');
-    if (G.lab) G.title(p.title || 'Rehabilitation: guided movement and strengthening bring back motion, strength and function over weeks');
+    const f = G.k(.5, 8), c = G.ctx, a = .5 - .5 * Math.cos(G.t * .9), bend = (.25 + .75 * f) * a; const Kx = 520, Ky = 390;
+    shaft(G, 40, 505, Ky - 10, 42, {k1: 1}); c.save(); c.translate(Kx, Ky - 10); c.rotate(.9 - 1.25 * bend); c.translate(-Kx, -Ky + 10); shaft(G, 535, 940, Ky - 10, 38, {k0: 1}); c.restore();
+    const an = .9 - 1.25 * bend, ix = Kx + Math.cos(an) * 90 + Math.sin(an) * 48, iy = Ky - 10 + Math.sin(an) * 90 - Math.cos(an) * 48, th = (34 + 22 * f) * (1 + .35 * bend);
+    c.strokeStyle = '#ece3cd'; c.lineWidth = 17; c.lineCap = 'round'; c.beginPath(); c.moveTo(400, 262); c.quadraticCurveTo(500, 262, ix, iy); c.stroke(); c.beginPath(); c.moveTo(60, 312); c.lineTo(110, 288); c.stroke();
+    c.save(); c.translate(250, 268); c.fillStyle = pat(c, 'muscle'); c.beginPath(); c.moveTo(-168, 24); c.bezierCurveTo(-110, -th * 1.6, 90, -th * 1.7, 168, -4); c.bezierCurveTo(90, th * .9, -90, th, -168, 24); c.fill(); c.fillStyle = shadeV(c, -th, th); c.fill(); c.restore();
+    G.bar(900, 60, 34, 190, .2 + .7 * f, '#5fe08a', 'Strength');
+    if (G.lab) { G.label(250, 262, 'The muscle grows and pulls again', 250, 130, {}); G.title(p.title || 'Rehabilitation: guided movement and strengthening bring back motion, strength and function over weeks'); }
   });
   T_('assess', (G, p) => { BG(G, '#111b22', '#05080c');
     window.CaseWalk && window.CaseWalk.monitor(G, 520, 80, 440, 320, p.v || {hr: 90, rr: 16, spo2: 97, bp: '120/75'});
@@ -532,6 +584,105 @@
     G.swarm(14, 5, 380, 200, 240, 240, (x, y, i) => { if (Math.hypot(x - 500, y - 320) < r - 14) G.rbc(x, y, 14, G.t + i); }, 8);
     G.bar(860, 120, 36, 200, .85 - .45 * f, f > .5 ? '#5fe08a' : '#ffb04a', 'BP');
     if (G.lab) G.title(p.title || ((p.n || 'The drug') + ' relaxes the vessel or the muscle: pressure and spasm ease'));
+  });
+  // a drug that does harm is stopped: it leaves the blood and lets go of the cells
+  T_('stop', (G, p) => { BG(G, '#17181f', '#06060a');
+    const f = G.k(1, 7), c = G.ctx; G.tube(0, W, 440, 70, {wall: '#b5555f', lum: '#3a1218', wt: 10}); G.flow(26, 3, u => [u * W, 440 + Math.sin(u * 30) * 34], .08, (x, y, i) => G.rbc(x, y, 13, G.t + i));
+    G.flow(Math.round(26 * (1 - f)) + 1, 6, u => [u * W, 440 + Math.cos(u * 26) * 44], .08, (x, y) => G.dot(x, y, 8, '#ffb04a', 8));
+    G.cell(620, 220, 190, 110, {fill: G.mix('#8a6a78', '#c89a8a', f), edge: '#6a3a4a', org: 6});
+    for (let i = 0; i < 6; i++) { const a = .5 + i * .42, x = 620 + Math.cos(a) * 192, y = 220 + Math.sin(a) * 112; G.dot(x, y, 9, '#5a6a7a', 4); const off = clamp(f * 1.5 - i * .12) * 60; if (off < 58) G.dot(x + Math.cos(a) * (12 + off), y + Math.sin(a) * (12 + off), 8, '#ffb04a', 6, 1 - off / 60); }
+    c.save(); c.translate(200, 190); c.fillStyle = 'rgba(210,226,238,.9)'; c.beginPath(); c.roundRect(-52, -70, 104, 128, 14); c.fill(); c.fillStyle = '#e8eef4'; c.fillRect(-40, -92, 80, 24); c.fillStyle = '#ffb04a'; for (let i = 0; i < 9; i++) { c.beginPath(); c.arc(-28 + (i % 3) * 28, 40 - Math.floor(i / 3) * 24, 9, 0, TAU); c.fill(); }
+    c.globalAlpha = G.k(.4, 1.4); c.strokeStyle = '#ff5a4a'; c.lineWidth = 13; c.beginPath(); c.arc(0, -6, 92, 0, TAU); c.moveTo(-64, -70); c.lineTo(64, 58); c.stroke(); c.restore();
+    G.bar(900, 100, 34, 200, .9 - .82 * f, '#ffb04a', 'Drug level');
+    if (G.lab) G.title(p.title || 'Stopped or held back: the drug leaves the blood, lets go of the cells, and its harm fades');
+  });
+  // food: the finger-like folds of the small bowel take it up
+  T_('feed', (G, p) => { BG(G, '#1c1714', '#080605');
+    const f = G.k(.6, 6), c = G.ctx; c.fillStyle = '#8a4a44'; c.fillRect(0, 470, W, 130);
+    for (let i = 0; i < 5; i++) { const x = 110 + i * 170, h = (p.weak ? 130 + 90 * f : 220), y0 = 480; c.fillStyle = '#c98078'; c.beginPath(); c.moveTo(x - 52, y0); c.bezierCurveTo(x - 58, y0 - h * .7, x - 40, y0 - h, x, y0 - h); c.bezierCurveTo(x + 40, y0 - h, x + 58, y0 - h * .7, x + 52, y0); c.fill(); c.strokeStyle = '#efb4a8'; c.lineWidth = 7; c.stroke();
+      c.strokeStyle = '#c8303a'; c.lineWidth = 7; c.beginPath(); c.moveTo(x - 20, y0 + 40); c.lineTo(x - 18, y0 - h * .72); c.quadraticCurveTo(x, y0 - h * .92, x + 18, y0 - h * .72); c.lineTo(x + 20, y0 + 40); c.stroke(); }
+    G.flow(26, 3, u => [u * W, 150 + Math.sin(u * 22) * 50], .07, (x, y, i) => G.dot(x, y, 10 + (i % 3) * 2, ['#ffd34a', '#ff9a5a', '#9fe0a0'][i % 3], 5));
+    G.flow(Math.round(6 + 20 * f), 5, u => { const k = Math.floor(u * 4.99), v = (u * 5) % 1, x = 110 + k * 170; return [x + 60 * (1 - v) * (k % 2 ? 1 : -1), 220 + v * 230]; }, .11, (x, y, i) => G.dot(x, y, 6, ['#ffd34a', '#ff9a5a', '#9fe0a0'][i % 3], 5));
+    G.bar(930, 120, 34, 200, .2 + .7 * f, '#5fe08a', 'Energy');
+    if (G.lab) { G.label(110, 300, 'Folds of the small bowel', 250, 560, {}); G.title(p.title || 'Food through the bowel: the folds take up sugar, protein and fat, and stay healthy themselves'); }
+  });
+  // warming or cooling: skin vessels open or close and the core temperature moves back
+  T_('temp', (G, p) => { const cool = p.cool; BG(G, cool ? '#12202c' : '#241a14', '#06080a');
+    const f = G.k(.8, 7), c = G.ctx; tis(G, 0, 230, W, 370, '#c98f7c', 4); c.fillStyle = cool ? '#bfe4ff' : '#ffb27a'; c.globalAlpha = .35; c.fillRect(0, 214, W, 18); c.globalAlpha = 1;
+    G.flow(24, 2, u => [(u * 37 % 1) * 840 + 40, cool ? 232 - u * 190 : 40 + u * 190], .16, (x, y) => G.dot(x, y, 7, cool ? '#ff8a5a' : '#ffb04a', 10, .8));
+    const w = cool ? 20 + 26 * f : 14 + 24 * f; G.tube(0, 820, 380, w, {wall: '#b5555f', lum: '#3a1218', wt: 8}); G.flow(18, 6, u => [u * 820, 380 + Math.sin(u * 28) * w * .4], .05 + .05 * f, (x, y, i) => G.rbc(x, y, 12, G.t + i));
+    const t = cool ? 40.8 - 2.2 * f : 32.6 + 3.6 * f, x = 900; c.fillStyle = '#dfe8ee'; c.beginPath(); c.roundRect(x - 16, 90, 32, 330, 16); c.fill(); c.beginPath(); c.arc(x, 440, 34, 0, TAU); c.fill(); const hot = G.mix('#5fb8ff', '#ff4a3a', clamp((t - 32) / 9)); c.fillStyle = hot; c.beginPath(); c.arc(x, 440, 24, 0, TAU); c.fill(); const h = 40 + 260 * clamp((t - 31) / 11); c.beginPath(); c.roundRect(x - 8, 430 - h, 16, h, 8); c.fill();
+    if (G.lab) { G.text(x, 520, t.toFixed(1) + ' °C', {fs: 24, w: 800, col: '#fff'}); G.label(400, 224, 'Skin', 180, 180, {}); G.title(p.title || (cool ? 'Cooling: heat leaves through the skin while its vessels are open, and the core comes down' : 'Warming: heat goes in through the skin, and the core comes back up slowly')); }
+  });
+  // drugs and rays against cells that divide too fast
+  T_('chemo', (G, p) => { BG(G, '#17151e', '#06060a');
+    const f = G.k(1, 7), H2 = i => { const x = Math.sin(i * 78.23) * 43758.5; return x - Math.floor(x); };
+    for (let i = 0; i < 15; i++) { const a = i * 2.4, r = 30 + 42 * Math.sqrt(i), x = 470 + Math.cos(a) * r * 1.25, y = 320 + Math.sin(a) * r, d = clamp(f * 1.7 - H2(i) * .7), R = 44 * (1 - .75 * d); if (d < .98) { G.ctx.save(); G.ctx.globalAlpha = 1 - .8 * d; G.cell(x, y, R, R * .92, {fill: G.mix('#7a4a86', '#5a4a52', d), edge: '#3c1f48', wob: .14, seed: i}); G.ctx.restore(); } }
+    for (let i = 0; i < 5; i++) G.cell(110 + i * 24, 480 - i * 74, 48, 42, {fill: '#c89a8a', edge: '#7a4a3a', seed: 40 + i});
+    if (p.ray) { const c = G.ctx; c.save(); c.globalAlpha = .2 + .12 * Math.sin(G.t * 3); c.fillStyle = '#8fe0ff'; for (const [x0, y0] of [[980, 60], [980, 560], [420, 20]]) { c.beginPath(); c.moveTo(x0 - 14, y0); c.lineTo(400, 250); c.lineTo(540, 390); c.lineTo(x0 + 14, y0); c.fill(); } c.restore(); }
+    else G.flow(18, 3, u => [980 - u * 420, 110 + u * 190 + Math.sin(u * 9) * 20], .13, (x, y) => G.dot(x, y, 8, '#5fe0c0', 8));
+    G.bar(900, 330, 34, 180, .92 - .8 * f, '#b06ad0', 'Tumor');
+    if (G.lab) { G.label(158, 406, 'Healthy cells', 170, 170, {}); G.title(p.title || (p.ray ? 'Rays break the DNA of cells that divide too fast: they stop dividing and die' : (p.n || 'The drug') + ': cells that divide too fast stop dividing and die')); }
+  });
+  // what the blood needs to clot: a fibrin net holds the plug in the hole
+  T_('factor', (G, p) => { BG(G, '#1a1216', '#07050a');
+    const f = G.k(.8, 7), c = G.ctx; tis(G, 0, 0, W, 170, '#b88070', 3); G.tube(0, W, 330, 150, {wall: '#b5555f', lum: '#4a141a', wt: 16}); c.fillStyle = '#4a141a'; c.fillRect(440, 150, 120, 44);
+    G.flow(34, 2, u => [u * W, 340 + Math.sin(u * 26) * 96], .09, (x, y, i) => G.rbc(x, y, 14, G.t + i)); const leak = 1 - clamp(f * 1.25);
+    if (leak > .04) G.flow(Math.round(16 * leak) + 1, 5, u => [500 + Math.sin(u * 7) * 26, 220 - u * 190], .22, (x, y, i) => G.rbc(x, y, 12, i));
+    for (let i = 0; i < 16; i++) if (i / 16 < f * 1.3) { const x = 448 + (i % 6) * 21 + (i > 11 ? 10 : 0), y = 208 - Math.floor(i / 6) * 17; G.dot(x, y, 10, '#e8c890', 4); }
+    c.save(); c.globalAlpha = clamp(f * 1.6 - .5); c.strokeStyle = '#f6e6b8'; c.lineWidth = 2.6; for (let i = 0; i < 12; i++) { c.beginPath(); c.moveTo(430 + i * 12, 214); c.quadraticCurveTo(500 + Math.sin(i * 2.1) * 40, 188 - (i % 4) * 9, 570 - i * 11, 164 + (i % 3) * 14); c.stroke(); } c.restore();
+    G.bar(910, 380, 34, 170, .15 + .75 * f, '#5fe08a', 'Clotting');
+    if (G.lab) { G.label(500, 186, 'Platelets and a net of fibrin close the hole', 250, 90, {}); G.title(p.title || (p.n || 'The treatment') + ': the blood can build a firm clot again and the leak closes'); }
+  });
+  // antibodies given or learned: they catch the germ or the poison
+  T_('antibody', (G, p) => { BG(G, '#141a22', '#05080c');
+    const f = G.k(.8, 7), c = G.ctx, Y = (x, y, a, al) => { c.save(); c.globalAlpha = al; c.translate(x, y); c.rotate(a); c.strokeStyle = '#7fe0ff'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 22); c.lineTo(0, 0); c.lineTo(-13, -16); c.moveTo(0, 0); c.lineTo(13, -16); c.stroke(); c.restore(); };
+    for (let k = 0; k < 4; k++) { const x = 230 + k * 180, y = 250 + (k % 2) * 130 + Math.sin(G.t * .7 + k) * 8, R = 46; c.fillStyle = G.mix('#d8503a', '#6a5058', clamp(f * 1.4 - k * .1)); c.beginPath(); c.arc(x, y, R, 0, TAU); c.fill(); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; G.dot(x + Math.cos(a) * (R + 9), y + Math.sin(a) * (R + 9), 6, '#ff9a7a', 3); }
+      for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + .2, on = clamp(f * 1.8 - i * .13 - k * .08), d = R + 34 + 170 * (1 - on); Y(x + Math.cos(a) * d, y + Math.sin(a) * d, a - Math.PI / 2, on); } }
+    if (G.lab) G.title(p.title || (p.vac ? 'Vaccine: the body learns to make its own antibodies, days before the germ arrives' : 'Antibodies catch the germ or the poison before it can reach the cells'));
+  });
+  // a tube inside a vessel: it opens a narrow place, or plugs a bleeding one
+  T_('cath', (G, p) => { BG(G, '#181318', '#07060a');
+    const f = G.k(1, 7), c = G.ctx; tis(G, 0, 0, W, H, '#8a5a58', 5);
+    if (p.plug) { G.tube(0, W, 380, 62, {wall: '#c0606a', lum: '#4a141a', wt: 11}); c.strokeStyle = '#c0606a'; c.lineWidth = 62; c.beginPath(); c.moveTo(560, 330); c.quadraticCurveTo(620, 200, 760, 130); c.stroke(); c.strokeStyle = '#4a141a'; c.lineWidth = 42; c.stroke();
+      G.flow(24, 2, u => [u * W, 380 + Math.sin(u * 30) * 30], .09, (x, y, i) => G.rbc(x, y, 12, G.t + i)); const out = 1 - clamp(f * 1.3 - .2); if (out > .04) G.flow(Math.round(20 * out) + 1, 7, u => [600 + u * 240, 250 - u * 150 + Math.sin(u * 12) * 12], .3, (x, y, i) => G.rbc(x, y, 11, i));
+      const t = G.k(.4, 2.4); c.strokeStyle = '#e8f0f6'; c.lineWidth = 11; c.lineCap = 'round'; c.beginPath(); c.moveTo(-10, 392); c.quadraticCurveTo(330 * t, 392, 520 * t, 388); if (t > .9) c.quadraticCurveTo(580, 330, 606, 262); c.stroke();
+      c.strokeStyle = '#d8dee8'; c.lineWidth = 4; for (let i = 0; i < 7; i++) if (f > .25 + i * .08) { c.beginPath(); c.ellipse(632 + i * 9, 218 - i * 9, 17, 11, i * .9, 0, TAU); c.stroke(); }
+      if (G.lab) { G.label(650, 200, 'Plugs or coils in the bleeding branch', 800, 520, {}); G.title(p.title || (p.n || 'Embolization') + ': through a thin tube in the artery, plugs are left in the branch that bleeds'); } return; }
+    const o = clamp(f * 1.4 - .35), r0 = 90, neck = 20 + 62 * o; c.fillStyle = '#c0606a'; c.fillRect(0, 300 - r0 - 14, W, 2 * r0 + 28); c.fillStyle = '#4a141a'; c.beginPath(); c.moveTo(0, 300 - r0); c.lineTo(330, 300 - r0); c.bezierCurveTo(420, 300 - r0, 420, 300 - neck, 500, 300 - neck); c.bezierCurveTo(580, 300 - neck, 580, 300 - r0, 670, 300 - r0); c.lineTo(W, 300 - r0); c.lineTo(W, 300 + r0); c.lineTo(670, 300 + r0); c.bezierCurveTo(580, 300 + r0, 580, 300 + neck, 500, 300 + neck); c.bezierCurveTo(420, 300 + neck, 420, 300 + r0, 330, 300 + r0); c.lineTo(0, 300 + r0); c.fill();
+    c.fillStyle = '#e8cf90'; for (const sg of [-1, 1]) { c.beginPath(); c.moveTo(360, 300 + sg * r0); c.bezierCurveTo(430, 300 + sg * r0, 430, 300 + sg * (neck + 4), 500, 300 + sg * (neck + 4)); c.bezierCurveTo(570, 300 + sg * (neck + 4), 570, 300 + sg * r0, 640, 300 + sg * r0); c.fill(); }
+    G.flow(Math.round(8 + 26 * o), 2, u => [u * W, 300 + Math.sin(u * 30) * (Math.abs(u - .5) < .1 ? neck * .5 : 54)], .05 + .07 * o, (x, y, i) => G.rbc(x, y, 13, G.t + i));
+    c.strokeStyle = '#cfd8e0'; c.lineWidth = 3; c.globalAlpha = clamp(o * 1.6); for (let x = 400; x < 600; x += 25) { const h = Math.min(r0, neck + Math.abs(x - 500) * .25); c.beginPath(); c.moveTo(x, 300 - h); c.lineTo(x + 25, 300 + h); c.moveTo(x + 25, 300 - h); c.lineTo(x, 300 + h); c.stroke(); } c.globalAlpha = 1;
+    if (G.lab) { G.label(500, 300 - neck, 'The narrow or blocked part is opened from inside', 760, 540, {}); G.title(p.title || (p.n || 'Opened from inside') + ': a tube in the vessel opens the way and the blood runs again'); }
+  });
+  // the machine that takes the picture (the picture itself is on the page with the tests)
+  T_('scan', (G, p) => { const kd = p.kind || 'ct'; BG(G, '#18222b', '#070b10');
+    const f = G.k(.5, 6), c = G.ctx, person = (x, y, k = 1) => { c.save(); c.translate(x, y); c.scale(k, k); c.fillStyle = '#e0b090'; c.beginPath(); c.arc(-190, -22, 27, 0, TAU); c.fill(); c.fillStyle = '#7fa6c8'; c.beginPath(); c.roundRect(-160, -44, 190, 44, 20); c.fill(); c.fillStyle = '#5f86ab'; c.beginPath(); c.roundRect(10, -36, 200, 36, 16); c.fill(); c.fillStyle = '#e0b090'; c.beginPath(); c.roundRect(-120, -18, 120, 14, 7); c.fill(); c.restore(); };
+    if (kd === 'us') { person(420, 430, 1.35); c.fillStyle = '#d9e2ea'; c.fillRect(130, 430, 640, 26); const x = 300 + 60 * Math.sin(G.t * .7), y = 366; c.fillStyle = '#e8eef4'; c.beginPath(); c.roundRect(x - 13, y - 74, 26, 62, 9); c.fill(); c.fillStyle = '#4a5a6a'; c.fillRect(x - 17, y - 16, 34, 12); c.strokeStyle = '#8a9aa8'; c.lineWidth = 5; c.beginPath(); c.moveTo(x, y - 74); c.bezierCurveTo(x + 20, 190, 560, 250, 700, 220); c.stroke();
+      c.fillStyle = '#0a0f14'; c.beginPath(); c.roundRect(700, 90, 250, 220, 12); c.fill(); c.save(); c.beginPath(); c.moveTo(825, 104); c.arc(825, 104, 190, .95, Math.PI - .95); c.clip(); for (let i = 0; i < 420; i++) { const a = .95 + (i * .618 % 1) * (Math.PI - 1.9), r = 20 + (i * .377 % 1) * 170; c.fillStyle = `rgba(220,230,240,${.12 + .35 * Math.abs(Math.sin(i * 5.1 + Math.floor(G.t * 7)))})`; c.fillRect(825 + Math.cos(a) * r, 104 + Math.sin(a) * r, 5, 2.5); } c.fillStyle = 'rgba(4,8,12,.9)'; c.beginPath(); c.ellipse(825 + 10 * Math.sin(G.t * .7), 210, 38, 26, .2, 0, TAU); c.fill(); c.restore(); }
+    else if (kd === 'eye') { c.fillStyle = '#e0b090'; c.fillRect(0, 60, W, 480); c.fillStyle = '#f4f1ec'; c.beginPath(); c.moveTo(60, 300); c.quadraticCurveTo(290, 110, 520, 300); c.quadraticCurveTo(290, 470, 60, 300); c.fill(); const big = 34 + 34 * f; c.fillStyle = '#6a8a4a'; c.beginPath(); c.arc(290, 296, 92, 0, TAU); c.fill(); c.fillStyle = '#0a0c10'; c.beginPath(); c.arc(290, 296, big, 0, TAU); c.fill(); G.glow(290, 296, 26 + 20 * f, '#ff9a5a', .8 * f);
+      c.save(); c.globalAlpha = .28; c.fillStyle = '#fff3c0'; c.beginPath(); c.moveTo(620, 300); c.lineTo(290, 296 - big); c.lineTo(290, 296 + big); c.fill(); c.restore(); c.fillStyle = '#0a0f14'; c.beginPath(); c.arc(760, 300, 196, 0, TAU); c.fill(); const g = c.createRadialGradient(760, 300, 20, 760, 300, 186); g.addColorStop(0, '#e8783a'); g.addColorStop(1, '#8a2c14'); c.fillStyle = g; c.globalAlpha = f; c.beginPath(); c.arc(760, 300, 184, 0, TAU); c.fill(); c.fillStyle = '#ffe0a0'; c.beginPath(); c.arc(820, 292, 30, 0, TAU); c.fill(); c.lineCap = 'round'; for (const [a, l] of [[-1.9, 150], [-2.5, 170], [2.4, 165], [1.8, 140], [-1.1, 110], [1, 105]]) for (const [cl, w, o] of [['#7a1410', 8, .08], ['#d8402a', 5, -.08]]) { c.strokeStyle = cl; c.lineWidth = w; c.beginPath(); c.moveTo(820, 292); c.quadraticCurveTo(820 + Math.cos(a + o + .35) * l * .6, 292 + Math.sin(a + o + .35) * l * .6, 820 + Math.cos(a + o) * l, 292 + Math.sin(a + o) * l); c.stroke(); } c.globalAlpha = 1;
+      if (G.lab) G.label(820, 292, 'Optic nerve head', 900, 560, {}); }
+    else if (kd === 'xray') { person(400, 420, 1.3); c.fillStyle = '#d9e2ea'; c.fillRect(120, 420, 620, 20); c.fillStyle = '#33424f'; c.fillRect(180, 446, 420, 14); c.fillStyle = '#c8d4de'; c.beginPath(); c.roundRect(320, 70, 130, 62, 10); c.fill(); c.fillStyle = '#8a9aa8'; c.fillRect(372, 0, 26, 74); const on = G.k(2, 2.6) * (1 - G.k(4.4, 5)); c.save(); c.globalAlpha = .1 + .35 * on; c.fillStyle = '#9fe0ff'; c.beginPath(); c.moveTo(350, 132); c.lineTo(420, 132); c.lineTo(560, 446); c.lineTo(210, 446); c.fill(); c.restore(); }
+    else { const mr = kd === 'mri', cx = 620, cy = 300; c.fillStyle = mr ? '#dfe6ec' : '#e8edf2'; c.beginPath(); if (mr) c.roundRect(cx - 170, 90, 330, 420, 40); else c.arc(cx, cy, 215, 0, TAU); c.fill(); c.fillStyle = '#0b1218'; c.beginPath(); c.ellipse(cx, cy, mr ? 92 : 104, mr ? 92 : 104, 0, 0, TAU); c.fill();
+      if (!mr) { const a = G.t * 2.4; c.strokeStyle = '#5fd0ff'; c.lineWidth = 12; c.beginPath(); c.arc(cx, cy, 126, a, a + .5); c.stroke(); c.beginPath(); c.arc(cx, cy, 126, a + Math.PI - .4, a + Math.PI + .9); c.stroke(); c.save(); c.globalAlpha = .18; c.fillStyle = '#8fe0ff'; c.beginPath(); c.moveTo(cx + Math.cos(a + .25) * 120, cy + Math.sin(a + .25) * 120); c.arc(cx, cy, 120, a + Math.PI - .4, a + Math.PI + .9); c.fill(); c.restore(); }
+      else for (let i = 0; i < 4; i++) { c.strokeStyle = `rgba(120,200,255,${.35 * (1 - ((G.t * .5 + i / 4) % 1))})`; c.lineWidth = 4; c.beginPath(); c.arc(cx, cy, 96 + 70 * ((G.t * .5 + i / 4) % 1), 0, TAU); c.stroke(); }
+      const x = 250 + 250 * f; c.fillStyle = '#c3cfda'; c.fillRect(x - 330, 372, 600, 20); c.fillStyle = '#44586a'; c.fillRect(160, 392, 60, 160); c.save(); c.beginPath(); c.rect(0, 0, cx + 100, H); c.clip(); person(x, 374, 1.05); c.restore(); c.fillStyle = mr ? '#dfe6ec' : '#e8edf2'; }
+    if (G.lab) G.title(p.title || p.n || 'The scan');
+  });
+  // less water in: the watered-down blood gets its salt back
+  T_('restrict', (G, p) => { BG(G, '#13202a', '#05080c');
+    const f = G.k(.8, 7), c = G.ctx, x = 190; c.fillStyle = 'rgba(200,226,240,.18)'; c.strokeStyle = '#cfe2ee'; c.lineWidth = 6; c.beginPath(); c.moveTo(x - 80, 130); c.lineTo(x - 62, 440); c.lineTo(x + 62, 440); c.lineTo(x + 80, 130); c.fill(); c.stroke();
+    const lv = 170 + 170 * f; c.fillStyle = 'rgba(90,170,230,.75)'; c.beginPath(); c.moveTo(x - 80 + (lv - 130) * .058 + 5, lv); c.lineTo(x - 59, 436); c.lineTo(x + 59, 436); c.lineTo(x + 80 - (lv - 130) * .058 - 5, lv); c.fill(); c.strokeStyle = '#ffd34a'; c.setLineDash([12, 8]); c.beginPath(); c.moveTo(x - 100, 340); c.lineTo(x + 100, 340); c.stroke(); c.setLineDash([]);
+    G.tube(360, W, 320, 110 - 26 * f, {wall: '#b5555f', lum: '#3a1218', wt: 12}); G.flow(18, 2, u => [360 + u * 640, 320 + Math.sin(u * 24) * 60], .07, (px, y, i) => G.rbc(px, y, 14, G.t + i)); G.swarm(16, 4, 380, 250, 540, 140, (px, y) => G.ion(px, y, 'Na', '#ffd34a', 9)); G.swarm(Math.round(46 * (1 - .75 * f)), 9, 370, 240, 560, 160, (px, y) => G.dot(px, y, 6, '#7fc8ff', 3, .7));
+    if (G.lab) { G.label(x, 340, 'Limit for the day', x + 20, 520, {}); G.title(p.title || 'Fluid restriction: less water in than out, so the sodium in the blood rises slowly'); }
+  });
+  // blue light under the skin
+  T_('light', (G, p) => { BG(G, '#101c34', '#04070e');
+    const f = G.k(.6, 7), c = G.ctx; for (let i = 0; i < 5; i++) { const x = 140 + i * 180; c.fillStyle = '#bfe0ff'; c.beginPath(); c.roundRect(x - 60, 40, 120, 18, 9); c.fill(); c.save(); c.globalAlpha = .18; c.fillStyle = '#4a8aff'; c.beginPath(); c.moveTo(x - 60, 58); c.lineTo(x + 60, 58); c.lineTo(x + 130, 300); c.lineTo(x - 130, 300); c.fill(); c.restore(); }
+    tis(G, 0, 290, W, 310, '#d8a890', 4); G.tube(0, W, 440, 36, {wall: '#b5555f', lum: '#3a1218', wt: 8});
+    G.swarm(Math.round(34 * (1 - .8 * f)) + 3, 3, 40, 310, 920, 90, (x, y) => G.dot(x, y, 8, '#ffd83a', 7)); G.flow(Math.round(26 * f) + 1, 5, u => [u * W, 440 + Math.sin(u * 24) * 16], .1, (x, y) => G.dot(x, y, 7, '#8fe08a', 6));
+    if (G.lab) { G.label(300, 350, 'Bilirubin in the skin', 170, 550, {}); G.title(p.title || 'Blue light changes bilirubin in the skin into a form that leaves with bile and urine'); }
   });
   // what happens afterward when there are no bedside numbers: healing over days and weeks
   A.heal = (G, p) => { BG(G, '#121c18', '#05080a');
@@ -587,22 +738,80 @@
   ];
   const FIRST = [['assess', /^(volume (exam|status)|airway|abc|a-?b-?c|assess|monitor|check|blood gas|labs?\b|history|exam|confirm|look for|stop |hold |avoid |patient education|education|consult|refer|cbc|bmp|cmp|coag|type and|blood culture|cultures|lactate|ecg|ekg|ct\b|mri|ultrasound|x-?ray|imaging|pocus|bladder scan|urinalysis|urine|serial|neuro check|vbg|abg|poc|point-of-care|glasgow|score|stool|biopsy|lp\b|lumbar puncture|eeg|emg|nerve conduction|echo|duplex|doppler|(urgent )?upper gi (contrast|series)|contrast (study|swallow)|barium|npo\b|nothing by mouth)/i],
     ['drain', /^(nasogastric|orogastric|gastric|ng) tube|^ngt\b/i], ['surgery', /^ladd\b/i],
-    ['glucose', /dextrose|\bd50\b|\bd10\b|glucose gel|oral glucose|glucagon/i]];
-  function txAnim(name, why) {
-    const s = name + ' ' + (why || '');
-    for (const [k, re] of FIRST) if (re.test(name.trim())) return k;
-    for (const [k, re] of TXC) if (re.test(name)) return k;
-    for (const [k, re] of TXC) if (re.test(s)) return k;
-    return 'generic';
+    ['glucose', /dextrose|^glucose infusion|\bd50\b|\bd10\b|glucose gel|oral glucose|glucagon/i]];
+  // The picture of a treatment comes from its NAME. Its reason is not read: "no traction", "volume of the pelvis" or "blood pressure"
+  // in the reason once gave a pelvic binder an IV bag. NAME is read from top to bottom, then the simulator's own key, then TXC.
+  const NAME = [
+    ['insulin', /^(iv |low-dose |basal |subcut(aneous)? basal |potassium first, then )?insulin|^\d+ units insulin/i],
+    // names that carry a word of another treatment
+    ['stop', /^(stop|hold)(?! dialysis; 3%|.*(inflow|dantrolene|reverse$))/i], ['diuretic', /^loop diuretic/i], ['lab', /^calcium, pth/i], ['iron', /^replace iron/i], ['scope', /^barrett/i], ['electrolyte', /^(iv )?(phosphate|potassium) replacement/i], ['feed', /^lactase/i], ['water', /^d5w/i],
+    ['steroid', /^stress-dose/i], ['generic', /^ursodiol|^neostigmine/i], ['splint', /splint after the release/i], ['assess', /neurotoxicity \(ice\)|sun protection|^refer|^call a |^plan (the|to)|airway, breathing, circ|hand washing|remove the central line|underlying cause|treat the cause|fewer and smaller|surveillance|manometry|tube out, then|^wash the wound|deworm|bladder diary|catheters$|no more cath|^look at the throat/i],
+    ['bloodlet', /phlebotomy|venesection/i], ['drain', /^needling|larger catheter|double-j|radiofrequency/i], ['scope', /encrusted stent/i], ['fixation', /^external frame|\bfusion\b/i], ['restrict', /fluid restriction/i], ['water', /free water/i],
+    ['abx', /\bTB treatment|artesunate|HIV treatment|echinocandin|amphotericin|itraconazole|albendazole|rifaximin|carbapenem|tinidazole|pylori eradication|chest infection|vancomycin|antibiotics\b.*culture/i],
+    ['immune', /anakinra|tocilizumab|etanercept|hydroxychloroquine|methotrexate once|apremilast|steroid-refractory/i], ['relax', /\bace inhibitor (or|if)|captopril|^treat a bp/i], ['hormoneR', /hormone therapy|contraceptive pill|combined oral|letrozole|\bhcg\b|gnrh|braces rarely|vitamin d3?\b(?!.*(iron|lact|tamin))/i],
+    ['vitamin', /thiamine|folic acid \d|hydroxocobalamin|vitamins? b12/i], ['acid', /^ppi\b/i], ['analgesia', /^pain medicine|^rest, ice and elevation/i], ['anticoag', /^vte prophylaxis/i], ['electrolyte', /^phosphate binder|calcium infusion|^urea, salt/i], ['feed', /^fiber/i], ['rehab', /^lifestyle|^weight loss/i],
+    ['lab', /^24-h|vein sampling|antiphospholipid|fluid balance every/i], ['fluidsB', /^antigen-negative/i], ['factor', /^platelets(,|$| for| under)(?! liver)/i], ['fluids', /^fluids and electro|^lactated ringer|^sedation and paralysis/i], ['temp', /bowel bag/i], ['antibody', /^vaccinate/i], ['oxygen', /^support breathing/i], ['surgery', /^urology: the def|^ablation|^access surgeon/i],
+    ['fluids', /^stop dialysis; 3%/i], ['drain', /^stop the inflow/i], ['generic', /^stop the trigger, dantrolene/i], ['reverse', /^stop (all )?anticoag/i],
+    ['splint', /held still|no traction|head padded|flat, log roll|harness|strap below|taping|patellar tap|\bshoe\b|unload|off the area|crutch|collar|halo\b|pelvic binder|positioning$|heel cushions/i],
+    ['stop', /^(stop|hold|avoid|no injections|cut the opioid|lower the immuno|lower or stop|review medicines|no throwing|less running|next time:)/i],
+    // tests: the machine that takes the picture, or the tubes in the analyzer
+    ['temp', /warm(ing)? (the patient|room)|rewarm|keep him warm|^blankets|cooling/i],
+    ['drain', /^(aspirate|draw off|draw the fluid|take fluid|needle aspiration|hip aspiration|diagnostic paracentesis|paracentesis|large-volume paracentesis|bone marrow aspirate|fine-needle|incision and drainage|cut and drain|drain\b|pair:|percutaneous (image|nephro|chole)|suprapubic|urethral catheter|three-way|nasogastric|put a catheter|continuous suction|rectal tube|washout of the tendon|warm saline rectal|bladder pressure)/i],
+    ['scope', /^(endoscop|upper endoscopy|urgent endoscopy|colonoscop|ercp|cystoscop|bronchoscop|arthroscop|barrett|rubber band)|variceal band|\bpoem\b|small scope|eus-guided/i],
+    ['cath', /emboliz|embolectomy|angioplasty|\bstent\b|\btips\b|\btace\b|declot|interventional radiology/i],
+    ['scan', /^(non-contrast |contrast |adrenal ct|air or saline enema|ophthalmology|ct\b|mri\b|mrcp|pituitary mri|prostate mri|right upper quadrant|abdominal (ultra|x)|thyroid ultra|renal ultra|kidney ultra|bedside fast|duplex|echo|ultrasound|erect chest|x-ray|belly x-ray|bladder scan|dexa\b|sestamibi|ga-68|barium|upper gi|voiding cysto|gastric emptying scint|formal visual fields|look at the retina|dilated eye)|\bpet\b|elastography|\bflourosc|contrast enema/i],
+    ['ecg', /^(12-lead )?ecg\b|cardiac monitor|^look at the ecg/i],
+    ['lab', /electrophoresis|cytometry|\bpcr\b|antibody test|antigen|serology|genotyp|gene test|genetic test|karyotyp|chromosome|\bcoombs|antiglobulin|\btests?\b|\b(acetaminophen|erythropoietin|apixaban|antitrypsin) level|\bLFTs\b|\btsh\b|hba1c|random cortisol|^prolactin|\bratio\b|24-?h(our)? urine|blood (film|smear)|^repeat|lipase|triglycerides and|transferrin|bilirubin,|anti-xa|pregnancy ranges|^group, screen|type and (screen|crossmatch)|^crossmatch|red cell typing|blood cultures|cultures?\b|urinalys|urine (electrolytes|na\b|albumin|osmol)|osmolality|^serial|electrolytes(,| every)|sodium every|^cbc|^bmp|blood gas|blood count|^glucose, hba|igf-1|metanephrines|methylmalonic|anti-?body and|^platelets, |mixing study|factor xii|hemoglobin studies|sodium and hemoglobin|draw again|treat no number|trust the repeat|wait for the|check (glucose|cortisol)|bedside glucose|glucose tolerance|breath test|^vital signs|three early morning|biops|fib-4|gastrin|ceruloplasmin|alpha-fetoprotein|\bafp\b|crab:|histoplasma|parasite count|stool |calcium, pth|clumped/i],
+    // the rest by what is done
+    ['dialysis', /dialys|\bcrrt\b|plasma exchange|lower the ammonia|red cell exchange|exchange transfusion/i],
+    ['chemo', /chemo|radiotherap|radiation|radioactive iodine|\bi-131\b|oncolog|treat the cancer|\batra\b|hydroxyurea|imatinib|tyrosine kinase|azacitidine|r-chop|cancer (center|team)|atezolizumab|radiosurgery|denosumab before|ruxolitinib|methotrexate for|total neoadjuvant/i],
+    ['light', /phototherapy/i], ['antibody', /vaccine|immune globulin|antivenom|antibody infusion|bezlotoxumab|digoxin.*fab/i],
+    ['factor', /cryoprecipitate|fibrinogen|tranexamic|clotting factor|factor (viia|viii|ix)|bypassing agent|von willebrand|emicizumab|caplacizumab|desmopressin (to stop bleed|for bleed)|thrombopoietin|^platelets\b|vitamin k|\bpcc\b|\bffp\b|fresh frozen|plasma only/i],
+    ['pressor', /norepinephrine|vasopressor|vasopressin 0|blood pressure support|keep the map|terlipressin/i],
+    ['fluidsB', /red cells?|transfus|\b1:1:1\b|irradiated|blood products/i],
+    ['feed', /\bfeed|feeding|feeds\b|nutrition|\bdiet\b|\btpn\b|protein and calories|low-fat food|food with|lactose|triple meal|lactase|pancreatic enzymes/i],
+    ['surgery', /open the (neck )?wound|remove the (meckel|tumor|kidney|diseased|trapezium)|pyeloplasty|close the fistula|silo or|reattach|tendon transfer|kyphoplasty|release\b|telescoping|appendectomy|pull-through|kasai|\bladd\b|myotomy|whipple|laparo|resect|reconstruct|repair|decompress|debride|excision|thyroidectomy|adrenalectomy|surgical|surgery|operat|transplant|washout/i],
+    ['reverse', /acetylcysteine|fomepizole|protamine|succimer|chelat|deferasirox|leucovorin|folinic|charcoal|naloxone|sugammadex|hydroxocobalamin for cyan/i],
+    ['fixation', /arthroplast|(shoulder|hip|knee) replacement|fix the (fracture|loose)|two pins|spine to pelvis/i],
+    ['reduce', /into the socket|counter-pull|pull (along|on)|jaw down and back|palm down|facets|joint surface exactly|\btongs\b|realign|relocat|closed reduction|open reduction|halter|steady pull/i],
+    ['iron', /\biron\b(?!.*(chelat|remov))/i],
+    ['rehab', /exercis|stretch|early (movement|walking)|walking from|keep moving|graded|pelvic floor|physical therapy|range of motion|stay active|lifestyle|weight loss program|^weight loss/i],
+    ['steroid', /steroid|hydrocortisone|prednisol|prednison|methylpred|dexameth|fludrocort|budesonide|cortisone/i],
+    ['oxygen', /oxygen|ventilat|intubat|\bairway\b|proning|breathing$/i],
+  ];
+  // the keys that several simulators share (the injury simulator names its treatments this way)
+  const KEYED = {reduce: 'reduce', traction: 'reduce', plate: 'fixation', nail: 'fixation', screws: 'fixation', kwire: 'fixation', rods: 'fixation', arthro: 'fixation', tkr: 'fixation', exfix: 'fixation', cast: 'splint', splint: 'splint', boot: 'splint', sling: 'splint', brace: 'splint', harness: 'splint', fasciotomy: 'surgery', repair: 'surgery', kypho: 'surgery', arthroscopy: 'scope', drain: 'surgery', factor: 'factor', rest: 'analgesia', inject: 'steroid'};
+  function txAnim(name, why, key) {
+    const n = name.trim();
+    for (const [k, re] of NAME) if (re.test(n)) return k;
+    for (const [k, re] of FIRST) if (re.test(n)) return k;
+    for (const [k, re] of TXC) if (re.test(n)) return k;
+    if (KEYED[key]) return KEYED[key];
+    return /\b(explain|reassur|counsel|teach|tell the|send the|plan |find |isolat|catch the|hematology|consult|watch|wait|compare|bundle|\bicu\b|no treatment|call )/i.test(n) ? 'assess' : 'generic';
   }
-  const TXMAP = {fluidsB: ['tx_fluids', {blood: true}], anticoagL: ['tx_anticoag', {lysis: true}], hormoneR: ['tx_hormone', {}], glucose: ['tx_electrolyte', {ion: 'Glc', title: 'Glucose is given: the blood level rises and the brain gets its fuel back'}]};
+  const scanKind = t => /retina|visual field|eye|ophthal/i.test(t) ? 'eye' : /\bmri\b|mrcp/i.test(t) ? 'mri' : /ultrasound|\bus\b|echo|duplex|fast\b|bladder scan|elastography|eus/i.test(t) ? 'us' : /x.?ray|barium|enema|contrast study|cysto|dexa|upper gi/i.test(t) ? 'xray' : 'ct';
+  const TXMAP = {vitamin: ['tx_electrolyte', {title: 'The missing vitamin is replaced: the cells can use their fuel and divide again'}], bloodlet: ['tx_drain', {col: '#c8242c'}],
+    water: ['tx_fluids', {title: 'Free water: the high sodium comes down slowly and the shrunken cells fill again'}], lab: ['tests', {kind: 'lab'}], ecg: ['tests', {kind: 'ecg'}], iron: ['tx_electrolyte', {ion: 'Fe', title: 'Iron is given: the bone marrow can build red cells again'}], fluidsB: ['tx_fluids', {blood: true}], anticoagL: ['tx_anticoag', {lysis: true}], hormoneR: ['tx_hormone', {}], glucose: ['tx_electrolyte', {ion: 'Glc', title: 'Glucose is given: the blood level rises and the brain gets its fuel back'}]};
   function txStep(t, i, ctx) {
-    const k = txAnim(t.n, t.why), m = TXMAP[k], key = m ? m[0] : 'tx_' + k, p = Object.assign({drug: t.n, n: t.n}, m ? m[1] : {});
-    if (k === 'electrolyte') { p.ion = ionOf(t.n + ' ' + (t.why || '')); p.down = /lower|shift|remove|binder|kayexalate|patiromer|zirconium|insulin|albuterol/i.test(t.n + ' ' + t.why) && !/replace|give potassium|add potassium|kcl/i.test(t.n); }
+    const k = txAnim(t.n, t.why, t.k), m = TXMAP[k], key = m ? m[0] : 'tx_' + k, p = Object.assign({drug: t.n, n: short(t.n, 60)}, m ? m[1] : {});
+    if (k === 'vitamin') p.ion = /thiamine/i.test(t.n) ? 'B₁' : /folic/i.test(t.n) ? 'B₉' : 'B₁₂';
+    if (k === 'bloodlet') p.title = short(t.n, 60) + ': blood is taken off, so there are fewer cells, or less iron, in the body';
+    if (k === 'restrict' || k === 'drain' && !/catheter|nephrostomy|stent/i.test(t.n)) p.title = short(t.n, 110);
+    if (/^pelvic binder/i.test(t.n)) p.title = 'Pelvic binder: the open ring closes, and there is less room for blood to collect';
+    if (k === 'scan') { p.kind = scanKind(t.n); p.title = short(t.n, 110); }
+    if (k === 'lab') { p.title = short(t.n, 110); p.lines = [...t.n.replace(/\([^)]*\)/g, '').split(/,\s*(?:and )?|;\s*| and | plus | \+ /).map(x => x.trim()).filter(x => x && x.length < 34).slice(0, 3), 'Result on its way']; }
+    if (k === 'stop') p.title = short(t.n, 90);
+    if (k === 'temp') p.cool = /cool/i.test(t.n);
+    if (k === 'chemo') p.ray = /radio|rays|i-131/i.test(t.n) && !/chemo/i.test(t.n);
+    if (k === 'cath') p.plug = /emboliz(?!.*(stent|embolectomy))|\btace\b/i.test(t.n) && !/embolectomy/i.test(t.n);
+    if (k === 'antibody') p.vac = /vaccine/i.test(t.n);
+    if (k === 'feed') { p.weak = 1; p.title = short(t.n, 90); }
+    if (k === 'electrolyte') { p.ion = /bicarb|alkali/i.test(t.n) ? 'HCO₃' : ionOf(t.n) !== 'H' ? ionOf(t.n) : ionOf(t.why || ''); p.down = /binder|lower|remove/i.test(t.n); if (p.ion === 'HCO₃') p.title = 'Bicarbonate is given: it takes up acid in the blood and the pH comes back up'; }
     if (k === 'drain' && /(gastric|ng) tube|ngt\b/i.test(t.n)) { p.title = 'A tube through the nose empties the stomach: the pressure falls and vomiting settles'; p.col = '#8ab04a'; }
     if (k === 'assess') { p.items = [t.n, ...(ctx.dx || []).slice(0, 3)].map(x => short(x, 240)); p.v = ctx.mon; }
     if (k === 'fixation') p.kind = /arthroplast|replacement|hemiarthro/i.test(t.n) ? 'replace' : /fusion/i.test(t.n) ? 'fusion' : /nail|intramedullary|cephalomedullary|\bim\b/i.test(t.n) ? 'nail' : /pinning|k.?wire|\bpins?\b/i.test(t.n) ? 'wire' : /screw/i.test(t.n) && !/plate/i.test(t.n) ? 'screw' : 'plate';
     if (k === 'splint' && ctx.mt && !/fracture|dislocate/.test(ctx.mt)) p.soft = 1;
+    if (k === 'reduce') p.joint = ctx.mt === 'dislocate' && !/realign/i.test(t.n) || /socket|counter-pull|on the finger|jaw|palm down|relocat/i.test(t.n) ? 1 : 0;
     if (k === 'scope' || k === 'surgery' || k === 'fixation') p.title = short(t.n, 60) + ': ' + (k === 'scope' ? 'treated through the scope' : k === 'fixation' ? 'the pieces are held in place with metal' : 'the problem is removed or repaired');
     return {t: short(t.n, 70), lv: k === 'assess' && !/^(stop|hold|avoid|patient education|education)\b/i.test(t.n.trim()) ? 'Checks and tests' : 'Treatment', anim: key in A || (window.CaseWalk && key in window.CaseWalk.anims) ? key : 'tx_generic', p, d: esc(t.why || ''), tx: true, sy: {k: 'tx', i, tx: t.k}};
   }
@@ -618,6 +827,14 @@
     [/troponin/i, 0, 0.04], [/ferritin/i, 30, 300], [/mcv/i, 80, 100], [/fibrinogen/i, 200, 400], [/d-?dimer/i, 0, 0.5], [/crp/i, 0, 10], [/procalc/i, 0, 0.5], [/free t4|ft4|^t4/i, 0.8, 1.8], [/cortisol/i, 5, 25], [/pth/i, 15, 65], [/uric|urate/i, 3.5, 7.2]];
   function flag(v, n = '') { const s = String(v); if (/↑|\bhigh\b|raised|elevated/i.test(s)) return 'hi'; if (/↓|\blow\b/i.test(s)) return 'lo';
     const r = REF.find(([re]) => re.test(String(n).trim())), m = s.match(/-?\d+(\.\d+)?/); if (!r || !m) return ''; const x = +m[0]; return x > r[2] ? 'hi' : x < r[1] ? 'lo' : ''; }
+  // a case without a table of vital signs: the numbers its own words give, so that a patient in shock never lies next to a normal monitor
+  function spoken(s) {
+    const v = {}, set = (k, re) => { const m = s.match(re); if (m) v[k] = +m[1]; return m; };
+    const bp = set('sbp', /\b(?:BP|blood pressure)(?: of| is| falls to| was)? (\d{2,3})\/(\d{2,3})\b/i); if (bp) v.dbp = +bp[2];
+    set('hr', /\b(?:HR|heart rate|pulse)(?: of| is| only| was)? (\d{2,3})\b(?! ?(?:%|over))/i); set('spo2', /\b(?:SpO2|SpO₂|oxygen saturation)(?: of| is| was)? (\d{2,3}) ?%/i); set('rr', /\b(?:RR|respiratory rate|breathing)(?: of| at| is)? (\d{1,2})\b(?! ?(?:%|times a week))/i);
+    const t = s.match(/\btemperature(?: of| is| was)? (\d{2,3}(?:\.\d)?)(?: ?° ?| )?([CF])?/i); if (t) { const x = +t[1], c = /f/i.test(t[2] || '') || x > 60 ? (x - 32) / 1.8 : x; if (c > 24 && c < 44) v.temp = Math.round(c * 10) / 10; }
+    return v;
+  }
   function build(cfg, id) {
     const raw = cfg.get(id); if (!raw) return null;
     let c; try { c = cfg.norm(raw); } catch (e) { console.warn('walkgen norm', e); return null; }
@@ -625,9 +842,10 @@
     // casescn.js names the scenes of every case; where a simulator has that table, a case without a line gets no scene (never a keyword guess)
     const tbl = (window.CASE_SCN || {})[cfg.sim]; if (tbl && !c.sc) c.sc = tbl[c.id || id] || tbl[raw.base] || {s: [], tx: 0};
     const text = [c.title, c.story, c.mech, (c.find || []).join(' '), (c.signs || []).join(' ')].join(' ');
-    const mt = c.mechKind || c.sc?.k || mechOf([c.title, c.mech].join(' ')) , v = c.v || {};
+    const mt = c.mechKind || c.sc?.k || mechOf([c.title, c.mech].join(' ')), said = c.v && (c.v.hr != null || c.v.sbp != null) ? null : spoken([c.story, ...(c.signs || []), ...(c.find || [])].join('. ')), v = {...said, ...c.v}, some = !!said && Object.keys(said).length > 0;
     const hasV = v.hr != null || v.sbp != null;
-    const mon = {hr: v.hr ?? 82, rr: v.rr ?? 16, spo2: v.spo2 ?? 97, bp: v.sbp ? v.sbp + '/' + (v.dbp ?? Math.round(v.sbp * .6)) : '122/76', temp: v.temp};
+    // plain: the case says nothing about vital signs, so the monitor in the picture shows ordinary ones and no page may quote them
+    const mon = {hr: v.hr ?? (some ? null : 82), rr: v.rr ?? (some ? null : 16), spo2: v.spo2 ?? (some ? null : 97), bp: v.sbp ? v.sbp + '/' + (v.dbp ?? Math.round(v.sbp * .6)) : some ? null : '122/76', temp: v.temp, ...(said && !some ? {plain: 1} : {})};
     const distress = (v.hr > 110 || v.sbp < 95 || v.rr > 24 || v.spo2 < 92) ? .6 : 0;
     const steps = [];
     // 1 the patient
@@ -699,7 +917,7 @@
     };
     if (!go()) { const t = setInterval(() => { if (go()) clearInterval(t); }, 300); }
   }
-  window.WalkGen = {setup, build, anims: A, mechOf, txAnim, matchScenes, short, sentences};
+  window.WalkGen = {setup, build, anims: A, mechOf, txAnim, txStep, matchScenes, short, sentences};
   // the shared animations are also there for the walkthroughs that are written by hand
   const put = () => { if (window.CaseWalk) { for (const k in A) if (!(k in window.CaseWalk.anims)) window.CaseWalk.anims[k] = A[k]; return true; } return false; };
   if (!put()) { const t = setInterval(() => { if (put()) clearInterval(t); }, 300); }

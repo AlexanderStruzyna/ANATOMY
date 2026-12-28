@@ -1,0 +1,56 @@
+# Finding the right blood
+=== /crossmatch|group,? (and )?screen|type and screen/i | not: /CBC|coags|lactate/i
+why: Red cells carry sugars and proteins on their surface that the body of another person attacks. A and B are attacked at once, by antibodies we all carry. Others, such as Rh, Kell or Kidd, only after an earlier contact. The test finds blood that this patient will not destroy.
+how: Read the wristband, draw the blood, and write on the tube at the bedside. Never before, never later.
+how: The lab finds the group, looks for antibodies, and then mixes the patient's plasma with cells from the bag.
+how: It takes about 45 minutes. An antibody can make it hours or days, so send it early and tell the team.
+how: No time: group O. O negative for girls and women who could still have children, O positive for others.
+how: Pregnant or transfused in the last 3 months: the sample is good for 3 days only.
+err: The wrong name on the right tube. Most deadly mix-ups happen at the bedside, not in the lab.
+
+# Red cells from the marrow
+=== /erythropoie|\bESA\b|epoetin|darbepoetin/i | not: /JAK2|level|luspatercept/i
+why: The kidney measures oxygen and sends erythropoietin, the signal for new red cells. A scarred kidney sends too little, however much iron there is. The injection replaces the signal. Iron is the material.
+how: Look for other reasons first: bleeding, iron, B12, folate, inflammation.
+how: Fill the iron stores first, or give both. Without iron the signal does nothing.
+how: Start when hemoglobin falls below about 10 and the patient feels it, with the lowest dose that avoids transfusion.
+how: Measure hemoglobin every 2 to 4 weeks. Rising faster than 1 g/dL in 2 weeks: less.
+how: Measure the blood pressure at each visit. It often rises.
+how: Careful after a stroke or with an active cancer.
+num: The goal is above 10, not normal. Aiming for 13 brought more strokes and clots.
+err: More and more of the drug when it does not work. Look for missing iron, infection and blood loss.
+src: KDIGO guideline 2026, anemia in kidney disease | https://pubmed.ncbi.nlm.nih.gov/41485812/
+
+=== /bone marrow|flow cytometry/i
+why: Blood shows what leaves the factory. The marrow shows the factory itself: is it empty, scarred, or crowded with one kind of young cell? Flow cytometry reads the proteins on thousands of cells and shows whether they all come from one parent cell.
+how: Before: platelets, clotting, blood thinners, allergy to the numbing drug.
+how: On the side or face down. The place is the bony point at the back of the hip.
+how: Numb the skin and the surface of the bone well. The pull of the syringe is still felt for a few seconds.
+how: A few drops of liquid marrow, then a core about 2 cm long with the second needle.
+how: Press for 5 minutes, longer with low platelets. Lie on it for a while.
+how: No liquid comes: a dry tap. The core then gives the answer.
+err: Calling a sample from blood normal when the disease sits in the marrow.
+
+=== /lead|chelat/i | on: /lead/i | sim: blood nervous-system
+why: Lead looks like calcium and iron to the body, so it is taken up through the same doors, more so when both are lacking. It blocks the making of heme and harms the growing brain.
+how: Find the source first: old paint, dust, pipes, spices, pottery, a parent's work clothes. The child does not go back to it.
+how: Enough iron, calcium and vitamin C in food close the doors.
+how: Wash hands before meals, wipe floors wet, let the tap run.
+how: Test brothers and sisters.
+how: A level of 45 micrograms per dL or more is treated with a drug that binds lead, together with a poison center.
+how: Test again after weeks. Lead moves out of bone, and the level climbs back.
+num: The CDC acts from 3.5 micrograms per dL. No level is known to be safe.
+err: Treating the child and leaving the source.
+src: CDC on lead levels | https://www.cdc.gov/lead-prevention/php/news-features/updates-blood-lead-reference-value.html
+
+# While a lot of blood runs in
+=== /calcium during|^calcium chloride 1 g|^IV calcium$/i
+why: Stored blood is kept liquid with citrate, which binds calcium. A healthy liver clears the citrate of one bag within minutes. A cold, bleeding patient cannot, so the calcium falls. Without it blood does not clot, the heart squeezes weakly and the vessels go slack.
+how: Give the first dose early, with the first bags: 1 g of calcium chloride through a central line, or 3 g of gluconate through a good vein.
+how: Never through the line that carries blood. It would clot in the tube.
+how: Measure ionized calcium with every blood gas, about every 30 to 60 minutes.
+how: Keep it above about 1.1 to 1.2 mmol/L, and repeat the dose as the number says, often after every 4 bags or so.
+how: Look at the vein. Calcium chloride outside of it kills skin.
+how: Think of it when the pressure does not answer to blood, or the QT gets long.
+num: One bag of red cells or plasma holds about 3 g of citrate.
+err: Waiting for the lab in a patient who gets one bag after another.

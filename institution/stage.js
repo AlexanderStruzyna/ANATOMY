@@ -14,12 +14,34 @@ function kidneyBox(id) {
   if (!p) { p = Object.assign(document.createElement('div'), { id, className: 'pop', innerHTML: '<div class="eh"><span class="et"></span></div><div class="eb"></div>' }); document.body.append(p); }
   p.classList.add('on'); return p.querySelector('.eb');
 }
+// A cutaway is drawn from one side for all its steps. Here every step gets a camera of its own that goes after the part that moves: close to the needle, wider for the catheter,
+// each time a little from another side, and the whole block again at the end.
+const TURN = [[0, 0], [15, 5], [-13, 8], [20, 2], [-18, 5], [9, 11], [-22, 1], [14, 8]], NEAR = { needle: .62, flash: .56, wire: .72, dil: .62, cath: .76, cath2: .76, bal: .62, bal2: .66, cuff: .7, probe: .8, scope: .8, fill: .7 };
+function along(path, u) {   // the point at part u of a line of points
+  const d = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i][0], p[1] - path[i][1])), all = d.reduce((a, b) => a + b, 0); let left = Math.max(0, Math.min(1, u)) * all;
+  for (let i = 0; i < d.length; i++) { if (left <= d[i] || i === d.length - 1) { const k = d[i] ? Math.min(1, left / d[i]) : 0; return [0, 1].map(j => path[i][j] + (path[i + 1][j] - path[i][j]) * k); } left -= d[i]; }
+}
+function aim(spec) {
+  if (spec.aimed) return; spec.aimed = true;
+  const home = spec.cam || { pos: [3, 4, 24], at: [0, -4, -1] }, off = home.pos.map((x, i) => x - home.at[i]), far = Math.hypot(...off), th = Math.atan2(off[0], off[2]), up = Math.asin(off[1] / far), v = {}, end = spec.steps.length - 1;
+  let tip = null;
+  const where = { needle: x => along(spec.npath || spec.path.slice(0, 2), x), flash: () => along(spec.npath || spec.path.slice(0, 2), v.needle || 1), wire: x => along(spec.path, x), dil: x => along(spec.path, x), cath: x => along(spec.path, x), cath2: x => spec.path2 && along(spec.path2, x), bal: () => spec.balAt, bal2: () => spec.bal2At, probe: () => spec.probe && [spec.probe[0], spec.probe[1] - 2.5] };
+  spec.steps.forEach((s, i) => {
+    let near = i === 0 || i === end ? 1 : .8, moved = 0, long = false;   // long: a wire or a catheter, whose way in should stay in the picture too
+    for (const [k, x] of Object.entries(s.s || {})) if (typeof x === 'number' && x > .01 && x !== v[k]) { v[k] = x; const p = where[k]?.(x); if (p) { tip = tip && moved ? [(tip[0] + p[0]) / 2, (tip[1] + p[1]) / 2] : p; moved++; long ||= /^(wire|cath)/.test(k); near = i === 0 || i === end ? .94 : Math.max(NEAR[k], moved > 1 ? near : 0); } } else v[k] = x;
+    if (s.cam) return;
+    const [a, b] = TURN[i % TURN.length], pull = i === 0 || i === end ? .2 : long ? .45 : .7, r = far * near, t = th + (i === end && i ? -11 : a) * Math.PI / 180, e = Math.max(-.5, Math.min(.9, up + (i === end && i ? 9 : b) * Math.PI / 180));
+    const at = tip ? [home.at[0] + (tip[0] - home.at[0]) * pull, home.at[1] + (tip[1] - home.at[1]) * pull, home.at[2]] : home.at;
+    s.cam = { at, pos: [at[0] + r * Math.cos(e) * Math.sin(t), at[1] + r * Math.sin(e), at[2] + r * Math.cos(e) * Math.cos(t)] };
+  });
+}
+const engine = {};   // the open cutaway of each of the two cutaway files; both use the same name for it
 let turn = 0, open = '', busy = Promise.resolve();
 const shut = () => { window.CellView?.close(); for (const id of ['popCut', 'popK']) document.getElementById(id)?.classList.remove('on'); open = ''; };
 async function load(ref, file) {
   const [, kind, key] = /^([ck]):(.+)$/.exec(ref) || [];
-  if (kind === 'c') { await script('../whole/cutaway.js?v=546', { type: 'module', 'data-sim': 'institution', 'data-three': '../surgery/' }); shut(); await window.__cut.open(key); }
-  else if (kind === 'k') { const K = await import('../renal/cutaway.js?v=646'); shut(); K.openCut(key, kidneyBox); }
+  if (kind === 'c') { await script('../whole/cutaway.js?v=546', { type: 'module', 'data-sim': 'institution', 'data-three': '../surgery/' }); engine.c ||= window.__cutst; shut(); await window.__cut.open(key); aim(engine.c().spec); }
+  else if (kind === 'k') { const K = await import('../renal/cutaway.js?v=646'); engine.k ||= window.__cutst; shut(); K.openCut(key, kidneyBox); aim(engine.k().spec); }
   else {
     const sim = ref.split('/')[0];
     window.CellScenes ||= []; await script(`../${file || sim + '/cellscn.js'}${V}`);

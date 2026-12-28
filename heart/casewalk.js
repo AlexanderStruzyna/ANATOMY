@@ -119,7 +119,7 @@
   function monitor(G, x, y, w, h, v) {
     const fk0 = G.fk, rw = G._rw; G.fk = 1; G._rw = false;   // the monitor stays a flat screen   // the monitor sizes its own numbers from its box
     const c = G.ctx; c.save(); c.fillStyle = '#05080b'; c.strokeStyle = '#3a4a58'; c.lineWidth = 3; c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, 10) : c.rect(x, y, w, h); c.fill(); c.stroke();
-    const tw = w * .62, row = h / 4, hr = Math.max(1, v.hr || 0), rr = v.rr || 14;
+    const tw = w * .62, row = h / 4, hr = Math.max(1, v.hr ?? 80), rr = v.rr || 14;
     const ecg = u => { const ph = ((u * 3 * hr / 60 + G.t * hr / 60) % 1 + 1) % 1; if (v.flat) return Math.sin(u * 30) * .02; if (v.vf) return Math.sin(u * 47 + G.t * 9) * .35 + Math.sin(u * 23 - G.t * 5) * .25;
       return ph < .05 ? Math.sin(ph / .05 * Math.PI) * .12 : ph > .16 && ph < .19 ? -.15 : ph >= .19 && ph < .22 ? 1 : ph >= .22 && ph < .25 ? -.3 : ph > .4 && ph < .55 ? Math.sin((ph - .4) / .15 * Math.PI) * .22 + (v.st || 0) : (ph > .25 && ph <= .4 ? (v.st || 0) * ease((ph - .25) / .05) : 0); };
     const pl = u => { if (v.flat || v.vf) return 0; const ph = ((u * 3 * hr / 60 + G.t * hr / 60 - .1) % 1 + 1) % 1; return Math.max(0, Math.sin(ph * Math.PI * 1.6)) * (ph < .62 ? 1 : 0) * .8 * (v.pleth ?? 1); };

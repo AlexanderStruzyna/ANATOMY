@@ -135,7 +135,7 @@ export const TX = {
   sglt2:{n:'SGLT2 inhibitor (empagliflozin, dapagliflozin)', c:'Outpatient medicines', d:'—', w:'Glucose in urine; proven heart failure and kidney protection. Genital infections; euglycemic DKA risk.'},
   glp1:{n:'GLP-1 receptor agonist (semaglutide)', c:'Outpatient medicines', d:'Weekly injection or daily oral.', w:'Weight loss, cardiovascular benefit; nausea; avoid with personal or family history of medullary thyroid cancer or MEN2.'},
   basal_ins:{n:'Basal insulin (glargine)', c:'Outpatient medicines', d:'10 units or 0.1 to 0.2 unit/kg at night, titrate to fasting glucose.', w:'Needed when glucose is very high (HbA1c over 10%) or catabolic.'},
-  su_rx:{n:'Sulfonylurea (glipizide, glipizide)', c:'Outpatient medicines', d:'—', w:'Cheap and effective; hypoglycemia and weight gain.'},
+  su_rx:{n:'Sulfonylurea (glipizide, glimepiride)', c:'Outpatient medicines', d:'—', w:'Cheap and effective; hypoglycemia and weight gain.'},
   ins_preg:{n:'Insulin (pregnancy)', c:'Outpatient medicines', d:'—', w:'Preferred if diet fails in gestational diabetes.'},
   genetic:{n:'Genetic testing and counseling', c:'Tests and imaging', d:'Germline gene panel with counseling; offer testing to relatives.', w:'Finds inherited syndromes (SDHx, VHL, RET, MEN1, HNF1A, GNAS and others) that change treatment and screening for the whole family.'},
   angio:{n:'CT or MR angiography', c:'Tests and imaging', d:'Contrast angiography of the neck or the region of interest.', w:'Shows a vascular tumor\'s blood supply and its relation to the arteries before surgery.'},
