@@ -10,13 +10,13 @@
     {id: 'light', n: 'Light', d: 'Same anatomy, drawn less often and a little softer while it moves. Sharp when still.'}];
   function gfx() { var v = null; try { v = localStorage.getItem('anat.gfx'); } catch (e) {} return v === 'full' || v === 'light' ? v : 'auto'; }
   var st = document.createElement('style');
-  st.textContent = '#gearbtn{width:32px;height:32px;padding:0;border-radius:50%;background:#121212;border:1px solid #5c5c5c;color:#fff;font-size:15px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}#gearbtn:hover{background:#262626}' +
+  st.textContent = '#gearbtn{width:32px;height:32px;padding:0;border-radius:50%;background:#121212;border:1px solid #e8e8e8;color:#fff;font-size:15px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}#gearbtn:hover{background:#262626}' +
     '#setbg{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}' +
-    '#setbox{width:min(420px,100%);background:#121212;border:1px solid #383838;border-radius:16px;padding:18px 18px 16px;color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.6)}' +
+    '#setbox{width:min(420px,100%);background:#121212;border:1px solid #e8e8e8;border-radius:16px;padding:18px 18px 16px;color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.6)}' +
     '#setbox h2{margin:0 0 14px;font-size:20px;display:flex;justify-content:space-between;align-items:center}' +
     '#setbox h2 button{background:none;border:0;color:#b8b8b8;font-size:24px;cursor:pointer;padding:0 4px}' +
     '#setbox h3{margin:0 0 10px;font-size:14px;color:#b8b8b8;font-weight:600;text-transform:uppercase;letter-spacing:.04em}' +
-    '.icrow{display:flex;gap:14px}.icopt{flex:1;background:#121212;border:2px solid #383838;border-radius:14px;padding:12px;text-align:center;cursor:pointer;color:#fff;font:600 15px system-ui,-apple-system,sans-serif}' +
+    '.icrow{display:flex;gap:14px}.icopt{flex:1;background:#121212;border:2px solid #e8e8e8;border-radius:14px;padding:12px;text-align:center;cursor:pointer;color:#fff;font:600 15px system-ui,-apple-system,sans-serif}' +
     '.icopt img{width:84px;height:84px;border-radius:19px;display:block;margin:0 auto 8px}.icopt[aria-pressed="true"]{border-color:#fff;background:#262626}' +
     '#icnote{margin:12px 0 0;font-size:13px;color:#a3a3a3;min-height:1em}';
   document.head.appendChild(st);
