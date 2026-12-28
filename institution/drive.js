@@ -1,0 +1,165 @@
+// Turns any case of any simulator into a guided lesson: it opens the simulator in the frame of case.html, clears everything off the screen
+// except the 3D model and the animated step picture, reads the simulator's own Step by step and hands it to guide.js in one shape:
+//   {id, name, steps: [{kind, tag, t, html, li, tip, warn, why, watch, detail, vit, pic}], ddx, more, show(i, mode)}
+// kind: patient, cause, organ, body, find, test, tx, op, watch, link. pic: this step also has an animated picture beside the 3D model.
+// Nothing in the simulators themselves is changed for it, apart from a small window.__tl in reproductive/timeline.js.
+window.GuideDrive = (() => {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const num = v => v === undefined || v === null || v === '' ? null : v;
+
+  // ---------- a clean screen ----------
+  // Every ancestor of the 3D stage fills the frame and everything beside it is hidden, also what the simulator adds later.
+  const KEEP = '#w3lay,#walay,#cwpan,#vstp,#cvpan,script,style,link';
+  const CSS = `html.gd,html.gd body{height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#05090d!important}
+.gd [data-gh]{display:none!important}
+.gd [data-gc]{display:block!important;position:static!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;transform:none!important;overflow:visible!important}
+.gd [data-gs]{display:block!important;position:fixed!important;left:0!important;top:0!important;right:0!important;width:100%!important;height:var(--g3,100%)!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;aspect-ratio:auto!important}
+.gd :is(#cwpan,#vstp,#cvpan):not(.gx){position:fixed!important;left:0!important;right:0!important;top:var(--g3,100%)!important;bottom:0!important;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;min-height:0!important;border:0!important;border-radius:0!important;border-top:1px solid #22303a!important;resize:none!important;transform:none!important;margin:0!important;box-shadow:none!important;z-index:9000!important}
+.gd :is(#cwpan,#cvpan) :is(.hd,.vm,.ctl,.nar,.zm,.grip,.lv),.gd #vstp :is(.vh,.vc,.vrz,.vdots,.vst,.vtx){display:none!important}
+.gd :is(#cwpan .cww,#cvpan .cvw){display:block!important;flex:1 1 0!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;min-height:0!important}
+.gd #vstp .vb{padding:0!important;overflow:hidden!important;display:flex!important;align-items:center;justify-content:center;height:100%}.gd #vstp canvas{width:auto!important;height:100%!important;max-width:100%!important;object-fit:contain;border-radius:0!important}
+.gd :is(#s3key,#bctrav,#vstp .v3k),.gd #vstp .vb>:not(canvas){display:none!important}
+.gd.g-3d :is(#cwpan,#vstp,#cvpan):not(.gx){opacity:0!important;pointer-events:none!important;top:0!important;z-index:-1!important}
+.gd.g-pic{--g3:0px!important}.gd.g-pic [data-gs]{visibility:hidden!important}.gd.g-pic :is(#w3lay,#walay){display:none!important}`;
+  function isolate(d, stage, over) {
+    const w = d.defaultView, R = d.documentElement, chain = [];
+    if (!d.querySelector('#gdcss')) d.head.append(Object.assign(d.createElement('style'), { id: 'gdcss', textContent: CSS + (over.css || '') }));
+    R.classList.add('gd');
+    for (let e = stage.parentElement; e && e !== R; e = e.parentElement) chain.push(e);
+    const tidy = () => {
+      for (const p of chain) for (const c of p.children) if (c !== stage && !chain.includes(c) && !c.matches(KEEP) && !c.hasAttribute('data-gh')) c.setAttribute('data-gh', '');
+      for (const c of stage.children) if (!c.matches('canvas,' + over.stage) && !c.querySelector(':scope>canvas:only-child') && !c.hasAttribute('data-gh')) c.setAttribute('data-gh', '');
+    };
+    for (const p of chain) if (p !== d.body) p.setAttribute('data-gc', '');
+    stage.setAttribute('data-gs', ''); tidy();
+    const mo = new w.MutationObserver(tidy); for (const p of [...chain, stage]) mo.observe(p, { childList: true });
+    if (w.CWSPLIT) { w.CWSPLIT.phone = () => false; w.CWSPLIT.off = 1; }   // on a phone the player must not pin its own split screen
+  }
+
+  // ---------- text ----------
+  const sent = s => String(s || '').trim();
+  const kindOf = s => {
+    const k = s.sy && s.sy.k, t = `${s.t} ${s.lv}`;
+    if (k) return { wide: 'patient', cause: 'cause', cut: 'organ', organ: 'organ', find: /react/i.test(s.t) ? 'body' : 'find', test: 'test', tx: 'tx', heal: 'tx', after: 'watch' }[k] || 'cause';
+    if (/^the patient$/i.test(s.t)) return 'patient';
+    if (s.tx || /^treat|^if needed|not for this patient/i.test(s.t)) return 'tx';
+    if (/what to watch|happens next|afterward|outcome|which drugs/i.test(s.t)) return 'watch';
+    if (/angiogram|test|scan|\bct\b|\bmri\b|ultrasound|x-ray|ecg/i.test(s.t)) return 'test';
+    if (/what you find|exam/i.test(s.t)) return 'find';
+    if (/whole body|body reacts/i.test(t)) return 'body';
+    if (/organ|over time|progress|tissue|brain$/i.test(t)) return 'organ';
+    return 'cause';
+  };
+  const vitOf = p => p && (p.hr || p.bp || p.spo2) ? { hr: num(p.hr), bp: num(p.bp), spo2: num(p.spo2), rr: num(p.rr), temp: num(p.temp) } : null;
+
+  // ---------- one adapter for each way a simulator plays its steps ----------
+  // Step by step (casewalk.js): heart, lungs, kidneys, brain, nerves, blood, hormones, digestive, bones
+  const walk = {
+    stageKeep: '#labels,#lay,#cv,#s3l,#s3key,#s3in,#s3lay,#slbox,.lbl,.s3tag',
+    ready: w => !!w.CaseWalk && !!w.CellView,
+    async open(w, id) {
+      try { w.localStorage.setItem('cw:follow', '1'); } catch { /* private window */ }
+      for (let i = 0; i < 60; i++) { try { w.CaseWalk.open(id); } catch { /* the simulator is still building its page */ } if (w.CaseWalk.cur?.steps?.length && (w.CaseWalk.cur.id === undefined || w.CaseWalk.cur.id === id)) break; await wait(300); }
+      const c = w.CaseWalk.cur; if (!c?.steps?.length) throw Error('no steps');
+      return { name: c.title, steps: c.steps.map(s => ({ kind: kindOf(s), tag: s.lv, t: s.t, html: sent(s.d), li: (s.li || []).map(String), tip: s.tip, warn: s.warn, vit: vitOf(s.p), signs: s.p && s.p.signs, labs: s.p && s.p.labs, three: s.three, pic: true })) };
+    },
+    go(w, i) { w.CaseWalk.go(i); },
+  };
+  const vessels = {
+    stageKeep: '#labels,#lay,.lbl', ready: w => !!w.VSteps && !!w.ready && !!w.__sim?.UI,
+    async open(w, id) {
+      const U = w.__sim.UI; if (U.caseId !== id) (U.loadCase || w.__simBuild?.load)?.(id); await wait(200);
+      const c = U.case && U.case.id === id ? U.case : w.__sim.C?.CASES?.find?.(x => x.id === id) || U.case; w.VSteps.open(c); await wait(100);
+      const pan = w.document.querySelector('#vstp'); if (pan) pan.getBoundingClientRect = () => new w.DOMRect(-9, 0, 0, 0);   // the simulator aims its camera beside its own window, which here lies below the model
+      const K = { pt: 'patient', own: 'cause', where: 'cause', mech: 'cause', down: 'organ', exam: 'find', tests: 'test', tx: 'tx', out: 'watch' };
+      return { name: c.n || c.name || c.title, steps: w.VSteps.steps().map(s => ({ kind: K[s.k] || 'cause', tag: null, t: s.t, html: sent(s.txt), li: (s.list || []).map(String), vit: s.vit && s.k === 'pt' ? vitOf({ ...s.vit, bp: s.vit.sbp ? s.vit.sbp + '/' + s.vit.dbp : null }) : null, pic: true })) };
+    },
+    go(w, i) { w.VSteps.go(i); },
+  };
+  const womb = {
+    stageKeep: '#labels,#lay,.lbl', ready: w => !!w.__tl && !!w.__simBuild?.ready() && !!w.CellView,
+    async open(w, id) {
+      for (let i = 0; i < 90 && w.__tl.id() !== id; i++) { if (i > 40 && i % 10 === 0) try { w.__simBuild.load(id); } catch { /* still starting */ } await wait(300); }
+      const T = w.__tl; if (T.id() !== id) throw Error('no case');
+      T.branch('t'); const list = T.stages().map((s, i) => ({ s, i, br: 't' })), un = T.all().filter(s => s.br === 'u');
+      const mk = ({ s, i, br }) => ({ kind: i === 0 && br === 't' ? 'patient' : s.br === 't' ? 'tx' : s.br === 'u' ? 'harm' : /test|scan|ultrasound|exam|lab|find/i.test(s.t + ' ' + s.h) ? 'test' : 'cause', tag: s.t, t: s.h, html: esc(s.d), li: [], watch: s.w, at: i, br,
+        vit: s.v ? vitOf({ hr: s.v.hr, bp: s.v.sbp ? s.v.sbp + '/' + s.v.dbp : null, spo2: s.v.spo2, rr: s.v.rr, temp: s.v.t }) : null, table: s.lab ? Object.entries(s.lab) : null, cell: T.scene(s), pic: !!T.scene(s) });
+      const steps = list.map(mk); if (un.length) { const before = T.all().filter(s => !s.br).length; steps.push(...un.map((s, k) => mk({ s, i: before + k, br: 'u' }))); }
+      return { name: T.name(), steps };
+    },
+    go(w, i, C) { const s = C.steps[i]; w.CellView.close(); w.__tl.branch(s.br); w.__tl.go(s.at); if (s.cell) w.CellView.open(s.cell); },
+  };
+  const senses = {
+    stageKeep: '#labels,#lay,#cv', ready: w => !!w.__sen?.A && !!w.SEN_CASES !== null && !!w.__simBuild,
+    async open(w, id) {
+      const c = w.__simBuild.get(id); if (!c) throw Error('no case'); w.__simBuild.load(id); await wait(100);
+      const K = { see: 'patient', learn: 'cause', path: 'cause', wrong: 'cause', exam: 'find', find: 'find', test: 'test', tx: 'tx', after: 'watch', heal: 'watch' };
+      const steps = c.steps.map((s, i) => ({ kind: i === 0 ? 'patient' : K[s.k] || 'cause', tag: null, t: s.t, html: esc(s.d).replace(/\n/g, '<br>'), li: [], why: s.w, warn: s.x && esc(s.x), at: i, pic: false }));
+      steps.push(...(c.un || []).map((s, k) => ({ kind: 'harm', tag: 'Without treatment', t: s.t, html: esc(s.d), li: [], why: s.w, warn: s.x && esc(s.x), at: k, un: 1, pic: false })));
+      if (steps[0]) { steps[0].html = esc(c.story) + '<br><br>' + steps[0].html; steps[0].facts = Object.entries(c.v || {}); }
+      return { name: c.n, dx: c.dx, steps, more: { find: c.find, test: c.test, path: c.path, flags: c.flags, num: c.num, home: c.home, key: c.key, wrong: c.wrong, src: c.src } };
+    },
+    go(w, i, C) { const s = C.steps[i], A = w.__sen.A, c = A.c; const f = c.steps.findIndex(x => x.k === 'tx'), cut = f < 0 ? c.steps.length : f;
+      if (s.un) { A.un = true; A.steps = [...c.steps.slice(0, cut), ...c.un.map(x => ({ k: 'un', ...x }))]; w.__sen.show(cut + s.at); } else { A.un = false; A.steps = c.steps; w.__sen.show(s.at); } },
+  };
+  const surgery = {
+    stageKeep: '#labels,#lay,#cv,#sv', ready: w => !!w.__surg && !!w.SURG_CASES,
+    async open(w, id) {
+      const O = w.SURG_OPS.find(o => o.id === id), c = w.SURG_CASES[id]; if (!O) throw Error('no case');
+      const op = await Promise.race([w.__surg.openCase(id), wait(45000)]); void op;
+      const N = (w.SURG_NOTES || {})[id] || {}, TI = w.SURG_TOOLS || {};
+      const pre = [{ kind: 'patient', tag: 'The patient', t: O.n, html: `<b>${esc(c.pt)}</b> ${esc(c.story)}`, li: [], vit: vitOf({ hr: c.v?.hr, bp: c.v?.bp, spo2: c.v?.spo2, rr: c.v?.rr }), at: 0, pic: false },
+        { kind: 'find', tag: 'Exam and tests', t: 'What you find', html: '', li: [...c.find, ...c.tests], at: 0, end: 1, cut: 'across', pic: false },
+        { kind: 'cause', tag: 'The decision', t: 'Why operate', html: esc(c.why), li: [], warn: '<b>Other choices:</b> ' + esc(c.alt), at: 0, end: 1, pic: false }];
+      const ops = O.steps.map((s, i) => ({ kind: 'op', tag: s.ph, t: s.t, html: esc(s.d), li: [], why: s.w, warn: s.dn && esc(s.dn), detail: N[s.t], tools: [...new Set([s.i, ...(s.u || []).map(u => u[0])])].filter(k => k && TI[k] && k !== 'none').map(k => TI[k][0]), at: i, play: 1, key: !!s.key, pic: false }));
+      return { name: O.n, dx: O.dx, steps: [...pre, ...ops], more: { risk: c.risk, layers: (O.layers || []).map(l => l.n) } };
+    },
+    go(w, i, C) { const s = C.steps[i], G = w.__surg; G.stop(); if (s.play) { G.show(s.at, 0); setTimeout(() => G.play(), 500); } else G.show(s.at, s.end ? 1 : 0); },
+  };
+  const body = {
+    stageKeep: '#labels,#lay,#cv,#mon', css: '.gd #mon{left:auto!important;right:8px!important;top:8px!important}.gd #mon .mh button{display:none!important}', ready: w => !!w.__wb && !!w.WB?.CASES && !!w.__wb.steps?.length,
+    async open(w, id) {
+      const A = w.__wb, c = w.WB.CASES.find(x => x.id === id); if (!c) throw Error('no case'); if (A.c !== c) A.openCase(c); await wait(100);
+      const steps = A.steps.map((s, i) => { A.stopAuto?.(); return { raw: s, i }; });
+      return { name: c.n, steps: steps.map(({ raw: s, i }) => { d2.go(w, i); return d2.read(w, s, i); }), more: { key: c.t } };
+    },
+    go(w, i) { d2.go(w, i); },
+  };
+  const d2 = {
+    go(w, i) { const b = w.document.querySelectorAll('#segs button')[i]; b?.click(); },
+    read(w, s, i) {   // this simulator writes its words when a step is opened, so they are read off its own text box
+      const n = w.document.querySelector('#nar').cloneNode(true); n.querySelectorAll('button,select,input,a,.pager').forEach(x => x.remove());
+      const h = n.querySelector('h2'), t = (s.n || h?.textContent || '').trim(); h?.remove();
+      const K = { hx: 'patient', prob: 'cause', link: 'body', avoid: 'tx', hold: 'tx' };
+      return { kind: i === 0 ? 'patient' : K[s.kind] || (s.ph >= 5 ? 'watch' : 'tx'), tag: null, t, html: n.innerHTML, li: [], no: s.kind === 'avoid' || s.kind === 'hold', pic: false };
+    },
+  };
+  // the blood simulator has no body: its stage shows the blood film, the lab report and how to read it
+  const lab = { ...walk, stageKeep: '*', view: 'Lab view', css: '.gd #stage{overflow:auto!important;padding:14px 18px!important}.gd #stage :is(button,select,.bar){display:none!important}.gd #stage canvas{width:100%!important;height:auto!important;max-height:100%;object-fit:contain}' };
+  const HOW = { heart: walk, lungs: walk, renal: walk, 'brain-sim': walk, 'nervous-system': walk, blood: lab, endocrine: walk, digestive: walk, musculoskeletal: walk, vascular: vessels, reproductive: womb, senses, surgery, whole: body };
+
+  /** The address a simulator opens a case at. */
+  const src = (sim, id) => sim === 'musculoskeletal' ? `../${sim}/#${encodeURIComponent(id)}` : `../${sim}/?case=${encodeURIComponent(id)}`;
+
+  /** Waits for the simulator in the frame, opens the case and returns it as a lesson source. */
+  async function make(frame, sim, id) {
+    const H = HOW[sim], t0 = Date.now(); let w, d;
+    for (;;) { w = frame.contentWindow; d = frame.contentDocument; try { if (d?.body && H.ready(w) && (d.querySelector('#stage,div.stage'))) break; } catch { /* still loading */ } if (Date.now() - t0 > 90000) throw Error('slow'); await wait(200); }
+    const stage = d.querySelector('#stage') || d.querySelector('div.stage'); isolate(d, stage, { stage: H.stageKeep, css: H.css });
+    const R = d.documentElement; R.classList.add('g-3d');
+    const C = await H.open(w, id); C.id = id; C.sim = sim; C.view = H.view || '3D model';
+    C.key = w.DDX_DATA?.C?.[id] || ''; C.ddx = w.DDX_DATA?.E?.[C.key] || null;
+    const nudge = () => w.dispatchEvent(new w.Event('resize'));
+    /** mode: both, 3d or pic. */
+    C.show = (i, mode) => {
+      const same = C.now === i; C.now = i; C.mode(mode); if (!same && frame.contentWindow && frame.contentDocument === d) H.go(w, i, C);   // not when the lesson has ended and the frame is empty
+    };
+    C.mode = mode => { const s = C.steps[C.now ?? 0]; if (mode !== '3d' && s && !s.pic) mode = '3d'; R.classList.toggle('g-3d', mode === '3d'); R.classList.toggle('g-pic', mode === 'pic'); R.style.setProperty('--g3', mode === 'both' ? '56%' : '100%'); nudge(); setTimeout(nudge, 350); };
+    C.replay = () => { const i = C.now; if (sim === 'surgery') return H.go(w, i, C); if (w.CaseWalk?.replay && H.go === walk.go) w.CaseWalk.replay(); else H.go(w, i, C); };
+    C.say = () => C.steps[C.now]?.three || '';
+    C.win = w;
+    return C;
+  }
+  return { make, src, HOW, esc };
+})();

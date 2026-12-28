@@ -1,0 +1,440 @@
+# Which animated close-ups explain which case in the guided lessons (institution/guide.js), read by build.mjs.
+#   keys : scenes        a key is a look-alike group of <sim>/ddxdata.js (the same key means the same problem in every simulator),
+#                        sim/key for one simulator only, or sim:case for one case (wins over its key). Two or three scenes at most, in teaching order.
+# Scene prefixes: h heart, l lungs, r renal, b brain-sim, n nervous-system, v vascular, B blood, e endocrine, d digestive, m musculoskeletal, R reproductive.
+
+# --- heart and circulation
+stemi nstemi lmain troponin : h/mi-cell h/mi-organ
+type2mi prinz scad cocaine aaoca alcapa : h/mi-cell h/myo-ap
+stable-angina : v/athero h/mi-cell
+cshock takotsubo rosc ecpr heart:gcm : h/shock-spiral h/mi-organ
+vsr rupture lvthrombus vsd-adult : h/remodel h/mi-organ
+hfref ppcm cardiorenal chemo tachycm lvnc hemochrom rejection lvad lvadsuction transplant : h/hf-neuro r/raas
+lungs/hfref : l/alv-ards h/hf-neuro
+hcm amyloid dynlvoto htndx : h/myo-ap h/hf-neuro
+as lflgas bavdx : h/as-valve h/hf-neuro
+ar mr mitral-sten tr-severe pvl valve-thromb rheumfev : h/hf-neuro h/as-valve
+tamponade effconst constrict pericarditis leadperf : h/tamp
+tachy-narrow vt vf-arrest wpwaf rvotvt fascvt jet fontan ebsteind arrhythmia-endo : h/reentry h/myo-ap
+aivr ectopy brugada tdp cpvtdx contusion pacer pmt pea brady brady-tox digoxin hypothermia last tca : h/myo-ap h/reentry
+heart/hyperk heart/hypok hyperk : B/hyperk r/hyperk
+rvfcrisis pah : l/pulm-htn l/pe-organ
+pe lungs/pe vascular/pe : v/pe-organ l/pe-organ
+distributive circi : v/sepsis-endo v/starling
+anaphylaxis : v/starling l/bronchospasm
+hypovol : B/mtp v/starling
+dissection : v/dissect-wall v/dissect-organ
+aaa raaa : v/aaa-organ
+transect saa veds iliacspine : v/dissect-wall
+coarct carotids ortho potsdx syncope : r/raas
+endocarditis devinfect mediastinitis : B/neut v/sepsis-endo
+htn-emerg ras sclero : r/raas b/autoreg
+vasoplegia protamine burn-airway heatstroke : v/starling v/sepsis-endo
+pheo : e/pheo
+congenital asd graybaby bluebaby truncdd tapvrdd avcdd pulmsten : B/o2 h/hf-neuro
+pregarrest : R/aortocaval
+neonatal-resus rdsbaby : l/surfactant
+myxoma harlequin aefistula : B/o2
+awd awd-seizure : b/seizure-syn
+
+# --- lungs
+lung-normal : l/alv-ards B/o2
+pneumonia tb pcp abscess l8-paraeff l8-cop l8-cocci l8-ntm l9-histo l9-myco l9-pjpsteroid ipa : l/pneumonia
+ards l8-acp drowning inhal fat-embolism l8-pgd l9-hanta l9-chlorine l8-evali l8-aep l8-ici burn-vent hape dah l9-gpa : l/alv-ards l/ards-course
+asthma asthmactl l8-pedsasthma l8-abpa bronchiol : l/bronchospasm
+copd copdst l9-corpulm : l/emphysema l/bronchospasm
+l8-a1at a1at l9-lam : l/emphysema
+bronchiect fbody trach-block : l/bronchospasm l/pneumonia
+ptx airleak l8-baro l9-pneumomed bronch-rupture flail : l/vent-organ
+effusion l8-trapped l9-pleuraltb : v/starling
+collapse meconi cdhbaby : l/surfactant
+wean l8-postintub tube-trouble l9-selfext trach-disp : l/vent-organ B/o2
+upper-airway ace-angio reexp : v/starling
+air-embolism l8-afe afe : l/pe-organ
+sickle-chest sickle : B/sickle
+salicylate mixed-gas dka-breath : B/buffer B/gap
+hps l8-avm methb x-co : B/o2
+l8-acs acs : d/sbo
+l8-op op : n/nmj-mg
+
+# --- kidneys, salts and acids
+aki : r/atn r/glomerulus
+renal/aki : r/atn r/raas
+rhabdo : r/rhabdo m/compartment
+hrs : r/raas d/portal-htn
+renal/cardiorenal : h/hf-neuro r/nephron-drugs
+tls : B/tls
+stone infstone : r/stone
+neuro-bladder : r/stone r/pyelo
+uti emph perinephric : r/pyelo
+pdperi : r/dialysis B/neut
+gn : r/crescent r/iga-neph
+renal/dah : r/crescent
+nephrotic : r/membranous r/mcd
+hus ahus : B/ttp r/glomerulus
+hypok hypomag : r/hyperk B/kshift
+tpp refeed : B/kshift
+dka-k : e/insulin-dka B/kshift
+hyponat : r/adh-water e/sodium-brain
+hypernat : r/adh-water B/osmo
+hypercal milkalk-k phpt : e/pth-cal
+hypocal : e/pth-cal
+acidosis-ag : B/gap B/buffer
+nagma : r/rta-types B/buffer
+alkalosis : r/nephron-drugs B/buffer
+ckd ckd3 uremia : r/ckd r/dialysis
+crrt access : r/dialysis
+transplant-kid : r/graft-reject
+kidney-mass : r/pkd
+bluetoe : v/athero
+myeloma-kid : B/myeloma
+dysref : n/dysreflexia
+igav : r/iga-neph
+hypermag : n/nmj-mg
+pseudok lab-artifact : B/sample
+calciphyl-ent : r/ckd
+
+# --- brain
+lvo-left lvo-right aca-terr post-circ wallen cere-inf lacune ws acha-terr mca-branch minor-stroke embolic : b/stroke-cell b/autoreg
+hie braindeath : b/stroke-cell b/bbb-tissue
+stenosis : v/plaque-rupture b/autoreg
+oph-terr : v/plaque-rupture b/stroke-cell
+ich-htn ich-anticoag ich-lobar ich-tpa b7-ivh b7-midbrain b7-medulla xcavm xdavf edh-sdh b7-edh-unusual ich-cerebellar b7-shift-small : b/icp-organ b/bbb-tissue
+csdh hygroma b7-sink : b/icp-organ
+herniation hydro b7-mca-swell b7-tumor-shift cvst tumor : b/icp-organ b/bbb-tissue
+xpcnsl x-abscess xtoxo xsde pres meningitis hsv xvent xtbm xcrypt : b/bbb-tissue b/icp-organ
+sah sah-late aneu-unrupt sentinel b7-pmsah b7-cvxsah cn3 : b/aneurysm b/autoreg
+tbi x-psh : b/bbb-tissue b/autoreg
+pit-mass pit-apoplexy : e/pit-adenoma
+dementia : b/alz b/glymph
+pd : b/pd-nigra
+ms xadem tm : n/ms-plaque n/axon-gbs
+seizure focalsz febrsz absence infspasm x-nmda : b/seizure-syn
+ods : e/sodium-brain n/ms-plaque
+stroke-mimic-v stroke-mimic : b/stroke-cell
+x-hepenc : d/ammonia
+x-mgcrisis thymomg : n/nmj-mg
+x-gbs gbs : n/axon-gbs
+hyperperf : b/autoreg
+
+# --- nerves and spine
+rad-c5 rad-c6 rad-c7 rad-c8 rad-l3l4 rad-l5 rad-s1 cauda stenosis-lumbar spine-surg : n/disc-root n/nerve-squeeze
+zoster pain-nerve crps tn : n/pain-sens n/nerve-squeeze
+sci cord-syndromes tl-fx cord-bleed spine-lig neurogenic-shock : n/cord-organ n/spastic
+syrinx myelopathy cord-vasc spine-vasc mscc epidural infect-spine : n/cord-organ n/spastic
+myelopathy-metab radmy : n/ms-plaque n/spastic
+plexus pancoast pta median radial ulnar shoulder-nerve leg-nerve facial eye-nerve cranial-other cavsin imn : n/nerve-squeeze
+icuaw neuropathy : n/nerve-squeeze n/axon-gbs
+mnd cp : n/spastic n/nmj-mg
+botulism lems snakebite-neuro tetanus : n/nmj-mg
+kdisl : n/nerve-squeeze v/compartment
+compartment : m/compartment v/compartment
+baclofen-wd : n/spastic
+iron-od : B/iron
+muscle : h/myo-ap
+
+# --- blood vessels
+pad : v/athero v/plaque-rupture
+ali : v/plaque-rupture m/compartment
+gca : v/gca-wall
+mesent cmi ischcol : d/ischaemia v/athero
+varices portal : d/portal-htn
+dvt phleg svt-leg lemierre trousseau ovt svc : v/dvt-pe v/pe-organ
+varidx nutcracker lymphdd : v/vein-valve v/starling
+hit : v/hit-cell B/hit
+retroperi pelvis rsh neck-stab wunderlich pancduo liver-trauma spleen-inj : B/mtp
+graftinf : v/aaa-organ
+iabp : h/shock-spiral
+
+# --- blood
+micro-anemia : B/iron B/marrow
+macro-anemia mds : B/marrow
+anemia-chronic : B/iron B/marrow
+ttp : B/ttp
+dic snakebite-coag : B/dic B/cascade
+hemolysis : B/haemolysis B/g6pd
+anticoag-rev vitk : B/cascade
+bleeding-disorder : B/hemophilia B/cascade
+itp : B/plug
+aps fvl : B/cascade v/dvt-pe
+transfusion-rx dhtr : B/ahtr B/haemolysis
+blood/transfusion-lung : B/tx-lung
+leukemia : B/leuk B/marrow
+fneut clabsi candidemia septic-plt cellulitis longfever : B/neut v/sepsis-endo
+blood/copd : B/buffer B/o2
+alf : d/apap B/bili
+cirrhosis : d/portal-htn d/ammonia
+preg-lab : B/ttp R/preeclampsia
+myeloprolif : B/mpn B/marrow
+cholestatic : B/hemochrom B/bili
+bone-lab : e/vitd m/bone-remodel
+burn-labs feverplt vhf : v/starling
+dlbcl : B/lymphoma
+aplcrisis childanemia2 mtxtox : B/marrow
+sicklecollapse : B/sickle
+tickhemo : B/haemolysis
+
+# --- hormones
+dka icu-glucose lada : e/insulin-dka B/dkacell
+hhs : e/insulin-dka B/osmo
+hypo : e/beta-cell
+addison cah hypopit incid : e/hpa-organ
+thyroid-storm : e/storm e/thyroid
+myxedema hypothyroid subhypo conghypo hyperthyroid thyroid-nodule neckhaem : e/thyroid
+donor : e/hpa-organ b/icp-organ
+dm dretino : e/beta-cell e/glp1
+gdm : e/beta-cell R/placenta
+cushing : e/cortisol-ex e/hpa-organ
+aldo : e/aldo r/raas
+prolactin : e/prolactin
+acro aghd : e/gh-axis
+osteop : m/bone-remodel
+pcos : R/pcos
+hypogonad infert vasectomy : R/testis
+meno : m/bone-remodel R/cycle
+
+# --- digestive
+gdableed : d/ulcer-bleed d/parietal
+gastric : d/parietal
+sbp : d/portal-htn B/neut
+ah : d/alc-hep d/masld
+hepc : d/viral-hep d/masld
+biliary gsileus : d/gallstone
+panc cpanc : d/pancreatitis d/gallstone
+sbo volvulus rygb-ih femhernia hirsch : d/sbo
+appy : d/appendicitis
+pneumat : d/ischaemia
+colitis : d/cdiff d/ibd
+crohn : d/ibd
+crc : d/polyp-ca
+celiac : d/villus d/celiac
+viral-hep : d/viral-hep
+aflp : B/bili
+gilbert kernict bilatresia : B/bili
+intussus volvulusnb : d/midgut d/ischaemia
+nec : d/nec
+
+# --- bones, joints and muscles
+clavicle humerus elbow-frac dist-radius scaphoid hand-frac hip-frac femur knee-frac tibia ankle foot-frac scapula face stress-inj childelbow nai chest-wall spine-frac cspine-frac c-fx-low neck-top hip-disl forearm : m/fx-heal
+shoulder-disl cuff elbow-disl tendinopathy-arm tendon-rupture-arm knee-lig ext-mech knee-pain-chronic achilles heel muscle-thigh carpal-inst nursemaid flatfoot bentfinger frozen : m/tendon-heal
+hip-oa : m/oa-joint
+septic-joint : m/septic-joint m/gout-joint
+avn : m/avn-head
+osteomyelitis : m/osteomyel
+roundback : m/growth-plate m/bone-remodel
+bone-tumor kneebone : m/bone-tumor
+immunejoints : m/ra-joint
+systemic-msk : n/pain-sens
+pressure-inj : m/compartment
+neurovasc-arm : n/nerve-squeeze v/vein-valve
+
+# --- pregnancy and the reproductive organs
+pph : R/pph R/oxytocin
+aph : R/previa R/placenta
+htn-preg bppreg : R/preeclampsia
+uterine-rupture labor-emerg stalledlabor bigbellypreg : R/oxytocin
+chorio ptl : R/oxytocin
+early-preg-bleed : R/ectopic R/fert
+rfm earlybleed nomovement hivscreen rhd : R/placenta
+scrotum-acute : R/torsion
+pelvic-pain-chronic irregbleed amenorrhea ovarylump : R/cycle
+contraception : R/contra R/cycle
+ed penile : R/erection
+transfem : v/dvt-pe
+tss fournier : v/sepsis-endo
+
+# --- single cases that need another choice than their key
+lungs:ards : l/alv-ards l/ards-course
+musculoskeletal:salter-harris musculoskeletal:sever musculoskeletal:osgood musculoskeletal:little-league-elbow musculoskeletal:scfe : m/growth-plate m/fx-heal
+musculoskeletal:gout musculoskeletal:pseudogout musculoskeletal:gout-knee : m/gout-joint
+musculoskeletal:knee-oa musculoskeletal:cmc-oa musculoskeletal:gh-oa musculoskeletal:hallux-rigidus : m/oa-joint
+musculoskeletal:compression-t12 musculoskeletal:sacral-insufficiency musculoskeletal:aff : m/bone-remodel m/fx-heal
+musculoskeletal:nec-fasc musculoskeletal:pyomyositis : v/sepsis-endo m/compartment
+musculoskeletal:rickets : e/vitd m/growth-plate
+musculoskeletal:pji-knee : m/septic-joint m/osteomyel
+musculoskeletal:dmd musculoskeletal:dermatomyositis : h/myo-ap
+musculoskeletal:pmr : v/gca-wall
+musculoskeletal:discitis musculoskeletal:pott : m/osteomyel n/cord-organ
+digestive:crohn : d/ibd d/villus
+digestive:cdi : d/cdiff
+digestive:asuc digestive:microcol : d/ibd
+digestive:refasc : d/portal-htn v/starling
+digestive:he : d/ammonia d/portal-htn
+digestive:masld : d/masld
+digestive:achal : d/achal-les
+digestive:apap : d/apap
+digestive:shockliv : d/ischaemia B/bili
+digestive:aih : d/auto-hep
+digestive:hh : B/hemochrom
+digestive:fap : d/polyp-ca
+digestive:intus : d/midgut
+endocrine:siadh endocrine:csw endocrine:spinesiadh : r/adh-water e/sodium-brain
+endocrine:obesity endocrine:t2dm : e/glp1 e/beta-cell
+endocrine:mas endocrine:cpp endocrine:turner : R/cycle
+renal:mcd : r/mcd
+renal:nephrotic : r/membranous
+renal:malhtn : r/raas b/autoreg
+blood:dka_eu blood:dka : B/dkacell B/gap
+blood:g6pd : B/g6pd
+blood:sepsis blood:shock_lac : v/sepsis-endo B/gap
+blood:mtp blood:dilution : B/mtp B/dic
+blood:mgus blood:hyperviscosity : B/myeloma
+blood:osteomalacia : e/vitd m/bone-remodel
+blood:thalmajor : B/marrow B/haemolysis
+blood:hlh : B/hlh
+blood:underfill : B/sample B/cascade
+blood:copd_acute : B/buffer B/o2
+blood:hypervent : B/buffer
+reproductive:ttorsion : R/torsion R/testis
+reproductive:pcos : R/pcos R/cycle
+reproductive:ectopic reproductive:ectstable : R/ectopic
+reproductive:labour : R/oxytocin R/placenta
+reproductive:pid reproductive:toa : R/ectopic B/neut
+reproductive:hypog reproductive:klinefelter : R/testis
+reproductive:precocious reproductive:turner reproductive:poi : R/cycle
+reproductive:brca reproductive:malebc reproductive:ibc : R/cycle
+vascular:aaa vascular:raaa : v/aaa-organ v/athero
+vascular:asc_an : v/dissect-wall
+vascular:cardio : h/shock-spiral h/mi-cell
+vascular:sepsis : v/sepsis-endo v/starling
+vascular:extrav : v/starling
+vascular:tosa : v/plaque-rupture n/nerve-squeeze
+nervous-system:x5_dmd nervous-system:x4_myos nervous-system:x5_ibm : h/myo-ap
+nervous-system:x5_sma : n/nmj-mg n/spastic
+nervous-system:x4_iih : b/icp-organ
+nervous-system:umn7 : b/stroke-cell
+nervous-system:x4_tabes : n/ms-plaque
+brain-sim:shunt : b/icp-organ
+brain-sim:sickle : B/sickle b/stroke-cell
+brain-sim:ichavm : b/icp-organ b/aneurysm
+heart:wellens : v/plaque-rupture h/mi-cell
+
+# --- eyes, ears, nose, throat and skin
+sen-orb : B/neut
+sen-muc : B/neut e/insulin-dka
+sen-hiv : v/starling
+
+# --- operations
+surgery:splenectomy surgery:dcl surgery:edt : B/mtp
+surgery:relook : B/cascade
+surgery:lapchole : d/gallstone
+surgery:openappy surgery:lapappy : d/appendicitis
+surgery:sbr surgery:ventral surgery:inguinal : d/sbo
+surgery:rhemi : d/polyp-ca
+surgery:hartmann : d/ischaemia
+surgery:graham : d/ulcer-bleed d/parietal
+surgery:nissen : d/achal-les
+surgery:sleeve surgery:rygb : e/glp1
+surgery:aaa : v/aaa-organ
+surgery:cea : v/plaque-rupture b/stroke-cell
+surgery:cabg : v/athero h/mi-cell
+surgery:avr : h/as-valve
+surgery:embol surgery:fasc : m/compartment v/compartment
+surgery:lobectomy : l/vent-organ
+surgery:csection surgery:hyster : R/oxytocin
+surgery:ectopic : R/ectopic
+surgery:nephrectomy surgery:kidtx : r/glomerulus r/graft-reject
+surgery:thyroid : e/thyroid
+surgery:trach surgery:cric : l/vent-organ
+surgery:sdh surgery:hemic surgery:mening : b/icp-organ b/bbb-tissue
+surgery:disc surgery:acdf surgery:pcforam surgery:cda surgery:tlif surgery:alif surgery:llif surgery:cauda surgery:lami : n/disc-root
+surgery:pcf surgery:lamplas surgery:corpec surgery:chiari surgery:tmet surgery:imen surgery:seabs surgery:burst : n/cord-organ
+surgery:harms : m/fx-heal
+surgery:tka surgery:sifus : m/oa-joint
+surgery:kypho : m/bone-remodel
+surgery:scoli : m/growth-plate
+surgery:ctr : n/nerve-squeeze
+surgery:scs : n/pain-sens
+
+# --- whole patients
+whole:chf-poly whole:hfref-chest whole:cx-burn-chf whole:sep-chf whole:cc-cardiorenal whole:cc-cardiorenal-shock : h/hf-neuro B/mtp
+whole:apix-fall whole:dapt-head whole:old-sdh-warf whole:poly-bike whole:cx-old-anticoag whole:cx-bike : b/icp-organ B/cascade
+whole:warf-spleen : B/cascade B/mtp
+whole:esrd-crush whole:crush-quake whole:cx-crush-bldg : m/compartment B/hyperk
+whole:hyperk-rhabdo whole:heat-rhabdo whole:cx-overdose whole:cx-heat-run whole:elec-fall : r/rhabdo B/kshift
+whole:cirr-liver whole:cirr-femur whole:sep-cirr whole:cx-stairs whole:cx-liver-sepsis : d/portal-htn B/mtp
+whole:cad-pelvis whole:stemi-gib whole:gib-cad whole:cx-mi-gib whole:cx-old-crash : h/mi-cell B/plug
+whole:copd-ribs whole:adhf-copd whole:opioid-copd whole:old-ribs : l/emphysema l/bronchospasm
+whole:as-hip whole:old-hip-as : h/as-valve m/fx-heal
+whole:bb-shock whole:young-compensate whole:poly-classic whole:poly-fall whole:poly-gun whole:cx-farm whole:cx-three-cav whole:old-normal-bp whole:poly-farm whole:poly-truck : B/mtp B/cascade
+whole:steroid-crash : e/hpa-organ
+whole:hfpef-burn whole:old-burn whole:burn-big whole:burn-fall whole:cx-fire-fall : v/starling l/alv-ards
+whole:ckd-contrast : r/atn r/ckd
+whole:dm-foot : m/compartment e/insulin-dka
+whole:etoh-head whole:poly-head-shock whole:cx-truck whole:poly-hang whole:poly-ped-kid whole:cx-ped-suv : b/icp-organ b/autoreg
+whole:afib-aorta whole:poly-aorta : v/dissect-wall b/autoreg
+whole:obese-chest whole:poly-bus whole:poly-blast whole:cx-blast whole:poly-rollover : l/vent-organ l/alv-ards
+whole:pacer-hip : h/hf-neuro m/fx-heal
+whole:esrd-fall whole:cc-uremia whole:cc-access whole:cx-esrd-fall whole:cc-dialysis-all : B/hyperk r/dialysis
+whole:poly-stab whole:cx-stab-multi : h/tamp l/vent-organ
+whole:poly-dive whole:cx-gun-cord whole:cx-cold-water : n/cord-organ
+whole:sep-esrd whole:cx-dialysis-sepsis whole:cx-sepsis-old whole:sep-preg whole:obese-sep : v/sepsis-endo r/pyelo
+whole:pe-trauma whole:pe-stroke whole:cx-pe-trauma : v/pe-organ v/dvt-pe
+whole:stemi-rv whole:cs-aki whole:cc-cshock : h/mi-organ h/shock-spiral
+whole:dka-sep whole:dka-esrd whole:cc-eudka whole:cx-dka-trauma whole:cc-dfoot whole:cc-dm-all : e/insulin-dka B/dkacell
+whole:cc-hhs : e/insulin-dka B/osmo
+whole:stroke-af whole:stroke-mi : b/stroke-cell b/autoreg
+whole:status-tbi : b/seizure-syn b/bbb-tissue
+whole:anaph-bb whole:cx-anaph-trauma : v/starling l/bronchospasm
+whole:panc-ards whole:cx-panc-etoh : d/pancreatitis l/alv-ards
+whole:pna-hfpef whole:cx-postop : l/pneumonia h/hf-neuro
+whole:old-syncope whole:cc-digoxin whole:cc-crt-lead whole:cc-icd-storm whole:cc-icd-fall : h/myo-ap h/reentry
+whole:preg-crash whole:preg-poly whole:cx-preg-crash : R/aortocaval R/previa
+whole:trach-bleed whole:sp-immune : r/graft-reject B/mtp
+whole:cold-arrest whole:drown-cold : B/mtp B/o2
+whole:cc-hyponat : e/sodium-brain r/adh-water
+whole:cc-hypogly whole:cc-hypogly-tbi : e/beta-cell
+whole:cc-crrt-citrate whole:cc-crrt-clot whole:cc-crrt-dry : r/dialysis
+
+
+# --- second look: scenes must be about this patient's own problem ("-" = no close-up fits, the simulator's own animations are enough)
+chestpain-normal : h/myo-ap h/mi-organ
+cardiac-surgery : v/athero h/mi-cell
+icimyo : h/myo-ap
+lungs/transfusion-lung blood/transfusion-lung : B/tx-lung
+renal-trauma hemothorax : B/mtp
+lgib ugib-other : B/plug B/mtp
+esostrict digestive:gerd : d/parietal
+digestive:hcc hepc : d/masld d/viral-hep
+digestive:abscess diverticulitis fight-bite infection-lab feverpancyto : B/neut
+perf bowel-trauma crs skinfail : v/sepsis-endo
+shortbowel lactose sibo giardia digestive:hos digestive:ibs : d/villus
+digestive:wilson pdac surgery:whipple : B/bili
+cpa : n/nerve-squeeze
+brainstem young-stroke : b/stroke-cell
+brain-sim:rcad vascular:icadis cerebrovasc-trauma : v/dissect-wall b/stroke-cell
+opioid-tox benzo-od l9-kypho hypovent : B/buffer B/o2
+sleepap : B/o2
+splinf : B/cascade
+steal : v/athero
+vascular:takayasu : v/gca-wall
+vascular:buerger vascular:popent vascular:adventcyst vascular:ilendo vascular:ccf vascular:tosa : -
+blood:malaria : B/haemolysis
+blood:hlh : B/hlh
+blood:leukemoid : B/neut
+blood:aplastic : B/marrow
+endocrine:men1 : e/pth-cal
+endocrine:mas musculoskeletal:clubfoot musculoskeletal:marfan musculoskeletal:eds musculoskeletal:scoliosis musculoskeletal:hallux-valgus musculoskeletal:baker-cyst musculoskeletal:prepatellar-bursitis : -
+musculoskeletal:paget blood:paget genetic-bone : m/bone-remodel
+musculoskeletal:jia musculoskeletal:ra-hand musculoskeletal:psoriatic-dactylitis : m/ra-joint
+musculoskeletal:kienbock musculoskeletal:ocd-knee : m/avn-head
+musculoskeletal:nslbp : n/pain-sens
+musculoskeletal:spondylolisthesis : n/disc-root
+pelvic-pain-acute transmasc reproductive:pmb reproductive:pmdd : R/cycle
+hg : R/fert
+reproductive:phimosis reproductive:paraphimosis reproductive:hypospadias : -
+fh : v/athero
+trigs : d/pancreatitis v/athero
+whole:old-cspine : n/cord-organ
+surgery:hepat : d/polyp-ca
+surgery:tha : m/avn-head m/fx-heal
+renal:adpkd : r/pkd
+renal:rcc renal:bladca renal:wilms renal:bk renal:tacro : -
+renal:iga renal:igav : r/iga-neph
+renal:mcd renal:fsgs : r/mcd
+renal:dkd : r/glomerulus r/ckd
+renal:lupus renal:psgn : r/glomerulus r/crescent
+renal:nrvt renal:graftrvt : v/dvt-pe
+renal:malhtn : r/raas b/autoreg
+renal:loopres : r/nephron-drugs h/hf-neuro
+heart:lvaneur : h/remodel h/reentry
