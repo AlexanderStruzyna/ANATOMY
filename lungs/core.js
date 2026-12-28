@@ -1,7 +1,7 @@
 // Core viewer: loads the BodyParts3D thorax (lobes, airways, pulmonary vessels, heart, chest wall), builds realistic
 // materials, moves everything with one shared breathing/disease deformation field, and renders solid stencil-capped slices.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=626';
+import {OrbitControls} from './OrbitControls.js?v=643';
 export {THREE};
 
 export const LAYERS = [
@@ -51,6 +51,12 @@ float fbm(vec3 p){ return vn(p)*0.5+vn(p*2.03+3.1)*0.3+vn(p*4.07+7.7)*0.2; }
 vec2 vor(vec3 p){ vec3 i=floor(p), f=fract(p); float d1=8.0, d2=8.0;
   for(int z=-1;z<=1;z++) for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec3 g=vec3(float(x),float(y),float(z));
     vec3 o=vec3(hsh(i+g),hsh(i+g+17.13),hsh(i+g+31.71)); vec3 r=g+o-f; float d=dot(r,r);
+    if(d<d1){ d2=d1; d1=d; } else if(d<d2) d2=d; }
+  return vec2(sqrt(d1),sqrt(d2)); }
+// the same from the 8 cells around the point only, a third of the work: enough for the lobule outlines on the lung surface
+vec2 vor8(vec3 p){ vec3 i=floor(p-0.5), f=p-i; float d1=9.0, d2=9.0;
+  for(int z=0;z<2;z++) for(int y=0;y<2;y++) for(int x=0;x<2;x++){ vec3 o=vec3(float(x),float(y),float(z)), g=i+o;
+    vec3 r=o+0.5+(vec3(hsh(g),hsh(g+17.13),hsh(g+31.71))-0.5)*0.75-f; float d=dot(r,r);
     if(d<d1){ d2=d1; d1=d; } else if(d<d2) d2=d; }
   return vec2(sqrt(d1),sqrt(d2)); }
 `;
@@ -172,15 +178,21 @@ float lungPath(vec3 p, int lobe, inout vec3 col, inout float rough, inout float 
   return clamp(dens,-1.0,1.0);
 }
 vec3 lungBase(vec3 p, int lobe, float ao, out float bh, out float rough){
-  vec2 v=vor(p*1.15); float sept=1.0-smoothstep(0.0,0.07,v.y-v.x);       // secondary lobules outlined by septa
-  float n=fbm(p*2.2), f=vn(p*9.0);
+  float n=fbm(p*2.2), f=vn(p*9.0), a=vn(p*0.8), g=vn(p*0.6+3.0), px=length(fwidth(p));
+  // secondary lobules, 1 to 2 cm across. The septa between them are thin, a little sunken and unevenly pigmented, so they show as
+  // bent, broken gray lines and not as a net of even cracks; each lobule bulges slightly between them
+  vec2 v=vor8((p+0.7*(vec3(a,g,0.5+(n-0.5)*0.45)-0.5))*0.85); float e=v.y-v.x, sw=0.04+px*1.2, sept=(1.0-smoothstep(0.0,sw,e))*min(1.0,0.055/sw), pil=smoothstep(0.0,0.16,e);   // from far away the lines get fainter, not thicker
   vec3 c=mix(vec3(0.86,0.55,0.53), vec3(0.93,0.68,0.64), n);
+  c=mix(c, vec3(0.78,0.58,0.61), 0.22*smoothstep(0.45,0.8,g));               // gray-lilac patches
   float dep=clamp(0.5 - dot(p,uG)/16.0, 0.0, 1.0);
   c=mix(c, vec3(0.7,0.33,0.34), smoothstep(0.55,1.0,dep)*0.45);            // dependent congestion
   float soot=uDiff2.y*smoothstep(0.62,0.8,vn(p*3.0+11.0))*(sept*0.8+smoothstep(0.85,0.95,f));   // anthracotic pigment
   c=mix(c, vec3(0.12,0.1,0.11), clamp(soot,0.0,0.85));
-  c=mix(c, vec3(0.6,0.36,0.38), sept*0.35);
-  bh = sept*0.6 + f*0.25 + n*0.3; rough = 0.42 + 0.2*f;
+  c=mix(c, vec3(0.5,0.35,0.41), sept*(0.1+0.4*smoothstep(0.3,0.62,a)));
+  c*=0.97+0.06*pil;
+  float al=0.5; if(px<0.04) al=mix(vn(p*30.0), 0.5, smoothstep(0.012,0.04,px));   // air sacs: a fine sponge grain, close up only
+  c*=0.96+0.1*al;
+  bh = pil*0.4 + al*0.2 + n*0.3; rough = 0.42 + 0.2*f;
   if(uTeach>0.5){ vec3 tc[5]; tc[0]=${TEACH_LOBE[0]}; tc[1]=${TEACH_LOBE[1]}; tc[2]=${TEACH_LOBE[2]}; tc[3]=${TEACH_LOBE[3]}; tc[4]=${TEACH_LOBE[4]}; c=mix(c,tc[lobe],0.7); }
   return c;
 }
@@ -300,7 +312,7 @@ export async function init(stage, onProgress) {
   renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, stencil:true, powerPreference:'high-performance'});
   if (!renderer.getContext()) throw new Error('WebGL is not available in this browser');
   renderer.debug.onShaderError = (gl, prog, vs, fs) => { const log = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || ''); emit('error', 'Graphics shader failed: ' + log.slice(0, 400)); };
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=626').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=643').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
   renderer.localClippingEnabled = true;
   stage.prepend(renderer.domElement);
@@ -343,7 +355,7 @@ export async function init(stage, onProgress) {
 }
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=626')).unpackMesh('lungs.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=643')).unpackMesh('lungs.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   try {
     const res = await fetch('lungs.bin?v=2');
     const ct = res.headers.get('content-type') || '';
@@ -524,7 +536,9 @@ function hideExtras(fl) {
   const own = new Set(Object.values(MATS));
   scene.traverse(o => { if (!(o.isMesh || o.isLine || o.isPoints || o.isSprite) || own.has(o.material) || o.userData.src) return; let p = o; while (p && p !== capGroup) p = p.parent; if (p === capGroup) return;
     if (fl) o.layers.disable(0); else o.layers.enable(0); });
-  for (const k in MATS) { const m = MATS[k]; m.colorWrite = !fl; m.depthWrite = !fl && !(k === 'lobe' && S.see) && !m.transparent; }
+  // the lobes are flagged see-through (for the See through view) but are solid otherwise and must then hide what lies behind them:
+  // without this the far lobes and the insides of the folds showed through the near surface as ghost shapes and dark scratches
+  for (const k in MATS) { const m = MATS[k]; m.colorWrite = !fl; m.depthWrite = !fl && (k === 'lobe' ? !S.see : !m.transparent); }
 }
 export function setPleuraCaps(flags, ptx) { pleuraOn[0] = !!flags[0]; pleuraOn[1] = !!flags[1]; PTXU.value = ptx; syncCaps(); }
 on('vis', () => { if (caps.length) syncCaps(); });
