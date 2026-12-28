@@ -64,7 +64,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 .all{color:#8fd8ff;font-size:14.5px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
 body.list{height:auto;min-height:100dvh}body.list main{display:block;grid-template:none;flex:1;width:100%;max-width:1000px;margin:0 auto;padding:8px 20px 40px;color:#f3f6f8;overflow:visible}
 body.list h1{font-size:30px;line-height:1.2;margin:14px 0 6px}.lead{color:#c6d0d8;max-width:60ch;margin:0 0 22px}
-.cat h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#8fd8ff;margin:26px 0 10px}#cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 18px}.cat ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.cat h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#8fd8ff;margin:26px 0 10px}#cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 18px}.cat ul,.cat ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .casecard{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 18px;border-radius:14px;background:#f6f8f9;color:#14181c;text-decoration:none;border:2px solid transparent}
 .casecard:hover,.casecard:focus-visible{border-color:#19b8e6;outline:none}.casecard small{color:#51606b;font-size:13.5px}.casecard b{font-size:20px;line-height:1.25}.casecard span{color:#3b4852;font-size:14.5px}.casecard .path{color:#51606b;font-size:13px;margin-top:6px}
 @media(max-width:700px){header .all{font-size:13.5px}header #where{display:none}body.list header #where{display:none}}

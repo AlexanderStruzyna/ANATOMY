@@ -15,7 +15,7 @@ function heart(frame, home) {
   const MON = 'clamp(96px,30%,210px)', MONV = 'clamp(96px,30vh,210px)';
   // only the picture and the monitor stay on screen: menus and titles would give the answer away, and the words are on this page
   const css = `html,body{height:100%;margin:0;overflow:hidden!important}
-header,aside,#pgrip,#chip,#bctrav,#stagebtns,#bbig,#pnlTab,#qtx,#views,#cuts,#cutrow,#tools,#explain,#w3cap,.mon .ctl,#simnav,#homebtn,.sdock,#phase .phl,#phase .phk,#echobox .hrow,#echobox .hnote,#echobox h4,#echobox ul,#echobox .hgrid,#echobox .hsm,#m12 .x,#m12cap,#m12read,#popCut .cutseg,#popCut .cutzoom,.wdk .rsz{display:none!important}
+header,aside,#pgrip,#chip,#bctrav,#stagebtns,#bbig,#pnlTab,#qtx,#views,#cuts,#cutrow,#tools,#explain,#w3cap,.mon .ctl,#simnav,#homebtn,.sdock,#phase,#gdcard,#gdring,#echobox .hrow,#echobox .hnote,#echobox h4,#echobox ul,#echobox .hgrid,#echobox .hsm,#m12 .x,#m12cap,#m12read,#popCut .cutseg,#popCut .cutzoom,.wdk .rsz{display:none!important}
 .wrap{display:block!important;height:100%!important;padding:0!important;margin:0!important;max-width:none!important}
 .stagecol{display:flex!important;flex-direction:column;height:100%!important;gap:0!important}
 #stage{flex:1 1 0!important;height:auto!important;min-height:0!important;border:0!important;border-radius:0!important}
@@ -79,6 +79,18 @@ body.guest .stagecol .mon,body.guest #monrow,body.guest #monbox,body.guest #labs
   };
   // half speed for the beating 3D heart and its monitor
   // the simulator goes back to real time whenever it loads a case, so the chosen speed is set again after every picture
+  // the simulator's own corner box rewrites three lines of text four times a beat, which is too busy to read here:
+  // show two fixed words instead and only move a soft highlight between them
+  const bcss = d.createElement('style'); bcss.textContent = '#beat[hidden]{display:none}#beat{position:absolute;left:10px;bottom:10px;z-index:3;display:flex;gap:4px;padding:4px;border-radius:10px;background:rgba(8,12,16,.8);border:1px solid #2a3542;font:500 13px/1 system-ui,sans-serif;pointer-events:none}#beat span{padding:7px 10px;border-radius:7px;color:#8b98a3;transition:background .35s ease,color .35s ease}#beat span.on{background:#2b6f80;color:#fff}';
+  d.head.append(bcss);
+  const beat = d.createElement('div'); beat.id = 'beat'; beat.hidden = true; beat.setAttribute('aria-hidden', 'true');
+  const fill = d.createElement('span'), sq = d.createElement('span'); fill.textContent = 'Filling'; sq.textContent = 'Squeezing'; beat.append(fill, sq);
+  (d.querySelector('#stage') || d.body).append(beat);
+  w.setInterval(() => {
+    const h = d.querySelector('#phase'), b = h && h.querySelector('.php b'), on = !!b && h.style.display !== 'none';
+    if (beat.hidden === on) beat.hidden = !on;
+    if (on) { const s = b.textContent.startsWith('Systole'); sq.classList.toggle('on', s); fill.classList.toggle('on', !s); }
+  }, 100);
   let slowOn = false; const pace = () => { const sp = w.__ui.sp, v = slowOn ? 0.5 : 1; if (+sp.value !== v) { sp.value = v; sp.dispatchEvent(new w.Event('change')); } };
   show.slow = on => { slowOn = on; pace(); };
   return show;
@@ -103,7 +115,7 @@ function walker(frame, home, K) {
   const w = frame.contentWindow, d = frame.contentDocument, S = w.__sim, q = s => d.querySelector(s);
   const MON = 'clamp(96px,30%,210px)', MONV = 'clamp(96px,30vh,210px)';
   const css = `html,body{height:100%;margin:0;overflow:hidden!important}
-header,aside,.pop,#qtx,#views,#cuts,#cutrow,#tools,#travel,#labs,#look,#pos,#lens,#bbig,#bctrav,#chip,#lvbar,#clock,#rail,#key,#simnav,#simnavfl,#ssplit,#pgrip,#asplit,.sdock,#ventbox,#alarm,#flowkey,#m3hint,.blrow,#vqkey,.bcv-ctl,.bcv-big,.bcv-hide,.bcv-row,#monbox button{display:none!important}
+header,aside,.pop,#qtx,#views,#cuts,#cutrow,#tools,#travel,#labs,#look,#pos,#lens,#bbig,#bctrav,#chip,#lvbar,#clock,#rail,#key,#simnav,#simnavfl,#ssplit,#pgrip,#asplit,.sdock,#ventbox,#alarm,#flowkey,#m3hint,#gdcard,#gdring,.blrow,#vqkey,.bcv-ctl,.bcv-big,.bcv-hide,.bcv-row,#monbox button{display:none!important}
 .wrap{display:block!important;height:100%!important;padding:0!important;margin:0!important;max-width:none!important}
 .stagecol{display:flex!important;flex-direction:column;height:100%!important;gap:0!important}
 #stage{flex:1 1 0!important;height:auto!important;min-height:0!important;border:0!important;border-radius:0!important}
@@ -128,7 +140,7 @@ body.guest .stagecol .mon,body.guest #monrow,body.guest #monbox,body.guest #labs
   return function show(o) {
     const mine = ++turn, id = o.cond || home; timers.forEach(clearTimeout); timers = [];
     w.CellView.close(); w.CaseWalk.close(); q('#popCut')?.classList.remove('on'); d.body.classList.remove('on3d');
-    if (id !== at || used) { K.load(S, id); at = id; used = false; }   // a step or a treatment changed the patient: start this picture from the untreated case
+    if (id && (id !== at || used)) { K.load(S, id); at = id; used = false; }   // no case at all: the healthy organ   // a step or a treatment changed the patient: start this picture from the untreated case
     if (o.scene) { w.CellView.open(o.scene); press(9, '#cvpan .bk'); press(o.step || 0, '#cvpan .nx'); if (o.treat) timers.push(setTimeout(() => q('#cvpan button.tx')?.click(), 1200)); }
     else if (o.walk !== undefined) { d.body.classList.toggle('on3d', !o.pic); w.CaseWalk.open(id); w.CaseWalk.go(o.walk); used = true; }
     else if (o.cut) w.__cut.open(o.cut).then(() => { if (turn !== mine) return q('#popCut')?.classList.remove('on'); press(1, `#cutdots [data-i="${o.step || 0}"]`); w.dispatchEvent(new w.Event('resize')); });

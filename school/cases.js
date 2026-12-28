@@ -249,5 +249,123 @@
           ['Swap lisinopril for losartan at the same strength', 'Losartan raises potassium in the same way.'],
           ['Use a salt substitute to cut down on sodium', 'Most salt substitutes are potassium chloride. This would raise her potassium.']]},
       ]},
+
+    // ---------------------------------------------------------------- START HERE: the healthy organ, before any case
+    heart: {
+      sim: '../heart/?case=normal', home: 'normal', category: 'Heart', module: 'Start here', name: 'The healthy heart', first: true,
+      diagnosis: 'The healthy heart', again: [['Explore the heart freely', '../heart/']],
+      steps: [
+        {stage: 'Outside', kind: 'lesson', title: 'Where the heart sits', text: ['The heart lies behind the breastbone, between the lungs, tilted so its tip points down and to the left.', 'It is about the size of a fist. The great vessels leave from the top, which is called the base.'],
+          show: [['Front', {view: 'front'}], ['Between the lungs', {view: 'front', lungs: 1}], ['Back', {view: 'back'}], ['Tip', {view: 'apex'}], ['Top', {view: 'base'}]]},
+        {kind: 'lesson', title: 'Its own blood supply', text: ['Two coronary arteries leave the aorta just above the aortic valve and run over the surface of the heart.', 'They fill mostly while the heart relaxes, because a squeezing wall pinches its own vessels shut.'],
+          show: [['Left side', {view: 'left'}], ['Right side', {view: 'right'}], ['Front', {view: 'front'}], ['Underside', {view: 'below'}]]},
+        {stage: 'Inside', kind: 'lesson', title: 'Four chambers, two pumps', text: ['The right side takes blue blood from the body and sends it to the lungs at low pressure.', 'The left side takes red blood from the lungs and sends it to the whole body at high pressure. That is why the left wall is about three times thicker.'],
+          show: [['Cut open', {view: '4ch', flow: 1}], ['Long cut', {view: 'lax', flow: 1}], ['Cut across', {view: 'sax', flow: 1}]]},
+        {kind: 'lesson', title: 'Four valves, one direction', text: ['Each chamber has an exit valve. The tricuspid and mitral valves sit between the atria and the ventricles. The pulmonary and aortic valves guard the way out.', 'The first heart sound is the tricuspid and mitral valves closing. The second is the pulmonary and aortic valves closing. Turn your sound on.'],
+          show: [['Valves from above', {view: 'valve'}], ['Aortic valve', {view: 'aov'}], ['Cut open', {view: '4ch', flow: 1}], ['Listen', {view: 'front', listen: 'erb'}]]},
+        {kind: 'ask', topic: 'Path of blood', q: 'Blood returns from the legs. Which order does it travel in?', answer: 2, show: [['Long cut', {view: 'lax', flow: 1}], ['Cut open', {view: '4ch', flow: 1}], ['Valves from above', {view: 'valve'}]], options: [
+          ['Left atrium, left ventricle, lungs, right atrium', 'The left side receives blood from the lungs, not from the body.'],
+          ['Right ventricle, right atrium, lungs, left atrium', 'Blood enters an atrium first. The atrium fills the ventricle.'],
+          ['Right atrium, right ventricle, lungs, left atrium', 'Body, right atrium, right ventricle, lungs, left atrium, left ventricle, body. Follow the blue cells, then the red ones.'],
+          ['Right atrium, left atrium, left ventricle, lungs', 'A healthy heart has no opening between the two atria after birth.']]},
+        {stage: 'One beat', kind: 'lesson', title: 'The spark comes first', text: ['Each beat starts in the sinus node, high in the right atrium. The signal spreads across both atria, pauses at the AV node, then races down to both ventricles.', 'On the ECG, the P wave is the atria, the QRS is the ventricles firing, and the T wave is the ventricles resetting.'],
+          show: [['One beat', {walk: 1}], ['12-lead ECG', {ecg: 1}], ['In the muscle cell', {scene: 'myo-ap', step: 0}], ['Cut open', {view: '4ch', flow: 1}]]},
+        {kind: 'lesson', title: 'Fill, then squeeze', text: ['Diastole: the ventricles relax and fill. Systole: they squeeze and push blood out. At rest, filling takes about twice as long as squeezing.', 'Each beat sends out about 70 mL. At 70 beats a minute that is about 5 liters a minute.'],
+          table: {head: ['Measure', 'Healthy adult at rest'], rows: [['Heart rate', '60 to 100 a minute'], ['Blood pressure', 'Below 120/80 mmHg'], ['Cardiac output', '4 to 8 L a minute'], ['Ejection fraction', '55 to 70%'], ['Central venous pressure', '2 to 8 mmHg']]},
+          show: [['Cut across', {view: 'sax', flow: 1}], ['Cut open', {view: '4ch', flow: 1}], ['Pumping, drawn', {scene: 'mi-organ', step: 0}], ['Ultrasound', {echo: 'A4C'}]]},
+        {kind: 'ask', topic: 'Heart sounds', q: 'What makes the first heart sound?', answer: 0, show: [['Aortic valve', {view: 'aov'}], ['Valves from above', {view: 'valve'}], ['Listen', {view: 'front', listen: 'erb'}]], options: [
+          ['The mitral and tricuspid valves closing', 'They close as the ventricles start to squeeze, which marks the start of systole.'],
+          ['The aortic and pulmonary valves closing', 'That is the second sound, at the end of systole.'],
+          ['The aortic and pulmonary valves opening', 'Healthy valves open silently.'],
+          ['Blood rushing into the relaxed ventricles', 'Fast filling can cause a third sound in some people, but not the first.']]},
+        {kind: 'ask', topic: 'Coronary flow', q: 'When do the coronary arteries of the left ventricle fill best?', answer: 3, show: [['Right side', {view: 'right'}], ['Left side', {view: 'left'}], ['Underside', {view: 'below'}]], options: [
+          ['While the ventricle squeezes', 'The squeezing wall pinches the vessels that run through it.'],
+          ['While the atria squeeze', 'That is only the last part of filling.'],
+          ['Equally through the whole beat', 'Flow to the left ventricle drops sharply in systole.'],
+          ['While the ventricle relaxes', 'In diastole the wall is soft and aortic pressure pushes blood into the coronaries. A very fast heart rate shortens this time.']]},
+        {stage: 'The body', kind: 'lesson', title: 'What the heart feeds', text: ['All of the right ventricle’s output goes through the lungs to pick up oxygen. About a fifth of the left ventricle’s output goes to the kidneys.', 'When the heart fails, these are the first organs to show it: the lungs fill with fluid and the kidneys make less urine.'],
+          show: [['The lungs', {sim: 'lungs', home: 'normal', air: 1}], ['Air meets blood', {sim: 'lungs', home: 'normal', vq: 1}], ['The kidneys', {sim: 'renal', home: ''}], ['Where blood is filtered', {sim: 'renal', home: '', level: 'nephron', view: 'Glomerulus'}], ['Back to the heart', {view: '4ch', flow: 1}]]},
+        {kind: 'ask', topic: 'Cardiac output', q: 'A heart beats 80 times a minute and sends out 60 mL each beat. What is the cardiac output?', answer: 1, show: [['Opened up', {view: 'open', flow: 1}], ['Big monitor', {view: '4ch', mon: 1}], ['Ultrasound', {echo: 'A4C'}]], options: [
+          ['About 3.2 L a minute', 'Multiply rate by the volume of each beat: 80 × 60 mL.'],
+          ['About 4.8 L a minute', 'Cardiac output is heart rate times stroke volume: 80 × 60 mL = 4,800 mL a minute.'],
+          ['About 6.4 L a minute', 'That would need 80 mL each beat.'],
+          ['About 8.0 L a minute', 'That would need 100 mL each beat.']]},
+      ]},
+
+    lungs: {
+      sim: '../lungs/?case=normal', home: 'normal', category: 'Lungs', module: 'Start here', name: 'The healthy lungs', first: true, slow: false,
+      diagnosis: 'The healthy lungs', again: [['Explore the lungs freely', '../lungs/']],
+      steps: [
+        {stage: 'Structure', kind: 'lesson', title: 'Two lungs, five lobes', text: ['The right lung has three lobes. The left has two, because the heart takes up room on that side.', 'Each lung sits in its own sealed space, so one can collapse while the other keeps working.'],
+          show: [['Front', {view: 'front'}], ['Right side', {view: 'right'}], ['Left side', {view: 'left'}], ['Back', {view: 'back'}], ['From above', {view: 'top'}]]},
+        {kind: 'lesson', title: 'The airways', text: ['The windpipe splits into a right and a left main bronchus. The right one is wider and steeper, so things that are breathed in by accident usually end up on the right.', 'The airways divide about 23 times before they reach the air sacs.'],
+          show: [['Right lung from inside', {view: 'hilumR'}], ['Left lung from inside', {view: 'hilumL'}], ['Air moving', {view: 'front', air: 1}], ['A small airway', {scene: 'bronchospasm', step: 0}]]},
+        {kind: 'ask', topic: 'Lobes', q: 'How many lobes does each lung have?', answer: 1, show: [['Right side', {view: 'right'}], ['Left side', {view: 'left'}], ['Front', {view: 'front'}]], options: [
+          ['Two on the right, three on the left', 'It is the other way around. The heart takes room on the left.'],
+          ['Three on the right, two on the left', 'Upper, middle and lower on the right. Upper and lower on the left.'],
+          ['Three on each side', 'The left lung has no middle lobe.'],
+          ['Two on each side', 'The right lung has a middle lobe as well.']]},
+        {stage: 'Breathing', kind: 'lesson', title: 'How a breath happens', text: ['The diaphragm does most of the work. It flattens, the chest gets bigger, and air is pulled in. Breathing out at rest needs no effort: the lungs spring back.', 'A thin, slippery double layer lets the lungs slide against the chest wall. Slight suction between the layers holds the lungs open.'],
+          show: [['A breath, cut open', {scene: 'vent-organ', step: 0}], ['From the side', {view: 'left', air: 1}], ['From below', {view: 'below', air: 1}], ['Front', {view: 'front', air: 1}]]},
+        {kind: 'ask', topic: 'Breathing muscles', q: 'Which muscle does most of the work of quiet breathing?', answer: 3, show: [['From below', {view: 'below', air: 1}], ['A breath, cut open', {scene: 'vent-organ', step: 0}], ['Front', {view: 'front', air: 1}]], options: [
+          ['The muscles between the ribs', 'They help lift the ribs, but they are not the main muscle at rest.'],
+          ['The muscles of the neck', 'These join in only when breathing is hard work.'],
+          ['The muscles of the belly wall', 'These help push air out during effort or a cough.'],
+          ['The diaphragm', 'It does about three quarters of the work at rest. A person who is using their neck muscles to breathe is in trouble.']]},
+        {stage: 'Gas exchange', kind: 'lesson', title: 'Where air meets blood', text: ['About 300 million air sacs give a surface the size of half a tennis court. Oxygen crosses a wall thinner than a thousandth of a millimeter into the blood.', 'A part of the lung only helps if it gets both air and blood. Green shows where they match.'],
+          show: [['Air meets blood', {view: 'front', vq: 1}], ['An air sac', {scene: 'alv-ards', step: 0}], ['Gas crossing', {scene: 'alv-ards', step: 1}], ['From the back', {view: 'back', vq: 1}]]},
+        {kind: 'lesson', title: 'The heart is part of it', text: ['The right ventricle pushes all of the body’s returning blood through the lungs with every beat, at about a sixth of the pressure in the body’s arteries.', 'So a problem in the lungs soon strains the right side of the heart, and a failing left side of the heart soon floods the lungs.'],
+          table: {head: ['Measure', 'Healthy adult at rest'], rows: [['Breaths', '12 to 20 a minute'], ['Each breath', 'About 500 mL'], ['SpO₂', '95 to 100%'], ['PaO₂', '80 to 100 mmHg'], ['PaCO₂', '35 to 45 mmHg']]},
+          show: [['The heart', {sim: 'heart', home: 'normal', view: '4ch', flow: 1}], ['Heart from the front', {sim: 'heart', home: 'normal', view: 'front'}], ['Back to the lungs', {view: 'front', vq: 1}]]},
+        {kind: 'ask', topic: 'Gas exchange', q: 'Where does oxygen pass into the blood?', answer: 0, show: [['Gas crossing', {scene: 'alv-ards', step: 1}], ['From the back', {view: 'back', vq: 1}], ['Right lung from inside', {view: 'hilumR'}]], options: [
+          ['In the air sacs', 'The alveoli are the only part thin enough. The airways above them only carry air.'],
+          ['In the main bronchi', 'Their walls are thick and lined with cartilage and mucus.'],
+          ['In the windpipe', 'The windpipe is only a tube.'],
+          ['In the space around the lung', 'That space holds a film of fluid, not air or blood.']]},
+        {kind: 'ask', topic: 'Drive to breathe', q: 'In a healthy person, what mainly sets how fast and deep they breathe?', answer: 2, show: [['From above', {view: 'top', air: 1}], ['From the side', {view: 'left', air: 1}], ['Air meets blood', {view: 'front', vq: 1}]], options: [
+          ['The oxygen level in the blood', 'Oxygen only takes over as the drive when it falls quite low.'],
+          ['The heart rate', 'Both rise with exercise, but one does not set the other.'],
+          ['The carbon dioxide level in the blood', 'The brainstem senses carbon dioxide through its effect on acidity and adjusts breathing within seconds to hold it near 40 mmHg.'],
+          ['The blood pressure', 'Pressure sensors adjust the heart and vessels, not breathing.']]},
+      ]},
+
+    kidneys: {
+      sim: '../renal/', home: '', category: 'Kidneys', module: 'Start here', name: 'The healthy kidneys', first: true, slow: false,
+      diagnosis: 'The healthy kidneys', again: [['Explore the kidneys freely', '../renal/']],
+      steps: [
+        {stage: 'Structure', kind: 'lesson', title: 'Where the kidneys sit', text: ['The kidneys lie at the back of the belly, on either side of the spine, tucked under the lowest ribs. The right one sits a little lower, under the liver.', 'Each has an artery straight off the aorta and a vein straight into the vena cava. Together they receive about a fifth of the heart’s output.'],
+          show: [['Front', {view: 'Front'}], ['Close', {view: 'Kidneys'}], ['Back', {view: 'Back'}], ['Right flank', {view: 'Right flank'}], ['From above', {view: 'Top down'}]]},
+        {kind: 'lesson', title: 'Inside a kidney', text: ['The pale outer cortex holds the filters. The darker pyramids of the medulla hold the loops and collecting ducts that concentrate the urine.', 'Urine drips from the tip of each pyramid into a cup, then into the renal pelvis and down the ureter.'],
+          show: [['Cut face', {level: 'kidney', view: 'Cut face'}], ['Where vessels enter', {level: 'kidney', view: 'Hilum'}], ['Tip of a pyramid', {level: 'kidney', view: 'Papilla close-up'}], ['Upper pole', {level: 'kidney', view: 'Upper pole'}], ['A lobe', {level: 'lobule', view: 'Whole lobe'}]]},
+        {stage: 'The nephron', kind: 'lesson', title: 'One million filters each', text: ['Each kidney has about a million nephrons. Blood is filtered in the glomerulus, a tuft of leaky capillaries.', 'About 180 liters are filtered every day. The tubule takes back more than 99% of it, so only 1 to 2 liters leave as urine.'],
+          show: [['Whole nephron', {level: 'nephron', view: 'Whole nephron'}], ['The filter', {level: 'nephron', view: 'Glomerulus'}], ['The filter, drawn', {scene: 'glomerulus', step: 1}], ['In the lobe', {level: 'lobule', view: 'Juxtamedullary glomerulus'}], ['Cortex', {level: 'lobule', view: 'Cortex and lobule'}]]},
+        {kind: 'lesson', title: 'Reclaim, then fine-tune', text: ['The proximal tubule takes back about two thirds of the salt and water, and nearly all the glucose. The loop of Henle builds the salty medulla that lets urine be concentrated.', 'The last parts make the small, hormone-controlled adjustments to sodium, potassium, acid and water.'],
+          show: [['Proximal tubule', {level: 'nephron', view: 'Proximal tubule'}], ['Loop of Henle', {level: 'nephron', view: 'Loop of Henle'}], ['Distal tubule', {level: 'nephron', view: 'Distal tubule'}], ['Collecting duct', {level: 'nephron', view: 'Collecting duct'}], ['Medulla', {level: 'lobule', view: 'Medulla'}]]},
+        {kind: 'ask', topic: 'The filter', q: 'Where is blood first filtered?', answer: 2, show: [['The filter', {level: 'nephron', view: 'Glomerulus'}], ['The filter, drawn', {scene: 'glomerulus', step: 0}], ['Whole nephron', {level: 'nephron', view: 'Whole nephron'}], ['Cut face', {level: 'kidney', view: 'Cut face'}]], options: [
+          ['In the loop of Henle', 'The loop concentrates. It does not filter.'],
+          ['In the collecting duct', 'This is the last stop, where the final amount of water is set.'],
+          ['In the glomerulus', 'Pressure pushes water and small molecules out of the capillary tuft. Cells and large proteins stay in the blood.'],
+          ['In the renal pelvis', 'The pelvis only collects finished urine.']]},
+        {kind: 'ask', topic: 'Reabsorption', q: 'Which part takes back most of the filtered salt and water?', answer: 0, show: [['In the cortex', {level: 'lobule', view: 'Cortex and lobule'}], ['Proximal tubule', {level: 'nephron', view: 'Proximal tubule'}], ['Where each part works', {scene: 'nephron-drugs', step: 1}]], options: [
+          ['The proximal tubule', 'About two thirds is taken back here, before the fluid reaches the loop.'],
+          ['The loop of Henle', 'The loop takes back about a quarter of the salt.'],
+          ['The distal tubule', 'Only about 5% is handled here.'],
+          ['The collecting duct', 'Only the last few percent, but this is where hormones decide.']]},
+        {stage: 'Control', kind: 'lesson', title: 'Hormones set the final amounts', text: ['Aldosterone makes the collecting duct take back sodium and push out potassium. Antidiuretic hormone opens water channels so water follows the salt back into the body.', 'The kidneys also make renin, which controls blood pressure, and erythropoietin, which tells the bone marrow to make red cells.'],
+          show: [['Collecting duct', {level: 'nephron', view: 'Collecting duct'}], ['Sensing low pressure', {scene: 'raas', step: 0}], ['Aldosterone', {scene: 'raas', step: 3}], ['Water channels', {scene: 'adh-water', step: 1}]]},
+        {kind: 'lesson', title: 'The way out', text: ['Each ureter squeezes urine down to the bladder in waves. The bladder stores 400 to 500 mL at low pressure, then empties through the urethra.', 'A blockage anywhere below the kidney raises the pressure behind it and stops filtration.'],
+          table: {head: ['Measure', 'Healthy adult'], rows: [['Filtration rate (GFR)', '90 mL a minute or more'], ['Urine', 'At least 0.5 mL/kg each hour'], ['Creatinine', '0.6 to 1.2 mg/dL'], ['Potassium', '3.5 to 5.0 mEq/L'], ['Sodium', '135 to 145 mEq/L']]},
+          show: [['Inside the bladder', {level: 'bladder', view: 'Inside (trigone)'}], ['Outlet', {level: 'bladder', view: 'Outlet and prostate'}], ['Side', {level: 'bladder', view: 'Side'}], ['Pelvis', {view: 'Pelvis'}], ['From behind', {view: 'From behind (surgeon)'}]]},
+        {kind: 'ask', topic: 'Aldosterone', q: 'What does aldosterone make the collecting duct do?', answer: 3, show: [['Aldosterone', {scene: 'raas', step: 3}], ['Collecting duct', {level: 'nephron', view: 'Collecting duct'}], ['Distal tubule', {level: 'nephron', view: 'Distal tubule'}]], options: [
+          ['Take back potassium and push out sodium', 'It is the reverse.'],
+          ['Take back glucose and push out acid', 'Glucose is reclaimed in the proximal tubule, without aldosterone.'],
+          ['Open water channels so urine is concentrated', 'That is antidiuretic hormone.'],
+          ['Take back sodium and push out potassium', 'So too little aldosterone, or a drug that blocks it, lets potassium build up.']]},
+        {kind: 'ask', topic: 'Urine output', q: 'What is the least urine a healthy 70 kg adult should make each hour?', answer: 1, show: [['Pelvis', {view: 'Pelvis'}], ['The kidneys', {view: 'Kidneys'}], ['Inside the bladder', {level: 'bladder', view: 'Inside (trigone)'}]], options: [
+          ['About 10 mL', 'That is far too little and means the kidneys are in trouble.'],
+          ['About 35 mL', 'The usual floor is 0.5 mL/kg each hour: 0.5 × 70 = 35 mL.'],
+          ['About 150 mL', 'That is a generous output, not the minimum.'],
+          ['About 300 mL', 'That much every hour would be far above normal.']]},
+      ]},
   };
 })();
