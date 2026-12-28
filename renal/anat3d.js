@@ -408,7 +408,7 @@
       document.body.appendChild(panEl); movable(panEl);
       panEl.querySelector('.x').onclick = function () { panEl.style.display = 'none'; };
       panEl.querySelector('input[type=search]').oninput = listRender;
-      var rl = panEl.querySelector('.rl'); rl.checked = PREF.real !== false; rl.onchange = function () { PREF.real = rl.checked; save(); realism(); };
+      var rl = panEl.querySelector('.rl'); rl.checked = PREF.real !== false; rl.onchange = function () { PREF.real = rl.checked; save(); if (window.Real3D) window.Real3D.set(PREF.real); realism(); };
     }
     panEl.style.display = ''; listRender();
   }
