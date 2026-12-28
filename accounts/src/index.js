@@ -1,6 +1,6 @@
 // Anatomy+ with accounts. Every request comes here first: signed-out people get the welcome page and the legal pages,
 // signed-in people get the simulators and their class modules, instructors also get results and the module builder,
-// admins also get the people page.
+// EVBOhealth admins also get the admin page, the only place where organizations, people and instructors are changed.
 import { env, waitUntil } from 'cloudflare:workers';
 import { auth, keyed } from './auth.js';
 import { classes, isStaff, FOR_ME, leaveGroups } from './classes.js';
@@ -65,9 +65,8 @@ async function handle(request) {
   if (path === '/' && !url.search && /^(none|same-site|cross-site)$/.test(request.headers.get('sec-fetch-site')) && request.headers.get('cache-control') !== 'max-age=0') {   // max-age=0: a reload
     const h = await home(me); if (h !== '/') return go(h);
   }
-  // one Organization page for everyone: admins get the one with all organizations and people
-  if (/^\/welcome\/(organization|account)(\.html)?\/?$/.test(path) && (me.role === 'admin' || path.includes('account'))) return go(me.role === 'admin' ? '/welcome/people' : '/welcome/organization');
-  if (/^\/welcome\/people(\.html)?\/?$/.test(path) && me.role !== 'admin') return go('/welcome/organization');
+  if (/^\/welcome\/account(\.html)?\/?$/.test(path)) return go('/welcome/organization');   // the old name of that page
+  if (/^\/welcome\/(admin|people)(\.html)?\/?$/.test(path) && (me.role !== 'admin' || path.includes('people'))) return go(me.role === 'admin' ? '/welcome/admin' : '/welcome/organization');
   if (/^\/welcome\/(results|builder|students)(\.html)?\/?$/.test(path) && !await isStaff(me)) return go('/welcome/classes');
   return page(request, me);
 }
@@ -96,11 +95,11 @@ async function page(request, me) {
   }
   res.headers.set('cache-control', 'private, no-cache');
   if (own) res.headers.set('content-security-policy', CSP);
-  if (!res.body || res.status !== 200 || (own && !/\/(organization|people)(\.html)?$/.test(new URL(request.url).pathname))) return res;
+  if (!res.body || res.status !== 200 || (own && !/\/(organization|admin)(\.html)?$/.test(new URL(request.url).pathname))) return res;
   const { rev } = await env.DB.prepare('SELECT COALESCE(MAX(rev), 0) AS rev FROM progress WHERE userId = ?').bind(me.id).first();
   res.headers.delete('etag'); res.headers.delete('content-length');
   // a page opened as a step of a class module also gets the script that counts time on it (see welcome/track.js)
-  const tag = `<script src="/welcome/sync.js?v=7" data-u="${encodeURIComponent(me.id)}" data-rev="${rev}" data-role="${me.role === 'admin' ? 'admin' : 'member'}"></script>`
+  const tag = `<script src="/welcome/sync.js?v=8" data-u="${encodeURIComponent(me.id)}" data-rev="${rev}" data-role="${me.role === 'admin' ? 'admin' : 'member'}"></script>`
     + (!own && WORK.test(new URL(request.url).searchParams.get('work') || '') ? '<script src="/welcome/track.js?v=3"></script>' : '');
   return new Response(addToHead(res.body, tag), res);
 }

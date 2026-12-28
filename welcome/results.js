@@ -63,7 +63,7 @@
     lead += b > a ? ` Scores rose from ${a}% to ${b}% for ${whom}.` : b < a ? ` Scores fell from ${a}% to ${b}% for ${whom}.` : ` Scores stayed at ${a}% for ${whom}.`; }
   const todo = people.filter(p => !all(p));
   const remind = 'mailto:?' + [['bcc', todo.map(p => p.email).join(',')], ['subject', `Reminder: ${M.name}`], ['body', `This is a reminder to finish the module "${M.name}"${M.dueOn ? `, due ${window.CLS.day(M.dueOn, true)}` : ''}.\n\nOpen it here: ${location.origin}/welcome/classes\n`]].map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
-  $('#acts').append(...[R.admin && el('a', { class: 'quiet', href: 'organization' }, 'Add people'), el('button', { class: 'quiet', type: 'button', on: { click: sheet } }, 'Download spreadsheet')].filter(Boolean));
+  $('#acts').append(el('button', { class: 'quiet', type: 'button', on: { click: sheet } }, 'Download spreadsheet'));
   const classTopics = lowest(people.reduce((t, p) => add(t, topicsOf(p)), new Map()));
   body.append(
     el('p', { class: 'lead' }, lead),
