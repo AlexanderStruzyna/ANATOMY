@@ -13,7 +13,7 @@
     find: ['Raised hematocrit with a raised white count and platelet count: all three lines, so not a secondary polycythemia', 'Low ferritin with a low MCV: the marrow has used up the iron making red cells', 'Normal oxygen saturation, so hypoxia is not driving it', 'Aquagenic pruritus and basophilia'],
     dx: 'Polycythemia vera, almost certainly JAK2 V617F positive.',
     why: 'Secondary polycythemia raises the red cells alone and has a cause: hypoxia, sleep apnea, smoking, a tumor making erythropoietin, or testosterone. Three raised lines, a low erythropoietin level and JAK2 make it primary. The risk is thrombosis, and the hematocrit is what drives it.',
-    tx: ['genetic', 'haemonc', 'tap', 'hydroxyurea'], bad: ['iron', 'ironiv', 'prbc'], smear: 'normo',
+    tx: ['genetic', 'venesect', 'asa81', 'haemonc', 'hydroxyurea'], bad: ['iron', 'ironiv', 'prbc'], smear: 'normo',
     next: [['Now', 'JAK2 V617F and an erythropoietin level. A low erythropoietin with a high hematocrit is almost diagnostic.'], ['Week 1', 'Venesect to a hematocrit under 45%: that target alone cuts thrombosis fourfold. Low-dose aspirin unless contraindicated.'], ['Month 1', 'Cytoreduction with hydroxyurea for high-risk patients: over 60, or a previous thrombosis.'], ['Never', 'Do not give iron: it is low because the marrow is consuming it, and replacing it feeds the problem.']]});
 
   add('Marrow and myeloproliferative', {id: 'cml', n: 'White count 180 found by chance', sex: 'F', age: 44,
@@ -23,7 +23,7 @@
     find: ['Enormous neutrophilia with the whole spectrum of maturation on the film, not just blasts', 'Basophilia: the finding that most reliably points at CML', 'A low leucocyte alkaline phosphatase, unlike a reactive leukemoid reaction', 'Spuriously low glucose and high potassium: the cells keep metabolizing in the tube'],
     dx: 'Chronic myeloid leukemia, BCR-ABL1 positive, in chronic phase.',
     why: 'A reactive neutrophilia rarely exceeds 50 and has a reason. Basophilia, splenomegaly and the full maturation series make it CML. The artifactual glucose and potassium are a real trap: get the sample to the analyzer quickly and tell the laboratory.',
-    tx: ['genetic', 'flow', 'haemonc', 'hydrate', 'hydroxyurea'], bad: ['prbcfast', 'insulin'], smear: 'auer',
+    tx: ['flow', 'genetic', 'hydrate', 'hydroxyurea', 'tki', 'haemonc'], bad: ['prbcfast', 'insulin'], smear: 'auer',
     next: [['Now', 'BCR-ABL1 by PCR and cytogenetics. Fluids and urate control for the cell burden.'], ['Week 1', 'A tyrosine kinase inhibitor turns this from a fatal disease into a chronic one; most patients now have a normal life expectancy.'], ['Month 3', 'Molecular response at 3 and 12 months predicts outcome and guides changes of drug.'], ['Watch for', 'Hyperviscosity with counts over 100: priapism, visual change, confusion.']]});
 
   add('Marrow and myeloproliferative', {id: 'myelofib', n: 'Tear-drop cells and a huge spleen', sex: 'M', age: 71,
@@ -83,7 +83,7 @@
     find: ['A high MCHC: the cells have lost membrane and are nearly spherical', 'High reticulocytes with unconjugated hyperbilirubinemia', 'Spherocytes on the film and a NEGATIVE antiglobulin test', 'Pigment gallstones from lifelong hemolysis'],
     dx: 'Hereditary spherocytosis.',
     why: 'Spherocytes come from two places: an immune process eating bits of membrane, or an inherited membrane protein defect. The antiglobulin test separates them. An MCHC above 36 is a genuine clue here rather than an artifact, because the cells really are concentrated.',
-    tx: ['dat', 'blood_film', 'folate', 'organs'], bad: ['steroid', 'iron'], smear: 'sphero',
+    tx: ['dat', 'blood_film', 'folate2', 'organs'], bad: ['steroid', 'iron'], smear: 'sphero',
     next: [['Now', 'Film, antiglobulin test, and an EMA binding test or osmotic fragility.'], ['Week 1', 'Folate supplementation for the high turnover. Cholecystectomy for the stones.'], ['Any time', 'Parvovirus B19 causes an aplastic crisis: the hemoglobin falls hard with no reticulocytes.'], ['Later', 'Splenectomy only for severe disease, with vaccination and lifelong infection advice.']]});
 
   // ---------- clotting tests that mislead ----------
@@ -94,7 +94,7 @@
     find: ['Isolated long aPTT with a normal PT and fibrinogen', 'No bleeding history at all, but a thrombosis and pregnancy losses', 'Mild thrombocytopenia', 'The mixing study does not correct'],
     dx: 'Lupus anticoagulant (antiphospholipid syndrome). The name is backwards: it prolongs the test in the tube and causes clotting in the patient.',
     why: 'An unexplained long aPTT is answered by a mixing study. Correction means a missing factor and a bleeding risk; failure to correct means an inhibitor. A lupus anticoagulant interferes with the phospholipid in the assay, which is a laboratory effect, not a bleeding tendency. Surgery need not be delayed for it.',
-    tx: ['mix_study', 'apltest', 'organs', 'anticoag'], bad: ['ffponly', 'vitk'], smear: 'normo',
+    tx: ['mix_study', 'apltest', 'anticoag'], bad: ['ffponly', 'vitk'], smear: 'normo',
     next: [['Now', 'Mixing study, then specific lupus anticoagulant testing with anticardiolipin and beta-2 glycoprotein antibodies.'], ['Week 12', 'Repeat the antibodies: persistence over 12 weeks is required for the diagnosis.'], ['Thrombosis', 'Warfarin rather than a DOAC in triple-positive patients: DOACs performed worse in trials.'], ['Pregnancy', 'Aspirin and low molecular weight heparin reduce the loss rate substantially.']]});
 
   add('Clotting tests that mislead', {id: 'acq_hemo', n: 'An elderly patient with sudden enormous bruises', sex: 'M', age: 76,
@@ -104,7 +104,7 @@
     find: ['Isolated very long aPTT with major soft-tissue bleeding, starting late in life', 'Mixing study does not correct, and gets worse after incubation: a time- and temperature-dependent inhibitor', 'Factor VIII activity very low with a measurable inhibitor titer'],
     dx: 'Acquired hemophilia A: an autoantibody against factor VIII.',
     why: 'New, severe bleeding in an older person with an isolated long aPTT is this until proven otherwise. It is frequently missed for weeks. Bleeding is into muscle and soft tissue rather than joints, unlike congenital hemophilia, and the mortality is from bleeding during that delay.',
-    tx: ['mix_study', 'factor8', 'emici', 'rituximab', 'haemonc'], bad: ['ffponly', 'plt', 'vitk'], smear: 'normo',
+    tx: ['mix_study', 'bypass', 'rituximab', 'emici', 'haemonc'], bad: ['ffponly', 'plt', 'vitk'], smear: 'normo',
     next: [['Now', 'Hematology the same day. Bypassing agents, not factor VIII concentrate, control the bleeding.'], ['Day 1', 'Immunosuppression to remove the inhibitor: steroids with cyclophosphamide or rituximab.'], ['Week 1', 'Avoid intramuscular injections and arterial punctures.'], ['Month 1', 'Look for an underlying cause: malignancy, autoimmune disease, pregnancy, drugs.']]});
 
   add('Clotting tests that mislead', {id: 'vwd_mild', n: 'Heavy periods and bleeding after dental work', sex: 'F', age: 26,
@@ -124,7 +124,7 @@
     find: ['Every clotting test abnormal together, including a low fibrinogen', 'Liver function, albumin and platelets completely normal', 'No bleeding, no bruising, no drug', 'The citrate tube was underfilled'],
     dx: 'Underfilled citrate tube: too much anticoagulant for the volume of blood, so every clotting test is falsely prolonged.',
     why: 'Citrate tubes work on a fixed 9 to 1 ratio. Underfill them and the excess citrate binds the calcium added in the assay, prolonging everything. The same happens with a very high hematocrit, where there is less plasma per tube. Nothing else in the picture fits a real coagulopathy.',
-    tx: ['drawless', 'waitlab', 'monitorq6'], bad: ['vitk', 'ffponly', 'pcc'], smear: 'normo',
+    tx: ['drawless', 'waitlab'], bad: ['vitk', 'ffponly', 'pcc'], smear: 'normo',
     next: [['Now', 'Look at the tube and the rest of the picture before reaching for vitamin K.'], ['30 min', 'Repeat with a properly filled tube: INR 1.0.'], ['If the hematocrit is over 55', 'The laboratory can adjust the citrate volume.'], ['Always', 'Giving plasma or vitamin K for this exposes a well patient to transfusion risk for nothing.']]});
 
   add('Clotting tests that mislead', {id: 'xii', n: 'A very long aPTT and no bleeding at all', sex: 'F', age: 31,
@@ -134,7 +134,7 @@
     find: ['An extremely long aPTT with a completely normal PT, fibrinogen and platelet count', 'No bleeding history despite major surgery in the past', 'The mixing study corrects, and factor XII is very low'],
     dx: 'Factor XII deficiency: a long aPTT with no clinical bleeding tendency whatsoever.',
     why: 'Factor XII starts the contact pathway in the tube but is not needed for hemostasis in the body. The test is abnormal and the patient is not. The important thing is to recognize it so that surgery is not canceled and plasma is not given.',
-    tx: ['mix_study', 'factor8', 'watch'], bad: ['ffponly', 'pcc', 'vitk'], smear: 'normo',
+    tx: ['mix_study', 'fxii', 'watch'], bad: ['ffponly', 'pcc', 'vitk'], smear: 'normo',
     next: [['Now', 'Mixing study and factor assays of XII, XI, IX and VIII in that pattern.'], ['Result', 'Isolated low factor XII with a lifelong lack of bleeding: reassure and proceed.'], ['Surgery', 'No prophylaxis needed, and the aPTT cannot be used to monitor heparin in these patients.'], ['Record', 'Document it clearly: this test will alarm somebody again.']]});
 
   add('Clotting tests that mislead', {id: 'doac_test', n: 'Which test tells you a DOAC is on board?', sex: 'M', age: 77,
@@ -144,7 +144,7 @@
     find: ['A normal INR and aPTT in a patient who is fully anticoagulated', 'Anti-Xa activity 1.8 IU/mL, calibrated for apixaban: that is a therapeutic to high level', 'Renal impairment, which prolongs the effect'],
     dx: 'Apixaban anticoagulation. Routine clotting screens are unreliable for the direct oral anticoagulants.',
     why: 'The PT and aPTT can be normal at drug levels that cause serious bleeding. A drug-calibrated anti-Xa assay measures the Xa inhibitors, and a thrombin time or dilute thrombin time measures dabigatran: a normal thrombin time excludes dabigatran entirely. Timing of the last dose and renal function matter as much as any assay.',
-    tx: ['axamonitor', 'pcc', 'organs'], bad: ['vitk', 'ffponly', 'idaruc'], smear: 'normo',
+    tx: ['axamonitor', 'pcc'], bad: ['vitk', 'ffponly', 'idaruc'], smear: 'normo',
     next: [['Now', 'Ask when the last dose was and check renal function, then the drug-specific assay if the laboratory has one.'], ['Head injury', 'Image early. Reversal with four-factor prothrombin complex concentrate for life-threatening bleeding (andexanet alfa was withdrawn from the US market in December 2025).'], ['Wrong answers', 'Vitamin K does nothing, plasma does nothing, and idarucizumab only reverses dabigatran.'], ['Day 2', 'Restart timing is a balance between the bleed and the reason for anticoagulation.']]});
 
   add('Clotting tests that mislead', {id: 'hep_resist', n: 'The aPTT will not come up on heparin', sex: 'M', age: 55,
@@ -154,6 +154,6 @@
     find: ['aPTT apparently subtherapeutic while the anti-Xa level is already therapeutic at 0.62', 'A huge acute phase response: fibrinogen 780, factor VIII high, CRP 220', 'Rising dose with no change in aPTT'],
     dx: 'Apparent heparin resistance from a raised factor VIII and fibrinogen shortening the aPTT, not from a lack of heparin.',
     why: 'The aPTT is shortened by high factor VIII and fibrinogen, so it underestimates heparin in inflammation. Switch to anti-Xa monitoring: here the patient is already anticoagulated and further dose increases would cause bleeding. True antithrombin deficiency is the other cause, and it is far rarer.',
-    tx: ['axamonitor', 'organs', 'lmwh'], bad: ['hep', 'ffponly'], smear: 'normo',
+    tx: ['axamonitor', 'lmwh'], bad: ['hep', 'ffponly'], smear: 'normo',
     next: [['Now', 'Measure anti-Xa and stop increasing the rate.'], ['6 h', 'Monitor with anti-Xa in any patient whose aPTT and clinical picture disagree.'], ['Day 1', 'Check antithrombin if anti-Xa is also low despite big doses.'], ['Alternative', 'Low molecular weight heparin avoids the problem entirely in most patients.']]});
 })();

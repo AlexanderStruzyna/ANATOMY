@@ -33,7 +33,7 @@
     find: ['Normocytic anemia with a low retic', 'Low iron with a LOW TIBC and a high ferritin', 'CRP 90, albumin 2.4'],
     dx: 'Anemia of inflammation (chronic disease), with blood draws and dilution contributing.',
     why: 'Hepcidin locks iron inside macrophages: serum iron falls but stores (ferritin) are full and the body does not make more carriers, so TIBC is LOW. In true iron deficiency ferritin is low and TIBC high.',
-    tx: ['restrict', 'drawless'], bad: ['prbc', 'epo'], smear: 'normo',
+    tx: ['drawless', 'treatcause'], bad: ['prbc', 'epo'], smear: 'normo',
     next: [['Now', 'No transfusion at 8.4 g/dL in a stable patient: the restrictive threshold (7 g/dL) gives the same or better outcomes.'], ['Daily', 'Use small-volume tubes, stop daily routine bloods, treat the infection.'], ['Week 4', 'It corrects as the inflammation settles. Iron and EPO do not help while hepcidin is high.']]});
   add('Anemia', {id: 'thal', n: 'Small cells that iron never fixed', sex: 'F', age: 24,
     story: 'A 24-year-old woman (florist) has been labeled anemic since childhood and has taken iron for years without change.',
@@ -118,7 +118,7 @@
     find: ['Ionized calcium 3.5 mg/dL: citrate from stored blood', 'Fibrinogen 110 and platelets 62 from dilution and consumption', 'pH 7.18 with lactate 7.5 and potassium 5.8', 'The lethal triad: acidosis, low calcium driven coagulopathy and hypothermia'],
     dx: 'Trauma-induced coagulopathy during massive transfusion.',
     why: 'Each unit of blood carries citrate, which binds calcium: calcium is factor IV and the heart needs it. Keep ionized calcium above 1.1 mmol/L, give balanced ratios (1:1:1) and give tranexamic acid within 3 hours of injury.',
-    tx: ['cagluc', 'txa', 'ratio', 'cryo', 'warm'], bad: ['crystalloid'], smear: 'normo',
+    tx: ['calcium_mt', 'txa', 'ratio', 'cryo', 'warm'], bad: ['crystalloid'], smear: 'normo',
     next: [['Minute 0', 'Tranexamic acid 1 g (within 3 hours of injury), activate the massive transfusion protocol, stop the bleeding.'], ['Minute 10', 'Calcium with every few units; keep the patient warm; avoid crystalloid.'], ['Minute 30', 'Guide with viscoelastic testing if available: fibrinogen first (cryoprecipitate) when it is under 150\u2013200.'], ['Hour 2', 'Once bleeding stops, watch for citrate alkalosis, high potassium from stored cells and transfusion-related lung injury.']]});
   add('Bleeding', {id: 'hemo', n: 'A swollen knee since childhood', sex: 'M', age: 19,
     story: 'A 19-year-old man with painful joint swelling after minor knocks since childhood, and prolonged bleeding after dental work.',
