@@ -20,7 +20,7 @@
    exactly as they were. Works with three r160 (modules) and with the brain's older build.
 
    Switches: localStorage anat.r3d = "off" (Settings on the home page), or ?r3d=0 in the address for one visit.
-   Phones can try full sharpness (3 pixels per point) with ?sharp=3, see section 9.
+   Phones can try full sharpness (3 pixels per point) with ?sharp=3, see section 10.
    In light mode (lite.js) only the speed part runs. If a patched shader fails to build on some device, everything is
    put back and stays off for that visit.
 
@@ -239,8 +239,8 @@
 
   // ---------------------------------------------------------------- 3. the shader
   var TAG = 'r3d4';
-  var V_DECL = '\nvarying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nattribute vec4 r3dAx;\nattribute vec3 r3dQ;\n';
-  var V_MAIN = '\n{ float r3s = length( modelMatrix[ 0 ].xyz );\n' +
+  var V_DECL = '\nvarying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nattribute vec4 r3dAx;\nattribute vec3 r3dQ;\nattribute vec4 r3dK;\nvarying vec3 vR3dK;\n';     // r3dK: section 9
+  var V_MAIN = '\nvR3dK = r3dK.a < 0.5 ? r3dK.rgb : vec3( -1.0 );\n{ float r3s = length( modelMatrix[ 0 ].xyz );\n' +
     '  vec3 r3a = r3dAx.xyz; float r3l = dot( r3a, r3a );\n' +
     '  r3a = r3l > 0.1 ? r3a * inversesqrt( r3l ) : vec3( 0.0, 1.0, 0.0 );\n' +
     // the frame across the fibers; along a followed course it is built from the axis that course never runs along (section 5)
@@ -252,7 +252,7 @@
     '  vR3dN = vec3( dot( normal, r3t ), dot( normal, r3a ), dot( normal, r3b ) );\n' +
     '  vR3dT = normalize( normalMatrix * r3t ); vR3dA = normalize( normalMatrix * r3a ); vR3dB = normalize( normalMatrix * r3b ); }\n';
   var F_DECL = '\nuniform sampler2D r3dC;\nuniform sampler2D r3dN;\nuniform vec4 r3dA;\nuniform vec4 r3dB;\nuniform vec4 r3dF;\nuniform vec4 r3dS;\nuniform vec4 r3dM;\n' +
-    'varying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\n' +
+    'varying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nvarying vec3 vR3dK;\n' +
     'vec3 r3dNs = vec3( 0.0, 0.0, 1.0 );\nvec3 r3dNf = vec3( 0.0, 0.0, 1.0 );\nfloat r3dOn = 0.0;\nfloat r3dFd = 1.0;\nfloat r3dVar = 0.0;\nfloat r3dSo = 0.0;\n' +
     // two soft lamps that stay with the camera (view space): a large one up and to the left, a small one to the right
     'vec3 r3dLamp( vec3 d, float k, float g ) {\n' +
@@ -358,6 +358,7 @@
       vs = vs.replace(A_COMMON, A_COMMON + V_DECL).replace(RE_MAIN, function (x) { return x + V_MAIN; });
       fs = fs.replace('#define r3dOpq 1\n', '#define r3dOpq 1\n#undef USE_CLEARCOAT\n#undef USE_SHEEN\n#define R3D_TONE( c ) ' + (GAMMA ? '( c )' : '( ( c ) * ( c ) )') + '\n' + F_DECL)
         .replace(A_COLOR, F_COLOR + A_COLOR).replace(A_NORMAL, F_NORMAL + A_NORMAL).replace(A_FILM, F_FILM + A_FILM);
+      fs = fs.replace(/vec4 diffuseColor = vec4\(\s*diffuse,\s*opacity\s*\);/, 'vec4 diffuseColor = vec4( vR3dK.x < -0.5 ? diffuse : vR3dK * vR3dK, opacity );');
       var hk = lightHook(); if (hk && fs.indexOf(A_LIGHT) >= 0) fs = fs.replace(A_LIGHT, A_LIGHT + hk);
       sh.vertexShader = vs; s.drawn = true;
     }
@@ -452,16 +453,45 @@
     if (kind === 'muscle' && !g.userData.fiber) g.userData.fiber = hint(name);
     axQueue.push(g); if (!axBusy) { axBusy = true; setTimeout(axRun, 0); }
   }
-  function axRun() {
-    var t0 = performance.now(), did = false;
-    while (axQueue.length && performance.now() - t0 < 8) { var g = axQueue.shift(); try { did = fibers(g) || did; } catch (e) { try { console.warn('real3d: fibers', e); } catch (x) {} } }
-    if (did) poke();
-    if (axQueue.length) setTimeout(axRun, 10); else axBusy = false;
+  // The courses are worked out beside the page (a worker made from the functions below), so that a simulator with 1,600
+  // muscles and nerves turns smoothly from its first second. Where a worker is not allowed the page does it in small bites.
+  var axW = null, axWait = {}, axId = 0, axOpen = 0, axIn = [];
+  function axWorker() {
+    try {
+      var src = 'var TRUNK = ' + JSON.stringify(TRUNK) + ';\n' + [fiberData, walk, dist, course, frame, across, put, given].map(String).join('\n') +
+        '\nonmessage = function (e) { var d = e.data, r = null; try { r = fiberData(d.a, d.n, d.ix, d.H); } catch (x) {} postMessage({id: d.id, r: r}, r ? r.filter(Boolean).map(function (v) { return v.buffer; }) : []); };';
+      var u = URL.createObjectURL(new Blob([src], {type: 'text/javascript'})), w = new Worker(u), up = false;
+      w.onmessage = function (e) {
+        if (!up) { up = true; URL.revokeObjectURL(u); }
+        var g = axWait[e.data.id]; delete axWait[e.data.id]; axOpen--; if (g && e.data.r) axIn.push([g, e.data.r]);
+        if (axIn.length === 1 || !axOpen) setTimeout(axTake, axOpen ? 150 : 0); if (axQueue.length) axRun();
+      };
+      w.onerror = function (e) { e.preventDefault && e.preventDefault(); axW = false; for (var k in axWait) axQueue.push(axWait[k]); axWait = {}; axOpen = 0; axBusy = true; setTimeout(axRun, 0); };
+      return w;
+    } catch (e) { return false; }
   }
-  function fibers(g) {
-    var pos = g.attributes.position; if (!pos || pos.isInterleavedBufferAttribute || !pos.array || pos.itemSize !== 3 || !T) return false;
-    var a = pos.array, n = pos.count, i, j, k; if (n < 12 || n > 400000) return false;
-    var AX = new Int8Array(n * 4), Q = null, any = false, H = g.userData && g.userData.fiber;
+  function axTake() {                                    // finished courses go to their parts, many at once
+    for (var i = 0, n = axIn.length; i < n; i++) give(axIn[i][0], axIn[i][1]);
+    axIn.length = 0; axBusy = !!(axOpen || axQueue.length); if (n) poke();
+    if (axQueue.length && !axOpen) setTimeout(axRun, 0);  // parts that came in the meantime
+  }
+  function axRun() {
+    var t0 = performance.now(), did = false, g, s; if (axW === null) axW = axWorker();
+    while (axQueue.length && performance.now() - t0 < 8 && !(axW && axOpen > 499)) {
+      g = axQueue.shift(); if (!(s = source(g))) continue;
+      if (axW) { s.id = ++axId; axWait[s.id] = g; axOpen++; s.a = s.a.slice(0, s.n * 3); if (s.ix) s.ix = s.ix.slice(); axW.postMessage(s, s.ix ? [s.a.buffer, s.ix.buffer] : [s.a.buffer]); continue; }
+      try { s = fiberData(s.a, s.n, s.ix, s.H); if (s) { give(g, s); did = true; } } catch (e) { try { console.warn('real3d: fibers', e); } catch (x) {} }
+    }
+    if (did) poke();
+    if (axW ? axQueue.length && axOpen < 500 : axQueue.length) setTimeout(axRun, 10); else if (!axOpen) axTake();
+  }
+  function source(g) {
+    var pos = g.attributes.position; if (!pos || pos.isInterleavedBufferAttribute || !pos.array || pos.itemSize !== 3 || !T || pos.count < 12 || pos.count > 400000) return null;
+    return {a: pos.array, n: pos.count, ix: g.index ? g.index.array : null, H: g.userData && g.userData.fiber || null};
+  }
+  function give(g, r) { g.setAttribute('r3dAx', new T.BufferAttribute(r[0], 4, true)); if (r[1]) g.setAttribute('r3dQ', new T.BufferAttribute(r[1], 3)); }
+  function fiberData(a, n, ix, H) {
+    var i, j, k, AX = new Int8Array(n * 4), Q = null, any = false;
     if (H) { Q = H.dir ? null : new Float32Array(n * 3); given(a, n, H, AX, Q); any = true; }
     else {
       // join points that share a place
@@ -474,7 +504,7 @@
       }
       var P = new Float64Array(m * 3); for (i = 0; i < n; i++) if (rep[i] === i) { P[vid[i] * 3] = a[i * 3]; P[vid[i] * 3 + 1] = a[i * 3 + 1]; P[vid[i] * 3 + 2] = a[i * 3 + 2]; }
       // neighbors of each point, and the skin area it stands for
-      var ix = g.index ? g.index.array : null, nt = Math.floor((ix ? ix.length : n) / 3), deg = new Int32Array(m + 1), ar = new Float64Array(m), tri = new Int32Array(nt * 3), t, u0, u1, u2;
+      var nt = Math.floor((ix ? ix.length : n) / 3), deg = new Int32Array(m + 1), ar = new Float64Array(m), tri = new Int32Array(nt * 3), t, u0, u1, u2;
       for (t = 0; t < nt; t++) {
         u0 = vid[ix ? ix[t * 3] : t * 3]; u1 = vid[ix ? ix[t * 3 + 1] : t * 3 + 1]; u2 = vid[ix ? ix[t * 3 + 2] : t * 3 + 2];
         if (u0 === u1 || u1 === u2 || u0 === u2) { tri[t * 3] = -1; continue; }
@@ -487,12 +517,11 @@
       for (t = 0; t < nt; t++) { u0 = tri[t * 3]; if (u0 < 0) continue; u1 = tri[t * 3 + 1]; u2 = tri[t * 3 + 2]; nb[fill[u0]++] = u1; nb[fill[u0]++] = u2; nb[fill[u1]++] = u0; nb[fill[u1]++] = u2; nb[fill[u2]++] = u0; nb[fill[u2]++] = u1; }
       var G = {m: m, P: P, st: st, nb: nb, ar: ar, d: new Float64Array(m).fill(-1), AX: new Float32Array(m * 4), Q: new Float32Array(m * 3)}, seenV = new Uint8Array(m);
       for (i = 0; i < m; i++) if (!seenV[i]) { var list = walk(G, i, seenV); if (list.length >= 8 && course(G, list)) any = true; }
-      if (!any) return false;
+      if (!any) return null;
       Q = new Float32Array(n * 3);
       for (i = 0; i < n; i++) { j = vid[i]; for (k = 0; k < 4; k++) AX[i * 4 + k] = Math.round(G.AX[j * 4 + k] * 127); for (k = 0; k < 3; k++) Q[i * 3 + k] = G.Q[j * 3 + k]; }
     }
-    g.setAttribute('r3dAx', new T.BufferAttribute(AX, 4, true)); if (Q) g.setAttribute('r3dQ', new T.BufferAttribute(Q, 3));
-    return true;
+    return [AX, Q];
   }
   function walk(G, s, seenV) { var L = [s], q = 0; seenV[s] = 1; while (q < L.length) { var v = L[q++]; for (var e = G.st[v]; e < G.st[v + 1]; e++) { var w = G.nb[e]; if (!seenV[w]) { seenV[w] = 1; L.push(w); } } } return L; }
   function dist(G, list, s) {              // shortest way over the surface from s to every point of the piece (binary heap); returns the farthest point
@@ -610,13 +639,14 @@
   }
   function scan(sc, r) {
     var lk = look(), flip = wasLook !== null && wasLook !== lk; wasLook = lk;
-    SOL.length = 0; CTX.length = SUB.length = 0; seen = 0; taken = 0;
+    SOL.length = 0; CTX.length = SUB.length = BU.all.length = 0; seen = 0; taken = 0;
     if (lk) blanks();
     sc.traverse(function (o) {
       if (!o.isMesh || !o.geometry) return;
       var mm = o.material; if (!mm) return;
       if (Array.isArray(mm)) for (var i = 0; i < mm.length; i++) one(o, mm[i], flip); else one(o, mm, flip);
     });
+    if (lk && !BU.off) try { bunchSort(r); } catch (e) { bunchDrop(e); }
   }
   function one(o, m, flip) {
     if (!m) return; seen++;
@@ -630,7 +660,7 @@
     }
     if (WIN && o.material === m) { if (s && s.K && WIN[s.K.key] !== undefined) CTX.push(o); else if (!(s && s.K && COVER[s.K.key]) && !(o.userData && (o.userData.ghost || o.userData.selglowOv)) && o.name !== 'r3d mark') SUB.push(o); }
     if (!s) return; taken++;
-    SOL.push(m);
+    SOL.push(m); if (o.material === m) BU.all.push(o);
     if (s.K && s.K.d.ax && look()) wantAxis(o.geometry, nameOf(o), s.K.key);
   }
   var SOLID = WIN ? 0.79 : 0.995;                      // around organs that are drawn as windows, a nearly solid part is solid
@@ -882,8 +912,8 @@
   function blend(m) { m.transparent = false; m.blending = T.CustomBlending; m.blendSrc = T.SrcAlphaFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendSrcAlpha = T.OneFactor; m.blendDstAlpha = T.OneMinusSrcAlphaFactor; }
   function winOn(r, self, inner, sc, cam, w, h) {
     var i, o, m, s, u, g, w1 = 0, k, L = []; if (!cam.isPerspectiveCamera) return false; winN++; if (!winV) winV = new T.Vector3();
-    for (i = 0; i < CTX.length; i++) {
-      o = CTX[i]; m = o.material; s = m && m.__r3d; if (!s || !s.K || !shown(o)) continue; k = WIN[s.K.key];
+    for (i = 0; i < CTX.length + BU.on.length; i++) {
+      o = i < CTX.length ? CTX[i] : BU.on[i - CTX.length]; m = o.material; s = m && m.__r3d; if (!s || !s.K || o.__r3dH === BU.n || !shown(o)) continue; k = WIN[s.K.key]; if (!k) continue;
       if (s.win !== winN) {                                // the first part with this material in this picture
         if (m.transparent !== true || !(m.opacity >= k[0]) || m.opacity >= (k[1] > 1 ? 0.995 : 0.79)) continue;
         u = r.properties.get(m).uniforms; if (!u || !u.r3dW) continue;         // not drawn yet, or by a shader without the window
@@ -902,8 +932,8 @@
       g = o.__r3dT; g.material = WO[i].s.twin; g.renderOrder = o.renderOrder + 5e5; L.push(g);
     }
     // organs that are see-through themselves leave no depth behind: a plain stand-in of each goes into the copy
-    for (i = 0; i < SUB.length; i++) {
-      o = SUB[i]; m = o.material;
+    for (i = 0; i < SUB.length + BU.on.length; i++) {
+      o = i < SUB.length ? SUB[i] : BU.on[i - SUB.length]; m = o.material; if (o.__r3dH === BU.n || i >= SUB.length && m.__r3d.win === winN) continue;
       if (!(m && m.transparent === true && m.opacity >= 0.5 && m.depthTest !== false && m.colorWrite !== false && !m.wireframe && o.layers.test(cam.layers) && shown(o))) continue;
       if (!solidNow(m)) { WP.push(o); continue; }
       // a see-through vessel full of blood: its far wall is drawn solid and dark, so that the bones behind it do not shine through
@@ -949,7 +979,157 @@
     for (i = 0; i < WO.length; i++) WO[i].o.renderOrder = WO[i].n;
     WM.length = WO.length = 0; WP = [];
   }
-  // ---------------------------------------------------------------- 9. full sharpness on phones (a switch for now)
+  // ---------------------------------------------------------------- 9. hundreds of parts in a few drawing steps
+  // A skeleton is over 200 parts, the muscles 400 and the vessel or nerve tree over 500 more, each a drawing step of its own,
+  // and those steps take the processor longer than the shapes take the graphics chip. Parts that look alike (one material, or
+  // materials with the same shader and finish; their colors may differ), stand in one place and have one kind of geometry are
+  // therefore copied together into bundles, sorted by height so that a close-up still skips what is out of view.
+  // For the picture the parts step aside (their layer mask) and the bundles are drawn; everything else (picking, highlights,
+  // hiding a part, a new color or width of a vessel) keeps working on the parts themselves. Before every picture a bundle
+  // looks at its parts: one that is hidden, looks different or has moved is left out of the bundle and drawn by itself.
+  // See-through parts have to be drawn one by one, far to near, so only solid ones and those of section 8 are bundled.
+  // Bundles are put together in the pauses between pictures, a few at a time, and only when a picture asked for them.
+  // Switch: ?bunch=0 in the address.
+  var BU = W.__BU = {all: [], list: [], on: [], held: [], n: 0, off: /[?&]bunch=0\b/.test(Q) || typeof WeakMap !== 'function', box: null, wait: 0, tick: 0};
+  var UIDS = BU.off ? null : new WeakMap(), uidN = 0, KINDS = {}, kindN = 0;
+  // the shader values that three keeps for every material; any other one belongs to a simulator or to this file and is compared by
+  // itself (a simulator marks a value that this look does not use with r3dOwn: true)
+  var STDU = /^(diffuse|emissive|specular\w*|opacity|\w*[mM]ap\w*|roughness|metalness|ior|clearcoat\w*|sheen\w*|iridescence\w*|transmission\w*|thickness|attenuation\w*|anisotropy\w*|fog\w*|ambientLight\w*|lightProbe|directional\w*|spot\w*|point\w*|rect\w*|hemi\w*|ltc\w*|reflectivity|refractionRatio|bump\w*|normal\w*|displacement\w*|receiveShadow|toneMapping\w*|alphaTest|shininess|clippingPlanes|uvTransform|uv2Transform)$/;
+  function uid(o) { if (!o) return 0; var i = UIDS.get(o); if (!i) UIDS.set(o, i = ++uidN); return i; }
+  function kind(t) { return KINDS[t] || (KINDS[t] = ++kindN); }
+  function kindOfGeo(g) {                                // which geometries can be joined: same attributes of the same types
+    var L = g.__r3dL, A = g.attributes, k, a, n = 0, t; for (k in A) n++;
+    if (L && L.n === n && L.i === g.index) return L.t;
+    t = g.index && !g.groups.length && g.drawRange.start === 0 && g.drawRange.count === Infinity && !Object.keys(g.morphAttributes || {}).length ? 'g' : '';
+    if (t) for (k in A) { a = A[k]; if (!a.array || a.isInterleavedBufferAttribute || a.isInstancedBufferAttribute) { t = ''; break; } }
+    if (t) t = Object.keys(A).sort().map(function (k) { return k + A[k].array.constructor.name + A[k].itemSize + (A[k].normalized ? 'n' : ''); }).join('|');
+    g.__r3dL = {n: n, i: g.index, t: t ? kind(t) : 0}; return g.__r3dL.t;
+  }
+  function kindOfMat(m, props) {                         // which materials can stand in for each other: same shader, same extra values, same finish
+    var c = m.__r3dS, p, u, k, t; if (c && c.v === m.version) return c.t;
+    p = props.get(m); u = p.uniforms; if (!p.currentProgram || !u) return 'm' + m.id;       // not drawn yet
+    t = 'p' + uid(p.currentProgram); for (k in u) if (!STDU.test(k) && !(u[k] && u[k].r3dOwn)) t += '.' + uid(u[k]);
+    t += '/' + [m.side, m.roughness, m.metalness, uid(m.normalMap), uid(m.roughnessMap), uid(m.envMap), m.envMapIntensity, m.clearcoat, m.clearcoatRoughness, m.sheen, m.sheenRoughness, m.sheenColor && m.sheenColor.getHex(), m.ior, m.specularIntensity, m.specularColor && m.specularColor.getHex(), m.stencilWrite, m.stencilRef, m.polygonOffset, m.polygonOffsetFactor].join();
+    m.__r3dS = {v: m.version, t: kind(t)}; return m.__r3dS.t;
+  }
+  function planes(a, b) { if (a === b) return true; var n = a ? a.length : 0, i; if (n !== (b ? b.length : 0)) return false; for (i = 0; i < n; i++) if (a[i] !== b[i]) return false; return true; }
+  function looks(a, b) {                                 // do two materials look alike right now, but for the color?
+    return a.opacity === b.opacity && a.transparent === b.transparent && a.visible === b.visible && a.side === b.side && a.depthWrite === b.depthWrite && a.depthTest === b.depthTest && a.depthFunc === b.depthFunc &&
+      a.colorWrite === b.colorWrite && a.blending === b.blending && a.wireframe === b.wireframe && a.roughness === b.roughness && a.metalness === b.metalness && a.emissiveIntensity === b.emissiveIntensity &&
+      a.emissive.r === b.emissive.r && a.emissive.g === b.emissive.g && a.emissive.b === b.emissive.b && a.map === b.map && a.normalMap === b.normalMap && a.envMap === b.envMap && a.envMapIntensity === b.envMapIntensity &&
+      a.clearcoat === b.clearcoat && a.clearcoatRoughness === b.clearcoatRoughness && a.sheen === b.sheen && a.sheenRoughness === b.sheenRoughness && a.stencilWrite === b.stencilWrite && a.stencilRef === b.stencilRef && a.stencilFunc === b.stencilFunc && a.stencilZPass === b.stencilZPass &&
+      a.polygonOffset === b.polygonOffset && a.polygonOffsetFactor === b.polygonOffsetFactor && a.polygonOffsetUnits === b.polygonOffsetUnits && a.alphaTest === b.alphaTest && a.vertexColors === b.vertexColors && a.flatShading === b.flatShading && planes(a.clippingPlanes, b.clippingPlanes);
+  }
+  function sameShader(e, m, R, props) {                  // the same shader with the same extra values; asked again only after a change
+    if (e.m === m && e.R === R && e.mv === m.version && e.Rv === R.version) return e.ok;
+    var p = props.get(m), q = props.get(R), u = p.uniforms, w = q.uniforms, k, ok = !!(p.currentProgram && u && w) && p.__version === m.version && q.__version === R.version;
+    if (!ok) { e.m = null; return false; }               // three has not seen the change yet: by itself once more
+    ok = p.currentProgram === q.currentProgram; if (ok) for (k in u) if (u[k] !== w[k] && !STDU.test(k) && !(u[k] && u[k].r3dOwn)) { ok = false; break; }
+    e.m = m; e.R = R; e.mv = m.version; e.Rv = R.version; return e.ok = ok;
+  }
+  function bunchSort(r) {                                // after every look through the scene: which parts belong together
+    var M = new Map(), out = [], i, o, t, k, q, old = {}, fresh = false;
+    for (i = 0; i < BU.all.length; i++) {
+      o = BU.all[i]; if (o.isInstancedMesh || o.isSkinnedMesh || o.isBatchedMesh || own(o, 'onBeforeRender') || own(o, 'onAfterRender') || !(t = kindOfGeo(o.geometry))) continue;
+      k = kindOfMat(o.material, r.properties) + '/' + t + '/' + o.renderOrder + (o.castShadow ? 'c' : '') + (o.receiveShadow ? 'r' : ''); if (!(q = M.get(k))) M.set(k, q = {L: [], h: 0}); q.L.push(o); q.h = (q.h * 31 + o.id * 7 + o.geometry.id) | 0;
+    }
+    BU.list.forEach(function (c) { old[c.key] = (old[c.key] || []).concat(c); });
+    M.forEach(function (q, k) {
+      var L = q.L, key = k + '/' + L.length + '/' + q.h, c = null, i, n = 0; if (L.length < 8) return;
+      if (old[key]) { out = out.concat(old[key]); delete old[key]; return; }
+      L = L.map(function (o) { var g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); return {o: o, y: (g.boundingBox.min.y + g.boundingBox.max.y) / 2}; }).sort(function (a, b) { return a.y - b.y; });
+      for (i = 0; i < L.length; i++) {
+        if (!c || n > 1.8e5) { fresh = true; c = {key: key, geo: kindOfGeo(L[i].o.geometry), P: [], G: [], mesh: null, vis: -1, r: 0, same: true, ro: L[i].o.renderOrder}; out.push(c); n = 0; }
+        o = L[i].o; c.P.push(o); if (o.material !== c.P[0].material) c.same = false; n += o.geometry.index.count;
+      }
+    });
+    for (k in old) old[k].forEach(function (c) { if (c.mesh) c.mesh.geometry.dispose(); });
+    if (fresh) BU.wait = performance.now() + 700; BU.list = out;
+  }
+  function bunchLater() { if (!BU.tick && !BU.off) BU.tick = setTimeout(bunchIdle, 60); }
+  function bunchIdle() {
+    BU.tick = 0; var t = performance.now(), i, c; if (BU.off) return;
+    if (!axBusy && t > BU.wait) for (i = 0; i < BU.list.length && performance.now() - t < 6; i++) if ((c = BU.list[i]).want && !c.mesh) try { bunchMake(c); } catch (e) { return bunchDrop(e); }
+    for (i = 0; i < BU.list.length; i++) if (BU.list[i].want && !BU.list[i].mesh) return bunchLater();
+  }
+  function bunchMake(c) {                                // copy the parts of one bundle together
+    var nv = 0, ni = 0, g = new T.BufferGeometry(), A = c.P[0].geometry.attributes, box = new T.Box3();
+    if (c.P.some(function (o) { return kindOfGeo(o.geometry) !== c.geo; })) { c.want = false; dirty = true; return; }       // changed since (new fiber courses): sorted again first
+    c.G = c.P.map(function (o) { var q = o.geometry; if (!q.boundingBox) q.computeBoundingBox(); box.union(q.boundingBox); var e = {g: q, v: nv, n: q.attributes.position.count, A: [], ver: [], cr: -1, cg: -1, cb: -1, m: null, R: null, mv: 0, Rv: 0, ok: false}; nv += e.n; ni += q.index.count; return e; });
+    c.K = Object.keys(A);
+    c.K.forEach(function (k) {
+      var a = A[k], b = new T.BufferAttribute(new a.array.constructor(nv * a.itemSize), a.itemSize, a.normalized);
+      c.G.forEach(function (e) { var q = e.g.attributes[k]; b.array.set(q.array.length === q.count * q.itemSize ? q.array : q.array.subarray(0, q.count * q.itemSize), e.v * a.itemSize); e.A.push(q); e.ver.push(q.version); });
+      g.setAttribute(k, b);
+    });
+    if (!c.same) g.setAttribute('r3dK', new T.BufferAttribute(new Uint8Array(nv * 4), 4, true));
+    g.setIndex(new T.BufferAttribute(new Uint32Array(ni), 1)); g.boundingBox = box; g.boundingSphere = box.getBoundingSphere(new T.Sphere());
+    var o = c.P[0], b = c.mesh = new T.Mesh(g, o.material); b.name = 'r3d bundle'; b.userData.ghost = true; b.matrixAutoUpdate = false; b.raycast = function () {}; b.renderOrder = c.ro; b.frustumCulled = o.frustumCulled; b.castShadow = o.castShadow; b.receiveShadow = o.receiveShadow;
+    c.V = new Uint8Array(c.P.length); c.vis = -1;
+  }
+  function paint(c, e, k) {                              // the color of a part, on its points (the root of it, which keeps dark colors fine in 8 bits)
+    var b = c.mesh.geometry.attributes.r3dK, a = b.array, i = e.v * 4, z = i + e.n * 4, r = Math.round(Math.sqrt(Math.min(Math.max(k.r, 0), 1)) * 255), g = Math.round(Math.sqrt(Math.min(Math.max(k.g, 0), 1)) * 255), q = Math.round(Math.sqrt(Math.min(Math.max(k.b, 0), 1)) * 255);
+    for (; i < z; i += 4) { a[i] = r; a[i + 1] = g; a[i + 2] = q; }
+    if (c.used && b.addUpdateRange) b.addUpdateRange(e.v * 4, e.n * 4); b.needsUpdate = true; e.cr = k.r; e.cg = k.g; e.cb = k.b;
+  }
+  function samePlace(a, b) { if (a === b) return true; a = a.elements; b = b.elements; for (var i = 14; i >= 0; i--) if (a[i] !== b[i]) return false; return true; }
+  function members(c, props) {                           // which parts of a bundle go together in this picture: their number
+    var P = c.P, G = c.G, V = c.V, tries = 0, R, j, o, e, m, n, q, bad, miss, par, pv, at;
+    for (;;) {
+      R = P[c.r].material; par = at = null; pv = false; n = bad = 0; miss = -1;
+      for (j = 0; j < P.length; j++) {
+        o = P[j]; e = G[j]; if (o.parent !== par) { par = o.parent; pv = !!par && shown(par); }
+        q = pv && o.visible && o.geometry === e.g && o.layers.mask === 1 && o.renderOrder === c.ro && e.g.drawRange.count === Infinity;
+        if (q && (m = o.material) !== R && (c.same || !m || !m.__r3d || !looks(m, R) || !sameShader(e, m, R, props))) { q = false; bad++; if (miss < 0) miss = j; }
+        if (q) { if (!at) at = o.matrixWorld; else if (!samePlace(o.matrixWorld, at)) q = false; }
+        if (q) n++; V[j] = q ? 1 : 0;
+      }
+      if (bad <= n || ++tries > 2) break; c.r = miss;    // most of them look like another one: that one leads
+    }
+    c.R = R; c.at = at; return n;
+  }
+  function bunchOn(r, sc, ok) {
+    var i, j, k, c, m, s, e, a, h, V, first = 0;
+    for (i = 0; i < BU.list.length; i++) {
+      c = BU.list[i]; if (c.P.length < 4 || !c.P[c.r].material) continue;
+      if (!c.mesh) {                                     // asked for as soon as a few of its parts are on screen
+        for (j = k = 0; j < c.P.length && k < 4; j++) if (shown(c.P[j]) && fit(c.P[j].material, ok)) k++;
+        if (k > 3) { c.want = true; bunchLater(); } continue;
+      }
+      if (!c.used && first > 2) continue;                // the graphics chip gets at most three new ones in a picture
+      if (members(c, r.properties) < 4 || !fit(c.R, ok)) continue;
+      for (j = h = 0, V = c.V; j < V.length; j++) {
+        h = (h * 33 + (V[j] ? 2 + c.G[j].g.index.version : 1)) | 0; if (!V[j]) continue; e = c.G[j];
+        for (k = 0; k < c.K.length; k++) { a = e.g.attributes[c.K[k]]; if (a !== e.A[k] || a.version !== e.ver[k]) { fresh(c, e, k, a); e.A[k] = a; e.ver[k] = a.version; } }
+        if (!c.same) { m = c.P[j].material.color; if (m.r !== e.cr || m.g !== e.cg || m.b !== e.cb) paint(c, e, m); }
+      }
+      if (h !== c.vis) {                                 // another choice of visible parts
+        var X = c.mesh.geometry.index, x = X.array, w = 0, y, v, q;
+        for (j = 0; j < V.length; j++) if (V[j]) { y = c.G[j].g.index; v = c.G[j].v; q = y.array; for (k = 0; k < y.count; k++) x[w++] = q[k] + v; }
+        c.vis = h; X.needsUpdate = true; c.mesh.geometry.setDrawRange(0, w);
+      }
+      for (j = 0; j < V.length; j++) if (V[j]) { c.P[j].layers.mask = 0; c.P[j].__r3dH = BU.n; BU.held.push(c.P[j]); }
+      if (!c.used) { c.used = true; first++; } c.mesh.matrixWorld = c.at; c.mesh.material = c.R; BU.on.push(c.mesh);
+    }
+    if (!BU.on.length) return;
+    if (!BU.box) { BU.box = new T.Object3D(); BU.box.name = 'r3d bundles'; BU.box.updateMatrixWorld = function () {}; }
+    BU.box.children = BU.on; sc.children.push(BU.box); BU.box.parent = sc;
+  }
+  function fit(m, ok) {                                  // solid right now, or drawn as a window or with a far wall by section 8
+    var s = m && m.__r3d; return !!s && m.visible && (m.transparent === false || !!(ok && AO.snapFb && !AO.noSnap && WIN && s.K && (WIN[s.K.key] ? m.opacity >= WIN[s.K.key][0] : solidNow(m))));
+  }
+  function fresh(c, e, k, a) {                           // a part has a new color, width ...: the same in the bundle
+    var g = c.mesh.geometry, b = g.attributes[c.K[k]], o = e.v * a.itemSize, n = Math.min(a.count, e.n) * a.itemSize; b.array.set(a.array.length === n ? a.array : a.array.subarray(0, n), o);
+    if (c.used && b.addUpdateRange) b.addUpdateRange(o, n); b.needsUpdate = true; if (c.K[k] === 'position') c.mesh.frustumCulled = false;
+  }
+  function bunchOff(sc) {
+    if (BU.on.length) BU.last = BU.held.length;                 // how many parts went in bundles in the last picture
+    for (var i = 0; i < BU.held.length; i++) BU.held[i].layers.mask = 1; BU.held.length = 0;
+    if (BU.box) { i = sc.children.lastIndexOf(BU.box); if (i >= 0) sc.children.splice(i, 1); BU.box.parent = null; }
+    BU.on = [];
+  }
+  function bunchDrop(e) { BU.off = true; BU.err = String(e && e.stack || e); BU.list = []; BU.all.length = 0; try { console.warn('real3d: parts are drawn one by one', e); } catch (x) {} }
+  // ---------------------------------------------------------------- 10. full sharpness on phones (a switch for now)
   // Phones have 3 pixels per point and the simulators draw 2 at most. With the switch on, a renderer that asks for its full
   // sharpness gets the phone's own, as long as the phone keeps up: under about 45 pictures a second it goes back to what the
   // simulator asked for, and stays there for this visit. Off by default until it has been tried on real phones.
@@ -979,6 +1159,12 @@
     SH.acc += dt;
     if (++SH.n >= 60) { var slow = SH.acc / SH.n > 22; SH.n = SH.acc = 0; if (slow) { SH.slow = true; ss('anat.sharp.slow', '1'); sharpSet(r, st); } }
   }
+  function draw(r, self, inner, args, sc, cam) {
+    var ok = aoOk(r, sc, cam); BU.n++;
+    if (!BU.off) try { bunchOn(r, sc, ok); } catch (e) { bunchOff(sc); bunchDrop(e); }
+    try { return ok ? aoDraw(r, self, inner, args, sc, cam) : inner.apply(self, args); }
+    finally { if (BU.on.length) bunchOff(sc); }
+  }
   function attach(r) {
     if (!r || r.__r3d || typeof r.render !== 'function' || !r.domElement) return;
     r.__r3d = 1; var inner = r.render, armed = null;
@@ -988,8 +1174,7 @@
     if (st) {
       var core = st._r;
       st._r = function (sc, cam) {
-        if (armed !== sc || st.dry || r.getRenderTarget() || !aoOk(r, sc, cam)) return core.apply(this, arguments);
-        return aoDraw(r, this, core, arguments, sc, cam);
+        return armed !== sc || st.dry || r.getRenderTarget() ? core.apply(this, arguments) : draw(r, this, core, arguments, sc, cam);
       };
     }
     var sh = null;
@@ -1006,7 +1191,7 @@
       if (!go) return inner.apply(this, arguments);
       if (sh) try { sharpTick(r, sh); } catch (e) {}
       armed = sc;
-      try { return st || !aoOk(r, sc, cam) ? inner.apply(this, arguments) : aoDraw(r, this, inner, arguments, sc, cam); }
+      try { return st ? inner.apply(this, arguments) : draw(r, this, inner, arguments, sc, cam); }
       finally { armed = null; try { post(r); } catch (e) {} }
     };
   }
@@ -1033,7 +1218,7 @@
     depth: function (v) { if (v === undefined) return !AO.off && !AO.bad; AO.off = !v; try { if (v) localStorage.removeItem('anat.r3d.ao'); else localStorage.setItem('anat.r3d.ao', 'off'); } catch (e) {} if (!v) aoDrop(); poke(); },
     stats: function () {
       var k = {}, o; for (o in STATE) k[o] = STATE[o].n;
-      return {on: ON, look: look(), sim: SIM, three: T ? T.REVISION : null, sharp: SHARP ? (SH.slow ? 'too slow here' : SHARP) : 'off', seen: seen, taken: taken, depth: AO.off ? 'off' : AO.bad ? 'failed' : AO.n, solidCopy: AO.noSnap ? 'off' : !!AO.snapped, kinds: k, pictures: Object.keys(PICS).filter(function (p) { return PICS[p].c && PICS[p].n; }), left: Object.keys(UNK)};
+      return {on: ON, look: look(), sim: SIM, three: T ? T.REVISION : null, sharp: SHARP ? (SH.slow ? 'too slow here' : SHARP) : 'off', seen: seen, taken: taken, depth: AO.off ? 'off' : AO.bad ? 'failed' : AO.n, solidCopy: AO.noSnap ? 'off' : !!AO.snapped, fibersLeft: axQueue.length + axOpen, fiberJobs: [axQueue.length, axOpen, axBusy, !!axW], bundles: BU.off ? 'off' : [BU.list.filter(function (c) { return c.mesh; }).length, BU.last], kinds: k, pictures: Object.keys(PICS).filter(function (p) { return PICS[p].c && PICS[p].n; }), left: Object.keys(UNK)};
     },
     kindOf: kindOf, nameOf: nameOf
   };

@@ -47,21 +47,26 @@ function boneMat() {
 }
 export const RIM = {value:0.55};
 const TENCOL = {value:new THREE.Color(0xe6e1d3)};   // glistening white-cream of tendon and aponeurosis
+const SHOW = {value:new THREE.Vector2(1, 1)};         // are the muscles and the tendons switched on
 function muscleMat(axis, hue) {
   const c = new THREE.Color(COL.muscle); c.offsetHSL(hue, 0, hue * 0.6);
   const m = new THREE.MeshStandardMaterial({color:c, roughness:0.48, metalness:0, side:THREE.DoubleSide});
-  m.userData.show = {value:new THREE.Vector2(1, 1)};
   const a = new THREE.Vector3(1, 0, 0); if (Math.abs(axis.x) > 0.8) a.set(0, 1, 0);
   const u = new THREE.Vector3().crossVectors(axis, a).normalize(), v = new THREE.Vector3().crossVectors(axis, u).normalize();
   m.userData.u = u; m.userData.v = v;
   m.onBeforeCompile = sh => {
-    sh.uniforms.uU = {value:u}; sh.uniforms.uV = {value:v}; sh.uniforms.uShow = m.userData.show;
+    sh.uniforms.uU = {value:u, r3dOwn:true}; sh.uniforms.uV = {value:v, r3dOwn:true}; sh.uniforms.uShow = SHOW;      // r3dOwn: not used in the real3d.js look, so muscles can be drawn together
     sh.vertexShader = 'attribute float aT; varying float vT; varying vec3 vOP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vOP = position; vT = aT;');
     sh.fragmentShader = 'varying vec3 vOP; varying float vT; uniform vec3 uU; uniform vec3 uV; uniform vec2 uShow;\n' + sh.fragmentShader.replace('#include <color_fragment>',
       `#include <color_fragment>
        float tk = smoothstep(0.3, 0.6, vT);
+#ifdef R3D_TONE
+       float q1 = vR3dP.x, q2 = vR3dP.z;                 // across the fibers, from real3d.js
+#else
+       float q1 = dot(vOP,uU), q2 = dot(vOP,uV);
+#endif
        if (uShow.x < 0.5) {                                // muscles hidden: the tendon ends in strands of uneven length, all of it tendon
-         float sd = floor((dot(vOP,uU) + dot(vOP,uV)*0.7)*13.0), s2 = floor((dot(vOP,uU)*0.6 - dot(vOP,uV))*4.0);
+         float sd = floor((q1 + q2*0.7)*13.0), s2 = floor((q1*0.6 - q2)*4.0);
          if (vT < 0.3 + 0.3*fract(sin(sd*12.9898)*43758.5453) + 0.25*fract(sin(s2*78.233)*24634.6345)) discard; tk = 1.0;
        }
        if (tk > 0.5 && uShow.y < 0.5) discard;
@@ -69,10 +74,10 @@ function muscleMat(axis, hue) {
  #define R3D_SOFT tk   // real3d.js draws the fibers; on tendon they are finer and paler
        diffuseColor.rgb = mix(diffuseColor.rgb, uTenCol, tk);
 #else
-       float a1 = dot(vOP,uU)*9.0, a2 = dot(vOP,uV)*9.0;
+       float a1 = q1*9.0, a2 = q2*9.0;
        float st = 0.5+0.5*sin(a1+1.7*sin(a2*0.37))*sin(a2*1.13+0.8*sin(a1*0.41));
        diffuseColor.rgb *= 0.86 + 0.2*st*(1.0-tk);
-       diffuseColor.rgb = mix(diffuseColor.rgb, uTenCol * (0.93 + 0.1*sin(dot(vOP,uU)*30.0)), tk);
+       diffuseColor.rgb = mix(diffuseColor.rgb, uTenCol * (0.93 + 0.1*sin(q1*30.0)), tk);
 #endif
        if(!gl_FrontFacing) diffuseColor.rgb *= 0.55;`).replace('#include <normal_fragment_maps>',
       `#include <normal_fragment_maps>
@@ -240,7 +245,7 @@ export function applyLayers() {
   for (const m of S.meshes) {
     const p = m.userData.part; let L = S.layer[p.c] || {on:true, op:1};
     if (p.c === 'muscle') { const Lm = S.layer.muscle, Lt = S.layer.connective;
-      p.mat.userData.show.value.set(Lm.on ? 1 : 0, Lt.on ? 1 : 0);
+      SHOW.value.set(Lm.on ? 1 : 0, Lt.on ? 1 : 0);
       L = Lm.on ? Lm : {on:Lt.on && !!p.ten, op:Lt.op}; }
     let vis = L.on && !S.hidden.has(p.id) && (!S.iso || S.iso.has(p.id));
     if (p.forceHide) vis = false;
