@@ -1,0 +1,28 @@
+# Gallbladder, appendix and hernia
+1|Gallbladder and appendix, step by step|Follow the camera operation from the first port to closing, and name what must be seen before cutting.|lapchole lapappy openappy
+1|Hernia repair|Name the layers of the groin and belly wall, and explain the mesh.|inguinal ventral
+# Stomach and bowel
+2|Bowel resection and stoma|Explain what decides between joining the bowel and a stoma.|sbr rhemi hartmann graham
+2|Weight and reflux surgery|Explain how each operation changes the stomach, and its long-term care.|sleeve rygb nissen
+3|Liver and pancreas|Follow the large operations of the upper belly, and their dangers.|hepat whipple
+# Trauma and emergencies
+1|Airway surgery|Find the landmarks on the neck, and follow an emergency and a planned airway.|cric trach
+2|Stopping bleeding|Follow a trauma laparotomy, damage control and the planned return.|splenectomy dcl relook edt
+2|Saving a limb|Open every compartment, and take a clot out of an artery.|fasc embol
+# Heart, lungs and vessels
+2|Open heart surgery|Follow the way onto and off the heart-lung machine.|cabg avr
+2|Chest and artery surgery|Explain clamping, and what each clamp puts at risk.|lobectomy aaa cea
+# Birth, kidney and glands
+1|Birth and womb|Name the layers of a cesarean, and protect the ureter.|csection hyster ectopic
+2|Kidney and thyroid|Protect the vessels, the nerve of the voice and the parathyroid glands.|nephrectomy kidtx thyroid
+# Joints and hand
+1|Hip, knee and hand|Follow a joint replacement and a nerve release.|tha tka ctr
+# Brain
+2|Opening the skull|Explain position, bone flap and closing, and what can swell or bleed.|sdh hemic mening chiari
+# Spine: the neck
+1|Neck surgery from the front|Follow the way to the disc, and protect the voice, gullet and artery.|acdf cda corpec
+2|Neck surgery from the back|Explain when to widen, when to fuse and when to do both.|pcf lamplas pcforam harms
+# Spine: chest and back
+1|Common operations of the lower back|Follow the way to the disc and the canal, and protect the root.|disc lami tlif kypho
+2|Fusion from the front, the side and the pelvis|Explain why a different way is chosen, and what lies in it.|alif llif sifus scs
+3|Spine emergencies and large corrections|Follow urgent decompression, tumor surgery and scoliosis correction.|cauda seabs burst tmet imen scoli

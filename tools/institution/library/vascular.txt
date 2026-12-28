@@ -1,0 +1,48 @@
+# The aorta
+1|Aneurysm of the belly aorta|Explain when to watch and when to repair, and recognize the patient who is about to rupture.|aaa symaaa raaa iliacan
+1|Aortic dissection|Recognize the tear, control heart rate then pressure, and separate type A from type B.|dissA dissB dissBc
+2|Other sudden problems of the aortic wall|Recognize bleeding in the wall, an ulcer, a crash injury and a wide root.|imh transect asc_an coarct
+3|Infection and grafts|Recognize infection of the aorta or a graft, and the small bleed that comes before the big one.|mycotic graftinf aef
+3|After a stent graft|Follow a graft over years, and rescue a spinal cord that loses its blood flow.|endoleak scitevar
+2|The aorta closes|Recognize legs that suddenly fail, and slow blockage of the pelvic arteries.|saddle leriche
+# Arteries of the leg
+1|Pain on walking|Measure the ankle-brachial index, start walking, statin and antiplatelet, and choose who needs a procedure.|pad cli graftocc
+1|The cold leg|Grade a threatened leg in minutes, start heparin, and restore the flow.|ali popan bluetoe
+3|Claudication in young people|Think of a trapped artery, a cyst or a thick artery wall when the patient is young.|popent adventcyst ilendo buerger
+2|Injury and pressure|Check pulses after every knee dislocation and fracture, and open a tight compartment in time.|kneedis sfainj compart ecmolimb
+# Arteries of the arm and hand
+2|Blocked and squeezed arteries of the arm|Recognize a clot, a rib or a repeated blow as the cause of a cold hand.|brach steal tosa hammer supracon
+1|White, blue and black fingers|Tell harmless from dangerous color change, and treat frostbite fast.|raynaudprim raynaud frostbite pressor
+# Arteries to the head
+1|Carotid artery and stroke|Decide on the best treatment within two weeks of a warning attack.|ica mca crao cweb
+2|After a carotid procedure|Recognize a neck that swells and a brain that gets too much flow.|ceahaem hyperperf cbt
+2|Torn neck arteries|Recognize neck pain with a stroke, and screen after injury.|icadis vertd bcvi zone2 bowhunter
+2|Back of the brain and blocked veins|Recognize a closed basilar artery and a clot in the brain veins.|basilar cvst
+2|Bleeding around the brain|Connect each vessel to the shape of the blood it leaves.|sah pcomm avm edhmma sdhbridge csdhemb
+3|Spasm, narrowing and abnormal connections|Recognize spasm after a bleed or birth, and a pulsing eye after an injury.|dci rcvs moya ccf
+# Arteries of the organs
+1|The bowel without blood|Recognize pain that does not fit the exam, and get the scan before the lactate rises.|ami nomi cmi mvt
+3|Unusual problems of the belly arteries|Recognize compression, tears and aneurysms of the belly arteries.|mals smad saa gdableed splinf ischcol hat
+2|Arteries of the kidney|Recognize narrowing that raises the pressure and a clot that looks like a stone.|ras fmd renalinf wunderlich
+# Inflamed and fragile vessels
+2|Vasculitis|Recognize inflamed large and medium arteries, and protect sight with early steroids.|gca takayasu pan
+3|Fragile, clotting and poisoned vessels|Think of genes, antibodies, drugs and calcium when vessels fail everywhere.|veds aps ergot calciphyl
+# Clots in the veins
+1|Clots in the leg veins|Use score, D-dimer and ultrasound in the right order, and choose drug and duration.|calfdvt dvt svt pregdvt
+2|Clots that threaten the limb or the lung|Recognize high-risk clots, and choose lysis, catheter or surgery.|phleg pe subpe ivcthr
+2|Clots in the arm and chest|Recognize clots from lines and effort, and a blocked upper vena cava.|uedvt pagetsch svc
+3|Clots in unusual places|Look for cancer, infection and liver disease behind a clot in an unusual vein.|lemierre thrphleb ovt rvt pvt budd splvt trousseau
+2|Heparin that causes clots|Recognize falling platelets on heparin, stop it and change the drug.|hit
+# Veins and lymph
+1|Varicose veins, ulcers and swelling|Explain failing valves, and use compression correctly.|varicose cvi bleedvv lymphedema
+3|Squeezed veins|Recognize a vein trapped between an artery and bone.|maythurner nutcracker
+# Bleeding
+1|Bleeding that can kill|Recognize the class of blood loss, start transfusion, and stop the source.|hypo pelvic pph varices
+2|Bleeding from the nose, lungs and belly wall|Control bleeding by place, and look for blood thinners.|postepi haemopt rsh spontrp
+# Shock
+1|Six kinds of shock|Tell them apart by skin, neck veins, lungs and pulse, and give the first treatment.|sepsis cardio neuro anaph tamp tension
+2|Very high pressure|Lower the pressure at the right speed for the organ that is suffering.|htn
+# Lines and catheters
+1|Trouble with lines|Recognize the wrong vessel, air and leaking drugs, and act at once.|carotid air extrav radocc iainj
+2|After a puncture of the groin|Recognize bleeding, a false aneurysm and an abnormal connection.|rp pseudo avfem pwidfem iabplow iliacspine
+2|Dialysis access|Protect the fistula, and treat clotting and steal.|avfthr dass

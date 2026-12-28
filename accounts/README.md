@@ -19,8 +19,10 @@ page and sign-in instead of Cloudflare Access.
     `../welcome/track.js`, which counts time in use (pauses after 2 idle minutes) and reports it to `POST /api/step`.
     `../institution/case.js` and `quiz.js` call `ANATOMY_STEP.done()` with the score and the first answer to each question.
     Only the first finish of a step is kept. With `preview=1` ("Preview as a student") nothing is sent.
-  - Suggested modules (`../welcome/suggest.js`): ready-made modules for all 14 body systems, added from the Build modules page as
-    they are or after changes. They are copied into the organization, so later edits to that file do not touch modules already added.
+  - Ready-made modules on the Build modules page: a short course for each body system (`../welcome/suggest.js`) and, below it, modules in depth
+    by topic and level that together hold every case of every simulator once (`../welcome/library.js`, made by `node tools/institution/build.mjs`
+    from `../tools/institution/library/<simulator>.txt`; the build stops when a case is named twice or does not exist, and says which cases are in no module).
+    Added as they are or after changes. They are copied into the organization, so later edits to those files do not touch modules already added.
   - Only work done through a module is recorded. Instructors never see practice outside modules. This is written in
     `../privacy.html`; keep the two in step.
   - Quizzes are scored in the browser (the questions are in the page), so they suit practice and coursework, not graded exams.

@@ -1,0 +1,9 @@
+# The eye
+1|The red eye|Check vision first, and tell a harmless red eye from an emergency.|conj cornea uveitis acg
+2|Losing sight, and the swollen eye|Recognize slow and sudden loss of sight, and an infection behind the eye.|oag amd rd orbit
+# Ear, nose and throat
+1|Ear and throat infections|Examine well, and decide who needs an antibiotic.|aom aoe strep sinus
+3|Infections that spread|Recognize an abscess beside the tonsil and a fungus that eats tissue.|pta mucor
+# Skin
+1|Itchy rashes|Recognize a rash by shape and place, and treat the household when needed.|eczema psoriasis hives scabies tinea
+2|Skin cancer and blisters in depth|Use the ABCDE rule, and take the right biopsy.|melanoma bcc bullous

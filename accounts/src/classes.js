@@ -12,7 +12,7 @@ export const CATEGORIES = ['Heart', 'Lungs', 'Kidneys', 'Brain', 'Nerves and spi
 const SIMS = ['heart', 'lungs', 'renal', 'brain-sim', 'nervous-system', 'vascular', 'blood', 'endocrine', 'digestive', 'reproductive', 'musculoskeletal', 'senses', 'surgery', 'whole'];
 // what a step may point at: a case with questions, a simulator, one case in a simulator ("heart:hfref"), or a quiz from a simulator's questions
 const REF = { case: /^[a-z0-9-]{1,40}$/, sim: new RegExp(`^(${SIMS.join('|')})$`), simcase: new RegExp(`^(${SIMS.join('|')}):[\\w.-]{1,80}$`), quiz: new RegExp(`^(${SIMS.join('|')})$`) };
-const MAX_STEPS = 40, MAX_MODULES = 200, MAX_DETAIL = 6000;
+const MAX_STEPS = 40, MAX_MODULES = 800, MAX_DETAIL = 6000;
 const DAY = /^20\d\d-\d\d-\d\d$/, isDay = d => DAY.test(d) && !isNaN(Date.parse(d));
 const MAX_GROUPS = 100;
 const newId = () => crypto.randomUUID().replace(/-/g, '').slice(0, 12);

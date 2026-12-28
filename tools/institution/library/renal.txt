@@ -1,0 +1,46 @@
+# Acute kidney injury
+1|Before, in or after the kidney|Use history, urine and ultrasound to place a kidney injury, and correct volume first.|prerenal atn bph
+2|Drugs and dyes|Find the medicine behind a rising creatinine, and prevent the next injury.|contrast vanc gentatn ain acyclo
+2|Muscle, tumor and protein in the tubules|Protect the tubules from pigment, uric acid and light chains with early fluid.|rhabdo tls myeloma
+3|Kidney failure from another organ|Treat the heart, the liver or the tight belly that starves the kidney.|cardiorenal loopres hrs acs
+3|Pressure and vessels|Recognize the kidney crisis behind very high pressure, and the clot or crystal that blocks a kidney artery.|malhtn sclero ras infarct cholemb
+# Filters under attack
+1|Blood in the urine: nephritic disease|Recognize the pattern of blood, pressure and creatinine, and order the tests that find the cause.|psgn iga igav
+2|Fast loss of the filters|Recognize crescents early, look at the lungs, and start treatment the same day.|antigbm anca lupus
+2|Protein in the urine: nephrotic disease|Explain swelling, clots and infections from protein loss, and match the cause to the age.|mcd nephrotic fsgs dkd nrvt
+3|Clots in the smallest vessels|Tell the two forms of hemolytic uremic syndrome apart, and know when plasma or a complement blocker is needed.|hus ahus
+3|Inherited kidney disease|Connect hearing, cysts, stones and family history.|adpkd alport cystin
+# Potassium, magnesium and phosphate
+1|High potassium|Protect the heart, move potassium into cells, then remove it, and spot the false alarm.|hyperk esrdk spiroK pseudok
+2|Low potassium and its partners|Replace potassium safely, and always look at magnesium.|hypok hypomag dkaK tpp
+2|Magnesium and phosphate|Recognize too much magnesium and the drop in phosphate after starvation.|hypermag refeed
+# Sodium and water
+1|Low sodium: work it out|Use symptoms, volume and urine to find the cause, and raise sodium at a safe speed.|siadh hypoNaSeiz odsrisk thiazna
+2|Low sodium with a story|Recognize the runner, the beer drinker and the bleeding brain.|eah potomania csw
+2|Too little water|Calculate the water deficit, and find the missing hormone or the deaf kidney.|hyperna cdi lithium postobs
+# Calcium
+2|High and low calcium|Treat calcium by symptoms and ECG, and find the cancer, the tablets or the surgery behind it.|hypercal hypocal milkalk
+# Acid and base
+1|Acids that build up|Calculate the anion gap, expect the right carbon dioxide, and treat the cause.|dka lactic eudka
+3|Poisons that turn into acid|Recognize toxic alcohols and salicylate from the gap, and block the enzyme before the harm.|toxalc methanol salicyl
+2|Acidosis with a normal gap, and alkalosis|Tell gut, saline and tubule apart, and use urine chloride in alkalosis.|nagma metalk rta1 rta4
+3|Tubules that leak|Recognize the pattern of losses in Gitelman and Fanconi syndromes.|gitelman fanconi
+# Infection
+1|Urinary infection from simple to severe|Decide who needs a culture, a scan and a bed, and who needs no antibiotic at all.|cystitis pyelo asbconf cauti
+2|Infection in special patients|Adapt tests and drugs in pregnancy, in toddlers and in men.|pyelopreg vurkid prostatitis
+3|Infection that destroys|Recognize gas, pus and tuberculosis in the kidney, and drain in time.|emph abscess papnec renaltb
+# Stones and blockage
+1|Kidney stones|Treat the pain, judge who can wait, and recognize the infected blocked kidney as an emergency.|colic uric infstone staghorn
+2|Blocked from below|Relieve retention safely, and find the cause at the prostate, the nerve or the valve.|postopret puv neurobl
+3|Blocked from outside|Find the narrowing, the tumor or the scar around the ureter, and choose stent or nephrostomy.|puj malobs rpf ureterinj stentforgot
+# Bladder, catheters and tubes
+2|Catheter and irrigation problems|Solve a clot, a blocked irrigation and a tube that fell out, and prevent a pressure crisis.|clot cbiblock spcfall dysref
+1|Leaking, urgency and pain|Tell stress from urge leakage, and treat the bladder that hurts without infection.|sui oab ic
+# Tumors and injury
+2|Cancer of the kidney, bladder and prostate|Recognize painless blood in the urine, and explain the first tests and treatments.|bladca rcc pca wilms
+2|Injured kidney and bladder|Decide between watching, the catheter lab and surgery, and never pass a catheter through an injured urethra.|trauma bladrup
+# Long-term kidney disease and dialysis
+1|Chronic kidney disease|Stage it by eGFR and albumin, slow it down, and treat its complications.|ckd3 ckd4 ckdmbd uraemic
+2|On dialysis|Recognize problems of the first session, the belly catheter and the circuit.|diseq pdperi crrtclot citrate
+2|Dialysis access|Protect a fistula, and recognize clotting, steal and infection of a line.|avfthromb avfsteal hdline calciphyl
+3|Living with a transplanted kidney|Tell rejection, drug toxicity, virus and clot apart when the creatinine rises.|reject tacro bk graftrvt

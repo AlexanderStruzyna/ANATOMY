@@ -1,0 +1,43 @@
+# Diabetes from day to day
+1|Type 1 or type 2?|Diagnose diabetes, choose the first drug by heart and kidneys, and recognize the slow autoimmune form.|t1child t2dm lada mody
+1|Weight, fat and blood vessels|Treat obesity and high fats to prevent the next event.|obesity trigs fh
+2|Diabetes in pregnancy|Screen, set targets and protect mother and baby.|gdm dkapreg
+2|What diabetes does over years|Prevent loss of sight, and explain why screening matters without symptoms.|dretino
+# Diabetes emergencies
+1|Ketoacidosis step by step|Give fluid, potassium and insulin in the right order, and follow the gap, not only the glucose.|dka pumpdka dkaoedema
+2|Ketoacidosis in disguise|Recognize it with a normal glucose, after alcohol and after immune treatment.|edka aka icidm
+1|Very high glucose|Replace water slowly, and find the trigger.|hhs steroidhg stresshg
+1|Low glucose|Treat within a minute, and find the reason.|hypo su hypostroke
+3|Low glucose without diabetes|Use insulin and C-peptide to find the source.|insulinoma factit pbh hypoliver
+# Thyroid
+1|Too much thyroid hormone|Tell Graves disease, nodules and inflammation apart, and treat symptoms first.|graves tmng subacute ted
+1|Too little thyroid hormone|Dose levothyroxine, and know who needs no treatment.|hashi subhypo hypopreg conghypo
+2|Thyroid emergencies|Recognize storm and myxedema at the bedside, and give the drugs in order.|storm myx
+3|Thyroid changed by drugs, iodine and illness|Interpret odd thyroid tests in the hospital.|ait jodbas nti apathetic ppt
+2|Lumps and cancer of the thyroid|Plan the ultrasound and needle, and recognize an airway at risk.|nodule men2 anaplastic
+2|After thyroid surgery|Open the wound for a hematoma, and treat falling calcium.|neckhaem posttx_ca
+# Adrenal glands
+1|Adrenal crisis|Give hydrocortisone first and test later, and teach stress doses.|addslow acrisis periop
+2|Adrenal failure in the very sick|Recognize bleeding, infection and septic shock behind it.|adrhem waterhouse circi aps2
+1|Too much cortisol and aldosterone|Prove the hormone first, then find the source.|cushing fluticas conn liquorice
+2|Tumors that release adrenaline|Block alpha before beta, and prepare for surgery.|pheocrisis zuck cbt
+3|Rare adrenal disease|Work up a chance finding, a cancer and a baby with a salt crisis.|incid acc cah ectacth nelson
+# Pituitary
+1|Pituitary tumors|Connect the hormone to the look, the vision and the treatment.|prolactinoma acro
+2|Sudden loss of the pituitary|Recognize bleeding and birth injury of the gland, and replace cortisol first.|apoplexy sheehan hypophysitis
+3|Growth, puberty and smell|Recognize pituitary and hypothalamic causes of missing hormones.|cranio2 kallmann aghd germinoma
+# Water and sodium
+2|Too much or too little ADH|Tell SIADH, salt wasting and diabetes insipidus apart, and correct sodium safely.|siadh spinesiadh csw cdi ndi
+3|The brain-dead donor|Replace the hormones that keep the organs alive.|donor
+# Calcium and bone
+1|High calcium|Use PTH to split the causes, and treat a crisis with fluid first.|phpt hypercal milkalk sarcoid
+2|Low calcium|Look at magnesium, PTH and recent surgery.|hypomag hungrybone php
+2|Weak bones|Prevent the next fracture, and tell thin bone from soft bone.|osteop vitdosteo paget
+3|Calcium and phosphate puzzles|Recognize harmless high calcium, kidney bone disease and a hidden tumor.|fhh ckdshpt tio
+# Sex hormones
+1|Ovary, testis and menopause|Explain the cycle, and treat hormone lack safely.|pcos meno hypog
+2|Chromosomes and early puberty|Recognize the pattern in a child, and plan the care.|klinefelter turner cpp mas
+# Inherited and hormone-making tumors
+3|Families of tumors|Recognize the glands that go together, and the tumor that floods the body.|men1 carcinoid thymomg
+# Nutrition
+2|Hormones of hunger|Prevent refeeding syndrome.|refeed tpp

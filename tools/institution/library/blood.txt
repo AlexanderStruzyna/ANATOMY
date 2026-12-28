@@ -1,0 +1,59 @@
+# Is the result real?
+1|Results that are not real|Recognize a sample problem before treating the patient.|tourniquet_k clumped drip_arm underfill pseudohypona
+2|More traps in the tube|Explain odd results from cold, dilution and normal pregnancy.|cold_agg dilution preg_norm xii
+# Anemia
+1|Small red cells|Use iron studies and electrophoresis to tell the causes apart.|ida acd thal leadpb
+1|Large red cells|Recognize B12 lack, even with a normal hemoglobin, and drug effects.|b12 b12_mma mds mtxtox
+2|Red cells that break|Read the hemolysis tests, and find the cause.|aiha g6pd spherocyt pnh
+2|Sickle cell and thalassemia|Treat pain and oxygen first, and recognize the three sudden drops of hemoglobin.|sickle aplcrisis splenseq thalmajor
+2|Bleeding you cannot see|Recognize hidden blood loss before surgery and after a catheter.|retroperi ugib preop_anaemia
+# Low platelets
+1|Low platelets, alone|Judge the real risk of bleeding, and choose who needs treatment.|itp itp_child
+2|Low platelets with clots and broken cells|Tell TTP, DIC and hemolytic uremic syndrome apart from the film and the clotting tests.|ttp dic hus_child hellp
+2|Platelets that fall on heparin|Score the risk, and change the drug.|hit reactive_plt
+# Clotting
+1|Reversing blood thinners|Give the right reversal for each drug, and know which test shows it.|warfarin doac doac_test vitk hep_resist
+2|Bleeding disorders|Use the mixing test and family history to name the missing factor.|hemo vwd_mild acq_hemo
+2|Too much clotting|Work up a first clot, and explain a long aPTT in a patient who clots.|pe pe_submassive fvl aps lupus_ac
+# Transfusion
+1|Transfusion reactions in the first hours|Stop, check and treat, and tell the reactions apart.|ahtr fnhtr taco trali septic_plt
+2|Massive and late|Run a massive transfusion, and recognize a reaction a week later.|mtp dhtr
+# White cells
+1|High white counts|Tell infection from leukemia by the film.|leukemoid cll cml
+2|Acute leukemia|Recognize the emergencies of the first day.|aml apl all_child
+2|Marrow that makes too much or too little|Recognize the patterns, and the tests that prove them.|pv myelofib aplastic
+2|Myeloma and paraproteins|Explain the protein gap, and recognize thick blood.|myeloma mgus hyperviscosity
+2|Lymphoma and treatment emergencies|Recognize fever without white cells, dying tumor and a storm after CAR-T cells.|dlbcl fneut tls crs agvhd
+3|The immune system out of control|Recognize a very high ferritin, and a drug rash that attacks organs.|hlh dress
+# Infection
+1|Sepsis in the lab|Use lactate, counts and cultures in the first hour.|sepsis clabsi_sa ie_valve cellulitis asplenia
+2|Fever after travel|Take the travel history, and order the right test and isolation.|malaria typhoid dengue ebola
+3|Animals, ticks and soil|Connect the exposure to the disease.|rabies babesia hydatid histo
+2|Viruses and fungi in the blood count|Recognize typical counts, and the patient whose defense is failing.|ebv hivsero candidemia
+# Skin as an organ
+3|When the skin fails|Recognize a drug reaction and pressure damage that threaten life.|sjsten skinfail
+# Acid and base
+1|Blood gases, step by step|Read any blood gas in the same five steps.|dka copd vomit hypervent
+2|Two problems at once|Use the expected compensation to find the second problem.|copd_acute salicyl_like mixed3 cardiac_arrest
+2|Gaps|Calculate the anion and osmolar gap, and find the acid.|osm_gap aka dka_eu shock_lac
+2|Normal gap acidosis|Tell saline, gut and tubule apart.|nagma rta1
+# Sodium and water
+1|Low sodium|Use osmolality and urine sodium, and correct safely.|siadh hypona_beer postop_na
+2|High sodium|Calculate the water deficit, and find a missing hormone.|hypernat di_central
+# Potassium, calcium, magnesium, phosphate
+1|Potassium|Recognize the emergency, and find the drug behind it.|hyperk k_raas diuretic_k hypomg
+2|Calcium and bone tests|Read calcium, phosphate, ALP and vitamin D together.|hyperca hypoca_neck osteomalacia paget
+2|Feeding again after hunger|Prevent the drop in phosphate, potassium and magnesium.|refeed etoh_refeed
+# Kidney and muscle
+1|The kidney in the lab|Use urine and creatinine to place the problem.|aki_pre atn ckd5 nephrotic
+2|Muscle that breaks down|Protect the kidneys after heat and a long lie.|rhabdo heatstroke
+# Liver, gallbladder and pancreas
+1|Reading liver tests|Tell a liver cell from a bile duct pattern.|cbd_stone pancreatitis cirrhosis haemochrom
+2|The liver that fails|Recognize failure from the INR, glucose and ammonia.|alf afl_preg
+# Hormones and glucose
+1|Hormone emergencies in the lab|Recognize the pattern, and treat before all results are back.|addison thyroid_storm myxoedema hhs
+2|Hormones in a routine panel|Find the hormone behind blood pressure and low glucose.|conn insulinoma
+# Heart and lungs
+2|Numbers from the heart and the lungs|Interpret a troponin over time and the P/F ratio.|ami_trop ards
+# Burns and bites
+3|Burns and snakebite|Follow fluid loss and clotting hour by hour.|burn_day1 snakebite_dic

@@ -11,7 +11,9 @@ window.CLS = (() => {
     'nervous-system': ['Nerves and spine', 'the nerves and spine'], vascular: ['Blood vessels', 'the blood vessels'], blood: ['Blood and labs', 'blood and lab tests'], endocrine: ['Hormones', 'the hormone glands'],
     digestive: ['Digestive', 'the digestive system'], reproductive: ['Reproductive', 'the reproductive system'], musculoskeletal: ['Bones and joints', 'the bones and joints'],
     senses: ['Eyes, ears and skin', 'the eyes, ears and skin'], surgery: ['Surgery', 'operations step by step'], whole: ['Whole patient', 'the whole patient'] };
-  const CATS = Object.values(SIMS).map(s => s[0]);
+  // what modules are sorted by: the body systems, and two that go across them (lessons in institution/, not simulators of their own)
+  const AREAS = { ...SIMS };
+  const CATS = Object.values(AREAS).map(s => s[0]);
 
   const call = async (method, path, body) => {
     try {
@@ -117,5 +119,5 @@ window.CLS = (() => {
   const quizSet = (m, s, bankSize) => shuffle([...Array(bankSize).keys()], seeded(m.id + ':' + s.ref + ':' + (s.set === 'practice' ? s.id : 'pair'))).slice(0, s.n);
   const script = src => new Promise((ok, no) => { document.head.append(el('script', { src, on: { load: ok, error: no } })); });
 
-  return { $, el, SIMS, CATS, call, href, kind, note, time, today, day, when, pct, opened, tabs, fail, twice, called, whom, assignees, checklist, assignBox, assignButton, orgPick, mail, person, table, shuffle, quizSet, script };
+  return { $, el, SIMS, AREAS, CATS, call, href, kind, note, time, today, day, when, pct, opened, tabs, fail, twice, called, whom, assignees, checklist, assignBox, assignButton, orgPick, mail, person, table, shuffle, quizSet, script };
 })();
