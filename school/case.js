@@ -45,7 +45,7 @@
     const g = o.sim && o.sim !== KIND ? guest(o) : null;
     for (const x of Object.values(guests)) x.f.classList.toggle('on', x === g);
     if (g) { g.want = o; g.draw?.(o); } else if (frame.contentWindow.__sim) draw(o);
-    clearTimeout(capT); $('#cap').hidden = true; if (o.cut && !g) capT = setTimeout(() => { const d = frame.contentDocument, t = d.querySelector('#cutt')?.textContent, x = d.querySelector('#cutx')?.textContent; if (t) { $('#cap').replaceChildren(el('b', {}, t), x ? ' ' + x : ''); $('#cap').hidden = false; } }, 900);   // the report page closes the simulator
+    clearTimeout(capT); $('#cap').hidden = true; if (o.cut && !g) capT = setTimeout(() => { const d = frame.contentDocument, t = d.querySelector('#cutt')?.textContent, x = d.querySelector('#cutx')?.textContent.split('Physiology:')[0]; if (t) { $('#cap').replaceChildren(el('b', {}, t), x ? ' ' + x : ''); $('#cap').hidden = false; } }, 900);   // the report page closes the simulator
   }
   // a new picture fades in, so the model is never seen jumping from one view to the next
   let fading = 0;

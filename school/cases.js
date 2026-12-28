@@ -655,5 +655,210 @@
           ['An allergy to the antibiotic', 'An allergy gives a rash or itching, not belly pain with fever.'],
           ['A second appendix', 'There is only one.']]},
       ]},
+
+    // ---------------------------------------------------------------- HEART 4: heart failure backing up into the lungs
+    pillows: {
+      sim: '../heart/?case=hfref', home: 'hfref', category: 'Heart', module: 'Heart failure', name: 'Three pillows at night',
+      diagnosis: 'Heart failure that has backed up into the lungs (acute decompensated heart failure)',
+      again: [['Step by step, start to finish', '../heart/?case=hfref']],
+      steps: [
+        {stage: 'Learn', kind: 'lesson', title: 'A weak pump backs up', text: ['A healthy left ventricle pushes out more than half of the blood it holds with each beat. A weak, stretched ventricle pushes out far less, so blood waits behind it.', 'Behind the left ventricle are the lungs. Pressure rises in their small vessels and fluid is pressed into the air sacs. Behind the right ventricle are the neck veins, the liver and the legs.'],
+          clues: ['Breathless lying flat, better sitting up', 'Waking at night gasping for air', 'Swollen ankles and fast weight gain', 'Crackles in the lungs, raised neck veins'],
+          show: [['His heart, cut open', cut()], ['What went wrong', {walk: 1}], ['The heart as a pump', {walk: 2}], ['The muscle weakens', {scene: 'hf-neuro', step: 1}], healthy]},
+        {kind: 'lesson', title: 'Why the body makes it worse', text: ['The kidneys and the nerves read a weak pump as blood loss. They hold on to salt and water, tighten the arteries and speed the heart.', 'That helps for hours and harms for years: more fluid to back up, and more work for a tired muscle. Each of the four long-term drug classes blocks one part of this response.'],
+          table: {head: ['Drug class', 'What it blocks'], rows: [['ARNI, ACE inhibitor or ARB', 'Angiotensin, which tightens arteries and holds salt'], ['Beta blocker', 'Adrenaline driving the heart'], ['Aldosterone blocker', 'Aldosterone, which holds salt and scars the muscle'], ['SGLT2 inhibitor', 'Salt and sugar being taken back by the kidney']]},
+          show: [['His heart from the left', {view: 'left'}], ['Months to years', {walk: 3}], ['The body answers as if it were bleeding', {scene: 'hf-neuro', step: 2}], ['Fluid backs up', {scene: 'hf-neuro', step: 3}], ['His kidneys', {sim: 'renal', home: 'cardiorenal', level: 'kidney', view: 'Hilum'}]]},
+        {kind: 'ask', topic: 'Which side', q: 'When the left ventricle fails, where does fluid collect first?', answer: 2, show: [['The left side, healthy', {cond: 'normal', view: 'lax', flow: 1}], ['Four chambers, healthy', cut({cond: 'normal'})], ['The lungs around the heart', {cond: 'normal', view: 'front', lungs: 1}]], options: [
+          ['In the legs and ankles', 'Leg swelling comes from the right side of the heart backing up into the body’s veins.'],
+          ['In the liver and belly', 'A swollen liver and fluid in the belly also come from the right side.'],
+          ['In the lungs', 'The lungs drain into the left side of the heart. When the left ventricle cannot keep up, pressure rises in the lung vessels and fluid leaks into the air sacs.'],
+          ['In the brain', 'The skull does not fill with fluid in heart failure.']]},
+        {stage: 'Patient', kind: 'read', title: 'Meet the patient', show: {view: 'front'}, go: 'Go to the bedside',
+          text: ['A 58-year-old bus mechanic has a known weak heart. He ran out of his water tablets ten days ago and ate salty food over the holidays. He has gained 11 pounds in a week.', 'He now sleeps propped on three pillows and woke at 2 a.m. fighting for air. He is sitting on the edge of the bed, leaning forward.'],
+          facts: [['Heart rate', '108'], ['Blood pressure', '96/68'], ['Breathing', '28 a minute'], ['SpO₂', '89% on room air']]},
+        {stage: 'Examine', kind: 'look', title: 'Examine him', text: ['Check whatever you want, in any order.'], done: 'You examined', go: 'Continue', items: [
+          {in: 'Look', n: 'Neck veins', key: 1, t: 'Full to the angle of the jaw while he sits at 45 degrees. The right side of the heart is backed up too.', show: {view: 'right'}},
+          {in: 'Look', n: 'Legs', t: 'Swelling to the knees that keeps the dent of a thumb. His kidneys have been holding on to salt and water.', show: {sim: 'renal', home: 'cardiorenal', level: 'body', view: 'Front'}},
+          {in: 'Feel', n: 'Hands and pulse', t: 'Cool fingers and a fast, weak pulse. He is awake and answers clearly.', show: {view: 'apex'}},
+          {in: 'Listen', n: 'Heart', t: 'A third heart sound, like a gallop, and a blowing murmur at the tip of the heart from a stretched, leaking mitral valve.', show: {view: 'below', listen: 'mitral'}},
+          {in: 'Listen', n: 'Lungs', key: 1, t: 'Fine crackles halfway up both lungs.', show: {sim: 'lungs', home: 'cardiogenic', view: 'back'}},
+          {in: 'Tests', n: 'Chest X-ray', t: 'A large heart, hazy lungs and fluid in the lung fissures.', show: {sim: 'lungs', home: 'cardiogenic', walk: 4, pic: 1}},
+          {in: 'Tests', n: 'Heart ultrasound', key: 1, t: 'A large left ventricle that barely squeezes. The mitral valve does not close fully.', show: {echo: 'A4C'}},
+          {in: 'Tests', n: 'ECG', t: 'Fast regular rhythm with a wide QRS. No ST elevation.', show: {ecg: 1}},
+          {in: 'Tests', n: 'Blood tests', t: 'BNP 1,850 pg/mL (normal under 100). Troponin normal. Creatinine 1.6 mg/dL, up from his usual 1.1.', show: {walk: 7}}]},
+        {stage: 'Diagnose', kind: 'ask', topic: 'Recognize', q: 'What explains his breathlessness?', answer: 3, show: {view: 'back'},
+          after: [['His lungs', {sim: 'lungs', home: 'cardiogenic', view: 'front'}], ['Fluid in the air sacs', {sim: 'lungs', home: 'cardiogenic', walk: 1, pic: 1}], ['The days before', {walk: 4}], ['Tonight', {walk: 5}], ['His heart, cut open', cut()], healthy], options: [
+          ['Pneumonia in both lungs', 'Pneumonia brings fever and cough, not 11 pounds of weight gain, full neck veins and swollen legs.', {sim: 'lungs', home: 'cardiogenic', cond: 'cap-rll', view: 'front'}],
+          ['A flare of asthma or COPD', 'Narrow airways give wheeze and a long breath out. They do not raise the neck veins or the BNP.', {sim: 'lungs', home: 'cardiogenic', cond: 'asthma', view: 'front'}],
+          ['A clot in the arteries of the lungs', 'A clot usually comes on in minutes with clear lungs. A week of weight gain and wet lungs points elsewhere.', {cond: 'pe', view: '4ch', flow: 1}],
+          ['His weak heart has backed up into the lungs', 'Weight gain, needing pillows, full neck veins, crackles, a third heart sound and a very high BNP together mean heart failure with fluid in the lungs. Missed tablets and salt set it off.']]},
+        {stage: 'Treat', kind: 'ask', topic: 'Act first', act: 1, q: 'What do you start first?', answer: 1, show: [['His heart', {view: 'apex', flow: 1}], ['His lungs', {sim: 'lungs', home: 'cardiogenic', view: 'left'}]],
+          after: [['Sitting up, on oxygen', {sim: 'lungs', home: 'cardiogenic', act: ['situp', 'nrb'], view: 'front'}], ['The diuretic', {walk: 8}], ['Where it works in the kidney', {sim: 'renal', home: 'cardiorenal', level: 'nephron', view: 'Loop of Henle'}], ['After the fluid is off', cut({tx: 0})], ['Before', cut()]], options: [
+          ['A liter of saline for the low blood pressure', 'He is overloaded with fluid, not short of it. More fluid goes straight to his lungs.', {sim: 'lungs', home: 'cardiogenic', act: 'fluids', view: 'front'}],
+          ['Sit him up, give oxygen and furosemide into the vein', 'Sitting up lowers the pressure in the lung vessels. Oxygen is given because his level is low. A loop diuretic into the vein is started promptly, at a dose at least as large as his usual daily tablets.'],
+          ['A high-dose nitroglycerin infusion', 'Drugs that widen the vessels help when the blood pressure is high. His is 96/68, so this could drop it further.', {sim: 'lungs', home: 'cardiogenic', act: 'ntg', view: 'front'}],
+          ['Lie him flat and give a sedative to calm him', 'Lying flat sends more blood to the lungs, and a sedative can stop his breathing effort.', {sim: 'lungs', home: 'cardiogenic', act: ['supine', 'sedate'], view: 'front'}]]},
+        {kind: 'ask', topic: 'Breathing support', act: 1, q: 'Ten minutes later he is still struggling on a face mask and his SpO₂ is 88%. What next?', answer: 0, show: [['Air and blood in his lungs', {sim: 'lungs', home: 'cardiogenic', vq: 1, view: 'front'}], ['Fluid in the air sacs', {sim: 'lungs', home: 'cardiogenic', walk: 1, pic: 1}]],
+          after: [['With the pressure mask', {sim: 'lungs', home: 'cardiogenic', act: ['situp', 'niv'], view: 'front'}], ['How it helps', {sim: 'lungs', home: 'cardiogenic', walk: 6, pic: 1}], ['Air and blood now', {sim: 'lungs', home: 'cardiogenic', act: ['situp', 'niv'], vq: 1, view: 'front'}]], options: [
+          ['A tight mask that pushes air in (CPAP or BiPAP)', 'Pressure from the mask holds the air sacs open, pushes fluid back and eases the work of breathing. It lowers the chance that he needs a breathing tube.'],
+          ['A breathing tube and ventilator right away', 'That is for patients who are exhausted, confused or failing on the mask. Try the pressure mask first.', {sim: 'lungs', home: 'cardiogenic', act: 'intubate', view: 'front'}],
+          ['Take the oxygen off so he does not rely on it', 'His oxygen level is low. Removing it would make things worse.'],
+          ['Wait an hour for the diuretic to work', 'The diuretic takes time. He needs help with breathing now.']]},
+        {kind: 'ask', topic: 'Not enough urine', act: 1, q: 'Two hours after the furosemide he has passed only 150 mL and is still wet. What do you do?', answer: 2, show: [['His kidneys', {sim: 'renal', home: 'cardiorenal', level: 'kidney', view: 'Cut face'}], ['Where each diuretic works', {sim: 'renal', home: 'cardiorenal', scene: 'nephron-drugs', step: 2}]],
+          after: [['The loop of Henle', {sim: 'renal', home: 'cardiorenal', level: 'nephron', view: 'Loop of Henle'}], ['A second diuretic works further on', {sim: 'renal', home: 'cardiorenal', scene: 'nephron-drugs', step: 3}], ['After the fluid is off', {tx: 0, view: 'front'}]], options: [
+          ['Stop the diuretic to protect his kidneys', 'His kidneys are congested, not dry. Taking the fluid off usually helps them.'],
+          ['Give fluid so that the kidneys make more urine', 'Fluid adds to the overload that is causing the problem.'],
+          ['Give a larger dose into the vein, and add a second diuretic if needed', 'When the first dose does too little, the dose is raised. If that is still not enough, a second diuretic that works on another part of the kidney tubule is added.'],
+          ['Change to furosemide tablets', 'A swollen gut absorbs tablets poorly. The vein is more reliable while he is this wet.']]},
+        {stage: 'Understand', kind: 'ask', topic: 'Drugs to avoid', q: 'His knee aches. Which painkiller should he not take?', answer: 0, show: [['His heart, cut across', {view: 'sax', flow: 1}], ['How the body reacts', {walk: 6}], ['His kidneys', {sim: 'renal', home: 'cardiorenal', level: 'lobule', view: 'Cortex and lobule'}]], options: [
+          ['Ibuprofen or naproxen', 'Anti-inflammatory painkillers make the kidneys hold salt and water and can injure them. They are a common cause of heart failure getting worse.'],
+          ['Acetaminophen', 'In usual doses it is the safer choice for his heart and kidneys.'],
+          ['An ice pack and rest', 'No drug, no risk.'],
+          ['A pain-relief gel on the knee, used sparingly', 'Little of a gel reaches the blood, so it is much safer than tablets.']]},
+        {kind: 'ask', topic: 'Home drugs', q: 'He takes a beta blocker at home. What do you do with it tonight?', answer: 3, show: [['The base of his heart', {view: 'base'}], ['The body answers as if it were bleeding', {scene: 'hf-neuro', step: 2}]], options: [
+          ['Stop it for good, because it weakens the pump', 'Over months a beta blocker makes the pump stronger and lowers the risk of death.'],
+          ['Double the dose to slow his heart rate', 'The dose is not started or raised while he is still full of fluid.'],
+          ['Swap it for diltiazem', 'Diltiazem and verapamil weaken the squeeze and are harmful when the pump is already weak.'],
+          ['Keep it going unless he shows signs of shock', 'Heart failure drugs he already takes are continued in the hospital whenever possible. A beta blocker is cut down or held only for shock, such as confusion, cold limbs and a falling blood pressure.']]},
+        {stage: 'Follow up', kind: 'ask', topic: 'Going home', q: 'By day five he has lost 12 pounds and breathes easily lying flat. What does he go home with?', answer: 1, show: [['His heart now', {tx: 0, view: 'left'}], ['How the ventricle changes shape', {scene: 'remodel', step: 3}], ['What to watch', {walk: 9}]], options: [
+          ['Furosemide alone, and a visit in three months', 'A diuretic eases symptoms but does not help him live longer. The first weeks after discharge are when most people come back.'],
+          ['All four drug classes, a daily weight and a visit within a week', 'Unless something rules one out, he should be on a drug from each of the four classes, started before he leaves. He weighs himself every morning, limits salt, and is seen within seven days.'],
+          ['His old tablets, with extra salt to raise his pressure', 'Salt brought him in. It holds water and refills the lungs.'],
+          ['Bed rest at home and as much fluid as he likes', 'Staying active helps. Free fluids and salt bring the swelling back.']]},
+      ]},
+
+    // ---------------------------------------------------------------- LUNGS 4: pulmonary embolism with right heart strain
+    flight: {
+      sim: '../lungs/?case=pe-submassive', home: 'pe-submassive', category: 'Lungs', module: 'Clot in the lung', name: 'Breathless after a long flight', slow: false,
+      diagnosis: 'Pulmonary embolism with strain on the right side of the heart', again: [['Step by step, start to finish', '../lungs/?case=pe-submassive']],
+      steps: [
+        {stage: 'Learn', kind: 'lesson', title: 'Where the clot comes from', text: ['Most clots that reach the lungs form in the deep veins of the leg. Blood clots more easily when it sits still, when a vein is injured, or when the blood itself is stickier than usual.', 'A piece breaks off, rides up the great vein to the right side of the heart, and is pumped into the lung arteries, where it jams.'],
+          clues: ['Sudden breathlessness', 'Sharp chest pain on breathing in', 'A fast heart rate', 'One swollen, tender calf', 'Recent surgery, a long journey, cancer, pregnancy or estrogen'],
+          show: [['The lung arteries, healthy', {cond: 'normal', view: 'hilumR'}], ['A clot forms in a leg vein', {scene: 'pe-organ', step: 0}], ['It breaks loose and travels', {scene: 'pe-organ', step: 1}], ['The right side of the heart', {sim: 'heart', home: 'pe', cond: 'normal', view: 'right'}]]},
+        {kind: 'lesson', title: 'Air without blood', text: ['Beyond the clot the lung still fills with air, but no blood arrives to pick up the oxygen. The rest of the lung has to carry all the flow.', 'The right ventricle is a thin-walled pump built for low pressure. A large clot makes it push against a blocked artery. It stretches, leaks troponin, and in the worst cases fails. Doctors grade a clot by how the patient and the right ventricle are coping, not by its size alone.'],
+          table: {head: ['Category', 'The patient', 'Usual care'], rows: [['A', 'No symptoms, found by chance', 'Often treated at home'], ['B', 'Symptoms, low severity score', 'Often home early'], ['C', 'Higher score, strained right ventricle or raised troponin', 'Hospital and close watch'], ['D', 'Brief low pressure or poor blood flow to the organs', 'Reopening the artery is considered'], ['E', 'Shock or cardiac arrest', 'Reopen the artery now']]},
+          show: [['Air and blood matching, healthy', {cond: 'normal', vq: 1, view: 'front'}], ['Air without blood', {scene: 'pe-organ', step: 2}], ['The right ventricle fails', {scene: 'pe-organ', step: 3}], ['A healthy right ventricle', {sim: 'heart', home: 'pe', cond: 'normal', view: 'sax', flow: 1}]]},
+        {kind: 'ask', topic: 'The path', q: 'A clot leaves a leg vein. What does it pass through on the way to the lung?', answer: 1, show: [['The heart from the right', {sim: 'heart', home: 'pe', cond: 'normal', view: 'right'}], ['Four chambers', {sim: 'heart', home: 'pe', cond: 'normal', view: '4ch', flow: 1}], ['The lung arteries', {cond: 'normal', view: 'hilumL'}]], options: [
+          ['The aorta and the left ventricle', 'Those carry red blood away from the lungs to the body.'],
+          ['The great vein, right atrium and right ventricle', 'Leg veins drain into the inferior vena cava, then the right atrium and right ventricle, which pumps the clot into the pulmonary artery.'],
+          ['The pulmonary veins and the left atrium', 'Those bring blood back from the lungs. A clot from the leg arrives before them.'],
+          ['The liver and the portal vein', 'The portal vein drains the gut, not the legs.']]},
+        {stage: 'Patient', kind: 'read', title: 'Meet the patient', show: {view: 'front', hide: 1, air: 1}, go: 'Go to the bedside',
+          text: ['A 63-year-old high school teacher flew home from an 11-hour trip three days ago. This morning he became breathless climbing one flight of stairs and has a sharp pain in the right side of his chest when he breathes in.', 'He is sitting up, breathing fast, and speaks in full sentences.'],
+          facts: [['Heart rate', '112'], ['Blood pressure', '132/84'], ['Breathing', '24 a minute'], ['SpO₂', '88% on room air']]},
+        {stage: 'Examine', kind: 'look', title: 'Examine him', text: ['Check whatever you want, in any order.'], done: 'You examined', go: 'Continue', items: [
+          {in: 'Look', n: 'Legs', key: 1, t: 'The left calf is swollen, warm and tender. It measures more than an inch larger than the right.', show: {view: 'below', hide: 1}},
+          {in: 'Look', n: 'Neck veins', t: 'A little fuller than normal.', show: {sim: 'heart', home: 'pe', cond: 'normal', view: 'right'}},
+          {in: 'Listen', n: 'Lungs', key: 1, t: 'Clear on both sides. Air is moving well everywhere, yet his oxygen is low.', show: {view: 'back', hide: 1, air: 1}},
+          {in: 'Listen', n: 'Heart', t: 'Fast and regular. The second heart sound is loud over the pulmonary valve.', show: {sim: 'heart', home: 'pe', cond: 'normal', view: 'front', listen: 'pulm'}},
+          {in: 'Tests', n: 'Chest X-ray', t: 'Nearly normal. A trace of fluid at the right base.', show: {walk: 4, pic: 1}},
+          {in: 'Tests', n: 'ECG', t: 'A fast regular rhythm with signs of strain on the right side of the heart.', show: {sim: 'heart', home: 'pe', ecg: 1}},
+          {in: 'Tests', n: 'Blood tests', t: 'Troponin is raised. Lactate and kidney function are normal.', show: {view: 'left', hide: 1}}]},
+        {stage: 'Tests', kind: 'ask', topic: 'Choose the test', q: 'A swollen calf, a heart rate over 100, and no better explanation: a clot is likely. Which test now?', answer: 2, show: {view: 'top', hide: 1, air: 1},
+          after: [['The clot in his lung arteries', {focus: 1}], ['The clot on the scan', {walk: 5, pic: 1}], ['What you find', {walk: 4}]], options: [
+          ['A D-dimer blood test, and a scan only if it is high', 'A normal D-dimer rules a clot out only when the chance is low or moderate. When a clot is likely, the result would not change the plan.'],
+          ['A repeat chest X-ray in six hours', 'An X-ray cannot show a clot in an artery.'],
+          ['A CT scan of the lung arteries with contrast', 'When a clot is likely, go straight to the scan that shows the arteries. It also shows the size of the right ventricle.'],
+          ['An exercise test on a treadmill', 'Exercise is unsafe until the cause of his low oxygen is known.']]},
+        {stage: 'Diagnose', kind: 'ask', topic: 'How severe', q: 'The scan shows a clot in the right pulmonary artery and an enlarged right ventricle. Troponin is raised. Blood pressure is normal. Where does he belong?', answer: 3, show: {focus: 1},
+          after: [['His lungs', {view: 'front'}], ['What went wrong', {walk: 1, pic: 1}], ['A right ventricle under strain', {sim: 'heart', home: 'pe', view: '4ch', flow: 1}], ['A healthy heart', {sim: 'heart', home: 'pe', cond: 'normal', view: '4ch', flow: 1}]], options: [
+          ['Home today on tablets', 'Going home early is for patients with a low severity score and a right ventricle that is coping. His is strained.'],
+          ['Not a clot after all, since the X-ray is normal', 'The X-ray is often normal in a lung clot. The CT scan has shown it.'],
+          ['In shock, needing a clot-dissolving drug this minute', 'Shock means a blood pressure that stays low. His is 132/84.'],
+          ['In the hospital on a monitor: his right heart is strained but coping', 'A higher severity score with both a strained right ventricle and a raised troponin puts him in category C. He needs a hospital bed, an anticoagulant and close watching for the first two to three days.']]},
+        {stage: 'Treat', kind: 'ask', topic: 'Act first', act: 1, q: 'What do you start?', answer: 0, show: [['His lungs', {view: 'front'}], ['Air and blood', {vq: 1, view: 'front'}]],
+          after: [['On treatment', {act: ['nc', 'lmwh'], focus: 1}], ['Oxygen', {walk: 6, pic: 1}], ['The anticoagulant', {walk: 7, pic: 1}], ['Before', {focus: 1}]], options: [
+          ['Oxygen, and low-molecular-weight heparin under the skin', 'Oxygen for his low level, and an anticoagulant without delay. Low-molecular-weight heparin is now preferred over a standard heparin infusion for most patients.'],
+          ['A clot-dissolving drug into the vein', 'While the blood pressure holds, clot-dissolving drugs cause more serious bleeding than they prevent harm. They are kept for patients who get worse.', {act: 'tpa', focus: 1}],
+          ['Two liters of fluid, run in fast', 'An overfilled right ventricle bulges into the left and the output falls further. Fluid, if any, is given in small amounts.', {act: 'fluids', view: 'front'}],
+          ['Aspirin, and a clinic visit next week', 'Aspirin is far too weak to treat a clot in the lung.']]},
+        {kind: 'ask', topic: 'How it works', q: 'Heparin does not dissolve the clot. What does it do?', answer: 1, show: [['On treatment', {act: ['nc', 'lmwh'], view: 'back'}], ['Air without blood', {scene: 'pe-organ', step: 2}]], options: [
+          ['It widens the lung arteries around the clot', 'Heparin has no effect on the width of the arteries.'],
+          ['It stops the clot growing while the body dissolves it', 'An anticoagulant blocks new clot from forming. The body’s own clot-dissolving system then clears the blockage over days to weeks.'],
+          ['It strengthens the squeeze of the right ventricle', 'It does not act on heart muscle.'],
+          ['It thins the blood so that it carries more oxygen', 'It changes clotting, not how much oxygen blood carries.']]},
+        {kind: 'ask', topic: 'Getting worse', act: 1, q: 'Four hours later he is gray and confused. His blood pressure is 82/50 and stays there. What now?', answer: 0, show: [['A clot this large', {cond: 'pe-massive', focus: 1}], ['The right ventricle fails', {scene: 'pe-organ', step: 3}]],
+          after: [['The clot-dissolving drug', {cond: 'pe-massive', act: 'tpa', focus: 1}], ['The right heart recovers', {sim: 'heart', home: 'pe', tx: 0, view: '4ch', flow: 1}], ['Before', {sim: 'heart', home: 'pe', view: '4ch', flow: 1}]], options: [
+          ['Call the clot team and reopen the artery', 'Low pressure that persists is shock, category E. The artery must be reopened, with a clot-dissolving drug into the vein or by removing the clot through a catheter or surgery. A team of specialists decides together, fast.'],
+          ['Two more liters of fluid and watch', 'Fluid will not move a clot, and it overfills a failing right ventricle.', {cond: 'pe-massive', act: 'fluids', view: 'front'}],
+          ['Repeat the CT scan in the morning', 'He may not live until the morning without treatment.'],
+          ['Change the heparin to tablets', 'Changing the anticoagulant does nothing for a blocked artery.']]},
+        {stage: 'Understand', kind: 'ask', topic: 'Explain', q: 'His chest sounds clear. Why is his oxygen low?', answer: 3, show: [['Air and blood in his lungs', {vq: 1, view: 'right'}], ['Oxygen and carbon dioxide', {walk: 2, pic: 1}], ['How the body reacts', {walk: 3, pic: 1}]], options: [
+          ['His air sacs are full of fluid', 'Fluid in the air sacs gives crackles. His lungs are clear.'],
+          ['His airways are narrowed by spasm', 'That would give wheeze and a long breath out.'],
+          ['He is breathing too slowly to take in enough air', 'He is breathing 24 times a minute.'],
+          ['Blood is forced through less lung, where air and blood no longer match', 'The blocked part gets air but no blood. All the blood is pushed through the remaining lung, too fast and to areas with too little air, so it leaves short of oxygen.']]},
+        {stage: 'Follow up', kind: 'ask', topic: 'Going home', q: 'He recovers and is ready to go home. What about his anticoagulant?', answer: 2, show: [['His lungs on treatment', {act: ['nc', 'lmwh', 'doac'], view: 'left'}], ['What to watch', {walk: 8, pic: 1}]], options: [
+          ['Stop it when the chest pain has gone', 'The clot takes weeks to clear. Stopping early invites another one.'],
+          ['Warfarin with weekly blood tests, as the first choice', 'Warfarin works, but the newer tablets cause less serious bleeding and need no routine blood tests.'],
+          ['A direct-acting tablet for at least three months, then a review', 'A direct oral anticoagulant such as apixaban or rivaroxaban is preferred. Everyone is treated for at least three months. Whether to go on depends on what caused the clot and on the bleeding risk.'],
+          ['Aspirin for life in place of an anticoagulant', 'Aspirin does not protect enough after a clot in the lung.']]},
+      ]},
+
+    // ---------------------------------------------------------------- KIDNEYS 4: a blocked bladder outlet injuring both kidneys
+    blocked: {
+      sim: '../renal/?case=bph', home: 'bph', category: 'Kidneys', module: 'Blocked bladder', name: 'No urine since last night',
+      diagnosis: 'Urinary retention from an enlarged prostate, with kidney injury from back pressure', again: [['Step by step, start to finish', '../renal/?case=bph']],
+      steps: [
+        {stage: 'Learn', kind: 'lesson', title: 'The way out', text: ['Urine made in the kidneys runs down the two ureters into the bladder. The bladder is a muscle bag that stores it at low pressure, then squeezes it out through the urethra.', 'In men the urethra passes straight through the prostate. The prostate grows with age and can squeeze the urethra like a hand around a hose.'],
+          clues: ['A weak stream that stops and starts', 'Getting up at night to pass urine', 'A feeling of not emptying', 'Then, suddenly, no urine and severe pain low in the belly'],
+          show: [['Bladder and prostate, healthy', {level: 'bladder', view: 'Side', hide: 1}], ['Kidneys to bladder', {level: 'body', view: 'Front', hide: 1}], ['Inside the bladder', {level: 'bladder', view: 'Inside (trigone)', hide: 1}], ['What goes wrong', {walk: 1, pic: 1}]]},
+        {kind: 'lesson', title: 'Pressure travels backward', text: ['When the outlet is blocked the bladder overfills. Pressure then rises up both ureters and the kidneys swell with urine they cannot get rid of.', 'Filtering needs the pressure in the blood to be higher than the pressure in the tubule. When the tubule is full and tight, filtering stops and waste builds up in the blood. If the block is relieved within days, most of the function returns.'],
+          table: {head: ['Kidney injury from', 'Example', 'Quick clue'], rows: [['Too little blood flow', 'Vomiting, bleeding', 'Dry patient, concentrated urine'], ['Damage inside the kidney', 'Toxic drugs, long shock', 'Muddy brown casts in the urine'], ['A block after the kidney', 'Prostate, stones, tumors', 'A full bladder or swollen kidneys on a scan']]},
+          show: [['A swollen kidney, cut open', {level: 'kidney', view: 'Cut face'}], ['Where filtering happens', {level: 'nephron', view: 'Glomerulus'}], ['Where it shows up', {walk: 2, pic: 1}], ['A healthy kidney', {level: 'kidney', view: 'Cut face', hide: 1}]]},
+        {kind: 'ask', topic: 'Anatomy', q: 'Which structure does the prostate wrap around?', answer: 3, show: [['The outlet, healthy', {level: 'bladder', view: 'Outlet and prostate', hide: 1}], ['From the side', {level: 'bladder', view: 'Side', hide: 1}]], options: [
+          ['The ureter, where it enters the bladder', 'The ureters enter at the back of the bladder, above the prostate.'],
+          ['The renal artery, at the kidney', 'The prostate lies in the pelvis, far below the kidneys.'],
+          ['The rectum, behind the bladder', 'The rectum lies behind the prostate, which is why a finger in the rectum can feel it.'],
+          ['The urethra, just below the bladder', 'The first inch of the urethra runs through the middle of the prostate. Growth of the gland narrows it.']]},
+        {stage: 'Patient', kind: 'read', title: 'Meet the patient', show: {level: 'body', view: 'Front', hide: 1}, go: 'Go to the bedside',
+          text: ['A 78-year-old retired accountant has passed no urine for 14 hours and has severe pain low in his belly. For a year his stream has been weak and he gets up three times a night.', 'He took diphenhydramine for sleep on the last two nights. He cannot sit still.'],
+          facts: [['Heart rate', '98'], ['Blood pressure', '164/92'], ['Temperature', '98.4 °F'], ['Last passed urine', '14 hours ago']]},
+        {stage: 'Examine', kind: 'look', title: 'Examine him', text: ['Check whatever you want, in any order.'], done: 'You examined', go: 'Continue', items: [
+          {in: 'Feel', n: 'Lower belly', key: 1, t: 'A smooth, tender swelling rises from the pelvis to the navel. It sounds dull when tapped, and pressing on it makes him want to pass urine.', show: {level: 'body', view: 'Pelvis'}},
+          {in: 'Feel', n: 'Flanks', t: 'A dull ache on both sides when the back is tapped over the kidneys.', show: {level: 'body', view: 'Back'}},
+          {in: 'Feel', n: 'Prostate', t: 'Examined with a gloved finger: large, smooth and rubbery, with no hard lumps and no tenderness.', show: {level: 'bladder', view: 'Outlet and prostate'}},
+          {in: 'Ask', n: 'Medicines', key: 1, t: 'Diphenhydramine weakens the squeeze of the bladder muscle. In a man with a large prostate, that can be enough to stop the flow completely.', show: {level: 'bladder', view: 'Inside (trigone)'}},
+          {in: 'Tests', n: 'Blood tests', key: 1, t: 'Creatinine 2.8 mg/dL (it was 1.0 three months ago). Potassium 5.6 mEq/L. Bicarbonate 20 mEq/L.', show: {level: 'kidney', view: 'Hilum', labs: 1}},
+          {in: 'Tests', n: 'Temperature and white cells', t: 'Both normal. There is no sign of infection.', show: {level: 'body', view: 'Right flank'}}]},
+        {stage: 'Tests', kind: 'ask', topic: 'First test', q: 'Which test comes first?', answer: 0, show: {level: 'body', view: 'From behind (surgeon)', hide: 1},
+          after: [['His bladder', {level: 'bladder', view: 'Side'}], ['The bladder scan', {walk: 5, pic: 1}], ['What you find', {walk: 3, pic: 1}], ['Tests that confirm it', {walk: 4, pic: 1}]], options: [
+          ['A bladder scan at the bedside', 'A handheld ultrasound measures the urine in the bladder in seconds, with no needle and no radiation. His shows 1.4 liters. An ultrasound of the kidneys then shows both swollen.'],
+          ['A CT scan with contrast dye', 'It takes longer, and contrast dye is best avoided when the creatinine is already 2.8.'],
+          ['A urine culture, with results in two days', 'He cannot pass urine, and waiting two days would cost him his kidneys.'],
+          ['A kidney biopsy', 'A biopsy looks for disease inside the kidney. His problem is below it.']]},
+        {stage: 'Diagnose', kind: 'ask', topic: 'Recognize', q: 'The scan shows 1.4 liters in the bladder. Why are his kidneys failing?', answer: 2, show: {level: 'body', view: 'Kidneys'},
+          after: [['His kidneys, cut open', {level: 'kidney', view: 'Cut face'}], ['What goes wrong', {walk: 1, pic: 1}], ['His bladder and prostate', {level: 'bladder', view: 'Outlet and prostate'}], ['A healthy kidney', {level: 'kidney', view: 'Cut face', hide: 1}]], options: [
+          ['He is dehydrated from not drinking', 'A dry patient has a small bladder. His holds 1.4 liters.'],
+          ['Diphenhydramine has poisoned the kidney tubules', 'The drug acts on the bladder muscle. It does not damage the kidney itself.'],
+          ['Back pressure from the blocked bladder has stopped the filtering', 'Urine cannot leave, so pressure rises through the ureters into both kidneys and filtering stops. This is kidney injury from a block below the kidney.'],
+          ['An infection has spread up to both kidneys', 'He has no fever and a normal white cell count.']]},
+        {stage: 'Treat', kind: 'ask', topic: 'Act first', act: 1, q: 'What do you do now?', answer: 1, show: [['Inside his bladder', {level: 'bladder', view: 'Inside (trigone)'}], ['His kidneys', {level: 'body', view: 'Kidneys'}]],
+          after: {proc: 'foley', n: 7, then: [['After the catheter', {act: ['bscan', 'foley'], level: 'bladder', view: 'Side'}], ['Before', {level: 'bladder', view: 'Side'}], ['How it helps', {walk: 6, pic: 1}]]}, options: [
+          ['Furosemide into the vein to get the urine flowing', 'A diuretic makes more urine. It cannot open a blocked outlet, and the bladder only fills further.', {act: 'furo', level: 'bladder', view: 'Side'}],
+          ['Pass a catheter through the urethra and drain the bladder', 'Draining the bladder takes the pressure off both kidneys at once and stops the pain. It is done with sterile technique, plenty of numbing gel, and no force.'],
+          ['A liter of fluid into the vein for the kidneys', 'His kidneys are not short of fluid. More fluid means more urine with nowhere to go.', {act: 'lr', level: 'bladder', view: 'Side'}],
+          ['Start tamsulosin and send him home to wait', 'Tamsulosin takes days to help. His bladder and kidneys need relief now.']]},
+        {kind: 'ask', topic: 'A difficult catheter', q: 'The catheter stops at the prostate and will not pass. What do you do?', answer: 2, show: [['The outlet and prostate', {act: 'bscan', level: 'bladder', view: 'Outlet and prostate'}], ['A curved tip rides over the prostate', {cut: 'coude', step: 4}]], options: [
+          ['Push harder until it goes through', 'Force tears the urethra and makes a false passage that bleeds and scars.'],
+          ['Inflate the balloon where it is', 'A balloon inflated inside the urethra can rupture it.'],
+          ['Stop, then try a curved-tip catheter or call urology', 'Never force a catheter. A curved (coudé) tip often rides up over a large prostate. If that fails, a urologist can place one, or a tube can go into the bladder through the skin above the pubic bone.'],
+          ['Give up and treat with a diuretic', 'The block still has to be relieved. A diuretic adds urine to a bladder that cannot empty.']]},
+        {kind: 'ask', topic: 'Draining', q: 'Urine pours out. Should you clamp the catheter every 500 mL to drain the bladder slowly?', answer: 3, show: [['The bladder emptying', {act: ['bscan', 'foley'], level: 'bladder', view: 'Inside (trigone)'}], ['How it helps', {walk: 6, pic: 1}]], options: [
+          ['Yes, fast emptying makes the blood pressure collapse', 'A fall in blood pressure is uncommon, and slow drainage has not been shown to prevent it.'],
+          ['Yes, to stop the bladder wall from bleeding', 'Some blood in the urine is common after a very full bladder is drained, whether it is done fast or slowly.'],
+          ['No, take the catheter out once 500 mL has drained', 'Removing it now would let the bladder refill and block again.'],
+          ['No, let it drain fully and record the amount', 'Clamping has not been shown to prevent bleeding or low blood pressure. Complete drainage relieves the kidneys sooner. Write down the volume.']]},
+        {stage: 'Understand', kind: 'ask', topic: 'After the block', q: 'Over the next four hours he passes 250 mL of urine an hour. What is happening, and what do you do?', answer: 0, show: [['His kidneys, pressure off', {act: ['bscan', 'foley'], mins: 120, level: 'kidney', view: 'Cut face', labs: 1}], ['The collecting duct', {level: 'nephron', view: 'Collecting duct'}], ['What to watch afterward', {walk: 9, pic: 1}]], options: [
+          ['The kidneys are shedding stored salt and water: watch him closely', 'After a block is relieved the kidneys pour out the salt, water and waste they were holding. More than 200 mL an hour for two hours needs a close watch on urine output, blood pressure, weight, sodium and potassium. Fluid is replaced only in part, and only if it goes on.'],
+          ['The catheter is damaging the bladder: take it out', 'Large volumes of clear urine come from the kidneys, not from the bladder wall.'],
+          ['He has developed diabetes: start insulin', 'A glucose check is reasonable, but the timing right after relief of a block points to the kidneys.'],
+          ['Replace every milliliter he passes with saline', 'Matching the output in full keeps the diuresis going. If fluid is needed, about half is replaced.']]},
+        {stage: 'Follow up', kind: 'ask', topic: 'Going home', q: 'Two days later his creatinine is 1.4 and falling. What is the plan?', answer: 1, show: [['On treatment', {act: ['bscan', 'foley', 'bmp', 'tamsulosin'], level: 'body', view: 'Pelvis'}], ['How tamsulosin helps', {walk: 8, pic: 1}], ['His prostate', {level: 'bladder', view: 'Outlet and prostate'}]], options: [
+          ['Take the catheter out today and restart diphenhydramine for sleep', 'The drug that tipped him into retention must be stopped for good.'],
+          ['Tamsulosin, a trial without the catheter after a few days, and no diphenhydramine', 'An alpha blocker relaxes the muscle at the bladder outlet. Given for at least three days before the catheter comes out, it makes success more likely. He sees a urologist, and avoids medicines that weaken the bladder.'],
+          ['Keep the catheter in for good', 'Every catheter day adds infection risk. Most men can pass urine again once the prostate is treated.'],
+          ['No follow-up is needed once the urine flows', 'The prostate is still large. Without treatment, another episode is likely.']]},
+      ]},
   };
 })();

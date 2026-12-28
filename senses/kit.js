@@ -84,19 +84,22 @@ float tn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); re
 float tf(vec3 p){ return tn(p) * .55 + tn(p * 2.3 + 7.) * .3 + tn(p * 5.1 + 3.) * .15; }
 vec3 tbump(vec3 sp, vec3 n, float h){ vec3 sx = dFdx(sp), sy = dFdy(sp), r1 = cross(sy, n), r2 = cross(n, sx); float det = dot(sx, r1); vec3 g = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2); return normalize(abs(det) * n - g); }`;
 export function tissue(c, o = {}) {
-  const {mot = .22, tint = '#7a2a22', scale = 1, bump = .35, sss = '#000000', ao = false, fib = null, hook = null, p0 = false, ...rest} = o, m = mat(c, rest);
-  const U = m.userData.U = {uTS: {value: scale}, uTM: {value: mot}, uTT: {value: col(tint)}, uTB: {value: bump}, uTR: {value: col(sss)}, uTF: {value: V(...(fib || [0, 0, 0]))}, ...(hook ? hook.uniforms : {})}; m.defines = {...m.defines, ...(ao ? {TAO: 1} : {}), ...(fib ? {TFIB: 1} : {})};
+  const {mot = .22, tint = '#7a2a22', scale = 1, bump = .35, sss = '#000000', ao = false, fib = null, hook = null, p0 = false, det = null, detS = 1, detK = .5, detB = 1, ...rest} = o, m = mat(c, rest);
+  const U = m.userData.U = {uTS: {value: scale}, uTM: {value: mot}, uTT: {value: col(tint)}, uTB: {value: bump}, uTR: {value: col(sss)}, uTF: {value: V(...(fib || [0, 0, 0]))}, ...(det ? {uDet: {value: det}, uDS: {value: detS}, uDK: {value: detK}, uDB: {value: detB}} : {}), ...(hook ? hook.uniforms : {})}; if (det) m.defines = {...m.defines, TDET: 1}; m.defines = {...m.defines, ...(ao ? {TAO: 1} : {}), ...(fib ? {TFIB: 1} : {})};
   m.onBeforeCompile = s => { Object.assign(s.uniforms, U);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vTP;\n#ifdef TAO\nattribute float ao; varying float vAo;\n#endif\n#ifdef TP0\nattribute vec3 p0;\n#endif' + (hook && hook.vpars || '')).replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef TP0\nvTP = p0;\n#else\nvTP = position;\n#endif\n#ifdef TAO\nvAo = ao;\n#endif' + (hook && hook.vert || ''));
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vTP; uniform float uTS, uTM, uTB; uniform vec3 uTT, uTR, uTF;\n#ifdef TAO\nvarying float vAo;\n#endif\n' + TN + (hook ? hook.pars : ''))
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vTP;\n#ifdef TDET\nvarying vec3 vTN;\n#endif\n#ifdef TAO\nattribute float ao; varying float vAo;\n#endif\n#ifdef TP0\nattribute vec3 p0;\n#endif' + (hook && hook.vpars || '')).replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef TP0\nvTP = p0;\n#else\nvTP = position;\n#endif\n#ifdef TAO\nvAo = ao;\n#endif\n#ifdef TDET\nvTN = normal;\n#endif\n' + (hook && hook.vert || ''));
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vTP; uniform float uTS, uTM, uTB; uniform vec3 uTT, uTR, uTF;\n#ifdef TDET\nvarying vec3 vTN; uniform sampler2D uDet; uniform float uDS, uDK, uDB;\n#endif\n#ifdef TAO\nvarying float vAo;\n#endif\n#ifdef TDET\n#define uDBv uDB\n#else\n#define uDBv 0.\n#endif\n' + TN + (hook ? hook.pars : ''))
       .replace('#include <color_fragment>', `#include <color_fragment>
-  float tH = tf(vTP * uTS);
+  float tH = tf(vTP * uTS); float tD = 0., tDb = 0.; float tFw = length(fwidth(vTP * uTS));
+  #ifdef TDET
+  { vec3 w = abs(vTN); w *= w; w /= (w.x + w.y + w.z + 1e-5); vec3 q = vTP * uDS; tD = texture2D(uDet, q.zy).r * w.x + texture2D(uDet, q.xz).r * w.y + texture2D(uDet, q.xy).r * w.z - .5; diffuseColor.rgb *= 1. + tD * uDK; tDb = tD * smoothstep(.3, 1.2, length(fwidth(q)) * 512.); }
+  #endif
   #ifdef TFIB
   { vec3 q = vTP * uTS; float along = dot(q, uTF); vec3 ac = q - uTF * along; float f = tn(ac * 9. + along * .25); tH = mix(tH, f, .7); }
   #endif
   diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * uTT * 1.6, smoothstep(.32, .72, tH) * uTM);
   ${hook ? hook.color : ''}`)
-      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n  if (uTB > 0.) normal = tbump(-vViewPosition, normal, (tH + tn(vTP * uTS * 9.) * .35) * uTB * .25);')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n  if (uTB > 0.) normal = tbump(-vViewPosition, normal, (tH * (1. - smoothstep(.012, .05, tFw)) + tn(vTP * uTS * 9.) * .35 * (1. - smoothstep(.004, .015, tFw))) * uTB * .25 + tDb * uDBv);')
       .replace('#include <aomap_fragment>', `#include <aomap_fragment>
   float tA = 1.;
   #ifdef TAO
@@ -108,7 +111,7 @@ export function tissue(c, o = {}) {
   clearcoatSpecularDirect *= tA; clearcoatSpecularIndirect *= tA * tA;
   #endif`);
   };
-  m.customProgramCacheKey = () => 'tis' + (ao ? 1 : 0) + (fib ? 1 : 0) + (o.p0 ? 1 : 0) + (hook ? hook.key : ''); if (p0) m.defines.TP0 = 1; return m;
+  m.customProgramCacheKey = () => 'tis' + (det ? 'd' : '') + (ao ? 1 : 0) + (fib ? 1 : 0) + (o.p0 ? 1 : 0) + (hook ? hook.key : ''); if (p0) m.defines.TP0 = 1; return m;
 }
 export const mesh = (g, m, n) => { const o = new THREE.Mesh(g, m); if (n) o.userData.name = n; return o; };
 // critically damped follower, for motion that settles without a jerk
@@ -120,9 +123,24 @@ export const FACEP = `    float lw = 1. - pow(ax / 2.75, 2.), ly = p.y + 5.05 + 
     float by = 2.95 + .38 * sin(clamp((ax - .9) / 4.3, 0., 1.) * 3.1416) - .1 * max(0., ax - 3.6), bw = .34 * smoothstep(.8, 1.5, ax) * (1. - smoothstep(4.4, 5.3, ax)); float brow = (1. - smoothstep(bw * .5, bw, abs(p.y - by))) * step(.001, bw) * step(1.5, p.z) * smoothstep(.3, .55, tn(vec3(p.x * 16. + p.y * 9., p.y * 4., p.z * 3.)));
     diffuseColor.rgb = mix(diffuseColor.rgb, HAIRC * (.55 + .9 * tn(vec3(p.x * 9., p.y * 2.2, p.z * 9.))), brow * .9);
 `;
+// A picture from senses/tex/ (real photographs prepared as textures). Returns at once; the picture arrives a moment later.
+const TEX = {};
+export function tex(name, o = {}) { const k = name + (o.srgb ? 's' : ''); if (TEX[k]) return TEX[k]; const t = TEX[k] = new THREE.TextureLoader().load(new URL('./tex/' + name + '?v=1', import.meta.url).href); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (o.srgb) t.colorSpace = THREE.SRGBColorSpace; return t; }
+// A texture from an image that is already loaded, so the first frame is never black.
+export function texI(im, srgb = true) { const t = new THREE.Texture(im); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; }
+export const img = name => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = new URL('./tex/' + name + '?v=1', import.meta.url).href; });
+// Recompute normals and then soften them over neighboring vertices: scanned skin is dense and slightly noisy, and raw
+// normals sparkle under side light.
+export function smoothN(g, it = 3) {
+  g.computeVertexNormals(); const N = g.attributes.normal, n = N.count, ix = g.index && g.index.array; if (!ix) return; let A = g.userData.adj;
+  if (!A) { const c = new Uint32Array(n + 1); for (let i = 0; i < ix.length; i++) c[ix[i] + 1] += 2; for (let i = 0; i < n; i++) c[i + 1] += c[i]; const f = c.slice(0, n), L = new Uint32Array(ix.length * 2); for (let i = 0; i < ix.length; i += 3) for (let j = 0; j < 3; j++) { const a = ix[i + j]; L[f[a]++] = ix[i + (j + 1) % 3]; L[f[a]++] = ix[i + (j + 2) % 3]; } A = g.userData.adj = {c, L}; }
+  let a = N.array, b = new Float32Array(a.length); const {c, L} = A;
+  for (let k = 0; k < it; k++) { for (let i = 0; i < n; i++) { let x = a[i * 3] * 2, y = a[i * 3 + 1] * 2, z = a[i * 3 + 2] * 2; for (let j = c[i]; j < c[i + 1]; j++) { const q = L[j] * 3; x += a[q]; y += a[q + 1]; z += a[q + 2]; } const l = Math.hypot(x, y, z) || 1; b[i * 3] = x / l; b[i * 3 + 1] = y / l; b[i * 3 + 2] = z / l; } const t = a; a = b; b = t; }
+  if (a !== N.array) N.array.set(a); N.needsUpdate = true;
+}
 export function skinM(c, o = {}) {
   const S = Array.from({length: 6}, () => new THREE.Vector4(0, 0, 0, 1)), K = Array.from({length: 6}, () => new THREE.Vector4(1, 0, 0, 0)), {head: hd = 0, ...rest} = o, uHd = {value: new THREE.Vector4(.1, .065, .045, hd ? 1 : 0)};
-  const m = tissue(c, {mot: .14, tint: '#b0604f', scale: .9, bump: .22, sss: '#55180e', roughness: .6, clearcoat: .06, ao: true, ...rest, hook: {key: 'sk' + hd, uniforms: {uSp: {value: S}, uSk: {value: K}, uHd}, pars: 'uniform vec4 uSp[6], uSk[6], uHd;\n#define HAIRC uHd.rgb\n', color: `${hd ? `{ vec3 p = vTP; float ax = abs(p.x);
+  const m = tissue(c, {mot: .14, tint: '#b0604f', scale: .9, bump: .12, sss: '#55180e', roughness: .6, clearcoat: .06, ao: true, det: tex('skin.jpg'), detS: .55, detK: .5, detB: 0, ...rest, hook: {key: 'sk' + hd, uniforms: {uSp: {value: S}, uSk: {value: K}, uHd}, pars: 'uniform vec4 uSp[6], uSk[6], uHd;\n#define HAIRC uHd.rgb\n', color: `${hd ? `{ vec3 p = vTP; float ax = abs(p.x);
 ${FACEP}
     float hl = 8.4 - smoothstep(4.6, 1.2, p.z) * 4.4 - smoothstep(-3., -10., p.z) * 6.5 + (tn(p * 1.6) - .5) * .5; float ear = 1. - smoothstep(1.6, 2.6, distance(p, vec3(-7.6 * sign(p.x) * -1., 1.2, -1.4)) * .55); float hair = smoothstep(hl, hl + .5, p.y) * (1. - ear) * uHd.w;
     vec3 hc = uHd.rgb * (.55 + .9 * tn(vec3(p.x * 9., p.y * 2.2, p.z * 9.))); diffuseColor.rgb = mix(diffuseColor.rgb, hc, hair * .94); }` : ''}
@@ -141,6 +159,6 @@ export function eyeball(r = 1.3, iris = '#5d4630') {
 // Returns the group, the skin material and the geometry (a private copy with `own`, for models that reshape it).
 export const EYE = [[-3.06, 1.0, 1.6], [3.06, 1.0, 1.6]];
 export async function head(o = {}) {
-  const P = await pack('face', o.onP), geo = o.own ? P.face.clone() : P.face, m = skinM(o.skin || '#c99a7a', {head: 1, ...(o.mat || {})}), g = new THREE.Group(), sk = mesh(geo, m, 'Skin'); g.add(sk);
+  const P = await pack('face', o.onP), geo = o.own ? P.face.clone() : P.face, m = skinM(o.skin || '#c99a7a', {head: 1, ...(o.mat || {})}), g = new THREE.Group(), sk = mesh(geo, m, 'Skin'); g.add(sk); if (!geo.userData.adj) smoothN(geo);
   const eyes = EYE.map((c, i) => { const e = eyeball(1.29, o.iris); e.position.set(...c); e.userData.name = i ? 'Left eye' : 'Right eye'; g.add(e); return e; }); return {g, m, geo, sk, eyes, P};
 }
