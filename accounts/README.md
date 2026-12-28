@@ -9,16 +9,18 @@ page and sign-in instead of Cloudflare Access.
   `src/index.js` adds `sync.js` to each simulator page, so the simulators need no changes. What is saved: `SAVED` in both files.
 - Organizations (institutions) have a name, seats and a last day of access, all set on the people page. `ended()` in
   `src/index.js` keeps their people out after that day; nothing is erased. Only an empty organization can be removed.
-- Classes (`src/classes.js`, pages `classes`, `quiz`, `results`, `builder` in `../welcome/`, shared `cls.js` and `class.css`):
-  an organization is one class. An instructor (set on the people page; admins count for every organization) builds modules for
-  it: ordered steps that open a case with questions, a simulator, one simulator case, or a quiz of 10, 20 or 30 questions from a
-  simulator's `qx.js`. Everyone in the organization sees its modules on the Classes page.
+- Classes (`src/classes.js`, pages `classes`, `students`, `quiz`, `results`, `builder` in `../welcome/`, shared `cls.js` and `class.css`):
+  an organization has any number of classes (table `classgroup`), and a student can be in several. Its instructors (set on the
+  people page; admins count for every organization) make the classes, and all of them see all of them. They build modules: ordered steps that open a case with questions, a simulator, one simulator case, or a quiz of 10, 20 or 30 questions from a
+  simulator's `qx.js`. A module is assigned to everyone (`module.toAll`), or to classes and
+  single students (table `assigned`); students see only what is assigned to them. On the Classes page students get their
+  modules, and staff get `teach.js`: who each module is for and how a class is doing.
   - A step opens with `work=<module>.<step>` in its address. For simulator and case pages `src/index.js` then adds
     `../welcome/track.js`, which counts time in use (pauses after 2 idle minutes) and reports it to `POST /api/step`.
     `../institution/case.js` and `quiz.js` call `ANATOMY_STEP.done()` with the score and the first answer to each question.
-    Only the first finish of a step is kept. With `preview=1` ("Preview as a learner") nothing is sent.
+    Only the first finish of a step is kept. With `preview=1` ("Preview as a student") nothing is sent.
   - Suggested modules (`../welcome/suggest.js`): ready-made modules for all 14 body systems, added from the Build modules page as
-    they are or after changes. They are copied into the class, so later edits to that file do not touch modules already added.
+    they are or after changes. They are copied into the organization, so later edits to that file do not touch modules already added.
   - Only work done through a module is recorded. Instructors never see practice outside modules. This is written in
     `../privacy.html`; keep the two in step.
   - Quizzes are scored in the browser (the questions are in the page), so they suit practice and coursework, not graded exams.

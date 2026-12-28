@@ -1,18 +1,20 @@
 // For instructors: how a class is doing on one module, a report for each step, a spreadsheet, and email buttons.
 (async () => {
-  const { $, el, call, kind, time, when, pct, tabs, fail } = window.CLS;
+  const { $, el, call, kind, time, when, pct, tabs, fail, person, table } = window.CLS;
   const P = new URLSearchParams(location.search);
   const R = await call('GET', 'results?' + new URLSearchParams({ org: P.get('org') || '', module: P.get('module') || '' }));
   if (R.error) return fail(R.error);
   tabs('results', R.admin ? R.org : null);
-  const link = o => 'results?' + new URLSearchParams({ ...(R.admin ? { org: R.org } : {}), ...o });
+  const cls = (R.classes || []).find(c => c.id === P.get('class'));
+  const link = o => 'results?' + new URLSearchParams({ ...(R.admin ? { org: R.org } : {}), ...(cls ? { class: cls.id } : {}), ...o });
   const body = $('#body'), M = R.module;
 
   // choosing the class (admins) and the module
   const picks = $('#picks'), choose = (id, label, list, now, go) => { const s = el('select', { id, on: { change: () => { location.href = go(s.value); } } }, ...list.map(([v, t]) => el('option', { value: v, selected: v === now }, t))); picks.append(el('label', { for: id }, label), s); picks.hidden = false; };
-  if (R.orgs.length > 1) choose('org', 'Class', R.orgs.map(o => [o.id, o.name]), R.org, v => 'results?org=' + encodeURIComponent(v));
+  if (R.orgs.length > 1) choose('org', 'Organization', R.orgs.map(o => [o.id, o.name]), R.org, v => 'results?org=' + encodeURIComponent(v));
   if (R.modules.length > 1) choose('mod', 'Module', R.modules.map(m => [m.id, `${m.category}: ${m.name}`]), M.id, v => link({ module: v }));
-  if (!M) { body.append(el('div', { class: 'card' }, el('h2', {}, 'No modules yet'), el('p', {}, 'Results appear here once this class has a module and people start on it.'), el('div', { class: 'row' }, el('a', { class: 'go', href: 'builder' + (R.admin ? '?org=' + encodeURIComponent(R.org) : '') }, 'Build a module')))); return; }
+  if (M && R.classes.length) choose('cls', 'Class', [['', 'Everyone it is assigned to'], ...R.classes.map(c => [c.id, c.name])], cls ? cls.id : '', v => link({ module: M.id, class: v }));
+  if (!M) { body.append(el('div', { class: 'card' }, el('h2', {}, 'No modules yet'), el('p', {}, 'Results appear here once a module is assigned and students start on it.'), el('div', { class: 'row' }, el('a', { class: 'go', href: 'builder' + (R.admin ? '?org=' + encodeURIComponent(R.org) : '') }, 'Build a module')))); return; }
 
   // the questions behind the answers: the cases, and each simulator's question bank
   const banks = {};
@@ -30,7 +32,7 @@
   };
   const question = (s, key) => s.kind === 'case' ? { text: asks(s)[key].q, options: asks(s)[key].options.map(o => o[0]), best: asks(s)[key].answer } : { text: banks[s.ref][key][1], options: banks[s.ref][key][2], best: 0 };
 
-  const people = R.people, steps = M.steps, n = people.length;
+  const people = R.people.filter(p => !cls || cls.people.includes(p.id)), steps = M.steps, n = people.length;
   const fin = (p, s) => !!p.work[s.id]?.finishedAt, count = p => steps.filter(s => fin(p, s)).length, all = p => steps.length > 0 && count(p) === steps.length;
   const spent = p => steps.reduce((a, s) => a + (p.work[s.id]?.seconds || 0), 0);
   const quizOf = set => set === 'first' ? steps.find(s => s.set === 'first') : [...steps].reverse().find(s => s.set === 'last');
@@ -44,10 +46,6 @@
     return t; };
   const add = (into, t) => { for (const [k, [r, a]] of t) { const x = into.get(k) || [0, 0]; x[0] += r; x[1] += a; into.set(k, x); } return into; };
   const lowest = t => [...t].map(([k, [r, a]]) => [k, pct(r, a)]).sort((a, b) => a[1] - b[1]);
-  const mail = p => el('a', { class: 'mail', href: 'mailto:' + p.email, 'aria-label': 'Email ' + p.email }, p.email);
-  const learner = p => p.name || p.studentId ? el('div', { class: 'person' }, p.name && el('b', {}, p.name), p.studentId && el('small', { class: 'muted' }, 'ID ' + p.studentId), mail(p)) : mail(p);
-  const table = (heads, rows) => el('div', { class: 'scroll' }, el('table', { class: 'tbl' }, el('thead', {}, el('tr', {}, ...heads.map(h => el('th', { scope: 'col' }, h)))),
-    el('tbody', {}, ...rows.map(r => el('tr', {}, ...r.map((c, i) => el('td', { 'data-h': heads[i], class: c?.low ? 'low' : null }, c?.low ?? c)))))));
   const bars = list => el('div', { class: 'bars' }, ...list.map(([name, v]) => { const i = el('i', { class: v < 60 ? 'low' : null }); i.style.width = v + '%'; return el('div', { class: 'barrow' }, el('div', {}, el('span', {}, name), el('b', {}, v + '%')), el('div', { class: 'track', 'aria-hidden': 'true' }, i)); }));
   const none = t => el('p', { class: 'muted' }, t);
 
@@ -57,7 +55,7 @@
   // ---------- the whole module ----------
   $('#h1').textContent = M.name;
   const done = people.filter(all), both = people.filter(p => score(p, q1) !== null && score(p, q2) !== null);
-  let lead = n ? `${done.length} of ${n} ${n === 1 ? 'has' : 'have'} finished the module.` : 'Nobody is in this class yet.';
+  let lead = n ? `${done.length} of ${n} ${n === 1 ? 'has' : 'have'} finished the module.` : cls ? 'This module is not assigned to anyone in this class.' : 'This module is not assigned to anyone yet.';
   if (both.length) { const a = mean(both.map(p => score(p, q1))), b = mean(both.map(p => score(p, q2))); const whom = both.length === 1 ? 'the 1 person who took both quizzes' : `the ${both.length} who took both quizzes`;
     lead += b > a ? ` Scores rose from ${a}% to ${b}% for ${whom}.` : b < a ? ` Scores fell from ${a}% to ${b}% for ${whom}.` : ` Scores stayed at ${a}% for ${whom}.`; }
   const todo = people.filter(p => !all(p));
@@ -71,16 +69,16 @@
       el('section', { class: 'card' }, el('h2', {}, 'What to teach again'), classTopics.length ? [bars(classTopics.slice(0, 6)), none('First answers that were right, lowest first.')] : none('Topics appear once someone answers questions in a case or quiz.')),
       el('section', { class: 'card' }, el('h2', {}, 'Time on each step'), steps.length ? el('ol', { class: 'list' }, ...steps.map(s => { const ws = people.map(p => p.work[s.id]).filter(Boolean);
         return el('li', {}, el('a', { href: link({ module: M.id, step: s.id }) }, el('b', {}, s.name), el('small', {}, ws.length ? `${ws.filter(w => w.finishedAt).length} of ${n} finished, middle time ${time(median(ws.map(w => w.seconds))).toLowerCase()}` : 'Not started'))); })) : none('This module has no steps yet.'))),
-    el('section', { class: 'card' }, el('h2', {}, 'Learners'), n ? table(['Learner', 'Finished', 'Time spent', 'First quiz', 'Last quiz', 'Hardest topic', 'Last active'], people.map(p => {
+    el('section', { class: 'card' }, el('h2', {}, 'Students'), n ? table(['Student', 'Finished', 'Time spent', 'First quiz', 'Last quiz', 'Hardest topic', 'Last active'], people.map(p => {
       const c = count(p), a = score(p, q1), b = score(p, q2), hard = lowest(topicsOf(p)).find(x => x[1] < 100), last = Object.values(p.work).map(w => w.updatedAt).sort().at(-1);
-      return [learner(p), c ? `${c} of ${steps.length}` : 'Not started', time(spent(p)), a === null ? 'Not taken' : a < 60 ? { low: a + '%' } : a + '%', b === null ? 'Not taken' : b < 60 ? { low: b + '%' } : b + '%', hard ? hard[0] : 'None yet', last ? when(last) : p.lastSignIn ? 'Signed in ' + when(p.lastSignIn).toLowerCase() : 'Never signed in'];
-    })) : none(R.admin ? 'Add people to this class on the Organization page.' : 'Ask us to add your learners to this class.')));
+      return [person(p), c ? `${c} of ${steps.length}` : 'Not started', time(spent(p)), a === null ? 'Not taken' : a < 60 ? { low: a + '%' } : a + '%', b === null ? 'Not taken' : b < 60 ? { low: b + '%' } : b + '%', hard ? hard[0] : 'None yet', last ? when(last) : p.lastSignIn ? 'Signed in ' + when(p.lastSignIn).toLowerCase() : 'Never signed in'];
+    })) : none('Use Assign on the Assigned modules page to choose who gets it.')));
 
   function sheet() {
     const cell = v => { let t = String(v ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
     const head = ['Name', 'ID', 'Email', 'Steps finished', 'Minutes in all', 'First quiz %', 'Last quiz %', ...steps.flatMap(s => [`${s.name}: finished`, `${s.name}: minutes`, `${s.name}: score %`, `${s.name}: times opened`])];
     const rows = people.map(p => [p.name, p.studentId, p.email, count(p), Math.round(spent(p) / 60), score(p, q1) ?? '', score(p, q2) ?? '', ...steps.flatMap(s => { const w = p.work[s.id]; return w ? [w.finishedAt ? w.finishedAt.slice(0, 10) : 'no', Math.round(w.seconds / 60), w.finishedAt && w.total ? pct(w.score, w.total) : '', w.tries] : ['no', 0, '', 0]; })]);
-    const a = el('a', { href: URL.createObjectURL(new Blob(['\ufeff' + [head, ...rows].map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' })), download: M.name.replace(/[^\w ]+/g, '').trim().replace(/ +/g, '-') + '-results.csv' });
+    const a = el('a', { href: URL.createObjectURL(new Blob(['\ufeff' + [head, ...rows].map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' })), download: M.name.replace(/[^\w ]+/g, '').trim().replace(/ +/g, '-') + (cls ? '-' + cls.name.replace(/[^\w ]+/g, '').trim().replace(/ +/g, '-') : '') + '-results.csv' });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }
 
@@ -102,9 +100,9 @@
         el('section', { class: 'card' }, el('h2', {}, 'Most missed question'), el('p', {}, el('b', {}, Q.text)), el('p', {}, `${worst[1][0]} of ${worst[1][1]} got it right the first time.`),
           el('h3', {}, 'What they chose first'), el('ul', { class: 'split' }, ...Q.options.map((o, i) => el('li', { class: i === Q.best ? 'best' : null }, el('span', {}, o + (i === Q.best ? ' (best answer)' : '')), el('b', { class: 'num' }, String(worst[1][2][i] || 0)))))),
         el('section', { class: 'card' }, el('h2', {}, 'Topics in this step'), stepTopics.length ? [bars(stepTopics.slice(0, 8)), none('First answers that were right, lowest first.')] : none('No answers yet.'))) : null,
-      el('section', { class: 'card' }, el('h2', {}, 'Learners'), n ? table(['Learner', 'Finished', 'Time spent', 'Times opened', ...(s.kind === 'case' || s.kind === 'quiz' ? ['Questions right', 'First answer to the most missed'] : [])], people.map(p => {
+      el('section', { class: 'card' }, el('h2', {}, 'Students'), n ? table(['Student', 'Finished', 'Time spent', 'Times opened', ...(s.kind === 'case' || s.kind === 'quiz' ? ['Questions right', 'First answer to the most missed'] : [])], people.map(p => {
         const w = p.work[s.id];
-        return [learner(p), w?.finishedAt ? when(w.finishedAt) : w ? 'Started' : 'Not started', time(w?.seconds || 0), String(w?.tries || 0), ...(s.kind === 'case' || s.kind === 'quiz' ? [w?.finishedAt && w.total ? `${w.score} of ${w.total}` : 'None yet', w ? firstPick(w) : 'No answer yet'] : [])];
-      })) : none('Nobody is in this class yet.')));
+        return [person(p), w?.finishedAt ? when(w.finishedAt) : w ? 'Started' : 'Not started', time(w?.seconds || 0), String(w?.tries || 0), ...(s.kind === 'case' || s.kind === 'quiz' ? [w?.finishedAt && w.total ? `${w.score} of ${w.total}` : 'None yet', w ? firstPick(w) : 'No answer yet'] : [])];
+      })) : none(cls ? 'This module is not assigned to anyone in this class.' : 'This module is not assigned to anyone yet.')));
   }
 })();

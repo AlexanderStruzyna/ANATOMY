@@ -47,8 +47,65 @@ window.CLS = (() => {
   const tabs = (on, org) => {
     const q = org && org !== 'none' ? '?org=' + encodeURIComponent(org) : org === 'none' ? '?org=none' : '';
     const t = $('#tabs'); t.hidden = false;
-    t.replaceChildren(...[['learn', 'Assigned modules', 'classes'], ['build', 'Build modules', 'builder' + q], ['results', 'Results', 'results' + q]].map(([k, text, h]) => el('a', { href: h, 'aria-current': k === on ? 'page' : null }, text)));
+    t.replaceChildren(...[['learn', 'Assigned modules', 'classes' + q], ['students', 'Classes and students', 'students' + q], ['build', 'Build modules', 'builder' + q], ['results', 'Results', 'results' + q]].map(([k, text, h]) => el('a', { href: h, 'aria-current': k === on ? 'page' : null }, text)));
   };
+  // ---------- who a module is assigned to: {all, classes: [ids], people: [ids]}; B is the answer of /api/modules ----------
+  const called = p => p.name || p.email;
+  const words = list => list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list.at(-1);
+  const whom = (to, B) => {
+    if (to.all) return 'everyone';
+    const c = B.classes.filter(x => to.classes.includes(x.id)).map(x => x.name), p = B.people.filter(x => to.people.includes(x.id));
+    return words([...c, ...(p.length > 2 ? [p.length + ' students'] : p.map(called))]) || 'nobody yet';
+  };
+  const assignees = (to, B) => { const ids = new Set([...to.people, ...B.classes.filter(c => to.classes.includes(c.id)).flatMap(c => c.people)]); return B.people.filter(p => to.all || ids.has(p.id)); };
+  /** A list of people to tick, with a search box. */
+  const checklist = (people, on, changed = () => {}) => {
+    const now = new Set(on), box = el('ul', { class: 'ticks' }), find = el('input', { type: 'search', autocomplete: 'off', placeholder: 'Find a name, email or ID', 'aria-label': 'Find a student' });
+    const hits = () => { const q = find.value.trim().toLowerCase(); return people.filter(p => [p.name, p.email, p.studentId].some(t => t.toLowerCase().includes(q))); };
+    const all = el('button', { type: 'button', class: 'quiet small', on: { click: () => { const h = hits(), off = h.every(p => now.has(p.id)); for (const p of h) off ? now.delete(p.id) : now.add(p.id); draw(); changed(); } } });
+    const draw = () => {
+      const h = hits(); all.hidden = !h.length; all.textContent = h.every(p => now.has(p.id)) ? 'Clear these' : `Choose ${h.length === people.length ? 'all' : 'these'} ${h.length}`;
+      box.replaceChildren(...(h.length ? h.map(p => { const i = el('input', { type: 'checkbox', on: { change: () => { i.checked ? now.add(p.id) : now.delete(p.id); all.textContent = hits().every(x => now.has(x.id)) ? 'Clear these' : all.textContent.replace('Clear these', 'Choose these'); changed(); } } }); i.checked = now.has(p.id);
+        return el('li', {}, el('label', {}, i, el('span', {}, called(p), el('small', {}, [p.name && p.email, p.studentId && 'ID ' + p.studentId].filter(Boolean).join(', '))))); }) : [el('li', { class: 'muted' }, people.length ? 'Nobody matches.' : 'No students in this organization yet.')]));
+    };
+    find.addEventListener('input', draw); draw();
+    return { node: el('div', { class: 'tickbox' }, people.length > 6 ? el('div', { class: 'row' }, find, all) : people.length ? el('div', { class: 'row' }, all) : null, box), get: () => people.filter(p => now.has(p.id)).map(p => p.id) };
+  };
+  let boxes = 0;
+  /** Choosing who gets a module. get() gives {all, classes, people}. */
+  const assignBox = (B, to, changed = () => {}) => {
+    const n = 'to' + ++boxes, start = to.all ? 'all' : to.classes.length || to.people.length ? 'some' : 'none';
+    const radio = (v, t) => { const i = el('input', { type: 'radio', name: n, value: v, checked: v === start, on: { change: () => { some.hidden = v !== 'some'; changed(); } } }); return el('label', { class: 'pickone' }, i, t); };
+    const cls = B.classes.map(c => { const i = el('input', { type: 'checkbox', checked: to.classes.includes(c.id), on: { change: changed } }); return [c.id, i, el('label', { class: 'pickone' }, i, el('span', {}, c.name, el('small', {}, c.people.length === 1 ? '1 student' : c.people.length + ' students')))]; });
+    const one = checklist(B.people, to.people, changed);
+    const some = el('div', { class: 'some' }, cls.length ? el('div', { class: 'picks' }, ...cls.map(c => c[2])) : el('p', { class: 'muted' }, 'There are no classes yet. Make them under Classes and students, or choose single students.'),
+      el('details', { open: to.people.length > 0 || !cls.length }, el('summary', {}, 'Single students'), one.node));
+    some.hidden = start !== 'some';
+    const node = el('fieldset', { class: 'assign' }, el('legend', {}, 'Assign to'), el('div', { class: 'picks' }, radio('all', 'Everyone in the organization'), radio('some', 'Chosen classes or students'), radio('none', 'Nobody yet')), some);
+    return { node, get: () => { const v = node.querySelector(`input[name=${n}]:checked`).value; return { all: v === 'all', classes: v === 'some' ? cls.filter(c => c[1].checked).map(c => c[0]) : [], people: v === 'some' ? one.get() : [] }; } };
+  };
+  /** A button that opens the choice under a module in a list, and saves it. */
+  const assignButton = (m, B, saved) => {
+    let open = null;
+    const b = el('button', { type: 'button', class: 'quiet small', 'aria-expanded': 'false', 'aria-label': `Assign ${m.name}`, on: { click: () => {
+      if (open) { open.remove(); open = null; b.setAttribute('aria-expanded', 'false'); return; }
+      const box = assignBox(B, m.to), err = el('p', { class: 'err', role: 'alert', hidden: true });
+      const save = el('button', { type: 'button', class: 'go', on: { click: async () => {
+        save.disabled = true; const to = box.get(), r = await call('POST', 'assign', { id: m.id, to });
+        if (r.error) { err.textContent = r.error; err.hidden = false; save.disabled = false; return; }
+        m.to = to; saved();
+      } } }, 'Save');
+      open = el('div', { class: 'under' }, box.node, err, el('div', { class: 'row' }, save, el('button', { type: 'button', class: 'quiet', on: { click: () => b.click() } }, 'Cancel')));
+      b.closest('li').append(open); b.setAttribute('aria-expanded', 'true');
+    } } }, 'Assign');
+    return b;
+  };
+  /** Admins choose the organization they look at. */
+  const orgPick = (B, page) => { if (B.orgs.length < 2) return; const s = el('select', { id: 'org', on: { change: () => { location.href = page + '?org=' + encodeURIComponent(s.value); } } }, ...B.orgs.map(o => el('option', { value: o.id, selected: o.id === B.org }, o.name))); $('#picks').append(el('label', { for: 'org' }, 'Organization'), s); $('#picks').hidden = false; };
+  const mail = p => el('a', { class: 'mail', href: 'mailto:' + p.email, 'aria-label': 'Email ' + p.email }, p.email);
+  const person = p => p.name || p.studentId ? el('div', { class: 'person' }, p.name && el('b', {}, p.name), p.studentId && el('small', { class: 'muted' }, 'ID ' + p.studentId), mail(p)) : mail(p);
+  const table = (heads, rows) => el('div', { class: 'scroll' }, el('table', { class: 'tbl' }, el('thead', {}, el('tr', {}, ...heads.map(h => el('th', { scope: 'col' }, h)))),
+    el('tbody', {}, ...rows.map(r => el('tr', {}, ...r.map((c, i) => el('td', { 'data-h': heads[i], class: c?.low ? 'low' : null }, c?.low ?? c)))))));
   const fail = t => { const e = $('#err'); e.textContent = t || ''; e.hidden = !t; };
   const twice = (text, warn, fn) => { const b = el('button', { type: 'button', class: 'quiet small danger', on: { click: () => {
     if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = warn; setTimeout(() => { b.classList.remove('sure'); b.textContent = text; }, 6000); return; }
@@ -61,5 +118,5 @@ window.CLS = (() => {
   const quizSet = (m, s, bankSize) => shuffle([...Array(bankSize).keys()], seeded(m.id + ':' + s.ref + ':' + (s.set === 'practice' ? s.id : 'pair'))).slice(0, s.n);
   const script = src => new Promise((ok, no) => { document.head.append(el('script', { src, on: { load: ok, error: no } })); });
 
-  return { $, el, SIMS, CATS, call, href, kind, note, time, today, day, when, pct, opened, tabs, fail, twice, shuffle, quizSet, script };
+  return { $, el, SIMS, CATS, call, href, kind, note, time, today, day, when, pct, opened, tabs, fail, twice, called, whom, assignees, checklist, assignBox, assignButton, orgPick, mail, person, table, shuffle, quizSet, script };
 })();

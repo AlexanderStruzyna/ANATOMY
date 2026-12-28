@@ -15,7 +15,7 @@
     if (!$('#me')) return;
     const o = d.org, day = o?.endsOn && new Date(...o.endsOn.split('-').map((x, i) => x - (i === 1))).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
     $('#oname').textContent = o ? o.name : 'No organization yet';
-    $('#about').textContent = o ? `You are ${d.staff ? 'an instructor' : 'a learner'} here.` + (day ? ` Your access lasts through ${day}.` : '') : 'Your email is not linked to an institution. Every simulator is open for you to use on your own.';
+    $('#about').textContent = o ? `You are ${d.staff ? 'an instructor' : 'a student'} here${d.classes.length ? ', in ' + d.classes.join(' and ') : ''}.` + (day ? ` Your access lasts through ${day}.` : '') : 'Your email is not linked to an institution. Every simulator is open for you to use on your own.';
     $('#name').value = d.name; $('#sid').value = d.studentId; $('#idbox').hidden = !o;
     $('#seen').textContent = o ? 'Your instructors see your name and ID, what you finish in your modules, your quiz scores and first answers, and the time on each step. Practice outside the modules stays private.' : 'Your study progress stays private.';
   }).catch(() => fail('#leave', 'No connection. Check your internet and reload.'));
