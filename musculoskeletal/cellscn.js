@@ -2,7 +2,7 @@
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 S.push({id: 'fx-heal', sim: 'musculoskeletal', lv: 'Tissue', title: 'Fracture healing: hematoma to remodeled bone', zout: null, zin: 'bone-remodel',
-  kw: /fracture|break|callus|union|nonunion|orif|cast|splint|reduction|fixation|bone heal|broken/i,
+  kw: /fractur|callus|\bunion\b|nonunion|\borif\b|internal fixation|bone heal|broken/i,
   steps: [
     {t: 'The break (day 0)', d: 'A long bone shaft (diaphysis) breaks. The vessels in the bone, marrow and <b>periosteum</b> tear and bleed into the gap, forming a <b>fracture hematoma</b>. Bone at the edges dies back a little because it lost its blood supply.'},
     {t: 'Inflammation (days 1–7)', d: 'Platelets and immune cells release growth factors (PDGF, TGF-β, BMPs). New capillaries grow in and stem cells from the periosteum and marrow are recruited. This phase is why NSAIDs in high doses can slow healing.'},
@@ -69,7 +69,7 @@ S.push({id: 'bone-remodel', sim: 'musculoskeletal', lv: 'Cell', title: 'Bone rem
     G.readout(20, 510, 210, [['DEXA T-score ' + t, t <= -2.5 ? '#ff6060' : t < -1 ? '#ffb03a' : '#5fe08a'], [t <= -2.5 ? 'Osteoporosis' : t < -1 ? 'Osteopenia' : 'Normal']], 17);
   }});
 S.push({id: 'compartment', sim: 'musculoskeletal', lv: 'Organ', title: 'Cutaway: compartment syndrome and rhabdomyolysis', zin: null,
-  kw: /compartment|fasciotomy|rhabdo|crush|myoglobin|\bck\b|creatine kinase|tibia|forearm|ischemi|ischemi/i,
+  kw: /compartment|fasciotomy|rhabdo|\bcrush|myoglobin|\bck\b|creatine kinase/i,
   steps: [
     {t: 'Cross-section of the lower leg', d: 'Four compartments (anterior, lateral, superficial and deep posterior) are wrapped in stiff <b>fascia</b> that cannot stretch. Each holds muscles, nerves, and arteries and veins.'},
     {t: 'Swelling inside a closed box', d: 'After a tibia fracture, crush or reperfusion, bleeding and edema raise the pressure in the anterior compartment. The fascia does not give, so pressure keeps rising.'},
