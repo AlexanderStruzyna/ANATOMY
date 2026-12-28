@@ -8,7 +8,11 @@ A simulator runs in a frame beside the text, and each step puts one of the simul
 
 - `cases.js`: the cases, as data (stages, lessons, things to check, questions, what each answer does, what to show).
 - `show.js`: puts the simulator's own 3D views, cutaways, close-ups, Step by step pictures, ultrasound, ECG and heart sounds on the screen. Its header lists what a case can ask for.
-- `case.js`: plays any case from `cases.js`. Address: `/school/case.html?case=tamponade`.
+- `case.js`: plays any case from `cases.js`. Address: `/school/case.html?case=tamponade` (heart), `?case=breathless` (lungs), `?case=weak` (kidneys).
+- `index.html`: the list of cases by category, built from `cases.js`.
+
+The heart has its own driver in `show.js`. Lungs and kidneys share one (`walker`) that needs only `CaseWalk`, `CellView` and a way to load a case,
+so another simulator can be added with a few lines in `KINDS`.
 
 `show.js` works through what the simulator already exposes (`__sim`, `CaseWalk`, `CellView`, `__cut`, `__hbox`, `__hs`) and hides
 the simulator's own menus with a style sheet. If one of those is renamed, the pictures stop appearing here, so play the case after changing them.
