@@ -2,6 +2,7 @@
 // panel next to the 3D model, and here is written what each exercise asks for and how to tell that it is done. Nothing in the simulators is changed.
 //   panel: the simulator's device window     open(w, d): sets the patient up and opens it     shut(w, d)
 //   live(w): [[name, value, bad?]] beside the list     tasks: [{t: what to do, ok(w), hint, at: the control to light up, say: words after it}]
+//   (then(w) in a task: what happens to the patient after it)
 //   slips: [[test(w, task number), words, start again?]]     acts: [[button name, f(w)]] things that are not on the panel     done: closing words
 window.HANDS = (() => {
   const wait = ms => new Promise(r => setTimeout(r, ms)), txt = (d, sel, t) => [...d.querySelectorAll(sel)].find(b => (t instanceof RegExp ? t : new RegExp('^' + t)).test(b.textContent.trim()));
@@ -21,6 +22,13 @@ window.HANDS = (() => {
   const wrongDial = [w => DF(w).mode === 'pacer', 'PACER sends small pacing pulses. It cannot stop this rhythm. Turn the dial to DEFIB.'];
   const shock = (from, t = 'Press SHOCK', say) => ({ t, ok: w => !from.includes(E(w).rhythm) && E(w).rhythm !== 'vf', hint: 'Tap 3 SHOCK.', at: '#defib .shock', say });
 
+  // ---------- heart: drips ----------
+  const V0 = w => w.__chal.eng.vit, mean = w => Math.round((V0(w).sbp + 2 * V0(w).dbp) / 3), on = w => w.__drips.DRP.DS.on, still = (f, ms = 2500) => w => { const g = f(w); if (w.__stF !== f) { w.__stF = f; w.__st = 0; } w.__st = g ? w.__st || Date.now() : 0; return g && Date.now() - w.__st > ms; };
+  const vit = (...k) => w => k.map(n => n === 'MAP' ? ['Mean pressure', mean(w), mean(w) < 65] : n === 'HR' ? ['Heart rate', Math.round(V0(w).hr), V0(w).hr > 130] : n === 'CI' ? ['Cardiac index', V0(w).ci, V0(w).ci < 2.2] : ['Wedge', V0(w).paop, V0(w).paop > 18]);
+  const more = (name, down) => (w, d) => [...d.querySelectorAll('#dripbox .dr-row')].find(r => r.textContent.includes(name))?.querySelector(down ? '[aria-label=Lower]' : '[aria-label=Raise]');
+  const begin = (k, t, say) => ({ t, ok: w => on(w)[k] > 0, hint: 'Open the list Start an infusion and choose the drug.', at: '#dripbox select[aria-label="Start an infusion"]', say });
+  const drip = (id, more1) => ({ panel: '#dripbox', async open(w) { w.localStorage.setItem('heart.dripspd', '10'); const D = w.__drips; D.DRP.dripsReset(); D.DRP.DS.type = 'auto'; w.__sim.loadCase(id); await wait(900); D.dripOpen(); }, shut(w, d) { w.__drips.DRP.dripsReset(); d.querySelector('#dripbox')?.classList.remove('on'); w.__drips.dripLoop(true); }, ...more1 });
+
   // ---------- lungs: the ventilator and the oxygen devices ----------
   const L = w => w.__sim, Sx = w => w.__sim.Sx, V = w => w.__sim.Sx.vent, M = w => w.__sim.Ph.measure(), plat = w => Math.round(w.__sim.Ph.estPplat()), kg = w => w.__sim.Ph.pbw(Sx(w).pat.sex, Sx(w).pat.ht), drive = w => plat(w) - V(w).PEEP - Math.round(Math.max(0, M(w).PEEPi || 0));
   const lungs = (id, more, first) => ({
@@ -32,6 +40,16 @@ window.HANDS = (() => {
   const held = kind => w => !!Sx(w).holdRes && (kind !== 'exp' ? Sx(w).holdRes.pplat > 0 : Sx(w).holdRes.peepTot > 0);
   const per = w => (V(w).VT / kg(w)).toFixed(1);
   const vLive = w => [['Oxygen', Math.round(Sx(w).SpO2) + '%', Sx(w).SpO2 < 88], ['Volume per kg', per(w) + ' mL', V(w).mode === 'VC' && per(w) > 8], ['Peak pressure', Math.round(M(w).Ppeak) , M(w).Ppeak > 40], ['Plateau', plat(w), plat(w) > 30]];
+
+  // ---------- brain: the drain in the ventricle ----------
+  const dev = w => w.eval('SC.dev.evd') || {}, seen = (w, c) => !!dev(w).pr?.found?.some(x => x[0] === c), chk = t => (w, d) => txt(d, '#ntw .drb button', new RegExp(t));
+  const evd = o => ({ panel: '#ntw', shut(w, d) { d.querySelector('#ntw').classList.remove('hx', 'hr'); w.EVDREAL.clear(); d.querySelector('#evdbox').style.display = 'none'; w.NT.close(); },
+    async open(w, d) {
+      w.CaseWalk.open('ehyd'); await wait(300); w.CaseWalk.close?.(); w.eval("SC.events=SC.events.filter(e=>e.type!=='evd');SC.dev={}"); w.setT(1.2); w.eval("intervene('evd')"); Object.assign(dev(w), o.set, { auto: { list: [] } }); w.evdSet({ ...o.set, bedErr: false }); for (let i = 0; i < (o.pass || 0); i++) w.evdSet({}); w.__e = {}; o.begin?.(w);
+      d.querySelector('#evdbox').style.display = 'block'; w.NT.show('drain'); d.querySelector('#ntw').classList.add(o.rest ? 'hr' : 'hx'); w.eval('fly(1.25,1.3,38,V(0,3.5,0))');
+    },
+    live: w => { const m = w.massNow(), e = dev(w), r = w.evdRate(m); return [['Pressure in the skull', Math.round(m.icp) + ' mmHg', m.icp > 22], ['Drain level', e.level + ' cmH2O' + (e.bedErr ? ', bed moved' : ''), e.bedErr], ['Draining now', Math.round(r) + ' mL/h', r > 25]]; },
+    slips: [[w => dev(w).open && dev(w).level < 5, 'A chamber this low drains too much. The ventricles collapse, and the small veins on the brain can tear. Raise it.']], ...o });
 
   const X = {
     // ---------- shocks and pacing ----------
@@ -116,6 +134,56 @@ window.HANDS = (() => {
         { t: 'Set the flow to 50 L/min or more', ok: w => Sx(w).dev === 'hfnc' && Sx(w).devSet.L >= 50, hint: 'Use the Flow dial. High flow matches the fast breath of the patient, washes carbon dioxide out of the throat and gives a little pressure.', at: knob('flow') },
         { t: 'Set the oxygen for a saturation of 92 to 96%', ok: w => { const s = Math.round(Sx(w).SpO2), good = Sx(w).dev === 'hfnc' && s >= 92 && s <= 96; w.__ok = good ? (w.__ok || Date.now()) : 0; return w.__ok && Date.now() - w.__ok > 3000; }, hint: 'Use the FiO2 dial in steps of 5 and wait a few seconds each time.', at: knob('fio2') }],
       done: 'Look again within the hour. The ROX index (saturation divided by oxygen fraction, then by breaths a minute) at or above 4.88 favors success. Falling, or a tired patient: do not wait to intubate.' }, w => { w.__ok = 0; const S = Sx(w); S.dev = 'ra'; }),
+    // ---------- drips on the heart: drips.js of the heart simulator ----------
+    'drip-septic': drip('septic', { live: vit('MAP', 'HR', 'CI'), tasks: [
+        begin('norepi', 'Start norepinephrine', 'It squeezes the open vessels and helps the heart a little. Now look at the pressure, not at the dose.'),
+        { t: 'Raise it until the mean pressure is 65 to 75', ok: still(w => mean(w) >= 65 && mean(w) <= 76), hint: 'Tap + next to norepinephrine, then wait a few seconds. The drug needs one to two minutes, and the clock here runs ten times as fast.', at: more('Norepinephrine'), say: 'Reached. 65 is enough for most patients: a higher goal gives no better result and more rhythm problems.' },
+        begin('vaso', 'Add vasopressin at 0.03 units a minute', 'A second way to squeeze, over another receptor. It also works in severe acid.'),
+        { t: 'Take norepinephrine down to 0.06 or less, with a mean pressure of 65 or more', ok: still(w => (on(w).norepi || 0) <= 0.061 && on(w).vaso && mean(w) >= 65), hint: 'Tap − next to norepinephrine one step at a time. If the pressure falls under 65, go back one step.', at: more('Norepinephrine', 1) }],
+      slips: [[w => mean(w) > 88, 'The mean pressure is above 88. The vessels to the fingers, the gut and the kidneys are now squeezed shut, and the heart works against it. Turn the drip down.'], [w => on(w).dobut || on(w).milri, 'The heart already pumps more than normal here. A drug that also opens the vessels makes the pressure fall. Stop it.'], [w => on(w).phenyl, 'Phenylephrine only squeezes. In septic shock norepinephrine comes first, because it also supports the heart. Stop it.'], [w => on(w).ntg || on(w).ntp || on(w).nicard, 'That opens vessels that are already too wide. Stop it.']],
+      done: w => `Mean pressure ${mean(w)} on two drugs at low doses. In practice vasopressin is added when norepinephrine reaches about 0.2 mcg/kg/min, and hydrocortisone 200 mg a day when the need goes on. Look for the other signs that it works: urine, clear mind, warm skin, falling lactate.` }),
+    'drip-cardio': drip('cshock', { live: vit('MAP', 'HR', 'CI', 'Wedge'), tasks: [
+        begin('norepi', 'The mean pressure is under 65: start norepinephrine', 'The coronary arteries need pressure. But look at the cardiac index: a weak heart now pumps against a higher wall.'),
+        { t: 'Raise it only until the mean pressure is 65 to 72', ok: still(w => mean(w) >= 65 && mean(w) <= 73), hint: 'One step at a time with +. More is not better for a weak heart.', at: more('Norepinephrine'), say: 'The pressure is better, the output is not. Now the heart itself needs help.' },
+        begin('dobut', 'Start dobutamine', 'It makes the heart squeeze harder and opens the vessels a little.'),
+        { t: 'Raise it until the cardiac index is 2.2 or more', ok: still(w => V0(w).ci >= 2.2 && mean(w) >= 65), hint: 'Tap + next to dobutamine and wait: it needs about five minutes. If the index stays under 2.2, take norepinephrine down a step.', at: more('Dobutamine') }],
+      slips: [[w => on(w).phenyl, 'Phenylephrine only raises the wall the heart pumps against. The pressure looks better and the output falls. Stop it.'], [w => on(w).esmolol || on(w).dilt, 'This slows and weakens a heart that lives from its fast pulse. It can stop. Turn it off.'], [w => (on(w).norepi || 0) > 0.29, 'High doses squeeze the vessels against a weak heart. The index falls. Go back.'], [w => V0(w).hr > 140, 'The pulse is above 140. The heart has no time to fill, and its muscle needs more oxygen than it gets. Turn the drug down.']],
+      done: w => `Cardiac index ${V0(w).ci}, wedge ${V0(w).paop}, mean pressure ${mean(w)}. This buys time for the real treatment: opening the blocked artery. If two drugs do not hold the patient, talk about a pump early.` }),
+    'drip-flash': drip('flash', { live: w => [['Blood pressure', `${Math.round(V0(w).sbp)}/${Math.round(V0(w).dbp)}`, V0(w).sbp > 180], ['Heart rate', V0(w).hr, V0(w).hr > 130], ['Wedge', V0(w).paop, V0(w).paop > 24]], tasks: [
+        begin('ntg', 'Start nitroglycerin', 'It opens the veins first: blood stays in the legs and belly instead of the lungs. At higher doses it opens the arteries too.'),
+        { t: 'Raise it quickly until the upper pressure is 140 to 165', ok: still(w => V0(w).sbp >= 138 && V0(w).sbp <= 166), hint: 'In this emergency the dose goes up every 3 to 5 minutes, far above the usual start of 10. Tap + until about 50 to 100 mcg a minute.', at: more('Nitroglycerin'), say: 'About a quarter less within the first hour. The wedge pressure has fallen with it, and the lungs begin to clear.' },
+        { t: 'Hold it there for a moment', ok: still(w => V0(w).sbp >= 138 && V0(w).sbp <= 168, 6000), hint: 'Wait and watch the wedge pressure.', at: null }],
+      slips: [[w => V0(w).sbp < 136, 'Too low, too fast. The brain, heart and kidneys of this patient are used to a high pressure. Turn the drip down.'], [w => ['norepi', 'epi', 'phenyl', 'vaso', 'dopa'].some(k => on(w)[k]), 'The pressure is already far too high. That pushes more fluid into the lungs. Stop it.'], [w => on(w).esmolol || on(w).dilt, 'The heart is failing against the pressure. Slowing it now makes the lungs fill faster. Stop it.']],
+      done: w => `${Math.round(V0(w).sbp)}/${Math.round(V0(w).dbp)}, wedge ${V0(w).paop}. Together with a tight breathing mask this often saves the patient from a breathing tube. A diuretic comes second. Not with nitroglycerin: a sildenafil tablet in the last 24 to 48 hours, a heart attack of the right side, severe aortic stenosis.` }),
+
+    // ---------- the external ventricular drain: evd.js of the brain simulator ----------
+    'evd-hyd': evd({
+      set: { level: 24, open: false }, pass: 4,
+      acts: [['Let 30 minutes pass', w => { w.evdSet({}); w.__e.go = (w.__e.go || 0) + 1; }], ['Level the chamber with the ear again', w => w.evdSet({ bedErr: false })]],
+      tasks: [
+        { t: 'Set the level to 10 to 15 cmH2O above the ear', ok: w => { const e = dev(w); return e.level >= 10 && e.level <= 15; }, hint: 'Move the slider. Zero is the opening of the ear (the tragus), at the height of the ventricles.', at: '#evdlev', say: 'CSF will leave as soon as the pressure is higher than this. Lower the chamber in steps, never down to zero.' },
+        { t: 'Open the drain', ok: w => dev(w).open, hint: 'Tap Open. A clamped drain that is forgotten is a common and deadly mistake.', at: '#evdopen' },
+        { t: 'Let time pass until the pressure is under 20', ok: w => w.__e.go > 0 && w.massNow().icp < 20 && dev(w).open, hint: 'Tap Let 30 minutes pass, below.', at: null, say: 'The first fluid came quickly, then it slows down. On the 3D model the ventricles shrink.' },
+        { t: 'The head of the bed has to go up. What comes first?', ok: w => !dev(w).open, hint: 'Clamp before anything moves. If the head rises with the drain open, it pours out.', at: '#evdopen', say: 'Clamped. The bed goes up, and the ear is now higher than it was.', then: w => w.evdSet({ bedErr: true }) },
+        { t: 'Put the chamber at the right height again', ok: w => !dev(w).bedErr, hint: 'The ear moved up, the chamber did not. Tap Level the chamber with the ear again, below.', at: null },
+        { t: 'Open the drain again', ok: w => dev(w).open, hint: 'Tap Open. This is the step that gets forgotten.', at: '#evdopen', then: w => w.evdSet({}) }],
+      done: 'Clamp, move, level, open. Write down the pressure, the level and the amount every hour. The brain makes about 20 mL an hour, so 40 mL in an hour is too much and nothing at all needs an explanation.' }),
+    'evd-stop': evd({
+      set: { level: 12, open: true }, rest: true, begin: w => { w.evdSet({}); w.EVDREAL.begin('stop', { hidden: true }); },
+      tasks: [
+        { t: 'Nothing drips. Look at the patient first', ok: w => seen(w, 'pt'), hint: 'Tap Check the patient. Sleepiness, vomiting or a wide pupil changes everything that comes next.', at: chk('Check the patient'), say: 'Now the drain. Start with the simple things outside the head.' },
+        { t: 'Look for a simple cause between the head and the bag', ok: w => seen(w, 'trace'), hint: 'Tap Follow the line from scalp to bag.', at: chk('Follow the line'), say: 'A stopcock was closed for the trip to the scanner and never opened again. The sharp wave was a clue: the catheter itself is open.' },
+        { t: 'Repair it', ok: w => dev(w).pr?.k === 'stop' && dev(w).pr.fixed, hint: 'Tap Turn the stopcock back on to drain.', at: chk('Turn the stopcock'), say: 'It drips. Two days later it stops again, and this time the wave is flat.', then: w => { w.EVDREAL.clear(); w.EVDREAL.begin('clot', { hidden: true }); dev(w).pr.v = 1; w.NT.render(); } },
+        { t: 'It stopped again, and the wave is flat. Check the patient', ok: w => dev(w).pr?.k === 'clot' && seen(w, 'pt'), hint: 'Again the patient first.', at: chk('Check the patient') },
+        { t: 'Find out if the catheter is truly blocked', ok: w => dev(w).pr?.k === 'clot' && (seen(w, 'low') || seen(w, 'tube')), hint: 'Lower the chamber for a few seconds, or watch if the fluid in the tube moves with the heartbeat.', at: chk('Lower the chamber'), say: 'No drip and no movement: a true blockage, on the side of the patient.' },
+        { t: 'Do the right thing about it', ok: w => dev(w).pr?.k === 'clot' && dev(w).pr.fixed, hint: 'Never push fluid toward the brain yourself. The neurosurgeon can ease in 1 to 2 mL with sterile technique.', at: chk('Neurosurgeon: gentle'), then: w => w.evdSet({}) }],
+      slips: [[w => dev(w).pr?.acts?.some(a => ['hardflush', 'milk', 'pushin', 'reconnect'].includes(a[0])), 'Never do this. Force toward the brain raises the pressure, tears tissue and carries germs in. Read what happened, then go on with the safe way.'], [w => dev(w).pr?.acts?.some(a => a[0] === 'replace'), 'A new catheter means a new path through the brain. It is the last step, after the simple causes and a gentle flush.']],
+      done: 'Patient, clamps and stopcocks, kinks, height, filter, then the catheter. A sharp wave with no drip: look outside the head. A flat wave with no drip: the catheter is blocked, call neurosurgery.' }),
+  };
+  // Views a simulator can show outside its cases: name on the button, how many there are (or their ids), go(w, which)
+  window.LIVE = {
+    evdin: { name: 'Going in, 3D', n: 9, go: (w, n) => w.EVDREAL.insGo(+n), shut: w => { w.eval("SC&&(SC.dev={})"); } },
+    evdtip: { name: 'Tip in 3D', n: 8, go: (w, n) => w.EVDREAL.placeSet(['ok', 'third', 'contra', 'short', 'lat', 'deep', 'left', 'both'][+n]) },
   };
   return X;
 })();

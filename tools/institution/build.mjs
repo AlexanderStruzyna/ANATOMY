@@ -51,7 +51,7 @@ const FIELD = { why: 'why', watch: 'watch', tip: 'tip', warn: 'warn', tag: 'tag'
 const seat = (() => { let n = 0; const o = []; return () => { if (!o.length) { o.push(0, 1, 2, 3); for (let i = 3; i > 0; i--) { n = (n * 9301 + 49297) % 233280; const j = Math.floor(n / 233280 * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } } return o.pop(); }; })();
 for (const f of fs.readdirSync(at('tools/institution/skills')).filter(f => f.endsWith('.txt')).sort()) {
   let D = null, s = null, stage = null, add = null, n = 0; const bad = m => { throw Error(`skills/${f}:${n}: ${m}`); };
-  const pics = l => l.split(';').map(x => x.trim()).filter(Boolean).map(x => { const c = /^(.+)\/(\d+)\+?$/.exec(x); if (/^g\d+[pb]?$/.test(x) || /^e:[\w-]+$/.test(x)) return x; const len = c && (cuts[c[1]] || cellOf.get(c[1]))?.steps.length; if (!len || +c[2] >= len) bad(`no picture ${x}`); return x; });
+  const pics = l => l.split(';').map(x => x.trim()).filter(Boolean).map(x => { const c = /^(.+)\/(\d+)\+?$/.exec(x); if (/^g\d+[pb]?$/.test(x)) return x; const v = /^x:(\w+)\/([\w-]+)$/.exec(x); if (v) { const L = window.LIVE[v[1]]; if (!L || !(L.n ? +v[2] < L.n : L.ids().includes(v[2]))) bad(`no view ${x}`); return x; } const len = c && (cuts[c[1]] || cellOf.get(c[1]))?.steps.length; if (!len || +c[2] >= len) bad(`no picture ${x}`); return x; });
   const next = o => { s = { ...o, ...(stage ? { stage } : {}) }; stage = add = null; D.steps.push(s); };
   for (const line of read(`tools/institution/skills/${f}`).split('\n')) {
     n++; const t = line.trim(); if (!t || t.startsWith('//')) continue; let m;

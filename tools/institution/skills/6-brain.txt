@@ -1,0 +1,497 @@
+=== skill-evd | Drain in the ventricle of the brain (EVD) | 3 | 30 | brain-sim:ehyd | Brain, spine and nerve blocks
+goal: Follow the catheter into the ventricle, set the height of the drain, and keep it from draining too much or not at all.
+# The problem
+@walk 0 1 2
+@cell brain-sim/icp-organ | Pressure in a closed box
+## Three things share the skull | g3b;g3
+Brain, blood and CSF. If one grows, another has to leave. CSF and venous blood leave first. When they are used up, a few more milliliters send the pressure up steeply.
+num: Normal: 5 to 15 mmHg ; Treat above 22 mmHg ; Flow pressure (CPP) = mean pressure − ICP: 60 to 70 ; CSF made: about 20 mL an hour, 500 mL a day
+? Mean pressure 82, ICP 28. What is the flow pressure of the brain? | Numbers | g3
++ 54: too low || Right. 82 − 28. Lower the ICP first, then raise the mean pressure if needed.
+- 110: too high || Subtract, do not add.
+- 82: fine || The skull pushes back with 28.
+- 28: far too low || That is the pressure in the skull itself.
+# Why a drain
+## Monitor and treatment in one | g5p;g5
+- CSF that cannot flow: blood, a cyst, swelling at the back of the head
+- Bleeding around an aneurysm with sleepiness
+- Severe head injury: read the pressure and drain
+- Blood inside the ventricles: a way for a clot-dissolving drug
+warn: A mass at the back of the head and too much drainage from above: the cerebellum is pulled up. Set the drain high and call the surgeon.
+# Step by step
+@cut c:evd | From the skin to the ventricle
++0 how: Stop and reverse blood thinners ; Platelets over about 100,000, INR 1.4 or less ; One dose of cefazolin before the cut
++0 pics: x:evdin/0
++1 pics: x:evdin/1
++2 pics: x:evdin/3
++3 pics: x:evdin/4
++3 err: Too deep: past 7 cm there are structures that hold consciousness and movement ; Too far from the middle ; More than three passes: call someone else
+> Put the steps in order | Device skill | g5
+Clotting checked, head up 30 degrees
+Mark the point: 11 cm back, 3 cm to the side
+Clip, clean, drape, cut
+Drill until it gives
+Open the dura
+Catheter in, straight to the bone, to 6 or 7 cm
+CSF drips: pull the stylet
+Tunnel under the skin, sew, connect, level
+## Aim with two landmarks | x:evdin/2
+Hold the catheter at a right angle to the skull. From the front it points at the inner corner of the eye on the same side. From the side it points at the opening of the ear.
+why: The two lines cross at the place where the ventricles meet (foramen of Monro). With only one line, the catheter ends up too far out or on the other side.
+# Where is the tip?
+## In the frontal horn: this is right | x:evdtip/0
+The tip lies in the front part of the ventricle, on the right side, short of the third ventricle. CSF drips, and the wave is clear.
+num: Depth at the skull: 5 to 6.5 cm ; Never more than 7 cm
+## Too short | x:evdtip/3
+The tip or some of its holes are still in the brain. It drips slowly or not at all, and the wave is flat.
+how: Do not push the soft catheter on, the part outside is not sterile ; Neurosurgery places it again through a clean path
+## Too far to the side | x:evdtip/4
+The tip lies in the deep nuclei beside the ventricle, next to the fibers that move the other side of the body.
+warn: New weakness on the opposite side after placement: CT at once.
+## Too deep | x:evdtip/5
+It went through the floor of the ventricle. It may even drip, because there is CSF below as well. A drip alone does not prove a good place.
+watch: Very fast clear fluid at a great depth, sudden changes in sodium or temperature, or blood.
+? The catheter is at 7 cm and there is no CSF. What now? | Placement | x:evdtip/5
++ Pull it out completely and aim again, three tries at most || Right. Then ask for help or use navigation.
+- Push on to 9 cm || There lie the hypothalamus and the vessels in front of the brainstem.
+- Pull on it hard with a syringe || This draws brain into the holes.
+- Leave it, CSF will come || A catheter in the brain does nothing but harm.
+# Do it
+! Run this drain | evd-hyd | Hands on: the drain
+<p>The catheter is in. The chamber was hung up in a hurry, much too high, and it is still clamped. The pressure in the skull is dangerous. Go one step at a time.</p>
+! The drip has stopped | evd-stop | Hands on: find the cause
+<p>Back from the CT scanner, nothing has dripped for 40 minutes. Use the checks and the repairs on the panel. Both take time, as in real life.</p>
+~ Match what you see to what it means | Trouble | x:evdin/7
+No drip, flat wave => The catheter is blocked
+Drains 40 mL an hour, chamber at 0 => Drains too much: raise it
+Drip stops, wave is fine, pressure 9 => Pressure is below the chamber: this is what you want
+Fluid turns cloudy, fever => Infection: cells, glucose, culture
+? The patient has to go to the scanner. What do you do with the drain? | Moving | g7
++ Clamp it before the bed moves, then level and open it again || Right. Write down the time. Do not leave it closed for longer than needed.
+- Leave it open, so that the pressure stays low || If the chamber falls, the ventricles run empty.
+- Put the chamber on the bed next to the head || Then it hangs at zero or below.
+- Take the drain out and place a new one afterward || It would have to go through the brain again.
+? No drip for an hour, the wave is flat, and the patient gets sleepy. What first? | Trouble | g4
++ Check the patient, all stopcocks and the tube, then call neurosurgery || Right. A clamp that was forgotten is the most common cause.
+- Flush 10 mL toward the brain || Never. It raises the pressure and brings germs in.
+- Lower the chamber to the floor || If the way opens, it runs empty at once.
+- Wait for the next hour || Sleepiness means that the pressure is rising now.
+# Every day
+## Keep germs out | g6b;g6
+- Do not open the system. Take samples only for a reason, not by the calendar.
+- Dry dressing. Any leak at the skin: call.
+- Coming out: raise the level step by step, or clamp for 24 hours with the pressure watched. Then a CT.
+@walk 8 10
+# Remember
+## What to take with you | g10
+- Zero at the ear. Clamp, move, level, open.
+- 22 is the limit, 60 to 70 the flow pressure.
+- Never flush toward the brain.
+- No drip: patient, stopcocks, tube, then the surgeon.
+
+=== skill-bolt | Pressure probe in the brain and what to do with the number | 3 | 25 | brain-sim:tdif | Brain, spine and nerve blocks
+goal: Read the ICP wave and brain oxygen, and climb the ladder of treatment one step at a time.
+# The problem
+@walk 0 1 2 3
+@walk 5
+? Which head injury needs a probe? | Who needs one | g7
++ GCS of 8 or less and swelling or blood on the CT || Right. You cannot examine this patient well, and half of them will have a high pressure.
+- Every concussion || Watching and an exam are enough.
+- GCS 14 with a small bruise || The exam is the best monitor.
+- Everyone with a headache after a fall || First a CT, if there is a reason.
+# Step by step
+@cut c:bolt | Through the skull into the white matter
++3 watch: Zero it in the air before it goes in. Forgotten means wrong for days.
+~ Probe or drain? | Choosing | g12
+Ventricles are slits, whole brain swollen => Probe: a drain would not find the way
+Ventricles are wide and full of blood => Drain: it lets CSF out
+Platelets 40,000 cannot be raised quickly => Probe: a smaller hole, less bleeding
+Brain oxygen has to be measured => Probe through a bolt with two channels
+# Read the wave
+## Three peaks | g4b;g4
+- <b>P1:</b> the push of the arteries. Should be the highest.
+- <b>P2:</b> how stiff the brain is. Higher than P1: the room is used up.
+- <b>P3:</b> the aortic valve closes.
+num: ICP over 22 for 5 minutes: act ; CPP 60 to 70 ; Brain oxygen under 20 mmHg: act
+> P2 rises above P1. Put the peaks in the order in which they arrive | The wave | g4
+P1: push of the arteries
+P2: stiffness of the brain
+P3: valve closes
+? ICP 19, P2 well above P1. What does it tell you? | The wave | g5
++ The next small rise will be large: get ready || Right. Look for what can be fixed before the number moves.
+- Nothing, because the number is under 22 || The wave warns before the number.
+- The probe is in the ventricle || The place does not change the wave this way.
+- The patient is brain dead || Then there would be no pulse in the wave.
+# The ladder
+## Step by step, lowest risk first | g8b;g8
+table: Step | What
+row: Everyone | Head up 30 degrees, neck straight, loose collar, no fever, sodium not low, pain relief, carbon dioxide 35 to 40
+row: 1 | Drain CSF, deeper sedation, mannitol 0.25 to 1 g/kg or strong saline
+row: 2 | Muscle relaxant, carbon dioxide 32 to 35, raise the mean pressure and see
+row: 3 | Barbiturate, open the skull, cooling to 35 to 36 °C
+src: Management of severe TBI: SIBICC algorithm, 2019 | https://pubmed.ncbi.nlm.nih.gov/31659383/
+@walk 9 10 11
+> ICP goes up to 31. Put your moves in order | The ladder | g9
+Head up, neck straight, tube ties loose
+Pain relief and sedation
+Drain CSF if there is a drain
+Mannitol or strong saline
+CT: is there something to operate on?
+Open the skull or barbiturate
+~ Match the drug to its limit | Drugs | g10
+Mannitol => Stop above an osmolality of 320, or when the patient is dry
+Strong saline, 23.4% => Central line; sodium not above about 155 to 160
+Fast breathing => Minutes only: it closes the vessels
+Steroid => Never in head injury: more deaths
+? Brain oxygen is 13, ICP 14, CPP 64. What do you check next? | Brain oxygen | g7
++ Oxygen, hemoglobin, carbon dioxide, fever and seizures || Right. The pressure is fine, so look at what the blood carries and what the brain burns.
+- Nothing, the ICP is normal || Low brain oxygen harms on its own.
+- Mannitol || There is no high pressure to lower.
+- Raise the rate on the ventilator || Less carbon dioxide closes the vessels, and the oxygen falls more.
+@walk 14 16
+# Remember
+## What to take with you | g17
+- GCS 8 or less and an abnormal CT: measure.
+- P2 over P1: no room left.
+- 22, 60 to 70, 20: pressure, flow pressure, brain oxygen.
+- Lowest step first. CT before you climb.
+- No steroids in head injury.
+
+=== skill-lp | Lumbar puncture | 1 | 25 | brain-sim:emen | Brain, spine and nerve blocks
+goal: Decide if a CT must come first, place the needle safely, and read the fluid.
+# The problem
+@walk 0 1 2
+## Antibiotics do not wait | g3b;g3
+Suspected bacterial meningitis: blood cultures, dexamethasone and antibiotics at once. The needle comes as soon as possible, but nothing waits for it. The culture stays useful for a few hours after the first dose, and tests for germ material even longer.
+? Fever, stiff neck, GCS 9. The CT will take 40 minutes. What do you do? | Order | g6
++ Blood cultures, dexamethasone, antibiotics now, then CT, then LP || Right. Each hour of delay raises the risk of death.
+- CT, LP, then antibiotics || This is the classic and deadly order.
+- LP at once without a CT || With a GCS this low, look for pressure first.
+- Antibiotics only after the culture is positive || That takes a day or more.
+## Who needs a CT first? | g8p;g8
+- Awake less than usual (GCS under about 10 to 13), one-sided weakness, swollen optic disc
+- New seizure, weak immune system, known mass
+warn: Do not puncture: platelets under 40,000 to 50,000, INR over 1.4, blood thinners still active, infected skin over the spot, a mass that pushes.
+# Step by step
+@cut c:lp | Between two bones into the sac
++0 how: Back at a right angle to the bed ; Shoulders and hips stacked ; Feel for the gap between the bones
++1 err: Bone at once: aim a little more to the head ; Bone deep: a little more to the feet, or back to the midline ; Pain shoots into a leg: out, and move toward the other side
++3 tip: Patient relaxed, legs a little stretched, otherwise the pressure reads too high.
+> Put the steps in order | Device skill | g9
+CT needed? Clotting fine?
+Curl up, find the gap at the height of the hip bones
+Clean, drape, numb
+Needle with its stylet, aim for the navel
+A small give, stylet out, look for CSF
+Measure the pressure
+Fill four tubes
+Stylet back in, needle out
+# Read the fluid
+## Four patterns | g3p;g3
+table: | Cells | Glucose | Protein
+row: Normal | 0 to 5 | Over 60% of blood | 15 to 45
+row: Bacteria | Over 1,000, neutrophils | Under 40 | Over 200
+row: Virus | 10 to 500, lymphocytes | Normal | 50 to 100
+row: Tuberculosis, fungus | 50 to 500, lymphocytes | Low | High
+row: Guillain-Barré | Normal | Normal | High
+~ Match the fluid to the diagnosis | Reading the fluid | g5
+4,200 cells, 92% neutrophils, glucose 11 => Bacteria
+140 lymphocytes, glucose 68, protein 72 => Virus
+3 cells, protein 180, weak legs without reflexes => Guillain-Barré
+Yellow fluid, 40,000 red cells in tubes 1 and 4 => Bleeding around the brain
+? Tube 1 has 12,000 red cells, tube 4 has 90. The fluid is clear after spinning. What is it? | Reading the fluid | g8
++ The needle hit a small vein || Right. It clears from tube to tube, and it is not yellow.
+- Bleeding around the brain || The count would stay the same.
+- Bacterial meningitis || That is about white cells.
+- Herpes of the brain || Can give red cells, but not falling ones.
+# Afterward
+## The headache | g12b;g12
+- A thin needle with a pencil tip: 3 to 4 of 100 get it. A cutting needle: 10 or more.
+- Lying flat afterward and extra fluid do not prevent it.
+- Worse sitting, better lying. See the lesson on the blood patch.
+watch: Weak legs or no urine after a puncture: blood is pressing on the nerves. MRI now.
+@walk 5 6
+# Remember
+## What to take with you | g12
+- Antibiotics and dexamethasone first.
+- CT first when the patient is not clear or weak on one side.
+- Pencil tip, stylet back in.
+- Low glucose and neutrophils: bacteria.
+
+=== skill-lumbardrain | Lumbar drain to save the spinal cord | 3 | 20 | vascular:scitevar | Brain, spine and nerve blocks
+goal: Explain why taking fluid helps a cord without blood, and drain it without harm.
+# The problem
+@walk 0 1 2 3
+## One subtraction | g4b;g4
+Flow pressure of the cord = mean pressure − pressure of the CSF around it.
+num: Mean pressure 70, CSF 18: 52 ; Mean pressure 95, CSF 10: 85
+why: The stent covers small arteries to the cord. Other small ways must bring the blood now. They need a high pressure at the top and a low pressure around the cord.
+? Mean pressure 74, CSF pressure 16. Which change helps the cord the most? | Numbers | g4
++ Mean pressure to 95 and CSF to 10 || Right. From 58 to 85: both sides of the subtraction.
+- CSF to 0 as fast as possible || Bleeding in the head. The gain would be 16 only.
+- Mean pressure to 80 || A gain of 6.
+- Mean pressure to 60 to protect the stent || The cord loses its last flow.
+# Step by step
+@cut c:lumbardrain | A catheter in the back
++1 watch: The needle is wide. Blood thinners must be out of the system, as for an epidural. A bleed here can cost the legs.
+> New weakness of the legs 6 hours after a stent in the aorta. Put the steps in order | Rescue | g7
+Examine strength and feeling in both legs
+Mean pressure up to 90 to 100
+Lay flat, oxygen, hemoglobin over 10
+Open or place the CSF drain, goal 10 mmHg
+MRI or CT if it does not get better: is it a bleed?
+# Watch closely
+## Slow is safe | g6b;g6
+num: Goal 10 mmHg ; At most 10 to 15 mL an hour ; No longer than about 72 hours if you can
+warn: Too fast, and the brain sinks. Small veins tear, and blood collects over the brain. Headache or sleepiness: clamp and get a CT.
+~ Match the finding to the cause | Trouble | g5
+Sleepy after 60 mL in one hour => Bleeding over the brain
+Fluid turns bloody, back pain, weaker legs => Blood around the cord
+Fever, cloudy fluid on day 4 => Infection
+Legs weak again after the pressure fell to 62 => Cord needs a higher pressure
+? The patient wants to sit up to drink. What do you do with the drain? | Moving | g8
++ Clamp it, sit up, level it, open it || Right. Every change of height changes the flow.
+- Leave it open || CSF pours out as the patient rises.
+- Take it out || It is still needed.
+- Never allow sitting up || It is possible with the drain closed.
+@walk 6 8
+# Remember
+## What to take with you | g8
+- Pressure up, CSF down.
+- 10 mmHg, 10 to 15 mL an hour.
+- Weak legs: raise the pressure in the first minute.
+- Clamp before moving.
+
+=== skill-spinal | Spinal anesthesia | 2 | 20 | musculoskeletal:nof | Brain, spine and nerve blocks
+goal: Know what is blocked at which height, and treat the pressure fall before it harms.
+# The problem
+@walk 0 1 2
+## Why a spinal for a broken hip? | g3b;g3
+It works in minutes with a few milliliters, the patient breathes alone, and pain is gone for hours. In large trials spinal and general anesthesia had the same results for walking and survival, so it is a choice.
+? Which patient must not get a spinal now? | Before you start | g4
++ Took apixaban this morning || Right. Wait about 72 hours, or choose another way. A bleed around the cord can take the legs.
+- Has diabetes || No reason against it.
+- Is 91 years old || Often a good candidate, with a smaller dose.
+- Takes aspirin 81 mg || Aspirin alone is no reason against it.
+warn: Also not with a tight aortic valve that is severe, raised pressure in the skull, infected skin, or a patient who says no.
+# Step by step
+@cut c:spinal | The needle finds the fluid
++3 watch: Drug that is heavier than CSF sinks. Hip up or down decides which side gets more.
+> Put the steps in order | Device skill | g4
+IV line, monitor, pressor drawn up
+Sit or curl up, clean, numb
+Needle below L2, pencil tip
+Clear fluid at the hub
+Inject slowly
+Lay down, pressure every minute
+Test the height with ice
+# The height
+## From the toes to the thumb | g6b;g6
+table: Height | Landmark | Enough for
+row: L1 | Groin | Foot
+row: T10 | Navel | Hip, prostate
+row: T4 | Nipples | Cesarean
+row: C8 | Little finger | Too high
+~ Match the sign to the height | High block | g6
+Cannot feel ice at the navel => T10: right for a hip
+Slow pulse and low pressure => T1 to T4: nerves of the heart are blocked
+Tingling in the little finger => C8: rising too high
+Cannot speak or breathe => C3 to C5: diaphragm is blocked
+? Three minutes after the injection the pressure is 68/36 and the patient feels sick. What do you do? | Pressure | g5
++ Phenylephrine or ephedrine, fluid, legs up || Right. Nausea is the first sign of a low pressure. Slow pulse: ephedrine or atropine.
+- Give ondansetron and wait || Treat the pressure, and the nausea goes.
+- Head up at 30 degrees, so that the drug does not climb || The brain gets less blood.
+- Put the patient to sleep || The pressure falls even more.
+? The patient whispers that the hands are weak. What now? | High block | g7
++ Call for help, oxygen, bag and mask ready, epinephrine if the pulse falls || Right. A high spinal. It passes in one to two hours if you breathe for the patient.
+- Say that this is normal || Weak hands never are.
+- Sit the patient up quickly || Pressure falls, the drug does not come back down.
+- Pull fluid out through the needle || The needle is out, and the drug is bound already.
+@walk 6 7
+# Remember
+## What to take with you | g8
+- Blood thinners first.
+- Below L2, pencil tip, slowly.
+- Nausea means low pressure.
+- Weak hands: rising block, get ready to breathe for the patient.
+
+=== skill-epidural | Epidural for broken ribs | 2 | 25 | lungs:flail | Brain, spine and nerve blocks
+goal: Use an epidural so a patient can breathe and cough, and find a bleed or an infection around the cord in time.
+# The problem
+@walk 0 1 2 3
+## Pain kills by keeping breaths small | g5b;g5
+Each breath hurts, so breaths stay small, phlegm stays in, the lung closes, pneumonia follows. Each broken rib in an older patient raises the risk of death by about a fifth.
+- Three or more broken ribs, over 65: think of an epidural or a block near the spine (paravertebral, erector spinae).
+- Test: how much can the patient breathe in? Under 15 mL/kg is a warning.
+? An 80-year-old has 5 broken ribs and a saturation of 95% on 2 liters. Why the ICU and not home? | Risk | g4
++ The worst days are the second and third || Right. Fatigue and phlegm come later. Watch, treat pain, get up early.
+- The ribs must be operated on tonight || Few need surgery, and not at night.
+- 95% is too low || It is fine at this moment.
+- To keep the patient still in bed || The opposite is needed.
+# Step by step
+@cut c:epidural | The space before the sac
++2 err: Going on after the give: through the dura, and the headache follows ; Air in the syringe instead of saline: patchy effect
++4 watch: Test dose: 3 mL of lidocaine 1.5% with epinephrine. Pulse up by 20 within a minute: in a vein. Legs heavy within 5 minutes: in the CSF.
+> Put the steps in order | Device skill | g5
+Clotting, blood thinner times
+Position, clean, drape, numb
+Needle into the ligament, syringe on
+Push and go forward slowly until it gives
+Catheter 4 to 5 cm into the space
+Pull on the syringe: no blood, no CSF
+Test dose
+Small doses, then the pump
+~ Match the finding to the place of the catheter | Where is it? | g5
+Pulse jumps from 78 to 112 after the test dose => In a vein
+Legs cannot move after 4 minutes => In the CSF
+Ice is warm on the chest, legs move => In the right space
+Nothing happens after 20 minutes => Outside the space
+# Watch closely
+## Four checks every 4 hours | g6b;g6
+Pressure, pain with a cough, height with ice, strength of the legs.
+warn: Strength that gets worse, or does not come back 2 to 4 hours after the pump was stopped: MRI at once. A bleed must be opened within 8 hours to save the legs.
+? Enoxaparin 40 mg was given at 8 PM. When may the catheter come out? | Blood thinners | g7
++ At least 12 hours later, and the next dose 4 hours after that || Right. Taking it out is as risky as putting it in.
+- At once, taking it out is harmless || Half of all bleeds happen when it comes out.
+- After 2 hours || The effect is at its peak then.
+- Only after 7 days without the drug || Not for this dose.
+src: ASRA guideline on blood thinners and nerve blocks | https://pubmed.ncbi.nlm.nih.gov/39880411/
+? 20 minutes after a refill the patient tastes metal, hears ringing, then has a seizure. What is it? | Emergency | g8
++ Local anesthetic poisoning: stop, airway, lipid emulsion 1.5 mL/kg || Right. Then a drip. Small doses of epinephrine if the heart stops, no lidocaine.
+- Epilepsy: phenytoin || It makes the heart worse here.
+- Low blood sugar || Check it, but the taste and the ringing say more.
+- An allergy: diphenhydramine || There is no rash and no swelling.
+@walk 6 8
+# Remember
+## What to take with you | g8
+- Pain relief makes breathing possible.
+- Test dose, then small doses.
+- Strength of the legs every 4 hours.
+- Weak legs: stop, MRI, surgeon.
+- Lipid emulsion in reach.
+
+=== skill-bloodpatch | Headache after a puncture and the blood patch | 2 | 15 | reproductive:pdph | Brain, spine and nerve blocks
+goal: Tell the harmless headache from the dangerous one, and close the leak.
+# The problem
+@walk 0 1 2
+## Up is bad, down is good | g3b;g3
+CSF leaks out faster than it is made. The brain sinks a little when the patient sits up and pulls on its coverings. Lying down, it floats again.
+~ Which headache is it? | The dangerous ones | g2
+Worse sitting, gone lying, day 2 after an epidural => Leak of CSF
+Pressure 168/112, sees sparks => Pre-eclampsia
+Worse lying, seizure, day 9 after birth => Clot in a brain vein
+Sudden, the worst ever => Bleeding: CT now
+? The headache used to go away when lying down. Now it stays, and the patient is sleepy. What do you think of? | The dangerous ones | g8
++ Bleeding over the brain || Right. The sinking brain tears small veins. CT or MRI before a patch.
+- The leak is getting better || Then it would hurt less.
+- Too little coffee || That does not make people sleepy.
+- A migraine || Never the first thought after a puncture.
+# Treat
+@walk 4 5
+## First days | g5b;g5
+Acetaminophen, an anti-inflammatory drug, fluid by mouth, caffeine for a short time. Many get better within a week. Do not make the patient suffer for days: a patch works better than anything else.
+@cut c:bloodpatch | The patient's own blood closes the hole
++2 watch: Stop when the back or leg feels tight. Never with fever or germs in the blood.
+> Put the steps in order | Device skill | g6
+Check: fits a leak, no fever, clotting fine
+Two people, both sterile
+Epidural needle at the same height or lower
+20 mL of blood from the arm
+Inject slowly until it feels tight
+Lie flat for one to two hours
+No lifting for some days
+? The first patch helped for a day, then the headache came back as before. What now? | After the patch | g7
++ A second patch after 24 hours or more || Right. If two fail, look again for another cause.
+- Surgery to sew the hole || Rarely needed.
+- Six weeks of bed rest || It does not close the hole and causes clots.
+- Nothing helps after a failed patch || A second one helps most patients.
+@walk 8
+# Remember
+## What to take with you | g7
+- Better lying: leak. Changed pattern: scan.
+- After birth think of pre-eclampsia and a clot.
+- Patch with about 20 mL of the patient's own blood.
+- Not with fever.
+
+=== skill-isb | Nerve block for the shoulder | 3 | 15 | nervous-system:phrenic | Brain, spine and nerve blocks
+goal: Find the nerves between two muscles, and expect a paralyzed diaphragm on the same side.
+# The problem
+@walk 0 1 2
+## Neighbors of the nerves | g3b;g3
+The roots of the arm (C5 to C7) lie between two neck muscles. In front of the muscle runs the nerve to the diaphragm, 2 to 5 mm away. Drug that spreads reaches it nearly every time.
+why: Half of the diaphragm is gone for 8 to 16 hours. Healthy lungs hardly notice. In severe lung disease, breathing can fail.
+? Which patient should not get this block? | Before you start | g4
++ COPD with home oxygen || Right. Choose a block further out at the shoulder (suprascapular and axillary nerves).
+- High blood pressure || No reason against it.
+- Asthma that is well controlled || Usually fine.
+- A block on the same side last year || No reason against it.
+# Step by step
+@cut c:isb | Three dark circles
++2 warn: Pain that shoots, or high pressure on the syringe: stop, pull back. The tip may be inside the nerve.
+~ Match the finding to the nerve | Side effects | g4
+Breathes less deeply on one side => Nerve to the diaphragm
+Hoarse voice => Nerve to the vocal cord
+Small pupil, droopy eyelid => Sympathetic chain
+Cannot lift the arm => What you wanted
+> Put the steps in order | Device skill | g6
+Right side, right patient, mark on the skin
+Monitor, IV line, lipid emulsion in reach
+Ultrasound: three circles between two muscles
+Needle from the side, always in view
+Pull on the syringe, then 5 mL
+Look at the spread, repeat
+Check the arm and the breathing
+# Afterward
+@walk 6 8
+? The patient is short of breath after the block, saturation 91%, blood pressure normal. What do you do? | Trouble | g8
++ Sit up, oxygen, ultrasound of diaphragm and lung || Right. The diaphragm stands still on one side. Look for a pneumothorax with the same probe.
+- Lipid emulsion || This is for poisoning: seizure, rhythm.
+- Breathing tube at once || Sitting up and oxygen are enough for most.
+- Needle into the chest || Only with a falling pressure.
+# Remember
+## What to take with you | g9
+- Expect half a diaphragm.
+- Not in severe lung disease.
+- Needle tip always on the screen.
+- Hoarse, droopy eyelid: pass by themselves.
+
+=== skill-hipblock | Nerve block for a broken hip | 1 | 15 | musculoskeletal:nof | Brain, spine and nerve blocks
+goal: Take the pain of a broken hip away in the emergency room with one injection.
+# The problem
+@walk 0 1
+## Why not just morphine? | g3b;g3
+Older patients with a broken hip get confused from pain and from opioids. A block takes most of the pain within 30 minutes, needs fewer opioids, and leads to less confusion.
+src: AAOS guideline on hip fractures in older adults, 2021 | https://www.aaos.org/hipfxcpg
+? When is the best time for the block? | Timing | g4
++ In the emergency room, before the X-ray table if possible || Right. Moving onto the table is what hurts most.
+- After the surgery || It helps then as well, but the worst hours are before.
+- Only if morphine does not work || The block is part of the first line.
+- When the family has left || Timing follows the pain.
+# Step by step
+@cut c:femblock | Under the second layer
++1 tip: From outside to inside: nerve, artery, vein.
+> Put the steps in order | Device skill | g4
+Feeling and movement of the foot written down
+Monitor, IV line, dose worked out by weight
+Ultrasound: artery, then the nerve beside it
+Needle from the outside, two pops
+Pull on the syringe, 5 mL at a time
+Ask about pain when the leg is moved after 20 to 30 minutes
+num: Ropivacaine at most 3 mg/kg: for 50 kg 150 mg, or 30 mL of 0.5% ; Bupivacaine at most 2.5 mg/kg
+? A woman of 45 kg gets bupivacaine 0.25%. How much is the most? | Dose | g3
++ About 45 mL || Right. 45 × 2.5 = 112 mg. 0.25% holds 2.5 mg in each mL. In weak patients stay well below.
+- About 110 mL || That is the milligrams, not the milliliters.
+- About 11 mL || 0.25% is 2.5 mg/mL, not 10.
+- There is no limit under the skin || The drug goes into the blood in any case.
+~ Match the finding to what you do | Afterward | g6
+Leg gives way => Do not let the patient stand alone
+Ringing in the ears => Stop, get the lipid emulsion
+Pain is back after 14 hours => Tablets early, before it wears off
+Calf is tight and pain rises in a fracture of the shaft => Think of pressure in the muscle, call surgery
+@walk 5 6 7
+# Remember
+## What to take with you | g8
+- Early, with ultrasound, dose by weight.
+- Less confusion, fewer opioids.
+- Weak thigh: danger of a fall.
+- Write down the nerves before the needle.
