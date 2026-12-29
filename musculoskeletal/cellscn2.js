@@ -3,7 +3,7 @@
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 // a joint seen in section: two bone ends, cartilage caps, capsule, lining and fluid. o: thin 0..1 (cartilage lost), rough, fluid, col, spur, hard
 const joint = (G, o) => { const {ctx} = G, T = G.TAU, cx = 380, gap = 26 - o.thin * 19, cap = 40 * (1 - o.thin * .82);
-  G.tissue(0, 0, 780, 600, '#7a3a3c', 6, 220, .35);
+  G.tissue(0, 0, 1000, 600, '#7a3a3c', 6, 220, .35);
   // capsule and fluid
   const sw = o.fluid * 48; ctx.fillStyle = '#d8b8a0'; G.blobPath(cx, 300, 322 + sw, 135 + sw * .9, 3, .012); ctx.fill(); ctx.fillStyle = o.lining || '#d87a78'; G.blobPath(cx, 300, 306 + sw, 119 + sw * .9, 3, .012); ctx.fill(); ctx.fillStyle = o.col; G.blobPath(cx, 300, 290 + sw - (o.thick || 0) * 18, 103 + sw * .9 - (o.thick || 0) * 16, 3, .012); ctx.fill();
   for (const s of [-1, 1]) { const y0 = 300 + s * (gap / 2 + cap), f = s < 0 ? y => y : y => y;
@@ -11,7 +11,7 @@ const joint = (G, o) => { const {ctx} = G, T = G.TAU, cx = 380, gap = 26 - o.thi
     // cartilage cap
     ctx.save(); ctx.beginPath(); curve(gap / 2, 232); ctx.lineTo(cx + 225, 300 + s * (gap / 2 + 60)); ctx.lineTo(cx - 225, 300 + s * (gap / 2 + 60)); ctx.closePath(); const g = ctx.createLinearGradient(0, 300 + s * gap / 2, 0, 300 + s * (gap / 2 + 45)); g.addColorStop(0, G.mix('#e8f4fa', '#c8b080', o.rough * .7)); g.addColorStop(1, G.mix('#9ac0d4', '#a08868', o.rough * .7)); ctx.fillStyle = g; ctx.fill(); ctx.restore();
     // bone
-    ctx.save(); ctx.beginPath(); curve(gap / 2 + cap, 228 + o.spur * 0); ctx.lineTo(cx + 190, 300 + s * 330); ctx.lineTo(cx - 190, 300 + s * 330); ctx.closePath(); ctx.fillStyle = '#e4d2a8'; ctx.fill(); ctx.clip(); ctx.strokeStyle = 'rgba(150,115,70,.55)'; ctx.lineWidth = 5; for (let i = 0; i < 95; i++) { const x = cx - 235 + hash(i + 3) * 470, y = 300 + s * (45 + hash(i * 3 + 1) * 270); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (hash(i) - .5) * 46, y + (hash(i + 7) - .5) * 46); ctx.stroke(); }
+    ctx.save(); ctx.beginPath(); curve(gap / 2 + cap, 228 + o.spur * 0); ctx.lineTo(cx + 190, 300 + s * 330); ctx.lineTo(cx - 190, 300 + s * 330); ctx.closePath(); ctx.fillStyle = '#e4d2a8'; ctx.fill(); ctx.clip(); G.spongy(cx - 240, s < 0 ? 0 : 300, 480, 300, {d: 30, seed: 3 + s, tall: 1.4});
     if (o.eat > .02) for (let i = 0; i < 9; i++) { ctx.fillStyle = G.rgba('#6a3a20', .8 * o.eat); G.blobPath(cx - 190 + i * 47, 300 + s * (gap / 2 + cap + 8), 20 * o.eat, 13 * o.eat, i, .15); ctx.fill(); } ctx.restore();
     ctx.strokeStyle = G.mix('#f4e8c8', '#ffffff', o.hard); ctx.lineWidth = 5 + o.hard * 15; ctx.beginPath(); curve(gap / 2 + cap + 3, 224); ctx.stroke();
     if (o.hard > .3) for (const px of [-70, 60]) { ctx.fillStyle = G.rgba('#5a3a28', o.hard * .8); ctx.beginPath(); ctx.ellipse(cx + px, 300 + s * (gap / 2 + cap + 36), 17 * o.hard, 13 * o.hard, 0, 0, T); ctx.fill(); }
@@ -73,7 +73,7 @@ S.push({id: 'tendon-heal', sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 
     {t: 'Repair', d: 'Clot fills the gap in days, cells lay soft collagen for 6 weeks, then fibers line up <b>along the direction of load</b> for up to a year. After an Achilles tear, calf strength often stays <b>10 to 30%</b> lower.'}],
   tx: {on: 'Load it, step by step', d: '<b>Slow, heavy exercise</b> tells the cells to build and line up fibers: the main treatment for a sore tendon, for at least 12 weeks. A full tear is stitched or held with its ends together, then moved early. Avoid steroid injection into or around weight-bearing tendons.', at: 1},
   draw(G) { const {ctx} = G, T = G.TAU; G.bg('#161214', '#050405'); const tx = G.tx, ov = G.on(1), tear = G.on(2), rep = G.on(3), pull = G.pulse(.45), mess = ov * (1 - rep * .45) * (1 - tx * .75), gap = tear * (1 - rep) * 120 + tear * rep * 26;
-    G.tissue(0, 0, 780, 90, '#8a3a40', 4, 60, .4); G.tissue(0, 510, 780, 90, '#8a3a40', 7, 60, .4);
+    G.tissue(0, 0, 1000, 90, '#8a3a40', 4, 60, .4); G.tissue(0, 510, 1000, 90, '#8a3a40', 7, 60, .4);
     const y0 = 130, H = 340, n = 26, mid = 390;
     // bed of the tendon
     ctx.fillStyle = '#4a2c2a'; ctx.fillRect(0, y0 - 14, 780, H + 28);
