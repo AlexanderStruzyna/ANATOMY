@@ -415,10 +415,10 @@ ekg: The yellow curve is flat although no nerve is pressing the brake. That is t
 why: This is mostly a matter of age. Among 20,572 people 0.8 of 1,000 got it each year, and with every 5 years of age the risk was 1.73 times as high [sicknode14]. Operations on the heart, and diseases that store proteins or iron in the heart muscle, can damage the node earlier.
 
 ## The fast part: the atria quiver | four | ra=Right atrium: quivers ; la=Left atrium: quivers ; node=AV node: lets some waves through
-strip: sss live real
-The scars do not stop at the edge of the node. They run through both atria. A wave that meets scar tissue breaks into pieces, and the pieces run around in circles. The atria no longer squeeze, they quiver. This is atrial fibrillation, AF for short.
+strip: af live half
+Here you see the fast part alone, at half speed. The scars do not stop at the edge of the node. They run through both atria. A wave that meets scar tissue breaks into pieces, and the pieces run around in circles. The atria no longer squeeze, they quiver. This is atrial fibrillation, AF for short.
 Hundreds of small waves hit the AV node every minute. It lets some of them through, in no order. So the ventricles beat fast and unevenly.
-ekg: Wait for the fast part. There are no P waves, only a restless line, and no two gaps are the same.
+ekg: There are no P waves, only a restless line, and no two gaps between the QRS complexes are the same.
 why: The two problems feed each other. Up to one in five people with AF also has a sick sinus node, and fast atria change the node so that it becomes slower still [sickaf17].
 go: af | See this part in detail: atrial fibrillation
 
