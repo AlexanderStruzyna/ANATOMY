@@ -70,9 +70,8 @@
 
   // ===========================================================================
   S({
-    id: 'plug', title: 'Bleeding stops: the platelet plug', lv: 'Tissue', group: 'Clotting',
+    id: 'plug', src: [['Review of platelets and clotting, 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7354275/'], ['AABB guideline on platelet transfusion, 2025', 'https://pubmed.ncbi.nlm.nih.gov/40440268/']], title: 'Bleeding stops: the platelet plug', lv: 'Tissue', group: 'Clotting',
     kw: /platelet|bleed|hemostas|hemostas|plug|aspirin|ITP|purpura|petechia/i,
-    src: 'Primary hemostasis: von Willebrand factor, GPIb, activation, GPIIb/IIIa.',
     steps: [
       {t: 'An intact vessel', d: '<b>What you see:</b> the wall of a vessel, cut open. A smooth layer of flat lining cells keeps the blood apart from the pink collagen below. Small yellow platelets drift along the edge and touch nothing.<br><b>Why they stay calm:</b> healthy lining cells constantly release two substances, prostacyclin and nitric oxide, that tell platelets to stay asleep.<br><b>Good to know:</b> a vessel does not clot because it is healthy, not because nothing is there to clot. Damage, infection or a stent takes this protection away.'},
       {t: 'The wall tears', d: '<b>What you see:</b> the lining is open and red cells leave through the tear. The pale fibers sticking out are <b>collagen</b>.<br><b>Why it matters:</b> blood never meets collagen in a healthy vessel. Touching it is the alarm that starts everything that follows. The muscle in the wall also squeezes, which slows the loss for the first minutes.<br><b>At the bedside:</b> firm pressure works for the same reason. It slows the flow, so platelets have time to hold on.'},
@@ -107,9 +106,8 @@
 
   // ===========================================================================
   S({
-    id: 'cascade', title: 'The clotting cascade, and where each drug cuts it', lv: 'Cell', group: 'Clotting',
+    id: 'cascade', src: [['Review of platelets and clotting, 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7354275/'], ['European guideline on major bleeding, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9977110/']], title: 'The clotting cascade, and where each drug cuts it', lv: 'Cell', group: 'Clotting',
     kw: /cascade|INR|PT\b|APTT|aPTT|warfarin|heparin|DOAC|apixaban|rivaroxaban|factor|thrombin|fibrin|hemophilia|hemophilia|vitamin K/i,
-    src: 'Cell-based model: initiation on tissue factor, amplification on the platelet, propagation to a thrombin burst.',
     steps: [
       {t: 'The spark: tissue factor', d: '<b>What you see:</b> the purple pair at the top left is <b>tissue factor</b> with <b>factor VIIa</b>. It switches on factor X (blue), which switches on a little thrombin (red, factor IIa).<br><b>Why it starts:</b> tissue factor sits on cells outside the vessels. Blood only meets it when a wall is torn. The small "a" after a number means "activated".<br><b>Good to know:</b> this first round makes only a trace of thrombin. It is a spark, not yet a clot.'},
       {t: 'Thrombin turns up the volume', d: '<b>What you see:</b> the dashed arrow leads from thrombin back down to three green factors on the platelet surface: V, VIII and XI.<br><b>Why:</b> thrombin switches on its own helpers. Factors V and VIII do not cut anything themselves. They hold the working enzymes in the right place and make them many thousand times faster.<br><b>At the bedside:</b> in hemophilia factor VIII or IX is missing. The spark is there, but it never becomes a fire.'},
@@ -183,7 +181,7 @@
 
   // ===========================================================================
   S({
-    id: 'lysis', title: 'Breaking the clot down, and what D-dimer means', lv: 'Tissue', group: 'Clotting',
+    id: 'lysis', src: [['Review of how clots dissolve, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10024051/'], ['Tranexamic acid: every 15 minutes count, 2018', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5773762/'], ['Study of D-dimer limits in lung embolism, 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8652602/']], title: 'Breaking the clot down, and what D-dimer means', lv: 'Tissue', group: 'Clotting',
     kw: /fibrinolysis|D-dimer|plasmin|tPA|alteplase|tranexamic|lysis|PE\b|pulmonary embol/i,
     steps: [
       {t: 'A clot has formed', d: '<b>What you see:</b> pale fibrin threads fill the vessel and hold red cells and platelets like a net.<br><b>Why it matters where it is:</b> over a wound this net saves you. Inside a deep vein of the leg it blocks the way back to the heart and can break off to the lung.<br><b>Good to know:</b> the body builds clots quickly and clears them slowly, over days to weeks.'},
@@ -250,9 +248,8 @@
   const {chip, blocked, vessel, cells, lay, steps, bigwall, blood} = window.BSCN, TAU = Math.PI * 2;
 
   S({
-    id: 'ttp', title: 'TTP: strings of vWF shredding red cells', lv: 'Tissue', group: 'Red cells',
+    id: 'ttp', src: [['International guideline on TTP, 2025 update', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13470878/'], ['International guideline on the diagnosis of TTP, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8146131/'], ['International advice on the care of TTP, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7880820/']], title: 'TTP: strings of vWF shredding red cells', lv: 'Tissue', group: 'Red cells',
     kw: /TTP|thrombotic thrombocytopenic|ADAMTS13|schistocyte|microangiopath|MAHA|HUS|caplacizumab|plasma exchange/i,
-    src: 'Microangiopathic hemolysis: ADAMTS13 deficiency, platelet-rich microthrombi, mechanical red cell damage.',
     steps: [
       {t: 'Normally the strings are trimmed', d: '<b>What you see:</b> the lining releases short blue strings of <b>von Willebrand factor</b>. The green enzyme <b>ADAMTS13</b> cuts them as they come out.<br><b>Why cutting is needed:</b> fresh strings are huge and catch platelets by themselves. Cut to normal size, they stick only where a wall is torn.<br><b>Good to know:</b> one enzyme does this job, and there is no backup.'},
       {t: 'The enzyme is missing', d: '<b>What you see:</b> no green enzyme. Long strings stay fixed to the wall and wave in the blood.<br><b>Why:</b> in <b>TTP</b> the body makes an antibody against its own ADAMTS13, and less than 10% of its activity is left. Rarely the gene is broken from birth.<br><b>At the bedside:</b> take the blood sample for ADAMTS13 before plasma is given. Do not wait for the result, which often takes a day or more.'},
@@ -280,7 +277,7 @@
   });
 
   S({
-    id: 'dic', title: 'DIC: clotting everywhere, then bleeding everywhere', lv: 'Tissue', group: 'Clotting',
+    id: 'dic', src: [['Review of DIC in sepsis, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10202753/']], title: 'DIC: clotting everywhere, then bleeding everywhere', lv: 'Tissue', group: 'Clotting',
     kw: /DIC|disseminated intravascular|consumptive|sepsis|fibrinogen|placental abruption|APL/i,
     steps: [
       {t: 'The clotting starts everywhere', d: '<b>What you see:</b> a net of tiny vessels in healthy tissue. Purple dots of <b>tissue factor</b> appear in the blood.<br><b>Why:</b> normally tissue factor stays outside the vessels. Sepsis, major injury, a torn placenta or some leukemias release it straight into the blood, so clotting starts everywhere at once.<br><b>Good to know:</b> DIC (disseminated intravascular coagulation) is never a disease by itself. There is always a cause behind it.'},
@@ -328,7 +325,7 @@
   });
 
   S({
-    id: 'haemolysis', title: 'Where red cells die, and what the labs show', lv: 'Cell', group: 'Red cells',
+    id: 'haemolysis', src: [['International consensus on immune hemolysis, 2020', 'https://pubmed.ncbi.nlm.nih.gov/31839434/']], title: 'Where red cells die, and what the labs show', lv: 'Cell', group: 'Red cells',
     kw: /hemolysis|hemolysis|haptoglobin|LDH|bilirubin|Coombs|AIHA|spherocyt|reticulocyt|jaundice/i,
     steps: [
       {t: 'A red cell lives 120 days', d: '<b>What you see:</b> on the right, young red cells in a vessel. On the left, an old one is swallowed by a <b>macrophage</b>, a cleaning cell in the spleen.<br><b>Why they wear out:</b> a red cell has no nucleus and cannot repair itself. It gets stiff and no longer fits through the narrow gaps of the spleen.<br><b>Good to know:</b> about 1% of all red cells are replaced every day. <b>Hemolysis</b> means that they die faster than that.'},
@@ -398,9 +395,8 @@
   const {chip, blocked, vessel, cells, lay, steps, bigwall, blood} = window.BSCN, TAU = Math.PI * 2;
 
   S({
-    id: 'buffer', title: 'Acid arrives: buffering, then the lungs', lv: 'Cell', group: 'Acid-base',
+    id: 'buffer', src: [['French guideline on acid blood, 2019', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6695455/'], ['US and European consensus on diabetic emergencies, 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/']], title: 'Acid arrives: buffering, then the lungs', lv: 'Cell', group: 'Acid-base',
     kw: /acidosis|alkalosis|bicarbonate|pH|buffer|Winters|compensation|CO2|lactate|ketoacid|DKA/i,
-    src: 'The bicarbonate buffer, respiratory compensation and why the expected PaCO2 matters.',
     steps: [
       {t: 'The buffer stands ready', d: '<b>What you see:</b> one line of molecules: acid (H⁺) and <b>bicarbonate</b> on the left, carbonic acid in the middle, water and <b>carbon dioxide</b> on the right. Bicarbonate is 24 and the pH 7.40.<br><b>Why it matters:</b> the line can run both ways. The pH depends on the balance between bicarbonate, which the kidneys control, and carbon dioxide, which the lungs control.<br><b>Good to know:</b> pH runs the "wrong" way. More acid means a lower number. Normal is 7.35 to 7.45.'},
       {t: 'Acid arrives', d: '<b>What you see:</b> red dots of acid enter the blood. The pH has not changed yet.<br><b>Where it comes from:</b> ketones when insulin is missing, lactate when tissue gets too little oxygen, or acid that failing kidneys can no longer remove. Some poisons do it too.<br><b>Why the body cares:</b> enzymes, heart muscle and the drugs that raise blood pressure all work worse in acid blood.'},
@@ -409,7 +405,7 @@
       {t: 'Are the lungs doing enough?', d: '<b>What you see:</b> the rule at the top: expected carbon dioxide = 1.5 × bicarbonate + 8, give or take 2. Here 1.5 × 8 + 8 = <b>20 mmHg</b>.<br><b>How to use it:</b> compare with the blood gas. About 20: the lungs answer as they should. Clearly higher, for example 32: the patient is getting tired or cannot breathe enough. That is an emergency even though 32 looks "low". Clearly lower: something else drives the breathing too, such as sepsis, pain or aspirin poisoning.'},
       {t: 'The kidney finishes the job', d: '<b>What you see:</b> the kidney now sends acid out and gives bicarbonate back.<br><b>Why it is slow:</b> it has to build ammonia to carry the acid into the urine. That takes 2 to 5 days to reach full strength.<br><b>Good to know:</b> lungs buy time. Only the kidney removes this acid for good, while liver and muscle can burn off ketones and lactate once the cause is treated.'}
     ],
-    tx: {on: 'Fix the cause', at: 2, d: '<b>What changes:</b> the acid stops coming, the green bar climbs and the breathing calms down.<br><b>What that means in practice:</b> insulin and fluid for ketones, oxygen and circulation for lactate, dialysis for kidney failure or some poisons.<br><b>About bicarbonate from a bottle:</b> it turns into carbon dioxide, which the lungs must remove, and it lowers potassium and calcium. It is kept for a pH below about 6.9 to 7.1, depending on the cause, or for bicarbonate that was lost.'},
+    tx: {on: 'Fix the cause', at: 2, d: '<b>What changes:</b> the acid stops coming, the green bar climbs and the breathing calms down.<br><b>What that means in practice:</b> insulin and fluid for ketones, oxygen and circulation for lactate, dialysis for kidney failure or some poisons.<br><b>About bicarbonate from a bottle:</b> it turns into carbon dioxide, which the lungs must remove, and it lowers potassium and calcium. It is kept for a pH below 7.0 in diabetic ketoacidosis, for 7.2 or less when the kidneys fail too, or for bicarbonate that was lost.'},
     draw(G) {
       G.inblood({a: .26});
       const ctx = G.ctx, heal = G.tx, load = G.on(1) * (1 - heal * .9);
@@ -459,7 +455,7 @@
   });
 
   S({
-    id: 'gap', title: 'The anion gap: what is taking bicarbonate\u2019s place', lv: 'Cell', group: 'Acid-base',
+    id: 'gap', src: [['French guideline on acid blood, 2019', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6695455/']], title: 'The anion gap: what is taking bicarbonate\u2019s place', lv: 'Cell', group: 'Acid-base',
     kw: /anion gap|delta ratio|NAGMA|normal anion gap|RTA|diarrhea|diarrhea|unmeasured|albumin correct/i,
     steps: [
       {t: 'Plus and minus are always equal', d: '<b>What you see:</b> the red column is sodium (140, positive). The blue and green column is chloride (100) and bicarbonate (24), both negative. The small white block is what is missing: 16.<br><b>Why there is a gap:</b> blood always holds as many positive as negative charges. The lab simply does not measure all the negative ones. The rest is mostly the protein <b>albumin</b>.<br><b>How to work it out:</b> sodium − chloride − bicarbonate. Normal is about 8 to 12, up to 16 in some labs. Use the range of your own lab.'},
@@ -510,7 +506,7 @@
   });
 
   S({
-    id: 'kshift', title: 'Potassium: 98% of it is hiding inside cells', lv: 'Cell', group: 'Electrolytes',
+    id: 'kshift', src: [['Review of high potassium, 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12660465/'], ['Review of high potassium, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10166290/']], title: 'Potassium: 98% of it is hiding inside cells', lv: 'Cell', group: 'Electrolytes',
     kw: /potassium|hyperkalaem|hyperkalem|hypokalaem|hypokalem|insulin|albuterol|albuterol|Na.K.ATPase|K\+/i,
     steps: [
       {t: 'Where potassium lives', d: '<b>What you see:</b> the wall of a cell. Below it, inside the cell, are many purple potassium dots. Above it, in the blood, only a few. The level is 4.0.<br><b>Why:</b> the blue pump moves 3 sodium out and 2 potassium in, day and night. About 98% of all potassium is inside cells.<br><b>Why it matters:</b> this difference gives nerves and heart muscle their electrical charge. A small change in the blood is a big change for the heart.'},
@@ -560,7 +556,7 @@
   });
 
   S({
-    id: 'hyperk', title: 'Hyperkalemia at the myocyte, and what calcium does', lv: 'Cell', group: 'Electrolytes',
+    id: 'hyperk', src: [['Review of high potassium, 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12660465/'], ['Review of high potassium, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10166290/']], title: 'Hyperkalemia at the myocyte, and what calcium does', lv: 'Cell', group: 'Electrolytes',
     kw: /hyperkalaem|hyperkalem|peaked T|calcium gluconate|sine wave|ECG|membrane potential|arrest/i,
     steps: [
       {t: 'Potassium rises to 5.8', d: '<b>What you see:</b> top left the wall of a heart muscle cell, with potassium (purple) in the blood above it. On the right the electrical charge of the cell during one beat: gray is normal, pink is now. The <b>resting</b> line has moved from −90 up to −81 mV.<br><b>Why:</b> a cell is charged because potassium leaks out of it. More potassium outside means less leaks out, so the cell is less charged.<br><b>At the bedside:</b> the ECG can still be normal. A normal ECG does not make a high potassium safe.'},
@@ -576,7 +572,7 @@
   });
 
   S({
-    id: 'osmo', title: 'Sodium is about water, and the brain pays for it', lv: 'Cell', group: 'Electrolytes',
+    id: 'osmo', src: [['Review of 3% saline for low sodium, 2022', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10332848/'], ['Analysis of how fast to correct sodium, 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11574719/'], ['Review of SIADH and low sodium, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10502587/']], title: 'Sodium is about water, and the brain pays for it', lv: 'Cell', group: 'Electrolytes',
     kw: /sodium|hyponatraem|hyponatrem|hypernatraem|SIADH|osmolality|ADH|vasopressin|hypertonic|osmotic demyelination/i,
     steps: [
       {t: 'Sodium measures water', d: '<b>What you see:</b> a brain that fits well in its skull. On the right a <b>collecting duct</b> of the kidney next to a blood vessel. Sodium is 140.<br><b>Why sodium is about water:</b> the number says how much sodium there is in each liter of water. If water is added, it falls, although no salt was lost.<br><b>Good to know:</b> a low sodium therefore usually means too much water, not too little salt.'},
@@ -615,7 +611,7 @@
   });
 
   S({
-    id: 'o2', title: 'Hemoglobin picking up and letting go of oxygen', lv: 'Cell', group: 'Gas',
+    id: 'o2', src: [['Review of oxygen in the blood, 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8384474/']], title: 'Hemoglobin picking up and letting go of oxygen', lv: 'Cell', group: 'Gas',
     kw: /oxygen|saturation|SaO2|PaO2|Bohr|2,3-DPG|dissociation|P\/F|A-a|hypoxaem|hypoxem|anemia/i,
     steps: [
       {t: 'Four seats for oxygen', d: '<b>What you see:</b> one hemoglobin molecule, the red protein that fills a red blood cell. It is built from four chains, and each chain holds one oxygen molecule on an iron atom.<br><b>Why it matters:</b> the seats help each other. The first oxygen binds slowly. Once it is in, the whole molecule changes shape and the next ones bind easily. In the same way, once one leaves, the others leave more easily. So hemoglobin fills up completely in the lung and still lets go in the body.'},
@@ -657,7 +653,7 @@
   const {chip, blocked, vessel, cells, lay, steps, bigwall, blood} = window.BSCN, TAU = Math.PI * 2;
 
   S({
-    id: 'marrow', title: 'Making a red cell, and what stops the line', lv: 'Tissue', group: 'Marrow',
+    id: 'marrow', src: [['Review of erythropoietin, 2013', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3731139/'], ['Expert consensus on vitamin B12 deficiency, 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11050313/']], title: 'Making a red cell, and what stops the line', lv: 'Tissue', group: 'Marrow',
     kw: /marrow|erythropoie|EPO|erythropoietin|reticulocyt|B12|folate|megaloblast|aplastic|iron|anemia|anemia/i,
     steps: [
       {t: 'The kidney gives the order', d: '<b>What you see:</b> the kidney, top left, sends green messenger molecules into the bone marrow. This is <b>erythropoietin</b>. In the marrow, young blood cells wait between the pale beams of bone.<br><b>Why the kidney:</b> its cells sense how much oxygen the blood brings. Less oxygen means more of the messenger.<br><b>At the bedside:</b> damaged kidneys send too little, so people with chronic kidney disease get anemia. It can be replaced by injection.'},
@@ -686,7 +682,7 @@
   });
 
   S({
-    id: 'neut', title: 'Infection: what the white cell count is telling you', lv: 'Tissue', group: 'White cells',
+    id: 'neut', src: [['German guideline on fever with low white cells, 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11836497/'], ['US guideline on fever with low white cells, 2018', 'https://pubmed.ncbi.nlm.nih.gov/29461916/']], title: 'Infection: what the white cell count is telling you', lv: 'Tissue', group: 'White cells',
     kw: /neutrophil|white cell|WCC|WBC|left shift|band|sepsis|infection|neutropen|G-CSF|toxic granulation|ANC/i,
     steps: [
       {t: 'White cells roll along the wall', d: '<b>What you see:</b> white <b>neutrophils</b> roll slowly along the wall of a vessel while red cells rush past. Green bacteria lie in the tissue below.<br><b>Why it matters:</b> about half of these cells stick loosely to vessel walls and are not counted in a blood test.<br><b>At the bedside:</b> stress, exercise, epinephrine or steroids shake them loose. The count can double within hours without any infection.'},
@@ -751,7 +747,7 @@
   });
 
   S({
-    id: 'tls', title: 'Tumor lysis: a million cells bursting at once', lv: 'Cell', group: 'Marrow',
+    id: 'tls', src: [['Review of tumor lysis syndrome, 2017', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5295804/']], title: 'Tumor lysis: a million cells bursting at once', lv: 'Cell', group: 'Marrow',
     kw: /tumor lysis|tumor lysis|TLS|urate|uric acid|rasburicase|phosphate|hyperkalemia after chemo|allopurinol/i,
     steps: [
       {t: 'A tumor full of cells', d: '<b>What you see:</b> tightly packed cells of a fast-growing leukemia or lymphoma.<br><b>Why this is a risk:</b> each cell holds potassium, phosphate and DNA. As long as the cells live, none of it reaches the blood.<br><b>At the bedside:</b> the risk is highest with very high white counts, Burkitt lymphoma, acute leukemia, a high LDH and kidneys that were weak before.'},
@@ -818,7 +814,7 @@
   });
 
   S({
-    id: 'ahtr', title: 'The wrong unit of blood', lv: 'Cell', group: 'Transfusion',
+    id: 'ahtr', src: [['Review of transfusion reactions, 2016', 'https://pubmed.ncbi.nlm.nih.gov/27083327/']], title: 'The wrong unit of blood', lv: 'Cell', group: 'Transfusion',
     kw: /transfusion|ABO|hemolytic reaction|hemolytic reaction|AHTR|TRALI|TACO|febrile reaction|crossmatch|wrong blood/i,
     steps: [
       {t: 'Antibodies are waiting', d: '<b>What you see:</b> group A blood from the bag runs into someone with group O. The pale donor cells carry yellow A markers. Purple Y-shaped <b>antibodies</b> grab them at once. The patient\'s own cells are left alone.<br><b>Why they are already there:</b> we meet similar markers on bacteria in the gut early in life. So a group O person has antibodies against A and B without ever having had a transfusion.<br><b>Good to know:</b> this is why this mistake is violent from the first few milliliters.'},
@@ -848,7 +844,7 @@
   });
 
   S({
-    id: 'sickle', title: 'Sickle cell: hemoglobin that crystallizes', lv: 'Cell', group: 'Red cells',
+    id: 'sickle', src: [['American hematology guideline on sickle cell pain, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7322963/'], ['American hematology guideline on sickle cell transfusion, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6988392/']], title: 'Sickle cell: hemoglobin that crystallizes', lv: 'Cell', group: 'Red cells',
     kw: /sickle|HbS|vaso-occlusive|crisis|acute chest|exchange transfusion|hydroxyurea|hydroxyurea/i,
     steps: [
       {t: 'Hemoglobin that forms fibers', d: '<b>What you see:</b> left, sickle hemoglobin with oxygen: the molecules float apart. Right, without oxygen: they lock together into long, stiff fibers.<br><b>Why:</b> one single building block of the protein is different (valine instead of glutamate). It makes a sticky spot that shows only when the oxygen is gone.<br><b>Good to know:</b> with one changed gene (<b>sickle cell trait</b>) people are nearly always healthy. The disease needs two.'},
@@ -882,7 +878,7 @@
   });
 
   S({
-    id: 'g6pd', title: 'G6PD: the red cell with no defense against oxidation', lv: 'Cell', group: 'Red cells',
+    id: 'g6pd', src: [['US guideline on drugs in G6PD deficiency, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10281211/']], title: 'G6PD: the red cell with no defense against oxidation', lv: 'Cell', group: 'Red cells',
     kw: /G6PD|oxidative|Heinz|bite cell|favism|primaquine|rasburicase|nitrofurantoin|methemoglobin/i,
     steps: [
       {t: 'One pathway protects the cell', d: '<b>What you see:</b> a red cell and above it a short chain: a sugar, the enzyme <b>G6PD</b>, and <b>NADPH</b>, a charged battery.<br><b>Why this one enzyme matters:</b> other cells can charge this battery in several ways. A red cell has no mitochondria and only this way.<br><b>Good to know:</b> the gene lies on the X chromosome, so mostly men are affected. It is common where malaria was common, because it gives some protection against it.'},
@@ -942,7 +938,7 @@
   const {chip, blocked, vessel, cells, lay, steps, bigwall, blood} = window.BSCN, TAU = Math.PI * 2;
 
   S({
-    id: 'bili', title: 'Bilirubin, and what the liver tests are telling you', lv: 'Cell', group: 'Liver',
+    id: 'bili', src: [['American guideline on abnormal liver tests, 2017', 'https://pubmed.ncbi.nlm.nih.gov/27995906/'], ['Review of Gilbert syndrome, 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11866151/'], ['European guideline on bile duct stones, 2019', 'https://pubmed.ncbi.nlm.nih.gov/30943551/']], title: 'Bilirubin, and what the liver tests are telling you', lv: 'Cell', group: 'Liver',
     kw: /bilirubin|jaundice|ALT|AST|ALP|GGT|cholestasis|hepatitis|R factor|Gilbert|liver/i,
     steps: [
       {t: 'Where bilirubin comes from', d: '<b>What you see:</b> the spleen, on the left, breaks down old red cells. Yellow <b>bilirubin</b> rides on a carrier protein (albumin) to a liver cell in the middle.<br><b>Why it needs a ride:</b> this first form does not dissolve in water. It is called <b>unconjugated</b> or indirect.<br><b>At the bedside:</b> it cannot get into the urine. Yellow eyes with normal-colored urine point to a problem before the liver, mostly too many red cells breaking down.'},
@@ -951,7 +947,7 @@
       {t: 'Read the pattern', d: '<b>What you see:</b> three bars. <b>ALP</b> and <b>GGT</b> are very high, <b>ALT</b> only a little.<br><b>Why:</b> ALT sits inside liver cells and leaks when they are hurt. ALP and GGT come from the bile ducts and rise when bile is held back.<br><b>A first guide:</b> ALT and AST in the thousands: acetaminophen, too little blood flow or viral hepatitis. ALP and GGT high: blocked ducts. ALP high with normal GGT: bone. AST twice as high as ALT: often alcohol.'},
       {t: 'What the liver can still do', d: '<b>What you see:</b> two more bars, albumin and <b>INR</b>.<br><b>Why these are different:</b> ALT and bilirubin show damage. Albumin, INR and blood sugar show whether the liver still <b>works</b>, because it makes the proteins and the sugar.<br><b>At the bedside:</b> a rising INR together with confusion means acute liver failure. Call a transplant center early. A falling ALT with a rising INR is not recovery: there are no cells left to leak.'}
     ],
-    tx: {on: 'Open the duct', at: 3, d: '<b>What changes:</b> the stone is gone, the bile flows and the bars fall.<br><b>How:</b> with an endoscope through the mouth (<b>ERCP</b>) a stone is removed or a small tube (stent) is placed. If that fails, a drain goes in through the skin.<br><b>What to expect:</b> ALP and bilirubin fall over days, the itching sooner.<br><b>Emergency:</b> fever, jaundice and pain together mean infected bile (<b>cholangitis</b>). Antibiotics alone are not enough. The duct must be opened, within 24 hours if the patient is very ill.'},
+    tx: {on: 'Open the duct', at: 3, d: '<b>What changes:</b> the stone is gone, the bile flows and the bars fall.<br><b>How:</b> with an endoscope through the mouth (<b>ERCP</b>) a stone is removed or a small tube (stent) is placed. If that fails, a drain goes in through the skin.<br><b>What to expect:</b> ALP and bilirubin fall over days, the itching sooner.<br><b>Emergency:</b> fever, jaundice and pain together mean infected bile (<b>cholangitis</b>). Antibiotics alone are not enough. The duct must be opened: within 12 hours in septic shock, otherwise within 2 to 3 days.'},
     draw(G) {
       G.bg('#1c1208', '#080503');
       const ctx = G.ctx, heal = G.tx;
@@ -1004,7 +1000,7 @@
   });
 
   S({
-    id: 'hit', title: 'Heparin-induced thrombocytopenia: a low count that clots', lv: 'Cell', group: 'Clotting',
+    id: 'hit', src: [['American hematology guideline on HIT, 2018', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6258919/'], ['Review of tablets for HIT, 2018', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6714680/']], title: 'Heparin-induced thrombocytopenia: a low count that clots', lv: 'Cell', group: 'Clotting',
     kw: /HIT|heparin|PF4|argatroban|fondaparinux|4T|thrombocytopenia on heparin/i,
     steps: [
       {t: 'Heparin meets a platelet protein', d: '<b>What you see:</b> a chain of heparin wraps around a yellow protein, <b>platelet factor 4</b> (PF4). On the right platelets are calm and the count is 240,000.<br><b>Why they join:</b> heparin has a strong negative charge and PF4 a positive one.<br><b>Good to know:</b> together they look foreign to the immune system. It happens more with ordinary heparin than with enoxaparin, and more after surgery.'},
@@ -1064,9 +1060,8 @@
   });
 
   S({
-    id: 'sample', title: 'Before the result: what happens to the sample', lv: 'Cell', group: 'Laboratory',
+    id: 'sample', src: [['Review of false potassium results, 2023', 'https://pubmed.ncbi.nlm.nih.gov/37042478/'], ['Review of false low platelet counts, 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12358786/'], ['European advice on the order of blood tubes, 2017', 'https://pubmed.ncbi.nlm.nih.gov/27444170/']], title: 'Before the result: what happens to the sample', lv: 'Cell', group: 'Laboratory',
     kw: /hemolyzed sample|hemolyzed|pseudohyperkalemia|artifact|artifact|clumping|drip arm|contaminat|EDTA|lipemic|repeat the sample/i,
-    src: 'Pre-analytical error: the commonest cause of a result that does not fit the patient.',
     steps: [
       {t: 'What the lab measures', d: '<b>What you see:</b> a tube after spinning. The heavy red cells are at the bottom, a thin layer of white cells and platelets above them, and clear yellow <b>plasma</b> on top. The circle shows the same blood under the microscope.<br><b>Why it matters:</b> potassium, sodium and sugar are measured in the plasma. Everything that changes the blood between vein and machine changes the result.<br><b>Good to know:</b> most laboratory errors happen before the sample reaches the machine.'},
       {t: 'Red cells burst in the tube', d: '<b>What you see:</b> the plasma is pink and the potassium reads 7.9. In the circle red cells have burst and release potassium (purple).<br><b>Why:</b> cells hold about 30 times more potassium than plasma. A thin needle, a hard pull on the syringe, shaking, or a clenched fist breaks them.<br><b>At the bedside:</b> the report says "<b>hemolyzed</b>". LDH and AST are falsely high too. If the ECG is normal, repeat it. If the ECG has changed or the kidneys have failed, treat first.'},
@@ -1103,14 +1098,14 @@
   });
 
   S({
-    id: 'dkacell', title: 'Diabetic ketoacidosis, from the inside of the cell', lv: 'Cell', group: 'Acid-base',
+    id: 'dkacell', src: [['US and European consensus on diabetic emergencies, 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/'], ['2024 consensus on diabetic emergencies in detail', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900/']], title: 'Diabetic ketoacidosis, from the inside of the cell', lv: 'Cell', group: 'Acid-base',
     kw: /DKA|ketoacidosis|ketone|insulin|beta-hydroxybutyrate|HHS|hyperglycaem|hyperglycem|osmotic diuresis/i,
     steps: [
       {t: 'Sugar outside, hunger inside', d: '<b>What you see:</b> the blood above the cell wall is full of sugar (yellow), 504 mg/dL. The blue-gray doors are shut and the muscle cell below gets almost none.<br><b>Why:</b> <b>insulin</b> is the key that opens these doors. Without it the cell starves in the middle of plenty, and the liver makes even more sugar because it believes that you are fasting.<br><b>At the bedside:</b> thirst, much urine and weight loss over days. In about a third of young people with type 1 diabetes this is the first sign of the disease.'},
       {t: 'The liver turns fat into acid', d: '<b>What you see:</b> fat from the body reaches the liver, which turns yellow and sends out <b>ketones</b>. The pH falls to 7.08.<br><b>Why:</b> without insulin fat tissue breaks down without a brake. Ketones are an emergency fuel, but they are acids.<br><b>At the bedside:</b> the breath smells of fruit, breathing is deep and fast, the belly hurts. Measure <b>beta-hydroxybutyrate</b> in the blood. The urine test misses this main ketone. With SGLT2 drugs the sugar can be nearly normal.'},
       {t: 'Water and salt are lost', d: '<b>What you see:</b> sugar runs over into the urine and pulls water, sodium and potassium with it.<br><b>How much:</b> an adult loses about 6 liters of water. This makes the blood thicker, the kidneys weaker and the sugar even higher.<br><b>At the bedside:</b> sodium looks too low because sugar pulls water into the blood. Correct it: add 1.6 for every 100 mg/dL of sugar above 100. Here 504 adds about <b>6</b>.'},
       {t: 'Potassium is the trap', d: '<b>What you see:</b> potassium in the blood is 5.4, but the body has lost a great deal of it into the urine.<br><b>Why it looks fine:</b> without insulin potassium leaves the cells and fills up the blood. As soon as insulin arrives it rushes back in, and the level can fall within an hour to a point where the heart fails.<br><b>At the bedside:</b> check potassium <b>before</b> insulin. Below 3.5: give potassium first and wait with insulin.'},
-      {t: 'The order of treatment', d: '<b>What you see:</b> the doors open, sugar enters the cell, and the numbers improve.<br><b>Step by step:</b> 1. Fluid: about 1 liter in the first hour. 2. Potassium in the fluid once it is 5.0 or less and urine is flowing. 3. Insulin into a vein, 0.1 unit per kg an hour. 4. When sugar is below 250, add <b>dextrose</b> and keep the insulin running.<br><b>Why add sugar to someone with high sugar:</b> the insulin is needed to stop the ketones, not only to lower the sugar.'},
+      {t: 'The order of treatment', d: '<b>What you see:</b> the doors open, sugar enters the cell, and the numbers improve.<br><b>Step by step:</b> 1. Fluid: about 1 liter in the first hour. 2. Potassium in the fluid once it is 5.0 or less and urine is flowing. 3. Insulin into a vein, 0.1 unit per kg an hour. 4. When sugar is below 250, add <b>dextrose</b>, halve the insulin to 0.05 unit and keep it running.<br><b>Why add sugar to someone with high sugar:</b> the insulin is needed to stop the ketones, not only to lower the sugar.'},
       {t: 'When is it over?', d: '<b>What you see:</b> glucose 180, pH 7.35, bicarbonate 19, ketones 0.4. The liver has stopped making acid.<br><b>The rule:</b> ketones below 0.6 <b>and</b> a pH of 7.3 or more or a bicarbonate of 18 or more. A normal sugar alone is not enough.<br><b>Common mistake:</b> stopping the drip as soon as the sugar is fine. Give long-acting insulin under the skin <b>1 to 2 hours before</b> you stop it, or the ketones return.'}
     ],
     tx: {on: 'Fluid, potassium, insulin', at: 3, d: '<b>What changes:</b> the doors open, sugar goes in and the liver stops making ketones.<br><b>How fast it should go:</b> sugar down by 50 to 75 mg/dL an hour, bicarbonate up by about 3 an hour. Check sugar every hour, potassium and the gas every 2 to 4 hours.<br><b>Watch out for:</b> headache, drowsiness or a slow pulse, above all in children. This can be brain swelling. Also look for the trigger: infection, missed insulin, a heart attack.'},

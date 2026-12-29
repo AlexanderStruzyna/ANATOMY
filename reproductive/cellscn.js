@@ -6,7 +6,7 @@ const FSH = d => .35 + .25 * Math.exp(-(((d - 3) / 3) ** 2)) + .45 * Math.exp(-(
 const LH = d => .2 + .8 * Math.exp(-(((d - 13.5) / .9) ** 2)) - .05 * Math.exp(-(((d - 21) / 4) ** 2));
 const E2 = d => .15 + .75 * Math.exp(-(((d - 12.5) / 2) ** 2)) + .35 * Math.exp(-(((d - 21) / 3) ** 2));
 const P4 = d => .05 + .9 * Math.exp(-(((d - 21) / 3.2) ** 2));
-S.push({id: 'cycle', sim: 'reproductive', lv: 'Organ', title: 'The menstrual cycle: ovary, hormones and lining', zin: 'fert',
+S.push({id: 'cycle', src: [['Review of cycle hormones, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10979803/'], ['CDC guideline: which contraceptive is safe, 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11315372/']], sim: 'reproductive', lv: 'Organ', title: 'The menstrual cycle: ovary, hormones and lining', zin: 'fert',
   kw: /menstru|cycle|ovulat|follic|corpus luteum|lh surge|fsh|estrogen|estrogen|progesterone|endometri|period|amenorr|pcos|contracept/i,
   steps: [
     {t: 'Day 1 to 5: bleeding', d: '<b>What you see:</b> the lining of the uterus is shed. On top left the four hormones over 28 days, on the right the ovary.<br><b>Why it bleeds:</b> progesterone has fallen.<br><b>What is normal:</b> every 24 to 38 days, up to 8 days.<br><b>At the bedside:</b> a full pad <b>every hour</b>, clots larger than a quarter, or tiredness: measure hemoglobin <b>and</b> ferritin.'},
@@ -49,7 +49,7 @@ G.label(ox + 56, oy + (pill > .5 ? 14 : 40), pill > .5 ? 'No egg ripens' : ['Sma
 G.label(s === 4 && pill < .5 ? 446 : 500, s === 4 && pill < .5 ? base - th * .5 : rag(500) + 6, pill > .5 ? 'Thin, calm lining' : ['Lining is shed', 'Lining grows', 'Thick lining', 'Lining is ready', 'Arteries tighten'][s], 300, 320, {fs: 17});
 G.label(836, base + 28, 'Muscle', 930, 578, {fs: 16}); if (s > 0 && pill < .5) G.label(391, base - th * .45, 'Gland', 90, 330, {fs: 16});
 }});
-S.push({id: 'fert', sim: 'reproductive', lv: 'Cell', title: 'Fertilization and implantation', zout: 'cycle', zin: null,
+S.push({id: 'fert', src: [['Review of how an embryo settles in, 2012', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6322836/']], sim: 'reproductive', lv: 'Cell', title: 'Fertilization and implantation', zout: 'cycle', zin: null,
   kw: /fertili|implant|embryo|blastocyst|zygote|hcg|ectopic|ivf|conception|early pregnancy/i,
   steps: [
     {t: 'The egg is waiting', d: '<b>What you see:</b> the egg with its helper cells in the wide part of the <b>fallopian tube</b>. Fine hairs move it along.<br><b>How long:</b> the egg lives for about <b>12 to 24 hours</b>, sperm up to 5 days.<br><b>Good to know:</b> smoking and earlier chlamydia damage the hairs.'},
@@ -73,7 +73,7 @@ S.push({id: 'fert', sim: 'reproductive', lv: 'Cell', title: 'Fertilization and i
     G.label(x, y - zr - 8, ['Egg (oocyte) in its zona', 'Zygote: one sperm got in', 'Morula → blastocyst', 'Blastocyst implanting'][st], x, 70, {fs: 16});
     const day = ['Day 0', 'Day 0–1', 'Days 2–5', 'Days 6–10'][st]; G.readout(20, 520, 160, [[day + ' after ovulation']], 13);
   }});
-S.push({id: 'placenta', sim: 'reproductive', lv: 'Tissue', title: 'Placenta: how mother and baby exchange', zout: 'aortocaval',
+S.push({id: 'placenta', src: [['Review of the human placenta, 2015', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4305167/']], sim: 'reproductive', lv: 'Tissue', title: 'Placenta: how mother and baby exchange', zout: 'aortocaval',
   kw: /placent|villi|fetal|fetal|umbilical cord|abruption|previa|praevia|preeclamp|pre-eclamp|iugr|fgr|magnesium|gestational diabet|hba|fetal hemoglobin/i,
   steps: [
     {t: 'Two circulations side by side', d: '<b>What you see:</b> the trees with blue and red vessels belong to the baby. They hang in the <b>mother\'s</b> blood, which sprays out of wide arteries at the bottom.<br><b>The important point:</b> the two bloods do <b>not</b> mix.<br><b>Good to know:</b> at the end of pregnancy about 500 to 700 mL of the mother\'s blood flow here every minute.'},
@@ -99,7 +99,7 @@ S.push({id: 'placenta', sim: 'reproductive', lv: 'Tissue', title: 'Placenta: how
     const bp = pe > .3 ? Math.round(166 - G.tx * 26) + '/' + Math.round(112 - G.tx * 16) : '112/70';
     G.readout(770, 430, 215, [['Mother\'s pressure ' + bp, pe > .3 ? '#ff6060' : '#5fe08a'], ['Baby\'s oxygen ~' + Math.round(70 - pe * 15) + (pe > .3 ? '%, too low' : '%, normal here')]], 16);
   }});
-S.push({id: 'aortocaval', sim: 'reproductive', lv: 'Organ', title: 'Cutaway: the pregnant uterus pressing on the IVC and aorta', zin: 'placenta',
+S.push({id: 'aortocaval', src: [['American Heart Association 2025: special situations', 'https://pubmed.ncbi.nlm.nih.gov/41122889/'], ['Study of lying positions in pregnancy', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10525953/']], sim: 'reproductive', lv: 'Organ', title: 'Cutaway: the pregnant uterus pressing on the IVC and aorta', zin: 'placenta',
   kw: /aortocaval|supine|ivc|vena cava|aorta|pregnan|third trimester|uterine displacement|left lateral|maternal cardiac arrest|perimortem|hypotension|blood volume|cardiac output/i,
   steps: [
     {t: 'Pregnancy changes the circulation', d: '<b>What you see:</b> a cut through the belly at the end of pregnancy, the mother lying on her side. The big vein (blue) and the aorta lie beside the spine. Cardiac output 6.5 L.<br><b>What is normal now:</b> 40 to 50% more plasma, a pulse 10 to 20 higher, a slightly lower blood pressure, hemoglobin down to about 11.<br><b>The trap:</b> she can lose <b>1 to 1.5 liters</b> of blood before the pressure falls.'},
@@ -134,7 +134,7 @@ S.push({id: 'aortocaval', sim: 'reproductive', lv: 'Organ', title: 'Cutaway: the
     G.text(785, 178, 'Cardiac output ' + co + ' L/min', {al: 'left', fs: 15, col: hyp > .3 ? '#ffb03a' : '#5fe08a'}); G.text(785, 208, 'BP ' + sbp + '/' + Math.round(sbp * .58), {al: 'left', fs: 17, col: sbp < 90 ? '#ff6060' : '#5fe08a'});
     G.text(785, 238, 'Fetal HR ' + fhr, {al: 'left', fs: 17, col: fhr < 110 ? '#ff6060' : '#5fe08a'}); G.text(785, 268, G.step === 0 ? 'Blood volume +45%' : tilt > .5 ? 'Left tilt' : 'Supine', {al: 'left', fs: 16, col: '#9fb3c2'});
   }});
-S.push({id: 'oxytocin', sim: 'reproductive', lv: 'Cell', title: 'Labor: oxytocin and the uterine muscle cell', zout: 'aortocaval',
+S.push({id: 'oxytocin', src: [['Cochrane review of stopping oxytocin once labor is active, 2018', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6513418/']], sim: 'reproductive', lv: 'Cell', title: 'Labor: oxytocin and the uterine muscle cell', zout: 'aortocaval',
   kw: /labou?r|oxytocin|pitocin|contraction|tocoly|nifedipine|terbutaline|postpartum|pph|atony|hemorrhage|hemorrhage|carboprost|methylergon|misoprostol|txa|tranexamic/i,
   steps: [
     {t: 'The muscle of the uterus', d: '<b>What you see:</b> long pink muscle cells. Yellow bridges (<b>gap junctions</b>) connect them.<br><b>Why the bridges matter:</b> the signal spreads quickly, so all cells pull together. They appear mostly in the last weeks.<br><b>Good to know:</b> painless tightening without a rhythm before that is practice.'},

@@ -7,14 +7,14 @@ function uterus(G, cx, cy, s, o = {}) { G.womb(cx, cy, s, {cw: o.cw, pale: o.pal
 
 // soft tissue around an organ: fat lobules, so the sides are not empty
 const body = G => { const {ctx} = G, g = ctx.createRadialGradient(420, 280, 120, 480, 300, 640); g.addColorStop(0, '#a86a5a'); g.addColorStop(1, '#4e2824'); ctx.fillStyle = g; ctx.fillRect(0, 0, 1000, 600); for (let i = 0; i < 150; i++) { const x = (i % 15) * 72 + (Math.floor(i / 15) % 2) * 36 - 10 + hash(i) * 14, y = Math.floor(i / 15) * 64 + hash(i + 50) * 16; ctx.fillStyle = i % 3 ? 'rgba(226,176,112,.2)' : 'rgba(236,190,128,.27)'; ctx.strokeStyle = 'rgba(120,56,48,.28)'; ctx.lineWidth = 1.6; G.blobPath(x, y, 38, 31, i, .09); ctx.fill(); ctx.stroke(); } };
-S.push({id: 'ectopic', sim: SIM, lv: 'Organ', title: 'Ectopic pregnancy: implanting in the tube, then rupture', zin: 'fert',
+S.push({id: 'ectopic', src: [['Review of ectopic pregnancy, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10071153/']], sim: SIM, lv: 'Organ', title: 'Ectopic pregnancy: implanting in the tube, then rupture', zin: 'fert',
   kw: /ectopic|tubal|salping|hcg|beta.?hcg|methotrexate|hemoperitoneum|hemoperitoneum|positive pregnancy test|pelvic pain|shoulder tip|ruptur/i,
   steps: [
     {t: 'The normal way', d: '<b>What you see:</b> the uterus with its two tubes and ovaries. The embryo travels from the tube to the uterus in 5 days.<br><b>Good to know:</b> only the lining of the uterus can stretch and feed a pregnancy.'},
     {t: 'Stuck in the tube', d: '<b>What you see:</b> the embryo sits in the wall of the tube. The uterus is empty. hCG 1,800 rises too slowly.<br><b>Who is at risk:</b> earlier chlamydia, surgery on the tube, an earlier ectopic, IVF, smoking. An IUD makes pregnancy rare, but if it happens, half are in the tube. But <b>half have no risk factor</b>.'},
     {t: 'The tube stretches', d: '<b>What you see:</b> the tube is swollen and red.<br><b>When:</b> week 6 to 8.<br><b>At the bedside:</b> pain on one side and spotting. <b>Every woman of childbearing age with belly pain or fainting gets a pregnancy test</b>, whatever she says about her period. Positive and nothing in the uterus: ultrasound and a gynecologist today.'},
     {t: 'It bursts', d: '<b>What you see:</b> blood runs into the pelvis. Pulse 130, blood pressure 78.<br><b>What she feels:</b> sudden strong pain, <b>pain at the tip of the shoulder</b> (blood under the diaphragm), fainting.<br><b>At the bedside:</b> little or no blood is visible outside. Ultrasound of the belly takes one minute. Free fluid plus a positive test means the operating room, not CT.'}],
-  tx: {on: 'Methotrexate or surgery', d: '<b>Stable and small</b> (no heartbeat, hCG below about 5,000): <b>methotrexate</b> as an injection. Check hCG on day 4 and 7: it should fall by 15%. No alcohol, <b>no folic acid</b>, no ibuprofen. New strong pain: come back at once.<br><b>Unstable or burst:</b> two large lines, blood, surgery.<br><b>Rh-negative:</b> give anti-D.<br><b>Do not forget:</b> it is also the loss of a pregnancy. Say so.', at: 1},
+  tx: {on: 'Methotrexate or surgery', d: '<b>Stable and small</b> (no heartbeat, under 4 cm, hCG below about 5,000): <b>methotrexate</b> as an injection. Check hCG on day 4 and 7: it should fall by 15%. No alcohol, <b>no folic acid</b>, no ibuprofen. New strong pain: come back at once.<br><b>Unstable or burst:</b> two large lines, blood, surgery.<br><b>Rh-negative:</b> give anti-D.<br><b>Do not forget:</b> it is also the loss of a pregnancy. Say so.', at: 1},
   draw(G) { const {ctx} = G; body(G);
     const stuck = G.on(1), str = G.on(2), rup = G.on(3), tx = G.tx;
     uterus(G, 500, 320, 1.08, {cw: .74, lin: .7});
@@ -39,7 +39,7 @@ S.push({id: 'ectopic', sim: SIM, lv: 'Organ', title: 'Ectopic pregnancy: implant
     G.readout(20, 20, 260, [['hCG ' + (stuck > .3 ? '1,800, rises slowly' : '0'), stuck > .3 ? '#ffb03a' : '#9fb3c2'], ['Pulse ' + hr + '  Pressure ' + sbp, sbp < 95 ? '#ff6060' : '#5fe08a']], 17);
   }});
 
-S.push({id: 'preeclampsia', sim: SIM, lv: 'Tissue', title: 'Pre-eclampsia: shallow placenta, sick blood vessels', zout: 'aortocaval', zin: 'placenta',
+S.push({id: 'preeclampsia', src: [['Review of preeclampsia after birth, 2022', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8857508/'], ['US task force: aspirin against preeclampsia, 2021', 'https://pubmed.ncbi.nlm.nih.gov/34581729/'], ['Review of preeclampsia blood tests, 2024', 'https://pubmed.ncbi.nlm.nih.gov/38350106/']], sim: SIM, lv: 'Tissue', title: 'Pre-eclampsia: shallow placenta, sick blood vessels', zout: 'aortocaval', zin: 'placenta',
   kw: /pre.?eclamp|eclamp|hellp|gestational hypertension|magnesium|labetalol|hydralazine|nifedipine|proteinuria|spiral arter|sflt|headache.*pregnan|visual|epigastric|seizure.*pregnan/i,
   steps: [
     {t: 'A normal placenta', d: '<b>What you see:</b> wide open arteries at the top bring much blood to the placenta. At the bottom a healthy vessel of the mother.<br><b>How it gets this way:</b> in the first 20 weeks, cells of the placenta move into the mother\'s arteries and remove their muscle.<br><b>Good to know:</b> an artery without muscle cannot narrow.'},
@@ -76,7 +76,7 @@ S.push({id: 'preeclampsia', sim: SIM, lv: 'Tissue', title: 'Pre-eclampsia: shall
     G.readout(765, 215, 225, [['BP ' + sbp + '/' + Math.round(sbp * .66), sbp >= 160 ? '#ff6060' : sbp >= 140 ? '#ffb03a' : '#5fe08a'], ['Urine protein ' + (sys > .3 ? '3+' : 'neg'), sys > .3 ? '#ffb03a' : '#5fe08a'], ['Platelets ' + plt, plt < 150 ? '#ff6060' : '#5fe08a']], 14);
   }});
 
-S.push({id: 'pph', sim: SIM, lv: 'Organ', title: 'Postpartum hemorrhage: the uterus that will not contract', zout: 'oxytocin',
+S.push({id: 'pph', src: [['Review of the bleeding after birth guidelines, 2026', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13155169/']], sim: SIM, lv: 'Organ', title: 'Postpartum hemorrhage: the uterus that will not contract', zout: 'oxytocin',
   kw: /postpartum|pph|hemorrhage|hemorrhage|atony|uterine atony|oxytocin|carboprost|misoprostol|methylergonovine|methylergonovine|txa|tranexamic|bakri|fundal massage|retained placenta|4 t/i,
   steps: [
     {t: 'After the birth', d: '<b>What you see:</b> a firm uterus. In the enlarged view muscle rings squeeze an artery shut. Blood loss 300 mL.<br><b>Why this is ingenious:</b> up to 700 mL a minute flowed here. The muscle stops it in seconds, clotting comes later.<br><b>At the bedside:</b> check firmness, bleeding and pulse every <b>15 minutes</b> in the first 2 hours.'},
@@ -99,7 +99,7 @@ const loss = Math.round((300 + aton * 900 + shock * 800 - tx * 400 * aton) / 20)
 G.readout(572, 458, 416, [['Blood lost: ' + loss + ' mL', loss >= 1000 ? r : g], ['Pulse ' + hr + '    Pressure ' + sbp, hr > 110 || sbp < 90 ? r : g], ['Fibrinogen ' + fib + ' mg/dL', fib < 200 ? r : g]], 20);
 }});
 
-S.push({id: 'previa', sim: SIM, lv: 'Organ', title: 'Bleeding in late pregnancy: placenta previa vs abruption', zout: 'aortocaval', zin: 'placenta',
+S.push({id: 'previa', src: [['Canadian guideline on placenta previa, 2020', 'https://pubmed.ncbi.nlm.nih.gov/32591150/'], ['ACOG advice on the time of delivery, 2021', 'https://pubmed.ncbi.nlm.nih.gov/34259491/'], ['Review of placental abruption, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10176440/']], sim: SIM, lv: 'Organ', title: 'Bleeding in late pregnancy: placenta previa vs abruption', zout: 'aortocaval', zin: 'placenta',
   kw: /previa|praevia|abruption|antepartum|third trimester bleed|vaginal bleeding.*pregnan|vasa previa|couvelaire|painless bleed|placenta accreta/i,
   steps: [
     {t: 'Normal: the placenta sits high', d: '<b>What you see:</b> the baby lies head down, the placenta is at the top.<br><b>Good to know:</b> at 20 weeks the placenta is often still low. In about 9 of 10 it moves up as the uterus grows. So repeat the ultrasound at 32 weeks.'},
@@ -126,7 +126,7 @@ const f = Math.round(140 - ab * 40 * (1 - tx * .7)), r = '#ff6a60', g = '#5fe08a
 G.readout(735, 190, 250, [["Baby's heart " + f, f < 110 ? r : g], ab > .3 ? ['Pain: strong', r] : ['Pain: none', g], ab > .3 ? ['Fibrinogen falls', '#ffb03a'] : ['Bleeding: ' + (pv > .3 ? 'heavy' : 'none'), pv > .3 ? r : g]], 18);
 }});
 
-S.push({id: 'testis', sim: SIM, lv: 'Cell', title: 'Making sperm and testosterone (and why steroids shrink testes)', zout: 'torsion',
+S.push({id: 'testis', src: [['Review of hormones and sperm, 2014', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4581062/'], ['Endocrine Society guideline on testosterone, 2018', 'https://pubmed.ncbi.nlm.nih.gov/29562364/']], sim: SIM, lv: 'Cell', title: 'Making sperm and testosterone (and why steroids shrink testes)', zout: 'torsion',
   kw: /testis|testes|testicle|sperm|spermatogen|leydig|sertoli|testosterone|fsh|lh|infertil|azoosperm|anabolic|hypogonad|klinefelter|varicocele|semen/i,
   steps: [
     {t: 'Where sperm are made', d: '<b>What you see:</b> one tube of the testis cut across. Tall <b>Sertoli cells</b> nurse the young sperm. Between the tubes sit yellow <b>Leydig cells</b>.<br><b>Why the testes hang outside:</b> sperm need about 4 °F less than the body.<br><b>Good to know:</b> a testis that has not come down by 6 months should be operated on by 12 to 18 months.'},
@@ -162,13 +162,13 @@ S.push({id: 'testis', sim: SIM, lv: 'Cell', title: 'Making sperm and testosteron
     G.readout(20, 545, 330, [['LH ' + (5 * drive * lh).toFixed(1) + '  FSH ' + (5 * drive * fsh).toFixed(1) + '  Count ' + (act > .3 ? 'normal' : off > .5 ? 'zero' : '–'), off > .5 ? '#ff6060' : '#5fe08a']], 14);
   }});
 
-S.push({id: 'torsion', sim: SIM, lv: 'Organ', title: 'Testicular torsion: a six-hour emergency', zin: 'testis',
+S.push({id: 'torsion', src: [['Review of how long a twisted testis survives, 2019', 'https://pubmed.ncbi.nlm.nih.gov/28953100/']], sim: SIM, lv: 'Organ', title: 'Testicular torsion: a six-hour emergency', zin: 'testis',
   kw: /torsion|twisted|acute scrotum|scrotal pain|bell.?clapper|cremaster|detorsion|orchidopexy|orchiopexy|epididymitis|ovarian torsion/i,
   steps: [
     {t: 'A testis on its cord', d: '<b>What you see:</b> the cord with artery, veins and sperm duct. The testis is held at the back.<br><b>How to test the reflex:</b> stroke the inner thigh. The testis on that side moves <b>up</b>. This is the cremasteric reflex.'},
     {t: 'It twists', d: '<b>What you see:</b> the cord is twisted one and a half times, the testis lies high and across. 2 hours since the pain began.<br><b>Who:</b> mostly boys from 12 to 18, often at <b>night</b>, and newborns.<br><b>At the bedside:</b> sudden severe pain, nausea, <b>no reflex</b> on that side. <b>Boys often say only "my belly hurts".</b> Always look at the testes too.'},
-    {t: 'The clock is running', d: '<b>What you see:</b> the testis is swollen and dark, because the veins closed first.<br><b>How much time:</b> within <b>6 hours</b> more than 9 of 10 can be saved, after 12 hours about half, after 24 hours hardly any.<br><b>Common mistake:</b> waiting for an ultrasound when the picture is clear. Or calling it an infection. An infection begins slowly, often with fever and burning urine.'}],
-  tx: {on: 'Untwist it and fix both sides', d: '<b>At once:</b> call urology, nothing to eat, pain relief.<br><b>Until the operation:</b> try to untwist it by hand, <b>outward like opening a book</b>. Relief shows that it worked. In 1 of 3 it is twisted the other way. Surgery is needed <b>anyway</b>.<br><b>In the operation:</b> both testes are stitched in place, because the other side has the same weakness.<br><b>After 24 hours of pain</b> still operate. Partial twists can survive longer.', at: 1},
+    {t: 'The clock is running', d: '<b>What you see:</b> the testis is swollen and dark, because the veins closed first.<br><b>How much time:</b> within <b>6 hours</b> more than 9 of 10 can be saved, from 7 to 12 hours about 8 of 10, from 13 to 24 hours about half, and after 2 days fewer than 1 in 10.<br><b>Common mistake:</b> waiting for an ultrasound when the picture is clear. Or calling it an infection. An infection begins slowly, often with fever and burning urine.'}],
+  tx: {on: 'Untwist it and fix both sides', d: '<b>At once:</b> call urology, nothing to eat, pain relief.<br><b>Until the operation:</b> try to untwist it by hand, <b>outward like opening a book</b>. Relief shows that it worked. In 1 of 3 it is twisted the other way. Surgery is needed <b>anyway</b>.<br><b>In the operation:</b> both testes are stitched in place, because the other side has the same weakness.<br><b>After 24 hours of pain</b> still operate: about 1 in 4 is saved on the second day.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#141218', '#050406');
     const tw = G.on(1), isch = G.on(2), tx = G.tx;
     const twist = tw * (1 - tx);
@@ -194,7 +194,7 @@ S.push({id: 'torsion', sim: SIM, lv: 'Organ', title: 'Testicular torsion: a six-
     if (tx > .05) G.label(cx, 230, 'Untwisted: color returns', 700, 220, {fs: 16, col: '#9ff0b0', a: tx});
   }});
 
-S.push({id: 'erection', sim: SIM, lv: 'Tissue', title: 'Erection, PDE5 inhibitors and why nitrates are dangerous with them', zin: 'testis',
+S.push({id: 'erection', src: [['American urology guideline on erections, 2018', 'https://pubmed.ncbi.nlm.nih.gov/29746858/'], ['Review of heart failure and erections, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10746762/']], sim: SIM, lv: 'Tissue', title: 'Erection, PDE5 inhibitors and why nitrates are dangerous with them', zin: 'testis',
   kw: /erect|erectile|impoten|sildenafil|tadalafil|viagra|pde5|phosphodiesterase|nitric oxide|cgmp|priapism|nitrate|corpus cavernos/i,
   steps: [
     {t: 'At rest', d: '<b>What you see:</b> the penis cut across. The two sponge bodies are empty, their muscle is tight.<br><b>Good to know:</b> the arteries here are only 1 to 2 mm wide. They clog <b>before</b> those of the heart. New erection problems can come 2 to 5 years before a heart attack. So check blood pressure, sugar and LDL.'},
@@ -226,7 +226,7 @@ S.push({id: 'erection', sim: SIM, lv: 'Tissue', title: 'Erection, PDE5 inhibitor
     G.readout(620, 500, 360, [['With a nitrate too: BP 78/40  ✕ do not combine', tx > .3 ? '#ff6060' : '#4a5a66']], 14);
   }});
 
-S.push({id: 'pcos', sim: SIM, lv: 'Organ', title: 'Polycystic ovary syndrome: insulin, LH and stalled follicles', zout: 'cycle',
+S.push({id: 'pcos', src: [['International guideline on PCOS, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10505534/']], sim: SIM, lv: 'Organ', title: 'Polycystic ovary syndrome: insulin, LH and stalled follicles', zout: 'cycle',
   kw: /pcos|polycystic|hirsut|anovulat|oligomenorr|irregular period|androgen|insulin resistance|metformin|letrozole|clomiphene|acne/i,
   steps: [
     {t: 'A normal month', d: '<b>What you see:</b> an ovary in which one large follicle ripens. The pituitary sends LH and FSH in balance.<br><b>Good to know:</b> in the first years after the first period irregular cycles are normal. So be careful with this diagnosis in teenagers.'},
