@@ -89,7 +89,7 @@ export function plan(list, bold = r => r) {
   for (const v of order) for (const i of [0, 1]) if (!v.J[i] && !v.kin[i].length && (i ? (v.e || 0) % 3 : (v.e || 0) / 3 | 0) === 1) open.push([v, i]);
   if (open.length) { for (const v of order) for (let i = 0; i < v.L.N; i += 3) { const k = key(v.L.X[i], v.L.Y[i], v.L.Z[i]); if (!grid.has(k)) grid.set(k, new Set()); grid.get(k).add(v); }
     for (const [v, i] of open) { const m = i ? v.L.N - 1 : 0, x = v.L.X[m], y = v.L.Y[m], z = v.L.Z[m]; let best = 0.12, h = null; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) for (let c = -1; c < 2; c++) for (const o of grid.get(key(x + a * cell, y + b * cell, z + c * cell)) || []) { if (o === v || o.kind !== v.kind) continue; const [d, w] = near(o.L, x, y, z, 0, o.L.len), g = d - width(o, w); if (g < best) { best = g; h = {p: o, e: -1, x: w}; } } if (h) v.J[i] = h; } }
-  for (const v of order) { for (const i of [0, 1]) if (v.J[i] && v.J[i].e < 0) v.J[i] = exit(v, i, v.J[i]); v.kw = w => widen(v, w); }
+  for (const v of order) { for (const i of [0, 1]) if (v.J[i] && v.J[i].e < 0) v.J[i] = exit(v, i, v.J[i]); v.kw = w => { const K = v.K || (v.K = table(v)); return K[clamp(w / v.len, 0, 1) * (K.length - 1) + 0.5 | 0]; }; }
   return order;
 }
 // samples every STEP cm, as the flow, the lesions and the labels use them
@@ -112,6 +112,8 @@ function widen(v, w) {
   for (const i of [0, 1]) { const x = i ? v.len - w : w, j = v.J[i]; if (j && j.e < 0) k *= 1 + edge(Math.max(0, x - j.xe), j.r, j.f0, 3 * j.r); else if (!j && !v.kin[i].length && looks(v, i) === 2 && x < f[i]) k *= 0.38 + 0.62 * Math.sqrt(Math.max(0, x) / f[i]); }
   return k;
 }
+// the same every 2 mm as a list: thousands of cells ask in every picture
+function table(v) { const n = clamp(Math.ceil(v.len / 0.2), 4, 300), K = new Float32Array(n + 1); for (let i = 0; i <= n; i++) K[i] = widen(v, v.len * i / n); return K; }
 // where a branch leaves the wall of the vessel it hangs on
 function exit(v, i, j) {
   const h = j.p, H = h.L, o = new Float64Array(12), r = v.R[i ? v.n - 1 : 0], w0 = Math.max(0, (j.x / (h.long || 1)) * h.len - 3), w1 = Math.min(h.len, (j.x / (h.long || 1)) * h.len + 3); let last = -1, q, gap = 1e9;
