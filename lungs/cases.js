@@ -5,7 +5,7 @@ import {MORE5} from './cases5.js?v=750';
 import {MORE7} from './cases7.js?v=750';
 import {MORE8} from './cases8.js?v=750';
 import {MORE9} from './cases9.js?v=750';
-import {DEEP8} from './casedeep8.js?v=750';
+import {DEEP8} from './casedeep8.js?v=751';
 import {MORE6} from './cases6.js?v=750';
 // ICU lung cases. pat: physiology overrides; start: support at the start; vs: what the 3D lungs show;
 // dx: what the treatments act on; key: the steps the Treat tab expects (in order of priority); harm: actions that hurt here.
@@ -106,7 +106,7 @@ export const CASES = [
   key:['nrb', 'alb', 'ipra', 'steroid', 'mag'], harm:{sedate:'Sedating a non-intubated severe asthmatic can stop the breathing.', fluids:'Fine only if dehydrated.'},
   pearls:['A normal or rising PaCO2 in an asthma attack means fatigue: the patient is tiring.', 'If ventilated: slow rate (10–12), high inspiratory flow (80–100 L/min), short inspiration, long expiration (I:E 1:4 or more). Accept a high CO2.', 'Check auto-PEEP with an expiratory hold. If blood pressure crashes: disconnect the tube, let the trapped air out, gently compress the chest.', 'Ketamine is the induction agent of choice; heliox and inhaled anesthetics are rescue options.']},
 {id:'asthma-vent', grp:'Obstructive', t:'Ventilated asthma: breath stacking', sum:'Same patient, intubated an hour ago. Ventilator set like a "normal" patient (RR 22). Blood pressure is falling and peak pressures alarm.',
-  exam:['VC VT 500, RR 22, PEEP 5, FiO2 60%', 'BP 76/52 and falling, HR 138', 'Chest hyperexpanded, silent'],
+  exam:['VC VT 500, RR 22, PEEP 5, FiO2 60%', 'BP 76/52 and falling, HR 138, SpO2 99%', 'Chest hyperexpanded, silent'],
   cxr:'Very hyperinflated lungs, flat diaphragms.',
   pat:{sex:'F', ht:165, R:28, Rexp:86, C:0.055, VCO2:176, alveolarDead:0.1, trapDead:0.51, sedation:0.92, paralysed:true, drive:1.0, HR0:122, MAP0:101, preload:0.5, shunt:0.1}, start:{intubated:true, vent:{VT:500, RR:22, PEEP:5, FiO2:60, Flow:50, Plim:80}},
   vs:{spasm:0.9, hyp:0.85, posture:'semi', dev:{ett:'trach'}}, dx:{asthma:true, bronchospasm:true, stack:true}, img:'asthma',

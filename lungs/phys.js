@@ -79,7 +79,7 @@ export const Sx = {
 export function resetSim(pat, opts = {}) {
   Object.assign(Sx, {pat, vent:Object.assign(baseVent(), opts.vent || {}), dev:opts.dev || 'ra', devSet:Object.assign({L:2, F:40, IPAP:12, EPAP:6}, opts.devSet || {}),
     intubated:!!opts.intubated, ett:Object.assign({pos:'trach', depth:23, cuff:1, size:7.5, obst:0, kink:0}, opts.ett || {}), trach:!!opts.trach,
-    disconnected:false, o2fail:false, V:0, Q:0, phase:'exp', tPhase:0, tLast:0, hold:null, holdRes:null, missed:0, double:0, Pprvc:Math.max(8, (opts.vent?.Pinsp) || 15), apneaT:0, backup:false, ptRun:0, missedT:[], doubleT:[], autoT:[], tEndInsp:-9, coughT:-9, pushT:-9, revT:-9,
+    disconnected:false, o2fail:false, V:0, Q:0, phase:'exp', tPhase:0, tLast:0, hold:null, holdRes:null, missed:0, double:0, Pprvc:Math.max(8, (opts.vent?.Pinsp) || 15), apneaT:0, backup:false, ptRun:0, missedT:[], doubleT:[], autoT:[], tEndInsp:-9, coughT:-9, pushT:-9, revT:-9, offT:-99,
     lastBreaths:[], peakLast:0, arrest:false, alarms:[], events:[], log:[]});
   if (Sx.intubated) Sx.dev = 'vent';
   const g = opts.gas || {};
@@ -362,12 +362,14 @@ export function gasStep(dtPhys, settle) {
   titrateO2(dtPhys);
   // minute and alveolar ventilation from the breaths actually delivered over the last 30 s
   const bs = Sx.lastBreaths.filter(b => Sx.t - b.t < 30);
+  const since = Sx.t - (Sx.offT ?? -99), byClock = onVent() && /^(VC|PC|PRVC|SIMV)$/.test(Sx.vent.mode), back = !off && !settle && since < 45;   // back: just put back on the ventilator, too early to count breaths
   let VE = 0, VTavg = 0;
-  if (bs.length >= 2) { const span = Math.max(8, Sx.t - bs[0].t - (Sx.held || 0) + (bs[0].held || 0)); VE = bs.reduce((a, b) => a + b.vt, 0) / span * 60; VTavg = bs.reduce((a, b) => a + b.vt, 0) / bs.length; Sx.RRtot = bs.length / span * 60;
+  if (bs.length >= 2 && !(back && byClock)) { const span = Math.max(8, Sx.t - bs[0].t - (Sx.held || 0) + (bs[0].held || 0)); VE = bs.reduce((a, b) => a + b.vt, 0) / span * 60; VTavg = bs.reduce((a, b) => a + b.vt, 0) / bs.length; Sx.RRtot = bs.length / span * 60;
     const k = bs.length - 1, per = (bs[k].t - bs[0].t - (bs[k].held || 0) + (bs[0].held || 0)) / k; if (k > 1 && Sx.t - bs[k].t < per * 1.7) Sx.RRtot = 60 / per; }   // counted from breath to breath, so that 14 breaths show as 14
-  else if (settle || Sx.t - (Sx.offT ?? -99) < 15 && !Sx.disconnected) { const v = Sx.vent, set = onVent() && /^(VC|PC|PRVC|SIMV)$/.test(v.mode); Sx.RRtot = set ? v.RR : p.RR0; VTavg = set ? (v.mode === 'PC' ? v.Pinsp * compliance() : v.VT / 1000) : 0.5; VE = set ? VTavg * v.RR : 7; }   // no breath yet, or just put back on: what the ventilator is set to
+  else if (settle || back && (byClock || since < 15)) { const v = Sx.vent, set = byClock; Sx.RRtot = set ? v.RR : p.RR0; VTavg = set ? (v.mode === 'PC' ? v.Pinsp * compliance() : v.VT / 1000) : 0.5; VE = set ? VTavg * v.RR : 7; }   // no breath yet, or just put back on: what the ventilator is set to
   else { VE = (Sx.VEgas ?? Sx.VE) * 0.9; Sx.RRtot = Sx.RRtot * 0.9; }
   if (Sx.dev === 'bvm') { VE = Math.max(VE, 5); VTavg = Math.max(VTavg, 0.5); }
+  if (off) VE = VTavg = 0;   // no fresh air goes in, whatever the last breaths were
   Sx.VEgas = VE; Sx.VE = bs.length > 2 && Sx.dev !== 'bvm' ? VTavg * Sx.RRtot : VE; Sx.VTavg = VTavg;   // VE: what the screen shows
   const anat = 0.15 * (Sx.intubated ? 0.75 : 1) + (Sx.intubated ? 0.05 : 0);     // anatomical + circuit dead space (L)
   const meanP = Sx.Pmean = avg(Sx.wave.P.slice(-300));
@@ -384,8 +386,9 @@ export function gasStep(dtPhys, settle) {
   const VA = Math.max(0.05, VE * (1 - vdvt)); Sx.VA = VA;
   const VCO2 = p.VCO2 * (1 + 0.07 * (p.temp - 37)) * (1 + 0.25 * Sx.distress);
   const coTarget = clamp(0.863 * VCO2 / VA, 12, 160);
-  const k = settle ? 1 : 1 - Math.exp(-dtPhys / 45);      // CO2 stores: ~45 s physiological time constant
-  let dco2 = (coTarget - Sx.PaCO2) * k; if (!settle) dco2 = Math.min(dco2, dtPhys * 0.12);   // apnoea: CO2 climbs about 3 to 7 mmHg a minute
+  const dtc = back ? dtPhys / GT / 5 : dtPhys;   // back on the ventilator: carbon dioxide needs minutes to change, so it waits until the lungs have found their new level
+  const k = settle ? 1 : 1 - Math.exp(-dtc / 45);      // CO2 stores: ~45 s physiological time constant
+  let dco2 = (coTarget - Sx.PaCO2) * k; if (!settle) dco2 = Math.min(dco2, dtc * 0.12);   // apnoea: CO2 climbs about 3 to 7 mmHg a minute
   Sx.PaCO2 += dco2;
   // oxygenation
   const FiO2 = Sx.FiO2 = fio2Now();

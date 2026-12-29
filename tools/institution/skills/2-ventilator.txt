@@ -981,7 +981,7 @@ tip: If words such as plateau, PEEP or tidal volume are new to you, take the les
 +1 tip: In her the trigger was the cold. And because she had stopped the steroid inhaler months ago, the walls of her airways were already inflamed before the virus came.
 
 ## A machine pushes the air in. Nothing pushes it out. | x:vent/asth
-The ventilator is strong. It gets each breath in, even through very narrow airways. In her it needs a pressure of 62 for this.
+The ventilator is strong. It gets each breath in, even through very narrow airways. In her it needs a pressure of 61 for this.
 Breathing out is different. It works like a balloon that you let go: only the stretch of the lungs drives the air out. This force is weak. Through wide airways it is enough. Through narrow ones the air creeps out.
 There is a second reason. While the lungs are stretched, they pull the small airways open from outside. As they get smaller, this pull gets weaker, and the airways become even narrower. So the way out is tighter than the way in.
 Try it yourself: take a deep breath, close your lips around a thin straw, and breathe out only through the straw. Count how long it takes until you feel empty. Now imagine that somebody blows the next breath into you every 3 seconds.
@@ -997,7 +997,7 @@ sum: What is left for the way out | 2.7 − 0.6 = 2.1 seconds | She needs about 
 She needs 14 seconds, and she gets 2. This one sum explains everything that follows in this lesson.
 
 ? Her breath goes in within 0.6 seconds, but it would need about 14 seconds to come out. Why does the way out take so much longer? | Breathing out | x:vent/asth
-+ A machine pushes the air in, but only the stretch of the lungs pushes it out || The ventilator uses a pressure of 62 for the way in. For the way out there is only the pull of the stretched lungs, and it gets weaker the emptier they are.
++ A machine pushes the air in, but only the stretch of the lungs pushes it out || The ventilator uses a pressure of 61 for the way in. For the way out there is only the pull of the stretched lungs, and it gets weaker the emptier they are.
 - Her inflamed airways make extra air, so more has to come out than went in || Airways cannot make air. What comes out late is the same air that went in.
 - The breathing tube has a valve that lets the air pass in one direction only || There is no such valve in the tube. The ventilator opens the way out as soon as the breath is in. The delay is in her own small airways.
 - Her breathing muscles hold the air back, because she is so afraid || She is deeply asleep, and the muscle relaxant is still working. No muscle holds anything back.
@@ -1075,14 +1075,14 @@ err: Turning the rate up because the carbon dioxide is high | It traps more air.
 - The peak pressure would fall, because every breath becomes smaller || The size of a breath has its own dial. It would stay the same, and it would land on top of air that is still inside.
 
 # Two pressures
-## Peak 62: where is all this pressure? | x:vent/asthin
-The alarm sounds because of the highest pressure in each breath, the <b>peak</b>. It is 62, and it looks frightening. But it does not tell you what her air sacs feel.
-To find that out, press <b>Insp hold</b>. The breath is in, and both valves stay shut for a moment. Now the air stands still. Watch the yellow curve: it drops from 62 to 35. This lower number is the <b>plateau</b>, the pressure inside her air sacs.
-sum: What is used up on the way through the tube and the narrow airways | 62 − 35 = 27 cmH2O | In healthy lungs it is about 5.
+## Peak 61: where is all this pressure? | x:vent/asthin
+The alarm sounds because of the highest pressure in each breath, the <b>peak</b>. It is 61, and it looks frightening. But it does not tell you what her air sacs feel.
+To find that out, press <b>Insp hold</b>. The breath is in, and both valves stay shut for a moment. Now the air stands still. Watch the yellow curve: it drops from 61 to 35. This lower number is the <b>plateau</b>, the pressure inside her air sacs.
+sum: What is used up on the way through the tube and the narrow airways | 61 − 35 = 26 cmH2O | In healthy lungs it is about 5.
 sum: What arrives in the air sacs | 35 cmH2O | It should be 30 or less.
 Think of a crowd that pushes through a narrow door. The crush is in front of the door. Behind it, people walk freely.
 table: Number | In her | What it tells you | Goal
-row: Peak | 62 | How narrow the way is, and how fast the air is pushed | It has none. It may be high.
+row: Peak | 61 | How narrow the way is, and how fast the air is pushed | It has none. It may be high.
 row: Plateau | 35 | How full and tight the lungs are | 30 or less
 row: Trapped pressure | 17 | How much air stays behind | As low as you can get it
 num: 30 cmH2O or less | The plateau that the reviews on severe asthma agree on. | It is a custom and not a proven border. Lungs have burst below it, so lower is better. | asth25 asth24
@@ -1128,9 +1128,9 @@ With 76/52 she has no time to wait until you have tried one dial after the other
 Watch the picture. After three seconds she is taken off the ventilator. Her chest becomes smaller, and the blood pressure climbs, because the heart fills again.
 table: Seconds without the ventilator | Blood pressure
 row: 0 | 77/53
-row: 10 | 88/60
-row: 20 | 103/70
-row: 40 | 114/78
+row: 10 | 90/62
+row: 20 | 105/72
+row: 40 | 115/78
 how: Say aloud what you are doing, so that nobody connects her again too early ; Hold the breathing tube tight, and take the hose off ; Count 30 to 60 seconds, and watch the blood pressure and the finger ; Meanwhile somebody turns the rate down ; Connect her again with the slower rate
 num: 30 to 60 seconds | is how long the pause lasts. | Her lungs need about 15 seconds to empty, and the heart needs some beats to fill again. | asth24
 why: Is it not dangerous to stop breathing for a minute? Not for her. Her lungs are full of air that is rich in oxygen, and the blood goes on taking it up. The finger stays at 99%. The carbon dioxide climbs by only a few points.
@@ -1227,9 +1227,9 @@ num: 2 of 6 patients | with narrow airways could not be tested at a PEEP of 15 a
 num: 5 cmH2O | is a good PEEP to start with, and it stays there as long as the machine does all the breathing. | When a patient starts his own breaths, a little more can help. You will see this in the second patient. | asth25
 err: Turning PEEP up "to open the airways" | In her it adds to the air that is already trapped. | Leave it at 5 or lower. If somebody wants to try more, measure the plateau before and after. If it climbs, go back.
 
-## Last dial: less oxygen | x:vent/asthsafe=60% oxygen; x:vent/asthair=28% oxygen
+## Last dial: less oxygen | x:vent/asthsafe=60% oxygen; x:vent/asthair=25% oxygen
 Oxygen was never her problem. In asthma air still gets to all parts of the lungs, only slowly, so a little extra oxygen is enough. She has had 60% since the tube was placed, and nobody has turned it down.
-With 28% the finger shows about 95%. That is where you want it.
+With 25% the finger shows 94%. That is where you want it. Normal air has 21%, so she needs hardly more than you do.
 num: 93 to 95% | on the finger is the goal in asthma. | Less is not safe. More hides trouble: at 100% you would not notice when her lungs get worse. | gina26 asth25
 num: More than 50% oxygen | is hardly ever needed because of asthma alone. | If a patient needs that much, look for something else: pneumonia, a plug of mucus, air outside the lung, a tube that has slipped too deep. | asth25
 
@@ -1238,7 +1238,7 @@ table: What you read | Before | After | What it means
 row: Rate and breath | 22 × 500 mL | 12 × 400 mL | Less than half the air
 row: Trapped pressure | 17 | 5 | The air gets out in time
 row: Plateau | 35 | 17 | Her lungs are no longer overstretched
-row: Peak | 62 | 65 | Higher, and harmless
+row: Peak | 61 | 65 | Higher, and harmless
 row: Blood pressure | 77/53 | 106/73 | Her heart fills again
 row: Carbon dioxide | 64 | 64 | The same, with less than half the air
 sum: Air that meets blood, before | 2.4 of 11 liters a minute | Four fifths were wasted.
@@ -1303,43 +1303,47 @@ Now do it yourself. You start with the settings that she came with, and with a b
 - We do it, but only for the night, until the morning blood gas is better || One hour of breath stacking is enough to burst a lung. The number would look better, and she would be in danger.
 
 # Medicines
-## The ventilator wins time, the medicines open the airways | g7b;g7
+## The ventilator wins time, the medicines open the airways | x:mol/b2ar-2=Albuterol at work, 3D; lungs/bronchospasm/2=Before; lungs/bronchospasm/2+=After
 The new settings do not heal anything. They only keep her safe until her airways are open again. Three things make them narrow, and each needs its own answer.
 table: What narrows the airway | What helps | How fast
 row: The muscle ring around it is cramped | Albuterol, and ipratropium together with it | Within minutes
 row: The wall is swollen and inflamed | A steroid | It begins after some hours
 row: Thick mucus plugs the opening | Time, moist warm air, suction, and in rare cases a look with a camera | Days
-<b>Albuterol</b> sits down on the muscle cells and gives them the signal to let go. <b>Ipratropium</b> blocks a nerve signal that tells them to squeeze. In a severe attack you give both, because they work in two different ways.
+Look at the first picture. The blue shape is a real protein in the wall of a muscle cell, a <b>receptor</b>. The small thing in its middle is <b>albuterol</b>. As soon as it lies there, the receptor changes its shape, and inside the cell a signal starts that makes the muscle let go.
+<b>Albuterol</b> gives the muscle the signal to let go. <b>Ipratropium</b> blocks a nerve signal that tells them to squeeze. In a severe attack you give both, because they work in two different ways.
 num: 2.5 to 5 mg every 20 minutes, three times | Albuterol as a mist in the first hour, then every 1 to 4 hours. Ipratropium 0.5 mg goes with it. | With an inhaler it is 4 to 8 puffs through a chamber that is built into the hose. Both ways work equally well. | asth25
 how: Put the nebulizer or the inhaler chamber into the hose for the way in, close to the tube ; If you use an inhaler, press it at the beginning of a breath ; Take away the filter that keeps the air moist while the medicine runs, because it catches the mist, and put it back afterward ; Listen, and look at the peak: if it falls, the airways are opening
 watch: The pulse gets faster and the hands shake. Potassium falls, because albuterol pushes it into the cells, so check it and replace it. Lactate can climb from the albuterol alone, without any shock.
 err: Judging the medicine by the sound alone | A silent chest that begins to wheeze sounds worse, but it is better: air is moving again. | Look at three things together: peak minus plateau, trapped pressure, and the sound.
 
-## The steroid: give it early, because it is slow | g8b;g8
+## The steroid: give it early, because it is slow | x:mol/gr-2=The steroid at work, 3D; g8p=Into the cell
 A steroid goes into the cells and switches off the genes that keep the inflammation running. This takes hours. That is why it belongs into the first hour, although nobody sees an effect at first.
+In the picture you see the protein that waits for the steroid inside the cell. The steroid lies in its pocket, and the protein closes over it like a lid. Only then can it go to the genes.
 num: Within 1 hour | after arrival she should have the first dose. | Every hour that it comes later is one more hour with swollen airways. | gina26
 num: 40 to 50 mg of prednisone a day | or the same strength of another steroid, for 5 to 7 days. | Then you can stop from one day to the next, without getting slowly down. | asth25 gina26
 num: More than 240 mg a day | of methylprednisolone is too much. | Patients stayed on the ventilator longer and had more infections. | asth25
 watch: The blood sugar climbs. Check it every 4 to 6 hours.
 err: Leaving the steroid out, because "she already has albuterol" | Albuterol opens the muscle for some hours. The swollen wall stays, and the attack comes back. | Both, from the first hour on.
 
-## Magnesium, ketamine and the rest | g7
+## Magnesium, ketamine and the rest | x:mol/nmda-3=Ketamine at work, 3D; x:mol/cav-2=Calcium enters a muscle cell, 3D
 table: Medicine | What it does | When
 row: Magnesium 2 g into the vein over 20 minutes | Keeps calcium out of the muscle cells, so they let go | Once, if the first hour of treatment was not enough
 row: Propofol or ketamine | Let her sleep. Both also relax the airways a little | As long as she needs deep sleep
 row: Antibiotics | Kill bacteria. Her attack came from a virus | Only with signs of pneumonia
 row: Theophylline | An old medicine that relaxes the muscle | No longer: it does little and disturbs the heart rhythm
+The first picture shows how ketamine puts her to sleep: it plugs a channel in the wall of a nerve cell, so the cell cannot pass on its signal. The second picture shows calcium that streams into a muscle cell and makes it squeeze. Magnesium stands in its way.
 num: 2 g over 20 minutes | of magnesium kept some patients out of the hospital when the first treatment had failed. | For patients on a ventilator nobody has tested it well. She has already had her dose in the emergency room. | gina26 asth25
 num: 68 before, 64 after | Carbon dioxide in 38 ventilated patients who got ketamine as a drip. | That is no real improvement, and half of them had a low blood pressure. Ketamine is a good sleep medicine for her, but it is not a cure for asthma. | asthket26
 
-## Muscle relaxant: only as long as it is needed | lungs/vent-wake/2=Deep sleep; g6
+## Muscle relaxant: only as long as it is needed | x:mol/nachr-3=The receptor, blocked, 3D; lungs/vent-wake/2=Deep sleep
 With the relaxant from the intubation, her muscles are limp. That helps in the first hours: she does not pull against the machine, and you can measure the pressures correctly. But the combination of a relaxant and a steroid can damage the muscles.
+The picture shows the receptor on a muscle. Normally the messenger of the nerve sits down on it in two places, the channel opens, and the muscle pulls. Here both places are taken, so nothing opens. In the picture it is the poison of a snake that blocks them. The relaxant uses the same two places.
 num: 20 of 69 against 0 of 38 | patients became very weak, with steroid plus relaxant and with the steroid alone. | 18 of the 20 had been given the relaxant for more than a day. | weak96
 num: 12 days against 2 days | on the ventilator, for patients who became weak and for those who did not. | It also happened after long deep sleep without any relaxant. So wake her as soon as it is safe. | weak09
 how: First try deep sleep and pain medicine alone ; If she still fights the ventilator, give a single dose ; Look every few hours whether she needs another one ; Stop it as soon as the trapped pressure is low
 err: Starting a relaxant as a drip "for the night" and forgetting it | In the morning she has had 12 hours of it, and her legs may be too weak to stand for weeks. | Single doses, and each time the question: does she still need it?
 
-~ Match each treatment to what it does for her | Medicines | g7
+~ Match each treatment to what it does for her | Medicines | lungs/bronchospasm/2+
 Albuterol as a mist => Lets the cramped muscle around the airway go, within minutes
 + It sits down on the receptors of the muscle cells. That is why it comes first, again and again.
 -2 This one needs hours, because it works on the genes of the cells.
@@ -1362,7 +1366,7 @@ A slow rate on the ventilator => Gives the trapped air the time to leave
 -3 That takes a medicine.
 
 # If this is not enough
-## Three reserves for the worst attacks | g9b;g9
+## Three reserves for the worst attacks | x:dev/ecmo_vv@vascular=ECMO in the body, 3D
 In most patients the airways open within a day or two. In a few they stay closed: the plateau remains above 30, the blood pressure stays low, or the acid climbs further, although everything has been done. Then there are three more things. None of them has been tested in a large study.
 table: Reserve | The idea | What is known
 row: Gas for anesthesia (sevoflurane, isoflurane) | It relaxes the airway muscle from inside while it keeps her asleep | In 62 patients the breaths became larger in those who got it. About 5 of 100 died with it and 4 of 100 without it.
@@ -1373,7 +1377,7 @@ num: 83 of 100 | patients with asthma survive ECMO. | That is far more than with
 tip: Call an ECMO center early, when the plateau does not come down, and not when the heart is about to stop. The transport takes hours to prepare.
 warn: On ECMO the carbon dioxide must come down slowly. If it falls by more than 20 mmHg or by half within a day, bleeding in the brain and strokes are more common [asth25].
 
-## How do these attacks end? | g9
+## How do these attacks end? | x:scan/chestok=Her chest, the air is out
 table: What the patient needed | Died in the hospital
 row: No ventilator | 0.2 of 100
 row: A mask | 2 of 100
@@ -1420,7 +1424,7 @@ Now everything goes quickly. The sleep medicine is stopped, she wakes up, and sh
 why: Do not wait until her lungs sound perfect. The tube itself irritates the windpipe, and once she is awake it can set off a new cramp of the airways. The wheeze often gets better when the tube is gone.
 err: Slowly reducing the ventilator over days, "because the attack was so severe" | Every extra day brings weaker muscles and more pneumonia. | As soon as the trapped air is gone, test every day if she can breathe alone.
 
-## The most dangerous year begins | g0
+## The most dangerous year begins | lungs/bronchospasm/0=Her airways, open again
 She feels well again, and she wants to go home. Now comes the part that decides whether she lives: the next attack must not happen.
 num: 10 of 100 | patients who had been on a ventilator for asthma died within the next year. After six years it was 23 of 100. | Almost all of them died in a new attack. The study is old, from 1983 to 1988, and medicines are better today. But a breathing tube is still the strongest warning sign. | after92
 h: The warning signs in her story
@@ -1452,16 +1456,16 @@ err: Sending her home with prednisone tablets and a new albuterol inhaler | Afte
 # A second patient: COPD
 @patient copd | HR 112, BP 154/86, SpO2 99%, RR 30, T 99.5
 
-## 99% is too much for him | g5@lungs:copd
+## 99% is too much for him | x:mol/hgb-2=Oxygen docks, 3D; g5@lungs:copd=His chest
 In the ambulance he got as much oxygen as possible, because he was so short of breath. Nobody meant any harm. But in lungs like his, too much oxygen keeps the carbon dioxide in. There are two reasons.
 - <b>Blood runs to the wrong places.</b> Some parts of his lungs get hardly any fresh air. The body narrows the vessels there, so that the blood goes where the air is. A lot of oxygen opens these vessels again. Then blood runs past sacs without fresh air, and it keeps its carbon dioxide.
-- <b>The red cells let go.</b> They carry carbon dioxide too. When they are filled up with oxygen, there is less room for it, and it goes back into the blood.
+- <b>The red cells let go.</b> They carry carbon dioxide too. When they are filled up with oxygen, there is less room for it, and it goes back into the blood. In the picture you see this red protein, <b>hemoglobin</b>. It takes up four molecules of oxygen, one after the other.
 num: 88 to 92% | on the finger is the goal in COPD. | It is enough for the brain and the heart, and it does not push the carbon dioxide up. | asth25
 num: 4 against 9 of 100 | patients died when the ambulance aimed at 88 to 92%, and when it gave as much oxygen as possible. There were 405 of them. | One small change on the way to the hospital halved the number of deaths. | austin10
 how: Turn the oxygen down in steps, and watch the finger ; Use a mask with a fixed oxygen share of 24 or 28%, or a thin nasal tube with 1 to 2 liters ; Stop when the finger rests between 88 and 92% ; Draw a blood gas after 30 to 60 minutes
 err: Taking the oxygen off completely, because "it is dangerous for him" | A lack of oxygen stops the heart within minutes. A high carbon dioxide takes hours. | Turn it down step by step, and never leave him without a sensor on his finger.
 
-## First a mask, not a tube | g7@lungs:copd
+## First a mask, not a tube | g7p@lungs:copd=What the mask does; g7@lungs:copd=His chest
 His breathing muscles have worked for three days without a pause, and they are close to giving up. A ventilator with a tight mask can take over a part of this work, without a tube in the windpipe. The machine changes between two pressures. The higher one, for example 15, helps him to breathe in. The lower one, for example 5, stays while he breathes out and holds his airways open. This is called <b>BiPAP</b>.
 table: The mask helps | Do not use the mask
 row: pH 7.35 or lower, with a carbon dioxide over 45 | Breathing or the heart has stopped
@@ -1471,7 +1475,7 @@ num: 1 in 5, and 1 in 12 | For every 5 patients who got a mask in time, one brea
 num: 1 hour | after the start you need a new blood gas. | If the carbon dioxide is still as high and he is not more awake, the mask is not enough. In 20 to 30 of 100 patients it fails. | asth25
 err: Leaving him on the mask for hours, although he gets sleepier | He can choke on his own stomach contents, and the tube comes too late. | Decide before you start what has to be better after one hour, and who will place the tube if it is not.
 
-## Why he needs a tube after all | g0@lungs:copd
+## Why he needs a tube after all | x:dev/ett=The tube in the body, 3D
 After an hour on the mask his pH has fallen from 7.24 to 7.17. He no longer opens his eyes when his daughter says his name. Then he vomits. Now the mask is dangerous, because it could blow the vomit into his lungs.
 The team asks his daughter what he would want. After his last stay in the hospital he had told her: "If there is a chance that I can go home again, then yes." So a breathing tube is placed, and he is moved to intensive care.
 num: 62 of 100 | patients like him were alive after half a year. The teams had expected 49. This was found in 832 patients in the United Kingdom. | Of those whom the teams had given a chance of 10%, 40% survived. We tend to be too gloomy in COPD, so do not decide in the first hour for a patient that it is not worth it. | caos07
@@ -1533,14 +1537,15 @@ err: Giving more sleep medicine because he is restless | He is restless because 
 - Set the rate to 24, so that he gets a breath for each of his movements || There would be only 2.5 seconds for each breath. More air would be trapped, and he would have to pull even harder.
 - Turn the oxygen up to 60%, because he is so short of breath || His problem is the start of the breath, not the oxygen. And too much oxygen keeps the carbon dioxide in.
 
-## Medicines for his attack | g6@lungs:copd; g8@lungs:copd
+## Medicines for his attack | x:mol/m3r-2=The nerve signal, blocked, 3D; g6p@lungs:copd=The airway opens
 table: Medicine | How much | Why
 row: Albuterol and ipratropium | As a mist every hour at first, then every 2 to 4 hours, driven by air and not by oxygen | They open what can still be opened
 row: Prednisone | 40 mg a day for 5 days | It calms the inflammation of the attack
 row: An antibiotic | For 5 to 7 days | His mucus is green, and he needs a ventilator. Each of the two is a reason
+In the picture a medicine of the same family as ipratropium fills the place where the messenger of the nerve would sit. So the order to squeeze never arrives.
 num: 36 against 37 of 100 | had a new attack within half a year after 5 and after 14 days of prednisone. | Nine more days bring nothing but higher blood sugar and weaker bones. | reduce13
 
-## Out with the tube, and back to the mask | g7@lungs:copd
+## Out with the tube, and back to the mask | lungs/vent-wake/3=Awake every day; g7p@lungs:copd=The mask again
 In a few days the green mucus is gone, and he passes his breathing trial. Now you do something that would make no sense in the young woman: right after the tube is out, he gets the mask again, before he is short of breath.
 - <b>For the first one or two days</b> he wears it during the nights and for some hours of the day.
 - <b>In between</b> he eats, talks, coughs and sits in a chair.
