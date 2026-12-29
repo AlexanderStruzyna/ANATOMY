@@ -530,7 +530,7 @@ h: Two groups need more
 num: 1 in 8 | patients needs a tube again, even after a good trial. | It is not a failure of the team. If nobody ever needed it again, the others would have waited too long. But stay close for the first hours. | wake08
 num: 12 against 18 of 100 | patients at high risk who needed a new tube, with and without mask ventilation right after the old one. | The mask takes over a part of the work before the muscles give up. | nivhf19
 
-? The tube came out 20 minutes ago. Now you hear a harsh, high sound every time he breathes <b>in</b>, and the skin above his breastbone sinks in. What is it, and what do you do first? | After the tube | x:dev/ett
+? The tube came out 20 minutes ago. Now you hear a harsh, high sound every time he breathes in, and the skin above his breastbone sinks in. What is it, and what do you do first? | After the tube | x:dev/ett
 + His throat is swelling shut: call for help, sit him up, give epinephrine by nebulizer || The sound on the way in comes from a narrow place in the throat. It can close within minutes. Someone who can place a new tube has to come now, before he gets tired.
 - His airways are tight as in asthma: give albuterol, and look again in half an hour || Asthma whistles on the way <b>out</b>. Here the sound comes with every breath in, and waiting for half an hour is dangerous.
 - He is afraid without the machine: speak calmly to him, and give him a little midazolam || Fear does not make this sound, and it does not pull in the skin. Midazolam would take away the strength that keeps him breathing.

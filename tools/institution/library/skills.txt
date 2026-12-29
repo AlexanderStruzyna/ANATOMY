@@ -8,7 +8,7 @@
 1|Oxygen and breathing support without a tube|Step up from a nasal cannula to high flow and to a mask with two pressures, and see early when it fails.|@skill-oxygen @skill-niv lungs:covid lungs:copd
 1|Opening the airway by hand|Hold an airway open, seal a mask and give good breaths.|@skill-bvm lungs:opioid
 3|The breathing tube|Plan and place a breathing tube, prove where it is, and fix a tube that has moved.|@skill-intubation @skill-tubecheck lungs:pna-confused lungs:dope-disp
-2|Ventilator basics and alarms|Set a ventilator for healthy lungs, read peak and plateau pressure, and work through an alarm.|@skill-vent1 @skill-alarms lungs:normal-vent lungs:dope-ptx lungs:dope-obst
+2|Ventilator basics and alarms|Set a ventilator for healthy lungs, read peak and plateau pressure, and work through an alarm.|@skill-vent1 @skill-alarms lungs:dope-ptx lungs:dope-obst
 3|Ventilating sick lungs|Protect a stiff lung in ARDS, let trapped air out in asthma, and turn a patient prone.|@skill-ards @skill-ventasthma @skill-prone lungs:ards lungs:asthma-vent
 2|Getting off the ventilator|Test every morning whether a patient can breathe alone, and care for a tracheostomy when it takes longer.|@skill-wean @skill-trach lungs:wean lungs:trach-block
 # Drains and tubes

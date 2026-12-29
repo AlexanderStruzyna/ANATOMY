@@ -1,5 +1,5 @@
 // Bedside monitor (ECG, pleth, capnogram, numbers) and ventilator screen (pressure, flow, volume, loops, numbers).
-import {Sx, measure, onVent, MODES} from './phys.js?v=742';
+import {Sx, measure, onVent, MODES} from './phys.js?v=743';
 
 function fit(cv) {
   const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
@@ -83,8 +83,8 @@ export function drawVent(cv) {
   c.fillStyle = '#061016'; c.fillRect(0, 0, w, h);
   if (!onVent()) {
     c.fillStyle = '#7fa3b2'; c.font = `600 ${14 * d}px system-ui`; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText(Sx.dev === 'niv' ? 'BiPAP running (see the Ventilator tab)' : 'Ventilator on standby', w / 2, h / 2 - 10 * d);
-    c.font = `${12 * d}px system-ui`; c.fillStyle = '#5d7f8e'; c.fillText(Sx.dev === 'niv' ? 'Waveforms below are from the mask' : 'Intubate from the Ventilator tab to start', w / 2, h / 2 + 12 * d); c.textAlign = 'left';
+    c.fillText(Sx.dev === 'niv' ? 'BiPAP running (see the Ventilator tab)' : VSCR.plain ? 'The ventilator is off' : 'Ventilator on standby', w / 2, h / 2 - 10 * d);
+    c.font = `${12 * d}px system-ui`; c.fillStyle = '#5d7f8e'; c.fillText(Sx.dev === 'niv' ? 'Waveforms below are from the mask' : VSCR.plain ? (Sx.dev === 'bvm' ? 'The breaths come from the bag and the mask' : '') : 'Intubate from the Ventilator tab to start', w / 2, h / 2 + 12 * d); c.textAlign = 'left';
     if (Sx.dev !== 'niv') return;
   }
   const W = Sx.wave, below = plain && (w < h * 1.3 || w < 560 * d), nh = below ? h < (VSCR.only?.length ? 400 : 235) * d ? 0 : Math.min(h * 0.27, 104 * d * Math.min(z, 1.2)) : 0, nw = below ? 0 : Math.max(Math.min(w * 0.3, (plain ? 205 : 190) * d), 120 * d), tw = w - nw - (below ? 8 : 6) * d, lg = plain && !VSCR.loops ? 17 * d * z : 0, ch = h - nh - lg, rh = ch / 3, th = plain ? 14.5 * d * z : 0;   // below: on a tall screen the numbers stand under the curves; lg: the key to the two colors; th: the name above each curve
@@ -110,7 +110,7 @@ export function drawVent(cv) {
       yF = lane(1, F, -fMax, fMax, '#5ff08a', plain ? 'Flow, L/min' : 'Flow L/min', 0),
       yV = lane(2, Vv, 0, vMax, '#58c8ff', plain ? 'Air in the lungs, mL' : 'Volume mL', 0);
     if (plain) {   // one breath that is whole on the screen carries the names of its parts
-      const fs = 11.5 * d * z, tag = (t, x, y, col, al = 'left') => { c.font = `600 ${fs}px system-ui`; const tw1 = c.measureText(t).width; x = Math.max(6 * d, Math.min(x - (al === 'center' ? tw1 / 2 : 0), tw - tw1)); c.fillStyle = 'rgba(6,16,22,.78)'; c.fillRect(x - 3 * d, y - fs * 0.62, tw1 + 6 * d, fs * 1.24); c.fillStyle = col; c.textBaseline = 'middle'; c.fillText(t, x, y); };
+      const fs = 11.5 * d * z, used = [], tag = (t, x, ys, col, al = 'left') => { c.font = `600 ${fs}px system-ui`; const tw1 = c.measureText(t).width; x = Math.max(6 * d, Math.min(x - (al === 'center' ? tw1 / 2 : 0), tw - tw1)); const y = [].concat(ys).find(y => !used.some(([l, r, v]) => x - 3 * d < r && x + tw1 + 3 * d > l && Math.abs(v - y) < fs * 1.2)); if (y === undefined) return; used.push([x - 3 * d, x + tw1 + 3 * d, y]); c.fillStyle = 'rgba(6,16,22,.78)'; c.fillRect(x - 3 * d, y - fs * 0.62, tw1 + 6 * d, fs * 1.24); c.fillStyle = col; c.textBaseline = 'middle'; c.fillText(t, x, y); };
       // each name stands on the first breath that shows its part whole, so that names stay on the screen while new values run over the old ones; a breath that was held shows the most
       const vis = (p, q) => seen(p) && q < cnt - 3 && at(q) > at(p), held = x => x.b - x.a > 75 ? 1 : 0, all = ends.map(([a, b], i) => ({a, b, e:ends[i + 1]?.[0]})), first = f => all.filter(f).sort((p, q) => held(q) - held(p) || at(p.a) - at(q.a))[0];
       const whole = first(x => x.e && vis(x.a, x.e)), I1 = whole || first(x => vis(x.a, x.b + 25)), O1 = whole || first(x => x.e && vis(x.b, x.e)), v = (arr, i) => arr[i - base];
@@ -122,8 +122,8 @@ export function drawVent(cv) {
       }
       if (O1) {
         const {b, e} = O1, stay = Math.round(v(Vv, e - 2) / 10) * 10, out = v(F, e - 2), lo = yP(v(P, e - 3)), mid = (X(b) + X(e)) / 2;
-        tag(`PEEP ${Math.round(v(P, e - 3))}`, mid, lo + fs * 1.5 < rh ? lo + fs * 0.95 : lo - fs * 0.95, '#ffd84a', 'center'); tag(out < -5 ? 'not back at zero yet' : 'out', mid, rh * 2 - fs * 0.9, out < -5 ? '#ff9c8c' : '#9dfbb8', 'center');
-        if (stay > 60) tag(`${stay} mL still inside`, X(e), Math.min(yV(stay) + fs * 1.2, rh * 3 - fs * 0.8), '#ff9c8c', 'center');
+        tag(`PEEP ${Math.round(v(P, e - 3))}`, mid, lo + fs * 1.5 < rh ? [lo + fs * 0.95, lo - fs * 0.95] : lo - fs * 0.95, '#ffd84a', 'center'); tag(out < -5 ? 'not back at zero yet' : 'out', mid, rh * 2 - fs * 0.9, out < -5 ? '#ff9c8c' : '#9dfbb8', 'center');
+        if (stay > 60) tag(`${stay} mL still inside`, X(e), [Math.min(yV(stay) + fs * 1.2, rh * 3 - fs * 0.8), rh * 3 - fs * 0.8, yV(stay) - fs * 1.4], '#ff9c8c', 'center');
       }
     }
     if (lg) { c.font = `${11.5 * d * z}px system-ui`; c.textBaseline = 'middle'; let x = 6 * d; for (const [t, col] of [['the ventilator starts the breath', 'rgba(120,200,255,.55)'], ['he starts it', 'rgba(126,240,160,.6)']]) { const s = 11 * d * z, t1 = Sx.pat.sex === 'F' ? t.replace(/^he /, 'she ') : t; c.fillStyle = col; c.fillRect(x, ch + lg / 2 - s / 2, s, s); c.fillStyle = '#b9d3dd'; c.fillText(t1, x + s + 5 * d, ch + lg / 2 + d); x += s + 20 * d + c.measureText(t1).width; } }

@@ -137,7 +137,7 @@ for (const [f, text] of texts) {
     if ((m = /^# (.+)$/.exec(t))) { stage = m[1]; continue; }
     const [head, ...more] = t.slice(2).split('|').map(x => x.trim());
     if (t.startsWith('## ')) { const [title, p] = t.slice(3).split('|').map(x => x.trim()); next({ k: 'p', t: title, h: '', ...(p ? { pics: pics(p) } : {}) }); continue; }
-    if (t.startsWith('? ')) { next({ k: 'ask', q: head, topic: more[0], ...(more[1] ? { pics: pics(more[1]) } : {}), o: [] }); if (!more[0]) bad('no topic'); continue; }
+    if (t.startsWith('? ')) { next({ k: 'ask', q: head, topic: more[0], ...(more[1] ? { pics: pics(more[1]) } : {}), o: [] }); if (!more[0]) bad('no topic'); if (/<\w|\*\*/.test(head)) bad('a question is plain text'); continue; }
     if (t.startsWith('~ ')) { next({ k: 'match', q: head, topic: more[0], ...(more[1] ? { pics: pics(more[1]) } : {}), pairs: [] }); continue; }
     if (t.startsWith('> ')) { next({ k: 'order', q: head, topic: more[0], ...(more[1] ? { pics: pics(more[1]) } : {}), items: [] }); continue; }
     if (t.startsWith('! ')) { if (!window.HANDS[more[0]]) bad(`no exercise ${more[0]}`); next({ k: 'do', t: head, h: '', ex: more[0], topic: more[1] || 'Hands on' }); continue; }
