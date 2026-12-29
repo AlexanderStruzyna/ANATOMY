@@ -1,5 +1,5 @@
 # Thyroid
-=== /levothyroxine.{0,40}(IV|loading|mcg IV|µg IV)|IV levothyroxine/i
+=== /levothyroxine.{0,40}(IV|loading|mcg IV|µg IV)|IV levothyroxine/i | name: thyroid hormone by vein
 why: Without thyroid hormone every cell runs slow: the heart, the drive to breathe, the making of heat. The gut is swollen as well and takes up tablets poorly, so the first doses go into a vein.
 how: Hydrocortisone first. The adrenal glands may be failing too, and thyroid hormone would use up the last of the cortisol.
 how: One larger first dose of 200 to 400 micrograms. The lower end for small, old or heart patients.
@@ -10,7 +10,7 @@ how: Tablets again when the patient is awake and the gut works.
 err: Too much at once in an old heart. It brings chest pain and fast rhythms.
 src: American Thyroid Association guideline | https://pubmed.ncbi.nlm.nih.gov/25266247/
 
-=== /passive rewarming/i
+=== /passive rewarming/i | name: gentle warming
 why: The body is cold because its cells burn so little. The vessels of the skin are shut tight to save heat. Heat from outside opens them suddenly, and the blood pressure collapses.
 how: Blankets, a warm room, warm and moist oxygen.
 how: Measure deep inside with a thermometer that reads low values.
@@ -20,7 +20,7 @@ how: Below about 82 °F (28 °C), or with a dangerous rhythm: warm from inside, 
 err: The heating blanket. It opens the skin vessels, and the pressure falls.
 
 # Pressure and shock
-=== /vasopressin 0\.0|^vasopressin/i
+=== /vasopressin 0\.0|^vasopressin/i | name: vasopressin
 why: Vasopressin closes the small arteries through a receptor of its own. So it still works when the receptors for norepinephrine have become dull from acid, infection or days of shock. The body's own store runs out in long shock.
 how: It is the second drug, added when norepinephrine is no longer enough alone.
 how: A fixed dose of 0.03 units a minute. It is not turned up and down like the others.
@@ -31,7 +31,7 @@ err: Turning it up. Above 0.04 units a minute the heart, the gut and the fingers
 src: Surviving Sepsis Campaign 2026 | https://pubmed.ncbi.nlm.nih.gov/41869847/
 
 # Calcium and bone
-=== /calcitonin/i | not: /zoledron|bisphosph|gene test|saline,/i
+=== /calcitonin/i | not: /zoledron|bisphosph|gene test|saline,/i | name: calcitonin
 why: Calcitonin stops the cells that break down bone within hours, and lets the kidney pass more calcium. It is fast and weak, and after about 2 days the body no longer answers to it. It bridges the time until the stronger drug works.
 how: Fluid first. A dry kidney cannot pass calcium.
 how: 4 units per kg under the skin or into a muscle, every 12 hours. Too little effect after a day: 8 units per kg.
@@ -42,7 +42,7 @@ num: It lowers calcium by about 1 to 2 mg/dL, starting after 4 to 6 hours.
 err: Using it alone. By the third day the calcium is back where it was.
 src: Endocrine Society guideline, high calcium from cancer | https://pubmed.ncbi.nlm.nih.gov/36545746/
 
-=== /zoledron|bisphosphonate|denosumab|alendron/i | not: /gene test|calcitonin/i
+=== /zoledron|bisphosphonate|denosumab|alendron/i | not: /gene test|calcitonin/i | name: drugs that strengthen bone
 why: Bone is built and broken down all the time. These drugs stop the cells that break it down: bisphosphonates stick to bone and poison them, denosumab takes away the signal that makes them. Less calcium gets into the blood, and bone keeps its strength.
 how: Kidney function, calcium and vitamin D first. Low values are corrected before the drug.
 how: See the dentist before a planned treatment. Healthy teeth protect the jaw.
@@ -55,7 +55,7 @@ err: Giving it to a patient who lacks vitamin D. The calcium can fall dangerousl
 src: Endocrine Society guideline, high calcium from cancer | https://pubmed.ncbi.nlm.nih.gov/36545746/
 
 # Salts by vein
-=== /calcium (gluconate|chloride)|IV calcium/i | on: /magnesium drip|magnesium toxicity|high magnesium/i
+=== /calcium (gluconate|chloride)|IV calcium/i | on: /magnesium drip|magnesium toxicity|high magnesium/i | name: calcium against too much magnesium
 why: Too much magnesium closes the gate at the nerve ending where calcium has to enter, and it blocks the heart's conduction. So the reflexes go, then the breathing, then the pulse. Calcium pushes past it within minutes.
 how: Stop the magnesium drip first.
 how: Reflexes, breathing rate, oxygen, ECG. No knee reflex means the level is already too high.
@@ -65,7 +65,7 @@ how: The kidneys carry the magnesium out: fluid if they work, dialysis if they d
 num: Reflexes disappear at about 9 to 12 mg/dL, breathing stops above about 12.
 err: Waiting for the lab. The missing reflex is enough.
 
-=== /calcium (gluconate|chloride)|IV calcium/i | on: /thyroid surgery|thyroidect|parathyr|hypocalc|low calcium|low magnesium|pseudohypopara|hungry bone/i
+=== /calcium (gluconate|chloride)|IV calcium/i | on: /thyroid surgery|thyroidect|parathyr|hypocalc|low calcium|low magnesium|pseudohypopara|hungry bone/i | name: calcium for a low calcium
 why: Calcium sits on the outside of nerves and muscles and keeps their sodium channels calm. When it is low they fire by themselves: tingling, cramps, spasm of the voice box, seizures, and a long QT.
 how: Tap the cheek in front of the ear, and pump up a blood pressure cuff for 3 minutes: do face or hand cramp? Do an ECG: how long is the QT?
 how: 1 to 2 g of calcium gluconate over 10 to 20 minutes, on the monitor.
@@ -75,7 +75,7 @@ how: Start calcium and active vitamin D by mouth early.
 num: One dose lasts only 1 to 2 hours, so a drip follows.
 err: Treating the total calcium when albumin is low. Look at the ionized calcium.
 
-=== /calcium (gluconate|chloride)|IV calcium/i | on: /potass|hyperk|rhabdo|tumor lysis|renal vein thromb|posterior ure|salt-wasting|burn/i | not: /during massive|calcium chloride 1 g$/i
+=== /calcium (gluconate|chloride)|IV calcium/i | on: /potass|hyperk|rhabdo|tumor lysis|renal vein thromb|posterior ure|salt-wasting|burn/i | not: /during massive|calcium chloride 1 g$/i | name: calcium for a high potassium
 why: It does not lower the potassium. High potassium brings the heart cells so close to their firing point that signals crawl. Calcium moves that point away again, so the ECG gets narrower within minutes.
 how: Run an ECG strip while you give it.
 how: Gluconate through a good vein in the arm. Chloride only through a central line, or in cardiac arrest.

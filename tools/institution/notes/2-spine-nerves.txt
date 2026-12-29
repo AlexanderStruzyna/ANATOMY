@@ -1,5 +1,5 @@
 # The injured spine
-=== /spinal motion restriction|log ?roll|rigid neck collar|^neck collar/i | not: /with upright films|for about 6/i
+=== /spinal motion restriction|log ?roll|rigid neck collar|^neck collar/i | not: /with upright films|for about 6/i | name: keeping the spine still
 why: A broken neck or back can still hold a working cord. The bones shift with every careless turn, and a few millimeters can finish the damage. Restriction keeps head, neck and trunk in one line until pictures show that it is safe.
 how: Hold the head in line with both hands until a collar of the right size is on.
 how: Flat on a firm mattress. The hard board is only for moving the patient: take it away soon.
@@ -11,7 +11,7 @@ num: Skin pressed by a board or a collar can start to break down within 2 hours.
 err: Forcing a stiff, bent neck straight, as in ankylosing spondylitis. Support it the way it is.
 src: Joint position statement on spinal motion restriction | https://pubmed.ncbi.nlm.nih.gov/30091939/
 
-=== /MAP goal|mean arterial pressure at least 75|blood pressure support for the cord|\bMAP (85|75|of at least)/i | on: /cord|spine|spinal|cervical|\bC[1-7]\b|\bT\d|\bL\d|burst|facet|teardrop|fracture|dislocat|syndrome|tetra|para/i
+=== /MAP goal|mean arterial pressure at least 75|blood pressure support for the cord|\bMAP (85|75|of at least)/i | on: /cord|spine|spinal|cervical|\bC[1-7]\b|\bT\d|\bL\d|burst|facet|teardrop|fracture|dislocat|syndrome|tetra|para/i | name: the blood pressure goal for the spinal cord
 why: The first blow is over in a second. In the hours after it the cord swells and gets less blood, and more cells die. The injured cord can no longer hold its own flow steady, so it depends on the pressure you give it.
 how: Arterial line and urinary catheter.
 how: Low pressure after an injury is bleeding until proved otherwise. Shock from the cord itself is warm, with a slow pulse.
@@ -22,7 +22,7 @@ num: AO Spine 2024: at least 75 to 80 mm Hg, not pushed above 90 to 95, for 3 to
 err: Fluid without end. A patient who cannot cough well ends up with wet lungs.
 src: AO Spine guideline 2024, blood pressure | https://pubmed.ncbi.nlm.nih.gov/38526923/
 
-=== /red flags/i | sim: nervous-system musculoskeletal
+=== /red flags/i | sim: nervous-system musculoskeletal | name: the danger signs of back pain
 why: Most back and neck pain gets better by itself, and a picture does not speed it up. A few causes cannot wait: pressure on the nerves to the bladder, an infection, a cancer, a break. The red flags find them with a few questions and two hands.
 how: Ask: numb when wiping, trouble starting or holding urine, weakness in both legs?
 how: Ask: cancer before, weight loss, pain that wakes you, fever, needles, a fall, steroids for months?
@@ -35,7 +35,7 @@ err: Waiting until the bladder overflows. By then the chance of recovery has fal
 src: Bladder scans in 50 proven cases | https://pubmed.ncbi.nlm.nih.gov/35182176/
 
 # Weak nerves and muscles
-=== /vital capacity|\bNIF\b|negative inspiratory/i
+=== /vital capacity|\bNIF\b|negative inspiratory/i | name: measuring the strength of the breath
 why: The diaphragm is a muscle with its own nerve. When it gets weak the breaths become small and fast, while the oxygen stays normal until the end. Vital capacity shows how much air can still be moved, the negative inspiratory force how hard the patient can pull.
 how: Sitting up, nose closed, lips tight. Three tries, and the best one counts. A weak face leaks: use a mask.
 how: Every 2 to 4 hours while it is getting worse. The trend counts more than one number.
@@ -46,7 +46,7 @@ num: The 20-30-40 rule: vital capacity under 20 mL per kg, pull weaker than 30, 
 err: Feeling safe with a saturation of 98%. It falls last, and rising carbon dioxide is late as well.
 src: EAN and PNS guideline on Guillain-Barré syndrome | https://pubmed.ncbi.nlm.nih.gov/37814552/
 
-=== /nerve conduction|\bEMG\b|electrodiagnos/i | not: /plus MRI|antibodies|skin biopsy/i
+=== /nerve conduction|\bEMG\b|electrodiagnos/i | not: /plus MRI|antibodies|skin biopsy/i | name: nerve conduction tests
 why: Small currents show where a nerve is blocked and what is broken. Slow signals mean a damaged coat (myelin), weak signals mean lost wires (axons). The needle listens in the muscle for fibers that have lost their nerve. Together they answer where, how bad and how old.
 how: Warm hands and feet first. Cold slows a healthy nerve and looks like disease.
 how: Short electric taps on the skin. Uncomfortable, and quickly over.
@@ -57,7 +57,7 @@ num: After a nerve is cut, the far end still carries a current for some days, an
 num: A nerve grows back about 1 mm a day, an inch a month.
 err: Testing on day 2, calling it normal, and not testing again.
 
-=== /neuropathic pain|gabapentin|pregabalin|duloxetine/i | not: /spasm|withdraw|stop|then pregabalin|SSRI|alpha-2-delta/i | sim: nervous-system musculoskeletal endocrine digestive renal
+=== /neuropathic pain|gabapentin|pregabalin|duloxetine/i | not: /spasm|withdraw|stop|then pregabalin|SSRI|alpha-2-delta/i | sim: nervous-system musculoskeletal endocrine digestive renal | name: drugs for nerve pain
 why: This pain comes from the injured nerve itself, which fires without a reason. Common painkillers hardly reach it. Gabapentin and pregabalin quiet the calcium channels at the end of the nerve. Duloxetine and amitriptyline strengthen the brake that runs down from the brain.
 how: Start low in the evening and go up every few days.
 how: Judge it after 4 to 8 weeks at a full dose. A third less pain is a success.
@@ -68,7 +68,7 @@ how: Never stop suddenly. Go down over one to several weeks.
 err: Giving up after a week, or staying for months on a dose that was only meant for the start.
 src: Drugs for neuropathic pain, review for the 2025 recommendations | https://pubmed.ncbi.nlm.nih.gov/40252663/
 
-=== /ankle-foot orthosis|foot drop|\bAFO\b/i
+=== /ankle-foot orthosis|foot drop|\bAFO\b/i | name: a brace for a dropped foot
 why: When the nerve or the muscle that lifts the foot fails, the toes catch on the ground. The brace holds the ankle at a right angle, so that the patient walks safely and the calf does not shorten while the nerve recovers.
 how: Test first: can the foot be lifted, turned out, turned in? That tells where the nerve is hurt.
 how: Fit it with the shoe the patient will wear.

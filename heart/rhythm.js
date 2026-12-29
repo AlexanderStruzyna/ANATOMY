@@ -66,6 +66,7 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const VEC = {rvp:W_RVP, vt:W_VT, pvc:W_PVC, esc:W_ESC, fasc:W_FASC, wpw:nrm([0.1, -0.7, 0.7])};   // directions a wide beat can take, for beats that name one (b.u)
 // muscle tremor and a loose electrode: fast irregular noise that comes in bursts and differs from lead to lead (the QRS still marches through)
 const artifact = (t, k) => { const e = 0.35 + 0.65 * Math.max(0, Math.sin(t * 0.8 + k)); return e * (0.2 * Math.sin(t * 37 + k) + 0.16 * Math.sin(t * 51 + Math.sin(t * 7) * 2 + k * 2) + 0.12 * Math.sin(t * 83 + k) + 0.1 * Math.sin(t * 137)); };
+const RANGE = new Map(), UNEVEN = new Set('af flutv spause saexit pacnc mat mob1 mob2 avb21 hgavb chb ivr aivr avrt preaf vt vtcap bidir sine vpacefail oversense tcp pvc bigem trigem multipvc nsvt pjc undersense biv'.split(' '));
 export class Engine {
   get kind() { return EXTRA[this.rhythm]?.base || this.rhythm; }        // the basic rhythm whose waves and movement apply
   constructor() {
@@ -86,12 +87,22 @@ export class Engine {
   extCap() { const E = this.ext; return !!(E && E.on && E.mA >= E.thr && !['vf', 'tdp', 'pmvt'].includes(this.kind)); }
   // calibrate the arterial model so a regular rhythm reproduces the target systolic and diastolic pressures
   cal() {
-    const rr = 60 / Math.max(40, Math.min(this.hr || 75, 180));
-    let mx = -1e9, mn = 1e9;
-    const sh = this.mods.tardus ? x => artShapeT(x) : x => artShape(x, rr);
-    for (let t = 0; t < rr; t += 0.004) { let s = 0; for (let k = 0; k < 40; k++) s += sh(t + k * rr); mx = Math.max(mx, s); mn = Math.min(mn, s); }
-    const v = this.vit; this.A = (v.sbp - v.dbp) / (mx - mn); this.base = v.dbp - this.A * mn;
+    const v = this.vit, [mx, mn] = this.pulseRange(); this.A = (v.sbp - v.dbp) / (mx - mn); this.base = v.dbp - this.A * mn;
     this.paA = (v.pas - v.pad) / (mx - mn); this.paBase = v.pad - this.paA * mn;
+  }
+  // top and bottom of the summed pulse shapes. A steady rhythm of full beats is worked out directly. Weak, slow or dropped beats are
+  // measured on the rhythm's own beat list (its stronger beats, its usual low point), so the line reaches the case's own pressures in VT or heart block too
+  pulseRange() {
+    const r = this.rhythm, tard = !!this.mods.tardus, hr = Math.round(this.hr || 75), key = r + '|' + hr + '|' + tard; if (RANGE.has(key)) return RANGE.get(key);
+    const rr = 60 / Math.max(40, Math.min(hr, 180)), sh = tard ? artShapeT : x => artShape(x, rr); let mx = -1e9, mn = 1e9;
+    if (UNEVEN.has(r)) {
+      const e = Object.assign(Object.create(this), {beats:[], t:0, nextBeat:0.3, nextP:0.2, cycle:0, fl:0, flOff:0, ext:null}); while (Math.min(e.nextBeat, e.nextP) < 14) e.schedule();
+      const L = e.beats.filter(b => b.q != null && b.stroke > 0).sort((a, b) => a.q - b.q), S = t => L.reduce((s, b) => s + b.stroke * sh(t - b.q), 0), hi = [], lo = [], up = (a, b) => a - b;
+      L.forEach((b, i) => { if (b.q > 3.5 && L[i + 1]) { hi.push(Math.max(...[0.08, 0.1, 0.12, 0.14, 0.17].map(x => S(b.q + x)))); lo.push(S(L[i + 1].q)); } });
+      if (hi.length > 1) { mx = hi.sort(up)[Math.floor(0.8 * (hi.length - 1))]; mn = lo.sort(up)[Math.floor(lo.length / 2)]; }
+    }
+    if (!(mx - mn > 0.03)) { mx = -1e9; mn = 1e9; for (let t = 0; t < rr; t += 0.004) { let s = 0; for (let k = 0; k < 40; k++) s += sh(t + k * rr); mx = Math.max(mx, s); mn = Math.min(mn, s); } }
+    if (RANGE.size > 400) RANGE.clear(); RANGE.set(key, [mx, mn]); return [mx, mn];
   }
   // ---- beat scheduling
   step(dt) {

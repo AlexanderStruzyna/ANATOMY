@@ -1,7 +1,7 @@
 // What a rhythm looks like on the 3D heart, for the EKG section (ekg.js): where each beat starts, the re-entry loop it runs in,
 // where it is blocked, and a wave of light that crosses the muscle with every P wave and QRS.
 import {THREE, S, U, get, project} from './core.js?v=674';
-import {EXTRA, PACED} from './rhythm.js?v=674';
+import {EXTRA, PACED} from './rhythm.js?v=696';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 let G = null, P = null, tex = null, xTex = null, marks = [], loop = null, chaos = null, cfg = null, labels = [], hidden = false;
@@ -33,6 +33,9 @@ function clear() {
   for (const l of labels) l.e.remove(); labels = []; marks = []; loop = chaos = null; G = null; cfg = null;
 }
 const label = (p, text, cls) => { const box = document.getElementById('labels'); if (!box) return; const e = document.createElement('div'); e.className = 'lbl ekglbl ' + (cls || ''); e.textContent = text; box.append(e); labels.push({p, e}); };
+
+/** A named place of the wiring, for the camera: sa, avn, mid, lv, ra, la, rvot, apex. */
+export const spot = k => (P ||= places())[k];
 
 // x: an entry of the rhythm library; hide: draw only the waves, not the answer
 export function show(x, hide) {

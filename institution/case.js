@@ -11,7 +11,7 @@
   const ASKED = new URLSearchParams(location.search), frame = $('#frame'), card = $('#card'), report = $('#report');
   const own = Object.hasOwn(window.SCHOOL_CASES, ASKED.get('case') || '') ? window.SCHOOL_CASES[ASKED.get('case')] : null, SKILL = own?.skill ? own : null;   // a skill lesson: written pages on one case of a simulator (skills.js)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=676', 'know.js?v=676', 'live.js?v=18', 'eye.js?v=18', 'drive.js?v=25', 'guide.js?v=25', ...(SKILL ? ['hands.js?v=18', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=676', 'know.js?v=677', 'live.js?v=696', 'eye.js?v=18', 'drive.js?v=696', 'guide.js?v=696', ...(SKILL ? ['hands.js?v=696', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {
@@ -173,21 +173,26 @@
     };
     page(el('h1', {}, s.title), ...paras(s.text), ...groups.map(g => el('section', {class: 'items'}, el('h2', {}, g), ...s.items.filter(x => x.in === g).map(row))), el('div', {class: 'foot'}, el('button', {class: 'go', on: {click: next}}, s.go), el('span', {class: 'count', role: 'status'}, '')));
   }
+  // The buttons under a question. Next is there from the start: pressed too early it goes on without the answer, and the report says so. Once the question is solved it lights up.
+  function under(...more) {
+    const go1 = el('button', {class: 'quiet', on: {click: next}}, C.steps[at + 1] ? 'Next' : 'See my report');
+    return {row: el('div', {class: 'ends'}, go1, G && at ? el('button', {class: 'quiet', on: {click: () => go(at - 1)}}, 'Back') : null, ...more), ready() { go1.className = 'go'; go1.focus({preventScroll: true}); go1.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }};
+  }
+  // Every answer gets its reason. A wrong one says why it is not the best here, without naming the right one, and the others stay open.
   function ask(s) {
-    const n = asks.indexOf(s) + 1, rec = log[at] = Object.assign(log[at] || {}, {picks: log[at]?.picks || []}), redo = rec.picks.length > 0, said = el('div', {class: 'said', role: 'status'});
+    const n = asks.indexOf(s) + 1, rec = log[at] = Object.assign(log[at] || {}, {picks: log[at]?.picks || []}), said = el('div', {class: 'said', role: 'status'}), foot = under(); let moved = false; rec.solved ??= rec.picks.at(-1) === s.answer;
     const btns = s.options.map(([text], i) => el('button', {class: 'opt', on: {click: () => pick(i)}}, el('b', {}, 'ABCD'[i]), el('span', {}, text)));
     function pick(i) {
-      const [, why, does] = s.options[i], right = i === s.answer;
-      if (!redo) rec.picks.push(i); btns.forEach(b => { b.disabled = true; }); btns[i].classList.add(right ? 'right' : 'wrong');
-      show(right ? s.after || does : does);
-      said.replaceChildren(el('h2', {class: right ? 'ok' : 'no'}, right ? 'Yes' : 'Not this one'), el('p', {}, why),
-        el('button', {class: 'go', on: {click: right ? next : again}}, right ? (n === asks.length ? 'See my report' : 'Continue') : s.act ? 'Undo it and choose again' : 'Choose again'));
-      said.lastElementChild.focus({preventScroll: true}); said.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+      const [, full, does] = s.options[i], right = i === s.answer, why = right ? full.replace(/^Yes[.,] (?=\S)/, '').replace(/^[a-z]/, c => c.toUpperCase()) : full, pic = right ? s.after || does : does;
+      if (!rec.solved) rec.picks.push(i); btns[i].classList.add(right ? 'right' : 'wrong'); btns.forEach((b, k) => { b.disabled = right || s.act || k === i || b.disabled; });
+      if (pic) { show(pic); moved = true; } else if (moved) { show(s.show); moved = false; }
+      said.replaceChildren(...[el('h2', {class: right ? 'ok' : 'no'}, right ? 'Yes' : 'Not the best answer'), el('p', {}, why), right ? null : s.act ? el('button', {class: 'go', on: {click: again}}, 'Undo it and choose again') : el('p', {class: 'small'}, 'Choose another answer.')].filter(Boolean));
+      if (right) { rec.solved = true; keep(); foot.ready(); } else { keep(); if (s.act) said.lastElementChild.focus({preventScroll: true}); foot.row.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }
     }
     function again() {
-      show(s.show); btns.forEach((b, i) => { b.disabled = b.classList.contains('wrong'); }); said.replaceChildren(); btns.find(b => !b.disabled).focus();
+      show(s.show); moved = false; btns.forEach((b, i) => { b.disabled = b.classList.contains('wrong'); }); said.replaceChildren(); btns.find(b => !b.disabled).focus();
     }
-    page(el('p', {class: 'count'}, `Question ${n} of ${asks.length}`), el('h1', {}, s.q), el('div', {class: 'opts'}, ...btns), said, G && at ? el('button', {class: 'link', on: {click: () => go(at - 1)}}, 'Back') : null);
+    page(el('p', {class: 'count'}, `Question ${n} of ${asks.length}`), el('h1', {}, s.q), el('div', {class: 'opts'}, ...btns), said, foot.row);
   }
 
   // ---------- the steps of a guided lesson ----------
@@ -217,26 +222,28 @@
   }
   // Two more kinds of question. Both are answered with single taps, one after the other, and count as right when every tap was right the first time.
   function taps(s, head, intro, items, want, tell) {
-    const n = asks.indexOf(s) + 1, rec = log[at] = Object.assign(log[at] || {}, {picks: log[at]?.picks || []}), redo = rec.picks.length > 0, said = el('div', {class: 'said', role: 'status'}), ask1 = el('p', {class: 'now'}); let k = 0, bad = 0, first = null;
+    const n = asks.indexOf(s) + 1, rec = log[at] = Object.assign(log[at] || {}, {picks: log[at]?.picks || []}), said = el('div', {class: 'said', role: 'status'}), ask1 = el('p', {class: 'now'}), foot = under(); let k = 0, bad = 0, first = null; rec.solved ??= rec.picks.length > 0; const redo = rec.solved;
     const btns = items.map(t => el('button', {class: 'opt', on: {click: () => tap(t)}}, el('b', {}, '·'), rich(t, 'span')));
     const ask2 = () => { ask1.replaceChildren(...intro(k)); };
     function tap(t) {
       const b = btns[items.indexOf(t)];
-      if (t !== want[k]) { bad++; first ||= [want[k], t]; btns.forEach(x => x.classList.remove('wrong')); b.classList.add('wrong'); said.replaceChildren(rich(tell(k, t, false), 'p', {class: 'no'})); return; }
-      btns.forEach(x => x.classList.remove('wrong')); b.classList.add('right'); b.disabled = true; b.firstChild.textContent = String(k + 1); said.replaceChildren(rich(tell(k, t, true), 'p')); if (s.shows?.[k]) show([['Close-up', s.shows[k]]]); k++;
-      if (k < want.length) return ask2();
-      if (!redo) { rec.picks.push(bad ? 1 : 0); rec.first = first; rec.tries = bad + 1; } ask1.replaceChildren(bad ? `All matched, with ${bad} wrong ${bad === 1 ? 'tap' : 'taps'} on the way.` : 'All right the first time.');
-      said.append(el('button', {class: 'go', on: {click: next}}, n === asks.length && !C.steps[at + 1] ? 'See my report' : 'Continue')); said.lastElementChild.focus({preventScroll: true}); said.scrollIntoView({block: 'nearest', behavior: 'smooth'}); keep();
+      if (t !== want[k]) { bad++; first ||= [want[k], t]; btns.forEach(x => x.classList.remove('wrong')); b.classList.add('wrong'); said.replaceChildren(el('h2', {class: 'no'}, 'Not the best choice'), rich(tell(k, t, false), 'p')); if (!redo && !rec.picks.length) { rec.picks.push(1); rec.first = first; } if (!redo) rec.tries = (rec.tries || 1) + 1; keep(); foot.row.scrollIntoView({block: 'nearest', behavior: 'smooth'}); return; }
+      btns.forEach(x => x.classList.remove('wrong')); b.classList.add('right'); b.disabled = true; b.firstChild.textContent = String(k + 1); said.replaceChildren(el('h2', {class: 'ok'}, 'Right'), rich(tell(k, t, true), 'p')); if (!redo && !rec.picks.length && k + 1 === want.length) rec.picks.push(0); if (s.shows?.[k]) show([['Close-up', s.shows[k]]]); k++;
+      if (k < want.length) { ask2(); said.append(el('p', {class: 'now'}, ...intro(k))); foot.row.scrollIntoView({block: 'nearest', behavior: 'smooth'}); return; }
+      rec.tries ||= 1; rec.solved = true; ask1.replaceChildren(bad ? `All matched, with ${bad} wrong ${bad === 1 ? 'tap' : 'taps'} on the way.` : 'All right the first time.');
+      const all = want.map((t, i) => tell(i, t, true)); if (all.some(x => !x.endsWith('</b>'))) said.append(fold('All the reasons again', el('ul', {}, ...all.map(x => rich(x, 'li')))));
+      keep(); foot.ready();
     }
-    ask2(); page(el('p', {class: 'count'}, `Question ${n} of ${asks.length}`), el('h1', {}, head), ask1, el('div', {class: 'opts'}, ...btns), said, at ? el('button', {class: 'link', on: {click: () => go(at - 1)}}, 'Back') : null);
+    ask2(); page(el('p', {class: 'count'}, `Question ${n} of ${asks.length}`), el('h1', {}, head), ask1, el('div', {class: 'opts'}, ...btns), said, foot.row);
   }
+  const stop = t => /[.?!]$/.test(t) ? t : t + '.';
   const mixed = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b.length > 2 && b.every((x, i) => x === a[i]) ? b.reverse() : b; };
   function match(s) {
     taps(s, s.q, k => ['Tap the one that belongs to ', el('b', {}, s.pairs[k][0]), ` (${k + 1} of ${s.pairs.length})`], mixed(s.pairs.map(p => p[1])), s.pairs.map(p => p[1]),
-      (k, t, ok) => ok ? `<b>${s.pairs[k][0]}.</b> Right.` : `That one belongs to <b>${s.pairs.find(p => p[1] === t)[0]}</b>. Try again.`);
+      (k, t, ok) => { const p = s.pairs.find(p => p[1] === t); return ok ? `<b>${stop(s.pairs[k][0])}</b>${p[2] ? ' ' + p[2] : ''}` : p[3]?.[k + 1] || p[3]?.[0] || `This does not fit <b>${s.pairs[k][0]}</b>. It goes with one of the others.`; });
   }
   function order(s) {
-    taps(s, s.q, k => [k ? 'What comes next?' : 'What comes first?', ` (${k + 1} of ${s.items.length})`], mixed(s.items), s.items, (k, t, ok) => ok ? `<b>${k + 1}. ${t}</b>` : `<b>${t}</b> ${s.items.indexOf(t) < k ? 'is done already.' : 'comes later. Think about what has to happen before it.'}`);
+    taps(s, s.q, k => [k ? 'What comes next?' : 'What comes first?', ` (${k + 1} of ${s.items.length})`], mixed(s.items), s.items, (k, t, ok) => ok ? `<b>${k + 1}. ${stop(t)}</b>${s.yes?.[k] ? ' ' + s.yes[k] : ''}` : `<b>${t}</b> does not come here yet. ${s.no?.[s.items.indexOf(t)] || 'Something else has to happen before it.'}`);
   }
 
   // Hands on: the device of the simulator itself, on a patient that answers. hands.js says what to do and how to tell that it is done.
@@ -248,27 +255,29 @@
     const show1 = () => { [...list.children].forEach((li, i) => { li.className = i < k ? 'ok' : i === k ? 'now' : ''; }); hint.hidden = true; G.light(null); };
     const ask1 = () => { if (!ready || k >= X.tasks.length) return; hints++; hint.textContent = X.tasks[k].hint; hint.hidden = false; G.light(X.tasks[k].at); };
     const reset = async () => { ready = false; k = 0; told = ''; show1(); said.replaceChildren(el('p', {}, 'Getting the patient ready.')); G.light(null); try { await G.hands(X); } catch (e) { console.error(e); if (at === here) said.replaceChildren(el('p', {}, 'The device did not open. You can go on to the next page.')); return; } if (at !== here) return; ready = true; said.replaceChildren(); };
-    const done = () => { ready = false; if (!redo && !rec.picks.length) { rec.picks.push(hints + slips ? 1 : 0); rec.tries = 1 + hints + slips; rec.hints = hints; rec.slips = slips; } G.light(null); hint.hidden = true;
-      said.replaceChildren(el('h2', {class: 'ok'}, 'Done'), rich(typeof X.done === 'function' ? X.done(w) : X.done, 'p'), el('button', {class: 'go', on: {click: next}}, n === asks.length && !C.steps[here + 1] ? 'See my report' : 'Continue')); foot.hidden = true; said.lastElementChild.focus({preventScroll: true}); said.scrollIntoView({block: 'nearest', behavior: 'smooth'}); keep(); };
+    const done = last => { ready = false; if (!redo && !rec.picks.length) { rec.picks.push(hints + slips ? 1 : 0); rec.tries = 1 + hints + slips; rec.hints = hints; rec.slips = slips; } G.light(null); hint.hidden = true;
+      said.replaceChildren(el('h2', {class: 'ok'}, 'Done'), last ? rich(last, 'p') : '', rich(typeof X.done === 'function' ? X.done(w) : X.done, 'p')); rec.solved = true; help.hidden = true; keep(); foot.ready(); };
     const draw = () => { const v = X.live?.(w) || []; if (live.childElementCount !== v.length) live.replaceChildren(...v.map(() => el('div', {}, el('dt', {}), el('dd', {})))); v.forEach(([a, b, bad], i) => { const [t, x] = live.children[i].children; if (t.textContent !== a) t.textContent = a; if (x.textContent !== String(b)) x.textContent = b; x.className = bad ? 'bad' : ''; }); };
-    const foot = el('div', {class: 'ends'}, el('button', {class: 'quiet', on: {click: ask1}}, 'Show me where'), el('button', {class: 'quiet', on: {click: reset}}, 'Start over'), el('button', {class: 'link', on: {click: next}}, 'Skip this'));
-    page(el('p', {class: 'count'}, `Hands on · question ${n} of ${asks.length}`), el('h1', {}, s.title), s.html ? rich(s.html, 'div', {class: 'words'}) : null, live, list, hint, own, said, foot);
+    const help = el('div', {class: 'ends'}, el('button', {class: 'quiet', on: {click: ask1}}, 'Show me where'), el('button', {class: 'quiet', on: {click: reset}}, 'Start over')), foot = under();
+    page(el('p', {class: 'count'}, `Hands on · question ${n} of ${asks.length}`), el('h1', {}, s.title), s.html ? rich(s.html, 'div', {class: 'words'}) : null, live, list, hint, own, said, help, foot.row);
     show1(); reset();
     bench = setInterval(() => { if (at !== here || !frame.contentWindow) return clearInterval(bench); if (!ready) return;
       try {
         draw();
         for (const [test, text, back] of X.slips || []) if (told !== text && test(w, k)) { told = text; slips++; said.replaceChildren(rich(text, 'p', {class: 'no'}), ...(back ? [el('button', {class: 'go', on: {click: reset}}, 'Start over')] : [])); said.scrollIntoView({block: 'nearest'}); if (back) ready = false; return; }
-        const was = k; while (k < X.tasks.length && X.tasks[k].ok(w)) X.tasks[k++].then?.(w); if (k !== was) { show1(); if (k < X.tasks.length) said.replaceChildren(X.tasks[k - 1].say ? rich(X.tasks[k - 1].say, 'p') : ''); else { done(); draw(); } }
+        const was = k; let word = '', own = ''; while (k < X.tasks.length && X.tasks[k].ok(w)) { const T = X.tasks[k++]; own = typeof T.say === 'function' ? T.say(w) : ''; word = own || T.say; T.then?.(w); } if (k !== was) { show1(); if (k < X.tasks.length) said.replaceChildren(word ? rich(word, 'p') : ''); else { done(own); draw(); } }
       } catch (e) { console.warn(e); }
     }, 250);
   }
 
   function finish() {
     clearInterval(bench); document.body.classList.remove('bench'); reel.forEach(clearTimeout); $('#frame').src = 'about:blank'; close?.f.remove();
-    const rows = C.steps.map((s, i) => ({s, r: log[i] || {}})), qs = rows.filter(x => x.r.picks?.length);   // a question can be skipped with the lessons
+    const rows = C.steps.map((s, i) => ({s, r: log[i] || {}})), qs = rows.filter(x => x.r.picks?.length || x.r.picks && x.s.kind !== 'do'), open = x => x.r.solved === false;   // a question that was seen counts, also without an answer; an exercise only when it was tried
     const best = s => s.kind === 'ask' ? s.answer : 0, first = qs.filter(x => x.r.picks[0] === best(x.s)).length, total = rows.reduce((a, x) => a + (x.r.time || 0), 0);
     const T = window.ANATOMY_STEP, sent = el('p', {class: 'small', role: 'status'}, !T ? G ? 'This was practice: nothing is saved or sent. As a step of a class module, your instructor sees your first answers.' : 'This sample does not save or send anything. In a real class, only your instructor would see your results.' : T.preview ? 'Preview: nothing was saved.' : 'Saving your results…');
     const line = (x, i) => { const ok = x.r.picks[0] === best(x.s);
+      if (open(x)) return el('li', {class: 'no'}, el('h3', {}, `${i + 1}. ${x.s.q || x.s.title}`), el('p', {class: 'mark'}, x.r.picks.length ? 'Tried, but not solved' : 'Not answered', ` · ${clock(x.r.time || 0)}`),
+        x.s.kind === 'ask' && x.r.picks.length ? el('p', {}, el('b', {}, 'You chose: '), x.s.options[x.r.picks[0]][0] + '. ' + x.s.options[x.r.picks[0]][1]) : null, el('p', {}, 'Play this lesson again to find the best answer.'));
       if (x.s.kind === 'do') return el('li', {class: ok ? 'ok' : 'no'}, el('h3', {}, `${i + 1}. ${x.s.title}`), el('p', {class: 'mark'}, ok ? 'Done without help' : [x.r.hints ? `${x.r.hints} ${x.r.hints === 1 ? 'hint' : 'hints'}` : '', x.r.slips ? `${x.r.slips} ${x.r.slips === 1 ? 'mistake' : 'mistakes'} on the way` : ''].filter(Boolean).join(', '), ` · ${clock(x.r.time || 0)}`), el('ol', {class: 'how'}, ...window.HANDS[x.s.ex].tasks.map(t => el('li', {}, t.t))));
       if (x.s.kind !== 'ask') return el('li', {class: ok ? 'ok' : 'no'}, el('h3', {}, `${i + 1}. ${x.s.q}`), el('p', {class: 'mark'}, ok ? 'Right the first time' : `${(x.r.tries || 2) - 1} wrong ${x.r.tries === 2 ? 'tap' : 'taps'} on the way`, ` · ${clock(x.r.time || 0)}`),
         x.s.kind === 'match' ? el('dl', {class: 'pairs'}, ...x.s.pairs.map(([a, b]) => el('div', {}, el('dt', {}, a), rich(b, 'dd')))) : el('ol', {class: 'how'}, ...x.s.items.map(t => el('li', {}, rich(t, 'span')))));
@@ -277,7 +286,7 @@
         ok ? null : el('p', {}, el('b', {}, 'You first chose: '), x.s.options[x.r.picks[0]][0] + '. ' + x.s.options[x.r.picks[0]][1]),
         el('p', {}, el('b', {}, 'Best answer: '), x.s.options[x.s.answer][0] + '. ' + x.s.options[x.s.answer][1])); };
     const topics = el('table', {}, el('thead', {}, el('tr', {}, ...['Skill', 'First answer', 'Tries', 'Time'].map(t => el('th', {scope: 'col'}, t)))),
-      el('tbody', {}, ...qs.map(x => el('tr', {}, el('th', {scope: 'row'}, x.s.topic), el('td', {}, x.r.picks[0] === best(x.s) ? 'Right' : 'Missed'), el('td', {}, String(x.r.tries || x.r.picks.length)), el('td', {}, clock(x.r.time || 0))))));
+      el('tbody', {}, ...qs.map(x => el('tr', {}, el('th', {scope: 'row'}, x.s.topic), el('td', {}, !x.r.picks.length ? 'Not answered' : x.r.picks[0] === best(x.s) ? 'Right' : 'Missed'), el('td', {}, String(x.r.tries || x.r.picks.length)), el('td', {}, clock(x.r.time || 0))))));
     const checked = ({s, r}) => { const miss = s.items.filter(x => x.key && !r.seen?.includes(x.n)).map(x => x.n);
       return el('p', {}, el('b', {}, s.done + ': '), (r.seen?.join(', ') || 'nothing') + '.', miss.length ? ` Worth adding: ${miss.join(', ')}.` : ''); };
     report.replaceChildren(el('div', {class: 'in'},
@@ -292,7 +301,7 @@
       el('section', {class: 'again'}, el('h2', {}, 'Go over it again in 3D'), el('ul', {}, ...C.again.map(([n, h]) => el('li', {}, el('a', {href: h}, n))))),
       el('div', {class: 'ends'}, T ? el('a', {class: 'go', href: T.back}, 'Back to modules') : null, el('button', {class: T ? 'go quiet' : 'go', on: {click: () => location.reload()}}, 'Play it again'))));
     // opened as a step of a class module (welcome/track.js): the first answers and times go to the instructor, once
-    if (T && !T.preview) T.done({score: first, total: qs.length, detail: G ? answers(qs, rows) : {q: qs.map(x => [asks.indexOf(x.s), x.r.picks[0], x.r.picks.length, x.r.time || 0]), lessons: rows.filter(x => x.s.kind === 'lesson').reduce((a, x) => a + (x.r.time || 0), 0)}})
+    if (T && !T.preview) T.done({score: first, total: qs.length, detail: G ? answers(qs, rows) : {q: qs.filter(x => x.r.picks.length).map(x => [asks.indexOf(x.s), x.r.picks[0], x.r.picks.length, x.r.time || 0]), lessons: rows.filter(x => x.s.kind === 'lesson').reduce((a, x) => a + (x.r.time || 0), 0)}})
       .then(ok => { sent.textContent = ok ? 'Saved. Your instructor sees the first time you finish this case; playing it again is practice.' : 'Your results could not be saved. Check your internet and play the case again.'; });
     $('#sim').hidden = $('#side').hidden = true; report.hidden = false; document.body.classList.add('done'); report.focus({preventScroll: true}); scrollTo(0, 0);
   }
@@ -301,7 +310,7 @@
   function answers(qs, rows) {
     const time = rows.filter(x => x.s.kind === 'step').reduce((a, x) => a + (x.r.time || 0), 0), txt = (t, n) => { const d = rich(t).textContent.trim(); return d.length > n ? d.slice(0, n - 1).trimEnd() + '…' : d; };
     for (let n = 150; ; n -= 25) {
-      const g = qs.map(({s, r}) => { const ok = r.picks[0] === (s.kind === 'ask' ? s.answer : 0); if (s.kind === 'do') return [s.topic, ok ? 1 : 0, txt('Hands on: ' + s.title, 140), ok ? '' : `With ${r.hints || 0} hints and ${r.slips || 0} mistakes`, 'Done without help', r.tries || 1, r.time || 0]; return [s.topic, ok ? 1 : 0, txt(s.q, n > 50 ? 140 : 70), ok ? '' : s.kind === 'ask' ? txt(s.options[r.picks[0]][0], n) : r.first ? txt(r.first[1], n) : '', s.kind === 'ask' ? txt(s.options[s.answer][0], n) : s.kind === 'order' ? '' : r.first ? txt(s.pairs.find(p => p[1] === r.first[0])[0] + ': ' + r.first[0], n) : '', r.tries || r.picks.length, r.time || 0]; });
+      const g = qs.map(({s, r}) => { const ok = r.picks[0] === (s.kind === 'ask' ? s.answer : 0); if (!r.picks.length) return [s.topic, 0, txt(s.q, n > 50 ? 140 : 70), 'Not answered', s.kind === 'ask' ? txt(s.options[s.answer][0], n) : '', 0, r.time || 0]; if (s.kind === 'do') return [s.topic, ok ? 1 : 0, txt('Hands on: ' + s.title, 140), ok ? '' : `With ${r.hints || 0} hints and ${r.slips || 0} mistakes`, 'Done without help', r.tries || 1, r.time || 0]; return [s.topic, ok ? 1 : 0, txt(s.q, n > 50 ? 140 : 70), ok ? '' : s.kind === 'ask' ? txt(s.options[r.picks[0]][0], n) : r.first ? txt(r.first[1], n) : '', s.kind === 'ask' ? txt(s.options[s.answer][0], n) : s.kind === 'order' ? '' : r.first ? txt(s.pairs.find(p => p[1] === r.first[0])[0] + ': ' + r.first[0], n) : '', r.tries || r.picks.length, r.time || 0]; });
       const out = {g, lessons: time}; if (JSON.stringify(out).length < 5600 || n <= 25) return out;
     }
   }

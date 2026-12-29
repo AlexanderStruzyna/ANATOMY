@@ -8,7 +8,7 @@ const json = (data, status = 200) => Response.json(data, { status, headers: { 'c
 const say = (error, status) => json({ error }, status);
 const HOUR = 3600_000;
 
-export const CATEGORIES = ['Heart', 'Lungs', 'Kidneys', 'Brain', 'Nerves and spine', 'Blood vessels', 'Blood and labs', 'Hormones', 'Digestive', 'Reproductive', 'Bones and joints', 'Eyes, ears and skin', 'Surgery', 'Whole patient', 'Skills and devices'];
+export const CATEGORIES = ['Heart', 'Lungs', 'Kidneys', 'Brain', 'Nerves and spine', 'Blood vessels', 'Blood and labs', 'Hormones', 'Digestive', 'Reproductive', 'Bones and joints', 'Eyes, ears and skin', 'Surgery', 'Whole patient', 'Skills and devices', 'EKG'];
 const SIMS = ['heart', 'lungs', 'renal', 'brain-sim', 'nervous-system', 'vascular', 'blood', 'endocrine', 'digestive', 'reproductive', 'musculoskeletal', 'senses', 'surgery', 'whole'];
 // what a step may point at: a case with questions, a simulator, one case in a simulator ("heart:hfref"), or a quiz from a simulator's questions
 const REF = { case: /^[a-z0-9-]{1,40}$/, sim: new RegExp(`^(${SIMS.join('|')})$`), simcase: new RegExp(`^(${SIMS.join('|')}):[\\w.-]{1,80}$`), quiz: new RegExp(`^(${SIMS.join('|')})$`) };

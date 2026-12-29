@@ -79,7 +79,7 @@
   function matFor(kind, a, b, late) {
     var key = kind + a + '.' + b + (late ? 'L' : ''); if (MATS[key]) return MATS[key];
     var sh = shader();
-    return MATS[key] = new T.ShaderMaterial({vertexShader: sh.vs, fragmentShader: sh.fs, side: T.BackSide, transparent: !!late, depthWrite: true, polygonOffset: !!late, polygonOffsetFactor: -1, polygonOffsetUnits: -4,   // late: in the see-through pass, after its own two-sided part (which draws the same faces, so the cap goes a hair in front)
+    return MATS[key] = new T.ShaderMaterial({vertexShader: sh.vs, fragmentShader: sh.fs, side: T.BackSide, transparent: !!late, depthWrite: true, polygonOffset: !!late, polygonOffsetFactor: 0, polygonOffsetUnits: -2,   // late: in the see-through pass, after its own two-sided part (which draws the same faces, so the cap goes a hair in front; by a fixed step, as one that grows with the slope draws thin lines through the skin)
       uniforms: {ccPl: ccPl, ccReal: ccReal, ccU: {value: U}, ccK: {value: KINDS[kind] || 0}, ccA: {value: new T.Color(a)}, ccB: {value: new T.Color(b)}}});
   }
   function kindOf(m) {

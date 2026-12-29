@@ -1,0 +1,178 @@
+// Fast rhythms that start above the ventricles. How to write an entry: README.md in this folder.
+
+=== svt | heart:svt | 24
+sign: Fast, narrow and regular as a clock, with no P wave in front of the QRS
+goal: Recognize the most common paroxysmal tachycardia, and see why a pause in the AV node ends it.
+feel: A 26-year-old woman bent down for her bag at the end of a night shift, and her heart began to race from one beat to the next. That was 40 minutes ago. She feels a pounding in her neck and is a little light-headed.
+mech: Next to the AV node there are two ways: a fast one that needs long to recover, and a slow one that is ready again early ; An early beat finds the fast way closed and creeps down the slow one ; At the bottom the fast way is open again, and the wave runs back up through it ; One lap takes a third of a second, and each lap sends one beat down to the ventricles and one up to the atria ; Both are activated almost together, so the P wave disappears in the QRS
+pulse: The atria squeeze while the valves below them are closed. The blood goes back into the neck veins, and she feels it there with every beat. The ventricles have little time to fill, so the pressure falls when she stands up.
+look: How did it start: in one beat, or over minutes? ; Look at the end of the QRS: a small extra bump in V1, or a small notch in lead II, is the hidden P wave ; Compare with an old EKG in normal rhythm ; Ask about fainting, chest pain and earlier attacks ; Keep the strip that shows the start or the end of the attack: it proves the mechanism
+plan: The loop runs through the AV node. Whatever closes the node for a few seconds ends it: a maneuver, adenosine or a shock.
+do: Unstable: synchronized cardioversion with 100 J ; Stable: modified Valsalva. Blow hard for 15 seconds half sitting, then lie flat with the legs lifted for 15 seconds ; Then adenosine 6 mg as a fast push into a large vein, with 20 mL of saline right after it, and 12 mg if it goes on ; Then diltiazem, verapamil or a beta blocker into a vein ; Record the strip while you treat ; For attacks that return: ablation of the slow way
+num: Rate 150 to 250 ; Modified Valsalva worked in 43 of 100 patients, the old way in 17 of 100 ; Adenosine is gone from the blood in less than 10 seconds
+err: Calling it sinus tachycardia because no P wave can be seen anywhere ; Adenosine given slowly or through a small vein on the hand ; Pressing both carotid arteries, or pressing one with a bruit over it
+src: svt ; als ; pm 26314489 REVERT: the modified Valsalva maneuver
+tx: g6;g6p;g6b
+# heart
+@cell heart/reentry 0-3 | How one beat gets caught in a loop
+? Why does she feel a pounding in her neck? | Atria and ventricles together | x:ekg/svt-heart-beat
++ The atria squeeze against closed valves and push blood back into the veins || Right. Doctors call these big waves cannon waves. They come with every beat in this rhythm.
+- The carotid arteries get more blood than normal || They get less, because each beat is small.
+- The thyroid gland is overactive || It can speed up the SA node, but it does not pound in the neck with every beat.
+- The jugular veins are squeezed by the neck muscles || The muscles of the neck are quiet. They do not beat with the heart.
+# patient
+? The attack stops with a maneuver. On the strip the last thing you see is a P wave without a QRS. What does it prove? | Read the end of the attack | x:ekg/svt-meas
++ The loop needed the AV node and ended there || Right. This is why the strip of the end is worth keeping. An atrial tachycardia rarely ends with a P wave.
+- The heart has a complete block now || One blocked beat at the end is part of the cure.
+- It was atrial fibrillation || AF has no P waves, and it would not have been regular.
+- The ventricles were the source || Then the atria would have had no part in it.
+? She has asthma and is wheezing today. The maneuver failed twice. What do you choose? | Choosing the drug | g6
++ Diltiazem into a vein || Right. It slows the AV node and does not tighten the airways.
+- Adenosine 12 mg at once || It can set off severe tightness of the airways while she is wheezing.
+- Metoprolol into a vein || A beta blocker can also tighten the airways.
+- Digoxin into a vein || It takes hours to work.
+
+=== avrt | heart:svtwpw | 22
+sign: Fast, narrow and regular, with an upside-down P wave in the ST segment
+goal: Find the P wave behind the QRS and say what kind of loop it means.
+feel: A 19-year-old man, a violinist in college, felt his heart jump into a racing beat while he practiced. That was 30 minutes ago. At a sports check-up years ago somebody had noticed a short PR interval.
+mech: A thin bridge of muscle joins an atrium and a ventricle, outside of the AV node ; The wave goes down the normal way, through the AV node and the bundles: the QRS is narrow ; It crosses the ventricle, reaches the bridge and climbs back up into the atrium ; The atria are activated from below and after the ventricles, so the P wave is upside down and stands in the ST segment ; The loop is larger than in AVNRT, so the P wave stands apart from the QRS
+pulse: As in every fast rhythm the filling time is short. The atria squeeze a moment after the ventricles, against closed valves.
+look: Look at the ST segments and the T waves: a bump at the same place in every beat is the P wave ; Measure from the R wave to that P wave: more than 70 ms means a loop through a bridge ; Look for ST depression, which is common at this rate and does not prove a blocked artery ; Record 12 leads again after the attack, and look for a delta wave
+plan: Same first steps as in AVNRT. Keep a defibrillator at the bed, because adenosine can set off AF, and AF can run down the bridge.
+do: Unstable: synchronized cardioversion with 100 J ; Stable: modified Valsalva, then adenosine 6 mg and 12 mg with the pads on ; Look at the strip after the attack: short PR, slurred start ; No tablets that block the AV node for long-term use when there is a delta wave, unless a specialist decides so ; Refer for ablation of the bridge
+num: R to P over 70 ms, and shorter than P to R ; Adenosine set off AF in 12 of 100 patients in the lab
+err: Giving adenosine without a defibrillator in the room ; Taking the ST depression for a heart attack in a young person ; Letting the patient go without a 12-lead EKG in normal rhythm
+src: svt ; als ; pm 9312997 AF after adenosine: a study of 200 patients ; sp 32119324 Wolff-Parkinson-White Syndrome
+tx: g4;g4p
+# heart
+@cell heart/reentry 1-3 | The loop
+? The QRS is narrow, although there is a bridge to the ventricle. Why? | The way of the wave | x:ekg/avrt-heart-beat
++ The wave goes down the normal wiring and uses the bridge only on the way back || Right. If it ran the other way around, down the bridge, the QRS would be wide.
+- The bridge is so thin that it does not show || It does show in normal rhythm, as a delta wave.
+- The ventricles are smaller in a young person || Size does not decide this. The way of the wave does.
+- The bridge is closed during the attack || Without the bridge there would be no loop.
+# patient
+? You have drawn up adenosine. What has to be ready before you push it? | Be prepared | x:dev/pads
++ A defibrillator with the pads on the chest || Right. Adenosine can start AF, and AF can run down the bridge very fast.
+- An airway cart with a tube ready || Adenosine can tighten the chest for some seconds, but tubes are hardly ever needed.
+- A pacing wire in the right ventricle || The pause lasts only seconds.
+- A second dose of 24 mg || The second dose is 12 mg.
+
+=== atach | heart:tachycm | 20
+sign: One P wave before every QRS, all alike, but not the shape of a sinus P wave
+goal: Tell a spot in the atrium from a fast SA node, and know what weeks of it do to the heart.
+feel: A 45-year-old man drives long-haul trucks. His boots no longer close, and he sleeps upright in the cab. A pharmacy machine has shown a fast pulse for two months, always nearly the same number, even at rest.
+mech: One small spot in the atrial wall fires faster than the SA node ; From there the wave spreads in all directions, and the P wave shows where it began: upside down in lead II means low in the atrium ; The AV node and the ventricles work normally, so the QRS is narrow ; When the spot fires very fast, the AV node may block some of the waves ; After weeks at this rate the ventricle gets weak and wide, and it recovers when the rhythm is treated
+pulse: The atria do squeeze before the ventricles. The time to fill is short, and the muscle never rests: this is what wears it out.
+look: Compare the P wave with an old EKG, or with the P wave after the attack ; A rate that is the same day and night is not the SA node ; Digoxin: a fast atrium with AV block is typical of too much of it ; Lung disease, scars after heart surgery, stimulants ; An echocardiogram: how strong is the left ventricle?
+plan: Slow it or stop it, and find out whether the heart has already suffered. A weak heart from a fast rhythm can become normal again.
+do: Unstable: synchronized cardioversion ; Stable with a good ejection fraction: a beta blocker, diltiazem or verapamil into a vein ; Weak heart: no diltiazem and no verapamil. Ask a heart specialist about amiodarone or cardioversion ; Adenosine may stop it, or it blocks the AV node and shows the P waves alone ; Lasting treatment: ablation of the spot
+num: Atrial rate 100 to 250 ; Low magnesium, low potassium and digoxin are quick to check
+err: Calling a steady 140 anxiety or sinus tachycardia for weeks ; Diltiazem in a patient with a weak left ventricle
+src: svt ; sp 31194392 Atrial Tachycardia ; pm 41435855 EHRA 2025: atrial tachycardia
+tx: g9;x:dev/pads
+find: g0p;g0
+# heart
+@cell heart/hf-neuro 1-3 | What a tired ventricle sets off
++1 tip: In this man the cause is the rhythm itself: two months without a rest between the beats. This kind of weak heart can recover.
+? The P wave is upside down in leads II, III and aVF. Where does the wave start? | Reading the P wave | x:ekg/atach-heart-p
++ Low in the atrium, so it runs upward || Right. These three leads look from below. A wave that runs away from them points down.
+- High in the right atrium, next to the SA node || Then it would run down toward these leads, and the P wave would point up.
+- In the left ventricle || Then there would be no P wave before a narrow QRS.
+- In the AV node || Then the P wave would stand in the QRS or just next to it, not well before it.
+# patient
+? His ejection fraction is 25%. After ablation the rhythm is normal. What do you tell him? | A weak heart from the rhythm | g9
++ The heart will probably get much stronger within months || Right. This is one of the few kinds of a weak heart that can heal. The drugs for heart failure go on in the meantime.
+- The damage is a scar and will stay as it is || There is little scar in this disease. It is worn-out muscle.
+- He can stop all his tablets tomorrow || The heart needs time and support. The dose is reduced later, by the echocardiogram.
+- He will need a new heart soon || A new heart is for people whose heart stays weak after everything else has been tried.
+
+=== svtab | heart:svt | 22
+sign: Fast, regular and wide, with the shape of a typical bundle branch block
+goal: Know that a wide QRS can come from above, and why you treat it as VT all the same.
+feel: The same 26-year-old woman has her next attack three weeks later. It starts in one beat, as always. This time the QRS on the strip is wide.
+mech: The loop next to the AV node is the same as before ; At this rate one bundle branch has not recovered when the next beat arrives, so it is blocked ; The other branch conducts, and that ventricle is activated first ; The wave then crosses slowly from muscle cell to muscle cell to the other side: the QRS gets wide ; Because the first part still uses the wiring, the shape is that of a common bundle branch block
+pulse: One ventricle squeezes a moment after the other. The main problem is still the rate.
+look: Age, and heart disease: after a heart attack a wide tachycardia is nearly always VT ; Look for P waves that march on their own, for a normal looking narrow beat, and for a beat in between the two shapes: these prove VT ; Compare with an old EKG: the same bundle branch block in normal rhythm speaks for SVT ; Look at V1 and V6: a textbook shape speaks for a bundle branch block ; A normal pressure does not rule out VT
+plan: If you are not sure, it is VT. A drug for SVT can kill a patient with VT. The treatment for VT harms no one with SVT.
+do: Put the pads on and record 12 leads ; Unstable: synchronized cardioversion with 100 J ; Stable, regular, all beats alike: a maneuver or adenosine is reasonable ; Otherwise procainamide or amiodarone into a vein, as for VT ; Never verapamil or diltiazem for a wide rhythm that nobody has proven ; Compare the strip with an EKG after the attack
+num: QRS 0.12 s or more ; About 8 in 10 wide regular tachycardias are VT, and more than 9 in 10 after a heart attack
+err: Calling it SVT because the patient is young, awake or has a normal pressure ; Verapamil for a wide tachycardia ; Adenosine for an irregular wide tachycardia
+src: svt ; va ; als
+tx: g6;g6p;x:dev/pads
+# heart
+? What makes the QRS wide here? | The bundle branches | x:ekg/svtab-heart-q
++ One bundle branch is not ready yet, and that side gets the wave through the muscle || Right. From cell to cell the wave is several times slower than through the wiring.
+- The beat starts in the wall of the ventricle || That is VT. It can look much the same, which is the problem.
+- The AV node conducts more slowly || That would make the PR longer, not the QRS wider.
+- The ventricles are larger during the attack || They are smaller, because they do not fill.
+# patient
+? A 68-year-old man had a heart attack two years ago. He has a regular wide tachycardia at 170, and he talks to you with a pressure of 118/70. What is it? | VT or SVT | x:ekg/vt-meas@heart:vtpulse
++ VT, until somebody proves something else || Right. A scar is the soil of VT. Being awake with a good pressure does not rule it out.
+- SVT, because he is awake and his pressure is good || This is the most frequent mistake. Being awake does not tell you where the beats start.
+- Sinus tachycardia with an old bundle branch block || At 170 at rest, at the age of 68? Look for P waves. There are none.
+- Artifact, because nobody can talk at 170 || He has a real pulse at this rate.
+
+=== wpw | heart:svtwpw | 22
+sign: A short PR that runs into a slurred start of the QRS, the delta wave
+goal: Spot the delta wave on an EKG in normal rhythm, and know why it matters.
+feel: The 19-year-old violinist is well again. His rhythm is normal, but his 12-lead EKG is not: the P wave runs straight into the QRS, and the QRS starts slowly.
+mech: A thin bridge of muscle was left over from the time before birth. It joins an atrium and a ventricle ; The wave takes both ways: through the AV node, which makes it wait, and over the bridge, which does not ; The part of the ventricle at the bridge is activated early, slowly, from cell to cell: the delta wave ; Then the wave from the AV node arrives over the wiring and finishes the job quickly ; The more of the ventricle the bridge activates, the shorter the PR and the wider the QRS
+pulse: One edge of the ventricle starts a few hundredths of a second early. The heart pumps normally.
+look: Ask about racing, fainting, and sudden death in the family ; Look at all 12 leads: the direction of the delta wave shows where the bridge is ; Do not read ST changes or Q waves as a heart attack: the wrong start of the QRS bends everything after it ; Watch whether the delta wave disappears suddenly during exercise: then the bridge is slow, and the risk is low ; Do an echocardiogram once: Ebstein disease of the tricuspid valve goes with it
+plan: No symptoms: measure the risk. Attacks: ablation. The dangerous event is AF that runs down the bridge.
+do: Refer to an electrophysiologist, also without symptoms ; An exercise test, or a study with catheters, shows how fast the bridge can conduct ; Offer ablation after attacks, or when the bridge is fast ; Avoid digoxin, diltiazem and verapamil as long-term drugs ; Tell the patient to say WPW in every emergency room
+num: PR under 0.12 s, QRS often over 0.11 s ; Sudden death in people without symptoms: about 1 in 1,000 a year ; A bridge that conducts beats 0.25 s apart or closer in AF is a high risk
+err: Reading the delta wave as an old heart attack or as a bundle branch block ; Diltiazem or digoxin to prevent attacks ; Telling a person with fainting spells that it is only a variant
+src: svt ; sp 32119324 Wolff-Parkinson-White Syndrome ; pm 22532593 WPW pattern without symptoms: the risk in pooled studies
+tx: g4;g4p
+# strip
+# heart
+? Why is the PR interval so short? | Two ways down | x:ekg/wpw-heart-pr
++ The bridge has no delay, so the ventricle starts early || Right. The wait in the AV node is still there, but the ventricle does not wait for it.
+- The AV node conducts faster than normal || The AV node is normal here. It holds the wave as long as in other people.
+- The atria are smaller, so the wave has a short way || The atria are normal.
+- The P wave is missing || It is there, just before the slurred start.
+# patient
+? He asks whether he will die from it. What is the honest answer? | Talk about risk | g5
++ The risk is small, and a short procedure can remove it for good || Right. About 1 in 1,000 a year without symptoms. He has had attacks, so ablation is advised.
+- There is no risk at all, so nothing has to be done || Rarely AF runs down the bridge and becomes VF.
+- The risk is high, so he must not leave the hospital || Nothing here is an emergency. His rhythm and his pressure are normal today.
+- Tablets for life are the only treatment || Tablets are one way, but they only hold the attacks back.
+? Which 12-lead finding is not a sign of a heart attack here? | A false alarm | x:leads/r_wpw-inf@heart:normal
++ A downward delta wave that looks like a Q wave in II, III and aVF || Right. It is the early start of the QRS at the bridge, not a scar.
+- New ST elevation in V2 to V4 with chest pain || Take this seriously in every patient, also with WPW.
+- A troponin that rises within three hours || This is muscle damage, whatever the EKG shows.
+- Chest pain that moves into the left arm, with sweating || It has to be worked up like in any other person.
+
+=== preaf | heart:wpwaf | 24
+sign: Fast, irregular and wide, and the width changes from beat to beat
+goal: Recognize the one tachycardia in which the usual drugs can kill.
+feel: A 24-year-old man, a landscaper, feels his heart fly after a motocross race and two energy drinks. He is pale and light-headed. The clinic that saw him first was about to give him diltiazem.
+mech: The atria fibrillate and send hundreds of impulses a minute downward ; The AV node lets only some through, but the bridge has no brake ; Every beat is a mix: mostly over the bridge gives a wide QRS, mostly through the AV node gives a narrow one ; The gaps have no order, and some are as short as 0.2 s ; If one impulse falls into the T wave, the ventricles start to fibrillate
+pulse: At more than 200 a minute the ventricles hardly fill. The pressure falls, and many beats send no pulse to the wrist.
+look: Three words: fast, broad, irregular. Think of this at once in a young person ; Measure the shortest gap between two R waves: 0.25 s or less is dangerous ; Ask for WPW or a short PR in old papers ; Read the list of drugs already given in the ambulance or the clinic
+plan: Block the bridge or shock. Never block the AV node: then every impulse takes the bridge.
+do: Unstable: synchronized cardioversion at once, 200 J or more. If the machine cannot find the R wave, an unsynchronized shock ; Stable: procainamide into a vein, or ibutilide ; No adenosine, no beta blocker, no diltiazem or verapamil, no digoxin, no amiodarone into a vein ; Keep the pads on until the normal rhythm holds ; Ablation of the bridge before he goes back to racing
+num: Often over 200 a minute ; Procainamide 20 to 50 mg a minute, at most 17 mg/kg. Stop when the QRS gets 50% wider or the pressure falls ; Ibutilide 1 mg over 10 minutes from 60 kg up, with the pads on
+err: Diltiazem, because it is written down as AF ; Adenosine to see what it is ; Calling it VT with noise and missing the irregular gaps
+src: af ; svt ; als
+tx: g8;g8p;x:dev/pads
+# heart
+? Why can diltiazem kill him? | The AV node | x:ekg/preaf-heart-slow
++ It closes the AV node, and all impulses go down the bridge || Right. It also widens the vessels, and the adrenaline that follows makes the bridge even faster. VF can follow.
+- It stops the SA node, and the heart stands still || The SA node plays no part while the atria fibrillate.
+- It makes the bridge longer || The drug does not change the bridge itself.
+- It lowers potassium within minutes || It does not change potassium.
+# patient
+? He is awake, with a pressure of 82/50, and he is gray and sweating. What do you do? | Unstable | g8
++ Give a little sedation and shock him now, synchronized || Right. This rhythm with this pressure can turn into VF at any moment.
+- Start procainamide and wait for 30 minutes || Procainamide is for a stable patient. It can lower the pressure even more.
+- Give metoprolol 5 mg into a vein || It blocks the AV node, which is the wrong gate.
+- Ask him to blow against a closed mouth || A maneuver blocks the AV node and does nothing for AF.
+? Which finding tells it from VT? | Look at the gaps | x:ekg/preaf-crr
++ The gaps between the beats differ widely, and so does the width || Right. VT of one shape is nearly regular.
+- The QRS is wide || Both are wide.
+- The rate is over 150 || Both can be that fast.
+- He is young || Young people can have VT as well.

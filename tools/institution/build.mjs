@@ -64,7 +64,7 @@ for (const f of fs.readdirSync(at('tools/institution/notes')).filter(f => f.ends
     i++; if (!l || l.startsWith('//')) continue;
     if (l.startsWith('# ')) { fams.push(l.slice(2)); n = null; continue; }
     if (l.startsWith('=== ')) {
-      const [re, ...rest] = l.slice(4).split(' | '), o = Object.fromEntries(rest.map(x => { const m = /^(on|not|sim|from): (.+)$/.exec(x); return m ? [m[1], m[2]] : stop(`"${x}" is not on:, not:, sim: or from:`); }));
+      const [re, ...rest] = l.slice(4).split(' | '), o = Object.fromEntries(rest.map(x => { const m = /^(on|not|sim|from|name): (.+)$/.exec(x); return m ? [m[1], m[2]] : stop(`"${x}" is not on:, not:, sim:, from: or name:`); })); if (!o.name) stop('name: is missing');
       for (const x of [re, o.on, o.not]) if (x !== undefined && !/^\/.+\/i?$/.test(x)) stop(`${x} is not a pattern`); if (!fams.length) stop('no # family above'); for (const x of o.sim?.split(' ') || []) if (!window.CASEINDEX[x]) stop(`no simulator ${x}`);
       for (const x of [re, o.on, o.not]) if (x) new RegExp(x.replace(/^\/|\/i?$/g, '')); TEXT.push(n = { ...o, re, sim: o.sim?.split(' '), fam: book * 100 + fams.length, num: [], err: [], steps: [], src: [] }); continue;
     }
@@ -75,24 +75,27 @@ for (const f of fs.readdirSync(at('tools/institution/notes')).filter(f => f.ends
 const lines = [...TEXT, ...NOTES].map(n => {
   if (n.from && !TX[n.from]) throw Error(`notes: no ${n.from} in whole/moreinfo.js`);
   const t = n.from ? TX[n.from] : [], list = (mine, theirs) => { const l = mine?.length ? mine : theirs ? [].concat(theirs) : []; return l.length ? l.map(n.fam === undefined ? esc : x => x) : undefined; };
-  const why = n.why || t[0], o = { sim: n.sim, fam: n.fam, why: why && (n.fam === undefined ? esc(why) : why), num: list(n.num, t[1]), err: list(n.err, t[2]), steps: n.steps?.length ? n.steps : undefined, src: n.src?.length ? n.src : undefined };
+  const why = n.why || t[0], o = { name: n.name, sim: n.sim, fam: n.fam, why: why && (n.fam === undefined ? esc(why) : why), num: list(n.num, t[1]), err: list(n.err, t[2]), steps: n.steps?.length ? n.steps : undefined, src: n.src?.length ? n.src : undefined };
   const when = `{re:${n.re}${n.on ? `,on:${n.on}` : ''}${n.not ? `,not:${n.not}` : ''}`, rest = JSON.stringify(o).slice(1);
   return rest === '}' ? `${when}}` : `${when},${rest}`;
 });
 const know = `// Made by tools/institution/build.mjs from notes/*.txt, notes.mjs and whole/moreinfo.js. Do not edit by hand.\nwindow.GUIDE_KNOW={seq:${JSON.stringify(Object.fromEntries(SEQ))},tx:[\n${lines.join(',\n')}\n]};\n`;
 // the skill lessons and the EKG course (skills/*.txt; how they are written: skills/README.md): one file for each lesson, and a list of them that joins SCHOOL_CASES
 const shelf = {}, files = {}, cellOf = new Map(cells.map(c => [c.ref, c])); (0, eval)(read('institution/cases.js')); (0, eval)(read('institution/live.js')); (0, eval)(read('institution/hands.js')); (0, eval)(read('institution/bench.js'));
+// the rhythm lessons of the EKG course are put together from the heart simulator's own rhythm library and ekg/*.txt (ekg.mjs)
+const { ekgWords, ekgLessons } = await import('./ekg.mjs'); fs.writeFileSync(path.join(tmp, 'rhythm.mjs'), read('heart/rhythm.js')); fs.writeFileSync(path.join(tmp, 'ekgrhythms.mjs'), read('heart/ekgrhythms.js').replace(/rhythm\.js\?v=\w+/, 'rhythm.mjs'));
+const RL = await import(pathToFileURL(path.join(tmp, 'ekgrhythms.mjs'))), rhythms = new Set(RL.EKG.map(x => x.id)), texts = fs.readdirSync(at('tools/institution/skills')).filter(f => /^\w.*\.txt$/.test(f)).sort().map(f => [f, read(`tools/institution/skills/${f}`)]); texts.push(['ekg (made by ekg.mjs)', ekgLessons(RL, ekgWords(at('tools/institution/ekg')))]);
 const FIELD = { why: 'why', watch: 'watch', tip: 'tip', warn: 'warn', tag: 'tag' }, LISTS = { num: 'num', err: 'err', how: 'how' };
 const seat = (() => { let n = 0; const o = []; return () => { if (!o.length) { o.push(0, 1, 2, 3); for (let i = 3; i > 0; i--) { n = (n * 9301 + 49297) % 233280; const j = Math.floor(n / 233280 * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } } return o.pop(); }; })();
-for (const f of fs.readdirSync(at('tools/institution/skills')).filter(f => f.endsWith('.txt')).sort()) {
+for (const [f, text] of texts) {
   let D = null, s = null, stage = null, add = null, n = 0; const bad = m => { throw Error(`skills/${f}:${n}: ${m}`); };
-  const pics = l => l.split(';').map(x => x.trim()).filter(Boolean).map(ref => { const [x, far] = ref.split('@'); if (far) { const [s2, home] = far.split(':'); if (!window.CASEINDEX[s2] || (home && !window.CASEINDEX[s2].some(c => c[0] === home)) || (!home && !x.startsWith('x:'))) bad(`no simulator or case ${far}`); one(x, s2); return ref; } return one(x, shelf[Object.keys(files).at(-1)].on.split(':')[0]); });
-  const one = (x, sim) => { const c = /^(.+)\/(\d+)\+?$/.exec(x); if (/^g\d+[pb]?$/.test(x)) return x; const v = /^x:(\w+)\/([\w-]+)$/.exec(x); if (v) { const L = window.LIVE[v[1]]; if (!L || (L.sims && !L.sims.includes(sim)) || !(L.n ? +v[2] < L.n : L.ids[sim]?.includes(v[2]))) bad(`no view ${x} in ${sim}`); return x; } const len = c && (cuts[c[1]] || cellOf.get(c[1]))?.steps.length; if (!len || +c[2] >= len) bad(`no picture ${x}`); return x; };
+  const pics = l => l.split(';').map(x => x.trim()).filter(Boolean).map(ref0 => { const [ref, label] = ref0.split('='); if (label === '') bad(`no name after = in ${ref0}`); look(ref); return ref0; }), look = ref => { const [x, far] = ref.split('@'); if (far) { const [s2, home] = far.split(':'); if (!window.CASEINDEX[s2] || (home && !window.CASEINDEX[s2].some(c => c[0] === home)) || (!home && !x.startsWith('x:'))) bad(`no simulator or case ${far}`); one(x, s2); return; } one(x, shelf[Object.keys(files).at(-1)].on.split(':')[0]); };
+  const one = (x, sim) => { const c = /^(.+)\/(\d+)\+?$/.exec(x); if (/^g\d+[pb]?$/.test(x)) return x; const v = /^x:(\w+)\/([\w-]+)$/.exec(x); if (v) { const L = window.LIVE[v[1]]; if (!L || (L.sims && !L.sims.includes(sim)) || !(L.ok ? L.ok(sim, v[2]) : L.n ? +v[2] < L.n : L.ids[sim]?.includes(v[2]))) bad(`no view ${x} in ${sim}`); return x; } const len = c && (cuts[c[1]] || cellOf.get(c[1]))?.steps.length; if (!len || +c[2] >= len) bad(`no picture ${x}`); return x; };
   const next = o => { s = { ...o, ...(stage ? { stage } : {}) }; stage = add = null; D.steps.push(s); };
-  for (const line of read(`tools/institution/skills/${f}`).split('\n')) {
+  for (const line of text.split('\n')) {
     n++; const t = line.trim(); if (!t || t.startsWith('//')) continue; let m;
     if ((m = /^=== (.+)$/.exec(t))) { const [id, name, level, mins, on, group] = m[1].split('|').map(x => x.trim()), [sim, c] = on.split(':'); if (!/^[a-z0-9-]{1,40}$/.test(id) || window.SCHOOL_CASES?.[id] || shelf[id]) bad('name'); if (!(window.CASEINDEX[sim] || []).some(x => x[0] === c)) bad(`no case ${on}`);
-      D = { steps: [] }; files[id] = D; shelf[id] = { skill: true, name, category: f.startsWith('ekg') ? 'EKG' : 'Skills and devices', group, level: +level, mins: +mins, on }; s = null; stage = null; continue; }
+      D = { steps: [] }; files[id] = D; shelf[id] = { skill: true, name, category: f.startsWith('ekg') ? 'EKG' : 'Skills and devices', group, level: +level, mins: +mins, on, ...(rhythms.has(id.replace(/^ekg-/, '')) ? { rhythm: id.slice(4) } : {}) }; s = null; stage = null; continue; }
     if (!D) bad('no lesson yet'); const id = Object.keys(files).at(-1);
     if ((m = /^goal: (.+)$/.exec(t))) { shelf[id].goal = m[1]; continue; }
     if ((m = /^# (.+)$/.exec(t))) { stage = m[1]; continue; }
@@ -107,6 +110,8 @@ for (const f of fs.readdirSync(at('tools/institution/skills')).filter(f => f.end
     if (!s) bad(`words before a page: ${t}`);
     if (/^(src|why|tip|warn|watch): /.test(t) && ['ask', 'match', 'order', 'do', 'walk'].includes(s.k)) { const p = D.steps.findLast(x => x.k === 'p') || bad('no page for this'); add1(p, t); continue; }   // a source or a note under a question belongs to the page before it
     if (s.k === 'ask') { const [text, why] = t.slice(2).split('||').map(x => x.trim()); if (!/^[+-] /.test(t) || !why || s.o.length > 3 || (t[0] === '+') !== !s.o.length) bad('an answer is "+ right || why", then three "- wrong || why"'); s.o.push([text, why]); continue; }
+    if ((s.k === 'match' || s.k === 'order') && (m = /^([+-])(\d*) (.+)$/.exec(t))) { const i = (s.pairs || s.items).length - 1; if (i < 0 || m[1] === '+' && m[2]) bad('a reason stands under its answer');   // why this answer is right here (+), and why it is not when it is tapped for another one (-, or -3 for number 3)
+      if (s.k === 'match') { const p = s.pairs[i]; if (m[1] === '+') p[2] = m[3]; else (p[3] ||= {})[+m[2] || 0] = m[3]; } else (m[1] === '+' ? s.yes ||= [] : s.no ||= [])[i] = m[3]; continue; }
     if (s.k === 'match') { const p = t.split('=>').map(x => x.trim()); if (p.length !== 2) bad('pair'); s.pairs.push(p); continue; }
     if (s.k === 'order') { if (t.startsWith('ref ')) { s.ref = t.slice(4); continue; } s.items.push(t.replace(/^\d+\. /, '')); continue; }
     if ((m = /^\+(\d+) (.+)$/.exec(t)) && (s.k === 'cut' || s.k === 'cell')) { add = (s.add ||= {})[m[1]] ||= {}; if (+m[1] >= (cuts[s.ref] || cellOf.get(s.ref)).steps.length) bad('no such step'); add1(add, m[2]); continue; }
@@ -125,7 +130,9 @@ for (const f of fs.readdirSync(at('tools/institution/skills')).filter(f => f.end
 for (const [id, D] of Object.entries(files)) { const S = shelf[id], where = `skill ${id}: `; if (!S.goal || !D.steps[0]?.stage) throw Error(where + 'needs a goal and a first stage'); let asks = 0;
   for (const s of D.steps) { if (['ask', 'match', 'order', 'do'].includes(s.k)) asks++;
     if (s.k === 'ask') { if (s.o.length !== 4) throw Error(`${where}"${s.q}" needs four answers`); const i = seat(), [right, ...wrong] = s.o; s.o = wrong; s.o.splice(i, 0, right); s.a = i; const len = right[0].length; if (len > 1.8 * Math.max(...wrong.map(w => w[0].length))) console.log(`${where}the right answer of "${s.q}" is much the longest`); }
-    if (s.k === 'match' && (s.pairs.length < 3 || new Set(s.pairs.map(p => p[1])).size !== s.pairs.length) || s.k === 'order' && s.items.length < 3) throw Error(`${where}"${s.q}" is too short or repeats itself`); }
+    if (s.k === 'match' && (s.pairs.length < 3 || new Set(s.pairs.map(p => p[1])).size !== s.pairs.length) || s.k === 'order' && s.items.length < 3) throw Error(`${where}"${s.q}" is too short or repeats itself`);
+    if (s.k === 'match') s.pairs.forEach((p, i) => { if (!p[2] || s.pairs.some((_, j) => j !== i && !p[3]?.[j + 1] && !p[3]?.[0]) || Object.keys(p[3]).some(n => +n > s.pairs.length || +n === i + 1)) throw Error(`${where}"${p[1]}" in "${s.q}" needs a reason (+) and one for every wrong place (- or -3)`); });
+    if (s.k === 'order') { s.no ||= []; s.no[0] ??= 0; s.items.forEach((t, i) => { if (!s.yes?.[i] || i && !s.no[i]) throw Error(`${where}"${t}" in "${s.q}" needs a reason (+) and why it cannot come earlier (-)`); }); } }
   if (asks < 4) console.log(`${where}only ${asks} questions`); S.asks = asks; }
 const hash = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = h * 33 ^ t.charCodeAt(i); return (h >>> 0).toString(36); };
 for (const id in files) { files[id] = JSON.stringify(files[id]); shelf[id].v = hash(files[id]); }

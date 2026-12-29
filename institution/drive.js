@@ -10,7 +10,7 @@ window.GuideDrive = (() => {
 
   // ---------- a clean screen ----------
   // Every ancestor of the 3D stage fills the frame and everything beside it is hidden, also what the simulator adds later.
-  const KEEP = '#w3lay,#walay,#cwpan,#vstp,#cvpan,script,style,link';
+  const KEEP = '#w3lay,#walay,#cwpan,#vstp,#cvpan,#ekdock,#ek12,script,style,link';
   const CSS = `html.gd,html.gd body{height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#05090d!important}
 .gd [data-gh]{display:none!important}
 .gd [data-gc]{display:block!important;position:static!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;transform:none!important;overflow:visible!important}
@@ -31,6 +31,15 @@ window.GuideDrive = (() => {
 .gd.g-do aside[data-gp]>.pane.on{display:block!important;flex:1 1 auto!important;height:auto!important;max-height:none!important;overflow:auto!important;padding:10px 12px!important}.gd.g-do #tlist{max-height:none!important}.gd.g-do #tlist .hint{border-color:var(--line,#2a3a44)!important;box-shadow:none!important}
 .gd.g-do.g-two [data-gp]{top:34%!important}.gd.g-do [data-gq]{display:block!important;position:fixed!important;left:auto!important;right:0!important;top:0!important;bottom:auto!important;width:58%!important;height:34%!important;min-height:0!important;max-height:none!important;margin:0!important;border:0!important;border-left:1px solid #22303a!important;border-radius:0!important;z-index:8999!important;background:#05090d!important}.gd.g-do [data-gq] canvas{width:100%!important;height:100%!important}.gd.g-do [data-gq] button{display:none!important}
 .gd :is(.dvCap,#dbCap) button,.gd #dins,.gd #dvChip{display:none!important}.gd :is(.dvCap,#dbCap).on{pointer-events:none}
+/* the EKG lessons: the beating heart above, its strip below, as wide as the frame; the 12 leads fill it */
+.gd body.ekg [data-gs]{height:47%!important}.gd body.ekg #ekdock{position:fixed!important;left:0!important;right:0!important;top:47%!important;bottom:0!important;z-index:9001;gap:6px;padding:7px 8px 6px;background:#05090d;border-top:1px solid #22303a;box-sizing:border-box}.gd body.ekg #ekc{flex:1 1 0!important;height:auto!important;min-height:0!important}.gd .ekcap{min-height:0!important;max-height:none!important;font-size:14px;color:#e2eaf0}
+.gd body.ekg.ekheart [data-gs]{height:64%!important}.gd body.ekg.ekheart #ekdock{top:64%!important}.gd body.ekg.ekheart :is(.ekph,.ekbar [data-ek],.eksp){display:none!important}
+.gd body.ekg.ekbig [data-gs]{height:33%!important}.gd body.ekg.ekbig #ekdock{top:33%!important}
+.gd #ek12{position:fixed!important;inset:0!important;z-index:9002}
+.gd:not(.g-do) #ekdock :is([data-ek=cal],[data-ek=beep]),.gd #ekdock .ekb:disabled{display:none!important}@media(max-height:680px){.gd #ekdock .ekph{display:none!important}}
+/* a student works on the strip: only the buttons that the exercise needs */
+.gd.g-do body.ekg [data-gs]{width:100%!important}.gd.g-do body.ekg #ekdock{width:auto!important;border:0!important;border-top:1px solid #22303a!important;overflow:hidden!important}.gd.g-do #ekdock :is(.ekph,#ekspd,[data-ek=lad],[data-ek=meas],[data-ek=beep]){display:none!important}
+@media(max-width:700px){.gd body.ekg [data-gs]{height:42%!important}.gd body.ekg #ekdock{top:42%!important;gap:4px;padding:4px}.gd body.ekg.ekheart [data-gs]{height:62%!important}.gd body.ekg.ekheart #ekdock{top:62%!important}.gd body.ekg.ekheart .ekbar{display:none!important}.gd body.ekg.ekbig [data-gs]{height:30%!important}.gd body.ekg.ekbig #ekdock{top:30%!important}.gd #ekdock :is(.ekph,.ekbar [data-ek],.eksp,#ekspd){display:none!important}.gd.g-do #ekdock#ekdock :is([data-ek=cal],[data-ek=pulse],[data-ek=v1]){display:block!important}.gd .ekcap{font-size:13px}}
 .gd.g-do .g-lit{outline:3px solid #ffd24a!important;outline-offset:3px!important;animation:glit 1.2s ease-in-out infinite}@keyframes glit{50%{outline-color:#ffd24a55}}
 @media(max-width:640px){.gd.g-do [data-gp]{left:0!important;width:100%!important;top:30%!important;border-left:0!important;border-top:1px solid #22303a!important}.gd.g-do [data-gs]{width:100%!important;height:30%!important}.gd.g-do.g-two [data-gp]{top:30%!important}.gd.g-do [data-gq]{width:100%!important;height:30%!important;border:0!important}}
 @media(max-width:640px){.gd #walay:has(.wl~.wl~.wl) .wl :is(small,em),.gd body.waon .lbl.find{display:none!important}.gd #walay .wl{max-width:42vw;padding:3px 8px}}
@@ -191,7 +200,7 @@ window.GuideDrive = (() => {
       const q = X.also && d.querySelector(X.also); if (q) { for (let e = q; e && e !== d.body; e = e.parentElement) e.removeAttribute('data-gh'); q.setAttribute('data-gq', ''); } R.classList.toggle('g-two', !!q);   // a second part of the simulator, such as its monitor, above the panel
       R.classList.add('g-do'); nudge(); setTimeout(nudge, 400);
     };
-    C.handsOff = () => { const X = C.hand; C.hand = null; R.classList.remove('g-do'); C.light(null); for (const e of d.querySelectorAll('[data-gp],[data-gq]')) { e.removeAttribute('data-gp'); e.removeAttribute('data-gq'); e.setAttribute('data-gh', ''); } try { X?.shut?.(w, d); } catch { /* the simulator has closed it already */ } };
+    C.handsOff = () => { const X = C.hand; C.hand = null; R.classList.remove('g-do'); C.light(null); for (const e of d.querySelectorAll('[data-gp],[data-gq]')) { e.removeAttribute('data-gp'); e.removeAttribute('data-gq'); if (!e.matches(KEEP)) e.setAttribute('data-gh', ''); } try { X?.shut?.(w, d); } catch { /* the simulator has closed it already */ } };
     C.light = sel => { d.querySelectorAll('.g-lit').forEach(e => e.classList.remove('g-lit')); if (!sel) return; const e = typeof sel === 'function' ? sel(w, d) : d.querySelector(sel); if (e) { e.classList.add('g-lit'); e.scrollIntoView({ block: 'nearest' }); } };
     const DULL = /^(the 3D (heart|view|heart and monitor) (shows (this|where|the same)|moves|change)|applied to|treatment applied|case loaded|open the|the whole patient|close-up on|the organ around|where the findings|what the test|the treatment on|the problem as it|back to the)/i;   // says only that the model has moved
     C.say = () => { const t = C.steps[C.now]?.three || ''; return DULL.test(t) ? '' : t; };

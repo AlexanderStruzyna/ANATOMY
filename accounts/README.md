@@ -22,14 +22,14 @@ page and sign-in instead of Cloudflare Access.
   - Ready-made modules on the Build modules page: a short course for each body system (`../welcome/suggest.js`) and, below it, modules in depth
     by topic and level that together hold every case of every simulator once (`../welcome/library.js`, made by `node tools/institution/build.mjs`
     from `../tools/institution/library/<simulator>.txt`; the build stops when a case is named twice or does not exist, and says which cases are in no module).
-    `Skills and devices` is a category of its own: lessons on procedures and devices from `../institution/skills/` (`skills.txt` in the same folder).
+    `Skills and devices` is a category of its own: lessons on procedures and devices from `../institution/skills/` (`skills.txt` in the same folder). `EKG` is the other one: a lesson for each heart rhythm (`ekg.txt`).
     Added as they are or after changes. They are copied into the organization, so later edits to those files do not touch modules already added.
   - Only work done through a module is recorded. Instructors never see practice outside modules. This is written in
     `../privacy.html`; keep the two in step.
   - Quizzes are scored in the browser (the questions are in the page), so they suit practice and coursework, not graded exams.
-    Everyone in a module gets the same questions (`quizSet` in `cls.js`); the first quiz shows no answers, the last quiz
-    asks the same questions and explains them. Answers are stored by position in `qx.js`, so reordering a question bank
-    would mislabel old answers on the results page: add new questions at the end.
+    Everyone in a module gets the same questions (`quizSet` in `cls.js`); the first and the last quiz ask
+    the same questions. Every pick gets a reason (`/deal.js`), and the first pick counts. Answers are stored by position in
+    `qx.js` (-1: left open), so reordering a question bank would mislabel old answers on the results page: add new questions at the end.
 - `migrations/` is the database (Cloudflare D1). The first admin is added by hand in the D1 console:
   `INSERT INTO user (id, email, createdAt, updatedAt, role) VALUES ('<any id>', '<email in lower case>', '<ISO time>', '<ISO time>', 'admin');`
 - `AUTH_SECRET` (at least 32 random characters) is a Worker secret. Changing it signs everyone out.

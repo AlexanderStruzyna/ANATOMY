@@ -1,5 +1,5 @@
 # Air by hand and by machine
-=== /bag-?valve|bag mask vent/i
+=== /bag-?valve|bag mask vent/i | name: breaths with a bag and mask
 why: The bag moves air when the patient cannot. The mask must sit tight and the airway must be open. Otherwise the air goes into the stomach, pushes up the diaphragm and brings vomit.
 how: Head back, chin up, ear level with the breastbone. With a possible neck injury: jaw thrust only.
 how: An airway through the mouth if there is no gag, through the nose if there is.
@@ -10,7 +10,7 @@ how: The chest does not rise: head position, suction, other airway, other mask, 
 num: Adults with a pulse: one breath every 6 seconds. Children and babies: one every 2 to 3 seconds.
 err: Too fast and too hard. It holds blood back from the heart, and the pressure falls.
 
-=== /lung-protective|set VT|\bVT (6|4)|tidal volume/i | not: /cooling/i
+=== /lung-protective|set VT|\bVT (6|4)|tidal volume/i | not: /cooling/i | name: small breaths on the ventilator
 why: In a sick lung only a part is still open, about as small as the lung of a child. A normal breath stretches that part until it tears and swells more. Small breaths, and a steady pressure at the end of each one, keep it open without that harm.
 how: Measure the height. The size of the lungs follows height and sex, not weight.
 how: Predicted weight in kg: 50 for a man or 45.5 for a woman, plus 2.3 for each inch above 5 feet.
@@ -23,7 +23,7 @@ err: Using the weight on the scale. In a heavy patient the breath becomes twice 
 src: ARDS Network trial | https://pubmed.ncbi.nlm.nih.gov/10793162/
 src: ESICM guideline on ARDS | https://pubmed.ncbi.nlm.nih.gov/37326646/
 
-=== /\bpron(e|ing)\b/i | not: /MRI|film|x-ray|CPR/i
+=== /\bpron(e|ing)\b/i | not: /MRI|film|x-ray|CPR/i | name: turning the patient on the belly
 why: On the back, the heart and the belly press on the largest part of the lungs, while most of the blood still flows there. Face down that part opens, air and blood meet again, and every breath is shared more evenly.
 how: For whom: oxygen ratio under 150 although the ventilator gives at least 60% oxygen and PEEP.
 how: Before: tube and lines secured, tube feed paused, eyes closed and padded, the way of turning agreed.
@@ -36,7 +36,7 @@ err: Keeping it as the last resort. It works when it starts in the first days.
 src: PROSEVA trial | https://pubmed.ncbi.nlm.nih.gov/23688302/
 
 # Keeping the airway clear
-=== /incentive spirom|deep breathing and cough/i
+=== /incentive spirom|deep breathing and cough/i | name: deep breathing after surgery
 why: Broken ribs and a cut belly hurt with every breath, so the patient takes small ones. The lowest air sacs close, mucus stays, and germs grow in it. One slow deep breath, held for a moment, pulls them open again.
 how: Pain relief first. Without it nobody breathes deeply.
 how: Sitting up, lips tight, breathe IN slowly, hold for 3 to 5 seconds, let go.
@@ -47,7 +47,7 @@ num: Under about 1 liter, or falling from one shift to the next: call for help, 
 err: Blowing into it. And using it instead of pain relief and walking: the proof for the device alone is weak.
 src: What is known after rib fractures, 2026 | https://pubmed.ncbi.nlm.nih.gov/41083205/
 
-=== /^suction|suction the (tube|airway)|suction, jaw thrust/i | not: /biopsy/i
+=== /^suction|suction the (tube|airway)|suction, jaw thrust/i | not: /biopsy/i | name: suction
 why: Mucus or blood in a narrow tube is like a thumb on a straw. The patient works harder, the ventilator pushes harder, and the part of the lung behind it closes.
 how: Only when it is needed: rattling, a saw-tooth pattern on the ventilator, rising pressure, falling oxygen.
 how: Give 100% oxygen for half a minute before.
@@ -59,7 +59,7 @@ num: Not stronger than 200 mm Hg in adults, 120 in newborns and children.
 err: Suctioning by the clock, or long and deep. It lowers oxygen, slows the heart and hurts the wall of the windpipe.
 src: AARC guideline on suctioning | https://pubmed.ncbi.nlm.nih.gov/35078900/
 
-=== /bronchoscopy/i | not: /rigid/i
+=== /bronchoscopy/i | not: /rigid/i | name: a bronchoscopy
 why: A thin camera shows the airways from inside. Through its channel you can suck out a plug, take out an object, wash out cells, take a piece of tissue, or see which side bleeds.
 how: Stomach empty. For a biopsy blood thinners are stopped.
 how: Oxygen, light sedation, and a numb throat. Through a breathing tube: size 8 if possible, and 100% oxygen.
@@ -69,7 +69,7 @@ how: Watch oxygen, pressure and carbon dioxide. The scope fills most of the tube
 how: Afterward nothing to eat until the throat works again. After a biopsy: an X-ray, because the lung can leak.
 err: Forgetting that a patient who can just breathe before may not manage after it. Have the plan for the tube ready.
 
-=== /rigid bronchoscopy/i
+=== /rigid bronchoscopy/i | name: a rigid bronchoscopy
 why: A stiff metal tube goes through the mouth into the windpipe, under general anesthesia. It is wide enough to breathe through and to work through at the same time, so the surgeon can open a blocked airway while the patient still gets oxygen.
 how: Surgeon, anesthetist and team talk through the plan first. They share one airway.
 how: Teeth and neck protected, head well back.
@@ -79,7 +79,7 @@ how: A stent holds the way open when the wall is weak or tumor grows back.
 how: Afterward: noisy breathing, blood, a slipped stent? Mist and a look with the camera.
 err: Sedating a patient with a nearly closed windpipe outside the operating room. The airway closes when the muscles relax.
 
-=== /airway clearance|oscillating/i
+=== /airway clearance|oscillating/i | name: clearing mucus from the airways
 why: In wide, scarred airways the hairs that carry mucus upward are gone. It stays, germs live in it, and each infection widens the airway further. Clearing it every day breaks that circle.
 how: First open the airways: albuterol.
 how: Then loosen: salt water mist of 3 to 7%, or a device that shakes the air while breathing out.
@@ -89,7 +89,7 @@ how: Blood in it: small streaks are common. More than a few spoonfuls: stop and 
 err: Doing it only when sick. It works as a daily habit.
 
 # A clot in the lung
-=== /removal of lung clot|catheter-directed or surgical embolectomy/i
+=== /removal of lung clot|catheter-directed or surgical embolectomy/i | name: removing a clot from the lung
 why: The clot blocks the way out of the right heart, which has a thin wall and can fail within minutes. When a drug that dissolves clots is too dangerous, the clot is sucked out through a catheter or taken out by a surgeon.
 how: Call the team at once: lung, heart, surgery, intensive care.
 how: Little fluid. A stretched right heart pushes the wall over, and the left heart gets even less. Norepinephrine early.

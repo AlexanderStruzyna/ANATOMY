@@ -1,0 +1,15 @@
+# Sinus rhythms
+1|The normal strip and the breath|Read any strip in five steps, and know what is normal in a healthy heart, also when the pulse is uneven.|@ekg-nsr @ekg-sarr heart:normal
+1|Slow and fast from the SA node|Tell a healthy slow or fast rhythm from a sign of danger, and treat the cause and not the number.|@ekg-sbrady @ekg-stach heart:vasovagal heart:hypovol
+2|Pauses and the sick SA node|Measure a pause, say where it comes from, and know who needs a pacemaker.|@ekg-spause @ekg-saexit @ekg-sss heart:carsinus heart:sss
+# Atrial rhythms
+1|Early beats from the atria|Find the early P wave, also when it hides in a T wave, and know when it needs no treatment.|@ekg-pac @ekg-pacnc
+2|P waves that change their shape|Count the shapes of the P wave, tell multifocal atrial tachycardia from atrial fibrillation, and treat the lungs first.|@ekg-wap @ekg-mat heart:mat
+1|Atrial fibrillation|Recognize atrial fibrillation at any rate, slow it safely, and protect the brain from a clot.|@ekg-af @ekg-afrvr heart:afrvr heart:holiday
+2|Atrial flutter|Find the sawtooth, count how many waves get through, and choose between a drug, a shock and an ablation.|@ekg-flutter @ekg-flut4 @ekg-flutv heart:aflutter
+# Supraventricular tachycardias
+2|Fast, narrow and regular|Tell the three kinds of supraventricular tachycardia apart by the place of the P wave, and end them in the right order.|@ekg-svt @ekg-avrt @ekg-atach heart:svt heart:tachycm
+3|The extra pathway and the wide beat from above|Find the delta wave, keep the wrong drug away from atrial fibrillation with an extra pathway, and treat a wide fast rhythm as ventricular until proven otherwise.|@ekg-wpw @ekg-preaf @ekg-svtab heart:svtwpw heart:wpwaf
+# Junctional rhythms
+2|Beats from the AV junction|Recognize early beats and backup rhythms from the junction, and look for digoxin and other drugs behind them.|@ekg-pjc @ekg-junc @ekg-ajr heart:digoxin heart:bbccb
+3|Junctional tachycardia|Know a junctional tachycardia by the way it warms up, and treat it with cooling and less adrenaline.|@ekg-jtach heart:jet

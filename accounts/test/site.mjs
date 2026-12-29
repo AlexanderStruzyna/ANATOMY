@@ -259,7 +259,7 @@ await T.fill('#find', 'quiz'); await T.click('#found li button'); await T.fill('
 await T.locator('#steps li').first().locator('select').nth(1).selectOption('30'); await snap(T, 'class-builder');
 await T.click('#preview'); await T.waitForURL(/classes\?preview=/); await T.waitForSelector('.steps a');
 ok((await T.textContent('.steps')).includes('30 questions') && !(await T.locator('#prev').isHidden()), '"Preview as a student" saves the module and shows it, with 30 questions'); await snap(T, 'class-preview');
-await T.click('.steps a'); await T.waitForSelector('#card button.go'); await T.click('#card button.go'); await T.waitForSelector('.opt'); await T.click('.opt'); await T.click('.row .go'); await T.waitForSelector('.opt');
+await T.click('.steps a'); await T.waitForSelector('#card button.go'); await T.click('#card button.go'); await T.waitForSelector('.opt'); await T.click('.opt'); await T.click('#qnext'); await T.waitForSelector('.opt:not([disabled])');
 ok(!sql("SELECT 1 FROM stepwork s JOIN module m ON m.id = s.moduleId WHERE m.name = 'Rhythms'").length, 'a preview records nothing');
 await enter(L, 'lb@example.edu'); ok(new URL(L.url()).pathname === '/welcome/classes', 'a learner with modules starts on their classes');
 await L.waitForSelector('.steps a'); ok((await L.textContent('h1')) === 'Assigned modules' && await L.locator('#build').isHidden() && await L.locator('#tabs').isHidden(), 'students see assigned modules and nothing to build');
@@ -272,7 +272,14 @@ await L.locator('header a', { hasText: 'Simulators' }).click(); await L.waitForS
 await L.goto(B + '/welcome/classes'); await L.waitForSelector('.steps a'); await snap(L, 'class-modules-phone');
 ok(await L.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'modules page fits a phone');
 await L.click('#next a'); await L.waitForSelector('#card button.go'); await L.click('#card button.go');
-for (let i = 0; i < 10; i++) { await L.waitForSelector('.opt:enabled'); if (i === 3) await snap(L, 'class-quiz-phone'); await L.locator('.opt').nth(i % 4).click(); await L.click('.row .go'); }
+const spoke = [];
+for (let i = 0; i < 10; i++) {
+  await L.waitForFunction(n => new RegExp(`^Question ${n} of`).test(document.querySelector('#card .count')?.textContent), i + 1); await L.locator('.opt').nth(i % 4).click(); if (i === 3) await snap(L, 'class-quiz-phone');
+  spoke.push(await L.evaluate(k => { const s = document.querySelector('.qp'), w = s.classList.contains('bad'), right = EXAMX_Q.find(q => q[1] === document.querySelector('#card h2').textContent)[2][0];
+    return s.children[1].textContent.length > 8 && (!w || !s.textContent.includes(right)) && document.querySelectorAll('.opt:enabled').length === (w ? 3 : 0) && !document.querySelector('#qnext').disabled; }, i));
+  await L.click('#qnext');
+}
+ok(spoke.every(Boolean), 'every pick in a quiz gets a reason, a wrong one does not name the best answer and leaves the others open, and Next is always there');
 await L.waitForFunction(() => /^Saved/.test(document.querySelector('#card [role=status]')?.textContent || '')); await snap(L, 'class-quiz-end-phone');
 const quizRow = sql(`SELECT score, total, detail FROM stepwork WHERE moduleId = '${M2}' AND finishedAt IS NOT NULL`)[0];
 ok(quizRow && quizRow.total === 10 && JSON.parse(quizRow.detail).a.length === 10 && (await L.textContent('.score')).includes(`${quizRow.score} of 10`), 'a learner finishes a 10-question quiz and the score is saved');
@@ -305,6 +312,10 @@ const M5 = sql("SELECT id, steps FROM module WHERE name = 'Shocks: defibrillatio
 ok(S5.kind === 'case' && S5.ref === 'skill-defib', 'a module of skill lessons can be assigned');
 await L.evaluate(b => fetch('/api/step', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }), { work: M5.id + '.' + S5.id, done: true, score: 1, total: 2, detail: { g: [['Safety', 0, 'Who is clear?', 'Nobody', 'Everyone', 2, 9], ['Hands on', 1, 'Hands on: Shock', '', 'Done without help', 1, 60]], lessons: 5 } });
 await T.goto(B + '/welcome/results?module=' + M5.id + '&step=' + S5.id); await T.waitForFunction(() => document.body.textContent.includes('Who is clear?')).catch(() => {}); ok((await T.textContent('body')).includes('Who is clear?'), 'the questions of a skill lesson show in the results'); await T.goto(B + '/welcome/builder');
+// the EKG course is an area of its own, and its lessons can be found one by one
+await T.locator('#systems button', { hasText: /^EKG$/ }).click(); ok(/^EKG: \d+ modules/.test(await T.textContent('#sysname')) && await T.locator('#ready button[aria-label="Assign Atrial fibrillation"]').count() === 1, 'the EKG course is in the ready-made modules'); await snap(T, 'class-ekg');
+await T.locator('#ready .topic summary', { hasText: 'Atrial rhythms' }).click(); await T.locator('#ready button[aria-label="Assign Atrial fibrillation"]').click(); await T.waitForFunction(() => /assigned/.test(document.querySelector('#added').textContent) && !document.querySelector('#added').textContent.includes('Adding'));
+{ const m = sql("SELECT category, steps FROM module WHERE name = 'Atrial fibrillation'")[0], s = JSON.parse(m.steps)[0]; ok(m.category === 'EKG' && s.kind === 'case' && s.ref === 'ekg-af', 'a module of the EKG course can be assigned'); }
 // the teacher makes a class, assigns a module to it, and looks at how it is doing
 await T.goto(B + '/welcome/students'); await T.waitForSelector('#table tbody tr'); await T.click('#new'); await T.fill('#name', 'ICU Monday'); await T.locator('#pickers label', { hasText: 'Lee Brown' }).click(); await T.click('#save'); await T.waitForSelector('#list li');
 ok(/1 student, \d+ modules assigned/.test(await T.textContent('#list li')) && (await T.textContent('#table')).includes('ICU Monday'), 'a class is made on the Classes and students page'); await snap(T, 'class-students');
@@ -322,6 +333,7 @@ const count = () => sql('SELECT COUNT(*) AS n FROM module')[0].n, had = count();
 await L.goto(B + '/welcome/organization'); await L.waitForFunction(() => /in ICU Monday/.test(document.body.textContent)); ok(true, 'a student sees their class on the organization page');
 await T.setViewportSize({ width: 390, height: 844 }); for (const pg of ['results?module=' + M2, 'builder?new=1', 'builder', 'classes', 'students'])
   { await T.goto(B + '/welcome/' + pg); await T.waitForSelector('.lead, #found li, #ready li, #on li, .steps, #list li, #none:not([hidden])'); ok(await T.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${pg.split('?')[0]} page fits a phone`); await snap(T, 'class-' + pg.split('?')[0] + '-phone'); }
+{ let out = '', good = true; try { out = execFileSync('node', [path.join(repo, 'tools/quiz_check.mjs')]).toString(); } catch (e) { good = false; out = String(e.stdout || e); } ok(good, 'every wrong choice of every quiz has a reason ' + (good ? '' : out.slice(0, 400))); }
 ok(!errors.length, 'no page errors ' + errors.slice(0, 3));
 await br.close();
 console.log(`${n - bad} of ${n} passed`); process.exit(bad ? 1 : 0);

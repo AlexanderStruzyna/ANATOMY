@@ -99,31 +99,27 @@ ${simList(simRows)}`;
     while (R.i < R.keys.length && !srs[R.keys[R.i]]) R.i++;
     if (R.i >= R.keys.length) return done();
     const e = srs[R.keys[R.i]], [ic, nm] = SIMS[e.s] || ['', e.n || e.s];
-    const all = e.o.map((o, j) => [o, j === 0, (e.w || {})[j] || '']), opts = shuf(all.slice(1)); opts.splice((R.next = R.next || DEAL())(all.length), 0, all[0]);
-    R.cur = {e, opts}; R.a = null;
-    box.innerHTML = `<div class="muted">Review ${R.i + 1} of ${R.keys.length} · ${R.ok} right so far</div>
+    const all = e.o.map((o, j) => [o, j === 0, e.wi && e.wi[j] ? {t: (e.w || {})[j], img: e.wi[j]} : (e.w || {})[j] || '']), opts = shuf(all.slice(1)); opts.splice((R.next = R.next || DEAL())(all.length), 0, all[0]);
+    R.a = null;
+    box.innerHTML = `<div class="muted">Review ${R.i + 1} of ${R.keys.length} · ${R.ok} right at the first try</div>
 <div class="qt">${ic} ${esc(nm)} · ${esc(e.t)}</div><div class="qq">${esc(e.q)}</div>${e.i ? `<div class="qi"><img src="${esc(e.i)}" alt="Question image" loading="lazy"></div>` : ''}
 ${opts.map((o, j) => `<button class="op" data-j="${j}"><b>${L[j]}</b><span>${esc(o[0])}</span></button>`).join('')}
-<div id="fbx"></div><div class="nav"><button class="go" id="stop">Stop</button></div>`;
-    box.querySelectorAll('.op').forEach(b => b.onclick = () => answer(+b.dataset.j));
+<div id="fbx"></div><p class="muted" id="when"></p><div class="nav"><button class="go" id="stop">Stop</button><button class="go" id="next" style="margin-left:auto">${R.i + 1 < R.keys.length ? 'Next ▶' : 'Finish'}</button></div>`;
+    // a reason after every pick, Next always there, the first pick counts (deal.js QPICK)
+    R.pick = QPICK({opts: box.querySelectorAll('.op'), texts: opts.map(o => o[0]), right: opts.findIndex(o => o[1]), why: e.y, reason: j => opts[j][2], box: box.querySelector('#fbx'), next: document.getElementById('next'), lit: 'lit',
+      first: ok => { document.getElementById('when').textContent = count(e, ok); }});
+    document.getElementById('next').onclick = () => { R.i++; ask(); };
     document.getElementById('stop').onclick = () => { R = null; box.classList.remove('on'); render(); };
   }
-  function answer(j) {
-    if (!R || R.a != null) return;
-    const {e, opts} = R.cur, ok = opts[j][1], c = opts.findIndex(o => o[1]); R.a = j; if (ok) R.ok++;
-    // move the card, and count the answer in that simulator's own exam stats
+  // moves the card, and counts the answer in that simulator's own exam stats; gives the words on when it comes back
+  function count(e, ok) {
+    R.a = ok; if (ok) R.ok++;
     const srs = get(SRK) || {}, k = R.keys[R.i], x = srs[k];
     if (x) { if (ok) { if (x.b >= GAP.length - 1) delete srs[k]; else { x.b++; x.d = Date.now() + GAP[x.b] * DAY; } } else { x.b = 0; x.d = Date.now() + 10 * 60e3; x.m = (x.m || 0) + 1; } put(SRK, srs); }
     const sk = 'examx:' + e.s, st = get(sk) || {s: {}, h: []}, id = k.slice(k.indexOf('|') + 1), s = (st.s || {})[id] || [0, 0, 0];
     st.s = st.s || {}; st.s[id] = [s[0] + 1, s[1] + (ok ? 0 : 1), ok ? 0 : 1]; (st.m = st.m || {})[id] = e.t; put(sk, st);
     const rd = new Set(get('examx:revdays') || []); rd.add(new Date().toDateString()); put('examx:revdays', [...rd].slice(-60));
-    const box = document.getElementById('quiz');
-    box.querySelectorAll('.op').forEach((b, i) => { b.disabled = true; if (i === c) b.classList.add('ok'); else if (i === j) b.classList.add('bad'); });
-    const nextTxt = !x ? '' : ok ? (x.b === undefined || !srs[k] ? 'Learned: it leaves the review deck.' : `Next review in ${GAP[srs[k].b]} day${GAP[srs[k].b] === 1 ? '' : 's'}.`) : 'It will come back later today.';
-    box.querySelector('#fbx').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><p><b>${ok ? '✓ Correct.' : `✗ The answer is ${L[c]}: ${esc(opts[c][0])}.`}</b> <span class="muted">${nextTxt}</span></p>
-${!ok && opts[j][2] ? `<p><b>Why ${L[j]} is wrong:</b> ${esc(opts[j][2])}</p>` : ''}<p><b>Rationale:</b> ${esc(e.y || '')}</p></div>`;
-    const nav = box.querySelector('.nav'); const nx = document.createElement('button'); nx.className = 'go'; nx.textContent = R.i + 1 < R.keys.length ? 'Next ▶' : 'Finish'; nx.style.marginLeft = 'auto';
-    nx.onclick = () => { R.i++; ask(); }; nav.appendChild(nx); nx.focus({preventScroll: true});
+    return !x ? '' : ok ? (x.b === undefined || !srs[k] ? 'Learned: it leaves the review deck.' : `Next review in ${GAP[srs[k].b]} day${GAP[srs[k].b] === 1 ? '' : 's'}.`) : 'It will come back later today.';
   }
   function done() {
     const box = document.getElementById('quiz'), n = R.keys.length, c = R.ok; R = null;
@@ -133,8 +129,8 @@ ${!ok && opts[j][2] ? `<p><b>Why ${L[j]} is wrong:</b> ${esc(opts[j][2])}</p>` :
   addEventListener('keydown', e => {
     if (!R || /input|textarea|select/i.test(e.target.tagName)) return;
     const k = e.key.toUpperCase(), i = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : L.indexOf(k);
-    if (i >= 0 && k.length === 1 && R.a == null) { e.preventDefault(); answer(i); }
-    else if (e.key === 'Enter' && R.a != null) { e.preventDefault(); R.i++; ask(); }
+    if (i >= 0 && k.length === 1) { e.preventDefault(); R.pick(i); }
+    else if (e.key === 'Enter' && !e.target.closest('summary,button,a')) { e.preventDefault(); R.i++; ask(); }
   });
   addEventListener('storage', () => { if (!R) render(); });
   render();
