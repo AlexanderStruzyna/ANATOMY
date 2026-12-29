@@ -96,3 +96,21 @@ body.list h1{font-size:30px;line-height:1.2;margin:14px 0 6px}.lead{color:#c6d0d
 .guided .live{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.guided .live div{padding:7px 10px}.guided .live dd{font-size:19px}.live .bad{color:#a3470f}
 @media(max-width:860px){.bench #card{padding-top:12px;gap:10px}.bench #card .words,.bench #card>.count,.bench #card .tasks li:not(.now){display:none}.bench #card h1{font-size:17px}.bench main{grid-template-rows:62dvh minmax(0,1fr)}.bench #views{display:none}#card .tasks li{padding:7px 10px}.guided .live dt{font-size:12.5px}.guided .live dd{font-size:16px}}
 #card .words a, #card .small a { color: #0b6b82; }
+
+/* Back and Next: at the lower edge of the panel, always in sight */
+#card{display:flex;flex-direction:column;min-height:calc(100% - 5px)}#card>*{flex:none;min-width:0}#card>.go,#card>.link{align-self:flex-start}
+#card>.ends:last-child{position:sticky;bottom:0;z-index:5;margin:auto -28px -40px;padding:12px 28px calc(12px + env(safe-area-inset-bottom));background:#f7f8f8;border-top:1px solid #d3dadd;flex-wrap:nowrap;align-items:stretch;gap:10px}
+.next{flex:1 1 auto;position:relative;flex-direction:column;align-items:flex-start;padding:8px 44px 9px 18px;min-height:58px;text-align:left;line-height:1.28}.next b{font-size:18px;font-weight:650}.next small{font-size:14px;font-weight:450;color:inherit}
+.next::after,.back::before{content:'';position:absolute;top:50%;width:10px;height:10px;border:solid currentColor;border-width:2.5px 2.5px 0 0}.next::after{right:20px;transform:translateY(-50%) rotate(45deg)}
+.back{flex:none;position:relative;min-height:58px;padding:0 18px 0 38px;font-size:17px;background:#fff}.back::before{left:20px;transform:translateY(-50%) rotate(-135deg)}.back:hover,.quiet.next:hover{background:#e9f1f3}.quiet.next{background:#fff;border:2px solid #0b6b80}
+.said{scroll-margin:16px 0 100px}
+/* the patient, and what the numbers mean */
+.pline{font-size:14.5px;line-height:1.4;color:#3d474f;background:#e8edef;border-radius:8px;padding:7px 12px}.who{font-size:20px;line-height:1.35;font-weight:600}
+.part{display:grid;gap:8px}.part h2{font-size:17px;font-weight:650;color:#0b6b80}
+.guided .vit{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.guided .vit div{display:grid;align-content:start;gap:1px}.vit .mark1{font-size:13.5px;line-height:1.35;font-weight:400;color:#4d5861}.vit .mark1 b{color:#1b7a4b}
+.vit .off{border-left:4px solid #c98a00!important}.vit .off .mark1 b{color:#8a5a00}.vit .far{border-left:4px solid #b3300f!important}.vit .far .mark1 b{color:#b3300f}
+.nums,.errs{display:grid;gap:10px}.nums>div,.errs>div{background:#fff;border:1px solid #d3dadd;border-radius:10px;padding:12px 14px;display:grid;gap:5px}.nums>div>b:first-child{font-size:19px;line-height:1.3;font-weight:650}
+.errs>div{border-left:4px solid #b4541a}.errs>div>b:first-child{line-height:1.4}.errs .do{padding-top:6px;border-top:1px solid #e3e8ea}.errs .do b{color:#1b7a4b}.note p+p{margin-top:6px}
+@media(max-width:860px){#card>.ends:last-child{margin:auto -18px -36px;padding:8px 14px calc(8px + env(safe-area-inset-bottom))}.next{min-height:52px;padding:6px 38px 7px 14px}.next b{font-size:17px}.next small{font-size:13.5px}.back{min-height:52px;padding:0 14px 0 32px;font-size:16px}.back::before{left:16px}.who{font-size:18px}.pline{font-size:13.5px;line-height:1.3;padding:0;background:none}.guided:not(.bench) main{grid-template-rows:44dvh minmax(0,1fr)}}
+@media(min-width:1200px){.guided:not(.done) main{grid-template-columns:minmax(0,1fr) clamp(440px,36vw,620px)}}
+@media(max-width:420px){.guided .vit{grid-template-columns:1fr 1fr}}
