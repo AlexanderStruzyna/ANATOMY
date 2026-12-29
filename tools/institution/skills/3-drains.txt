@@ -461,7 +461,7 @@ src: AASLD guidance on ascites, 2021 | https://pubmed.ncbi.nlm.nih.gov/33942342/
 goal: Know which collection needs a drain, when, through which way, and how to look after it.
 # The problem
 @walk 0 1 2
-## Antibiotics stop at the wall | g5b;g5
+## Antibiotics stop at the wall | g5b;x:mol/pbp2a-3=An antibiotic at work, 3D;g5
 An abscess has a wall and no blood flow inside. The drug does not get in, the acid inside weakens it, and the germs hardly divide. This is why pus has to come out.
 num: Liver abscess up to about 3 to 5 cm: antibiotics, sometimes one needle ; Larger: a drain ; Gallbladder: when surgery is too dangerous ; Dead pancreas tissue: wait about 4 weeks if you can
 # Three places

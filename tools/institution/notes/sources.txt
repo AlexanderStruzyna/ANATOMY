@@ -179,3 +179,7 @@ waterfall93 | Study of 9 patients with COPD, 1993 | https://pubmed.ncbi.nlm.nih.
 tryout05 | Critical Care Medicine 2005 (8 patients) | https://pmc.ncbi.nlm.nih.gov/articles/PMC2287196/
 missed09 | Critical Care Medicine 2009 (60 patients) | https://pubmed.ncbi.nlm.nih.gov/19886000/
 reduce13 | REDUCE, JAMA 2013 (314 patients) | https://pubmed.ncbi.nlm.nih.gov/23695200/
+crash11 | CRASH-2, when the dose was given, Lancet 2011 | https://pubmed.ncbi.nlm.nih.gov/21439633/
+carbon00 | Carbon monoxide on pure oxygen, Chest 2000 | https://pubmed.ncbi.nlm.nih.gov/10713010/
+hyperkca24 | Calcium in high potassium, Crit Care Med 2024 | https://pubmed.ncbi.nlm.nih.gov/39046789/
+dka24 | Consensus on diabetic emergencies, Diabetes Care 2024 | https://pubmed.ncbi.nlm.nih.gov/39052901/

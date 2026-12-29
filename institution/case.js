@@ -12,7 +12,7 @@
   const stands = Object.keys(window.SCHOOL_CASES).find(k => window.SCHOOL_CASES[k].stands && window.SCHOOL_CASES[k].stands === ASKED.get('guide')), LESSON = stands || ASKED.get('case') || '';   // a case can have a lesson written by hand in place of the one made from the simulator
   const own = Object.hasOwn(window.SCHOOL_CASES, LESSON) ? window.SCHOOL_CASES[LESSON] : null, SKILL = own?.skill ? own : null;   // a skill lesson: written pages on one case of a simulator (skills.js)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=745', 'know.js?v=751', 'live.js?v=751', 'eye.js?v=18', 'drive.js?v=751', 'guide.js?v=751', ...(SKILL ? ['hands.js?v=751', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=745', 'know.js?v=753', 'live.js?v=752', 'eye.js?v=18', 'drive.js?v=751', 'guide.js?v=752', ...(SKILL ? ['hands.js?v=751', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {
@@ -109,6 +109,12 @@
   let fading = 0;
   const put = o => { const same = now === o; now = o; if (!draw) return; if (same) return paint(o); clearTimeout(fading); $('#screen').classList.add('fade');
     fading = setTimeout(() => { if (!now) return; paint(now); setTimeout(() => $('#screen').classList.remove('fade'), 260); }, 240); };
+  let pick = null;   // opens a picture of this page by its molecule
+  // "What you see in the picture" explains the picture that is on the screen: it changes with the buttons above the picture, and it leads to the next one of this page
+  function seen() {
+    const box = card.querySelector('.note.mol'), L = C.steps[at]?.mol, i = now?.x === 'mol' && L ? L.findIndex(m => m[0] === now.n) : -1; if (!box || +box.dataset.n !== at) return;
+    box.hidden = i < 0; if (i >= 0) box.replaceChildren(el('h2', {}, 'What you see in the picture'), rich(L[i][2], 'p'), ...(L[i + 1] ? [el('button', {class: 'link', on: {click: () => pick?.(L[i + 1][0])}}, `Next picture: ${L[i + 1][1]}`)] : []));
+  }
   function show(s) {
     if (!s) return;
     reel.forEach(clearTimeout); reel = [];
@@ -116,8 +122,9 @@
     if (s.proc) { const steps = Array.from({length: s.n}, (_, i) => [`Step ${i + 1}`, {cut: s.proc, step: i}]); s = {play: [...steps.map(x => [x[1], 6000]), [s.then[0][1], 0]], then: [...steps, ...s.then]}; }
     const list = Array.isArray(s) ? s : s.then || [], views = $('#views');
     const btns = list.map(([name, o]) => el('button', {class: 'view', 'aria-pressed': 'false', on: {click: () => { reel.forEach(clearTimeout); put(o); mark(o); }}}, name));
-    const mark = o => btns.forEach((b, i) => b.setAttribute('aria-pressed', list[i][1] === o));
-    views.replaceChildren(...btns, ...(G ? [el('button', {class: 'view slow', on: {click: () => { if (now?.s) { close?.up.then(S => { S.close(); paint(now); }); } else if (now?.x || now?.sim) paint(now); else G.replay(); }}}, 'Play again')] : C.slow === false ? [] : [slowBtn]));
+    const mark = o => { btns.forEach((b, i) => b.setAttribute('aria-pressed', list[i][1] === o)); seen(); };
+    pick = ref => btns[list.findIndex(([, o]) => o.x === 'mol' && o.n === ref)]?.click();
+    views.replaceChildren(...btns, ...(G ? [el('button', {class: `view slow redo${list.length > 3 ? ' tight' : ''}`, 'aria-label': 'Play again', title: 'Play again', on: {click: () => { if (now?.s) { close?.up.then(S => { S.close(); paint(now); }); } else if (now?.x || now?.sim) paint(now); else G.replay(); }}}, 'Play again')] : C.slow === false ? [] : [slowBtn]));
     if (!s.play) { const o = list.length ? list[0][1] : s; put(o); return mark(o); }
     let t = 0; for (const [o, ms] of s.play) { if (t) reel.push(setTimeout(() => { put(o); mark(o); }, t)); else { put(o); mark(o); } t += ms * 1.5; }
   }
@@ -249,12 +256,14 @@
       sums: s.sums?.length ? el('section', {class: 'part'}, el('h2', {}, 'Work it out for this patient'), el('ol', {class: 'sums'}, ...s.sums.map(([what, sum, so]) => el('li', {}, rich(what, 'p'), rich(sum, 'b'), so ? rich(so, 'p') : null)))) : null,
       nums: s.nums?.length ? el('section', {class: 'part'}, el('h2', {}, 'Numbers to know'), el('div', {class: 'nums'}, ...s.nums.map(x => Array.isArray(x) ? el('div', {}, rich(x[0], 'b'), rich(x[1], 'p'), rich(`<b>Why it matters:</b> ${x[2]}`, 'p'), el('p', {class: 'small'}, ...cite(x[3]))) : rich(x, 'div')))) : null,
       errs: s.errs?.length ? el('section', {class: 'part'}, el('h2', {}, 'Common mistakes'), el('div', {class: 'errs'}, ...s.errs.map(x => Array.isArray(x) ? el('div', {}, rich(x[0], 'b'), rich(`<b>Why it matters:</b> ${x[1]}`, 'p'), rich(`<b>Do this instead:</b> ${x[2]}`, 'p', {class: 'do'})) : rich(x, 'div')))) : null,
-      why: note(s.whyName || 'Why', s.why), watch: note('Watch for', s.watch), tip: note('', s.tip, 'tip'), warn: note('', s.warn, 'warn'),
+      mol: s.mol?.length ? el('section', {class: 'note mol', 'data-n': at, hidden: true}) : null, why: note(s.whyName || 'Why', s.why), watch: note('Watch for', s.watch), tip: note('', s.tip, 'tip'), warn: note('', s.warn, 'warn'),
       steps: h?.steps?.length ? (l => C.skill ? el('section', {class: 'part'}, el('h2', {}, h.stepsName || 'Step by step'), l) : fold(h.stepsName || 'How it is done, step by step', l))(el('ol', {class: 'how'}, ...h.steps.map(x => el('li', {}, rich(x, 'span'))))) : null }, text = [];
     if (s.html) { let words = null; for (const x of [...rich(s.html).childNodes]) { const k = x.dataset?.at; if (k) { if (box[k]) text.push(box[k]); box[k] = words = null; } else { if (!words) text.push(words = el('div', {class: 'words'})); words.append(x); } } }
-    page(el('p', {class: 'count'}, `Step ${n + 1} of ${lone.length}`, s.tag ? ` · ${s.tag}` : ''), rich(s.title, 'h1'),
+    // the picture comes first, so what it shows comes first too: under the title, or under a short first line ("3 min after arrival"). A written lesson puts it under its own text
+    const lead = []; if (box.mol && !C.skill) { const w = text[0]?.className === 'words' ? text[0] : null, f = w?.firstElementChild; if (f && w.childNodes.length > 1 && f.tagName === 'P' && f.textContent.length < 90) lead.push(el('div', {class: 'words'}, f)); lead.push(box.mol); box.mol = null; }
+    page(el('p', {class: 'count'}, `Step ${n + 1} of ${lone.length}`, s.tag ? ` · ${s.tag}` : ''), rich(s.title.replace(/(\dF)-(?=PCC)/g, '$1\u2011'), 'h1'), ...lead,
       facts.length ? el('dl', {class: 'facts'}, ...facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {class: String(v).length > 12 ? 'long' : ''}, String(v))))) : null,
-      s.vit?.length ? vitals(s.vit) : null, ...text, s.li?.length ? list(s.li) : null, box.table,
+      s.vit?.length ? vitals(s.vit) : null, ...text, s.li?.length ? list(s.li) : null, box.mol, box.table,
       s.finds?.length ? el('div', {class: 'finds'}, ...s.finds.map(([name, said, why]) => el('section', {}, rich(name, 'h2'), said ? el('p', {class: 'seen'}, el('b', {}, 'In this patient: '), /[.!?]$/.test(said) ? said : said + '.') : null, rich(why, 'p')))) : null,
       s.you?.length ? el('section', {class: 'note tip'}, el('h2', {}, 'For this patient'), ...s.you.map(x => rich(x, 'p'))) : null,
       box.sums, box.nums, box.errs, box.why, h ? note('Why it works', h.why) : null, box.watch, box.tip, box.warn, box.steps,
@@ -262,7 +271,7 @@
       s.tools?.length ? el('p', {class: 'small'}, el('b', {}, 'In the surgeon\'s hands: '), s.tools.join(', ')) : null,
       s.detail ? fold(s.detail.name, s.detail.list ? list(s.detail.list) : rich(s.detail.html)) : null,
       s.src?.length ? el('p', {class: 'small'}, 'Source: ', ...s.src.flatMap(([t, h2], i) => [i ? '; ' : '', el('a', {href: h2, target: '_blank', rel: 'noopener'}, t)])) : null,
-      el('div', {class: 'ends'}, BACK(), NEXT('go', true)));
+      el('div', {class: 'ends'}, BACK(), NEXT('go', true))); seen();
   }
   // Two more kinds of question. Both are answered with single taps, one after the other, and count as right when every tap was right the first time.
   function taps(s, head, intro, items, want, tell) {
