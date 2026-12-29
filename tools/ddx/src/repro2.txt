@@ -12,7 +12,7 @@
 = hCG, transvaginal ultrasound with Doppler, and exam; laparoscopy when torsion is suspected.
 
 ## pelvic-pain-chronic | Chronic pelvic pain and heavy periods
-@ reproductive: endometriosis adenomyosis fibroids vulvodynia asherman
+@ reproductive: endometriosis adenomyosis fibroids asherman
 - Endometriosis | Cyclic pain, painful sex and bowel movements, infertility, endometrioma on ultrasound; laparoscopy confirms.
 - Adenomyosis | Heavy painful periods, bulky tender uterus in a parous woman; MRI.
 - Fibroids | Heavy bleeding and pressure, enlarged irregular uterus on ultrasound.
@@ -72,7 +72,7 @@
 = hCG, FSH, LH, prolactin, TSH and pelvic ultrasound; karyotype for primary amenorrhea with absent uterus.
 
 ## contraception | Contraception, IUD and post-assault care
-@ reproductive: ec contramig iudperf assault
+@ reproductive: ec iudperf assault
 - Combined pill in migraine with aura | Contraindicated (stroke risk); progestin-only methods or a copper IUD are safe.
 - Emergency contraception | Copper IUD is most effective (within 5 days), ulipristal over levonorgestrel after 72 hours or BMI over 30.
 - Missing IUD strings | Expulsion, strings curled in the canal, or perforation; ultrasound then X-ray.

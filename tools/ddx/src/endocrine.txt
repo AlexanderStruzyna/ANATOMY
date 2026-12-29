@@ -44,7 +44,7 @@
 * Give hydrocortisone at once; adrenal insufficiency is the immediate threat.
 
 ## hypopit | Hypopituitarism
-@ endocrine: sheehan hypophysitis nelson aps2
+@ endocrine: sheehan hypophysitis aps2
 @ reproductive: sheehan
 - Primary adrenal insufficiency | High ACTH and skin pigmentation, high potassium (mineralocorticoid lost).
 - Primary hypothyroidism | High TSH; in pituitary failure TSH is low or normal with low T4.
@@ -78,7 +78,7 @@
 = High 17-hydroxyprogesterone with low sodium, high potassium and low glucose in a newborn at 1 to 3 weeks (21-hydroxylase deficiency); girls have virilized genitalia.
 
 ## dm | Type 2 diabetes and other diabetes types
-@ endocrine: t2dm mody steroidhg stresshg obesity
+@ endocrine: t2dm mody steroidhg stresshg
 - Type 1 diabetes (LADA) | Thin, positive GAD antibodies, low C-peptide, rapid insulin need.
 - MODY | Young, strong family history, antibody negative, sensitive to sulfonylureas (HNF1A).
 - Steroid-induced hyperglycemia | Afternoon and evening peaks on morning prednisone.
@@ -95,7 +95,7 @@
 = 75 g oral glucose tolerance test at 24 to 28 weeks with fasting 92 mg/dL or more, 1-hour 180 or more, or 2-hour 153 or more.
 
 ## hyperthyroid | Hyperthyroidism
-@ endocrine: graves tmng subacute ppt apathetic ted men1
+@ endocrine: graves tmng subacute ppt apathetic ted
 - Graves disease | Diffuse goiter, eye disease, TRAb positive, high uptake.
 - Toxic multinodular goiter or adenoma | Nodules with patchy or single hot uptake.
 - Subacute (painful) thyroiditis | Tender thyroid, high ESR, low uptake.

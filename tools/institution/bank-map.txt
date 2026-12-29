@@ -1,0 +1,682 @@
+# Which questions of a simulator's own exam bank (<sim>/qx.js, then qx2.js) are about which case. A guided lesson asks up to three of them at its end, in this order; a case that is not named here gets none.
+# Read by build.mjs, which checks every number and every case.      number of the question : case ids      (new questions go at the END of qx.js, so the numbers stay)
+
+## heart
+0 : infstemi wenck
+1 : sss
+2 : svt
+5 : bav as
+6 : mrpap
+7 : mvp ms
+8 : wpwaf svtwpw
+9 : bbccb hypoca
+10 : hypovol
+11 : septic vasoplegia
+12 : lmain stableangina type2mi aaoca
+13 : hfpef amyloid htnnew
+14 : lqt hypoca tdp
+15 : as lflgas
+16 : tamponade stabtampo postopbleed
+17 : infstemi atypmi
+18 : infstemi
+19 : wellens
+20 : mob2 tavrchb
+21 : chb lyme
+22 : hyperk hyperkarrest
+23 : hypoca
+24 : vtpulse arvc sarcoid
+25 : wpwaf
+26 : digoxin
+27 : tamponade uremicperi
+28 : sgarb
+29 : antstemi latstemi dewinter
+30 : nstemi type2mi contusion
+31 : vsr
+32 : nstemi stableangina
+33 : cocaine
+34 : nstemi
+35 : cshock hfref
+36 : cshock ecmo gcm myocarditis
+37 : hfref peripartum chemo tachycm lvnc
+38 : cardiorenal
+39 : cshock vsr
+41 : svt svtwpw
+42 : vf pmvt commotio pronearrest
+43 : tdp lqt
+44 : chb mob2
+45 : afrvr holiday ms
+46 : aflutter vtpulse
+47 : afrvr postopaf
+48 : as bav lflgas
+49 : hcm dynlvoto
+50 : ms
+51 : aoendo
+52 : endocarditis pve
+53 : pvt
+54 : pericarditis dressler
+55 : constrict effconst
+56 : hcm
+57 : takotsubo
+
+## lungs
+0 : fbody aspiration aspir-stroke
+2 : mainstem
+3 : ptx-primary empyema hemothorax effusion
+4 : hemothorax hemo-delayed eff-mal-left tension
+5 : rds ards-acp
+6 : phrenic
+8 : opioid ohs
+9 : ards atelect mucus
+11 : pe-submassive pe-vent pe-infarct
+12 : rds
+13 : ohs opioid osa
+14 : copd opioid-pca als-niv
+15 : dka salicylate
+16 : dka salicylate
+17 : ards flu-ards-ecmo ards-acp
+18 : co
+19 : ards flu-ards-ecmo hanta
+20 : dope-obst asthma-vent
+21 : ards-acp baro-air
+22 : copd asthma-vent postintub-crash
+23 : dope-disp dope-equip dope-ptx self-extub
+24 : dope-disp postintub-crash
+25 : abd-acs burn-eschar
+26 : normal-vent
+27 : wean wean-fail
+28 : ards flu-ards-ecmo covid
+29 : cuffleak trach-stenosis postext-stridor trach-bleed
+30 : vap
+31 : copd cor-pulm copd-pna
+32 : copd cor-pulm copd-pna
+33 : covid hanta
+34 : ptx-primary
+35 : effusion eff-mal-left pleural-tb hf-effusions
+36 : para-eff empyema
+37 : pe-lowrisk pe-syncope pe-infarct pe-spine
+38 : pe-massive pe-arrest
+39 : asthma peds-asthma
+40 : asthma peds-asthma
+41 : pcp pjp-steroid
+42 : ipf
+43 : tension dope-ptx iatroptx baro-air
+44 : cap-rll pna-confused
+45 : hemoptysis avm-hht
+
+## renal
+0 : reject tacro
+1 : tacro
+2 : reject
+3 : bk
+4 : ras
+6 : sclero
+7 : prerenal atn
+8 : dkd ckd4 ckd3 lactic
+9 : ain
+10 : dkd ckd3
+11 : colic
+12 : infstone staghorn
+13 : uric
+14 : emph
+15 : antigbm
+16 : nephrotic nrvt mcd fsgs
+17 : psgn lupus
+18 : hypermag
+19 : hypoNaSeiz eah thiazna
+20 : hypercal
+21 : uraemic toxalc methanol hyperk esrdk
+22 : citrate crrtclot
+23 : avfthromb avfsteal
+24 : postobs
+25 : bph postopret
+
+## vascular
+0 : zone2 ceahaem
+1 : scitevar dissBc
+2 : nutcracker
+3 : varicose svt
+4 : avfem rp
+5 : moya
+6 : cli pad
+7 : ali saddle brach
+8 : ali brach
+9 : compart popan ecmolimb
+10 : saddle popan
+11 : aaa
+12 : raaa symaaa
+13 : dissB imh
+14 : endoleak
+15 : asc_an
+16 : ica
+17 : steal
+18 : gca
+19 : phleg
+20 : dvt uedvt
+21 : hit
+22 : hit
+23 : maythurner dvt
+24 : trousseau
+25 : radocc
+26 : pseudo
+27 : air
+
+## endocrine
+0 : dka dkapreg t1child
+1 : dka icidm pumpdka
+2 : hhs
+3 : edka
+4 : hypo pbh
+5 : stresshg steroidhg
+6 : storm jodbas
+7 : myx
+8 : hashi subhypo
+9 : graves
+10 : ait
+11 : acrisis adrhem waterhouse
+12 : addslow
+13 : pheocrisis men2 cbt
+14 : conn
+15 : cushing ectacth acc
+16 : periop fluticas
+17 : cdi
+18 : siadh spinesiadh csw
+19 : apoplexy
+20 : prolactinoma
+21 : acro
+22 : phpt
+23 : posttx_ca hypomag php
+24 : hungrybone
+25 : hypercal
+26 : obesity t2dm
+27 : t2dm
+28 : lada
+
+## digestive
+0 : pvt
+1 : var refasc
+2 : chole
+3 : shortbowel crohn
+4 : zes pud
+5 : cbdcolic
+6 : var
+7 : mw pud
+8 : pud dieul warf
+9 : pud sucicu
+10 : he
+11 : sbp
+12 : refasc ascca budd
+13 : refasc
+14 : apap
+15 : hrs
+16 : he hcc
+17 : panc gpanc
+18 : cholang mirizzi
+19 : pdac
+20 : chole acalc
+21 : sbo
+22 : volv
+23 : asuc
+24 : cdi
+25 : crohn
+26 : appy
+27 : refeed
+28 : ngtlung
+
+## brain-sim
+0 : broca lm2s
+1 : raca laca
+2 : lac capw
+3 : ehyd
+4 : ehyd shunt
+7 : bas12
+8 : vspeech lm1
+9 : mets
+10 : lm1 lt
+11 : wall vadis
+12 : locked
+13 : weber
+14 : lpca
+15 : thl
+16 : rm1 rpar rm2s
+17 : fast inhosp lm2i
+18 : lm1 rm1 ba lica tand slow lcore
+19 : lm2s rm2s
+20 : ichtpa
+21 : licah lac
+22 : lm2i
+23 : ich ichl
+24 : ichw
+25 : sah sahp asent
+26 : sah vsp amca
+27 : vsp abvs sahvm8
+29 : edh ledh tedh
+30 : ichc ichrc cblh
+31 : tich edema mxfuji
+32 : mls18 ichbig
+33 : sdh mxsdh
+34 : mls12 malig
+35 : tich mlsmca
+36 : malig mls18
+37 : mls18
+38 : ichivh
+39 : mxfuji mxpf
+40 : mxpf mxsdh
+41 : tcont mxbil
+42 : tdai mxdai
+43 : ese
+44 : ncse
+45 : epres
+46 : eods
+47 : ebd
+
+## nervous-system
+0 : c5rad c5palsy
+1 : sci_t10
+2 : l5rad redisc
+3 : l5rad
+4 : c6rad stinger
+5 : cssm dcm pls
+6 : radial
+7 : axillary
+8 : cts x4_acts
+9 : ulnar guyon
+10 : fibular
+11 : winging
+12 : meralgia
+13 : erb
+14 : brown
+15 : central
+16 : anterior x9_fce
+17 : sci_t4 sci_t6
+18 : ces cesi
+19 : scd
+20 : sci_c5 sci_c4
+21 : umn7
+22 : bell
+23 : cn3c
+24 : cn6 x4_iih
+25 : cn12
+26 : vernet
+27 : gbs
+28 : gbs mfs
+29 : mg x5_mg
+30 : x5_mg mg
+31 : cip x4_cim
+39 : x9_c34lig central
+40 : asia_d x9_contus
+41 : x9_ascend sci_c6
+42 : x9_neurap
+43 : x9_ptsyr syrinx
+44 : x9_fce
+45 : x9_gsw
+
+## musculoskeletal
+0 : scaphoid
+1 : rotator-cuff-tear impingement
+2 : acl
+3 : unhappy-triad mcl meniscus
+4 : nof hip-posterior avn-hip
+5 : leg-compartment foot-drop
+6 : scaphoid
+7 : osteoporosis paget
+8 : femoral-shaft fat-embolism
+9 : open-fracture gunshot-femur
+10 : colles
+11 : supracondylar
+12 : pelvis-apc
+13 : salter-harris
+14 : nof intertroch periprosthetic
+15 : leg-compartment forearm-compartment deep-post-compartment thigh-compartment tibial-shaft
+16 : rhabdo crush
+17 : septic-knee
+18 : hip-posterior
+19 : knee-dislocation
+20 : hangman odontoid whiplash
+21 : chance
+22 : spondylolysis spondylolisthesis
+23 : gout gout-knee
+24 : ra-hand
+25 : osteoporosis compression-t12
+26 : aff
+27 : transient-synovitis
+28 : forearm-both-bone tibial-shaft
+29 : pilon
+30 : hip-oa periprosthetic
+39 : c56-ext-rupture
+40 : dish-fracture
+41 : c67-unifacet
+42 : aars-child
+43 : t12l1-plc chance
+44 : sacral-u
+
+## blood
+0 : aka
+1 : dka
+2 : dka_eu
+3 : salicyl_like
+4 : osm_gap
+5 : copd copd_acute
+6 : nagma
+7 : siadh
+8 : postop_na
+9 : hhs
+10 : di_central hypernat
+11 : hyperk k_raas
+12 : hypomg diuretic_k
+13 : dka
+14 : hypoca_neck
+15 : refeed etoh_refeed
+16 : tls
+17 : ida
+18 : thal
+19 : acd
+20 : b12 b12_mma
+21 : pnh aiha
+22 : g6pd
+23 : fneut
+24 : aml
+25 : apl aml
+26 : cll
+27 : dress
+28 : ttp
+29 : ttp
+30 : hit
+31 : itp itp_child
+33 : hemo xii
+34 : warfarin
+35 : doac doac_test
+36 : dic snakebite_dic
+37 : mtp dilution
+38 : lupus_ac aps
+39 : ahtr
+40 : taco
+41 : trali
+42 : preop_anaemia ugib
+43 : alf
+44 : cbd_stone
+45 : aki_pre
+46 : ckd5
+47 : pancreatitis
+48 : reactive_plt tourniquet_k
+51 : acd ida
+52 : pe pe_submassive
+53 : shock_lac
+55 : addison
+56 : hlh
+57 : myeloma mgus hyperviscosity
+58 : sickle asplenia
+59 : siadh
+60 : tourniquet_k
+61 : clumped
+62 : underfill
+63 : mixed3
+64 : rta1
+65 : hypona_beer
+66 : pseudohypona
+67 : hypomg
+68 : hyperk
+69 : pv
+70 : cold_agg
+71 : spherocyt
+73 : acq_hemo
+74 : doac_test
+75 : hep_resist
+77 : taco
+79 : cbd_stone
+80 : aki_pre atn
+
+## reproductive
+2 : labour
+3 : ec
+4 : threat
+5 : ghtn chtn
+6 : hypog klinefelter
+7 : pph
+8 : pph pphhtn
+9 : magtox preeclampsia
+10 : preeclampsia ghtn chtn eclampsia
+11 : hellp
+12 : previa accreta
+13 : dystocia
+14 : cordprolapse
+15 : afe
+16 : arrest
+17 : rhd threat miscarriage
+18 : ectopic
+19 : ectstable
+20 : hg
+21 : ovtorsion dermoid
+22 : pmb endopolyp
+23 : pcos
+24 : toa pid
+25 : ohss
+26 : ttorsion ttorsabd
+27 : fournier
+28 : paraphimosis phimosis
+29 : priapism
+30 : tca
+31 : prca
+32 : chtn
+33 : contramig
+34 : gcm
+35 : vaginitis
+
+## senses
+0 : acg
+1 : acg
+2 : acg
+3 : oag
+4 : oag
+5 : rd
+6 : rd
+7 : amd
+8 : conj
+9 : conj
+10 : uveitis
+11 : cornea
+12 : orbit
+14 : aom
+15 : aom
+16 : aom
+17 : aoe
+18 : aoe
+19 : aoe
+22 : sinus
+23 : sinus
+24 : mucor
+25 : mucor
+27 : strep
+28 : strep
+29 : pta
+30 : strep
+31 : pta
+32 : hives
+33 : eczema
+34 : eczema
+35 : psoriasis
+36 : psoriasis
+37 : hives
+38 : hives
+39 : melanoma
+40 : melanoma
+41 : melanoma
+42 : bcc
+43 : bullous
+44 : bullous
+45 : scabies
+46 : scabies
+47 : tinea
+48 : tinea
+
+## surgery
+0 : dcl splenectomy
+1 : dcl
+2 : splenectomy
+3 : splenectomy
+4 : lapchole
+5 : lapchole
+6 : lapchole lapappy
+7 : sbr
+8 : openappy
+9 : sbr rhemi
+10 : rhemi hartmann
+11 : rhemi
+12 : hartmann
+13 : hartmann
+14 : graham
+15 : graham
+16 : inguinal
+17 : inguinal
+18 : aaa
+19 : aaa
+20 : aaa
+21 : cea
+22 : cea
+23 : embol
+24 : cabg
+25 : cabg
+26 : cabg
+27 : lobectomy
+28 : lobectomy
+29 : lobectomy
+30 : csection
+31 : csection
+32 : csection
+33 : hyster
+34 : hyster
+35 : nephrectomy
+36 : kidtx
+37 : kidtx
+38 : thyroid
+39 : thyroid
+40 : trach
+41 : trach
+42 : trach
+43 : sdh
+44 : sdh
+45 : disc
+46 : disc
+47 : acdf
+48 : tha
+49 : tha
+50 : tha
+51 : fasc
+52 : fasc
+53 : fasc
+54 : ctr
+55 : tka
+60 : hepat
+61 : hepat
+62 : hepat
+63 : whipple
+64 : whipple
+65 : sleeve
+66 : sleeve rygb
+67 : lapappy openappy
+68 : avr
+69 : avr
+70 : edt
+71 : edt
+72 : cric
+73 : cric
+74 : mening
+75 : mening
+76 : lami
+77 : lami
+78 : tlif
+79 : tlif
+80 : tlif
+82 : dcl
+85 : relook
+86 : relook
+88 : ventral
+89 : ventral
+90 : ventral
+92 : hemic
+93 : hemic
+94 : hemic
+96 : pcf lamplas
+97 : pcf lamplas
+98 : lamplas
+99 : pcforam
+100 : harms
+101 : harms
+102 : chiari
+103 : chiari
+104 : corpec
+105 : corpec acdf
+106 : cda
+107 : tmet
+108 : tmet
+109 : imen
+110 : scoli
+111 : scoli
+112 : seabs
+113 : seabs
+114 : burst
+115 : burst
+116 : kypho
+117 : kypho
+118 : cauda
+119 : cauda
+120 : alif
+121 : alif
+122 : llif
+123 : llif
+124 : sifus
+125 : sifus
+126 : scs
+127 : scs
+
+## whole
+0 : poly-classic poly-truck cx-truck cad-pelvis
+1 : poly-gun cx-three-cav cx-farm
+2 : poly-farm poly-rollover cx-farm
+3 : apix-fall cx-old-anticoag
+4 : cirr-liver cirr-femur cx-stairs
+5 : poly-head-shock cx-truck etoh-head
+6 : poly-ped-kid poly-bike cx-ped-suv
+7 : poly-head-shock cx-ped-suv
+8 : poly-dive cx-gun-cord cx-bike
+9 : stroke-af stroke-mi cx-dka-trauma
+10 : sep-chf
+11 : bb-shock
+12 : as-hip old-hip-as
+13 : cx-stab-multi poly-stab
+14 : stemi-rv
+15 : pna-hfpef
+16 : poly-rollover obese-chest poly-blast
+17 : poly-gun poly-stab hfref-chest
+18 : copd-ribs adhf-copd opioid-copd
+19 : old-ribs copd-ribs poly-bus
+20 : panc-ards cx-panc-etoh
+21 : esrd-crush esrd-fall cx-esrd-fall
+22 : crush-quake cx-crush-bldg hyperk-rhabdo heat-rhabdo
+23 : burn-big crush-quake elec-fall
+24 : dka-sep cc-dfoot cx-dka-trauma
+25 : ckd-contrast
+26 : preg-crash preg-poly cx-preg-crash
+27 : old-normal-bp
+28 : steroid-crash
+29 : etoh-head cx-stairs cx-panc-etoh
+30 : burn-big hfpef-burn cx-fire-fall cx-burn-chf
+31 : poly-rollover poly-hang cx-bike
+32 : cad-pelvis poly-classic cx-three-cav
+33 : cx-truck cx-ped-suv
+35 : pe-stroke cx-pe-trauma
+36 : cold-arrest drown-cold cx-cold-water
+37 : cad-pelvis gib-cad dapt-head
+38 : burn-big cx-blast cx-burn-chf
+39 : burn-fall old-burn
+40 : cc-cshock cs-aki
+41 : cc-cardiorenal cc-cardiorenal-shock
+42 : cc-hyponat
+43 : cc-digoxin
+44 : cc-icd-storm cc-icd-fall
+45 : cc-crt-lead
+46 : cc-hhs
+47 : cc-hypogly
+48 : cc-eudka
+49 : cc-uremia cc-dialysis-all
+50 : cc-crrt-citrate
+51 : cc-access cc-dialysis-all
