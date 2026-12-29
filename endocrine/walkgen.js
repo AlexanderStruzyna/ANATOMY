@@ -289,35 +289,36 @@
     ['hip', /hip|femoral neck|acetab|trochant|pelvic fracture|groin/i, -22, 10, 14, 12, '#e8e0c0'], ['thigh', /femur|thigh|quadriceps|hamstring|sciatic/i, -22, 62, 12, 38, '#e8e0c0'],
     ['knee', /knee|patell|menisc|cruciate|\bacl\b|\bpcl\b|\bmcl\b|tibial plateau/i, -22, 108, 12, 12, '#e8e0c0'], ['leg', /tibia|fibula|shin|calf|achilles|ankle|foot|toe|heel|calcane|peroneal|compartment|dvt/i, -22, 170, 10, 46, '#e8e0c0'],
     ['skin', /skin|rash|burn|wound|cellulitis|derm/i, 30, -40, 10, 10, '#f0b090'], ['blood', /blood|anemia|platelet|clot|bleed|transfus|sepsis|leuk|lymph|myeloma|sickle|marrow/i, 34, -118, 8, 8, '#c8242c']];
-  A.body = (G, p) => { BG(G, '#111a22', '#04070a');
-    const c = G.ctx, nar = (G.fk || 1) > 1.3, X = nar ? 205 : 250, Y = nar ? 352 : 334, k = nar ? 1 : 1.08 /* on a narrow picture the heading takes two lines: the figure starts below it */, at = (x, y) => [X + x * k, Y + y * k];   // the whole figure, head to feet (at 1.55 the head, knees and feet were outside the picture)
-    // the figure
-    c.save(); c.translate(X, Y); c.scale(k, k); c.fillStyle = 'rgba(120,150,175,.22)'; c.strokeStyle = 'rgba(160,200,225,.55)'; c.lineWidth = 1.6;
-    // a real outline instead of a peg doll: head, neck, shoulders, arms with hands, waist, legs with feet (drawn once per side)
+  // the organ pictures that belong to the body places: [picture, center x, center y, width] at the size of the figure below
+  const ORGART = {brain: 'brain', thyroid: 'thyroid', heart: 'heart', lungs: 'lungs', liver: 'liver', gallbladder: 'panc', stomach: 'stomach', pancreas: 'pancreas', adrenal: 'adrenal', kidneys: 'kidney', spleen: 'spleen', bowel: 'gut', pelvis: 'uterus', spine: 'spine', hip: 'femur', thigh: 'femur', shoulder: null};
+  const ORGAT = {brain: [['brainfront', 0, -232, 34]], pituitary: [['brainfront', 0, -232, 34]], neck: [['thyroid', 0, -186, 17]], thyroid: [['thyroid', 0, -184, 20]], heart: [['heart', 6, -132, 34]], lungs: [['lungs', 0, -132, 88]], liver: [['liver', -15, -78, 58]], gallbladder: [['panc', 4, -58, 44]], stomach: [['stomach', 18, -72, 40]], pancreas: [['pancreas', 6, -60, 46]], adrenal: [['adrenal', 24, -54, 17], ['adrenal', -24, -52, 17, 1]], kidneys: [['kidney', 24, -52, 17], ['kidney', -24, -50, 17, 1]], spleen: [['spleen', 34, -78, 18]], bowel: [['gut', 0, -22, 60]], pelvis: [['uterus', 0, 18, 32]], spine: [['spine', 0, -60, 30]], hip: [['femur', -20, 56, 28]], thigh: [['femur', -20, 56, 28]]};
+  A.body = (G, p) => { BG(G, '#141c26', '#05070b');
+    const c = G.ctx, nar = (G.fk || 1) > 1.3, men = /testi|scrot|prostat|penis|priap/i.test((p.title || '') + (p.lines || []).join(' ')), hits = (p.where && p.where.length ? p.where : []).map(n => ORG.find(o => o[0] === n)).filter(Boolean).slice(0, 3), limbs = /elbow|forearm|hip|thigh|knee|leg/, far = hits.some(o => /thigh|knee|leg/.test(o[0])), big = !far && hits.length;
+    // the trunk fills the height of the picture unless the leg is what matters
+    const k = far ? (nar ? 1.05 : 1.12) : 1.72, X = nar ? 230 : 232, Y = far ? (nar ? 350 : 330) : 466, at = (x, y) => [X + x * k, Y + y * k], side = p.side === 'L' ? -1 : 1;
+    c.save(); c.translate(X, Y); c.scale(k, k);
     const half = m => { const q = (cx, cy, x, y) => c.quadraticCurveTo(m * cx, cy, m * x, y), l = (x, y) => c.lineTo(m * x, y);
       l(9, -203); q(10, -192, 14, -188); q(40, -184, 50, -174); q(62, -166, 63, -146); q(66, -110, 70, -84); q(76, -50, 80, -22); q(84, -8, 84, 6); q(84, 20, 76, 24); q(70, 22, 69, 8); q(66, -4, 66, -20);
       q(60, -52, 56, -84); q(52, -110, 49, -128); q(46, -100, 42, -72); q(38, -46, 43, -14); q(50, 30, 44, 76); q(40, 110, 38, 122); q(42, 150, 36, 186); q(33, 208, 33, 220); q(40, 226, 42, 232); q(30, 238, 14, 234); q(12, 226, 14, 214);
       q(10, 180, 12, 150); q(14, 132, 11, 120); q(8, 80, 3, 34); l(0, 30); };
     const sh = () => { c.beginPath(); c.moveTo(0, -203); half(1); c.moveTo(0, -203); half(-1); c.moveTo(21, -226); c.ellipse(0, -226, 21, 25, 0, 0, TAU); };
-    sh(); c.fill(); c.stroke();
-    // surface landmarks: face, collarbones, chest, ribs, navel, knees
-    c.lineWidth = 1; c.strokeStyle = 'rgba(160,200,225,.32)'; c.beginPath();
-    for (const m of [-1, 1]) { c.moveTo(m * 5, -230); c.lineTo(m * 11, -230); c.moveTo(m * 5, -190); c.quadraticCurveTo(m * 26, -184, m * 46, -178); c.moveTo(m * 6, -150); c.quadraticCurveTo(m * 26, -138, m * 44, -150);
-      for (let i = 0; i < 4; i++) { c.moveTo(m * 8, -128 + i * 11); c.quadraticCurveTo(m * 26, -118 + i * 11, m * 40, -126 + i * 11); } c.moveTo(m * 18, 112); c.quadraticCurveTo(m * 25, 122, m * 32, 112); c.moveTo(m * 30, 12); c.quadraticCurveTo(m * 14, 24, m * 3, 30); c.moveTo(m * 22, -228); c.quadraticCurveTo(m * 27, -224, m * 22, -218); }
-    c.moveTo(-5, -214); c.quadraticCurveTo(0, -211, 5, -214); c.moveTo(0, -228); c.lineTo(-2, -219); c.lineTo(2, -219); c.moveTo(0, -150); c.lineTo(0, -92); c.moveTo(2, -36); c.arc(0, -36, 2, 0, TAU); c.stroke();
-    c.restore();
-    const hits = (p.where && p.where.length ? p.where : []).map(n => ORG.find(o => o[0] === n)).filter(Boolean).slice(0, 3);
-    const side = p.side === 'L' ? -1 : 1;
-    // faint context organs, then the involved one glowing and pulsing
-    for (const o of ORG) if (['heart', 'lungs', 'liver', 'stomach', 'kidneys', 'bowel', 'brain'].includes(o[0]) && !hits.includes(o)) { const [x, y] = at(o[2], o[3]); c.save(); c.globalAlpha = .18; c.fillStyle = o[6]; c.beginPath(); c.ellipse(x, y, o[4] * k, o[5] * k, 0, 0, TAU); c.fill(); c.restore(); }
-    hits.forEach((o, j) => { const sx = /shoulder|arm|elbow|forearm|hip|thigh|knee|leg/.test(o[0]) ? side : 1, [x, y] = at(o[2] * sx, o[3]), pu = .5 + .5 * Math.sin(G.t * 3 + j);
-      G.glow(x, y, (Math.max(o[4], o[5]) * k + 30) * (1 + .15 * pu), '#ff6a5a', .55 * G.k(.2 + j * .3, 1 + j * .3));
-      c.save(); c.globalAlpha = G.k(.2 + j * .3, 1 + j * .3); c.fillStyle = o[6]; c.strokeStyle = '#ffd0c0'; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, o[4] * k, o[5] * k, 0, 0, TAU); c.fill(); c.stroke(); c.restore(); });
-    // what it causes, appearing one by one, each joined to the involved part
-    const [ox, oy] = hits.length ? at(hits[0][2] * (/shoulder|arm|elbow|forearm|hip|thigh|knee|leg/.test(hits[0][0]) ? side : 1), hits[0][3]) : at(0, -90);
-    const L = (p.lines || []).slice(0, nar ? 4 : 5), bx = nar ? 400 : 500, bw = 978 - bx, B = stack(G, L.map(t => short(t, 420)), bw - 28, 16, nar ? 100 : 78, 592, 10);
+    // glassy skin: bright at the rim, see-through in the middle
+    const sg = c.createLinearGradient(-84, 0, 84, 0); for (const [u, a] of [[0, .62], [.2, .4], [.5, .24], [.8, .4], [1, .62]]) sg.addColorStop(u, `rgba(222,168,142,${a})`); sh(); c.fillStyle = sg; c.fill(); c.save(); c.clip(); c.strokeStyle = 'rgba(255,214,190,.35)'; c.lineWidth = 9; sh(); c.stroke(); c.strokeStyle = 'rgba(255,226,206,.4)'; c.lineWidth = 4; sh(); c.stroke();
+    // ribs, collarbones and hip bones show faintly through
+    c.strokeStyle = 'rgba(238,226,204,.32)'; c.lineCap = 'round'; for (const m of [-1, 1]) { c.lineWidth = 3; c.beginPath(); c.moveTo(m * 4, -174); c.quadraticCurveTo(m * 24, -182, m * 46, -172); c.stroke(); c.lineWidth = 2.4; for (let i = 0; i < 9; i++) { const y = -166 + i * 10.4, w = 30 + Math.sin(i / 9 * 2.6 + .5) * 12; c.beginPath(); c.moveTo(m * 5, y + 8); c.bezierCurveTo(m * w * .5, y + 14 + i, m * w, y + 8 + i, m * w, y + 1); c.stroke(); } c.lineWidth = 5; c.beginPath(); c.moveTo(m * 8, 6); c.bezierCurveTo(m * 14, -30, m * 40, -34, m * 39, -14); c.quadraticCurveTo(m * 30, 8, m * 14, 22); c.stroke(); } c.lineWidth = 5; c.beginPath(); c.moveTo(0, -168); c.lineTo(0, -104); c.stroke(); c.restore();
+    c.strokeStyle = 'rgba(255,216,196,.75)'; c.lineWidth = 1.2; sh(); c.stroke(); c.restore();
+    // every organ at its place, the sick one lit and in full color
+    const names = hits.map(o => o[0]), put = (n, a, tint) => { const L = n === 'pelvis' && men ? [['testis', 0, 34, 14]] : ORGAT[n]; if (!L) return false; let ok = true; for (const [im, x, y, w, fl] of L) { const s = (n === 'hip' || n === 'thigh') ? side : 1, [px, py] = at(x * s, y); ok = G.art(im, px, py, w * k, {a, flip: !!fl !== (s < 0), tint}) !== false && ok; } return ok; };
+    for (const n of ['spine', 'kidneys', 'lungs', 'spleen', 'liver', 'stomach', 'bowel', 'heart', 'brain']) if (!names.includes(n)) put(n, .42, ['#2a3442', .42]);
+    const pos = o => { const L = ORGAT[o[0]], s = limbs.test(o[0]) || /shoulder|arm/.test(o[0]) ? side : 1; return L ? at(L[0][1] * s, L[0][2]) : at(o[2] * s, o[3]); };
+    hits.forEach((o, j) => { const [x, y] = pos(o), pu = .5 + .5 * Math.sin(G.t * 3 + j), a = G.k(.2 + j * .3, 1 + j * .3); G.glow(x, y, (Math.max(o[4], o[5]) * k + 34) * (1 + .15 * pu), '#ff5a3a', .6 * a); if (!put(o[0], a)) { G.glow(x, y, 30 * k * .7, '#ff8a5a', .9 * a); c.save(); c.globalAlpha = a; c.strokeStyle = '#ffd0b0'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, (13 + 3 * pu) * k * .8, 0, TAU); c.stroke(); c.restore(); } });
+    const [ox, oy] = hits.length ? pos(hits[0]) : at(0, -90);
+    // the sick organ again, large
+    const main = hits.length && (hits[0][0] === 'pelvis' && men ? 'testis' : ORGART[hits[0][0]]); if (main && !nar) { const a = G.k(.6, 1.6), im = {spine: 74, femur: 60, thyroid: 74, kidney: 96, adrenal: 100, testis: 100, uterus: 112}[main] || 152; c.save(); c.globalAlpha = a; c.strokeStyle = 'rgba(255,190,160,.55)'; c.lineWidth = 2; c.beginPath(); c.moveTo(ox, oy); c.lineTo(490, 168); c.stroke(); c.beginPath(); c.arc(490, 168, 104, 0, TAU); const g = c.createRadialGradient(490, 150, 10, 490, 168, 104); g.addColorStop(0, '#33424f'); g.addColorStop(1, '#0d141b'); c.fillStyle = g; c.fill(); c.stroke(); c.restore(); G.art(main, 490, 168, im * (1 + .015 * Math.sin(G.t * 2)), {a}); }
+    // what it causes, one by one
+    const L = (p.lines || []).slice(0, nar ? 4 : 5), bx = nar ? 430 : main ? 615 : 500, bw = 978 - bx, B = stack(G, L.map(t => short(t, 420)), bw - 28, 16, nar ? 100 : 60, 592, 10);
     B.forEach((b, i) => { const a = G.k(1 + i * .9, 1.6 + i * .9), y = b.y, bh = b.bh;
-      c.save(); c.globalAlpha = a * .8; c.strokeStyle = '#ff8a6a'; c.lineWidth = 2; c.setLineDash([6, 6]); c.lineDashOffset = -G.t * 20; c.beginPath(); c.moveTo(ox, oy); c.lineTo(bx, y + bh / 2); c.stroke(); c.restore();
+      if (!main || nar) { c.save(); c.globalAlpha = a * .8; c.strokeStyle = '#ff8a6a'; c.lineWidth = 2; c.setLineDash([6, 6]); c.lineDashOffset = -G.t * 20; c.beginPath(); c.moveTo(ox, oy); c.lineTo(bx, y + bh / 2); c.stroke(); c.restore(); }
       c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(30,18,20,.92)'; c.strokeStyle = '#8a4a3a'; c.lineWidth = 2; c.beginPath(); c.roundRect ? c.roundRect(bx, y, bw, bh, 10) : c.rect(bx, y, bw, bh); c.fill(); c.stroke(); c.restore();
       drawLines(G, b.lines, bx + 14, b.ty, bw - 28, b.fs, '#ffe8dc', a, b.n); });
     if (G.lab) G.title(p.title || 'Where it shows up in the body, and what it causes');
@@ -417,6 +418,113 @@
 
   // ---------------------------------------------------------------- treatments that casewalk.js does not already draw
   function T_(k, f) { A['tx_' + k] = f; }
+  T_('surgery', (G, p) => { BG(G, '#10262c', '#04090c');
+    const f = G.k(.6, 7), c = G.ctx, open = Math.min(1, f * 2.4) * (1 - clamp(f * 2 - 1.05)), sew = clamp(f * 2 - .95), organ = p.organ && ORGART[p.organ];
+    // green drapes round a window of skin
+    c.fillStyle = '#1d6a6c'; c.fillRect(0, 0, W, H); c.strokeStyle = 'rgba(8,40,44,.5)'; c.lineWidth = 16; for (let i = 0; i < 15; i++) { c.beginPath(); c.moveTo(-40 + i * 84, 0); c.bezierCurveTo(20 + i * 74, 200, -60 + i * 84, 380, 10 + i * 76, 600); c.stroke(); } c.strokeStyle = 'rgba(160,220,214,.13)'; c.lineWidth = 7; for (let i = 0; i < 15; i++) { c.beginPath(); c.moveTo(-16 + i * 84, 0); c.bezierCurveTo(44 + i * 74, 200, -36 + i * 84, 380, 34 + i * 76, 600); c.stroke(); }
+    c.save(); c.beginPath(); c.roundRect(110, 74, 780, 470, 36); c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 22; c.fillStyle = '#d9a382'; c.fill(); c.shadowColor = 'transparent'; c.clip(); const sk = c.createRadialGradient(440, 220, 40, 500, 320, 480); sk.addColorStop(0, '#eec3a4'); sk.addColorStop(1, '#bd7f62'); c.fillStyle = sk; c.fillRect(100, 60, 800, 500); c.fillStyle = 'rgba(120,60,40,.2)'; for (let i = 0; i < 420; i++) { const x = 110 + (i * .61803 % 1) * 780, y = 74 + (i * .75487 % 1) * 470; c.fillRect(x, y, 2.2, 1.6); } c.fillStyle = 'rgba(190,96,30,.16)'; c.beginPath(); c.ellipse(500, 310, 350, 200, 0, 0, TAU); c.fill();
+    const hole = (rx, ry) => { c.beginPath(); c.moveTo(500 - rx, 310); c.bezierCurveTo(500 - rx * .55, 310 - ry * 1.3, 500 + rx * .55, 310 - ry * 1.3, 500 + rx, 310); c.bezierCurveTo(500 + rx * .55, 310 + ry * 1.3, 500 - rx * .55, 310 + ry * 1.3, 500 - rx, 310); c.closePath(); };
+    const len = 290 * Math.min(1, f * 5), gap = 160 * open; if (gap > 5) { for (const [k, col] of [[1.06, '#a8473e'], [1, '#f3ddc0'], [.96, '#e8bd62'], [.8, '#f4d88c'], [.74, '#efe2cf'], [.71, '#a63a34'], [.6, '#6e1d1e']]) { hole(len * (.86 + k * .14), gap * k); c.fillStyle = col; c.fill(); } hole(len * .945, gap * .6); c.save(); c.clip(); c.fillStyle = '#4a1216'; c.fillRect(180, 100, 640, 420); if (!(organ && G.art(organ, 500, 312, organ === 'spine' ? 190 : 330, {}))) tis(G, 190, 120, 620, 380, '#b85a54', 7); const sh = c.createLinearGradient(0, 310 - gap * .6, 0, 310 + gap * .6); sh.addColorStop(0, 'rgba(20,0,4,.7)'); sh.addColorStop(.3, 'rgba(20,0,4,0)'); c.fillStyle = sh; c.fillRect(180, 100, 640, 420); c.restore();
+      c.globalAlpha = clamp((gap - 50) / 50); for (const s of [-1, 1]) { const y = 310 + s * gap * .78; c.fillStyle = steel(c, 440, y, 560, y); c.beginPath(); c.moveTo(456, y - s * 30); c.quadraticCurveTo(500, y - s * 44, 544, y - s * 30); c.lineTo(530, y + s * 26); c.lineTo(520, y + s * 240); c.lineTo(480, y + s * 240); c.lineTo(470, y + s * 26); c.closePath(); c.fill(); c.strokeStyle = 'rgba(40,50,60,.5)'; c.lineWidth = 2; c.stroke(); } c.globalAlpha = 1; }
+    else { c.strokeStyle = '#8f2f2c'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(500 - len, 310); c.quadraticCurveTo(500, 306, 500 + len, 310); c.stroke(); }
+    if (sew > 0) for (let i = 0; i < 13; i++) { const a = clamp(sew * 13 - i); if (a <= 0) break; const x = 224 + i * 46; c.save(); c.globalAlpha = a; c.strokeStyle = 'rgba(60,10,10,.35)'; c.lineWidth = 7; c.beginPath(); c.moveTo(x + 2, 288); c.lineTo(x + 6, 338); c.stroke(); c.strokeStyle = '#1e3f8f'; c.lineWidth = 3.6; c.beginPath(); c.moveTo(x, 284); c.lineTo(x + 4, 336); c.stroke(); c.beginPath(); c.moveTo(x + 1, 292); c.lineTo(x - 9, 278); c.moveTo(x + 1, 292); c.lineTo(x + 12, 280); c.stroke(); c.fillStyle = '#16306e'; c.beginPath(); c.arc(x + 1, 292, 4, 0, TAU); c.fill(); c.fillStyle = '#7a2620'; for (const y of [284, 336]) { c.beginPath(); c.arc(x + (y > 300 ? 4 : 0), y, 2.4, 0, TAU); c.fill(); } c.restore(); }
+    c.restore();
+    // the instrument in use: scalpel first, then the needle holder
+    const cut = f < .2, sx = cut ? 500 - 290 + 580 * Math.min(1, f * 5) : 224 + 46 * 13 * sew; if (cut || (sew > 0 && sew < 1)) { c.save(); c.translate(sx, 306); c.rotate(-.72); c.fillStyle = steel(c, 0, -9, 0, 9); if (cut) { c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(34, -20, 74, -11); c.lineTo(74, 7); c.lineTo(20, 6); c.closePath(); c.fill(); c.beginPath(); c.roundRect(72, -8, 330, 16, 6); c.fill(); c.fillStyle = 'rgba(40,50,60,.5)'; for (let i = 0; i < 12; i++) c.fillRect(110 + i * 9, -8, 3, 16); } else { for (const s of [-1, 1]) { c.beginPath(); c.moveTo(-6, 0); c.lineTo(66, s * 7); c.lineTo(340, s * 32); c.lineTo(340, s * 21); c.lineTo(66, 0); c.closePath(); c.fill(); } c.strokeStyle = '#dfe7ee'; c.lineWidth = 4; c.beginPath(); c.arc(-8, 14, 20, -1.7, 1.3); c.stroke(); } c.restore(); }
+    if (G.lab) { if (gap > 60) G.label(350, 310 - gap * .72, 'Skin, fat and muscle held apart', 210, 130, {}); G.title(p.title || (p.n ? p.n + ': the surgeon opens, removes or repairs the problem, then closes' : 'Surgery: open, remove or repair, then close')); }
+  });
+  T_('scope', (G, p) => { BG(G, '#050608', '#010101');
+    const f = G.k(.8, 6), c = G.ctx, br = Math.sin(G.t * .8) * 4; c.save(); c.beginPath(); c.roundRect(150, 6, 700, 588, 130); c.clip(); c.fillStyle = '#d97f78'; c.fillRect(0, 0, W, H);
+    // the wet wall of a hollow organ: ring after ring of folds going away from the camera
+    for (let i = 0; i < 9; i++) { const u = i / 9, R = 470 * Math.pow(1 - u, 1.35) + 40, x = 500 + 74 * u, y = 300 - 52 * u + br * u, n = 140, w = .045 + .03 * u; const ring = k => { c.beginPath(); for (let j = 0; j <= n; j++) { const a = j / n * TAU, q = R * k * (1 + w * Math.sin(a * 5 + i * 1.3) + .028 * Math.sin(a * 11 + i * 2.1 + G.t * .3)); c.lineTo(x + Math.cos(a) * q * 1.12, y + Math.sin(a) * q); } c.closePath(); }; ring(1); const g = c.createRadialGradient(x, y, R * .55, x, y, R * 1.12); g.addColorStop(0, G.mix('#7c2a2c', '#1d0508', u)); g.addColorStop(.72, G.mix('#cf736b', '#5e1a1e', u)); g.addColorStop(.93, G.mix('#f3b2a4', '#a24a48', u)); g.addColorStop(1, G.mix('#e08e84', '#7c2e30', u)); c.fillStyle = g; c.fill(); }
+    c.lineCap = 'round'; const vein = (x, y, a, L, w, d) => { if (d > 4) return; const x2 = x + Math.cos(a) * L, y2 = y + Math.sin(a) * L; c.strokeStyle = `rgba(150,28,36,${.42 - d * .07})`; c.lineWidth = w; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo((x + x2) / 2 + 6, (y + y2) / 2 - 7, x2, y2); c.stroke(); vein(x2, y2, a - .45 + d * .12, L * .72, w * .66, d + 1); vein(x2, y2, a + .5 - d * .1, L * .66, w * .6, d + 1); }; vein(180, 120, .5, 90, 4.5, 0); vein(230, 520, -.6, 80, 4, 0); vein(800, 90, 2.5, 80, 4, 0); vein(560, 580, -1.9, 60, 3.4, 0);
+    // the sore: raised rim, yellow floor, a vessel in it
+    const ux = 340, uy = 380; G.blobPath(ux, uy, 128, 88, 4, .1); c.fillStyle = '#ee9d90'; c.fill(); G.blobPath(ux + 4, uy + 4, 102, 66, 4, .12); let g = c.createRadialGradient(ux, uy, 6, ux, uy, 100); g.addColorStop(0, '#f1e3b4'); g.addColorStop(.62, '#dcb884'); g.addColorStop(1, '#8c2a28'); c.fillStyle = g; c.fill(); for (let i = 0; i < 26; i++) { c.fillStyle = i % 2 ? 'rgba(255,248,214,.55)' : 'rgba(150,90,50,.35)'; c.beginPath(); c.arc(ux + Math.cos(i * 2.4) * 11 * Math.sqrt(i) * 1.3, uy + Math.sin(i * 2.4) * 8 * Math.sqrt(i), 3 + i % 4, 0, TAU); c.fill(); } G.dot(ux + 14, uy - 2, 13, '#a5161e');
+    const bl = 1 - clamp(f * 2.2); if (bl > .03) { G.flow(26, 2, u => [ux + 14 + u * 120 + Math.sin(u * 12) * 8, uy - u * 170 + u * u * 330], .9, (x, y, i) => G.dot(x, y, 4 + i % 4, '#c4141f', 0, bl)); c.fillStyle = `rgba(150,10,20,${.55 * bl})`; c.beginPath(); c.ellipse(ux + 70, uy + 110, 120, 34, .15, 0, TAU); c.fill(); }
+    for (let i = 0; i < 3; i++) { const a = clamp(f * 4 - 1.5 - i * .8); if (a <= 0) continue; c.save(); c.translate(ux - 12 + i * 26, uy - 4 - 60 * (1 - a)); c.rotate(-.35 + i * .3); c.globalAlpha = a; c.fillStyle = steel(c, -8, 0, 10, 0); for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * 2, -34); c.lineTo(s * 9, -30); c.lineTo(s * 8, 8); c.lineTo(s * 1, 18); c.lineTo(s * 2, 4); c.closePath(); c.fill(); } c.fillRect(-6, -46, 12, 18); c.restore(); }
+    // the tool coming out of the scope at the lower right
+    const go = 1 - .3 * clamp(f * 4 - 3.4) - .5 * (1 - clamp(f * 3)), tx = 700 + (ux + 34 - 700) * go, ty = 640 + (uy - 22 - 640) * go; c.lineWidth = 30; c.strokeStyle = '#2c6fa8'; c.beginPath(); c.moveTo(770, 640); c.lineTo(tx + 60, ty + 40); c.stroke(); c.lineWidth = 9; c.strokeStyle = 'rgba(200,230,255,.55)'; c.beginPath(); c.moveTo(762, 634); c.lineTo(tx + 56, ty + 32); c.stroke(); c.strokeStyle = '#c6d0d8'; c.lineWidth = 15; c.beginPath(); c.moveTo(tx + 56, ty + 37); c.lineTo(tx + 8, ty + 6); c.stroke();
+    // wet reflections
+    c.fillStyle = 'rgba(255,255,255,.75)'; for (const [x, y, a, r] of [[250, 210, .8, 26], [640, 190, -.4, 18], [720, 420, 1.1, 30], [470, 500, .1, 24], [420, 150, .3, 14], [250, 330, 1.2, 12]]) { c.save(); c.translate(x + br, y); c.rotate(a); c.beginPath(); c.ellipse(0, 0, r, r * .24, 0, 0, TAU); c.fill(); c.restore(); } c.restore();
+    if (G.lab) G.title(p.title || 'Through the scope: the bleeding point is injected, clipped or burned, or the blockage removed, with no cut in the skin');
+  });
+  T_('analgesia', (G, p) => { BG(G, '#131820', '#05070a');
+    const f = G.k(.8, 6), c = G.ctx, dim = 1 - .88 * f; G.skin(330, 270, {hair: 0}); G.glow(170, 430, 170, '#ff3a1a', .75 * (.45 + .55 * dim)); G.art('brain', 850, 170, 250, {});
+    // a pain fiber from the sore spot to the brain, its insulation cut open
+    const pts = [[170, 440], [250, 330], [420, 250], [610, 258], [735, 225], [800, 190]], node = []; for (let i = 0; i <= 90; i++) node.push(G.along(pts, i / 90)); for (let k = 0; k < 14; k++) for (let i = 1; i < 90; i++) node[i] = [(node[i - 1][0] + node[i][0] + node[i + 1][0]) / 3, (node[i - 1][1] + node[i][1] + node[i + 1][1]) / 3];
+    const line = (a, b) => { c.beginPath(); for (let i = a; i <= b; i++) c.lineTo(...node[i]); }; c.lineCap = 'round'; c.lineJoin = 'round'; for (const [w, col] of [[20, '#8a7440'], [15, '#f2d98c'], [6, '#fff4c8']]) { line(0, 90); c.strokeStyle = col; c.lineWidth = w; c.stroke(); } for (let s = 0; s < 8; s++) { for (const [w, col] of [[50, '#8d7f58'], [45, '#e9dcb0'], [34, '#f6edcd']]) { line(4 + s * 11, 11 + s * 11); c.strokeStyle = col; c.lineWidth = w; c.stroke(); } for (const [w, col] of [[22, '#c8b06a'], [15, '#f4dc90']]) { line(4 + s * 11, 11 + s * 11); c.strokeStyle = col; c.lineWidth = w; c.stroke(); } const m = node[8 + s * 11]; c.fillStyle = '#6a4a92'; c.beginPath(); c.ellipse(m[0] - 4, m[1] - 19, 9, 4, Math.atan2(node[9 + s * 11][1] - m[1], node[9 + s * 11][0] - m[0]), 0, TAU); c.fill(); }
+    G.flow(7, 2, u => { const q = node[Math.min(89, Math.floor(u * 90))]; return q; }, .28, (x, y, i, u) => { const a = u > .52 ? dim : 1; G.glow(x, y, 34, '#ff6a2a', .8 * a); G.dot(x, y, 9, '#ffd08a', 10, a); }); G.glow(850, 160, 130, '#ff5a2a', .5 * dim);
+    for (let i = 0; i < 11 * f; i++) { const a = i * 2.4, q = node[Math.min(88, 44 + i)]; G.mol(q[0] + Math.sin(a) * 8 + Math.sin(G.t + i) * 5, q[1] + (i % 2 ? 1 : -1) * (36 + i % 3 * 12) + Math.cos(G.t * .8 + i) * 5, 12, '#5fe0a0', a + G.t * .3); }
+    G.bar(56, 60, 32, 180, .92 - .68 * f, '#ff6a3a', 'Pain'); if (G.lab) { G.label(170, 440, 'Where it hurts', 200, 560, {}); G.label(node[49][0], node[49][1] - 40, 'The drug quiets the signal here', 420, 130, {}); G.title(p.title || 'Pain relief: the drug quiets the pain signals on their way to the brain, so the patient can move and breathe'); }
+  });
+  // receptors on a big cell seen from outside; on = how many have caught something
+  const spots = (G, x, y, rx, ry, n, a0, st, fn) => { for (let i = 0; i < n; i++) { const a = a0 + i * st, px = x + Math.cos(a) * (rx + 2), py = y + Math.sin(a) * (ry + 2); fn(i, px, py, Math.atan2(Math.sin(a) / ry, Math.cos(a) / rx)); } };
+  T_('hormone', (G, p) => { BG(G, '#17161f', '#06060a');
+    const f = G.k(.8, 6); G.tube(0, W, 92, 44, {wall: '#b5555f', lum: '#3a1218', wt: 11}); G.flow(20, 2, u => [u * W, 92 + Math.sin(u * 30) * 24], .08, (x, y, i) => G.rbc(x, y, 13, i)); G.flow(12, 6, u => [u * W, 92 + Math.cos(u * 22) * 26], .08, (x, y, i) => G.mol(x, y, 10, '#ffd34a', i)); G.cell(520, 400, 400, 200, {fill: '#a0a8c8', edge: '#4a5a7a', org: 6, seed: 4, wob: .03});
+    G.flow(9, 5, u => [180 + (u * 37 % 1) * 640, 150 + u * 66], .25, (x, y, i) => G.mol(x, y, 10, '#ffd34a', i)); spots(G, 520, 400, 400, 200, 7, -2.62, .35, (i, x, y, a) => G.recep(x, y, a, clamp(f * 8 - i), '#8fa8e8', f * 8 > i ? '#ffd34a' : null)); for (let i = 0; i < 7; i++) if (f * 8 > i + 1) { const u = (G.t * .3 + i * .19) % 1, a = -2.62 + i * .35; G.dot(520 + Math.cos(a) * 372 * (1 - u * .72), 400 + Math.sin(a) * 178 * (1 - u * .72), 6, '#5fe08a', 6, 1 - u * .5); }
+    if (G.lab) { G.label(520 + Math.cos(-.52) * 402, 400 + Math.sin(-.52) * 202, 'Bound receptor: the cell gets its order', 800, 560, {}); G.title(p.title || ((p.n || 'The hormone') + ': it binds the receptors again and the cells get their signal back')); }
+  });
+  T_('block', (G, p) => { BG(G, '#17161f', '#06060a');
+    const f = G.k(.8, 6); G.cell(520, 400, 410, 205, {fill: '#c8a090', edge: '#7a4a3a', org: 6, seed: 4, wob: .03});
+    G.flow(16, 3, u => [40 + (u * 53 % 1) * 900, 40 + u * 150], .16, (x, y, i) => G.mol(x, y, 11, '#ff9a3a', i)); spots(G, 520, 400, 410, 205, 7, -2.62, .35, (i, x, y, a) => { const b = clamp(f * 8 - i); G.recep(x, y, a, 1 - b, '#c89ae0', b > .5 ? '#40e0ff' : '#ff9a3a'); if (b < .5) { const u = (G.t * .5 + i * .19) % 1, q = -2.62 + i * .35; G.dot(520 + Math.cos(q) * 380 * (1 - u * .7), 400 + Math.sin(q) * 184 * (1 - u * .7), 6, '#ff7a3a', 8, 1 - u * .5); } else if (b < 1.01) G.mol(x + Math.cos(a) * 46 + Math.sin(G.t * 2 + i) * 8, y + Math.sin(a) * 46 - 6 * Math.cos(G.t * 1.6 + i), 10, '#ff9a3a', i); });
+    G.flow(Math.round(10 * f), 8, u => [30 + (u * 31 % 1) * 940, 30 + u * 150], .14, (x, y, i) => G.mol(x, y, 11, '#40e0ff', i)); G.bar(930, 380, 32, 170, .9 - .62 * f, '#ff7a3a', 'Effect');
+    if (G.lab) { G.label(520 + Math.cos(-1.57) * 410, 174, 'The drug sits in the pocket, so the signal cannot', 250, 566, {}); G.title(p.title || ((p.n || 'The drug') + ' blocks the overactive signal at its receptor or source')); }
+  });
+  T_('dialysis', (G, p) => { BG(G, '#0e2230', '#04090d');
+    const f = G.k(.6, 6), c = G.ctx, y0 = 300, r = 104; // one hollow fiber of the filter, cut lengthwise, with rinsing fluid running the other way around it
+    const wg = c.createLinearGradient(0, 0, 0, H); wg.addColorStop(0, '#1b4a66'); wg.addColorStop(.5, '#2f7396'); wg.addColorStop(1, '#1b4a66'); c.fillStyle = wg; c.fillRect(0, 0, W, H); c.strokeStyle = 'rgba(190,230,250,.2)'; c.lineWidth = 2; for (let i = 0; i < 26; i++) { const y = i < 13 ? 12 + i * 13 : 432 + (i - 13) * 13, x = W - ((G.t * 90 + i * 137) % (W + 240)); c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + 60, y - 6, x + 120, y + 6, x + 180, y); c.stroke(); }
+    c.fillStyle = '#5c1018'; c.fillRect(0, y0 - r, W, 2 * r); const lg = c.createLinearGradient(0, y0 - r, 0, y0 + r); lg.addColorStop(0, 'rgba(10,0,2,.55)'); lg.addColorStop(.5, 'rgba(190,40,40,.3)'); lg.addColorStop(1, 'rgba(10,0,2,.55)'); c.fillStyle = lg; c.fillRect(0, y0 - r, W, 2 * r);
+    G.flow(46, 2, u => [u * W, y0 + Math.sin(u * 30 + 1) * r * .62], .09, (x, y, i) => G.rbc(x, y + (i % 5 - 2) * 9, 15, i)); G.flow(Math.round(26 * (1 - .75 * f)) + 3, 4, u => [u * W, y0 + Math.cos(u * 21) * 78], .09, (x, y, i) => i % 3 ? G.dot(x, y, 6, '#ffd34a', 4) : G.ion(x, y, 'K', '#b07aff', 9));
+    for (const s of [-1, 1]) { const y = y0 + s * (r + 20); c.fillStyle = '#e8edf0'; c.fillRect(0, y - 21, W, 42); c.fillStyle = 'rgba(120,140,156,.55)'; for (let i = 0; i < 190; i++) { const x = (i * .61803 % 1) * W, v = (i * .75487 % 1) * 38 - 19, k = 1 + (v * s + 19) / 13; c.beginPath(); c.ellipse(x, y + v, 1.6 * k, 1.3 * k, i, 0, TAU); c.fill(); } for (let i = 0; i < 24; i++) { c.fillStyle = '#5c8fae'; c.beginPath(); c.roundRect(20 + i * 42, y - 21, 7, 42, 3); c.fill(); } c.fillStyle = s < 0 ? 'rgba(255,255,255,.6)' : 'rgba(20,40,56,.25)'; c.fillRect(0, y - 21, W, 4); }
+    G.flow(34, 6, u => { const s = u * 97 % 1 > .5 ? 1 : -1, k = Math.floor(u * 71 % 23); return [23 + k * 42 - u * 40, y0 + s * (84 + u * 170)]; }, .22, (x, y, i, u) => i % 3 ? G.dot(x, y, 6, '#ffd34a', 5, 1 - u * .6) : G.ion(x, y, 'K', '#b07aff', 9, 1 - u * .6));
+    if (G.lab) { G.text(120, y0, 'Blood', {fs: 18, w: 700, col: '#ffd0c8'}); G.text(880, 60, 'Rinsing fluid', {fs: 18, w: 700, col: '#d2f0ff'}); G.label(527, y0 + r + 20, 'Membrane: wastes, potassium, acid and water cross out', 500, 560, {}); G.title(p.title || 'Dialysis: blood runs past a membrane and the waste and extra fluid the kidneys cannot clear are drawn off'); }
+  });
+  T_('oxygen', (G, p) => { BG(G, '#1c1a22', '#08070a');
+    const f = G.k(.6, 5); G.art('lungs', 170, 200, 250, {tint: ['#4a5aa0', .4 * (1 - f)]}); G.sacs(620, 300, 270, {v: .55 + .45 * f, ox: .35 + .65 * f, rr: 16, amp: .05});
+    G.swarm(Math.round(8 + 34 * f), 3, 390, 90, 460, 420, (x, y) => G.ion(x, y, 'O₂', '#8fe0ff', 10), 9); G.flow(10, 7, u => [170 + u * 250, 60 + u * 130 + Math.sin(u * 8) * 12], .3, (x, y) => G.ion(x, y, 'O₂', '#8fe0ff', 10, f));
+    if (G.lab) { G.label(620 - 270 * .78 - 124, 300 - 270 * .42, 'Red cells turn bright as they load', 190, 420, {}); G.label(620, 300, 'Air sac', 890, 90, {}); G.title(p.title || 'Oxygen: more oxygen in the air sacs, so the red cells leave the lungs fully loaded'); }
+  });
+  T_('drain', (G, p) => { BG(G, '#161a1e', '#06080a');
+    const f = G.k(.8, 6), c = G.ctx, col = p.col || '#d8c25a'; G.skin(96, 300); tis(G, 0, 392, W, 208, '#9a5a52', 6); c.fillStyle = 'rgba(30,4,8,.35)'; c.fillRect(0, 392, W, 10);
+    const rx = 270 * (1 - .68 * f) + 16, ry = 96 * (1 - .78 * f) + 10, cy = 492; G.blobPath(470, cy, rx + 14, ry + 14, 5, .06); c.fillStyle = '#d99a8c'; c.fill(); G.blobPath(470, cy, rx, ry, 5, .06); const g = c.createRadialGradient(420, cy - 30, 8, 470, cy, rx); g.addColorStop(0, G.mix(col, '#ffffff', .45)); g.addColorStop(.7, col); g.addColorStop(1, G.mix(col, '#402008', .45)); c.fillStyle = g; c.fill(); c.save(); c.clip(); G.swarm(18, 5, 470 - rx, cy - ry, rx * 2, ry * 2, (x, y, i) => G.dot(x, y, 3 + i % 4, G.mix(col, i % 2 ? '#ffffff' : '#7a5020', .4), 0, .7)); c.restore();
+    const a = Math.atan2(cy - 20, -330), L = Math.hypot(330, cy - 20) * G.k(.2, 1.4); c.save(); c.translate(800, -8); c.rotate(a); c.fillStyle = 'rgba(40,0,0,.3)'; c.fillRect(0, 12, L, 7); const tg = c.createLinearGradient(0, -13, 0, 13); tg.addColorStop(0, '#ffffff'); tg.addColorStop(.4, 'rgba(226,240,248,.8)'); tg.addColorStop(1, '#8fa6b6'); c.fillStyle = tg; c.beginPath(); c.roundRect(0, -13, L, 26, 10); c.fill(); c.fillStyle = G.rgba(col, .85); c.fillRect(0, -6, L - 8, 12); c.fillStyle = '#4a5a66'; for (let i = 0; i < 4; i++) { c.beginPath(); c.ellipse(L - 18 - i * 22, i % 2 ? 7 : -7, 6, 3, 0, 0, TAU); c.fill(); } c.restore();
+    G.flow(16, 4, u => [470 + u * 330, cy - 20 - u * (cy - 12)], .28, (x, y) => G.dot(x, y, 5, G.mix(col, '#ffffff', .5), 0, .9));
+    if (G.lab) { G.label(470 - rx * .5, cy + 6, 'The collection empties', 150, 566, {}); G.text(120, 72, 'Skin', {fs: 16, w: 700, col: '#ffe0cc'}); G.title(p.title || 'A needle or tube drains the collection: pressure falls and the tissue recovers'); }
+  });
+  T_('acid', (G, p) => { BG(G, '#2a2016', '#0c0805');
+    const f = G.k(.8, 6), c = G.ctx, on = 1 - f; c.fillStyle = G.mix('#4a3a24', '#c8882a', on * .75); c.fillRect(700, 0, 300, H); tis(G, 0, 0, 740, H, '#d49a94', 9); G.cell(350, 310, 350, 250, {fill: '#dba6a0', edge: '#7a4a4a', org: 6, seed: 2, wob: .025, nx: -.28, mito: '#b8562e'});
+    // the acid-making canals open on the stomach side and are lined with pumps
+    for (let k = 0; k < 3; k++) { const y = 200 + k * 110; c.strokeStyle = '#8a4a4a'; c.lineWidth = 62; c.lineCap = 'round'; c.beginPath(); c.moveTo(780, y); c.bezierCurveTo(640, y + 6, 560, y - 22, 470, y + 8); c.stroke(); c.strokeStyle = G.mix('#4a3a24', '#c8882a', on * .75); c.lineWidth = 46; c.stroke(); for (let i = 0; i < 6; i++) for (const s of [-1, 1]) { const x = 490 + i * 36, u = clamp(f * 1.5 - (i + k * 2) * .06), yy = y + s * 26 + Math.sin(i) * 3; c.save(); c.translate(x, yy); c.fillStyle = G.mix('#ff8a3a', '#6a7a8a', u); c.strokeStyle = 'rgba(40,16,10,.6)'; c.lineWidth = 1.4; for (const q of [-5, 5]) { c.beginPath(); c.ellipse(q, 0, 6, 12, q * .03, 0, TAU); c.fill(); c.stroke(); } if (u > .7) G.mol(0, -s * 14, 8, '#40e0ff', i); c.restore(); } }
+    G.flow(Math.round(34 * on) + 2, 3, u => { const k = Math.floor(u * 57 % 3); return [500 + u * 480, 200 + k * 110 + Math.sin(u * 14 + k) * (8 + 60 * Math.max(0, u - .5))]; }, .16, (x, y) => G.ion(x, y, 'H⁺', '#ff6a5a', 10)); if (G.lab) { G.label(526, 226, 'Acid pumps switched off one by one', 330, 566, {}); G.text(880, 560, 'Stomach', {fs: 18, w: 700, col: '#ffe9b0'}); G.title(p.title || 'Proton pump inhibitor: switches off the acid pumps, so the ulcer or inflamed lining can heal and the clot stays put'); }
+  });
+  T_('immune', (G, p) => { BG(G, '#1c1620', '#07060a');
+    const f = G.k(.8, 6.5), c = G.ctx; G.cell(500, 410, 340, 178, {fill: G.mix('#a07078', '#d89a92', f), edge: '#6a3a4a', seed: 6, wob: .03});
+    const Y = (x, y, a, al, cap) => { c.save(); c.globalAlpha = al; c.translate(x, y); c.rotate(a); for (const [w, col] of [[11, '#7a5a12'], [7.5, '#ffd34a']]) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, -30); c.lineTo(0, -8); c.moveTo(0, -8); c.lineTo(-13, 11); c.moveTo(0, -8); c.lineTo(13, 11); c.stroke(); } for (const q of [-1, 1]) G.dot(q * 14, 14, 5.5, '#ff9a5a'); if (cap) G.mol(0, 24, 13, '#40e0ff', 0); c.restore(); };
+    for (let i = 0; i < 13; i++) { const a = -2.95 + i * .232, off = clamp(f * 1.6 - i * .05), x = 500 + Math.cos(a) * (358 + 110 * off), y = 410 + Math.sin(a) * (196 + 130 * off); Y(x + Math.sin(G.t + i) * 5 * off, y, a + Math.PI / 2 + off * Math.sin(i * 3) * 1.4, 1 - .78 * off, off > .25); }
+    for (let i = 0; i < 4; i++) { const s = i < 2 ? -1 : 1, u = clamp(f * 1.4 - i * .12), x = 500 + s * (330 + 40 * (i % 2)) + s * 190 * u, y = 190 + (i % 2) * 210 - 60 * u; G.wbc(x + Math.sin(G.t * .7 + i) * 6, y, 58, 1 - .55 * u); if (u < .6) for (let k = 0; k < 6; k++) G.dot(x - s * (62 + k * 9), y + 20 + Math.sin(k * 2 + G.t * 3) * 12, 4, '#ff7a4a', 5, 1 - u); }
+    if (G.lab) { G.label(500, 214 - 60 * f, f > .4 ? 'Antibodies let go and are cleared' : 'Antibodies on the body’s own cell', 500, 92, {}); G.title(p.title || 'Calming or clearing the immune attack: the harmful antibodies and immune cells are removed, blocked or turned down'); }
+  });
+  T_('reverse', (G, p) => { BG(G, '#16161c', '#06060a');
+    const f = G.k(.8, 6), c = G.ctx; G.cell(500, 640, 660, 250, {fill: '#c79a92', edge: '#7a4a4a', seed: 3, wob: .012, ny: .1}); G.flow(16, 2, u => [u * W, 110 + Math.sin(u * 22) * 50], .06, (x, y, i) => G.rbc(x, y, 18, i, '#c8242c', .75));
+    spots(G, 500, 640, 660, 250, 9, -2.42, .212, (i, x, y, a) => { const off = clamp(f * 1.9 - .1 - i * .09); G.recep(x, y, a, 1 - clamp(off * 3), '#8fa8e8', off < .08 ? '#ff6a5a' : null); if (off < .08) return; const px = x + Math.cos(a) * (30 + 190 * off) + 46 * off * Math.sin(i * 2 + G.t * .6), py = y + Math.sin(a) * (30 + 190 * off); c.save(); c.translate(px, py); c.rotate(i + G.t * .2); const cl = clamp(off * 3 - .5); c.globalAlpha = 1; G.mol(0, 0, 12, G.mix('#ff6a5a', '#8a96a4', cl)); if (cl > 0) { c.globalAlpha = cl; for (const [w, col] of [[17, '#0f6f86'], [11, '#48dcf4']]) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.arc(0, 0, 29 + 14 * (1 - cl), .5, TAU - .5); c.stroke(); } } c.restore(); });
+    if (G.lab) { G.label(500, 372, 'Receptor free again', 200, 300, {a: G.k(4, 5)}); G.title(p.title || ((p.n || 'The antidote') + ' binds or reverses the drug so its effect wears off')); }
+  });
+  T_('relax', (G, p) => { const nm = (p.drug || '') + ' ' + (p.n || '') + ' ' + (p.title || ''), kind = /bronch|albuterol|ipratrop|tiotrop|\bla[bm]a\b|airway/i.test(nm) ? 'air' : /baclofen|tizanidine|botulinum|dantrolene|cyclobenz|spastic|spasm(?! ease)|muscle relax/i.test(nm) ? 'mus' : /tamsulosin|ureter|stone/i.test(nm) ? 'ure' : 'ves'; BG(G, '#1a1418', '#08060a');
+    const f = G.k(1, 5.5), c = G.ctx;
+    if (kind === 'air') { tis(G, 0, 0, W, H, '#8a5a5c', 5); const rl = G.airway(500, 310, 236, 1 - f, {sw: .6 * (1 - f * .6), mu: .45}); G.flow(12, 3, u => [500 + Math.cos(u * 40) * rl * .5 * u, 310 + Math.sin(u * 40) * rl * .5 * u], .3, (x, y) => G.dot(x, y, 5, '#bfe8ff', 5, .8)); for (let i = 0; i < 10 * f; i++) G.mol(500 + Math.cos(i * .63) * 262, 310 + Math.sin(i * .63) * 262, 12, '#ffd34a', i); }
+    else if (kind === 'mus') { const sq = (1 - f) * (.7 + .3 * Math.sin(G.t * 9)), h = 150 + 60 * sq, L = 330 - 70 * sq; c.fillStyle = '#ece3cd'; c.beginPath(); c.moveTo(0, 290); c.quadraticCurveTo(500 - L, 296, 500 - L + 40, 230); c.lineTo(500 - L + 40, 390); c.quadraticCurveTo(500 - L, 322, 0, 328); c.fill(); c.beginPath(); c.moveTo(W, 290); c.quadraticCurveTo(500 + L, 296, 500 + L - 40, 230); c.lineTo(500 + L - 40, 390); c.quadraticCurveTo(500 + L, 322, W, 328); c.fill(); c.save(); c.beginPath(); c.moveTo(500 - L - 30, 309); c.bezierCurveTo(500 - L * .6, 309 - h * 1.35, 500 + L * .6, 309 - h * 1.35, 500 + L + 30, 309); c.bezierCurveTo(500 + L * .6, 309 + h * 1.35, 500 - L * .6, 309 + h * 1.35, 500 - L - 30, 309); c.save(); c.clip(); c.translate(500, 309); c.scale(L / 330, h / 150); c.translate(-500, -309); c.fillStyle = pat(c, 'muscle'); c.fillRect(0, 0, W, H); c.fillStyle = shadeV(c, 120, 500); c.fillRect(0, 0, W, H); c.restore(); c.restore(); c.strokeStyle = '#f2d98c'; c.lineWidth = 15; c.lineCap = 'round'; c.beginPath(); c.moveTo(500, 30); c.quadraticCurveTo(520, 110, 500, 175); c.stroke(); c.lineWidth = 7; for (const q of [-120, -50, 40, 120]) { c.beginPath(); c.moveTo(500, 170); c.quadraticCurveTo(500 + q * .5, 180, 500 + q, 236); c.stroke(); } G.flow(6, 3, u => [506, 30 + u * 160], .8, (x, y) => G.dot(x, y, 8, '#ff7a3a', 10, 1 - f * .9)); for (let i = 0; i < 8 * f; i++) G.mol(440 + i * 18, 110 + (i % 3) * 26, 12, '#40e0ff', i); if (G.lab) G.label(500 + 150, 270, f > .5 ? 'The muscle lets go' : 'Tight, overexcited muscle', 760, 540, {}); }
+    else if (kind === 'ure') { tis(G, 0, 0, W, H, '#c79a6a', 5); const r = 34 + 40 * f, sx = 220 + 560 * f; G.tube(0, W, 310, r, {wall: '#cf8a80', lum: '#e0c46a', wt: 46}); c.save(); c.translate(sx, 310); c.fillStyle = '#a8824a'; G.blobPath(0, 0, 50, 38, 3, .16); c.fill(); c.strokeStyle = '#5e4420'; c.lineWidth = 3; c.stroke(); for (let i = 0; i < 26; i++) G.dot(Math.cos(i * 2.4) * 8 * Math.sqrt(i), Math.sin(i * 2.4) * 6 * Math.sqrt(i), 5, i % 2 ? '#d8b878' : '#8a6430'); c.restore(); G.flow(16, 3, u => [u * W, 310 + Math.sin(u * 30) * r * .7], .12, (x, y) => G.dot(x, y, 5, '#fff0a0', 2)); if (G.lab) G.label(sx, 310, 'The stone moves on as the wall loosens', 500, 540, {}); }
+    else { tis(G, 0, 0, W, H, '#6a3a40', 6); G.artery(500, 318, 215, .95 - .85 * f, {cells: 18}); G.flow(14, 2, u => [500 + Math.cos(u * TAU) * 268, 318 + Math.sin(u * TAU) * 250], .05, (x, y, i) => G.mol(x, y, 12, '#ffd34a', i)); if (G.lab) G.label(500 + 170, 330, f > .5 ? 'The muscle ring lets go' : 'Tight muscle ring', 850, 540, {}); }
+    if (kind !== 'ure' && kind !== 'mus') G.bar(890, 90, 34, 190, kind === 'air' ? .2 + .65 * f : .85 - .45 * f, f > .5 ? '#5fe08a' : '#ffb04a', kind === 'air' ? 'Air flow' : 'Pressure');
+    if (G.lab) G.title(p.title || ((p.n || 'The drug') + ' relaxes the vessel or the muscle: pressure and spasm ease'));
+  });
+  T_('chemo', (G, p) => { BG(G, '#17151e', '#06060a');
+    const f = G.k(1, 7), c = G.ctx, H2 = i => { const x = Math.sin(i * 78.23) * 43758.5; return x - Math.floor(x); }; tis(G, 0, 0, W, H, '#c89a8a', 12); const pull = 1 - .55 * f; G.blobPath(520, 310, 340 * pull, 250 * pull, 3, .08); c.fillStyle = `rgba(110,50,80,${.75 - .5 * f})`; c.fill();
+    for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 46 * Math.sqrt(i), x = 520 + Math.cos(a) * r * 1.25 * pull, y = 310 + Math.sin(a) * r * .92 * pull, d = clamp(f * 1.7 - H2(i) * .7), R = 48 * (1 - .62 * d); if (d < .9) { c.save(); c.globalAlpha = 1 - .6 * d; G.cell(x, y, R, R * .92, {fill: G.mix('#8a5a9e', '#6a5a62', d), edge: '#3c1f48', wob: .16, seed: i, nr: .5, nuc: G.mix('#3a1a5a', '#2a2028', d)}); if (d > .35) for (let k = 0; k < 6; k++) G.dot(x + Math.cos(k * 1.05 + i) * R * 1.05, y + Math.sin(k * 1.05 + i) * R, 7, '#a88ab0', 0, .9); c.restore(); } }
+    if (p.ray) { c.save(); c.globalCompositeOperation = 'screen'; c.globalAlpha = .3 + .12 * Math.sin(G.t * 3); for (const [x0, y0] of [[1040, 40], [1040, 580], [420, -60]]) { const g = c.createLinearGradient(x0, y0, 520, 310); g.addColorStop(0, '#9fe8ff'); g.addColorStop(1, '#2a6a9a'); c.fillStyle = g; c.beginPath(); c.moveTo(x0 - 14, y0); c.lineTo(420, 240); c.lineTo(620, 380); c.lineTo(x0 + 14, y0); c.fill(); } c.restore(); }
+    else G.flow(18, 3, u => [1000 - u * 420, 90 + u * 190 + Math.sin(u * 9) * 26], .13, (x, y, i) => G.mol(x, y, 13, '#5fe0c0', i)); G.bar(40, 70, 34, 190, .92 - .75 * f, '#b06ad0', 'Tumor');
+    if (G.lab) { G.label(130, 500, 'Healthy cells', 170, 566, {}); G.title(p.title || (p.ray ? 'Rays break the DNA of cells that divide too fast: they stop dividing and die' : (p.n || 'The drug') + ': cells that divide too fast stop dividing and die')); }
+  });
   T_('insulin', (G, p) => { BG(G, '#151a22', '#06090d');
     const f = G.k(.8, 6); G.cell(560, 330, 330, 210, {fill: '#c89a8a', edge: '#7a4a3a', org: 8, seed: 5});
     for (let i = 0; i < 6; i++) { const a = -2.6 + i * .42, x = 560 + Math.cos(a) * 334, y = 330 + Math.sin(a) * 212; G.channel(x, y, {ang: a + Math.PI / 2, col: '#4aa8d8', open: clamp(f * 1.5 - i * .1)}); }
@@ -424,21 +532,6 @@
     G.swarm(Math.round(30 * (1 - f)) + 6, 4, 60, 380, 200, 180, (x, y) => G.dot(x, y, 7, '#ffffff', 6, .9)); G.swarm(Math.round(26 * f), 7, 400, 260, 300, 140, (x, y) => G.dot(x, y, 7, '#ffffff', 6, .9));
     G.swarm(Math.round(14 * f), 9, 420, 380, 260, 80, (x, y) => G.ion(x, y, 'K', '#b07aff', 9), 6);
     if (G.lab) { G.label(150, 470, 'Glucose in the blood', 260, 560, {}); G.label(700, 400, 'Glucose and potassium move into the cell', 760, 570, {}); G.title(p.title || 'Insulin opens the way for glucose into cells, switches off ketone making, and carries potassium in with it'); }
-  });
-  T_('surgery', (G, p) => { BG(G, '#141c20', '#05080a');
-    const f = G.k(.6, 6), c = G.ctx; tis(G, 0, 200, W, 400, '#c08878', 2);
-    c.fillStyle = '#3a0c12'; c.beginPath(); c.ellipse(500, 300, 260 * Math.min(1, f * 2), 26 * (1 - clamp(f * 2 - 1)), 0, 0, TAU); c.fill();
-    for (let i = 0; i < 8 * clamp(f * 2 - 1); i++) { c.strokeStyle = '#2a8acf'; c.lineWidth = 4; c.beginPath(); c.arc(300 + i * 56, 300, 18, Math.PI * .2, Math.PI * .8, true); c.stroke(); }
-    const sx = 240 + 520 * Math.min(1, f * 2); c.save(); c.translate(sx, 250); c.rotate(-.6); c.fillStyle = '#d8dde2'; c.fillRect(0, -6, 150, 12); c.beginPath(); c.moveTo(-40, 0); c.lineTo(0, -10); c.lineTo(0, 10); c.fill(); c.restore();
-    if (G.lab) G.title(p.title || (p.n ? p.n + ': the surgeon opens, removes or repairs the problem, then closes' : 'Surgery: open, remove or repair, then close'));
-  });
-  T_('scope', (G, p) => { BG(G, '#1a0c0e', '#060304');
-    const f = G.k(.8, 6), c = G.ctx; const g = c.createRadialGradient(500, 300, 20, 500, 300, 300); g.addColorStop(0, '#f0a0a0'); g.addColorStop(.6, '#b85058'); g.addColorStop(1, '#2a060a'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    G.cell(520, 330, 60, 44, {fill: '#5a0a12', edge: '#2a0408', nuc: false});
-    if (f < .5) G.flow(14, 2, u => [520 + Math.sin(u * 9) * 20, 330 + u * 160], .6, (x, y, i) => G.rbc(x, y, 9, i));
-    for (let i = 0; i < 3 * clamp(f * 2 - .6); i++) { c.fillStyle = '#c8d0d8'; c.save(); c.translate(490 + i * 30, 320); c.rotate(.3 * i); c.fillRect(-4, -26, 8, 40); c.restore(); }
-    c.fillStyle = '#d8dde2'; c.beginPath(); c.moveTo(1000, 600); c.lineTo(620 + 80 * (1 - f), 380); c.lineTo(640 + 80 * (1 - f), 360); c.lineTo(1000, 560); c.fill();
-    if (G.lab) G.title(p.title || 'Through the scope: the bleeding point is injected, clipped or burned, or the blockage removed, with no cut in the skin');
   });
   T_('splint', (G, p) => { BG(G, '#151a20', '#05080b');
     const f = G.k(.6, 5), c = G.ctx, on = clamp(f * 1.5), shell = () => { for (const s of [-1, 1]) { const y = s < 0 ? 104 : 512, dy = s * 60 * (1 - on); c.save(); c.globalAlpha = on; c.translate(0, dy); c.fillStyle = '#f7f4ec'; c.fillRect(60, s < 0 ? y + 24 : y, 880, 14); const g = c.createLinearGradient(0, y, 0, y + 38); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#c4ccd3'); c.fillStyle = g; c.beginPath(); c.roundRect(50, s < 0 ? y - 8 : y + 12, 900, 34, 10); c.fill(); c.strokeStyle = 'rgba(120,132,144,.55)'; c.lineWidth = 2; for (let x = 60; x < 936; x += 22) { c.beginPath(); c.moveTo(x, s < 0 ? y - 6 : y + 14); c.lineTo(x + 14, s < 0 ? y + 24 : y + 44); c.stroke(); } c.restore(); } };
@@ -498,66 +591,12 @@
     G.flow(14, 4, u => [u * 420, 300 + Math.cos(u * 20) * 50], .14, (x, y) => G.dot(x, y, 6, '#40e0ff', 8));
     if (G.lab) G.title(p.title || (p.lysis ? 'Clot-dissolving drug: plasmin cuts the fibrin and flow returns' : 'Anticoagulant: stops new fibrin forming, so the clot stops growing and the body slowly clears it'));
   });
-  T_('analgesia', (G, p) => { BG(G, '#131820', '#05070a');
-    const f = G.k(.8, 5); G.tube(40, 960, 300, 18, {wall: '#e8e0c8', lum: '#4a5a6a', wt: 4});
-    G.flow(6, 2, u => [40 + u * 920, 300], .3, (x, y) => G.dot(x, y, 10, '#ff6a3a', 12, x > 500 ? 1 - .85 * f : 1));
-    G.swarm(Math.round(16 * f), 4, 460, 250, 100, 100, (x, y) => G.dot(x, y, 6, '#7fe0a0', 6), 6);
-    G.bar(880, 90, 34, 160, .9 - .65 * f, '#ff6a3a', 'Pain');
-    if (G.lab) G.title(p.title || 'Pain relief: the drug quiets the pain signals on their way to the brain, so the patient can move and breathe');
-  });
   T_('electrolyte', (G, p) => { BG(G, '#141a20', '#05080b');
     const f = G.k(.8, 6), ion = p.ion || 'K'; G.cell(560, 340, 300, 200, {fill: '#c09090', edge: '#7a4a4a', org: 8});
     G.flow(14, 3, u => [40 + u * 220, 120 + u * 80], .14, (x, y) => G.ion(x, y, ion, ion === 'K' ? '#b07aff' : ion === 'Ca' ? '#e8e8e8' : ion === 'Mg' ? '#7fe0a0' : '#ffd34a', 9));
     G.swarm(Math.round(6 + 20 * f), 5, 360, 260, 400, 160, (x, y) => G.ion(x, y, ion, ion === 'K' ? '#b07aff' : ion === 'Ca' ? '#e8e8e8' : ion === 'Mg' ? '#7fe0a0' : '#ffd34a', 8), 6);
     G.bar(900, 120, 34, 200, (p.down ? .9 - .55 * f : .2 + .55 * f), '#5fe08a', ion);
     if (G.lab) G.title(p.title || (p.down ? 'The level is brought down: shifted into cells or removed from the body' : 'The missing mineral is replaced, slowly and with checks, back toward normal'));
-  });
-  T_('hormone', (G, p) => { BG(G, '#17161f', '#06060a');
-    const f = G.k(.8, 6); G.cell(600, 320, 260, 180, {fill: '#a0a8c8', edge: '#4a5a7a', org: 6});
-    G.flow(12, 5, u => [60 + u * 300, 200 + u * 80], .12, (x, y) => G.dot(x, y, 9, '#ffd34a', 10));
-    for (let i = 0; i < 7; i++) { const a = -2.8 + i * .5, x = 600 + Math.cos(a) * 264, y = 320 + Math.sin(a) * 184; G.dot(x, y, 10, i / 7 < f ? '#5fe08a' : '#4a5a6a', 6); }
-    if (G.lab) G.title(p.title || ((p.n || 'The hormone') + ': it binds the receptors again and the cells get their signal back'));
-  });
-  T_('block', (G, p) => { BG(G, '#17161f', '#06060a');
-    const f = G.k(.8, 6); G.cell(600, 320, 260, 180, {fill: '#c8a090', edge: '#7a4a3a', org: 6});
-    for (let i = 0; i < 7; i++) { const a = -2.8 + i * .5, x = 600 + Math.cos(a) * 264, y = 320 + Math.sin(a) * 184; G.dot(x, y, 10, '#ff7a3a', 6); if (i / 7 < f) G.dot(x - Math.cos(a) * 14, y - Math.sin(a) * 14, 9, '#40e0ff', 6); }
-    G.flow(Math.round(30 * (1 - f)) + 3, 3, u => [60 + u * 280, 120 + u * 140], .12, (x, y) => G.dot(x, y, 7, '#ffd34a', 6));
-    G.bar(900, 120, 34, 200, .9 - .6 * f, '#ff7a3a', 'Effect');
-    if (G.lab) G.title(p.title || ((p.n || 'The drug') + ' blocks the overactive signal at its receptor or source'));
-  });
-  T_('dialysis', (G, p) => { BG(G, '#121a22', '#05080c');
-    const f = G.k(.6, 6), c = G.ctx; G.tube(0, 420, 200, 34); G.tube(580, W, 200, 34);
-    c.fillStyle = '#cfd8e0'; c.fillRect(420, 120, 160, 360); c.fillStyle = '#e8f0f8'; for (let i = 0; i < 9; i++) c.fillRect(430 + i * 16, 130, 6, 340);
-    G.flow(24, 2, u => [u * W, 200 + Math.sin(u * 30) * 12], .14, (x, y, i) => G.rbc(x, y, 10, G.t + i));
-    G.flow(Math.round(20 * (1 - .7 * f)) + 2, 4, u => [u * 420, 200 + Math.cos(u * 20) * 14], .14, (x, y) => G.ion(x, y, 'K', '#b07aff', 7));
-    G.flow(16, 6, u => [500, 140 + u * 330], .2, (x, y) => G.dot(x + Math.sin(y) * 30, y, 5, '#ffd34a', 4, .9));
-    if (G.lab) { G.label(500, 300, 'Membrane: wastes, potassium, acid and water cross out', 500, 560, {}); G.title(p.title || 'Dialysis: blood runs past a membrane and the waste and extra fluid the kidneys cannot clear are drawn off'); }
-  });
-  T_('oxygen', (G, p) => { BG(G, '#121c24', '#05080c');
-    const f = G.k(.6, 5); for (let i = 0; i < 3; i++) G.cell(250 + i * 250, 250, 100, 90, {fill: '#1d3240', edge: '#d98c94', nuc: false, seed: i});
-    G.swarm(Math.round(10 + 30 * f), 3, 160, 180, 680, 140, (x, y) => G.dot(x, y, 6, '#9fe8ff', 6), 8);
-    G.tube(40, 960, 430, 40, {wall: '#b5555f', lum: '#3a1218', wt: 8});
-    G.flow(30, 3, u => [40 + u * 920, 430 + Math.sin(u * 40) * 14], .08, (x, y, i) => G.rbc(x, y, 12, G.t + i, G.mix('#5560c8', '#d0262e', clamp(f + (x - 40) / 1800))));
-    if (G.lab) G.title(p.title || 'Oxygen: more oxygen in the air sacs, so the red cells leave the lungs fully loaded');
-  });
-  T_('drain', (G, p) => { BG(G, '#161a1e', '#06080a');
-    const f = G.k(.8, 6), c = G.ctx; tis(G, 0, 0, W, H, '#b88a80', 6);
-    G.cell(480, 340, 200 * (1 - .75 * f) + 20, 120 * (1 - .75 * f) + 14, {fill: p.col || '#c8b040', edge: '#6a5a20', nuc: false, wob: .12});
-    c.strokeStyle = '#e8f0f8'; c.lineWidth = 10; c.beginPath(); c.moveTo(980, 40); c.lineTo(520, 320); c.stroke();
-    G.flow(14, 4, u => [520 + u * 460, 320 - u * 280], .25, (x, y) => G.dot(x, y, 6, p.col || '#e0c040', 4));
-    if (G.lab) G.title(p.title || 'A needle or tube drains the collection: pressure falls and the tissue recovers');
-  });
-  T_('acid', (G, p) => { BG(G, '#16161c', '#06060a');
-    const f = G.k(.8, 6); G.cell(400, 320, 260, 200, {fill: '#d0a0a0', edge: '#7a4a4a', org: 6});
-    for (let i = 0; i < 6; i++) { const y = 200 + i * 48; G.channel(660, y, {col: i / 6 < f ? '#4a5a6a' : '#ff7a3a', open: 1 - f, ang: Math.PI / 2}); }
-    G.flow(Math.round(26 * (1 - f)) + 2, 3, u => [680 + u * 300, 220 + (u * 13 % 1) * 200], .12, (x, y) => G.ion(x, y, 'H⁺', '#ff6a5a', 9));
-    if (G.lab) G.title(p.title || 'Proton pump inhibitor: switches off the acid pumps, so the ulcer or inflamed lining can heal and the clot stays put');
-  });
-  T_('immune', (G, p) => { BG(G, '#18161e', '#06060a');
-    const f = G.k(.8, 6); G.cell(500, 380, 160, 110, {fill: G.mix('#806070', '#c89090', f), edge: '#6a3a4a'});
-    const Y = (x, y, a, col, al) => { const c = G.ctx; c.save(); c.globalAlpha = al; c.translate(x, y); c.rotate(a); c.strokeStyle = col; c.lineWidth = 4; c.beginPath(); c.moveTo(0, 12); c.lineTo(0, 0); c.lineTo(-8, -10); c.moveTo(0, 0); c.lineTo(8, -10); c.stroke(); c.restore(); };
-    for (let i = 0; i < 22; i++) Y(360 + (i * 47 % 300), 300 + Math.sin(i) * 40 - 200 * clamp(f * 1.4 - i * .02), i, '#ffd34a', 1 - clamp(f * 1.4 - i * .02));
-    if (G.lab) G.title(p.title || 'Calming or clearing the immune attack: the harmful antibodies and immune cells are removed, blocked or turned down');
   });
   T_('rehab', (G, p) => { BG(G, '#141c20', '#05080a');
     const f = G.k(.5, 8), c = G.ctx, a = .5 - .5 * Math.cos(G.t * .9), bend = (.25 + .75 * f) * a; const Kx = 520, Ky = 390;
@@ -572,18 +611,6 @@
     window.CaseWalk && window.CaseWalk.monitor(G, 520, 80, 440, 320, p.v || {hr: 90, rr: 16, spo2: 97, bp: '120/75'});
     stack(G, (p.items || ['Airway', 'Breathing', 'Circulation', 'Labs drawn']).slice(0, 5).map(t => '✓ ' + t), 436, 17, 88, 588, 12).forEach((b, i) => { const a = G.k(.3 + i * .6, .8 + i * .6), c = G.ctx; c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(20,40,52,.9)'; c.beginPath(); c.roundRect ? c.roundRect(30, b.y, 466, b.bh, 10) : c.rect(30, b.y, 466, b.bh); c.fill(); c.restore(); drawLines(G, b.lines, 46, b.ty, 436, b.fs, '#bff0cf', a, b.n); });
     if (G.lab) G.title(p.title || 'First: secure the basics, monitor closely and confirm the diagnosis');
-  });
-  T_('reverse', (G, p) => { BG(G, '#16161c', '#06060a');
-    const f = G.k(.8, 5); G.swarm(20, 3, 160, 180, 680, 240, (x, y, i) => { const bound = i / 20 < f; G.dot(x, y, 9, bound ? '#5a6a7a' : '#ff6a5a', 6); if (bound) G.dot(x + 10, y, 7, '#40e0ff', 6); }, 8);
-    if (G.lab) G.title(p.title || ((p.n || 'The antidote') + ' binds or reverses the drug so its effect wears off'));
-  });
-  T_('relax', (G, p) => { BG(G, '#1a1418', '#08060a');
-    const f = G.k(1, 5), r = 75 + 45 * f, c = G.ctx; c.save(); c.translate(500, 320);
-    for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; c.save(); c.rotate(a); c.fillStyle = G.mix('#d04050', '#b0606a', f); c.beginPath(); c.ellipse(r + 26, 0, 22, 9, 0, 0, TAU); c.fill(); c.restore(); }
-    c.fillStyle = '#e8c0b8'; c.beginPath(); c.arc(0, 0, r + 8, 0, TAU); c.fill(); c.fillStyle = '#3a0c14'; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill(); c.restore();
-    G.swarm(14, 5, 380, 200, 240, 240, (x, y, i) => { if (Math.hypot(x - 500, y - 320) < r - 14) G.rbc(x, y, 14, G.t + i); }, 8);
-    G.bar(860, 120, 36, 200, .85 - .45 * f, f > .5 ? '#5fe08a' : '#ffb04a', 'BP');
-    if (G.lab) G.title(p.title || ((p.n || 'The drug') + ' relaxes the vessel or the muscle: pressure and spasm ease'));
   });
   // a drug that does harm is stopped: it leaves the blood and lets go of the cells
   T_('stop', (G, p) => { BG(G, '#17181f', '#06060a');
@@ -615,15 +642,6 @@
     if (G.lab) { G.text(x, 520, t.toFixed(1) + ' °C', {fs: 24, w: 800, col: '#fff'}); G.label(400, 224, 'Skin', 180, 180, {}); G.title(p.title || (cool ? 'Cooling: heat leaves through the skin while its vessels are open, and the core comes down' : 'Warming: heat goes in through the skin, and the core comes back up slowly')); }
   });
   // drugs and rays against cells that divide too fast
-  T_('chemo', (G, p) => { BG(G, '#17151e', '#06060a');
-    const f = G.k(1, 7), H2 = i => { const x = Math.sin(i * 78.23) * 43758.5; return x - Math.floor(x); };
-    for (let i = 0; i < 15; i++) { const a = i * 2.4, r = 30 + 42 * Math.sqrt(i), x = 470 + Math.cos(a) * r * 1.25, y = 320 + Math.sin(a) * r, d = clamp(f * 1.7 - H2(i) * .7), R = 44 * (1 - .75 * d); if (d < .98) { G.ctx.save(); G.ctx.globalAlpha = 1 - .8 * d; G.cell(x, y, R, R * .92, {fill: G.mix('#7a4a86', '#5a4a52', d), edge: '#3c1f48', wob: .14, seed: i}); G.ctx.restore(); } }
-    for (let i = 0; i < 5; i++) G.cell(110 + i * 24, 480 - i * 74, 48, 42, {fill: '#c89a8a', edge: '#7a4a3a', seed: 40 + i});
-    if (p.ray) { const c = G.ctx; c.save(); c.globalAlpha = .2 + .12 * Math.sin(G.t * 3); c.fillStyle = '#8fe0ff'; for (const [x0, y0] of [[980, 60], [980, 560], [420, 20]]) { c.beginPath(); c.moveTo(x0 - 14, y0); c.lineTo(400, 250); c.lineTo(540, 390); c.lineTo(x0 + 14, y0); c.fill(); } c.restore(); }
-    else G.flow(18, 3, u => [980 - u * 420, 110 + u * 190 + Math.sin(u * 9) * 20], .13, (x, y) => G.dot(x, y, 8, '#5fe0c0', 8));
-    G.bar(900, 330, 34, 180, .92 - .8 * f, '#b06ad0', 'Tumor');
-    if (G.lab) { G.label(158, 406, 'Healthy cells', 170, 170, {}); G.title(p.title || (p.ray ? 'Rays break the DNA of cells that divide too fast: they stop dividing and die' : (p.n || 'The drug') + ': cells that divide too fast stop dividing and die')); }
-  });
   // what the blood needs to clot: a fibrin net holds the plug in the hole
   T_('factor', (G, p) => { BG(G, '#1a1216', '#07050a');
     const f = G.k(.8, 7), c = G.ctx; tis(G, 0, 0, W, 170, '#b88070', 3); G.tube(0, W, 330, 150, {wall: '#b5555f', lum: '#4a141a', wt: 16}); c.fillStyle = '#4a141a'; c.fillRect(440, 150, 120, 44);
@@ -686,11 +704,15 @@
   });
   // what happens afterward when there are no bedside numbers: healing over days and weeks
   A.heal = (G, p) => { BG(G, '#121c18', '#05080a');
-    const f = G.k(.3, 7), stages = p.stages || ['Day 1', 'Week 1', 'Week 3', 'Week 6', 'Month 3'];
-    const c = G.ctx; c.strokeStyle = '#3a5566'; c.lineWidth = 4; c.beginPath(); c.moveTo(80, 420); c.lineTo(920, 420); c.stroke();
-    stages.forEach((s, i) => { const x = 80 + i * 840 / (stages.length - 1), on = f >= i / (stages.length - 1) - .01; G.dot(x, 420, 12, on ? '#5fe08a' : '#3a4a58', on ? 10 : 0); G.text(x, 460, s, {fs: 15, col: on ? '#cfe' : '#789'}); });
-    G.bar(470, 120, 60, 240, .15 + .8 * f, '#5fe08a', p.what || 'Healing');
-    if (G.lab) G.title(p.title || 'Afterward: healing over the following weeks, and what to watch for');
+    const f = G.k(.3, 7), stages = p.stages || ['Day 1', 'Week 1', 'Week 3', 'Week 6', 'Month 3'], c = G.ctx, main = (p.where || []).map(n => ORGART[n]).find(Boolean), x0 = main ? 400 : 60, w = 960 - x0;
+    if (main) { G.glow(200, 240, 210, G.mix('#ff5a3a', '#5fe08a', f), .35); G.art(main, 200, 240, {spine: 130, femur: 100, thyroid: 130, kidney: 190, adrenal: 190, testis: 190, uterus: 220}[main] || 290, {tint: [['#3a1420', .5 * (1 - f)], ['#ff4a3a', .18 * (1 - f) * (.6 + .4 * Math.sin(G.t * 3))]]}); }
+    // under the lens: the gap fills with new vessels and young cells until the tissue is whole
+    c.save(); c.beginPath(); c.roundRect(x0, 56, w, 380, 26); c.clip(); tis(G, x0, 56, w, 380, '#cf948a', 14); const gap = (w * .36) * (1 - clamp(f * 1.08)), mx = x0 + w / 2; const edge = (s, d) => { for (let i = 0; i <= 24; i++) { const y = 56 + i * 380 / 24; c.lineTo(mx + s * (gap * (1 - .35 * i / 24) + d + 9 * Math.sin(i * 1.7 + s)), y); } };
+    if (gap > 6) { c.beginPath(); edge(-1, 0); for (let i = 24; i >= 0; i--) c.lineTo(mx + gap * (1 - .35 * i / 24) + 9 * Math.sin(i * 1.7 + 1), 56 + i * 380 / 24); c.closePath(); const g = c.createLinearGradient(0, 56, 0, 436); g.addColorStop(0, '#5c0f16'); g.addColorStop(1, '#8f2a30'); c.fillStyle = g; c.fill(); c.save(); c.clip(); for (let i = 0; i < 60; i++) { c.strokeStyle = i % 2 ? 'rgba(250,226,190,.4)' : 'rgba(240,180,170,.35)'; c.lineWidth = 2; c.beginPath(); const y = 60 + i * 6.4; c.moveTo(mx - gap - 20, y); c.bezierCurveTo(mx - gap * .3, y + 18 * Math.sin(i), mx + gap * .3, y - 18 * Math.cos(i), mx + gap + 20, y + 8); c.stroke(); } for (let i = 0; i < 9; i++) { const x = mx - gap + 2 * gap * (i + .5) / 9, h = 340 * clamp(f * 2.2); c.strokeStyle = '#e0414a'; c.lineWidth = 7; c.beginPath(); c.moveTo(x, 440); c.bezierCurveTo(x + 16, 440 - h * .4, x - 16, 440 - h * .7, x + 5, 440 - h); c.stroke(); } G.swarm(Math.round(12 * (1 - f)), 6, mx - gap, 90, gap * 2, 320, (x, y) => G.wbc(x, y, 17)); G.swarm(9, 3, mx - gap, 90, gap * 2, 320, (x, y, i) => G.cell(x, y, 34, 12, {fill: '#e8b49a', edge: '#8a4a3a', seed: i})); c.restore(); }
+    c.restore(); c.strokeStyle = 'rgba(200,226,214,.4)'; c.lineWidth = 2; c.beginPath(); c.roundRect(x0, 56, w, 380, 26); c.stroke();
+    c.strokeStyle = '#3a5566'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(80, 500); c.lineTo(920, 500); c.stroke(); c.strokeStyle = '#5fe08a'; c.beginPath(); c.moveTo(80, 500); c.lineTo(80 + 840 * f, 500); c.stroke();
+    stages.forEach((s, i) => { const x = 80 + i * 840 / (stages.length - 1), on = f >= i / (stages.length - 1) - .01; G.dot(x, 500, 13, on ? '#5fe08a' : '#3a4a58', on ? 10 : 0); G.text(x, 542, s, {fs: 17, col: on ? '#cfe' : '#9ab'}); });
+    if (G.lab) { G.label(mx, 250, f < .92 ? 'New vessels and young cells fill the gap' : 'Whole again', mx, 400, {}); G.title(p.title || 'Afterward: healing over the following weeks, and what to watch for'); }
   };
 
   // ---------------------------------------------------------------- picking the right animation from the words
@@ -812,6 +834,9 @@
     if (k === 'fixation') p.kind = /arthroplast|replacement|hemiarthro/i.test(t.n) ? 'replace' : /fusion/i.test(t.n) ? 'fusion' : /nail|intramedullary|cephalomedullary|\bim\b/i.test(t.n) ? 'nail' : /pinning|k.?wire|\bpins?\b/i.test(t.n) ? 'wire' : /screw/i.test(t.n) && !/plate/i.test(t.n) ? 'screw' : 'plate';
     if (k === 'splint' && ctx.mt && !/fracture|dislocate/.test(ctx.mt)) p.soft = 1;
     if (k === 'reduce') p.joint = ctx.mt === 'dislocate' && !/realign/i.test(t.n) || /socket|counter-pull|on the finger|jaw|palm down|relocat/i.test(t.n) ? 1 : 0;
+    if (/rasburicase/i.test(t.n)) p.title = 'Rasburicase breaks uric acid down into a form that dissolves and leaves with the urine';
+    if (k === 'relax' && /bronch|albuterol|ipratrop|tiotrop/i.test(t.n)) p.title = short(t.n, 60) + ': the muscle round the airways lets go and air gets out again';
+    if (k === 'surgery') p.organ = [...whereOf(t.n), ...(ctx.org || [])].find(n => ORGART[n]);
     if (k === 'scope' || k === 'surgery' || k === 'fixation') p.title = short(t.n, 60) + ': ' + (k === 'scope' ? 'treated through the scope' : k === 'fixation' ? 'the pieces are held in place with metal' : 'the problem is removed or repaired');
     return {t: short(t.n, 70), lv: k === 'assess' && !/^(stop|hold|avoid|patient education|education)\b/i.test(t.n.trim()) ? 'Checks and tests' : 'Treatment', anim: key in A || (window.CaseWalk && key in window.CaseWalk.anims) ? key : 'tx_generic', p, d: esc(t.why || ''), tx: true, sy: {k: 'tx', i, tx: t.k}};
   }
@@ -895,7 +920,7 @@
       const S = []; const a = (n, k, col, lo, hi, unit = '') => { if (v[k] == null) return; const b = after[k] ?? (k === 'hr' ? 84 : k === 'sbp' ? 118 : k === 'rr' ? 16 : k === 'spo2' ? 97 : v[k]); if (Math.abs(b - v[k]) < 1) return; S.push({n, a: v[k], b, col, lo, hi, unit}); };
       a('HR', 'hr', '#5fe08a', 30, 180); a('SBP', 'sbp', '#ff9ab0', 40, 200); a('RR', 'rr', '#ffe066', 0, 50); a('SpO₂', 'spo2', '#5fd0ff', 60, 100, '%');
       steps.push({t: 'What to watch afterward', lv: 'Afterward', anim: S.length ? 'trend' : 'heal', p: {series: S, marks: (c.tx || []).slice(0, 3).map((t, i) => ({at: (i + 1) / 4, n: short(t.n, 150)})), xlab: 'Hours after treatment starts'}, d: esc(c.watch || ''), tip: c.pearl ? '🩺 ' + esc(c.pearl) : '', sy: {k: 'after'}});
-    } else steps.push({t: 'Afterward', lv: 'Afterward', anim: 'heal', p: {what: c.heal ? 'Healing' : 'Function', stages: c.stages}, d: esc(c.watch || (c.comp?.length ? 'Watch for: ' + c.comp.slice(0, 3).join('; ') + '.' : '')), tip: c.pearl ? '🩺 ' + esc(c.pearl) : '', sy: {k: 'after'}});
+    } else steps.push({t: 'Afterward', lv: 'Afterward', anim: 'heal', p: {what: c.heal ? 'Healing' : 'Function', stages: c.stages, where: c.where || whereOf(c.title + ' ' + c.mech)}, d: esc(c.watch || (c.comp?.length ? 'Watch for: ' + c.comp.slice(0, 3).join('; ') + '.' : '')), tip: c.pearl ? '🩺 ' + esc(c.pearl) : '', sy: {k: 'after'}});
     if (cfg.tune) try { cfg.tune(steps, c, raw); } catch (e) { console.warn('walkgen tune', e); }   // a simulator can swap in its own pictures
     if (window.StepScan) try { window.StepScan.fit(cfg.sim, steps, raw, cfg.pics && cfg.pics(raw)); } catch (e) { console.warn('step scans', e); }   // the right scan for this problem
     // every step says which part of the 3D model it moves to
