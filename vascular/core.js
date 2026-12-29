@@ -59,7 +59,9 @@ attribute vec3 aC; attribute float aD, aF, aG, aK, aH; varying vec3 vW; varying 
 float ph = fract(uT*uHR/60.0 - aD/uPWV); float pw = pwave(ph);
 float sc = aG * (1.0 + aK*uAmp*uPP*aF*0.075*pw);
 sc *= 1.0 + aH*0.45; vH = aH; vD = aD;
-transformed = aC + (transformed - aC)*sc; vF = aF;`)
+transformed = aC + (transformed - aC)*sc; vF = aF;
+#define R3D_RAD length( transformed - aC )
+`)
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying float vF, vH, vD; uniform float uDim, uT;' + NOISE)
       .replace('#include <color_fragment>', `#include <color_fragment>
