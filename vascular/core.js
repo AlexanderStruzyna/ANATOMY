@@ -547,17 +547,17 @@ export function addDevice(id, spec) {
       if (pts.length < 2) continue;
       const r = it.r || 0.07, mt = it.mat || 'dev', wide = r > 0.17 && /^dev[BR]$/.test(mt);
       if (it.link || !/^dev/.test(mt)) { m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), Math.max(40, pts.length * 8), r, 16, false), it.link ? MAT.sewn : MAT[mt]); }      // a vein, or a vessel joined by the surgeon
-      else m = STENT.line(pts, r, {color:{dev:0xdfe8ec, devB:0x6ea6d4, devR:0xd66a58, devY:0xe0b45a}[mt], wire:wide ? (mt === 'devB' ? 0x4a0710 : 0x9c0e0c) : 0, drain:mt === 'devB', tip:!!it.tip && !wide});
+      else m = STENT.line(pts, r, {color:{dev:0xdfe8ec, devB:0x6ea6d4, devR:0xd66a58, devY:0xe0b45a}[mt], wire:wide ? (mt === 'devB' ? 0x4a0710 : 0x9c0e0c) : 0, drain:mt === 'devB', tip:!!it.tip && !wide}); m.userData.line = {pts, r, c:mt};
       if (it.tipMat) { const tp = new THREE.Mesh(new THREE.SphereGeometry(r * 4.2, 24, 18), STENT.film(0xe8d9b8, {lo:0.34})); tp.position.copy(pts.at(-1)); tp.renderOrder = 5; g.add(tp); }      // the little balloon of a lung artery catheter
     } else if (it.balloon) {
       const [k, u0, u1] = it.balloon, pts = []; for (let i = 0; i <= 16; i++) pts.push(vPoint(k, mix(u0, u1, i / 16)));      // it lies along the vessel
-      m = STENT.balloon(pts, vRadius(k, (u0 + u1) / 2) * (it.fill || 0.85), it.pulse); if (it.pulse) m.userData.beat = m.userData.k; g.add(STENT.line(pts, 0.07, {color:0xcfd8dc, blunt:1}));
+      m = STENT.balloon(pts, vRadius(k, (u0 + u1) / 2) * (it.fill || 0.85), it.pulse); m.userData.line = {pts, r:vRadius(k, (u0 + u1) / 2) * (it.fill || 0.85), c:'balloon'}; if (it.pulse) m.userData.beat = m.userData.k; g.add(STENT.line(pts, 0.07, {color:0xcfd8dc, blunt:1}));
     } else if (it.stent || it.graft) {
       const [k, u0, u1] = it.stent || it.graft; const ob = S.vk[k]; const pts = []; for (let i = Math.round(u0 * (ob.n - 1)); i <= Math.round(u1 * (ob.n - 1)); i++) pts.push(new THREE.Vector3(ob.P[i * 3], ob.P[i * 3 + 1], ob.P[i * 3 + 2]));
       if (pts.length < 2) continue;
       const fit = it.graft ? 0.95 : 0.97, a0 = Math.round(u0 * (ob.n - 1)), a1 = Math.round(u1 * (ob.n - 1)), wide = ob.R[a0], keep = !!it.graft && /^(desc|asc|arch|cia|iia|pop)/.test(k);      // inside an aneurysm a stent graft keeps the width of the healthy vessel
-      m = STENT.tube(pts, it.r ? it.r * fit : keep ? wide * fit : t => ob.R[Math.round(a0 + (a1 - a0) * t)] * fit, !!it.graft);
-      if (it.legs) for (const [lk, la, lb] of it.legs) { const o2 = S.vk[lk]; const lp = []; for (let i = Math.round(la * (o2.n - 1)); i <= Math.round(lb * (o2.n - 1)); i++) lp.push(new THREE.Vector3(o2.P[i * 3], o2.P[i * 3 + 1], o2.P[i * 3 + 2])); if (lp.length > 1) g.add(STENT.tube(lp, o2.R[0] * 0.9, true)); }
+      m = STENT.tube(pts, it.r ? it.r * fit : keep ? wide * fit : t => ob.R[Math.round(a0 + (a1 - a0) * t)] * fit, !!it.graft); m.userData.tube = {k, u0, u1, graft:!!it.graft, r:it.r ? it.r * fit : keep ? wide * fit : 0};
+      if (it.legs) for (const [lk, la, lb] of it.legs) { const o2 = S.vk[lk]; const lp = []; for (let i = Math.round(la * (o2.n - 1)); i <= Math.round(lb * (o2.n - 1)); i++) lp.push(new THREE.Vector3(o2.P[i * 3], o2.P[i * 3 + 1], o2.P[i * 3 + 2])); if (lp.length > 1) { const t = STENT.tube(lp, o2.R[0] * 0.9, true); t.userData.tube = {k:lk, u0:la, u1:lb, graft:true, r:o2.R[0] * 0.9}; g.add(t); } }
     } else if (it.filter) {   // IVC filter: a cone of struts
       const [k, u] = it.filter; const ob = S.vk[k], i = Math.round(u * (ob.n - 1)); const c = new THREE.Vector3(ob.P[i * 3], ob.P[i * 3 + 1], ob.P[i * 3 + 2]), t = ob.T[i], r = ob.R[i] * 0.95;
       const gg = new THREE.Group();

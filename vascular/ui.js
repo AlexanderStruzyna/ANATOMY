@@ -498,10 +498,10 @@ for (const p of $$('.pop')) {
   rz.addEventListener('pointermove', e => { if (!r0) return; p.dataset.moved = 1; p.style.width = Math.max(240, r0[2] + e.clientX - r0[0]) + 'px'; p.style.maxHeight = 'none'; p.style.height = Math.max(160, r0[3] + e.clientY - r0[1]) + 'px'; });
   rz.addEventListener('pointerup', () => { r0 = null; });
 }
-function openXsec(k, u) {
+function openXsec(k, u, lesion) {
   const eb = popup('popX', 'Cross-section: ' + shortName(S.vk[k].name));
-  eb.innerHTML = '<div class="xs"><canvas></canvas></div><p class="small">Arteries hold pressure with a thick muscular media; veins have thin walls and valves and hold most of the blood volume (about 65%).</p>';
-  requestAnimationFrame(() => drawXsec(eb.querySelector('canvas'), k, u));
+  eb.innerHTML = `<div class="xs"><canvas role="img" aria-label="Slice through ${esc(S.vk[k].name)}, with its layers numbered as in the list below"></canvas></div><p class="small xh"></p><ol class="xl"></ol><p class="small">A slice as under the microscope, seen from below like a CT slice, with the wall enlarged in the circle. Arteries hold pressure with a thick muscle coat; veins have thin walls and valves and hold about 65% of the blood.</p>`;
+  requestAnimationFrame(() => drawXsec(eb.querySelector('canvas'), k, u, {lesion, head: eb.querySelector('.xh'), list: eb.querySelector('.xl')}));
 }
 
 // ---------------- bedside monitor ----------------
@@ -671,7 +671,7 @@ function renderCase() {
   const row = h('div', {class:'bar'});
   row.appendChild(toolBtn('🎯 Isolate the problem', null, () => { C.setHighlight(c.hl); if (!UI.focusProblem()) goView(c.view); }));
   row.appendChild(toolBtn('👁 Whole body', null, () => { unfocus(true); goView(c.view); C.setHighlight(c.hl); }));
-  row.appendChild(toolBtn('🔍 Cross-section of the lesion', null, () => { const l = (c.les || []).find(l => l.t !== 'bleed' && l.t !== 'rev'); if (l) openXsec(l.v, l.u); }));
+  row.appendChild(toolBtn('🔍 Cross-section of the lesion', null, () => { const l = (c.les || []).find(l => l.t !== 'bleed' && l.t !== 'rev'); if (l) openXsec(l.v, l.u, true); }));
   row.appendChild(toolBtn('✋ Examine pulses', null, () => selTab('pulse')));
   row.appendChild(toolBtn('🎯 Treat this patient', null, () => { selTab('chal'); document.dispatchEvent(new CustomEvent(c.tx ? 'treatgo' : 'treatcase', {detail:c.id})); }));
   el.appendChild(row);

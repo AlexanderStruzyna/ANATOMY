@@ -11,8 +11,8 @@ const bell = (x, L) => Math.abs(x) < L ? 0.5 + 0.5 * Math.cos(Math.PI * x / L) :
 const HOW = {sten: 'plaque', occl: 'embolus', clot: 'red', aneur: 'dil', dissect: 'flap', compress: 'press', comp: 'soft', spasm: 'spasm'};
 // what is opened, and what lies in it: 1 plaque, 2 scar (smooth pale lining), 3 inflamed wall, 4 layered clot against the wall, 5 blood inside the wall, 6 chalk, 7 old closed artery
 const IN = {plaque: 1, ulcer: 1, web: 2, shelf: 2, beads: 2, scar: 2, wall: 3, aaa: 4, popa: 4, imh: 5, calc: 6, cto: 7, pau: 5, flap: 0, embolus: 0, red: 0, white: 0, septic: 0, chol: 0, bare: 0, tear: 0};
-const CAST = {embolus: 1, red: 2, white: 3, septic: 4, chol: 5, tear: 1};
-const SAC = {berry: 1, sac: 1}, STEN = {plaque: 1, ulcer: 1, calc: 1, scar: 1, wall: 1, web: 1, embolus: 1};
+export const CAST = {embolus: 1, red: 2, white: 3, septic: 4, chol: 5, tear: 1};
+export const SAC = {berry: 1, sac: 1}; const STEN = {plaque: 1, ulcer: 1, calc: 1, scar: 1, wall: 1, web: 1, embolus: 1};
 // a lesion that does not say how it looks: aneurysms by their place, clots by the kind of vessel
 const usual = (l, ob) => l.t === 'aneur' ? (ob.kind !== 'a' ? 'dil' : /^(desc|cia|iia)/.test(ob.k) ? 'aaa' : /^(asc|arch)/.test(ob.k) ? 'bare' : /^(pop|sub|ax)/.test(ob.k) ? 'popa' : /^(acom|pcom|mca|aca|ica|basilar|pca|pica|vert|sca|aica)/.test(ob.k) ? 'berry' : 'sac') : l.t === 'clot' && ob.kind === 'a' ? 'embolus' : HOW[l.t];
 const num = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return (h % 9973) / 9973; };
@@ -84,7 +84,7 @@ export function reach(o, h) {
 }
 // a point of the inner surface in the direction h, across the vessel: [along N, along B]
 const LP = [0, 0];
-function inner(o, h) {
+export function inner(o, h) {
   const m = ease(o.amt * 12), c = Math.cos(h), s = Math.sin(h), a = Math.max(0.1 * o.R, reach(o, h) - o.t); let k = o.lr;
   if (m > 0) { const v = o.w / Math.max(0.15, o.R), g = o.code === 1 || o.code === 4 || o.code === 7 ? 0.1 : o.code === 3 || o.code === 5 ? 0.04 : 0.012; k *= 1 + g * o.amt * (0.8 * Math.sin(2 * h + 3.1 * v + o.f) + 0.6 * Math.sin(3 * h - 4.3 * v + 1.7) + 0.5 * Math.sin(5 * h + 6.1 * v + 2 * o.f) + 0.3 * Math.sin(8 * h - 9 * v)); }
   LP[0] = mix(a * c, o.lx + k * c, m); LP[1] = mix(a * s, o.ly + k * s, m);
@@ -265,7 +265,7 @@ export function seam(A, n, s) { const N = A.g.attributes.normal; for (let i = 0;
 
 // ---- the torn lining of a dissection: a sheet that winds down the vessel, with the tear where the blood got in ----
 const FK = 16;
-function flapAt(X, c, q, v, o) {                          // the sheet at the way of ring q, v from 0 to 1 across it: point and push
+export function flapAt(X, c, q, v, o) {                          // the sheet at the way of ring q, v from 0 to 1 across it: point and push
   const d = q.w - c.w, g = flat(d, c.L, 3 * c.R), ph = c.a + 0.085 * d / Math.max(0.6, c.R) * 1.1, be = 1.72 * Math.pow(g, 0.7), a = ph - be, b = ph + be, A = inner(q, a), x0 = A[0], y0 = A[1], B = inner(q, b), x1 = B[0], y1 = B[1], z = d / c.R, s = 4 * v * (1 - v), r = q.lr, bu = g * r * (0.2 + 0.1 * Math.sin(z * 0.9 + c.f * 5) + 0.05 * Math.sin(z * 2.3)) * s;
   const wob = g * r * 0.05 * Math.sin(v * 9 + z * 1.4) * s; o[0] = mix(x0, x1, v) + Math.cos(ph) * (bu + wob); o[1] = mix(y0, y1, v) + Math.sin(ph) * (bu + wob); o[2] = Math.cos(ph) * 0.13 * r * s * g; o[3] = Math.sin(ph) * 0.13 * r * s * g; o[4] = ph; o[5] = g; return o;
 }
