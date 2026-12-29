@@ -3,13 +3,7 @@
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const SIM = 'reproductive';
 // uterus outline helper (pear shape), returns nothing
-function uterus(G, cx, cy, s, o = {}) {
-  const {ctx} = G; ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s);
-  const g = ctx.createRadialGradient(-30, -40, 20, 0, 0, 200); g.addColorStop(0, o.light || '#d87a88'); g.addColorStop(1, o.dark || '#8a3048');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-40, 170); ctx.bezierCurveTo(-60, 120, -170, 60, -160, -60); ctx.bezierCurveTo(-150, -170, 150, -170, 160, -60); ctx.bezierCurveTo(170, 60, 60, 120, 40, 170); ctx.closePath(); ctx.fill();
-  if (o.cavity !== false) { ctx.fillStyle = o.cav || '#3a1420'; ctx.beginPath(); ctx.moveTo(-14, 150); ctx.bezierCurveTo(-24, 80, -110 * (o.cw || 1), 20, -105 * (o.cw || 1), -60); ctx.bezierCurveTo(-95, -120, 95, -120, 105 * (o.cw || 1), -60); ctx.bezierCurveTo(110 * (o.cw || 1), 20, 24, 80, 14, 150); ctx.closePath(); ctx.fill(); }
-  ctx.restore();
-}
+function uterus(G, cx, cy, s, o = {}) { G.womb(cx, cy, s, {cw: o.cw, pale: o.pale, lin: o.lin, cav: o.cav}); }
 
 S.push({id: 'ectopic', sim: SIM, lv: 'Organ', title: 'Ectopic pregnancy: implanting in the tube, then rupture', zin: 'fert',
   kw: /ectopic|tubal|salping|hcg|beta.?hcg|methotrexate|hemoperitoneum|hemoperitoneum|positive pregnancy test|pelvic pain|shoulder tip|ruptur/i,
@@ -21,18 +15,16 @@ S.push({id: 'ectopic', sim: SIM, lv: 'Organ', title: 'Ectopic pregnancy: implant
   tx: {on: 'Methotrexate or surgery', d: 'Stable, unruptured, hCG below about 5000 and no heartbeat: <b>methotrexate</b> (stops the trophoblast dividing) with serial hCG. Ruptured or unstable: resuscitate, activate massive transfusion if needed, and emergency <b>laparoscopy</b> (salpingectomy). Give anti-D if Rh-negative.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#1a1014', '#060405');
     const stuck = G.on(1), str = G.on(2), rup = G.on(3), tx = G.tx;
-    uterus(G, 500, 320, 1, {cw: .8});
+    uterus(G, 500, 320, 1.08, {cw: .74, lin: .7});
     G.label(500, 300, 'Empty uterine cavity', 330, 580, {fs: 13});
     // tubes
     const tl = [[360, 250], [280, 200], [200, 210], [130, 260]], tr = [[640, 250], [720, 200], [800, 210], [870, 260]];
-    G.duct(tl, 10, {wall: '#d88a98', lum: '#4a1a28', wt: 6}); G.duct(tr, 10 + str * 6, {wall: G.mix('#d88a98', '#a03048', str), lum: '#4a1a28', wt: 6});
-    for (const [x, y] of [[110, 280], [890, 280]]) { ctx.fillStyle = '#e8b0b8'; for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.ellipse(x + Math.cos(k) * 22, y + Math.sin(k) * 18, 10, 5, k, 0, G.TAU); ctx.fill(); } }
-    G.cell(150, 380, 46, 30, {fill: '#f0d0c8', edge: '#a07070', nuc: false, seed: 1}); G.cell(850, 380, 46, 30, {fill: '#f0d0c8', edge: '#a07070', nuc: false, seed: 2});
-    G.label(150, 380, 'Ovary', 150, 470, {fs: 12}); G.label(220, 205, 'Fallopian tube', 230, 120, {fs: 13});
+    G.fallop(tl, 13); G.fallop(tr, 13 + str * 13, {wall: G.mix('#c8707c', '#a03048', str)}); G.ovary(150, 400, 62, 40); G.ovary(850, 400, 62, 40); G.follicle(166, 396, 14); G.follicle(832, 404, 11);
+    G.label(150, 400, 'Ovary', 150, 490, {fs: 12}); G.label(220, 205, 'Fallopian tube', 230, 120, {fs: 13});
     // embryo travel
     const ep = stuck > .05 ? G.along(tr, .55) : G.along([...tr].reverse().concat([[500, 300]]), (G.t * .08) % 1);
     const es = 10 + str * 12;
-    if (rup < .95 || tx < .5) { G.dot(ep[0], ep[1], es, '#f0c0d8', 6); G.dot(ep[0], ep[1], es * .45, '#c06090', 0); }
+    if (rup < .95 || tx < .5) { { const [X, Y] = ep; if (str > .1) G.clot(X, Y, es * 1.7, es * 1.3, str, 3); for (let i = 0; i < 16; i++) { const a = i / 16 * G.TAU; ctx.strokeStyle = '#e89ab0'; ctx.lineWidth = 3; if (stuck > .05) { ctx.beginPath(); ctx.moveTo(X + Math.cos(a) * es, Y + Math.sin(a) * es); ctx.lineTo(X + Math.cos(a) * es * 1.35, Y + Math.sin(a) * es * 1.35); ctx.stroke(); } } const g = ctx.createRadialGradient(X - es * .3, Y - es * .3, 1, X, Y, es); g.addColorStop(0, '#fff0f0'); g.addColorStop(1, '#d88aa0'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X, Y, es, 0, G.TAU); ctx.fill(); ctx.fillStyle = '#5a2a40'; ctx.beginPath(); ctx.arc(X, Y, es * .68, 0, G.TAU); ctx.fill(); if (str > .3) G.baby(X, Y, es / 210, {cord: false}); else G.dot(X - es * .2, Y, es * .32, '#f0b8c0', 0); } }
     if (stuck > .05) G.label(ep[0], ep[1], str > .3 ? 'Embryo stretching the tube' : 'Implanted in the tube wall', 760, 90, {fs: 13, col: '#ffb090'});
     if (str > .1 && rup < .1) G.glow(ep[0], ep[1], 70, '#ff4040', .35 * str);
     // rupture blood pooling
@@ -56,8 +48,8 @@ S.push({id: 'preeclampsia', sim: SIM, lv: 'Tissue', title: 'Pre-eclampsia: shall
   draw(G) { const {ctx} = G; G.bg('#1a1014', '#060405');
     const shal = G.on(1), sig = G.on(2), sys = G.on(3), tx = G.tx;
     // placenta bed top: villi
-    ctx.fillStyle = '#5a1a2a'; ctx.fillRect(0, 0, 1000, 210);
-    for (let i = 0; i < 12; i++) { const x = 40 + i * 82; ctx.fillStyle = '#c86a8a'; ctx.beginPath(); ctx.moveTo(x - 12, 0); ctx.quadraticCurveTo(x - 30, 120, x, 170); ctx.quadraticCurveTo(x + 30, 120, x + 12, 0); ctx.fill(); }
+    ctx.fillStyle = '#4a0c16'; ctx.fillRect(0, 0, 1000, 210); G.swarm(30, 77, 0, 20, 1000, 180, (x, y, i) => G.rbc(x, y, 10, i, '#a82832', .55), 6);
+    for (let i = 0; i < 7; i++) G.chorion(70 + i * 144, -24, 74, Math.PI / 2 + Math.sin(G.t * .4 + i) * .04, 24, 0, 2);
     G.text(20, 22, 'PLACENTA: villi in the pool of maternal blood', {fs: 13, al: 'left', col: '#f0c0d0'});
     // decidua below
     G.tissue(0, 210, 1000, 130, '#a05a68', 4, 90);
@@ -79,7 +71,7 @@ S.push({id: 'preeclampsia', sim: SIM, lv: 'Tissue', title: 'Pre-eclampsia: shall
     if (sys > .1) { G.flow(10, 9, (u, i) => [80 + hash(i) * 840, 540 + u * 50], .3, (x, y, i) => G.ion(x, y, i % 2 ? 'Alb' : 'H₂O', i % 2 ? '#f0e060' : '#60c0ff', 11, sys * (1 - tx * .5))); G.swarm(Math.round(6 * sys * (1 - tx * .6)), 11, 60, 470, 880, 60, (x, y) => G.platelet(x, y, 6, 1, sys)); }
     if (tx > .05) G.swarm(8, 13, 60, 420, 880, 40, (x, y) => G.ion(x, y, 'Mg', '#5fe08a', 11, tx));
     const sbp = Math.round(112 + sys * 56 * (1 - tx * .5) + sig * 8), plt = Math.round(240 - sys * 140 * (1 - tx * .3));
-    G.readout(760, 230, 225, [['BP ' + sbp + '/' + Math.round(sbp * .66), sbp >= 160 ? '#ff6060' : sbp >= 140 ? '#ffb03a' : '#5fe08a'], ['Urine protein ' + (sys > .3 ? '3+' : 'neg'), sys > .3 ? '#ffb03a' : '#5fe08a'], ['Platelets ' + plt, plt < 100 ? '#ff6060' : '#5fe08a']], 14);
+    G.readout(765, 215, 225, [['BP ' + sbp + '/' + Math.round(sbp * .66), sbp >= 160 ? '#ff6060' : sbp >= 140 ? '#ffb03a' : '#5fe08a'], ['Urine protein ' + (sys > .3 ? '3+' : 'neg'), sys > .3 ? '#ffb03a' : '#5fe08a'], ['Platelets ' + plt, plt < 100 ? '#ff6060' : '#5fe08a']], 14);
   }});
 
 S.push({id: 'pph', sim: SIM, lv: 'Organ', title: 'Postpartum hemorrhage: the uterus that will not contract', zout: 'oxytocin',
@@ -93,20 +85,19 @@ S.push({id: 'pph', sim: SIM, lv: 'Organ', title: 'Postpartum hemorrhage: the ute
     const aton = G.on(1), shock = G.on(2), tx = G.tx;
     const floppy = aton * (1 - tx * .85);
     const s = 1 + floppy * .25;
-    uterus(G, 330, 300, s, {cavity: true, cw: 1 + floppy * .2, light: G.mix('#c85068', '#e8a0b0', floppy), dark: G.mix('#7a1a30', '#b06070', floppy)});
+    uterus(G, 330, 300, s * .98, {cw: .55 + floppy * .75, pale: floppy, lin: .25}); if (floppy > .05) G.clot(330, 300 - 40 * s, 52 * floppy, 62 * floppy, floppy, 4);
     G.label(330, 130, floppy > .3 ? 'Soft, boggy uterus' : 'Firm, contracted uterus', 330, 30, {fs: 14, col: floppy > .3 ? '#ff9090' : '#9ff0b0'});
     // bleeding from cavity
     if (floppy > .05) { G.flow(Math.round(26 * floppy), 3, (u, i) => [330 + (hash(i) - .5) * 30, 300 + u * 280], .7, (x, y, i) => G.rbc(x, y, 7, i, '#c01828')); ctx.fillStyle = G.rgba('#8a0c18', .8 * floppy); ctx.beginPath(); ctx.ellipse(330, 580, 150 * floppy, 16, 0, 0, G.TAU); ctx.fill(); }
     // inset: muscle fibres around vessel
     ctx.fillStyle = 'rgba(8,12,18,.94)'; ctx.fillRect(600, 60, 380, 300); ctx.strokeStyle = '#3a5566'; ctx.strokeRect(600, 60, 380, 300); G.text(790, 80, 'INSIDE THE WALL, MAGNIFIED', {fs: 12, col: '#9fb3c2'});
     const vr = 12 + floppy * 26;
-    for (let k = 0; k < 9; k++) { const a = k / 9 * G.TAU + .2, r = 60 + floppy * 25; ctx.save(); ctx.translate(790 + Math.cos(a) * r, 210 + Math.sin(a) * r); ctx.rotate(a + Math.PI / 2); ctx.fillStyle = G.mix('#c04050', '#e0a0a8', floppy); ctx.beginPath(); ctx.ellipse(0, 0, 50 - floppy * 10, 9 - floppy * 3, 0, 0, G.TAU); ctx.fill(); ctx.restore(); }
-    ctx.fillStyle = '#c43a40'; ctx.beginPath(); ctx.arc(790, 210, vr + 5, 0, G.TAU); ctx.fill(); ctx.fillStyle = '#6a0c14'; ctx.beginPath(); ctx.arc(790, 210, vr, 0, G.TAU); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.rect(602, 62, 376, 296); ctx.clip(); ctx.fillStyle = '#4a1420'; ctx.fillRect(600, 60, 380, 300); for (let q = 0; q < 3; q++) for (let k = 0; k < 9 + q * 4; k++) { const n = 9 + q * 4, a = k / n * G.TAU + q * .3, r = 58 + q * 40 + floppy * 22; G.spindle(790 + Math.cos(a) * r, 212 + Math.sin(a) * r, 44, 11 - floppy * 2, {rot: a + Math.PI / 2, sq: 1 - floppy, fill: G.mix('#d06a72', '#d8a0a4', floppy)}); } G.artery(790, 212, vr + 20, 1 - floppy); ctx.restore();
     if (floppy > .1) G.flow(Math.round(12 * floppy), 6, (u, i) => [790 + Math.cos(i) * u * 140, 210 + Math.sin(i) * u * 120], .6, (x, y, i) => G.rbc(x, y, 6, i, '#d0202c', floppy));
     G.text(790, 335, floppy > .3 ? 'Relaxed fibers: artery wide open' : 'Muscle fibers clamp the artery shut', {fs: 13, col: floppy > .3 ? '#ff9090' : '#9ff0b0'});
-    if (tx > .05) { for (let k = 0; k < 2; k++) { ctx.save(); ctx.globalAlpha = tx * (.6 + .4 * G.pulse(1, k)); ctx.fillStyle = '#e0c8b0'; ctx.beginPath(); ctx.ellipse(330 + (k ? 120 : -120) * (1 - .1 * G.pulse(1)), 210, 34, 60, 0, 0, G.TAU); ctx.fill(); ctx.restore(); } G.label(210, 210, 'Fundal massage', 120, 420, {fs: 13, col: '#9ff0b0', a: tx}); G.swarm(6, 9, 620, 380, 340, 60, (x, y, i) => G.ion(x, y, i % 2 ? 'Oxy' : 'TXA', '#5fe08a', 13, tx)); }
+    if (tx > .05) { for (let k = 0; k < 2; k++) { ctx.save(); ctx.globalAlpha = tx * (.6 + .4 * G.pulse(1, k)); { ctx.translate(330 + (k ? 150 : -150) * (1 - .1 * G.pulse(1)), 190); ctx.scale(k ? -1 : 1, 1); ctx.lineCap = 'round'; for (const [w, q] of [[24, '#a86a50'], [20, '#e8b498'], [7, '#f8d8c4']]) { ctx.strokeStyle = q; ctx.lineWidth = w; for (let f = 0; f < 4; f++) { ctx.beginPath(); ctx.moveTo(-60, 24 + f * 5); ctx.quadraticCurveTo(-10, -44 + f * 22, 30, -30 + f * 23); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(-60, 50); ctx.quadraticCurveTo(-30, 76, 4, 74); ctx.stroke(); } } ctx.restore(); } G.label(210, 210, 'Fundal massage', 120, 420, {fs: 13, col: '#9ff0b0', a: tx}); G.swarm(6, 9, 620, 380, 340, 60, (x, y, i) => G.ion(x, y, i % 2 ? 'Oxy' : 'TXA', '#5fe08a', 13, tx)); }
     const loss = Math.round(300 + aton * 900 + shock * 900 - tx * 400 * aton), hr = Math.round(84 + aton * 20 + shock * 40 - tx * 30), sbp = Math.round(118 - shock * 42 + tx * 20 * shock);
-    G.readout(610, 430, 370, [['Blood loss ' + loss + ' mL', loss >= 1000 ? '#ff6060' : '#5fe08a'], ['HR ' + hr + '  BP ' + sbp + '   Fibrinogen ' + (3.8 - shock * 2.2 + tx * .6 * shock).toFixed(1), hr > 110 ? '#ff6060' : '#5fe08a']], 15);
+    G.readout(610, 430, 370, [['Blood loss ' + loss + ' mL', loss >= 1000 ? '#ff6060' : '#5fe08a'], ['HR ' + hr + '  BP ' + sbp + '   Fibrinogen ' + Math.round(380 - shock * 220 + tx * 60 * shock), hr > 110 ? '#ff6060' : '#5fe08a']], 15);
   }});
 
 S.push({id: 'previa', sim: SIM, lv: 'Organ', title: 'Bleeding in late pregnancy: placenta previa vs abruption', zout: 'aortocaval', zin: 'placenta',
@@ -117,29 +108,23 @@ S.push({id: 'previa', sim: SIM, lv: 'Organ', title: 'Bleeding in late pregnancy:
     {t: 'Abruption: painful, hidden bleeding', d: 'A normally placed placenta <b>separates early</b>, usually after hypertension, trauma, cocaine or smoking. Blood collects behind it (concealed). <b>Painful</b>, tender, hard "woody" uterus, contractions, fetal distress; the visible blood under-estimates the loss, and DIC is common.'}],
   tx: {on: 'Stabilize and deliver', d: 'Both: two large IVs, crossmatch, Kleihauer and anti-D if Rh-negative, continuous fetal monitoring, steroids if preterm. Previa: delivery by <b>cesarean</b> (planned around 36–37 weeks, urgently if bleeding heavily). Abruption: delivery, vaginal if feasible and the mother is stable, otherwise cesarean; watch for DIC and PPH.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#1a1014', '#060405');
-    const pv = G.only(1), ab = G.on(2), tx = G.tx;
+    const pv = G.only(1), ab = G.on(2), tx = G.tx, px = 500 - 250 * ab;
     const draw1 = (cx, title, mode, a) => {
       ctx.save(); ctx.globalAlpha = a;
-      uterus(G, cx, 300, .95, {cw: 1.2, cav: '#2a1018', light: mode === 'ab' ? G.mix('#d87a88', '#a03040', ab * (1 - tx * .6)) : '#d87a88'});
-      // baby
-      G.cell(cx, 330, 60, 78, {fill: '#f0c0a8', edge: '#b08070', nr: .45, ny: -.5, seed: 3, nuc: '#e0b098'});
-      // placenta
-      ctx.fillStyle = '#9a2a48';
-      if (mode === 'pv') { ctx.beginPath(); ctx.ellipse(cx, 420, 60, 26, 0, 0, G.TAU); ctx.fill(); }
-      else { ctx.save(); ctx.translate(cx + 10, 222 + (mode === 'ab' ? ab * 14 * (1 - tx) : 0)); ctx.beginPath(); ctx.ellipse(0, 0, 72, 22, -.1, 0, G.TAU); ctx.fill(); ctx.restore(); }
-      // cervix
-      ctx.fillStyle = '#c87080'; ctx.fillRect(cx - 30, 450, 60, 40); ctx.fillStyle = '#2a1018'; ctx.fillRect(cx - 6, 450, 12, 40);
-      G.text(cx, 84, title, {fs: 15, col: '#f0c0d0'});
+      uterus(G, cx, 300, 1.18, {cw: 1.3, lin: .2, cav: '#4a2838'}); if (mode === 'ab') { ctx.globalAlpha = a * .4 * ab * (1 - tx * .6); ctx.fillStyle = '#7a1020'; ctx.beginPath(); ctx.ellipse(cx, 240, 190, 140, 0, 0, G.TAU); ctx.globalCompositeOperation = 'multiply'; ctx.fill(); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a; }
+      if (mode === 'pv') G.placenta(cx, 408, 116, 50, Math.PI); else G.placenta(cx + 14, 190 + (mode === 'ab' ? ab * 20 * (1 - tx) : 0), 170, 46, .08);
+      G.baby(cx, mode === 'pv' ? 262 : 300, .92, {rot: mode === 'pv' ? 0 : Math.PI, flip: mode !== 'pv', col: mode === 'ab' && ab * (1 - tx) > .4 ? '#b8a0b4' : null});
+      G.text(cx, 50, title, {fs: 15, col: '#f0c0d0'});
       ctx.restore();
     };
-    draw1(250, pv > .3 ? 'PLACENTA PREVIA' : 'NORMAL', pv > .3 ? 'pv' : 'n', 1);
+    draw1(px, pv > .3 ? 'PLACENTA PREVIA' : 'NORMAL', pv > .3 ? 'pv' : 'n', 1);
     if (ab > .02) draw1(750, 'ABRUPTION', 'ab', ab);
     // previa bleeding
     const bp = pv * (1 - tx * .8);
-    if (bp > .05) { G.flow(16, 3, (u, i) => [250 + (hash(i) - .5) * 14, 450 + u * 140], .6, (x, y, i) => G.rbc(x, y, 6, i, '#e02030', bp)); G.label(250, 420, 'Placenta over the cervix', 100, 400, {fs: 13}); G.text(250, 585, '', {}); G.label(250, 520, 'Painless, bright red', 380, 570, {fs: 13, col: '#ff9090', a: bp}); }
+    if (bp > .05) { G.flow(16, 3, (u, i) => [px + (hash(i) - .5) * 14, 480 + u * 110], .6, (x, y, i) => G.rbc(x, y, 6, i, '#e02030', bp)); G.label(px - 20, 414, 'Placenta over the cervix', 200, 470, {fs: 13}); G.text(250, 585, '', {}); G.label(px, 530, 'Painless, bright red', 660, 560, {fs: 13, col: '#ff9090', a: bp}); }
     // abruption concealed clot
     const ac = ab * (1 - tx * .7);
-    if (ac > .05) { ctx.fillStyle = G.rgba('#4a0810', .95 * ac); ctx.beginPath(); ctx.ellipse(760, 208, 60 * ac, 12 * ac, -.1, 0, G.TAU); ctx.fill(); G.label(760, 208, 'Hidden clot behind the placenta', 880, 110, {fs: 13, col: '#ff9090', a: ac}); G.glow(750, 280, 180, '#ff3030', .22 * ac * (.6 + .4 * G.pulse(.5)));
+    if (ac > .05) { ctx.fillStyle = G.rgba('#4a0810', .95 * ac); ctx.beginPath(); ctx.ellipse(764, 168, 84 * ac, 14 * ac, .08, 0, G.TAU); ctx.fill(); G.label(764, 168, 'Hidden clot behind the placenta', 880, 116, {fs: 13, col: '#ff9090', a: ac}); G.glow(750, 280, 180, '#ff3030', .22 * ac * (.6 + .4 * G.pulse(.5)));
       G.flow(6, 5, (u, i) => [750 + (hash(i) - .5) * 10, 490 + u * 80], .4, (x, y, i) => G.rbc(x, y, 5, i, '#6a1018', ac)); G.label(750, 300, 'Painful, rigid uterus', 900, 520, {fs: 13, col: '#ffb090', a: ac}); }
     const fhr = Math.round(140 - ab * 40 * (1 - tx * .7));
     G.readout(20, 510, 200, [['Fetal HR ' + fhr, fhr < 110 ? '#ff6060' : '#5fe08a'], [ab > .3 ? 'Fibrinogen ↓ (DIC)' : 'Pain: ' + (pv > .3 ? 'none' : '–'), ab > .3 ? '#ffb03a' : '#9fb3c2']], 15);
@@ -157,22 +142,20 @@ S.push({id: 'testis', sim: SIM, lv: 'Cell', title: 'Making sperm and testosteron
     const lh = G.on(1), fsh = G.on(2), fb = G.on(3), tx = G.tx;
     const off = tx;
     // pituitary top
-    G.cell(500, 50, 70, 30, {fill: '#d8a8c0', edge: '#906080', nr: .3, seed: 2}); G.text(500, 50, 'Pituitary', {fs: 13, col: '#3a1a2a'});
-    // tubule big circle
-    const cx = 500, cy = 340, R = 210;
-    ctx.fillStyle = '#e8c8c8'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, G.TAU); ctx.fill(); ctx.strokeStyle = '#a07070'; ctx.lineWidth = 6; ctx.stroke();
-    ctx.fillStyle = '#2a1a20'; ctx.beginPath(); ctx.arc(cx, cy, 60, 0, G.TAU); ctx.fill();
-    // Sertoli + germ cells radially
-    const act = Math.max(0, fsh * (1 - off));
-    for (let k = 0; k < 10; k++) { const a = k / 10 * G.TAU;
-      ctx.save(); ctx.translate(cx, cy); ctx.rotate(a); ctx.fillStyle = '#f0e0d8'; ctx.beginPath(); ctx.moveTo(R - 6, -10); ctx.lineTo(70, -5); ctx.lineTo(70, 5); ctx.lineTo(R - 6, 10); ctx.fill(); ctx.restore();
-      for (let j = 0; j < 4; j++) { const r = R - 22 - j * 34, aa = a + G.TAU / 20; const show = j === 0 ? 1 : act > j / 4 ? 1 : .15; G.dot(cx + Math.cos(aa) * r, cy + Math.sin(aa) * r, 13 - j * 2.5, ['#a070c0', '#c080b0', '#d8a0b8', '#e8c0c8'][j], 0, show); } }
+    const cx = 500, cy = 340, R = 210, act = Math.max(0, fsh * (1 - off));
+    ctx.fillStyle = '#5a2a2c'; ctx.fillRect(0, 0, 1000, 600); G.tissue(0, 0, 1000, 600, '#9a5a50', 5, 120, .6); G.pipe([[-10, 330], [140, 350], [240, 480], [330, 610]], 13, '#c8444a', '#6a1018'); G.pipe([[1010, 250], [860, 250], [760, 160], [740, -10]], 13, '#7a70c0', '#2a2070');
+    const tub = (X, Y, r, k) => { ctx.save(); ctx.globalAlpha = k; for (const [q, c] of [[1.04, '#5a2030'], [1.02, '#f0d0c0'], [.985, '#b06a74'], [.965, '#eab8c0']]) { ctx.fillStyle = c; ctx.beginPath(); for (let i = 0; i <= 70; i++) { const a = i / 70 * G.TAU, w = 1 + .02 * Math.sin(a * 3 + X); ctx.lineTo(X + Math.cos(a) * r * q * w, Y + Math.sin(a) * r * q * w); } ctx.fill(); }
+      ctx.fillStyle = '#6a3a4a'; ctx.beginPath(); ctx.arc(X, Y, r * .47, 0, G.TAU); ctx.fill(); const cl = (a, q, s, f, n, al = 1) => { const x = X + Math.cos(a) * r * q, y = Y + Math.sin(a) * r * q; ctx.globalAlpha = k * al; ctx.fillStyle = f; ctx.beginPath(); ctx.arc(x, y, s * r / 210, 0, G.TAU); ctx.fill(); ctx.strokeStyle = 'rgba(110,40,70,.55)'; ctx.lineWidth = 1; ctx.stroke(); ctx.fillStyle = n; ctx.beginPath(); ctx.arc(x, y, s * .58 * r / 210, 0, G.TAU); ctx.fill(); ctx.globalAlpha = k; };
+      for (let i = 0; i < 44; i++) cl(i / 44 * G.TAU, .895, 14, '#d898b0', i % 3 ? '#4a2070' : '#6a3a90'); for (let i = 0; i < 36; i++) cl((i + .5) / 36 * G.TAU, .765, 14.5, '#e8b0c4', '#7a3a98', act > .2 || lh < .1 ? 1 : .8); const al = k > .9 ? .18 + act * .82 : 1; for (let i = 0; i < 40; i++) cl(i / 40 * G.TAU, .635, 9.5, '#f4d0d8', '#9a60b0', al); for (let i = 0; i < 36; i++) cl((i + .5) / 36 * G.TAU, .54, 8, '#f8dce0', '#a878b8', al);
+      ctx.globalAlpha = k * al; for (let i = 0; i < 60; i++) { const a = i / 60 * G.TAU; ctx.strokeStyle = '#3a1a60'; ctx.lineWidth = 3.4 * r / 210; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(X + Math.cos(a) * r * .475, Y + Math.sin(a) * r * .475); ctx.lineTo(X + Math.cos(a) * r * .43, Y + Math.sin(a) * r * .43); ctx.stroke(); ctx.strokeStyle = 'rgba(250,236,240,.7)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X + Math.cos(a) * r * .43, Y + Math.sin(a) * r * .43); ctx.quadraticCurveTo(X + Math.cos(a + .1) * r * .36, Y + Math.sin(a + .1) * r * .36, X + Math.cos(a - .05) * r * .29, Y + Math.sin(a - .05) * r * .29); ctx.stroke(); } ctx.globalAlpha = k;
+      for (let i = 0; i < 10; i++) { const a = (i + .25) / 10 * G.TAU; ctx.save(); ctx.translate(X, Y); ctx.rotate(a); ctx.fillStyle = 'rgba(248,226,206,.62)'; ctx.beginPath(); ctx.moveTo(r * .95, -13 * r / 210); ctx.quadraticCurveTo(r * .7, -4, r * .45, -9 * r / 210); ctx.lineTo(r * .45, 9 * r / 210); ctx.quadraticCurveTo(r * .7, 4, r * .95, 13 * r / 210); ctx.fill(); ctx.fillStyle = '#b89ad0'; ctx.beginPath(); ctx.moveTo(r * .87, 0); ctx.lineTo(r * .81, -8 * r / 210); ctx.lineTo(r * .75, 0); ctx.lineTo(r * .81, 8 * r / 210); ctx.fill(); ctx.fillStyle = '#5a1a60'; ctx.beginPath(); ctx.arc(r * .81, 0, 2.6 * r / 210, 0, G.TAU); ctx.fill(); ctx.restore(); } ctx.restore(); };
+    tub(60, 60, 130, .55); tub(960, 590, 150, .55); tub(-20, 590, 120, .5); tub(1000, 60, 110, .5); tub(cx, cy, R, 1); G.pitu(500, 50, 30); G.text(560, 40, 'Pituitary', {fs: 13, col: '#ffd8e4', al: 'left'});
     // sperm in lumen
-    G.swarm(Math.round(act * 12), 3, cx - 50, cy - 50, 100, 100, (x, y, i) => { ctx.save(); ctx.translate(x, y); ctx.rotate(i + G.t); ctx.fillStyle = '#f0f0f8'; ctx.beginPath(); ctx.ellipse(0, 0, 5, 3.5, 0, 0, G.TAU); ctx.fill(); ctx.strokeStyle = '#f0f0f8'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-5, 0); ctx.quadraticCurveTo(-12, 4 * Math.sin(G.t * 8 + i), -20, 0); ctx.stroke(); ctx.restore(); }, 10);
-    G.label(cx + R - 30, cy, 'Spermatogonia (outer edge)', 860, 560, {fs: 12}); G.label(cx + 20, cy - 20, act > .3 ? 'Sperm released' : 'Lumen', 620, 130, {fs: 13}); G.label(cx + 120, cy - 30, 'Sertoli cell', 860, 210, {fs: 12});
+    G.swarm(Math.round(act * 12), 3, cx - 50, cy - 50, 100, 100, (x, y, i) => { ctx.save(); ctx.translate(x, y); ctx.rotate(i + G.t); ctx.fillStyle = '#f0f0f8'; ctx.beginPath(); ctx.ellipse(0, 0, 6, 4, 0, 0, G.TAU); ctx.fill(); ctx.strokeStyle = '#f0f0f8'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-5, 0); ctx.quadraticCurveTo(-12, 4 * Math.sin(G.t * 8 + i), -20, 0); ctx.stroke(); ctx.restore(); }, 10);
+    G.label(cx + R * .895, cy, 'Spermatogonia (outer edge)', 860, 560, {fs: 12}); G.label(cx + 20, cy - 20, act > .3 ? 'Sperm released' : 'Lumen', 620, 130, {fs: 13}); G.label(cx + 168, cy + 28, 'Sertoli cell', 860, 210, {fs: 12});
     // Leydig cells outside
     const ley = lh * (1 - off * .9);
-    for (const [x, y] of [[180, 180], [170, 470], [830, 470]]) { G.cell(x, y, 40, 30, {fill: G.mix('#a08060', '#e0b060', ley), edge: '#806040', nr: .35, seed: x}); if (ley > .1) G.flow(4, x, u => [x + u * (cx - x) * .6, y + u * (cy - y) * .6], .3, (px, py) => G.ion(px, py, 'T', '#f0a040', 10, ley)); }
+    for (const [x, y] of [[180, 180], [170, 470], [830, 470]]) { for (const [p, q] of [[-26, -14], [22, -18], [-4, 14], [38, 14], [-44, 16]]) G.cell(x + p, y + q, 23, 20, {fill: G.mix('#b08a68', '#eab868', ley), edge: '#7a5030', nr: .4, seed: x + p, org: 0}); if (ley > .1) G.flow(4, x, u => [x + u * (cx - x) * .6, y + u * (cy - y) * .6], .3, (px, py) => G.ion(px, py, 'T', '#f0a040', 10, ley)); }
     G.label(180, 180, 'Leydig cells', 120, 100, {fs: 13});
     // hormones from pituitary
     const drive = 1 - off * .9;
@@ -180,7 +163,7 @@ S.push({id: 'testis', sim: SIM, lv: 'Cell', title: 'Making sperm and testosteron
     if (fsh > .05) G.flow(Math.round(5 * drive) + 1, 6, u => G.along([[530, 70], [650, 100], [660, 170]], u), .3, (x, y) => G.ion(x, y, 'FSH', '#7fd6e8', 13, fsh));
     if (fb > .05) G.flow(5, 8, u => G.along([[880, 400], [900, 200], [570, 50]], u), .25, (x, y, i) => G.ion(x, y, i % 2 ? 'T' : 'Inh', i % 2 ? '#f0a040' : '#c0b0ff', 11, fb));
     if (off > .05) { G.flow(10, 10, u => G.along([[980, 20], [600, 40], [560, 50]], u), .4, (x, y) => G.ion(x, y, 'T', '#ff6060', 11, off)); G.label(700, 40, 'Outside testosterone shuts the pituitary off', 760, 300, {fs: 13, col: '#ff9090', a: off}); }
-    G.readout(20, 520, 300, [['LH ' + (5 * drive * lh).toFixed(1) + '  FSH ' + (5 * drive * fsh).toFixed(1) + '  Count ' + (act > .3 ? 'normal' : off > .5 ? 'zero' : '–'), off > .5 ? '#ff6060' : '#5fe08a']], 14);
+    G.readout(20, 545, 330, [['LH ' + (5 * drive * lh).toFixed(1) + '  FSH ' + (5 * drive * fsh).toFixed(1) + '  Count ' + (act > .3 ? 'normal' : off > .5 ? 'zero' : '–'), off > .5 ? '#ff6060' : '#5fe08a']], 14);
   }});
 
 S.push({id: 'torsion', sim: SIM, lv: 'Organ', title: 'Testicular torsion: a six-hour emergency', zin: 'testis',
@@ -195,17 +178,14 @@ S.push({id: 'torsion', sim: SIM, lv: 'Organ', title: 'Testicular torsion: a six-
     const twist = tw * (1 - tx);
     // cord from top
     const cx = 480;
-    for (let k = 0; k < 3; k++) { const col = ['#c43a40', '#4a5ab0', '#e0d8c0'][k], off = (k - 1) * 18;
-      ctx.strokeStyle = col; ctx.lineWidth = k === 1 ? 14 : 9; ctx.beginPath();
-      for (let j = 0; j <= 40; j++) { const y = 20 + j * 6.5, ph = j > 18 && j < 34 ? twist * (j - 18) / 16 * Math.PI * 3 : twist * Math.PI * 3 * (j >= 34 ? 1 : 0); const x = cx + Math.cos(ph) * off; j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
+    for (const [k, off, w, col, lum] of [[1, -7, 6, '#7a78c8', '#2a2a70'], [2, 6, 7, '#8a80d0', '#30286a'], [0, -20, 8, '#c8444a', '#6a1018'], [4, 1, 6, '#6a68b8', '#221e60'], [3, 21, 9, '#efe4cc', '#a8987a']]) { const P = []; for (let j = 0; j <= 40; j++) { const y = 10 + j * 6.8, ph = j > 18 && j < 34 ? twist * (j - 18) / 16 * Math.PI * 3 : twist * Math.PI * 3 * (j >= 34 ? 1 : 0); P.push([cx + Math.cos(ph) * off + (k % 2 && k < 4 || k === 4 ? Math.sin(j * .9 + k) * 4 : 0), y]); } G.pipe(P, w, col, lum); }
     G.label(cx - 18, 80, 'Testicular artery', 280, 50, {fs: 12}); G.label(cx, 110, 'Pampiniform veins', 290, 120, {fs: 12}); G.label(cx + 18, 60, 'Vas deferens', 680, 50, {fs: 12});
     if (twist > .1) G.label(cx, 230, 'Cord twisted 540°', 700, 220, {fs: 14, col: '#ffb090'});
     // testis
     const sw = 1 + isch * .3 * (1 - tx * .7), col = G.mix(G.mix('#e8c0c8', '#8a3a5a', tw * .7), '#3a1a3a', isch * (1 - tx));
     ctx.save(); ctx.translate(cx, 390 - tw * 40 * (1 - tx)); ctx.rotate(twist * 1.45);
-    ctx.fillStyle = '#a07080'; ctx.beginPath(); ctx.ellipse(0, 0, 100 * sw, 140 * sw, 0, 0, G.TAU); ctx.fill(); // scrotal layer
-    const g = ctx.createRadialGradient(-20, -20, 10, 0, 0, 100 * sw); g.addColorStop(0, G.mix(col, '#ffffff', .2)); g.addColorStop(1, col); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, 0, 66 * sw, 95 * sw, 0, 0, G.TAU); ctx.fill();
-    ctx.fillStyle = '#c89aa8'; ctx.beginPath(); ctx.ellipse(58 * sw, -10, 18, 70 * sw, .1, 0, G.TAU); ctx.fill();
+    for (const [q, c] of [[1.12, '#8a5444'], [1.08, '#c88a70'], [1, '#d8a48c'], [.96, '#a85a54'], [.9, '#e0b8b0'], [.86, '#5a2a34']]) { ctx.fillStyle = G.mix(c, '#a02838', isch * (1 - tx) * .45); ctx.beginPath(); ctx.ellipse(0, 6, 122 * sw * q, 150 * sw * q, 0, 0, G.TAU); ctx.fill(); }
+    G.art('testis', 6, 4, 172 * sw, {tint: [G.mix('#a04a70', '#2a0c24', isch), Math.min(.6, (tw * .35 + isch * .5) * (1 - tx * .85))]});
     ctx.restore();
     G.label(cx - 40, 400, tw > .3 ? (isch > .3 && tx < .5 ? 'Congested, dying testis' : 'High, horizontal testis') : 'Testis', 230, 520, {fs: 13, col: isch > .3 && tx < .5 ? '#ff9090' : undefined});
     // flow in artery stops
@@ -230,16 +210,15 @@ S.push({id: 'erection', sim: SIM, lv: 'Tissue', title: 'Erection, PDE5 inhibitor
     const fill = Math.min(1, no * .7 + occ * .3 + tx * .2 * no);
     // cross-section
     const cx = 330, cy = 300;
-    ctx.fillStyle = '#d8b0a8'; ctx.beginPath(); ctx.ellipse(cx, cy, 230, 190, 0, 0, G.TAU); ctx.fill();
-    ctx.strokeStyle = '#f0ece0'; ctx.lineWidth = 10; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.ellipse(cx + sx * 95, cy - 30, 90 + fill * 15, 85 + fill * 15, 0, 0, G.TAU); ctx.stroke(); }
-    for (const sx of [-1, 1]) { const ex = cx + sx * 95, ey = cy - 30, r = 84 + fill * 14;
-      ctx.save(); ctx.beginPath(); ctx.ellipse(ex, ey, r, r - 4, 0, 0, G.TAU); ctx.clip(); ctx.fillStyle = '#7a3040'; ctx.fillRect(ex - r, ey - r, 2 * r, 2 * r);
-      for (let i = 0; i < 26; i++) { const px = ex + (hash(i * 3 + sx) - .5) * 2 * r, py = ey + (hash(i * 5 + sx) - .5) * 2 * r, sr = 6 + fill * 14; ctx.fillStyle = G.mix('#3a1018', '#c01828', fill); ctx.beginPath(); ctx.arc(px, py, sr, 0, G.TAU); ctx.fill(); }
-      ctx.restore(); G.duct([[ex, ey - 8], [ex, ey + 8]], 4 + no * 4, {wall: '#e04050', lum: '#900c14', wt: 3}); }
-    ctx.fillStyle = '#c89aa0'; ctx.beginPath(); ctx.ellipse(cx, cy + 110, 50, 44, 0, 0, G.TAU); ctx.fill(); G.text(cx, cy + 110, 'Urethra', {fs: 12, col: '#3a1a20'});
+    const el = (X, Y, a, b, f, s, w = 2) => { ctx.beginPath(); ctx.ellipse(X, Y, a, b, 0, 0, G.TAU); ctx.fillStyle = f; ctx.fill(); if (s) { ctx.strokeStyle = s; ctx.lineWidth = w; ctx.stroke(); } };
+    el(cx, cy, 246, 206, '#c08a74', '#e8b8a0', 5); el(cx, cy, 230, 190, '#d8a090'); el(cx, cy + 2, 218, 178, '#e8c4b0', '#f4e4d4', 4); for (let i = 0; i < 90; i++) { const a = i / 90 * G.TAU; ctx.strokeStyle = 'rgba(170,100,90,.4)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * 224, cy + Math.sin(a) * 184, 5, a, a + 2); ctx.stroke(); }
+    for (const sx of [-1, 1]) { const ex = cx + sx * 96, ey = cy - 30, r = 88 + fill * 14; el(ex, ey, r + 12, r + 8, '#f2ead8', '#b8a488', 2); ctx.setLineDash([12, 4]); ctx.strokeStyle = 'rgba(150,130,100,.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(ex, ey, r + 6, r + 2, 0, 0, G.TAU); ctx.stroke(); ctx.setLineDash([]); el(ex, ey, r, r - 4, '#c06a6e'); ctx.save(); ctx.beginPath(); ctx.ellipse(ex, ey, r, r - 4, 0, 0, G.TAU); ctx.clip();
+      for (let i = 0; i < 46; i++) { const a = i * 2.4, q = Math.sqrt((i + .6) / 46) * r, px = ex + Math.cos(a) * q, py = ey + Math.sin(a) * q, s = (6.5 + fill * 8) * (.8 + G.hash(i * 3 + sx) * .4); if (q < 17) continue; ctx.fillStyle = '#e89a96'; G.blobPath(px, py, s + 2.5, s * .85 + 2.5, i, .16); ctx.fill(); ctx.fillStyle = G.mix('#3a0c14', '#8a0c18', fill); G.blobPath(px, py, s, s * .85, i, .16); ctx.fill(); if (fill > .3) for (let k = 0; k < 3; k++) G.rbc(px + Math.cos(k * 2.1 + i + G.t * .4) * s * .5, py + Math.sin(k * 2.1 + i + G.t * .4) * s * .42, 4.2, i + k); } ctx.restore(); G.artery(ex, ey, 15 + no * 5, .55 - no * .5); }
+    el(cx, cy + 116, 66, 50, '#e8d4c0', '#b8a488', 2); el(cx, cy + 116, 60, 44, '#c87a80'); for (let i = 0; i < 26; i++) { const a = i * 2.4, q = .4 + .55 * Math.sqrt((i + 1) / 26); ctx.fillStyle = G.mix('#4a1020', '#8a1420', fill * .6); G.blobPath(cx + Math.cos(a) * 56 * q, cy + 116 + Math.sin(a) * 40 * q, 6, 4.6, i, .16); ctx.fill(); } el(cx, cy + 116, 26, 13, '#f0b8b0', '#8a3a48'); ctx.fillStyle = '#3a0c18'; ctx.beginPath(); ctx.ellipse(cx, cy + 116, 19, 4, 0, 0, G.TAU); ctx.fill(); G.label(cx + 8, cy + 117, 'Urethra', cx + 190, 560, {fs: 12});
+    el(cx, cy - 158, 15, 10 - occ * 5, '#4a4aa8', '#b8b0f0', 3); for (const m of [-1, 1]) { G.artery(cx + m * 34, cy - 154, 8, .1); el(cx + m * 52, cy - 148, 6, 6, '#f2e0a0', '#8a6a30', 2); }
     G.label(cx - 95, cy - 30, fill > .4 ? 'Blood-filled spaces' : 'Corpus cavernosum', 140, 40, {fs: 13}); G.label(cx + 95 + 95, cy - 30, 'Tunica albuginea', 640, 60, {fs: 13});
     // veins on surface
-    for (const a of [-.6, -2.5]) { const vx = cx + Math.cos(a) * 205, vy = cy + Math.sin(a) * 170; ctx.fillStyle = '#4a5ab0'; ctx.beginPath(); ctx.ellipse(vx, vy, 16, 12 - occ * 9, a, 0, G.TAU); ctx.fill(); }
+    for (const a of [-.6, -2.5]) { const vx = cx + Math.cos(a) * 205, vy = cy + Math.sin(a) * 170; ctx.fillStyle = '#7a78c8'; ctx.beginPath(); ctx.ellipse(vx, vy, 19, 14 - occ * 9, a, 0, G.TAU); ctx.fill(); ctx.fillStyle = '#26226a'; ctx.beginPath(); ctx.ellipse(vx, vy, 14, Math.max(1.5, 10 - occ * 8.5), a, 0, G.TAU); ctx.fill(); }
     if (occ > .3) G.label(cx + Math.cos(-.6) * 205, cy + Math.sin(-.6) * 170, 'Veins squeezed shut', 640, 130, {fs: 13});
     if (no > .05) G.flow(Math.round(4 + fill * 10), 2, (u, i) => [cx + (i % 2 ? 95 : -95) + Math.cos(i) * u * 70, cy - 30 + Math.sin(i) * u * 70], .4, (x, y, i) => G.rbc(x, y, 5, i));
     // signalling inset
@@ -263,21 +242,20 @@ S.push({id: 'pcos', sim: SIM, lv: 'Organ', title: 'Polycystic ovary syndrome: in
     const fix = 1 - tx * .7;
     // ovary
     const cx = 380, cy = 320;
-    ctx.fillStyle = '#e8c8c0'; ctx.beginPath(); ctx.ellipse(cx, cy, 250, 170, 0, 0, G.TAU); ctx.fill(); G.tissue(cx - 150, cy - 90, 300, 180, '#e0b8b0', 2, 60, .6);
-    ctx.strokeStyle = G.mix('#c0a0a0', '#f0f0f0', stall * fix); ctx.lineWidth = 4 + stall * 8 * fix; ctx.beginPath(); ctx.ellipse(cx, cy, 250, 170, 0, 0, G.TAU); ctx.stroke();
+    G.ovary(cx, cy, 262, 182, {cap: stall * fix, eggs: 40});
     // follicles: normal one dominant vs ring of small
     const n = 12;
     for (let i = 0; i < n; i++) { const a = i / n * G.TAU, small = stall * fix; const r = (i === 0 ? 28 + (1 - small) * 50 * (G.step === 0 || tx > .5 ? 1 : 1 - drv * .5) : 18 + (1 - small) * 4);
       const rx = cx + Math.cos(a) * (small > .3 ? 200 : 150 - (i === 0 ? 60 : 0)), ry = cy + Math.sin(a) * (small > .3 ? 130 : 90);
-      ctx.fillStyle = '#20181c'; ctx.beginPath(); ctx.arc(rx, ry, r, 0, G.TAU); ctx.fill(); ctx.strokeStyle = G.mix('#e8c070', '#d08050', drv * fix); ctx.lineWidth = 4 + drv * 5 * fix; ctx.stroke(); if (i === 0 || small < .3) G.dot(rx - r * .4, ry, 5, '#f0e0d0'); }
+      G.follicle(rx, ry, r, {theca: drv * fix, at: 2.6 + i, egg: i === 0 || small < .3 || i % 3 === 0}); }
     G.label(cx + 200, cy, stall > .3 && tx < .5 ? 'Ring of small stalled follicles' : 'Dominant follicle', 800, 560, {fs: 13});
     if (drv > .3) G.label(cx + 150, cy - 90, 'Theca cells making androgens', 800, 470, {fs: 13, col: '#ffb090', a: drv * fix});
     // hormones top
-    G.cell(500, 50, 70, 28, {fill: '#d8a8c0', edge: '#906080', nr: .3, seed: 2}); G.text(500, 50, 'Pituitary', {fs: 13, col: '#3a1a2a'});
+    G.pitu(500, 52, 30); G.text(560, 40, 'Pituitary', {fs: 13, col: '#ffd8e4', al: 'left'});
     G.flow(Math.round(3 + drv * 10 * fix), 2, u => G.along([[470, 70], [420, 120], [380, 150]], u), .3 + drv * .3 * fix, (x, y) => G.ion(x, y, 'LH', '#e8c04a', 12));
     G.flow(4, 4, u => G.along([[530, 70], [560, 120], [520, 160]], u), .25, (x, y) => G.ion(x, y, 'FSH', '#7fd6e8', 13));
     // pancreas/insulin
-    G.cell(860, 130, 90, 34, {fill: '#e8c090', edge: '#a08050', nuc: false, seed: 6}); G.text(860, 130, 'Pancreas', {fs: 13, col: '#3a2a10'});
+    G.art('pancreas', 860, 130, 220); G.text(860, 50, 'Pancreas', {fs: 13, col: '#ffe0c0'});
     if (drv > .05) G.flow(Math.round(8 * drv * fix), 6, u => G.along([[820, 160], [700, 240], [600, 300]], u), .3, (x, y) => G.ion(x, y, 'Ins', '#40e0a0', 12, drv));
     if (drv > .05) G.flow(Math.round(10 * drv * fix), 8, u => G.along([[560, 330], [720, 360], [900, 300]], u), .25, (x, y) => G.ion(x, y, 'T', '#f0a040', 11, drv));
     if (drv > .3) G.text(900, 270, 'Acne, hirsutism', {fs: 13, col: '#ffb090', a: drv * fix});

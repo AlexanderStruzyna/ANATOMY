@@ -9,33 +9,28 @@ S.push({id: 'parietal', sim: 'digestive', lv: 'Cell', title: 'Stomach acid: the 
     {t: 'The proton pump', d: 'The final step is the <b>H⁺/K⁺-ATPase</b> on the cell\'s lumen side: it swaps K⁺ in for H⁺ out using ATP, concentrating acid about a million-fold. Cl⁻ follows to make HCl. Bicarbonate leaves the other side into the blood (the "alkaline tide").'},
     {t: 'Ulcer: the defenses fail', d: '<b>NSAIDs</b> block prostaglandins that keep mucus, bicarbonate and blood flow up; <b>H. pylori</b> damages the lining and raises acid. Acid and pepsin then digest the wall. If the ulcer erodes into an artery (e.g. the gastroduodenal artery behind the duodenum) it bleeds.'}],
   tx: {on: 'IV pantoprazole (PPI)', d: 'PPIs are activated by acid in the parietal cell\'s canaliculus and bind the H⁺/K⁺ pump permanently, so acid stops until the cell makes new pumps (1–2 days). Raising gastric pH above about 6 also helps clots over a bleeding ulcer hold, because pepsin and acid dissolve clot. H₂ blockers (famotidine) block only the histamine signal, so they are weaker.', at: 2},
-  draw(G) { const {ctx} = G; G.bg('#1a1410', '#060504');
-    const sig = G.on(1), pump = G.on(2) * (1 - G.tx * .95), ulc = G.on(3);
-    // lumen at top
-    ctx.fillStyle = '#3a3418'; ctx.fillRect(0, 0, 1000, 150); G.text(90, 30, 'Stomach lumen  pH ' + (pump > .5 ? '1.5' : G.tx > .5 ? '6' : '2'), {fs: 15, col: '#f0e070', al: 'left'});
-    // mucus layer
-    ctx.fillStyle = G.rgba('#e8f0f8', .55); ctx.beginPath(); ctx.moveTo(0, 150); for (let x = 0; x <= 1000; x += 20) ctx.lineTo(x, 120 + Math.sin(x * .03 + G.t) * 6 + (x > 600 && x < 820 ? ulc * 40 : 0)); ctx.lineTo(1000, 160); ctx.lineTo(0, 160); ctx.fill();
-    G.label(150, 130, 'Mucus + bicarbonate gel', 200, 80, {fs: 13});
-    // surface cells
-    for (let i = 0; i < 12; i++) { const x = 40 + i * 84, dead = x > 600 && x < 820 ? ulc : 0; G.cell(x, 190, 38, 30, {fill: G.mix('#f0b0b8', '#5a2a20', dead), edge: '#a05060', nr: .3, alpha: 1 - dead * .8, seed: i}); }
-    // ulcer crater
-    if (ulc > .05) { ctx.fillStyle = G.rgba('#3a1008', ulc); ctx.beginPath(); ctx.moveTo(600, 160); ctx.quadraticCurveTo(710, 400 * ulc + 160, 820, 160); ctx.fill(); ctx.fillStyle = '#c02020'; ctx.beginPath(); ctx.arc(710, 160 + 220 * ulc, 16, 0, G.TAU); ctx.fill();
-      G.flow(10, 3, u => [710 + Math.sin(u * 10) * 10, 160 + 220 * ulc - u * 230], .5 * (1 - G.tx * .8), (x, y) => G.rbc(x, y, 8, 0, '#c02030', ulc)); G.label(710, 160 + 220 * ulc, G.tx > .5 ? 'Clot holding over the vessel' : 'Ulcer eroding an artery', 860, 300, {fs: 13, col: '#ffb0a0'}); }
-    // parietal cell
-    const px = 330, py = 370;
-    G.cell(px, py, 150, 110, {fill: '#f0a0b0', edge: '#a04060', org: 14, nr: .25, nx: -.5, ny: .3, seed: 3});
-    ctx.strokeStyle = '#3a3418'; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(px, py - 110); ctx.bezierCurveTo(px + 10, py - 50, px + 60, py - 20, px + 40, py + 30); ctx.stroke();
-    G.label(px - 70, py + 20, 'Parietal cell', 120, 560, {fs: 13}); G.label(px + 30, py - 20, 'Canaliculus (acid channel)', 560, 470, {fs: 13});
-    // pumps along canaliculus
-    for (let i = 0; i < 4; i++) { const u = i / 3, x = px + 5 + u * 40 + Math.sin(u * 3) * 10, y = py - 100 + u * 120; G.channel(x, y, {col: G.tx > .5 ? '#607080' : '#40c0a0', open: pump * .9, ang: 1.2, h: 26, w: 20, x: G.tx > .5});
-      if (pump > .05) G.flow(3, i * 5, v => [x + v * 30, y - v * 40], 1, (ax, ay) => G.ion(ax, ay, 'H', '#ff6060', 8, pump)); }
-    G.label(px + 20, py - 60, G.tx > .5 ? 'H⁺/K⁺ pumps locked by PPI' : 'H⁺/K⁺-ATPase (proton pump)', 740, 400, {fs: 13, col: G.tx > .5 ? '#7af0a0' : undefined});
-    if (pump > .05) G.flow(16, 9, (u, i) => [px + 20 + (i % 8) * 40 - 140, 140 - u * 110], .35, (x, y) => G.ion(x, y, 'H', '#ff6060', 7, pump));
-    // signals from below
-    if (sig > .05) { const sg = [['His', '#c080ff', 200], ['Gas', '#60c0ff', 330], ['ACh', '#ffd040', 460]];
-      for (const [s, c, x] of sg) G.flow(4, x, u => [x + Math.sin(u * 6) * 10, 590 - u * 110], .4, (ax, ay) => G.ion(ax, ay, s, c, 11, sig * (s === 'His' && G.tx > .5 ? 1 : 1)));
-      G.label(200, 520, 'Histamine (ECL cell)', 120, 590, {fs: 12, a: sig}); G.label(330, 520, 'Gastrin', 330, 590, {fs: 12, a: sig}); G.label(460, 520, 'ACh (vagus)', 470, 590, {fs: 12, a: sig}); }
-    if (G.tx > .05) G.swarm(8, 13, 260, 270, 160, 140, (x, y) => G.dot(x, y, 5, '#7af0a0', 6, G.tx));
+  draw(G) {
+    const {ctx} = G; G.bg('#2a1a16', '#0a0605');
+    const sig = G.on(1), pump = G.on(2) * (1 - G.tx * .95), ulc = G.on(3), tx = G.tx, UX = 815, dip = x => ulc * 175 * Math.exp(-(((x - UX) / 78) ** 2));
+    G.tissue(0, 220, 1000, 380, '#a85a58', 5, 240); G.gutwall(0, 520, 1000, {h: 190});
+    // lumen with acid, mucus, surface cells
+    ctx.fillStyle = '#5a5020'; ctx.fillRect(0, 0, 1000, 150);
+    G.columnar(-10, 1010, 146, 74, 1, {w: 44, brush: 0, fill: '#e0a8a0', goblet: 1, blood: false, gone: i => ulc > .3 && Math.abs(-10 + i * 44 + 22 - UX) < 96});
+    for (const [d, c] of [[0, 'rgba(214,234,240,.85)'], [16, 'rgba(236,248,252,.6)']]) { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(0, 150); for (let x = 0; x <= 1000; x += 16) ctx.lineTo(x, 104 + d + Math.sin(x * .03 + G.t * .6 + d) * 5 + Math.min(46 - d, dip(x))); ctx.lineTo(1000, 150); ctx.fill(); }
+    if (ulc > .05) { const pit = k => { ctx.beginPath(); ctx.moveTo(UX - 110, 146); ctx.bezierCurveTo(UX - 84, 150, UX - 70 * k, 340 * ulc * k, UX, 350 * ulc * k + 146 * (1 - ulc)); ctx.bezierCurveTo(UX + 70 * k, 340 * ulc * k, UX + 84, 150, UX + 110, 146); ctx.closePath(); }; ctx.save(); ctx.globalAlpha *= ulc; pit(1.06); ctx.fillStyle = '#e8d8a8'; ctx.fill(); pit(1); ctx.fillStyle = '#5a1a14'; ctx.fill(); ctx.restore(); G.pipe([[UX - 190, 372], [UX, 352], [UX + 200, 374]], 15 * ulc, '#c84a48', '#8a1420'); if (tx > .5) G.clot(UX, 330, 40, 24, tx); else G.flow(18, 3, u => [UX + Math.sin(u * 10 + 1) * 16 * u, 345 - u * 270], .45, (x, y, i) => G.rbc(x, y, 11, i, '#c02030', ulc)); G.label(UX, 332, tx > .5 ? 'Clot holds over the artery' : 'Ulcer eats into an artery', 870, 460, {fs: 13, col: '#ffb0a0'}); }
+    G.text(30, 34, 'Stomach acid  pH ' + (pump > .5 ? '1.5' : tx > .5 ? '6' : '2'), {fs: 15, col: '#fff0a0', al: 'left'}); G.label(150, 118, 'Mucus and bicarbonate', 440, 32, {fs: 13});
+    // the pit down to the parietal cell
+    const px = 330, py = 390; ctx.fillStyle = '#5a5020'; ctx.beginPath(); ctx.moveTo(px - 18, 146); ctx.lineTo(px + 18, 146); ctx.lineTo(px + 15, py - 118); ctx.lineTo(px - 15, py - 118); ctx.fill();
+    G.cell(px, py, 178, 124, {fill: '#eaa0a8', edge: '#a04060', org: 20, nr: .25, nx: -.52, ny: .3, seed: 3, wob: .015});
+    // acid channel with finger folds
+    const can = [[px, py - 124], [px + 6, py - 70], [px + 58, py - 34], [px + 46, py + 34]]; for (const [w, c] of [[40, '#a04a58'], [34, '#f6cfc8'], [22, '#6a5c22']]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(...can[0]); ctx.bezierCurveTo(...can[1], ...can[2], ...can[3]); ctx.stroke(); }
+    const Bz = u => { const v = 1 - u, f = j => v ** 3 * can[0][j] + 3 * v * v * u * can[1][j] + 3 * v * u * u * can[2][j] + u ** 3 * can[3][j]; return [f(0), f(1)]; };
+    for (let i = 0; i < 26; i++) { const p = Bz(i / 26), q = Bz(i / 26 + .02), a = Math.atan2(q[1] - p[1], q[0] - p[0]) + (i % 2 ? 1.57 : -1.57); ctx.strokeStyle = '#f6cfc8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(p[0] + Math.cos(a) * 14, p[1] + Math.sin(a) * 14); ctx.lineTo(p[0] + Math.cos(a) * 5, p[1] + Math.sin(a) * 5); ctx.stroke(); }
+    for (let i = 0; i < 5; i++) { const u = .1 + i * .19, p = Bz(u), q = Bz(u + .02), a = Math.atan2(q[1] - p[1], q[0] - p[0]), s = i % 2 ? 1 : -1, x = p[0] - Math.sin(a) * 17 * s, y = p[1] + Math.cos(a) * 17 * s; G.channel(x, y, {col: tx > .5 ? '#70808e' : '#40c0a0', open: pump * .9, ang: a + 1.57, h: 34, w: 26, x: tx > .5}); if (pump > .05) G.flow(3, i * 5 + 40, v => [x + (p[0] - x) * v * 2 - (1 - v) * Math.sin(a) * 22 * s, y + (p[1] - y) * v * 2 + (1 - v) * Math.cos(a) * 22 * s], .6, (ax, ay) => G.ion(ax, ay, 'H', '#ff6060', 8, pump)); }
+    if (pump > .05) G.flow(16, 9, (u, i) => u < .6 ? Bz(1 - u / .6) : [px + (hash(i) - .5) * 24 * (u - .6) * 9, py - 124 - (u - .6) * 560], .16, (x, y) => G.ion(x, y, 'H', '#ff6060', 7, pump));
+    G.label(px - 90, py + 36, 'Parietal cell', 85, 545, {fs: 13}); G.label(...Bz(.95), 'Acid channel', 590, 440, {fs: 13}); G.label(Bz(.3)[0] + 14, Bz(.3)[1], tx > .5 ? 'Pumps locked by the PPI' : 'Proton pump (H⁺/K⁺)', 590, 300, {fs: 13, col: tx > .5 ? '#7af0a0' : undefined});
+    if (sig > .05) { for (const [n, c, x, lab] of [['His', '#c080ff', 220, 'Histamine'], ['Gas', '#60c0ff', 330, 'Gastrin'], ['ACh', '#ffd040', 440, 'Vagus nerve (ACh)']]) { G.recep(x, py + 118 - Math.abs(x - px) * .16, 1.57, sig, c); G.flow(4, x, u => [x + Math.sin(u * 6) * 10, 596 - u * 62], .3, (ax, ay) => G.ion(ax, ay, n, c, 11, sig)); G.label(x, 535, lab, x + (x < 300 ? -20 : x > 400 ? 70 : 0), 588, {fs: 13, a: sig}); } }
+    if (tx > .05) G.swarm(9, 13, 250, 330, 90, 120, (x, y, i) => G.mol(x, y, 9, '#7af0a0', i, tx));
   }});
 S.push({id: 'villus', sim: 'digestive', lv: 'Tissue', title: 'Small intestine villus: how food is absorbed', zout: null,
   kw: /small intestine|small bowel|villus|villi|absorb|malabsorp|celiac|celiac|jejun|ileum|duoden|tpn|enteral|feeding|diarrh/i,
@@ -45,24 +40,23 @@ S.push({id: 'villus', sim: 'digestive', lv: 'Tissue', title: 'Small intestine vi
     {t: 'Fats take the lymph route', d: 'Bile salts pack fats into micelles. Fatty acids enter the enterocyte, are rebuilt into triglycerides and packed into <b>chylomicrons</b>, which are too big for capillaries and enter the lacteal (lymph) instead, bypassing the liver.'},
     {t: 'Villous atrophy', d: 'In celiac disease (gluten-triggered T cells), severe infection, or after long periods without enteral feeding, villi flatten and crypts deepen. Surface area collapses → diarrhea, weight loss, iron/folate/B₁₂ and fat-soluble vitamin deficiencies.'}],
   tx: {on: 'Remove the trigger / feed the gut', d: 'A strict gluten-free diet lets villi regrow over months in celiac disease. In critical illness, early enteral feeding (even trickle feeds) keeps enterocytes fed and the gut barrier intact; enterocytes take much of their fuel straight from the lumen.', at: 3},
-  draw(G) { const {ctx} = G; G.bg('#1a1012', '#060405');
-    const sug = G.on(1), fat = G.on(2), atr = G.on(3) * (1 - G.tx * .8);
-    ctx.fillStyle = '#2a2414'; ctx.fillRect(0, 0, 1000, 600);
-    const vill = (x, h, k) => { const hh = h * (1 - atr * .8), base = 560, w = 70;
-      ctx.fillStyle = '#e8a0a8'; ctx.beginPath(); ctx.moveTo(x - w, base); ctx.lineTo(x - w * .8, base - hh + 40); ctx.quadraticCurveTo(x, base - hh - 30, x + w * .8, base - hh + 40); ctx.lineTo(x + w, base); ctx.fill();
-      ctx.strokeStyle = '#fff0f4'; ctx.lineWidth = 2; for (let i = 0; i < 18; i++) { const u = i / 17, sx = x - w * .8 + u * w * 1.6, sy = base - hh + 40 - Math.sin(u * Math.PI) * 60 + (1 - Math.sin(u * Math.PI)) * 0; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + (u - .5) * 6, sy - 8); ctx.stroke(); }
-      ctx.strokeStyle = '#d02a30'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - w * .5, base); ctx.bezierCurveTo(x - w * .5, base - hh, x + w * .5, base - hh, x + w * .5, base); ctx.stroke();
-      ctx.strokeStyle = '#f0f0c8'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(x, base); ctx.lineTo(x, base - hh + 60); ctx.stroke();
-      if (sug > .05) G.flow(4, k, u => [x - w * .5 + u * 10, base - hh * (1 - u)], .5, (px, py) => G.dot(px, py, 4, '#60c0ff', 4, sug));
-      if (fat > .05) G.flow(3, k + 7, u => [x, base - hh + 60 + u * (hh - 60)], .4, (px, py) => G.dot(px, py, 6, '#ffe060', 6, fat));
-      return base - hh; };
-    let top = 0; for (let i = 0; i < 5; i++) top = vill(110 + i * 195, 380, i);
-    G.label(110, 300, 'Villus', 110, 40, {fs: 13}); G.label(305 - 35 * .5, 450, 'Capillary → portal vein → liver', 300, 590, {fs: 12}); G.label(500, 480, 'Lacteal (lymph)', 640, 590, {fs: 12});
-    G.label(695 - 50, 560 - 380 * (1 - atr * .8) + 50, 'Brush border (microvilli)', 820, 60, {fs: 12});
-    if (sug > .05) { G.swarm(18, 3, 30, 30, 940, 150 + (1 - atr) * 0, (x, y, i) => i % 2 ? G.ion(x, y, 'Glc', '#60c0ff', 10, sug) : G.ion(x, y, 'Na', '#4aa8e8', 9, sug)); }
-    if (fat > .05) G.swarm(10, 9, 60, 60, 880, 120, (x, y) => { G.dot(x, y, 12, '#e8d070', 0, fat * .6); G.dot(x, y, 6, '#ffe060', 6, fat); });
-    if (fat > .3) G.label(520, 120, 'Bile-salt micelles carrying fat', 520, 20, {fs: 13, a: fat});
-    if (atr > .3) G.label(500, 500, 'Flattened villi: far less surface', 500, 220, {fs: 14, col: '#ffb0a0', a: atr});
+  draw(G) {
+    const {ctx} = G; G.bg('#2a2414', '#141008');
+    const sug = G.on(1), fat = G.on(2), atr = G.on(3) * (1 - G.tx * .8), base = 452;
+    G.gutwall(0, 500, 1000, {h: 150});
+    ctx.fillStyle = '#b8605c'; ctx.fillRect(0, base - 14, 1000, 62); G.tissue(0, base - 14, 1000, 62, '#c87a74', 3, 60);
+    for (let i = 0; i < 6; i++) G.crypt(107 + i * 160, base - 12, 58, 40);
+    const H = i => (330 - (i % 2) * 26) * (1 - atr * .8), W = 112;
+    for (let i = 0; i < 7; i++) { const x = 30 + i * 158, h = H(i), t = G.villus(x, base, h, W, {fat, sick: atr * .3}), iw = W / 2 - 24;
+      G.flow(5, i, u => u < .5 ? [x - iw * .6, base - u * 2 * (h - 44)] : [x + iw * .6, base - (1 - u) * 2 * (h - 44)], .1, (px, py) => G.rbc(px, py, 5.5, 0));
+      if (sug > .05) G.flow(Math.round(5 * (1 - atr * .7)), i + 20, u => [x - W / 2 - 24 + u * 56, t + 70 + ((i * 37 + 40) % 120) * (h / 330) + u * 14], .25, (px, py) => G.dot(px, py, 5, '#60c0ff', 5, sug));
+      if (fat > .05) G.flow(4, i + 37, u => [x, t + 66 + u * (h - 66)], .2, (px, py) => G.dot(px, py, 6, '#ffe060', 6, fat)); }
+    G.label(188, base - H(1) + 24, 'Villus', 120, 30, {fs: 13}); G.label(188 - 19, 380, 'Capillary: sugar goes to the liver', 200, 575, {fs: 13}); G.label(504, 400, 'Lymph vessel: fat', 560, 575, {fs: 13});
+    if (atr < .5) G.label(822 + 50, 230, 'Brush border (microvilli)', 850, 30, {fs: 13});
+    if (sug > .05) G.swarm(18, 3, 30, 30, 940, 80, (x, y, i) => i % 2 ? G.ion(x, y, 'Glc', '#60c0ff', 10, sug) : G.ion(x, y, 'Na', '#4aa8e8', 9, sug));
+    if (fat > .05) G.swarm(8, 9, 60, 60, 880, 60, (x, y, i) => { for (let k = 0; k < 12; k++) { const a = k / 12 * G.TAU + G.t * .2; ctx.strokeStyle = `rgba(150,200,120,${fat})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * 7, y + Math.sin(a) * 7); ctx.lineTo(x + Math.cos(a) * 14, y + Math.sin(a) * 14); ctx.stroke(); } G.dot(x, y, 8, '#ffe060', 6, fat); });
+    if (fat > .3) G.label(520, 90, 'Bile-salt droplets carry fat', 480, 25, {fs: 13, a: fat});
+    if (atr > .3) G.label(504, base - 50, 'Flattened villi: far less surface', 500, 250, {fs: 14, col: '#ffb0a0', a: atr});
   }});
 S.push({id: 'portal-htn', sim: 'digestive', lv: 'Organ', title: 'Cutaway: cirrhosis, portal hypertension and varices', zout: null,
   kw: /cirrho|liver|hepat|portal|varice|ascites|encephalopath|lactulose|octreotide|tips|banding|sbp|albumin|jaundice|stellate|fibrosis/i,
@@ -72,31 +66,22 @@ S.push({id: 'portal-htn', sim: 'digestive', lv: 'Organ', title: 'Cutaway: cirrho
     {t: 'Nodules and rising pressure', d: 'Bands of fibrosis surround regenerating nodules (<b>cirrhosis</b>). Resistance to portal flow rises; once the portal–hepatic gradient exceeds <b>10 mmHg</b> collaterals open, and above <b>12</b> varices can bleed.'},
     {t: 'Varices, ascites, encephalopathy', d: 'Blood bypasses the liver through esophageal and gastric veins (varices), the umbilical vein (caput medusae) and rectal veins. Low albumin and high sinusoidal pressure push fluid into the abdomen (ascites). Gut ammonia skips the liver and reaches the brain (encephalopathy).'}],
   tx: {on: 'Octreotide, banding, TIPS', d: 'For a variceal bleed: octreotide constricts splanchnic vessels to lower portal inflow, endoscopic band ligation strangles the varix, ceftriaxone prevents infection, and transfusion is kept restrictive (Hb ~7) so portal pressure does not climb. TIPS creates a stent channel from portal to hepatic vein to decompress the system. Lactulose clears ammonia; non-selective beta-blockers prevent first bleeds.', at: 2},
-  draw(G) { const {ctx} = G; G.bg('#1a1210', '#060404');
-    const inj = G.on(1), cir = G.on(2), comp = G.on(3), dec = G.tx;
-    const cx = 330, cy = 300;
-    // lobule hexagon
-    ctx.save(); ctx.translate(cx, cy);
-    for (let k = 0; k < 6; k++) { const a = k / 6 * G.TAU; ctx.fillStyle = G.mix('#a85038', '#8a6040', cir * .6); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * 230, Math.sin(a) * 230); ctx.lineTo(Math.cos(a + G.TAU / 6) * 230, Math.sin(a + G.TAU / 6) * 230); ctx.fill(); }
-    // plates
-    for (let k = 0; k < 18; k++) { const a = k / 18 * G.TAU; ctx.strokeStyle = '#d88060'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 30, Math.sin(a) * 30); ctx.lineTo(Math.cos(a) * 210, Math.sin(a) * 210); ctx.stroke(); }
-    // scar bands
-    if (inj > .05) { ctx.strokeStyle = G.rgba('#f0e8d0', .2 + inj * .3 + cir * .5); ctx.lineWidth = 6 + cir * 20; for (let k = 0; k < 6; k++) { const a = k / 6 * G.TAU; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 230, Math.sin(a) * 230); ctx.lineTo(Math.cos(a) * (230 - inj * 60 - cir * 150), Math.sin(a) * (230 - inj * 60 - cir * 150)); ctx.stroke(); } }
-    ctx.fillStyle = '#4a3a8a'; ctx.beginPath(); ctx.arc(0, 0, 26, 0, G.TAU); ctx.fill();
-    for (let k = 0; k < 6; k++) { const a = k / 6 * G.TAU; ctx.fillStyle = '#4a3a8a'; ctx.beginPath(); ctx.arc(Math.cos(a) * 230, Math.sin(a) * 230, 14, 0, G.TAU); ctx.fill(); ctx.fillStyle = '#d02a30'; ctx.beginPath(); ctx.arc(Math.cos(a) * 230 + 14, Math.sin(a) * 230, 7, 0, G.TAU); ctx.fill(); }
-    ctx.restore();
-    // flow
-    const res = cir * (1 - dec * .7);
-    G.flow(30, 4, (u, i) => { const a = (i % 6) / 6 * G.TAU + (hash(i) - .5) * .9; const r = 230 * (1 - u); return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; }, .25 * (1 - res * .75), (x, y, i) => G.rbc(x, y, 7, i, '#9a2040'));
-    if (inj > .05) for (let i = 0; i < 6; i++) { const a = i + .3; G.cell(cx + Math.cos(a) * 140, cy + Math.sin(a) * 140, 18, 9, {fill: G.mix('#f0d070', '#c09060', inj), edge: '#a07030', nr: .35, seed: i, alpha: .9}); }
-    G.label(cx, cy, 'Central vein', cx, 40, {fs: 13}); G.label(cx + 230, cy, 'Portal triad', 640, 300, {fs: 13}); if (inj > .2) G.label(cx + Math.cos(.3) * 140, cy + Math.sin(.3) * 140, 'Activated stellate cells laying collagen', 330, 580, {fs: 13, a: inj});
-    // oesophagus + varix on right
-    const ox = 820; ctx.fillStyle = '#e8a0a0'; ctx.fillRect(ox - 50, 60, 100, 420); ctx.fillStyle = '#5a2830'; ctx.fillRect(ox - 20, 60, 40, 420);
-    const vs = comp * (1 - dec * .8); for (let i = 0; i < 5; i++) { ctx.fillStyle = '#4050b0'; ctx.beginPath(); ctx.ellipse(ox - 28 + (i % 2) * 56, 140 + i * 70, 8 + vs * 14, 22 + vs * 10, 0, 0, G.TAU); ctx.fill(); }
-    if (vs > .1) { G.label(ox - 28, 140, 'Esophageal varices', 860, 30, {fs: 13, col: '#a0b0ff', a: vs}); if (G.step === 3 && dec < .5) G.flow(6, 2, u => [ox - 10 + u * 10, 210 + u * 200], .5, (x, y) => G.rbc(x, y, 8, 0, '#c02030', vs)); }
-    if (dec > .05) for (let i = 0; i < 5; i++) { ctx.strokeStyle = G.rgba('#7af0a0', dec); ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(ox - 28 + (i % 2) * 56, 140 + i * 70, 12, 6, 0, 0, G.TAU); ctx.stroke(); }
+  draw(G) {
+    const {ctx} = G; G.bg('#1a1210', '#060404');
+    const inj = G.on(1), cir = G.on(2), comp = G.on(3), dec = G.tx, cx = 268, cy = 305, R = 232, sc = inj * .3 + cir * .7;
+    G.lobule(cx, cy, R, sc); const res = cir * (1 - dec * .7);
+    G.flow(34, 4, (u, i) => { const a = Math.floor(hash(i) * 6) * G.TAU / 6 + (hash(i + 3) - .5) * .9 * Math.min(1, u * 2.4), r = R * .96 * (1 - u); return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; }, .14 * (1 - res * .75), (x, y, i) => G.rbc(x, y, 7, i, '#b02038'));
+    if (inj > .05) for (let i = 0; i < 7; i++) { const a = i * .9 + .3, x = cx + Math.cos(a) * 146, y = cy + Math.sin(a) * 146; ctx.save(); ctx.translate(x, y); ctx.rotate(a + 1.2); for (let k = 0; k < 6; k++) { ctx.strokeStyle = G.rgba('#f0c860', inj); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(Math.cos(k) * 18, Math.sin(k) * 7, Math.cos(k * 1.05) * 34, Math.sin(k * 1.05) * 15); ctx.stroke(); } G.dot(0, 0, 8, '#f0d070', 0, inj); G.dot(0, 0, 4, '#5a3a90', 0, inj); ctx.restore(); }
+    G.label(cx, cy, 'Central vein', 60, 40, {fs: 13}); G.label(cx + R, cy, 'Portal vein, artery, bile duct', 470, 90, {fs: 13}); if (inj > .2) G.label(cx + Math.cos(.3 + .9) * 146, cy + Math.sin(1.2) * 146, 'Stellate cells lay down scar', 200, 585, {fs: 13, a: inj});
+    // the whole liver
+    G.art('liver', 640, 235, 250, {tint: [['#c89a58', .35 * cir]], sx: 1 - .1 * cir}); if (cir > .05) { ctx.save(); ctx.globalAlpha *= cir; for (let i = 0; i < 70; i++) { const a = hash(i) * G.TAU, q = Math.sqrt(hash(i + 5)), x = 628 + Math.cos(a) * 88 * q, y = 222 + Math.sin(a) * 56 * q, r = 5 + hash(i + 8) * 7, g = ctx.createRadialGradient(x - r * .4, y - r * .5, .5, x, y, r); g.addColorStop(0, '#e8b070'); g.addColorStop(1, '#8a4a28'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, G.TAU); ctx.fill(); ctx.strokeStyle = 'rgba(240,226,200,.6)'; ctx.lineWidth = 1.2; ctx.stroke(); } ctx.restore(); }
+    G.pipe([[570, 470], [600, 400], [640, 320]], 13 + 6 * cir * (1 - dec * .4), '#6a78c8', '#2a3478'); G.flow(6, 14, u => G.along([[570, 470], [600, 400], [640, 320]], u), .2 * (1 - res * .7), (x, y, i) => G.rbc(x, y, 8, i, '#8a2048')); G.label(598, 405, res > .4 ? 'Portal vein: high pressure' : 'Portal vein', 520, 500, {fs: 13}); G.label(640, 210, cir > .3 ? 'Lumpy, scarred liver' : 'Smooth liver', 660, 100, {fs: 13});
+    // esophagus with veins under its lining
+    const ox = 890, vs = comp * (1 - dec * .8); G.duct([[ox, 30], [ox, 455]], 34, {wall: '#dc9a90', lum: '#4a1c24', wt: 26}); for (const s of [-1, 1]) for (let k = 0; k < 2; k++) { const P = []; for (let i = 0; i <= 16; i++) P.push([ox + s * (33 - k * 8 * vs) + Math.sin(i * 1.4 + k * 2) * (3 + 6 * vs), 60 + i * 23.5]); G.pipe(P, 3 + vs * (8 - k * 2), '#7a80d0', '#343c88'); }
+    if (vs > .1) G.label(ox - 30, 160, 'Swollen veins (varices)', 850, 20, {fs: 13, col: '#b8c4ff', a: vs}); else G.label(ox, 200, 'Esophagus', 850, 20, {fs: 13}); if (G.step === 3 && dec < .5) G.flow(12, 2, u => [ox - 16 + u * 18 + Math.sin(u * 9) * 8, 220 + u * 230], .4, (x, y, i) => G.rbc(x, y, 10, i, '#c02030', vs));
+    if (dec > .05) for (let i = 0; i < 6; i++) { const x = ox + (i % 2 ? 30 : -30), y = 90 + i * 60; ctx.save(); ctx.globalAlpha *= dec; ctx.strokeStyle = '#1a2a30'; ctx.lineWidth = 8; ctx.beginPath(); ctx.ellipse(x, y, 13, 5, 0, 0, G.TAU); ctx.stroke(); ctx.strokeStyle = '#7af0c0'; ctx.lineWidth = 4.5; ctx.stroke(); ctx.restore(); }
     const hvpg = Math.round(5 + inj * 3 + cir * 9 + comp * 5 - dec * 8 * cir);
-    G.readout(700, 500, 285, [['Portal pressure gradient ' + hvpg, hvpg >= 12 ? '#ff6060' : hvpg >= 10 ? '#ffb03a' : '#5fe08a'], [comp > .3 ? 'Ascites · ammonia ↑ · albumin ↓' : cir > .3 ? 'Collaterals opening' : 'Normal']], 16);
+    G.readout(640, 505, 345, [['Portal pressure gradient ' + hvpg + ' mmHg', hvpg >= 12 ? '#ff6060' : hvpg >= 10 ? '#ffb03a' : '#5fe08a'], [comp > .3 ? 'Belly fluid · ammonia ↑ · albumin ↓' : cir > .3 ? 'Side channels opening' : 'Normal']], 16);
   }});
 S.push({id: 'pancreatitis', sim: 'digestive', lv: 'Cell', title: 'Acute pancreatitis: the gland digests itself', zout: null,
   kw: /pancrea|lipase|amylase|gallstone|trypsin|necrotiz|necrotis|alcohol/i,
