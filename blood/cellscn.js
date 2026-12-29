@@ -764,6 +764,13 @@
         G.text(250, 40, 'Normal blood, 90% saturated', {fs: 22, w: 700, col: GRN, top: 1}); G.text(750, 40, 'Few red cells, 100% saturated', {fs: 22, w: 700, col: RED, top: 1}); G.text(250, 478, 'Hemoglobin 15 g/dL', {fs: 20}); G.text(750, 478, 'Hemoglobin ' + hb.toFixed(G.tx > .02 && G.tx < .98 ? 1 : 0) + ' g/dL', {fs: 20}); G.text(250, 535, '18 mL oxygen in 100 mL', {fs: 25, w: 700, col: GRN, top: 1}); G.text(750, 535, (hb * 1.34).toFixed(G.tx > .02 ? 1 : 0) + ' mL oxygen in 100 mL', {fs: 25, w: 700, col: RED, top: 1}); ctx.restore(); }
     }
   });
+})();
+
+// ---- marrow, iron, white cells and the red cell diseases -------------------
+(() => {
+  const SC = window.CellScenes = window.CellScenes || [];
+  const S = o => SC.push(Object.assign({sim: 'blood'}, o));
+  const {chip, blocked, vessel, cells} = window.BSCN;
 
   S({
     id: 'marrow', title: 'Making a red cell, and what stops the line', lv: 'Tissue', group: 'Marrow',
