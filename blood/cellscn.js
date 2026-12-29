@@ -40,6 +40,9 @@
   // a labelled reaction arrow between two factor chips
   function chip(G, x, y, txt, o = {}) {
     const ctx = G.ctx, a = o.a ?? 1; if (a < .03) return;
+    const mol = {'H\u207a': 'H', 'HCO\u2083\u207b': 'HCO3', 'H\u2082CO\u2083': 'H2CO3', 'H\u2082O': 'H2O', 'CO\u2082': 'CO2'}[txt];
+    if (mol) { if (o.glow) G.glow(x, y, 70, o.edge, .3 + .2 * Math.sin(G.t * 4)); G.atoms(x, y - 10, 30, mol, a); G.text(x, y + 50, txt, {fs: 17, col: '#f2fbff', a, w: 700}); return 90; }
+    if (/^(TF|X |II |V |VIII|XI|IXa|Xa|G6PD|glutathione|NADPH|UGT1A1|ADH)/.test(txt)) { const parts = txt.split(/ \+ /), w = parts.length > 1 ? 44 : 50, n = parts.length; if (o.glow) G.glow(x, y, 90, o.edge || '#8fd4e8', .35 + .2 * Math.sin(G.t * 4)); parts.forEach((q, i) => G.protein(x + (n > 1 ? (i - .5) * 58 : 0), y - 4, n > 1 ? 38 : 46, i ? G.mix(o.edge || '#8fd4e8', '#5a8a6a', .5) : G.mix(o.col || '#2f5f7a', o.edge || '#8fd4e8', .62), {ry: n > 1 ? 34 : 33, seed: txt.length + i, a})); G.text(x, y + 46, txt, {fs: 15, col: '#f2fbff', a, w: 700}); return 120; }
     ctx.save(); ctx.globalAlpha *= a;
     const k = Math.min(1.28, (G.fk || 1) * (G.ts || 1)), h = 16 * k; ctx.font = `700 ${Math.round(15 * k)}px system-ui,sans-serif`; const w = Math.max(54, ctx.measureText(txt).width + 20); x = Math.max(w / 2 + 4, Math.min(996 - w / 2, x));   // a little larger on a phone
     const g = ctx.createLinearGradient(x - w / 2, y - h, x - w / 2, y + h);
@@ -145,23 +148,23 @@
     ],
     tx: {on: 'Give warfarin', at: 4, d: 'Vitamin K dependent factors fall over days, not minutes, and the INR rises. Protein C falls first, which is why bridging matters early. Vitamin K reverses it slowly; four-factor prothrombin complex concentrate replaces the missing factors in minutes when someone is bleeding.'},
     draw(G) {
-      G.bg('#0a1420', '#05090d');
+      G.inblood();
       const ctx = G.ctx;
       // platelet surface along the bottom
-      G.membrane(60, 520, 940, 520, {th: 28, core: 'rgba(230,200,120,.25)', head: '#e0b45a'});
+      G.membrane(-10, 520, 1010, 520, {th: 28, core: 'rgba(230,200,120,.25)', head: '#e0b45a'});
       G.text(500, 566, 'activated platelet surface \u00b7 phospholipid + calcium', {fs: 14, col: '#c8b78a', a: 1 - G.on(5)});
       const A = G.on(0), B = G.on(1), C = G.on(2), D = G.on(3), E = G.on(4), F = G.on(5);
       // initiation
-      chip(G, 150, 120, 'TF + VIIa', {a: A, col: '#6b3f8a', edge: '#c9a8e8', glow: G.step === 0});
-      G.arrow(150, 142, 150, 214, '#c9a8e8', 3, A);
+      chip(G, 150, 112, 'TF + VIIa', {a: A, col: '#6b3f8a', edge: '#c9a8e8', glow: G.step === 0});
+      G.arrow(150, 176, 150, 204, '#c9a8e8', 3, A);
       chip(G, 150, 236, 'X \u2192 Xa', {a: A, col: '#2f5f7a'});
-      G.arrow(178, 236, 300, 236, '#8fd4e8', 3, A);
+      G.arrow(204, 236, 300, 236, '#8fd4e8', 3, A);
       chip(G, 360, 236, 'II \u2192 IIa', {a: A, col: '#7a2f3f', edge: '#f0a0b0'});
-      G.label(150, 96, 'the spark: a few molecules only', 240, 60, {a: G.only(0)});
+      G.label(150, 96, 'the spark: a few molecules only', 330, 90, {a: G.only(0)});
       // amplification: thrombin feeds back
       if (B > .05) {
         ctx.save(); ctx.globalAlpha = B; ctx.setLineDash([7, 6]);
-        G.arrow(360, 262, 330, 430, '#f0a0b0', 3, B); ctx.restore();
+        G.arrow(360, 296, 330, 410, '#f0a0b0', 3, B); ctx.restore();
         chip(G, 300, 452, 'V \u2192 Va', {a: B, col: '#2f6f55', edge: '#9ae6b4'});
         chip(G, 470, 452, 'VIII \u2192 VIIIa', {a: B, col: '#2f6f55', edge: '#9ae6b4'});
         chip(G, 640, 452, 'XI \u2192 XIa', {a: B, col: '#2f6f55', edge: '#9ae6b4'});
@@ -170,12 +173,12 @@
       // propagation complexes
       if (C > .05) {
         chip(G, 700, 300, 'IXa + VIIIa', {a: C, col: '#2f5f7a', edge: '#8fd4e8', glow: G.step === 2});
-        G.text(700, 272, 'tenase', {fs: 13, col: '#8fd4e8', a: C});
-        G.arrow(700, 322, 700, 420, '#8fd4e8', 3, C);
+        G.text(700, 252, 'tenase', {fs: 13, col: '#8fd4e8', a: C});
+        G.arrow(700, 362, 690, 415, '#8fd4e8', 3, C);
         chip(G, 860, 300, 'Xa + Va', {a: C, col: '#7a2f3f', edge: '#f0a0b0', glow: G.step === 2});
-        G.text(860, 272, 'prothrombinase', {fs: 13, col: '#f0a0b0', a: C});
+        G.text(860, 252, 'prothrombinase', {fs: 13, col: '#f0a0b0', a: C});
         // thrombin burst particles
-        G.swarm(Math.round(30 * C), 7, 560, 120, 380, 260, (x, y, i) => G.dot(x, y, 5, '#f06a86', 8, C * .9));
+        G.swarm(Math.round(30 * C), 7, 560, 120, 380, 260, (x, y, i) => G.protein(x, y, 11, '#f06a86', {seed: i % 3 + 1, a: C}));
         G.label(760, 180, 'thrombin burst: a thousand times faster', 700, 90, {a: G.only(2)});
       }
       // fibrin
@@ -363,33 +366,23 @@
       // capillary network
       const nodes = [];
       for (let i = 0; i < 7; i++) for (let j = 0; j < 4; j++) nodes.push([110 + i * 130, 110 + j * 110 + (i % 2) * 24]);
-      ctx.save(); ctx.strokeStyle = '#6d2a32'; ctx.lineWidth = 16; ctx.lineCap = 'round';
-      for (let i = 0; i < nodes.length; i++) {
-        const [x, y] = nodes[i];
-        if (i + 4 < nodes.length) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(nodes[i + 4][0], nodes[i + 4][1]); ctx.stroke(); }
-        if ((i + 1) % 4) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(nodes[i + 1][0], nodes[i + 1][1]); ctx.stroke(); }
-      }
-      ctx.strokeStyle = '#3a1016'; ctx.lineWidth = 11;
-      for (let i = 0; i < nodes.length; i++) {
-        const [x, y] = nodes[i];
-        if (i + 4 < nodes.length) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(nodes[i + 4][0], nodes[i + 4][1]); ctx.stroke(); }
-        if ((i + 1) % 4) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(nodes[i + 1][0], nodes[i + 1][1]); ctx.stroke(); }
-      }
-      ctx.restore();
+      G.tissue(0, 0, 1000, 600, G.mix('#8a4a4c', '#5a4a5a', G.on(1) * (1 - heal) * .8), 7, 260);
+      { const L = [], T = []; nodes.forEach(([x, y], i) => { const w = k => (G.hash(i * 7 + k) - .5) * 46; if (i + 4 < nodes.length) { const q = nodes[i + 4]; L.push([[[x, y], [(x * 2 + q[0]) / 3, (y * 2 + q[1]) / 3 + w(1)], [(x + 2 * q[0]) / 3, (y + 2 * q[1]) / 3 + w(2)], q], 14]); } if ((i + 1) % 4) { const q = nodes[i + 1]; L.push([[[x, y], [x + w(3), (y * 2 + q[1]) / 3], [q[0] + w(4), (y + 2 * q[1]) / 3], q], 12]); } }); for (let j = 0; j < 4; j++) { L.push([[[-20, nodes[j][1] - 10], [60, nodes[j][1] + 8], nodes[j]], 14]); const q = nodes[24 + j]; L.push([[q, [950, q[1] - 8], [1020, q[1] + 6]], 14]); } G.tree(L, {wall: '#cf7a78', lum: '#5a0c16', cap: 'round'}); G.flow(64, 3, (u, i) => { const e = L[Math.floor(G.hash(i) * L.length)][0]; return G.along(e, G.on(1) * (1 - heal) > .4 && i % 3 ? u * .35 : u); }, .12, (x, y, i) => G.rbc(x, y, 9, i)); }
       // tissue factor storm
       if (G.on(0) > .05) G.swarm(Math.round(26 * G.on(0) * (1 - heal * .85)), 2, 70, 80, 860, 420,
-        (x, y) => G.dot(x, y, 5, '#c9a8e8', 8, G.on(0) * (1 - heal * .85)));
+        (x, y) => G.protein(x, y, 9, '#c9a8e8', {seed: 2, a: G.on(0) * (1 - heal * .85)}));
       if (G.only(0) > .1) G.label(500, 60, 'tissue factor everywhere at once', 500, 50, {a: G.only(0), col: '#c9a8e8'});
       // microthrombi at the nodes
       const clot = G.on(1) * (1 - heal * .8);
       nodes.forEach(([x, y], i) => {
         if (G.hash(i) > .62) return;
-        if (clot > .05) { G.dot(x, y, 13 * clot, '#8a1a22', 0, clot); G.platelet(x, y, 7, .7, clot); }
+        if (clot > .05) { G.clot(x, y, 34, 20, clot, i + 2); G.platelet(x - 9, y + 3, 7, .7, clot); G.platelet(x + 10, y - 4, 6, .7, clot); }
       });
       if (G.only(1) > .1) G.label(nodes[9][0], nodes[9][1], 'microthrombi plug the capillaries', 320, 520, {a: G.only(1)});
       // consumption bars
       if (G.on(2) > .05) {
         const d = G.on(2) * (1 - heal);
+        ctx.fillStyle = 'rgba(6,10,16,.82)'; ctx.beginPath(); ctx.roundRect(24, 416, 380, 176, 10); ctx.fill();
         G.bar(46, 436, 44, 90, G.lerp(.8, .14, d), '#ffd166', 'platelets');
         G.bar(142, 436, 44, 90, G.lerp(.8, .12, d), '#9ae6b4', 'fibrinogen');
         G.bar(238, 436, 44, 90, G.lerp(.25, .85, d), '#ff8a8a', 'PT');
@@ -422,12 +415,12 @@
       const sx = 250, sy = 300;
       if (G.on(1) > .05) {
         G.glow(sx, sy, 190, '#7a2f3f', .35 * G.on(1));
-        G.cell(sx, sy, 150, 120, {fill: '#6d2a38', edge: '#b0546a', nuc: false, alpha: G.on(1) * .9, wob: .07});
-        G.text(sx, sy - 140, 'spleen', {fs: 17, col: '#f0b4c0', a: G.on(1)});
-        G.wbc(sx, sy, 48, G.on(1));
+        G.art('spleen', 105, 110, 150, {a: G.on(1)}); ctx.save(); ctx.globalAlpha *= G.on(1); ctx.strokeStyle = 'rgba(240,180,192,.6)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(130, 150); ctx.lineTo(170, 215); ctx.stroke(); ctx.beginPath(); ctx.arc(sx, sy, 178, 0, G.TAU); ctx.save(); ctx.clip(); G.tissue(sx - 180, sy - 180, 360, 360, '#8a2c3a', 4, 90); for (let i = 0; i < 34; i++) { const a = i * 2.4, q = 90 + (i * 37) % 88; G.rbc(sx + Math.cos(a) * q, sy + Math.sin(a) * q, 13, i, '#9a202c', .75); } ctx.restore(); ctx.strokeStyle = '#e0a0ac'; ctx.lineWidth = 3; ctx.stroke(); ctx.restore(); G.cell(sx - 18, sy + 6, 118, 96, {fill: '#c8b4d8', edge: '#7a5a9a', nr: .3, nx: -.45, ny: .1, seed: 4, wob: .06, alpha: G.on(1)}); for (let i = 0; i < 3; i++) { G.dot(sx - 10 + i * 24, sy + 50 - i * 9, 14, '#8a5a9a', 0, .7 * G.on(1)); G.rbc(sx - 10 + i * 24, sy + 50 - i * 9, 8, i, '#a02832', .8 * G.on(1)); }
+        G.text(105, 30, 'spleen', {fs: 17, col: '#f0b4c0', a: G.on(1)});
+        G.text(sx, sy + 200, 'macrophage in the spleen', {fs: 14, col: '#e8d8f4', a: G.on(1)});
         // antibody-coated cell being eaten
         const eat = (Math.sin(G.t * .9) * .5 + .5);
-        const cx = sx + 120 - eat * 110, cy = sy - 10;
+        const cx = sx + 148 - eat * 110, cy = sy - 10;
         G.rbc(cx, cy, 18 * (1 - eat * .55), 0, '#c8242c', G.on(1) * (1 - G.tx * .7));
         for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; G.dot(cx + Math.cos(a) * 20, cy + Math.sin(a) * 15, 4, '#7fd6e8', 5, G.on(1) * (1 - G.tx * .6)); }
         G.label(cx, cy - 26, 'antibody-coated red cell', 420, 120, {a: G.only(1)});
@@ -435,9 +428,9 @@
       }
       const vy = 300, vr = 70;
       ctx.save(); ctx.globalAlpha = .95;
-      G.tube(560, 1000, vy, vr, {wall: '#7d3a44', lum: '#2a0d12', wt: 10});
+      G.tube(490, 1010, vy, vr, {wall: '#b8545a', lum: '#4a0e18', wt: 24});
       ctx.restore();
-      G.flow(8, 6, u => [560 + u * 460, vy + Math.sin(u * 8) * vr * .5], .09, (x, y, i) => {
+      G.flow(8, 6, u => [490 + u * 520, vy + Math.sin(u * 8) * vr * .5], .09, (x, y, i) => {
         const pop = G.on(2) > .3 && i % 4 === 0;
         if (!pop) return G.rbc(x, y, 15, i, '#c8242c');
         const ph = (G.t * .6 + i * .3) % 1;
@@ -445,9 +438,9 @@
         else G.glow(x, y, 40, '#ff6a6a', .5 * (1 - ph));
       });
       if (G.on(2) > .1) {
-        G.swarm(14, 8, 580, vy - 40, 400, 90, (x, y) => G.dot(x, y, 5, '#ff6a6a', 7, G.on(2) * .9));
+        G.swarm(14, 8, 580, vy - 40, 400, 90, (x, y) => G.hemo(x, y, 9, 4, G.on(2) * .95));
         G.label(780, vy - 50, 'free hemoglobin in plasma', 790, 110, {a: G.only(2)});
-        G.text(780, vy + vr + 36, 'haptoglobin mops it up and is cleared \u2192 haptoglobin falls to zero', {fs: 14, col: '#cfe3ee', a: G.on(2)});
+        G.text(750, vy + vr + 52, 'haptoglobin mops it up and is cleared \u2192 haptoglobin falls to zero', {fs: 14, col: '#cfe3ee', a: G.on(2)});
       }
       // marrow answer: reticulocytes
       if (G.on(3) > .05) {
@@ -488,7 +481,7 @@
     ],
     tx: {on: 'Fix the cause (insulin, fluids)', at: 2, d: 'Insulin stops ketone production and lets the liver burn the ketones already made, regenerating bicarbonate. Fluids restore perfusion so lactate is cleared. The gap closes, bicarbonate climbs back, and the breathing settles. Bicarbonate from a bottle is rarely the answer: it buys numbers, not time.'},
     draw(G) {
-      G.bg('#0a141a', '#05090d');
+      G.inblood({a: .26});
       const ctx = G.ctx, heal = G.tx, load = G.on(1) * (1 - heal * .9);
       // equation row
       const y = 210;
@@ -503,7 +496,7 @@
       chip(G, 810, y, 'CO\u2082', {a: Math.max(.35, G.on(2)), col: '#6b3f8a', edge: '#c9a8e8', glow: G.step === 3});
       // acid raining in
       if (load > .05) G.flow(14, 4, u => [60 + G.hash(u * 50) * 220, 40 + u * 150], .35,
-        (x, yy, i, u) => G.ion(x, yy, 'H', '#ff6a6a', 9, load * (1 - u * .3)));
+        (x, yy, i, u) => G.atoms(x, yy, 15, 'H', load * (1 - u * .3)));
       if (G.only(1) > .1) G.label(150, 90, 'ketoacids, lactate, retained acid', 300, 60, {a: G.only(1)});
       // bicarbonate tank draining
       const hco3 = G.lerp(24, 8, G.on(2) * (1 - heal));
@@ -514,16 +507,10 @@
       const br = G.on(3), rate = 1 + br * 1.6;
       const lx = 700, ly = 410, sw = .5 + .5 * Math.sin(G.t * TAUr(rate));
       function TAUr(f) { return f * 2.2; }
-      ctx.save(); ctx.globalAlpha = .35 + br * .65;
-      for (const s of [-1, 1]) {
-        ctx.beginPath();
-        ctx.ellipse(lx + s * 56, ly + 10, 46 + sw * 7 * br, 72 + sw * 10 * br, s * .12, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(200,120,140,.35)'; ctx.fill(); ctx.strokeStyle = '#d88ea0'; ctx.lineWidth = 3; ctx.stroke();
-      }
-      ctx.restore();
+      G.art('lungs', lx, ly, 172 * (1 + .07 * sw * (.3 + br)), {a: .55 + .45 * br});
       G.text(lx, ly + 108, br > .3 ? 'Kussmaul breathing: deep and sighing' : 'quiet breathing', {fs: 15, col: '#f0b4c0', a: .6 + br * .4});
-      if (br > .05) G.flow(10, 17, u => [lx + (G.hash(u * 20) - .5) * 90, ly - 60 - u * 120], .5,
-        (x, yy, i, u) => G.dot(x, yy, 6, '#c9a8e8', 6, br * (1 - u)));
+      if (br > .05) G.flow(9, 17, (u, i) => [lx + 10 + (G.hash(i) - .5) * 60 * u, ly - 90 - u * 90], .5,
+        (x, yy, i, u) => G.atoms(x, yy, 9, 'CO2', br * (1 - u), i));
       // pH dial
       const pH = G.lerp(7.40, 7.12, G.on(2) * (1 - heal)) + G.on(3) * .09 * (1 - heal);
       const ok = pH > 7.34;
@@ -533,8 +520,8 @@
         G.text(500, 110, 'expected PaCO\u2082 \u2248 1.5 \u00d7 ' + hco3.toFixed(0) + ' + 8 = ' + exp.toFixed(0) + ' \u00b1 2 mmHg', {fs: 17, col: '#ffd166', a: G.on(4)});
         G.text(500, 138, 'higher means the patient is tiring \u00b7 lower means a second, respiratory alkalosis', {fs: 14, col: '#cfe3ee', a: G.on(4)});
       }
-      if (G.on(5) > .1) {
-        chip(G, 210, 470, 'kidney: NH\u2084\u207a out, HCO\u2083\u207b back', {a: G.on(5), col: '#2f5f7a', edge: '#8fd4e8'});
+      if (G.on(5) > .1) { G.kidcut(258, 415, .3, {pipes: false});
+        chip(G, 262, 492, 'kidney: NH\u2084\u207a out, HCO\u2083\u207b back', {a: G.on(5), col: '#2f5f7a', edge: '#8fd4e8'});
         G.text(170, 514, 'days, not minutes', {fs: 13, al: 'left', box: [164, 498, 420, 530], col: '#8fd4e8', a: G.on(5)});
       }
       if (heal > .3) G.text(500, 44, 'Cause treated \u00b7 ketones burned back to bicarbonate \u00b7 gap closing', {fs: 16, col: '#7fe0a0', a: heal});
@@ -552,7 +539,7 @@
       {t: 'The delta ratio', d: 'Compare how far the gap has risen with how far bicarbonate has fallen. About one to one is a pure high gap acidosis. Much less than one means a normal gap acidosis as well; much more than one means a metabolic alkalosis is hiding underneath, such as the vomiting that started the illness.'}
     ],
     draw(G) {
-      G.bg('#0d1218', '#05090d');
+      G.inblood({a: .22});
       const ctx = G.ctx;
       const base = 420, scale = 2.4;
       const wide = G.on(1), hyper = G.on(2) * (1 - G.on(1) * 0);
@@ -566,8 +553,7 @@
         let y = base;
         for (const [v, c, t] of segs) {
           const h = v * scale;
-          ctx.fillStyle = c; ctx.fillRect(x, y - h, 120, h);
-          ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.strokeRect(x, y - h, 120, h);
+          ctx.save(); ctx.beginPath(); ctx.rect(x, y - h, 120, h); ctx.clip(); ctx.fillStyle = G.mix(c, '#0a1420', .62); ctx.fillRect(x, y - h, 120, h); for (let j = 0, k = 0; j * 13 < h + 14; j++) for (let i = 0; i < 9; i++, k++) { const X = x + 7 + i * 13.3 + (j % 2) * 6 + Math.sin(G.t * 1.3 + k) * 1.4, Y = y - 7 - j * 13 + Math.cos(G.t * 1.1 + k * 2) * 1.4, r = t === 'gap' ? 8.6 : t === 'Cl' ? 7.4 : 6.6, g = ctx.createRadialGradient(X - 2.4, Y - 3, .5, X, Y, r); g.addColorStop(0, G.mix(c, '#ffffff', .7)); g.addColorStop(.6, c); g.addColorStop(1, G.mix(c, '#000000', .5)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X, Y, r, 0, G.TAU); ctx.fill(); } ctx.restore(); ctx.strokeStyle = 'rgba(230,244,252,.7)'; ctx.lineWidth = 2; ctx.strokeRect(x, y - h, 120, h); if (h > 18) { ctx.fillStyle = 'rgba(240,248,252,.88)'; ctx.beginPath(); ctx.roundRect(x + 14, y - h / 2 - 12, 92, 24, 8); ctx.fill(); }
           if (h > 18) G.text(x + 60, y - h / 2, t + ' ' + v.toFixed(0), {fs: 14, col: '#06121a', w: 700});
           y -= h;
         }
@@ -605,12 +591,12 @@
     ],
     tx: {on: 'Insulin with dextrose', at: 2, d: 'Insulin activates the pump and potassium moves into cells within about 15 minutes, lasting a few hours. Dextrose goes with it to stop the glucose falling; check the glucose hourly, because late hypoglycemia is the usual complication. Total body potassium has not changed.'},
     draw(G) {
-      G.bg('#0a1018', '#05090d');
+      G.bg('#3a0e18', '#24080f'); { const c = G.ctx; G.flow(12, 172, (u, i) => [u * 1080 - 40, 70 + G.hash(i) * 170], .03, (x, y, i) => G.rbc(x, y, 20, i, '#a82832', .5)); c.fillStyle = '#d8a49c'; c.fillRect(0, 300, 1000, 300); G.inside(500, 1090, 1500, 800, {fill: '#d89a94', seed: 5, nr: .1}); c.fillStyle = 'rgba(40,14,24,.35)'; c.fillRect(0, 300, 1000, 300); }
       const ctx = G.ctx;
       const my = 300;
       G.membrane(0, my, 1000, my, {th: 34, core: 'rgba(230,200,120,.22)', head: '#e0b45a'});
-      G.text(80, my - 150, 'blood', {fs: 18, col: '#f0a0b0'});
-      G.text(80, my + 170, 'inside the cell', {fs: 18, col: '#9ae6b4'});
+      G.text(80, 40, 'blood', {fs: 18, col: '#f0a0b0'});
+      G.text(80, my + 170, 'inside the cell', {fs: 18, col: '#eafff0'});
       // the pump
       const px = 500, pump = .55 + .45 * Math.sin(G.turn('pump', G.on(3) || G.tx ? 5 : 1.6));
       G.channel(px, my, {col: '#4aa8d8', open: .5 + pump * .4, h: 58, w: 46});
@@ -618,8 +604,8 @@
       // populations
       const out = G.lerp(4.0, 6.6, G.on(2) * (1 - G.tx)) - G.tx * 1.6;
       const nOut = Math.round(G.clamp((out - 2.5) / 5, .1, 1) * 22);
-      G.swarm(nOut, 2, 60, 80, 880, 160, (x, y, i) => G.ion(x, y, 'K', '#c9a8e8', 11));
-      G.swarm(40, 9, 60, my + 60, 880, 180, (x, y, i) => G.ion(x, y, 'K', '#9ae6b4', 10, .85));
+      G.swarm(nOut, 2, 60, 80, 880, 160, (x, y, i) => G.ion(x, y, 'K', '#8a6ad0', 12));
+      G.swarm(40, 9, 60, my + 60, 880, 180, (x, y, i) => G.ion(x, y, 'K', '#8a6ad0', 11));
       // acidosis swap
       if (G.on(2) > .1 && G.tx < .4) {
         const a = G.on(2) * (1 - G.tx);
@@ -655,12 +641,12 @@
     ],
     tx: {on: 'Calcium gluconate', at: 2, d: 'The gap between the resting voltage and the threshold is restored, sodium channels recover, the QRS narrows and the rhythm stabilizes, usually within minutes. Nothing has been shifted or removed, so it must be followed by insulin and dextrose and by a plan to clear the potassium.'},
     draw(G) {
-      G.bg('#0d0f16', '#05090d');
+      G.bg('#0d0f16', '#05090d'); { const im = window.MyoSheet && window.MyoSheet({h: 62, seed: 5}); if (im) { G.ctx.save(); G.ctx.beginPath(); G.ctx.rect(0, 130, 505, 276); G.ctx.clip(); G.ctx.drawImage(im, 0, 0, 1000, 600); G.ctx.fillStyle = 'rgba(16,8,16,.55)'; G.ctx.fillRect(0, 130, 505, 276); G.ctx.restore(); } }
       const k = G.lerp(4.2, 7.6, G.on(0) + G.on(1) * .3);
       const sev = G.clamp((k - 5) / 2.6) * (1 - G.tx * .8);
       // myocyte
       const cx = 270, cy = 270;
-      G.cell(cx, cy, 170, 92, {fill: G.mix('#b4555f', '#7a3f8a', sev * .5), edge: '#e8a0b0', wob: .05});
+      G.cell(cx, cy, 205, 98, {fill: G.mix('#b4555f', '#7a3f8a', sev * .5), edge: '#e8a0b0', wob: .05});
       G.text(cx, cy + 118, 'cardiac myocyte', {fs: 16, col: '#f0b4c0'});
       // voltage scale
       const vx = 540, v0 = 180, v1 = 420;
@@ -722,32 +708,20 @@
       const swell = G.on(2) * (1 - G.tx * .85) * (1 - G.on(3) * .35);
       const na = G.lerp(140, 116, G.on(2)) + G.tx * 5;
       // skull
-      ctx.save(); ctx.strokeStyle = '#cfd8e0'; ctx.lineWidth = 12; ctx.globalAlpha = .9;
-      ctx.beginPath(); ctx.ellipse(320, 290, 215, 185, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
-      // brain
-      ctx.save(); ctx.globalAlpha = .96;
-      const br = 150 + swell * 46;
-      const g = ctx.createRadialGradient(290, 250, 20, 320, 290, br);
-      g.addColorStop(0, '#e9b3c4'); g.addColorStop(1, '#b4707f');
-      ctx.fillStyle = g; G.blobPath(320, 290, br, br * .84, 2, .05); ctx.fill();
-      ctx.strokeStyle = '#8a4a58'; ctx.lineWidth = 3; ctx.stroke();
-      // sulci
-      ctx.strokeStyle = 'rgba(120,60,70,.6)'; ctx.lineWidth = 5;
-      for (let i = 0; i < 7; i++) { ctx.beginPath(); ctx.moveTo(220 + i * 32, 190); ctx.quadraticCurveTo(230 + i * 32, 290, 215 + i * 32, 380); ctx.stroke(); }
-      ctx.restore();
+      G.glow(320, 290, 330, '#3a4a6a', .3); for (const [q, c] of [[230, '#8a7a62'], [225, '#efe4cc'], [212, '#cbb894'], [205, '#f2ead8'], [200, '#a8505a'], [195, '#1c2c40']]) { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(320, 290, q * .98, q * .92, 0, 0, Math.PI * 2); ctx.fill(); } ctx.save(); ctx.beginPath(); ctx.ellipse(320, 290, 191, 179, 0, 0, Math.PI * 2); ctx.clip(); G.art('brainfront', 320, 306, 300 + swell * 76, {tint: ['#8ab0ff', .22 * swell]}); ctx.restore();
       if (swell > .4) G.text(320, 500, 'pressing on the skull: headache, confusion, seizures', {fs: 16, col: '#ff8a8a'});
       // water moving in
       if (G.on(2) > .05) G.flow(12, 7, u => [560 - u * 170, 180 + G.hash(u * 30) * 220], .3,
         (x, y, i, u) => G.dot(x, y, 7, '#7fd6e8', 6, G.on(2) * (1 - G.tx * .8) * (1 - Math.abs(u - .5))));
       // collecting duct + ADH
       const dx = 760;
-      G.tube(dx - 40, dx + 40, 300, 70, {wall: '#5f7a8a', lum: '#101c24', wt: 8});
-      G.text(dx, 170, 'collecting duct', {fs: 15, col: '#8fd4e8'});
+      G.tubule([[dx, 195], [dx, 260], [dx, 340], [dx, 415]], 34, {wt: 34, wall: '#b898c8'}); G.duct([[dx + 130, 190], [dx + 130, 420]], 24, {wall: '#c43a40', lum: '#5a0c18', wt: 9}); G.flow(6, 77, u => [dx + 130, 195 + u * 220], .1, (x, y, i) => G.rbc(x, y, 12, i));
+      G.text(dx - 20, 176, 'collecting duct', {fs: 15, col: '#8fd4e8'});
       if (G.on(1) > .05) {
-        G.channel(dx - 40, 300, {col: '#4aa8d8', open: G.on(1), h: 44, w: 30, ang: Math.PI / 2});
-        chip(G, dx, 120, 'ADH on', {a: G.on(1), col: '#2f5f7a', edge: '#8fd4e8', glow: G.step === 1});
-        G.flow(8, 12, u => [dx + 30 - u * 70, 300 + Math.sin(u * 6) * 30], .35, (x, y, i, u) => G.dot(x, y, 6, '#7fd6e8', 5, G.on(1)));
-        G.text(dx, 430, 'urine concentrated, urine Na high', {fs: 14, col: '#8fd4e8', a: G.on(1)});
+        G.channel(dx + 52, 300, {col: '#4aa8d8', open: G.on(1), h: 62, w: 40, ang: Math.PI / 2});
+        chip(G, dx + 130, 110, 'ADH on', {a: G.on(1), col: '#2f5f7a', edge: '#8fd4e8', glow: G.step === 1});
+        G.flow(8, 12, u => [dx - 10 + u * 130, 300 + Math.sin(u * 6) * 8], .35, (x, y, i, u) => G.dot(x, y, 6, '#7fd6e8', 5, G.on(1)));
+        G.text(dx, 440, 'urine concentrated, urine Na high', {fs: 14, col: '#8fd4e8', a: G.on(1)});
       }
       G.text(500, 46, 'Na\u207a ' + na.toFixed(0) + ' mEq/L', {fs: 22, col: na < 125 ? '#ff8a8a' : '#e8f6fa'});
       if (G.on(3) > .1) G.text(620, 500, 'brain cells pump out osmolytes and shrink back over 48 h', {fs: 15, col: '#9ae6b4', a: G.on(3)});
@@ -768,12 +742,12 @@
     ],
     tx: {on: 'Transfuse one unit', at: 4, d: 'Content rises with every gram of hemoglobin, roughly 1 g/dL per unit in an adult who is not bleeding. Saturation does not change at all, which is the point: the monitor looks identical while delivery improves. Stored blood is low in 2,3-DPG for the first day, so it unloads a little less readily.'},
     draw(G) {
-      G.bg('#0a1018', '#05090d');
+      G.inblood({a: .24}); G.art('lungs', 90, 95, 150, {a: G.step === 1 ? 1 : .55}); 
       const ctx = G.ctx;
       // dissociation curve
       const gx = 520, gy = 100, gw = 420, gh = 340;
       ctx.save(); ctx.strokeStyle = '#3a4f5e'; ctx.lineWidth = 2;
-      ctx.strokeRect(gx, gy, gw, gh); ctx.restore();
+      ctx.fillStyle = 'rgba(5,10,16,.82)'; ctx.beginPath(); ctx.roundRect(gx - 58, gy - 46, gw + 72, gh + 96, 12); ctx.fill(); ctx.strokeRect(gx, gy, gw, gh); ctx.restore();
       G.text(gx + gw / 2, gy + gh + 28, 'PaO\u2082 (mmHg)', {fs: 14, col: '#9fb3c2'});
       G.text(gx - 30, gy + gh / 2, 'SaO\u2082', {fs: 14, col: '#9fb3c2'});
       const shift = G.on(2) * .5 - G.on(3) * .35;
@@ -789,14 +763,9 @@
       if (G.on(2) > .1) G.text(gx + gw / 2, gy - 22, shift > .05 ? 'right shift: warm, acid, CO\u2082, 2,3-DPG \u2192 oxygen let go' : shift < -.05 ? 'left shift: cold, alkalotic, stored blood \u2192 oxygen held on' : '', {fs: 15, col: '#ffd166'});
       // the molecule
       const mx = 240, my = 280, loaded = G.step === 1 ? 4 : G.step === 2 ? 1.5 : 2 + Math.sin(G.t) * 1.4;
-      for (let i = 0; i < 4; i++) {
-        const a = i / 4 * Math.PI * 2 + .6, hx = mx + Math.cos(a) * 72, hy = my + Math.sin(a) * 66;
-        G.cell(hx, hy, 46, 42, {fill: '#8a2f3a', edge: '#e08a98', nuc: false, wob: .06, seed: i});
-        G.dot(hx, hy, 11, '#c9a8e8');
-        if (i < loaded) G.dot(hx + 20, hy - 16, 10, '#7fd6e8', 10);
-      }
-      G.text(mx, my + 140, 'hemoglobin \u00b7 four seats', {fs: 16, col: '#f0b4c0'});
-      G.flow(10, 4, u => [60 + u * 160, 120 + Math.sin(u * 8) * 40], .3, (x, y, i, u) => G.dot(x, y, 8, '#7fd6e8', 8, G.step <= 1 ? 1 : .3));
+      G.hemo(mx, my + 10, 122, loaded); if (G.step === 2) G.flow(8, 6, u => [mx + 40 + u * 190, my + 90 + u * 60], .3, (x, y, i, u) => G.atoms(x, y, 9, 'O2', 1 - u, i));
+      G.text(mx, my + 152, 'hemoglobin \u00b7 four seats', {fs: 16, col: '#f0b4c0'});
+      G.flow(10, 4, u => [70 + u * 130, 130 + u * 70 + Math.sin(u * 8) * 16], .3, (x, y, i, u) => G.atoms(x, y, 10, 'O2', G.step <= 1 ? 1 : .3, i + G.t * .3));
       if (G.on(4) > .1) {
         const hb = G.lerp(60, 90, G.tx);
         G.text(500, 560, 'Delivery = Hb ' + (hb / 10).toFixed(1) + ' g/dL \u00d7 SaO\u2082 \u00d7 1.34 \u00d7 cardiac output', {fs: 17, col: '#cfe3ee', a: G.on(4)});
@@ -827,14 +796,13 @@
     ],
     tx: {on: 'Iron replacement', at: 2, d: 'Oral iron on alternate days is better absorbed than daily, because each dose raises hepcidin for about a day. Intravenous iron when the gut will not do it. The reticulocytes rise within a week and hemoglobin by about 1 g/dL every two weeks; the MCV stays low for months while the old small cells are still in circulation.'},
     draw(G) {
-      G.bg('#140e10', '#05090d');
-      const ctx = G.ctx;
+      G.bg('#140e10', '#05090d'); const ctx = G.ctx; G.bonecut(-20, 205, 1040, 215, {}); ctx.fillStyle = 'rgba(48,8,14,.62)'; ctx.fillRect(0, 228, 1000, 169);
       // kidney + EPO
       if (G.on(0) > .05) {
-        G.cell(90, 110, 48, 62, {fill: '#7a4a3a', edge: '#d8a080', nuc: false, alpha: G.on(0), wob: .08});
-        G.text(90, 186, 'kidney', {fs: 14, col: '#d8a080', a: G.on(0)});
-        G.flow(7, 2, u => [120 + u * 180, 110 + Math.sin(u * 6) * 30], .3, (x, y, i, u) => G.dot(x, y, 6, '#9ae6b4', 7, G.on(0) * (1 - u * .3)));
-        G.label(230, 110, 'erythropoietin', 300, 60, {a: G.only(0)});
+        G.kidcut(100, 95, .48, {});
+        G.text(60, 186, 'kidney', {fs: 14, col: '#d8a080', a: G.on(0)});
+        G.flow(7, 2, u => [150 + u * 180, 110 + u * 60 + Math.sin(u * 6) * 30], .3, (x, y, i, u) => G.dot(x, y, 6, '#9ae6b4', 7, G.on(0) * (1 - u * .3)));
+        G.label(230, 110, 'erythropoietin', 330, 60, {a: G.only(0)});
       }
       // the production line
       const stages = [
@@ -853,11 +821,11 @@
         const big = G.on(3) * (i > 1 ? .3 : .12);
         const rr = r * (1 - small + big);
         if (nuc) G.cell(x, y, rr, rr * .95, {fill: col, edge: '#e8a0b0', nr: G.on(3) > .3 ? .52 : .42, wob: .05, alpha: a});
-        else G.rbc(x, y, rr, 0, G.mix(col, G.on(2) > .3 ? '#e8b0b0' : col, G.on(2) * (1 - G.tx)), a);
+        else G.rbc(x, y, rr * 1.12, 0, G.mix(col, G.on(2) > .3 ? '#e8b0b0' : col, G.on(2) * (1 - G.tx)), a);
         G.text(x, y + 72, n, {fs: 12.5, col: '#cfe3ee', a});
         if (i < 5) G.arrow(x + rr + 6, y, x + 145 - r - 10, y, 'rgba(200,220,235,.6)', 2.5, a);
       });
-      G.text(500, 230, '4 to 5 days from stem cell to reticulocyte', {fs: 15, col: '#9fb3c2', a: G.on(1)});
+      G.text(560, 186, '4 to 5 days from stem cell to reticulocyte', {fs: 15, col: '#9fb3c2', a: G.on(1)});
       // iron supply
       if (G.on(2) > .05) {
         const flowA = G.on(2) * (G.tx > .3 ? 1 : .22);
@@ -958,15 +926,15 @@
     ],
     tx: {on: 'Fluids + rasburicase', at: 3, d: 'Rasburicase is the enzyme other mammals have and we lost: it converts urate into allantoin, which is far more soluble, and the urate falls within hours rather than days. Generous fluid keeps the tubules flushed. Check G6PD first, because rasburicase causes hemolysis in those who are deficient.'},
     draw(G) {
-      G.bg('#120a16', '#05090d');
+      G.bg('#1c0e1c', '#0a060c'); G.tissue(0, 0, 1000, 600, '#4a2438', 5, 90, .45);
       const ctx = G.ctx, burst = G.on(1), heal = G.tx;
       // tumour mass
       const n = 26;
       for (let i = 0; i < n; i++) {
         const bx = 130 + (i % 7) * 58, by = 120 + Math.floor(i / 7) * 58;
         const gone = burst > .2 && G.hash(i) < burst;
-        if (!gone) G.cell(bx, by, 24, 23, {fill: '#5f4a8a', edge: '#b0a0e8', nr: .55, wob: .06, seed: i});
-        else G.glow(bx, by, 36, '#c9a8e8', .3 * (1 - burst * .4));
+        if (!gone) G.cell(bx + (i % 3) * 5, by + (Math.floor(i / 7) % 2) * 9, 33, 31, {fill: '#a48ac8', edge: '#5a3a80', nr: .62, wob: .06, seed: i});
+        else { ctx.save(); ctx.globalAlpha *= .85; for (let k = 0; k < 9; k++) { const a = k * .7 + i, q = 13 + G.hash(i * 9 + k) * 22; ctx.fillStyle = k % 3 ? '#8a70b0' : '#4a2a70'; G.blobPath(bx + Math.cos(a) * q, by + Math.sin(a) * q, 5 + G.hash(k + i) * 6, 4 + G.hash(k * 3 + i) * 4, k, .2); ctx.fill(); } ctx.restore(); }
       }
       G.text(300, 70, 'bulky leukemia or lymphoma', {fs: 16, col: '#c9a8e8'});
       // contents spilling right
@@ -980,25 +948,25 @@
       // the four numbers
       if (G.on(2) > .05) {
         const d = G.on(2) * (1 - heal * .7);
-        const rows = [['K\u207a', G.lerp(4.2, 6.4, d), 3, 7, '#c9a8e8'], ['PO\u2084', G.lerp(1.1, 2.6, d), .8, 3, '#8fd4e8'],
-          ['urate', G.lerp(.3, .78, d * (1 - heal)), .1, .9, '#ffd166'], ['Ca', G.lerp(2.3, 1.75, d), 1.5, 2.6, '#f0a0b0']];
+        const rows = [['K\u207a', G.lerp(4.2, 6.4, d), 3, 7, '#c9a8e8'], ['PO\u2084', G.lerp(3.4, 8.1, d), 2.5, 9.3, '#8fd4e8'],
+          ['urate', G.lerp(5, 13.1, d * (1 - heal)), 1.7, 15.1, '#ffd166'], ['Ca', G.lerp(9.2, 7.0, d), 6, 10.4, '#f0a0b0']];
         rows.forEach(([lab, v, lo, hi, col], i) => {
           const x = 560 + i * 105;
           G.bar(x, 330, 54, 150, (v - lo) / (hi - lo), col, lab);
-          G.text(x + 27, 320, v.toFixed(lab === 'urate' ? 2 : 1), {fs: 14, col});
+          G.text(x + 27, 320, v.toFixed(1), {fs: 14, col});
         });
         G.text(760, 300, 'phosphate up drags calcium down', {fs: 15, col: '#cfe3ee', a: G.on(2)});
       }
       // tubule blocking
       if (G.on(3) > .05) {
         const block = G.on(3) * (1 - heal * .9);
-        G.tube(120, 520, 520, 34, {wall: '#5f7a8a', lum: '#101c24', wt: 8});
-        G.text(320, 470, 'renal tubule', {fs: 14, col: '#8fd4e8'});
-        for (let i = 0; i < 12; i++) {
-          const cx = 150 + i * 30;
+        G.tubule([[-10, 520], [150, 520], [350, 520], [560, 520]], 32, {wt: 24});
+        G.text(320, 452, 'kidney tubule', {fs: 14, col: '#8fd4e8'});
+        for (let i = 0; i < 18; i++) {
+          const cx = 60 + i * 27;
           if (G.hash(i) > 1 - block) {
             ctx.save(); ctx.translate(cx, 520 + Math.sin(i) * 10); ctx.rotate(i);
-            ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.moveTo(-9, 0); ctx.lineTo(0, -7); ctx.lineTo(9, 0); ctx.lineTo(0, 7); ctx.closePath(); ctx.fill(); ctx.restore();
+            for (const [k, c] of [[1, '#7a5a10'], [.86, '#e8b830'], [.45, '#fff0a0']]) { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-22 * k, 0); ctx.lineTo(-5 * k, -10 * k); ctx.lineTo(22 * k, -2 * k); ctx.lineTo(6 * k, 10 * k); ctx.closePath(); ctx.fill(); } ctx.restore();
           }
         }
         G.flow(6, 11, u => [520 + u * 120, 520], .3, (x, y, i, u) => G.dot(x, y, 6, '#8fd4e8', 4, (1 - block) * (1 - u)));
@@ -1078,21 +1046,16 @@
     ],
     tx: {on: 'Oxygen, warmth, fluid, analgesia', at: 2, d: 'Each of these removes one of the things that drives polymerization. Cells unsickle, the blocked vessels open, and the pain settles. None of it treats the gene: the effect lasts only as long as the oxygen, warmth and hydration do.'},
     draw(G) {
-      G.bg('#140a0e', '#05090d');
+      G.bg('#1c0c10', '#080406'); G.tissue(0, 290, 1000, 310, G.mix('#8a4a4c', '#4a3a4a', G.on(2) * (1 - G.tx * .85)), 7, 160);
       const ctx = G.ctx, deox = G.clamp(G.on(0) + G.on(2) * .5 - G.tx * .8), sick = G.clamp(G.on(1) + G.on(2) * .4 - G.tx * .75);
       // molecule panel
       ctx.save(); ctx.globalAlpha = .9;
-      for (let i = 0; i < 8; i++) {
-        const x = 90 + (i % 4) * 54, y = 110 + Math.floor(i / 4) * 54;
-        const join = deox > .3 && i < 7;
-        G.cell(x, y, 24, 22, {fill: join ? '#8a2f3a' : '#b4555f', edge: '#e8a0b0', nuc: false, wob: .04, seed: i});
-        if (join) { ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x + 22, y); ctx.lineTo(x + 32, y); ctx.stroke(); }
-      }
+      for (let i = 0; i < 8; i++) { const j = deox > .3, x = j ? 60 + i * 44 : 80 + (i % 4) * 78, y = j ? 116 + (i % 2) * 40 : 78 + Math.floor(i / 4) * 78; G.hemo(x, y, 31, j ? 0 : 4); } if (deox > .3) for (let i = 0; i < 8; i++) G.hemo(82 + i * 44, 76 + (i % 2) * 40, 31, 0);
       ctx.restore();
       G.text(200, 220, deox > .3 ? 'deoxygenated HbS polymerizes' : 'oxygenated HbS behaves normally', {fs: 15, col: deox > .3 ? '#ffd166' : '#7fe0a0'});
       // capillary with sickled cells
       const y = 390, r = 44;
-      G.tube(60, 940, y, r, {wall: '#7d3a44', lum: '#2a0d12', wt: 9});
+      G.tube(-10, 1010, y, r + 8, {wall: '#c86a6c', lum: '#4a0e18', wt: 15});
       const jam = G.on(2) * (1 - G.tx * .85);
       for (let i = 0; i < 11; i++) {
         const base = 110 + i * 78;
@@ -1101,10 +1064,10 @@
         if (sick > .3 && (i % 2 === 0 || stuck)) {
           ctx.save(); ctx.translate(x, y + Math.sin(i) * 12); ctx.rotate(Math.sin(G.t * .5 + i) * .5);
           ctx.beginPath();
-          ctx.moveTo(-22, -10); ctx.quadraticCurveTo(0, -26, 22, -8); ctx.quadraticCurveTo(2, -4, -22, 10); ctx.closePath();
-          const g = ctx.createLinearGradient(-20, 0, 20, 0); g.addColorStop(0, '#8a1018'); g.addColorStop(1, '#c8242c');
+          ctx.scale(1.35, 1.35); ctx.moveTo(-26, 7); ctx.bezierCurveTo(-14, -17, 14, -17, 26, 7); ctx.bezierCurveTo(12, -4, -12, -4, -26, 7); ctx.closePath();
+          const g = ctx.createLinearGradient(-20, 0, 20, 0); g.addColorStop(0, '#8a1018'); g.addColorStop(.5, '#e0444a'); g.addColorStop(1, '#a01820');
           ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#5f0a10'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
-        } else G.rbc(x, y + Math.sin(i) * 12, 15, i, '#c8242c');
+        } else G.rbc(x, y + Math.sin(i) * 12, 20, i, '#c8242c');
       }
       if (jam > .3) {
         G.glow(520, y, 120, '#ff5a5a', .25 * jam);
@@ -1134,21 +1097,21 @@
     ],
     tx: {on: 'Stop the trigger', at: 2, d: 'Removing the oxidant is the whole treatment. The surviving cells, which are the youngest and have the most enzyme, keep going; the reticulocyte response arrives within days and the hemoglobin recovers without anything else. Give fluid to protect the kidneys from the pigment load.'},
     draw(G) {
-      G.bg('#0e1014', '#05090d');
+      G.inblood({a: .24});
       const ctx = G.ctx, stress = G.on(2) * (1 - G.tx * .9), dam = G.on(3) * (1 - G.tx * .75);
       // pathway
       const y0 = 110;
       chip(G, 150, y0, 'glucose-6-P', {a: 1, col: '#2f5f7a', edge: '#8fd4e8'});
-      G.arrow(210, y0, 300, y0, '#8fd4e8', 3, 1);
+      G.arrow(218, y0, 318, y0, '#8fd4e8', 3, 1);
       chip(G, 380, y0, 'G6PD', {a: 1, col: G.step >= 2 ? '#5a3a3a' : '#2f6f55', edge: G.step >= 2 ? '#ff9aa6' : '#9ae6b4', glow: G.step === 0});
-      G.arrow(440, y0, 530, y0, '#8fd4e8', 3, 1);
+      G.arrow(442, y0, 548, y0, '#8fd4e8', 3, 1);
       chip(G, 610, y0, 'NADPH', {a: 1, col: '#4a4a6a', edge: '#b0b0e8'});
-      G.arrow(670, y0, 760, y0, '#8fd4e8', 3, G.on(1));
+      G.arrow(672, y0, 788, y0, '#8fd4e8', 3, G.on(1));
       chip(G, 850, y0, 'glutathione', {a: G.on(1), col: '#2f6f55', edge: '#9ae6b4'});
       if (G.step >= 2 && G.tx < .4) blocked(G, 380, y0, stress, 'activity too low to keep up');
       // oxidant rain
       if (stress > .05) G.flow(14, 5, u => [250 + G.hash(u * 60) * 600, 180 + u * 120], .4,
-        (x, y, i, u) => G.ion(x, y, 'O', '#ffd166', 9, stress * (1 - u * .3)));
+        (x, y, i, u) => G.atoms(x, y, 11, 'O2', stress * (1 - u * .3), i));
       if (G.only(2) > .1) G.label(560, 210, 'infection, fava beans, primaquine, dapsone, rasburicase', 520, 250, {a: G.only(2), col: '#ffd166'});
       // the cell
       const cx = 500, cy = 420;
@@ -1157,16 +1120,15 @@
       // Heinz bodies
       for (let i = 0; i < 6; i++) {
         const a = i / 6 * Math.PI * 2 + .3, hx = cx + Math.cos(a) * 74, hy = cy + Math.sin(a) * 58;
-        if (dam > .1) G.dot(hx, hy, 12 * dam, '#5f3a8a', 8 * dam, dam);
+        if (dam > .1) G.protein(hx, hy, 15 * dam + 3, '#6a4a9a', {seed: i + 1, a: dam});
       }
       ctx.restore();
       if (dam > .2) G.label(cx + 70, cy - 50, 'Heinz bodies: denatured hemoglobin', 780, 350, {a: dam});
       // spleen biting
       if (G.on(3) > .3) {
         const bite = (Math.sin(G.t * .8) * .5 + .5) * dam;
-        ctx.save(); ctx.globalCompositeOperation = 'destination-out';
-        ctx.beginPath(); ctx.arc(cx + 92, cy - 24, 34 * bite, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-        G.wbc(cx + 150, cy - 50, 36, dam);
+        ctx.save(); ctx.fillStyle = '#26070d'; ctx.beginPath(); ctx.arc(cx + 92, cy - 24, 34 * bite, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        G.cell(cx + 165, cy - 50, 74, 60, {fill: '#c8b4d8', edge: '#7a5a9a', nr: .34, nx: .35, seed: 4, wob: .1, alpha: dam});
         G.label(cx + 150, cy - 50, 'the spleen bites the clump out', 820, 520, {a: dam});
       }
       if (G.on(4) > .1) {
@@ -1195,32 +1157,29 @@
     ],
     tx: {on: 'Relieve the obstruction', at: 3, d: 'ERCP and a stent, or a drain, lets bile out. The conjugated bilirubin and the ALP fall over days, the itch settles, and the liver cells recover unless the back pressure has gone on too long. Cholangitis on top of an obstructed duct is drained urgently, not treated with antibiotics alone.'},
     draw(G) {
-      G.bg('#140f08', '#05090d');
+      G.bg('#1c1208', '#080503');
       const ctx = G.ctx, heal = G.tx;
       // spleen -> blood -> liver -> duct -> gut
-      G.cell(110, 180, 56, 48, {fill: '#6d2a38', edge: '#b0546a', nuc: false, wob: .07});
-      G.text(110, 246, 'spleen', {fs: 14, col: '#f0b4c0'});
-      G.rbc(110, 180, 22, 0, '#c8242c', .9);
-      G.flow(8, 3, u => [170 + u * 190, 180 + Math.sin(u * 6) * 20], .25, (x, y, i, u) => G.ion(x, y, 'B', '#e8b04a', 9, G.on(0)));
-      G.text(265, 140, 'unconjugated, on albumin', {fs: 13.5, col: '#e8b04a', a: G.on(0)});
+      G.pipe([[60, 182], [250, 182], [420, 200]], 30, '#b8545a', '#4a0e18'); G.art('spleen', 92, 180, 158);
+      G.text(100, 282, 'spleen', {fs: 14, col: '#f0b4c0'});
+      G.rbc(150, 150, 20, 0, '#c8242c', .95); G.rbc(158, 200, 16, 2, '#c8242c', .7);
+      G.flow(8, 3, u => [170 + u * 190, 180 + Math.sin(u * 6) * 20], .25, (x, y, i, u) => (G.protein(x, y, 15, '#c8d0dc', {seed: 3, a: G.on(0)}), G.dot(x + 6, y - 6, 6, '#f0b030', 5, G.on(0))));
+      G.text(265, 130, 'unconjugated, on albumin', {fs: 13.5, col: '#e8b04a', a: G.on(0)});
       // liver
       const lx = 500, ly = 230;
-      G.cell(lx, ly, 120, 86, {fill: '#7a4a2a', edge: '#d8a070', nuc: false, wob: .05});
-      G.text(lx, ly - 102, 'hepatocyte', {fs: 15, col: '#d8a070'});
+      G.cell(lx, ly, 162, 116, {fill: '#c88a62', edge: '#6a3a24', nr: .24, nx: -.55, ny: -.2, seed: 6, wob: .03}); G.art('liver', 760, 190, 250);
+      G.text(lx, ly - 134, 'liver cell', {fs: 15, col: '#d8a070'});
       if (G.on(1) > .05) {
         chip(G, lx, ly - 2, 'UGT1A1 + glucuronic acid', {a: G.on(1), col: '#5a4a2a', edge: '#e8c48a'});
         G.text(lx, ly + 44, 'now water-soluble', {fs: 13.5, col: '#e8c48a', a: G.on(1)});
       }
       // bile duct
       const dy = 400, obstructed = G.on(2) > .3 && heal < .4;
-      ctx.save(); ctx.strokeStyle = '#8a7a3a'; ctx.lineWidth = 26; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(lx, ly + 90); ctx.lineTo(lx, dy); ctx.lineTo(880, dy); ctx.stroke();
-      ctx.strokeStyle = '#d8c45a'; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(lx, ly + 90); ctx.lineTo(lx, dy); ctx.lineTo(880, dy); ctx.stroke();
-      ctx.restore();
-      G.text(760, dy + 36, 'bile duct to the gut', {fs: 14, col: '#d8c45a'});
+      G.duct([[lx, ly + 100], [lx, dy], [lx + 60, dy], [905, dy]], 13 + (obstructed ? 8 : 0), {wall: '#c9b878', lum: '#6a7a1c', wt: 9}); G.duct([[880, dy - 90], [905, dy], [890, dy + 130]], 34, {wall: '#d8948a', lum: '#6a3a30', wt: 13});
+      G.text(700, dy + 56, 'bile duct to the gut', {fs: 14, col: '#d8c45a'});
       if (obstructed) {
         ctx.save(); ctx.translate(700, dy); ctx.fillStyle = '#cfc8a0'; ctx.strokeStyle = '#8a8060'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(0, 0, 19, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+        const sg = ctx.createRadialGradient(-6, -8, 1, 0, 0, 23); sg.addColorStop(0, '#fbeeb8'); sg.addColorStop(.5, '#c8a050'); sg.addColorStop(1, '#5a3c14'); ctx.fillStyle = sg; G.blobPath(0, 0, 23, 21, 4, .1); ctx.fill(); ctx.restore();
         G.label(700, dy - 26, 'stone: bile cannot get out', 700, 520, {a: G.on(2), col: '#ffd166'});
         G.glow(560, dy - 40, 120, '#e8c45a', .25);
       }
@@ -1261,29 +1220,27 @@
     ],
     tx: {on: 'Stop heparin, start argatroban', at: 4, d: 'Every heparin source goes, including flushes and coated lines. A direct thrombin inhibitor covers the clotting risk while the antibody clears. The platelet count usually recovers within a week, and warfarin is only started once it is above 150 and with overlap.'},
     draw(G) {
-      G.bg('#0d1118', '#05090d');
+      G.inblood({a: .26});
       const ctx = G.ctx, stop = G.tx;
       // complex formation
       const cx = 280, cy = 160;
-      G.dot(cx - 60, cy, 20, '#8fd4e8', 8, 1); G.text(cx - 60, cy + 36, 'heparin', {fs: 13, col: '#8fd4e8'});
-      G.dot(cx + 60, cy, 18, '#ffd166', 8, 1); G.text(cx + 60, cy + 36, 'PF4', {fs: 13, col: '#ffd166'});
+      const hep = (x, y) => { ctx.save(); ctx.strokeStyle = '#2a5a70'; ctx.lineWidth = 3; ctx.beginPath(); for (let k = 0; k < 7; k++) ctx.lineTo(x - 48 + k * 16, y + Math.sin(k * 1.9) * 9); ctx.stroke(); ctx.restore(); for (let k = 0; k < 7; k++) G.dot(x - 48 + k * 16, y + Math.sin(k * 1.9) * 9, 8.5, k % 2 ? '#8fd4e8' : '#f0e070', 0); }; if (G.on(0) <= .2) hep(cx - 60, cy); G.text(cx - 78, cy + 52, 'heparin', {fs: 13, col: '#8fd4e8'});
+      if (G.on(0) <= .2) G.protein(cx + 70, cy, 32, '#e8b84a', {seed: 5}); G.text(cx + 78, cy + 52, 'PF4', {fs: 13, col: '#ffd166'});
       if (G.on(0) > .2) {
         const u = G.on(0);
-        G.dot(cx - 60 + 60 * u, cy, 20, '#8fd4e8', 8); G.dot(cx + 60 - 60 * u, cy, 18, '#ffd166', 8);
+        G.protein(cx + 70 - 70 * u, cy, 36, '#e8b84a', {seed: 5}); hep(cx - 60 + 60 * u, cy);
         if (u > .8) G.glow(cx, cy, 50, '#c9a8e8', .4);
       }
       // antibody
       if (G.on(1) > .05) {
-        ctx.save(); ctx.globalAlpha = G.on(1); ctx.strokeStyle = '#c9a8e8'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-        const ax = cx, ay = cy - 80;
-        ctx.beginPath(); ctx.moveTo(ax, ay + 30); ctx.lineTo(ax, ay); ctx.moveTo(ax, ay); ctx.lineTo(ax - 26, ay - 26); ctx.moveTo(ax, ay); ctx.lineTo(ax + 26, ay - 26); ctx.stroke(); ctx.restore();
+        { const ax = cx, ay = cy - 58; for (const [p, q, r, an] of [[0, -4, 13, 1.57], [-20, -32, 14, .9], [20, -32, 14, 2.2], [0, 16, 11, 1.57]]) G.protein(ax + p, ay + q, r + 5, '#b08ae0', {ry: r * .72, rot: an, seed: 2, a: G.on(1)}); }
         G.label(cx, cy - 80, 'IgG, 5 to 10 days later', 300, 60, {a: G.only(1)});
       }
       // platelet activation
       const act = G.on(2) * (1 - stop * .8);
       for (let i = 0; i < 7; i++) {
         const x = 620 + (i % 4) * 90, y = 150 + Math.floor(i / 4) * 90;
-        G.platelet(x, y, 16, act * (.6 + .4 * Math.sin(G.t * 3 + i)), 1);
+        G.platelet(x, y, 25, act * (.6 + .4 * Math.sin(G.t * 3 + i)), 1);
         if (act > .3) G.glow(x, y, 32, '#ffd166', .25 * act);
       }
       G.text(760, 290, act > .3 ? 'platelets switched on through FcγRIIa' : 'platelets quiet', {fs: 15, col: act > .3 ? '#ffd166' : '#cfe3ee'});
@@ -1296,9 +1253,8 @@
       if (G.on(3) > .05) {
         const th = G.on(3) * (1 - stop * .7);
         const y = 420;
-        G.tube(180, 940, y, 40, {wall: '#7d3a44', lum: '#2a0d12', wt: 8});
-        ctx.save(); ctx.globalAlpha = th; ctx.fillStyle = 'rgba(120,20,28,.85)';
-        ctx.beginPath(); ctx.ellipse(620, y, 150 * th, 36, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        G.tube(180, 960, y, 48, {wall: '#b8545a', lum: '#4a0e18', wt: 16}); G.flow(8, 33, u => [180 + u * 280, y + Math.sin(u * 9) * 24], .08, (x, yy, i) => G.rbc(x, yy, 13, i));
+        G.clot(620, y, 165, 43, th, 5); for (let i = 0; i < 9; i++) G.platelet(500 + i * 30, y + (i % 3 - 1) * 16, 9, .8, th);
         G.label(620, y, 'DVT, PE, limb or line thrombosis', 620, 500, {a: th, col: '#ffb4b4'});
         G.text(300, y - 60, 'a low count that clots, and rarely bleeds', {fs: 16, col: '#ff8a8a', a: th});
       }
@@ -1329,14 +1285,9 @@
       const ctx = G.ctx, fixed = G.tx;
       // tube
       function tube(x, y, fill, plasmaCol, label, bad) {
-        ctx.save();
-        ctx.fillStyle = 'rgba(200,220,235,.12)'; ctx.strokeStyle = '#9fb3c2'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - 32, y - 110, 64, 220, 14) : ctx.rect(x - 32, y - 110, 64, 220); ctx.fill(); ctx.stroke();
-        ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - 30, y - 108, 60, 216, 13) : ctx.rect(x - 30, y - 108, 60, 216); ctx.clip();
-        ctx.fillStyle = plasmaCol; ctx.fillRect(x - 30, y - 108, 60, 110);
-        ctx.fillStyle = fill; ctx.fillRect(x - 30, y + 2, 60, 110); ctx.restore();
-        ctx.restore();
-        G.text(x, y + 134, label, {fs: 14, col: bad ? '#ff8a8a' : '#7fe0a0'});
+        ctx.save(); const glass = d => { ctx.beginPath(); ctx.moveTo(x - 42 + d, y - 150); ctx.lineTo(x - 42 + d, y + 96); ctx.arc(x, y + 96, 42 - d, Math.PI, 0, true); ctx.lineTo(x + 42 - d, y - 150); ctx.closePath(); }, lg = (c, y0, h) => { const g = ctx.createLinearGradient(x - 40, 0, x + 40, 0); g.addColorStop(0, G.mix(c, '#000000', .45)); g.addColorStop(.28, G.mix(c, '#ffffff', .28)); g.addColorStop(.6, c); g.addColorStop(1, G.mix(c, '#000000', .55)); ctx.fillStyle = g; ctx.fillRect(x - 42, y0, 84, h); };
+        glass(0); ctx.fillStyle = 'rgba(200,225,240,.16)'; ctx.fill(); ctx.save(); glass(3); ctx.clip(); lg(plasmaCol, y - 104, 122); lg('#e8e4d8', y + 10, 13); lg(fill, y + 22, 130); ctx.fillStyle = G.mix(plasmaCol, '#ffffff', .5); ctx.beginPath(); ctx.ellipse(x, y - 104, 38, 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); glass(0); ctx.strokeStyle = 'rgba(226,240,248,.85)'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(x - 31, y - 140, 6, 220); const cg = ctx.createLinearGradient(x - 50, 0, x + 50, 0); cg.addColorStop(0, '#6a2a80'); cg.addColorStop(.35, '#c07ae0'); cg.addColorStop(1, '#4a1a60'); ctx.fillStyle = cg; ctx.beginPath(); ctx.roundRect(x - 50, y - 186, 100, 46, 8); ctx.fill(); ctx.strokeStyle = 'rgba(40,10,60,.45)'; ctx.lineWidth = 2; for (let k = -4; k < 5; k++) { ctx.beginPath(); ctx.moveTo(x + k * 10, y - 182); ctx.lineTo(x + k * 10, y - 144); ctx.stroke(); } ctx.fillStyle = 'rgba(246,246,240,.9)'; ctx.fillRect(x - 41, y - 60, 56, 60); ctx.fillStyle = '#30404c'; for (let k = 0; k < 9; k++) ctx.fillRect(x - 36 + k * 5, y - 50, 1 + (k * 7) % 3, 24); ctx.restore();
+        G.text(x, y + 168, label, {fs: 14, col: bad ? '#ff8a8a' : '#7fe0a0'});
       }
       const st = G.step;
       if (st <= 1) {
@@ -1350,8 +1301,8 @@
       } else if (st === 2) {
         tube(250, 280, '#c86a72', '#f0e8d8', 'from the drip arm', true);
         ctx.save(); ctx.strokeStyle = '#8fd4e8'; ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.moveTo(250, 90); ctx.lineTo(250, 160); ctx.stroke(); ctx.restore();
-        G.dot(250, 70, 26, '#8fd4e8', 8);
+        ctx.restore(); { ctx.fillStyle = 'rgba(190,225,240,.35)'; ctx.strokeStyle = '#d8ecf6'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(400, 30, 74, 104, 14); ctx.fill(); ctx.stroke(); ctx.fillStyle = 'rgba(150,210,235,.6)'; ctx.fillRect(404, 62, 66, 68); ctx.beginPath(); ctx.moveTo(437, 134); ctx.bezierCurveTo(437, 220, 330, 60, 300, 120); ctx.stroke(); G.flow(5, 7, u => [437, 62 + u * 66], .5, (x, y) => G.dot(x, y, 4, '#8fd4e8', 4)); }
+        
         G.text(680, 240, 'sodium and glucose follow the bag', {fs: 17, col: '#ffd166'});
         G.text(680, 280, 'hemoglobin and potassium look oddly low', {fs: 17, col: '#ffd166'});
         G.text(680, 330, 'take it from the other arm', {fs: 17, col: '#7fe0a0'});
@@ -1394,33 +1345,32 @@
     ],
     tx: {on: 'Fluid, potassium, insulin infusion', at: 3, d: 'Volume restores perfusion and drops the glucose before any insulin acts. Potassium goes in early, because insulin will drive it into cells within the hour. The infusion switches off ketone production, the gap closes, and the bicarbonate climbs. Dextrose joins once glucose falls below 250 mg/dL so the insulin can continue.'},
     draw(G) {
-      G.bg('#0c1016', '#05090d');
-      const ctx = G.ctx, tx = G.tx;
+      G.bg('#0c1016', '#05090d'); const ctx = G.ctx, tx = G.tx; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 660, 415); ctx.clip(); ctx.fillStyle = '#3a0e18'; ctx.fillRect(0, 0, 660, 230); G.flow(8, 172, (u, i) => [u * 740 - 40, 40 + G.hash(i) * 150], .03, (x, y, i) => G.rbc(x, y, 18, i, '#a82832', .5)); ctx.fillStyle = '#c88a84'; ctx.fillRect(0, 230, 660, 185); { const im = window.MyoSheet && window.MyoSheet({h: 62, seed: 4}); if (im) ctx.drawImage(im, 0, 296, 1000, 130); } ctx.restore();
       // membrane with glucose outside
       const my = 230;
-      G.membrane(60, my, 620, my, {th: 30, core: 'rgba(230,200,120,.22)', head: '#e0b45a'});
-      G.text(340, my - 110, 'blood', {fs: 15, col: '#f0a0b0'});
+      G.membrane(-10, my, 660, my, {th: 30, core: 'rgba(230,200,120,.22)', head: '#e0b45a'});
+      G.text(560, 30, 'blood', {fs: 15, col: '#f0a0b0'});
       G.text(340, my + 120, 'muscle and fat cell', {fs: 15, col: '#9ae6b4'});
-      const glu = G.lerp(28, 11, tx);
-      G.swarm(Math.round(6 + glu), 2, 70, my - 100, 540, 80, (x, y) => G.dot(x, y, 10, '#ffd166', 5, .95));
-      G.swarm(tx > .3 ? 10 : 2, 7, 70, my + 40, 540, 80, (x, y) => G.dot(x, y, 10, '#ffd166', 5, .8));
+      const glu = G.lerp(28, 11, tx), glc = (x, y) => { ctx.save(); ctx.translate(x, y); ctx.rotate(x * .02); for (const [r, c] of [[12, '#7a5210'], [10, '#f0b83a']]) { ctx.fillStyle = c; ctx.beginPath(); for (let k = 0; k < 6; k++) ctx.lineTo(Math.cos(k * 1.047) * r, Math.sin(k * 1.047) * r); ctx.closePath(); ctx.fill(); } ctx.restore(); G.dot(x + 9, y - 6, 3.4, '#e8443c', 0); G.dot(x - 9, y + 6, 3.4, '#e8443c', 0); G.dot(x - 2, y - 3, 3, '#fff0b8', 0); };
+      G.swarm(Math.round(6 + glu), 2, 70, my - 100, 540, 80, (x, y) => glc(x, y));
+      G.swarm(tx > .3 ? 10 : 2, 7, 70, my + 40, 540, 80, (x, y) => glc(x, y));
       G.channel(340, my, {col: '#4aa8d8', open: tx > .3 ? .9 : .05, h: 50, w: 40, x: tx < .3});
       G.text(340, my - 54, tx > .3 ? 'insulin: GLUT4 open' : 'no insulin: the door is shut', {fs: 14, col: tx > .3 ? '#9ae6b4' : '#ff8a8a'});
       G.text(170, 60, 'glucose ' + Math.round(glu * 18) + ' mg/dL', {fs: 20, col: '#ffd166'});
       // liver making ketones
       if (G.on(1) > .05) {
         const k = G.on(1) * (1 - tx * .85);
-        G.cell(800, 180, 110, 76, {fill: '#7a4a2a', edge: '#d8a070', nuc: false, wob: .05});
+        G.art('liver', 815, 170, 270, {tint: ['#e8a040', .2 * k]});
         G.text(800, 276, 'liver', {fs: 15, col: '#d8a070'});
         G.flow(10, 5, u => [800 + Math.sin(u * 7) * 80, 280 + u * 160], .3, (x, y, i, u) => G.ion(x, y, 'K', '#c9a8e8', 10, k * (1 - u * .2)));
         G.text(800, 470, 'beta-hydroxybutyrate ' + (3.8 * (1 - tx * .85)).toFixed(1) + ' mmol/L', {fs: 16, col: k > .3 ? '#ff8a8a' : '#7fe0a0'});
         G.text(800, 500, 'urine sticks miss this one', {fs: 13.5, col: '#9fb3c2', a: k});
       }
       // osmotic diuresis
-      if (G.on(2) > .05) {
+      if (G.on(2) > .05) { G.kidcut(60, 500, .42, {pipes: false}); G.tubule([[100, 470], [300, 470], [480, 470], [660, 470]], 16, {wt: 13});
         const d = G.on(2) * (1 - tx * .5);
-        G.flow(12, 11, u => [60 + u * 520, 470 + Math.sin(u * 5) * 20], .35, (x, y, i, u) => G.dot(x, y, 7, '#7fd6e8', 4, d * (1 - u * .3)));
-        G.text(300, 520, 'liters of water, sodium and potassium into the urine', {fs: 15, col: '#8fd4e8', a: d});
+        G.flow(12, 11, u => [100 + u * 540, 470 + Math.sin(u * 5) * 6], .35, (x, y, i, u) => G.dot(x, y, 7, '#7fd6e8', 4, d * (1 - u * .3)));
+        G.text(390, 528, 'liters of water, sodium and potassium into the urine', {fs: 15, col: '#8fd4e8', a: d});
       }
       // potassium gauge
       if (G.on(3) > .05) {
@@ -1429,7 +1379,7 @@
         G.text(955, 532, 'K\u207a ' + kserum.toFixed(1), {fs: 15, col: '#cfe3ee'});
         G.text(760, 320, 'total body potassium is hundreds of mEq down', {fs: 14, col: '#ffd166', a: G.on(3)});
       }
-      if (G.on(4) > .1) G.text(500, 570, 'fluid first \u00b7 potassium with or before insulin \u00b7 infusion, not a bolus \u00b7 dextrose below 14', {fs: 15.5, col: '#9ae6b4', a: G.on(4)});
+      if (G.on(4) > .1) G.text(500, 570, 'fluid first \u00b7 potassium with or before insulin \u00b7 infusion, not a bolus \u00b7 dextrose once glucose is under 250', {fs: 15.5, col: '#9ae6b4', a: G.on(4)});
       if (G.on(5) > .1) G.text(500, 100, 'It is over when the ketones and bicarbonate say so, not the glucose', {fs: 17, col: '#7fd6e8', a: G.on(5)});
     }
   });
