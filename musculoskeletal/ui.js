@@ -1,21 +1,21 @@
-import * as C from './core.js?v=671';
+import * as C from './core.js?v=690';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as FX from './fx.js?v=676';
-import {buildIndex, search, esc, highlight} from './search.js?v=671';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=676';
-import {MSKPT} from './mskpatients.js?v=676';
-import {INFO, infoFor} from './anatomy.js?v=671';
-import {describe, story, viewsFor, sideDir} from './views.js?v=676';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=671';
-import {IMG, imgKey, imgFits} from './images.js?v=671';
-import {TXG} from './txguide.js?v=671';
-import {txPic} from './txpics.js?v=671';
-import {OIPIC} from './oipics.js?v=671';
+import * as FX from './fx.js?v=690';
+import {buildIndex, search, esc, highlight} from './search.js?v=690';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=690';
+import {MSKPT} from './mskpatients.js?v=690';
+import {INFO, infoFor} from './anatomy.js?v=690';
+import {describe, story, viewsFor, sideDir} from './views.js?v=690';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=690';
+import {IMG, imgKey, imgFits} from './images.js?v=690';
+import {TXG} from './txguide.js?v=690';
+import {txPic} from './txpics.js?v=690';
+import {OIPIC} from './oipics.js?v=690';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(!s.cbpt && OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=676';
+import {initBuilder} from './builder.js?v=690';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -99,7 +99,7 @@ function finishOpen(s, opts) {
   if ((s.layers === 'xray') !== C.S.xray) { C.setXray(s.layers === 'xray'); $('#bX').setAttribute('aria-pressed', C.S.xray); }
   if (s.hideZones && C.S.zoneMap) { const tg = new Set(s.hideZones.map(z => z + '.' + UI.side)); for (const p of C.S.parts) if ((C.S.zoneMap[p.id] || []).some(t => tg.has(t))) C.S.hidden.add(p.id); }
   if (s.hide) for (const nm of s.hide) for (const p of C.S.parts.filter(q => q.base === nm && (s.hideBoth || q.side === UI.side || q.side === 'M'))) C.S.hidden.add(p.id);
-  C.WAIST.value = s.waist || 98.6; C.S.quiet = !/burs|baker|shoulder impinge|pes-anserine/i.test(s.id + ' ' + s.t);   // bursae only where they matter
+  C.WAIST.value = s.waist || 96; C.S.quiet = !/burs|baker|shoulder impinge|pes-anserine/i.test(s.id + ' ' + s.t);   // bursae only where they matter
   clearWay(s); extras();
   if (s.cut) { C.setClip(true, s.cut[0], s.cut[1]); $('#bCut').setAttribute('aria-pressed', true); } else if (C.S.clip.on) { C.setClip(false); $('#bCut').setAttribute('aria-pressed', false); }
   C.applyLayers();
@@ -472,7 +472,7 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=676').then(() => import('./drag.js?v=671')).then(() => import('./resize.js?v=671')).then(() => import('./exam.js?v=676')).then(() => import('./quiz.js?v=678')).then(() => import('./bodymap.js?v=671')).then(() => import('./regions.js?v=676'));
+import('./explore.js?v=690').then(() => import('./drag.js?v=690')).then(() => import('./resize.js?v=690')).then(() => import('./exam.js?v=690')).then(() => import('./quiz.js?v=691')).then(() => import('./bodymap.js?v=690')).then(() => import('./regions.js?v=690'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {

@@ -13,5 +13,10 @@ Made by tools/fine/build.mjs, read by fine3d.js.
   bone01.bin ...        shapes that belong together, gzip and meshoptimizer compressed
   digestive.json ...    which detailed shape belongs to which shape of a simulator
   digestive.ten ...     where the muscles of a simulator turn into white tendon (gzip)
+  head.bin              ears, hair line, brows and lashes from the head of the scan, finger and toe nails laid on its skin
+                        (tools/skin/head.py, read by head3d.js; the pictures tex/face.webp and tex/eye.webp come from there too)
   worker.js             unpacks and fits them beside the page; holds the meshoptimizer decoder
                         (MIT license, copyright (c) 2016-2026 Arseny Kapoulkine, https://github.com/zeux/meshoptimizer)
+
+The skin of the bones simulator (musculoskeletal/skin.mpk) is the outer surface of the same scan, with smooth neutral hips in
+place of its own (tools/skin/bones.mjs). It is shared under the same license.

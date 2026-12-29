@@ -187,7 +187,10 @@ The bones simulator draws every treatment on the real model. Which file does wha
 - `casts.js`: casts, splints, boots, slings and other garments, measured on the skin (`fromSkin` cuts a garment out of the skin itself).
   `pose.js`: bends an arm (sling, long cast) or a baby's legs (harness, hip cast) with everything worn on them. `aids.js`: braces, collars, IV pole,
   drains, tablets, traction with weights, Pavlik harness. `stump.js`: amputation.
-- `skin.mpk`: the whole skin (made with marching cubes from the body's muscles and bones; the scripts are kept outside the repo).
+- `skin.mpk`: the whole skin, one closed surface at the detail of the original scan, with smooth neutral hips under the painted shorts. Built by
+  `tools/skin/bones.mjs` (its head tells how; put the numbers it prints into `SKIN` in `core.js`). `../head3d.js` lays ears, hair, brows, lashes, eyes
+  and nails on it and lets them follow when points of the skin move (`userData.base` = the unmoved points). A place that is no skin, such as
+  the shorts, is named to `../real3d.js` with `#define R3D_NOT <condition>`; `material.userData.open(shader)` cuts the hair open together with the skin.
 - Fields of a case (`scn-*.js`): `sect` (a flat cut with spots), `cut:['x', v]` (cut through the whole body), `open`, `wound`, `veil:[part, words]` (a part
   stays see-through until the repair), `noLig`, `hide`, `eye`, `zoom`, `rodLevels`, `txReduce`, `txn` (own name and reason of a treatment).
 - Words of the treatments: `txguide.js` (general), `txfit.js` (own name, reason and steps for one case). `guideOf()` in `ui.js` picks them, and
