@@ -642,13 +642,13 @@ function frame(now) {
   if (now - lastR < minGap) return; lastR = now;
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (!paused) simulate(dt);
+  if (!VSCR.frozen) drawVent($('#vent')); drawMonitor($('#mon'));      // (before the names: setting a font after they were written makes the browser work out all styles again)
   updateVisuals(dt, Ph.lungVolumes()); computeVQ(); flowTick(paused ? 0 : dt);
   C.tick(dt);
   updateLabels();
   uiAcc += dt;
   if (uiAcc > 0.5) { uiAcc = 0; updateLive(); updateVentNums(); $('#pos').textContent = (POSNAME[VS.posture] || '') + ' · ' + supportName(); hlTick(); txTick(); const al = Sx.alarms[0]; const a = $('#alarm'); a.className = al ? 'on ' + al.lvl : ''; a.textContent = al ? '⚠ ' + al.m : ''; }
   if (chipT > 0) { chipT -= dt; if (chipT <= 0) $('#chip').textContent = ''; }
-  if (!VSCR.frozen) drawVent($('#vent')); drawMonitor($('#mon'));
 }
 loadCase(q.get('case') || 'normal');
 initTreat(APP);

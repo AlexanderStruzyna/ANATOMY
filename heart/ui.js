@@ -164,6 +164,7 @@ function flowStep(sdt, m) { if (!FLOW.isOn()) return; const v = lastState?.vis |
 const T = {inf:[0,0,0,0], kin:[1,1,1,1], dil:[0,0,0,0], eff:0, effb:0, col:0, rvd:0, sept:0, qa:0, qv:0, swing:0, pe:0};
 let target = JSON.parse(JSON.stringify(T));
 function frame(sdt, dt) {
+  if (mon) mon.draw(sdt);                                // (before the names: setting a font after they were written makes the browser work out all styles again)
   const k = Math.min(1, dt * 2.2);
   const lerp = (a, b) => a + (b - a) * k;
   for (const key of Object.keys(T)) T[key] = Array.isArray(T[key]) ? T[key].map((v, i) => lerp(v, target[key][i])) : lerp(T[key], target[key]);
@@ -189,7 +190,6 @@ function frame(sdt, dt) {
   flowStep(sdt, m);
   tick(dt);
   EX.drawLabels(labelsOn);
-  if (mon) mon.draw(sdt);
 }
 
 // ---------------------------------------------------------------- views and cutaways

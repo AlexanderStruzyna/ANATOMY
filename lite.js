@@ -221,7 +221,7 @@
     r.render = function (sc, cam) {
       if (st.dry) return r.getRenderTarget() ? wet(st, _r, arguments) : undefined;
       if (st.skip) { st.skip = false; try { return _r.apply(r, arguments); } finally { st.skip = true; } }
-      if (!r.domElement.isConnected || r.getRenderTarget()) return _r.apply(r, arguments);
+      if (!r.domElement.isConnected || r.getRenderTarget()) return _r.apply(r, arguments); eye(st, cam);
       if (!on) {
         watch(st); if (!st.open) { st.open = true; st.last = [sc, cam]; st.t = now(); st.go = prep(st, sc, cam); if (st.go) st.n++; Promise.resolve().then(function () { st.open = false; }); }
         return st.go ? paint(st, arguments) : undefined;
@@ -272,7 +272,34 @@
   ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'].forEach(function (k) { addEventListener(k, finger, {capture: true, passive: true}); });
   addEventListener('click', function (e) { if (e.target && e.target.__3d && now() - dragT < 350) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 
-  var L = W.__lite = {drawn: 0, get on() { return on; }, soft: soft, gpu: name, pref: pref, all: ALL, start: start,
+  // ---- 7. repeating jobs wait while the model is being moved (every device). Some 25 small jobs look over the page again and again:
+  // is this button covered, does that row fit, which case is open? Single ones take 5 to 40 ms on a phone, and each of those was a
+  // hitch in the movement. A job that has taken longer than 1 ms now waits until the model stands still, then they run one by one
+  // with a picture in between. None waits longer than 5 seconds. Quick ones (clocks, counters) are never held.
+  var camT = -1e9, HELD = [], JOB = {}, wk = 0, _si = W.setInterval, _ci = W.clearInterval, KEEP = 5000;
+  function moving() { return now() - camT < 180; }
+  function eye(st, cam) {              // has the view changed since the last picture?
+    if (!cam || !cam.position) return; var p = cam.position, q = cam.quaternion, o = st.eye || (st.eye = {});
+    if (o.c === cam && Math.abs(o.x - p.x) + Math.abs(o.y - p.y) + Math.abs(o.z - p.z) > 1e-4 * (1 + Math.abs(p.x) + Math.abs(p.y) + Math.abs(p.z)) || o.c === cam && Math.abs(o.a - q.x) + Math.abs(o.b - q.y) + Math.abs(o.d - q.z) > 1e-4) camT = now();
+    o.c = cam; o.x = p.x; o.y = p.y; o.z = p.z; o.a = q.x; o.b = q.y; o.d = q.z;
+  }
+  function wake() {
+    wk = 0; if (!HELD.length) return; var J = moving() && now() - HELD[0].at < KEEP ? null : HELD.shift(); if (J || HELD.length) wk = setTimeout(wake, moving() ? 80 : 24); if (J) J.run();
+  }
+  W.setInterval = function (f, ms) {
+    if (typeof f !== 'function' || !(ms >= 150)) return _si.apply(W, arguments);
+    var a = Array.prototype.slice.call(arguments, 2), J = {cost: 0, at: 0, due: false, dead: false}, id;
+    J.run = function () { J.due = false; if (J.dead) return; var t = now(); try { f.apply(W, a); } finally { J.cost = Math.max(now() - t, J.cost * 0.8); } };
+    id = _si.call(W, function () { if (J.due) return; if (J.cost > 1 && moving()) { J.due = true; J.at = now(); HELD.push(J); if (!wk) wk = setTimeout(wake, 80); } else J.run(); }, ms);
+    JOB[id] = J; return id;
+  };
+  W.clearInterval = function (id) { var J = JOB[id]; if (J) { J.dead = true; delete JOB[id]; } return _ci.call(W, id); };
+  // The size of an element without asking the page: clientWidth makes the browser work out styles and layout of the whole page again
+  // when anything has been written since (names over the model, numbers), in the middle of every picture.
+  var RO = null; try { RO = new ResizeObserver(function (es) { for (var i = 0; i < es.length; i++) { var e = es[i].target, s = e.__size; if (s) { s.w = e.clientWidth; s.h = e.clientHeight; } } }); } catch (e) {}
+  function size(e) { var s = e.__size; if (s && RO) return s; s = e.__size = {w: e.clientWidth, h: e.clientHeight}; if (RO) RO.observe(e); return s; }
+
+  var L = W.__lite = {drawn: 0, moving: moving, size: size, get on() { return on; }, soft: soft, gpu: name, pref: pref, all: ALL, start: start,
     ready: function (r, sc, cam) { return !r.__lite || prep(r.__lite, sc, cam); },   // for one-off pictures: false = ask again next frame
     ok: function (r) { return !on || !r.__lite || !r.domElement.isConnected ? true : ask(r.__lite); }};
 })();

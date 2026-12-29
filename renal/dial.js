@@ -64,8 +64,8 @@ function calc() {
 // animated circuit: catheter -> pump -> (citrate, pre-dilution) -> filter -> (post-dilution, calcium) -> air trap -> back
 function draw(t) {
   const cv = $('#crrtc'); if (!cv) return; requestAnimationFrame(draw);
-  if (!cv.offsetParent) return;
-  const r = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (cv.width !== Math.round(W * r) || cv.height !== Math.round(H * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
+  const {w:W, h:H} = window.__lite?.size ? __lite.size(cv) : {w:cv.clientWidth, h:cv.clientHeight}; if (!W) return;      // (0 while its tab is closed; ../lite.js knows the size without a new layout of the page)
+  const r = devicePixelRatio || 1; if (cv.width !== Math.round(W * r) || cv.height !== Math.round(H * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
   const g = cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H);
   const X = f => f * W, Y = f => f * H;
   const path = [[0.08, 0.5], [0.08, 0.18], [0.3, 0.18], [0.55, 0.18], [0.55, 0.82], [0.3, 0.82], [0.08, 0.82], [0.08, 0.5]];

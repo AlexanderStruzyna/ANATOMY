@@ -393,7 +393,7 @@ let acc = 0, labT = 0;
 const LABS = [['na', 'Na', 135, 145, 0], ['k', 'K', 3.5, 5.0, 1], ['cl', 'Cl', 98, 107, 0], ['hco3', 'HCO₃', 22, 28, 0], ['bun', 'BUN', 7, 20, 0], ['cr', 'Creat', 0.6, 1.2, 1], ['glu', 'Gluc', 70, 140, 0],
   ['ag', 'Gap', 4, 12, 0], ['ph', 'pH', 7.35, 7.45, 2], ['pco2', 'PaCO₂', 35, 45, 0], ['ca', 'Ca', 8.5, 10.5, 1], ['phos', 'Phos', 2.5, 4.5, 1], ['mg', 'Mg', 1.7, 2.4, 1], ['alb', 'Alb', 3.5, 5.0, 1], ['hgb', 'Hgb', 12, 17.5, 1], ['lac', 'Lact', 0, 2, 1], ['osm', 'Osm', 275, 295, 0], ['uo', 'Urine/h', 30, 400, 0], ['gfr', 'GFR', 60, 200, 0]];
 const CRIT = {k:[2.8, 6.5], na:[120, 160], ph:[7.15, 7.6], hco3:[10, 40], ca:[7, 13], glu:[50, 400], lac:[0, 4]};
-C.on('frame', dt => {
+(S.listeners.frame ||= []).unshift(dt => {               // (before the names: setting a font after they were written makes the browser work out all styles again)
   if (UI.caseId && UI.running && !UI.paused) { acc += dt * UI.rate; while (acc >= 1) { step(1); acc -= 1; } }
   drawMonitor($('#mon'), performance.now() / 1000);
   if ((labT += dt) > 0.5) { labT = 0; labStrip(); clock(); }

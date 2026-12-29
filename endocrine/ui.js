@@ -709,7 +709,7 @@ function renderGame() {
 
 // ---------------- monitor ----------------
 const mon = $('#mon'); const trace = []; let ph = 0, afT = 0, nextBeat = 0;
-C.on('frame', dt => {
+(S.listeners.frame ||= []).unshift(dt => {               // (before the names: setting a font after they were written makes the browser work out all styles again)
   const W = mon.clientWidth, H = mon.clientHeight, dpr = Math.min(2, devicePixelRatio); if (!W) return;
   if (mon.width !== Math.round(W * dpr) || mon.height !== Math.round(H * dpr)) { mon.width = Math.round(W * dpr); mon.height = Math.round(H * dpr); trace.length = 0; }
   const g = mon.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -738,7 +738,7 @@ C.on('frame', dt => {
   cells.forEach(([nm, val, c, bad], i) => { const cx = x0 + (i % cols) * cw, cy = Math.floor(i / cols) * ch; g.fillStyle = bad && (S.t * 2 % 2 < 1.3) ? '#ff5a46' : c; g.font = '600 10.5px system-ui'; g.fillText(nm, cx + 4, cy + 13); const fs = Math.min(30, ch * 0.42, cw * 0.24); g.font = `700 ${fs}px system-ui`; g.fillText(val, cx + 4, Math.min(cy + ch - 8, cy + 20 + fs)); });
   const al = $('#alarm'), bad = [];
   if (v.k > 6) bad.push('K ' + v.k.toFixed(1)); if (v.k < 3) bad.push('K ' + v.k.toFixed(1)); if (v.glu < 54) bad.push('Glucose ' + Math.round(v.glu)); if (v.sbp < 85) bad.push('BP ' + Math.round(v.sbp)); if (v.na < 125 || v.na > 155) bad.push('Na ' + Math.round(v.na)); if (v.t > 39.5) bad.push('T ' + v.t.toFixed(1));
-  al.textContent = bad.join(' · '); al.className = bad.length ? 'on hi' : '';
+  const am = bad.join(' · '), ac = bad.length ? 'on hi' : ''; if (al.textContent !== am) al.textContent = am; if (al.className !== ac) al.className = ac;
 });
 
 // ---------------- review questions ----------------

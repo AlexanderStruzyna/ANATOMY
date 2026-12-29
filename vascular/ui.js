@@ -552,7 +552,7 @@ function drawMonitor(dt) {
   // alarm
   const al = $('#alarm'); let msg = '', lvl = '';
   if (S.arrest) { msg = 'NO PULSE'; lvl = 'hi'; } else if (map < 60 || v.spo2 < 85) { msg = map < 60 ? 'MAP LOW ' + map : 'SpO₂ LOW'; lvl = 'hi'; } else if (v.hr > 125 || v.sbp > 200 || v.lac > 4) { msg = v.sbp > 200 ? 'BP HIGH' : v.hr > 125 ? 'TACHYCARDIA' : 'LACTATE HIGH'; lvl = 'med'; }
-  al.className = msg ? 'on ' + lvl : ''; al.textContent = msg;
+  const ac = msg ? 'on ' + lvl : ''; if (al.className !== ac) al.className = ac; if (al.textContent !== msg) al.textContent = msg;
 }
 
 // ---------------- cases ----------------
@@ -806,7 +806,7 @@ $('#bmenu').onclick = () => document.body.classList.add('drawer');
 $('.dx').onclick = () => document.body.classList.remove('drawer');
 
 // ---------------- frame hook ----------------
-C.on('frame', dt => { updLabels(); drawMonitor(dt); });
+C.on('frame', dt => { drawMonitor(dt); updLabels(); });      // (the monitor first: setting a font after the names were written makes the browser work out all styles again)
 
 function boot() {
   buildTools(); buildNav(); buildGrip(); renderExplore(); renderCases(); renderPulses(); renderLines(); renderAbout();
