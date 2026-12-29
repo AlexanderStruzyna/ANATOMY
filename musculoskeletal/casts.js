@@ -8,13 +8,13 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), NA = 72;
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 /** The outline of the skin (its outer surface; the mesh has an inner one too) in the plane through c with normal n: distance from its middle in NA directions, starting at the direction ref. */
-export function skinLoop(c, n, ref, own, all, noarm) {
+export function skinLoop(c, n, ref, own, all, noarm, arm) {   // arm: only the skin that belongs to this arm (1 right, 2 left), also where it runs into the chest
   const sk = S.parts.find(p => p.c === 'skin'); if (!sk) return null;
   const a = sk.geo.userData.base || sk.geo.attributes.position.array, ix = sk.geo.index.array, nv = a.length / 3, d = n.dot(c), h = skinLoop.h ||= new Float32Array(nv);
   for (let i = 0; i < nv; i++) h[i] = a[i*3] * n.x + a[i*3+1] * n.y + a[i*3+2] * n.z - d;
   const w = V().crossVectors(n, ref).normalize(), u = V().crossVectors(w, n).normalize(), pt = new Map(), nb = new Map(), key = (i, j) => i < j ? i * nv + j : j * nv + i;
   const cross = (i, j) => { const k = key(i, j); if (!pt.has(k)) { const e = h[i] / (h[i] - h[j]), x = a[i*3] + (a[j*3] - a[i*3]) * e - c.x, y = a[i*3+1] + (a[j*3+1] - a[i*3+1]) * e - c.y, z = a[i*3+2] + (a[j*3+2] - a[i*3+2]) * e - c.z; pt.set(k, [x * u.x + y * u.y + z * u.z, x * w.x + y * w.y + z * w.z]); nb.set(k, []); } return k; };
-  const of = noarm && sk.geo.userData.limb; for (let t = 0; t < ix.length; t += 3) { const i = ix[t], j = ix[t+1], k = ix[t+2]; if (of && of[i] && of[j] && of[k]) continue; const A = h[i] >= 0, B = h[j] >= 0, C = h[k] >= 0; if (A === B && B === C) continue;
+  const of = (noarm || arm) && sk.geo.userData.limb; for (let t = 0; t < ix.length; t += 3) { const i = ix[t], j = ix[t+1], k = ix[t+2]; if (of && (arm ? of[i] !== arm || of[j] !== arm || of[k] !== arm : of[i] && of[j] && of[k])) continue; const A = h[i] >= 0, B = h[j] >= 0, C = h[k] >= 0; if (A === B && B === C) continue;
     const [p, q] = A === B ? [cross(j, k), cross(k, i)] : B === C ? [cross(i, j), cross(k, i)] : [cross(i, j), cross(j, k)]; nb.get(p).push(q); nb.get(q).push(p); }
   const seen = new Set(), loops = []; for (const k0 of pt.keys()) { if (seen.has(k0)) continue; const L = []; let k = k0; while (k !== undefined && !seen.has(k)) { seen.add(k); L.push(pt.get(k)); k = nb.get(k).find(x => !seen.has(x)); } if (L.length > 7) loops.push(L); }
   let best = null, bs = Infinity; for (const L of loops) { let inn = false, ar = 0, cx = 0, cy = 0, W = 0; for (let i = 0, j = L.length - 1; i < L.length; j = i++) { const [x1, y1] = L[i], [x2, y2] = L[j]; if ((y1 > 0) !== (y2 > 0) && 0 < (x2 - x1) * -y1 / (y2 - y1) + x1) inn = !inn; ar += x1 * y2 - x2 * y1; const l = Math.hypot(x1 - x2, y1 - y2); cx += (x1 + x2) / 2 * l; cy += (y1 + y2) / 2 * l; W += l; }
@@ -28,10 +28,10 @@ export function skinLoop(c, n, ref, own, all, noarm) {
 /** Measures the limb at stations [{c, n}] and smooths the result. ref: the direction that counts as the front. A station with thumb (the side it is on, 1 or -1) leaves the thumb out:
  *  that side is held to the width of the other one. most: leave out the stations at either end that are much wider than the usual one (where a thumb joins the palm, or the arm the chest). */
 export function limb(st, ref = V(0, 0, 1), {most} = {}) {
-  let R = []; for (const s of st) { const l = skinLoop(s.c, s.n, s.ref || ref, s.thumb || s.all || s.own, s.all, s.noarm); if (l) { l.thumb = s.thumb; R.push(l); } } if (R.length < 3) return null;
+  let R = []; const s0 = st[0]?.arm; for (const s of st) { const l = skinLoop(s.c, s.n, s.ref || ref, s.thumb || s.all || s.own, s.all, s.noarm, s.arm); if (l) { l.thumb = s.thumb; R.push(l); } } if (R.length < 3) return null;
   if (most) { const q = R.map(l => l.ar).sort((x, y) => x - y), a = q[Math.floor(q.length * 0.4)]; let i = R.length - 1; while (i > 0 && R[i].ar > a * most) i--; R.length = i + 1; while (i > 0 && R[i-1].ar < a * most) i--; R = R.slice(i); if (R.length < 3) return null; }
   for (const l of R) if (l.thumb) { const q = l.r.slice(); for (let j = 0; j < NA; j++) if (Math.sin(j / NA * 2 * Math.PI) * l.thumb > 0) l.r[j] = Math.min(q[j], q[(NA - j) % NA] * 1.08 + 0.15); }
-  for (const l of R) { const o = [...l.r].sort((x, y) => x - y), md = o[NA >> 1]; for (let j = 0; j < NA; j++) l.r[j] ||= md; l.raw = l.r.slice(); }
+  for (const l of R) { const o = [...l.r].sort((x, y) => x - y), hit = o.filter(x => x > 0), md = s0 && hit.length ? hit[hit.length >> 1] : o[NA >> 1]; l.open = NA - hit.length; for (let j = 0; j < NA; j++) l.r[j] ||= md; l.raw = l.r.slice(); }
   for (let k = 0; k < 3; k++) { const c = R.map(l => l.c.clone()); for (let i = 1; i < R.length - 1; i++) R[i].c.copy(c[i-1]).add(c[i]).add(c[i]).add(c[i+1]).multiplyScalar(0.25); }
   for (let k = 0; k < 3; k++) { const q = R.map(l => l.r.slice()); for (let i = 0; i < R.length; i++) for (let j = 0; j < NA; j++) R[i].r[j] = (q[Math.max(0, i-1)][j] + q[Math.min(R.length-1, i+1)][j] + q[i][(j+1) % NA] + q[i][(j+NA-1) % NA] + 2 * q[i][j]) / 6; }
   let s = 0; R.forEach((l, i) => { if (i) s += l.c.distanceTo(R[i-1].c); l.s = s; }); R.len = s; return R;
@@ -50,6 +50,22 @@ export function sleeve(R, {s0 = 0, s1 = R.len, pad = 0.6, base = 0.1, round = 0.
   return g;
 }
 
+/** Something made from the skin itself: the part of it where d(x, y, z, arm) is above 0 (cm inside its edge, on the straight body), lifted off by off cm, with small hollows bridged. The edge is cut clean and rolls down to the skin. */
+export function fromSkin(d, off, {fr, even = 9, pitch = 6, rim = Infinity} = {}) {   // rim: only a strip this wide along the edge
+  const p = S.parts.find(p => p.c === 'skin'), g0 = p.geo, a = g0.userData.base || g0.attributes.position.array, ix = g0.index.array, nx = g0.userData.next, of = g0.userData.limb, n = a.length / 3, D = new Float32Array(n), ids = []; for (let i = 0; i < n; i++) { D[i] = d(a[i*3], a[i*3+1], a[i*3+2], of[i]); if (D[i] > -4) ids.push(i); }
+  const Q = Float32Array.from(a), T = new Float32Array(n * 3); for (let k = 0; k < even; k++) { for (const i of ids) for (let h = 0; h < 3; h++) { let s = 0; for (const j of nx[i]) s += Q[j*3+h]; T[i*3+h] = Q[i*3+h] + (s / (nx[i].length || 1) - Q[i*3+h]) * 0.5; } for (const i of ids) for (let h = 0; h < 3; h++) Q[i*3+h] = T[i*3+h]; }
+  const N = new Float32Array(n * 3), tri = []; for (let t = 0; t < ix.length; t += 3) { const [i, j, k] = [ix[t], ix[t+1], ix[t+2]]; if (D[i] <= -4 || D[j] <= -4 || D[k] <= -4) continue; const u = [0, 1, 2].map(h => Q[j*3+h] - Q[i*3+h]), v = [0, 1, 2].map(h => Q[k*3+h] - Q[i*3+h]), c = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; for (const q of [i, j, k]) for (let h = 0; h < 3; h++) N[q*3+h] += c[h]; if ((D[i] > 0 || D[j] > 0 || D[k] > 0) && Math.min(D[i], D[j], D[k]) < rim) tri.push([i, j, k]); }
+  for (const i of ids) { const l = Math.hypot(N[i*3], N[i*3+1], N[i*3+2]) || 1; for (let h = 0; h < 3; h++) N[i*3+h] /= l; }
+  const leg = ['R', 'L'].map(s => { const f = fr(find1('femur', s)), t = fr(find1('tibia', s)); return y => y > t.at(0).y ? f.at((f.at(0).y - y) / (f.at(0).y - f.at(1).y)) : t.at((t.at(0).y - y) / (t.at(0).y - t.at(1).y)); }), pos = [], uv = [], idx = [], at = new Map(), from = [];
+  const put = (key, P, e, u, y, src) => { if (!at.has(key)) { from.push(src); const r = Math.min(1, e / 0.9), o = off * (0.3 + 0.7 * Math.sqrt(1 - (1 - r) ** 2)); at.set(key, pos.length / 3); pos.push(P[0] + P[3] * o, P[1] + P[4] * o, P[2] + P[5] * o); uv.push(u, y / pitch); } return at.get(key); }, of6 = i => [Q[i*3], Q[i*3+1], Q[i*3+2], N[i*3], N[i*3+1], N[i*3+2]];
+  tri.sort((p, q) => a[q[0]*3+1] - a[p[0]*3+1]);
+  for (const t of tri) { const cy = (a[t[0]*3+1] + a[t[1]*3+1] + a[t[2]*3+1]) / 3, w = cy > 71 ? 0 : a[t[0]*3] < 0 ? 1 : 2, turn = i => { const c = w ? leg[w - 1](a[i*3+1]) : {x:0, z:7}; return Math.atan2(a[i*3+2] - c.z, a[i*3] - c.x) / (2 * Math.PI); }, f0 = turn(t[0]), U = t.map(i => { const f = turn(i); return f - Math.round(f - f0); }), ru = w ? 8 : 16, poly = [];
+    for (let e = 0; e < 3; e++) { const i = t[e], j = t[(e + 1) % 3]; if (D[i] > 0) poly.push(put(i + '|' + w + '|' + U[e].toFixed(3), of6(i), D[i], U[e] * ru, Q[i*3+1], [i, i, 0])); if ((D[i] > 0) !== (D[j] > 0)) { const k = D[i] / (D[i] - D[j]), A = of6(i), B = of6(j), u = U[e] + (U[(e + 1) % 3] - U[e]) * k; poly.push(put((i < j ? i + '-' + j : j + '-' + i) + '|' + w + '|' + u.toFixed(3), A.map((v, h) => v + (B[h] - v) * k), 0, u * ru, Q[i*3+1] + (Q[j*3+1] - Q[i*3+1]) * k, [i, j, k])); } }
+    for (let e = 1; e < poly.length - 1; e++) idx.push(poly[0], poly[e], poly[e + 1]); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const M = g.attributes.normal, by = new Map(); for (let i = 0; i < pos.length; i += 3) { const k = pos[i].toFixed(3) + pos[i+1].toFixed(3) + pos[i+2].toFixed(3); if (!by.has(k)) by.set(k, []); by.get(k).push(i / 3); }   // no seam where the pattern starts again
+  g.userData.from = from; for (const l of by.values()) if (l.length > 1) { const v = V(); for (const i of l) v.add(V(M.getX(i), M.getY(i), M.getZ(i))); v.normalize(); for (const i of l) M.setXYZ(i, v.x, v.y, v.z); } return g;
+}
 const clamp01 = x => Math.min(1, Math.max(0, x));
 /** Evens a measured limb out, as a stiff shell does: small bumps of the skin disappear under it. */
 export function stiffen(R, n = 6) { for (let k = 0; k < n; k++) { const q = R.map(l => l.r.slice()); for (let i = 0; i < R.length; i++) for (let j = 0; j < NA; j++) R[i].r[j] = (q[Math.max(0, i-1)][j] + q[Math.min(R.length-1, i+1)][j] + q[i][(j+1) % NA] + q[i][(j+NA-1) % NA] + q[i][j]) / 5; } for (const l of R) l.raw = l.r; return R; }
@@ -130,6 +146,9 @@ export function dress(kind, scn, bone, side, fr, put) {
   const forearm = (o = {}) => limb(P.arm(o), V(0, 0, 1), o.up != null ? {most:3} : {}), shin = o => limb(P.leg(o)), thumb = to => limb(P.digit([['first metacarpal bone', 0.6], ['proximal phalanx of thumb', 0.1], ['proximal phalanx of thumb', to]]), V(0, 0, 1), {most:1.9});
   const glass = () => STUFF.glass(col), CAST = 'Fiberglass cast', WRAP = 'Elastic bandage around the slab';
   if (kind === 'cast') {
+    if (frogLegs(kind, scn)) {   // hip cast of a baby: from the nipples to above the ankles, hips bent and out to the sides, open between the legs
+      const y0 = fr(find1('tibia', side)).at(0.86).y, d = k => (x, y, z, arm) => arm ? -9 : Math.min(121 + k - y, y - y0 + k, (Math.hypot(x / 9, (y - 74) / 12.5) - 1) * 9 + k), m = glass();
+      put(fromSkin(d(0.8), 0.55, {fr, rim:2.4}), STUFF.pad(), 'Soft padding under it', {wrap:1}); put(fromSkin(d(0), 1.05, {fr}), m, 'Hip spica cast: from the nipple line to above the ankles, open over the diaper area', {wrap:1, ms:2800}); return true; }
     if (/hip/.test(r)) {   // hip spica: around the waist and both thighs
       const hb = find1('hip bone', side), h = fr(find1('femur', side)), top = hb.box.max.y + 5, low = hb.box.min.y - 8.5, T = limb(P.trunk(top, low)); if (!T) return false; full(T, 0.9, T.len, {mat:glass(), label:'Hip spica cast: waist and hips', pad:0.8, pitch:6, over:0.7, inner:0.4});
       for (const s of ['R', 'L']) { const L = limb(P.thigh(s, low + 3, 0.84), V(0, 0, 1), {most:2.2}); if (L) full(L, 0, L.len - 0.8, {mat:glass(), label:'Hip spica cast: thigh', pad:0.76, pitch:6, over:0.7, inner:0.4}); } return true; }
@@ -150,7 +169,12 @@ export function dress(kind, scn, bone, side, fr, put) {
       put(sleeve(R, {s0:1.2, s1:R.len - 2, pad:0.86, base:0.6, pitch:3.6}), STUFF.wrap(), WRAP, {wrap:1}); return true;
     }
     if (/elbow/.test(r)) { const R = forearm({up:0.4}); if (!R) return false; put(sleeve(R, {s0:0, s1:R.len, pad:0.3, base:0.04, pitch:5}), STUFF.pad(), 'Soft padding', {wrap:1}); slab(R, 0.6, R.len - 0.5, [0.5, 0.2], 'Long arm posterior slab'); put(sleeve(R, {s0:1.6, s1:R.len - 2, pad:0.86, base:0.6, pitch:4}), STUFF.wrap(), WRAP, {wrap:1}); return true; }
-    if (/arm/.test(r)) { const h = fr(find1('humerus', side)), R = limb(along([h.at(0.2), h.at(0.5), h.at(0.75), h.at(1.0)]), V(0, 0, 1), {most:1.7}); if (!R) return false; put(sleeve(R, {s0:0, s1:R.len, pad:0.3, base:0.04, pitch:5}), STUFF.pad(), 'Soft padding', {wrap:1}); slab(R, 0.4, R.len - 0.3, [0.25, 0.16], 'Coaptation splint: outer half of the U-shaped slab'); slab(R, 0.4, R.len - 0.3, [0.75, 0.14], 'Coaptation splint: inner half of the U-shaped slab'); put(sleeve(R, {s0:1.4, s1:R.len - 1.4, pad:0.86, base:0.6, pitch:4}), STUFF.wrap(), WRAP, {wrap:1}); return true; }
+    if (/arm/.test(r)) {    // one U-shaped slab: from the armpit down the inner side, around the elbow and up the outer side over the shoulder
+      const h = fr(find1('humerus', side)), st = P.arm({up:0.0, b:0.2, hand:false}); for (const s of st) { s.arm = side === 'L' ? 2 : 1; s.all = 9; } const R = limb(st); if (!R) return false; let i = R.length - 1; while (i > 0 && R[i-1].open < 3) i--;
+      const pit = R[i].s + 0.8, el = onLimb(R, h.at(1.0)).s, mid = R[R.length >> 1].s, out = turnOf(R, mid, V(P.sd, 0, 0)), inn = turnOf(R, mid, V(-P.sd, 0, 0)), end = Math.min(R.len, el + 4.4);
+      put(sleeve(R, {s0:pit, s1:end, pad:0.3, base:0.04, pitch:5}), STUFF.pad(), 'Soft padding, thick in the armpit', {wrap:1}); put(sleeve(R, {s0:0.2, s1:pit + 3, pad:0.34, base:0.04, round:0.2, arc:[out, 0.2]}), STUFF.pad(), 'Soft padding over the shoulder', {wrap:1});
+      slab(R, 1.1, el + 2.5, [out, 0.14], 'Outer half of the U-shaped slab: it reaches over the shoulder'); slab(R, pit + 0.7, el + 2.5, [inn, 0.13], 'Inner half of the U-shaped slab: it ends below the armpit'); slab(R, el - 3, el + 3.2, [0.5, 0.3], 'The slab passes under the elbow');
+      const wrap = STUFF.wrap(); put(sleeve(R, {s0:2.6, s1:pit + 2.6, pad:0.92, base:0.5, round:0.3, pitch:4, arc:[out, 0.32]}), wrap, WRAP + ', high into the armpit', {wrap:1}); put(sleeve(R, {s0:pit + 0.9, s1:end - 0.8, pad:0.9, base:0.6, pitch:4}), wrap, WRAP, {wrap:1}); return true; }
     if (/ankle|leg|foot/.test(r)) { const R = shin({a:0.16}); if (!R) return false; put(sleeve(R, {s0:0, s1:R.len, pad:0.32, base:0.04, pitch:5}), STUFF.pad(), 'Thick soft padding', {wrap:1}); slab(R, 0.6, R.len - 0.4, [0.5, 0.17], 'Posterior slab: back of the leg, heel and sole'); put(sleeve(R, {s0:1.8, s1:R.len - 2.2, pad:0.9, base:0.6, pitch:5}), STUFF.wrap(), WRAP, {wrap:1}); return true; }
     if (/knee/.test(r)) {   // knee immobilizer: a foam sleeve with stays and hook-and-loop straps
       const a = fr(find1('femur', side)), b = fr(find1('tibia', side)), R = limb(along([a.at(0.42), a.at(0.7), a.at(0.96), b.at(0.1), b.at(0.4), b.at(0.72)])); if (!R) return false;
@@ -172,6 +196,30 @@ export function dress(kind, scn, bone, side, fr, put) {
   return false;
 }
 
+/** A walking boot: a soft liner closed in front, a stiff shell behind, beside and under it, straps, an air pump and a rocker sole; the toes stay in sight. Returns the points the camera has to show. */
+export function walker(scn, side, fr, put, plastic) {
+  const P = paths(fr, side), sd = P.sd, R = limb(P.leg({a:0.34, toe:1.04})); if (!R) return null; stiffen(R, 12);
+  const L = R.len, dn = R[0].n, iA = R.findIndex(l => l.n.dot(dn) < 0.985), sA = R[Math.max(1, iA)].s, iH = R.findIndex(l => l.n.dot(dn) < 0.2), sH = R[iH < 0 ? R.length - 17 : iH].s, dark = STUFF.foam('#23272d'), hard = plastic('#b9c0c7', 0.42), black = plastic('#2b3037', 0.5);
+  put(sleeve(R, {s0:0, s1:L, pad:1.0, base:0.12, round:0.5, step:0.5, pitch:3}), STUFF.foam('#4a525c'), 'Soft liner of the boot, closed in front', {wrap:1, ms:1700});
+  const edge = [[0, 0.30], [sA * 0.45, 0.275], [sA - 2.5, 0.245], [sH - 2, 0.24], [sH + 3, 0.275], [L, 0.285]], hw = s => { let i = 0; while (i < edge.length - 2 && edge[i+1][0] < s) i++; const [a, p] = edge[i], [b, q] = edge[i+1]; return p + (q - p) * sm(a, b, s); };
+  put(shell(R, {lo:f => 1.0 + 2.0 * Math.exp(-(((f - 0.5) / 0.09) ** 2)), hi:() => L - 0.4, f0:0.5, hw, thick:1.42, base:0.9, round:0.32, nv:70, nc:44, tile:0}), hard, 'Stiff shell: keeps the ankle at a right angle', {wrap:1, ms:1500});
+  for (const f of [0.41, 0.5, 0.59]) put(shell(R, {lo:() => sA * 0.3 + (f === 0.5 ? 1.2 : 0), hi:() => sA * 0.62, f0:f, hw:0.02, thick:1.45, base:1.38, round:0.25, nv:14, nc:6, tile:0}), black, 'Openings that let air in', {done:1});
+  const strap = (s, w, h, name) => { put(shell(R, {lo:() => s, hi:() => s + w, f0:0, hw:h, thick:1.62, base:1.0, round:0.1, nv:10, nc:36, tile:3}), dark, name, {wrap:1, ms:900}); for (const e of [-1, 1]) put(shell(R, {lo:() => s - 0.25, hi:() => s + w + 0.25, f0:e * (h - 0.018) + (e < 0 ? 1 : 0), hw:0.016, thick:1.92, base:1.35, round:0.16, nv:8, nc:6, tile:0}), black, 'Loop for the strap', {done:1}); };
+  for (const k of [0.09, 0.38, 0.67]) strap(sA * k + 0.8, 2.9, 0.33, 'Strap around the shin'); strap(sH - 1.0, 2.6, 0.29, 'Strap over the instep'); strap(L - 3.9, 2.5, 0.29, 'Strap over the front of the foot');
+  { const s = sA * 0.27, f = turnOf(R, s, V(sd, 0, 0.12)), l = lerpRow(R, s), an = f * 2 * Math.PI, o = l.u.clone().multiplyScalar(Math.cos(an)).addScaledVector(l.w, Math.sin(an)), g = new THREE.SphereGeometry(1, 28, 18); g.scale(1.25, 1.25, 0.7); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), o)); const c = l.c.clone().addScaledVector(o, l.r(Math.round(f * NA) % NA) + 1.45); g.translate(c.x, c.y, c.z); put(g, plastic('#d9632b', 0.5), 'Air pump: fills the cushions inside the boot', {done:1}); }
+  // the sole: as wide as the foot, thick in the middle and curved up at both ends, so that the foot rolls over it without bending
+  const sk = S.parts.find(p => p.c === 'skin'), a = sk.geo.userData.base || sk.geo.attributes.position.array, end = R[R.length - 1], fwd = end.c.clone().sub(R[R.length - 14].c).setY(0).normalize(), sv = V().crossVectors(V(0, 1, 0), fwd), o = end.c.clone(), NK = 40, sl = Array.from({length:NK + 1}, () => [1e3, -1e3]), pts = []; let fl = 1e3, t0 = 1e3, t1 = -1e3;
+  for (let i = 0; i < a.length; i += 3) { if (a[i+1] > 7 || a[i] * sd < 0.5) continue; const x = a[i] - o.x, z = a[i+2] - o.z, t = x * fwd.x + z * fwd.z, q = x * sv.x + z * sv.z; pts.push(t, q); fl = Math.min(fl, a[i+1]); t0 = Math.min(t0, t); t1 = Math.max(t1, t); }
+  t0 -= 1.5; t1 += 1.3; for (let i = 0; i < pts.length; i += 2) { const k = Math.round((pts[i] - t0) / (t1 - t0) * NK); if (k >= 0 && k <= NK) { sl[k][0] = Math.min(sl[k][0], pts[i+1]); sl[k][1] = Math.max(sl[k][1], pts[i+1]); } }
+  const ok = sl.map((q, i) => q[0] < q[1] ? i : -1).filter(i => i >= 0); for (let i = 0; i <= NK; i++) if (sl[i][0] > sl[i][1]) sl[i] = [...sl[ok.reduce((b, j) => Math.abs(j - i) < Math.abs(b - i) ? j : b, ok[0])]];
+  for (let k = 0; k < 8; k++) { const q = sl.map(x => [...x]); for (let i = 1; i < NK; i++) for (const h of [0, 1]) sl[i][h] = (q[i-1][h] + 2 * q[i][h] + q[i+1][h]) / 4; }
+  const loft = (top, bot, pad, n = 40) => { const pos = [], idx = [], uv = []; for (let i = 0; i <= NK; i++) { const u = i / NK, w = Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(2 * u - 1), 7))), mid = (sl[i][0] + sl[i][1]) / 2, hf = ((sl[i][1] - sl[i][0]) / 2 + pad) * (0.12 + 0.88 * w), y1 = top(u), y0 = bot(u); for (let j = 0; j <= n; j++) { const t = j / n * 2 * Math.PI, c = Math.cos(t), s = Math.sin(t), X = mid + Math.sign(c) * Math.pow(Math.abs(c), 0.28) * hf, Y = (y0 + y1) / 2 + Math.sign(s) * Math.pow(Math.abs(s), 0.28) * (y1 - y0) / 2 * (0.3 + 0.7 * w), T = t0 + (t1 - t0) * u; pos.push(o.x + fwd.x * T + sv.x * X, Y, o.z + fwd.z * T + sv.z * X); uv.push(j / n * 8, u * 9); } }
+    for (let i = 0; i < NK; i++) for (let j = 0; j < n; j++) { const p = i * (n + 1) + j; idx.push(p, p + n + 1, p + 1, p + 1, p + n + 1, p + n + 2); } for (const e of [0, NK]) { const b = e * (n + 1); for (let j = 1; j < n - 1; j++) idx.push(b, b + j, b + j + 1); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g; };
+  const roll = u => 1.7 * Math.pow(Math.max(0, (u - 0.58) / 0.42), 1.8) + 1.3 * Math.pow(Math.max(0, (0.24 - u) / 0.24), 1.8);
+  put(loft(() => fl + 0.55, () => fl - 1.0, 1.35), hard, 'Stiff sole plate', {wrap:1, ms:700}); put(loft(() => fl - 0.7, u => fl - 3.0 + roll(u), 1.5), plastic('#434951', 0.85), 'Rocker sole: the foot rolls over it instead of bending', {wrap:1, ms:900});
+  return [R[0].c.clone(), o.clone().addScaledVector(fwd, 6), V(o.x + fwd.x * t0, fl - 3, o.z + fwd.z * t0)];
+}
+
 /** The position the arm is kept in under a sling, a cast or a splint that holds the elbow (pose.js), or null when it stays straight. */
 export function bentArm(kind, scn, base) {
   const r = scn.r || '';
@@ -179,6 +227,8 @@ export function bentArm(kind, scn, base) {
   if (kind === 'cast' && (/elbow|forearm/.test(r) || /humerus/.test(base) && !/arm|shoulder/.test(r)) || kind === 'splint' && /wrist|forearm|elbow|^arm$/.test(r)) return {elbow:90, turn:38, thumb:75, lift:12};
   return null;
 }
+/** A baby's legs in a harness or a hip cast (pose.js): hips bent a little past a right angle and out to the sides, as far as they go by themselves. */
+export const frogLegs = (kind, scn) => /^ddh$/.test(scn.id || '') && (kind === 'harness' || kind === 'cast') ? kind === 'cast' ? {hip:98, out:45, knee:84} : {hip:100, out:48, knee:92} : null;
 /** A sling: a pouch from behind the elbow to the palm, open at the top, and a strap over the other shoulder. P: the bent arm (pose.js). put as in dress. */
 export function sling(P, side, fr, put) {
   const R = limb(paths(fr, side).arm({up:0.84}), V(0, 0, 1), {most:3}); if (!R) return false; const mat = STUFF.foam('#2c4c7c');

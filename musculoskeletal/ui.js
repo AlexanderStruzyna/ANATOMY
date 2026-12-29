@@ -61,7 +61,7 @@ const PRESET = {
 function setPreset(name) {
   const p = PRESET[name] || PRESET.all, open = /^(bone|implant|frame)$/.test(name) && UI.scn && FX.opening(name !== 'bone');
   const cut = UI.scn?.cut, sc = name === 'implant' && /spine/.test(UI.scn?.r) ? FX.spineCut() : null;   // spine implants lie beside the midline, a bone that is opened itself needs no cut through the whole body
-  if (sc != null) C.setClip(true, 'x', sc / (C.bodyBox().getSize(new C.THREE.Vector3()).x / 2)); else if (cut) { const on = !(name === 'implant' && FX.cutOpen()) && !/^(skinFull|frame)$/.test(name); if (C.S.clip.on !== on || C.S.clip.pos !== cut[1]) C.setClip(on, cut[0], cut[1]); } else if (UI.spine) C.setClip(false); UI.spine = sc != null; FX.wholeMetal(UI.spine);
+  if (sc != null) C.setClip(true, 'x', sc / (C.bodyBox().getSize(new C.THREE.Vector3()).x / 2)); else if (cut) { const on = !(name === 'implant' && FX.cutOpen()) && !/^(skinFull|frame)$/.test(name); if (C.S.clip.on !== on || C.S.clip.pos !== cut[1]) C.setClip(on, cut[0], cut[1]); } else if (UI.spine) C.setClip(false); UI.spine = sc != null; FX.wholeMetal(UI.spine || C.S.clip.on && FX.cutOpen());   // metal in a bone that is cut open is shown whole
   for (const [k, [on, op]] of Object.entries(p)) { C.S.layer[k].on = on; if (op !== undefined) C.S.layer[k].op = open && /muscle|connective/.test(k) || k === 'bone' && (FX.cutOpen() || sc != null) ? 1 : op; }
   C.S.cover = name === 'skinFull'; C.S.thin = open && name === 'implant' ? 0.3 : 0;   // nerves and vessels step back while an implant is shown
   UI.noExtra = C.S.cover || C.S.thin || name === 'frame' || !!open && open.nv === false; extras();

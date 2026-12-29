@@ -32,7 +32,7 @@ export const on = (ev, fn) => (S.listeners[ev] ||= []).push(fn);
 export const emit = (ev, d) => (S.listeners[ev] || []).forEach(f => f(d));
 export const redraw = () => { S.dirty = true; };
 
-const COL = {bone:0xe6dcc4, muscle:0x9e372e, connective:0xe4ddcf, cartilage:0xbfd6dc, skin:0xd9a68c, organ:0xf2efe8, lig:0xeae4d4};
+const COL = {bone:0xe6dcc4, muscle:0x9e372e, connective:0xe4ddcf, cartilage:0xd9e3e2, skin:0xd9a68c, organ:0xf2efe8, lig:0xeae4d4};
 
 let renderer, scene, camera, controls, clipPlane, xrayBone, xraySoft, xrayHw, fxGroup, light;
 export const get = () => ({renderer, scene, camera, controls, fxGroup});
@@ -45,7 +45,8 @@ vec3 capCol(vec3 p, float k) {
   p += 0.13 * vec3(sin(p.y * 3.1 + 1.7 * sin(p.z * 2.3)), sin(p.z * 2.9 + 1.3 * sin(p.x * 3.7)), sin(p.x * 3.3 + 1.9 * sin(p.y * 2.1)));
   vec3 a = p * 22.0, b = p.yzx * 35.0 + 2.1;                    // two nets of thin bone struts, a coarse and a fine one, with marrow in the gaps
   float s = max(1.0 - smoothstep(0.2, 0.6, abs(dot(sin(a), cos(a.yzx)))), 0.7 - 0.7 * smoothstep(0.12, 0.5, abs(dot(sin(b), cos(b.yzx)))));
-  s = mix(0.45, s, 1.0 - smoothstep(0.03, 0.10, px));          // a pixel wider than the struts would flicker
+  vec3 c = p.zxy * 14.0 + 0.7; float far = 0.34 + 0.26 * (1.0 - smoothstep(0.2, 0.8, abs(dot(sin(c), cos(c.yzx)))));
+  s = mix(mix(0.45, far, 1.0 - smoothstep(0.10, 0.22, px)), s, 1.0 - smoothstep(0.03, 0.10, px));          // a pixel wider than the struts would flicker: seen from farther away a coarser net takes over
   vec3 soft = mix(mix(vec3(0.34, 0.045, 0.03), vec3(0.50, 0.21, 0.09), 0.4 + 0.35 * f), vec3(0.80, 0.60, 0.42), 0.8 * s);
   return mix(vec3(0.86, 0.77, 0.60) * (0.97 + 0.03 * f), soft, k);
 }
@@ -349,11 +350,11 @@ export function applyLayers() {
   if (S.nearSkin) S.nearSkin.visible = see;
   fxGroup.traverse(o => {
     if (!o.isMesh) return;
-    if (S.cover && /^(lig|nerve|artery|vein|vessel|muscle|bursa|organ|cartilage|bone)$/.test(o.userData.layer)) { o.visible = false; return; }   // under solid skin nothing drawn may poke through
+    if (S.cover && /^(lig|nerve|artery|vein|vessel|muscle|bursa|organ|cartilage|bone|connective)$/.test(o.userData.layer)) { o.visible = false; return; }   // under solid skin nothing drawn may poke through
     if (S.thin && (o.userData.layer === 'bursa' || o.userData.layer === 'organ') || S.quiet && o.userData.layer === 'bursa' && o.userData.amb) { o.visible = false; return; }   // quiet: the bursae say nothing about this case
     if (o.userData.face) { if (S.xray) o.visible = false; return; }   // bonecut.js shows and hides these itself
     const L = S.layer[o.userData.layer || 'fx'];
-    o.visible = !!(L && L.on) && !o.userData.off;
+    o.visible = !!(L && L.on) && !o.userData.off && !o.userData.out;
     const bs = o.userData.bones; if (bs && o.visible && (S.iso ? !bs.some(id => S.iso.has(id)) : bs.every(id => S.hidden.has(id)) || (S.way && o.userData.amb && !o.userData.hi && bs.filter(id => S.way.has(id)).length > bs.length * S.way.min))) o.visible = false;
     if (WIN.on && !S.xray && o.visible && /muscle|bursa/.test(o.userData.layer) && inOpening(o)) o.visible = false;
     if (o.userData.mat) {

@@ -285,7 +285,7 @@ export default [
  mgmt:['Rest from sport, physical therapy, sometimes a brace', 'Surgical repair or fusion rarely'],
  comp:['Spondylolisthesis'],
  pearl:'Extension-based back pain in a young athlete is a pars stress injury until proven otherwise.',
- rodLevels:['fifth lumbar vertebra','sacrum'], fx:[{mark:'fifth lumbar vertebra', at:{f:[0.2,0.5,0.25]}, k:'edema', r:[0.7,0.7,0.7]}, {mark:'fifth lumbar vertebra', at:{f:[0.8,0.5,0.25]}, k:'edema', r:[0.7,0.7,0.7]}], tx:['rest','brace'], layers:'bone', view:'tlspine', dir:'back', related:['spondylolisthesis','scoliosis']},
+ rodLevels:['fifth lumbar vertebra','sacrum'], fx:[{mark:'fifth lumbar vertebra', at:{f:[0.3,0.51,0.33]}, k:'edema', r:[0.6,0.7,0.7]}, {mark:'fifth lumbar vertebra', at:{f:[0.7,0.51,0.33]}, k:'edema', r:[0.6,0.7,0.7]}], cut:['x',0.0602], sect:{b:['fifth lumbar vertebra'], at:['fifth lumbar vertebra',{f:[0.696,0.5,0.5]}], n:[1,0,0], spots:[['marrow',1.4,0.05,0.8,0.8],['crack',1.95,0.35,0.72,-0.27]]}, eye:[1,0.06,-0.16], zoom:0.3, tx:['rest','brace'], layers:'bone', view:'tlspine', dir:'left', related:['spondylolisthesis','scoliosis']},
 {id:'lumbar-stenosis', t:'Lumbar spinal stenosis', r:'tlspine', k:'nerve', a:'R', syn:'neurogenic claudication shopping cart sign older adult leg pain walking narrow canal',
  sum:'Age-related narrowing of the lumbar spinal canal squeezes the nerves, causing leg pain when standing or walking.',
  mech:'Disc bulging, facet joint arthritis and thickened ligamentum flavum.',

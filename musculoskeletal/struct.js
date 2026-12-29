@@ -30,6 +30,8 @@ const pts = list => side => list.map(([b, s]) => lm(b, side, s || {}));
 
 // ---------- helpers for rings (labrum, capsule, annular ligament) ----------
 function verts(p) { return p.geo.userData.base || p.geo.attributes.position.array; }
+/** The triangles of a part one after the other, nine numbers each. */
+function soup(p) { const a = verts(p), ix = p.geo.index?.array; if (!ix) return a; if (p._soup) return p._soup; const o = new Float32Array(ix.length * 3); for (let i = 0; i < ix.length; i++) for (let k = 0; k < 3; k++) o[i*3+k] = a[ix[i]*3+k]; return p._soup = o; }
 function nearest(p, pt, maxD = 1e9) {
   const a = verts(p); let best = maxD * maxD, bi = -1;
   for (let i = 0; i < a.length; i += 3) { const d = (a[i] - pt.x) ** 2 + (a[i+1] - pt.y) ** 2 + (a[i+2] - pt.z) ** 2; if (d < best) { best = d; bi = i; } }
@@ -67,15 +69,23 @@ function sliceRing(p, sl, grow, n = 14) {
   const r0 = best.filter(Boolean).reduce((s, x) => s + x, 0) / Math.max(1, best.filter(Boolean).length);
   return best.map((r, i) => { const t = (i + 0.5) / n * 2 * Math.PI - Math.PI; const rr = (r || r0) + grow; return V(c.x + Math.cos(t) * rr, c.y, c.z + Math.sin(t) * rr); });
 }
+/** Smooths a closed outline given by its radius in equal steps of the turn: a few slow waves fitted to it, places that stick far out (bone that runs on below the rim) hardly count. */
+function oval(r, tol = 0.12) {
+  const n = r.length, B = r.map((_, i) => { const t = i / n * Math.PI * 2; return [1, Math.cos(t), Math.sin(t), Math.cos(2 * t), Math.sin(2 * t)]; }); let w = r.map(() => 1), f = r;
+  for (let k = 0; k < 9; k++) { const M = Array.from({length:5}, (_, i) => [...Array.from({length:5}, (_, j) => B.reduce((s, b, h) => s + w[h] * b[i] * b[j], i === j ? 1e-6 : 0)), B.reduce((s, b, h) => s + w[h] * b[i] * r[h], 0)]);
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) if (j !== i) { const q = M[j][i] / M[i][i]; for (let h = i; h < 6; h++) M[j][h] -= q * M[i][h]; } const c = M.map((q, i) => q[5] / q[i]); f = B.map(b => b.reduce((s, x, i) => s + x * c[i], 0)); w = r.map((x, i) => x - f[i] > tol ? 0.04 : x - f[i] < -3 * tol ? 0.3 : 1); }
+  return f;
+}
 /** The rim of a shallow socket: from its middle outward until the bone drops away from the ball. */
 function socketRim(p, g, axis, n = 24) {
-  const {u, v} = frame(axis), a = verts(p), N = 96, W = 3.4, G = (N - 1) / 2, h = new Float32Array(N * N).fill(-99), q = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  const {u, v} = frame(axis), a = soup(p), N = 96, W = 3.4, G = (N - 1) / 2, h = new Float32Array(N * N).fill(-99), q = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
   for (let t = 0; t < a.length; t += 9) { let far = false; for (let k = 0; k < 3; k++) { const x = a[t+k*3] - g.x, y = a[t+k*3+1] - g.y, z = a[t+k*3+2] - g.z; q[k][0] = ((x * u.x + y * u.y + z * u.z) / W + 1) * G; q[k][1] = ((x * v.x + y * v.y + z * v.z) / W + 1) * G; q[k][2] = x * axis.x + y * axis.y + z * axis.z; if (Math.abs(q[k][2]) > 1.6) far = true; } if (far) continue;
     const [A, B, C] = q, D = (B[1] - C[1]) * (A[0] - C[0]) + (C[0] - B[0]) * (A[1] - C[1]); if (Math.abs(D) < 1e-9) continue;
     for (let y = Math.max(0, Math.ceil(Math.min(A[1], B[1], C[1]))); y <= Math.min(N - 1, Math.max(A[1], B[1], C[1])); y++) for (let x = Math.max(0, Math.ceil(Math.min(A[0], B[0], C[0]))); x <= Math.min(N - 1, Math.max(A[0], B[0], C[0])); x++) { const e = ((B[1] - C[1]) * (x - C[0]) + (C[0] - B[0]) * (y - C[1])) / D, f = ((C[1] - A[1]) * (x - C[0]) + (A[0] - C[0]) * (y - C[1])) / D; if (e < -1e-3 || f < -1e-3 || e + f > 1.001) continue; const z = e * A[2] + f * B[2] + (1 - e - f) * C[2]; if (z > h[y * N + x]) h[y * N + x] = z; } }
   const at = (x, y) => { const X = Math.round((x / W + 1) * G), Y = Math.round((y / W + 1) * G); return X < 0 || Y < 0 || X >= N || Y >= N ? -99 : h[Y * N + X]; }; let mx = 0, my = 0, R = null;
   for (let pass = 0; pass < 3; pass++) { R = Array.from({length:n}, (_, i) => { const t = i / n * Math.PI * 2, C = Math.cos(t), S = Math.sin(t); let hi = at(mx, my), r0 = 0, z0 = hi; for (let r = 0.1; r < 2.5; r += 0.05) { const z = at(mx + C * r, my + S * r); if (z < -90 || z < hi - 0.22) break; if (z >= hi - 0.03) { hi = Math.max(hi, z); r0 = r; z0 = z; } } return [r0, z0]; }); const s = R.map(q => q[0]).sort((a, b) => a - b), md = s[n >> 1]; R = R.map(q => [Math.min(Math.max(q[0], md * 0.7), md * 1.45), q[1]]); for (let k = 0; k < 2; k++) R = R.map((q, i) => { const A = R[(i + n - 1) % n], B = R[(i + 1) % n]; return [(A[0] + 2 * q[0] + B[0]) / 4, (A[1] + 2 * q[1] + B[1]) / 4]; });
     if (pass < 2) { let sx = 0, sy = 0; R.forEach(([r], i) => { const t = i / n * Math.PI * 2; sx += Math.cos(t) * r; sy += Math.sin(t) * r; }); mx += sx / n; my += sy / n; } }
+  { const f = oval(R.map(q => q[0])); R = R.map((q, i) => { const t = i / n * Math.PI * 2, z = at(mx + Math.cos(t) * (f[i] - 0.05), my + Math.sin(t) * (f[i] - 0.05)); return [f[i], f[i] < q[0] - 0.1 && z > -90 ? z : q[1]]; }); for (let k = 0; k < 3; k++) R = R.map((q, i) => [q[0], (R[(i + n - 1) % n][1] + 2 * q[1] + R[(i + 1) % n][1]) / 4]); }
   if (R.some(q => !(q[0] > 0.6))) return null; return R.map(([r, z], i) => { const t = i / n * Math.PI * 2; return g.clone().addScaledVector(u, mx + Math.cos(t) * r).addScaledVector(v, my + Math.sin(t) * r).addScaledVector(axis, z + 0.08); });
 }
 const cache = new Map();
@@ -93,7 +103,7 @@ export function joint(kind, side) {   // ball and socket geometry, computed once
   } else if (kind === 'shoulder') {
     const hum = find1('humerus', side), sca = find1('scapula', side); if (!hum || !sca) return null;
     const c = headCentre(hum); const g = nearest(sca, c); const axis = c.clone().sub(g).normalize();
-    const glen = socketRim(sca, g, axis) || ring(g.clone().addScaledVector(axis, 0.15), axis, 1.35, 1.85, 18, sca, 1.2);
+    const glen = socketRim(sca, g, axis, 18) || ring(g.clone().addScaledVector(axis, 0.15), axis, 1.35, 1.85, 18, sca, 1.2);
     const neck = ring(c.clone().addScaledVector(axis, 0.9), axis, 2.35, 2.35, 18);
     J = {hum, sca, c, axis, g, glen, neck};
   }
@@ -494,18 +504,18 @@ function capJoint(kind, head, th = 0.15) { return side => { const J = joint(kind
   return shell(p, ok, th); }; }
 // menisci: a C (medial) or near-O (lateral) wedge on the outer part of each tibial plateau: thick at the rim, thin at its inner edge
 function meniscus(med) { return side => { const p = find1('tibia', side); if (!p) return null;
-  const a = verts(p), top = p.box.max.y, sel = []; for (let i = 0; i < a.length; i += 3) if (a[i+1] > top - 0.9) sel.push(V(a[i], a[i+1], a[i+2]));
-  const cx = sel.reduce((s, q) => s + q.x, 0) / sel.length, ms = side === 'L' ? -1 : 1;   // medial is +x on the right side
-  const half = sel.filter(q => (q.x - cx) * ms * (med ? 1 : -1) > 0.35); if (half.length < 10) return null;
-  const c = half.reduce((s, q) => s.add(q), V()).divideScalar(half.length), N = 36; let R = new Array(N).fill(0);
-  for (const q of half) { const ang = Math.atan2(q.z - c.z, (q.x - c.x) * ms), b = ((Math.round(ang / (2 * Math.PI) * N) % N) + N) % N; R[b] = Math.max(R[b], Math.hypot(q.x - c.x, q.z - c.z)); }
-  R = R.map((r, b) => { for (let j = 1; !r && j < N; j++) r = R[(b + j) % N] || R[(b - j + N) % N]; return r; }); for (let k = 0; k < 4; k++) R = R.map((r, b) => (R[(b + N - 1) % N] + 2 * r + R[(b + 1) % N]) / 4);
+  const a = soup(p), top = p.box.max.y, sel = []; for (let i = 0; i < a.length; i += 3) if (a[i+1] > top - 0.9) sel.push(V(a[i], a[i+1], a[i+2]));
+  const cx = sel.reduce((s, q) => s + q.x, 0) / sel.length, cz = sel.reduce((s, q) => s + q.z, 0) / sel.length, ms = side === 'L' ? -1 : 1, me = med ? 1 : -1, N = 36;   // medial is +x on the right side
   const tri = []; for (let t = 0; t < a.length; t += 9) if (Math.min(a[t+1], a[t+4], a[t+7]) > top - 2.4) tri.push(t);
   const yAt = (x, z) => { let y = -Infinity; for (const t of tri) { const x1 = a[t], z1 = a[t+2], x2 = a[t+3], z2 = a[t+5], x3 = a[t+6], z3 = a[t+8], D = (z2 - z3) * (x1 - x3) + (x3 - x2) * (z1 - z3); if (Math.abs(D) < 1e-9) continue; const e = ((z2 - z3) * (x - x3) + (x3 - x2) * (z - z3)) / D, f = ((z3 - z1) * (x - x3) + (x1 - x3) * (z - z3)) / D; if (e >= -1e-3 && f >= -1e-3 && e + f <= 1.001) y = Math.max(y, e * a[t+1] + f * a[t+4] + (1 - e - f) * a[t+7]); } return y; };
+  // the flat part of this half, beside the ridge in the middle of the knee, and its middle; then its rim: outward until the bone drops away steeply
+  const in0 = med ? 0.85 : 0.5, c = V(); let nc = 0; for (let u = in0; u < 4.6; u += 0.2) for (let w = -4; w < 3; w += 0.2) { const x = cx + u * ms * me, y = yAt(x, cz + w), y2 = yAt(x, cz + w + 0.3), y3 = yAt(x + 0.3 * ms * me, cz + w); if (y > top - 2 && Math.abs(y2 - y) < 0.24 && Math.abs(y3 - y) < 0.24) { c.x += x; c.z += cz + w; nc++; } } if (nc < 20) return null; c.multiplyScalar(1 / nc);
+  let R = Array.from({length:N}, (_, b) => { const g = b / N * 2 * Math.PI, C = Math.cos(g) * ms, D = Math.sin(g), H = []; let r = 0.6; for (; r < 4; r += 0.08) { const x = c.x + C * r, y = yAt(x, c.z + D * r); if (!(y > top - 2.2) || (x - cx) * ms * me < in0 - 0.35) break; H.push(y); if (H.length > 4 && y < H[H.length - 5] - 0.32) { r -= 0.24; break; } } return r; });
+  { const q = [...R].sort((x, y) => x - y), md = q[N >> 1]; R = R.map(r => Math.min(r, md * 1.5)); } for (let k = 0; k < 5; k++) R = R.map((r, b) => (R[(b + N - 1) % N] + 2 * r + R[(b + 1) % N]) / 4);
   const PR = [[1, -0.02], [1.02, 0.3], [0.97, 0.56], [0.86, 0.58], [0.66, 0.42], [0.44, 0.26], [0.2, 0.13], [0, 0.06], [0.05, 0], [0.4, 0], [0.75, -0.01]], NK = 44, gapAt = med ? Math.PI : 0, gap = med ? 0.72 : 0.36, P = [], line = [], idx = [], NP = PR.length, H = [];
   for (let k = 0; k <= NK; k++) { const s = k / NK, ang = gapAt + gap + s * (2 * Math.PI - 2 * gap), f = ((ang / (2 * Math.PI) * N) % N + N) % N, b = Math.floor(f), r1 = 0.95 * (R[b] + (R[(b + 1) % N] - R[b]) * (f - b)), e = Math.min(1, Math.min(s, 1 - s) / 0.13), w = (med ? 0.8 + 0.42 * Math.max(0, -Math.sin(ang)) : 1.02) * (0.5 + 0.5 * e), C = Math.cos(ang) * ms, D = Math.sin(ang), at = r => [c.x + C * r, c.z + D * r]; let y0 = null;
-    H.push(PR.map(([u, h]) => { const [x, z] = at(r1 - w * (1 - u)); let y = yAt(x, z); if (y < top - 1.7) y = null; if (y == null) for (let q = 0.1; q < 1.2 && y == null; q += 0.1) { const [X, Z] = at(r1 - w * (1 - u) - q), v = yAt(X, Z); if (v > top - 1.7) y = v; } return {x, z, y, h:h * (0.5 + 0.5 * e)}; })); }
-  const low = H.map(l => l.reduce((m, q) => m + (q.y ?? top - 0.6), 0) / l.length); for (let k = 0; k < 3; k++) H.forEach((l, i) => l.forEach((q, j) => { const A = H[Math.max(0, i - 1)][j].y ?? low[i], B = H[Math.min(NK, i + 1)][j].y ?? low[i]; q.n = ((q.y ?? low[i]) * 2 + A + B) / 4; })) || H.forEach(l => l.forEach(q => q.y = q.n));
+    H.push(PR.map(([u, h]) => { const [x, z] = at(r1 - w * (1 - u)); let y = yAt(x, z); if (y < top - 2.1) y = null; if (y == null) for (let q = 0.1; q < 1.2 && y == null; q += 0.1) { const [X, Z] = at(r1 - w * (1 - u) - q), v = yAt(X, Z); if (v > top - 2.1) y = v; } return {x, z, y, h:h * (0.5 + 0.5 * e)}; })); }
+  const low = H.map(l => l.reduce((m, q) => m + (q.y ?? top - 0.6), 0) / l.length), mid = [...low].sort((a, b) => a - b)[NK >> 1]; H.forEach((l, i) => { const e = Math.max(low[i], mid - 0.75) - 0.3; l.forEach(q => { if (q.y != null && q.y < e) q.y = e; }); }); for (let k = 0; k < 3; k++) H.forEach((l, i) => l.forEach((q, j) => { const A = H[Math.max(0, i - 1)][j].y ?? low[i], B = H[Math.min(NK, i + 1)][j].y ?? low[i]; q.n = ((q.y ?? low[i]) * 2 + A + B) / 4; })) || H.forEach(l => l.forEach(q => q.y = q.n));
   H.forEach((l, i) => { l.forEach(q => P.push(on(p, V(q.x, q.y + 0.13 + q.h, q.z)))); const o = l[4]; line.push(on(p, V(o.x, o.y + 0.13 + o.h, o.z))); if (i < NK) for (let j = 0; j < NP; j++) { const q = i * NP + j, r = i * NP + (j + 1) % NP; idx.push(q, r, q + NP, r, r + NP, q + NP); } });
   for (const [o, d] of [[0, 1], [NK * NP, -1]]) for (let j = 1; j + 1 < NP; j++) idx.push(o, d > 0 ? o + j + 1 : o + j, d > 0 ? o + j : o + j + 1);
   return {pts:P, idx, line}; }; }
@@ -527,7 +537,7 @@ Object.assign(STRUCT, {
     {cap:capSlice('femur', [0, 0.11], [[0, -1, 0], [0, -0.2, -1], [0, 0, 1]], 0.14, 0.45), op:0.85}),
   CAPTIB:RD('Articular cartilage of the tibial plateau', CART, 'knee', null, 0,
     'Hyaline cartilage on both tibial plateaus, partly covered by the menisci. A plateau fracture that steps the surface by more than about 2 mm usually needs surgery, because the uneven cartilage wears into early arthritis.',
-    {cap:capSlice('tibia', [0.975, 1], [[0, 1, 0]], 0.12, 0.6), op:0.85}),
+    {cap:capSlice('tibia', [0.957, 1], [[0, 1, 0]], 0.12, 0.74), op:0.85}),
   CAPPAT:RD('Articular cartilage of the patella', CART, 'knee', null, 0,
     'The thickest cartilage in the body (up to 5 to 7 mm) on the back of the kneecap, which takes several times body weight when climbing stairs or squatting. Softening of it (chondromalacia patellae) causes anterior knee pain.',
     {cap:capSlice('patella', [0.15, 1], [[0, 0, -1]], 0.15, 0.3), op:0.85}),

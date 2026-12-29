@@ -1,5 +1,5 @@
-// The patient's arm in the position it is kept in: elbow bent to a right angle, forearm across the belly, thumb up. Slings, long arm casts and splints
-// are built on the straight arm (casts.js measures the skin there) and are then carried along by the same movement, so they sit on the bent arm.
+// The patient's arm in the position it is kept in: elbow bent to a right angle, forearm across the belly, thumb up; and a baby's legs in a harness: hips and knees bent.
+// Slings, long casts and splints are built on the straight limb (casts.js measures the skin there) and are then carried along by the same movement, so they sit on the bent one.
 import {THREE, S, find1} from './core.js?v=670';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, RAD = Math.PI / 180;
@@ -17,35 +17,59 @@ function weights(J, x, y, z) {
 }
 /** The skin that goes along (fx.js has marked which points belong to an arm) and each point's share in the movements. Around the armpit and the shoulder the shares are evened out over the surface, so that the skin of the chest gives way as real skin does. */
 function armSkin(J) {
-  const p = skin(), a = straight(p), of = p.geo.userData.limb, next = p.geo.userData.next, n = of.length, me = J.m > 0 ? 2 : 1, W = new Float32Array(n * 4), soft = [], ids = [];
+  const p = skin(), a = straight(p), of = p.geo.userData.limb, n = of.length, me = J.m > 0 ? 2 : 1, W = new Float32Array(n * 4), soft = [];
   for (let i = 0; i < n; i++) { const x = a[i*3], y = a[i*3+1], z = a[i*3+2]; if (of[i] === me) W.set(weights(J, x, y, z), i * 4); if (x * J.m > 6 && y > J.E.y + 6 && y < J.S.y + 9) soft.push(i); }
-  for (let r = 0; r < 70; r++) { const N = new Float32Array(soft.length * 4); soft.forEach((i, k) => { const q = next[i], f = sm(J.E.y + 6, J.E.y + 14, a[i*3+1]) * 0.8; for (let h = 0; h < 4; h++) { let s = 0; for (const j of q) s += W[j*4+h]; N[k*4+h] = W[i*4+h] + (s / (q.length || 1) - W[i*4+h]) * f; } }); soft.forEach((i, k) => { for (let h = 0; h < 4; h++) W[i*4+h] = N[k*4+h]; }); }
-  for (let i = 0; i < n; i++) if (W[i*4] + W[i*4+1] + W[i*4+2] + W[i*4+3] > 2e-3) ids.push(i); return {ids:Uint32Array.from(ids), W:Float32Array.from(ids.flatMap(i => [W[i*4], W[i*4+1], W[i*4+2], W[i*4+3]]))};
+  return spread(p.geo.userData.next, W, soft, 4, i => sm(J.E.y + 6, J.E.y + 14, a[i*3+1]) * 0.8);
 }
 const J0 = {}, SK = {};
 /** opts, in degrees: elbow (bent), turn (upper arm turned inward), thumb (forearm turned until the thumb points up), lift (upper arm raised forward, so that the forearm lies in front of the belly). */
 export function armPose(side, fr, {elbow = 90, turn = 50, thumb = 80, lift = 0} = {}) {
-  const J = J0[side] ||= joints(side, fr), p = skin(); if (!p) return null; const {ids, W} = SK[side] ||= armSkin(J);
-  const T = [[J.E, J.f.clone().multiplyScalar(J.m), thumb * RAD], [J.E, J.flex, elbow * RAD], [J.A, J.a.clone().multiplyScalar(J.m), turn * RAD], [J.S, V(-1, 0, 0), lift * RAD]].map(([o, x, g]) => [o.x, o.y, o.z, x.x, x.y, x.z, g]), q = [0, 0, 0, 0, 0, 0];
-  // turns a point (q 0-2) and a direction (q 3-5) around the four axes, each by its share
-  const move = (W, o, k) => { for (let t = 0; t < 4; t++) { const [ox, oy, oz, x, y, z, g] = T[t], w = W[o+t]; if (w < 1e-4 || !g) continue; const an = g * w * k, c = Math.cos(an), s = Math.sin(an);
+  const J = J0[side] ||= joints(side, fr); if (!skin()) return null;
+  const P = poser(J, [[J.E, J.f.clone().multiplyScalar(J.m), thumb], [J.E, J.flex, elbow], [J.A, J.a.clone().multiplyScalar(J.m), turn], [J.S, V(-1, 0, 0), lift]], SK[side] ||= armSkin(J), (x, y, z) => weights(J, x, y, z), (W, o) => W[o+3]);
+  P.twist = v => weights(J, v.x, v.y, v.z)[0] * thumb / 360 * J.m; return P;   // how far the forearm is turned here, in turns
+}
+/** The two legs of a baby in a harness or a hip cast: hips bent and turned out to the sides, knees bent. opts in degrees; H: the middle of each hip joint. */
+export function legPose(fr, H, {hip = 100, out = 45, knee = 90} = {}) {
+  if (!skin()) return null; const J = J0.legs ||= ['R', 'L'].map(s => { const f = fr(find1('femur', s)), t = fr(find1('tibia', s)), K = f.at(0.985), A = t.at(0.98), a = K.clone().sub(H[s]).normalize(), b = A.clone().sub(K).normalize(); return {m:s === 'L' ? 1 : -1, H:H[s].clone(), K, A, mid:a.add(b).normalize()}; });
+  const weigh = (x, y, z) => { const i = x > 0 ? 1 : 0, j = J[i], h = y - j.H.y, k = sm(-4.5, 4.5, (x - j.K.x) * j.mid.x + (y - j.K.y) * j.mid.y + (z - j.K.z) * j.mid.z), g = sm(6, -9, h) * (1 - sm(-15, -11, h) * (1 - sm(1, 6, Math.abs(x)))); return i ? [0, 0, 0, k, g, g] : [k, g, g, 0, 0, 0]; };
+  const X = V(1, 0, 0), Y = V(0, 1, 0); return poser(J, J.flatMap(j => [[j.K, X, knee], [j.H, X, -hip], [j.H, Y, j.m * out]]), SK.legs ||= legSkin(J, weigh), weigh, (W, o) => Math.max(W[o+1], W[o+4]));
+}
+function legSkin(J, weigh) {
+  const p = skin(), a = straight(p), of = p.geo.userData.limb, n = of.length, W = new Float32Array(n * 6), soft = [], H = J[0].H.y;
+  for (let i = 0; i < n; i++) { const y = a[i*3+1]; if (of[i] || y > H + 20) continue; W.set(weigh(a[i*3], y, a[i*3+2]), i * 6); if (y > H - 19) soft.push(i); }
+  return spread(p.geo.userData.next, W, soft, 6, i => 0.8 * sm(H - 19, H - 13, a[i*3+1]));
+}
+/** Evens the shares out over the surface (f: how much at a point), so that the skin gives way as real skin does, and keeps the points that move. */
+function spread(next, W, soft, N, f, rounds = 70) {
+  for (let r = 0; r < rounds; r++) { const Q = new Float32Array(soft.length * N); soft.forEach((i, k) => { const q = next[i], e = f(i); for (let h = 0; h < N; h++) { let s = 0; for (const j of q) s += W[j*N+h]; Q[k*N+h] = W[i*N+h] + (s / (q.length || 1) - W[i*N+h]) * e; } }); soft.forEach((i, k) => { for (let h = 0; h < N; h++) W[i*N+h] = Q[k*N+h]; }); }
+  const ids = [], own = [], n = W.length / N; for (let i = 0; i < n; i++) { let s = 0; for (let h = 0; h < N; h++) s += W[i*N+h]; if (s > 2e-3) { ids.push(i); for (let h = 0; h < N; h++) own.push(W[i*N+h]); } }
+  return {ids:Uint32Array.from(ids), W:Float32Array.from(own), soft:Uint32Array.from(soft), sw:Float32Array.from(soft.flatMap(i => Array.from(W.subarray(i * N, i * N + N))))};
+}
+/** Moves skin and garments. T: turns one after the other, each [middle, axis, degrees]; weigh(x, y, z): the share of a point in every turn; lead(W, o): its share in the movement of the whole limb. */
+function poser(J, T0, {ids, W, soft, sw}, weigh, lead) {
+  const N = T0.length, p = skin(), T = T0.map(([o, x, g]) => [o.x, o.y, o.z, x.x, x.y, x.z, g * RAD]), q = [0, 0, 0, 0, 0, 0], rest = straight(p);
+  // turns a point (q 0-2) and a direction (q 3-5) around the axes one after the other, each by its share
+  const move = (W, o, k) => { for (let t = 0; t < N; t++) { const [ox, oy, oz, x, y, z, g] = T[t], w = W[o+t]; if (w < 1e-4 || !g) continue; const an = g * w * k, c = Math.cos(an), s = Math.sin(an);
     for (let h = 0; h < 6; h += 3) { const a = q[h] - (h ? 0 : ox), b = q[h+1] - (h ? 0 : oy), d = q[h+2] - (h ? 0 : oz), e = (a * x + b * y + d * z) * (1 - c); q[h] = a * c + (y * d - z * b) * s + x * e + (h ? 0 : ox); q[h+1] = b * c + (z * a - x * d) * s + y * e + (h ? 0 : oy); q[h+2] = d * c + (x * b - y * a) * s + z * e + (h ? 0 : oz); } } };
+  // something worn takes the shares of the skin right under it, where that skin gives way
+  let y0 = Infinity, y1 = -Infinity, x0 = Infinity, x1 = -Infinity; for (const i of soft) { y0 = Math.min(y0, rest[i*3+1]); y1 = Math.max(y1, rest[i*3+1]); x0 = Math.min(x0, rest[i*3]); x1 = Math.max(x1, rest[i*3]); }
+  const share = (x, y, z) => { if (y < y0 || y > y1 || x < x0 - 3 || x > x1 + 3) return weigh(x, y, z); const D = [9e9, 9e9, 9e9, 9e9, 9e9], I = [-1, -1, -1, -1, -1]; for (let j = 0; j < soft.length; j++) { const i = soft[j] * 3, dy = rest[i+1] - y; if (dy > 5 || dy < -5) continue; const d = (rest[i] - x) ** 2 + dy * dy + (rest[i+2] - z) ** 2; if (d >= D[4]) continue; let h = 4; while (h && D[h-1] > d) { D[h] = D[h-1]; I[h] = I[h-1]; h--; } D[h] = d; I[h] = j; }
+    if (I[4] < 0) return weigh(x, y, z); const w = new Array(N).fill(0); let s = 0; for (let h = 0; h < 5; h++) { const e = 1 / (D[h] + 0.3); s += e; for (let t = 0; t < N; t++) w[t] += sw[I[h]*N+t] * e; } return w.map(v => v / s); };
   const src = new Float32Array(ids.length * 3), nsr = new Float32Array(ids.length * 3), off = new Float32Array(ids.length * 3); let now = 0;   // off: how far the injury has moved this point
-  { const a = straight(p); for (let j = 0; j < ids.length; j++) for (let h = 0; h < 3; h++) src[j*3+h] = a[ids[j]*3+h]; }
+  for (let j = 0; j < ids.length; j++) for (let h = 0; h < 3; h++) src[j*3+h] = rest[ids[j]*3+h];
   const P = {J, k:0, on:true,
-    /** keeps the straight arm as the injury has left it (an arm that is supported no longer sags); called once here and each time the simulator has written the skin again */
-    fresh() { const a = p.geo.attributes.position.array, b = p.geo.attributes.normal.array; for (let j = 0; j < ids.length; j++) for (let h = 0; h < 3; h++) { off[j*3+h] = a[ids[j]*3+h] - src[j*3+h]; const nb = p.geo.userData.nbase; nsr[j*3+h] = nb ? b[ids[j]*3+h] + (nb[ids[j]*3+h] - b[ids[j]*3+h]) * W[j*4+3] : b[ids[j]*3+h]; } now = 0; P.set(P.k); },
+    /** keeps the straight limb as the injury has left it (one that is supported no longer sags); called once here and each time the simulator has written the skin again */
+    fresh() { const a = p.geo.attributes.position.array, b = p.geo.attributes.normal.array, nb = p.geo.userData.nbase; for (let j = 0; j < ids.length; j++) { const w = lead(W, j * N); for (let h = 0; h < 3; h++) { const i = ids[j] * 3 + h; off[j*3+h] = a[i] - src[j*3+h]; nsr[j*3+h] = nb ? b[i] + (nb[i] - b[i]) * w : b[i]; } } now = 0; P.set(P.k); },
     set(k) { P.k = k; const kk = P.on ? k : 0; if (kk === now) return; now = kk; const g = p.geo, a = g.attributes.position.array, b = g.attributes.normal.array;
-      for (let j = 0; j < ids.length; j++) { const i = ids[j] * 3, o = j * 3; for (let h = 0; h < 3; h++) { q[h] = src[o+h]; q[h+3] = nsr[o+h]; } if (kk > 0) move(W, j * 4, kk); const f = 1 - kk * W[j*4+3]; for (let h = 0; h < 3; h++) { a[i+h] = q[h] + off[o+h] * f; b[i+h] = q[h+3]; } }
+      for (let j = 0; j < ids.length; j++) { const i = ids[j] * 3, o = j * 3; for (let h = 0; h < 3; h++) { q[h] = src[o+h]; q[h+3] = nsr[o+h]; } if (kk > 0) move(W, j * N, kk); const f = 1 - kk * lead(W, j * N); for (let h = 0; h < 3; h++) { a[i+h] = q[h] + off[o+h] * f; b[i+h] = q[h+3]; } }
       g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true; },
-    /** where a point of the straight arm is in the end */
-    map(v) { q[0] = v.x; q[1] = v.y; q[2] = v.z; q[3] = q[4] = q[5] = 0; const w = weights(J, v.x, v.y, v.z); move(w, 0, 1); return V(q[0], q[1], q[2]); },
-    twist:v => weights(J, v.x, v.y, v.z)[0] * thumb / 360 * J.m,   // how far the forearm is turned here, in turns
-    /** a sleeve made on the straight arm goes along with it */
-    wear(m) { const g = m.geometry, a = g.attributes.position.array, b = g.attributes.normal.array, p1 = new Float32Array(a.length), n1 = new Float32Array(a.length); for (let i = 0; i < a.length; i += 3) { for (let h = 0; h < 3; h++) { q[h] = a[i+h]; q[h+3] = b[i+h]; } const w = weights(J, a[i], a[i+1], a[i+2]); move(w, 0, 1); for (let h = 0; h < 3; h++) { p1[i+h] = q[h]; n1[i+h] = q[h+3]; } }
-      m.userData.worn = [a.slice(), b.slice(), p1, n1]; P.lay(m); },
+    /** where a point of the straight limb is in the end */
+    map(v) { q[0] = v.x; q[1] = v.y; q[2] = v.z; q[3] = q[4] = q[5] = 0; move(weigh(v.x, v.y, v.z), 0, 1); return V(q[0], q[1], q[2]); },
+    /** a sleeve made on the straight limb goes along with it (one made from the skin itself, casts.js fromSkin, with the very points it was made from) */
+    wear(m) { const g = m.geometry, from = g.userData.from, no = from && (P.no ||= new Map(Array.from(ids, (v, j) => [v, j]))), sh = i => { const [v, w, k] = from[i], A = no.get(v), B = no.get(w); return Array.from({length:N}, (_, t) => (A == null ? 0 : W[A*N+t]) * (1 - k) + (B == null ? 0 : W[B*N+t]) * k); }, a = g.attributes.position.array, b = g.attributes.normal.array, p1 = new Float32Array(a.length), n1 = new Float32Array(a.length); for (let i = 0; i < a.length; i += 3) { for (let h = 0; h < 3; h++) { q[h] = a[i+h]; q[h+3] = b[i+h]; } move(from ? sh(i / 3) : share(a[i], a[i+1], a[i+2]), 0, 1); for (let h = 0; h < 3; h++) { p1[i+h] = q[h]; n1[i+h] = q[h+3]; } }
+      m.userData.worn = [a.slice(), b.slice(), p1, n1]; P.lay(m); return m; },
     lay(m) { const w = m.userData.worn; if (!w) return; const g = m.geometry, o = P.on ? 2 : 0; g.attributes.position.array.set(w[o]); g.attributes.normal.array.set(w[o+1]); g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true; g.boundingBox = null; g.computeBoundingSphere(); },
-    /** the bent arm is shown only under whole skin; bones and muscles stay straight */
+    /** the bent limb is shown only under whole skin; bones and muscles stay straight */
     show(on, list) { if (P.on === on) return; P.on = on; P.set(P.k); for (const m of list) P.lay(m); },
     off() { P.on = true; P.set(0); }};
   P.fresh(); return P;

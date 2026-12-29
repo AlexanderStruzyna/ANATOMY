@@ -156,7 +156,7 @@ export function implant(kind, scn, hb, side, T) {
         else plate(T, p, side, pd, a, c, {head, hw, frac:F, label:p.base === 'clavicle' ? 'Plate on the collarbone' : head ? 'Plate shaped for the end of the bone' : 'Compression plate'});
         T.open(p, a - 0.8 / len, c + 0.8 / len, {late:1}); if (p === all[0]) T.look(two ? pd : side2(perp(pd, T.frame(p).ax), p.base === 'radius' && head ? 0.75 : 0.3)(T.frame(p).ax, scn.plateDir === 'post' && r === 'arm' ? -1 : 1));
       } return true; }
-    if (/head/.test(r)) return face(T, scn, hb, side);
+    if (/head/.test(r)) return face(T, scn, hb, side); if (base === 'calcaneus') return heelPlate(T, hb, side);
     return false;
   }
   if (kind === 'screws') {
@@ -294,6 +294,22 @@ function cables(T, P, fs, d, over = 0) {
 }
 /** The screw that goes through a hip nail up into the head of the femur. */
 export function hipScrew(T, hb, side) { const N = neckOf(T, hb, side), back = N.d.clone().negate(), o = N.b.clone(), m = T.lag(o.clone().addScaledVector(back, out(hb, o, back) + 0.3), N.h.c.clone().addScaledVector(N.d, N.h.R - 0.9), 0.5, 'Screw through the nail into the head: holds the neck'); T.flat([hb], N.b.clone().addScaledVector(N.n, 0.1), N.n, N.fr.ax, {}); T.look(N.n.clone().addScaledVector(V(side === 'L' ? 1 : -1, 0, 0), 0.1), [N.h.c.clone().addScaledVector(N.d, 3), N.P.at(0.5)]); return m; }
+/** A low plate on the outer wall of the heel bone: two rails along its edges, joined by short struts, a screw in every hole. */
+function heelPlate(T, p, side) {
+  const m = side === 'L' ? 1 : -1, b = p.box, H = b.max.y - b.min.y, D = b.max.z - b.min.z, X = m > 0 ? b.max.x + 1 : b.min.x - 1, dn = V(-m, 0, 0), memo = {};
+  const raw = (y, z) => { const k = Math.round(y * 8) + ',' + Math.round(z * 8); return memo[k] ??= (cross(p, V(X, y, z), dn)[0] ?? 99); }, depth = (y, z) => { let s = 0, w = 0, lo = 9; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { const h = raw(y + i * 0.2, z + j * 0.2); if (h > 5) continue; const e = Math.exp(-(i * i + j * j) / 4); s += h * e; w += e; lo = Math.min(lo, h); } return w ? s / w * 0.35 + lo * 0.65 : 2; };
+  const at = (y, z, k) => { const n = V(m, m * 0 + (depth(y + 0.25, z) - depth(y - 0.25, z)) / 0.5, (depth(y, z + 0.25) - depth(y, z - 0.25)) / 0.5).normalize(); return {c:V(X - m * depth(y, z), y, z).addScaledVector(n, k), n}; }, dark = new THREE.MeshStandardMaterial({color:'#20242a', roughness:0.7}), t = 0.15, done = [];
+  PIECES(T, () => {
+    for (const [pts, holes, w] of [[[[0.3, 0.1], [0.27, 0.3], [0.29, 0.5], [0.37, 0.69], [0.47, 0.84]], 5, 0.4], [[[0.6, 0.12], [0.69, 0.3], [0.75, 0.46], [0.68, 0.63], [0.62, 0.75], [0.61, 0.85]], 5, 0.4], [[[0.3, 0.11], [0.45, 0.075], [0.6, 0.12]], 0, 0.3], [[[0.47, 0.84], [0.54, 0.865], [0.61, 0.85]], 0, 0.3], [[[0.29, 0.46], [0.52, 0.45], [0.75, 0.46]], 1, 0.3]]) {
+      const cu = new THREE.CatmullRomCurve3(pts.map(([y, z]) => V(0, b.min.y + y * H, b.min.z + z * D)), false, 'centripetal'), N = 60, K = 16, L = cu.getLength(), Q = Array.from({length:N + 1}, (_, i) => { const v = cu.getPointAt(i / N); return at(v.y, v.z, t / 2 + 0.03); }), pos = [], idx = [];
+      const hs = holes > 1 ? Array.from({length:holes}, (_, i) => (i + 0.3) / (holes - 0.4)) : holes ? [0.5] : [];
+      Q.forEach((q, i) => { const g = Q[Math.min(N, i+1)].c.clone().sub(Q[Math.max(0, i-1)].c).normalize(), s = V().crossVectors(g, q.n).normalize(), e = Math.min(i, N - i) / N * L, near = Math.min(9, ...hs.map(h => Math.abs(h - i / N) * L)), a = (w * 0.72 + w * 0.34 * Math.exp(-((near / 0.34) ** 2))) * (e < w ? Math.sqrt(Math.max(0.01, 1 - (1 - e / w) ** 2)) : 1); for (let j = 0; j < K; j++) { const r = j / K * 2 * Math.PI, C = Math.cos(r), S1 = Math.sin(r), v = q.c.clone().addScaledVector(s, Math.sign(C) * Math.abs(C) ** 0.4 * a).addScaledVector(q.n, Math.sign(S1) * Math.abs(S1) ** 0.55 * t / 2); pos.push(v.x, v.y, v.z); } });
+      for (let i = 0; i < N; i++) for (let j = 0; j < K; j++) { const u = i * K + j, v = i * K + (j + 1) % K; idx.push(u, v, u + K, v, v + K, u + K); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const M = T.hwMesh(g, T.METAL('ti', 0.3)); M.material.side = THREE.DoubleSide; M.userData.label = 'Low plate shaped for the outer wall of the heel bone'; M.userData.from = V(m, 0, 0);
+      for (const h of hs) done.push(Q[Math.round(h * N)]); } });
+  for (const q of done) { const h = T.hwMesh(new THREE.CylinderGeometry(0.24, 0.24, 0.02, 22), dark); h.position.copy(q.c).addScaledVector(q.n, t / 2 + 0.008); h.quaternion.setFromUnitVectors(V(0, 1, 0), q.n); h.userData.label = 'Screw hole'; const d = V(-m, 0, 0).addScaledVector(q.n, -0.35).normalize(), w = cross(p, q.c.clone().addScaledVector(d, 0.35), d)[0] ?? 2.5; T.screw(q.c.clone().addScaledVector(q.n, t / 2 + 0.12), q.c.clone().addScaledVector(d, Math.max(1, w * 0.9)), 0.12, 'Locking screw'); }
+  const c = b.getCenter(V()); T.solid(); T.hideNV(c, 7); T.look(V(m, 0.16, -0.16), [c.clone().add(V(0, 0, D * 0.62)), c.clone().add(V(0, 0, -D * 0.62)), c.clone().add(V(0, H * 0.75, 0))]); return true;
+}
+const PIECES = (T, f) => T.group(f);
 /** Small plates on the face: they lie on the thick struts of the bone that carry the bite. */
 function face(T, scn, hb, side) {
   const m = side === 'L' ? 1 : -1, bones = ['mandible', 'maxilla', 'zygomatic bone', 'frontal bone'].flatMap(n => ['L', 'R', 'M'].map(s => find1(n, s))).filter((p, i, a) => p && a.indexOf(p) === i);

@@ -3,7 +3,8 @@
 //   aid(kind, scn, side, label, T)   builds it and returns true, or false when this place has nothing of its own
 //   aidLook(kind, scn, label)        the preset it is seen best with: skinFull (whole skin), frame (skin with an opening), all (muscles), cut (muscles, body cut through)
 import {THREE, S, find1, find, landmark} from './core.js?v=670';
-import {limb, stiffen, shell, paths, along, onLimb, turnOf, lerpRow, tex, cloth, STUFF} from './casts.js?v=670';
+import {band} from './pose.js?v=670';
+import {limb, sleeve, stiffen, shell, paths, along, onLimb, turnOf, lerpRow, tex, cloth, frogLegs, STUFF} from './casts.js?v=670';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const skin = () => S.parts.find(p => p.c === 'skin'), rest = p => p.geo.userData.base || p.geo.attributes.position.array, ARM = /^(shoulder|arm|elbow|forearm|wrist|hand)$/;
@@ -12,7 +13,7 @@ const skin = () => S.parts.find(p => p.c === 'skin'), rest = p => p.geo.userData
 /** Where a line from o in the direction d first meets the skin (own: only 0 trunk and legs, 1 right arm, 2 left arm): the point, with the way out of the body there as .n */
 export function onSkin(o, d, own) {
   const p = skin(), a = rest(p), of = p.geo.userData.limb, ix = p.geo.index.array, ray = new THREE.Ray(o, d), A = V(), B = V(), C = V(), q = V(); let best = Infinity, n = null;
-  for (let t = 0; t < ix.length; t += 3) { const i = ix[t]; if (own && of && !own.includes(of[i])) continue; const x = a[i*3] - o.x, y = a[i*3+1] - o.y, z = a[i*3+2] - o.z, k = x * d.x + y * d.y + z * d.z; if (x * x + y * y + z * z - k * k > 9) continue;
+  for (let t = 0; t < ix.length; t += 3) { const i = ix[t]; if (own && of && !own.includes(of[i])) continue; const x = a[i*3] - o.x, y = a[i*3+1] - o.y, z = a[i*3+2] - o.z, k = x * d.x + y * d.y + z * d.z; if (x * x + y * y + z * z - k * k > 42) continue;
     if (ray.intersectTriangle(A.fromArray(a, i * 3), B.fromArray(a, ix[t+1] * 3), C.fromArray(a, ix[t+2] * 3), false, q)) { const e = q.distanceTo(o); if (e < best) { best = e; n = V().crossVectors(B.sub(A), C.sub(A)).normalize(); if (n.dot(d) > 0) n.negate(); } } }
   return n && Object.assign(o.clone().addScaledVector(d, best), {n});
 }
@@ -298,11 +299,33 @@ function pull(T, scn, side) {
     const p = V(0, 187, z1 - 2.4); T.tube([from, V(0, 180, z1), V(0, 187, z1), V(0, 189, z1 - 1), V(0, 189.4, z1 - 2.6), V(0, 189.2, z1 - 6), V(0, 189.2, -22)], 0.22, cord, 'Cord in line with the spine'); pulley(T, p); weights(T, V(0, 189.2, -22), child ? 1 : 4, child ? 'A few pounds only' : 'Weights: added a little at a time, with an exam and an X-ray after each step');
     T.view(V(0.62, 0.34, 1), [V(0, 193, 0), V(0, 128, 8), V(24, 150, 0), V(-24, 150, 0)], true); return true;
   }
+  if (scn.r === 'shoulder') {   // pull and counter-pull: a folded sheet under the armpit, a cuff above the wrist
+    bed(T); const Y = 120.5, tw = [0], on = (x, y, k = 1) => { const q = onSkin(V(x, y, k * 60), V(0, 0, -k), tw); return q && {p:q.clone().addScaledVector(q.n, 0.95), n:q.n.clone()}; }, flank = [120, 118.5, 117, 115].flatMap(h => [4, 2, 7].map(z => [h, z])).reduce((q, [h, z]) => q || onSkin(V(m * 60, h, z), V(-m, 0, 0), tw), null); if (!flank) return false; const fold = {p:flank.clone().addScaledVector(flank.n, 0.95), n:flank.n.clone()}, sheet = web('#e4e0d6'), up = V(0, 0.1, 1).normalize();
+    for (const k of [1, -1]) { const run = [[12.5, 0], [8, 1.2], [3, 3], [-2.5, 5.2], [-8, 7.8], [-12.5, 10.4]].map(([x, y]) => on(m * x, Y + y, k)).filter(Boolean); T.put(band([fold, ...run, {p:V(-m * 24, Y + 15.5, k > 0 ? 17 : -3), n:up}, {p:V(-m * 37, Y + 21.5, k > 0 ? 16 : 3), n:up}, {p:V(-m * 52, Y + 28, 12), n:up}], 7.5, 0.4), sheet, 'Folded sheet under the armpit: a helper holds against the pull', {ms:1700}); }
+    const h = T.frame(find1('humerus', side)), r = T.frame(find1('radius', side)), W = limb(paths(T.frame, side).arm({a:0.66, b:0.99, hand:false})); if (!W) return false; const c = W[W.length - 1].c.clone(), d = c.clone().sub(h.at(0.1)).normalize(), s = V().crossVectors(d, V(0, 0, 1)).normalize();
+    T.put(sleeve(W, {s0:W.len - 7.4, s1:W.len - 0.3, pad:0.95, base:0.1, round:0.35, step:0.4}), STUFF.foam('#2f5f93'), 'Padded cuff above the wrist'); for (const k of [1, -1]) T.put(band([[-5, 3.6, 3], [2, 5, 3], [12, 5.2, 2], [24, 2, 1], [42, 0.6 + 0.9 * (k > 0), 0]].map(([u, v, z]) => ({p:c.clone().addScaledVector(d, u).addScaledVector(s, k * v).add(V(0, 0, z)), n:V(0, 0, 1).addScaledVector(s, k * 0.5).normalize()})), 2.6, 0.22), web('#2f5f93'), 'Slow, steady pull in line with the arm, until the muscles tire', {ms:1400});
+    T.view(V(m * 0.12, -0.18, 1), [V(0, 168, 6), c.clone().addScaledVector(d, 30), V(-m * 46, Y + 24, 8), V(0, 78, 6)], true); return true;
+  }
   const hip = scn.r === 'pelvis', tb = find1(hip ? 'femur' : 'tibia', side); if (!tb) return false; const fr = T.frame(tb), pin = fr.at(hip ? 0.93 : 0.115), y0 = -24; bed(T, y0 + 8); const ox = pin.x;
   T.group(() => { const p = T.cyl(0.32, V(ox + 9.8, pin.y, pin.z), V(ox - 9.8, pin.y, pin.z), st); p.userData.label = hip ? 'Pin through the lower end of the thigh bone' : 'Pin through the top of the shin bone, from the outer side inward'; p.userData.insert = V(-m, 0, 0); p.userData.travel = 16; });
   const bow = [V(ox + 8.6, pin.y, pin.z), V(ox + 8.5, pin.y - 7, pin.z + 6), V(ox + 7, pin.y - 14, pin.z + 10.5), V(ox + 3.4, pin.y - 17.6, pin.z + 12.4), V(ox, pin.y - 18.6, pin.z + 12.8), V(ox - 3.4, pin.y - 17.6, pin.z + 12.4), V(ox - 7, pin.y - 14, pin.z + 10.5), V(ox - 8.5, pin.y - 7, pin.z + 6), V(ox - 8.6, pin.y, pin.z)]; T.tube(bow, 0.5, st, 'Traction bow').userData.hw = true; const e = bow[4], P = V(ox, y0, e.z - 2.4);
   T.tube([e, V(ox, (e.y + y0) / 2, e.z), V(ox, y0, e.z), V(ox, y0 - 2, e.z - 1), V(ox, y0 - 2.4, e.z - 2.6), V(ox, y0 - 2.2, e.z - 7), V(ox, y0 - 2.2, -20)], 0.32, cord, 'Cord in line with the thigh'); pulley(T, P); weights(T, V(ox, y0 - 2.2, -20), 5); T.cyl(1, V(-44, y0 + 3, -2), V(44, y0 + 3, -2), st).userData.label = 'Foot end of the bed'; for (const x of [ox + 3, ox - 3]) T.cyl(0.4, V(x, y0 + 3, -2), V(x, y0, P.z), st).userData.label = 'Pulley';
   T.view(V(m * 0.4, -0.62, 1), [V(0, hip ? 100 : 86, 5), V(ox, y0 - 6, -6), V(ox + 20, 40, 5), V(ox - 20, 40, 5)], true); return true;
+}
+/** Pavlik harness: a band around the chest, two straps over the shoulders, and for each leg a front strap that keeps the hip bent and a back strap that keeps the thigh from falling inward. */
+function pavlik(T, scn) {
+  const P = T.legs(frogLegs('harness', scn)); if (!P) return false; bed(T); const tw = [0], blue = web('#3b78bd'), soft = STUFF.foam('#e6edf2'), top = 127, y = h => top - h, R = limb(paths(T.frame, 'R').trunk(top, 111)); if (!R) return false;
+  T.put(shell(R, {lo:() => y(123.6), hi:() => y(115.8), thick:0.34, base:0.05, round:0.2, tile:3}), soft, 'Soft lining: a shirt goes under it'); T.put(shell(R, {lo:() => y(123), hi:() => y(116.4), thick:0.6, base:0.3, round:0.2, tile:3}), blue, 'Chest band at the height of the nipples: two fingers fit under it'); T.put(shell(R, {f0:0.02, hw:0.07, lo:() => y(122.4), hi:() => y(117), thick:0.86, base:0.58, round:0.12, tile:3}), web('#24507f'), 'Hook-and-loop closure in front');
+  const on = (o, d, k) => { const q = onSkin(o, d, tw); return q && {p:q.clone().addScaledVector(q.n, k), n:q.n.clone()}; }, F = V(0, 0, -1), B = V(0, 0, 1);
+  for (const m of [1, -1]) {
+    const S0 = [118, 122, 127, 132, 137].map((h, i) => on(V(m * (6.4 + i * 0.35), h, 60), F, i < 2 ? 1 : 0.4)), S1 = [10.5, 8, 5.5, 3].map((z, i) => on(V(m * (7.9 - i * 0.2), 147, z), V(0, -1, 0), 0.4)), S2 = [138, 134, 130, 126, 122, 118].map((h, i) => on(V(m * (6.6 - i * 2.5), h, -60), B, i > 3 ? 1 : 0.4)); T.put(band([...S0, ...S1, ...S2].filter(Boolean), 2.6, 0.16), blue, 'Shoulder strap: the two cross behind so that they cannot slip off');
+    const s = m > 0 ? 'L' : 'R', t = T.frame(find1('tibia', s)), K = t.at(0), A = paths(T.frame, s), calf = limb(A.leg({a:0.07, foot:false, b:0.9})), foot = limb(A.leg({a:0.6, toe:0.98})); if (!calf || !foot) continue; const go = (g, mat, l) => P.wear(T.put(g, mat, l));
+    go(sleeve(foot, {s0:0, s1:foot.len, pad:0.42, base:0.05, round:0.3, pitch:4}), soft, 'Soft bootie'); go(sleeve(calf, {s0:0.4, s1:3.8, pad:0.5, base:0.06, round:0.16, step:0.4}), blue, 'Band just below the knee'); go(sleeve(calf, {s0:calf.len - 6, s1:calf.len - 2.8, pad:0.86, base:0.3, round:0.16, step:0.4}), blue, 'Band above the ankle');
+    const sit = (h, x, d, k) => { const q = onSkin(V(K.x + x, h, -60 * d.z), d, tw); if (!q) return null; const a = P.map(q.clone().addScaledVector(q.n, k)); return {p:a, n:P.map(q.clone().addScaledVector(q.n, k + 1)).sub(a).normalize()}; }, C = on(V(m * 9.6, 118.6, 60), F, 1.05), D = on(V(m * 9.4, 119, -60), B, 1.05);
+    T.put(band([{p:C.p.clone().add(V(-m * 0.5, 2.6, -0.1)), n:C.n}, C, ...[9, 6.5, 4, 1.5, -1, -3.5, -6, -9, -13, -18, -23, -27].map(h => sit(K.y + h, -m * 1.8, F, 0.95))].filter(Boolean), 2.4, 0.16), blue, 'Front strap: keeps the hip bent, a little past a right angle', {ms:1500});
+    T.put(band([D, {p:V(m * 17.4, 104, 0), n:V(m, 0, 0.2).normalize()}, ...[-4, -7, -10, -14, -18, -22, -26].map(h => sit(K.y + h, m * 1.5, B, 0.95))].filter(Boolean), 2.4, 0.16), web('#24507f'), 'Back strap: keeps the thigh from falling inward; left a little loose, never pulled tight', {ms:1500});
+  }
+  T.view(V(0.24, 0.16, 1), [V(0, 146, 6), P.map(V(-8, 4, 8)), P.map(V(8, 4, 8)), V(44, 90, 24), V(-44, 90, 24)], true); return true;
 }
 function crutches(T, scn, side) { const al = T.METAL('ti', 0.35), gum = T.plastic('#2a2d31', 0.8), padM = STUFF.foam('#7a6a55'); for (const s of [1, -1]) { const top = V(s * 19.5, 122.5, 9), foot = V(s * 35, 1, 27), at = k => top.clone().lerp(foot, k), w = 2.6, u = V(0, 0, 1); T.group(() => { for (const q of [w, -w]) { T.cyl(0.75, at(0.02).addScaledVector(u, q), at(0.52).addScaledVector(u, q * 0.95), al).userData.label = 'Crutch'; T.cyl(0.75, at(0.52).addScaledVector(u, q * 0.95), at(0.74), al).userData.label = 'Crutch'; } T.cyl(0.95, at(0.7), at(0.98), al).userData.label = 'Crutch'; T.cyl(1.5, at(0.955), at(1), gum).userData.label = 'Rubber tip'; const g = at(0.38); T.cyl(1.35, g.clone().addScaledVector(u, -w - 0.4), g.clone().addScaledVector(u, w + 0.4), gum).userData.label = 'Hand grip: the hands carry the weight, not the armpits'; T.cyl(1.9, top.clone().addScaledVector(u, -w - 1.4), top.clone().addScaledVector(u, w + 1.4), padM).userData.label = 'Pad, two finger widths below the armpit'; }); }
   T.view(V(0.45, 0.06, 1), [V(0, 140, 8), V(0, -2, 8), V(38, 60, 8), V(-38, 60, 8)], true); return true; }
@@ -334,7 +357,8 @@ const what = (kind, scn, label) => {
   if (kind === 'inject') return /^no injections/i.test(L) ? 'pill' : 'needle';
   if (kind === 'arthroscopy') return 'scope';
   if (kind === 'fasciotomy') return /dupuytren/.test(id) ? 'needle' : 'cut';
-  if (kind === 'traction') return scn.r === 'cspine' || /thigh|pelvis/.test(scn.r) ? 'pull' : null;
+  if (kind === 'traction') return scn.r === 'cspine' || /thigh|pelvis|shoulder/.test(scn.r) ? 'pull' : null;
+  if (kind === 'harness') return 'harness';
   if (kind === 'drain') return /needle asp|^draw the|^take fluid|hip aspiration|aspirate the bursa/i.test(L) ? 'tap' : /arthroscopic/i.test(L) || id === 'septic-knee' ? (id === 'septic-knee' ? 'wash' : 'scope') : /pressure-injury|nec-fasc|diabetic-foot/.test(id) ? 'vac' : /spine/.test(scn.r) || /pyomyositis/.test(id) ? 'bulb' : 'rinse';
   if (kind === 'abx') return ORAL[id] || /TB treatment|amoxicillin/i.test(L) ? 'pill' : 'bag';
   if (kind === 'factor') return 'bag';
@@ -357,7 +381,7 @@ export function aid(kind, scn, side, label, T) {
     case 'needle': return needle(T, scn, side, L, false); case 'tap': return needle(T, scn, side, L, true); case 'scope': return scope(T, scn, side, L); case 'wash': return scope(T, scn, side, L, true); case 'rinse': return washout(T, scn, side, L); case 'vac': return dressing(T, scn, side, true);
     case 'cut': { const I = incision(scn, side, new Set(['fasciotomy'])); if (!I) return false; const fr = T.frame(find1(I.b[0], side)), m = side === 'L' ? 1 : -1, c = fr.at(I.b[1]), d = V(-m * I.d[0], I.d[1], I.d[2]).normalize(); T.view(d.x * m < -0.5 ? V(-m * 0.42, 0.05, 1) : d.clone().add(V(0, 0.05, d.z < -0.5 ? -0.2 : 0.22)), [c.clone().addScaledVector(fr.ax, I.l + 3), c.clone().addScaledVector(fr.ax, -I.l - 3)], true); return true; }
     case 'bulb': { const p = T.target(); if (!p) return false; const m = side === 'L' ? 1 : -1, sp = /spine/.test(scn.r), front = /acdf/.test(scn.id), q = p.clone(); const X = sp && scn.cut?.[0] === 'x' ? scn.cut[1] : null; if (X != null) q.x = X - 0.35; /* just inside the half of the body that is seen */ const r = bulb(T, q, sp ? V(0, 0, front ? 1 : -1) : V(m * 0.7, 0, 0.75).normalize(), {color:/hematoma/.test(scn.id) ? '#7d1f22' : '#b9a24c', label:/hematoma/.test(scn.id) ? 'Drain left in place: a new clot cannot build up' : 'Drain from the space where the pus was', own:[0], side:X != null ? -1.1 : sp ? 0.15 : m, drop:sp ? 10 : 13}); T.view(sp ? V(1, 0.05, front ? 0.35 : -0.35) : V(m * 0.6, 0.05, 1), sp ? [q.clone().add(V(0, 5.5, 0)), r.e.clone().add(V(0, 0, front ? 2.5 : -2.5)), q.clone().add(V(0, 0, front ? -3 : 3))] : [q.clone().add(V(0, 9, 0)), r.e], sp); return true; }
-    case 'pull': return pull(T, scn, side); case 'off': return offload(T, scn, side); case 'sock': return sock(T, scn, side); case 'heel': return heel(T, scn, side); case 'sole': return sole(T, scn, side); case 'crutch': return crutches(T, scn, side); case 'walker': return walker(T); case 'train': return train(T, scn, side, L) || pack(T, scn, side, false);
+    case 'pull': return pull(T, scn, side); case 'harness': return pavlik(T, scn); case 'off': return offload(T, scn, side); case 'sock': return sock(T, scn, side); case 'heel': return heel(T, scn, side); case 'sole': return sole(T, scn, side); case 'crutch': return crutches(T, scn, side); case 'walker': return walker(T); case 'train': return train(T, scn, side, L) || pack(T, scn, side, false);
   }
   return false;
 }

@@ -263,7 +263,7 @@ export default [
  mgmt:['Night splint in neutral, steroid injection', 'Carpal tunnel release for severe or persistent cases'],
  comp:['Permanent thenar weakness'],
  pearl:'Acute carpal tunnel syndrome after a distal radius fracture is urgent: decompression within hours.',
- fx:[{nv:['medianN']}, {col:['flexor retinaculum of wrist'], c:'#e0533c', k:0.6}, {mark:'capitate', at:{f:[0.5,0.5,1]}, k:'edema', r:[1.4,1.6,0.6]}], tx:['splint','repair'], layers:'bone', view:'wrist', related:['colles','de-quervain']},
+ fx:[{nv:['medianN']}, {col:['flexor retinaculum of wrist'], c:'#e0533c', k:0.6}, {mark:'capitate', at:{f:[0.5,0.5,1]}, k:'edema', r:[1.4,1.6,0.6]}], tx:['splint','repair'], open:false, eye:[-0.25,-0.42,1], zoom:0.5, veil:['flexor retinaculum of wrist','Flexor retinaculum: the tight roof of the carpal tunnel, drawn see-through'], noLig:['PISOH','RSC','PALMB','n_med1','a_uln','a_rad','v_ceph','v_bas','n_rad'], hide:['flexor retinaculum of wrist','palmaris longus','abductor pollicis brevis','flexor pollicis brevis','opponens pollicis','abductor digiti minimi of hand','flexor digiti minimi brevis of hand','opponens digiti minimi of hand','palmar aponeurosis'], layers:'all', view:'wrist', related:['colles','de-quervain']},
 {id:'de-quervain', t:"De Quervain's tenosynovitis", r:'wrist', k:'overuse', a:'R', syn:'De Quervain Finkelstein radial wrist thumb tendinopathy new mother',
  sum:'Thickening of the first dorsal compartment sheath around abductor pollicis longus and extensor pollicis brevis.',
  mech:'Repetitive thumb and wrist use; common in new parents.',

@@ -148,7 +148,7 @@ export default [
  sum:'A tear of the C-shaped cartilage cushion, from twisting in the young or degeneration with age.',
  mech:'Twisting on a loaded, flexed knee.', pres:['Joint line pain, delayed swelling, catching or locking'], exam:['Joint line tenderness, McMurray, Thessaly test'],
  img:'MRI.', cls:'Longitudinal, radial, bucket-handle, degenerative.', mgmt:['Physical therapy for degenerative tears; arthroscopic repair or partial meniscectomy for locked knees'], comp:['Osteoarthritis'],
- fx:[{mark:'tibia', at:{sl:[0.97,1], f:[0.85,1,0.4]}, k:'heat', r:[1.8,0.4,1.4]}, {mark:'femur', at:{sl:[0,0.05], f:[0.5,0.5,0.8]}, k:'effusion', r:[2.4,2,1.4]}], ligs:['ACL','PCL','MCL','LCL'], hide:['patella'], layers:'bone', view:'knee', related:['acl','knee-oa']},
+ eye:[0.12,1,0.42], zoom:0.46, fx:[{lig:{MENMED:3}}], noLig:['n_saph','v_gsv','ARTG','CAPPAT','ACL','PCL','MCL','LCL','QT','CAPFEM','MFL','ALLK','OPL','POPT','SUPRAPB','HOFFA','MPFL','LPR','MPR','PT'], hide:['femur','patella','medial head of gastrocnemius muscle'], layers:'bone', view:'knee', related:['acl','knee-oa']},
 {id:'unhappy-triad', t:"Unhappy triad (O'Donoghue)", r:'knee', k:'ligament', a:'U', syn:'unhappy triad ACL MCL meniscus valgus',
  sum:'Combined ACL, MCL and meniscal injury from a valgus and rotational force.',
  mech:'Lateral blow with a planted foot.', pres:['Pop, swelling, instability'], exam:['Lachman and valgus stress positive'],
