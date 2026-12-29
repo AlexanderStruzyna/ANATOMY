@@ -4,14 +4,14 @@
 // the model turns, the end of the line stays on its part, the name itself glides, keeps its side and its order as long as it can, and
 // keeps off the buttons and cards that lie on the picture.
 //   const N = names(host);                             host: the layer over the picture that holds the name elements
-//   N.begin(); N.add(el, x, y, {pri, cls}); ... ; N.end({box, proj});
-// x, y: the place of the part in the picture; pri: 0 is shown first when there is not room for all; box: [x0, y0, z0, x1, y1, z1] of
+//   N.begin(); N.add(el, x, y, {pri, to}); ... ; N.end({box, proj});
+// x, y: the place of the part in the picture; pri: 0 is shown first when there is not room for all; to: 0 left, 1 right, for a part near the middle; box: [x0, y0, z0, x1, y1, z1] of
 // what the view shows and proj(x, y, z) -> [px, py]: the columns stand close to it if the picture is wider than the body.
 const NS = 'http://www.w3.org/2000/svg', M = 6, GAP = 5, AIR = 16;
 let css = false;
 function style() {
   if (css) return; css = true; const s = document.createElement('style'); s.id = 'atlasnames';
-  s.textContent = `.lbl.atl{position:absolute;left:0;top:0;margin:0!important;white-space:normal;text-wrap:balance;line-height:1.16;box-sizing:border-box;max-width:var(--atw,190px);padding:1px 6px 2px;background:rgba(7,11,17,.66);border-width:0;border-style:solid;border-radius:4px;pointer-events:none;will-change:transform;animation:atlin .2s ease-out;opacity:1}
+  s.textContent = `.lbl.atl{position:absolute;left:0;top:0;margin:0!important;white-space:normal;text-wrap:balance;line-height:1.16;box-sizing:border-box;max-width:var(--atw,190px);min-width:min-content;padding:1px 6px 2px;background:rgba(7,11,17,.66);border-width:0;border-style:solid;border-radius:4px;pointer-events:none;will-change:transform;animation:atlin .2s ease-out;opacity:1}
 .lbl.atl.l{text-align:right;border-right-width:2.5px}.lbl.atl.r{text-align:left;border-left-width:2.5px}.lbl.atl .stem{display:none}
 #labels>.atl.__lbx,#labels>svg.__lbx{visibility:visible!important}
 @keyframes atlin{from{opacity:0}}
@@ -20,6 +20,18 @@ svg.atl path{fill:none;stroke-linejoin:round;stroke-linecap:round}
 svg.atl .c{stroke:#05080c;stroke-opacity:.5;stroke-width:3}svg.atl .n{stroke:#e8f0f7;stroke-opacity:.85;stroke-width:1.1}svg.atl .d{fill:#fff;stroke:#05080c;stroke-opacity:.65;stroke-width:1.2}
 svg.atl .s{stroke:#ffd166;stroke-width:1.6}svg.atl .sd{fill:#ffd166;stroke:#05080c;stroke-opacity:.65;stroke-width:1.2}`;
   document.head.appendChild(s);
+}
+// where the line of a part ends: a place on its surface, as [x, y, z]. dir: from where it is looked at (to the camera); at: [x, y, z] near which
+// it should be, null for a coordinate that does not matter (a vessel at the height of the hip: [null, 88, null]); without it: its middle
+export function spot(obj, dir, at) {
+  const P = []; obj.updateWorldMatrix(true, true); obj.traverse(o => { const a = o.isMesh && o.geometry?.attributes.position; if (!a) return; const n = a.count, st = Math.max(1, Math.floor(n / 1500)), m = o.matrixWorld.elements;
+    for (let i = 0; i < n; i += st) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i); P.push([m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]]); } });
+  if (!P.length) return null; const c = [0, 0, 0]; let best = null, bd = 1e9;
+  if (at) { const w = at.map(v => v === null || v === undefined ? 0 : 1); let n = 0; for (const p of P) { const d = Math.hypot(...p.map((v, i) => w[i] ? v - at[i] : 0)); if (d < bd) { bd = d; best = p; } } for (const p of P) if (Math.hypot(...p.map((v, i) => w[i] ? v - at[i] : 0)) < bd + 0.6) { n++; for (let i = 0; i < 3; i++) c[i] += p[i]; }
+    return w[0] + w[1] + w[2] > 1 ? best : c.map(v => v / n); }
+  for (const p of P) for (let i = 0; i < 3; i++) c[i] += p[i] / P.length; const l = Math.hypot(...dir) || 1, d = dir.map(v => v / l);
+  for (const p of P) { const q = [p[0] - c[0], p[1] - c[1], p[2] - c[2]], z = q[0] * d[0] + q[1] * d[1] + q[2] * d[2], r = Math.hypot(q[0] - z * d[0], q[1] - z * d[1], q[2] - z * d[2]) - 0.05 * z; if (r < bd) { bd = r; best = p; } }
+  return best;
 }
 export function names(host) {
   style(); const REC = new Map(), F = {}; let list = [], svg = null, P = {}, obs = [], obsAt = 0, t0 = 0, col = [[], []], put = '';
@@ -61,14 +73,14 @@ export function names(host) {
       let x0 = 1e9, x1 = -1e9; if (v.box && v.proj) for (let i = 0; i < 8; i++) { const p = v.proj(v.box[i & 1 ? 3 : 0], v.box[i & 2 ? 4 : 1], v.box[i & 4 ? 5 : 2]); if (!p) { x0 = -1; x1 = W + 1; break; } x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); }
       if (x0 > x1) { x0 = 0; x1 = W; } const mid = Math.max(W * 0.3, Math.min(W * 0.7, (Math.max(0, x0) + Math.min(W, x1)) / 2));
       // who takes part
-      const on = new Set(), A = []; for (const [el, x, y, o] of list) { if (x < 0 || y < 0 || x > W || y > H) continue; let r = REC.get(el); if (!r) { r = {el, side:-1, on:0}; REC.set(el, r); el.classList.add('atl'); } on.add(r); r.ax = x; r.ay = y; r.pri = o.pri === undefined ? 1 : o.pri; r.cls = o.cls || ''; A.push(r); }
+      const on = new Set(), A = []; for (const [el, x, y, o] of list) { if (x < 0 || y < 0 || x > W || y > H) continue; let r = REC.get(el); if (!r) { r = {el, side:-1, on:0}; REC.set(el, r); el.classList.add('atl'); } on.add(r); r.ax = x; r.ay = y; r.pri = o.pri === undefined ? 1 : o.pri; r.to = o.to; A.push(r); }
       for (const r of REC.values()) if (!on.has(r)) { if (r.on !== -1) { r.on = -1; r.el.style.display = 'none'; r.side = -1; } if (!r.el.isConnected) REC.delete(r.el); }
       for (const r of A) { const k = r.el.textContent + r.el.className.replace(/ [lr]\b| __lbx\b/g, ''); if (r.key !== k || !r.w || now > r.again) { r.again = now + (r.key === k && now > 2e4 ? 6000 : 900); r.key = k; if (r.on !== 1) r.el.style.display = 'block'; size(r); } }      // measured again now and then: the page font arrives late, the text size can be changed
       // the side: where the part is. A name keeps its side until the part is clearly on the other one; parts in the middle fill the emptier column
       const near = W * (small ? 0.06 : 0.04), load = [0, 0]; A.sort((a, b) => a.pri - b.pri); let room = [H, H];
       const edge = s => { const hits = []; for (const o of stop) { const a = s ? Math.min(W - M - mw * 0.75, x1 + AIR) : Math.max(M, 0), b = s ? W : Math.max(M + mw * 0.75, x0 - AIR); if (o[0] < (s ? W - M : Math.max(M + 20, Math.min(b, W * 0.5))) && o[2] > (s ? a : M)) hits.push([o[1], o[3]]); } return hits; };
       const E = [edge(0), edge(1)]; for (let s = 0; s < 2; s++) { let at = 0, f = 0; for (const h of E[s].slice().sort((a, b) => a[0] - b[0])) { if (h[0] > at) f += h[0] - at; at = Math.max(at, h[1]); } room[s] = f + Math.max(0, H - at) - 6; }
-      const keep = []; for (const r of A) if (Math.abs(r.ax - mid) > near || r.side >= 0) { let s = r.side; if (s < 0 || (s ? mid - r.ax : r.ax - mid) > near * 1.8) s = r.ax < mid ? 0 : 1; r.ns = s; if (load[s] + r.h > room[s]) { r.ns = -1; keep.push(r); } else load[s] += r.h + GAP; } else keep.push(r);
+      const keep = []; for (const r of A) if (Math.abs(r.ax - mid) > near || r.side >= 0 || r.to >= 0) { let s = r.side; if (s < 0 || (s ? mid - r.ax : r.ax - mid) > near * 1.8) s = Math.abs(r.ax - mid) <= near && r.to >= 0 ? r.to : r.ax < mid ? 0 : 1; r.ns = s; if (load[s] + r.h > room[s]) { r.ns = -1; keep.push(r); } else load[s] += r.h + GAP; } else keep.push(r);
       for (const r of keep) { let s = room[0] - load[0] >= room[1] - load[1] ? 0 : 1; if (load[s] + r.h > room[s]) { s = -1; } else if (Math.abs(r.ax - mid) > W * 0.3 && (s ? r.ax < mid : r.ax > mid)) s = -1; r.ns = s; if (s >= 0) load[s] += r.h + GAP; }
       const was = col; col = [[], []];
       for (const r of A) {

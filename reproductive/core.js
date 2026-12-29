@@ -655,7 +655,7 @@ export const VIEWS = {
   scrotum:{n:'Scrotum', t:[0, 72.5, 14], p:[12, 75, 36]},
   belly:{n:'Pregnancy', t:[0, 95, 12], p:[-52, 99, 54], hideRe:/^right (humerus|radius|ulna|scaphoid|lunate|triquetral|pisiform|trapezi|capitate|hamate|.*metacarpal|.*phalanx)/i},
 };
-export function view(k) { const v = VIEWS[k]; if (!v) return; setCut(v.cut || 0); S.viewShift = null; S.viewHide = new Set(v.hide || []); if (v.hideRe) for (const q of S.parts) if (v.hideRe.test(q.n)) S.viewHide.add(q.id); applyLayers();
+export function view(k) { const v = VIEWS[k]; if (!v) return; S.viewK = k; setCut(v.cut || 0); S.viewShift = null; S.viewHide = new Set(v.hide || []); if (v.hideRe) for (const q of S.parts) if (v.hideRe.test(q.n)) S.viewHide.add(q.id); applyLayers();
   // narrow (portrait phone) screens see less side to side: step the camera back so the same anatomy fits
   const p = S.sex === 'M' && v.pM ? v.pM : v.p, a = camera.aspect || 1.6, kd = a < 1.25 ? Math.min(1.75, Math.pow(1.25 / a, 0.75)) : 1;
   flyTo(v.t, p.map((x, i) => v.t[i] + (x - v.t[i]) * kd)); emit('view'); }

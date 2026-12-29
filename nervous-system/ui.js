@@ -1,5 +1,5 @@
 // Page wiring: views, maps, tools, the Cases / Exam / Explore / About tabs, picking, labels, impulses and lesions in 3D.
-import {fitDist, upright} from '../fitview.js?v=1';
+import {upright, wholeBody} from '../fitview.js?v=1';
 import {names} from '../names.js?v=1';
 import * as C from './core.js?v=750';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
@@ -37,11 +37,11 @@ export const VIEWS = {
   foot:{n:'Foot', t:[-8, 4, 10], d:38, dir:[-0.5, 0.7, 0.8]},
 };
 // on an upright screen: as close as the part allows, the whole body from top to bottom (../fitview.js)
-const distOf = v => { const cam = C.get().camera; return v.w === 0 ? (cam.aspect < 1 ? fitDist([-27.5, 0, -4], [27.5, 171, 20], v.dir, cam.fov, cam.aspect, 0.94) : v.d) : upright(v.d, cam, v.w); };
+const poseOf = v => { const cam = C.get().camera; return v.w === 0 && cam.aspect < 1 ? wholeBody(v.dir, cam.fov, cam.aspect) : {t:[...v.t], d:upright(v.d, cam, v.w)}; };
 export function view(k, side) {
-  const v = VIEWS[k]; if (!v) return; const t = [...v.t], dir = [...v.dir];
+  const v = VIEWS[k]; if (!v) return; const {t, d} = poseOf(v), dir = [...v.dir];
   if (side === 'L') { t[0] = -t[0]; dir[0] = -dir[0]; }
-  C.flyTo(new THREE.Vector3(...t), distOf(v), new THREE.Vector3(...dir)); APP.view = k;
+  C.flyTo(new THREE.Vector3(...t), d, new THREE.Vector3(...dir)); APP.view = k;
 }
 // a case opens on its lesion: keep the preset's angle, aim at the lesion marks and come close enough to see them
 function caseView(c) {
@@ -419,7 +419,7 @@ function flyToBox(b) {
   const c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3()), L = Math.max(sz.x, sz.y, sz.z);
   const back = c.z < 2.6 && Math.abs(c.x) < 9 || (c.z < 0);
   const dir = new THREE.Vector3(Math.sign(c.x) * Math.min(0.9, Math.abs(c.x) / 14), 0.12, back ? -1 : 1).normalize();
-  C.flyTo(c, Math.min(160, Math.max(14, L * 1.7)) * (innerWidth < 600 ? 1.25 : 1), dir);
+  C.flyTo(c, upright(Math.min(160, Math.max(14, L * 1.7)), C.get().camera), dir);
 }
 function showImgs(box, key) {
   box.innerHTML = ''; const list = imgsFor(key); if (!list.length) return;
@@ -633,7 +633,7 @@ function xpTest(k, side) {
   if (side && n.x * (side === 'R' ? -1 : 1) < -0.5) n.z += 1.1;   // medial surfaces: look from in front, not through the other limb
   n.y += 0.15; n.normalize();
   const hand = /^(ks_C[678]|pz_(med|uln|rad)|rx_finger|km_T1)$/.test(k), foot = /^(ks_(L5|S1|L4)|pz_(dfn|sfn|sur|tib)|rx_(ankle|plantar)|km_L5)$/.test(k), face = /^(ks_(V\d|C2)|pz_ga|rx_jaw)$/.test(k);
-  const dist = (hand ? 24 : face ? 26 : foot ? 30 : 46) * (innerWidth < 600 ? 1.35 : 1), tgt = pos.clone();
+  const dist = upright(hand ? 24 : face ? 26 : foot ? 30 : 46, C.get().camera), tgt = pos.clone();
   if (innerWidth > 640) { const right = n.clone().negate().cross(new THREE.Vector3(0, 1, 0)); if (right.lengthSq() > 1e-4) tgt.add(right.normalize().multiplyScalar(dist * 0.2)); }   // keep the point clear of the info box
   C.flyTo(tgt, dist, n);
   const sideW = side === 'L' ? 'left' : side === 'R' ? 'right' : '';
@@ -707,7 +707,7 @@ const NAMED = {
   hand:['n_med_R', 'n_uln_R', 'n_med1_R', 'n_mpcb_R', 'n_udb_R', 'n_pdig_m_2_R', 'n_pdig_m_3_R', 'n_pdig_u_6_R', 'n_pdig_m_1_R'],
   leg:['n_fem_R', 'n_saph_R', 'n_sci_R', 'n_cfn_R', 'n_dfn_R', 'n_sfn_R', 'n_tib_R', 'n_sur_R', 'n_obt_R', 'n_lfcn_R'],
   foot:['n_dfn_R', 'n_sfn_R', 'n_sur_R', 'n_saph_R', 'n_tib_R', 'n_mpl_R', 'n_lpl_R'],
-  head:['cn5_1_R', 'cn5_2_R', 'cn5_3_R', 'cn7_R', 'cn10_R', 'cn11_R', 'cn12_R', 'cn9_R', 'cn2_R', 'cn3_R'],
+  head:['cn5_1_R', 'cn5_2_R', 'cn5_3_R', 'cn7_R', 'cn10_R', 'n_acc_c_R', 'cn12_R', 'cn9_R', 'cn3_R', 'cn7_temporal_R', 'cn7_zygomatic_R', 'cn7_buccal_R', 'cn7_marginal_R', 'cn5_ia_R', 'cn5_3l_R'],
 }, NAT = {n_med:0.55, n_uln:0.6, n_rad:0.4, n_sci:0.45, n_tib:0.4, n_saph:0.75, cn10:0.35, n_phr:0.6, n_dfn:0.5};
 // left and right of the body, each with a thin line to its place (../names.js)
 const LB = $('#labels'), pool = new Map(), NM = names(LB), BODY = [-28, 0, -4, 28, 172, 22], _nv = new THREE.Vector3();
@@ -763,8 +763,8 @@ C.load(p => $('#lbar').style.width = (p * 100) + '%').then(() => {
   if (Q.get('map')) setMap(Q.get('map'));
   if (Q.get('cut')) setSpineCut(true);
   if (Q.get('tab')) openTab(Q.get('tab'));
-  const v = Q.get('view') ? VIEWS[Q.get('view')] : VIEWS.body; const t = [...v.t], dir = [...v.dir]; if (Q.get('side') === 'L') { t[0] = -t[0]; dir[0] = -dir[0]; }
-  C.get().controls.target.set(...t); C.get().camera.position.copy(new THREE.Vector3(...t).add(new THREE.Vector3(...dir).normalize().multiplyScalar(v.d)));
+  const v = Q.get('view') ? VIEWS[Q.get('view')] : VIEWS.body; const {t, d} = poseOf(v), dir = [...v.dir]; if (Q.get('side') === 'L') { t[0] = -t[0]; dir[0] = -dir[0]; }
+  C.get().controls.target.set(...t); C.get().camera.position.copy(new THREE.Vector3(...t).add(new THREE.Vector3(...dir).normalize().multiplyScalar(d))); if (Q.get('view') && VIEWS[Q.get('view')]) APP.view = Q.get('view');
   if (Q.get('only')) { const g = Q.get('only').split(','); for (const ob of S.nerveList) ob.mesh.visible = g.some(x => ob.d.k.startsWith(x)); }
   window.__ready = 1;
 }).catch(e => { $('#err').style.display = 'block'; $('#err').textContent = 'Load error: ' + e.message; console.error(e); });

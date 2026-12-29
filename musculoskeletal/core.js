@@ -1,6 +1,6 @@
 // Core viewer: loads the BodyParts3D meshes, materials, layers, picking, camera views, X-ray and cutaway.
 // Designed to extend to other body systems later: each part has a system category (c) and layers are data driven.
-import {fitDist, upright} from '../fitview.js?v=1';
+import {fitDist, upright, wholeBody} from '../fitview.js?v=1';
 import * as THREE from './three.module.min.js';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
@@ -453,8 +453,8 @@ export function view(dir, instant) {
   const r = curRegion || REGIONS.whole;
   const v = dir.isVector3 ? dir : new THREE.Vector3(...DIRS[dir]);
   // an upright screen: the whole body from top to bottom, any other region as close as its width allows (../fitview.js)
-  const D = r.box ? fitDist(r.box[0], r.box[1], v.toArray(), camera.fov, camera.aspect, 0.93) : r === REGIONS.whole && camera.aspect < 1 ? fitDist([-27.5, 0, -10], [27.5, 172, 14], v.toArray(), camera.fov, camera.aspect, 0.94) : upright(r.d, camera, r.w);
-  flyTo(r.t(), D, v, instant);
+  if (r === REGIONS.whole && camera.aspect < 1) { const w = wholeBody(v.toArray(), camera.fov, camera.aspect); return flyTo(new THREE.Vector3(...w.t), w.d, v, instant); }
+  flyTo(r.t(), r.box ? fitDist(r.box[0], r.box[1], v.toArray(), camera.fov, camera.aspect, 0.93) : upright(r.d, camera, r.w), v, instant);
 }
 const LM = (b, s, f, sl) => () => landmark(b, s, {f, sl});
 export const REGIONS = {

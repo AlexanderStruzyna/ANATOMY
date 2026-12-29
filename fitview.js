@@ -13,6 +13,19 @@ export function fitDist(min, max, dir, fov, aspect, fill = 0.92) {
   }
   return d;
 }
+// the whole standing body (the space the body simulators share: soles at 0, crown at 170, +z in front), seen from dir: where to look and from
+// how far, so that it reaches from the top of the picture to the bottom. The toes stand nearer to the camera than the head: the middle of the
+// body is not the middle of the picture
+const BODY = [[0, 169.5, 3], [0, 164, 13], [0, 164, -4], [12, 0.5, 18], [-12, 0.5, 18], [9, 0.5, -3], [-9, 0.5, -3], [27.5, 76, 12], [-27.5, 76, 12], [22, 130, 6], [-22, 130, 6]];
+export function wholeBody(dir, fov, aspect, fill = 0.95) {
+  const l = Math.hypot(...dir) || 1, n = dir.map(v => v / l), k = Math.hypot(n[0], n[2]), r = k > 1e-3 ? [n[2] / k, 0, -n[0] / k] : [1, 0, 0], u = [n[1] * r[2] - n[2] * r[1], n[2] * r[0] - n[0] * r[2], n[0] * r[1] - n[1] * r[0]];
+  const th = Math.tan(fov * Math.PI / 360), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; let t = 85, d = 250;
+  for (let i = 0; i < 20; i++) {
+    let y0 = 1e9, y1 = -1e9, x = 0; for (const p of BODY) { const q = [p[0], p[1] - t, p[2] - 4], z = Math.max(20, d - dot(q, n)), y = dot(q, u) / z; y0 = Math.min(y0, y); y1 = Math.max(y1, y); x = Math.max(x, Math.abs(dot(q, r)) / z); }
+    if (k > 0.3) t += (y1 + y0) / 2 * d; d *= Math.max((y1 - y0) / 2 / th, x / (th * aspect)) / fill;
+  }
+  return {t:[0, t, 4], d:k > 0.3 ? d : Math.max(d, 230)};      // from above: far enough that the head does not hide everything
+}
 // for a frame made from a box and a margin (pad 1.25 = the usual one): never farther than before (old), closer where there is room.
 // Upright screens: always; wide ones: only the whole body, close-ups keep their surroundings there
 export function closer(old, min, max, dir, pad, cam) {
