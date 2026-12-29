@@ -106,33 +106,13 @@ S.push({id: 'mi-organ', sim: 'heart', lv: 'Organ', title: 'Cutaway: heart pumpin
   draw(G) { const {ctx} = G; G.bg('#1a0d10', '#060304');
     const beat = G.t * 1.2 % 1, sys = beat < .35 ? Math.sin(beat / .35 * Math.PI) : 0, weak = G.on(1) * (1 - G.tx * .7), sq = sys * (1 - weak * .55);
     const cx = 430, cy = 320;
-    // pericardium/heart outline
-    ctx.save(); ctx.translate(cx, cy);
-    const wall = (path, col) => { ctx.fillStyle = col; ctx.beginPath(); path(); ctx.fill(); };
-    ctx.fillStyle = '#7a2a32'; ctx.beginPath(); ctx.moveTo(-210, -120); ctx.bezierCurveTo(-260, 40, -120, 210, 40 - sq * 6, 250 - sq * 18); ctx.bezierCurveTo(170, 150, 240, 20, 200, -130); ctx.bezierCurveTo(120, -200, -140, -200, -210, -120); ctx.fill();
-    // RV cavity
-    const rvs = 1 - sq * .25; ctx.fillStyle = '#3a4a9a'; ctx.beginPath(); ctx.ellipse(-110, 50, 70 * rvs, 120 * rvs, .25, 0, G.TAU); ctx.fill();
-    // LV cavity
-    const lvs = 1 - sq * .3; ctx.fillStyle = '#b8202a'; ctx.beginPath(); ctx.ellipse(70, 60, 85 * lvs, 140 * lvs, -.25, 0, G.TAU); ctx.fill();
-    // atria
-    ctx.fillStyle = '#4a5ab0'; ctx.beginPath(); ctx.ellipse(-120, -120, 70, 50 + sq * 8, 0, 0, G.TAU); ctx.fill();
-    ctx.fillStyle = '#c03038'; ctx.beginPath(); ctx.ellipse(90, -125, 75, 48 + sq * 8, 0, 0, G.TAU); ctx.fill();
-    // infarct zone on anterior wall/apex
-    if (weak > .02) { ctx.globalAlpha = weak; ctx.fillStyle = '#6a5a60'; ctx.beginPath(); ctx.ellipse(110, 190, 90, 55, -.6, 0, G.TAU); ctx.fill(); ctx.globalAlpha = 1; }
-    ctx.restore();
-    // aorta / PA
-    G.ctx.fillStyle = '#c8303a'; ctx.fillRect(cx + 40, cy - 280, 50, 120); ctx.fillStyle = '#4050a8'; ctx.fillRect(cx - 40, cy - 290, 45, 120);
-    G.label(cx + 70, cy + 60, 'Left ventricle', cx + 330, cy + 40, {fs: 13}); G.label(cx - 110, cy + 50, 'Right ventricle', cx - 330, cy + 80, {fs: 13});
-    G.label(cx + 65, cy - 250, 'Aorta', cx + 200, cy - 260, {fs: 13}); G.label(cx - 20, cy - 260, 'Pulmonary artery', cx - 230, cy - 260, {fs: 13});
-    if (weak > .1) G.label(cx + 130, cy + 200, 'Akinetic infarcted wall (LAD territory)', cx + 300, cy + 250, {fs: 13, a: weak, col: '#ffb0a0'});
-    // ejection particles
-    G.flow(14, 3, u => [cx + 65 + Math.sin(u * 20) * 6, cy - 160 - u * 140], .5 * (sq + .1), (x, y) => G.rbc(x, y, 9, 0, '#d02a30', sq));
-    // lungs on right with oedema
-    const oed = G.on(2) * (1 - G.tx * .8);
-    for (let i = 0; i < 6; i++) { const x = 820 + (i % 2) * 70, y = 140 + Math.floor(i / 2) * 110;
-      G.cell(x, y, 38, 38, {fill: '#e8a0a8', edge: '#a05058', nuc: false, wob: .04, seed: i});
-      if (oed > .02) { ctx.save(); ctx.globalAlpha = oed * .85; ctx.fillStyle = '#9ac8f0'; ctx.beginPath(); ctx.ellipse(x, y + 38 - oed * 30, 34, oed * 30, 0, 0, G.TAU); ctx.fill(); ctx.restore(); } }
-    G.label(855, 100, oed > .3 ? 'Alveoli filling with fluid' : 'Alveoli (lungs)', 855, 60, {fs: 13});
+    const HW = 430, hh = HW * 760 / 606, bx = 1 - sq * .035, by = 1 - sq * .025; const u = (a, b) => [cx + (a / 500 - .5) * HW * bx, 310 + (b / 627 - .5) * hh * by];
+    G.art('heart', cx, 310, HW, {sx: bx, sy: by}); if (weak > .02) { const [ix, iy] = u(420, 480), in0 = 0; void in0; G.patch(ix - 6, iy, 98, 132, weak, () => G.art('heart', cx, 310, HW, {sx: bx, sy: by, tint: ['#4a3450', .8], shadow: false})); }
+    { const [x, y] = u(384, 330); if (G.on(1) > .02) { G.clot(x, y, 15, 11, G.on(1) * (1 - G.tx * .95) + .001, 3); G.label(x, y, G.tx > .5 ? 'LAD open again' : 'Clot in the LAD', cx + 225, 150, {fs: 13, a: G.on(1), col: G.tx > .5 ? '#a0ffc0' : '#ffb0a0'}); } }
+    G.label(...u(420, 420), 'Left ventricle', cx + 270, 370, {fs: 13}); G.label(...u(200, 400), 'Right ventricle', 75, 400, {fs: 13}); G.label(...u(165, 100), 'Aorta', 75, 60, {fs: 13}); G.label(...u(270, 120), 'Pulmonary artery', cx + 230, 40, {fs: 13});
+    if (weak > .1) G.label(...u(410, 540), 'Dead wall no longer moves (LAD territory)', cx + 210, 575, {fs: 13, a: weak, col: '#ffb0a0'});
+    const oed = G.on(2) * (1 - G.tx * .8); G.sacs(846, 250, 108, {fill: oed * .75, fc: 'rgba(150,200,240,.8)', ox: 1 - oed * .5, rr: 14 + oed * 14});
+    G.label(850, 230, oed > .3 ? 'Alveoli filling with fluid' : 'Alveoli (lungs)', 850, 62, {fs: 13});
     // monitor
     const ef = Math.round(60 - weak * 30 - G.on(3) * (1 - G.tx) * 12), map = Math.round(88 - weak * 10 - G.on(3) * (1 - G.tx) * 28);
     G.readout(20, 470, 230, [['EF ' + ef + '%', ef < 40 ? '#ffb03a' : '#5fe08a'], ['MAP ' + map + ' mmHg', map < 65 ? '#ff5050' : '#5fe08a'], ['Lactate ' + (1 + G.on(3) * (1 - G.tx) * 5).toFixed(1), '#cfdbe4']], 18);
