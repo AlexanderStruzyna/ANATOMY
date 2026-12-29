@@ -37,7 +37,7 @@ export const viewOf = x => { const f = x?.f || {}; return f.loop === 'flutter' ?
 /** The names and marks that show what makes this rhythm. */
 export function namesOf(x) {
   const f = x?.f || {}, l = [], put = (...a) => l.push(a), ect = f.ect ? 'Early beat starts here' : '';
-  if (f.src === 'sa' && f.block !== 'sa') put('sa', 'Sinus node', 'spark'); if (f.block === 'sa') put('sa', 'The sinus node falls silent', 'block');
+  if (f.src === 'sa' && f.block !== 'sa') put('sa', 'Sinus node', 'spark'); if (f.block === 'sa') put('sa', x.id === 'saexit' ? 'The way out is closed' : 'The sinus node falls silent', 'block');
   if (f.src === 'ra') put(x.id === 'pacnc' ? 'hira' : 'low', ect || 'This spot fires fast', 'spark'); if (f.src === 'avn') put('his', ect || 'The beat starts here', 'spark'); if (f.src === 'rvot') put('rvot', ect || 'The beat starts here', 'spark'); if (f.src === 'lv') put('wall', ect || 'The beat starts here', 'spark');
   if (f.src === 'wander') { put('sa', 'Sinus node', 'spark'); put('low', 'Second spot', 'spark'); put('lefta', 'Third spot', 'spark'); } if (f.src === 'multi') { put('rvot', 'First spot', 'spark'); put('wall', 'Second spot', 'spark'); } if (f.src === 'spin') put('wall', 'The source keeps moving');
   if (f.block && f.block !== 'sa') { const t = {avn:f.loop === 'flutter' ? 'AV node: lets only some waves through' : 'Blocked in the AV node', his:'Blocked below the AV node', lbb:'Left bundle branch blocked', rbb:'Right bundle branch blocked'}[f.block]; put(f.block === 'avn' ? 'node' : f.block, t, f.loop === 'flutter' ? '' : 'block'); }

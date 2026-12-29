@@ -7,8 +7,8 @@
 import {Engine, EXTRA} from './rhythm.js?v=752';
 import {EKG, BY, GROUPS, LEVEL, STEPS, misread} from './ekgrhythms.js?v=757';
 import * as H3 from './ekg3d.js?v=754';
-import * as ES from './ekgstage.js?v=755';
-import * as EL from './ekglearn.js?v=758';
+import * as ES from './ekgstage.js?v=760';
+import * as EL from './ekglearn.js?v=760';
 import {story} from './ekgstory.js?v=756';
 import {clock, trace as charge} from './ekgnode.js?v=755';
 import {twelve, twelveAt} from './ekg12.js?v=757';
@@ -474,7 +474,7 @@ function start() {
 //   heart (the heart large, the camera at the place that makes this rhythm), near (magnified paper and a taller strip, always with cpr cqrs cqt), hide (no name, no marks), bare (no wave names), lad (ladder), meas (times), pulse (arterial pressure below), v1 (lead V1 as well), half or slow (speed)
 //   ask (the caption lets the student count the boxes), march (it asks whether the R waves land on the thin lines), cal (the calipers are out, at rest at the left edge: a student sets them, institution/hands.js; even: away from a pause)
 //   and one thing to hold still: sa p pr q t (a moment of the beat), beat (one beat, replayed slowly), odd (the beat that makes this rhythm, replayed), still (the strip stands, the odd beat is somewhere on it),
-//   crr cpp cpr cqrs cqt (the calipers on that distance)
+//   crr cpp cpr cqrs cqt (the calipers on that distance; "odd" with crr or cpp: on the pause of a strip that has one)
 let at = '', lesson = false;   // lesson: a lesson shows this strip (institution/live.js) and brings its own words
 const GAP = ['spause', 'saexit', 'sss', 'oversense'], LOST = ['mob1', 'mob2', 'avb21', 'hgavb', 'chb', 'chbn', 'pstand', 'pacnc'];
 const gapTo = (b, i, l) => { const p = b.q != null && l.slice(0, i).filter(c => c.q != null).pop(); return p ? b.q - p.q : 0; };
@@ -498,7 +498,7 @@ function set(ref) {
   if (!on) { cur = x; mode = 'learn'; document.querySelector('.tab[data-p=ekg]')?.click(); if (!on) enter(); if (!on) return; }
   if (ref === at) return; const nth = /^step(\d+)$/.exec(w[0] || ''); document.body.classList.toggle('ekstepv', !!nth);
   if (nth) { document.body.classList.add('ekheart'); document.body.classList.remove('ekask', 'ekbig'); cal.goal = ''; EL.load().then(() => { if (!on || !lesson) return; showStep(x, EL.stepsOf(x)[nth[1] - 1], true); at = ref; }); at = ref; return; }
-  marksAt = []; const hide = has('hide'), hold = w.find(k => CAL[k] || PHASE[k] || ['beat', 'odd', 'cal', 'still'].includes(k));
+  marksAt = []; const hide = has('hide'), hold = w.find(k => CAL[k]) || w.find(k => PHASE[k] || ['beat', 'odd', 'cal', 'still'].includes(k)), wide = CAL[hold] && has('odd') && GAP.includes(id);   // wide: "odd-crr" on a strip with a pause, the calipers on the pause itself
   Object.assign(opt, {lab:!has('bare') && !hide, lad:has('lad'), meas:has('meas'), pulse:has('pulse'), v1:has('v1'), cal:false, beep:false}); cellOn(has('cell'));
   asking = has('ask') || has('bare'); cal.goal = ''; document.body.classList.toggle('ekask', asking); const big = has('heart'); document.body.classList.toggle('ekheart', big);
   const m2 = has('near') || ['cpr', 'cqrs', 'cqt'].includes(hold) ? 2.1 : 1; if (m2 !== mag) { mag = m2; grid = null; } document.body.classList.toggle('ekbig', mag > 1);
@@ -507,7 +507,7 @@ function set(ref) {
   if (W < 60) W = cv.getBoundingClientRect().width || 700;
   if (has('still')) { seek(oddBeat, 0.25, 0.75) || seek(b => b.q != null, 0.4, 0.7); buf.gen = -1; freeze(); sel = replay = phase = null; lookAt(null); syncBar(); caption(); return; }
   if (has('cal')) { const gap = GAP.includes(id), b = has('even') ? seek((b, i, l) => { const g = gapTo(b, i, l); return g > 0 && g < 1.3; }, 0.3, 0.7) : has('odd') ? seek(oddBeat, gap ? 0.07 : 0.55, gap ? 0.3 : 0.75) : seek(b => b.q != null && b.p != null, 0.4, 0.7); if (!b) seek(b => b.q != null, 0.4, 0.7); buf.gen = -1; freeze(); restCal(); sel = replay = phase = null; lookAt(null); syncBar(); caption(); return; }
-  const dn = b => b.q != null, b = PHASE[hold] ? seek(b => dn(b) && (b.p != null || hold === 'q' || hold === 't'), 0.35, 0.7) || seek(dn, 0.35, 0.7) : hold === 'odd' ? seek(oddBeat, 0.3, 0.62) || seek(dn, 0.35, 0.7)
+  const dn = b => b.q != null, z = wide && seek(oddBeat, 0.1, 0.42), b = z ? events().filter(c => c.q != null && c.q < z.q - 0.01).pop() : PHASE[hold] ? seek(b => dn(b) && (b.p != null || hold === 'q' || hold === 't'), 0.35, 0.7) || seek(dn, 0.35, 0.7) : hold === 'odd' ? seek(oddBeat, 0.3, 0.62) || seek(dn, 0.35, 0.7)
     : hold === 'cpr' ? seek(b => dn(b) && b.p != null, 0.35, 0.7) : hold === 'cpp' ? seek(b => b.p != null, 0.45, 0.8) : seek(b => dn(b) && !b.mute, 0.4, 0.75);
   buf.gen = -1; freeze(); if (!b) { caption(); return; } if (big && !PHASE[hold]) lookAt(siteOf(x), 1); else lookAt(hold === 'sa' && x.f?.src !== 'sa' ? siteOf(x) : PHASE[hold] || (hold === 'odd' && x.f?.src && x.f.src !== 'sa' ? {ra:'ra', avn:'avn', rvot:'rvot', lv:'lv'}[x.f.src] : hold === 'odd' && x.f?.block ? 'avn' : null), big);
   if (hold === 'beat' || hold === 'odd') { sel = b; startReplay(); return; }

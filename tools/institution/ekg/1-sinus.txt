@@ -1,195 +1,593 @@
-// Sinus rhythms. How to write an entry: README.md in this folder.
+// The patients are introduced in ../patients/heart.txt. How to write an entry: README.md in this folder.
 
-=== nsr | heart:normal | 20
+=== nsr | heart:normal | 35
 sign: One normal P wave before every QRS, evenly spaced, 60 to 100 a minute
-goal: Know a normal strip so well that everything else stands out.
-feel: A 34-year-old woman, an elementary school teacher, has a check-up before a new job. She feels well and swims twice a week. Her pulse is even and strong.
-mech: The SA node, high in the right atrium, fires 60 to 100 times a minute without being told ; The wave runs down and to the left through both atria, toward lead II, so the P wave points up there ; The AV node holds the impulse for about a tenth of a second while the atria empty: the flat line after the P wave ; The His bundle, its two branches and the Purkinje fibers reach both ventricles in less than a tenth of a second: a narrow QRS ; The ventricles recover from the outside in, so the T wave points the same way as the QRS
-pulse: Each QRS is followed by one pulse, always of the same strength. The atrial squeeze adds the last 20 to 30% of the filling, just before the ventricles contract.
-look: Normal is a finding too: say rate, rhythm, P wave, PR and QRS out loud every time ; A normal rhythm does not rule out a heart attack: look at the ST segment and the T waves in all 12 leads ; A normal rhythm does not prove a pulse: in an unconscious person, feel for it ; Compare with an older EKG when there is one
-plan: The rhythm needs no treatment. The person may still need you.
-do: Look at the patient first and at the strip second ; Write down rate, rhythm, PR, QRS and QT when you record a strip ; With chest pain, breathlessness or fainting, record all 12 leads within 10 minutes
-num: Rate 60 to 100 a minute ; PR 0.12 to 0.20 s, three to five small boxes ; QRS under 0.12 s, less than three small boxes ; QT corrected for the rate: under 0.45 s in men and under 0.46 s in women
-err: Calling a strip normal because the number on the monitor is normal ; Stopping at the rhythm in a patient with chest pain ; Forgetting to look for a P wave in front of every QRS
-src: ekg3 ; ekg4 ; sp 31747210 Electrocardiogram
-tx: g6;g6p
+goal: Know a normal strip so well that everything else stands out, and know what a normal strip cannot tell you.
+first: the person before the strip. A normal rhythm needs no treatment, but the person may still need you
+slip: stopping at the rhythm when somebody has chest pain. One lead does not show whether the heart muscle gets enough blood
+feel: The electrodes are on, and this line runs across the screen. Do not say "normal" yet. Say why it is normal. Go through one beat from left to right: a small round bump, a short flat piece, a thin tall spike, another flat piece, and a wider round bump. Then the line rests until it all begins again. The next questions lead you through it. You can use the same questions for every strip that you will ever see.
+mech: The sinus node starts every beat, and the wave takes the same way through the heart each time, so all beats look alike
+# start
+@patient
+# strip
+## The paper is a clock | x:ekg/nsr-cpr=The PR interval;x:ekg/nsr-cqrs=The QRS
+The paper runs at 25 mm in a second. So every distance on it is a time, and you can measure time by counting boxes.
+table: On the paper | Time | What you use it for
+row: One small box, 1 mm wide | 0.04 s | The QRS: normal is less than three small boxes
+row: One large box, 5 mm wide | 0.20 s | The PR interval: normal is three to five small boxes, so never more than one large box
+row: Five large boxes | 1 s | The rate: divide 300 by the number of large boxes from one R wave to the next
+In her strip four large boxes lie between two R waves. 300 divided by 4 is 75 beats a minute.
+why: The sum works because 300 large boxes pass in one minute. If a beat came with every box, there would be 300 beats. If it comes with every fourth box, there are a quarter as many.
+num: 48 to 98 a minute | the rate at rest of 96 out of 100 healthy people | The usual limits of 60 and 100 are round numbers. Somebody who feels well with a rate of 52 is not ill | rates07
+num: 0.11 to 0.21 s | the PR interval of 96 out of 100 healthy people | The limits 0.12 and 0.20 are a little stricter. A value just outside is a reason to look again and not a disease | rates07
+num: 0.07 to 0.11 s | the QRS of 96 out of 100 healthy people | Hers is 0.09 s. From 0.12 s on, part of the fast wiring is not used | rates07
+err: Trusting the number in the corner of the monitor | The monitor counts tall spikes. It can count a tall T wave as a second beat, or miss small ones, and it cannot see P waves | Count on the strip, and feel the pulse at the same time. All three should agree
 # heart
-@cell heart/myo-ap 0-4 | One beat inside a muscle cell
+@after 4
 ? Why is the line flat between the P wave and the QRS? | The wiring | x:ekg/nsr-cpr
-+ The AV node holds the impulse, so that the atria can empty first || Right. Without this wait the ventricles would close the valves before the last blood is in.
-- The whole heart muscle is resting in this moment || The atria are squeezing right now. The EKG shows changes of electricity, not force.
-- The electrodes are too far away to see the atria || They do see them. The P wave is the atria.
-- The ventricles are still recovering from the last beat || They finished with the T wave, long before this P wave.
++ The AV node holds the wave back, so that the atria can empty first || Right. The wave creeps through a few small cells, far too few to move the line. In this tenth of a second the atria squeeze the last blood into the ventricles.
+- The whole heart is resting in this moment and waits for its next order || The atria are squeezing right now. The EKG shows electricity and not movement, so a flat line does not mean that nothing happens.
+- The electrodes sit too far away from the atria to record anything from them || They do record the atria. The P wave right before this flat piece comes from there.
+- The ventricles are still recovering from the last beat and cannot fire yet || They finished with the last T wave, long before this P wave began. They are awake and only waiting for the wave.
 # patient
-? A man has crushing chest pain, and the monitor shows normal sinus rhythm. What do you know now? | The limits of one strip | g5
-+ Only that the rhythm is normal, so record all 12 leads at once || Right. One lead shows the rhythm. The blood supply of each wall shows in the ST segments of all 12.
-- That his heart muscle is getting enough blood || A strip cannot tell. Most people with a heart attack are in sinus rhythm.
-- That the pain comes from the stomach or the chest wall || Those are possible causes, but the rhythm says nothing about them.
-- That a heart attack is ruled out for the next hours || It is not. The EKG can even be normal at first, so it is repeated.
+## What a normal strip cannot tell you | g5;g0
+Her strip is normal, and she is healthy. But the two are not the same thing. The strip answers only one question: how does the electricity run?
+table: The question | Can this strip answer it? | What answers it
+row: Is the rhythm normal? | Yes | The five steps
+row: Does the heart muscle get enough blood? | No | An EKG with 12 leads, repeated, and a blood test for troponin, a protein from injured heart muscle
+row: Does the heart pump? | No | The pulse and the blood pressure
+row: Do the valves open and close well? | No | Your stethoscope, and an ultrasound of the heart
+row: Can a dangerous rhythm come later? | Only in part | The QT interval, the start of the QRS, and the story of the person and the family
+why: The EKG records only that the cells fire. Whether they squeeze after that, and whether blood moves, it cannot see. Remember this every time you look at a monitor.
 
-=== sbrady | heart:vasovagal | 20
+## Normal rhythm and chest pain | x:leads/normal-V2-V5-II=Her 12 leads;x:leads/antstemi-V2-V3-V4=Another man, with a heart attack
+Imagine the next person in this room. He is 58 years old and has a crushing pain in his chest, and his monitor shows the same calm rhythm as hers. Most people with a heart attack are in normal rhythm. The sign is not in the rhythm. It is in the piece between the QRS and the T wave, the ST segment, and it shows only in the leads that look at the injured wall.
+how: Record all 12 leads within 10 minutes after the person arrives ; Compare with an older EKG if there is one ; Repeat it when the pain changes or stays ; Take blood for troponin ; Keep a defibrillator close, because the injured muscle can start to fibrillate
+num: Within 10 minutes | the time in which the guideline wants the 12 leads recorded and read | The muscle dies from minute to minute while the artery is closed. Everything else waits for this sheet of paper | acs25
+num: 8 of 100 | heart attacks in which the first EKG was completely normal | It was 30,759 of 391,208 people. A normal EKG lowers the suspicion, but it does not end it | normalekg01
+num: 6 of 100 | of these people with a normal first EKG died in the hospital | That is less than with a clear EKG, where it was 12 of 100, but far too many to send somebody home | normalekg01
+err: Reading the ST segment from the monitor | The monitor filters the line to keep it calm, and this can push the ST segment up or down. It also shows only one or two of the walls | Record 12 leads for every question about the blood supply
+? A 58-year-old man has a crushing pain in his chest, and his monitor shows normal sinus rhythm. What do you know now? | The limits of one strip | x:leads/antstemi-V2-V3-V4
++ Only that his rhythm is normal, so you record 12 leads at once || Right. The rhythm says nothing about the blood supply. The 12 leads look at the heart from twelve sides, and one of them may face the injured wall.
+- That his heart muscle gets enough blood, so you can take your time || Most people with a heart attack have a normal rhythm at first. The muscle can be dying while the sinus node works as always.
+- That the pain comes from the stomach or from the wall of the chest || Both are possible, but the rhythm does not speak for them. You look for the dangerous reason first and for the harmless one last.
+- That a heart attack is ruled out as long as this rhythm stays || The rhythm can stay normal through a whole heart attack. In 8 of 100 even the first 12 leads were normal [normalekg01].
+
+## Normal rhythm and no pulse | g2;x:ekg/pea-pulse=A strip without a pulse
+It sounds impossible, but the electricity can run while the heart does not pump. The strip looks like hers, and the person lies on the floor and does not breathe. The name for this is pulseless electrical activity, PEA for short.
+- <b>Nothing to pump:</b> after a massive bleeding the ventricles are empty.
+- <b>No room to fill:</b> blood or fluid around the heart, or air under pressure in the chest, squeezes it.
+- <b>No way through:</b> a large clot blocks the arteries of the lungs.
+- <b>No strength:</b> low oxygen, acid blood, too much potassium or a poison has paralyzed the muscle.
+why: The cell needs two steps. First sodium rushes in and it fires. Then calcium comes and it squeezes. In PEA the first step still works. The second one fails, or it moves no blood.
+warn: When somebody does not answer and does not breathe normally, do not look at the monitor for comfort. Feel for a pulse for at most 10 seconds and start pressing on the chest if you are not sure. The lesson <a href="case.html?case=skill-arrest" target="_blank" rel="noopener">Running a cardiac arrest</a> shows how.
+? You find a man on the floor. He does not answer and does not breathe. The monitor shows a rhythm that looks exactly like hers, at 70 a minute. You feel no pulse. What do you do? | Electricity without a pulse | x:ekg/pea-pulse
++ Start chest compressions and look for the reason || Right. The strip shows only that the cells still fire. Without a pulse no blood moves, and his brain has minutes. The reasons can often be treated: bleeding, air, fluid, a clot, low oxygen.
+- Wait and measure the pressure, because the rhythm is normal || Every minute without blood flow costs brain cells. The pressure would be zero, as your fingers have already told you.
+- Give a shock of 200 J, because he is in cardiac arrest || A shock ends a rhythm without order. His is orderly, so a shock would only stop the last thing that still works.
+- Change the electrodes, because a normal strip has a normal pulse || The strip comes from the electricity and not from the pulse. The two can go separate ways, and this is just such a moment.
+
+## Say it in one sentence | x:ekg/nsr-meas;g6
+Whoever reads your note was not in the room. Write down numbers and not only the word normal: "Sinus rhythm at 75, regular, one P wave before every QRS, PR 0.16, QRS 0.09, QTc 410 milliseconds, no change of the ST segments."
+- <b>Why the numbers:</b> next year somebody can compare. A PR interval of 0.19 looks normal, but it is a change when it was 0.14 before.
+- <b>Why the QTc:</b> the QT interval shows how long the ventricles need until they are awake again. It gets shorter when the heart is fast, so it is corrected for the rate, and the c stands for corrected. Many medicines make it longer. If you know how it was before, you notice this in time.
+num: 0.36 to 0.45 s | the corrected QT of 96 out of 100 healthy people | Hers is 0.41 s. Above 0.50 s the danger of a fast, twisting rhythm of the ventricles (torsades) grows | rates07 va17
+tip: Look at your own next EKG, or at that of a friend, in the same way. After twenty normal strips you will notice a strange one before you know what is wrong with it.
+
+=== sbrady | heart:vasovagal | 40
 sign: Everything is normal except the rate, which is under 60
 goal: Read a slow normal rhythm, find out why it is slow, and know when it needs treatment.
-feel: A 19-year-old woman fainted for about 20 seconds while blood was drawn for a new job. She felt hot and sick first, then went pale and sweaty. Lying flat she is awake again. Her pulse is slow and even.
-mech: The SA node has its own clock, and the vagus nerve slows it: the gap from P to P gets longer ; The wave still takes the normal way, so P wave, PR and QRS stay normal ; The added time is rest: the flat line between the T wave and the next P wave grows ; In a faint the vagus nerve slows the heart and the blood vessels open at the same moment, so the pressure falls for two reasons
-pulse: Each beat has more time to fill and pumps more. A healthy heart keeps its output up this way even at 45 a minute. When the stroke volume cannot rise, or the vessels are wide open as in a faint, the pressure falls.
-look: Ask what the person feels while the heart is slow: fainting, dizziness, chest pain, breathlessness, confusion ; Read the medicine list: beta blockers, diltiazem, verapamil, digoxin, amiodarone, clonidine, donepezil ; Record 12 leads and look for an inferior heart attack ; Think of low oxygen first in a child or an unresponsive adult ; Check potassium, thyroid and body temperature when nothing else explains it ; A slow heart with a high blood pressure and a sleepy patient means high pressure in the skull ; Slow only at night: ask about snoring and sleep apnea
-plan: Treat the patient and not the number. A trained or sleeping person at 45 needs nothing. This patient needs to lie flat.
-do: Lay the patient flat and raise the legs when the cause is a faint ; Ask one question: does the slow rate cause low pressure, confusion, shock, chest pain or heart failure? ; If yes, give atropine 1 mg into a vein, with a monitor on and oxygen if it is low ; Repeat atropine every 3 to 5 minutes, up to 3 mg in all ; If that fails, pace through the skin, or start dopamine or epinephrine as a drip ; Treat the cause and stop the drug that slows the node
-num: Atropine 1 mg, at most 3 mg in all ; Dopamine 5 to 20 mcg/kg/min ; Epinephrine 2 to 10 mcg/min ; The 2018 guideline calls a sinus rate under 50 bradycardia
-err: Treating the number in a person who feels well ; Giving less than 0.5 mg of atropine, which can slow the heart even more ; Trusting atropine after a heart transplant: the vagus nerve was cut, and block can follow
-src: brady ; als ; sp 29630253 Sinus Bradycardia
-tx: g5;g5p
+first: the person before the number. After a faint: lie flat, legs up. If a slow heart starves an organ: atropine 1 mg into a vein, with the pacing pads already on
+slip: treating the number in a person who feels well. No rate needs treatment by itself
+feel: Three electrodes are on her chest, and this line runs across the screen. Look at one beat first. Everything is there: a P wave, a thin QRS, a T wave. Then look at the space between the beats. Seven large boxes lie between two spikes, and in most people it is three to five. So only one thing is unusual here. The next pages show how harmless it can be, and how serious.
+mech: The brake of the vagus nerve holds the sinus node back, so the next beat starts later. After that the wave takes its normal way
+# start
+@patient
+# strip
+## Is this too slow? | x:ekg/sbrady-crr=Her strip;x:ekg/nsr-crr=A rate of 75
+The word bradycardia only means slow heart. Whether it is too slow for this person, the number cannot tell you.
+num: Under 60, or under 50 | where different books begin to speak of bradycardia | Many healthy people have 50 to 60 at rest. That is why the US guideline has moved the limit down to 50 | brady18
+num: 2 of 100 | healthy people whose rate at rest is below 48 | In a group picture of 100 people two are as slow as this, and nothing is wrong with them | rates07
+num: 38 of 100 | endurance athletes whose pulse falls to 40 or lower | 465 of them were followed for five and a half years, and the slow heart did them no harm | athlete26
+Her pulse of 38 is another matter. Seconds before, her blood pressure had fallen, and a heart answers this with speed. A slow heart in a moment that asks for a fast one tells you that something is holding it back.
+tip: So ask two questions and not one. How slow is the heart? And what should it be doing right now?
 # heart
-? The rate falls from 80 to 45. Which part of the beat becomes much longer? | Time in one beat | x:ekg/sbrady-crr
-+ The rest between the T wave and the next P wave || Right. The added time is resting and filling time.
-- The QRS, because the ventricles are activated more slowly || The wiring of the ventricles is as fast as before.
-- The P wave, because the atria are crossed more slowly || The wave crosses the atria at the same speed.
-- The PR interval, because the AV node waits for the next beat || The wait in the AV node hardly changes. It belongs to the beat, not to the pause.
+@after 4
+? The rate falls from 80 to 45. Which part of the beat becomes much longer? | Time in one beat | x:ekg/sbrady-step4
++ The rest between the T wave and the next P wave || Right. The next beat starts later, and all the added time goes into this flat line. It is resting time, and the ventricles use it to fill.
+- The QRS, because the ventricles are now activated more slowly || The wiring of the ventricles is as fast as before. Compare the spikes in both strips: they are equally thin.
+- The P wave, because the wave now crosses the atria more slowly || The wave crosses the atria at the same speed. The bump is as wide as it was at 80.
+- The PR interval, because the AV node waits for the next beat || The AV node does not know when the next beat will come. It holds each wave for about the same short time.
+@after 5
+? A runner has 42 beats a minute at rest instead of 75 and feels well. How does her body still get enough blood? | Rate and filling | x:ekg/sbrady-step5
++ Each beat pumps more, because the ventricles have longer to fill || Right. More blood flows in during the long rest, the walls are stretched more, and stretched muscle squeezes harder. Fewer beats with more in each bring the same amount.
+- Her heart squeezes twice in each beat, and the EKG shows only one of them || Every squeeze needs its own electrical wave, and the EKG would show it. One QRS means one squeeze.
+- Her body needs only half of the blood that other people need at rest || At rest her organs need as much as those of other people of her size. The heart has to deliver it in fewer beats.
+- Her blood vessels become narrow, which pushes the blood through faster || Narrow vessels let less blood through, not more. Then her skin would be pale and cold, and she would not feel well.
+@after 6
+? Why does the blood pressure fall so far in a simple faint? | Two orders at the same moment | x:ekg/sbrady-step6
++ The heart is braked, and the vessels open wide at the same time || Right. Less blood goes in, and the pipes become wider. Each of the two would be bearable for a healthy person. Together they empty the brain within seconds.
+- The heart muscle has become weak and cannot squeeze any more || The muscle is healthy. As soon as the order of the nerve ends, it pumps like before.
+- The body has lost blood through the needle in the arm || A few tubes hold less than a tenth of a liter. A healthy person does not notice such a loss.
+- The lungs take up too little oxygen, and this lets the pressure fall || Her oxygen was 98%. The brain runs short because the blood does not arrive, not because the blood is badly loaded.
 # patient
-? A 28-year-old marathon runner has a pulse of 44 at a check-up. She feels well, and the P waves, PR and QRS are normal. What do you do? | Treat or leave | g4
-+ Nothing, because this is normal in a trained person || Right. Training raises the vagal tone. No rate on its own needs treatment.
-- Give atropine 1 mg into a vein to bring the rate up || Atropine is for a slow rate that is harming the patient now.
-- Send her to have a pacemaker placed this month || No low number calls for a pacemaker. The symptoms have to come from the slow rate.
-- Tell her to stop running until the rate is over 60 || Running is good for her heart, and it does not cause a dangerous rhythm.
-? A patient with a heart transplant is gray and confused with a rate of 34. Which treatment fails here? | Choosing the drug | g5
-+ Atropine, because it only takes away the brake of the vagus nerve || Right. That nerve was cut in the operation. Use pacing, epinephrine or isoproterenol.
-- Pacing through the skin, because the new heart cannot be paced || It can. The muscle answers to current like any other heart.
-- Epinephrine as a drip, because the nerves were cut || It works on the muscle itself, from the blood.
-- Oxygen, because the lungs still belong to the patient || Oxygen helps when it is low, whatever heart is beating.
+## What to ask after a faint, and why | g0;g1
+The story tells you more than any machine. Four questions separate a simple faint from the dangerous ones.
+table: Ask | What she says | What the answer means
+row: What were you doing? | The needle went in | Blood, pain, fear, heat or long standing point to a simple faint. A faint during sport or while lying down points to the heart
+row: What did you feel before? | Heat, sickness, the room faded | These signs come because the pressure needs some seconds to fall. When a rhythm stops the blood flow at once, there is no warning, or only a racing heart
+row: How were you afterward? | Clear at once | After a seizure most people are confused for many minutes
+row: Has anybody in your family died suddenly at a young age? | No | Some dangerous rhythms are inherited
+num: 38 of 42 | healthy people whose arms and legs jerked while they were unconscious | In a study volunteers were made to faint in front of cameras. So the few jerks of her arms do not mean epilepsy. A brain without blood does this | jerks94
+num: 94 of 100 | people in whom the story alone told a faint from a seizure | No test was needed for it. Ask the person, and also somebody who saw it | faintseize02
+warn: Some faints need a heart specialist before the person goes home: during sport, while lying down, without any warning, after a racing heart, in somebody with a heart disease, or when a parent, brother or sister died suddenly before the age of 50 [faint17].
+? A 62-year-old man faints while he climbs the stairs. He felt nothing before, and he was clear again after a few seconds. What do you think of first? | The dangerous faint | g1
++ A problem of the heart, until an EKG and an ultrasound show otherwise || Right. Effort and no warning are the two signs that point to the heart: a dangerous rhythm, or a narrow valve that lets too little blood through. He stays on a monitor until this is clear.
+- A simple faint, because he was clear again after a few seconds || Every short stop of the blood flow ends like this, also a dangerous one. What counts is how it began, and it began with effort and without warning.
+- A seizure, because he cannot remember a warning before he fell || After a seizure he would have been confused for many minutes. He was clear within seconds.
+- Low blood sugar, because climbing stairs uses up the sugar || Low sugar comes slowly, with sweating, shaking and hunger, and it does not end by itself within seconds.
 
-=== stach | heart:hypovol | 20
-sign: A normal P wave before every QRS, at over 100 a minute
-goal: Tell a fast normal rhythm from an abnormal one, and find what is driving it.
-feel: A 27-year-old woman was the driver in a car that rolled over. Her belly and her left shoulder hurt. She is pale, her skin is cool, and her pulse is fast and thin.
-mech: Nerves and adrenaline push the SA node to its firing point sooner: the gap from P to P shrinks ; The wave starts in the right place, so the P wave points up in lead II and stands before each QRS ; The AV node also gets faster, so the PR is a little shorter ; Resting time is cut most of all, and at high rates the P wave slides onto the T wave before it
-pulse: Output is stroke volume times rate. When bleeding makes the stroke volume small, the rate keeps the output up. That works until the heart has no time left to fill.
-look: Bleeding and fluid loss first: skin, belly, stool, a recent operation ; Fever, infection, pain, fear, a full bladder ; Low oxygen, a clot in the lung, a collapsed lung, fluid around the heart ; Anemia, an overactive thyroid, pregnancy ; Drugs: albuterol, epinephrine, cocaine, amphetamine, a lot of caffeine ; Withdrawal: alcohol, opioids, or a beta blocker that was stopped suddenly
-plan: The fast rate is the body's answer and not the disease. Treat what drives it. In this patient that is blood loss.
-do: Look for the cause from head to toe, bleeding first ; Stop the bleeding and replace blood with blood ; Treat pain, fever, fear and low oxygen ; Watch the trend: the rate comes down by itself when the cause is treated ; Record 12 leads if the rate does not fit the story, and look for a hidden flutter wave
-num: The fastest sinus rate is about 220 minus the age ; A loss of 15 to 30% of the blood raises the rate while the pressure can still be normal ; Each 1 °C (1.8 °F) of fever adds about 10 beats a minute
-err: Slowing the rate with a drug while the output depends on it ; Shocking it: the SA node starts again at the same rate ; Calling a steady 150 sinus tachycardia without looking for flutter waves
-src: svt ; als ; sp 31985921 Sinus Tachycardia
-tx: g8;g8p
+## Lay her flat and lift her legs | x:ekg/sbrady-step6=What happened in her;g5p
+This is the whole treatment of a simple faint, and it works within seconds.
+how: Lay her flat at once, on the floor if there is no bed ; Lift her legs higher than her heart ; Open tight clothes ; Stay with her and feel her pulse ; Measure the pressure again after two minutes ; Let her sit up slowly, first with the legs hanging down, and give her something to drink
+why: In a person who sits, the blood has to climb from the heart up to the brain, and her pressure is too weak for this climb. When she lies flat, the brain is as high as the heart, and nothing has to climb. With the legs up, the blood that has pooled in the wide leg veins runs back. The ventricles fill, every beat brings more, the pressure rises, and the brainstem takes its foot off the brake.
+num: About 7 seconds | without blood flow until a person is unconscious | This is why a faint comes so fast. It is also why lying flat helps so fast | syncope09
+err: Holding her upright in the chair, or sitting her up as soon as her eyes open | The blood stays in her legs, the brain still gets none, and the faint goes on or comes back | Let her slide down to the floor. She sits up when her color, her pulse and her pressure are back
+err: Reaching for atropine first because the monitor shows 38 | The brake lets go by itself when she lies flat. The drug would arrive when it is no longer needed, and her heart would race for an hour | Flat first. Atropine is for a slow heart that stays slow while the person is still gray or not awake
+
+## One EKG for everybody who faints | x:ekg/nsr-meas=Her EKG after the faint;x:leads/normal-II-V1-V2=Healthy leads
+A simple faint leaves no trace on the EKG. You record it to find the other reasons, because some of them kill with the next attack. The guideline asks for an EKG with 12 leads after every faint [faint17].
+table: Look at | What you could find | Why it matters
+row: The QT interval | It is very long | The muscle wakes up too late. A fast, twisting rhythm (torsades) can start
+row: The start of the QRS | A short PR and a slurred start (delta wave) | A second pathway joins the atria and the ventricles
+row: V1 and V2 | The ST segment looks like the fin of a shark | An inherited fault of the sodium gates (Brugada syndrome)
+row: P waves without a QRS | The wiring fails | The next pause can be longer
+row: The height of the QRS | Very tall, with deep T waves | A thick heart muscle that blocks its own way out
+In her none of the five is there. Her corrected QT is 0.41 s.
+num: 3 of 1,631 | people with the lowest risk who had a serious problem within 30 days | The risk was worked out from the story, the pressure, the EKG and a blood test. With a clear trigger and a normal EKG she belongs to this group. In the highest group it was 40 of 78 | faintscore20
+
+## The same strip, and this time an emergency | g2;x:ekg/sbrady-pulse
+She is out of danger. The next patient with the same strip is not. An 82-year-old man who takes metoprolol is brought in. He is gray, his hands are cold, and he does not know where he is. His pulse is 34 and his pressure is 74/40.
+Ask one question: does an organ get too little blood because the heart is slow?
+- <b>The brain:</b> confused, or fainting.
+- <b>The heart itself:</b> pressure in the chest.
+- <b>The lungs:</b> short of breath, with water in the lungs.
+- <b>The whole body:</b> low pressure with cold, gray, wet skin.
+One yes is enough, and you treat at once.
+how: Give oxygen if it is low, and connect the monitor ; Place a line in a vein and record 12 leads without losing time ; Stick on the pacing pads now, before you need them ; Push atropine 1 mg ; Repeat it every 3 to 5 minutes, up to 3 mg in all ; Not enough: pace through the skin, or start a drip of dopamine or epinephrine ; Look for the reason all the while
+why: The messenger of the vagus nerve lies down in receptors on the cells of the node and says "slow down". Atropine takes these places, and the order no longer arrives. So it works well when the vagus nerve is the problem. It works poorly when the node is worn out, when a beta blocker holds it, or when the block lies further down.
+
+## Atropine and the next steps: numbers and mistakes | x:mol/m3r-2~atropine=Atropine at work;x:dev/pads
+num: 1 mg, up to 3 mg in all | atropine for an adult, every 3 to 5 minutes into a vein | After that all receptors are taken. More of it only makes the mouth dry and the head confused | als25
+num: 28, 20 and 50 of 100 | full, partial and no answer to atropine | This was counted in 131 people with a slow heart and signs of too little blood before they reached the hospital. Half did not respond, so the pads have to be on already | atropine99
+num: 5 to 20 mcg/kg a minute | dopamine as a drip | It excites the same receptors as epinephrine, so the node charges up faster | als25
+num: 2 to 10 mcg a minute | epinephrine as a drip | It works also where the vagus nerve is not the reason | als25
+num: 21 of 100 | slow hearts in an emergency room that came from a medicine | In 277 people it was a disease of the wiring in 49, a medicine in 21, a heart attack in 14 and the salts of the blood in 4 of 100. So read the list of medicines first | slowed07
+err: Giving atropine to somebody with a transplanted heart | The nerves were cut in the operation, so there is no order to block. In 5 of 25 such patients the wiring stopped or the heart stood still after it [atroptx04] | Pace, or give epinephrine or isoproterenol. They work on the muscle and the node directly
+err: Watching how atropine works while the person gets worse | Every second person does not respond to it | Start pacing at the same time. The lesson <a href="case.html?case=skill-tcp" target="_blank" rel="noopener">Pacing through the skin</a> shows each step
+? A patient with a transplanted heart is gray and confused, with a rate of 34. Which treatment will fail? | Choosing the drug | x:mol/m3r-2~atropine
++ Atropine, because it can only take away the brake of the vagus nerve || Right. This nerve was cut when the new heart was sewn in. Pacing, epinephrine and isoproterenol work without any nerve.
+- Pacing through the skin, because a new heart does not answer to current || The muscle of the new heart answers to current like any other muscle. This is the safest way in the first minutes.
+- Epinephrine as a drip, because it needs the nerves to reach the heart || It comes with the blood and lies down in the receptors of the heart cells. No nerve is needed for that.
+- Isoproterenol as a drip, because the new heart has no receptors for it || The receptors belong to the heart cells and came with the new heart.
+
+## Read the reason off the patient | g1;x:mol/b1ar-2~blocker=A beta blocker at work
+A slow sinus node is often only the messenger. Look for who sent it.
+table: What you see | What it points to | What helps
+row: Metoprolol, diltiazem, verapamil, digoxin or donepezil on the list | The medicine holds the node | Stop it. After an overdose there are antidotes: glucagon, calcium, insulin in high doses, or antibodies against digoxin
+row: Tall, pointed T waves | Too much potassium | Calcium into a vein, then bring the potassium down
+row: Pain in the chest, ST segments up in II, III and aVF | A heart attack of the lower wall. It irritates the vagus nerve | Open the artery. Atropine helps here more often than elsewhere
+row: High blood pressure, sleepy, one wide pupil | High pressure in the skull | Treat the brain. The slow pulse is an alarm and not the disease
+row: A cold body, slow thoughts, a puffy face | Too little thyroid hormone, or hours in the cold | Warm the person, give the hormone
+row: Slow only at night, loud snoring | Breathing that stops during sleep | A sleep test. No pacemaker is needed for this [brady18]
+? A 28-year-old marathon runner has a pulse of 44 at a check-up. She feels well, and her P waves, PR and QRS are normal. What do you do? | Treat or leave | x:ekg/sbrady-step5
++ Nothing, because this is normal in a person who trains so much || Right. No organ is short of blood, and nothing on the strip is wrong. She keeps her pulse, and you write down that it is normal for her.
+- Give atropine 1 mg into a vein and bring the rate up to 60 || Atropine is for a slow heart that is harming the person right now. It would give her a dry mouth and a racing heart for nothing.
+- Send her to have a pacemaker placed before the next race || No low number calls for a pacemaker. The complaints have to come from the slow heart, and she has none.
+- Tell her to stop running until her pulse is over 60 again || Her training is good for her heart. The slow pulse is the result of a strong heart and not the start of a disease.
+
+## How she can stop the next faint herself | g6;g6p
+It was not her fault, and her heart is healthy. The most useful thing you can give her now is knowledge.
+- <b>Know the warning.</b> Heat, sickness, a fading room: she has about half a minute left. Lying down now ends it.
+- <b>Tense the big muscles.</b> Cross the legs and squeeze them together, clench the fists, pull the arms apart. This presses blood out of the legs and arms back to the heart.
+- <b>Drink and eat before.</b> Today she had skipped breakfast. Full vessels do not run empty so easily.
+- <b>Say it.</b> Next time she tells them before the needle, and the blood is drawn while she lies down.
+num: 32 instead of 51 of 100 | people who fainted again within 14 months when they had learned to tense their muscles | It costs nothing and has no side effects. 223 people took part | tense06
+num: 10 of 100 | young women who faint or nearly faint when they give blood for the first time | Among young men it is 6 of 100. She is in good company | donors09
+num: No higher risk | what a simple faint means for the future | 7,814 people were followed for 17 years on average. After a simple faint heart disease and death were not more common than in others. After a faint that came from the heart the risk of dying was twice as high | faintlife02
+tip: She does not need a pacemaker, a scan of the brain or a recording of the brain waves. A clear story, a normal examination and a normal EKG are enough.
+
+=== stach | heart:hypovol | 45
+sign: A normal P wave before every QRS, at more than 100 a minute
+goal: Tell a fast normal rhythm from a short circuit, find out what is driving it, and treat that instead of the rate.
+first: look for the cause, bleeding first. The rate comes down by itself when the cause is treated
+slip: slowing a fast heart that is keeping the blood flowing. A beta blocker would take away what still works
+feel: She is connected to the monitor, and this line runs across the screen. The spikes stand close together and they are thin. Now look right in front of each spike. There is a small round bump, every time in the same place. That bump decides everything on this strip. It says that the normal pacemaker is leading. So the question is not what is wrong with this rhythm. The question is what is driving it.
+mech: Nerves and epinephrine drive the sinus node, so it charges up faster. The wave then takes its normal way
+# start
+@patient
+# strip
+## Does this rate fit a healthy sinus node? | x:ekg/stach-crr=Her strip;x:ekg/svt-crr=A short circuit
+Yes. Three things show it, and none of them needs more than your eyes.
+- <b>The P wave.</b> It stands in front of every QRS and points up in lead II, so the beat starts at the top of the right atrium.
+- <b>The rate moves.</b> On arrival it was 132. On this strip it is 128, and after the medicine for the pain it will be 120. A short circuit keeps one number.
+- <b>The rate is possible.</b> At the age of 27 a healthy node can reach about 189 beats a minute.
+sum: The highest rate of a healthy node | 208 minus 0.7 times 27 = 189 | 132 lies far below this limit. If the strip showed 200, it could not come from the sinus node
+num: 208 minus 0.7 times the age | the highest rate that a healthy person reaches at the end of a hard run | It comes from 351 studies with 18,712 people. The older rule, 220 minus the age, is too high for the young and too low for the old | maxrate01
+tip: With a fast rhythm always work out this number. It takes ten seconds, and it can show that a strip cannot be what the monitor calls it.
 # heart
-? What is lost first when the heart speeds up from 70 to 140? | Time in one beat | x:ekg/stach-beat
-+ Filling time, because the resting part of the beat shrinks the most || Right. The left coronary artery also fills in this part, so the heart gets less blood while it needs more.
-- The time the ventricles need to squeeze, which is cut by three quarters || The squeeze gets only a little shorter.
-- The delay in the AV node, so that atria and ventricles squeeze together || The delay gets shorter, but the order stays the same.
-- The time the wave needs to cross the ventricles, so the QRS gets narrow || The QRS was narrow before and stays the same.
+@after 2
+? Which two things make the sinus node charge up faster? | The gas pedal | x:ekg/stach-step2
++ The brake of the vagus nerve lets go, and epinephrine presses the gas pedal || Right. The brake comes off first, within a second. Then the other nerve and the epinephrine from the blood open the gates in the cells wider, and the charge climbs more steeply.
+- The ventricles call for the next beat, and the AV node passes the call upward || No call runs upward in a normal rhythm. The ventricles wait for the wave that comes from above.
+- The node becomes larger, so that more cells can fire at the same moment || It keeps its size. The same cells only need less time to reach their limit.
+- The P wave grows taller, and a taller wave crosses the atria in less time || The wave crosses the atria about as fast as before. What gets shorter is the time until the next one starts.
+@after 4
+? The heart speeds up from 70 to 140. What is lost first? | Time in one beat | x:ekg/stach-step4
++ The time to fill, because the rest between the beats shrinks the most || Right. And the left ventricle gets its own blood mostly during this rest. So it receives less just when it works more.
+- The time to squeeze, which becomes only a quarter of what it was || The squeeze gets only a little shorter. The muscle needs its time to push the blood out.
+- The wait in the AV node, so atria and ventricles squeeze together || The wait gets a little shorter, but the order stays: first the atria, then the ventricles.
+- The time to cross the ventricles, so that the QRS becomes thin || The QRS was thin before and stays the same. The wiring is not faster than usual.
 # patient
-? This patient has a rate of 132 and a pressure of 92/60 after the crash. Someone wants to give metoprolol for the fast rate. What would happen? | Treat the cause | g2
-+ The output would fall, because the rate is holding it up || Right. The heart is empty. Give it blood, and the rate comes down.
-- The heart would fill better and the pressure would rise || There is too little blood to fill it with. More time does not bring back the volume.
-- Nothing, because a beta blocker does not reach the SA node || It does, and that is the danger here.
-- The rhythm would change back to a normal one || It already is the normal rhythm, only fast.
-? Which finding speaks against sinus tachycardia? | Sinus or not | x:ekg/stach-meas
-+ The rate jumped from 82 to 176 within one beat || Right. The SA node speeds up over minutes. A jump means that a loop has started.
-- The rate drifts between 116 and 128 over ten minutes || Drifting is typical of the SA node.
-- A P wave that points up in lead II stands before each QRS || That is what a sinus beat looks like.
-- The PR interval is 0.13 s in every beat || Adrenaline makes the PR a little shorter. It is still normal.
+## The pulse is a question: look for the answer | g0;g7
+Go over her from head to toe and collect what fits together.
+table: What you find | Why it is there | What it tells you
+row: Pale, cold, wet skin | The vessels of the skin are closed to save blood for the brain and the heart | Too little blood is moving
+row: Color returns after 4 seconds | The small vessels of the finger fill slowly | The same
+row: Flat neck veins | No blood is waiting in front of the heart | The vessels are empty. Fluid around the heart or air in the chest would make them full
+row: Hard, tender belly with a bruise | Blood irritates the lining of the belly | This is where she is bleeding
+row: Pain in a healthy left shoulder | Blood under the diaphragm irritates a nerve that also serves the shoulder | The spleen or the left kidney is torn
+Then an ultrasound probe on her belly shows it within a minute: free fluid around the spleen. Her heart is small and squeezes empty with every beat.
+why: Every fast sinus rhythm has a sender. When several signs point to the same one, you have found it. When nothing fits, keep looking. The rhythm itself is never the answer.
+? Her pulse is 132 and her pressure is 82/60. Which finding shows that the vessels are empty, and not that something is blocking the heart? | Reading the neck | g0
++ The veins of her neck are flat, although she is lying on her back || Right. When the heart is blocked, by fluid around it or by air under pressure, blood piles up in front of it and the neck veins bulge. Flat veins mean that no blood is waiting.
+- Her pulse is fast, regular and stays above 100 for a long time || The pulse is fast in both. It only shows that the body is fighting for its pressure.
+- Her oxygen meter shows 97%, although her fingers are pale and cold || The meter tells how well the blood is loaded. It says nothing about how much of it there is, or what is in its way.
+- Her upper pressure has fallen to 82, although her heart beats fast || The pressure falls in both. It tells you that it is serious and not why.
 
-=== sarr | heart:normal | 16
-sign: The gaps grow and shrink smoothly with the breath, and all P waves look the same
-goal: Recognize the most common harmless irregular rhythm, so that nobody treats it.
-feel: The same healthy 34-year-old teacher takes slow, deep breaths during her check-up. Her pulse speeds up while she breathes in and slows down while she breathes out.
-mech: Breathing in, the brainstem holds the vagus nerve back, and the SA node speeds up ; Breathing out, the vagus nerve is active again, and the node slows down ; Every beat starts in the SA node, so every P wave and every PR interval is the same ; When she holds her breath, the gaps become even
-pulse: Only the time between beats changes. The strength of the pulse and the pressure move by a few mmHg, as they do with every breath.
-look: Watch the chest while you watch the strip: the gaps follow the breath ; Ask the person to hold the breath for 10 seconds: the rhythm becomes regular ; Check the P waves: one shape, pointing up in lead II ; If the change does not follow the breath, think of early beats, a wandering pacemaker or AF ; In a person with diabetes, no change at all with a deep breath can mean that the nerves of the heart are damaged
-plan: No treatment. Explain it, because the words irregular heartbeat worry people.
-do: Compare the rhythm with the breathing ; Say that it is normal, and write sinus arrhythmia in the report ; Stop there: a well person needs no drug and no more tests
-num: The longest and the shortest gap differ by more than 0.12 s ; It is strongest in children and young adults and fades with age
-err: Calling it AF because the gaps are uneven, without looking for P waves ; Sending a healthy child to a heart specialist for it
-src: sp 30725696 Sinus Arrhythmia ; sp 31747210 Electrocardiogram
-tx: g6;g6p
+## How much has she lost? | blood/mtp/0=Blood runs out;g3
+The body defends the pressure for a long time. It makes the heart faster and the vessels narrower, so the number on the cuff looks good while the blood runs out. When the pressure falls, the reserve is used up.
+sum: Pulse divided by the upper pressure (shock index) | 132 / 82 = 1.6 | In a healthy adult it is 0.5 to 0.7. From 1.4 on it stands for severe shock [shockindex23]
+num: 68 of 100 | people in need of a massive transfusion whom a high shock index pointed out | 35 studies with 670,728 injured people were put together. So it misses about one in three, and a good number does not rule it out | shockindex23
+num: 35 of 100 | injured people with a low pressure whose heart was NOT fast | Among 489 people. So the reverse does not work: a calm pulse does not prove that nobody is bleeding | trauma03
+num: 9 of 100 | bleeding patients who fit the textbook table of blood loss | This table joins pulse, pressure and liters lost into four classes. In 36,504 real patients it was right for fewer than one in ten | bloodloss13
+err: Waiting for the hemoglobin | She loses whole blood, cells and water together, so what is left has the same strength. Hers was 10.1, and she was in shock | Decide by skin, pulse, pressure, the shock index and the lactate. Hers was 4.8 mmol/L, a sign that the tissues work without oxygen
+err: Being calmed by a pressure of 110 in an injured person who is pale and restless | The vessels are squeezed tight to hold this number. It can break down within minutes | Look at the trend and at the skin, and ask what the pressure is usually
+
+## Stop the bleeding, and give blood for blood | g1@digestive:bluntspl=A torn spleen;blood/mtp/0=Blood runs out;blood/mtp/1=Blood that was thinned out
+Everything else wins only time. The spleen has to stop bleeding, in the operating room or with a catheter that closes the artery. Until then she gets back what she loses.
+how: Call the surgeons and start the massive transfusion plan ; Place two large lines ; Give red cells, plasma and platelets in equal parts, or whole blood, warmed ; Give tranexamic acid 1 g over 10 minutes, as early as possible, and another 1 g over the next 8 hours ; Give calcium with the first units ; Keep her warm ; Aim for an upper pressure of 80 to 90 until the bleeding has stopped
+why: Red cells carry oxygen, plasma brings the clotting proteins, and platelets close the hole. If you give only one of them, you thin out the others. Calcium is the glue between them. Donor blood contains citrate, which binds calcium, so every bag takes some away.
+num: 9 instead of 15 of 100 | people who bled to death within a day when plasma, platelets and red cells were given one to one to one | With half as much plasma and platelets it was 15 of 100. After 30 days the difference in all deaths was too small to be sure of. 680 people took part | proppr15
+num: 5.3 instead of 7.7 of 100 | deaths from bleeding when tranexamic acid was given in the first hour | It keeps the clot from being dissolved. Between hour 1 and 3 it still helped (4.8 instead of 6.1). After 3 hours it did harm (4.4 instead of 3.1). For her about one hour has passed | crash11
+num: 80 to 90 mmHg | the upper pressure to aim for until the bleeding is stopped | A higher pressure pushes the fresh clot out of the wound. In trials with a lower goal fewer people died. This does not hold with a head injury: a swollen brain needs more pressure | bleed23 lowbp18
+err: Pouring in liters of saline because the pressure is low | Saline carries no oxygen and no clotting proteins. It thins the blood, cools the body and makes the blood acid, and all three let her bleed more | Blood products early. The European guideline limits saline to 1 to 1.5 liters [bleed23]
+err: Starting norepinephrine instead of blood | The vessels are already closed as far as they can. The number rises, and the flow falls | Fill the vessels first. A pressor is only a bridge for minutes when she is about to die
+tip: How to get blood in fast is shown in the lesson <a href="case.html?case=skill-io" target="_blank" rel="noopener">Needle in the bone and fast blood</a>.
+
+## Why nobody should slow this heart | x:ekg/stach-step6=In the heart;x:mol/b1ar-2~blocker=A beta blocker at work
+Somebody in the room sees 132 on the monitor and wants to give metoprolol. Do the sum for them.
+sum: Blood that moves in a minute | 40 mL in each beat x 132 beats = 5.3 liters | At a rate of 70 it would be 2.8 liters, about half of what a resting body needs
+The blood that is missing makes each beat small. She can only make up for it with more beats.
+num: 5.0 instead of 3.9 of 100 | people who went into shock after an early beta blocker into the vein | They had a heart attack, and 45,852 took part. The more a heart depended on its speed, the more harm was done | commit05
+err: Giving a shock because the heart is fast | A shock breaks a wave that runs in a circle. Here there is no circle. The sinus node starts again after a moment, at the same speed, because the reason is still there | Look for the P waves first. A healthy node is never shocked
+? Her pulse is 132 and her pressure is 82/60. Somebody wants to give metoprolol for the fast heart. What would happen? | Treat the cause | x:ekg/stach-step6
++ Less blood would move, because the many beats make up for the small ones || Right. Each beat is small because the heart is nearly empty. Take away the speed, and the brain and the heart itself run dry. Blood brings the rate down.
+- Her heart would have more time to fill, and the pressure would rise || There is not enough blood in her veins to fill it with. Longer waiting does not bring back what has run into the belly.
+- Nothing, because a beta blocker does not reach a healthy sinus node || It reaches it very well. The receptors for epinephrine sit right on its cells, and that is the danger.
+- The rhythm would jump back to normal like after the end of a short circuit || This is the normal rhythm. There is nothing to jump back from, it only slows down or speeds up.
+
+## Now the pulse is your gauge | g8;g9
+The best thing about this rhythm is that it answers you. Write down the rate every five minutes together with the pressure and the color of her skin.
+table: What the pulse does | What it means | What you do
+row: It falls from 132 to 105, and her hands get warm | The blood arrives and stays | Go on, and check calcium and clotting
+row: It falls and climbs again | She is still bleeding | She needs the operating room now
+row: It stays at 130 although the pressure is good | Pain, cold, fear, fever, or a second injury | Look again from head to toe
+row: It suddenly drops to 45 | The heart is running empty, just before it stops | Blood at once, and hands ready for chest compressions
+why: The rate is a result and not a goal. When the reason is gone, the brainstem takes the foot off the gas pedal by itself, within minutes.
+? Twenty minutes later you compare. Which change shows that the sinus node is NOT leading any more? | Sinus or not | x:ekg/stach-crr
++ The rate jumped from 118 to 176 from one beat to the next || Right. A sinus node drifts like a dimmer. A jump within one beat means that a short circuit has switched on, and that is another disease with another treatment.
+- The rate wandered between 112 and 124 while she was being moved || Moving hurts, and pain presses the gas pedal. A rate that wanders with what happens is typical of the sinus node.
+- The P waves still point up in lead II and stand before every QRS || That is just what a beat from the sinus node looks like. It speaks for it and not against it.
+- The PR interval became a little shorter, from 0.15 s to 0.13 s || The gas pedal also speeds up the AV node. Both values are normal, and the change fits a fast sinus rhythm.
+
+## The same strip in other people | g1;x:ekg/stach-step7=Who is pressing the pedal?
+Next week the strip will look exactly the same, and the reason will be another one. Learn the pairs.
+table: The clue | Think of | The first step
+row: Hot skin, chills, a cough or burning urine | Infection, perhaps sepsis | Cultures, antibiotics within the hour, fluid
+row: Short of breath with clear lungs, one thick leg | A blood clot in the lungs | A blood thinner if it is likely, then the scan
+row: Pale for weeks, black stool | Anemia from slow bleeding | Hemoglobin, then find the source
+row: Thin, warm, shaking hands, wide eyes | Too much thyroid hormone | Blood test (TSH). Here a beta blocker is right
+row: Shaking and sweating on the second hospital day | Alcohol withdrawal | A benzodiazepine
+row: A child or adult with a full bladder, pain or fear | Just that | Help with it, and watch the rate fall
+num: 8.5 beats a minute | more for each 1 °C (1.8 °F) of fever | With 39.5 °C (103.1 °F) you expect about 20 beats more than usual. If there are 60 more, look for a second reason | fever86
+
+=== sarr | heart:normal | 25
+sign: The gaps grow and shrink softly with the breath, and all P waves look the same
+goal: Recognize the most common harmless uneven rhythm, prove it at the bedside, and explain it so that nobody is afraid.
+first: watch the chest while you watch the strip. If the gaps follow the breath and all P waves look alike, explain it and stop there
+slip: calling it atrial fibrillation because the gaps are uneven. Look for the P waves first
+feel: You asked her to take slow, deep breaths while the strip is running, and now the beats are uneven. On a monitor this can look alarming, and some machines print "irregular rhythm" above it. Do not trust the word. Look at the spaces from left to right. They do not jump. They become a little shorter each time, then a little longer each time, as if somebody were turning a dimmer up and down.
+mech: The breath takes the brake of the vagus nerve off and puts it on again, so the sinus node speeds up and slows down
+# start
+@patient
+# strip
+## Uneven, but not by chance | x:ekg/sarr-crr=Her strip;x:ekg/af-crr=Atrial fibrillation
+There are three kinds of uneven rhythms. Before you give a rhythm a name, decide which kind it is.
+table: The kind | What you see | An example
+row: Soft waves | Every gap differs a little from the one before | This rhythm, which follows the breath
+row: Even, with exceptions | One beat comes too early, or one is missing, and the rest is regular | Early beats, a pause, a blocked beat
+row: No order at all | No gap helps you to guess the next one | Atrial fibrillation
+why: The kind tells you where to look. Soft waves come from the nerves of the sinus node. Exceptions come from one spot or one block. No order at all means that the atria quiver.
+num: More than 0.12 s | the difference between the longest and the shortest gap from which on it has a name | It is three small boxes. In her the gaps run from 0.69 to 1.03 s, a difference of 0.34 s | sinarr22
 # heart
-? You ask her to hold her breath. What do you see on the strip? | Breath and rhythm | x:ekg/sarr-crr
-+ The gaps between the beats become even || Right. Without the change of the breath, the vagal tone stays the same.
-- The heart stops until she breathes again || The SA node does not need the breath. It only listens to the vagus nerve.
-- The P waves turn upside down || They would only turn if the beat started somewhere else.
-- The QRS complexes become wide || The way through the ventricles has not changed.
+@after 3
+? You ask her to hold her breath for ten seconds. What do you see on the strip? | Breath and rhythm | x:ekg/sarr-step3
++ The gaps between the beats become even || Right. Without the change of the breath the brake stays as it is, and the sinus node keeps one pace. This is the proof at the bedside, and it needs no machine.
+- The heart stops until she breathes again || The sinus node fires by itself. The breath only changes its pace, it does not give the order.
+- The P waves turn and point down || They would only turn if the beats started in another place. Holding the breath does not move the start.
+- The QRS complexes become wide || The way through the ventricles has nothing to do with the breath. The spikes stay thin.
 # patient
-? A 9-year-old boy has an uneven pulse at a sports check-up. The P waves are all alike, and the gaps are longer when he breathes out. What do you tell his parents? | Explain it | g5
-+ This is normal at his age, and he can play || Right. It is a sign of a healthy nerve supply, and it needs no more tests.
-- He has atrial fibrillation and needs a blood thinner || In AF there are no P waves, and the gaps do not follow the breath.
-- He should not play until a heart specialist has seen him || A specialist is for an uneven pulse that does not follow the breath.
-- He needs a small dose of a beta blocker for the irregular beat || A beta blocker does not make the gaps even, and it would make him tired.
+## Prove it in one minute | g5;x:ekg/sarr-crr
+how: Watch her chest and the strip at the same time, and see whether the gaps follow ; Compare the P waves of five beats: one shape, pointing up in lead II ; Measure the longest and the shortest gap ; Ask her to hold her breath for about ten seconds: the gaps become even ; Let her get up and walk on the spot: the rate rises, and the rhythm becomes even
+why: Walking takes the brake off completely, and then there is nothing left that the breath could change. A sick rhythm behaves the other way round. Many early beats become more frequent with effort, and atrial fibrillation stays uneven.
+num: 52 of 100 | young athletes with this rhythm on a normal EKG | Among people of the same age who do not train it was 9 of 100. So in a well trained person you should expect it | athlete99
+num: Every second student | had two neighboring gaps of which one was at least twice as long as the other | 50 healthy medical students wore a recorder for 24 hours. A healthy heart is far less even than most people think | students77
+? The gaps do not change with the breath, and between them you see P waves of three different shapes. What does this mean? | When the sign does not fit | x:ekg/wap-near
++ Some of the beats start in other places of the atria || Right. Each shape of a P wave belongs to one starting place. When the shape changes, the start has moved. It is often harmless too, but it is not this rhythm.
+- The breath is too shallow, so ask for deeper breaths || Deeper breaths change the length of the gaps. They cannot give the P waves a new shape.
+- The electrodes are loose and draw a new P wave each time || A loose electrode also shakes the flat line and the QRS. When everything else is clean, the P waves are real.
+- The sinus node fires with a different strength in each beat || The node is far too small to be seen on the EKG. The P wave comes from the muscle of the atria, and its shape shows the direction of the wave.
 
-=== spause | heart:carsinus | 20
-sign: A flat pause with no P wave, and not a multiple of the normal gap
-goal: Measure a pause, say where it comes from, and know when it needs a pacemaker.
-feel: A 74-year-old man, a retired tailor, has fainted three times in five months: twice while shaving the right side of his neck and once while turning his head to park. There was no warning, and he was clear again at once.
-mech: The SA node stops: no P wave, no QRS, no T wave ; Backups lower down should step in, the AV junction at 40 to 60 and the ventricle at 20 to 40, but they are slow to wake ; The node starts again when it likes, so the pause does not fit the old rhythm ; In this patient a touch on the neck does it: the pressure sensor in the carotid artery calls the vagus nerve, and the vagus nerve stops the node
-pulse: Without a beat the blood runs off into the tissues, and the pressure falls with every second. After about 6 to 8 seconds without flow to the brain a person faints.
-look: Ask what the person was doing: shaving, turning the head, a tight collar, coughing, straining, seeing blood ; Read the medicine list: beta blocker, diltiazem, verapamil, digoxin, clonidine, donepezil ; Ask about snoring when the pauses come at night: sleep apnea ; Faints that are rare need a monitor for weeks: the pause has to be recorded together with the symptom ; Carotid sinus massage with the monitor running can prove this patient's problem, but not after a stroke, a TIA or a heart attack in the last 3 months, and not with a bruit over the artery
-plan: A pause without symptoms is no reason for a pacemaker, however long it is. A pause that explains a faint is.
-do: Take away the trigger and lay the patient flat ; Stop or lower the drugs that slow the node ; Ask what the patient felt during the pause ; Long or repeated pauses with a low pressure: atropine 1 mg, pads on, ready to pace ; Symptoms from the pauses and no cause you can remove: a permanent pacemaker
-num: A sinus pause is over 3 seconds ; Fainting starts after about 6 to 8 seconds without flow to the brain ; Carotid sinus syndrome: a pause of 3 seconds or a fall of 50 mmHg, together with the same symptoms
-err: Placing a pacemaker for pauses during sleep that nobody noticed ; Missing an early P wave in the T wave before the pause, the most common cause of a pause ; Rubbing the carotid artery after a recent stroke
-src: brady ; syncope ; sp 31334973 Sinus Node Dysfunction
-tx: g9;g8
+## What you say and what you write | x:ekg/sarr-pulse
+"Your heartbeat follows your breath. When you breathe in, it goes a little faster, and when you breathe out, a little slower. This is healthy. The nerve between your brain and your heart works as it should."
+- <b>Explain the word.</b> On her report she will read "arrhythmia" and look it up at night. Tell her now that it only means "not even".
+- <b>Write it precisely:</b> "Sinus rhythm at 70 with sinus arrhythmia, normal finding."
+- <b>Then stop.</b> No medicine, no recorder, no ultrasound, no ban on sport.
+why: Every test after a normal finding costs time and money and brings fear. It can also bring a chance finding that nobody would ever have needed to know.
+err: Reading "irregular" on the printout and starting a blood thinner | The machine measures gaps and not reasons. In atrial fibrillation there are no P waves, and here there is one before every QRS. A blood thinner would bring her only the risk of bleeding | Look at the P waves in lead II yourself before you believe a printed line
+err: Keeping a healthy child out of sport because the pulse is uneven | In children this rhythm is the strongest of all. The child loses the sport and learns to be afraid for its heart | Let the child hold its breath and run on the spot. When the pulse becomes even, everything is fine
+? A 9-year-old boy has an uneven pulse at a check-up for sport. The P waves are all alike, and the gaps are longer when he breathes out. What do you tell his parents? | Explain it | x:ekg/sarr-pulse
++ This is normal at his age, and he can play || Right. It shows that the nerves of his heart work. No test and no visit to a heart specialist is needed for it.
+- He has atrial fibrillation and needs a blood thinner || In atrial fibrillation there are no P waves, and the gaps do not care about the breath. In a healthy child it is very rare.
+- He should not play until a heart specialist has seen him || A specialist is for an uneven pulse that does not follow the breath, for faints, or for a murmur.
+- He needs a small dose of a beta blocker for the uneven beat || It does not make the gaps even. It would make him tired and slow, without any gain.
+
+## When a heart does NOT follow the breath | x:ekg/sarr-step6=It fades with age;g3
+Now you know what is normal, and you can turn it around. A rhythm like a machine is expected in an old person. In a younger one it deserves a thought.
+table: Who | Why the change is missing | What you do
+row: Somebody with diabetes for many years | High sugar has damaged the vagus nerve | A test with deep breathing. Take care with anesthesia: the pressure can fall suddenly
+row: Somebody with fever, pain or bleeding | The brake is off and the gas pedal is down | Look for the reason
+row: A person with a transplanted heart | The nerves were cut | Normal for this heart
+row: An unborn or newborn child | Low oxygen can take the change away | An alarm sign: get help at once
+num: 40 of 100 | people with diabetes whose heart answered too little in tests with breathing and standing up | 543 people did all five tests. The heart rate changes earlier than the blood pressure, so the breath finds the damage first | nervetest85
+num: 3.45 times | the risk of death of people with diabetes whose heart no longer answers | The rigid heartbeat does not kill. It shows that nerves and vessels in the whole body are damaged | rigid03
+
+=== spause | heart:carsinus | 40
+sign: A flat pause with no P wave in it, and its length does not fit the normal gap
+goal: Measure a pause, say where it comes from, prove that it causes the faints, and know when a pacemaker helps.
+first: take away the trigger and lay the person flat. If the pauses go on: atropine 1 mg, with the pacing pads already on
+slip: placing a pacemaker because of a number. A pause counts when it brings back the same complaints
+feel: While his neck is being pressed, this line runs across the screen. The first beats are calm and normal. Then the line goes flat. Count with your finger on the table: one, two, three, and a little more. After that a P wave comes, a QRS, a T wave, and everything goes on as if nothing had been. The important question is not how long it was. It is what is missing in the pause.
+mech: The sinus node stops firing for a while, so neither the atria nor the ventricles get a wave
+# start
+@patient
+# strip
+## Measure the pause with calipers | x:ekg/spause-odd-crr=The pause;x:ekg/saexit-odd-crr=Another kind of pause
+The length of a pause is a clue. Set the calipers on two normal beats and then walk with the same distance through the pause.
+sum: The pause divided by the normal gap | 3.5 s / 0.79 s = 4.4 | Not a whole number. The sinus node did not keep its time. It stopped and started again whenever it was ready
+If the result were exactly 2 or 3, the node would have fired on time, and only its way out would have been closed. That is another rhythm.
+num: More than 3 s | the length from which on the guideline speaks of a sinus pause | It is a word and not a limit for treatment | brady18
+num: 3 of 1,000 | healthy people who had a pause of more than 3 seconds in 24 hours | 1,273 people wore a recorder. So a long pause during the day is rare, and worth a question | holter16
+tip: Machines often do not mark a pause, or they call it "lost signal". Print the strip and measure it yourself.
 # heart
-? No P wave is seen during the pause. What does that rule out? | Where the pause comes from | x:ekg/spause-odd-lad
-+ A block in the AV node || Right. In AV block the atria keep beating, so P waves would march through the pause.
-- A diseased SA node || A silent atrium points straight at the SA node.
-- A strong pull of the vagus nerve || The vagus nerve can silence the node for many seconds.
-- A drug that slows the heart || Beta blockers, diltiazem and digoxin all slow the SA node.
+@after 1
+? No P wave can be seen during the pause. What does this rule out? | Where the pause comes from | x:ekg/spause-odd-lad
++ A block in the AV node or in the wiring below it || Right. In such a block the atria go on beating, and their P waves march through the pause. A silent atrium points to the sinus node.
+- A sinus node that is scarred and worn out by age || Such a node can stop for seconds, and then the atria are silent too. It fits this strip very well.
+- A strong pull of the vagus nerve on the sinus node || The vagus nerve can hold the sinus node down for many seconds. The line is flat then, just like here.
+- A medicine that slows the heart || Beta blockers, diltiazem and digoxin slow the sinus node itself. A pause without P waves can be their work.
+@after 3
+? His pause lasted 5.2 seconds, and he did not fall, because he was lying down. Why would he fall if he were standing? | Blood has to climb | x:ekg/spause-step3
++ Blood has to climb to the head of a standing person, and the falling pressure is too weak for that || Right. Lying down, the brain is as high as the heart and still gets some blood. This is why the test begins lying down, and why his faints ended when he lay on the floor.
+- In a standing person the heart stops for a longer time, because the legs need more blood || The order that stops the heart comes from the neck. The length of the pause does not depend on the legs.
+- A standing person uses up the oxygen in the blood faster than somebody who lies || The oxygen in the blood lasts longer than five seconds in both. What is missing is the flow.
+- A lying person breathes better, and this keeps the brain awake for longer || Breathing does not help while no blood moves. What helps is that the blood does not have to climb.
 # patient
-? A 58-year-old man has a pause of 4 seconds at 3 a.m. on a hospital monitor. He slept through it, and he snores loudly. What comes next? | A pause without symptoms | g7
-+ A test for sleep apnea, and no pacemaker || Right. The guideline advises against pacing for pauses in sleep without symptoms. Treating the apnea often ends them.
-- A permanent pacemaker before he goes home || No symptom belongs to this pause, so pacing would only bring risk.
-- Atropine at bedtime to prevent the next pause || It is not given for this, and it keeps the cause hidden.
-- Nothing at all, because pauses never matter || They matter when they cause symptoms, and they can be the sign of another disease.
+## What were you doing when it happened? | g0;g1
+This question found the answer in him: twice he was shaving the right side of his neck, once he was turning his head.
+table: What the person was doing | What it points to
+row: Shaving, turning the head, a tight collar | A too sensitive sensor in the carotid artery
+row: Coughing hard, straining on the toilet, swallowing | The same reflex, set off from another place
+row: Seeing blood, standing long in the heat | A simple faint. The heart becomes slow and the vessels open wide
+row: Sleeping, and somebody hears loud snoring | Breathing that stops during sleep
+row: Nothing at all | A worn out sinus node, or a block further down. Read the list of medicines
+why: Where the carotid artery divides, its wall holds a sensor for stretch. When the pressure is high, the wall is stretched, and the brainstem brakes the heart. In a stiff old artery this sensor answers far too strongly. The razor presses on the skin, the sensor reports a very high pressure, and the brainstem stops the heart. The heart obeys an order that is wrong.
+err: Calling it "just old age" because he has fallen three times | A fall without a warning is a faint until the opposite is shown. The next fall may break his hip | Ask him and a witness what happened in the ten seconds before. He may not remember that he was unconscious
 
-=== saexit | heart:sss | 16
-sign: A whole beat is missing, and the pause is exactly two normal gaps
-goal: Tell a blocked exit from a node that has stopped, by measuring one pause.
-feel: A 79-year-old man, a retired violinist, has had spells of light-headedness for months and fainted at a concert last week. Today his pulse simply leaves out a beat now and then.
-mech: The SA node fires on time, but its own signal is too small to show on the EKG ; One impulse does not get out into the atrium: no P wave and no QRS ; The clock in the node never stopped, so the next beat lands where it should ; In the other type the delay grows first, and the P to P gaps get shorter before the pause, like the R to R gaps in Wenckebach
-pulse: One beat is missing, so one pulse is missing. The next beat has filled for longer and is felt as a thump. A single gap rarely causes symptoms. Several in a row do.
-look: Measure: two normal gaps equal to one pause mean exit block, any other length means that the node paused ; The causes are those of every sick sinus node: age, drugs that slow it, an inferior heart attack, inflammation, heart surgery ; Check potassium, and digoxin if the patient takes it ; Look for the rest of the picture: slow rates, long pauses, runs of AF
-plan: It is treated like every other disease of the sinus node: by its symptoms.
-do: Review the drugs that slow the node, and correct the potassium ; Ask about fainting and light-headedness, and record a longer strip ; No symptoms: watch ; Symptoms at the time of the pauses and no cause you can remove: a permanent pacemaker that paces the atrium
-num: The pause is exactly 2, 3 or 4 normal P to P gaps ; A sinus pause is over 3 seconds and has no fixed length
-err: Calling it Mobitz II, where the P wave can be seen in the pause ; Deciding after one measured gap, although a sinus rhythm varies by itself
-src: brady ; sp 31334973 Sinus Node Dysfunction
-tx: g6;g6p
+## The test: press on the neck, with care | g0;x:ekg/spause-step6=What silences the node
+how: Listen to both sides of the neck, and leave it if you hear a blowing sound ; Ask about a stroke, a warning stroke or a heart attack in the last three months, and leave it if the answer is yes ; Lay him flat, connect the EKG and measure the pressure from beat to beat ; Press on ONE side, below the angle of the jaw, for 5 to 10 seconds ; Watch the strip, and ask him what he feels ; Wait, then do the other side, and after that repeat it with his upper body raised
+A test counts when the heart stands still for 3 seconds or longer, or when the upper pressure falls by 50 mmHg or more, AND he feels what he felt before he fell. In him it was 5.2 seconds, the pressure fell from 134 to 78, and he said: "This is it."
+num: 11 of 16,000 | such tests that were followed by signs from the brain, most of them for a short time | A deposit in the artery can break off. The risk is small when the rules above are kept, and this is why you listen first | csm98
+num: 35 of 100 | people over 65 without any complaints whose test was also positive | So the test alone proves nothing. The sentence "This is it" is worth more than the number of seconds | csh06
+err: Pressing on both sides at once | Both arteries that feed the brain are squeezed while the pressure falls | One side, at most 10 seconds, with the monitor running and atropine within reach
+? Another man over 70 has never fainted. By chance somebody presses on his neck, and his heart stands still for 4 seconds. He feels nothing. What does he need? | A sign without a complaint | x:ekg/spause-step7
++ Nothing, except that he should know about it || Right. Every third person over 65 without any complaints reacts like this. Without faints there is nothing that a pacemaker could make better.
+- A pacemaker this week, because 4 seconds are more than 3 || The 3 seconds only define the word. A pacemaker is for faints that come from the pause, and he has never had one.
+- Atropine tablets, so that the nerve cannot stop the heart || They would dry out his mouth, block his bladder and confuse him, and all that against something he does not feel.
+- An operation on the artery, because its wall is too sensitive || The artery is only the place where the signal starts. Operations are for arteries that are narrowed by deposits.
+
+## If the heart does not start again | x:dev/pads;g8
+In him the finger was taken away, and the sinus node started by itself. Be ready for the other case.
+how: Take the hand off the neck, or the tube out of the throat, whatever set it off ; Lay the person flat and lift the legs ; Tell the person to cough hard if still awake ; Not breathing normally, no pulse: start chest compressions ; Pauses keep coming: atropine 1 mg, pads on, pace through the skin
+why: The order comes through the nerve, and it ends when the stimulus ends. This is why taking away the trigger is the first treatment and often the only one. Atropine blocks the order itself.
+num: 1 mg, up to 3 mg in all | atropine every 3 to 5 minutes | It works especially well here, because the vagus nerve is the reason | als25
+err: Going on with suctioning because "it is almost done" | The tube in the windpipe excites the same nerve, and low oxygen makes the reflex stronger. Pauses can become longer from one time to the next | Stop, give oxygen, wait until the rate is back, and make the next pass shorter
+
+## Does he need a pacemaker? | g9;x:ekg/spause-step8=What the pacemaker does
+In him yes. The heart stood still, he fainted from it again and again, and the test has shown that the two belong together. The guideline calls a pacemaker reasonable for this [faint17].
+num: 10 instead of 40 of 100 | people with the same illness who fainted again within a year with and without a pacemaker | 60 people took part. Without it most new faints came in the first three months, so there is no reason to wait | csspace07
+num: From the age of 40 on | when a pacemaker can also help in simple faints with a proven long pause | 25 instead of 57 of 100 fainted again within two years | issue12
+Tell him also what it cannot do. In some people the vessels open wide as well, and then the pressure falls although the pacemaker keeps the heart beating. If he still becomes dizzy, look at his blood pressure medicine first: he takes amlodipine, which opens the vessels too.
+- <b>Until the operation:</b> a soft collar, an electric razor, turn the whole body and not only the head.
+- <b>No driving</b> until it is treated. He fainted while he was parking. The rules differ from state to state.
+- <b>No medicines that slow the node.</b> Tell him to say this whenever somebody writes him a prescription.
+tip: How the device works and how it is checked is shown in the lesson <a href="case.html?case=skill-ppm" target="_blank" rel="noopener">Pacemakers and ICDs at the bedside</a>.
+
+## The same pause at three in the morning | x:ekg/spause-pulse;g7
+The night monitor shows a pause of 4 seconds in a 58-year-old man. He slept through it, and the man in the next bed says that he snores like a saw.
+Breathing stops when the throat falls shut during sleep. The oxygen sinks, and the body answers with an old reflex that also protects divers: it brakes the heart to save oxygen. When he gasps and breathes again, the heart races. This can happen many times in an hour.
+num: 11 of 11 | people whose slow beats and long pauses had gone by the fourth day with a breathing mask at night | They had this sleep illness and very slow hearts. It is a small study, but the result is clear | apnea25
+num: Harmful | how the guideline grades a pacemaker for pauses that come only during sleep and cause nothing | A wire in the heart brings its own risks, such as infection, and here it brings no gain | brady18
+? What comes next for the 58-year-old man with the pause of 4 seconds in his sleep? | A pause without a complaint | g7
++ A sleep test, and no pacemaker || Right. The pause is the echo of a throat that falls shut. A breathing mask at night treats the reason, and it also helps his blood pressure and his tiredness.
+- A pacemaker before he goes home || No complaint belongs to this pause. The device would bring its risks and leave the sleep illness untreated.
+- Atropine every evening before he sleeps || It is not made for this. It would dry his mouth and hide the pauses, while the oxygen goes on falling.
+- Nothing, because pauses in sleep mean nothing || The pause itself needs nothing, but it has told you something. The illness behind it raises the blood pressure and the risk of a stroke.
+
+=== saexit | heart:sss | 30
+sign: A whole beat is missing, and the pause is exactly two normal gaps long
+goal: Tell a blocked exit from a node that has stopped by measuring one pause, and know what to do with the answer.
+first: ask what the person felt, and read the list of medicines. Stop what slows the node before you think of a pacemaker
+slip: calling every gap a pause of the sinus node. Two normal gaps that fit exactly mean that the node never stopped
+feel: This is a piece from the recorder that he wore for a day, from a quiet hour in the afternoon. The beats come like the ticking of a clock, and then one tick is left out. After it the clock goes on, exactly in step. No bump, no spike, no T wave is in the gap. Something has taken out one whole heartbeat as if with scissors.
+mech: The sinus node fires on time, but one wave does not get out into the atrium
+# start
+@patient
+# strip
+## Two gaps, or not? | x:ekg/saexit-odd-crr=Measure it;x:ekg/spause-odd-crr=A real pause
+Set the calipers on two normal beats and carry the distance over the gap, twice.
+sum: The gap divided by the normal distance | 1.62 s / 0.81 s = 2.0 | Exactly two. The next beat lands where it would have come anyway, so somebody kept counting during the silence. That somebody is the sinus node
+table: The result | What it means
+row: 2.0 or 3.0 | The node fired on time, and one or two waves got stuck on the way out
+row: Any other number, such as 4.4 | The node itself stopped, and it started again when it was ready
+row: A little less than 2, and the gaps before it become shorter | The way out got slower from beat to beat until it closed (the Wenckebach type)
+why: It matters less for the treatment than for your understanding. Both belong to the same illness, a sick sinus node. But the measurement proves that no electrode was loose and that no early beat was hidden, because those would not land exactly in step.
+tip: The breath changes the pace a little. A difference of one or two small boxes still counts as a fit.
 # heart
-? The normal gap is 0.8 s. One pause lasts 1.6 s, and there is no P wave in it. What fits best? | Measure the pause | x:ekg/saexit-odd
-+ The impulse was made on time but did not get out of the SA node || Right. The pause is exactly twice the gap, so the clock kept running.
-- The SA node stopped and started again || Then the pause would have any length, not exactly double.
-- The AV node blocked one beat || Then a P wave would stand alone in the pause.
-- An early atrial beat was blocked || Then an early P wave would sit in the T wave before the pause.
+@after 3
+? The normal gap is 0.8 s. One gap lasts 1.6 s, and there is no P wave in it. What happened? | Measure the pause | x:ekg/saexit-odd
++ The sinus node fired on time, but one wave did not get out || Right. The next beat came exactly in step, so the clock had never stopped. Only the way out was closed for one beat.
+- The sinus node stopped for a while, and then it started again || Then the next beat would come at any moment, and the gap would hardly ever be exactly twice as long.
+- The AV node let one beat of the atria not through || Then the P wave of this beat would stand alone in the gap. Here the atria were silent as well.
+- An early beat of the atria was blocked on its way || Then an early P wave would sit in the T wave before the gap, and it would push the next beat out of step.
 # patient
-? Which of his new medicines can make this block worse? | Medicines | g4
-+ Diltiazem for his blood pressure || Right. It slows the SA node and the AV node.
-- Amlodipine for his blood pressure || It works on the blood vessels and hardly on the nodes.
-- Lisinopril for his blood pressure || It does not touch the nodes. It can raise the potassium, so check that.
-- Atorvastatin for his cholesterol || It has no effect on the wiring of the heart.
+## One missing beat: does it matter? | x:ekg/saexit-pulse;g0
+A single gap of 1.6 seconds hurts nobody. The ventricles fill a little longer, and he may feel one strong thump. What counts is what else the same recorder shows.
+- <b>Many gaps in a row</b> add up. If four waves get stuck one after the other, his heart stands still for four seconds.
+- <b>Slow nights:</b> his pulse fell to 38.
+- <b>Fast runs:</b> atrial fibrillation at 140, and after one run a pause of 5.8 seconds.
+So the missing beat is a small sign of a larger illness. His sinus node and the tissue around it are scarred. The next lesson, <a href="case.html?case=ekg-sss" target="_blank" rel="noopener">Sick sinus syndrome</a>, tells the rest of his story.
+num: 6 of 8 | people with long pauses whose sinus node was still firing all the time | A thin wire was placed right beside the node. So behind many pauses there is not a silent node but a closed way out | exit83
+why: This changes how you think about the illness. The clock is often still good. What is broken are the few thin bridges that join it to the heart.
 
-=== sss | heart:sss | 20
+## Read his list of medicines first | x:mol/b1ar-2~blocker=A beta blocker at work;g7
+Some weeks ago he was given metoprolol against the racing heart, and since then he feels worse. A beta blocker takes the gas pedal away from the node and slows its bridges as well.
+table: The medicine | What it does to the node and its way out
+row: Beta blockers, for example metoprolol, also as eye drops | They block the receptors for epinephrine
+row: Diltiazem and verapamil | They close the calcium gates, and these cells fire with calcium
+row: Digoxin | It strengthens the brake of the vagus nerve
+row: Amiodarone, sotalol, flecainide | They slow the wave in all cells
+row: Donepezil, given for a weak memory | It lets the messenger of the vagus nerve pile up
+how: Write down every medicine, also eye drops and those without a prescription ; Stop what slows the node, if the heart can do without it ; Measure potassium, and digoxin if he takes it ; Record again after a few days
+err: Leaving metoprolol in place because he needs it for the fast runs | It makes the gaps longer and more frequent, and he can faint and fall | Stop it now, and treat the fast runs again when a pacemaker protects him
+err: Forgetting the eye drops | Timolol drops for the eyes reach the blood and slow the heart like a tablet | Ask: "Do you use drops for your eyes?"
+? He also takes medicines for his blood pressure. Which one can make this block worse? | Medicines | g7
++ Diltiazem || Right. It closes the calcium gates, and the cells of the sinus node and of the AV node need them to fire.
+- Amlodipine || It is a cousin of diltiazem, but it works on the vessels and hardly touches the nodes.
+- Lisinopril || It opens the vessels through a hormone of the kidney. It can raise the potassium, so that is worth measuring, but it does not touch the nodes.
+- Chlorthalidone || It makes the kidneys pass more salt and water. It has no direct effect on the wiring of the heart.
+
+## What happens next | g5;x:ekg/saexit-step7=What is behind it
+how: Ask what he was doing and feeling at the time of each gap, and compare it with the clock of the recorder ; Record 12 leads and look for an old heart attack ; Look at the valves and the muscle with ultrasound ; Let him walk: a healthy node speeds up ; Decide by the complaints
+table: What you find | What you do
+row: No complaints | Take away the medicine or the other cause, explain it, and look again later
+row: Dizzy or fainting at the time of the gaps, and a cause that can be taken away | Take it away and record again
+row: Dizzy or fainting at the time of the gaps, and no such cause | A pacemaker [brady18]
+num: Half of the people | with a sick sinus node faint or almost faint at some time | So ask about it, also when they came for something else | sicknode13
+err: Placing a pacemaker because the strip looks abnormal | People without complaints gain nothing from it, and the wires bring risks of their own [brady18] | Bring the complaint and the strip together first. If they never meet, look for another reason
+
+=== sss | heart:sss | 45
 sign: A fast irregular run stops, then a long pause, then slow beats
-goal: Link a fast run and a long pause to one disease, and treat them in the right order.
-feel: A 79-year-old man, a retired violinist, has had months of palpitations. When they stop, he feels light-headed. Last week he fainted at a concert.
-mech: With age, scar replaces the cells of the SA node: slow beats and pauses ; The same scar runs through the atria, so AF and flutter start easily ; During the fast run the node is driven faster than it can fire by itself, and it falls silent ; When the run stops, the tired node needs seconds to wake: the long pause ; Slow sinus beats follow until the next run
-pulse: The pulse is fast and uneven, then gone, then slow and strong. People feel their heart race and faint when the racing stops, not while it lasts.
-look: Ask whether the light-headedness comes as the racing stops ; Record it: a one-day monitor for daily spells, a patch for weeks or an implanted recorder for rare ones ; Drugs that uncover it: beta blockers, diltiazem, verapamil, digoxin, sotalol, amiodarone ; Thyroid, potassium and sleep apnea ; Walk with the patient: a rate that does not rise with effort is the third face of this disease
-plan: The pacemaker comes first and the drug for the fast rhythm second. The other way round makes the pauses longer.
-do: Keep pads within reach while the pauses are long ; Hold the drugs that slow the node until a pacemaker is in ; Place a pacemaker that paces the atrium, for symptoms ; Now slow the fast runs, for example with metoprolol ; Decide on a blood thinner by the stroke risk of the AF
-num: A pause of over 3 seconds after a run is typical ; Anticoagulation is recommended at a CHA₂DS₂-VASc of 2 or more in men and 3 or more in women
-err: Giving a beta blocker for the fast part before the pacemaker is in ; Calling it only AF and missing the pauses ; Forgetting the stroke risk once the pacemaker is in
-src: brady ; af ; sp 31334973 Sinus Node Dysfunction
-tx: g6;g6p
+goal: See one illness behind a racing heart and a standing heart, and treat the two parts in the right order.
+first: find the pauses, and stop the medicine that slows the node. The pacemaker comes before the medicine for the fast runs
+slip: treating only the fast part. A beta blocker without a pacemaker makes the pauses longer
+feel: This is the piece from his recorder that explains everything. Read it like a story in three chapters. In the first the spikes come fast and at uneven distances, and he feels his heart race. In the second the line is flat, and this is the moment when he becomes light-headed. In the third the beats come back, slow and orderly, each with a P wave in front. He has told you exactly this, before you had seen a single strip.
+mech: Scars in the atria start the fast runs, and the worn out sinus node needs seconds to wake up after each run
+# start
+@patient
+# strip
+## Three chapters on one strip | x:ekg/sss-odd=The pause;x:ekg/sss=The whole strip
+table: Chapter | What you see | What it is
+row: Fast | No P waves, uneven gaps, about 140 a minute | Atrial fibrillation
+row: Nothing | A flat line for more than 3 seconds, no P wave, no QRS | The sinus node is silent
+row: Slow | A P wave before every QRS, about 44 a minute | Sinus bradycardia
+Each chapter has its own lesson. What is new here is that they belong together.
+why: He feels the racing for hours, but he faints in the seconds after it. Many people tell only the first half. Always ask: "And what happens when it stops?"
+num: 0.8 of 1,000 | older people who get this illness in a year | With every five years of age the risk grows by almost three quarters. As more people grow old, you will see it more often | sicknode14
+tip: One short EKG shows only one chapter, or none. If the story fits, a normal strip does not end the search.
 # heart
-@cell heart/af 0-3 | Why the scarred atria start to quiver
-? Why is the pause so long after the fast run? | A tired node | x:ekg/sss-odd
-+ The fast rhythm has silenced the SA node, and a sick node is slow to wake || Right. A healthy node starts again in about a second.
-- The AV node is still blocked from the fast run || P waves would show then. In the pause there are none.
-- The ventricles are too tired to answer || They would answer. Nobody is calling them.
-- The atria are still quivering, too faintly to see || The baseline is flat. The atria stand still as well.
+@after 4
+? Why is the pause after the fast run so long? | A node that was driven too hard | x:ekg/sss-step4
++ The run has silenced the sinus node, and a worn out node needs seconds to wake up || Right. Every wave of the run made the node fire and flooded its cells with sodium. A healthy node is back in about a second. His is not.
+- The AV node is still closed after the run, and the beats of the atria do not get through || Then P waves would march through the pause. The line is flat, so the atria are silent too.
+- The ventricles are too tired after the run and do not answer any more || They would answer at once. Nobody is calling them, because no wave arrives.
+- The atria are still quivering, too weakly to be seen on the EKG || A quivering line would go on after the run. Here the line is flat, and then an orderly P wave comes, which a quivering atrium could not make.
+@after 6
+? He was given metoprolol against the racing, without a pacemaker. What did it do? | The right order | x:ekg/sss-step6
++ It slowed the runs a little and made the pauses longer || Right. It reaches the AV node, which is what one wanted, and also the sinus node, which was failing already. This is why the dizzy spells became worse.
+- It made the runs faster, because it excites the atria || A beta blocker calms the heart. It does not make the atria faster.
+- It widened the QRS and set off a rhythm of the ventricles || Medicines against sodium gates can do this. Metoprolol leaves the QRS as it is.
+- It raised his blood pressure each time the run stopped || It lowers the pressure. Nothing in it could raise the pressure at that moment.
 # patient
-? He is given metoprolol for his palpitations, and no pacemaker. What are you worried about? | The right order | g6
-+ Longer pauses, and another faint || Right. The drug slows a node that is already failing. With a pacemaker in place it becomes safe.
-- Faster runs of AF, because it speeds up the atria || A beta blocker does not speed up the atria.
-- Ventricular tachycardia, because it widens the QRS || Metoprolol does not widen the QRS.
-- A rise in blood pressure when the run stops || A beta blocker lowers the pressure. No rise is to be expected.
+## Catch it: which recorder for how long? | g5;x:ekg/sss-step1=In the heart
+The recorder must be running at the moment when it happens. So the question is: how often does it happen?
+table: How often | What to use
+row: Every day | A recorder for 24 to 48 hours
+row: Every week or two | A patch on the chest for 2 weeks
+row: Once in a few months | A small recorder under the skin that lasts for years
+In him the attacks came daily, and one day was enough: runs at 140, a pause of 5.8 seconds, a pulse of 38 at night.
+num: 17 instead of 3 of 100 | people in whom a long pause or another dangerous rhythm was found with a 14-day patch and with a one-day recorder | 158 people wore both. Most rhythms were found on the days when the one-day recorder was already back in its box | patch21
+num: 44 of 100 | people with unexplained faints whose reason was found with a recorder under the skin | It took 134 days on average, so nobody should give up after a normal week | loop17
+err: Being content with "atrial fibrillation" as the diagnosis | It is only the first chapter. Whoever stops reading here gives a medicine that makes the second one worse | In every person with runs of atrial fibrillation look at the end of the runs. How long does the next beat take?
+
+## First: make him safe today | x:dev/pads;g7
+how: Stop metoprolol ; Keep him on a monitor with the pacing pads within reach ; Let somebody go with him when he gets up ; Check thyroid, potassium and kidneys ; No driving until he is treated ; Call the team that places pacemakers
+why: Metoprolol leaves the body within about a day. If the pauses were only its work, they will disappear. In him the pulse was already slow before the medicine and his faints fit the end of the runs, so the node is ill. Still, taking away the extra brake makes the next hours safer.
+err: Giving a shock because atrial fibrillation runs at 140 | The shock ends the run, and then comes the pause. His node may need many seconds, and nobody has a pacemaker ready | If the run must be ended, do it only with pacing pads on and ready. He is awake and his pressure is good, so there is time
+num: 49 of 100 | people with this illness who had a serious event within two years when it was not treated | Faints, heart failure, lasting atrial fibrillation or badly tolerated racing. After four years it was 63 of 100. So waiting is not a plan once there are complaints | sickfate98
+
+## Second: the pacemaker, and which one | g6;x:ekg/sss-step7=What the pacemaker does
+A pacemaker watches every beat. When the sinus node does not fire in time, it gives a tiny pulse to the right atrium, and the wave runs down the normal way. After a run it does not wait 5.8 seconds. It waits one.
+how: One wire into the right atrium and usually a second one into the right ventricle, through a vein below the collarbone ; The device lies under the skin ; It is set so that the ventricles beat by themselves as often as they can ; Check the wires on the next day and after some weeks
+num: 12 instead of 22 of 100 | people who needed another operation when they had two wires instead of one | 1,415 people with a sick sinus node were followed for 5.4 years. In some the AV node failed later, and then the second wire was already there | danpace11
+num: 3 times as often | in the hospital for heart failure when the ventricles were paced more than 40% of the time | A beat that starts at the tip of the right ventricle spreads slowly and unevenly. This is why the device is set to stay quiet there | most03
+err: Promising that he will live longer with it | A pacemaker takes away the dizziness and the faints. It has not been shown to make life longer in this illness [sicknode13] | Say what it does: no more pauses, no more falls from them
+? Why does the pacemaker get a wire in the right atrium and not only one in the ventricle? | Where to pace | g6
++ So that the atria still squeeze first and the wave takes the normal wiring || Right. His AV node works. If the atrium starts the beat, everything behind it runs as in a healthy heart, and the last push of filling is kept.
+- Because the atrium is the only place in which a wire stays in place for years || Wires hold in both. Each has a small screw or hooks at its tip.
+- Because a wire in the atrium makes the runs of atrial fibrillation impossible || The runs can go on. A wire in the atrium makes them a little less frequent at best.
+- Because the ventricles would not answer to the pulse of a pacemaker || They answer very well, and many people live with it. But the squeeze is uneven then, and the push of the atria is lost.
+
+## Third: now the fast runs may be slowed | x:mol/b1ar-2~blocker=A beta blocker at work;g6
+With the pacemaker in place metoprolol may come back. The device catches every pause, and the medicine slows the AV node, so that fewer waves of the quivering atria reach the ventricles.
+There is another way, and it can come first. A specialist can close off the places in the left atrium where the runs begin, with small burns or with cold. Without runs the node is no longer silenced.
+num: 18 of 20 | people with such pauses who had no more runs and no more pauses two years after the ablation | It was a small and selected group. In a younger person with short runs it can make the pacemaker unnecessary | fastslow03
+At 79, with a pulse of 38 at night, his node is ill even without the runs. So for him the pacemaker comes first.
+? He has his pacemaker now, and he feels a run of atrial fibrillation at 140. Is metoprolol allowed? | After the pacemaker | x:ekg/apace-pulse
++ Yes, because the pacemaker now catches every pause that it could cause || Right. This is the reason for the order: first the safety net, then the medicine that needs it.
+- No, because it made him faint and he must never take it again || It was not an allergy. It uncovered the pauses, and against the pauses he now has a device.
+- No, because beta blockers switch off a pacemaker || They do not touch the device. They change how the heart cells answer to epinephrine.
+- Yes, because the pacemaker has healed the sinus node || The node is as ill as before. The device only steps in when it is silent.
+
+## Fourth: the danger that nobody feels | heart/af/5=A clot in the left atrium;g7
+During a run the atria do not squeeze. The blood stands still in a small pouch of the left atrium, and there it can clot. When a clot is washed out, it travels to the brain. The pacemaker changes nothing about this.
+sum: His risk of a stroke (CHA2DS2-VASc score) | age 75 or older: 2 points, high blood pressure: 1 point = 3 | From 2 points on in a man, and from 3 on in a woman, a blood thinner is recommended
+num: 64 of 100 | strokes that warfarin prevented in people with atrial fibrillation | Six trials with 2,900 people compared it with no treatment. Aspirin and similar drugs prevented only 22 of 100, so they are no replacement | warf07
+num: 2.1 instead of 3.1 of 100 | people with a serious bleeding in a year on apixaban and on warfarin | 18,201 people took part. With apixaban there were also fewer strokes and fewer deaths. So the newer drugs are preferred for most people | apix11 af23
+err: Leaving out the blood thinner because he could fall | His falls came from the pauses, and these are treated now. A stroke from atrial fibrillation is often a large one | Treat the reason for the falls, and give the blood thinner after the wound of the operation is dry
+? The pacemaker works, he feels well, and he has had no dizzy spell for a month. He asks whether he can stop the blood thinner. What do you answer? | The silent risk | g7
++ No, because the runs still come, and clots can form while he feels nothing || Right. The device takes away the pauses, not the quivering. Most runs are not felt at all. The memory of the pacemaker will show how many there are.
+- Yes, because the pacemaker now keeps his heartbeat regular all the time || It steps in when the heart is too slow. It does not stop the runs, and during them the blood stands still.
+- Yes, because he has not been dizzy for a whole month, so the danger is over || The dizziness came from the pauses. The risk of a stroke comes from the runs, and nobody feels it.
+- No, because a blood thinner keeps the wires of the pacemaker open || The wires need no blood thinner. He takes it for the clots in the left atrium.

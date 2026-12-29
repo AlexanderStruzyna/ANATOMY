@@ -64,7 +64,7 @@ why: Her pressure is lower than usual, but the number alone does not decide. A c
 + Let her blow hard for 15 seconds, then lay her flat and lift her legs || Right. No organ is starving, so there is time. This takes one minute, has almost no risk and ends about half of the attacks.
 - Give a synchronized shock with 100 J, without any delay || It would end the rhythm, but it hurts, and she would have to be put to sleep for it. It is meant for people whose brain, heart or lungs suffer right now.
 - Let amiodarone run into a vein over 10 minutes || It works slowly and can lower her pressure further. For a circle that runs through the AV node there are faster and safer ways.
-- Give 2 liters of saline, because her pressure is low || Her veins are not empty. The blood even backs up into her neck. The pressure is low because the ventricles have no time to fill, and fluid does not change that.
+- Give 2 liters of saline into a large vein, because her pressure is low || Her veins are not empty. The blood even backs up into her neck. The pressure is low because the ventricles have no time to fill, and fluid does not change that.
 
 ## Print the strip before you stop it | x:leads/svt-II-III-aVF-V1=12 leads;x:ekg/svt-near-v1
 It takes one minute to record all 12 leads, and it cannot be done later. When the attack is over her EKG will be normal, and nobody can say for sure which rhythm it was. For the treatment that can cure her, this is the most important piece of paper.
