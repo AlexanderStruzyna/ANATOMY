@@ -193,7 +193,7 @@ export const MORE3 = [
       {tx:['kcl'], eff:{}, why:'Insulin moves potassium into cells: monitor and replace.'}],
       harm:{ins_bolus:{msg:'Repeated insulin boluses cause swings and hypoglycemia; use a protocol infusion.', eff:{glu:-162}}, stop_steroid:{msg:'He needs the hydrocortisone for shock; adjust insulin instead.', eff:{sbp:-12}}}},
     goal:{hr:96, sbp:114, glu:153, uop:60}, pearl:'ICU glucose target 140 to 180 mg/dL. Tight control (80 to 110 mg/dL) increased deaths in NICE-SUGAR.'},
-  {id:'ectacth', g:'Adrenal', n:'Ectopic ACTH from small cell lung cancer', who:'62-year-old smoker, 4 weeks of weakness and swelling', axis:['hpa', 'normal'],
+  {id:'ectacth', g:'Adrenal', n:'Ectopic ACTH from small cell lung cancer', who:'62-year-old woman, smoker, 4 weeks of weakness and swelling', axis:['hpa', 'normal'],
     story:'Rapid weakness (cannot climb stairs), leg swelling, new diabetes, BP 182/100, confusion and a chest infection that will not clear. Not obviously "Cushingoid": thin, with dark skin creases. Chest X-ray: hilar mass.',
     signs:['Profound proximal myopathy, edema, hypertension', 'Severe hypokalemic metabolic alkalosis (cortisol saturates the kidney enzyme that protects the mineralocorticoid receptor)', 'Hyperpigmentation from very high ACTH; weight loss rather than gain', 'Opportunistic infections (PCP, fungal)'],
     labs:[['Potassium', '2.1 mEq/L'], ['Bicarbonate', '38'], ['Glucose', '340 mg/dL'], ['Midnight cortisol', 'very high'], ['ACTH', '320 pg/mL (very high)'], ['High-dose dexamethasone', 'no suppression']],
