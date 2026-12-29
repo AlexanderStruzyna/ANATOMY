@@ -83,7 +83,7 @@ function ensure(host) {
   if (R3 && R3.canvas === cv) return R3;
   if (R3) { R3.renderer.dispose(); }
   const renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:false});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true; renderer.setClearColor(0x0b1218);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 3)); renderer.localClippingEnabled = true; renderer.setClearColor(0x0b1218);
   const scene = new THREE.Scene(), pivot = new THREE.Group(), camera = new THREE.PerspectiveCamera(36, 1, 0.1, 400);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x2a3340, 1.05)); const d = new THREE.DirectionalLight(0xffffff, 1.5); d.position.set(6, 14, 12); scene.add(d);
   const d2 = new THREE.DirectionalLight(0xbfd8ff, 0.5); d2.position.set(-10, 4, 6); scene.add(d2);

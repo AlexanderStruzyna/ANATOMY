@@ -13,15 +13,20 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const here = (location.pathname.match(/\/([^/]+)\/(index\.html)?$/) || [])[1] || 'sim';
   const W = 1000, H = 600, TAU = Math.PI * 2;
+  // On a phone the values stand as text under the picture. These pictures then have nothing on their right side, so the frame
+  // ends where the drawing ends and the drawing gets larger. The number is the width of the frame in picture units.
+  const FRAME = {}; for (const [w, ids] of Object.entries({680: 'iga-neph', 700: 'surfactant mcd membranous ra-joint', 724: 'graft-reject nec viral-hep remodel as-valve', 732: 'leuk hlh tx-lung masld achal-les', 744: 'hemophilia alc-hep auto-hep polyp-ca celiac midgut torsion', 764: 'lymphoma hemochrom vitd', 784: 'crescent pe-organ dissect-organ', 804: 'hpa-organ prolactin hf-neuro cord-organ aaa-organ', 832: 'ards-course alv-ards compartment spastic', 860: 'growth-plate disc-root stone'})) for (const id of ids.split(' ')) FRAME[id] = +w;
+  let VW = W;   // width of the frame now
 
   // ---------- drawing kit ----------
+  const dens = (w, h) => Math.max(1.6, Math.min(2.6, Math.sqrt(2.4e6 / Math.max(1, w * h))));   // points for each unit in a picture that is painted once and kept
   const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, u) => a + (b - a) * u;
   const ease = u => (u = clamp(u), u * u * (3 - 2 * u));
   // pictures of organs, taken from the simulators' own 3D models by tools/art, loaded when a scene first asks for one
   const ART = {}, TINT = new Map(), ROOT = (() => { const e = document.currentScript; return new URL(/\/(blood|brain-sim|digestive|endocrine|heart|lungs|musculoskeletal|nervous-system|renal|reproductive|senses|surgery|vascular|whole|institution)\/[^/]*$/.test(e && e.src || '') ? '../' : './', e && e.src || location.href).href; })();
-  const artPic = n => { let i = ART[n]; if (!i) { i = ART[n] = new Image(); i.decoding = 'async'; i.src = ROOT + 'art/' + n + '.webp?v=1'; } return i.complete && i.naturalWidth ? i : null; };
+  const artPic = n => { let i = ART[n]; if (!i) { i = ART[n] = new Image(); i.decoding = 'async'; i.src = ROOT + 'art/' + n + '.webp?v=2'; } return i.complete && i.naturalWidth ? i : null; };
   const artTint = (n, im, col) => { const k = n + col; let c = TINT.get(k); if (!c) { c = document.createElement('canvas'); c.width = im.naturalWidth >> 1; c.height = im.naturalHeight >> 1; const g = c.getContext('2d'); g.drawImage(im, 0, 0, c.width, c.height); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, c.width, c.height); if (TINT.size > 40) TINT.clear(); TINT.set(k, c); } return c; };
   function kit(ctx) {
     const G = {ctx, W, H, TAU, hash, clamp, lerp, ease, t: 0, step: 0, lab: true};
@@ -129,7 +134,7 @@
     // ---- a cell large enough to look into. Its inside is painted once (cytoplasm, rough and smooth ER, Golgi, mitochondria, vesicles, fibers) and kept
     const CC = new Map(), pick = v => '#' + [1, 3, 5].map(i => Math.min(255, Math.round(parseInt(v.slice(i, i + 2), 16) / 12) * 12).toString(16).padStart(2, '0')).join('');
     G.inside = (x, y, rx, ry, o = {}) => {
-      const fill = pick(o.fill || '#d98a8a'), bare = o.nuc === false, sd = Math.round((o.seed || 1) * 10) / 10, q = 20, w = Math.max(80, Math.round(rx / q) * q), h = Math.max(60, Math.round(ry / q) * q), S = 1.6;
+      const fill = pick(o.fill || '#d98a8a'), bare = o.nuc === false, sd = Math.round((o.seed || 1) * 10) / 10, q = 20, w = Math.max(80, Math.round(rx / q) * q), h = Math.max(60, Math.round(ry / q) * q), S = dens(2.2 * w, 2.2 * h);
       const key = [fill, w, h, bare, sd, o.mito || '', o.nr || .32, o.nx || 0, o.ny || 0].join('|'); let cv = CC.get(key);
       if (!cv) { cv = document.createElement('canvas'); cv.width = 2.2 * w * S; cv.height = 2.2 * h * S; const c = cv.getContext('2d'); c.scale(S, S); c.translate(w * 1.1, h * 1.1); let r0 = sd * 77 + 5; const R = () => { r0 = (r0 * 16807 + 11) % 2147483647; return r0 / 2147483647; };
         const dk = G.mix(fill, '#3a1020', .5), lt = G.mix(fill, '#ffffff', .4), nr = Math.min(w, h) * (o.nr || .32), nx = (o.nx || 0) * w, ny = (o.ny || 0) * h, spot = (m = .9, near = 1.5) => { for (let k = 0; k < 40; k++) { const a = R() * TAU, u = Math.sqrt(R()) * m, px = Math.cos(a) * w * u, py = Math.sin(a) * h * u; if (bare || Math.hypot((px - nx) / 1.1, py - ny) > nr * near) return [px, py]; } return [w * .7, h * .3]; };
@@ -170,7 +175,7 @@
     // nucleus with a double envelope and pores, clumped chromatin at its rim, a dense nucleolus
     const NC = new Map(); G.bignuc = (nx, ny, nr, o = {}) => {
       const r = Math.max(14, Math.round(nr / 6) * 6), key = [r, o.nhi, o.nuc].join('|'); let cv = NC.get(key);
-      if (!cv) { const S = 1.7, R = r * 1.3; cv = document.createElement('canvas'); cv.width = cv.height = 2 * R * S; const c = cv.getContext('2d'); c.scale(S, S); c.translate(R, R); c.rotate(.3); c.scale(1.1, 1); let r0 = r * 91 + 7; const Q = () => (r0 = (r0 * 16807 + 11) % 2147483647) / 2147483647, base = o.nuc || '#5a3f8a', hi = o.nhi || '#a48ad0';
+      if (!cv) { const S = 2.8, R = r * 1.3; cv = document.createElement('canvas'); cv.width = cv.height = 2 * R * S; const c = cv.getContext('2d'); c.scale(S, S); c.translate(R, R); c.rotate(.3); c.scale(1.1, 1); let r0 = r * 91 + 7; const Q = () => (r0 = (r0 * 16807 + 11) % 2147483647) / 2147483647, base = o.nuc || '#5a3f8a', hi = o.nhi || '#a48ad0';
         const g = c.createRadialGradient(-r * .3, -r * .35, 1, 0, 0, r * 1.05); g.addColorStop(0, G.mix(hi, '#ffffff', .15)); g.addColorStop(.6, G.mix(hi, base, .6)); g.addColorStop(1, G.mix(base, '#000000', .25)); c.fillStyle = g; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill(); c.save(); c.clip();
         for (let i = 0; i < 90; i++) { const rim = i < 50, a = Q() * TAU, d = rim ? r * (.86 + Q() * .12) : r * Math.sqrt(Q()) * .8; c.fillStyle = `rgba(38,12,72,${rim ? .4 : .2 + Q() * .2})`; c.beginPath(); c.ellipse(Math.cos(a) * d, Math.sin(a) * d, r * (.05 + Q() * .1), r * (.03 + Q() * .05), a + Math.PI / 2 + (Q() - .5), 0, TAU); c.fill(); }
         c.lineCap = 'round'; for (let i = 0; i < 34; i++) { let a = Q() * TAU, px = (Q() - .5) * 1.3 * r, py = (Q() - .5) * 1.3 * r; c.strokeStyle = i % 2 ? 'rgba(220,200,250,.3)' : 'rgba(40,14,80,.42)'; c.lineWidth = r * .03; c.beginPath(); c.moveTo(px, py); for (let k = 0; k < 7; k++) { a += (Q() - .5) * 2.4; px += Math.cos(a) * r * .09; py += Math.sin(a) * r * .09; c.lineTo(px, py); } c.stroke(); }
@@ -180,7 +185,7 @@
       ctx.save(); ctx.globalAlpha *= o.alpha ?? 1; const k = nr * 1.3; ctx.drawImage(cv, nx - k, ny - k, 2 * k, 2 * k); ctx.restore();
     };
     // ---- larger pieces shared by the step pictures
-    const KC = new Map(), keepCv = (key, w, h, draw, S = 1.6) => { let cv = KC.get(key); if (!cv) { cv = document.createElement('canvas'); cv.width = Math.ceil(w * S); cv.height = Math.ceil(h * S); const c = cv.getContext('2d'); c.scale(S, S); draw(c); KC.set(key, cv); if (KC.size > 40) KC.delete(KC.keys().next().value); } return cv; };
+    const KC = new Map(), keepCv = (key, w, h, draw, S = dens(w, h)) => { let cv = KC.get(key); if (!cv) { cv = document.createElement('canvas'); cv.width = Math.ceil(w * S); cv.height = Math.ceil(h * S); const c = cv.getContext('2d'); c.scale(S, S); draw(c); KC.set(key, cv); if (KC.size > 40) KC.delete(KC.keys().next().value); } return cv; };
     // a kidney cut open, hollow side to the right. k = scale (about 320 units tall at 1), o.dil 0..1 = swollen pelvis, o.tint = [hex, amount], o.sick = pale scarring 0..1, o.ur = urine color, o.pipes === false hides the vessels, o.over(c) draws inside the outline. Returns at(x, y); the ureter leaves at (64, 96)
     // the pituitary in its bony cup, cut from ear to ear: sphenoid bone and sinus below, cavernous sinuses with the carotids and eye nerves at the sides, chiasm and brain above. g = tumor 0 to 1
     G.sella = (x, y, k = 1, o = {}) => { const c = ctx, g = o.g || 0, up = Math.max(0, g - .4) * 60, col = o.col || '#c87ad0'; c.save(); c.translate(x, y); c.scale(k, k);
@@ -296,7 +301,7 @@
       for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * 34, 150); c.bezierCurveTo(s * 80, 142, s * 190, 158, s * 206, 156); c.bezierCurveTo(s * 196, 210, s * 100, 236, s * 40, 226); c.closePath(); c.fillStyle = '#c87a86'; c.fill(); c.save(); c.clip(); for (let i = 0; i < 12; i++) { for (const [q, w] of [[dk, 2.4], ['#f0b8bc', 1.6]]) { c.strokeStyle = q; c.lineWidth = w; c.beginPath(); const e = (q === dk ? 0 : 3); c.moveTo(s * 30, 158 + i * 7 + e); c.bezierCurveTo(s * 90, 150 + i * 8 + e, s * 160, 158 + i * 6 + e, s * 212, 150 + i * 4 + e); c.stroke(); } } c.restore(); c.strokeStyle = dk; c.lineWidth = 2; c.stroke(); }
       const R = [[3, -216], [60, -222], [130, -201], [190, -157], [230, -97], [250, -32], [246, 26], [236, 78], [204, 124], [138, 142], [82, 126], [50, 102], [46, 72], [26, 58], [3, 50]], Lf = mir(R, -1); if (hn) { Lf[10] = [-82 + 10 * hn, 126 + 16 * hn]; Lf[11] = [-50 + 22 * hn, 102 + 38 * hn]; Lf[12] = [-46 + 10 * hn, 72 + 14 * hn]; }
       const SU = [[[50, -224], [46, -190], [58, -168]], [[98, -215], [86, -182], [68, -164], [80, -146]], [[146, -194], [126, -162], [130, -130]], [[192, -156], [160, -136], [148, -108]], [[222, -112], [186, -102], [170, -80]], [[246, -62], [208, -62], [184, -46]], [[252, 6], [200, 12], [158, -4], [148, -44]], [[180, 6], [152, 12], [146, 36]], [[240, 72], [204, 62], [178, 72]], [[208, 126], [190, 104], [162, 98]], [[140, 146], [136, 118], [116, 108]], [[2, -152], [28, -148], [48, -132]], [[2, -106], [22, -102], [44, -98]], [[2, -218], [3, -150], [2, -80]]];
-      for (const [Q, s] of [[Lf, -1], [R, 1]]) { line(Q, 1); c.fillStyle = wm; c.fill(); c.save(); c.clip(); st(G.mix(cor, '#ffffff', .1), 36); st(cor, 30); for (const u of SU) { line(mir(u, s)); st(cor, 31); } for (const u of SU) { line(mir(u, s)); st('#c26e80', 13); st(dk, Math.max(1.4, 4.6 * (1 - sm * .7 - (s < 0 ? D / 160 : 0)))); } c.restore(); line(Q, 1); st('#8a4050', 2.4); }
+      for (const [Q, s] of [[Lf, -1], [R, 1]]) { line(Q, 1); c.fillStyle = wm; c.fill(); c.save(); c.clip(); st(G.mix(cor, '#ffffff', .1), 36); st(cor, 30); for (const u of SU) { line(mir(u, s)); st(cor, 31); } for (const u of SU) { line(mir(u, s)); st('#c26e80', 13); { const gap = (o.thin || 0) * 11; if (gap > 1) { st(dk, gap + 5); st('#2c3c5c', gap); } else st(dk, Math.max(1.4, 4.6 * (1 - sm * .7 - (s < 0 ? D / 160 : 0)))); } } c.restore(); line(Q, 1); st('#8a4050', 2.4); }
       // middle: callosum, deep nuclei, ventricles
       c.fillStyle = wm; const [mx, my] = P([0, -10]); c.fillRect(mx - 34, my - 62, 68, 118); line([[-84, -62], [-40, -84], [0, -78], [40, -84], [84, -62]]); st('#e8c4bc', 19); st('#fbeee6', 14);
       for (const s of [-1, 1]) { const v = s < 0 ? vl : vr, V = [[4, -62], [34, -72], [62, -62], [70, -44], [48, -40], [20, -28], [4, -26]].map(([X, Y]) => [s * (X < 6 ? X : 4 + (X - 4) * v), -48 + (Y + 48) * (v > 1 ? v : .25 + .75 * v)]); el(s * (66 + 14 * Math.max(0, v - 1)), -30, 13, 22, '#c4707e', s * -.4); line(V, 1); c.fillStyle = '#34569a'; c.fill(); st('#a8c4ec', 2.2);
@@ -348,7 +353,7 @@
     G.muscut = (x, y, rx, ry, rot = 0, o = {}) => { const c = ctx, col = o.col || '#b84a48'; c.save(); c.translate(x, y); c.rotate(rot); G.blobPath(0, 0, rx, ry, o.seed || 3, .05); c.fillStyle = G.mix(col, '#f0d0b8', .45); c.fill(); c.save(); c.clip(); const n = Math.round(rx * ry / 190); for (let i = 0; i < n; i++) { const a = i * 2.4, q = Math.sqrt((i + .5) / n), X = Math.cos(a) * rx * q, Y = Math.sin(a) * ry * q; c.fillStyle = G.mix(col, i % 3 ? '#7a1c24' : '#e08a80', .22); G.blobPath(X, Y, 11.5, 10, i, .14, 9); c.fill(); for (let k = 0; k < 7; k++) { c.fillStyle = 'rgba(255,190,176,.35)'; c.beginPath(); c.arc(X + Math.cos(k * .9) * 5.4 * (k ? 1 : 0), Y + Math.sin(k * .9) * 4.8 * (k ? 1 : 0), 1.7, 0, TAU); c.fill(); } } c.restore(); G.blobPath(0, 0, rx, ry, o.seed || 3, .05); c.strokeStyle = '#f4ecdc'; c.lineWidth = o.lw || 4; c.stroke(); c.strokeStyle = 'rgba(120,80,70,.5)'; c.lineWidth = 1; c.stroke(); c.restore(); };
     // a long bone cut across: hard ring with osteons, fatty marrow
     G.bonering = (x, y, r, sy = .85) => { const c = ctx; c.save(); c.translate(x, y); c.scale(1, sy); G.blobPath(0, 0, r, r, 2, .06); const g = c.createRadialGradient(-r * .3, -r * .3, 2, 0, 0, r); g.addColorStop(0, '#fbf0d6'); g.addColorStop(1, '#cdb48a'); c.fillStyle = g; c.fill(); c.strokeStyle = '#8a7048'; c.lineWidth = 1.6; c.stroke(); for (let i = 0; i < 40; i++) { const a = i * 2.4, q = r * (.62 + hash(i) * .3), R = r * .07; c.strokeStyle = 'rgba(140,110,70,.6)'; c.lineWidth = .8; c.beginPath(); c.arc(Math.cos(a) * q, Math.sin(a) * q, R, 0, TAU); c.stroke(); c.fillStyle = '#7a4a30'; c.beginPath(); c.arc(Math.cos(a) * q, Math.sin(a) * q, R * .3, 0, TAU); c.fill(); } G.blobPath(0, 0, r * .52, r * .5, 5, .08); c.fillStyle = '#e8b860'; c.fill(); c.save(); c.clip(); for (let i = 0; i < 40; i++) { const a = i * 2.4, q = r * .5 * Math.sqrt(i / 40); c.fillStyle = i % 5 ? '#f6dc98' : '#b8343c'; c.beginPath(); c.arc(Math.cos(a) * q, Math.sin(a) * q, r * .062, 0, TAU); c.fill(); c.strokeStyle = 'rgba(150,100,40,.5)'; c.stroke(); } c.restore(); c.restore(); };
-    const KD = new Map(); G.kidcut = (x, y, k = 1, o = {}) => { const c0 = ctx, dil = o.dil || 0, sick = Math.round((o.sick || 0) * 8) / 8, S = 2, key = 'k' + sick; let cv = KD.get(key);
+    const KD = new Map(); G.kidcut = (x, y, k = 1, o = {}) => { const c0 = ctx, dil = o.dil || 0, sick = Math.round((o.sick || 0) * 8) / 8, S = 3, key = 'k' + sick; let cv = KD.get(key);
       const outline = c => { c.beginPath(); c.moveTo(38, -146); c.bezierCurveTo(-30, -178, -112, -120, -116, -8); c.bezierCurveTo(-118, 108, -44, 176, 30, 148); c.bezierCurveTo(84, 124, 62, 74, 40, 44); c.bezierCurveTo(24, 20, 24, -14, 40, -40); c.bezierCurveTo(66, -78, 90, -122, 38, -146); c.closePath(); };
       if (!cv) { cv = document.createElement('canvas'); cv.width = 260 * S; cv.height = 360 * S; const c = cv.getContext('2d'); c.scale(S, S); c.translate(140, 180); let r0 = 77; const R = () => (r0 = (r0 * 16807 + 11) % 2147483647) / 2147483647;
         outline(c); const g = c.createRadialGradient(20, 0, 40, -10, 0, 170); g.addColorStop(0, G.mix('#a8483f', '#a08070', sick)); g.addColorStop(.75, G.mix('#b85a4c', '#b0988a', sick)); g.addColorStop(1, G.mix('#8a3430', '#8a7468', sick)); c.fillStyle = g; c.fill(); c.save(); c.clip();
@@ -619,9 +624,12 @@
         ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(2, 3, r, r * tum * .9, 0, 0, TAU); ctx.fill();
         ctx.scale(1, tum);
         const g = ctx.createRadialGradient(0, 0, r * .05, 0, 0, r);
-        g.addColorStop(0, G.mix(col, '#ffffff', tum > .8 ? .22 : .05)); g.addColorStop(.32, G.mix(col, '#000000', .12)); g.addColorStop(.62, col); g.addColorStop(.8, G.mix(col, '#ffffff', .2)); g.addColorStop(.95, G.mix(col, '#000000', .2)); g.addColorStop(1, G.mix(col, '#000000', .45));
+        g.addColorStop(0, G.mix(col, '#ff9a80', tum > .75 ? .3 : .1)); g.addColorStop(.3, G.mix(col, '#ff7a60', .1)); g.addColorStop(.5, G.mix(col, '#300008', .16)); g.addColorStop(.72, G.mix(col, '#ff8a78', .16)); g.addColorStop(.9, G.mix(col, '#300008', .14)); g.addColorStop(1, G.mix(col, '#200006', .5));
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill();
-        ctx.strokeStyle = G.rgba(G.mix(col, '#ffffff', .55), .55); ctx.lineWidth = r * .1; ctx.beginPath(); ctx.arc(0, 0, r * .78, Math.PI * 1.05, Math.PI * 1.6); ctx.stroke();
+        // the light stands still while the cell turns: the hollow is dark on the side toward it and bright on the far side, the rim the other way round
+        const li = -2.2 - ang, lx = Math.cos(li), ly = Math.sin(li), d = ctx.createLinearGradient(lx * r * .55, ly * r * .55, -lx * r * .55, -ly * r * .55);
+        d.addColorStop(0, 'rgba(50,0,8,.34)'); d.addColorStop(.5, 'rgba(50,0,8,0)'); d.addColorStop(1, 'rgba(255,190,170,.26)'); ctx.fillStyle = d; ctx.beginPath(); ctx.arc(0, 0, r * .52, 0, TAU); ctx.fill();
+        const h = ctx.createRadialGradient(lx * r * .7, ly * r * .7, 0, lx * r * .7, ly * r * .7, r * .5); h.addColorStop(0, 'rgba(255,232,224,.5)'); h.addColorStop(.35, 'rgba(255,214,204,.2)'); h.addColorStop(1, 'rgba(255,214,204,0)'); ctx.fillStyle = h; ctx.beginPath(); ctx.arc(0, 0, r * .97, 0, TAU); ctx.fill();
         ctx.restore(); return;
       }
       ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(ang); ctx.scale(1, .82);
@@ -629,13 +637,18 @@
       g.addColorStop(0, G.mix(col, '#000000', .25)); g.addColorStop(.45, G.mix(col, '#000000', .1)); g.addColorStop(.75, G.mix(col, '#ffffff', .15)); g.addColorStop(1, G.mix(col, '#000000', .3));
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill(); ctx.restore();
     };
+    // the lumps of a scarred liver over the whole organ drawn with G.art('liver', x, y, w): regenerating nodules between pale bands of scar
+    const LIVR = [0.493, 0.417, 0.362, 0.324, 0.301, 0.279, 0.242, 0.267, 0.295, 0.315, 0.348, 0.384, 0.51, 0.56, 0.496, 0.457, 0.432, 0.42, 0.418, 0.424, 0.435, 0.443, 0.44, 0.426, 0.402, 0.379, 0.357, 0.343, 0.337, 0.335, 0.335, 0.36, 0.413, 0.507, 0.615, 0.565];
+    G.livernod = (x, y, w, k = 1, o = {}) => { if (k < .02) return; const sx = o.sx || 1, cv = keepCv(['ln', Math.round(w)].join('|'), w, w * 0.846, c => { const ox = w * 0.42, oy = w * 0.355; c.beginPath(); for (let i = 0; i < 36; i++) { const a = i / 36 * TAU, r = LIVR[i] * w * .985; c.lineTo(ox + Math.cos(a) * r, oy + Math.sin(a) * r); } c.closePath(); c.clip(); c.fillStyle = 'rgba(226,206,170,.5)'; c.fillRect(0, 0, w, w); const st = w / 19; let n = 0; for (let j = -1; j < 18; j++) for (let i = -1; i < 21; i++) { n++; const px = (i + (j % 2) * .5) * st + (hash(n) - .5) * st * .5, py = j * st * .86 + (hash(n * 3) - .5) * st * .5, r = st * (.42 + hash(n * 7) * .2), g = c.createRadialGradient(px - r * .35, py - r * .45, r * .05, px, py, r); g.addColorStop(0, '#eebb7c'); g.addColorStop(.6, G.mix('#b56a34', '#96432a', hash(n * 5))); g.addColorStop(1, '#6a321c'); c.fillStyle = g; c.beginPath(); for (let q = 0; q <= 14; q++) { const t = q / 14 * TAU, R = r * (1 + .09 * Math.sin(t * 3 + n)); c.lineTo(px + Math.cos(t) * R, py + Math.sin(t) * R); } c.fill(); } });
+      ctx.save(); ctx.globalAlpha *= k; ctx.translate(x, y); ctx.scale(sx, 1); ctx.drawImage(cv, -w / 2, -w * 0.4228, w, w * 0.846); ctx.restore(); };
+    // a platelet: at rest a smooth small disc, switched on (act 0..1) a rounder body that spreads a thin skirt and pushes out feelers of uneven length
     G.platelet = (x, y, r = 6, act = 0, a = 1) => {
-      if (G.real) { const [jx, jy] = G.jxy(x, y, .8); x += jx; y += jy; }
-      ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.fillStyle = '#e9c46a'; ctx.strokeStyle = '#b08a2a'; ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      const n = 10; for (let i = 0; i <= n; i++) { const an = i / n * TAU, k = 1 + act * (i % 2 ? .9 : -.1); ctx.lineTo(Math.cos(an) * r * k, Math.sin(an) * r * .7 * k); }
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-      if (G.real) { ctx.fillStyle = 'rgba(150,80,140,.75)'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(Math.cos(i * 1.7) * r * .4, Math.sin(i * 2.3) * r * .25, r * .16, 0, TAU); ctx.fill(); } }
+      const sd = Math.round(r * 7 + hash(Math.round(x / 40) + Math.round(y / 40) * 9) * 0); if (G.real) { const [jx, jy] = G.jxy(x, y, .8); x += jx; y += jy; }
+      ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.lineJoin = ctx.lineCap = 'round'; const q = clamp(act), R = r * (.98 - q * .2), sy = .68 + q * .24, n = 9;
+      const F = i => { const an = i / n * TAU + (hash(i * 3 + sd) - .5) * .5, L = r * q * (.4 + hash(i * 7 + sd) * .9), b = (hash(i + sd) - .5) * .7 + (G.real ? Math.sin(G.t * 1.1 + i * 2) * .08 : 0); return [an, L, b]; };
+      const shape = g => { ctx.beginPath(); for (let i = 0; i < n; i++) { const [an, L, b] = F(i), w = .2, e = R + g, tip = e + L, ax = an + b * .35; const P = (t, d) => [Math.cos(t) * d, Math.sin(t) * d * sy], p0 = P(an - w, e), pt = P(ax - .035, tip), pu = P(ax + .035, tip), p1 = P(an + w, e), c0 = P(an - .05, e + L * .3), c1 = P(an + .07, e + L * .3); i ? ctx.lineTo(...p0) : ctx.moveTo(...p0); if (L > .6) { ctx.quadraticCurveTo(...c0, ...pt); ctx.lineTo(...pu); ctx.quadraticCurveTo(...c1, ...p1); } else ctx.quadraticCurveTo(...P(an, e * 1.02), ...p1); const nx = F((i + 1) % n), mid = (an + w + nx[0] - w + (i === n - 1 ? TAU : 0)) / 2; ctx.quadraticCurveTo(...P(mid, e * 1.04), ...P(nx[0] - w, e)); } ctx.closePath(); };
+      shape(0); const g = ctx.createRadialGradient(-R * .3, -R * .35, R * .1, 0, 0, R * (1.15 + q)); g.addColorStop(0, '#f6e2ae'); g.addColorStop(.45, '#e2bd6c'); g.addColorStop(1, '#b98a3e'); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = 'rgba(112,70,26,.8)'; ctx.lineWidth = Math.max(.7, r * .07); ctx.stroke();
+      if (r > 4) { ctx.save(); ctx.scale(1, sy); const m = ctx.createRadialGradient(0, 0, 0, 0, 0, R * .72); m.addColorStop(0, 'rgba(150,84,132,' + (.42 + q * .2) + ')'); m.addColorStop(1, 'rgba(150,84,132,0)'); ctx.fillStyle = m; ctx.beginPath(); ctx.arc(0, 0, R * .72, 0, TAU); ctx.fill(); const k = r > 12 ? 11 : 5, pull = 1 - q * .35; for (let i = 0; i < k; i++) { const t = i * 2.4 + sd, d = Math.sqrt((i + .6) / k) * R * .66 * pull; ctx.fillStyle = i % 4 ? 'rgba(122,58,112,.8)' : 'rgba(70,40,96,.85)'; ctx.beginPath(); ctx.arc(Math.cos(t) * d, Math.sin(t) * d, r * (r > 12 ? .075 : .13), 0, TAU); ctx.fill(); } ctx.restore(); }
       ctx.restore();
     };
     G.wbc = (x, y, r = 22, a = 1, col = '#e8e2f2') => {
@@ -743,7 +756,7 @@
       const K = (o.k || 1) * G.ts, fs0 = o.fs || (pad ? 15 : 16), wt = o.w || (pad ? (o.b ? 700 : 600) : 600), al = pad ? 'center' : o.al || 'center', px = pad ? 7 : 0, py = pad ? 4.5 : 0;
       const make = ([k, n, d, e = 0]) => { const fs = Math.round(fs0 * k), font = `${wt} ${fs}px system-ui,sans-serif`, ls = split(s, n), lh = fs * 1.2, w = Math.max(...ls.map(l => wide(font, l))) + 2 * px, h = (ls.length - 1) * lh + fs * (pad ? 1 : 1.14) + (pad ? 9 : 0);
         let x0 = al === 'center' ? x - w / 2 : al === 'right' || al === 'end' ? x - w : x, y0 = y + d * lh - h / 2; x0 += e * w;
-        if (w <= W - 8) x0 = clamp(x0, 4, W - w - 4); if (o.box) y0 = clamp(y0, o.box[1], Math.max(o.box[1], o.box[3] - h)); if (FIT.on || pad) y0 = clamp(y0, pad ? 4 : 1, H - h - (pad ? 4 : 1));
+        if (w <= VW - 8) x0 = clamp(x0, 4, VW - w - 4); if (o.box) y0 = clamp(y0, o.box[1], Math.max(o.box[1], o.box[3] - h)); if (FIT.on || pad) y0 = clamp(y0, pad ? 4 : 1, H - h - (pad ? 4 : 1));
         return {ls, fs, font, lh, w, h, x0, y0, x1: x0 + w, y1: y0 + h, al, px, n: ls.length, far: e || Math.abs(d) > 2.3}; };
       const first = [K, 1, 0];
       if (!FIT.on || o.raw || (s.length < 6 && !pad) || !ctx.getTransform) { const r = make(first); if (FIT.on && s.length > 5) keep(r, '', 1); return r; }
@@ -755,7 +768,7 @@
       if (!pad && !home && !FIT.free.has(key)) for (const b of FIT.box) { const w = b.x1 - b.x0, h = b.y1 - b.y0; if (!FIT.was.has(b.id) || cy < b.y0 || cy > b.y1 || h < bh * .85 || w < bw * .5) continue;
         if (!((cx > b.x0 && cx < b.x1) || (al === 'left' && x + q.x >= b.x0 && x + q.x < b.x1 - 6))) continue; if (!home || w * h < (home.x1 - home.x0) * (home.y1 - home.y0)) home = b; }
       const tall = o.box || home && base.y0 >= home.y0 - 1 && base.y1 <= home.y1 + 1;
-      const bad = r => { const p = P(r); let v = 0; if (r.w > W - 8) v += (r.w - W + 8) * 40;
+      const bad = r => { const p = P(r); let v = 0; if (r.w > VW - 8) v += (r.w - VW + 8) * 40;
         if (home) { v += Math.max(0, home.x0 + 2 - p.x0) * 30 + Math.max(0, p.x1 - home.x1 + 2) * 30; if (tall) v += Math.max(0, home.y0 - p.y0) * 30 + Math.max(0, p.y1 - home.y1) * 30; }
         const hit = u => { if (o.top || u.key === key) return; const ox = Math.min(u.x1, p.x1) - Math.max(u.x0, p.x0), oy = Math.min(u.y1, p.y1) - Math.max(u.y0, p.y0); if (ox > 2 && oy > Math.min(u.lh || 16, r.fs) * .06) v += ox * oy; };
         FIT.put.forEach(hit); FIT.fixed.forEach(hit); FIT.hard.forEach(hit); return v; };
@@ -805,7 +818,7 @@
     // a panel a scene draws for its own words: captions keep clear of it
     G.taken = (x, y, w, h) => { if (FIT.on) keep({x0: x, y0: y, x1: x + w, y1: y + h}, '', 1); };
     const drawWords = (r, col) => { const hu = FIT.hush; FIT.hush = true; ctx.font = r.font; ctx.fillStyle = col; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; const top = r.y0 + (r.h - (r.ls.length - 1) * r.lh) / 2, iw = r.w - 2 * r.px;
-      r.ls.forEach((l, i) => { const lw = wide(r.font, l), lx = r.x0 + r.px + (r.al === 'left' || r.al === 'start' ? 0 : r.al === 'center' ? (iw - lw) / 2 : iw - lw); ctx.font = r.font; if (r.halo) { const F = r.font, X = lw > W - 8 ? 4 : lx, Y = top + i * r.lh + (r.px ? .5 : 0); G.later(() => { ctx.font = F; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(3,7,12,.5)'; ctx.lineWidth = 6; ctx.strokeText(l, X, Y); ctx.strokeStyle = 'rgba(3,7,12,.8)'; ctx.lineWidth = 3; ctx.strokeText(l, X, Y); }); } if (lw > W - 8) ctx.fillText(l, 4, top + i * r.lh, W - 8); else ctx.fillText(l, lx, top + i * r.lh + (r.px ? .5 : 0)); }); FIT.hush = hu; };
+      r.ls.forEach((l, i) => { const lw = wide(r.font, l), lx = r.x0 + r.px + (r.al === 'left' || r.al === 'start' ? 0 : r.al === 'center' ? (iw - lw) / 2 : iw - lw); ctx.font = r.font; if (r.halo) { const F = r.font, X = lw > VW - 8 ? 4 : lx, Y = top + i * r.lh + (r.px ? .5 : 0); G.later(() => { ctx.font = F; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(3,7,12,.5)'; ctx.lineWidth = 6; ctx.strokeText(l, X, Y); ctx.strokeStyle = 'rgba(3,7,12,.8)'; ctx.lineWidth = 3; ctx.strokeText(l, X, Y); }); } if (lw > VW - 8) ctx.fillText(l, 4, top + i * r.lh, W - 8); else ctx.fillText(l, lx, top + i * r.lh + (r.px ? .5 : 0)); }); FIT.hush = hu; };
     // labels are drawn last (G.done), so nothing in the drawing covers their words
     G._label = (x, y, text, tx, ty, o = {}) => {
       if (FIT.on && !FIT.hush && ctx.getTransform) FIT.late.push([ctx.getTransform(), ctx.globalAlpha, [x, y, text, tx, ty, o]]); else drawLabel(x, y, text, tx, ty, o);
@@ -814,7 +827,7 @@
     const drawLabel = (x, y, text, tx, ty, o) => {
       ctx.save(); ctx.globalAlpha *= o.a ?? 1; text = String(text);
       tx = tx ?? x; ty = ty ?? y; const r = fitWords(tx, ty, text, Object.assign({}, o, {a: 1}), true); FIT.hush = true;
-      if (tx !== x || ty !== y || r.far) { ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(clamp(tx, r.x0 + 6, r.x1 - 6), clamp(ty, r.y0, r.y1)); ctx.stroke(); G.dot(x, y, 2.5, '#ffffff'); }
+      if (tx !== x || ty !== y || r.far) { ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.4 * (G.zw || 1); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(clamp(tx, r.x0 + 6, r.x1 - 6), clamp(ty, r.y0, r.y1)); ctx.stroke(); G.dot(x, y, 2.5 * (G.zw || 1), '#ffffff'); }
       ctx.fillStyle = o.bg || 'rgba(8,14,20,.82)'; ctx.strokeStyle = o.col || 'rgba(127,214,232,.8)'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(r.x0, r.y0, r.w, r.h, 7) : ctx.rect(r.x0, r.y0, r.w, r.h); ctx.fill(); ctx.stroke(); FIT.hush = false;
       drawWords(r, o.col || '#e8f6fa'); ctx.restore();
@@ -925,7 +938,7 @@
     G.tissue = (x, y, w, h, col, seed = 1, n = 160, a = 1) => {
       if (G.real && w > 20 && h > 20) { // packed cells with membranes and nuclei, threaded by a capillary with moving red cells (drawn once, cached)
         const key = [Math.round(w), Math.round(h), col, seed].join('|'); let c = TC.get(key);
-        if (!c) { c = document.createElement('canvas'); c.width = Math.round(w * 1.6); c.height = Math.round(h * 1.6); const g = c.getContext('2d'); g.scale(1.6, 1.6); g.fillStyle = col; g.fillRect(0, 0, w, h);
+        if (!c) { c = document.createElement('canvas'); const S = dens(w, h); c.width = Math.round(w * S); c.height = Math.round(h * S); const g = c.getContext('2d'); g.scale(S, S); g.fillStyle = col; g.fillRect(0, 0, w, h);
           // cells share their walls, like real packed tissue: a bent honeycomb whose corners are the same for all neighbors
           const cs = Math.max(20, Math.sqrt(w * h / Math.max(20, n * .8))), dy = cs * .87, V = (px, py) => [px + (hash(Math.round(px * 3.1) + Math.round(py * 7.3) * 1.7 + seed) - .5) * cs * .34, py + (hash(Math.round(px * 5.3) + Math.round(py * 2.9) * 1.3 + seed * 2) - .5) * cs * .34]; let i = 0;
           g.fillStyle = G.mix(col, '#5a1a2a', .5); g.fillRect(0, 0, w, h);
@@ -947,7 +960,7 @@
     // dark readout box with lines [[text, colour], ...]
     G.readout = (x, y, w, lines, fs = 16) => { const rw = G._rw; G._rw = false;
       const ts = G.ts || 1; let f = Math.min(fs, fs * 1.25 / ts);
-      if (ts > 1) { const need = Math.max(...lines.map(([t]) => wide(`600 ${Math.round(f * ts)}px system-ui,sans-serif`, String(t)))) + 28; w = Math.max(w, Math.min(need, w * 1.4)); x = Math.min(x, W - 8 - w); }   // on a phone the box widens for its words
+      if (ts > 1) { const need = Math.max(...lines.map(([t]) => wide(`600 ${Math.round(f * ts)}px system-ui,sans-serif`, String(t)))) + 28; w = Math.max(w, Math.min(need, w * 1.4)); x = Math.min(x, VW - 8 - w); }   // on a phone the box widens for its words
       y = Math.max(2, Math.min(y, H - 4 - 16 - lines.length * (fs + 12)));
       for (const [t] of lines) { const lw = wide(`600 ${Math.round(f * ts)}px system-ui,sans-serif`, String(t)); if (lw > w - 24) f *= (w - 24) / lw; }   // the longest line sets the size, so none runs past the box
       ctx.fillStyle = 'rgba(5,10,14,.86)'; ctx.fillRect(x, y, w, 16 + lines.length * (fs + 12)); G.taken(x, y, w, 16 + lines.length * (fs + 12));
@@ -1006,7 +1019,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 .cvchip:hover{background:#173d26}
 .sdock button.cv,.studyrow button.cv{border-color:#5fd08a}.sdock button.cv:hover,.studyrow button.cv:hover{background:#173d26}
 @media(max-width:600px){#cvpan{left:4px!important;right:4px;width:auto!important;top:auto!important;bottom:4px;height:min(80vh,640px)!important;height:min(80dvh,640px)!important;resize:none}
-#cvpan .cvw{flex:none;aspect-ratio:5/3;min-height:0}#cvpan>.zm{position:static;flex-wrap:wrap;padding:7px 9px 0;flex:none}#cvpan>.zm:empty{display:none}#cvpan:not(.winbig) .hd{flex-wrap:wrap}#cvpan:not(.winbig) .hd select{order:9;flex:1 1 100%}#cvpan:not(.winbig) .hd .x{margin-left:auto}#cvpan .nar{max-height:none;flex:1 1 auto}#cvpan button{padding:6px 9px}}`;
+#cvpan .cvw{flex:none;aspect-ratio:var(--cva,5/3);min-height:0}#cvpan>.zm{position:static;flex-wrap:wrap;padding:7px 9px 0;flex:none}#cvpan>.zm:empty{display:none}#cvpan:not(.winbig) .hd{flex-wrap:wrap}#cvpan:not(.winbig) .hd select{order:9;flex:1 1 100%}#cvpan:not(.winbig) .hd .x{margin-left:auto}#cvpan .nar{max-height:none;flex:1 1 auto}#cvpan button{padding:6px 9px}}`;
 
   let pan, cv, ctx, G, cur = null, step = 0, sv = [], txOn = false, txv = 0, play = false, playT = 0, raf = 0, t0 = performance.now(), tPrev = 0, ctxHit = '';
   const scenes = () => SC.filter(s => !s.sim || s.sim === here);
@@ -1034,12 +1047,14 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     q('.lb').onclick = () => { G.lab = !G.lab; q('.lb').classList.toggle('on', G.lab); };
     q('.tx').onclick = () => { txOn = !txOn; ui(); };
     pan.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(step + 1); else if (e.key === 'ArrowLeft') go(step - 1); else if (e.key === 'Escape') close(); });
-    cv.addEventListener('click', () => go(step + 1));
+    if (window.DrawView) { zoom = window.DrawView.attach(cv, W, H); window.DrawView.on.push(size); }
+    cv.addEventListener('click', () => { if (!zoom || zoom.tap()) go(step + 1); });
     drag(); new ResizeObserver(size).observe(q('.cvw'));
     document.addEventListener('visibilitychange', () => { if (!document.hidden && pan.classList.contains('on')) loop(); });
   }
+  let zoom = null;
   function size() {
-    const r = {width: cv.parentElement.clientWidth, height: cv.parentElement.clientHeight}, d = Math.min(2, window.devicePixelRatio || 1);   // layout size: the box can be turned sideways
+    const r = {width: cv.parentElement.clientWidth, height: cv.parentElement.clientHeight}, d = window.DrawView ? window.DrawView.ratio(r.width, r.height) : Math.min(2, window.devicePixelRatio || 1);   // layout size: the box can be turned sideways
     cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d));
   }
   function fill() {
@@ -1053,7 +1068,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   }
   function load(id) {
     const s = byId(id) || scenes()[0]; if (!s) return;
-    cur = s; step = 0; sv = s.steps.map((_, i) => i === 0 ? 1 : 0); txOn = false; txv = 0; t0 = performance.now(); playT = 0;
+    if (zoom) zoom.reset(); cur = s; step = 0; sv = s.steps.map((_, i) => i === 0 ? 1 : 0); txOn = false; txv = 0; t0 = performance.now(); playT = 0;
     if (s.init) s.init(G);
     fill(); ui();
   }
@@ -1090,28 +1105,32 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   }
   // the zoom buttons: over the top right corner of the picture when it is wide (words keep clear of them), in their own row
   // under it on an upright phone, where they would cover the words
+  function frame(small) {
+    const w = small && cur && !(cur.sim === 'vascular' && cur.id === 'pe-organ') && FRAME[cur.id] || W; if (w === VW) return; VW = w; if (zoom) zoom.width(w);
+    cv.parentElement.style.setProperty('--cva', w + '/' + H);
+  }
   function placeZoom() {
     const zm = pan.querySelector('.zm'), row = innerWidth <= 600 && !document.documentElement.classList.contains('winside');
     if (row !== (zm.parentElement === pan)) { if (row) pan.querySelector('.cvw').after(zm); else pan.querySelector('.cvw').appendChild(zm); }
     if (row || !zm.children.length) return null;
-    const s = Math.min(cv.clientWidth / W, cv.clientHeight / H) || 1, w = (zm.offsetWidth + 10 - (cv.clientWidth - W * s) / 2) / s, h = (zm.offsetHeight + 10 - (cv.clientHeight - H * s) / 2) / s;
-    return w > 0 && h > 0 ? [W - w, 0, w, h] : null;
+    const s = Math.min(cv.clientWidth / VW, cv.clientHeight / H) || 1, w = (zm.offsetWidth + 10 - (cv.clientWidth - VW * s) / 2) / s, h = (zm.offsetHeight + 10 - (cv.clientHeight - H * s) / 2) / s;
+    return w > 0 && h > 0 ? [VW - w, 0, w, h] : null;
   }
   function draw(t) {
     const zr = placeZoom(), cw = cv.width, ch = cv.height; if (!cur || cw < 2) return;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#05090d'; ctx.fillRect(0, 0, cw, ch);
-    const s = Math.min(cw / W, ch / H); ctx.setTransform(s, 0, 0, s, (cw - W * s) / 2, (ch - H * s) / 2);
-    { const css = s / (window.devicePixelRatio || 1); G.ts = css < .66 ? Math.min(1.75, .66 / css) : 1; }
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); G.fx = !!(window.TissueFX && window.TissueFX.on); G.clean = !!window.CellView.clean || G.ts > 1; G.rows = [];
+    const full = Math.min(cw / W, ch / H) * cv.clientWidth / cw, small = full < .66; frame(small); const s = Math.min(cw / VW, ch / H); if (zoom) zoom.set(ctx, s, (cw - VW * s) / 2, (ch - H * s) / 2); else ctx.setTransform(s, 0, 0, s, (cw - VW * s) / 2, (ch - H * s) / 2);
+    const css = s * cv.clientWidth / cw; G.ts = small ? Math.max(1, Math.min(1.75, .66 / css)) : 1; G.zw = zoom ? 1 / zoom.words() : 1; G.ts *= G.zw;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, H); ctx.clip(); G.fx = !!(window.TissueFX && window.TissueFX.on); G.clean = !!window.CellView.clean || small; G.rows = [];
     G.scene = cur.id; G.begin(cur.id + step + (txOn ? 't' : '') + G.ts.toFixed(2)); G.t = t; G.step = step; G.on = i => i < 0 ? 1 : ease(sv[i] ?? 0); G.only = i => ease(sv[i] ?? 0) * (1 - ease(sv[i + 1] ?? 0)); G.tx = ease(txv); G.n = cur.steps.length;
-    if (zr) G.taken(...zr);
+    if (zr) G.taken(...zr); if (zoom && zoom.k === 1) { const q = 44 / css; G.taken(VW - q, H - q, q, q); }
     G._rw = true; try { cur.draw(G); } catch (e) { console.warn('cellview', cur.id, e); } G._rw = false;
-    if (G.fx) { ctx.restore(); ctx.save(); G.finish({x: (cw - W * s) / 2, y: (ch - H * s) / 2, w: W * s, h: H * s}); } else try { G.post(); } catch (e) {}
-    G.done(); ctx.restore(); cap();
+    if (G.fx) { ctx.restore(); ctx.save(); { const b = {x: (cw - VW * s) / 2, y: (ch - H * s) / 2, w: VW * s, h: H * s}; G.finish(zoom ? zoom.box(b) : b); } } else try { G.post(); } catch (e) {}
+    G.done(); ctx.restore(); capOn = small; cap();
   }
   // in a small window the values are written as text under the picture, not over the drawing
-  let capT = '';
-  function cap() { const el = pan.querySelector('.nar .cap'); if (!el) return; const rows = G.ts > 1 && !window.CellView.clean && G.lab ? G.rows.filter(r => String(r[0] || '').trim()) : [], h = rows.map(r => `<span style="color:${esc(r[1] || '#e8eef5')}">${esc(r[0])}</span>`).join(''); if (h !== capT || (h && !el.firstChild)) { capT = h; el.innerHTML = h; el.classList.toggle('on', !!h); } }
+  let capT = '', capOn = false;
+  function cap() { const el = pan.querySelector('.nar .cap'); if (!el) return; const rows = capOn && !window.CellView.clean && G.lab ? G.rows.filter(r => String(r[0] || '').trim()) : [], h = rows.map(r => `<span style="color:${esc(r[1] || '#e8eef5')}">${esc(r[0])}</span>`).join(''); if (h !== capT || (h && !el.firstChild)) { capT = h; el.innerHTML = h; el.classList.toggle('on', !!h); } }
   function drag() {
     const hd = pan.querySelector('.hd'), grip = pan.querySelector('.grip');
     const key = 'cv:pos:' + here; let sx, sy, ox, oy, ow, oh, mode = '';
