@@ -3,15 +3,15 @@
 // (needle, guidewire, dilator, catheter, balloon, tunnel) and the physiology running (blood, urine, dialysate).
 // Tap a layer to read about it. Scenes and text live in cutspecs.js. Opened from the device view and the device list.
 // Shared copy (root cutaway.js, copied into each simulator folder with cutlib.js). Loaded as
-// <script type="module" src="cutaway.js?v=676" data-sim="<folder>" [data-three="../nervous-system/"]>. Exposes
+// <script type="module" src="cutaway.js?v=728" data-sim="<folder>" [data-three="../nervous-system/"]>. Exposes
 // window.__cut = {has(key), open(key), list()}; the shared device view (devview.js) adds a "🔍 Insertion cutaway" button for
 // any device that has a scene. Every sim also gets a "🔍 Insertion cutaways" button in its study dock (a list of its scenes),
 // "🔍 Insertion cutaway" chips on its own floating cards whose heading names a device (KW in cutlib2.js), and ?cut=<scene>.
 // three.js loads only when a cutaway is first opened (data-three gives its folder; default this folder).
 import {makeBody} from '../cutbody.js?v=330';
 import {makeWhy} from '../cutfx.js?v=330';
-import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=674';
-import {CUT2, MAP2, KW} from './cutlib2.js?v=676';
+import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=728';
+import {CUT2, MAP2, KW} from './cutlib2.js?v=728';
 const CUT = {...CUT1, ...CUT2}, MAP = {...MAP1};
 for (const [k, m] of Object.entries(MAP2)) MAP[k] = {...(MAP[k] || {}), ...m};
 let THREE, OrbitControls, CLIP;
@@ -24,6 +24,7 @@ async function libs() {
 }
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+const rich = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(/ *\/\/ */).map((p, i, a) => a.length > 1 ? `<p>${p}</p>` : p).join('');   // **bold** and // for a new paragraph (tools/cellview/words/cuts.txt)
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const toV = p => p.isVector3 ? p.clone() : V(p[0], p[1], p[2] ?? -0.35);
 const ease = t => t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
@@ -282,7 +283,7 @@ function go(i, keep) {
   st.from = st.cur ? {...st.cur} : stateAt(spec, i); st.to = stateAt(spec, i); st.t0 = performance.now(); st.i = i; st.step = spec.steps[i];
   const h = st.host, s = spec.steps[i];
   h.querySelector('#cutn').textContent = `${i + 1} / ${spec.steps.length}`;
-  h.querySelector('#cutt').textContent = s.t; h.querySelector('#cutx').innerHTML = esc(s.x) + (s.phys ? `<div class="cutphys"><b>Physiology:</b> ${esc(s.phys)}</div>` : '');
+  h.querySelector('#cutt').textContent = s.t; h.querySelector('#cutx').innerHTML = rich(s.x) + (s.phys ? `<div class="cutphys"><b>Why:</b> ${rich(s.phys)}</div>` : '');
   h.querySelectorAll('#cutdots i').forEach((d, j) => d.classList.toggle('on', j === i));
   for (const L of R3.layers) { const on = s.hl && s.hl.includes(L.L.n); const mats = Array.isArray(L.m.material) ? L.m.material : [L.m.material]; mats.forEach(x => x.emissive?.setRGB(on ? 0.18 : 0, on ? 0.16 : 0, on ? 0.05 : 0)); }
   if (s.cam) { st.camFrom = {p:R3.camera.position.clone(), t:R3.controls.target.clone()}; st.camTo = {p:V(...s.cam.pos).sub(V(...s.cam.at)).multiplyScalar(R3.camF || 1).add(V(...s.cam.at)), t:V(...s.cam.at)}; } else st.camTo = null;
@@ -304,7 +305,7 @@ function loop(now) {
   if (st.camTo && !st.body.active() && !st.body.busy()) { R3.camera.position.lerpVectors(st.camFrom.p, st.camTo.p, k); R3.controls.target.lerpVectors(st.camFrom.t, st.camTo.t, k); if (k >= 1) st.camTo = null; }
   drawDevice(v, st.spec); flowTick(dt, v, st.spec); for (const f of R3.anim) f(dt);
   st.why.tick(dt); if (!st.body.frame(now, v)) { drawLabels(); st.why.labels(project); }
-  if (st.play && k >= 1 && now - st.t0 > (st.slow ? 9000 : 6000)) { if (st.i < st.spec.steps.length - 1) go(st.i + 1); else st.play = false; }
+  if (st.play && k >= 1 && now - st.t0 > (st.slow ? 24000 : 15000)) { if (st.i < st.spec.steps.length - 1) go(st.i + 1); else st.play = false; }
   st.raf = requestAnimationFrame(loop);
 }
 const SIM = document.querySelector('script[src*="cutaway.js"]')?.dataset.sim || '';
@@ -344,7 +345,7 @@ function cutCss() {
 .cuthint{position:absolute;left:8px;bottom:6px;color:#9ab;pointer-events:none}
 .cutnav{margin:6px 0;align-items:center;flex-wrap:wrap;gap:4px}#cutn{min-width:48px;text-align:center}
 #cutdots{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0 4px}#cutdots i{width:16px;height:6px;border-radius:3px;background:#2c4452;cursor:pointer}#cutdots i.on{background:#ffd166}
-#cutt{margin:6px 0 2px}#cutx{font-size:14px;line-height:1.45}.cutphys{margin-top:6px;padding:6px 8px;border-left:3px solid #6fd6ff;background:rgba(111,214,255,.07);border-radius:4px}
+#cutt{margin:6px 0 2px}#cutx{font-size:14px;line-height:1.5}#cutx p{margin:0 0 7px}.cutphys{margin-top:6px;padding:6px 8px;border-left:3px solid #6fd6ff;background:rgba(111,214,255,.07);border-radius:4px}
 #cutinfo{margin:8px 0;padding:6px 8px;border:1px dashed #2c4452;border-radius:8px}
 .cutmore{font-size:13.5px;line-height:1.45}.cutmore ul,.cutmore ol{padding-left:18px;margin:4px 0}
 @media (max-width:700px){.cutwrap{aspect-ratio:1/1}.cutlab .cl{font-size:10.5px}}`; document.head.appendChild(c); }
