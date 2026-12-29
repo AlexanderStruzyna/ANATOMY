@@ -136,7 +136,7 @@
   // ---------- liver, pancreas and gut ----------
   add('Liver, pancreas and gut', {id: 'cbd_stone', n: 'Jaundice, fever and right upper quadrant pain', sex: 'F', age: 64,
     story: 'A 64-year-old woman (court clerk) with known gallstones has fever with rigors, yellow eyes and dark urine. Blood pressure 98/58.',
-    L: {rbc: 4.73, tbili: 5.6, dbili: 4.4, alp: 420, ggt: 610, ast: 180, alt: 220, lip: 90, wbc: 17.8, neut: 15.6, crp: 190, pct: 6.2, lac: 2.6, inr: 1.3, plt: 160},
+    L: {rbc: 4.73, tbili: 5.6, dbili: 4.4, alp: 420, ggt: 610, ast: 180, alt: 220, lip: 90, wbc: 17.8, neut: 88, lymph: 7, crp: 190, pct: 6.2, lac: 2.6, inr: 1.3, plt: 160},
     man: ['rbc'], ctx: {},
     find: ['Mostly direct (conjugated) bilirubin with a high ALP and GGT: cholestatic, the bile cannot get out', 'Fever, jaundice and pain: Charcot\'s triad', 'High white count and procalcitonin, raised lactate, low BP: sepsis'],
     dx: 'Acute ascending cholangitis from a common bile duct stone.',
@@ -238,7 +238,7 @@
 
   add('More blood counts', {id: 'leukemoid', n: 'White count 48 with diarrhea after antibiotics', sex: 'F', age: 81,
     story: 'An 81-year-old woman (retired court clerk) treated with clindamycin for cellulitis now has 10 watery stools a day, abdominal pain and fever.',
-    L: {rbc: 3.93, wbc: 48, neut: 41, band: 4, lymph: 1.8, blast: 0, hgb: 11.8, plt: 420, cr: 1.9, bun: 44, alb: 2.4, lac: 2.2, crp: 240, k: 3.1},
+    L: {rbc: 3.93, wbc: 48, neut: 85, band: 8, lymph: 4, blast: 0, hgb: 11.8, plt: 420, cr: 1.9, bun: 44, alb: 2.4, lac: 2.2, crp: 240, k: 3.1},
     man: ['rbc'], ctx: {age: 81},
     find: ['Very high white count of mature neutrophils and bands, no blasts: a leukemoid reaction, not leukemia', 'Creatinine above 1.5 and WBC above 15: severe C. difficile infection', 'Low albumin and potassium from colitis'],
     dx: 'Severe Clostridioides difficile colitis with a leukemoid reaction.',

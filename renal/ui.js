@@ -3,6 +3,7 @@
 // live in their own modules.
 import {names} from '../names.js?v=1';
 import * as C from './core.js?v=752';
+import {woman, female, NAMES_F} from './woman.js?v=2';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {buildNephron, setNephState, N} from './nephron.js?v=752';
 import {buildLobule, L as LOB} from './lobule.js?v=752';
@@ -38,7 +39,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const UI = {caseId:null, running:true, rate:6, labels:true, over:{tx:false, drug:false, horm:false}};
-window.__sim = {C, P, UI, step, get loadCase() { return loadCase; }, get openSteps() { return openSteps; }, get caseById() { return caseById; }};
+window.__sim = {C, P, UI, step, woman: on => { C.S.sexFixed = on ? 'F' : 'M'; woman(C, on); }, get loadCase() { return loadCase; }, get openSteps() { return openSteps; }, get caseById() { return caseById; }};
 const stage = $('#stage');
 addEventListener('error', e => { const b = $('#err'); b.style.display = 'block'; b.textContent = 'Error: ' + (e.message || e); });
 addEventListener('unhandledrejection', e => { const b = $('#err'); b.style.display = 'block'; b.textContent = 'Load error: ' + (e.reason?.message || e.reason); });
@@ -126,7 +127,7 @@ function key() {
     bladder:[['#e0a990', 'Detrusor'], ['#f2c8b6', 'Trigone'], ['#d9a37e', 'Transition zone'], ['#c8917a', 'Peripheral zone'], ['#a0322c', 'Sphincters']],
     lobule:[['#9a3a30', 'Cortex'], ['#6a1a26', 'Outer medulla'], ['#8a2a3a', 'Inner medulla'], ['#d9c36a', 'Collecting duct'], ['#5fa0d8', 'TAL'], ['#c0201a', 'Artery'], ['#3c3a9a', 'Vein']],
     nephron:[['#e8a06a', 'Proximal tubule'], ['#f0e0b8', 'Thin limbs'], ['#5fa0d8', 'TAL'], ['#7fc08a', 'DCT'], ['#d9c36a', 'Collecting duct'], ['#c0202a', 'Glomerulus']]}[S.level];
-  k.innerHTML = rows.map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('');
+  k.innerHTML = rows.filter(([, n]) => !(S.woman && /zone/.test(n) && S.level === 'bladder')).map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join('');
 }
 
 // ---------------- labels in the 3D view ----------------
@@ -140,7 +141,7 @@ C.on('frame', () => {
     if (S.level === 'nephron') { for (const l of N.labels) if (l.cls === 'zone' || UI.over[l.cls]) want.push([l.p, l.txt, l.cls]); for (const [k, n] of [['glom', 'Glomerulus'], ['pct', 'PCT'], ['tdl', 'Thin descending'], ['tal', 'TAL'], ['dct', 'DCT'], ['cd', 'Collecting duct'], ['md', 'Macula densa']]) { const m = N.segs[k]?.[0]; if (m) { const p = k === 'glom' ? N.glomC.clone().add(new C.THREE.Vector3(0, 1.6, 0)) : posOf(m, k); want.push([p, n, 'p']); } } }
     else if (S.level === 'kidney' && UI.pins !== false) { for (const [k, n] of LBL.kidney) want.push([new C.THREE.Vector3(...k), n, '']); for (const q of KP) want.push([q.p, q.n, 'les']); }
     else if (S.level === 'lobule') { const g = C.get(), far = stage.clientWidth < 700 && g.camera.position.distanceTo(g.controls.target) > 24; for (const l of LOB.labels) if (!(far && l.minor)) want.push([l.p, l.txt, l.cls]); }
-    else if (LBL[S.level]) for (const [k, n] of LBL[S.level]) { if (Array.isArray(k)) want.push([new C.THREE.Vector3(...k), n, '']); else { const p = S.byK[k]; if (p?.mesh?.visible) want.push([p.geo.boundingBox.getCenter(new C.THREE.Vector3()), n, '']); } }
+    else if (LBL[S.level]) for (const [k, n] of S.woman && S.level === 'bladder' ? NAMES_F : LBL[S.level]) { if (Array.isArray(k)) want.push([new C.THREE.Vector3(...k), n, '']); else { const p = S.byK[k]; if (p?.mesh?.visible) want.push([p.geo.boundingBox.getCenter(new C.THREE.Vector3()), n, '']); } }
   }
   document.body.classList.toggle('nmon', !!UI.labels && S.level === 'body');      // a phone needs no color key while every part carries its name
   const seen = new Set(); NM.begin();
@@ -325,7 +326,7 @@ export function loadCase(id, opt = {}) {
   setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
   const c = caseById(id); if (!c) return;
   UI.caseId = id; UI.case = c; document.body.classList.add('case'); closeSteps();
-  reset(c); P.cr0 = c.p?.cr0 ?? null;
+  reset(c); P.cr0 = c.p?.cr0 ?? null; woman(C, female(C, c));
   C.setVis({...(c.vis || {}), hydro:c.vis?.hydro || c.hydro});
   setNephState(c.neph || {});
   C.setLevel(c.level || 'body', true);
