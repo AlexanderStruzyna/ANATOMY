@@ -13,7 +13,8 @@ BASE = dict(muscle=((0.62, 0.20, 0.17), (0.93, 0.80, 0.76)), tendon=((0.86, 0.83
 def lin(c): return np.asarray(c, float) ** 2.2
 def show(kind, size=384, rep=1.5):
     C = np.asarray(Image.open(os.path.join(TEX, kind + '_c.webp')).convert('RGB'), float) / 255 * 2
-    R = np.asarray(Image.open(os.path.join(TEX, kind + '_n.webp')).convert('RGB'), float) / 255
+    S = np.asarray(Image.open(os.path.join(TEX, kind + '_r.webp')).convert('L'), float) / 255   # three gray pictures one above the other, each with a rim of 16 points
+    w = S.shape[1]; R = np.stack([S[i * w + 16:(i + 1) * w - 16, 16:w - 16] for i in range(3)], -1)
     n = C.shape[0]; idx = (np.arange(int(n * rep)) % n)
     C = C[np.ix_(idx, idx)]; R = R[np.ix_(idx, idx)]
     base, over = BASE[kind]

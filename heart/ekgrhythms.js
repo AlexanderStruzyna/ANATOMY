@@ -4,7 +4,7 @@
 // Sources: 2025 AHA adult advanced life support guideline and algorithms, 2018 ACC/AHA/HRS bradycardia guideline,
 // 2015 ACC/AHA/HRS SVT guideline, 2017 AHA/ACC/HRS ventricular arrhythmia guideline, 2023 ACC/AHA/ACCP/HRS AF guideline,
 // AHA/ACCF/HRS ECG standardization statements, and StatPearls (NIH Bookshelf) for junctional and escape rates.
-import {EXTRA, RHYTHMS, PACED} from './rhythm.js?v=750';
+import {EXTRA, RHYTHMS, PACED} from './rhythm.js?v=752';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const adv = (E, d) => { E.nextBeat += d; E.nextP = E.nextBeat; };

@@ -2,7 +2,7 @@
 // dura, roots, ganglia, plexuses and nerves as tubes from nerves.json, colours the skin by dermatome / cutaneous nerve /
 // deficit, colours muscles by root or weakness, and animates nerve impulses travelling along the real paths.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=750';
+import {OrbitControls} from './OrbitControls.js?v=752';
 export {THREE};
 
 export const S = {parts:[], byId:{}, meshes:[], nerves:{}, nerveList:[], cord:null, layer:{}, listeners:{}, skin:null, meta:null, N:null,
@@ -26,6 +26,7 @@ export const emit = (ev, d) => (S.listeners[ev] || []).forEach(f => f(d));
 const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
 
 let renderer, scene, camera, controls, stage, root, cutPlane, raycaster = new THREE.Raycaster(), clock = new THREE.Clock();
+const xPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e4);      // the same cut for the extra parts of more3d.js, far away while nothing is cut
 export const get = () => ({renderer, scene, camera, controls, root});
 
 // ---------------- materials ----------------
@@ -90,13 +91,13 @@ export const STATE_COL = {ok:null, hl:[0.25, 0.95, 1.0], les:[1.0, 0.16, 0.12], 
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=750').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=752').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
   camera = new THREE.PerspectiveCamera(32, 1, 0.5, 2000); camera.position.set(0, 95, 330);
   controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 88, 8); controls.enableDamping = true; controls.dampingFactor = 0.09;
-  window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:null};   // hook for the shared extra anatomy and realism module (anat3d.js)
+  window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:null, clip:[xPlane]};   // hook for the shared extra anatomy and realism module (anat3d.js)
   controls.minDistance = 4; controls.maxDistance = 700; controls.zoomToCursor = true;
   scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x3a2a22, 1.15));
   const key = new THREE.DirectionalLight(0xfff3e6, 2.2); key.position.set(80, 160, 200); scene.add(key);
@@ -117,13 +118,13 @@ function resize() {
 
 // ---------------- loading ----------------
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=750')).json(); S.meta = meta;
+  const meta = await (await fetch('meta.json?v=752')).json(); S.meta = meta;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=750')).unpackMesh('ns.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=752')).unpackMesh('ns.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
-    try { res = await fetch('ns.bin?v=750'); if (!res.ok) res = null; } catch (e) { res = null; }
+    try { res = await fetch('ns.bin?v=752'); if (!res.ok) res = null; } catch (e) { res = null; }
     if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
       onProgress(0.2); const b64 = (await import('./nsbin.js')).default; onProgress(0.6);
       const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
@@ -150,7 +151,7 @@ export async function load(onProgress) {
     S.parts.push(part); S.byId[p.id] = part;
   }
   build();
-  const N = await (await fetch('nerves.json?v=750')).json(); S.N = N;
+  const N = await (await fetch('nerves.json?v=752')).json(); S.N = N;
   buildNerves(N); onProgress(1);
   applyLayers(); emit('loaded');
   tendons().catch(e => console.warn('tendon data', e));
@@ -282,7 +283,7 @@ export function paintMuscles(fn) {   // fn(part) -> hex colour or null
 // ---------------- cut plane ----------------
 export function setCut(on, normal, d) {
   S.cut.on = on; if (normal) S.cut.n.copy(normal); if (d != null) S.cut.d = d;
-  cutPlane.normal.copy(S.cut.n); cutPlane.constant = S.cut.d;
+  cutPlane.normal.copy(S.cut.n); cutPlane.constant = S.cut.d; xPlane.copy(cutPlane); if (!on) xPlane.constant = 1e4;
   const planes = on ? [cutPlane] : [];
   for (const m of S.meshes) if (m.userData.part.c !== 'gyr' || true) { m.material.clippingPlanes = planes; m.material.clipShadows = true; }
   for (const k of ['skin', 'bone', 'cart', 'ten', 'brain', 'wm', 'cbl', 'bs', 'deep', 'vent']) { MAT[k].clippingPlanes = planes; MAT[k].needsUpdate = true; }

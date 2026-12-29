@@ -215,3 +215,18 @@ also in the `cutaway.js` copies. It has the names of three.js' own control, but 
 every signal of the finger. Call `controls.update()` before anything that places names over the model. `tools/perf.js` is the master of the
 sharpness copies; where real3d.js draws, its section 14 looks after the sharpness instead. `lite.js` section 6 keeps a turn or a pinch from
 counting as a tap. Switches for a test: `?pace=0` always full sharpness, `?pace=0.6` always this share, `?near=0` without the moved front plane.
+
+## Look, names and first start of the 3D simulators (real3d.js, names.js, fitview.js, preload.py)
+- `names.js`: the names stand in two columns left and right of the body, each with a thin line to its place. `const N = names(host)`, then per
+  picture `N.begin(); N.add(element, x, y, {pri, to}); N.end({box, proj})`. It keeps off buttons and cards by itself; `spot(object, direction)` finds a
+  good end for the line. `fitview.js`: how far away the camera must stand so that a body or a part fills the picture, also on a phone held upright.
+- `python3 tools/preload.py` writes the list of all program files of a page into its `index.html` (between `<!--mods-->`), so that they load side by
+  side. Run it after every stamping; `--check` tells which pages are out of date. A program can now be there before the model: a part that needs the
+  model or the camera has to wait for it (bodymap.js in the bones simulator).
+- Tissue pictures: `tools/tex/gen.py` makes `tex/<kind>_c.webp` (color) and `<kind>_r.webp` (height and slope as three gray pictures, put together in
+  the browser), `tools/tex/rough.py` measures how much relief each distance loses; raise `TEXV` in real3d.js. A relief needs the slope: heights that are
+  the same for 2 x 2 points (`dFdx`) show as small blocks.
+- A simulator can tell real3d.js in its own shader: `R3D_LAID` (code that lays the picture along its own fibers), `R3D_BARE <condition>` (no tissue
+  picture there, wet film and light stay), `R3D_SOFT <0..1>`, `R3D_NOT <condition>` (leave this place alone).
+- Lungs: after a change of `lungs.bin` run `lungs/tools/marks.py` (fissures, tube radius, shade), then `meshpack.mjs`.
+- Switches for a test: `?sharp=0|1|3` full sharpness on phones, `?line=0` thin lines, `?far=0`, `?fine=0`, `?r3d=0`.

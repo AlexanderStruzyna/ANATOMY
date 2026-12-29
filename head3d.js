@@ -244,7 +244,7 @@
       h.hair.visible = hair; h.wisp.visible = solid && !!g.hair; h.eye.visible = whole && (!look || !H.eyes()); if (h.eye.visible && h.drawn !== look) { h.drawn = look; h.eye.material = look ? eyeM : eyeL = eyeL || new T.MeshStandardMaterial({map: gaze(), roughness: 0.25}); h.eye.position.z = h.o[2] + (look ? 0 : 0.02); } if (!look && h.eye.visible) eyeL.clippingPlanes = m.clippingPlanes; if (solid && !paintedOn(h)) up = 1; if (solid) lid = 1; if (!solid) continue;      // (the scalp is dark before its hairs are ready)
       hairM.clippingPlanes = wispM.clippingPlanes = eyeM.clippingPlanes = m.clippingPlanes; hairM.clipIntersection = wispM.clipIntersection = m.clipIntersection;
       // the eye of the viewer in the space of the head, and how wide a point of the screen is there
-      m4.copy(h.wisp.matrixWorld).invert(); var f = cam.projectionMatrix.elements, px = 2 / (f[5] * r.domElement.height), q = U.eye.value || (U.eye.value = new T.Vector4());
+      m4.copy(h.wisp.matrixWorld).invert(); var f = cam.projectionMatrix.elements, px = 2 / (f[5] * (H.tall ? H.tall(r) : r.domElement.height)), q = U.eye.value || (U.eye.value = new T.Vector4());
       if (cam.isOrthographicCamera) { v3.set(0, 0, 1).transformDirection(cam.matrixWorld).transformDirection(m4); q.set(v3.x, v3.y, v3.z, 0); U.px.value = px / h.k; } else { v3.setFromMatrixPosition(cam.matrixWorld).applyMatrix4(m4); q.set(v3.x, v3.y, v3.z, 1); U.px.value = px; }
       // from far away a part of the hairs is enough: they are drawn wider there
       if (!g.hair) continue; var cm = 1 / (px * (q.w ? Math.max(4, Math.hypot(q.x, q.y - 156, q.z - 8) - 9) : 1 / h.k)); g.hair.setDrawRange(0, Math.ceil(g.hair.total / 15 * Math.min(1, Math.max(0.15, cm / 24))) * 15);

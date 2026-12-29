@@ -2,6 +2,7 @@
 // organs (repro.bin), draws the small vessels, nerves and ligaments as tubes (lines.js), and builds the pregnant uterus,
 // placenta, cord and fetus for any gestational week. Cases add overlays: masses, cysts, blood, twisted cords,
 // swelling and colour changes.
+import {closer} from '../fitview.js?v=1';
 import {smooth} from '../lump.js?v=1';
 import * as THREE from './three.module.min.js';
 
@@ -9,8 +10,8 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=750';
-import {LINES, NODES} from './lines.js?v=750';
+import {OrbitControls} from './OrbitControls.js?v=752';
+import {LINES, NODES} from './lines.js?v=752';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
@@ -136,7 +137,7 @@ function ownMat(c) { const m = mkMat(c); return m; }   // per-mesh copy (for tin
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true, stencil:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=750').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=752').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -185,7 +186,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=750')).unpackMesh('repro.mpk?v=3', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=752')).unpackMesh('repro.mpk?v=3', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('repro.bin?v=4'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -624,7 +625,7 @@ let fly = null;
 export function flyTo(target, pos, ms = 900) { fly = {t0:performance.now(), ms, a:controls.target.clone(), b:camera.position.clone(), ta:V3(target), pb:V3(pos)}; }
 export function frameBox(min, max, dir = [0, 0, 1], pad = 1.3) {
   const c = V3(min).add(V3(max)).multiplyScalar(0.5); const size = Math.max(3, V3(max).sub(V3(min)).length() * pad);
-  const d = size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.2 / Math.max(0.45, camera.aspect) : 1);
+  const d = closer(size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.2 / Math.max(0.45, camera.aspect) : 1), min, max, dir, pad, camera);
   const dn = V3(dir).normalize(), pos = c.clone().addScaledVector(dn, d);
   if (S.viewShift) {   // an info card covers the right of the view: slide the camera so the target sits left of it
     const right = new THREE.Vector3(0, 1, 0).cross(dn).normalize(), w = 2 * d * Math.tan(camera.fov * Math.PI / 360) * camera.aspect;
@@ -654,7 +655,7 @@ export const VIEWS = {
   scrotum:{n:'Scrotum', t:[0, 72.5, 14], p:[12, 75, 36]},
   belly:{n:'Pregnancy', t:[0, 95, 12], p:[-52, 99, 54], hideRe:/^right (humerus|radius|ulna|scaphoid|lunate|triquetral|pisiform|trapezi|capitate|hamate|.*metacarpal|.*phalanx)/i},
 };
-export function view(k) { const v = VIEWS[k]; if (!v) return; setCut(v.cut || 0); S.viewShift = null; S.viewHide = new Set(v.hide || []); if (v.hideRe) for (const q of S.parts) if (v.hideRe.test(q.n)) S.viewHide.add(q.id); applyLayers();
+export function view(k) { const v = VIEWS[k]; if (!v) return; S.viewK = k; setCut(v.cut || 0); S.viewShift = null; S.viewHide = new Set(v.hide || []); if (v.hideRe) for (const q of S.parts) if (v.hideRe.test(q.n)) S.viewHide.add(q.id); applyLayers();
   // narrow (portrait phone) screens see less side to side: step the camera back so the same anatomy fits
   const p = S.sex === 'M' && v.pM ? v.pM : v.p, a = camera.aspect || 1.6, kd = a < 1.25 ? Math.min(1.75, Math.pow(1.25 / a, 0.75)) : 1;
   flyTo(v.t, p.map((x, i) => v.t[i] + (x - v.t[i]) * kd)); emit('view'); }

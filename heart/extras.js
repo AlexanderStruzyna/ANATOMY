@@ -1,7 +1,8 @@
 // Drawn overlays on the real heart: conduction system, devices (PA catheter, pacing lead, central line, IABP, Impella, TAVR),
 // clots, stents, and anatomical labels. Paths are placed from landmarks measured on the BodyParts3D meshes.
+import {names} from '../names.js?v=1';
 import {smooth} from '../lump.js?v=1';
-import {THREE, S, U, addPart, get, project} from './core.js?v=750';
+import {THREE, S, U, addPart, get, project} from './core.js?v=752';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => V(...S.lmk[k]);
@@ -223,38 +224,27 @@ function buildLabels() {
   add('Mitral valve', L('MV'), null, 'valve'); add('Tricuspid valve', L('TV'), null, 'valve'); add('Aortic valve', L('AV'), null, 'valve'); add('Pulmonary valve', L('PV'), null, 'valve');
   const pri = {ch:0, valve:1, v:2, c:3}; LBL.sort((a, b) => pri[a.kind] - pri[b.kind]);
   const box = document.getElementById('labels');
-  for (const l of LBL) { const el = document.createElement('div'); el.className = 'lbl lbl-' + l.kind; el.textContent = l.text; box.appendChild(el); l.el = el; }
+  for (const l of LBL) { const el = document.createElement('div'); el.className = 'lbl lbl-' + l.kind; el.textContent = l.text; el.style.display = 'none'; box.appendChild(el); l.el = el; }
 }
-export function drawLabels(on) {
-  const cam = get().camera; const cdir = new THREE.Vector3(); const placed = [];
-  // other tags in the same layer (focus ring label, clot, device, lead and listening tags) win: plain labels step aside for them
-  const box = LBL[0]?.el?.parentElement, own = new Set(LBL.map(l => l.el)), dup = new Set();
-  if (on && box) { const br = box.getBoundingClientRect(), cap = document.getElementById('w3cap');
-    if (cap && !cap.hidden) { const r = cap.getBoundingClientRect(); placed.push({x0:r.left - br.left - 4, x1:r.right - br.left + 4, y0:r.top - br.top, y1:r.bottom - br.top + 8}); }   // the step box
-    for (const o of box.children) { if (own.has(o) || o.style.display === 'none' || !o.textContent) continue; const r = o.getBoundingClientRect(); if (!r.width) continue;
-      placed.push({x0:r.left - br.left - 4, x1:r.right - br.left + 4, y0:r.top - br.top - 3, y1:r.bottom - br.top + 3}); dup.add(o.textContent.replace(/^[^A-Za-z]+/, '').trim().toLowerCase()); } }
+let NM = null;
+export function drawLabels(on) {                         // left and right of the heart, each with a thin line to its part (../names.js)
+  const box = LBL[0]?.el?.parentElement; if (!box) return; if (!NM) NM = names(box);
+  const cam = get().camera, cdir = new THREE.Vector3(), own = new Set(LBL.map(l => l.el)), dup = [];
+  // other tags in the same layer (focus ring label, clot, device, lead and listening tags) win: a name they already show is left out
+  if (on) for (const o of box.children) if (!own.has(o) && o.style.display !== 'none' && o.textContent) dup.push(o.textContent.replace(/^[^A-Za-z]+/, '').trim().toLowerCase());
   // while a step names its own parts, only the chambers keep their plain labels
-  const few = on && box && !!box.querySelector('.lbl.call');
-  for (const l of LBL) {
-    if (few && !l.c) { l.el.style.display = 'none'; continue; }
-    if ([...dup].some(t => t.includes(l.text.toLowerCase()))) { l.el.style.display = 'none'; continue; }
-    let show = on && l.pos;
+  const few = on && !!box.querySelector('.lbl.call'); NM.begin();
+  if (on) LBL.forEach((l, i) => {
+    if (few && !l.c || dup.some(t => t.includes(l.text.toLowerCase()))) return;
+    let show = !!l.pos;
     if (show && l.kind === 'valve') show = S.see || S.cut.on;
-    if (show && l.n && !S.see && !S.cut.on) { cdir.copy(cam.position).sub(l.pos).normalize(); show = cdir.dot(l.n) > 0.15; }
+    if (show && l.n && !S.see && !S.cut.on) { cdir.copy(cam.position).sub(l.pos).normalize(); show = cdir.dot(l.n) > (l.on ? 0.1 : 0.2); }
     // in a cut, a chamber's label goes where the cut passes through that chamber
     let lp = l.pos; if (l.c && S.cut.on && !S.see) { const dc = S.cut.n.dot(l.c) + S.cut.d; lp = l.c.clone().addScaledVector(S.cut.n, -dc - 0.05); if (Math.abs(dc) > 2.6) show = false;
       if (U.uHoleA.value.w > 0) { const h = U.uHoleN.value, side = Math.sign((lp.x - U.uHoleA.value.x) * h.x + (lp.y - U.uHoleA.value.y) * h.y + (lp.z - U.uHoleA.value.z) * h.z); lp.x += h.x * side * 1.1; lp.y += h.y * side * 1.1 + 0.5; lp.z += h.z * side * 1.1; } }
     if (show && S.cut.on && !l.c) { const dd = S.cut.n.dot(l.pos) + S.cut.d; if (dd < -0.1 || (dd > 1.8 && !S.see)) show = false; }   // removed, or buried behind the cut face
-    if (show && (l.kind === 'c') && !S.layer.cor) show = false;
-    if (!show) { l.el.style.display = 'none'; continue; }
-    const p = project(lp); if (p.behind) { l.el.style.display = 'none'; continue; }
-    const w = l.w || (l.w = l.text.length * 7.2 + 16), cw = l.el.parentElement.clientWidth;
-    // slide a name that would run off the side back inside the view instead of dropping it (phones are narrow)
-    const px = w + 6 < cw ? Math.max(34, Math.min(p.x, cw - w + 30 - 6)) : p.x;
-    const r = {x0:px - 30, x1:px - 30 + w, y0:p.y - 12, y1:p.y + 10};
-    if (placed.some(q => r.x0 < q.x1 && r.x1 > q.x0 && r.y0 < q.y1 && r.y1 > q.y0)) { l.el.style.display = 'none'; continue; }
-    placed.push(r);
-    if (p.y < 34 || p.y > l.el.parentElement.clientHeight - 8 || px < 20 || px > cw - 20) { l.el.style.display = 'none'; continue; }
-    l.el.style.display = ''; l.el.style.transform = `translate(${px}px,${p.y}px)`;
-  }
+    if (show && l.kind === 'c' && !S.layer.cor) show = false;
+    l.on = show; if (!show) return; const p = project(lp); if (!p.behind) NM.add(l.el, p.x, p.y, {pri:1 + i * 0.01});
+  });
+  NM.end();
 }
