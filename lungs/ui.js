@@ -36,7 +36,7 @@ let CASE = null, speed = 1, paused = false, showLabels = true;
 export const APP = {get case() { return CASE; }, loadCase, note, applyAction, refreshCase:() => renderCase(), casePicker};
 // used by the 🎬 Step by step walkthrough (walklung.js): apply a treatment without the chooser, move the camera, V/Q colours
 Object.assign(APP, {setFlow, flowState, TX, VENT:VENT_ACTIONS, act:k => applyAction(k, k === 'intubate' || k === 'reintubate' ? {reason:suggestReasons()[0]} : {}), focus:c => applyFocus(c), view:k => { clearLens(); setView(k); }, vq:on => setVQon(!!on)});
-window.__sim = {Sx, VS, APP, C, Ph, flowRun:secs => { for (let t = 0; t < secs; t += 0.04) { simulate(0.04); updateVisuals(0.04, Ph.lungVolumes()); computeVQ(); flowTick(0.04); } }, showABG:(...a) => showABG(...a), run:secs => { for (let t = 0; t < secs; t += 0.1) simulate(0.1); updateLive(); updateVentNums(); },
+window.__sim = {Sx, VS, APP, C, Ph, VSCR, openVent:() => openVentConsole(), flowRun:secs => { for (let t = 0; t < secs; t += 0.04) { simulate(0.04); updateVisuals(0.04, Ph.lungVolumes()); computeVQ(); flowTick(0.04); } }, showABG:(...a) => showABG(...a), run:secs => { for (let t = 0; t < secs; t += 0.1) simulate(0.1); updateLive(); updateVentNums(); },
   shot:(view, q = 0.85) => { if (view) C.setView(view, true); for (let i = 0; i < 30; i++) { updateVisuals(0.1, Ph.lungVolumes()); computeVQ(); } C.tick(1); updateLabels(); C.tick(0.001); return C.get().renderer.domElement.toDataURL('image/jpeg', q); }};
 
 try {

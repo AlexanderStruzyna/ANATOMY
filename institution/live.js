@@ -5,7 +5,23 @@
   const press = (d, sel) => d.querySelector(sel)?.click(), LUNG = { ett: ['ett', 'trach'], deep: ['ett', 'R'], high: ['ett', 'high'], eso: ['ett', 'eso'], trach: ['trach', 1], drainR: ['ctube', 0], drainL: ['ctube', 1], needleR: ['needle', 0], needleL: ['needle', 1], cvc: ['cvc', 'RIJ'], ngt: ['ngt', 1], bronch: ['bronch', 1] };
   // the rhythms of the EKG section (heart/ekgrhythms.js)
   const RHY = 'nsr sbrady stach sarr spause saexit sss pac pacnc wap mat af afrvr flutter flut4 flutv svt avrt atach svtab wpw preaf pjc junc ajr jtach avb1 mob1 mob2 avb21 hgavb chb chbn afchb rbbb lbbb pvc bigem trigem multipvc nsvt ivr aivr vt vtcap bidir tdp pmvt vf vffine asys pstand agonal pea apace vpace ddd biv vpacefail undersense oversense tcp hyperk sine artifact'.split(' ');
+  // the screen of the ventilator beside the breathing lungs, on the man after bowel surgery (lungs:normal-vent) in one given state: [what is different in his lungs, what is set, how the model is shown, hold]
+  const still = { paralysed: true, VCO2: 190 }, tube = 'airway';
+  const VENT = {
+    vc: [still], big: [still, { VT: 900 }], small: [still, { VT: 300 }], slow: [still, { RR: 8 }], fast: [still, { RR: 24 }], hold: [still, 0, 'front', 'insp'], exphold: [still, 0, 'front', 'exp'],
+    pc: [still, { mode: 'PC', Pinsp: 9, Ti: 1 }], prvc: [still, { mode: 'PRVC', Ti: 1 }], assist: [{ sedation: 0.3 }], ps: [{ sedation: 0.3 }, { mode: 'PS', PS: 8 }], cpap: [{ sedation: 0.15 }, { mode: 'CPAP' }], simv: [{ sedation: 0.3 }, { mode: 'SIMV', RR: 6, PS: 6 }], aprv: [{ sedation: 0.3, C: 0.03 }, { mode: 'APRV', Phigh: 25, Plow: 0, Thigh: 4, Tlow: 0.5 }],
+    stiff: [{ ...still, C: 0.022, shunt: 0.3 }, 0, 'cor'], stiffhold: [{ ...still, C: 0.022, shunt: 0.3 }, { Pause: 0 }, 'cor', 'insp'], tight: [{ ...still, R: 22, Rexp: 18 }, 0, tube], tighthold: [{ ...still, R: 22, Rexp: 18 }, { Pause: 0 }, tube, 'insp'],
+    trap: [{ ...still, R: 14, Rexp: 26, flowLim: 0.5 }, { RR: 24, Pause: 0 }, 'back'], trapfix: [{ ...still, R: 14, Rexp: 26, flowLim: 0.5 }, { RR: 10, Pause: 0 }, 'back'],
+    nopeep: [{ ...still, shunt: 0.36, recruit: 0.8, preload: 1.6 }, { PEEP: 0 }, 'back'], peep: [{ ...still, shunt: 0.36, recruit: 0.8, preload: 1.6 }, { PEEP: 10 }, 'back'],
+  };
   window.LIVE = {
+    vent: { name: 'Lungs and screen', panel: '#popV', cls: 'g-vent', ids: { lungs: Object.keys(VENT) },
+      go(w, ref, d) {
+        const S = w.__sim, [pat, set, look, hold] = VENT[ref]; if (w.__vent === ref && this.on(d)) return; w.__vent = ref; clearInterval(w.__ventT);
+        S.APP.loadCase('normal-vent'); Object.assign(S.Sx.pat, pat); Object.assign(S.Sx.vent, { mode: 'VC', VT: 450, RR: 14, PEEP: 5, FiO2: 40, Flow: 60, Pause: 0.3 }, set || {}); Object.assign(S.VSCR, { plain: true, only: [], frozen: false, loops: false }); S.run(30);
+        if (look === 'cor') S.APP.focus({ cbfocus: { cut: 'cor' } }); else S.APP.view(look || 'front'); if (look !== 'cor') S.APP.setFlow('air', true); S.openVent(); if (hold) { S.Ph.hold(hold); w.__ventT = setInterval(() => S.Ph.hold(hold), 9000); }
+      }, on: d => !!d.querySelector('#popV.on .vc-scr.big'),
+      shut(w, d) { clearInterval(w.__ventT); w.__vent = null; Object.assign(w.__sim.VSCR, { plain: false, only: null }); w.__sim.APP.setFlow('air', false); d.querySelector('#popV')?.classList.remove('on'); } },
     evdin: { name: 'Going in, 3D', sims: ['brain-sim'], n: 9, go: (w, n) => w.EVDREAL.insGo(+n), shut: w => { w.eval('SC&&(SC.dev={})'); } },
     evdtip: { name: 'Tip in 3D', sims: ['brain-sim'], n: 8, go: (w, n) => w.EVDREAL.placeSet(['ok', 'third', 'contra', 'short', 'lat', 'deep', 'left', 'both'][+n]) },
     // the device on the body, with the simulator's own best view and labels

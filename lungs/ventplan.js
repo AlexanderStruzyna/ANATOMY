@@ -238,7 +238,7 @@ function tablePEEP(fio2, hi) { const T = hi ? PEEP_HI : PEEP_LO, row = T.find(r 
 
 function adj(k, delta, abs) {
   const v = Sx.vent, K = KNOBS[k]; if (!K) return;
-  const nv = clamp(abs !== undefined ? abs : v[k] + delta, K.min, K.max); v[k] = Math.round(nv / K.st) * K.st; v[k] = Math.round(v[k] * 100) / 100;
+  const nv = clamp(abs !== undefined ? abs : v[k] + delta, K.min, K.max); v[k] = clamp(Math.round(nv / K.st) * K.st, K.min, K.max); v[k] = Math.round(v[k] * 100) / 100;
   deps.changed(K.l);
 }
 function qb(label, fn, cls = '') { const b = h('button', {class:'btn sm ' + cls}, esc(label)); b.onclick = () => { fn(); setTimeout(drawGuide, 50); }; return b; }

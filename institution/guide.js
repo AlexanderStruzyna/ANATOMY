@@ -150,6 +150,9 @@ window.GuideCase = (() => {
     return { sbp, dbp, map: b ? Math.round((sbp + 2 * dbp) / 3) : undefined, hr: figure(s.vit?.hr), rr: figure(s.vit?.rr), spo2: figure(s.vit?.spo2), temp: warmth(s.vit?.temp), glu: sugar(s), gcs: score(/coma score[^.\d]{0,60}(\d+)|\bGCS (\d+)/i), nih: score(/stroke score[^.\d]{0,30}(\d+)|\bNIHSS (\d+)/i), age: years(C.pt?.[0] || words), is: re => re.test(words) };
   }
 
+  /** The page that introduces the patient (tools/institution/patients). */
+  const meet = C => ({ tag: null, title: 'Meet your patient', html: '', li: null, pt: { who: C.pt[0], parts: [['What happened', C.pt[1]], ['Medical history', C.pt[2]], ['On arrival', C.pt[3]]], say: C.pt[4] } });
+
   // ---------- the lesson ----------
   function build(C) {
     const rnd = seeded(C.sim + ':' + C.id), out = [], recap = [];
@@ -191,7 +194,7 @@ window.GuideCase = (() => {
     const [pt, pi] = by(['patient'])[0] || [steps[0], 0];
     const p0 = push(card(pt, pi, '3d'), 'The patient'); if (!p0.li?.length && pt.signs?.length) p0.li = pt.signs.filter(x => x !== C.name);
     if (pt.vit) p0.vit = gauge(pt.vit, V.age, sugar(pt));
-    if (C.pt) Object.assign(p0, { tag: null, title: 'Meet your patient', html: '', li: null, pt: { who: C.pt[0], parts: [['What happened', C.pt[1]], ['Medical history', C.pt[2]], ['On arrival', C.pt[3]]], say: C.pt[4] } });
+    if (C.pt) Object.assign(p0, meet(C));
     for (const [s, i] of by(['patient']).slice(1)) push(card(s, i));
     // what was found, one by one with the reason behind it, two questions about it, then what it adds up to (tools/institution/findings)
     const F = C.finds || [], at = k => by([k])[0] || [pt, pi], parts = Math.ceil(F.length / 3);
@@ -263,24 +266,26 @@ window.GuideCase = (() => {
     const pics = l => { if (!l?.length) return null; const v = l.flatMap(x => /^g\d+b$/.test(x) && !roomy() ? [x.slice(0, -1), x.slice(0, -1) + 'p'] : [x]).map(pic), seen = {}; for (const x of v) { seen[x[0]] = (seen[x[0]] || 0) + 1; } const n = {}; return v.map(([t, o]) => [seen[t] > 1 ? `${t} ${n[t] = (n[t] || 0) + 1}` : t, o]); };
     const push = (s, stage) => { if (stage) s.stage = stage; out.push(s); };
     const live = new Set(D.steps.flatMap(s => [...(s.pics || []), ...Object.values(s.add || {}).flatMap(a => a.pics || [])]).filter(x => x.startsWith('x:')).map(x => x.slice(2).split(/[@=]/)[0].replace(/^ins\/(\w+)-\d$/, 'dev/$1')));   // devices this lesson shows on the body itself
-    const card = s => ({ kind: 'step', tag: s.tag, title: s.t, html: s.h, li: s.li, why: s.why, watch: s.watch, tip: s.tip, warn: s.warn, table: s.table, src: s.src, how: s.num || s.err || s.how ? { num: s.num, err: s.err, steps: s.how } : null, show: pics(s.pics) });
+    const all = l => l?.map(x => Array.isArray(x) ? all(x) : cited(x)), figs = s => ({ nums: s.nums?.map(x => [...all(x.slice(0, 3)), x[3]]), errs: all(s.errs), sums: all(s.sums) }), known = C.pt && D.steps.some(s => s.k === 'patient');
+    const card = s => ({ kind: 'step', tag: s.tag, title: s.t, html: s.h && cited(s.h), li: all(s.li), ...figs(s), why: s.why && cited(s.why), watch: s.watch && cited(s.watch), tip: s.tip && cited(s.tip), warn: s.warn && cited(s.warn), table: s.table && { head: s.table.head, rows: all(s.table.rows) }, src: s.src, how: s.num || s.err || s.how ? { num: s.num, err: s.err, steps: all(s.how) } : null, show: pics(s.pics) });
     for (const s of D.steps) {
       if (s.k === 'p') push(card(s), s.stage);
+      else if (s.k === 'patient') { if (known) push({ kind: 'step', ...meet(C), vit: C.steps[0].vit && gauge(C.steps[0].vit, years(C.pt[0]), sugar(C.steps[0])), show: [[C.view, { g: 0, m: '3d' }]] }, s.stage); }
       else if (s.k === 'cut' || s.k === 'cell') {
         const c = s.k === 'cut' ? S().cuts[s.ref] : S().cells.find(x => x.ref === s.ref), from = s.from || 0, l = c.steps.slice(from, s.to === undefined ? undefined : s.to + 1);
         const at = s.k === 'cut' && !live.has('dev/' + window.LIVE_CUT[s.ref]?.[0]) && inBody(C, s.ref, s.name || 'Step by step'); if (at) { live.add('dev/' + window.LIVE_CUT[s.ref][0]); push(at, s.stage); }
         l.forEach(([t, h, phys], j) => { const i = j + from, x = s.add?.[i] || {};
-          push({ kind: 'step', tag: `${s.name || (s.k === 'cut' ? 'Step by step' : c.t)}, ${j + 1} of ${l.length}`, title: t, html: h + (x.h || ''), li: x.li, why: x.why || phys, whyName: x.why || s.k === 'cut' ? 'Why' : 'What is happening in the body', watch: x.watch, tip: x.tip, warn: x.warn, how: x.num || x.err ? { num: x.num, err: x.err } : null, src: c.src,
+          push({ kind: 'step', tag: `${s.name || (s.k === 'cut' ? 'Step by step' : c.t)}, ${j + 1} of ${l.length}`, title: t, html: h + cited(x.h || ''), li: all(x.li), ...figs(x), why: x.why ? cited(x.why) : phys, whyName: x.why || s.k === 'cut' ? 'Why' : 'What is happening in the body', watch: x.watch && cited(x.watch), tip: x.tip && cited(x.tip), warn: x.warn && cited(x.warn), how: x.num || x.err ? { num: x.num, err: x.err } : null, src: c.src,
             detail: j === 0 && c.layers?.length ? { name: 'Layers it passes through', list: c.layers.map(y => `<b>${y[0]}</b>: ${y[1]}`) } : null, show: [[s.k === 'cut' ? 'Cutaway' : 'Close-up', { s: s.ref, step: i }], ...(pics(x.pics) || []), [C.view, { g: 1 + (turn++ % Math.max(1, C.steps.length - 1)), m: '3d' }]] }, j || at ? null : s.stage); });
       } else if (s.k === 'walk') s.list.forEach((i, j) => { const x = C.steps[i], seen = x?.kind === 'tx' && window.liveOf?.(C.sim, x.t); if (x) push({ kind: 'step', tag: x.tag, title: x.t, html: x.html, li: x.li, why: x.why, warn: x.warn, tip: x.tip, watch: x.watch, vit: x.vit, facts: x.facts, show: [...(seen && !live.has('dev/' + seen.n) ? [[window.LIVE.dev.name, seen]] : []), ...views(C, i, x, ['cause', 'organ'].includes(x.kind) ? '3d' : 'tx')] }, j ? null : s.stage); });
-      else if (s.k === 'ask') push({ kind: 'ask', q: s.q, topic: s.topic, options: s.o, answer: s.a, show: pics(s.pics) }, s.stage);
-      else if (s.k === 'match') push({ kind: 'match', q: s.q, topic: s.topic, pairs: s.pairs, show: pics(s.pics) }, s.stage);
-      else if (s.k === 'order') push({ kind: 'order', q: s.q, topic: s.topic, items: s.items, yes: s.yes, no: s.no, shows: s.ref ? s.items.map((_, i) => ({ s: s.ref, step: i })) : undefined, show: pics(s.pics) }, s.stage);
+      else if (s.k === 'ask') push({ kind: 'ask', q: s.q, topic: s.topic, options: all(s.o), answer: s.a, show: pics(s.pics) }, s.stage);
+      else if (s.k === 'match') push({ kind: 'match', q: s.q, topic: s.topic, pairs: s.pairs.map(p => [p[0], p[1], cited(p[2]), p[3] && Object.fromEntries(Object.entries(p[3]).map(([k, x]) => [k, cited(x)]))]), show: pics(s.pics) }, s.stage);
+      else if (s.k === 'order') push({ kind: 'order', q: s.q, topic: s.topic, items: s.items, yes: all(s.yes), no: s.no?.map(x => x ? cited(x) : x), shows: s.ref ? s.items.map((_, i) => ({ s: s.ref, step: i })) : undefined, show: pics(s.pics) }, s.stage);
       else if (s.k === 'do') push({ kind: 'do', q: s.t, title: s.t, html: s.h, ex: s.ex, topic: s.topic || 'Hands on', show: null }, s.stage);
     }
     // a page without a picture of its own opens on the 3D model at a step its neighbors do not show
     out.forEach((s, k) => { if (s.show || s.kind === 'do') return; const near = [out[k - 1], out[k + 1]].map(x => x?.show?.[0]?.[1]?.g); let i; do i = turn++ % C.steps.length; while (near.includes(i) && C.steps.length > 3); s.show = pics([C.steps[i].pic && k % 2 ? `g${i}p` : `g${i}`]); });
-    return { guide: true, skill: true, sim: C.sim, home: C.id, category: D.category, module: D.group, name: D.name, diagnosis: D.name, slow: false, steps: out, nsteps: out.filter(s => s.kind === 'step').length, again: [...(D.rhythm ? [['This rhythm in the heart simulator', `../heart/?ekg=${D.rhythm}`]] : []), ['Open the simulator', C.sim === 'musculoskeletal' ? `../${C.sim}/#${C.id}` : `../${C.sim}/?case=${C.id}`]] };
+    return { guide: true, skill: true, sim: C.sim, home: C.id, category: D.category, module: D.group, name: D.name, diagnosis: D.name, who: known ? C.pt[0] : undefined, slow: false, steps: out, nsteps: out.filter(s => s.kind === 'step').length, again: [...(D.rhythm ? [['This rhythm in the heart simulator', `../heart/?ekg=${D.rhythm}`]] : []), ['Open the simulator', C.sim === 'musculoskeletal' ? `../${C.sim}/#${C.id}` : `../${C.sim}/?case=${C.id}`]] };
   }
 
   function own(C, rnd) {

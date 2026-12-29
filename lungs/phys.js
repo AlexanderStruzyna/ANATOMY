@@ -85,7 +85,7 @@ export function resetSim(pat, opts = {}) {
   const g = opts.gas || {};
   Sx.PaCO2 = g.PaCO2 ?? 40; Sx.PaO2 = g.PaO2 ?? 90; Sx.HCO3 = pat.HCO3; Sx.lact = pat.lact; Sx.HR = pat.HR0; Sx.MAP = pat.MAP0; Sx.SBP = pat.SBP0;
   Sx.V = peepNow() * pat.C;
-  for (const k of ['P', 'F', 'V', 'E']) Sx.wave[k] = [];
+  for (const k of ['P', 'F', 'V', 'E', 'I']) Sx.wave[k] = []; Sx.wave.n = 0;
   Sx.wave.loop = []; Sx.wave.loopPrev = [];
   gasStep(30, true);
 }
@@ -181,6 +181,8 @@ export function step(dt) {
       if (canTrig && qPat * 60 > v.Trig && Sx.Pmus > 0.5) start = 'pt';
       else if (qArt > 0 && canTrig && Sx.tPhase > 0.8 && qPat * 60 + qArt > v.Trig) { start = 'pt'; Sx.autoT.push(Sx.t); }
       else if (mode !== 'PS' && mode !== 'CPAP' && mode !== 'APRV' && since >= mand) start = 'time';
+      // expiratory hold: the valve closes when the next breath is due, so what is left is the pressure at the end of breathing out
+      if (start && Sx.hold?.kind === 'exp' && !Sx.hold.armed) { Sx.hold.armed = true; Sx.hold.t = 0; start = null; }
       if ((mode === 'PS' || mode === 'CPAP') && !start && since > 20) { start = 'time'; Sx.backup = true; Sx.ptRun = 0; alarm('Apnea: backup ventilation started', 'hi'); beginBreath('time', 'VC', since, mand); }
       else if (start) beginBreath(start, mode, since, mand);
       if (start === 'pt') { Sx.effHad = true; Sx.ptRun++; if (Sx.backup && Sx.ptRun >= 2 && v.mode !== 'VC') { Sx.backup = false; alarm('Patient breathing again: backup ended', 'med'); } }
@@ -198,7 +200,7 @@ export function step(dt) {
         const fpk = v.Flow / 60, Ti = (v.VT / 1000) / (v.decel ? fpk * 0.6 : fpk);
         if (Sx.tPhase < Ti) { q = v.decel ? fpk * (1 - 0.8 * Sx.tPhase / Ti) : fpk; paw = Sx.V / C + resist(true) * q - Sx.Pmus + peep * 0; }
         else if (Sx.tPhase < Ti + v.Pause) { q = 0; paw = Sx.V / C - Sx.Pmus * 0.3; Sx.pplatEst = paw; }
-        else { endInsp(); q = 0; paw = peep; }
+        else { endInsp(); q = 0; paw = Sx.hold?.armed ? Sx.V / C : peep; }
         paw = Math.max(paw, peep - 15);
         if (paw > v.Plim) { alarm('High pressure limit: breath cut short', 'hi'); endInsp(); paw = v.Plim + 1; }
       } else {
@@ -267,7 +269,11 @@ function beginBreath(start, mode, since, mand) {
   if (start === 'pt' && Sx.t - Sx.tEndInsp < 0.7 && Sx.V - peepNow() * Sx.pat.C > 0.15) { Sx.double++; Sx.doubleT.push(Sx.t); }
   Sx.breathType = type; Sx.phase = 'insp'; Sx.tPhase = 0; Sx.tLast = Sx.t; Sx.peakQ = 0; Sx.vtAcc = 0; Sx.trig = start;
 }
-function endInsp() { Sx.tEndInsp = Sx.t; Sx.phase = 'exp'; Sx.tPhase = 0; Sx.vtiLast = Sx.vtAcc; Sx.vteAcc = 0; if (Sx.hold?.kind === 'insp') Sx.hold.armed = false; }
+function endInsp() {
+  // inspiratory hold: the whole breath has gone in, now the valve stays shut and the air stands still
+  const h = Sx.hold; if (h?.kind === 'insp' && h.armedNext) { h.armedNext = false; h.armed = true; h.t = 0; return; }
+  Sx.tEndInsp = Sx.t; Sx.phase = 'exp'; Sx.tPhase = 0; Sx.vtiLast = Sx.vtAcc; Sx.vteAcc = 0;
+}
 function closeBreath() {
   // a breath ends when the next begins: book-keep VTe, end-expiratory flow (auto-PEEP sign), PRVC adaptation
   Sx.endExpV = Sx.V;
@@ -282,8 +288,6 @@ function closeBreath() {
     if (Sx.breathType === 'PRVC') { const err = Sx.vent.VT / 1000 - vte; Sx.Pprvc = clamp(Sx.Pprvc + clamp(err / Math.max(compliance(), 0.01), -3, 3), 5, Sx.vent.Plim - Sx.vent.PEEP - 5); }
     Sx.ppeak = Sx.peakLast; Sx.peakLast = 0;
     Sx.wave.loopPrev = Sx.wave.loop; Sx.wave.loop = [];
-    if (Sx.hold?.kind === 'exp') Sx.hold.armed = true;
-    if (Sx.hold?.kind === 'insp' && Sx.hold.armedNext) { Sx.hold.armed = true; Sx.hold.armedNext = false; }
   }
   Sx.vteAcc = 0;
 }
@@ -292,13 +296,15 @@ export function hold(kind) {
   Sx.hold = {kind, t:0, armed:false, armedNext:kind === 'insp', p:0};
   return true;
 }
+// a measured pressure belongs to the settings it was measured with: after a change it has to be measured again
+const setNow = () => { const v = Sx.vent; return [v.mode, v.VT, v.RR, v.PEEP, v.Pinsp, v.PS, v.Ti, v.Flow, v.Pause].join(); };
 function endHold() {
-  const h = Sx.hold; Sx.hold = null;
-  if (h.kind === 'insp') { Sx.holdRes = Object.assign(Sx.holdRes || {}, {pplat:h.p, at:Sx.t}); Sx.phase = 'exp'; Sx.tPhase = 0; }
-  else { Sx.holdRes = Object.assign(Sx.holdRes || {}, {peepTot:h.p, at2:Sx.t}); }
+  const h = Sx.hold, was = Sx.holdRes?.set === setNow() ? Sx.holdRes : {}; Sx.hold = null;
+  Sx.holdRes = Object.assign(was, h.kind === 'insp' ? {pplat:h.p, at:Sx.t} : {peepTot:h.p, at2:Sx.t}, {set:setNow()});
+  if (h.kind === 'insp') endInsp();
 }
 function record(dt) {
-  const w = Sx.wave, n = 600;
+  const w = Sx.wave, n = 600; w.n = (w.n || 0) + 1; (w.I ||= []).push(Sx.phase !== 'insp' || Sx.hold?.armed && Sx.hold.kind === 'exp' ? 0 : onVent() && Sx.trig === 'pt' ? 2 : 1); if (w.I.length > n) w.I.shift();   // n: how many values there have been; I: breath in, 1 started by the ventilator, 2 by the patient
   w.P.push(Sx.Paw); w.F.push(Sx.Q * 60); w.V.push(Math.max(0, (Sx.V - peepNow() * Sx.pat.C)) * 1000); w.E.push(Sx.capno ?? 0);
   if (w.P.length > n) { w.P.shift(); w.F.shift(); w.V.shift(); w.E.shift(); }
   w.loop.push([Sx.Paw, Sx.Q * 60, Math.max(0, (Sx.V - peepNow() * Sx.pat.C)) * 1000]);
@@ -360,7 +366,7 @@ export function gasStep(dtPhys, settle) {
   Sx.VE = VE; Sx.VTavg = VTavg;
   const anat = 0.15 * (Sx.intubated ? 0.75 : 1) + (Sx.intubated ? 0.05 : 0);     // anatomical + circuit dead space (L)
   const meanP = Sx.Pmean = avg(Sx.wave.P.slice(-300));
-  const pplat = (Sx.holdRes?.pplat) || estPplat();
+  const pplat = estPplat();   // what the lung feels, measured or not
   const overd = clamp((pplat - 28) / 20, 0, 1);
   const lowCO = clamp((4.5 - Sx.CO) / 4, 0, 1);
   // in COPD, too much oxygen releases hypoxic vasoconstriction (more dead space) and the Haldane effect adds CO2
@@ -449,8 +455,9 @@ function estAutoPeep() {
   return Math.max(0, Sx.endExpV !== undefined ? Sx.endExpV / compliance() - peepNow() : 0);
 }
 export function measure() {
+  const held = Sx.holdRes?.set === setNow() ? Sx.holdRes : null;
   return {Ppeak:Sx.ppeak || 0, Pmean:Sx.Pmean, VTe:Math.round((Sx.vteLast || 0) * 1000), VTi:Math.round((Sx.vtiShown || 0) * 1000), RR:Math.round(Sx.RRtot), VE:Sx.VE,
-    PEEPi:Sx.PEEPi, eeFlow:Sx.eeFlow * 60, Pplat:Sx.holdRes?.pplat, PEEPtot:Sx.holdRes?.peepTot, missed:recent(Sx.missedT), double:recent(Sx.doubleT), auto:recent(Sx.autoT), backup:Sx.backup};
+    PEEPi:Sx.PEEPi, eeFlow:Sx.eeFlow * 60, Pplat:held?.pplat, PEEPtot:held?.peepTot, missed:recent(Sx.missedT), double:recent(Sx.doubleT), auto:recent(Sx.autoT), backup:Sx.backup};
 }
 // events in the last minute of simulated breathing
 function recent(a) { while (a.length && Sx.t - a[0] > 60) a.shift(); return a.length;

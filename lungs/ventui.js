@@ -15,6 +15,7 @@ export function initVentConsole(p, d) {
 #popV{width:min(560px,calc(100vw - 16px));max-height:min(88vh,760px);left:auto;right:12px;top:70px;background:#1b2126;border-color:#56636d}
 #popV .eb{padding:8px 10px 14px}
 .vc-scr{position:relative;background:#03080b;border:6px solid #0d1114;border-radius:10px;box-shadow:inset 0 0 0 1px #2c3a44;height:clamp(150px,30vh,230px)}
+.vc-scr.big{height:clamp(230px,58vh,620px)}
 .vc-scr canvas{position:absolute;inset:0;width:100%;height:100%}
 .vc-row{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}
 .vc-key{background:linear-gradient(#3a454e,#262e35);border:1px solid #59666f;border-radius:7px;color:#e6eef3;font-size:.82em;font-weight:600;padding:6px 9px;min-height:34px;cursor:pointer;box-shadow:0 2px 0 #11161a}
@@ -39,15 +40,16 @@ export function openVentConsole() { lastKey = ''; refresh(); pop.open(onVent() ?
 
 function key() { return onVent() ? 'v' + Sx.vent.mode : 'd' + Sx.dev; }
 function refresh() {
-  const k = key();
+  const k = key() + (VSCR.only || '');
   if (k !== lastKey) { lastKey = k; build(); }
   for (const d of dials) d.sync();
   const al = pop.el.querySelector('.vc-alarm'); if (al) { const a = Sx.alarms[0]; al.textContent = a ? '⚠ ' + a.m : ''; al.style.display = a ? 'block' : 'none'; }
 }
 
 function build() {
-  const b = pop.body; b.innerHTML = ''; dials = [];
-  const scr = h('div', {class:'vc-scr'}); scr.append(h('canvas')); b.append(scr);
+  // VSCR.only: a lesson shows the screen with a few controls, named here (a dial by its short name, modes, insp, exp, o2, bag, abg)
+  const b = pop.body, only = VSCR.only, has = k => !only || only.includes(k); b.innerHTML = ''; dials = [];
+  const scr = h('div', {class:'vc-scr' + (only ? ' big' : '')}); scr.append(h('canvas')); b.append(scr);
   b.append(h('div', {class:'vc-alarm', style:'display:none;margin-top:6px;background:#5a1212;border:1px solid #e05a4a;border-radius:7px;padding:4px 8px;font-weight:700;font-size:.85em'}));
   const sk = h('div', {class:'vc-row'});
   sk.append(key2(VSCR.loops ? 'Waveforms' : 'Loops', () => { VSCR.loops = !VSCR.loops; lastKey = ''; refresh(); document.getElementById('vloops')?.setAttribute('aria-pressed', VSCR.loops); }),
@@ -56,13 +58,14 @@ function build() {
     const v = Sx.vent, w = pbw(Sx.pat.sex, Sx.pat.ht);
     const mr = h('div', {class:'vc-row'});
     for (const [m, M] of Object.entries(MODES)) { const k = key2(m, () => { v.mode = m; if (m === 'APRV') v.Phigh = Math.max(v.Phigh, v.PEEP + 15); deps.changed('mode'); refresh(); }); k.setAttribute('aria-pressed', v.mode === m); k.title = M.n; mr.append(k); }
-    b.append(mr, h('div', {class:'vc-note'}, `<b>${esc(MODES[v.mode].n)}.</b> ${esc(MODES[v.mode].d)}`));
+    if (has('modes')) b.append(mr, h('div', {class:'vc-note'}, `<b>${esc(MODES[v.mode].n)}.</b> ${esc(MODES[v.mode].d)}`));
     const g = h('div', {class:'vc-dials'});
-    for (const kk of MODES[v.mode].k) { const K = KNOBS[kk]; g.append(dial(K.l, K.u, K.min, K.max, K.st, () => v[kk], x => v[kk] = x, kk === 'VT' ? () => (v.VT / w).toFixed(1) + ' mL/kg PBW' : kk === 'FiO2' && v.FiO2 > 60 ? () => 'wean when SpO2 allows' : null)); }
+    for (const kk of MODES[v.mode].k.filter(has)) { const K = KNOBS[kk]; g.append(dial(K.l, K.u, K.min, K.max, K.st, () => v[kk], x => v[kk] = x, kk === 'VT' ? () => (v.VT / w).toFixed(1) + ' mL/kg PBW' : kk === 'FiO2' && v.FiO2 > 60 ? () => 'wean when SpO2 allows' : null)); }
     b.append(g);
     const ar = h('div', {class:'vc-row'});
     ar.append(key2('⏸ Insp hold', () => deps.applyAction('inspHold')), key2('⏸ Exp hold', () => deps.applyAction('expHold')), key2('O2 100%', () => deps.applyAction('fio2max')),
       key2('Manual breath / bag', () => deps.applyAction('bvm')), key2('Draw ABG', deps.showABG, 'go'), key2('🧭 How to adjust', () => deps.openGuide(), 'go'), key2('💉 Drips', () => deps.openMeds()), key2('🧍 Patient', () => deps.openBehave(), 'go'));
+    if (only) { [...ar.children].forEach((x, i) => { if (!only.includes(['insp', 'exp', 'o2', 'bag', 'abg'][i])) x.remove(); }); if (ar.children.length) b.append(ar); return; }
     b.append(sk, ar, h('div', {class:'vc-note'}, `Drag a dial up or right to turn it up (or use the wheel, or − / +). PBW ${Math.round(w)} kg: 6 mL/kg = ${Math.round(w * 6)} mL. Plateau ≤ 30, driving pressure < 15. ${Sx.pat.sex === 'F' ? 'Female' : 'Male'}, ${Math.round(Sx.pat.ht)} cm: change height and sex in the Ventilator tab.`));
   } else {
     const dr = h('div', {class:'vc-row'});
@@ -99,7 +102,7 @@ function dial(label, unit, min, max, st, get, set, sub) {
   let shown = null;
   const sync = () => { const v = +get(); if (v === shown) return; shown = v; const f = clamp((v - min) / (max - min), 0, 1), a = A0 + (A1 - A0) * f;
     knob.setAttribute('transform', `rotate(${a.toFixed(1)} 40 40)`); trk.setAttribute('d', f > 0.003 ? arc(A0, a, R + 4) : ''); vEl.innerHTML = fmt(v) + `<small>${esc(unit)}</small>`; sEl.textContent = sub ? sub() : ''; svg.setAttribute('aria-valuenow', v); };
-  const put = x => { const v = Math.round(clamp(x, min, max) / st) * st; const r = Math.round(v * 100) / 100; if (r === +get()) return; set(r); sync(); el.classList.add('chg'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('chg'), 700); deps.changed(label); };
+  const put = x => { const v = clamp(Math.round(clamp(x, min, max) / st) * st, min, max); const r = Math.round(v * 100) / 100; if (r === +get()) return; set(r); sync(); el.classList.add('chg'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('chg'), 700); deps.changed(label); };
   let drag = null;
   svg.addEventListener('pointerdown', e => { e.preventDefault(); svg.setPointerCapture(e.pointerId); drag = {x:e.clientX, y:e.clientY, v:+get()}; svg.style.cursor = 'grabbing'; });
   svg.addEventListener('pointermove', e => { if (!drag) return; const n = Math.round(((e.clientX - drag.x) - (e.clientY - drag.y)) / 7); put(drag.v + n * st); });
