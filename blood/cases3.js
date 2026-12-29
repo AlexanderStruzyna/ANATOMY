@@ -18,7 +18,7 @@
 
   add('Marrow and myeloproliferative', {id: 'cml', n: 'White count 180 found by chance', sex: 'F', age: 44,
     story: 'A 44-year-old woman (bookkeeper) has an insurance medical. She feels mildly tired, with early fullness after meals. The spleen is three fingers below the ribs.',
-    L: {wbc: 182, neut: 120, band: 22, baso: 6, eos: 4, blast: 2, lymph: 6, mono: 4, hgb: 10.8, rbc: 3.6, plt: 620, ldh: 1200, uric: 9.4, alp: 60, k: 5.4, glu: 50},
+    L: {wbc: 182, neut: 66, band: 12, baso: 3, eos: 2, blast: 1, lymph: 3, mono: 2, hgb: 10.8, rbc: 3.6, plt: 620, ldh: 1200, uric: 9.4, alp: 60, k: 5.4, glu: 50},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Enormous neutrophilia with the whole spectrum of maturation on the film, not just blasts', 'Basophilia: the finding that most reliably points at CML', 'A low leucocyte alkaline phosphatase, unlike a reactive leukemoid reaction', 'Spuriously low glucose and high potassium: the cells keep metabolizing in the tube'],
     dx: 'Chronic myeloid leukemia, BCR-ABL1 positive, in chronic phase.',
