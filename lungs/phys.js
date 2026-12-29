@@ -42,7 +42,7 @@ export const MODES = {
 export const KNOBS = {
   VT:{l:'Tidal volume', u:'mL', min:200, max:1000, st:10}, RR:{l:'Rate', u:'/min', min:4, max:40, st:1}, PEEP:{l:'PEEP', u:'cmH2O', min:0, max:24, st:1},
   FiO2:{l:'FiO2', u:'%', min:21, max:100, st:5}, Flow:{l:'Peak flow', u:'L/min', min:20, max:100, st:5}, Pause:{l:'Insp pause', u:'s', min:0, max:1, st:0.1},
-  Trig:{l:'Flow trigger', u:'L/min', min:1, max:10, st:1}, Plim:{l:'High P alarm', u:'cmH2O', min:20, max:60, st:1}, Pinsp:{l:'Pinsp (above PEEP)', u:'cmH2O', min:5, max:40, st:1},
+  Trig:{l:'Flow trigger', u:'L/min', min:1, max:10, st:1}, Plim:{l:'High P alarm', u:'cmH2O', min:20, max:100, st:1}, Pinsp:{l:'Pinsp (above PEEP)', u:'cmH2O', min:5, max:40, st:1},
   Ti:{l:'Insp time', u:'s', min:0.4, max:2.5, st:0.1}, Rise:{l:'Rise time', u:'s', min:0.05, max:0.4, st:0.05}, PS:{l:'Pressure support', u:'cmH2O', min:0, max:25, st:1},
   Esens:{l:'Cycle-off', u:'% peak', min:5, max:70, st:5}, Phigh:{l:'P high', u:'cmH2O', min:10, max:35, st:1}, Plow:{l:'P low', u:'cmH2O', min:0, max:10, st:1},
   Thigh:{l:'T high', u:'s', min:2, max:8, st:0.5}, Tlow:{l:'T low', u:'s', min:0.2, max:1.5, st:0.1},
@@ -79,14 +79,14 @@ export const Sx = {
 export function resetSim(pat, opts = {}) {
   Object.assign(Sx, {pat, vent:Object.assign(baseVent(), opts.vent || {}), dev:opts.dev || 'ra', devSet:Object.assign({L:2, F:40, IPAP:12, EPAP:6}, opts.devSet || {}),
     intubated:!!opts.intubated, ett:Object.assign({pos:'trach', depth:23, cuff:1, size:7.5, obst:0, kink:0}, opts.ett || {}), trach:!!opts.trach,
-    disconnected:false, o2fail:false, V:0, Q:0, phase:'exp', tPhase:0, tLast:0, hold:null, holdRes:null, missed:0, double:0, Pprvc:Math.max(8, (opts.vent?.Pinsp) || 15), apneaT:0, backup:false, ptRun:0, missedT:[], doubleT:[], autoT:[], tEndInsp:-9, coughT:-9, pushT:-9, revT:-9,
+    disconnected:false, o2fail:false, V:0, Q:0, phase:'exp', tPhase:0, tLast:0, hold:null, holdRes:null, missed:0, double:0, Pprvc:Math.max(8, (opts.vent?.Pinsp) || 15), apneaT:0, backup:false, ptRun:0, missedT:[], doubleT:[], autoT:[], tEndInsp:-9, coughT:-9, pushT:-9, revT:-9, offT:-99,
     lastBreaths:[], peakLast:0, arrest:false, alarms:[], events:[], log:[]});
   if (Sx.intubated) Sx.dev = 'vent';
   const g = opts.gas || {};
   Sx.PaCO2 = g.PaCO2 ?? 40; Sx.PaO2 = g.PaO2 ?? 90; Sx.HCO3 = pat.HCO3; Sx.lact = pat.lact; Sx.HR = pat.HR0; Sx.MAP = pat.MAP0; Sx.SBP = pat.SBP0;
   Sx.V = Sx.endExpV = peepNow() * pat.C; Sx.effA = 4.5; Sx.held = 0; Sx.holdNext = null; Sx.rec0 = recNow();
   for (const k of ['P', 'F', 'V', 'E', 'I']) Sx.wave[k] = []; Sx.wave.n = 0;
-  Sx.wave.loop = []; Sx.wave.loopPrev = [];
+  Sx.wave.loop = []; Sx.wave.loopPrev = []; Sx.wave.miss = [];
   gasStep(30, true);
 }
 export const onVent = () => Sx.dev === 'vent' && Sx.intubated;
@@ -114,9 +114,9 @@ function resist(insp) {
   return r;
 }
 // compliance: stiffer when overdistended (above ~2 L above relaxation) or when the lung is collapsed
-function compliance() {
+function compliance(V = Sx.V) {
   const p = Sx.pat; let c = p.C;
-  const over = Sx.V - 1.6; if (over > 0) c *= 1 / (1 + over * 1.6);
+  const over = V - 1.6; if (over > 0) c *= 1 / (1 + over * 1.6);
   if (p.tension > 0) c *= 1 - 0.55 * p.tension;
   return Math.max(0.008, c);
 }
@@ -139,10 +139,10 @@ export function step(dt) {
   Sx.effA = breathing() ? p.A0 * Math.pow(D, 0.45) * B.amp * (1 - 0.7 * p.weak) * (1 - 0.6 * p.fatigue) : 0;
   Sx.effT += dt;
   if (Sx.effT > Sx.effPeriod) {   // a new neural breath: was the last effort answered by the ventilator?
-    if (onVent() && !Sx.effHad && Sx.effPk === 'exp' && Sx.effA > 1.5) { Sx.missed++; Sx.missedT.push(Sx.t); }
+    if (onVent() && !Sx.effHad && Sx.effPk === 'exp' && Sx.effA > 1.5) { Sx.missed++; Sx.missedT.push(Sx.t); const ms = Sx.wave.miss ||= []; ms.push(Sx.effN); if (ms.length > 30) ms.shift(); }
     Sx.effT -= Sx.effPeriod; Sx.effHad = false; Sx.effPk = ''; Sx.effJit = 1 + B.irr * (Math.random() - 0.5) * 0.9;
   }
-  if (!Sx.effPk && Sx.effT > Sx.effTi * 0.4) Sx.effPk = Sx.phase;
+  if (!Sx.effPk && Sx.effT > Sx.effTi * 0.4) { Sx.effPk = Sx.phase; Sx.effN = Sx.wave.n || 0; }
   Sx.Pmus = Sx.effT < Sx.effTi ? Sx.effA * Math.sin(Math.PI * Sx.effT / Sx.effTi) : 0;
   const muscles = !Sx.arrest && !p.paralysed;
   // active expiration: abdominal muscles push air out (forced exhalation, fighting, late cycling in COPD)
@@ -217,8 +217,9 @@ export function step(dt) {
         if (paw > v.Plim) { alarm('High pressure limit: breath cut short', 'hi'); endInsp(); paw = v.Plim + 1; }
       }
     } else {
-      paw = peep; q = (peep - Sx.V / C + Sx.Pmus) / resist(false);
-      if (q > 0) q = (peep - Sx.V / C + Sx.Pmus) / resist(true);
+      // p.fall: airways that collapse on the way out, as in emphysema, work like a waterfall: air leaves only down to this pressure, and PEEP below it changes nothing
+      const pa = Sx.V / C - Sx.Pmus, edge = Math.max(peep, p.fall || 0);
+      paw = peep; q = pa >= edge ? (edge - pa) / resist(false) : pa < peep ? (peep - pa) / resist(true) : 0;
       if (B.secr > 0 && q < -0.05) q += B.secr * 0.07 * Math.sin(2 * Math.PI * 11 * Sx.t);   // secretions: saw-tooth flow
       if (B.auto > 0 && Math.abs(q) < 0.15) q += B.auto * 0.04 * Math.sin(2 * Math.PI * Sx.HR / 60 * Sx.t); // cardiac oscillation
     }
@@ -357,16 +358,18 @@ function titrateO2(dtPhys) {
   else if (onVent()) Sx.vent.FiO2 = clamp((Sx.vent.FiO2 || 40) + (up ? 6 : -3) * k, 21, 100);
 }
 export function gasStep(dtPhys, settle) {
-  const p = Sx.pat;
+  const p = Sx.pat, off = Sx.disconnected && onVent() && !settle; if (off) { dtPhys /= GT; Sx.offT = Sx.t; }   // a minute off the ventilator is shown as it is, not in fast motion
   titrateO2(dtPhys);
   // minute and alveolar ventilation from the breaths actually delivered over the last 30 s
   const bs = Sx.lastBreaths.filter(b => Sx.t - b.t < 30);
+  const since = Sx.t - (Sx.offT ?? -99), byClock = onVent() && /^(VC|PC|PRVC|SIMV)$/.test(Sx.vent.mode), back = !off && !settle && since < 45;   // back: just put back on the ventilator, too early to count breaths
   let VE = 0, VTavg = 0;
-  if (bs.length >= 2) { const span = Math.max(8, Sx.t - bs[0].t - (Sx.held || 0) + (bs[0].held || 0)); VE = bs.reduce((a, b) => a + b.vt, 0) / span * 60; VTavg = bs.reduce((a, b) => a + b.vt, 0) / bs.length; Sx.RRtot = bs.length / span * 60;
+  if (bs.length >= 2 && !(back && byClock)) { const span = Math.max(8, Sx.t - bs[0].t - (Sx.held || 0) + (bs[0].held || 0)); VE = bs.reduce((a, b) => a + b.vt, 0) / span * 60; VTavg = bs.reduce((a, b) => a + b.vt, 0) / bs.length; Sx.RRtot = bs.length / span * 60;
     const k = bs.length - 1, per = (bs[k].t - bs[0].t - (bs[k].held || 0) + (bs[0].held || 0)) / k; if (k > 1 && Sx.t - bs[k].t < per * 1.7) Sx.RRtot = 60 / per; }   // counted from breath to breath, so that 14 breaths show as 14
-  else if (settle) { const v = Sx.vent, set = onVent() && /^(VC|PC|PRVC|SIMV)$/.test(v.mode); Sx.RRtot = set ? v.RR : p.RR0; VTavg = set ? (v.mode === 'PC' ? v.Pinsp * compliance() : v.VT / 1000) : 0.5; VE = set ? VTavg * v.RR : 7; }   // no breath yet: what the ventilator is set to
+  else if (settle || back && (byClock || since < 15)) { const v = Sx.vent, set = byClock; Sx.RRtot = set ? v.RR : p.RR0; VTavg = set ? (v.mode === 'PC' ? v.Pinsp * compliance() : v.VT / 1000) : 0.5; VE = set ? VTavg * v.RR : 7; }   // no breath yet, or just put back on: what the ventilator is set to
   else { VE = (Sx.VEgas ?? Sx.VE) * 0.9; Sx.RRtot = Sx.RRtot * 0.9; }
   if (Sx.dev === 'bvm') { VE = Math.max(VE, 5); VTavg = Math.max(VTavg, 0.5); }
+  if (off) VE = VTavg = 0;   // no fresh air goes in, whatever the last breaths were
   Sx.VEgas = VE; Sx.VE = bs.length > 2 && Sx.dev !== 'bvm' ? VTavg * Sx.RRtot : VE; Sx.VTavg = VTavg;   // VE: what the screen shows
   const anat = 0.15 * (Sx.intubated ? 0.75 : 1) + (Sx.intubated ? 0.05 : 0);     // anatomical + circuit dead space (L)
   const meanP = Sx.Pmean = avg(Sx.wave.P.slice(-300));
@@ -375,21 +378,25 @@ export function gasStep(dtPhys, settle) {
   const lowCO = clamp((4.5 - Sx.CO) / 4, 0, 1);
   // in COPD, too much oxygen releases hypoxic vasoconstriction (more dead space) and the Haldane effect adds CO2
   const o2x = p.hypoxicDrive ? 0.14 * clamp((Sx.PaO2 - 75) / 120, 0, 1) : 0;
-  const alvDead = clamp(p.alveolarDead + o2x + 0.25 * overd + 0.35 * lowCO, 0, 0.9); Sx.alvDead = alvDead;
+  const full = clamp((Sx.PEEPi || 0) / 16, 0, 1.6), trap = (p.trapDead || 0) * (full > 1 ? 1 + (full - 1) * 0.55 : full);   // trapped air presses on the capillaries: overfilled sacs get air but no blood
+  const alvDead = clamp(p.alveolarDead + o2x + (p.trapDead ? 0.12 : 0.25) * overd + 0.35 * lowCO + trap, 0, 0.9); Sx.alvDead = alvDead;
   const fa = VTavg > 0.05 ? clamp(anat / VTavg, 0, 1) : 1;
   const vdvt = clamp(fa + (1 - fa) * alvDead, 0.15, 0.98);
   Sx.VDVT = vdvt;
   const VA = Math.max(0.05, VE * (1 - vdvt)); Sx.VA = VA;
   const VCO2 = p.VCO2 * (1 + 0.07 * (p.temp - 37)) * (1 + 0.25 * Sx.distress);
   const coTarget = clamp(0.863 * VCO2 / VA, 12, 160);
-  const k = settle ? 1 : 1 - Math.exp(-dtPhys / 45);      // CO2 stores: ~45 s physiological time constant
-  let dco2 = (coTarget - Sx.PaCO2) * k; if (!settle) dco2 = Math.min(dco2, dtPhys * 0.12);   // apnoea: CO2 climbs about 3 to 7 mmHg a minute
+  const dtc = back ? dtPhys / GT / 5 : dtPhys;   // back on the ventilator: carbon dioxide needs minutes to change, so it waits until the lungs have found their new level
+  const k = settle ? 1 : 1 - Math.exp(-dtc / 45);      // CO2 stores: ~45 s physiological time constant
+  let dco2 = (coTarget - Sx.PaCO2) * k; if (!settle) dco2 = Math.min(dco2, dtc * 0.12);   // apnoea: CO2 climbs about 3 to 7 mmHg a minute
   Sx.PaCO2 += dco2;
   // oxygenation
   const FiO2 = Sx.FiO2 = fio2Now();
   // alveolar gas equation; with almost no ventilation the alveoli run out of oxygen instead
   const vaF = clamp((VE * (1 - 0.3)) / 2.5, 0, 1);
-  const PAO2 = Math.max(0, (FiO2 * 713 - Sx.PaCO2 / 0.8 * (FiO2 > 0.6 ? 0.9 : 1)) * vaF + 35 * (1 - vaF) * (FiO2 > 0.8 && Sx.apnoeicOx ? 4 : 1));
+  let PAO2 = Math.max(0, (FiO2 * 713 - Sx.PaCO2 / 0.8 * (FiO2 > 0.6 ? 0.9 : 1)) * vaF + 35 * (1 - vaF) * (FiO2 > 0.8 && Sx.apnoeicOx ? 4 : 1));
+  if (off && Sx.PAO2) PAO2 = Math.max(35, Sx.PAO2 - p.VO2 / (2500 + Sx.V * 1000) * 713 * dtPhys / 60);   // no breath goes in: the blood lives on what is left in the lungs
+  Sx.PAO2 = PAO2;
   const peep = onVent() ? (Sx.vent.mode === 'APRV' ? meanP : Sx.vent.PEEP) : peepNow();
   const rec = sm(4, 16, peep);
   let shunt = p.shunt * (1 - p.recruit * rec) + p.recruit * p.shunt * 0.25 * clamp((5 - peep) / 5, 0, 1);
@@ -429,6 +436,7 @@ export function gasStep(dtPhys, settle) {
   const hyp = clamp(90 - Sx.SpO2 || 0, 0, 40);
   Sx.distress = clamp(((Sx.effA || 0) - p.A0 * 1.2) / (p.A0 * 2.2), 0, 1) * (breathing() ? 1 : 0);
   let hr = p.HR0 + hyp * 1.4 + 22 * Sx.distress + 14 * p.pain + 10 * p.anxiety + 0.25 * clamp(Sx.PaCO2 - 45, 0, 60) + 8 * (p.temp - 37);
+  if (p.trapDead) hr += 0.9 * clamp((Sx.PEEPi || 0) - 4, 0, 16);   // a heart that cannot fill beats faster
   if (Sx.SpO2 < 65) hr -= (65 - Sx.SpO2) * 3.2;
   hr += (Sx.hrDrug || 0) + (Sx.medHR || 0);
   const autoP = Sx.PEEPi = Math.max(0, estAutoPeep());
@@ -450,13 +458,14 @@ function avg(a) { if (!a.length) return 0; let s = 0; for (const x of a) s += x;
 export function estPplat() {
   if (!onVent()) return 0;
   const v = Sx.vent, C = compliance();
-  if (v.mode === 'VC' || v.mode === 'SIMV') return v.VT / 1000 / C + v.PEEP + estAutoPeep();
+  if (v.mode === 'VC' || v.mode === 'SIMV') { const V = Math.max(Sx.endExpV || 0, v.PEEP * compliance(0)) + v.VT / 1000; return V / compliance(V); }   // the same as an inspiratory hold shows, also in lungs so full that they get stiff
   if (v.mode === 'APRV') return v.Phigh;
   return Math.min(v.PEEP + (v.mode === 'PS' ? v.PS : v.mode === 'PRVC' ? Sx.Pprvc : v.Pinsp), (Sx.vteLast || 0.4) / C + v.PEEP + estAutoPeep());
 }
 function estAutoPeep() {
   // end-expiratory alveolar pressure above set PEEP
-  return Math.max(0, Sx.endExpV !== undefined ? Sx.endExpV / compliance() - peepNow() : 0);
+  if (Sx.disconnected) return Math.max(0, Sx.V / compliance());   // off the ventilator: what has not come out yet
+  return Math.max(0, Sx.endExpV !== undefined ? Sx.endExpV / compliance(Sx.endExpV) - peepNow() : 0);
 }
 export function measure() {
   const held = Sx.holdRes?.set === setNow() ? Sx.holdRes : null;
@@ -495,5 +504,5 @@ export function lungVolumes() {
   const v = Math.max(0, Sx.V - base), dyn = Math.max(0, Sx.V - 0.45) * 0.0;
   let fr = p.fracR; if (onVent() && Sx.ett.pos === 'R') fr = 0.97;
   return {R:v * fr * 2, L:v * (1 - fr) * 2, base, insp:Sx.phase === 'insp' ? 1 : 0, ee:(Sx.endExpV || base),
-    open:p.recruit ? p.recruit * (recNow() - (Sx.rec0 || 0)) : 0, over:p.ards && onVent() && !Sx.disconnected ? sm(29, 42, estPplat()) : 0};
+    trap:p.trapDead && onVent() ? clamp((Sx.PEEPi || 0) / 16, 0, 1.25) : null, open:p.recruit ? p.recruit * (recNow() - (Sx.rec0 || 0)) : 0, over:p.ards && onVent() && !Sx.disconnected ? sm(29, 42, estPplat()) : 0};
 }

@@ -264,12 +264,13 @@ window.GuideCase = (() => {
       const v = /^x:(\w+)\/([\w-]+)$/.exec(x); if (v) { const X = window.LIVE[v[1]]; return [X.called?.(v[2]) || X.name, { x: v[1], n: v[2] }]; }
       const c = /^(.+)\/(\d+)(\+?)$/.exec(x); return [c[3] ? 'With treatment' : /^[ck]:/.test(x) ? 'Cutaway' : 'Close-up', { s: c[1], step: +c[2], ...(c[3] ? { tx: 1 } : {}) }]; };
     const pics = l => { if (!l?.length) return null; const v = l.flatMap(x => /^g\d+b$/.test(x) && !roomy() ? [x.slice(0, -1), x.slice(0, -1) + 'p'] : [x]).map(pic), seen = {}; for (const x of v) { seen[x[0]] = (seen[x[0]] || 0) + 1; } const n = {}; return v.map(([t, o]) => [seen[t] > 1 ? `${t} ${n[t] = (n[t] || 0) + 1}` : t, o]); };
-    const push = (s, stage) => { if (stage) s.stage = stage; out.push(s); };
+    let guest = null; const push = (s, stage) => { if (stage) { s.stage = stage; if (stage === 'Remember') guest = null; } if (guest) s.who = guest; out.push(s); };   // guest: a second patient, from the page that introduces him to the last chapter
     const live = new Set(D.steps.flatMap(s => [...(s.pics || []), ...Object.values(s.add || {}).flatMap(a => a.pics || [])]).filter(x => x.startsWith('x:')).map(x => x.slice(2).split(/[@=]/)[0].replace(/^ins\/(\w+)-\d$/, 'dev/$1')));   // devices this lesson shows on the body itself
     const all = l => l?.map(x => Array.isArray(x) ? all(x) : cited(x)), figs = s => ({ nums: s.nums?.map(x => [...all(x.slice(0, 3)), x[3]]), errs: all(s.errs), sums: all(s.sums) }), known = C.pt && D.steps.some(s => s.k === 'patient');
     const card = s => ({ kind: 'step', tag: s.tag, title: s.t, html: s.h && cited(s.h), li: all(s.li), ...figs(s), why: s.why && cited(s.why), watch: s.watch && cited(s.watch), tip: s.tip && cited(s.tip), warn: s.warn && cited(s.warn), table: s.table && { head: s.table.head, rows: all(s.table.rows) }, src: s.src, how: s.num || s.err || s.how ? { num: s.num, err: s.err, steps: all(s.how) } : null, show: pics(s.pics) });
     for (const s of D.steps) {
       if (s.k === 'p') push(card(s), s.stage);
+      else if (s.k === 'patient' && s.of) { guest = s.pt[0]; push({ kind: 'step', ...meet(s), title: 'Meet your second patient', vit: gauge(s.vit, years(s.pt[0])), show: pics([`g0@${C.sim}:${s.of}`]).map(([, o]) => [C.view, o]) }, s.stage); }
       else if (s.k === 'patient') { if (known) push({ kind: 'step', ...meet(C), vit: C.steps[0].vit && gauge(C.steps[0].vit, years(C.pt[0]), sugar(C.steps[0])), show: [[C.view, { g: 0, m: '3d' }]] }, s.stage); }
       else if (s.k === 'cut' || s.k === 'cell') {
         const c = s.k === 'cut' ? S().cuts[s.ref] : S().cells.find(x => x.ref === s.ref), from = s.from || 0, l = c.steps.slice(from, s.to === undefined ? undefined : s.to + 1);

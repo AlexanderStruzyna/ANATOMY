@@ -1,7 +1,7 @@
 // Disease and device visuals. A visual state (VS) holds targets; every frame the shader uniforms ease toward them,
 // so collapse, re-expansion, fluid draining, clots dissolving and tubes moving are all animated.
 import {smooth} from '../lump.js?v=1';
-import {THREE, U, S, addPart} from './core.js?v=750';
+import {THREE, U, S, addPart} from './core.js?v=751';
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const LOBES = ['Right upper lobe', 'Right middle lobe', 'Right lower lobe', 'Left upper lobe', 'Left lower lobe'];
@@ -192,7 +192,9 @@ export function devTip(name) { return DEV[name]?.userData.tip; }
 const ease = (cur, tgt, k) => cur + (tgt - cur) * k;
 export function updateVisuals(dt, lungs) {
   const k = 1 - Math.exp(-dt / 0.9), kf = 1 - Math.exp(-dt / 0.45);
-  for (const f of ['shift', 'hyp', 'ards', 'edema', 'fib', 'emph', 'ggo', 'soot', 'spasm', 'pah', 'acc', 'abd']) CUR[f] = ease(CUR[f], VS[f], f === 'acc' || f === 'abd' ? kf : k);
+  const hyp = lungs?.trap == null ? VS.hyp : VS.hyp * (0.25 + 0.95 * lungs.trap);   // trapped air blows the chest up, and it gets smaller again when the air leaves
+  CUR.hyp = ease(CUR.hyp, hyp, k);
+  for (const f of ['shift', 'ards', 'edema', 'fib', 'emph', 'ggo', 'soot', 'spasm', 'pah', 'acc', 'abd']) CUR[f] = ease(CUR[f], VS[f], f === 'acc' || f === 'abd' ? kf : k);
   for (const f of ['lob', 'col', 'ten', 'flu', 'cons', 'muc']) for (let i = 0; i < VS[f].length; i++) CUR[f][i] = ease(CUR[f][i] ?? 0, VS[f][i], k);
   CUR.posture = VS.posture; CUR.fluT = VS.fluT.slice(); CUR.clots = VS.clots;
   CUR.open = ease(CUR.open || 0, lungs?.open || 0, k); CUR.over = ease(CUR.over || 0, lungs?.over || 0, k); const shut = Math.max(0.1, Math.min(1.5, 1 - CUR.open * 1.3));   // PEEP opens closed lung from the front toward the back, or lets more of it close

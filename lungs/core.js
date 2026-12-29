@@ -85,6 +85,10 @@ vec3 breathe(vec3 p, float b, float sg, float wall){
 }
 vec3 hyper(vec3 p, float sg){ float t=clamp((13.6-p.y)/25.0,0.0,1.0);
   return uHyp*vec3(sg*0.8*clamp(abs(p.x)/12.0,0.0,1.0), -2.6*t*t, 1.6*clamp((p.z+8.0)/17.0,0.0,1.0)); }
+// trapped air: overfilled lungs press the domes of the diaphragm flat and close in on the heart
+vec3 flat3(vec3 p, float sg){ float ax=abs(p.x), f=clamp((13.6-p.y)/17.0,0.0,1.0);
+  float dome=(1.0-smoothstep(8.0,12.5,ax))*smoothstep(-8.5,-4.5,p.z)*(1.0-smoothstep(6.0,9.5,p.z))*(1.0-0.42*exp(-(p.x-2.5)*(p.x-2.5)/12.0));
+  return uHyp*vec3(-sg*0.8*exp(-(ax-4.0)*(ax-4.0)/9.0)*smoothstep(-9.0,-3.0,p.y)*(1.0-smoothstep(4.0,9.0,p.y)), -3.6*f*f*dome, 0.0); }
 // mediastinal shift: tension pneumothorax pushes the middle of the chest away, collapse pulls it toward the bad side
 float midW(vec3 p){ return exp(-p.x*p.x/26.0)*clamp((p.y+12.0)/8.0,0.0,1.0)*(1.0-smoothstep(12.0,19.0,p.y)); }
 vec3 lungDef(vec3 p, int lobe){
@@ -98,7 +102,7 @@ vec3 lungDef(vec3 p, int lobe){
   float lv=side==0?uFlu.x:uFlu.y; float h=dot(q,uG);
   if(lv>-90.0 && h<lv){ q += uG*(lv-h)*0.92; }
   float b=side==0?uBr.x:uBr.y;
-  q += breathe(q,b,sg,0.0)*(1.0-0.85*c) + hyper(p,sg);
+  q += breathe(q,b,sg,0.0)*(1.0-0.85*c) + hyper(p,sg) + flat3(p,sg);
   q.x += uShift*midW(p);
   return q;
 }
@@ -113,7 +117,7 @@ vec3 wallDef(vec3 p, float wall){
 }
 vec3 diaphDef(vec3 p){
   float sg = p.x<0.0?-1.0:1.0; float b = p.x<0.0?uBr.x:uBr.y; float ten = p.x<0.0?uTen.x:uTen.y;
-  vec3 q = p + breathe(p,b,sg,0.0) + hyper(p,sg);
+  vec3 q = p + breathe(p,b,sg,0.0) + hyper(p,sg) + vec3(0.0,flat3(p,sg).y,0.0);
   q.y -= ten*1.8*clamp((p.y+12.0)/10.0,0.0,1.0);
   q.x += uShift*midW(p)*0.5;
   return q;
@@ -237,7 +241,7 @@ function makeMat(cat) {
       ${cat === 'air' ? 'transformed -= objectNormal*uSpasm*0.11*smoothstep(0.15,0.6,gen);' : ''}
       ${cat === 'pa' ? 'transformed += objectNormal*uPAH*0.35*(1.0-smoothstep(0.1,0.45,gen));' : ''}`;
     else if (cat === 'trach') def = 'transformed = midDef(position, 0.0);';
-    else if (cat === 'heart') def = `transformed = midDef(position, 0.45);
+    else if (cat === 'heart') def = `transformed = midDef(position, 0.45); transformed.x = mix(transformed.x, 1.8, 0.16*uHyp); transformed.y -= uHyp*3.0*clamp((6.0-position.y)/11.0,0.0,1.0);   // between overfilled lungs the heart is long and narrow
       { vec3 hc=vec3(1.6,-2.6,2.2); vec3 dd=normalize(position-hc); float w=smoothstep(-0.1,0.75,dot(dd,normalize(vec3(-0.55,-0.25,0.8))));
         transformed += normalize(objectNormal)*uRV*1.6*w; }`;
     else if (cat === 'dev') def = 'transformed = position;';
@@ -458,6 +462,11 @@ void main(){
     float sp=vn(p*14.0); col*=0.9+0.15*sp;
     vec3 c0=col; dn = lungPath(p, lobe, col, rough, bh);
     if(dn>0.05) col=mix(col, mix(col*0.85, c0*0.6+col*0.4, sep*0.5), 0.5);              // filled alveoli keep a faint outline
+    if(uDiff.w>0.0 && uCT<0.5){                             // emphysema: the walls between the air sacs are gone, holes of all sizes are left, most in the upper lobes
+      float w=uDiff.w*clamp(0.4+0.6*smoothstep(-10.0,8.0,p.y),0.0,1.0), pt=fbm(p*0.55+3.0); vec3 q=p+0.35*vec3(vn(p*1.7),vn(p*1.7+5.0),vn(p*1.7+9.0));
+      vec2 e1=vor(q*1.05), e2=vor(q*2.6+7.0); float t1=mix(0.95,0.16,clamp(w*1.25-0.55+0.9*(pt-0.5),0.0,1.0)), t2=mix(0.9,0.12,clamp(w*1.2-0.25+0.8*(vn(p*0.9)-0.5),0.0,1.0));
+      float b1=smoothstep(t1,t1+0.07,e1.y-e1.x), b2=smoothstep(t2,t2+0.09,e2.y-e2.x), cav=max(b1,b2*0.92), rim=max(smoothstep(t1-0.09,t1,e1.y-e1.x)*(1.0-b1),smoothstep(t2-0.12,t2,e2.y-e2.x)*(1.0-b2));
+      vec3 deep=mix(vec3(0.34,0.17,0.16),vec3(0.17,0.08,0.08),smoothstep(0.0,0.5,max(e1.y-e1.x-t1,(e2.y-e2.x-t2)*0.8))); col=mix(col, vec3(0.9,0.72,0.68), rim*0.6); col=mix(col, deep, cav*0.93); }
     if(uVQon>0.5) col=mix(col, vqCol(p, lobe, dn), 0.8);
     if(uCT>0.5){ float hu=-0.85+0.95*max(dn,0.0)+0.1*hole+0.06*(sp-0.5); hu=dn<0.0?-0.97:hu; col=vec3(clamp(0.5+0.5*hu,0.0,1.0)); }
   } else if(uKind<1.5){ col=vec3(0.92,0.88,0.8); if(uCT>0.5) col=vec3(0.02); }                     // cartilage ring / airway wall
