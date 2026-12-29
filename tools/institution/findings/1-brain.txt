@@ -1,0 +1,492 @@
+// What a finding means and why it is there. How this file works: README.md in this folder. The patterns are tested on the introduction of the patient (patients/*.txt).
+
+=== /coma score/i | if: gcs == 15 | name: The coma score, {gcs} of 15
+why: It adds up three things that anybody can check at the bed: do the eyes open on their own (4 points), are the answers right (5), and does the patient move when asked (6). So 15 is the best value. It does not say that the brain is healthy. A bleed, a tumor or a closed artery can sit there while the score is still 15. Its worth lies in the comparison: write the time beside it. If it is 13 an hour later, something has happened, and everybody has to know.
+
+=== /coma score/i | if: gcs > 12 && gcs < 15 | name: The coma score, {gcs} of 15
+why: It adds up three things that anybody can check at the bed: do the eyes open (1 to 4 points), are the answers right (1 to 5), and does the patient move when asked (1 to 6). Here one or two points are missing, mostly because the eyes open only to a voice or the answers are mixed up. That sounds like little, but a healthy person never has less than 15. Say which part is missing, not only the sum. And count again every hour, because the way down matters more than the number.
+
+=== /coma score/i | if: gcs > 8 && gcs < 13 | name: The coma score, {gcs} of 15
+why: It adds up three things: do the eyes open (1 to 4 points), are the answers right (1 to 5), and does the patient move when asked (1 to 6). Between 9 and 12 the patient still reacts, but hardly anything can be relied on, neither the answers nor the swallowing. This is the middle zone from which it can go quickly in either direction. So the patient is never left alone for a scan, suction and a mask are ready, and the score is counted again every few minutes to every hour.
+
+=== /coma score/i | if: gcs < 9 | name: The coma score, {gcs} of 15
+why: It adds up three things: do the eyes open (1 to 4 points), are there words (1 to 5), and how does the patient move (1 to 6). The lowest total is 3, because each part gives at least 1 point. At 8 or less the eyes stay closed, no word makes sense and no request is followed. That is a coma. The tongue falls back, the cough is weak, and vomit can run into the lungs. That is why a breathing tube is considered at once. Of the three parts, the movement says the most about the outlook.
+
+=== /stroke score/i | if: nih == 0 | name: The stroke score, {nih} of 42
+why: Eleven things were checked in a fixed order, such as gaze, face, arms, legs, feeling and speech, and nothing was missing. That is good news for this moment, and only for this moment. The score is blind for dizziness, for double vision, for a weak hand and for walking, so let the patient get up and take some steps. If there were signs an hour ago, they were a warning, and the cause is looked for today and not next week.
+
+=== /stroke score/i | if: nih > 0 && nih < 6 | name: The stroke score, {nih} of 42
+why: Eleven things are checked in a fixed order, such as gaze, face, arms, legs, feeling and speech, and every loss gives points. 0 is normal, and up to about 5 counts as a small stroke. But "small" is only the sum. Somebody who cannot read, see to one side or use the writing hand has lost a working life with 2 or 3 points. So the question is not only "how many points?" but "what can this person no longer do?" A stroke at the back of the brain can even be deadly with 2 points, because dizziness and walking hardly count.
+
+=== /stroke score/i | if: nih > 5 && nih < 16 | name: The stroke score, {nih} of 42
+why: Eleven things are checked in a fixed order, such as gaze, face, arms, legs, feeling and speech, and every loss gives points. From about 6 or 7 on it is likely that a large artery is closed. But in a study of 1,085 patients at least 1 in 5 closed arteries hid behind a lower score [nih16]. So nobody relies on the number alone, and the arteries are scanned. Later the same number shows whether the treatment works: 4 points less within a day is a clear success, 4 points more is an alarm.
+
+=== /stroke score/i | if: nih > 15 | name: The stroke score, {nih} of 42
+why: Eleven things are checked in a fixed order, such as gaze, face, arms, legs, feeling and speech, and every loss gives points. More than 15 is a severe stroke. A tiny artery cannot take away so much at once, so a large artery must be closed until the scan shows something else. Two dangers follow from the number. Without blood flow the loss will stay. And in the next days the dead part can swell so much that it presses on the healthy brain. So everything is done at the same time: the scan, the drug, and the call to the team that pulls out clots.
+
+# Eyes
+=== /eyes? (are |is |were )?(turned|forced|pulled|look|looks|drawn|drift|fixed|pushed|deviat)\w*( hard| both| always| strongly| all the way)?( to| toward)? the (left|right)/i | name: Both eyes are turned to one side
+why: Each half of the brain pushes both eyes toward the other side, like two people leaning against a door from both sides. When one half fails, the other pushes alone, and the eyes turn toward the damaged side. So in a large stroke the patient "looks at the stroke" and away from the weak arm. Of all points in the stroke score this one speaks most strongly for a closed large artery [nih16]. A seizure does the opposite: the irritated half pushes too hard, and the eyes turn away from it.
+ask: A patient cannot move the left arm and leg. Both eyes are turned to the right. Where is the damage most likely?
++ In the right half of the brain || The eyes turn toward the damaged side, because only the healthy half still pushes. The weak limbs lie on the other side, because the nerve path for movement crosses over.
+- In the left half of the brain || Then the right arm and leg would be weak, and the eyes would turn to the other side.
+- In the muscles of both eyes || Muscles or nerves of the eye would affect one eye or make the eyes point in different directions. Here both move together to one side.
+- In the nerves of the left arm || A nerve in the arm cannot explain the leg, and it has nothing to do with the eyes.
+
+=== /(sees nothing|does not see|cannot see|no longer sees)[^.]{0,30}(to|on|toward) (the|her|his) (left|right)|(does not see well|bumps into things) (to|on) the (left|right)/i | name: Half of the picture is missing, in both eyes
+why: The nerves from both eyes meet behind the bridge of the nose and are sorted anew: everything seen on the left goes to the right half of the brain, and the other way round. Damage behind this point takes away the same half of the picture in both eyes. Many patients do not say that they see less. They say that they bump into door frames or that words are missing at the start of the line. Test each half with a moving finger, one eye at a time.
+ask: How can you tell whether the eye is sick or the brain, when somebody "sees badly on the right"?
++ Cover one eye, then the other: in a brain problem the gap stays in both || Behind the crossing every nerve carries one half of the picture of both eyes. So the gap does not change when one eye is covered.
+- Look whether the eye is red || Redness shows an inflamed eye. A closed artery of the eye can make it blind without any redness, and so can the brain.
+- Give reading glasses and test again || Glasses make a blurred picture sharp. They cannot bring back a half that is missing.
+- Ask whether it hurts || Neither a stroke in the visual area nor many diseases of the eye hurt. The answer would not separate them.
+
+=== /(blind|black|dark|vision|sees?|shade|curtain|fog)[^.]{0,40}(in|of|over|with|front of) (her|his|the|one) (left|right|one)?\s?eye\b|(left|right) eye reads only|only the (left|right) one was affected/i | not: /covered and|spots floating/i | name: One eye alone does not see
+why: If only one eye is dark, the trouble lies in front of the place where the nerves of both eyes meet: in the eye, in its nerve or in its artery. This small artery is the first branch of the carotid artery inside the skull. A crumb of plaque from the neck often lands there first. That is why sudden darkness in one eye, even for five minutes, is treated like a warning stroke.
+
+=== /eyes? (do|does|did) not (move|look|follow)[^.]*(together|up|outward|inward|at all|\.)|eyes do not move|eyes (point|look) in different|sees? (everything )?double|saw (everything )?double|double vision|turned down toward (her|his) nose/i | name: The eyes do not move as they should
+why: Six small muscles move each eye. They are steered by three nerves that start in the brainstem, close to the centers for waking and breathing. When the eyes no longer move together, the patient sees double. It points to the brainstem, to a nerve pressed on its way, or to a weakness of the muscles. In a sleepy patient it is an alarm, because the centers next door may be affected as well.
+
+=== /eyes jerk|jerk(ing|s)? (of the |her |his )?eyes|nystagmus|eyes beat/i | name: The eyes jerk by themselves
+why: The balance organs in both inner ears send signals all the time, and the brain compares them. If one side is missing or the cerebellum counts wrongly, the brain believes that the head is turning. The eyes drift slowly and jump back, again and again. If the direction of the jump changes with the direction of the look, or if the eyes beat up and down, the brain is the cause and not the ear.
+
+=== /(pupil[^.]{0,60}(wider|wide|large|larger|dilated|bigger)|(wider|wide|large|larger|dilated) (left |right )?pupil)(?![^.]*both)/i | not: /both pupils|her pupils are wide|his pupils are wide|pupils are wide/i | name: One pupil is wide
+why: The nerve that makes the pupil small runs right beside the edge over which a swollen brain slides down. Its fibers for the pupil lie on the outside, so they are squeezed first. The pupil goes wide and stops reacting, on the side of the pressure, often before anything else changes. In a sleepy patient this means that minutes count. In somebody who is wide awake there are harmless reasons too, such as eye drops.
+ask: A patient with a head injury gets sleepier, and now the left pupil is wide. What does it say about the place of the trouble?
++ Something on the left side is pressing the brain down onto the nerve || The brain slides over the edge on the side where the pressure is, and it squeezes the nerve of the same side.
+- The left eye was hit || That happens, but it does not make anybody sleepier. The two together speak for pressure.
+- The light in the room is too weak || Then both pupils would be wide.
+- The right side of the brain is bleeding, because everything crosses || The path for movement crosses, but this nerve does not. It runs straight to the eye on its own side.
+
+=== /(both pupils|pupils are|her pupils|his pupils)[^.]{0,40}(wide|large|do not react|fixed)/i | name: Both pupils are wide
+why: Light makes a pupil small through a short path in the upper brainstem. If both stay wide and do not react, this path is silent on both sides: from pressure, from lack of oxygen, or from a drug. Adrenaline, amphetamine, serotonin drugs and atropine widen pupils too, but then they usually still react a little. So look at the whole patient before you think the worst.
+
+=== /pinpoint|pupils are (very )?(small|tiny)|as small as/i | name: Pinpoint pupils
+why: Two nerves pull at the pupil: one makes it small, one makes it wide. The fibers that widen it run down through the pons, the middle of the brainstem. A bleed there cuts them, and the pupils become as small as pinpoints, but with a magnifying glass you can still see them react. The same picture comes from opioids. Naloxone tells the two apart within minutes: it wakes up the second patient and not the first.
+ask: A man is in a coma with pinpoint pupils and breathes 6 times a minute. His pressure is 118/70. What do you try first?
++ Naloxone, because opioids are the most common reason and can be undone || Slow breathing and a normal pressure fit opioids. If he does not wake up, the CT follows at once.
+- Mannitol, because the brainstem is under pressure || A bleed in the brainstem usually comes with a very high pressure, and mannitol would not open the airway or bring back the breathing.
+- Atropine, because it widens the pupils || Wide pupils would only hide the sign. The breathing would stay just as slow.
+- Eye drops, and an eye doctor in the morning || The eyes are healthy here. They show what happens in the brainstem or in the blood.
+
+=== /eyelid (droops|hangs)[^.]*pupil is small|small pupil[^.]*eyelid|Horner/i | name: A hanging eyelid and a small pupil on the same side
+why: A fine nerve widens the pupil and holds up the lid. It takes a strange detour: from the brain down to the top of the chest and back up along the carotid artery. Damage anywhere on this way gives a small pupil and a slightly hanging lid. With neck pain it means a tear in the carotid artery until a scan has shown the opposite. With hoarseness and dizziness it points to the lowest part of the brainstem.
+
+=== /(left |right )?eyelid (droops|hangs)(?![^.]*(pupil is small|small pupil))|eyelids droop/i | name: The eyelid hangs
+why: The nerve that lifts the lid is the same one that moves the eye and makes the pupil small. If the lid hangs and the pupil is wide, something is pressing on this nerve: an aneurysm or a swollen brain. If the pupil is normal and the lid gets heavier during the day, the connection between nerve and muscle tires out.
+
+=== /swollen optic nerves?|papilledema|optic nerves? (is|are) swollen/i | name: Swollen optic nerves at the back of the eye
+why: The optic nerve is wrapped in the same skin and the same fluid as the brain. When the pressure in the skull stays high for hours to days, it pushes along this sleeve into the eye, and the head of the nerve swells. It is a look at the pressure through a window. If it lasts for weeks, the nerve dies, and the patient goes blind. A normal look does not rule out a pressure that has risen just now.
+
+# Speech
+=== /does not speak (and|or)[^.]*(follow|understand)|neither speaks|makes no sense and/i | not: /does not open/i | name: No words, and no understanding
+why: Language lives in the left half of the brain in nearly all right-handed and most left-handed people. Speaking is made in front, understanding farther back, and both are fed by the same large artery. If both are lost, a large part of the left half is without blood. The patient is not confused and not deaf. Speak calmly, show things with your hands, and never discuss the outlook at the bed.
+
+=== /cannot find (the |her |his )?(right )?words|searches for words|single words|with effort|few words|halting|words do not come|trouble naming|fragments of words|names things slowly/i | not: /does not speak (and|or)|opens (his|her) eyes only/i | name: The words come slowly or not at all
+why: The area for making speech lies in front on the left, right beside the area that moves the mouth and the right hand. If it fails, the patient understands you and knows what to say, but the words do not come out. That makes many of them desperate. Ask questions that can be answered with yes and no, and wait for the answer.
+
+=== /wrong words|invented words|words (that )?make no sense|words are wrong|fluently but|nonsense/i | name: The speech flows, but it makes no sense
+why: The area for understanding lies on the left, behind the ear. If it fails, the patient speaks without effort and with a normal melody, but with wrong or invented words, and does not notice it. Arms and legs are often strong. So these patients are easily taken for drunk or confused, and the time for treatment runs out.
+ask: How do you tell this from confusion?
++ Ask the patient to repeat a short sentence and to name a pen and a watch || A confused patient can do that, although the answers about day and place are wrong. A patient whose language area is damaged cannot.
+- Ask for the date and the name of the president || Both patients would fail. The question tests memory and attention together with language.
+- Check whether the patient is loud || Volume says nothing. Both can be loud or quiet.
+- Wait until tomorrow and test again || If it is a stroke, the part of the brain that could have been saved is lost by then.
+
+=== /slur|mumbles and is hard|speech is (thick|unclear|hard to understand)/i | name: Slurred speech
+why: The words are right, but lips, tongue and throat do not work together. The language itself is intact: the patient could write everything down. It points to the deep nerve path, the brainstem or the cerebellum, not to the language area. The same muscles close the airway when we swallow. So slurred speech means: nothing by mouth until the swallow test is done.
+
+=== /hoarse|nasal voice|chokes|cannot swallow|could not swallow|swallow(ing)? is|trouble swallowing/i | name: A hoarse voice or trouble with swallowing
+why: One nerve moves the vocal cord, the palate and the throat, and it starts at the lowest part of the brainstem. If its core is damaged, the voice gets hoarse or nasal, and food goes the wrong way. The great danger is not the voice but the lung: saliva and drinks run into it, often without a cough.
+
+# Strength and feeling
+=== /((left|right) (face, arm and leg|arm and leg|side)(?! of (his|her) face)[^.]{0,40}(do not move|does not move|weak|limp|heavy|hang)|weak(ness)? (of|on|in) (the|her|his) (left|right) (side|face, arm|arm and leg)|weak (left|right) face, arm and leg|equally in face, arm and leg)/i | name: One side of the body is weak
+why: The nerve path that moves the body crosses to the other side at the lower end of the brainstem. So the damage lies on the opposite side of the brain. Deep inside, the whole path is pressed into a band as wide as a finger, and a tiny stroke there can take face, arm and leg together. On the surface the path is spread out wide. If face and arm are much weaker than the leg, the outer surface is affected, and speech or attention usually suffers too.
+
+=== /(left|right) (leg|foot) (is|feels|was) (very |a little |slightly )?(weak|heavy|limp|clumsy|numb)|weak (left|right) (leg|foot)|leg is weak|leg does not move|both legs are weak/i | not: /(left|right) (face, )?arm and leg/i | name: The leg is weak, the arm hardly
+why: The areas for the body lie side by side on the surface of the brain. The leg has its place on the inner side, where the two halves face each other. This strip is fed by the front artery, and it is the first to suffer when something presses from the middle. So a weak leg with a strong arm points to the inner surface, unless back, nerve or hip explain it.
+ask: Why does a stroke of the front brain artery make the leg weak and hardly the arm?
++ Because the area for the leg lies on the inner side of the brain, which this artery feeds || Arm and face have their places on the outer side, and that is fed by the middle artery.
+- Because the leg is heavier and needs more blood || The size of a limb does not decide it. What counts is which area of the brain has lost its blood.
+- Because the clot travels on into the leg || The clot stays in the brain. The leg muscles themselves are healthy.
+- Because the nerves of the leg are longer || Length plays a part in diseases of the nerves, such as in diabetes. A stroke sits at the beginning of the path.
+
+=== /(left|right) (face and arm|arm and face|arm)[^.]{0,30}(weak|do not move|does not move|limp|drops|drifts|heavy)|weak (left|right) (face and )?arm|(left|right) hand is (only )?(slightly |a little )?(weak|clumsy)|clumsy (left|right) hand/i | not: /arm and leg|(left|right) leg is weak|leg does not move|spread the fingers|deaf|closed with cerebell/i | name: The arm is weak
+why: Look at the leg as well. Face, hand and arm take up a large part of the outer surface of the brain, the leg very little. So a weak arm or a crooked mouth together with a strong leg means that the trouble lies near this outer surface, on the opposite side of the body. The surface is fed by the middle artery. A weakness that is hardly visible shows when both arms are held out with the palms up and the eyes closed: the weak arm turns inward and sinks.
+
+=== /all four limbs (are|weak|limp)|arms and legs are weak/i | name: All four limbs are affected
+why: The paths from both halves of the brain only come close together in the brainstem and in the spinal cord. One stroke in one half of the brain cannot paralyze both sides. So think of the brainstem, the spinal cord in the neck, the nerves everywhere, or a brain that is under pressure as a whole. The next question is always the same: is the breathing strong enough?
+
+=== /side of (her|his) face droops|face droops|face (is|hangs)[^.]{0,12}(weak|crooked|down)|corner of (her|his|the) mouth/i | name: One side of the face hangs
+why: The muscles of the mouth take orders only from the opposite half of the brain. The forehead takes orders from both halves. So in a stroke the mouth hangs, but the patient can still wrinkle the forehead and close the eye. If the forehead is smooth too and the eye stays open, the nerve of the face itself is sick, and that is not a stroke.
+ask: The left half of a face hangs. The patient cannot wrinkle the left forehead either and cannot close the left eye. What does that point to?
++ To the nerve of the face itself, on the left || The whole half of the face is silent, including the forehead. After a stroke the forehead still gets orders from the other half of the brain.
+- To a stroke in the right half of the brain || That would make the mouth hang on the left, but the forehead would still move.
+- To a stroke in the left half of the brain || Then the right side of the mouth would hang.
+- To a weak muscle around the eye || One muscle does not explain mouth, eye and forehead together.
+
+=== /ignores (her|his|the)|does not notice (things|her|his)|turns? only to the|not aware of/i | name: One side is ignored
+why: The right half of the brain pays attention to both sides of the world, the left half only to the right side. When the right half fails, nobody watches the left side any more. The patient eats only half of the plate, combs half of the hair, and says that nothing is wrong. That is the danger: no pain, no complaint, and so they come late. Always speak and stand on the healthy side first, and put the call button there.
+
+=== /pin feels dull|feels? (heat|pinprick)/i | not: /numb|both hands/i | name: Pain and temperature are lost, touch is not
+why: Two paths carry feeling to the brain. Touch and position go up on the same side. Pain and temperature cross over at once in the spinal cord. A small damage can hit one path and spare the other. If the face is numb on one side and the body on the other, the damage sits in the lowest part of the brainstem, where the path of the face has not crossed yet and that of the body has.
+
+=== /\bnumb(ness)?\b|tingl|hardly feels|only faintly|feels? (too )?(little|less)|does not feel touch/i | name: Numbness or tingling
+why: Feeling travels from the skin to the opposite half of the brain and is sorted deep inside, in the thalamus. A loss that begins suddenly and takes face, arm and leg together comes from the brain. Tingling that creeps upward from both feet over days comes from the nerves. Tingling that marches over the hand to the lips within minutes and then fades is typical of a migraine.
+
+=== /overshoot|misses (her|his|the|every) (nose|target)|miss (their|every) target|heel to toe|stagger|sways|arm and leg are clumsy|cannot (sit|walk|stand)[^.]*(fall|alone|straight|without)|falls? to the (left|right)|leans to the|tips over|walks? (with )?(a )?(wide|broad)|straight line/i | not: /as if (he|she) were dancing|midbrain/i | name: Movements miss their target, or walking is unsteady
+why: The cerebellum compares every movement with the plan and corrects it many times a second. If it fails, the strength is there but the aim is not: the finger overshoots, the feet stand wide apart. Its paths cross twice, so the signs are on the SAME side as the damage. The middle part steers the trunk. A patient with damage there can move arms and legs well in bed and still falls when sitting up. So let everybody with dizziness sit and walk.
+ask: The right hand overshoots every target, but it is strong. Where is the damage?
++ In the right half of the cerebellum || Its paths cross twice on the way to the hand, so they end up on the same side.
+- In the left half of the large brain || That would make the hand weak. Here the strength is normal, and only the aim is wrong.
+- In the nerves of the right arm || They would cause numbness or weakness. Aiming is not their job.
+- In the left half of the cerebellum || This would disturb the left hand, because here nothing ends up on the other side.
+
+# Waking and behavior
+=== /opens (her|his) eyes (only )?(when (spoken|she is spoken|he is spoken|shaken|she feels|he feels)|to (her|his) name)|drowsy|falls asleep|hard to wake|sleepy|sleepier|whimpers and hardly moves/i | name: The patient is hard to wake
+why: To be awake, we need a net of nerve cells in the brainstem and at least one working half of the brain. A small stroke on one side makes nobody sleepy. So sleepiness has other reasons: pressure in the skull, damage on both sides or in the brainstem, a seizure without shaking, or something in the blood such as low sugar, carbon dioxide, alcohol or drugs. Of all signs it is the one that must not be explained away with "it is late".
+ask: A patient with a small stroke on one side was awake this morning. Now it takes a loud voice to wake the patient. What does this mean?
++ Something new has been added, and it has to be found now || A small stroke on one side does not make anybody sleepy. Swelling, a bleed, low sugar, a seizure or a drug can be behind it.
+- That is normal after a stroke || Tiredness is common, but somebody who can hardly be woken is more than tired.
+- The patient slept badly and needs rest || Someone who is only tired wakes up when spoken to and stays awake.
+- The stroke is getting better, because the patient is calm || Calm is not the same as well. A brain under pressure also gets calm.
+
+=== /does not open (her|his) eyes|in (a|the) (deep |deepest )?coma|does not react to (her|his) name|is unconscious|has not woken up/i | name: A coma
+why: The patient does not open the eyes, does not speak and does not follow a request. Then either both halves of the brain are out of action or the brainstem is hit. Go through the causes that can be reversed within minutes first: sugar, oxygen, opioids, a seizure, body temperature. Then the CT. Until the cause is known the airway comes first, because nobody in a coma can protect it.
+
+=== /bends? (her|his|the|only|one)?[^.]{0,24}(arm|arms)[^.]*pain|only bends/i | name: The arms bend when there is pain
+why: A healthy brain would push the painful hand away. If the large brain is cut off, deeper centers take over, and the arms bend stiffly toward the chest while the legs stretch. The damage then lies above the middle of the brainstem. If the arms stretch out as well, it has moved farther down, and that is a bad sign. Say what you see: "bends the right arm to pain" helps the next person more than a word in Latin.
+
+=== /stretch out (stiffly)?|stretches (his|her) arms|makes (his|her) arms stretch|arms and legs (stretch|straighten)|all four limbs are stiff|extends/i | name: The arms stretch out stiffly
+why: This is the answer of a brainstem that has lost its connection to everything above it. Without the braking signals from the brain, the muscles that hold us upright pull with full force. It shows that the pressure or the damage has reached the brainstem. If it is new, treat the pressure in the skull now and call the surgeon.
+
+=== /confus|does not know (where|the day|what)|mixes up (day|the day)|uncertain where|disoriented|wrong(ly)? answers|slowly and wrongly|answers? (slowly|with a delay)|gives slow answers|makes no sense\./i | not: /fluently|invented|wrong words|uses wrong/i | name: Confusion or slow answers
+why: Thinking clearly needs the whole brain and a clean blood supply. So confusion rarely shows a place. It shows that something disturbs everything: infection, low oxygen, sodium or sugar, a drug or its withdrawal, pressure, pain, a full bladder. The heart of it is attention. Ask for the months backward. In an old person it is often the first and only sign of a serious illness.
+
+=== /memory|forgetful|forgets|remembers (one|better)|cannot remember(?! a fall)|repeats the same/i | name: The memory fails
+why: New memories are made in the hippocampus, a small fold deep in both temporal lobes, and stored all over the brain. In Alzheimer disease this fold shrinks first, so the patient forgets this morning and still knows the war. If attention fails instead, nothing gets in at all: that happens within hours in confusion. The speed tells you which it is: days speak for a sickness of the body, years for a sickness of the brain.
+
+=== /indifferent|laughs at the wrong|does not plan|quiet, and it takes|hardly answers|speaks only when|does not eat what|behav|does not seem to mind/i | name: Drive or behavior has changed
+why: The front of the brain plans, starts and stops what we do. If both sides are damaged there, the patient is awake and could speak and move, but does nothing without being pushed. Or the brake fails, and somebody polite laughs at a funeral. Families often say: "This is not my husband any more." They are right, and it is a sign like a weak arm.
+
+=== /sees? (insects|people|children|things)|hallucinat|hears voices/i | name: Seeing things that are not there
+why: The brain makes its own pictures when it is short of the calming signals or flooded with exciting ones. Seeing animals or people speaks for a sickness of the body or a drug: withdrawal from alcohol, infection, Parkinson drugs. Hearing voices fits a mental illness better. Do not argue with the patient about it. Say who you are, turn on a light, and look for the cause.
+
+# Head, neck, whole body
+=== /worst (headache|pain)|thunderclap|like a (blow|clap|bolt)|within (a second|seconds)[^.]*head|headache[^.]*(within (a|one) (second|minute)|struck|exploded)/i | name: A headache that is at its worst within a minute
+why: Most headaches need half an hour or more to build up. Blood that shoots out of a burst aneurysm raises the pressure in the skull within seconds, and that is how fast the pain comes. The time from zero to the maximum is more important than how bad it is. Ask: "How many seconds until it was at its worst?" A CT in the first 6 hours finds nearly all such bleeds [sah23]. Later a sample of the fluid from the back may be needed.
+ask: Which question separates a dangerous headache from a harmless one best?
++ "How long did it take until it was at its worst?" || A bleed reaches the peak within seconds to a minute. Migraine and tension headache climb slowly.
+- "On a scale of 0 to 10, how bad is it?" || Migraine gets a 10 as well. The number does not show how the pain began.
+- "Have you had headaches before?" || People with migraine can have a bleed too. Many deaths come from this thought.
+- "Does a pain pill help?" || Pain from a bleed can also get better with a pill. That proves nothing.
+
+=== /neck is (very )?stiff|(has|from) a stiff neck|cannot bend (his|her) neck/i | not: /no stiff neck|neck is not stiff/i | name: A stiff neck
+why: The brain and the spinal cord lie in one bag of thin skin. Blood or pus in it irritates this skin. Bending the neck pulls at it, and the muscles tighten to stop the pain. After a bleed it takes 6 to 12 hours to appear, so a soft neck in the first hours proves nothing. Do not test it when the neck could be broken.
+
+=== /light (hurts|bothers)/i | name: Light hurts
+why: The skin around the brain and the eyes share the same nerve for pain. If this nerve is irritated by blood, by pus, by a blow to the head or by a migraine, bright light hurts. It does not tell you which of them it is. Fever speaks for an infection, a sudden start for a bleed, and earlier attacks for a migraine.
+
+=== /(?<!dog has )\bvomit/i | name: Vomiting
+why: The center for vomiting lies at the floor of a fluid chamber beside the brainstem. Rising pressure, blood in the fluid and a disturbed sense of balance all reach it directly. Vomiting without nausea and without belly pain, above all in the morning, points to the head. And a drowsy patient who vomits is in danger of breathing it in. Turn the patient to the side.
+
+=== /seizure|convuls|jerks? (rhythmically|evenly)|jerk rhythmically|eyelids twitch|(face|arm|hand) (began to )?twitch|bit (her|his) tongue/i | not: /no seizure|without a seizure|as if (he|she) were dancing|spasms/i | name: A seizure
+why: Nerve cells normally keep each other in check. If the brakes fail, whole areas fire in step, and the muscles jerk. The brain burns its fuel several times faster than it is delivered. Afterward the exhausted cells are silent for minutes to hours. The patient sleeps, and an arm can even be weak, just as after a stroke. A bite on the side of the tongue and a slow return speak for a seizure. After a faint people are clear again within a minute.
+
+=== /yellow/i | name: Yellow skin and eyes
+why: The liver removes the yellow waste of old red cells. When it fails, the yellow stays in the blood and shows first in the white of the eyes. What we cannot see is more dangerous: ammonia stays as well. It passes into the brain, is turned into another substance there and pulls water into the cells. The patient gets confused, then sleepy, then falls into a coma.
+
+=== /murmur/i | name: A new sound over the heart
+why: Healthy valves close silently enough that we hear only two beats. If bacteria have eaten a hole into a valve, blood rushes back through it, and it hisses. Together with fever that is an infected heart valve until the opposite is proved. Crumbs of it fly into the brain and close arteries or make them burst. The clot-dissolving drug would be dangerous here, because these vessels bleed easily.
+
+=== /fluid (runs|drips|leaks|comes)[^.]*(nose|ear)|clear fluid|behind (her|his|the) (left |right )?ear[^.]*(bruise|blue)|bruise[^.]*behind|(bruises|dark rings) around (both|her|his) eyes/i | name: Fluid from nose or ear, bruises behind the ear or around the eyes
+why: The floor of the skull is thin and lies right above nose and ears. If it breaks, the skin of the brain tears with it. Clear brain fluid runs out, and blood sinks along the bone and appears after hours behind the ear or around both eyes. The leak is also a door for bacteria. Nothing is pushed through the nose of such a patient, neither a feeding tube nor a suction tube.
+
+=== /soaked with sweat|\bsweat(s|ing)\b|trembl(es|ing) all over|confused and trembling|racing heart/i | name: Sweating and trembling
+why: The body is running at full throttle: stress hormones make it sweat, tremble and speed up the heart. In somebody who suddenly stops drinking, the brakes are missing that alcohol had replaced for years. Drugs that raise serotonin, an overactive thyroid, low sugar and pain look similar. Check the sugar first, because that takes a minute.
+
+=== /\brigid|stiff when it is bent|feels stiff|stiff as|cannot open (her|his) mouth wide|lead pipe/i | name: Stiff muscles
+why: Every muscle has an opponent, and the brain lets one loosen while the other pulls. If this balance is lost, both pull. In Parkinson disease the arm gives way in small jerks, like a ratchet. In a reaction to drugs against psychosis the whole body gets as stiff as a board within days, and the working muscles produce so much heat that the temperature rises to dangerous values. Stiffness, fever and confusion together are an emergency.
+
+=== /trembl|tremor|shakes when/i | not: /trembles all over|trembling all over|confused and trembling|soaked with sweat/i | name: Trembling hands
+why: Look at when the hand trembles. If it trembles at rest and stops when it reaches for something, that fits Parkinson disease. If it is still in the lap and trembles while holding a cup, that is the common essential tremor. If it gets worse shortly before the target, the cerebellum is the cause. So let the patient rest the hands, stretch them out, and touch your finger.
+
+=== /still face|short steps|small steps|shuffling|bent forward|slow(ly)? and stiff|arms do not swing/i | not: /sticking steps/i | name: Slow, small movements
+why: Deep in the brain a small black area sends out dopamine, the oil of all movements. When more than half of its cells are gone, starting gets hard. The face gets still, the steps get short, one arm no longer swings, and the handwriting shrinks. The strength is normal. It is the start and the size of the movement that are missing.
+
+=== /ripples? run|small ripples|fascicul|muscles? (of (her|his) hands )?have shrunk|(is|are) thin, and/i | name: Shrinking, rippling muscles
+why: A muscle that gets no more orders from its nerve cell shrinks. Before that, the dying nerve cell fires single shots, and you can see small ripples under the skin. If at the same time the reflexes are too brisk, both levels are sick: the cells in the spinal cord and those in the brain above them. This combination hardly occurs in any other disease than ALS.
+
+=== /no reflex|reflexes (are |have )?(gone|missing|absent|lost|cannot)|reflex can be found/i | name: The reflexes are gone
+why: A tap on the tendon sends a signal to the spinal cord and straight back to the muscle. If nothing comes, this loop is broken: usually in the nerve. In a damage of the brain or the spinal cord the loop is intact and even too lively, because the brake from above is missing. So weak and without reflexes means nerve, and weak and brisk means brain or cord.
+ask: Both legs have become weak over three days, and no reflex can be found. Where do you look first?
++ At the nerves, and at the strength of the breathing || Missing reflexes speak for the nerves. This weakness can climb up to the breathing muscles within hours, so their strength is measured at once.
+- At the brain, with a CT || A damage of the brain rarely takes both legs, and the reflexes would get brisker over time.
+- At the leg muscles, with an ultrasound || Diseased muscles usually keep their reflexes for a long time.
+- At the hips, with an X-ray || Pain in the hips can make walking hard, but it does not take away reflexes on both sides.
+
+=== /reflexes[^.]*(brisk|lively|too strong)|legs jerk again|jerks? again and again/i | name: Reflexes that are too lively
+why: The brain normally damps the reflexes. If the path from the brain to the spinal cord is damaged, the brake is missing, and one tap makes the leg jump, sometimes several times. After serotonin drugs it is the same picture for another reason: too much of a messenger drives the nerve cells in the cord. There the legs jerk more than the arms, and the patient is hot and restless.
+
+=== /calf is[^.]*swollen|swollen calf|leg is swollen/i | name: A swollen calf
+why: One calf thicker than the other can hide a clot in a deep vein. Such a clot normally ends in the lungs. But in about one of four people a small door between the two upper chambers of the heart has never closed [pfo84]. Through it the clot can slip to the left side and reach the brain. So in a young person with a stroke you look at the legs, too.
+
+=== /(tongue|lips?|face) (is|are|swells?|has)[^.]{0,20}(swollen|swell|thick)|swollen (tongue|lips?)/i | name: A swollen tongue or lip
+why: The clot-dissolving drug and ACE inhibitors, tablets for blood pressure, both raise bradykinin. This substance makes vessels leaky, and fluid collects in soft tissue such as tongue and lips. It is not an allergy, there is no itching, and allergy drugs hardly work. The danger is the airway. Look into the mouth every 15 minutes, and call for help before the voice changes.
+
+=== /exam is (completely )?normal(?! (apart|between))|no complaints|exam is normal between|(strength|speech|vision) (is|are) normal, and (his|her) stroke score/i | not: /rest of (her|his) exam/i | name: A normal exam
+why: Here the story is the finding. Between two warning strokes, after a headache like a clap of thunder or with an aneurysm that has not burst, the patient can be completely healthy during the exam. A normal exam says: at this moment every area of the brain gets enough blood. It does not say why something happened an hour ago, and it does not say that it will not happen again tonight.
+
+# What the scan shows
+=== /plain CT looked normal|CT (looks|looked|is|was) (completely )?normal/i | not: /almost normal|first CT was read|fever|too\./i | name: The CT looks normal
+why: A CT shows density. Fresh blood is dense and white at once. Brain without blood flow only turns darker when it has soaked up water, and that takes hours. So a normal CT in the first hours does not mean "no stroke". It means "no bleeding", and this is exactly the question that decides about the clot-dissolving drug. An MRI shows the stroke after minutes.
+ask: The CT is normal one hour after the right arm became weak. What does this tell you?
++ There is no bleeding, and a stroke from a clot is still possible || The dying area changes its density only after hours. Blood would have been white at once.
+- There is no stroke, and the patient can go home || The brain can be without blood and still look normal on the CT. The time for treatment would be lost.
+- The weakness is in the mind || Nobody can conclude that from a picture that shows the stroke only later.
+- The CT was done wrongly and must be repeated || It was right and gave the most important answer. Repeating it now would only cost time.
+
+=== /crescent|layer of (fresh|old|dark|blood)|thin sheet of blood|(layer|collection) of [^.]*blood (over|on) the|old and new blood over|old fluid|blood over the (left|right) side/i | not: /in the grooves|surface of the brain, small bubbles|optic nerve|lens|back of the head that crosses/i | name: A layer of blood between brain and skull
+why: Under the tough skin of the brain small veins cross to the skull like bridges. If they tear, blood spreads out over the whole half of the brain like a sickle. That is a subdural bleed. In old people the brain has shrunk, the bridges are stretched, and a light bump is enough. Fresh blood is white on the CT, blood that is weeks old is dark.
+
+=== /lens.shaped|collection of blood beneath it|collection of blood on the left/i | not: /dark old fluid/i | name: A lens of blood under the bone
+why: An artery runs in a groove on the inner side of the temple bone. If the bone breaks, it tears and pumps blood between the bone and the tough skin of the brain. The skin is attached to the bone at the seams, so the blood cannot spread out. It bulges inward like a lens. Because an artery is bleeding, it grows fast.
+
+=== /blood (in|around|between) the (groove|folds|brain|base)|blood around the brain|blood in front of the brainstem|thick blood|thin layer of blood, from|layer of blood on the surface/i | not: /between the two halves/i | name: Blood around the brain
+why: The large arteries of the brain lie outside, in the fluid between the folds. If a bubble on one of them bursts, or if a blow tears small vessels, blood spreads in this fluid and draws the grooves in white on the CT. After a blow it is usually a thin layer on the surface. After a burst bubble it is thick and lies at the base of the brain, and the more there is, the higher the risk that the arteries tighten a few days later [sah23]. So the place of the blood is a hint at where it comes from.
+
+=== /broken into (the|its|it)\b|in the fluid spaces|in its fluid spaces|blood in (its|the) (fluid spaces|chambers|ventricles)/i | name: Blood in the fluid chambers
+why: The brain makes its fluid in chambers inside it, and the fluid leaves through channels as thin as a pencil lead. A clot there works like a plug. Fluid backs up, the chambers swell, and the patient gets sleepier within hours. So blood in the chambers means: look at the coma score every hour, and have the drain ready.
+
+=== /middle of the brain is pushed|pushed (over|to the other side|across)|shift of|midline shift|shifted/i | not: /away from the gap/i | name: The middle of the brain is pushed over
+why: A thin wall divides the brain into two halves. It should stand exactly in the middle. If it is pushed to one side, something on the other side needs more room than there is: a clot, swelling, a tumor. From about 5 mm on, the danger is real, and surgeons plan an operation for many bleeds of this size [sdh06]. The brain begins to slide down beside the brainstem, and there the switches for waking and breathing are.
+
+=== /whole brain is (swollen|swelling)|brain is swollen|swollen brain|grooves (are|have) (gone|closed)|swelling (in|around|of)|lot of swelling|wider dark rim|thalami[^.]*are swollen/i | name: Swelling of the brain
+why: Cells that have no fuel soak up water. Leaky vessels let fluid out into the tissue. Both need room, and there is none in the skull. The CT shows it: the grooves on the surface close, and the fluid chambers get narrow. Swelling grows for days, with a peak between day 2 and day 5. The patient can get worse long after the first damage is over.
+
+=== /(fluid spaces|chambers|ventricles)[^.]*(wide|wider|large|larger|bigger|swollen|grown)|blocks the flow|blocks their outflow/i | name: The fluid chambers are too wide
+why: About a pint of fluid is made every day and has to leave. If the way out is closed or the uptake is slow, the chambers blow up like balloons. When that happens within hours, the patient gets a headache, vomits and falls asleep. When it takes months, the walls give way slowly: walking gets slow, the bladder leaks, and the memory fails.
+
+=== /racing through|arteries (have|had) become (very )?narrow|have become narrow|is narrowed by|narrow(ed|ing)? (artery|arteries)/i | not: /puff of smoke/i | name: A narrow artery in the brain
+why: The same amount of water shoots faster through a hose that is pinched. An ultrasound through the temple measures this speed. If it doubles within two days, the artery has narrowed. The brain behind it lives on the pressure in front of it. That is why these patients get worse when the blood pressure falls, for example at night, after a tablet or while standing up.
+
+=== /infected|pus (over|in|under)|abscess/i | name: Pus in the skull
+why: Bacteria come from a sinus, an ear, a tooth or through the blood. The body builds a wall around them, and inside it pus collects. Drugs hardly get through this wall. So pus nearly always has to be let out as well. Do not wait for fever: headache, fever and a loss of function all together are found in only about 1 of 5 patients with an abscess [absc14]. A headache that grows for days, together with a sinus infection, is enough to look for it.
+
+# Eyes, the rarer signs
+=== /insists that nothing is wrong|denies that (she|he) is ill|denies that anything|says that nothing is wrong/i | name: The patient does not know about the illness
+why: The right half of the brain keeps the picture of our own body up to date. If it fails, the report "your left arm does not move" never arrives. The patient is not stubborn and not lying, but truly does not know it. That is why nobody called for help earlier, and why such patients get up and fall. Ask the family when it began, secure the bed, and do not argue. Say calmly what you see and what you do.
+
+=== /moves in from either side/i | name: Both outer halves of the picture are missing
+why: The nerves from both eyes meet right above the pituitary gland, a gland the size of a pea. The fibers that cross there carry the outer part of the picture from each eye. A growing gland pushes on exactly these fibers from below. So the patient sees straight ahead, as through a tunnel, and misses what comes from the sides. Reading still works. That is why it is often found late, after dents in the car.
+
+=== /except in the very center/i | name: The very center of the picture is spared
+why: The center of our view takes up a very large area at the back tip of the brain, and in many people this tip gets blood from two arteries. If one of them closes, the other keeps the center alive. So the patient can read a short word and see a face, and still bumps into the door frame. A gap that spares the center points to a stroke at the back of the brain and not to the eye.
+
+=== /does not blink when a hand|cannot count fingers/i | name: Blind, although the eyes are healthy
+why: The pupils still react, so light reaches the eyes and the brainstem. But the areas for seeing, at the very back of both halves of the brain, no longer work. Some of these patients do not notice it. The brain fills the gap with invented pictures, and they describe things that are not there. Move a hand quickly toward the eyes: somebody who sees will blink.
+
+=== /pupils are equal/i | name: Both pupils are equal
+why: This is written down on purpose. The nerve for the pupil is the first one that is squeezed when the brain is pushed to one side. Two equal pupils that react to light say: this has not happened up to now. They do not promise that it will not happen. So the pupils are checked again every hour, and more often when the patient gets sleepier.
+
+=== /dark spots floating/i | name: Dark spots float in front of one eye
+why: Cells that swim in the clear gel of the eye throw shadows on the retina. Most often this is harmless aging. Together with a mass in the brain it can be the same disease, because a lymphoma of the brain can also grow in the eye. An eye doctor looks for it with a microscope. A sample from the eye can sometimes make a sample from the brain unnecessary.
+
+# Speech and thinking, the rarer signs
+=== /does not start a conversation|repeat a sentence perfectly/i | name: Hardly speaks, but repeats perfectly
+why: Speaking needs a language area and a push to begin. The push comes from the inner side of the front of the brain, which is fed by the front artery. If this part fails, the language itself is intact. The patient repeats a long sentence without a mistake and still says hardly anything on their own. So always test repeating. It shows whether the language area is damaged or only the start.
+
+=== /mixes up left and right|cannot say which finger/i | name: Numbers, writing, fingers, left and right are mixed up
+why: On the left side of the brain, where the areas for seeing, feeling and language meet, we handle symbols and the map of our own body. A small damage there takes four things at once: calculating, writing, telling the fingers apart, and telling left from right. Speech and strength stay normal, so it is easily overlooked. Only somebody who asks for it finds it, with a pen and a sheet of paper.
+
+=== /cannot read it back/i | name: Reading is lost, writing is not
+why: Letters are first seen at the back of the brain and then sent to the language area on the left. If this connection is cut, the patient sees the letters but they mean nothing, like a foreign alphabet. Writing uses another path and still works. So the patient writes a sentence and a minute later cannot read it. Offer to read the forms aloud, and do not give written instructions.
+
+=== /draws (the|a) clock|copy a drawing/i | name: The drawing of a clock or a cube goes wrong
+why: Drawing a clock looks simple, but it needs a plan, a sense of space, a memory for numbers and a steady hand. The upper back part of the brain puts things in their place. If it is sick, all numbers crowd on one side, or the corners of the cube do not meet. The drawing takes two minutes and can be repeated every year. Laid side by side, the sheets show a decline better than any conversation.
+
+=== /at every letter|months backward/i | name: The test of attention fails
+why: You read out ten letters, and the patient squeezes your hand at every A. A child can do that. Somebody with delirium loses the thread after a few letters, because attention is what a sick brain gives up first. This is the core of delirium, and not seeing things or being loud. The quiet patients are missed most often. So the test belongs to every shift, also when somebody "is only tired".
+ask: A patient after surgery lies quietly in bed, answers politely and squeezes your hand at only 4 of the 10 letters A. The family says: "She is just tired." What do you think of?
++ A quiet delirium, and I look for its cause today || Attention that fails is the main sign. Most patients with delirium are quiet, and behind it there can be an infection, pain, a full bladder, low oxygen or a drug.
+- Tiredness, because nobody with delirium is polite || Many are polite and calm. If only the loud ones were noticed, most cases would be missed.
+- Poor hearing, so I repeat the test tomorrow || Check the hearing aid, that is right. But somebody who squeezes at some letters has heard them, and a day of waiting is a day lost.
+- Dementia, because she is old || Dementia develops over months and years. A change within days has another reason, and it can often be reversed.
+
+# Strength, the rarer signs
+=== /Both shoulders and upper arms/i | name: Shoulders and upper arms are weak, hands are strong
+why: The areas for shoulder and upper arm lie at the border between the front and the middle artery, at the very end of both. When the blood pressure falls for minutes, the last meadows run dry first. Both sides are hit in the same strip, so the patient can type but cannot lift the arms, as if stuck in a barrel. No clot is needed for this. The cause is a pressure that was too low, often together with narrow arteries in the neck.
+
+=== /cannot spread the fingers|firm fist/i | name: Only the hand is weak
+why: The hand has its own small hill on the surface of the brain. A tiny stroke there takes the hand and nothing else, and it looks just like a pinched nerve. Three things speak for the brain: it came within a minute, all fingers are weak and not only those of one nerve, and there is neither pain nor tingling. So a hand that is weak from one minute to the next gets a scan of the brain.
+
+=== /as if (he|she) were dancing|flow from one part/i | name: Quick movements that nobody wants
+why: Deep in the brain a group of cells works like a brake that lets through only those movements that we want. In this disease the brake cells die first. Small, quick movements slip through and run from one part of the body to the next. In the beginning the patient hides them in a gesture, such as brushing back the hair. Nobody can hold them back by will, so "sit still" is of no use.
+
+=== /repeats of three letters/i | name: The gene test
+why: Everybody has the three letters CAG several times in a row in this gene. In this family the row has become too long. The protein made from it gets a sticky tail, clumps together and kills the brake cells. The longer the row, the earlier the disease tends to begin. Each child of a patient has a chance of one in two of getting it [hd26]. That is why healthy relatives are tested only after good advice, and only if they want to know.
+
+=== /look up twice|cannot move (his|her) arms, legs, face or tongue/i | name: Wide awake, but unable to move or speak
+why: The front part of the pons carries all orders from the brain to the body. If it is destroyed, nothing moves any more, not even the tongue. The cells that keep us awake lie farther back and are spared, and the order to look up starts higher. So the patient hears and understands everything and can answer only with the eyes. Ask every patient who seems to be in a coma after a stroke of the brainstem to look up and down. Otherwise you talk about an awake person as if nobody were there.
+
+# Waking, the rarer signs
+=== /sedatives were stopped/i | name: Still asleep after the sedation was stopped
+why: Sedatives are stored in fat and removed by liver and kidneys. After a cardiac arrest, and above all after cooling, this takes much longer than usual. So a patient can sleep for a day or more without any damage to the brain. That is why nobody judges the outlook before at least 72 hours have passed, and then only from several tests that agree: pupils, EEG, a signal from the wrist to the brain, a blood value and the MRI [erc21].
+
+=== /does not blink, cough or gag|takes no breath of (his|her) own/i | name: The reflexes of the brainstem are gone
+why: Blinking, coughing, gagging, the pupils and breathing are all run from the brainstem, each from another height. If every one of them is missing, the whole brainstem is silent. Before anybody speaks of brain death, everything that can imitate this state is excluded: sedatives, a cold body, a very low pressure, salts and sugar far from normal. Only then does the formal exam count, together with the test whether rising carbon dioxide still starts a breath.
+
+=== /mouth chews and grimaces|stay where one puts them/i | name: Chewing and grimacing, and limbs that stay where one puts them
+why: Antibodies pull a certain receptor off the surface of the nerve cells, the same one that ketamine blocks. The circuits for movement, behavior and heartbeat lose their rhythm. The face moves without a purpose, the body freezes in odd positions, and the heart can suddenly race or stop. So a first "psychosis" together with such movements or with a seizure needs a sample of the brain fluid, and not only a psychiatrist.
+
+=== /cannot move for a minute when/i | name: Awake, but unable to move for a minute
+why: While we dream, the brain switches off the muscles so that we do not act out the dream. In narcolepsy this switch and the waking up are out of step. The mind is awake while the body is still in the dream, and pictures from the dream mix with the room. It ends by itself after a few minutes and does no harm. But it is frightening, and many people never tell anybody. So ask for it.
+
+=== /blows hard at a pinwheel/i | name: Breathing hard brings on a spell
+why: Fast, deep breathing washes out carbon dioxide. The brain arteries narrow a little, and the rhythm between the deep parts and the surface of the brain tips over more easily. In more than 9 of 10 children with this epilepsy the EEG then shows the typical waves, and a spell usually comes within 90 seconds [hv24]. So a pinwheel is a real test in the doctor's office. A child who is only dreaming reacts to a touch, a child in a spell does not.
+
+=== /head drops back when/i | name: The head drops back when the baby is pulled up
+why: At about 4 months a healthy baby holds the head in line with the body when you pull it up by the hands. If the head drops back, neck and trunk get too few orders from the brain. Together with hardly any eye contact, and with the loss of things that the baby could already do, it shows that the spasms disturb the whole brain. That is why treatment starts within days: the sooner it begins, the better the later development tends to be [spasm12].
+
+=== /spasms|folds? forward|jackknife/i | sim: brain-sim | name: Spasms that come in rows
+why: The baby jerks forward for a second, arms spread, again and again every few seconds, often just after waking up. It looks like a startle or like belly pain, and many parents are sent home with that. The row is the sign: one jerk is a startle, twenty in a row are a kind of epilepsy. Film it with a phone. The film and an EEG on the same or the next day make the diagnosis.
+
+# Skin, skull and body, the rarer signs
+=== /soft spot/i | name: The soft spot bulges
+why: In a baby the bones of the skull have not grown together yet. The gap in front feels soft and lies level with the bone when the baby is calm and held upright. If it bulges, something inside needs room: blood, water or pus. The gap gives way for a while. So a baby can have a dangerous pressure and only look sleepy and cranky. Crying makes the spot bulge for a moment as well, so feel it while the baby is quiet.
+
+=== /bleeds in the back of both eyes/i | name: Bleeds at the back of both eyes
+why: When a small child is shaken, the gel inside the eye pulls at the retina again and again, and small vessels tear. In one review such bleeds were found in 78% of children who had been harmed and in 5% of those with an accident. After an accident they were hardly ever in both eyes [aht13]. Nobody has to prove anything at the bedside. But the suspicion must be reported, the child is protected, and the whole body is examined.
+
+=== /do not fade when a glass/i | name: Spots that do not fade under a glass
+why: Press a clear glass on a rash. If the redness fades, the blood is still inside the vessels and is only pushed aside. If the spots stay, blood has leaked out into the skin. Together with fever this fits meningococci. Their poison damages the walls of the small vessels everywhere, in the skin, in the brain and in the adrenal glands, and the pressure can collapse within hours. So the antibiotic is given at once, and nobody waits for the sample from the back.
+
+=== /bone behind (his|her) (left |right )?ear is red/i | name: The bone behind the ear is red, swollen and painful
+why: This bone is full of small air cells that are connected with the middle ear. Pus from an ear infection can fill them and eat through the thin walls. Right behind the wall runs the large vein that drains the brain. The infection roughens its wall, and a clot grows there. So a painful swelling behind the ear is more than a matter for the ear. With a headache, vomiting or drowsiness the veins of the brain are scanned as well.
+
+=== /lips are (a little )?(bluish|blue)/i | name: Blue lips
+why: Blood without oxygen is dark and shimmers blue through thin skin. During a seizure the chest is stiff, while the muscles use up a lot of oxygen, so the lips turn blue within a minute. Put nothing between the teeth. Turn the patient to the side, keep the airway free, give oxygen, and look at the clock. If the seizure has not stopped after 5 minutes, it is treated with a drug [aes16].
+
+=== /quarts more than/i | name: Far more water goes out than comes in
+why: After a bleed around the brain the kidneys can lose salt, and the water follows it. The sodium in the blood falls, and the patient dries out at the same time. The dry mouth shows it. In another disorder the sodium is low because the body holds back too much water. The two need opposite treatment: this patient needs salt and fluid, the other one less to drink. Cutting back the fluid here could close arteries that are already tight.
+ask: The sodium is low in two patients. One has a dry mouth and passes more urine than goes in. The other one has neither. Why is this difference so important?
++ Because the first one has lost salt and water, and the second one holds back too much water || One gets salt and fluid, the other one less to drink. The wrong one of the two makes each of them worse.
+- Because the first one simply drinks too much || Somebody who drinks too much does not have a dry mouth.
+- Because the second one is healthy || A low sodium makes the brain swell, whatever the reason is.
+- Because only the first one can have a seizure || Both can. The seizure comes from the low sodium and how fast it fell, and not from the urine.
+
+=== /sunken like a bowl/i | name: The scalp over the gap is sunken like a bowl
+why: Without the bone nothing protects the brain from the pressure of the air. As long as the brain is swollen, it bulges out. When the swelling has gone, the air pushes skin and brain inward, and most of all when the patient stands up, because the fluid then flows down toward the back. A drain that takes away fluid makes it worse. So the patient lies flat, the drain is closed, and the bone is put back soon.
+
+=== /whooshing can be heard|whooshing/i | name: A whooshing sound that keeps time with the pulse
+why: An artery in the skin of the brain has joined directly with a vein. The blood shoots through without the brake of the small vessels, and you can hear it with a stethoscope behind the ear. The high pressure gets into the veins of the brain, and the blood backs up there. The brain swells, thinking gets slow, and a vein can burst. So a sound in the ear that keeps time with the pulse needs a scan of the vessels.
+
+=== /muscles at (his|her) neck and temples are tender/i | name: Neck and temples are tender
+why: Muscles that are tense for hours, for example in front of a screen, send pain signals without a pause. After a while the nerve cells that receive them become more sensitive and report pain even at a light touch. The pain is dull, on both sides, like a band around the head, and it does not get worse on the stairs. Feel the muscles with two fingers. Tender muscles together with a normal exam support the diagnosis better than any scan.
+
+=== /eye is red and watering|side of (his|her) nose runs/i | name: One eye waters, the lid hangs, one side of the nose runs
+why: The nerve for pain in the face is wired in the brainstem to a nerve that makes tears and runs the nose. In this kind of headache both fire together, always on the side of the pain. The lid hangs because fine fibers along the carotid artery are irritated as well. When the attack is over, all of it goes away. If the lid keeps hanging between the attacks, look for a tear in the artery of the neck.
+
+=== /Lying flat, (she|he) is almost free of pain/i | name: The pain goes away when lying down
+why: The brain floats in its fluid. If fluid leaks out somewhere along the spine, the brain loses its cushion and sinks a little as soon as the patient sits up. It pulls at the skin and the vessels that hold it, and that hurts. Lying flat, it floats again. The inner ear is connected with the same fluid, so sounds seem muffled. A pressure that is too high does the opposite: it hurts most in the morning, after a night of lying down.
+
+=== /heat or pinprick on both hands/i | name: Heat and pain are not felt on both hands and shoulders, touch is
+why: The fibers for pain and temperature cross over in the middle of the spinal cord. If a cavity filled with fluid grows there, it tears exactly these fibers and leaves the path for touch at the back alone. The numb area lies like a cape over shoulders and arms. In daily life it means burns and cuts on the hands that do not hurt. Often somebody notices this before anything else. Ask for old scars.
+
+=== /\bdeaf\b|hears poorly|hearing (is|has)/i | name: One ear hears poorly
+why: The nerves for hearing and balance run side by side from the inner ear to the brainstem, next to the nerve of the face. A tumor that grows slowly there takes the hearing bit by bit. The patient first notices it on the phone. If the hearing is gone within minutes and everything spins, the small artery of the inner ear may be closed, and that is a stroke. So ask: "Since when? And which ear do you use for the phone?"
+
+=== /sticking steps/i | name: Feet that stick to the floor
+why: The nerve fibers for the legs run close around the fluid chambers. When the chambers widen, these fibers are stretched first. So walking suffers before everything else: small steps, feet apart, each foot as if glued to the floor. The arms swing normally and the face is lively, and that separates it from Parkinson disease. If the walk gets better for some hours after a large sample of fluid has been taken from the back, a shunt will probably help.
+
+# What the scan shows, the rarer pictures
+=== /bleed (deep|beside)|deep in the (left|right) side of (the|his|her) brain|deep on the (left|right)|bleed in the (left|right) thalamus/i | not: /mass|spots|tiny|small bleeds deep/i | name: A bleed deep in the brain
+why: On a CT fresh blood is white, because it is denser than the brain. This bleed lies deep inside, where very fine arteries branch off from a large one. They get its full pressure, and years of high blood pressure make their walls brittle. That is why a deep bleed most often comes from high pressure. The nerve paths for movement and feeling run close together here, so even a small bleed does a lot of harm. In the first hours it can keep growing. Pressure and clotting are therefore treated at once [ich26].
+ask: Why does the place of the bleed matter so much, and not only its size?
++ It tells what is destroyed, and it gives a hint at the cause || Deep bleeds most often come from high pressure. Bleeds near the surface make you look for brittle vessels in old age, a tangle of vessels, a tumor or a clotted vein.
+- Only bleeds near the surface are dangerous || Deep ones are dangerous too. The nerve paths run close together there, and the blood can break into the fluid chambers.
+- It shows how old the bleed is || The age is seen in the brightness: fresh blood is white, old blood is dark.
+- It does not matter, only the size counts || Size counts a lot. But 3 mL in the brainstem do more harm than 30 mL near the surface.
+
+=== /bleed (near|at) the surface|bleed (at the back|in the (left|right) (frontal|temporal|parietal) lobe)|brain, near the surface|clot inside the (left|right) temporal lobe/i | name: A bleed near the surface of the brain
+why: A bleed near the surface has other causes than one deep inside. In older people a protein called amyloid makes the small arteries at the surface brittle. In younger people you look for a tangle of vessels, a burst bubble on an artery, a tumor, a clot in a vein, an infected heart valve or a drug such as cocaine. So a scan of the vessels or an MRI follows. Near the surface the blood irritates the gray cells, and seizures are more common.
+
+=== /bleed in the (left|right) half of the cerebellum|bleed in the middle of the cerebellum/i | name: A bleed in the cerebellum
+why: The cerebellum lies in a small chamber with firm walls, right behind the brainstem and the channel through which the brain fluid leaves. There is hardly any room to give way. A bleed of 15 mL or more, a tablespoon, can squeeze both within hours, and then surgery is advised [ich26]. The patient talks with you now and can stop breathing soon after. So the surgeon is called while the patient is still awake.
+
+=== /bleed (of [\d.]+ mL )?in the (pons|brainstem|midbrain|medulla)/i | name: A bleed in the brainstem
+why: All paths between brain and body run through the brainstem, a stalk as thick as a thumb. The centers for waking, breathing and blood pressure lie there too. So a few milliliters do more harm here than ten times as much near the surface. An operation rarely helps, because the way there leads through healthy paths. Everything depends on the airway, the pressure and the fluid chambers. After a small bleed many patients recover better than anybody expected on the first day.
+
+=== /blood inside the area of the stroke/i | name: Blood inside the area of the stroke
+why: The vessels in the stroke have been without oxygen as well, and their walls have become leaky. The clot-dissolving drug opens the artery and at the same time takes away the plug from every leak. So blood can flow into the dead area, most often within the first day. New headache, vomiting, a rising pressure or drowsiness during or after the drip mean: stop the drip, repeat the CT, and check the fibrinogen.
+
+=== /bruises? (at|in|over) the front of the brain|tiny bruises|small bruises/i | name: Bruises of the brain
+why: In a fall the skull stops suddenly, and the brain keeps moving. It hits the bone in front and is pulled away behind, or the other way round. So the bruise often lies on the side opposite the bump. The front and the temples are hit most, because the bone there has sharp ridges. In the first two days such bruises can bleed further and swell. So the CT is repeated, and blood thinners are stopped or reversed.
+
+=== /small bleeds deep in the brain|tiny spots of blood/i | name: Tiny bleeds, and a patient who does not wake up
+why: When the head is turned hard and fast, parts of the brain with different weights slide against each other. The long threads between the nerve cells are stretched, and many of them tear during the next hours. The CT sees only the few small vessels that tore with them, as tiny dots. So the picture looks harmless, and the patient is in a coma. Exactly this mismatch is the sign. An MRI shows how many places are hit.
+
+=== /several small strokes|fed by different arteries/i | name: Several small strokes at once, in different places
+why: One narrow artery can only harm its own area. If areas of different arteries are hit at the same time, the crumbs must come from a place in front of all of them: the heart or the large artery above it. So the search starts there, with an EKG over days, an ultrasound of the heart, and blood cultures if there is fever. What is found decides the treatment: a blood thinner for an irregular heartbeat, antibiotics for an infected valve.
+
+=== /now completely closed, but arteries/i | name: A closed artery with hardly any signs
+why: The arteries of the brain form a ring at its base. If one supply closes slowly, the others have time to widen and take over. So a large artery can be closed completely while the patient walks and talks. But this detour depends on the blood pressure. If the pressure drops, after a tablet or while standing up quickly, the area at the end of the detour runs dry. So nobody lowers the pressure in the first days without a strong reason.
+
+=== /scan of the veins|clot in a single vein|clots? in the deep veins|vein along the top of the brain is clotted|clot in the large vein/i | name: A clot in a vein of the brain
+why: The veins are the drain. If the drain is blocked, the blood backs up in front of it. Water is pressed into the tissue, small vessels burst, and the pressure in the skull rises. That explains the headache, the seizures, and signs that come and go over days. It sounds strange, but a blood thinner is given even when the scan shows some blood, because the bleeding comes from the blockage.
+ask: The scan shows a clot in a brain vein and some blood in the tissue in front of it. Why is a blood thinner still given?
++ The blockage makes the blood back up and leak, so the clot has to stop growing || If the drain opens again, the pressure in the small vessels falls, and the leaking stops.
+- The blood on the scan is old and does no harm || It is fresh. The reason to treat is another one.
+- Blood thinners make vessels stronger || They do nothing for the wall of a vessel. They keep clots from growing.
+- Because the patient could get a clot in the leg || That is a reason for a small dose in patients who stay in bed. Here the full dose is given, and for another reason.
+
+=== /string of beads/i | name: Arteries like a string of beads
+why: The muscles in the wall of the brain arteries cramp at some places and give way at others, so the picture looks like beads on a string. Often there is a trigger: the weeks after childbirth, or drugs that narrow vessels, such as some for colds, depression or migraine. Within 3 months the arteries look normal again, and that proves the diagnosis. Steroids are avoided, because patients who got them did worse [rcvs17].
+
+=== /puff of smoke/i | name: Fine vessels like a puff of smoke
+why: The two main arteries inside the skull close slowly over years. The brain helps itself and grows a net of tiny vessels around the closed place. On the picture it looks like a puff of smoke. These vessels are thin. In children they carry too little blood, above all while crying or breathing fast, and in adults they can also burst. A surgeon can lead an artery of the scalp to the brain as a new supply.
+
+=== /popcorn/i | name: It looks like popcorn with a dark rim
+why: The MRI shows a knot of small, wide blood spaces. The blood creeps through them so slowly that an ordinary scan of the vessels does not show them. Old and new blood lie side by side and make the spotted picture. The dark rim is iron from earlier small bleeds. The pressure inside is low, so most bleeds are small. But the iron irritates the cells around it and sets off seizures.
+
+=== /bright rings?/i | name: A mass with a bright ring
+why: Contrast dye only leaks out where the barrier between blood and brain is broken. A ring means that the edge is alive and full of new, leaky vessels, while the middle is dead tissue or pus. A fast growing tumor, a spread from another cancer, an abscess and toxoplasmosis can all look like this. One more MRI picture helps: it shows how freely water moves. In thick pus it hardly moves, in dead tumor tissue it does.
+ask: The MRI shows a ball with a bright ring. In its center water hardly moves. What does this point to, and what follows?
++ Pus in a capsule, so a surgeon takes a sample and antibiotics are started || Thick pus holds the water back. An abscess is treated within hours, and the sample shows which bacteria it is.
+- A tumor, so steroids are given and surgery is planned for next week || In dead tumor tissue water usually moves freely. Steroids without antibiotics could make an infection worse.
+- An old stroke, so nothing has to be done || An old stroke is a gap filled with fluid, without a ring that is alive.
+- A normal finding in older people || A ring always means that the barrier of the vessels is broken.
+
+=== /does not light up with contrast/i | name: A mass that does not light up
+why: Contrast dye leaks into the brain only where the barrier of the vessels is broken. This mass takes up no dye, so its vessels are still tight. That speaks for a tumor that grows slowly. It does not mean that it is harmless: its cells creep along the nerve fibers, and after years they can turn into a faster kind. Only a sample and a test of its genes tell what it really is.
+
+=== /evenly bright mass that crosses/i | name: An evenly bright mass that crosses to the other side
+why: The two halves of the brain are joined by a thick bridge of nerve fibers. Few diseases cross it: a lymphoma, a fast growing tumor, and some inflammations. If the mass lights up evenly, without a dead center, a lymphoma is likely. Then steroids are held back until a sample has been taken, if the patient can wait. They melt a lymphoma so fast that the sample can show nothing at all.
+
+=== /(four|three) (round )?spots/i | not: /bright rings/i | name: Several spots at the border of gray and white matter
+why: Cancer cells travel with the blood. They get stuck where the arteries suddenly become narrow, and that is the border between the gray and the white matter. Several round spots there, each with much swelling around it, therefore speak for a spread from another place, most often the lung, the breast, the skin, the kidney or the bowel. So the whole body is searched, and an old operation for a "harmless" mole suddenly matters.
+
+=== /Hypodense subdural fluid/i | name: Dark fluid between brain and skull
+why: "Hypodense" means darker than the brain. So it is water and not fresh blood. After a blow the thinnest skin of the brain can tear, and brain fluid seeps out and collects under the tough skin. It presses less than blood and often goes away by itself within weeks. Sometimes small vessels grow in and bleed, and then it turns into an old subdural bleed. That is why the CT is repeated.
+
+=== /damage in the middle of the pons/i | name: Damage in the middle of the pons
+why: When the sodium has been low for days, the brain cells throw out salts and other particles so that they do not swell. If the sodium is then raised too fast, water is pulled out of them. The cells that wrap the nerve fibers suffer most, and in the pons many wrapped fibers lie close together. The wrapping is lost, and the orders no longer get through. The signs come days later, when the sodium looks perfect. So it is the speed that has to be watched.
+
+=== /air between the skull and the frontal/i | name: Air in the skull
+why: After an operation or a break at the base of the skull air can get in and cannot get out again, as through a valve. It collects at the highest point, in front, and pushes the frontal lobes apart. So the patient lies flat and breathes pure oxygen, which washes the nitrogen out of the bubble. Nobody presses air into the nose or the mouth with a mask here, and laughing gas is forbidden, because it makes the bubble grow.
+
+=== /small bubbles of air/i | name: Small bubbles of air inside the skull
+why: There is no air in a healthy skull. A bubble proves that there is a hole to the outside: a break into a sinus, into the ear or through the skin. It is a small sign with a large meaning, because where air gets in, bacteria get in too. Look for clear fluid from the nose or the ear. Most such tears close by themselves within days if the head is raised and nobody blows the nose.
+
+# Added after reading all patients
+=== /speaks normally[^.]*sees normally/i | name: Only one thing is lost, and everything else works
+why: Speech, vision and attention are normal, and just one ability is gone on one whole side. That tells you the size and the place. On the surface of the brain the areas are spread out so wide that a stroke which takes face, arm and leg would take speech or attention as well. Only deep inside does the path run in one tight bundle. So a tiny artery has closed there, not a large one. The clot-dissolving drug helps in these strokes too, but there is no clot that a catheter could reach.
+
+=== /pupil reacts more weakly to light/i | name: One pupil reacts more weakly to light
+why: Light in one eye normally makes both pupils small. If the nerve of one eye is damaged, it reports less light. Swing a lamp from the healthy eye to the sick one, and both pupils get wider instead of smaller. This test needs no answer from the patient and cannot be faked. It proves that the nerve is sick and not the lens. Colors, above all red, look washed out for the same reason.
+
+=== /storm/i | sim: brain-sim | name: Storms that come and go
+why: The brain normally holds back the nerves of stress. If this brake is damaged, a small thing is enough to let them loose: turning the patient, a full bladder, suction. Pulse, pressure, breathing and temperature shoot up together, sweat runs, and the arms stretch out. After some minutes it is over. An infection, pain and a seizure can look the same, so they are ruled out first. Then write down what came before each storm. Avoiding the trigger is half of the treatment.
+
+=== /unsteadily|unsteady/i | name: Unsteady on the feet
+why: Standing and walking need everything at once: the eyes, the balance organs in the inner ear, feeling in the feet, strong legs, and a brain that puts it all together. So an unsteady walk does not show the place of the trouble, but it shows up early. In an older person who has become unsteady within days or weeks, think of old blood under the skull, water in the fluid chambers, a new drug, a low sodium and an infection. "That is just the age" is never right when it began last week.

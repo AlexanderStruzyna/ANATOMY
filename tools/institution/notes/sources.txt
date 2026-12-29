@@ -88,3 +88,16 @@ himalaia18 | HIMALAIA, Stroke 2018 | https://pubmed.ncbi.nlm.nih.gov/29158449/
 spasm26 | Review of catheter treatment, Neuroradiology 2026 | https://pmc.ncbi.nlm.nih.gov/articles/PMC13139267/
 sahseiz26 | 2026 guideline on preventing seizures after aneurysm bleeding | https://pmc.ncbi.nlm.nih.gov/articles/PMC13642444/
 switch24 | SWITCH, Lancet 2024 | https://pubmed.ncbi.nlm.nih.gov/38761811/
+nih16 | 1,085 patients, J Neurol 2016 | https://pubmed.ncbi.nlm.nih.gov/27272907/
+erc21 | ERC and ESICM guideline 2021 | https://pmc.ncbi.nlm.nih.gov/articles/PMC7993077/
+hd26 | GeneReviews, Huntington disease | https://pubmed.ncbi.nlm.nih.gov/20301482/
+hv24 | Review, J Child Neurol 2024 | https://pubmed.ncbi.nlm.nih.gov/39175400/
+spasm12 | Guideline on infantile spasms, 2012 | https://pubmed.ncbi.nlm.nih.gov/22689735/
+aht13 | Review of 62 studies, Eye 2013 | https://pmc.ncbi.nlm.nih.gov/articles/PMC3545381/
+aes16 | AES guideline 2016 | https://pubmed.ncbi.nlm.nih.gov/26900382/
+rcvs17 | Review, Curr Treat Options Neurol 2017 | https://pubmed.ncbi.nlm.nih.gov/28456915/
+absc14 | Review of 9,699 patients, Neurology 2014 | https://pubmed.ncbi.nlm.nih.gov/24477107/
+pfo84 | 965 hearts, Mayo Clin Proc 1984 | https://pubmed.ncbi.nlm.nih.gov/6694427/
+mening04 | 696 adults, NEJM 2004 | https://pubmed.ncbi.nlm.nih.gov/15509818/
+clus09 | Oxygen trial, JAMA 2009 | https://pubmed.ncbi.nlm.nih.gov/19996400/
+patch16 | PATCH, Lancet 2016 | https://pubmed.ncbi.nlm.nih.gov/27178479/
