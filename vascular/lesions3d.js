@@ -3,8 +3,10 @@
 // it looks like in that disease (see HOW), with "dir" where in the body it points to (x left, y up, z front). Everything is measured in cm along and across the vessel.
 import * as THREE from './three.module.min.js';
 import {place, girth} from '../vesseltree.js?v=1';
-const TAU = Math.PI * 2, clamp = (x, a, b) => x < a ? a : x > b ? b : x, mix = (a, b, t) => a + (b - a) * t, ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
-const bell = (x, L) => Math.abs(x) < L ? 0.5 + 0.5 * Math.cos(Math.PI * x / L) : 0, flat = (x, L, e) => ease((L - Math.abs(x)) / Math.min(e, L) + 1e-6), wrap = a => { a = (a + Math.PI) % TAU; return (a < 0 ? a + TAU : a) - Math.PI; };
+import * as BL from './blood3d.js?v=741';
+export const TAU = Math.PI * 2, clamp = (x, a, b) => x < a ? a : x > b ? b : x, mix = (a, b, t) => a + (b - a) * t, ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, wrap = a => { a = (a + Math.PI) % TAU; return (a < 0 ? a + TAU : a) - Math.PI; };
+export {place};
+const bell = (x, L) => Math.abs(x) < L ? 0.5 + 0.5 * Math.cos(Math.PI * x / L) : 0, flat = (x, L, e) => ease((L - Math.abs(x)) / Math.min(e, L) + 1e-6);
 // the usual look of each kind of lesion
 const HOW = {sten: 'plaque', occl: 'embolus', clot: 'red', aneur: 'dil', dissect: 'flap', compress: 'press', comp: 'soft', spasm: 'spasm'};
 // what is opened, and what lies in it: 1 plaque, 2 scar (smooth pale lining), 3 inflamed wall, 4 layered clot against the wall, 5 blood inside the wall, 6 chalk, 7 old closed artery
@@ -64,7 +66,7 @@ export function cross(X, w, o = {}) {
       case 'shelf': k = clamp(1.02 * c.sev - 0.44, 0.2, 0.7) * 1.5 * Math.pow(bell(d, 0.55 * R), 0.8); e = 0.75; break;
       case 'beads': k = 0.42 * c.sev * Math.pow(0.5 - 0.5 * Math.cos(TAU * d / (1.55 * R)), 5) * flat(d, c.L * 1.1, R); e = 0.05; break;
       case 'imh': k = 0.92 * c.sev * Math.pow(flat(d, c.L * 1.12, c.L * 0.95), 0.9); e = 0.85; break;
-      case 'aaa': case 'popa': { const goal = R * (1.02 + 0.1 * Math.sin(d * 0.9 + c.f * 7)) - t; if (ri > goal * 1.12 && !c.l.bare) { k = (1 - goal / ri) * 0.92 * ease((ri / goal - 1.12) * 2.2); e = 0.72; } break; }
+      case 'aaa': case 'popa': { const goal = R * (c.l.graft ? 1.28 : 1) * (1.02 + 0.1 * Math.sin(d * 0.9 + c.f * 7)) - t; if (ri > goal * 1.12 && !c.l.bare) { k = (1 - goal / ri) * 0.92 * ease((ri / goal - 1.12) * 2.2); e = 0.72; } break; }
       case 'cto': k = 0.94 * flat(d, c.L * 1.05, 1.2 * R); e = 0.3; break;
     }
     if (k <= 0 && !n) continue; k = clamp(k, 0, 0.95); const nr = Math.min(lr, ri * (1 - k)), m = (lr - nr) * e; if (nr < lr) { lx -= Math.cos(c.a) * m; ly -= Math.sin(c.a) * m; lr = nr; } if (k > amt) { amt = k; code = n; }
@@ -87,7 +89,7 @@ function inner(o, h) {
 }
 
 // ---- how the opened tissue looks ----
-const GL = `
+export const GL = `
 float lh(vec3 p){ p = fract(p*0.3183099 + vec3(.71,.113,.419)); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float ln(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.0-2.0*f); return mix(mix(mix(lh(i),lh(i+vec3(1,0,0)),f.x),mix(lh(i+vec3(0,1,0)),lh(i+vec3(1,1,0)),f.x),f.y),mix(mix(lh(i+vec3(0,0,1)),lh(i+vec3(1,0,1)),f.x),mix(lh(i+vec3(0,1,1)),lh(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float lf(vec3 p){ return ln(p)*0.55+ln(p*2.07+3.1)*0.29+ln(p*4.3+7.7)*0.16; }
@@ -140,12 +142,8 @@ vec3 clot(vec3 p) {
   vec3 dark = mix(sr(.20,.015,.03), sr(.44,.05,.055), smoothstep(.28,.72,n)), pale = mix(sr(.62,.27,.24), sr(.80,.52,.45), m); vec3 q = mix(dark, pale, l*.62); q = mix(q, sr(.52,.10,.10), .35*smoothstep(.6,.8,m));
   if (k == 1 || k == 5) q = mix(q, mix(sr(.72,.42,.36), sr(.86,.66,.56), m), .55*smoothstep(.52,.66,lf(p*s*1.25+19.0)));      // older clot from the heart: mixed red and tan
   if (k == 3) { q = mix(sr(.93,.88,.80), sr(.82,.68,.60), smoothstep(.4,.75,n)); q = mix(q, sr(.62,.24,.22), .55*smoothstep(.62,.8,lf(p*s*2.6+5.0))); }
-  if (k == 4) q = mix(q, sr(.84,.74,.48), .75*smoothstep(.47,.62,lf(p*s*2.1+11.0)));
+  if (k == 4) { vec3 w = p*s*1.5 + 1.6*vec3(lf(p*s*1.1+3.0), lf(p*s*1.1+13.0), lf(p*s*1.1+23.0)); float u = smoothstep(.36,.74,lf(w+11.0)); q = mix(q, mix(sr(.60,.34,.22), sr(.80,.68,.42), smoothstep(.3,.8,ln(w*3.1)*.6+m*.5)), .72*u); q = mix(q, sr(.86,.78,.54), .5*smoothstep(.66,.80,ln(w*5.3+5.0))*u); }
   if (k == 5) { q = mix(sr(.66,.47,.24), sr(.84,.70,.42), smoothstep(.25,.8,m)); q = mix(q, sr(.92,.86,.66), .7*smoothstep(.62,.80,ln(p*s*vec3(17.0,5.0,17.0)))); q = mix(q, sr(.40,.06,.06), smoothstep(.44,.60,n)); lRough = .5; }   // grit from a plaque: yellow fat with crystals, held in clot
-  if (k == 8) {                                                  // a pool of blood cut through: jelly in the middle, layers at the edge, squeezed fat around it
-    float r = lQ.x + .10*(n-.5), b = .5+.5*sin((r*13.0 + 3.0*n)*2.2); q = mix(sr(.20,.012,.02), sr(.42,.04,.045), smoothstep(.25,.75,n)); q = mix(q, sr(.52,.12,.10), .45*smoothstep(.55,1.0,b)*smoothstep(.35,.95,r)); q = mix(q, sr(.70,.36,.28), .5*smoothstep(.70,.80,lf(p*s*3.0+7.0))*smoothstep(.2,.7,r));
-    q = mix(q, sr(.62,.20,.17), smoothstep(.93,.965,lQ.x)); q = mix(q, sr(.90,.70,.48), smoothstep(.972,.985,lQ.x)); lRough = .2; lBump = .16;
-  }
   return q*(.88+.24*m);
 }
 // the torn lining: smooth on the side of the true channel, raw on the other
@@ -192,8 +190,8 @@ ${kind === 'torn' ? 'if (lQ.x < 0.0 || lQ.y > 0.0) discard; diffuseColor.rgb = t
 const M = {};
 
 // ---- building ----
-function grid(rows, cols, off, idx, flip) { for (let i = 0; i < rows - 1; i++) for (let j = 0; j < cols - 1; j++) { const a = off + i * cols + j, b = a + 1, c = a + cols, d = c + 1; if (flip) idx.push(a, c, b, b, c, d); else idx.push(a, b, c, b, d, c); } }
-function mesh(G, n, idx, mat, extra) {
+export function grid(rows, cols, off, idx, flip) { for (let i = 0; i < rows - 1; i++) for (let j = 0; j < cols - 1; j++) { const a = off + i * cols + j, b = a + 1, c = a + cols, d = c + 1; if (flip) idx.push(a, c, b, b, c, d); else idx.push(a, b, c, b, d, c); } }
+export function mesh(G, n, idx, mat, extra) {
   const g = new THREE.BufferGeometry(), at = (k, z) => { const a = new THREE.BufferAttribute(new Float32Array(n * z), z); g.setAttribute(k, a); return a.array; }; const A = {pos: at('position', 3), nor: at('normal', 3), ctr: at('aC', 3), P: at('aP', 2), Q: at('aQ', 4), K: at('aK', 4)}; if (extra) A.V = at('aV', 3);
   g.setIndex(new THREE.BufferAttribute(n > 65535 ? new Uint32Array(idx) : new Uint16Array(idx), 1)); const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.userData.lesion = true; m.raycast = () => {}; G.add(m); A.m = m; A.g = g; return A;
 }
@@ -258,7 +256,7 @@ function cast(X, c, G) {
   }
   done(A); seam(A, n + 1, s + 1); c.a0 = a; c.b0 = b;
 }
-function seam(A, n, s) { const N = A.g.attributes.normal; for (let i = 0; i < n; i++) { const a = i * s, b = a + s - 1, x = N.getX(a) + N.getX(b), y = N.getY(a) + N.getY(b), z = N.getZ(a) + N.getZ(b), l = Math.hypot(x, y, z) || 1; N.setXYZ(a, x / l, y / l, z / l); N.setXYZ(b, x / l, y / l, z / l); } }
+export function seam(A, n, s) { const N = A.g.attributes.normal; for (let i = 0; i < n; i++) { const a = i * s, b = a + s - 1, x = N.getX(a) + N.getX(b), y = N.getY(a) + N.getY(b), z = N.getZ(a) + N.getZ(b), l = Math.hypot(x, y, z) || 1; N.setXYZ(a, x / l, y / l, z / l); N.setXYZ(b, x / l, y / l, z / l); } }
 
 // ---- the torn lining of a dissection: a sheet that winds down the vessel, with the tear where the blood got in ----
 const FK = 16;
@@ -297,36 +295,45 @@ function sac(X, c, G, vesMat, finish) {
   { const nn = g.attributes.normal; let t = 0; for (let i = 0; i < nn.count; i += 7) t += nn.getX(i) * (pos[i * 3] - mid[0]) + nn.getY(i) * (pos[i * 3 + 1] - mid[1]) + nn.getZ(i) * (pos[i * 3 + 2] - mid[2]); if (t < 0) { const I = g.index.array; for (let i = 0; i < I.length; i += 3) { const x = I[i]; I[i] = I[i + 1]; I[i + 1] = x; } for (let i = 0; i < nn.array.length; i++) nn.array[i] *= -1; } }
   g.setAttribute('aC', new THREE.Float32BufferAttribute(ctr, 3)); g.userData.si = new Float32Array(pos.length / 3).fill(c.w / ob.len * (ob.n - 1)); finish(ob, g); g.attributes.aG.array.fill(1); const u = pulse(X, c.w); g.attributes.aF.array.fill(u[1]);
   const col = g.attributes.color.array, base = X.art ? [0.52, 0.05, 0.045] : [0.2, 0.07, 0.24]; for (let i = 0; i < col.length / 3; i++) { const p = i * 3, x = pos[p] / rd, y = pos[p + 1] / rd, z = pos[p + 2] / rd, w = ease((Math.sin(x * 3.1 + c.f * 9) + Math.sin(y * 3.7 + 1) + Math.sin(z * 2.9 + 4)) * 0.8 - 0.35) * 0.55; col[p] = mix(base[0], 0.80, w); col[p + 1] = mix(base[1], 0.52, w); col[p + 2] = mix(base[2], 0.36, w); }
-  const m = new THREE.Mesh(g, vesMat); m.userData.ves = ob; m.renderOrder = 2; m.name = 'sac'; G.add(m); c.sac = {mid, rd, ax, T, sd}; return m;
+  const m = new THREE.Mesh(g, vesMat); m.userData.ves = ob; m.renderOrder = 2; m.name = 'sac'; G.add(m); c.sac = {mid, rd, ax, T, sd, neck}; return m;
 }
 
-// ---- a pool of clotted blood outside the vessel, cut open toward the viewer at the depth of the vessel ----
+// ---- a lumpy body: pools of blood (blood3d.js), tumors and cysts ----
 // its surface: lobes of clot lying against each other, as a distance from the middle in every direction (1 = the size the case gives)
-const lobes = f => { const W = []; for (let i = 0; i < 16; i++) { const y = 1 - 2 * (i + 0.5) / 16, a = i * 2.399963 + f, r = Math.sqrt(1 - y * y); W.push([Math.cos(a) * r, y, Math.sin(a) * r, 1 / (0.55 * (0.42 + 0.22 * Math.sin(i * 7.3 + f)) ** 2), 0.10 + 0.10 * Math.sin(i * 3.1 + f * 2)]); } W.f = f; return W; };
-function bulge(W, x, y, z) { let k = 0.86; for (const w of W) { const d = (1 - (x * w[0] + y * w[1] + z * w[2])) * w[3]; if (d < 7) k += w[4] * Math.exp(-d); } return k + 0.018 * Math.sin(x * 13 + y * 5 + W.f) * Math.sin(y * 11 - z * 6) + 0.010 * Math.sin(z * 23 + x * 9) * Math.sin(y * 19 + W.f); }
-function lump(W, n) { const g = new THREE.IcosahedronGeometry(1, n), p = g.attributes.position, N = g.attributes.normal, e = 0.02, v = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), u = new THREE.Vector3(), w = new THREE.Vector3(), at = (d, o) => { d.normalize(); return o.copy(d).multiplyScalar(bulge(W, d.x, d.y, d.z)); };
+export const lobes = f => { const W = []; for (let i = 0; i < 16; i++) { const y = 1 - 2 * (i + 0.5) / 16, a = i * 2.399963 + f, r = Math.sqrt(1 - y * y); W.push([Math.cos(a) * r, y, Math.sin(a) * r, 1 / (0.55 * (0.42 + 0.22 * Math.sin(i * 7.3 + f)) ** 2), 0.10 + 0.10 * Math.sin(i * 3.1 + f * 2)]); } W.f = f; return W; };
+export function bulge(W, x, y, z) { let k = 0.86; for (const w of W) { const d = (1 - (x * w[0] + y * w[1] + z * w[2])) * w[3]; if (d < 7) k += w[4] * Math.exp(-d); } return k + 0.018 * Math.sin(x * 13 + y * 5 + W.f) * Math.sin(y * 11 - z * 6) + 0.010 * Math.sin(z * 23 + x * 9) * Math.sin(y * 19 + W.f); }
+export function lump(W, n) { const g = new THREE.IcosahedronGeometry(1, n), p = g.attributes.position, N = g.attributes.normal, e = 0.02, v = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), u = new THREE.Vector3(), w = new THREE.Vector3(), at = (d, o) => { d.normalize(); return o.copy(d).multiplyScalar(bulge(W, d.x, d.y, d.z)); };
   for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize(); u.set(Math.abs(v.y) > 0.9 ? 1 : 0, Math.abs(v.y) > 0.9 ? 0 : 1, 0).cross(v).normalize(); w.crossVectors(v, u); const k = bulge(W, v.x, v.y, v.z); at(a.copy(v).addScaledVector(u, e), a); at(b.copy(v).addScaledVector(w, e), b); const c = v.clone().multiplyScalar(k); a.sub(c); b.sub(c); a.cross(b).normalize(); N.setXYZ(i, a.x, a.y, a.z); p.setXYZ(i, c.x, c.y, c.z); } return g; }
-function poolMat(base, cut) { const m = base.clone(); m.name = 'hematoma'; m.transparent = false; m.opacity = 1; m.depthWrite = true;
-  m.onBeforeCompile = sh => { sh.uniforms.uCut = cut; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOb;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOb = position;'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vOb; uniform vec4 uCut;').replace('#include <color_fragment>', '#include <color_fragment>\nif (dot(vOb, uCut.xyz) > uCut.w) discard;'); };
-  m.customProgramCacheKey = () => 'vas-pool'; return m; }
-const CA = 72, CR = 9;
-function addPool(b, G, base) {                            // b: {l, c: middle, size, V: where the vessel bleeds, r: its width there, seed}
-  const W = lobes(b.seed * 9), cut = {value: new THREE.Vector4(0, 0, 1, 9)}, m = new THREE.Mesh(lump(W, 26), poolMat(base, cut)); m.position.set(...b.c); m.scale.set(...b.size); m.name = 'hematoma'; m.raycast = () => {}; G.add(m);
-  const idx = []; for (let i = 0; i < CR; i++) for (let j = 0; j < CA; j++) { const j1 = (j + 1) % CA, a = i * CA + j, c = i * CA + j1; if (i) idx.push(a, a + CA, c, c, a + CA, c + CA); else idx.push(a, a + CA, c + CA); } const A = mesh(m, (CR + 1) * CA, idx, M.clot || (M.clot = fleshMat('clot', UN))); return {b, W, cut, m, A, d: null};
-}
-function slice(P, D) {                                   // cut across the pool, facing D
-  const {b, W, cut, A} = P, S = b.size, n = [D[0] * S[0], D[1] * S[1], D[2] * S[2]], l = Math.hypot(...n), rel = (b.V[0] - b.c[0]) * D[0] + (b.V[1] - b.c[1]) * D[1] + (b.V[2] - b.c[2]) * D[2], inside = Math.hypot(...[0, 1, 2].map(k => (b.V[k] - b.c[k]) / S[k])) < 1.15, d = b.whole ? 9 : inside ? clamp((rel - 0.3 * b.r) / l, -0.5, 0.4) : 0.1; for (let k = 0; k < 3; k++) n[k] /= l; cut.value.set(n[0], n[1], n[2], d); if (d > 1) return;
-  const e1 = new THREE.Vector3(...n).cross(Math.abs(n[1]) > 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0)).normalize(), e2 = new THREE.Vector3(...n).cross(e1), q = [0, 0, 0]; let v = 0; const T = [];
-  for (let j = 0; j < CA; j++) { const a = j / CA * TAU, c = Math.cos(a), s2 = Math.sin(a), x = e1.x * c + e2.x * s2, y = e1.y * c + e2.y * s2, z = e1.z * c + e2.z * s2; let lo = 0, hi = 2.2; for (let i = 0; i < 15; i++) { const t = (lo + hi) / 2, px = n[0] * d + x * t, py = n[1] * d + y * t, pz = n[2] * d + z * t, r = Math.hypot(px, py, pz) || 1e-6; if (r < bulge(W, px / r, py / r, pz / r)) lo = t; else hi = t; } T.push([x, y, z, lo]); }
-  for (let i = 0; i <= CR; i++) for (let j = 0; j < CA; j++, v++) { const f = i / CR, t = T[j], a = v * 3, h = v * 4; for (let k = 0; k < 3; k++) { A.pos[a + k] = n[k] * d + t[k] * t[3] * f; A.nor[a + k] = n[k]; A.ctr[a + k] = A.pos[a + k]; } A.P[v * 2] = 0; A.P[v * 2 + 1] = 0; A.Q[h] = f; A.Q[h + 1] = 0; A.Q[h + 2] = t[3]; A.Q[h + 3] = 1.9; A.K[h] = 8; A.K[h + 1] = 1; A.K[h + 2] = 0; A.K[h + 3] = 0; }
-  for (const k of ['position', 'normal', 'aC', 'aP', 'aQ', 'aK']) A.g.attributes[k].needsUpdate = true;
-}
 
 // ---- what presses on a vessel from outside, and a knot of vessels ----
 const tissueMat = (c, o) => { const m = new THREE.MeshPhysicalMaterial(Object.assign({color: c, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.3}, o)); return m; };
+// a muscle belly: bundles of fibers along it with thin septa between them, pale tendon at its ends. aB: x way along in cm, y once around, z share of tendon
+let FM = null, FG = null;
+function fiberMat(see) {
+  if (see ? FG : FM) return see ? FG : FM; const m = new THREE.MeshPhysicalMaterial({color: 0xffffff, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3, transparent: !!see, opacity: see || 1, depthWrite: !see}); m.name = 'lesion muscle'; m.envMapIntensity = 0.7;
+  m.onBeforeCompile = sh => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aB; varying vec3 vB;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvB = aB;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vB;' + GL.slice(0, GL.indexOf('// lQ: x depth')) + 'float lH(vec2 u){ return ln(vec3(u.y*13.0, u.x*.35, 2.0))*.45 + ln(vec3(u.y*41.0, u.x*.7, 5.0))*.35 + ln(vec3(u.y*110.0, u.x*1.4, 9.0))*.20; }')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+{ float s = fwidth(vB.y)*41.0, h = mix(lH(vB.xy), .5, smoothstep(.4,1.2,s)), sp = smoothstep(.60,.70, ln(vec3(vB.y*17.0, vB.x*.28, 1.0))); vec3 q = mix(${see ? 'sr(.30,.07,.10), sr(.56,.17,.19)' : 'sr(.40,.085,.075), sr(.68,.23,.19)'}, smoothstep(.3,.75,h)); q = mix(q, sr(.82,.58,.50), .38*sp); q = mix(q, sr(.90,.84,.74)*(.86+.2*h), vB.z); diffuseColor.rgb = q; }`)
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{ float a = lH(vB.xy), s = smoothstep(1.2, .3, fwidth(vB.y)*41.0); vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition); float hx = lH(vB.xy + dFdx(vB.xy)) - a, hy = lH(vB.xy + dFdy(vB.xy)) - a; vec3 r1 = cross(dy, normal), r2 = cross(normal, dx); float dt = dot(dx, r1); normal = normalize(abs(dt)*normal - sign(dt)*(hx*r1 + hy*r2)*0.055*s); }');
+  };
+  m.customProgramCacheKey = () => 'vas-lesion-muscle' + (see ? 1 : 0); if (see) FG = m; else FM = m; return m;
+}
+// a belly along points: [x, y, z, half width, half thickness]; dir: where its thickness points to
+function belly(add, P, dir, see, ten = 0.13) {
+  const cv = new THREE.CatmullRomCurve3(P.map(p => new THREE.Vector3(p[0], p[1], p[2])), false, 'centripetal'), L = cv.getLength(), n = 80, s = 28, pos = [], uv = [], idx = [], D = new THREE.Vector3(...dir); grid(n + 1, s + 1, 0, idx, false);
+  for (let i = 0; i <= n; i++) { const t = i / n, p = cv.getPointAt(t), d = cv.getTangentAt(t), x = cv.getUtoTmapping(t) * (P.length - 1), k = Math.min(P.length - 2, Math.floor(x)), f = ease(x - k), cl = Math.sqrt(1 - (1 - Math.min(1, Math.min(t, 1 - t) * L / 0.3)) ** 2) + 0.001, w = mix(P[k][3], P[k + 1][3], f) * cl, h = mix(P[k][4], P[k + 1][4], f) * cl, b = D.clone().addScaledVector(d, -D.dot(d)).normalize(), a = d.clone().cross(b);
+    for (let j = 0; j <= s; j++) { const e = j / s * TAU, q = 1 + 0.03 * Math.sin(3 * e + t * 9), X = Math.cos(e) * w * q, Y = Math.sin(e) * h * q; pos.push(p.x + a.x * X + b.x * Y, p.y + a.y * X + b.y * Y, p.z + a.z * X + b.z * Y); uv.push(t * L, j / s, ease(1 - Math.min(t, 1 - t) / ten)); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(uv, 3)); g.setIndex(idx); g.computeVertexNormals(); seam({g}, n + 1, s + 1); const N = g.attributes.normal, m = (n >> 1) * (s + 1), c = cv.getPointAt(0.5); if ((pos[m * 3] - c.x) * N.getX(m) + (pos[m * 3 + 1] - c.y) * N.getY(m) + (pos[m * 3 + 2] - c.z) * N.getZ(m) < 0) BL.flip({g}); return add(g, fiberMat(see), 'muscle');
+}
 function presser(X, c, G, S0) {
   const ob = X.ob, o = place(ob.L, c.w, new Float64Array(12)), by = c.l.by, ca = Math.cos(c.a), sa = Math.sin(c.a), v3 = a => new THREE.Vector3(a[0], a[1], a[2]), D = v3([0, 1, 2].map(k => o[6 + k] * ca + o[9 + k] * sa)), C = v3(o), T = v3([o[3], o[4], o[5]]), B = T.clone().cross(D), R = c.R, face = R * (1 - 0.82 * c.sev), add = (g, m, cat) => { const x = new THREE.Mesh(g, m); x.userData.cat = cat; x.raycast = () => {}; x.name = by; G.add(x); return x; };
-  if (by === 'tumor' || by === 'cyst') {
+  if (by === 'swell') {                                    // the front compartment of the leg, swollen and dusky: tibialis anterior, extensor digitorum longus, extensor hallucis longus around the artery
+    for (const P of [[[-8.6, 39, 8.2, 0.5, 0.4], [-8.9, 35, 9.0, 1.15, 0.95], [-8.8, 29, 9.1, 1.4, 1.2], [-8.5, 22, 8.7, 1.25, 1.05], [-8.0, 16, 8.4, 0.6, 0.55], [-7.4, 11, 8.6, 0.32, 0.25]], [[-10.6, 39, 6.6, 0.5, 0.4], [-11.3, 35, 7.2, 1.0, 0.85], [-11.3, 28, 7.5, 1.1, 1.05], [-10.8, 21, 7.6, 0.95, 0.9], [-10.0, 15, 7.7, 0.5, 0.45], [-9.2, 10.5, 8.2, 0.35, 0.22]], [[-10.3, 27, 7.1, 0.35, 0.3], [-10.0, 22, 7.6, 0.7, 0.6], [-9.4, 17, 7.7, 0.6, 0.5], [-8.5, 11.5, 8.4, 0.25, 0.2]]]) belly(add, P, [0, 0, 1], 0.62).renderOrder = 5;
+  } else if (by === 'muscle') {
+    const Q = (c.l.path || [[-2.4, -1.9], [-1.3, -0.45], [-0.5, 0.02], [0.5, 0.02], [1.3, -0.45], [2.4, -1.9]]).map(q => q.length === 3 ? C.clone().add(v3(q)) : C.clone().addScaledVector(B, q[0]).addScaledVector(D, face + 0.1 + q[1])), w = c.l.wide || 0.55, h = c.l.thick || 0.34, n = Q.length - 1; belly(add, Q.map((p, i) => [p.x, p.y, p.z, w * (1 + 0.5 * Math.abs(2 * i / n - 1)), h * (0.7 + 0.6 * Math.abs(2 * i / n - 1))]), D.toArray(), 0, 0.05);
+  } else if (by === 'tumor' || by === 'cyst') {
     const z = c.l.size || [1, 1.4, 1], W = lobes(c.f * 9 + 2), k = Math.hypot(D.x * z[0], D.y * z[1], D.z * z[2]); if (by === 'cyst') for (const w of W) w[4] *= 0.4;
     const m = add(lump(W, 22), by === 'cyst' ? tissueMat(0xcfa873, {transparent: true, opacity: 0.72, roughness: 0.12, clearcoat: 1}) : tissueMat(c.l.col || 0xc9a184), by === 'cyst' ? 'peri' : c.l.at ? 'gland' : 'node'); m.scale.set(...z); const at = c.l.at; m.position.copy(at ? v3(at) : C.clone().addScaledVector(D, face + k * 0.86));
   } else if (by === 'band' || by === 'muscle' || by === 'rib') {
@@ -341,16 +348,36 @@ function presser(X, c, G, S0) {
   }
 }
 
+// ---- clots that have traveled to the lung arteries: long casts of a leg vein, folded, with the marks of its valves ----
+export function emboli(list, U) {                         // list: {p: [[x, y, z], ...] along the artery, r: thickness}
+  UN = U; const G = new THREE.Group();
+  list.forEach((e, k) => {
+    const c = new THREE.CatmullRomCurve3(e.p.map(p => new THREE.Vector3(...p)), false, 'centripetal'), L = c.getLength(), n = Math.round(L / 0.07), S = 26, F = c.computeFrenetFrames(n, false), idx = [], p = new THREE.Vector3(); grid(n + 1, S + 1, 0, idx, false); const A = mesh(G, (n + 1) * (S + 1), idx, M.clot || (M.clot = fleshMat('clot', U))); let v = 0;
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, w = t * L, R = e.r * (1 - (e.thin || 0.25) * t), end = Math.min(1, Math.sqrt(Math.max(0, 1 - (1 - Math.min(1, w / (0.9 * R))) ** 2)), Math.sqrt(Math.max(0, 1 - (1 - Math.min(1, (L - w) / (1.3 * R))) ** 2))), ring = 1 + 0.10 * Math.sin(w * 3.3 + k * 2) + 0.07 * Math.sin(w * 7.9 + k) - 0.16 * Math.exp(-((((w * 0.62 + 0.3 * k) % 1 - 0.5) * 9) ** 2)), A0 = F.normals[i], B0 = F.binormals[i], s1 = 0.30 * R * Math.sin(w * 1.9 + k * 3), s2 = 0.30 * R * Math.sin(w * 1.5 + 1 + k); c.getPointAt(t, p);
+      for (let j = 0; j <= S; j++, v++) { const h = j / S * TAU, r = R * end * ring * (1 + 0.09 * Math.sin(2 * h + w * 2.7) + 0.07 * Math.sin(3 * h - w * 4.1 + k) + 0.035 * Math.sin(7 * h + w * 9)), x = s1 + Math.cos(h) * r, y = s2 + Math.sin(h) * r; for (let m = 0; m < 3; m++) { const a = A0.getComponent(m), b = B0.getComponent(m); A.pos[v * 3 + m] = p.getComponent(m) + a * x + b * y; A.ctr[v * 3 + m] = p.getComponent(m); } A.P[v * 2] = 0; A.P[v * 2 + 1] = 0; A.Q[v * 4] = w; A.Q[v * 4 + 1] = 2; A.Q[v * 4 + 3] = 1 / e.r; A.K[v * 4] = 2; A.K[v * 4 + 1] = 1; }
+    }
+    done(A); seam(A, n + 1, S + 1); { const q = (n >> 1) * (S + 1), a = A.nor, x = A.pos, o = A.ctr; if (a[q * 3] * (x[q * 3] - o[q * 3]) + a[q * 3 + 1] * (x[q * 3 + 1] - o[q * 3 + 1]) + a[q * 3 + 2] * (x[q * 3 + 2] - o[q * 3 + 2]) < 0) BL.flip(A); } A.m.name = 'embolus';
+  });
+  return G;
+}
+
 // ---- everything for a list of lesions ----
-// ctx: {U, vesMat, finish}: the shared uniforms, the material of the vessel wall and the function that gives a wall its attributes
-export function build(sicks, G, ctx) {      // ctx.bleeds: the pools of blood, ctx.point(vessel, u): a place on a vessel, ctx.blood: the material of a pool
-  UN = ctx.U; const all = [];
+// ctx: {U, vesMat, finish}: the shared uniforms, the material of the vessel wall and the function that gives a wall its attributes; bleeds: the pools of blood; point(vessel, u): a place on a vessel;
+// openMat(): the wall material that can be cut away; brain(): the outline of the brain (blood3d.js envelope); press(o): the brain gives way; near(V, wide): arteries around a place; organ(name): its shape
+export function build(sicks, G, ctx) {
+  UN = ctx.U; const all = [], open2 = [];
   for (const X of sicks) {
-    X.ulcer = X.q.some(c => c.how === 'ulcer'); if (X.win.length) open(X, G);
-    for (const c of X.q) { if (CAST[c.how]) cast(X, c, G); if (SAC[c.how]) sac(X, c, G, ctx.vesMat, ctx.finish); if (c.how === 'flap') { const W = X.W.find(W => c.w > W.a && c.w < W.b); if (W) flap(X, c, W, G); } }
-    if (X.win.length) all.push(X); for (const c of X.q) if (c.l.by) presser(X, c, G, ctx.point);
+    const H = new THREE.Group(); H.userData.ves = X.ob; G.add(H); X.ulcer = X.q.some(c => c.how === 'ulcer'); if (X.win.length) open(X, H);      // one group for each vessel: it is hidden together with it
+    for (const c of X.q) {
+      if (CAST[c.how]) cast(X, c, H); if (c.how === 'flap') { const W = X.W.find(W => c.w > W.a && c.w < W.b); if (W) flap(X, c, W, H); }
+      if (SAC[c.how]) { const big = (c.l.dome || 0) > 0.6 && ctx.openMat, m = sac(X, c, H, big ? ctx.openMat() : ctx.vesMat, ctx.finish); if (big) open2.push(BL.openSac(X, c, H, ctx, m)); }
+      if (c.l.by) presser(X, c, H, ctx.point);
+    }
+    if (X.win.length) all.push(X);
   }
-  return {all, pools: (ctx.bleeds || []).map(b => addPool(b, G, ctx.blood))};
+  for (const b of ctx.bleeds || []) { const P = open2.find(P => P.X.ob.k === b.l.v && Math.hypot(P.M.c[0] - b.c[0], P.M.c[1] - b.c[1], P.M.c[2] - b.c[2]) < Math.max(...b.size)); if (P) b.sac = {c: P.M.c, rd: P.c.sac.rd}; }     // a sac inside a pool
+  return {all, pools: [...(ctx.bleeds || []).map(b => BL.addPool(b, G, ctx)), ...open2]};
 }
 // where on the tube (sample s, angle h) the wall is cut away (> 0), and how solid it is drawn there (0 to 1)
 export function edge(X, w, h, out) {
@@ -362,10 +389,10 @@ const NEAR = 0.62;                                        // the opening stays w
 export function turn(B, eye, now, redo) {                 // called for every picture: lets the openings follow the viewer
   let ch = false;
   for (const P of B.pools) {
-    const c = P.b.c, d = [eye[0] - c[0], eye[1] - c[1], eye[2] - c[2]], l = Math.hypot(...d) || 1; for (let k = 0; k < 3; k++) d[k] /= l;
-    if (!P.d) { P.d = d; slice(P, d); continue; }
+    if (!P.slice) continue; const c = P.b.c, d = [eye[0] - c[0], eye[1] - c[1], eye[2] - c[2]], l = Math.hypot(...d) || 1; for (let k = 0; k < 3; k++) d[k] /= l;
+    if (!P.d) { P.d = d; P.slice(P, d); continue; }
     if (!P.t0 && d[0] * P.d[0] + d[1] * P.d[1] + d[2] * P.d[2] < 0.80) { P.t0 = now; P.from = P.d.slice(); }
-    if (P.t0) { const f = ease((now - P.t0) / 420), q = [0, 1, 2].map(k => mix(P.from[k], d[k], f)), m = Math.hypot(...q) || 1; P.d = q.map(x => x / m); if (f >= 1) P.t0 = 0; slice(P, P.d); }
+    if (P.t0) { const f = ease((now - P.t0) / 420), q = [0, 1, 2].map(k => mix(P.from[k], d[k], f)), m = Math.hypot(...q) || 1; P.d = q.map(x => x / m); if (f >= 1) P.t0 = 0; P.slice(P, P.d); }
   }
   for (const X of B.all) { let hit = false; for (const W of X.W) {
     const q = W.rows[(W.i0 + W.i1) >> 1];

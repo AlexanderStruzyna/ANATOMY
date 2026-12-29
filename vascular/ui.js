@@ -239,21 +239,25 @@ function caseFocus(c) {
     [...ob.children].sort((x, y) => y.R[0] - x.R[0]).slice(0, ob.children.length > 8 ? 6 : 8).forEach(ch => set.add(ch.k));
     if (ob.p && ob.p.children.length <= 6) for (const sib of ob.p.children) if (sib.len < 25 && sib.kind === ob.kind) set.add(sib.k);   // neighbours at the same branch point
   }
-  const keep = ['bone']; if (c.cor || ['cardio', 'tamp'].includes(c.id) || c.focusHeart) keep.push('heart'); if (c.lobe || /pe$|^pe|pulm/.test(c.id)) keep.push('pulm', 'heart'); if (c.focusOrg) keep.push('organ');
-  const wins = (c.les || []).filter(l => S.vk[l.v] && !l.far).map(l => { const ob = S.vk[l.v], hw = Math.max(1.8 + 6 * ob.R[Math.round(l.u * (ob.n - 1))], (l.len || 3) * 0.9) / Math.max(1, ob.len); return {v:l.v, u0:Math.max(0, l.u - hw), u1:Math.min(1, l.u + hw)}; });
-  return {keys:[...set], core, keep, wins};
+  const keep = ['bone']; if (c.cor || ['cardio', 'tamp'].includes(c.id) || c.focusHeart) keep.push('heart'); if (c.emb) keep.push('pulm'); else if (c.lobe || /pe$|^pe|pulm/.test(c.id)) keep.push('pulm', 'heart'); if (c.focusOrg) keep.push('organ'); if ((c.les || []).some(l => /lens|crescent/.test(l.as))) keep.push('brain');
+  // the picture shows the first lesion from near and takes in the others as long as they lie close by; a lesion marked "far" never moves the camera
+  const side = b => Math.max(...[0, 1, 2].map(j => b[1][j] - b[0][j])), join = (a, b) => [a[0].map((v, j) => Math.min(v, b[0][j])), a[1].map((v, j) => Math.max(v, b[1][j]))]; let box = c.emb ? [0, 1].map(s => [0, 1, 2].map(j => Math[s ? 'max' : 'min'](...c.emb.flatMap(e => e.p.map(p => p[j]))) + (s ? 1 : -1))) : null;
+  for (const l of c.les || []) { const ob = S.vk[l.v]; if (!ob || l.far || l.t === 'rev') continue; const R = ob.R[Math.round(l.u * (ob.n - 1))], hw = Math.min(11, Math.max(1.8 + 6 * R, (l.len || 3) * 0.9)) / Math.max(1, ob.len); let bb = boxOf([], [{v:l.v, u0:Math.max(0, l.u - hw), u1:Math.min(1, l.u + hw)}], 0);
+    const add = (m, r) => { bb = join(bb, [m.map((v, j) => v - r[j]), m.map((v, j) => v + r[j])]); }, P = C.vPoint(l.v, l.u).toArray(); if (l.as === 'cast') add(P, [3.4, 2.6, 2.6]); else if (/lens|crescent/.test(l.as)) add([0, 154, 1.5], [4.6, 5, 5]); else if (l.as === 'level') add(l.of ? P : [4, 110, 7], l.of ? [6, 6, 3] : [8, 8, 4]); else if (l.t === 'bleed') add(P.map((v, j) => v + (l.off || [0, 0, 0])[j]), (l.size || [2, 2, 2]).map(v => v * 0.95)); if (l.at && !l.as) add(l.at, l.size || [1, 1, 1]); if (l.dome) add(P, [1.7 * l.dome, 1.7 * l.dome, 1.7 * l.dome]);
+    const u = box ? join(box, bb) : bb; if (!box || side(u) <= Math.max(24, 1.4 * side(box))) box = u; }
+  return {keys:[...set], core, keep, box};
 }
 function focusOn(keys, o = {}) {
   C.setIso(keys, o.keep); UI.focus = {keys, core:o.core || keys, why:o.why || '', back:o.back};
   if (S.see !== 2) { C.setSee(2); syncSkin(); }
-  if (!o.noFrame) { const bb = boxOf(o.wins && o.wins.length ? [] : (o.core || keys), o.wins, o.wins && o.wins.length ? 4.6 : 9); C.frameBox(bb[0], bb[1], o.dir || [0.35, 0.15, 1], o.pad || 1.3, innerWidth > 640 ? 0.12 : 0); }
+  if (!o.noFrame) { let bb = o.box ? o.box.map(v => v.slice()) : boxOf(o.core || keys); if (o.box) { const z = Math.max(...bb[0].map((v, j) => bb[1][j] - v)); for (let j = 0; j < 3; j++) { const g = Math.max(0, 4.6 - z) / 2; bb[0][j] -= g; bb[1][j] += g; } } C.frameBox(bb[0], bb[1], o.dir || [0.35, 0.15, 1], o.pad || 1.3, innerWidth > 640 ? 0.12 : 0); }
   focusBar();
 }
 function unfocus(quiet) { C.setIso(null); UI.focus = null; focusBar();
   const c = UI.case; if (c && c.wounds && UI.wounds?.length && !quiet) { C.setSee(0); syncSkin(); } else if (c && (c.skin || Object.values(c.shock || {}).some(x => x)) && S.see === 2) { C.setSee(1); syncSkin(); } if (!quiet && UI.case) goView(UI.case.view || 'body', true); }
 UI.unfocus = q => unfocus(q); UI.goView = (k, keep) => goView(k, keep);
 UI.focusProblem = () => { const c = UI.case; if (!c) return false; const f = caseFocus(c); if (!f) return false;
-  const v = VIEWS[c.view]; focusOn(f.keys, {core:f.core, keep:f.keep, wins:f.wins, dir:c.look || v?.d, why:c.n}); return true; };
+  const v = VIEWS[c.view]; focusOn(f.keys, {core:f.core, keep:f.keep, box:f.box, dir:c.look || v?.d, why:c.n}); return true; };
 function focusBar() {
   let b = $('#focusbar');
   if (!b) { b = h('div', {id:'focusbar'}); stage.appendChild(b); }
@@ -577,7 +581,7 @@ export function loadCase(id, opts = {}) {
   C.setLesions(c?.les || []);
   for (const d of c?.dev || []) C.addDevice(d, DEV[d]);
   for (const [k, sp] of Object.entries(c?.devx || {})) C.addDevice(k, sp);   // a built case's own repair (patch, bypass, graft)
-  if (c?.emb) C.addDevice('emboli', {items:c.emb.map(e => ({sphere:e, mat:'clot'}))});
+  if (c?.emb) C.addEmboli(c.emb);
   if (c?.air) C.addDevice('air', {items:[[-1.6, 123.6, 12.4, 0.55], [-1.2, 123.0, 13.0, 0.4], [0.8, 122.0, 15.0, 0.45], [1.4, 126.8, 14.0, 0.35]].map(s => ({sphere:s, mat:'balloon'}))});
   if (c?.varices) addVarices();
   if (wi.length) C.applyLayers();
@@ -586,8 +590,10 @@ export function loadCase(id, opts = {}) {
   UI.caseHl = c?.hl || []; C.setHighlight(wi.length ? [] : UI.caseHl);   // a wound is looked at on solid skin: nothing lit through it
   $('#chip').textContent = c ? c.n : ''; document.body.classList.toggle('case', !!c);
   if (S.iso) unfocus(true);
-  if (!opts.keepView) goView(wi.length ? '_w' : c?.view || 'body');
-  if (c && !opts.keepView && !opts.noFocus && !wi.length) UI.focusProblem(); else focusBar();
+  const os = c && c.onSkin && !wi.length && Object.values(c.skin || {}).find(Array.isArray);      // the finding is on the skin: look at the skin there
+  if (os) { C.setSee(0); syncSkin(); VIEWS._w = {n:'The skin', b:[[os[0] - 6, os[1] - 8, os[2] - 6], [os[0] + 6, os[1] + 8, os[2] + 6]], d:c.look || [-0.15, 0.1, 1]}; }
+  if (!opts.keepView) goView(wi.length || os ? '_w' : c?.view || 'body');
+  if (c && !opts.keepView && !opts.noFocus && !wi.length && !os) UI.focusProblem(); else focusBar();
   keyBox(); gradePulses(); renderCase(); renderPulses();
   if (c && !opts.quiet) look(c);
   else $('#look').classList.remove('on');

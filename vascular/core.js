@@ -6,6 +6,8 @@ import {closer} from '../fitview.js?v=1';
 import {smooth} from '../lump.js?v=1';
 import {plan, samples, tube, girth, place, STEP} from '../vesseltree.js?v=1';
 import * as LES from './lesions3d.js?v=741';
+import {envelope} from './blood3d.js?v=741';
+import * as STENT from './stent3d.js?v=741';
 import * as THREE from './three.module.min.js';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
@@ -43,7 +45,8 @@ export const get = () => ({renderer, scene, camera, controls, root});
 
 // ---------------- shared uniforms and materials ----------------
 export const U = {uDim:{value:0}, uT:{value:0}, uHR:{value:72}, uPWV:{value:260}, uAmp:{value:1}, uSkinA:{value:1}, uOver:{value:1}, uMottle:{value:0}, uPale:{value:0}, uFlush:{value:0},
-  uSwell:{value:1}, uBeat:{value:0}, uHC:{value:new THREE.Vector3()}, uPP:{value:1}};
+  uSwell:{value:1}, uBeat:{value:0}, uHC:{value:new THREE.Vector3()}, uPP:{value:1},
+  uPrD:{value:new THREE.Vector4()}, uPrU:{value:new THREE.Vector4()}, uPrA:{value:new THREE.Vector4()}, uPrC:{value:new THREE.Vector4()}};   // blood under the skull presses the brain in: direction and thickness (+ lens, - crescent), the two half widths, the middle of the brain and its radius there
 const NOISE = `
 float hsh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
 float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
@@ -92,12 +95,16 @@ vec3 dn = vec3(fbm(vW*11.0+1.3), fbm(vW*11.0+7.1), fbm(vW*11.0+3.7)) - 0.5; norm
   m.userData.solid = () => U.uDim.value < 0.01;   // for real3d.js: see-through only while a picked vessel fades the others
   return m;
 }
+const PRESS = `if (uPrD.w != 0.0) { vec3 q = transformed - uPrC.xyz; float r = max(length(q), 1e-3), c = dot(q/r, uPrD.xyz); if (c > -0.3) {
+  vec3 t = q/r - uPrD.xyz*c; float l = max(length(t), 1e-4), s = acos(clamp(c, -1.0, 1.0))*uPrC.w/l*length(vec2(dot(t, uPrU.xyz)/uPrU.w, dot(t, uPrA.xyz)/uPrA.w));
+  float g = uPrD.w > 0.0 ? pow(max(0.0, 1.0 - s*s), 0.72) : pow(max(0.0, 1.0 - pow(s, 2.6)), 0.9); g *= abs(uPrD.w)*smoothstep(0.25, 1.65, abs(q.x))*step(0.0, q.x*uPrD.x);
+  transformed -= q/r*(g + 0.12*step(0.02, g))*smoothstep(0.1, 0.92, r/uPrC.w); } }`;
 function surface(mat, kind) {
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
     const skin = kind === 'skin';
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uSwell, uBeat; uniform vec3 uHC;' + (skin ? '\nattribute vec4 ovc; attribute float sw; varying vec4 vOv;' : '') + (kind === 'heart' ? '' : ''))
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (skin ? 'transformed += normal * sw * uSwell;' : kind === 'heart' ? 'transformed = uHC + (transformed - uHC) * (1.0 - 0.045*uBeat);' : ''))
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uSwell, uBeat; uniform vec3 uHC;' + (skin ? '\nattribute vec4 ovc; attribute float sw; varying vec4 vOv;' : '') + (kind === 'brain' ? '\nuniform vec4 uPrD, uPrU, uPrA, uPrC;' : ''))
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (skin ? 'transformed += normal * sw * uSwell;' : kind === 'heart' ? 'transformed = uHC + (transformed - uHC) * (1.0 - 0.045*uBeat);' : kind === 'brain' ? PRESS : ''))
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;' + (skin ? '\nvOv = ovc;' : ''));
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uOver,uMottle,uPale,uFlush;' + (skin ? '\nvarying vec4 vOv;' : '') + NOISE)
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + ({
@@ -434,6 +441,7 @@ function paintSkin() {
     let col = null, alpha = 0;
     if (f < 0.85) { col = f < 0.35 ? [0.82, 0.8, 0.78] : [0.88, 0.75, 0.72]; alpha = clamp((0.85 - f) * 1.3, 0, 0.85); if (f < 0.2) col = [0.7, 0.72, 0.78]; }
     if (c > 0.05) { col = [0.45, 0.16, 0.42]; alpha = Math.max(alpha, c * 0.6); }
+    if (ext.blanch) { const x = p.geo.attributes.position, b = ext.blanch, d = Math.hypot(x.getX(i) - b[0], (x.getY(i) - b[1]) * 0.8, x.getZ(i) - b[2]) / b[3] * (1 + 0.12 * Math.sin(x.getY(i) * 2.1) + 0.08 * Math.sin(x.getX(i) * 5)); if (d < 1.25) { const e = clamp((d - 0.62) / 0.3, 0, 1); col = mixc([0.90, 0.86, 0.82], [0.50, 0.20, 0.30], e); alpha = Math.max(alpha, 0.88 * clamp((1.25 - d) / 0.35, 0, 1)); } }      // white, hard skin with a dusky edge: a vasopressor in the tissue
     if (ext.bruise) { const x = p.geo.attributes.position; const d = Math.hypot(x.getX(i) - ext.bruise[0], x.getY(i) - ext.bruise[1], x.getZ(i) - ext.bruise[2]); if (d < ext.bruise[3]) { col = [0.35, 0.18, 0.32]; alpha = Math.max(alpha, 0.75 * (1 - d / ext.bruise[3])); } }
     if (ext.red) { const x = p.geo.attributes.position; const d = Math.hypot(x.getX(i) - ext.red[0], x.getY(i) - ext.red[1], x.getZ(i) - ext.red[2]); if (d < ext.red[3]) { col = [0.9, 0.25, 0.2]; alpha = Math.max(alpha, 0.6 * (1 - d / ext.red[3])); } }
     if (col) { a.setXYZW(i, col[0], col[1], col[2], alpha); any = true; } else a.setXYZW(i, 0, 0, 0, 0);
@@ -487,7 +495,7 @@ function paintPulm() {
     c.needsUpdate = true;
   }
 }
-export function setVesselGlass(on) { for (const m of [MAT.ves, ...S.ves.map(ob => ob.seeMat)]) if (m) { m.opacity = on ? 0.62 : 1; m.depthWrite = !on; m.needsUpdate = true; } }
+export function setVesselGlass(on) { for (const m of [MAT.ves, MAT.vesOpen, ...S.ves.map(ob => ob.seeMat)]) if (m) { m.opacity = on ? 0.62 : 1; m.depthWrite = !on; m.needsUpdate = true; } }
 export function setHighlight(keys) { S.hl = new Set(keys || []); U.uDim.value = S.hl.size && !S.les.length ? 1 : S.hl.size ? 0.5 : 0; paintAll(); }
 export function setColours(m) { S.colours = m; paintAll(); }
 export function setTerritories(v) { S.terr = v; paintBrain(); }
@@ -497,7 +505,10 @@ let lesGroup = null;
 function buildLesionMeshes() {
   if (lesGroup) { root.remove(lesGroup); lesGroup.traverse(o => { o.geometry?.dispose(); if (o.name === 'hematoma') o.material.dispose(); }); }
   lesGroup = new THREE.Group(); root.add(lesGroup); const bleeds = S.les.filter(l => l.t === 'bleed' && S.vk[l.v]).map(l => { const V = vPoint(l.v, l.u), size = l.size || [2, 2, 2]; return {l, V:V.toArray(), c:V.clone().add(V3(l.off || [0, 0, 0])).toArray(), size, r:vRadius(l.v, l.u), seed:(l.u + size[0] * 0.37) % 1}; });
-  lesB = LES.build(S.ves.filter(ob => ob.sick).map(ob => ob.sick), lesGroup, {U, vesMat:MAT.ves, finish:finishVesselGeo, bleeds, blood:MAT.blood, point:([k, u]) => S.vk[k] ? vPoint(k, u).toArray() : null});
+  U.uPrD.value.set(0, 0, 0, 0); lesB = LES.build(S.ves.filter(ob => ob.sick).map(ob => ob.sick), lesGroup, {U, vesMat:MAT.ves, finish:finishVesselGeo, bleeds, point:([k, u]) => S.vk[k] ? vPoint(k, u).toArray() : null,
+    openMat:() => MAT.vesOpen ||= Object.assign(vesselMat(true), {opacity:MAT.ves.opacity, depthWrite:MAT.ves.depthWrite}), organ:n => S.organs.find(p => p.n === n)?.geo,
+    brain:() => S.brainEnv ||= envelope(S.brain.filter(p => p.n === 'Cerebrum').map(p => p.geo)), press:o => { U.uPrD.value.set(o.d.x, o.d.y, o.d.z, o.lens ? o.T : -o.T); U.uPrU.value.set(o.up.x, o.up.y, o.up.z, o.A); U.uPrA.value.set(o.ap.x, o.ap.y, o.ap.z, o.B); U.uPrC.value.set(o.c[0], o.c[1], o.c[2], o.R); },
+    near:(V, wide, on) => S.ves.filter(ob => ob.kind === 'a' && (on ? on.some(k => ob.k.startsWith(k)) : true) && (() => { for (let i = 0; i < ob.n * 3; i += 3) if (Math.hypot(ob.P[i] - V[0], ob.P[i + 1] - V[1], ob.P[i + 2] - V[2]) < wide) return true; return false; })())});
   lesS = LES.stream(lesB, lesGroup, cellNear || (cellNear = cellGeo(true)), !!(window.__lite && window.__lite.on));
   S.les.filter(l => l.t === 'bleed' && S.vk[l.v]).forEach((l, i) => { l._mesh = lesB.pools[i].m; l._full = lesB.pools[i].b.size.slice(); });
 }
@@ -537,9 +548,9 @@ export function addDevice(id, spec) {
     } else if (it.stent || it.graft) {
       const [k, u0, u1] = it.stent || it.graft; const ob = S.vk[k]; const pts = []; for (let i = Math.round(u0 * (ob.n - 1)); i <= Math.round(u1 * (ob.n - 1)); i++) pts.push(new THREE.Vector3(ob.P[i * 3], ob.P[i * 3 + 1], ob.P[i * 3 + 2]));
       if (pts.length < 2) continue;
-      const r = (it.r || ob.R[Math.round(u0 * (ob.n - 1))]) * (it.graft ? 0.95 : 1.02);
-      m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length * 2, r, it.graft ? 16 : 10, false), it.graft ? MAT.graft : MAT.metal);
-      if (it.legs) for (const [lk, la, lb] of it.legs) { const o2 = S.vk[lk]; const lp = []; for (let i = Math.round(la * (o2.n - 1)); i <= Math.round(lb * (o2.n - 1)); i++) lp.push(new THREE.Vector3(o2.P[i * 3], o2.P[i * 3 + 1], o2.P[i * 3 + 2])); if (lp.length > 1) g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(lp), lp.length * 2, o2.R[0] * 0.9, 12, false), MAT.graft)); }
+      const fit = it.graft ? 0.95 : 0.97, a0 = Math.round(u0 * (ob.n - 1)), a1 = Math.round(u1 * (ob.n - 1)), wide = ob.R[a0], keep = !!it.graft && /^(desc|asc|arch|cia|iia|pop)/.test(k);      // inside an aneurysm a stent graft keeps the width of the healthy vessel
+      m = STENT.tube(pts, it.r ? it.r * fit : keep ? wide * fit : t => ob.R[Math.round(a0 + (a1 - a0) * t)] * fit, !!it.graft);
+      if (it.legs) for (const [lk, la, lb] of it.legs) { const o2 = S.vk[lk]; const lp = []; for (let i = Math.round(la * (o2.n - 1)); i <= Math.round(lb * (o2.n - 1)); i++) lp.push(new THREE.Vector3(o2.P[i * 3], o2.P[i * 3 + 1], o2.P[i * 3 + 2])); if (lp.length > 1) g.add(STENT.tube(lp, o2.R[0] * 0.9, true)); }
     } else if (it.filter) {   // IVC filter: a cone of struts
       const [k, u] = it.filter; const ob = S.vk[k], i = Math.round(u * (ob.n - 1)); const c = new THREE.Vector3(ob.P[i * 3], ob.P[i * 3 + 1], ob.P[i * 3 + 2]), t = ob.T[i], r = ob.R[i] * 0.95;
       const gg = new THREE.Group();
@@ -553,7 +564,9 @@ export function addDevice(id, spec) {
   }
   root.add(g); S.dev[id] = g; return g;
 }
-export function removeDevice(id) { const g = S.dev[id]; if (g) { root.remove(g); g.traverse(o => o.geometry?.dispose()); delete S.dev[id]; } }
+// clots in the lung arteries: the artery turns to glass as long as they are there
+export function addEmboli(list) { removeDevice('emboli'); const g = LES.emboli(list, U); g.userData.dev = 'emboli'; root.add(g); S.dev.emboli = g; if (S.pa && S.pa.mesh) { MAT.paSee ||= Object.assign(MAT.pa.clone(), {opacity:0.34, depthWrite:false}); S.pa.mesh.material = MAT.paSee; S.pa.mesh.renderOrder = 4; } }
+export function removeDevice(id) { if (id === 'emboli' && S.pa && S.pa.mesh) { S.pa.mesh.material = MAT.pa; S.pa.mesh.renderOrder = 0; } const g = S.dev[id]; if (g) { root.remove(g); g.traverse(o => o.geometry?.dispose()); delete S.dev[id]; } }
 export function clearDevices() { for (const id of Object.keys(S.dev)) removeDevice(id); }
 
 // ---------------- blood flow particles ----------------
@@ -711,11 +724,11 @@ export function applyLayers() {
   // focus mode (S.iso = set of vessel keys): only those vessels, a faint skeleton for orientation, and any part layers in S.isoKeep
   const iso = S.iso, keep = S.isoKeep || new Set(['bone']);
   const cover = !!S.woundOn && S.see === 0 && !iso;   // see below
-  for (const p of S.parts) if (p.mesh) p.mesh.visible = (!cover || p.c === 'skin') && !!S.layer[p.layer] && !(p.c === 'skin' && S.see === 2) && (!iso || (keep.has(p.layer) && p.c !== 'skin') || (p.c === 'ves' && iso.has(p.ves)));
+  for (const p of S.parts) if (p.mesh) p.mesh.visible = (!cover || p.c === 'skin') && !!S.layer[p.layer] && !(iso && p.c === 'pv' && S.dev?.emboli) && !(p.c === 'skin' && S.see === 2) && (!iso || (keep.has(p.layer) && p.c !== 'skin') || (p.c === 'ves' && iso.has(p.ves)));
   // a surgical wound looked at on solid skin (built cases): nothing under the skin is drawn, because the limb vessels lie close
   // enough to the surface of this skin model to poke through it
   for (const ob of S.ves) ob.mesh.visible = !cover && !!S.layer[ob.layer] && (!iso || iso.has(ob.k));
-  if (lesGroup) lesGroup.visible = !cover; for (const g of Object.values(S.dev || {})) if (g) g.visible = !cover;
+  if (lesGroup) { lesGroup.visible = !cover; for (const h of lesGroup.children) if (h.userData.ves) h.visible = h.userData.ves.mesh.visible; } for (const g of Object.values(S.dev || {})) if (g) g.visible = !cover;
   window.__anat3dCover = cover;   // read by anat3d.js: the extra 3D parts are hidden too
   MAT.bone.opacity = iso ? 0.13 : 0.32; if (MAT.tooth) MAT.tooth.opacity = MAT.bone.opacity; MAT.cart.opacity = iso ? 0.14 : 0.4;
   // skin: 0 solid, 1 see-through, 2 hidden
@@ -766,8 +779,9 @@ function hookPick() {
     if (moved > 8 || dt > 600) return;
     const r = el.getBoundingClientRect(); const m = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
     raycaster.setFromCamera(m, camera);
-    const cands = [...S.pulseMarks.filter(x => x.visible), ...S.ves.filter(o => o.mesh.visible).map(o => o.mesh), ...S.parts.filter(p => p.mesh && p.mesh.visible && ['organ', 'heart', 'cor', 'brain', 'pa', 'pv'].includes(p.c)).map(p => p.mesh)];
-    let hit = raycaster.intersectObjects(cands, false)[0];
+    const sacs = []; if (lesGroup && lesGroup.visible) lesGroup.traverseVisible(o => { if (o.name === 'sac' && o.userData.ves) sacs.push(o); });
+    const cands = [...S.pulseMarks.filter(x => x.visible), ...S.ves.filter(o => o.mesh.visible).map(o => o.mesh), ...sacs, ...S.parts.filter(p => p.mesh && p.mesh.visible && ['organ', 'heart', 'cor', 'brain', 'pa', 'pv'].includes(p.c)).map(p => p.mesh)];
+    let hit = raycaster.intersectObjects(cands, false)[0]; if (hit && hit.object.name === 'sac') hit = {point:hit.point, object:hit.object.userData.ves.mesh};
     if (!hit) {   // nothing vascular under the finger: bones, cartilage, lungs or the skin
       const more = S.parts.filter(p => p.mesh && p.mesh.visible && (['bone', 'cart', 'lung', 'eye'].includes(p.c) || (p.c === 'skin' && S.see === 0))).map(p => p.mesh);
       hit = raycaster.intersectObjects(more, false)[0];
