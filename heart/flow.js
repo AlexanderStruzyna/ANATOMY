@@ -4,7 +4,7 @@
 // chamber to its wall, jets through the open valve, swirls under the mitral leaflets, waits near the apex, and turns up into
 // the outflow. Separate solutions exist for a leaking or narrow valve. Each cell moves with the same squeeze as the walls
 // (core.js deform) and is cut by the same plane, so it stays lined up in every view and every cutaway.
-import {THREE, S, U, get} from './core.js?v=752';
+import {THREE, S, U, get} from './core.js?v=754';
 
 const FILES = 'flow/', VER = '?v=1';
 const LITE = !!(window.__lite && window.__lite.on) || (navigator.hardwareConcurrency || 8) < 4;

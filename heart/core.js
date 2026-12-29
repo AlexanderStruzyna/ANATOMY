@@ -34,6 +34,7 @@ export const U = {
   cRA:{value:new THREE.Vector3()}, cRV:{value:new THREE.Vector3()}, cLA:{value:new THREE.Vector3()}, cLV:{value:new THREE.Vector3()},
   uHoleA:{value:new THREE.Vector4()}, uHoleN:{value:new THREE.Vector4(1, 0, 0, 1)}, uTrim:{value:new THREE.Vector4(0, 0, 0, 0)},   // a real hole through a septum (centre + radius, axis + half depth); while cut, vessels end uTrim.w from the heart
   apex:{value:new THREE.Vector3()}, avc:{value:new THREE.Vector3()}, avn:{value:new THREE.Vector3()}, sn:{value:new THREE.Vector3()}, sc:{value:new THREE.Vector3()},
+  uEM:{value:null}, uEA:{value:new THREE.Vector4()}, uEV:{value:new THREE.Vector4()}, uEX:{value:new THREE.Vector4()}, uEC:{value:new THREE.Vector4()},   // the electrical map of the EKG section (ekgmap.js)
 };
 
 const COL = {
@@ -230,8 +231,9 @@ function heartMat(cat) {
         // light scattering under the surface: a warm glow toward the silhouette and in thin tissue
         float rimS = pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 2.2);
         totalEmissiveRadiance += diffuseColor.rgb*vec3(1.0,0.32,0.24)*rimS*0.35;` : '') + '\n totalEmissiveRadiance += vec3(1.0,0.82,0.35)*paceGlow;');
+    if (isWall) S.plus?.(sh, cat);   // the EKG section draws its electrical map here
   };
-  m.customProgramCacheKey = () => 'h-' + cat;
+  m.customProgramCacheKey = () => 'h-' + cat + (isWall && S.plus ? '+' : '');
   return m;
 }
 
@@ -660,7 +662,7 @@ vec3 capColour(vec3 p, inout float rough, out vec3 hgt){           // p: the pla
 // paint the inside (back faces) seen through the cut as if it were the cut surface, and put its depth on the cut plane.
 const VESFRAG = HOLE + `
 uniform highp sampler3D uVes; uniform vec3 uDLo; uniform float uDSz; uniform vec3 uCapCol; uniform float uIsVes; uniform vec4 uPlane; uniform mat4 uProj;
-varying vec3 vW2;
+varying vec3 vW2, vOP;
 float vh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
 float vnz(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(mix(vh(i),vh(i+vec3(1,0,0)),f.x),mix(vh(i+vec3(0,1,0)),vh(i+vec3(1,1,0)),f.x),f.y),mix(mix(vh(i+vec3(0,0,1)),vh(i+vec3(1,0,1)),f.x),mix(vh(i+vec3(0,1,1)),vh(i+vec3(1,1,1)),f.x),f.y),f.z); }
@@ -669,13 +671,14 @@ function addBackCap(m) {
   const cat = m.userData.cat, isVes = VES.has(cat) && !!vesTex;
   const mat = new THREE.MeshBasicMaterial({side:THREE.BackSide, clippingPlanes:[clipPlane], polygonOffset:true, polygonOffsetFactor:-1, polygonOffsetUnits:-2});
   mat.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, U, {uVes:{value:vesTex}, uDLo:{value:DLO}, uDSz:{value:DSZ}, uCapCol:{value:new THREE.Color(CAP[cat])}, uIsVes:{value:isVes ? 1 : 0},
+    Object.assign(sh.uniforms, U, {uVes:{value:vesTex}, uDLo:{value:DLO}, uDSz:{value:DSZ}, uCapCol:{value:new THREE.Color(CAP[cat])}, uIsVes:{value:isVes ? (cat === 'pa' || cat === 'pv' ? 2 : 1) : 0},
       uPlane:{value:new THREE.Vector4()}, uProj:{value:camera.projectionMatrix}});
     sh.uniforms.uPlane.value = capPlaneU;
     sh.vertexShader = DEFORM + 'varying vec3 vW2;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; transformed = deform(position);')
       .replace('#include <project_vertex>', '#include <project_vertex>\n vW2 = (modelMatrix*vec4(transformed,1.0)).xyz;');
     sh.fragmentShader = VESFRAG + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       if (uIsVes > 0.5 && trimmed(vW2)) discard;
+      if (uIsVes > 1.5 && (length((vOP-uTrim.xyz-vec3(0.0,3.0,-1.2))*vec3(1.0,0.75,0.78))>5.2 || (vOP.x>2.4 && vOP.z>-0.8))) discard;   // lung vessels end where their walls do (heartMat), or a loose scrap of the cut face stays in the air
       vec3 rd = normalize(vW2 - cameraPosition); float t = (uPlane.w - dot(uPlane.xyz, cameraPosition)) / dot(uPlane.xyz, rd);
       vec3 w = cameraPosition + rd*t;
       vec3 col = pow(uCapCol, vec3(1.0)) * (0.88 + 0.24*vnz(w*6.0));
@@ -732,8 +735,9 @@ function buildCaps() {
           .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n { vec3 a = dFdx(-vViewPosition), b = dFdy(-vViewPosition), r1 = cross(b,normal), r2 = cross(normal,a); float t = dot(a,r1); normal = normalize(abs(t)*normal - sign(t)*((capH.y-capH.x)*r1 + (capH.z-capH.x)*r2)*0.022); }')
           .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = rough2;')
           .replace('void main() {', 'void main() {\n float rough2 = 0.45;');
+        S.plus?.(sh, 'cap');
       };
-      cm.customProgramCacheKey = () => 'capwall';
+      cm.customProgramCacheKey = () => 'capwall' + (S.plus ? '+' : '');
     }
     const cap = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), cm);
     cap.renderOrder = order + 0.5; cap.onAfterRender = r => r.clearStencil();
