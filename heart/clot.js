@@ -1,8 +1,9 @@
 // How a clot builds up in the heart over time, then breaks off (embolises).
 // Two sites: the left atrial appendage in atrial fibrillation, and the LV apex after an anterior MI.
 // Drawn shapes on top of the real heart; the timings are typical, not exact.
-import {THREE, S, get} from './core.js?v=642';
-import {findLAA} from './extras.js?v=642';
+import {smooth} from '../lump.js?v=1';
+import {THREE, S, get} from './core.js?v=674';
+import {findLAA} from './extras.js?v=674';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), L = k => V(...S.lmk[k]);
 let G = null, site = 'laa', f = 0, clot, ghost, smoke, emb, embGlow, path = null, embT = -1, built = false;
@@ -21,13 +22,13 @@ export const SITES = {
     [1, 'A fragment breaks off and is carried out through the aortic valve to the brain, kidneys, spleen or legs. LV thrombus is treated with anticoagulation for about 3 months, then re-imaged.']]},
 };
 function blob(r, seed) {
-  const g = new THREE.IcosahedronGeometry(r, 4), p = g.attributes.position, col = [];
+  const g = new THREE.IcosahedronGeometry(r, 14), p = g.attributes.position, col = [];
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
     const n = 1 + 0.16 * Math.sin(x * 7 + seed) * Math.cos(y * 6 - seed) + 0.08 * Math.sin(z * 13 + seed * 2);
     p.setXYZ(i, x * n, y * n * 1.25, z * n);
     const band = 0.5 + 0.5 * Math.sin(y * 9 + Math.sin(x * 4) * 1.2);                     // lines of Zahn
     const c = new THREE.Color().setRGB(0.32 + 0.28 * band, 0.05 + 0.13 * band, 0.06 + 0.1 * band); col.push(c.r, c.g, c.b); }
-  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); return g;
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); smooth(g); return g;
 }
 export function build() {
   if (built) return; built = true;

@@ -174,7 +174,7 @@
 
 ## septic-plt | Fever and shock during a platelet transfusion
 @ blood: septic_plt
-- Contaminated platelets | Rigors, a rise of 2 °C or more, and shock during or within hours; platelets are stored warm.
+- Contaminated platelets | Rigors, a rise of 3.6 °F (2 °C) or more, and shock during or within hours; platelets are stored warm.
 - !Acute hemolytic reaction | Red cells, wrong patient or type, flank pain, dark urine, positive Coombs test.
 - Febrile non-hemolytic reaction | Fever and chills, blood pressure steady, a diagnosis made after ruling out the others.
 - !Anaphylaxis | Hives, wheeze, no fever, within minutes.

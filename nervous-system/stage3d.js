@@ -1,14 +1,14 @@
 // The case on the real body. For every case it builds the actual problem (disc, clot, tumor, swollen nerve, dying tract ...) at the
 // real place, lights up the nerves and muscles that suffer, adds a magnified view (stagemag.js) and acts out each step of the player.
 // stagecases.js says which builders (OB) a case uses. L = how far the disease has gone, T = how far treatment has gone, D = L * (1 - T).
-import * as C from './core.js?v=680';
-import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=680';
-import {MAG} from './stagemag.js?v=680';
-import {STAGE, ACT} from './stagecases.js?v=680';
-import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=680';
-import {OV} from './stageact.js?v=680';
-import {MUSC, CRANIAL} from './data.js?v=680';
-import {keyItems, nerveWord} from './stagekey.js?v=680';
+import * as C from './core.js?v=682';
+import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=682';
+import {MAG} from './stagemag.js?v=682';
+import {STAGE, ACT} from './stagecases.js?v=682';
+import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=682';
+import {OV} from './stageact.js?v=682';
+import {MUSC, CRANIAL} from './data.js?v=682';
+import {keyItems, nerveWord} from './stagekey.js?v=682';
 const {THREE, S} = C;
 let APP = null, H = {}, ST = null, VES = null, hold = false;
 const $ = s => document.querySelector(s);

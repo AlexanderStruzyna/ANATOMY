@@ -2,14 +2,15 @@
 // organs (repro.bin), draws the small vessels, nerves and ligaments as tubes (lines.js), and builds the pregnant uterus,
 // placenta, cord and fetus for any gestational week. Cases add overlays: masses, cysts, blood, twisted cords,
 // swelling and colour changes.
+import {smooth} from '../lump.js?v=1';
 import * as THREE from './three.module.min.js';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=661';
-import {LINES, NODES} from './lines.js?v=661';
+import {OrbitControls} from './OrbitControls.js?v=674';
+import {LINES, NODES} from './lines.js?v=674';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
@@ -133,7 +134,7 @@ function ownMat(c) { const m = mkMat(c); return m; }   // per-mesh copy (for tin
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true, stencil:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=661').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=674').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -182,7 +183,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=661')).unpackMesh('repro.mpk?v=3', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=674')).unpackMesh('repro.mpk?v=3', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('repro.bin?v=4'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -458,9 +459,9 @@ export function clearOverlays() {
   applyLayers();
 }
 function blob(c, r, cls, seed = 1, bump = 0.12) {
-  const g = new THREE.IcosahedronGeometry(1, 4); const p = g.attributes.position;
+  const g = new THREE.IcosahedronGeometry(1, 14); const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); const n = 1 + bump * (Math.sin(x * 5.1 + seed) * Math.sin(y * 4.3 + seed * 2) + 0.5 * Math.sin(z * 7.7 + seed * 3)); p.setXYZ(i, x * r[0] * n, y * r[1] * n, z * r[2] * n); }
-  g.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(p.count), 1)); g.computeVertexNormals();
+  g.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(p.count), 1)); smooth(g);
   const m = new THREE.Mesh(g, ownMat(cls)); m.position.copy(V3(c)); return m;
 }
 export function partCentre(id) { const p = S.byId[id]; if (!p) return new THREE.Vector3(); const b = p.geo.boundingBox; return b.getCenter(new THREE.Vector3()).add(p.mesh.position); }

@@ -73,7 +73,7 @@ export const MORE5 = [
     tx:{steps:[['duplex'], ['lmwh', 'heparin']], harm:{tpa:'Thrombolysis has no role and high bleeding risk.', ivcf:'A filter does not treat the clotting tendency and clots on itself.'}}},
 
   {id:'pwidfem', g:'Limb arteries', n:'Swollen pulsatile groin after injecting: infected pseudoaneurysm', sum:'Painful, red, pulsating groin lump in a person who injects drugs.',
-    story:'34-year-old woman (florist) who injects heroin into the right groin. Five days of a painful, hot, red swelling that is now pulsating; small spots of fresh bleeding from the skin. Fever 38.6 °C.',
+    story:'34-year-old woman (florist) who injects heroin into the right groin. Five days of a painful, hot, red swelling that is now pulsating; small spots of fresh bleeding from the skin. Fever 101.5 °F (38.6 °C).',
     v:v({hr:118, sbp:108, dbp:62, t:38.6, rr:22, lac:2.4}), g2:{hr:90, sbp:118, dbp:70, t:37.4},
     les:[{t:'aneur', v:'cfa_R', u:0.7, len:1.5, s:3}, {t:'bleed', v:'cfa_R', u:0.7, off:[0, 0, 1.6], size:[2, 2, 1.5]}],
     skin:{red:[-9, 82, 14, 6]},

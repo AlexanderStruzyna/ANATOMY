@@ -257,28 +257,30 @@
     G.bar(930, 380, 32, 170, f, '#5fe08a', 'Effect');
     if (G.lab) { G.label(X + Math.cos(-2.27) * RX, Y + Math.sin(-2.27) * RY, 'Receptor / target', 110, 210, {}); G.title(p.title || (p.drug || 'The drug') + ' reaches its target'); if (p.sub) G.text(500, 580, p.sub, {fs: 15, col: '#b9c8d4'}); }
   };
-  // baroreflex and chemoreflex: sensors, brainstem, sympathetic outflow (shared by heart and lung)
+  // baroreflex and chemoreflex: the sensor on the carotid artery, the brainstem, and the nerves out to heart, vessels, kidney and lungs (shared by every simulator)
   A.reflex = (G, p) => {
-    G.bg('#121822', '#05080c');
-    const f = G.k(.5, 5);
-    const N = {brain: [500, 130], sens: [230, 200], heart: [500, 330], ves: [790, 300], kid: [790, 410], lung: [220, 350]};
-    if (!G.art('brain', N.brain[0] + 8, N.brain[1] - 14, 172)) G.cell(...N.brain, 90, 50, {fill: '#c89aa8', edge: '#7a4a5a', nuc: false}); G.text(N.brain[0] - 100, N.brain[1] + 34, 'Brainstem', {fs: 16, al: 'right', w: 700});
-    if (!G.art('heart', N.heart[0], N.heart[1], 122 + 6 * Math.sin(G.turn('hb', (p.hr || 90) / 60) * TAU))) G.cell(...N.heart, 62, 50, {fill: '#b04040', edge: '#5a1418', nuc: false});
-    G.tube(700, 880, N.ves[1], 22 - (p.vaso ? 10 * f : 0), {wall: '#a04050', lum: '#40101a', wt: 6});
-    if (!G.art('kidney', N.kid[0], N.kid[1] - 4, 58)) G.cell(...N.kid, 42, 28, {fill: '#9a4a40', edge: '#5a2420', nuc: false});
-    if (!G.art('lungs', N.lung[0], N.lung[1], 150 + (p.breath ? 12 * Math.sin(G.t * TAU * 26 / 60) * f : 0))) G.cell(...N.lung, 70, 52, {fill: '#d8a0a8', edge: '#8a4a5a', nuc: false});
-    G.dot(...N.sens, 14, '#5fd0ff', 12);
-    const sig = (a, b, col, n, sp) => G.flow(n, a[0] + b[1], u => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u], sp, (x, y) => G.dot(x, y, 5, col, 8));
-    sig(N.sens, N.brain, '#5fd0ff', 5, .5);
-    if (f > .2) { sig(N.brain, N.heart, '#ff7a3a', 6, .6); sig(N.brain, N.ves, '#ff7a3a', 6, .6); if (p.kidney !== false) sig(N.brain, N.kid, '#ff7a3a', 4, .5); if (p.breath) sig(N.brain, N.lung, '#ffe066', 6, .7); }
+    G.bg('#1a1416', '#070506'); const c = G.ctx, f = G.k(.5, 5), hr = p.hr || 90, slow = hr < 60, kid = p.kidney !== false, B = [512, 222];
+    // nerves: a pale sheath around a yellow bundle, with the signal running along it
+    const at = (P, u) => { const [a, b, d, e] = P, v = 1 - u; return [0, 1].map(i => v * v * v * a[i] + 3 * v * v * u * b[i] + 3 * v * u * u * d[i] + u * u * u * e[i]); };
+    const nerve = (P, w = 11) => { for (const [q, z] of [['#3a2a12', w + 5], ['#efe0a8', w], ['#b99a4a', w * .5], ['#fff6d0', w * .16]]) { c.strokeStyle = q; c.lineWidth = z; c.lineCap = 'round'; c.beginPath(); c.moveTo(...P[0]); c.bezierCurveTo(...P[1], ...P[2], ...P[3]); c.stroke(); } };
+    const sig = (P, col, n, sp, a = 1) => G.flow(n, P[3][0] + P[3][1], u => at(P, u), sp, (x, y) => { G.glow(x, y, 20, col, .75 * a); G.dot(x, y, 5.5, '#ffffff', 0, a); });
+    const S = [236, 128], nS = [[S[0] + 14, S[1] + 6], [310, 190], [420, 250], B], nH = [B, [520, 270], [492, 290], [498, 330]], nV = [B, [600, 262], [660, 210], [742, 206]], nK = [B, [600, 330], [690, 400], [812, 448]], nL = [B, [450, 300], [330, 290], [230, 340]];
+    // carotid artery with its fork: the sensors sit in the wall there
+    G.pipe([[70, 320], [120, 270], [180, 200], [222, 150]], 27, '#c4505a', '#4a0e16'); G.pipe([[212, 162], [236, 118], [220, 60], [226, -20]], 19, '#c4505a', '#4a0e16'); G.pipe([[212, 162], [262, 126], [300, 70], [306, -20]], 15, '#c4505a', '#4a0e16');
+    G.flow(15, 4, u => u < .55 ? at([[70, 320], [120, 270], [180, 200], [220, 154]], u / .55) : at([[220, 154], [236, 118], [222, 60], [226, -20]], (u - .55) / .45), .12 + hr / 900, (x, y, i) => G.rbc(x, y, 8.5, i + G.t, '#d83038'));
+    nerve(nS); nerve(nH); nerve(nV); if (kid) nerve(nK, 9); if (p.breath) nerve(nL, 9);
+    for (let i = 0; i < 9; i++) { const a = -1.2 + i * .34; c.strokeStyle = '#ffe9a0'; c.lineWidth = 3; c.beginPath(); c.moveTo(S[0] + 14, S[1] + 6); c.quadraticCurveTo(S[0], S[1] - 4 + i * 3, S[0] - 34 * Math.cos(a) * .8, S[1] + 34 * Math.sin(a)); c.stroke(); } G.glow(S[0], S[1], 46 + 8 * G.pulse(1), '#5fd0ff', .8);
+    if (!G.art('brain', 500, 116, 262)) G.cell(500, 116, 130, 90, {fill: '#d89aa8', edge: '#7a4a5a', nuc: false}); G.glow(B[0], B[1] - 14, 40, '#ffb060', .55 * f);
+    sig(nS, '#5fd0ff', 5, .5); const out = p.vagal ? .25 : 1; if (f > .2) { sig(nH, slow ? '#7ab8ff' : '#ff8a3a', 4, .7); sig(nV, '#ff8a3a', p.vagal ? 1 : 5, .55, out); if (kid) sig(nK, '#ff8a3a', 4, .45); if (p.breath) sig(nL, '#ffe066', 5, .6); }
+    const bt = G.turn('hb', hr / 60) % 1, sys = Math.exp(-Math.pow((bt - .18) / .1, 2)); if (!G.art('heart', 500, 442, 196 - 12 * sys)) G.cell(500, 440, 90, 100, {fill: '#b04040', edge: '#5a1418', nuc: false});
+    const br = p.breath ? .5 + .5 * Math.sin(G.turn('br', .45) * TAU) : .5 + .5 * Math.sin(G.turn('br', .24) * TAU); if (!G.art('lungs', 168, 446, 222 + (p.breath ? 24 : 9) * br * f)) G.cell(168, 446, 100, 90, {fill: '#d8a0a8', edge: '#8a4a5a', nuc: false});
+    G.artery(824, 176, 88, p.vaso ? .85 * f : p.vagal ? 0 : .28, {n: 22}); if (kid && !G.art('kidney', 868, 476, 112)) G.cell(868, 476, 60, 90, {fill: '#9a4a40', edge: '#5a2420', nuc: false});
+    if (G.rows) G.rows.push(...(p.lines || []).map(l => [l, '#ffd7a8']));
     if (G.lab) {
-      G.text(N.sens[0], N.sens[1] - 28, p.sensor || 'Carotid sensors', {fs: 14, col: '#9fe0ff'});
-      G.text(N.heart[0], N.heart[1] + 92, 'Heart: faster, stronger', {fs: 14, col: '#ffb0a0'});
-      G.text(N.ves[0], N.ves[1] - 38, p.vaso ? 'Arterioles squeeze' : 'Arterioles', {fs: 14, col: '#ffb0a0'});
-      if (p.kidney !== false) G.text(N.kid[0], N.kid[1] + 44, 'Kidney keeps salt and water', {fs: 13, col: '#ffb0a0'});
-      if (p.breath) G.text(N.lung[0], N.lung[1] + 92, 'Breathe faster and deeper', {fs: 14, col: '#ffe9a0'});
-      const L = p.lines || []; if (L.length) { G.ctx.save(); G.ctx.fillStyle = 'rgba(5,10,14,.86)'; G.ctx.fillRect(30, 468, 940, 18 + L.length * 30); G.ctx.restore(); }
-      L.forEach((l, i) => G.text(500, 490 + i * 30, l, {fs: 15, a: G.k(1.5 + i * .7, 2.2 + i * .7), col: '#ffd7a8'}));
+      G.label(S[0] - 6, S[1], p.sensor || 'Pressure sensors in the carotid', 120, 40, {col: '#9fe0ff'}); G.label(B[0] + 6, B[1] - 12, 'Brainstem', 664, 40, {});
+      G.label(560, 440, slow ? (p.vagal ? 'Heart slows down' : 'Heart cannot speed up') : hr > 95 ? 'Heart: faster, stronger' : 'Heart', 500, 578, {col: '#ffb0a0'});
+      G.label(824, 220, p.vaso ? 'Small arteries squeeze' : p.vagal ? 'Small arteries open wide' : 'Small arteries', 840, 314, {col: '#ffb0a0'});
+      if (kid) G.label(868, 500, 'Kidney keeps salt and water', 838, 578, {col: '#ffb0a0'}); if (p.breath) G.label(150, 440, 'Breathing: faster, deeper', 150, 578, {col: '#ffe9a0'});
       G.title(p.title || 'The body defends oxygen delivery and blood pressure');
     }
   };
@@ -314,7 +316,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #cwpan.nopic .cww{display:none}#cwpan.nopic .nar{max-height:30vh;max-height:30dvh}html.winside #cwpan .vm{display:none}html.winside #cwpan.nopic .cww{display:block}
 #cwpan .cww{flex:none;max-height:none;min-height:0}#cwpan button{padding:6px 9px}#cwpan .ctl .lbx{display:none}
 #cwpan .hd .tt{font-size:13.5px}
-#cwpan .ctl{gap:5px;padding:5px 7px}#cwpan .ctl .w{display:none}#cwpan .ctl .bk,#cwpan .ctl .fw,#cwpan .ctl .rp{min-width:38px}#cwpan .ctl .dots{min-width:48px}
+#cwpan .ctl{gap:5px;padding:5px 7px}#cwpan .ctl .w{display:none}#cwpan .ctl .bk,#cwpan .ctl .fw,#cwpan .ctl .rp{min-width:38px}#cwpan .ctl .dots{min-width:48px}#cwpan .ctl .m3b{order:8;flex:1 1 100%}
 #cwpan .ctl .alhost:empty{display:none}#cwpan .ctl .alhost{order:9;flex:1 1 100%}#cwpan .nar{min-height:96px}}
 .cwunpin{position:absolute;left:6px;top:70px;z-index:60;background:rgba(10,15,21,.86);color:#e6eef4;border:1px solid #3a5566;border-radius:8px;padding:5px 9px;font:13px system-ui,sans-serif}
 #cwpan .nar .cap:empty{display:none}#cwpan .nar .cap .ch{font-weight:600;color:#fff;margin:0 0 5px}#cwpan .nar .cap .cr{display:flex;flex-direction:column;gap:2px;font-weight:600;background:rgba(5,10,14,.7);border-left:3px solid #3a5566;border-radius:4px;padding:6px 9px;margin:0 0 8px}

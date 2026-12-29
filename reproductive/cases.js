@@ -6,11 +6,11 @@ const v = o => ({hr:80, sbp:118, dbp:72, spo2:98, rr:16, t:37.0, ...o});
 const POUCH = [0, 81.0, 5.9], R_TUBE = [-4.4, 87.3, 9.3], L_TUBE = [4.4, 87.3, 9.3], R_OV = [-4.35, 85.4, 7.5], L_OV = [4.35, 85.4, 7.5];
 const blood = (r = [2.2, 1.6, 1.4], at = POUCH) => ({t:'blood', at, r, n:'Blood in the pelvis (hemoperitoneum)'});
 const vagBleed = (rate = 1, n = 'Vaginal bleeding') => ({t:'stream', at:[0, 72.6, 11.4], dir:[0, -1, 0.35], len:7, rate, n});
-import {MORE} from './cases2.js?v=661';
-import {MORE3} from './cases3.js?v=661';
-import {MORE4} from './cases4.js?v=661';
-import {MORE5} from './cases5.js?v=661';
-import {MORE6} from './cases6.js?v=661';
+import {MORE} from './cases2.js?v=676';
+import {MORE3} from './cases3.js?v=676';
+import {MORE4} from './cases4.js?v=674';
+import {MORE5} from './cases5.js?v=676';
+import {MORE6} from './cases6.js?v=674';
 export const GROUPS = ['Obstetric emergencies', 'Pregnancy and labor', 'Early pregnancy', 'Gynecology', 'Infections', 'Breast', 'Male and urology', 'Hormones and fertility', 'Development and sex differences', 'Transgender and gender-diverse health'];
 export const CASES = [
   // ======================= obstetric emergencies =======================
@@ -166,10 +166,10 @@ export const CASES = [
     pearl:'Check reflexes, breathing rate and urine output every hour on magnesium.',
     tx:{steps:[['abc'], ['calcium'], ['oxygen'], ['foley'], ['labsPE']], harm:{mag:'More magnesium could stop her breathing.', wait:'Respiratory arrest is close.'}}},
   {id:'chorio', g:'Pregnancy and labor', sex:'F', n:'Intra-amniotic infection (chorioamnionitis)', sum:'Fever, fetal tachycardia and tender uterus after long rupture.',
-    story:'22-year-old at 39 weeks with membranes ruptured for 26 hours, in labor. Temperature 39.1 °C, maternal pulse 118, fetal heart baseline 175, uterine tenderness and foul-smelling fluid.',
+    story:'22-year-old at 39 weeks with membranes ruptured for 26 hours, in labor. Temperature 102.4 °F (39.1 °C), maternal pulse 118, fetal heart baseline 175, uterine tenderness and foul-smelling fluid.',
     v:v({hr:118, sbp:112, dbp:68, t:39.1, rr:20}), g2:{hr:90, t:37.3}, fhr:'tachy',
     preg:{week:39, plac:'fundal', labor:1, dil:5, eff:80, station:-1}, ov:[{t:'tint', ids:['gravid'], col:0xc8a030, a:0.35, pulse:1}], hl:['gravid'], view:'belly',
-    find:['Maternal fever ≥ 39 °C (or 38–38.9 twice 30 min apart) plus fetal tachycardia, maternal WBC > 15,000, purulent fluid or uterine tenderness'],
+    find:['Maternal fever ≥ 102.2 °F (39 °C), or 100.4 to 102 °F (38 to 38.9 °C) twice 30 min apart, plus fetal tachycardia, maternal WBC > 15,000, purulent fluid or uterine tenderness'],
     dx:['Clinical diagnosis; cultures'],
     patho:'Usually ascending polymicrobial infection of the fluid, membranes and placenta after prolonged rupture of membranes, long labor and many vaginal exams. Risks neonatal sepsis, cerebral palsy, maternal atony and PPH.',
     mgmt:['Antibiotics: ampicillin + gentamicin (add anaerobic cover after cesarean)', 'Antipyretic (acetaminophen)', 'Deliver: infection is not by itself an indication for cesarean', 'Inform the neonatal team; watch for PPH'],
@@ -289,7 +289,7 @@ export const CASES = [
     pearl:'Same picture as ectopic: the pregnancy test separates them.',
     tx:{steps:[['hcg'], ['tvus'], ['labsOB'], ['analgesia']], harm:{vte:'More anticoagulation worsens the bleeding.'}}},
   {id:'pid', g:'Infections', sex:'F', n:'Pelvic inflammatory disease', sum:'Lower abdominal pain, cervical motion tenderness and discharge.',
-    story:'20-year-old with 5 days of bilateral lower abdominal pain, fever 38.4 °C, purulent cervical discharge, new partner. Cervical motion, uterine and adnexal tenderness. hCG negative.',
+    story:'20-year-old with 5 days of bilateral lower abdominal pain, fever 101.1 °F (38.4 °C), purulent cervical discharge, new partner. Cervical motion, uterine and adnexal tenderness. hCG negative.',
     v:v({hr:100, t:38.4}), g2:{hr:80, t:37.0},
     ov:[{t:'tint', ids:['tube_L', 'tube_R', 'endometrium'], col:0xe85030, a:0.55, pulse:1}, {t:'tint', ids:['cervix'], col:0xe8d060, a:0.35}], hl:['tube_L', 'tube_R'], view:'pelvis',
     find:['Minimum criteria (treat if any of): cervical motion, uterine or adnexal tenderness, in a sexually active young woman with pelvic pain and no other cause', 'Supporting: fever, mucopurulent discharge, WBCs on wet mount, raised CRP/ESR, positive NAAT'],
@@ -299,7 +299,7 @@ export const CASES = [
     pearl:'The threshold to treat is low: missed PID costs fertility.',
     tx:{steps:[['hcg'], ['naat'], ['tvus'], ['abxPID']], harm:{wait:'Untreated PID scars the tubes.'}}},
   {id:'toa', g:'Infections', sex:'F', n:'Tubo-ovarian abscess', sum:'PID with a 7 cm complex adnexal mass and sepsis.',
-    story:'29-year-old with a week of pelvic pain, fever 39.3, rigors; IUD in place. Left adnexal tender mass. CT: 7 cm multiloculated left tubo-ovarian abscess.',
+    story:'29-year-old with a week of pelvic pain, fever 102.7 °F (39.3 °C), rigors; IUD in place. Left adnexal tender mass. CT: 7 cm multiloculated left tubo-ovarian abscess.',
     v:v({hr:122, sbp:96, dbp:56, t:39.3, rr:24}), g2:{hr:90, sbp:114, dbp:70, t:37.4},
     ov:[{t:'mass', at:[4.6, 85.8, 8.0], r:[2.2, 1.9, 1.8], col:0xc8b050, n:'Left tubo-ovarian abscess'}, {t:'tint', ids:['tube_L', 'ovary_L'], col:0xe85030, a:0.6, pulse:1}], hl:['ovary_L', 'tube_L'], view:'pelvis',
     find:['Fever, pelvic mass, raised WBC/CRP', 'Rupture causes generalized peritonitis and septic shock (surgical emergency)'],
@@ -406,7 +406,7 @@ export const CASES = [
     tx:{steps:[['naat'], ['penicillin']], harm:{}}},
   // ======================= breast =======================
   {id:'mastitis', g:'Breast', sex:'F', n:'Lactational mastitis and abscess', sum:'Red, hot, wedge-shaped area with fever 3 weeks postpartum.',
-    story:'29-year-old breastfeeding, 3 weeks postpartum, cracked left nipple. Fever 38.9, chills, a red, hot, tender wedge in the upper outer left breast with a 3 cm fluctuant area.',
+    story:'29-year-old breastfeeding, 3 weeks postpartum, cracked left nipple. Fever 102 °F (38.9 °C), chills, a red, hot, tender wedge in the upper outer left breast with a 3 cm fluctuant area.',
     v:v({t:38.9, hr:108}), g2:{t:37.0, hr:80},
     ov:[{t:'tint', ids:['breast_L'], col:0xe83030, a:0.45, pulse:1}, {t:'mass', at:[13.0, 125.5, 21.0], r:[1.5, 1.4, 1.2], col:0xe8c070, n:'Breast abscess'}], hl:['breast_L'], view:'breast',
     find:['Focal tender red wedge, fever, malaise; fluctuant mass = abscess'],
@@ -436,7 +436,7 @@ export const CASES = [
     pearl:'Salvage ~90% within 6 hours, ~50% at 12 hours, ~10% after 24 hours: time is testis.',
     tx:{steps:[['analgesia'], ['manualDet', 'doppScr'], ['explore']], harm:{wait:'Delay loses the testis.', abxGC:'Treating as epididymitis without excluding torsion is the classic error.', ice:'Supportive care delays surgery.'}}},
   {id:'epididymitis', g:'Male and urology', sex:'M', n:'Acute epididymitis', sum:'Gradual scrotal pain, dysuria and a tender epididymis.',
-    story:'24-year-old with 3 days of gradually worsening right scrotal pain, dysuria and urethral discharge. Tender swollen epididymis, testis normal position, cremasteric reflex present. Fever 38.1.',
+    story:'24-year-old with 3 days of gradually worsening right scrotal pain, dysuria and urethral discharge. Tender swollen epididymis, testis normal position, cremasteric reflex present. Fever 100.6 °F (38.1 °C).',
     v:v({t:38.1, hr:96}), g2:{t:37.0, hr:76},
     ov:[{t:'tint', ids:['FMA18256'], col:0xe83020, a:0.6, pulse:1}, {t:'xf', ids:['FMA18256'], s:[1.5, 1.3, 1.5]}], hl:['FMA18256'], view:'scrotum',
     find:['Gradual onset, dysuria, discharge, fever; tender posterior epididymis; Prehn sign may be positive; cremasteric reflex present'],
@@ -494,7 +494,7 @@ export const CASES = [
     pearl:'Do not check PSA during retention or catheterization: it is falsely raised.',
     tx:{steps:[['bladderscan'], ['foley'], ['ua'], ['tamsulosin'], ['finasteride']], harm:{psa:'Falsely high now: defer.', wait:'Retention damages the bladder and kidneys.'}}},
   {id:'prostatitis', g:'Male and urology', sex:'M', n:'Acute bacterial prostatitis', sum:'Fever, perineal pain and a tender boggy prostate.',
-    story:'45-year-old with fever 39.2, chills, dysuria, frequency and perineal pain. DRE: exquisitely tender, warm, boggy prostate.',
+    story:'45-year-old with fever 102.6 °F (39.2 °C), chills, dysuria, frequency and perineal pain. DRE: exquisitely tender, warm, boggy prostate.',
     v:v({t:39.2, hr:112, sbp:110, dbp:66}), g2:{t:37.0, hr:80, sbp:124, dbp:76},
     ov:[{t:'tint', ids:['FMA9600'], col:0xe83020, a:0.6, pulse:1}, {t:'xf', ids:['FMA9600'], s:[1.25, 1.2, 1.25]}], hl:['FMA9600'], view:'side',
     find:['Fever, perineal or rectal pain, urinary symptoms, tender boggy prostate'],

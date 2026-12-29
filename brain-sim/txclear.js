@@ -25,15 +25,15 @@ const T=t=>safe(()=>fmtT(t),String(t));
 {const _tm=trMetrics;trMetrics=function(){const S=SC;if(!S||S.kind!=='emerg'||typeof emState!=='function')return _tm.apply(this,arguments);
  const o=safe(()=>emState(S.t),null);if(!o)return _tm.apply(this,arguments);const P=x=>Math.round(clamp(x,0,1)*100)+'%';const a=[];
  switch(S.type){
-  case'se':a.push(o.sz?'seizure ongoing':'seizure stopped','GCS '+o.gcs,'temp '+o.temp.toFixed(1)+' °C','lactate '+o.lact.toFixed(1),'neuron injury '+P(o.inj));break;
-  case'bmen':a.push('meningeal inflammation '+P(o.inf),'brain edema '+P(o.ede),'ICP '+Math.round(o.icp)+' mmHg','GCS '+o.gcs,'temp '+o.temp.toFixed(1)+' °C');break;
+  case'se':a.push(o.sz?'seizure ongoing':'seizure stopped','GCS '+o.gcs,'temp '+(o.temp*1.8+32).toFixed(1)+' °F','lactate '+o.lact.toFixed(1),'neuron injury '+P(o.inj));break;
+  case'bmen':a.push('meningeal inflammation '+P(o.inf),'brain edema '+P(o.ede),'ICP '+Math.round(o.icp)+' mmHg','GCS '+o.gcs,'temp '+(o.temp*1.8+32).toFixed(1)+' °F');break;
   case'hsv':a.push('temporal lobe inflammation '+P(o.inf),'permanent injury '+P(o.inj),'ICP '+Math.round(o.icp)+' mmHg','GCS '+o.gcs);break;
   case'hyd':a.push('ventricle size ×'+o.vent.toFixed(2),'ICP '+Math.round(o.icp)+' mmHg','GCS '+o.gcs,'HR '+o.hr);break;
   case'pres':a.push('SBP '+o.sbp,'posterior edema '+P(o.ede),'GCS '+o.gcs);break;
   case'ods':a.push('sodium '+o.na,'pontine damage '+P(o.pons),'GCS '+o.gcs);break;
   case'bd':a.push('ICP '+Math.round(o.icp)+' mmHg','MAP '+o.map,'CPP '+Math.round(o.cpp),'urine '+o.uo+' mL/h');break;
   /* the fluid you see on the 3D brain (bleedsize.js) */
-  case'sde':{const n=CASES6.X.sde.fluid(o,S.t);a.push('pus '+Math.round(n.th*10)+' mm','midline shift '+Math.round(n.shift*10)+' mm','ICP '+Math.round(o.icp)+' mmHg','GCS '+o.gcs,'temp '+o.temp.toFixed(1)+' °C');break}
+  case'sde':{const n=CASES6.X.sde.fluid(o,S.t);a.push('pus '+Math.round(n.th*10)+' mm','midline shift '+Math.round(n.shift*10)+' mm','ICP '+Math.round(o.icp)+' mmHg','GCS '+o.gcs,'temp '+(o.temp*1.8+32).toFixed(1)+' °F');break}
   case'hyg':{const n=CASES6.X.hyg.fluid(o,S.t);a.push('subdural fluid '+Math.round(n.th*10)+' mm','midline shift '+Math.round(n.shift*10)+' mm','headache '+Math.round(5*o.sev)+' out of 10');break}
   case'sih':{const n=CASES6.X.sih.fluid(o,S.t);a.push('subdural fluid '+Math.round(n.th*10)+' mm','headache on standing '+Math.round(9*o.sev)+' out of 10');break}
   default:return _tm.apply(this,arguments)}

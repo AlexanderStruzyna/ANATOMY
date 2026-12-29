@@ -4,7 +4,7 @@
 // The versions of cutlib.js and cutlib2.js must be the ones whole/cutaway.js asks for (tools/institution/build.mjs --check), because its list of
 // scenes for each simulator is extended here: this page may open them all.
 import { CUT } from '../whole/cutlib.js?v=384';
-import { CUT2, MAP2 } from '../whole/cutlib2.js?v=384';
+import { CUT2, MAP2 } from '../whole/cutlib2.js?v=676';
 MAP2.institution = Object.fromEntries(Object.keys({ ...CUT, ...CUT2 }).map(k => [k, k]));
 const V = '?v=669', got = {}, $ = s => document.querySelector(s);
 const script = (src, attrs = {}) => got[src] ||= new Promise((ok, no) => { const s = Object.assign(document.createElement('script'), { src, onload: ok, onerror: () => { delete got[src]; s.remove(); no(Error('did not load: ' + src)); } }); for (const [k, v] of Object.entries(attrs)) s.setAttribute(k, v); document.head.append(s); });
@@ -40,8 +40,8 @@ let turn = 0, open = '', busy = Promise.resolve();
 const shut = () => { window.CellView?.close(); for (const id of ['popCut', 'popK']) document.getElementById(id)?.classList.remove('on'); open = ''; };
 async function load(ref, file) {
   const [, kind, key] = /^([ck]):(.+)$/.exec(ref) || [];
-  if (kind === 'c') { await script('../whole/cutaway.js?v=546', { type: 'module', 'data-sim': 'institution', 'data-three': '../surgery/' }); engine.c ||= window.__cutst; shut(); await window.__cut.open(key); aim(engine.c().spec); }
-  else if (kind === 'k') { const K = await import('../renal/cutaway.js?v=660'); engine.k ||= window.__cutst; shut(); K.openCut(key, kidneyBox); aim(engine.k().spec); }
+  if (kind === 'c') { await script('../whole/cutaway.js?v=676', { type: 'module', 'data-sim': 'institution', 'data-three': '../surgery/' }); engine.c ||= window.__cutst; shut(); await window.__cut.open(key); aim(engine.c().spec); }
+  else if (kind === 'k') { const K = await import('../renal/cutaway.js?v=674'); engine.k ||= window.__cutst; shut(); K.openCut(key, kidneyBox); aim(engine.k().spec); }
   else {
     const sim = ref.split('/')[0];
     window.CellScenes ||= []; await script(`../${file || sim + '/cellscn.js'}${V}`);

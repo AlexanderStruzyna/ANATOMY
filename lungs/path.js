@@ -1,6 +1,7 @@
 // Disease and device visuals. A visual state (VS) holds targets; every frame the shader uniforms ease toward them,
 // so collapse, re-expansion, fluid draining, clots dissolving and tubes moving are all animated.
-import {THREE, U, S, addPart} from './core.js?v=646';
+import {smooth} from '../lump.js?v=1';
+import {THREE, U, S, addPart} from './core.js?v=675';
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const LOBES = ['Right upper lobe', 'Right middle lobe', 'Right lower lobe', 'Left upper lobe', 'Left lower lobe'];
@@ -171,9 +172,9 @@ export function buildDevices() {
   for (const [k, i] of [['RUL', 0], ['RML', 1], ['LUL', 3], ['LLL', 4]]) spots[k] = [L.hil[i].clone().lerp(L.lobeC[i], 0.22), 0.5, [1.5, 0.8, 0.8]];
   spots.RV = [new THREE.Vector3(0.6, -3.2, 4.6), 0.7, [1.8, 1.0, 1.0]];
   for (const [k, [p, r, sc]] of Object.entries(spots)) {
-    const g = group('clot-' + k); const geo = new THREE.IcosahedronGeometry(r, 3); const ps = geo.attributes.position;
+    const g = group('clot-' + k); const geo = new THREE.IcosahedronGeometry(r, 14); const ps = geo.attributes.position;
     for (let i = 0; i < ps.count; i++) { const v = new THREE.Vector3(ps.getX(i), ps.getY(i), ps.getZ(i)); v.multiplyScalar(1 + 0.18 * Math.sin(v.x * 5) * Math.cos(v.y * 4 + v.z * 3)); ps.setXYZ(i, v.x * sc[0] / 1.6, v.y * sc[1], v.z * sc[2]); }
-    geo.computeVertexNormals(); const m = new THREE.Mesh(geo, clotMat); m.position.copy(p); m.userData = {name:'Pulmonary embolus (clot)', cat:'dev'}; g.add(m); g.userData.at = p;
+    smooth(geo); const m = new THREE.Mesh(geo, clotMat); m.position.copy(p); m.userData = {name:'Pulmonary embolus (clot)', cat:'dev'}; g.add(m); g.userData.at = p;
   }
   for (const [k, sides] of [['sR', [0, 1, 2]], ['sL', [3, 4]]]) {
     const g = group('clot-' + k);

@@ -1,29 +1,29 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=642';
-import * as LES from './lesion3d.js?v=642';
-import * as __C from './core.js?v=642'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=642';
-import {RX, DX} from './explain.js?v=642';
-import {SCEN, GROUPS} from './scen.js?v=642';
-import {PT} from './patients.js?v=642';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=674';
+import * as LES from './lesion3d.js?v=674';
+import * as __C from './core.js?v=674'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=674';
+import {RX, DX} from './explain.js?v=674';
+import {SCEN, GROUPS} from './scen.js?v=676';
+import {PT} from './patients.js?v=676';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm, PT[id]]) : ''; };
-import * as EX from './extras.js?v=642';
-import * as DV2 from './devices2.js?v=642';
-import {addOutline, outlineFrame} from './devoutline.js?v=642';
-import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=642';
-import * as FLOW from './flow.js?v=642';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=642';
-import {IMG} from './images.js?v=642';
-import {STUDY} from './study.js?v=642';
-import * as L3 from './leads3d.js?v=642';
-import {PEARL, together} from './pearls.js?v=642';
-import {LEADDIR, leadOf} from './rhythm.js?v=642';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=642';
-import * as CL from './clot.js?v=642';
-import * as HS from './sounds.js?v=642';
-import * as DRP from './drips.js?v=642';
+import * as EX from './extras.js?v=674';
+import * as DV2 from './devices2.js?v=674';
+import {addOutline, outlineFrame} from './devoutline.js?v=674';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=674';
+import * as FLOW from './flow.js?v=674';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=674';
+import {IMG} from './images.js?v=674';
+import {STUDY} from './study.js?v=676';
+import * as L3 from './leads3d.js?v=674';
+import {PEARL, together} from './pearls.js?v=676';
+import {LEADDIR, leadOf} from './rhythm.js?v=674';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=676';
+import * as CL from './clot.js?v=674';
+import * as HS from './sounds.js?v=674';
+import * as DRP from './drips.js?v=674';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -93,7 +93,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=642').then(m => m.on('error', showErr));
+import('./core.js?v=674').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -522,7 +522,7 @@ const ECGPAT = [
   {k:'hyperk', name:'Hyperkalemia', m:{peakedT:true}, what:'Rising potassium: tall, narrow, peaked T waves first, then flattened P waves and a long PR, then a wide QRS, and finally a sine-wave pattern before VF or asystole.', look:['Tall narrow tented T waves', 'Small P waves'], tip:'Calcium gluconate or chloride to protect the heart, then insulin and dextrose, albuterol, and remove potassium (binders, diuretics, dialysis).'},
   {k:'hypok', name:'Hypokalemia', m:{uWave:true}, what:'Low potassium: flattened T waves, ST depression and a U wave after the T (best in V2 and V3). The QT looks long because T and U merge (really a long QU).', look:['U wave after each T', 'Flat T waves'], tip:'Replace potassium and magnesium (low Mg makes K hard to correct). Risk of PVCs, VT and torsades, especially with digoxin.'},
   {k:'dig', name:'Digoxin effect', m:{dig:true}, what:'Scooped ("reverse tick" or Salvador Dali moustache) ST depression, flattened T waves and a short QT. This is the drug effect and does not mean toxicity.', look:['Sagging, scooped ST depression', 'Short QT'], tip:'Toxicity shows as arrhythmias: PVCs, atrial tachycardia with block, bidirectional VT, AV block. Check potassium and renal function.'},
-  {k:'osborn', name:'Hypothermia (Osborn waves)', r:'sbrady', hr:44, m:{jwave:true, longQT:true}, what:'J (Osborn) waves: a positive hump at the end of the QRS, best in the lateral and inferior leads, growing as the temperature falls. Plus bradycardia, long PR, QRS and QT, shivering artifact.', look:['Hump at the J point', 'Slow rate, long intervals'], tip:'Handle gently: VF risk rises below 28°C. Rewarm actively.'},
+  {k:'osborn', name:'Hypothermia (Osborn waves)', r:'sbrady', hr:44, m:{jwave:true, longQT:true}, what:'J (Osborn) waves: a positive hump at the end of the QRS, best in the lateral and inferior leads, growing as the temperature falls. Plus bradycardia, long PR, QRS and QT, shivering artifact.', look:['Hump at the J point', 'Slow rate, long intervals'], tip:'Handle gently: VF risk rises below 82.4 °F (28 °C). Rewarm actively.'},
   {k:'s1q3t3', name:'Right heart strain (PE pattern)', r:'stach', hr:112, m:{s1q3t3:true}, what:'Acute RV pressure load: sinus tachycardia (the commonest finding), S wave in I, Q wave and inverted T in III, T inversion in V1 to V4, and sometimes new RBBB or right axis deviation.', look:['S in lead I', 'Q and inverted T in III', 'T inversion V1 to V4'], tip:'S1Q3T3 is specific but insensitive. A normal ECG does not exclude PE.'},
   {k:'altern', name:'Low voltage and electrical alternans', r:'stach', hr:112, m:{lowVolt:true, alternans:true}, what:'A large pericardial effusion damps the voltage (QRS under 5 mm in limb leads) and the heart swings in the fluid, so QRS height alternates beat to beat.', look:['Small complexes', 'Alternating tall and short QRS'], tip:'Alternans plus tachycardia plus low voltage: think tamponade. Get an echo; pericardiocentesis if unstable.'},
 ];

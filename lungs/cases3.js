@@ -12,7 +12,7 @@ export const MORE3 = [
   pearls:['Post-extubation stridor affects about 1 in 20 ICU extubations; risk factors are female sex, a large tube for the airway, long intubation, traumatic intubation and high cuff pressures.', 'A failed cuff leak test (leak under 110 mL or under 12 to 24% of the tidal volume) predicts stridor: methylprednisolone 20 mg every 4 hours for 12 to 24 hours before extubation halves it.', 'Treat with nebulized epinephrine (1 mg in 5 mL), IV dexamethasone, sitting up, and heliox if available. If it is worsening, re-intubate early with a smaller tube and the difficult airway kit, ready for a surgical airway.']},
 
 {id:'cf-exac', grp:'Infection', t:'Cystic fibrosis exacerbation (young adult)', sum:'22-year-old woman (graduate student) with cystic fibrosis (F508del), FEV1 normally 55%. A week of more sputum, less energy, weight loss and breathlessness.',
-  exam:['T 37.9 °C, RR 28, SpO2 90% on room air, HR 112', 'Coarse crackles over both upper zones, clubbing', 'BMI 17, uses a port for IV antibiotics'],
+  exam:['T 100.2 °F (37.9 °C), RR 28, SpO2 90% on room air, HR 112', 'Coarse crackles over both upper zones, clubbing', 'BMI 17, uses a port for IV antibiotics'],
   cxr:'Hyperinflation with bronchiectasis and mucus plugging, worst in the upper lobes (CF favors the upper lobes, unlike most other bronchiectasis).',
   labs:'Sputum: Pseudomonas aeruginosa (mucoid) and Staphylococcus aureus. FEV1 today 38%. Glucose 250 mg/dL (CF-related diabetes).',
   pat:{sex:'F', ht:163, age:22, wt:48, drive:1.7, temp:37.9, shunt:0.15, secretions:0.6, cough:0.6, R:7, Rexp:10, vq:0.25, wheeze:0.3, HR0:104}, start:{}, vs:{muc:[0.9, 0.5, 0.4, 0.85, 0.4, 0.6, 0.4, 0.6], cons:[0.4, 0, 0.1, 0.4, 0.1], hyp:0.45, posture:'upright'},
@@ -30,7 +30,7 @@ export const MORE3 = [
   pearls:['Hepatic hydrothorax: about 85% are right-sided, through diaphragmatic defects. There may be little visible ascites.', 'Treatment is the ascites treatment: salt restriction, spironolactone plus furosemide, therapeutic thoracentesis for symptoms, then TIPS or liver transplant if it keeps coming back.', 'Avoid chest drains. Tap if febrile: spontaneous bacterial empyema (neutrophils over 250 in pleural fluid) is treated like SBP.']},
 
 {id:'boerhaave', view:'left', grp:'Pleura and chest wall', t:'Vomiting, then chest pain: esophageal rupture (Boerhaave)', sum:'48-year-old man (small business owner) after a night of heavy drinking. Forceful vomiting, then sudden severe chest and upper abdominal pain. Now breathless and feverish 10 hours later.',
-  exam:['T 38.7 °C, RR 30, HR 128, BP 92/56, SpO2 90% on room air', 'Crackling under the skin of the neck (surgical emphysema); crunching sound with each heartbeat (Hamman sign)', 'Dull, quiet left base'],
+  exam:['T 101.7 °F (38.7 °C), RR 30, HR 128, BP 92/56, SpO2 90% on room air', 'Crackling under the skin of the neck (surgical emphysema); crunching sound with each heartbeat (Hamman sign)', 'Dull, quiet left base'],
   cxr:'Left pleural effusion with a small left pneumothorax, air outlining the mediastinum (pneumomediastinum). CT with oral contrast: leak from the lower left esophagus.',
   labs:'Pleural fluid: low pH, high amylase (salivary), food particles. WBC 22, lactate 3.8.',
   pat:{shunt:0.18, drive:1.5, temp:38.7, HR0:120, MAP0:70, preload:0.5, lact:3.8, pain:0.8, C:0.055}, start:{}, vs:{flu:[0, 1100], fluT:[0, 3], lob:[0, 0, 0, 0, 0.5], col:[0, 0.2], posture:'semi'},
@@ -47,7 +47,7 @@ export const MORE3 = [
   pearls:['Re-expansion pulmonary edema: the collapsed lung re-inflates fast, and injured capillaries leak (low-pressure, permeability edema, usually on one side only).', 'Risk is higher with a lung collapsed for more than 3 days, large volumes and very negative pleural pressure. Stop at 1.5 L, or earlier if the patient coughs or feels chest tightness.', 'Supportive care: oxygen (HFNC or CPAP), lie on the healthy side; most recover within 24 to 72 hours. Diuretics have little role because the problem is leak, not volume.']},
 
 {id:'copd-pna', view:'right', grp:'Obstructive', t:'COPD with pneumonia and sepsis', sum:'76-year-old woman (retired accountant) with GOLD 3 COPD, on home inhalers. Three days of fever, rigors and rusty sputum. Breathless at rest, not drowsy.',
-  exam:['T 38.9 °C, RR 30, HR 116, BP 96/58, SpO2 85% on room air', 'Wheeze everywhere plus bronchial breathing at the right base', 'Uses accessory muscles'],
+  exam:['T 102 °F (38.9 °C), RR 30, HR 116, BP 96/58, SpO2 85% on room air', 'Wheeze everywhere plus bronchial breathing at the right base', 'Uses accessory muscles'],
   cxr:'Hyperinflated lungs with right lower lobe consolidation and air bronchograms.',
   labs:'ABG on room air: pH 7.33, PaCO2 52, PaO2 50, HCO3 29. WBC 18, CRP 240, lactate 2.9, BUN 31.',
   pat:{sex:'F', ht:163, age:76, R:8, Rexp:12, C:0.085, vq:0.2, alveolarDead:0.12, HCO3:29, co2set:50, co2gain:0.45, drive:1.8, hypoxicDrive:true, wheeze:0.5, secretions:0.5, shunt:0.15, temp:38.9, HR0:110, MAP0:70, preload:0.55, lact:2.9}, start:{},

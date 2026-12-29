@@ -81,7 +81,7 @@ export const SHOT = {
   cyanokit: {c: [0, 124, 11], w: 36, h: 40, d: [.3, .2, 1], L: {bone: 0}, lb: [['Binds cyanide so cells can use oxygen again', 'heart'], ['Turns the skin and urine red', [0, 132, 18]]]},
   // ---- positioning and care
   hob: {c: [0, 138, 9], w: 44, h: 60, d: [1, .06, .1], L: {skin: 1, bone: 1, vessel: 2}, lb: [['Neck veins drain the head', [3.5, 142, 11]], ['Head up 30 degrees, neck straight', [0, 156, 9]]]},
-  warm: whole([.45, .2, 1], [['Warm air blanket, warm room, warm fluids', [0, 112, 19]]], {L: {skin: 2}}), cool: whole([-.45, .2, 1], [['Ice water or mist and fans, to 39 °C within 30 minutes', [0, 112, 19]]], {L: {skin: 2}}),
+  warm: whole([.45, .2, 1], [['Warm air blanket, warm room, warm fluids', [0, 112, 19]]], {L: {skin: 2}}), cool: whole([-.45, .2, 1], [['Ice water or mist and fans, to 102.2 °F (39 °C) within 30 minutes', [0, 112, 19]]], {L: {skin: 2}}),
   gentle: {c: [0, 120, 11], w: 44, h: 60, d: [.2, .5, 1], L: {skin: 1, bone: 1}, lb: [['A cold heart fibrillates if jolted', 'heart']]},
   tilt: {c: [0, 96, 11], w: 34, h: 36, d: [1, .3, .6], lb: [['Uterus rolled off the large vein', 'uterus'], ['Blood returns to the heart again', [-1.5, 104, 9]]]},
   tele: {c: [1, 124, 12], w: 34, h: 32, d: [.15, .1, 1], L: {skin: 2}, lb: [['Continuous rhythm monitoring', [5, 119, 19.5]], ['Leads on the chest', [-6, 131, 19]]]},

@@ -4,15 +4,15 @@
 const RUL = 0, RLL = 2, LLL = 4;
 export const MORE = [
 {id:'pna-confused', view:'left', grp:'Infection', t:'"Off legs" and confused, no cough: left lower lobe pneumonia', sum:'86-year-old woman from a care home, "not herself" for 2 days, two falls, eating little. No cough reported, no fever recorded.',
-  exam:['T 37.4 °C (her normal is 36.2), RR 26, HR 104, BP 104/62, SpO2 89% on room air', 'New confusion (4AT positive), dry mucous membranes', 'Crackles and bronchial breathing at the left base, hidden behind the heart on a quick listen'],
+  exam:['T 99.3 °F (37.4 °C) (her normal is 97.2 °F), RR 26, HR 104, BP 104/62, SpO2 89% on room air', 'New confusion (4AT positive), dry mucous membranes', 'Crackles and bronchial breathing at the left base, hidden behind the heart on a quick listen'],
   cxr:'Left lower lobe consolidation behind the heart: the left hemidiaphragm outline is lost and there is a density through the heart shadow (look "through" the heart).',
   labs:'WBC 13, CRP 160, BUN 39, sodium 131, lactate 2.2.',
   pat:{sex:'F', ht:155, age:86, shunt:0.18, C:0.05, drive:1.35, temp:37.4, HR0:100, MAP0:76, preload:0.6, lact:2.2, gcs:13, vq:0.1}, start:{}, vs:{cons:[0, 0, 0, 0, 0.85], posture:'semi'},
   dx:{infection:true, pna:LLL, badSide:1, sepsis:true}, img:'pneumonia',
   key:['nc', 'abx', 'fluids', 'semi'], harm:{lasix:'Dry and septic: diuretics cause hypotension and kidney injury.', sedate:'Sedating a delirious older adult hides the cause and causes aspiration.'},
-  pearls:['Older adults often present with confusion, falls or poor intake instead of cough and fever; a "normal" 37.4 °C may be a fever for someone whose baseline is 36.2.', 'Check the retrocardiac area on every chest X-ray: left lower lobe pneumonia and collapse hide behind the heart.', 'CURB-65 here is at least 3 (confusion, BUN, age): hospital treatment.', 'Steroids are not advised for non-severe pneumonia (ATS 2025), and they can worsen delirium.']},
+  pearls:['Older adults often present with confusion, falls or poor intake instead of cough and fever; a "normal" 99.3 °F (37.4 °C) may be a fever for someone whose baseline is 36.2.', 'Check the retrocardiac area on every chest X-ray: left lower lobe pneumonia and collapse hide behind the heart.', 'CURB-65 here is at least 3 (confusion, BUN, age): hospital treatment.', 'Steroids are not advised for non-severe pneumonia (ATS 2025), and they can worsen delirium.']},
 {id:'aspir-stroke', view:'right', grp:'Infection', t:'Pneumonia 3 days after a stroke (unsafe swallow)', sum:'74-year-old man (retired teacher) with a left MCA stroke 3 days ago. Coughs with drinks; now fever and rising oxygen needs.',
-  exam:['T 38.3 °C, RR 28, SpO2 90% on 2 L, HR 106', 'Wet, gurgly voice; coughs after sips of water', 'Crackles at the right base'],
+  exam:['T 100.9 °F (38.3 °C), RR 28, SpO2 90% on 2 L, HR 106', 'Wet, gurgly voice; coughs after sips of water', 'Crackles at the right base'],
   cxr:'Right lower lobe consolidation (basal segments: aspiration while sitting up goes to the bases).',
   pat:{shunt:0.18, C:0.05, drive:1.4, temp:38.3, HR0:100, secretions:0.5, cough:0.5, vq:0.1}, start:{dev:'nc', devSet:{L:2}}, vs:{cons:[0, 0, 0.75, 0, 0], posture:'semi'},
   dx:{infection:true, aspiration:true, pna:RLL, badSide:0, secretions:true}, img:'aspiration',

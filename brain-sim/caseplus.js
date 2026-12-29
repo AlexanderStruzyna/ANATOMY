@@ -239,7 +239,7 @@ function mmRead(o){const L=[],S=o.S,r=o.r;
   if(o.spasm>0.12)C.push('<b>Vasospasm:</b> the arteries are narrowed after the bleed, so the tissue beyond them depends on pressure. Raise the blood pressure, keep the volume normal, and call for angiography if there is no quick answer.');
   if(o.pao2<80)C.push(`<b>Oxygen in the blood:</b> PaO2 about ${o.pao2}. Secure the airway and raise FiO2 and PEEP to get PaO2 to 80 to 120.`);
   if(o.hgb<9)C.push(`<b>Hemoglobin:</b> ${o.hgb.toFixed(1)} g/dL carries less oxygen. The usual trigger is 7; with proven brain hypoxia many units transfuse below 9 (TRAIN 2024 favored 9; HEMOTION and SAHARA found no clear difference).`);
-  if(o.tc>=38||o.sz)C.push(`<b>Demand:</b> ${o.sz?'seizures raise the brain\'s oxygen use by half or more: stop them and confirm on EEG. ':''}${o.tc>=38?'Fever raises oxygen use about 7% per °C: cool to normal temperature and stop shivering.':''}`);
+  if(o.tc>=38||o.sz)C.push(`<b>Demand:</b> ${o.sz?'seizures raise the brain\'s oxygen use by half or more: stop them and confirm on EEG. ':''}${o.tc>=38?'Fever raises oxygen use about 7% for every 1.8 °F (1 °C): cool to normal temperature and stop shivering.':''}`);
   if(!C.length)C.push('<b>Nothing obvious:</b> check the probe (oxygen challenge), repeat the CT for a new lesion near the probe, then consider a higher CPP trial or a short rise in FiO2 while you look for the cause.');
   L.push('<b>Why is PbtO2 low? Work through delivery, then demand:</b><br>'+C.join('<br>'))}
  if(o.sj<55)L.push(`SjvO2 ${Math.round(o.sj)}%: the whole brain is pulling more oxygen out of each mL of blood because flow is short for what it needs. Under 50% for more than 10 minutes counts as a desaturation and is linked to worse recovery.`);

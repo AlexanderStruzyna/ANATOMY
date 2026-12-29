@@ -1,8 +1,9 @@
 // More drawn devices, drains and lesions: chest tubes, pericardial drain, epicardial pacing wires, VA-ECMO, LVAD,
 // ICD/CRT leads, defibrillator pads, aortic dissection flap, valve vegetation, VSD after MI.
 // Positions come from landmarks measured on the BodyParts3D meshes; shapes are schematic.
-import {THREE, S, get} from './core.js?v=642';
-import {OV as X} from './extras.js?v=642';
+import {smooth} from '../lump.js?v=1';
+import {THREE, S, get} from './core.js?v=674';
+import {OV as X} from './extras.js?v=674';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => V(...S.lmk[k]);
@@ -109,8 +110,8 @@ export function build() {
   tag(dis, 'Aortic dissection: intimal flap and false lumen (Stanford type A)'); X.dissect = dis;
   // tricuspid valve vegetation (endocarditis)
   const veg = group('Vegetation');
-  { const geo = new THREE.IcosahedronGeometry(0.95, 3), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const f = 1 + 0.35 * Math.sin(p.getX(i) * 9 + p.getY(i) * 5) * Math.cos(p.getZ(i) * 7); p.setXYZ(i, p.getX(i) * f, p.getY(i) * f * 1.3, p.getZ(i) * f); }
-    geo.computeVertexNormals(); const m = new THREE.Mesh(geo, mat(0xd9c39a, {roughness:0.9})); m.position.copy(L('TV')).add(V(0.4, -0.5, 0.6)); veg.add(m); }
+  { const geo = new THREE.IcosahedronGeometry(0.95, 14), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const f = 1 + 0.35 * Math.sin(p.getX(i) * 9 + p.getY(i) * 5) * Math.cos(p.getZ(i) * 7); p.setXYZ(i, p.getX(i) * f, p.getY(i) * f * 1.3, p.getZ(i) * f); }
+    smooth(geo); const m = new THREE.Mesh(geo, mat(0xd9c39a, {roughness:0.9})); m.position.copy(L('TV')).add(V(0.4, -0.5, 0.6)); veg.add(m); }
   tag(veg, 'Vegetation on the tricuspid valve (endocarditis)'); X.veg = veg;
   // ventricular septal rupture after MI
   const vsd = group('Septal rupture');
@@ -129,9 +130,9 @@ export function build() {
   tag(asdo, 'ASD occluder: two nitinol mesh discs clamp the septum around the hole'); X.asdocc = asdo;
   // aortic valve vegetation (left-sided endocarditis): hangs from a cusp into the LV outflow tract
   const vao = group('Aortic valve vegetation');
-  { const av = L('AV'), n = L('AVn').normalize(); const geo = new THREE.IcosahedronGeometry(0.62, 3), p = geo.attributes.position;
+  { const av = L('AV'), n = L('AVn').normalize(); const geo = new THREE.IcosahedronGeometry(0.62, 14), p = geo.attributes.position;
     for (let i = 0; i < p.count; i++) { const f = 1 + 0.32 * Math.sin(p.getX(i) * 10 + p.getY(i) * 6) * Math.cos(p.getZ(i) * 8); p.setXYZ(i, p.getX(i) * f, p.getY(i) * f * 1.45, p.getZ(i) * f); }
-    geo.computeVertexNormals(); const m = new THREE.Mesh(geo, matU(0xd9c39a, {roughness:0.9})); m.position.copy(av).addScaledVector(n, -0.55).add(V(0.35, 0, 0.25)); m.quaternion.setFromUnitVectors(V(0, 1, 0), n); vao.add(m); }
+    smooth(geo); const m = new THREE.Mesh(geo, matU(0xd9c39a, {roughness:0.9})); m.position.copy(av).addScaledVector(n, -0.55).add(V(0.35, 0, 0.25)); m.quaternion.setFromUnitVectors(V(0, 1, 0), n); vao.add(m); }
   tag(vao, 'Vegetation on the aortic valve (left-sided endocarditis)'); X.vegao = vao;
   // bileaflet mechanical mitral valve: fabric sewing ring and two pyrolytic carbon leaflets that open in diastole
   const mvr = group('Mechanical mitral valve');
@@ -145,9 +146,9 @@ export function build() {
   tag(mvr, 'Mechanical mitral valve (bileaflet)'); X.mvr = mvr;
   // thrombus on the prosthesis (subtherapeutic INR): stops a leaflet moving
   const mc = group('Mechanical valve thrombus');
-  { const c = L('aL'), n = L('nL').normalize(); const geo = new THREE.IcosahedronGeometry(0.55, 3), p = geo.attributes.position;
+  { const c = L('aL'), n = L('nL').normalize(); const geo = new THREE.IcosahedronGeometry(0.55, 14), p = geo.attributes.position;
     for (let i = 0; i < p.count; i++) { const f = 1 + 0.25 * Math.sin(p.getX(i) * 9) * Math.cos(p.getY(i) * 7 + p.getZ(i) * 5); p.setXYZ(i, p.getX(i) * f * 1.5, p.getY(i) * f * 0.7, p.getZ(i) * f); }
-    geo.computeVertexNormals(); const m = new THREE.Mesh(geo, matU(0x5a1414, {roughness:0.6})); const t = new THREE.Vector3(1, 0, 0).cross(n).normalize();
+    smooth(geo); const m = new THREE.Mesh(geo, matU(0x5a1414, {roughness:0.6})); const t = new THREE.Vector3(1, 0, 0).cross(n).normalize();
     m.position.copy(c).addScaledVector(n, 0.05).addScaledVector(t, 0.95); m.quaternion.setFromUnitVectors(V(0, 1, 0), n); mc.add(m); }
   tag(mc, 'Thrombus on the mechanical valve'); X.mvrclot = mc;
   // rheumatic mitral stenosis: thickened, commissure-fused leaflets form a stiff funnel with a fish-mouth orifice

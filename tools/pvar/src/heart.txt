@@ -39,7 +39,7 @@
 * Pregnancy raises blood volume and heart rate, which unmasks hidden valve disease, especially mitral stenosis.
 
 ### 🦋 | Thyroid storm
-> Same AF at 150, but the patient is sweating, has a tremor, fever 39.4 °C, and a very low TSH.
+> Same AF at 150, but the patient is sweating, has a tremor, fever 102.9 °F (39.4 °C), and a very low TSH.
 - tx | A non-selective beta-blocker (propranolol) controls the rate and blocks some thyroid hormone activation. Add a thionamide (PTU or methimazole), then iodine at least 1 hour later, plus hydrocortisone.
 - avoid | Cardioversion is unlikely to hold until the thyroid is controlled; anticoagulate as usual by stroke risk.
 - watch | High-output heart failure can develop; be careful with beta-blockers if the heart is already failing.

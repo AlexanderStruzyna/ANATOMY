@@ -2,9 +2,9 @@
 // What is shown follows the treatment's own label in this case ("Rigid neck collar", "Heat and gentle turning"). Everything lies on the patient's measured outline (casts.js).
 //   aid(kind, scn, side, label, T)   builds it and returns true, or false when this place has nothing of its own
 //   aidLook(kind, scn, label)        the preset it is seen best with: skinFull (whole skin), frame (skin with an opening), all (muscles), cut (muscles, body cut through)
-import {THREE, S, find1, find, landmark} from './core.js?v=680';
-import {band} from './pose.js?v=680';
-import {limb, sleeve, stiffen, shell, paths, along, onLimb, turnOf, lerpRow, tex, cloth, frogLegs, STUFF} from './casts.js?v=680';
+import {THREE, S, find1, find, landmark} from './core.js?v=682';
+import {band} from './pose.js?v=682';
+import {limb, sleeve, stiffen, shell, paths, along, onLimb, turnOf, lerpRow, tex, cloth, frogLegs, STUFF} from './casts.js?v=682';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const skin = () => S.parts.find(p => p.c === 'skin'), rest = p => p.geo.userData.base || p.geo.attributes.position.array, ARM = /^(shoulder|arm|elbow|forearm|wrist|hand)$/;
@@ -218,7 +218,7 @@ function syringe(T, tip, out, {ml = 10, needle = 5, fluid = '#e4eef3', draw = 0,
     put(L2([[0.22, 0], [r * 0.9, 0.3], [r, 0.6], [r, L], [r * 1.7, L], [r * 1.7, L + 0.2], [r * 0.95, L + 0.2]]), T.glass('#eaf2f6', 0.3), 'Syringe, ' + ml + ' mL', hub); const t = tex('ticks' + ml, 512, 512, (x, W, H) => { x.clearRect(0, 0, W, H); x.strokeStyle = x.fillStyle = '#15181c'; x.lineWidth = 5; x.font = '700 40px Arial'; x.textAlign = 'left'; const n = 10; for (let i = 0; i <= n * 2; i++) { const y = H - 14 - i / (n * 2) * (H - 40), w = i % 2 ? 34 : 60; x.beginPath(); x.moveTo(W / 2 - 60, y); x.lineTo(W / 2 - 60 + w, y); x.stroke(); if (i && i % 4 === 0) x.fillText(String(ml * i / (n * 2)), W / 2 + 8, y + 14); } }); const k = put(new THREE.CylinderGeometry(r * 1.01, r * 1.01, cap, 40, 1, true), clear(t), 'Syringe, ' + ml + ' mL', hub + 0.6 + cap / 2); k.m.renderOrder = 12;
   });
   const full = cap * 0.92, set = k => { const e = sm(0, 0.5, k), p = sm(0.58, 1, k), go = (1 - e) * 10, f = Math.max(0.02, draw ? full * draw * p : full * (0.86 - 0.62 * p)); for (const a of A) a.m.position.copy(tip).addScaledVector(d, a.y + go); if (!fl) return; fl.m.scale.y = f; fl.m.position.copy(tip).addScaledVector(d, hub + 0.45 + f / 2 + go); const y = hub + 0.5 + f; st.m.position.copy(tip).addScaledVector(d, y + go); rod[0].m.position.copy(tip).addScaledVector(d, y + 0.6 + (L - 0.4) / 2 + go); rod[1].m.position.copy(rod[0].m.position); rod[2].m.position.copy(tip).addScaledVector(d, y + 0.6 + L - 0.3 + go); };
-  set(1); lead.m.userData.slide = set; if (probe) { const g = T.soft(new THREE.SphereGeometry(0.55, 24, 16), new THREE.MeshStandardMaterial({color:'#ff9a3c', emissive:'#ff5a14', emissiveIntensity:1.4, transparent:true, opacity:0.75, depthWrite:false}), 'Heated to 90 °C for about 6 minutes'); g.position.copy(tip); } return tip.clone().addScaledVector(d, hub + L);
+  set(1); lead.m.userData.slide = set; if (probe) { const g = T.soft(new THREE.SphereGeometry(0.55, 24, 16), new THREE.MeshStandardMaterial({color:'#ff9a3c', emissive:'#ff5a14', emissiveIntensity:1.4, transparent:true, opacity:0.75, depthWrite:false}), 'Heated to 194 °F (90 °C) for about 6 minutes'); g.position.copy(tip); } return tip.clone().addScaledVector(d, hub + L);
 }
 const B = (n, side) => find1(n, side), mid = (n, side) => B(n, side)?.box.getCenter(V());
 // where the needle goes: the target, then the way out and the way to look, each as [to the outer side, up, forward]

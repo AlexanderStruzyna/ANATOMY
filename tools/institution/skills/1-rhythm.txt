@@ -65,7 +65,7 @@ A sudden rise in end-tidal carbon dioxide, an arterial wave between compressions
 - Mean arterial pressure at least 65 mmHg.
 - 12-lead EKG at once. ST elevation: catheter lab.
 - Breaths: about 10 a minute. Too many breaths lower the blood pressure and the blood flow to the brain.
-- Not following orders: control the temperature, 32 to 37.5 °C, for at least 36 hours, and prevent fever.
+- Not following orders: control the temperature, 89.6 to 99.5 °F (32 to 37.5 °C), for at least 36 hours, and prevent fever.
 # Check yourself
 ? The monitor shows ventricular fibrillation. You charged with SYNC still on from the last patient, press SHOCK, and nothing happens. Why? | Sync or not | g1
 + The machine is waiting for an R wave that never comes || Right. In fibrillation there is no R wave to follow. Turn SYNC off and shock.
@@ -538,7 +538,7 @@ table: What | Target | Why
 row: Mean arterial pressure | At least 65 mmHg | The injured brain cannot protect its own flow
 row: Oxygen saturation | 90 to 98% | Too much oxygen feeds the second injury
 row: Carbon dioxide | 35 to 45 mmHg | Low values close the brain vessels
-row: Temperature | 32 to 37.5 °C, at least 36 hours | Fever makes the brain injury worse
+row: Temperature | 89.6 to 99.5 °F (32 to 37.5 °C), at least 36 hours | Fever makes the brain injury worse
 row: Glucose | About 140 to 180 mg/dL, never low | Both ends hurt the brain
 src: 2025 AHA guidelines, post-cardiac arrest care | https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/post-cardiac-arrest-care
 > What comes first? Put it in order | Order | g5
@@ -557,9 +557,9 @@ Temperature control and sedation
 # The brain
 ## Temperature control, step by step | g5b;g5
 - For patients who do not follow orders after the pulse is back.
-- Choose one temperature between 32 and 37.5 °C and hold it for at least 36 hours.
+- Choose one temperature between 89.6 and 99.5 °F (32 and 37.5 °C) and hold it for at least 36 hours.
 - Measure inside: bladder or esophagus.
-- Warm back up slowly, no faster than 0.5 °C an hour.
+- Warm back up slowly, no faster than 0.9 °F (0.5 °C) an hour.
 - Then keep fever away.
 - Shivering burns oxygen. Warm the hands and the face, give acetaminophen, magnesium, then sedation.
 ## Seizures you cannot see | g3p;g3
@@ -575,7 +575,7 @@ No decision about the outlook before at least 72 hours with normal temperature a
 Mean pressure 54 after 1 liter of fluid => Norepinephrine
 Saturation 100% on 100% oxygen => Turn the oxygen down
 Carbon dioxide 26 mmHg => Fewer breaths
-Temperature 38.4 °C on day 2 => Cool now, and look for an infection
+Temperature 101.1 °F (38.4 °C) on day 2 => Cool now, and look for an infection
 ? On day 1 there are no pupil reflexes. The family asks if there is any hope. What is honest? | Outlook | g7
 + It is too early to know; you will look again after 3 days with several tests || Right. Early signs mislead, and sedation adds to it.
 - There is no hope, and the treatment should end today || Some patients with this sign on day 1 recover.

@@ -2,12 +2,12 @@
 // Everything shown is computed: cases.js lists problems, sim.js runs them through the shared physiology.
 import {Stage, VIEWS} from './stage.js?v=545';
 import {THREE} from './body.js?v=474';
-import {Monitor} from './monitor.js?v=474';
-import {panes} from './ui2.js?v=641';
-import {SHOT, PV, turn, sig} from './shots.js?v=474';
+import {Monitor} from './monitor.js?v=676';
+import {panes} from './ui2.js?v=676';
+import {SHOT, PV, turn, sig} from './shots.js?v=676';
 import {READ, table, tidy, pictures, hasPictures} from './tests.js?v=485';
-import {MORE} from './more.js?v=608';
-import {TX as DTX, PB as DPB} from './moreinfo.js?v=605';
+import {MORE} from './more.js?v=676';
+import {TX as DTX, PB as DPB} from './moreinfo.js?v=676';
 import {info as scnInfo, open as openScene} from './scenes.js?v=546';
 const WB = window.WB, P = WB.P, T = WB.T, INFO = window.WB_INFO, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])), r0 = Math.round, f1 = x => (+x).toFixed(1);
@@ -125,7 +125,7 @@ function caseList(q) {
 }
 caseList(''); $('#cq').oninput = e => caseList(e.target.value.trim()); $('#caselist').onclick = e => { const b = e.target.closest('[data-c]'); if (b) openCase(BY[b.dataset.c]); };
 const who = c => `${c.pt.age}-year-old ${c.pt.sex === 'F' ? 'woman' : 'man'}, ${c.pt.kg} kg (${r0(c.pt.kg * 2.205)} lb)`;
-A.vline = o => `Heart rate ${o.hr}, blood pressure ${o.sbp}/${o.dbp}, breathing ${o.rr}, saturation ${r0(o.spo2)}%${o.vent ? ' on the ventilator' : o.o2 && o.o2 !== 'room air' ? ' on ' + o.o2 : ' on room air'}, temperature ${f1(o.temp)} °C (${f1(o.temp * 1.8 + 32)} °F), Glasgow Coma Scale ${o.gcs}`;
+A.vline = o => `Heart rate ${o.hr}, blood pressure ${o.sbp}/${o.dbp}, breathing ${o.rr}, saturation ${r0(o.spo2)}%${o.vent ? ' on the ventilator' : o.o2 && o.o2 !== 'room air' ? ' on ' + o.o2 : ' on room air'}, temperature ${f1(o.temp * 1.8 + 32)} °F (${f1(o.temp)} °C), Glasgow Coma Scale ${o.gcs}`;
 function openCase(c, step) {
   if (!c) return; A.c = c; stopAuto(); let w; try { w = WB.walk(c); } catch (e) { console.error(e); return; } A.w = w; A.focus = null; A.userL = false;
   // the step list: the patient, each problem on the body, then the plan
@@ -288,7 +288,7 @@ $('#bPlay').onclick = () => { if (A.auto) return stopAuto(); $('#bPlay').textCon
 $('#bUn').onclick = () => {
   const st = A.steps[A.i], prev = A.steps[A.i - 1], Tx = T[st.id]; if (!prev) return; const mins = Math.max(30, (Tx.wait || 0) + 30), a = WB.clone(prev.s), b = WB.clone(prev.s); a.hist = []; b.hist = [];
   WB.give(b, st.id, {}); WB.run(a, mins); WB.run(b, mins); const oa = WB.snap(a), ob = WB.snap(b);
-  const rows = [['Blood pressure', o => o.sbp + '/' + o.dbp, 'map', 1], ['Heart rate', o => o.hr, 'hr', 0], ['Saturation', o => r0(o.spo2) + '%', 'spo2', 1], ['Glasgow Coma Scale', o => o.gcs, 'gcs', 1], ['Pressure in the skull', o => r0(o.icp), 'icp', -1], ['Filling pressure of the heart', o => r0(o.pcwp), 'pcwp', 0], ['Lactate', o => f1(o.lact), 'lact', -1], ['Hemoglobin', o => f1(o.hb), 'hb', 1], ['Potassium', o => f1(o.k), 'k', 0], ['Bleeding, mL/min', o => r0(o.bleed), 'bleed', -1], ['Temperature °C', o => f1(o.temp), 'temp', 0], ['Urine, mL/h', o => r0(o.uo), 'uo', 1], ['pH', o => o.ph.toFixed(2), 'ph', 1]].filter(([, f]) => f(oa) !== f(ob));
+  const rows = [['Blood pressure', o => o.sbp + '/' + o.dbp, 'map', 1], ['Heart rate', o => o.hr, 'hr', 0], ['Saturation', o => r0(o.spo2) + '%', 'spo2', 1], ['Glasgow Coma Scale', o => o.gcs, 'gcs', 1], ['Pressure in the skull', o => r0(o.icp), 'icp', -1], ['Filling pressure of the heart', o => r0(o.pcwp), 'pcwp', 0], ['Lactate', o => f1(o.lact), 'lact', -1], ['Hemoglobin', o => f1(o.hb), 'hb', 1], ['Potassium', o => f1(o.k), 'k', 0], ['Bleeding, mL/min', o => r0(o.bleed), 'bleed', -1], ['Temperature °F', o => f1(o.temp * 1.8 + 32), 'temp', 0], ['Urine, mL/h', o => r0(o.uo), 'uo', 1], ['pH', o => o.ph.toFixed(2), 'ph', 1]].filter(([, f]) => f(oa) !== f(ob));
   card('Without: ' + Tx.n, `<p>The same patient ${mins} minutes later, with and without this step. Nothing else is changed.</p>${a.arrest ? `<div class="note bad"><b>Without it the heart stops</b> after ${r0(a.arrest.t - prev.s.t)} minutes: ${esc(a.arrest.why.join(', '))}.</div>` : ''}${b.arrest ? `<div class="note bad">Even with it the heart stops: other steps are needed as well.</div>` : ''}${rows.length ? `<table class="cmp"><tr><th></th><th>With</th><th>Without</th></tr>${rows.map(([n, f, k, g]) => { const better = g ? (ob[k] - oa[k]) * g > 0 : null; return `<tr><td>${n}</td><td class="${better ? 'g' : ''}">${f(ob)}</td><td class="${better ? 'w' : ''}">${f(oa)}</td></tr>`; }).join('')}</table>` : '<p class="small">No difference in the numbers within this time. Its value comes later, or it prevents a complication.</p>'}${(() => { const ra = WB.rules(a).filter(r => !WB.rules(b).some(q => q.id === r.id)); return ra.length ? '<p class="small">Without it, these appear:</p>' + rulesH(ra) : ''; })()}`);
 };
 // ---------------------------------------------------------------- the other panes

@@ -82,7 +82,7 @@ export default [
  mgmt:['Return to the OR: washout and debridement; keep stable hardware in early infection', 'Deep cultures, then IV antibiotics for weeks', 'Vacuum dressing if needed'],
  comp:['Epidural abscess, sepsis, nonunion'],
  pearl:'CRP normally peaks on day 2 to 3 after spine surgery and then falls: a second rise suggests infection.',
- fx:[{mark:'fourth lumbar vertebra', at:{f:[0.5,0.5,-0.1]}, k:'pus', r:[1.2,2.5,0.8]}], tx:['drain','abx'], mon:[['Temperature',37,38.8,'°C',37.2],['CRP',8,180,'mg/L',30]], rodLevels:['third lumbar vertebra','fourth lumbar vertebra','fifth lumbar vertebra'], cut:['x',0.02], layers:'bone', view:'tlspine', dir:'left', related:['epidural-abscess','discitis']},
+ fx:[{mark:'fourth lumbar vertebra', at:{f:[0.5,0.5,-0.1]}, k:'pus', r:[1.2,2.5,0.8]}], tx:['drain','abx'], mon:[['Temperature',98.6,101.8,'°F',99],['CRP',8,180,'mg/L',30]], rodLevels:['third lumbar vertebra','fourth lumbar vertebra','fifth lumbar vertebra'], cut:['x',0.02], layers:'bone', view:'tlspine', dir:'left', related:['epidural-abscess','discitis']},
 {id:'postop-epidural-hematoma', t:'Epidural hematoma after lumbar spine surgery', r:'tlspine', k:'nerve', a:'E', syn:'post-operative spinal epidural hematoma cauda equina after laminectomy anticoagulant drain blocked',
  sum:'Hours after a laminectomy, a clot fills the empty space where the bone was and squeezes the cauda equina.',
  mech:'Multilevel surgery, anticoagulants or antiplatelets, coagulopathy, a blocked drain.',

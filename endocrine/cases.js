@@ -2,11 +2,11 @@
 // numbers (v), the lab picture (labs), the pathophysiology, and the Treat game plan: ordered steps (any of the listed
 // treatments counts) with their effect on the numbers, and harmful choices with what they do.
 // Units (US conventional): glucose mg/dL, Na/K/HCO3 mEq/L, Ca = total corrected calcium mg/dL, ket = beta-hydroxybutyrate mmol/L.
-import {MORE} from './cases2.js?v=680';
-import {MORE3} from './cases3.js?v=680';
-import {MORE4} from './cases4.js?v=680';
-import {MORE5} from './cases5.js?v=680';
-import {MORE6} from './cases6.js?v=680';
+import {MORE} from './cases2.js?v=682';
+import {MORE3} from './cases3.js?v=682';
+import {MORE4} from './cases4.js?v=682';
+import {MORE5} from './cases5.js?v=682';
+import {MORE6} from './cases6.js?v=682';
 const N = {hr:78, sbp:122, dbp:76, t:36.9, rr:14, spo2:98, gcs:15, glu:97, na:139, k:4.2, ca:9.4, ph:7.40, hco3:24, ket:0.1, lac:1.0, uop:60, rh:'sinus'};
 const V = o => ({...N, ...o});
 export const CASE_GROUPS = ['Diabetes emergencies', 'Adrenal', 'Thyroid', 'Pituitary and water', 'Calcium and bone', 'Critical care endocrinology', 'Outpatient: diabetes and metabolism', 'Outpatient: thyroid', 'Outpatient: adrenal and pituitary', 'Reproductive', 'Rare and genetic'];
@@ -122,8 +122,8 @@ export const CASES = [
     goal:{hr:88, sbp:132, dbp:80, rr:16, spo2:97, glu:126}, pearl:'After removal: watch for hypotension (vessels have lost tone) and hypoglycemia (rebound insulin).'},
   // ---------------- thyroid ----------------
   {id:'storm', g:'Thyroid', n:'Thyroid storm', who:'29-year-old woman (hairdresser) with untreated Graves disease', axis:['hpt', 'p_hyper'], img:['graves_eye', 'graves_scan'],
-    story:'Stopped her methimazole; now pneumonia. Temperature 40.1 °C, heart rate 168 irregular, agitated and confused, diarrhea, jaundiced.',
-    signs:['Fever often over 40 °C', 'Tachycardia, AF, high-output heart failure', 'Agitation, delirium, seizures, coma', 'Vomiting, diarrhea, jaundice (bad sign)', 'Goiter with bruit, exophthalmos'],
+    story:'Stopped her methimazole; now pneumonia. Temperature 104.2 °F (40.1 °C), heart rate 168 irregular, agitated and confused, diarrhea, jaundiced.',
+    signs:['Fever often over 104 °F (40 °C)', 'Tachycardia, AF, high-output heart failure', 'Agitation, delirium, seizures, coma', 'Vomiting, diarrhea, jaundice (bad sign)', 'Goiter with bruit, exophthalmos'],
     labs:[['TSH', '<0.01 mU/L'], ['Free T4', '5.8 ng/dL'], ['Free T3', 'very high'], ['Bilirubin', 'raised'], ['Burch-Wartofsky score', '70 (storm ≥45)']],
     path:'A trigger (infection, surgery, iodine contrast, stopping antithyroid drugs, childbirth) on top of thyrotoxicosis causes decompensation: huge oxygen demand, heat, more beta-receptors and catecholamine sensitivity. Mortality 10 to 30%.',
     st:{thyroid:{scale:1.5, tone:'hot'}}, v:V({hr:168, sbp:150, dbp:62, t:40.1, rr:28, spo2:94, gcs:13, glu:162, rh:'af', lac:2.8}),
@@ -135,7 +135,7 @@ export const CASES = [
     goal:{hr:96, sbp:128, dbp:70, t:37.6, rr:18, spo2:97, gcs:15, glu:126, rh:'sinus', lac:1.2},
     pearl:'Order: beta-blocker, thionamide, THEN iodine (1 h later), steroids, supportive care. Definitive treatment once stable (RAI or surgery).'},
   {id:'myx', g:'Thyroid', n:'Myxedema coma', who:'74-year-old woman (retired secretary), stopped levothyroxine months ago', axis:['hpt', 'p_hypo'], img:['myx_echo', 'myx_echo', 'myxedema_face'],
-    story:'Found drowsy in a cold house in winter. Temperature 32.8 °C, HR 44, BP 86/50, slow breathing, puffy face, cool dry skin. Given morphine for a fall.',
+    story:'Found drowsy in a cold house in winter. Temperature 91 °F (32.8 °C), HR 44, BP 86/50, slow breathing, puffy face, cool dry skin. Given morphine for a fall.',
     signs:['Hypothermia, bradycardia, hypotension', 'Hypoventilation (CO2 retention)', 'Non-pitting edema, macroglossia, delayed reflex relaxation', 'Hyponatremia, hypoglycemia', 'Pericardial effusion'],
     labs:[['TSH', '68 mU/L'], ['Free T4', '<0.2 ng/dL'], ['Na', '121'], ['Glucose', '61 mg/dL'], ['pCO2', '68 mmHg'], ['CK', 'high']],
     path:'Long-standing severe hypothyroidism decompensated by cold, infection, drugs (sedatives, opioids), or stroke. Low metabolic rate, reduced ventilatory drive, high ADH (low sodium), low cardiac output. Mortality 20 to 50%.',

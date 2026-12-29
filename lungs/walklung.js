@@ -363,14 +363,14 @@
     G.title(p.title || 'DOPE: Displaced tube, Obstruction, Pneumothorax, Equipment: off the vent and bag by hand while you check each one');
   };
   A.balance = (G, p) => {
-    G.bg('#151a20', '#060709');
-    const f = G.k(.5, 5), c = G.ctx, load = p.fail ? .4 + .45 * f : .45, cap = p.fail ? .6 : .55 + .2 * f, tilt = (load - cap) * 1.2;
-    c.save(); c.translate(500, 300); c.rotate(tilt);
-    c.fillStyle = '#c8d4de'; c.fillRect(-320, -8, 640, 16);
-    c.fillStyle = '#ff9a7a'; c.fillRect(-300, -8 - 140 * load, 160, 140 * load); c.fillStyle = '#5fe08a'; c.fillRect(140, -8 - 140 * cap, 160, 140 * cap);
-    c.restore(); c.fillStyle = '#8aa0b0'; c.beginPath(); c.moveTo(470, 360); c.lineTo(530, 360); c.lineTo(500, 310); c.fill();
-    G.text(280, 470, 'Load: resistance, stiffness, CO₂ to clear', {fs: 15, col: '#ffb8a0'}); G.text(720, 470, 'Capacity: muscle strength, drive', {fs: 15, col: '#a8f0c0'});
-    G.text(500, 540, p.fail ? 'RSBI = RR / VT (L): above 105 predicts failure' : 'RSBI under 105, calm breathing: likely to succeed', {fs: 17, w: 700, col: p.fail ? '#ff9a8a' : '#a8f0c0'});
+    G.bg('#181214', '#070506');
+    const f = G.k(.5, 5), c = G.ctx, load = p.fail ? .4 + .45 * f : .45, cap = p.fail ? .6 - .12 * f : .55 + .25 * f, rr = p.fail ? 18 + 20 * f : 18, b = Math.sin(G.turn('wn', rr / 60) * TAU), amp = p.fail ? .4 : 1;
+    // the chest working on its own: lungs, heart and the diaphragm that has to carry the load
+    c.save(); c.translate(-128, 10); c.scale(.97, .97); G.chest({rr, br: b * amp, r: {k: 1}, l: {k: 1}}); c.restore();
+    c.save(); c.lineCap = 'round'; for (const s of [-1, 1]) { const y = 520 + 11 * b * amp, x0 = 357, x1 = 357 + s * 236; for (const [w, q] of [[30, '#4a1210'], [25, G.mix('#b8443c', '#7a4a5a', p.fail ? f * .8 : 0)], [3, 'rgba(255,200,180,.55)']]) { c.strokeStyle = q; c.lineWidth = w; c.beginPath(); c.moveTo(x0, y + 6); c.quadraticCurveTo(357 + s * 120, y - 62, x1, y + 48); c.stroke(); } for (let i = 1; i < 12; i++) { const u = i / 12, x = x0 + (x1 - x0) * u, yy = y + 6 - 124 * u * (1 - u) + 42 * u * u; c.strokeStyle = 'rgba(255,196,176,.35)'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x, yy - 10); c.lineTo(x + s * 5, yy + 10); c.stroke(); } } c.restore();
+    G.bar(700, 150, 74, 270, load, '#ff9a7a', ''); G.bar(850, 150, 74, 270, cap, '#5fe08a', ''); G.text(737, 440, 'Load', {fs: 19, w: 800, col: '#ffb8a0'}); G.text(887, 440, 'Strength', {fs: 19, w: 800, col: '#a8f0c0'}); G.text(737, 466, 'stiff lungs, CO₂', {fs: 13, col: '#ffb8a0'}); G.text(887, 466, 'muscle, drive', {fs: 13, col: '#a8f0c0'});
+    G.readout(650, 500, 330, [[p.fail ? 'RSBI (rate / breath size in L) above 105: likely to fail' : 'RSBI (rate / breath size in L) under 105: likely to succeed', p.fail ? '#ff9a8a' : '#a8f0c0']], 15);
+    if (G.lab) { G.label(357 + 120, 494, p.fail ? 'Diaphragm tires' : 'Diaphragm pulls down', 500, 575, {}); G.label(250, 250, p.fail ? 'Fast, small breaths' : 'Calm, deep breaths', 80, 60, {}); }
     G.title(p.title || 'Weaning works when the breathing muscles can carry the load without the ventilator');
   };
   // V/Q: what the disease does to oxygen (step 3)

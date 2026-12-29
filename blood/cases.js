@@ -197,7 +197,7 @@
     tx: ['stoptx', 'furos', 'sitplus'], bad: ['morefluid'], smear: 'normo',
     next: [['Minute 0', 'Stop the transfusion, sit the patient up, oxygen.'], ['Minute 20', 'Furosemide; non-invasive ventilation if needed.'], ['Later', 'Transfuse single units slowly, with a diuretic, and recheck between units.']]});
   add('Transfusion', {id: 'trali', n: 'Hypoxia and hypotension after plasma', sex: 'M', age: 47,
-    story: 'Four hours after a plasma transfusion the patient becomes hypoxic with white lungs on the chest film. Blood pressure 84/50, temperature 38.4 \u00b0C.',
+    story: 'Four hours after a plasma transfusion the patient becomes hypoxic with white lungs on the chest film. Blood pressure 84/50, temperature 101.1 °F (38.4 °C).',
     L: {po2: 52, fio2: 0.6, pco2: 36, ph: 7.38, hco3: 21, bnp: 60, wbc: 3.2, neut: 50, plt: 160, hgb: 10.2, mcv: 90, mch: 30, rbc: 3.4},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['New hypoxemia within 6 hours of transfusion with bilateral infiltrates', 'HYPOtension and fever, BNP normal', 'Transient fall in white cells'],
@@ -206,7 +206,7 @@
     tx: ['stoptx', 'o2', 'lungprot', 'bank'], bad: ['furos'], smear: 'normo',
     next: [['Hour 0', 'Stop the transfusion, support oxygenation, lung-protective ventilation if intubated.'], ['Hour 6', 'Most improve within 48\u201396 hours; report to the blood service so the donor can be checked.'], ['Later', 'Male-predominant plasma donors reduced the risk of TRALI considerably.']]});
   add('Transfusion', {id: 'fnhtr', n: 'Fever during a platelet transfusion', sex: 'M', age: 39,
-    story: 'A 39-year-old man (musician) having platelets develops a temperature of 38.6 \u00b0C and rigors, but stays well with stable blood pressure.',
+    story: 'A 39-year-old man (musician) having platelets develops a temperature of 101.5 °F (38.6 °C) and rigors, but stays well with stable blood pressure.',
     L: {plt: 22, hgb: 9.0, wbc: 1.1, neut: 30, band: 5, ldh: 200, hapto: 100, tbili: 0.7, mcv: 90, mch: 30, rbc: 3.0},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Fever with rigors but no hemolysis, no hypotension, no hypoxia', 'Neutropenic from chemotherapy'],
@@ -244,7 +244,7 @@
     tx: ['flow', 'watch', 'vaccines'], bad: ['chemo0'], smear: 'cll',
     next: [['Day 0', 'Flow cytometry confirms the clone; count the lymphocytes, not the whites.'], ['Month 3', 'Watch and wait if asymptomatic: early treatment does not help.'], ['Ongoing', 'Infection risk from low immunoglobulins: vaccinate, treat fevers seriously; watch for autoimmune hemolysis.']]});
   add('Marrow', {id: 'fneut', n: 'Fever on day 10 after chemotherapy', sex: 'F', age: 46,
-    story: 'A 46-year-old 10 days after chemotherapy has a temperature of 38.5 \u00b0C and feels shivery. Blood pressure 104/62.',
+    story: 'A 46-year-old 10 days after chemotherapy has a temperature of 101.3 °F (38.5 °C) and feels shivery. Blood pressure 104/62.',
     L: {wbc: 0.6, neut: 10, band: 5, lymph: 70, hgb: 9.4, plt: 70, crp: 140, pct: 3.2, lac: 2.6, cr: 1.2, mcv: 90, mch: 30, rbc: 3.1},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Absolute neutrophil count 0.09 \u00d710\u00b3/\u00b5L: profound neutropenia', 'Fever with a rising CRP and procalcitonin', 'No localizing signs (there is no pus without neutrophils)'],

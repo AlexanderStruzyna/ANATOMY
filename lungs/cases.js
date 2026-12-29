@@ -1,12 +1,12 @@
-import {MORE} from './cases2.js?v=646';
-import {MORE3} from './cases3.js?v=646';
-import {MORE4} from './cases4.js?v=646';
-import {MORE5} from './cases5.js?v=646';
-import {MORE7} from './cases7.js?v=646';
-import {MORE8} from './cases8.js?v=646';
-import {MORE9} from './cases9.js?v=646';
-import {DEEP8} from './casedeep8.js?v=646';
-import {MORE6} from './cases6.js?v=646';
+import {MORE} from './cases2.js?v=676';
+import {MORE3} from './cases3.js?v=676';
+import {MORE4} from './cases4.js?v=676';
+import {MORE5} from './cases5.js?v=675';
+import {MORE7} from './cases7.js?v=676';
+import {MORE8} from './cases8.js?v=676';
+import {MORE9} from './cases9.js?v=676';
+import {DEEP8} from './casedeep8.js?v=676';
+import {MORE6} from './cases6.js?v=676';
 // ICU lung cases. pat: physiology overrides; start: support at the start; vs: what the 3D lungs show;
 // dx: what the treatments act on; key: the steps the Treat tab expects (in order of priority); harm: actions that hurt here.
 // Lesions: {lobe, dir, r, ty} are placed on the lobe surface when the case loads (ty: 1 consolidation, 2 haemorrhage, 3 tumour, 4 infarct, 5 bulla, 6 cavity, 7 ground glass, 8 abscess).
@@ -24,7 +24,7 @@ export const CASES = [
   key:[], pearls:['Peak pressure = resistance + compliance + PEEP. Plateau (inspiratory hold, flow zero) = compliance + PEEP only.', 'Peak − plateau > 10 means a resistance problem (bronchospasm, secretions, kinked or bitten tube). Both high means a compliance problem (ARDS, pneumothorax, mainstem tube, abdominal pressure).', 'Static compliance = VT ÷ (Pplat − PEEP). Normal in a ventilated adult is about 50–80 mL/cmH2O.', 'Driving pressure (Pplat − PEEP) under 15 is linked with better survival in ARDS.']},
 // ------------------------------------------------------------------ infection
 {id:'cap-rll', view:'right', grp:'Infection', t:'Right lower lobe pneumonia (sepsis)', sum:'68-year-old man (retired teacher), 3 days of fever, productive cough, right-sided pleuritic pain. Confused today.',
-  exam:['T 39.1 °C, RR 28, HR 112, BP 98/58, SpO2 88% on room air', 'Bronchial breathing and crackles right base, dull to percussion', 'CURB-65 = 4: confusion, raised urea (BUN), diastolic BP 60 or less, age 65 or more. RR 28 does not score (it needs 30).'],
+  exam:['T 102.4 °F (39.1 °C), RR 28, HR 112, BP 98/58, SpO2 88% on room air', 'Bronchial breathing and crackles right base, dull to percussion', 'CURB-65 = 4: confusion, raised urea (BUN), diastolic BP 60 or less, age 65 or more. RR 28 does not score (it needs 30).'],
   cxr:'Dense right lower zone consolidation with air bronchograms; the right hemidiaphragm is blurred (silhouette sign) but the right heart border is sharp (middle lobe spared).',
   labs:'WBC 19, CRP 280, lactate 3.1, BUN 34 mg/dL (raised). Blood and sputum cultures sent.',
   pat:{shunt:0.24, C:0.055, drive:1.5, temp:39.1, HR0:100, MAP0:74, preload:0.6, lact:3.1, HCO3:21, pain:0.4, vq:0.1}, start:{}, vs:{cons:[0, 0, 0.95, 0, 0], posture:'semi'},
@@ -46,28 +46,28 @@ export const CASES = [
   key:['hfnc', 'steroid', 'prone'], harm:{abx:'Viral pneumonia: antibiotics only if bacterial co-infection is suspected.'},
   pearls:['Silent ("happy") hypoxia: low SpO2 with little distress because CO2 is still normal; CO2, not O2, is what drives the feeling of breathlessness.', 'Dexamethasone 6 mg for 10 days in patients needing oxygen (RECOVERY).', 'HFNC plus awake proning may avoid intubation; watch the ROX index (SpO2/FiO2 ÷ RR): < 3.85 at 12 h predicts failure.']},
 {id:'tb', grp:'Infection', t:'Reactivation tuberculosis (cavity)', sum:'36-year-old woman (office manager) with 2 months of night sweats, weight loss and blood-streaked sputum.',
-  exam:['T 38.0 °C, RR 20, SpO2 94% on room air', 'Crackles right apex', 'Cachectic'],
+  exam:['T 100.4 °F (38.0 °C), RR 20, SpO2 94% on room air', 'Crackles right apex', 'Cachectic'],
   cxr:'Right upper lobe cavity with thick walls and surrounding consolidation; nodules elsewhere (endobronchial spread).',
   pat:{sex:'F', ht:163, shunt:0.08, drive:1.15, temp:38.0}, start:{}, vs:{posture:'upright', les:[{lobe:RUL, dir:[-0.3, 1, -0.4], r:3.2, ty:6}, {lobe:RUL, dir:[-0.6, 0.6, 0.3], r:2.4, ty:1}]},
   dx:{tb:true}, img:'tb',
   key:['nc'], harm:{abx:'Empirical broad-spectrum antibiotics (especially fluoroquinolones) can mask TB: get sputum AFB/PCR first.', niv:'Aerosol-generating without a need.'},
   pearls:['Reactivation TB likes the apical and posterior segments of the upper lobes (high oxygen tension).', 'Airborne isolation (N95, negative pressure) until three sputum smears or a PCR are negative.', 'Treatment: RIPE (rifampin, isoniazid, pyrazinamide, ethambutol) for 2 months, then rifampin + isoniazid for 4 months.']},
 {id:'pcp', grp:'Infection', t:'Pneumocystis pneumonia (HIV, CD4 under 200)', sum:'34-year-old woman with untreated HIV: 3 weeks of dry cough, fever and breathlessness that is worse on walking. Desaturates to 82% walking to the bathroom.',
-  exam:['T 38.2 °C, RR 28, SpO2 88% on room air at rest', 'Chest sounds nearly clear', 'Oral thrush'],
+  exam:['T 100.8 °F (38.2 °C), RR 28, SpO2 88% on room air at rest', 'Chest sounds nearly clear', 'Oral thrush'],
   cxr:'Bilateral, symmetrical, perihilar ground-glass haze; can look normal early. Pneumatoceles and pneumothorax can occur.', labs:'PaO2 58 on room air, A–a gradient 48. LDH high, beta-D-glucan positive. CD4 90.',
   pat:{sex:'F', ht:163, shunt:0.24, C:0.055, drive:1.35, temp:38.2, vq:0.2}, start:{}, vs:{ggo:0.85, posture:'semi'},
   dx:{pcp:true, infection:false}, img:'pcp',
   key:['nrb', 'steroid', 'abx'], harm:{niv:'Possible, but watch for pneumothorax (pneumatoceles).'},
   pearls:['PaO2 under 70 mmHg or A–a gradient 35 or more: give prednisone within 72 h of starting treatment (40 mg twice daily, tapered over 21 days). It lowers mortality.', 'Treatment: trimethoprim–sulfamethoxazole for 21 days; check for sulfa allergy and G6PD.', 'Prophylaxis with TMP-SMX when CD4 under 200. Start antiretrovirals within 2 weeks.']},
 {id:'abscess', view:'right', grp:'Infection', t:'Lung abscess (after aspiration)', sum:'58-year-old woman with alcohol use disorder and poor teeth, 3 weeks of fever, weight loss and foul-smelling sputum.',
-  exam:['T 38.4 °C, RR 22, SpO2 93% on room air', 'Crackles over the back of the right upper chest', 'Putrid breath, dental caries'],
+  exam:['T 101.1 °F (38.4 °C), RR 22, SpO2 93% on room air', 'Crackles over the back of the right upper chest', 'Putrid breath, dental caries'],
   cxr:'Thick-walled cavity with an air–fluid level in the posterior segment of the right upper lobe.', labs:'WBC 18. Sputum: mixed anaerobes.',
   pat:{sex:'F', ht:163, shunt:0.1, drive:1.2, temp:38.4, secretions:0.6}, start:{}, vs:{posture:'upright', les:[{lobe:RUL, dir:[-0.3, 0.2, -1], r:3.4, ty:8}, {lobe:RUL, dir:[-0.4, 0.1, -0.9], r:4, ty:1}]},
   dx:{infection:true, aspiration:true, secretions:true}, img:'abscess',
   key:['abx'], harm:{ctubeR:'A chest drain into a lung abscess can cause a bronchopleural fistula; most drain through the airways.', bronch:'Usually not needed unless a tumor or foreign body is suspected.'},
   pearls:['Aspiration while lying down seeds the posterior upper lobe and superior lower lobe segments.', 'Treatment: ampicillin–sulbactam (or a carbapenem) for weeks, until the cavity shrinks; oral teeth care.', 'Abscess (inside lung, round, thick wall, air–fluid level same length on both views) versus empyema (pleural, lens-shaped, split pleura sign).']},
 {id:'empyema', view:'left', grp:'Infection', t:'Parapneumonic effusion / empyema', sum:'55-year-old man (bank teller), pneumonia treated for 6 days but still spiking fevers. New dullness on the left.',
-  exam:['T 38.6 °C, RR 24, SpO2 92% on 2 L', 'Stony dull left base, absent breath sounds'],
+  exam:['T 101.5 °F (38.6 °C), RR 24, SpO2 92% on 2 L', 'Stony dull left base, absent breath sounds'],
   cxr:'Large left pleural collection with a lenticular (D-shaped) edge; left lower lobe compressed.',
   pat:{shunt:0.14, drive:1.3, temp:38.6, C:0.06}, start:{dev:'nc', devSet:{L:2}}, vs:{flu:[0, 1300], fluT:[0, 3], lob:[0, 0, 0, 0, 0.55], cons:[0, 0, 0, 0, 0.4], posture:'upright'},
   dx:{infection:true, empyema:true, effusion:1}, img:'empyema',
@@ -200,7 +200,7 @@ export const CASES = [
   key:['doac', 'pain'], harm:{tpa:'Low-risk PE: lysis only adds bleeding risk.', intubate:'Not needed: stable and oxygenating.', nrb:'SpO2 is 96%: no oxygen needed.'},
   pearls:['Risk stratify: sPESI 0 and no RV strain → low risk (AHA/ACC category B): treat at home with a DOAC if the social situation allows (Hestia rules).', 'Rule out first: low pre-test probability → PERC rule; otherwise D-dimer (age-adjusted over 50: age × 10 ng/mL); then CTPA.', 'Stop estrogen; anticoagulate at least 3 months. Small segmental clots still need treatment; isolated subsegmental PE without DVT can sometimes be watched.']},
 {id:'pe-infarct', view:'right', grp:'Pulmonary embolism', t:'PE with pulmonary infarction (wedge, hemoptysis)', sum:'55-year-old man (real estate agent) with cancer on chemotherapy: sharp right lower chest pain on breathing, coughing up streaks of blood.',
-  exam:['RR 22, SpO2 93% on room air, BP 138/82, HR 104, T 37.9 °C', 'Pleural rub right base', 'Small right effusion'],
+  exam:['RR 22, SpO2 93% on room air, BP 138/82, HR 104, T 100.2 °F (37.9 °C)', 'Pleural rub right base', 'Small right effusion'],
   cxr:'Peripheral wedge-shaped opacity at the right base touching the pleura (Hampton hump) and a small effusion.', labs:'D-dimer high; troponin normal.',
   pat:{age:55, alveolarDead:0.14, shunt:0.07, drive:1.35, HR0:102, pain:0.7, temp:37.9}, start:{}, vs:{clots:[{at:'RLL', k:1}], pah:0.2, flu:[180, 0], fluT:[1.6, 0], les:[{lobe:2, dir:[-0.6, -0.55, -0.3], r:3.2, ty:4}, {lobe:2, dir:[-0.4, -0.7, 0.35], r:2.2, ty:4}], posture:'semi'},
   dx:{pe:true, massive:false}, img:'pe',
@@ -235,7 +235,7 @@ export const CASES = [
   key:['nc', 'lmwh'], harm:{doac:'DOACs cross the placenta.', supine:'Lying flat at 32 weeks compresses the IVC (aortocaval compression): keep left tilt.', tpa:'Not in a stable patient (bleeding, placental abruption).'},
   pearls:['Pregnancy raises clot risk about 5-fold (highest just after delivery). LMWH is the treatment; warfarin and DOACs are avoided.', 'Breathlessness is common in pregnancy, but tachycardia, hypoxia and a swollen leg are not normal.', 'Keep a left lateral tilt to avoid aortocaval compression.']},
 {id:'fat-embolism', grp:'Pulmonary embolism', t:'Fat embolism syndrome (after femur fracture)', sum:'22-year-old motorcyclist, closed femur fracture 36 hours ago, not yet fixed. Now confused and hypoxic with a rash.',
-  exam:['RR 30, SpO2 86% on room air, HR 124, T 38.3 °C', 'Petechiae on the chest, armpits and conjunctivae', 'GCS 13, new confusion'],
+  exam:['RR 30, SpO2 86% on room air, HR 124, T 100.9 °F (38.3 °C)', 'Petechiae on the chest, armpits and conjunctivae', 'GCS 13, new confusion'],
   cxr:'Diffuse fluffy bilateral opacities ("snowstorm").', labs:'Low platelets, anemia; fat globules in urine (not needed for diagnosis).',
   pat:{age:22, shunt:0.24, alveolarDead:0.15, C:0.055, drive:1.7, HR0:120, temp:38.3, gcs:13, vq:0.2}, start:{}, vs:{clots:[{at:'sR', k:0.35}, {at:'sL', k:0.35}], ggo:0.75, ards:0.25, pah:0.3, posture:'semi'},
   dx:{fat:true, ards:false}, img:'ards',
@@ -249,7 +249,7 @@ export const CASES = [
   key:['airpos', 'nrb', 'hbo'], harm:{heparin:'Air is not clot.', tpa:'Air is not clot.', situp:'Sitting up lets more air in through the line site; lie head down.'},
   pearls:['Prevent it: remove central lines with the patient flat or head down, during exhalation (or Valsalva), and cover the site with an occlusive dressing.', 'Treatment: occlude the entry site, left lateral and Trendelenburg (Durant), 100% oxygen, aspirate through a catheter in the right heart, CPR if arrested, hyperbaric oxygen for arterial (brain) air.']},
 {id:'septic-emboli', view:'back', grp:'Pulmonary embolism', t:'Septic emboli (tricuspid endocarditis)', sum:'34-year-old woman who injects drugs: 2 weeks of fevers, cough and pleuritic pain.',
-  exam:['T 39.4 °C, RR 26, SpO2 91% on room air, HR 118, BP 104/62', 'Pansystolic murmur louder on inspiration (tricuspid regurgitation)', 'Track marks on both arms'],
+  exam:['T 102.9 °F (39.4 °C), RR 26, SpO2 91% on room air, HR 118, BP 104/62', 'Pansystolic murmur louder on inspiration (tricuspid regurgitation)', 'Track marks on both arms'],
   cxr:'Multiple round peripheral nodules in both lungs, several cavitating.', labs:'Blood cultures: Staphylococcus aureus in 3 of 3. Echo: large tricuspid vegetation.',
   pat:{sex:'F', ht:163, age:34, shunt:0.15, alveolarDead:0.15, drive:1.5, HR0:116, MAP0:76, temp:39.4, lact:2.4, pain:0.4}, start:{}, vs:{les:[{lobe:2, dir:[-0.5, -0.4, -0.7], r:2.0, ty:6}, {lobe:4, dir:[0.6, -0.4, -0.6], r:1.9, ty:6}, {lobe:0, dir:[-0.7, 0.2, -0.6], r:1.6, ty:8}, {lobe:3, dir:[0.7, 0.1, -0.6], r:1.7, ty:6}, {lobe:1, dir:[-0.7, 0, 0.5], r:1.5, ty:8}, {lobe:4, dir:[0.5, -0.7, 0.3], r:1.5, ty:8}], posture:'semi'},
   dx:{infection:true, sepsis:true}, img:'tb',
@@ -351,14 +351,14 @@ export const CASES = [
   key:['hfnc', 'steroid'], harm:{intubate:'Mechanical ventilation in end-stage IPF has a very high mortality: discuss goals of care first (unless a transplant bridge).'},
   pearls:['Stiff, small lungs: low compliance, rapid shallow breathing, desaturation with exertion.', 'Antifibrotics (nintedanib, pirfenidone) slow decline; acute exacerbations carry about 50% hospital mortality.']},
 {id:'epiglottitis', grp:'Toxic and other', t:'Epiglottitis (upper airway obstruction)', sum:'45-year-old woman (pastor) with 8 hours of severe sore throat, muffled "hot potato" voice, drooling, now sitting forward with soft stridor.',
-  exam:['T 39.1 °C, RR 28, SpO2 93% on room air, HR 124', 'Tripod position, drooling, cannot swallow saliva', 'Inspiratory stridor; pain on gently moving the larynx'],
+  exam:['T 102.4 °F (39.1 °C), RR 28, SpO2 93% on room air, HR 124', 'Tripod position, drooling, cannot swallow saliva', 'Inspiratory stridor; pain on gently moving the larynx'],
   cxr:'Lateral neck: swollen epiglottis ("thumb sign"). Do not send an unstable patient to X-ray.',
   pat:{sex:'F', ht:163, upper:0.5, stridor:0.9, drive:1.4, temp:39.1, HR0:100}, start:{}, vs:{posture:'upright'},
   dx:{stridorRisk:true, infection:true, epig:true}, img:'epiglottitis',
   key:['situp', 'intubate', 'abx'], harm:{supine:'Lying flat lets the swollen epiglottis fall back and close the airway.', sedate:'Sedation can cause complete obstruction.', niv:'A mask does not get past the obstruction.'},
   pearls:['Keep them sitting up, do not examine the throat with a tongue depressor, and call anesthesia and ENT: airway in the OR (awake fiberoptic intubation, surgical airway ready).', 'Ceftriaxone (plus vancomycin if MRSA risk) for Haemophilus influenzae, streptococci and staphylococci.', 'Now more common in adults than children thanks to the Hib vaccine.']},
 {id:'drowning', grp:'ARDS and edema', t:'Drowning (fresh water)', sum:'22-year-old pulled from a lake after 4 minutes under water, brief CPR on the shore, now coughing pink froth and confused.',
-  exam:['RR 34, SpO2 82% on non-rebreather, GCS 13', 'Crackles throughout both lungs', 'T 35.1 °C'],
+  exam:['RR 34, SpO2 82% on non-rebreather, GCS 13', 'Crackles throughout both lungs', 'T 95.2 °F (35.1 °C)'],
   cxr:'Bilateral patchy opacities (washed-out surfactant, non-cardiogenic pulmonary edema).',
   pat:{C:0.034, shunt:0.36, recruit:0.6, ards:true, drive:1.7, temp:35.1, gcs:13, vq:0.12}, start:{dev:'nrb', devSet:{L:15}},
   vs:{ards:0.7, cons:[0, 0, 0.25, 0, 0.25], posture:'semi'},
@@ -396,7 +396,7 @@ export const CASES = [
   key:['ctubeL', 'situp'], harm:{ctubeR:'Wrong side.', abx:'Chyle is sterile and bacteriostatic: no infection to treat.'},
   pearls:['The thoracic duct runs up the right of the esophagus and crosses to the left at about T5: surgery on the esophagus, aorta or spine can injure it.', 'Treat: drain, stop fat in the gut (NPO (nothing by mouth) or a medium-chain triglyceride diet, which goes straight to the portal vein), octreotide; duct ligation or embolization if more than about 1 L/day persists.', 'Losing chyle means losing fat, protein and lymphocytes: malnutrition and immune weakness follow.']},
 {id:'bronchiect', grp:'Infection', t:'Bronchiectasis exacerbation (Pseudomonas)', sum:'48-year-old man (chef) with bronchiectasis after childhood whooping cough. A week of more and greener sputum (now a cupful a day), fever and breathlessness.',
-  exam:['T 38.2 °C, RR 26, SpO2 91% on room air', 'Coarse crackles at both bases that shift with coughing', 'Clubbing'],
+  exam:['T 100.8 °F (38.2 °C), RR 26, SpO2 91% on room air', 'Coarse crackles at both bases that shift with coughing', 'Clubbing'],
   cxr:'Thick-walled, dilated airways at both bases ("tram lines" and ring shadows). CT: bronchi wider than the artery beside them ("signet ring"), not tapering toward the edge.',
   labs:'Sputum grows Pseudomonas aeruginosa (seen before). CRP 120.',
   pat:{drive:1.7, temp:38.2, shunt:0.14, secretions:0.6, cough:0.7, R:7, Rexp:9, vq:0.2, wheeze:0.3}, start:{}, vs:{muc:[0.3, 0.4, 0.8, 0.2, 0.8, 0.5, 0.4, 0.5], cons:[0, 0.3, 0.45, 0, 0.45], hyp:0.25, posture:'upright'},
@@ -412,14 +412,14 @@ export const CASES = [
   key:['hfnc', 'steroid', 'ivig'], harm:{heparin:'Anticoagulation pours more blood into the alveoli.', abx:'Not an infection (send cultures, but immunosuppression is the treatment).'},
   pearls:['Hemoptysis is absent in about a third of DAH: a falling Hb with new infiltrates is the clue.', 'Pulmonary-renal syndrome: anti-GBM (Goodpasture) disease, ANCA vasculitis (granulomatosis with polyangiitis, microscopic polyangiitis) and lupus.', 'Treatment: pulse methylprednisolone 1 g daily for 3 days, plasma exchange (removes anti-GBM antibody) and cyclophosphamide or rituximab.', 'Smoking damages the alveolar membrane and unmasks the basement membrane: anti-GBM patients who smoke get lung hemorrhage much more often.']},
 {id:'hape', view:'back', grp:'ARDS and edema', t:'High-altitude pulmonary edema (HAPE)', sum:'34-year-old trekker on day 2 at 4,300 m after a fast ascent. Breathless at rest, dry cough turning pink and frothy. Was fit and well at sea level.',
-  exam:['RR 30, HR 120, SpO2 64% on room air (expected about 85% at this altitude)', 'Crackles in the right mid-zone and both bases', 'T 37.8 °C, mild cyanosis, no leg swelling, normal JVP'],
+  exam:['RR 30, HR 120, SpO2 64% on room air (expected about 85% at this altitude)', 'Crackles in the right mid-zone and both bases', 'T 100 °F (37.8 °C), mild cyanosis, no leg swelling, normal JVP'],
   cxr:'Patchy, uneven airspace shadowing (often right middle zone first) with a normal-sized heart.',
   pat:{age:34, shunt:0.53, drive:1.8, HR0:118, temp:37.8, vq:0.2}, start:{}, vs:{edema:0.7, ggo:0.35, pah:0.7, cons:[0, 0.45, 0.3, 0, 0.25], les:[{lobe:RML, dir:[-0.6, 0, 0.6], r:3.4, ty:7}], posture:'upright'},
   dx:{hape:true}, img:'hape',
   key:['nrb', 'descent', 'situp'], harm:{lasix:'HAPE is not fluid overload (the patient is usually dry): diuretics drop the blood pressure without helping.', fluids:'Adds to leaky lungs.'},
   pearls:['Hypoxic pulmonary vasoconstriction is patchy, so the open vessels take all the flow at very high pressure and leak (non-cardiogenic edema with a normal heart).', 'Treat: descend at least 300 to 1,000 m, oxygen to SpO2 over 90%, a portable hyperbaric bag if descent is impossible, nifedipine to lower PA pressure.', 'Prevention: ascend slowly (sleeping height up by no more than 300 to 500 m a day above 3,000 m); nifedipine for people who had HAPE before.', 'Acetazolamide prevents acute mountain sickness; dexamethasone treats high-altitude cerebral edema (HACE).']},
 {id:'vap', view:'left', grp:'Infection', t:'Ventilator-associated pneumonia', sum:'Day 6 on the ventilator after a head injury. New fever, more and thicker secretions from the tube, and a rising oxygen need.',
-  exam:['T 38.9 °C, HR 112, BP 104/62', 'Purulent secretions from the tube; crackles left base', 'FiO2 raised from 35% to 60% overnight; PEEP 8'],
+  exam:['T 102 °F (38.9 °C), HR 112, BP 104/62', 'Purulent secretions from the tube; crackles left base', 'FiO2 raised from 35% to 60% overnight; PEEP 8'],
   cxr:'New left lower lobe consolidation behind the heart.',
   labs:'WBC 17; endotracheal aspirate culture: Gram-negative rods (later Pseudomonas). Procalcitonin rising.',
   pat:{shunt:0.26, C:0.05, temp:38.9, HR0:108, sedation:0.85, gcs:7, secretions:0.85, drive:1.1, MAP0:76}, start:{intubated:true, vent:{VT:480, RR:16, PEEP:8, FiO2:60, Plim:45}}, vs:{cons:[0, 0, 0, 0, 0.9], muc:[0, 0, 0, 0, 0.6, 0, 0.5, 0.4], dev:{ett:'trach'}, posture:'semi'},
@@ -443,7 +443,7 @@ export const CASES = [
   pearls:['PH: mean PA pressure over 20 mmHg. Pre-capillary (PAH) has a normal wedge (15 or less) and PVR over 2 Wood units.', 'Group 1 PAH (idiopathic, heritable BMPR2, drugs, connective tissue disease, HIV, portal hypertension, congenital shunts) is treated with endothelin receptor antagonists, PDE5 inhibitors, and prostacyclins.', 'Syncope, right heart failure and a low cardiac output mark high risk: start a parenteral prostacyclin (epoprostenol) and refer to a PH center.', 'Vasoreactivity testing: the few who respond to inhaled nitric oxide can be treated with high-dose calcium channel blockers.']},
 // ------------------------------------------------------------------ more cases (2026-12-06)
 {id:'legionella', view:'right', grp:'Infection', t:'Legionella pneumonia: right upper lobe, low sodium, diarrhea', sum:'61-year-old smoker back from a cruise with a hotel stay. High fever, dry cough, diarrhea and confusion.',
-  exam:['T 40.0 °C, RR 30, HR 96 (relative bradycardia), BP 102/60, SpO2 87% on room air', 'Crackles right upper zone', 'Confused; loose stools'],
+  exam:['T 104 °F (40.0 °C), RR 30, HR 96 (relative bradycardia), BP 102/60, SpO2 87% on room air', 'Crackles right upper zone', 'Confused; loose stools'],
   cxr:'Right upper lobe consolidation that keeps spreading over the first days despite treatment.',
   labs:'Na 126, ALT raised, CPK raised, phosphate low. Urinary Legionella antigen positive (serogroup 1).',
   pat:{shunt:0.26, C:0.055, drive:1.9, temp:40, HR0:72, MAP0:74, preload:0.6, lact:2.6, HCO3:21, vq:0.1, gcs:13}, start:{}, vs:{cons:[0.95, 0, 0, 0, 0], posture:'semi'},
@@ -451,7 +451,7 @@ export const CASES = [
   key:['nc', 'abx', 'fluids', 'semi'], harm:{lasix:'Septic and dry: diuretics worsen shock.'},
   pearls:['Clues to Legionella: hyponatremia, diarrhea, confusion, high fever with relative bradycardia, raised liver enzymes, recent travel or water systems (cooling towers, hot tubs).', 'Beta-lactams alone do NOT cover it: give a macrolide (azithromycin) or a fluoroquinolone (levofloxacin).', 'Urinary antigen detects only serogroup 1; send a PCR of sputum too. Notify public health.']},
 {id:'mrsa-flu', view:'back', grp:'Infection', t:'Necrotizing MRSA pneumonia after influenza', sum:'29-year-old woman (police dispatcher) with influenza for 4 days, now coughing blood and rapidly worsening breathlessness and shock.',
-  exam:['T 39.4 °C, RR 38, HR 136, BP 84/46, SpO2 84% on non-rebreather', 'Bilateral crackles, hemoptysis', 'Mottled knees, lactate 5'],
+  exam:['T 102.9 °F (39.4 °C), RR 38, HR 136, BP 84/46, SpO2 84% on non-rebreather', 'Bilateral crackles, hemoptysis', 'Mottled knees, lactate 5'],
   cxr:'Multifocal bilateral consolidation with early cavities; effusions.',
   labs:'WBC 2.1 (leukopenia is a bad sign), influenza A PCR positive, MRSA nasal swab positive. Sputum: Gram-positive cocci in clusters.',
   pat:{sex:'F', ht:163, shunt:0.38, C:0.04, drive:2.4, temp:39.4, HR0:130, MAP0:60, preload:0.5, lact:5, HCO3:18, vq:0.12, ards:true, recruit:0.4}, start:{dev:'nrb', devSet:{L:15}},
@@ -460,7 +460,7 @@ export const CASES = [
   key:['intubate', 'vt6', 'peep', 'abx', 'norepi'], harm:{niv:'NIV in fast-progressing shock and ARDS delays intubation and raises mortality.', lasix:'In shock: worsens perfusion.'},
   pearls:['Post-influenza Staphylococcus aureus pneumonia (Panton-Valentine leukocidin strains) can kill healthy young adults in hours: cavities, hemoptysis, leukopenia.', 'Add vancomycin or linezolid to the CAP regimen (linezolid also suppresses toxin), plus oseltamivir.', 'Lung-protective ventilation, early prone positioning; ECMO referral if refractory.']},
 {id:'acs-sickle', view:'back', grp:'Infection', t:'Acute chest syndrome in sickle cell disease', sum:'22-year-old woman (college student) with sickle cell anemia admitted with a pain crisis. On day 2 she has chest pain, fever and falling oxygen saturations.',
-  exam:['T 38.6 °C, RR 30, SpO2 89% on room air, HR 118', 'Crackles at both bases', 'Splinting from rib and back pain; on large doses of opioids'],
+  exam:['T 101.5 °F (38.6 °C), RR 30, SpO2 89% on room air, HR 118', 'Crackles at both bases', 'Splinting from rib and back pain; on large doses of opioids'],
   cxr:'New bilateral lower lobe opacities (often lags behind the symptoms).',
   labs:'Hb 6.4 (baseline 8.2), reticulocytes high, WBC 18. ABG PaO2 58.',
   pat:{sex:'F', ht:165, shunt:0.16, C:0.05, drive:1.6, temp:38.6, HR0:88, Hb:6.4, pain:0.8, vq:0.18}, start:{}, vs:{cons:[0, 0, 0.7, 0, 0.6], posture:'semi'},
@@ -489,7 +489,7 @@ export const CASES = [
   key:['niv', 'situp'], harm:{nrb:'High-flow oxygen without ventilatory support worsens CO2 retention in neuromuscular hypoventilation.', sedate:'Sedatives suppress breathing.'},
   pearls:['NIV when FVC falls below 50%, orthopnea, PaCO2 45 or more, or nocturnal desaturation: NIV prolongs survival and improves quality of life in ALS.', 'Cough assist (mechanical insufflation-exsufflation) clears secretions when the cough is weak.', 'Discuss tracheostomy and end-of-life wishes early, before a crisis.']},
 {id:'salicylate', grp:'Toxic and other', t:'Salicylate overdose: breathing fast for two reasons', sum:'27-year-old took a bottle of aspirin 6 hours ago. Ringing ears, vomiting, sweating and breathing very fast.',
-  exam:['RR 34, deep, SpO2 98% on room air, HR 118', 'Tinnitus, sweating, T 38.2 °C', 'Agitated (a bad sign: brain salicylate is rising)'],
+  exam:['RR 34, deep, SpO2 98% on room air, HR 118', 'Tinnitus, sweating, T 100.8 °F (38.2 °C)', 'Agitated (a bad sign: brain salicylate is rising)'],
   cxr:'Normal (non-cardiogenic pulmonary edema can appear in severe poisoning).',
   labs:'pH 7.48, PaCO2 22, HCO3 15: respiratory alkalosis plus a high anion gap metabolic acidosis. Salicylate level high; glucose normal.',
   pat:{HCO3:15, drive:3, lact:3, temp:38.2, HR0:115, preload:0.7, anxiety:0.5, RR0:30}, start:{}, vs:{posture:'semi'},
@@ -511,7 +511,7 @@ export const CASES = [
   key:['nc', 'supine'], harm:{lasix:'Not fluid overload; diuresis can tip the kidneys into hepatorenal failure.', tpa:'There is no clot.'},
   pearls:['Dilated pulmonary capillaries in the lung bases (from liver disease) let blood pass too fast to pick up oxygen; standing sends more blood to the bases (orthodeoxia, platypnea).', 'Long-term oxygen helps symptoms; liver transplantation cures it. Severe HPS (PaO2 under 60) gets priority points (MELD exception).', 'Portopulmonary hypertension is the opposite vascular problem of liver disease: pulmonary arterial hypertension.']},
 {id:'atelect', view:'back', grp:'Breathing control and muscles', t:'Post-operative atelectasis in obesity', sum:'58-year-old (BMI 44) on day 1 after open abdominal surgery. Shallow breathing from pain, SpO2 falling to 89% on 4 L.',
-  exam:['RR 26, SpO2 89% on 4 L nasal cannula, T 37.8 °C', 'Reduced breath sounds both bases', 'Wound pain 8/10; lying flat in bed'],
+  exam:['RR 26, SpO2 89% on 4 L nasal cannula, T 100 °F (37.8 °C)', 'Reduced breath sounds both bases', 'Wound pain 8/10; lying flat in bed'],
   cxr:'Low lung volumes with bibasal plate-like (discoid) atelectasis; raised hemidiaphragms.',
   pat:{ht:170, wt:128, shunt:0.30, C:0.04, recruit:0.6, abdo:0.6, pain:0.8, drive:1.4, secretions:0.3}, start:{dev:'nc', devSet:{L:4}}, vs:{lob:[0, 0, 0.6, 0, 0.6], posture:'supine'},
   dx:{}, img:'atelectasis',

@@ -1,18 +1,18 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=661';
+import * as C from './core.js?v=674';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, keyFor} from './info.js?v=661';
-import {CASES, GROUPS, caseById} from './cases.js?v=661';
-import {EXAMS, REVIEW} from './exam.js?v=661';
-import {QB} from './qbank.js?v=661';
-import {IMG, IMGP} from './images.js?v=661';
-import {initTreat} from './treat.js?v=661';
-import {initLearn} from './learn.js?v=661';
-import * as PGX from './pregui.js?v=661';
-import './travel.js?v=661';
-import * as LAB from './labour.js?v=661';
-import * as TLM from './timeline.js?v=661';
+import {INFO, keyFor} from './info.js?v=676';
+import {CASES, GROUPS, caseById} from './cases.js?v=676';
+import {EXAMS, REVIEW} from './exam.js?v=676';
+import {QB} from './qbank.js?v=676';
+import {IMG, IMGP} from './images.js?v=674';
+import {initTreat} from './treat.js?v=676';
+import {initLearn} from './learn.js?v=674';
+import * as PGX from './pregui.js?v=674';
+import './travel.js?v=676';
+import * as LAB from './labour.js?v=674';
+import * as TLM from './timeline.js?v=676';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -223,7 +223,7 @@ function hormones(day) {   // relative levels (0-1) for the chart: FSH, LH, estr
   const g = (x, m, s) => Math.exp(-(((x - m) / s) ** 2));
   return {fsh:0.35 + 0.25 * g(day, 3, 4) + 0.3 * g(day, 13.5, 0.9), lh:0.2 + 0.8 * g(day, 13.8, 0.8), e2:0.15 + 0.75 * g(day, 12.8, 2.4) + 0.35 * g(day, 21, 3.2), p4:0.05 + 0.85 * g(day, 21, 3.6)};
 }
-const PHASE = d => d <= 5 ? 'Menstrual phase: progesterone has fallen, the functional endometrium sheds. FSH rises to recruit follicles.' : d < 13 ? 'Follicular (proliferative) phase: the dominant follicle grows and makes estradiol; the endometrium thickens; cervical mucus becomes thin and stretchy.' : d <= 15 ? 'Ovulation: estradiol switches to positive feedback, the LH surge ruptures the follicle ~24–36 h after it starts. Fertile window: the 5 days before and the day of ovulation.' : d <= 26 ? 'Luteal (secretory) phase, a fairly fixed ~14 days (cycle-length differences come from the follicular phase): the corpus luteum makes progesterone; the endometrium becomes secretory; basal temperature rises ~0.3–0.5 °C. If pregnant, hCG keeps the corpus luteum alive.' : 'Late luteal: the corpus luteum regresses (corpus albicans), progesterone falls, spiral arteries constrict, and menses follows.';
+const PHASE = d => d <= 5 ? 'Menstrual phase: progesterone has fallen, the functional endometrium sheds. FSH rises to recruit follicles.' : d < 13 ? 'Follicular (proliferative) phase: the dominant follicle grows and makes estradiol; the endometrium thickens; cervical mucus becomes thin and stretchy.' : d <= 15 ? 'Ovulation: estradiol switches to positive feedback, the LH surge ruptures the follicle ~24–36 h after it starts. Fertile window: the 5 days before and the day of ovulation.' : d <= 26 ? 'Luteal (secretory) phase, a fairly fixed ~14 days (cycle-length differences come from the follicular phase): the corpus luteum makes progesterone; the endometrium becomes secretory; basal temperature rises ~0.5–0.9 °F (0.3–0.5 °C). If pregnant, hCG keeps the corpus luteum alive.' : 'Late luteal: the corpus luteum regresses (corpus albicans), progesterone falls, spiral arteries constrict, and menses follows.';
 const WEEK = w => w < 12 ? 'First trimester: organogenesis (embryonic weeks 3–8 after conception, i.e. gestational weeks 5–10, are the most sensitive to teratogens). hCG rises ~50–100% every 48 h early (a rise under ~35% in 48 h is worrying) and peaks at 8–10 weeks. Fetal heart visible from ~6 weeks on transvaginal ultrasound.' : w < 20 ? 'Second trimester: the uterus rises out of the pelvis (12 weeks). Quickening at 16–20 weeks. Anatomy scan at 18–22 weeks. BP lowest now.' : w < 28 ? 'Fundus at the umbilicus at 20 weeks. Viability ~22–24 weeks. Glucose screening at 24–28 weeks. After 20 weeks, lying flat compresses the IVC: tilt left.' : w < 37 ? 'Third trimester: anti-D at 28 weeks if Rh-negative; Tdap at 27–36 weeks; GBS swab at 36–37+6 weeks; cardiac output and plasma volume near their peak; watch BP for pre-eclampsia.' : 'Term: early 37–38+6, full 39–40+6, late 41–41+6 weeks. In a first pregnancy the head often engages before labor (lightening), the cervix ripens. Induction is offered at 41 weeks; at 39 weeks for some.';
 function renderCycle() {
   const host = $('#p-cyc'); const P = S.preg;
@@ -356,7 +356,7 @@ TLM.initTimeline(UI);
 function renderCase(c) {
   const im = c.cbuilt ? null : IMG[c.id];
   $('#caseBody').innerHTML = `<h2>${esc(c.n)}</h2><button class="btn sm go tlstart" id="tlgo" title="Watch this case unfold step by step, animated on the model">🎬 Step by step</button>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}<p class="small">${esc(c.g)}</p><p>${esc(c.story)}</p>
-    <div class="kv"><div><b>${c.v.hr}</b><span>HR</span></div><div><b>${c.v.sbp}/${c.v.dbp}</b><span>BP</span></div><div><b>${c.v.spo2}%</b><span>SpO₂</span></div><div><b>${c.v.rr}</b><span>RR</span></div><div><b>${c.v.t.toFixed(1)}</b><span>Temp °C</span></div>${UI.fhr ? `<div><b>${{normal:'140', late:'150', variable:'135', brady:'70', minimal:'135', tachy:'175', sinus:'150', tachysys:'145', none:'Absent'}[UI.fhr]}</b><span>Fetal HR</span></div>` : ''}</div>
+    <div class="kv"><div><b>${c.v.hr}</b><span>HR</span></div><div><b>${c.v.sbp}/${c.v.dbp}</b><span>BP</span></div><div><b>${c.v.spo2}%</b><span>SpO₂</span></div><div><b>${c.v.rr}</b><span>RR</span></div><div><b>${(c.v.t * 1.8 + 32).toFixed(1)}</b><span>Temp °F</span></div>${UI.fhr ? `<div><b>${{normal:'140', late:'150', variable:'135', brady:'70', minimal:'135', tachy:'175', sinus:'150', tachysys:'145', none:'Absent'}[UI.fhr]}</b><span>Fetal HR</span></div>` : ''}</div>
     <div class="bar"><button class="btn go" id="ctreat">🎯 Treat this patient</button><button class="btn" id="cshow">👁 Show the problem</button></div>
     <div id="tlbox"></div>
     ${fig(im)}
@@ -423,7 +423,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k;
-import('./tx.js?v=661').then(m => { TXN = k => m.TX[k]?.n || k; });
+import('./tx.js?v=676').then(m => { TXN = k => m.TX[k]?.n || k; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);
@@ -499,7 +499,7 @@ function drawMonitor() {
   const lastF = tr.fhr.length ? Math.round(tr.fhr[tr.fhr.length - 1]) : null;
   big('HR', arrest ? '0' : Math.round(v.hr), '#4fe08a', 0, 26); big('BP', arrest ? '--/--' : `${Math.round(v.sbp)}/${Math.round(v.dbp)}`, '#ff8a7a', 1);
   big('SpO₂', arrest ? '--' : Math.round(v.spo2) + '%', '#7fd3e6', 2);
-  if (ctg) big('FHR', lastF, '#ffd166', 3); else big('RR · T', `${Math.round(v.rr)} · ${(+v.t).toFixed(1)}°`, '#cfd8e1', 3, 18);
+  if (ctg) big('FHR', lastF, '#ffd166', 3); else big('RR · T', `${Math.round(v.rr)} · ${(v.t * 1.8 + 32).toFixed(1)}°F`, '#cfd8e1', 3, 18);
   const al = $('#alarm'); const msg = arrest ? 'NO PULSE' : v.sbp < 90 ? 'LOW BP' : v.sbp >= 160 ? 'BP ≥ 160 (severe range)' : v.spo2 < 92 ? 'LOW SpO₂' : ctg && (lastF < 110 || lastF > 160) ? 'FETAL HR ' + lastF : v.rr <= 10 ? 'LOW RESP RATE' : '';
   al.textContent = msg; al.className = msg ? 'on ' + (arrest || v.sbp < 90 || lastF < 100 ? 'hi' : 'med') : '';
 }
