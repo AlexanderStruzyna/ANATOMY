@@ -445,13 +445,16 @@
     var t = new C(a, n, n, n); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.minFilter = t.magFilter = T.LinearFilter;
     t.wrapS = t.wrapT = t.wrapR = T.RepeatWrapping; t.unpackAlignment = 1; t.needsUpdate = true; return t;
   }
+  function noise(r) {                                    // the picture, for a shader that a simulator writes itself (Real3D.noise); null where there is none
+    if (!ON || /[?&]nz=0/.test(Q) || !T || !(T.Data3DTexture || T.DataTexture3D) || !(r && r.capabilities && r.capabilities.isWebGL2)) return null;
+    if (!NZ.value) NZ.value = noiseBox(); return NZ;
+  }
   function quick(sh, r, on) {                            // on: the tissue surface comes with it, so a part of the shader under #ifndef R3D_TONE is out
     var fs = sh.fragmentShader, at, n = 0;
-    if (/[?&]nz=0/.test(Q) || !T || !(T.Data3DTexture || T.DataTexture3D) || !(r && r.capabilities && r.capabilities.isWebGL2) || typeof fs !== 'string') return;
+    if (typeof fs !== 'string' || !noise(r)) return;
     at = fs.indexOf(A_COMMON); if (at < 0 || fs.indexOf('r3dNz;') >= 0) return;
     fs = fs.replace(RE_NZ, function (x, name, p, pos) { if (pos < at || !(on ? /#ifndef R3D_TONE[^#]*dFdx\(\s*hgt/ : /$^/).test(fs) && /dFdx\(\s*hgt/.test(fs)) return x; n++; return 'float ' + name + '( vec3 p ) { vec3 i = floor( p ), f = p - i; return texture( r3dNz, ( i + f * f * ( 3.0 - 2.0 * f ) + 0.5 ) * 0.03125 ).x; }'; });
     if (!n && fs.indexOf('R3D_NZ') < 0) return;
-    if (!NZ.value) NZ.value = noiseBox();
     sh.uniforms.r3dNz = NZ; sh.fragmentShader = fs.replace(A_COMMON, A_COMMON + '\n#define R3D_NZ 1\nuniform highp sampler3D r3dNz;\n');
   }
   function inject(sh, s, m) {
@@ -1444,7 +1447,7 @@
       poke();
     },
     rescan: function () { dirty = true; scanT = -1e9; },
-    solid: solidly,
+    solid: solidly, noise: function (t, r) { if (t) gotT(t); return noise(r); },
     depth: function (v) { if (v === undefined) return !AO.off && !AO.bad; AO.off = !v; try { if (v) localStorage.removeItem('anat.r3d.ao'); else localStorage.setItem('anat.r3d.ao', 'off'); } catch (e) {} if (!v) aoDrop(); poke(); },
     stats: function () {
       var k = {}, o; for (o in STATE) k[o] = STATE[o].n;

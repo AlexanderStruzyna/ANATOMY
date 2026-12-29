@@ -1,7 +1,7 @@
 // Disease and device visuals. A visual state (VS) holds targets; every frame the shader uniforms ease toward them,
 // so collapse, re-expansion, fluid draining, clots dissolving and tubes moving are all animated.
 import {smooth} from '../lump.js?v=1';
-import {THREE, U, S, addPart} from './core.js?v=741';
+import {THREE, U, S, addPart} from './core.js?v=742';
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const LOBES = ['Right upper lobe', 'Right middle lobe', 'Right lower lobe', 'Left upper lobe', 'Left lower lobe'];
@@ -196,10 +196,11 @@ export function updateVisuals(dt, lungs) {
   for (const f of ['lob', 'col', 'ten', 'flu', 'cons', 'muc']) for (let i = 0; i < VS[f].length; i++) CUR[f][i] = ease(CUR[f][i] ?? 0, VS[f][i], k);
   CUR.posture = VS.posture; CUR.fluT = VS.fluT.slice(); CUR.clots = VS.clots;
   // uniforms
-  for (let i = 0; i < 5; i++) { U.uLob.value[i] = CUR.lob[i]; U.uCons.value[i] = CUR.cons[i]; }
+  for (let i = 0; i < 5; i++) { U.uLob.value[i] = CUR.lob[i]; U.uCons.value[i] = CUR.cons[i] > 0.003 ? CUR.cons[i] : 0; }
   U.uCol.value.set(CUR.col[0], CUR.col[1]); U.uTen.value.set(CUR.ten[0], CUR.ten[1]);
   U.uShift.value = CUR.shift; U.uHyp.value = CUR.hyp; U.uPAH.value = CUR.pah; U.uSpasm.value = CUR.spasm; U.uAcc.value = CUR.acc; U.uAbd.value = CUR.abd;
-  U.uDiff.value.set(CUR.ards, CUR.edema, CUR.fib, CUR.emph); U.uDiff2.value.set(CUR.ggo, CUR.soot, 0, 0);
+  const z = v => v > 0.003 ? v : 0;                  // values only creep toward zero: below this nothing shows, and the shader can leave the pattern out
+  U.uDiff.value.set(z(CUR.ards), z(CUR.edema), z(CUR.fib), z(CUR.emph)); U.uDiff2.value.set(z(CUR.ggo), CUR.soot, 0, 0);
   for (let i = 0; i < 8; i++) U.uMuc.value[i] = CUR.muc[i];
   const g = new THREE.Vector3(...(GRAV[CUR.posture] || GRAV.supine)).normalize(); U.uG.value.copy(g);
   for (const s of [0, 1]) { U.uFlu.value.setComponent(s, CUR.flu[s] > 8 ? levelFor(s, CUR.flu[s], CUR.posture) : -99); U.uFluT.value.setComponent(s, CUR.flu[s] > 8 ? CUR.fluT[s] || 1 : 0); }
@@ -211,6 +212,7 @@ export function updateVisuals(dt, lungs) {
   for (const c of CUR.les) if (!VS.les.find(x => x.id === c.id)) c.k = ease(c.k, 0, k);
   CUR.les = CUR.les.filter(c => c.k > 0.01 || VS.les.find(x => x.id === c.id));
   for (let i = 0; i < 12; i++) { const c = CUR.les[i]; if (c) { U.uLes.value[i].set(c.p[0], c.p[1], c.p[2], c.r); U.uLesK.value[i].set(c.ty, c.k, 0, 0); } else U.uLesK.value[i].set(0, 0, 0, 0); }
+  { const d = U.uDiff.value; U.uPath.value = d.x + d.y + d.z + d.w + U.uDiff2.value.x > 0 || CUR.les.length || CUR.lob.some(z) || CUR.cons.some(z) || CUR.col.some(z) || U.uFluT.value.x + U.uFluT.value.y > 0 ? 1 : 0; }
   // breathing from the physiology engine
   if (lungs) {
     const fr = (s) => 1 - 0.9 * Math.max(CUR.col[s], CUR.ten[s]);
