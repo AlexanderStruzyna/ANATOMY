@@ -248,8 +248,8 @@
     const show1 = () => { [...list.children].forEach((li, i) => { li.className = i < k ? 'ok' : i === k ? 'now' : ''; }); hint.hidden = true; G.light(null); };
     const ask1 = () => { if (!ready || k >= X.tasks.length) return; hints++; hint.textContent = X.tasks[k].hint; hint.hidden = false; G.light(X.tasks[k].at); };
     const reset = async () => { ready = false; k = 0; told = ''; show1(); said.replaceChildren(el('p', {}, 'Getting the patient ready.')); G.light(null); try { await G.hands(X); } catch (e) { console.error(e); if (at === here) said.replaceChildren(el('p', {}, 'The device did not open. You can go on to the next page.')); return; } if (at !== here) return; ready = true; said.replaceChildren(); };
-    const done = () => { ready = false; if (!redo && !rec.picks.length) { rec.picks.push(hints + slips ? 1 : 0); rec.tries = 1 + hints + slips; rec.hints = hints; rec.slips = slips; } G.light(null); hint.hidden = true;
-      said.replaceChildren(el('h2', {class: 'ok'}, 'Done'), rich(typeof X.done === 'function' ? X.done(w) : X.done, 'p'), el('button', {class: 'go', on: {click: next}}, n === asks.length && !C.steps[here + 1] ? 'See my report' : 'Continue')); foot.hidden = true; said.lastElementChild.focus({preventScroll: true}); said.scrollIntoView({block: 'nearest', behavior: 'smooth'}); keep(); };
+    const done = last => { ready = false; if (!redo && !rec.picks.length) { rec.picks.push(hints + slips ? 1 : 0); rec.tries = 1 + hints + slips; rec.hints = hints; rec.slips = slips; } G.light(null); hint.hidden = true;
+      said.replaceChildren(el('h2', {class: 'ok'}, 'Done'), last ? rich(last, 'p') : '', rich(typeof X.done === 'function' ? X.done(w) : X.done, 'p'), el('button', {class: 'go', on: {click: next}}, n === asks.length && !C.steps[here + 1] ? 'See my report' : 'Continue')); foot.hidden = true; said.lastElementChild.focus({preventScroll: true}); said.scrollIntoView({block: 'nearest', behavior: 'smooth'}); keep(); };
     const draw = () => { const v = X.live?.(w) || []; if (live.childElementCount !== v.length) live.replaceChildren(...v.map(() => el('div', {}, el('dt', {}), el('dd', {})))); v.forEach(([a, b, bad], i) => { const [t, x] = live.children[i].children; if (t.textContent !== a) t.textContent = a; if (x.textContent !== String(b)) x.textContent = b; x.className = bad ? 'bad' : ''; }); };
     const foot = el('div', {class: 'ends'}, el('button', {class: 'quiet', on: {click: ask1}}, 'Show me where'), el('button', {class: 'quiet', on: {click: reset}}, 'Start over'), el('button', {class: 'link', on: {click: next}}, 'Skip this'));
     page(el('p', {class: 'count'}, `Hands on · question ${n} of ${asks.length}`), el('h1', {}, s.title), s.html ? rich(s.html, 'div', {class: 'words'}) : null, live, list, hint, own, said, foot);
@@ -258,7 +258,7 @@
       try {
         draw();
         for (const [test, text, back] of X.slips || []) if (told !== text && test(w, k)) { told = text; slips++; said.replaceChildren(rich(text, 'p', {class: 'no'}), ...(back ? [el('button', {class: 'go', on: {click: reset}}, 'Start over')] : [])); said.scrollIntoView({block: 'nearest'}); if (back) ready = false; return; }
-        const was = k; while (k < X.tasks.length && X.tasks[k].ok(w)) X.tasks[k++].then?.(w); if (k !== was) { show1(); if (k < X.tasks.length) said.replaceChildren(X.tasks[k - 1].say ? rich(X.tasks[k - 1].say, 'p') : ''); else { done(); draw(); } }
+        const was = k; let word = '', own = ''; while (k < X.tasks.length && X.tasks[k].ok(w)) { const T = X.tasks[k++]; own = typeof T.say === 'function' ? T.say(w) : ''; word = own || T.say; T.then?.(w); } if (k !== was) { show1(); if (k < X.tasks.length) said.replaceChildren(word ? rich(word, 'p') : ''); else { done(own); draw(); } }
       } catch (e) { console.warn(e); }
     }, 250);
   }

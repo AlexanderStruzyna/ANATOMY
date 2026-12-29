@@ -82,17 +82,20 @@ const lines = [...TEXT, ...NOTES].map(n => {
 const know = `// Made by tools/institution/build.mjs from notes/*.txt, notes.mjs and whole/moreinfo.js. Do not edit by hand.\nwindow.GUIDE_KNOW={seq:${JSON.stringify(Object.fromEntries(SEQ))},tx:[\n${lines.join(',\n')}\n]};\n`;
 // the skill lessons and the EKG course (skills/*.txt; how they are written: skills/README.md): one file for each lesson, and a list of them that joins SCHOOL_CASES
 const shelf = {}, files = {}, cellOf = new Map(cells.map(c => [c.ref, c])); (0, eval)(read('institution/cases.js')); (0, eval)(read('institution/live.js')); (0, eval)(read('institution/hands.js')); (0, eval)(read('institution/bench.js'));
+// the rhythm lessons of the EKG course are put together from the heart simulator's own rhythm library and ekg/*.txt (ekg.mjs)
+const { ekgWords, ekgLessons } = await import('./ekg.mjs'); fs.writeFileSync(path.join(tmp, 'rhythm.mjs'), read('heart/rhythm.js')); fs.writeFileSync(path.join(tmp, 'ekgrhythms.mjs'), read('heart/ekgrhythms.js').replace(/rhythm\.js\?v=\w+/, 'rhythm.mjs'));
+const RL = await import(pathToFileURL(path.join(tmp, 'ekgrhythms.mjs'))), rhythms = new Set(RL.EKG.map(x => x.id)), texts = fs.readdirSync(at('tools/institution/skills')).filter(f => /^\w.*\.txt$/.test(f)).sort().map(f => [f, read(`tools/institution/skills/${f}`)]); texts.push(['ekg (made by ekg.mjs)', ekgLessons(RL, ekgWords(at('tools/institution/ekg')))]);
 const FIELD = { why: 'why', watch: 'watch', tip: 'tip', warn: 'warn', tag: 'tag' }, LISTS = { num: 'num', err: 'err', how: 'how' };
 const seat = (() => { let n = 0; const o = []; return () => { if (!o.length) { o.push(0, 1, 2, 3); for (let i = 3; i > 0; i--) { n = (n * 9301 + 49297) % 233280; const j = Math.floor(n / 233280 * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } } return o.pop(); }; })();
-for (const f of fs.readdirSync(at('tools/institution/skills')).filter(f => f.endsWith('.txt')).sort()) {
+for (const [f, text] of texts) {
   let D = null, s = null, stage = null, add = null, n = 0; const bad = m => { throw Error(`skills/${f}:${n}: ${m}`); };
-  const pics = l => l.split(';').map(x => x.trim()).filter(Boolean).map(ref => { const [x, far] = ref.split('@'); if (far) { const [s2, home] = far.split(':'); if (!window.CASEINDEX[s2] || (home && !window.CASEINDEX[s2].some(c => c[0] === home)) || (!home && !x.startsWith('x:'))) bad(`no simulator or case ${far}`); one(x, s2); return ref; } return one(x, shelf[Object.keys(files).at(-1)].on.split(':')[0]); });
+  const pics = l => l.split(';').map(x => x.trim()).filter(Boolean).map(ref0 => { const [ref, label] = ref0.split('='); if (label === '') bad(`no name after = in ${ref0}`); look(ref); return ref0; }), look = ref => { const [x, far] = ref.split('@'); if (far) { const [s2, home] = far.split(':'); if (!window.CASEINDEX[s2] || (home && !window.CASEINDEX[s2].some(c => c[0] === home)) || (!home && !x.startsWith('x:'))) bad(`no simulator or case ${far}`); one(x, s2); return; } one(x, shelf[Object.keys(files).at(-1)].on.split(':')[0]); };
   const one = (x, sim) => { const c = /^(.+)\/(\d+)\+?$/.exec(x); if (/^g\d+[pb]?$/.test(x)) return x; const v = /^x:(\w+)\/([\w-]+)$/.exec(x); if (v) { const L = window.LIVE[v[1]]; if (!L || (L.sims && !L.sims.includes(sim)) || !(L.ok ? L.ok(sim, v[2]) : L.n ? +v[2] < L.n : L.ids[sim]?.includes(v[2]))) bad(`no view ${x} in ${sim}`); return x; } const len = c && (cuts[c[1]] || cellOf.get(c[1]))?.steps.length; if (!len || +c[2] >= len) bad(`no picture ${x}`); return x; };
   const next = o => { s = { ...o, ...(stage ? { stage } : {}) }; stage = add = null; D.steps.push(s); };
-  for (const line of read(`tools/institution/skills/${f}`).split('\n')) {
+  for (const line of text.split('\n')) {
     n++; const t = line.trim(); if (!t || t.startsWith('//')) continue; let m;
     if ((m = /^=== (.+)$/.exec(t))) { const [id, name, level, mins, on, group] = m[1].split('|').map(x => x.trim()), [sim, c] = on.split(':'); if (!/^[a-z0-9-]{1,40}$/.test(id) || window.SCHOOL_CASES?.[id] || shelf[id]) bad('name'); if (!(window.CASEINDEX[sim] || []).some(x => x[0] === c)) bad(`no case ${on}`);
-      D = { steps: [] }; files[id] = D; shelf[id] = { skill: true, name, category: f.startsWith('ekg') ? 'EKG' : 'Skills and devices', group, level: +level, mins: +mins, on }; s = null; stage = null; continue; }
+      D = { steps: [] }; files[id] = D; shelf[id] = { skill: true, name, category: f.startsWith('ekg') ? 'EKG' : 'Skills and devices', group, level: +level, mins: +mins, on, ...(rhythms.has(id.replace(/^ekg-/, '')) ? { rhythm: id.slice(4) } : {}) }; s = null; stage = null; continue; }
     if (!D) bad('no lesson yet'); const id = Object.keys(files).at(-1);
     if ((m = /^goal: (.+)$/.exec(t))) { shelf[id].goal = m[1]; continue; }
     if ((m = /^# (.+)$/.exec(t))) { stage = m[1]; continue; }

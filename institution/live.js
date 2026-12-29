@@ -21,7 +21,7 @@
       }, on: d => !!d.querySelector('.dvCap.on,#dbCap.on') || !!d.defaultView.DEVINFO,
       shut(w, d) { press(d, '.dvCap.on [data-dv=x]'); press(d, '#dbCap.on [data-db=x]'); w.DEVINFO?.hide(); } },
     // a rhythm on the strip and on the beating heart, in one given state: "mob1-odd-lad" (the words: heart/ekg.js, view)
-    ekg: { name: 'Heart and strip', ok: (sim, ref) => { const [id, ...w] = ref.split('-'); return sim === 'heart' && RHY.includes(id) && w.every(x => /^(hide|bare|near|heart|ask|lad|meas|pulse|v1|half|slow|sa|p|pr|q|t|beat|odd|crr|cpp|cpr|cqrs|cqt)$/.test(x)); }, ids: RHY,
+    ekg: { name: 'Heart and strip', ok: (sim, ref) => { const [id, ...w] = ref.split('-'); return sim === 'heart' && RHY.includes(id) && w.every(x => /^(hide|bare|near|heart|ask|lad|meas|pulse|v1|half|slow|sa|p|pr|q|t|beat|odd|still|cal|even|march|crr|cpp|cpr|cqrs|cqt)$/.test(x)); }, ids: RHY,
       called: ref => /-heart\b/.test(ref) ? 'Heart, large' : /-(near|cpr|cqrs|cqt)\b/.test(ref) ? 'Strip, large' : 'Heart and strip',
       go: (w, ref) => w.__ekg.view(ref), on: d => !!d.defaultView.__ekg?.at, shut: w => w.__ekg.leave() },
     // all 12 leads on paper: a case of the heart ("antstemi-ant-st") or a rhythm ("r_vt"), with leads lit (the words: heart/ekg12.js)

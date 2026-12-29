@@ -52,7 +52,7 @@ function speed(v) { const s = ui().sp; if (s) { s.value = String(v); s.dispatchE
 const PH = [['sa', 'Starts', '#ffe07a'], ['p', 'P wave: atria', COL.p], ['pr', 'PR: AV node', COL.pr], ['q', 'QRS: ventricles', COL.q], ['t', 'T wave: recovery', COL.t]];
 let cv, ctx, capEl, W = 0, HH = 0, grid = null;
 function buildDock() {
-  const tog = (k, text, title) => el('button', {class:'ekb', type:'button', 'data-ek':k, title, on:{click:() => { opt[k] = !opt[k]; if (k === 'cal') { if (opt.cal) { cal.k = ''; freeze(); const t = eng.t, w = win(); cal.a = t - w * 0.6; cal.b = t - w * 0.4; snapCal(); } } else if (k !== 'beep') store.set('heart.ekgopt', {lab:opt.lab, lad:opt.lad, meas:opt.meas, pulse:opt.pulse, v1:opt.v1}); if (k === 'beep' && opt.beep) beep(0); syncBar(); caption(); }}}, text);
+  const tog = (k, text, title) => el('button', {class:'ekb', type:'button', 'data-ek':k, title, on:{click:() => { opt[k] = !opt[k]; if (k === 'cal') { if (opt.cal) { freeze(); const t = eng.t, w = win(); if (at) { cal.k = 'rest'; cal.a = t - w * 0.97; cal.b = t - w * 0.9; } else { cal.k = ''; cal.a = t - w * 0.6; cal.b = t - w * 0.4; snapCal(); } } } else if (k !== 'beep') store.set('heart.ekgopt', {lab:opt.lab, lad:opt.lad, meas:opt.meas, pulse:opt.pulse, v1:opt.v1}); if (k === 'beep' && opt.beep) beep(0); syncBar(); caption(); }}}, text);
   const d = el('div', {id:'ekdock'},
     el('div', {class:'ekbar'},
       el('button', {class:'ekb main', type:'button', id:'ekfrz', on:{click:() => frozen ? unfreeze() : freeze()}}, '⏸ Freeze'),
@@ -115,9 +115,12 @@ let asking = false;   // a question is about this strip: the caption does not gi
 const perMin = d => Math.round(60 / Math.max(d, 0.05)), CALT = {crr:['R to R', d => `: ${perMin(d)} beats a minute. The thin lines march the same gap along the strip.`], cpp:['P to P', d => `: the atria at ${perMin(d)} a minute. The thin lines march the same gap along the strip.`], cpr:['PR interval', () => ', from the start of the P wave to the start of the QRS. Normal: 0.12 to 0.20 s.'], cqrs:['QRS width', () => '. Normal: under 0.12 s, three small boxes.'], cqt:['QT interval', () => ', from the start of the QRS to the end of the T wave. Normal: less than half of the R to R gap.']};
 function caption(ph) {
   if (!capEl) return; capEl.innerHTML = '';
+  if (opt.cal && cal.a != null && cal.k === 'rest') { capEl.append('Drag a yellow line by its round handle. Let go near a wave and it snaps into place.'); return; }
+  if (opt.cal && cal.a != null && cal.k && at.includes('-march')) { capEl.append('The thin lines repeat the gap between the two yellow lines. Do the other R waves land on them?'); return; }
   if (opt.cal && cal.a != null && cal.k && asking) { capEl.append(/rr|pp/.test(cal.k) ? 'Count the large boxes between the two yellow lines. Divide 300 by that number and you have the rate.' : 'Count the small boxes between the two yellow lines. Each one is 0.04 s.'); return; }
   if (opt.cal && cal.a != null && cal.k) { const d = Math.abs(cal.b - cal.a), [n, say] = CALT[cal.k]; capEl.append(el('b', {}, `${n} ${d.toFixed(2)} s`), ` = ${/rr|pp/.test(cal.k) ? box(d) : (d / 0.04).toFixed(1).replace('.0', '') + ' small boxes'}${say(d)}`); return; }
   if (opt.cal && cal.a != null) { const d = Math.abs(cal.b - cal.a); capEl.append(el('b', {}, `${Math.round(d * 1000)} ms`), ` = ${(d / 0.04).toFixed(1)} small boxes, ${box(d)}. As an R to R gap: ${Math.round(60 / Math.max(d, 0.05))} a minute. The thin lines march the same gap along the strip.`); return; }
+  if (frozen && !sel && at.includes('-still')) { capEl.append('The strip stands still. Tap a beat, and the heart plays it slowly.'); return; }
   if (!frozen) { capEl.append(mystery ? 'Read the strip and watch the heart. Tap any beat to replay it slowly.' : 'Tap any beat to freeze it and replay it slowly on the heart. Drag along the strip to move through time.'); return; }
   if (ph && PTXT[ph]) capEl.append(PTXT[ph]); else if (sel) { const l = events(), i = l.indexOf(sel); capEl.append(el('b', {}, i >= 0 ? `Beat ${i + 1} of ${l.length}: ` : 'This beat: '), mystery && !hintOn ? 'watch the atria, then the ventricles.' : describe(sel)); }
   else { const p = mystery && !hintOn ? null : phaseAt(tHead); capEl.append(p ? PTXT[p] : 'Between beats: the heart is relaxed and filling.'); }
@@ -173,7 +176,7 @@ function measures(S, y) {
   const q = E.beats.filter(b => b.q != null && !b.mute && b.q > t0 - 3 && b.q < t1).sort((a, b) => a.q - b.q); c.font = '600 11.5px system-ui,sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'center'; c.lineWidth = 1.3;
   for (let i = 1; i < q.length; i++) { const a = X(q[i - 1].q + 0.03), b = X(q[i].q + 0.03), d = q[i].q - q[i - 1].q, m = (Math.max(a, 0) + b) / 2; c.strokeStyle = '#e6edf3'; c.beginPath(); c.moveTo(a, y - 4); c.lineTo(a, y + 4); c.moveTo(a, y); c.lineTo(b, y); c.moveTo(b, y - 4); c.lineTo(b, y + 4); c.stroke();
     const s = b - a > 92 ? `${d.toFixed(2)} s = ${Math.round(60 / d)}/min` : b - a > 34 ? d.toFixed(2) : ''; if (s && b - Math.max(a, 0) > c.measureText(s).width + 6) { const w = c.measureText(s).width + 6; c.fillStyle = '#0e1318'; c.fillRect(m - w / 2, y - 8, w, 16); c.fillStyle = '#fff'; c.fillText(s, m, y); } }
-  let lx = -99; for (const b of q) { if (E.kind === 'tdp' || E.kind === 'pmvt') break; const x = X(b.q); if (x - lx < 92) continue; lx = x; const s = (b.p != null ? 'PR ' + b.pr.toFixed(2) + '  ' : '') + 'QRS ' + S.qw(b).toFixed(2); c.fillStyle = '#cfe3ee'; if (x > 30 && x < S.w - 40) c.fillText(s, x, y + 14); }
+  let lx = -99; for (const b of q) { if (E.kind === 'tdp' || E.kind === 'pmvt') break; const x = X(b.q), s = (b.p != null ? 'PR ' + b.pr.toFixed(2) + '  ' : '') + 'QRS ' + S.qw(b).toFixed(2); if (x - lx < c.measureText(s).width + 14) continue; lx = x; c.fillStyle = '#cfe3ee'; if (x > 30 && x < S.w - 40) c.fillText(s, x, y + 14); }
 }
 function tags(S, y) {
   const {c, t0, t1, E} = S, X = t => (t - t0) * 25 * S.mm; c.font = '700 12px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; let lx = -99;
@@ -200,7 +203,7 @@ function draw() {
   if (art) { const y = h - art; c.fillStyle = '#0b0f13'; c.fillRect(0, y, w, art); c.save(); c.beginPath(); c.rect(0, y, w, art); c.clip(); if (++artN % 12 === 1) { let a = 1e9, z = -1e9; const B = buf.L.art, {dt, N} = buf; for (let j = Math.ceil(t0 / dt); j <= buf.k1; j += 3) { const v = B[((j % N) + N) % N]; if (v < a) a = v; if (v > z) z = v; } artR = [a, z]; }
     const flat = artR[1] - artR[0] < 9, lo = Math.min(20, artR[0] - 6), hi = Math.max(lo + 60, artR[1] + 8), k = (art - 6) / (hi - lo); trace('art', h - 3 + lo * k, k, '#ff6b62', 1.6); c.restore(); c.fillStyle = '#ff8a82'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '600 11.5px system-ui,sans-serif'; const s = flat ? 'Pressure: no pulse' : `Pressure ${Math.round(artR[1])}/${Math.round(artR[0])}`; c.fillStyle = '#0b0f13cc'; c.fillRect(2, y + 1, c.measureText(s).width + 8, 15); c.fillStyle = '#ff8a82'; c.fillText(s, 6, y + 12); }
   if (lad) ladder(S, lad);
-  if (opt.cal && cal.a != null) { const d = cal.b - cal.a; c.lineWidth = 1; c.strokeStyle = 'rgba(255,225,74,.35)'; if (Math.abs(d) > 0.06) for (let k = -40; k <= 40; k++) { const t = cal.a + k * d; if (t > t0 && t < t1) { c.beginPath(); c.moveTo(X(t), lad); c.lineTo(X(t), h - art); c.stroke(); } }
+  if (opt.cal && cal.a != null) { const d = cal.b - cal.a; c.lineWidth = 1; c.strokeStyle = at.includes('-march') ? 'rgba(255,225,74,.75)' : 'rgba(255,225,74,.35)'; if (Math.abs(d) > 0.06 && cal.k !== 'rest') for (let k = -40; k <= 40; k++) { const t = cal.a + k * d; if (t > t0 && t < t1) { c.beginPath(); c.moveTo(X(t), lad); c.lineTo(X(t), h - art); c.stroke(); } }
     c.strokeStyle = '#ffe14a'; c.lineWidth = 2; for (const t of [cal.a, cal.b]) { c.beginPath(); c.moveTo(X(t), lad); c.lineTo(X(t), h - art); c.stroke(); c.fillStyle = '#ffe14a'; c.beginPath(); c.arc(X(t), h - art - 9, 8, 0, 7); c.fill(); } const y = lad + eh * 0.9; c.beginPath(); c.moveTo(X(cal.a), y); c.lineTo(X(cal.b), y); c.stroke(); }
   else if (frozen && tHead != null) { c.strokeStyle = '#2bc4e0'; c.lineWidth = 2; c.beginPath(); c.moveTo(X(tHead), 0); c.lineTo(X(tHead), h); c.stroke(); }
   const ph = mystery && !hintOn ? null : phaseAt(frozen ? tHead : t1); if (ph !== lastPh) { lastPh = ph; document.querySelectorAll('.ekp').forEach(b => b.classList.toggle('lit', b.dataset.ph === ph)); }
@@ -208,7 +211,7 @@ function draw() {
 }
 let lastPh = '', lastQ = -1, ac = null, artN = 0, artR = [60, 120];
 function beep(go) { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); if (!go) return; const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.12, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.09); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.1); } catch (e) {} }
-function snapCal(k) { const pts = eng.beats.flatMap(b => [b.q != null && !b.mute ? b.q + 0.032 : null, b.p != null ? b.p + 0.05 : null, ...(mag > 1 ? [b.p, ...(b.q != null && !b.mute ? [b.q, b.q + qrsW(b)] : [])] : [])]).filter(t => t != null); for (const n of k ? [k] : ['a', 'b']) { let best = null; for (const t of pts) if (Math.abs(t - cal[n]) < (k ? 0.05 : 0.5) && t < eng.t && (best == null || Math.abs(t - cal[n]) < Math.abs(best - cal[n]))) best = t; if (best != null) cal[n] = best; }
+function snapCal(k) { const pts = eng.spikes(eng.t - win(), eng.t).concat(eng.beats.flatMap(b => [b.q != null && !b.mute ? b.q + 0.032 : null, b.p != null ? b.p + 0.05 : null, ...(mag > 1 ? [b.p, ...(b.q != null && !b.mute ? [b.q, b.q + qrsW(b)] : [])] : [])])).filter(t => t != null); for (const n of k ? [k] : ['a', 'b']) { let best = null; for (const t of pts) if (Math.abs(t - cal[n]) < (k ? 0.05 : 0.5) && t < eng.t && (best == null || Math.abs(t - cal[n]) < Math.abs(best - cal[n]))) best = t; if (best != null) cal[n] = best; }
   if (!k && Math.abs(cal.a - cal.b) < 0.05) cal.b = cal.a + 0.2; }
 
 // a still strip of another rhythm, for side-by-side comparison
@@ -355,12 +358,13 @@ function start() {
 // ------------------------------------------------------------ for the lessons (institution/live.js)
 // One rhythm in one given state, as words joined by "-": "mob1-odd-lad". The first word is the rhythm, the others are:
 //   heart (the heart large, the camera at the place that makes this rhythm), near (magnified paper and a taller strip, always with cpr cqrs cqt), hide (no name, no marks), bare (no wave names), lad (ladder), meas (times), pulse (arterial pressure below), v1 (lead V1 as well), half or slow (speed)
-//   ask (the caption lets the student count the boxes)
-//   and one thing to hold still: sa p pr q t (a moment of the beat), beat (one beat, replayed slowly), odd (the beat that makes this rhythm, replayed),
+//   ask (the caption lets the student count the boxes), march (it asks whether the R waves land on the thin lines), cal (the calipers are out, at rest at the left edge: a student sets them, institution/hands.js; even: away from a pause)
+//   and one thing to hold still: sa p pr q t (a moment of the beat), beat (one beat, replayed slowly), odd (the beat that makes this rhythm, replayed), still (the strip stands, the odd beat is somewhere on it),
 //   crr cpp cpr cqrs cqt (the calipers on that distance)
 let at = '';
-const GAP = ['spause', 'saexit', 'sss', 'oversense', 'pacnc'], LOST = ['mob1', 'mob2', 'avb21', 'hgavb', 'chb', 'chbn', 'pstand'];
-const oddBeat = (b, i, l) => cur.id === 'pac' ? !!b.pv : cur.id === 'pvc' ? !!b.wide : ['vpacefail', 'undersense'].includes(cur.id) ? b.q == null && b.spike != null : GAP.includes(cur.id) ? b.q != null && i > 0 && l[i - 1].q != null && b.q - l[i - 1].q > 1.5 : LOST.includes(cur.id) ? b.p != null && b.q == null : cur.id === 'preaf' ? b.sw > 0.9 : !!b.ect || !!b.esc;
+const GAP = ['spause', 'saexit', 'sss', 'oversense'], LOST = ['mob1', 'mob2', 'avb21', 'hgavb', 'chb', 'chbn', 'pstand', 'pacnc'];
+const gapTo = (b, i, l) => { const p = b.q != null && l.slice(0, i).filter(c => c.q != null).pop(); return p ? b.q - p.q : 0; };
+const oddBeat = (b, i, l) => cur.id === 'pac' ? !!b.pv : cur.id === 'pvc' ? !!b.wide : ['vpacefail', 'undersense'].includes(cur.id) ? b.q == null && b.spike != null : GAP.includes(cur.id) ? gapTo(b, i, l) > 1.5 : ['wap', 'mat'].includes(cur.id) ? b.pv === 1 || b.pv === 2 : LOST.includes(cur.id) ? b.p != null && b.q == null : cur.id === 'preaf' ? b.sw > 0.9 : !!b.ect || !!b.esc;
 // lets the engine run until the wanted beat stands in the middle of the strip, then gives that beat
 function seek(test, lo, hi) {
   const find = () => { const w = win(), a = eng.t - w * hi, z = eng.t - w * lo, l = events(); return l.find((b, i) => beatT(b) > a && beatT(b) < z && test(b, i, l)); };
@@ -371,17 +375,21 @@ const siteOf = x => { const f = x.f || {}; return f.loop ? {flutter:'aR', avnrt:
 const CAL = {crr:1, cpp:1, cpr:1, cqrs:1, cqt:1}, PHASE = {sa:'sa', p:'ra', pr:'avn', q:'mid', t:'lv'};
 // k: a place of the wiring (null = the whole heart); big: the heart has most of the frame, so the camera may keep more of it
 const LEFTY = {ap:1, lv:1, lbb:1, la:1};
-function lookAt(k, big) { const C = window.__simC; if (!C?.flyTo) return; const s = k && H3.spot(k), v = s ? s.clone().lerp(new C.THREE.Vector3(0.5, -0.6, 0.3), big ? 0.6 : 0.45) : new C.THREE.Vector3(0.5, -0.6, 0.3); setTimeout(() => on && C.flyTo(v, LEFTY[k] && big ? new C.THREE.Vector3(0.5, 0.12, 0.86) : k === 'rvot' && big ? new C.THREE.Vector3(-0.1, 0.3, 0.95) : new C.THREE.Vector3(0.12, 0.14, 1), C.defaultDist() * (big ? 0.58 : s ? 0.52 : 0.66)), 70); }
-function view(ref) {
+let eyeOn = null;
+function lookAt(k, big, now) { eyeOn = [k, big]; const C = window.__simC; if (!C?.flyTo) return; const s = k && H3.spot(k), v = s ? s.clone().lerp(new C.THREE.Vector3(0.5, -0.6, 0.3), big ? 0.6 : 0.45) : new C.THREE.Vector3(0.5, -0.6, 0.3); setTimeout(() => on && C.flyTo(v, LEFTY[k] && big ? new C.THREE.Vector3(0.5, 0.12, 0.86) : k === 'rvot' && big ? new C.THREE.Vector3(-0.1, 0.3, 0.95) : new C.THREE.Vector3(0.12, 0.14, 1), C.defaultDist() * (big ? 0.58 : s ? 0.52 : 0.66), now), 70); }
+function view(ref) { const was = on; set(ref); if (!was) for (const d of [60, 420]) setTimeout(() => { if (on && at === ref && eyeOn) lookAt(eyeOn[0], eyeOn[1], true); }, d); }   // on the way in: no flight, and once more when the picture has its new size
+function set(ref) {
   const [id, ...w] = ref.split('-'), x = BY[id], has = k => w.includes(k); if (!x) throw Error('no rhythm ' + id); twelve(null);
   if (!on) { cur = x; mode = 'learn'; document.querySelector('.tab[data-p=ekg]')?.click(); if (!on) enter(); if (!on) return; }
-  if (ref === at) return; const hide = has('hide'), hold = w.find(k => CAL[k] || PHASE[k] || k === 'beat' || k === 'odd');
+  if (ref === at) return; const hide = has('hide'), hold = w.find(k => CAL[k] || PHASE[k] || ['beat', 'odd', 'cal', 'still'].includes(k));
   Object.assign(opt, {lab:!has('bare') && !hide, lad:has('lad'), meas:has('meas'), pulse:has('pulse'), v1:has('v1'), cal:false, beep:false});
   asking = has('ask'); const big = has('heart'); document.body.classList.toggle('ekheart', big);
   const m2 = has('near') || ['cpr', 'cqrs', 'cqt'].includes(hold) ? 2.1 : 1; if (m2 !== mag) { mag = m2; grid = null; } document.body.classList.toggle('ekbig', mag > 1);
   if (x !== cur || mystery !== hide || !mine || frozen && !hold) run(x, hide); else { unfreeze(); sel = replay = null; opt.cal = false; }
-  speed(has('slow') ? 0.2 : has('half') ? 0.5 : 1); syncBar(); at = ref; if (!hold) { lookAt(big ? siteOf(x) : null, big); caption(); return; }
+  speed(has('slow') ? 0.2 : has('half') ? 0.5 : 1); at = ref; syncBar(); if (!hold) { lookAt(big ? siteOf(x) : null, big); caption(); return; }
   if (W < 60) W = cv.getBoundingClientRect().width || 700;
+  if (has('still')) { seek(oddBeat, 0.25, 0.75) || seek(b => b.q != null, 0.4, 0.7); buf.gen = -1; freeze(); sel = replay = null; lookAt(null); syncBar(); caption(); return; }
+  if (has('cal')) { const gap = GAP.includes(id), b = has('even') ? seek((b, i, l) => { const g = gapTo(b, i, l); return g > 0 && g < 1.3; }, 0.3, 0.7) : has('odd') ? seek(oddBeat, gap ? 0.07 : 0.55, gap ? 0.3 : 0.75) : seek(b => b.q != null && b.p != null, 0.4, 0.7); if (!b) seek(b => b.q != null, 0.4, 0.7); buf.gen = -1; freeze(); const w = win(), t0 = eng.t - w; cal.a = t0 + w * 0.03; cal.b = t0 + w * 0.1; cal.k = 'rest'; opt.cal = true; sel = replay = null; lookAt(null); syncBar(); caption(); return; }
   const dn = b => b.q != null, b = PHASE[hold] ? seek(b => dn(b) && (b.p != null || hold === 'q' || hold === 't'), 0.35, 0.7) || seek(dn, 0.35, 0.7) : hold === 'odd' ? seek(oddBeat, 0.3, 0.62) || seek(dn, 0.35, 0.7)
     : hold === 'cpr' ? seek(b => dn(b) && b.p != null, 0.35, 0.7) : hold === 'cpp' ? seek(b => b.p != null, 0.45, 0.8) : seek(b => dn(b) && !b.mute, 0.4, 0.75);
   buf.gen = -1; freeze(); if (!b) { caption(); return; } if (big && !PHASE[hold]) lookAt(siteOf(x), 1); else lookAt(PHASE[hold] || (hold === 'odd' && x.f?.src && x.f.src !== 'sa' ? {ra:'ra', avn:'avn', rvot:'rvot', lv:'lv'}[x.f.src] : hold === 'odd' && x.f?.block ? 'avn' : null), big);
@@ -393,7 +401,7 @@ function view(ref) {
   opt.cal = true; cal.k = hold; sel = replay = null; syncBar(); caption();
 }
 const leave = () => { twelve(null); at = ''; mag = 1; grid = null; document.body.classList.remove('ekbig', 'ekheart'); if (on) { speed(1); document.querySelector('.tab[data-p=cases]')?.click(); } };
-window.__ekg = {view, leave, get at() { return at; }, twelve:ref => { if (on && ref) leave(); twelve(ref, document.querySelector('.stagecol')); }, get twelveAt() { return twelveAt(); }, get on() { return on; }, get opt() { return opt; }, get cal() { return opt.cal && cal.a != null ? [Math.min(cal.a, cal.b), Math.max(cal.a, cal.b)] : null; }, get beats() { return eng.beats; }, get sel() { return sel; }, get odd() { const l = events(), i = l.indexOf(sel); return i >= 0 && oddBeat(sel, i, l); }, width:b => qrsW(b),
+window.__ekg = {view, leave, get at() { return at; }, twelve:ref => { if (on && ref) leave(); twelve(ref, document.querySelector('.stagecol')); }, get twelveAt() { return twelveAt(); }, get on() { return on; }, get opt() { return opt; }, get key() { return cur.key; }, get moved() { return !!opt.cal && cal.k === ''; }, get cal() { return opt.cal && cal.a != null ? [Math.min(cal.a, cal.b), Math.max(cal.a, cal.b)] : null; }, get beats() { return eng.beats; }, get spikes() { return eng.spikes(eng.t - win(), eng.t).sort((a, b) => a - b); }, get span() { return [eng.t - win(), eng.t]; }, get pressure() { let a = 1e9, z = -1e9; for (let t = eng.t - Math.max(win(), 4); t < eng.t; t += 0.02) { const v = eng.art(t); a = Math.min(a, v); z = Math.max(z, v); } return [Math.round(z), Math.round(a)]; }, get sel() { return sel; }, get odd() { const l = events(), i = l.indexOf(sel); return i >= 0 && oddBeat(sel, i, l); }, width:b => qrsW(b),
   get mystery() { return on && mystery; }, get title() { return mystery ? 'Which rhythm is this?' : cur.name; }, get time() { return on && frozen ? tHead : null; }, frame:t => { if (on) H3.frame(eng, t); },
   open:id => { const x = BY[id] || cur; if (!on) { cur = x; mode = 'learn'; document.querySelector('.tab[data-p=ekg]')?.click(); } else setMode('learn', x); }, list:() => EKG.map(x => [x.id, x.name]), get cur() { return cur.id; }, setMode, freeze, pickBeat, events};
 const w8 = setInterval(() => { if (window.__sim && window.__ready && $('#p-ekg')) { clearInterval(w8); start(); } }, 120);
