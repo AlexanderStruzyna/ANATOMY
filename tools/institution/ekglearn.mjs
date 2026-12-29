@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const VIEWS = ['front', 'four', 'right', 'node', 'left', 'ring', 'path'], PLACES = 'sa node fast slow his cs ra la rv lv hira low lefta rvot wall apex tv mv ap svc sept rbb lbb wa wv wi wl'.split(' '), TIME = /^(?:(\w+):)?([pPqetn])([+-]\.?\d+(?:\.\d+)?)?$/;
+const VIEWS = ['front', 'four', 'right', 'node', 'sa', 'left', 'ring', 'path'], PLACES = 'sa exit vagus symp artery coat node fast slow his cs ra la rv lv hira low lefta rvot wall apex tv mv ap svc sept rbb lbb wa wv wi wl'.split(' '), TIME = /^(?:(\w+):)?([pPqetn])([+-]\.?\d+(?:\.\d+)?)?$/;
 export function learnSteps(dir, SRC, ids, stories) {
   const out = {}, used = new Set();
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.txt')).sort()) {
@@ -17,7 +17,7 @@ export function learnSteps(dir, SRC, ids, stories) {
       if (!s) bad('no step yet'); const m = /^(strip|mark|ekg|why|go): (.+)$/.exec(l);
       if (!m) { const li = l.startsWith('- '); words(l); const q = s.p[s.p.length - 1]; if (li && q?.startsWith('<ul>')) s.p[s.p.length - 1] = q.replace('</ul>', `<li>${l.slice(2)}</li></ul>`); else s.p.push(li ? `<ul><li>${l.slice(2)}</li></ul>` : l); continue; }
       const [, k, v] = m;
-      if (k === 'strip') { const w = v.split(/\s+/), r = w.shift(); if (!ids.has(r) && !stories.has(r)) bad(`rhythm ${r}`); if (r !== id) s.r = r; s.strip = 1; for (const o of ['pulse', 'meas', 'lad', 'v1']) if (w.includes(o)) { s[o] = 1; w.splice(w.indexOf(o), 1); }
+      if (k === 'strip') { const w = v.split(/\s+/), r = w.shift(); if (!ids.has(r) && !stories.has(r)) bad(`rhythm ${r}`); if (r !== id) s.r = r; s.strip = 1; for (const o of ['pulse', 'cell', 'meas', 'lad', 'v1']) if (w.includes(o)) { s[o] = 1; w.splice(w.indexOf(o), 1); }
         if (w[0] === 'live') { s.live = w[1] || 1; if (w[1] && !['real', 'half', 'slow'].includes(w[1])) bad('live real, half or slow'); continue; }
         if (!stories.has(r)) { s.b = w.shift(); if (!['p', 'q', 'P', 'odd'].includes(s.b)) bad('which beat: p q P odd'); } s.a = time(w[0]); s.z = time(w[1]); if (stories.has(r)) s.b = TIME.exec(s.a)[1] || bad('a story needs the name of the beat'); s.s = +w[2] || bad('how many seconds?'); if (w[3]) bad(`strip: ${w[3]}`); }
       else if (k === 'mark') s.m = v.split(/\s+;\s+/).map(x => { const w = x.split(/\s+/), a = time(w.shift()); if (w[0] === '>') return { a, t: words(w.slice(1).join(' ')) }; const z = time(w.shift() || ''), t = words(w.join(' ')); return t.startsWith('=') ? { a, z, t: t.slice(1), own: 1 } : { a, z, t }; });
