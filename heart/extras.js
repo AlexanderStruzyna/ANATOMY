@@ -224,7 +224,7 @@ function buildLabels() {
   add('Mitral valve', L('MV'), null, 'valve'); add('Tricuspid valve', L('TV'), null, 'valve'); add('Aortic valve', L('AV'), null, 'valve'); add('Pulmonary valve', L('PV'), null, 'valve');
   const pri = {ch:0, valve:1, v:2, c:3}; LBL.sort((a, b) => pri[a.kind] - pri[b.kind]);
   const box = document.getElementById('labels');
-  for (const l of LBL) { const el = document.createElement('div'); el.className = 'lbl lbl-' + l.kind; el.textContent = l.text; box.appendChild(el); l.el = el; }
+  for (const l of LBL) { const el = document.createElement('div'); el.className = 'lbl lbl-' + l.kind; el.textContent = l.text; el.style.display = 'none'; box.appendChild(el); l.el = el; }
 }
 let NM = null;
 export function drawLabels(on) {                         // left and right of the heart, each with a thin line to its part (../names.js)

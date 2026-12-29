@@ -307,7 +307,7 @@ function flashLobe(i, s = 4) { if (window.__hlOff) return; U.uHi.value[i] = 1; s
 
 // ---------------------------------------------------------------- labels
 const labelsEl = $('#labels'); const LBL = [];
-function addLabel(text, getPos, cls = '', mid = false) { const e = h('div', {class:'lbl ' + cls}, text); labelsEl.append(e); LBL.push({e, getPos, mid}); return e; }
+function addLabel(text, getPos, cls = '', mid = false) { const e = h('div', {class:'lbl ' + cls, style:'display:none'}, text); labelsEl.append(e); LBL.push({e, getPos, mid}); return e; }
 const lobeLbl = LOBES.map((n, k) => addLabel(n.replace(' lobe', ''), () => { const {camera, controls} = C.get(); const d = camera.position.clone().sub(controls.target).normalize();
   return LM.lobeC[k].clone().add(new THREE.Vector3(k === 0 ? -4.5 : k < 3 ? -2 : 2, 0, 0)).addScaledVector(d, 4); }, ''));
 addLabel('Trachea', () => LM.trTop.clone().add(new THREE.Vector3(0, -3, 0.5)));
