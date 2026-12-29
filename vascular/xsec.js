@@ -1,72 +1,240 @@
-// Cross-section of a vessel at the picked point: adventitia, media and intima drawn to scale for an artery or vein,
-// with what the case has done to it (plaque, clot, dissection flap with true and false lumens, aneurysm with mural
-// thrombus, spasm, compression) and red cells moving through the lumen at the local flow.
-import {S, flowAt} from './core.js?v=752';
+// Cross-section of a vessel at the picked point: a thin slice as it looks under a low-power microscope, in the natural colors of living tissue. Outline, wall and contents come from
+// the same numbers that shape the vessel in 3D (lesions3d.js), so the slice agrees with the body beside it: where a plaque sits and how thick it is, the clot, the torn lining, the
+// sac, what presses from outside. It lies like a CT slice, seen from below with the front of the body up. The tissue is worked out point by point, a few rows per picture; the red
+// cells are drawn over it in every picture, faster or slower with the flow and toward the viewer or away with its direction.
+import {S, flowAt} from './core.js?v=768';
+import * as LES from './lesions3d.js?v=768';
+const {TAU, clamp, mix, ease, wrap} = LES;
 let raf = 0;
-export function drawXsec(canvas, k, u) {
-  cancelAnimationFrame(raf);
-  const ob = S.vk[k]; if (!ob) return;
-  const les = S.les.filter(l => l.v === k && Math.abs(l.u - u) * ob.len < Math.max(1.5, (l.len || 2) / 2 + 0.6));
-  const t0 = performance.now();
-  const cells = Array.from({length:60}, () => ({a:Math.random() * 6.28, r:Math.sqrt(Math.random()), z:Math.random()}));
-  const draw = () => {
-    const W = canvas.clientWidth, H = canvas.clientHeight, dpr = Math.min(2, devicePixelRatio);
-    if (canvas.width !== W * dpr) { canvas.width = W * dpr; canvas.height = H * dpr; }
-    const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    const cx = W / 2, cy = H / 2 - 8, art = ob.kind === 'a';
-    const has = t => les.find(l => l.t === t);
-    const an = has('aneur'), st = has('sten') || has('comp'), sp = has('spasm'), cl = has('clot') || has('occl'), di = has('dissect'), cp = has('compress');
-    const scale = an ? Math.min(1.45, 0.8 + (an.s - 1) * 0.4) : 1;
-    let R = Math.min(W, H) * 0.34 * scale;
-    // wall thickness: arteries have a thick muscular media; veins a thin wall
-    const wall = (art ? 0.22 : 0.09) * R * (an ? 0.55 : 1) * (sp ? 1.6 : 1);
-    const ph = ((performance.now() - t0) / 1000 * S.hr / 60) % 1;
-    const pulse = art && !S.arrest ? 1 + 0.035 * Math.exp(-(((ph - 0.12) / 0.08) ** 2)) * (flowAt(k, u)) : 1;
-    R *= pulse;
-    const squash = cp ? 0.45 : 1;
-    const ell = (r, fill, stroke) => { g.beginPath(); g.ellipse(cx, cy, r, r * squash, 0, 0, Math.PI * 2); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.stroke(); } };
-    ell(R, art ? '#e9c8b8' : '#d9c4cc');                            // adventitia
-    ell(R - wall * 0.3, art ? '#b8453f' : '#8a5a78');               // media
-    ell(R - wall * 0.9, art ? '#f0d6cc' : '#e6d2dc');               // intima
-    let lumen = R - wall;
-    ell(lumen, art ? '#7a0d0d' : '#3e0f2a');                        // blood
-    // red cells moving
-    const f = flowAt(k, u), sp2 = (art ? 1.4 : 0.6) * Math.max(0.03, f);
-    g.save(); g.beginPath(); g.ellipse(cx, cy, lumen, lumen * squash, 0, 0, Math.PI * 2); g.clip();
-    for (const c of cells) { c.z = (c.z + sp2 * 0.016) % 1; const r = c.r * lumen * 0.92; const x = cx + Math.cos(c.a) * r, y = cy + Math.sin(c.a) * r * squash; g.globalAlpha = 0.35 + 0.65 * Math.sin(c.z * Math.PI); g.fillStyle = art ? '#ff4a3a' : '#a0325e'; g.beginPath(); g.ellipse(x, y, lumen * 0.07, lumen * 0.045, c.a, 0, 6.28); g.fill(); }
-    g.globalAlpha = 1; g.restore();
-    const labels = [];
-    if (st) {   // eccentric plaque: lipid core under a fibrous cap
-      const sev = st.sev ?? 0.7; g.save(); g.beginPath(); g.ellipse(cx, cy, lumen, lumen * squash, 0, 0, Math.PI * 2); g.clip();
-      g.fillStyle = '#f2e2a0'; g.beginPath(); g.ellipse(cx, cy + lumen * (1 - sev * 0.9), lumen * 1.1, lumen * sev * 1.05, 0, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#e0b84a'; g.beginPath(); g.ellipse(cx, cy + lumen * (1.1 - sev * 0.75), lumen * 0.6, lumen * sev * 0.5, 0, 0, Math.PI * 2); g.fill(); g.restore();
-      labels.push(['#f2e2a0', `Plaque: about ${Math.round(sev * 100)}% narrowing (lipid core under a fibrous cap)`]);
-    }
-    if (cl) {
-      const sev = cl.sev ?? 1; g.fillStyle = '#3a0608'; g.beginPath(); g.ellipse(cx + lumen * 0.05, cy, lumen * (0.5 + 0.5 * sev), lumen * (0.5 + 0.5 * sev) * squash, 0, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = '#6b1a1a'; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(cx, cy, lumen * (0.2 + i * 0.08) * sev, i, i + 1.4); g.stroke(); }
-      labels.push(['#3a0608', art ? 'Thrombus / embolus blocking the lumen' : 'Venous thrombus (fills and distends the vein)']);
-    }
-    if (di) {   // flap: true lumen small and round-ish, false lumen larger and darker
-      g.fillStyle = '#4d0909'; g.beginPath(); g.ellipse(cx, cy, lumen, lumen, 0, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#8a1010'; g.beginPath(); g.ellipse(cx - lumen * 0.32, cy - lumen * 0.1, lumen * 0.52, lumen * 0.58, 0.3, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = '#f6e4d8'; g.lineWidth = 3; g.beginPath(); g.ellipse(cx - lumen * 0.32, cy - lumen * 0.1, lumen * 0.52, lumen * 0.58, 0.3, -1.2, 1.9); g.stroke(); g.lineWidth = 1;
-      labels.push(['#8a1010', 'True lumen (compressed, brighter flow)'], ['#4d0909', 'False lumen within the media (slower, darker, may clot)'], ['#f6e4d8', 'Intimal flap']);
-    }
-    if (an) {
-      g.fillStyle = '#5a1416'; g.beginPath(); g.arc(cx, cy, lumen, 2.2, 5.6); g.arc(cx + lumen * 0.12, cy - lumen * 0.08, lumen * 0.72, 5.6, 2.2, true); g.fill();
-      labels.push(['#5a1416', `Aneurysm: diameter about ${an.s.toFixed(1)}× normal, thin stretched wall, layered mural thrombus`]);
-    }
-    if (sp) labels.push(['#b8453f', 'Vasospasm: smooth muscle contracted, lumen narrowed']);
-    if (cp) labels.push(['#3e0f2a', 'External compression flattens the vein']);
-    if (has('comp')) labels.push(['#b8453f', 'Compartment pressure squeezes the vessels from outside']);
-    // key
-    g.font = '12px system-ui'; let y = H - 8 - (labels.length + 3) * 16;
-    const base = [[art ? '#e9c8b8' : '#d9c4cc', 'Adventitia (collagen, vasa vasorum, nerves)'], [art ? '#b8453f' : '#8a5a78', art ? 'Media (thick smooth muscle and elastic layers)' : 'Media (thin: veins hold volume, not pressure)'], [art ? '#f0d6cc' : '#e6d2dc', 'Intima (endothelium)']];
-    for (const [c, t] of [...base, ...labels]) { g.fillStyle = c; g.fillRect(10, y - 9, 11, 11); g.fillStyle = '#dfe8ef'; g.fillText(t, 27, y); y += 16; }
-    g.fillStyle = '#9fb3c2'; g.fillText(`${ob.name} · flow here ${Math.round(f * 100)}%`, 10, 16);
-    raf = requestAnimationFrame(draw);
-  };
-  draw();
+// ---- quick noise ----
+const hash = (x, y) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) | 0; n = Math.imul(n ^ n >>> 13, 1274126177); return ((n ^ n >>> 16) >>> 0) / 4294967296; };
+const vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let u = x - i, v = y - j; u *= u * (3 - 2 * u); v *= v * (3 - 2 * v); return mix(mix(hash(i, j), hash(i + 1, j), u), mix(hash(i, j + 1), hash(i + 1, j + 1), u), v); };
+const vp = (x, y, P) => { const i = Math.floor(x), j = Math.floor(y), a = ((i % P) + P) % P, b = (a + 1) % P; let u = x - i, v = y - j; u *= u * (3 - 2 * u); v *= v * (3 - 2 * v); return mix(mix(hash(a, j), hash(b, j), u), mix(hash(a, j + 1), hash(b, j + 1), u), v); };      // the same, closed around the ring
+const fb = (x, y) => 0.55 * vn(x, y) + 0.3 * vn(x * 2.1 + 7, y * 2.1 + 3) + 0.15 * vn(x * 4.3 + 1, y * 4.3 + 9);
+let F1 = 0, F2 = 0, FI = 0;                              // nearest and second nearest cell center, and a number that belongs to the cell
+const cells = (x, y, k = 0) => { const i = Math.floor(x), j = Math.floor(y); F1 = F2 = 9; for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) { const u = hash(a, b + k), v = hash(b, a + 91 + k), dx = a + 0.12 + 0.76 * u - x, dy = b + 0.12 + 0.76 * v - y, d = dx * dx + dy * dy; if (d < F1) { F2 = F1; F1 = d; FI = hash(a + 17, b * 3 + k); } else if (d < F2) F2 = d; } F1 = Math.sqrt(F1); F2 = Math.sqrt(F2); };
+const slit = (x, y, L, W, k) => { const i = Math.floor(x), j = Math.floor(y); let m = 0; for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) { const f = hash(a + k, b) * TAU, c = Math.cos(f), s = Math.sin(f), dx = x - a - hash(b, a + k), dy = y - b - hash(a + 5, b + k), u = Math.abs(dx * c + dy * s) / L, v = Math.abs(dy * c - dx * s) / W; if (u < 1) m = Math.max(m, 1 - ease((v - 0.55 * (1 - u * u)) / 0.45)); } return m; };      // needle-shaped gaps
+
+// ---- what kind of wall it is ----
+const BRAIN = /^(mca|aca|acom|pcom|pca_|basilar|sca_|aica|pica|cra_|asa|laby|lstr|bridg|galen|iss|icerv|trol|labbe|adamk)/, DURA = /^(sss|sig|trans|tsin|strs|cav|occs|sps|ips)/, WIDE = /^(asc|arch|desc|bct|cca|sub_|cia|celiac)/;
+const NEXT = {civ: 'artery', rv: 'artery', scv: 'bone', brach: 'bone', vert: 'bone', ica: 'tumor', eca: 'tumor', svc: 'tumor'}, BY = {tumor: 'tumor', rib: 'bone', muscle: 'muscle', band: 'band', cyst: 'cyst'};
+const C = new Float64Array(5);                           // color of a point 0 to 255, how solid it is, how high it stands
+
+function measure(k, u, snap) {
+  const ob = S.vk[k], X = ob.sick || {ob, q: [{how: 'none', w: 0, L: 1, R: 1, f: 0.3, a: 0, sev: 0, l: {}}], art: ob.kind === 'a', win: []}; let w = clamp(u, 0, 1) * ob.len;
+  if (snap && ob.sick) { const c = X.q.slice().sort((a, b) => Math.abs(a.w - w) - Math.abs(b.w - w))[0]; if (Math.abs(c.w - w) < c.L + 1) w = c.w + (c.how === 'beads' ? 0.775 * c.R : 0); }
+  w = clamp(w, 0.02 * ob.len, 0.98 * ob.len);
+  const q = LES.cross(X, w, {}), near = X.q.filter(c => Math.abs(w - c.w) < c.L * 1.2 + 0.2 * c.R), has = (...h) => near.find(c => h.includes(c.how)), o = LES.place(ob.L, w, new Float64Array(12)), T = [o[3], o[4], o[5]], N = [o[6], o[7], o[8]], B = [o[9], o[10], o[11]];
+  // directions of the picture: front of the body up (or the top, where the vessel runs from front to back), the patient's right side on the left
+  const up = Math.abs(T[2]) < 0.8 ? [0, 0, 1] : [0, 1, 0], d = up[0] * T[0] + up[1] * T[1] + up[2] * T[2], E2 = up.map((v, i) => v - d * T[i]), l2 = Math.hypot(...E2); E2.forEach((v, i) => { E2[i] = v / l2; }); let E1 = [E2[1] * T[2] - E2[2] * T[1], E2[2] * T[0] - E2[0] * T[2], E2[0] * T[1] - E2[1] * T[0]], side = 1; if (Math.abs(E1[0]) > 0.3 ? E1[0] < 0 : E1[1] > 0) { E1 = E1.map(v => -v); side = -1; }
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], M = {k, ob, X, w, q, near, u: w / ob.len, art: ob.kind === 'a', R: q.R, T: q.t, f: q.f, up: up[1] ? 'top' : 'front', e: [dot(E1, N), dot(E1, B), dot(E2, N), dot(E2, B)], away: side * (ob.dir === 'out' ? 1 : -1) * (ob.rev ? -1 : 1)};
+  // outlines: the outer wall around the middle line, the channel around its own center
+  const n = 512, out = M.out = new Float32Array(n), ch = M.ch = new Float32Array(n), m = ease(q.amt * 12), cx = M.cx = m ? q.lx : q.x * 0.9, cy = M.cy = m ? q.ly : q.y * 0.9; let big = 0; for (let i = 0; i < n; i++) { out[i] = LES.reach(q, i / n * TAU); big = Math.max(big, out[i]); }
+  { const P = []; for (let i = 0; i < 1024; i++) { const p = LES.inner(q, i / 1024 * TAU); P.push([((Math.atan2(p[1] - cy, p[0] - cx) / TAU + 1) % 1) * n, Math.hypot(p[0] - cx, p[1] - cy)]); } P.sort((a, b) => a[0] - b[0]); P.unshift([P[P.length - 1][0] - n, P[P.length - 1][1]]); P.push([P[1][0] + n, P[1][1]]); for (let i = 0, j = 0; i < n; i++) { while (P[j + 1][0] < i) j++; const a = P[j], b = P[j + 1]; ch[i] = mix(a[1], b[1], clamp((i - a[0]) / Math.max(1e-6, b[0] - a[0]), 0, 1)); } }
+  if (q.sq && !m) { const a0 = q.r * (1 - q.sq), b0 = q.r * (1 + 0.32 * q.sq), a1 = Math.max(a0 - q.t, 0.26 * a0), b1 = b0 - q.t; M.inn = new Float32Array(n); M.cx = M.cy = 0; for (let i = 0; i < n; i++) { const p = i / n * TAU - q.sa, r = 1 / Math.hypot(Math.cos(p) / a1, Math.sin(p) / b1); M.inn[i] = ch[i] = Math.min(r, out[i] * 0.97); } }
+  // what is wrong here
+  M.code = m > 0.2 ? q.code : 0; M.a = (near[0] || X.q[0]).a; const cl = near.find(c => LES.CAST[c.how]); if (cl) { M.clot = LES.CAST[cl.how]; M.fill = 0.84 + 0.12 * cl.sev; M.cl = cl; } M.torn = !!has('tear'); if (M.torn) M.clot = 2;
+  const cw = near.find(c => ['plaque', 'ulcer', 'calc', 'scar', 'wall', 'web', 'shelf', 'beads', 'imh', 'aaa', 'popa', 'cto'].includes(c.how)); if (cw) { M.c = cw; M.a = cw.a; } M.sac = near.find(c => LES.SAC[c.how] && Math.abs(w - c.w) < 0.5 * (c.l.neck || 0.55) * (c.l.dome || c.R * c.s) + 0.3 * c.R); M.flap = has('flap'); M.spasm = has('spasm');
+  M.worn = has('aaa') ? 0.92 : has('popa') ? 0.85 : has('bare', 'micro') ? 0.7 : has('varix') ? 0.45 : has('dil') ? 0.3 : 0; M.dura = DURA.test(k); M.brain = M.dura || BRAIN.test(k); M.elastic = M.art && !M.brain && (WIDE.test(k) || q.R > 0.42); M.soft = has('soft'); M.necro = has('micro') && /^(ra_|sma|cha|mcol|lha|rha)/.test(k) ? has('micro') : null; if (M.necro) M.a = M.necro.a;
+  const pr = has('press') || near.find(c => c.l.by && BY[c.l.by]); if (pr) { M.press = BY[pr.l.by] || NEXT[k.replace(/_[RL]$/, '')] || 'tumor'; M.a = pr.a; M.pr = pr; }
+  const bl = S.les.find(l => l.t === 'bleed' && l.v === k && Math.abs(l.u * ob.len - w) < 0.9 && l.off); if (bl) { const g = Math.atan2(dot(bl.off, B), dot(bl.off, N)); M.bleed = M.sac ? M.sac.a : g; }
+  if (M.sac) { const c = M.sac, rd = c.l.dome || c.R * c.s * 0.95, H = c.l.high || rd * 1.95; M.sc = {rd, H, neck: Math.min(c.R * 0.95, rd * (c.l.neck || 0.55)), y: c.R + H - rd, a: c.a, t: Math.max(0.3 * M.T, 0.035 * rd), bad: c.l.bad, clot: c.l.clot}; M.a = c.a; }
+  // stents, stent grafts, catheters and balloons that lie in the vessel here
+  M.in = []; const O = [o[0], o[1], o[2]], rl = Math.min(...[0, 1, 2, 3].map(i => at(ch, i * TAU / 4))); for (const g of Object.values(S.dev || {})) g.traverse(m2 => {
+    const t = m2.userData.tube, l = m2.userData.line; if (t && t.k === k && M.u >= t.u0 && M.u <= t.u1) M.in.push({kind: t.graft ? 'graft' : 'stent', x: cx, y: cy, r: Math.min(t.r || 9, rl * 0.95)});
+    if (l) { let b = 1e9, P = null; for (let i = 1; i < l.pts.length; i++) { const p = l.pts[i - 1], z = l.pts[i], d = [z.x - p.x, z.y - p.y, z.z - p.z], g2 = clamp(((O[0] - p.x) * d[0] + (O[1] - p.y) * d[1] + (O[2] - p.z) * d[2]) / (dot(d, d) + 1e-9), 0, 1), v = [p.x + d[0] * g2 - O[0], p.y + d[1] * g2 - O[1], p.z + d[2] * g2 - O[2]], e = Math.hypot(...v); if (e < b) { b = e; P = v; } } if (P && b < 0.95 * q.R) { const r = Math.min(l.r, rl * 0.92); let x = dot(P, N), y = dot(P, B); const e = Math.hypot(x - cx, y - cy), m3 = Math.max(0, rl - r) * 0.96; if (e > m3) { x = cx + (x - cx) * m3 / e; y = cy + (y - cy) * m3 / e; } M.in.push({kind: l.c === 'balloon' ? 'balloon' : 'line', x, y, r, c: l.c}); } }
+  });
+  // the part of the picture it needs
+  if (bl && !M.sac && !M.press) M.a = M.bleed; const box = [9e9, 9e9, -9e9, -9e9], add = (x, y, m) => { const e = M.e, X = x * e[0] + y * e[1], Y = x * e[2] + y * e[3]; box[0] = Math.min(box[0], X - m); box[1] = Math.min(box[1], Y - m); box[2] = Math.max(box[2], X + m); box[3] = Math.max(box[3], Y + m); }; for (let i = 0; i < n; i += 8) add(Math.cos(i / n * TAU) * out[i], Math.sin(i / n * TAU) * out[i], 0.42 * M.R);
+  { const u = Math.cos(M.a), v = Math.sin(M.a), r = at(out, M.a); if (M.sac) add(u * M.sc.y, v * M.sc.y, M.sc.rd + 0.4 * M.R); if (M.press) add(u * (r + 0.95 * M.R), v * (r + 0.95 * M.R), 0.35 * M.R); if (bl) { const g = M.bleed, t = M.sac ? M.sc.y + M.sc.rd : at(out, g); add(Math.cos(g) * (t + 0.55 * M.R), Math.sin(g) * (t + 0.55 * M.R), 0.4 * M.R); } }
+  const X0 = (box[0] + box[2]) / 2, Y0 = (box[1] + box[3]) / 2, e = M.e; M.V = Math.max(box[2] - box[0], box[3] - box[1]) / 2; M.mx = X0 * e[0] + Y0 * e[2]; M.my = X0 * e[1] + Y0 * e[3]; return M;
 }
-export function stopXsec() { cancelAnimationFrame(raf); }
+const at = (T, h) => { const v = ((h / TAU) % 1 + 1) % 1 * T.length, i = v | 0, f = v - i; return T[i] * (1 - f) + T[(i + 1) % T.length] * f; };
+
+// ---- the tissue at one point (x, y: cm in the slice, px: cm that one dot of the picture covers) ----
+function painter(M) {
+  const {q, R, T, out, ch, art, worn, brain, dura, elastic, code, sc, f: seed} = M, cx = M.cx, cy = M.cy, A = M.a, c = M.c, blood = art ? [158, 22, 18] : [98, 14, 32], deep = art ? [104, 10, 12] : [58, 8, 24], KR = Math.max(5, Math.round(TAU * R / (T * 1.5))), RO = elastic ? 26 : art ? clamp(Math.round(T / 0.0022), 7, 22) : 5, adv = brain ? 0.35 * T : art ? 0.5 * T : 1.1 * T, wav = art ? (M.spasm ? 0.075 : 0.018) : 0.03;
+  const FL = []; if (M.flap) for (let i = 0; i <= 24; i++) { const o = LES.flapAt(M.X, M.flap, q, i / 24, [0, 0, 0, 0, 0, 0]); FL.push([o[0], o[1], o[4], o[5]]); }
+  const CU = []; if (M.torn) for (let i = 0; i <= 26; i++) { const t = i / 26, w = 0.85 - t * 4.6, r = (R - T) * (t < 0.3 ? 1 - 0.35 * ease(t / 0.3) : 0.65 - 0.4 * (t - 0.3) / 0.7); CU.push([Math.cos(A + w * (1 - 0.35 * t)) * r, Math.sin(A + w * (1 - 0.35 * t)) * r]); }
+  const to = (r, g, b, t) => { C[0] += (r - C[0]) * t; C[1] += (g - C[1]) * t; C[2] += (b - C[2]) * t; }, set = (r, g, b, z) => { C[0] = r; C[1] = g; C[2] = b; C[3] = 1; C[4] = z; };
+  const see = (size, px) => clamp(size / (1.7 * px) - 0.6, 0, 1);      // details smaller than a dot fade out
+  const redcells = (x, y, px, dim) => { const s = clamp(0.055 * R, 0.0024, 0.03); cells(x / s, y / s); const e = see(s, px), k = clamp(1.15 - F1 * 1.5, 0, 1); set(blood[0], blood[1], blood[2], 0); to(deep[0], deep[1], deep[2], e * (1 - ease(k * 1.6)) * 0.8 + dim); to(art ? 214 : 146, art ? 58 : 34, art ? 44 : 56, e * 0.45 * ease((k - 0.45) * 2.6) * (0.5 + FI * 0.5) * (1 - dim)); C[4] = 0.25 * e * (k > 0.2 ? k * (1.25 - k * 0.75) : 0.15); };
+  const collagen = (h, e, px, warm) => { const v = vp(h / TAU * KR * 2, e * 7 + 3 * vp(h / TAU * KR, e * 2, KR), KR * 2), w = vp(h / TAU * KR * 5, e * 26 + 5 * v, KR * 5), g = see(T * 0.06, px); set(222, 178, 158, 0.2 * w); to(244, 218, 200, (0.25 + 0.55 * v) * (0.4 + 0.6 * w * g)); to(168, 104, 96, g * 0.55 * ease((0.36 - w) * 5)); if (warm) to(214, 150, 120, warm); };
+  const nuclei = (h, t, rows, len, px, much) => { const n = Math.max(6, Math.round(TAU * R / len)), y = t * rows, j = Math.floor(y), x = h / TAU * n + hash(j, 7) * 5, i = Math.floor(x), I = ((i % n) + n) % n; if (hash(I, j + 40) > much) return; const a = (x - i - 0.5 - 0.3 * (hash(I, j) - 0.5)) / 0.27, b = (y - j - 0.5 - 0.3 * (hash(j, I + 3) - 0.5)) / 0.2, d = a * a + b * b, e = see(T / rows * 0.4, px); if (d < 1.6) { to(92, 34, 58, e * 0.85 * (1 - ease((d - 0.7) / 0.9))); C[4] += 0.12 * e * Math.max(0, 1 - d); } };
+  const round = (x, y, s, px, share, col) => { cells(x / s, y / s, 5); if (FI < share) { const d = F1 / 0.3; if (d < 1.3) { to(col[0], col[1], col[2], see(s * 0.4, px) * 0.9 * (1 - ease((d - 0.75) * 2))); C[4] += 0.15 * Math.max(0, 1 - d); } } };      // small round cells
+  const chalk = (x, y, px, k) => { const g = fb(x / (0.1 * R) + 3, y / (0.1 * R)); to(232, 226, 210, k); to(190, 178, 160, k * 0.6 * ease((g - 0.52) * 6)); C[4] = mix(C[4], 0.55 + 0.35 * g, k); };
+  const clotted = (kind, x, y, h, dist, px) => {       // dist: how far inside the clot
+    const s = 0.12 * R, g = fb(x / s, y / s), l = (x * Math.cos(seed * 5) + y * Math.sin(seed * 5)) / (0.1 * R) + 5.5 * fb(x / (0.75 * R) + 4, y / (0.75 * R)), z = 0.5 + 0.5 * Math.sin(l * TAU * 0.5), t2 = vn(x / (0.03 * R), y / (0.03 * R)), e = see(0.03 * R, px);
+    if (kind === 3) { set(214, 190, 172, 0.25 + 0.2 * g); to(236, 220, 206, ease((g - 0.45) * 5) * 0.6); to(150, 60, 52, ease((fb(x / (0.2 * R) + 9, y / (0.2 * R)) - 0.56) * 9) * 0.75); to(176, 140, 128, e * 0.35 * t2); return; }
+    set(86, 12, 18, 0.12 + 0.18 * g); to(48, 6, 14, ease((0.5 - g) * 4) * 0.7); to(126, 26, 26, e * 0.4 * ease((t2 - 0.55) * 4));
+    if (kind !== 2) to(202, 160, 138, 0.66 * ease((z - 0.62) * 3.4) * ease((fb(x / (0.45 * R) + 2, y / (0.45 * R)) - 0.36) * 5)); else to(188, 140, 124, 0.3 * slit(x / (0.16 * R), y / (0.16 * R), 0.8, 0.035, 3));
+    if (kind === 4) { const p = fb(x / (0.24 * R) + 5, y / (0.24 * R) + 2); to(214, 190, 116, ease((p - 0.5) * 8) * 0.9); to(96, 74, 104, ease((fb(x / (0.17 * R) - 6, y / (0.17 * R)) - 0.6) * 12) * 0.85); }
+    if (kind === 5) { to(206, 166, 134, 0.55 + 0.3 * g); const n = slit(x / (0.2 * R), y / (0.2 * R), 0.95, 0.075, 1); to(250, 240, 218, n * 0.95); C[4] -= 0.2 * n; }
+  };
+  const media = (h, t, px, x, y) => {                    // t: 0 at the outer coat, 1 at the lining
+    const wv = wav * Math.sin(h * KR * (M.spasm ? 1.6 : 1) + 2.5 * vp(h / TAU * KR, 3.3, KR)) + 0.01 * (vp(h / TAU * KR * 3, 8.1, KR * 3) - 0.5), v = t + wv * ease(t * 1.4 - 0.2);
+    if (dura) { const a = vp(h / TAU * KR * 2, t * 9, KR * 2), b = vn(x / (T * 0.5) + 3 * a, y / (T * 0.1)); set(226, 206, 184, 0.3 * a); to(188, 158, 138, 0.5 * ease((0.45 - b) * 4)); to(246, 234, 214, 0.5 * ease((a - 0.55) * 4)); nuclei(h, t, 9, T * 0.5, px, 0.3); return v; }
+    const fl = vp(h / TAU * KR, t * RO * 0.6 + 2, KR), fi = vp(h / TAU * KR * 4, t * RO * 1.7, KR * 4), e = see(T / RO * 0.5, px);
+    if (elastic) {
+      set(204, 122, 102, 0.25 * fl); to(172, 84, 78, 0.5 * ease((0.5 - fl) * 3)); const l = Math.sin((t * RO + 1.1 * vp(h / TAU * KR, t * 3, KR) + 0.35 * fi) * TAU), k = ease((l - 0.35) * 2.2) * see(T / RO, px) * (1 - 0.85 * worn * ease((vp(h / TAU * KR, t * 5 + 9, KR) - 0.3) * 4)); to(246, 216, 176, 0.85 * k); C[4] += 0.25 * k; nuclei(h, t, RO, T * 0.32, px, 0.75 * (1 - 0.7 * worn));
+      if (worn > 0.6 && worn < 0.8) to(196, 188, 186, 0.75 * ease((vp(h / TAU * KR * 1.0, t * 4 + 20, KR) - 0.62) * 9)); if (worn > 0.8) to(226, 190, 168, 0.65);
+    } else if (art) { set(194, 88, 78, 0.3 * fl + 0.2 * fi); to(222, 124, 106, 0.55 * ease((fl - 0.45) * 3)); to(150, 56, 58, (0.35 + 0.3 * e) * ease((0.42 - fi) * 4)); nuclei(h, t, RO, T * 0.42, px, 0.8 * (1 - 0.6 * worn)); if (worn) to(228, 190, 168, 0.75 * worn * ease((vp(h / TAU * KR, t * 3 + 5, KR) + worn - 0.75) * 3)); }
+    else { const b = ease((vp(h / TAU * KR * 2, t * 4 + 1, KR * 2) - 0.42) * 6); collagen(h, t * T / T, px, 0); to(188, 92, 92, 0.85 * b * (1 - 0.6 * worn)); if (b > 0.4) nuclei(h, t, RO, T * 0.8, px, 0.7); }
+    if (c && c.how === 'calc') { const k = ease((vp(h / TAU * 7 + 3, 1.5, 7) - 0.42) * 7) * ease((0.5 - Math.abs(t - 0.52)) * 6) * ease((vp(h / TAU * KR * 6, t * 7, KR * 6) - 0.16) * 6); chalk(x, y, px, k); }
+    if (M.necro) { const k = ease((1.15 - Math.abs(wrap(h - A))) * 2.2); if (k > 0) { const n = fb(x / (0.12 * R), y / (0.12 * R)); to(214, 74, 92, k * (0.55 + 0.4 * n)); to(238, 130, 128, k * 0.5 * ease((n - 0.5) * 6)); round(x, y, clamp(T * 0.17, 0.003, 0.04), px, 0.55 * k, [74, 36, 80]); return -1; } }
+    if (c && c.how === 'wall') { to(224, 164, 148, 0.45); round(x, y, clamp(T * 0.16, 0.004, 0.05), px, 0.55, [78, 38, 84]); const p = vp(h / TAU * KR, t * 2 + 11, KR); to(196, 92, 96, 0.5 * ease((p - 0.6) * 7)); }
+    return v;
+  };
+  const lining = (h, v, px) => { if (dura) { if (v > 0.93) { to(232, 200, 186, 0.8); } return; } if (art && v > 0.86 && v < 0.915) { const k = (1 - Math.abs(v - 0.888) / 0.028) * (worn > 0.8 ? 0.15 : c && c.how === 'wall' ? 0.45 * ease((vp(h / TAU * KR, 4.4, KR) - 0.4) * 9) : 1); to(252, 234, 192, 0.95 * ease(k * 1.6)); C[4] += 0.35 * k; } else if (v >= (art ? 0.915 : 0.86)) { to(236, 194, 176, 0.85); nuclei(h, (v - 0.86) * 7, 1, T * 0.7, px, 0.8); } };
+  const fat = (x, y, px) => { const s = clamp(0.13 * R, 0.008, 0.075); cells(x / s, y / s, 2); const e = F2 - F1; set(236, 190, 96, 0.2 + 0.6 * Math.sqrt(Math.max(0, 1 - F1 * F1 * 2.2))); to(252, 224, 150, 0.6 * ease(1 - F1 * 1.9)); to(206, 128, 84, see(s * 0.3, px) * 0.75 * (1 - ease(e / 0.12))); };
+  const beside = (x, y, h, r, e, px) => {                // what presses on the vessel; returns how far inside of it the point lies
+    const K = M.press, g = 0.1 * R, d0 = at(out, A) + g, ca = Math.cos(A), sa = Math.sin(A), a = x * ca + y * sa, b = y * ca - x * sa; let d;
+    if (K === 'artery') { const Ra = 1.35 * R, u = Math.hypot(a - d0 - Ra, b); d = Ra - u; if (d < 0) return d; const h2 = Math.atan2(b, a - d0 - Ra), t = d / (0.17 * Ra); if (t < 1) { const f1 = vp(h2 / TAU * 60, t * 9, 60), f2 = vp(h2 / TAU * 200, t * 18, 200); set(196, 92, 80, 0.3 * f1); to(226, 134, 112, 0.5 * ease((f1 - 0.45) * 3)); to(150, 56, 58, 0.5 * ease((0.4 - f2) * 4)); if (t > 0.86) to(250, 228, 190, 0.8); } else { const s = 0.075 * R; cells(x / s, y / s); set(158, 22, 18, 0.25 * clamp(1.1 - F1 * 1.4, 0, 1)); to(210, 56, 44, 0.4 * ease(1 - F1 * 1.8)); to(100, 10, 12, 0.6 * ease((F1 - 0.4) * 4)); } return d; }
+    if (K === 'bone') { const Rb = 3.2 * R; d = Rb - Math.hypot(a - d0 - Rb, b * 0.9) + 0.05 * R * (vn(b / (0.4 * R), 2) - 0.5); if (d < 0) return d; const s = 0.26 * R; cells(x / s, y / s, 4); if (d < 0.05 * R) { set(232, 206, 180, 0.2); } else if (d < 0.32 * R) { const v = vn(b / (0.05 * R), d / (0.02 * R)); set(238, 224, 190, 0.35); to(208, 186, 146, 0.4 * ease((v - 0.5) * 4)); cells(b / (0.13 * R), d / (0.11 * R), 8); if (F1 < 0.12) to(120, 40, 34, 0.9); } else { const t = F2 - F1; set(150, 34, 30, 0.1); to(224, 176, 96, 0.5 * ease((fb(x / (0.15 * R), y / (0.15 * R)) - 0.42) * 6)); const k = 1 - ease((t - 0.1) * 9); to(240, 226, 192, k); C[4] = mix(C[4], 0.6, k); } return d; }
+    if (K === 'cyst') { d = 1 - Math.hypot((a - d0 - 0.72 * R) / (0.78 * R), b / (1.15 * R)); d *= 0.78 * R; if (d < 0) return d; if (d < 0.07 * R) { collagen(h, e * 3, px, 0); } else { set(196, 206, 190, 0.1 + 0.15 * vn(x / (0.5 * R), y / (0.5 * R))); to(226, 232, 214, 0.5 * ease((fb(x / (0.6 * R) + 3, y / (0.6 * R)) - 0.4) * 4)); } return d; }
+    if (K === 'band') { d = 0.34 * R - Math.abs(a - d0 - 0.36 * R + 0.12 * b * b / R); d = Math.min(d, 1.9 * R - Math.abs(b)); if (d < 0) return d; const v = vn(b / (0.6 * R) + 2 * vn(a / (0.2 * R), 1), a / (0.035 * R)), v2 = vn(b / (0.25 * R), a / (0.016 * R)); set(232, 218, 194, 0.4 * v); to(196, 168, 138, 0.6 * ease((0.45 - v) * 4)); to(250, 242, 224, 0.5 * ease((v2 - 0.55) * 4)); return d; }
+    if (K === 'muscle') { const Rb = 2.4 * R; d = Rb - Math.hypot(a - d0 - Rb, b * 0.8); if (d < 0) return d; const s = 0.17 * R; cells(x / s + 0.6 * vn(x / R, y / R), y / s, 6); const t = F2 - F1; set(168, 52, 46, 0.45 * ease(t * 3)); to(202, 84, 70, 0.5 * ease(FI * 1.4 - 0.3)); to(232, 192, 168, 0.85 * (1 - ease((t - 0.02) * 12))); return d; }
+    { const off = Math.abs(wrap(h - A)); d = Math.min(e - 0.09 * R, R * (1.75 + 0.5 * (vn(e / (0.4 * R), 5) - 0.5) - off * (0.9 + 0.5 * e / R))); } if (d < 0) return d; const n = fb(x / (0.4 * R), y / (0.4 * R)); set(214, 164, 158, 0.25 + 0.3 * n); to(236, 204, 190, 0.6 * ease((n - 0.48) * 5)); round(x, y, clamp(0.06 * R, 0.005, 0.05), px, 0.85, [104, 48, 96]); to(150, 40, 44, 0.7 * ease((fb(x / (0.25 * R) + 11, y / (0.25 * R)) - 0.63) * 12)); if (d < 0.1 * R) to(238, 214, 198, 0.7); return d;
+  };
+  const outside = (x, y, h, e, px) => {                  // e: how far outside the wall
+    if (M.press) { const d = beside(x, y, h, 0, e, px); if (d > 0) { const m = Math.hypot(x - M.mx, y - M.my); C[3] = 1 - ease((m - M.V * 0.84 + 0.05 * R * vn(x / (0.1 * R), y / (0.1 * R))) / (0.1 * M.V)); return; } }
+    const rag = fb(x / (0.22 * R) + 5, y / (0.22 * R)), end = brain ? adv * 1.6 : 0.44 * R, fade = 1 - ease((e - end * (0.62 + 0.5 * rag)) / (0.06 * R));
+    if (e < adv) { collagen(h, e / adv, px, 0); if (M.necro && Math.abs(wrap(h - A)) < 1.3) round(x, y, clamp(T * 0.17, 0.003, 0.04), px, 0.6, [74, 36, 80]); const b = ease((e / adv - 0.72) * 3) * (brain ? 0 : 1); if (b > 0) { const r = C[0], g = C[1], l = C[2], z = C[4]; fat(x, y, px); C[0] = mix(r, C[0], b); C[1] = mix(g, C[1], b); C[2] = mix(l, C[2], b); C[4] = mix(z, C[4], b); } }
+    else if (brain) { set(196, 178, 172, 0.1); C[3] = 0; }
+    else { fat(x, y, px); const s = Math.abs(fb(x / (0.62 * R) + 11 + seed, y / (0.62 * R)) - 0.5); to(232, 200, 180, 0.8 * (1 - ease((s - 0.008) / 0.02))); }
+    if (M.soft) { const s = 0.17 * R; cells(x / s, y / s, 6); const t = F2 - F1; set(176, 70, 62, 0.4 * ease(t * 3)); to(236, 208, 190, 0.95 * (1 - ease((t - 0.05) * 7))); }
+    // the small vessels and nerves of the outer coat
+    if (!brain && e < adv * 1.9) for (let i = 0; i < 7; i++) { const a = (i + 0.3 * hash(i, 3)) / 7 * TAU + seed, ro = at(out, a) + adv * (0.75 + 0.35 * hash(i, 9)), s = T * (0.15 + 0.11 * hash(i, 5)), dx = x - Math.cos(a) * ro, dy = y - Math.sin(a) * ro, d = Math.hypot(dx, dy) / s; if (d < 1.35) { if (i % 3 === 2) { if (d < 1.2) { cells(dx / (s * 0.42), dy / (s * 0.42), i); set(238, 214, 158, 0.4); to(196, 156, 104, 0.7 * (1 - ease((F2 - F1 - 0.05) * 6))); if (d > 1) to(214, 170, 140, 0.9); } } else { set(206, 126, 108, 0.35); if (d < 0.8) { if (i % 3) set(148, 20, 20, 0); else set(78, 14, 34, 0); } } } }
+    C[3] = fade;
+  };
+  // ---- which layer is it ----
+  return (x, y, px) => {
+    const r = Math.hypot(x, y), h = Math.atan2(y, x), ro = at(out, h); let d = ro - r, t = M.inn ? ro - at(M.inn, h) : T;
+    if (sc) { const ca = Math.cos(sc.a), sa = Math.sin(sc.a), a = x * ca + y * sa, b = y * ca - x * sa, db = sc.rd * (1 + 0.05 * Math.sin(3 * Math.atan2(b, a - sc.y) + seed)) - Math.hypot(a - sc.y, b), far = ease((a - 0.86 * R) / (0.3 * R)), dn = a > R * 0.3 && a < sc.y ? sc.neck - Math.abs(b) : -9, k = 0.35 * Math.min(R, sc.rd), s0 = Math.max(db, dn), k0 = Math.max(0, k - Math.abs(db - dn)) / k, s = a > sc.y ? db : s0 + k0 * k0 * k * 0.25, k1 = Math.max(0, k - Math.abs(d - s)) / k; d = Math.max(d, s) + k1 * k1 * k * 0.25; t = mix(T, sc.t, far); M.dome = far; M.ta = a; } else M.dome = 0;
+    const bl = M.bleed; if (bl !== undefined) { const w2 = sc ? Math.atan2(y - Math.sin(sc.a) * sc.y, x - Math.cos(sc.a) * sc.y) : h, off = Math.abs(wrap(w2 - bl)) * (sc ? sc.rd : R) + 0.06 * R * (vn(r / (0.05 * R), 3) - 0.5), wide = Math.min(0.2 * R, sc ? 0.3 * sc.rd : 9); if (off < wide && d < t && d > -0.12 * R && (!sc || M.ta > sc.y * 0.9)) { redcells(x, y, px, 0.25); C[3] = 1; return; } if (d <= -0.0 && off < wide + 1.3 * R * ease((-d) / (0.35 * R) + 0.25)) { clotted(2, x, y, h, -d, px); C[3] = 1 - ease((-d - (0.5 + 0.25 * vn(x / (0.3 * R), y / (0.3 * R))) * R) / (0.1 * R)); if (C[3] > 0.02) return; } }
+    if (d < 0) { outside(x, y, h, -d, px); return; }
+    const hx = x - cx, hy = y - cy, rc = Math.hypot(hx, hy), kc = at(ch, Math.atan2(hy, hx)), dc = rc - kc;
+    if (d < t && !(q.pit && dc < 0)) {                   // the wall
+      if (M.dome > 0.5) { if (sc.bad) { clotted(4, x, y, h, d, px); to(222, 188, 150, 0.45); } else { collagen(h * 3, d / t, px, 0.1); to(238, 208, 186, 0.35); if (d > 0.8 * t) to(240, 204, 186, 0.8); } return; }
+      if (M.torn && Math.abs(wrap(h - A)) < 0.9 && d > 0.4 * t) { clotted(1, x, y, h, d, px); return; }
+      const v = media(h, d / t, px, x, y); lining(h, v, px); return;
+    }
+    if (code && dc > 0) {                                // between the wall and the channel
+      const dw = Math.max(0, d - t), th = dw + dc, f = dc / Math.max(1e-6, th), s = 0.1 * R, n = fb(x / s, y / s);
+      if (code === 1) {
+        const n3 = fb(x / (0.42 * R) + 2 * seed, y / (0.42 * R) - seed), cap = Math.min(0.42 * th, 0.1 * R + 0.06 * R * n), core = ease((Math.min(dc - cap, dw - (0.04 + 0.5 * Math.max(0, n3 - 0.42)) * R) + 0.05 * R * (n - 0.5)) / (0.045 * R)) * ease((th - 0.24 * R) / (0.12 * R)), v = vn(Math.atan2(hy, hx) * 14, dc / (0.03 * R));
+        set(238, 206, 184, 0.3 * v); to(214, 160, 142, 0.5 * ease((0.48 - v) * 4)); nuclei(h, dc / (0.5 * R), 14, 0.12 * R, px, 0.35);
+        const foam = (1 - core) * ease((th - 0.16 * R) / (0.1 * R)) * ease((dc - 0.05 * R) / (0.04 * R)); if (foam > 0.05) { cells(x / (0.045 * R), y / (0.045 * R), 3); to(246, 226, 176, 0.7 * foam * ease(1.2 - F1 * 1.6)); to(196, 140, 110, 0.5 * foam * (1 - ease((F2 - F1) * 6))); }
+        if (core > 0) { const z = slit(x / (0.115 * R) + 0.5 * vn(x / (0.1 * R), y / (0.1 * R)), y / (0.115 * R), 0.62, 0.075, 1) * ease((fb(x / (0.26 * R) + 20, y / (0.26 * R)) - 0.4) * 7), g = vn(x / (0.025 * R), y / (0.025 * R)), k = C[4]; const o0 = C[0], o1 = C[1], o2 = C[2]; set(230, 194, 118, 0.2 + 0.25 * g); to(204, 142, 96, 0.6 * ease((0.5 - n) * 5)); to(248, 226, 170, 0.4 * g); to(253, 246, 228, 0.92 * z); C[4] -= 0.3 * z; to(140, 46, 34, 0.55 * ease((fb(x / (0.3 * R) + 8, y / (0.3 * R)) - 0.62) * 12)); C[0] = mix(o0, C[0], core); C[1] = mix(o1, C[1], core); C[2] = mix(o2, C[2], core); C[4] = mix(k, C[4], core); chalk(x, y, px, core * ease((fb(x / (0.2 * R) - 4, y / (0.2 * R) + 6) - 0.63) * 22)); }
+        if (M.near.some(c => c.how === 'ulcer')) { const o = Math.abs(wrap(Math.atan2(hy, hx) - A)) * kc / R - 0.2 - 0.05 * n; if (o < 0 && dc < 0.46 * th + 0.03 * R) { const k = ease(-o * 14) * ease((0.46 * th + 0.03 * R - dc) / (0.03 * R)); const z = [C[0], C[1], C[2]]; clotted(n > 0.5 ? 3 : 1, x, y, h, dc, px); for (let i = 0; i < 3; i++) C[i] = mix(z[i], C[i], k); } }
+      } else if (code === 2) { const a = Math.atan2(hy, hx), v = vn(a * 9 + 20, dc / (0.045 * R)), w = vn(a * 26 + 40, dc / (0.02 * R)); set(232, 184, 168, 0.35 * v); to(248, 220, 204, 0.55 * ease((v - 0.45) * 3)); to(198, 122, 116, 0.45 * ease((0.42 - w) * 4)); nuclei(h, dc / (0.5 * R), 16, 0.13 * R, px, 0.7); }
+      else if (code === 3) { set(232, 178, 162, 0.2 + 0.3 * n); to(244, 210, 194, 0.6 * ease((n - 0.45) * 4)); round(x, y, clamp(0.05 * R, 0.004, 0.06), px, 0.42 + 0.45 * ease((f - 0.45) * 3), [80, 40, 88]); cells(x / (0.3 * R), y / (0.3 * R), 12); if (f > 0.5 && F1 < 0.24 && FI > 0.45) { to(222, 142, 138, 0.85); if (F1 > 0.14) { const a = Math.atan2(y, x) * 40; to(84, 40, 86, 0.7 * see(0.03 * R, px) * ease(Math.sin(a + F1 * 60) * 2)); } } }
+      else if (code === 4) { const l = dw / (0.1 * R) + 2.6 * fb(x / (0.7 * R), y / (0.7 * R)) + 0.5 * fb(x / (0.09 * R), y / (0.09 * R)), z = Math.sin(l * TAU * 0.5) * (0.55 + 0.75 * vn(l * 0.5 + 3, 2)), old = 1 - ease(f * 1.2 - 0.1); set(108, 26, 26, 0.2 + 0.2 * n); to(66, 12, 18, 0.6 * ease((0.5 - n) * 4)); to(158, 92, 66, 0.7 * (1 - old)); to(222, 184, 152, 0.75 * ease((z - 0.45) * 3) * (0.55 + 0.45 * vn(x / (0.4 * R) + 7, y / (0.4 * R)))); C[4] += 0.2 * z; }
+      else if (code === 5) { const li = 0.5 * T; if (dc < li) { const v = media(h, 0.6 + 0.4 * (1 - dc / li), px, x, y); lining(h, v, px); } else { clotted(2, x, y, h, dc - li, px); } }
+      else if (code === 6) { set(230, 190, 170, 0.3 * n); to(246, 216, 198, 0.4 * n); nuclei(h, dc / (0.5 * R), 14, 0.13 * R, px, 0.5); chalk(x, y, px, ease((dc - 0.05 * R) / (0.03 * R)) * ease((fb(x / (0.2 * R) + 6, y / (0.2 * R)) - 0.56) * 14)); }
+      else { const a = 0.5 + 0.5 * Math.sin(TAU * (0.5 * x / (0.16 * R) + 0.3 * y / (0.16 * R) + 3.4 * fb(x / (0.7 * R) + seed, y / (0.7 * R)))) * (0.5 + n); set(224, 176, 156, 0.3 * a); to(244, 212, 192, 0.6 * ease((a - 0.45) * 4)); to(188, 116, 106, 0.4 * ease((0.4 - a) * 4)); nuclei(h, dc / (0.5 * R), 14, 0.13 * R, px, 0.6); to(170, 104, 62, 0.45 * ease((fb(x / (0.3 * R) + 3, y / (0.3 * R)) - 0.56) * 9)); for (let i = 0; i < 5; i++) { const g = i / 5 * TAU + seed * 3, e2 = (0.3 + 0.35 * hash(i, 2)) * R, d2 = Math.hypot(x - Math.cos(g) * e2, (y - Math.sin(g) * e2)) / ((0.035 + 0.05 * hash(i, 6)) * R); if (d2 < 1.3) { to(206, 130, 116, 0.9); if (d2 < 1) redcells(x, y, px, 0.1); } } }
+      return;
+    }
+    // the channel: what was put in, blood, a clot, the torn lining
+    for (const o of M.in) { const dx = x - o.x, dy = y - o.y, e = Math.hypot(dx, dy) / o.r; if (o.kind === 'stent' || o.kind === 'graft') { const n = o.kind === 'graft' ? 12 : 14, g = Math.atan2(dy, dx) / TAU * n, i = Math.round(g), p = (i / n) * TAU, rr = o.r * (o.kind === 'graft' ? 1.02 : 0.96), w = 0.042 * R + 0.0012, s2 = Math.hypot(dx - Math.cos(p) * rr, dy - Math.sin(p) * rr) / w; if (s2 < 1) { const z = Math.sqrt(1 - s2 * s2); set(120 + 90 * z, 128 + 92 * z, 138 + 92 * z, 0.5 * z + 0.3); return; } if (o.kind === 'graft' && Math.abs(e - 0.95) < 0.028) { const v = Math.sin(Math.atan2(dy, dx) * 150); set(222, 224, 220, 0.4 + 0.15 * v); to(176, 182, 184, 0.35 * (v > 0 ? 1 : 0)); return; } }
+      else if (e < 1) { if (o.kind === 'balloon') { if (e > 0.965) { set(206, 214, 216, 0.5); } else if (e < 0.13) { set(198, 206, 210, 0.4); if (e < 0.07) set(40, 46, 54, 0); } else { set(44, 58, 72, 0.05); to(96, 118, 136, 0.5 * ease((e - 0.6) * 2.4)); } } else { const k = {devB: [96, 146, 196], devR: [206, 92, 78], devY: [222, 176, 92]}[o.c] || [214, 224, 228]; const w2 = o.r > 0.17 ? 0.85 : 0.66; if (e > w2) set(k[0], k[1], k[2], 0.45 * Math.sin((e - w2) / (1 - w2) * Math.PI) + 0.2); else if (o.r > 0.17) redcells(x, y, px, 0.1); else set(74, 92, 104, 0); } return; } }
+    if (sc && M.dome > 0.5 && sc.clot) { const e = d - t, w2 = 0.3 * sc.rd; if (e < w2) { clotted(1, x, y, h, e, px); return; } }
+    if (M.flap && FL.length) { let b = 9, s = 0; for (let i = 0; i < 24; i++) { const p = FL[i], q2 = FL[i + 1], ux = q2[0] - p[0], uy = q2[1] - p[1], g = clamp(((x - p[0]) * ux + (y - p[1]) * uy) / (ux * ux + uy * uy + 1e-9), 0, 1), dx = x - p[0] - ux * g, dy = y - p[1] - uy * g, e = Math.hypot(dx, dy); if (e < b) { b = e; s = dx * Math.cos(p[2]) + dy * Math.sin(p[2]); M.fh = (i + g) / 24; } } if (b < 0.3 * T) { const v = 0.5 + 0.5 * (s > 0 ? -b : b) / (0.3 * T); media(M.fh * TAU, 0.25 + v * 0.5, px, x, y); if (v > 0.8) lining(M.fh * TAU, 0.9 + (v - 0.8) * 0.45, px); else if (v < 0.12) to(120, 30, 28, 0.6); return; } if (s > 0) { redcells(x, y, px, 0.35); if (fb(x / (0.35 * R) + 4, y / (0.35 * R)) > 0.6 && d < T + 0.3 * R) clotted(1, x, y, h, d - T, px); return; } }
+    if (M.torn) { let b = 9, f2 = 0; for (let i = 0; i < 26; i++) { const p = CU[i], q2 = CU[i + 1], ux = q2[0] - p[0], uy = q2[1] - p[1], g = clamp(((x - p[0]) * ux + (y - p[1]) * uy) / (ux * ux + uy * uy + 1e-9), 0, 1), e = Math.hypot(x - p[0] - ux * g, y - p[1] - uy * g); if (e < b) { b = e; f2 = (i + g) / 26; } } if (b < 0.26 * T) { media(f2 * TAU, 0.6 + 0.3 * b / (0.26 * T), px, x, y); if (b > 0.18 * T) to(244, 218, 190, 0.8); return; } }
+    if (M.clot) { const c2 = M.cl, sh = (1 - M.fill) * kc * 0.85, e = kc * M.fill * (1 + 0.03 * Math.sin(3 * h + seed) + 0.02 * Math.sin(7 * h)) - Math.hypot(hx - Math.cos(c2.a) * sh, hy - Math.sin(c2.a) * sh); if (e > 0) { clotted(M.clot, x, y, h, e, px); if (c2.l.inf) { const g = fb(x / (0.3 * R) + 8, y / (0.3 * R)); round(x, y, clamp(0.045 * R, 0.003, 0.03), px, 0.25 + 0.7 * ease((g - 0.45) * 8), [150, 120, 160]); to(214, 186, 150, 0.6 * ease((g - 0.6) * 14)); } C[4] += 0.25 * ease(e / (0.05 * R)); return; } }
+    redcells(x, y, px, 0.12 * ease(1 - Math.abs(dc) / (0.12 * R)));
+  };
+}
+
+// ---- the parts with their names: [direction in the slice, depth, name, what it is] ----
+function names(M) {
+  const {art, elastic, dura, brain, q, R, T, near, a, code, c} = M, L = [], b = a + Math.PI, wall = (g, f) => { const r = at(M.out, g) - f * T; return [Math.cos(g) * r, Math.sin(g) * r]; }, inC = (g, f) => { const r0 = at(M.ch, g), u = Math.cos(g), v = Math.sin(g); let r = r0; for (let i = 0; i < 90; i++) { const x = M.cx + u * r, y = M.cy + v * r; if (Math.hypot(x, y) > at(M.out, Math.atan2(y, x)) - T) break; r += 0.03 * R; } r = mix(r0, r, f); return [M.cx + u * r, M.cy + v * r]; }, sick = !!(c || M.clot || M.sac || M.flap || M.press || M.spasm || M.worn);
+  if (dura) L.push([wall(b, 0.5), 'Dura', 'two tough sheets of the brain\u2019s outer cover; a sinus has no muscle and no valves']);
+  else {
+    if (!sick) L.push([wall(b - 0.7, -0.35), 'Adventitia, the outer coat', art ? 'collagen with small nerves and the tiny vessels that feed the wall' : 'the thickest layer of a vein: collagen that holds it open']);
+    L.push([wall(b, 0.45), M.worn > 0.8 ? 'Thin wall' : 'Media, the muscle coat', M.worn > 0.8 ? 'the elastic sheets are gone and little muscle is left, so it keeps stretching' : c && c.how === 'calc' ? 'calcium plates (white) make it stiff, so a blood pressure cuff reads falsely high' : M.spasm ? 'the muscle is clenched and narrows the channel; the lining lies in folds' : elastic ? 'sheets of elastin with muscle between them; they stretch with each beat and push the blood on' : art ? 'rings of smooth muscle that widen or narrow the artery' : 'only a few layers of muscle, because the pressure is low']);
+    if (!sick) L.push([wall(b + 0.7, art ? 0.93 : 0.96), 'Intima, the lining', art ? 'one layer of cells on a thin elastic sheet (the bright line); it keeps blood from clotting' : 'one layer of cells; in the limbs it forms the valves']);
+  }
+  const pc = v => `${Math.round(v * 100)}%`, k = code && c ? c.how : '';
+  if (k === 'plaque' || k === 'ulcer') { L.push([inC(a + 0.45, 0.12), k === 'ulcer' ? 'Torn fibrous cap' : 'Fibrous cap', k === 'ulcer' ? 'the cover has broken; clot sits in the crater and can travel on' : 'collagen over the soft core; when it tears, a clot forms on it'], [inC(a, 0.58), 'Lipid core', `cholesterol, dead cells and clefts left by crystals; the channel is narrowed by about ${pc(c.sev)}`]); }
+  else if (k === 'calc') L.push([inC(a, 0.5), 'Calcium in the lining', `narrows the channel by about ${pc(c.sev)}`]);
+  else if (k === 'scar') L.push([inC(a, 0.5), 'Thickened intima', `muscle cells and collagen have grown inward; the channel is narrowed by about ${pc(c.sev)}`]);
+  else if (k === 'web') L.push([inC(a, 0.5), 'Web', 'a thin shelf of scar-like tissue; blood stands behind it and clots']);
+  else if (k === 'shelf') L.push([inC(a, 0.5), 'Shelf', `a fold of thick wall that reaches into the channel and narrows it by about ${pc(c.sev)}`]);
+  else if (k === 'beads') L.push([inC(a, 0.5), 'Ring of fibrous tissue', 'one of the ridges between the beads; the wall between them is thin and bulges']);
+  else if (k === 'wall') L.push([inC(a, 0.55), 'Inflamed intima', `white blood cells (dark dots) have moved in and the lining has swollen; the channel is narrowed by about ${pc(c.sev)}`]);
+  else if (code === 4) L.push([inC(a, 0.55), 'Mural thrombus', 'a layered clot: pale and dark layers laid down over time where the blood stands still']);
+  else if (k === 'imh') L.push([inC(a, 0.6), 'Intramural hematoma', 'blood inside the wall; it splits the muscle coat and pushes the lining inward']);
+  else if (k === 'cto') L.push([inC(a, 0.5), 'Old occlusion', 'the clot has turned into scar; a few tiny new channels run through it']);
+  if (M.clot) { const N = {1: ['Clot', art ? 'it fills the artery and stops the flow' : 'red cells caught in fibrin, with pale layers'], 2: ['Fresh clot', 'red cells caught in a net of fibrin'], 3: ['White clot', 'mostly platelets, as in heparin-induced thrombocytopenia'], 4: ['Infected clot', 'pus (yellow) and clumps of bacteria (violet) in the clot'], 5: ['Cholesterol crystals', 'washed in from a plaque upstream; the needle-shaped gaps show where they lay']}[M.clot]; L.push([[M.cx - Math.cos(a) * 0.1 * R, M.cy - Math.sin(a) * 0.1 * R], M.torn ? 'Torn lining with clot' : M.cl.l.inf ? 'Inflamed clot' : N[0], M.cl.l.inf ? 'packed with white blood cells, while the elastic layer of the wall stays whole' : M.torn ? 'the lining has curled into the channel and a clot formed on it' : N[1]]); }
+  if (M.necro) L.push([wall(a, 0.5), 'Fibrinoid necrosis', 'the inflamed wall has died on this side (bright pink) and bulges outward']);
+  for (const t of M.in) { const far = Math.atan2(t.y - M.cy, t.x - M.cx) || 0, z = {stent: ['Stent', 'a metal mesh (gray dots) that holds the channel open'], graft: ['Stent graft', c && c.l.graft ? 'fabric on metal rings; blood that gets around it keeps the sac under pressure (endoleak)' : 'fabric on metal rings; the blood runs inside it'], balloon: ['Balloon', 'swells with helium in diastole and pushes blood up and down the aorta'], line: [t.r > 0.17 ? 'Cannula' : 'Catheter', `takes up about ${Math.round(100 * t.r / (at(M.ch, 0) + at(M.ch, Math.PI)) * 2)}% of the width of the ${art ? 'artery' : 'vein'}`]}[t.kind], g = t.kind === 'line' ? 0 : t.kind === 'balloon' ? 0.6 * t.r : t.r; if (!L.some(l => l[1] === z[0])) L.push([[t.x + Math.cos(b + 0.6) * g, t.y + Math.sin(b + 0.6) * g], ...z]); }
+  if (M.flap) { const o = LES.flapAt(M.X, M.flap, q, 0.5, [0, 0, 0, 0, 0, 0]), x = Math.cos(a), y = Math.sin(a), z = (x * o[0] + y * o[1]); L.push([[o[0], o[1]], 'Intimal flap', 'the torn lining between the two channels'], [[x * (z - 0.4 * R), y * (z - 0.4 * R)], 'True lumen', 'still lined by the inner coat; often the smaller one'], [[x * mix(z, at(M.out, a) - T, 0.55), y * mix(z, at(M.out, a) - T, 0.55)], 'False lumen', 'blood that runs inside the wall; slower, and it may clot']); }
+  if (M.sac) { const s = M.sc, x = Math.cos(a), y = Math.sin(a); L.push([[x * s.y + Math.cos(a - 1.5) * 0.35 * s.rd, y * s.y + Math.sin(a - 1.5) * 0.35 * s.rd], M.sac.how === 'berry' ? 'Sac' : 'Sac outside the vessel', s.bad ? 'its wall is infected and soft, so it can burst' : 'blood swirls in it through the neck'], [[x * s.y + Math.cos(a + 1.25) * (s.rd - 0.5 * s.t), y * s.y + Math.sin(a + 1.25) * (s.rd - 0.5 * s.t)], 'Wall of the sac', 'only collagen or packed clot, with no muscle coat; it can tear']); }
+  if (M.press) { const g = at(M.out, a) + 0.75 * R, id = M.k.replace(/_[RL]$/, ''), N = {artery: [id === 'civ' ? 'Right common iliac artery' : id === 'rv' ? 'Superior mesenteric artery' : 'Artery in front', 'it presses the vein flat against what lies behind'], bone: [{sub: 'Cervical rib', scv: 'First rib', brach: 'Broken end of the humerus', vert: 'Bone of the upper neck'}[id] || 'Bone', 'it presses on the vessel'], tumor: ['Tumor', 'it grows around the vessel and presses on it'], muscle: ['Calf muscle', 'it squeezes the vessel when it tightens'], band: ['Median arcuate ligament', 'a tough band of the diaphragm that cuts into the artery, most when breathing out'], cyst: ['Cyst in the adventitia', 'clear jelly in the outer coat that presses on the channel']}[M.press]; L.push([[Math.cos(a) * g, Math.sin(a) * g], ...N]); }
+  if (M.soft) L.push([[Math.cos(b + 0.9) * (at(M.out, b + 0.9) + 0.4 * R), Math.sin(b + 0.9) * (at(M.out, b + 0.9) + 0.4 * R)], 'Swollen muscle', 'the pressure in its tight sleeve squeezes the vessel']);
+  if (M.bleed !== undefined) { const s = M.sc, g = M.bleed, r = s ? 0 : at(M.out, g) + 0.35 * R; L.push([s ? [Math.cos(g) * (s.y + s.rd + 0.3 * R), Math.sin(g) * (s.y + s.rd + 0.3 * R)] : [Math.cos(g) * r, Math.sin(g) * r], 'Leak', 'blood escapes through a hole in the wall and clots around it']); }
+  return L.slice(0, 7);
+}
+
+// ---- drawing ----
+const CELL = {};                                         // red cells seen from different sides, light and dark
+function redCell(art, i) {
+  const key = art + '|' + i; if (CELL[key]) return CELL[key]; const s = 48, c = document.createElement('canvas'); c.width = c.height = s; const g = c.getContext('2d'), tilt = 0.35 + 0.65 * (i / 5), m = g.createImageData(s, s), D = m.data;
+  for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) { const u = (x - 23.5) / 22, v = (y - 23.5) / 22 / tilt, r = Math.hypot(u, v), j = (y * s + x) * 4; if (r > 1.04) continue; const rim = Math.sin(Math.min(1, r) * Math.PI * 0.86), hgt = 0.42 + 0.58 * Math.pow(rim, 1.4), li = clamp(0.62 + 0.34 * hgt - 0.22 * (u + v * 0.9) * (r > 0.45 ? 1 : -1.1), 0.25, 1.15), b = art ? [214, 44, 34] : [132, 30, 52]; D[j] = Math.min(255, b[0] * li + 46 * Math.max(0, li - 0.93)); D[j + 1] = b[1] * li + 70 * Math.max(0, li - 0.93); D[j + 2] = b[2] * li + 60 * Math.max(0, li - 0.93); D[j + 3] = 255 * clamp((1.04 - r) * 9, 0, 1); }
+  g.putImageData(m, 0, 0); return CELL[key] = c;
+}
+function slice(M, g, w, h, x0, y0, px, lens) {           // paints rows into the canvas context g; x0, y0: cm of the top left dot. Returns a function that works for a given time and says when it is done
+  const paint = painter(M), im = g.createImageData(w, 1), D = im.data, [a, b, c, d] = M.e; let y = 0, old = new Float32Array(w), now = new Float32Array(w);
+  return ms => {
+    const t0 = performance.now(); while (y < h) {
+      let left = 0; for (let x = 0; x < w; x++) {
+        const j = x * 4; if (lens && Math.hypot(x - w / 2, y - h / 2) > w / 2) { D[j + 3] = 0; continue; }
+        const X = x0 + x * px, Y = y0 - y * px; paint(X * a + Y * c, X * b + Y * d, px); const z = C[4], k = 1.6 * (lens ? 1.3 : 1), sx = x ? (z - left) * k : 0, sy = y ? (z - old[x]) * k : 0, n = 1 / Math.sqrt(1 + sx * sx + sy * sy), li = (0.94 + (0.5 * -sx * -1 + 0.62 * sy * 1) * -0.62) * (0.55 + 0.45 * n), sp = Math.pow(clamp(n * 0.93 + (-sx * 0.28 - sy * 0.3) * n, 0, 1), 26) * 26; left = z; now[x] = z;
+        D[j] = clamp(C[0] * li + sp, 0, 255); D[j + 1] = clamp(C[1] * li + sp, 0, 255); D[j + 2] = clamp(C[2] * li + sp * 0.95, 0, 255); D[j + 3] = 255 * C[3];
+      }
+      g.putImageData(im, 0, y); const s = old; old = now; now = s; y++; if (performance.now() - t0 > ms) break;
+    }
+    return y >= h;
+  };
+}
+export function drawXsec(canvas, k, u, o = {}) {
+  cancelAnimationFrame(raf); if (!S.vk[k]) return;
+  let M, L, pic, lens, job = [], sick = null, devs = '', W = 0, H = 0, dpr = 1, sc = 1, ox = 0, oy = 0, lr = 0, lx = 0, ly = 0, big = 1, t0 = performance.now(), tl = t0, fl = -1; const list = o.list, head = o.head;
+  const balls = Array.from({length: 150}, (_, i) => ({a: hash(i, 1) * TAU, r: Math.sqrt(hash(i, 2)), z: hash(i, 3), k: i % 6, t: hash(i, 4) * TAU}));
+  const build = () => {
+    M = measure(k, u, o.lesion); sick = S.vk[k].sick; devs = Object.keys(S.dev || {}).join(); const m = Math.min(W, H); sc = m * 0.5 / M.V; const e = M.e; ox = W / 2 - (M.mx * e[0] + M.my * e[1]) * sc; oy = H / 2 + (M.mx * e[2] + M.my * e[3]) * sc; const pw = Math.round(W * dpr), ph = Math.round(H * dpr);
+    pic = document.createElement('canvas'); pic.width = pw; pic.height = ph; const fast = document.createElement('canvas'), n = 5; fast.width = Math.ceil(pw / n); fast.height = Math.ceil(ph / n); const px = 1 / (sc * dpr), g = pic.getContext('2d');
+    slice(M, fast.getContext('2d'), fast.width, fast.height, -ox / sc, oy / sc, px * n)(60); g.imageSmoothingQuality = 'high'; g.drawImage(fast, 0, 0, fast.width * n, fast.height * n); job = [slice(M, g, pw, ph, -ox / sc, oy / sc, px)];
+    // the wall seen closer, in the free corner
+    const far = M.a + Math.PI + 0.35, ro = at(M.out, far) - 0.42 * M.T, p = [Math.cos(far) * ro, Math.sin(far) * ro]; M.lens = [p[0] * e[0] + p[1] * e[1], p[0] * e[2] + p[1] * e[3]]; lr = m * 0.17; L = names(M); { const P = L.map(l => [ox + (l[0][0] * e[0] + l[0][1] * e[1]) * sc, oy - (l[0][0] * e[2] + l[0][1] * e[3]) * sc]).concat([[ox + (M.cx * e[0] + M.cy * e[1]) * sc, oy - (M.cx * e[2] + M.cy * e[3]) * sc]]), x = W - lr - 6, near = y => Math.min(...P.map(p => Math.hypot(p[0] - x, p[1] - y))); lx = x; ly = near(lr + 6) > near(H - lr - 6) + 8 ? lr + 6 : H - lr - 6; } big = clamp(lr * 1.15 / (M.T * sc), 2.5, 9); lens = document.createElement('canvas'); lens.width = lens.height = Math.round(2 * lr * dpr); const pl = px / big; job.push(slice(M, lens.getContext('2d'), lens.width, lens.height, M.lens[0] - lens.width / 2 * pl, M.lens[1] + lens.height / 2 * pl, pl, true));
+    if (list) list.innerHTML = L.map((l, i) => `<li><b>${i + 1}</b><span><b>${l[1]}</b>: ${l[2]}</span></li>`).join(''); fl = -1;
+  };
+  const tick = () => {
+    raf = requestAnimationFrame(tick); const cw = canvas.clientWidth, chh = canvas.clientHeight; if (!cw || !chh) return; const dp = Math.min(2, devicePixelRatio || 1);
+    if (cw !== W || chh !== H || dp !== dpr || !M) { W = cw; H = chh; dpr = dp; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); build(); } else if (S.vk[k].sick !== sick || Object.keys(S.dev || {}).join() !== devs) build();
+    const now = performance.now(), gone = now - tl, dt = Math.min(0.05, gone / 1000); tl = now; if (job.length && job[0](o.ms || clamp(0.3 * gone, 10, 70))) job.shift();
+    const g = canvas.getContext('2d'), f = flowAt(k, M.u), ph = ((now - t0) / 1000 * S.hr / 60) % 1, beat = M.art && !S.arrest ? Math.exp(-(((ph - 0.14) / 0.09) ** 2)) + 0.35 * Math.exp(-(((ph - 0.42) / 0.1) ** 2)) : 0, z = 1 + 0.018 * beat * clamp(f, 0.1, 1) * (M.worn > 0.6 ? 0.5 : 1);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); g.setTransform(dpr * z, 0, 0, dpr * z, ox * dpr * (1 - z), oy * dpr * (1 - z)); g.drawImage(pic, 0, 0, W, H);
+    // red cells that come toward the viewer or go away from him, fastest in the middle
+    const e = M.e, F = M.flap, stop = M.clot && M.fill > 0.9, v = S.arrest ? 0 : (M.art ? 0.55 + 1.5 * beat : 0.4) * f * dt, n = stop ? 0 : balls.length, size = clamp(0.085 * M.R, 0.008, 0.09) * sc; let hx = M.cx, hy = M.cy;
+    for (let i = 0; i < n; i++) {
+      const b = balls[i]; if (M.sac && i % 5 < 3) { const s = M.sc; b.w = (b.w ?? b.a) + v * 1.6 * (1.15 - b.r) + (S.arrest ? 0 : 0.05 * dt); const r = b.r * (s.rd - s.t) * 0.94, x = Math.cos(s.a) * s.y + Math.cos(b.w) * r, y = Math.sin(s.a) * s.y + Math.sin(b.w) * r, w = Math.max(5, size); if (s.clot && b.r > 0.65) continue; g.globalAlpha = 0.85; g.save(); g.translate(ox + (x * e[0] + y * e[1]) * sc, oy - (x * e[2] + y * e[3]) * sc); g.rotate(b.t + b.w); g.drawImage(redCell(M.art, b.k), -w / 2, -w / 2, w, w); g.restore(); continue; }
+      b.z += v * (1.25 - b.r * b.r) * (M.away > 0 ? -1 : 1); if (b.z > 1 || b.z < 0) { b.z -= Math.floor(b.z); b.a = Math.random() * TAU; b.r = Math.sqrt(Math.random()); }
+      const rr = at(M.ch, b.a) - 0.06 * M.R; if (rr <= 0) continue; const s = b.r * rr * (0.8 + 0.2 * b.z), x = hx + Math.cos(b.a) * s, y = hy + Math.sin(b.a) * s; if (M.in.some(t => { const d = Math.hypot(x - t.x, y - t.y); return t.kind === 'stent' || t.kind === 'graft' ? Math.abs(d - t.r) < 0.07 * M.R : d < t.r + 0.03 * M.R; })) continue; if (F) { const q = LES.flapAt(M.X, F, M.q, 0.5, [0, 0, 0, 0, 0, 0]), d = (x - q[0]) * Math.cos(q[4]) + (y - q[1]) * Math.sin(q[4]); if (Math.abs(d) < 0.16 * M.R || d > 0 && i % 3) continue; } if (M.clot) { const c = M.cl, sh = (1 - M.fill) * rr * 0.85; if (Math.hypot(x - hx - Math.cos(c.a) * sh, y - hy - Math.sin(c.a) * sh) < rr * M.fill + 0.04 * M.R) continue; }
+      const X = ox + (x * e[0] + y * e[1]) * sc, Y = oy - (x * e[2] + y * e[3]) * sc, w = Math.max(5, size * (0.75 + 0.6 * b.z)); g.globalAlpha = Math.min(1, 5 * b.z * 1.0, 5 * (1 - b.z)) * 0.95; g.save(); g.translate(X, Y); g.rotate(b.t + b.z * 2); g.drawImage(redCell(M.art, b.k), -w / 2, -w / 2, w, w); g.restore();
+    }
+    g.globalAlpha = 1; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // numbers with a line to their part
+    const mid = [ox + (M.mx * e[0] + M.my * e[1]) * sc, oy - (M.mx * e[2] + M.my * e[3]) * sc], rr = Math.min(W, H) * 0.5 - 13, P = L.map(l => { const x = ox + (l[0][0] * e[0] + l[0][1] * e[1]) * sc, y = oy - (l[0][0] * e[2] + l[0][1] * e[3]) * sc; let a = Math.atan2(y - mid[1], x - mid[0]); if (Math.hypot(mid[0] + Math.cos(a) * rr - x, mid[1] + Math.sin(a) * rr - y) < 24) a -= 30 / rr; return {x, y, a}; }), or = P.map((p, i) => i).sort((a, b) => P[a].a - P[b].a), gap = 30 / rr, busy = Math.atan2(ly - mid[1], lx - mid[0]), wide = Math.asin(clamp((lr + 16) / Math.hypot(lx - mid[0], ly - mid[1]), 0, 1));
+    for (let r = 0; r < 40 && or.length; r++) { for (let i = 0; i < or.length; i++) { const last = i === or.length - 1, a = P[or[i]], b = P[or[last ? 0 : i + 1]]; if (or.length < 2) break; const d = b.a - a.a + (last ? TAU : 0); if (d < gap) { a.a -= (gap - d) / 2; b.a += (gap - d) / 2; } } for (const p of P) { const d = wrap(p.a - busy); if (Math.abs(d) < wide) p.a += ((d < 0 ? -wide : wide) - d) * 0.5; } }
+    g.lineCap = 'round'; for (let i = 0; i < P.length; i++) { const p = P[i], bx = clamp(mid[0] + Math.cos(p.a) * rr, 13, W - 13), by = clamp(mid[1] + Math.sin(p.a) * rr, 13, H - 13); g.strokeStyle = 'rgba(6,10,14,.75)'; g.lineWidth = 3; g.beginPath(); g.moveTo(bx, by); g.lineTo(p.x, p.y); g.stroke(); g.strokeStyle = '#f4f7fa'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(bx, by); g.lineTo(p.x, p.y); g.stroke(); g.fillStyle = '#f4f7fa'; g.beginPath(); g.arc(p.x, p.y, 2.4, 0, TAU); g.fill(); g.fillStyle = '#0d141b'; g.strokeStyle = '#f4f7fa'; g.lineWidth = 1.3; g.beginPath(); g.arc(bx, by, 11, 0, TAU); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.font = '600 13px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(i + 1, bx, by + 0.5); }
+    // the closer look at the wall
+    { const sx = ox + M.lens[0] * sc, sy = oy - M.lens[1] * sc, r2 = lr / big; g.strokeStyle = 'rgba(244,247,250,.8)'; g.lineWidth = 1.2; g.beginPath(); g.arc(sx, sy, r2, 0, TAU); g.stroke(); const a = Math.atan2(ly - sy, lx - sx), l = Math.hypot(lx - sx, ly - sy), s = Math.acos(clamp((r2 - lr) / l, -1, 1)); for (const m of [-1, 1]) { g.beginPath(); g.moveTo(sx + Math.cos(a + m * s) * r2, sy + Math.sin(a + m * s) * r2); g.lineTo(lx + Math.cos(a + m * s) * lr, ly + Math.sin(a + m * s) * lr); g.globalAlpha = 0.45; g.stroke(); g.globalAlpha = 1; } g.fillStyle = '#0b0f14'; g.beginPath(); g.arc(lx, ly, lr, 0, TAU); g.fill(); g.save(); g.beginPath(); g.arc(lx, ly, lr - 0.5, 0, TAU); g.clip(); g.drawImage(lens, lx - lr, ly - lr, 2 * lr, 2 * lr); g.restore(); g.strokeStyle = '#e8eef3'; g.lineWidth = 2; g.beginPath(); g.arc(lx, ly, lr, 0, TAU); g.stroke(); }
+    // a scale that is true for this vessel, and which way is up
+    { const cm = [0.02, 0.05, 0.1, 0.2, 0.5, 1, 2].filter(v => v * sc < W * 0.3).pop() || 0.02, l = cm * sc; g.strokeStyle = '#dfe8ef'; g.lineWidth = 2; g.beginPath(); g.moveTo(10, H - 10); g.lineTo(10 + l, H - 10); g.stroke(); g.fillStyle = '#dfe8ef'; g.font = '13px system-ui'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText(`${+(cm * 10).toFixed(1)} mm`, 10, H - 16); g.fillText(M.up, 10, 20); g.beginPath(); g.moveTo(10 + g.measureText(M.up).width + 9, 21); g.lineTo(10 + g.measureText(M.up).width + 9, 9); g.moveTo(10 + g.measureText(M.up).width + 5, 13); g.lineTo(10 + g.measureText(M.up).width + 9, 9); g.lineTo(10 + g.measureText(M.up).width + 13, 13); g.lineWidth = 1.5; g.stroke(); }
+    const fp = Math.round(f * 100); if (head && fp !== fl) { fl = fp; head.textContent = `${S.vk[k].name}: flow here ${fp}% of normal`; }
+  };
+  tick(); return {done: () => !job.length, M: () => M};
+}
+export function stopXsec() { cancelAnimationFrame(raf); raf = 0; }

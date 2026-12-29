@@ -396,14 +396,14 @@
   // ---------------------------------------------------------------- problems in a vessel (not after surgery)
   const SITE = {
     carotid: {n: 'Internal carotid artery (neck)', v: 'ica', u: 0.1, pair: 1, view: 'neck', reg: 'carotid', al: ['carotid', 'ica', 'internal carotid', 'neck artery'], mm: 5},
-    subcl: {n: 'Subclavian artery', v: 'sub', u: 0.3, pair: 1, view: 'chest', reg: 'arm', al: ['subclavian'], mm: 8},
+    subcl: {n: 'Subclavian artery', v: 'sub', u: 0.313, pair: 1, view: 'chest', reg: 'arm', al: ['subclavian'], mm: 8},
     brach: {n: 'Brachial artery (upper arm)', v: 'brach', u: 0.6, pair: 1, view: 'arm', reg: 'arm', al: ['brachial', 'arm artery', 'upper arm', 'arm'], mm: 4},
-    asc: {n: 'Ascending aorta', v: 'asc', u: 0.55, view: 'aorta', reg: 'taa', al: ['ascending aorta', 'aortic root', 'type a'], mm: 32},
+    asc: {n: 'Ascending aorta', v: 'asc', u: 0.514, view: 'aorta', reg: 'taa', al: ['ascending aorta', 'aortic root', 'type a'], mm: 32},
     dta: {n: 'Descending thoracic aorta', v: 'desc', u: 0.2, view: 'aorta', reg: 'taa', al: ['thoracic aorta', 'descending aorta', 'descending thoracic', 'type b'], mm: 26},
     abd: {n: 'Abdominal aorta, below the kidney arteries', v: 'desc', u: 0.88, view: 'abdomen', reg: 'aaa', al: ['abdominal aorta', 'aaa', 'infrarenal', 'triple a', 'belly aorta', 'aortic bifurcation', 'saddle'], mm: 20},
     sma: {n: 'Superior mesenteric artery (gut)', v: 'sma', u: 0.3, view: 'abdomen', reg: 'gut', al: ['sma', 'mesenteric', 'superior mesenteric', 'gut artery', 'bowel artery', 'intestine'], mm: 7, org: 1},
     renal: {n: 'Renal artery (kidney)', v: 'ra', u: 0.25, pair: 1, view: 'abdomen', reg: 'kidney', al: ['renal artery', 'kidney artery', 'renal'], mm: 6, org: 1},
-    iliac: {n: 'Common iliac artery (pelvis)', v: 'cia', u: 0.5, pair: 1, view: 'pelvis', reg: 'leg', al: ['iliac', 'common iliac', 'pelvic artery'], mm: 10},
+    iliac: {n: 'Common iliac artery (pelvis)', v: 'cia', u: 0.462, pair: 1, view: 'pelvis', reg: 'leg', al: ['iliac', 'common iliac', 'pelvic artery'], mm: 10},
     cfa: {n: 'Common femoral artery (groin)', v: 'cfa', u: 0.5, pair: 1, view: 'leg', reg: 'leg', al: ['femoral', 'common femoral', 'groin', 'cfa'], mm: 8},
     sfa: {n: 'Superficial femoral artery (thigh)', v: 'sfa', u: 0.6, pair: 1, view: 'leg', reg: 'leg', al: ['sfa', 'superficial femoral', 'thigh', 'adductor canal'], mm: 6},
     pop: {n: 'Popliteal artery (behind the knee)', v: 'pop', u: 0.4, pair: 1, view: 'leg', reg: 'leg', al: ['popliteal', 'behind the knee', 'knee'], mm: 6},
@@ -415,9 +415,9 @@
     vilio: {n: 'Iliac and common femoral veins (whole leg)', v: 'eiv', v2: 'cfv', u: 0.5, pair: 1, view: 'leg', reg: 'vleg', al: ['iliofemoral', 'iliac vein', 'whole leg', 'groin', 'may thurner', 'phlegmasia'], mm: 12},
     vivc: {n: 'Inferior vena cava', v: 'ivc', u: 0.3, view: 'abdomen', reg: 'vcava', al: ['ivc', 'vena cava', 'inferior vena cava', 'both legs'], mm: 20},
     varm: {n: 'Axillary and subclavian veins (arm)', v: 'axv', v2: 'scv', u: 0.5, pair: 1, view: 'arm', reg: 'varm', al: ['arm', 'axillary vein', 'subclavian vein', 'upper extremity', 'paget schroetter', 'picc', 'arm swelling'], mm: 10},
-    vij: {n: 'Internal jugular vein (neck)', v: 'ij', u: 0.5, pair: 1, view: 'neck', reg: 'varm', al: ['jugular', 'internal jugular', 'ij', 'neck vein', 'central line'], mm: 12},
+    vij: {n: 'Internal jugular vein (neck)', v: 'ij', u: 0.528, pair: 1, view: 'neck', reg: 'varm', al: ['jugular', 'internal jugular', 'ij', 'neck vein', 'central line'], mm: 12},
     vport: {n: 'Portal vein (liver)', v: 'portal', u: 0.5, view: 'abdomen', reg: 'vgut', al: ['portal vein', 'portal', 'liver vein'], mm: 12, org: 1},
-    vsmv: {n: 'Superior mesenteric vein (gut)', v: 'smv', u: 0.5, view: 'abdomen', reg: 'vgut', al: ['mesenteric vein', 'smv', 'gut vein', 'mesenteric venous'], mm: 10, org: 1},
+    vsmv: {n: 'Superior mesenteric vein (gut)', v: 'smv', u: 0.41, view: 'abdomen', reg: 'vgut', al: ['mesenteric vein', 'smv', 'gut vein', 'mesenteric venous'], mm: 10, org: 1},
   };
   const KIND = {
     occl: {n: 'Sudden blocked artery', g: 'A problem in a vessel', al: ['blocked artery', 'occlusion', 'occluded', 'embolus', 'embolism', 'acute limb ischemia', 'cold leg', 'cold arm', 'acute ischemia', 'pulseless', 'thrombosis', 'clot in artery', 'arterial clot', 'mesenteric ischemia'],
@@ -447,7 +447,7 @@
     if (kind === 'occl') {
       const emb = spec.cause === 'emb', coll = emb ? 0.08 : 0.32, st = spec.ruth || 'IIa';
       const les = [{t: 'occl', v: key, u: Z.u, len: reg === 'aaa' ? 5 : 4, sev: 1, coll: st === 'I' ? Math.max(coll, 0.3) : st === 'III' ? 0.02 : coll}]; if (key2) les.push({t: 'occl', v: key2, u: Z.u, len: 4, sev: 1, coll});
-      if (reg === 'aaa') les.push({t: 'occl', v: 'cia_R', u: 0.2, len: 4, sev: 1, coll: 0.1}, {t: 'occl', v: 'cia_L', u: 0.2, len: 4, sev: 1, coll: 0.1});
+      if (reg === 'aaa') les.push({t: 'occl', v: 'cia_R', u: 0.088, len: 4, sev: 1, coll: 0.1}, {t: 'occl', v: 'cia_L', u: 0.082, len: 4, sev: 1, coll: 0.1});
       const why = emb ? (af ? `${His} atrial fibrillation is the source: a clot from the left atrial appendage.` : 'The pulse is irregular: new atrial fibrillation, the usual source of an embolus.') : `${He} has had cramping calf pain on walking for a year: the clot has formed on a plaque that was already narrowing the artery.`;
       if (limb || reg === 'aaa') {
         const both = reg === 'aaa', S3 = st === 'III', S2b = st === 'IIb';
@@ -537,7 +537,7 @@
         pearl: 'A creatinine that jumps on an ACE inhibitor is a test result: think of both renal arteries.',
         mech: 'The kidney beyond the narrowing reads the low pressure as a body short of volume and releases renin. Angiotensin II tightens every artery and aldosterone holds on to salt and water.',
         down: 'Blood pressure rises throughout the body. If both kidneys are narrowed, the salt and water cannot be passed, and fluid backs into the lungs in sudden episodes.'};
-      return {n: `${pct}% narrowing of the superior mesenteric artery: ${sym === 'none' ? 'no symptoms' : 'pain after eating'}`, g: 'Visceral', les: [...les, ...(sym !== 'none' ? [{t: 'sten', v: 'celiac', u: 0.2, len: 1.5, sev: 0.8}] : [])], view: 'abdomen', hl: ['sma', 'celiac'], org: 1,
+      return {n: `${pct}% narrowing of the superior mesenteric artery: ${sym === 'none' ? 'no symptoms' : 'pain after eating'}`, g: 'Visceral', les: [...les, ...(sym !== 'none' ? [{t: 'sten', v: 'celiac', u: 0.23, len: 1.5, sev: 0.8}] : [])], view: 'abdomen', hl: ['sma', 'celiac'], org: 1,
         sum: 'Belly pain 30 minutes after every meal; 26 pounds lost.', bit: sym === 'none' ? 'Found on a CT. Eats normally, weight steady.' : `Cramping pain around the navel starts 20 to 30 minutes after eating and lasts 2 hours. ${He} now eats tiny meals for fear of it and has lost 26 pounds in 6 months.`,
         v: V({}), find: ['Pain after meals, fear of food, weight loss: the triad', 'A bruit in the upper belly', 'Disease elsewhere: legs, heart, carotids', 'Symptoms usually need two of the three gut arteries narrowed, because they share collaterals'],
         dx: ['Duplex ultrasound when fasting: peak velocity in the SMA over 275 cm/s', 'CT angiogram: narrowing at the origins of the celiac and superior mesenteric arteries, large collateral arcades', 'Endoscopy and CT to exclude cancer and ulcer, the commoner causes of this story'],
@@ -592,7 +592,7 @@
         mech: 'A small tear in the lining lets blood into the wall of the artery. The blood tracks upward, bulging the lining into the channel and narrowing it. Trivial neck movement can start it, more easily with an inherited weakness of the wall.',
         down: 'Clot forms on the torn lining and breaks off into the brain (the usual cause of the stroke), or the channel narrows enough to cut flow. The sympathetic nerve fibers on the wall are stretched: the lid droops and the pupil shrinks.'};
       return {n: `Aortic dissection, type ${A ? 'A (ascending aorta)' : 'B (descending aorta)'}: ${mal ? (A ? 'with tamponade' : 'with a branch cut off') : 'uncomplicated'}`, g: 'Aorta',
-        les: A ? [{t: 'dissect', v: 'asc', u: 0.55, len: 6, s: 1.35, flow: 0.95}, {t: 'dissect', v: 'arch', u: 0.5, len: 9, s: 1.25, flow: 0.9}, {t: 'dissect', v: 'desc', u: 0.3, len: 22, s: 1.18, flow: 0.85}, {t: 'dissect', v: 'sub_L', u: 0.25, len: 2, flow: 0.55}] : [{t: 'dissect', v: 'desc', u: 0.3, len: 34, s: 1.22, flow: mal ? 0.55 : 0.9}, ...(mal ? [{t: 'occl', v: 'ra_L', u: 0.1, len: 2, sev: 1, coll: 0.1}, {t: 'sten', v: 'cia_L', u: 0.2, len: 4, sev: 0.9}] : [])],
+        les: A ? [{t: 'dissect', v: 'asc', u: 0.514, len: 6, s: 1.35, flow: 0.95}, {t: 'dissect', v: 'arch', u: 0.5, len: 9, s: 1.25, flow: 0.9}, {t: 'dissect', v: 'desc', u: 0.3, len: 22, s: 1.18, flow: 0.85}, {t: 'dissect', v: 'sub_L', u: 0.25, len: 2, flow: 0.55}] : [{t: 'dissect', v: 'desc', u: 0.3, len: 34, s: 1.22, flow: mal ? 0.55 : 0.9}, ...(mal ? [{t: 'occl', v: 'ra_L', u: 0.1, len: 2, sev: 1, coll: 0.1}, {t: 'sten', v: 'cia_L', u: 0.082, len: 4, sev: 0.9}] : [])],
         view: 'aorta', hl: A ? ['asc', 'arch', 'desc'] : ['desc'], org: mal && !A,
         sum: 'Sudden tearing pain, worst at the start.', bit: `Sudden "ripping" pain ${A ? 'in the front of the chest going through to the back' : 'between the shoulder blades moving down to the belly'}, at its worst in the first second. ${H.has(pt, 'htn') ? 'Long-standing high blood pressure, tablets often missed.' : 'Blood pressure was never checked.'} ${mal ? (A ? 'Now faint, with swollen neck veins and quiet heart sounds.' : 'The left leg is cold and urine has stopped.') : ''}`,
         v: V(mal && A ? {hr: 124, sbp: 82, dbp: 58, rr: 26, cvp: 18, lac: 4, uop: 15} : {hr: 112, sbp: A ? 178 : 196, dbp: A ? 96 : 108, rr: 22, lac: mal ? 3.6 : 1.8, uop: mal ? 12 : 40}), g2: {hr: 58, sbp: 112, dbp: 68, cvp: 8, lac: 1.5, uop: 50},

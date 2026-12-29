@@ -139,20 +139,35 @@
   function addUV(g) { if (g.attributes.uv && !g.attributes.aX3) g.setAttribute('aX3', g.attributes.uv); else if (!g.attributes.aX3) g.setAttribute('aX3', new T.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2)); return g; }
 
   // ---------------- geometry builders ----------------
-  function tubeGeo(pts, r, r2, closed) {
-    var curve = new T.CatmullRomCurve3(pts, !!closed, 'centripetal', 0.5);
-    var len = curve.getLength(), segs = Math.max(12, Math.min(260, Math.round(len / Math.max(r, 1e-3) * 0.9))), rad = r > 0.25 * (window.MORE3D.unit || 1) ? 12 : 8;
-    var g = new T.TubeGeometry(curve, segs, r, rad, !!closed);
-    if (r2 != null && r2 !== r) {
-      var pos = g.attributes.position, c = new T.Vector3(), v = new T.Vector3();
-      for (var i = 0; i <= segs; i++) { curve.getPointAt(i / segs, c); var f = 1 + (r2 / r - 1) * (i / segs); for (var j = 0; j <= rad; j++) { var ix = i * (rad + 1) + j; v.fromBufferAttribute(pos, ix).sub(c).multiplyScalar(f).add(c); pos.setXYZ(ix, v.x, v.y, v.z); } }
-      g.computeVertexNormals();
+  // a round cord: rings lie close together only where it bends (so bends are smooth and straight stretches cheap), its ends are half balls. uv as three.js gives it: x along, y around
+  function tubeGeo(pts, r, r2, closed, caps) {
+    var curve = new T.CatmullRomCurve3(pts, !!closed, 'centripetal', 0.5), un = window.MORE3D.unit || 1, len = curve.getLength(), q = r / un, rad = q > 0.3 ? 20 : q > 0.14 ? 15 : q > 0.07 ? 11 : 8;
+    if (r2 == null) r2 = r;
+    if (closed || len < 1e-4 * un) return new T.TubeGeometry(curve, Math.max(24, Math.min(260, Math.round(len / Math.max(r, 1e-3) * 1.2))), r, rad, !!closed);
+    var M = Math.max(12, Math.min(900, Math.ceil(len / Math.max(r * 0.6, 0.05 * un)))), C = curve.getSpacedPoints(M), D = [], i, j, R = [0], last = 0;
+    for (i = 0; i <= M; i++) D.push(C[Math.min(M, i + 1)].clone().sub(C[Math.max(0, i - 1)]).normalize());
+    for (i = 1; i < M; i++) if (Math.acos(Math.min(1, D[i].dot(D[last]))) > 0.1 || (i - last) * len / M > Math.max(1.6 * un, r * 5)) { R.push(i); last = i; }
+    R.push(M); var rows = [], h = caps === false ? [] : [0, 0.45, 0.8]; // place, shift along the direction, width
+    h.forEach(function (z) { rows.push([0, -Math.sqrt(1 - z * z) * r, z * r]); }); R.forEach(function (k) { rows.push([k, 0, r + (r2 - r) * k / M]); }); h.slice().reverse().forEach(function (z) { rows.push([M, Math.sqrt(1 - z * z) * r2, z * r2]); });
+    var n = rows.length, P2 = new Float32Array(n * (rad + 1) * 3), N2 = new Float32Array(n * (rad + 1) * 3), U2 = new Float32Array(n * (rad + 1) * 2), I2 = [], u = new T.Vector3(), w = new T.Vector3(), t, o = 0;
+    u.set(0, 0, 1); if (Math.abs(D[0].z) > 0.9) u.set(1, 0, 0);
+    for (i = 0; i < n; i++) {
+      var k = rows[i][0], e = rows[i][1], rr = rows[i][2], base = i < h.length ? r : i >= n - h.length ? r2 : 0; t = D[k]; u.addScaledVector(t, -u.dot(t)).normalize(); w.crossVectors(t, u);
+      for (j = 0; j <= rad; j++, o++) { var a = j / rad * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), nx = u.x * c + w.x * s, ny = u.y * c + w.y * s, nz = u.z * c + w.z * s, f = base ? e / base : 0, g2 = base ? rr / base : 1;
+        P2[o * 3] = C[k].x + t.x * e + nx * rr; P2[o * 3 + 1] = C[k].y + t.y * e + ny * rr; P2[o * 3 + 2] = C[k].z + t.z * e + nz * rr; N2[o * 3] = nx * g2 + t.x * f; N2[o * 3 + 1] = ny * g2 + t.y * f; N2[o * 3 + 2] = nz * g2 + t.z * f; U2[o * 2] = k / M; U2[o * 2 + 1] = j / rad; }
+      if (i) for (j = 0; j < rad; j++) { var x0 = (i - 1) * (rad + 1) + j, y0 = i * (rad + 1) + j; I2.push(x0, x0 + 1, y0, x0 + 1, y0 + 1, y0); }
     }
-    return g;
+    var G = new T.BufferGeometry(); G.setAttribute('position', new T.BufferAttribute(P2, 3)); G.setAttribute('normal', new T.BufferAttribute(N2, 3)); G.setAttribute('uv', new T.BufferAttribute(U2, 2)); G.setIndex(I2); return G;
   }
-  function capGeo(p, r) { return new T.SphereGeometry(r, 10, 8).translate(p.x, p.y, p.z); }
+  // a lymph node: a smooth bean with a dent (the hilum) where its vessels go in and out, every one turned another way
+  function nodeGeo(p, s, seed) {
+    var g = new T.SphereGeometry(1, 26, 18), pos = g.attributes.position, v = new T.Vector3(), q = new T.Quaternion().setFromEuler(new T.Euler(seed * 1.3, seed * 2.1, seed * 0.7)), w;
+    for (var i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i); w = Math.exp(-((v.x - 1) * (v.x - 1) * 2.2 + v.y * v.y * 3.2 + v.z * v.z * 2.4)); v.x = v.x * 0.86 - w * 0.42 - 0.16 * (1 - v.y * v.y); v.z *= 0.9; v.multiplyScalar(1 + 0.03 * Math.sin(v.y * 4.1 + seed) * Math.sin(v.z * 3.7 + seed * 2.3));
+      v.applyQuaternion(q); pos.setXYZ(i, v.x * s[0] + p.x, v.y * s[1] + p.y, v.z * s[2] + p.z); }
+    g.computeVertexNormals(); return g;
+  }
   function blobGeo(p, s, seed) {
-    var g = new T.SphereGeometry(1, 18, 14), pos = g.attributes.position, v = new T.Vector3();
+    var g = new T.SphereGeometry(1, 24, 18), pos = g.attributes.position, v = new T.Vector3();
     for (var i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i); var w = 1 + 0.09 * Math.sin(v.x * 5.1 + seed) * Math.sin(v.y * 4.3 + seed * 1.7) + 0.05 * Math.sin(v.z * 7.7 + seed * 2.3); pos.setXYZ(i, v.x * s[0] * w + p.x, v.y * s[1] * w + p.y, v.z * s[2] * w + p.z); }
     g.computeVertexNormals(); return g;
   }
@@ -197,15 +212,14 @@
       var lines = it.paths || [it.pts];
       for (var li = 0; li < lines.length; li++) {
         var p = pts(lines[li]); if (!p) return {miss: ctx.miss};
-        var r = (it.rs ? it.rs[li] : it.r) * u; geos.push(tubeGeo(p, r, it.r2 != null ? it.r2 * u : null, it.closed));
-        if (it.caps !== false) { geos.push(capGeo(p[0], r)); geos.push(capGeo(p[p.length - 1], it.r2 != null ? it.r2 * u : r)); }
+        var r = (it.rs ? it.rs[li] : it.r) * u; geos.push(tubeGeo(p, r, it.r2 != null ? it.r2 * u : null, it.closed, it.caps));
         if (it.beads) it.beads.forEach(function (b) { var c = new T.CatmullRomCurve3(p, false, 'centripetal').getPointAt(b[0]); geos.push(blobGeo(c, [b[1] * u, (b[2] || b[1] * 1.5) * u, b[1] * u], b[0] * 9)); });
       }
     } else if (t === 'nodes') {
       for (var ni = 0; ni < it.at.length; ni++) {
         var a = it.at[ni], q = P(a[0], side, ctx); if (!q) return {miss: ctx.miss};
         var s = a[1] || it.s || 0.5, sv = Array.isArray(s) ? s : [s, s * 1.3, s];
-        geos.push(blobGeo(q, sv.map(function (x) { return x * u; }), ni * 3.7 + hashStr(name) % 17));
+        geos.push((it.kind === 'node' ? nodeGeo : blobGeo)(q, sv.map(function (x) { return x * u; }), ni * 3.7 + hashStr(name) % 17));
       }
     } else if (t === 'fan') {
       var A = P(it.from, side, ctx); if (!A) return {miss: ctx.miss};
@@ -247,7 +261,7 @@
     }
     var g = geos.length > 1 ? merge(geos.map(function (x) { return x.index ? x : x; })) : geos[0];
     addUV(g); g.computeBoundingSphere();
-    var mesh = new T.Mesh(g, mat(it.kind || 'nerve', it.color)); mesh.name = name;
+    var mesh = new T.Mesh(g, mat(it.kind || 'nerve', it.color || (window.MORE3D.colors || {})[it.kind])); mesh.name = name;
     mesh.userData.x3d = {it: it, side: side, n: name};
     mesh.renderOrder = it.kind === 'sheet' ? 2 : 0;
     var parent = ctx.anchor ? ctx.anchor.parent : X.scene, h = holderFor(parent);
@@ -479,7 +493,8 @@
   function realism() {
     if (!X) return; var on = PREF.real !== false && !(D && D.noShine), u = D.unit || 1;
     X.scene.traverse(function (o) {
-      if (!o.isMesh || o.userData.x3d) return; var m = o.material; if (!m || Array.isArray(m) || !(m.isMeshPhysicalMaterial || m.isMeshStandardMaterial)) return;
+      if (!o.isMesh || o.isInstancedMesh || o.userData.x3d) return; var m = o.material;   // blood cells and other swarms stay smooth: the speckle is bigger than they are
+ if (!m || Array.isArray(m) || !(m.isMeshPhysicalMaterial || m.isMeshStandardMaterial)) return;
       if (m.transparent && m.opacity < 0.9) return;
       if (m.__r3d && window.Real3D && window.Real3D.look) { dropBump(m); return; }   // real3d.js gives this part its real tissue surface: no speckle or shine on top
       var nm = nameOf(o), dry = DRY.test(nm), bone = dry && !/skin|device|catheter|tube|wire|lead|needle|stent|pump|cannula|drain|pad|tooth|teeth|incisor|molar|canine/i.test(nm);
