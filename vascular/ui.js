@@ -239,11 +239,12 @@ function caseFocus(c) {
     [...ob.children].sort((x, y) => y.R[0] - x.R[0]).slice(0, ob.children.length > 8 ? 6 : 8).forEach(ch => set.add(ch.k));
     if (ob.p && ob.p.children.length <= 6) for (const sib of ob.p.children) if (sib.len < 25 && sib.kind === ob.kind) set.add(sib.k);   // neighbours at the same branch point
   }
-  const keep = ['bone']; if (c.cor || ['cardio', 'tamp', 'tension'].includes(c.id) || c.focusHeart || c.air) keep.push('heart'); if (c.emb) keep.push('pulm'); else if (c.lobe || /pe$|^pe|pulm/.test(c.id)) keep.push('pulm', 'heart'); if (c.focusOrg) keep.push('organ'); if ((c.les || []).some(l => /lens|crescent/.test(l.as))) keep.push('brain');
+  const keep = ['bone']; if (c.cor || ['cardio', 'tamp', 'tension'].includes(c.id) || c.focusHeart || c.air) keep.push('heart'); if (c.emb) keep.push('pulm'); else if (c.lobe || /pe$|^pe|pulm/.test(c.id)) keep.push('pulm', 'heart'); if (c.focusOrg) keep.push(...(Array.isArray(c.focusOrg) ? c.focusOrg : ['organ']));      // a list of organs; with ~ in front: as glass
+  if ((c.les || []).some(l => /lens|crescent/.test(l.as))) keep.push('brain');
   // the picture shows the first lesion from near and takes in the others as long as they lie close by; a lesion marked "far" never moves the camera
   const side = b => Math.max(...[0, 1, 2].map(j => b[1][j] - b[0][j])), join = (a, b) => [a[0].map((v, j) => Math.min(v, b[0][j])), a[1].map((v, j) => Math.max(v, b[1][j]))]; let box = c.emb ? [0, 1].map(s => [0, 1, 2].map(j => Math[s ? 'max' : 'min'](...c.emb.flatMap(e => e.p.map(p => p[j]))) + (s ? 1 : -1))) : c.air ? [[-4.6, 118.6, 9], [5.4, 131.5, 17]] : keep.includes('heart') ? [[-5.5, 117.5, 8], [7.5, 133, 17]] : null;
   for (const l of c.les || []) { const ob = S.vk[l.v]; if (!ob || l.far || l.t === 'rev') continue; const R = ob.R[Math.round(l.u * (ob.n - 1))], hw = Math.min(11, Math.max(1.8 + 6 * R, (l.len || 3) * 0.9)) / Math.max(1, ob.len); let bb = boxOf([], [{v:l.v, u0:Math.max(0, l.u - hw), u1:Math.min(1, l.u + hw)}], 0);
-    const add = (m, r) => { bb = join(bb, [m.map((v, j) => v - r[j]), m.map((v, j) => v + r[j])]); }, P = C.vPoint(l.v, l.u).toArray(); if (l.as === 'cast') add(P, [3.4, 2.6, 2.6]); else if (/lens|crescent/.test(l.as)) add([0, 154, 1.5], [4.6, 5, 5]); else if (l.as === 'level') add(l.of ? P : [4, 110, 7], l.of ? [6, 6, 3] : [8, 8, 4]); else if (l.t === 'bleed') add(P.map((v, j) => v + (l.off || [0, 0, 0])[j]), (l.size || [2, 2, 2]).map(v => v * 0.95)); if (l.at && !l.as) add(l.at, l.size || [1, 1, 1]); if (l.dome) add(P, [1.7 * l.dome, 1.7 * l.dome, 1.7 * l.dome]);
+    const add = (m, r) => { bb = join(bb, [m.map((v, j) => v - r[j]), m.map((v, j) => v + r[j])]); }, P = C.vPoint(l.v, l.u).toArray(); if (l.as === 'cast') add(P, [3.4, 2.6, 2.6]); else if (/lens|crescent/.test(l.as)) add([0, 154, 1.5], [4.6, 5, 5]); else if (l.as === 'level') add(l.of ? P : [4.2, 113, 11], l.of ? [6, 6, 3] : [6.6, 6.8, 4]); else if (l.t === 'bleed') add(P.map((v, j) => v + (l.off || [0, 0, 0])[j]), (l.size || [2, 2, 2]).map(v => v * 0.95)); if (l.at && !l.as) add(l.at, l.size || [1, 1, 1]); if (l.dome) add(P, [1.7 * l.dome, 1.7 * l.dome, 1.7 * l.dome]);
     const u = box ? join(box, bb) : bb; if (!box || side(u) <= Math.max(24, 1.4 * side(box))) box = u; }
   return {keys:[...set], core, keep, box};
 }
@@ -578,7 +579,7 @@ export function loadCase(id, opts = {}) {
   else if (c && (c.skin || Object.values(c.shock || {}).some(x => x)) && S.see === 2) { C.setSee(1); syncSkin(); }   // show mottling, swelling and bruising
   const cf = c?.cor || [1, 1, 1]; for (let i = 0; i < 3; i++) C.CORF[i] = cf[i];
   const lf = c?.lobe || [1, 1, 1, 1, 1, 1]; for (let i = 0; i < 6; i++) C.LOBEF[i] = lf[i];
-  C.setLesions(c?.les || []);
+  C.setLesions(c?.les || []); C.setSkinFindings(c?.sk);
   for (const d of c?.dev || []) C.addDevice(d, DEV[d]);
   for (const [k, sp] of Object.entries(c?.devx || {})) C.addDevice(k, sp);   // a built case's own repair (patch, bypass, graft)
   if (c?.emb) C.addEmboli(c.emb);
@@ -590,8 +591,9 @@ export function loadCase(id, opts = {}) {
   UI.caseHl = c?.hl || []; C.setHighlight(wi.length ? [] : UI.caseHl);   // a wound is looked at on solid skin: nothing lit through it
   $('#chip').textContent = c ? c.n : ''; document.body.classList.toggle('case', !!c);
   if (S.iso) unfocus(true);
-  const os = c && c.onSkin && !wi.length && Object.values(c.skin || {}).find(Array.isArray);      // the finding is on the skin: look at the skin there
-  if (os) { C.setSee(0); syncSkin(); VIEWS._w = {n:'The skin', b:[[os[0] - 6, os[1] - 8, os[2] - 6], [os[0] + 6, os[1] + 8, os[2] + 6]], d:c.look || [-0.15, 0.1, 1]}; }
+  const os = c && c.onSkin && !wi.length && (c.skv || Object.values(c.skin || {}).find(Array.isArray));      // the finding is on the skin: look at the skin there
+  S.onSkin = !!os;
+  if (os) { C.setSee(0); syncSkin(); const [hx, hy, hz] = os.length === 6 ? os.slice(3) : [6, 8, 6]; VIEWS._w = {n:'The skin', b:[[os[0] - hx, os[1] - hy, os[2] - hz], [os[0] + hx, os[1] + hy, os[2] + hz]], d:c.look || [-0.15, 0.1, 1]}; }
   if (!opts.keepView) goView(wi.length || os ? '_w' : c?.view || 'body');
   if (c && !opts.keepView && !opts.noFocus && !wi.length && !os) UI.focusProblem(); else focusBar();
   keyBox(); gradePulses(); renderCase(); renderPulses();
@@ -610,8 +612,9 @@ function buildSkinFx(sk) {
   let reg = null;
   if (sk.swell) {
     const pos = S.skin.geo.attributes.position.array;
-    const R = {legR:[[-16, 0], [0, 45]], legL:[[0, 0], [16, 45]], armR:[[-33, 82], [-18, 112]], armL:[[18, 82], [33, 112]]}[sk.swell];
-    if (R) reg = i => { const x = pos[i * 3], y = pos[i * 3 + 1]; if (x < R[0][0] || x > R[1][0] || y < R[0][1] || y > R[1][1]) return 0; const cy = (R[0][1] + R[1][1]) / 2, hy = (R[1][1] - R[0][1]) / 2; return 0.45 * Math.max(0, 1 - ((y - cy) / hy) ** 2); };
+    const R = {legR:[[-16, 0], [0, 45]], legL:[[0, 0], [16, 45]], armR:[[-33, 82], [-18, 112]], armL:[[18, 82], [33, 112]], wholeLegL:[[0.6, 1], [19, 84]], wholeArmL:[[15.5, 64], [34, 130]]}[sk.swell], whole = /^whole/.test(sk.swell), e01 = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+    if (R && whole) reg = i => { const x = pos[i * 3], y = pos[i * 3 + 1]; if (x < R[0][0] || x > R[1][0] || y < R[0][1] || y > R[1][1]) return 0; return (sk.amt || 0.9) * (0.25 + 0.75 * e01((y - R[0][1] - (sk.swell === 'wholeArmL' ? 12 : 3)) / 9)) * e01((y - R[0][1]) / 4) * e01((R[1][1] - y) / 12) * e01((x - R[0][0]) / 2.5); };      // a whole limb: tight from the ankle or wrist up to its root
+    else if (R) reg = i => { const x = pos[i * 3], y = pos[i * 3 + 1]; if (x < R[0][0] || x > R[1][0] || y < R[0][1] || y > R[1][1]) return 0; const cy = (R[0][1] + R[1][1]) / 2, hy = (R[1][1] - R[0][1]) / 2; return 0.45 * Math.max(0, 1 - ((y - cy) / hy) ** 2); };
   }
   // a lump under a wound (a collection of blood or fluid): [x, y, z, radius, height]
   const L = sk.lump, pos2 = S.skin.geo.attributes.position.array;
@@ -626,14 +629,15 @@ function airBubbles() {
   return o;
 }
 function addVarices() {
-  // tortuous dilated veins around the lower oesophagus fed by the left gastric (coronary) vein
-  const items = [];
-  for (let j = 0; j < 5; j++) {
-    const a = j / 5 * Math.PI * 2, pts = [];
-    for (let i = 0; i <= 14; i++) { const y = 110.6 + i * 0.5, w = 0.9 + 0.25 * Math.sin(i * 1.7 + j); pts.push([0.5 + Math.cos(a + i * 0.35) * w, y, 8.9 + Math.sin(a + i * 0.35) * w * 0.8]); }
-    items.push({pts, r:0.16, mat:'cv'});
+  // four winding, knotty columns of swollen veins under the lining of the lower esophagus. The left gastric (coronary) vein feeds them: it runs up along the lesser curve of the stomach beside its artery
+  const E = S.organs.find(p => p.n === 'Esophagus')?.geo.attributes.position, items = []; if (!E) return;
+  const mid = y => { let x = 0, z = 0, w = 0, r = 0; for (let i = 0; i < E.count; i++) { const k = Math.exp(-(((E.getY(i) - y) / 0.35) ** 2)); if (k < 0.02) continue; x += E.getX(i) * k; z += E.getZ(i) * k; w += k; } x /= w; z /= w; for (let i = 0; i < E.count; i++) { const k = Math.exp(-(((E.getY(i) - y) / 0.35) ** 2)); if (k > 0.02) r += Math.hypot(E.getX(i) - x, E.getZ(i) - z) * k; } return [x, y, z, r / w]; };
+  const M = []; for (let i = 0; i <= 40; i++) M.push(mid(117.0 + i * 0.17)); const low = M[0], vein = [0.25, 0.45, 0.65, 0.85, 1].map((u, i) => { const p = C.vPoint('lga', u); return [p.x + 0.22, p.y + 0.05, p.z + 0.2, 0.15 + 0.03 * Math.sin(i * 2.1)]; });
+  vein.unshift([...C.vPoint('portal', 0.3).toArray(), 0.16]); items.push({varix:[...vein, [low[0] - 0.3, low[1] - 1.0, low[2] + 0.4, 0.19], [low[0] - 0.1, low[1] - 0.4, low[2] + low[3] * 0.8, 0.2]]});
+  for (let j = 0; j < 4; j++) {
+    const pts = [], n = 34 - j * 3; for (let i = 0; i <= n; i++) { const m = M[i], a = j / 4 * 6.2832 + 0.9 + 0.34 * Math.sin(i * 0.62 + j * 2.3) + 0.16 * Math.sin(i * 1.31 + j), e = i / n, r = (0.20 + 0.055 * Math.sin(i * 0.93 + j * 1.7) + 0.03 * Math.sin(i * 1.9 + j)) * (1 - 0.72 * e ** 3); pts.push([m[0] + Math.cos(a) * m[3] * 0.84, m[1], m[2] + Math.sin(a) * m[3] * 0.84, r]); }
+    pts.unshift([low[0] + Math.cos(j * 1.6 + 1) * low[3] * 0.7, low[1] - 0.45, low[2] + Math.sin(j * 1.6 + 1) * low[3] * 0.7, 0.18]); items.push({varix:pts});
   }
-  items.push({pts:[[0.6, 108.4, 13.2], [0.8, 109.6, 11.2], [0.6, 110.6, 9.6]], r:0.18, mat:'cv'});
   C.addDevice('varices', {items}); varicesOn = true;
 }
 function look(c) { $('#look .lt').innerHTML = `<b>${esc(c.n)}:</b> ${esc(c.sum)} <span class="small">Tap a vessel for details; open the Pulses tab to examine.</span> <button class="btn sm" id="lookstep">🎬 Step by step</button>`; $('#look').classList.add('on'); $('#lookstep').onclick = () => { $('#look').classList.remove('on'); window.VSteps?.open(c); }; }

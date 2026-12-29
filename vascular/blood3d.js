@@ -39,6 +39,12 @@ vec3 stained(vec3 p, float fat) {
   vec3 q = mix(sr(.33,.055,.05), sr(.55,.20,.16), m); q = mix(q, mix(sr(.70,.40,.20), sr(.82,.62,.36), ln(p*8.0+9.0)), f*.8); return q*(.86+.28*g);
 }
 `;
+const FINE = `
+// thin vessels on a surface: the lines where a noise passes its middle, equally wide everywhere (distance = value / slope), broken up so that they do not close to cells. k: size, w: half width in cells
+float fn(vec3 u) { return .56*ln(u) + .29*ln(u.yzx*1.87+5.3) + .15*ln(u.zxy*3.7+11.0); }
+float fine(vec3 p, float k, float w) { vec3 u = mat3(.80,.36,-.48, -.60,.48,-.64, .0,.80,.60)*p*k; float s = length(fwidth(u)); if (s > .9) return 0.0; float a = fn(u), d = abs(a - .5)/max(length(vec3(fn(u+vec3(.06,0.,0.)), fn(u+vec3(0.,.06,0.)), fn(u+vec3(0.,0.,.06))) - a)/.06, .45); w *= .4 + 1.2*ln(u*.37+7.0);
+  return (1.0 - smoothstep(w*.6, w + .006 + s*.8, d))*min(1.0, w*2.2/max(s, 1e-4) + .2)*smoothstep(.9,.5,s)*smoothstep(.36,.46, ln(u*.57+61.0)); }
+`;
 const LAYERS = `
 // the wall of a sac and the clot laid down in it, cut across. e: 0 at the channel, 1 at the outside; w: share of the wall itself; k: 1 clean, 2 infected
 vec3 layers(vec3 p, float e, float w, float th, float k) {
@@ -52,13 +58,13 @@ vec3 layers(vec3 p, float e, float w, float th, float k) {
 `;
 const shared = {};
 function look(kind, U, sz, cut, hole) {
-  const m = new THREE.MeshPhysicalMaterial({color: 0xffffff, roughness: 0.3, clearcoat: 0.75, clearcoatRoughness: 0.16, side: THREE.FrontSide, transparent: kind === 'cist', depthWrite: kind !== 'cist'}); m.name = 'lesion ' + kind; m.envMapIntensity = 0.6;
+  const m = new THREE.MeshPhysicalMaterial({color: 0xffffff, roughness: 0.3, clearcoat: 0.75, clearcoatRoughness: 0.16, side: THREE.FrontSide, transparent: kind === 'cist' || kind === 'cyst', depthWrite: kind !== 'cist' && kind !== 'cyst'}); m.name = 'lesion ' + kind; m.envMapIntensity = 0.6;
   const own = {uSz: {value: new THREE.Vector3(...(sz || [1, 1, 1]))}, uCut: cut || {value: new THREE.Vector4(0, 0, 1, 99)}, uHole: hole || {value: new THREE.Vector4(0, 0, 0, 0)}, uE: {value: new THREE.Vector4()}, uF: {value: new THREE.Vector4()}, uTile: {value: kind === 'pool' ? tex() : null}, uSc: {value: 1}}; m.userData.own = own;
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, own, U && U.uT ? {uT: U.uT} : {});
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aQ, aK; attribute vec3 aC; varying vec3 lP, lO, lC; varying vec4 lQ, lK; uniform vec3 uSz;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nlO = position; lP = position*uSz; lQ = aQ; lK = aK; lC = aC - position;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 lP, lO, lC; varying vec4 lQ, lK; uniform vec4 uCut, uHole;' + (kind === 'pool' ? 'uniform vec4 uE, uF; uniform float uSc; uniform sampler2D uTile; vec3 lTilt;' : '') + GL.slice(0, GL.indexOf('// lQ: x depth')) + LOOK + LAYERS)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 lP, lO, lC; varying vec4 lQ, lK; uniform vec4 uCut, uHole;' + (kind === 'pool' ? 'uniform vec4 uE, uF; uniform float uSc; uniform sampler2D uTile; vec3 lTilt;' : '') + GL.slice(0, GL.indexOf('// lQ: x depth')) + LOOK + FINE + LAYERS)
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + BODY[kind])
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = lRough;')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{ vec3 lb = lP*7.0, l2 = lP*25.0; float s1 = lsee(lb, 1.0), s2 = lsee(l2, 1.0); normal = normalize(normal + (vec3(ln(lb), ln(lb+9.1), ln(lb+17.7)) - 0.5)*lBump*1.7*s1 + (vec3(ln(l2), ln(l2+9.1), ln(l2+17.7)) - 0.5)*lBump*s2' + (kind === 'pool' ? ' - (viewMatrix*vec4(lTilt, 0.0)).xyz' : '') + '); }');
@@ -77,15 +83,25 @@ const BODY = {
   // blood that lies on the arteries like a cast, the arteries show through it. lQ.x: how thick it is there (0 to 1)
   cist: `{ float n = lf(lP*2.6), v = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))); diffuseColor.rgb = mix(sr(.20,.010,.016), sr(.50,.030,.034), smoothstep(.25,.75,n)); diffuseColor.a = clamp((.40 + .45*v*v + .35*smoothstep(.45,.7,n))*smoothstep(.0,.35,lQ.x), 0.0, .92); lRough = .2; lBump = .18; }`,
   // blood in the stomach. lQ.x: 1 on the level surface
-  level: `{ float n = lf(lP*1.6); vec3 q = mix(sr(.22,.010,.014), sr(.42,.020,.022), smoothstep(.3,.7,n)); q = mix(q, sr(.09,.01,.01), .6*smoothstep(.56,.68,lf(lP*2.7+8.0))); diffuseColor.rgb = q; lRough = mix(.22,.05,lQ.x); lBump = mix(.10,.02,lQ.x); }`,
+  level: `{ float n = lf(lP*1.6); vec3 q = mix(sr(.22,.010,.014), sr(.42,.020,.022), smoothstep(.3,.7,n)); q = mix(q, sr(.09,.01,.01), .6*smoothstep(.56,.68,lf(lP*2.7+8.0))); diffuseColor.rgb = q; lRough = mix(.22,.05,lQ.x); lBump = mix(.045,.015,lQ.x); }`,
   // the inside of a sac. lQ: x way from the channel to the outside, y thickness in cm, z share of the wall, w 1 on the cut face; lK: x infected, y how near the neck, z clot here
   sac: `{ vec3 q; float n = lf(lP*2.3); if (lQ.w > .5) { q = layers(lP, lQ.x, lQ.z, lQ.y, lK.x); lRough = .40; lBump = .22; }
     else { vec3 li = mix(sr(.88,.56,.45), sr(.76,.32,.27), smoothstep(.3,.7,n)), cl = mix(jelly(lP, .4+.6*lf(lP*2.0), 0.0), sr(.58,.26,.21), .55*smoothstep(.48,.66,lf(lP*1.7+4.0))); if (lK.x > 1.5) { vec3 u = lP*2.1 + 1.5*vec3(lf(lP*1.6+3.0), lf(lP*1.6+13.0), lf(lP*1.6+23.0)); cl = mix(cl, mix(sr(.58,.32,.20), sr(.80,.68,.42), ln(u*3.0)), .75*smoothstep(.36,.70,lf(u+7.0))); }
       q = mix(li, cl, smoothstep(.2,.7,lK.z + .5*(n-.5))); float h = smoothstep(.75, 1.0, lK.y); q = mix(q, mix(sr(.80,.36,.30), sr(.24,.008,.014), smoothstep(.80,.94,lK.y)), h); lRough = mix(.30,.12,h); lBump = .20*(1.0-h); }
     diffuseColor.rgb = q; }`,
   worm: `{ diffuseColor.rgb = clotW(lP, lQ); }`,
+  // a hard, knobbly mass of cancer and matted lymph nodes: gray-tan, with pale firm patches, dark spots of old blood, black specks of soot from the lung and a few thin vessels
+  mass: `{ vec3 p = lP, w = vec3(ln(p*1.3+3.0), ln(p*1.3+13.0), ln(p*1.3+23.0)); float n = lf(p*.9), g = mix(.5, ln(p*17.0), lsee(p, 17.0)), m = ln(p*4.7+7.0); vec3 q = mix(sr(.47,.27,.24), sr(.70,.53,.45), smoothstep(.25,.75, n + .25*(m-.5))); q = mix(q, sr(.55,.20,.18), .50*smoothstep(.48,.74, lf(p*1.3+31.0)));
+    q = mix(q, sr(.22,.06,.07), .55*smoothstep(.60,.74, lf(p*1.5+51.0))); q = mix(q, sr(.13,.12,.13), .50*smoothstep(.68,.76, ln(p*6.0+3.0))*smoothstep(.45,.6,lf(p*1.2+70.0)));
+    float a = max(fine(p + .25*w, 1.3, .020), .8*fine(p + .16*w + 9.0, 2.9, .020)); q = mix(q, sr(.50,.05,.055), .80*a); q = mix(q, sr(.24,.05,.12), .6*fine(p + .2*w + 19.0, 1.2, .024)); diffuseColor.rgb = q*(.88+.24*g); lRough = .40; lBump = .26; }`,
+  // carotid body tumor: red-brown, firm, smooth, covered by a dense net of thin arteries and veins
+  glomus: `{ vec3 p = lP, w = vec3(ln(p*2.1+3.0), ln(p*2.1+13.0), ln(p*2.1+23.0)); float n = lf(p*1.7), g = mix(.5, ln(p*24.0), lsee(p, 24.0)); vec3 q = mix(sr(.34,.085,.070), sr(.55,.20,.15), smoothstep(.25,.75, n)); q = mix(q, sr(.70,.40,.31), .35*smoothstep(.52,.72,lf(p*2.6+41.0)));
+    float a = max(fine(p + .20*w, 2.2, .022), .85*fine(p + .13*w + 5.0, 4.6, .024)), b = max(fine(p + .20*w + 17.0, 1.8, .026), .8*fine(p + .13*w + 27.0, 4.9, .024)); q = mix(q, sr(.20,.04,.09), .75*b); q = mix(q, sr(.68,.06,.05), .85*a); diffuseColor.rgb = q*(.88+.24*g); lRough = .30; lBump = .16; }`,
+  // a cyst in the wall of an artery: a thin tight skin with small vessels, clear yellow jelly behind it
+  cyst: `{ vec3 p = lP, w = vec3(ln(p*2.6+3.0), ln(p*2.6+13.0), ln(p*2.6+23.0)); float n = lf(p*2.0), e = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))); vec3 q = mix(sr(.60,.40,.21), sr(.80,.64,.40), smoothstep(.2,.8,n)); float a = max(fine(p + .15*w, 3.4, .020), .8*fine(p + .1*w + 9.0, 6.5, .022)); q = mix(q, sr(.60,.07,.06), .75*a); q = mix(q, sr(.90,.76,.60), .55*e*e); diffuseColor.rgb = q; diffuseColor.a = clamp(.82 + .18*e*e + .2*a, 0.0, 1.0); lRough = .10; lBump = .05; }`,
 };
 const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
+export const body = (kind, U, size) => look(kind, U, size);          // a tumor or a cyst (lesions3d.js gives the shape)
 
 // ---- a pool of clotted blood ----
 const CA = 96, DN = 48; let DISC = null;

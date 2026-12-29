@@ -8,6 +8,7 @@ import {plan, samples, tube, girth, place, STEP} from '../vesseltree.js?v=1';
 import * as LES from './lesions3d.js?v=741';
 import {envelope} from './blood3d.js?v=741';
 import * as STENT from './stent3d.js?v=741';
+import * as SK from './skinfx.js?v=741';
 import * as THREE from './three.module.min.js';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
@@ -102,19 +103,19 @@ const PRESS = `if (uPrD.w != 0.0) { vec3 q = transformed - uPrC.xyz; float r = m
 function surface(mat, kind) {
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
-    const skin = kind === 'skin';
+    const skin = kind === 'skin'; if (skin) { Object.assign(sh.uniforms, SK.UF); sh.fragmentShader = sh.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + SK.ROUGH).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + SK.RELIEF); }
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uSwell, uBeat; uniform vec3 uHC;' + (skin ? '\nattribute vec4 ovc; attribute float sw; varying vec4 vOv;' : '') + (kind === 'brain' ? '\nuniform vec4 uPrD, uPrU, uPrA, uPrC;' : ''))
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (skin ? 'transformed += normal * sw * uSwell;' : kind === 'heart' ? 'transformed = uHC + (transformed - uHC) * (1.0 - 0.045*uBeat);' : kind === 'brain' ? PRESS : ''))
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;' + (skin ? '\nvOv = ovc;' : ''));
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uOver,uMottle,uPale,uFlush;' + (skin ? '\nvarying vec4 vOv;' : '') + NOISE)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uOver,uMottle,uPale,uFlush;' + (skin ? '\nvarying vec4 vOv;' : '') + NOISE + (skin ? SK.GL + '\n#define R3D_NOT skA > .5\n' : ''))
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + ({
         skin:`\n#ifdef R3D_TONE\nfloat n=0.5;\n#else\nfloat n=fbm(vW*2.2);\n#endif\ndiffuseColor.rgb*=0.93+0.1*n;
 float ext = clamp(max(smoothstep(12.0,24.0,abs(vW.x)), 1.0-smoothstep(55.0,80.0,vW.y)),0.0,1.0);
-float lace = smoothstep(0.42,0.58, vn(vW*1.6)+0.5*vn(vW*3.7)-0.25);
-diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.55,0.36,0.52), uMottle*ext*lace*0.85);
+if (uMottle*ext > .01) { float lace = clamp(skNet(vW*.34, .24)*.9 + .55*smoothstep(.45,.75,vn(vW*.33+5.0))*smoothstep(.3,.7,vn(vW*1.4)), 0.0, 1.0); diffuseColor.rgb = mix(diffuseColor.rgb, skc(.56,.35,.44), uMottle*ext*lace*0.85); }
 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86,0.8,0.76), uPale*0.55);
 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93,0.45,0.4), uFlush*0.35);
-diffuseColor.rgb = mix(diffuseColor.rgb, vOv.rgb, vOv.a*uOver);`,
+diffuseColor.rgb = mix(diffuseColor.rgb, vOv.rgb, vOv.a*uOver);
+` + SK.COLOR,
         organ:`\n#ifdef R3D_TONE\ndiffuseColor.rgb*=0.975;\n#else\nfloat n=fbm(vW*3.0); diffuseColor.rgb*=0.85+0.25*n;\n#endif\n`,
         brain:`\n#ifdef R3D_TONE\ndiffuseColor.rgb*=0.95;\n#else\nfloat g=fbm(vW*5.0); diffuseColor.rgb*=0.8+0.3*g;\n#endif\n`,
         heart:`\n#ifdef R3D_TONE\ndiffuseColor.rgb*=0.96;\n#else\nfloat g=fbm(vW*4.0); diffuseColor.rgb*=0.82+0.28*g;\n#endif\n`,
@@ -435,13 +436,13 @@ function paintSkin() {
   const p = S.skin; if (!p) return; const a = p.geo.attributes.ovc, sw = p.geo.attributes.sw, n = a.count, at = p.attr;
   const af = S.ves.map(ob => ob.kind === 'a' ? Math.min(...[ob.flowArr[ob.n - 1], ob.flowArr[Math.floor(ob.n / 2)]]) : 1);
   const vc = S.ves.map(ob => ob.cong || 0);
-  const ext = S.skinFx || {};
+  const ext = S.skinFx || {}, own = !!(S.skRows && S.skRows.length); if (own) SK.follow(S, minFlow);      // a case with its own findings on the skin (skinfx.js) needs no broad color by territory
   let any = false;
   for (let i = 0; i < n; i++) {
     const f = af[at[i * 2]], c = vc[at[i * 2 + 1]];
     let col = null, alpha = 0;
-    if (f < 0.85) { col = f < 0.35 ? [0.82, 0.8, 0.78] : [0.88, 0.75, 0.72]; alpha = clamp((0.85 - f) * 1.3, 0, 0.85); if (f < 0.2) col = [0.7, 0.72, 0.78]; }
-    if (c > 0.05) { col = [0.45, 0.16, 0.42]; alpha = Math.max(alpha, c * 0.6); }
+    if (f < 0.85 && !own) { col = f < 0.35 ? [0.82, 0.8, 0.78] : [0.88, 0.75, 0.72]; alpha = clamp((0.85 - f) * 1.3, 0, 0.85); if (f < 0.2) col = [0.7, 0.72, 0.78]; }
+    if (c > 0.05 && !own) { col = [0.45, 0.16, 0.42]; alpha = Math.max(alpha, c * 0.6); }
     if (ext.blanch) { const x = p.geo.attributes.position, b = ext.blanch, d = Math.hypot(x.getX(i) - b[0], (x.getY(i) - b[1]) * 0.8, x.getZ(i) - b[2]) / b[3] * (1 + 0.12 * Math.sin(x.getY(i) * 2.1) + 0.08 * Math.sin(x.getX(i) * 5)); if (d < 1.25) { const e = clamp((d - 0.62) / 0.3, 0, 1); col = mixc([0.90, 0.86, 0.82], [0.50, 0.20, 0.30], e); alpha = Math.max(alpha, 0.88 * clamp((1.25 - d) / 0.35, 0, 1)); } }      // white, hard skin with a dusky edge: a vasopressor in the tissue
     if (ext.bruise) { const x = p.geo.attributes.position; const d = Math.hypot(x.getX(i) - ext.bruise[0], x.getY(i) - ext.bruise[1], x.getZ(i) - ext.bruise[2]); if (d < ext.bruise[3]) { col = [0.35, 0.18, 0.32]; alpha = Math.max(alpha, 0.75 * (1 - d / ext.bruise[3])); } }
     if (ext.red) { const x = p.geo.attributes.position; const d = Math.hypot(x.getX(i) - ext.red[0], x.getY(i) - ext.red[1], x.getZ(i) - ext.red[2]); if (d < ext.red[3]) { col = [0.9, 0.25, 0.2]; alpha = Math.max(alpha, 0.6 * (1 - d / ext.red[3])); } }
@@ -450,6 +451,7 @@ function paintSkin() {
   }
   a.needsUpdate = sw.needsUpdate = true; U.uOver.value = 1;
 }
+export function setSkinFindings(list) { SK.set(S, list, k => S.vk[k] ? u => vPoint(k, u).toArray() : null); paintSkin(); }
 function paintOrgans() {
   for (const p of S.organs) {
     const f = p.n === 'Colon' ? null : minFlow(p.art);
@@ -533,7 +535,12 @@ export function addDevice(id, spec) {
   const g = new THREE.Group(); g.userData.dev = id; const parts = [];
   for (const it of spec.items) {
     let m;
-    if (it.route || it.pts || it.link) {
+    if (it.varix) {             // a swollen, winding vein: every point has its own width
+      const cv = new THREE.CatmullRomCurve3(it.varix.map(V3), false, 'centripetal'), n = it.varix.length * 7, geo = new THREE.TubeGeometry(cv, n, 1, 18, false), P = geo.attributes.position, c = new THREE.Vector3();
+      for (let i = 0; i <= n; i++) { cv.getPointAt(i / n, c); const x = cv.getUtoTmapping(i / n) * (it.varix.length - 1), k = Math.min(it.varix.length - 2, Math.floor(x)), r = mix(it.varix[k][3], it.varix[k + 1][3], x - k) * Math.sqrt(1 - (1 - Math.min(1, Math.min(i, n - i) / 5)) ** 2 + 1e-4); for (let j = 0; j <= 18; j++) { const q = i * 19 + j; P.setXYZ(q, c.x + (P.getX(q) - c.x) * r, c.y + (P.getY(q) - c.y) * r, c.z + (P.getZ(q) - c.z) * r); } }
+      geo.computeVertexNormals(); const N = geo.attributes.normal; for (let i = 0; i <= n; i++) { const a = i * 19, b = a + 18, x = N.getX(a) + N.getX(b), y = N.getY(a) + N.getY(b), z = N.getZ(a) + N.getZ(b), l = Math.hypot(x, y, z) || 1; N.setXYZ(a, x / l, y / l, z / l); N.setXYZ(b, x / l, y / l, z / l); }
+      m = new THREE.Mesh(geo, MAT.varix ||= Object.assign(new THREE.MeshPhysicalMaterial({color:0x5a2a5e, roughness:0.28, clearcoat:0.8, clearcoatRoughness:0.15}), {name:'varix'})); m.userData.cat = 'vein';
+    } else if (it.route || it.pts || it.link) {
       const pts = it.link ? it.link.map(([k, u]) => vPoint(k, u)) : it.pts ? it.pts.map(V3) : routePoints(it.route, it.entry);
       if (it.link) { const a = pts[0], b = pts[1]; pts.splice(1, 0, a.clone().lerp(b, 0.5).add(new THREE.Vector3(0, 0, 0.5))); }
       if (it.extra) pts.push(...it.extra.map(V3));
@@ -726,8 +733,8 @@ export function setLayer(id, v) { S.layer[id] = v; applyLayers(); emit('layers')
 export function applyLayers() {
   // focus mode (S.iso = set of vessel keys): only those vessels, a faint skeleton for orientation, and any part layers in S.isoKeep
   const iso = S.iso, keep = S.isoKeep || new Set(['bone']);
-  const cover = !!S.woundOn && S.see === 0 && !iso;   // see below
-  for (const p of S.parts) if (p.mesh) p.mesh.visible = (!cover || p.c === 'skin') && !!S.layer[p.layer] && !(iso && p.c === 'pv' && S.dev?.emboli) && !(p.c === 'skin' && S.see === 2) && (!iso || (keep.has(p.layer) && p.c !== 'skin') || (p.c === 'ves' && iso.has(p.ves)));
+  const cover = !!(S.woundOn || S.onSkin) && S.see === 0 && !iso;   // see below
+  for (const p of S.parts) if (p.mesh) p.mesh.visible = (!cover || p.c === 'skin') && !!S.layer[p.layer] && !(iso && p.c === 'pv' && S.dev?.emboli) && !(p.c === 'skin' && S.see === 2) && (!iso || ((keep.has(p.layer) || keep.has(p.n) || keep.has('~' + p.n)) && p.c !== 'skin') || (p.c === 'ves' && iso.has(p.ves)));
   // a surgical wound looked at on solid skin (built cases): nothing under the skin is drawn, because the limb vessels lie close
   // enough to the surface of this skin model to poke through it
   for (const ob of S.ves) ob.mesh.visible = !cover && !!S.layer[ob.layer] && (!iso || iso.has(ob.k));
@@ -735,6 +742,7 @@ export function applyLayers() {
   window.__anat3dCover = cover;   // read by anat3d.js: the extra 3D parts are hidden too
   MAT.bone.opacity = iso ? 0.13 : 0.32; if (MAT.tooth) MAT.tooth.opacity = MAT.bone.opacity; MAT.cart.opacity = iso ? 0.14 : 0.4;
   { const g = !!(iso && S.dev?.air); MAT.heart.opacity = g ? 0.2 : 1; MAT.heart.depthWrite = !g; if (S.heart?.mesh) S.heart.mesh.renderOrder = g ? 4 : 0; }      // air inside the heart: its wall turns to glass
+  for (const p of S.organs) if (p.mesh) p.mesh.material.opacity = iso && keep.has('~' + p.n) ? 0.29 : 0.35;      // an organ as glass, for what lies in it
   // skin: 0 solid, 1 see-through, 2 hidden
   MAT.skin.opacity = S.see === 1 ? 0.13 : 1; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true;
 }

@@ -65,7 +65,7 @@ export const MORE6 = [
   {id:'cbt', g:'Brain and neck', n:'Painless lump at the angle of the jaw: carotid body tumor', sum:'A slow-growing neck mass that moves side to side but not up and down.',
     story:'45-year-old woman (chef) with a painless lump below the angle of the right jaw for 2 years. It moves sideways but not up and down, and transmits the pulse. Her father had a similar lump removed.',
     v:v({}), g2:{},
-    les:[{t:'compress', by:'tumor', at:[-3.05, 144.9, 11.0], size:[0.95, 1.35, 0.9], col:0x8c4030, v:'eca_R', u:0.15, len:2, sev:0.4}, {t:'compress', v:'ica_R', u:0.1, len:2, sev:0.35}],
+    les:[{t:'compress', by:'tumor', kind:'glomus', at:[-3.05, 144.9, 11.0], size:[0.95, 1.35, 0.9], v:'eca_R', u:0.15, len:2, sev:0.4}, {t:'compress', v:'ica_R', u:0.1, len:2, sev:0.35}],
     view:'neck', hl:['cca_R', 'ica_R', 'eca_R'],
     find:['A paraganglioma of the carotid body (chemoreceptor tissue at the carotid bifurcation) that splays the internal and external carotid apart (the lyre sign on imaging)', 'Usually benign and slow, but about 5 to 10% are malignant; up to a third are inherited (SDH gene mutations), so check family members', 'Fontaine sign: moves laterally but not vertically; may have a bruit; rarely secretes catecholamines'],
     dx:['Duplex ultrasound: a very vascular mass between the ICA and ECA', 'CT or MR angiogram (Shamblin class by how much it wraps the arteries); urine or plasma metanephrines; genetic testing'],
