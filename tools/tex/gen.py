@@ -1,7 +1,12 @@
 """Tissue surface pictures for the shared 3D look (real3d.js). Run: python3 tools/tex/gen.py [kind ...]
 Writes two seamless pictures per tissue into /tex:
   <kind>_c.webp  colour variation. The simulator's own colour of a part is multiplied by (picture * 2), so mid grey changes nothing.
-  <kind>_n.webp  red, green: surface slope (a normal map); blue: where the tissue's second colour shows (fascia, fat, small vessels).
+  <kind>_r.webp  the relief: three gray pictures one above the other, each with a rim of RIM points that repeats the other side.
+                 Slope across, slope along (a normal map), and where the tissue's second colour shows (fascia, fat, small vessels).
+                 real3d.js puts them together again as red, green and blue of one picture. One coloured webp
+                 of the same weight keeps colours at half the resolution and in blocks of 16 points: muscle fibers lost a
+                 third of their relief that way, skin three quarters, and wet highlights showed a mosaic.
+  <kind>_n.webp  the same as one coloured picture, only for the kinds in FLAT (tissuefx.js, the drawn close-ups, reads those).
 Fibres, when a tissue has them, run up the picture (the v axis); real3d.js turns that axis along each muscle.
 Everything is made from filtered noise, cell patterns and grown vessel trees in tools/tex/lib.py; no photographs are used."""
 import sys, os
@@ -12,13 +17,21 @@ from lib import *
 N = 512
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tex')
 
-def save(kind, C, H, O, slope, qc=86, qn=92):
+RIM = 16
+FLAT = ('clot', 'organ', 'bone', 'vessel')
+# how finely each relief is stored: a tenth of it may get lost, flat ones need more care than rough ones
+FINE = dict(muscle=76, tendon=80, bone=78, cartilage=93, fat=76, organ=88, gland=80, gut=84, mucosa=78, brain=84, vessel=90, nerve=82, skin=70, lung=80, membrane=84, heart=88, clot=92)
+
+def save(kind, C, H, O, slope, qc=95, qn=92):
     os.makedirs(OUT, exist_ok=True)
     C = np.clip(C / 2.0, 0, 1)
     nx, ny = normal_from_height(H, slope)
     R = np.stack([nx, ny, np.clip(O, 0, 1)], -1)
     Image.fromarray((C * 255 + 0.5).astype(np.uint8)).save(os.path.join(OUT, kind + '_c.webp'), quality=qc, method=6)
-    Image.fromarray((R * 255 + 0.5).astype(np.uint8)).save(os.path.join(OUT, kind + '_n.webp'), quality=qn, method=6)
+    R8 = (R * 255 + 0.5).astype(np.uint8)
+    if kind in FLAT: Image.fromarray(R8).save(os.path.join(OUT, kind + '_n.webp'), quality=qn, method=6)
+    S = np.concatenate([np.pad(R8[..., i], RIM, mode='wrap') for i in range(3)], 0)
+    Image.fromarray(S).convert('RGB').save(os.path.join(OUT, kind + '_r.webp'), quality=FINE[kind], method=6)
     return C, R
 
 def tint(n, lum, warm=0.0, red=0.0):
@@ -104,20 +117,25 @@ def cartilage(n=N, s=41):
     return C, H, O, 0.9
 
 def fat(n=N, s=51):
-    f1, f2, idm = cells(n, 13, s, 0.95)
+    """fat as it lies in the body: glossy, soft lobules of very different size, like small cushions pressed together, with smaller
+    ones inside, thin septa between them and the finest red vessels in the septa. The pattern is bent, or its rows show"""
+    bx = field(n, power(2.2, 1, 14), s + 5) * n * 0.030; by = field(n, power(2.2, 1, 14), s + 6) * n * 0.030
+    f1, f2, idm = cells(n, 11, s, 0.98, dx=bx, dy=by)
     edge = f2 - f1
-    dome = smooth(0.0, 0.55, edge)
-    f1b, f2b, idb = cells(n, 34, s + 1, 0.95)                       # small lobules inside the big ones
-    dome2 = smooth(0.0, 0.45, f2b - f1b)
+    dome = np.sqrt(np.clip(1 - (f1 / 0.98) ** 2, 0, 1))                 # each lobule bulges like a ball pressed against its neighbors
+    f1b, f2b, idb = cells(n, 29, s + 1, 0.98, dx=bx * 0.8, dy=by * 0.8)  # small lobules inside the big ones
+    dome2 = np.sqrt(np.clip(1 - (f1b / 0.98) ** 2, 0, 1))
+    part = smooth(-0.8, 0.9, field(n, power(2.2, 2, 12), s + 7))       # in places only
     fine = field(n, band(90, 50), s + 2)
-    H = dome * 1.0 + dome2 * 0.4 + fine * 0.04
+    H = blur(dome, 1.2) * 1.0 + blur(dome2, 0.9) * (0.10 + 0.34 * part) + fine * 0.008
+    crease = smooth(0.16, 0.0, edge)
     cloud = field(n, power(2.3, 1, 8), s + 3)
-    lum = (dome - 0.75) * 0.16 + (dome2 - 0.75) * 0.07 + (idm - 0.5) * 0.12 + cloud * 0.04
-    C = tint(n, lum, warm=(idm - 0.5) * 0.16 + (idb - 0.5) * 0.05, red=(1 - dome) * 0.07 + cloud * 0.02)
+    lum = (dome - 0.85) * 0.22 - crease * 0.10 + (dome2 - 0.85) * 0.12 * part + (idm - 0.5) * 0.10 + cloud * 0.035
+    C = tint(n, lum, warm=(idm - 0.5) * 0.14 + (idb - 0.5) * 0.05, red=(1 - dome) * 0.10 + crease * 0.05 + cloud * 0.02)
     v = vessels(n, s + 4, trunks=6, r0=1.7, wander=0.3, branch=0.05, rmin=0.4, length=500)
-    septa = smooth(0.14, 0.0, edge)
-    O = np.clip(blur(v, 0.6) * 1.0 + septa * 0.35, 0, 1)             # thin red vessels in the septa
-    return C, H, O, 4.2
+    septa = smooth(0.10, 0.0, edge)
+    O = np.clip(blur(v, 0.6) * 1.0 + septa * 0.22, 0, 1)             # thin red vessels in the septa
+    return C, H - H.mean(), O, 5.2
 
 def organ(n=N, s=61):
     """smooth capsule of a solid organ: liver, spleen, kidney"""
@@ -340,4 +358,4 @@ if __name__ == '__main__':
         c, r = save(k, C, H, O, slope * 3.0 * H.shape[0] / 512.0)
         mult = (C).mean(axis=(0, 1))
         print('%-10s mean multiplier %.3f %.3f %.3f  overlay %.3f  files %d + %d bytes' % (k, mult[0], mult[1], mult[2], np.clip(O, 0, 1).mean(),
-              os.path.getsize(os.path.join(OUT, k + '_c.webp')), os.path.getsize(os.path.join(OUT, k + '_n.webp'))))
+              os.path.getsize(os.path.join(OUT, k + '_c.webp')), os.path.getsize(os.path.join(OUT, k + '_r.webp'))))

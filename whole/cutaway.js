@@ -3,15 +3,15 @@
 // (needle, guidewire, dilator, catheter, balloon, tunnel) and the physiology running (blood, urine, dialysate).
 // Tap a layer to read about it. Scenes and text live in cutspecs.js. Opened from the device view and the device list.
 // Shared copy (root cutaway.js, copied into each simulator folder with cutlib.js). Loaded as
-// <script type="module" src="cutaway.js?v=728" data-sim="<folder>" [data-three="../nervous-system/"]>. Exposes
+// <script type="module" src="cutaway.js?v=751" data-sim="<folder>" [data-three="../nervous-system/"]>. Exposes
 // window.__cut = {has(key), open(key), list()}; the shared device view (devview.js) adds a "🔍 Insertion cutaway" button for
 // any device that has a scene. Every sim also gets a "🔍 Insertion cutaways" button in its study dock (a list of its scenes),
 // "🔍 Insertion cutaway" chips on its own floating cards whose heading names a device (KW in cutlib2.js), and ?cut=<scene>.
 // three.js loads only when a cutaway is first opened (data-three gives its folder; default this folder).
 import {makeBody} from '../cutbody.js?v=330';
 import {makeWhy} from '../cutfx.js?v=330';
-import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=728';
-import {CUT2, MAP2, KW} from './cutlib2.js?v=728';
+import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=729';
+import {CUT2, MAP2, KW} from './cutlib2.js?v=729';
 const CUT = {...CUT1, ...CUT2}, MAP = {...MAP1};
 for (const [k, m] of Object.entries(MAP2)) MAP[k] = {...(MAP[k] || {}), ...m};
 let THREE, OrbitControls, CLIP;
@@ -19,7 +19,7 @@ const ME = document.querySelector('script[src*="cutaway.js"]');
 async function libs() {
   if (THREE) return;
   const base = new URL(ME?.dataset.three || './', import.meta.url).href;
-  THREE = await import(base + 'three.module.min.js'); ({OrbitControls} = await import(base + (ME?.dataset.three ? 'OrbitControls.js' : 'OrbitControls.js?v=161')));
+  THREE = await import(base + 'three.module.min.js'); ({OrbitControls} = await import(base + (ME?.dataset.three ? 'OrbitControls.js' : 'OrbitControls.js?v=162')));
   CLIP = [new THREE.Plane(new THREE.Vector3(0, 0, -1), 0)];   // keep z <= 0: everything is cut open on the front face
 }
 
@@ -83,7 +83,7 @@ function ensure(host) {
   if (R3 && R3.canvas === cv) return R3;
   if (R3) { R3.renderer.dispose(); }
   const renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:false});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true; renderer.setClearColor(0x0b1218);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 3)); renderer.localClippingEnabled = true; renderer.setClearColor(0x0b1218);
   const scene = new THREE.Scene(), pivot = new THREE.Group(), camera = new THREE.PerspectiveCamera(36, 1, 0.1, 400);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x2a3340, 1.05)); const d = new THREE.DirectionalLight(0xffffff, 1.5); d.position.set(6, 14, 12); scene.add(d);
   const d2 = new THREE.DirectionalLight(0xbfd8ff, 0.5); d2.position.set(-10, 4, 6); scene.add(d2);
@@ -361,7 +361,7 @@ export async function openCut(key) {
     <div id="cutdots">${spec.steps.map((_, i) => `<i data-i="${i}"></i>`).join('')}</div>
     <div id="cutwhy"></div><div id="cuthow"><h3 id="cutt"></h3><div id="cutx"></div></div><div id="cutinfo" class="small"><span class="small">Tap a layer, vessel or part of the device to read about it.</span></div>
     ${(spec.more || []).map(([h, t]) => `<details class="grp"><summary>${esc(h)}</summary><div class="cutmore">${t.split('\n').map(l => l.startsWith('- ') ? `<li>${esc(l.slice(2))}</li>` : `<p>${esc(l)}</p>`).join('').replace(/(<li>.*?<\/li>)+/gs, m => `<ul>${m}</ul>`)}</div></details>`).join('')}
-    <details class="grp"><summary>Layers it passes through</summary><ol class="cutmore">${(spec.layers || []).map(L => `<li><b>${esc(L.n)}</b>: ${esc(L.t)}</li>`).join('')}</ol></details>`;
+    <details class="grp"><summary>Layers it passes through</summary><ol class="cutmore">${(spec.layers || []).map(L => `<li><b>${esc(L.n)}</b>: ${esc(L.t)}</li>`).join('')}</ol></details>${spec.src ? `<p class="small">Key facts checked against: ${spec.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener" style="color:#8ad0e8">${esc(n)}</a>`).join('; ')}. Follow your hospital’s own protocol.</p>` : ''}`;
   ensure(host); R3.w = 0; applyLook(); buildScene(spec);
   if (AL()) { host.querySelector('.alhost').appendChild(AL().button('btn sm')); }
   st && cancelAnimationFrame(st.raf);

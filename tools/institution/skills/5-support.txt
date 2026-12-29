@@ -16,7 +16,7 @@ num: Mean pressure = (upper + 2 × lower) / 3 ; 92/50 gives 64
 - 104: more than enough || That is only the peak of each beat.
 - 36: far too low || That is only the lowest point.
 # The drugs
-## Who does what | g7p;g7
+## Who does what | x:mol/b1ar-2~norepi=Norepinephrine at work, 3D;x:mol/v2r-2~vessel=Vasopressin at work, 3D;g7p
 table: Drug | Works on | Dose | Remember
 row: Norepinephrine | Vessels, a little heart | 0.02 to 0.5 mcg/kg/min and more | First choice
 row: Vasopressin | Vessels, over another receptor | 0.03 units/min, fixed | Second. Works in acid
@@ -112,7 +112,7 @@ why: The body answers a weak pump by squeezing the vessels. The pressure may loo
 - No: shock always makes the skin warm || Only when the vessels open, as in sepsis.
 - Only if the heart rate is above 120 || Many patients take beta blockers.
 # The drugs
-## Push the pump, open the way | g8p;g8
+## Push the pump, open the way | x:mol/b1ar-2=Where dobutamine works, 3D;x:mol/pde5-3~milrinone=Milrinone at work, 3D;g8p
 table: Drug | What it does | Dose | Watch
 row: Dobutamine | Stronger beat, opens vessels a little | 2 to 20 mcg/kg/min | Fast pulse, rhythm
 row: Milrinone | Stronger beat, opens body and lung vessels | 0.125 to 0.75 mcg/kg/min | Low pressure; half the dose in kidney failure
@@ -188,10 +188,10 @@ why: After years of high pressure the vessels of the brain are set to a higher r
 - Hydralazine 20 mg into the vein, then home || The effect cannot be steered.
 - Nifedipine capsule under the tongue || It has caused strokes and heart attacks.
 # How fast, how low
-## The disease sets the speed | g6p;g6
+## The disease sets the speed | x:mol/cav-3=Where nicardipine works, 3D;x:mol/b1ar-2~blocker=Where esmolol works, 3D;g6p
 table: Emergency | Goal | Drug
 row: Most | A quarter less in the first hour, 160/100 by hour 6 | Nicardipine, clevidipine, labetalol
-row: Torn aorta | Under 120 within 20 minutes, pulse under 60 | Esmolol first, then a vessel opener
+row: Torn aorta | Under 120 within 20 minutes, pulse 60 to 80 | Esmolol first, then a vessel opener
 row: Water in the lungs | Fast, until breathing is easier | Nitroglycerin, clevidipine
 row: Stroke, no clot drug | Leave it up to 220/120 | None
 row: Stroke with a clot drug | Under 185/110 before, 180/105 after | Labetalol, nicardipine
@@ -199,7 +199,7 @@ row: Bleed in the brain | 130 to 150, smoothly | Nicardipine, clevidipine
 row: Pre-eclampsia over 160/110 | Under 160/110 within 30 to 60 minutes | Labetalol, hydralazine, nifedipine; magnesium
 ~ Match the emergency to the first drug | Drugs | g6
 Tearing back pain, 190/100, pulse 110 => Esmolol
-+ It slows the heart first, so each beat tears less at the wall. The goal is a rate under 60 and an upper pressure under 120.
++ It slows the heart first, so each beat tears less at the wall. The goal is a rate of 60 to 80 and an upper pressure under 120.
 -2 It weakens the heart, and the lungs are already full of water.
 -3 Other drugs are better known in pregnancy.
 -4 With only the beta side blocked, cocaine can narrow the vessels even more.

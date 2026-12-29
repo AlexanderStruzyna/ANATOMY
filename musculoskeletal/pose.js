@@ -1,6 +1,6 @@
 // The patient's arm in the position it is kept in: elbow bent to a right angle, forearm across the belly, thumb up; and a baby's legs in a harness: hips and knees bent.
 // Slings, long casts and splints are built on the straight limb (casts.js measures the skin there) and are then carried along by the same movement, so they sit on the bent one.
-import {THREE, S, find1} from './core.js?v=690';
+import {THREE, S, find1} from './core.js?v=752';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, RAD = Math.PI / 180;
 const skin = () => S.parts.find(p => p.c === 'skin'), straight = p => p.geo.userData.base || p.geo.attributes.position.array;

@@ -19,7 +19,7 @@ for (const sim of fs.readdirSync(ROOT).filter(d => fs.existsSync(at(d + '/cellsc
 }
 const cuts = {}, { CUT } = await mod('whole/cutlib.js'), { CUT2 } = await mod('whole/cutlib2.js'), K = (await mod('renal/cutspecs.js')).CUT;
 const rich = t => String(t || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/ *\/\/ */g, '<br>');
-const put = (ref, s) => { cuts[ref] = { n: s.n, w: String(s.sum || ''), layers: (s.layers || []).map(l => [l.n, l.t]), steps: s.steps.map(x => [x.t, rich(x.x), rich(x.phys)]), more: s.more || [] }; };
+const put = (ref, s) => { cuts[ref] = { n: s.n, w: String(s.sum || ''), layers: (s.layers || []).map(l => [l.n, l.t]), steps: s.steps.map(x => [x.t, rich(x.x), rich(x.phys)]), more: s.more || [], ...(s.src ? { src: s.src } : {}) }; };
 for (const [k, s] of Object.entries({ ...CUT, ...CUT2 })) put('c:' + k, s);
 for (const [k, s] of Object.entries(K)) put('k:' + k, s);
 
@@ -76,10 +76,12 @@ const { NOTES, SEQ } = await import('./notes.mjs'), { TX } = await mod('whole/mo
 for (const [ref, n] of SEQ) { const c = cells.find(x => x.ref === ref); if (!c || c.steps.length < n) throw Error(`notes.mjs: SEQ ${ref} ${n}`); }
 // notes/*.txt first (how they are written: notes/README.md), then notes.mjs; a family is everything under one # heading: number of the file * 100 + number of the heading
 // where a number comes from: notes/sources.txt, "code | short name | https://…"
-const SRC = {}, cited = new Set(); for (const l of read('tools/institution/notes/sources.txt').split('\n')) { if (!l.trim() || l.startsWith('//')) continue; const [c, t, u] = l.split(' | ').map(x => x.trim()); if (!/^\w+$/.test(c) || !/^https:/.test(u || '') || SRC[c]) throw Error(`notes/sources.txt: ${l}`); SRC[c] = [t, u]; }
+const SRC = {}, cited = new Set(); for (const l of read('tools/institution/notes/sources.txt').split('\n')) { if (!l.trim() || l.startsWith('//')) continue; const [c, t, u] = l.split(' | ').map(x => x.trim()); if (!/^[a-z]+\d\d$/.test(c) || !/^https:/.test(u || '') || SRC[c]) throw Error(`notes/sources.txt: ${l} (code: small letters, then two digits)`); SRC[c] = [t, u]; }
 // what was found and what it means (findings/*.txt, findings.mjs): for each patient the entries that fit, with the patient's own words; the entries a simulator needs stand under "_"
 { const E = readFindings(SRC, c => cited.add(c), Object.keys(window.CASEINDEX)); for (const [sim, P] of Object.entries(people)) { const L = [], at = new Map(), key = keysOf(sim, window.CASEINDEX[sim]), put = (e, name) => { const k = e.re ? name : e; if (!at.has(k)) { at.set(k, L.length); L.push([name, e.why, ...(e.ask ? [e.ask.q, e.ask.o] : [])]); } return at.get(k); };
   for (const [id, p] of Object.entries(P)) { p[4] ??= ''; p[5] = findingsOf(E, sim, p).map(x => [put(x.e, x.name), /score/.test(x.name) ? '' : x.said]); const sum = sumOf(E, sim, key[id]); if (sum) p[6] = put(sum, sum.name); } P._ = L; people[sim] = JSON.stringify(P); } }
+const lessonFiles = fs.readdirSync(at('tools/institution/skills')).filter(f => /^\w.*\.txt$/.test(f)).sort().map(f => [f, read(`tools/institution/skills/${f}`)]);
+for (const [f, t] of lessonFiles) for (const [, a, b] of t.matchAll(/\[([a-z]+\d\d)\]|^(?:\+\d+ )?num: .+ \| .+ \| .+ \| (.+)$/gm)) for (const c of (a || b).trim().split(/ +/)) { if (!SRC[c]) throw Error(`skills/${f}: no source ${c} in notes/sources.txt`); cited.add(c); }   // the sources that the skill lessons name
 const VALUES = ['sbp', 'dbp', 'map', 'hr', 'rr', 'spo2', 'temp', 'glu', 'gcs', 'nih', 'age', 'is'];   // what a line "pt: condition => words" can ask about this patient
 let book = 0; const TEXT = [], fams = [], own = { why: 'why', num: 'num', err: 'err', how: 'steps', src: 'src' };
 for (const f of fs.readdirSync(at('tools/institution/notes')).filter(f => f.endsWith('.txt') && f !== 'sources.txt').sort()) {
@@ -111,18 +113,27 @@ const lines = [...TEXT, ...NOTES].map(n => {
   const when = `{re:${n.re}${n.on ? `,on:${n.on}` : ''}${n.not ? `,not:${n.not}` : ''}${n.pt?.length ? `,pt:[${n.pt.map(([c, t]) => `[({${VALUES}})=>${c},${JSON.stringify(t)}]`)}]` : ''}`, rest = JSON.stringify(o).slice(1);
   return rest === '}' ? `${when}}` : `${when},${rest}`;
 });
-const know = `// Made by tools/institution/build.mjs from notes/*.txt, notes.mjs and whole/moreinfo.js. Do not edit by hand.\nwindow.GUIDE_KNOW={seq:${JSON.stringify(Object.fromEntries(SEQ))},src:${JSON.stringify(Object.fromEntries([...cited].sort().map(c => [c, SRC[c]])))},pat:${JSON.stringify(Object.fromEntries(Object.entries(people).map(([s, x]) => [s, hash(x)])))},tx:[\n${lines.join(',\n')}\n]};\n`;
+// the medicines at work on their real proteins, in plain words (molecules.txt)
+const MOLS = {}; { let m = null; for (const [n, l] of read('tools/institution/molecules.txt').split('\n').entries()) { const stop = t => { throw Error(`molecules.txt:${n + 1}: ${t}`); }; if (!l.trim() || l[0] === '#') continue;
+  if (l.startsWith('= ')) { const [ref, name, cap] = l.slice(2).split(' | '); if (!cap || MOLS[ref]) stop('= scene-step | name | line under the picture'); if (cap.length > 125) stop('the line under the picture is too long'); m = MOLS[ref] = { n: name, cap }; continue; }
+  const [, k, v] = l.match(/^(see|on|not|for|but|like): (.+)$/) || stop('see: on: not: for: but: like:'), re = p => { const r = p.split(' | ').join('|'); try { new RegExp(r, 'i'); } catch (e) { stop(e.message); } if (/\(\?<[=!]/.test(r)) stop('no look-behind: older iPhones cannot read it'); return r; };
+  if (k === 'like') { const [p, t] = v.split(' => '); if (!t) stop('like: pattern => sentence'); (m.like ||= []).push([re(p), t]); } else if (m[k]) stop(`a second ${k}:`); else m[k] = k === 'see' ? v : re(v);
+  for (const [, c] of v.matchAll(/\[([a-z]+\d\d)\]/g)) { if (!SRC[c]) stop(`no source [${c}] in sources.txt`); cited.add(c); } } }
+const know = `// Made by tools/institution/build.mjs from notes/*.txt, notes.mjs and whole/moreinfo.js. Do not edit by hand.\nwindow.GUIDE_KNOW={seq:${JSON.stringify(Object.fromEntries(SEQ))},src:${JSON.stringify(Object.fromEntries([...cited].sort().map(c => [c, SRC[c]])))},pat:${JSON.stringify(Object.fromEntries(Object.entries(people).map(([s, x]) => [s, hash(x)])))},mol:${JSON.stringify(MOLS)},tx:[\n${lines.join(',\n')}\n]};\n`;
 // the skill lessons and the EKG course (skills/*.txt; how they are written: skills/README.md): one file for each lesson, and a list of them that joins SCHOOL_CASES
-const shelf = {}, files = {}, cellOf = new Map(cells.map(c => [c.ref, c])); (0, eval)(read('institution/cases.js')); (0, eval)(read('institution/live.js')); (0, eval)(read('institution/hands.js')); (0, eval)(read('institution/bench.js'));
+const shelf = {}, files = {}, cellOf = new Map(cells.map(c => [c.ref, c])); (0, eval)(read('institution/cases.js')); (0, eval)(read('institution/live.js')); for (const r in MOLS) if (!window.LIVE.mol.ok('lungs', r)) throw Error(`molecules.txt: no scene ${r}`); (0, eval)(read('institution/hands.js')); (0, eval)(read('institution/bench.js'));
 // the rhythm lessons of the EKG course are put together from the heart simulator's own rhythm library and ekg/*.txt (ekg.mjs)
 const { ekgWords, ekgLessons } = await import('./ekg.mjs'); fs.writeFileSync(path.join(tmp, 'rhythm.mjs'), read('heart/rhythm.js')); fs.writeFileSync(path.join(tmp, 'ekgrhythms.mjs'), read('heart/ekgrhythms.js').replace(/rhythm\.js\?v=\w+/, 'rhythm.mjs'));
-const RL = await import(pathToFileURL(path.join(tmp, 'ekgrhythms.mjs'))), rhythms = new Set(RL.EKG.map(x => x.id)), texts = fs.readdirSync(at('tools/institution/skills')).filter(f => /^\w.*\.txt$/.test(f)).sort().map(f => [f, read(`tools/institution/skills/${f}`)]); texts.push(['ekg (made by ekg.mjs)', ekgLessons(RL, ekgWords(at('tools/institution/ekg')))]);
+const RL = await import(pathToFileURL(path.join(tmp, 'ekgrhythms.mjs'))), rhythms = new Set(RL.EKG.map(x => x.id)), texts = [...lessonFiles]; texts.push(['ekg (made by ekg.mjs)', ekgLessons(RL, ekgWords(at('tools/institution/ekg')))]);
+// the boxes of a page stand where they were written; order: how case.js lines them up by itself, under the text
+const BOX = { table: 'table', sum: 'sums', num: 'nums', err: 'errs', why: 'why', watch: 'watch', tip: 'tip', warn: 'warn', how: 'steps' }, order = Object.values(BOX), mark = /<i data-at="\w+"><\/i>/g;
+function boxes(o) { if (!o.at) return; const at = o.at, seen = o.h.split(mark), tail = seen.slice(1).some(x => x.trim()); delete o.at; if (!['sums', 'nums', 'errs', 'table'].some(k => o[k]) || !tail && at.every((k, i) => !i || order.indexOf(at[i - 1]) < order.indexOf(k))) o.h = o.h.replace(mark, ''); else if (o.li) { o.h = `<ul>${o.li.map(x => `<li>${x}</li>`).join('')}</ul>${o.h}`; delete o.li; } if (!o.h) delete o.h; }
 const FIELD = { why: 'why', watch: 'watch', tip: 'tip', warn: 'warn', tag: 'tag' }, LISTS = { num: 'num', err: 'err', how: 'how' };
 const seat = (() => { let n = 0; const o = []; return () => { if (!o.length) { o.push(0, 1, 2, 3); for (let i = 3; i > 0; i--) { n = (n * 9301 + 49297) % 233280; const j = Math.floor(n / 233280 * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } } return o.pop(); }; })();
 for (const [f, text] of texts) {
   let D = null, s = null, stage = null, add = null, n = 0; const bad = m => { throw Error(`skills/${f}:${n}: ${m}`); };
   const pics = l => l.split(';').map(x => x.trim()).filter(Boolean).map(ref0 => { const [ref, label] = ref0.split('='); if (label === '') bad(`no name after = in ${ref0}`); look(ref); return ref0; }), look = ref => { const [x, far] = ref.split('@'); if (far) { const [s2, home] = far.split(':'); if (!window.CASEINDEX[s2] || (home && !window.CASEINDEX[s2].some(c => c[0] === home)) || (!home && !x.startsWith('x:'))) bad(`no simulator or case ${far}`); one(x, s2); return; } one(x, shelf[Object.keys(files).at(-1)].on.split(':')[0]); };
-  const one = (x, sim) => { const c = /^(.+)\/(\d+)\+?$/.exec(x); if (/^g\d+[pb]?$/.test(x)) return x; const v = /^x:(\w+)\/([\w-]+)$/.exec(x); if (v) { const L = window.LIVE[v[1]]; if (!L || (L.sims && !L.sims.includes(sim)) || !(L.ok ? L.ok(sim, v[2]) : L.n ? +v[2] < L.n : L.ids[sim]?.includes(v[2]))) bad(`no view ${x} in ${sim}`); return x; } const len = c && (cuts[c[1]] || cellOf.get(c[1]))?.steps.length; if (!len || +c[2] >= len) bad(`no picture ${x}`); return x; };
+  const one = (x, sim) => { const c = /^(.+)\/(\d+)\+?$/.exec(x); if (/^g\d+[pb]?$/.test(x)) return x; const v = /^x:(\w+)\/([\w~-]+)$/.exec(x); if (v) { const L = window.LIVE[v[1]]; if (v[2].includes('~') && !(v[1] === 'mol' && MOLS[v[2]])) bad(`no words for ${x}`); if (!L || (L.sims && !L.sims.includes(sim)) || !(L.ok ? L.ok(sim, v[2]) : L.n ? +v[2] < L.n : L.ids[sim]?.includes(v[2]))) bad(`no view ${x} in ${sim}`); return x; } const len = c && (cuts[c[1]] || cellOf.get(c[1]))?.steps.length; if (!len || +c[2] >= len) bad(`no picture ${x}`); return x; };
   const next = o => { s = { ...o, ...(stage ? { stage } : {}) }; stage = add = null; D.steps.push(s); };
   for (const line of text.split('\n')) {
     n++; const t = line.trim(); if (!t || t.startsWith('//')) continue; let m;
@@ -130,10 +141,14 @@ for (const [f, text] of texts) {
       D = { steps: [] }; files[id] = D; shelf[id] = { skill: true, name, category: f.startsWith('ekg') ? 'EKG' : 'Skills and devices', group, level: +level, mins: +mins, on, ...(rhythms.has(id.replace(/^ekg-/, '')) ? { rhythm: id.slice(4) } : {}) }; s = null; stage = null; continue; }
     if (!D) bad('no lesson yet'); const id = Object.keys(files).at(-1);
     if ((m = /^goal: (.+)$/.exec(t))) { shelf[id].goal = m[1]; continue; }
+    if ((m = /^stands: (.+)$/.exec(t))) { if (m[1] !== shelf[id].on) bad('stands: names the case of this lesson'); shelf[id].stands = m[1]; continue; }   // ?guide=<case> opens this lesson in place of the one made from the simulator
+    if ((m = /^@patient(?: ([\w-]+) \| (.+))?$/.exec(t))) { const [sim, own] = shelf[id].on.split(':'), c = m[1] || own, P = people[sim] && JSON.parse(people[sim])[c]; if (!P) bad(`patients/${sim}.txt does not introduce ${c}`);
+      if (!m[1]) { next({ k: 'patient' }); continue; }   // a second patient, from another case of the same simulator, with the first measurements in words
+      const vit = {}; for (const x of m[2].split(',')) { const [, a, b] = /^\s*(HR|BP|SpO2|RR|T) ([\d./]+)%?\s*$/.exec(x) || bad(`measurement ${x}`); vit[{ HR: 'hr', BP: 'bp', SpO2: 'spo2', RR: 'rr', T: 'temp' }[a]] = b; } next({ k: 'patient', of: c, pt: P.slice(0, 5), vit }); continue; }
     if ((m = /^# (.+)$/.exec(t))) { stage = m[1]; continue; }
     const [head, ...more] = t.slice(2).split('|').map(x => x.trim());
     if (t.startsWith('## ')) { const [title, p] = t.slice(3).split('|').map(x => x.trim()); next({ k: 'p', t: title, h: '', ...(p ? { pics: pics(p) } : {}) }); continue; }
-    if (t.startsWith('? ')) { next({ k: 'ask', q: head, topic: more[0], ...(more[1] ? { pics: pics(more[1]) } : {}), o: [] }); if (!more[0]) bad('no topic'); continue; }
+    if (t.startsWith('? ')) { next({ k: 'ask', q: head, topic: more[0], ...(more[1] ? { pics: pics(more[1]) } : {}), o: [] }); if (!more[0]) bad('no topic'); if (/<\w|\*\*/.test(head)) bad('a question is plain text'); continue; }
     if (t.startsWith('~ ')) { next({ k: 'match', q: head, topic: more[0], ...(more[1] ? { pics: pics(more[1]) } : {}), pairs: [] }); continue; }
     if (t.startsWith('> ')) { next({ k: 'order', q: head, topic: more[0], ...(more[1] ? { pics: pics(more[1]) } : {}), items: [] }); continue; }
     if (t.startsWith('! ')) { if (!window.HANDS[more[0]]) bad(`no exercise ${more[0]}`); next({ k: 'do', t: head, h: '', ex: more[0], topic: more[1] || 'Hands on' }); continue; }
@@ -141,6 +156,7 @@ for (const [f, text] of texts) {
     if ((m = /^@walk ([\d ]+)$/.exec(t))) { next({ k: 'walk', list: m[1].trim().split(/\s+/).map(Number) }); continue; }
     if (t[0] === '@') bad(`unknown line: ${t}`);
     if (!s) bad(`words before a page: ${t}`);
+    if (s.k === 'patient') bad('the page of the patient comes from patients/*.txt');
     if (/^(src|why|tip|warn|watch): /.test(t) && ['ask', 'match', 'order', 'do', 'walk'].includes(s.k)) { const p = D.steps.findLast(x => x.k === 'p') || bad('no page for this'); add1(p, t); continue; }   // a source or a note under a question belongs to the page before it
     if (s.k === 'ask') { const [text, why] = t.slice(2).split('||').map(x => x.trim()); if (!/^[+-] /.test(t) || !why || s.o.length > 3 || (t[0] === '+') !== !s.o.length) bad('an answer is "+ right || why", then three "- wrong || why"'); s.o.push([text, why]); continue; }
     if ((s.k === 'match' || s.k === 'order') && (m = /^([+-])(\d*) (.+)$/.exec(t))) { const i = (s.pairs || s.items).length - 1; if (i < 0 || m[1] === '+' && m[2]) bad('a reason stands under its answer');   // why this answer is right here (+), and why it is not when it is tapped for another one (-, or -3 for number 3)
@@ -152,16 +168,21 @@ for (const [f, text] of texts) {
     add1(s, t);
   }
   function add1(o, t) {
-    let m; if ((m = /^(\w+): (.+)$/.exec(t))) {
+    let m; if ((m = /^(\w+): (.+)$/.exec(t))) { if (BOX[m[1]] && !(o.at ||= []).includes(BOX[m[1]])) { o.at.push(BOX[m[1]]); o.h = `${o.h || ''}<i data-at="${BOX[m[1]]}"></i>`; }
+      const p = m[2].split(' | ').map(x => x.trim());
+      if (m[1] === 'num' && p.length > 1) { if (p.length !== 4) bad('num: value | what it is | why it matters | source codes'); (o.nums ||= []).push(p); return; }
+      if (m[1] === 'err' && p.length > 1) { if (p.length !== 3) bad('err: mistake | why it matters | do this instead'); (o.errs ||= []).push(p); return; }
+      if (m[1] === 'sum') { if (p.length < 2 || p.length > 3) bad('sum: what is worked out | the sum | what it means'); (o.sums ||= []).push(p); return; }
+      if (m[1] === 'h') { o.h = (o.h || '') + `<h2>${m[2]}</h2>`; return; }
       if (FIELD[m[1]]) { o[FIELD[m[1]]] = (o[FIELD[m[1]]] ? o[FIELD[m[1]]] + ' ' : '') + m[2]; return; } if (LISTS[m[1]]) { o[m[1]] = m[2].split(/\s*;\s+/); return; }
       if (m[1] === 'pics') { o.pics = pics(m[2]); return; } if (m[1] === 'src') { (o.src ||= []).push(m[2].split('|').map(x => x.trim())); return; }
       if (m[1] === 'table') { o.table = { head: m[2].split('|').map(x => x.trim()), rows: [] }; return; } if (m[1] === 'row') { o.table.rows.push(m[2].split('|').map(x => x.trim())); return; } }
-    if (t.startsWith('- ')) { (o.li ||= []).push(t.slice(2)); return; }
+    if (t.startsWith('- ')) { if (o.h) o.h = o.h.endsWith('</ul>') ? o.h.slice(0, -5) + `<li>${t.slice(2)}</li></ul>` : `${o.h}<ul><li>${t.slice(2)}</li></ul>`; else (o.li ||= []).push(t.slice(2)); return; }   // a list stays where it was written: under its heading or after its paragraph
     o.h = (o.h || '') + (t.startsWith('<p>') ? t : `<p>${t}</p>`);
   }
 }
 for (const [id, D] of Object.entries(files)) { const S = shelf[id], where = `skill ${id}: `; if (!S.goal || !D.steps[0]?.stage) throw Error(where + 'needs a goal and a first stage'); let asks = 0;
-  for (const s of D.steps) { if (['ask', 'match', 'order', 'do'].includes(s.k)) asks++;
+  for (const s of D.steps) { boxes(s); for (const a of Object.values(s.add || {})) boxes(a); if (['ask', 'match', 'order', 'do'].includes(s.k)) asks++;
     if (s.k === 'ask') { if (s.o.length !== 4) throw Error(`${where}"${s.q}" needs four answers`); const i = seat(), [right, ...wrong] = s.o; s.o = wrong; s.o.splice(i, 0, right); s.a = i; const len = right[0].length; if (len > 1.8 * Math.max(...wrong.map(w => w[0].length))) console.log(`${where}the right answer of "${s.q}" is much the longest`); }
     if (s.k === 'match' && (s.pairs.length < 3 || new Set(s.pairs.map(p => p[1])).size !== s.pairs.length) || s.k === 'order' && s.items.length < 3) throw Error(`${where}"${s.q}" is too short or repeats itself`);
     if (s.k === 'match') s.pairs.forEach((p, i) => { if (!p[2] || s.pairs.some((_, j) => j !== i && !p[3]?.[j + 1] && !p[3]?.[0]) || Object.keys(p[3]).some(n => +n > s.pairs.length || +n === i + 1)) throw Error(`${where}"${p[1]}" in "${s.q}" needs a reason (+) and one for every wrong place (- or -3)`); });

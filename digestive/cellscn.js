@@ -1,7 +1,7 @@
 // Digestive close-ups for cellview.js
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-S.push({id: 'parietal', sim: 'digestive', lv: 'Cell', title: 'Stomach acid: the parietal cell, ulcers and PPIs', zout: null,
+S.push({id: 'parietal', src: [['Review of the acid-making stomach cell, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7327232/'], ['AGA advice on stopping acid blockers, 2022', 'https://pubmed.ncbi.nlm.nih.gov/35183361/'], ['Review of acid blockers, 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12471631/']], sim: 'digestive', lv: 'Cell', title: 'Stomach acid: the parietal cell, ulcers and PPIs', zout: null,
   kw: /stomach|gastric|acid|parietal|ulcer|pud|pantoprazole|omeprazole|ppi|famotidine|h2|h\. ?pylori|pylori|nsaid|gerd|reflux|upper gi bleed|ugib/i,
   steps: [
     {t: 'How the stomach protects itself', d: '<b>What you see:</b> the stomach lining, and enlarged one <b>parietal cell</b>, the cell that makes acid. A white layer of <b>mucus and bicarbonate</b> covers everything.<br><b>Why it is needed:</b> the acid is about a million times stronger than blood. Under the slime the lining stays almost neutral.<br><b>Good to know:</b> the same cell makes <b>intrinsic factor</b>, without which vitamin B12 cannot be absorbed.'},
@@ -32,7 +32,7 @@ S.push({id: 'parietal', sim: 'digestive', lv: 'Cell', title: 'Stomach acid: the 
     if (sig > .05) { for (const [n, c, x, lab] of [['His', '#c080ff', 220, 'Histamine'], ['Gas', '#60c0ff', 330, 'Gastrin'], ['ACh', '#ffd040', 440, 'Vagus nerve (ACh)']]) { G.recep(x, py + 118 - Math.abs(x - px) * .16, 1.57, sig, c); G.flow(4, x, u => [x + Math.sin(u * 6) * 10, 596 - u * 62], .3, (ax, ay) => G.ion(ax, ay, n, c, 11, sig)); G.label(x, 535, lab, x + (x < 300 ? -20 : x > 400 ? 70 : 0), 588, {fs: 13, a: sig}); } }
     if (tx > .05) G.swarm(9, 13, 250, 330, 90, 120, (x, y, i) => G.mol(x, y, 9, '#7af0a0', i, tx));
   }});
-S.push({id: 'villus', sim: 'digestive', lv: 'Tissue', title: 'Small intestine villus: how food is absorbed', zout: null,
+S.push({id: 'villus', src: [['Review of how infections cause diarrhea, 2018', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6007821/'], ['ASPEN guideline on feeding in intensive care, 2022', 'https://pubmed.ncbi.nlm.nih.gov/34784064/'], ['ASPEN advice on refeeding syndrome, 2020', 'https://pubmed.ncbi.nlm.nih.gov/32115791/']], sim: 'digestive', lv: 'Tissue', title: 'Small intestine villus: how food is absorbed', zout: null,
   kw: /small intestine|small bowel|villus|villi|absorb|malabsorp|celiac|celiac|jejun|ileum|duoden|tpn|enteral|feeding|diarrh/i,
   steps: [
     {t: 'Fingers that take in food', d: '<b>What you see:</b> the small bowel with its fingers, the <b>villi</b>. In each run blood vessels and a yellow lymph vessel. A fine <b>brush border</b> covers the surface.<br><b>Why this shape:</b> folds, fingers and brush together make a surface of about 30 square meters.<br><b>Good to know:</b> the lining is replaced every 3 to 5 days. So chemotherapy and starvation hit it quickly.'},
@@ -58,7 +58,7 @@ S.push({id: 'villus', sim: 'digestive', lv: 'Tissue', title: 'Small intestine vi
     if (fat > .3) G.label(520, 90, 'Bile-salt droplets carry fat', 480, 25, {fs: 13, a: fat});
     if (atr > .3) G.label(504, base - 50, 'Flattened villi: far less surface', 500, 250, {fs: 14, col: '#ffb0a0', a: atr});
   }});
-S.push({id: 'portal-htn', sim: 'digestive', lv: 'Organ', title: 'Cutaway: cirrhosis, portal hypertension and varices', zout: null,
+S.push({id: 'portal-htn', src: [['Review of the guidelines on varices, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10047815/'], ['BSG/BASL guideline on ascites, 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7788190/']], sim: 'digestive', lv: 'Organ', title: 'Cutaway: cirrhosis, portal hypertension and varices', zout: null,
   kw: /cirrho|liver|hepat|portal|varice|ascites|encephalopath|lactulose|octreotide|tips|banding|sbp|albumin|jaundice|stellate|fibrosis/i,
   steps: [
     {t: 'A healthy liver', d: '<b>What you see:</b> on the left one of about a million small units of the liver, a <b>lobule</b>. Blood enters at the corners, passes the liver cells and drains into the vein in the middle. On the right the liver, the portal vein and the esophagus.<br><b>Where the blood comes from:</b> three quarters come from the gut through the <b>portal vein</b>. The pressure is low, here 5 mmHg.'},
@@ -74,7 +74,7 @@ S.push({id: 'portal-htn', sim: 'digestive', lv: 'Organ', title: 'Cutaway: cirrho
     if (inj > .05) for (let i = 0; i < 7; i++) { const a = i * .9 + .3, x = cx + Math.cos(a) * 146, y = cy + Math.sin(a) * 146; ctx.save(); ctx.translate(x, y); ctx.rotate(a + 1.2); for (let k = 0; k < 6; k++) { ctx.strokeStyle = G.rgba('#f0c860', inj); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(Math.cos(k) * 18, Math.sin(k) * 7, Math.cos(k * 1.05) * 34, Math.sin(k * 1.05) * 15); ctx.stroke(); } G.dot(0, 0, 8, '#f0d070', 0, inj); G.dot(0, 0, 4, '#5a3a90', 0, inj); ctx.restore(); }
     G.label(cx, cy, 'Central vein', 60, 40, {fs: 13}); G.label(cx + R, cy, 'Portal vein, artery, bile duct', 470, 90, {fs: 13}); if (inj > .2) G.label(cx + Math.cos(.3 + .9) * 146, cy + Math.sin(1.2) * 146, 'Stellate cells lay down scar', 200, 585, {fs: 13, a: inj});
     // the whole liver
-    G.art('liver', 640, 235, 250, {tint: [['#c89a58', .35 * cir]], sx: 1 - .1 * cir}); if (cir > .05) { ctx.save(); ctx.globalAlpha *= cir; for (let i = 0; i < 70; i++) { const a = hash(i) * G.TAU, q = Math.sqrt(hash(i + 5)), x = 628 + Math.cos(a) * 88 * q, y = 222 + Math.sin(a) * 56 * q, r = 5 + hash(i + 8) * 7, g = ctx.createRadialGradient(x - r * .4, y - r * .5, .5, x, y, r); g.addColorStop(0, '#e8b070'); g.addColorStop(1, '#8a4a28'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, G.TAU); ctx.fill(); ctx.strokeStyle = 'rgba(240,226,200,.6)'; ctx.lineWidth = 1.2; ctx.stroke(); } ctx.restore(); }
+    G.art('liver', 640, 235, 250, {tint: [['#c89a58', .35 * cir]], sx: 1 - .1 * cir}); G.livernod(640, 235, 250, cir, {sx: 1 - .1 * cir});
     G.pipe([[570, 470], [600, 400], [640, 320]], 13 + 6 * cir * (1 - dec * .4), '#6a78c8', '#2a3478'); G.flow(6, 14, u => G.along([[570, 470], [600, 400], [640, 320]], u), .2 * (1 - res * .7), (x, y, i) => G.rbc(x, y, 8, i, '#8a2048')); G.label(598, 405, res > .4 ? 'Portal vein: high pressure' : 'Portal vein', 520, 500, {fs: 13}); G.label(640, 210, cir > .3 ? 'Lumpy, scarred liver' : 'Smooth liver', 660, 100, {fs: 13});
     // esophagus with veins under its lining
     const ox = 890, vs = comp * (1 - dec * .8); G.duct([[ox, 30], [ox, 455]], 34, {wall: '#dc9a90', lum: '#4a1c24', wt: 26}); for (const s of [-1, 1]) for (let k = 0; k < 2; k++) { const P = []; for (let i = 0; i <= 16; i++) P.push([ox + s * (33 - k * 8 * vs) + Math.sin(i * 1.4 + k * 2) * (3 + 6 * vs), 60 + i * 23.5]); G.pipe(P, 3 + vs * (8 - k * 2), '#7a80d0', '#343c88'); }
@@ -83,7 +83,7 @@ S.push({id: 'portal-htn', sim: 'digestive', lv: 'Organ', title: 'Cutaway: cirrho
     const hvpg = Math.round(5 + inj * 3 + cir * 9 + comp * 5 - dec * 8 * cir);
     G.readout(640, 505, 345, [['Portal pressure gradient ' + hvpg + ' mmHg', hvpg >= 12 ? '#ff6060' : hvpg >= 10 ? '#ffb03a' : '#5fe08a'], [comp > .3 ? 'Belly fluid · ammonia ↑ · albumin ↓' : cir > .3 ? 'Side channels opening' : 'Normal']], 16);
   }});
-S.push({id: 'pancreatitis', sim: 'digestive', lv: 'Cell', title: 'Acute pancreatitis: the gland digests itself', zout: null,
+S.push({id: 'pancreatitis', src: [['American guideline on acute pancreatitis, 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13221274/']], sim: 'digestive', lv: 'Cell', title: 'Acute pancreatitis: the gland digests itself', zout: null,
   kw: /pancrea|lipase|amylase|gallstone|trypsin|necrotiz|necrotis|alcohol/i,
   steps: [
     {t: 'A cell full of enzymes', d: '<b>What you see:</b> a group of cells around a small duct. The yellow grains hold digestive enzymes. Lipase in the blood is 40.<br><b>Why it does not digest itself:</b> the enzymes are locked. They are switched on only in the small bowel.<br><b>Good to know:</b> the pancreas makes over a liter of this juice a day.'},

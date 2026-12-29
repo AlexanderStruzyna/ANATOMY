@@ -1,29 +1,29 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=674';
-import * as LES from './lesion3d.js?v=674';
-import * as __C from './core.js?v=674'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=700';
-import {RX, DX} from './explain.js?v=674';
-import {SCEN, GROUPS} from './scen.js?v=699';
-import {PT} from './patients.js?v=676';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=752';
+import * as LES from './lesion3d.js?v=752';
+import * as __C from './core.js?v=752'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=752';
+import {RX, DX} from './explain.js?v=752';
+import {SCEN, GROUPS} from './scen.js?v=752';
+import {PT} from './patients.js?v=752';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm, PT[id]]) : ''; };
-import * as EX from './extras.js?v=674';
-import * as DV2 from './devices2.js?v=674';
-import {addOutline, outlineFrame} from './devoutline.js?v=674';
-import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=703';
-import * as FLOW from './flow.js?v=674';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=674';
-import {IMG} from './images.js?v=674';
-import {STUDY} from './study.js?v=676';
-import * as L3 from './leads3d.js?v=700';
-import {PEARL, together} from './pearls.js?v=676';
-import {LEADDIR, leadOf} from './rhythm.js?v=700';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=676';
-import * as CL from './clot.js?v=674';
-import * as HS from './sounds.js?v=674';
-import * as DRP from './drips.js?v=674';
+import * as EX from './extras.js?v=752';
+import * as DV2 from './devices2.js?v=752';
+import {addOutline, outlineFrame} from './devoutline.js?v=752';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=752';
+import * as FLOW from './flow.js?v=752';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=752';
+import {IMG} from './images.js?v=752';
+import {STUDY} from './study.js?v=752';
+import * as L3 from './leads3d.js?v=752';
+import {PEARL, together} from './pearls.js?v=752';
+import {LEADDIR, leadOf} from './rhythm.js?v=752';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=752';
+import * as CL from './clot.js?v=752';
+import * as HS from './sounds.js?v=752';
+import * as DRP from './drips.js?v=752';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -93,7 +93,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=674').then(m => m.on('error', showErr));
+import('./core.js?v=752').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -139,7 +139,8 @@ import('./core.js?v=674').then(m => m.on('error', showErr));
     // frame-time average: below ~45 fps, draw the 3D heart on every other frame and keep the monitor on every frame
     ft = ft * 0.92 + Math.min(0.2, raw) * 0.08;     // (switching back and forth every few frames looks like stutter, so it changes over slowly)
     if (now > half.until) { const h = half.on ? ft > 0.0185 : ft > 0.03; if (h !== half.on) { half.on = h; half.until = now + 5000; } }
-    if (half.on && (++fc & 1)) skipNextRender();
+    // where real3d.js draws, it keeps the pace by drawing a little softer instead, and every picture shows the beating heart
+    if (half.on && !(now - (get().renderer.__r3dPace || -1e9) < 1000) && (++fc & 1)) skipNextRender();
     if (playing) { eng.step(dt * speed); U.uT.value = eng.t; }
     frame(playing ? dt * speed : 0, dt);
     mt += dt; if (mt > 0.5) { mt = 0; mon.measure(); }
@@ -160,14 +161,14 @@ function flowKind(v) { const o = eng.mods || {}, A = S.aortic || {};
 function flowStep(sdt, m) { if (!FLOW.isOn()) return; const v = lastState?.vis || {}, vt = eng.vit || {}, sv = vt.co && eng.hr ? vt.co * 1000 / eng.hr : 70;
   FLOW.update(sdt, m, Object.assign({eng, stroke:Math.max(0.3, Math.min(1.3, sv / 70)), still:['vf', 'asys', 'pea'].includes(eng.rhythm)}, flowKind(v))); }
 // smooth transitions of the visible disease state
-const T = {inf:[0,0,0,0], kin:[1,1,1,1], dil:[0,0,0,0], eff:0, col:0, rvd:0, sept:0, qa:0, qv:0, swing:0, pe:0};
+const T = {inf:[0,0,0,0], kin:[1,1,1,1], dil:[0,0,0,0], eff:0, effb:0, col:0, rvd:0, sept:0, qa:0, qv:0, swing:0, pe:0};
 let target = JSON.parse(JSON.stringify(T));
 function frame(sdt, dt) {
   const k = Math.min(1, dt * 2.2);
   const lerp = (a, b) => a + (b - a) * k;
   for (const key of Object.keys(T)) T[key] = Array.isArray(T[key]) ? T[key].map((v, i) => lerp(v, target[key][i])) : lerp(T[key], target[key]);
   U.uInf.value.set(...T.inf); U.uKin.value.set(...T.kin); U.uDil.value.set(...T.dil);
-  U.uEff.value = T.eff; U.uCol.value = T.col; U.uRVd.value = T.rvd; U.uSept.value = T.sept; U.uQA.value = T.qa; U.uQV.value = T.qv;
+  U.uEff.value = T.eff; U.uEffB.value = T.effb; U.uCol.value = T.col; U.uRVd.value = T.rvd; U.uSept.value = T.sept; U.uQA.value = T.qa; U.uQV.value = T.qv;
   const tv = window.__ekg?.time ?? eng.t;   // the EKG section can hold the heart at one moment of a frozen strip
   const m = (L3.isOn() && L3.mechNow()) || eng.mech(tv); m.sys = m.open > 0;
   U.uA.value = m.A; U.uV.value = m.V; U.uVt.value.set(m.V, m.Vt[0], m.Vt[1], m.Vt[2]); U.uVr.value = m.Vt[3];
@@ -354,7 +355,7 @@ function snap(k, W, H, parts) {
   if (!snapRT || snapRT.width !== W || snapRT.height !== H) { snapRT && snapRT.dispose(); snapRT = new THREE.WebGLRenderTarget(W, H, {samples:4, depthBuffer:true, stencilBuffer:true});
     renderer.setRenderTarget(snapRT); renderer.setRenderTarget(null); snapRT.texture.colorSpace = THREE.SRGBColorSpace; snapRT.isXRRenderTarget = true; }
   try {
-    U.uInf.value.set(...target.inf); U.uKin.value.set(...target.kin); U.uDil.value.set(...target.dil); for (const [u, t] of [['uEff', 'eff'], ['uCol', 'col'], ['uRVd', 'rvd'], ['uSept', 'sept']]) U[u].value = target[t];
+    U.uInf.value.set(...target.inf); U.uKin.value.set(...target.kin); U.uDil.value.set(...target.dil); for (const [u, t] of [['uEff', 'eff'], ['uEffB', 'effb'], ['uCol', 'col'], ['uRVd', 'rvd'], ['uSept', 'sept']]) U[u].value = target[t];
     if (focusSpr) focusSpr.visible = false; S.see = false; let c = new THREE.Vector3(0, 0.9, 0), dir, tall = 13.5;
     if (cd) { const d = -cd.n.dot(cd.p); setCut(true, cd.n, d, cd.label); defectFrame(); dir = cd.cam ? cd.cam.clone() : cd.n.clone().negate(); if (k === 'axial') dir.set(0, -1, 0.02); c = cd.p.clone(); tall = {sax:9.6, aov:5.6, valve:10.5, axial:12, '4ch':12.6, lax:13.4, open:13}[k] || 12; }
     else { setCut(false); dir = new THREE.Vector3(...(VIEWS[k] || VIEWS.front).dir); tall = 15; }
@@ -473,7 +474,7 @@ function applyState(st, first, keepRhythm) {
   eng.dev = {iabp:st.dev.includes('iabp'), impella:st.dev.includes('impella')};
   const v = st.vis, ter = o => [0, o?.lad ?? 0, o?.lcx ?? 0, o?.rca ?? 0];
   target.inf = ter(v.inf); target.kin = [1, v.kin?.lad ?? 1, v.kin?.lcx ?? 1, v.kin?.rca ?? 1]; target.dil = v.dil || [0, 0, 0, 0];
-  target.eff = v.eff || 0; target.col = v.col || 0; target.rvd = v.rvd || 0; target.sept = v.sept || 0; target.qa = v.qa || 0; target.qv = v.qv || 0; target.swing = v.swing || 0;
+  target.eff = v.eff || 0; if (v.eff) target.effb = v.blood ? 1 : 0; target.col = v.col || 0; target.rvd = v.rvd || 0; target.sept = v.sept || 0; target.qa = v.qa || 0; target.qv = v.qv || 0; target.swing = v.swing || 0;
   S.aortic.stenosis = v.sten || 0; S.aortic.regurg = v.areg || 0; S.aortic.last = -1; U.uMSt.value = v.mst || 0; U.uMVP.value = v.mvp || 0; U.uMVR.value = st.dev.includes('mvr') ? 1 : 0; const avx = S.meshes.find(m => m.userData.cat === 'avx'); if (avx) avx.material.color.setHex(v.sten ? 0xb9ad98 : 0xeadcc4);
   // effusion: show the pericardium filled with straw-coloured fluid
   const peri = S.meshes.find(m => m.userData.cat === 'peri'); if (peri) { peri.userData.forceShow = (v.eff || 0) > 0.1; peri.material.color.setHex(v.eff > 0.1 ? 0xe8cf86 : 0xe9d9b0); }
@@ -1222,9 +1223,17 @@ let GLOW = null, selDev = null; const wallSub = new Map();
 function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; selDev = null; if (x) GLOW.show(x, o); else GLOW.clear(); }
 function chamberGeo(g, ch) {   // just one chamber of the wall mesh (faces whose chamber tag matches), sharing the wall's buffers
   const key = g.uuid + ch; if (wallSub.has(key)) return wallSub.get(key);
-  const aw = g.attributes.aw, ix = g.index ? g.index.array : null, n = ix ? ix.length : g.attributes.position.count, out = [];
-  for (let i = 0; i < n; i += 3) { const a = ix ? ix[i] : i; if (Math.round(aw.getX(a) * 255) === ch) out.push(a, ix ? ix[i + 1] : i + 1, ix ? ix[i + 2] : i + 2); }
-  const s = new THREE.BufferGeometry(); for (const k in g.attributes) s.setAttribute(k, g.attributes[k]); s.setIndex(out);
+  // the tags are ragged where two chambers meet, so the border is smoothed first and then cut straight through the triangles it crosses
+  const aw = g.attributes.aw, n = g.attributes.position.count, ix = g.index ? g.index.array : Uint32Array.from({length:n}, (_, i) => i), out = [], more = [], cut = new Map(), m = new Float32Array(n), sum = new Float32Array(n), deg = new Uint16Array(n);
+  for (let i = 0; i < n; i++) m[i] = Math.round(aw.getX(i) * 255) === ch ? 1 : 0; for (const a of ix) deg[a] += 2;
+  for (let k = 0; k < 16; k++) { sum.fill(0); for (let i = 0; i < ix.length; i += 3) { const a = ix[i], b = ix[i + 1], c = ix[i + 2]; sum[a] += m[b] + m[c]; sum[b] += m[a] + m[c]; sum[c] += m[a] + m[b]; } for (let i = 0; i < n; i++) if (deg[i]) m[i] += 0.7 * (sum[i] / deg[i] - m[i]); }
+  const mid = (a, b) => { if (a > b) [a, b] = [b, a]; const q = a * n + b; let i = cut.get(q); if (i == null) { i = n + more.length; more.push([a, b, (0.5 - m[a]) / (m[b] - m[a])]); cut.set(q, i); } return i; };
+  for (let i = 0; i < ix.length; i += 3) { const v = [ix[i], ix[i + 1], ix[i + 2]], on = v.map(a => m[a] > 0.5), k = on[0] + on[1] + on[2]; if (k === 3) { out.push(...v); continue; } if (!k) continue;
+    const j = k === 1 ? on.indexOf(true) : on.indexOf(false), a = v[j], b = v[(j + 1) % 3], c = v[(j + 2) % 3], ab = mid(a, b), ac = mid(a, c); if (k === 1) out.push(a, ab, ac); else out.push(ab, b, c, ab, c, ac); }
+  const s = new THREE.BufferGeometry();
+  for (const k in g.attributes) { const at = g.attributes[k], z = at.itemSize, A = at.array, B = new A.constructor((n + more.length) * z); if (at.isInterleavedBufferAttribute || A.length !== n * z) { s.setAttribute(k, at); continue; } B.set(A);
+    more.forEach(([a, b, t], i) => { for (let q = 0; q < z; q++) B[(n + i) * z + q] = k === 'aw' ? A[a * z + q] : A[a * z + q] + (A[b * z + q] - A[a * z + q]) * t; }); s.setAttribute(k, new THREE.BufferAttribute(B, z, at.normalized)); }
+  s.setIndex(out);
   s.boundingSphere = g.boundingSphere; wallSub.set(key, s); return s;
 }
 function doPick(x, y) {

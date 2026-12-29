@@ -76,7 +76,7 @@ idaru17 | RE-VERSE AD, N Engl J Med 2017 | https://pubmed.ncbi.nlm.nih.gov/28693
 annexa24 | ANNEXA-I, N Engl J Med 2024 | https://pubmed.ncbi.nlm.nih.gov/38749032/
 cereb19 | Bleeds in the cerebellum, JAMA 2019 | https://pubmed.ncbi.nlm.nih.gov/31593272/
 enrich24 | ENRICH, N Engl J Med 2024 | https://pubmed.ncbi.nlm.nih.gov/38598795/
-sbp160 | Review of blood pressure before closure, 2024 | https://pubmed.ncbi.nlm.nih.gov/39395550/
+sbpclose24 | Review of blood pressure before closure, 2024 | https://pubmed.ncbi.nlm.nih.gov/39395550/
 sahicm24 | Review for intensive care, Intensive Care Med 2024 | https://pmc.ncbi.nlm.nih.gov/articles/PMC11078858/
 isat05 | ISAT, Lancet 2005 | https://pubmed.ncbi.nlm.nih.gov/16139655/
 isatre07 | ISAT, second treatments, Stroke 2007 | https://pubmed.ncbi.nlm.nih.gov/17395870/
@@ -101,3 +101,85 @@ pfo84 | 965 hearts, Mayo Clin Proc 1984 | https://pubmed.ncbi.nlm.nih.gov/669442
 mening04 | 696 adults, NEJM 2004 | https://pubmed.ncbi.nlm.nih.gov/15509818/
 clus09 | Oxygen trial, JAMA 2009 | https://pubmed.ncbi.nlm.nih.gov/19996400/
 patch16 | PATCH, Lancet 2016 | https://pubmed.ncbi.nlm.nih.gov/27178479/
+
+// the ventilator
+vent26 | Ventilation guideline 2026 (28 medical societies of Germany, Austria and Switzerland) | https://pmc.ncbi.nlm.nih.gov/articles/PMC12885501/
+vent18 | Review of the ventilator, 2018 | https://pmc.ncbi.nlm.nih.gov/articles/PMC6284234/
+sbt24 | US guideline on breathing trials, AARC 2024 | https://pubmed.ncbi.nlm.nih.gov/38443142/
+wean17 | US guideline on coming off the ventilator, ATS and CHEST 2017 | https://pubmed.ncbi.nlm.nih.gov/27762595/
+niv17 | US guideline on coming off the ventilator, CHEST and ATS 2017 | https://pubmed.ncbi.nlm.nih.gov/27818331/
+vap22 | US guideline against pneumonia, SHEA 2022 | https://pmc.ncbi.nlm.nih.gov/articles/PMC10903147/
+padis18 | US guideline on pain, sedation and delirium, 2018 | https://pubmed.ncbi.nlm.nih.gov/30113379/
+wake08 | Awakening and Breathing trial, Lancet 2008 (336 patients) | https://pubmed.ncbi.nlm.nih.gov/18191684/
+rsbi91 | NEJM 1991 | https://pubmed.ncbi.nlm.nih.gov/2023603/
+wean95 | NEJM 1995 (four ways of coming off) | https://pubmed.ncbi.nlm.nih.gov/7823995/
+sbt19 | Breathing trials compared, JAMA 2019 (1,153 patients) | https://pubmed.ncbi.nlm.nih.gov/31184740/
+nivhf19 | JAMA 2019 (641 patients) | https://pubmed.ncbi.nlm.nih.gov/31577036/
+diaph08 | Muscle samples, NEJM 2008 | https://pubmed.ncbi.nlm.nih.gov/18367735/
+ukrox25 | UK-ROX, JAMA 2025 (16,500 patients) | https://pubmed.ncbi.nlm.nih.gov/40501321/
+async06 | Intensive Care Medicine 2006 (62 patients) | https://pubmed.ncbi.nlm.nih.gov/16896854/
+pcvc15 | Cochrane review 2015 | https://pubmed.ncbi.nlm.nih.gov/25586462/
+arma00 | ARDS Network, NEJM 2000 (861 patients) | https://pubmed.ncbi.nlm.nih.gov/10793162/
+improve13 | IMPROVE, NEJM 2013 (400 patients) | https://pubmed.ncbi.nlm.nih.gov/23902482/
+prevent18 | PReVENT, JAMA 2018 (961 patients) | https://pubmed.ncbi.nlm.nih.gov/30357256/
+relax20 | RELAx, JAMA 2020 (980 patients) | https://pubmed.ncbi.nlm.nih.gov/33295981/
+drive15 | Driving pressure, NEJM 2015 (3,562 patients) | https://pubmed.ncbi.nlm.nih.gov/25693014/
+exhale24 | Review of trapped air, 2024 | https://pmc.ncbi.nlm.nih.gov/articles/PMC11141232/
+cuff84 | BMJ 1984, camera pictures of the windpipe | https://pmc.ncbi.nlm.nih.gov/articles/PMC1442489/
+cuff96 | Study of 83 patients, 1996 | https://pubmed.ncbi.nlm.nih.gov/8680665/
+depth10 | BMJ 2010 (160 patients) | https://pmc.ncbi.nlm.nih.gov/articles/PMC2977961/
+revise24 | REVISE, NEJM 2024 (4,821 patients) | https://pubmed.ncbi.nlm.nih.gov/38875111/
+winters67 | Winters formula, Annals of Internal Medicine 1967 | https://pubmed.ncbi.nlm.nih.gov/6016545/
+acid22 | StatPearls, acid and base in the body, 2022 | https://pubmed.ncbi.nlm.nih.gov/29939584/
+berlin12 | Berlin definition of ARDS, JAMA 2012 (4,457 patients) | https://pubmed.ncbi.nlm.nih.gov/22797452/
+ardsdef24 | Global definition of ARDS, 2024 | https://pubmed.ncbi.nlm.nih.gov/37487152/
+ats24 | American Thoracic Society guideline on ARDS, 2024 | https://pubmed.ncbi.nlm.nih.gov/38032683/
+esicm23 | European guideline on ARDS, 2023 | https://pubmed.ncbi.nlm.nih.gov/37326646/
+lungsafe16 | LUNG SAFE, JAMA 2016 (459 intensive care units) | https://pubmed.ncbi.nlm.nih.gov/26903337/
+death05 | Causes of death in ARDS, Chest 2005 | https://pubmed.ncbi.nlm.nih.gov/16100134/
+baby05 | The baby lung, 2005 | https://pubmed.ncbi.nlm.nih.gov/15812622/
+peep10 | Three studies on PEEP together, JAMA 2010 | https://pubmed.ncbi.nlm.nih.gov/20197533/
+art17 | ART, JAMA 2017 (1,010 patients) | https://pubmed.ncbi.nlm.nih.gov/28973363/
+loco20 | LOCO2, NEJM 2020 (205 patients) | https://pubmed.ncbi.nlm.nih.gov/32160661/
+proseva13 | PROSEVA, NEJM 2013 (466 patients) | https://pubmed.ncbi.nlm.nih.gov/23688302/
+pronegas14 | PROSEVA, second analysis, 2014 | https://pubmed.ncbi.nlm.nih.gov/24528322/
+acurasys10 | ACURASYS, NEJM 2010 (340 patients) | https://pubmed.ncbi.nlm.nih.gov/20843245/
+rose19 | ROSE, NEJM 2019 (1,006 patients) | https://pubmed.ncbi.nlm.nih.gov/31112383/
+dexa20 | DEXA-ARDS, Lancet Respiratory Medicine 2020 | https://pubmed.ncbi.nlm.nih.gov/32043986/
+steroid06 | Steroid in late ARDS, NEJM 2006 | https://pubmed.ncbi.nlm.nih.gov/16625008/
+factt06 | FACTT, NEJM 2006 (1,000 patients) | https://pubmed.ncbi.nlm.nih.gov/16714767/
+eolia18 | EOLIA, NEJM 2018 (249 patients) | https://pubmed.ncbi.nlm.nih.gov/29791822/
+no16 | Cochrane review on nitric oxide, 2016 | https://pubmed.ncbi.nlm.nih.gov/27347773/
+hfov13 | OSCILLATE, NEJM 2013 (548 patients) | https://pubmed.ncbi.nlm.nih.gov/23339639/
+ardsfive11 | Five years after ARDS, NEJM 2011 | https://pubmed.ncbi.nlm.nih.gov/21470008/
+ssc21 | Surviving Sepsis Campaign 2021 | https://pubmed.ncbi.nlm.nih.gov/34605781/
+asthvent15 | Review on the ventilator in severe asthma, Chest 2015 | https://pubmed.ncbi.nlm.nih.gov/26033128/
+asth24 | Review on the ventilator in asthma, 2024 | https://pmc.ncbi.nlm.nih.gov/articles/PMC10856115/
+asth25 | Review on severe asthma and COPD attacks, CHEST Critical Care 2025 | https://pmc.ncbi.nlm.nih.gov/articles/PMC12054689/
+gina26 | GINA 2026, the world guideline on asthma | https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf
+tuxen87 | Study of 9 ventilated patients, 1987 | https://pubmed.ncbi.nlm.nih.gov/3662241/
+tuxpeep89 | Study of PEEP in 6 patients, 1989 | https://pubmed.ncbi.nlm.nih.gov/2665589/
+tuxen92 | Study of 88 stays in intensive care, 1992 | https://pubmed.ncbi.nlm.nih.gov/1519836/
+hidden96 | Critical Care Medicine 1996 (4 patients) | https://pubmed.ncbi.nlm.nih.gov/8625647/
+slow04 | Critical Care Medicine 2004 (12 patients) | https://pubmed.ncbi.nlm.nih.gov/15241099/
+weak96 | Study of 107 asthma attacks, 1996 | https://pubmed.ncbi.nlm.nih.gov/8630621/
+weak09 | Intensive Care Medicine 2009 (170 patients) | https://pubmed.ncbi.nlm.nih.gov/18807012/
+asthket26 | Ketamine study, 2026 (38 patients) | https://pubmed.ncbi.nlm.nih.gov/41511832/
+asthvol25 | Study of anesthetic gases, 2025 (62 patients) | https://pubmed.ncbi.nlm.nih.gov/40737011/
+heliox18 | Respiratory Care 2018 (13 patients) | https://pubmed.ncbi.nlm.nih.gov/29279363/
+asthecmo23 | CHEST 2023 (13,714 patients) | https://pubmed.ncbi.nlm.nih.gov/36191634/
+hosp16 | 97 US hospitals, 2016 (13,930 patients) | https://pubmed.ncbi.nlm.nih.gov/27070493/
+after92 | Six years after the ventilator, 1992 (145 patients) | https://pubmed.ncbi.nlm.nih.gov/1626819/
+ics00 | NEJM 2000 (30,569 people with asthma) | https://pubmed.ncbi.nlm.nih.gov/10922423/
+austin10 | BMJ 2010 (405 patients) | https://pubmed.ncbi.nlm.nih.gov/20959284/
+copdniv17 | Cochrane review 2017 (17 studies) | https://pubmed.ncbi.nlm.nih.gov/28702957/
+caos07 | CAOS, BMJ 2007 (832 patients) | https://pubmed.ncbi.nlm.nih.gov/17975254/
+alkal09 | Study of 84 patients with COPD, 2009 | https://pubmed.ncbi.nlm.nih.gov/19938966/
+waterfall93 | Study of 9 patients with COPD, 1993 | https://pubmed.ncbi.nlm.nih.gov/8420430/
+tryout05 | Critical Care Medicine 2005 (8 patients) | https://pmc.ncbi.nlm.nih.gov/articles/PMC2287196/
+missed09 | Critical Care Medicine 2009 (60 patients) | https://pubmed.ncbi.nlm.nih.gov/19886000/
+reduce13 | REDUCE, JAMA 2013 (314 patients) | https://pubmed.ncbi.nlm.nih.gov/23695200/
+crash11 | CRASH-2, when the dose was given, Lancet 2011 | https://pubmed.ncbi.nlm.nih.gov/21439633/
+carbon00 | Carbon monoxide on pure oxygen, Chest 2000 | https://pubmed.ncbi.nlm.nih.gov/10713010/
+hyperkca24 | Calcium in high potassium, Crit Care Med 2024 | https://pubmed.ncbi.nlm.nih.gov/39046789/
+dka24 | Consensus on diabetic emergencies, Diabetes Care 2024 | https://pubmed.ncbi.nlm.nih.gov/39052901/

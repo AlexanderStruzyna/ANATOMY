@@ -3,7 +3,7 @@
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const SIM = 'blood';
 
-S.push({id: 'iron', sim: SIM, lv: 'Organ', title: 'Iron: absorbed, carried, stored, and why the cells get small', zin: 'marrow',
+S.push({id: 'iron', src: [['Review of hepcidin and iron, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9943683/'], ['Trial of iron every other day, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9892593/']], sim: SIM, lv: 'Organ', title: 'Iron: absorbed, carried, stored, and why the cells get small', zin: 'marrow',
   kw: /iron|ferritin|transferrin|tsat|tibc|microcyt|mcv|hepcidin|anemia of chronic|anemia of chronic|chronic disease|ferrous|iv iron|blood loss|menorrhag/i,
   steps: [
     {t: 'How iron gets in', d: '<b>What you see:</b> cells of the small bowel on the left, next to a blood vessel. Orange iron enters the cells and leaves through a gate called <b>ferroportin</b>. On the right red cells of normal size and color.<br><b>Why the gate matters:</b> the body cannot get rid of extra iron. So it controls only the entrance, and just 1 to 2 mg a day get in.<br><b>At the bedside:</b> this happens in the first part of the bowel, the duodenum. After a gastric bypass or with celiac disease iron does not get in.'},
@@ -40,7 +40,7 @@ S.push({id: 'iron', sim: SIM, lv: 'Organ', title: 'Iron: absorbed, carried, stor
     G.readout(560, 510, 420, [['Ferritin ' + fv + '   TSAT ' + Math.round(tsat * 100) + '%   MCV ' + mcv, fv < 30 ? '#ff6060' : mcv < 80 ? '#ffb03a' : '#5fe08a'], ['TIBC ' + (lowFe > .3 ? 'high' : inf > .3 ? 'low' : 'normal') + '   Hepcidin ' + (inf > .3 ? 'high' : lowFe > .3 ? 'low' : 'normal'), '#9fb3c2']], 14);
   }});
 
-S.push({id: 'mtp', sim: SIM, lv: 'Organ', title: 'Massive transfusion and the lethal triad', zin: 'cascade',
+S.push({id: 'mtp', src: [['European guideline on major bleeding, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9977110/'], ['Tranexamic acid: every 15 minutes count, 2018', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5773762/'], ['AABB guideline on red cell transfusion, 2023', 'https://pubmed.ncbi.nlm.nih.gov/37824153/']], sim: SIM, lv: 'Organ', title: 'Massive transfusion and the lethal triad', zin: 'cascade',
   kw: /massive transfusion|mtp|trauma|hemorrhagic shock|hemorrhagic shock|lethal triad|hypotherm|acidosis|coagulopath|1:1:1|cryo|fibrinogen|citrate|ionized calcium|ionized calcium|txa|tranexamic|whole blood|rotem|teg/i,
   steps: [
     {t: 'Bleeding out', d: '<b>What you see:</b> a torn vessel. A net of fibrin still holds, and fibrinogen, calcium, temperature and pH are normal.<br><b>Why hemoglobin misleads:</b> at first red cells and plasma are lost in equal parts, so the hemoglobin stays the same even after 2 liters.<br><b>At the bedside:</b> look at the patient: pale, cold, sweating, fast pulse. <b>Heart rate divided by systolic pressure</b> above about 0.9 means serious bleeding. A high lactate confirms it.'},
@@ -73,7 +73,7 @@ S.push({id: 'mtp', sim: SIM, lv: 'Organ', title: 'Massive transfusion and the le
     G.readout(20, 262, 230, [['Fibrinogen ' + fib + ' mg/dL', fib < 150 ? '#ff6060' : '#5fe08a'], ['Ionized calcium ' + ica, ica < 1.1 ? '#ffb03a' : '#5fe08a'], [(temp * 1.8 + 32).toFixed(1) + ' °F, pH ' + ph, temp < 35 || ph < 7.25 ? '#ff6060' : '#5fe08a']], 14);
   }});
 
-S.push({id: 'myeloma', sim: SIM, lv: 'Tissue', title: 'Myeloma: one plasma cell clone and its CRAB damage', zin: 'marrow',
+S.push({id: 'myeloma', src: [['Review of multiple myeloma, 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11404783/']], sim: SIM, lv: 'Tissue', title: 'Myeloma: one plasma cell clone and its CRAB damage', zin: 'marrow',
   kw: /myeloma|plasma cell|paraprotein|m.?protein|m.?spike|electrophoresis|spep|free light chain|bence.?jones|rouleaux|crab|lytic|hypercalc|mgus|amyloid/i,
   steps: [
     {t: 'Many plasma cells, many antibodies', d: '<b>What you see:</b> left, normal marrow with a few <b>plasma cells</b>. Right, a protein test with a broad, flat hump at the end.<br><b>Why the hump is broad:</b> thousands of different plasma cells each make their own antibody.<br><b>Good to know:</b> calcium, creatinine and hemoglobin are normal here. Remember this picture for the next step.'},

@@ -1,37 +1,38 @@
 // Page wiring for the kidney simulator: levels, views and tools, tap-anything info cards (movable, resizable),
 // cases, the live lab strip and monitor, the labs and gas calculators, and the tabs. Treat, Dialysis and Exam review
 // live in their own modules.
-import * as C from './core.js?v=741';
+import {names} from '../names.js?v=1';
+import * as C from './core.js?v=752';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {buildNephron, setNephState, N} from './nephron.js?v=741';
-import {buildLobule, L as LOB} from './lobule.js?v=741';
-import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=741';
+import {buildNephron, setNephState, N} from './nephron.js?v=752';
+import {buildLobule, L as LOB} from './lobule.js?v=752';
+import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=752';
 const travelIdx = () => TRV.idx || 0;
 // which cell close-up and which travel stop belong to each nephron info key
 const CELL_OF = {n_pct:'pct', n_pst:'pct', n_tdl:'tdl', n_tal_thin:'atl', n_tal:'tal', n_md:'md', n_dct:'dct', n_cnt:'pc', n_cd:'pc', n_glom:'glom', n_bc:'glom', n_crescent:'glom', n_aff:'jga', n_eff:'jga', n_jg:'jga', n_mes:'jga', l_glom:'glom', l_aff:'jga', l_cd:'pc', l_bell:'imcd', l_jux_tal:'tal', l_sup_tal:'tal', l_jux_pct:'pct', l_sup_pct:'pct', l_jux_dct:'dct', l_sup_dct:'dct', l_jux_thin:'tdl', l_sup_thin:'tdl', l_jux_pst:'pct', l_sup_pst:'pct'};
 const STOP_OF = {n_art:'art', n_aff:'aff', n_jg:'aff', n_glom:'glom', n_bc:'glom', n_pct:'pct', n_pst:'pst', n_tdl:'tdl_o', n_tal_thin:'tal_thin', n_tal:'tal_m', n_md:'md', n_mes:'md', n_dct:'dct', n_cnt:'cnt', n_cd:'ccd'};
-import {openCell, CELLS} from './cell.js?v=741';
-import {buildPins, KP} from './kpins.js?v=741';
-import {P, reset, step, drawMonitor, ECG, NORMAL, derive} from './phys.js?v=741';
-import {CASES, GROUPS, caseById} from './cases.js?v=741';
-import {INFO, infoKey, cellSVG} from './info.js?v=741';
-import {IMG, imgFig} from './images.js?v=741';
-import {initRail} from './rail.js?v=741';
-import {LABINFO} from './labinfo.js?v=741';
-import {initTreat} from './treat.js?v=741';
-import {initQuiz} from './quiz.js?v=741';
-import {initDial} from './dial.js?v=741';
-import {openDemo, DEMOS} from './devdemo.js?v=741';
-import {openCut, hasCut} from './cutaway.js?v=728';
-import {initDevBest, devBest} from './devbest.js?v=741';
-import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=741';
-import './casesmore.js?v=741';
-import './cases3.js?v=741';
-import './cases4.js?v=741'; import './cases5.js?v=741';
-import './tl1.js?v=741';
-import './tl2.js?v=741';
-import './tl3.js?v=741';
-import './tl4.js?v=741';
+import {openCell, CELLS} from './cell.js?v=752';
+import {buildPins, KP} from './kpins.js?v=752';
+import {P, reset, step, drawMonitor, ECG, NORMAL, derive} from './phys.js?v=752';
+import {CASES, GROUPS, caseById} from './cases.js?v=752';
+import {INFO, infoKey, cellSVG} from './info.js?v=752';
+import {IMG, imgFig} from './images.js?v=752';
+import {initRail} from './rail.js?v=752';
+import {LABINFO} from './labinfo.js?v=752';
+import {initTreat} from './treat.js?v=752';
+import {initQuiz} from './quiz.js?v=752';
+import {initDial} from './dial.js?v=752';
+import {openDemo, DEMOS} from './devdemo.js?v=752';
+import {openCut, hasCut} from './cutaway.js?v=752';
+import {initDevBest, devBest} from './devbest.js?v=752';
+import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=752';
+import './casesmore.js?v=752';
+import './cases3.js?v=752';
+import './cases4.js?v=752'; import './cases5.js?v=752';
+import './tl1.js?v=752';
+import './tl2.js?v=752';
+import './tl3.js?v=752';
+import './tl4.js?v=752';
 const {S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -132,7 +133,7 @@ function key() {
 const LBL = {body:[['kidR', 'Right kidney'], ['kidL', 'Left kidney'], ['ureR', 'Ureter'], ['bladder', 'Bladder'], ['adrL', 'Adrenal'], ['aorta', 'Aorta'], ['ivc', 'IVC'], ['prostate', 'Prostate']],
   kidney:[[[1.6, 0.2, 0.1], 'Cortex'], [[0.8, 2.4, 0.1], 'Pyramid'], [[-1.35, 1.6, 0.1], 'Papilla'], [[-1.6, 2.35, 0.1], 'Major calyx'], [[-2.6, -0.35, 0.1], 'Renal pelvis'], [[-3.8, -4, 0.2], 'Ureter'], [[-4.8, 0.55, 0.4], 'Renal artery'], [[-4.8, 0.15, 1.0], 'Renal vein'], [[2.5, 2.2, 0.1], 'Column'], [[-1.6, -2.45, 0.1], 'Minor calyx']],
   bladder:[[[0, -1.2, -2.35], 'Trigone'], [[-1.25, -0.95, -2.4], 'Ureteric orifice'], [[0, -2.9, 0], 'Transition zone'], [[1.6, -3.6, 0], 'Peripheral zone'], [[0, -1.8, 0], 'Bladder neck'], [[0, -5.2, 0.2], 'External sphincter'], [[0, -3.05, -0.3], 'Verumontanum'], [[2.5, -1.2, -2.8], 'Seminal vesicle']]};
-const lblEls = new Map();
+const lblEls = new Map(), NM = names($('#labels')), BODY = [-28, 0, -4, 28, 172, 22], _nv = new C.THREE.Vector3();      // names left and right of the body, each with a thin line to its part (../names.js)
 C.on('frame', () => {
   const host = $('#labels'); const want = [];
   if (UI.labels) {
@@ -141,13 +142,15 @@ C.on('frame', () => {
     else if (S.level === 'lobule') { const g = C.get(), far = stage.clientWidth < 700 && g.camera.position.distanceTo(g.controls.target) > 24; for (const l of LOB.labels) if (!(far && l.minor)) want.push([l.p, l.txt, l.cls]); }
     else if (LBL[S.level]) for (const [k, n] of LBL[S.level]) { if (Array.isArray(k)) want.push([new C.THREE.Vector3(...k), n, '']); else { const p = S.byK[k]; if (p?.mesh?.visible) want.push([p.geo.boundingBox.getCenter(new C.THREE.Vector3()), n, '']); } }
   }
-  const seen = new Set();
+  document.body.classList.toggle('nmon', !!UI.labels && S.level === 'body');      // a phone needs no color key while every part carries its name
+  const seen = new Set(); NM.begin();
   want.forEach(([p, txt, cls], i) => {
     const id = txt; seen.add(id); let el = lblEls.get(id);
-    if (!el) { el = document.createElement('div'); el.className = 'lbl ' + cls; el.textContent = txt; host.appendChild(el); lblEls.set(id, el); }
-    const [x, y, vis] = C.project(p); el.style.display = vis ? '' : 'none'; el.style.transform = `translate(${x}px,${y}px) translate(-50%,-130%)`;
+    if (!el) { el = document.createElement('div'); el.className = 'lbl ' + cls; el.textContent = txt; el.style.display = 'none'; host.appendChild(el); lblEls.set(id, el); }
+    const [x, y, vis] = C.project(p); if (vis) NM.add(el, x, y, {pri:/les/.test(cls) ? 0.1 : 1 + i * 0.01});
   });
   for (const [id, el] of lblEls) if (!seen.has(id)) { el.remove(); lblEls.delete(id); }
+  NM.end({box:S.level === 'body' ? BODY : null, proj:(x, y, z) => { const q = C.project(_nv.set(x, y, z)); return q[2] ? q : null; }});
 });
 const segMid = {pct:[-0.6, 11.0, 1.3], tdl:[0, -6, 0], tal:[1.5, 4, 0], dct:[0.6, 13.2, -1], cd:[4.1, 8, 0], md:[-1.3, 11.6, -1.2]};
 function posOf(m, k) { return new C.THREE.Vector3(...(segMid[k] || [0, 0, 0])); }
@@ -541,7 +544,7 @@ initSteps({UI, P, derive, popup, focusKey,
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {
-  let RTX = {}; import('./tx.js?v=741').then(m => { RTX = m.TX; }).catch(() => {});
+  let RTX = {}; import('./tx.js?v=752').then(m => { RTX = m.TX; }).catch(() => {});
   const targets = c => (TL[c.id] || []).map(s => Array.isArray(s) ? s[4] : s.go).filter(Boolean).map(String);
   const show = () => document.querySelector('#cshow')?.click();
   const stop = id => { const i = STOPS.findIndex(x => x.id === id); if (i >= 0) { C.setLevel('nephron', true); goStop(i, {open:false}); return true; } return false; };

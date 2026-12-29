@@ -512,7 +512,7 @@ typeb:{who:'64-year-old man, retired Navy machinist, smoker with uncontrolled hy
  hx:'Hypertension on 3 drugs but rarely takes them, 50 pack-years of smoking, abdominal aortic aneurysm 3.8 cm on surveillance, COPD.',
  ex:'Distressed, sweaty, HR 104, BP 198/108 right arm and 192/104 left arm. Both femoral pulses present. Abdomen soft. Normal leg power and sensation (check for spinal cord ischemia). Normal urine output.',
  labs:'D-dimer 4.2 mcg/mL FEU, creatinine 1.3 mg/dL, lactate 1.8 mmol/L (normal: no gut ischemia yet), hemoglobin 13.2 g/dL, troponin normal.',
- img:'CT angiogram: dissection flap beginning just beyond the left subclavian artery and running to the iliac arteries, true lumen compressed but all visceral branches filling. Ascending aorta intact (type B). Treat with IV beta blocker first (heart rate under 60), then vasodilator to SBP 100 to 120.'},
+ img:'CT angiogram: dissection flap beginning just beyond the left subclavian artery and running to the iliac arteries, true lumen compressed but all visceral branches filling. Ascending aorta intact (type B). Treat with IV beta blocker first (heart rate 60 to 80), then vasodilator to SBP 100 to 120.'},
 oversense:{who:'79-year-old woman, retired shop teacher who still builds furniture',
  story:'Fainted twice while using a hand drill in her garage workshop. Felt fine before and after each faint.',
  hx:'Complete heart block, pacemaker dependent with a single-chamber VVI device implanted 9 years ago. Hypertension. Takes lisinopril.',

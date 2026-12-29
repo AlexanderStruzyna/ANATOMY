@@ -4,9 +4,9 @@
 // Tap a layer to read about it. Scenes and text live in cutspecs.js. Opened from the device view and the device list.
 import {makeBody} from '../cutbody.js?v=330';
 import {makeWhy} from '../cutfx.js?v=330';
-import {THREE} from './core.js?v=741';
-import {OrbitControls} from './OrbitControls.js?v=741';
-import {CUT} from './cutspecs.js?v=728';
+import {THREE} from './core.js?v=752';
+import {OrbitControls} from './OrbitControls.js?v=752';
+import {CUT} from './cutspecs.js?v=752';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const rich = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(/ *\/\/ */).map((p, i, a) => a.length > 1 ? `<p>${p}</p>` : p).join('');   // **bold** and // for a new paragraph (tools/cellview/words/cuts.txt)
@@ -59,7 +59,7 @@ function ensure(host) {
   if (R3 && R3.canvas === cv) return R3;
   if (R3) { R3.renderer.dispose(); }
   const renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:false});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true; renderer.setClearColor(0x0b1218);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 3)); renderer.localClippingEnabled = true; renderer.setClearColor(0x0b1218);
   const scene = new THREE.Scene(), pivot = new THREE.Group(), camera = new THREE.PerspectiveCamera(36, 1, 0.1, 400);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x2a3340, 1.05)); const d = new THREE.DirectionalLight(0xffffff, 1.5); d.position.set(6, 14, 12); scene.add(d);
   const d2 = new THREE.DirectionalLight(0xbfd8ff, 0.5); d2.position.set(-10, 4, 6); scene.add(d2);
@@ -305,7 +305,7 @@ export function openCut(k, popup) {
     <div id="cutdots">${spec.steps.map((_, i) => `<i data-i="${i}"></i>`).join('')}</div>
     <div id="cutwhy"></div><div id="cuthow"><h3 id="cutt"></h3><div id="cutx"></div></div><div id="cutinfo" class="small"><span class="small">Tap a layer, vessel or part of the device to read about it.</span></div>
     ${(spec.more || []).map(([h, t]) => `<details class="grp"><summary>${esc(h)}</summary><div class="cutmore">${t.split('\n').map(l => l.startsWith('- ') ? `<li>${esc(l.slice(2))}</li>` : `<p>${esc(l)}</p>`).join('').replace(/(<li>.*?<\/li>)+/gs, m => `<ul>${m}</ul>`)}</div></details>`).join('')}
-    <details class="grp"><summary>Layers it passes through</summary><ol class="cutmore">${(spec.layers || []).map(L => `<li><b>${esc(L.n)}</b>: ${esc(L.t)}</li>`).join('')}</ol></details>`;
+    <details class="grp"><summary>Layers it passes through</summary><ol class="cutmore">${(spec.layers || []).map(L => `<li><b>${esc(L.n)}</b>: ${esc(L.t)}</li>`).join('')}</ol></details>${spec.src ? `<p class="small">Key facts checked against: ${spec.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener" style="color:#8ad0e8">${esc(n)}</a>`).join('; ')}. Follow your hospital’s own protocol.</p>` : ''}`;
   ensure(host); R3.w = 0; applyLook(); buildScene(spec);
   if (AL()) { host.querySelector('.alhost').appendChild(AL().button('btn sm')); }
   st && cancelAnimationFrame(st.raf);

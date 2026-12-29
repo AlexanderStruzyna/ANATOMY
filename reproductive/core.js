@@ -2,6 +2,7 @@
 // organs (repro.bin), draws the small vessels, nerves and ligaments as tubes (lines.js), and builds the pregnant uterus,
 // placenta, cord and fetus for any gestational week. Cases add overlays: masses, cysts, blood, twisted cords,
 // swelling and colour changes.
+import {closer} from '../fitview.js?v=1';
 import {smooth} from '../lump.js?v=1';
 import * as THREE from './three.module.min.js';
 
@@ -9,8 +10,8 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=741';
-import {LINES, NODES} from './lines.js?v=741';
+import {OrbitControls} from './OrbitControls.js?v=752';
+import {LINES, NODES} from './lines.js?v=752';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
@@ -28,7 +29,7 @@ export const LAYERS = [
 ];
 for (const [k, , d] of LAYERS) S.layer[k] = d;
 
-let shadowKey = null, shadowTick = 0;
+let shadowKey = null;
 let renderer, scene, camera, controls, stage, root, raycaster = new THREE.Raycaster(), clock = new THREE.Clock();
 export const get = () => ({renderer, scene, camera, controls, root});
 // cut planes: 0 none, 1 midsagittal (subject's right half removed), 2 coronal (front removed)
@@ -136,7 +137,7 @@ function ownMat(c) { const m = mkMat(c); return m; }   // per-mesh copy (for tin
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true, stencil:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=741').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=752').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -185,7 +186,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=741')).unpackMesh('repro.mpk?v=3', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=752')).unpackMesh('repro.mpk?v=3', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('repro.bin?v=4'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -624,7 +625,7 @@ let fly = null;
 export function flyTo(target, pos, ms = 900) { fly = {t0:performance.now(), ms, a:controls.target.clone(), b:camera.position.clone(), ta:V3(target), pb:V3(pos)}; }
 export function frameBox(min, max, dir = [0, 0, 1], pad = 1.3) {
   const c = V3(min).add(V3(max)).multiplyScalar(0.5); const size = Math.max(3, V3(max).sub(V3(min)).length() * pad);
-  const d = size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.2 / Math.max(0.45, camera.aspect) : 1);
+  const d = closer(size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.2 / Math.max(0.45, camera.aspect) : 1), min, max, dir, pad, camera);
   const dn = V3(dir).normalize(), pos = c.clone().addScaledVector(dn, d);
   if (S.viewShift) {   // an info card covers the right of the view: slide the camera so the target sits left of it
     const right = new THREE.Vector3(0, 1, 0).cross(dn).normalize(), w = 2 * d * Math.tan(camera.fov * Math.PI / 360) * camera.aspect;
@@ -654,7 +655,7 @@ export const VIEWS = {
   scrotum:{n:'Scrotum', t:[0, 72.5, 14], p:[12, 75, 36]},
   belly:{n:'Pregnancy', t:[0, 95, 12], p:[-52, 99, 54], hideRe:/^right (humerus|radius|ulna|scaphoid|lunate|triquetral|pisiform|trapezi|capitate|hamate|.*metacarpal|.*phalanx)/i},
 };
-export function view(k) { const v = VIEWS[k]; if (!v) return; setCut(v.cut || 0); S.viewShift = null; S.viewHide = new Set(v.hide || []); if (v.hideRe) for (const q of S.parts) if (v.hideRe.test(q.n)) S.viewHide.add(q.id); applyLayers();
+export function view(k) { const v = VIEWS[k]; if (!v) return; S.viewK = k; setCut(v.cut || 0); S.viewShift = null; S.viewHide = new Set(v.hide || []); if (v.hideRe) for (const q of S.parts) if (v.hideRe.test(q.n)) S.viewHide.add(q.id); applyLayers();
   // narrow (portrait phone) screens see less side to side: step the camera back so the same anatomy fits
   const p = S.sex === 'M' && v.pM ? v.pM : v.p, a = camera.aspect || 1.6, kd = a < 1.25 ? Math.min(1.75, Math.pow(1.25 / a, 0.75)) : 1;
   flyTo(v.t, p.map((x, i) => v.t[i] + (x - v.t[i]) * kd)); emit('view'); }
@@ -714,12 +715,22 @@ STF.stencilZPass = STF.stencilFail = STF.stencilZFail = THREE.DecrementWrapStenc
 const capScene = new THREE.Scene(), capQuad = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshBasicMaterial({colorWrite:false, depthWrite:true, depthTest:true,
   stencilWrite:true, stencilRef:0, stencilFunc:THREE.NotEqualStencilFunc, stencilZPass:THREE.ZeroStencilOp, stencilFail:THREE.ZeroStencilOp, stencilZFail:THREE.ZeroStencilOp}));
 capScene.add(capQuad);
+// The light stands still, so the shadow map (300 drawing steps) is made again only when a part has moved, changed or gone, and once more
+// when the view has come to rest (the detailed shapes come in then). Before, a phone made it in every second picture, which made every
+// second picture three times as long: the model turned unevenly.
+let shSum = 0, shCam = 0, shAt = 0, shCalm = true;
+function shadowDue() {
+  let h = 0; const go = (o, v) => { v = v && o.visible; if (o.isMesh && v && o.castShadow) { const e = o.matrixWorld.elements, g = o.geometry, p = g.attributes.position; h = (h * 31 + g.id * 7 + (p ? p.version : 0)) % 1e9 + e[0] * 1.3 + e[5] * 1.7 + e[10] * 1.9 + e[12] * 2.3 + e[13] * 2.9 + e[14] * 3.1; } for (const c of o.children) go(c, v); }; go(root, true);
+  const p = CLIP[0], c = camera.matrixWorld.elements, t = performance.now(); if (p) h += p.constant * 7 + p.normal.x * 11 + p.normal.y * 13 + p.normal.z * 17;
+  const k = c[12] * 3 + c[13] * 5 + c[14] * 7; if (Math.abs(k - shCam) > 1e-3) { shCam = k; shAt = t; shCalm = false; }
+  const due = Math.abs(h - shSum) > 1e-4 || !shCalm && t - shAt > 700; if (due) shSum = h; if (!shCalm && t - shAt > 700) shCalm = true; return due;
+}
 function draw() {
   let nTr = 0;
   root.traverse(o => { if (!o.isMesh) return; const m = o.material, tr = !!(m && m.transparent && m.opacity < 0.95);
     o.layers.set(tr ? 1 : 0); if (tr && o.visible) nTr++;
     if (shadowKey) { o.castShadow = !tr; o.receiveShadow = true; if (m && !m.clipShadows) { m.clipShadows = true; m.needsUpdate = true; } } });
-  if (shadowKey) { const touch = shadowKey.shadow.mapSize.x < 2048; renderer.shadowMap.autoUpdate = false; if (!touch || (shadowTick++ % 2) === 0) renderer.shadowMap.needsUpdate = true; }
+  if (shadowKey) { renderer.shadowMap.autoUpdate = false; if (shadowDue()) renderer.shadowMap.needsUpdate = true; }
   const pl = CLIP[0];
   if (!pl) { camera.layers.enableAll(); renderer.render(scene, camera); return; }
   camera.layers.set(0); renderer.render(scene, camera);

@@ -1,7 +1,7 @@
 // Treatment catalogue for the cases and the Treat game. cat = group in the Treat panel; why = the teaching point shown in
 // hints and the debrief; dev = device it places; fixes = what it changes on the 3D model when it is a right step.
 // Cases decide which steps are right, in what order, and which ones do harm.
-import * as C from './core.js?v=660';
+import * as C from './core.js?v=752';
 const {THREE} = C;
 export const TX_CATS = ['Assess', 'Resuscitate', 'Medicines', 'Endoscopy and IR', 'Surgery', 'Tubes and drains', 'Supportive'];
 export const TX = {
@@ -77,7 +77,7 @@ export const TX = {
   evl:{n:'Endoscopic variceal band ligation (within 12 h)', cat:'Endoscopy and IR', why:'Bands strangle the varix. Do it within 12 h of presentation once resuscitated, airway protected and octreotide running.'},
   blakemore:{n:'Balloon tamponade (Minnesota tube)', cat:'Endoscopy and IR', why:'Bridge for uncontrolled variceal bleeding (up to 24 h) until TIPS: the gastric balloon is pulled up against the GE junction; the airway must be protected first.'},
   tips:{n:'TIPS (transjugular portosystemic shunt)', cat:'Endoscopy and IR', why:'A stent from a hepatic vein through the liver into the portal vein drops portal pressure. Pre-emptive TIPS within 72 h (ideally 24 h) for high-risk variceal bleeders (Child C under 14, or Child B over 7 with active bleeding at endoscopy; Baveno VII); rescue TIPS if bleeding continues. Can worsen encephalopathy.'},
-  ercp:{n:'ERCP with sphincterotomy and stone removal', cat:'Endoscopy and IR', why:'Drains the bile duct: urgent (within 24 h, sooner if shocked) in cholangitis. In gallstone pancreatitis only if there is cholangitis or persistent obstruction.'},
+  ercp:{n:'ERCP with sphincterotomy and stone removal', cat:'Endoscopy and IR', why:'Drains the bile duct: within 48 h in cholangitis, within 12 h in septic shock. In gallstone pancreatitis only if there is cholangitis or persistent obstruction.'},
   ercpstent:{n:'ERCP biliary stent', cat:'Endoscopy and IR', why:'Relieves obstructive jaundice from a tumor or an unremovable stone.'},
   embolize:{n:'Angiographic embolization (IR)', cat:'Endoscopy and IR', why:'Coils or particles in the bleeding artery once CTA has shown where it is; also for ulcers that rebleed after endoscopy.'},
   fast:{n:'Bedside FAST ultrasound', cat:'Assess', why:'Free fluid in an unstable trauma patient means bleeding into the abdomen: go to the OR, not the CT scanner.'},
@@ -107,7 +107,7 @@ export const TX = {
   chcy:{n:'Percutaneous cholecystostomy', cat:'Endoscopy and IR', why:'Drains the gallbladder in acute cholecystitis when the patient is too sick for surgery (acalculous cholecystitis in the ICU).'},
   ltp:{n:'Large-volume paracentesis', cat:'Endoscopy and IR', why:'Relieves tense ascites (and abdominal compartment pressure); give albumin 6 to 8 g per liter if more than 5 L is removed.'},
   // ---------- surgery ----------
-  lapchole:{n:'Laparoscopic cholecystectomy', cat:'Surgery', why:'Early cholecystectomy (within 72 h, up to 7 days) for acute calculous cholecystitis; same-admission cholecystectomy after mild gallstone pancreatitis.'},
+  lapchole:{n:'Laparoscopic cholecystectomy', cat:'Surgery', why:'Early cholecystectomy (as soon as possible, within 7 days of admission) for acute calculous cholecystitis; same-admission cholecystectomy after mild gallstone pancreatitis.'},
   appy:{n:'Appendectomy', cat:'Surgery', why:'Laparoscopic appendectomy with antibiotics; non-operative treatment is an option only for selected uncomplicated cases.'},
   lap:{n:'Emergency laparotomy', cat:'Surgery', why:'For peritonitis, strangulation, perforation, dead bowel, or bleeding that other methods can not control.'},
   revasc:{n:'Revascularization (embolectomy or stent)', cat:'Surgery', why:'Restore SMA flow first, then judge which bowel is alive; a second-look laparotomy at 24 to 48 h.'},

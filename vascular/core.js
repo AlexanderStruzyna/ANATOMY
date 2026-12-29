@@ -2,6 +2,7 @@
 // (vasc.bin), builds every other named vessel as a tube from vessels.json, and runs the circulation: a pressure wave that
 // travels out along the arteries with each heartbeat, red cells flowing through the tree, and per-case lesions
 // (occlusion, stenosis, aneurysm, dissection, clot, bleeding) that change flow, colour and shape downstream.
+import {closer} from '../fitview.js?v=1';
 import {smooth} from '../lump.js?v=1';
 import {plan, samples, tube, girth, place, STEP} from '../vesseltree.js?v=1';
 import * as LES from './lesions3d.js?v=741';
@@ -11,7 +12,7 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=741';
+import {OrbitControls} from './OrbitControls.js?v=752';
 export {THREE};
 
 export const S = {parts:[], ves:[], vk:{}, layer:{}, listeners:{}, skin:null, brain:[], organs:[], heart:null, lungs:[], pa:null, pv:null,
@@ -61,7 +62,9 @@ attribute vec3 aC; attribute float aD, aF, aG, aK, aH; varying vec3 vW; varying 
 float ph = fract(uT*uHR/60.0 - aD/uPWV); float pw = pwave(ph);
 float sc = aG * (1.0 + aK*uAmp*uPP*aF*0.075*pw);
 vH = aH; vD = aD; ${sick ? 'vWn = aW;' : ''}
-transformed = aC + (transformed - aC)*sc; vF = aF;`)
+transformed = aC + (transformed - aC)*sc; vF = aF;
+#define R3D_RAD length( transformed - aC )
+`)
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying float vF, vH, vD; uniform float uDim, uT;' + (sick ? 'varying vec2 vWn;' : '') + NOISE)
       .replace('#include <color_fragment>', `#include <color_fragment>
@@ -147,7 +150,7 @@ export const COL = {art:[0.62, 0.035, 0.03], artTB:[0.92, 0.1, 0.08], vein:[0.17
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=741').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=752').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
@@ -190,7 +193,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=741')).unpackMesh('vasc.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=752')).unpackMesh('vasc.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('vasc.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -730,7 +733,7 @@ export function flyTo(target, pos, ms = 900) {
 export function frameBox(min, max, dir = [0, 0, 1], pad = 1.25, shift = 0) {
   // shift > 0 moves the aim point to the right by that fraction of the view width, so the box sits left of a card
   const c = new THREE.Vector3().addVectors(V3(min), V3(max)).multiplyScalar(0.5); const size = V3(max).sub(V3(min)).length() * pad;
-  const d = size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.25 / Math.max(0.45, camera.aspect) : 1);
+  const d = closer(size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.25 / Math.max(0.45, camera.aspect) : 1), min, max, dir, pad, camera);
   const eye = c.clone().addScaledVector(V3(dir).normalize(), d);
   if (shift) { const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), V3(dir).normalize()).normalize(); const off = right.multiplyScalar(shift * 2 * d * Math.tan(camera.fov * Math.PI / 360) * camera.aspect); c.add(off); eye.add(off); }
   flyTo(c.toArray(), eye.toArray());

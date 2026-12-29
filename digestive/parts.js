@@ -1,8 +1,8 @@
 // Info cards for every structure you can tap. g = group, d = what and where, f = what it does, b = blood supply and drainage,
 // c = clinical, t = tidbit, v = best view (a view key in ui.js), img = image key. Region names match meta.json regions;
 // drawn structures and organs match their key in core.js.
-import {INFO2} from './parts2.js?v=660';
-import {LAYERS} from './wall.js?v=660';
+import {INFO2} from './parts2.js?v=752';
+import {LAYERS} from './wall.js?v=752';
 export const INFO = {
   // ---------- mouth and pharynx ----------
   'Tongue':{g:'Mouth', d:'Muscular organ of skeletal muscle (intrinsic muscles change its shape, extrinsic ones such as genioglossus move it) covered in papillae.', f:'Moves food onto the teeth, forms the bolus and starts the voluntary (oral) phase of swallowing; taste; speech.', b:'Lingual artery (external carotid). Motor: hypoglossal nerve (XII) except palatoglossus (vagus). Taste: anterior two thirds facial nerve (chorda tympani), posterior third glossopharyngeal.', c:'Genioglossus keeps the tongue off the back of the throat: when tone is lost (sedation, coma) the tongue falls back and obstructs the airway. A jaw thrust lifts it forward. XII palsy: the tongue deviates toward the weak side.', t:'The tongue is the only muscle group in the body attached at one end only.'},
@@ -140,7 +140,7 @@ export const INFO = {
   'Eyeball':{g:'Body', d:'The sclera is where jaundice shows first (bilirubin over about 2.5 to 3 mg/dL).'},
   // ---------- lesions ----------
   'Gallstones':{g:'Disease', d:'Cholesterol stones (most), black pigment (hemolysis, cirrhosis) or brown pigment (infection).', c:'Risk: female, forties, fertile, fat, rapid weight loss, TPN (no gallbladder emptying), ileal disease. Ultrasound is the first test.'},
-  'Common bile duct stone':{g:'Disease', d:'A stone in the CBD blocks bile: jaundice, dark urine, pale stool, raised ALP and bilirubin.', c:'With fever and sepsis this is ascending cholangitis: urgent drainage by ERCP within 24 h (sooner if in shock).'},
+  'Common bile duct stone':{g:'Disease', d:'A stone in the CBD blocks bile: jaundice, dark urine, pale stool, raised ALP and bilirubin.', c:'With fever and sepsis this is ascending cholangitis: urgent drainage by ERCP within 48 h (within 12 h in septic shock).'},
   'Bleeding ulcer':{g:'Disease', d:'A crater through the mucosa into the submucosa, eroding an artery.', c:'Forrest classification: Ia spurting, Ib oozing, IIa visible vessel, IIb adherent clot, IIc flat spot, III clean base. Ia to IIa need endoscopic therapy (two methods: epinephrine injection plus clips or thermal) and high-dose PPI.'},
   'Esophageal varices':{g:'Disease', d:'Dilated submucosal veins in the lower esophagus fed by the left gastric vein in portal hypertension.', c:'Bleeding: protect the airway, restrictive transfusion (target Hb 7 to 8), octreotide, ceftriaxone, endoscopic band ligation within 12 hours; balloon tamponade or early TIPS for uncontrolled bleeding. Primary prevention: non-selective beta-blocker (carvedilol) or banding.', img:'varices'},
 };

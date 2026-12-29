@@ -1,10 +1,10 @@
-import {SCEN2} from './scen2.js?v=674';
-import {SCEN3} from './scen3.js?v=674';
-import {SCEN4} from './scen4.js?v=676';
-import {SCEN5} from './scen5.js?v=674';
-import {SCEN6} from './scen6.js?v=674';
-import {SCEN7} from './scen7.js?v=674';
-import {deepen} from './scen-deep.js?v=676';
+import {SCEN2} from './scen2.js?v=752';
+import {SCEN3} from './scen3.js?v=752';
+import {SCEN4} from './scen4.js?v=752';
+import {SCEN5} from './scen5.js?v=752';
+import {SCEN6} from './scen6.js?v=752';
+import {SCEN7} from './scen7.js?v=752';
+import {deepen} from './scen-deep.js?v=752';
 // ICU cardiac scenarios. Each sets the rhythm, vital signs and haemodynamics, what happens to the 3D heart,
 // and the key findings, management and pitfalls. Study aid only: check your local protocols and current guidelines.
 // vis: inf / kin (coronary territories lad, lcx, rca), dil [RA,RV,LA,LV] in fractions, eff (pericardial fluid, cm),
@@ -254,7 +254,7 @@ export const SCEN = [
   {label:'Runs keep coming back: overdrive pacing or isoproterenol', set:{rhythm:'nsr', hr:96, mods:{}, vit:{hr:96, sbp:118, dbp:70, spo2:97, ci:3.0}, vis:{qv:0}}, note:'A faster rate shortens the QT and removes the pauses that set off torsades. Use pacing at 90 to 110, or isoproterenol for acquired long QT (not congenital long QT, where beta blockers are used).'}]},
 {id:'postopbleed', g:'Cardiac surgery and devices', title:'Bleeding and tamponade after cardiac surgery', rhythm:'stach', hr:122,
  vit:V({hr:122, sbp:84, dbp:62, spo2:95, cvp:18, pas:30, pad:19, paop:19, co:3.1, ci:1.6, svr:1550, svo2:52, rr:18}), lead:'II', mods:{pulsus:true, tampo:true},
- vis:{eff:0.6, col:0.8}, dev:['chest', 'epi', 'pa'], see:false, view:'front', layers:{peri:true},
+ vis:{blood:1, eff:0.6, col:0.8}, dev:['chest', 'epi', 'pa'], see:false, view:'front', layers:{peri:true},
  sum:'Six hours after CABG. Chest tube output was high, then suddenly stopped: the tubes have clotted and blood is collecting around the heart.',
  find:['Chest tube output over 200 mL/h is excessive bleeding; a sudden stop with worsening hemodynamics suggests clotted tubes', 'Rising CVP and PAOP that equalize, falling BP and cardiac index, low SvO₂', 'Widened mediastinum; echo may show a localized clot rather than a classic effusion'],
  mgmt:['Keep tubes patent per protocol (gentle milking or stripping where allowed)', 'Correct coagulopathy: warm the patient, protamine, blood products guided by viscoelastic testing, calcium', 'Fluids and inotropes only to bridge; call the surgeon', 'Emergency re-exploration (resternotomy at the bedside if arrest)'],
@@ -270,10 +270,10 @@ export const SCEN = [
  tx:[{label:'Amiodarone', set:{hr:96, vit:{hr:96, sbp:108, dbp:66, ci:2.5}}, note:'Rate slows; amiodarone may also restore sinus rhythm.'}, {label:'Synchronized cardioversion', shock:true, set:{rhythm:'nsr', hr:84, vit:{hr:84, sbp:116, dbp:70, ci:2.7}, vis:{qa:0}}, note:'Sinus rhythm restored.'}]},
 
 {id:'dissection', g:'Shock and hemodynamics', title:'Type A aortic dissection', rhythm:'stach', hr:112,
- vit:V({hr:112, sbp:186, dbp:58, spo2:96, cvp:7, paop:14, ci:2.6, svo2:64}), lead:'II', mods:{}, vis:{eff:0.25}, dev:['dissect'], see:true, view:'front', layers:{peri:true},
+ vit:V({hr:112, sbp:186, dbp:58, spo2:96, cvp:7, paop:14, ci:2.6, svo2:64}), lead:'II', mods:{}, vis:{blood:1, eff:0.25}, dev:['dissect'], see:true, view:'front', layers:{peri:true},
  sum:'A tear in the inner layer of the ascending aorta lets blood split the wall. The flap can block the coronary arteries, stretch the aortic valve so it leaks, or rupture into the pericardium.',
  find:['Sudden tearing chest or back pain at its worst at onset', 'Pulse or BP differential between arms over 20 mmHg, new diastolic murmur of aortic regurgitation (wide pulse pressure)', 'Widened mediastinum; CT angiography confirms', 'Can mimic an inferior STEMI if the flap covers the RCA'],
- mgmt:['Emergency cardiac surgery for type A', 'Pain control, then IV beta-blocker first (esmolol or labetalol) to HR under 60, then vasodilator if needed, aiming for SBP 100 to 120', 'Two large-bore IVs, type and crossmatch'],
+ mgmt:['Emergency cardiac surgery for type A', 'Pain control, then IV beta-blocker first (esmolol or labetalol) to HR 60 to 80, then vasodilator if needed, aiming for SBP 100 to 120', 'Two large-bore IVs, type and crossmatch'],
  watch:['Do not give antiplatelets, heparin or lytics until dissection is excluded', 'Tamponade from rupture: pericardiocentesis is risky; go to the OR'],
  tx:[{label:'Esmolol, then surgery', set:{rhythm:'sbrady', hr:58, vit:{hr:58, sbp:112, dbp:62}, vis:{eff:0}, dev:[]}, note:'Rate and shear stress lowered, then the ascending aorta is replaced with a graft.'}]},
 
@@ -444,7 +444,7 @@ export const SCEN = [
 
 {id:'rupture', g:'Acute coronary syndromes', title:'LV free wall rupture after MI', rhythm:'stach', hr:118,
  vit:V({hr:118, sbp:70, dbp:52, spo2:92, cvp:20, pas:26, pad:20, paop:20, ci:1.3, svr:1800, svo2:42, rr:28}), lead:'V4', st:'lad', mods:{pulsus:true, lowVolt:true, tampo:true},
- vis:{inf:{lad:1}, kin:{lad:0.05}, eff:0.9, col:1, swing:1}, view:'front', layers:{peri:true},
+ vis:{inf:{lad:1}, kin:{lad:0.05}, blood:1, eff:0.9, col:1, swing:1}, view:'front', layers:{peri:true},
  sum:'Three to five days after a late-presenting anterior MI, the necrotic wall tears. Blood fills the pericardium: acute tamponade, then PEA unless the tear is contained.',
  find:['Sudden chest pain, hypotension, raised JVP, then PEA', 'Echo: pericardial effusion with clot and RV collapse', 'Risk factors: first MI, late or no reperfusion, older women, hypertension'],
  mgmt:['Emergency surgical repair is the only definitive treatment', 'Pericardiocentesis as a temporizing bridge; fluids and inotropes', 'Call cardiac surgery at once'],
@@ -544,7 +544,7 @@ export const SCEN = [
  tx:[{label:'Diuretics, then GDMT after delivery', set:{hr:96, vit:{hr:96, sbp:104, dbp:66, spo2:95, paop:18, pas:34, pad:18, ci:2.3, svo2:62}, vis:{dil:[0.02, 0.04, 0.1, 0.24], kin:{lad:0.6, lcx:0.6, rca:0.65}}}, note:'About half recover a normal EF within 6 months.'}]},
 
 {id:'contusion', g:'Shock and hemodynamics', title:'Blunt cardiac injury (myocardial contusion)', rhythm:'pvc', hr:112,
- vit:V({hr:112, sbp:92, dbp:58, spo2:93, cvp:14, pas:28, pad:12, paop:10, ci:2.2, svo2:58, rr:24}), lead:'II', mods:{rbbb:true}, vis:{kin:{rca:0.35}, dil:[0.08, 0.16, 0, 0], eff:0.15}, view:'front',
+ vit:V({hr:112, sbp:92, dbp:58, spo2:93, cvp:14, pas:28, pad:12, paop:10, ci:2.2, svo2:58, rr:24}), lead:'II', mods:{rbbb:true}, vis:{kin:{rca:0.35}, dil:[0.08, 0.16, 0, 0], blood:1, eff:0.15}, view:'front',
  sum:'A steering-wheel impact bruises the heart. The right ventricle lies just behind the sternum, so it takes most of the blow: arrhythmias, RV dysfunction, and rarely septal or valve rupture or free wall rupture with tamponade.',
  find:['Sinus tachycardia, PVCs, new RBBB or AF; troponin raised', 'Chest wall bruising, sternal fracture', 'Echo: RV hypokinesis, small pericardial effusion; raised CVP with clear lungs'],
  mgmt:['ECG for every significant blunt chest injury; a normal ECG plus normal troponin largely rules it out', 'Abnormal ECG or troponin: telemetry for 24 to 48 hours and echo', 'Treat arrhythmias; fluids and inotropes for RV failure', 'FAST scan and surgery for tamponade or rupture'],
@@ -715,10 +715,10 @@ export const SCEN = [
  vit:V({hr:104, sbp:198, dbp:108, spo2:97, cvp:7, ci:3.0}), lead:'II', mods:{lvh:true}, vis:{sept:0.2}, view:'back',
  sum:'A 64-year-old smoker with poorly controlled blood pressure has sudden tearing pain between the shoulder blades. The tear starts beyond the left subclavian artery and runs down the descending aorta.',
  find:['Tearing back pain, maximal at onset', 'Often severe hypertension (unlike many type A dissections with shock)', 'CT angiography: intimal flap in the descending aorta, ascending aorta spared', 'Look for malperfusion: gut ischemia (pain, lactate), kidney injury, leg ischemia, spinal cord ischemia'],
- mgmt:['Pain control (opioids)', 'IV beta-blocker FIRST (esmolol or labetalol): heart rate under 60', 'Then a vasodilator if needed (nicardipine or nitroprusside): systolic 100 to 120 mmHg', 'Uncomplicated: medical therapy in the ICU. Complicated (rupture, malperfusion, uncontrolled pain or pressure): endovascular stent graft (TEVAR)'],
+ mgmt:['Pain control (opioids)', 'IV beta-blocker FIRST (esmolol or labetalol): heart rate 60 to 80', 'Then a vasodilator if needed (nicardipine or nitroprusside): systolic 100 to 120 mmHg', 'Uncomplicated: medical therapy in the ICU. Complicated (rupture, malperfusion, uncontrolled pain or pressure): endovascular stent graft (TEVAR)'],
  watch:['A vasodilator before the beta-blocker causes reflex tachycardia and more shear on the flap', 'Type A (ascending aorta) needs emergency surgery: always image the whole aorta'],
  tx:[{label:'IV esmolol (rate first)', set:{rhythm:'nsr', hr:62, vit:{hr:62, sbp:156, dbp:92}}, note:'Lower dP/dt (force of each beat) reduces the shear on the tear.'},
-     {label:'Esmolol, then nicardipine', set:{rhythm:'nsr', hr:60, vit:{hr:60, sbp:114, dbp:70}}, note:'Targets met: heart rate under 60, systolic 100 to 120.'}]},
+     {label:'Esmolol, then nicardipine', set:{rhythm:'nsr', hr:60, vit:{hr:60, sbp:114, dbp:70}}, note:'Targets met: heart rate 60 to 80, systolic 100 to 120.'}]},
 
 {id:'oversense', g:'Electrolytes, drugs and pacing', title:'Pacemaker oversensing (long pauses)', rhythm:'chb', hr:30,
  vit:V({hr:30, sbp:82, dbp:48, spo2:95, cvp:10, ci:1.7}), lead:'II', dev:['ppm'], view:'front',

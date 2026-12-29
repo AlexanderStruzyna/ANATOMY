@@ -8,13 +8,22 @@ go into the category EKG, all others into Skills and devices. One lesson for eac
 === skill-chest | Chest tube for air | 2 | 25 | lungs:ptx-secondary | Drains and tubes
     id          | name               | level 1 to 3 | minutes | the simulator case behind it | group
 goal: One sentence.
+stands: lungs:normal-vent                this lesson is played wherever the guided lesson of that case would be (optional)
 
 # Stage                                  the steps along the top of the page
+@patient                                 the page that introduces the patient (from ../patients/<sim>.txt) and what the numbers on arrival say
+@patient copd | HR 112, BP 154/86, SpO2 99%, RR 30    a second patient of the lesson: another case of the simulator and the numbers on arrival. From here
+                                         on, the line "Your patient" names this one.
 ## Page title | g4b;g4                   a page and its pictures, the first one opens
-A paragraph. - list item                 (each on its own line)
+A paragraph. - list item                 (each on its own line; everything stays in the order it is written)
+h: Heading                               a heading inside a page
 why: | tip: | watch: | warn:             a box under the text
-num: a ; b      how: a ; b      err: a ; b       numbers to know, how it is done, common mistakes
-table: head | head      row: cell | cell
+how: a ; b                               how it is done, step by step; open in a skill lesson, folded in the guided lesson of a case
+num: value | what it is | why it matters for this patient | codes     one number with its reason and its source
+err: mistake | why it is dangerous | what to do instead               one common mistake
+sum: what is worked out | the sum | what it means                      a sum on a line of its own
+[code]                                   a source right behind the sentence it belongs to; codes (small letters and two digits) are in ../notes/sources.txt, one per bracket
+table: head | head      row: cell | cell      one table on a page; where it is too wide for a phone, it is shown row by row
 src: name | https://...                  under a question it goes to the page before
 
 ? Question | topic | pictures            one "+ right || why" and three "- wrong || why"; the build shuffles them
@@ -38,10 +47,28 @@ treatments, and last what to watch.
   `LIVE_CUT` there says which of them opens before an insertion cutaway in the guided lessons ("See it in the body first"), `LIVE_TX` which
   one a treatment step shows. `institution/eye.js` moves the camera on when a page would open on the same 3D view as the page before.
 
+- `x:vent/<state>` the ventilator screen beside the breathing lungs in one given state (`VENT` in `institution/live.js`: vc, big, small, hold, pc, ps, stiff, tight,
+  trap and more; `ards…` and `asth…` are the patients of those two lessons). A button can have its own name: `x:vent/stiff=Stiff lungs;x:vent/vc=His lungs`.
+- `x:scan/<state>` a slice through the chest as on a CT scan, large and with names (healthy, ards, ards12, supine, prone). It is the live 3D model: more PEEP opens the gray
+  part of the slice, and in the belly position the back opens (`lungVolumes()` in lungs/phys.js, `updateVisuals` in lungs/path.js).
+  chest, chestfull, chestok and chestcopd are cut from side to side: healthy, too full of air, after the air is out, and emphysema.
+- `x:mol/<scene>-<step>` a medicine at work on its real protein, moving, in 3D: the molecule window of the simulators (mol3d.js) fills the picture
+  (`x:mol/b2ar-2`: albuterol in its receptor). The names of the scenes and how many steps each has: `MOL` in `institution/live.js`. The line under the
+  picture comes from `../molecules.txt` and is written there in plain words; the captions of the molecule window itself are too hard for a beginner.
+  The last steps of a scene ("zoom out", "at the bedside") are less good to look at than the steps with the protein.
+  The box "What you see in the picture" comes from there too and changes with the picture the student opens, so do not describe the picture again in the text.
+  `x:mol/b1ar-2~norepi` is the same picture with the words for another medicine; the words after `~` must exist in `../molecules.txt`.
+
 Hands-on exercises: `institution/hands.js` drives a device panel that a simulator already has (defibrillator, ventilator, drips, dialysis
 settings), with `panel` the part of the simulator to show and `also` a second part above it. `institution/bench.js` holds the small working
 models we draw ourselves (bladder irrigation, dialysis machine, belly dialysis bags). Both list tasks (what to reach), slips (dangerous choices
-that are written in the report) and what to say at the end.
+that are written in the report) and what to say at the end. Every task needs `say`: what just happened and why, in plain words, with the numbers
+of this patient. It stays under the finished task. A task with `pick` is a question with answers inside the exercise (`[answer, why not, right?]`), and
+`acts` are buttons; the third entry names the tasks they belong to. `only` names the dials and buttons of the ventilator that the exercise needs; all
+others are hidden, and on a phone the dials take the place of the 3D model. `look: 'ax'` keeps the slice through the chest beside the dials, also on a
+phone. A `hint` can be a function, so that it names the numbers of the moment. The numbers of `live` stay at the top while the student works; on a phone
+only four of them fit, and `key(k)` names the four that matter for step k. `vit: 1` shows heart rate and blood pressure on the ventilator screen. `node tools/institution/build.mjs` does not play the exercises: play each one
+to the end after a change in hands.js or in the ventilator model.
 
 Reasons: every answer of every question has one. A wrong pick says why this answer is not the best one here, what it would do or what is
 still missing, and never names the right answer ("The heart answers well. More current would only hurt more."). A right pick says why it is
@@ -49,3 +76,8 @@ right. The build stops when a reason is missing.
 
 Rules: no page opens on the picture of the page before; the right answer is not the obviously longest; every number follows a current
 national guideline or an NIH source; plain words, US drug names and units.
+
+Numbers of a ventilator lesson: read them from the simulator, never from memory (`x:vent/<state>`, wait a few seconds, read the screen). What a case
+can say about its lungs is in `pat` of lungs/cases.js: `trapDead` (trapped air makes useless space, up to a limit), `fall` (airways that fall shut while
+breathing out, as in emphysema: then a PEEP below the trapped pressure does no harm), `sedation`, `paralysed`. Weak breaths that the machine does not notice are drawn on
+the screen when the patient has to pull against trapped air (`Sx.wave.miss`).

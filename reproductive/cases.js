@@ -6,11 +6,11 @@ const v = o => ({hr:80, sbp:118, dbp:72, spo2:98, rr:16, t:37.0, ...o});
 const POUCH = [0, 81.0, 5.9], R_TUBE = [-4.4, 87.3, 9.3], L_TUBE = [4.4, 87.3, 9.3], R_OV = [-4.35, 85.4, 7.5], L_OV = [4.35, 85.4, 7.5];
 const blood = (r = [2.2, 1.6, 1.4], at = POUCH) => ({t:'blood', at, r, n:'Blood in the pelvis (hemoperitoneum)'});
 const vagBleed = (rate = 1, n = 'Vaginal bleeding') => ({t:'stream', at:[0, 72.6, 11.4], dir:[0, -1, 0.35], len:7, rate, n});
-import {MORE} from './cases2.js?v=741';
-import {MORE3} from './cases3.js?v=741';
-import {MORE4} from './cases4.js?v=741';
-import {MORE5} from './cases5.js?v=741';
-import {MORE6} from './cases6.js?v=741';
+import {MORE} from './cases2.js?v=752';
+import {MORE3} from './cases3.js?v=752';
+import {MORE4} from './cases4.js?v=752';
+import {MORE5} from './cases5.js?v=752';
+import {MORE6} from './cases6.js?v=752';
 export const GROUPS = ['Obstetric emergencies', 'Pregnancy and labor', 'Early pregnancy', 'Gynecology', 'Infections', 'Breast', 'Male and urology', 'Hormones and fertility', 'Development and sex differences', 'Transgender and gender-diverse health'];
 export const CASES = [
   // ======================= obstetric emergencies =======================
@@ -433,7 +433,7 @@ export const CASES = [
     dx:['Clinical: high probability (TWIST ≥ 5) goes straight to surgery; Doppler ultrasound only if unclear'],
     patho:'Intravaginal torsion in a bell-clapper testis (tunica vaginalis attached high so the testis can spin): the cord twists, first occluding veins (swelling, congestion), then the testicular artery → ischemia. Peaks in neonates and at puberty.',
     mgmt:['Immediate surgical exploration: detorsion, check viability, bilateral orchiopexy (or orchiectomy if dead)', 'Manual detorsion (outward, "open the book") as a bridge if surgery is delayed', 'Analgesia'],
-    pearl:'Salvage ~90% within 6 hours, ~50% at 12 hours, ~10% after 24 hours: time is testis.',
+    pearl:'Time is testis. In a review of 1,283 patients the testis was saved in 97% within 6 hours, 79% at 7 to 12 hours, 61% at 13 to 18 hours and 43% at 19 to 24 hours. On the second day it was still 24%, so operate even when the patient comes late.',
     tx:{steps:[['analgesia'], ['manualDet', 'doppScr'], ['explore']], harm:{wait:'Delay loses the testis.', abxGC:'Treating as epididymitis without excluding torsion is the classic error.', ice:'Supportive care delays surgery.'}}},
   {id:'epididymitis', g:'Male and urology', sex:'M', n:'Acute epididymitis', sum:'Gradual scrotal pain, dysuria and a tender epididymis.',
     story:'24-year-old with 3 days of gradually worsening right scrotal pain, dysuria and urethral discharge. Tender swollen epididymis, testis normal position, cremasteric reflex present. Fever 100.6 °F (38.1 °C).',

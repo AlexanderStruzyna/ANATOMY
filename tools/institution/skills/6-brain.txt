@@ -240,7 +240,7 @@ Steroid => Never in head injury: more deaths
 goal: Decide if a CT must come first, place the needle safely, and read the fluid.
 # The problem
 @walk 0 1 2
-## Antibiotics do not wait | g3b;g3
+## Antibiotics do not wait | x:mol/pbp2a-3=An antibiotic at work, 3D;g3b;g3
 Suspected bacterial meningitis: blood cultures, dexamethasone and antibiotics at once. The needle comes as soon as possible, but nothing waits for it. The culture stays useful for a few hours after the first dose, and tests for germ material even longer.
 ? Fever, stiff neck, GCS 9. The CT will take 40 minutes. What do you do? | Order | g6
 + Blood cultures, dexamethasone, antibiotics now, then CT, then LP || Right. Each hour of delay raises the risk of death.
@@ -484,6 +484,7 @@ Each breath hurts, so breaths stay small, phlegm stays in, the lung closes, pneu
 @cut c:epidural | The space before the sac
 +2 err: Going on after the give: through the dura, and the headache follows ; Air in the syringe instead of saline: patchy effect
 +4 watch: Test dose: 3 mL of lidocaine 1.5% with epinephrine. Pulse up by 20 within a minute: in a vein. Legs heavy within 5 minutes: in the CSF.
++4 pics: x:mol/nav15-3~nerve=How the nerves go silent, 3D
 > Put the steps in order | Device skill | g5
 Clotting, blood thinner times
 + The worst problem is a bleed beside the cord. You prevent it here.
@@ -696,7 +697,7 @@ Check the arm and the breathing
 goal: Take the pain of a broken hip away in the emergency room with one injection.
 # The problem
 @walk 0 1
-## Why not just morphine? | g3b;g3
+## Why not just morphine? | x:mol/mor-2=The opioid receptor, 3D;g3b;g3
 Older patients with a broken hip get confused from pain and from opioids. A block takes most of the pain within 30 minutes, needs fewer opioids, and leads to less confusion.
 src: AAOS guideline on hip fractures in older adults, 2021 | https://www.aaos.org/hipfxcpg
 ? When is the best time for the block? | Timing | g4
@@ -708,6 +709,7 @@ src: AAOS guideline on hip fractures in older adults, 2021 | https://www.aaos.or
 @cut c:femblock | Under the second layer
 +1 tip: From outside to inside: nerve, artery, vein.
 +3 num: Ropivacaine at most 3 mg/kg: for 50 kg 150 mg, or 30 mL of 0.5% ; Bupivacaine at most 2.5 mg/kg
++3 pics: x:mol/nav15-3~nerve=How the nerve goes silent, 3D
 > Put the steps in order | Device skill | g4
 Feeling and movement of the foot written down
 + Later nobody can tell whether the injury, the surgery or the block has hurt the nerve.
