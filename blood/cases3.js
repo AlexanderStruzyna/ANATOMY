@@ -8,7 +8,7 @@
   // ---------- myeloproliferative and marrow ----------
   add('Marrow and myeloproliferative', {id: 'pv', n: 'Hemoglobin 19.4 and itchy after a hot shower', sex: 'M', age: 58,
     story: 'A 58-year-old man (bus dispatcher) has headaches, ringing in the ears and intense itching after bathing. He does not smoke and has no lung disease. Hematocrit 58%.',
-    L: {hgb: 19.4, hct: 58, rbc: 6.6, wbc: 13.2, neut: 9.4, baso: 0.3, plt: 540, mcv: 78, ferr: 12, fe: 30, tibc: 420, uric: 8.2, ldh: 300, alp: 160, sao2: 97, po2: 92},
+    L: {hgb: 19.4, hct: 58, rbc: 6.6, wbc: 13.2, neut: 71, lymph: 18, baso: 2.3, plt: 540, mcv: 78, ferr: 12, fe: 30, tibc: 420, uric: 8.2, ldh: 300, alp: 160, sao2: 97, po2: 92},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Raised hematocrit with a raised white count and platelet count: all three lines, so not a secondary polycythemia', 'Low ferritin with a low MCV: the marrow has used up the iron making red cells', 'Normal oxygen saturation, so hypoxia is not driving it', 'Aquagenic pruritus and basophilia'],
     dx: 'Polycythemia vera, almost certainly JAK2 V617F positive.',
@@ -28,7 +28,7 @@
 
   add('Marrow and myeloproliferative', {id: 'myelofib', n: 'Tear-drop cells and a huge spleen', sex: 'M', age: 71,
     story: 'A 71-year-old man (retired secretary) has lost 18 pounds, sweats at night and has a spleen filling the left side of the abdomen.',
-    L: {hgb: 8.2, rbc: 2.7, wbc: 3.2, neut: 1.8, plt: 92, blast: 1, retic: 1.8, ldh: 980, alp: 150, uric: 8.4, ferr: 320, alb: 3.0, crp: 30},
+    L: {hgb: 8.2, rbc: 2.7, wbc: 3.2, neut: 56, plt: 92, blast: 1, retic: 1.8, ldh: 980, alp: 150, uric: 8.4, ferr: 320, alb: 3.0, crp: 30},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Pancytopenia with a massive spleen', 'Tear-drop red cells and a leucoerythroblastic film: nucleated red cells and immature white cells together', 'High LDH, constitutional symptoms'],
     dx: 'Primary myelofibrosis with extramedullary hematopoiesis.',
@@ -38,7 +38,7 @@
 
   add('Marrow and myeloproliferative', {id: 'aplastic', n: 'Pancytopenia with an empty marrow', sex: 'F', age: 23,
     story: 'A 23-year-old woman has mouth ulcers, bruising and three weeks of exhaustion. No spleen, no lymph nodes, nothing else to find.',
-    L: {hgb: 6.8, rbc: 2.2, wbc: 1.4, neut: 0.3, lymph: 1.0, plt: 12, retic: 0.2, mcv: 104, ldh: 180, b12: 420, fol: 12, crp: 4},
+    L: {hgb: 6.8, rbc: 2.2, wbc: 1.4, neut: 21, lymph: 71, plt: 12, retic: 0.2, mcv: 104, ldh: 180, b12: 420, fol: 12, crp: 4},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['All three lines down with a reticulocyte count of 0.2%: the marrow is not producing', 'No blasts, no organomegaly', 'A raised MCV is common in marrow failure', 'Absolute neutrophil count 0.3: this is febrile neutropenia risk from the moment of diagnosis'],
     dx: 'Severe aplastic anemia.',
@@ -48,7 +48,7 @@
 
   add('Marrow and myeloproliferative', {id: 'pnh', n: 'Dark urine in the morning and a clot in an odd place', sex: 'M', age: 36,
     story: 'A 36-year-old man has passed dark urine on waking for months and has now presented with abdominal pain from a portal vein thrombosis.',
-    L: {hgb: 8.6, rbc: 2.9, retic: 5.2, ldh: 2400, hapto: 4, tbili: 2.8, dbili: 0.4, plt: 96, wbc: 3.2, neut: 1.6, fe: 28, ferr: 18, cr: 1.1, dd: 3.6},
+    L: {hgb: 8.6, rbc: 2.9, retic: 5.2, ldh: 2400, hapto: 4, tbili: 2.8, dbili: 0.4, plt: 96, wbc: 3.2, neut: 50, lymph: 40, fe: 28, ferr: 18, cr: 1.1, dd: 3.6},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Intravascular hemolysis: LDH in the thousands, haptoglobin unrecordable, hemoglobin in the urine', 'Iron deficiency from losing hemoglobin in the urine, unusual in hemolysis', 'Mild pancytopenia and a thrombosis in an unusual site', 'Direct antiglobulin test negative'],
     dx: 'Paroxysmal nocturnal hemoglobinuria.',

@@ -218,6 +218,8 @@ window.GuideDrive = (() => {
     C.say = () => { const t = C.steps[C.now]?.three || ''; return DULL.test(t) ? '' : t; };
     /** The words that belong to the step picture: {title, rows}. The simulator leaves them out of the drawing here, so that it is as large as the frame and its words are real text. */
     C.words = () => { const P = w.document.querySelector('#cvpan.on') && w.CellView?.words ? w.CellView : w.CaseWalk; try { return P?.words?.() || null; } catch { return null; } };
+    /** The kidney simulator is built from a man. The lesson knows from its introduction when the patient is a woman (renal/woman.js). */
+    C.sex = f => w.__sim?.woman?.(f);
     C.win = w;
     return C;
   }
