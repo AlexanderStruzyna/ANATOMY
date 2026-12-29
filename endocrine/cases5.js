@@ -56,7 +56,7 @@ export const MORE5 = [
       harm:{stop_steroid:{msg:'The steroid is needed for the COPD exacerbation; treat the glucose instead.', eff:{}}}},
     goal:{glu:162}, pearl:'Morning steroid, afternoon hyperglycemia: test before the evening meal and use morning NPH insulin.'},
 
-  {id:'factit', g:'Outpatient: diabetes and metabolism', n:'Unexplained hypos in a nurse: hidden insulin injection', who:'34-year-old healthcare worker without diabetes', axis:['glu', 'factit'], img:[],
+  {id:'factit', g:'Outpatient: diabetes and metabolism', n:'Unexplained hypos in a nurse: hidden insulin injection', who:'34-year-old man, healthcare worker without diabetes', axis:['glu', 'factit'], img:[],
     story:'Three admissions with confusion and sweating; glucose 34 to 43 mg/dL, responding to dextrose. No diabetes. A family member with type 1 diabetes. Imaging of the pancreas is normal.',
     signs:['Sweating, tremor, confusion during episodes', 'Possible injection marks on the abdomen'],
     labs:[['Glucose', '38 mg/dL'], ['Insulin', 'very high'], ['C-peptide', 'LOW (suppressed)'], ['Proinsulin', 'low'], ['Sulfonylurea screen', 'negative'], ['Beta-hydroxybutyrate', 'low']],
