@@ -1,0 +1,336 @@
+// AV blocks and bundle branch blocks. How to write an entry: README.md in this folder.
+
+=== avb1 | heart:arf | 18
+sign: Every P wave gets through, but later than one large box
+goal: Measure a PR interval that is too long, and know when it matters.
+feel: An 11-year-old girl has had a fever for five days. The pain wanders: first the right knee, then the left ankle, now the wrist. Three weeks ago she had a sore throat. Her monitor looks normal at first sight.
+mech: Each wave waits too long in the AV node on its way down ; The delay is the same in every beat and every wave gets through, so the rhythm stays even ; In this girl the immune system, stirred up by strep throat, attacks her own heart, and the AV node slows down ; Beta blockers, the vagus nerve and age can do the same
+pulse: The pulse is normal. When the PR is very long, the atria squeeze so early that the valves drift shut before the ventricles start. Then the first heart sound is soft.
+look: Measure from the start of the P wave to the start of the QRS, in three beats ; Think of the age: in a child of 11, more than about 0.16 to 0.18 s is already long ; Rheumatic fever: wandering joint pain, a new murmur, jerky movements, a sore throat two to four weeks ago ; Strep antibodies, CRP and an echocardiogram: are the valves leaking? ; In adults: beta blocker, diltiazem, verapamil, digoxin, an inferior heart attack, Lyme disease
+plan: The long PR itself needs no treatment. It is a clue, and the disease behind it does need treatment.
+do: No symptoms from the long PR: no drug for it and no pacing ; Treat the cause: penicillin against the strep bacteria, naproxen for the joints ; Go on with penicillin every 4 weeks for years, so that the next sore throat does not harm the valves ; In adults: stop drugs that slow the AV node when they are not needed ; PR over 0.30 s with breathlessness or dizziness: ask a heart specialist
+num: Normal PR in adults: 0.12 to 0.20 s ; Marked: over 0.30 s ; Adults with a long PR got AF about twice as often over the years (Framingham)
+err: Measuring from the end of the P wave ; Missing the story: a long PR with fever and wandering joint pain is rheumatic fever until proven otherwise
+src: brady ; pm 25908771 2015 AHA revision of the Jones criteria for rheumatic fever ; pm 19549974 A long PR interval and what follows (Framingham) ; sp 28846254 First-Degree Heart Block
+tx: g7;g8
+# heart
+@cell heart/conduct 0 | Where every beat waits
+? Where does the extra time on this strip come from? | The wait | x:ekg/avb1-heart-pr
++ From the AV node, which passes every wave on too late || Right. The atria and the ventricles are as fast as before.
+- From the SA node, which fires too late || Then the gaps between the beats would grow. The PR interval starts only when the P wave is there.
+- From the bundle branches, which are blocked || Then the QRS would be wide. Here it is narrow.
+- From the atria, which are crossed more slowly || Then the P wave itself would be wide. Here it is narrow and round.
+# patient
+? Her throat no longer hurts. Why does she still get penicillin? | Rheumatic fever | g7
++ To kill the last strep bacteria, so that the immune attack is not fed again || Right. Later an injection every four weeks prevents the next attack, and with it a damaged valve.
+- To bring the PR interval back to normal || Penicillin does not act on the wiring of the heart.
+- To stop the pain in the joints || Naproxen does that, often within a day. Penicillin does not take away pain.
+- To treat an infection of the heart valves || No bacteria grow in her heart. The immune system attacks it by mistake.
+? A 70-year-old man takes metoprolol. His PR is 0.24 s, and he feels well. What do you do? | When it matters | x:ekg/avb1-cpr
++ Compare it with old EKGs, and check again when a drug is added || Right. Without symptoms and without a blocked P wave nothing has to be treated.
+- Place pacing pads on his chest now || Pads are for a block that can stop the heart. Every P wave gets through here.
+- Give atropine 1 mg into a vein || Atropine is for a slow rate that does harm. His rate is normal.
+- Arrange a permanent pacemaker || The guideline advises against it without symptoms: the risks are greater than the benefit.
+
+=== mob1 | heart:wenck | 20
+sign: The PR interval grows from beat to beat, and then one QRS is missing
+goal: Recognize the grouped beats, and know why this block is usually harmless.
+feel: A 59-year-old man who owns a bakery got a stent for an inferior heart attack last night. Twelve hours later the monitor shows beats in groups, with a gap after each group. He feels fine and wants his breakfast.
+mech: The AV node tires a little with each wave and passes the next one on later ; Then one wave comes while the node is still resting, and it does not get through ; The pause lets the node recover, so the next PR is short again ; In most people the right coronary artery feeds the AV node: this is why an inferior heart attack does this, and why it usually passes within days
+pulse: The pulse comes in groups. In the gap the atria squeeze alone, and no pulse follows.
+look: Compare the PR just before the gap with the PR just after it: this is the quickest proof ; The first step is the largest, so the R waves move a little closer together before the gap ; The gap is shorter than two normal gaps ; Ask about beta blockers, diltiazem, verapamil and digoxin ; In young and trained people it comes in sleep and is normal
+plan: Watch it. The block sits in the AV node, and it rarely gets worse all of a sudden.
+do: No symptoms and a good pressure: monitor only ; Slow pulse with a low pressure or dizziness: atropine 1 mg into a vein. It usually works here ; Hold beta blockers and other drugs that slow the AV node until the block has passed ; Block after an inferior heart attack that does not answer to atropine: aminophylline 250 mg into a vein can help ; A permanent pacemaker only for symptoms that come from it
+num: Atropine 1 mg every 3 to 5 minutes, at most 3 mg ; Four P waves with three QRS complexes are called 4:3
+err: Calling it Mobitz II because a QRS is missing, without measuring the PR ; Giving the beta blocker on the morning after the heart attack while beats are still being dropped
+src: brady ; sp 29493981 Second-Degree Atrioventricular Block ; ekg3
+tx: g7;g7p
+find: g5p;g5
+# heart
+@cell heart/conduct 1 | The wait grows until a beat is lost
+? The PR gets longer before the pause, but the R waves move a little closer together. Why? | The trick of this block | x:ekg/mob1-odd-lad
++ The PR grows by less and less from beat to beat || Right. The largest step comes first. When the steps get smaller, the gaps between the R waves shrink.
+- The SA node speeds up before the pause || Look at the P waves: the gaps between them stay the same.
+- The QRS complexes get narrower || Their width does not change, and it would not move the R waves.
+- The ventricles start to fire on their own || Then a QRS would come without its P wave, and it would be wide.
+? Why does atropine usually help in this block? | Where it sits | x:ekg/mob1-heart-pr
++ It takes the brake of the vagus nerve off the AV node || Right. The wiring below the node hardly has vagus fibers, so a block down there does not answer.
+- It makes the ventricles squeeze harder || Atropine does not change the force of the ventricles.
+- It opens the coronary artery again || Atropine does not act on a clot or on the vessel wall.
+- It wakes a backup spot in the ventricles || Atropine hardly acts on the cells of the ventricles.
+# patient
+? His pressure is 124/76, and he feels well. The plan for this morning says metoprolol 25 mg. What do you do? | The next dose | g7
++ Hold it, tell the doctor, and keep him on the monitor || Right. A beta blocker slows the AV node even more. It can be started when the block has passed.
+- Give it, because it protects the heart after a heart attack || It does, but on this strip it can turn one lost beat into many.
+- Give it together with atropine || Two drugs that pull in opposite directions do not help him.
+- Have a pacing wire put in first || He has no symptoms and a good pressure. A wire has risks of its own.
+
+=== mob2 | heart:mob2 | 20
+sign: The PR interval never changes, and then a QRS is suddenly missing
+goal: Recognize the block that can stop the heart without a warning, and have pacing ready.
+feel: A 77-year-old man, a retired church deacon, had several spells of sudden light-headedness this week and nearly fell in the shower. Between them he feels well. On the monitor a beat is missing now and then.
+mech: The AV node works normally, so the PR interval is always the same ; The damage lies below it, in the bundle of His or in both branches ; This wiring conducts fully or not at all, so there is no warning before a beat is lost ; Often one branch is blocked for good and the QRS is wide. When the other one fails for a moment, the beat is missing ; If it fails for good, only a slow backup in the ventricles is left
+pulse: With each missing QRS a pulse beat is missing. Several in a row feel like a short blackout.
+look: Measure the PR of two beats before the gap and of the first one after it: all three are the same ; Is the P wave in the gap on time? An early one is a blocked PAC, and that is harmless ; Do all P waves slow down around the gap? Then the vagus nerve is behind it ; A wide QRS speaks for a block below the AV node ; Causes: scars in the wiring with age, an anterior heart attack, the first days after a valve replacement, sarcoidosis, amyloidosis
+plan: Treat it as if complete block comes next, because it may.
+do: Pacing pads on the chest now, even when he feels well ; Monitored bed, and he does not walk alone ; Dizzy or low pressure: pace through the skin, with something for the pain ; Do not rely on atropine. Use dopamine 5 to 20 mcg/kg/min or epinephrine 2 to 10 mcg/min until the wire is in ; Then a permanent pacemaker, also without symptoms, unless the cause can be removed
+num: Two or more P waves in a row without a QRS: high-grade block ; Pacing is advised with and without symptoms (class I)
+err: Sending him home because the rate is 70 between the gaps ; Waiting for atropine to work ; Taking blocked PACs for Mobitz II
+src: brady ; als ; pm 39267806 Mobitz type II block: often overdiagnosed ; sp 29493981 Second-Degree Atrioventricular Block
+tx: g6;x:dev/pacer
+find: g5p;g5
+# heart
+@cell heart/conduct 2 | A beat drops without a warning
+? What does the constant PR tell you about the place of the block? | The place | x:ekg/mob2-heart-odd
++ The AV node works, so the block lies below it || Right. A tired AV node would slow down first. The bundles do not do that.
+- The block lies in the SA node || Then the P wave would be missing as well. Here it stands alone in the gap.
+- The block lies in the atria || The P waves are normal in shape and come on time.
+- There is no block, the heart just rests || The atria go on beating in the gap. They do not rest.
+# patient
+? Why is atropine not a safe plan here? | Atropine | g6
++ It speeds up the atria, and the sick bundle then loses even more waves || Right. The pulse can get slower after the dose. Pacing, or a drip that speeds up the ventricles, is the way.
+- It needs an hour until it works || Into a vein it works within one or two minutes.
+- It makes the QRS wider || Atropine does not act on the bundle branches.
+- It opens the vessels and the pressure falls || Atropine does not open the vessels.
+? He feels well in the evening and wants to go home until his pacemaker date next week. What do you tell him? | The risk | x:ekg/mob2-odd
++ He stays on the monitor until the pacemaker is in || Right. This block can become complete within one beat, and the backup may be slow or not come at all.
+- He may go if he does not drive || Driving is only one danger. He could fall on the stairs or lose his pulse in bed.
+- He may go with a portable monitor || It records what happens. It does not help him when it happens.
+- He may go, because so few beats are missing || How many are missing today says nothing about tonight.
+
+=== avb21 | heart:lyme | 20
+sign: Every second P wave has no QRS
+goal: Find the hidden P wave, and find out where the block lies.
+feel: A 26-year-old man has hiked the Appalachian Trail. A month after a round rash on his thigh he is dizzy and tired, and his knees ache. This morning his pulse is 43 and even.
+mech: The SA node keeps its normal rate, and only every second wave gets through ; The lone P wave often sits on the T wave and is easy to miss ; There are never two conducted beats in a row, so you cannot see whether the PR would grow ; This strip alone does not say whether it is Mobitz I or Mobitz II ; In Lyme disease the bacteria inflame the AV node, and the block changes within hours
+pulse: The pulse is even and half as fast as the atria. The long filling time makes each beat strong, so a healthy young heart copes for a while.
+look: Whenever a slow rhythm looks normal, search the T wave for a second P wave ; Narrow QRS: more likely the AV node. Wide QRS: more likely below it ; Record a long strip: two conducted beats in a row show the type ; Let him walk: a block in the AV node gets better, a block below it gets worse ; Ask about ticks, a rash, hiking and a drooping face ; Lyme antibodies, and an EKG every day
+plan: Be ready to pace, and treat the infection. In Lyme disease the block nearly always goes away.
+do: Admit him to a monitored bed: this is advised with symptoms, with a PR of 0.30 s or more, and with any higher block ; Ceftriaxone 2 g into a vein once a day ; Low pressure or fainting: atropine, then temporary pacing ; No permanent pacemaker while the antibiotic can still work ; Change to tablets when he is better, 14 to 21 days in all ; Another cause and a block below the node: treat it like Mobitz II
+num: Atria 86, ventricles 43: exactly half is the clue ; In twelve teenagers with Lyme disease the high-grade block was gone after 2 to 5 days of antibiotics
+err: Calling it sinus bradycardia ; A permanent pacemaker for a young person with an infection that can be cured
+src: brady ; pm 33417672 2020 IDSA/AAN/ACR guideline on Lyme disease ; pm 30377753 High-grade block in young people with Lyme disease ; sp 29493981 Second-Degree Atrioventricular Block
+tx: g4;x:dev/pacer
+# heart
+@cell heart/conduct 1-2 | Two places where a beat can be lost
+? The rate is 43. How do you prove that this is not sinus bradycardia? | The hidden P wave | x:ekg/avb21-near-half
++ With a second P wave halfway between the beats, often on the T wave || Right. Put the calipers on two P waves you are sure of, and look in the middle.
+- With the even gaps between the R waves || The gaps are even in both rhythms.
+- With the narrow QRS || The QRS is narrow in both rhythms.
+- With the rate, which is too low for the SA node || The SA node can be this slow, for example in sleep and in trained people.
+# patient
+? He walks down the hall, and his pulse rises from 43 to 90, with a P wave before each QRS. What have you learned? | The walking test | x:ekg/avb21-lad
++ The block lies in the AV node || Right. Effort and atropine speed up the node. With a block in the bundles more beats would have been lost.
+- The block lies in the bundle branches || Effort brings them more waves, and they would have lost more of them.
+- The block was an error of the monitor || The lone P waves on the strip were real.
+- The infection has been cured || One good walk does not show that. The block can come back within hours.
+? A colleague wants to implant a permanent pacemaker tomorrow. What do you say? | Lyme disease | g4
++ Wait for the antibiotic, and pace for a time if he needs it || Right. The block nearly always ends within days, and a permanent device would stay for life.
+- Yes, because a block of this degree never goes away || That is true for scars in the wiring. Here an infection is the cause.
+- Yes, but only when the rash has gone || The skin does not tell you how the heart is doing.
+- No, and he can go home today || He could lose every beat within hours. Nobody would see it at home.
+
+=== hgavb | heart:tavrchb | 20
+sign: Two or more P waves in a row have no QRS, but some waves still get through
+goal: Tell a block that is nearly complete from one that is complete, and act as if it were.
+feel: An 84-year-old woman, a retired nun, got a new aortic valve through the groin yesterday. This morning she sits up for breakfast and turns gray. Her pulse is 28.
+mech: The bundle of His runs just below the aortic valve ; The metal frame of the new valve presses on it, and the tissue swells in the first days ; Most waves stop there. Now and then one gets through, always after the same PR ; The next step is a complete block with a slow backup
+pulse: The atria squeeze three times for one squeeze of the ventricles. Each beat is large, but it cannot make up for a rate of 28.
+look: Count the P waves between two QRS complexes: two or more have no answer ; Is the PR the same in every conducted beat? Then some waves do get through ; Look at the EKG from before the valve: was there already a right bundle branch block? ; A new left bundle branch block after the valve needs an EKG every day ; Potassium, and drugs that slow the wiring
+plan: Pads on, lay her flat and pace. Nobody can say when the next wave gets through.
+do: Lay her flat, put the pads on, give oxygen if it is low ; Pace at once: over the wire if it is still in, otherwise through the skin ; Dopamine or epinephrine as a bridge. Atropine may be tried, but do not wait for it ; A block with symptoms that does not go away: a permanent pacemaker before she goes home
+num: About 1 in 9 people need a pacemaker after this kind of valve (US registry, 184,452 procedures) ; Atria 84, ventricles 28: three P waves for one QRS
+err: Waiting to see whether it gets better while she is gray ; Taking the temporary wire out too early when a bundle branch block is new
+src: brady ; pm 33190683 2020 ACC decision pathway on conduction problems after TAVR ; pm 38355267 Pacemakers after TAVR in the US registry
+tx: g5;x:dev/ppm
+# heart
+? Why can a new aortic valve cause this block? | The neighbor of the valve | x:dev/tavr
++ The bundle of His runs just below the valve and is pressed || Right. The frame and the swelling around it reach the wiring. The first days are the most dangerous.
+- The valve takes blood away from the SA node || The P waves come on time, so the SA node is well.
+- The valve makes the heart beat faster than the AV node can bear || Her atria run at 84. A healthy node passes that with ease.
+- The contrast dye has poisoned the wiring || Contrast dye can harm the kidneys. It does not block the wiring.
+? One wave in three gets through, always after a PR of 0.18 s. What does that prove? | Nearly complete | x:ekg/hgavb-lad
++ That a link between atria and ventricles is still there || Right. In a complete block the PR changes from beat to beat, because nothing belongs together.
+- That the block will go away by itself || It says nothing about the next hour.
+- That the AV node is the sick part || A sick AV node changes the PR from beat to beat.
+- That her pulse is safe for today || A single link can break at any moment.
+# patient
+? Which finding before the procedure would have warned you most? | The warning | x:leads/r_rbbb-V1
++ A right bundle branch block || Right. The valve presses on the left side. When the right side is already blocked, nothing is left.
+- A loud murmur || This is the sign of the narrow valve itself. Nearly every patient has it.
+- High blood pressure || It is frequent at her age and does not touch the wiring.
+- A resting rate of 88 || This rate only says that the SA node and the AV node are awake.
+? The next morning her own rhythm is back, with a new left bundle branch block. What now? | The day after | g6
++ Keep her on the monitor with an EKG every day, and send her home with a portable monitor || Right. The block can come back days later, so the watch goes on at home.
+- Take the wire out and send her home today || The dangerous days are not over, and nobody would see the next pause.
+- Start a beta blocker to protect the new valve || It slows the wiring and does nothing for the valve.
+- Nothing more, because the block is gone || A new bundle branch block says that the wiring is still under pressure.
+
+=== chb | heart:chb | 24
+sign: P waves and wide QRS complexes are both even, but they have nothing to do with each other
+goal: Prove that no wave gets through, and keep the patient alive until a pacemaker is in.
+feel: An 84-year-old man, a retired dentist who still plays golf, has fallen three times this week without a warning. He is breathless on the way to the car. His daughter says that his pulse is very slow.
+mech: No wave from the atria gets through any more ; The SA node keeps the atria at their normal rate ; Deep in the ventricles a backup spot fires 20 to 40 times a minute ; Its wave creeps from cell to cell, so the QRS is wide ; This backup can stop at any time without a warning
+pulse: You see this wave best when he lies half upright. The first heart sound is loud in one beat and soft in the next.
+look: March the P waves with the calipers: they go straight through the QRS complexes ; March the QRS complexes: they are even too ; Compare the PR of several beats: no two are alike ; Look for a cause you can remove: high potassium, a beta blocker, diltiazem, digoxin, a heart attack, Lyme disease ; Look for harm: confusion, low pressure, fluid in the lungs, injuries from the falls
+plan: Speed up the ventricles from outside, then a wire through a vein, then a permanent pacemaker.
+do: Lay him flat, pads on, oxygen if it is low ; Atropine 1 mg into a vein may be tried. With a wide QRS it often fails ; Low pressure or confusion: pace through the skin, with something for the pain, and feel for the pulse ; Dopamine 5 to 20 mcg/kg/min or epinephrine 2 to 10 mcg/min as a bridge ; A wire through a vein into the right ventricle ; A permanent pacemaker, unless the cause goes away
+num: Backup from the ventricles: 20 to 40 a minute ; Backup from the AV junction: 40 to 60 a minute
+warn: No lidocaine and no amiodarone for these wide beats. They are all that keeps him alive.
+err: Looking only at the QRS and calling it a slow rhythm ; Giving drugs against the wide beats
+src: brady ; als ; sp 31424783 Third-Degree Atrioventricular Block
+tx: g8;x:dev/pacer
+find: g7p;g7
+# heart
+@cell heart/conduct 3-4 | Two hearts in one
+? Why does he fall without any warning? | The falls | x:ekg/chb-pulse
++ The backup stops for some seconds, and the brain gets no blood || Right. After about ten seconds without a beat a person faints, often without feeling anything before.
+- The atria beat too fast to fill the ventricles || The atria beat at a normal rate, and the ventricles have a lot of time to fill.
+- His blood pressure rises suddenly || A high pressure does not make a person fall for some seconds and wake up clear.
+- The wide QRS keeps the aortic valve closed || The width shows the way of the wave. The valve opens when the pressure is high enough.
+# patient
+? Someone wants to give amiodarone, because the beats are wide. What could happen? | The wide beats | g8
++ The backup could stop, and nothing else would be left || Right. These beats are the rescue and not the disease.
+- The block could open again || Amiodarone slows the wiring. It does not open a block.
+- The QRS could get narrow again || The width comes from the place where the beat starts. The drug does not move this place.
+- Nothing, because the drug acts only in the atria || It acts in every part of the heart.
+? Pacing through the skin works at 70 a minute, and he is awake. What does he need most now? | Comfort and the next step | g8
++ Something for the pain, and a wire through a vein soon || Right. Each spike hurts. The pads are a bridge for hours, not for days.
+- A much higher current, to be on the safe side || A little above the threshold is enough. More current only hurts more.
+- A break of some minutes every hour to rest the skin || He depends on every spike. Nobody knows whether his own beats would come.
+- A drink and some food, because he is better || He may need sedation and a procedure within the hour.
+
+=== chbn | heart:icimyo | 20
+sign: P waves march through a slow, narrow and even rhythm
+goal: Recognize a complete block with a narrow backup, and ask why the wiring fails.
+feel: A 63-year-old realtor had her second infusion of immunotherapy for melanoma three weeks ago. Her eyelids droop in the evening, and combing her hair tires her arms. Yesterday she was dizzy on the stairs. Her pulse is 46.
+mech: No wave gets through the AV node ; The bundle of His just below it takes over, 40 to 60 times a minute ; Its beats use both branches, so the QRS is narrow ; In this woman immune cells, set free by the infusion, attack the heart muscle, the wiring, and the muscles of the eyes and shoulders ; The block can move down within hours, and then the backup gets slow and wide
+pulse: This backup is faster and steadier than one from the ventricles. Many people are only tired and breathless on the stairs.
+look: March the P waves: they go straight through the QRS complexes ; Narrow and 40 to 60: think of an inferior heart attack, Lyme disease, drugs, a block from birth, an inflamed heart ; Immunotherapy in the last months: troponin, CK, echocardiogram and heart MRI today ; Drooping lids and weak arms: measure the force of the breath, today and tomorrow
+plan: Be ready to pace, and stop the inflammation at once. The inflamed heart is the greater danger.
+do: Monitored bed, pads on, and a temporary wire early ; Stop the immunotherapy ; Methylprednisolone 1 g into a vein each day, started today ; No answer within a day or two: more drugs against the immune cells, such as abatacept and ruxolitinib, together with the cancer team ; Breathing muscles too weak: a ventilator before she is exhausted ; A permanent pacemaker when the block stays ; Other causes of this block: atropine often helps, because the block is in the AV node
+num: About 1 in 100 people on this treatment get trouble with the heart ; Of 220 with an inflamed heart muscle 83 died, about 4 in 10
+err: Seeing only the slow pulse and giving a date for a pacemaker next week ; Waiting for the MRI before the first dose of methylprednisolone
+src: brady ; pm 34724392 ASCO guideline on side effects of immunotherapy ; pm 39172480 Heart damage from immunotherapy: 589 trials ; pm 36815259 Abatacept and ruxolitinib for the inflamed heart
+tx: g9;g8;x:dev/pacer
+# heart
+? The block is complete, but the QRS is narrow. Where does the backup come from? | The backup | x:ekg/chbn-heart-beat
++ From the bundle of His, just below the block || Right. From there both branches get the wave, and both ventricles start together.
+- From the wall of the left ventricle || Then the wave would creep from cell to cell, and the QRS would be wide.
+- From the SA node || The SA node only runs the atria here. Its waves end at the AV node.
+- From the atria, over a second path || Then each P wave would have a QRS.
+? The next morning her QRS is wide, and the rate is 30. What has happened? | It gets worse | x:ekg/chb-heart-beat
++ The block has moved down, and a spot in the ventricles has taken over || Right. This backup is slower and less safe. She needs the wire now.
+- The methylprednisolone has widened the QRS || Steroids do not change the width of the QRS.
+- The inflammation is getting better || A slower rate and a wider QRS are a step in the wrong direction.
+- The P waves have become too weak to pass || A P wave is not weak or strong. It gets through or it does not.
+# patient
+? Why do you measure the force of her breath? | More than the heart | g7
++ The same attack can paralyze the breathing muscles || Right. Many of these patients die of weak breathing and not of the heart. The drooping lids are the warning.
+- The slow rate fills the lungs with water || You would hear that with a stethoscope and see it on an X-ray.
+- The melanoma has grown into the windpipe || That would give a noise with each breath. It does not make the eyelids droop.
+- The infusion narrows the airways like asthma || Then she would wheeze, and the air would come out slowly.
+
+=== afchb | heart:afrvr | 20
+sign: The baseline quivers, but the QRS complexes are slow and perfectly even
+goal: Notice that AF which turns even is a warning and not a cure.
+feel: The 76-year-old pharmacist is back. Her fast AF was treated with metoprolol, diltiazem and digoxin together. Now she is weak and sick to her stomach, and her pulse is 42. For the first time in weeks it is even.
+mech: The atria still quiver, so there are no P waves ; Three brakes on the AV node are too many: no wave gets through any more ; A backup below the block takes over, and a backup is always even ; Narrow QRS: it comes from the bundle of His. Wide QRS: it comes from the ventricles
+pulse: The pulse is slow and even. The atria do not squeeze and the beats are few, so the output is low.
+look: Slow and even in a person with AF: complete block until you know better ; Which drugs: beta blocker, diltiazem, verapamil, digoxin, amiodarone, or several of them ; Digoxin leaves through the kidneys: check creatinine, potassium and the digoxin level ; Nausea and yellow-green vision point to digoxin
+plan: Take the brakes away, treat the poison, and pace if she is unwell.
+do: Stop all drugs that slow the AV node ; Low pressure or confusion: atropine 1 mg, then pacing, or a drip of epinephrine or dopamine ; Too much digoxin with this rhythm: antibodies against digoxin into a vein ; Watch the potassium while the antibodies work: it falls ; When it has passed: one drug at a time, in a low dose ; Too slow on the smallest dose she needs: a pacemaker
+num: One vial of the antibodies binds 0.5 mg of digoxin ; Draw the level at least 6 hours after the last dose
+err: Being glad that the pulse is even at last ; Diltiazem and a beta blocker together, without a check the next day
+src: af ; brady ; pm 37721023 2023 AHA update on poisoning ; sp 29083729 Cardiac Glycoside and Digoxin Toxicity
+tx: g7@heart:digoxin;x:dev/pacer
+# heart
+? What tells you that no AF wave gets through any more? | The proof | x:ekg/afchb-crr-march
++ The gaps between the QRS complexes are all the same || Right. Waves that get through by chance would make them uneven.
+- The rate is under 60 || AF can be slow and still uneven, for example with a good dose of a beta blocker.
+- The QRS is narrow || It is narrow in most people with AF.
+- There are no P waves || They are missing in every AF.
+# patient
+? Her digoxin level is 3.4 ng/mL, the potassium 5.9 and the pressure 78/44. What treats the cause? | The antidote | g7@heart:digoxin
++ Antibodies that bind digoxin || Right. They start to work within an hour. Pace or give epinephrine until then.
+- A shock with 200 J || A shock is for fast rhythms. In a heart poisoned with digoxin it can set off VF.
+- Dialysis for four hours || Dialysis removes very little digoxin, because most of it sits in the tissues.
+- Potassium by mouth || Her potassium is already too high.
+? How could this have been prevented? | One brake at a time | x:ekg/afchb-lad
++ With one drug first, and a check of pulse and kidneys before a second one || Right. Two or three brakes on the AV node add up.
+- With a high first dose of a single drug || At 76, a high first dose can stop the AV node as well.
+- Without the blood thinner || It protects her brain and does not slow the heart.
+- With a tablet of atropine every day || Atropine makes the mouth dry and older people confused, and the AF would race again.
+
+=== rbbb | heart:asd | 22
+sign: A wide QRS that points up in V1, with a second, late peak
+goal: Recognize the late right ventricle in V1, and know when it is harmless and when it is not.
+feel: A 41-year-old yoga teacher lost the use of her right arm for an hour while she lifted a heavy box. The stroke team records an EKG. The rate is normal, but the QRS is wide.
+mech: The right bundle does not conduct ; The left ventricle starts on time over its own bundle ; Then the wave creeps through the muscle to the right ventricle, which follows late ; V1 lies in front of the right ventricle and sees this late wave coming: the second peak ; In I and V6 the same wave runs away: a wide S wave ; A hole between the atria has sent extra blood through her right ventricle for years, and stretched it
+pulse: The pulse is normal. The valve to the lungs closes late, so the second heart sound is split. With a hole between the atria the split is wide and does not change with the breath.
+look: V1 first: two peaks, the second one late and taller ; I and V6: a wide S wave at the end ; New or old? Compare with an earlier EKG ; New with breathlessness: a clot in the lung. New with chest pain: a heart attack of the front wall ; The ST segments can still be read in this block ; In a young person: listen for a wide fixed split and order an echocardiogram
+plan: The block itself needs no treatment. What you treat is the reason for it.
+do: No symptoms, an old block and a normal heart: nothing ; New with chest pain or breathlessness: all 12 leads again, troponin, and think of a clot in the lung ; Fainting with a bundle branch block: monitor, and look for pauses and AV block ; This woman: an echocardiogram with bubbles, then closing the hole and protection against the next stroke
+num: Complete from 0.12 s, incomplete from 0.11 s ; Found in 1.4% of men and 0.5% of women in a study of 18,441 people
+err: Calling the T wave that points down in V1 to V3 ischemia: it belongs to the block ; Sending a person with a new block and breathlessness home
+src: ekg3 ; pm 41411375 2025 ACC/AHA guideline on congenital heart disease in adults ; pm 22947613 Right bundle branch block in the Copenhagen City Heart Study ; sp 29939649 Right Bundle Branch Block
+tx: g4;g4p
+# heart
+## The same beat in 12 leads | x:leads/r_rbbb-V1-I-V6
+V1 looks at the heart from the front and the right. I and V6 look from the left. The same late wave comes toward one and runs away from the other.
+- V1: two peaks, the second one late and tall (rSR′)
+- I and V6: a wide S wave at the end
+- V1 to V3: the T wave points down. That belongs to the block
+? V1 shows two peaks. What makes the second one? | The second peak | x:ekg/rbbb-v1-heart-q
++ The right ventricle, which is activated late || Right. V1 lies right in front of it and sees the late wave coming.
+- The left ventricle, which is activated twice || Each ventricle is activated once in every beat.
+- The atria, which squeeze after the QRS || The atria make the P wave, and it stands before the QRS.
+- The T wave, which comes too early || The T wave is broad and follows later. Both peaks belong to the QRS.
+# patient
+? A 62-year-old man is suddenly breathless after a long flight. His EKG shows this block, and last year it was not there. What do you think of first? | A new block | x:leads/r_rbbb-V1
++ A clot in the lung that strains the right ventricle || Right. The stretched ventricle stretches its bundle. A fast heart and low oxygen fit as well.
+- A block from birth || Then last year's EKG would have shown it.
+- A panic attack || Fear makes the heart fast. It does not block a bundle.
+- A narrow aortic valve || It strains the left ventricle, and it does so over years.
+? How did a clot from her leg get into her brain? | The hole | g1
++ Through the hole between the atria, while she strained || Right. Straining raises the pressure on the right side for a moment, and blood passes to the left.
+- Through the lungs, which let clots pass || The lungs catch clots from the legs. This is one of their tasks.
+- Through the right bundle || The bundle is wiring in the wall. No blood flows in it.
+- Backward through the aortic valve || This valve has only blood from the left side in front of it.
+
+=== lbbb | heart:sgarb | 24
+sign: A wide QRS that points down in V1, with a broad, notched R wave in I and V6
+goal: Recognize the late left ventricle, and find a heart attack behind it.
+feel: A 73-year-old retired farmer was shoveling snow when a crushing pain in the chest took his breath. That was an hour ago. He is sweating. He knows that his EKG has looked abnormal for years.
+mech: The left bundle does not conduct ; The right ventricle and the septum start first, from right to left ; The big left ventricle follows late, through the muscle, so the QRS is wide ; V1 sees the wave run away: one deep, wide dip. I, aVL, V5 and V6 see it come: a broad R wave with a notch ; The recovery runs the wrong way too, so ST segment and T wave point away from the QRS, also without a heart attack
+pulse: The two walls of the left ventricle squeeze one after the other, and part of the force is lost. In a weak heart this matters.
+look: V1 first: down means left, up means right ; In chest pain compare the ST segment with the QRS, lead by lead. In this block they should point in opposite directions ; ST up 1 mm or more where the QRS points up: a closed artery ; ST down 1 mm or more in V1, V2 or V3: a closed artery ; ST up by more than a quarter of the depth of the S wave: a closed artery ; An old EKG to compare
+plan: With chest pain these three signs decide, and time is muscle. Without pain, look for the heart disease behind the block.
+do: Chest pain and one of the three signs: cath lab now ; Pain without a sign: repeat the EKG every 15 to 30 minutes, and call the heart specialist when the pain goes on or the pressure falls ; Aspirin 162 to 325 mg to chew, heparin ; New block without pain: an echocardiogram ; Weak heart (ejection fraction 35% or less) and a QRS of 0.15 s or more: pacing of both ventricles
+num: 0.12 s or more, often over 0.14 s ; The three signs are called the modified Sgarbossa criteria, and one of them is enough
+watch: A catheter in the right side of the heart can bruise the right bundle. In a person with this block nothing is left then: have pads on.
+err: Calling every ST change in this block normal ; Calling every ST change in this block a heart attack
+src: pm 40014670 2025 ACC/AHA guideline on acute coronary syndromes ; pm 22939607 The modified Sgarbossa criteria ; brady ; ekg3
+tx: g5;g5p
+# heart
+## The same beat in 12 leads | x:leads/r_lbbb-V1-I-V6
+V1 looks at the heart from the front and the right, and the wave runs away from it. I, aVL, V5 and V6 look from the left and see it come.
+- V1: one deep, wide dip
+- I and V6: a broad R wave with a notch, and no small Q wave before it
+- ST segment and T wave point the other way than the QRS
+? V1 shows a deep, wide dip. Why does the wave run away from V1? | The late side | x:ekg/lbbb-v1-heart-q
++ The left ventricle is activated last, and it lies away from V1 || Right. The last and largest part of the wave goes to the left and to the back.
+- The right ventricle is activated last || Then the end of the QRS would point toward V1.
+- The beat starts in the left atrium || The P waves are normal, so the beat starts where it should.
+- The electrodes sit on the wrong side of the chest || Then the P waves would look strange as well.
+# patient
+? In V5 and V6 his QRS points up, and the ST segment is up as well. What does it mean? | ST segment and QRS | x:leads/sgarb-V5-V6-st
++ An artery is closed, and he needs the cath lab now || Right. In this block the ST segment should point the other way than the QRS.
+- Nothing, because it is a part of his old block || Compare it with the picture of the plain block: there the ST segment in V6 goes down.
+- Nothing certain, so the troponin decides || It takes hours to rise, and the muscle dies in these hours.
+- Nothing can be read in this block || Reading it is harder, but possible. Compare the ST segment with the QRS, lead by lead.
+? A 66-year-old woman has this block, a QRS of 0.16 s and an ejection fraction of 28% in spite of all her tablets. What can help her heart? | Both walls together | x:dev/ppm
++ A pacemaker that starts both ventricles together || Right. The two walls squeeze at the same time again. Many of these hearts get stronger within months.
+- A pacemaker with one wire in the right ventricle || It starts the right side first, just as the block does.
+- A drug that opens the left bundle || There is no drug that does this.
+- An ablation of the right bundle || Then no bundle would be left.
