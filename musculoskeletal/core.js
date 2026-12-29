@@ -6,7 +6,7 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE, {kick: () => { S.dirty = true; }}); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=661';
+import {OrbitControls} from './OrbitControls.js?v=663';
 export {THREE};
 
 export const LAYERS = [
@@ -59,11 +59,11 @@ function muscleMat(axis, hue) {
     sh.vertexShader = 'attribute float aT; varying float vT; varying vec3 vOP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vOP = position; vT = aT;');
     sh.fragmentShader = 'varying vec3 vOP; varying float vT; uniform vec3 uU; uniform vec3 uV; uniform vec2 uShow;\nfloat sNoise(float x) { float i = floor(x), f = fract(x); return mix(fract(sin(i * 12.9898) * 43758.5453), fract(sin((i + 1.0) * 12.9898) * 43758.5453), f * f * (3.0 - 2.0 * f)); }\n' + sh.fragmentShader.replace('#include <color_fragment>',
       `#include <color_fragment>
-       float tk = smoothstep(0.3, 0.6, vT);
 #ifdef R3D_TONE
        float q1 = vR3dP.x, q2 = vR3dP.z;                 // across the fibers, from real3d.js
+       float qs = q1 + q2*0.7, tk = smoothstep(0.3, 0.6, vT + 0.2*sNoise(qs*4.0) + 0.14*sNoise(qs*13.0 + 5.0) - 0.17);      // strands of red run out into the white
 #else
-       float q1 = dot(vOP,uU), q2 = dot(vOP,uV);
+       float q1 = dot(vOP,uU), q2 = dot(vOP,uV), tk = smoothstep(0.3, 0.6, vT);
 #endif
        if (uShow.x < 0.5) {                                // muscles hidden: the tendon ends in strands of uneven length, all of it tendon
          float sa = q1 + q2*0.7, sb = q1*0.6 - q2;        // smooth from strand to strand, so that every strand ends in a point
@@ -119,10 +119,10 @@ export function principal(pos) {
 }
 
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=661')).json();
+  const meta = await (await fetch('meta.json?v=663')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=661')).unpackMesh('body.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=663')).unpackMesh('body.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('body.bin?v=24'); if (!res.ok) res = null; } catch (e) { res = null; }
@@ -162,7 +162,7 @@ export async function load(onProgress) {
   }
   // tendon portions of each muscle (precomputed per vertex: thin parts near the muscle ends)
   try {
-    const {default:b64, FLAT} = await import('./tendon.js?v=661');
+    const {default:b64, FLAT} = await import('./tendon.js?v=663');
     const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
     const w = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
     let o = 0;
@@ -175,7 +175,7 @@ export async function load(onProgress) {
 
 export function build(canvas) {
   renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); import('./perf.js?v=661').then(m => m.tune(renderer, () => { S.dirty = true; })).catch(() => {});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); import('./perf.js?v=663').then(m => m.tune(renderer, () => { S.dirty = true; })).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.localClippingEnabled = true;
@@ -549,7 +549,7 @@ export function zoneLabel(key) {
   const s = sk && z.subs.find(x => x[0] === sk); return s ? `${s[1]} (${z.n.toLowerCase()})` : z.n;
 }
 S.zoneMap = null; S.zone = null;
-export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=661')).json(); } catch (e) { S.zoneMap = {}; } }
+export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=663')).json(); } catch (e) { S.zoneMap = {}; } }
 export function showZone(key, dir) {
   S.zone = key || null;
   if (!key) { S.iso = null; applyLayers(); reExplode(); curRegion = null; view(dir || 'front'); emit('zone', null); return; }

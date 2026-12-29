@@ -3,7 +3,7 @@
 // MORE: [how it happens, [what the exam shows], what to expect afterward], merged into CASEMORE.
 // WHY2: reasons for the treatments and tests that casemore.js does not cover. WHYC: 'case:key' where the usual reason does not fit this patient.
 // A new case needs a VIT row when the patient is unstable, a child, or has numbers in the story; a MORE row; and a reason for each new treatment key.
-import {CASEMORE, TXWHY} from './casemore.js?v=660';
+import {CASEMORE, TXWHY} from './casemore.js?v=662';
 
 const VIT = {
   zoster:'88 138/80 16 97 99.0', sci_c3:'52 84/46 32 88 96.6', sci_c4:'54 88/48 30 91 96.8', sci_c5:'56 92/50 24 94 97.0', sci_c6:'64 102/62 15 97 98.0', sci_c7:'62 104/64 15 98 98.2', sci_t4:'48 210/110 18 97 98.4', sci_t6:'48 80/42 22 95 96.8', sci_t10:'92 112/68 18 97 98.2',

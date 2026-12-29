@@ -2,8 +2,8 @@
 // peripheral nerves, arteries and the veins used for vascular access. Every path is anchored to bone landmarks
 // (bone, slice of its height, fractions of that slice's box, offset in cm), so it follows fractures and pull apart.
 // Paths are approximate teaching drawings, not surgical anatomy.
-import {THREE, find1, landmark} from './core.js?v=661';
-import {INFO} from './anatomy.js?v=661';
+import {THREE, find1, landmark} from './core.js?v=663';
+import {INFO} from './anatomy.js?v=663';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 // P(bone, [slice from, to], [medial 0=lateral..1=medial, up, anterior], [lateral cm, up cm, anterior cm])
@@ -425,7 +425,7 @@ Object.assign(STRUCT, {
 });
 
 // ---------- regional detail: joint cartilage, menisci, bursae, extra ligaments, ear, face ----------
-const BURSA = 'bursa', ORG = 'organ', CONN = 'connective', CARTC = '#c3dce2', BCOLR = '#7fb8e0', FAT = '#e8cf7a';
+const BURSA = 'bursa', ORG = 'organ', CONN = 'connective', CARTC = '#c3dce2', BCOLR = '#e6cda6', FAT = '#e8cf7a';
 const RD = (n, kind, reg, path, r, info, more = {}) => ({n, kind, reg, amb:1, pts:typeof path === 'function' ? path : path ? pts(path) : undefined, r, info,
   col:{bursa:BCOLR, cartilage:CARTC, organ:'#d9a38c', connective:'#efe7d4', nerve:YEL}[kind], ...more});
 const blob = (n, reg, at, r, sq, info, more = {}) => RD(n, BURSA, reg, [at], r, info, {dots:1, sq, op:0.6, ...more});
@@ -541,7 +541,7 @@ Object.assign(STRUCT, {
     'Above the patella, between the quadriceps tendon and the femur. It opens into the knee joint, so a knee effusion fills it and bulges above the kneecap; it is a good place to aspirate a knee. Articularis genus pulls it up as the knee straightens.'),
   HOFFA:blob('Infrapatellar fat pad (Hoffa fat pad)', 'knee', P('tibia', [0.98, 1], [0.5, 0.5, 0.88], [0, 0.95, 0.1]), 1.0, [1.35, 0.95, 0.6],
     'Fat inside the capsule but outside the synovium, behind the patellar tendon. Pinching or inflammation of it (Hoffa fat pad impingement), often after a hyperextension injury, causes pain below and either side of the patellar tendon.', {col:FAT}),
-  PESB:blob('Pes anserine bursa', 'knee', P('tibia', [0.82, 0.87], [1, 0.5, 0.6], [-0.35, 0, 0]), 0.8, [0.35, 1.1, 1],
+  PESB:blob('Pes anserine bursa', 'knee', P('tibia', [0.82, 0.87], [1, 0.5, 0.6], [0.52, 0, 0]), 0.8, [0.25, 1.1, 1],   // between the three tendons and the inner collateral ligament
     'Under the joined tendons of sartorius, gracilis and semitendinosus ("say grace before tea") on the upper inner tibia, about 5 cm below the joint line. Pes anserine bursitis causes medial knee pain, common with knee osteoarthritis, obesity and in runners.'),
   BAKER:blob('Gastrocnemius-semimembranosus bursa (Baker cyst site)', 'knee', P('femur', [0.01, 0.06], [0.85, 0.5, 0], [0, 0, -0.7]), 0.8, [0.8, 1.3, 0.7],
     'At the back of the knee between the medial head of gastrocnemius and semimembranosus. It often connects with the joint, so fluid from osteoarthritis or a meniscal tear fills it as a Baker (popliteal) cyst. A ruptured cyst causes calf pain and swelling that mimics a DVT, so an ultrasound is needed.'),
@@ -556,7 +556,7 @@ Object.assign(STRUCT, {
     'Fat in the acetabular fossa, the bare floor of the socket that has no cartilage. It cushions the ligament of the head of the femur.', {dots:1, sq:[1, 1.2, 1], col:FAT, op:0.7}),
   ILIOPB:RD('Iliopsoas bursa', BURSA, 'hip', hipPt(J => [[J.c.clone().add(V(0, -0.3, 3.4)), 'h']]), 1.0,
     'The largest bursa around the hip, between the iliopsoas tendon and the front of the hip capsule, lateral to the femoral vessels. In some people it communicates with the joint. Iliopsoas bursitis causes groin pain; a large one can press on the femoral vein or nerve.', {dots:1, sq:[0.8, 1.4, 0.45], col:BCOLR, op:0.6}),
-  GTB:blob('Greater trochanteric bursa', 'hip', P('femur', [0.85, 0.91], [0, 0.5, 0.4], [0.8, 0, 0]), 1.3, [0.35, 1.3, 1],
+  GTB:blob('Greater trochanteric bursa', 'hip', P('femur', [0.85, 0.91], [0, 0.5, 0.4], [-0.71, -0.8, -0.6]), 1.3, [0.16, 1.2, 1],   // under the iliotibial tract, on the bone
     'Between gluteus maximus (and the iliotibial tract) and the greater trochanter. Lateral hip pain lying on that side is usually greater trochanteric pain syndrome, now known to be mostly gluteus medius and minimus tendinopathy rather than pure bursitis.'),
   ISCHB:blob('Ischiogluteal bursa', 'hip', P('hip bone', [0, 0.08], [0.55, 0.5, 0.2], [0, 0, -0.7]), 0.9, [0.9, 0.7, 0.4],
     'Over the ischial tuberosity, under gluteus maximus. Inflamed by long periods of sitting on hard surfaces ("weaver\'s bottom"); it can mimic a hamstring origin injury.'),
@@ -567,7 +567,7 @@ Object.assign(STRUCT, {
     'Thin cartilage on the shallow, pear-shaped socket, deepened by the labrum. A bony Bankart lesion breaks off its front lower rim.', {cap:capJoint('shoulder', false, 0.12), op:0.85}),
   SASD:blob('Subacromial-subdeltoid bursa', 'shoulder', P('humerus', [0.93, 0.98], [0.1, 0.5, 0.55], [0.55, 0.45, 0]), 1.6, [0.5, 0.35, 1.1],
     'The largest bursa in the body, between the acromion and deltoid above and the rotator cuff below. Inflamed in impingement and rotator cuff disease; the subacromial injection goes here. A full-thickness cuff tear lets joint fluid leak into it.'),
-  SUBSCB:blob('Subscapular bursa', 'shoulder', P('scapula', [0.78, 0.86], [0.1, 0.5, 1], [0, 0, 0.4]), 0.7, [1, 1, 0.6],
+  SUBSCB:blob('Subscapular bursa', 'shoulder', P('scapula', [0.78, 0.86], [0.1, 0.5, 1], [-1.4, -0.2, -2.4]), 0.7, [1, 0.85, 0.4],   // behind subscapularis, on the neck of the scapula
     'Under the subscapularis tendon at the front of the scapular neck. It opens into the joint through a gap between the glenohumeral ligaments, and loose bodies can collect in it.'),
   THL:RD('Transverse humeral ligament', LIG, 'shoulder', [P('humerus', [0.89, 0.92], [0.3, 0.5, 1], null, 1), P('humerus', [0.89, 0.92], [0.55, 0.5, 1], null, 1)], 0.14,
     'Bridges the bicipital groove between the greater and lesser tubercles and holds the long head of biceps tendon in it. When it and the subscapularis tear, the tendon can slip out of the groove.'),
@@ -589,9 +589,9 @@ Object.assign(STRUCT, {
     'Fibrous rings that hold the flexor tendons against the bones. A1 at the knuckle is where trigger finger catches and is released. A2 and A4 are the most important for preventing bowstringing; climbers rupture A2 (and A4) with a pop.',
     {bundle:[['second metacarpal bone', [0, 0.12]], ['proximal phalanx of index finger', [0.55, 0.8]], ['proximal phalanx of index finger', [0, 0.1]], ['middle phalanx of index finger', [0.4, 0.65]], ['middle phalanx of index finger', [0, 0.1]]].map(([b, sl]) => [P(b, sl, [0.15, 0.5, 0.9], [0.1, 0, 0.25]), P(b, sl, [0.5, 0.5, 1], [0, 0, 0.32]), P(b, sl, [0.85, 0.5, 0.9], [0.1, 0, 0.25])])}),
   // ===== ankle and foot =====
-  RETROCB:blob('Retrocalcaneal bursa', 'ankle', P('calcaneus', [0.62, 0.8], [0.5, 0.5, 0], [0, 0, -0.3]), 0.6, [0.9, 1, 0.5],
+  RETROCB:blob('Retrocalcaneal bursa', 'ankle', P('calcaneus', [0.62, 0.8], [0.5, 0.5, 0], [-0.8, 0.85, 1.55]), 0.6, [0.9, 1, 0.75],   // in the wedge between the tendon and the bone
     'Between the Achilles tendon and the upper back of the calcaneus. Inflamed with insertional Achilles tendinopathy and a prominent heel bump (Haglund deformity); also in reactive and inflammatory arthritis.'),
-  RETROACH:blob('Subcutaneous calcaneal bursa', 'ankle', P('calcaneus', [0.6, 0.78], [0.5, 0.5, 0], [0, 0, -1.4]), 0.55, [0.9, 1, 0.4],
+  RETROACH:blob('Subcutaneous calcaneal bursa', 'ankle', P('calcaneus', [0.6, 0.78], [0.5, 0.5, 0], [-0.9, 0.2, -0.15]), 0.55, [0.9, 1, 0.33],   // on the back of the tendon
     'Between the skin and the Achilles tendon. Friction from the heel counter of a shoe causes "pump bump" bursitis.'),
   CAPTAL:RD('Articular cartilage of the talar dome', CART, 'ankle', null, 0,
     'Covers the top of the talus where it meets the tibia. Inversion injuries can chip it (osteochondral lesion of the talus): ankle pain and swelling that persist months after a "simple" sprain.',
