@@ -1,0 +1,859 @@
+# The patient's own illness in the list of look-alikes that its case uses (tools/ddx/src/*.txt).
+# One list serves many cases, so it often names the illness of the patient as well. A lesson must not ask
+# "Which finding would make you think of thalassemia instead?" when the patient has thalassemia.
+#
+#   sim:case : first words of the name in the list ; another one
+#   Name      left out of the questions and of the page "What else could it be?"
+#   =Name     left out too, and the clue behind this name is what settles the diagnosis here
+#             (the list's own "=" line is about the whole group)
+#   ~         the list fits, its "=" line does not: not shown
+#   -         the list is about something else: no look-alike pages
+#   no tip    the list's "*" line is about another illness of the group: not shown
+#
+# A new case that joins a shared list needs a line here. A case that fits no list gets its own entry in tools/ddx/src/own-entries.txt.
+
+## brain-sim
+brain-sim:aica : =Lateral pontine (AICA) syndrome ; no tip
+brain-sim:rcad : =Arterial dissection
+brain-sim:ichaa : =Cerebral amyloid angiopathy
+brain-sim:ichavm : =Arteriovenous malformation
+brain-sim:ichcoc : =Drug-related (cocaine,
+brain-sim:alf : Metabolic encephalopathy
+brain-sim:xhyg : Subdural hygroma
+brain-sim:ftd : Other degenerative dementias
+brain-sim:vad : Other degenerative dementias
+brain-sim:dlb : Other degenerative dementias
+brain-sim:hd : Other degenerative dementias
+brain-sim:ana5 : Hyponatremia (cerebral salt
+brain-sim:endo : =Infective endocarditis
+brain-sim:canc : =Cancer-associated
+brain-sim:ichmyc : =Septic (mycotic) aneurysm
+brain-sim:ichmel : =Hemorrhagic metastasis
+brain-sim:ichecl : =Drug-related (cocaine,
+brain-sim:sdhkid : =Nonaccidental injury (infant)
+brain-sim:vdizzy : =Posterior circulation stroke
+brain-sim:vseiz : =Cerebral amyloid angiopathy
+brain-sim:vfever : =Endocarditis with emboli
+brain-sim:vdiplo : =Posterior circulation stroke
+brain-sim:ftdals : Other degenerative dementias
+brain-sim:eawd : =Alcohol withdrawal
+brain-sim:eawsz : Alcohol withdrawal seizure
+brain-sim:ecam : =Delirium
+brain-sim:ecamhypo : =Delirium
+brain-sim:xvent : Ventriculitis
+brain-sim:xtbm : Tuberculous meningitis
+brain-sim:xcrypt : Cryptococcal meningitis
+brain-sim:xtoxo : Toxoplasmosis
+brain-sim:xsde : Subdural empyema
+brain-sim:xcavm : Cavernous malformation
+brain-sim:xdavf : Dural arteriovenous fistula
+brain-sim:xpcnsl : Primary brain lymphoma
+brain-sim:xadem : ADEM
+brain-sim:xmigr : Migraine with aura
+brain-sim:xtens : Tension-type headache
+brain-sim:xclus : Cluster headache
+brain-sim:xfoce : Focal seizures from the temporal
+brain-sim:xetre : Essential tremor
+brain-sim:xtga : Transient global amnesia
+brain-sim:xsih : Spontaneous CSF leak
+brain-sim:xchia : Chiari malformation type I
+brain-sim:xnarc : Narcolepsy type 1
+brain-sim:xfebr : Simple febrile seizure
+brain-sim:xabsn : Childhood absence epilepsy
+brain-sim:xspas : Infantile spasms
+
+## heart
+heart:aoendo : =Endocarditis
+heart:afrvr : =Atrial fibrillation
+heart:svt : =AV nodal re-entry
+heart:pacefail : =Failure to capture
+heart:postopaf : =Atrial fibrillation
+heart:aflutter : =Atrial flutter
+heart:mat : =Multifocal atrial tachycardia
+heart:storm : =Thyroid storm
+heart:myxed : =Myxedema
+heart:oversense : =Oversensing
+heart:undersense : =Undersensing
+heart:holiday : =Atrial fibrillation
+heart:brady-drugs : Hyperkalemia
+heart:last : Local anesthetic toxicity
+heart:vasoplegia : Vasoplegia
+heart:mediastinitis : Deep sternal infection
+heart:devinfect : Device infection
+heart:vsd : Ventricular septal defect
+heart:tr : Severe tricuspid regurgitation
+heart:htnnew : Primary hypertension
+heart:pots : POTS
+heart:carsinus : Carotid sinus syndrome
+heart:bav : Bicuspid aortic valve
+heart:arf : Acute rheumatic fever
+heart:cpvt : CPVT
+heart:hlhs : Hypoplastic left heart
+heart:triatresia : Tricuspid atresia
+heart:ebstein : Ebstein anomaly
+heart:truncus : Truncus arteriosus
+heart:tapvr : Blocked anomalous lung veins
+heart:avcanal : Atrioventricular canal
+heart:pvstenosis : Pulmonary valve stenosis
+
+## lungs
+lungs:trali : =TRALI
+lungs:ohs : =Obesity hypoventilation
+lungs:effusion : Heart failure ; Malignancy ; Transudate vs exudate
+lungs:cteph : =Chronic thromboembolic disease
+lungs:mainstem : =Displacement
+lungs:dope-disp : =Displacement
+lungs:dope-obst : =Obstruction
+lungs:dope-equip : =Equipment
+lungs:opioid : =Opioid or sedative effect
+lungs:mg : =Neuromuscular weakness
+lungs:co : Carbon monoxide poisoning ; Cyanide poisoning
+lungs:lungca : =Central tumor
+lungs:chylo : =Chylothorax ; Transudate vs exudate
+lungs:ptx-secondary : =Pneumothorax
+lungs:gbs-lung : =Neuromuscular weakness
+lungs:als-niv : =Neuromuscular weakness
+lungs:eff-mal-left : =Malignancy ; Transudate vs exudate
+lungs:opioid-pca : =Opioid or sedative effect
+lungs:hep-hydrothorax : =Hepatic hydrothorax ; Transudate vs exudate
+lungs:burn-airway : Inhalation injury with laryngeal
+lungs:burn-eschar : Circumferential chest eschar
+lungs:trach-disp : Displaced tube (false passage)
+lungs:trach-bleed : Tracheo-innominate artery fistula
+lungs:air-leak : Bronchopleural fistula
+lungs:ace-angio : ACE inhibitor angioedema
+lungs:methb : Methemoglobinemia
+lungs:ipa : Invasive aspergillosis
+lungs:bronch-rupture : Torn main bronchus
+lungs:diaph-rupture : Ruptured diaphragm
+lungs:ludwig : Ludwig angina
+lungs:asthma-step : Asthma not under control
+lungs:copd-stable : COPD
+lungs:bronchitis : Acute bronchitis
+lungs:osa : Obstructive sleep apnea
+lungs:sarcoid : Sarcoidosis
+lungs:hp : Hypersensitivity pneumonitis
+lungs:silicosis : Silicosis
+lungs:meso : Mesothelioma
+lungs:croup : Croup
+lungs:bronchiolitis : Bronchiolitis
+lungs:pertussis : Whooping cough
+lungs:rds : Respiratory distress syndrome
+lungs:meconium : Meconium aspiration with
+lungs:cdh : Diaphragmatic hernia
+lungs:trapped-lung : Malignant effusion with a lung
+
+## renal
+renal:prerenal : =Prerenal
+renal:atn : =Acute tubular necrosis
+renal:contrast : Acute tubular necrosis
+renal:vanc : =Acute tubular necrosis
+renal:clot : =Bladder clot
+renal:anca : =ANCA vasculitis
+renal:psgn : =Post-streptococcal
+renal:lupus : =Lupus nephritis
+renal:siadh : =Euvolemic (SIADH)
+renal:odsrisk : =Hypovolemic
+renal:hyperna : =Water loss with no access to water
+renal:cdi : =Central diabetes insipidus
+renal:lithium : =Nephrogenic diabetes insipidus
+renal:dka : =Ketoacidosis
+renal:toxalc : =Toxic alcohols
+renal:lactic : =Lactic acidosis
+renal:rta1 : =Distal (type 1) RTA
+renal:rta4 : =Type 4 RTA
+renal:metalk : =Vomiting or NG suction
+renal:citrate : =Citrate accumulation
+renal:reject : =Acute rejection
+renal:avfthromb : =Thrombosis
+renal:infarct : =Renal infarction
+renal:bladrup : =Urethral injury
+renal:adpkd : =Polycystic kidney disease
+renal:iga : =IgA nephropathy
+renal:bk : =BK virus nephropathy
+renal:graftrvt : =Renal vein or artery thrombosis
+renal:gitelman : =Bartter or Gitelman
+renal:acyclo : =Cholesterol emboli or crystal
+renal:malhtn : =Malignant hypertension
+renal:eudka : =Ketoacidosis
+renal:potomania : =Low solute intake (beer
+renal:csw : =Hypovolemic
+renal:tacro : =Calcineurin inhibitor toxicity
+renal:cbiblock : =Bladder clot
+renal:hdline : =Infection
+renal:avfsteal : =Steal syndrome
+renal:crrtclot : =Filter clotting
+renal:gentatn : =Acute tubular necrosis
+renal:asbconf : =Asymptomatic bacteriuria
+renal:thiazna : Hypovolemic
+renal:eah : Euvolemic (SIADH)
+renal:postopret : =Drug-induced retention
+renal:nagma : =Saline (hyperchloremic) acidosis
+renal:fanconi : =Proximal (type 2) RTA or Fanconi
+renal:methanol : =Toxic alcohols
+renal:ahus : Atypical HUS (complement-mediated)
+renal:oab : Overactive bladder
+renal:ic : Interstitial cystitis (bladder
+renal:igav : IgA vasculitis
+renal:puv : Posterior urethral valves
+
+## blood
+blood:ida : =Iron deficiency
+blood:b12 : =B12 deficiency
+blood:thal : =Thalassemia trait
+blood:aiha : =Warm autoimmune hemolysis
+blood:sickle : =Acute chest syndrome
+blood:g6pd : =G6PD deficiency
+blood:warfarin : =Warfarin
+blood:doac : =Factor Xa inhibitors (apixaban,
+blood:hemo : =Hemophilia A or B
+blood:ahtr : =Acute hemolytic reaction
+blood:taco : =TACO
+blood:trali : =TRALI
+blood:fnhtr : =Febrile non-hemolytic reaction
+blood:aml : =Acute myeloid leukemia
+blood:apl : =Acute promyelocytic leukemia
+blood:cll : =CLL
+blood:dka : =Ketoacidosis
+blood:siadh : =Euvolemic (SIADH)
+blood:nagma : =Saline (hyperchloremic) acidosis
+blood:vomit : =Vomiting or NG suction
+blood:copd : =Oxygen-induced hypercapnia
+blood:alf : =Acetaminophen
+blood:cirrhosis : Hepatic encephalopathy ; Hyponatremia
+blood:sepsis : =Lactic acidosis
+blood:hlh : =HLH
+blood:dress : =DRESS
+blood:asplenia : =Overwhelming post-splenectomy
+blood:shock_lac : =Lactic acidosis
+blood:mixed3 : =Mixed disorder
+blood:osm_gap : =Toxic alcohols
+blood:aki_pre : =Prerenal
+blood:atn : =Acute tubular necrosis
+blood:rta1 : =Distal (type 1) RTA
+blood:hypona_beer : =Low solute intake (beer
+blood:hypomg : =Hypomagnesemia
+blood:hypernat : =Water loss with no access to water
+blood:pseudohypona : =Pseudohyponatremia
+blood:malaria : =Malaria
+blood:ebv : =Infectious mononucleosis
+blood:hivsero : =Acute HIV
+blood:hellp : =HELLP
+blood:afl_preg : =Acute fatty liver of pregnancy
+blood:preg_norm : =Normal pregnancy
+blood:dilution : =Dilutional coagulopathy
+blood:postop_na : =Euvolemic (SIADH)
+blood:insulinoma : =Insulinoma
+blood:clumped : =Pseudothrombocytopenia
+blood:drip_arm : =Drip arm contamination
+blood:cold_agg : =Cold agglutinin disease
+blood:cml : =Chronic myeloid leukemia
+blood:myelofib : =Myelofibrosis
+blood:aplastic : =Aplastic anemia
+blood:pnh : =PNH
+blood:mgus : =MGUS
+blood:hyperviscosity : =Hyperviscosity
+blood:spherocyt : =Hereditary spherocytosis
+blood:acq_hemo : =Acquired hemophilia
+blood:vwd_mild : =Von Willebrand disease
+blood:underfill : =Underfilled citrate tube
+blood:xii : =Factor XII deficiency
+blood:doac_test : Factor Xa inhibitors (apixaban, ; Dabigatran
+blood:hep_resist : =Heparin resistance
+blood:dka_eu : =Ketoacidosis
+blood:aka : =Ketoacidosis
+blood:di_central : =Central diabetes insipidus
+blood:hypervent : =Respiratory alkalosis from anxiety
+blood:cbd_stone : =Acute cholangitis ; Choledocholithiasis
+blood:haemochrom : =Hereditary hemochromatosis
+blood:osteomalacia : =Osteomalacia
+blood:paget : =Paget disease
+blood:reactive_plt : =Iron deficiency
+blood:leukemoid : =Leukemoid reaction
+blood:preop_anaemia : =Iron deficiency
+blood:b12_mma : =B12 deficiency
+blood:snakebite_dic : Venom-induced consumption ; Disseminated intravascular
+blood:etoh_refeed : =Alcohol withdrawal
+blood:clabsi_sa : Central line bloodstream infection
+blood:candidemia : Candidemia from the line
+blood:crs : Cytokine release syndrome
+blood:dlbcl : Large B-cell lymphoma
+blood:septic_plt : Contaminated platelets
+blood:dhtr : Delayed hemolytic transfusion
+blood:agvhd : Acute graft-versus-host disease
+blood:fvl : Factor V Leiden
+blood:mds : Myelodysplastic syndrome
+blood:aplcrisis : Aplastic crisis (parvovirus B19)
+blood:mtxtox : Methotrexate toxicity
+blood:cellulitis : Cellulitis
+blood:sjsten : Stevens-Johnson syndrome and TEN
+blood:skinfail : Acute skin failure
+blood:thalmajor : =Beta thalassemia major
+blood:splenseq : Splenic sequestration
+blood:leadpb : =Lead poisoning
+
+## nervous-system
+nervous-system:central : =Central cord
+nervous-system:anterior : =Anterior cord
+nervous-system:brown : =Brown-Séquard
+nervous-system:posterior : =Posterior cord
+nervous-system:scd : =B12 deficiency (subacute combined
+nervous-system:conus : =Conus medullaris
+nervous-system:erb : =Erb (upper trunk)
+nervous-system:klumpke : =Klumpke (lower trunk)
+nervous-system:ain : =Anterior interosseous palsy
+nervous-system:pin : =Posterior interosseous palsy
+nervous-system:ulnar : Guyon canal vs elbow
+nervous-system:guyon : Guyon canal vs elbow
+nervous-system:winging : =Long thoracic nerve
+nervous-system:meralgia : Positioning injury
+nervous-system:dpn : =Diabetes
+nervous-system:umn7 : =Stroke
+nervous-system:cn3c : =Compressive (PCom aneurysm or
+nervous-system:cn3d : =Microvascular (diabetic)
+nervous-system:cn6 : =Raised ICP
+nervous-system:rln : =Recurrent laryngeal nerve
+nervous-system:phrenic : =Phrenic nerve palsy
+nervous-system:cn11 : =Spinal accessory nerve
+nervous-system:cidp : =CIDP
+nervous-system:cn12 : =Carotid dissection
+nervous-system:ramsay : =Ramsay Hunt
+nervous-system:lyme : =Lyme disease
+nervous-system:sci_t6 : Neurogenic vs hemorrhagic shock
+nervous-system:dcs : =Decompression sickness
+nervous-system:nmosd : =Neuromyelitis optica
+nervous-system:copper : =Copper deficiency
+nervous-system:davf : =Spinal dural AV fistula
+nervous-system:flail : =Root avulsion
+nervous-system:stinger : =Brachial plexus stretch (stinger)
+nervous-system:ntos : =Neurogenic thoracic outlet
+nervous-system:rtplex : =Radiation plexopathy vs tumor
+nervous-system:dlrpn : =Diabetic radiculoplexus neuropathy
+nervous-system:ssn : =Suprascapular nerve
+nervous-system:kdisl : Popliteal artery injury
+nervous-system:tick : =Tick paralysis
+nervous-system:vasc : =Vasculitic mononeuritis multiplex
+nervous-system:cipn : =Chemotherapy
+nervous-system:uncal : =Compressive (PCom aneurysm or
+nervous-system:mg_mg : =Millard-Gubler (ventral pons)
+nervous-system:dejer : =Medial medullary (Dejerine)
+nervous-system:weber : =Weber (midbrain)
+nervous-system:parasag : =Parasagittal meningioma
+nervous-system:nonunion : =Non-union
+nervous-system:acdfrln : =Recurrent laryngeal nerve
+nervous-system:opll : =Central cord
+nervous-system:fbss : ~
+nervous-system:csfleak : =CSF leak
+nervous-system:screw : =Misplaced screw
+nervous-system:ssi : =Infection
+nervous-system:adjseg : =Adjacent segment disease
+nervous-system:lipo : =Epidural lipomatosis
+nervous-system:vfall : =Spinal cord or nerve lesion
+nervous-system:x4_tdiab : =Diabetic truncal radiculopathy ; no tip
+nervous-system:x4_lepto : =Leptomeningeal metastases ; no tip
+nervous-system:x4_tabes : =Tabes dorsalis
+nervous-system:x4_htlv : =HTLV-1 myelopathy
+nervous-system:x4_hsp : =Hereditary spastic paraplegia
+nervous-system:x4_radmy : =Radiation myelopathy or plexopathy
+nervous-system:x4_lsplex : =Tumor infiltration
+nervous-system:x4_lstrunk : =Lumbosacral plexopathy
+nervous-system:x4_pronsyn : =Pronator syndrome
+nervous-system:x4_acts : =Acute carpal tunnel
+nervous-system:x4_lead : =Lead neuropathy
+nervous-system:x4_lith : Positioning injury
+nervous-system:x4_myos : =Polymyositis or dermatomyositis
+nervous-system:x4_cmt : =Hereditary (CMT)
+nervous-system:x4_hu : =Paraneoplastic
+nervous-system:x4_sarc : =Sarcoidosis or Guillain-Barré
+nervous-system:x4_horn : =Carotid dissection
+nervous-system:x4_iih : =Raised ICP
+nervous-system:x4_vest : Vestibular neuritis
+nervous-system:x4_todd : =Todd paresis
+nervous-system:x4_fnd : =Functional limb weakness
+nervous-system:x5_statin : =Statin myopathy
+nervous-system:x5_dmd : =Muscular dystrophy
+nervous-system:x5_ibm : =Inclusion body myositis
+nervous-system:x5_sma : =Spinal muscular atrophy
+nervous-system:x5_pott : =Tuberculous spondylitis (Pott)
+nervous-system:x5_discitis : =Bacterial discitis
+nervous-system:x5_alcneur : =Alcohol and B12
+nervous-system:x5_phn : =Postherpetic neuralgia
+nervous-system:x5_morton : =Morton neuroma
+nervous-system:x5_rls : =Restless legs syndrome
+nervous-system:x6_anticholinergic : Anticholinergic toxidrome
+nervous-system:x6_sympathomimetic : Sympathomimetic toxidrome
+nervous-system:x6_opioid : Opioid toxidrome
+nervous-system:x6_serotonin : Serotonin syndrome
+nervous-system:x6_snakebite : Neurotoxic envenoming (elapid)
+nervous-system:x7_benzo : Benzodiazepine overdose
+nervous-system:x7_baclofen : Baclofen withdrawal
+nervous-system:x7_opioidwd : Opioid withdrawal
+nervous-system:x7_iron : Iron overdose
+nervous-system:x8_mdd : Major depression
+nervous-system:x8_mania : Bipolar mania
+nervous-system:x8_psychosis : Schizophrenia
+nervous-system:x8_anx : Panic attacks with generalized
+nervous-system:x8_ptsd : PTSD
+nervous-system:x8_oud : Opioid use disorder
+nervous-system:x8_an : Anorexia nervosa
+nervous-system:x8_cat : Catatonia
+nervous-system:x8_adhd : ADHD
+nervous-system:x8_bppv : BPPV
+nervous-system:x8_men : Ménière disease
+nervous-system:x8_ssnhl : Sudden sensorineural hearing loss
+nervous-system:x8_sbif : Myelomeningocele
+nervous-system:x8_cp : Cerebral palsy
+nervous-system:x9_contus : =Blood in the cord
+nervous-system:x9_neurap : =Short-lived cord block
+nervous-system:x9_ascend : =Climbing level
+nervous-system:x9_disc : =Something still pressing
+nervous-system:x9_sdh : =Epidural or subdural hematoma
+nervous-system:x9_ptsyr : =Post-traumatic syrinx
+nervous-system:x9_fce : =Fibrocartilaginous embolism
+nervous-system:x9_l3burst : =Burst fracture
+nervous-system:x9_t67cut : =Fracture-dislocation
+
+## vascular
+vascular:kneedis : Popliteal artery injury
+vascular:takayasu : =Takayasu arteritis
+vascular:raynaud : =Secondary Raynaud
+vascular:popent : =Popliteal entrapment
+vascular:icadis : =Arterial dissection
+vascular:symaaa : =Ruptured or leaking aneurysm
+vascular:renalinf : =Renal infarction
+vascular:tosa : =Arterial thoracic outlet
+vascular:dass : =Steal syndrome
+vascular:frostbite : =Frostbite
+vascular:avfem : =AV fistula
+vascular:iliacan : =Ruptured or leaking aneurysm
+vascular:hat : =Hepatic artery thrombosis
+vascular:pcomm : =Compressive (PCom aneurysm or
+vascular:avm : =Arteriovenous malformation
+vascular:avfthr : =Thrombosis
+vascular:raynaudprim : Primary Raynaud
+vascular:varicose : Varicose veins from leaking valves
+vascular:lymphedema : Lymphedema
+
+## digestive
+digestive:div : =Diverticular bleed
+digestive:he : =Hepatic encephalopathy
+digestive:apap : =Acetaminophen
+digestive:abscess : =Pyogenic abscess
+digestive:hcc : =Hepatocellular carcinoma
+digestive:chole : =Acute cholecystitis
+digestive:cholang : =Acute cholangitis
+digestive:acalc : =Acute cholecystitis
+digestive:volv : =Sigmoid volvulus
+digestive:ogilvie : =Ogilvie syndrome
+digestive:hernia : =Strangulation
+digestive:cdi : =C. difficile
+digestive:asuc : =Ulcerative colitis
+digestive:food : =Food bolus impaction
+digestive:battery : =Button battery
+digestive:achal : =Achalasia
+digestive:gerd : =Reflux disease
+digestive:dieul : =Dieulafoy lesion
+digestive:angio : =Angiodysplasia
+digestive:meckel : =Meckel diverticulum
+digestive:shockliv : =Ischemic hepatitis
+digestive:mirizzi : =Mirizzi syndrome
+digestive:cvolv : =Cecal volvulus
+digestive:lbo : =Colon cancer
+digestive:gvolv : =Gastric volvulus
+digestive:goo : =Gastric outlet obstruction
+digestive:coeliac : =Celiac disease
+digestive:typhlitis : =Typhlitis
+digestive:hpyl : =H. pylori ulcer
+digestive:zenker : =Zenker diverticulum
+digestive:oescancer : =Cancer
+digestive:hos : =Bile acid diarrhea or high-output
+digestive:gca : =Gastric cancer
+digestive:zes : =Gastrinoma
+digestive:gp : =Gastroparesis
+digestive:psc : =Primary sclerosing cholangitis
+digestive:pbc : =Primary biliary cholangitis
+digestive:hh : =Hereditary hemochromatosis
+digestive:wilson : =Autoimmune or Wilson
+digestive:microcol : =Microscopic colitis
+digestive:rectca : =Rectal cancer
+digestive:haem : =Hemorrhoids
+digestive:fissure : =Anal fissure
+digestive:perianal : =Perianal abscess
+digestive:aih : =Autoimmune hepatitis
+digestive:aflp : =Acute fatty liver of pregnancy
+digestive:smas : =SMA syndrome
+digestive:ileusspine : =Paralytic ileus
+digestive:dili : =Drug-induced liver injury
+digestive:bileleak : =Bile leak
+digestive:cbdcolic : =Choledocholithiasis ; Biliary colic
+digestive:gastroaki : =Prerenal
+digestive:impaction : =Fecal impaction with overflow
+digestive:ibs : =Irritable bowel syndrome
+digestive:pyloric : =Pyloric stenosis
+digestive:pegout : =PEG dislodged early
+digestive:thromhaem : =Thrombosed external hemorrhoid
+digestive:liverlac : Liver laceration
+digestive:pancduo : Pancreas or duodenum injury
+digestive:seatbelt : Bowel or mesentery tear
+digestive:rygbih : Internal hernia
+digestive:paraeso : Paraesophageal hernia
+digestive:hepc : Chronic hepatitis C
+digestive:gilbert : Gilbert syndrome
+digestive:lactose : Lactose intolerance
+digestive:sibo : Bacterial overgrowth
+digestive:giardia : Giardia
+digestive:esostrict : Reflux stricture
+digestive:femhernia : Strangulated femoral hernia
+digestive:shortbowel : Short bowel syndrome
+digestive:a1at : Alpha-1 antitrypsin deficiency
+digestive:intussus : Intussusception
+digestive:volvulusnb : Malrotation with volvulus
+digestive:hirsch : Hirschsprung disease
+digestive:nec : Necrotizing enterocolitis
+digestive:bilatresia : Biliary atresia
+digestive:gastrosch : Gastroschisis
+
+## endocrine
+endocrine:edka : =Euglycemic DKA
+endocrine:su : =Sulfonylurea
+endocrine:siadh : =Euvolemic (SIADH)
+endocrine:cdi : =Central diabetes insipidus
+endocrine:csw : =Hypovolemic
+endocrine:hypercal : =Cancer (PTHrP or bone metastases)
+endocrine:insulinoma : =Insulinoma
+endocrine:graves : =Graves disease
+endocrine:hashi : =Hashimoto
+endocrine:nodule : =Papillary carcinoma
+endocrine:subacute : =Subacute (painful) thyroiditis
+endocrine:cushing : =Cushing disease (pituitary)
+endocrine:hypog : =Klinefelter (47,XXY)
+endocrine:aka : =Ketoacidosis
+endocrine:anaplastic : =Anaplastic carcinoma
+endocrine:ppt : =Postpartum or silent thyroiditis
+endocrine:ndi : =Nephrogenic diabetes insipidus
+endocrine:hungrybone : =Hungry bone syndrome
+endocrine:hypomag : =Hypomagnesemia
+endocrine:sarcoid : =Vitamin D excess or granulomatous ; no tip
+endocrine:acc : =Adrenal tumor
+endocrine:klinefelter : =Klinefelter (47,XXY)
+endocrine:turner : =Turner (45,X)
+endocrine:cranio2 : =Craniopharyngioma
+endocrine:fhh : =Familial hypocalciuric ; no tip
+endocrine:mas : =Precocious puberty
+endocrine:aps2 : Primary adrenal insufficiency ; Primary hypothyroidism
+endocrine:tio : =Tumor-induced osteomalacia ; Osteomalacia
+endocrine:kallmann : =Kallmann
+endocrine:cpp : =Precocious puberty
+endocrine:mody : =MODY
+endocrine:nti : =Sick euthyroid (non-thyroidal
+endocrine:stresshg : =Stress hyperglycemia
+endocrine:ectacth : =Ectopic ACTH
+endocrine:hypoliver : =Adrenal insufficiency or liver
+endocrine:spinesiadh : =Euvolemic (SIADH)
+endocrine:fluticas : =Exogenous steroids
+endocrine:liquorice : =Licorice
+endocrine:pbh : =Post-bariatric hypoglycemia
+endocrine:steroidhg : =Steroid-induced hyperglycemia
+endocrine:factit : =Exogenous insulin
+endocrine:tmng : =Toxic multinodular goiter or
+endocrine:ted : =Graves disease
+endocrine:hypopreg : =Hashimoto
+endocrine:vitdosteo : =Osteomalacia
+endocrine:paget : =Paget disease
+endocrine:subhypo : Subclinical hypothyroidism
+endocrine:lada : LADA (slow-onset type 1 diabetes)
+endocrine:aghd : Adult growth hormone deficiency
+endocrine:trigs : Inherited tendency plus diabetes
+endocrine:dretino : Diabetic retinopathy
+endocrine:conghypo : Congenital hypothyroidism
+
+## musculoskeletal
+musculoskeletal:clavicle-midshaft : =Clavicle fracture
+musculoskeletal:ac-separation : =AC joint separation
+musculoskeletal:shoulder-posterior : =Posterior dislocation
+musculoskeletal:humeral-shaft : Radial nerve palsy
+musculoskeletal:elbow-posterior : =Elbow dislocation
+musculoskeletal:monteggia : =Monteggia
+musculoskeletal:galeazzi : =Galeazzi
+musculoskeletal:colles : Osteoporosis
+musculoskeletal:smith : Osteoporosis
+musculoskeletal:scapholunate : =Scapholunate tear
+musculoskeletal:lunate-dislocation : =Perilunate dislocation
+musculoskeletal:boxers : =Boxer fracture
+musculoskeletal:bennett : =Bennett fracture
+musculoskeletal:gamekeeper : =Skier thumb
+musculoskeletal:mallet : =Mallet finger
+musculoskeletal:jersey-finger : =Jersey finger
+musculoskeletal:pip-dislocation : =PIP dislocation
+musculoskeletal:flexor-tenosynovitis : =Pyogenic flexor tenosynovitis
+musculoskeletal:de-quervain : =De Quervain
+musculoskeletal:trigger-finger : =Trigger finger
+musculoskeletal:lateral-epicondylitis : =Lateral epicondylitis
+musculoskeletal:biceps-long-head : =Long head biceps rupture
+musculoskeletal:distal-biceps : =Distal biceps rupture
+musculoskeletal:triceps-rupture : =Triceps rupture
+musculoskeletal:pec-major : =Pec major rupture
+musculoskeletal:buckle : =Buckle (torus) fracture
+musculoskeletal:greenstick : =Greenstick fracture
+musculoskeletal:salter-harris : =Salter-Harris injury
+musculoskeletal:open-fracture : =Open fracture
+musculoskeletal:toddlers : =Toddler fracture
+musculoskeletal:knee-dislocation : Popliteal artery injury
+musculoskeletal:patella-dislocation : =Patellar dislocation
+musculoskeletal:acl : =ACL tear
+musculoskeletal:pcl : =PCL tear
+musculoskeletal:mcl : =MCL sprain
+musculoskeletal:plc : =Posterolateral corner
+musculoskeletal:meniscus : =Meniscus tear
+musculoskeletal:unhappy-triad : ACL tear ; MCL sprain ; Meniscus tear
+musculoskeletal:patellar-tendinopathy : =Patellar tendinopathy
+musculoskeletal:osgood : =Osgood-Schlatter
+musculoskeletal:achilles : =Achilles rupture
+musculoskeletal:gastroc-tear : =Calf tear
+musculoskeletal:ankle-sprain : =Lateral ligament sprain
+musculoskeletal:high-ankle : =Syndesmosis sprain
+musculoskeletal:maisonneuve : =Maisonneuve fracture
+musculoskeletal:calcaneus : =Calcaneus fracture
+musculoskeletal:talus-neck : =Talus neck fracture
+musculoskeletal:lisfranc : =Lisfranc injury
+musculoskeletal:jones : =Jones fracture
+musculoskeletal:fifth-mt-avulsion : =Fifth metatarsal avulsion
+musculoskeletal:metatarsal-stress : =Stress fracture
+musculoskeletal:plantar-fasciitis : =Plantar fasciitis
+musculoskeletal:hamstring : =Hamstring strain
+musculoskeletal:hamstring-avulsion : =Proximal hamstring avulsion
+musculoskeletal:adductor-strain : =Adductor strain
+musculoskeletal:quad-contusion : =Myositis ossificans
+musculoskeletal:itb : =IT band syndrome
+musculoskeletal:troch-bursitis : =Greater trochanteric pain syndrome
+musculoskeletal:baker-cyst : =Baker cyst rupture
+musculoskeletal:septic-knee : =Septic arthritis
+musculoskeletal:gout : =Gout
+musculoskeletal:avn-hip : =Avascular necrosis of the femoral
+musculoskeletal:knee-oa : =Osteoarthritis
+musculoskeletal:osteomyelitis : =Acute osteomyelitis
+musculoskeletal:nec-fasc : =Necrotizing fasciitis
+musculoskeletal:scfe : =Slipped capital femoral epiphysis
+musculoskeletal:perthes : =Legg-Calvé-Perthes
+musculoskeletal:compression-t12 : =Osteoporotic compression fracture
+musculoskeletal:burst-l1 : =Burst fracture
+musculoskeletal:chance : =Chance fracture
+musculoskeletal:hangman : =Hangman fracture
+musculoskeletal:odontoid : =Odontoid type II
+musculoskeletal:jefferson : =Jefferson (C1 burst)
+musculoskeletal:clay-shoveler : =Clay-shoveler
+musculoskeletal:central-cord : =Central cord
+musculoskeletal:neurogenic-shock : Neurogenic vs hemorrhagic shock
+musculoskeletal:whiplash : =Whiplash (strain)
+musculoskeletal:discitis : =Bacterial discitis
+musculoskeletal:spondylolisthesis : =Spondylolisthesis
+musculoskeletal:pelvis-apc : =Open book (APC)
+musculoskeletal:pelvis-lc : =Lateral compression
+musculoskeletal:pelvis-vs : =Vertical shear
+musculoskeletal:acetabulum : =Acetabular fracture
+musculoskeletal:sacral-insufficiency : =Sacral insufficiency fracture
+musculoskeletal:mandible : =Mandible fracture
+musculoskeletal:tmj : =TMJ dislocation
+musculoskeletal:zygoma : =Zygomatic fracture
+musculoskeletal:orbital-floor : =Orbital floor blowout
+musculoskeletal:lefort : =Le Fort
+musculoskeletal:nasal : =Nasal fracture
+musculoskeletal:malignant-hyperthermia : =Malignant hyperthermia
+musculoskeletal:nms : =Neuroleptic malignant syndrome
+musculoskeletal:pressure-injury : =Pressure injury
+musculoskeletal:heterotopic : =Heterotopic ossification
+musculoskeletal:tfcc : =TFCC tear
+musculoskeletal:slap : =SLAP or biceps pathology
+musculoskeletal:sc-dislocation : =Posterior SC dislocation
+musculoskeletal:winged-scapula : =Long thoracic nerve
+musculoskeletal:erb-palsy : =Erb (upper trunk)
+musculoskeletal:dupuytren : =Dupuytren contracture
+musculoskeletal:ganglion : =Ganglion
+musculoskeletal:ra-hand : =Rheumatoid arthritis
+musculoskeletal:hip-labral : =Hip labral tear or impingement
+musculoskeletal:morton : =Morton neuroma
+musculoskeletal:hallux-valgus : =Hallux rigidus vs hallux valgus
+musculoskeletal:costochondritis : =Costochondritis
+musculoskeletal:ddh : =Developmental dysplasia of the hip
+musculoskeletal:ankylosing-spondylitis : =Ankylosing spondylitis
+musculoskeletal:transient-synovitis : =Transient synovitis vs septic hip
+musculoskeletal:preg-pelvic : =Pregnancy pelvic girdle pain
+musculoskeletal:amputation-residual : =Residual limb problems
+musculoskeletal:oi : =Osteogenesis imperfecta
+musculoskeletal:marfan : =Marfan syndrome
+musculoskeletal:eds : =Ehlers-Danlos (hypermobile) vs
+musculoskeletal:achondroplasia : =Achondroplasia
+musculoskeletal:dmd : =Muscular dystrophy
+musculoskeletal:haemophilia : =Hemophilia A or B
+musculoskeletal:fibrous-dysplasia : =Fibrous dysplasia
+musculoskeletal:cmt : =Hereditary (CMT)
+musculoskeletal:rickets : =Osteomalacia
+musculoskeletal:scoliosis : =Idiopathic scoliosis vs secondary
+musculoskeletal:osteosarcoma : =Osteosarcoma
+musculoskeletal:ewing : =Ewing sarcoma
+musculoskeletal:osteoid-osteoma : =Osteoid osteoma
+musculoskeletal:paget : =Paget disease
+musculoskeletal:injection-injury : =High-pressure injection injury
+musculoskeletal:diabetic-foot : =Diabetic foot osteomyelitis
+musculoskeletal:charcot : =Charcot neuroarthropathy
+musculoskeletal:pseudogout : =Pseudogout (CPPD)
+musculoskeletal:psoriatic-dactylitis : =Psoriatic arthritis
+musculoskeletal:kienbock : =Kienböck disease
+musculoskeletal:hamate-hook : =Hook of hamate fracture
+musculoskeletal:spondylolysis : =Spondylolysis
+musculoskeletal:mtss : Medial tibial stress syndrome
+musculoskeletal:sever : =Sever disease
+musculoskeletal:ocd-knee : =Osteochondritis dissecans
+musculoskeletal:little-league-elbow : =Medial epicondyle apophysitis
+musculoskeletal:pfps : =Patellofemoral pain
+musculoskeletal:femoral-neck-stress : =Femoral neck stress fracture
+musculoskeletal:terrible-triad : Elbow dislocation ; Radial head fracture
+musculoskeletal:calcific-tendinitis : =Calcific tendinitis
+musculoskeletal:pyomyositis : =Pyomyositis
+musculoskeletal:dermatomyositis : =Polymyositis or dermatomyositis
+musculoskeletal:serotonin : =Serotonin syndrome
+musculoskeletal:pris : =Propofol infusion syndrome
+musculoskeletal:pseudarthrosis : =Non-union
+musculoskeletal:adjacent-segment : =Adjacent segment disease
+musculoskeletal:postop-spine-ssi : =Infection
+musculoskeletal:pott : =Tuberculous spondylitis (Pott)
+musculoskeletal:nslbp : =Nonspecific low back pain
+musculoskeletal:cmc-oa : =Thumb CMC osteoarthritis
+musculoskeletal:pji-knee : =Prosthetic joint infection
+musculoskeletal:aff : =Atypical femoral fracture
+musculoskeletal:reactive : =Reactive arthritis
+musculoskeletal:felon : =Felon or paronychia
+musculoskeletal:gh-oa : =Glenohumeral osteoarthritis
+musculoskeletal:hallux-rigidus : =Hallux rigidus vs hallux valgus
+musculoskeletal:gout-knee : =Gout
+musculoskeletal:lupus-flare : =Lupus
+musculoskeletal:behcet : =Behçet disease ; no tip
+musculoskeletal:still-adult : =Adult-onset Still disease ; no tip
+musculoskeletal:pttd : Posterior tibial tendon
+musculoskeletal:wryneck : Acute wry neck
+musculoskeletal:gct-bone : Giant cell tumor
+musculoskeletal:boutonniere : Boutonnière (central slip)
+musculoskeletal:jia : =Juvenile idiopathic arthritis
+musculoskeletal:lateral-condyle : Lateral condyle fracture
+musculoskeletal:scheuermann : Scheuermann kyphosis
+musculoskeletal:growing-pains : =Growing pains
+musculoskeletal:c2-ext-teardrop : =Extension teardrop
+musculoskeletal:c5-flex-teardrop : =Flexion teardrop
+musculoskeletal:tal-rupture : =Torn transverse ligament
+musculoskeletal:aod : =Skull pulled off the neck
+musculoskeletal:c67-unifacet : =One facet jumped
+musculoskeletal:c5-burst : =Burst fracture
+musculoskeletal:dish-fracture : =Break in a stiff spine (DISH or
+musculoskeletal:t12l1-fxdis : =Fracture-dislocation
+musculoskeletal:tp-fracture : =Transverse process fracture
+musculoskeletal:sacral-u : =U-shaped sacral fracture
+musculoskeletal:l4l5-annular : =Disc rim tear
+
+## reproductive
+reproductive:pph : =Tone (uterine atony)
+reproductive:pphhtn : =Tone (uterine atony)
+reproductive:previa : =Placenta previa
+reproductive:abruption : =Placental abruption
+reproductive:eclampsia : =Eclampsia vs epilepsy, stroke or
+reproductive:hellp : =HELLP
+reproductive:cordprolapse : =Cord prolapse
+reproductive:dystocia : =Shoulder dystocia
+reproductive:inversion : =Uterine inversion
+reproductive:accreta : =Placenta accreta spectrum
+reproductive:preeclampsia : =Pre-eclampsia with severe features
+reproductive:tachysys : =Tachysystole
+reproductive:variable : =Variable decelerations
+reproductive:ectopic : =Ectopic pregnancy
+reproductive:ectstable : =Ectopic pregnancy
+reproductive:mole : =Molar pregnancy
+reproductive:miscarriage : =Miscarriage (threatened,
+reproductive:ovtorsion : =Ovarian torsion
+reproductive:cystrupture : =Ruptured hemorrhagic cyst
+reproductive:pid : =Pelvic inflammatory disease
+reproductive:toa : =Pelvic inflammatory disease
+reproductive:endometriosis : =Endometriosis
+reproductive:fibroids : =Fibroids
+reproductive:pmb : =Endometrial cancer
+reproductive:cxca : =Cervical cancer
+reproductive:ovca : =Ovarian cancer
+reproductive:bartholin : =Bartholin abscess
+reproductive:vaginitis : Bacterial vaginosis ; Trichomonas ; Candida
+reproductive:mastitis : =Lactational mastitis vs abscess
+reproductive:brca : =Breast cancer
+reproductive:ttorsion : =Testicular torsion
+reproductive:epididymitis : =Epididymitis
+reproductive:tca : =Testicular cancer
+reproductive:varicocele : =Varicocele
+reproductive:hydrocele : =Hydrocele
+reproductive:hernia : =Strangulation
+reproductive:priapism : =Ischemic priapism
+reproductive:paraphimosis : =Paraphimosis
+reproductive:urethral : =Urethral injury
+reproductive:penfx : =Penile fracture
+reproductive:retained : =Tissue
+reproductive:vasaprevia : =Vasa previa
+reproductive:breech : =Breech
+reproductive:insuff : =Cervical insufficiency
+reproductive:endometritis : =Endometritis
+reproductive:septicab : =Septic abortion
+reproductive:hymenimp : =Outflow tract problems
+reproductive:ohss : =Ovarian hyperstimulation syndrome
+reproductive:adenomyosis : =Adenomyosis
+reproductive:lichen : =Vulvar lichen sclerosus
+reproductive:hsv : =Genital herpes
+reproductive:gcm : =Chlamydia or gonorrhea
+reproductive:fibroadenoma : =Fibroadenoma
+reproductive:appendixtestis : =Torsion of the appendix testis
+reproductive:testrupture : =Testicular rupture or hematoma
+reproductive:cryptorchid : =Undescended testis
+reproductive:spermatocele : =Spermatocele
+reproductive:pprom : =Urine leak vs PPROM
+reproductive:icp : =Intrahepatic cholestasis of
+reproductive:asherman : =Asherman syndrome
+reproductive:peyronie : =Peyronie disease
+reproductive:paget : =Paget disease of the nipple
+reproductive:turner : =Turner (45,X)
+reproductive:mrkh : =Outflow tract problems
+reproductive:cais : =Outflow tract problems
+reproductive:klinefelter : =Klinefelter (47,XXY)
+reproductive:precocious : =Precocious puberty
+reproductive:iudperf : =Missing IUD strings
+reproductive:ec : =Emergency contraception
+reproductive:assault : -
+reproductive:ectropion : =Cervical ectropion
+reproductive:scarectopic : =Cesarean scar pregnancy
+reproductive:sui : =Stress incontinence
+reproductive:pmdd : =Premenstrual dysphoric disorder
+reproductive:gsm : =Genitourinary syndrome of
+reproductive:phimosis : =Phimosis with balanitis
+reproductive:gynaecomastia : =Gynecomastia vs male breast cancer
+reproductive:malebc : =Gynecomastia vs male breast cancer
+reproductive:gassepsis : =Streptococcal vs staphylococcal
+reproductive:tss : =Streptococcal vs staphylococcal
+reproductive:ppsych : =Postpartum psychosis
+reproductive:ibc : =Inflammatory breast cancer
+reproductive:gtn : Molar pregnancy
+reproductive:fha : =Functional hypothalamic amenorrhea
+reproductive:vwd : =Von Willebrand disease
+reproductive:ttorsabd : =Testicular torsion
+reproductive:cpps : =Chronic prostatitis / pelvic pain
+reproductive:drugprl : =Drugs
+reproductive:chlamydia : =Chlamydia or gonorrhea
+reproductive:poi : =Premature ovarian insufficiency
+reproductive:rfm : Fetal growth restriction
+reproductive:gbslabour : =Group B strep carrier
+reproductive:secpph : =Secondary PPH (after 24 hours to
+reproductive:nipdis : =Intraductal papilloma
+reproductive:pnd : =Postnatal depression
+reproductive:stalled : Arrest of active labor
+reproductive:twins : Twins or more
+reproductive:ghtn : =Gestational hypertension
+reproductive:chtn : =Chronic hypertension
+reproductive:threat : Threatened miscarriage
+reproductive:stillb : Fetal death
+reproductive:hivpreg : HIV infection
+reproductive:dermoid : Dermoid (mature teratoma)
+reproductive:endopolyp : Endometrial polyp ; Hyperplasia
+reproductive:dcis : DCIS
+reproductive:brcyst : Cyst
+reproductive:gwarts : Genital warts
