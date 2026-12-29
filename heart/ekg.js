@@ -2,9 +2,10 @@
 // The strip and the heart run from the same beat list (rhythm.js), so tapping a beat freezes the strip and replays that one
 // beat slowly on the heart. Three ways to use it: Learn (library), Read it (five guided steps), Name it (scored practice).
 // Files: ekgrhythms.js (rhythms, criteria, treatment), ekg3d.js (marks on the heart). Opens from the 📈 EKG tab or ?ekg=<rhythm id>.
-import {Engine, EXTRA} from './rhythm.js?v=674';
-import {EKG, BY, GROUPS, LEVEL, STEPS} from './ekgrhythms.js?v=674';
-import * as H3 from './ekg3d.js?v=674';
+import {Engine, EXTRA} from './rhythm.js?v=696';
+import {EKG, BY, GROUPS, LEVEL, STEPS, misread} from './ekgrhythms.js?v=696';
+import * as H3 from './ekg3d.js?v=696';
+import {twelve, twelveAt} from './ekg12.js?v=696';
 
 const $ = s => document.querySelector(s);
 const el = (tag, a, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(a || {})) { if (k === 'on') for (const [n, f] of Object.entries(v)) e.addEventListener(n, f); else if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v); }
@@ -51,7 +52,7 @@ function speed(v) { const s = ui().sp; if (s) { s.value = String(v); s.dispatchE
 const PH = [['sa', 'Starts', '#ffe07a'], ['p', 'P wave: atria', COL.p], ['pr', 'PR: AV node', COL.pr], ['q', 'QRS: ventricles', COL.q], ['t', 'T wave: recovery', COL.t]];
 let cv, ctx, capEl, W = 0, HH = 0, grid = null;
 function buildDock() {
-  const tog = (k, text, title) => el('button', {class:'ekb', type:'button', 'data-ek':k, title, on:{click:() => { opt[k] = !opt[k]; if (k === 'cal') { if (opt.cal) { freeze(); const t = eng.t, w = win(); cal.a = t - w * 0.6; cal.b = t - w * 0.4; snapCal(); } } else if (k !== 'beep') store.set('heart.ekgopt', {lab:opt.lab, lad:opt.lad, meas:opt.meas, pulse:opt.pulse, v1:opt.v1}); if (k === 'beep' && opt.beep) beep(0); syncBar(); caption(); }}}, text);
+  const tog = (k, text, title) => el('button', {class:'ekb', type:'button', 'data-ek':k, title, on:{click:() => { opt[k] = !opt[k]; if (k === 'cal') { if (opt.cal) { freeze(); const t = eng.t, w = win(); if (at) { cal.k = 'rest'; cal.a = t - w * 0.97; cal.b = t - w * 0.9; } else { cal.k = ''; cal.a = t - w * 0.6; cal.b = t - w * 0.4; snapCal(); } } } else if (k !== 'beep') store.set('heart.ekgopt', {lab:opt.lab, lad:opt.lad, meas:opt.meas, pulse:opt.pulse, v1:opt.v1}); if (k === 'beep' && opt.beep) beep(0); syncBar(); caption(); }}}, text);
   const d = el('div', {id:'ekdock'},
     el('div', {class:'ekbar'},
       el('button', {class:'ekb main', type:'button', id:'ekfrz', on:{click:() => frozen ? unfreeze() : freeze()}}, '⏸ Freeze'),
@@ -65,8 +66,8 @@ function buildDock() {
   cv.addEventListener('pointerdown', e => { const t = tAt(e); scrub = {x:e.clientX, t, moved:false, id:e.pointerId}; if (opt.cal) { scrub.cal = Math.abs(t - cal.a) < Math.abs(t - cal.b) ? 'a' : 'b'; } });
   cv.addEventListener('pointermove', e => { if (!scrub || e.pointerId !== scrub.id) return; if (!scrub.moved && Math.abs(e.clientX - scrub.x) < 5) return;
     if (!scrub.moved) { scrub.moved = true; try { cv.setPointerCapture(e.pointerId); } catch (_) {} freeze(); }
-    const t = tAt(e); if (scrub.cal) cal[scrub.cal] = t; else { replay = null; sel = null; tHead = t; } caption(); });
-  const up = e => { if (!scrub) return; const s = scrub; scrub = null; if (e.type === 'pointercancel') return; if (!s.moved && !s.cal) pickBeat(s.t); else if (s.cal) { if (!s.moved) cal[s.cal] = s.t; snapCal(s.cal); caption(); } };
+    const t = tAt(e); if (scrub.cal) { cal[scrub.cal] = t; cal.k = ''; } else { replay = null; sel = null; tHead = t; } caption(); });
+  const up = e => { if (!scrub) return; const s = scrub; scrub = null; if (e.type === 'pointercancel') return; if (!s.moved && !s.cal) pickBeat(s.t); else if (s.cal) { if (!s.moved) { cal[s.cal] = s.t; cal.k = ''; } snapCal(s.cal); caption(); } };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { stepBeat(-1); e.preventDefault(); } if (e.key === 'ArrowRight') { stepBeat(1); e.preventDefault(); } if (e.key === ' ') { frozen ? unfreeze() : freeze(); e.preventDefault(); } });
 }
@@ -100,8 +101,8 @@ const phaseAt = t => { let r = null; for (const b of eng.beats) { if (b.mute) co
 const s2 = x => x.toFixed(2) + ' s', box = x => (x / 0.2).toFixed(1).replace('.0', '') + ' large boxes';
 function describe(b) {
   const out = [], l = eng.beats.filter(c => c.q != null && !c.mute).sort((x, y) => x.q - y.q), i = l.indexOf(b), rr = i > 0 ? b.q - l[i - 1].q : null;
-  if (b.q == null) if (b.spike != null && cur.id === 'undersense') return 'The pacemaker fired without seeing the heart’s own beat. The muscle had just fired, so nothing happens this time. A spike on a T wave can start VT or VF.';
-  return b.p != null ? 'P wave with no QRS after it: the impulse was blocked, so only the atria squeeze.' : 'Pacing spike with no QRS after it: no capture, so the heart does not respond.';
+  if (b.q == null) { if (b.spike != null && cur.id === 'undersense') return 'The pacemaker fired without seeing the heart’s own beat. The muscle had just fired, so nothing happens this time. A spike on a T wave can start VT or VF.';
+  return b.p != null ? 'P wave with no QRS after it: the impulse was blocked, so only the atria squeeze.' : 'Pacing spike with no QRS after it: no capture, so the heart does not respond.'; }
   const name = tagOf(b); if (name) out.push(name + '.');
   if (b.p != null) out.push(`P wave, then PR ${s2(b.pr)}${b.pr > 0.2 ? ' (long)' : ''}.`); else if (b.aspike == null) out.push(['af', 'flutter'].includes(eng.kind) ? 'No P wave in front.' : b.rp || ['junc', 'svt'].includes(eng.kind) ? 'No P wave in front: the atria are activated backward, during or just after the QRS.' : 'No P wave in front.');
   if (!(eng.mods.sine)) out.push(`QRS about ${s2(qrsW(b))}, ${qrsW(b) >= 0.12 ? 'wide' : 'narrow'}.`);
@@ -110,11 +111,18 @@ function describe(b) {
 }
 const tagOf = b => b.ect || b.esc || (b.pace ? b.q == null ? '' : 'Paced' : b.q == null && b.spike != null ? cur.id === 'undersense' ? 'Mistimed spike' : 'No capture' : cur.id === 'pac' && b.pv ? 'PAC' : cur.id === 'pvc' && b.wide ? 'PVC' : b.q == null && b.p != null && ['mob1', 'mob2', 'avb21', 'hgavb'].includes(cur.id) ? 'Dropped' : '');
 const PTXT = {sa:'The beat starts. The SA node fires at the top of the right atrium. It is too small to show on the EKG.', p:'P wave: the impulse crosses both atria, and they squeeze a moment later.', pr:'PR segment: the impulse waits in the AV node. The line is flat while the ventricles finish filling.', q:'QRS: the impulse races down the bundles and the ventricles start to squeeze. The valves to the arteries open.', t:'T wave: the ventricles recover and relax, ready to fill again.'};
+let asking = false;   // a question is about this strip: the caption does not give the number away
+const perMin = d => Math.round(60 / Math.max(d, 0.05)), CALT = {crr:['R to R', d => `: ${perMin(d)} beats a minute. The thin lines march the same gap along the strip.`], cpp:['P to P', d => `: the atria at ${perMin(d)} a minute. The thin lines march the same gap along the strip.`], cpr:['PR interval', () => ', from the start of the P wave to the start of the QRS. Normal: 0.12 to 0.20 s.'], cqrs:['QRS width', () => '. Normal: under 0.12 s, three small boxes.'], cqt:['QT interval', () => ', from the start of the QRS to the end of the T wave. Normal: less than half of the R to R gap.']};
 function caption(ph) {
   if (!capEl) return; capEl.innerHTML = '';
+  if (opt.cal && cal.a != null && cal.k === 'rest') { capEl.append('Drag a yellow line by its round handle. Let go near a wave and it snaps into place.'); return; }
+  if (opt.cal && cal.a != null && cal.k && at.includes('-march')) { capEl.append('The thin lines repeat the gap between the two yellow lines. Do the other R waves land on them?'); return; }
+  if (opt.cal && cal.a != null && cal.k && asking) { capEl.append(/rr|pp/.test(cal.k) ? 'Count the large boxes between the two yellow lines. Divide 300 by that number and you have the rate.' : 'Count the small boxes between the two yellow lines. Each one is 0.04 s.'); return; }
+  if (opt.cal && cal.a != null && cal.k) { const d = Math.abs(cal.b - cal.a), [n, say] = CALT[cal.k]; capEl.append(el('b', {}, `${n} ${d.toFixed(2)} s`), ` = ${/rr|pp/.test(cal.k) ? box(d) : (d / 0.04).toFixed(1).replace('.0', '') + ' small boxes'}${say(d)}`); return; }
   if (opt.cal && cal.a != null) { const d = Math.abs(cal.b - cal.a); capEl.append(el('b', {}, `${Math.round(d * 1000)} ms`), ` = ${(d / 0.04).toFixed(1)} small boxes, ${box(d)}. As an R to R gap: ${Math.round(60 / Math.max(d, 0.05))} a minute. The thin lines march the same gap along the strip.`); return; }
+  if (frozen && !sel && at.includes('-still')) { capEl.append('The strip stands still. Tap a beat, and the heart plays it slowly.'); return; }
   if (!frozen) { capEl.append(mystery ? 'Read the strip and watch the heart. Tap any beat to replay it slowly.' : 'Tap any beat to freeze it and replay it slowly on the heart. Drag along the strip to move through time.'); return; }
-  if (ph && PTXT[ph]) capEl.append(PTXT[ph]); else if (sel) { const l = events(), i = l.indexOf(sel); capEl.append(el('b', {}, i >= 0 ? `Beat ${i + 1} of ${l.length}: ` : 'This beat: '), mystery && !hintOn ? 'watch the atria, then the ventricles.' : describe(sel)); }
+  if (ph && PTXT[ph]) capEl.append(asking ? 'Look just in front of the QRS, inside the T wave and between the beats.' : PTXT[ph]); else if (sel) { const l = events(), i = l.indexOf(sel); capEl.append(el('b', {}, i >= 0 ? `Beat ${i + 1} of ${l.length}: ` : 'This beat: '), mystery && !hintOn ? 'watch the atria, then the ventricles.' : describe(sel)); }
   else { const p = mystery && !hintOn ? null : phaseAt(tHead); capEl.append(p ? PTXT[p] : 'Between beats: the heart is relaxed and filling.'); }
 }
 
@@ -125,7 +133,8 @@ function fill() {
   for (let j = buf.k1 + 1; j <= k; j++) { const t = j * dt, i = ((j % N) + N) % N; buf.L.II[i] = eng.ecg(t, 'II'); buf.L.V1[i] = eng.ecg(t, 'V1'); buf.L.art[i] = eng.art(t); }
   buf.k1 = k; buf.gen = eng.gen;
 }
-const mmOf = w => Math.max(2.9, Math.min(5.2, w / (25 * (w < 520 ? 4.6 : 7))));
+let mag = 1;   // 2 = magnified paper, for measuring one beat (lessons)
+const mmOf = w => Math.max(2.9, Math.min(5.2, w / (25 * (w < 520 ? 4.6 : 7)))) * mag;
 const win = () => Math.min(10.4, (W || 700) / (25 * mmOf(W || 700)));
 const tAt = e => { const r = cv.getBoundingClientRect(); return eng.t - win() + (e.clientX - r.left) / r.width * win(); };
 function paper(c, w, h, mm) { c.fillStyle = '#0e1318'; c.fillRect(0, 0, w, h); for (const [s, col] of [[1, 'rgba(255,110,110,.075)'], [5, 'rgba(255,95,95,.24)']]) { c.strokeStyle = col; c.lineWidth = 1; c.beginPath(); for (let x = 0; x < w; x += mm * s) { c.moveTo(x, 0); c.lineTo(x, h); } for (let y = 0; y < h; y += mm * s) { c.moveTo(0, y); c.lineTo(w, y); } c.stroke(); } }
@@ -157,6 +166,7 @@ function ladder(S, h) {
       else if (junc) { star(b.q - 0.03, mid, '#ff9f43'); line(b.q - 0.03, mid, b.q, v0, COL.pr, 1.7); line(b.q, v0, b.q + 0.07, v1, COL.q); if (K !== 'chb') { const r = b.rp ?? (K === 'svt' ? 0.05 : 0.08); line(b.q - 0.03, mid, b.q + r, a1, COL.pr, 1.4); line(b.q + r, a1, b.q + r + 0.06, a0, COL.p); } }
       else { if (K === 'af' && b.p == null) line(b.q - 0.11, a1, b.q, v0, COL.pr, 1.6); line(b.q, v0, b.q + 0.07, v1, COL.q); } }
     if (b.spike != null) star(b.spike, v1 - 1, '#fff'); }
+  if (h < 34) return;   // too low for three names
   c.fillStyle = '#0a1016cc'; c.fillRect(0, 0, 58, h); c.font = '600 11px system-ui,sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
   c.fillStyle = COL.p; c.fillText('Atria', 4, h / 6); c.fillStyle = COL.pr; c.fillText('AV node', 4, h / 2); c.fillStyle = COL.q; c.fillText('Ventricles', 4, h * 5 / 6);
 }
@@ -166,7 +176,7 @@ function measures(S, y) {
   const q = E.beats.filter(b => b.q != null && !b.mute && b.q > t0 - 3 && b.q < t1).sort((a, b) => a.q - b.q); c.font = '600 11.5px system-ui,sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'center'; c.lineWidth = 1.3;
   for (let i = 1; i < q.length; i++) { const a = X(q[i - 1].q + 0.03), b = X(q[i].q + 0.03), d = q[i].q - q[i - 1].q, m = (Math.max(a, 0) + b) / 2; c.strokeStyle = '#e6edf3'; c.beginPath(); c.moveTo(a, y - 4); c.lineTo(a, y + 4); c.moveTo(a, y); c.lineTo(b, y); c.moveTo(b, y - 4); c.lineTo(b, y + 4); c.stroke();
     const s = b - a > 92 ? `${d.toFixed(2)} s = ${Math.round(60 / d)}/min` : b - a > 34 ? d.toFixed(2) : ''; if (s && b - Math.max(a, 0) > c.measureText(s).width + 6) { const w = c.measureText(s).width + 6; c.fillStyle = '#0e1318'; c.fillRect(m - w / 2, y - 8, w, 16); c.fillStyle = '#fff'; c.fillText(s, m, y); } }
-  let lx = -99; for (const b of q) { if (E.kind === 'tdp' || E.kind === 'pmvt') break; const x = X(b.q); if (x - lx < 92) continue; lx = x; const s = (b.p != null ? 'PR ' + b.pr.toFixed(2) + '  ' : '') + 'QRS ' + S.qw(b).toFixed(2); c.fillStyle = '#cfe3ee'; if (x > 30 && x < S.w - 40) c.fillText(s, x, y + 14); }
+  let lx = -99; for (const b of q) { if (E.kind === 'tdp' || E.kind === 'pmvt') break; const x = X(b.q), s = (b.p != null ? 'PR ' + b.pr.toFixed(2) + '  ' : '') + 'QRS ' + S.qw(b).toFixed(2); if (x - lx < c.measureText(s).width + 14) continue; lx = x; c.fillStyle = '#cfe3ee'; if (x > 30 && x < S.w - 40) c.fillText(s, x, y + 14); }
 }
 function tags(S, y) {
   const {c, t0, t1, E} = S, X = t => (t - t0) * 25 * S.mm; c.font = '700 12px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; let lx = -99;
@@ -186,14 +196,14 @@ function draw() {
   const trace = (k, y0, sc, col, lw) => { const B = buf.L[k], {dt, N} = buf; c.strokeStyle = col; c.lineWidth = lw; c.lineJoin = 'round'; c.beginPath(); let col0 = null, mn, mx, kn, kx, st = true;
     const put = () => { for (const [j, v] of kn < kx ? [[kn, mn], [kx, mx]] : [[kx, mx], [kn, mn]]) { const x = X(j * dt), y = y0 - v * sc; st ? c.moveTo(x, y) : c.lineTo(x, y); st = false; } };
     for (let j = Math.ceil(t0 / dt); j <= buf.k1; j++) { const v = B[((j % N) + N) % N], q = Math.floor(X(j * dt)); if (q !== col0) { if (col0 !== null) put(); col0 = q; mn = mx = v; kn = kx = j; } else { if (v < mn) { mn = v; kn = j; } if (v > mx) { mx = v; kx = j; } } } if (col0 !== null) put(); c.stroke(); };
-  const mv = Math.min(mm * 10, lh * 0.36);
+  const mv = Math.min(mm * 10, lh * (mag > 1 ? 0.46 : 0.36));
   c.save(); c.beginPath(); c.rect(0, lad, w, eh); c.clip(); trace('II', lad + lh * 0.62, mv, '#eaf4f7', 1.9); if (two) trace('V1', lad + lh * 1.5, mv, '#eaf4f7', 1.9); c.restore();
   c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '700 13px system-ui,sans-serif'; c.fillStyle = '#9fe3f2'; c.fillText('II', 6, lad + lh * 0.62 + 18); if (two) c.fillText('V1', 6, lad + lh * 1.5 + 18);
   if (show('lab')) tags(S, lad + eh - (show('meas') ? 34 : 12)); if (show('meas')) measures(S, lad + eh - 23);
   if (art) { const y = h - art; c.fillStyle = '#0b0f13'; c.fillRect(0, y, w, art); c.save(); c.beginPath(); c.rect(0, y, w, art); c.clip(); if (++artN % 12 === 1) { let a = 1e9, z = -1e9; const B = buf.L.art, {dt, N} = buf; for (let j = Math.ceil(t0 / dt); j <= buf.k1; j += 3) { const v = B[((j % N) + N) % N]; if (v < a) a = v; if (v > z) z = v; } artR = [a, z]; }
     const flat = artR[1] - artR[0] < 9, lo = Math.min(20, artR[0] - 6), hi = Math.max(lo + 60, artR[1] + 8), k = (art - 6) / (hi - lo); trace('art', h - 3 + lo * k, k, '#ff6b62', 1.6); c.restore(); c.fillStyle = '#ff8a82'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '600 11.5px system-ui,sans-serif'; const s = flat ? 'Pressure: no pulse' : `Pressure ${Math.round(artR[1])}/${Math.round(artR[0])}`; c.fillStyle = '#0b0f13cc'; c.fillRect(2, y + 1, c.measureText(s).width + 8, 15); c.fillStyle = '#ff8a82'; c.fillText(s, 6, y + 12); }
   if (lad) ladder(S, lad);
-  if (opt.cal && cal.a != null) { const d = cal.b - cal.a; c.lineWidth = 1; c.strokeStyle = 'rgba(255,225,74,.35)'; if (Math.abs(d) > 0.06) for (let k = -40; k <= 40; k++) { const t = cal.a + k * d; if (t > t0 && t < t1) { c.beginPath(); c.moveTo(X(t), lad); c.lineTo(X(t), h - art); c.stroke(); } }
+  if (opt.cal && cal.a != null) { const d = cal.b - cal.a; c.lineWidth = 1; c.strokeStyle = at.includes('-march') ? 'rgba(255,225,74,.75)' : 'rgba(255,225,74,.35)'; if (Math.abs(d) > 0.06 && cal.k !== 'rest') for (let k = -40; k <= 40; k++) { const t = cal.a + k * d; if (t > t0 && t < t1) { c.beginPath(); c.moveTo(X(t), lad); c.lineTo(X(t), h - art); c.stroke(); } }
     c.strokeStyle = '#ffe14a'; c.lineWidth = 2; for (const t of [cal.a, cal.b]) { c.beginPath(); c.moveTo(X(t), lad); c.lineTo(X(t), h - art); c.stroke(); c.fillStyle = '#ffe14a'; c.beginPath(); c.arc(X(t), h - art - 9, 8, 0, 7); c.fill(); } const y = lad + eh * 0.9; c.beginPath(); c.moveTo(X(cal.a), y); c.lineTo(X(cal.b), y); c.stroke(); }
   else if (frozen && tHead != null) { c.strokeStyle = '#2bc4e0'; c.lineWidth = 2; c.beginPath(); c.moveTo(X(tHead), 0); c.lineTo(X(tHead), h); c.stroke(); }
   const ph = mystery && !hintOn ? null : phaseAt(frozen ? tHead : t1); if (ph !== lastPh) { lastPh = ph; document.querySelectorAll('.ekp').forEach(b => b.classList.toggle('lit', b.dataset.ph === ph)); }
@@ -201,7 +211,7 @@ function draw() {
 }
 let lastPh = '', lastQ = -1, ac = null, artN = 0, artR = [60, 120];
 function beep(go) { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); if (!go) return; const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.12, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.09); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.1); } catch (e) {} }
-function snapCal(k) { const pts = eng.beats.flatMap(b => [b.q != null && !b.mute ? b.q + 0.032 : null, b.p != null ? b.p + 0.05 : null]).filter(t => t != null); for (const n of k ? [k] : ['a', 'b']) { let best = null; for (const t of pts) if (Math.abs(t - cal[n]) < (k ? 0.05 : 0.5) && t < eng.t && (best == null || Math.abs(t - cal[n]) < Math.abs(best - cal[n]))) best = t; if (best != null) cal[n] = best; }
+function snapCal(k) { const pts = eng.spikes(eng.t - win(), eng.t).concat(eng.beats.flatMap(b => [b.q != null && !b.mute ? b.q + 0.032 : null, b.p != null ? b.p + 0.05 : null, ...(mag > 1 ? [b.p, ...(b.q != null && !b.mute ? [b.q, b.q + qrsW(b)] : [])] : [])])).filter(t => t != null); for (const n of k ? [k] : ['a', 'b']) { let best = null; for (const t of pts) if (Math.abs(t - cal[n]) < (k ? 0.05 : 0.5) && t < eng.t && (best == null || Math.abs(t - cal[n]) < Math.abs(best - cal[n]))) best = t; if (best != null) cal[n] = best; }
   if (!k && Math.abs(cal.a - cal.b) < 0.05) cal.b = cal.a + 0.2; }
 
 // a still strip of another rhythm, for side-by-side comparison
@@ -234,10 +244,10 @@ function card(x, o) {
   b.append(el('h4', {}, 'Why the strip looks this way'), el('p', {}, x.why), el('h4', {}, 'What the heart does'), el('p', {}, x.heart));
   if (!o.plain && window.Mol3D) b.append(el('button', {class:'btn ekmol', type:'button', on:{click:() => window.Mol3D.open('ap')}}, '🧬 The action potential behind each wave, in 3D'));
   b.append(el('h4', {}, 'Causes'), el('p', {}, x.cause), el('h4', {}, 'What to do'), el('p', {}, x.rx));
-  if (x.vs.length) { const out = el('div', {class:'ekcmp'}); b.append(el('h4', {}, 'Do not confuse it with'), el('p', {class:'small'}, 'Tap one to see the two strips together.'), el('div', {class:'ekvs'}, x.vs.map(([id, d]) => el('button', {class:'btn', type:'button', on:{click:e => { b.querySelectorAll('.ekvs .btn').forEach(q => q.setAttribute('aria-pressed', q === e.currentTarget)); compare(out, x, BY[id], d); }}}, BY[id].name))), out); }
+  if (x.vs.length) { const out = el('div', {class:'ekcmp'}); b.append(el('h4', {}, 'Do not confuse it with'), el('p', {class:'small'}, 'Tap one to see the two strips together.'), el('div', {class:'ekvs'}, x.vs.map(([id, d, m]) => el('button', {class:'btn', type:'button', on:{click:e => { b.querySelectorAll('.ekvs .btn').forEach(q => q.setAttribute('aria-pressed', q === e.currentTarget)); compare(out, x, BY[id], d, m); }}}, BY[id].name))), out); }
   return b;
 }
-function compare(out, x, y, d) { out.innerHTML = ''; out.append(el('b', {}, x.name), still(x), el('b', {}, y.name), still(y), el('p', {}, el('b', {}, 'The difference: '), `in ${y.name.replace(/^([A-Z])(?=[a-z])/, m => m.toLowerCase()).replace(/^(mobitz|wolff)/, m => m[0].toUpperCase() + m.slice(1))}, ${d}.`), el('button', {class:'btn', type:'button', on:{click:() => { setMode('learn', y); }}}, 'Run this one on the heart')); }
+function compare(out, x, y, d, m) { out.innerHTML = ''; out.append(el('b', {}, x.name), still(x), el('b', {}, y.name), still(y), el('p', {}, el('b', {}, 'The difference: '), `in ${low(y.name)}, ${low(d)}`), el('p', {}, el('b', {}, 'What is behind it: '), m), el('button', {class:'btn', type:'button', on:{click:() => { setMode('learn', y); }}}, 'Run this one on the heart')); }
 
 function learn(x) {
   if (x !== cur || mystery || !mine) run(x, false); else { mystery = false; H3.show(x); chipText(); syncBar(); }
@@ -271,8 +281,8 @@ let seen = [];
 function pickNext(l, avoid) { const s = stats().s, w = l.filter(x => !avoid.includes(x)); const c = w.length ? w : l, wt = c.map(x => { const v = s['ekg:' + x.id]; return !v ? 2 : v[2] ? 4 : 1; }); let r = Math.random() * wt.reduce((a, b) => a + b, 0); for (let i = 0; i < c.length; i++) if ((r -= wt[i]) <= 0) return c[i]; return c[c.length - 1]; }
 // Naming a strip: a wrong name says what that rhythm would look like, without giving the right one away, and the others stay
 // open. The right name tells why, and the strip gets its marks. first(ok) runs once, at the first pick: that one counts.
-const whyNot = (x, y) => { const d = x.vs.find(v => v[0] === y.id)?.[1], h = y.vs.find(v => v[0] === x.id)?.[1]; return d ? `In ${low(y.name)} you would see this: ${d}. That does not fit this strip.` : h ? `It is close, but on this strip you see this: ${h}.` : `For ${low(y.name)} you would look for this: ${y.key} That does not fit this strip.`; };
-const low = s => /^(?:[A-Z]{2}|Wolff|Mobitz|Wenck|Junctional ectopic)/.test(s) ? s : s[0].toLowerCase() + s.slice(1);
+const whyNot = (x, y) => { const d = x.vs.find(v => v[0] === y.id)?.[1], h = y.vs.find(v => v[0] === x.id)?.[1]; return d ? `In ${low(y.name)} you would see this: ${low(d)} That does not fit this strip.` : h ? `It is close, but on this strip you see this: ${low(h)}` : `For ${low(y.name)} you would look for this: ${y.key} That does not fit this strip.`; };
+const low = s => /^(?:[A-Z]{2}|[PQRST] |Wolff|Mobitz|Wenck|Junctional ectopic)/.test(s) ? s : s[0].toLowerCase() + s.slice(1);
 function naming(x, next, first) {
   const o = options(x), box = el('div', {class:'ekans'}), say = el('div'), after = el('div');
   const btns = o.map((y, i) => el('button', {class:'btn', type:'button', 'data-id':y.id}, el('b', {}, 'ABCD'[i] + '  '), y.name)); box.append(...btns);
@@ -281,24 +291,6 @@ function naming(x, next, first) {
     each:ok => { if (!ok) return; mystery = false; hintOn = false; Object.assign(mine, {dev:x.dev || []}); setState(false); H3.show(x); chipText(); syncBar(); caption(); after.replaceChildren(card(x)); }});
   return el('div', {}, box, say, after);
 }
-// why one reading of the five steps does not fit, without telling which one does: [step][choice][what the strip shows, * = anything else]
-const NOSEE = 'First look whether there is a true QRS at all: a sharp wave of the same kind that comes back again and again.';
-const MISREAD = [
-  {0:{'*':'There are sharp waves on this strip that come back again and again. Those are QRS complexes, so they can be counted.'}, s:{0:NOSEE, '*':'Under 60 means more than five large boxes between two R waves. Here they stand closer together.'},
-    n:{0:NOSEE, s:'60 to 100 means three to five large boxes between two R waves. Here the gap is wider.', '*':'60 to 100 means three to five large boxes between two R waves. Here the gap is smaller.'}, f:{0:NOSEE, '*':'Over 100 means fewer than three large boxes between two R waves. Here there is more room.'}},
-  {0:{'*':'There are R waves on this strip, so their gaps can be compared.'}, r:{0:NOSEE, '*':'Mark two R waves on a piece of paper and move it along the strip. Not every gap matches.'},
-    p:{0:NOSEE, r:'Look for the early beat or the pause. On this strip there is none.', '*':'A pattern would come back. Try to find the same group of beats twice.'}, i:{0:NOSEE, '*':'Compare the gaps along the whole strip once more. They are not all different.'}},
-  {1:{m:'Follow the P waves along the whole strip, also inside the T waves. They do not go one to one with the QRS complexes.', d:'Look at the shape and the timing of every P wave, not only the first one.', '*':'A normal P wave is a small round wave with a flat line around it. You cannot find one before each QRS here.'},
-    m:{1:'Count them: there are as many P waves as QRS complexes, and each one stands right before its QRS.', '*':'P waves that march through on their own keep the same shape and the same gap. That is not what the atria do here.'},
-    d:{1:'Lay the P waves on top of each other: they all look the same and come on time.', m:'The P waves look alike and come on time. Ask how many there are, and whether each one leads to a QRS.', '*':'You would still see single P waves with a flat line between them. Look at the baseline again.'},
-    w:{'*':'Look between the beats: the baseline is flat there. Flutter and fibrillation never let it rest.'}, n:{w:'The line between the beats is not flat. The atria are doing something.', '*':'There are small waves from the atria on this strip. Look in front of the QRS, in the T waves and between the beats.'}},
-  {n:{l:'Count the small boxes from the start of the P wave to the start of the QRS. There are more than five.', s:'Count the small boxes from the start of the P wave to the start of the QRS. There are fewer than three.', v:'Measure more than one beat before you decide.', '*':'You need a P wave that leads to the QRS. Without it there is nothing to measure.'},
-    l:{v:'Measure more than one beat before you decide.', x:'You need a P wave that leads to the QRS. Without it there is nothing to measure.', '*':'Long means more than five small boxes. Count again on a clear beat.'}, s:{v:'Measure more than one beat before you decide.', x:'You need a P wave that leads to the QRS. Without it there is nothing to measure.', '*':'Short means fewer than three small boxes. Count again on a clear beat.'},
-    v:{x:'You need P waves that lead to the QRS. Without them there is nothing to compare.', '*':'Measure three beats in a row: the distance is the same.'}, x:{'*':'There is a P wave before the QRS on this strip, so the distance can be measured.'}},
-  {0:{'*':'There are sharp waves on this strip that come back again and again. Those are QRS complexes.'}, n:{0:NOSEE, m:'Look at every beat, not only the first ones.', '*':'Narrow means fewer than three small boxes. Count again on a clear beat.'}, w:{0:NOSEE, m:'Look at every beat, not only the widest one.', '*':'Wide means three small boxes or more. Count again on a clear beat.'},
-    m:{0:NOSEE, '*':'Compare the beats with each other: they all have the same width.'}}];
-const misread = (i, k, want) => { const l = MISREAD[i][k] || {}; return l[[...want].find(w => l[w])] || l['*']; };
-
 // ---- Read it: five steps, then the name
 let rd = null;
 function readNew() { const x = pickNext(pool(lv), seen.slice(-6)); seen.push(x); hintOn = false; rd = {x, i:0}; run(x, true); readDraw(); top(); }
@@ -342,6 +334,7 @@ function quizEnd() {
 const css = `
 #ekdock{display:none;flex-direction:column;gap:6px;flex:none}body.ekg #ekdock{display:flex}
 body.ekg :is(#views,#cuts,#cutrow,#tools,#qtx,.mon,#stagebtns,#vhud,#phase,#bctrav,#bbig,#explain,#w3cap,.focuslbl,#m3hint){display:none!important}
+body:not(.ek12) #ek12{display:none}#ek12{position:absolute;inset:0;z-index:45}#ek12 canvas{width:100%;height:100%;display:block}
 body.ekg #labels .lbl:not(.ekglbl){display:none!important}.ekglbl{margin:0!important;pointer-events:none;border-color:#ff9f43!important;font-size:13px}.ekglbl.bad{border-color:#ff5b4d!important}
 .ekbar,.ekph{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.eksp{flex:1}
 .ekb{background:var(--chip,#17212b);border:1px solid var(--line,#2a3744);color:var(--ink,#e6edf3);border-radius:9px;padding:5px 9px;min-height:34px;font:600 13px system-ui,sans-serif;cursor:pointer}.ekb[aria-pressed=true]{border-color:#2bc4e0;background:#123b46}.ekb.main{background:#2bc4e0;color:#04222b;border-color:#2bc4e0}.ekb:disabled{opacity:.4;cursor:default}
@@ -368,6 +361,53 @@ function start() {
   new MutationObserver(look).observe(p, {attributes:true, attributeFilter:['class']});
   const q = new URLSearchParams(location.search), id = q.get('ekg'); if (id) { if (BY[id]) cur = BY[id]; if (MODES.some(m => m[0] === id)) mode = id; document.querySelector('.tab[data-p=ekg]')?.click(); } look();
 }
-window.__ekg = {get on() { return on; }, get mystery() { return on && mystery; }, get title() { return mystery ? 'Which rhythm is this?' : cur.name; }, get time() { return on && frozen ? tHead : null; }, frame:t => { if (on) H3.frame(eng, t); },
+// ------------------------------------------------------------ for the lessons (institution/live.js)
+// One rhythm in one given state, as words joined by "-": "mob1-odd-lad". The first word is the rhythm, the others are:
+//   heart (the heart large, the camera at the place that makes this rhythm), near (magnified paper and a taller strip, always with cpr cqrs cqt), hide (no name, no marks), bare (no wave names), lad (ladder), meas (times), pulse (arterial pressure below), v1 (lead V1 as well), half or slow (speed)
+//   ask (the caption lets the student count the boxes), march (it asks whether the R waves land on the thin lines), cal (the calipers are out, at rest at the left edge: a student sets them, institution/hands.js; even: away from a pause)
+//   and one thing to hold still: sa p pr q t (a moment of the beat), beat (one beat, replayed slowly), odd (the beat that makes this rhythm, replayed), still (the strip stands, the odd beat is somewhere on it),
+//   crr cpp cpr cqrs cqt (the calipers on that distance)
+let at = '';
+const GAP = ['spause', 'saexit', 'sss', 'oversense'], LOST = ['mob1', 'mob2', 'avb21', 'hgavb', 'chb', 'chbn', 'pstand', 'pacnc'];
+const gapTo = (b, i, l) => { const p = b.q != null && l.slice(0, i).filter(c => c.q != null).pop(); return p ? b.q - p.q : 0; };
+const oddBeat = (b, i, l) => cur.id === 'pac' ? !!b.pv : cur.id === 'pvc' ? !!b.wide : ['vpacefail', 'undersense'].includes(cur.id) ? b.q == null && b.spike != null : GAP.includes(cur.id) ? gapTo(b, i, l) > 1.5 : ['wap', 'mat'].includes(cur.id) ? b.pv === 1 || b.pv === 2 : LOST.includes(cur.id) ? b.p != null && b.q == null : cur.id === 'preaf' ? b.sw > 0.9 : !!b.ect || !!b.esc;
+// lets the engine run until the wanted beat stands in the middle of the strip, then gives that beat
+function seek(test, lo, hi) {
+  const find = () => { const w = win(), a = eng.t - w * hi, z = eng.t - w * lo, l = events(); return l.find((b, i) => beatT(b) > a && beatT(b) < z && test(b, i, l)); };
+  let b = find(); for (let i = 0; i < 1200 && !b; i++) { eng.step(0.02); if (i % 4 === 0) b = find(); } return b || null;
+}
+// where a rhythm is made, for the camera
+const siteOf = x => { const f = x.f || {}; return f.loop ? {flutter:'aR', avnrt:'avn', vt:'lv', avrt:'ap'}[f.loop] : f.path ? 'ap' : f.block ? {sa:'sa', avn:'avn', his:'his', lbb:'lbb', rbb:'rbb'}[f.block] : f.slow ? 'avn' : f.pace ? 'apex' : f.chaos === 'v' || ['multi', 'spin'].includes(f.src) ? 'mid' : f.src === 'wander' || f.chaos === 'a' ? 'hiRA' : f.src === 'avn' ? 'his' : f.src && f.src !== 'sa' ? f.src : f.esc === 'his' ? 'his' : f.esc ? 'lv' : f.src === 'sa' ? 'sa' : 'mid'; };
+const CAL = {crr:1, cpp:1, cpr:1, cqrs:1, cqt:1}, PHASE = {sa:'sa', p:'ra', pr:'avn', q:'mid', t:'lv'};
+// k: a place of the wiring (null = the whole heart); big: the heart has most of the frame, so the camera may keep more of it
+const LEFTY = {ap:1, lv:1, lbb:1, la:1};
+let eyeOn = null;
+function lookAt(k, big, now) { eyeOn = [k, big]; const C = window.__simC; if (!C?.flyTo) return; const s = k && H3.spot(k), v = s ? s.clone().lerp(new C.THREE.Vector3(0.5, -0.6, 0.3), big ? 0.6 : 0.45) : new C.THREE.Vector3(0.5, -0.6, 0.3); setTimeout(() => on && C.flyTo(v, LEFTY[k] && big ? new C.THREE.Vector3(0.5, 0.12, 0.86) : k === 'rvot' && big ? new C.THREE.Vector3(-0.1, 0.3, 0.95) : new C.THREE.Vector3(0.12, 0.14, 1), C.defaultDist() * (big ? 0.58 : s ? 0.52 : 0.66), now), 70); }
+function view(ref) { const was = on; set(ref); if (!was) for (const d of [60, 420]) setTimeout(() => { if (on && at === ref && eyeOn) lookAt(eyeOn[0], eyeOn[1], true); }, d); }   // on the way in: no flight, and once more when the picture has its new size
+function set(ref) {
+  const [id, ...w] = ref.split('-'), x = BY[id], has = k => w.includes(k); if (!x) throw Error('no rhythm ' + id); twelve(null);
+  if (!on) { cur = x; mode = 'learn'; document.querySelector('.tab[data-p=ekg]')?.click(); if (!on) enter(); if (!on) return; }
+  if (ref === at) return; const hide = has('hide'), hold = w.find(k => CAL[k] || PHASE[k] || ['beat', 'odd', 'cal', 'still'].includes(k));
+  Object.assign(opt, {lab:!has('bare') && !hide, lad:has('lad'), meas:has('meas'), pulse:has('pulse'), v1:has('v1'), cal:false, beep:false});
+  asking = has('ask') || has('bare'); const big = has('heart'); document.body.classList.toggle('ekheart', big);
+  const m2 = has('near') || ['cpr', 'cqrs', 'cqt'].includes(hold) ? 2.1 : 1; if (m2 !== mag) { mag = m2; grid = null; } document.body.classList.toggle('ekbig', mag > 1);
+  if (x !== cur || mystery !== hide || !mine || frozen && !hold) run(x, hide); else { unfreeze(); sel = replay = null; opt.cal = false; }
+  speed(has('slow') ? 0.2 : has('half') ? 0.5 : 1); at = ref; syncBar(); if (!hold) { lookAt(big ? siteOf(x) : null, big); caption(); return; }
+  if (W < 60) W = cv.getBoundingClientRect().width || 700;
+  if (has('still')) { seek(oddBeat, 0.25, 0.75) || seek(b => b.q != null, 0.4, 0.7); buf.gen = -1; freeze(); sel = replay = null; lookAt(null); syncBar(); caption(); return; }
+  if (has('cal')) { const gap = GAP.includes(id), b = has('even') ? seek((b, i, l) => { const g = gapTo(b, i, l); return g > 0 && g < 1.3; }, 0.3, 0.7) : has('odd') ? seek(oddBeat, gap ? 0.07 : 0.55, gap ? 0.3 : 0.75) : seek(b => b.q != null && b.p != null, 0.4, 0.7); if (!b) seek(b => b.q != null, 0.4, 0.7); buf.gen = -1; freeze(); const w = win(), t0 = eng.t - w; cal.a = t0 + w * 0.03; cal.b = t0 + w * 0.1; cal.k = 'rest'; opt.cal = true; sel = replay = null; lookAt(null); syncBar(); caption(); return; }
+  const dn = b => b.q != null, b = PHASE[hold] ? seek(b => dn(b) && (b.p != null || hold === 'q' || hold === 't'), 0.35, 0.7) || seek(dn, 0.35, 0.7) : hold === 'odd' ? seek(oddBeat, 0.3, 0.62) || seek(dn, 0.35, 0.7)
+    : hold === 'cpr' ? seek(b => dn(b) && b.p != null, 0.35, 0.7) : hold === 'cpp' ? seek(b => b.p != null, 0.45, 0.8) : seek(b => dn(b) && !b.mute, 0.4, 0.75);
+  buf.gen = -1; freeze(); if (!b) { caption(); return; } if (big && !PHASE[hold]) lookAt(siteOf(x), 1); else lookAt(PHASE[hold] || (hold === 'odd' && x.f?.src && x.f.src !== 'sa' ? {ra:'ra', avn:'avn', rvot:'rvot', lv:'lv'}[x.f.src] : hold === 'odd' && x.f?.block ? 'avn' : null), big);
+  if (hold === 'beat' || hold === 'odd') { sel = b; startReplay(); return; }
+  if (PHASE[hold]) { sel = b; replay = null; tHead = hold === 'sa' ? (b.p ?? b.q) + 0.01 : hold === 'p' ? (b.p ?? b.q) + 0.07 : hold === 'pr' ? ((b.p ?? b.q - 0.1) + 0.1 + b.q) / 2 : hold === 'q' ? b.q + 0.05 : b.q + QT() * 0.78; caption(hold); sel = null; return; }
+  const next = k => eng.beats.filter(c => !c.mute && c[k] != null && c[k] > b[k] + 0.05).sort((c, d) => c[k] - d[k])[0];
+  if (hold === 'crr') { const n = next('q'); cal.a = b.q + 0.032; cal.b = n ? n.q + 0.032 : cal.a + 0.8; } else if (hold === 'cpp') { const n = next('p'); cal.a = b.p + 0.05; cal.b = n ? n.p + 0.05 : cal.a + 0.8; }
+  else if (hold === 'cpr') { cal.a = b.p - 0.005; cal.b = b.q; } else if (hold === 'cqrs') { cal.a = b.q; cal.b = b.q + qrsW(b); } else { cal.a = b.q; cal.b = b.q + (b.wide ? QT() * 0.95 : QT() * 0.78) + 0.1; }
+  opt.cal = true; cal.k = hold; sel = replay = null; syncBar(); caption();
+}
+const leave = () => { twelve(null); at = ''; mag = 1; grid = null; document.body.classList.remove('ekbig', 'ekheart'); if (on) { speed(1); document.querySelector('.tab[data-p=cases]')?.click(); } };
+window.__ekg = {view, leave, get at() { return at; }, twelve:ref => { if (on && ref) leave(); twelve(ref, document.querySelector('.stagecol')); }, get twelveAt() { return twelveAt(); }, get on() { return on; }, get opt() { return opt; }, get key() { return cur.key; }, get moved() { return !!opt.cal && cal.k === ''; }, get cal() { return opt.cal && cal.a != null ? [Math.min(cal.a, cal.b), Math.max(cal.a, cal.b)] : null; }, get beats() { return eng.beats; }, get spikes() { return eng.spikes(eng.t - win(), eng.t).sort((a, b) => a - b); }, get span() { return [eng.t - win(), eng.t]; }, get pressure() { let a = 1e9, z = -1e9; for (let t = eng.t - Math.max(win(), 4); t < eng.t; t += 0.02) { const v = eng.art(t); a = Math.min(a, v); z = Math.max(z, v); } return [Math.round(z), Math.round(a)]; }, get sel() { return sel; }, get odd() { const l = events(), i = l.indexOf(sel); return i >= 0 && oddBeat(sel, i, l); }, width:b => qrsW(b),
+  get mystery() { return on && mystery; }, get title() { return mystery ? 'Which rhythm is this?' : cur.name; }, get time() { return on && frozen ? tHead : null; }, frame:t => { if (on) H3.frame(eng, t); },
   open:id => { const x = BY[id] || cur; if (!on) { cur = x; mode = 'learn'; document.querySelector('.tab[data-p=ekg]')?.click(); } else setMode('learn', x); }, list:() => EKG.map(x => [x.id, x.name]), get cur() { return cur.id; }, setMode, freeze, pickBeat, events};
 const w8 = setInterval(() => { if (window.__sim && window.__ready && $('#p-ekg')) { clearInterval(w8); start(); } }, 120);

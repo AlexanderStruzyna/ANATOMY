@@ -153,7 +153,7 @@
     $('#preview').addEventListener('click', async () => { if (!$('#form').reportValidity()) return; if ((dirty || !id) && !await save()) return; location.href = 'classes?preview=' + id; });
 
     // ---------- what can be added ----------
-    const KINDS = [['', 'Everything'], ['case', 'Cases with questions'], ['skill', 'Skill lessons'], ['sim', 'Simulators'], ['quiz', 'Quizzes'], ['simcase', 'Guided lessons']];
+    const KINDS = [['', 'Everything'], ['case', 'Cases with questions'], ['skill', 'Skill and EKG lessons'], ['sim', 'Simulators'], ['quiz', 'Quizzes'], ['simcase', 'Guided lessons']];
     let kindNow = '', cat = [], many = 12;
     if (!start) try { await names(); } catch { fail('The list of cases did not load. Reload the page.'); }
     for (const [ref, c] of Object.entries(window.SCHOOL_CASES || {})) cat.push({ kind: 'case', ref, skill: c.skill, name: c.name, category: c.category, about: c.skill ? c.goal : c.first ? 'Lesson on the healthy organ, with questions' : `Case with questions. Students are not told the diagnosis: ${c.diagnosis}` });

@@ -1,7 +1,7 @@
 import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=674';
 import * as LES from './lesion3d.js?v=674';
 import * as __C from './core.js?v=674'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=674';
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=696';
 import {RX, DX} from './explain.js?v=674';
 import {SCEN, GROUPS} from './scen.js?v=676';
 import {PT} from './patients.js?v=676';
@@ -17,9 +17,9 @@ import * as FLOW from './flow.js?v=674';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=674';
 import {IMG} from './images.js?v=674';
 import {STUDY} from './study.js?v=676';
-import * as L3 from './leads3d.js?v=674';
+import * as L3 from './leads3d.js?v=696';
 import {PEARL, together} from './pearls.js?v=676';
-import {LEADDIR, leadOf} from './rhythm.js?v=674';
+import {LEADDIR, leadOf} from './rhythm.js?v=696';
 import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=676';
 import * as CL from './clot.js?v=674';
 import * as HS from './sounds.js?v=674';
@@ -148,7 +148,7 @@ import('./core.js?v=674').then(m => m.on('error', showErr));
   mon.measure(); requestAnimationFrame(loop);
   LES.build(cutDefs()['4ch']); setTimeout(warm, 1500);
   // nerves, outer vessels and lymph nodes around the heart stay out of cutaways and case views (their switch brings them back)
-  window.__X3D.hideGroups = g => S.quiet ? window.MORE3D.groups.map(x => x.id) : S.cut.on || walking() ? ['nerve', 'ves'] : cur && cur.id !== 'normal' ? ['nerve', 'ves'].filter(k => g[k] !== true) : null;
+  window.__X3D.hideGroups = g => S.quiet ? window.MORE3D.groups.map(x => x.id) : S.cut.on || walking() || window.__ekg?.on ? ['nerve', 'ves'] : cur && cur.id !== 'normal' ? ['nerve', 'ves'].filter(k => g[k] !== true) : null;
   window.__ex = EX; window.__sim = {runState:(st, first) => { applyState(Object.assign({st:null, mods:{}, vis:{}, dev:[], layers:{}, show:{}, lead:'II'}, st), first); target.qa = 0; target.qv = 0; hdTable(); }, restoreCase:() => { if (!cur) return; const st = stateOf(cur, curTx); applyState(st); hdTable(st); }, dropFocus:() => { clearFocus(); closePick(); $('#explain')?.classList.remove('on'); }, get curTx() { return curTx; }, setCond:v => { S.layer.cond = v; EX.showCond(v); syncLayerUI(); }, showLayer:k => { S.layer[k] = true; applyVis(); syncLayerUI(); }, callouts, caption, walkSync:v => { walkSync = v; if (v) $('#explain')?.classList.remove('on'); }, LES, snap, goPart:n => goPart(n), restore, shock, FLOW, flowLook, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, makeDrag, explain, mon,
     study:id => STUDY[id], showStage:i => showStage(i), setFlow:on => setFlow(on, true), zoomAt:k => zoomAt(k), focusKey:() => PEARL.case[cur?.id]?.focus, focusOn:(k, l, quiet) => focusOn(k, l, true, quiet),
     get st() { return lastState; }, get cur() { return cur; }, get vit() { return dripVit || medVit || lastState?.vit; }, get paOn() { return paOn; }, removePA:() => { paOn = false; showAllDev(lastState?.dev || []); mon.paMode = null; mon.resize(); }, step:(n, live) => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); if (live) { const mm = eng.mech(eng.t); mm.sys = mm.open > 0; flowStep(1 / 60, mm); } } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};

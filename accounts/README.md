@@ -22,7 +22,7 @@ page and sign-in instead of Cloudflare Access.
   - Ready-made modules on the Build modules page: a short course for each body system (`../welcome/suggest.js`) and, below it, modules in depth
     by topic and level that together hold every case of every simulator once (`../welcome/library.js`, made by `node tools/institution/build.mjs`
     from `../tools/institution/library/<simulator>.txt`; the build stops when a case is named twice or does not exist, and says which cases are in no module).
-    `Skills and devices` is a category of its own: lessons on procedures and devices from `../institution/skills/` (`skills.txt` in the same folder).
+    `Skills and devices` is a category of its own: lessons on procedures and devices from `../institution/skills/` (`skills.txt` in the same folder). `EKG` is the other one: a lesson for each heart rhythm (`ekg.txt`).
     Added as they are or after changes. They are copied into the organization, so later edits to those files do not touch modules already added.
   - Only work done through a module is recorded. Instructors never see practice outside modules. This is written in
     `../privacy.html`; keep the two in step.
