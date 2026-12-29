@@ -189,17 +189,60 @@ function tubeGeo(pts, r, tens = 0.35, seg) {
   return {g, curve, len, n};
 }
 export const GROUP_LAYER = {root:'root', spinal:'root', ramus:'ramus', plexus:'plexus', nerve:'nerve', cranial:'cranial', auto:'auto'};
+// a nerve as a round cord: rings lie close together only where it bends, it opens softly into the nerve it leaves,
+// and it thins out to a fine closed tip where it ends (d.e = how the start and the end look, 3 * start + end: 0 round, 1 flare, 2 fine tip)
+const CEN = Math.pow, _q = new Float64Array(12);
+function nerveTube(d) {
+  const P = d.pts, L = P.length, X = [], Y = [], Z = [], W = [0], r = d.r;
+  const at = (i, k) => i < 0 ? 2 * P[0][k] - P[1][k] : i >= L ? 2 * P[L - 1][k] - P[L - 2][k] : P[i][k];
+  for (let i = 0; i < L - 1; i++) {   // the same centripetal curve as three.js draws, read off every 0.12 cm
+    let a = 0, b = 0, c = 0; for (let k = 0; k < 3; k++) { a += (at(i, k) - at(i - 1, k)) ** 2; b += (at(i + 1, k) - at(i, k)) ** 2; c += (at(i + 2, k) - at(i + 1, k)) ** 2; }
+    const m = Math.max(1, Math.ceil(Math.sqrt(b) / 0.12)); let d0 = CEN(a, 0.25), d1 = CEN(b, 0.25), d2 = CEN(c, 0.25); if (d1 < 1e-4) d1 = 1; if (d0 < 1e-4) d0 = d1; if (d2 < 1e-4) d2 = d1;
+    for (let k = 0; k < 3; k++) {
+      const p0 = at(i - 1, k), p1 = at(i, k), p2 = at(i + 1, k), p3 = at(i + 2, k), t1 = ((p1 - p0) / d0 - (p2 - p0) / (d0 + d1) + (p2 - p1) / d1) * d1, t2 = ((p2 - p1) / d1 - (p3 - p1) / (d1 + d2) + (p3 - p2) / d2) * d1;
+      _q[k * 4] = p1; _q[k * 4 + 1] = t1; _q[k * 4 + 2] = 3 * (p2 - p1) - 2 * t1 - t2; _q[k * 4 + 3] = 2 * (p1 - p2) + t1 + t2;
+    }
+    for (let j = 0; j < m; j++) { const t = j / m; X.push(_q[0] + t * (_q[1] + t * (_q[2] + t * _q[3]))); Y.push(_q[4] + t * (_q[5] + t * (_q[6] + t * _q[7]))); Z.push(_q[8] + t * (_q[9] + t * (_q[10] + t * _q[11]))); }
+  }
+  X.push(P[L - 1][0]); Y.push(P[L - 1][1]); Z.push(P[L - 1][2]);
+  const N = X.length; for (let i = 1; i < N; i++) W.push(W[i - 1] + Math.hypot(X[i] - X[i - 1], Y[i] - Y[i - 1], Z[i] - Z[i - 1]));
+  const len = W[N - 1] || 1e-3, e0 = (d.e || 0) / 3 | 0, e1 = (d.e || 0) % 3, fine = Math.min(len * 0.45, Math.max(0.5, r * 9)), sides = r > 0.2 ? 14 : r > 0.1 ? 11 : r > 0.045 ? 8 : 6;
+  // places of the rings along the nerve
+  const need = [0]; let li = 0, turn = r > 0.1 ? 0.09 : 0.11, dir = (i, out) => { const a = Math.max(0, i - 1), b = Math.min(N - 1, i + 1), x = X[b] - X[a], y = Y[b] - Y[a], z = Z[b] - Z[a], l = Math.hypot(x, y, z) || 1; out[0] = x / l; out[1] = y / l; out[2] = z / l; return out; };
+  const A = dir(0, []), B = [0, 0, 0]; for (let i = 1; i < N - 1; i++) { dir(i, B); const c = A[0] * B[0] + A[1] * B[1] + A[2] * B[2]; if (Math.acos(Math.min(1, c)) > turn || W[i] - W[li] > 1.5) { need.push(W[i]); li = i; A[0] = B[0]; A[1] = B[1]; A[2] = B[2]; } }
+  const add = e0 === 1 ? [0.7, 1.6, 3, 5] : e0 === 2 ? [] : [0.5], end = e1 === 1 ? [0.7, 1.6, 3, 5] : e1 === 2 ? [] : [0.5];
+  for (const k of add) if (k * r < len * 0.45) need.push(k * r); for (const k of end) if (k * r < len * 0.45) need.push(len - k * r);
+  if (e0 === 2) for (const k of [0.04, 0.2, 0.5, 1]) need.push(fine * k); if (e1 === 2) for (const k of [0.04, 0.2, 0.5, 1]) need.push(len - fine * k);
+  need.push(len); need.sort((a, b) => a - b); const R = [0]; for (const w of need) if (w - R[R.length - 1] > Math.min(0.02, len * 0.02)) R.push(w); R[R.length - 1] = len;
+  const rad = w => { let k = len > 12 ? 1.05 - 0.14 * w / len : 1; if (e0 === 1) k *= 1 + 0.5 * Math.exp(-w / (r * 1.5)); if (e1 === 1) k *= 1 + 0.5 * Math.exp(-(len - w) / (r * 1.5));
+    if (e0 === 2 && w < fine) k *= 0.3 + 0.7 * Math.sqrt(w / fine); if (e1 === 2 && len - w < fine) k *= 0.3 + 0.7 * Math.sqrt((len - w) / fine); return r * k; };
+  const n = R.length + 1, pos = new Float32Array((n + 1) * sides * 3), nor = new Float32Array((n + 1) * sides * 3), us = new Float32Array(n + 1), T = [0, 0, 0], U = [0, 0, 0]; let i = 0, o = 0;
+  for (let q = 0; q <= n; q++) {        // the first and the last ring close the ends
+    const cap = q === 0 ? -1 : q === n ? 1 : 0, w = cap ? (q ? len : 0) : R[q - 1]; us[q] = w / len; if (q === 1) i = 0;
+    while (i < N - 2 && W[i + 1] < w) i++;
+    const f = Math.min(1, Math.max(0, (w - W[i]) / ((W[i + 1] - W[i]) || 1))), rr = cap ? 0 : rad(w); dir(i, A); dir(Math.min(N - 1, i + 1), B); let l = 0; for (let k = 0; k < 3; k++) T[k] = A[k] + (B[k] - A[k]) * f; l = Math.hypot(...T) || 1; T[0] /= l; T[1] /= l; T[2] /= l;
+    if (q === 0) { if (Math.abs(T[2]) > 0.9) U[0] = 1; else U[2] = 1; }
+    const uT = U[0] * T[0] + U[1] * T[1] + U[2] * T[2]; U[0] -= uT * T[0]; U[1] -= uT * T[1]; U[2] -= uT * T[2]; l = Math.hypot(...U) || 1; U[0] /= l; U[1] /= l; U[2] /= l;
+    const bx = T[1] * U[2] - T[2] * U[1], by = T[2] * U[0] - T[0] * U[2], bz = T[0] * U[1] - T[1] * U[0], push = cap * rad(w) * 0.6, x = X[i] + (X[i + 1] - X[i]) * f + T[0] * push, y = Y[i] + (Y[i + 1] - Y[i]) * f + T[1] * push, z = Z[i] + (Z[i + 1] - Z[i]) * f + T[2] * push;
+    for (let j = 0; j < sides; j++, o += 3) { const a = j / sides * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), nx = U[0] * c + bx * s, ny = U[1] * c + by * s, nz = U[2] * c + bz * s;
+      pos[o] = x + nx * rr; pos[o + 1] = y + ny * rr; pos[o + 2] = z + nz * rr; nor[o] = cap ? T[0] * cap : nx; nor[o + 1] = cap ? T[1] * cap : ny; nor[o + 2] = cap ? T[2] * cap : nz; }
+  }
+  const idx = new Uint16Array(n * sides * 6); o = 0;
+  for (let q = 0; q < n; q++) for (let j = 0; j < sides; j++) { const a = q * sides + j, b = q * sides + (j + 1) % sides, c = a + sides, e = b + sides; if (q) { idx[o++] = a; idx[o++] = b; idx[o++] = c; } if (q < n - 1) { idx[o++] = b; idx[o++] = e; idx[o++] = c; } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(pos.length), 3)); g.setIndex(new THREE.BufferAttribute(idx.slice(0, o), 1));
+  return {g, curve: new THREE.CatmullRomCurve3(P.map(V3), false, 'centripetal', 0.35), len, n, us};
+}
 function buildNerves(N) {
   for (const d of N.nerves) {
-    const t = tubeGeo(d.pts, d.r, 0.35, d.ganglion ? 24 : 0);
+    const t = d.ganglion ? tubeGeo(d.pts, d.r, 0.35, 24) : nerveTube(d);
     if (d.ganglion) {   // fusiform swelling: taper the tube to closed ends
       const p = t.g.attributes.position, rings = t.n + 1, rs = p.count / rings, v = new THREE.Vector3();
       for (let i = 0; i < rings; i++) { const u = i / t.n, c = t.curve.getPointAt(u), k = Math.max(0.08, Math.sin(Math.PI * u)) ** 0.6;
         for (let j = 0; j < rs; j++) { v.fromBufferAttribute(p, i * rs + j).sub(c).multiplyScalar(k).add(c); p.setXYZ(i * rs + j, v.x, v.y, v.z); } }
-      t.g.computeVertexNormals();
+      t.g.computeVertexNormals(); t.g.deleteAttribute('uv');
     }
     const mesh = new THREE.Mesh(t.g, MAT.nerve); mesh.userData.nerve = d;
-    const ob = {d, mesh, curve:t.curve, len:t.len, n:t.n, base:d.ganglion ? NCOL.gang : NCOL[d.g] || NCOL.nerve, state:null, layer:GROUP_LAYER[d.g] || 'nerve'};
+    const ob = {d, mesh, curve:t.curve, len:t.len, n:t.n, us:t.us, base:d.ganglion ? NCOL.gang : NCOL[d.g] || NCOL.nerve, state:null, layer:GROUP_LAYER[d.g] || 'nerve'};
     S.nerves[d.k] = ob; S.nerveList.push(ob); root.add(mesh); paintNerve(ob);
     if (d.drg) { const s = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), MAT.drg); s.scale.set(0.28, 0.2, 0.2); s.position.copy(V3(d.drg)); s.userData.nerve = d; s.userData.drg = 1; ob.drg = s; root.add(s); }
   }
@@ -235,7 +278,7 @@ function buildNerves(N) {
 export function paintNerve(ob) {
   const c = ob.mesh.geometry.attributes.color, segs = ob.n + 1, rs = c.count / segs;
   for (let i = 0; i < segs; i++) {
-    const u = i / ob.n; let col = ob.base;
+    const u = ob.us ? ob.us[i] : i / ob.n; let col = ob.base;
     if (S.hl.has(ob.d.k)) col = STATE_COL.hl;
     if (ob.state) for (const s of ob.state) if (u >= s.from && u <= (s.to ?? 1)) col = s.col;
     for (let j = 0; j < rs; j++) c.setXYZ(i * rs + j, col[0], col[1], col[2]);
