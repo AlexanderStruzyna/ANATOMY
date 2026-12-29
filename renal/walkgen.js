@@ -639,7 +639,7 @@
     G.flow(24, 2, u => [(u * 37 % 1) * 840 + 40, cool ? 232 - u * 190 : 40 + u * 190], .16, (x, y) => G.dot(x, y, 7, cool ? '#ff8a5a' : '#ffb04a', 10, .8));
     const w = cool ? 20 + 26 * f : 14 + 24 * f; G.tube(0, 820, 380, w, {wall: '#b5555f', lum: '#3a1218', wt: 8}); G.flow(18, 6, u => [u * 820, 380 + Math.sin(u * 28) * w * .4], .05 + .05 * f, (x, y, i) => G.rbc(x, y, 12, G.t + i));
     const t = cool ? 40.8 - 2.2 * f : 32.6 + 3.6 * f, x = 900; c.fillStyle = '#dfe8ee'; c.beginPath(); c.roundRect(x - 16, 90, 32, 330, 16); c.fill(); c.beginPath(); c.arc(x, 440, 34, 0, TAU); c.fill(); const hot = G.mix('#5fb8ff', '#ff4a3a', clamp((t - 32) / 9)); c.fillStyle = hot; c.beginPath(); c.arc(x, 440, 24, 0, TAU); c.fill(); const h = 40 + 260 * clamp((t - 31) / 11); c.beginPath(); c.roundRect(x - 8, 430 - h, 16, h, 8); c.fill();
-    if (G.lab) { G.text(x, 520, t.toFixed(1) + ' °C', {fs: 24, w: 800, col: '#fff'}); G.label(400, 224, 'Skin', 180, 180, {}); G.title(p.title || (cool ? 'Cooling: heat leaves through the skin while its vessels are open, and the core comes down' : 'Warming: heat goes in through the skin, and the core comes back up slowly')); }
+    if (G.lab) { G.text(x, 520, (t * 1.8 + 32).toFixed(1) + ' °F', {fs: 24, w: 800, col: '#fff'}); G.label(400, 224, 'Skin', 180, 180, {}); G.title(p.title || (cool ? 'Cooling: heat leaves through the skin while its vessels are open, and the core comes down' : 'Warming: heat goes in through the skin, and the core comes back up slowly')); }
   });
   // drugs and rays against cells that divide too fast
   // what the blood needs to clot: a fibrin net holds the plug in the hole
@@ -893,7 +893,7 @@
     else steps.push({t: 'Where it shows up', lv: 'Organ level', anim: 'body', p: {where: c.where || whereOf(c.title + ' ' + c.mech), side: c.side, lines: (c.find?.length ? c.find : c.signs || []).slice(0, 4), title: short(c.title, 80) + ': where it is and what it causes'}, d: orgD, sy: {k: 'organ'}});
     // 4 the body's reaction, when the numbers show it
     if (hasV && (distress || v.temp >= 38 || v.hr > 100)) {
-      const L = []; if (v.hr > 100) L.push('Heart rate ' + v.hr + ': the heart speeds up to keep output'); if (v.sbp && v.sbp < 100) L.push('BP ' + mon.bp + ': too little pressure, so the vessels squeeze'); if (v.rr > 22) L.push('Breathing ' + v.rr + '/min: blowing off acid or chasing oxygen'); if (v.temp >= 38) L.push('Temperature ' + v.temp + ' °C: the body is fighting infection or inflammation');
+      const L = []; if (v.hr > 100) L.push('Heart rate ' + v.hr + ': the heart speeds up to keep output'); if (v.sbp && v.sbp < 100) L.push('BP ' + mon.bp + ': too little pressure, so the vessels squeeze'); if (v.rr > 22) L.push('Breathing ' + v.rr + '/min: blowing off acid or chasing oxygen'); if (v.temp >= 38) L.push('Temperature ' + (v.temp * 1.8 + 32).toFixed(1) + ' °F: the body is fighting infection or inflammation');
       steps.push({t: 'How the body reacts', lv: 'Whole body', anim: 'reflex', p: {hr: v.hr, vaso: v.sbp < 100, breath: v.rr > 22, lines: L.slice(0, 3), title: 'The body fights back: nerves and hormones push the heart, vessels and breathing'}, d: esc(L.join('. ') + (L.length ? '.' : '')), sy: {k: 'find', i: 0}});
     }
     // 5 what you find
