@@ -26,6 +26,7 @@ export const emit = (ev, d) => (S.listeners[ev] || []).forEach(f => f(d));
 const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
 
 let renderer, scene, camera, controls, stage, root, cutPlane, raycaster = new THREE.Raycaster(), clock = new THREE.Clock();
+const xPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e4);      // the same cut for the extra parts of more3d.js, far away while nothing is cut
 export const get = () => ({renderer, scene, camera, controls, root});
 
 // ---------------- materials ----------------
@@ -96,7 +97,7 @@ export function init(el) {
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
   camera = new THREE.PerspectiveCamera(32, 1, 0.5, 2000); camera.position.set(0, 95, 330);
   controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 88, 8); controls.enableDamping = true; controls.dampingFactor = 0.09;
-  window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:null};   // hook for the shared extra anatomy and realism module (anat3d.js)
+  window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:null, clip:[xPlane]};   // hook for the shared extra anatomy and realism module (anat3d.js)
   controls.minDistance = 4; controls.maxDistance = 700; controls.zoomToCursor = true;
   scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x3a2a22, 1.15));
   const key = new THREE.DirectionalLight(0xfff3e6, 2.2); key.position.set(80, 160, 200); scene.add(key);
@@ -282,7 +283,7 @@ export function paintMuscles(fn) {   // fn(part) -> hex colour or null
 // ---------------- cut plane ----------------
 export function setCut(on, normal, d) {
   S.cut.on = on; if (normal) S.cut.n.copy(normal); if (d != null) S.cut.d = d;
-  cutPlane.normal.copy(S.cut.n); cutPlane.constant = S.cut.d;
+  cutPlane.normal.copy(S.cut.n); cutPlane.constant = S.cut.d; xPlane.copy(cutPlane); if (!on) xPlane.constant = 1e4;
   const planes = on ? [cutPlane] : [];
   for (const m of S.meshes) if (m.userData.part.c !== 'gyr' || true) { m.material.clippingPlanes = planes; m.material.clipShadows = true; }
   for (const k of ['skin', 'bone', 'cart', 'ten', 'brain', 'wm', 'cbl', 'bs', 'deep', 'vent']) { MAT[k].clippingPlanes = planes; MAT[k].needsUpdate = true; }

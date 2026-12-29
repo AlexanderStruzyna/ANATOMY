@@ -350,6 +350,7 @@ export {matFor, makeMat, DEFORM};
 let renderer, scene, camera, controls, root, dirL, envTex, capGroup;
 export const get = () => ({renderer, scene, camera, controls, root, capGroup});
 export const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+const xPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e4);      // the same cut for the extra parts of more3d.js, far away while nothing is cut
 
 function envMap() {
   const sc = new THREE.Scene(); sc.background = new THREE.Color(0x101418);
@@ -370,7 +371,7 @@ export async function init(stage, onProgress) {
   envTex = envMap(); scene.environment = envTex;
   camera = new THREE.PerspectiveCamera(34, 1, 0.5, 600);
   controls = new OrbitControls(camera, renderer.domElement);
-  window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:null};   // hook for the shared extra anatomy and realism module (anat3d.js)
+  window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:null, clip:[xPlane]};   // hook for the shared extra anatomy and realism module (anat3d.js)
   controls.enableDamping = true; controls.dampingFactor = 0.09; controls.minDistance = 8; controls.maxDistance = 200; controls.rotateSpeed = 0.8;
   scene.add(new THREE.HemisphereLight(0xfff4ee, 0x2a1d1b, 0.6));
   dirL = new THREE.DirectionalLight(0xfff1e6, 1.6); scene.add(dirL); scene.add(dirL.target);
@@ -593,14 +594,14 @@ export function setCut(on, n, d, name) {
   if (!caps.length) buildCaps();
   clipPlane.normal.copy(S.cut.n); clipPlane.constant = S.cut.d;
   for (const m of S.meshes) { m.material.clippingPlanes = on ? [clipPlane] : null; }
-  if (window.__X3D) window.__X3D.clip = on ? [clipPlane] : null;   // extra parts that load later are cut as well
+  xPlane.copy(clipPlane); if (!on) xPlane.constant = 1e4;
   for (const k in MATS) { MATS[k].clippingPlanes = on ? [clipPlane] : null; MATS[k].needsUpdate = true; }
   U.uCutOn.value = on ? 1 : 0;
   placeCaps(); syncCaps();
   emit('cut');
 }
 export function setCT(on) { S.ct = !!on; U.uCT.value = S.ct ? 1 : 0; if (caps.length) syncCaps(); emit('ct'); }
-export function moveCut(d) { S.cut.d = d; clipPlane.constant = d; placeCaps(); }
+export function moveCut(d) { S.cut.d = d; clipPlane.constant = d; if (S.cut.on) xPlane.constant = d; placeCaps(); }
 function placeCaps() {
   const p = clipPlane.coplanarPoint(new THREE.Vector3());
   U.uCut.value.set(clipPlane.normal.x, clipPlane.normal.y, clipPlane.normal.z, clipPlane.constant);
