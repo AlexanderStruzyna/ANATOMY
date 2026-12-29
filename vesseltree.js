@@ -33,7 +33,7 @@ function carry(L) {
 }
 // where the line is at the way w (also a little beyond its ends): o = [place, direction, side, other side]
 const O = new Float64Array(12);
-function at(L, w, o = O) {
+export function place(L, w, o = O) {
   const {X, Y, Z, W, N, T, U, len} = L; let i = Math.min(N - 2, Math.max(0, (w / len * (N - 1)) | 0)); while (i > 0 && W[i] > w) i--; while (i < N - 2 && W[i + 1] < w) i++;
   const f = clamp((w - W[i]) / (W[i + 1] - W[i]), 0, 1), a = i * 3, over = w < 0 ? w : w > len ? w - len : 0; let l;
   for (let k = 0; k < 3; k++) { o[3 + k] = T[a + k] + (T[a + 3 + k] - T[a + k]) * f; o[6 + k] = U[a + k] + (U[a + 3 + k] - U[a + k]) * f; }
@@ -97,11 +97,12 @@ function measure(v, bold) {
   const L = v.L, n = v.n = Math.max(2, Math.ceil(L.len / STEP) + 1), R = v.R = new Float32Array(n), rd = [0]; for (let i = 1; i < v.C.length; i++) rd.push(rd[i - 1] + far(v.C[i], v.C[i - 1])); const rl = rd[rd.length - 1] || 1; v.len = L.len;
   for (let i = 0; i < n; i++) { const x = i / (n - 1) * rl; let j = 0; while (j < rd.length - 2 && rd[j + 1] < x) j++; R[i] = bold(mix(v.r[j], v.r[Math.min(j + 1, v.r.length - 1)], clamp((x - rd[j]) / ((rd[j + 1] - rd[j]) || 1), 0, 1))); }
 }
-export function samples(v) { const o = new Float64Array(12), n = v.n, P = new Float32Array(n * 3), T = [], N = [], B = []; for (let i = 0; i < n; i++) { at(v.L, i / (n - 1) * v.len, o); P.set([o[0], o[1], o[2]], i * 3); T.push([o[3], o[4], o[5]]); N.push([o[6], o[7], o[8]]); B.push([o[9], o[10], o[11]]); } return {P, T, N, B}; }
+export function samples(v) { const o = new Float64Array(12), n = v.n, P = new Float32Array(n * 3), T = [], N = [], B = []; for (let i = 0; i < n; i++) { place(v.L, i / (n - 1) * v.len, o); P.set([o[0], o[1], o[2]], i * 3); T.push([o[3], o[4], o[5]]); N.push([o[6], o[7], o[8]]); B.push([o[9], o[10], o[11]]); } return {P, T, N, B}; }
 const plainR = (v, w) => { const x = clamp(w / v.len, 0, 1) * (v.n - 1), i = Math.min(v.n - 2, x | 0); return mix(v.R[i], v.R[i + 1], x - i); };
 const E = (v, i) => { const j = v.J[i]; if (!j || j.e < 0) return null; if (j.g === undefined) { j.g = j.R / v.R[i ? v.n - 1 : 0] - 1; j.wide = Math.min(v.len * (v.kin[1 - i].length || v.J[1 - i] ? 0.42 : 0.55), j.R * (j.many ? 1.7 : 3.5)); } return j; };
-// the width without the rounded edge of side branches
+// the width without the rounded edge of side branches (girth: the same for users of this file)
 function width(v, w) { let k = 1, j = E(v, 0); if (j) k += j.g * Math.exp(-((w / j.wide) ** 2)); j = E(v, 1); if (j) k += j.g * Math.exp(-(((v.len - w) / j.wide) ** 2)); return plainR(v, w) * k; }
+export {width as girth};
 const edge = (y, r, f0, end) => y >= end ? 0 : f0 * (0.46 * Math.exp(-y / (0.95 * r)) + 0.54 * Math.exp(-y / (0.26 * r))) * (1 - y / end) ** 2;
 const fine = v => [Math.min(v.len * 0.45, Math.max(0.6, v.R[0] * 8)), Math.min(v.len * 0.45, Math.max(0.6, v.R[v.n - 1] * 8))];
 const looks = (v, i) => i ? (v.e || 0) % 3 : (v.e || 0) / 3 | 0;
@@ -114,9 +115,9 @@ function widen(v, w) {
 // where a branch leaves the wall of the vessel it hangs on
 function exit(v, i, j) {
   const h = j.p, H = h.L, o = new Float64Array(12), r = v.R[i ? v.n - 1 : 0], w0 = Math.max(0, (j.x / (h.long || 1)) * h.len - 3), w1 = Math.min(h.len, (j.x / (h.long || 1)) * h.len + 3); let last = -1, q, gap = 1e9;
-  for (let x = 0; x <= v.len * 0.45; x += 0.06) { at(v.L, i ? v.len - x : x, o); q = near(H, o[0], o[1], o[2], w0, w1); const s = q[0] - width(h, q[1]); if (s < 0) last = x; else { gap = Math.min(gap, s); if (last >= 0 ? x - last > 0.6 : x > 0.6) break; } }
+  for (let x = 0; x <= v.len * 0.45; x += 0.06) { place(v.L, i ? v.len - x : x, o); q = near(H, o[0], o[1], o[2], w0, w1); const s = q[0] - width(h, q[1]); if (s < 0) last = x; else { gap = Math.min(gap, s); if (last >= 0 ? x - last > 0.6 : x > 0.6) break; } }
   if (last < 0 && gap > 0.6) return null;
-  const xe = last < 0 ? 0 : last + 0.03; at(v.L, i ? v.len - xe : xe, o); const E0 = [o[0], o[1], o[2]]; q = near(H, o[0], o[1], o[2], w0, w1); const h2 = at(H, q[1], new Float64Array(12)), Rp = width(h, q[1]); at(v.L, i ? v.len - xe - r : xe + r, o); const s = i ? -1 : 1, D = [o[3] * s, o[4] * s, o[5] * s];
+  const xe = last < 0 ? 0 : last + 0.03; place(v.L, i ? v.len - xe : xe, o); const E0 = [o[0], o[1], o[2]]; q = near(H, o[0], o[1], o[2], w0, w1); const h2 = place(H, q[1], new Float64Array(12)), Rp = width(h, q[1]); place(v.L, i ? v.len - xe - r : xe + r, o); const s = i ? -1 : 1, D = [o[3] * s, o[4] * s, o[5] * s];
   return {p: h, e: -1, x: j.x, xe, r, D, c: [h2[0], h2[1], h2[2]], T: [h2[3], h2[4], h2[5]], Rp, f0: clamp(0.92 * Rp / r - 1, 0, 0.72), E0};
 }
 
@@ -132,7 +133,7 @@ export function tube(v, dense) {
     const j = v.J[i], R = ends[i], W = x => i ? len - x : x, r = v.R[i ? v.n - 1 : 0];
     if (j && j.e >= 0) { E(v, i); zone[i] = 0; for (const k of [0.12, 0.25, 0.5, 0.8, 1.15, 1.6]) if (k * j.wide < len * 0.47) more.push(W(k * j.wide)); }
     else if (j) {                                  // a side branch: its first ring lies on the parent's wall
-      at(L, W(j.xe), o); const t = new Float64Array(S), {D, T, c, f0} = j, Rp = j.Rp * (Math.cos(Math.PI / sides(j.p)) - 0.02) - 0.004, dt = D[0] * T[0] + D[1] * T[1] + D[2] * T[2], A = Math.max(0.16, 1 - dt * dt), k0 = r * (1 + f0); let top = -1e9;
+      place(L, W(j.xe), o); const t = new Float64Array(S), {D, T, c, f0} = j, Rp = j.Rp * (Math.cos(Math.PI / sides(j.p)) - 0.02) - 0.004, dt = D[0] * T[0] + D[1] * T[1] + D[2] * T[2], A = Math.max(0.16, 1 - dt * dt), k0 = r * (1 + f0); let top = -1e9;
       for (let a = 0; a < S; a++) { const q = [0, 1, 2].map(k => j.E0[k] + (o[6 + k] * CO[a] + o[9 + k] * SI[a]) * k0 - c[k]), qt = q[0] * T[0] + q[1] * T[1] + q[2] * T[2]; let B = 0, C = -Rp * Rp; for (let k = 0; k < 3; k++) { const u = q[k] - qt * T[k]; B += u * (D[k] - dt * T[k]); C += u * u; } t[a] = clamp((-B + Math.sqrt(Math.max(0, B * B - A * C))) / A, -2.4 * k0 - 0.3, 2.4 * k0 + 0.1); top = Math.max(top, t[a]); }
       const Y = clamp(len * 0.46 - j.xe - top, 0.15 * r, 3 * r), end = j.xe + top + Y;
       for (const y of [0, 0.04, 0.1, 0.2, 0.36, 0.62, 1]) { const w = new Float64Array(S), f = new Float64Array(S); for (let a = 0; a < S; a++) { const x = j.xe + t[a] + y * (end - j.xe - t[a]); w[a] = W(x); f[a] = 1 + edge(x - j.xe - t[a], r, f0, end - j.xe - t[a]); } R.push({w, f, wall: y < 0.5 ? Math.exp(-y * Y / (0.3 * r)) : 0, j}); }
@@ -147,9 +148,9 @@ export function tube(v, dense) {
   mid.push(...more); mid.sort((a, b) => a - b); rows.push(...ends[0]); let last = a0; for (const w of mid) if (w - last > 0.02 && a1 - w > 0.02) { rows.push({w}); last = w; } rows.push(...ends[1].reverse());
   const M = rows.length, pos = new Float32Array(M * S * 3), nor = new Float32Array(M * S * 3), ctr = new Float32Array(M * S * 3), way = new Float32Array(M * S); let q = 0;
   for (let m = 0; m < M; m++) {
-    const R = rows[m], each = typeof R.w !== 'number'; let r = 0; if (!each) { at(L, R.w, o); r = R.pole ? 0 : width(v, R.w) * (R.thin ?? 1); }
+    const R = rows[m], each = typeof R.w !== 'number'; let r = 0; if (!each) { place(L, R.w, o); r = R.pole ? 0 : width(v, R.w) * (R.thin ?? 1); }
     for (let a = 0; a < S; a++, q += 3) {
-      const w = each ? R.w[a] : R.w; if (each) { at(L, w, o); r = width(v, clamp(w, 0, len)) * R.f[a]; } const z = R.z || 0;
+      const w = each ? R.w[a] : R.w; if (each) { place(L, w, o); r = width(v, clamp(w, 0, len)) * R.f[a]; } const z = R.z || 0;
       for (let k = 0; k < 3; k++) { const c = o[k] + o[3 + k] * z; pos[q + k] = c + (o[6 + k] * CO[a] + o[9 + k] * SI[a]) * r; ctr[q + k] = o[k]; nor[q + k] = R.pole ? o[3 + k] * R.pole : o[6 + k] * CO[a] + o[9 + k] * SI[a]; } way[q / 3] = clamp(w, 0, len) * sc;
     }
   }
@@ -166,8 +167,8 @@ export function tube(v, dense) {
   let g = {pos, nor, ctr, way, idx}; if (sew.length) {
     const P = [pos], N = [nor], C = [ctr], H = [way]; let base = M * S;
     for (const [i, j] of sew) {                        // sewn together by angle, since both may have a different number of sides
-      const p = j.p, Q = sides(p), O2 = at(p.L, j.e ? p.len : 0, new Float64Array(12)), r = width(p, j.e ? p.len : 0), a1 = new Float32Array(Q * 3), a2 = new Float32Array(Q * 3), a3 = new Float32Array(Q * 3), a4 = new Float32Array(Q).fill(i ? v.n - 1 : 0), ang = [], row = i ? (M - 1) * S : 0;
-      at(L, i ? len : 0, o); for (let a = 0; a < Q; a++) { const c = Math.cos(a / Q * Math.PI * 2), s = Math.sin(a / Q * Math.PI * 2); let x = 0, y = 0; for (let k = 0; k < 3; k++) { const e = O2[6 + k] * c + O2[9 + k] * s; a1[a * 3 + k] = O2[k] + e * r; a2[a * 3 + k] = e; a3[a * 3 + k] = O2[k]; x += e * o[6 + k]; y += e * o[9 + k]; } ang.push(Math.atan2(y, x)); }
+      const p = j.p, Q = sides(p), O2 = place(p.L, j.e ? p.len : 0, new Float64Array(12)), r = width(p, j.e ? p.len : 0), a1 = new Float32Array(Q * 3), a2 = new Float32Array(Q * 3), a3 = new Float32Array(Q * 3), a4 = new Float32Array(Q).fill(i ? v.n - 1 : 0), ang = [], row = i ? (M - 1) * S : 0;
+      place(L, i ? len : 0, o); for (let a = 0; a < Q; a++) { const c = Math.cos(a / Q * Math.PI * 2), s = Math.sin(a / Q * Math.PI * 2); let x = 0, y = 0; for (let k = 0; k < 3; k++) { const e = O2[6 + k] * c + O2[9 + k] * s; a1[a * 3 + k] = O2[k] + e * r; a2[a * 3 + k] = e; a3[a * 3 + k] = O2[k]; x += e * o[6 + k]; y += e * o[9 + k]; } ang.push(Math.atan2(y, x)); }
       P.push(a1); N.push(a2); C.push(a3); H.push(a4);
       const full = Math.PI * 2, turn = x => ((x % full) + full) % full; let a = 0, b = Math.round(turn(ang[0]) / full * S) % S, na = 0, nb = 0; const gapA = n => turn(ang[(a + 1) % Q] - ang[a]), start = turn(ang[0]); let xa = 0, xb = ((b / S * full - start + Math.PI) % full + full) % full - Math.PI;
       while (na < Q || nb < S) { const da = xa + gapA(), db = xb + full / S; if (nb >= S || (na < Q && da <= db)) { const n = (a + 1) % Q; if (i) idx.push(row + b, base + n, base + a); else idx.push(base + a, base + n, row + b); a = n; xa = da; na++; } else { const n = (b + 1) % S; if (i) idx.push(row + b, row + n, base + a); else idx.push(base + a, row + n, row + b); b = n; xb = db; nb++; } }
@@ -182,7 +183,7 @@ export function tube(v, dense) {
 function part(v, i, g) {
   const j = v.J[i], sis = j.p.kin[j.e].filter(o => o !== v), n = g.way.length, sc = (v.n - 1) / v.len, D = new Float32Array(n).fill(9), reach = Math.min(v.len * 0.6, 5 * j.R), {pos, nor} = g, o = new Float64Array(12);
   for (let q = 0; q < n; q++) { const w = g.way[q] / sc, x = i ? v.len - w : w; if (x > reach) continue; const a = q * 3, px = pos[a], py = pos[a + 1], pz = pos[a + 2];
-    for (const s of sis) { const k = s.J[0] === null || s.J[0].p !== j.p || s.J[0].e !== j.e ? 1 : 0, [d, u] = near(s.L, px, py, pz, k ? Math.max(0, s.len - 6 * j.R) : 0, k ? s.len : Math.min(s.len, 6 * j.R)), sd = d - width(s, u) + 0.003; if (sd < D[q]) { D[q] = sd; const lim = 0.45 * plainR(v, w); if (sd > -lim && sd < lim && x > 0.02) { at(s.L, u, o); let hx = px - o[0], hy = py - o[1], hz = pz - o[2], l = hyp(hx, hy, hz) || 1; const f = 0.5 * (1 - Math.abs(sd) / lim); hx = nor[a] * (1 - f) + hx / l * f; hy = nor[a + 1] * (1 - f) + hy / l * f; hz = nor[a + 2] * (1 - f) + hz / l * f; l = hyp(hx, hy, hz) || 1; if (l > 0.2) { nor[a] = hx / l; nor[a + 1] = hy / l; nor[a + 2] = hz / l; } } } } }
+    for (const s of sis) { const k = s.J[0] === null || s.J[0].p !== j.p || s.J[0].e !== j.e ? 1 : 0, [d, u] = near(s.L, px, py, pz, k ? Math.max(0, s.len - 6 * j.R) : 0, k ? s.len : Math.min(s.len, 6 * j.R)), sd = d - width(s, u) + 0.003; if (sd < D[q]) { D[q] = sd; const lim = 0.45 * plainR(v, w); if (sd > -lim && sd < lim && x > 0.02) { place(s.L, u, o); let hx = px - o[0], hy = py - o[1], hz = pz - o[2], l = hyp(hx, hy, hz) || 1; const f = 0.5 * (1 - Math.abs(sd) / lim); hx = nor[a] * (1 - f) + hx / l * f; hy = nor[a + 1] * (1 - f) + hy / l * f; hz = nor[a + 2] * (1 - f) + hz / l * f; l = hyp(hx, hy, hz) || 1; if (l > 0.2) { nor[a] = hx / l; nor[a + 1] = hy / l; nor[a + 2] = hz / l; } } } } }
   const P = Array.from(pos), N = Array.from(nor), C = Array.from(g.ctr), W = Array.from(g.way), I = [], made = new Map(); let hit = false;
   const between = (a, b) => { const key = a < b ? a * 1e6 + b : b * 1e6 + a; if (made.has(key)) return made.get(key); const f = D[a] / (D[a] - D[b]), id = W.length; for (let k = 0; k < 3; k++) { P.push(mix(P[a * 3 + k], P[b * 3 + k], f)); N.push(mix(N[a * 3 + k], N[b * 3 + k], f)); C.push(mix(C[a * 3 + k], C[b * 3 + k], f)); } W.push(mix(W[a], W[b], f)); made.set(key, id); return id; };
   for (let t = 0; t < g.idx.length; t += 3) { const T = [g.idx[t], g.idx[t + 1], g.idx[t + 2]], inn = T.map(q => D[q] < 0), c = inn[0] + inn[1] + inn[2]; if (!c) { I.push(...T); continue; } hit = true; if (c === 3) continue;

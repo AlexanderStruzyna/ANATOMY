@@ -19,7 +19,7 @@ export const MORE7 = [
   {id:'varicose', g:'Veins and clots', n:'Varicose veins: leaking valves in the great saphenous vein', sum:'Bulging, aching leg veins that are worse by evening.',
     story:'52-year-old man (barber, on his feet 10 hours a day). Rope-like veins on the inside of the right thigh and calf for 8 years. The leg feels heavy and itches by evening, the ankle swells, and calf cramps wake him. It feels better with the leg up. His mother and brother have the same. No ulcer, no old clot.',
     v:v({hr:70, sbp:128, dbp:78}), g2:{},
-    les:[{t:'aneur', v:'gsv_R', u:0.62, len:46, s:1.9, say:'Varicose vein: stretched and twisted, valves leak'}, {t:'aneur', v:'perfv1_R', u:0.5, len:2, s:1.6, say:'Leaking connecting vein'}],
+    les:[{t:'aneur', how:'varix', v:'gsv_R', u:0.62, len:46, s:1.9, say:'Varicose vein: stretched and twisted, valves leak'}, {t:'aneur', how:'dil', v:'perfv1_R', u:0.5, len:2, s:1.6, say:'Leaking connecting vein'}],
     view:'legR', hl:['gsv_R', 'perfv1_R', 'fv_R'], scene:'valve',
     mech:'Leg veins have valves every few centimeters that let blood go up only. When the wall weakens and stretches, the two cusps no longer meet. The leak usually starts at the top, where the great saphenous vein joins the femoral vein in the groin. Now a tall column of blood presses on the next valve down, and one after another they fail.',
     down:'With normal valves, walking empties the calf and pressure at the ankle falls from about 90 to under 30 mmHg. With leaking valves blood falls straight back and the pressure stays high. The veins bulge and twist, fluid leaks into the skin, and over years it turns brown and hard and may break down into an ulcer.',

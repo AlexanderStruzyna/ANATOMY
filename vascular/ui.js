@@ -187,14 +187,14 @@ Object.assign(REGIONS, {
 });
 const regKeys = r => r.k.flatMap(k => r.both ? [k + '_R', k + '_L', k] : [regionKey(k) || k]).filter(k => S.vk[k]).filter((k, i, a) => a.indexOf(k) === i);
 for (const [k, r] of Object.entries(REGIONS)) VIEWS['r_' + k] = r.v ? {n:r.n, b:r.v.b, d:r.v.d} : {n:r.n, auto:1, d:r.d, pad:r.pad};
-function boxOf(keys, wins) {   // bounding box of whole vessels, or of windows {v, u0, u1} along them
+function boxOf(keys, wins, least = 9) {   // bounding box of whole vessels, or of windows {v, u0, u1} along them
   const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
   const add = (ob, a, b) => { const i0 = Math.max(0, Math.floor(a * (ob.n - 1))), i1 = Math.min(ob.n - 1, Math.ceil(b * (ob.n - 1))); for (let i = i0; i <= i1; i++) for (let j = 0; j < 3; j++) { mn[j] = Math.min(mn[j], ob.P[i * 3 + j]); mx[j] = Math.max(mx[j], ob.P[i * 3 + j]); } };
   for (const k of keys || []) if (S.vk[k]) add(S.vk[k], 0, 1);
   for (const w of wins || []) if (S.vk[w.v]) add(S.vk[w.v], w.u0, w.u1);
   if (mn[0] > 1e8) return [[-30, -2, -5], [30, 165, 24]];
   const c = mn.map((v, j) => (v + mx[j]) / 2), sz = Math.max(...mx.map((v, j) => v - mn[j]));
-  const grow = Math.max(0, (9 - sz) / 2); for (let j = 0; j < 3; j++) { mn[j] = Math.min(mn[j], c[j] - grow); mx[j] = Math.max(mx[j], c[j] + grow); }
+  const grow = Math.max(0, (least - sz) / 2); for (let j = 0; j < 3; j++) { mn[j] = Math.min(mn[j], c[j] - grow); mx[j] = Math.max(mx[j], c[j] + grow); }
   return [mn, mx];
 }
 const regionKey = (k, s = 'R') => S.vk[k + '_' + s] ? k + '_' + s : S.vk[k] ? k : null;
@@ -239,20 +239,20 @@ function caseFocus(c) {
     if (ob.p && ob.p.children.length <= 6) for (const sib of ob.p.children) if (sib.len < 25 && sib.kind === ob.kind) set.add(sib.k);   // neighbours at the same branch point
   }
   const keep = ['bone']; if (c.cor || ['cardio', 'tamp'].includes(c.id) || c.focusHeart) keep.push('heart'); if (c.lobe || /pe$|^pe|pulm/.test(c.id)) keep.push('pulm', 'heart'); if (c.focusOrg) keep.push('organ');
-  const wins = (c.les || []).filter(l => S.vk[l.v]).map(l => { const ob = S.vk[l.v], hw = Math.max(5, (l.len || 3) * 1.2) / Math.max(1, ob.len); return {v:l.v, u0:Math.max(0, l.u - hw), u1:Math.min(1, l.u + hw)}; });
+  const wins = (c.les || []).filter(l => S.vk[l.v] && !l.far).map(l => { const ob = S.vk[l.v], hw = Math.max(1.8 + 6 * ob.R[Math.round(l.u * (ob.n - 1))], (l.len || 3) * 0.9) / Math.max(1, ob.len); return {v:l.v, u0:Math.max(0, l.u - hw), u1:Math.min(1, l.u + hw)}; });
   return {keys:[...set], core, keep, wins};
 }
 function focusOn(keys, o = {}) {
   C.setIso(keys, o.keep); UI.focus = {keys, core:o.core || keys, why:o.why || '', back:o.back};
   if (S.see !== 2) { C.setSee(2); syncSkin(); }
-  if (!o.noFrame) { const bb = boxOf(o.wins && o.wins.length ? [] : (o.core || keys), o.wins); C.frameBox(bb[0], bb[1], o.dir || [0.35, 0.15, 1], o.pad || 1.3, innerWidth > 640 ? 0.12 : 0); }
+  if (!o.noFrame) { const bb = boxOf(o.wins && o.wins.length ? [] : (o.core || keys), o.wins, o.wins && o.wins.length ? 4.6 : 9); C.frameBox(bb[0], bb[1], o.dir || [0.35, 0.15, 1], o.pad || 1.3, innerWidth > 640 ? 0.12 : 0); }
   focusBar();
 }
 function unfocus(quiet) { C.setIso(null); UI.focus = null; focusBar();
   const c = UI.case; if (c && c.wounds && UI.wounds?.length && !quiet) { C.setSee(0); syncSkin(); } else if (c && (c.skin || Object.values(c.shock || {}).some(x => x)) && S.see === 2) { C.setSee(1); syncSkin(); } if (!quiet && UI.case) goView(UI.case.view || 'body', true); }
 UI.unfocus = q => unfocus(q); UI.goView = (k, keep) => goView(k, keep);
 UI.focusProblem = () => { const c = UI.case; if (!c) return false; const f = caseFocus(c); if (!f) return false;
-  const v = VIEWS[c.view]; focusOn(f.keys, {core:f.core, keep:f.keep, wins:f.wins, dir:v?.d, why:c.n}); return true; };
+  const v = VIEWS[c.view]; focusOn(f.keys, {core:f.core, keep:f.keep, wins:f.wins, dir:c.look || v?.d, why:c.n}); return true; };
 function focusBar() {
   let b = $('#focusbar');
   if (!b) { b = h('div', {id:'focusbar'}); stage.appendChild(b); }

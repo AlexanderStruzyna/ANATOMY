@@ -154,6 +154,11 @@ export async function load(onProgress) {
   const N = await (await fetch('nerves.json?v=690')).json(); S.N = N;
   buildNerves(N); onProgress(1);
   applyLayers(); emit('loaded');
+  import('../teeth3d.js?v=1').then(m => m.teeth(THREE)).then(L => {     // the jaws of the pack are empty
+    MAT.tooth = surface(new THREE.MeshStandardMaterial({color:0xe6dcc6, roughness:0.35, metalness:0, transparent:true, opacity:1}), 'bone'); MAT.tooth.clippingPlanes = MAT.bone.clippingPlanes;
+    L.forEach((t, i) => { const p = {id:'tooth' + i, name:t.n, c:'bone', geo:t.geo, attr:null, side:/^Right/.test(t.n) ? 'R' : 'L', base:t.n.replace(/^(Right|Left) /, '').toLowerCase(), layer:LAYER_OF('bone')}; p.mesh = new THREE.Mesh(t.geo, MAT.tooth); p.mesh.userData.part = p; S.parts.push(p); S.byId[p.id] = p; root.add(p.mesh); S.meshes.push(p.mesh); });
+    applyLayers();
+  }).catch(e => console.warn('teeth', e));
   tendons().catch(e => console.warn('tendon data', e));
 }
 // which part of every muscle is tendon: the muscles are the same meshes, in the same order, as in the bones simulator
