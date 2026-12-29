@@ -204,7 +204,7 @@
 
   // ---- on the skin
   function place(o) {                                    // where this simulator's skin stands: the scan's head is measured on it
-    o.geometry.computeBoundingBox(); var b = o.geometry.boundingBox, k = (b.max.y - b.min.y) / 165.5352, h = {skin: o, k: k, o: [b.min.x + 32.9985 * k, b.min.y + 1.3589 * k, b.min.z + 4.6503 * k], painted: false, seen: -1};
+    o.geometry.computeBoundingBox(); var b = o.geometry.boundingBox, k = (b.max.y - b.min.y) / 165.5352, h = {skin: o, k: k, o: [b.min.x + 32.9985 * k, b.min.y + 1.3589 * k, b.max.z - 23.9391 * k], painted: false, seen: -1};
     if (Math.abs((b.max.x - b.min.x) / k - 65.8268) > 0.5) return null;      // another skin
     h.ear = new T.Mesh(earG, o.material); h.ear.name = 'Skin of the ears'; h.hair = new T.Mesh(new T.BufferGeometry(), hairM); h.wisp = new T.Mesh(h.hair.geometry, wispM); h.hair.visible = h.wisp.visible = false; h.nail = new T.Mesh(nailG, o.material); h.eye = new T.Mesh(eyeG = eyeG || eyes(), eyeM = eyeM || new T.MeshStandardMaterial({color: 0xf0e6dc, roughness: 0.2})); h.eye.name = 'Eyeball'; h.eye.visible = false; h.hair.name = 'Hair of the head'; h.wisp.name = 'Brows and lashes'; h.nail.name = 'Nails';
     [h.ear, h.nail, h.hair, h.wisp, h.eye].forEach(function (m, i) { m.position.set(h.o[0], h.o[1], h.o[2]); m.scale.setScalar(k); m.raycast = function () {}; m.userData = i === 2 || i === 3 ? {ghost: true, head: true} : {head: true}; o.add(m); m.updateMatrixWorld(true); });
@@ -214,10 +214,10 @@
     var a = h.skin.geometry.attributes.ovc, p, i, n = 0; if (!a || a.itemSize !== 4) return false; if (h.seen === a.version && h.from === a) return h.painted; h.seen = a.version; h.from = a; p = h.skin.geometry.attributes.position.array;
     for (i = 0; i < a.count; i++) if ((p[i * 3 + 1] - h.o[1]) / h.k > 154 && a.array[i * 4 + 3] > 0.05) n++; return h.painted = n > 20;
   }
-  var v3 = null, m4 = null, ALL = [], tick = 0;
-  function start(k) { SET[k] = {}; grow.push(wisps(k === 'F'), scalp(k === 'F')); if (!busy) { busy = true; setTimeout(bit, 1); } }
-  function bit() {                                       // a few hundred hairs at a time, so that the model keeps turning smoothly
-    var t = performance.now(); try { while (grow.length && performance.now() - t < 6) if (grow[0].next().done) grow.shift(); } catch (e) { err = String(e && e.stack || e); return; }
+  var v3 = null, m4 = null, ALL = [], tick = 0, bitAt = 0;
+  function start(k) { SET[k] = {}; grow.push(wisps(k === 'F'), scalp(k === 'F')); if (!busy) { busy = true; bitAt = performance.now(); setTimeout(bit, 1); } }
+  function bit() {                                       // a few hundred hairs at a time, so that the model keeps turning smoothly (more at once where the pictures themselves take long)
+    var t = performance.now(), most = Math.min(60, Math.max(6, 0.3 * (t - bitAt))); try { while (grow.length && performance.now() - t < most) if (grow[0].next().done) grow.shift(); } catch (e) { err = String(e && e.stack || e); return; } bitAt = performance.now();
     if (grow.length) setTimeout(bit, 4); else { busy = false; H.poke(); }
   }
   function pre(r, skins, cam) {

@@ -124,15 +124,15 @@ function plainMat(c, rough = 0.4, soft = false) {
 // smooth noise for skin and eyes
 const NOISE = `float nH(vec3 p){ p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
   float nS(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(nH(i), nH(i + vec3(1,0,0)), f.x), mix(nH(i + vec3(0,1,0)), nH(i + vec3(1,1,0)), f.x), f.y), mix(mix(nH(i + vec3(0,0,1)), nH(i + vec3(1,0,1)), f.x), mix(nH(i + vec3(0,1,1)), nH(i + vec3(1,1,1)), f.x), f.y), f.z); }\n`;
-export const WAIST = {value:98.6};   // how high the shorts reach
+export const WAIST = {value:96};   // how high the shorts reach: just below the navel
 /** Skin: slightly uneven color, brows, lips and closely cut hair, and neutral shorts, as patients of every sex use this body. aCloth: 1 on the trunk and legs, 0 on the arms beside them. */
 function skinMat() {
   const m = plainMat(COL.skin, 0.55);
   m.onBeforeCompile = sh => {
     openWindow(sh, false, 'uWinArm > 0.5 || vCl > 0.5');   // cut open together with the muscles: the fat under it is yellow
-    // around the opening the skin counts as a little nearer than it is, so that no muscle, nerve or vessel just under it shows through
+    // around the opening the skin counts as a little nearer than it is, so that no muscle, nerve or vessel just under it shows through (but not the skin behind the lids: the eye lies in front of it)
     sh.vertexShader = 'uniform vec4 uWinS;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
-      if (uWinS.w > 0.5) { float D = length(mvPosition.xyz); vec4 q = projectionMatrix * vec4(mvPosition.xyz * (1.0 - 1.4 * smoothstep(0.0, 0.35, dot(normalize(normalMatrix * normal), -mvPosition.xyz / D)) / max(D, 4.0)), 1.0); gl_Position.z = q.z / q.w * gl_Position.w; }`);
+      if (uWinS.w > 0.5) { float D = length(mvPosition.xyz), eye = smoothstep(1.4, 1.6, length(aAt - vec3(aAt.x < 0.0 ? -2.88 : 2.75, 152.73, 15.89))); vec4 q = projectionMatrix * vec4(mvPosition.xyz * (1.0 - 1.4 * eye * smoothstep(0.0, 0.35, dot(normalize(normalMatrix * normal), -mvPosition.xyz / D)) / max(D, 4.0)), 1.0); gl_Position.z = q.z / q.w * gl_Position.w; }`);
     sh.vertexShader = 'attribute float aCloth; attribute float ao; attribute vec3 aAt; varying float vCl; varying float vAo; varying vec3 vSP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vCl = aCloth; vSP = aAt; vAo = ao; transformed += normal * 0.32 * aCloth * smoothstep(61.0, 62.5, aAt.y) * (1.0 - smoothstep(uWaist - 1.1, uWaist + 0.4, aAt.y));'); sh.uniforms.uWaist = WAIST; sh.vertexShader = 'uniform float uWaist;\n' + sh.vertexShader;
     sh.fragmentShader = 'uniform float uWaist; uniform float uWinArm; varying float vCl; varying float vAo; varying vec3 vSP;\n' + NOISE + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       #define R3D_NOT shorts > 0.5
@@ -153,7 +153,8 @@ function skinMat() {
       diffuseColor.rgb *= mix(vec3(0.42, 0.24, 0.20), vec3(1.0), smoothstep(0.0, 0.9, vAo));`)   // ao: creases are darker and warmer
       .replace('#include <roughnessmap_fragment>', 'if (uWinS.w > 0.5) diffuseColor.rgb = winSkin(diffuseColor.rgb, winW);\n#include <roughnessmap_fragment>\n roughnessFactor = shorts > 0.5 ? 0.95 : mix(clamp(roughnessFactor + rgh, 0.0, 1.0), 0.85, hair);');
   };
-  m.userData.open = sh => openWindow(sh, false);   // for the hair of ../head3d.js
+  m.userData.open = sh => { openWindow(sh, false); sh.vertexShader = 'uniform vec4 uWinS;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+    if (uWinS.w > 0.5) { vec4 q = projectionMatrix * vec4(mvPosition.xyz * (1.0 - 1.4 / max(length(mvPosition.xyz), 4.0)), 1.0); gl_Position.z = q.z / q.w * gl_Position.w; }`); };   // for the hair of ../head3d.js, which lies on this skin
   m.customProgramCacheKey = () => 'skin'; return m;
 }
 /** Wet eyes with an iris and a pupil. The direction from the middle of each eye is kept per point. */

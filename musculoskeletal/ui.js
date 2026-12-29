@@ -99,7 +99,7 @@ function finishOpen(s, opts) {
   if ((s.layers === 'xray') !== C.S.xray) { C.setXray(s.layers === 'xray'); $('#bX').setAttribute('aria-pressed', C.S.xray); }
   if (s.hideZones && C.S.zoneMap) { const tg = new Set(s.hideZones.map(z => z + '.' + UI.side)); for (const p of C.S.parts) if ((C.S.zoneMap[p.id] || []).some(t => tg.has(t))) C.S.hidden.add(p.id); }
   if (s.hide) for (const nm of s.hide) for (const p of C.S.parts.filter(q => q.base === nm && (s.hideBoth || q.side === UI.side || q.side === 'M'))) C.S.hidden.add(p.id);
-  C.WAIST.value = s.waist || 98.6; C.S.quiet = !/burs|baker|shoulder impinge|pes-anserine/i.test(s.id + ' ' + s.t);   // bursae only where they matter
+  C.WAIST.value = s.waist || 96; C.S.quiet = !/burs|baker|shoulder impinge|pes-anserine/i.test(s.id + ' ' + s.t);   // bursae only where they matter
   clearWay(s); extras();
   if (s.cut) { C.setClip(true, s.cut[0], s.cut[1]); $('#bCut').setAttribute('aria-pressed', true); } else if (C.S.clip.on) { C.setClip(false); $('#bCut').setAttribute('aria-pressed', false); }
   C.applyLayers();
