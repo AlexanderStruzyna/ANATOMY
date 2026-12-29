@@ -5,7 +5,7 @@ import {MORE5} from './cases5.js?v=675';
 import {MORE7} from './cases7.js?v=676';
 import {MORE8} from './cases8.js?v=676';
 import {MORE9} from './cases9.js?v=676';
-import {DEEP8} from './casedeep8.js?v=707';
+import {DEEP8} from './casedeep8.js?v=709';
 import {MORE6} from './cases6.js?v=676';
 // ICU lung cases. pat: physiology overrides; start: support at the start; vs: what the 3D lungs show;
 // dx: what the treatments act on; key: the steps the Treat tab expects (in order of priority); harm: actions that hurt here.

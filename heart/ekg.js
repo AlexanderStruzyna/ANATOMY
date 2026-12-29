@@ -6,7 +6,7 @@ import {Engine, EXTRA} from './rhythm.js?v=700';
 import {EKG, BY, GROUPS, LEVEL, STEPS, misread} from './ekgrhythms.js?v=700';
 import * as H3 from './ekg3d.js?v=700';
 import {twelve, twelveAt} from './ekg12.js?v=700';
-import {phasesOf, ODD} from './ekgphase.js?v=707';
+import {phasesOf, ODD} from './ekgphase.js?v=709';
 
 const $ = s => document.querySelector(s);
 const el = (tag, a, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(a || {})) { if (k === 'on') for (const [n, f] of Object.entries(v)) e.addEventListener(n, f); else if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v); }
