@@ -1,0 +1,203 @@
+// What the body's skin lacks: ears, hair, brows, lashes and nails, in every simulator that has the BodyParts3D skin.
+// The skin in the simulators is a bald mannequin without ears or nails. The original scan holds ears, hair and brows as parts of their own;
+// tools/skin/head.py takes from them the ears, where hair grows, how long and which way it is combed, and every hair of the
+// brows; the lashes are set along the edges of the lids, the nails on the last bones of fingers and toes (fine/head.bin). The
+// colors of lips, cheeks and scalp come from tex/face.webp in the shader of real3d.js, which also gets from here where the skin
+// of the body is redder or browner (knuckles, palms, elbows, knees, heels).
+// Ears wear the material of the skin itself, so they are see-through, cut, painted and colored with it. Hair is drawn as thin
+// ribbons that face the viewer: grown here, in small bites between pictures, from the light net of the scalp. It is only there on
+// a skin that is really shown (not on a glass one), and steps aside when a simulator paints a map on the head.
+// real3d.js loads this file when a skin is shown for the first time and calls pre() before each picture.
+(function () {
+  'use strict';
+  var W = window, H = W.__r3dHead; if (!H || W.Head3D) return;
+  var V = 1, D = null, T = null, SET = {}, earG = null, nailG = null, hairM = null, wispM = null, eyeG = null, eyeM = null, U = {eye: {value: null}, px: {value: 0}}, grow = [], busy = false, err = null;
+  var MANY = H.touch ? 9000 : 26000;                     // hairs on the head
+
+  fetch(H.base + 'fine/head.bin?v=' + V).then(function (r) { if (!r.ok) throw new Error('no head ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) {
+    var n = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o = 4 + n, K = {uint16: Uint16Array, int16: Int16Array, uint8: Uint8Array, int8: Int8Array}, k, d = {};
+    for (k in h) { var a = new K[h[k][0]](b, o + h[k][1], h[k][2]), s = h[k][3], f; if (s && s.length) { f = new Float32Array(a.length); for (var i = 0; i < a.length; i++) f[i] = s[0][i % 3] + a[i] * s[1][i % 3]; a = f; } else if (s !== 1) a.unit = s; d[k] = a; }
+    D = d; H.poke();
+  }).catch(function (e) { err = String(e && e.message || e); });
+
+  // ---- ears
+  function ears() {
+    var n = D.earP.length / 3, g = new T.BufferGeometry(), ax = new Float32Array(n * 4), e = new Float32Array(n).fill(1); for (var i = 0; i < n; i++) ax[i * 4 + 3] = 0.5 + 0.3 * D.earD[i] / 127;
+    g.setAttribute('position', new T.BufferAttribute(D.earP, 3)); g.setAttribute('normal', new T.BufferAttribute(D.earN, 3, true)); g.setAttribute('r3dAx', new T.BufferAttribute(ax, 4)); g.setAttribute('r3dT', new T.BufferAttribute(e, 1)); g.setIndex(new T.BufferAttribute(D.earI, 1)); g.computeBoundingSphere(); return g;
+  }
+  function nails() {                                     // moon, free edge and rim of the nail go to the skin's own shader
+    var n = D.nlP.length / 3, one = n / (D.nlM.length / 3), g = new T.BufferGeometry(), p = new Float32Array(n * 3), ax = new Float32Array(n * 4), q = new Float32Array(n * 3), e = new Float32Array(n).fill(2), i, j, m;
+    for (i = 0; i < n; i++) { m = Math.floor(i / one) * 3; for (j = 0; j < 3; j++) { p[i * 3 + j] = D.nlM[m + j] / 100 + D.nlP[i * 3 + j] / 10000; } q[i * 3] = D.nlC[i * 3] / 255; q[i * 3 + 1] = D.nlC[i * 3 + 1] / 255; ax[i * 4 + 3] = 0.5 + 0.3 * D.nlC[i * 3 + 2] / 255; }
+    g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('r3dAx', new T.BufferAttribute(ax, 4)); g.setAttribute('r3dQ', new T.BufferAttribute(q, 3)); g.setAttribute('r3dT', new T.BufferAttribute(e, 1)); g.setIndex(new T.BufferAttribute(D.nlI, 1)); g.computeVertexNormals(); g.computeBoundingSphere(); return g;
+  }
+  function eyes() {                                      // for simulators without eyeballs: two balls where the scan has them
+    var L = [-2.88, 2.745], n = 40, m = 26, p = [], q = [], i, j, k, a, b; for (k = 0; k < 2; k++) for (j = 0; j <= m; j++) for (i = 0; i <= n; i++) { a = i / n * 2 * Math.PI; b = j / m * Math.PI; p.push(L[k] + 1.53 * Math.sin(b) * Math.cos(a), 152.726 + 1.545 * Math.cos(b), 15.893 + 1.64 * Math.sin(b) * Math.sin(a)); if (i < n && j < m) { a = k * (m + 1) * (n + 1) + j * (n + 1) + i; q.push(a, a + 1, a + n + 1, a + 1, a + n + 2, a + n + 1); } }
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(q); g.computeVertexNormals(); g.computeBoundingSphere(); return g;
+  }
+  function spots(s) {                                    // to the shader: place, 1 / size squared; blood, brown
+    var n = Math.min(H.spots, D.spot.length / 6), i, a = s.uP.value, b = s.uQ.value, d = D.spot; for (i = 0; i < n; i++) { a[i * 4] = d[i * 6] / 100; a[i * 4 + 1] = d[i * 6 + 1] / 100; a[i * 4 + 2] = d[i * 6 + 2] / 100; a[i * 4 + 3] = 1e4 / (d[i * 6 + 3] * d[i * 6 + 3]); b[i * 2] = d[i * 6 + 4] / 100; b[i * 2 + 1] = d[i * 6 + 5] / 100; }
+  }
+  // whatever else the simulator keeps on the points of its skin (paint, swelling), each point of ears and nails has from the
+  // nearest skin point
+  var OWN = {position: 1, normal: 1, uv: 1, r3dAx: 1, r3dT: 1, r3dQ: 1, r3dK: 1};
+  function follow(h, m) {
+    var A = h.skin.geometry.attributes, E = m.geometry.attributes, k, i, j, a, e, n = E.position.count;
+    for (k in A) {
+      if (OWN[k]) continue; a = A[k]; if (!a.array || a.isInterleavedBufferAttribute) continue; e = E[k]; if (e && e.from === a && e.at === a.version) continue;
+      if (!m.near) m.near = near(h, A.position, E.position.array); if (!e || e.array.constructor !== a.array.constructor || e.itemSize !== a.itemSize) { e = new T.BufferAttribute(new a.array.constructor(n * a.itemSize), a.itemSize, a.normalized); m.geometry.setAttribute(k, e); }
+      for (i = 0; i < n; i++) for (j = 0; j < a.itemSize; j++) e.array[i * a.itemSize + j] = a.array[m.near[i] * a.itemSize + j]; e.from = a; e.at = a.version; e.needsUpdate = true;
+    }
+  }
+  function near(h, P, E) {                               // looked up through boxes of 1 cm
+    var p = P.array, s = h.k, o = h.o, B = {}, i, j, b, d, x, y, z, q, X, Y, Z, w, n = E.length / 3, out = new Uint32Array(n), key = function (x, y, z) { return (Math.floor(x) + 64) * 65536 + (Math.floor(y) + 16) * 128 + Math.floor(z) + 32; };
+    for (i = 0; i < n; i++) { x = E[i * 3]; y = E[i * 3 + 1]; z = E[i * 3 + 2]; for (X = -1; X < 2; X++) for (Y = -1; Y < 2; Y++) for (Z = -1; Z < 2; Z++) B[key(x + X, y + Y, z + Z)] = B[key(x + X, y + Y, z + Z)] || []; }
+    for (i = 0; i < P.count; i++) { x = (p[i * 3] - o[0]) / s; y = (p[i * 3 + 1] - o[1]) / s; z = (p[i * 3 + 2] - o[2]) / s; q = B[key(x, y, z)]; if (q) q.push(i, x, y, z); }
+    for (i = 0; i < n; i++) {
+      b = 1e9; x = E[i * 3]; y = E[i * 3 + 1]; z = E[i * 3 + 2];
+      for (X = -1; X < 2; X++) for (Y = -1; Y < 2; Y++) for (Z = -1; Z < 2; Z++) if ((q = B[key(x + X, y + Y, z + Z)])) for (j = 0; j < q.length; j += 4) { w = q[j + 1] - x; d = w * w; w = q[j + 2] - y; d += w * w; w = q[j + 3] - z; d += w * w; if (d < b) { b = d; out[i] = q[j]; } }
+      if (b === 1e9) out[i] = i ? out[i - 1] : 0;
+    }
+    return out;
+  }
+
+  // ---- hair: ribbons of two or three pieces with a pointed end. Each point carries its middle line; the shader makes the width
+  function store(n, m) { var v = n * (2 * m + 1); return {p: new Float32Array(v * 3), t: new Int8Array(v * 4), n: new Int8Array(v * 4), w: new Uint8Array(v * 4), i: new Uint32Array(n * (6 * m - 3)), v: 0, q: 0}; }      // n hairs of m pieces
+  function ribbon(S, c, m, nx, ny, nz, wide, rnd, lock) {      // c: m + 1 points; rnd: this hair's own shade; lock: the shade of its lock
+    var v0 = S.v, k, e, x, y, z, l, v, s;
+    for (k = 0; k <= m; k++) {
+      x = c[Math.min(k + 1, m) * 3] - c[Math.max(k - 1, 0) * 3]; y = c[Math.min(k + 1, m) * 3 + 1] - c[Math.max(k - 1, 0) * 3 + 1]; z = c[Math.min(k + 1, m) * 3 + 2] - c[Math.max(k - 1, 0) * 3 + 2]; l = 127 / (Math.sqrt(x * x + y * y + z * z) || 1);
+      for (e = k < m ? 2 : 1, s = 0; s < e; s++) {
+        v = S.v++; S.p[v * 3] = c[k * 3]; S.p[v * 3 + 1] = c[k * 3 + 1]; S.p[v * 3 + 2] = c[k * 3 + 2]; S.t[v * 4] = x * l; S.t[v * 4 + 1] = y * l; S.t[v * 4 + 2] = z * l; S.t[v * 4 + 3] = e < 2 ? 0 : s ? 127 : -127;
+        S.n[v * 4] = nx * 127; S.n[v * 4 + 1] = ny * 127; S.n[v * 4 + 2] = nz * 127; S.w[v * 4] = wide; S.w[v * 4 + 1] = 255 * k / m; S.w[v * 4 + 2] = 255 * rnd; S.w[v * 4 + 3] = 255 * lock;
+      }
+      if (k < m) { v = v0 + k * 2; if (k < m - 1) { S.i[S.q++] = v; S.i[S.q++] = v + 1; S.i[S.q++] = v + 2; S.i[S.q++] = v + 2; S.i[S.q++] = v + 1; S.i[S.q++] = v + 3; } else { S.i[S.q++] = v; S.i[S.q++] = v + 1; S.i[S.q++] = v + 2; } }
+    }
+  }
+  function shape(S) {
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(S.p.slice(0, S.v * 3), 3)); g.setAttribute('normal', new T.BufferAttribute(S.n.slice(0, S.v * 4), 4, true)); g.setAttribute('hT', new T.BufferAttribute(S.t.slice(0, S.v * 4), 4, true)); g.setAttribute('hW', new T.BufferAttribute(S.w.slice(0, S.v * 4), 4, true));
+    g.setIndex(new T.BufferAttribute(S.v < 65536 ? new Uint16Array(S.i.subarray(0, S.q)) : S.i.slice(0, S.q), 1)); g.boundingSphere = new T.Sphere(new T.Vector3(0, 155, 8), 15); g.total = S.q; return g;
+  }
+  function chance(s) { return function () { s = Math.imul(s ^ (s >>> 15), 2246822519) + 0x6D2B79F5 | 0; var x = Math.imul(s ^ (s >>> 13), 3266489917); return ((x ^ (x >>> 16)) >>> 0) / 4294967296; }; }
+  // A man's hair is short and combed over; a woman's is drawn back into a knot. Hair that lies flat along one way looks long even
+  // when every single hair is short, so the drawn-back hair is made of short ones too.
+  var KNOT = [0, 157.95, -1.2], KNOTN = [0, 0.42, -0.9075];
+  function* scalp(fem) {
+    var P = D.scP, N = D.scN, C = D.scT, L = D.scL, Q = D.scD, F = D.scI, m = F.length / 3, sum = new Float64Array(m), all = 0, i, j, a, b, c, r = chance(11), S = store(MANY + (fem ? 2600 : 0), 3), lo, hi, k, u, v, w, p = [0, 0, 0], n = [0, 0, 0], t = [0, 0, 0], W0 = [0, 0, 0], x, y, z, l, q;
+    for (i = 0; i < m; i++) {
+      a = F[i * 3] * 3; b = F[i * 3 + 1] * 3; c = F[i * 3 + 2] * 3; var ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2];
+      x = uy * vz - uz * vy; y = uz * vx - ux * vz; z = ux * vy - uy * vx; sum[i] = all += Math.sqrt(x * x + y * y + z * z);
+    }
+    // one hair: from a random place on the scalp; false where none grows
+    function sprout(out, wild) {
+      x = r() * all; lo = 0; hi = m - 1; while (lo < hi) { k = (lo + hi) >> 1; if (sum[k] < x) lo = k + 1; else hi = k; }
+      a = F[lo * 3]; b = F[lo * 3 + 1]; c = F[lo * 3 + 2]; u = r(); v = r(); if (u + v > 1) { u = 1 - u; v = 1 - v; } w = 1 - u - v; W0[0] = w; W0[1] = u; W0[2] = v;
+      if (r() > ((Q[a] * w + Q[b] * u + Q[c] * v) / 255 - 0.25) * 2.2) return false;                         // thinner toward the hairline
+      for (k = 0; k < 3; k++) { p[k] = P[a * 3 + k] * w + P[b * 3 + k] * u + P[c * 3 + k] * v; n[k] = N[a * 3 + k] * w + N[b * 3 + k] * u + N[c * 3 + k] * v; t[k] = C[a * 3 + k] * w + C[b * 3 + k] * u + C[c * 3 + k] * v; }
+      l = Math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]) || 1; for (k = 0; k < 3; k++) n[k] /= l; x = t[0] * n[0] + t[1] * n[1] + t[2] * n[2]; for (k = 0; k < 3; k++) t[k] -= n[k] * x; l = Math.sqrt(t[0] * t[0] + t[1] * t[1] + t[2] * t[2]) || 1; for (k = 0; k < 3; k++) t[k] /= l;
+      var len = (L[a] * w + L[b] * u + L[c] * v) / 100 * (0.74 + 0.46 * r());
+      if (fem) { if (p[2] > 8 && p[1] < 152.4 + 0.8 * r()) return false; for (k = 0; k < 3; k++) t[k] = KNOT[k] - p[k]; q = Math.sqrt(t[0] * t[0] + t[1] * t[1] + t[2] * t[2]); if (q < 1.6) return false; x = t[0] * n[0] + t[1] * n[1] + t[2] * n[2]; for (k = 0; k < 3; k++) t[k] -= n[k] * x; l = Math.sqrt(t[0] * t[0] + t[1] * t[1] + t[2] * t[2]) || 1; for (k = 0; k < 3; k++) t[k] /= l; len = Math.min(q * 0.9, 2.3 + 1.1 * r()) * Math.min(1, 0.35 + len); wild *= 0.28; }
+      var turn = (fem ? 0.05 : 0.30) * Math.sin(p[0] * 1.3 + 1.7 * Math.sin(p[2] * 0.9) + p[1] * 0.6) * Math.sin(p[2] * 1.1 - p[1] * 0.7 + Math.sin(p[0] * 0.9)) + (r() - 0.5) * wild, cs = Math.cos(turn), sn = Math.sin(turn);
+      x = t[0] * cs + (n[1] * t[2] - n[2] * t[1]) * sn; y = t[1] * cs + (n[2] * t[0] - n[0] * t[2]) * sn; z = t[2] * cs + (n[0] * t[1] - n[1] * t[0]) * sn;
+      var a0 = fem ? 0.07 + 0.08 * r() : len > 0.9 ? 0.42 + 0.34 * r() : 0.26 + 0.24 * r(), a1 = fem ? 0.02 * r() : -0.05 + 0.16 * r(), q0 = p[0] - n[0] * 0.03, q1 = p[1] - n[1] * 0.03, q2 = p[2] - n[2] * 0.03, s = 0; out[0] = q0; out[1] = q1; out[2] = q2;
+      for (k = 1; k <= 3; k++) {
+        var g = a0 + (a1 - a0) * (k - 0.5) / 3 - s / 9.5, co = Math.cos(g) * len / 3, si = Math.sin(g) * len / 3; s += co; q0 += x * co + n[0] * si; q1 += y * co + n[1] * si; q2 += z * co + n[2] * si; out[k * 3] = q0; out[k * 3 + 1] = q1; out[k * 3 + 2] = q2;
+      }
+      return true;
+    }
+    // hairs lean together into little locks: some lead, and the ones around them bend toward the nearest leader
+    var LK = H.touch ? 1300 : 2300, lead = new Float32Array(LK * 12), shade = new Float32Array(LK), cell = {}, one = new Float32Array(12), key = function (x, y, z) { return Math.floor(x * 1.4) * 73856093 ^ Math.floor(y * 1.4) * 19349663 ^ Math.floor(z * 1.4) * 83492791; };
+    for (j = 0; j < LK;) { if (!sprout(one, 0.7)) continue; lead.set(one, j * 12); shade[j] = r(); k = key(one[0], one[1], one[2]); (cell[k] || (cell[k] = [])).push(j); j++; } yield;
+    for (j = 0; j < MANY; j++) {
+      if (j % 250 === 249) yield; if (!sprout(one, 0.45)) continue;
+      var best = -1, bd = 0.9, X, Y, Z; for (X = -1; X < 2; X++) for (Y = -1; Y < 2; Y++) for (Z = -1; Z < 2; Z++) if ((q = cell[key(one[0] + X / 1.4, one[1] + Y / 1.4, one[2] + Z / 1.4)])) for (i = 0; i < q.length; i++) { k = q[i] * 12; x = lead[k] - one[0]; y = lead[k + 1] - one[1]; z = lead[k + 2] - one[2]; l = x * x + y * y + z * z; if (l < bd) { bd = l; best = q[i]; } }
+      if (best >= 0) { q = (0.35 + 0.45 * r()) * Math.min(1, Math.max(0.25, ((Q[a] * W0[0] + Q[b] * W0[1] + Q[c] * W0[2]) / 255 - 0.4) * 2)); for (k = 1; k < 4; k++) { w = q * (k === 1 ? 0.22 : k === 2 ? 0.62 : 1); for (i = 0; i < 3; i++) one[k * 3 + i] += (lead[best * 12 + k * 3 + i] - one[k * 3 + i]) * w; } }
+      ribbon(S, one, 3, n[0], n[1], n[2], 80 + 70 * r(), r(), best < 0 ? 0.5 : shade[best]);
+    }
+    if (fem) {                                            // the knot: hairs wound around it, a little crosswise
+      var e1 = [1, 0, 0], e2 = [0, KNOTN[2], -KNOTN[1]], big = H.touch ? 1100 : 2600, f, h, o;
+      for (j = 0; j < big; j++) {
+        if (j % 250 === 249) yield; f = r() * 6.2832; h = Math.acos(1 - r() * 1.25); o = r() * 0.5 - 0.25; u = 2.35 + 0.16 * Math.sin(h * 9 + f) + 0.05 * r(); lo = r();
+        for (k = 0; k < 4; k++) { v = f + k * 0.26; w = h + o * (k / 3 - 0.5); x = Math.cos(w) * u * 0.72; y = Math.sin(w) * u; for (i = 0; i < 3; i++) one[k * 3 + i] = KNOT[i] + KNOTN[i] * (x + 0.5) + (e1[i] * Math.cos(v) + e2[i] * Math.sin(v)) * y; }
+        v = f + 0.39; for (i = 0; i < 3; i++) n[i] = KNOTN[i] * Math.cos(h) + (e1[i] * Math.cos(v) + e2[i] * Math.sin(v)) * Math.sin(h); ribbon(S, one, 3, n[0], n[1], n[2], 110 + 60 * r(), r(), 0.5 + 0.5 * Math.sin(h * 9 + f));
+      }
+    }
+    yield; SET[fem ? 'F' : 'M'].hair = shape(S);
+  }
+  function* wisps(fem) {                                    // brows and lashes: every hair is in the file
+    var r = chance(5), m = H.touch ? 3 : 7, S = store((D.brow.length + D.lash.length) / 12, m), i, l, o = new Float32Array(m * 3 + 3);
+    [[D.brow, fem ? 44 : 50, 0.6], [D.lash, fem ? 70 : 58, 0]].forEach(function (x) {
+      for (i = 0; i < x[0].length; i += 12) {
+        if (fem && x[2] && r() < 0.42) continue; var c = x[0].subarray(i, i + 12), nx = c[0] * 0.05, ny = 0.25, nz = 1, k, j, t, b; l = Math.sqrt(nx * nx + ny * ny + nz * nz);
+        for (k = 0; k <= m; k++) { t = k / m * 3; b = Math.min(2, Math.floor(t)); t -= b; for (j = 0; j < 3; j++) { var p1 = c[b * 3 + j], p2 = c[b * 3 + 3 + j], p0 = b ? c[b * 3 - 3 + j] : 2 * p1 - p2, p3 = b < 2 ? c[b * 3 + 6 + j] : 2 * p2 - p1; o[k * 3 + j] = p1 + 0.5 * t * (p2 - p0 + t * (2 * p0 - 5 * p1 + 4 * p2 - p3 + t * (3 * (p1 - p2) + p3 - p0))); } }      // a round bend through its four points
+        ribbon(S, o, m, nx / l, ny / l, nz / l, x[1] * (0.85 + 0.4 * r()), r() * x[2], x[2]);
+      }
+    });
+    SET[fem ? 'F' : 'M'].wisp = shape(S);
+  }
+  // Thin round hairs. A hair finer than a point of the screen is drawn wider and fainter instead, so nothing flickers. Light on
+  // hair is not light on a surface: it shines in a band across the hairs (Kajiya and Kay), white near the root side and in the
+  // hair's own color a little farther out.
+  function hairy(min, dark, shine) {
+    var m = new T.MeshStandardMaterial({color: 0xffffff, roughness: 0.6, metalness: 0, side: T.DoubleSide, transparent: true}), least = {value: min}, col = {value: new T.Vector4(dark[0], dark[1], dark[2], shine)};
+    m.onBeforeCompile = function (s) {
+      s.uniforms.hEye = U.eye; s.uniforms.hPx = U.px; s.uniforms.hMin = least; s.uniforms.hCol = col;
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 hT;\nattribute vec4 hW;\nuniform vec4 hEye;\nuniform float hPx;\nuniform float hMin;\nvarying vec3 vHT;\nvarying vec4 vHA;')
+        .replace('#include <begin_vertex>', 'vec3 transformed = position;\n{ vec3 v = hEye.w > 0.5 ? hEye.xyz - position : hEye.xyz; float d = hEye.w > 0.5 ? length( v ) : 1.0; vec3 b = normalize( cross( hT.xyz, v ) );\n' +
+          '  float w0 = hW.x * 0.0255 * ( 1.0 - 0.5 * hW.y * hW.y ), w = max( w0, d * hPx * hMin ); transformed += b * ( hT.w * w );\n  vHT = normalMatrix * hT.xyz; vHA = vec4( w0 / w, hW.y, hW.z, hW.w ); }');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec4 hCol;\nvarying vec3 vHT;\nvarying vec4 vHA;')
+        .replace('#include <color_fragment>', 'diffuseColor.rgb = hCol.rgb * mix( 0.6, 1.25, smoothstep( 0.0, 0.85, vHA.y ) ) * mix( 0.72, 1.3, vHA.z ) * mix( 0.75, 1.25, vHA.w ); diffuseColor.a *= vHA.x;')
+        .replace('#include <normal_fragment_maps>', 'vec3 hTv = normalize( vHT ), hN = normalize( vNormal ); normal = normalize( hN * 0.6 + normalize( normalize( vViewPosition ) - hTv * dot( hTv, normalize( vViewPosition ) ) ) * 0.4 );')
+        .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n#undef RE_Direct\n#define RE_Direct RE_Direct_Hair\n' +
+          'void RE_Direct_Hair( const in IncidentLight directLight, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in PhysicalMaterial material, inout ReflectedLight reflectedLight ) {\n' +
+          '  vec3 t = normalize( vHT ), n = normalize( vNormal ), h = normalize( directLight.direction + geometryViewDir ); float tl = dot( t, directLight.direction ), j = ( vHA.w - 0.5 ) * 0.16 + ( vHA.z - 0.5 ) * 0.10;\n' +
+          '  vec3 c = directLight.color * smoothstep( -0.35, 0.85, dot( n, directLight.direction ) );\n' +
+          '  float a = dot( normalize( t + n * ( 0.12 + j ) ), h ), b = dot( normalize( t - n * ( 0.16 - j ) ), h ); a = pow( max( 1.0 - a * a, 0.0 ), 42.0 ); b = pow( max( 1.0 - b * b, 0.0 ), 9.0 );\n' +
+          '  reflectedLight.directDiffuse += c * sqrt( max( 1.0 - tl * tl, 0.0 ) ) * BRDF_Lambert( material.diffuseColor );\n' +
+          '  reflectedLight.directSpecular += c * hCol.w * smoothstep( 0.05, 0.6, vHA.y ) * ( 0.020 * a + b * 0.55 * material.diffuseColor );\n}');
+    };
+    m.customProgramCacheKey = function () { return 'head3d hair'; };
+    return m;
+  }
+
+  // ---- on the skin
+  function place(o) {                                    // where this simulator's skin stands: the scan's head is measured on it
+    o.geometry.computeBoundingBox(); var b = o.geometry.boundingBox, k = (b.max.y - b.min.y) / 165.5352, h = {skin: o, k: k, o: [b.min.x + 32.9985 * k, b.min.y + 1.3589 * k, b.min.z + 4.6503 * k], painted: false, seen: -1};
+    if (Math.abs((b.max.x - b.min.x) / k - 65.8268) > 0.5) return null;      // another skin
+    h.ear = new T.Mesh(earG, o.material); h.ear.name = 'Skin of the ears'; h.hair = new T.Mesh(new T.BufferGeometry(), hairM); h.wisp = new T.Mesh(h.hair.geometry, wispM); h.hair.visible = h.wisp.visible = false; h.nail = new T.Mesh(nailG, o.material); h.eye = new T.Mesh(eyeG = eyeG || eyes(), eyeM = eyeM || new T.MeshStandardMaterial({color: 0xf0e6dc, roughness: 0.2})); h.eye.name = 'Eyeball'; h.eye.visible = false; h.hair.name = 'Hair of the head'; h.wisp.name = 'Brows and lashes'; h.nail.name = 'Nails';
+    [h.ear, h.nail, h.hair, h.wisp, h.eye].forEach(function (m, i) { m.position.set(h.o[0], h.o[1], h.o[2]); m.scale.setScalar(k); m.raycast = function () {}; m.userData = i === 2 || i === 3 ? {ghost: true, head: true} : {head: true}; o.add(m); m.updateMatrixWorld(true); });
+    return h;
+  }
+  function paintedOn(h) {                                // a map (dermatomes, areas of vessels) on the head: hair would hide it
+    var a = h.skin.geometry.attributes.ovc, p, i, n = 0; if (!a || a.itemSize !== 4) return false; if (h.seen === a.version && h.from === a) return h.painted; h.seen = a.version; h.from = a; p = h.skin.geometry.attributes.position.array;
+    for (i = 0; i < a.count; i++) if ((p[i * 3 + 1] - h.o[1]) / h.k > 154 && a.array[i * 4 + 3] > 0.05) n++; return h.painted = n > 20;
+  }
+  var v3 = null, m4 = null;
+  function start(k) { SET[k] = {}; grow.push(wisps(k === 'F'), scalp(k === 'F')); if (!busy) { busy = true; setTimeout(bit, 1); } }
+  function bit() {                                       // a few hundred hairs at a time, so that the model keeps turning smoothly
+    var t = performance.now(); try { while (grow.length && performance.now() - t < 6) if (grow[0].next().done) grow.shift(); } catch (e) { err = String(e && e.stack || e); return; }
+    if (grow.length) setTimeout(bit, 4); else { busy = false; H.poke(); }
+  }
+  function pre(r, skins, cam) {
+    if (!D || !(T = T || H.three())) return;
+    if (!earG) {
+      earG = ears(); nailG = nails(); hairM = hairy(0.55, [0.040, 0.0235, 0.0150], 1); wispM = hairy(0.55, [0.050, 0.0255, 0.0140], 0.35); v3 = new T.Vector3(); m4 = new T.Matrix4();
+    }
+    var s = H.skin(), e = H.eye(), up = 0, lid = 0, fem = false; if (s && s.uP && s.spots !== D) { s.spots = D; spots(s); }
+    for (var i = 0; i < skins.length; i++) {
+      var o = skins[i], h = o.__head; if (h === undefined) h = o.__head = place(o); if (!h) continue;
+      var m = o.material, w = m.userData && m.userData.fem === true ? 'F' : 'M', g = SET[w]; if (w === 'F') fem = true; if (!g) { start(w); g = SET[w]; } if (g.hair && h.hair.geometry !== g.hair) { h.hair.geometry = g.hair; h.wisp.geometry = g.wisp; }
+      var solid = !Array.isArray(m) && m.opacity > 0.9 && m.visible !== false && H.look() && m.isMeshStandardMaterial, hair = solid && !!g.hair && !paintedOn(h);
+      h.ear.material = h.nail.material = m; h.ear.renderOrder = h.nail.renderOrder = o.renderOrder; h.hair.renderOrder = h.wisp.renderOrder = o.renderOrder + 0.5; h.ear.layers.mask = h.nail.layers.mask = h.eye.layers.mask = h.hair.layers.mask = h.wisp.layers.mask = o.layers.mask; follow(h, h.ear); follow(h, h.nail);
+      h.hair.visible = hair; h.wisp.visible = solid && !!g.hair; h.eye.visible = solid && !H.eyes(); if (hair) up = 1; if (solid) lid = 1; if (!solid) continue;
+      hairM.clippingPlanes = wispM.clippingPlanes = eyeM.clippingPlanes = m.clippingPlanes; hairM.clipIntersection = wispM.clipIntersection = m.clipIntersection;
+      // the eye of the viewer in the space of the head, and how wide a point of the screen is there
+      m4.copy(h.wisp.matrixWorld).invert(); var f = cam.projectionMatrix.elements, px = 2 / (f[5] * r.domElement.height), q = U.eye.value || (U.eye.value = new T.Vector4());
+      if (cam.isOrthographicCamera) { v3.set(0, 0, 1).transformDirection(cam.matrixWorld).transformDirection(m4); q.set(v3.x, v3.y, v3.z, 0); U.px.value = px / h.k; } else { v3.setFromMatrixPosition(cam.matrixWorld).applyMatrix4(m4); q.set(v3.x, v3.y, v3.z, 1); U.px.value = px; }
+      // from far away a part of the hairs is enough: they are drawn wider there
+      if (!g.hair) continue; var cm = 1 / (px * (q.w ? Math.max(4, Math.hypot(q.x, q.y - 156, q.z - 8) - 9) : 1 / h.k)); g.hair.setDrawRange(0, Math.ceil(g.hair.total / 15 * Math.min(1, Math.max(0.15, cm / 24))) * 15);
+    }
+    if (s) { s.uU.value[1] = up; s.uU.value[2] = fem ? 2 : 1; } if (e) e.uU.value[3] = lid;
+  }
+  W.Head3D = {pre: pre, stats: function () { var g = SET.F || SET.M || {}; return {ready: !!g.hair, hairs: g.hair && g.hair.total / 15, err: err}; }};
+  H.ready(W.Head3D);
+})();
