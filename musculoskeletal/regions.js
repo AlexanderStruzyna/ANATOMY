@@ -342,7 +342,7 @@ requestAnimationFrame(tick);
 C.on && C.on('layers', () => { labelsDirty = true; });
 
 export function openRegion(id, sd) {
-  unghost(); if (sd) side = sd; setExplode(0);
+  unghost(); window.MSK?.UI?.plain?.(); if (sd) side = sd; setExplode(0);
   for (const i of extraHidden) C.S.hidden.delete(i); extraHidden = [];
   const R = REGIONS[id]; cur = R || null; curId = R ? id : ''; step = -1; viewIx = 0; hiKeys = []; C.glow(null); labelsDirty = true;
   const body = $('#rgBody');

@@ -54,7 +54,6 @@ function cross(p, o, d) {
   return r.sort((x, y) => x - y).filter((x, i, l) => !i || x - l[i-1] > 1e-3);
 }
 /** The way of a screw into a vertebra on the side s (1 left, -1 right): through the pedicle in the chest and low back, into the lateral mass in the neck. {e: where it enters the bone, d: direction, L: length inside, r: radius, k: size of its head} */
-export function __seat(p, s) { return seat(p, s); }
 function seat(p, s) {
   if (p._seat?.[s]) return p._seat[s];
   const b = p.box, H = b.max.y - b.min.y, mx = (b.min.x + b.max.x) / 2, n = p.base, X = V(s, 0, 0), done = o => ((p._seat ||= {})[s] = o);

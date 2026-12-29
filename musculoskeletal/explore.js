@@ -34,6 +34,7 @@ $('#tIso').onclick = () => {
 };
 // reset: every layer back to its start, nothing hidden or pulled apart, no X-ray or cutaway, whole body from the front
 function resetBody() {
+  window.MSK?.UI?.plain?.();
   for (const l of C.LAYERS) C.S.layer[l.id] = {on:l.on, op:l.op};
   if (C.S.moveMode) { C.setMoveMode(false); $('#bMove')?.setAttribute('aria-pressed', false); }
   if (C.S.xray) C.setXray(false); if (C.S.clip.on) C.setClip(false);

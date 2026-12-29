@@ -71,6 +71,8 @@ function setPreset(name) {
 
 /** The extra drawn nerves and vessels of ../anat3d.js have no opening of their own: they are left out where they would hang in front of it. */
 function extras() { for (const x of window.Anat3D?.items?.() || []) if (x.mesh) x.mesh.visible = !UI.noExtra && x.on !== false; }
+/** Back to the plain body before another tool takes over the view (a region up close, the reset button): no opening, no whole skin. */
+UI.plain = () => { C.S.cover = false; C.S.thin = 0; C.S.quiet = false; UI.noExtra = false; C.setWindow(null); extras(); };
 window.__simBuild = {ready: () => !!(C.S.parts && C.S.parts.length && C.get().fxGroup), get: id => SCENARIOS.find(c => c.id === id), cur: () => UI.scn && UI.scn.id, list: () => SCENARIOS.map(c => c.id), load(id) { const c = SCENARIOS.find(q => q.id === id); if (c) openScenario(c); }};   // ../casebuild.js
 window.__simCases = () => SCENARIOS.map(c => [c.id, (c.n || c.label || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 export function openScenario(s, opts = {}) {
@@ -197,6 +199,15 @@ function renderDetail(s) {
 const TXN = {inject:'Injection', arthroscopy:'Arthroscopy', brace:'Brace', traction:'Traction', harness:'Pavlik harness', tkr:'Knee replacement', factor:'Clotting factor', reduce:'Reduce', plate:'ORIF plate', nail:'IM nail', screws:'Screw fixation', kwire:'K-wires', exfix:'External fixator', cast:'Cast', splint:'Splint', boot:'Walking boot', sling:'Sling', arthro:'Hip replacement', rods:'Spinal fusion', kypho:'Kyphoplasty', fasciotomy:'Fasciotomy', repair:'Surgical repair', rest:'Rest, ice, elevation', drain:'Drain / washout', abx:'Antibiotics', meds:'Medicine', meds2:'Second medicine'};
 const txFit = (k, s) => s?.txn?.[k] || window.MSKTXN?.[s?.id]?.[k];   // the case's own words (txn), then txfit.js
 const txName = (k, s = UI.scn) => txFit(k, s)?.[0] || TXG[k]?.n || TXN[k] || k, txWhy = (k, s = UI.scn) => txFit(k, s)?.[1] || TXG[k]?.why || '';   // a case can name its own treatments (txn)
+/** The steps, care and risks of a treatment for this patient: the case's own, a shared set of txfit.js, or the general ones. */
+function guideOf(k, s = UI.scn) {
+  const g = TXG[k], f = txFit(k, s), M = window.MSKTXG || {}, n = f?.[0] || ''; if (!g) return null; const own = f?.[2] || M[s?.id + ':' + k]; if (own) return {...g, ...own}; if (!f) return g;
+  const set = k === 'rest' ? /exerc|training|strength|stretch|raises|therapy|rehab|program|keep moving|stay active/i.test(n) ? 'ex' : /\bice\b|compression/i.test(n) && !/shaping/i.test(n) ? '' : null
+    : k === 'splint' && /night|resting hand/i.test(n) ? 'night' : k === 'traction' ? {'shoulder-anterior':'pull', 'shoulder-posterior':'pull', 'jumped-facets':'tongs', 'aars-child':'halter'}[s.id] || ''
+    : k === 'reduce' && /tongs|facets/i.test(n) ? 'tongs' : k === 'brace' ? /collar|halo/i.test(n) ? 'collar' : /foot orthosis/i.test(n) ? 'afo' : /counterforce/i.test(n) ? 'strap' : /spine/.test(s.r) || /scoliosis/i.test(n) ? 'trunk' : /arch support|vitamin|head padded/i.test(n) ? null : '' : '';
+  return set === null ? {n, steps:[], recovery:'', care:[], risks:[]} : set ? {...g, ...M[set]} : g;
+}
+window.__txGuide = (id, k) => guideOf(k, SCENARIOS.find(c => c.id === id));   // the lessons read it (institution/drive.js)
 // treatments named in the management text get a visual too, so every scenario has some
 const TXK = [['reduce', /\breduc(e|tion)\b|relocat/], ['splint', /splint/], ['cast', /\bcast(ing)?\b/], ['boot', /\bboot\b|walker/], ['sling', /\bsling\b/],
   ['plate', /\bplates?\b|orif/], ['nail', /\bnail|intramedullary|telescoping rod/], ['screws', /\bscrews?\b/], ['kwire', /k-wire|pinning/], ['exfix', /external fix|ex-fix/],
@@ -204,7 +215,7 @@ const TXK = [['reduce', /\breduc(e|tion)\b|relocat/], ['splint', /splint/], ['ca
   ['inject', /inject/], ['arthroscopy', /arthroscop/], ['brace', /\bbrac(e|ing)\b|orthos[ie]s|insoles?/], ['traction', /traction/], ['harness', /harness/],
   ['drain', /drain|washout|debride|aspirat|incision and/], ['abx', /antibiotic/], ['factor', /factor (viii|ix|replacement)|clotting factor/], ['rest', /\brest\b|\bice\b|rice|physio\b|physiotherapy|rehab|activity (change|modification)|stretch/]];
 // the text names the treatment only to say that this patient must not or need not have it
-const TXNO = {aod: ['traction'], pttd: ['inject'], 'tp-fracture': ['brace']};
+const TXNO = {aod: ['traction'], pttd: ['inject'], 'tp-fracture': ['brace'], intertroch: ['screws'], scoliosis: ['screws']};
 export function txFor(s) {
   const out = [...(s.tx || [])]; const txt = [].concat(s.mgmt || []).join(' ').toLowerCase(); const bony = (s.fx || []).some(e => e.fr || e.dis || e.wedge);
   for (const [k, re] of TXK) {
@@ -240,7 +251,7 @@ function renderTx(s) {
 }
 // ---------- treatment guide card: steps light up as the treatment animation plays ----------
 function renderGuide() {
-  const el = $('#txguide'); const k = TG.k; const g = k && TXG[k];
+  const el = $('#txguide'); const k = TG.k; const g = k && guideOf(k);
   if (!g || !FX.state.tx.has(k)) { el.hidden = true; return; }
   el.hidden = false; const n = g.steps.length; const cur = TG.p >= 1 ? n : Math.min(n - 1, Math.floor(TG.p * n));
   el.classList.toggle('idle', TG.p >= 1);
@@ -248,14 +259,14 @@ function renderGuide() {
   el.innerHTML = `${act.length > 1 ? `<div class="tg-tabs">${act.map(x => `<button data-tg="${x}" aria-pressed="${x === k}">${esc(txName(x))}</button>`).join('')}</div>` : ''}
     <div class="tg-h"><b>${esc(txName(k))}</b><button class="btn" id="tgPlay">${TG.p < 1 ? 'Playing…' : 'Replay steps'}</button></div>
     <p class="why">${esc(txWhy(k))}</p>${(() => { const im = txPic(k, UI.scn); return im ? `<figure class="tg-fig"><img src="${esc(im.src)}" alt="${esc(im.d)}" loading="lazy"><figcaption><b>Real example.</b> ${esc(im.d)} <span class="credit">Image: ${esc(im.a)}, <a href="${esc(im.u)}" target="_blank" rel="noopener">${esc(im.l)}, Wikimedia Commons</a></span></figcaption></figure>` : ''; })()}
-    <ol>${g.steps.map((st, i) => `<li class="${i < cur ? 'done' : i === cur ? 'now' : ''}">${esc(st)}</li>`).join('')}</ol>
-    <details><summary>Recovery</summary><p>${esc(g.recovery)}</p></details>
-    <details><summary>Bedside care</summary><ul>${g.care.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>
-    <details><summary>Complications to watch for</summary><ul>${g.risks.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>`;
+    ${n ? `<ol>${g.steps.map((st, i) => `<li class="${i < cur ? 'done' : i === cur ? 'now' : ''}">${esc(st)}</li>`).join('')}</ol>` : ''}
+    ${g.recovery ? `<details><summary>Recovery</summary><p>${esc(g.recovery)}</p></details>` : ''}
+    ${g.care.length ? `<details><summary>Bedside care</summary><ul>${g.care.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>` : ''}
+    ${g.risks.length ? `<details><summary>Complications to watch for</summary><ul>${g.risks.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>` : ''}`;
   el.querySelectorAll('[data-tg]').forEach(b => b.onclick = () => { TG.k = b.dataset.tg; TG.p = 1; renderGuide(); });
   $('#tgPlay').onclick = () => { if (TG.p < 1) return; TG.p = 0; FX.replayTx(k); renderGuide(); };
 }
-C.on('txanim', e => { if (e.k !== TG.k) return; const was = TG.p; TG.p = e.p; const n = (TXG[e.k]?.steps.length) || 1;
+C.on('txanim', e => { if (e.k !== TG.k) return; const was = TG.p; TG.p = e.p; const n = guideOf(e.k)?.steps.length || 1;
   if (Math.floor(was * n) !== Math.floor(e.p * n) || e.p >= 1) { renderGuide(); renderInset(); } });
 // ---------- colour key: what each colour on screen means ----------
 let keySig = '';
