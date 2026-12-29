@@ -65,11 +65,11 @@ vec2 vor(vec3 p, out vec3 g1, out vec3 g12){ vec3 i=floor(p), f=fract(p), r1=vec
   vec2 v=vec2(sqrt(d1),sqrt(d2)); g1=-r1/(v.x+1e-4); g12=-g1-r2/(v.y+1e-4); return v; }
 vec2 vor(vec3 p){ vec3 a, b; return vor(p, a, b); }
 // the same from the 8 cells around the point only, a third of the work: enough for the lobule outlines on the lung surface
-vec2 vor8(vec3 p, out vec3 g12){ vec3 i=floor(p-0.5), f=p-i, r1=vec3(1.0), r2=vec3(1.0); float d1=9.0, d2=9.0;
-  for(int z=0;z<2;z++) for(int y=0;y<2;y++) for(int x=0;x<2;x++){ vec3 o=vec3(float(x),float(y),float(z)), g=i+o;
-    vec3 r=o+0.5+(rnd3(g)-0.5)*0.75-f; float d=dot(r,r);
-    if(d<d1){ d2=d1; r2=r1; d1=d; r1=r; } else if(d<d2){ d2=d; r2=r; } }
-  vec2 v=vec2(sqrt(d1),sqrt(d2)); g12=r1/(v.x+1e-4)-r2/(v.y+1e-4); return v; }   // g12: how y - x changes from place to place
+vec2 vor8(vec3 p, out vec3 g12, out vec3 id){ vec3 i=floor(p-0.5), f=p-i, r1=vec3(1.0), r2=vec3(1.0); float d1=9.0, d2=9.0; id=vec3(0.5);
+  for(int z=0;z<2;z++) for(int y=0;y<2;y++) for(int x=0;x<2;x++){ vec3 o=vec3(float(x),float(y),float(z)), g=i+o, k=rnd3(g);
+    vec3 r=o+0.5+(k-0.5)*0.75-f; float d=dot(r,r);
+    if(d<d1){ d2=d1; r2=r1; d1=d; r1=r; id=k; } else if(d<d2){ d2=d; r2=r; } }
+  vec2 v=vec2(sqrt(d1),sqrt(d2)); g12=r1/(v.x+1e-4)-r2/(v.y+1e-4); return v; }   // g12: how y - x changes from place to place; id: three numbers of its own for each cell
 `;
 const DEFORM = `
 uniform float uT,uShift,uHyp,uAcc,uInsp,uPAH,uSpasm,uParadox,uAbd,uTrach,uRV; uniform vec2 uBr,uCol,uTen,uFlu; uniform vec3 uG;
@@ -196,20 +196,28 @@ float lungPath(vec3 p, int lobe, inout vec3 col, inout float rough, inout vec3 b
 }
 vec3 lungBase(vec3 p, int lobe, float ao, out vec3 bh, out float rough){
   float n=fbm(p*2.2), f=vn(p*9.0), a=vn(p*0.8), g=vn(p*0.6+3.0), px=length(fwidth(p));
-  // secondary lobules, 1 to 2 cm across. The septa between them are thin, a little sunken and unevenly pigmented, so they show as
-  // bent, broken gray lines and not as a net of even cracks; each lobule bulges slightly between them
-  vec3 pa=dFdx(p), pb=dFdy(p), gv; vec2 v=vor8((p+0.7*(vec3(a,g,0.5+(n-0.5)*0.45)-0.5))*0.85, gv); float e=v.y-v.x, sw=0.04+px*1.2, sept=(1.0-smoothstep(0.0,sw,e))*min(1.0,0.055/sw), pil=smoothstep(0.0,0.16,e);   // from far away the lines get fainter, not thicker
-  vec3 c=mix(vec3(0.86,0.55,0.53), vec3(0.93,0.68,0.64), n);
+  vec3 pa=dFdx(p), pb=dFdy(p), gv, id, w=0.7*(vec3(a,g,0.5+(n-0.5)*0.45)-0.5)+0.1*(vec3(vn(p*3.1+2.0),vn(p*3.1+8.0),f)-0.5);
+  // Secondary lobules, 1 to 2 cm across, seen through a smooth wet membrane. The septa between them are thin and unevenly pigmented, so
+  // they show as bent, broken gray lines and not as a net of even cracks; every lobule holds a little more or less blood than the next.
+  vec2 v=vor8((p+w)*0.85, gv, id); float e=v.y-v.x, sw=0.035+px*1.2, sept=(1.0-smoothstep(0.0,sw,e))*min(1.0,0.05/sw);   // from far away the lines get fainter, not thicker
+  float brk=smoothstep(0.28,0.6,vn(p*1.7+21.0)), halo=1.0-smoothstep(0.0,0.2,e);
+  vec3 c=mix(vec3(0.85,0.53,0.51), vec3(0.93,0.68,0.64), n);
+  c*=0.93+0.13*id.x; c=mix(c, vec3(0.75,0.45,0.49), 0.34*smoothstep(0.62,0.95,id.y));                     // fuller and emptier lobules
   c=mix(c, vec3(0.78,0.58,0.61), 0.22*smoothstep(0.45,0.8,g));               // gray-lilac patches
   float dep=clamp(0.5 - dot(p,uG)/16.0, 0.0, 1.0);
   c=mix(c, vec3(0.7,0.33,0.34), smoothstep(0.55,1.0,dep)*0.45);            // dependent congestion
+  // groups of air sacs, 2 to 3 mm across: a second, finer net inside each lobule, gone from farther away
+  float k2=1.0-smoothstep(0.035,0.09,px), e2=1.0; vec3 g2=vec3(0.0), id2=vec3(0.5);
+  if(k2>0.0){ vec2 v2=vor8((p+0.12*vec3(f,vn(p*7.0+5.0),n))*3.6, g2, id2); e2=v2.y-v2.x; float l2=(1.0-smoothstep(0.0,0.05+px*4.0,e2))*k2;
+    c*=1.0+(0.09*(id2.x-0.5))*k2; c=mix(c, vec3(0.66,0.4,0.42), l2*(0.12+0.2*brk)); }
   float soot=uDiff2.y*smoothstep(0.62,0.8,vn(p*3.0+11.0))*(sept*0.8+smoothstep(0.85,0.95,f));   // anthracotic pigment
   c=mix(c, vec3(0.12,0.1,0.11), clamp(soot,0.0,0.85));
-  c=mix(c, vec3(0.5,0.35,0.41), sept*(0.1+0.4*smoothstep(0.3,0.62,a)));
-  c*=0.97+0.06*pil;
-  vec3 al=vec3(0.5); if(px<0.04) al=mix(vec3(vn(p*30.0),vn((p+pa)*30.0),vn((p+pb)*30.0)), al, smoothstep(0.012,0.04,px));   // air sacs: a fine sponge grain, close up only
-  c*=0.96+0.1*al.x;
-  bh = smoothstep(0.0,0.16,e+vec3(0.0,dot(gv,pa),dot(gv,pb))*0.85)*0.4 + al*0.2 + (vec3(vn(p*4.466+3.1),vn((p+pa)*4.466+3.1),vn((p+pb)*4.466+3.1))*0.3 + n)*0.3; rough = 0.42 + 0.2*f;
+  c=mix(c, vec3(0.45,0.33,0.38), sept*(0.12+0.5*brk)); c=mix(c, vec3(0.62,0.42,0.45), halo*brk*0.2);
+  // the air sacs themselves, a quarter of a millimeter: a fine foam under the membrane, close up only
+  vec3 al=vec3(0.5); float k3=1.0-smoothstep(0.010,0.024,px);
+  if(k3>0.0){ vec3 g3, id3; vec2 v3=vor8(p*27.0, g3, id3); float e3=v3.y-v3.x; al=smoothstep(0.0,0.55,e3+vec3(0.0,dot(g3,pa),dot(g3,pb))*27.0); c*=1.0+(al.x-0.62)*0.16*k3; al=mix(vec3(0.5),al,k3); }
+  bh = smoothstep(0.0,0.22,e+vec3(0.0,dot(gv,pa),dot(gv,pb))*0.85)*0.2 + smoothstep(0.0,0.3,e2+vec3(0.0,dot(g2,pa),dot(g2,pb))*3.6)*0.05*k2 + al*0.045
+     + (vec3(vn(p*4.466+3.1),vn((p+pa)*4.466+3.1),vn((p+pb)*4.466+3.1))*0.3 + n)*0.3; rough = 0.42 + 0.2*f;
   if(uTeach>0.5){ vec3 tc[5]; tc[0]=${TEACH_LOBE[0]}; tc[1]=${TEACH_LOBE[1]}; tc[2]=${TEACH_LOBE[2]}; tc[3]=${TEACH_LOBE[3]}; tc[4]=${TEACH_LOBE[4]}; c=mix(c,tc[lobe],0.7); }
   return c;
 }
@@ -259,6 +267,7 @@ function makeMat(cat) {
       #define R3D_BARE true
       int lobe=int(vAw.x*255.0+0.5); float rr; vec3 lc0 = lungBase(vOP, lobe, ao, bh, rr); rough2=rr;
       float dn = lungPath(vOP, lobe, lc0, rough2, bh); if(uVQon>0.5) lc0 = mix(lc0, vqCol(vOP, lobe, dn), 0.85); diffuseColor.rgb = pow(lc0, vec3(2.2));
+      { float fg=vAw.y; vec3 f3=fg+vec3(0.0,dFdx(fg),dFdy(fg)); bh -= f3*f3*(3.0-f3)*1.7; diffuseColor.rgb *= mix(vec3(1.0),vec3(0.34,0.2,0.2),smoothstep(0.45,1.05,fg)); }   // the fissure: two rounded edges with a shadow between them (tools/fissure.py)
       diffuseColor.rgb *= 0.45+0.55*ao; rk=0.03;
       if(uHi[lobe]>0.0) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0,0.7,0.1)*(0.5+0.5*ao), 0.55*uHi[lobe]*(0.75+0.25*sin(uT*5.0)));
       if(uSee>0.5){ diffuseColor.a *= 0.32; }`;
@@ -355,7 +364,7 @@ export async function init(stage, onProgress) {
   const rim = new THREE.DirectionalLight(0xbcd4ff, 0.7); rim.position.set(-30, 15, -35); scene.add(rim);
   root = new THREE.Group(); scene.add(root);
   capGroup = new THREE.Group(); scene.add(capGroup);
-  const [meta, lmk] = await Promise.all([fetch('meta.json?v=2').then(r => r.json()), fetch('lmk.json?v=2').then(r => r.json())]);
+  const [meta, lmk] = await Promise.all([fetch('meta.json?v=3').then(r => r.json()), fetch('lmk.json?v=2').then(r => r.json())]);
   S.lmk = lmk;
   for (let k = 0; k < 5; k++) U.uHil.value[k].copy(V3(lmk['hil' + k]));
   U.uHilS.value[0].copy(V3(lmk.hilumR)); U.uHilS.value[1].copy(V3(lmk.hilumL));
@@ -383,14 +392,14 @@ export async function init(stage, onProgress) {
 }
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=750')).unpackMesh('lungs.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=750')).unpackMesh('lungs.mpk?v=6', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   try {
-    const res = await fetch('lungs.bin?v=2');
+    const res = await fetch('lungs.bin?v=3');
     const ct = res.headers.get('content-type') || '';
     if (res.ok && !/html|json|text/.test(ct)) { const buf = await readAll(res, onProgress, expect); if (buf.byteLength === expect) return buf; }
   } catch (e) { /* fall through to the packed copy */ }
   onProgress(0.25);
-  const b64 = (await import('./lungsbin.js?v=20')).default; onProgress(0.5);
+  const b64 = (await import('./lungsbin.js?v=21')).default; onProgress(0.5);
   const bin = atob(b64), raw = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) raw[i] = bin.charCodeAt(i);
   if (typeof DecompressionStream === 'undefined') throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
