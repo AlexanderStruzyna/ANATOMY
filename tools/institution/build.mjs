@@ -53,12 +53,31 @@ const bank = {}; { let sim = '', Q = [], n = 0; const bad = m => { throw Error(`
     for (const id of who.trim().split(/\s+/)) { if (!known.has(`${sim}:${id}`)) bad(`no case ${sim}:${id}`); const b = bank[`${sim}:${id}`] ??= []; if (b.length < 3) b.push(+i); } } }
 
 const out = `// Made by tools/institution/build.mjs from the simulators' own scenes. Do not edit by hand.\nwindow.GUIDE_SCENES=${JSON.stringify({ cells, cuts, map, treat, short, bank, own: own1 })};\n`;
+const hash = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = h * 33 ^ t.charCodeAt(i); return (h >>> 0).toString(36); };
+// who the patient is: patients/<simulator>.txt (how it is written: patients/README.md), one file for each simulator, read when a lesson opens
+const people = {}, strangers = [];
+for (const [sim, list] of Object.entries(window.CASEINDEX)) {
+  const f = `tools/institution/patients/${sim}.txt`, P = {}, ids = new Set(list.map(c => c[0])); let n = 0, last = null; if (!fs.existsSync(at(f))) { strangers.push(`${sim} ${ids.size}`); continue; } const bad = m => { throw Error(`patients/${sim}.txt:${n}: ${m}`); };
+  for (const l of read(f).split('\n').map(l => l.trim())) {
+    n++; if (!l || l.startsWith('//')) continue;
+    if (l.startsWith('= ')) { if (!last || last[4]) bad('"= what the numbers say" stands once under its patient'); last[4] = l.slice(2); continue; }
+    const [id, ...p] = l.split(' | ').map(x => x.trim()); if (p.length !== 4 || p.some(x => !x)) bad('id | who | what happened | history | on arrival'); if (!ids.has(id)) bad(`no case ${id}`); if (P[id]) bad(`${id} twice`); P[id] = last = p;
+    const age = /^[\d.]+-(year|month|week|day|hour)-old|^newborn/i.exec(p[0])?.[0]; if (!age) bad(`who starts with the age: ${p[0].slice(0, 40)}`); if (!p[1].toLowerCase().includes(age.toLowerCase())) bad(`${id}: the story says another age than "${age}"`);
+    const he = /\b(he|she|his|her|him|hers)\b/i.exec(p[1]), noun = /\b(man|woman|boy|girl|infant|baby|newborn|toddler|teenager|child|son|daughter|student)\b/i.exec(p[1]); if (!noun || he && he.index < noun.index) bad(`${id}: "${he?.[0] || p[1].slice(0, 30)}" comes before the patient is introduced`);
+    if (/—|->|→|Doctors call/.test(l)) bad(`${id}: no dashes, arrows or "Doctors call"`);
+  }
+  const left = [...ids].filter(x => !P[x]); if (left.length) strangers.push(`${sim} ${left.length}`); const mute = Object.keys(P).filter(x => !P[x][4]); if (mute.length) console.log(`patients/${sim}.txt: no "= what the numbers say": ${mute.slice(0, 12).join(' ')}${mute.length > 12 ? ` and ${mute.length - 12} more` : ''}`); people[sim] = JSON.stringify(P);
+}
+if (strangers.length) console.log(`cases without an introduction of the patient: ${strangers.join(', ')}`);
 // notes for tests and treatments; the simulators' texts are plain, notes.mjs may use <b>
 const { NOTES, SEQ } = await import('./notes.mjs'), { TX } = await mod('whole/moreinfo.js'), esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 for (const [ref, n] of SEQ) { const c = cells.find(x => x.ref === ref); if (!c || c.steps.length < n) throw Error(`notes.mjs: SEQ ${ref} ${n}`); }
 // notes/*.txt first (how they are written: notes/README.md), then notes.mjs; a family is everything under one # heading: number of the file * 100 + number of the heading
+// where a number comes from: notes/sources.txt, "code | short name | https://…"
+const SRC = {}, cited = new Set(); for (const l of read('tools/institution/notes/sources.txt').split('\n')) { if (!l.trim() || l.startsWith('//')) continue; const [c, t, u] = l.split(' | ').map(x => x.trim()); if (!/^\w+$/.test(c) || !/^https:/.test(u || '') || SRC[c]) throw Error(`notes/sources.txt: ${l}`); SRC[c] = [t, u]; }
+const VALUES = ['sbp', 'dbp', 'map', 'hr', 'rr', 'spo2', 'temp', 'glu', 'gcs', 'nih', 'age', 'is'];   // what a line "pt: condition => words" can ask about this patient
 let book = 0; const TEXT = [], fams = [], own = { why: 'why', num: 'num', err: 'err', how: 'steps', src: 'src' };
-for (const f of fs.readdirSync(at('tools/institution/notes')).filter(f => f.endsWith('.txt')).sort()) {
+for (const f of fs.readdirSync(at('tools/institution/notes')).filter(f => f.endsWith('.txt') && f !== 'sources.txt').sort()) {
   let n = null, i = 0; book++; fams.length = 0; const stop = w => { throw Error(`notes/${f}:${i}: ${w}`); };
   for (const l of read(`tools/institution/notes/${f}`).split('\n').map(l => l.trim())) {
     i++; if (!l || l.startsWith('//')) continue;
@@ -66,20 +85,28 @@ for (const f of fs.readdirSync(at('tools/institution/notes')).filter(f => f.ends
     if (l.startsWith('=== ')) {
       const [re, ...rest] = l.slice(4).split(' | '), o = Object.fromEntries(rest.map(x => { const m = /^(on|not|sim|from|name): (.+)$/.exec(x); return m ? [m[1], m[2]] : stop(`"${x}" is not on:, not:, sim:, from: or name:`); })); if (!o.name) stop('name: is missing');
       for (const x of [re, o.on, o.not]) if (x !== undefined && !/^\/.+\/i?$/.test(x)) stop(`${x} is not a pattern`); if (!fams.length) stop('no # family above'); for (const x of o.sim?.split(' ') || []) if (!window.CASEINDEX[x]) stop(`no simulator ${x}`);
-      for (const x of [re, o.on, o.not]) if (x) new RegExp(x.replace(/^\/|\/i?$/g, '')); TEXT.push(n = { ...o, re, sim: o.sim?.split(' '), fam: book * 100 + fams.length, num: [], err: [], steps: [], src: [] }); continue;
+      for (const x of [re, o.on, o.not]) if (x) new RegExp(x.replace(/^\/|\/i?$/g, '')); TEXT.push(n = { ...o, re, sim: o.sim?.split(' '), fam: book * 100 + fams.length, num: [], err: [], steps: [], src: [], pt: [] }); continue;
     }
-    const m = /^(why|num|err|how|src): (.+)$/.exec(l); if (!m || !n) stop(l.slice(0, 60)); const k = own[m[1]], v = m[2];
+    if (/^[+-] /.test(l) && n?.ask) { const [t, why] = l.slice(2).split(' || '); if (!why || n.ask.o.length > 3 || (l[0] === '+') !== !n.ask.o.length) stop('an answer is "+ right || why", then three "- wrong || why"'); n.ask.o.push([t, why]); continue; }
+    const m = /^(why|num|err|how|src|pt|ask): (.+)$/.exec(l); if (!m || !n) stop(l.slice(0, 60)); const k = own[m[1]], v = m[2];
+    if (m[1] === 'ask') { if (n.ask) stop('one question for each entry'); n.ask = { q: v, o: [] }; continue; }
+    if (m[1] === 'pt') { const [c, t] = v.split(' => '); if (!t) stop('pt: condition => words'); try { new Function(`{${VALUES}}`, `return ${c}`)({ is: () => false }); } catch (e) { stop(`${c}: ${e.message}`); } if (/\{(?!(bp|sbp|dbp|map|hr|rr|spo2|temp|glu|gcs|nih|age)\})/.test(t)) stop('unknown {value}'); n.pt.push([c, t]); continue; }
+    if (k === 'num' && v.includes(' | ')) { const p = v.split(' | ').map(x => x.trim()); if (p.length !== 4) stop('num: value | what it is | why it matters | source code'); for (const c of p[3].split(' ')) { if (!SRC[c]) stop(`no source ${c} in sources.txt`); cited.add(c); } n.num.push(p); continue; }
+    if (k === 'err' && v.includes(' | ')) { const p = v.split(' | ').map(x => x.trim()); if (p.length !== 3) stop('err: mistake | why it matters | do this instead'); n.err.push(p); continue; }
     if (k === 'why') n.why = v; else if (k === 'src') { const [t, u] = v.split(' | '); if (!/^https:/.test(u || '')) stop('src: name | https://…'); n.src.push([t, u]); } else n[k].push(v);
   }
 }
+// a source inside a sentence: [code]
+for (const n of TEXT) for (const t of [n.why, ...n.steps, ...n.num.flat(), ...n.err.flat(), ...n.pt.flat(), ...(n.ask?.o.flat() || [])]) for (const [, c] of String(t || '').matchAll(/\[([a-z]+\d\d)\]/g)) { if (!SRC[c]) throw Error(`notes: no source [${c}] in sources.txt`); cited.add(c); }
 const lines = [...TEXT, ...NOTES].map(n => {
   if (n.from && !TX[n.from]) throw Error(`notes: no ${n.from} in whole/moreinfo.js`);
   const t = n.from ? TX[n.from] : [], list = (mine, theirs) => { const l = mine?.length ? mine : theirs ? [].concat(theirs) : []; return l.length ? l.map(n.fam === undefined ? esc : x => x) : undefined; };
-  const why = n.why || t[0], o = { name: n.name, sim: n.sim, fam: n.fam, why: why && (n.fam === undefined ? esc(why) : why), num: list(n.num, t[1]), err: list(n.err, t[2]), steps: n.steps?.length ? n.steps : undefined, src: n.src?.length ? n.src : undefined };
-  const when = `{re:${n.re}${n.on ? `,on:${n.on}` : ''}${n.not ? `,not:${n.not}` : ''}`, rest = JSON.stringify(o).slice(1);
+  const why = n.why || t[0], o = { name: n.name, sim: n.sim, fam: n.fam, why: why && (n.fam === undefined ? esc(why) : why), num: list(n.num, t[1]), err: list(n.err, t[2]), steps: n.steps?.length ? n.steps : undefined, src: n.src?.length ? n.src : undefined, ask: n.ask };
+  if (n.ask && n.ask.o.length !== 4) throw Error(`notes: "${n.ask.q}" needs four answers`);
+  const when = `{re:${n.re}${n.on ? `,on:${n.on}` : ''}${n.not ? `,not:${n.not}` : ''}${n.pt?.length ? `,pt:[${n.pt.map(([c, t]) => `[({${VALUES}})=>${c},${JSON.stringify(t)}]`)}]` : ''}`, rest = JSON.stringify(o).slice(1);
   return rest === '}' ? `${when}}` : `${when},${rest}`;
 });
-const know = `// Made by tools/institution/build.mjs from notes/*.txt, notes.mjs and whole/moreinfo.js. Do not edit by hand.\nwindow.GUIDE_KNOW={seq:${JSON.stringify(Object.fromEntries(SEQ))},tx:[\n${lines.join(',\n')}\n]};\n`;
+const know = `// Made by tools/institution/build.mjs from notes/*.txt, notes.mjs and whole/moreinfo.js. Do not edit by hand.\nwindow.GUIDE_KNOW={seq:${JSON.stringify(Object.fromEntries(SEQ))},src:${JSON.stringify(Object.fromEntries([...cited].sort().map(c => [c, SRC[c]])))},pat:${JSON.stringify(Object.fromEntries(Object.entries(people).map(([s, x]) => [s, hash(x)])))},tx:[\n${lines.join(',\n')}\n]};\n`;
 // the skill lessons and the EKG course (skills/*.txt; how they are written: skills/README.md): one file for each lesson, and a list of them that joins SCHOOL_CASES
 const shelf = {}, files = {}, cellOf = new Map(cells.map(c => [c.ref, c])); (0, eval)(read('institution/cases.js')); (0, eval)(read('institution/live.js')); (0, eval)(read('institution/hands.js')); (0, eval)(read('institution/bench.js'));
 // the rhythm lessons of the EKG course are put together from the heart simulator's own rhythm library and ekg/*.txt (ekg.mjs)
@@ -135,11 +162,10 @@ for (const [id, D] of Object.entries(files)) { const S = shelf[id], where = `ski
     if (s.k === 'match') s.pairs.forEach((p, i) => { if (!p[2] || s.pairs.some((_, j) => j !== i && !p[3]?.[j + 1] && !p[3]?.[0]) || Object.keys(p[3]).some(n => +n > s.pairs.length || +n === i + 1)) throw Error(`${where}"${p[1]}" in "${s.q}" needs a reason (+) and one for every wrong place (- or -3)`); });
     if (s.k === 'order') { s.no ||= []; s.no[0] ??= 0; s.items.forEach((t, i) => { if (!s.yes?.[i] || i && !s.no[i]) throw Error(`${where}"${t}" in "${s.q}" needs a reason (+) and why it cannot come earlier (-)`); }); } }
   if (asks < 4) console.log(`${where}only ${asks} questions`); S.asks = asks; }
-const hash = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = h * 33 ^ t.charCodeAt(i); return (h >>> 0).toString(36); };
 for (const id in files) { files[id] = JSON.stringify(files[id]); shelf[id].v = hash(files[id]); }
 const list = `// Made by tools/institution/build.mjs from tools/institution/skills/*.txt. Do not edit by hand.\n// The skill lessons and the EKG course, played by case.html?case=<name>. on: the simulator and case behind the lesson; v: its version.\nObject.assign(window.SCHOOL_CASES ||= {}, ${JSON.stringify(shelf).replace(/\},"/g, '},\n"')});\n`;
 (0, eval)(list);
-const lessons = Object.entries(files).map(([id, x]) => [`institution/skills/${id}.json`, x]);
+const lessons = Object.entries(files).map(([id, x]) => [`institution/skills/${id}.json`, x]), folks = Object.entries(people).map(([sim, x]) => [`institution/patients/${sim}.json`, x]);
 
 // the ready-made modules in depth (library/<simulator>.txt): every case of every simulator belongs to exactly one of them
 const library = {};
@@ -157,11 +183,11 @@ for (const f of fs.readdirSync(at('tools/institution/library')).filter(f => f.en
 const lib = `// Made by tools/institution/build.mjs from tools/institution/library/*.txt. Do not edit by hand.\n// {system: [[topic, [[name, goal, steps, level], ...]], ...]}, level 1 Foundations, 2 Core, 3 Advanced; steps as in suggest.js.\nwindow.LIBRARY=${JSON.stringify(library).replace(/\],\[\["/g, '],\n[["').replace(/\],"/g, '],\n"')};\n`;
 fs.rmSync(tmp, { recursive: true });
 if (process.argv[2] === '--check') {
-  let bad = 0; for (const [f, text] of [['institution/scenes.js', out], ['institution/know.js', know], ['welcome/library.js', lib], ['institution/skills.js', list], ...lessons]) if (!fs.existsSync(at(f)) || read(f) !== text) { console.log(`${f} is out of date: node tools/institution/build.mjs`); bad = 1; }
+  let bad = 0; for (const [f, text] of [['institution/scenes.js', out], ['institution/know.js', know], ['welcome/library.js', lib], ['institution/skills.js', list], ...lessons, ...folks]) if (!fs.existsSync(at(f)) || read(f) !== text) { console.log(`${f} is out of date: node tools/institution/build.mjs`); bad = 1; }
   const cut = read('whole/cutaway.js'), st = read('institution/stage.js');
   for (const f of ['cutlib.js', 'cutlib2.js']) { const v = cut.match(new RegExp(`\\./${f}\\?v=(\\w+)`))[1]; if (!st.includes(`../whole/${f}?v=${v}`)) { console.log(`institution/stage.js must import whole/${f}?v=${v}, the copy that whole/cutaway.js uses`); bad = 1; } }
   if (!bad) console.log('scenes.js, know.js and library.js are up to date');
   process.exit(bad);
 }
-fs.writeFileSync(at('institution/scenes.js'), out); fs.writeFileSync(at('institution/know.js'), know); fs.writeFileSync(at('welcome/library.js'), lib); fs.writeFileSync(at('institution/skills.js'), list); fs.rmSync(at('institution/skills'), { recursive: true, force: true }); fs.mkdirSync(at('institution/skills')); for (const [f, x] of lessons) fs.writeFileSync(at(f), x);
+fs.writeFileSync(at('institution/scenes.js'), out); fs.writeFileSync(at('institution/know.js'), know); fs.writeFileSync(at('welcome/library.js'), lib); fs.writeFileSync(at('institution/skills.js'), list); fs.rmSync(at('institution/skills'), { recursive: true, force: true }); fs.mkdirSync(at('institution/skills')); fs.mkdirSync(at('institution/patients'), { recursive: true }); for (const [f, x] of [...lessons, ...folks]) fs.writeFileSync(at(f), x);
 console.log(`${cells.length} close-ups with ${cells.reduce((a, s) => a + s.steps.length, 0)} steps, ${Object.keys(cuts).length} cutaways with ${Object.values(cuts).reduce((a, s) => a + s.steps.length, 0)} steps, ${Math.round(out.length / 1024)} KB; ${Object.values(library).flat().reduce((a, t) => a + t[1].length, 0)} modules`);

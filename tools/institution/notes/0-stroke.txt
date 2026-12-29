@@ -1,0 +1,204 @@
+// Explanations for the treatments of a stroke. How this file works: README.md in this folder. "on:" is tested on the name of the case and its group in brain-sim/ddxdata.js.
+
+# Opening the artery
+=== /^IV thrombolysis|thrombolysis if the deficit|\b(alteplase|tenecteplase)\b/i | on: /\b(lvo-|aca-terr|post-circ|lacune|wallen|cere-inf|embolic|young-stroke|acha-terr|mca-branch|oph-terr|minor-stroke|stroke-mimic|vessel|stroke|M1|MCA|basilar|carotid)/i | not: /\b(lung|pulmonary|leg|limb|dvt|frostbite|chest drain)\b/i | name: the clot-dissolving drug in a stroke
+why: A clot is held together by threads of a protein called fibrin. The body has its own scissors for these threads, an enzyme called plasmin, but it swims in the blood in a sleeping form. Tenecteplase and alteplase wake it up, mostly right on the surface of the clot. Plasmin cuts the threads, the clot falls apart, and blood reaches brain cells that had gone silent but were not dead yet. The drug cannot tell a harmful clot from one that seals a wound. That is why every question before the drug is about bleeding.
+how: Set the clock. Ask when someone last saw or heard the patient well, not when the problem was found.
+how: Check the sugar with a finger stick. A low sugar can look exactly like a stroke, and sugar cures it within minutes.
+how: CT of the head without contrast. The only question it has to answer now: is there blood? A fresh stroke is often invisible on it, and that is fine.
+how: Go through the reasons not to give it: blood on the CT, a head injury or brain surgery in the past two weeks, an infected heart valve, a torn aorta, a blood thinner still at work, very few platelets.
+how: Bring the blood pressure under 185/110, place two lines, and weigh the patient. The dose goes by weight.
+how: Tenecteplase is one push over a few seconds. Alteplase is a push of one tenth of the dose, then a drip over one hour.
+how: Check strength, speech, pupils and blood pressure every 15 minutes for 2 hours, every 30 minutes for the next 6 hours, then every hour until 24 hours have passed.
+pt: sbp >= 185 || dbp >= 110 => <b>Blood pressure {bp}: too high to start.</b> It first has to come under 185/110, with labetalol or nicardipine into a vein, and it has to stay there.
+pt: sbp < 185 && dbp < 110 => <b>Blood pressure {bp}: low enough.</b> The limit is 185/110, so nothing has to be lowered first. After the drug it must stay at or under 180/105 for 24 hours.
+pt: glu >= 70 && glu < 180 => <b>Blood sugar {glu} mg/dL:</b> a low sugar is not the cause of these signs.
+pt: glu >= 180 => <b>Blood sugar {glu} mg/dL:</b> it does not forbid the drug, but strokes with a high sugar bleed more often. Bring it down to 140 to 180 with insulin, and check it every hour.
+pt: is(/stopped (taking )?(her |his |the )?(blood thinner|apixaban|rivaroxaban|warfarin|dabigatran)|(apixaban|rivaroxaban|warfarin|blood thinner)[^.]{0,60}(weeks?|months?) ago/i) => <b>The blood thinner was stopped long ago.</b> None of it is left in the blood, so it does not stand in the way. It is also the reason for this stroke: without it, a clot could form in the heart.
+num: 4.5 hours | The time limit, counted from when the patient was last known well. | Later, more of the brain has died and its small vessels leak. The drug then saves less and causes more bleeding. When a special scan still shows brain to save, selected patients can be treated up to 9 hours. | stroke26 strokeed26
+num: 0.25 mg for each kg, at most 25 mg | The dose of tenecteplase, in one push. A patient of 154 lb (70 kg) gets 17.5 mg. Alteplase is 0.9 mg for each kg, at most 90 mg. | A heart attack needs about twice this dose of tenecteplase. Mixing up the two is a known and dangerous error: the brain bleeds more, and not one patient more gets better. | stroke26 strokeed26
+num: Under 185/110 before, at or under 180/105 after | The blood pressure limits for this drug. | Vessels in a stroke are damaged, and high pressure tears them. But the brain around the stroke lives on that same pressure, so do not push the upper number under 140: it does not help, and it can harm. | stroke26 strokekey26
+num: 10 of 100, then 5 of 100 | So many more patients recover without disability: about 10 of 100 when the drug runs within 3 hours, about 5 of 100 when it runs between 3 and 4.5 hours. | It is the same drug. Only the delay halves its effect. | emberson14
+num: 7 of 100 | had a serious bleed into the brain after alteplase, compared with 1 of 100 without it. About 2 of 100 more died of it in the first days. | Patient and family need both numbers. After 3 to 6 months more is won than lost, at every age. | emberson14
+num: 1.9 million | nerve cells die in every minute in which a large brain artery stays closed. | This is why only the sugar has to be known before the drug. All other tests are drawn, but nobody waits for them unless a bleeding problem is likely. | saver06
+err: Starting the clock when the patient was found | Someone who wakes up with a stroke may have had it for hours. Given too late, the drug can hardly help and still causes bleeding. | Ask: "Who last saw or heard this patient well, and when?" Write the time down. If nobody knows, an MRI can show whether the stroke is still fresh.
+err: Forgetting to ask about blood thinners | With apixaban, rivaroxaban, edoxaban or dabigatran at work, or warfarin with an INR above 1.7, the brain cannot seal even a small leak. | Ask patient, family and pharmacy which one it is and when the last tablet was taken. Tell the stroke team the hour. A clot in a large artery can still be pulled out.
+err: Giving aspirin or heparin at the same time | Then clots are dissolved and new ones cannot form, in a brain with damaged vessels. That is how the large bleeds happen. | Wait 24 hours, repeat the CT, and start aspirin only when it shows no blood.
+err: Turning away after the drug is in | A bleed announces itself: new headache, vomiting, a jump in blood pressure, a patient who gets sleepier. Every minute it goes unseen, it grows. | Stay with the schedule of checks. At the first sign stop the drip, send blood for clotting tests, and go to the CT.
+err: Not looking into the mouth | In about 8 of 100 patients the lips or the tongue swell, usually within 2 hours, and in 1 of 100 so badly that the airway closes [angio15]. Patients on a blood pressure drug such as lisinopril are at the highest risk. | Look at lips and tongue at every check for the first 2 hours. When they swell, stop the drip and call the person who can place a breathing tube.
+ask: Another patient with the same stroke takes apixaban, and nobody knows when the last tablet was. The CT shows no blood, and the main artery is closed. What now?
++ Call the stroke team, send a drug level, and get ready to pull the clot out || How safe the drug is with apixaban at work is not known, so the hour of the last tablet and the level decide about it. Pulling the clot out needs no clot-dissolving drug, and preparing it costs no time.
+- Give tenecteplase at once, because every minute counts || Speed matters, but with apixaban possibly at work the brain could not seal a leak. One question to the pharmacy and one blood test come first, while another way to open the artery is prepared.
+- Wait 48 hours for the apixaban to leave, then give tenecteplase || After 48 hours the drug would be safe from the apixaban, but the brain behind the clot died on the first day. Nothing would be left to save.
+- Give aspirin now and repeat the CT in the morning || Aspirin keeps new clots from forming. It does not open an artery that is already closed, and the brain behind it dies within hours.
+
+=== /^Thrombectomy/i | on: /\b(lvo-|post-circ|embolic|young-stroke|stroke-mimic|angioedema|stroke|M1|M2|basilar|carotid)/i | not: /\b(lung|pulmonary|leg|dvt)\b/i | name: pulling the clot out of a brain artery
+why: A drug works on a clot from its surface. A large clot in a large artery has little surface for its size, so the drug often needs too long, and the brain does not have that time. So the clot is pulled out by hand. A thin tube goes in through an artery at the groin or the wrist and up into the brain. There a fine wire net opens inside the clot and catches it, or a wider tube sucks it in, and both are drawn back out. The moment the artery is open, blood returns. Brain that was only starved recovers. Brain that has already died does not, and that is why every minute before this moment counts.
+how: Look for the large clot right after the plain CT, with a second CT with contrast dye. It takes minutes and shows which artery is closed.
+how: If the clot-dissolving drug is allowed, give it, and bring the patient to the angiography room at the same time. Nobody waits to see whether the drug works.
+how: Judge on the scan how much brain is already dead. In the first 6 hours almost everyone with a large clot is treated. After that the scan must show that there is still brain to save.
+how: Keep the blood pressure up until the artery is open. The brain around the clot lives on blood that takes a detour, and the detour needs pressure.
+how: When the artery is open, write down the time and agree on the pressure for the next 24 hours: at or under 180/105, and not pushed under 140.
+how: Check strength, speech and pupils, the puncture site and the pulse beyond it every 15 minutes at first.
+how: Repeat the CT after 24 hours, or at once when the patient gets worse. Only then are aspirin or a blood thinner started.
+pt: nih >= 6 => <b>Stroke score {nih}:</b> a score of 6 or more together with a closed large artery is the group in which pulling the clot out clearly helps. The weakness is severe, so there is much to win.
+pt: nih < 6 => <b>Stroke score {nih}:</b> the signs are mild. The team weighs the risk of the procedure against the chance that the signs get worse later, because the artery is still closed.
+pt: sbp < 185 && dbp < 110 => <b>Blood pressure {bp}:</b> do not lower it before the artery is open.
+pt: sbp >= 185 || dbp >= 110 => <b>Blood pressure {bp}:</b> bring it just under 185/110, not to normal. The brain around the clot needs it.
+pt: is(/16 hours|12 hours|8 hours ago|went to bed/i) => <b>Many hours have passed.</b> That does not decide by itself. The scan has shown that brain can still be saved, and that is what counts between 6 and 24 hours.
+num: 2 to 3 patients | must be treated for one of them to end up with less disability. | Very few treatments in medicine work this well. In people over 80 the effect was at least as strong, so age alone is no reason to say no. | hermes16
+num: 6 hours, and with a good scan 24 hours | The time from when the patient was last known well to the start. | Late does not always mean too late. Between 6 and 24 hours, with brain left to save on the scan, 49 of 100 patients could live on their own afterward, compared with 13 of 100 without the procedure. | stroke26 dawn18
+num: 1 hour | of delay until the artery is open means that about 5 fewer of every 100 patients will live on their own. | The procedure is the same at noon and at one. Only the brain behind the clot is not. | saver16
+num: 46 of 100, instead of 23 | Patients with a closed basilar artery, the vessel of the brainstem, who recovered well enough to walk without help. | Without treatment this stroke is often deadly. The procedure doubles the chance, up to 24 hours after the start. | attention22 stroke26
+num: 140 to 180 | The upper blood pressure number in the first days after the artery is open. | Under 140 more patients ended up disabled in the trials. The opened area still needs a strong flow. Over 180 the damaged vessels can bleed. | stroke26 strokekey26
+err: Waiting to see whether the clot-dissolving drug works | In a large artery it often does not open the clot in time, and 1.9 million nerve cells die every minute [saver06]. | Do both at once: the drug in the CT room, then straight to the angiography room. If the drug has opened the artery by then, the first picture shows it, and nothing is lost.
+err: Letting the blood pressure fall during the anesthesia | Drugs for anesthesia lower the pressure. The detours around the clot collapse, and the dead area grows while everybody is busy with the clot. | Agree on the numbers with the anesthesia team before the start, and have a drug that raises the pressure ready in the syringe.
+err: Pulling clots out of small branches as well | It seems logical, but in a large trial patients with clots in smaller branches did not do better, bled more often (5 of 100 instead of 2) and died more often [mevo25]. | Leave small branches to the clot-dissolving drug, and use the procedure for the large arteries.
+err: Forgetting the puncture site | An artery was opened with a thick tube, often after a clot-dissolving drug. A bleed at the groin can run back behind the belly, where nobody sees it. | Keep the leg straight, press and look around the site, and feel the pulse of the foot at every check. Back pain with a falling pressure and a fast pulse is such a bleed until a scan shows otherwise.
+ask: The clot-dissolving drug went in 10 minutes ago. The patient's hand moves a little better, and the angiography room calls: they are ready. What do you do?
++ Bring the patient to the angiography room now || A small improvement does not mean that the artery is open. The first picture there answers the question. If the clot is gone, the tube comes out again, and only a few minutes were spent.
+- Wait one hour to see whether the hand gets better still || In that hour more than 100 million nerve cells would die if the artery is still closed. A better hand can also come from detours that will not last.
+- Repeat the CT with contrast dye first, to see whether the clot is gone || The angiography room shows the same thing in more detail, and the clot can be pulled out in the same minute. A second CT only costs time.
+- Cancel the procedure, because the drug is working || A large clot often gets smaller at the surface and stays in place. If the artery closes again, the damage goes on while nobody is ready.
+
+=== /Lower BP to under 185/i | on: /\b(lvo-|post-circ|lacune|stroke|basilar|M1)/i | name: lowering the pressure before the clot-dissolving drug
+why: In the first hours of a stroke the body raises the blood pressure by itself, to push blood through small detours to the starved area. So in most strokes a high pressure is left alone. This patient is different, because the clot-dissolving drug is about to go in. The vessels in the damaged area are fragile, the drug keeps them from sealing, and a high pressure would turn a small leak into a large bleed. So the pressure is lowered just enough to make the drug safe, and not a bit more.
+how: Measure on both arms and use the higher value. Repeat after a few minutes; pain, a full bladder and fear raise the pressure too.
+how: Give a drug into a vein that works within minutes and can be stopped again: labetalol 10 to 20 mg over 1 to 2 minutes, or a drip of nicardipine or clevidipine that is turned up step by step.
+how: Measure again every 5 minutes. As soon as it is under 185/110, give the clot-dissolving drug.
+how: Afterward keep it at or under 180/105 for 24 hours, and measure on schedule.
+pt: sbp >= 185 || dbp >= 110 => <b>Blood pressure {bp}:</b> over the limit. It has to fall a little, to 185/110 or just under. A fall to 140 would take blood away from the starved area.
+pt: hr < 60 => <b>Pulse {hr}:</b> labetalol slows the heart further. A drip of nicardipine or clevidipine fits better here.
+pt: hr >= 60 && is(/asthma|COPD/i) => <b>Narrow airways in the history:</b> labetalol can tighten them. A drip of nicardipine or clevidipine fits better.
+num: 185/110 | The highest pressure at which the drug may be started. | The trials that proved the drug used this limit. Patients above it were not treated, so nobody can promise that it is safe there. | stroke26
+num: 180/105 | The highest pressure in the 24 hours after the drug. | The drug itself is gone within hours, but the clotting system needs about a day to recover. | stroke26
+num: 220/120 | The level at which the pressure is lowered in a stroke that is NOT treated with the drug. | Below this level a high pressure is usually left alone in the first two days, because it helps to feed the brain around the stroke. | stroke26
+err: Lowering the pressure to normal | At 120 or 130 the small detours run dry, and brain that was only starved dies. | Aim for just under 185/110, and stop when you are there.
+err: Giving a tablet or a drop under the tongue | Nobody can say how far the pressure will fall and when, and it cannot be taken back. | Use drugs into a vein that work within minutes and wear off within minutes.
+err: Treating the pressure first and mixing the drug later | Every step that waits for another costs minutes. | Do both at the same time: one person treats the pressure, another prepares the dose.
+ask: After two doses of labetalol the pressure is 178/98. A colleague wants to bring it down to 140 before the clot-dissolving drug. What is best?
++ Give the clot-dissolving drug now and keep the pressure where it is || Under 185/110 the drug is allowed. More lowering would only cost time, and it would take blood away from the area that everybody is trying to save.
+- Give a third dose and wait for 140, because lower is safer || For the arteries of the heart that may be true over years. In a stroke in its first hours the brain around the clot depends on the pressure, and it would lose cells while you wait.
+- Let the pressure rise again to 200, because it feeds the brain || It does feed the brain, but with the clot-dissolving drug in the blood it can also tear fragile vessels. Over 185/110 the risk of a bleed is too high.
+- Leave the drug out, because the pressure was too high at first || A high pressure is a reason to treat it and not a reason to give up. As soon as it stays under the limit, the drug can be given.
+
+=== /swallow(ing)? (screen|test|check)/i | name: the swallow test
+why: Swallowing looks simple, but it needs dozens of muscles that work in the right order within a second. In that second the airway closes. A stroke or a drowsy brain disturbs the order. Then water, food or saliva run into the windpipe, and they carry the bacteria of the mouth into the lungs. The dangerous part: many patients do not even cough when this happens, because the feeling in the throat is damaged too. So nobody can be sure by asking or by watching from the door. A short test decides who may drink.
+how: Nothing by mouth until the test is done: no water, no tablets, no ice.
+how: Check first whether the patient can take part: awake, able to sit up, able to cough on request. If not, stop here and test again later.
+how: Sit the patient upright. Give a teaspoon of water, wait, and watch the throat move. Then a second and a third.
+how: If that goes well, let the patient drink 3 ounces (90 mL) from a cup without stopping.
+how: Coughing, choking, a wet or gurgling voice, or stopping halfway means: failed. Nothing by mouth, and a swallowing specialist sees the patient.
+how: If it goes well, start with food the patient can handle, sitting upright, and stay for the first meal.
+how: Clean the mouth at least twice a day, in everybody. What is not in the mouth cannot run into the lungs.
+pt: gcs <= 12 => <b>Coma score {gcs}:</b> too drowsy to be tested. Nothing by mouth, and test again when the patient stays awake for at least 15 minutes.
+pt: is(/hoarse|slurred|chok|voice/i) => <b>The voice or the speech has changed.</b> The same nerves move the throat. Expect trouble with swallowing, and do not try it with a glass of water "just to see".
+pt: is(/face (droop|sag|hung|is weak)|(left|right) face|face, arm/i) => <b>One side of the face is weak.</b> Food collects in that cheek without being noticed. Look into the cheek after every meal.
+num: 42 of 100 | stroke patients cannot swallow safely in the first days. | It is not a rare problem of the very sick. Nearly every second patient has it, and many look fine. | swallow22
+num: 4 times | the risk of pneumonia, and 4 times the risk of dying, when swallowing is disturbed. | Pneumonia is the most frequent infection after a stroke. It is a main reason why people die in the first weeks although the stroke itself was survivable. | swallow22
+num: 2.4 instead of 5.4 of 100 | patients got pneumonia in hospitals that test everyone with a fixed test, compared with hospitals that do not. | The test takes five minutes and costs a glass of water. | swallow05
+num: 3 ounces (90 mL) | The amount of water that is drunk without stopping at the end of the test. | Whoever manages it can eat: the test misses only about 4 of 100 people whose water goes the wrong way. But half of those who fail swallow safely after all. So a failed test means that the specialist takes a closer look, and not that eating is over for good. | water08
+err: Giving the tablets with "just a sip of water" | The first aspirin is the most common thing that is given before the test. A sip is enough to reach the lungs. | Give aspirin into the rectum or through a feeding tube until the test is passed.
+err: Trusting the gag reflex | It belongs to a different movement than swallowing. Of the stroke patients with a normal gag reflex, 3 of 10 still could not swallow safely [gag05]. | Use the water test, whatever the gag reflex shows.
+err: Believing that no cough means no problem | When the throat has lost its feeling, food slides into the windpipe silently. | Watch for the quiet signs: a wet voice after drinking, a rising temperature, faster breathing. If there is any doubt, ask for a test with a small camera or with X-rays.
+err: Testing once and never again | A stroke can get worse on the second day, and a patient who is awake in the morning can be drowsy in the evening. | Test again after every change, and stop food when the patient gets sleepy.
+ask: A patient with a stroke passed the water test this morning. This evening the patient is drowsier, and the dinner tray arrives. What do you do?
++ Hold the food, find out why the patient is drowsier, and test again later || Swallowing needs a brain that is awake. The test of this morning was true for this morning. And the drowsiness itself is a warning sign that has to be looked at first.
+- Feed the patient slowly with small spoons || Small spoons do not help when the airway no longer closes in time. In a drowsy patient even saliva can run into the lungs.
+- Serve the dinner, because the test was passed || The test describes one moment. A stroke is not finished on the first day, and with less alertness swallowing gets unsafe.
+- Lay the patient flat and give water first || Lying flat lets water run straight back into the throat. It is the worst position for someone whose swallowing is in doubt.
+
+=== /^Aspirin$/i | on: /\b(lvo-|aca-terr|post-circ|lacune|wallen|cere-inf|embolic|young-stroke|acha-terr|mca-branch|oph-terr|minor-stroke|stenosis|angioedema|b7-mca|stroke|TIA)/i | name: aspirin after a stroke
+why: Clots in arteries begin with platelets, tiny cell pieces in the blood that stick together wherever a wall is damaged. To call others to help, a platelet makes a signal called thromboxane. Aspirin blocks the enzyme that makes it, and it blocks it for good: a platelet has no way to build a new one, so it stays quiet for the rest of its life of 7 to 10 days. Aspirin does not open the artery that is closed now. It keeps the next clot from forming, and the danger of a next one is highest in the first days.
+how: CT first. If there is blood in the brain, no aspirin.
+how: If the clot-dissolving drug was given, wait 24 hours, repeat the CT, and give aspirin only when it shows no blood.
+how: The first dose is 160 to 325 mg, within 24 to 48 hours after the start. Into the rectum or through a tube if the swallow test has not been passed.
+how: From then on one low dose a day, usually 81 mg.
+how: After a small stroke or a warning stroke, add clopidogrel for 21 days, then go on with one drug alone.
+how: Find the source in the meantime. If the clot came from the heart, aspirin is later replaced by a blood thinner.
+pt: nih <= 3 => <b>Stroke score {nih}:</b> a small stroke or a warning stroke. Here two drugs, aspirin and clopidogrel, work better than one for the first 21 days.
+pt: nih >= 6 => <b>Stroke score {nih}:</b> a larger stroke. Aspirin alone. Two drugs together would raise the risk that the damaged area bleeds.
+pt: is(/atrial fibrillation/i) => <b>Atrial fibrillation:</b> aspirin protects badly against clots from the heart. It only bridges the first days. Then a blood thinner such as apixaban takes its place.
+num: 160 to 325 mg, then 81 mg a day | The first dose and the dose for later. | The first dose has to reach all platelets at once. Later the body makes about a tenth of its platelets new each day, and a small daily dose is enough for them. | stroke26 cast00
+num: 9 of 1,000 | patients fewer had another stroke or died in the hospital when aspirin was started in the first two days. | That sounds small. But it is safe, it costs a few cents, and nearly every patient with a stroke can take it. | cast00
+num: 21 days | The time for aspirin and clopidogrel together after a small stroke. New strokes fell from 11.7 to 8.2 of 100 patients. | Most of the benefit comes in the first three weeks. After that the two drugs together mainly cause bleeding. | chance13 point18
+num: 24 hours | The wait after the clot-dissolving drug. | In this time the blood cannot seal a leak well. Aspirin on top would make a small leak a large bleed. | stroke26
+err: Giving aspirin before the CT | In about one of eight strokes the cause is a bleed, and it looks the same from the outside. | CT first, always. Aspirin can wait for it, because it works against the next stroke, not against this one.
+err: Letting a patient swallow it who has not passed the swallow test | The tablet or the water can end up in the lungs. | Give it into the rectum (300 mg) or through a feeding tube.
+err: Staying with aspirin in atrial fibrillation | The clot forms in the still blood of the heart, and there platelets play a small part. The next stroke is only a matter of time. | Plan the change to a blood thinner on day 1. In a large trial it was as safe within the first 4 days as later [optimas24].
+err: Going on with two drugs for months | After three weeks the benefit fades, while bleeding from the stomach and into the brain goes on. | Write the stop date of the second drug into the chart and into the discharge letter.
+ask: A patient had tenecteplase for a stroke 6 hours ago and feels much better. The chart says "aspirin daily". What is right?
++ Hold the aspirin until the CT at 24 hours shows no blood || The clot-dissolving drug still weakens the clotting. Aspirin on top would take away the second way to seal a leak. After 24 hours and a clean CT the benefit is larger than the risk.
+- Give it now, because the first dose works best early || Early is right after a stroke without the clot-dissolving drug. With it, bleeding into the brain becomes more likely in the first 24 hours.
+- Give half of the dose as a compromise || Half a tablet already blocks nearly all platelets. The risk of bleeding would be almost the same as with the full dose.
+- Leave aspirin out for good, because the clot is dissolved || The clot is gone, but the reason for it is not. Without a drug against clots the next stroke would come more easily.
+
+=== /Aspirin first, then back to an anticoagulant/i | on: /\b(embolic|lvo-|stroke)/i | name: the way back to a blood thinner after a stroke
+why: This clot came from the heart. In atrial fibrillation the upper chambers only tremble, blood stands still in a small pocket called the atrial appendage, and there it clots. Aspirin hardly prevents this kind of clot; a blood thinner prevents about two of three. But a fresh stroke is dead, soft tissue with leaky vessels, and a blood thinner can make it bleed. So the question is not whether, but when. Aspirin covers the days in between.
+how: Aspirin from the first or second day, once the CT shows no blood.
+how: Look at the size of the stroke on the scan. The larger the dead area, the longer you wait: a day or two for a small one, about a week for a large one.
+how: Repeat the CT before the first dose of the blood thinner if the stroke is large, or if the patient has a headache or is sleepier.
+how: Start apixaban, rivaroxaban, dabigatran or edoxaban at the full dose, and stop aspirin on the same day.
+how: Check the kidneys, the weight and the age for the right dose, and explain to patient and family why no tablet may be missed.
+pt: nih <= 7 => <b>Stroke score {nih}:</b> a small to medium stroke. The blood thinner can start within the first 4 days if the CT shows no blood.
+pt: nih > 15 => <b>Stroke score {nih}:</b> a large stroke. The dead area bleeds easily. Most teams wait 6 to 7 days and repeat the CT first.
+pt: is(/warfarin|apixaban/i) => <b>A blood thinner was already prescribed.</b> Find out why it failed: stopped, doses missed, dose too low, or taken correctly and still a stroke. The plan depends on the answer.
+num: 4 days | An early start, within 4 days, was as safe as a start after 7 to 14 days. Bleeds into the brain: 0.6 and 0.7 of 100 patients. | For decades everybody waited one to two weeks out of fear. In that time some patients had their second stroke. | optimas24
+num: 3.3 of 100 | patients had another stroke, a bleed into the brain or a clot elsewhere within 90 days, in both groups. | So waiting longer brings no advantage in most patients. | optimas24
+err: Going home on aspirin only | It is the most frequent gap in care after such a stroke. Aspirin cannot prevent the clot in the heart. | Write the date on which the blood thinner starts into the chart, and name the person who checks it.
+err: Taking aspirin and the blood thinner together for good | More bleeding and hardly any gain, unless there is a fresh stent. | Stop aspirin when the blood thinner starts.
+err: Starting with a heparin drip as a bridge | In the first days it causes more bleeds into the brain than it prevents strokes. | The tablets work within 2 to 3 hours. No bridge is needed.
+
+=== /statin/i | on: /\b(lvo-|aca-terr|post-circ|lacune|wallen|cere-inf|embolic|acha-terr|mca-branch|oph-terr|minor-stroke|stenosis|angioedema|stroke|TIA)/i | name: the statin after a stroke
+why: Plaque in an artery is a soft core of cholesterol under a thin cap. When the cap tears, blood touches the core and clots within minutes. A statin blocks an enzyme in the liver that makes cholesterol. The liver then takes more cholesterol out of the blood, the soft core shrinks over months, and the cap gets thicker and tears less easily. It does nothing for the stroke of today. It works against the next one, and against the heart attack that kills many people after a stroke.
+how: Draw the cholesterol on the first morning. The LDL value is the one that counts.
+how: Start atorvastatin 40 to 80 mg or rosuvastatin 20 to 40 mg in the hospital. Patients who go home without it often never start.
+how: Go on with a statin the patient already takes. Do not stop it on admission.
+how: Check LDL again after 4 to 12 weeks. If it is still 70 or more, add ezetimibe 10 mg.
+how: Ask at every visit about muscle pain and dark urine, and look up drugs that raise the statin level, such as clarithromycin.
+pt: is(/high cholesterol|carotid|narrowed|plaque|heart attack|stent/i) => <b>Plaque or high cholesterol is known.</b> This patient gains the most: the goal is an LDL under 70.
+pt: is(/atrial fibrillation/i) => <b>The clot came from the heart, not from plaque.</b> The blood thinner is the drug that matters most here. A statin still helps the many patients who also have hardened arteries.
+pt: age >= 75 => <b>Age {age}:</b> a moderate dose is often chosen to start with, because muscle complaints and interactions are more frequent.
+num: Under 70 mg/dL | The goal for LDL cholesterol when plaque caused the stroke. | With this goal 8.5 of 100 patients had another stroke, a heart attack or a similar event. With a goal of 90 to 110 it was 10.9 of 100. | tst20
+num: 11.2 instead of 13.1 of 100 | patients had another stroke within 5 years with atorvastatin 80 mg, compared with a dummy tablet. | The gain is small in a week and large over a life. That is why taking it every day matters more than the exact drug. | sparcl06
+num: 55 instead of 33 | strokes caused by a bleed in the same trial, among more than 2,300 patients in each group. | A slightly higher risk of bleeding is the price. It is small beside the strokes and heart attacks that are prevented, but after a bleed in the brain the drug is weighed again. | sparcl06
+err: Stopping the statin because the patient cannot swallow | Stopping it suddenly in the first days makes the outcome worse. | Give it through the feeding tube until swallowing works again.
+err: Judging the statin by how the patient feels | Nobody feels a lower cholesterol. Many stop after a few weeks. | Explain it in one sentence: "This tablet keeps the soft spots in your arteries from tearing." And show the falling LDL value.
+err: Calling every muscle ache a statin problem | Then a drug that protects is lost. In blinded trials most of the aches also came with the dummy tablet. | Check the muscle enzyme CK. If it is normal, pause for two weeks and try again with a lower dose or another statin.
+
+=== /clot prevention|leg sleeves|compression sleeves/i | sim: brain-sim | name: preventing clots in legs that do not move
+why: Blood in the leg veins is not pushed by the heart but squeezed upward by the calf muscles. In a weak leg nothing squeezes. The blood stands still, and standing blood clots. A piece can break off, travel through the heart and block an artery in the lung. Sleeves around the legs fill with air every minute and do the work of the missing muscle. They need no drug, and that matters here, because in the first days a blood thinner could make the brain bleed.
+how: Put the sleeves on both legs on the first day, also on the healthy one, because the whole patient is lying still.
+how: Before that, look at the skin and feel the pulses of the feet. No sleeves on open wounds or on a leg with very poor blood flow, and not on a leg that already has a clot.
+how: Let them run day and night, at least 18 hours a day. They only work when they are on and plugged in.
+how: Take them off three times a day, look at the skin at heels and shins, and dry the legs.
+how: Get the patient sitting and standing as soon as it is safe. From about 24 hours on, short and often is better than long.
+how: Ask every day whether a low dose of heparin under the skin may be started now.
+pt: is(/lvo-|leg do not move|leg does not move|limbs are weak|coma/i) => <b>One leg or both hardly move.</b> That is the main risk. The weak leg is the one to look at every day: swelling, warmth, a difference in size.
+pt: is(/cancer|pregnan|birth control|gave birth|clot in a leg/i) => <b>There is a second reason for clots in the history.</b> The threshold for an ultrasound of the leg veins is low.
+num: 8.5 instead of 12.1 of 100 | patients had a clot in a large leg vein with sleeves, compared with none. | About one clot is prevented in every 28 patients, without any bleeding. | clots13
+num: 3 instead of 1 of 100 | patients had sore or broken skin under the sleeves. | The sleeves are not harmless. The skin has to be looked at, above all in people who cannot feel or cannot tell. | clots13
+num: 24 hours | before a patient is brought out of bed for long sessions. | Starting earlier and with high intensity made the outcome worse in a trial of more than 2,000 patients. | avert15
+err: Using white elastic stockings instead | In stroke patients they do not prevent clots, and they damage the skin. | Use the sleeves that fill with air.
+err: Sleeves that hang at the end of the bed | They are taken off for washing or for a CT and never put back on. On rounds they are "ordered". | Look at the legs, not at the order. Check at the start of every shift that the pump is running.
+err: Putting sleeves on a leg that is already swollen and warm | If there is a clot in it, the squeezing could push it loose. | Ultrasound first.
+ask: On day 3 the weak leg of a stroke patient is thicker and warmer than the other one. The sleeves are running. What comes first?
++ Take the sleeve off this leg and get an ultrasound today || A swollen, warm leg after days in bed may hold a clot. Squeezing it is risky, and the ultrasound answers the question within minutes, without radiation.
+- Leave the sleeve on and measure the leg again tomorrow || If there is a clot, every hour of squeezing and waiting raises the chance that a piece travels to the lung.
+- Raise the leg and give a pain pill || That treats the look of the leg. A clot would stay unseen, and it can reach the lung without any further warning.
+- Start full doses of heparin at once without a scan || In a fresh stroke full doses can cause a bleed into the brain. Such a risk is taken only for a clot that has been seen.
+
+=== /Treat the glucose|glucose \(140/i | on: /\b(lvo-|post-circ|lacune|stenosis|stroke)/i | name: the blood sugar in a stroke
+why: Brain cells without blood still burn sugar, but without oxygen. The waste product is lactic acid, and the more sugar there is, the more acid builds up and the faster the cells die. High sugar also makes the vessels in the damaged area leak and bleed more easily. But the brain has no stores of its own. When the sugar falls too low, healthy cells starve as well. So the goal is a middle range, not a perfect value.
+how: Finger stick on arrival, before anything else. A low sugar can imitate a stroke.
+how: Over 180: insulin under the skin, by a fixed scale. A drip only when that is not enough.
+how: Then check every hour until two values in a row are in the range, later every 4 to 6 hours.
+how: Under 60: 25 g of dextrose into a vein at once, and check again after 15 minutes.
+how: Send an HbA1c. It shows the average of the last three months, and so whether this is diabetes or only stress.
+pt: glu > 180 => <b>Blood sugar {glu} mg/dL:</b> over the range. Bring it down with insulin, but slowly, by about 50 an hour.
+pt: glu <= 180 && glu > 140 => <b>Blood sugar {glu} mg/dL:</b> in the range. No insulin now, but keep measuring, because it often rises on the first day.
+num: 140 to 180 mg/dL | The range for the first days. | A lower goal of 80 to 130 was tested in a large trial: not one patient more did well, but 2.6 of 100 had a dangerously low sugar, compared with none. | shine19 stroke26
+num: 60 mg/dL | Below this sugar is given at once, also when the patient looks like a stroke. | If the signs disappear within minutes, it was not a stroke. | stroke26
+err: Chasing a normal value | Insulin works on for hours. A patient who does not eat and cannot speak will not tell anybody that the sugar is falling. | Accept values up to 180.
+err: Hanging a drip with dextrose as the maintenance fluid | It drives the sugar up and gives the swollen brain free water. | Use normal saline, unless the sugar is low.
+err: Blaming a high sugar on stress and forgetting it | Every third to fourth stroke patient has diabetes, and many learn it on this day. | Send the HbA1c, and plan the treatment before discharge.
