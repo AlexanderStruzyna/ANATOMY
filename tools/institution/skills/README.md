@@ -25,7 +25,7 @@ src: name | https://...                  under a question it goes to the page be
 ! Title | exercise | topic               hands on: an exercise of institution/hands.js
 
 @cut c:chest 0-3 | name                  pages from an insertion cutaway, one for each step; +1 watch: ... adds to step 1
-@cell heart/reentry 0-2 | name           pages from a close-up
+@cell heart/reentry 0-2 | name           pages from a close-up; "2" instead of "0-2" takes one step only
 @walk 0 1 7                              pages from the case itself, as in the guided lesson
 ```
 

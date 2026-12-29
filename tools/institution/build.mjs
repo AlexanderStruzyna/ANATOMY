@@ -39,7 +39,7 @@ for (const line of read('tools/institution/scene-map.txt').split('\n')) {
   if (cut) { const ref = `${PRE[cut[2]]}/${cut[3]}`, l = cut[4].trim().split(/\s+/), c = cells.find(x => x.ref === ref); if (!c || c.steps.length <= +cut[1]) throw Error(`scene-map.txt: steps ${ref}`); for (const k of l) if (!known.has(k)) throw Error(`scene-map.txt: no case or group ${k}`); short[ref] = { n: +cut[1], keys: l }; continue; }
   // "h/af?" is a scene that is still to be drawn: left out until it exists; "-" means no close-up; a later line replaces an earlier one
   const [who, what] = line.split(' : '), list = what.trim() === '-' ? [] : what.trim().split(/\s+/).map(r => { const later = r.endsWith('?'), [p, id] = r.replace('?', '').split('/'), ref = `${PRE[p]}/${id}`; if (!refs.has(ref)) { if (later && PRE[p]) return null; throw Error(`scene-map.txt: no scene ${r}`); } return ref; }).filter(Boolean);
-  for (const k of who.trim().split(/\s+/)) { if (!known.has(k)) throw Error(`scene-map.txt: no case or group ${k}`); map[k] = [...new Set(list)].slice(0, 3); }
+  for (const k of who.trim().split(/\s+/)) { if (!known.has(k)) throw Error(`scene-map.txt: no case or group ${k}`); map[k] = [...new Set(list)].slice(0, k.includes(":") ? 8 : 3); }
 }
 
 // the patient's own illness among its look-alikes (own-map.txt)
@@ -105,8 +105,9 @@ for (const [f, text] of texts) {
     if (t.startsWith('~ ')) { next({ k: 'match', q: head, topic: more[0], ...(more[1] ? { pics: pics(more[1]) } : {}), pairs: [] }); continue; }
     if (t.startsWith('> ')) { next({ k: 'order', q: head, topic: more[0], ...(more[1] ? { pics: pics(more[1]) } : {}), items: [] }); continue; }
     if (t.startsWith('! ')) { if (!window.HANDS[more[0]]) bad(`no exercise ${more[0]}`); next({ k: 'do', t: head, h: '', ex: more[0], topic: more[1] || 'Hands on' }); continue; }
-    if ((m = /^@(cut|cell) (\S+)(?: (\d+)-(\d+))?(?: \| (.+))?$/.exec(t))) { const c = m[1] === 'cut' ? cuts[m[2]] : cellOf.get(m[2]); if (!c) bad(`no scene ${m[2]}`); next({ k: m[1], ref: m[2], ...(m[3] ? { from: +m[3], to: +m[4] } : {}), ...(m[5] ? { name: m[5] } : {}) }); if (m[4] && +m[4] >= c.steps.length) bad('no such step'); continue; }
+    if ((m = /^@(cut|cell) (\S+)(?: (\d+)(?:-(\d+))?)?(?: \| (.+))?$/.exec(t))) { m[4] ??= m[3]; const c = m[1] === 'cut' ? cuts[m[2]] : cellOf.get(m[2]); if (!c) bad(`no scene ${m[2]}`); next({ k: m[1], ref: m[2], ...(m[3] ? { from: +m[3], to: +m[4] } : {}), ...(m[5] ? { name: m[5] } : {}) }); if (m[4] && +m[4] >= c.steps.length) bad('no such step'); continue; }
     if ((m = /^@walk ([\d ]+)$/.exec(t))) { next({ k: 'walk', list: m[1].trim().split(/\s+/).map(Number) }); continue; }
+    if (t[0] === '@') bad(`unknown line: ${t}`);
     if (!s) bad(`words before a page: ${t}`);
     if (/^(src|why|tip|warn|watch): /.test(t) && ['ask', 'match', 'order', 'do', 'walk'].includes(s.k)) { const p = D.steps.findLast(x => x.k === 'p') || bad('no page for this'); add1(p, t); continue; }   // a source or a note under a question belongs to the page before it
     if (s.k === 'ask') { const [text, why] = t.slice(2).split('||').map(x => x.trim()); if (!/^[+-] /.test(t) || !why || s.o.length > 3 || (t[0] === '+') !== !s.o.length) bad('an answer is "+ right || why", then three "- wrong || why"'); s.o.push([text, why]); continue; }

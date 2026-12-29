@@ -1,9 +1,9 @@
 import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=674';
 import * as LES from './lesion3d.js?v=674';
 import * as __C from './core.js?v=674'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=696';
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=700';
 import {RX, DX} from './explain.js?v=674';
-import {SCEN, GROUPS} from './scen.js?v=676';
+import {SCEN, GROUPS} from './scen.js?v=699';
 import {PT} from './patients.js?v=676';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
@@ -12,14 +12,14 @@ window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ?
 import * as EX from './extras.js?v=674';
 import * as DV2 from './devices2.js?v=674';
 import {addOutline, outlineFrame} from './devoutline.js?v=674';
-import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=674';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=703';
 import * as FLOW from './flow.js?v=674';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=674';
 import {IMG} from './images.js?v=674';
 import {STUDY} from './study.js?v=676';
-import * as L3 from './leads3d.js?v=696';
+import * as L3 from './leads3d.js?v=700';
 import {PEARL, together} from './pearls.js?v=676';
-import {LEADDIR, leadOf} from './rhythm.js?v=696';
+import {LEADDIR, leadOf} from './rhythm.js?v=700';
 import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=676';
 import * as CL from './clot.js?v=674';
 import * as HS from './sounds.js?v=674';
@@ -103,7 +103,7 @@ import('./core.js?v=674').then(m => m.on('error', showErr));
   $('#load').remove();
   mon = new Monitor($('#mon'), eng);
   buildLive12(); buildViews(); buildTools(); buildBig(); buildCases(); buildRhythms(); buildExplore(); buildMeds(); buildDevices(); buildChallenge(); buildAbout();
-  initDevBest({show:k => { if (!devShown.has(k) && !(lastState?.dev || []).includes(k)) showDevice(k, true); highlightDevice(k); }, see:v => toggleSee(v), syncLayers:() => syncLayerUI(), name:k => DEVNAME[k] || k}); qtxRender();
+  initDevBest({show:k => { if (!devShown.has(k) && !(lastState?.dev || []).includes(k)) showDevice(k, true); highlightDevice(k); }, whole:() => { if (S.cut.on) goView('front'); }, see:v => toggleSee(v), syncLayers:() => syncLayerUI(), name:k => DEVNAME[k] || k}); qtxRender();
   LEADS.forEach(l => $('#lead').append(el('option', {value:l}, l))); $('#lead').value = 'II';
   $('#lead').onchange = () => { mon.lead = $('#lead').value; mon.resize(); };
   const mm = $('#monmode'), setMon = m => { if (!['full', 'ecg', 'num'].includes(m)) m = 'full'; mm.value = m; document.body.classList.toggle('mon-ecg', m === 'ecg'); document.body.classList.toggle('mon-num', m === 'num'); mon.setMode(m); try { localStorage.setItem('heart.monmode', m); } catch (e) {} };
@@ -774,6 +774,7 @@ function buildFocus() {
 }
 function focusPos(k) {
   if (k === 'AV' && S.aortic) return S.aortic.c.clone();
+  if (k === 'sn' || k === 'avn') return EX.OV.nodes[k === 'sn' ? 'sa' : 'avn'].position.clone();   // in lmk.json these two are directions, not places
   if (k === 'apex') return new THREE.Vector3(...S.lmk.apex).lerp(new THREE.Vector3(...S.lmk.cLV), 0.12);
   if (S.lmk[k]) return new THREE.Vector3(...S.lmk[k]);
   if (k === 'laa') { const m = EX.OV.laa?.children?.[0]; if (m) return m.position.clone(); }
