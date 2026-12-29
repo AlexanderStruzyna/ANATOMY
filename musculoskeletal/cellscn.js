@@ -1,7 +1,7 @@
 // Skeletal close-ups for cellview.js
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-S.push({id: 'fx-heal', sim: 'musculoskeletal', lv: 'Tissue', title: 'Fracture healing: hematoma to remodeled bone', zout: null, zin: 'bone-remodel',
+S.push({id: 'fx-heal', src: [['Review of fracture healing, 2019', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6542569/'], ['Review of smoking and bone healing, 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8631245/'], ['Review of early antibiotics in open breaks, 2026', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13787159/']], sim: 'musculoskeletal', lv: 'Tissue', title: 'Fracture healing: hematoma to remodeled bone', zout: null, zin: 'bone-remodel',
   kw: /fractur|callus|\bunion\b|nonunion|\borif\b|internal fixation|bone heal|broken/i,
   steps: [
     {t: 'The break', d: '<b>What you see:</b> a long bone, cut lengthwise, broken in the middle. Blood fills the gap and becomes a firm <b>clot</b>.<br><b>Why the clot is useful:</b> it is the first bridge and calls the repair cells.<br><b>At the bedside:</b> check <b>pulse, feeling and movement</b> beyond the break, before and after every splint. A wound over the break means an open fracture: antibiotics within 1 hour. A broken thigh can hide 1 to 1.5 liters of blood.'},
@@ -33,7 +33,7 @@ S.push({id: 'fx-heal', sim: 'musculoskeletal', lv: 'Tissue', title: 'Fracture he
     G.label(150, cy - 78, 'Hard bone', 110, 110, {fs: 16}); G.label(170, cy, 'Marrow', 110, 520, {fs: 16}); G.label(800, cy - 104 + off, 'Periosteum', 860, 110, {fs: 16}); if (hm > .3) G.label(505, my - 126, 'Fracture hematoma', 580, 40, {fs: 16, a: hm}); if (inf * hm > .4) G.label(608, my - 146, 'New capillaries', 800, 40, {fs: 16, a: inf * hm}); if (soft * (1 - hard) > .3) G.label(540, my + 132, 'Soft callus: cartilage cells', 640, 560, {fs: 16, a: soft * (1 - hard)}); if (bone > .3) { G.label(428, my - 166, 'Osteoblasts lay new bone', 300, 40, {fs: 16, a: bone}); G.label(540, my + 130, 'Hard callus: woven bone', 640, 560, {fs: 16, a: bone}); } if (rem > .3) G.label(440, my - 128, 'Osteoclasts carve off the extra', 330, 40, {fs: 16, a: rem});
     const wk = [0, 1, 3, 8, 30][G.step]; G.readout(800, 480, 185, [[G.step === 4 ? 'Months to years' : 'Week ' + wk], [['Hematoma', 'Inflammation', 'Soft callus', 'Hard callus', 'Remodeling'][G.step], '#7fd6e8']], 17);
   }});
-S.push({id: 'bone-remodel', sim: 'musculoskeletal', lv: 'Cell', title: 'Bone remodeling and osteoporosis', zout: 'fx-heal',
+S.push({id: 'bone-remodel', src: [['American physicians\' guideline on osteoporosis, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10885682/'], ['Review of bone cells working together, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7564526/']], sim: 'musculoskeletal', lv: 'Cell', title: 'Bone remodeling and osteoporosis', zout: 'fx-heal',
   kw: /osteopor|osteopen|bisphosph|alendron|zoledron|denosumab|osteoclast|osteoblast|fragility|hip fracture|compression fracture|vitamin d|calcium/i,
   steps: [
     {t: 'Bone is alive', d: '<b>What you see:</b> one strut of spongy bone. Small dark cells sit inside it, and a blood vessel runs beside it.<br><b>Good to know:</b> about 10% of your skeleton is replaced every year.<br><b>What T-score means:</b> density compared with a healthy young adult. Here −0.5, which is normal.'},
@@ -65,7 +65,7 @@ S.push({id: 'bone-remodel', sim: 'musculoskeletal', lv: 'Cell', title: 'Bone rem
     G.pipe([[1010, 70], [860, 120], [740, 220], [700, 226], [600, 240]].map(([x, y]) => [x, y - 6]), 13, '#d0505a', '#5a1018'); G.flow(6, 12, u => [1000 - u * 380, 70 + 165 * Math.min(1, u * 1.5)], .08, (x, y, i) => i > 90 && G.rbc(x, y, 8, i)); G.label(720, 440 - 30 * op, 'Bone strut (trabecula)', 800, 570, {fs: 16}); G.label(880, 104, 'Capillary', 900, 190, {fs: 16});
     const t = (-.5 - op * 2.3 + G.tx * op * .8).toFixed(1); G.readout(20, 480, 210, [['DEXA T-score ' + t, t <= -2.5 ? '#ff6060' : t < -1 ? '#ffb03a' : '#5fe08a'], [t <= -2.5 ? 'Osteoporosis' : t < -1 ? 'Osteopenia' : 'Normal']], 17);
   }});
-S.push({id: 'compartment', sim: 'musculoskeletal', lv: 'Organ', title: 'Cutaway: compartment syndrome and rhabdomyolysis', zin: null,
+S.push({id: 'compartment', src: [['AAOS guideline on compartment syndrome, 2025 (summary)', 'https://pubmed.ncbi.nlm.nih.gov/42749320/'], ['Review of compartment syndrome and nerve blocks, 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10971118/'], ['Review of muscle breakdown and the kidney, 2026', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13494421/']], sim: 'musculoskeletal', lv: 'Organ', title: 'Cutaway: compartment syndrome and rhabdomyolysis', zin: null,
   kw: /compartment|fasciotomy|rhabdo|\bcrush|myoglobin|\bck\b|creatine kinase/i,
   steps: [
     {t: 'Four boxes in the lower leg', d: '<b>What you see:</b> the lower leg cut across. White tough <b>fascia</b> wraps four groups of muscle. Between them run arteries, veins and nerves.<br><b>Why it matters:</b> fascia does not stretch. The pressure is 8, normal is below 10.'},

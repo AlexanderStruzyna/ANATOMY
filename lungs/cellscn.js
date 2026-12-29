@@ -1,7 +1,7 @@
 // Lung close-ups for cellview.js
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-S.push({id: 'vent-organ', sim: 'lungs', lv: 'Organ', title: 'Cutaway: a ventilator breath, and a tension pneumothorax', zin: 'alv-ards',
+S.push({id: 'vent-organ', src: [['Review of breathing mechanics on the ventilator, 2018', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6212352/'], ['Review of chest decompression and chest tubes in trauma, 2026', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13844968/']], sim: 'lungs', lv: 'Organ', title: 'Cutaway: a ventilator breath, and a tension pneumothorax', zin: 'alv-ards',
   kw: /ventilat|tidal|pneumothorax|tension|chest tube|needle decomp|barotrauma|plateau|intubat|mechanical/i,
   steps: [
     {t: 'Breathing on your own', d: '<b>What you see:</b> both lungs fill as the diaphragm goes down. The large vein beside the windpipe carries blood back to the heart.<br><b>Why:</b> the chest gets bigger, so the pressure around the lungs falls below the pressure of the room and air flows in. A film of fluid between lung and chest wall, the <b>pleural space</b>, makes the two move as one.<br><b>Good to know:</b> the same pull also draws blood back to the heart. That help is lost on a ventilator.'},

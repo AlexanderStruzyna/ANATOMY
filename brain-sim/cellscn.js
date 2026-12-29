@@ -1,7 +1,7 @@
 // Brain close-ups for cellview.js
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-S.push({id: 'stroke-cell', sim: 'brain-sim', lv: 'Cell', title: 'Ischemic stroke: what happens inside the neurons', zout: 'icp-organ', zin: 'bbb-tissue',
+S.push({id: 'stroke-cell', src: [['American guideline on acute stroke, 2026', 'https://pubmed.ncbi.nlm.nih.gov/41582814/'], ['Review of dying nerve cells and glutamate, 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11420919/']], sim: 'brain-sim', lv: 'Cell', title: 'Ischemic stroke: what happens inside the neurons', zout: 'icp-organ', zin: 'bbb-tissue',
   kw: /stroke|ischemi|ischemi|occlusion|mca|aca|pca|basilar|lvo|tpa|alteplase|tenecteplase|thrombectomy|penumbra|clot/i,
   steps: [
     {t: 'Normal: blood feeds the nerve cells', d: '<b>What you see:</b> an artery on top, two nerve cells in the middle, and below the skin of a nerve cell, strongly enlarged. Yellow dots are <b>ATP</b>, the fuel of the cell.<br><b>What the green pump does:</b> it pushes sodium (Na) out and brings potassium (K) in. Only then can the cell send signals. The brain uses about half of its energy for this.<br><b>Why the brain is so sensitive:</b> it stores almost no fuel. It needs about 50 mL of blood per 100 g every minute.'},
@@ -36,7 +36,7 @@ S.push({id: 'stroke-cell', sim: 'brain-sim', lv: 'Cell', title: 'Ischemic stroke
     G.label(150, my, swell > .5 ? 'Pump stopped' : 'Pump', 80, 560, {fs: 16, col: swell > .5 ? '#ff9a9a' : '#9ae6b4'}); if (swell > .3) G.label(420, my, 'Sodium and water enter', 370, 560, {fs: 16, a: swell, col: '#a8dcff'}); if (exc > .3) { G.label(690, my, 'Calcium enters', 610, 560, {fs: 16, a: exc, col: '#ffe090'}); G.label(740, 414, 'Glutamate', 865, 414, {fs: 16, a: exc, col: '#c0ff9a'}); }
     const m = [0, 1, 10, 30, 60][G.step], fc = Math.round(50 - block * 43), fp = Math.round(50 - block * 34); G.readout(770, 486, 222, [['Flow: core ' + fc + ', penumbra ' + fp, block > .4 ? '#ffb0a0' : '#7fe0a0'], [on1 < .4 ? 'Normal: about 50' : tx > .5 ? 'Artery open again' : m + (m === 1 ? ' minute' : ' minutes') + ' blocked', '#ffd166'], [on1 < .4 ? 'mL per 100 g a minute' : tx > .5 ? 'Loss has stopped' : (m * 1.9).toFixed(0) + ' million cells lost', '#dbe9f2']], 15);
   }});
-S.push({id: 'bbb-tissue', sim: 'brain-sim', lv: 'Tissue', title: 'Blood-brain barrier and the two kinds of brain swelling', zout: 'icp-organ', zin: 'stroke-cell',
+S.push({id: 'bbb-tissue', src: [['Review of brain swelling after injury, 2019', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6309515/'], ['Neurocritical care guideline on brain swelling, 2020', 'https://pubmed.ncbi.nlm.nih.gov/32227294/']], sim: 'brain-sim', lv: 'Tissue', title: 'Blood-brain barrier and the two kinds of brain swelling', zout: 'icp-organ', zin: 'stroke-cell',
   kw: /edema|edema|blood.brain|tumou?r|metasta|dexameth|hypertonic|mannitol|swelling|abscess|bbb/i,
   steps: [
     {t: 'The barrier', d: '<b>What you see:</b> a small brain vessel, cut across, with red cells. <b>Tight junctions</b> seal its cells, and the blue feet of astrocytes wrap it.<br><b>What gets through:</b> water, oxygen and carbon dioxide easily, and sugar through its own gate. Salt, proteins and most drugs do not.<br><b>Why it matters:</b> salt cannot cross, so salty blood pulls water out of the brain. The treatment of brain swelling uses exactly this.'},
@@ -72,7 +72,7 @@ S.push({id: 'bbb-tissue', sim: 'brain-sim', lv: 'Tissue', title: 'Blood-brain ba
     const icp = Math.round(10 + cyt * 8 + vas * 14 - osm * 8);
     G.readout(20, 545, 180, [['ICP ' + icp + ' mmHg', icp > 22 ? '#ff6060' : icp > 15 ? '#ffb03a' : '#5fe08a']], 18);
   }});
-S.push({id: 'icp-organ', sim: 'brain-sim', lv: 'Organ', title: 'Cutaway: a growing bleed, rising pressure and herniation', zin: 'bbb-tissue',
+S.push({id: 'icp-organ', src: [['SIBICC: a step by step plan for brain pressure', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6863785/'], ['Brain Trauma Foundation guideline, 2017', 'https://pubmed.ncbi.nlm.nih.gov/27654000/'], ['Neurocritical care guideline on brain swelling, 2020', 'https://pubmed.ncbi.nlm.nih.gov/32227294/']], sim: 'brain-sim', lv: 'Organ', title: 'Cutaway: a growing bleed, rising pressure and herniation', zin: 'bbb-tissue',
   kw: /icp|intracranial|hernia|midline|shift|hematoma|hematoma|bleed|hemorrhag|hemorrhag|sdh|edh|ich|sah|evd|ventric|cushing|uncal|subfalcine|mannitol|hypertonic/i,
   steps: [
     {t: 'Three things share a closed box', d: '<b>What you see:</b> the head cut from ear to ear. The skull holds brain (about 80%), blood (10%) and spinal fluid (10%). The pressure (<b>ICP</b>) is 8. Normal is 5 to 15.<br><b>What feeds the brain:</b> blood pressure must be higher than the pressure in the skull. The difference is the <b>CPP</b>: mean blood pressure minus ICP, here 82. The goal after an injury is 60 to 70.'},

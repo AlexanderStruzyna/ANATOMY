@@ -3,7 +3,7 @@
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const SIM = 'endocrine';
 
-S.push({id: 'pit-adenoma', sim: SIM, lv: 'Organ', title: 'Pituitary tumor: pressing on the optic chiasm', zout: 'hpa-organ',
+S.push({id: 'pit-adenoma', src: [['Review of bleeding into the pituitary, 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11084238/'], ['International consensus on prolactin tumors, 2023', 'https://pubmed.ncbi.nlm.nih.gov/37670148/']], sim: SIM, lv: 'Organ', title: 'Pituitary tumor: pressing on the optic chiasm', zout: 'hpa-organ',
   kw: /pituitar|adenoma|macroadenoma|prolactin|acromegal|chiasm|bitemporal|hemianop|apoplexy|cabergoline|bromocriptine|transsphenoidal|sella|cushing.?s disease/i,
   steps: [
     {t: 'The pituitary in its saddle', d: '<b>What you see:</b> a cut through the skull base from the front. The pink pituitary lies in a bony cup. Above it cross the <b>nerves of the eyes</b>, on both sides run arteries and the nerves that move the eyes. The two circles show what the patient sees.<br><b>Good to know:</b> it is as big as a pea and controls most other glands.'},
@@ -28,13 +28,13 @@ S.push({id: 'pit-adenoma', sim: SIM, lv: 'Organ', title: 'Pituitary tumor: press
     G.readout(565, 480, 420, [['Prolactin ' + Math.round(12 + grow * 30 + up * 20), '#e8eef5'], ['Cortisol ' + (cort > .3 ? 'very low: shock risk' : 'normal') + '   BP ' + Math.round(122 - cort * 40), cort > .3 ? '#ff6060' : '#5fe08a']], 15);
   }});
 
-S.push({id: 'storm', sim: SIM, lv: 'Organ', title: 'Thyroid storm: a body in overdrive', zout: 'hpa-organ', zin: 'thyroid',
+S.push({id: 'storm', src: [['International consensus on thyroid storm, 2026', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13506520/'], ['Review of thyroid storm, 2026', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13099200/']], sim: SIM, lv: 'Organ', title: 'Thyroid storm: a body in overdrive', zout: 'hpa-organ', zin: 'thyroid',
   kw: /storm|thyrotox|hyperthyroid|graves|toxic|ptu|propylthiouracil|methimazole|methimazole|lugol|iodine|propranolol|burch|wartofsky|atrial fibrillation|tachycard/i,
   steps: [
     {t: 'Thyroid hormone sets the pace', d: '<b>What you see:</b> the thyroid, the heart and its ECG with a normal pulse. 98.4 °F.<br><b>What T3 does:</b> in almost every cell it speeds up energy use, makes heat and puts more <b>receptors for adrenaline</b> on the heart.<br><b>Good to know:</b> most T3 is made from T4 outside the thyroid.'},
     {t: 'Graves disease', d: '<b>What you see:</b> a large gland, more hormone, a faster heart. Free T4 is 4.7, TSH below 0.01.<br><b>Why TSH is so low:</b> the pituitary has switched itself off, but the antibodies keep going.<br><b>At the bedside:</b> warm moist skin, tremor, weight loss, bulging eyes. The heart beats fast even during <b>sleep</b>. In a nervous person it slows down then.'},
     {t: 'Storm', d: '<b>What you see:</b> 104.9 °F, very fast atrial fibrillation, confusion, a failing heart.<br><b>What starts it:</b> infection, surgery, birth, <b>iodine contrast</b> or tablets stopped.<br><b>How to recognize it:</b> by the <b>patient</b>, not by the lab. The hormone level is no higher than in ordinary Graves disease. Fever plus confusion plus a very fast heart is enough to start.<br><b>How bad:</b> about 1 in 10 dies even with treatment.'}],
-  tx: {on: 'Four drugs in the right order', d: '<b>1. Propranolol</b> 60 to 80 mg every 4 to 6 hours. If the heart is weak, <b>esmolol</b> in small steps, because it stops working within minutes.<br><b>2. PTU</b> (500 to 1,000 mg, then 250 mg every 4 hours) or methimazole.<br><b>3. Iodine at least 1 hour later.</b> Given first, it feeds the gland.<br><b>4. Hydrocortisone</b> 300 mg, then 100 mg every 8 hours.<br><b>Cool</b> with acetaminophen and blankets. <b>No aspirin</b>: it frees more hormone. Treat the trigger.', at: 2},
+  tx: {on: 'Four drugs in the right order', d: '<b>1. Propranolol</b> 60 to 80 mg every 4 to 6 hours. If the heart is weak, <b>esmolol</b> in small steps, because it stops working within minutes.<br><b>2. PTU</b> (500 to 1,000 mg, then 250 mg every 4 hours) or methimazole.<br><b>3. Iodine at least 1 hour later.</b> Given first, it feeds the gland.<br><b>4. Hydrocortisone</b> 300 mg, then 100 mg every 8 hours (the 2026 consensus uses less: 100 mg, then 50 mg every 6 hours).<br><b>Cool</b> with acetaminophen and blankets. <b>No aspirin</b>: it frees more hormone. Treat the trigger.', at: 2},
   draw(G) { const {ctx} = G; G.bg('#1a1210', '#060404');
     const grv = G.on(1), st = G.on(2), tx = G.tx;
     const drive = (grv * .5 + st * .6) * (1 - tx * .75);
@@ -62,13 +62,13 @@ S.push({id: 'storm', sim: SIM, lv: 'Organ', title: 'Thyroid storm: a body in ove
     G.readout(20, 420, 360, [['Temp ' + temp + '°F', temp > 101 ? '#ff6060' : '#5fe08a'], ['TSH ' + (grv > .3 ? '< 0.01' : '1.8') + '   Free T4 ' + (grv > .3 ? (4.7 + st * 2.3).toFixed(1) : '1.2') + ' ng/dL', grv > .3 ? '#ffb03a' : '#5fe08a'], [st > .3 && tx < .5 ? 'Delirium, vomiting, heart failure' : ' ', '#ffb090']], 15);
   }});
 
-S.push({id: 'pheo', sim: SIM, lv: 'Organ', title: 'Pheochromocytoma crisis: why alpha-block before beta-block', zin: 'hpa-organ',
+S.push({id: 'pheo', src: [['Endocrine Society guideline on pheochromocytoma, 2014', 'https://pubmed.ncbi.nlm.nih.gov/24893135/'], ['Review of adrenaline tumors, 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13214788/']], sim: SIM, lv: 'Organ', title: 'Pheochromocytoma crisis: why alpha-block before beta-block', zin: 'hpa-organ',
   kw: /pheo|phaeo|pheochromocytoma|catecholamine|metanephrine|paraganglioma|phenoxybenzamine|doxazosin|alpha.?block|paroxysm|headache.*sweat|labile/i,
   steps: [
     {t: 'The core of the adrenal', d: '<b>What you see:</b> the adrenal gland on the kidney, and an artery cut across with red and blue receptors.<br><b>What they do:</b> norepinephrine <b>tightens</b> the vessel through the red ones (<b>alpha</b>). Epinephrine can <b>widen</b> it through the blue ones (<b>beta-2</b>).<br><b>Good to know:</b> the core releases both within seconds when you are frightened.'},
     {t: 'A tumor lets them out in bursts', d: '<b>What you see:</b> a tumor in the gland, a flood of hormone and a very narrow artery. The blood pressure is far above 180.<br><b>What the patient has:</b> attacks of <b>headache, sweating and pounding heart</b>, pale face, minutes to an hour.<br><b>What starts it:</b> surgery, metoclopramide, steroids, glucagon, pressing on the belly.<br><b>How to prove it:</b> <b>metanephrines</b> in blood or urine, then a CT. Do this <b>before</b> any operation on an adrenal mass.'},
     {t: 'The beta-blocker trap', d: '<b>What you see:</b> the blue receptors are blocked. The artery gets even narrower and the pressure rises more.<br><b>Why:</b> beta-2 was the only thing that kept vessels open. Now alpha is alone.<br><b>At the bedside:</b> if a young patient\'s pressure goes <b>up</b> after metoprolol or labetalol, think of this tumor. The heart also has to pump against it and can fail suddenly.'}],
-  tx: {on: 'Alpha first, beta later', d: '<b>What changes:</b> the red receptors are blocked and the artery opens.<br><b>In a crisis:</b> <b>phentolamine</b> 5 mg into a vein, nicardipine or clevidipine.<br><b>Before surgery:</b> <b>doxazosin or phenoxybenzamine</b> for 1 to 2 weeks, plus much salt and fluid. Only then a beta-blocker for the pulse.<br><b>After removal:</b> the pressure can <b>fall</b> suddenly, and <b>sugar</b> too. Check it every hour.<br><b>Everyone</b> should get a genetic test: about 1 in 3 is inherited.', at: 1},
+  tx: {on: 'Alpha first, beta later', d: '<b>What changes:</b> the red receptors are blocked and the artery opens.<br><b>In a crisis:</b> <b>phentolamine</b> 5 mg into a vein, nicardipine or clevidipine.<br><b>Before surgery:</b> <b>doxazosin or phenoxybenzamine</b> for 1 to 2 weeks, plus much salt and fluid. Only then, at least 3 to 4 days later, a beta-blocker for the pulse.<br><b>After removal:</b> the pressure can <b>fall</b> suddenly, and <b>sugar</b> too. Check it every hour.<br><b>Everyone</b> should get a genetic test: about 1 in 3 is inherited.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#14121a', '#050408');
     const burst = G.on(1), trap = G.on(2), tx = G.tx;
     const surge = burst * (.6 + .4 * G.pulse(.35)) * (1 - tx * .4);
@@ -94,7 +94,7 @@ S.push({id: 'pheo', sim: SIM, lv: 'Organ', title: 'Pheochromocytoma crisis: why 
     G.readout(20, 470, 330, [['BP ' + sbp + '/' + Math.round(sbp * .6), sbp > 180 ? '#ff6060' : sbp > 140 ? '#ffb03a' : '#5fe08a'], ['HR ' + hr + (burst > .3 ? '   headache, sweating' : ''), hr > 110 ? '#ffb03a' : '#5fe08a']], 15);
   }});
 
-S.push({id: 'sodium-brain', sim: SIM, lv: 'Cell', title: 'Sodium and the brain: swelling, adapting, and correcting too fast', zin: 'thyroid',
+S.push({id: 'sodium-brain', src: [['Review of SIADH and low sodium, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10502587/'], ['Review of 3% saline for low sodium, 2022', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10332848/'], ['Analysis of how fast to correct sodium, 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11574719/']], sim: SIM, lv: 'Cell', title: 'Sodium and the brain: swelling, adapting, and correcting too fast', zin: 'thyroid',
   kw: /hyponatr|hypernatr|sodium|siadh|osmotic demyelin|central pontine|ods|3% saline|hypertonic|water intoxic|cerebral edema|cerebral edema|desmopressin|diabetes insipidus/i,
   steps: [
     {t: 'Brain cells in a closed box', d: '<b>What you see:</b> brain cells in the skull. Sodium (Na) is outside, other particles are inside. Sodium 140.<br><b>The rule:</b> water goes where there are <b>more particles</b>.<br><b>Why the brain is special:</b> other cells have room to swell. The skull does not give way.'},
