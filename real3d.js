@@ -1292,7 +1292,7 @@
     if (!headUp) {
       headUp = true; if (typeof DecompressionStream === 'undefined') return;
       W.__r3dHead = {base: BASE, touch: TOUCH, three: function () { return T; }, poke: poke, look: look, spots: SPOTS, skin: function () { return STATE.skin; }, eye: function () { return STATE.eye; }, eyes: function () { return EYES.some(shown); }, ready: function (h) { HD = h; dirty = true; poke(); }};
-      var e = D.createElement('script'); e.src = BASE + 'head3d.js?v=4'; e.async = true; (D.head || D.documentElement).appendChild(e);
+      var e = D.createElement('script'); e.src = BASE + 'head3d.js?v=5'; e.async = true; (D.head || D.documentElement).appendChild(e);
       if (STATE.skin && look()) mapFor(STATE.skin);
     }
     if (HD) try { HD.pre(r, SKN, cam); } catch (e) { HD = null; try { console.warn('real3d: head left as it is', e); } catch (x) {} }

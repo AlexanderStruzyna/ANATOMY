@@ -1,9 +1,9 @@
 // The metal of each repair, placed the way it is placed in surgery: plates bent to the bone, screws through both walls, screws up the femoral neck,
 // wires, frames, binder and traction splint. fx.js calls implant(kind, scene, bone, side, tools); true = built here, false = the general version in fx.js.
-import {THREE, S, find1, landmark} from './core.js?v=682';
-import {profile} from './bonecut.js?v=682';
-import {joint} from './struct.js?v=682';
-import {limb, paths, sleeve, STUFF} from './casts.js?v=682';
+import {THREE, S, find1, landmark} from './core.js?v=683';
+import {profile} from './bonecut.js?v=683';
+import {joint} from './struct.js?v=683';
+import {limb, paths, sleeve, STUFF} from './casts.js?v=683';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 // plate width, thickness, screw radius and distance between the holes
