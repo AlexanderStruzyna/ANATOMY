@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   var W = window, H = W.__r3dHead; if (!H || W.Head3D) return;
-  var V = 2, D = null, T = null, SET = {}, earG = null, nailG = null, hairM = null, wispM = null, eyeG = null, eyeM = null, U = {eye: {value: null}, px: {value: 0}}, grow = [], busy = false, err = null;
+  var V = 2, D = null, T = null, SET = {}, earG = null, nailG = null, hairM = null, wispM = null, eyeG = null, eyeM = null, eyeL = null, U = {eye: {value: null}, px: {value: 0}}, grow = [], busy = false, err = null;
   var MANY = H.touch ? 9000 : 26000;                     // hairs on the head
 
   fetch(H.base + 'fine/head.bin?v=' + V).then(function (r) { if (!r.ok) throw new Error('no head ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) {
@@ -31,8 +31,17 @@
     g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('r3dAx', new T.BufferAttribute(ax, 4)); g.setAttribute('r3dQ', new T.BufferAttribute(q, 3)); g.setAttribute('r3dT', new T.BufferAttribute(e, 1)); g.setIndex(new T.BufferAttribute(D.nlI, 1)); g.computeVertexNormals(); g.computeBoundingSphere(); return g;
   }
   function eyes() {                                      // for simulators without eyeballs: two balls where the scan has them
-    var L = [-2.88, 2.745], n = 40, m = 26, p = [], q = [], i, j, k, a, b; for (k = 0; k < 2; k++) for (j = 0; j <= m; j++) for (i = 0; i <= n; i++) { a = i / n * 2 * Math.PI; b = j / m * Math.PI; p.push(L[k] + 1.53 * Math.sin(b) * Math.cos(a), 152.726 + 1.545 * Math.cos(b), 15.893 + 1.64 * Math.sin(b) * Math.sin(a)); if (i < n && j < m) { a = k * (m + 1) * (n + 1) + j * (n + 1) + i; q.push(a, a + 1, a + n + 1, a + 1, a + n + 2, a + n + 1); } }
-    var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(q); g.computeVertexNormals(); g.computeBoundingSphere(); return g;
+    var L = [-2.88, 2.745], n = 40, m = 26, p = [], q = [], uv = [], i, j, k, a, b; for (k = 0; k < 2; k++) for (j = 0; j <= m; j++) for (i = 0; i <= n; i++) { a = i / n * 2 * Math.PI; b = j / m * Math.PI; p.push(L[k] + 1.53 * Math.sin(b) * Math.cos(a), 152.726 + 1.545 * Math.cos(b), 15.893 + 1.64 * Math.sin(b) * Math.sin(a)); uv.push(0.5 + 0.5 * Math.sin(b) * Math.cos(a), 0.5 + 0.5 * Math.cos(b)); if (i < n && j < m) { a = k * (m + 1) * (n + 1) + j * (n + 1) + i; q.push(a, a + 1, a + n + 1, a + 1, a + n + 2, a + n + 1); } }
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(q); g.computeVertexNormals(); g.computeBoundingSphere(); return g;
+  }
+  function gaze() {                                      // light mode has no shader for the eye: the front of an eye as a small picture (in it 1 is the width of the ball; a line at `an` from the middle of the gaze is sin(an) / 2 away)
+    var c = document.createElement('canvas'), x = c.getContext('2d'), n = 256, r = chance(5), at = 0.5 - 0.0425, i, a, l, g; c.width = c.height = n; x.fillStyle = '#e9e0d8'; x.fillRect(0, 0, n, n);
+    g = x.createRadialGradient(n / 2, n * at, n * 0.22, n / 2, n * at, n * 0.5); g.addColorStop(0, 'rgba(190,120,105,0)'); g.addColorStop(1, 'rgba(190,120,105,0.55)'); x.fillStyle = g; x.fillRect(0, 0, n, n);
+    x.translate(n / 2, n * at); g = x.createRadialGradient(0, 0, n * 0.075, 0, 0, n * 0.232); g.addColorStop(0, '#8a5c2e'); g.addColorStop(0.55, '#5d3a1c'); g.addColorStop(0.86, '#2b1a0e'); g.addColorStop(1, 'rgba(43,26,14,0)'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, n * 0.232, 0, 7); x.fill();
+    for (i = 0; i < 150; i++) { a = r() * 6.2832; l = 0.15 + 0.05 * r(); x.strokeStyle = r() < 0.5 ? 'rgba(190,140,80,0.28)' : 'rgba(30,16,8,0.30)'; x.lineWidth = 0.8 + 0.8 * r(); x.beginPath(); x.moveTo(Math.cos(a) * n * 0.08, Math.sin(a) * n * 0.08); x.lineTo(Math.cos(a + 0.04) * n * l, Math.sin(a + 0.04) * n * l); x.stroke(); }
+    x.fillStyle = '#050403'; x.beginPath(); x.arc(0, 0, n * 0.082, 0, 7); x.fill(); x.setTransform(1, 0, 0, 1, 0, 0);
+    g = x.createLinearGradient(0, n * 0.27, 0, n * 0.47); g.addColorStop(0, 'rgba(20,8,5,0.8)'); g.addColorStop(1, 'rgba(20,8,5,0)'); x.fillStyle = g; x.fillRect(0, 0, n, n * 0.47);      // the upper lid shades the eye
+    var t = new T.CanvasTexture(c); if ('colorSpace' in t) t.colorSpace = 'srgb'; else t.encoding = 3001; t.anisotropy = 4; return t;
   }
   function spots(s) {                                    // to the shader: place, 1 / size squared; blood, brown
     var n = Math.min(H.spots, D.spot.length / 6), i, a = s.uP.value, b = s.uQ.value, d = D.spot; for (i = 0; i < n; i++) { a[i * 4] = d[i * 6] / 100; a[i * 4 + 1] = d[i * 6 + 1] / 100; a[i * 4 + 2] = d[i * 6 + 2] / 100; a[i * 4 + 3] = 1e4 / (d[i * 6 + 3] * d[i * 6 + 3]); b[i * 2] = d[i * 6 + 4] / 100; b[i * 2 + 1] = d[i * 6 + 5] / 100; }
@@ -230,9 +239,9 @@
     for (var i = 0; i < skins.length; i++) {
       var o = skins[i], h = o.__head; if (h === undefined) { h = o.__head = place(o); if (h) ALL.push(h); } if (!h) continue; h.tick = tick;
       var m = o.material, w = m.userData && m.userData.fem === true ? 'F' : 'M', g = SET[w]; if (w === 'F') fem = true; if (!g) { start(w); g = SET[w]; } if (g.hair && h.hair.geometry !== g.hair) { h.hair.geometry = g.hair; h.wisp.geometry = g.wisp; }
-      var solid = !Array.isArray(m) && m.opacity > 0.9 && !m.userData.glass && m.visible !== false && m.colorWrite !== false && H.look() && m.isMeshStandardMaterial, hair = solid && !!g.hair && !paintedOn(h);
+      var whole = !Array.isArray(m) && m.opacity > 0.9 && !m.userData.glass && m.visible !== false && m.colorWrite !== false && m.isMeshStandardMaterial, look = H.look(), solid = whole && look, hair = solid && !!g.hair && !paintedOn(h);
       along(h); h.ear.material = h.nail.material = m; h.ear.renderOrder = h.nail.renderOrder = o.renderOrder; h.hair.renderOrder = h.wisp.renderOrder = o.renderOrder + 0.5; h.ear.layers.mask = h.nail.layers.mask = h.eye.layers.mask = h.hair.layers.mask = h.wisp.layers.mask = o.layers.mask; follow(h, h.ear); follow(h, h.nail);
-      h.hair.visible = hair; h.wisp.visible = solid && !!g.hair; h.eye.visible = solid && !H.eyes(); if (solid && !paintedOn(h)) up = 1; if (solid) lid = 1; if (!solid) continue;      // (the scalp is dark before its hairs are ready)
+      h.hair.visible = hair; h.wisp.visible = solid && !!g.hair; h.eye.visible = whole && (!look || !H.eyes()); if (h.eye.visible && h.drawn !== look) { h.drawn = look; h.eye.material = look ? eyeM : eyeL = eyeL || new T.MeshStandardMaterial({map: gaze(), roughness: 0.25}); h.eye.position.z = h.o[2] + (look ? 0 : 0.02); } if (!look && h.eye.visible) eyeL.clippingPlanes = m.clippingPlanes; if (solid && !paintedOn(h)) up = 1; if (solid) lid = 1; if (!solid) continue;      // (the scalp is dark before its hairs are ready)
       hairM.clippingPlanes = wispM.clippingPlanes = eyeM.clippingPlanes = m.clippingPlanes; hairM.clipIntersection = wispM.clipIntersection = m.clipIntersection;
       // the eye of the viewer in the space of the head, and how wide a point of the screen is there
       m4.copy(h.wisp.matrixWorld).invert(); var f = cam.projectionMatrix.elements, px = 2 / (f[5] * r.domElement.height), q = U.eye.value || (U.eye.value = new T.Vector4());
