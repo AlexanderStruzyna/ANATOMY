@@ -5,7 +5,7 @@ import {MORE5} from './cases5.js?v=675';
 import {MORE7} from './cases7.js?v=676';
 import {MORE8} from './cases8.js?v=676';
 import {MORE9} from './cases9.js?v=676';
-import {DEEP8} from './casedeep8.js?v=676';
+import {DEEP8} from './casedeep8.js?v=709';
 import {MORE6} from './cases6.js?v=676';
 // ICU lung cases. pat: physiology overrides; start: support at the start; vs: what the 3D lungs show;
 // dx: what the treatments act on; key: the steps the Treat tab expects (in order of priority); harm: actions that hurt here.
@@ -18,9 +18,9 @@ export const CASES = [
   exam:['RR 14, SpO2 97% on room air', 'Vesicular breath sounds both sides', 'Trachea midline, equal chest expansion'],
   cxr:'Normal: sharp costophrenic angles, trachea midline, right hemidiaphragm a little higher than the left (the liver).', pat:{}, start:{}, vs:{posture:'upright'}, dx:{},
   key:[], pearls:['The right lung has 3 lobes (upper, middle, lower) and 10 segments; the left has 2 lobes and the lingula takes the place of a middle lobe.', 'The right main bronchus is shorter, wider and more vertical: tubes, foreign bodies and aspiration go right.', 'Normal ABG on room air: pH 7.35–7.45, PaCO2 35–45, PaO2 80–100, HCO3 22–26. Expected A–a gradient ≈ (age/4) + 4.', 'Quiet breathing moves the diaphragm about 1–2 cm; a deep breath can move it 7–10 cm.']},
-{id:'normal-vent', grp:'Start here', t:'Ventilator basics (normal lungs, post-op)', sum:'62-year-old man (barber) ventilated after abdominal surgery, sedated, normal lungs. A safe place to try every mode and setting and watch what changes.',
-  exam:['Sedated (RASS −3), comfortable', 'Equal air entry', 'Ventilator: VC, VT 450, RR 14, PEEP 5, FiO2 40%'],
-  cxr:'ETT 4 cm above the carina, clear lungs.', pat:{C:0.055, sedation:0.85}, start:{intubated:true, vent:{VT:450, RR:14, PEEP:5, FiO2:40}}, vs:{posture:'semi', dev:{ett:'trach'}}, dx:{},
+{id:'normal-vent', grp:'Start here', t:'Ventilator basics (normal lungs, post-op)', sum:'62-year-old man (barber) on a ventilator for a few hours after bowel surgery, lightly sedated, with normal lungs. A safe place to try every mode and setting and watch what changes.',
+  exam:['Lightly sedated (RASS −2): opens his eyes to his name, looks at you for a few seconds, then drifts off. No frown, no fighting against the ventilator', 'Both sides of the chest rise together, and the breath sounds are equal', 'Ventilator: volume control, tidal volume 450 mL, rate 14, PEEP 5, oxygen 40%'],
+  cxr:'ETT 4 cm above the carina, clear lungs.', pat:{C:0.055, sedation:0.45, light:true, VCO2:235, shunt:0.055}, start:{intubated:true, vent:{VT:450, RR:14, PEEP:5, FiO2:40}}, vs:{posture:'semi', dev:{ett:'trach'}}, dx:{},
   key:[], pearls:['Peak pressure = resistance + compliance + PEEP. Plateau (inspiratory hold, flow zero) = compliance + PEEP only.', 'Peak − plateau > 10 means a resistance problem (bronchospasm, secretions, kinked or bitten tube). Both high means a compliance problem (ARDS, pneumothorax, mainstem tube, abdominal pressure).', 'Static compliance = VT ÷ (Pplat − PEEP). Normal in a ventilated adult is about 50–80 mL/cmH2O.', 'Driving pressure (Pplat − PEEP) under 15 is linked with better survival in ARDS.']},
 // ------------------------------------------------------------------ infection
 {id:'cap-rll', view:'right', grp:'Infection', t:'Right lower lobe pneumonia (sepsis)', sum:'68-year-old man (retired teacher), 3 days of fever, productive cough, right-sided pleuritic pain. Confused today.',
