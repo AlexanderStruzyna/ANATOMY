@@ -165,7 +165,7 @@ window.GuideCase = (() => {
       const c = S().cuts[ref]; if (!c || used.has(ref) || used.size > 1) return; used.add(ref);
       const label = c.n.replace(/ \(.*\)$/, '').replace(/^[A-Z][a-z]/, m => /^(Impella|Foley|Minnesota|Bakri|Coud)/.test(c.n) ? m : m.toLowerCase());
       const at = inBody(C, ref, `How it goes in: ${label}`); if (at) push(at);
-      c.steps.forEach(([t, x, phys], i) => push({ kind: 'step', tag: `How it goes in: ${label}, step ${i + 1} of ${c.steps.length}`, title: t, html: x, why: phys, whyName: 'Why', detail: i === 0 && c.layers.length ? { name: 'Layers it passes through', list: c.layers.map(l => `<b>${l[0]}</b>: ${l[1]}`) } : i === c.steps.length - 1 && c.more.length ? { name: 'Device facts and checks', html: c.more.map(([h, m]) => `<b>${h}</b><br>${m.replace(/\n/g, '<br>')}`).join('<br><br>') } : null, show: [['Cutaway', { s: ref, step: i }]] }));
+      c.steps.forEach(([t, x, phys], i) => push({ kind: 'step', tag: `How it goes in: ${label}, step ${i + 1} of ${c.steps.length}`, title: t, html: x, why: phys, whyName: 'Why', src: c.src, detail: i === 0 && c.layers.length ? { name: 'Layers it passes through', list: c.layers.map(l => `<b>${l[0]}</b>: ${l[1]}`) } : i === c.steps.length - 1 && c.more.length ? { name: 'Device facts and checks', html: c.more.map(([h, m]) => `<b>${h}</b><br>${m.replace(/\n/g, '<br>')}`).join('<br><br>') } : null, show: [['Cutaway', { s: ref, step: i }]] }));
       if (c.steps.length >= 4) push({ ...orderOf(c.steps, `Put the steps in order: ${label}`, 'Device skill', 6, 'The way for this step is not ready yet.'), shows: c.steps.map((_, i) => ({ s: ref, step: i })), show: at ? [at.show[0]] : [['Cutaway', { s: ref, step: 0 }]] });
     };
 
