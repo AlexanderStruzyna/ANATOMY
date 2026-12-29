@@ -28,7 +28,7 @@ const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
 // Shared uniforms: every heart-region material reads these, so all parts move together.
 export const U = {
   uT:{value:0}, uA:{value:0}, uV:{value:0}, uVt:{value:new THREE.Vector4()}, uVr:{value:0}, uDil:{value:new THREE.Vector4()}, uKin:{value:new THREE.Vector4(1,1,1,1)},
-  uEff:{value:0}, uCol:{value:0}, uQA:{value:0}, uQV:{value:0}, uSwing:{value:new THREE.Vector3()}, uRVd:{value:0},
+  uEff:{value:0}, uEffB:{value:0}, uCol:{value:0}, uQA:{value:0}, uQV:{value:0}, uSwing:{value:new THREE.Vector3()}, uRVd:{value:0},
   uInf:{value:new THREE.Vector4()}, uHiCh:{value:new THREE.Vector4()}, uHiTe:{value:new THREE.Vector4()}, uTeach:{value:0}, uTer:{value:null}, uTLo:{value:new THREE.Vector3(-7, -7, -7)},
   uSee:{value:0}, uSept:{value:0}, uCon:{value:1}, uPaceA:{value:new THREE.Vector4(0,0,0,99)}, uPaceV:{value:new THREE.Vector4(0,0,0,99)}, uPaceL:{value:new THREE.Vector4(0,0,0,99)}, uAVo:{value:1}, uSLo:{value:0}, uMRg:{value:0}, uTRg:{value:0}, uMSt:{value:0}, uMVP:{value:0}, uMVR:{value:0}, aR:{value:new THREE.Vector3()}, nR:{value:new THREE.Vector3()}, aL:{value:new THREE.Vector3()}, nL:{value:new THREE.Vector3()}, pvC:{value:new THREE.Vector3()}, pvN:{value:new THREE.Vector3()},
   cRA:{value:new THREE.Vector3()}, cRV:{value:new THREE.Vector3()}, cLA:{value:new THREE.Vector3()}, cLV:{value:new THREE.Vector3()},
@@ -46,7 +46,7 @@ const CAP = {wall:0x8a2a22, pap:0x8a2a22, cor:0x4a0c0c, vein:0x24142e, aorta:0x4
   peri:0xf0e2b8, lung:0xc98f8c, air:0xe5ddd0, thymus:0xd9c08a, eso:0xc98c7c, bone:0xd8c9a6, diaph:0x9b4a3a, patree:0xb98a86, pvtree:0x8d5a62};
 
 const DEFORM = `
-uniform float uT,uA,uV,uVr,uEff,uCol,uQA,uQV,uRVd,uSept,uCon; uniform vec4 uDil,uKin,uVt; uniform vec3 uSwing,cRA,cRV,cLA,cLV,apex,avc,avn,sn,sc;
+uniform float uT,uA,uV,uVr,uEff,uEffB,uCol,uQA,uQV,uRVd,uSept,uCon; uniform vec4 uDil,uKin,uVt; uniform vec3 uSwing,cRA,cRV,cLA,cLV,apex,avc,avn,sn,sc;
 attribute vec4 aw; varying vec4 vAw; varying vec3 vOP;
 uniform float uAVo,uSLo,uMRg,uTRg,uMSt,uMVP,uMVR; uniform vec3 aR,nR,aL,nL,pvC,pvN;
 // valve leaflets: AV valves swing open into the ventricle in diastole and meet (coapt) in systole; semilunar cusps open toward the wall in systole
@@ -110,7 +110,7 @@ vec3 infarct(vec3 col, vec3 p, vec4 I, float mot, float fine){
 let HEAD = '';
 function noiseHead() { const nz = window.Real3D && window.Real3D.noise ? window.Real3D.noise(THREE, renderer) : null; if (!nz) return; U.r3dNz = nz; HEAD = '#define R3D_NZ 1\nuniform highp sampler3D r3dNz;\n'; }
 const TILT = 'const mat3 TILT = mat3(0.36,0.48,-0.80, -0.80,0.60,0.0, 0.48,0.64,0.60);\n';   // turned against the axes, so that the noise shows no grid
-const FRAG_HEAD = HOLE + INFARCT + `uniform vec3 apex,avc; uniform float uT,uTeach,uSee; float bumpK=0.0, roughMod=1.0, paceGlow=0.0; uniform vec4 uInf,uHiCh,uHiTe,uPaceA,uPaceV,uPaceL; varying vec4 vAw; varying vec3 vOP; vec3 bumpH=vec3(0.0);
+const FRAG_HEAD = HOLE + INFARCT + `uniform vec3 apex,avc; uniform float uT,uTeach,uSee,uEff,uEffB; float bumpK=0.0, roughMod=1.0, paceGlow=0.0; uniform vec4 uInf,uHiCh,uHiTe,uPaceA,uPaceV,uPaceL; varying vec4 vAw; varying vec3 vOP; vec3 bumpH=vec3(0.0);
 #ifdef R3D_NZ
 float vn(vec3 p){ vec3 i=floor(p), f=p-i; return texture(r3dNz,(i+f*f*(3.0-2.0*f)+0.5)*0.03125).x; }
 vec3 rnd3(vec3 c){ return texelFetch(r3dNz,ivec3(c)&31,0).yzw; }
@@ -144,7 +144,7 @@ function heartMat(cat) {
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U); if (cat === 'wall') sh.uniforms.uPre = {value:m.userData.pre ? 1 : 0};
     sh.vertexShader = DEFORM + (cat === 'wall' ? 'attribute float inn; varying float vInn;\n' : '') + sh.vertexShader
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; transformed = deform(position);' + (cat === 'valve' ? '\n transformed += valveMove(position);' : '') + (cat === 'peri' ? '\n transformed += normal*uEff;' : '') + (cat === 'wall' ? '\n vInn = inn; transformed += objectNormal*smoothstep(0.55,0.95,aw.z)*0.035;' : ''));
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; transformed = deform(position);' + (cat === 'valve' ? '\n transformed += valveMove(position);' : '') + (cat === 'peri' ? '\n transformed += objectNormal*uEff*(0.35+0.9*smoothstep(3.4,-2.2,position.y));' : '') + (cat === 'wall' ? '\n vInn = inn; transformed += objectNormal*smoothstep(0.55,0.95,aw.z)*0.035;' : ''));
     let body = `#include <color_fragment>
       float ao = vAw.w; diffuseColor.rgb *= 0.35 + 0.65*ao;` + (cat === 'wall' ? '\n if(inHole(vOP)) discard;' : ['pa', 'pv'].includes(cat) ? '\n if(trimmed(vOP) || length((vOP-uTrim.xyz-vec3(0.0,3.0,-1.2))*vec3(1.0,0.75,0.78))>5.2 || (vOP.x>2.4 && vOP.z>-0.8)) discard;' : ['aorta', 'cava'].includes(cat) ? '\n if(trimmed(vOP)) discard;' : '');   // lung vessels always end cleanly at the edge of the lung: their far branches are ragged in the scan
     if (cat === 'wall') body += `
@@ -218,7 +218,10 @@ function heartMat(cat) {
     else if (cat === 'cor' || cat === 'vein') body += `diffuseColor.rgb *= 0.85 + 0.25*vn(vOP*4.0); ${rough(18.0, 0.012)} roughMod = 0.7;`;
     else if (cat === 'lung' || cat === 'patree' || cat === 'pvtree') body += `diffuseColor.rgb *= 0.8 + 0.3*vn(vOP*3.0) + 0.15*vn(vOP*11.0); ${rough(11.0, 0.03)}`;
     else body += `diffuseColor.rgb *= 0.92 + 0.12*vn(vOP*5.0); ${rough(12.0, 0.015)}`;
-    if (cat === 'peri') body += `float fr = 1.0-abs(dot(normalize(vNormal), normalize(vViewPosition))); diffuseColor.a *= 0.3 + 0.5*fr; diffuseColor.rgb = mix(vec3(0.95,0.84,0.5), vec3(1.0,0.93,0.7), fr);`;
+    // the sac around the heart: a thin tough membrane. With fluid inside you look through more of it toward the edge and at the bottom, where it is deepest
+    if (cat === 'peri') body += `float fr = 1.0-abs(dot(normalize(vNormal), normalize(vViewPosition))), full = smoothstep(0.02,0.3,uEff), low = smoothstep(1.5,-4.5,vOP.y), fib = vn(vOP*vec3(3.0,17.0,3.0)+vn(vOP*2.0)*2.0)*0.6+vn(vOP*vec3(14.0,5.0,14.0))*0.4;
+      vec3 sac = mix(vec3(0.95,0.84,0.5), vec3(1.0,0.93,0.7), fr), liq = mix(mix(vec3(0.80,0.40,0.085), vec3(0.86,0.52,0.17), fr), mix(vec3(0.17,0.008,0.010), vec3(0.27,0.022,0.022), fr), uEffB)*(0.88+0.24*fib);
+      diffuseColor.rgb = mix(sac, liq, full); diffuseColor.a *= mix(0.3 + 0.5*fr, mix(0.42,1.0,uEffB) + (1.0-0.35*uEffB)*(0.9*pow(fr,1.5) + 0.30*low), full); totalEmissiveRadiance *= 1.0 - full*(0.6+0.4*uEffB);`;
     sh.fragmentShader = HEAD + FRAG_HEAD + (cat === 'wall' ? 'varying float vInn; uniform float uPre; uniform vec3 cRA;\n' + TILT : '') + sh.fragmentShader.replace('#include <color_fragment>', body)
       .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>' + (cat === 'wall' ? '\n if(uPre > 0.5){ if(inHole(vOP)) discard; gl_FragColor = vec4(0.0); return; }' : ''))
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor*roughMod, 0.05, 1.0);')
@@ -467,6 +470,23 @@ function quiet() {
   for (const o of S.meshes) { const op = QUIET[o.userData.cat], m = o.material; if (op == null || !m || Array.isArray(m) || quieted.has(m) || S.quietKeep?.includes(o.userData.cat)) continue;
     quieted.set(m, {transparent:m.transparent, opacity:m.opacity, depthWrite:m.depthWrite}); m.transparent = true; m.opacity = Math.min(m.opacity, op); m.depthWrite = false; m.needsUpdate = true; }
 }
+// The sac around the heart, made the first time it is shown (the one in the model data is only a crumpled part of it): in every direction it reaches as far
+// out as the heart does within 9 degrees, then it is smoothed, so it spans the grooves like a taut bag.
+function buildSac(m) {
+  const w = S.meshes.find(x => x.userData.cat === 'wall'), p = w.geometry.attributes.position; w.geometry.computeBoundingBox(); const c = w.geometry.boundingBox.getCenter(new THREE.Vector3()), A = 120, B = 60, R0 = new Float32Array(A * B);
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i) - c.x, y = p.getY(i) - c.y, z = p.getZ(i) - c.z, r = Math.hypot(x, y, z), j = Math.min(B - 1, Math.floor(Math.acos(y / r) / Math.PI * B)) * A + Math.min(A - 1, Math.floor((Math.atan2(z, x) / Math.PI + 1) / 2 * A)); if (r > R0[j]) R0[j] = r; }
+  const near = (F, deg, f) => { const o = new Float32Array(A * B), h = Math.round(deg / 3); for (let v = 0; v < B; v++) { const wide = Math.min(A / 2, Math.round(h / Math.max(0.05, Math.sin((v + 0.5) / B * Math.PI)))), row = [];
+      for (let q = -h; q <= h; q++) { let vv = v + q, turn = 0; if (vv < 0) { vv = -1 - vv; turn = A / 2; } else if (vv >= B) { vv = 2 * B - 1 - vv; turn = A / 2; } row.push([vv * A, turn]); }
+      for (let u = 0; u < A; u++) { let s = 0, n = 0, mx = 0; for (const [at, turn] of row) for (let q = -wide; q <= wide; q += Math.max(1, wide >> 3)) { const x = F[at + (u + turn + q + 2 * A) % A]; if (x > mx) mx = x; if (x) { s += x; n++; } } o[v * A + u] = f ? mx : s / Math.max(1, n); } } return o; };
+  let R = near(R0, 9, true); R = near(near(near(R, 9), 6), 6);
+  const at = (u, v) => { u = (u % 1 + 1) % 1 * A - 0.5; v = Math.min(B - 1, Math.max(0, v * B - 0.5)); const a = Math.floor(u), b = Math.min(B - 2, Math.floor(v)), f = u - a, g = v - b, q = (i, j) => R[j * A + (i + A) % A]; return (q(a, b) * (1 - f) + q(a + 1, b) * f) * (1 - g) + (q(a, b + 1) * (1 - f) + q(a + 1, b + 1) * f) * g; };
+  const U1 = 96, V1 = 64, P = [], I = [], W = []; for (let v = 0; v <= V1; v++) for (let u = 0; u <= U1; u++) { const t = v / V1 * Math.PI, f = (u / U1 * 2 - 1) * Math.PI, r = at(u / U1, v / V1) + 0.06; P.push(c.x + r * Math.sin(t) * Math.cos(f), c.y + r * Math.cos(t), c.z + r * Math.sin(t) * Math.sin(f)); W.push(0, 0, 0, 255);
+    if (v < V1 && u < U1) { const k = v * (U1 + 1) + u; I.push(k, k + 1, k + U1 + 1, k + 1, k + U1 + 2, k + U1 + 1); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aw', new THREE.BufferAttribute(new Uint8Array(W), 4, true)); g.setIndex(I); g.computeVertexNormals(); g.computeBoundingSphere();
+  const N = g.attributes.normal, n = new THREE.Vector3(), k = new THREE.Vector3(); for (let v = 0; v <= V1; v++) { const a = v * (U1 + 1), b = a + U1; n.fromBufferAttribute(N, a).add(k.fromBufferAttribute(N, b)).normalize(); N.setXYZ(a, n.x, n.y, n.z); N.setXYZ(b, n.x, n.y, n.z); }      // no seam where the ends meet
+  for (const v of [0, V1]) { n.set(0, v ? -1 : 1, 0); for (let u = 0; u <= U1; u++) N.setXYZ(v * (U1 + 1) + u, n.x, n.y, n.z); }
+  m.geometry.dispose(); m.geometry = g; m.userData.sac = true;
+}
 export function applyVis() {
   for (const m of S.meshes) {
     const c = m.userData.cat, lay = LAYERS.find(l => l.cats.includes(c));
@@ -477,7 +497,7 @@ export function applyVis() {
     // in a cutaway, vessels far from the heart only get in the way of the cut face
     if (S.cut.on && !S.see && c === 'peri') vis = false;   // on a cut the fluid and sac are drawn on the cut face
     if (S.cut.on && vis && CUTHIDE.test(m.userData.name || '')) vis = false;
-    m.visible = vis;
+    m.visible = vis; if (vis && c === 'peri' && !m.userData.sac) buildSac(m);
   }
   // see-through: glassy heart muscle and great vessels so valves, conduction system, clots and devices show inside
   for (const [k, op] of [['wall', 0.26], ['pap', 0.4], ['aorta', 0.3], ['cava', 0.3], ['pa', 0.3], ['pv', 0.35]]) if (MATS[k]) {
@@ -735,7 +755,7 @@ function buildFluid() {
         .replace('#include <color_fragment>', `#include <color_fragment>
         vec3 p = vW; for(int i=0;i<3;i++) p = vW - (deform(p) - p); vec3 q = (p-uDLo)/uDSz; if (any(lessThan(q,vec3(0.0))) || any(greaterThan(q,vec3(1.0)))) discard; vec4 dv = texture(uDist, q); float d = dv.r*0.9, T = min(0.8, 0.12 + uEff*0.6);
         if (dv.b < 0.5 || d > T || uEff < 0.08) discard; float sac = smoothstep(T-0.11, T-0.07, d);
-        diffuseColor.rgb = mix(s2l(vec3(0.86,0.68,0.32))*(0.8+0.3*cn(p*2.0)), s2l(vec3(0.93,0.87,0.72)), sac); diffuseColor.a = mix(0.9, 1.0, sac);`); };
+        diffuseColor.rgb = mix(mix(s2l(vec3(0.86,0.68,0.32)), s2l(vec3(0.33,0.035,0.05)), uEffB)*(0.8+0.3*cn(p*2.0)), s2l(vec3(0.93,0.87,0.72)), sac); diffuseColor.a = mix(0.9, 1.0, sac);`); };
     m.customProgramCacheKey = () => 'effusion'; fluid = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), m); fluid.renderOrder = 24; fluid.raycast = () => {}; scene.add(fluid); }
   fluid.visible = S.cut.on && !S.see;
 }
