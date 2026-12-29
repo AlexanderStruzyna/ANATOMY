@@ -1,12 +1,12 @@
-import {MORE} from './cases2.js?v=742';
-import {MORE3} from './cases3.js?v=742';
-import {MORE4} from './cases4.js?v=742';
-import {MORE5} from './cases5.js?v=742';
-import {MORE7} from './cases7.js?v=742';
-import {MORE8} from './cases8.js?v=742';
-import {MORE9} from './cases9.js?v=742';
-import {DEEP8} from './casedeep8.js?v=742';
-import {MORE6} from './cases6.js?v=742';
+import {MORE} from './cases2.js?v=750';
+import {MORE3} from './cases3.js?v=750';
+import {MORE4} from './cases4.js?v=750';
+import {MORE5} from './cases5.js?v=750';
+import {MORE7} from './cases7.js?v=750';
+import {MORE8} from './cases8.js?v=750';
+import {MORE9} from './cases9.js?v=750';
+import {DEEP8} from './casedeep8.js?v=750';
+import {MORE6} from './cases6.js?v=750';
 // ICU lung cases. pat: physiology overrides; start: support at the start; vs: what the 3D lungs show;
 // dx: what the treatments act on; key: the steps the Treat tab expects (in order of priority); harm: actions that hurt here.
 // Lesions: {lobe, dir, r, ty} are placed on the lobe surface when the case loads (ty: 1 consolidation, 2 haemorrhage, 3 tumour, 4 infarct, 5 bulla, 6 cavity, 7 ground glass, 8 abscess).
@@ -75,7 +75,7 @@ export const CASES = [
   pearls:['Pleural fluid pH < 7.2, glucose low, or frank pus = complicated effusion or empyema: drain it.', 'Loculated empyema: intrapleural tPA plus DNase (MIST-2) or surgery (VATS).']},
 // ------------------------------------------------------------------ ARDS and oedema
 {id:'ards', view:'back', grp:'ARDS and edema', t:'Severe ARDS from sepsis', sum:'52-year-old man (175 cm, PBW 70 kg), septic from pneumonia, intubated overnight. Oxygenation worsening.',
-  exam:['Sedated, on VC VT 600, RR 18, PEEP 5, FiO2 80%', 'SpO2 86%, HR 118, MAP 66 on low-dose norepinephrine', 'Diffuse crackles; no signs of heart failure (echo: good LV)'],
+  exam:['Sedated, on VC VT 600, RR 18, PEEP 5, FiO2 80%', 'SpO2 88%, HR 118, MAP 66 on low-dose norepinephrine', 'Diffuse crackles; no signs of heart failure (echo: good LV)'],
   cxr:'Bilateral diffuse opacities, worse in the dependent (posterior) lung, with air bronchograms; heart size normal.',
   labs:'P/F about 70 on PEEP 5 (severe). Lactate 2.8.',
   pat:{C:0.024, shunt:0.42, recruit:0.6, ards:true, sedation:0.85, drive:1.6, temp:38.5, HR0:110, MAP0:70, preload:0.5, VCO2:240, vq:0.1}, start:{intubated:true, vent:{VT:600, RR:18, PEEP:5, FiO2:80, Plim:50}},

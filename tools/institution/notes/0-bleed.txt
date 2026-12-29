@@ -99,7 +99,7 @@ how: Hurry with the main thing: the aneurysm should be closed within 24 hours.
 pt: sbp >= 160 => <b>Blood pressure {bp}:</b> too high for a wound that is held by a scab. First pain and nausea, then the drip.
 pt: sbp < 160 && sbp >= 110 => <b>Blood pressure {bp}:</b> in the range. Keep it there, also during transport and when the tube is placed.
 pt: sbp < 110 => <b>Blood pressure {bp}:</b> too low rather than too high. The brain may get too little. Look for the reason: a stunned heart, too little fluid, or the drugs.
-num: 160 mmHg | The upper number should stay under it until the aneurysm is closed. | In studies fewer aneurysms bled again under this limit. There is no trial that drew lots, so it is a sensible limit and not a proven one. | sbp160 sahicm24
+num: 160 mmHg | The upper number should stay under it until the aneurysm is closed. | In studies fewer aneurysms bled again under this limit. There is no trial that drew lots, so it is a sensible limit and not a proven one. | sbpclose24 sahicm24
 num: 3 to 6 of 100 | aneurysms bleed again within the first 24 hours. | The risk is highest in the first hours. This is why nobody waits for Monday. | sahicm24
 num: 24 to 72 hours | The time in which the aneurysm should be closed, better earlier than later. | After that the days begin in which the arteries narrow, and then a higher pressure is needed. With an open aneurysm that would be dangerous. | sahicm24
 err: Pushing the pressure down to 110 | With a high pressure in the skull too little blood reaches the brain, and a stroke follows the bleed. | Under 160, and not much lower than 120.

@@ -6,22 +6,42 @@
   // the rhythms of the EKG section (heart/ekgrhythms.js)
   const RHY = 'nsr sbrady stach sarr spause saexit sss pac pacnc wap mat af afrvr flutter flut4 flutv svt avrt atach svtab wpw preaf pjc junc ajr jtach avb1 mob1 mob2 avb21 hgavb chb chbn afchb rbbb lbbb pvc bigem trigem multipvc nsvt ivr aivr vt vtcap bidir tdp pmvt vf vffine asys pstand agonal pea apace vpace ddd biv vpacefail undersense oversense tcp hyperk sine artifact'.split(' ');
   // the screen of the ventilator beside the breathing lungs, on the man after bowel surgery (lungs:normal-vent) in one given state: [what is different in his lungs, what is set, how the model is shown, hold]
-  const still = { paralysed: true, VCO2: 190 }, tube = 'airway';
+  // A fifth entry is another patient: the man with ARDS (his chest is cut across, the baby lung in front) and the woman with asthma.
+  const still = { paralysed: true, VCO2: 190 }, tube = 'airway', stiffMan = { paralysed: true, alveolarDead: 0.35, MAP0: 80, HR0: 104 }, man = (set, hold, pat, look, act) => [{ ...stiffMan, ...pat }, { VT: 420, RR: 28, PEEP: 5, FiO2: 80, Pause: 0, ...set }, look || 'ax', hold, 'ards', act];
+  const tight = { paralysed: true }, her = (set, hold, look) => [tight, { VT: 500, RR: 22, PEEP: 5, FiO2: 60, Flow: 50, Pause: 0, ...set }, look || 'front', hold, 'asthma-vent'];
   const VENT = {
     vc: [still], big: [still, { VT: 900 }], small: [still, { VT: 300 }], slow: [still, { RR: 8 }], fast: [still, { RR: 24 }], hold: [still, 0, 'front', 'insp'], exphold: [still, 0, 'front', 'exp'],
     pc: [still, { mode: 'PC', Pinsp: 9, Ti: 1 }], prvc: [still, { mode: 'PRVC', Ti: 1 }], assist: [{ sedation: 0.3 }], ps: [{ sedation: 0.3 }, { mode: 'PS', PS: 8 }], cpap: [{ sedation: 0.15 }, { mode: 'CPAP' }], simv: [{ sedation: 0.3 }, { mode: 'SIMV', RR: 6, PS: 6 }], aprv: [{ sedation: 0.3, C: 0.03 }, { mode: 'APRV', Phigh: 25, Plow: 0, Thigh: 4, Tlow: 0.5 }],
     stiff: [{ ...still, C: 0.022, shunt: 0.3 }, 0, 'cor'], stiffhold: [{ ...still, C: 0.022, shunt: 0.3 }, { Pause: 0 }, 'cor', 'insp'], tight: [{ ...still, R: 22, Rexp: 18 }, 0, tube], tighthold: [{ ...still, R: 22, Rexp: 18 }, { Pause: 0 }, tube, 'insp'],
     trap: [{ ...still, R: 14, Rexp: 26, flowLim: 0.5 }, { RR: 24, Pause: 0 }, 'back'], trapfix: [{ ...still, R: 14, Rexp: 26, flowLim: 0.5 }, { RR: 10, Pause: 0 }, 'back'],
+    ards: man({ VT: 600, RR: 18 }), ardsin: man({ VT: 600, RR: 18 }, 'insp'), ardssmall: man({ RR: 18 }), ardsrate: man(), ardsratein: man(0, 'insp'), ardspeep: man({ PEEP: 10 }), ardspeepin: man({ PEEP: 12 }, 'insp'), ardspeep12: man({ PEEP: 12 }), ardsover: man({ VT: 350, RR: 30, PEEP: 20 }, 'insp'), ardssafe: man({ VT: 350, RR: 30, PEEP: 12, FiO2: 60 }), ardssafein: man({ VT: 350, RR: 30, PEEP: 12, FiO2: 60 }, 'insp'), ardsprone: man({ VT: 350, RR: 30, PEEP: 12, FiO2: 60 }, 0, 0, 0, 'prone'),
+    asth: her(), asthin: her(0, 'insp', tube), asthex: her(0, 'exp'), asthfast: her({ RR: 28 }, 'exp'), asthslow: her({ RR: 8 }), asthslowex: her({ RR: 8 }, 'exp'), asthflow: her({ RR: 8, VT: 440, Flow: 90 }), asthflowin: her({ RR: 8, VT: 440, Flow: 90 }, 'insp', tube),
     nopeep: [{ ...still, shunt: 0.36, recruit: 0.8, preload: 1.6 }, { PEEP: 0 }, 'back'], peep: [{ ...still, shunt: 0.36, recruit: 0.8, preload: 1.6 }, { PEEP: 10 }, 'back'],
   };
+  // the slice alone, as large as the place allows, with names on it: [name, across (his left is +), from his back (-) to his front (+)]
+  const HEART = ['Heart', 2.4, 3.4], SPINE = ['Spine', 0, -6.3], SCAN = {
+    healthy: ['vc', ['Open lung', -8.4, -0.5], ['Open lung', 8.4, -2.6], HEART, SPINE], ards: ['ards', ['Open lung', -6, 4.4], ['Closed lung', -8, -3.6], ['Closed lung', 8.4, -4.2], HEART, SPINE], ards12: ['ardspeep12', ['Open lung', -8, 2.6], ['Still closed', -8, -4.6], ['Still closed', 8.4, -4.8], HEART, SPINE],
+    supine: ['ardssafe', ['Open lung', -8, 2.6], ['Still closed', -8, -4.6], ['Still closed', 8.4, -4.8], HEART, SPINE], prone: ['ardsprone', ['Open lung', -8.2, -2.6], ['Open lung', 9.4, -2.6], ['Closed lung', -5.2, 5.6], HEART, SPINE] };
+  // a patient of the ventilator lessons in one state, some time after the settings were made
+  const begin = (w, [pat, set, , , cs, act]) => { const S = w.__sim; S.APP.loadCase(cs || 'normal-vent'); Object.assign(S.Sx.pat, pat); Object.assign(S.Sx.vent, cs ? { mode: 'VC' } : { mode: 'VC', VT: 450, RR: 14, PEEP: 5, FiO2: 40, Flow: 60, Pause: 0.3 }, set || {}); Object.assign(S.VSCR, { plain: true, only: [], frozen: false, loops: false }); if (act) S.APP.act(act); S.run(act ? 60 : 30); return S; };
+  // what is front and back on the slice through the chest, and the names on it
+  const caption = (w, d, on, prone, names) => { d.querySelectorAll('.vcap,.vnm').forEach(e => e.remove()); clearInterval(w.__nameT); const at = on && d.querySelector('[data-gs]'); if (!at) return; const line = (c, h) => { const e = d.createElement('div'); e.className = c; e.innerHTML = h; at.append(e); return e; };
+    line('vcap t', prone ? 'His back, now on top' : 'Front of his chest'); line('vcap b', `${prone ? 'Front of his chest: he lies on it' : 'His back: he lies on it'}<i>Black: open lung with air. Gray: lung without air.</i>`);
+    const C = w.__sim.C, V = (x, y, z) => C.get().camera.position.clone().set(x, y, z), l = (names || []).map(([t, x, z]) => [line('vnm', t), x, z]); let was = 0;
+    const put = () => { const a = at.clientWidth / at.clientHeight; if (a && Math.abs(a - was) > 0.02) { was = a; C.flyTo(V(0, 0, 0), V(0, -1, prone ? -0.001 : 0.001), Math.max(31, (names ? 36 : 31) / a) / 0.808, true); }   // the whole slice, whatever the shape of the place
+      for (const [e, x, z] of l) { const p = C.project(V(x, -1, z)); e.style.left = p.x + 'px'; e.style.top = p.y + 'px'; } }; put(); w.__nameT = setInterval(put, 400); };
   window.LIVE = {
+    scan: { name: 'Slice through his chest', ids: { lungs: Object.keys(SCAN) }, called: ref => ref === 'healthy' ? 'Healthy lungs' : 'His lungs',
+      go(w, ref, d) { const S = begin(w, VENT[SCAN[ref][0]]); d.documentElement.classList.add('g-scan'); S.APP.focus({ cbfocus: { cut: 'ax', d: -1, far: 0.6 } }); caption(w, d, true, ref === 'prone', SCAN[ref].slice(1)); },
+      on: d => !!d.querySelector('.vnm'), shut(w, d) { caption(w, d); d.documentElement.classList.remove('g-scan'); Object.assign(w.__sim.VSCR, { plain: false, only: null }); } },
     vent: { name: 'Lungs and screen', panel: '#popV', cls: 'g-vent', ids: { lungs: Object.keys(VENT) },
       go(w, ref, d) {
-        const S = w.__sim, [pat, set, look, hold] = VENT[ref]; if (w.__vent === ref && this.on(d)) return; w.__vent = ref; clearInterval(w.__ventT);
-        S.APP.loadCase('normal-vent'); Object.assign(S.Sx.pat, pat); Object.assign(S.Sx.vent, { mode: 'VC', VT: 450, RR: 14, PEEP: 5, FiO2: 40, Flow: 60, Pause: 0.3 }, set || {}); Object.assign(S.VSCR, { plain: true, only: [], frozen: false, loops: false }); S.run(30);
-        if (look === 'cor') S.APP.focus({ cbfocus: { cut: 'cor' } }); else S.APP.view(look || 'front'); if (look !== 'cor') S.APP.setFlow('air', true); S.openVent(); if (hold) { S.Ph.hold(hold); w.__ventT = setInterval(() => S.Ph.hold(hold), 9000); }
-      }, on: d => !!d.querySelector('#popV.on .vc-scr.big'),
-      shut(w, d) { clearInterval(w.__ventT); w.__vent = null; Object.assign(w.__sim.VSCR, { plain: false, only: null }); w.__sim.APP.setFlow('air', false); d.querySelector('#popV')?.classList.remove('on'); } },
+        const [, , look, hold, , act] = VENT[ref]; if (w.__vent === ref && this.on(d)) return; w.__vent = ref; clearInterval(w.__ventT); const S = begin(w, VENT[ref]);
+        const cut = look === 'cor' || look === 'ax'; if (cut) S.APP.focus({ cbfocus: look === 'ax' ? { cut: 'ax', d: -1, far: 0.98 } : { cut: 'cor' } }); else { S.APP.view(look || 'front'); S.APP.setFlow('air', true); } S.openVent(); this.cap(w, d, look === 'ax', act === 'prone'); if (hold) { S.Ph.hold(hold); w.__ventT = setInterval(() => S.Ph.hold(hold), 9000); }
+      },
+      cap: caption,
+      on: d => !!d.querySelector('#popV.on .vc-scr.big'),
+      shut(w, d) { clearInterval(w.__ventT); w.__vent = null; caption(w, d); Object.assign(w.__sim.VSCR, { plain: false, only: null }); w.__sim.APP.setFlow('air', false); d.querySelector('#popV')?.classList.remove('on'); } },
     evdin: { name: 'Going in, 3D', sims: ['brain-sim'], n: 9, go: (w, n) => w.EVDREAL.insGo(+n), shut: w => { w.eval('SC&&(SC.dev={})'); } },
     evdtip: { name: 'Tip in 3D', sims: ['brain-sim'], n: 8, go: (w, n) => w.EVDREAL.placeSet(['ok', 'third', 'contra', 'short', 'lat', 'deep', 'left', 'both'][+n]) },
     // the device on the body, with the simulator's own best view and labels

@@ -1,37 +1,37 @@
 // Page wiring for the kidney simulator: levels, views and tools, tap-anything info cards (movable, resizable),
 // cases, the live lab strip and monitor, the labs and gas calculators, and the tabs. Treat, Dialysis and Exam review
 // live in their own modules.
-import * as C from './core.js?v=741';
+import * as C from './core.js?v=750';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {buildNephron, setNephState, N} from './nephron.js?v=741';
-import {buildLobule, L as LOB} from './lobule.js?v=741';
-import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=741';
+import {buildNephron, setNephState, N} from './nephron.js?v=750';
+import {buildLobule, L as LOB} from './lobule.js?v=750';
+import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=750';
 const travelIdx = () => TRV.idx || 0;
 // which cell close-up and which travel stop belong to each nephron info key
 const CELL_OF = {n_pct:'pct', n_pst:'pct', n_tdl:'tdl', n_tal_thin:'atl', n_tal:'tal', n_md:'md', n_dct:'dct', n_cnt:'pc', n_cd:'pc', n_glom:'glom', n_bc:'glom', n_crescent:'glom', n_aff:'jga', n_eff:'jga', n_jg:'jga', n_mes:'jga', l_glom:'glom', l_aff:'jga', l_cd:'pc', l_bell:'imcd', l_jux_tal:'tal', l_sup_tal:'tal', l_jux_pct:'pct', l_sup_pct:'pct', l_jux_dct:'dct', l_sup_dct:'dct', l_jux_thin:'tdl', l_sup_thin:'tdl', l_jux_pst:'pct', l_sup_pst:'pct'};
 const STOP_OF = {n_art:'art', n_aff:'aff', n_jg:'aff', n_glom:'glom', n_bc:'glom', n_pct:'pct', n_pst:'pst', n_tdl:'tdl_o', n_tal_thin:'tal_thin', n_tal:'tal_m', n_md:'md', n_mes:'md', n_dct:'dct', n_cnt:'cnt', n_cd:'ccd'};
-import {openCell, CELLS} from './cell.js?v=741';
-import {buildPins, KP} from './kpins.js?v=741';
-import {P, reset, step, drawMonitor, ECG, NORMAL, derive} from './phys.js?v=741';
-import {CASES, GROUPS, caseById} from './cases.js?v=743';
-import {INFO, infoKey, cellSVG} from './info.js?v=741';
-import {IMG, imgFig} from './images.js?v=741';
-import {initRail} from './rail.js?v=741';
-import {LABINFO} from './labinfo.js?v=741';
-import {initTreat} from './treat.js?v=743';
-import {initQuiz} from './quiz.js?v=743';
-import {initDial} from './dial.js?v=741';
-import {openDemo, DEMOS} from './devdemo.js?v=741';
-import {openCut, hasCut} from './cutaway.js?v=729';
-import {initDevBest, devBest} from './devbest.js?v=741';
-import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=741';
-import './casesmore.js?v=743';
-import './cases3.js?v=743';
-import './cases4.js?v=743'; import './cases5.js?v=743';
-import './tl1.js?v=741';
-import './tl2.js?v=741';
-import './tl3.js?v=741';
-import './tl4.js?v=741';
+import {openCell, CELLS} from './cell.js?v=750';
+import {buildPins, KP} from './kpins.js?v=750';
+import {P, reset, step, drawMonitor, ECG, NORMAL, derive} from './phys.js?v=750';
+import {CASES, GROUPS, caseById} from './cases.js?v=750';
+import {INFO, infoKey, cellSVG} from './info.js?v=750';
+import {IMG, imgFig} from './images.js?v=750';
+import {initRail} from './rail.js?v=750';
+import {LABINFO} from './labinfo.js?v=750';
+import {initTreat} from './treat.js?v=750';
+import {initQuiz} from './quiz.js?v=750';
+import {initDial} from './dial.js?v=750';
+import {openDemo, DEMOS} from './devdemo.js?v=750';
+import {openCut, hasCut} from './cutaway.js?v=750';
+import {initDevBest, devBest} from './devbest.js?v=750';
+import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=750';
+import './casesmore.js?v=750';
+import './cases3.js?v=750';
+import './cases4.js?v=750'; import './cases5.js?v=750';
+import './tl1.js?v=750';
+import './tl2.js?v=750';
+import './tl3.js?v=750';
+import './tl4.js?v=750';
 const {S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -541,7 +541,7 @@ initSteps({UI, P, derive, popup, focusKey,
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {
-  let RTX = {}; import('./tx.js?v=741').then(m => { RTX = m.TX; }).catch(() => {});
+  let RTX = {}; import('./tx.js?v=750').then(m => { RTX = m.TX; }).catch(() => {});
   const targets = c => (TL[c.id] || []).map(s => Array.isArray(s) ? s[4] : s.go).filter(Boolean).map(String);
   const show = () => document.querySelector('#cshow')?.click();
   const stop = id => { const i = STOPS.findIndex(x => x.id === id); if (i >= 0) { C.setLevel('nephron', true); goStop(i, {open:false}); return true; } return false; };

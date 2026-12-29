@@ -16,12 +16,12 @@ stands: lungs:normal-vent                this lesson is played wherever the guid
 A paragraph. - list item                 (each on its own line; everything stays in the order it is written)
 h: Heading                               a heading inside a page
 why: | tip: | watch: | warn:             a box under the text
-how: a ; b                               how it is done, step by step
+how: a ; b                               how it is done, step by step; open in a skill lesson, folded in the guided lesson of a case
 num: value | what it is | why it matters for this patient | codes     one number with its reason and its source
 err: mistake | why it is dangerous | what to do instead               one common mistake
 sum: what is worked out | the sum | what it means                      a sum on a line of its own
-[code]                                   a source right behind the sentence it belongs to; codes are in ../notes/sources.txt, one per bracket
-table: head | head      row: cell | cell
+[code]                                   a source right behind the sentence it belongs to; codes (small letters and two digits) are in ../notes/sources.txt, one per bracket
+table: head | head      row: cell | cell      one table on a page; where it is too wide for a phone, it is shown row by row
 src: name | https://...                  under a question it goes to the page before
 
 ? Question | topic | pictures            one "+ right || why" and three "- wrong || why"; the build shuffles them
@@ -46,7 +46,9 @@ treatments, and last what to watch.
   one a treatment step shows. `institution/eye.js` moves the camera on when a page would open on the same 3D view as the page before.
 
 - `x:vent/<state>` the ventilator screen beside the breathing lungs in one given state (`VENT` in `institution/live.js`: vc, big, small, hold, pc, ps, stiff, tight,
-  trap and more). A button can have its own name: `x:vent/stiff=Stiff lungs;x:vent/vc=His lungs`.
+  trap and more; `ards…` and `asth…` are the patients of those two lessons). A button can have its own name: `x:vent/stiff=Stiff lungs;x:vent/vc=His lungs`.
+- `x:scan/<state>` a slice through the chest as on a CT scan, large and with names (healthy, ards, ards12, supine, prone). It is the live 3D model: more PEEP opens the gray
+  part of the slice, and in the belly position the back opens (`lungVolumes()` in lungs/phys.js, `updateVisuals` in lungs/path.js).
 
 Hands-on exercises: `institution/hands.js` drives a device panel that a simulator already has (defibrillator, ventilator, drips, dialysis
 settings), with `panel` the part of the simulator to show and `also` a second part above it. `institution/bench.js` holds the small working
@@ -54,7 +56,9 @@ models we draw ourselves (bladder irrigation, dialysis machine, belly dialysis b
 that are written in the report) and what to say at the end. Every task needs `say`: what just happened and why, in plain words, with the numbers
 of this patient. It stays under the finished task. A task with `pick` is a question with answers inside the exercise (`[answer, why not, right?]`), and
 `acts` are buttons; the third entry names the tasks they belong to. `only` names the dials and buttons of the ventilator that the exercise needs; all
-others are hidden, and on a phone the dials take the place of the 3D model.
+others are hidden, and on a phone the dials take the place of the 3D model. `look: 'ax'` keeps the slice through the chest beside the dials, also on a
+phone. A `hint` can be a function, so that it names the numbers of the moment. `node tools/institution/build.mjs` does not play the exercises: play each one
+to the end after a change in hands.js or in the ventilator model.
 
 Reasons: every answer of every question has one. A wrong pick says why this answer is not the best one here, what it would do or what is
 still missing, and never names the right answer ("The heart answers well. More current would only hurt more."). A right pick says why it is

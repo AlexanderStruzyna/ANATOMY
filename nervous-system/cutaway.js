@@ -3,15 +3,15 @@
 // (needle, guidewire, dilator, catheter, balloon, tunnel) and the physiology running (blood, urine, dialysate).
 // Tap a layer to read about it. Scenes and text live in cutspecs.js. Opened from the device view and the device list.
 // Shared copy (root cutaway.js, copied into each simulator folder with cutlib.js). Loaded as
-// <script type="module" src="cutaway.js?v=729" data-sim="<folder>" [data-three="../nervous-system/"]>. Exposes
+// <script type="module" src="cutaway.js?v=745" data-sim="<folder>" [data-three="../nervous-system/"]>. Exposes
 // window.__cut = {has(key), open(key), list()}; the shared device view (devview.js) adds a "🔍 Insertion cutaway" button for
 // any device that has a scene. Every sim also gets a "🔍 Insertion cutaways" button in its study dock (a list of its scenes),
 // "🔍 Insertion cutaway" chips on its own floating cards whose heading names a device (KW in cutlib2.js), and ?cut=<scene>.
 // three.js loads only when a cutaway is first opened (data-three gives its folder; default this folder).
 import {makeBody} from '../cutbody.js?v=330';
 import {makeWhy} from '../cutfx.js?v=330';
-import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=729';
-import {CUT2, MAP2, KW} from './cutlib2.js?v=729';
+import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=750';
+import {CUT2, MAP2, KW} from './cutlib2.js?v=750';
 const CUT = {...CUT1, ...CUT2}, MAP = {...MAP1};
 for (const [k, m] of Object.entries(MAP2)) MAP[k] = {...(MAP[k] || {}), ...m};
 let THREE, OrbitControls, CLIP;
@@ -83,7 +83,7 @@ function ensure(host) {
   if (R3 && R3.canvas === cv) return R3;
   if (R3) { R3.renderer.dispose(); }
   const renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:false});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true; renderer.setClearColor(0x0b1218);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 3)); renderer.localClippingEnabled = true; renderer.setClearColor(0x0b1218);
   const scene = new THREE.Scene(), pivot = new THREE.Group(), camera = new THREE.PerspectiveCamera(36, 1, 0.1, 400);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x2a3340, 1.05)); const d = new THREE.DirectionalLight(0xffffff, 1.5); d.position.set(6, 14, 12); scene.add(d);
   const d2 = new THREE.DirectionalLight(0xbfd8ff, 0.5); d2.position.set(-10, 4, 6); scene.add(d2);

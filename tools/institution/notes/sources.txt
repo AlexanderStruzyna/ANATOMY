@@ -76,7 +76,7 @@ idaru17 | RE-VERSE AD, N Engl J Med 2017 | https://pubmed.ncbi.nlm.nih.gov/28693
 annexa24 | ANNEXA-I, N Engl J Med 2024 | https://pubmed.ncbi.nlm.nih.gov/38749032/
 cereb19 | Bleeds in the cerebellum, JAMA 2019 | https://pubmed.ncbi.nlm.nih.gov/31593272/
 enrich24 | ENRICH, N Engl J Med 2024 | https://pubmed.ncbi.nlm.nih.gov/38598795/
-sbp160 | Review of blood pressure before closure, 2024 | https://pubmed.ncbi.nlm.nih.gov/39395550/
+sbpclose24 | Review of blood pressure before closure, 2024 | https://pubmed.ncbi.nlm.nih.gov/39395550/
 sahicm24 | Review for intensive care, Intensive Care Med 2024 | https://pmc.ncbi.nlm.nih.gov/articles/PMC11078858/
 isat05 | ISAT, Lancet 2005 | https://pubmed.ncbi.nlm.nih.gov/16139655/
 isatre07 | ISAT, second treatments, Stroke 2007 | https://pubmed.ncbi.nlm.nih.gov/17395870/
@@ -131,3 +131,25 @@ depth10 | BMJ 2010 (160 patients) | https://pmc.ncbi.nlm.nih.gov/articles/PMC297
 revise24 | REVISE, NEJM 2024 (4,821 patients) | https://pubmed.ncbi.nlm.nih.gov/38875111/
 winters67 | Winters formula, Annals of Internal Medicine 1967 | https://pubmed.ncbi.nlm.nih.gov/6016545/
 acid22 | StatPearls, acid and base in the body, 2022 | https://pubmed.ncbi.nlm.nih.gov/29939584/
+berlin12 | Berlin definition of ARDS, JAMA 2012 (4,457 patients) | https://pubmed.ncbi.nlm.nih.gov/22797452/
+ardsdef24 | Global definition of ARDS, 2024 | https://pubmed.ncbi.nlm.nih.gov/37487152/
+ats24 | American Thoracic Society guideline on ARDS, 2024 | https://pubmed.ncbi.nlm.nih.gov/38032683/
+esicm23 | European guideline on ARDS, 2023 | https://pubmed.ncbi.nlm.nih.gov/37326646/
+lungsafe16 | LUNG SAFE, JAMA 2016 (459 intensive care units) | https://pubmed.ncbi.nlm.nih.gov/26903337/
+death05 | Causes of death in ARDS, Chest 2005 | https://pubmed.ncbi.nlm.nih.gov/16100134/
+baby05 | The baby lung, 2005 | https://pubmed.ncbi.nlm.nih.gov/15812622/
+peep10 | Three studies on PEEP together, JAMA 2010 | https://pubmed.ncbi.nlm.nih.gov/20197533/
+art17 | ART, JAMA 2017 (1,010 patients) | https://pubmed.ncbi.nlm.nih.gov/28973363/
+loco20 | LOCO2, NEJM 2020 (205 patients) | https://pubmed.ncbi.nlm.nih.gov/32160661/
+proseva13 | PROSEVA, NEJM 2013 (466 patients) | https://pubmed.ncbi.nlm.nih.gov/23688302/
+pronegas14 | PROSEVA, second analysis, 2014 | https://pubmed.ncbi.nlm.nih.gov/24528322/
+acurasys10 | ACURASYS, NEJM 2010 (340 patients) | https://pubmed.ncbi.nlm.nih.gov/20843245/
+rose19 | ROSE, NEJM 2019 (1,006 patients) | https://pubmed.ncbi.nlm.nih.gov/31112383/
+dexa20 | DEXA-ARDS, Lancet Respiratory Medicine 2020 | https://pubmed.ncbi.nlm.nih.gov/32043986/
+steroid06 | Steroid in late ARDS, NEJM 2006 | https://pubmed.ncbi.nlm.nih.gov/16625008/
+factt06 | FACTT, NEJM 2006 (1,000 patients) | https://pubmed.ncbi.nlm.nih.gov/16714767/
+eolia18 | EOLIA, NEJM 2018 (249 patients) | https://pubmed.ncbi.nlm.nih.gov/29791822/
+no16 | Cochrane review on nitric oxide, 2016 | https://pubmed.ncbi.nlm.nih.gov/27347773/
+hfov13 | OSCILLATE, NEJM 2013 (548 patients) | https://pubmed.ncbi.nlm.nih.gov/23339639/
+ardsfive11 | Five years after ARDS, NEJM 2011 | https://pubmed.ncbi.nlm.nih.gov/21470008/
+ssc21 | Surviving Sepsis Campaign 2021 | https://pubmed.ncbi.nlm.nih.gov/34605781/

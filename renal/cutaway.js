@@ -4,9 +4,9 @@
 // Tap a layer to read about it. Scenes and text live in cutspecs.js. Opened from the device view and the device list.
 import {makeBody} from '../cutbody.js?v=330';
 import {makeWhy} from '../cutfx.js?v=330';
-import {THREE} from './core.js?v=741';
-import {OrbitControls} from './OrbitControls.js?v=741';
-import {CUT} from './cutspecs.js?v=729';
+import {THREE} from './core.js?v=750';
+import {OrbitControls} from './OrbitControls.js?v=750';
+import {CUT} from './cutspecs.js?v=750';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const rich = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(/ *\/\/ */).map((p, i, a) => a.length > 1 ? `<p>${p}</p>` : p).join('');   // **bold** and // for a new paragraph (tools/cellview/words/cuts.txt)
@@ -59,7 +59,7 @@ function ensure(host) {
   if (R3 && R3.canvas === cv) return R3;
   if (R3) { R3.renderer.dispose(); }
   const renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:false});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true; renderer.setClearColor(0x0b1218);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 3)); renderer.localClippingEnabled = true; renderer.setClearColor(0x0b1218);
   const scene = new THREE.Scene(), pivot = new THREE.Group(), camera = new THREE.PerspectiveCamera(36, 1, 0.1, 400);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x2a3340, 1.05)); const d = new THREE.DirectionalLight(0xffffff, 1.5); d.position.set(6, 14, 12); scene.add(d);
   const d2 = new THREE.DirectionalLight(0xbfd8ff, 0.5); d2.position.set(-10, 4, 6); scene.add(d2);

@@ -1,7 +1,7 @@
 // Core viewer: loads the BodyParts3D thorax (lobes, airways, pulmonary vessels, heart, chest wall), builds realistic
 // materials, moves everything with one shared breathing/disease deformation field, and renders solid stencil-capped slices.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=742';
+import {OrbitControls} from './OrbitControls.js?v=750';
 export {THREE};
 
 export const LAYERS = [
@@ -154,7 +154,8 @@ float lungPath(vec3 p, int lobe, inout vec3 col, inout float rough, inout float 
   float dep = clamp(0.5 - dot(p,uG)/16.0, 0.0, 1.0);        // 0 non-dependent .. 1 most dependent
   float n1=fbm(p*1.3), n2=vn(p*4.0);
   // ARDS: heavy, wet, dusky dependent lung; patchy elsewhere
-  if(uDiff.x>0.0){ float w=uDiff.x*clamp(smoothstep(0.25,0.75,dep+0.25*(n1-0.5))*0.9 + 0.35*smoothstep(0.55,0.8,n1),0.0,1.0);
+  if(uDiff.x>0.0){ float o=uDiff2.z, w=uDiff.x*clamp(smoothstep(0.25+o,0.75+o,dep+0.25*(n1-0.5))*0.9 + 0.35*smoothstep(0.55+0.6*o,0.8+0.6*o,n1),0.0,1.0);   // o: how far PEEP has opened it, uDiff2.w: the open part is overstretched
+    dens-=uDiff2.w*smoothstep(0.6,0.25,dep)*0.6;
     col=mix(col, mix(vec3(0.42,0.1,0.12),vec3(0.55,0.2,0.2),n2), w*0.9); rough=mix(rough,0.35,w); dens=max(dens,w*0.9); }
   // pulmonary edema: perihilar "bat wing" plus dependent fluid
   if(uDiff.y>0.0){ vec3 hs=side==0?vec3(-2.0,3.0,-1.5):vec3(2.5,3.0,-1.5); float w=uDiff.y*clamp(exp(-dot(p-hs,p-hs)/45.0)*1.3+0.45*dep+0.2*(n1-0.5),0.0,1.0);
@@ -329,7 +330,7 @@ export async function init(stage, onProgress) {
   if (!renderer.getContext()) throw new Error('WebGL is not available in this browser');
   noiseHead();
   renderer.debug.onShaderError = (gl, prog, vs, fs) => { const log = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || ''); emit('error', 'Graphics shader failed: ' + log.slice(0, 400)); };
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=742').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=750').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
   renderer.localClippingEnabled = true;
   stage.prepend(renderer.domElement);
@@ -372,7 +373,7 @@ export async function init(stage, onProgress) {
 }
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=742')).unpackMesh('lungs.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=750')).unpackMesh('lungs.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   try {
     const res = await fetch('lungs.bin?v=2');
     const ct = res.headers.get('content-type') || '';
@@ -522,6 +523,7 @@ export function setCut(on, n, d, name) {
   if (!caps.length) buildCaps();
   clipPlane.normal.copy(S.cut.n); clipPlane.constant = S.cut.d;
   for (const m of S.meshes) { m.material.clippingPlanes = on ? [clipPlane] : null; }
+  if (window.__X3D) window.__X3D.clip = on ? [clipPlane] : null;   // extra parts that load later are cut as well
   for (const k in MATS) { MATS[k].clippingPlanes = on ? [clipPlane] : null; MATS[k].needsUpdate = true; }
   U.uCutOn.value = on ? 1 : 0;
   placeCaps(); syncCaps();
