@@ -328,7 +328,7 @@ The atria and ventricles have lost contact. Below the block a backup pacemaker t
 why: Flow is rate times the volume of each beat. The heart can fill more and squeeze harder, but not enough to make up for a rate of 30.
 @walk 7
 # Who needs it
-## Slow is a number. Unstable is the reason | g6b;g6
+## Slow is a number. Unstable is the reason | g6b;x:mol/m3r-2~atropine=Atropine at work, 3D;g6
 Treat when the slow rate causes low pressure, confusion, chest pain, shock or heart failure.
 - Atropine 1 mg into the vein, again every 3 to 5 minutes, up to 3 mg.
 - If it does not work: pacing through the skin, or a drip: dopamine 5 to 20 mcg/kg/min or epinephrine 2 to 10 mcg/min.
@@ -588,7 +588,7 @@ num: Under 10 mmHg: push harder, change the person, look at the tube ; Sudden ju
 - The dose of epinephrine, up to 5 mg || High doses do not improve survival.
 - The breathing tube, for one size larger || The size of the tube does not change this.
 # The two roads
-## Shock or no shock | g6b;g6
+## Shock or no shock | g6b;x:mol/b1ar-2=Where epinephrine works, 3D;x:mol/ap-7=Amiodarone at work, 3D
 table: | Shock: VF or pulseless VT | No shock: asystole or PEA
 row: First | Shock at once | CPR and epinephrine at once
 row: Epinephrine 1 mg | After the first shocks fail, then every 3 to 5 min | As soon as there is a line, then every 3 to 5 min

@@ -166,7 +166,7 @@ Again he takes no breaths himself. The breath stays at 450 mL. You have one dial
 # Oxygen and PEEP
 @cell lungs/vent-settings 2 | Oxygen
 
-## How much oxygen is enough? | x:vent/vc
+## How much oxygen is enough? | x:mol/hgb-2=Oxygen docks, 3D;x:vent/vc=His ventilator
 <b>FiO2</b> is the share of oxygen in the gas that he breathes. The air of a room has 21%. The dial goes up to 100%. Think of oxygen as a medicine: it has a right dose, and there is a too little and a too much.
 h: Why too little is dangerous
 Oxygen travels on hemoglobin, the red protein in the blood. Down to a pressure of about 60 mmHg it stays about 90% full. Below that it empties quickly, like a road that ends at a cliff. Up there a small loss does not matter. At the edge it costs a lot.
@@ -480,6 +480,8 @@ Go back to the ventilator and check the settings and the hoses
 
 # Every day
 @cell lungs/vent-wake 0-2 | How deeply should he sleep?
++1 pics: x:mol/mor-2=A pain medicine at work, 3D
++2 pics: x:mol/gabaa-2~sleep=A sleep medicine at work, 3D
 
 ## The morning round: small things that save lives | lungs/vent-wake/1
 Most of the harm in the days on a ventilator does not come from a wrong dial. It comes from lying still, from germs, and from too much sleep medicine. Go through the same list every morning.
@@ -849,20 +851,20 @@ The findings in the table come from the large study [proseva13]. How to turn a p
 - Raise PEEP to 20 first, because that is easier for the team || Her plateau of 27 would go far over 30, and her blood pressure would fall.
 
 # If this is not enough
-## Muscle relaxant: for a few, for a short time | g9p;g9
+## Muscle relaxant: for a few, for a short time | x:mol/nachr-3=The receptor, blocked, 3D;g9p;g9
 Sometimes a patient pulls against the ventilator so hard that his lungs are stretched in spite of small settings. You see it on the screen: two breaths on top of each other, or a dent in the yellow curve while the air goes in. A muscle relaxant such as cisatracurium stops this.
 how: First look for the reason: pain, fever, too little flow, a breath that is too small for his hunger for air ; Then deepen the sleep medicine ; Only then give the muscle relaxant, always on top of deep sleep, never instead of it ; Stop it every day and look if he still needs it, and end it after 48 hours at the latest
 num: 24 against 33 of 100 | Deaths within 28 days with and without 48 hours of muscle relaxant, in 340 patients in 2010. | This made it popular. | acurasys10
 num: No difference | in 1,006 patients in 2019, when the others were kept only lightly asleep. | So it does not help everybody. The American guideline suggests it in early severe ARDS, the newest one from 2026 prefers that patients breathe a little themselves. | rose19 ats24 vent26
 err: Paralyzed but awake | A muscle relaxant takes away every movement, but not the pain and not the fear. He could not tell anyone. | Make sure that he is deeply asleep first, and watch his brain waves or his pulse and pressure.
 
-## Steroid: early, or not at all | g9
+## Steroid: early, or not at all | x:mol/gr-2=The steroid at work, 3D;g9
 Steroids calm the inflammation that makes the walls leak. A usual course is dexamethasone 20 mg a day for 5 days, then 10 mg a day for 5 days.
 num: 21 against 36 of 100 | Deaths within 60 days with and without this course, in 277 patients with ARDS. | They also came off the ventilator almost 5 days earlier. | dexa20
 num: Not after 14 days | More patients died when a steroid was started two weeks or later after the beginning. | By then the lung is busy with repair, and the steroid gets in the way. | steroid06
 warn: Steroids raise the blood sugar, and he has diabetes. Measure it every 4 hours at least, and every hour if he needs an insulin drip.
 
-## Fluid: enough for the shock, then as little as possible | g7
+## Fluid: enough for the shock, then as little as possible | x:mol/b1ar-2~norepi=Norepinephrine at work, 3D;x:mol/nkcc-3=The diuretic in the kidney, 3D;g7
 The walls of his lungs leak like a wet paper bag. Every extra liter in his veins pushes more water into the air sacs. In the first hours he needed fluid, because his blood pressure was falling. He has had 5 liters. Now the shock is held by norepinephrine, and the direction changes: no more fluid "just in case", and a diuretic, a medicine that makes the kidneys pass more water, as soon as his blood pressure allows it.
 num: 2.5 days less | on the ventilator in the first 28 days, with little fluid compared with much, in 1,000 patients with inflamed lungs. | The number of deaths was the same, and the kidneys did not suffer. | factt06
 num: 65 mmHg | The goal for the middle blood pressure in shock. | Below it the kidneys and the brain get too little blood. Higher goals need more medicine and bring most patients nothing. | ssc21
@@ -901,7 +903,7 @@ ECMO in an experienced center
 - It brings bleeding and clots. All the gentler steps come first.
 
 # The cause, and every day
-## Treat what started it | g10;g10b
+## Treat what started it | x:mol/pbp2a-3=An antibiotic at work, 3D;g10;g10b
 No setting heals his lungs. It only wins the time in which they heal themselves, and that begins when the infection is beaten.
 - <b>He got his first antibiotics in the emergency room.</b> In septic shock they belong into the vein within the first hour, because the risk of death climbs with every hour of delay [ssc21].
 - <b>The mucus from his lungs has now grown a germ,</b> <i>Streptococcus pneumoniae</i>. So the team can change from two broad antibiotics to one that fits exactly.
@@ -1309,7 +1311,6 @@ table: What narrows the airway | What helps | How fast
 row: The muscle ring around it is cramped | Albuterol, and ipratropium together with it | Within minutes
 row: The wall is swollen and inflamed | A steroid | It begins after some hours
 row: Thick mucus plugs the opening | Time, moist warm air, suction, and in rare cases a look with a camera | Days
-Look at the first picture. The blue shape is a real protein in the wall of a muscle cell, a <b>receptor</b>. The small thing in its middle is <b>albuterol</b>. As soon as it lies there, the receptor changes its shape, and inside the cell a signal starts that makes the muscle let go.
 <b>Albuterol</b> gives the muscle the signal to let go. <b>Ipratropium</b> blocks a nerve signal that tells them to squeeze. In a severe attack you give both, because they work in two different ways.
 num: 2.5 to 5 mg every 20 minutes, three times | Albuterol as a mist in the first hour, then every 1 to 4 hours. Ipratropium 0.5 mg goes with it. | With an inhaler it is 4 to 8 puffs through a chamber that is built into the hose. Both ways work equally well. | asth25
 how: Put the nebulizer or the inhaler chamber into the hose for the way in, close to the tube ; If you use an inhaler, press it at the beginning of a breath ; Take away the filter that keeps the air moist while the medicine runs, because it catches the mist, and put it back afterward ; Listen, and look at the peak: if it falls, the airways are opening
@@ -1318,26 +1319,23 @@ err: Judging the medicine by the sound alone | A silent chest that begins to whe
 
 ## The steroid: give it early, because it is slow | x:mol/gr-2=The steroid at work, 3D; g8p=Into the cell
 A steroid goes into the cells and switches off the genes that keep the inflammation running. This takes hours. That is why it belongs into the first hour, although nobody sees an effect at first.
-In the picture you see the protein that waits for the steroid inside the cell. The steroid lies in its pocket, and the protein closes over it like a lid. Only then can it go to the genes.
 num: Within 1 hour | after arrival she should have the first dose. | Every hour that it comes later is one more hour with swollen airways. | gina26
 num: 40 to 50 mg of prednisone a day | or the same strength of another steroid, for 5 to 7 days. | Then you can stop from one day to the next, without getting slowly down. | asth25 gina26
 num: More than 240 mg a day | of methylprednisolone is too much. | Patients stayed on the ventilator longer and had more infections. | asth25
 watch: The blood sugar climbs. Check it every 4 to 6 hours.
 err: Leaving the steroid out, because "she already has albuterol" | Albuterol opens the muscle for some hours. The swollen wall stays, and the attack comes back. | Both, from the first hour on.
 
-## Magnesium, ketamine and the rest | x:mol/nmda-3=Ketamine at work, 3D; x:mol/cav-2=Calcium enters a muscle cell, 3D
+## Magnesium, ketamine and the rest | x:mol/nmda-3=Ketamine at work, 3D; x:mol/cav-2~magnesium=Magnesium stands in the way, 3D
 table: Medicine | What it does | When
 row: Magnesium 2 g into the vein over 20 minutes | Keeps calcium out of the muscle cells, so they let go | Once, if the first hour of treatment was not enough
 row: Propofol or ketamine | Let her sleep. Both also relax the airways a little | As long as she needs deep sleep
 row: Antibiotics | Kill bacteria. Her attack came from a virus | Only with signs of pneumonia
 row: Theophylline | An old medicine that relaxes the muscle | No longer: it does little and disturbs the heart rhythm
-The first picture shows how ketamine puts her to sleep: it plugs a channel in the wall of a nerve cell, so the cell cannot pass on its signal. The second picture shows calcium that streams into a muscle cell and makes it squeeze. Magnesium stands in its way.
 num: 2 g over 20 minutes | of magnesium kept some patients out of the hospital when the first treatment had failed. | For patients on a ventilator nobody has tested it well. She has already had her dose in the emergency room. | gina26 asth25
 num: 68 before, 64 after | Carbon dioxide in 38 ventilated patients who got ketamine as a drip. | That is no real improvement, and half of them had a low blood pressure. Ketamine is a good sleep medicine for her, but it is not a cure for asthma. | asthket26
 
 ## Muscle relaxant: only as long as it is needed | x:mol/nachr-3=The receptor, blocked, 3D; lungs/vent-wake/2=Deep sleep
 With the relaxant from the intubation, her muscles are limp. That helps in the first hours: she does not pull against the machine, and you can measure the pressures correctly. But the combination of a relaxant and a steroid can damage the muscles.
-The picture shows the receptor on a muscle. Normally the messenger of the nerve sits down on it in two places, the channel opens, and the muscle pulls. Here both places are taken, so nothing opens. In the picture it is the poison of a snake that blocks them. The relaxant uses the same two places.
 num: 20 of 69 against 0 of 38 | patients became very weak, with steroid plus relaxant and with the steroid alone. | 18 of the 20 had been given the relaxant for more than a day. | weak96
 num: 12 days against 2 days | on the ventilator, for patients who became weak and for those who did not. | It also happened after long deep sleep without any relaxant. So wake her as soon as it is safe. | weak09
 how: First try deep sleep and pain medicine alone ; If she still fights the ventilator, give a single dose ; Look every few hours whether she needs another one ; Stop it as soon as the trapped pressure is low
@@ -1459,7 +1457,7 @@ err: Sending her home with prednisone tablets and a new albuterol inhaler | Afte
 ## 99% is too much for him | x:mol/hgb-2=Oxygen docks, 3D; g5@lungs:copd=His chest
 In the ambulance he got as much oxygen as possible, because he was so short of breath. Nobody meant any harm. But in lungs like his, too much oxygen keeps the carbon dioxide in. There are two reasons.
 - <b>Blood runs to the wrong places.</b> Some parts of his lungs get hardly any fresh air. The body narrows the vessels there, so that the blood goes where the air is. A lot of oxygen opens these vessels again. Then blood runs past sacs without fresh air, and it keeps its carbon dioxide.
-- <b>The red cells let go.</b> They carry carbon dioxide too. When they are filled up with oxygen, there is less room for it, and it goes back into the blood. In the picture you see this red protein, <b>hemoglobin</b>. It takes up four molecules of oxygen, one after the other.
+- <b>The red cells let go.</b> They carry carbon dioxide too. When they are filled up with oxygen, there is less room for it, and it goes back into the blood.
 num: 88 to 92% | on the finger is the goal in COPD. | It is enough for the brain and the heart, and it does not push the carbon dioxide up. | asth25
 num: 4 against 9 of 100 | patients died when the ambulance aimed at 88 to 92%, and when it gave as much oxygen as possible. There were 405 of them. | One small change on the way to the hospital halved the number of deaths. | austin10
 how: Turn the oxygen down in steps, and watch the finger ; Use a mask with a fixed oxygen share of 24 or 28%, or a thin nasal tube with 1 to 2 liters ; Stop when the finger rests between 88 and 92% ; Draw a blood gas after 30 to 60 minutes
@@ -1542,7 +1540,6 @@ table: Medicine | How much | Why
 row: Albuterol and ipratropium | As a mist every hour at first, then every 2 to 4 hours, driven by air and not by oxygen | They open what can still be opened
 row: Prednisone | 40 mg a day for 5 days | It calms the inflammation of the attack
 row: An antibiotic | For 5 to 7 days | His mucus is green, and he needs a ventilator. Each of the two is a reason
-In the picture a medicine of the same family as ipratropium fills the place where the messenger of the nerve would sit. So the order to squeeze never arrives.
 num: 36 against 37 of 100 | had a new attack within half a year after 5 and after 14 days of prednisone. | Nine more days bring nothing but higher blood sugar and weaker bones. | reduce13
 
 ## Out with the tube, and back to the mask | lungs/vent-wake/3=Awake every day; g7p@lungs:copd=The mask again
