@@ -283,7 +283,7 @@
   function poke() { try { if (W.__X3D && typeof W.__X3D.redraw === 'function') W.__X3D.redraw(); } catch (e) {} }
 
   // ---------------------------------------------------------------- 3. the shader
-  var TAG = 'r3d8';
+  var TAG = 'r3d8', GEN = 0;      // GEN: one more each time the look is switched. three.js keeps the shaders of a material by name; found again under the old name they came back without our pictures (brown organs)
   var V_DECL = '\nvarying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nattribute vec4 r3dAx;\nattribute vec3 r3dQ;\nattribute vec4 r3dK;\nattribute float r3dT;\nuniform float r3dTh;\nuniform float r3dPx;\nvarying float vR3dW;\nvarying float vR3dS;\nvarying vec3 vR3dK;\nvarying float vR3dL;\nvarying float vR3dR;\nvarying float vR3dE;\nuniform float r3dBk;\n#ifdef R3D_BODY\nuniform vec4 r3dSp[ ' + SPOTS + ' ];\nuniform vec2 r3dSq[ ' + SPOTS + ' ];\nvarying vec2 vR3dH;\n#endif\n';     // r3dK: section 9
   // Under the skin: thin face muscles and nerves lie so close to it that bits of them came through. While the skin of the body
   // is shown, everything else counts as r3dBk cm deeper than it is (only for what covers what; its place in the picture stays).
@@ -561,7 +561,7 @@
     // the two would then ask each other forever ("Maximum call stack size exceeded" on every picture).
     w.toString = function () {
       if (busy) return String(s.orig); busy = true;    // asked from inside its own answer (a name that reads the hook): the hook underneath
-      try { return (s.keyFn ? s.keyFn.call(m) : String(s.orig)) + '|' + (ON ? TAG + (look() ? 'L' : 'S') + (GAMMA ? 'g' : '') + (s.K && s.K.uH ? s.K.uP ? 'b' : 'm' : '') : ''); }
+      try { return (s.keyFn ? s.keyFn.call(m) : String(s.orig)) + '|' + (ON ? TAG + (GEN || '') + (look() ? 'L' : 'S') + (GAMMA ? 'g' : '') + (s.K && s.K.uH ? s.K.uP ? 'b' : 'm' : '') : ''); }
       finally { busy = false; }
     };
     s.kf = function () { return w.toString(); }; s.kf.__r3d = s;
@@ -833,6 +833,7 @@
   }
   function scan(sc, r) {
     var lk = look(), flip = wasLook !== null && wasLook !== lk; wasLook = lk;
+    if (flip) GEN++;
     SOL.length = SKN.length = EYES.length = 0; CTX.length = SUB.length = BU.all.length = 0; seen = 0; taken = 0;
     if (lk) blanks(); if (FI) FI.begin(); if (FA) FA.begin();
     PTS.length = ALLM.length = 0;
@@ -1633,7 +1634,7 @@
     get on() { return ON; }, get look() { return look(); },
     set: function (v) {
       v = !!v; try { if (v) localStorage.removeItem('anat.r3d'); else localStorage.setItem('anat.r3d', 'off'); } catch (e) {}
-      if (v === ON) return; if (!v) { ON = false; restore(); } else { ON = true; dirty = true; wasLook = null; }
+      if (v === ON) return; if (!v) { ON = false; restore(); } else { ON = true; GEN++; dirty = true; wasLook = null; }
       poke();
     },
     rescan: function () { dirty = true; scanT = -1e9; },
