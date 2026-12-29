@@ -12,7 +12,7 @@
   const stands = Object.keys(window.SCHOOL_CASES).find(k => window.SCHOOL_CASES[k].stands && window.SCHOOL_CASES[k].stands === ASKED.get('guide')), LESSON = stands || ASKED.get('case') || '';   // a case can have a lesson written by hand in place of the one made from the simulator
   const own = Object.hasOwn(window.SCHOOL_CASES, LESSON) ? window.SCHOOL_CASES[LESSON] : null, SKILL = own?.skill ? own : null;   // a skill lesson: written pages on one case of a simulator (skills.js)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=745', 'know.js?v=744', 'live.js?v=743', 'eye.js?v=18', 'drive.js?v=743', 'guide.js?v=743', ...(SKILL ? ['hands.js?v=743', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=745', 'know.js?v=746', 'live.js?v=746', 'eye.js?v=18', 'drive.js?v=746', 'guide.js?v=743', ...(SKILL ? ['hands.js?v=746', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {
@@ -136,7 +136,10 @@
   const BACK = () => at ? el('button', {class: 'quiet back', on: {click: () => go(at - 1)}}, 'Back') : null;
   const see = n => n.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
   addEventListener('keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !['ArrowRight', 'ArrowLeft'].includes(e.key) || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName) || document.body.classList.contains('done')) return; const b = card.querySelector(e.key === 'ArrowRight' ? '.ends .next' : '.ends .back'); if (b) { e.preventDefault(); b.click(); } });
-  function page(...kids) { kids = kids.filter(Boolean); if (C.who && at < C.steps.length && !C.steps[at].pt) kids.splice(kids[0].className === 'count' ? 1 : 0, 0, el('p', {class: 'pline'}, el('b', {}, 'Your patient: '), C.who)); card.replaceChildren(...kids); card.focus({preventScroll: true}); $('#side').scrollTop = 0; }
+  // a table whose longest words do not fit side by side (on a phone) is shown row by row, each value with its column name
+  const fit = () => { if (!document.body.classList.contains('guided')) return; for (const t of card.querySelectorAll('.cmp')) { t.classList.remove('stack'); if (t.getBoundingClientRect().right > card.getBoundingClientRect().right - parseFloat(getComputedStyle(card).paddingRight) + 1) t.classList.add('stack'); } };
+  addEventListener('resize', fit); document.fonts?.ready.then(fit);
+  function page(...kids) { kids = kids.filter(Boolean); if (C.who && at < C.steps.length && !C.steps[at].pt) kids.splice(kids[0].className === 'count' ? 1 : 0, 0, el('p', {class: 'pline'}, el('b', {}, 'Your patient: '), C.who)); card.replaceChildren(...kids); fit(); card.focus({preventScroll: true}); $('#side').scrollTop = 0; }
   const go = to => { log[at] = Object.assign(log[at] || {}, {time: (log[at]?.time || 0) + spent}); spent = 0; at = to; render(); }, next = () => go(at + 1);
   // a guided lesson is long, so this browser remembers where it was left; nothing of it is sent anywhere
   const KEEP = G && `lesson:${SKILL ? 'skill:' + LESSON : GUIDE[1] + ':' + GUIDE[2]}:${ASKED.get('work') || ''}:${C.steps.length}`;
@@ -242,7 +245,7 @@
       s.vit?.length ? el('section', {class: 'part'}, el('h2', {}, 'First measurements'), vitals(s.vit)) : null, note('What these numbers tell you', s.pt.say), note('', s.tip, 'tip'), note('', s.warn, 'warn'), el('div', {class: 'ends'}, BACK(), NEXT('go', true)));
     // the boxes of a page. A lesson says with <i data-at> where one was written; the others follow under the text
     const box = {
-      table: s.table?.rows?.length ? el('table', {class: 'cmp'}, el('thead', {}, el('tr', {}, ...s.table.head.map(x => el('th', {scope: 'col'}, x)))), el('tbody', {}, ...s.table.rows.map(r => el('tr', {}, ...r.map((c, i) => rich(c, i ? 'td' : 'th', i ? {} : {scope: 'row'})))))) : null,
+      table: s.table?.rows?.length ? el('table', {class: 'cmp'}, el('thead', {}, el('tr', {}, ...s.table.head.map(x => el('th', {scope: 'col'}, x)))), el('tbody', {}, ...s.table.rows.map(r => el('tr', {}, ...r.map((c, i) => rich(c, i ? 'td' : 'th', i ? {'data-h': String(s.table.head[i] || '').replace(/<[^>]+>/g, '')} : {scope: 'row'})))))) : null,
       sums: s.sums?.length ? el('section', {class: 'part'}, el('h2', {}, 'Work it out for this patient'), el('ol', {class: 'sums'}, ...s.sums.map(([what, sum, so]) => el('li', {}, rich(what, 'p'), rich(sum, 'b'), so ? rich(so, 'p') : null)))) : null,
       nums: s.nums?.length ? el('section', {class: 'part'}, el('h2', {}, 'Numbers to know'), el('div', {class: 'nums'}, ...s.nums.map(x => Array.isArray(x) ? el('div', {}, rich(x[0], 'b'), rich(x[1], 'p'), rich(`<b>Why it matters:</b> ${x[2]}`, 'p'), el('p', {class: 'small'}, ...cite(x[3]))) : rich(x, 'div')))) : null,
       errs: s.errs?.length ? el('section', {class: 'part'}, el('h2', {}, 'Common mistakes'), el('div', {class: 'errs'}, ...s.errs.map(x => Array.isArray(x) ? el('div', {}, rich(x[0], 'b'), rich(`<b>Why it matters:</b> ${x[1]}`, 'p'), rich(`<b>Do this instead:</b> ${x[2]}`, 'p', {class: 'do'})) : rich(x, 'div')))) : null,

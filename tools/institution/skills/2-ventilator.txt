@@ -670,14 +670,14 @@ row: Plateau | 30 | 23 | The open part is stretched less
 row: Push (plateau minus PEEP) | 25 | 18 | Better, but still too much
 row: Oxygen on the finger | 88% | 88% | Larger breaths had not helped the oxygen at all
 row: Carbon dioxide | 43 | 67 | Less air moves, so more of it stays behind
-row: pH | 7.36 | 7.22 | The blood has become more acid
+row: pH | 7.36 | 7.21 | The blood has become more acid
 why: Many people are afraid that a small breath means less oxygen. The third line shows that it does not. Oxygen depends on how much lung is <b>open</b>, not on how much air is pushed in and out. The price is paid in the last two lines, and you deal with it next.
 
 ## The price: carbon dioxide | x:vent/ardssmall=18 breaths; x:vent/ardsrate=28 breaths
 About 150 mL of every breath only fill the tube and the windpipe. They never meet any blood. So a small breath loses a larger share of itself.
 sum: Useful air before | (600 − 150) × 18 = 8.1 liters a minute | Carbon dioxide 43
-sum: Useful air with the small breath | (420 − 150) × 18 = 4.9 liters | Carbon dioxide 67, pH 7.22
-sum: Useful air with the small breath and 28 breaths a minute | (420 − 150) × 28 = 7.6 liters | Carbon dioxide 47, pH 7.34
+sum: Useful air with the small breath | (420 − 150) × 18 = 4.9 liters | Carbon dioxide 67, pH 7.21
+sum: Useful air with the small breath and 28 breaths a minute | (420 − 150) × 28 = 7.6 liters | Carbon dioxide 47, pH 7.33
 So together with the smaller breath you raise the rate. For him 28 is enough for the moment.
 num: Up to 35 breaths a minute | The highest rate in the study that proved the small breaths. | At 35, one breath in and out has only 1.7 seconds. Beyond that the air cannot get out in time, and it is trapped. | arma00
 warn: Do not go higher than he needs. Every extra breath is one more stretch, and patients with faster rates died more often [vent26]. Choose the lowest rate that keeps the pH in a safe place.
@@ -694,7 +694,7 @@ num: No agreed limit | The experts of the 2026 guideline could not settle on one
 h: Who must not have a high carbon dioxide
 - <b>High pressure in the skull.</b> Carbon dioxide widens the vessels of the brain. More blood comes in, and the pressure climbs.
 - <b>A failing right heart.</b> Carbon dioxide narrows the vessels in the lungs, and the right heart has to push against them.
-err: Going back to 600 mL because the carbon dioxide is 67 | The number on the paper gets better, and the lung tears a little with every breath. | Raise the rate first. A pH of 7.22 harms him less than a stretched lung.
+err: Going back to 600 mL because the carbon dioxide is 67 | The number on the paper gets better, and the lung tears a little with every breath. | Raise the rate first. A pH of 7.21 harms him less than a stretched lung.
 
 ? A woman with ARDS is 160 cm tall and weighs 95 kg. Her predicted weight is 52 kg. Which breath do you set first? | Small breaths | x:vent/ardssmall
 + About 310 mL || 52 × 6 = 312 mL. Only her height counts, because her lungs have not grown with her weight.
@@ -723,7 +723,7 @@ row: Oxygen on the finger, at the same 80% | 88% | 95% | 98%
 row: In the blood | 55 mmHg | 78 mmHg | 103 mmHg
 row: Plateau | 23 | 28 | 30
 row: Push | 18 | 18 | 18
-The oxygen nearly doubles without any more oxygen from the wall. The blood pressure hardly moves. So these steps were worth it.
+The oxygen in his blood nearly doubles, although the ventilator gives no more of it. His blood pressure hardly moves, and the push stays the same. If the push had climbed, the new pressure would only have stretched the part that was open before. So these steps were worth it.
 num: 34 against 39 of 100 | Deaths with higher and with lower PEEP, in 1,892 patients whose lungs were as bad as his or almost. | In mild cases it did not help, because there is little to open and the open part is only stretched. | peep10
 num: Strong advice | of the 2026 guideline for a higher PEEP in moderate and severe ARDS. | How high exactly has to be found out for every patient, at the bedside. | vent26
 
@@ -757,7 +757,7 @@ err: Judging PEEP by the oxygen alone | The finger can climb while the brain and
 
 # Two limits
 ## The plateau and the push | x:vent/ardspeepin
-Now he has breaths of 420 mL and a PEEP of 12. Press the hold button in your mind: the peak is 38, and the pressure settles at 30.
+Now he has breaths of 420 mL and a PEEP of 12. The ventilator holds one breath for you, so you can read both numbers: the peak is 38, and the pressure settles at 30.
 table: The limit | How you get it | In him | Allowed
 row: Plateau | Hold the breath and read | 30 | 30 or less
 row: Push, called driving pressure | Plateau minus PEEP: 30 − 12 | 18 | 14 or less
@@ -863,7 +863,7 @@ num: Not after 14 days | More patients died when a steroid was started two weeks
 warn: Steroids raise the blood sugar, and he has diabetes. Measure it every 4 hours at least, and every hour if he needs an insulin drip.
 
 ## Fluid: enough for the shock, then as little as possible | g7
-The walls of his lungs leak like a wet paper bag. Every extra liter in his veins pushes more water into the air sacs. In the first hours he needed fluid, because his blood pressure was falling. He has had 5 liters. Now the shock is held by norepinephrine, and the direction changes: no more fluid "just in case", and water pills as soon as the blood pressure allows it.
+The walls of his lungs leak like a wet paper bag. Every extra liter in his veins pushes more water into the air sacs. In the first hours he needed fluid, because his blood pressure was falling. He has had 5 liters. Now the shock is held by norepinephrine, and the direction changes: no more fluid "just in case", and a diuretic, a medicine that makes the kidneys pass more water, as soon as his blood pressure allows it.
 num: 2.5 days less | on the ventilator in the first 28 days, with little fluid compared with much, in 1,000 patients with inflamed lungs. | The number of deaths was the same, and the kidneys did not suffer. | factt06
 num: 65 mmHg | The goal for the middle blood pressure in shock. | Below it the kidneys and the brain get too little blood. Higher goals need more medicine and bring most patients nothing. | ssc21
 err: Giving a liter for every low blood pressure | In him the reason can be too much PEEP, trapped air or a burst lung. The liter ends up in his air sacs. | First ask what has changed. Raise the legs for a minute: if the pressure does not climb, fluid will not help either.
@@ -921,7 +921,7 @@ row: Food through the tube, blood sugar | Muscles need protein. Steroids and str
 ## When he suddenly gets worse | lungs/vent-organ/2=Air leaks out;lungs/vent-organ/3=The heart cannot fill
 It is day 2. The high pressure alarm sounds, the finger falls to 80%, the blood pressure to 74/40. His right side does not move any more.
 Inflamed lungs under pressure can tear. The air then escapes into the chest and cannot get back. It presses the lung flat and pushes on the heart. The name is <b>tension pneumothorax</b>, and he can die of it within minutes.
-how: Take him off the ventilator and squeeze the breaths in by hand, slowly ; Listen and look at both sides ; No sound and no movement on one side, with a falling blood pressure: let the air out at once with a needle or a finger ; Then a chest tube ; Only afterwards an X-ray
+how: Take him off the ventilator and squeeze the breaths in by hand, slowly, with a PEEP valve on the bag ; Listen and look at both sides ; No sound and no movement on one side, with a falling blood pressure: let the air out at once with a needle or a finger ; Then a chest tube ; Only afterwards an X-ray
 why: Waiting for the X-ray takes 10 to 20 minutes. This is a diagnosis that you make with your eyes, your ears and the numbers on the monitor.
 
 ? Day 2: the alarm sounds, the blood pressure falls to 74/40, and his right side does not move. What do you do? | Sudden trouble | lungs/vent-organ/3
@@ -938,7 +938,7 @@ why: The lungs open slowly and close quickly. If PEEP goes from 12 to 5 in one s
 warn: As he wakes up, watch his own breaths. If he pulls in 700 mL by himself, his lungs are stretched just as much as by a machine. Look for pain, fever and acid, and give him more support before you give more sleep medicine.
 
 ## After intensive care | g11
-His family will ask how it goes on. This is what is known from 109 people who survived ARDS and were examined for five years [ards5y11].
+His family will ask how it goes on. This is what is known from 109 people who survived ARDS and were examined for five years [ardsfive11].
 - <b>The lungs recover.</b> After five years they were normal or almost normal.
 - <b>The muscles stay behind.</b> People walked 436 meters in 6 minutes, about three quarters of what would be expected.
 - <b>The mind needs time.</b> Fear, low mood and poor memory are common, also in the family.

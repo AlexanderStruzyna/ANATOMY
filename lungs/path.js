@@ -1,7 +1,7 @@
 // Disease and device visuals. A visual state (VS) holds targets; every frame the shader uniforms ease toward them,
 // so collapse, re-expansion, fluid draining, clots dissolving and tubes moving are all animated.
 import {smooth} from '../lump.js?v=1';
-import {THREE, U, S, addPart} from './core.js?v=742';
+import {THREE, U, S, addPart} from './core.js?v=746';
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const LOBES = ['Right upper lobe', 'Right middle lobe', 'Right lower lobe', 'Left upper lobe', 'Left lower lobe'];

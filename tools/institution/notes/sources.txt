@@ -76,7 +76,7 @@ idaru17 | RE-VERSE AD, N Engl J Med 2017 | https://pubmed.ncbi.nlm.nih.gov/28693
 annexa24 | ANNEXA-I, N Engl J Med 2024 | https://pubmed.ncbi.nlm.nih.gov/38749032/
 cereb19 | Bleeds in the cerebellum, JAMA 2019 | https://pubmed.ncbi.nlm.nih.gov/31593272/
 enrich24 | ENRICH, N Engl J Med 2024 | https://pubmed.ncbi.nlm.nih.gov/38598795/
-sbp160 | Review of blood pressure before closure, 2024 | https://pubmed.ncbi.nlm.nih.gov/39395550/
+sbpclose24 | Review of blood pressure before closure, 2024 | https://pubmed.ncbi.nlm.nih.gov/39395550/
 sahicm24 | Review for intensive care, Intensive Care Med 2024 | https://pmc.ncbi.nlm.nih.gov/articles/PMC11078858/
 isat05 | ISAT, Lancet 2005 | https://pubmed.ncbi.nlm.nih.gov/16139655/
 isatre07 | ISAT, second treatments, Stroke 2007 | https://pubmed.ncbi.nlm.nih.gov/17395870/
@@ -151,5 +151,5 @@ factt06 | FACTT, NEJM 2006 (1,000 patients) | https://pubmed.ncbi.nlm.nih.gov/16
 eolia18 | EOLIA, NEJM 2018 (249 patients) | https://pubmed.ncbi.nlm.nih.gov/29791822/
 no16 | Cochrane review on nitric oxide, 2016 | https://pubmed.ncbi.nlm.nih.gov/27347773/
 hfov13 | OSCILLATE, NEJM 2013 (548 patients) | https://pubmed.ncbi.nlm.nih.gov/23339639/
-ards5y11 | Five years after ARDS, NEJM 2011 | https://pubmed.ncbi.nlm.nih.gov/21470008/
+ardsfive11 | Five years after ARDS, NEJM 2011 | https://pubmed.ncbi.nlm.nih.gov/21470008/
 ssc21 | Surviving Sepsis Campaign 2021 | https://pubmed.ncbi.nlm.nih.gov/34605781/
