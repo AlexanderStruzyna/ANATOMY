@@ -177,34 +177,29 @@
   // antibiotics killing bacteria, neutrophils clearing the debris
   A.tx_abx = (G, p) => {
     G.bg('#1d1418', '#08060a');
-    const kill = G.k(1.2, 6);
-    G.swarm(26, 3, 150, 120, 700, 360, (x, y, i) => {
-      const dead = (i / 26) < kill; const r = 14;
-      G.ctx.save(); G.ctx.translate(x, y); G.ctx.rotate(i);
-      if (!dead) { G.ctx.fillStyle = p.gram === 'pos' ? '#7a4fd0' : '#d0507a'; G.ctx.beginPath(); G.ctx.ellipse(0, 0, r * 1.5, r * .7, 0, 0, TAU); G.ctx.fill(); G.ctx.strokeStyle = '#2a1030'; G.ctx.lineWidth = 2; G.ctx.stroke(); }
-      else { G.ctx.strokeStyle = 'rgba(200,120,160,.5)'; G.ctx.lineWidth = 2; for (let k = 0; k < 4; k++) { G.ctx.beginPath(); G.ctx.arc(k * 5 - 8, (k % 2) * 6, 5, 0, Math.PI); G.ctx.stroke(); } }
-      G.ctx.restore();
-    }, 10);
-    G.flow(40, 9, u => [80 + u * 840, 300 + Math.sin(u * 9 + 1) * 180], .08, (x, y, i) => { G.ctx.save(); G.ctx.translate(x, y); G.ctx.rotate(G.t + i); G.ctx.fillStyle = '#ffd34a'; G.ctx.fillRect(-6, -3, 12, 6); G.ctx.restore(); });
-    G.wbc(220 + Math.sin(G.t * .5) * 60, 450, 30, G.k(3, 5)); G.wbc(760 + Math.cos(G.t * .4) * 60, 160, 28, G.k(3.5, 5.5));
-    if (G.lab) { G.label(500, 300, p.drug || 'Antibiotic molecules', 640, 560, {}); G.title(p.title || 'Antibiotics break the bacterial wall: the bacteria burst and white cells clear the debris'); }
+    const kill = G.k(1.2, 6.5), c = G.ctx, viral = /vir\b|vir[ ,(]|antivir|oseltam|valacyc|famcyc/i.test((p.drug || '') + ' ' + (p.n || '') + ' ' + (p.title || '')), round = p.gram === 'pos'; G.tissue(0, 0, 1000, 600, '#8a5a5c', 11, 90, .55); c.fillStyle = 'rgba(40,10,14,.35)'; c.fillRect(0, 0, 1000, 600);
+    if (viral) { // the virus is caught while the cell copies it, so fewer new ones leave
+      G.cell(480, 330, 390, 230, {fill: '#c99a92', edge: '#6a3a4a', seed: 6, wob: .03}); G.swarm(20, 4, 190, 170, 580, 320, (x, y, i) => { const d = Math.max(0, Math.min(1, kill * 1.5 - i / 20)); G.virus(x, y, 21, d > .5 ? '#8a7a86' : '#d8567e', i, 1 - .75 * d); if (d > .1 && d < .95) G.mol(x + 20, y - 16, 11, '#ffd34a', i); }, 7); G.flow(Math.round(10 * (1 - kill)) + 1, 6, u => [740 + u * 260, 220 - u * 160 + Math.sin(u * 8) * 20], .12, (x, y, i) => G.virus(x, y, 18, '#d8567e', i)); G.flow(14, 9, u => [20 + u * 460, 90 + u * 180 + Math.sin(u * 9) * 40], .1, (x, y, i) => G.mol(x, y, 12, '#ffd34a', G.t * .5 + i));
+      if (G.lab) { G.label(300, 300, 'New copies are cut short', 170, 560, {}); G.title(p.vt || 'Antiviral: the virus cannot finish copying itself, so fewer new ones leave the cell'); } return; }
+    G.swarm(17, 3, 110, 90, 760, 420, (x, y, i) => { const d = Math.max(0, Math.min(1, kill * 1.5 - i / 17)), r = round ? 19 : 21; G.germ(x, y, r, i * 1.3 + Math.sin(G.t * .4 + i) * .2, round ? '#7a4fd0' : '#d0507a', d, round);
+      if (d > .25) for (let k = 0; k < 9; k++) { const a = k * .7 + i, q = r * (1 + 2.4 * d); G.dot(x + Math.cos(a) * q * 1.3, y + Math.sin(a) * q, 3 + k % 3, k % 2 ? '#e8a0c0' : '#a86a90', 0, .9 - .5 * d); }
+      if (d > 0 && d < .8) G.mol(x + 26, y - 18, 11, '#ffd34a', i); }, 9);
+    G.flow(16, 9, u => [40 + u * 920, 300 + Math.sin(u * 9 + 1) * 200], .07, (x, y, i) => G.mol(x, y, 12, '#ffd34a', G.t * .5 + i));
+    G.wbc(170 + Math.sin(G.t * .5) * 40 + 90 * kill, 440, 64, G.k(2.5, 4.5)); G.wbc(830 + Math.cos(G.t * .4) * 40 - 70 * kill, 170, 60, G.k(3, 5));
+    if (G.lab) { G.label(230, 440, 'White cells clear what is left', 250, 560, {a: G.k(4, 5)}); G.title(p.title || 'Antibiotics break the bacterial wall: the bacteria burst and white cells clear the debris'); }
   };
   // IV fluid or blood filling the circulation
   A.tx_fluids = (G, p) => {
     G.bg('#121a24', '#06090d');
-    const c = G.ctx, f = G.k(.5, 6), col = p.blood ? '#b8202a' : '#7fc8ff';
-    // bag and drip
-    c.fillStyle = 'rgba(200,230,255,.25)'; c.strokeStyle = '#bcdcf0'; c.lineWidth = 3; c.beginPath(); c.roundRect ? c.roundRect(90, 50, 110, 160, 14) : c.rect(90, 50, 110, 160); c.fill(); c.stroke();
-    c.fillStyle = G.rgba(col, .75); const lvl = 150 * (1 - f * .8); c.fillRect(96, 56 + 150 - lvl, 98, lvl);
-    G.text(145, 230, p.blood ? 'Blood' : 'Crystalloid', {fs: 15, col: '#cfe0ec'});
-    c.strokeStyle = '#bcdcf0'; c.lineWidth = 4; c.beginPath(); c.moveTo(145, 212); c.quadraticCurveTo(150, 360, 330, 380); c.stroke();
-    const dy = (G.t * 140) % 50; G.dot(145, 250 + dy, 5, col, 6);
-    // vessel filling: lumen widens, pressure rises
-    const r = 40 + 40 * f; G.tube(330, 1000, 380, r, {wall: '#8a3040', lum: '#2a0c12'});
-    G.flow(60, 4, u => [330 + u * 630, 380 + (Math.sin(u * 40 + 3) * .6) * r * .7], .12 + .25 * f, (x, y, i) => G.rbc(x, y, 12, G.t + i, '#c8242c'));
-    if (!p.blood) G.flow(30, 7, u => [330 + u * 630, 380 + Math.cos(u * 33) * r * .6], .14 + .25 * f, (x, y) => G.dot(x, y, 4, '#9fd8ff', 4, .8));
-    G.bar(860, 90, 36, 160, .3 + .5 * f, f > .5 ? '#5fe08a' : '#ffb04a', 'MAP');
-    if (G.lab) G.text(560, 70, p.title || 'Volume refills the veins: more blood returns to the heart, so stroke volume and pressure rise', {fs: 17, w: 700, box: [212, 34, 850, 118]});
+    const c = G.ctx, f = G.k(.5, 6), col = p.blood ? '#a8141e' : '#8fd0f4', hb = Math.sin(G.turn('fl', 1.5) * TAU);
+    // bag with a scale, drip chamber, tube
+    c.fillStyle = '#9fb0be'; c.fillRect(128, 0, 6, 34); const g = c.createLinearGradient(58, 0, 206, 0); g.addColorStop(0, 'rgba(230,244,252,.55)'); g.addColorStop(.3, 'rgba(200,224,240,.2)'); g.addColorStop(1, 'rgba(230,244,252,.45)'); c.fillStyle = g; c.strokeStyle = '#cfe4f2'; c.lineWidth = 2.5; c.beginPath(); c.roundRect(58, 32, 146, 196, 22); c.fill(); const lvl = 170 * (1 - f * .72); c.save(); c.clip(); c.fillStyle = G.rgba(col, p.blood ? .95 : .55); c.beginPath(); c.moveTo(58, 228 - lvl); c.quadraticCurveTo(131, 233 - lvl + 3 * Math.sin(G.t * 2), 204, 228 - lvl); c.lineTo(204, 230); c.lineTo(58, 230); c.fill(); c.restore(); c.strokeStyle = 'rgba(30,50,66,.65)'; c.lineWidth = 2; for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(196, 62 + i * 18); c.lineTo(196 - (i % 2 ? 12 : 22), 62 + i * 18); c.stroke(); } c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(70, 52, 9, 150);
+    c.fillStyle = 'rgba(210,232,246,.35)'; c.strokeStyle = '#cfe4f2'; c.beginPath(); c.roundRect(119, 236, 24, 62, 8); c.fill(); c.stroke(); c.fillStyle = G.rgba(col, .8); c.fillRect(121, 276, 20, 20); c.beginPath(); c.roundRect(58, 32, 146, 196, 22); c.stroke(); G.dot(131, 246 + (G.t * 60) % 28, 4.5, col, 0); for (const [w, q] of [[13, '#b9cfdd'], [8, col]]) { c.strokeStyle = q; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(131, 298); c.bezierCurveTo(120, 420, 170, 410, 268, 410); c.stroke(); } G.text(156, 330, p.blood ? 'Blood' : 'Crystalloid', {fs: 16, al: 'left', col: '#cfe0ec'});
+    // the vein fills and carries more blood to the heart
+    const r = 40 + 44 * f; G.tube(250, 800, 410, r, {wall: '#8a5a86', lum: '#3a0f1c', wt: 13}); G.flow(Math.round(22 + 34 * f), 4, u => [250 + u * 550, 410 + (Math.sin(u * 40 + 3) * .7) * r * .8], .1 + .16 * f, (x, y, i) => G.rbc(x, y, 15, G.t + i, '#b0222c'));
+    if (!p.blood) G.flow(36, 7, u => [250 + u * 550, 410 + Math.cos(u * 33) * r * .75], .12 + .2 * f, (x, y) => G.dot(x, y, 5, '#a8dcff', 4, .85)); c.save(); c.fillStyle = '#d5dfe8'; c.beginPath(); c.moveTo(250, 404); c.lineTo(380, 408); c.lineTo(250, 416); c.fill(); c.restore();
+    G.art('heart', 850, 330, 300 * (.9 + .1 * f) * (1 + .025 * hb)); G.bar(560, 84, 34, 180, .3 + .5 * f, f > .5 ? '#5fe08a' : '#ffb04a', 'MAP');
+    if (G.lab) { G.label(520, 410, 'Fuller veins, more return to the heart', 420, 560, {}); G.title(p.title || 'Volume refills the veins: more blood returns to the heart, so stroke volume and pressure rise'); }
   };
   // vasopressor: alpha-1 receptors make the arteriole smooth muscle contract
   A.tx_pressor = (G, p) => {
@@ -216,24 +211,22 @@
   };
   // loop diuretic in the nephron: water follows the salt into the urine
   A.tx_diuretic = (G, p) => {
-    G.bg('#151b22', '#06090d');
-    const c = G.ctx, f = G.k(1, 6);
-    const pts = [[120, 120], [300, 120], [360, 200], [380, 480], [460, 520], [540, 480], [560, 200], [620, 120], [880, 120]];
-    G.duct(pts, 32, {wall: '#c09080', lum: '#f0e2b0'});
-    for (let i = 0; i < 6; i++) { const y = 260 + i * 36, blk = f > .2; G.ctx.save(); G.ctx.fillStyle = blk ? '#ff6a5a' : '#5fe08a'; G.ctx.fillRect(578, y - 8, 18, 16); G.ctx.restore(); if (blk) G.text(610, y, '✕', {fs: 16, col: '#ff6a5a', al: 'left'}); }
-    G.flow(30, 3, u => G.along(pts, u), .1, (x, y, i) => G.ion(x, y, i % 3 ? 'Na' : 'Cl', i % 3 ? '#ffd34a' : '#7fd0ff', 9));
-    G.flow(20 + Math.round(30 * f), 8, u => G.along(pts, u), .14, (x, y) => G.dot(x + 6, y + 6, 4, '#9fd8ff', 4, .8));
-    // urine collecting
-    c.fillStyle = 'rgba(240,226,140,.3)'; c.fillRect(840, 160, 110, 300); c.fillStyle = 'rgba(240,226,140,.85)'; c.fillRect(840, 460 - 280 * f, 110, 280 * f); G.text(895, 480, 'Urine', {fs: 15});
-    if (G.lab) { G.label(588, 330, 'NKCC2 blocked in the thick ascending limb', 380, 300, {}); G.title(p.title || 'Furosemide blocks salt reabsorption in the loop of Henle: water follows the salt out, so the lungs and legs dry'); }
+    G.bg('#1b1a1c', '#080708');
+    const c = G.ctx, f = G.k(1, 6); G.tissue(0, 0, 1000, 600, '#7a4640', 21, 110, .5); const mg = c.createLinearGradient(0, 0, 0, 600); mg.addColorStop(0, 'rgba(20,6,6,.1)'); mg.addColorStop(1, 'rgba(60,10,8,.5)'); c.fillStyle = mg; c.fillRect(0, 0, 1000, 600);
+    const pts = [[-20, 130], [230, 130], [290, 160], [310, 240], [315, 400], [335, 500], [410, 545], [485, 500], [505, 400], [510, 240], [530, 160], [590, 130], [700, 130], [740, 170], [745, 300], [745, 620]]; G.tubule(pts, 27, {wt: 25});
+    // salt pump on the thick rising limb, plugged by the drug
+    for (let i = 0; i < 6; i++) for (const s of [-1, 1]) { const y = 230 + i * 40, x = 508 + s * 29, b = Math.max(0, Math.min(1, f * 8 - i)); c.save(); c.translate(x, y); c.fillStyle = G.mix('#57d98a', '#d8584a', b); c.strokeStyle = 'rgba(20,20,30,.6)'; c.lineWidth = 1.5; for (const q of [-6, 6]) { c.beginPath(); c.ellipse(0, q, 13, 5.5, 0, 0, TAU); c.fill(); c.stroke(); } c.restore(); if (b > .4) G.mol(x - s * 17, y, 10, '#40e0ff', i); else G.ion(x + s * (24 + (G.t * 40 + i * 13) % 44), y, 'Na', '#ffd34a', 9); }
+    G.flow(22, 3, u => G.along(pts, u), .075, (x, y, i) => G.ion(x + (i % 3 - 1) * 9, y, i % 3 ? 'Na' : 'Cl', i % 3 ? '#ffd34a' : '#7fd0ff', 10)); G.flow(22 + Math.round(40 * f), 8, u => G.along(pts, u), .1, (x, y, i) => G.dot(x + (i % 5 - 2) * 7, y + (i % 3 - 1) * 6, 5, '#9fd8ff', 3, .85));
+    if (!G.art('kidney', 124, 330, 128)) 0; c.fillStyle = 'rgba(220,236,246,.18)'; c.strokeStyle = '#cfe4f2'; c.lineWidth = 3; c.beginPath(); c.roundRect(838, 150, 118, 330, 18); c.fill(); c.save(); c.clip(); c.fillStyle = 'rgba(236,206,92,.9)'; c.fillRect(838, 480 - 290 * f, 118, 300); c.fillStyle = 'rgba(255,240,170,.7)'; c.fillRect(838, 480 - 290 * f, 118, 5); c.restore(); c.stroke(); c.strokeStyle = 'rgba(230,240,248,.6)'; c.lineWidth = 2; for (let i = 0; i < 8; i++) { c.beginPath(); c.moveTo(950, 190 + i * 34); c.lineTo(928, 190 + i * 34); c.stroke(); } G.text(897, 504, 'Urine', {fs: 16});
+    if (G.lab) { G.label(537, 350, 'NKCC2 blocked in the thick ascending limb', 420, 60, {}); G.title(p.title || 'Furosemide blocks salt reabsorption in the loop of Henle: water follows the salt out, so the lungs and legs dry'); }
   };
   // corticosteroid switching off inflammatory genes
   A.tx_steroid = (G, p) => {
     G.bg('#171622', '#07060c');
     const f = G.k(1, 6);
-    G.cell(500, 320, 300, 200, {fill: '#c88a8a', edge: '#7a3a4a', nr: .35, org: 10});
-    G.flow(10, 2, u => [100 + u * 330, 120 + u * 180], .12, (x, y) => G.dot(x, y, 9, '#c9a0ff', 8));
-    G.flow(8, 6, u => [430 + u * 70 * f, 300 + u * 20], .2, (x, y) => G.dot(x, y, 8, '#c9a0ff', 8));
+    G.tissue(0, 0, 1000, 600, '#7a4a50', 8, 70, .45); G.cell(500, 330, 400, 232, {fill: '#d29a94', edge: '#7a3a4a', nr: .4, org: 10, seed: 7, wob: .03});
+    G.flow(10, 2, u => [100 + u * 330, 120 + u * 180], .12, (x, y) => G.mol(x, y, 13, '#c9a0ff', G.t * .4));
+    G.flow(8, 6, u => [430 + u * 70 * f, 300 + u * 20], .2, (x, y) => G.mol(x, y, 12, '#c9a0ff', G.t * .4));
     const infl = 1 - f; G.swarm(Math.round(18 * infl) + 2, 4, 320, 180, 360, 280, (x, y) => G.dot(x, y, 5, '#ff7a3a', 6, .8), 10);
     G.swarm(Math.round(30 * infl), 9, 60, 60, 880, 120, (x, y) => G.dot(x, y, 4, '#ff9a5a', 4, .7));
     if (G.lab) { G.label(500, 320, 'Nucleus: inflammatory genes switched off', 760, 540, {}); G.label(140, 140, 'Steroid crosses the membrane', 190, 100, {}); G.title(p.title || 'Steroids bind receptors inside the cell and turn down the genes that make inflammatory signals (takes hours)'); }
@@ -258,12 +251,11 @@
   // any other drug: molecules reach their target and the effect bar rises
   A.tx_generic = (G, p) => {
     G.bg('#141a22', '#06090d');
-    const f = G.k(1, 6), c = G.ctx;
-    G.cell(620, 320, 230, 170, {fill: p.cell || '#b88a7a', edge: '#6a3a3a', org: 8});
-    for (let i = 0; i < 8; i++) { const a = -1.3 + i * .38, x = 620 + Math.cos(a) * 236, y = 320 + Math.sin(a) * 176; G.ctx.save(); G.ctx.fillStyle = i / 8 < f ? '#5fe08a' : '#6a7a8a'; G.ctx.beginPath(); G.ctx.arc(x, y, 9, 0, TAU); G.ctx.fill(); G.ctx.restore(); }
-    G.flow(16, 2, u => [80 + u * 320, 320 + Math.sin(u * 8 + 2) * 120 * (1 - u)], .15, (x, y) => G.dot(x, y, 8, p.col || '#ffd34a', 8));
-    G.bar(110, 420, 40, 140, f, '#5fe08a', 'Effect');
-    if (G.lab) { G.label(620 - 236, 320, 'Receptor / target', 300, 120, {}); G.title(p.title || (p.drug || 'The drug') + ' reaches its target'); if (p.sub) G.text(500, 570, p.sub, {fs: 15, col: '#b9c8d4'}); }
+    const f = G.k(1, 6.5), c = G.ctx, X = 520, Y = 404, RX = 405, RY = 204; G.tube(0, 1000, 86, 42, {wall: '#b5555f', lum: '#3a1218', wt: 11}); G.flow(20, 2, u => [u * 1000, 86 + Math.sin(u * 30) * 22], .08, (x, y, i) => G.rbc(x, y, 13, i)); G.flow(13, 6, u => [u * 1000, 86 + Math.cos(u * 22) * 24], .08, (x, y, i) => G.mol(x, y, 11, p.col || '#ffd34a', i));
+    G.cell(X, Y, RX, RY, {fill: p.cell || '#c0958a', edge: '#6a3a3a', org: 8, seed: 5, wob: .03}); G.flow(8, 5, u => [180 + (u * 37 % 1) * 660, 140 + u * 66], .25, (x, y, i) => G.mol(x, y, 11, p.col || '#ffd34a', i));
+    for (let i = 0; i < 7; i++) { const a = -2.62 + i * .35, on = Math.max(0, Math.min(1, f * 8 - i)); G.recep(X + Math.cos(a) * (RX + 2), Y + Math.sin(a) * (RY + 2), Math.atan2(Math.sin(a) / RY, Math.cos(a) / RX), on, '#8fa8e8', on > .5 ? p.col || '#ffd34a' : null); if (on > .9) for (let k = 0; k < 2; k++) { const u = (G.t * .3 + i * .19 + k * .5) % 1; G.dot(X + Math.cos(a) * (RX - 26) * (1 - u * .7), Y + Math.sin(a) * (RY - 24) * (1 - u * .7), 6, '#5fe08a', 6, 1 - u * .6); } }
+    G.bar(930, 380, 32, 170, f, '#5fe08a', 'Effect');
+    if (G.lab) { G.label(X + Math.cos(-2.27) * RX, Y + Math.sin(-2.27) * RY, 'Receptor / target', 110, 210, {}); G.title(p.title || (p.drug || 'The drug') + ' reaches its target'); if (p.sub) G.text(500, 580, p.sub, {fs: 15, col: '#b9c8d4'}); }
   };
   // baroreflex and chemoreflex: sensors, brainstem, sympathetic outflow (shared by heart and lung)
   A.reflex = (G, p) => {
