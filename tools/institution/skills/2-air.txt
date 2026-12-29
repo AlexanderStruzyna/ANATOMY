@@ -17,9 +17,25 @@ row: High-flow nasal cannula | 30 to 60 L/min, warm and wet | 21 to 100%, close 
 why: A person who struggles pulls in 40 liters or more each minute during a breath. A thin cannula gives 6. The rest is room air, and it waters the oxygen down. High flow covers the whole breath.
 ~ Match the patient to the device | Choosing a device | g4
 Saturation 90% after surgery, comfortable => Nasal cannula, 2 L/min
++ A small lack in a comfortable person needs a small amount of oxygen.
+-2 The flow is small enough, but the amount of oxygen changes with every breath, and nothing here helps to breathe out carbon dioxide.
+-3 This patient needs far more than this device can give.
+-4 The number on the finger looks good, but it is wrong here. This patient needs as much oxygen as possible.
 COPD, drowsy, carbon dioxide 68 => Venturi mask 28%, then a noninvasive mask
++ A fixed, low amount of oxygen is safe while carbon dioxide is high, and the mask then helps the tired muscles.
+-1 A comfortable patient does not need this much equipment.
+-3 This patient needs a lot of oxygen, not a small fixed amount.
+-4 The amount of oxygen is far too low for a poison that sits on the hemoglobin.
 Viral pneumonia, 84% on a mask with a bag, awake => High-flow nasal cannula, 60 L/min
++ It gives warm, wet oxygen at a high flow and washes out the dead space. Awake patients tolerate it for days.
+-1 This is more than a comfortable patient needs.
+-2 High amounts of oxygen can push the carbon dioxide even higher here.
+-4 It can help as well, but it takes minutes to set up, and here every minute counts.
 Smoke from a house fire, saturation reads 99% => Mask with a bag, 15 L/min, until carbon monoxide is measured
++ Carbon monoxide fools the finger sensor. Pure oxygen drives it off the hemoglobin.
+-1 Nothing in this patient calls for nearly pure oxygen.
+-2 So much oxygen without control can put this patient to sleep.
+-3 This patient has this device already, and it is no longer enough.
 ## Set a target, then turn it down | g4b;g4
 num: Most sick adults: 92 to 96% ; COPD or other patients who hold on to carbon dioxide: 88 to 92% ; Heart attack: oxygen only below 90% ; Carbon monoxide: 100% whatever the monitor says
 why: Too much oxygen is not harmless. It closes vessels, lets small air sacs collapse, and in COPD it raises the carbon dioxide.
@@ -45,10 +61,19 @@ warn: The most dangerous patient is the calm one who has been getting worse for 
 - It cannot be worked out without a blood gas || That is the point of it: only the monitor is needed.
 > Step up in order when the saturation stays low | Order | g6
 Sit the patient up and check that the oxygen is connected
++ Position and a loose hose are the fastest things to fix.
 Nasal cannula
++ It is comfortable and enough for most patients.
+- This adds a device before you have made the most of the lungs that are there.
 Mask with a bag while you get ready
++ It gives the most oxygen of the simple masks and buys time.
+- This is a lot of oxygen for a patient who may need only a little.
 High-flow nasal cannula
++ It gives a high flow and a known amount of oxygen for hours.
+- This takes some minutes to set up, and the oxygen is low now.
 Breathing tube and ventilator
++ When the work of breathing exhausts the patient, the machine takes over.
+- There are still ways that need no tube.
 # Remember
 ## What to take with you | g8
 - Set a target before you turn the dial: 92 to 96%, or 88 to 92% in COPD.
@@ -72,9 +97,25 @@ why: The mask helps twice. The lower pressure (EPAP) cancels the trapped pressur
 warn: Not when the patient cannot protect the airway, vomits, has stopped breathing, has a face injury, or needs the tube now. Do not put it on because it seems easier.
 ~ Is the mask the right choice? | Choosing patients | g4
 COPD, pH 7.28, awake and tired => Yes: two pressures, now
++ The mask rests the muscles and washes out carbon dioxide. In this group it saves lives.
+-2 Two pressures would help as well, but one steady pressure and a drug fit this problem better.
+-3 A tight mask over the mouth is dangerous here.
+-4 The time for the mask has passed.
 Sudden breathlessness, blood pressure 210/110, wet lungs => Yes: CPAP, with nitroglycerin
++ Pressure holds the small airways open and moves fluid back. Nitroglycerin takes the load off the heart.
+-1 This patient has no wet lungs. The muscles are tired, and carbon dioxide rises.
+-3 A tight mask over the mouth is dangerous here.
+-4 The time for the mask has passed.
 Vomiting blood and drowsy => No: protect the airway with a tube
++ Under a tight mask blood runs into the lungs.
+-1 This patient is awake and keeps the airway open.
+-2 This patient is awake, and pressure works within minutes here.
+-4 The answer goes in the right direction, but the reason is a different one.
 Severe ARDS, getting worse for hours on a mask => No: do not delay the tube any longer
++ Waiting too long on a mask raises the risk of dying.
+-1 Early in this disease the mask is the best treatment.
+-2 This patient often gets better within the first hour on a mask.
+-3 The answer goes in the right direction, but the reason is a different one.
 # Do it
 ## Fit the mask first | g7p;g7
 - Sit the patient up at 30 to 45 degrees. Explain. Let them hold the mask to the face themselves for the first breaths.
@@ -85,11 +126,22 @@ Severe ARDS, getting worse for hours on a mask => No: do not delay the tube any 
 <p>She is awake, breathing with her lips pressed together, and tired. The blood gas shows too much carbon dioxide.</p>
 > Put the start in order | Order | g7
 Explain, sit up, hold the mask to the face by hand
++ A patient who understands it and feels your hand can tolerate the mask.
 Start low: 8 to 10 over 4 to 5
++ Low pressures feel less strange and are raised within minutes.
+- A mask that blows into the face without a word frightens people, and they pull it off.
 Strap the mask when the patient has found the rhythm
++ Straps too early feel like being locked in.
+- Strapped in too early, people panic and fight the mask.
 Raise the upper pressure in steps of 2 for deeper breaths
++ The larger the difference between the two pressures, the deeper the breath.
+- Raise nothing before the mask sits well and the patient follows it.
 Set the oxygen for 88 to 92%
++ In COPD, more oxygen than this can raise carbon dioxide.
+- This is fine tuning. Carbon dioxide is the larger danger here, and oxygen does not wash it out.
 Blood gas after 1 to 2 hours
++ pH and carbon dioxide show whether the mask is enough.
+- The mask needs time to work before a test makes sense.
 ? pH and carbon dioxide are no better after 20 minutes at 10 over 5. The patient follows the machine well. What do you change? | Settings | g7
 + Raise the upper pressure, for example to 14 || Right. The difference between the two pressures moves the air. Raise it in steps up to 20.
 - Raise the lower pressure to 10, so both are the same || Then there is no step left, and no help with each breath.
@@ -147,15 +199,40 @@ why: Fast, big breaths open the stomach. It fills with air, pushes the diaphragm
 - Stop and get ready for surgery on the neck || Only if nothing works and you cannot give oxygen any other way.
 ~ Match what you notice to the fix | Trouble | g4
 A hiss next to the cheek with each squeeze => Better seal: two hands on the mask
++ Air that hisses past the cheek never reaches the lungs. The second person squeezes the bag.
+-2 The air goes in. It only takes the wrong way.
+-3 A better seal would only push harder against a closed way.
+-4 The chest moves, so the seal is good enough.
 Belly grows with each breath => Smaller, slower breaths and more jaw lift
++ Hard, fast breaths open the esophagus. A full stomach pushes the lungs up and can come up into the mouth.
+-1 The air does not even get past the mask here.
+-3 Nothing moves here at all, neither the chest nor the belly.
+-4 The breaths reach the lungs. That is not what the missing wave tells you.
 Hard to squeeze, no chest movement => Reposition, then look in the mouth for something in the way
++ The tongue is the most frequent block, then food, blood or teeth.
+-1 You hear air leaving, so the way in the throat is not what stops it.
+-2 The way is open here. Air passes, but not only to the lungs.
+-4 The chest moves, so nothing is in the way.
 No carbon dioxide wave although the chest moves => Check the sensor and the pulse
++ No carbon dioxide can mean no blood flow. Feel the pulse before you blame the sensor.
+-1 You can hear the problem here. No sensor is needed for it.
+-2 You can see the problem here. No sensor is needed for it.
+-3 The chest does not move, so a missing wave would be no surprise.
 > Put your first minute in order | Order | g5
 Call for help and check breathing and pulse
++ You need a second pair of hands, and without a pulse you start compressions.
 Head back, jaw forward
++ It lifts the tongue from the back of the throat.
+- If the heart has stopped as well, you would miss it. And you are still alone.
 Oral or nasal airway
++ It keeps the way open while you hold the mask.
+- This keeps a way open that is not open yet.
 Mask sealed with two hands, oxygen 15 L/min
++ One person holds the mask, the other squeezes the bag.
+- A mask on a closed airway fills the stomach.
 One breath every 6 seconds, watch the chest
++ Ten breaths a minute are enough. The chest should just rise.
+- Something is still missing before the first breath can reach the lungs.
 @walk 5
 ? The patient took heroin, has a pulse and breathes 4 times a minute. What helps in the first minute? | Priorities | g1
 + Breaths with the bag, then naloxone || Right. Oxygen first. It also makes the wake-up calmer and safer.
@@ -207,8 +284,17 @@ row: Rocuronium | 1.2 mg/kg | Lasts an hour or more: keep sedation going
 row: Succinylcholine | 1 to 1.5 mg/kg | Raises potassium: not after burns, crush injury or long paralysis
 ~ Match the patient to the drug to avoid | Drugs | g4
 Potassium 6.4, missed dialysis => Succinylcholine
++ It lets potassium out of the muscles, about 0.5 mEq/L more. That can stop this heart.
+-2 This drug hardly changes the pressure.
+-3 It is the right drug to fear, but this choice does not say what to use in its place.
 Blood pressure 78/40 from sepsis => A full dose of propofol
++ It opens the vessels and weakens the heart. Use a small dose, or ketamine or etomidate.
+-1 It is not good for a weak heart, but it does not touch the number that is dangerous here.
+-3 This drug does not trigger the disease that runs in this family.
 Family member died of malignant hyperthermia => Succinylcholine again would do the same: use rocuronium
++ The tendency runs in families. Rocuronium does not trigger it.
+-1 The family is healthy as far as you know. Here a number from the lab gives the warning.
+-2 The family is not the point here. The pressure is.
 # Step by step
 @cut c:ett | The tube goes in
 +0 h: <p>In a large patient build a ramp until the ear is level with the breastbone.</p>
@@ -217,12 +303,25 @@ Family member died of malignant hyperthermia => Succinylcholine again would do t
 +4 warn: No wave means no tube. Take it out and bag. Do not explain the flat line away.
 > Put the intubation in order | Device skill | g8
 Oxygen for 3 minutes, sitting up
++ Oxygen fills the lungs, so the patient can go without a breath for some minutes.
 Pressure safe, plan said out loud
++ Low pressure is the most frequent danger of the next minutes. Everybody has to know plan B.
+- You can do this while something else that takes minutes is already running.
 Sedative, then muscle relaxant
++ Sleep comes first. Nobody should be awake and unable to move.
+- Once these drugs are in, there is no way back. Something has to be safe before.
 Tube through the cords under sight
++ Seeing the tube pass the cords is the best sign while you do it.
+- The patient still moves and coughs.
 Cuff up
++ It closes the space around the tube, so that air goes only into the lungs.
+- There is no tube in place yet.
 Carbon dioxide wave for several breaths
++ Only the lungs give off carbon dioxide breath after breath.
+- The breaths would still leak out around the tube.
 Listen, fix the tube, chest X-ray
++ Both sides must sound alike. The X-ray shows the depth.
+- One sign proves the place of the tube better than your ears, and it comes first.
 ? The tube went in easily and the chest seems to rise, but the carbon dioxide trace is flat after 6 breaths. What do you do? | Is it in? | g2
 + Take the tube out and bag the patient || Right. Unless there is no pulse at all, a flat line means the esophagus.
 - Get a chest X-ray to see where the tube is || A front view cannot tell the trachea from the esophagus, and it takes minutes.
@@ -260,18 +359,45 @@ row: E | Equipment | Take the ventilator off and bag: better at once?
 why: Taking the machine off and bagging by hand with 100% oxygen does two things at once. It treats, and it splits the four causes: easy to bag and better means the machine was the problem.
 > Put the first minute in order | Order | g4
 100% oxygen
++ It costs nothing and buys time for everything that follows.
 Look at the carbon dioxide wave
++ No wave means no tube in the trachea, until something else is proven.
+- The patient has no reserve while you read the screen.
 Take the ventilator off and bag by hand
++ If it gets better by hand, the machine is the problem. If the bag is hard to squeeze, the tube or the lungs are.
+- If the tube lies in the wrong place, your bag would only fill the stomach.
 Pass a suction catheter
++ If it does not pass, the tube is kinked, bitten or blocked.
+- You would search the tube while the fault may lie outside the patient.
 Listen to both sides, ultrasound of the chest
++ Without lung sliding on one side, think of a collapsed lung or of a tube that is too deep.
+- This takes longer, and something faster to check is still open.
 Treat the cause
++ Now you know which one it is.
+- You do not know the cause yet.
 # Two wrong places
 @cut c:ettwrong | Where a tube can be
 ~ Match the finding to the cause | DOPE | g3
 Flat carbon dioxide line => The tube has left the trachea
++ Carbon dioxide only comes from the lungs. No wave, no lungs.
+-2 The wave is bent, but it is there. Air still comes back from the lungs.
+-3 By hand the patient does well, so the breaths reach the lungs.
+-4 One side still sounds normal, so the tube is in the airway.
 Shark-fin wave, catheter will not pass => The tube is blocked
++ Air leaves slowly through a narrow tube, and that bends the wave.
+-1 A blocked tube still gives a small, bent wave. Here there is nothing at all.
+-3 The bag is easy to squeeze, so nothing blocks the tube.
+-4 A blocked tube would make both sides quiet.
 Easy to bag by hand, better within seconds => The machine or its tubing
++ Away from the machine the patient does well, so the patient is not the problem.
+-1 A change to the bag would not bring this line back.
+-2 The bag would be just as hard to squeeze here.
+-4 The machine cannot make only one side silent.
 One silent side and falling blood pressure => Air under pressure in the chest
++ The pressure pushes the lung flat and closes the large veins.
+-1 Pressure in the chest makes the wave small. It does not take it away.
+-2 The wave shows that the air leaves too slowly on both sides.
+-3 It got better within seconds. Trapped air does not go away by itself.
 # Do it
 ! Save this patient | vent-tube | Hands on: lost tube
 <p>The alarm goes off right after the patient was turned. The nurse says the tube "looks fine".</p>
@@ -315,9 +441,25 @@ num: Ideal weight, men: 50 + 0.91 × (height in cm − 152.4) ; Women: 45.5 + 0.
 tip: The scale lies here. Lungs do not grow when a person gains weight.
 ~ Which dial changes what? | The dials | g2
 Carbon dioxide is 60 and pH 7.22 => Rate up
++ More breaths a minute wash out more carbon dioxide.
+-2 It changes carbon dioxide, not oxygen.
+-3 The breathing rate has nothing to do with too much oxygen.
+-4 More breaths do not lower the pressure of each breath.
 Saturation 86% on 100% oxygen => PEEP up
++ It keeps the small air sacs open, so more of them take part.
+-1 It hardly changes carbon dioxide.
+-3 This patient gets too much already, not too little.
+-4 It can push this pressure even higher.
 Saturation 100% on 80% oxygen => FiO2 down
++ High oxygen for days harms the lungs, and 92 to 96% is enough.
+-1 Oxygen does not wash out carbon dioxide.
+-2 This patient has too little oxygen in the blood.
+-4 The amount of oxygen does not change the pressure in the lung.
 Plateau pressure 34 => Tidal volume down
++ The smaller the breath, the less the lung is stretched. The goal is 30 or less.
+-1 This would let the carbon dioxide climb further.
+-2 Smaller breaths do not open closed air sacs.
+-3 It has no effect on a saturation that is already too high.
 ? A woman of 160 cm weighs 118 kg. Which tidal volume is right for healthy lungs? | Ideal weight | g3
 + About 370 mL || Right. Ideal weight is 52 kg. Times 7 is about 370 mL.
 - About 830 mL || That uses the weight on the scale and overstretches her lungs.
@@ -353,11 +495,22 @@ row: Pressure support (PS) | Patient only | The pressure | Stops when the patien
 - The oxygen goes down to 21% by itself || Oxygen is set apart from the mode.
 > Put your first round at the ventilator in order | Order | g4
 Look at the patient: color, chest, comfort
++ Ten seconds at the bed tell you more than the screen.
 Tube depth, cuff pressure, carbon dioxide wave
++ A tube that has slipped explains many alarms.
+- Numbers can look fine while the person in the bed does not.
 Plateau pressure with a hold
++ It shows how far the lung is stretched at the end of a breath.
+- This number means nothing while you do not know whether the air goes where it should.
 Saturation: can the oxygen come down?
++ Nobody needs 100% for long.
+- It matters, but too much stretch harms the lung faster than too much oxygen.
 Blood gas: does the rate fit?
++ pH and carbon dioxide tell you whether the rate fits.
+- What you see at the bed and on the screen comes before the lab.
 Can the patient be woken up and breathe alone today?
++ Every day on the machine costs muscle. Ask this every morning.
+- This is the last question of the round, after you know that the lungs are safe.
 # Remember
 ## What to take with you | g4
 - Height gives the volume: 6 to 8 mL/kg.
@@ -408,15 +561,40 @@ why: On the back, the heart and the wet lung press on the largest part of the lu
 - What did not help: nitric oxide as a routine, high-frequency ventilation.
 > Put the steps in order as ARDS gets worse | Order | g7
 Tidal volume 6 mL/kg, plateau 30 or less
++ Small breaths are the one step that every patient with ARDS gets.
 Higher PEEP
++ It keeps the open parts of the lung open.
+- More pressure at the end adds to lungs that are already stretched with every breath.
 Prone position at least 12 to 16 hours a day
++ On the belly the back of the lungs opens. It saves lives when PaO2/FiO2 is under 150.
+- There are settings on the machine that you can change first.
 Muscle relaxant if the patient fights the machine
++ It stops the patient from pulling in large breaths. Use it for a short time.
+- Other steps with a proven effect come before this one.
 VV-ECMO in a center with experience
++ The machine outside the body takes over the gas exchange when nothing else is left.
+- This is for the few patients in whom everything else has failed.
 ~ Match the number to what you do | Targets | g6
 Driving pressure 21 => Smaller breaths, then try another PEEP
++ Driving pressure is plateau minus PEEP. Over 15 the lung is stretched too far.
+-2 The plateau is safe here. Smaller breaths would only push the pH lower.
+-3 The breaths are not the point here. Something else opens the lung better.
+-4 There is more than enough oxygen here, and the breaths are not mentioned.
 pH 7.24, carbon dioxide 62, plateau 28 => Accept it
++ The lung is safe. A pH over 7.20 is a fair price for small breaths.
+-1 The lung is stretched too far with every breath. Waiting tears it further.
+-3 After 12 hours this number does not get better by itself.
+-4 It looks fine, but it is more than anybody needs, and it has a price.
 PaO2/FiO2 110 after 12 hours => Prone
++ Under 150 after the first hours this saves lives.
+-1 It could help the oxygen, but the number here is about pressure.
+-2 The oxygen is not mentioned here. This number is about carbon dioxide.
+-4 There is no lack of oxygen here.
 Saturation 99% on 70% oxygen => FiO2 down
++ 92 to 96% is enough. Oxygen in high doses harms the lungs.
+-1 Less oxygen does not make the breaths gentler.
+-2 Oxygen has nothing to do with this number.
+-3 This patient has no oxygen to give away.
 ? On day 2 the pressure alarms, the blood pressure falls and the right side does not move. What now? | Trouble | g3
 + Let the air out of the right chest at once || Right. Stiff lungs under pressure tear. Think of it at every sudden change.
 - Raise PEEP to open the right lung again || More pressure pushes more air into the wrong space.
@@ -471,16 +649,41 @@ warn: Not with raised pressure in the skull: there, carbon dioxide has to stay n
 - Then fluid, and a lower rate than before.
 > The blood pressure falls to 60 in a ventilated patient with asthma. Put the steps in order | Order | g5
 Disconnect the ventilator
++ Trapped air presses on the heart. Off the machine it can leave.
 Let the air out for 20 to 30 seconds
++ In a narrow airway it takes this long. Press on the chest gently if it helps.
+- The machine is still pushing air in.
 Look and listen for a pneumothorax
++ If the pressure does not come back, think of a collapsed lung on one side.
+- This is a rarer reason, and the search costs time.
 Give fluid
++ A full vein resists the pressure in the chest better.
+- Fluid does not help while the chest is still too full of air.
 Connect again with a slower rate
++ Fewer breaths leave more time to breathe out.
+- If you do this now, it all starts again.
 @walk 7 8
 ~ Match the treatment to what it does | Treatment | g7
 Albuterol without a break => Opens the muscle around the airway within minutes
++ It binds to the beta receptors of the muscle around the airways.
+-2 This one needs hours, because it works on genes.
+-3 This one relaxes the muscle as well, but not at the same receptor and not first.
+-4 This one opens the airway as well, but that is not the main reason to give it.
 Steroid into the vein => Calms the swelling after 4 to 6 hours
++ It has to switch genes on and off, which takes hours. That is why it is given at once.
+-1 This one is much faster, and it does not touch the swelling.
+-3 This one works within minutes, and it does not touch the swelling.
+-4 This one works within a minute, and it does not touch the swelling.
 Magnesium 2 g over 20 minutes => Relaxes the muscle in another way
++ It keeps calcium out of the muscle cells.
+-1 This one is the first choice, and it uses the usual receptor.
+-2 This one hardly works on the muscle. It works on what makes the wall thick.
+-4 True in part, but the choice leaves out why this one is given to a patient on the ventilator.
 Ketamine as the sedative => Opens the airway while the patient sleeps
++ It puts to sleep and relaxes the airways, and it hardly lowers the pressure.
+-1 Nobody gets sleepy from this one. It makes the heart race and the hands shake.
+-2 Nobody gets sleepy from this one.
+-3 It can make a patient a little weak, but nobody sleeps from this dose.
 # Remember
 ## What to take with you | g9
 - Slow rate, small volume, quick breath in, long breath out.
@@ -504,9 +707,25 @@ row: Apnea | Too much sedation in a mode without a set rate
 row: Low oxygen supply | Wall outlet: use the cylinder
 ~ Match the alarm to what you find | Alarms | g4
 High pressure, patient chews on the tube => Bite block, then pain relief and sedation
++ Teeth on the tube are enough to set off the alarm.
+-2 The air gets out too easily here. A bite would do the opposite.
+-3 A bite makes the pressure high, not low.
+-4 The reason for the fast breathing is not in the mouth.
 Low volume, a hiss at the mouth => Cuff leak: check the cuff pressure and the depth
++ Part of every breath leaves past the cuff.
+-1 The pressure is high here. Air that escapes makes it low.
+-3 Here almost no pressure is left at all, and there is no hiss at the mouth.
+-4 A leak would not explain the wet sheets.
 Low pressure, line is silent => Tubing has come off
++ No sound and no pressure: the air goes into the room.
+-1 The machine meets too much resistance here, not too little.
+-2 Some air still arrives here, and you hear where the rest goes.
+-4 The machine still measures every breath here.
 High rate, fever, wet sheets => Treat the fever, look for an infection
++ Fever drives the breathing. The machine only reports it.
+-1 The number of breaths is not what sets off this alarm.
+-2 The temperature has nothing to do with a hiss.
+-3 The machine measures no pressure. Fever does not do that.
 # High pressure
 ## Tube or lung? | g4b;g4
 Press the inspiratory hold and compare.
@@ -531,10 +750,19 @@ Press the inspiratory hold and compare.
 watch: A slow pulse during suction is the vagus nerve. Stop and give oxygen.
 > Put suctioning in order | Order | g8
 Check that it is needed
++ Suction only for a reason: noise, secretions, a jagged curve. Not by the clock.
 100% oxygen for up to a minute
++ It is the reserve for the seconds without breaths.
+- Oxygen does no harm, but you may not have to do any of this.
 Catheter in without suction
++ Suction on the way in pulls oxygen out and hurts the wall.
+- The patient has no reserve yet.
 Back 1 cm, then out with suction, under 15 seconds
++ Longer than this and the oxygen falls. Pulling back 1 cm frees the tip from the wall.
+- The catheter has to be in place first.
 Oxygen and look at the volume and the curve
++ They show whether it helped.
+- There is nothing to compare yet.
 ? The suction catheter stops after 12 cm and will not go further. The patient turns blue. What is the most likely cause, and what do you do? | Blocked tube | g4
 + The tube is plugged or bent: straighten it, and change it if this fails || Right. If you cannot bag either, take it out and use a mask.
 - The catheter has reached the end of the airway || An adult tube alone is about 30 cm long.
@@ -561,9 +789,25 @@ The diaphragm loses strength within a day or two when the machine does all the w
 why: Doing both together shortens the time on the ventilator more than either one alone.
 ~ Ready for a breathing test today? | Readiness | g3
 FiO2 35%, PEEP 5, awake, no drip => Yes, now
++ Little oxygen, low pressure, awake and stable: nothing stands in the way.
+-2 With this much oxygen and pressure the lungs would fail within minutes.
+-3 A patient who sleeps so deeply forgets to breathe.
+-4 The heart has no strength to spare for the work of breathing.
 FiO2 70%, PEEP 14 => No, the lungs are not there yet
++ Without the machine this lung would close again.
+-1 The settings are low, so the lungs do their part.
+-3 The settings are not mentioned. Something else holds this patient back.
+-4 The drip tells you where the problem is, and it is not in the lungs.
 Deeply sedated, no reason noted => First stop the sedation
++ A sleeping patient cannot show whether the breathing is strong enough.
+-1 This patient is already awake.
+-2 The sedation is not mentioned. Look at the settings.
+-4 Less sedation can help the pressure a little, but it does not treat the reason.
 Norepinephrine 0.4 mcg/kg/min and rising => No, treat the shock
++ Breathing costs strength that the heart does not have now.
+-1 No drip is running here.
+-2 No drip is mentioned here. Look at the settings.
+-3 No drip is mentioned here. Look at how awake the patient is.
 # The breathing test
 ## 30 minutes that decide | g5b;g5
 - Pressure support 5 to 8 with PEEP 5 or less, or a T-piece.
@@ -585,11 +829,22 @@ num: Rapid shallow index = breaths a minute / liters in each breath ; 105 or les
 - Is there a leak when the cuff is empty? Long tube time, women, a hard intubation: test it. No leak: steroid for at least 4 hours before.
 > Put taking the tube out in order | Order | g6
 Test passed, cough good, equipment for a new tube at the bed
++ About 1 in 10 needs the tube again. Everything has to be there before it comes out.
 Sit up, explain, 100% oxygen
++ Upright the lungs open better, and the oxygen is a reserve.
+- You would prepare something that may not be safe today.
 Suction the mouth and the tube
++ What lies above the cuff runs down as soon as the cuff is empty.
+- Suction takes oxygen away, and the patient has no reserve yet.
 Cuff empty, tube out with a breath out
++ Breathing out carries the secretions upward.
+- What lies above the cuff would run into the lungs.
 Oxygen, ask the patient to cough and speak
++ A strong cough and a clear voice are good signs.
+- The tube is still between the cords.
 Listen at the neck, watch for the next hours
++ A high noise with each breath in means swelling. Most problems come in the first hours.
+- There is something you would want to know within the first seconds.
 ? One hour later you hear a high sound with each breath in. What is it, and what helps first? | Afterward | g7
 + Swelling at the larynx: epinephrine by mist, steroid, sit up || Right. Watch closely: no better within an hour, or tired, means a new tube.
 - Asthma: albuterol by mist || Asthma whistles on the way out, deep in the chest.
@@ -638,18 +893,47 @@ src: PROSEVA trial, 2013 | https://pubmed.ncbi.nlm.nih.gov/23688302/
 - EKG stickers off the chest, new ones on the back after the turn.
 > Put the turn in order | Order | g7
 Check tube depth and lines, 100% oxygen, sedation deep enough
++ Everything that can slip must be safe before anybody moves.
 Slide the patient to the edge, away from the ventilator
++ It makes room to roll the patient toward the machine, so the tubing stays slack.
+- With the first pull something could slip out.
 Tuck the arm under, turn onto the side, stop and look at the tube
++ On the side you can stop and still go back.
+- The patient lies in the middle of the bed and would roll over the edge.
 On the belly, head to one side
++ The head faces the ventilator, and nothing presses on the eyes.
+- In one single swing nobody would see what happens to the tube.
 Listen to both lungs, carbon dioxide wave
++ The tube slips easily during the turn.
+- The turn is not finished yet.
 New EKG stickers, check pressure points, belly free
++ The belly must hang free, so that the lungs have room.
+- It matters for the next hours, but something else decides about the next minutes.
 Swimmer position; change head and arms every 2 to 4 hours
++ It takes the pressure off the same spots and off the nerves of the arm.
+- This is the care for the hours after the turn.
 warn: If the tube comes out on the belly: bag with a mask from the side, a larynx mask can be placed. Then turn back.
 ~ Match the risk to how you prevent it | Complications | g8
 Pressure sore on the face => Foam, and turn the head every 2 to 4 hours
++ The face carries weight that it is not made for.
+-2 A soft pillow under the head does not help the shoulder.
+-3 Foam spreads the weight, but the weight should not lie there at all.
+-4 Foam does not hold a tube in place.
 Injury of the nerves to the arm => Never both arms up, no shoulder pushed back
++ Pulled shoulders stretch the nerves in the armpit.
+-1 The arms do not carry the weight of the face.
+-3 The arms do not touch the eyes.
+-4 The arms do not move the tube.
 Blindness and scratched eyes => Eyes closed and free, no pressure on them
++ Pressure on the eye stops its blood flow.
+-1 It is right for the eyes, but the skin over the bones needs something else.
+-2 The eyes have nothing to do with the armpit.
+-4 The eyes have nothing to do with the tube.
 Tube slips into one lung => Depth and both sides checked after every turn
++ The tube moves with the head. Chin down pushes it in, chin up pulls it out.
+-1 The ears of the examiner do not relieve the skin.
+-2 The lungs do not tell you how the shoulder lies.
+-3 You would check the wrong place.
 ? The heart stops while the patient lies on the belly. What do you do? | Emergencies | g3
 + Start compressions between the shoulder blades while the team gets ready to turn || Right. The same rate and depth. Turn back as soon as enough hands are there.
 - Turn first, however long it takes, then compress || Minutes without blood flow while lines are untangled.
@@ -680,11 +964,22 @@ why: The tube is shorter and stiffer than one through the mouth, so breathing th
 +1 watch: The bronchoscope in the windpipe shows the needle come in at 12 o'clock. A needle that goes through the back wall can reach the esophagus.
 > Put the steps in order | Device skill | g3
 Ultrasound of the neck, bronchoscope in the tube
++ It shows vessels and the thyroid in the way, and the scope shows the needle later.
 Breathing tube pulled back to the cords
++ Its tip has to be above the place of the needle.
+- If you move the tube now, you do it blind.
 Needle between the second and third ring
++ Higher up the ring cartilage gets hurt. Lower down a large artery is near.
+- The needle would hit the old tube now.
 Wire, then one curved dilator
++ The wire keeps the way while the hole gets wider.
+- There is no way into the windpipe yet.
 Tracheostomy tube in, cuff up
++ The cuff closes the space for the ventilator.
+- The hole is still too small.
 Carbon dioxide wave, then the old tube out
++ The old tube stays until the new one is proven.
+- The new tube is not in yet.
 # Every day
 ## Care that keeps it open | g5b;g5
 - Warm, wet air or a filter all day.
@@ -696,7 +991,7 @@ Carbon dioxide wave, then the old tube out
 + Air goes in but cannot come out || Right. The valve lets air in only. With the cuff up there is no way past the tube. Cuff down before the valve, always.
 - Nothing, because the cuff protects the lungs || The cuff is exactly what makes this deadly.
 - The voice is loud, but the valve wears out || There is no voice, because no air reaches the cords.
-- The patient gets too much oxygen || The problem is air that cannot leave.
+- The patient gets too much oxygen || The oxygen stays the same. Think about where the breath goes after it went in.
 # When it blocks
 @walk 3 4
 ## Hard to breathe through a trach | g4b;g4
@@ -707,16 +1002,43 @@ Carbon dioxide wave, then the old tube out
 warn: After a larynx removal (laryngectomy) there is no way from the mouth to the lungs. Oxygen and breaths go to the neck only.
 > A patient with a tracheostomy cannot breathe. Put the steps in order | Emergency | g5
 Call for help, oxygen to face and neck
++ Oxygen to both openings, because you do not know yet which one is open.
 Valve or cap off, inner tube out
++ This alone solves many of these emergencies.
+- You would be alone with this, and the oxygen goes on falling.
 Try to pass a suction catheter
++ If it passes, the tube is open and you can use it.
+- If it stops, you would not know what stopped it.
 Cuff down
++ Air can then pass around the tube to the mouth.
+- You do not know yet whether air passes through the tube. If it does, you need the cuff.
 Tube out
++ A blocked tube is worse than no tube.
+- This gives up the way through the neck. Something smaller could still let air past.
 Bag over the mouth or over the hole
++ Cover the opening that you do not use.
+- The air would not reach the lungs yet.
 ~ Match the timing to the danger | Trouble | g1
 Tube falls out on day 3 => No track yet: cover the hole and use the mouth
++ A new tube would slip in front of the windpipe. The mouth is the safe way.
+-2 By this time the way through the skin is firm.
+-3 The tube is still in place here. Look at the color.
+-4 The tube has been out for months here.
 Tube falls out after 6 weeks => The track is firm: put a new tube in
++ After about a week the way stays open for some time.
+-1 In the first days the layers close behind the tube, and a new one goes the wrong way.
+-3 Nobody has lost a tube here.
+-4 A new tube would treat the noise, but the choice for this one names the reason.
 Bright blood in week 2, tube moves with the pulse => A large artery is bleeding: fill the cuff, press, surgery
++ It can start with a few drops. This is a matter of minutes.
+-1 There is no blood here.
+-2 There is no blood here.
+-4 There is no blood here, and the tube is long gone.
 Noisy breathing months after the tube is out => Scar has narrowed the windpipe
++ Scar grows where the cuff pressed. It shows weeks to months later.
+-1 Scar needs weeks to form.
+-2 The noise is missing here, and something is urgent today.
+-3 Scar does not bleed like this.
 ? On day 4 the tube slips out while the patient is turned. The upper airway was normal before. What is the safest way to give oxygen? | Lost tube | g1
 + Cover the hole and bag through the mouth, then a tube through the mouth || Right. A new tube pushed in this early often lands beside the windpipe.
 - Push the same tube back in as quickly as possible || It can go under the skin. Every breath then blows up the neck.

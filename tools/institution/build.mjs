@@ -64,7 +64,7 @@ for (const f of fs.readdirSync(at('tools/institution/notes')).filter(f => f.ends
     i++; if (!l || l.startsWith('//')) continue;
     if (l.startsWith('# ')) { fams.push(l.slice(2)); n = null; continue; }
     if (l.startsWith('=== ')) {
-      const [re, ...rest] = l.slice(4).split(' | '), o = Object.fromEntries(rest.map(x => { const m = /^(on|not|sim|from): (.+)$/.exec(x); return m ? [m[1], m[2]] : stop(`"${x}" is not on:, not:, sim: or from:`); }));
+      const [re, ...rest] = l.slice(4).split(' | '), o = Object.fromEntries(rest.map(x => { const m = /^(on|not|sim|from|name): (.+)$/.exec(x); return m ? [m[1], m[2]] : stop(`"${x}" is not on:, not:, sim:, from: or name:`); })); if (!o.name) stop('name: is missing');
       for (const x of [re, o.on, o.not]) if (x !== undefined && !/^\/.+\/i?$/.test(x)) stop(`${x} is not a pattern`); if (!fams.length) stop('no # family above'); for (const x of o.sim?.split(' ') || []) if (!window.CASEINDEX[x]) stop(`no simulator ${x}`);
       for (const x of [re, o.on, o.not]) if (x) new RegExp(x.replace(/^\/|\/i?$/g, '')); TEXT.push(n = { ...o, re, sim: o.sim?.split(' '), fam: book * 100 + fams.length, num: [], err: [], steps: [], src: [] }); continue;
     }
@@ -75,7 +75,7 @@ for (const f of fs.readdirSync(at('tools/institution/notes')).filter(f => f.ends
 const lines = [...TEXT, ...NOTES].map(n => {
   if (n.from && !TX[n.from]) throw Error(`notes: no ${n.from} in whole/moreinfo.js`);
   const t = n.from ? TX[n.from] : [], list = (mine, theirs) => { const l = mine?.length ? mine : theirs ? [].concat(theirs) : []; return l.length ? l.map(n.fam === undefined ? esc : x => x) : undefined; };
-  const why = n.why || t[0], o = { sim: n.sim, fam: n.fam, why: why && (n.fam === undefined ? esc(why) : why), num: list(n.num, t[1]), err: list(n.err, t[2]), steps: n.steps?.length ? n.steps : undefined, src: n.src?.length ? n.src : undefined };
+  const why = n.why || t[0], o = { name: n.name, sim: n.sim, fam: n.fam, why: why && (n.fam === undefined ? esc(why) : why), num: list(n.num, t[1]), err: list(n.err, t[2]), steps: n.steps?.length ? n.steps : undefined, src: n.src?.length ? n.src : undefined };
   const when = `{re:${n.re}${n.on ? `,on:${n.on}` : ''}${n.not ? `,not:${n.not}` : ''}`, rest = JSON.stringify(o).slice(1);
   return rest === '}' ? `${when}}` : `${when},${rest}`;
 });
@@ -107,6 +107,8 @@ for (const f of fs.readdirSync(at('tools/institution/skills')).filter(f => f.end
     if (!s) bad(`words before a page: ${t}`);
     if (/^(src|why|tip|warn|watch): /.test(t) && ['ask', 'match', 'order', 'do', 'walk'].includes(s.k)) { const p = D.steps.findLast(x => x.k === 'p') || bad('no page for this'); add1(p, t); continue; }   // a source or a note under a question belongs to the page before it
     if (s.k === 'ask') { const [text, why] = t.slice(2).split('||').map(x => x.trim()); if (!/^[+-] /.test(t) || !why || s.o.length > 3 || (t[0] === '+') !== !s.o.length) bad('an answer is "+ right || why", then three "- wrong || why"'); s.o.push([text, why]); continue; }
+    if ((s.k === 'match' || s.k === 'order') && (m = /^([+-])(\d*) (.+)$/.exec(t))) { const i = (s.pairs || s.items).length - 1; if (i < 0 || m[1] === '+' && m[2]) bad('a reason stands under its answer');   // why this answer is right here (+), and why it is not when it is tapped for another one (-, or -3 for number 3)
+      if (s.k === 'match') { const p = s.pairs[i]; if (m[1] === '+') p[2] = m[3]; else (p[3] ||= {})[+m[2] || 0] = m[3]; } else (m[1] === '+' ? s.yes ||= [] : s.no ||= [])[i] = m[3]; continue; }
     if (s.k === 'match') { const p = t.split('=>').map(x => x.trim()); if (p.length !== 2) bad('pair'); s.pairs.push(p); continue; }
     if (s.k === 'order') { if (t.startsWith('ref ')) { s.ref = t.slice(4); continue; } s.items.push(t.replace(/^\d+\. /, '')); continue; }
     if ((m = /^\+(\d+) (.+)$/.exec(t)) && (s.k === 'cut' || s.k === 'cell')) { add = (s.add ||= {})[m[1]] ||= {}; if (+m[1] >= (cuts[s.ref] || cellOf.get(s.ref)).steps.length) bad('no such step'); add1(add, m[2]); continue; }
@@ -125,7 +127,9 @@ for (const f of fs.readdirSync(at('tools/institution/skills')).filter(f => f.end
 for (const [id, D] of Object.entries(files)) { const S = shelf[id], where = `skill ${id}: `; if (!S.goal || !D.steps[0]?.stage) throw Error(where + 'needs a goal and a first stage'); let asks = 0;
   for (const s of D.steps) { if (['ask', 'match', 'order', 'do'].includes(s.k)) asks++;
     if (s.k === 'ask') { if (s.o.length !== 4) throw Error(`${where}"${s.q}" needs four answers`); const i = seat(), [right, ...wrong] = s.o; s.o = wrong; s.o.splice(i, 0, right); s.a = i; const len = right[0].length; if (len > 1.8 * Math.max(...wrong.map(w => w[0].length))) console.log(`${where}the right answer of "${s.q}" is much the longest`); }
-    if (s.k === 'match' && (s.pairs.length < 3 || new Set(s.pairs.map(p => p[1])).size !== s.pairs.length) || s.k === 'order' && s.items.length < 3) throw Error(`${where}"${s.q}" is too short or repeats itself`); }
+    if (s.k === 'match' && (s.pairs.length < 3 || new Set(s.pairs.map(p => p[1])).size !== s.pairs.length) || s.k === 'order' && s.items.length < 3) throw Error(`${where}"${s.q}" is too short or repeats itself`);
+    if (s.k === 'match') s.pairs.forEach((p, i) => { if (!p[2] || s.pairs.some((_, j) => j !== i && !p[3]?.[j + 1] && !p[3]?.[0]) || Object.keys(p[3]).some(n => +n > s.pairs.length || +n === i + 1)) throw Error(`${where}"${p[1]}" in "${s.q}" needs a reason (+) and one for every wrong place (- or -3)`); });
+    if (s.k === 'order') { s.no ||= []; s.no[0] ??= 0; s.items.forEach((t, i) => { if (!s.yes?.[i] || i && !s.no[i]) throw Error(`${where}"${t}" in "${s.q}" needs a reason (+) and why it cannot come earlier (-)`); }); } }
   if (asks < 4) console.log(`${where}only ${asks} questions`); S.asks = asks; }
 const hash = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = h * 33 ^ t.charCodeAt(i); return (h >>> 0).toString(36); };
 for (const id in files) { files[id] = JSON.stringify(files[id]); shelf[id].v = hash(files[id]); }

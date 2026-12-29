@@ -2,9 +2,9 @@
 //   repair(scn, side, label, T)   builds the repair of a case and returns true, or false when this case has none of its own (fx.js then draws plain stitches)
 //   repairLook(scn)               the preset it is seen best with
 // T: the tools of fx.js (TOOLS). Everything is measured on the healthy place of the parts: a repair also puts them back there.
-import {THREE, S, find1, find, landmark} from './core.js?v=683';
-import {tex} from './casts.js?v=683';
-import {hipPlane} from './implants.js?v=683';
+import {THREE, S, find1, find, landmark} from './core.js?v=690';
+import {tex} from './casts.js?v=690';
+import {hipPlane} from './implants.js?v=690';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), perp = (d, ax) => d.clone().addScaledVector(ax, -d.dot(ax)).normalize();
 const arr = p => p.geo.userData.base || p.geo.attributes.position.array;

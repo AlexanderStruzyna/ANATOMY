@@ -11,7 +11,7 @@
   const ASKED = new URLSearchParams(location.search), frame = $('#frame'), card = $('#card'), report = $('#report');
   const own = Object.hasOwn(window.SCHOOL_CASES, ASKED.get('case') || '') ? window.SCHOOL_CASES[ASKED.get('case')] : null, SKILL = own?.skill ? own : null;   // a skill lesson: written pages on one case of a simulator (skills.js)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=676', 'know.js?v=676', 'live.js?v=18', 'eye.js?v=18', 'drive.js?v=25', 'guide.js?v=25', ...(SKILL ? ['hands.js?v=18', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=676', 'know.js?v=677', 'live.js?v=18', 'eye.js?v=18', 'drive.js?v=25', 'guide.js?v=677', ...(SKILL ? ['hands.js?v=18', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {
@@ -183,7 +183,7 @@
     const n = asks.indexOf(s) + 1, rec = log[at] = Object.assign(log[at] || {}, {picks: log[at]?.picks || []}), said = el('div', {class: 'said', role: 'status'}), foot = under(); let moved = false; rec.solved ??= rec.picks.at(-1) === s.answer;
     const btns = s.options.map(([text], i) => el('button', {class: 'opt', on: {click: () => pick(i)}}, el('b', {}, 'ABCD'[i]), el('span', {}, text)));
     function pick(i) {
-      const [, why, does] = s.options[i], right = i === s.answer, pic = right ? s.after || does : does;
+      const [, full, does] = s.options[i], right = i === s.answer, why = right ? full.replace(/^Yes[.,] (?=\S)/, '').replace(/^[a-z]/, c => c.toUpperCase()) : full, pic = right ? s.after || does : does;
       if (!rec.solved) rec.picks.push(i); btns[i].classList.add(right ? 'right' : 'wrong'); btns.forEach((b, k) => { b.disabled = right || s.act || k === i || b.disabled; });
       if (pic) { show(pic); moved = true; } else if (moved) { show(s.show); moved = false; }
       said.replaceChildren(...[el('h2', {class: right ? 'ok' : 'no'}, right ? 'Yes' : 'Not the best answer'), el('p', {}, why), right ? null : s.act ? el('button', {class: 'go', on: {click: again}}, 'Undo it and choose again') : el('p', {class: 'small'}, 'Choose another answer.')].filter(Boolean));
@@ -228,20 +228,22 @@
     function tap(t) {
       const b = btns[items.indexOf(t)];
       if (t !== want[k]) { bad++; first ||= [want[k], t]; btns.forEach(x => x.classList.remove('wrong')); b.classList.add('wrong'); said.replaceChildren(el('h2', {class: 'no'}, 'Not the best choice'), rich(tell(k, t, false), 'p')); if (!redo && !rec.picks.length) { rec.picks.push(1); rec.first = first; } if (!redo) rec.tries = (rec.tries || 1) + 1; keep(); foot.row.scrollIntoView({block: 'nearest', behavior: 'smooth'}); return; }
-      btns.forEach(x => x.classList.remove('wrong')); b.classList.add('right'); b.disabled = true; b.firstChild.textContent = String(k + 1); said.replaceChildren(rich(tell(k, t, true), 'p')); if (!redo && !rec.picks.length && k + 1 === want.length) rec.picks.push(0); if (s.shows?.[k]) show([['Close-up', s.shows[k]]]); k++;
+      btns.forEach(x => x.classList.remove('wrong')); b.classList.add('right'); b.disabled = true; b.firstChild.textContent = String(k + 1); said.replaceChildren(el('h2', {class: 'ok'}, 'Right'), rich(tell(k, t, true), 'p')); if (!redo && !rec.picks.length && k + 1 === want.length) rec.picks.push(0); if (s.shows?.[k]) show([['Close-up', s.shows[k]]]); k++;
       if (k < want.length) { ask2(); said.append(el('p', {class: 'now'}, ...intro(k))); foot.row.scrollIntoView({block: 'nearest', behavior: 'smooth'}); return; }
       rec.tries ||= 1; rec.solved = true; ask1.replaceChildren(bad ? `All matched, with ${bad} wrong ${bad === 1 ? 'tap' : 'taps'} on the way.` : 'All right the first time.');
+      const all = want.map((t, i) => tell(i, t, true)); if (all.some(x => !x.endsWith('</b>'))) said.append(fold('All the reasons again', el('ul', {}, ...all.map(x => rich(x, 'li')))));
       keep(); foot.ready();
     }
     ask2(); page(el('p', {class: 'count'}, `Question ${n} of ${asks.length}`), el('h1', {}, head), ask1, el('div', {class: 'opts'}, ...btns), said, foot.row);
   }
+  const stop = t => /[.?!]$/.test(t) ? t : t + '.';
   const mixed = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b.length > 2 && b.every((x, i) => x === a[i]) ? b.reverse() : b; };
   function match(s) {
     taps(s, s.q, k => ['Tap the one that belongs to ', el('b', {}, s.pairs[k][0]), ` (${k + 1} of ${s.pairs.length})`], mixed(s.pairs.map(p => p[1])), s.pairs.map(p => p[1]),
-      (k, t, ok) => { const p = s.pairs.find(p => p[1] === t); return ok ? `<b>${s.pairs[k][0]}.</b> Right.${p[2] ? ' ' + p[2] : ''}` : p[3]?.[k + 1] || p[3]?.[0] || `This does not fit <b>${s.pairs[k][0]}</b>. It goes with one of the others.`; });
+      (k, t, ok) => { const p = s.pairs.find(p => p[1] === t); return ok ? `<b>${stop(s.pairs[k][0])}</b>${p[2] ? ' ' + p[2] : ''}` : p[3]?.[k + 1] || p[3]?.[0] || `This does not fit <b>${s.pairs[k][0]}</b>. It goes with one of the others.`; });
   }
   function order(s) {
-    taps(s, s.q, k => [k ? 'What comes next?' : 'What comes first?', ` (${k + 1} of ${s.items.length})`], mixed(s.items), s.items, (k, t, ok) => ok ? `<b>${k + 1}. ${t}</b>` : `<b>${t}</b> does not come here yet. ${s.no?.[s.items.indexOf(t)] || 'Something else has to happen before it.'}`);
+    taps(s, s.q, k => [k ? 'What comes next?' : 'What comes first?', ` (${k + 1} of ${s.items.length})`], mixed(s.items), s.items, (k, t, ok) => ok ? `<b>${k + 1}. ${stop(t)}</b>${s.yes?.[k] ? ' ' + s.yes[k] : ''}` : `<b>${t}</b> does not come here yet. ${s.no?.[s.items.indexOf(t)] || 'Something else has to happen before it.'}`);
   }
 
   // Hands on: the device of the simulator itself, on a patient that answers. hands.js says what to do and how to tell that it is done.

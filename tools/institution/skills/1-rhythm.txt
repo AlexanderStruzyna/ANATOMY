@@ -16,9 +16,21 @@ row: Pulseless electrical activity | An organized rhythm without a pulse | No sh
 tip: A flat line can be a loose lead or a low gain. Check the leads, the gain and a second lead before you call it asystole.
 ~ Match each rhythm in an unconscious patient with no pulse to what it needs | Choosing the shock | g7
 Ventricular fibrillation => A shock, not synchronized, as soon as possible
++ Every second without a shock costs heart muscle, and there is no R wave to synchronize with.
+- A shock only helps when the electricity runs in chaos. This rhythm is not chaos.
 Asystole => CPR and epinephrine now, no shock
++ There is no electricity to reset. Compressions move the blood, and epinephrine raises the pressure that feeds the heart muscle.
+-1 Compressions are right, but this rhythm can be ended at once, and you would lose that chance.
+-3 This is part of the care, but it leaves out what decides over life and death in this rhythm.
+-4 Look at the person first. A heart that has stopped does not let anybody talk.
 An organized rhythm without a pulse => CPR while you look for a cause such as bleeding
++ The electricity works, but the heart is empty, blocked or poisoned. Only the cause brings the pulse back.
+-1 There is a faster way out of this rhythm. The search for a cause can wait for two minutes.
+-2 You do look for a cause as well, but one drug has to go in now, and it is missing here.
+-4 A person who talks has a pulse and needs no compressions.
 A flat line in a patient who is talking => New electrodes: the lead has come off
++ Look at the patient, then at the leads. Nobody with a real flat line can talk.
+- The leads are worth one look, but here the person has no pulse. Do not lose time with the stickers.
 # Get ready
 ## Pads: where they go and why | g8;g8p
 - <b>Front and side:</b> one pad under the right collarbone, the other below and to the left of the left nipple, in the line of the armpit.
@@ -37,11 +49,22 @@ Every pause in compressions lets the pressure in the coronary arteries fall to a
 num: Compressions: 100 to 120 a minute, at least 5 cm (2 inches) deep, full release ; Compressing at least 60%, better 80%, of the time ; Change the person who compresses every 2 minutes
 > Put the shock in order | Order of the shock | g8
 Pads on, rhythm seen: ventricular fibrillation
++ Without the rhythm you do not know whether a shock helps at all.
 Choose the energy and charge while compressions go on
++ The compressions go on during charging, so the heart keeps getting blood until the last second.
+- You cannot choose an energy before you know the rhythm.
 Say "clear" and look from head to toe
++ The current goes through anyone who touches the patient or the bed.
+- Everybody steps back only when the machine is ready. Before that it would only cost compressions.
 Shock
++ Press as soon as everybody is clear.
+- Not yet: either the machine is not ready, or somebody still touches the patient.
 Compress again at once, for 2 minutes
++ The heart muscle is stunned after a shock and does not pump well at first, even with a good rhythm.
+- Something has to happen before this round of compressions makes sense.
 Look at the rhythm and feel for a pulse
++ Two minutes of compressions come first. An earlier look only makes a pause.
+- A look now would stop the compressions too early.
 # Do it
 ! Defibrillate this patient | defib-vf | Hands on: defibrillation
 <p>The patient has no pulse. The pads are on. Someone is compressing while you work the device.</p>
@@ -123,9 +146,23 @@ tip: No success? Raise the energy step by step, and turn SYNC on again before ev
 src: 2025 AHA guidelines, adult advanced life support | https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support
 ~ Match the rhythm to the first shock | Energy | g8
 Atrial fibrillation, blood pressure 74/40 => 200 J, synchronized
++ The atria are thick with small waves, and lower energies often fail. The R wave guides the shock away from the T wave.
+-2 This rhythm is one organized circle. It needs less.
+-3 With this rhythm the machine may wait forever for an R wave.
+-4 Look for the reason of the fast rate. Electricity does not treat a reason.
 Regular wide tachycardia with a weak pulse => 100 J, synchronized
++ One organized circle is easy to break, so a small, timed shock is enough.
+-1 This is often too little for quivering atria, and every failed shock costs time.
+-3 There is no steady R wave here that the machine could follow, and the patient has no pulse.
+-4 The heart does what the body asks for. A shock would change nothing.
 Polymorphic ventricular tachycardia, no pulse => Full defibrillation dose, not synchronized
++ No pulse and no steady R wave: treat it like fibrillation.
+-1 Without timing the shock can fall on a T wave, and this patient still has a pulse to lose.
+-2 This patient has a pulse and clear R waves. An untimed shock could start fibrillation.
+-4 That would hurt a heart that works normally.
 Sinus tachycardia with a fever => No shock at all
++ The SA node would start again at the same rate. Treat the fever.
+- This patient is in danger from the rhythm itself. Waiting makes it worse.
 # Get ready
 ## Before you press anything | g0;g0p
 - Tell the patient what will happen. Awake patients need sedation: for example a small dose of etomidate, or midazolam, given by someone who can manage the airway. Do not let this delay a dying patient.
@@ -135,12 +172,25 @@ Sinus tachycardia with a fever => No shock at all
 warn: Check potassium, magnesium and digoxin. With digoxin poisoning a shock can cause a rhythm that cannot be stopped.
 > Put the cardioversion in order | Order of the shock | g8p
 Pads on, oxygen and airway help ready, sedation given
++ The shock hurts, and breathing can stop after the sedation. So this comes before anything on the machine.
 Dial to DEFIB, then SYNC on
++ The SYNC button only works in this mode, and it often switches off after each shock.
+- The patient is not ready yet for what you are about to do with the machine.
 See a marker on every R wave
++ The marker proves that the machine sees the R wave and not a tall T wave.
+- There can be no markers before the machine has been told to look for them.
 Set the energy for this rhythm and charge
++ Now the machine knows when to fire, so you can load it.
+- First be sure that the machine will fire at the right moment.
 Everyone clear
++ Look from head to toe, also at the oxygen and at your own legs.
+- There is no danger for the team yet, because the machine holds no charge.
 Hold SHOCK until the machine fires
++ It waits for the next R wave. If you let go early, nothing happens.
+- Not yet: the machine or the team is not ready.
 Look at the rhythm and feel for a pulse
++ The strip shows whether it worked. The pulse shows whether it helped.
+- There is nothing new to see before the shock.
 # Do it
 ! Cardiovert this patient | cardiovert-vt | Hands on: ventricular tachycardia
 <p>A 71-year-old man, awake but gray, with a wide fast rhythm. He has been sedated. The pads are on.</p>
@@ -228,10 +278,19 @@ warn: Not during a severe asthma attack. Use 3 mg through a central line, after 
 watch: A few seconds of flat line are expected. Keep the pads close.
 > Put the treatment in order for a patient who is stable | Order | g6
 Record a 12-lead EKG
++ Without the strip nobody can later say which rhythm it was. It takes one minute, and the patient is stable.
 Modified Valsalva, legs up
++ It costs nothing, has almost no risk, and works in about 4 of 10 patients.
+- If it works at once, the rhythm is gone, and nobody can later say what it was.
 Adenosine 6 mg, fast push, 20 mL flush
++ It closes the AV node for a few seconds. That is enough to break the circle.
+- It works, but most patients hate the feeling. Something gentler has not had its chance yet.
 Adenosine 12 mg
++ Some patients need the double dose. Often the first one was given too slowly.
+- This is a second dose. Nobody needs it before less has failed.
 Diltiazem or a beta blocker into the vein
++ They work longer than adenosine, but they also lower the pressure for longer.
+- These drugs act for hours and lower the pressure. That is a high price before the gentler ways have had a chance.
 ? You push 6 mg of adenosine through a small vein on the hand and nothing at all happens, not even a pause. What is the best explanation? | Giving adenosine | g6
 + The drug was used up before it reached the heart || Right. Use a large vein near the elbow, push faster, flush with 20 mL, then give 12 mg.
 - The patient is allergic to the drug and needs another one || An allergy does not hide the effect.
@@ -303,9 +362,25 @@ warn: The neck twitches with every pulse of current. A "carotid pulse" during pa
 - The patient has two pulses, which is usual with pads || There is one heart. It beats 32 times.
 ~ What do you do? | Trouble | g5
 Spikes, but no wide QRS behind them => Raise the output, press the pads down, move them front to back
++ The current does not reach the muscle well enough. More of it, better contact or another path can change that.
+-2 The heart already answers to every spike. More current would only hurt more.
+-3 The heart answers. The trouble is that the machine does not see something.
+-4 You have already gone as far as the machine can.
 Capture, but the patient cries with every beat => More pain relief, and hurry with the transvenous wire
++ Pacing through the skin moves the chest muscles with every beat. A wire in the vein does not.
+-1 It would make the pain easier to bear, but the heart still does not answer.
+-3 Nobody is in pain here. The spikes come at the wrong time.
+-4 There is no beat to pace yet, with or without pain.
 The pacer fires on top of the patient's own beats => Raise the sensitivity (a lower number in millivolts), better EKG lead
++ The pacer does not see the beats. A lower number means that it notices smaller signals.
+-1 The timing of the spikes is fine. They get no answer.
+-2 The pacer sees and paces well. It hurts, and this setting does not change that.
+-4 The machine cannot see beats that do not exist.
 No capture at the highest output => Epinephrine or dopamine drip, look for acid, potassium, air or fluid around the heart
++ Keep the blood moving with a drug, and ask why the muscle does not answer.
+-1 It is too early for this. The pacer itself can still be set better.
+-2 The heart answers well, so it needs neither the drug nor the search.
+-3 This patient has beats of their own. A drug for the pressure does not answer this.
 # Afterward
 ## A bridge, not a treatment | g9b;g9
 - Set the output about 10 mA above the level that captured.
@@ -338,11 +413,22 @@ warn: Not through a mechanical tricuspid valve. Think twice with a very cold hea
 +4 watch: Short runs of extra beats when the tip touches the wall are expected. A long run: pull back a little.
 > Put the steps in order | Device skill | g3
 Find the vein with ultrasound and place the sheath
++ A safe way into the vein comes before anything goes toward the heart.
 Pass the wire with the balloon up into the right atrium
++ The balloon stays empty in the sheath and is filled in the large vein, so that the blood can carry it.
+- There is no way in yet.
 Cross the tricuspid valve and float to the tip of the right ventricle
++ The blood carries the balloon through the valve. The strip shows a large QRS when the tip touches the ventricle.
+- The wire has not come that far yet.
 Turn the box on and look for capture
++ Capture means a wide QRS after every spike, and a pulse with it.
+- A wire that does not touch the ventricle cannot pace it.
 Lower the output to find the threshold
++ The threshold is the lowest current that still gets an answer.
+- First you need an answer that you can lose again.
 Set the output to two to three times the threshold and fix the wire
++ The reserve covers a tip that moves a little or gets a little swelling around it.
+- You do not know yet how much is enough.
 # The box
 ## Three dials | g6;g6p
 table: Dial | What it does | Usual start
@@ -358,9 +444,21 @@ row: Spike, but no QRS behind it | Failure to capture | Raise the output; turn t
 row: Spikes on top of the patient's own beats | Failure to sense (undersensing) | Lower the millivolt number; check the position
 ~ Match the strip to the first move | Trouble | g5
 Spikes march on without a QRS behind them => Raise the output
++ The box fires, but the muscle does not answer. More current is the fastest try.
+- The strength of the spikes is not the problem here.
 Spikes land on the patient's own T waves => Lower the millivolt number, so the box sees the beats
++ The box is blind to the patient's beats. A spike on a T wave can start fibrillation.
+-1 The box sees enough. Its spikes come at the right time but have no effect.
+-3 This would make the box notice even more of what disturbs it.
+-4 There is nothing to set while the box is dark.
 Long gaps without a spike while the patient shivers => Raise the millivolt number, so the box ignores the muscle noise
++ The box takes the shivering for heartbeats and waits. Make it less sensitive.
+-1 The timing of the spikes is fine. They get no answer.
+-2 Then the box would see even less of the patient's own beats.
+-4 There is nothing to set while the box is dark.
 No spikes and a dark display => New battery, and pace with the pads meanwhile
++ A box without power paces nobody. The pads bridge the time.
+- The box has power, because it still shows spikes or a display.
 ? The wire has worked for a day at 3 mA. Now there are spikes without a QRS, and the blood pressure is 70/40. What comes first? | Failure to capture | g3
 + Turn the output up to the highest and get the pads ready || Right. This is the fastest step. Then find out why: a moved wire, acid, potassium, a drug.
 - Send the patient for an X-ray to see where the tip is || Useful, but after the patient has a heartbeat again.
@@ -399,11 +497,22 @@ row: VOO | Paces the ventricle no matter what | What a magnet does to most pacem
 @cut c:pacer | The pocket and the leads
 > Put the steps in order | Device skill | g4
 Make a pocket under the left collarbone
++ The pocket shows how deep and where the vein can be reached.
 Enter the vein under ultrasound
++ Ultrasound keeps the needle away from the lung and the artery.
+- The lead would have nowhere to go at its other end.
 Lead to the right ventricle, tested for threshold and sensing
++ The ventricle comes first: if the heart stops during the operation, this lead can already pace.
+- No lead can go in before the vein is open.
 Second lead to the right atrium
++ It keeps the order of the beat: atrium first, then ventricle.
+- The other lead is more urgent, because it can save a life if the heart slows down now.
 Connect the leads to the device and close the pocket
++ Now both leads are tested and fixed.
+- Something still has to be placed.
 Chest X-ray for the lungs and the tips
++ It shows air next to the lung, blood, and where the tips lie.
+- There is not enough to see on a picture yet.
 ## The first weeks | g8b;g8
 - Do not lift the elbow above the shoulder on that side for 4 to 6 weeks: the leads need time to grow in.
 - Keep the wound dry for a week.
@@ -429,9 +538,21 @@ In a paced rhythm the ST segment normally points away from the QRS. Look for the
 tip: Compare with an old EKG, and take the pain seriously even when the strip does not help.
 ~ Match the finding to the likely cause | Trouble | g3
 Spikes without a QRS, first week => The lead has moved
++ In the first weeks the tip is held only by a small hook or screw. A strong arm movement can pull it out.
+-2 After so many years the tip has grown in.
+-3 The device paces well between these moments. The arm gives you the clue.
+-4 This explains neither the fever nor the red skin.
 Spikes without a QRS, after ten years => Worn battery or a scar at the tip
++ A battery lasts 7 to 15 years, and scar raises the current that the muscle needs.
+-1 This device is new.
+-3 These pauses come and go with the arm, and that is not how age shows.
+-4 Age does not make the skin red and hot.
 Pauses each time the patient lifts something => Noise from a cracked lead or muscle fools the device
++ The device believes that the heart beats by itself, so it stays silent.
+- Here the device does fire, or the rhythm is not the problem at all.
 Fever and a red pocket => Infection: blood cultures, and usually all the hardware has to come out
++ Bacteria sit on the wires as a film, and antibiotics alone rarely reach them.
+- There is no fever and no red skin here. Look at the strip.
 ? A pacemaker patient has a potassium of 7.4. The spikes are there, but every second one has no QRS behind it. What is the best treatment? | Failure to capture | g2
 + Calcium into the vein now, then lower the potassium || Right. High potassium raises the level the heart needs to respond. The device is fine.
 - Change the battery of the device today || The spikes are there, so the battery works.
@@ -477,11 +598,22 @@ tip: Try for a line in a vein first. Into the bone is the next choice if a vein 
 src: 2025 AHA guidelines, adult advanced life support | https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support
 > Put the first minutes in order for a patient with an organized rhythm and no pulse | Order | g4
 Call for help, start compressions
++ Nothing helps without blood flow. Everything else is brought by the people you called.
 Pads on, look at the rhythm: no shock
++ The rhythm decides between shock and no shock.
+- Something is even more urgent, and it needs only your voice and your hands.
 Line in, epinephrine 1 mg
++ In a rhythm without a shock, epinephrine is given as early as possible.
+- You do not know yet which way to go.
 Two minutes of CPR, then rhythm and pulse
++ Two minutes are one round. Then change the person who compresses.
+- That is a whole round. In this rhythm, two minutes without anything else are a lost chance.
 Look for the cause with ultrasound during the check
++ Ten seconds are enough: is the sac full, is the right ventricle large, does the heart move?
+- Do not stop the compressions for a picture now.
 Treat the cause while CPR goes on
++ The rhythm is organized, so the reason lies outside the wiring.
+- You have not found out yet what it is.
 # Find the cause
 ## Eight causes you can fix | g7b;g7
 table: Cause | Clue | What to do
@@ -496,9 +628,25 @@ row: Clot in lung or heart | Swollen leg, big right ventricle; chest pain | Clot
 row: Poison | Pill bottles, slow or wide rhythm | The antidote, long CPR
 ~ Match the story to the treatment that can bring the pulse back | Causes | g7
 Dialysis patient who missed two sessions, wide QRS => Calcium into the vein now
++ High potassium makes the QRS wide. Calcium protects the heart cells within minutes.
+-2 The trouble sits in the chest here, and you can hear it. Nothing points to potassium.
+-3 The right side of the heart is stretched. Potassium does not do that.
+-4 The story starts with a knife, not with a kidney.
 Hard to bag, no breath sounds on the left, swollen neck veins => Let the air out of the left chest
++ The pressure in the chest closes the large veins. When the air is out, the heart fills again.
+-1 The lungs are not mentioned here. The strip gives you the clue.
+-3 Both lungs can sound normal in this story. The trouble sits in the vessels.
+-4 It can happen after such a wound as well, but the ultrasound shows you something else.
 Hip surgery last week, large right ventricle on ultrasound => A clot-dissolving drug
++ A clot from the leg blocks the lung, and the right ventricle fails against it.
+-1 This story has no sign of a clot, and the drug can cause bleeding.
+-2 The signs on one side of the chest point somewhere else.
+-4 A drug like this would make the bleeding much worse.
 Stab wound left of the breastbone, fluid around the heart => Open or drain the sac around the heart
++ The sac cannot stretch quickly. Even a small amount of blood keeps the heart from filling.
+-1 The ultrasound is not what gives you the clue here.
+-2 The sounds of the lung are missing on one side. Fluid around the heart does not do that.
+-3 The right ventricle is large here. Pressure from outside would squeeze it small.
 ? The ultrasound probe is on the chest during the rhythm check. What is the most important rule? | Pauses | g3
 + Record a clip and look at it after compressions have started again || Right. The probe must never make the pause longer than 10 seconds.
 - Take as long as you need, because the cause decides everything || Each extra second lowers the blood flow to the heart and brain.
@@ -543,11 +691,22 @@ row: Glucose | About 140 to 180 mg/dL, never low | Both ends hurt the brain
 src: 2025 AHA guidelines, post-cardiac arrest care | https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/post-cardiac-arrest-care
 > What comes first? Put it in order | Order | g5
 Tube in place, breaths about 10 a minute
++ Airway and breathing first. Too many breaths lower the pressure and narrow the vessels of the brain.
 Blood pressure up with fluid and norepinephrine
++ The brain and the heart need a mean pressure of 65 or more.
+- Something more basic has to be safe first.
 12-lead EKG
++ In the first minutes the strip can mislead. Record it when the pressure is stable.
+- A strip helps little while air or blood flow is not safe.
 ST elevation: catheter lab at once
++ A blocked artery is the most frequent cause that you can open.
+- You need one more test before you can decide this.
 Head CT if the cause is not clear
++ A bleed in the brain can also stop the heart.
+- First rule out the cause that has to be treated within the hour.
 Temperature control and sedation
++ Fever harms the injured brain. The temperature is held for at least 36 hours.
+- It matters, but the search for the cause does not wait for it.
 @walk 5 6
 ? The 12-lead, taken 3 minutes after the pulse came back, shows ST elevation. What is the trap? | Heart | g6
 + It can be a false alarm this early: repeat it after about 8 minutes || Right. Right after an arrest the muscle is short of blood everywhere. If it is still there, go to the catheter lab at once.
@@ -573,9 +732,25 @@ Sedation and muscle relaxants hide seizures. Record an EEG as soon as you can in
 No decision about the outlook before at least 72 hours with normal temperature and without sedation. Use several tests that point the same way: pupils and corneal reflex, EEG, evoked potentials, a blood marker of nerve cells, CT and MRI.
 ~ Match the problem to the action | Care | g7
 Mean pressure 54 after 1 liter of fluid => Norepinephrine
++ Fluid alone was not enough. The vessels need tone.
+-2 The pressure is not mentioned. This drug would not change the number you see.
+-3 It raises the pressure, but this number comes from the lungs.
+-4 It narrows the vessels of the skin, and that keeps the warmth inside.
 Saturation 100% on 100% oxygen => Turn the oxygen down
++ Too much oxygen harms the brain after an arrest. Aim for 90 to 98%.
+-1 Less oxygen does not bring the pressure up.
+-3 This number follows how much air goes in and out, not how much oxygen is in it.
+-4 Oxygen has no part in this problem.
 Carbon dioxide 26 mmHg => Fewer breaths
++ Low carbon dioxide narrows the vessels of the brain, which then gets less blood.
+-1 It takes a little pressure off the chest, but this patient needs more than that.
+-2 The breaths wash out carbon dioxide. They are not what makes this number too high.
+-4 The breathing does not set this number.
 Temperature 101.1 °F (38.4 °C) on day 2 => Cool now, and look for an infection
++ Every degree of fever makes the injury worse, and infection of the lungs is common on day 2.
+-1 Cooling lowers the pulse, not the reason for this low pressure.
+-2 The temperature is not what you see here.
+-3 The number comes from the breathing, not from an infection.
 ? On day 1 there are no pupil reflexes. The family asks if there is any hope. What is honest? | Outlook | g7
 + It is too early to know; you will look again after 3 days with several tests || Right. Early signs mislead, and sedation adds to it.
 - There is no hope, and the treatment should end today || Some patients with this sign on day 1 recover.
