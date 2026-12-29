@@ -39,7 +39,7 @@ for (const line of read('tools/institution/scene-map.txt').split('\n')) {
   if (cut) { const ref = `${PRE[cut[2]]}/${cut[3]}`, l = cut[4].trim().split(/\s+/), c = cells.find(x => x.ref === ref); if (!c || c.steps.length <= +cut[1]) throw Error(`scene-map.txt: steps ${ref}`); for (const k of l) if (!known.has(k)) throw Error(`scene-map.txt: no case or group ${k}`); short[ref] = { n: +cut[1], keys: l }; continue; }
   // "h/af?" is a scene that is still to be drawn: left out until it exists; "-" means no close-up; a later line replaces an earlier one
   const [who, what] = line.split(' : '), list = what.trim() === '-' ? [] : what.trim().split(/\s+/).map(r => { const later = r.endsWith('?'), [p, id] = r.replace('?', '').split('/'), ref = `${PRE[p]}/${id}`; if (!refs.has(ref)) { if (later && PRE[p]) return null; throw Error(`scene-map.txt: no scene ${r}`); } return ref; }).filter(Boolean);
-  for (const k of who.trim().split(/\s+/)) { if (!known.has(k)) throw Error(`scene-map.txt: no case or group ${k}`); map[k] = [...new Set(list)].slice(0, 3); }
+  for (const k of who.trim().split(/\s+/)) { if (!known.has(k)) throw Error(`scene-map.txt: no case or group ${k}`); map[k] = [...new Set(list)].slice(0, k.includes(":") ? 8 : 3); }
 }
 
 // the patient's own illness among its look-alikes (own-map.txt)

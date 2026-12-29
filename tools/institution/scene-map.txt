@@ -38,7 +38,8 @@ myxoma harlequin aefistula : B/o2
 awd awd-seizure : b/seizure-syn
 
 # --- lungs
-lung-normal : l/alv-ards B/o2
+lung-normal : l/alv-normal B/o2
+lungs:normal-vent : l/alv-normal l/vent-breath l/vent-settings l/vent-pressure l/vent-peep l/vent-alarm l/vent-wake B/o2
 pneumonia tb pcp abscess l8-paraeff l8-cop l8-cocci l8-ntm l9-histo l9-myco l9-pjpsteroid ipa : l/pneumonia
 ards l8-acp drowning inhal fat-embolism l8-pgd l9-hanta l9-chlorine l8-evali l8-aep l8-ici burn-vent hape dah l9-gpa : l/alv-ards l/ards-course
 asthma asthmactl l8-pedsasthma l8-abpa bronchiol : l/bronchospasm
@@ -48,7 +49,9 @@ bronchiect fbody trach-block : l/bronchospasm l/pneumonia
 ptx airleak l8-baro l9-pneumomed bronch-rupture flail : l/vent-organ
 effusion l8-trapped l9-pleuraltb : v/starling
 collapse meconi cdhbaby : l/surfactant
-wean l8-postintub tube-trouble l9-selfext trach-disp : l/vent-organ B/o2
+wean l9-selfext : l/vent-wake l/vent-breath
+tube-trouble trach-disp : l/vent-alarm l/vent-pressure
+l8-postintub : l/vent-breath l/vent-peep
 upper-airway ace-angio reexp : v/starling
 air-embolism l8-afe afe : l/pe-organ
 sickle-chest sickle : B/sickle
@@ -244,7 +247,11 @@ transfem : v/dvt-pe
 tss fournier : v/sepsis-endo
 
 # --- single cases that need another choice than their key
-lungs:ards : l/alv-ards l/ards-course
+lungs:asthma-vent : l/bronchospasm l/vent-breath l/vent-pressure
+lungs:dope-ptx : l/vent-alarm l/vent-organ
+lungs:abd-acs lungs:burn-eschar : l/vent-pressure
+lungs:baro-air : l/vent-peep l/vent-organ
+lungs:ards lungs:flu-ards-ecmo : l/alv-ards l/ards-course l/vent-peep
 musculoskeletal:salter-harris musculoskeletal:sever musculoskeletal:osgood musculoskeletal:little-league-elbow musculoskeletal:scfe : m/growth-plate m/fx-heal
 musculoskeletal:gout musculoskeletal:pseudogout musculoskeletal:gout-knee : m/gout-joint
 musculoskeletal:knee-oa musculoskeletal:cmc-oa musculoskeletal:gh-oa musculoskeletal:hallux-rigidus : m/oa-joint
@@ -616,6 +623,7 @@ not h/shock-spiral : takotsubo heart:gcm digestive:nomi
 not l/alv-ards : lung-normal lungs:hf-orthop lungs:hf-effusions lungs:co
 not l/bronchospasm : anaphylaxis fbody trach-block bronchiol bronchiect heart:mat whole:anaph-bb whole:cx-anaph-trauma
 only l/vent-organ : ptx airleak l8-baro bronch-rupture whole:poly-bus whole:poly-blast whole:cx-blast whole:poly-rollover whole:poly-stab whole:cx-stab-multi
+only l/vent-breath : l8-postintub
 only l/pe-organ : pe lungs/pe vascular/pe
 only l/surfactant : rdsbaby
 not l/pneumonia : tb l8-ntm l8-cop l9-histo l8-cocci ipa trach-block lungs:covid

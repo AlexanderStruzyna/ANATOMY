@@ -14,7 +14,7 @@ window.GuideCase = (() => {
   // ---------- which animated close-up explains this case ----------
   // tools/institution/scene-map.txt names them for every diagnosis; otherwise the simulator's own cell step names its scene in its title
   function closeups(C) {
-    const M = S().map, own = M[`${C.sim}:${C.id}`] || M[`${C.sim}/${C.key}`] || M[C.key]; if (own) return own.slice(0, 2);
+    const M = S().map, mine = M[`${C.sim}:${C.id}`], own = mine || M[`${C.sim}/${C.key}`] || M[C.key]; if (own) return mine ? own : own.slice(0, 2);   // a case with a line of its own shows every close-up named there
     const out = []; for (const s of C.steps) for (const c of S().cells) if (c.ref.startsWith(C.sim + '/') && s.t.includes(c.t) && !out.includes(c.ref)) out.push(c.ref);
     return out.slice(0, 2);
   }
@@ -163,7 +163,7 @@ window.GuideCase = (() => {
     const ups = closeups(C); let stage = 'How it happens';
     for (const ref of ups) {
       const c0 = S().cells.find(x => x.ref === ref), c = { ...c0, steps: c0.steps.slice(0, upTo(ref, C)) }, tail = c.tx && mine(ref, C) && c.tx[2];
-      c.steps.forEach(([t, d], i) => push({ kind: 'step', tag: `${c.lv === 'Cell' ? 'Inside the cells' : c.lv === 'Tissue' ? 'Inside the tissue' : 'The organ, cut open'}, step ${i + 1} of ${c.steps.length}`, title: t, html: d, src: c.src, show: [['Close-up', { s: ref, step: i }], [C.view, { g: spot(i), m: '3d' }]] }, i === 0 ? stage : null)); stage = null;
+      c.steps.forEach(([t, d], i) => push({ kind: 'step', tag: `${c.lv === 'Cell' ? 'Inside the cells' : c.lv === 'Tissue' ? 'Inside the tissue' : 'The organ, cut open'}, step ${i + 1} of ${c.steps.length}`, title: t, html: d.replace(/<br>/g, '<br><br>'), src: c.src, show: [['Close-up', { s: ref, step: i }], [C.view, { g: spot(i), m: '3d' }]] }, i === 0 ? stage : null)); stage = null;
       if (tail) push({ kind: 'step', tag: 'What treatment changes here', title: c.tx[0], html: tail, show: [['With treatment', { s: ref, step: c.steps.length - 1, tx: 1 }], ['Without', { s: ref, step: c.steps.length - 1 }]] });
       const n = Math.min(K().seq[ref] || 0, c.steps.length); if (n > 2) push({ ...orderOf(c.steps.map(x => [cap(x[0].replace(/\s*\([^)]*\)/, '').replace(/^(day|week|month|next week|in some|phase)[^:]*: /i, '')), x[1]]), `Put what you just saw in order: ${low(cap(c.t))}`, 'How it happens', n), shows: c.steps.slice(0, n).map((_, i) => ({ s: ref, step: i })), show: [['Close-up', { s: ref, step: tail ? c.steps.length - 1 : 1 }]] });
     }

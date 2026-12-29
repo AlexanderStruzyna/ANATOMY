@@ -11,7 +11,7 @@
   const ASKED = new URLSearchParams(location.search), frame = $('#frame'), card = $('#card'), report = $('#report');
   const own = Object.hasOwn(window.SCHOOL_CASES, ASKED.get('case') || '') ? window.SCHOOL_CASES[ASKED.get('case')] : null, SKILL = own?.skill ? own : null;   // a skill lesson: written pages on one case of a simulator (skills.js)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=676', 'know.js?v=677', 'live.js?v=696', 'eye.js?v=18', 'drive.js?v=696', 'guide.js?v=705', ...(SKILL ? ['hands.js?v=696', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=713', 'know.js?v=677', 'live.js?v=696', 'eye.js?v=18', 'drive.js?v=696', 'guide.js?v=713', ...(SKILL ? ['hands.js?v=696', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {
@@ -68,9 +68,18 @@
   function words(o, get, three = '', n = 0) {
     clearTimeout(capT); capT = setTimeout(() => {
       if (now !== o) return; const w = get(), rows = (w?.rows || []).map(r => Array.isArray(r) ? r[0] : r?.t ?? r).filter(Boolean); if (!w?.title && !rows.length) { if (n < 12) words(o, get, three, n + 1); return; }
-      const said = el('div', {}, w.title ? el('b', {}, w.title) : null, rows.length ? el('ul', {}, ...rows.map(r => el('li', {}, String(r)))) : null);
+      const said = el('div', {class: 'said'}, w.title ? el('b', {}, w.title) : null, rows.length ? el('ul', {}, ...rows.map(r => el('li', {}, String(r)))) : null);
       $('#cap').replaceChildren(...(three ? [el('div', {}, three)] : []), said); $('#cap').className = three ? 'words two' : 'words'; $('#cap').hidden = false;
+      live(o, get, rows);
     }, 220);
+  }
+  // The values belong to a moving picture, so they are read again while it is on the screen.
+  function live(o, get, was) {
+    clearTimeout(capT); capT = setTimeout(() => {
+      if (now !== o) return; const rows = (get()?.rows || []).map(r => Array.isArray(r) ? r[0] : r?.t ?? r).filter(Boolean).map(String), ul = $('#cap').querySelector('.said ul');
+      if (rows.length && rows.join() !== was.join()) { if (!ul) return words(o, get); ul.replaceChildren(...rows.map(r => el('li', {}, r))); }
+      live(o, get, rows.length ? rows : was);
+    }, 450);
   }
   // A picture of a guided lesson can come from another simulator (a line shown on the whole body) or from another case: it opens there, without a case unless one is named.
   const rooms = {}, small = matchMedia('(max-width:860px)').matches;
@@ -84,7 +93,8 @@
   }
   function paint(o) {
     if (G) {
-      const far = o.sim && (o.sim !== GUIDE[1] || !o.x && o.home && o.home !== GUIDE[2]) ? o.sim + ':' + (o.home || '') : '';   // another case of the same simulator needs a frame of its own as well for (const [k, r] of Object.entries(rooms)) if (k !== far) { r.f.classList.remove('on'); if (small) { r.f.remove(); delete rooms[k]; } }   // a phone has room for one more simulator, not for two
+      const far = o.sim && (o.sim !== GUIDE[1] || !o.x && o.home && o.home !== GUIDE[2]) ? o.sim + ':' + (o.home || '') : '';   // another case of the same simulator needs a frame of its own as well
+      for (const [k, r] of Object.entries(rooms)) if (k !== far) { r.f.classList.remove('on'); if (small) { r.f.remove(); delete rooms[k]; } }   // a phone has room for one more simulator, not for two
       clearTimeout(capT); $('#cap').hidden = true; $('#cap').className = ''; $('#wait').hidden = true; if (o.s) return closeup(o);
       close?.f.classList.remove('on'); if (far) return room(o); if (o.x) return G.live(o); draw(o); const t = o.m === 'pic' ? '' : G.say(); if (t) { $('#cap').textContent = t; $('#cap').hidden = false; } if (o.m !== '3d') words(o, G.words, t); return;
     }
