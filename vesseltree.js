@@ -4,7 +4,7 @@
 //            kind: vessels of one kind may open into each other, e: how its ends look, 3 * start + end (0 round, 1 opens into some other vessel, 2 thins out in the tissue)}
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x, mix = (a, b, t) => a + (b - a) * t, ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 export const STEP = 0.25;
-const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const hyp = (x, y, z) => Math.sqrt(x * x + y * y + z * z), far = (a, b) => hyp(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 // the middle line read off every 0.12 cm (centripetal Catmull-Rom); a and b are the points before the first and after the last one, so that a vessel goes on without a kink into the next.
 // W: way along it, T: direction, U: a side direction that is carried along without twisting
@@ -19,17 +19,17 @@ function course(P, a, b) {
     }
     for (let j = 0; j < m; j++) { const t = j / m; X.push(q[0] + t * (q[1] + t * (q[2] + t * q[3]))); Y.push(q[4] + t * (q[5] + t * (q[6] + t * q[7]))); Z.push(q[8] + t * (q[9] + t * (q[10] + t * q[11]))); }
   }
-  X.push(P[L - 1][0]); Y.push(P[L - 1][1]); Z.push(P[L - 1][2]); const N = X.length; for (let i = 1; i < N; i++) W.push(W[i - 1] + Math.max(1e-5, Math.hypot(X[i] - X[i - 1], Y[i] - Y[i - 1], Z[i] - Z[i - 1])));
+  X.push(P[L - 1][0]); Y.push(P[L - 1][1]); Z.push(P[L - 1][2]); const N = X.length; for (let i = 1; i < N; i++) W.push(W[i - 1] + Math.max(1e-5, hyp(X[i] - X[i - 1], Y[i] - Y[i - 1], Z[i] - Z[i - 1])));
   const T = new Float64Array(N * 3); for (let i = 0; i < N; i++) {
     let x0, y0, z0, x1, y1, z1; if (i) { x0 = X[i - 1]; y0 = Y[i - 1]; z0 = Z[i - 1]; } else if (a) { const f = Math.min(1, 0.12 / (far(a, P[0]) || 1)); x0 = mix(X[0], a[0], f); y0 = mix(Y[0], a[1], f); z0 = mix(Z[0], a[2], f); } else { x0 = X[0]; y0 = Y[0]; z0 = Z[0]; }
     if (i < N - 1) { x1 = X[i + 1]; y1 = Y[i + 1]; z1 = Z[i + 1]; } else if (b) { const f = Math.min(1, 0.12 / (far(b, P[L - 1]) || 1)); x1 = mix(X[i], b[0], f); y1 = mix(Y[i], b[1], f); z1 = mix(Z[i], b[2], f); } else { x1 = X[i]; y1 = Y[i]; z1 = Z[i]; }
-    const x = x1 - x0, y = y1 - y0, z = z1 - z0, l = Math.hypot(x, y, z) || 1; T[i * 3] = x / l; T[i * 3 + 1] = y / l; T[i * 3 + 2] = z / l;
+    const x = x1 - x0, y = y1 - y0, z = z1 - z0, l = hyp(x, y, z) || 1; T[i * 3] = x / l; T[i * 3 + 1] = y / l; T[i * 3 + 2] = z / l;
   }
   return {X, Y, Z, W, N, T, len: W[N - 1] || 1e-3};
 }
 function carry(L) {
   const {T, N} = L, U = L.U = new Float64Array(N * 3); let x = 0, y = 0, z = 1; if (Math.abs(T[2]) > 0.9) { x = 1; z = 0; }
-  for (let i = 0; i < N * 3; i += 3) { let d = x * T[i] + y * T[i + 1] + z * T[i + 2]; x -= d * T[i]; y -= d * T[i + 1]; z -= d * T[i + 2]; d = Math.hypot(x, y, z) || 1; U[i] = x /= d; U[i + 1] = y /= d; U[i + 2] = z /= d; }
+  for (let i = 0; i < N * 3; i += 3) { let d = x * T[i] + y * T[i + 1] + z * T[i + 2]; x -= d * T[i]; y -= d * T[i + 1]; z -= d * T[i + 2]; d = hyp(x, y, z) || 1; U[i] = x /= d; U[i + 1] = y /= d; U[i + 2] = z /= d; }
 }
 // where the line is at the way w (also a little beyond its ends): o = [place, direction, side, other side]
 const O = new Float64Array(12);
@@ -37,7 +37,7 @@ function at(L, w, o = O) {
   const {X, Y, Z, W, N, T, U, len} = L; let i = Math.min(N - 2, Math.max(0, (w / len * (N - 1)) | 0)); while (i > 0 && W[i] > w) i--; while (i < N - 2 && W[i + 1] < w) i++;
   const f = clamp((w - W[i]) / (W[i + 1] - W[i]), 0, 1), a = i * 3, over = w < 0 ? w : w > len ? w - len : 0; let l;
   for (let k = 0; k < 3; k++) { o[3 + k] = T[a + k] + (T[a + 3 + k] - T[a + k]) * f; o[6 + k] = U[a + k] + (U[a + 3 + k] - U[a + k]) * f; }
-  l = Math.hypot(o[3], o[4], o[5]) || 1; o[3] /= l; o[4] /= l; o[5] /= l; l = o[6] * o[3] + o[7] * o[4] + o[8] * o[5]; o[6] -= l * o[3]; o[7] -= l * o[4]; o[8] -= l * o[5]; l = Math.hypot(o[6], o[7], o[8]) || 1; o[6] /= l; o[7] /= l; o[8] /= l;
+  l = hyp(o[3], o[4], o[5]) || 1; o[3] /= l; o[4] /= l; o[5] /= l; l = o[6] * o[3] + o[7] * o[4] + o[8] * o[5]; o[6] -= l * o[3]; o[7] -= l * o[4]; o[8] -= l * o[5]; l = hyp(o[6], o[7], o[8]) || 1; o[6] /= l; o[7] /= l; o[8] /= l;
   o[9] = o[4] * o[8] - o[5] * o[7]; o[10] = o[5] * o[6] - o[3] * o[8]; o[11] = o[3] * o[7] - o[4] * o[6];
   o[0] = X[i] + (X[i + 1] - X[i]) * f + o[3] * over; o[1] = Y[i] + (Y[i + 1] - Y[i]) * f + o[4] * over; o[2] = Z[i] + (Z[i + 1] - Z[i]) * f + o[5] * over; return o;
 }
@@ -64,18 +64,24 @@ export function plan(list, bold = r => r) {
   }
   for (const v of order) {                       // both ends in one point
     const i = v.J[0] ? 0 : 1, j = v.J[i]; if (!j || j.e < 0) continue; const P = j.p.C[j.e ? j.p.C.length - 1 : 0], C = v.C, m = C.length - 1, d = [0, 1, 2].map(k => P[k] - C[i ? m : 0][k]);
-    if (Math.hypot(...d) > rEnd(j.p, j.e) + 0.6) { j.p.kin[j.e] = j.p.kin[j.e].filter(o => o !== v); j.e = -1; continue; }
+    if (hyp(d[0], d[1], d[2]) > rEnd(j.p, j.e) + 0.6) { j.p.kin[j.e] = j.p.kin[j.e].filter(o => o !== v); j.e = -1; continue; }
     let l = 0; for (let a = 0; a <= m; a++) { const c = C[i ? m - a : a], g = Math.exp(-l / 1.5); if (a < m) l += far(c, C[i ? m - a - 1 : a + 1]); for (let k = 0; k < 3; k++) c[k] += d[k] * g; }
+  }
+  // at a fork a branch that turns off by more than 60 degrees leaves from the side of the trunk; the trunk goes on into the other one, or ends round (a T)
+  for (const p of order) for (const e of [0, 1]) {
+    const K = p.kin[e]; if (K.length < 2) continue; const R = rEnd(p, e), m = p.C.length - 1, J = p.C[e ? m : 0], a = p.C[e ? Math.max(0, m - 1) : Math.min(m, 1)], t = [0, 1, 2].map(k => J[k] - a[k]), tl = hyp(t[0], t[1], t[2]) || 1;
+    const off = K.map(v => { const o = v.dir === 'out', n = v.C.length - 1; let q = null; for (let i = 1; i <= n; i++) { q = v.C[o ? i : n - i]; if (far(q, J) > 1.5 * R) break; } return Math.acos(clamp(((q[0] - J[0]) * t[0] + (q[1] - J[1]) * t[1] + (q[2] - J[2]) * t[2]) / (far(q, J) || 1) / tl, -1, 1)); });
+    K.forEach((v, i) => { if (off[i] > 1.05) { v.J[v.dir === 'out' ? 0 : 1].e = -1; } }); p.kin[e] = K.filter((v, i) => off[i] <= 1.05);
   }
   const beside = (v, e) => v.C[e ? v.C.length - 2 : 1], tip = (v, e) => v.C[e ? v.C.length - 1 : 0];
   for (const v of order) {
     const g = [null, null]; for (const i of [0, 1]) { const j = v.J[i]; if (j && j.e >= 0) { g[i] = beside(j.p, j.e); continue; } const K = v.kin[i]; if (!K.length) continue; const t = tip(v, i); if (K.length === 1) { g[i] = beside(K[0], K[0].dir === 'out' ? 0 : 1); continue; }
-      const s = [0, 0, 0]; let q = 0, l = 0; for (const c of K) { const b = beside(c, c.dir === 'out' ? 0 : 1), d = far(b, t) || 1, r = rEnd(c, c.dir === 'out' ? 0 : 1) ** 2; q += r; l += r * d; for (let k = 0; k < 3; k++) s[k] += (b[k] - t[k]) / d * r; } const n = Math.hypot(...s) || 1; if (n > 0.3 * q) g[i] = [0, 1, 2].map(k => t[k] + s[k] / n * l / q); }
+      const s = [0, 0, 0]; let q = 0, l = 0; for (const c of K) { const b = beside(c, c.dir === 'out' ? 0 : 1), d = far(b, t) || 1, r = rEnd(c, c.dir === 'out' ? 0 : 1) ** 2; q += r; l += r * d; for (let k = 0; k < 3; k++) s[k] += (b[k] - t[k]) / d * r; } const n = hyp(s[0], s[1], s[2]) || 1; if (n > 0.3 * q) g[i] = [0, 1, 2].map(k => t[k] + s[k] / n * l / q); }
     v.L = course(v.C, g[0], g[1]); measure(v, bold);
   }
   for (const v of order) {                       // at a fork the branches start in the direction of the trunk
     for (const i of [0, 1]) { const j = v.J[i]; if (!j || j.e < 0) continue; const L = v.L, H = j.p.L, a = j.e ? (H.N - 1) * 3 : 0, R = j.R = j.p.R[j.e ? j.p.n - 1 : 0], fl = (j.e === 1) === (i === 0) ? 1 : -1; j.many = j.p.kin[j.e].length > 1;
-      for (let n = 0; n < L.N; n++) { const m = i ? L.N - 1 - n : n, x = i ? L.len - L.W[m] : L.W[m], f = 1 - ease(x / (1.2 * R)); if (f <= 0) break; let l = 0; for (let k = 0; k < 3; k++) l += (L.T[m * 3 + k] = mix(L.T[m * 3 + k], fl * H.T[a + k], f)) ** 2; l = Math.sqrt(l) || 1; for (let k = 0; k < 3; k++) L.T[m * 3 + k] /= l; } }
+      for (let n = 0; n < L.N; n++) { const m = i ? L.N - 1 - n : n, x = i ? L.len - L.W[m] : L.W[m], f = 1 - clamp(x / (1.5 * R), 0, 1); if (f <= 0) break; let l = 0; for (let k = 0; k < 3; k++) l += (L.T[m * 3 + k] = mix(L.T[m * 3 + k], fl * H.T[a + k], f)) ** 2; l = Math.sqrt(l) || 1; for (let k = 0; k < 3; k++) L.T[m * 3 + k] /= l; } }
     carry(v.L);
   }
   // ends that open into some other vessel of their kind (e = 1): look for it
@@ -114,29 +120,31 @@ function exit(v, i, j) {
   return {p: h, e: -1, x: j.x, xe, r, D, c: [h2[0], h2[1], h2[2]], T: [h2[3], h2[4], h2[5]], Rp, f0: clamp(0.92 * Rp / r - 1, 0, 0.72), E0};
 }
 
+// as many sides as the width asks for, always the same for one vessel, because its neighbors use its last ring
+const sides = v => { const r = Math.max(v.R[0], v.R[v.n - 1], v.R[v.n >> 1]); return r > 0.5 ? 32 : r > 0.3 ? 24 : r > 0.18 ? 17 : r > 0.1 ? 12 : r > 0.06 ? 9 : 7; };
 // ---- the wall of one vessel ----
 // dense: [[from, to], ...] in cm along it that need closer rings (a sick stretch)
 export function tube(v, dense) {
-  const L = v.L, len = v.len, rm = Math.max(v.R[0], v.R[v.n - 1], v.R[v.n >> 1]), S = dense ? 36 : rm > 0.5 ? 26 : rm > 0.3 ? 20 : rm > 0.18 ? 16 : rm > 0.1 ? 12 : rm > 0.06 ? 9 : 7, sc = (v.n - 1) / len, CO = new Float64Array(S), SI = new Float64Array(S), rows = [], F = v.F || (v.F = fine(v)), o = new Float64Array(12), zone = [0, 0], ends = [[], []];
+  const L = v.L, len = v.len, rm = Math.max(v.R[0], v.R[v.n - 1], v.R[v.n >> 1]), S = sides(v), sc = (v.n - 1) / len, CO = new Float64Array(S), SI = new Float64Array(S), rows = [], F = v.F || (v.F = fine(v)), o = new Float64Array(12), zone = [0, 0], ends = [[], []], more = [];
   for (let a = 0; a < S; a++) { CO[a] = Math.cos(a / S * Math.PI * 2); SI[a] = Math.sin(a / S * Math.PI * 2); }
   // a row: way w (or one for every side), width q times the wall, moved by z along the line
   for (const i of [0, 1]) {
     const j = v.J[i], R = ends[i], W = x => i ? len - x : x, r = v.R[i ? v.n - 1 : 0];
-    if (j && j.e >= 0) { E(v, i); for (const k of [0, 0.25, 0.5, 0.8, 1.15, 1.6]) { const x = k * j.wide; if (x < len * 0.47) R.push({w: W(x), n: 1}); } zone[i] = 1.6 * j.wide; }
+    if (j && j.e >= 0) { E(v, i); zone[i] = 0; for (const k of [0.12, 0.25, 0.5, 0.8, 1.15, 1.6]) if (k * j.wide < len * 0.47) more.push(W(k * j.wide)); }
     else if (j) {                                  // a side branch: its first ring lies on the parent's wall
-      at(L, W(j.xe), o); const t = new Float64Array(S), {D, T, c, Rp, f0} = j, dt = D[0] * T[0] + D[1] * T[1] + D[2] * T[2], A = Math.max(0.16, 1 - dt * dt), k0 = r * (1 + f0); let top = -1e9;
+      at(L, W(j.xe), o); const t = new Float64Array(S), {D, T, c, f0} = j, Rp = j.Rp * (Math.cos(Math.PI / sides(j.p)) - 0.02) - 0.004, dt = D[0] * T[0] + D[1] * T[1] + D[2] * T[2], A = Math.max(0.16, 1 - dt * dt), k0 = r * (1 + f0); let top = -1e9;
       for (let a = 0; a < S; a++) { const q = [0, 1, 2].map(k => j.E0[k] + (o[6 + k] * CO[a] + o[9 + k] * SI[a]) * k0 - c[k]), qt = q[0] * T[0] + q[1] * T[1] + q[2] * T[2]; let B = 0, C = -Rp * Rp; for (let k = 0; k < 3; k++) { const u = q[k] - qt * T[k]; B += u * (D[k] - dt * T[k]); C += u * u; } t[a] = clamp((-B + Math.sqrt(Math.max(0, B * B - A * C))) / A, -2.4 * k0 - 0.3, 2.4 * k0 + 0.1); top = Math.max(top, t[a]); }
       const Y = clamp(len * 0.46 - j.xe - top, 0.15 * r, 3 * r), end = j.xe + top + Y;
       for (const y of [0, 0.04, 0.1, 0.2, 0.36, 0.62, 1]) { const w = new Float64Array(S), f = new Float64Array(S); for (let a = 0; a < S; a++) { const x = j.xe + t[a] + y * (end - j.xe - t[a]); w[a] = W(x); f[a] = 1 + edge(x - j.xe - t[a], r, f0, end - j.xe - t[a]); } R.push({w, f, wall: y < 0.5 ? Math.exp(-y * Y / (0.3 * r)) : 0, j}); }
       zone[i] = end;
-    } else if (v.kin[i].length) { R.push({w: W(0), n: 1}); zone[i] = 0.3 * r; }
+    } else if (v.kin[i].length) { R.push({w: W(0), n: 1}); zone[i] = 0.05 * r; for (const k of [0.3, 0.7]) more.push(W(k * r)); }
     else if (looks(v, i) === 2) { R.push({w: W(0), pole: i ? 1 : -1, z: 0.3 * r * (i ? 1 : -1)}); for (const k of [0, 0.03, 0.16, 0.45, 1]) R.push({w: W(k * F[i]), thin: 0.38 + 0.62 * Math.sqrt(k)}); zone[i] = F[i]; }
     else { for (const k of [0, 0.42, 0.75, 0.94, 1]) R.push({w: W(0), pole: k ? 0 : i ? 1 : -1, thin: k, z: Math.sqrt(1 - k * k) * r * (i ? 0.9 : -0.9)}); zone[i] = 0.4 * r; }
   }
   const mid = [], a0 = zone[0], a1 = len - zone[1], turn = rm > 0.3 ? 0.085 : 0.11, {X, W, N, T} = L; let li = 0; while (li < N - 1 && W[li] < a0) li++;
   for (let i = li; i < N - 1 && W[i] < a1; i++) { const c = T[i * 3] * T[li * 3] + T[i * 3 + 1] * T[li * 3 + 1] + T[i * 3 + 2] * T[li * 3 + 2], r = width(v, W[i]), dr = Math.abs(r - width(v, W[li])); if (Math.acos(Math.min(1, c)) > turn || W[i] - W[li] > 2 || dr > r * 0.06) { mid.push(W[i]); li = i; } }
   for (const [a, b] of dense || []) for (let w = Math.max(a0, a); w < Math.min(a1, b); w += Math.max(0.07, rm * 0.13)) mid.push(w);
-  mid.sort((a, b) => a - b); rows.push(...ends[0]); let last = a0; for (const w of mid) if (w - last > 0.03 && a1 - w > 0.03) { rows.push({w}); last = w; } rows.push(...ends[1].reverse());
+  mid.push(...more); mid.sort((a, b) => a - b); rows.push(...ends[0]); let last = a0; for (const w of mid) if (w - last > 0.02 && a1 - w > 0.02) { rows.push({w}); last = w; } rows.push(...ends[1].reverse());
   const M = rows.length, pos = new Float32Array(M * S * 3), nor = new Float32Array(M * S * 3), ctr = new Float32Array(M * S * 3), way = new Float32Array(M * S); let q = 0;
   for (let m = 0; m < M; m++) {
     const R = rows[m], each = typeof R.w !== 'number'; let r = 0; if (!each) { at(L, R.w, o); r = R.pole ? 0 : width(v, R.w) * (R.thin ?? 1); }
@@ -148,20 +156,33 @@ export function tube(v, dense) {
   // the wall's own normals; at a branch's root they turn into those of the parent's wall
   const n0 = new Float32Array(nor); q = 0;
   for (let m = 0; m < M; m++) { const R = rows[m]; for (let a = 0; a < S; a++, q += 3) {
-    if (R.pole) continue; const b = (m * S + (a + 1) % S) * 3, c = (m * S + (a + S - 1) % S) * 3, d = m < M - 1 ? q + S * 3 : q, e = m ? q - S * 3 : q, x1 = pos[b] - pos[c], y1 = pos[b + 1] - pos[c + 1], z1 = pos[b + 2] - pos[c + 2], x2 = pos[d] - pos[e], y2 = pos[d + 1] - pos[e + 1], z2 = pos[d + 2] - pos[e + 2];
-    let x = y1 * z2 - z1 * y2, y = z1 * x2 - x1 * z2, z = x1 * y2 - y1 * x2, l = Math.hypot(x, y, z); if (l < 1e-9 || (x * n0[q] + y * n0[q + 1] + z * n0[q + 2]) / l < 0.05) { x = n0[q]; y = n0[q + 1]; z = n0[q + 2]; l = 1; } x /= l; y /= l; z /= l;
-    if (R.wall) { const j = R.j, ux = pos[q] - j.c[0], uy = pos[q + 1] - j.c[1], uz = pos[q + 2] - j.c[2], t = ux * j.T[0] + uy * j.T[1] + uz * j.T[2]; let hx = ux - t * j.T[0], hy = uy - t * j.T[1], hz = uz - t * j.T[2]; const f = R.wall * 0.92; l = Math.hypot(hx, hy, hz) || 1; x = x * (1 - f) + hx / l * f; y = y * (1 - f) + hy / l * f; z = z * (1 - f) + hz / l * f; l = Math.hypot(x, y, z) || 1; x /= l; y /= l; z /= l; }
+    if (R.pole || R.n) continue; const b = (m * S + (a + 1) % S) * 3, c = (m * S + (a + S - 1) % S) * 3, d = m < M - 1 ? q + S * 3 : q, e = m ? q - S * 3 : q, x1 = pos[b] - pos[c], y1 = pos[b + 1] - pos[c + 1], z1 = pos[b + 2] - pos[c + 2], x2 = pos[d] - pos[e], y2 = pos[d + 1] - pos[e + 1], z2 = pos[d + 2] - pos[e + 2];
+    let x = y1 * z2 - z1 * y2, y = z1 * x2 - x1 * z2, z = x1 * y2 - y1 * x2, l = hyp(x, y, z); if (l < 1e-9 || (x * n0[q] + y * n0[q + 1] + z * n0[q + 2]) / l < 0.05) { x = n0[q]; y = n0[q + 1]; z = n0[q + 2]; l = 1; } x /= l; y /= l; z /= l;
+    if (R.wall) { const j = R.j, ux = pos[q] - j.c[0], uy = pos[q + 1] - j.c[1], uz = pos[q + 2] - j.c[2], t = ux * j.T[0] + uy * j.T[1] + uz * j.T[2]; let hx = ux - t * j.T[0], hy = uy - t * j.T[1], hz = uz - t * j.T[2]; const f = R.wall * 0.92; l = hyp(hx, hy, hz) || 1; x = x * (1 - f) + hx / l * f; y = y * (1 - f) + hy / l * f; z = z * (1 - f) + hz / l * f; l = hyp(x, y, z) || 1; x /= l; y /= l; z /= l; }
     nor[q] = x; nor[q + 1] = y; nor[q + 2] = z;
   } }
-  const idx = []; for (let m = 0; m < M - 1; m++) for (let a = 0; a < S; a++) { const b = m * S + (a + 1) % S, c = m * S + a, d = c + S, e = b + S; if (!rows[m].pole) idx.push(c, b, d); if (!rows[m + 1].pole) idx.push(b, e, d); }
-  let g = {pos, nor, ctr, way, idx}; for (const i of [0, 1]) if (v.J[i] && v.J[i].e >= 0 && v.J[i].many) g = part(v, i, g);
+  const idx = [], sew = []; for (const i of [0, 1]) if (v.J[i] && v.J[i].e >= 0) sew.push([i, v.J[i]]);
+  for (let m = 0; m < M - 1; m++) for (let a = 0; a < S; a++) { const b = m * S + (a + 1) % S, c = m * S + a, d = c + S, e = b + S; if (!rows[m].pole) idx.push(c, b, d); if (!rows[m + 1].pole) idx.push(b, e, d); }
+  let g = {pos, nor, ctr, way, idx}; if (sew.length) {
+    const P = [pos], N = [nor], C = [ctr], H = [way]; let base = M * S;
+    for (const [i, j] of sew) {                        // sewn together by angle, since both may have a different number of sides
+      const p = j.p, Q = sides(p), O2 = at(p.L, j.e ? p.len : 0, new Float64Array(12)), r = width(p, j.e ? p.len : 0), a1 = new Float32Array(Q * 3), a2 = new Float32Array(Q * 3), a3 = new Float32Array(Q * 3), a4 = new Float32Array(Q).fill(i ? v.n - 1 : 0), ang = [], row = i ? (M - 1) * S : 0;
+      at(L, i ? len : 0, o); for (let a = 0; a < Q; a++) { const c = Math.cos(a / Q * Math.PI * 2), s = Math.sin(a / Q * Math.PI * 2); let x = 0, y = 0; for (let k = 0; k < 3; k++) { const e = O2[6 + k] * c + O2[9 + k] * s; a1[a * 3 + k] = O2[k] + e * r; a2[a * 3 + k] = e; a3[a * 3 + k] = O2[k]; x += e * o[6 + k]; y += e * o[9 + k]; } ang.push(Math.atan2(y, x)); }
+      P.push(a1); N.push(a2); C.push(a3); H.push(a4);
+      const full = Math.PI * 2, turn = x => ((x % full) + full) % full; let a = 0, b = Math.round(turn(ang[0]) / full * S) % S, na = 0, nb = 0; const gapA = n => turn(ang[(a + 1) % Q] - ang[a]), start = turn(ang[0]); let xa = 0, xb = ((b / S * full - start + Math.PI) % full + full) % full - Math.PI;
+      while (na < Q || nb < S) { const da = xa + gapA(), db = xb + full / S; if (nb >= S || (na < Q && da <= db)) { const n = (a + 1) % Q; if (i) idx.push(row + b, base + n, base + a); else idx.push(base + a, base + n, row + b); a = n; xa = da; na++; } else { const n = (b + 1) % S; if (i) idx.push(row + b, row + n, base + a); else idx.push(base + a, row + n, row + b); b = n; xb = db; nb++; } }
+      base += Q;
+    }
+    const join = (L, n) => { const o = new Float32Array(L.reduce((s, x) => s + x.length, 0)); let q = 0; for (const x of L) { o.set(x, q); q += x.length; } return o; }; g = {pos: join(P), nor: join(N), ctr: join(C), way: join(H), idx};
+  }
+  for (const i of [0, 1]) if (v.J[i] && v.J[i].e >= 0 && v.J[i].many) g = part(v, i, g);
   return {pos: g.pos, nor: g.nor, ctr: g.ctr, way: g.way, idx: new (g.way.length > 65535 ? Uint32Array : Uint16Array)(g.idx)};
 }
 // at a fork the part of a branch that lies inside its sister is cut away; along the cut both turn softly into each other
 function part(v, i, g) {
   const j = v.J[i], sis = j.p.kin[j.e].filter(o => o !== v), n = g.way.length, sc = (v.n - 1) / v.len, D = new Float32Array(n).fill(9), reach = Math.min(v.len * 0.6, 5 * j.R), {pos, nor} = g, o = new Float64Array(12);
   for (let q = 0; q < n; q++) { const w = g.way[q] / sc, x = i ? v.len - w : w; if (x > reach) continue; const a = q * 3, px = pos[a], py = pos[a + 1], pz = pos[a + 2];
-    for (const s of sis) { const k = s.J[0] === null || s.J[0].p !== j.p || s.J[0].e !== j.e ? 1 : 0, [d, u] = near(s.L, px, py, pz, k ? Math.max(0, s.len - 6 * j.R) : 0, k ? s.len : Math.min(s.len, 6 * j.R)), sd = d - width(s, u) + 0.003; if (sd < D[q]) { D[q] = sd; const lim = 0.45 * plainR(v, w); if (sd > -lim && sd < lim && x > 0.02) { at(s.L, u, o); let hx = px - o[0], hy = py - o[1], hz = pz - o[2], l = Math.hypot(hx, hy, hz) || 1; const f = 0.5 * (1 - Math.abs(sd) / lim); hx = nor[a] * (1 - f) + hx / l * f; hy = nor[a + 1] * (1 - f) + hy / l * f; hz = nor[a + 2] * (1 - f) + hz / l * f; l = Math.hypot(hx, hy, hz) || 1; if (l > 0.2) { nor[a] = hx / l; nor[a + 1] = hy / l; nor[a + 2] = hz / l; } } } } }
+    for (const s of sis) { const k = s.J[0] === null || s.J[0].p !== j.p || s.J[0].e !== j.e ? 1 : 0, [d, u] = near(s.L, px, py, pz, k ? Math.max(0, s.len - 6 * j.R) : 0, k ? s.len : Math.min(s.len, 6 * j.R)), sd = d - width(s, u) + 0.003; if (sd < D[q]) { D[q] = sd; const lim = 0.45 * plainR(v, w); if (sd > -lim && sd < lim && x > 0.02) { at(s.L, u, o); let hx = px - o[0], hy = py - o[1], hz = pz - o[2], l = hyp(hx, hy, hz) || 1; const f = 0.5 * (1 - Math.abs(sd) / lim); hx = nor[a] * (1 - f) + hx / l * f; hy = nor[a + 1] * (1 - f) + hy / l * f; hz = nor[a + 2] * (1 - f) + hz / l * f; l = hyp(hx, hy, hz) || 1; if (l > 0.2) { nor[a] = hx / l; nor[a + 1] = hy / l; nor[a + 2] = hz / l; } } } } }
   const P = Array.from(pos), N = Array.from(nor), C = Array.from(g.ctr), W = Array.from(g.way), I = [], made = new Map(); let hit = false;
   const between = (a, b) => { const key = a < b ? a * 1e6 + b : b * 1e6 + a; if (made.has(key)) return made.get(key); const f = D[a] / (D[a] - D[b]), id = W.length; for (let k = 0; k < 3; k++) { P.push(mix(P[a * 3 + k], P[b * 3 + k], f)); N.push(mix(N[a * 3 + k], N[b * 3 + k], f)); C.push(mix(C[a * 3 + k], C[b * 3 + k], f)); } W.push(mix(W[a], W[b], f)); made.set(key, id); return id; };
   for (let t = 0; t < g.idx.length; t += 3) { const T = [g.idx[t], g.idx[t + 1], g.idx[t + 2]], inn = T.map(q => D[q] < 0), c = inn[0] + inn[1] + inn[2]; if (!c) { I.push(...T); continue; } hit = true; if (c === 3) continue;

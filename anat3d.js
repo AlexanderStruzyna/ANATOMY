@@ -493,7 +493,8 @@
   function realism() {
     if (!X) return; var on = PREF.real !== false && !(D && D.noShine), u = D.unit || 1;
     X.scene.traverse(function (o) {
-      if (!o.isMesh || o.userData.x3d) return; var m = o.material; if (!m || Array.isArray(m) || !(m.isMeshPhysicalMaterial || m.isMeshStandardMaterial)) return;
+      if (!o.isMesh || o.isInstancedMesh || o.userData.x3d) return; var m = o.material;   // blood cells and other swarms stay smooth: the speckle is bigger than they are
+ if (!m || Array.isArray(m) || !(m.isMeshPhysicalMaterial || m.isMeshStandardMaterial)) return;
       if (m.transparent && m.opacity < 0.9) return;
       if (m.__r3d && window.Real3D && window.Real3D.look) { dropBump(m); return; }   // real3d.js gives this part its real tissue surface: no speckle or shine on top
       var nm = nameOf(o), dry = DRY.test(nm), bone = dry && !/skin|device|catheter|tube|wire|lead|needle|stent|pump|cannula|drain|pad|tooth|teeth|incisor|molar|canine/i.test(nm);

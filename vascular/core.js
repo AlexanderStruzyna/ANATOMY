@@ -584,9 +584,14 @@ export function clearDevices() { for (const id of Object.keys(S.dev)) removeDevi
 // ---------------- blood flow particles ----------------
 const NP = 2600; let pm = null; const PT = [], UP = new THREE.Vector3(0, 1, 0);
 let venousStarts = [], arterialEnds = {};
+// red cells are discs with a dip in the middle; from close up they are rounder
+function cellGeo(near) {
+  const X = near ? [0, 0.2, 0.4, 0.56, 0.72, 0.86, 0.95, 0.99, 1] : [0, 0.7, 1], half = x => Math.sqrt(1 - x * x) * (0.81 + 7.83 * x * x - 4.39 * x ** 4) / 7.82, P = [...X.map(x => [x, -half(x)]), ...X.slice(0, -1).reverse().map(x => [x, half(x)])];   // the measured outline of a human red cell (Evans and Fung)
+  return new THREE.LatheGeometry(P.map(p => new THREE.Vector2(p[0], p[1])), near ? 20 : 8);
+}
+let cellNear = null, cellFar = null;
 function buildParticles() {
-  const g = new THREE.LatheGeometry([[0, -0.1], [0.42, -0.15], [0.8, -0.25], [1, 0], [0.8, 0.25], [0.42, 0.15], [0, 0.1]].map(p => new THREE.Vector2(p[0], p[1])), 9);     // red cells are discs with a dip in the middle
-  pm = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.4, emissive:0x220000}), NP);
+  pm = new THREE.InstancedMesh(cellGeo(false), new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.4, emissive:0x220000}), NP);
   pm.instanceMatrix.setUsage(THREE.DynamicDrawUsage); pm.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(NP * 3), 3); pm.instanceColor.setUsage(THREE.DynamicDrawUsage); for (let i = 0; i < NP; i++) pm.instanceMatrix.array[i * 16 + 15] = 1; pm.frustumCulled = false; pm.renderOrder = 3;
   root.add(pm);
   venousStarts = S.ves.filter(ob => ob.dir === 'in' && !ob.children.some(c => c.dir === 'in') && ob.kind !== 'a');
@@ -675,6 +680,7 @@ function drawCells() {
     M[q + 12] = P[a] + (P[a + 3] - P[a]) * f + ox * r; M[q + 13] = P[a + 1] + (P[a + 4] - P[a + 1]) * f + oy * r; M[q + 14] = P[a + 2] + (P[a + 5] - P[a + 2]) * f + oz * r;
     const z = CELL[tb + (ob.kind === 'a' ? 0 : 1)]; C[h] = z[0]; C[h + 1] = z[1]; C[h + 2] = z[2]; c++;
   }
+  if (!cellFar) cellFar = pm.geometry; const close = camera.position.distanceTo(controls.target) < 45; if (close && !cellNear) cellNear = cellGeo(true); const cg = close ? cellNear : cellFar; if (pm.geometry !== cg) pm.geometry = cg;
   pm.count = c; pm.visible = c > 0; pm.instanceMatrix.needsUpdate = true; pm.instanceColor.needsUpdate = true;
 }
 const CELL = [[0.95, 0.12, 0.1], [0.42, 0.06, 0.16], [1, 0.15, 0.1], [0.25, 0.4, 1]];
