@@ -10,7 +10,7 @@ import {IMG, IMGP} from './images.js?v=674';
 import {initTreat} from './treat.js?v=674';
 import {initLearn} from './learn.js?v=674';
 import * as PGX from './pregui.js?v=674';
-import './travel.js?v=661';
+import './travel.js?v=674';
 import * as LAB from './labour.js?v=674';
 import * as TLM from './timeline.js?v=674';
 const {S, THREE} = C;
@@ -499,7 +499,7 @@ function drawMonitor() {
   const lastF = tr.fhr.length ? Math.round(tr.fhr[tr.fhr.length - 1]) : null;
   big('HR', arrest ? '0' : Math.round(v.hr), '#4fe08a', 0, 26); big('BP', arrest ? '--/--' : `${Math.round(v.sbp)}/${Math.round(v.dbp)}`, '#ff8a7a', 1);
   big('SpO₂', arrest ? '--' : Math.round(v.spo2) + '%', '#7fd3e6', 2);
-  if (ctg) big('FHR', lastF, '#ffd166', 3); else big('RR · T', `${Math.round(v.rr)} · ${(+v.t).toFixed(1)}°`, '#cfd8e1', 3, 18);
+  if (ctg) big('FHR', lastF, '#ffd166', 3); else big('RR · T', `${Math.round(v.rr)} · ${(v.t * 1.8 + 32).toFixed(1)}°F`, '#cfd8e1', 3, 18);
   const al = $('#alarm'); const msg = arrest ? 'NO PULSE' : v.sbp < 90 ? 'LOW BP' : v.sbp >= 160 ? 'BP ≥ 160 (severe range)' : v.spo2 < 92 ? 'LOW SpO₂' : ctg && (lastF < 110 || lastF > 160) ? 'FETAL HR ' + lastF : v.rr <= 10 ? 'LOW RESP RATE' : '';
   al.textContent = msg; al.className = msg ? 'on ' + (arrest || v.sbp < 90 || lastF < 100 ? 'hi' : 'med') : '';
 }

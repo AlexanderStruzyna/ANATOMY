@@ -545,7 +545,7 @@ function drawMonitor(dt) {
     cell(x0 + 6, rh, 'ABP', S.arrest ? '--/--' : `${Math.round(v.sbp)}/${Math.round(v.dbp)}`, '#ff5a4a', v.sbp < 90 || v.sbp > 180);
     cell(x0 + cw, rh, 'MAP', S.arrest ? '--' : map, '#ff8a7a', map < 65);
     g.font = `${sm * 1.1}px system-ui`; g.fillStyle = '#cfd8e1';
-    g.fillText(`RR ${Math.round(v.rr)}  T ${v.t.toFixed(1)}  CVP ${Math.round(v.cvp)}`, x0 + 6, 2 * rh + sm * 1.6);
+    g.fillText(`RR ${Math.round(v.rr)}  T ${(v.t * 1.8 + 32).toFixed(1)}°F  CVP ${Math.round(v.cvp)}`, x0 + 6, 2 * rh + sm * 1.6);
     g.fillStyle = v.lac > 2 ? '#ffb45a' : '#cfd8e1'; g.fillText(`Lactate ${v.lac.toFixed(1)}`, x0 + 6, 2 * rh + sm * 3.2);
     g.fillStyle = v.uop < 30 ? '#ffb45a' : '#cfd8e1'; g.fillText(`Urine ${Math.round(v.uop)} mL/h`, x0 + nw / 2, 2 * rh + sm * 3.2);
   } else {
