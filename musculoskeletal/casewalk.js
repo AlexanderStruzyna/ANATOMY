@@ -116,7 +116,7 @@
     c.restore();
   }
   // a bedside monitor with scrolling traces
-  function monitor(G, x, y, w, h, v) { if (G.fx && G._rw) return G.later(() => monitor(G, x, y, w, h, v));
+  function monitor(G, x, y, w, h, v) {
     const fk0 = G.fk, rw = G._rw; G.fk = 1; G._rw = false;   // the monitor stays a flat screen   // the monitor sizes its own numbers from its box
     const c = G.ctx; c.save(); c.fillStyle = '#05080b'; c.strokeStyle = '#3a4a58'; c.lineWidth = 3; c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, 10) : c.rect(x, y, w, h); c.fill(); c.stroke();
     const tw = w * .62, row = h / 4, hr = Math.max(1, v.hr ?? 80), rr = v.rr || 14;
@@ -177,56 +177,69 @@
   // antibiotics killing bacteria, neutrophils clearing the debris
   A.tx_abx = (G, p) => {
     G.bg('#1d1418', '#08060a');
-    const kill = G.k(1.2, 6.5), c = G.ctx, viral = /vir\b|vir[ ,(]|antivir|oseltam|valacyc|famcyc/i.test((p.drug || '') + ' ' + (p.n || '') + ' ' + (p.title || '')), round = p.gram === 'pos'; G.tissue(0, 0, 1000, 600, '#8a5a5c', 11, 90, .55); c.fillStyle = 'rgba(40,10,14,.35)'; c.fillRect(0, 0, 1000, 600);
-    if (viral) { // the virus is caught while the cell copies it, so fewer new ones leave
-      G.cell(480, 330, 390, 230, {fill: '#c99a92', edge: '#6a3a4a', seed: 6, wob: .03}); G.swarm(20, 4, 190, 170, 580, 320, (x, y, i) => { const d = Math.max(0, Math.min(1, kill * 1.5 - i / 20)); G.virus(x, y, 21, d > .5 ? '#8a7a86' : '#d8567e', i, 1 - .75 * d); if (d > .1 && d < .95) G.mol(x + 20, y - 16, 11, '#ffd34a', i); }, 7); G.flow(Math.round(10 * (1 - kill)) + 1, 6, u => [740 + u * 260, 220 - u * 160 + Math.sin(u * 8) * 20], .12, (x, y, i) => G.virus(x, y, 18, '#d8567e', i)); G.flow(14, 9, u => [20 + u * 460, 90 + u * 180 + Math.sin(u * 9) * 40], .1, (x, y, i) => G.mol(x, y, 12, '#ffd34a', G.t * .5 + i));
-      if (G.lab) { G.label(300, 300, 'New copies are cut short', 170, 560, {}); G.title(p.vt || 'Antiviral: the virus cannot finish copying itself, so fewer new ones leave the cell'); } return; }
-    G.swarm(17, 3, 110, 90, 760, 420, (x, y, i) => { const d = Math.max(0, Math.min(1, kill * 1.5 - i / 17)), r = round ? 19 : 21; G.germ(x, y, r, i * 1.3 + Math.sin(G.t * .4 + i) * .2, round ? '#7a4fd0' : '#d0507a', d, round);
-      if (d > .25) for (let k = 0; k < 9; k++) { const a = k * .7 + i, q = r * (1 + 2.4 * d); G.dot(x + Math.cos(a) * q * 1.3, y + Math.sin(a) * q, 3 + k % 3, k % 2 ? '#e8a0c0' : '#a86a90', 0, .9 - .5 * d); }
-      if (d > 0 && d < .8) G.mol(x + 26, y - 18, 11, '#ffd34a', i); }, 9);
-    G.flow(16, 9, u => [40 + u * 920, 300 + Math.sin(u * 9 + 1) * 200], .07, (x, y, i) => G.mol(x, y, 12, '#ffd34a', G.t * .5 + i));
-    G.wbc(170 + Math.sin(G.t * .5) * 40 + 90 * kill, 440, 64, G.k(2.5, 4.5)); G.wbc(830 + Math.cos(G.t * .4) * 40 - 70 * kill, 170, 60, G.k(3, 5));
-    if (G.lab) { G.label(230, 440, 'White cells clear what is left', 250, 560, {a: G.k(4, 5)}); G.title(p.title || 'Antibiotics break the bacterial wall: the bacteria burst and white cells clear the debris'); }
+    const kill = G.k(1.2, 6);
+    G.swarm(26, 3, 150, 120, 700, 360, (x, y, i) => {
+      const dead = (i / 26) < kill; const r = 14;
+      G.ctx.save(); G.ctx.translate(x, y); G.ctx.rotate(i);
+      if (!dead) { G.ctx.fillStyle = p.gram === 'pos' ? '#7a4fd0' : '#d0507a'; G.ctx.beginPath(); G.ctx.ellipse(0, 0, r * 1.5, r * .7, 0, 0, TAU); G.ctx.fill(); G.ctx.strokeStyle = '#2a1030'; G.ctx.lineWidth = 2; G.ctx.stroke(); }
+      else { G.ctx.strokeStyle = 'rgba(200,120,160,.5)'; G.ctx.lineWidth = 2; for (let k = 0; k < 4; k++) { G.ctx.beginPath(); G.ctx.arc(k * 5 - 8, (k % 2) * 6, 5, 0, Math.PI); G.ctx.stroke(); } }
+      G.ctx.restore();
+    }, 10);
+    G.flow(40, 9, u => [80 + u * 840, 300 + Math.sin(u * 9 + 1) * 180], .08, (x, y, i) => { G.ctx.save(); G.ctx.translate(x, y); G.ctx.rotate(G.t + i); G.ctx.fillStyle = '#ffd34a'; G.ctx.fillRect(-6, -3, 12, 6); G.ctx.restore(); });
+    G.wbc(220 + Math.sin(G.t * .5) * 60, 450, 30, G.k(3, 5)); G.wbc(760 + Math.cos(G.t * .4) * 60, 160, 28, G.k(3.5, 5.5));
+    if (G.lab) { G.label(500, 300, p.drug || 'Antibiotic molecules', 640, 560, {}); G.title(p.title || 'Antibiotics break the bacterial wall: the bacteria burst and white cells clear the debris'); }
   };
   // IV fluid or blood filling the circulation
   A.tx_fluids = (G, p) => {
     G.bg('#121a24', '#06090d');
-    const c = G.ctx, f = G.k(.5, 6), col = p.blood ? '#a8141e' : '#8fd0f4', hb = Math.sin(G.turn('fl', 1.5) * TAU);
-    // bag with a scale, drip chamber, tube
-    c.fillStyle = '#9fb0be'; c.fillRect(128, 0, 6, 34); const g = c.createLinearGradient(58, 0, 206, 0); g.addColorStop(0, 'rgba(230,244,252,.55)'); g.addColorStop(.3, 'rgba(200,224,240,.2)'); g.addColorStop(1, 'rgba(230,244,252,.45)'); c.fillStyle = g; c.strokeStyle = '#cfe4f2'; c.lineWidth = 2.5; c.beginPath(); c.roundRect(58, 32, 146, 196, 22); c.fill(); const lvl = 170 * (1 - f * .72); c.save(); c.clip(); c.fillStyle = G.rgba(col, p.blood ? .95 : .55); c.beginPath(); c.moveTo(58, 228 - lvl); c.quadraticCurveTo(131, 233 - lvl + 3 * Math.sin(G.t * 2), 204, 228 - lvl); c.lineTo(204, 230); c.lineTo(58, 230); c.fill(); c.restore(); c.strokeStyle = 'rgba(30,50,66,.65)'; c.lineWidth = 2; for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(196, 62 + i * 18); c.lineTo(196 - (i % 2 ? 12 : 22), 62 + i * 18); c.stroke(); } c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(70, 52, 9, 150);
-    c.fillStyle = 'rgba(210,232,246,.35)'; c.strokeStyle = '#cfe4f2'; c.beginPath(); c.roundRect(119, 236, 24, 62, 8); c.fill(); c.stroke(); c.fillStyle = G.rgba(col, .8); c.fillRect(121, 276, 20, 20); c.beginPath(); c.roundRect(58, 32, 146, 196, 22); c.stroke(); G.dot(131, 246 + (G.t * 60) % 28, 4.5, col, 0); for (const [w, q] of [[13, '#b9cfdd'], [8, col]]) { c.strokeStyle = q; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(131, 298); c.bezierCurveTo(120, 420, 170, 410, 268, 410); c.stroke(); } G.text(156, 330, p.blood ? 'Blood' : 'Crystalloid', {fs: 16, al: 'left', col: '#cfe0ec'});
-    // the vein fills and carries more blood to the heart
-    const r = 40 + 44 * f; G.tube(250, 800, 410, r, {wall: '#8a5a86', lum: '#3a0f1c', wt: 13}); G.flow(Math.round(22 + 34 * f), 4, u => [250 + u * 550, 410 + (Math.sin(u * 40 + 3) * .7) * r * .8], .1 + .16 * f, (x, y, i) => G.rbc(x, y, 15, G.t + i, '#b0222c'));
-    if (!p.blood) G.flow(36, 7, u => [250 + u * 550, 410 + Math.cos(u * 33) * r * .75], .12 + .2 * f, (x, y) => G.dot(x, y, 5, '#a8dcff', 4, .85)); c.save(); c.fillStyle = '#d5dfe8'; c.beginPath(); c.moveTo(250, 404); c.lineTo(380, 408); c.lineTo(250, 416); c.fill(); c.restore();
-    G.art('heart', 850, 330, 300 * (.9 + .1 * f) * (1 + .025 * hb)); G.bar(560, 84, 34, 180, .3 + .5 * f, f > .5 ? '#5fe08a' : '#ffb04a', 'MAP');
-    if (G.lab) { G.label(520, 410, 'Fuller veins, more return to the heart', 420, 560, {}); G.title(p.title || 'Volume refills the veins: more blood returns to the heart, so stroke volume and pressure rise'); }
+    const c = G.ctx, f = G.k(.5, 6), col = p.blood ? '#b8202a' : '#7fc8ff';
+    // bag and drip
+    c.fillStyle = 'rgba(200,230,255,.25)'; c.strokeStyle = '#bcdcf0'; c.lineWidth = 3; c.beginPath(); c.roundRect ? c.roundRect(90, 50, 110, 160, 14) : c.rect(90, 50, 110, 160); c.fill(); c.stroke();
+    c.fillStyle = G.rgba(col, .75); const lvl = 150 * (1 - f * .8); c.fillRect(96, 56 + 150 - lvl, 98, lvl);
+    G.text(145, 230, p.blood ? 'Blood' : 'Crystalloid', {fs: 15, col: '#cfe0ec'});
+    c.strokeStyle = '#bcdcf0'; c.lineWidth = 4; c.beginPath(); c.moveTo(145, 212); c.quadraticCurveTo(150, 360, 330, 380); c.stroke();
+    const dy = (G.t * 140) % 50; G.dot(145, 250 + dy, 5, col, 6);
+    // vessel filling: lumen widens, pressure rises
+    const r = 40 + 40 * f; G.tube(330, 960, 380, r, {wall: '#8a3040', lum: '#2a0c12'});
+    G.flow(60, 4, u => [330 + u * 630, 380 + (Math.sin(u * 40 + 3) * .6) * r * .7], .12 + .25 * f, (x, y, i) => G.rbc(x, y, 12, G.t + i, '#c8242c'));
+    if (!p.blood) G.flow(30, 7, u => [330 + u * 630, 380 + Math.cos(u * 33) * r * .6], .14 + .25 * f, (x, y) => G.dot(x, y, 4, '#9fd8ff', 4, .8));
+    G.bar(860, 90, 36, 160, .3 + .5 * f, f > .5 ? '#5fe08a' : '#ffb04a', 'MAP');
+    if (G.lab) G.text(560, 70, p.title || 'Volume refills the veins: more blood returns to the heart, so stroke volume and pressure rise', {fs: 17, w: 700, box: [212, 34, 850, 118]});
   };
   // vasopressor: alpha-1 receptors make the arteriole smooth muscle contract
   A.tx_pressor = (G, p) => {
     G.bg('#1a1418', '#08060a');
-    const f = G.k(1, 5), r = 120; G.tissue(0, 0, 1000, 600, '#5c2c36', 6, 240, .45); G.artery(500, 318, 205, .1 + .85 * f, {cells: 16});
-    G.flow(16, 2, u => { const a = u * TAU; return [500 + Math.cos(a) * (r + 136), 320 + Math.sin(a) * (r + 122)]; }, .05, (x, y) => G.dot(x, y, 6, '#ffd34a', 8));
+    const f = G.k(1, 5), r = 120 - 45 * f, c = G.ctx;
+    c.save(); c.translate(500, 320);
+    for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; c.save(); c.rotate(a); c.fillStyle = G.mix('#b0606a', '#d04050', f); c.beginPath(); c.ellipse(r + 26, 0, 22, 9, 0, 0, TAU); c.fill(); c.restore(); }
+    c.fillStyle = '#e8c0b8'; c.beginPath(); c.arc(0, 0, r + 8, 0, TAU); c.fill();
+    c.fillStyle = '#3a0c14'; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill();
+    c.restore();
+    G.swarm(14, 5, 380, 200, 240, 240, (x, y, i) => { const d = Math.hypot(x - 500, y - 320); if (d < r - 14) G.rbc(x, y, 14, G.t + i); }, 8);
+    G.flow(16, 2, u => { const a = u * TAU; return [500 + Math.cos(a) * (r + 70), 320 + Math.sin(a) * (r + 70)]; }, .05, (x, y) => G.dot(x, y, 6, '#ffd34a', 8));
     G.bar(860, 120, 36, 200, .25 + .55 * f, f > .5 ? '#5fe08a' : '#ffb04a', 'MAP');
-    if (G.lab) { G.label(500 + r + 40, 330, 'Muscle cells squeeze', 780, 540, {}); G.title(p.title || (p.drug || 'Norepinephrine') + ': alpha-1 receptors squeeze the arterioles, resistance and blood pressure rise'); }
+    if (G.lab) { G.label(500 + r + 30, 320, 'Smooth muscle contracts', 700, 520, {}); G.title(p.title || (p.drug || 'Norepinephrine') + ': alpha-1 receptors squeeze the arterioles, resistance and blood pressure rise'); }
   };
   // loop diuretic in the nephron: water follows the salt into the urine
   A.tx_diuretic = (G, p) => {
-    G.bg('#1b1a1c', '#080708');
-    const c = G.ctx, f = G.k(1, 6); G.tissue(0, 0, 1000, 600, '#7a4640', 21, 110, .5); const mg = c.createLinearGradient(0, 0, 0, 600); mg.addColorStop(0, 'rgba(20,6,6,.1)'); mg.addColorStop(1, 'rgba(60,10,8,.5)'); c.fillStyle = mg; c.fillRect(0, 0, 1000, 600);
-    const pts = [[-20, 130], [230, 130], [290, 160], [310, 240], [315, 400], [335, 500], [410, 545], [485, 500], [505, 400], [510, 240], [530, 160], [590, 130], [700, 130], [740, 170], [745, 300], [745, 620]]; G.tubule(pts, 27, {wt: 25});
-    // salt pump on the thick rising limb, plugged by the drug
-    for (let i = 0; i < 6; i++) for (const s of [-1, 1]) { const y = 230 + i * 40, x = 508 + s * 29, b = Math.max(0, Math.min(1, f * 8 - i)); c.save(); c.translate(x, y); c.fillStyle = G.mix('#57d98a', '#d8584a', b); c.strokeStyle = 'rgba(20,20,30,.6)'; c.lineWidth = 1.5; for (const q of [-6, 6]) { c.beginPath(); c.ellipse(0, q, 13, 5.5, 0, 0, TAU); c.fill(); c.stroke(); } c.restore(); if (b > .4) G.mol(x - s * 17, y, 10, '#40e0ff', i); else G.ion(x + s * (24 + (G.t * 40 + i * 13) % 44), y, 'Na', '#ffd34a', 9); }
-    G.flow(22, 3, u => G.along(pts, u), .075, (x, y, i) => G.ion(x + (i % 3 - 1) * 9, y, i % 3 ? 'Na' : 'Cl', i % 3 ? '#ffd34a' : '#7fd0ff', 10)); G.flow(22 + Math.round(40 * f), 8, u => G.along(pts, u), .1, (x, y, i) => G.dot(x + (i % 5 - 2) * 7, y + (i % 3 - 1) * 6, 5, '#9fd8ff', 3, .85));
-    if (!G.art('kidney', 124, 330, 128)) 0; c.fillStyle = 'rgba(220,236,246,.18)'; c.strokeStyle = '#cfe4f2'; c.lineWidth = 3; c.beginPath(); c.roundRect(838, 150, 118, 330, 18); c.fill(); c.save(); c.clip(); c.fillStyle = 'rgba(236,206,92,.9)'; c.fillRect(838, 480 - 290 * f, 118, 300); c.fillStyle = 'rgba(255,240,170,.7)'; c.fillRect(838, 480 - 290 * f, 118, 5); c.restore(); c.stroke(); c.strokeStyle = 'rgba(230,240,248,.6)'; c.lineWidth = 2; for (let i = 0; i < 8; i++) { c.beginPath(); c.moveTo(950, 190 + i * 34); c.lineTo(928, 190 + i * 34); c.stroke(); } G.text(897, 504, 'Urine', {fs: 16});
-    if (G.lab) { G.label(537, 350, 'NKCC2 blocked in the thick ascending limb', 420, 60, {}); G.title(p.title || 'Furosemide blocks salt reabsorption in the loop of Henle: water follows the salt out, so the lungs and legs dry'); }
+    G.bg('#151b22', '#06090d');
+    const c = G.ctx, f = G.k(1, 6);
+    const pts = [[120, 120], [300, 120], [360, 200], [380, 480], [460, 520], [540, 480], [560, 200], [620, 120], [880, 120]];
+    G.duct(pts, 32, {wall: '#c09080', lum: '#f0e2b0'});
+    for (let i = 0; i < 6; i++) { const y = 260 + i * 36, blk = f > .2; G.ctx.save(); G.ctx.fillStyle = blk ? '#ff6a5a' : '#5fe08a'; G.ctx.fillRect(578, y - 8, 18, 16); G.ctx.restore(); if (blk) G.text(610, y, '✕', {fs: 16, col: '#ff6a5a', al: 'left'}); }
+    G.flow(30, 3, u => G.along(pts, u), .1, (x, y, i) => G.ion(x, y, i % 3 ? 'Na' : 'Cl', i % 3 ? '#ffd34a' : '#7fd0ff', 9));
+    G.flow(20 + Math.round(30 * f), 8, u => G.along(pts, u), .14, (x, y) => G.dot(x + 6, y + 6, 4, '#9fd8ff', 4, .8));
+    // urine collecting
+    c.fillStyle = 'rgba(240,226,140,.3)'; c.fillRect(840, 160, 110, 300); c.fillStyle = 'rgba(240,226,140,.85)'; c.fillRect(840, 460 - 280 * f, 110, 280 * f); G.text(895, 480, 'Urine', {fs: 15});
+    if (G.lab) { G.label(588, 330, 'NKCC2 blocked in the thick ascending limb', 380, 300, {}); G.title(p.title || 'Furosemide blocks salt reabsorption in the loop of Henle: water follows the salt out, so the lungs and legs dry'); }
   };
   // corticosteroid switching off inflammatory genes
   A.tx_steroid = (G, p) => {
     G.bg('#171622', '#07060c');
     const f = G.k(1, 6);
-    G.tissue(0, 0, 1000, 600, '#7a4a50', 8, 70, .45); G.cell(500, 330, 400, 232, {fill: '#d29a94', edge: '#7a3a4a', nr: .4, org: 10, seed: 7, wob: .03});
-    G.flow(10, 2, u => [100 + u * 330, 120 + u * 180], .12, (x, y) => G.mol(x, y, 13, '#c9a0ff', G.t * .4));
-    G.flow(8, 6, u => [430 + u * 70 * f, 300 + u * 20], .2, (x, y) => G.mol(x, y, 12, '#c9a0ff', G.t * .4));
+    G.cell(500, 320, 300, 200, {fill: '#c88a8a', edge: '#7a3a4a', nr: .35, org: 10});
+    G.flow(10, 2, u => [100 + u * 330, 120 + u * 180], .12, (x, y) => G.dot(x, y, 9, '#c9a0ff', 8));
+    G.flow(8, 6, u => [430 + u * 70 * f, 300 + u * 20], .2, (x, y) => G.dot(x, y, 8, '#c9a0ff', 8));
     const infl = 1 - f; G.swarm(Math.round(18 * infl) + 2, 4, 320, 180, 360, 280, (x, y) => G.dot(x, y, 5, '#ff7a3a', 6, .8), 10);
     G.swarm(Math.round(30 * infl), 9, 60, 60, 880, 120, (x, y) => G.dot(x, y, 4, '#ff9a5a', 4, .7));
     if (G.lab) { G.label(500, 320, 'Nucleus: inflammatory genes switched off', 760, 540, {}); G.label(140, 140, 'Steroid crosses the membrane', 190, 100, {}); G.title(p.title || 'Steroids bind receptors inside the cell and turn down the genes that make inflammatory signals (takes hours)'); }
@@ -234,16 +247,13 @@
   // chest compressions
   A.tx_cpr = (G, p) => {
     G.bg('#1a1216', '#06050a');
-    const c = G.ctx, ph = (G.t * 110 / 60) % 1, d = Math.sin(Math.min(ph, .5) * TAU) * (ph < .5 ? 1 : 0), dy = d * 34;
-    // chest cut across: skin and fat, muscle, ribs, lungs, the heart between breastbone and spine
-    const oval = (rx, ry, col, yy = 0) => { c.beginPath(); for (let i = 0; i <= 80; i++) { const a = i / 80 * TAU, up = Math.sin(a) < 0, dent = up ? Math.exp(-((Math.cos(a) / .42) ** 2)) * dy : 0; c.lineTo(500 + Math.cos(a) * rx, 400 + yy + Math.sin(a) * ry + dent); } c.closePath(); c.fillStyle = col; c.fill(); };
-    oval(372, 168, '#e2b391'); oval(362, 159, '#efd08a'); oval(346, 146, '#a8434b'); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU + .22, up = Math.sin(a) < 0, dent = up ? Math.exp(-((Math.cos(a) / .42) ** 2)) * dy : 0; c.save(); c.translate(500 + Math.cos(a) * 334, 400 + Math.sin(a) * 135 + dent); c.rotate(a + Math.PI / 2); c.beginPath(); c.ellipse(0, 0, 30, 10, 0, 0, TAU); c.fillStyle = '#eadcc0'; c.fill(); c.restore(); }
-    oval(318, 120, '#40141b'); for (const q of [-1, 1]) { G.blobPath(500 + q * 200, 402, 104, 100 - d * 8, 3 + q, .03); c.fillStyle = '#cf8d92'; c.fill(); }
-    c.fillStyle = '#eadcc0'; c.beginPath(); c.roundRect(444, 484, 112, 62, 22); c.fill(); c.beginPath(); c.moveTo(478, 546); c.lineTo(500, 584); c.lineTo(522, 546); c.fill(); c.beginPath(); c.arc(500, 553, 11, 0, TAU); c.fillStyle = '#e9c9b0'; c.fill();
-    if (!G.art('heartsax', 508, 388 + dy * .55, 186 + d * 26, {sy: 1 - d * .34})) G.cell(500, 400 + d * 14, 90, 70, {fill: '#a83a3a', edge: '#5a1418', nuc: false});
-    c.beginPath(); c.roundRect(440, 262 + dy, 120, 26, 12); c.fillStyle = '#eadcc0'; c.fill();
-    // two hands, heel on the breastbone, arms straight
-    c.save(); c.translate(500, 206 + dy); for (const [y, col, w] of [[0, '#d9a07c', 74], [-24, '#e5b08d', 66]]) { c.beginPath(); c.roundRect(-w, y, w * 2, 26, 13); c.fillStyle = col; c.fill(); for (let i = 0; i < 4; i++) { c.beginPath(); c.roundRect(w - 26, y + 1 + i * 6, 40, 6.5, 3); c.fill(); } } for (const q of [-1, 1]) { c.beginPath(); c.moveTo(q * 6, -20); c.lineTo(q * 48, -24); c.lineTo(q * 120, -250); c.lineTo(q * 66, -250); c.closePath(); c.fillStyle = q < 0 ? '#e0a985' : '#e8b692'; c.fill(); } c.restore();
+    const c = G.ctx, ph = (G.t * 110 / 60) % 1, d = Math.sin(Math.min(ph, .5) * TAU) * (ph < .5 ? 1 : 0);
+    c.fillStyle = '#7fa6c8'; c.beginPath(); c.ellipse(500, 420 + d * 30, 300, 110 - d * 30, 0, Math.PI, TAU); c.fill(); c.fillRect(200, 420, 600, 60);
+    // heart squeezed between sternum and spine
+    G.cell(500, 400 + d * 14, 90 - d * 10, 70 - d * 22, {fill: '#a83a3a', edge: '#5a1418', nuc: false});
+    c.fillStyle = '#e7c9a6'; c.fillRect(430, 290 + d * 30, 140, 22); c.fillStyle = '#d8b894'; c.fillRect(440, 520, 120, 26);
+    // hands
+    c.fillStyle = '#e0b090'; c.beginPath(); c.ellipse(500, 270 + d * 32, 60, 24, 0, 0, TAU); c.fill(); c.fillRect(470, 80 + d * 32, 60, 190);
     if (d > .3) G.flow(10, 4, u => [560 + u * 380, 380 - u * 220], .9, (x, y, i) => G.rbc(x, y, 10, i));
     G.text(140, 90, '100–120 / min', {fs: 22, w: 800, col: '#ffd34a', al: 'left'}); G.text(140, 124, '5–6 cm deep, full recoil', {fs: 17, al: 'left'});
     if (G.lab) G.title(p.title || 'Compressions squeeze the heart between sternum and spine and push blood to the brain and heart');
@@ -251,32 +261,33 @@
   // any other drug: molecules reach their target and the effect bar rises
   A.tx_generic = (G, p) => {
     G.bg('#141a22', '#06090d');
-    const f = G.k(1, 6.5), c = G.ctx, X = 520, Y = 404, RX = 405, RY = 204; G.tube(0, 1000, 86, 42, {wall: '#b5555f', lum: '#3a1218', wt: 11}); G.flow(20, 2, u => [u * 1000, 86 + Math.sin(u * 30) * 22], .08, (x, y, i) => G.rbc(x, y, 13, i)); G.flow(13, 6, u => [u * 1000, 86 + Math.cos(u * 22) * 24], .08, (x, y, i) => G.mol(x, y, 11, p.col || '#ffd34a', i));
-    G.cell(X, Y, RX, RY, {fill: p.cell || '#c0958a', edge: '#6a3a3a', org: 8, seed: 5, wob: .03}); G.flow(8, 5, u => [180 + (u * 37 % 1) * 660, 140 + u * 66], .25, (x, y, i) => G.mol(x, y, 11, p.col || '#ffd34a', i));
-    for (let i = 0; i < 7; i++) { const a = -2.62 + i * .35, on = Math.max(0, Math.min(1, f * 8 - i)); G.recep(X + Math.cos(a) * (RX + 2), Y + Math.sin(a) * (RY + 2), Math.atan2(Math.sin(a) / RY, Math.cos(a) / RX), on, '#8fa8e8', on > .5 ? p.col || '#ffd34a' : null); if (on > .9) for (let k = 0; k < 2; k++) { const u = (G.t * .3 + i * .19 + k * .5) % 1; G.dot(X + Math.cos(a) * (RX - 26) * (1 - u * .7), Y + Math.sin(a) * (RY - 24) * (1 - u * .7), 6, '#5fe08a', 6, 1 - u * .6); } }
-    G.bar(930, 380, 32, 170, f, '#5fe08a', 'Effect');
-    if (G.lab) { G.label(X + Math.cos(-2.27) * RX, Y + Math.sin(-2.27) * RY, 'Receptor / target', 110, 210, {}); G.title(p.title || (p.drug || 'The drug') + ' reaches its target'); if (p.sub) G.text(500, 580, p.sub, {fs: 15, col: '#b9c8d4'}); }
+    const f = G.k(1, 6), c = G.ctx;
+    G.cell(620, 320, 230, 170, {fill: p.cell || '#b88a7a', edge: '#6a3a3a', org: 8});
+    for (let i = 0; i < 8; i++) { const a = -1.3 + i * .38, x = 620 + Math.cos(a) * 236, y = 320 + Math.sin(a) * 176; G.ctx.save(); G.ctx.fillStyle = i / 8 < f ? '#5fe08a' : '#6a7a8a'; G.ctx.beginPath(); G.ctx.arc(x, y, 9, 0, TAU); G.ctx.fill(); G.ctx.restore(); }
+    G.flow(16, 2, u => [80 + u * 320, 320 + Math.sin(u * 8 + 2) * 120 * (1 - u)], .15, (x, y) => G.dot(x, y, 8, p.col || '#ffd34a', 8));
+    G.bar(110, 420, 40, 140, f, '#5fe08a', 'Effect');
+    if (G.lab) { G.label(620 - 236, 320, 'Receptor / target', 300, 120, {}); G.title(p.title || (p.drug || 'The drug') + ' reaches its target'); if (p.sub) G.text(500, 570, p.sub, {fs: 15, col: '#b9c8d4'}); }
   };
   // baroreflex and chemoreflex: sensors, brainstem, sympathetic outflow (shared by heart and lung)
   A.reflex = (G, p) => {
     G.bg('#121822', '#05080c');
     const f = G.k(.5, 5);
     const N = {brain: [500, 130], sens: [230, 200], heart: [500, 330], ves: [790, 300], kid: [790, 410], lung: [220, 350]};
-    if (!G.art('brain', N.brain[0] + 8, N.brain[1] - 14, 172)) G.cell(...N.brain, 90, 50, {fill: '#c89aa8', edge: '#7a4a5a', nuc: false}); G.text(N.brain[0] - 100, N.brain[1] + 34, 'Brainstem', {fs: 16, al: 'right', w: 700});
-    if (!G.art('heart', N.heart[0], N.heart[1], 122 + 6 * Math.sin(G.turn('hb', (p.hr || 90) / 60) * TAU))) G.cell(...N.heart, 62, 50, {fill: '#b04040', edge: '#5a1418', nuc: false});
+    G.cell(...N.brain, 90, 50, {fill: '#c89aa8', edge: '#7a4a5a', nuc: false}); G.text(...N.brain, 'Brainstem', {fs: 15, col: '#20101a', w: 700});
+    G.cell(...N.heart, 62 + 5 * Math.sin(G.t * TAU * (p.hr || 90) / 60), 50, {fill: '#b04040', edge: '#5a1418', nuc: false});
     G.tube(700, 880, N.ves[1], 22 - (p.vaso ? 10 * f : 0), {wall: '#a04050', lum: '#40101a', wt: 6});
-    if (!G.art('kidney', N.kid[0], N.kid[1] - 4, 58)) G.cell(...N.kid, 42, 28, {fill: '#9a4a40', edge: '#5a2420', nuc: false});
-    if (!G.art('lungs', N.lung[0], N.lung[1], 150 + (p.breath ? 12 * Math.sin(G.t * TAU * 26 / 60) * f : 0))) G.cell(...N.lung, 70, 52, {fill: '#d8a0a8', edge: '#8a4a5a', nuc: false});
+    G.cell(...N.kid, 42, 28, {fill: '#9a4a40', edge: '#5a2420', nuc: false});
+    G.cell(...N.lung, 70 + (p.breath ? 8 * Math.sin(G.t * TAU * 26 / 60) * f : 0), 52, {fill: '#d8a0a8', edge: '#8a4a5a', nuc: false});
     G.dot(...N.sens, 14, '#5fd0ff', 12);
     const sig = (a, b, col, n, sp) => G.flow(n, a[0] + b[1], u => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u], sp, (x, y) => G.dot(x, y, 5, col, 8));
     sig(N.sens, N.brain, '#5fd0ff', 5, .5);
     if (f > .2) { sig(N.brain, N.heart, '#ff7a3a', 6, .6); sig(N.brain, N.ves, '#ff7a3a', 6, .6); if (p.kidney !== false) sig(N.brain, N.kid, '#ff7a3a', 4, .5); if (p.breath) sig(N.brain, N.lung, '#ffe066', 6, .7); }
     if (G.lab) {
       G.text(N.sens[0], N.sens[1] - 28, p.sensor || 'Carotid sensors', {fs: 14, col: '#9fe0ff'});
-      G.text(N.heart[0], N.heart[1] + 92, 'Heart: faster, stronger', {fs: 14, col: '#ffb0a0'});
+      G.text(N.heart[0], N.heart[1] + 68, 'Heart: faster, stronger', {fs: 14, col: '#ffb0a0'});
       G.text(N.ves[0], N.ves[1] - 38, p.vaso ? 'Arterioles squeeze' : 'Arterioles', {fs: 14, col: '#ffb0a0'});
       if (p.kidney !== false) G.text(N.kid[0], N.kid[1] + 44, 'Kidney keeps salt and water', {fs: 13, col: '#ffb0a0'});
-      if (p.breath) G.text(N.lung[0], N.lung[1] + 92, 'Breathe faster and deeper', {fs: 14, col: '#ffe9a0'});
+      if (p.breath) G.text(N.lung[0], N.lung[1] + 70, 'Breathe faster and deeper', {fs: 14, col: '#ffe9a0'});
       const L = p.lines || []; if (L.length) { G.ctx.save(); G.ctx.fillStyle = 'rgba(5,10,14,.86)'; G.ctx.fillRect(30, 468, 940, 18 + L.length * 30); G.ctx.restore(); }
       L.forEach((l, i) => G.text(500, 490 + i * 30, l, {fs: 15, a: G.k(1.5 + i * .7, 2.2 + i * .7), col: '#ffd7a8'}));
       G.title(p.title || 'The body defends oxygen delivery and blood pressure');
@@ -317,7 +328,6 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #cwpan .ctl{gap:5px;padding:5px 7px}#cwpan .ctl .w{display:none}#cwpan .ctl .bk,#cwpan .ctl .fw,#cwpan .ctl .rp{min-width:38px}#cwpan .ctl .dots{min-width:48px}
 #cwpan .ctl .alhost:empty{display:none}#cwpan .ctl .alhost{order:9;flex:1 1 100%}#cwpan .nar{min-height:96px}}
 .cwunpin{position:absolute;left:6px;top:70px;z-index:60;background:rgba(10,15,21,.86);color:#e6eef4;border:1px solid #3a5566;border-radius:8px;padding:5px 9px;font:13px system-ui,sans-serif}
-#cwpan .nar .cap .ch{font-weight:600;color:#fff;margin:0 0 5px}#cwpan .nar .cap .cr{display:flex;flex-direction:column;gap:2px;font-weight:600;background:rgba(5,10,14,.7);border-left:3px solid #3a5566;border-radius:4px;padding:6px 9px;margin:0 0 8px}
 #cwpan .vm .vt{display:none}
 html.cwsplit #cwpan{min-height:0!important;left:0!important;right:0!important;top:var(--cwtop)!important;bottom:0!important;height:auto!important;max-height:none!important;border-radius:0;border-width:1px 0 0}
 html.cwsplit #cwpan .vm .vt{display:block}html.cwsplit #cwpan .grip,html.cwsplit #cwpan .fd{display:none}
@@ -326,7 +336,7 @@ html.cwsplit.cwpt #cwpan{bottom:auto!important}html.cwsplit.cwpt #cwpan .cww,htm
 html.cwsplit.cwpt aside{position:fixed!important;left:0!important;right:0!important;top:calc(var(--cwtop) + var(--cwhd,84px))!important;bottom:0!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;z-index:9994!important;overflow-y:auto!important;background:#0a0f15;transform:none!important;display:block!important}
 html.cwsplit body{overflow:hidden}`;
 
-  let pan, cv, ctx, G, cur = null, step = 0, t0 = 0, stepT0 = 0, prev = null, fadeT = 1, play = false, playT = 0, raf = 0, tPrev = 0, syncTimer = 0;
+  let pan, cv, ctx, G, cur = null, step = 0, t0 = 0, stepT0 = 0, prev = null, prevT0 = 0, fadeT = 1, play = false, playT = 0, raf = 0, tPrev = 0, syncTimer = 0;
   let follow = store('follow') !== '0';
   function build() {
     if (pan) return;
@@ -347,7 +357,7 @@ html.cwsplit body{overflow:hidden}`;
     G.fk = 1; const tx0 = G.text, lb0 = G.label, rd0 = G.readout;
     G.text = (x, y, s, o = {}) => tx0(x, y, s, G.fk === 1 || o.raw ? o : Object.assign({}, o, {k: G.fk}));
     G.label = (x, y, s, tx, ty, o = {}) => lb0(x, y, s, tx, ty, G.fk === 1 ? o : Object.assign({}, o, {k: G.fk}));
-    G.readout = (x, y, w, lines, fs = 16) => { if (G.rows) G.rows.push(...lines.map(r => [].concat(r))); if (G.clean) return; const k = G.fk, keep = G.rows; G.rows = null; G.fk = 1;
+    G.readout = (x, y, w, lines, fs = 16) => { const k = G.fk; G.fk = 1;
       // the box grows with the words, moves left rather than off the edge, and long lines wrap
       try {
         const c = G.ctx, f = Math.round(fs * k), bw = w <= 420 ? Math.min(w * k, 430) : Math.min(w * k, 980); x = Math.max(8, Math.min(x, 992 - bw)); const out = [];
@@ -355,10 +365,9 @@ html.cwsplit body{overflow:hidden}`;
         for (const [t, col] of lines) { let ln = ''; const ws = String(t).split(/ {2,}/).map(r => c.measureText(r).width <= bw - 30 ? [r] : r.split(' ')).flatMap((r, n) => n ? ['', ...r] : r);   // a value never leaves its name
           for (const q of ws) { const n = ln ? ln + ' ' + q : q; if (ln && c.measureText(n).width > bw - 30) { out.push([ln, col]); ln = q; } else ln = n; } out.push([ln, col]); }
         c.restore(); y = Math.max(4, Math.min(y, 596 - (G.foot || 0) - 16 - out.length * (f + 12))); rd0(x, y, bw, out, f);
-      } finally { G.fk = k; G.rows = keep; } };
+      } finally { G.fk = k; } };
     // a heading across the top, wrapped onto two lines and shrunk to fit, on a dark band so it never clashes with the drawing
-    G.title = (s, y = 8) => { if (!s) return; G.head = String(s); if (G.clean || !G.lab) return; G.later(() => title(s, y)); };
-    const title = (s, y) => { const c = G.ctx; let fs = Math.round(18 * G.fk), lines;
+    G.title = (s, y = 8) => { if (!G.lab || !s) return; const c = G.ctx; let fs = Math.round(18 * G.fk), lines;
       for (; fs >= 13; fs--) { c.font = `700 ${fs}px system-ui,sans-serif`; lines = []; let ln = ''; for (const w of String(s).split(' ')) { const t = ln ? ln + ' ' + w : w; if (c.measureText(t).width > 930 && ln) { lines.push(ln); ln = w; } else ln = t; } lines.push(ln); if (lines.length <= 2) break; }
       c.save(); c.fillStyle = 'rgba(5,9,13,.72)'; c.fillRect(0, y - 4, W, lines.length * (fs + 6) + 10); c.restore();
       lines.slice(0, 3).forEach((l, i) => G.text(W / 2, y + 4 + (fs + 6) * (i + .5), l, {fs, w: 700, raw: 1})); };
@@ -407,7 +416,7 @@ html.cwsplit body{overflow:hidden}`;
   }
   function go(i) {
     if (!cur) return; i = clamp(i, 0, cur.steps.length - 1); if (i === step) return;
-    prev = cur.steps[step]; snapOn = false; fadeT = 0; step = i; stepT0 = performance.now(); playT = 0;
+    prev = cur.steps[step]; prevT0 = stepT0; fadeT = 0; step = i; stepT0 = performance.now(); playT = 0;
     ui(); show3d(); clearTimeout(syncTimer); window.Walk3D && window.Walk3D.hide && window.Walk3D.hide(); syncTimer = setTimeout(doSync, 60);
   }
   // play the step again from its start, in the picture and in the 3D model together
@@ -419,7 +428,7 @@ html.cwsplit body{overflow:hidden}`;
     q('.dots').innerHTML = cur.steps.map((x, i) => `<i class="${i === step ? 'on' : i < step ? 'done' : ''}${x.tx ? ' tx' : ''}" title="Step ${i + 1}: ${esc(x.t)}"></i>`).join('');
     q('.dots').querySelectorAll('i').forEach((el, i) => el.onclick = () => go(i));
     q('.bk').disabled = step === 0; q('.nx').disabled = step === cur.steps.length - 1;
-    q('.nar').innerHTML = `<div class="cap"></div><b class="st">${step + 1}/${cur.steps.length} · ${esc(s.t)}</b>` + (s.d ? `<p>${s.d}</p>` : '') + (s.li?.length ? `<ul>${s.li.map(x => `<li>${x}</li>`).join('')}</ul>` : '') +
+    q('.nar').innerHTML = `<b class="st">${step + 1}/${cur.steps.length} · ${esc(s.t)}</b>` + (s.d ? `<p>${s.d}</p>` : '') + (s.li?.length ? `<ul>${s.li.map(x => `<li>${x}</li>`).join('')}</ul>` : '') +
       (s.tip ? `<div class="tip">${s.tip}</div>` : '') + (s.warn ? `<div class="warn">${s.warn}</div>` : '') + (s.three && follow ? `<div class="three">🧊 ${s.three}</div>` : '');
     q('.nar').scrollTop = 0;
   }
@@ -434,34 +443,21 @@ html.cwsplit body{overflow:hidden}`;
     };
     tPrev = 0; raf = requestAnimationFrame(fr);
   }
-  // one step: the drawing, then the lifelike finish on it (tissuefx.js), then its words
-  // In a small window the picture keeps only the drawing and its labels: the heading and the values are written as text right under it (cap), so the
-  // drawing gets the room and the words are never tiny.
-  let snap = null, snapOn = false, small = false, capT = '';
-  function cap() {
-    const el = pan.querySelector('.nar .cap'); if (!el) return; const on = small && !window.CaseWalk.clean && G.lab, rows = on ? (G.rows || []).filter(r => String(r[0] || '').trim()) : [];
-    const h = on ? (G.head && G.head !== cur.steps[step].t ? `<div class="ch">${esc(G.head)}</div>` : '') + (rows.length ? `<div class="cr">${rows.map(r => `<span style="color:${esc(r[1] || '#e8eef5')}">${esc(String(r[0]).replace(/ {2,}/g, ' · '))}</span>`).join('')}</div>` : '') : '';
-    if (h !== capT || (h && !el.firstChild)) { capT = h; el.innerHTML = h; }
-  }
-  function drawStep(s, lt, now, box) {
+  function drawStep(s, lt, alpha, now) {
     const f = REG.anims[s.anim] || REG.anims.tx_generic; if (!f) return;
-    const k = cur.id + '|' + cur.steps.indexOf(s);
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
-    G.fx = !!(window.TissueFX && window.TissueFX.on); G.clean = !!window.CaseWalk.clean || small; G.rows = []; G.head = '';
-    G.scene = k; G.begin(k + '|' + G.fk.toFixed(2)); G.t = (now - t0) / 1000; G.lt = lt; G.p = s.p || {}; G.foot = 0; G.step = 0; G.on = () => 1; G.only = () => 1; G.tx = 0; G.n = 1;
-    G._rw = true; try { f(G, s.p || {}, s); } catch (e) { console.warn('casewalk anim', s.anim, e); } G._rw = false;
-    if (G.fx) { ctx.restore(); ctx.save(); try { G.finish(box); } catch (e) { console.warn('casewalk finish', e); } } else try { G.post && G.post(); } catch (e) {}
-    try { G.done(); } catch (e) {}
+    ctx.save(); ctx.globalAlpha = alpha; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+    G.scene = (cur && cur.id) + '|' + (cur ? cur.steps.indexOf(s) : 0); G.begin((cur && cur.id) + '|' + (cur ? cur.steps.indexOf(s) : 0) + '|' + G.fk.toFixed(2)); G.t = (now - t0) / 1000; G.lt = lt; G.p = s.p || {}; G.foot = 0; G.step = 0; G.on = () => 1; G.only = () => 1; G.tx = 0; G.n = 1;
+    G._rw = true; try { f(G, s.p || {}, s); } catch (e) { console.warn('casewalk anim', s.anim, e); } G._rw = false; try { G.done(); } catch (e) {}
     ctx.restore();
   }
   function draw(now) {
     const cw = cv.width, ch = cv.height; if (!cur || cw < 2) return;
-    // a new step fades in over the last picture of the step before it
-    if (prev && fadeT < 1 && !snapOn) { snap = snap || document.createElement('canvas'); snap.width = cw; snap.height = ch; snap.getContext('2d').drawImage(cv, 0, 0); snapOn = true; }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#05090d'; ctx.fillRect(0, 0, cw, ch);
-    const sc = Math.min(cw / W, ch / H), box = {x: (cw - W * sc) / 2, y: (ch - H * sc) / 2, w: W * sc, h: H * sc}; ctx.setTransform(sc, 0, 0, sc, box.x, box.y);
-    small = G.fk > 1; drawStep(cur.steps[step], (now - stepT0) / 1000, now, box); cap();
-    if (snapOn) { if (prev && fadeT < 1) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1 - ease(fadeT); ctx.drawImage(snap, 0, 0, cw, ch); ctx.restore(); } else snapOn = false; }
+    const sc = Math.min(cw / W, ch / H); ctx.setTransform(sc, 0, 0, sc, (cw - W * sc) / 2, (ch - H * sc) / 2);
+    const s = cur.steps[step];
+    if (prev && fadeT < 1) drawStep(prev, (now - prevT0) / 1000, 1, now);
+    drawStep(s, (now - stepT0) / 1000, prev && fadeT < 1 ? ease(fadeT) : 1, now);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); try { G.post && G.post(); } catch (e) {} ctx.restore();
   }
   // Where the window stands when it opens on a computer, until the user moves it.
   // - a simulator that registers `beside: '<3D stage selector>'` (brain) gets three across: 3D view, this window, side panel. The panel's vitals stay in
@@ -536,5 +532,5 @@ html.cwsplit body{overflow:hidden}`;
   }
   // the case changed underneath us: close the box so it never shows the old patient
   function caseChanged(id) { if (cur && cur.id !== id && pan?.classList.contains('on')) { cur = null; close(); } }
-  window.CaseWalk = {clean: false, steps: id => REG.build ? REG.build(id) : null, words: () => cur && G ? {title: G.head || cur.steps[step].t, rows: G.rows || []} : null, register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, get lt() { return (performance.now() - stepT0) / 1000; }, follow: () => follow};
+  window.CaseWalk = {register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, get lt() { return (performance.now() - stepT0) / 1000; }, follow: () => follow};
 })();
