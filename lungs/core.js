@@ -57,6 +57,7 @@ float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
              mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
 vec3 rnd3(vec3 c){ return vec3(hsh(c),hsh(c+17.13),hsh(c+31.71)); }
 #endif
+const mat3 TILT=mat3(0.7604,0.4895,-0.4268,-0.3140,0.8553,0.4122,0.5668,-0.1794,0.8041);      // turns a place obliquely, so that no slice runs along the grid of the noise
 float fbm(vec3 p){ return vn(p)*0.5+vn(p*2.03+3.1)*0.3+vn(p*4.07+7.7)*0.2; }
 vec2 vor(vec3 p, out vec3 g1, out vec3 g12){ vec3 i=floor(p), f=fract(p), r1=vec3(1.0), r2=vec3(1.0); float d1=8.0, d2=8.0;   // g1: how x changes from place to place, g12: how y - x does
   for(int z=-1;z<=1;z++) for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec3 g=vec3(float(x),float(y),float(z));
@@ -130,7 +131,7 @@ vec3 midDef(vec3 p, float k){ float sg=p.x<0.0?-1.0:1.0; float b=0.5*(uBr.x+uBr.
 // pathology colouring shared by the lung surface and the lung cut face
 const PATH = `
 uniform vec4 uLes[12]; uniform vec4 uLesK[12]; uniform vec4 uDiff,uDiff2; uniform float uHi[5]; uniform float uT; uniform vec3 uG; uniform vec2 uCol,uFluT; uniform float uLob[5],uTeach,uCT; uniform float uCons[5];
-uniform float uPath; uniform float uVQon; uniform float uV[5]; uniform float uQ[5];
+uniform float uPath; uniform float uVQon; uniform float uV[5]; uniform float uQ[5]; uniform vec3 uHil[5];
 // V/Q map: green = matched, red/purple = low V/Q or shunt (perfused, not ventilated), blue = high V/Q or dead space (ventilated, not perfused)
 vec3 vqCol(vec3 p, int lobe, float dens){
   float dep = clamp(0.5 - dot(p,uG)/16.0, 0.0, 1.0);
@@ -157,7 +158,7 @@ float lungPath(vec3 p, int lobe, inout vec3 col, inout float rough, inout vec3 b
   float dens=0.0; vec3 px=dFdx(p), py=dFdy(p);
   int side = lobe<3?0:1;
   float dep = clamp(0.5 - dot(p,uG)/16.0, 0.0, 1.0);        // 0 non-dependent .. 1 most dependent
-  float n1=fbm(p*1.3), n2=vn(p*4.0);
+  float n1=fbm(p*1.3), n2=clamp((fbm(p*3.3)-0.5)*1.5+0.5,0.0,1.0);
   // ARDS: heavy, wet, dusky dependent lung; patchy elsewhere
   if(uDiff.x>0.0){ float o=uDiff2.z, w=uDiff.x*clamp(smoothstep(0.25+o,0.75+o,dep+0.25*(n1-0.5))*0.9 + 0.35*smoothstep(0.55+0.6*o,0.8+0.6*o,n1),0.0,1.0);   // o: how far PEEP has opened it, uDiff2.w: the open part is overstretched
     dens-=uDiff2.w*smoothstep(0.6,0.25,dep)*0.6;
@@ -178,15 +179,25 @@ float lungPath(vec3 p, int lobe, inout vec3 col, inout float rough, inout vec3 b
   float cs=uCons[lobe]; if(cs>0.0){ float w=cs*clamp(0.55+0.9*(n1-0.5)+0.6*cs,0.0,1.0); vec3 cc=mix(vec3(0.5,0.14,0.15),vec3(0.62,0.42,0.38),smoothstep(0.75,1.0,cs)*n2);
     col=mix(col, cc*(0.85+0.3*n2), w*0.9); rough=mix(rough,0.55,w); dens=max(dens,w); }
   // focal lesions
-  for(int i=0;i<12;i++){ vec4 L=uLes[i]; vec4 K=uLesK[i]; if(K.y<=0.0) continue;
-    float d=distance(p,L.xyz); float r=L.w*(0.85+0.3*(vn(p*1.7+float(i))-0.5));
-    float w=K.y*(1.0-smoothstep(r*0.55,r,d)); if(w<=0.0) continue;
-    vec3 lc=lesCol(K.x);
-    if(K.x>5.5 && K.x<6.5){ float rim=smoothstep(r*0.35,r*0.5,d); lc=mix(vec3(0.08,0.06,0.05),lc,rim); }   // cavity: hollow center
-    if(K.x>7.5){ lc=mix(vec3(0.85,0.75,0.35),vec3(0.5,0.12,0.12),smoothstep(r*0.3,r*0.6,d)); }
-    col=mix(col, lc*(0.85+0.3*n2), w*0.92); rough=mix(rough, K.x>2.5&&K.x<3.5?0.7:0.45, w);
-    if(K.x>2.5&&K.x<3.5) bh+=w*vec3(vn(p*6.0),vn((p+px)*6.0),vn((p+py)*6.0))*1.5;
-    dens=max(dens, (K.x>4.5&&K.x<5.5)?-0.6*w:(K.x>6.5&&K.x<7.5?w*0.45:w)); }
+  for(int i=0;i<12;i++){ vec4 L=uLes[i]; vec4 K=uLesK[i]; if(K.y<=0.0) continue; vec3 rl=p-L.xyz; float d=length(rl); if(d>L.w*1.5) continue; float ty=K.x, fr=fbm(p*2.6+float(i)*3.0)-0.5, ft=vn(p*9.0)-0.5;
+    vec3 lc; float w, solid;
+    if(ty>2.5 && ty<3.5){                                    // tumor: a firm gray-white mass with a sharp border and strands that pull on the lung around it, coal pigment and a dull center
+      float an=vn(normalize(rl+1e-4)*3.4+float(i)*7.0)-0.5, r=L.w*(0.86+0.34*an+0.16*fr), strand=smoothstep(0.16,0.34,vn(normalize(rl+1e-4)*7.5+float(i))-0.42)*(1.0-smoothstep(r,r*1.38,d));
+      w=max(1.0-smoothstep(r*0.95,r*1.01,d), strand*0.75); lc=mix(vec3(0.95,0.87,0.82),vec3(0.83,0.70,0.65),clamp(0.5+fr*1.6,0.0,1.0)); lc=mix(lc, vec3(0.84,0.74,0.55), smoothstep(0.5,0.15,d/r)*0.4*smoothstep(0.4,0.6,vn(p*2.2)));
+      lc*=0.93+0.16*vn(p*15.0); lc=mix(lc, vec3(0.13,0.11,0.12), smoothstep(0.64,0.80,vn(TILT*p*4.3+3.0+1.3*fr)*0.7+vn(TILT*p*11.0)*0.3)*0.5*smoothstep(0.35,0.9,d/r)); w*=K.y; rough=mix(rough,0.6,w);
+      bh+=w*vec3(vn(p*6.0),vn((p+px)*6.0),vn((p+py)*6.0))*0.8; solid=w; }
+    else if(ty>3.5 && ty<4.5){                               // infarct: a dark red wedge with its tip toward the lung root and a pale rim where it borders on living lung
+      vec3 ax=normalize(L.xyz-uHil[lobe]+1e-3); float al=dot(rl,ax), wd=(al+L.w*1.05)*0.62, rd=length(rl-ax*al), q=max(rd-wd, (al-L.w*0.95)*1.2)+fr*L.w*0.16+ft*0.05; w=K.y*(1.0-smoothstep(-0.10,0.05,q));
+      lc=mix(vec3(0.40,0.06,0.085),vec3(0.52,0.11,0.12),n2); lc=mix(lc, vec3(0.66,0.42,0.36), smoothstep(-0.26,-0.08,q)*0.4); rough=mix(rough,0.42,w); solid=w; }
+    else if(ty>5.5 && ty<6.5){                               // caseous cavity: cheesy yellow-white wall, ragged inside, a red rim outside
+      float r=L.w*(0.80+0.30*fr), ri=r*(0.46+0.35*fr+0.16*ft); w=K.y*(1.0-smoothstep(r,r*1.22,d)); lc=mix(vec3(0.90,0.85,0.68),vec3(0.78,0.68,0.46),n2)*(0.92+0.16*vn(p*14.0)); lc=mix(lc, vec3(0.47,0.13,0.14), smoothstep(r*0.92,r*1.02,d));
+      lc=mix(lc, mix(vec3(0.07,0.025,0.02),vec3(0.36,0.25,0.17),smoothstep(ri*0.55,ri,d)), 1.0-smoothstep(ri*0.94,ri*1.02,d)); bh-=w*(1.0-smoothstep(ri*0.7,ri*1.04,vec3(d,length(rl+px),length(rl+py))))*3.0; rough=mix(rough,0.5,w); solid=w*smoothstep(ri*0.94,ri*1.02,d); }
+    else if(ty>7.5){                                         // abscess: thick pus in a dark red wall
+      float r=L.w*(0.84+0.30*fr), ri=r*(0.62+0.10*ft); w=K.y*(1.0-smoothstep(r,r*1.2,d)); lc=mix(vec3(0.43,0.09,0.10),vec3(0.56,0.20,0.17),n2); lc=mix(lc, vec3(0.80,0.66,0.52), (smoothstep(ri*0.95,ri*1.02,d)-smoothstep(ri*1.05,ri*1.2,d))*0.6);
+      lc=mix(lc, mix(vec3(0.83,0.76,0.42),vec3(0.70,0.62,0.33),n2)*(0.92+0.14*vn(p*7.0)), 1.0-smoothstep(ri*0.96,ri*1.02,d)); rough=mix(rough, d<ri?0.2:0.45, w); solid=w; }
+    else { float r=L.w*(0.88+0.42*fr+0.10*ft); w=K.y*(1.0-smoothstep(r*0.62,r,d)); if(w<=0.0) continue;       // consolidation, blood, bulla, ground glass: no sharp border
+      lc=lesCol(ty)*(0.86+0.28*n2); rough=mix(rough,0.45,w); solid=(ty>4.5&&ty<5.5)?-0.6*w:(ty>6.5&&ty<7.5?w*0.45:w); }
+    if(w<=0.0) continue; col=mix(col, lc, w*0.94); dens=max(dens, solid); }
   // collapsed (airless) lung: dark, purple-red and solid
   float lc=uLob[lobe]; float c=side==0?uCol.x:uCol.y; float a=max(lc,c*0.85);
   if(a>0.0){ col=mix(col, vec3(0.36,0.1,0.15)*(0.9+0.2*n2), a*0.85); dens=max(dens,a); }
@@ -458,11 +469,10 @@ const CAPGROUPS = [
 const caps = [], lumens = [], OPEN = 64, TUBES = new Set(['air', 'trach', 'pa', 'pv', 'aorta', 'cava']);
 const LINING = {air:[0.86, 0.52, 0.47], trach:[0.86, 0.52, 0.47], pa:[0.62, 0.25, 0.25], pv:[0.60, 0.22, 0.24], aorta:[0.84, 0.58, 0.53], cava:[0.60, 0.32, 0.36]};      // inner lining of the tubes
 const CAPFRAG = `
-uniform vec4 uCutP; uniform float uKind, uLobeI; uniform float uSide; uniform vec2 uFlu; uniform float uPTX; uniform vec3 uHil[5];
+uniform vec4 uCutP; uniform float uKind, uLobeI; uniform float uSide; uniform vec2 uFlu; uniform float uPTX;
 varying vec3 vW;
 ${NOISE}
 ${PATH}
-#define SEAM(x) (1.0-abs(2.0*(x)-1.0))
 // like vor8, with the way to the middle of the cell (rc) as well
 vec2 vorC(vec3 p, out vec3 g12, out vec3 id, out vec3 rc){ vec3 i=floor(p-0.5), f=p-i, r1=vec3(1.0), r2=vec3(1.0); float d1=9.0, d2=9.0; id=vec3(0.5);
   for(int k=0;k<8;k++){ vec3 o=vec3(float(k&1),float((k>>1)&1),float((k>>2)&1)), h=rnd3(i+o), r=o+0.5+(h-0.5)*0.75-f; float d=dot(r,r);
@@ -477,7 +487,7 @@ vec3 sponge(vec3 p, vec3 q, int lobe, float px, out vec3 h, out float lum, out f
   vec3 c=mix(vec3(0.63,0.31,0.295), vec3(0.75,0.455,0.425), n); c*=0.95+0.10*id.x; c=mix(c, vec3(0.53,0.225,0.235), 0.26*smoothstep(0.55,0.95,id.y)); c=mix(c, vec3(0.47,0.155,0.17), smoothstep(0.35,1.0,dep)*0.6); c*=0.86+0.28*vn(p*0.45+7.0);
   h=vec3(0.0); foam=0.0;
   // passages between the air sacs, about 1 mm, and the air sacs themselves, a quarter of that
-  float k1=1.0-smoothstep(0.03,0.075,px), k2=1.0-smoothstep(0.009,0.022,px); vec3 g1, i1; vec3 qb=q+0.05*(vec3(vn(q*5.0),vn(q*5.0+7.0),vn(q*5.0+17.0))-0.5);
+  float k1=1.0-smoothstep(0.03,0.075,px), k2=1.0-smoothstep(0.009,0.022,px); vec3 g1, i1; vec3 qb=TILT*(q+0.09*(vec3(vn(q*4.1),vn(q*4.1+7.0),vn(q*4.1+17.0))-0.5)); pa=TILT*pa; pb=TILT*pb;
   if(k1>0.0){ vec2 v1=vor8(qb*8.5, g1, i1); float open=0.35+0.9*i1.x; vec3 e1=vec3(v1.y-v1.x)+vec3(0.0,dot(g1,pa),dot(g1,pb))*8.5; vec3 pit=smoothstep(0.10,0.62,e1)*open; foam=pit.x*k1;
     c=mix(c, c*mix(vec3(1.16,1.13,1.12), vec3(0.47,0.27,0.28), pit.x), k1*0.9); h-=pit*0.055*k1; }
   if(k2>0.0){ vec2 v2=vor8(qb*31.0, g1, i1); vec3 e2=vec3(v2.y-v2.x)+vec3(0.0,dot(g1,pa),dot(g1,pb))*31.0; vec3 pit=smoothstep(0.08,0.6,e2)*(0.4+0.8*i1.y); c=mix(c, c*mix(vec3(1.16,1.12,1.11), vec3(0.60,0.42,0.42), pit.x), k2*0.8); h-=pit*0.014*k2; }
@@ -494,7 +504,7 @@ vec3 sponge(vec3 p, vec3 q, int lobe, float px, out vec3 h, out float lum, out f
   c=mix(c,t,far); h-=0.05*lum*far; return c; }
 // cut muscle: bundles of fibers with thin pale sheets between them
 vec3 fleshCut(vec3 p, vec3 d, float s, float px, vec3 lo, vec3 hi, out vec3 h){ vec3 q=p-d*dot(p,d)*0.86; q+=0.05*(vec3(vn(p*3.0),vn(p*3.0+5.0),vn(p*3.0+9.0))-0.5); vec3 pa=dFdx(q), pb=dFdy(q), g, id;
-  vec2 v=vor8(q*s, g, id); float e=v.y-v.x, k=1.0-smoothstep(0.02,0.08,px); vec3 f3=vec3(vn(q*s*6.0),vn((q+pa)*s*6.0),vn((q+pb)*s*6.0)); float f=mix(0.5,f3.x*0.6+vn(q*s*14.0)*0.4,k);
+  q=TILT*q; pa=TILT*pa; pb=TILT*pb; vec2 v=vor8(q*s, g, id); float e=v.y-v.x, k=1.0-smoothstep(0.02,0.08,px); vec3 f3=vec3(vn(q*s*6.0),vn((q+pa)*s*6.0),vn((q+pb)*s*6.0)); float f=mix(0.5,f3.x*0.6+vn(q*s*14.0)*0.4,k);
   vec3 c=mix(lo,hi,smoothstep(0.2,0.8,f))*(0.88+0.24*id.x)*(0.88+0.24*vn(p*1.3)); c=mix(c, vec3(0.80,0.50,0.44), (1.0-smoothstep(0.0,0.07+px*s,e))*0.4*mix(0.4,1.0,k)*smoothstep(0.3,0.7,vn(p*2.0+4.0)));
   h=(f3*0.012+smoothstep(0.0,0.25,vec3(e)+vec3(0.0,dot(g,pa),dot(g,pb))*s)*0.02)*k; return c; }
 void main(){
@@ -503,10 +513,10 @@ void main(){
     int lobe=int(uLobeI+0.5); float hole, foam; vec3 q=p; col=sponge(p, q, lobe, px, hc, hole, foam); vec3 c0=col; float sp=vn(p*14.0);
     dn = lungPath(p, lobe, col, rough, bh);
     if(dn>0.05){ float k=clamp(dn,0.0,1.0); col*=mix(1.0, 0.92+0.16*fbm(p*9.0), k); col=mix(col, col*(c0/(dot(c0,vec3(0.333))+0.02)*0.45), 0.25*(1.0-0.6*k)); col=mix(col, c0, hole*0.7); hc*=1.0-0.75*k; }              // filled air sacs keep a faint outline
-    if(uDiff.w>0.0 && uCT<0.5){                             // emphysema: the walls between the air sacs are gone, holes of all sizes are left, most in the upper lobes
-      float w=uDiff.w*clamp(0.4+0.6*smoothstep(-10.0,8.0,p.y),0.0,1.0), pt=fbm(p*0.55+3.0); vec3 q=p+0.35*vec3(vn(p*1.7),vn(p*1.7+5.0),vn(p*1.7+9.0)), qa=dFdx(q), qb=dFdy(q), ga, g1, g2;
-      vec2 e1=vor(q*1.05,ga,g1), e2=vor(q*2.6+7.0,ga,g2); float t1=mix(0.95,0.16,clamp(w*1.25-0.55+0.9*(pt-0.5),0.0,1.0)), t2=mix(0.9,0.12,clamp(w*1.2-0.25+0.8*(vn(p*0.9)-0.5),0.0,1.0));
-      vec3 y1=vec3(e1.y-e1.x)+vec3(0.0,dot(g1,qa),dot(g1,qb))*1.05, y2=vec3(e2.y-e2.x)+vec3(0.0,dot(g2,qa),dot(g2,qb))*2.6;
+    if(uDiff.w>0.0 && uCT<0.5){                             // emphysema: the walls between the air sacs are gone, holes of all sizes are left, most in the upper lobes (half cells with straight sides, half round bubbles)
+      float w=uDiff.w*clamp(0.4+0.6*smoothstep(-10.0,8.0,p.y),0.0,1.0), pt=fbm(p*0.55+3.0); vec3 q=TILT*(p+0.35*vec3(vn(p*1.7),vn(p*1.7+5.0),vn(p*1.7+9.0))), qa=dFdx(q), qb=dFdy(q), ga, gb, g1, g2;
+      vec2 e1=vor(q*1.05,ga,g1), e2=vor(q*2.6+7.0,gb,g2); g1=g1*0.55-ga*0.62; g2=g2*0.55-gb*0.62; float t1=mix(0.95,0.22,clamp(w*1.25-0.55+0.9*(pt-0.5),0.0,1.0)), t2=mix(0.9,0.19,clamp(w*1.2-0.25+0.8*(vn(p*0.9)-0.5),0.0,1.0));
+      vec3 y1=vec3((e1.y-e1.x)*0.55+(0.72-e1.x)*0.62)+vec3(0.0,dot(g1,qa),dot(g1,qb))*1.05, y2=vec3((e2.y-e2.x)*0.55+(0.72-e2.x)*0.62)+vec3(0.0,dot(g2,qa),dot(g2,qb))*2.6;
       float b1=smoothstep(t1,t1+0.07,y1.x), b2=smoothstep(t2,t2+0.09,y2.x), cav=max(b1,b2*0.92), rim=max(smoothstep(t1-0.09,t1,y1.x)*(1.0-b1),smoothstep(t2-0.12,t2,y2.x)*(1.0-b2));
       vec3 deep=mix(vec3(0.42,0.21,0.19),vec3(0.13,0.055,0.055),smoothstep(0.0,0.42,max(y1.x-t1,(y2.x-t2)*0.8))); col=mix(col, vec3(0.88,0.68,0.63), rim*0.55); col=mix(col, deep, cav*0.95); hc*=1.0-cav;
       hc-=(smoothstep(t1,t1+0.4,y1)*0.22+smoothstep(t2,t2+0.4,y2)*0.10*(1.0-b1)); }
@@ -516,7 +526,7 @@ void main(){
   else if(uKind<2.5){ float f=vn(p*vec3(23.0)); col=mix(vec3(0.72,0.44,0.39),vec3(0.86,0.66,0.58),f*0.7+0.3*vn(p*6.0)); if(uCT>0.5) col=vec3(0.62); }                       // wall of a vessel
   else if(uKind<3.5){ vec3 c0=p-vec3(1.6,-2.6,2.2), ax=normalize(vec3(0.62,-0.62,0.48)), t=normalize(cross(ax,c0)+0.35*ax*sin(length(c0)*2.4)); col=fleshCut(p,t,4.2,px,vec3(0.36,0.075,0.065),vec3(0.62,0.17,0.135),hc); if(uCT>0.5) col=vec3(0.6); }   // heart muscle
   else if(uKind<4.5){ vec3 t=normalize(vec3(p.x*0.4+0.01,1.0,p.z*0.2)); col=fleshCut(p,t,4.6,px,vec3(0.40,0.085,0.07),vec3(0.66,0.21,0.16),hc); if(uCT>0.5) col=vec3(0.58); }    // muscle
-  else if(uKind<5.5){ vec3 g, id, pa=dFdx(p), pb=dFdy(p); vec2 v=vor8(p*8.0,g,id); vec3 e=vec3(v.y-v.x)+vec3(0.0,dot(g,pa),dot(g,pb))*8.0; float k=1.0-smoothstep(0.03,0.09,px); vec3 pit=smoothstep(0.12,0.5,e); hc=-pit*0.05*k; col=mix(vec3(0.70,0.47,0.38), mix(vec3(0.92,0.85,0.72),vec3(0.42,0.13,0.10),pit.x), k)*(0.92+0.16*vn(p*2.0)); if(uCT>0.5) col=vec3(0.97); }  // spongy bone with red marrow
+  else if(uKind<5.5){ vec3 g, id, pa=TILT*dFdx(p), pb=TILT*dFdy(p); vec2 v=vor8(TILT*(p+0.08*(vec3(vn(p*4.0),vn(p*4.0+5.0),vn(p*4.0+9.0))-0.5))*8.0,g,id); vec3 e=vec3(v.y-v.x)+vec3(0.0,dot(g,pa),dot(g,pb))*8.0; float k=1.0-smoothstep(0.03,0.09,px); vec3 pit=smoothstep(0.12,0.5,e); hc=-pit*0.05*k; col=mix(vec3(0.70,0.47,0.38), mix(vec3(0.92,0.85,0.72),vec3(0.42,0.13,0.10),pit.x), k)*(0.92+0.16*vn(p*2.0)); if(uCT>0.5) col=vec3(0.97); }  // spongy bone with red marrow
   else if(uKind>6.5){                                      // CT only: the rest of the chest (skin, fat, muscle, mediastinum, blood in the heart)
     if(uCT<0.5) discard;
     float y=p.y; float ax=mix(15.6,17.2,smoothstep(-14.0,6.0,y)); ax=mix(ax,21.5,smoothstep(9.5,14.5,y)); float bz=mix(11.8,12.6,smoothstep(-14.0,2.0,y)); bz=mix(bz,9.0,smoothstep(11.0,17.0,y));
