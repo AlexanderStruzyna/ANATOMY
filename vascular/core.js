@@ -2,13 +2,14 @@
 // (vasc.bin), builds every other named vessel as a tube from vessels.json, and runs the circulation: a pressure wave that
 // travels out along the arteries with each heartbeat, red cells flowing through the tree, and per-case lesions
 // (occlusion, stenosis, aneurysm, dissection, clot, bleeding) that change flow, colour and shape downstream.
+import {smooth} from '../lump.js?v=1';
 import * as THREE from './three.module.min.js';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=660';
+import {OrbitControls} from './OrbitControls.js?v=674';
 export {THREE};
 
 export const S = {parts:[], ves:[], vk:{}, layer:{}, listeners:{}, skin:null, brain:[], organs:[], heart:null, lungs:[], pa:null, pv:null,
@@ -138,7 +139,7 @@ export const COL = {art:[0.62, 0.035, 0.03], artTB:[0.92, 0.1, 0.08], vein:[0.17
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=660').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=674').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
@@ -181,7 +182,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=660')).unpackMesh('vasc.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=674')).unpackMesh('vasc.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('vasc.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -555,9 +556,9 @@ function buildLesionMeshes() {
     }
     if (l.t === 'bleed') {
       const p = new THREE.Vector3(ob.P[c * 3], ob.P[c * 3 + 1], ob.P[c * 3 + 2]).add(V3(l.off || [0, 0, 0]));
-      const g = new THREE.IcosahedronGeometry(1, 3); const pa = g.attributes.position;
-      for (let i = 0; i < pa.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(pa, i); const k = 1 + 0.18 * Math.sin(v.x * 5) * Math.cos(v.y * 4 + v.z * 3); pa.setXYZ(i, v.x * k, v.y * k, v.z * k); }
-      g.computeVertexNormals();
+      const g = new THREE.IcosahedronGeometry(1, 18); const pa = g.attributes.position;
+      for (let i = 0; i < pa.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(pa, i); const k = 1 + 0.12 * Math.sin(v.x * 4 + 1) * Math.cos(v.y * 3 + v.z * 3) + 0.05 * Math.sin(v.y * 9 + v.x * 6) * Math.cos(v.z * 8 + 2); pa.setXYZ(i, v.x * k, v.y * k, v.z * k); }
+      smooth(g);
       const m = new THREE.Mesh(g, MAT.blood); m.position.copy(p); const sz = l.size || [2, 2, 2]; m.scale.set(sz[0], sz[1], sz[2]); m.renderOrder = 7; lesGroup.add(m); l._mesh = m; l._full = sz.slice();
     }
   }

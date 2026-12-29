@@ -120,9 +120,10 @@
     x.fillStyle = g; x.fillRect(0, 0, 64, 64); var t = new T.CanvasTexture(c); return t; }
   function fxBuild(X, mech) {
     var T = X.THREE, L = LOOK[mech] || LOOK.inflam, g = new T.Group(); g.name = 'walk3d'; g.renderOrder = 990;
-    var geo = new T.IcosahedronGeometry(1, 3), pos = geo.attributes.position, bump = mech === 'tumor' ? .3 : mech === 'obstruct' ? .16 : .12;
+    var geo = new T.IcosahedronGeometry(1, 12), pos = geo.attributes.position, bump = mech === 'tumor' ? .3 : mech === 'obstruct' ? .16 : .12;
     for (var i = 0; i < pos.count; i++) { var x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), k = 1 + bump * Math.sin(x * 4.1 + y * 2.3) * Math.cos(z * 3.7 + x * 1.9) + bump * .5 * Math.sin(y * 7.3 + z * 5.1); pos.setXYZ(i, x * k, y * k * (mech === 'bleed' ? .8 : 1), z * k); }
-    geo.computeVertexNormals();
+    // light direction added up over corners that share a place, else every triangle shines on its own like a cut gem
+    geo.computeVertexNormals(); (function () { var N = geo.attributes.normal, M = {}, K = []; for (var i = 0; i < pos.count; i++) { var k = Math.round(pos.getX(i) * 1e4) + ',' + Math.round(pos.getY(i) * 1e4) + ',' + Math.round(pos.getZ(i) * 1e4), s = M[k] || (M[k] = [0, 0, 0]); K.push(s); s[0] += N.getX(i); s[1] += N.getY(i); s[2] += N.getZ(i); } for (i = 0; i < pos.count; i++) { var q = K[i], l = Math.hypot(q[0], q[1], q[2]) || 1; N.setXYZ(i, q[0] / l, q[1] / l, q[2] / l); } })();
     var core = new T.Mesh(geo, new T.MeshStandardMaterial({color: L[0], roughness: mech === 'bleed' || mech === 'infect' ? .25 : .6, metalness: 0, emissive: L[0], emissiveIntensity: .18, transparent: true, opacity: mech === 'clot' ? .7 : .92, depthTest: false, depthWrite: false})); core.renderOrder = 991;
     var soft = dot(T, 1), hard = dot(T, 0), ringT = dot(T, 2);
     var halo = new T.Sprite(new T.SpriteMaterial({map: soft, color: L[1], transparent: true, opacity: .5, depthTest: false, depthWrite: false, blending: T.AdditiveBlending})); halo.renderOrder = 990;
