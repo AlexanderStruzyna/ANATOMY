@@ -128,8 +128,8 @@
     vessel: 'vessel', chest: 'muscle'};
   // per simulator: other meanings of a word, and parts that keep their own surface
   var SIMS = {
-    heart: {cats: {wall: null, pap: null, node: null}},
-    lungs: {cats: {lobe: null, pleura: null}},                    // the lobes keep their own breathing surface
+    heart: {cats: {wall: 'heart', pap: 'heart', node: null}},
+    lungs: {cats: {lobe: 'lung', pleura: null}},                  // the lobes draw their lobules themselves (R3D_BARE) and take the wet film and the light
     'brain-sim': {def: 'brain', film: 0.7},
     // the body around the organs, see section 8: [lowest opacity that still counts as the normal look, layer from the inside out]
     renal: {win: {bone: [0.3, 2], cartilage: [0.3, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.25, 1], gut: [0.25, 1], gland: [0.25, 1]}},
@@ -283,7 +283,7 @@
   function poke() { try { if (W.__X3D && typeof W.__X3D.redraw === 'function') W.__X3D.redraw(); } catch (e) {} }
 
   // ---------------------------------------------------------------- 3. the shader
-  var TAG = 'r3d7';
+  var TAG = 'r3d8';
   var V_DECL = '\nvarying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nattribute vec4 r3dAx;\nattribute vec3 r3dQ;\nattribute vec4 r3dK;\nattribute float r3dT;\nuniform float r3dTh;\nuniform float r3dPx;\nvarying float vR3dW;\nvarying float vR3dS;\nvarying vec3 vR3dK;\nvarying float vR3dL;\nvarying float vR3dR;\nvarying float vR3dE;\nuniform float r3dBk;\n#ifdef R3D_BODY\nuniform vec4 r3dSp[ ' + SPOTS + ' ];\nuniform vec2 r3dSq[ ' + SPOTS + ' ];\nvarying vec2 vR3dH;\n#endif\n';     // r3dK: section 9
   // Under the skin: thin face muscles and nerves lie so close to it that bits of them came through. While the skin of the body
   // is shown, everything else counts as r3dBk cm deeper than it is (only for what covers what; its place in the picture stays).
@@ -314,7 +314,7 @@
   var F_DECL = '\nuniform sampler2D r3dC;\nuniform sampler2D r3dN;\nuniform vec4 r3dA;\nuniform vec4 r3dB;\nuniform vec4 r3dF;\nuniform vec4 r3dS;\nuniform vec4 r3dM;\nuniform vec4 r3dV;\nuniform float r3dD;\n' +
     'varying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nvarying vec3 vR3dK;\nvarying float vR3dW;\nvarying float vR3dS;\nvarying float vR3dL;\nvarying float vR3dR;\nvarying float vR3dE;\nuniform vec4 r3dG;\n' +
     '#if __VERSION__ >= 300\n#define R3G( s, u, x, y ) textureGrad( s, u, x, y )\n#else\n#define R3G( s, u, x, y ) texture2D( s, u )\n#endif\n' +
-    'vec3 r3dNs = vec3( 0.0, 0.0, 1.0 );\nvec3 r3dNf = vec3( 0.0, 0.0, 1.0 );\nfloat r3dOn = 0.0;\nfloat r3dFd = 1.0;\nfloat r3dFs = 0.0;\nfloat r3dVar = 0.0;\nfloat r3dSo = 0.0;\nfloat r3dHr = 0.0;\n#ifdef R3D_MAP\nuniform sampler2D r3dH;\nuniform vec4 r3dU;\n#endif\n#ifdef R3D_BODY\nvarying vec2 vR3dH;\n#endif\n' +
+    'vec3 r3dNs = vec3( 0.0, 0.0, 1.0 );\nvec3 r3dNf = vec3( 0.0, 0.0, 1.0 );\nfloat r3dOn = 0.0;\nfloat r3dFd = 1.0;\nfloat r3dFs = 0.0;\nfloat r3dLd = 0.0;\nfloat r3dLe = 0.0;\nvec3 r3dTt, r3dTa, r3dTb;\nfloat r3dVar = 0.0;\nfloat r3dSo = 0.0;\nfloat r3dHr = 0.0;\n#ifdef R3D_MAP\nuniform sampler2D r3dH;\nuniform vec4 r3dU;\n#endif\n#ifdef R3D_BODY\nvarying vec2 vR3dH;\n#endif\n' +
     // two soft lamps that stay with the camera (view space): a large one up and to the left, a small one to the right
     'vec3 r3dLamp( vec3 d, float k, float g ) {\n' +
     '  float a = dot( d, vec3( -0.45, 0.72, 0.53 ) ), b = dot( d, vec3( 0.74, 0.28, 0.61 ) );\n' +
@@ -326,7 +326,11 @@
     '  r3dOn = 1.0;\n' +
     '  r3w = abs( normalize( vR3dN ) ); r3w *= r3w; r3w *= r3w; r3w.y *= abs( r3dM.w ); r3w /= ( r3w.x + r3w.y + r3w.z + 1e-5 );\n' +
     '  vec3 r3p = vR3dP * r3dA.x;\n' +
-    '  vec3 r3dx = dFdx( r3p ), r3dy = dFdy( r3p ); if ( vR3dL > 0.5 ) { r3dx.x *= exp2( vR3dE ); r3dy.x *= exp2( vR3dE ); }\n' +
+    '  vec3 r3dx = dFdx( r3p ), r3dy = dFdy( r3p ); r3dLd = vR3dL; r3dLe = vR3dE; r3dTt = vR3dT; r3dTa = vR3dA; r3dTb = vR3dB;\n' +
+    // R3D_LAID: a simulator knows the course of the fibers itself and works it out at every point (the spiral of the heart muscle). It
+    // sets r3p, r3dx, r3dy (the place on the picture in tiles and how it changes from point to point), r3dLe and the directions
+    '  #ifdef R3D_LAID\n  r3dLd = 1.0; r3w = vec3( 0.0, 0.0, 1.0 ); R3D_LAID\n  #endif\n' +
+    '  if ( r3dLd > 0.5 ) { r3dx.x *= exp2( r3dLe ); r3dy.x *= exp2( r3dLe ); }\n' +
     '  float r3lv = 0.5 * log2( max( dot( r3dx, r3dx ), dot( r3dy, r3dy ) ) + 1e-12 ) + 10.0, r3nr = 1.0; r3dFd = 1.0 - 0.7 * smoothstep( 2.0, 6.5, r3lv );\n' +
     // from close by a point of the picture is wider than a point of the screen, and the surface would go soft there. The same picture
     // four times finer steps in (r3de): thinner fibers in the fibers, smaller lobules in the lobules
@@ -338,9 +342,11 @@
     '  vec3 r3q = r3p * r3dM.x, r3c; float r3g;\n' +
     // laid fibers: one picture on the surface instead of three from the sides. Where the fibers draw together or spread the
     // picture is taken twice or half as fine across them (vR3dE), so that they are equally thick everywhere
-    '  if ( vR3dL > 0.5 ) {\n' +
-    '    float r3k = clamp( vR3dE, -2.0, 3.0 ) + 8.0, r3kf = smoothstep( 0.3, 0.7, fract( r3k ) ), r3k0 = exp2( floor( r3k ) - 8.0 + step( 1.0, r3kf ) - vR3dE );\n' +
-    '    vec2 r3e = vec2( r3k0 * exp2( vR3dE ), 1.0 ), r3ex = r3dx.xy * vec2( r3k0, 1.0 ), r3ey = r3dy.xy * vec2( r3k0, 1.0 );\n' +
+    // R3D_BARE: where a simulator draws the detail itself (the ridges inside the heart), the pictures are not looked up; wet film and light stay
+    '  #ifdef R3D_BARE\n  if ( R3D_BARE ) { r3g = 1.0; r3c = vec3( 1.0 ); r3nx = r3ny = r3nz = vec3( 0.5, 0.5, 0.0 ); r3dFs = 0.0; } else\n  #endif\n' +
+    '  if ( r3dLd > 0.5 ) {\n' +
+    '    float r3k = clamp( r3dLe, -2.0, 3.0 ) + 8.0, r3kf = smoothstep( 0.3, 0.7, fract( r3k ) ), r3k0 = exp2( floor( r3k ) - 8.0 + step( 1.0, r3kf ) - r3dLe );\n' +
+    '    vec2 r3e = vec2( r3k0 * exp2( r3dLe ), 1.0 ), r3ex = r3dx.xy * vec2( r3k0, 1.0 ), r3ey = r3dy.xy * vec2( r3k0, 1.0 );\n' +
     '    r3nz = R3G( r3dN, r3uz * r3e, r3ex, r3ey ).rgb; r3c = R3G( r3dC, r3uz * r3e, r3ex, r3ey ).rgb * 2.0; r3g = R3G( r3dC, r3q.xy * r3e + 0.41, r3ex * r3dM.x, r3ey * r3dM.x ).g * 2.0;\n' +
     '    if ( r3de > 0.0 ) { vec2 u = r3uz * r3e * 4.1 + 0.17, a = r3ex * 4.1, b = r3ey * 4.1; r3nz.rg += ( R3G( r3dN, u, a, b ).rg - 0.5 ) * r3de; r3c *= mix( vec3( 1.0 ), R3G( r3dC, u, a, b ).rgb * 2.0, r3de ); }\n' +
     '    if ( r3kf > 0.0 && r3kf < 1.0 ) {\n' +
@@ -366,7 +372,7 @@
     '  float r3th = 1.0, r3so = 1.0;\n' +
     // tendon in a muscle: a simulator's own share of it, or the one from section 5, where strands of red run out into the white
     '  #ifdef R3D_MAP\n    r3dSo = 0.0;\n  #elif defined( R3D_SOFT )\n    r3dSo = R3D_SOFT;\n  #else\n    if ( vR3dS > 0.02 ) { r3dSo = smoothstep( 0.3, 0.6, vR3dS + ( r3g - 1.0 ) * 0.7 + ( r3c.g - 1.0 ) * 0.25 ); diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.76, 0.70, 0.58 ), r3dSo ); }\n  #endif\n' +
-    '  r3so = 1.0 - ( vR3dL > 0.5 ? 0.72 : 0.6 ) * r3dSo; roughnessFactor *= 1.0 - 0.3 * r3dSo;\n' +
+    '  r3so = 1.0 - ( r3dLd > 0.5 ? 0.72 : 0.6 ) * r3dSo; roughnessFactor *= 1.0 - 0.3 * r3dSo;\n' +
     '  if ( r3dM.z > 0.0 ) {\n' +                        // how sharply the surface curves here, about 1 / radius of a tube, in 1 / cm
     '    vec3 r3nn = normalize( vR3dN ), r3ka = dFdx( r3nn ), r3kb = dFdy( r3nn ), r3pa = dFdx( vR3dP ), r3pb = dFdy( vR3dP );\n' +
     '    r3th = 1.0 - smoothstep( 0.6 / r3dM.z, 1.2 / r3dM.z, sqrt( ( dot( r3ka, r3ka ) + dot( r3kb, r3kb ) ) / ( dot( r3pa, r3pa ) + dot( r3pb, r3pb ) + 1e-9 ) ) );\n' +
@@ -418,10 +424,10 @@
     '  vec2 r3tx = r3nx.rg * 2.0 - 1.0, r3ty = r3ny.rg * 2.0 - 1.0, r3tz = r3nz.rg * 2.0 - 1.0;\n' +
     '  vec3 r3d = vec3( 0.0, r3tx.y, r3tx.x ) * r3w.x + vec3( r3ty.x, 0.0, r3ty.y ) * r3w.y + vec3( r3tz.x, r3tz.y, 0.0 ) * r3w.z;\n' +
     '  float r3s = r3dA.y * r3dFd;\n  #ifdef R3D_BODY\n  if ( vR3dS > 1.5 ) r3s = 0.0;\n  #endif\n' +
-    '  r3s *= 1.0 - ( vR3dL > 0.5 ? 0.55 : 0.35 ) * r3dSo;\n' +
+    '  r3s *= 1.0 - ( r3dLd > 0.5 ? 0.55 : 0.35 ) * r3dSo;\n' +
     '  #ifdef DOUBLE_SIDED\n    r3s *= gl_FrontFacing ? 1.0 : -1.0;\n  #endif\n' +
     '  #ifdef FLIP_SIDED\n    r3s = -r3s;\n  #endif\n' +
-    '  vec3 r3v = ( normalize( vR3dT ) * r3d.x + normalize( vR3dA ) * r3d.y + normalize( vR3dB ) * r3d.z ) * r3s;\n' +
+    '  vec3 r3v = ( normalize( r3dTt ) * r3d.x + normalize( r3dTa ) * r3d.y + normalize( r3dTb ) * r3d.z ) * r3s;\n' +
     '  normal = normalize( r3dNs + r3v ); r3dNf = normalize( r3dNs + r3v * 0.55 );\n' +
     '  vec3 r3gx = dFdx( r3dNs ), r3gy = dFdy( r3dNs ); r3dVar = min( dot( r3gx, r3gx ) + dot( r3gy, r3gy ) + 0.2 * r3dFs * r3s * r3s, 0.6 );\n' +      // (taken from the smooth surface: of the relief itself it would come out in blocks of 2 x 2 points)
     '  roughnessFactor = min( 1.0, sqrt( roughnessFactor * roughnessFactor + min( r3dVar * 0.5, 0.25 ) ) );\n' +
