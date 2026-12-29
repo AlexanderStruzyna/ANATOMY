@@ -43,8 +43,12 @@ function refresh() {
   const k = key() + (VSCR.only || '');
   if (k !== lastKey) { lastKey = k; build(); }
   for (const d of dials) d.sync();
-  const al = pop.el.querySelector('.vc-alarm'); if (al) { const a = Sx.alarms[0]; al.textContent = a ? '⚠ ' + a.m : ''; al.style.display = a ? 'block' : 'none'; }
+  const al = pop.el.querySelector('.vc-alarm'); if (al) { const a = Sx.alarms[0]; al.textContent = a ? '⚠ ' + (VSCR.plain ? plainAlarm(a.m) : a.m) : ''; al.style.display = a ? 'block' : 'none'; }
 }
+
+// the alarms in the words of a lesson
+const PLAIN = [[/disconnect/, 'Low pressure: a hose has come off'], [/^Low exhaled/, 'Low volume: too little air comes back'], [/^Low minute/, 'Too little air in a minute'], [/^High minute/, 'Too much air in a minute'], [/^High respiratory rate/, 'High rate'], [/auto-PEEP/, 'Air is still flowing out when the next breath starts'], [/^SpO2 (\d+)%/, 'Low oxygen: $1% on the finger'], [/^Double/, 'Two breaths on top of each other']];
+const plainAlarm = m => { for (const [re, t] of PLAIN) { const x = re.exec(m); if (x) return t.replace('$1', x[1] ?? ''); } return m; };
 
 function build() {
   // VSCR.only: a lesson shows the screen with a few controls, named here (a dial by its short name, modes, insp, exp, o2, bag, abg)
@@ -58,14 +62,14 @@ function build() {
     const v = Sx.vent, w = pbw(Sx.pat.sex, Sx.pat.ht);
     const mr = h('div', {class:'vc-row'});
     for (const [m, M] of Object.entries(MODES)) { const k = key2(m, () => { v.mode = m; if (m === 'APRV') v.Phigh = Math.max(v.Phigh, v.PEEP + 15); deps.changed('mode'); refresh(); }); k.setAttribute('aria-pressed', v.mode === m); k.title = M.n; mr.append(k); }
-    if (has('modes')) b.append(mr, h('div', {class:'vc-note'}, `<b>${esc(MODES[v.mode].n)}.</b> ${esc(MODES[v.mode].d)}`));
+    if (only && has('modes')) b.append(mr); else if (!only) b.append(mr, h('div', {class:'vc-note'}, `<b>${esc(MODES[v.mode].n)}.</b> ${esc(MODES[v.mode].d)}`));
     const g = h('div', {class:'vc-dials'});
-    for (const kk of MODES[v.mode].k.filter(has)) { const K = KNOBS[kk]; g.append(dial(K.l, K.u, K.min, K.max, K.st, () => v[kk], x => v[kk] = x, kk === 'VT' ? () => (v.VT / w).toFixed(1) + ' mL/kg PBW' : kk === 'FiO2' && v.FiO2 > 60 ? () => 'wean when SpO2 allows' : null)); }
+    for (const kk of MODES[v.mode].k.filter(has)) { const K = KNOBS[kk]; g.append(dial(K.l, K.u, K.min, K.max, K.st, () => v[kk], x => v[kk] = x, kk === 'VT' ? () => (v.VT / w).toFixed(1) + (only ? ' mL per kg' : ' mL/kg PBW') : kk === 'FiO2' && v.FiO2 > 60 && !only ? () => 'wean when SpO2 allows' : null)); }
     b.append(g);
     const ar = h('div', {class:'vc-row'});
     ar.append(key2('⏸ Insp hold', () => deps.applyAction('inspHold')), key2('⏸ Exp hold', () => deps.applyAction('expHold')), key2('O2 100%', () => deps.applyAction('fio2max')),
       key2('Manual breath / bag', () => deps.applyAction('bvm')), key2('Draw ABG', deps.showABG, 'go'), key2('🧭 How to adjust', () => deps.openGuide(), 'go'), key2('💉 Drips', () => deps.openMeds()), key2('🧍 Patient', () => deps.openBehave(), 'go'));
-    if (only) { [...ar.children].forEach((x, i) => { if (!only.includes(['insp', 'exp', 'o2', 'bag', 'abg'][i])) x.remove(); }); if (ar.children.length) b.append(ar); return; }
+    if (only) { [...ar.children].forEach((x, i) => { if (!only.includes(['insp', 'exp', 'o2', 'bag', 'abg'][i])) x.remove(); }); if (g.children.length) g.append(...ar.children); else if (ar.children.length) b.append(ar); return; }
     b.append(sk, ar, h('div', {class:'vc-note'}, `Drag a dial up or right to turn it up (or use the wheel, or − / +). PBW ${Math.round(w)} kg: 6 mL/kg = ${Math.round(w * 6)} mL. Plateau ≤ 30, driving pressure < 15. ${Sx.pat.sex === 'F' ? 'Female' : 'Male'}, ${Math.round(Sx.pat.ht)} cm: change height and sex in the Ventilator tab.`));
   } else {
     const dr = h('div', {class:'vc-row'});

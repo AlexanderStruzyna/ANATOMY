@@ -79,7 +79,7 @@ export function drawMonitor(cv) {
 // plain: the guided lessons name the curves and the numbers in full words and mark the parts of one breath
 export const VSCR = {loops:false, frozen:false, plain:false};
 export function drawVent(cv) {
-  const f0 = fit(cv), {w, h} = f0, z = Math.max(1, Math.min(1.7, h / f0.d / 240)), d = f0.d, plain = VSCR.plain && onVent(), c = cv.getContext('2d');   // z: words grow with the screen
+  const f0 = fit(cv), {w, h} = f0, d = f0.d, plain = VSCR.plain && onVent(), z = plain ? Math.max(1.14, Math.min(1.7, h / d / 250, w / d / 400)) : Math.max(1, Math.min(1.7, h / d / 240)), c = cv.getContext('2d');   // z: words grow with the screen
   c.fillStyle = '#061016'; c.fillRect(0, 0, w, h);
   if (!onVent()) {
     c.fillStyle = '#7fa3b2'; c.font = `600 ${14 * d}px system-ui`; c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -87,8 +87,9 @@ export function drawVent(cv) {
     c.font = `${12 * d}px system-ui`; c.fillStyle = '#5d7f8e'; c.fillText(Sx.dev === 'niv' ? 'Waveforms below are from the mask' : 'Intubate from the Ventilator tab to start', w / 2, h / 2 + 12 * d); c.textAlign = 'left';
     if (Sx.dev !== 'niv') return;
   }
-  const W = Sx.wave, below = plain && w < h * 1.3, nh = below ? Math.min(h * 0.26, 118 * d * z) : 0, nw = below ? 0 : Math.max(Math.min(w * 0.3, 190 * d), 120 * d), tw = w - nw - (below ? 8 : 6) * d, ch = h - nh, rh = ch / 3;   // below: on a tall screen the numbers stand under the curves
-  const n = 600, cnt = W.n || W.P.length, at = a => ((a % n) + n) % n, X = a => 4 * d + tw * at(a) / n, seen = a => cnt - a <= Math.min(n - 14, W.P.length);   // as on a real ventilator the curve stands still, and new values run over the old ones from left to right
+  const W = Sx.wave, below = plain && (w < h * 1.3 || w < 560 * d), nh = below ? h < (VSCR.only?.length ? 400 : 235) * d ? 0 : Math.min(h * 0.27, 104 * d * Math.min(z, 1.2)) : 0, nw = below ? 0 : Math.max(Math.min(w * 0.3, (plain ? 205 : 190) * d), 120 * d), tw = w - nw - (below ? 8 : 6) * d, lg = plain && !VSCR.loops ? 17 * d * z : 0, ch = h - nh - lg, rh = ch / 3, th = plain ? 14.5 * d * z : 0;   // below: on a tall screen the numbers stand under the curves; lg: the key to the two colors; th: the name above each curve
+  const vs = Sx.vent, n = plain ? Math.min(780, Math.max(320, Math.ceil(Math.max(tw / d * 0.9, 110 * 60 / (MODES[vs.mode]?.k.includes('RR') && vs.mode !== 'SIMV' ? vs.RR : 14)) / 40) * 40)) : 600;   // on a small screen fewer seconds, so that a breath stays wide, but always two breaths
+  const cnt = W.n || W.P.length, at = a => ((a % n) + n) % n, X = a => 4 * d + tw * at(a) / n, seen = a => cnt - a <= Math.min(n - 14, W.P.length);   // as on a real ventilator the curve stands still, and new values run over the old ones from left to right
   if (!VSCR.loops) {
     const P = W.P, F = W.F, Vv = W.V, I = W.I || [], base = cnt - P.length, ends = [];
     // breaths in, as [first, last]: they are shaded, so that in and out can be told apart in all three curves
@@ -96,13 +97,13 @@ export function drawVent(cv) {
     if (plain) for (const [a, b, who] of ends) if (seen(a)) { c.fillStyle = who === 2 ? 'rgba(126,240,160,.13)' : 'rgba(120,200,255,.10)'; for (const [p, q] of at(b) >= at(a) ? [[X(a), X(b)]] : [[X(a), 4 * d + tw], [4 * d, X(b)]]) c.fillRect(p, 0, Math.max(d, q - p), ch); }
     const pMax = Math.max(30, Math.ceil((Math.max(...P, 10) + 3) / 10) * 10), fMax = Math.max(60, Math.ceil(Math.max(...F.map(Math.abs), 10) / 30) * 30), vMax = Math.max(600, Math.ceil(Math.max(...Vv, 100) / 200) * 200);
     const lane = (i, arr, lo, hi, col, lab, zero) => {
-      const y0 = i * rh + 4 * d, hh = rh - 8 * d;
+      const y0 = i * rh + 4 * d + th, hh = rh - 8 * d - th;
       c.strokeStyle = 'rgba(255,255,255,.08)'; c.lineWidth = d; c.beginPath(); const zy = y0 + hh - (zero - lo) / (hi - lo) * hh; c.moveTo(4 * d, zy); c.lineTo(4 * d + tw, zy); c.stroke();
       c.strokeStyle = col; c.lineWidth = (plain ? 2.2 : 1.7) * d; c.lineJoin = 'round'; c.beginPath(); let pen = false;
       for (let k = 0; k < arr.length; k++) { const a = base + k; if (!seen(a)) { pen = false; continue; } const x = X(a), y = y0 + hh - (arr[k] - lo) / (hi - lo) * hh; pen && at(a) ? c.lineTo(x, y) : c.moveTo(x, y); pen = true; }
       c.stroke();
-      c.fillStyle = col; c.font = `600 ${10.5 * d * z}px system-ui`; c.textBaseline = 'top'; c.fillText(lab, 6 * d, y0);
-      c.fillStyle = 'rgba(255,255,255,.4)'; c.font = `${9.5 * d * z}px system-ui`; c.textAlign = 'right'; c.fillText(hi + '', 2 * d + tw, y0); c.textBaseline = 'bottom'; c.fillText(lo + '', 2 * d + tw, y0 + hh); c.textAlign = 'left';
+      c.fillStyle = col; c.font = `600 ${10.5 * d * z}px system-ui`; c.textBaseline = 'top'; c.fillText(lab, 6 * d, y0 - th);
+      c.fillStyle = 'rgba(255,255,255,.4)'; c.font = `${9.5 * d * z}px system-ui`; c.textAlign = 'right'; c.fillText(hi + '', 2 * d + tw, y0 - th); c.textBaseline = 'bottom'; c.fillText(lo + '', 2 * d + tw, y0 + hh); c.textAlign = 'left';
       return v => y0 + hh - (v - lo) / (hi - lo) * hh;
     };
     const yP = lane(0, P, 0, pMax, '#ffd84a', plain ? 'Pressure in the tube, cmH₂O' : 'Paw cmH₂O', 0),
@@ -110,16 +111,22 @@ export function drawVent(cv) {
       yV = lane(2, Vv, 0, vMax, '#58c8ff', plain ? 'Air in the lungs, mL' : 'Volume mL', 0);
     if (plain) {   // one breath that is whole on the screen carries the names of its parts
       const fs = 11.5 * d * z, tag = (t, x, y, col, al = 'left') => { c.font = `600 ${fs}px system-ui`; const tw1 = c.measureText(t).width; x = Math.max(6 * d, Math.min(x - (al === 'center' ? tw1 / 2 : 0), tw - tw1)); c.fillStyle = 'rgba(6,16,22,.78)'; c.fillRect(x - 3 * d, y - fs * 0.62, tw1 + 6 * d, fs * 1.24); c.fillStyle = col; c.textBaseline = 'middle'; c.fillText(t, x, y); };
-      const whole = ends.map(([a, b, who], i) => [a, b, ends[i + 1]?.[0], who]).filter(([a, b, e]) => e && seen(a) && at(e) > at(a) && at(a) > n * 0.02 && e < cnt - 4).sort((p, q) => at(p[0]) - at(q[0]))[0];
-      if (whole) {
-        const [a, b, e, who] = whole, v = (arr, i) => arr[i - base], stay = Math.round(v(Vv, e - 2) / 10) * 10, top = Math.max(...P.slice(a - base, b - base + 1)), pk = a + P.slice(a - base, b - base + 1).indexOf(top), flat = b - 2 > pk && Math.abs(v(F, b - 2)) < 1 ? v(P, b - 2) : null, vt = Math.max(...Vv.slice(a - base, e - base)), out = v(F, e - 2);
-        tag(`Peak ${Math.round(top)}`, X(pk) + 7 * d, Math.max(yP(top), rh * 0.3), '#ffd84a'); if (flat !== null && top - flat > 1.5) tag(`Plateau ${Math.round(flat)}`, X(b) + 7 * d, yP(flat), '#ffe9a0');
-        tag(`PEEP ${Math.round(v(P, e - 3))}`, (X(b) + X(e)) / 2, yP(v(P, e - 3)) - fs * 0.95, '#ffd84a', 'center');
-        if (Sx.vent.mode !== 'VC' || who === 2) tag(who === 2 ? 'the patient starts it' : 'the ventilator starts it', X(a) + 2 * d, rh - fs * 0.75, who === 2 ? '#9dfbb8' : '#a9d8ff');
-        tag('in', (X(a) + X(b)) / 2, rh + fs * 2.1, '#9dfbb8', 'center'); tag(out < -5 ? 'not back at zero yet' : 'out', (X(b) + X(e)) / 2, rh * 2 - fs * 0.9, out < -5 ? '#ff9c8c' : '#9dfbb8', 'center');
-        tag(`${Math.round(vt / 10) * 10} mL`, X(b) + 7 * d, Math.max(yV(vt), rh * 2 + fs * 2), '#8fd9ff'); if (stay > 60) tag(`${stay} mL still inside`, X(e), Math.min(yV(stay) + fs * 1.2, rh * 3 - fs * 0.8), '#ff9c8c', 'center');
+      // each name stands on the first breath that shows its part whole, so that names stay on the screen while new values run over the old ones; a breath that was held shows the most
+      const vis = (p, q) => seen(p) && q < cnt - 3 && at(q) > at(p), held = x => x.b - x.a > 75 ? 1 : 0, all = ends.map(([a, b], i) => ({a, b, e:ends[i + 1]?.[0]})), first = f => all.filter(f).sort((p, q) => held(q) - held(p) || at(p.a) - at(q.a))[0];
+      const whole = first(x => x.e && vis(x.a, x.e)), I1 = whole || first(x => vis(x.a, x.b + 25)), O1 = whole || first(x => x.e && vis(x.b, x.e)), v = (arr, i) => arr[i - base];
+      if (I1) {
+        const {a, b} = I1, seg = P.slice(a - base, b - base + 1), top = Math.max(...seg), pk = a + seg.indexOf(top), flat = b - 2 > pk && Math.abs(v(F, b - 2)) < 1 ? v(P, b - 2) : null, vt = Math.max(...Vv.slice(a - base, b - base + 4)), two = flat !== null && top - flat > 1.5;
+        let y1 = Math.max(yP(top), th + fs * 0.7), y2 = two ? yP(flat) : 0; if (two && y2 - y1 < fs * 1.3) { y1 = Math.max(th + fs * 0.7, y2 - fs * 1.3); y2 = Math.max(y2, y1 + fs * 1.3); }   // the names never cover each other
+        tag(`Peak ${Math.round(top)}`, X(held(I1) ? pk : b) + 7 * d, y1, '#ffd84a'); if (two) tag(`Plateau ${Math.round(flat)}`, X(b) + 7 * d, y2, '#ffe9a0');
+        tag('in', (X(a) + X(b)) / 2, (yF(0) + yF(Math.max(...F.slice(a - base, b - base + 1)))) / 2, '#9dfbb8', 'center'); tag(`${Math.round(vt / 10) * 10} mL`, X(b) + 7 * d, Math.max(yV(vt), rh * 2 + th + fs * 0.7), '#8fd9ff');
+      }
+      if (O1) {
+        const {b, e} = O1, stay = Math.round(v(Vv, e - 2) / 10) * 10, out = v(F, e - 2), lo = yP(v(P, e - 3)), mid = (X(b) + X(e)) / 2;
+        tag(`PEEP ${Math.round(v(P, e - 3))}`, mid, lo + fs * 1.5 < rh ? lo + fs * 0.95 : lo - fs * 0.95, '#ffd84a', 'center'); tag(out < -5 ? 'not back at zero yet' : 'out', mid, rh * 2 - fs * 0.9, out < -5 ? '#ff9c8c' : '#9dfbb8', 'center');
+        if (stay > 60) tag(`${stay} mL still inside`, X(e), Math.min(yV(stay) + fs * 1.2, rh * 3 - fs * 0.8), '#ff9c8c', 'center');
       }
     }
+    if (lg) { c.font = `${11.5 * d * z}px system-ui`; c.textBaseline = 'middle'; let x = 6 * d; for (const [t, col] of [['the ventilator starts the breath', 'rgba(120,200,255,.55)'], ['he starts it', 'rgba(126,240,160,.6)']]) { const s = 11 * d * z, t1 = Sx.pat.sex === 'F' ? t.replace(/^he /, 'she ') : t; c.fillStyle = col; c.fillRect(x, ch + lg / 2 - s / 2, s, s); c.fillStyle = '#b9d3dd'; c.fillText(t1, x + s + 5 * d, ch + lg / 2 + d); x += s + 20 * d + c.measureText(t1).width; } }
     // mark the end-expiratory flow if it does not return to zero (auto-PEEP)
     if (Sx.PEEPi > 2 && !plain) { c.fillStyle = '#ff8a7a'; c.font = `700 ${10.5 * d}px system-ui`; c.textBaseline = 'top'; c.fillText('flow not back to 0 → auto-PEEP', 6 * d, rh + rh - 22 * d); }
   } else {
@@ -139,10 +146,10 @@ export function drawVent(cv) {
   }
   // numbers
   const M = measure(), x = w - nw, f1 = v => (v === undefined || v === null || isNaN(v)) ? '--' : (Math.round(v * 10) / 10).toString();
-  c.fillStyle = '#0a1820'; if (below) c.fillRect(0, ch, w, nh); else c.fillRect(x - 2 * d, 0, nw + 2 * d, h);
+  c.fillStyle = '#0a1820'; if (below) c.fillRect(0, h - nh, w, nh); else c.fillRect(x - 2 * d, 0, nw + 2 * d, h);
   const long = plain && nw > 150 * d, NAME = long ? {'Ppeak':'Peak pressure', 'Pplat (hold)':'Plateau (hold)', 'PEEP / total':'PEEP / measured', 'VTe mL':'Each breath, mL', 'RR total':'Breaths a minute', 'VE L/min':'Liters a minute'} : {};
   const v = Sx.vent, row = (i, lab, val, col = '#e9fbff') => {
-    if (below) { const j = i - 1, bw = w / 3, bh = nh / 2, x0 = (j % 3) * bw + 8 * d, y0 = ch + (j > 2 ? bh : 0) + 5 * d; if (j < 0) return; c.textBaseline = 'top'; c.fillStyle = '#7fb6c6'; c.font = `${Math.min(12.5, 10.5 * z) * d}px system-ui`; c.fillText({'Ppeak':'Peak pressure', 'Pplat (hold)':'Plateau (hold)', 'PEEP / total':'PEEP / measured', 'VTe mL':'Each breath, mL', 'RR total':'Breaths a minute', 'VE L/min':'Liters a minute'}[lab], x0, y0); c.fillStyle = col; c.font = `700 ${Math.min(24 * d, bh * 0.44)}px system-ui`; c.fillText(val, x0, y0 + bh * 0.36); return; }
+    if (below) { const j = i - 1, bw = w / 3, bh = nh / 2, x0 = (j % 3) * bw + 8 * d, y0 = h - nh + (j > 2 ? bh : 0) + 5 * d; if (j < 0 || !nh) return; c.textBaseline = 'top'; c.fillStyle = '#7fb6c6'; c.font = `${Math.min(13, 11.5 * z) * d}px system-ui`; c.fillText({'Ppeak':'Peak pressure', 'Pplat (hold)':'Plateau (hold)', 'PEEP / total':'PEEP / measured', 'VTe mL':'Each breath, mL', 'RR total':'Breaths a minute', 'VE L/min':'Liters a minute'}[lab], x0, y0); c.fillStyle = col; c.font = `700 ${Math.min(24 * d, bh * 0.44)}px system-ui`; c.fillText(val, x0, y0 + bh * 0.36); return; }
     const top = (plain ? 8 : 30) * d, y = top + i * (h - top - 4 * d) / 7; c.fillStyle = '#7fb6c6'; c.font = `${(long ? 11 * z : 10 * Math.min(z, 1.25)) * d}px system-ui`; c.textBaseline = 'top'; c.fillText(NAME[lab] || lab, x + 4 * d, y);
     c.fillStyle = col; c.font = `700 ${Math.min(17 * d * z, ((h - 34 * d) / 7) * 0.7)}px system-ui`; c.textAlign = 'right'; c.fillText(val, x + nw - 6 * d, y + (long ? 13 * d * z : 0)); c.textAlign = 'left'; };
   const modeName = onVent() ? v.mode : Sx.devSet.IPAP === Sx.devSet.EPAP ? 'CPAP' : 'BiPAP';

@@ -100,7 +100,7 @@ function peepNow() {
 }
 export function fio2Now() {
   if (Sx.o2fail) return 0.21;
-  const ve = Sx.VE || 8, d = DEVICES[Sx.dev];
+  const ve = Sx.VEgas || 8, d = DEVICES[Sx.dev];
   if (onVent() && (Sx.disconnected || Sx.ett.pos === 'out' || Sx.ett.pos === 'eso')) return 0.21;
   return d.fio2(Sx.devSet, ve, Sx.vent);
 }
@@ -304,9 +304,9 @@ function endHold() {
   if (h.kind === 'insp') endInsp();
 }
 function record(dt) {
-  const w = Sx.wave, n = 600; w.n = (w.n || 0) + 1; (w.I ||= []).push(Sx.phase !== 'insp' || Sx.hold?.armed && Sx.hold.kind === 'exp' ? 0 : onVent() && Sx.trig === 'pt' ? 2 : 1); if (w.I.length > n) w.I.shift();   // n: how many values there have been; I: breath in, 1 started by the ventilator, 2 by the patient
+  const w = Sx.wave, n = 800; w.n = (w.n || 0) + 1; (w.I ||= []).push(Sx.phase !== 'insp' || Sx.hold?.armed && Sx.hold.kind === 'exp' ? 0 : onVent() && Sx.trig === 'pt' ? 2 : 1); if (w.I.length > n) w.I.shift();   // n: how many values there have been; I: breath in, 1 started by the ventilator, 2 by the patient
   w.P.push(Sx.Paw); w.F.push(Sx.Q * 60); w.V.push(Math.max(0, (Sx.V - peepNow() * Sx.pat.C)) * 1000); w.E.push(Sx.capno ?? 0);
-  if (w.P.length > n) { w.P.shift(); w.F.shift(); w.V.shift(); w.E.shift(); }
+  if (w.P.length > n) { w.P.shift(); w.F.shift(); w.V.shift(); } if (w.E.length > 600) w.E.shift();
   w.loop.push([Sx.Paw, Sx.Q * 60, Math.max(0, (Sx.V - peepNow() * Sx.pat.C)) * 1000]);
   if (w.loop.length > 600) w.loop.shift();
   // capnogram: CO2 at the airway opening; rises in expiration with a slope set by airway obstruction
@@ -359,11 +359,12 @@ export function gasStep(dtPhys, settle) {
   // minute and alveolar ventilation from the breaths actually delivered over the last 30 s
   const bs = Sx.lastBreaths.filter(b => Sx.t - b.t < 30);
   let VE = 0, VTavg = 0;
-  if (bs.length >= 2) { const span = Math.max(8, Sx.t - bs[0].t); VE = bs.reduce((a, b) => a + b.vt, 0) / span * 60; VTavg = bs.reduce((a, b) => a + b.vt, 0) / bs.length; Sx.RRtot = bs.length / span * 60; }
+  if (bs.length >= 2) { const span = Math.max(8, Sx.t - bs[0].t); VE = bs.reduce((a, b) => a + b.vt, 0) / span * 60; VTavg = bs.reduce((a, b) => a + b.vt, 0) / bs.length; Sx.RRtot = bs.length / span * 60;
+    const k = bs.length - 1, per = (bs[k].t - bs[0].t) / k; if (k > 1 && Sx.t - bs[k].t < per * 1.7) Sx.RRtot = 60 / per; }   // counted from breath to breath, so that 14 breaths show as 14
   else if (settle) { VE = Sx.effA > 0 ? 7 : 0; VTavg = 0.5; Sx.RRtot = p.RR0; }
-  else { VE = Sx.VE * 0.9; Sx.RRtot = Sx.RRtot * 0.9; }
+  else { VE = (Sx.VEgas ?? Sx.VE) * 0.9; Sx.RRtot = Sx.RRtot * 0.9; }
   if (Sx.dev === 'bvm') { VE = Math.max(VE, 5); VTavg = Math.max(VTavg, 0.5); }
-  Sx.VE = VE; Sx.VTavg = VTavg;
+  Sx.VEgas = VE; Sx.VE = bs.length > 2 && Sx.dev !== 'bvm' ? VTavg * Sx.RRtot : VE; Sx.VTavg = VTavg;   // VE: what the screen shows
   const anat = 0.15 * (Sx.intubated ? 0.75 : 1) + (Sx.intubated ? 0.05 : 0);     // anatomical + circuit dead space (L)
   const meanP = Sx.Pmean = avg(Sx.wave.P.slice(-300));
   const pplat = estPplat();   // what the lung feels, measured or not
