@@ -1,21 +1,21 @@
-import * as C from './core.js?v=663';
+import * as C from './core.js?v=671';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as FX from './fx.js?v=663';
-import {buildIndex, search, esc, highlight} from './search.js?v=663';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=663';
-import {MSKPT} from './mskpatients.js?v=663';
-import {INFO, infoFor} from './anatomy.js?v=663';
-import {describe, story, viewsFor, sideDir} from './views.js?v=663';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=663';
-import {IMG, imgKey, imgFits} from './images.js?v=663';
-import {TXG} from './txguide.js?v=663';
-import {txPic} from './txpics.js?v=663';
-import {OIPIC} from './oipics.js?v=663';
+import * as FX from './fx.js?v=671';
+import {buildIndex, search, esc, highlight} from './search.js?v=671';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=671';
+import {MSKPT} from './mskpatients.js?v=671';
+import {INFO, infoFor} from './anatomy.js?v=671';
+import {describe, story, viewsFor, sideDir} from './views.js?v=671';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=671';
+import {IMG, imgKey, imgFits} from './images.js?v=671';
+import {TXG} from './txguide.js?v=671';
+import {txPic} from './txpics.js?v=671';
+import {OIPIC} from './oipics.js?v=671';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(!s.cbpt && OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=663';
+import {initBuilder} from './builder.js?v=671';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -48,6 +48,7 @@ const OUTER = new Set(['cast', 'splint', 'boot', 'sling', 'brace', 'harness', 't
 const PRESET = {
   implant:{skin:[false], muscle:[true, 0.08], connective:[true, 0.2], cartilage:[true, 0.5], bone:[true, 0.42]},
   skinFull:{skin:[true, 1], muscle:[true, 1], connective:[true, 1], cartilage:[true, 1], bone:[true, 1]},
+  frame:{skin:[true, 1], muscle:[true, 0.16], connective:[true, 0.4], cartilage:[true, 1], bone:[true, 1]},   // the patient's own skin with an opening over the injury
   bone:{skin:[false], muscle:[true, 0.16], connective:[true, 0.4], cartilage:[true, 1], bone:[true, 1]},
   muscle:{skin:[false], muscle:[true, 1], connective:[true, 1], cartilage:[true, 1], bone:[true, 1]},
   deep:{skin:[false], muscle:[true, 0.5], connective:[true, 0.9], cartilage:[true, 1], bone:[true, 1]},
@@ -58,11 +59,20 @@ const PRESET = {
   tendon:{skin:[false], muscle:[true, 0.1], connective:[true, 1], cartilage:[true, 1], bone:[true, 0.55]},
 };
 function setPreset(name) {
-  const p = PRESET[name] || PRESET.all;
-  for (const [k, [on, op]] of Object.entries(p)) { C.S.layer[k].on = on; if (op !== undefined) C.S.layer[k].op = op; }
+  const p = PRESET[name] || PRESET.all, open = /^(bone|implant|frame)$/.test(name) && UI.scn && FX.opening(name !== 'bone');
+  const cut = UI.scn?.cut, sc = name === 'implant' && /spine/.test(UI.scn?.r) ? FX.spineCut() : null;   // spine implants lie beside the midline, a bone that is opened itself needs no cut through the whole body
+  if (sc != null) C.setClip(true, 'x', sc / (C.bodyBox().getSize(new C.THREE.Vector3()).x / 2)); else if (cut) { const on = !(name === 'implant' && FX.cutOpen()) && !/^(skinFull|frame)$/.test(name); if (C.S.clip.on !== on || C.S.clip.pos !== cut[1]) C.setClip(on, cut[0], cut[1]); } else if (UI.spine) C.setClip(false); UI.spine = sc != null; FX.wholeMetal(UI.spine || C.S.clip.on && FX.cutOpen());   // metal in a bone that is cut open is shown whole
+  for (const [k, [on, op]] of Object.entries(p)) { C.S.layer[k].on = on; if (op !== undefined) C.S.layer[k].op = open && /muscle|connective/.test(k) || k === 'bone' && (FX.cutOpen() || sc != null) ? 1 : op; }
+  C.S.cover = name === 'skinFull'; C.S.thin = open && name === 'implant' ? 0.3 : 0;   // nerves and vessels step back while an implant is shown
+  UI.noExtra = C.S.cover || C.S.thin || name === 'frame' || !!open && open.nv === false; extras();
+  C.setWindow(open || null);   // solid muscles with an opening over the injury instead of a stack of see-through ones
   C.applyLayers(); renderLayers();
 }
 
+/** The extra drawn nerves and vessels of ../anat3d.js have no opening of their own: they are left out where they would hang in front of it. */
+function extras() { for (const x of window.Anat3D?.items?.() || []) if (x.mesh) x.mesh.visible = !UI.noExtra && x.on !== false; }
+/** Back to the plain body before another tool takes over the view (a region up close, the reset button): no opening, no whole skin. */
+UI.plain = () => { C.S.cover = false; C.S.thin = 0; C.S.quiet = false; UI.noExtra = false; C.setWindow(null); extras(); };
 window.__simBuild = {ready: () => !!(C.S.parts && C.S.parts.length && C.get().fxGroup), get: id => SCENARIOS.find(c => c.id === id), cur: () => UI.scn && UI.scn.id, list: () => SCENARIOS.map(c => c.id), load(id) { const c = SCENARIOS.find(q => q.id === id); if (c) openScenario(c); }};   // ../casebuild.js
 window.__simCases = () => SCENARIOS.map(c => [c.id, (c.n || c.label || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 export function openScenario(s, opts = {}) {
@@ -89,11 +99,12 @@ function finishOpen(s, opts) {
   if ((s.layers === 'xray') !== C.S.xray) { C.setXray(s.layers === 'xray'); $('#bX').setAttribute('aria-pressed', C.S.xray); }
   if (s.hideZones && C.S.zoneMap) { const tg = new Set(s.hideZones.map(z => z + '.' + UI.side)); for (const p of C.S.parts) if ((C.S.zoneMap[p.id] || []).some(t => tg.has(t))) C.S.hidden.add(p.id); }
   if (s.hide) for (const nm of s.hide) for (const p of C.S.parts.filter(q => q.base === nm && (s.hideBoth || q.side === UI.side || q.side === 'M'))) C.S.hidden.add(p.id);
-  clearWay(s);
+  C.WAIST.value = s.waist || 98.6; C.S.quiet = !/burs|baker|shoulder impinge|pes-anserine/i.test(s.id + ' ' + s.t);   // bursae only where they matter
+  clearWay(s); extras();
   if (s.cut) { C.setClip(true, s.cut[0], s.cut[1]); $('#bCut').setAttribute('aria-pressed', true); } else if (C.S.clip.on) { C.setClip(false); $('#bCut').setAttribute('aria-pressed', false); }
   C.applyLayers();
   if (s.isolate) C.isolate(C.S.parts.filter(p => new RegExp(s.isolate).test(p.base)).map(p => p.id));
-  focusScn(s, sideDir(s, UI.side), s.zoom || 1);
+  focusScn(s, eyeDir(s), s.zoom || 1);
   renderTx(s); renderInset();
   $('#tlab').textContent = 'Uninjured. Drag the slider or press Play.';
   try { if (s.id && !s.custom) history.replaceState(null, '', '#' + s.id); } catch (e) {}
@@ -113,7 +124,7 @@ function wayExtras(on) {
   if (!on) { if (wayX) for (const [x, was] of wayX) { x.on = was; x.mesh.visible = was; } wayX = null; return; }
   const A = window.Anat3D?.items?.(); if (!A || !A.length || wayX) return;
   const s = UI.scn, r = s.view && WAY[s.view] ? s.view : s.r, up = ARMR.test(r), trunk = /chest|spine/.test(r), sd = UI.side === 'L' ? /^left /i : /^right /i; wayX = [];
-  for (const x of A) { const n = x.n || x.mesh.name || '', cut = s.hideZones && s.hideZones.includes('leg') && /popliteal|fibular/i.test(n); if (!cut && (UPPER.test(n) && !(trunk && /subclavian/i.test(n))) === up && (sd.test(n) || WAY2.has(r))) continue; wayX.push([x, x.on]); x.on = false; x.mesh.visible = false; }
+  for (const x of A) { const n = x.n || x.mesh.name || '', cut = s.stump && /popliteal|tibial|fibular|saphenous|sural|pedis|plantar/i.test(n); if (!cut && (UPPER.test(n) && !(trunk && /subclavian/i.test(n))) === up && (sd.test(n) || WAY2.has(r))) continue; wayX.push([x, x.on]); x.on = false; x.mesh.visible = false; }
   C.redraw();
 }
 function clearWay(s) {
@@ -125,11 +136,13 @@ function clearWay(s) {
   UI.way = C.S.parts.filter(p => p.c !== 'skin' && zm[p.id] && zm[p.id].length && (!zm[p.id].some(t => tags.has(t)) || keep === TRUNK && /pronator teres/.test(p.base)) && !C.S.hidden.has(p.id)).map(p => p.id);
   if (!UI.way.length) { UI.way = null; return; }
   for (const id of UI.way) C.S.hidden.add(id); waySet();
-  wayExtras(true); if (!wayX) setTimeout(() => { if (UI.scn === s && UI.way && !UI.wayOff) wayExtras(true); }, 2500);   // still loading
+  wayExtras(true); if (!wayX) setTimeout(() => { if (UI.scn === s && UI.way && !UI.wayOff) { wayExtras(true); extras(); C.redraw(); } }, 2500);   // still loading
 }
 // a drawn nerve or vessel that mostly runs over hidden bones goes as well, so no loose ends hang in the air
 function waySet() { const s = UI.scn; C.S.way = new Set([...UI.way, ...(s.hideZones ? C.S.hidden : [])]); C.S.way.min = s.dir === 'top' ? 0 : 0.32; }
 function restBody() { const b = $('#restBtn'); if (!UI.way) return; UI.wayOff = !UI.wayOff; for (const id of UI.way) UI.wayOff ? C.S.hidden.delete(id) : C.S.hidden.add(id); UI.wayOff ? C.S.way = null : waySet(); wayExtras(!UI.wayOff); C.applyLayers(); if (b) b.textContent = UI.wayOff ? 'Hide the rest of the body' : 'Show the rest of the body'; }
+/** Where a case is looked at from: its side (dir) or an exact direction (eye, written for the right side of the body). */
+function eyeDir(s) { return s.eye ? new C.THREE.Vector3(UI.side === 'L' && !/spine|head|whole/.test(s.r) ? -s.eye[0] : s.eye[0], s.eye[1], s.eye[2]) : sideDir(s, UI.side); }
 // frame the injury itself rather than the whole region, a little closer than the region view
 function focusScn(s, dir, zoom = 1) {
   const R = C.REGIONS[s.view || s.r]; const c = s.r !== 'whole' && s.view !== 'whole' && R ? FX.injuryCenter() : null;
@@ -176,7 +189,7 @@ function renderDetail(s) {
   $$('[data-view]').forEach(b => b.onclick = () => applyView(s, VW[+b.dataset.view], b));
   const sb = $('#sideBtn'); if (sb) sb.onclick = () => { const ns = UI.side === 'L' ? 'R' : 'L'; openScenario({...s, side:ns}, {stay:true}); };
   UI.wayOff = false; const rb = $('#restBtn'); if (rb) rb.onclick = restBody;
-  const rf = $('#refocus'); if (rf) rf.onclick = () => focusScn(s, sideDir(s, UI.side), s.zoom || 1);
+  const rf = $('#refocus'); if (rf) rf.onclick = () => focusScn(s, eyeDir(s), s.zoom || 1);
   const jb = $('#jumptx'); if (jb) jb.onclick = () => { const bar = $('#txbar'); if (!bar) return; bar.scrollIntoView({block:'nearest', behavior:'smooth'});
     if (!bar.querySelector('[data-tx][aria-pressed=true]')) bar.querySelector('[data-tx]')?.click();   // show the first treatment straight away
     bar.animate?.([{boxShadow:'0 0 0 3px #ffd27f'}, {boxShadow:'0 0 0 0 transparent'}], {duration:1400}); };
@@ -186,6 +199,23 @@ function renderDetail(s) {
 const TXN = {inject:'Injection', arthroscopy:'Arthroscopy', brace:'Brace', traction:'Traction', harness:'Pavlik harness', tkr:'Knee replacement', factor:'Clotting factor', reduce:'Reduce', plate:'ORIF plate', nail:'IM nail', screws:'Screw fixation', kwire:'K-wires', exfix:'External fixator', cast:'Cast', splint:'Splint', boot:'Walking boot', sling:'Sling', arthro:'Hip replacement', rods:'Spinal fusion', kypho:'Kyphoplasty', fasciotomy:'Fasciotomy', repair:'Surgical repair', rest:'Rest, ice, elevation', drain:'Drain / washout', abx:'Antibiotics', meds:'Medicine', meds2:'Second medicine'};
 const txFit = (k, s) => s?.txn?.[k] || window.MSKTXN?.[s?.id]?.[k];   // the case's own words (txn), then txfit.js
 const txName = (k, s = UI.scn) => txFit(k, s)?.[0] || TXG[k]?.n || TXN[k] || k, txWhy = (k, s = UI.scn) => txFit(k, s)?.[1] || TXG[k]?.why || '';   // a case can name its own treatments (txn)
+/** The steps, care and risks of a treatment for this patient: the case's own, a shared set of txfit.js, or the general ones. */
+function guideOf(k, s = UI.scn) {
+  const g = TXG[k], f = txFit(k, s), M = window.MSKTXG || {}, n = f?.[0] || ''; if (!g) return null; const own = f?.[2] || M[s?.id + ':' + k]; if (own) return {...g, ...own}; if (!f) return g;
+  const set = k === 'rest' ? /exerc|training|strength|stretch|raises|therapy|rehab|program|keep moving|stay active/i.test(n) ? 'ex' : /\bice\b|compression/i.test(n) && !/shaping/i.test(n) ? '' : null
+    : k === 'splint' && /night|resting hand/i.test(n) ? 'night' : k === 'traction' ? {'shoulder-anterior':'pull', 'shoulder-posterior':'pull', 'jumped-facets':'tongs', 'aars-child':'halter'}[s.id] || ''
+    : k === 'reduce' && /tongs|facets/i.test(n) ? 'tongs' : k === 'brace' ? /collar|halo/i.test(n) ? 'collar' : /foot orthosis/i.test(n) ? 'afo' : /counterforce/i.test(n) ? 'strap' : /spine/.test(s.r) || /scoliosis/i.test(n) ? 'trunk' : /arch support|vitamin|head padded/i.test(n) ? null : '' : '';
+  return set === null ? {n, steps:[], recovery:'', care:[], risks:[]} : set ? {...g, ...M[set]} : g;
+}
+window.__txGuide = (id, k) => guideOf(k, SCENARIOS.find(c => c.id === id));   // the lessons read it (institution/drive.js)
+// what kind of treatment it is, for the explanations that are written once for all patients who get it
+const SORTS = ['reduce', 'plate', 'nail', 'screws', 'kwire', 'exfix', 'traction', 'fasciotomy', 'abx', 'arthroscopy'];
+window.__txKind = (id, k) => SORTS.includes(k) && `${id}:${k}` !== 'turf-toe:traction' ? TXG[k].n : '';
+// the drawn picture of a treatment follows its kind, not single words of its name
+const DRAWN = {plate:['fixation', 'plate'], nail:['fixation', 'nail'], screws:['fixation', 'screw'], kwire:['fixation', 'wire'], rods:['fixation', 'fusion'], exfix:['fixation', 'frame'], arthro:['fixation', 'replace'], tkr:['fixation', 'replace'], cast:['splint'], splint:['splint'], sling:['splint'], boot:['splint'], brace:['splint'], harness:['splint'], abx:['abx'], repair:['surgery'], fasciotomy:['surgery'], traction:['reduce']};
+const HOLDS = {replace:'worn or broken surfaces are replaced by metal and plastic', fusion:'the bones are held still until they have grown together', frame:'pins in the bone, joined by a frame outside the skin'};
+const redraw = (l, s) => { for (const x of l) { const k = x.tx && /^(tx_|tests$)/.test(x.anim) ? x.sy?.tx : null, [a, kind] = ['rickets:brace', 'turf-toe:traction'].includes(`${s.id}:${k}`) ? [] : DRAWN[k] || []; if (!a) continue;
+  x.anim = 'tx_' + a; const p = x.p ||= {}; if (kind) { p.kind = kind; if (kind === 'frame') p.what = 'Pins in the bone, joined by a frame outside the skin'; p.title = `${x.t}: ${HOLDS[kind] || 'the pieces are held in place with metal'}`; } else if (a === 'splint') { p.soft = s.k === 'fracture' || s.k === 'dislocation' ? 0 : 1; p.title = undefined; } else if (a !== 'reduce') p.title = x.t; } };
 // treatments named in the management text get a visual too, so every scenario has some
 const TXK = [['reduce', /\breduc(e|tion)\b|relocat/], ['splint', /splint/], ['cast', /\bcast(ing)?\b/], ['boot', /\bboot\b|walker/], ['sling', /\bsling\b/],
   ['plate', /\bplates?\b|orif/], ['nail', /\bnail|intramedullary|telescoping rod/], ['screws', /\bscrews?\b/], ['kwire', /k-wire|pinning/], ['exfix', /external fix|ex-fix/],
@@ -193,7 +223,7 @@ const TXK = [['reduce', /\breduc(e|tion)\b|relocat/], ['splint', /splint/], ['ca
   ['inject', /inject/], ['arthroscopy', /arthroscop/], ['brace', /\bbrac(e|ing)\b|orthos[ie]s|insoles?/], ['traction', /traction/], ['harness', /harness/],
   ['drain', /drain|washout|debride|aspirat|incision and/], ['abx', /antibiotic/], ['factor', /factor (viii|ix|replacement)|clotting factor/], ['rest', /\brest\b|\bice\b|rice|physio\b|physiotherapy|rehab|activity (change|modification)|stretch/]];
 // the text names the treatment only to say that this patient must not or need not have it
-const TXNO = {aod: ['traction'], pttd: ['inject'], 'tp-fracture': ['brace']};
+const TXNO = {aod: ['traction'], pttd: ['inject'], 'tp-fracture': ['brace'], intertroch: ['screws'], scoliosis: ['screws']};
 export function txFor(s) {
   const out = [...(s.tx || [])]; const txt = [].concat(s.mgmt || []).join(' ').toLowerCase(); const bony = (s.fx || []).some(e => e.fr || e.dis || e.wedge);
   for (const [k, re] of TXK) {
@@ -202,6 +232,7 @@ export function txFor(s) {
     if (['plate', 'nail', 'screws', 'kwire', 'exfix', 'reduce'].includes(k) && !bony) continue;
     if (k === 'rods' && !/spine/.test(s.r)) continue;
     if (k === 'screws' && s.scan && out.includes('rods')) continue;   // the fusion already names its screws
+    if (k === 'plate' && /spine/.test(s.r) && out.includes('rods')) continue;   // so does it name its plate
     if (k === 'nail' && /spine|hand|foot|wrist/.test(s.r)) continue;
     if (k === 'kypho' && !(s.fx || []).some(e => e.wedge)) continue;
     out.push(k);
@@ -210,17 +241,25 @@ export function txFor(s) {
   return out.slice(0, 8);
 }
 UI.txFor = txFor;
+// move the camera so that all of what the treatment added is in the picture
+function viewTx(k, s) {
+  const v = FX.txView(k); if (!v || !isFinite(v.c.x)) return; const cam = C.get().camera, t = Math.tan(cam.fov * Math.PI / 360), a = Math.min(1.5, cam.aspect || 1);
+  const d = Math.min(260, Math.max(/hand|foot|wrist/.test(s.r) ? v.near ? 9 : 15 : v.near ? 18 : 26, 1.16 * Math.max(v.h / 2 / t, v.w / 2 / t / a) + v.w / 2)); C.focusAt(v.c, d / (a < 0.8 ? 1.25 / Math.max(a, 0.45) * 0.75 : 1), v.dir || txDir(k, s));
+}
+// over solid skin the thigh would hide a hand seen from the body's side: look from the front and a little from there
+function txDir(k, s) { const d = sideDir(s, UI.side), m = UI.side === 'L' ? 'right' : 'left'; return OUTER.has(k) && ARMR.test(s.r) && d === m ? new C.THREE.Vector3(UI.side === 'L' ? -0.5 : 0.5, 0.06, 1) : d; }
 function renderTx(s) {
   const tx = txFor(s);
   $('#txbar').innerHTML = tx.length ? `<span class="lbl" style="align-self:center;font-size:14px;color:var(--mute)">Treatment:</span>` + tx.map(k => `<button class="btn" data-tx="${k}" aria-pressed="false">${esc(txFit(k, s)?.[0] || TXN[k] || k)}</button>`).join('') : '';
+  FX.setLabels(Object.fromEntries(tx.map(k => [k, txFit(k, s)?.[0] || TXN[k] || k])));
   $$('[data-tx]').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); FX.toggleTx(b.dataset.tx, on); if (FX.state.t < 0.99) setT(1);
-    if (on && !C.S.xray) setPreset(INNER.has(b.dataset.tx) ? 'implant' : OUTER.has(b.dataset.tx) ? 'skinFull' : 'deep');
+    if (on && !C.S.xray) { const own = FX.lookFor(b.dataset.tx); setPreset(own ? own : b.dataset.tx === 'exfix' && !/pelvis/.test(s.r) ? 'frame' : INNER.has(b.dataset.tx) ? 'implant' : OUTER.has(b.dataset.tx) ? 'skinFull' : b.dataset.tx === 'reduce' && /fracture|dislocation/.test(s.k) ? 'bone' : 'deep'); viewTx(b.dataset.tx, s); }
     TG.k = on ? b.dataset.tx : [...FX.state.tx].pop() || null; TG.p = on ? 0 : 1; renderGuide(); renderKey(); stageText(); renderInset(); });
   TG.k = null; renderGuide();
 }
 // ---------- treatment guide card: steps light up as the treatment animation plays ----------
 function renderGuide() {
-  const el = $('#txguide'); const k = TG.k; const g = k && TXG[k];
+  const el = $('#txguide'); const k = TG.k; const g = k && guideOf(k);
   if (!g || !FX.state.tx.has(k)) { el.hidden = true; return; }
   el.hidden = false; const n = g.steps.length; const cur = TG.p >= 1 ? n : Math.min(n - 1, Math.floor(TG.p * n));
   el.classList.toggle('idle', TG.p >= 1);
@@ -228,14 +267,14 @@ function renderGuide() {
   el.innerHTML = `${act.length > 1 ? `<div class="tg-tabs">${act.map(x => `<button data-tg="${x}" aria-pressed="${x === k}">${esc(txName(x))}</button>`).join('')}</div>` : ''}
     <div class="tg-h"><b>${esc(txName(k))}</b><button class="btn" id="tgPlay">${TG.p < 1 ? 'Playing…' : 'Replay steps'}</button></div>
     <p class="why">${esc(txWhy(k))}</p>${(() => { const im = txPic(k, UI.scn); return im ? `<figure class="tg-fig"><img src="${esc(im.src)}" alt="${esc(im.d)}" loading="lazy"><figcaption><b>Real example.</b> ${esc(im.d)} <span class="credit">Image: ${esc(im.a)}, <a href="${esc(im.u)}" target="_blank" rel="noopener">${esc(im.l)}, Wikimedia Commons</a></span></figcaption></figure>` : ''; })()}
-    <ol>${g.steps.map((st, i) => `<li class="${i < cur ? 'done' : i === cur ? 'now' : ''}">${esc(st)}</li>`).join('')}</ol>
-    <details><summary>Recovery</summary><p>${esc(g.recovery)}</p></details>
-    <details><summary>Bedside care</summary><ul>${g.care.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>
-    <details><summary>Complications to watch for</summary><ul>${g.risks.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>`;
+    ${n ? `<ol>${g.steps.map((st, i) => `<li class="${i < cur ? 'done' : i === cur ? 'now' : ''}">${esc(st)}</li>`).join('')}</ol>` : ''}
+    ${g.recovery ? `<details><summary>Recovery</summary><p>${esc(g.recovery)}</p></details>` : ''}
+    ${g.care.length ? `<details><summary>Bedside care</summary><ul>${g.care.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>` : ''}
+    ${g.risks.length ? `<details><summary>Complications to watch for</summary><ul>${g.risks.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>` : ''}`;
   el.querySelectorAll('[data-tg]').forEach(b => b.onclick = () => { TG.k = b.dataset.tg; TG.p = 1; renderGuide(); });
   $('#tgPlay').onclick = () => { if (TG.p < 1) return; TG.p = 0; FX.replayTx(k); renderGuide(); };
 }
-C.on('txanim', e => { if (e.k !== TG.k) return; const was = TG.p; TG.p = e.p; const n = (TXG[e.k]?.steps.length) || 1;
+C.on('txanim', e => { if (e.k !== TG.k) return; const was = TG.p; TG.p = e.p; const n = guideOf(e.k)?.steps.length || 1;
   if (Math.floor(was * n) !== Math.floor(e.p * n) || e.p >= 1) { renderGuide(); renderInset(); } });
 // ---------- colour key: what each colour on screen means ----------
 let keySig = '';
@@ -393,7 +432,7 @@ function renderLayers() {
    <div class="sec">Show joint ligaments</div><div class="grid2"><button class="btn" data-lg="knee">Knee</button><button class="btn" data-lg="ankle">Ankle</button><button class="btn" data-lg="shoulder">Shoulder</button><button class="btn" data-lg="elbow">Elbow</button><button class="btn" data-lg="hand">Wrist and thumb</button></div>
    <div class="sec">Find a structure</div><input id="fq" type="search" placeholder="e.g. supraspinatus, talus, L4" style="width:100%;font-size:16px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);min-height:44px"><ul class="res" id="fres" style="margin-top:8px"></ul>
    <p class="note">Tap any structure in the viewer to name it. ${C.S.parts.length} real parts: ${C.S.parts.filter(p => p.c === 'bone').length} bones, ${C.S.parts.filter(p => p.c === 'muscle').length} muscles and muscle parts, plus discs, cartilage, tendons and fascia.</p>`;
-  $$('#pA input[type=checkbox]').forEach(cb => cb.onchange = () => { C.S.layer[cb.id.slice(3)].on = cb.checked; C.applyLayers(); });
+  $$('#pA input[type=checkbox]').forEach(cb => cb.onchange = () => { if (cb.id === 'ly-bursa') C.S.quiet = false; C.S.layer[cb.id.slice(3)].on = cb.checked; C.applyLayers(); });
   $$('[data-op]').forEach(r => r.oninput = () => { C.S.layer[r.dataset.op].op = r.value / 100; if (r.value > 0) { C.S.layer[r.dataset.op].on = true; $('#ly-' + r.dataset.op).checked = true; } C.applyLayers(); });
   $$('[data-pre]').forEach(b => b.onclick = () => setPreset(b.dataset.pre));
   $('#showAll').onclick = () => C.showAll();
@@ -433,7 +472,7 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=663').then(() => import('./drag.js?v=663')).then(() => import('./resize.js?v=663')).then(() => import('./exam.js?v=663')).then(() => import('./quiz.js?v=663')).then(() => import('./bodymap.js?v=663')).then(() => import('./regions.js?v=663'));
+import('./explore.js?v=671').then(() => import('./drag.js?v=671')).then(() => import('./resize.js?v=671')).then(() => import('./exam.js?v=671')).then(() => import('./quiz.js?v=671')).then(() => import('./bodymap.js?v=671')).then(() => import('./regions.js?v=671'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {
@@ -445,10 +484,10 @@ import('./explore.js?v=663').then(() => import('./drag.js?v=663')).then(() => im
     // labels on the injured parts of the model while Step by step plays (drawn by ../walkact.js)
     window.__WALKACT = {labels:kind => {
       const ST = FX.state, out = [], seen = new Set(), tx = ST.tx.size > 0, heal = kind === 'after';
-      const add = (name, say, col, at) => { const k = name + '|' + say; if (seen.has(k) || out.length >= 6 || !at) return; seen.add(k); out.push({name, say, col, at}); };
+      const add = (name, say, col, at) => { const k = name + '|' + say; if (seen.has(k) || out.length >= 6 || !at) return; seen.add(k); out.push({name, say, col, at:() => FX.posed(at())}); };
       const T3 = window.__X3D.THREE, nm = p => { const n = p.name || ''; return n.charAt(0).toUpperCase() + n.slice(1); }, mid = p => { const c = p.box.getCenter(new T3.Vector3()); return () => c; };
       for (const e of ST.effects) {
-        if (e.kind === 'rigid' && e.e.fr) add(nm(e.p), heal ? 'The break has healed' : tx ? 'Broken bone, held in line by the treatment' : 'Broken: the pieces shift out of line', '#ff5a4a', () => FX.injuryCenter() || mid(e.p)());
+        if (e.kind === 'rigid' && e.e.fr) add(nm(e.p), heal ? () => stage < 0 ? 'The break has healed' : HEAL[stage][0] + ': ' + HEAL[stage][2] : tx ? 'Broken bone, held in line by the treatment' : 'Broken: the pieces shift out of line', '#ff5a4a', () => FX.injuryCenter() || mid(e.p)());
         else if (e.kind === 'rigid') add(nm(e.p), ST.scn?.k === 'dislocation' ? (heal ? 'Back in the joint' : tx ? 'Put back in the joint' : 'Out of joint (dislocated)') : ST.scn?.k === 'joint' ? 'Out of line because the joint surface is worn or damaged' : ST.scn?.k === 'nerve' ? 'Held in this position by the weak or numb muscles' : (heal ? 'Back in its normal position' : 'Shifted out of its normal position'), '#ffb04a', () => FX.injuryCenter() || mid(e.p)());
         else if (e.kind === 'wedge') add(nm(e.p), e.burst ? 'Burst fracture: the bone is crushed and spreads out' : 'Crushed at the front into a wedge shape', '#ff5a4a', mid(e.p));
       }
@@ -468,6 +507,17 @@ import('./explore.js?v=663').then(() => import('./drag.js?v=663')).then(() => im
     own('osteoporosis', {s:['bone-remodel']}); own('avn-hip', {s:['avn-head']}); own('ra-hand', {s:['ra-joint']}); own('ra-c1c2', {s:['ra-joint'], r:[[0, 3]], tx:0}); own('salter-harris', {s:['growth-plate']}); own('osteomyelitis', {s:['osteomyel']}); own('diabetic-foot', {s:['osteomyel'], r:[[1, 3]], tx:0});
     own('osteosarcoma', {s:['bone-tumor'], r:[[0, 1]], tx:0}); own('pathological-fracture spinal-mets myeloma', {s:['bone-tumor'], r:[[2, 3]], tx:0}); own('hip-oa knee-oa cmc-oa gh-oa hallux-rigidus', {s:['oa-joint']}); own('septic-knee pji-knee fight-bite', {s:['septic-joint']});
     own('achilles-tendinopathy patellar-tendinopathy lateral-epicondylitis medial-epicondylitis pttd', {s:['tendon-heal'], r:[[0, 1]], tx:0}); own('achilles quad-tendon patellar-tendon biceps-long-head distal-biceps triceps-rupture rotator-cuff-tear', {s:['tendon-heal'], r:[[0, 2]], tx:0});
+    // healing: the break lies in line, held by its implant when it has one, and grows together slowly. The label on the bone says where it stands.
+    const HEAL = [['Day 1', 0, 'blood fills the gap and clots'], ['Week 2', 0.33, 'soft callus of cartilage bridges the gap'], ['Week 6', 0.62, 'hard callus of new bone, now seen on an X-ray'], ['Month 3', 0.82, 'the bridge is solid and carries weight'], ['Month 6', 1, 'the bone takes back its old shape']];
+    let healing = 0, stage = -1;
+    const stopHeal = () => { healing++; stage = -1; FX.setHeal(null); };
+    const heal = (s, last) => {
+      const me = ++healing, main = txFor(s).find(k => ['plate', 'nail', 'screws', 'kwire', 'arthro', 'rods'].includes(k)); txOn(main || null); FX.finishTx(); FX.setHeal(last ? 1 : 0); stage = last ? 4 : 0;
+      if (last) { setPreset('skinFull'); C.focus(s.view || s.r, UI.side, eyeDir(s), 1.35); return; }
+      setPreset(main ? 'implant' : 'bone'); const at = FX.injuryCenter(); if (at) C.focusAt(at, Math.max(17, (C.REGIONS[s.view || s.r]?.d || 50) * 0.42), main && FX.txView(main)?.dir || eyeDir(s));
+      let t0; const D = 3400, step = () => { t0 ??= performance.now(); if (me !== healing || UI.scn !== s) return; const x = Math.min(4, (performance.now() - t0) / D), i = Math.min(3, Math.floor(x)), f = Math.min(1, (x - i) / 0.7), e = f * f * (3 - 2 * f); stage = x >= 4 ? 4 : e > 0.5 ? i + 1 : i; FX.setHeal(HEAL[i][1] + (HEAL[i + 1][1] - HEAL[i][1]) * e); if (x < 4) requestAnimationFrame(step); };
+      setTimeout(() => requestAnimationFrame(step), 1200);
+    };
     window.WalkGen.setup({sim:'musculoskeletal', host:'#pD > h2', current:() => UI.scn?.id, get:id => byIdS(id), pics:s => (OIPIC[s.id] || []).map(x => ({src:x.src, what:x.what, cap:x.d, credit:[x.a, x.j, x.l].filter(Boolean).join(', '), page:x.u, w:x.w, h:x.h})),
       norm:s => { const pt = MSKPT[s.id], [seen, care] = pt ? cut(pt[3]) : ['', ''], comp = [].concat(s.comp || []);
         return {title:s.t, story:pt ? `${pt[0]}. ${pt[1]} ${pt[2]}` : s.sum, mech:[s.mech, s.how || s.sum].filter(Boolean).join(' '),
@@ -476,16 +526,16 @@ import('./explore.js?v=663').then(() => import('./drag.js?v=663')).then(() => im
           mechKind:s.sc || BSC[s.id] ? null : s.k === 'fracture' ? 'fracture' : s.k === 'dislocation' ? 'dislocate' : /ligament|tendon|muscle|tear|sprain/.test(s.k) ? 'tear' : null,
           where:({knee:['knee'], tlspine:['spine'], leg:['leg'], hand:['forearm'], hip:['hip'], cspine:['neck'], shoulder:['shoulder'], elbow:['elbow'], thigh:['thigh'], foot:['leg'], wrist:['forearm'], ankle:['leg'], pelvis:['pelvis'], chest:['lungs'], head:['brain'], forearm:['forearm'], arm:['arm']})[s.r],
           stages:s.k === 'fracture' ? ['Day 1', 'Week 2', 'Week 6', 'Month 3', 'Month 6'] : ['Day 1', 'Week 1', 'Week 3', 'Week 6', 'Month 3']}; },
-      tune:(steps, c, raw) => { window.MSK7?.tune(steps, c, raw); window.SpineScan?.tune(steps, raw); },
+      tune:(steps, c, raw) => { redraw(steps, raw); window.MSK7?.tune(steps, c, raw); window.SpineScan?.tune(steps, raw); const l = steps[steps.length - 1]; if (l?.sy?.k === 'after') l.sy.last = 1; },   // last: the healed limb from the outside
       sync:(sy, s) => {
-        if (UI.scn?.id !== s.id) return; const V = allViews(s);
+        if (UI.scn?.id !== s.id) return; const V = allViews(s); if (sy.k !== 'after') stopHeal();
         if (sy.k === 'wide') { txOn(null); xray(false); stopPlay(); applyView(s, V[0]); setT(0); }
         else if (sy.k === 'cause') { txOn(null); xray(false); applyView(s, V[0]); setT(0); play(); }
         else if (sy.k === 'organ') { txOn(null); applyView(s, V[1] || V[0]); }
         else if (sy.k === 'find') { txOn(null); applyView(s, V[(sy.i || 0) + 2] || V[0]); }
         else if (sy.k === 'test') { txOn(null); applyView(s, V.find(v => v.xray || v.layers === 'xray') || V[0]); xray(true); }
         else if (sy.k === 'tx') { xray(false); if (sy.tx) txOn(sy.tx); }
-        else if (sy.k === 'after') { xray(false); setT(1); applyView(s, V[0]); }
+        else if (sy.k === 'after') { xray(false); setT(1); applyView(s, V[0]); if (FX.canHeal()) heal(s, sy.last); }
       }});
   };
   setup();

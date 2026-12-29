@@ -6,7 +6,8 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE, {kick: () => { S.dirty = true; }}); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=663';
+import {OrbitControls} from './OrbitControls.js?v=671';
+import {WIN, setWindow as winSet, openWindow, inWindow} from './opening.js?v=671';
 export {THREE};
 
 export const LAYERS = [
@@ -24,25 +25,50 @@ export const LAYERS = [
   {id:'fx', name:'Injury markers and hardware', on:true, op:1},
 ];
 export const S = {parts:[], byId:{}, meshes:[], layer:{}, hidden:new Set(), iso:null, xray:false, picked:null,
-  clip:{on:false, axis:'x', pos:0}, listeners:{}, dirty:true};
+  clip:{on:false, axis:'x', pos:0}, listeners:{}, dirty:true, pre:[]};
 for (const l of LAYERS) S.layer[l.id] = {on:l.on, op:l.op};
 
 export const on = (ev, fn) => (S.listeners[ev] ||= []).push(fn);
 export const emit = (ev, d) => (S.listeners[ev] || []).forEach(f => f(d));
 export const redraw = () => { S.dirty = true; };
 
-const COL = {bone:0xe6dcc4, muscle:0x9e372e, connective:0xe4ddcf, cartilage:0xbfd6dc, skin:0xd9a68c, organ:0xf2efe8, lig:0xeae4d4};
+const COL = {bone:0xe6dcc4, muscle:0x9e372e, connective:0xe4ddcf, cartilage:0xd9e3e2, skin:0xd9a68c, organ:0xf2efe8, lig:0xeae4d4};
 
 let renderer, scene, camera, controls, clipPlane, xrayBone, xraySoft, xrayHw, fxGroup, light;
 export const get = () => ({renderer, scene, camera, controls, fxGroup});
 
-function boneMat() {
+/* Bone. aCap marks the faces of a break: 1 hard outer bone, 2 the spongy bone and marrow inside, -1 the line of the break on the surface (uCrack: how dark). uCut opens a long bone lengthwise toward the eye
+   between two places (x, y as parts of its length; w = on); aCut holds the middle of the bone at each point and its place along the bone. */
+export const BONECAP = `
+vec3 capCol(vec3 p, float k) {
+  float px = length(fwidth(p)), f = sin(p.x * 2.1 + 1.3 * sin(p.y * 1.7)) * sin(p.y * 1.9 + 1.1 * sin(p.z * 2.3));      // f: patches of redder and yellower marrow
+  p += 0.13 * vec3(sin(p.y * 3.1 + 1.7 * sin(p.z * 2.3)), sin(p.z * 2.9 + 1.3 * sin(p.x * 3.7)), sin(p.x * 3.3 + 1.9 * sin(p.y * 2.1)));
+  vec3 a = p * 22.0, b = p.yzx * 35.0 + 2.1;                    // two nets of thin bone struts, a coarse and a fine one, with marrow in the gaps
+  float s = max(1.0 - smoothstep(0.2, 0.6, abs(dot(sin(a), cos(a.yzx)))), 0.7 - 0.7 * smoothstep(0.12, 0.5, abs(dot(sin(b), cos(b.yzx)))));
+  vec3 c = p.zxy * 14.0 + 0.7; float far = 0.34 + 0.26 * (1.0 - smoothstep(0.2, 0.8, abs(dot(sin(c), cos(c.yzx)))));
+  s = mix(mix(0.45, far, 1.0 - smoothstep(0.10, 0.22, px)), s, 1.0 - smoothstep(0.03, 0.10, px));          // a pixel wider than the struts would flicker: seen from farther away a coarser net takes over
+  vec3 soft = mix(mix(vec3(0.34, 0.045, 0.03), vec3(0.50, 0.21, 0.09), 0.4 + 0.35 * f), vec3(0.80, 0.60, 0.42), 0.8 * s);
+  return mix(vec3(0.86, 0.77, 0.60) * (0.97 + 0.03 * f), soft, k);
+}
+`;
+export function boneMat() {
   const m = new THREE.MeshStandardMaterial({color:COL.bone, roughness:0.62, metalness:0, side:THREE.DoubleSide});
+  m.userData.cut = {value:new THREE.Vector4(0, 1, 0, 0)}; m.userData.cutAx = {value:new THREE.Vector3(0, -1, 0)}; m.userData.cutK = {value:0}; m.userData.crack = {value:1}; m.userData.pl = {value:new THREE.Vector4(0, 0, 1, 1e4)}; m.userData.sw = {value:new THREE.Vector4(0, 1, 0, 1e4)};
   m.onBeforeCompile = sh => {
-    sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>',
-      '#include <color_fragment>\n if(!gl_FrontFacing) diffuseColor.rgb = vec3(0.58,0.24,0.19);');
+    sh.uniforms.uCut = m.userData.cut; sh.uniforms.uCutAx = m.userData.cutAx; sh.uniforms.uCutK = m.userData.cutK; sh.uniforms.uCrack = m.userData.crack; sh.uniforms.uPl = m.userData.pl; sh.uniforms.uSw = m.userData.sw;
+    sh.vertexShader = 'attribute float aCap; attribute vec4 aCut; varying float vCap; varying vec4 vCut; varying vec3 vBP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vCap = aCap; vCut = aCut; vBP = position;');
+    sh.fragmentShader = 'varying float vCap; varying vec4 vCut; varying vec3 vBP; uniform vec4 uCut; uniform vec3 uCutAx; uniform float uCutK; uniform float uCrack; uniform vec4 uPl; uniform vec4 uSw;\n' + BONECAP + sh.fragmentShader.replace('#include <color_fragment>',
+      `#include <color_fragment>
+       if (dot(vBP, uPl.xyz) > uPl.w && dot(vBP, uSw.xyz) < uSw.w) discard;   // cut flat (bonecut.js, cutFlat)
+       if (uCut.w > 0.5) {
+         vec3 e = cameraPosition - vCut.xyz; e = normalize(e - uCutAx * dot(e, uCutAx));
+         float off = 4.5 * (1.0 - uCutK * smoothstep(uCut.x - uCut.z, uCut.x, vCut.w) * (1.0 - smoothstep(uCut.y, uCut.y + uCut.z, vCut.w)));
+         if (dot(vBP - vCut.xyz, e) > off) discard;
+       }
+       if (vCap > 0.5) diffuseColor.rgb = capCol(vBP, smoothstep(1.35, 1.65, vCap));
+       else { if (!gl_FrontFacing) diffuseColor.rgb = vec3(0.58,0.24,0.19); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.21,0.025,0.02), 0.9 * uCrack * smoothstep(0.25, 0.9, -vCap)); }`);
   };
-  m.customProgramCacheKey = () => 'bone';
+  m.customProgramCacheKey = () => 'bone2';
   return m;
 }
 export const RIM = {value:0.55};
@@ -85,21 +111,70 @@ function muscleMat(axis, hue) {
        diffuseColor.rgb *= 1.0 - uRim * smoothstep(0.55, 0.98, rimK);`);
     sh.fragmentShader = 'uniform float uRim; uniform vec3 uTenCol;\n' + sh.fragmentShader;
     sh.uniforms.uRim = RIM; sh.uniforms.uTenCol = TENCOL;
+    openWindow(sh);
   };
   m.customProgramCacheKey = () => 'muscle';
   return m;
 }
-function plainMat(c, rough = 0.4) {
-  return new THREE.MeshStandardMaterial({color:c, roughness:rough, metalness:0, side:THREE.DoubleSide});
+function plainMat(c, rough = 0.4, soft = false) {
+  const m = new THREE.MeshStandardMaterial({color:c, roughness:rough, metalness:0, side:THREE.DoubleSide});
+  if (soft) { m.onBeforeCompile = sh => openWindow(sh, true, 'true', true); m.customProgramCacheKey = () => 'soft'; }   // fascia and tendon sheets: cut open together with the muscles
+  return m;
+}
+// smooth noise for skin and eyes
+const NOISE = `float nH(vec3 p){ p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+  float nS(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(nH(i), nH(i + vec3(1,0,0)), f.x), mix(nH(i + vec3(0,1,0)), nH(i + vec3(1,1,0)), f.x), f.y), mix(mix(nH(i + vec3(0,0,1)), nH(i + vec3(1,0,1)), f.x), mix(nH(i + vec3(0,1,1)), nH(i + vec3(1,1,1)), f.x), f.y), f.z); }\n`;
+export const WAIST = {value:98.6};   // how high the shorts reach
+/** Skin: slightly uneven color, brows, lips and closely cut hair, and neutral shorts, as patients of every sex use this body. aCloth: 1 on the trunk and legs, 0 on the arms beside them. */
+function skinMat() {
+  const m = plainMat(COL.skin, 0.55);
+  m.onBeforeCompile = sh => {
+    openWindow(sh, false, 'uWinArm > 0.5 || vCl > 0.5');   // cut open together with the muscles: the fat under it is yellow
+    // around the opening the skin counts as a little nearer than it is, so that no muscle, nerve or vessel just under it shows through
+    sh.vertexShader = 'uniform vec4 uWinS;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+      if (uWinS.w > 0.5) { float D = length(mvPosition.xyz); vec4 q = projectionMatrix * vec4(mvPosition.xyz * (1.0 - 1.4 * smoothstep(0.0, 0.35, dot(normalize(normalMatrix * normal), -mvPosition.xyz / D)) / max(D, 4.0)), 1.0); gl_Position.z = q.z / q.w * gl_Position.w; }`);
+    sh.vertexShader = 'attribute float aCloth; attribute float ao; attribute vec3 aAt; varying float vCl; varying float vAo; varying vec3 vSP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vCl = aCloth; vSP = aAt; vAo = ao; transformed += normal * 0.32 * aCloth * smoothstep(61.0, 62.5, aAt.y) * (1.0 - smoothstep(uWaist - 1.1, uWaist + 0.4, aAt.y));'); sh.uniforms.uWaist = WAIST; sh.vertexShader = 'uniform float uWaist;\n' + sh.vertexShader;
+    sh.fragmentShader = 'uniform float uWaist; uniform float uWinArm; varying float vCl; varying float vAo; varying vec3 vSP;\n' + NOISE + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      float shorts = step(0.5, vCl) * step(61.6, vSP.y) * step(vSP.y, uWaist), hair = 0.0, rgh = 0.0;
+      if (shorts > 0.5) { float th = 0.9 + 0.1 * sin(vSP.y * 41.0) * sin((vSP.x + vSP.z) * 41.0), fold = 0.9 + 0.1 * sin(vSP.x * 1.3 + 2.0 * sin(vSP.y * 0.35) + vSP.z * 0.8) * sin(vSP.y * 0.9 + vSP.x * 0.3), hem = max(step(uWaist - 2.6, vSP.y), step(vSP.y, 62.9)); diffuseColor.rgb = mix(vec3(0.030, 0.038, 0.054), vec3(0.055, 0.064, 0.082), hem) * th * fold; }
+      else {
+        float pxs = length(fwidth(vSP)), fine = 1.0 - smoothstep(0.06, 0.2, pxs), n1 = nS(vSP * 0.35), n2 = nS(vSP * 1.7 + 9.0), n3 = nS(vSP * 11.0);
+        diffuseColor.rgb *= mix(vec3(1.03, 0.97, 0.95), vec3(0.98, 1.02, 1.03), n1) * (0.965 + 0.07 * n2) * (1.0 + fine * (n3 - 0.5) * 0.10); rgh = 0.12 * (n2 - 0.5);
+        float ax = abs(vSP.x);
+        if (vSP.y > 143.0) {
+          float up = step(147.24, vSP.y), dl = vSP.y - 147.24, lip = (1.0 - smoothstep(0.82, 1.0, length(vec2(ax / 2.45, dl / mix(0.98, 0.62 - 0.12 * exp(-ax * ax * 9.0), up))))) * step(15.5, vSP.z); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.52, 0.20, 0.17), vec3(0.42, 0.15, 0.13), up), 0.5 * lip);
+          float br = (1.0 - smoothstep(0.55, 1.0, abs(vSP.y - 154.55 - 0.28 * sin((ax - 1.2) * 0.85)) / 0.42)) * smoothstep(1.1, 1.7, ax) * (1.0 - smoothstep(4.0, 5.0, ax)) * step(13.0, vSP.z);
+          float ph = atan(ax, vSP.z - 8.0), line = mix(159.3, 149.6, smoothstep(0.55, 1.35, ph)); line = mix(line, 151.4, smoothstep(1.35, 1.75, ph)); line = mix(line, 145.6, smoothstep(1.85, 2.45, ph)) + 0.5 * (n2 - 0.5); hair = smoothstep(line - 0.5, line + 0.6, vSP.y) * (1.0 - max(smoothstep(0.0, 0.25, ax - 5.9 - (vSP.y - 148.5) * 0.28) * smoothstep(7.2, 7.7, vSP.z) * (1.0 - smoothstep(11.0, 11.5, vSP.z)), 1.0 - smoothstep(0.85, 1.1, length(vec2((vSP.z - 9.4) / 1.6, (vSP.y - 150.9) / 2.7)))));   // the hairline: forehead, temple, above the ear, nape; the ear itself is bare
+          float st = 0.55 + 0.45 * nS(vec3(vSP.x * 9.0, vSP.y * 2.2, vSP.z * 5.0)), cover = max(hair * 0.93, br * 0.75 * st); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.036, 0.022, 0.015) * (0.6 + 0.8 * st), cover); }
+      }
+      diffuseColor.rgb *= mix(vec3(0.42, 0.24, 0.20), vec3(1.0), smoothstep(0.0, 0.9, vAo));`)   // ao: creases are darker and warmer
+      .replace('#include <roughnessmap_fragment>', 'if (uWinS.w > 0.5) diffuseColor.rgb = winSkin(diffuseColor.rgb, winW);\n#include <roughnessmap_fragment>\n roughnessFactor = shorts > 0.5 ? 0.95 : mix(clamp(roughnessFactor + rgh, 0.0, 1.0), 0.85, hair);');
+  };
+  m.customProgramCacheKey = () => 'skin'; return m;
+}
+/** Wet eyes with an iris and a pupil. The direction from the middle of each eye is kept per point. */
+function eyeMat(geo) {
+  const a = geo.attributes.position.array, d = new Float32Array(a.length), box = [new THREE.Box3(), new THREE.Box3()], v = new THREE.Vector3(); for (let i = 0; i < a.length; i += 3) box[a[i] < 0 ? 0 : 1].expandByPoint(v.fromArray(a, i));
+  const c = box.map(b => b.getCenter(new THREE.Vector3())); for (let i = 0; i < a.length; i += 3) v.fromArray(a, i).sub(c[a[i] < 0 ? 0 : 1]).normalize().toArray(d, i); geo.setAttribute('aEye', new THREE.BufferAttribute(d, 3));
+  const m = plainMat(0xf2efe8, 0.12);
+  m.onBeforeCompile = sh => {
+    sh.vertexShader = 'attribute vec3 aEye; varying vec3 vEye; varying vec3 vEN;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vEye = aEye; vEN = normalMatrix * aEye;');
+    sh.fragmentShader = 'varying vec3 vEye; varying vec3 vEN;\n' + NOISE + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      vec3 ee = normalize(vEye), eg = normalize(vec3(ee.x, ee.y - 0.085 * ee.z, ee.z + 0.085 * ee.y)); float an = acos(clamp(eg.z, -1.0, 1.0)), w = atan(eg.y, eg.x), ir = 1.0 - smoothstep(0.455, 0.485, an), pu = 1.0 - smoothstep(0.155, 0.175, an);
+      diffuseColor.rgb = mix(vec3(0.80, 0.76, 0.71), vec3(0.72, 0.42, 0.36), 0.35 * smoothstep(0.5, 1.1, an) * nS(ee * 14.0));
+      vec3 iris = mix(vec3(0.10, 0.045, 0.02), vec3(0.24, 0.12, 0.05), 0.5 * nS(vec3(w * 14.0, an * 3.0, 1.0)) + 0.5 * smoothstep(0.42, 0.2, an)) * (1.0 - 0.75 * smoothstep(0.38, 0.47, an)); diffuseColor.rgb = mix(diffuseColor.rgb, iris, ir); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.004), pu); diffuseColor.rgb *= 1.0 - 0.75 * smoothstep(0.08, 0.40, ee.y);`)   // the upper lid shades the eye
+      .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal = normalize(vEN);');
+  };
+  m.customProgramCacheKey = () => 'eye'; return m;
 }
 function xrayMat(strength, tint) {
   return new THREE.ShaderMaterial({
     uniforms:{uS:{value:strength}, uC:{value:new THREE.Color(tint)}},
-    vertexShader:`#include <common>\n#include <clipping_planes_pars_vertex>\nvarying vec3 vN; varying vec3 vV;
-      void main(){ vec4 mvPosition = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mvPosition.xyz);
+    vertexShader:`#include <common>\n#include <clipping_planes_pars_vertex>\nattribute float aCap; varying float vCap; varying vec3 vN; varying vec3 vV;
+      void main(){ vCap = aCap; vec4 mvPosition = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mvPosition.xyz);
       gl_Position = projectionMatrix*mvPosition;\n#include <clipping_planes_vertex>\n}`,
-    fragmentShader:`#include <common>\n#include <clipping_planes_pars_fragment>\nuniform float uS; uniform vec3 uC; varying vec3 vN; varying vec3 vV;
-      void main(){\n#include <clipping_planes_fragment>\n float f = 1.0-abs(dot(normalize(vN),normalize(vV)));
+    fragmentShader:`#include <common>\n#include <clipping_planes_pars_fragment>\nuniform float uS; uniform vec3 uC; varying float vCap; varying vec3 vN; varying vec3 vV;
+      void main(){ if (vCap > 0.5) discard;\n#include <clipping_planes_fragment>\n float f = 1.0-abs(dot(normalize(vN),normalize(vV)));
       float i = uS*(0.16+0.84*pow(f,1.6)); gl_FragColor = vec4(uC*i,1.0); }`,
     transparent:true, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending, side:THREE.DoubleSide, clipping:true});
 }
@@ -118,11 +193,19 @@ export function principal(pos) {
   return {c, axis:v, lo, hi, len:hi - lo};
 }
 
+/** The skin as a finer surface of the same body (made from senses/m/fig.mpk: hands and feet closed, laid on this body; tools/README.md). One part, laid out as in the other packs, with the baked shade of the creases (ao). */
+const SKIN = {v:63302, t:126480, lo:[-32.7352, -1.3101, -4.4842], hi:[32.6352, 164.4256, 23.8015]};
+async function fineSkin() {
+  const m = SKIN, buf = await (await import('./meshpack.js?v=671')).unpackMesh('skin.mpk?v=1'), q = new Uint16Array(buf, 0, m.v * 3), pos = new Float32Array(m.v * 3), ao = Float32Array.from(new Uint8Array(buf, m.v * 6 + m.t * 6, m.v), v => v / 255);
+  for (let i = 0; i < pos.length; i++) { const h = i % 3; pos[i] = m.lo[h] + q[i] * (m.hi[h] - m.lo[h]) / 65535; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('ao', new THREE.BufferAttribute(ao, 1)); g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf.slice(m.v * 6, m.v * 6 + m.t * 6)), 1)); g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere(); return g;
+}
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=663')).json();
+  const fine = fineSkin().catch(e => { console.warn('fine skin', e); return null; });
+  const meta = await (await fetch('meta.json?v=671')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=663')).unpackMesh('body.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=671')).unpackMesh('body.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('body.bin?v=24'); if (!res.ok) res = null; } catch (e) { res = null; }
@@ -160,9 +243,10 @@ export async function load(onProgress) {
     part.base = ln.replace(/\b(right|left)\b ?/g, '').replace(/\s+/g, ' ').trim();
     S.parts.push(part); S.byId[p.id] = part;
   }
+  const sk = S.parts.find(p => p.c === 'skin'), fg = sk && await fine; if (fg) { sk.geo.dispose(); sk.geo = fg; sk.box = fg.boundingBox.clone(); sk.center = sk.box.getCenter(new THREE.Vector3()); S.fine = true; }   // the coarse skin of the pack stays when the fine one does not load
   // tendon portions of each muscle (precomputed per vertex: thin parts near the muscle ends)
   try {
-    const {default:b64, FLAT} = await import('./tendon.js?v=663');
+    const {default:b64, FLAT} = await import('./tendon.js?v=671');
     const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
     const w = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
     let o = 0;
@@ -175,7 +259,7 @@ export async function load(onProgress) {
 
 export function build(canvas) {
   renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); import('./perf.js?v=663').then(m => m.tune(renderer, () => { S.dirty = true; })).catch(() => {});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); import('./perf.js?v=671').then(m => m.tune(renderer, () => { S.dirty = true; })).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.localClippingEnabled = true;
@@ -183,7 +267,7 @@ export function build(canvas) {
   scene.background = new THREE.Color(0x0e1217);
   camera = new THREE.PerspectiveCamera(32, 1, 1, 2000);
   controls = new OrbitControls(camera, canvas);
-  window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:redraw};   // hook for the shared extra anatomy and realism module (anat3d.js)
+  window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:redraw, cut:h => cutAway(h)};   // hook for the shared extra anatomy and realism module (anat3d.js)
   controls.enableDamping = true; controls.dampingFactor = 0.12; controls.minDistance = 2.5; controls.maxDistance = 600;
   controls.zoomToCursor = true; controls.screenSpacePanning = true; controls.enablePan = true; controls.panSpeed = 1.1;   // zoom toward the pointer; right-drag or two fingers to move
   controls.addEventListener('change', redraw);
@@ -202,10 +286,11 @@ export function build(canvas) {
     else if (p.c === 'muscle') {
       const pc = principal(p.geo.attributes.position.array);
       mat = muscleMat(pc.axis, ((p.id.charCodeAt(5) * 37 + p.id.length * 13) % 21 - 10) / 600);
-    } else if (p.c === 'skin') mat = plainMat(COL.skin, 0.55);
+    } else if (p.c === 'skin') mat = skinMat();
     else if (p.c === 'cartilage') mat = plainMat(COL.cartilage, 0.28);
+    else if (p.base === 'eyeball') mat = eyeMat(p.geo);
     else if (p.c === 'organ') mat = plainMat(COL.organ, 0.2);
-    else mat = plainMat(COL.connective, 0.32);
+    else mat = plainMat(COL.connective, 0.32, true);
     mat.userData.base = mat.color.clone();
     const m = new THREE.Mesh(p.geo, mat);
     m.userData.part = p; p.mesh = m; p.mat = mat;
@@ -222,7 +307,7 @@ export function build(canvas) {
     requestAnimationFrame(tick);
     if (tween) stepTween();
     controls.update();
-    if (S.dirty) { S.dirty = false; renderer.render(scene, camera); }
+    if (S.dirty) { S.dirty = false; for (const f of S.pre) f(camera); renderer.render(scene, camera); }
   };
   tick();
 }
@@ -248,7 +333,7 @@ export function applyLayers() {
       SHOW.value.set(Lm.on ? 1 : 0, Lt.on ? 1 : 0);
       L = Lm.on ? Lm : {on:Lt.on && !!p.ten, op:Lt.op}; }
     let vis = L.on && !S.hidden.has(p.id) && (!S.iso || S.iso.has(p.id));
-    if (p.forceHide) vis = false;
+    if (S.cover && p.base === 'eyeball') vis = true; else if (p.forceHide || S.cover && p.c !== 'skin' && !S.bare?.has(p)) vis = false;   // under whole skin only the eyes are seen, and what comes out of a wound (bare)
     m.visible = vis;
     if (S.xray) {
       m.material = p.c === 'bone' ? xrayBone : (p.c === 'skin' ? xraySoft : xraySoft);
@@ -260,16 +345,24 @@ export function applyLayers() {
       setMatOpacity(p.mat, op);
     }
   }
+  const sk = S.meshes.find(m => m.userData.part.c === 'skin'), see = !!sk && sk.visible && !S.xray && sk.material.transparent;   // see-through skin: only its nearest side is drawn, not the far side and the other leg behind it
+  if (see && !S.nearSkin) { const m = skinMat(); m.colorWrite = false; m.transparent = true; S.nearSkin = new THREE.Mesh(sk.geometry, m); S.nearSkin.renderOrder = 9.9; S.nearSkin.name = 'nearest skin'; S.nearSkin.raycast = () => {}; scene.add(S.nearSkin); }
+  if (S.nearSkin) S.nearSkin.visible = see;
   fxGroup.traverse(o => {
     if (!o.isMesh) return;
+    if (S.cover && /^(lig|nerve|artery|vein|vessel|muscle|bursa|organ|cartilage|bone|connective)$/.test(o.userData.layer)) { o.visible = false; return; }   // under solid skin nothing drawn may poke through
+    if (S.thin && (o.userData.layer === 'bursa' || o.userData.layer === 'organ') || S.quiet && o.userData.layer === 'bursa' && o.userData.amb) { o.visible = false; return; }   // quiet: the bursae say nothing about this case
+    if (o.userData.face) { if (S.xray) o.visible = false; return; }   // bonecut.js shows and hides these itself
     const L = S.layer[o.userData.layer || 'fx'];
-    o.visible = !!(L && L.on) && !o.userData.off;
+    o.visible = !!(L && L.on) && !o.userData.off && !o.userData.out;
     const bs = o.userData.bones; if (bs && o.visible && (S.iso ? !bs.some(id => S.iso.has(id)) : bs.every(id => S.hidden.has(id)) || (S.way && o.userData.amb && !o.userData.hi && bs.filter(id => S.way.has(id)).length > bs.length * S.way.min))) o.visible = false;
+    if (WIN.on && !S.xray && o.visible && /muscle|bursa/.test(o.userData.layer) && inOpening(o)) o.visible = false;
     if (o.userData.mat) {
       if (S.xray) o.material = o.userData.hw ? xrayHw : o.userData.layer === 'bone' ? xrayBone : /muscle|cartilage|bursa|organ/.test(o.userData.layer) ? xraySoft : (o.userData.xr ||= xrayMat(o.userData.layer === 'lig' ? 0.18 : 0.35, o.userData.layer === 'lig' ? 0xcfe0ea : 0xff8f7a));
-      else { o.material = o.userData.mat; setMatOpacity(o.material, Math.min(L ? L.op : 1, o.userData.op ?? 1)); }
+      else { o.material = o.userData.mat; setMatOpacity(o.material, Math.min(L ? L.op : 1, o.userData.op ?? 1, S.thin && /^(lig|nerve|artery|vein)$/.test(o.userData.layer) ? S.thin : 1)); }
     }
   });
+  emit('layers');
   scene.background.set(S.xray ? 0x020304 : 0x0e1217);
   renderer.toneMapping = S.xray ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
   redraw();
@@ -293,6 +386,12 @@ export function bodyBox() {
   for (const p of S.parts) if (p.c !== 'skin') _bb.union(p.box);
   return _bb;
 }
+
+/** Opens the muscles over an injury (opening.js) or closes them again: setWindow({c, a, l, w, z, blood}) or setWindow(null). */
+export function setWindow(o) { if (o) o.skin = !S.cover && S.layer.skin.on && S.layer.skin.op > 0.9; winSet(o); redraw(); }
+const cutAway = h => WIN.on && /muscle|connective/.test(h.object.userData.part?.c || '') && inWindow(h.point, camera);
+/** Drawn muscles (struct.js) have no opening of their own: those that reach into it are left out. */
+function inOpening(o) { const w = WIN.U, g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const d = g.boundingSphere.center.clone().sub(w.uWinC.value), y = Math.abs(d.dot(w.uWinA.value)), x = Math.sqrt(Math.max(0, d.lengthSq() - y * y)), r = g.boundingSphere.radius * 0.7, s = w.uWinS.value; return x < s.y + r && y < s.x + r; }
 
 // ---------- name lookup ----------
 const SIDEW = {R:'right', L:'left'};
@@ -344,7 +443,7 @@ export const DIRS = {front:[0,0.06,1], back:[0,0.06,-1], right:[-1,0.06,0], left
 let curRegion = null;
 export function view(dir, instant) {
   const r = curRegion || REGIONS.whole;
-  const v = new THREE.Vector3(...DIRS[dir]);
+  const v = dir.isVector3 ? dir : new THREE.Vector3(...DIRS[dir]);
   flyTo(r.t(), r.d * fitK(), v, instant);
 }
 function fitK() { const a = camera.aspect || 1; return a < 0.8 ? 1.25 / Math.max(a, 0.45) * 0.75 : 1; }
@@ -388,7 +487,7 @@ function picking(canvas) {
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
   // double-click or double-tap: centre the view on that spot and move in closer
   const hitAt = e => { const r = canvas.getBoundingClientRect(); ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera);
-    const hs = ray.intersectObjects(S.meshes.filter(m => m.visible && (m.userData.part.c !== 'skin' || m.material.opacity > 0.5)), false).filter(h => !S.clip.on || clipPlane.distanceToPoint(h.point) >= -0.01); return hs[0]; };
+    const hs = ray.intersectObjects(S.meshes.filter(m => m.visible && (m.userData.part.c !== 'skin' || m.material.opacity > 0.5)), false).filter(h => (!S.clip.on || clipPlane.distanceToPoint(h.point) >= -0.01) && !cutAway(h)); return hs[0]; };
   const centre = e => { const h = hitAt(e); if (!h) return; const d = camera.position.distanceTo(controls.target); flyTo(h.point, Math.max(controls.minDistance * 2, d * 0.6), camera.position.clone().sub(controls.target)); };
   canvas.addEventListener('dblclick', centre);
   let lastTap = null;
@@ -403,7 +502,7 @@ function picking(canvas) {
     ray.setFromCamera(ptr, camera);
     const cand = S.meshes.filter(m => m.visible && (S.xray ? m.userData.part.c === 'bone' : (m.material.opacity > 0.2 || m.userData.part.c !== 'skin')));
     const fxc = []; fxGroup.traverse(o => { if (o.isMesh && o.visible && o.userData.pick) fxc.push(o); });
-    const hits = ray.intersectObjects([...cand, ...fxc], false).filter(h => !S.clip.on || clipPlane.distanceToPoint(h.point) >= -0.01);
+    const hits = ray.intersectObjects([...cand, ...fxc], false).filter(h => (!S.clip.on || clipPlane.distanceToPoint(h.point) >= -0.01) && !cutAway(h));
     let h = hits[0];
     if (h && h.object.userData.part && h.object.userData.part.c === 'skin' && h.object.material.opacity < 0.5 && hits[1]) h = hits[1];
     pick(h ? h.object : null);
@@ -549,7 +648,7 @@ export function zoneLabel(key) {
   const s = sk && z.subs.find(x => x[0] === sk); return s ? `${s[1]} (${z.n.toLowerCase()})` : z.n;
 }
 S.zoneMap = null; S.zone = null;
-export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=663')).json(); } catch (e) { S.zoneMap = {}; } }
+export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=671')).json(); } catch (e) { S.zoneMap = {}; } }
 export function showZone(key, dir) {
   S.zone = key || null;
   if (!key) { S.iso = null; applyLayers(); reExplode(); curRegion = null; view(dir || 'front'); emit('zone', null); return; }

@@ -177,3 +177,19 @@ Only CC BY, CC BY-SA or CC0 pictures; credit them in the About text (`ui.js`) an
 ## Version stamps (`?v=`)
 
 Browsers keep every stamped file, so a changed file needs a new stamp everywhere it is asked for, and so does every module that imports it. If only `core.js` gets a new stamp, a returning visitor runs two copies of it and the simulator stops ("Cannot read properties of null"). After changing a module, run `python3 stamp.py <new number>` in the simulator's folder, then `python3 tools/check_stamps.py` from the root: it lists files that changed but kept their old stamp.
+
+## Bones: cuts, implants, casts and repairs (musculoskeletal/)
+The bones simulator draws every treatment on the real model. Which file does what:
+- `opening.js` `setWindow({...})`: the oval opening in skin and muscles over an injury. `bonecut.js`: bones cut open along the shaft or flat at any
+  place, with real cut faces (cortex, marrow, dead, dense, cyst, pus, crack spots) and callus. `cutcap.js` (root, shared with digestive and nerves) paints the faces.
+- `implants.js`: nails, plates, screws, spine rods, joint replacements, frames, binder, traction splint. `repairs.js`: tendon, ligament and
+  meniscus repairs, one entry per case. `struct.js`: drawn ligaments and menisci (bone geometry is INDEXED: read it with `soup()`).
+- `casts.js`: casts, splints, boots, slings and other garments, measured on the skin (`fromSkin` cuts a garment out of the skin itself).
+  `pose.js`: bends an arm (sling, long cast) or a baby's legs (harness, hip cast) with everything worn on them. `aids.js`: braces, collars, IV pole,
+  drains, tablets, traction with weights, Pavlik harness. `stump.js`: amputation.
+- `skin.mpk`: the whole skin (made with marching cubes from the body's muscles and bones; the scripts are kept outside the repo).
+- Fields of a case (`scn-*.js`): `sect` (a flat cut with spots), `cut:['x', v]` (cut through the whole body), `open`, `wound`, `veil:[part, words]` (a part
+  stays see-through until the repair), `noLig`, `hide`, `eye`, `zoom`, `rodLevels`, `txReduce`, `txn` (own name and reason of a treatment).
+- Words of the treatments: `txguide.js` (general), `txfit.js` (own name, reason and steps for one case). `guideOf()` in `ui.js` picks them, and
+  the guided lessons read them through `window.__txGuide` (institution/drive.js).
+- After any change: `python3 musculoskeletal/stamp.py <n>`, then `python3 tools/check_stamps.py`.
