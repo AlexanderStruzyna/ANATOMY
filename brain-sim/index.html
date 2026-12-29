@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><link rel="preload" href="brain.mpk?v=1" as="fetch" crossorigin><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brain simulator</title>
-<script src="../lite.js?v=467"></script><script src="../real3d.js?v=19"></script>
+<script src="../lite.js?v=750"></script><script src="../real3d.js?v=20"></script>
 
 <link href="../fonts/source-sans-3.css?v=1" rel="stylesheet">
 <style>
@@ -442,7 +442,7 @@ const RN=REG.length;
 /* ---------- renderer ---------- */
 const canvas=$('#c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:false});{const _rr=renderer.render;renderer.render=function(sc,cam){if(sc===scene)massCatch();return _rr.apply(this,arguments)}}
-renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));import('./perf.js?v=2').then(function(m){m.tune(renderer)}).catch(function(){});renderer.localClippingEnabled=true;
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));import('./perf.js?v=3').then(function(m){m.tune(renderer)}).catch(function(){});renderer.localClippingEnabled=true;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a0e13);
 const camera=new THREE.PerspectiveCamera(34,1,0.1,300);
 scene.add(new THREE.HemisphereLight(0xe8eeff,0x2a1c1c,0.38));
