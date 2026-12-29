@@ -213,8 +213,8 @@ window.GuideCase = (() => {
   function skill(C, D) {
     const out = []; let turn = 0;
     const pic = ref0 => { const [ref, label] = ref0.split('='), v = seen1(ref); return label ? [label, v[1]] : v; };   // "x:ekg/mob2-lad=Mobitz II": its own name on the button
-    const seen1 = ref => { const [x, far] = ref.split('@'), [sim, home] = (far || '').split(':'); if (far) { const [t, o] = near(x, 1); return [t, { ...o, sim, home }]; } return near(x); };
-    const near = (x, far) => { const g = /^g(\d+)([pb]?)$/.exec(x); if (g && far) return ['Another part of the body', { g: +g[1], m: g[2] === 'p' ? 'pic' : '3d' }]; if (g) { const i = Math.min(+g[1], C.steps.length - 1), m = !C.steps[i].pic ? '3d' : g[2] === 'p' ? 'pic' : g[2] === 'b' ? 'both' : '3d'; return [m === 'pic' ? 'Step picture' : m === 'both' ? 'Both' : C.view, { g: i, m }]; }
+    const seen1 = ref => { const [x, far] = ref.split('@'), [sim, home] = (far || '').split(':'); if (far) { const [t, o] = near(x, sim); return [t, { ...o, sim, home }]; } return near(x); };
+    const near = (x, far) => { const g = /^g(\d+)([pb]?)$/.exec(x); if (g && far) return [far !== C.sim ? 'Another part of the body' : g[2] === 'p' ? 'Step picture' : C.view, { g: +g[1], m: g[2] === 'p' ? 'pic' : '3d' }]; if (g) { const i = Math.min(+g[1], C.steps.length - 1), m = !C.steps[i].pic ? '3d' : g[2] === 'p' ? 'pic' : g[2] === 'b' ? 'both' : '3d'; return [m === 'pic' ? 'Step picture' : m === 'both' ? 'Both' : C.view, { g: i, m }]; }
       const v = /^x:(\w+)\/([\w-]+)$/.exec(x); if (v) { const X = window.LIVE[v[1]]; return [X.called?.(v[2]) || X.name, { x: v[1], n: v[2] }]; }
       const c = /^(.+)\/(\d+)(\+?)$/.exec(x); return [c[3] ? 'With treatment' : /^[ck]:/.test(x) ? 'Cutaway' : 'Close-up', { s: c[1], step: +c[2], ...(c[3] ? { tx: 1 } : {}) }]; };
     const pics = l => { if (!l?.length) return null; const v = l.flatMap(x => /^g\d+b$/.test(x) && !roomy() ? [x.slice(0, -1), x.slice(0, -1) + 'p'] : [x]).map(pic), seen = {}; for (const x of v) { seen[x[0]] = (seen[x[0]] || 0) + 1; } const n = {}; return v.map(([t, o]) => [seen[t] > 1 ? `${t} ${n[t] = (n[t] || 0) + 1}` : t, o]); };
