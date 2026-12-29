@@ -238,7 +238,7 @@ export async function load(onProgress) {
   recompute(); applyLayers(); emit('loaded');
   import('../teeth3d.js?v=1').then(m => m.teeth(THREE)).then(L => {     // the jaws of the pack are empty
     MAT.tooth = surface(new THREE.MeshStandardMaterial({color:0xefe6d2, roughness:0.35, envMapIntensity:0.6, transparent:true, opacity:MAT.bone.opacity, depthWrite:false}), 'bone');
-    L.forEach((t, i) => { const p = {id:'tooth' + i, n:t.n, c:'bone', geo:t.geo, attr:null, layer:'bone'}; p.mesh = new THREE.Mesh(t.geo, MAT.tooth); p.mesh.userData.part = p; S.parts.push(p); root.add(p.mesh); });
+    L.forEach((t, i) => { const p = {id:'tooth' + i, n:t.n, c:'bone', geo:t.geo, attr:null, layer:'bone'}; p.mesh = new THREE.Mesh(t.geo, MAT.tooth); p.mesh.userData.part = p; p.mesh.userData.cat = 'tooth'; S.parts.push(p); root.add(p.mesh); });
     applyLayers();
   }).catch(e => console.warn('teeth', e));
 }
