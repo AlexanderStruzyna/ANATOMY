@@ -532,7 +532,7 @@
         for (let k = 0; k < 3; k++) { const rr = nr * (1.35 + k * .22), a0 = hash(k + sd) * TAU; ctx.beginPath(); ctx.ellipse(nx, ny, rr * 1.1, rr, .3, a0, a0 + 1.9 + Math.sin(G.t * .4 + k) * .15); ctx.stroke();
           ctx.fillStyle = 'rgba(60,20,60,.55)'; for (let j = 0; j < 7; j++) { const aa = a0 + j * .28; ctx.beginPath(); ctx.arc(nx + Math.cos(aa) * rr * 1.1, ny + Math.sin(aa) * rr, 1.1, 0, TAU); ctx.fill(); } }
         const ga = hash(sd * 9) * TAU + Math.PI, gx = nx + Math.cos(ga) * nr * 1.9, gy = ny + Math.sin(ga) * nr * 1.7;
-        ctx.strokeStyle = 'rgba(230,190,120,.7)'; ctx.lineWidth = 2; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.arc(gx, gy + k * 3.2, nr * .55 - k * 1.5, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke(); }
+        ctx.strokeStyle = 'rgba(230,190,120,.7)'; ctx.lineWidth = 2; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.arc(gx, gy + k * 3.2, Math.max(.5, nr * .55 - k * 1.5), Math.PI * 1.15, Math.PI * 1.85); ctx.stroke(); }
       }
       const nm = o.org ?? (big ? Math.min(7, Math.round(rx * ry / 500)) : 0);
       for (let i = 0; i < nm; i++) { const an = hash(i + x) * TAU + Math.sin(G.t * .3 + i) * .25, r = .5 + hash(i * 3 + y) * .35, px = x + Math.cos(an) * rx * r, py = y + Math.sin(an) * ry * r;

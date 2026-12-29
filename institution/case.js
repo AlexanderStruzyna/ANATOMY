@@ -11,7 +11,7 @@
   const ASKED = new URLSearchParams(location.search), frame = $('#frame'), card = $('#card'), report = $('#report');
   const own = Object.hasOwn(window.SCHOOL_CASES, ASKED.get('case') || '') ? window.SCHOOL_CASES[ASKED.get('case')] : null, SKILL = own?.skill ? own : null;   // a skill lesson: written pages on one case of a simulator (skills.js)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=25', 'know.js?v=26', 'live.js?v=18', 'eye.js?v=18', 'drive.js?v=25', 'guide.js?v=25', ...(SKILL ? ['hands.js?v=18', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=25', 'know.js?v=27', 'live.js?v=18', 'eye.js?v=18', 'drive.js?v=25', 'guide.js?v=25', ...(SKILL ? ['hands.js?v=18', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {
@@ -58,7 +58,7 @@
   // The close-ups and the insertion cutaways of a guided lesson have a frame of their own (stage.html), over the simulator.
   function closeup(o) {
     if (!close) {
-      const f = el('iframe', {class: 'guest full', title: 'Animated close-up', src: 'stage.html?v=26'}); $('#screen').append(f);
+      const f = el('iframe', {class: 'guest full', title: 'Animated close-up', src: 'stage.html?v=27'}); $('#screen').append(f);
       close = {f, up: new Promise(ok => f.addEventListener('load', () => { const poll = setInterval(() => { if (f.contentWindow?.GStage) { clearInterval(poll); f.classList.add('ready'); ok(f.contentWindow.GStage); } }, 80); }))};
       f.addEventListener('load', () => { for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel']) f.contentWindow.addEventListener(e, active, {passive: true}); });
     }
