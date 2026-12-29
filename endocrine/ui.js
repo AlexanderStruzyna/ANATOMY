@@ -1,15 +1,15 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
 import {names} from '../names.js?v=1';
-import * as C from './core.js?v=768';
+import * as C from './core.js?v=773';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=768';
 import {AXES, axisByKey} from './axes.js?v=768';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=768';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=774';
 import {TX, TX_CATS} from './tx.js?v=768';
 import {QB} from './qbank.js?v=768';
 import {IMG, GIMG} from './images.js?v=768';
-import {FX, mergeFX} from './casefx.js?v=768';
+import {FX, mergeFX} from './casefx.js?v=774';
 import {mountScene} from './cellanim.js?v=768';
 import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=768';
 import {CIMG} from './cellimgs.js?v=768';
@@ -521,12 +521,16 @@ function buildCases() {
   $('#cs').oninput = () => draw($('#cs').value.trim().toLowerCase()); draw('');
 }
 
+window.__simSex = woman => { S.sexFixed = woman ? 'f' : 'm'; if (S.sex !== S.sexFixed) setSex(S.sexFixed); };   // a lesson says whose body it is
 window.__simCases = () => CASES.map(c => [c.id, (c.n || c.title || c.t || c.name || c.id)]);   // case list for ../crosslink.js (tools/crosslink)
 // case builder (../casebuild.js + buildkit*.js): a build rides on one of these cases and changes its fields while it is open
 window.__simBuild = {ready: () => !!$('#cbody'), get: id => caseById(id), cur: () => UI.caseId, list: () => CASES.map(c => c.id), load(id) { loadCase(id); }};
+// the body is that of the patient: from the case, from a lesson that knows its patient (S.sexFixed), or from the words of the story
+const sexOf = c => { const m = /\b(woman|girl|man|boy)\b/i.exec(c.who + ' ' + c.story); return c.sex || S.sexFixed || (m ? (/woman|girl/i.test(m[1]) ? 'f' : 'm') : c.st?.testis ? 'm' : S.sex); };
 function loadCase(id, o = {}) { window.__cbLeave && window.__cbLeave(); setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0); $('#look').classList.remove('on'); if (S.cut) cutGland(null); clearSlice();
   const c = caseById(id); if (!c) return; UI.caseId = id;
-  if (c.sex && c.sex !== S.sex) setSex(c.sex); else if (!c.sex && (c.st?.testis) && S.sex !== 'm') setSex('m');
+  S.flat = c.id === 'turner' || (/\bnewborn|\b\d+-(day|week|month)-old|(^|\D)\d-year-old/i.test(c.who + ' ' + c.story) && !/breast/i.test(c.story));
+  setSex(sexOf(c));
   C.setState(c.st || {}); C.clearFlows(); UI.vit = {...c.v}; document.body.classList.add('case');
   for (const b of $$('#cases-list [data-c]')) b.setAttribute('aria-pressed', b.dataset.c === id);
   $('#chip').textContent = c.n + ' · ' + c.who;

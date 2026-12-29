@@ -289,11 +289,19 @@ function buildNuclei() {
 export function showNuclei(v) { S.nucleiOn = v; applyLayers(); for (const p of S.glands.hypothal || []) if (p.c === 'gland') { p.mesh.material.transparent = v; p.mesh.material.opacity = v ? 0.35 : 1; p.mesh.material.depthWrite = !v; } }
 
 // ---------------- layers, skin, sex ----------------
+// The urethra comes from a man (20 cm). A woman's ends 4 cm below the bladder.
+function urethra() {
+  const u = S.byId.FMA19667; if (!u?.mesh) return;
+  if (S.sex === 'f' && !u.fem) { const y = u.geo.attributes.position, a = u.geo.index.array, keep = []; for (let i = 0; i < a.length; i += 3) if (Math.min(y.getY(a[i]), y.getY(a[i + 1]), y.getY(a[i + 2])) > 75.6) keep.push(a[i], a[i + 1], a[i + 2]); u.fem = u.geo.clone(); u.fem.setIndex(keep); }
+  u.mesh.geometry = S.sex === 'f' ? u.fem : u.geo;
+}
 export function applyLayers() {
+  urethra();
   for (const p of S.parts) {
     if (!p.mesh) continue;
     let vis = !!S.layer[p.layer];
     if (p.sex && p.sex !== S.sex) vis = false;
+    if (S.flat && p.g === 'breast') vis = false;   // a girl before puberty
     if (p.c === 'skin' && S.see === 2) vis = false;
     if (p.c === 'nucleus') vis = !!S.nucleiOn;
     if (S.state.gone?.includes(p.g) || S.state.gone?.includes(p.id)) vis = false;
