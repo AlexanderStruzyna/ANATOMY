@@ -41,18 +41,16 @@ S.push({id: 'atn', sim: 'renal', lv: 'Cell', title: 'Acute tubular necrosis: why
   draw(G) { const {ctx} = G; G.bg('#1a1014', '#060405');
     const inj = G.on(1) * (1 - G.tx * .6) * (1 - G.on(3) * .8), sl = G.on(2) * (1 - G.on(3) * .85) * (1 - G.tx * .4), rec = G.on(3);
     const cy = 300;
-    ctx.fillStyle = '#20141a'; ctx.fillRect(0, cy - 70, 1000, 140);
-    for (const s of [-1, 1]) for (let i = 0; i < 11; i++) { const x = 45 + i * 92, gone = (i % 3 === 1) && sl > .3, y = cy + s * 140;
-      if (gone) { G.cell(x + (G.t * 20 + i * 40) % 300 * sl, cy + s * 30, 34, 28, {fill: '#7a5058', edge: '#4a3038', nr: .3, alpha: sl, seed: i}); continue; }
-      G.cell(x, y, 44, 70, {fill: G.mix('#e8a0b0', '#8a6068', inj), edge: '#a05060', nr: .25, ny: s * .35, org: Math.round(8 * (1 - inj * .7)), seed: i * s});
-      if (inj < .7) { ctx.strokeStyle = G.rgba('#fff0f4', .8 * (1 - inj)); ctx.lineWidth = 1.5; for (let k = 0; k < 9; k++) { const bx = x - 36 + k * 9, by = y - s * 70; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by - s * 10); ctx.stroke(); } } }
-    G.label(45, cy - 210, 'Brush border', 140, 40, {fs: 13, a: 1 - inj * .7}); G.label(200, cy - 140, 'Proximal tubule cell', 380, 40, {fs: 13});
+    ctx.fillStyle = '#6a2c30'; ctx.fillRect(0, 0, 1000, 600); G.tissue(0, 0, 1000, 600, '#6a2c30', 4, 120, .5); ctx.fillStyle = '#c8b056'; ctx.fillRect(0, cy - 92, 1000, 184);
+    for (const s of [-1, 1]) G.columnar(-8, 1008, cy + s * 86, 128, s, {w: 73, brush: 1 - inj, sick: () => inj, gone: i => (i + (s > 0 ? 1 : 0)) % 4 === 1 && sl > .3});
+    if (sl > .1) for (let i = 0; i < 7; i++) { const x = (i * 139 + G.t * 14 * (1 - sl * .6)) % 1080 - 40; if (x > 500 && x < 690) continue; ctx.save(); ctx.globalAlpha *= sl; G.cell(x, cy + (hash(i) - .5) * 100, 36, 30, {fill: '#a08078', edge: '#5a3c38', nr: .3, seed: i}); ctx.restore(); }
+    G.label(102, cy - 82, 'Brush border', 130, 32, {fs: 13, a: 1 - inj * .7}); G.label(320, cy - 160, 'Proximal tubule cell', 400, 32, {fs: 13});
     // filtrate flow
     const block = sl * (1 - rec);
     G.flow(20, 3, (u, i) => [u * 1000 * (1 - block * .5), cy + ((i * 23) % 100 - 50)], .2 * (1 - block * .7), (x, y) => G.dot(x, y, 4, '#f0e070', 4, .9));
-    if (sl > .1) { ctx.fillStyle = G.rgba('#7a5a40', sl * (1 - rec)); ctx.beginPath(); ctx.roundRect(520, cy - 60, 150, 120, 30); ctx.fill(); G.label(595, cy, 'Muddy brown cast', 760, 560, {fs: 13, col: '#f0c090', a: sl * (1 - rec)}); }
+    if (sl > .1) { ctx.save(); ctx.globalAlpha *= sl * (1 - rec); const cg = ctx.createLinearGradient(0, cy - 72, 0, cy + 72); cg.addColorStop(0, '#6a4a2c'); cg.addColorStop(.4, '#a27a4c'); cg.addColorStop(1, '#4a3018'); ctx.fillStyle = cg; G.blobPath(595, cy, 120, 74, 5, .07); ctx.fill(); for (let i = 0; i < 220; i++) { const a = hash(i) * G.TAU, q = Math.sqrt(hash(i + 60)); ctx.fillStyle = i % 2 ? 'rgba(50,28,10,.6)' : 'rgba(226,190,140,.55)'; ctx.beginPath(); ctx.arc(595 + Math.cos(a) * 112 * q, cy + Math.sin(a) * 66 * q, 1.5 + hash(i + 9) * 4, 0, G.TAU); ctx.fill(); } ctx.restore(); G.label(595, cy, 'Muddy brown cast', 760, 560, {fs: 13, col: '#f0c090', a: sl * (1 - rec)}); }
     if (inj > .05) G.flow(8, 9, (u, i) => [80 + i * 110, cy - 60 - u * 200], .3, (x, y) => G.dot(x, y, 4, '#f0e070', 4, inj * .7));
-    if (rec > .05) for (let i = 0; i < 4; i++) G.cell(130 + i * 276, cy + 140, 30, 50, {fill: '#a0e0b0', edge: '#40a060', nr: .3, alpha: rec, seed: i});
+    if (rec > .05) for (const s of [-1, 1]) for (let i = 0; i < 4; i++) G.glow(-8 + 73 * (i * 4 + (s > 0 ? 0 : 1)) + 36, cy + s * 150, 80, '#5fe08a', .4 * rec);
     if (rec > .3) G.label(130, cy + 140, 'New cells spreading to re-line the tubule', 600, 570, {fs: 13, col: '#a0f0b0', a: rec});
     const cr = (1 + (G.on(1) * 1.8 + G.on(2) * 2.2) * (1 - rec * .55) * (1 - G.tx * .3)).toFixed(1), uo = Math.round(60 - inj * 30 - sl * 25 + rec * 80);
     G.readout(20, 515, 225, [['Creatinine ' + cr + ' mg/dL', cr > 2 ? '#ff6060' : '#5fe08a'], ['Urine ' + uo + ' mL/h' + (rec > .5 ? ' (polyuric)' : ''), uo < 30 ? '#ff6060' : '#5fe08a']], 16);
@@ -66,30 +64,27 @@ S.push({id: 'nephron-drugs', sim: 'renal', lv: 'Organ', title: 'Cutaway nephron:
     {t: 'Distal tubule', d: 'The <b>Na⁺-Cl⁻ cotransporter</b> takes back ~5% of sodium: the site of <b>thiazides</b>. They also make the kidney keep calcium, and are a classic cause of hyponatremia.'},
     {t: 'Collecting duct: aldosterone and ADH', d: 'Aldosterone opens ENaC channels (Na⁺ in, K⁺ out): <b>spironolactone</b> blocks the receptor and <b>amiloride</b> blocks ENaC, both K⁺-sparing. <b>ADH</b> (vasopressin) inserts aquaporin-2 water channels so water follows into the salty medulla: too much ADH (SIADH) → dilutional hyponatremia; too little or no response (diabetes insipidus) → large dilute urine and hypernatremia.'}],
   tx: {on: 'Give furosemide', d: 'Furosemide reaches the lumen of the thick ascending limb (it is secreted by the proximal tubule, so it needs blood flow and kidney function to work) and blocks NKCC2. Much more sodium and water reach the collecting duct and the medullary concentration gradient washes out: a large, fairly dilute urine within 30 minutes of an IV dose.', at: 0},
-  draw(G) { const {ctx} = G; G.bg('#1a1014', '#060405');
-    const st = G.step, fu = G.tx;
-    // path of nephron
-    const P = [[140, 120], [260, 110], [330, 160], [300, 220], [360, 270], [380, 520], [420, 560], [460, 520], [470, 300], [520, 200], [600, 180], [660, 230], [700, 280], [720, 560]];
-    const seg = (a, b, col, w, hl) => { ctx.strokeStyle = hl ? '#ffe060' : col; ctx.lineWidth = w + (hl ? 4 : 0); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(...P[a]); for (let i = a + 1; i <= b; i++) ctx.lineTo(...P[i]); ctx.stroke(); };
-    ctx.fillStyle = 'rgba(255,200,150,.06)'; ctx.fillRect(0, 360, 1000, 240); G.text(940, 380, 'Medulla (salty)', {fs: 12, col: '#c0a080', al: 'right'}); G.text(940, 30, 'Cortex', {fs: 12, col: '#c0a080', al: 'right'});
-    seg(1, 5, '#c07a8a', 22, st === 1); seg(5, 7, '#d0a0b0', 12, false); seg(7, 9, '#a06a7a', 20, st === 2); seg(9, 11, '#b07a8a', 18, st === 3); seg(11, 13, '#8a6aa0', 26, st === 4);
-    // glomerulus
-    ctx.fillStyle = '#c02030'; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.arc(130 + Math.cos(i) * 22, 125 + Math.sin(i * 1.7) * 20, 12, 0, G.TAU); ctx.fill(); }
-    ctx.strokeStyle = st === 0 ? '#ffe060' : '#e8d0d8'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(135, 125, 50, 0, G.TAU); ctx.stroke();
-    G.label(135, 125, 'Glomerulus', 120, 40, {fs: 13}); G.label(330, 170, 'Proximal tubule', 300, 320, {fs: 12}); G.label(420, 560, 'Loop of Henle', 300, 590, {fs: 12});
-    G.label(470, 380, 'Thick ascending limb', 560, 430, {fs: 12, col: fu > .3 ? '#7af0a0' : undefined}); G.label(600, 180, 'Distal tubule', 640, 110, {fs: 12}); G.label(712, 420, 'Collecting duct', 850, 380, {fs: 12});
-    // filtrate along
-    const flowRate = .12 * (1 + fu * 1.6);
-    G.flow(26, 2, (u, i) => { const L = P.length - 1, t = u * (L - 1) + 1, k = Math.floor(t), f = t - k, a = P[k], b = P[Math.min(L, k + 1)]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; }, flowRate, (x, y) => G.dot(x, y, 4, '#f0e070', 4));
-    // reabsorption arrows per step
-    const arr = (x, y, lab, col, a) => { G.arrow(x, y, x + 60, y - 10, col, 3, a); G.ion(x + 70, y - 12, lab, col, 10, a); };
-    arr(300, 200, 'Na', '#4aa8e8', G.only(1) + .25); arr(330, 140, 'Glc', '#60c0ff', G.only(1));
-    const nk = (1 - fu * .9); arr(480, 330, 'Na', '#4aa8e8', (G.only(2) + .25) * nk); arr(478, 380, 'Cl', '#80e0a0', (G.only(2) + .2) * nk); arr(476, 430, 'K', '#a07ae8', G.only(2) * nk);
-    if (fu > .05) { G.channel(470, 360, {col: '#607080', open: 0, ang: 1.57, x: true, alpha: fu}); }
-    arr(600, 190, 'Na', '#4aa8e8', G.only(3) + .2); arr(620, 200, 'Cl', '#80e0a0', G.only(3));
-    const adh = G.only(4); for (let i = 0; i < 4; i++) { G.channel(712, 320 + i * 60, {col: '#40b0e0', open: 1, ang: 1.57, h: 20, w: 16, alpha: adh}); if (adh > .1) G.flow(2, i * 3, u => [720 + u * 80, 320 + i * 60], .6, (x, y) => G.dot(x, y, 5, '#6ac0ff', 4, adh)); }
-    if (adh > .2) G.label(740, 320, 'Aquaporin-2 (inserted by ADH)', 860, 270, {fs: 12, a: adh});
-    // urine
-    const uo = Math.round(60 + fu * 400); G.readout(790, 460, 195, [['Urine ' + uo + ' mL/h', fu > .5 ? '#7af0a0' : '#cfdbe4'], ['Filtered 7.5 L/h', '#9fb3c2']], 17);
+  draw(G) {
+    const {ctx} = G; const h2 = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }; const st = G.step, fu = G.tx, TAU = G.TAU;
+    const bg = ctx.createLinearGradient(0, 0, 0, 600); bg.addColorStop(0, '#6e2c2c'); bg.addColorStop(.42, '#5a2226'); bg.addColorStop(.5, '#4a1a26'); bg.addColorStop(1, G.mix('#3a0e24', '#4a2630', fu)); ctx.fillStyle = bg; ctx.fillRect(0, 0, 1000, 600); G.tissue(0, 0, 1000, 600, '#5a2228', 8, 220, .5);
+    ctx.strokeStyle = 'rgba(255,190,170,.12)'; ctx.lineWidth = 2; for (let i = 0; i < 34; i++) { ctx.beginPath(); ctx.moveTo(i * 31, 300); ctx.lineTo(i * 31 + (h2(i) - .5) * 20, 600); ctx.stroke(); }
+    // blood vessels hugging the loop
+    const ves = [[250, 330], [250, 560], [330, 590], [420, 588], [505, 560], [510, 330]]; G.pipe(ves, 8, '#b84a4e', '#8a1822'); G.pipe([[10, 140], [70, 130]], 15, '#c04a48', '#9a1420'); G.pipe([[10, 85], [70, 105]], 11, '#c04a48', '#9a1420');
+    const PT = [[178, 112], [250, 70], [330, 62], [345, 120], [270, 150], [262, 205], [340, 220], [352, 270], [340, 330]], DL = [[340, 330], [336, 430], [340, 520], [372, 556], [410, 548], [424, 500]], AL = [[424, 500], [430, 400], [436, 290], [444, 190], [500, 128]], DT = [[500, 128], [560, 86], [630, 110], [640, 168], [700, 190], [742, 220]], CD = [[770, -10], [770, 610]];
+    const hl = (n, col) => st === n ? G.mix(col, '#ffe070', .4) : col, lum = '#ead9a4';
+    if (st > 0) { const P = [, PT, AL, DT, CD][st]; for (let i = 0; i <= 8; i++) { const q = G.along(P, i / 8); G.glow(q[0], q[1], 75, '#ffd050', .13); } }
+    G.duct(DL, 9, {wall: '#dba898', lum, wt: 6}); G.tubule(DT, 13, {wall: hl(3, '#d8a0a8'), lum, wt: 15}); G.tubule(PT, 14, {wall: hl(1, '#dfa088'), lum, wt: 19}); G.tubule(AL, 12, {wall: hl(2, '#c88a90'), lum, wt: 15}); G.tubule(CD, 21, {wall: hl(4, '#b898c8'), lum: G.mix(lum, '#d8b040', .4 * (1 - fu)), wt: 20}); G.duct([[736, 217], [752, 224]], 12, {wall: '#d8a0a8', lum, wt: 4});
+    // the filter: a tuft of capillaries in its capsule
+    if (st === 0) G.glow(125, 112, 120, '#ffd050', .4); G.blobPath(125, 112, 72, 70, 3, .02); ctx.fillStyle = '#dfa088'; ctx.fill(); G.blobPath(125, 112, 63, 61, 3, .02); ctx.fillStyle = '#f0e0b0'; ctx.fill(); for (let i = 0; i < 24; i++) { const a = i * 2.4, q = 44 * Math.sqrt((i + 1) / 24), x = 116 + Math.cos(a) * q, y = 113 + Math.sin(a) * q, g = ctx.createRadialGradient(x - 4, y - 5, 1, x, y, 14); g.addColorStop(0, '#ee7a74'); g.addColorStop(1, '#8a1420'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 13, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(70,0,10,.5)'; ctx.lineWidth = 1; ctx.stroke(); if (i % 2) { ctx.fillStyle = '#6a4a9a'; ctx.beginPath(); ctx.ellipse(x + 8, y - 8, 4, 2.4, a, 0, TAU); ctx.fill(); } }
+    G.flow(6, 51, u => [20 + u * 70, 140 - u * 10], .4, (x, y, i) => G.rbc(x, y, 8, i)); G.flow(12, 52, u => G.along(ves, u), .08, (x, y, i) => G.rbc(x, y, 6, i));
+    const all = [...PT, ...DL.slice(1), ...AL.slice(1), ...DT.slice(1), [770, 240], [770, 600]]; G.flow(34, 2, u => G.along(all, u), .05 * (1 + fu * 1.6), (x, y) => G.dot(x, y, 4, '#fff6b0', 4)); G.flow(Math.round(6 + 14 * fu), 53, u => [764 + Math.sin(u * 20) * 9, 240 + u * 360], .2 * (1 + fu), (x, y) => G.dot(x, y, 4, '#fff6b0', 4));
+    const arr = (x, y, lab, col, a, dx = 62) => { if (a > .05) { G.arrow(x, y, x + dx, y - 8, col, 3, a); G.ion(x + dx * 1.2, y - 10, lab, col, 11, a); } };
+    arr(300, 95, 'Na', '#4aa8e8', G.only(1) + .25, 10); arr(352, 205, 'Glc', '#60c0ff', G.only(1), 45); arr(262, 178, 'B', '#7ad0ff', G.only(1), -50); const nk = 1 - fu * .9; arr(452, 300, 'Na', '#4aa8e8', (G.only(2) + .25) * nk); arr(450, 355, 'Cl', '#80e0a0', (G.only(2) + .2) * nk); arr(446, 410, 'K', '#a07ae8', G.only(2) * nk);
+    G.channel(410, 330, {col: G.mix('#e0a040', '#607080', fu), open: 1 - fu, ang: 1.66, w: 30, h: 34, x: fu > .3}); if (fu > .05) G.swarm(5, 54, 416, 260, 24, 170, (x, y, i) => G.mol(x, y, 8, '#6affa0', i, fu));
+    arr(622, 80, 'Na', '#4aa8e8', G.only(3) + .2, 40); arr(660, 160, 'Cl', '#80e0a0', G.only(3), 40);
+    const adh = G.only(4); if (adh > .05) for (let i = 0; i < 4; i++) { G.channel(800, 300 + i * 68, {col: '#40b0e0', open: 1, ang: 1.57, h: 38, w: 28, alpha: adh}); G.flow(3, 60 + i, u => [782 + u * 105, 300 + i * 68], .5, (x, y) => G.dot(x, y, 5, '#6ac0ff', 4, adh)); }
+    G.label(110, 105, 'Filter (glomerulus)', 120, 28, {fs: 13}); G.label(275, 68, 'Proximal tubule', 300, 28, {fs: 13}); G.label(372, 556, 'Loop of Henle', 160, 500, {fs: 13}); G.label(431, 380, fu > .3 ? 'Furosemide blocks the salt pump' : 'Thick ascending limb', 600, 470, {fs: 13, col: fu > .3 ? '#7af0a0' : undefined}); G.label(600, 92, 'Distal tubule', 640, 28, {fs: 13}); G.label(790, 170, 'Collecting duct', 900, 130, {fs: 13}); if (adh > .2) G.label(806, 300, 'Water channels placed by ADH', 890, 245, {fs: 13, a: adh});
+    G.text(20, 272, 'Cortex', {fs: 13, col: '#f0c8b0', al: 'left'}); G.text(20, 580, 'Medulla (salty)', {fs: 13, col: '#f0c8b0', al: 'left'}); ctx.setLineDash([6, 8]); ctx.strokeStyle = 'rgba(255,220,200,.25)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, 295); ctx.lineTo(1000, 295); ctx.stroke(); ctx.setLineDash([]);
+    const uo = Math.round(60 + fu * 400); G.readout(815, 20, 172, [['Urine ' + uo + ' mL/h', fu > .5 ? '#7af0a0' : '#cfdbe4'], ['Filtered 7.5 L/h', '#9fb3c2']], 16);
   }});
 })();

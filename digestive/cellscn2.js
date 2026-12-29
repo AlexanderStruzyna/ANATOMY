@@ -65,46 +65,21 @@ S.push({id: 'ammonia', sim: SIM, lv: 'Organ', title: 'Ammonia: gut to liver to b
     {t: 'Astrocytes swell', d: 'In the brain, <b>astrocytes</b> are the only cells that detoxify ammonia, turning it into glutamine. Glutamine draws water in, the astrocytes swell and neurotransmission is disturbed (more GABA tone): confusion, day–night reversal, <b>asterixis</b>, then coma.'},
     {t: 'Triggers', d: 'Look for what tipped it: <b>GI bleed</b> (a big protein meal), infection (SBP), constipation, dehydration or diuretics, low potassium (raises kidney ammonia production), sedatives and opioids.'}],
   tx: {on: 'Lactulose + rifaximin', d: '<b>Lactulose</b> is fermented to acids in the colon; at the lower pH ammonia (NH₃) picks up a proton and becomes <b>ammonium (NH₄⁺)</b>, which cannot cross back into blood and leaves in stool. Aim for 2–3 soft stools a day. <b>Rifaximin</b> reduces the ammonia-making bacteria and prevents recurrence. Treat the trigger, correct potassium.', at: 2},
-  draw(G) { const {ctx} = G; G.bg('#14121a', '#050408');
-    const cir = G.on(2), ast = G.on(3), trig = G.on(4), tx = G.tx;
-    // colon (bottom left)
-    G.duct([[60, 520], [60, 380], [200, 360], [340, 380], [340, 520]], 34, {wall: '#c88a70', lum: '#4a3424'});
-    G.label(200, 360, 'Colon: bacteria make NH₃', 200, 580, {fs: 13});
-    G.swarm(14, 2, 60, 380, 280, 120, (x, y, i) => { ctx.save(); ctx.translate(x, y); ctx.rotate(i); ctx.fillStyle = '#9ad070'; ctx.beginPath(); ctx.ellipse(0, 0, 9, 4, 0, 0, G.TAU); ctx.fill(); ctx.restore(); }, 4);
-    const nh3 = 1 + trig * .6;
-    // portal vein path colon -> liver
-    const pv = [[200, 380], [260, 300], [380, 240], [480, 230]];
-    G.duct(pv, 12, {wall: '#5a4ab0', lum: '#2a1a60', wt: 4});
-    G.label(300, 280, 'Portal vein', 210, 230, {fs: 12});
-    // liver
-    G.cell(560, 210, 120, 80, {fill: G.mix('#a04a38', '#9a7a50', cir * .7), edge: '#6a2a20', nuc: false, seed: 4, wob: .04});
-    if (cir > .05) for (let i = 0; i < 7; i++) { ctx.strokeStyle = G.rgba('#f0e8d0', .6 * cir); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(500 + i * 22, 190 + (i % 3) * 22, 14, 0, G.TAU); ctx.stroke(); }
-    G.label(560, 160, cir > .3 ? 'Cirrhotic liver' : 'Liver: NH₃ → urea', 560, 100, {fs: 13});
-    // shunt
-    const sh = cir; if (sh > .05) { G.duct([[380, 240], [420, 140], [560, 90], [700, 120], [760, 170]], 9, {wall: '#7a5ad0', lum: '#30206a', wt: 3, a: sh}); G.label(560, 90, 'Shunt around the liver', 560, 40, {fs: 12, col: '#c0b0ff', a: sh}); }
-    // body vein to brain
-    G.duct([[680, 220], [760, 170], [820, 130]], 10, {wall: '#5a4ab0', lum: '#2a1a60', wt: 3});
-    // ammonia particles along portal
-    const lact = tx;
-    G.flow(Math.round(12 * nh3 * (1 - lact * .6)), 3, u => G.along(pv, u), .35, (x, y) => G.ion(x, y, 'NH₃', '#ffb040', 12));
-    // urea out of liver
-    G.flow(Math.round(8 * (1 - cir * .7)), 5, u => [560 + u * 40, 280 + u * 160], .3, (x, y) => G.ion(x, y, 'Urea', '#7fd6e8', 13));
-    G.label(600, 400, 'Urea → kidney', 640, 460, {fs: 12});
-    // ammonia through shunt to brain
-    const leak = cir * nh3 * (1 - lact * .7);
-    if (leak > .05) G.flow(Math.round(10 * leak), 7, u => G.along([[380, 240], [420, 140], [560, 90], [700, 120], [760, 170], [830, 120]], u), .3, (x, y) => G.ion(x, y, 'NH₃', '#ffb040', 12, Math.min(1, leak)));
-    // brain + astrocytes
-    ctx.save(); ctx.fillStyle = '#c08a9a'; ctx.beginPath(); ctx.ellipse(880, 230, 100, 80, 0, 0, G.TAU); ctx.fill(); ctx.strokeStyle = '#8a5060'; ctx.lineWidth = 2; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(840 + i * 16, 200 + (i % 2) * 40, 22, .3, 2.6); ctx.stroke(); } ctx.restore();
-    const sw = ast * Math.min(1, leak + .2) * (1 - lact * .6);
-    for (let i = 0; i < 4; i++) { const ax = 830 + (i % 2) * 90, ay = 300 + Math.floor(i / 2) * 110 + 40, r = 26 + sw * 18;
-      ctx.strokeStyle = '#d8c0f0'; ctx.lineWidth = 3; for (let k = 0; k < 7; k++) { const a = k / 7 * G.TAU; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + Math.cos(a) * (r + 18), ay + Math.sin(a) * (r + 18)); ctx.stroke(); }
-      G.cell(ax, ay, r, r, {fill: G.mix('#c8b0e8', '#8ab0ff', sw), edge: '#8060b0', nr: .35, seed: i + 7});
-      if (sw > .2) G.swarm(3, i, ax - 15, ay - 15, 30, 30, (x, y) => G.ion(x, y, 'Gln', '#e0e0ff', 10, sw)); }
-    G.label(830, 340, ast > .3 ? 'Astrocytes swell with glutamine' : 'Astrocytes', 760, 580, {fs: 13});
-    // lactulose in colon
-    if (lact > .05) { G.swarm(10, 11, 70, 400, 260, 100, (x, y) => G.ion(x, y, 'NH₄⁺', '#5fe08a', 13, lact)); G.label(200, 450, 'Lactulose: acid traps NH₄⁺ in stool', 200, 300, {fs: 13, col: '#9ff0b0', a: lact}); }
-    if (trig > .3) G.label(120, 520, 'Trigger: bleed, infection, constipation, low K⁺, sedatives', 470, 520, {fs: 12, col: '#ffb090', a: trig});
-    const nh = Math.round(30 + leak * 90); G.readout(20, 20, 210, [['NH₃ ' + nh + ' µmol/L', nh > 60 ? '#ffb03a' : '#5fe08a'], [sw > .5 ? 'Grade 2–3: asterixis' : sw > .2 ? 'Grade 1: muddled' : 'Alert', sw > .2 ? '#ffb090' : '#9fb3c2']], 15);
+  draw(G) {
+    const {ctx} = G; G.bg('#14121a', '#050408');
+    const cir = G.on(2), ast = G.on(3), trig = G.on(4), tx = G.tx, nh3 = 1 + trig * .6, leak = cir * nh3 * (1 - tx * .7), sw = ast * Math.min(1, leak + .2) * (1 - tx * .6), P = [];
+    const at = G.man(230, 455, 1.55, {rest: 0, org: {bowel: [1, ['#a08040', .12 * trig]], liver: [1, [['#c89a58', .5 * cir]]], brain: [1, ['#7a94ff', .35 * sw]], kidneys: [.85]}, over: c => { G.pipe([[4, -34], [2, -58], [-8, -74]], 3.4, '#6a78c8', '#2a3478'); if (cir > .05) { c.save(); c.globalAlpha *= cir; G.pipe([[4, -48], [16, -70], [10, -92], [2, -100]], 2.2, '#9a88e0', '#4a3490'); c.restore(); } G.pipe([[1, -92], [2, -130], [5, -175], [4, -212]], 2.6, '#6a78c8', '#2a3478'); if (cir > .05) for (let i = 0; i < 26; i++) { const a = hash(i) * G.TAU, q = Math.sqrt(hash(i + 5)); c.fillStyle = G.rgba(i % 2 ? '#e0b070' : '#9a5a30', cir * .9); c.beginPath(); c.arc(-18 + Math.cos(a) * 20 * q, -82 + Math.sin(a) * 12 * q, 2.4, 0, G.TAU); c.fill(); } }});
+    const pv = [at(4, -30), at(2, -58), at(-10, -78)], sh = [at(4, -34), at(16, -70), at(10, -92), at(2, -130), at(5, -175), at(2, -226)];
+    G.flow(Math.round(9 * nh3 * (1 - tx * .6)), 3, u => G.along(pv, u), .3, (x, y) => G.dot(x, y, 5, '#ffb040', 6)); if (leak > .05) G.flow(Math.round(14 * leak), 7, u => G.along(sh, u), .16, (x, y) => G.dot(x, y, 5, '#ffb040', 6, Math.min(1, leak))); G.flow(Math.round(7 * (1 - cir * .7)), 5, u => G.along([at(-14, -78), at(-12, -60), at(-24, -50)], u), .25, (x, y) => G.dot(x, y, 5, '#7fd6e8', 5));
+    G.label(...at(-24, -80), cir > .3 ? 'Scarred liver clears little' : 'Liver turns ammonia into urea', 95, 395, {fs: 13}); G.label(...at(10, -22), 'Bowel germs make ammonia', 390, 560, {fs: 13}); if (cir > .2) G.label(...at(13, -78), 'Blood slips past the liver', 425, 370, {fs: 13, col: '#c0b0ff', a: cir}); G.label(...at(12, -236), 'Brain', 90, 60, {fs: 13});
+    // lens 1: brain with star cells round a capillary
+    ctx.save(); ctx.beginPath(); ctx.roundRect(520, 18, 462, 335, 14); ctx.fillStyle = '#3a2436'; ctx.fill(); ctx.save(); ctx.clip(); G.tissue(520, 18, 462, 335, '#6a4458', 6, 60, .6); G.duct([[500, 300], [700, 288], [1000, 305]], 19, {wall: '#c05058', lum: '#6a0c18', wt: 7}); G.flow(9, 12, u => [510 + u * 480, 297 + Math.sin(u * 7) * 6], .1, (x, y, i) => G.rbc(x, y, 10, i)); G.flow(Math.round(3 + 12 * leak), 13, u => [510 + u * 480, 294 + Math.sin(u * 20) * 10], .12, (x, y) => G.dot(x, y, 5, '#ffb040', 6));
+    for (const [x, y, k] of [[640, 150, 0], [850, 165, 1]]) { const r = 34 + sw * 22; ctx.save(); ctx.translate(x, y); ctx.lineCap = 'round'; for (let j = 0; j < 11; j++) { const a = j / 11 * G.TAU + k * .3, L = r + 38 + hash(j + k * 5) * 34, foot = Math.sin(a) > .75, ex = Math.cos(a) * L, ey = foot ? 124 - (k ? 16 : 0) : Math.sin(a) * L; const c = G.mix('#c8a8e8', '#9ab8ff', sw); for (const [w, q] of [[9 + 6 * sw, G.mix(c, '#2a1040', .5)], [6 + 6 * sw, c]]) { ctx.strokeStyle = q; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(ex * .5 + 9 * Math.sin(j * 2), ey * .5, ex * .8, ey * .8); ctx.stroke(); ctx.lineWidth = w * .5; ctx.beginPath(); ctx.moveTo(ex * .78, ey * .78); ctx.lineTo(ex + 7, ey); ctx.moveTo(ex * .78, ey * .78); ctx.lineTo(ex - 9, ey + 5); ctx.stroke(); } if (foot) { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(ex, ey, 20, 6, 0, 0, G.TAU); ctx.fill(); } } ctx.restore(); G.cell(x, y, r, r * .92, {fill: G.mix('#c8a8e8', '#a8c4ff', sw), edge: '#7050a0', nr: .4, seed: k + 7, org: 3}); if (sw > .2) G.swarm(7, k, x - r * .7, y - r * .7, r * 1.4, r * 1.4, (a, b) => G.dot(a, b, 4.5, '#eef0ff', 5, sw)); } ctx.restore(); ctx.strokeStyle = '#7a5a78'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+    G.label(850, 165, sw > .3 ? 'Star cells swell with glutamine' : 'Star cells (astrocytes)', 740, 42, {fs: 13}); G.label(930, 297, leak > .2 ? 'Ammonia reaches the brain' : 'Brain capillary', 880, 335, {fs: 13});
+    // lens 2: bowel
+    ctx.save(); ctx.beginPath(); ctx.roundRect(520, 372, 462, 212, 14); ctx.fillStyle = '#4a3a20'; ctx.fill(); ctx.save(); ctx.clip(); ctx.fillStyle = '#5a4524'; ctx.fillRect(520, 372, 462, 212); G.columnar(515, 990, 508, 58, 1, {w: 40, brush: .5, goblet: 3, fill: '#d8948a'}); G.swarm(20, 2, 540, 386, 420, 100, (x, y, i) => G.germ(x, y, 8, i, '#7ab84a', tx * .5)); G.flow(Math.round(12 * nh3 * (1 - tx * .7)), 14, (u, i) => [545 + hash(i) * 410, 470 + u * 110], .25, (x, y) => G.dot(x, y, 5, '#ffb040', 6)); if (tx > .05) G.swarm(12, 11, 540, 390, 420, 95, (x, y) => G.ion(x, y, 'NH₄', '#5fe08a', 12, tx)); if (trig > .05) G.swarm(9, 15, 540, 400, 420, 90, (x, y, i) => G.rbc(x, y, 9, i, '#8a1420', trig * (1 - tx * .5))); ctx.restore(); ctx.strokeStyle = '#7a6040'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+    G.label(700, 430, tx > .5 ? 'Lactulose traps ammonia in stool' : trig > .3 ? 'Trigger: blood in the gut makes more' : 'Inside the colon', 700, 388, {fs: 13, col: tx > .5 ? '#9ff0b0' : trig > .3 ? '#ffb090' : undefined});
+    const nh = Math.round(30 + leak * 90); G.readout(335, 20, 175, [['NH₃ ' + nh + ' µmol/L', nh > 60 ? '#ffb03a' : '#5fe08a'], [sw > .5 ? 'Flapping hands' : sw > .2 ? 'Muddled' : 'Alert', sw > .2 ? '#ffb090' : '#9fb3c2']], 15);
   }});
 
 S.push({id: 'apap', sim: SIM, lv: 'Cell', title: 'Acetaminophen (Tylenol) overdose inside the liver cell', zout: 'ammonia',
@@ -150,46 +125,28 @@ S.push({id: 'gallstone', sim: SIM, lv: 'Organ', title: 'Gallstones: colic, chole
     {t: 'Acute cholecystitis', d: 'The stone stays stuck. The trapped gallbladder distends, its wall swells and becomes inflamed, then infected: constant pain over 6 hours, fever, <b>Murphy\'s sign</b>, thick wall and fluid around it on ultrasound. Bilirubin is usually normal because the main duct is open.'},
     {t: 'Stone in the common bile duct', d: 'A stone that passes into the <b>common bile duct</b> blocks all bile: jaundice, dark urine, pale stools, high bilirubin and ALP. If it sits at the ampulla it can cause <b>gallstone pancreatitis</b>. Infection behind the block is <b>cholangitis</b>: fever, jaundice and RUQ pain (Charcot), then confusion and shock (Reynolds).'}],
   tx: {on: 'ERCP, antibiotics, cholecystectomy', d: 'Cholangitis: fluids, broad antibiotics and urgent <b>ERCP</b> (sphincterotomy and balloon sweep, or a stent) to drain the duct. Cholecystitis: antibiotics and laparoscopic <b>cholecystectomy</b> within 72 hours, or a percutaneous drain in patients too sick for surgery.', at: 1},
-  draw(G) { const {ctx} = G; G.bg('#14140f', '#050504');
-    const colic = G.on(1), chole = G.on(2), cbd = G.on(3), tx = G.tx;
-    // liver
-    ctx.fillStyle = '#8a3a2c'; ctx.beginPath(); ctx.moveTo(40, 40); ctx.quadraticCurveTo(500, -10, 760, 60); ctx.quadraticCurveTo(700, 170, 420, 200); ctx.quadraticCurveTo(140, 220, 40, 160); ctx.fill();
-    G.text(220, 110, 'LIVER', {fs: 15, col: '#f0c0b0'});
-    const jaun = cbd * (1 - tx);
-    // hepatic ducts
-    const hd = [[300, 120], [400, 190], [470, 230]], hd2 = [[620, 110], [540, 190], [470, 230]];
-    const bileC = G.mix('#3a8a30', '#2a6a20', 0);
-    G.duct(hd, 9, {wall: '#c8b070', lum: bileC, wt: 4}); G.duct(hd2, 9, {wall: '#c8b070', lum: bileC, wt: 4});
-    // CBD
-    const cbdP = [[470, 230], [480, 330], [500, 430], [520, 500]];
-    const dil = 1 + jaun * .9;
-    G.duct(cbdP, 11 * dil, {wall: '#c8b070', lum: bileC, wt: 5});
-    // cystic duct + gallbladder
-    const cy = [[470, 300], [400, 320], [340, 340]]; G.duct(cy, 7, {wall: '#c8b070', lum: bileC, wt: 4});
-    const gbS = 1 + chole * .35 * (1 - tx * .7);
-    ctx.save(); ctx.translate(250, 380); ctx.rotate(-.5);
-    const gg = ctx.createRadialGradient(-20, -20, 10, 0, 0, 120 * gbS); gg.addColorStop(0, '#5a9a40'); gg.addColorStop(1, '#2a5a20');
-    ctx.fillStyle = gg; ctx.beginPath(); ctx.ellipse(0, 0, 120 * gbS, 62 * gbS, 0, 0, G.TAU); ctx.fill();
-    ctx.strokeStyle = G.mix('#a0c070', '#e04030', chole * (1 - tx)); ctx.lineWidth = 6 + chole * 14 * (1 - tx * .6); ctx.stroke();
-    for (let i = 0; i < 5; i++) { ctx.fillStyle = '#e8d890'; ctx.beginPath(); ctx.ellipse(-50 + i * 22, 20 - (i % 2) * 16, 12, 10, i, 0, G.TAU); ctx.fill(); ctx.strokeStyle = '#a09050'; ctx.lineWidth = 2; ctx.stroke(); }
-    ctx.restore();
-    G.label(200, 410, chole > .3 ? 'Swollen, inflamed gallbladder' : 'Gallbladder with stones', 160, 560, {fs: 13, col: chole > .3 && tx < .5 ? '#ff9090' : undefined});
-    if (chole > .2 && tx < .5) G.glow(250, 380, 180, '#ff4020', .25 * chole);
-    // stones: one in cystic duct neck (colic/chole) and one in CBD
-    const neck = colic * (1 - cbd * .0);
-    if (neck > .05 && !(tx > .5)) { G.dot(360, 336, 11 * neck, '#f0e0a0', 0); G.label(360, 336, 'Stone in the cystic duct', 330, 250, {fs: 12}); }
-    if (cbd > .05) { const sp = G.along(cbdP, tx > .5 ? 1.2 : .82); if (tx < .9) G.dot(sp[0], sp[1], 14, '#f0e0a0', 0, 1 - tx); G.label(sp[0], sp[1], tx > .5 ? 'Stone swept out at ERCP' : 'Stone blocking the common bile duct', 760, 420, {fs: 13}); }
-    // bile flow
-    const flowOK = (1 - jaun) * (1 - colic * .3);
-    G.flow(Math.round(4 + flowOK * 10), 3, u => G.along(cbdP, u), .35, (x, y) => G.dot(x, y, 4, '#9ae070', 4));
-    // duodenum
-    G.duct([[420, 540], [560, 520], [700, 540]], 30, {wall: '#d89a8a', lum: '#5a3028'}); G.label(620, 525, 'Duodenum (ampulla)', 700, 580, {fs: 12});
-    // bacteria for cholangitis
-    if (cbd > .4 && tx < .7) { G.swarm(10, 7, 460, 260, 50, 200, (x, y, i) => { ctx.save(); ctx.translate(x, y); ctx.rotate(i); ctx.fillStyle = G.rgba('#ff9060', cbd * (1 - tx)); ctx.beginPath(); ctx.ellipse(0, 0, 7, 3, 0, 0, G.TAU); ctx.fill(); ctx.restore(); }, 3); G.label(490, 360, 'Infected bile: cholangitis', 680, 330, {fs: 12, col: '#ffb090', a: cbd * (1 - tx)}); }
-    // skin colour patch for jaundice
-    ctx.fillStyle = G.mix('#d8a890', '#e0c040', jaun); ctx.beginPath(); ctx.arc(900, 120, 50, 0, G.TAU); ctx.fill(); G.text(900, 190, 'Skin / sclera', {fs: 12, col: '#9fb3c2'});
+  draw(G) {
+    const {ctx} = G; G.bg('#16140f', '#060504');
+    const colic = G.on(1), chole = G.on(2), cbd = G.on(3), tx = G.tx, jaun = cbd * (1 - tx), bile = '#5a7a1c', W = '#c9b878', stone = (x, y, r, a = 1) => { ctx.save(); ctx.globalAlpha *= a; const g = ctx.createRadialGradient(x - r * .4, y - r * .5, 1, x, y, r * 1.1); g.addColorStop(0, '#fbeeb8'); g.addColorStop(.5, '#c8a050'); g.addColorStop(1, '#5a3c14'); ctx.fillStyle = g; ctx.beginPath(); for (let i = 0; i < 9; i++) { const an = i / 9 * G.TAU + r, q = r * (.9 + hash(i + r) * .2); ctx.lineTo(x + Math.cos(an) * q, y + Math.sin(an) * q); } ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(70,40,10,.7)'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.restore(); };
+    G.art('liver', 345, 190, 640, {tint: ['#5a7a20', .12 * jaun]});
+    G.art('panc', 830, 545, 1); const dil = 1 + jaun * .9;
+    // ducts: left and right liver ducts, common bile duct, cystic duct
+    const cbdP = [[480, 200], [486, 300], [500, 400], [548, 492]], cys = [[484, 290], [440, 300], [400, 330], [366, 326]];
+    G.tree([[[[330, 110], [420, 160], [478, 220]], 8 + jaun * 5], [[[630, 100], [545, 150], [482, 220]], 8 + jaun * 5], [[[478, 205], [486, 300], [500, 400], [552, 496]], 11 * dil], [cys, 7]], {wall: W, lum: bile});
+    // gallbladder
+    const gb = 1 + chole * .22 * (1 - tx * .7), hot = chole * (1 - tx * .8); ctx.save(); ctx.translate(262, 392); ctx.rotate(-.55); const bag = q => { ctx.beginPath(); ctx.moveTo(126 * gb, -6); ctx.bezierCurveTo(90 * gb, -24 * gb - q, 30, -66 * gb - q, -50, -66 * gb - q); ctx.bezierCurveTo(-130 * gb - q, -62 * gb, -130 * gb - q, 62 * gb, -50, 66 * gb + q); ctx.bezierCurveTo(30, 66 * gb + q, 90 * gb, 30 * gb + q, 126 * gb, 8); ctx.closePath(); };
+    for (const [q, c] of [[13 + 16 * hot, G.mix('#5a6a38', '#6a1a18', hot)], [10 + 14 * hot, G.mix('#a8b070', '#d8584a', hot)], [4 + 5 * hot, G.mix('#d8d49a', '#f0a088', hot)], [0, '#3e5a14']]) { bag(q); ctx.fillStyle = c; ctx.fill(); } ctx.save(); bag(0); ctx.clip(); const gg = ctx.createRadialGradient(-50, -20, 10, -30, 0, 130); gg.addColorStop(0, '#93b03a'); gg.addColorStop(1, '#3a5210'); ctx.fillStyle = gg; ctx.fillRect(-160, -100, 320, 200); if (chole * (1 - tx) > .2) for (let i = 0; i < 14; i++) G.dot(-100 + hash(i) * 180, -44 + hash(i + 4) * 88, 4, '#e8e0b0', 0, .6 * hot); ctx.restore(); for (let i = 0; i < 9; i++) stone(-92 + (i % 5) * 25 + (i > 4 ? 12 : 0), 38 - (i > 4 ? 21 : 0) - Math.abs(i % 5 - 2) * -3, 13 + (i % 3) * 2); ctx.restore();
+    if (hot > .2) G.glow(250, 395, 190, '#ff4020', .22 * hot); G.label(196, 400, chole > .3 ? 'Swollen, inflamed gallbladder' : 'Gallbladder with stones', 130, 570, {fs: 13, col: hot > .3 ? '#ff9090' : undefined});
+    if (colic > .05 && tx < .5) { stone(376, 328, 13, colic); G.label(376, 322, 'Stone stuck in the neck', 90, 300, {fs: 13}); }
+    // duodenum curling round the pancreas head
+    G.duct([[690, 330], [600, 345], [552, 420], [560, 540], [680, 575], [800, 570]], 30, {wall: '#d8948a', lum: '#6a3a30', wt: 13}); G.art('panc', 745, 470, 235); G.pipe([[850, 445], [720, 475], [600, 500]], 4, '#d8c49a', '#b8a060'); G.tree([[[[494, 380], [512, 440], [560, 500]], 11 * dil]], {wall: W, lum: bile}); G.label(690, 578, 'Duodenum', 640, 588, {fs: 13}); G.label(800, 460, 'Pancreas', 900, 400, {fs: 13});
+    if (cbd > .05) { const sp = [545, 484]; stone(sp[0] + tx * 40, sp[1] + tx * 30, 15, 1 - tx * .95); G.label(sp[0], sp[1], tx > .5 ? 'Stone taken out by ERCP' : 'Stone blocks the bile duct', 400, 560, {fs: 13, col: tx > .5 ? '#9ff0b0' : undefined}); }
+    G.flow(Math.round(4 + (1 - jaun) * (1 - colic * .3) * 12), 3, u => G.along([[480, 200], [486, 300], [500, 400], [552, 496]], u * (1 - jaun * .15)), .2 * (1 - jaun * .85), (x, y) => G.dot(x, y, 4, '#d8f070', 4));
+    if (cbd > .4 && tx < .7) { for (let i = 0; i < 12; i++) { const p = G.along(cbdP, hash(i) * .8); G.germ(p[0] + (hash(i + 3) - .5) * 18, p[1], 4.5, i + G.t * .3, '#e87a4a', 1 - cbd * (1 - tx)); } G.label(500, 390, 'Infected bile (cholangitis)', 800, 300, {fs: 13, col: '#ffb090', a: cbd * (1 - tx)}); }
+    // the eye turns yellow
+    ctx.save(); ctx.translate(880, 95); const eye = () => { ctx.beginPath(); ctx.moveTo(-78, 6); ctx.quadraticCurveTo(-10, -56, 78, -2); ctx.quadraticCurveTo(10, 46, -78, 6); ctx.closePath(); }; ctx.fillStyle = G.mix('#d8a890', '#d8b468', jaun); ctx.beginPath(); ctx.ellipse(0, 0, 100, 66, 0, 0, G.TAU); ctx.fill(); eye(); ctx.fillStyle = G.mix('#f6f2ee', '#f0d040', jaun); ctx.fill(); ctx.save(); eye(); ctx.clip(); const ig = ctx.createRadialGradient(0, -4, 6, 0, -4, 30); ig.addColorStop(0, '#2a1408'); ig.addColorStop(.38, '#2a1408'); ig.addColorStop(.42, '#8a5a30'); ig.addColorStop(.9, '#5a3416'); ig.addColorStop(1, '#2a1608'); ctx.fillStyle = ig; ctx.beginPath(); ctx.arc(0, -4, 30, 0, G.TAU); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.beginPath(); ctx.arc(-9, -14, 5, 0, G.TAU); ctx.fill(); ctx.restore(); eye(); ctx.strokeStyle = '#5a2c1c'; ctx.lineWidth = 3; ctx.stroke(); ctx.restore(); G.text(880, 180, jaun > .3 ? 'Yellow eyes' : 'White of the eye is clear', {fs: 13});
     const bili = (0.6 + jaun * 5.4).toFixed(1), alp = Math.round(80 + jaun * 360 + chole * 30);
-    G.readout(780, 230, 205, [['Bilirubin ' + bili + ' mg/dL', bili > 1.2 ? '#ffb03a' : '#5fe08a'], ['ALP ' + alp, alp > 130 ? '#ffb03a' : '#5fe08a'], ['WBC ' + (7 + chole * 8 + cbd * 4 * (1 - tx)).toFixed(0), chole > .3 ? '#ffb03a' : '#5fe08a']], 15);
+    G.readout(800, 205, 188, [['Bilirubin ' + bili, bili > 1.2 ? '#ffb03a' : '#5fe08a'], ['ALP ' + alp + '  WBC ' + (7 + chole * 8 + cbd * 4 * (1 - tx)).toFixed(0), alp > 130 || chole > .3 ? '#ffb03a' : '#5fe08a']], 15);
   }});
 
 S.push({id: 'sbo', sim: SIM, lv: 'Organ', title: 'Small bowel obstruction: distension, third spacing and strangulation', zin: 'ischaemia',
@@ -200,33 +157,27 @@ S.push({id: 'sbo', sim: SIM, lv: 'Organ', title: 'Small bowel obstruction: diste
     {t: 'Distension and third spacing', d: 'The stretched wall stops absorbing and starts <b>secreting</b>. Liters of fluid sit in the lumen, the patient vomits: dehydration, low K⁺ and Cl⁻, a metabolic <b>alkalosis</b>, rising creatinine. X-ray: dilated loops with air–fluid levels.'},
     {t: 'Strangulation', d: 'Pressure in the wall and a twisted mesentery choke first the veins, then the arteries. The wall goes dusky, then black: constant pain, fever, tachycardia, rising <b>lactate</b>, peritonism. This is a surgical emergency.'}],
   tx: {on: 'Drip and suck (NG + IV fluid)', d: 'A <b>nasogastric tube</b> on suction empties the stomach and upper bowel, stops vomiting and lowers wall tension. <b>IV fluid with potassium</b> replaces the losses. Water-soluble contrast helps predict which adhesive obstructions will settle. Signs of strangulation, closed loop or a hernia mean <b>surgery</b>, not waiting.', at: 1},
-  draw(G) { const {ctx} = G; G.bg('#141012', '#050404');
-    const blk = G.on(1), dist = G.on(2), str = G.on(3), tx = G.tx;
-    const d = dist * (1 - tx * .55);
-    // proximal dilated loops, distal collapsed loops
-    const prox = [[60, 120], [260, 100], [420, 150], [300, 250], [120, 280], [100, 400], [300, 430], [470, 380]];
-    const dis = [[600, 380], [760, 430], [900, 380], [880, 260], [720, 230], [860, 140]];
-    const pr = 26 + d * 30 + blk * 4;
-    const pcol = G.mix(G.mix('#d88a80', '#a04060', d * .4), '#3a2430', str * (1 - tx * .3));
-    G.duct(prox, pr, {wall: pcol, lum: '#3a2018', wt: 6 - d * 3});
-    G.duct(dis, 22 - blk * 8, {wall: '#d88a80', lum: '#3a2018', wt: 6});
-    // band
-    if (blk > .05) { ctx.save(); ctx.globalAlpha = blk; ctx.strokeStyle = '#f0e8d8'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(500, 300); ctx.quadraticCurveTo(540, 390, 560, 460); ctx.stroke(); ctx.restore(); G.label(540, 390, 'Adhesion band', 600, 520, {fs: 13}); }
-    G.duct([[470, 380], [535, 385], [600, 380]], 8 + (1 - blk) * 16, {wall: '#d88a80', lum: '#3a2018', wt: 5});
-    // air-fluid levels in proximal loops
-    if (d > .1) for (const [x, y] of [[260, 100], [300, 250], [120, 280], [300, 430]]) { ctx.fillStyle = G.rgba('#7a5a30', .9 * d); ctx.fillRect(x - pr * .8, y, pr * 1.6, pr * .6); ctx.strokeStyle = G.rgba('#ffffff', .7 * d); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x - pr * .8, y); ctx.lineTo(x + pr * .8, y); ctx.stroke(); }
-    if (d > .2) G.label(300, 250, 'Dilated loops, air–fluid levels', 330, 40, {fs: 13});
-    // peristalsis contents
-    const go = 1 - blk * .92;
-    G.flow(14, 2, u => G.along(prox, u), .15 + go * .2, (x, y, i) => G.dot(x, y, 6, '#c0a060', 0, .8));
-    G.flow(Math.round(2 + go * 12), 6, u => G.along(dis, u), .3, (x, y) => G.dot(x, y, 5, '#c0a060', 0, .8));
-    G.label(860, 140, blk > .3 ? 'Collapsed bowel beyond the block' : 'Downstream bowel', 820, 70, {fs: 12});
-    // fluid leaving (third space)
-    if (d > .2) G.flow(10, 9, (u, i) => { const p = G.along(prox, hash(i)); return [p[0] + (hash(i + 3) - .5) * 80 * u, p[1] + u * 60]; }, .3, (x, y) => G.ion(x, y, 'H₂O', '#60c0ff', 11, d * .8));
-    if (str > .2 && tx < .8) { G.glow(200, 330, 200, '#5a1030', .4 * str); G.label(120, 400, 'Dusky, strangulated loop', 140, 560, {fs: 13, col: '#ff9090', a: str}); }
-    if (tx > .05) { G.duct([[980, 20], [700, 30], [420, 60], [270, 98]], 4, {wall: '#e0e8f0', lum: '#a0b0c0', wt: 2, a: tx}); G.flow(8, 3, u => G.along([[270, 98], [420, 60], [700, 30], [980, 20]], u), .5, (x, y) => G.dot(x, y, 4, '#c0a060', 0, tx)); G.label(700, 30, 'NG tube on suction', 760, 110, {fs: 12, col: '#9ff0b0', a: tx}); }
+  draw(G) {
+    const {ctx} = G; G.bg('#1a1010', '#070404');
+    const blk = G.on(1), dist = G.on(2), str = G.on(3), tx = G.tx, d = dist * (1 - tx * .55), sd = str * (1 - tx * .3);
+    // belly wall round the picture, then the loops
+    G.glow(500, 300, 620, '#7a2a28', .55);
+    const loop = (P, r, col, a = 1) => { ctx.save(); ctx.globalAlpha *= a; const path = () => { ctx.beginPath(); ctx.moveTo(...P[0]); for (let i = 1; i < P.length - 1; i++) ctx.quadraticCurveTo(P[i][0], P[i][1], (P[i][0] + P[i + 1][0]) / 2, (P[i][1] + P[i + 1][1]) / 2); ctx.lineTo(...P[P.length - 1]); }; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; for (const [q, c] of [[1.09, G.mix(col, '#1a0408', .65)], [1, G.mix(col, '#5a0c18', .3)], [.86, col], [.6, G.mix(col, '#ffe0d4', .22)], [.3, G.mix(col, '#fff0ea', .42)]]) { path(); ctx.strokeStyle = c; ctx.lineWidth = 2 * r * q; ctx.stroke(); }
+      let L = 0; for (let i = 1; i < P.length; i++) L += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); const n = Math.round(L / 17), S = []; for (let i = 0; i <= n; i++) S.push(G.along(P, i / n)); for (let k = 0; k < 3; k++) for (let i = 1; i < n; i++) S[i] = [(S[i - 1][0] + S[i][0] * 2 + S[i + 1][0]) / 4, (S[i - 1][1] + 2 * S[i][1] + S[i + 1][1]) / 4]; for (let i = 1; i < n; i++) { const an = Math.atan2(S[i + 1][1] - S[i - 1][1], S[i + 1][0] - S[i - 1][0]); ctx.save(); ctx.translate(...S[i]); ctx.rotate(an); ctx.strokeStyle = G.rgba(G.mix(col, '#3a0410', .6), .32); ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, 0, 4, r * .93, 0, -1.4, 1.4); ctx.stroke(); if (i % 5 === 2) { ctx.strokeStyle = G.rgba(G.mix('#c82a34', '#3a1030', sd), .7); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(0, r * .9); ctx.quadraticCurveTo(-7, r * .4, 3, r * .1); ctx.moveTo(-4, r * .5); ctx.quadraticCurveTo(-12, r * .3, -10, 0); ctx.stroke(); } ctx.restore(); } ctx.restore(); };
+    const prox = [[-40, 110], [200, 84], [430, 130], [370, 262], [120, 262], [80, 400], [270, 440], [480, 385]], dis = [[610, 385], [780, 455], [930, 400], [900, 280], [720, 250], [740, 140], [1040, 130]], pr = 34 + d * 26 + blk * 5, col = G.mix(G.mix('#e09488', '#c06a72', d * .5), '#4a2038', sd);
+    // fan of vessels in the mesentery
+    for (let i = 0; i < 9; i++) G.pipe([[300, 350], [210 + i * 22, 300 + (i % 2) * 70], G.along(prox, .25 + i * .075)], 2.6, G.mix('#d06058', '#5a2a48', sd), G.mix('#a01824', '#2a0c20', sd));
+    loop([[480, 385], [545, 388], [612, 385]], 15 + (1 - blk * (1 - tx * .2)) * 18, G.mix('#e09488', '#a05058', blk)); loop(dis, 33 - blk * 10, '#e09488');  loop(prox, pr, col);
+    if (blk > .05) { ctx.save(); ctx.globalAlpha *= blk; ctx.lineCap = 'round'; for (const [w, c] of [[17, '#8a6a58'], [13, '#ead8c4'], [5, '#fff6ea']]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(505, 268); ctx.quadraticCurveTo(552, 380, 566, 520); ctx.stroke(); } ctx.restore(); G.label(555, 440, 'Scar band squeezes the bowel', 640, 555, {fs: 13}); } else G.label(545, 388, 'Food moves on freely', 600, 540, {fs: 13});
+    // lens: what is inside a swollen loop
+    { const x = 700, y = 130; const ex = 575, ey = 150; ctx.save(); ctx.beginPath(); ctx.arc(ex, ey, 118, 0, G.TAU); ctx.fillStyle = '#1a0c0c'; ctx.fill(); ctx.save(); ctx.clip(); const r = 62 + d * 34; ctx.translate(ex, ey); ctx.fillStyle = G.mix(col, '#5a0c18', .2); ctx.beginPath(); ctx.arc(0, 0, r + 18 - d * 8, 0, G.TAU); ctx.fill(); ctx.fillStyle = G.mix(col, '#ffe0d4', .3); ctx.beginPath(); ctx.arc(0, 0, r + 6, 0, G.TAU); ctx.fill(); ctx.fillStyle = '#2a1412'; ctx.beginPath(); for (let i = 0; i <= 120; i++) { const a = i / 120 * G.TAU, q = r - (1 - d * .8) * 9 * Math.abs(Math.sin(a * 11)); ctx.lineTo(Math.cos(a) * q, Math.sin(a) * q); } ctx.closePath(); ctx.fill(); ctx.clip(); const lev = 34 - d * 34 - Math.sin(G.t) * 2; ctx.fillStyle = '#a88a3c'; ctx.fillRect(-120, lev, 240, 200); ctx.fillStyle = '#d8c070'; ctx.fillRect(-120, lev, 240, 4); for (let i = 0; i < 9 * d + 4; i++) G.dot(-50 + hash(i) * 100, 46 + hash(i + 4) * 24, 5 + hash(i) * 4, ['#8a6a2c', '#c0a050', '#6a7a3a'][i % 3], 0); ctx.restore(); ctx.strokeStyle = '#e8d8c8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(ex, ey, 118, 0, G.TAU); ctx.stroke(); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(408, 190); ctx.lineTo(464, 175); ctx.stroke(); ctx.restore(); G.text(ex, 20, d > .3 ? 'Inside: gas on top, fluid below' : 'Inside a loop', {fs: 13}); }
+    const go = 1 - blk * .92; if (go > .3) { G.flow(10, 2, u => G.along(prox, u), .06, (x, y) => G.glow(x, y, 22, '#ffe0a0', .35)); G.flow(9, 6, u => G.along(dis, u), .06, (x, y) => G.glow(x, y, 20, '#ffe0a0', .35)); }
+    G.label(840, 262, blk > .3 ? 'Empty, collapsed bowel' : 'Bowel further down', 850, 340, {fs: 13});
+    if (d > .2) { G.flow(12, 9, (u, i) => { const p = G.along(prox, hash(i)); return [p[0] + (hash(i + 3) - .5) * 60 * u, p[1] + pr + u * 40]; }, .2, (x, y) => G.dot(x, y, 5, '#7ad0ff', 6, d * .85)); G.label(120, 330, 'Fluid leaks out of the blood', 150, 525, {fs: 13, a: d}); }
+    if (str > .2 && tx < .8) G.label(300, 445, 'Dark loop: blood supply cut off', 330, 580, {fs: 13, col: '#ff9090', a: str});
+    if (tx > .05) { ctx.save(); ctx.globalAlpha *= tx; ctx.lineCap = 'round'; for (const [w, c] of [[11, '#4a6a78'], [8, '#d8eef6'], [4, '#c0a060']]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(-10, 40); ctx.quadraticCurveTo(140, 40, 250, 98); ctx.stroke(); } ctx.restore(); G.flow(8, 3, u => G.along([[250, 98], [140, 48], [-10, 40]], u), .3, (x, y) => G.dot(x, y, 3.5, '#e8c878', 0, tx)); G.label(120, 48, 'Stomach tube on suction', 210, 24, {fs: 13, col: '#9ff0b0', a: tx}); }
     const k = (4.2 - d * 1.0 + tx * .5).toFixed(1), lac = (1 + str * 4 * (1 - tx * .2)).toFixed(1);
-    G.readout(640, 500, 300, [['K⁺ ' + k + '  HCO₃⁻ ' + Math.round(24 + d * 8 - str * 10), k < 3.5 ? '#ffb03a' : '#5fe08a'], ['Lactate ' + lac + (str > .5 ? '  → operating room' : ''), lac > 2 ? '#ff6060' : '#5fe08a']], 15);
+    G.readout(745, 510, 240, [['K⁺ ' + k + '  HCO₃⁻ ' + Math.round(24 + d * 8 - str * 10), k < 3.5 ? '#ffb03a' : '#5fe08a'], ['Lactate ' + lac + (str > .5 ? ': operate now' : ''), lac > 2 ? '#ff6060' : '#5fe08a']], 15);
   }});
 
 S.push({id: 'ischaemia', sim: SIM, lv: 'Tissue', title: 'Mesenteric ischemia: pain out of proportion', zout: 'sbo',
@@ -237,30 +188,22 @@ S.push({id: 'ischaemia', sim: SIM, lv: 'Tissue', title: 'Mesenteric ischemia: pa
     {t: 'Mucosa dies first', d: 'Within hours the villus tips slough. Bacteria and toxins cross the broken lining. Bloody diarrhea may appear. Lactate often rises late; a normal lactate does not exclude it. CT angiography is the test.'},
     {t: 'Transmural infarction', d: 'After 6–12 hours the whole wall dies: peritonitis, perforation, septic shock.'}],
   tx: {on: 'Heparin and revascularize', d: 'Immediate <b>heparin</b>, fluids, broad antibiotics, then open the artery (embolectomy or endovascular stent) and <b>resect dead bowel</b>, often with a second-look operation at 24–48 hours. For non-occlusive ischemia: treat the shock and reduce vasoconstrictors where possible.', at: 1},
-  draw(G) { const {ctx} = G; G.bg('#141012', '#050404');
-    const occ = G.on(1), muc = G.on(2), trans = G.on(3), tx = G.tx;
-    const isch = occ * (1 - tx * .8);
-    // villi row
-    for (let i = 0; i < 6; i++) { const x = 90 + i * 115, tip = 120, base = 420, dead = Math.min(1, muc * (1 - tx * .7) * 1.2);
-      const top = tip + dead * 120 * (i % 2 ? 1 : .8);
-      ctx.fillStyle = G.mix('#e8a0a0', '#3a2a34', isch * .6 + dead * .3); ctx.beginPath(); ctx.moveTo(x - 40, base); ctx.lineTo(x - 34, top + 30); ctx.quadraticCurveTo(x, top - 10, x + 34, top + 30); ctx.lineTo(x + 40, base); ctx.fill();
-      // artery up, vein down
-      ctx.strokeStyle = G.mix('#e02030', '#5a2030', isch); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x - 10, base); ctx.lineTo(x - 10, top + 40); ctx.lineTo(x + 10, top + 40); ctx.stroke();
-      ctx.strokeStyle = '#5050b0'; ctx.beginPath(); ctx.moveTo(x + 10, top + 40); ctx.lineTo(x + 10, base); ctx.stroke();
-      G.flow(4, i, u => u < .5 ? [x - 10, base - u * 2 * (base - top - 40)] : [x + 10, top + 40 + (u - .5) * 2 * (base - top - 40)], .5 * (1 - isch * .9), (px, py) => G.rbc(px, py, 5, 0, '#c0202c'));
-      if (dead > .2) G.swarm(4, i + 5, x - 30, top - 30, 60, 40, (px, py) => G.dot(px, py, 5, '#6a4a3a', 0, dead)); }
-    G.label(90, 130, 'Villus tip (least oxygen)', 120, 40, {fs: 13});
-    // wall below
-    G.tissue(0, 420, 1000, 60, G.mix('#e8b0a8', '#3a2a34', trans * (1 - tx)), 3, 60);
-    ctx.fillStyle = G.mix('#b04a48', '#2a1a20', trans * (1 - tx)); ctx.fillRect(0, 480, 1000, 40);
-    // SMA with embolus
-    G.duct([[600, 590], [700, 560], [820, 545], [990, 545]], 14, {wall: '#c43a40', lum: G.mix('#8a1018', '#2a1014', isch), wt: 5});
-    if (occ > .05 && tx < .9) { G.dot(760, 552, 13, '#7a1a20', 0, 1 - tx); G.label(760, 552, 'Embolus in the SMA (from AF)', 700, 450, {fs: 13}); }
-    if (tx > .05) { G.flow(10, 3, u => [990 - u * 380, 545 + u * 40], .5, (x, y) => G.rbc(x, y, 7, 0, '#d0202c', tx)); G.label(860, 545, 'Artery reopened', 880, 470, {fs: 13, col: '#9ff0b0', a: tx}); }
-    if (muc > .2 && tx < .7) G.swarm(10, 9, 60, 60, 760, 80, (x, y, i) => { ctx.save(); ctx.translate(x, y); ctx.rotate(i); ctx.fillStyle = G.rgba('#9ad070', muc); ctx.beginPath(); ctx.ellipse(0, 0, 8, 3.5, 0, 0, G.TAU); ctx.fill(); ctx.restore(); });
-    if (trans > .2 && tx < .5) G.label(300, 500, 'Whole wall dying: perforation risk', 300, 575, {fs: 13, col: '#ff9090', a: trans});
+  draw(G) {
+    const {ctx} = G; G.bg('#1a1210', '#080504');
+    const occ = G.on(1), muc = G.on(2), trans = G.on(3), tx = G.tx, isch = occ * (1 - tx * .8), dead = Math.min(1, muc * (1 - tx * .7) * 1.2), W = 106, base = 340;
+    G.gutwall(0, base, 1000, {h: 150, dead: Math.max(isch * .25, trans * (1 - tx * .7))}); ctx.fillStyle = 'rgba(20,10,16,' + .0 + ')';
+    for (let i = 0; i < 7; i++) { const x = 60 + i * 148, h = 262 * (1 - dead * .45 * (i % 2 ? 1 : .8)), t = G.villus(x, base, h, W, {sick: isch * .45 + dead * .55});
+      G.flow(5, i, u => u < .5 ? [x - 17, base - u * 2 * (h - 44)] : [x + 17, base - (1 - u) * 2 * (h - 44)], .1 * (1 - isch * .95), (px, py) => G.rbc(px, py, 5.5, 0, G.mix('#e0303a', '#5a2a34', isch)));
+      if (dead > .2) { G.swarm(6, i + 5, x - 46, t - 50, 92, 46, (px, py, k) => G.cell(px, py, 8, 7, {fill: '#8a6a64', edge: '#4a3434', org: 0, alpha: dead, seed: k})); } }
+    G.label(60, 95 + dead * 100, dead > .3 ? 'Tips die first and shed' : 'Tip: gets the least oxygen', 140, 28, {fs: 13});
+    // the feeding artery with a branch up into the wall
+    const lum = G.mix('#8a1018', '#3a1418', isch); G.tree([[[[1010, 552], [860, 552], [560, 552], [-10, 552]], 21], [[[250, 552], [240, 520], [240, 488]], 9], [[[480, 552], [470, 520], [470, 488]], 9]], {wall: '#d27a72', lum});
+    if (occ > .05) { if (tx < .9) { G.clot(760, 552, 46, 19, occ * (1 - tx)); } G.label(748, 545, tx > .5 ? 'Artery reopened' : 'Clot from the heart blocks the artery', 660, 515, {fs: 13, col: tx > .5 ? '#9ff0b0' : undefined}); } else G.label(700, 552, 'Mesenteric artery', 700, 515, {fs: 13});
+    G.flow(Math.round(18 * (1 - isch * .55)), 3, u => [1010 - u * (isch > .5 ? 205 : 1030), 552 + Math.sin(u * 20) * 7], isch > .5 ? .05 : .14, (x, y, i) => G.rbc(x, y, 10, i));
+    if (muc > .2 && tx < .7) G.swarm(14, 9, 40, 30, 740, 130, (x, y, i) => G.germ(x, y, 6, i, '#7ac05a', 1 - muc));
+    if (trans > .2 && tx < .5) G.label(330, 430, 'Whole wall dying: it can burst', 200, 580, {fs: 13, col: '#ff9090', a: trans});
     const lac = (1 + muc * 1.6 + trans * 5 - tx * 4 * muc).toFixed(1);
-    G.readout(800, 64, 190, [['Pain ' + (occ > .3 ? '10/10' : '0/10'), occ > .3 ? '#ffb03a' : '#5fe08a'], ['Belly ' + (trans > .5 ? 'rigid' : 'soft'), trans > .5 ? '#ff6060' : '#9fb3c2'], ['Lactate ' + lac, lac > 2 ? '#ff6060' : '#5fe08a']], 15);
+    G.readout(815, 20, 170, [['Pain ' + (occ > .3 ? '10/10' : '0/10'), occ > .3 ? '#ffb03a' : '#5fe08a'], ['Belly ' + (trans > .5 ? 'rigid' : 'soft'), trans > .5 ? '#ff6060' : '#9fb3c2'], ['Lactate ' + lac, lac > 2 ? '#ff6060' : '#5fe08a']], 15);
   }});
 
 S.push({id: 'cdiff', sim: SIM, lv: 'Tissue', title: 'C. difficile colitis: toxins and pseudomembranes', zout: 'ibd',
@@ -271,30 +214,21 @@ S.push({id: 'cdiff', sim: SIM, lv: 'Tissue', title: 'C. difficile colitis: toxin
     {t: 'Toxins A and B', d: 'The bacteria release <b>toxins A and B</b>, which disable the colon cells\' cytoskeleton. Tight junctions open, cells die, fluid pours out: watery diarrhea, cramps, fever, a high white count.'},
     {t: 'Pseudomembranes', d: 'Fibrin, mucus, white cells and dead cells form yellow-white plaques (<b>pseudomembranes</b>). Severe disease: WBC above 15, creatinine above 1.5; fulminant: shock, ileus, <b>toxic megacolon</b>.'}],
   tx: {on: 'Oral vancomycin or fidaxomicin', d: 'Stop the trigger antibiotic if you can. Give <b>oral vancomycin</b> (it stays in the gut) or <b>fidaxomicin</b> (fewer relapses). Fulminant: higher-dose oral or rectal vancomycin plus IV metronidazole, and surgery (colectomy or loop ileostomy) for megacolon or perforation. Contact precautions and soap-and-water hand washing. Fecal transplant for repeated relapses.', at: 2},
-  draw(G) { const {ctx} = G; G.bg('#14120f', '#050504');
-    const abx = G.on(1), tox = G.on(2), psm = G.on(3), tx = G.tx;
-    // crypts row
-    const cy = 340; ctx.fillStyle = G.mix('#e8a8a0', '#c04048', tox * (1 - tx * .7)); ctx.fillRect(0, cy, 1000, 180);
-    for (let i = 0; i < 9; i++) { const x = 60 + i * 110; ctx.fillStyle = '#2a1a14'; ctx.beginPath(); ctx.ellipse(x, cy + 70, 20, 64, 0, 0, G.TAU); ctx.fill();
-      for (let k = 0; k < 7; k++) { const a = k / 7 * G.TAU; G.cell(x + Math.cos(a) * 30, cy + 70 + Math.sin(a) * 74, 11, 16, {fill: G.mix('#f0c0b0', '#7a4040', tox * (1 - tx) * (k % 2)), edge: '#a05050', nr: .4, seed: k + i, alpha: 1 - tox * (1 - tx) * .4 * (k % 3 === 0)}); } }
-    G.label(60, cy + 70, 'Colonic crypt', 120, 575, {fs: 13});
-    // normal flora
+  draw(G) {
+    const {ctx} = G; G.bg('#1c160e', '#0a0704');
+    const abx = G.on(1), tox = G.on(2), psm = G.on(3), tx = G.tx, cy = 290, hurt = tox * (1 - tx * .75);
+    G.gutwall(0, cy + 176, 1000, {h: 170, hot: hurt > .5 ? 1 : 0}); G.tissue(0, cy, 1000, 180, G.mix('#cc7a78', '#c43a42', hurt), 3, 220);
+    for (let i = 0; i < 12; i++) G.crypt(42 + i * 84, cy, 166, 72, {sick: hurt * (i % 3 === 1 ? 1 : i % 3 ? .5 : .25)});
+    G.label(42 + 84, cy + 90, 'Pit with mucus cells', 130, 585, {fs: 13});
     const flora = 1 - abx * (1 - tx * .4);
-    G.swarm(Math.round(6 + flora * 40), 2, 20, 40, 960, 250, (x, y, i) => { ctx.save(); ctx.translate(x, y); ctx.rotate(i); ctx.fillStyle = ['#7fd6a0', '#9ac0f0', '#d0b0f0'][i % 3]; ctx.beginPath(); ctx.ellipse(0, 0, 9, 4, 0, 0, G.TAU); ctx.fill(); ctx.restore(); }, 5);
-    if (flora > .6) G.label(500, 120, 'Normal flora (colonization resistance)', 500, 30, {fs: 13});
-    // C diff
-    const cd = abx * (1 - tx * .85);
-    G.swarm(Math.round(cd * 16), 7, 60, 120, 880, 180, (x, y, i) => { ctx.save(); ctx.translate(x, y); ctx.rotate(.4 + i); ctx.fillStyle = G.rgba('#e8a040', Math.min(1, cd * 1.3)); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-14, -5, 28, 10, 5) : ctx.rect(-14, -5, 28, 10); ctx.fill(); ctx.fillStyle = '#fff0c0'; ctx.beginPath(); ctx.arc(10, 0, 4, 0, G.TAU); ctx.fill(); ctx.restore(); });
-    if (cd > .3) G.label(300, 200, 'C. difficile', 470, 30, {fs: 13, col: '#ffd090', a: cd});
-    // toxins
-    const tk = tox * (1 - tx);
-    if (tk > .05) { G.flow(18, 4, (u, i) => [60 + hash(i) * 880, 160 + u * 180], .4, (x, y, i) => G.ion(x, y, i % 2 ? 'A' : 'B', '#ff6060', 9, tk)); G.flow(12, 9, (u, i) => [60 + hash(i + 2) * 880, cy + 10 - u * 120], .5, (x, y) => G.ion(x, y, 'H₂O', '#60c0ff', 10, tk)); G.label(780, 320, 'Toxins A and B: fluid floods out', 800, 120, {fs: 13, col: '#ff9090', a: tk}); }
-    // pseudomembranes
-    const pm = psm * (1 - tx * .8);
-    if (pm > .05) for (let i = 0; i < 6; i++) { const x = 100 + i * 160; ctx.fillStyle = G.rgba('#f0e8b0', .85 * pm); ctx.beginPath(); ctx.ellipse(x, cy - 6, 40 + hash(i) * 20, 16, 0, 0, G.TAU); ctx.fill(); }
-    if (pm > .2) G.label(260, cy - 8, 'Yellow pseudomembranes', 420, 280, {fs: 13, a: pm});
-    if (tx > .05) G.swarm(10, 12, 60, 60, 880, 60, (x, y) => G.ion(x, y, 'Vanc', '#5fe08a', 13, tx));
-    G.readout(20, 20, 220, [['Stools ' + Math.round(1 + tox * 9 * (1 - tx * .8)) + '/day', tox > .3 ? '#ffb03a' : '#5fe08a'], ['WBC ' + Math.round(7 + tox * 8 + psm * 10 * (1 - tx)), tox > .5 ? '#ff6060' : '#5fe08a']], 15);
+    G.swarm(Math.round(5 + flora * 34), 2, 20, 60, 960, 200, (x, y, i) => i % 4 === 3 ? G.germ(x, y, 6, 0, '#9a7ad8', 0, true) : G.germ(x, y, 6.5, i, ['#5ab87a', '#5a94d8', '#b07ad8'][i % 3]), 5);
+    if (flora > .6) G.label(500, 140, 'Healthy mix of bacteria', 500, 28, {fs: 13});
+    const cd = abx * (1 - tx * .85); G.swarm(Math.round(cd * 15), 7, 60, 110, 880, 150, (x, y, i) => { G.germ(x, y, 12, .4 + i, '#e89a3a', 1 - Math.min(1, cd * 1.3)); G.dot(x + Math.cos(.4 + i) * 15, y + Math.sin(.4 + i) * 15, 6, '#fff0c0', 0, cd); });
+    if (cd > .3) G.label(300, 200, 'C. difficile with its spores', 470, 28, {fs: 13, col: '#ffd090', a: cd});
+    const tk = tox * (1 - tx); if (tk > .05) { G.flow(22, 4, (u, i) => [30 + hash(i) * 940, 150 + u * 180], .25, (x, y, i) => { ctx.save(); ctx.globalAlpha *= tk; ctx.translate(x, y); ctx.rotate(i); ctx.fillStyle = i % 2 ? '#ff5a5a' : '#ff8a4a'; for (const [a, b, r] of [[-5, 0, 6], [4, -3, 5], [5, 5, 4]]) { ctx.beginPath(); ctx.arc(a, b, r, 0, G.TAU); ctx.fill(); } ctx.restore(); }); G.flow(16, 9, (u, i) => [42 + Math.floor(hash(i + 2) * 12) * 84, cy + 60 - u * 170], .3, (x, y) => G.dot(x, y, 6, '#7ad0ff', 6, tk)); G.label(790, 215, 'Toxins A and B: fluid floods out', 790, 80, {fs: 13, col: '#ff9090', a: tk}); }
+    const pm = psm * (1 - tx * .8); if (pm > .05) { for (let i = 0; i < 6; i++) { const x = 84 + i * 168, w = 62 + hash(i) * 22; ctx.save(); ctx.globalAlpha *= pm; const g = ctx.createLinearGradient(0, cy - 44, 0, cy + 24); g.addColorStop(0, '#fbf2c4'); g.addColorStop(1, '#b89a50'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x - w, cy + 8); ctx.bezierCurveTo(x - w * .9, cy - 34, x - w * .3, cy - 52, x, cy - 46); ctx.bezierCurveTo(x + w * .5, cy - 50, x + w * .9, cy - 26, x + w, cy + 8); ctx.quadraticCurveTo(x, cy + 34, x - w, cy + 8); ctx.fill(); for (let k = 0; k < 26; k++) { const a = hash(k + i * 9), b = hash(k * 3 + i); ctx.fillStyle = k % 3 ? 'rgba(150,110,50,.55)' : 'rgba(96,60,140,.7)'; ctx.beginPath(); ctx.arc(x + (a - .5) * w * 1.5, cy - 8 - (b - .4) * 40 * (1 - Math.abs(a - .5) * 1.6), 2.6, 0, G.TAU); ctx.fill(); } ctx.restore(); } G.label(252, cy - 24, 'Yellow patches of pus and dead cells', 300, 170, {fs: 13, a: pm}); }
+    if (tx > .05) G.swarm(14, 12, 60, 70, 880, 170, (x, y, i) => G.mol(x, y, 11, '#5fe08a', i, tx));
+    G.readout(20, 20, 200, [['Stools ' + Math.round(1 + tox * 9 * (1 - tx * .8)) + '/day', tox > .3 ? '#ffb03a' : '#5fe08a'], ['WBC ' + Math.round(7 + tox * 8 + psm * 10 * (1 - tx)), tox > .5 ? '#ff6060' : '#5fe08a']], 15);
   }});
 
 S.push({id: 'ibd', sim: SIM, lv: 'Tissue', title: 'Crohn\'s disease vs ulcerative colitis in the bowel wall', zin: 'cdiff',
@@ -334,31 +268,22 @@ S.push({id: 'appendicitis', sim: SIM, lv: 'Organ', title: 'Appendicitis: why the
     {t: 'Inflamed through the wall', d: 'Venous outflow is squeezed, the wall swells and inflammation reaches the serosa, touching the <b>parietal peritoneum</b>. Somatic nerves localize it: sharp pain moves to <b>McBurney\'s point</b> in the right lower quadrant. Guarding, Rovsing\'s, psoas or obturator signs, fever, raised WBC.'},
     {t: 'Gangrene and perforation', d: 'The end artery thromboses, the wall dies and perforates (usually after 36–72 hours): an abscess, or generalized <b>peritonitis</b> with a rigid abdomen and sepsis.'}],
   tx: {on: 'Antibiotics + appendectomy', d: 'IV antibiotics and laparoscopic <b>appendectomy</b>. Selected uncomplicated cases (no appendicolith) can be treated with antibiotics alone, with a recurrence risk of about 30–40%. A walled-off abscess is drained by radiology first and the appendix removed later.', at: 1},
-  draw(G) { const {ctx} = G; G.bg('#14100f', '#050404');
-    const blk = G.on(1), inf = G.on(2), perf = G.on(3), tx = G.tx;
-    // body outline
-    ctx.strokeStyle = '#3a4a56'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(280, 300, 200, 250, 0, 0, G.TAU); ctx.stroke();
-    const umb = [280, 290], mcb = [380, 400];
-    G.dot(umb[0], umb[1], 6, '#c0d0e0'); G.text(umb[0], umb[1] - 20, 'Umbilicus', {fs: 12, col: '#9fb3c2'});
-    // pain marker
-    const vis = blk * (1 - inf), som = inf * (1 - tx);
-    if (vis > .05) { G.glow(umb[0], umb[1], 90, '#ffb040', .5 * vis); G.text(umb[0], umb[1] + 34, 'Dull visceral pain', {fs: 13, col: '#ffd090', a: vis}); }
-    if (som > .05) { G.glow(mcb[0], mcb[1], 70 + perf * 160, '#ff3030', .55 * som); G.dot(mcb[0], mcb[1], 6, '#ffffff'); G.text(mcb[0] - 20, mcb[1] + 40, perf > .5 ? 'Whole abdomen rigid' : 'Sharp pain at McBurney\'s point', {fs: 13, col: '#ff9090', a: som, box: [100, mcb[1] + 22, 480, mcb[1] + 90]}); }
-    G.text(280, 30, 'WHERE THE PATIENT FEELS IT', {fs: 13, col: '#9fb3c2'});
-    // appendix zoom right
-    G.text(760, 30, 'THE APPENDIX', {fs: 13, col: '#9fb3c2'});
-    G.duct([[620, 120], [640, 220], [660, 300]], 50, {wall: '#d89a8a', lum: '#4a3028'}); G.label(620, 140, 'Cecum', 560, 70, {fs: 12});
-    const sw = 1 + blk * .5 + inf * .6 - tx * .6 * inf;
-    const ap = [[650, 285], [740, 330], [820, 420], [850, 520]];
-    const col = G.mix(G.mix('#e0a090', '#d03838', inf), '#3a2420', perf * (1 - tx));
-    G.duct(ap, 14 * sw, {wall: col, lum: G.mix('#5a3024', '#e0d070', blk * .5), wt: 6 + inf * 6, a: 1 - tx * .75});
-    G.duct([[620, 120], [640, 220], [660, 300]], 50, {wall: '#d89a8a', lum: '#4a3028'});
-    if (blk > .05) { G.dot(690, 305, 11, '#8a6a40', 0, blk * (1 - tx)); if (tx < .5) G.label(690, 305, 'Fecolith blocking the lumen', 900, 230, {fs: 12}); }
-    // appendicular artery
-    G.duct([[960, 300], [900, 380], [870, 470]], 4, {wall: perf > .5 && tx < .5 ? '#5a2a30' : '#d03040', lum: '#6a0c14', wt: 2});
-    G.label(930, 330, 'Appendicular artery (end artery)', 870, 110, {fs: 12});
-    if (perf > .2 && tx < .5) { G.swarm(18, 5, 800, 470, 180, 110, (x, y, i) => G.dot(x, y, 5, '#d0c070', 0, perf)); G.label(860, 520, 'Perforation: pus and bacteria spill', 760, 585, {fs: 13, col: '#ff9090', a: perf}); }
-    if (tx > .05) G.label(840, 440, 'Removed laparoscopically', 960, 560, {fs: 12, col: '#9ff0b0', a: tx});
-    G.readout(20, 520, 300, [['T ' + (37 + inf * 1.4 + perf * .8 - tx).toFixed(1) + '°C   WBC ' + Math.round(8 + inf * 7 + perf * 6 - tx * 8), inf > .3 ? '#ffb03a' : '#5fe08a']], 15);
+  draw(G) {
+    const {ctx} = G; G.bg('#14100f', '#050404');
+    const blk = G.on(1), inf = G.on(2), perf = G.on(3), tx = G.tx, hot = inf * (1 - tx), bad = perf * (1 - tx), vis = blk * (1 - inf);
+    // where it hurts
+    const at = G.man(205, 330, 1.95, {rest: .001, org: {bowel: [.85]}}), umb = at(0, -34), mcb = at(-24, -8);
+    G.dot(umb[0], umb[1], 5, '#6a4038'); if (vis > .05) { G.glow(umb[0], umb[1], 95, '#ffb040', .6 * vis); G.label(...umb, 'Dull pain round the navel', 110, 60, {fs: 13, col: '#ffd090', a: vis}); } if (hot > .05) { G.glow(mcb[0], mcb[1], 70 + perf * 120, '#ff3030', .65 * hot); G.label(...mcb, perf > .5 ? 'Whole belly rigid' : 'Sharp pain, lower right', 110, 60, {fs: 13, col: '#ff9090', a: hot}); } if (blk < .5) G.label(...umb, 'Navel', 110, 60, {fs: 13});
+    // cecum with its bands and pouches, end of the small bowel, appendix cut open
+    ctx.fillStyle = '#2c1414'; ctx.fillRect(400, 0, 600, 600); G.glow(720, 300, 420, '#7a2a28', .5); G.duct([[400, 330], [470, 318], [560, 300]], 30, {wall: '#dc988c', lum: '#5a3024', wt: 14});
+    ctx.save(); const cec = q => { ctx.beginPath(); ctx.moveTo(500 - q, -20); for (const [x, y, x2, y2] of [[472, 60, 506, 118], [462, 178, 500, 240], [456, 330, 540, 378]]) ctx.quadraticCurveTo(x - q, y, x2 - q, y2 + (y2 > 300 ? q : 0)); ctx.quadraticCurveTo(620, 420 + q, 690 + q, 350 + q); ctx.quadraticCurveTo(738 + q, 290, 692 + q, 232); ctx.quadraticCurveTo(736 + q, 170, 694 + q, 112); ctx.quadraticCurveTo(730 + q, 50, 690 + q, -20); ctx.closePath(); }; for (const [q, c] of [[13, '#6a2a2a'], [10, '#d8948a'], [2, '#f0c0b0'], [-4, '#4a2c1c']]) { cec(q); ctx.fillStyle = c; ctx.fill(); } ctx.save(); cec(-4); ctx.clip(); for (const y of [118, 240]) for (const [x, s] of [[494, 1], [702, -1]]) { ctx.fillStyle = '#e0a496'; ctx.beginPath(); ctx.ellipse(x, y, 52, 10, .1 * s, 0, G.TAU); ctx.fill(); } G.swarm(26, 21, 520, 10, 160, 340, (x, y, i) => G.dot(x, y, 9 + (i % 4) * 4, ['#8a6430', '#7a5426', '#a07a40'][i % 3], 0)); ctx.restore(); ctx.restore(); G.label(560, 60, 'Cecum (first part of the colon)', 560, 28, {fs: 13});
+    const sw = 1 + blk * .35 + inf * .5 - tx * .5 * inf, ap = [[640, 372], [664, 440], [748, 470], [838, 430], [900, 330]], col = G.mix(G.mix('#dc988c', '#d83434', inf), '#3a2028', bad), a = 1 - tx * .8;
+    G.pipe([[1000, 190], [930, 250], [850, 330], [790, 420]], 5, bad > .5 ? '#5a2a30' : '#d04048', bad > .5 ? '#2a0c14' : '#9a1420'); for (let i = 0; i < 4; i++) G.pipe([[930 - i * 40, 250 + i * 42], G.along(ap, .92 - i * .16)], 2.4, bad > .5 ? '#5a2a30' : '#d04048', bad > .5 ? '#2a0c14' : '#9a1420');
+    G.duct(ap, 17 * sw, {wall: col, lum: G.mix('#5a3024', '#c8b860', blk * .8), wt: 14 + inf * 9, a}); { const e = ap[4], r = 17 * sw + 14 + inf * 9; ctx.save(); ctx.globalAlpha *= a; ctx.translate(e[0], e[1]); ctx.rotate(Math.atan2(-100, 62)); ctx.fillStyle = G.mix(col, '#5a0c18', .3); ctx.beginPath(); ctx.arc(-1, 0, r, -1.57, 1.57); ctx.fill(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(-1, 0, r - 5, -1.57, 1.57); ctx.fill(); ctx.fillStyle = G.mix('#5a3024', '#c8b860', blk * .8); ctx.beginPath(); ctx.arc(-1, 0, 17 * sw, -1.57, 1.57); ctx.fill(); ctx.restore(); }
+    if (blk > .05 && tx < .9) { ctx.save(); ctx.globalAlpha *= blk * a; const g = ctx.createRadialGradient(660, 412, 2, 666, 420, 26); g.addColorStop(0, '#c89a5a'); g.addColorStop(1, '#4a2c10'); ctx.fillStyle = g; G.blobPath(666, 420, 20 * sw * .9, 24, 4, .1); ctx.fill(); ctx.restore(); G.label(666, 420, 'Hard stool plug', 520, 480, {fs: 13}); G.swarm(Math.round(16 * blk * a), 5, 720, 420, 130, 40, (x, y, i) => G.germ(x, y, 5, i, '#7ac05a')); if (hot > .2) G.swarm(7, 8, 730, 420, 120, 40, (x, y) => G.wbc(x, y, 11, hot)); }
+    if (bad > .2) { G.glow(840, 470, 90, '#2a0a10', .7 * bad); ctx.save(); ctx.globalAlpha *= bad; ctx.fillStyle = '#c8b860'; G.blobPath(842, 505, 88, 46, 6, .2); ctx.fill(); ctx.restore(); G.flow(16, 15, (u, i) => [838 + (hash(i) - .5) * 190 * u, 450 + u * 130], .2, (x, y, i) => i % 2 ? G.germ(x, y, 5, i, '#7ac05a', 1 - bad) : G.dot(x, y, 6, '#e8dc90', 0, bad)); G.label(850, 510, 'Burst: pus and germs spill out', 760, 582, {fs: 13, col: '#ff9090', a: bad}); }
+    G.label(...G.along(ap, .8), tx > .5 ? 'Appendix removed' : inf > .3 ? 'Swollen, red appendix' : 'Appendix', 910, 560, {fs: 13, col: tx > .5 ? '#9ff0b0' : undefined}); G.label(925, 255, 'Its only artery', 880, 150, {fs: 13});
+    if (tx > .05) { ctx.save(); ctx.globalAlpha *= tx; for (let i = 0; i < 6; i++) { ctx.strokeStyle = '#e8f0f4'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(612 + i * 11, 392); ctx.lineTo(616 + i * 11, 404); ctx.stroke(); } ctx.restore(); }
+    G.readout(795, 20, 190, [['Temp ' + (98.6 + inf * 2.5 + perf * 1.4 - tx * 1.8).toFixed(1) + '°F', inf > .3 ? '#ffb03a' : '#5fe08a'], ['WBC ' + Math.round(8 + inf * 7 + perf * 6 - tx * 8), inf > .3 ? '#ffb03a' : '#5fe08a']], 15);
   }});
 })();
