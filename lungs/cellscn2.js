@@ -12,24 +12,19 @@ S.push({id: 'pe-organ', sim: 'lungs', lv: 'Organ', title: 'Pulmonary embolism: a
   tx: {on: 'Anticoagulate; dissolve or remove when in shock', d: '<b>Heparin</b> (low molecular weight preferred) or a direct oral anticoagulant stops growth while the body dissolves the clot over weeks. In shock: <b>thrombolysis</b>, or removal by catheter or surgery. Norepinephrine keeps the right ventricle fed. Avoid large fluid boluses.', at: 1},
   draw(G) { const {ctx} = G, T = G.TAU; G.bg('#14101a', '#050407');
     const go = G.on(1), jam = G.on(2) * (1 - G.tx * .85), rv = G.on(3) * (1 - G.tx * .85), beat = G.pulse(1.2 + G.on(2) * .5);
-    // lungs
-    for (const s of [-1, 1]) { ctx.save(); const g = ctx.createRadialGradient(400 + s * 190, 150, 10, 400 + s * 190, 210, 210); g.addColorStop(0, '#f0b8c2'); g.addColorStop(1, '#9a5062'); ctx.fillStyle = g; G.blobPath(400 + s * 200, 205, 130, 175, 4 + s, .02); ctx.fill(); ctx.restore(); }
-    if (jam > .02) { ctx.save(); G.blobPath(600, 205, 130, 175, 5, .02); ctx.clip(); ctx.fillStyle = G.rgba('#3a4660', .72 * jam); ctx.beginPath(); ctx.ellipse(655, 265, 105, 130, .3, 0, T); ctx.fill(); ctx.restore(); G.label(660, 290, 'Air but no blood', 860, 250, {fs: 13, col: '#b8c8e8', a: jam}); }
+    { const L = (x0, x1, t) => { ctx.save(); ctx.beginPath(); ctx.rect(x0, -20, x1 - x0, 640); ctx.clip(); G.art('lungs', 410, 262, 560, {tint: t}); ctx.restore(); }; L(0, 410, null); L(410, 760, ['#4a5a80', .55 * jam]); } if (jam > .02) G.label(620, 330, 'Air but no blood', 860, 250, {fs: 13, col: '#b8c8e8', a: jam});
     // leg vein and vena cava
-    const path = [[120, 590], [150, 490], [250, 470], [340, 470], [352, 400]]; G.duct(path, 17, {wall: '#4a62b0', lum: '#161e4c', wt: 6});
+    const path = [[120, 590], [150, 490], [250, 470], [340, 470], [352, 400]]; G.pipe(path, 15, '#6a72b8', '#23245e');
     // pulmonary arteries
     const tr = [[425, 330], [425, 235], [405, 175]]; const rt = [[405, 190], [500, 165], [570, 190], [640, 250]], lf = [[405, 190], [300, 165], [240, 200], [180, 260]];
-    G.duct(rt, 16, {wall: '#5a72c0', lum: '#1a2458', wt: 5}); G.duct(lf, 16, {wall: '#5a72c0', lum: '#1a2458', wt: 5}); G.duct([[570, 190], [610, 130], [650, 90]], 9, {wall: '#5a72c0', lum: '#1a2458', wt: 4}); G.duct([[240, 200], [205, 130], [190, 80]], 9, {wall: '#5a72c0', lum: '#1a2458', wt: 4}); G.duct(tr, 20, {wall: '#5a72c0', lum: '#1a2458', wt: 6});
+    const PA = (P, r) => G.pipe(P, r, '#7a84d8', '#2a2c78'); for (const P of [[[640, 250], [660, 300], [650, 360]], [[640, 250], [690, 280], [720, 330]], [[180, 260], [160, 310], [170, 370]], [[180, 260], [130, 290], [100, 340]], [[650, 90], [668, 60]], [[190, 80], [178, 52]]]) PA(P, 6); PA([[570, 190], [610, 130], [650, 90]], 9); PA([[240, 200], [205, 130], [190, 80]], 9); PA(rt, 15); PA(lf, 15); PA(tr, 19);
     // heart
-    ctx.fillStyle = '#a03440'; G.blobPath(430, 390, 125 + rv * 12, 105, 3, .02); ctx.fill(); ctx.strokeStyle = '#561420'; ctx.lineWidth = 4; ctx.stroke();
-    const q = 1 - beat * .16; ctx.fillStyle = '#26307a'; ctx.beginPath(); ctx.ellipse(388 - rv * 4, 390, (40 + rv * 26) * (1 - beat * .16 * (1 - rv * .7)), 68 * q + rv * 8, .12, 0, T); ctx.fill();
-    ctx.fillStyle = '#6a0c14'; ctx.beginPath(); ctx.ellipse(488 + rv * 10, 392, (36 - rv * 15) * q, (66 - rv * 8) * q, -.1, 0, T); ctx.fill();
-    G.label(388, 410, rv > .3 ? 'Stretched right ventricle' : 'Right ventricle', 250, 560, {fs: 13, col: rv > .3 ? '#ffb0a0' : undefined}); G.label(492, 400, rv > .3 ? 'Left ventricle squeezed, half empty' : 'Left ventricle', 660, 480, {fs: 13});
+    const at = G.fourch(440, 425, .74, {sq: beat * .8, rv, sep: rv, press: 0}); G.label(...at('rv'), rv > .3 ? 'Stretched right ventricle' : 'Right ventricle', 220, 575, {fs: 13, col: rv > .3 ? '#ffb0a0' : undefined}); G.label(...at('lv'), rv > .3 ? 'Left ventricle squeezed, half empty' : 'Left ventricle', 660, 575, {fs: 13});
     // blood
     G.flow(10, 2, u => G.along(path, u), .16, (x, y, i) => G.rbc(x, y, 8, i, '#7a4aa8')); const f = 1 - rv * .5;
     G.flow(12, 5, u => G.along([[425, 330], [425, 235], [405, 185], [300, 165], [240, 200], [180, 260]], u), .26 * f, (x, y, i) => G.rbc(x, y, 8, i, '#7a4aa8')); G.flow(12, 7, u => G.along([[425, 330], [425, 235], [405, 185], [500, 165], [570, 190], [640, 250]], u), .26 * f, (x, y, i, u) => { if (jam < .3 || u < .62) G.rbc(x, y, 8, i, '#7a4aa8'); });
     // clot: in the vein, on its way, then jammed
-    const clot = (x, y, k, a) => { if (a < .03 || k < .05) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(k, k); ctx.fillStyle = '#5a1018'; G.blobPath(0, 0, 30, 15, 2, .12); ctx.fill(); ctx.strokeStyle = '#c86a6a'; ctx.lineWidth = 2; ctx.stroke(); ctx.strokeStyle = 'rgba(240,220,200,.6)'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(-24 + i * 8, -9); ctx.lineTo(-16 + i * 7, 9); ctx.stroke(); } ctx.restore(); };
+    const clot = (x, y, k, a) => { if (a < .03 || k < .05) return; ctx.save(); ctx.globalAlpha *= a; G.clot(x, y, 32 * k, 17 * k, 1, 2); ctx.restore(); };
     clot(153, 500, .7 + .25 * G.on(0), 1 - go); if (G.only(0) > .3) G.label(153, 500, 'Clot behind a valve', 90, 400, {fs: 13, a: G.only(0)});
     const trip = [[153, 500], [250, 470], [345, 470], [370, 400], [425, 330], [425, 235], [410, 185], [500, 165], [560, 182]];
     if (G.only(1) > .02) { const [x, y] = G.along(trip, Math.min(1, (G.t * .16) % 1.2)); clot(x, y, .8, G.only(1)); }
