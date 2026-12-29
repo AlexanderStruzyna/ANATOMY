@@ -31,12 +31,25 @@ why: The cuff sits in the tunnel, 2 cm from the opening. Tissue grows into it wi
 +6 watch: Blood is sucked from the red side and returned on the blue side, which ends deeper. The other way round, 15% or more of the clean blood goes around again.
 > Put the steps in order | Device skill | k:hd/2
 Ultrasound of the vein, sterile field
++ You see a clot in the vein before the needle goes in, and you stay clean.
 Needle into the vein, dark blood
++ Dark blood that drips and does not pulse is from a vein.
+- Blind, you could hit the artery or bring germs into the blood.
 Wire in, watch the monitor, see it in the vein on ultrasound
++ Extra beats mean that the wire is too deep. The dilator must never go into an artery.
+- The needle is not in the vein yet.
 Small cut, widen in steps
++ The skin holds tight, so it needs a cut.
+- Nothing shows the way yet.
 Catheter over the wire, take the wire out and show it
++ A wire left inside is a mistake that must never happen, so show it to everybody.
+- The way is still too narrow for a thick catheter.
 Test both sides with a syringe
++ 20 mL should come and go within seconds, or dialysis will not run.
+- The catheter is not in yet.
 X-ray, then fill both sides with the lock
++ The lock keeps both channels from clotting. Write on the cap that there is heparin or citrate inside.
+- If one side does not run, you would have to start again.
 # Into the groin
 @cut k:fem 3-6 | The short way for a few days
 ? CRRT runs over the left groin with a 15 cm catheter. It takes in its own clean blood, and the alarm rings whenever he bends the leg. What solves it? | Trouble | k:fem/4
@@ -54,9 +67,25 @@ X-ray, then fill both sides with the lock
 @walk 6 7 8 9
 ~ Match the germ to the plan | Infection | g7
 Staphylococcus aureus => Line out, ultrasound of the heart, 4 to 6 weeks
++ This germ sits on heart valves and in bones. A line that stays keeps feeding it.
+-2 That is a lot of treatment for a gentle germ that went away in two days.
+-3 These weeks fit another germ. This one hides in a different organ.
+-4 The line has to go, but the choice for this one says where the next one belongs.
 Skin staphylococcus, fever gone in 2 days => Change over a wire or lock with antibiotic, 10 to 14 days
++ It is a gentle germ, and the way into the vein is valuable.
+-1 This germ is far too dangerous to leave anything behind.
+-3 It never leaves plastic alone, whatever you put into the line.
+-4 A new line through the same pus gets infected again.
 Candida => Line out, look into the eyes, 2 weeks after the first clean culture
++ Yeast settles in the eyes and never leaves a line alone.
+-1 Two weeks are too short, and it settles somewhere else than in the eyes.
+-2 The eyes are not in danger here.
+-4 The eyes are not in danger here.
 Pus along the tunnel => Line out, new line at another place
++ Antibiotics do not reach the pus around the tube under the skin.
+-1 It is only a part of it. This germ travels to the heart.
+-2 The skin is clean, and the fever is gone. The way into the vein is worth saving.
+-3 It is only a part of it. This one travels to the eyes.
 src: Catheter-related infection, IDSA 2009 | https://pubmed.ncbi.nlm.nih.gov/19489710/
 src: Vascular access, KDOQI 2019 | https://pubmed.ncbi.nlm.nih.gov/32778223/
 # Every connection
@@ -111,9 +140,25 @@ row: Nothing, a firm cord | Clot
 how: Raise the arm above the heart: a healthy vein falls flat. If it stays full, blood cannot leave ; Press the vein shut in the middle: the part below must pulse harder. If not, too little comes in
 ~ Match what you find to what it means | Checks | g3
 Buzz gone, no sound, firm cord => Clot
++ No flow means no buzz. It needs help within a day or two.
+-2 A lot of blood is still in there, even too much.
+-3 The fistula works well, only too well.
+-4 Blood still flows under this skin.
 Stays full when the arm is raised, bleeds long after the needles => Narrow place on the way out
++ The blood cannot get away, so the pressure in the vein rises.
+-1 Nothing flows here anymore, so nothing can get stuck on the way out.
+-3 The blood gets away easily. It is missing somewhere else.
+-4 It may lie behind it, but the skin is what cannot wait.
 Cold, pale hand that hurts during dialysis => The hand gets too little blood (steal)
++ The fistula takes the blood that the fingers need.
+-1 The hand is not mentioned here. Your own fingers give you the clue.
+-2 The hand is warm here.
+-4 The hand is warm here.
 Bulge with thin shiny skin and a scab => It can burst: surgeon today
++ A thin wall with a scab can open at any time. Nobody puts a needle in there.
+-1 A firm cord does not burst.
+-2 The skin is firm here. The blood only leaves too slowly.
+-3 The skin over the vessel is fine here.
 # Two needles
 @cut k:avf 1-4 | In, run, out
 +1 how: Clean the skin, let it dry ; Angle of about 25 degrees, hole of the needle up ; At least 3 cm away from the joint with the artery ; New places each time, up and down the vein like a rope ladder
@@ -138,10 +183,19 @@ Bulge with thin shiny skin and a scab => It can burst: surgeon today
 @walk 5 6 7
 > Put the next steps in order | Clot | g6
 Feel and listen, ultrasound if you are not sure
++ Your hand gives the answer within seconds.
 Potassium and ECG: when was the last session?
++ The next session will be late, and potassium goes on rising.
+- It is urgent, but you do not know yet whether there is a problem at all.
 Call the access team
++ The sooner, the better the chance of opening it.
+- One danger can kill today. Rule it out first.
 Open it with a catheter or by surgery, widen the narrow place
++ Behind most clots there is a narrow place. If it stays, it closes again.
+- This needs people and a room, and neither is ready.
 If potassium or fluid cannot wait: a catheter in the neck, not under the collarbone
++ Under the collarbone a catheter leaves a narrow vein, and that ruins the whole arm.
+- This is the way out only when time runs out.
 # Dangers
 ## A fistula that bleeds can kill in minutes | x:dev/avf
 600 to 1,500 mL a minute flow through it. Most deadly bleeds begin at home, from a thin place with a scab.
@@ -232,10 +286,35 @@ watch: Chest pain, fever, a dry cough, bleeding, or a fall within the first minu
 src: Low blood pressure during dialysis, 2020 | https://pubmed.ncbi.nlm.nih.gov/33391741/
 ~ Match the scene to its cause | Trouble | g12
 Falls after 2 hours, cramps, yawning => Too much water, too fast
++ The vessels empty faster than water can follow from the tissue.
+-2 In five minutes nobody can take off that much water.
+-3 Water does not make foam in a tube.
+-4 The pressure is not mentioned. The head is the problem.
+-5 The vessels are full here, not empty.
 Chest and back pain, wheezing in the first 5 minutes => Reaction to the filter: stop, do not give the blood back
++ The blood in the machine has met the filter. Giving it back makes it worse.
+-1 It starts within minutes, not after two hours.
+-3 Foam does not come from a reaction.
+-4 The session is over. This one shows at the start.
+-5 A reaction does not come every time, and it does not fill the neck.
 Cough, blue lips, foam in the blue tube => Air in the blood: clamp, left side, head down
++ Foam in the tube is air. On the left side with the head down, it stays in the heart and away from the lungs.
+-1 There is no foam and no cough here.
+-2 It starts in the same way, but nobody sees foam here.
+-4 There is no foam and no cough here.
+-5 There is no foam here, and it would not happen every time.
 Headache, vomiting, confused after her very first session => Water has moved into the brain
++ Urea leaves the blood faster than the brain, and water follows it. First sessions are short for this reason.
+-1 The head is clear here. The vessels are empty.
+-2 The brain needs hours for this, not minutes.
+-3 It does not turn the lips blue.
+-5 The head is clear here.
 Pressure falls every time, neck veins full => Fluid around the heart
++ The heart cannot fill. Get an ultrasound before you take off more water.
+-1 The veins of the neck are not mentioned. The vessels are empty.
+-2 It does not start within five minutes, and it does not make anybody wheeze.
+-3 It does not make foam in a tube.
+-4 It lowers the pressure. The pressure is not mentioned here.
 ## Too clean, too fast | renal/dialysis/3;g1@renal:diseq
 Urea leaves the blood quickly, the brain only slowly. Water follows the urea into the brain.
 - At risk: the first session, urea nitrogen above 175 mg/dL, children, earlier brain damage.
@@ -252,11 +331,22 @@ tip: Tape in a cross over each needle, loop fixed to the arm, arm never under th
 src: Hemodialysis emergencies, AJKD Core Curriculum 2021 | https://pubmed.ncbi.nlm.nih.gov/33771393/
 > The chair is full of blood, the blue needle hangs loose. Put your moves in order | Trouble | k:avf/3
 Stop the pump and clamp both lines
++ The pump goes on pushing blood onto the floor.
 Press on the hole
++ Now both hands are free for the arm.
+- Something still pumps the blood out.
 Call for help, legs up
++ Legs up brings half a liter of blood back.
+- By the time somebody comes, a lot more blood is lost.
 Saline or blood through the red needle
++ The other needle still lies in the vessel, so use it.
+- You have no free hand for this yet.
 Pressure, oxygen, hemoglobin, blood bank
++ Now you see how much is missing.
+- Numbers do not bring the pressure back.
 Find out why: tape, movement, itching
++ So that it does not happen again.
+- This is the last question, when the patient is safe.
 # Afterward
 @walk 11 12
 ## The hours after | g12b
@@ -299,9 +389,25 @@ row: Across the filter wall | Under 150 to 200 mmHg | Climbs over hours: the fil
 @cell renal/dialysis 1-2 | Two ways through the wall
 ~ Match the letters to what the machine does | Words | renal/dialysis/1
 SCUF => Takes off water only
++ Slow and gentle. It cleans almost nothing.
+-2 This one cleans the blood as well.
+-3 This one cleans the blood as well.
+-4 This one cleans the blood in more than one way.
 CVVH => Pushes water through and drags waste along (convection)
++ The H stands for filtration. The water that is lost has to be replaced.
+-1 Water is pushed through here as well, but so little that hardly any waste goes with it.
+-3 Water is not the main carrier of the waste here.
+-4 This is only one half of what this one does.
 CVVHD => Clean fluid on the other side pulls waste over (diffusion)
++ The D stands for dialysate, the clean fluid that runs along the outside.
+-1 There is no clean fluid on the other side here.
+-2 There is no clean fluid on the other side here. The waste travels in another way.
+-4 This is only one half of what this one does.
 CVVHDF => Both at once
++ The letters add up: filtration and dialysate.
+-1 This is the simplest of all four.
+-2 This one uses only one way.
+-3 This one uses only one way.
 # The dose
 ## What counts is what arrives | g2b;g2
 All fluid that leaves the filter in an hour, divided by the weight.
@@ -347,9 +453,25 @@ src: Recognizing citrate accumulation, Critical Care 2026 | https://pubmed.ncbi.
 - A lab error || The ratio, the lactate and the rising need fit together.
 ~ Match the numbers to the next move | Citrate | g7@renal:citrate
 After the filter 0.6, patient 1.1 => More citrate
++ Too much free calcium after the filter lets it clot. The goal there is about 0.25 to 0.35.
+-2 The filter is protected well. The patient is not.
+-3 There is already too much of it in this patient.
+-4 This patient cannot get rid of what is already there.
 After the filter 0.3, patient 0.85, ratio 2.1 => More calcium
++ The filter is fine, but the patient has too little. The goal in the patient is 1.0 to 1.2.
+-1 The patient has enough. The number after the filter is the wrong one.
+-3 The free calcium is not mentioned here. Look at the pH.
+-4 It may rise for a moment, but the reason goes on.
 pH 7.52, bicarbonate 36, ratio 2.0 => Citrate is burned well, too much of it: less citrate, more dialysate
++ The liver makes bicarbonate from citrate, three for each one.
+-1 The pH is not mentioned here. The filter is not protected.
+-2 The pH is not mentioned here. The patient lacks something.
+-4 It is not burned here. That is what the ratio tells you.
 Free calcium falls, ratio 3.1, lactate 9 => Citrate is not burned: reduce or stop it
++ A ratio over 2.5 means that citrate holds on to the calcium. The liver or the muscles cannot burn it.
+-1 The ratio is normal, as far as you know. The filter needs more and not less.
+-2 The ratio is normal here.
+-3 The ratio is normal here, so the liver does its work.
 # Every hour
 ## What else falls | g9b;g9
 table: | Why | What to do
@@ -403,12 +525,25 @@ why: The rinse carries away germs that fell in while you were connecting. This s
 <p>The old fluid has been in the belly for 5 hours. The bags are connected. Three clamps, one after the other. A wrong one sends air or germs into the belly.</p>
 > Put the exchange in order | Device skill | k:pd/3
 Mask and clean hands
++ Germs come from the nose and the hands.
 Check the bag
++ Right strength, right date, clear, no leak.
+- Your breath and your fingers carry germs to everything you touch now.
 Connect
++ This is the moment in which nothing may be touched.
+- Once it is connected, a mistake runs into the belly.
 Drain the old fluid
++ The old fluid is full of waste.
+- There is no connection yet.
 Rinse the line for 5 seconds
++ It washes germs at the connection into the drain bag and not into the belly.
+- The old fluid is still inside.
 Fill
++ It takes about 10 minutes.
+- What sits at the connection would be pushed into the belly.
 New cap, look at the old fluid, weigh it
++ Cloudy means infection. The weight tells you how much water has left.
+- The belly is not full yet.
 ? The open end of his line touched the table for a second. What does he do? | Infection | g1b
 + Close the clamp, new cap, call the clinic for a new end piece and an antibiotic || Right. Some germs are in already. One dose into the bag now prevents days of pain.
 - Wipe it with alcohol and go on || The germs are inside the hole.
@@ -430,9 +565,25 @@ warn: Do not wait for the culture. Start with the first cloudy bag.
 - Not before the culture is back || Two days of delay cost catheters and lives.
 ~ Match the finding to the plan | Infection | g8
 Several gut germs at once => Think of a hole in the bowel: CT and surgeon
++ One germ comes from the skin. Several germs come from the bowel.
+-2 One kind of germ alone does not point to the bowel.
+-3 One germ that does not go away points to the plastic, not to the bowel.
+-4 The fluid is clear, so nothing from the bowel is in it.
 Yeast => Catheter out now
++ Yeast hides in the plastic, and waiting costs lives.
+-1 Without a look at the reason this patient goes on getting worse.
+-3 This is half of the plan. The patient also needs another way to get dialysis.
+-4 Nobody has to lose the catheter because of some pus at the skin.
 Fluid still cloudy after 5 days of the right drug => Catheter out, dialysis through the blood
++ Do not save the catheter at the price of the lining of the belly.
+-1 It may come to this, but the reason has to be found today.
+-2 Here you do not wait for any drug to fail.
+-4 The fluid is clear. The belly is not infected.
 Red skin and pus at the exit, clear fluid => Swab, tablets, more care at the exit
++ The fluid is clear, so the infection is still outside.
+-1 The infection is already inside the belly. Care of the skin does not reach it.
+-2 The infection is already inside the belly. Care of the skin does not reach it.
+-3 The infection is already inside the belly. Care of the skin does not reach it.
 src: Peritonitis in peritoneal dialysis, ISPD 2022 | https://pubmed.ncbi.nlm.nih.gov/35264029/
 src: Infections of the catheter and exit site, ISPD 2023 | https://pubmed.ncbi.nlm.nih.gov/37232412/
 ## The first call | g3b;g3
@@ -446,9 +597,25 @@ The most common reason sits next to the catheter: a full bowel.
 how: Ask when the last stool was ; Turn over, sit, stand up ; Look for kinks and closed clamps ; Laxative ; X-ray: where is the tip ; White threads: heparin into the bag
 ~ Match the trouble to its reason | Trouble | k:pd/2
 In well, out badly, no stool for 4 days => The bowel pushes on the catheter
++ A full bowel closes the holes at the tip. A laxative solves most of these.
+-2 The bowel presses from outside and leaves nothing in the fluid.
+-3 The belly is not what troubles this patient.
+-4 A full bowel does not make the skin swell.
 In and out both slow, white threads => Fibrin in the holes
++ Threads close the holes in both directions. Heparin in the bag helps.
+-1 The fluid runs in well, so the holes are open.
+-3 Fluid gets to a place where it does not belong. The catheter itself is open.
+-4 Fluid gets to a place where it does not belong. The catheter itself is open.
 Short of breath, fluid only on the right side of the chest => A gap in the diaphragm: stop, use the blood way
++ The fluid is pushed up through a small hole.
+-1 The breathing is fine here. The trouble is on the way out.
+-2 The breathing is fine here. The trouble is in the catheter.
+-4 The fluid has gone down here, not up.
 Swelling of the scrotum => A hernia or a leak
++ The way from the belly down is open. Get a CT with contrast in the fluid, or an ultrasound.
+-1 Nothing is swollen here, so the fluid has not left the belly.
+-2 Nothing is swollen here, so the fluid has not left the belly.
+-3 The fluid has gone up here, not down.
 ? 2 L went in, only 700 mL came out, twice in a row. He feels full. What do you do before the X-ray? | Trouble | k:pd/5
 + Change position, look for kinks, treat constipation || Right. It solves most cases within a day.
 - Put in another 2 L to push it free || The pressure rises, he cannot breathe, and a hernia can open.

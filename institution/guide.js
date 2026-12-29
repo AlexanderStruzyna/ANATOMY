@@ -33,14 +33,25 @@ window.GuideCase = (() => {
     [/suprapubic (catheter|tube)/i, 'k:spc'], [/nephrostomy/i, 'k:nephR'], [/ureter(al|ic) stent|JJ stent|double.J/i, 'k:stentR'], [/bladder irrigation|three.way catheter/i, 'k:cbi'], [/coud[eé]/i, 'k:coude'], [/peritoneal dialysis catheter/i, 'k:pd'], [/tunneled dialysis catheter/i, 'k:hd'], [/(temporary|urgent) dialysis (catheter|access)|dialysis catheter/i, 'k:hd'], [/(bladder|urinary|foley) catheter(?!-)|catheterize the bladder/i, 'k:foley']];
   const NOTDEV = /avoid|remove|removal|no need|not needed|stop |without|do not|don.t |hold /i;
 
+  // ---------- the reason behind every pick ----------
+  // A wrong pick is told why it is not the best answer here, never which one is. A right pick is told why it is right.
+  const short = (t, n = 230) => { const l = plain(t).split(/(?<=[.!?])\s+(?=[A-Z0-9])/); let o = l[0]; for (const x of l.slice(1)) { if (o.length + x.length >= n) break; o += ' ' + x; } return o; };
+  const sure = (opt, full, why) => { const o = plain(opt), f = plain(full), rest = (f.startsWith(o) ? f.slice(o.length) : f).trim(), t = [rest.length > 8 && dot(cap(rest)), why && short(why, 260)].filter(Boolean); return `Yes. ${t.join(' ') || dot(cap(f))}`; };
+  const say = s => plain(String(s.html || '').replace(/<p class="small">.*?<\/p>/, '')).split(/ (?:How|How to read it|Watch for|What you find|Here|What changed|In this patient|Systems acting on each other now): ?/)[0].trim();   // what a step does, without the headings of the whole patient
+  const fitsIn = (C, text) => K().tx.find(x => x.re.test(text) && (!x.sim || x.sim.includes(C.sim)) && (!x.on || x.on.test(C.name)) && !x.not?.test(x.on ? C.name + ' ' + text : text));
+  // where the clue of a look-alike comes from: the hint after a wrong tap
+  const PLACE = [[/\b(EKG|ECG|QRS|QT|PR interval|ST[- ](elevation|depression|change)|[TP] waves?|delta wave|rhythm strip|(wide|narrow)[- ](complex|QRS)|heart block)\b/, 'the EKG'], [/\b(CT|MRI|X-?rays?|[Uu]ltrasound|[Ee]cho\w*|[Dd]oppler|[Aa]ngiogra\w*|[Ss]can|[Ii]maging|[Ff]ilms?|\w*scop(y|e|ic)|[Bb]iops\w+|effusion|[Dd]ilated|RV|LV|calcifi\w+|erosions?|fracture line)\b/, 'a picture, a scope or a biopsy'],
+    [/\b(troponin|lipase|amylase|sodium|potassium|calcium|glucose|creatinine|hemoglobin|Hgb|Hb|MCV|ferritin|platelets?|lactate|bilirubin|ALT|AST|INR|aPTT|D-dimer|cultures?|antibod\w+|TSH|T4|cortisol|ACTH|renin|aldosterone|urine (?!output)|CSF|white cells|WBC|levels?|gap|osmol\w+|ketones?|smear|CK|CRP|ESR|BNP|PTH|titers?|PCR|cells|sample|stippling|marrow|sideroblasts?|protein|albumin|electrophoresis|counts?|eosinophil\w*|IgE|IgM|IgG)\b/i, 'the lab'],
+    [/\b(after|days?|weeks?|months?|years?|history|travel|drugs?|medicines?|exposure|family|pregnan\w+|child|began|starts?|sudden\w*|slow\w*|gradual\w*)\b/i, 'the story of the patient']], place = t => PLACE.find(([re]) => re.test(t))?.[1] || 'what the patient feels and what you find when you examine';
+
   // ---------- questions ----------
   // the right answer must not stand out by its length
   const fair = opts => { const len = x => plain(x[0]).length, right = opts.find(o => o[2]); return len(right) <= 1.7 * Math.max(...opts.filter(o => o !== right).map(len)); };
   const nearest = (list, len, rnd) => shuffle(list, rnd).sort((a, b) => Math.abs(a[0].length - len) - Math.abs(b[0].length - len)).slice(0, 3);
   const first = t => { const x = String(t || '').split(/(?<=[.!?])\s+(?=[A-Z])/); return x[0].length < 45 && x[1] ? x[0] + ' ' + x[1] : x[0] || ''; };
   /** A question with one right text and three taken from other steps: [text, why it is not this one]. */
-  const pickOne = (topic, q, text, yes, others, rnd) => { const pool = [...new Map(others.filter(o => o[0] && o[0] !== text).map(o => [o[0], o])).values()]; if (!text || pool.length < 3) return null;
-    const opts = shuffle([[text, yes, 1], ...nearest(pool, text.length, rnd)], rnd); return fair(opts) ? { kind: 'ask', topic, q, options: opts.map(o => [o[0], o[1]]), answer: opts.findIndex(o => o[2]) } : null; };
+  const pickOne = (topic, q, text, right, others, rnd, few = 3) => { const pool = [...new Map(others.filter(o => o[0] && o[0] !== text).map(o => [o[0], o])).values()]; if (!text || pool.length < few) return null;
+    const opts = shuffle([[text, right, 1], ...nearest(pool, text.length, rnd)], rnd); return fair(opts) ? { kind: 'ask', topic, q, options: opts.map(o => [o[0], o[1]]), answer: opts.findIndex(o => o[2]) } : null; };
   /** The parts of a step that start with a bold label: { 'Watch for': '...', 'How': '...' }, the first of each. */
   const labels = html => { const d = new DOMParser().parseFromString(html || '', 'text/html'), o = {}; for (const b of d.querySelectorAll('p > b:first-child')) { const k = b.textContent.trim(); if (k.endsWith(':') && !(k.slice(0, -1) in o)) o[k.slice(0, -1)] = b.parentElement.textContent.slice(b.parentElement.textContent.indexOf(k) + k.length).trim(); } return o; };
   /** The look-alikes of this patient: without the patient's own illness, which a shared list may name too (tools/institution/own-map.txt). */
@@ -54,44 +65,49 @@ window.GuideCase = (() => {
     const all = D.dx.map(([n, c, bad]) => ({ n, c, bad })), asks = [], near = (list, len) => shuffle(list, rnd).sort((a, b) => Math.abs(a[0].length - len) - Math.abs(b[0].length - len)).slice(0, 3);   // wrong answers of about the same length
     const clue = (x, topic) => {
       const others = all.filter(o => o !== x).map(o => [o.c, `This one points to ${low(o.n)}.`]); if (others.length < 3 && D.k) others.push([D.k, `This is what settles this patient's own diagnosis: ${low(D.t)}.`]); if (others.length < 3) return null;
-      const opts = shuffle([[x.c, `Yes. ${dot(cap(x.n))} ${dot(cap(x.c))}${D.k ? ` Here, what settles it is this: ${dot(lowFirst(D.k))}` : ''}`, 1], ...near(others, x.c.length)], rnd); if (!fair(opts)) return null;
+      const opts = shuffle([[x.c, `Yes. You would find this in ${low(x.n)}, not in this patient.${x.bad ? ' It is dangerous, so rule it out even when it seems unlikely.' : ''}${D.k ? ` What settles it here: ${dot(lowFirst(D.k))}` : ''}`, 1], ...near(others, x.c.length)], rnd); if (!fair(opts)) return null;
       return { kind: 'ask', topic, q: `Which finding would make you think of ${low(x.n)} instead?`, options: opts.map(o => [o[0], o[1]]), answer: opts.findIndex(o => o[2]) };
     };
     const danger = all.filter(x => x.bad), calm = all.filter(x => !x.bad);
     if (danger.length === 1 && calm.length >= 3) {
       const opts = shuffle([danger[0], ...shuffle(calm, rnd).slice(0, 3)], rnd);
-      asks.push({ kind: 'ask', topic: 'Danger first', q: 'One of these look-alikes must be ruled out before you settle on the diagnosis. Which one?', answer: opts.indexOf(danger[0]), options: opts.map(o => [cap(o.n), o.bad ? `Yes, this is the one not to miss. ${dot(o.c)}` : `It belongs on the list, but it is not the dangerous one here. ${dot(o.c)}`]) });
+      asks.push({ kind: 'ask', topic: 'Danger first', q: 'One of these look-alikes must be ruled out before you settle on the diagnosis. Which one?', answer: opts.indexOf(danger[0]), options: opts.map(o => [cap(o.n), o.bad ? `Yes. This is the one that must not be missed, so look for it in every patient like this. You would find: ${dot(lowFirst(o.c))}` : `It is on the list as well, but another one gets dangerous faster or is missed more often. You would know this one by: ${dot(lowFirst(o.c))}`]) });
     }
     let settle = null;
     if (D.k && all.length >= 3) {
       const cut = D.k.split(/(?<=[.;])\s/)[0].replace(/;$/, '.'), k = cut.length > 40 ? cut : D.k;
-      const opts = shuffle([[k, `Yes. ${D.p ? dot(D.p) : 'This is the finding that decides it.'}`, 1], ...near(all.map(o => [o.c, `That would point to ${low(o.n)}.`]), k.length)], rnd);
+      const opts = shuffle([[k, `Yes. No other problem on the list explains this finding. ${k !== D.k ? dot(cap(D.k)) : ''}${D.p ? ` <b>Easy to get wrong:</b> ${dot(D.p)}` : ''}`, 1], ...near(all.map(o => [o.c, `That would point to ${low(o.n)}.`]), k.length)], rnd);
       if (fair(opts)) settle = { kind: 'ask', topic: 'Diagnosis', q: 'Before you compare: what settles the diagnosis in this patient?', options: opts.map(o => [o[0], o[1]]), answer: opts.findIndex(o => o[2]) };
     }
     for (const x of [...shuffle(danger, rnd), ...shuffle(calm, rnd)].filter(x => !/ (vs\.?|or|and) /.test(x.n))) { if (asks.filter(q => q.topic === 'Look-alikes').length > 1) break; const q = clue(x, 'Look-alikes'); if (q) asks.push(q); }
-    const m = all.length >= 4 ? { kind: 'match', topic: 'Look-alikes', q: 'Match each look-alike to the clue that gives it away', pairs: shuffle(all, rnd).slice(0, 4).map(x => [cap(x.n), x.c]) } : null;
+    const four = shuffle(all, rnd).slice(0, 4), m = all.length >= 4 ? { kind: 'match', topic: 'Look-alikes', q: 'Match each look-alike to the clue that gives it away', pairs: four.map((x, i) => [cap(x.n), x.c,
+      `You would find this in ${low(x.n)}, not in this patient.${x.bad ? ' It is dangerous, so rule it out even when it seems unlikely.' : ''}${i === 3 && D.k ? ` What settles it here: ${dot(lowFirst(D.k))}` : ''}`,
+      Object.fromEntries(four.map((y, j) => [j + 1, `You would not expect this in ${low(y.n)}. ${place(y.c) === place(x.c) ? `Its clue comes from ${place(y.c)} as well, but it says something else.` : `Look for a clue that comes from ${place(y.c)}.`}`]).filter(([j]) => j !== i + 1))]) } : null;
     return { asks, match: m, settle };
   }
-  const KEEPCAP = /^[A-Z0-9]{2,}|^[A-Z][a-z]?\d|^(?:Addison|Alport|Alzheimer|Asherman|Bacterial v|Barrett|Becker|Behçet|Bell|Berger|Brown|Brugada|Budd|Buerger|Burkitt|Charcot|Chagas|Conn|Creutz|Crohn|Cushing|Down|Dressler|Dupuytren|Ebstein|Ehlers|Eisenmenger|Epstein|Escherichia|Ewing|Fabry|Fanconi|Fournier|Gilbert|Goodpasture|Graves|Guillain|Hashimoto|Henoch|Hirschsprung|Hodgkin|Horner|Huntington|Kawasaki|Klinefelter|Lambert|Legionella|Lewy|Lyme|Mallory|Marfan|Meckel|Meniere|Ménière|Miller|Mobitz|Morton|Osgood|Paget|Parkinson|Perthes|Pott|Prinzmetal|Raynaud|Reye|Reiter|Rett|Salmonella|Sheehan|Sjögren|Staphyl|Strep|Stevens|Takayasu|Takotsubo|Tourette|Turner|Wegener|Wernicke|Whipple|Wilson|Wolff|Zollinger|Achilles|Baker|Bartter|Colles|Gitelman|Jones|Lisfranc|Maisonneuve|Monteggia|Galeazzi|Smith|Von|T[- ]|B[- ]|C[- ]|Type [AB])/;
+  const KEEPCAP = /^[A-Z0-9]{2,}|^[A-Z][a-z]?\d|^(?:Addison|Alport|Alzheimer|Asherman|Bacterial v|Barrett|Becker|Behçet|Bell|Berger|Brown|Brugada|Budd|Buerger|Burkitt|Charcot|Chagas|Conn|Creutz|Crohn|Cushing|Down|Dressler|Dupuytren|Ebstein|Ehlers|Eisenmenger|Epstein|Escherichia|Ewing|Fabry|Fanconi|Fournier|Gilbert|Goodpasture|Graves|Guillain|Hashimoto|Henoch|Hirschsprung|Hodgkin|Horner|Huntington|Kawasaki|Klinefelter|Lambert|Legionella|Lewy|Lyme|Mallory|Marfan|Meckel|Meniere|Ménière|Miller|Mobitz|Morton|Osgood|Paget|Parkinson|Perthes|Pott|Prinzmetal|Raynaud|Reye|Reiter|Rett|Salmonella|Sheehan|Sjögren|Staphyl|Strep|Stevens|Takayasu|Takotsubo|Tourette|Turner|Wegener|Wernicke|Whipple|Wilson|Wolff|Zollinger|Achilles|Baker|Bartter|Colles|Gitelman|Jones|Lisfranc|Maisonneuve|Monteggia|Galeazzi|Smith|Von|T[- ]|B[- ]|C[- ]|X[- ]|Type [AB])/;
   const low = s => KEEPCAP.test(s) ? s : s[0].toLowerCase() + s.slice(1), lowFirst = low;
+  const DOES = /\b(lower|raise|block|stop|open|close|remove|relieve|keep|hold|pull|push|bring|give|take|make|let|prevent|protect|slow|speed|calm|kill|replace|restore|support|reduce|improve|drain|find|show|treat|shift|move|bind|relax|widen|narrow|increase|decrease|shrink|dissolve|clear|cool|warm|fix|stabilize|correct|buy|allow|help|work|dilate|constrict|suppress|inhibit|thin|cut|seal|spread|break|bridge|unload|settle|save|stimulate|soften|empt(y|ie)|rest|end|cure|heal|act|control|fill|spare|carry|expand|preserve|exclude|guide|add|draw|quiet|trap)(s|es|ing|d|ed)?\b/i;
   // what each treatment is for: only treatments whose own words do not give the answer away
-  function purpose(list, rnd) {
+  function purpose(C, list, rnd) {
     const good = [], seen = new Set();
     for (const s of list) {
       const n = name(s.t), first = plain(s.html.replace(/<p class="small">.*?<\/p>/, '')).split(/(?<=[.!?])\s+(?=[A-Z])/)[0]; if (!first || first.length < 28 || first.length > 190 || n.length > 90) continue;
       const words = n.toLowerCase().match(/[a-z]{5,}/g) || []; if (words.some(w => first.toLowerCase().includes(w.slice(0, 6))) || seen.has(first)) continue;
-      seen.add(first); good.push([cap(n), first]);
+      if (/^inside /i.test(n) || !(C.sim === 'whole' ? /^(?!This|Always|Pads)[A-Z][a-z]+s\b/ : DOES).test(first)) continue;   // it has to say what the treatment does, not only its name or dose; in the whole patient tests stand among the treatments
+      seen.add(first); good.push([n, first, s]);
     }
-    return good.length >= 3 ? { kind: 'match', topic: 'Treatment', q: 'Match each treatment to what it does for this patient', pairs: shuffle(good, rnd).slice(0, 4) } : null;
+    return shuffle(good, rnd).map(([n, first, s]) => pickOne('Treatment', `What does this do for the patient: ${low(cap(n))}?`, first, sure(first, s.why || fitsIn(C, n)?.why || say(s)), good.filter(o => o[0] !== n).map(o => [o[1], `This is what something else does here: ${low(cap(o[0]))}.`]), rnd, 2)).filter(Boolean).slice(0, 2);
   }
   // the usual mistake with this treatment or test, among the mistakes of others that belong to the same kind of patient, but not to the same problem (fam: file * 100 + heading in tools/institution/notes; the older entries: their neighbors)
   function mistake(k, title, rnd) {
     const T = K().tx, at = T.indexOf(k), text = first(plain(k.err[0])), from = test => T.filter((x, i) => x !== k && x.err?.length && test(x, i)), book = x => Math.floor(x.fam / 100);
     let L = k.fam === undefined ? from((x, i) => x.fam === undefined && Math.abs(i - at) < 14) : from(x => x.fam !== undefined && x.fam !== k.fam && book(x) === book(k)); if (k.fam !== undefined && L.length < 3) L = from(x => x.fam !== undefined && x.fam !== k.fam);
-    const others = L.map(x => [first(plain(x.err[0])), 'A real mistake, but it belongs to another treatment or test.']);
-    return pickOne('Easy mistakes', `Which mistake is easy to make here: ${low(cap(title)).replace(/,? \((?!.*\().*$|, (?=within|if|about|\d|for|then|when|not|best|once|as|up|only|first|most|with|worn|which).*$/, '')}?`, text, `Yes. ${dot(plain(k.err[0]))}`, others, rnd);
+    const others = L.map(x => [first(plain(x.err[0])), `That mistake is real, but it happens with ${x.name}.`]);
+    return pickOne('Easy mistakes', `Which mistake is easy to make here: ${low(cap(title)).replace(/,? \((?!.*\().*$|, (?=within|if|about|\d|for|then|when|not|best|once|as|up|only|first|most|with|worn|which).*$/, '')}?`, text, sure(text, k.err[0], k.why).replace(/^Yes\. (.*)$/, (m, t) => k.why && t === short(k.why, 260) ? `Yes. Keep in mind how it works. ${t}` : m), others, rnd);
   }
-  const orderOf = (steps, q, topic, n = 5) => ({ kind: 'order', topic, q, items: steps.slice(0, n) });
+  /** Steps to put in order: [title, what happens]. A step tapped too early says what it is, so that one can see what is still missing. */
+  const orderOf = (steps, q, topic, n = 5, late = 'Something has to lead up to that first.') => { const l = steps.slice(0, n); return { kind: 'order', topic, q, items: l.map(x => x[0]), yes: l.map(x => short(x[1])), no: l.map(x => `${short(x[1], 180)} ${late}`) }; };
 
   /** Is there room for the 3D model and the animated picture side by side, each of them large? On a laptop there is not: then one of them gets the whole frame. */
   const roomy = () => { const f = document.querySelector('#screen'); return !!f && f.clientWidth >= 1240 && f.clientHeight >= 600; };
@@ -121,7 +137,7 @@ window.GuideCase = (() => {
       const label = c.n.replace(/ \(.*\)$/, '').replace(/^[A-Z][a-z]/, m => /^(Impella|Foley|Minnesota|Bakri|Coud)/.test(c.n) ? m : m.toLowerCase());
       const at = inBody(C, ref, `How it goes in: ${label}`); if (at) push(at);
       c.steps.forEach(([t, x, phys], i) => push({ kind: 'step', tag: `How it goes in: ${label}, step ${i + 1} of ${c.steps.length}`, title: t, html: x, why: phys, whyName: 'What is happening in the body', detail: i === 0 && c.layers.length ? { name: 'Layers it passes through', list: c.layers.map(l => `<b>${l[0]}</b>: ${l[1]}`) } : i === c.steps.length - 1 && c.more.length ? { name: 'Device facts and checks', html: c.more.map(([h, m]) => `<b>${h}</b><br>${m.replace(/\n/g, '<br>')}`).join('<br><br>') } : null, show: [['Cutaway', { s: ref, step: i }]] }));
-      if (c.steps.length >= 4) push({ ...orderOf(c.steps.map(x => x[0]), `Put the steps in order: ${label}`, 'Device skill', 6), shows: c.steps.map((_, i) => ({ s: ref, step: i })), show: at ? [at.show[0]] : [['Cutaway', { s: ref, step: 0 }]] });
+      if (c.steps.length >= 4) push({ ...orderOf(c.steps, `Put the steps in order: ${label}`, 'Device skill', 6, 'The way for this step is not ready yet.'), shows: c.steps.map((_, i) => ({ s: ref, step: i })), show: at ? [at.show[0]] : [['Cutaway', { s: ref, step: 0 }]] });
     };
 
     // the case, stage by stage
@@ -132,7 +148,7 @@ window.GuideCase = (() => {
       for (const x of d.querySelectorAll('.nxb')) { for (const q of x.querySelectorAll('p')) { const t = q.textContent; if (read.has(t)) q.remove(); else read.add(t); } for (const q of x.querySelectorAll('h3')) if (q.nextElementSibling?.tagName !== 'P') q.remove(); }
       return d.body.innerHTML; };
     const card = (s, i, first) => ({ kind: 'step', tag: s.tag, title: name(s.t), html: once(here(s.html)), li: s.li, why: s.why, warn: s.warn, tip: here(s.tip), watch: s.watch, table: s.table && { head: ['Test', 'Result'], rows: s.table }, detail: s.detail && { name: 'In detail', html: s.detail }, tools: s.tools, vit: s.vit, facts: s.facts, no: s.no, show: view(i, s, first) });
-    const fits = text => K().tx.find(x => x.re.test(text) && (!x.sim || x.sim.includes(C.sim)) && (!x.on || x.on.test(C.name)) && !x.not?.test(x.on ? C.name + ' ' + text : text)), inside = t => /^inside /i.test(t);
+    const fits = text => fitsIn(C, text), inside = t => /^inside /i.test(t);
     // each explanation is shown once; a close-up ("Inside the cells: ...") leaves it to the page of the treatment itself
     const note = (c, text, all = [], sort = '') => { const k = fits(text) || (sort && !inside(text) ? fits(sort) : null); if (!k || told.has(k) || inside(text) && all.some(t => !inside(t) && fits(t) === k)) return; told.add(k); c.note = k; c.src ||= k.src; c.how = { why: c.why ? '' : k.why, num: k.num, err: k.err, steps: k.steps }; };
 
@@ -149,7 +165,7 @@ window.GuideCase = (() => {
       const c0 = S().cells.find(x => x.ref === ref), c = { ...c0, steps: c0.steps.slice(0, upTo(ref, C)) }, tail = c.tx && mine(ref, C) && c.tx[2];
       c.steps.forEach(([t, d], i) => push({ kind: 'step', tag: `${c.lv === 'Cell' ? 'Inside the cells' : c.lv === 'Tissue' ? 'Inside the tissue' : 'The organ, cut open'}, step ${i + 1} of ${c.steps.length}`, title: t, html: d, src: c.src, show: [['Close-up', { s: ref, step: i }], [C.view, { g: spot(i), m: '3d' }]] }, i === 0 ? stage : null)); stage = null;
       if (tail) push({ kind: 'step', tag: 'What treatment changes here', title: c.tx[0], html: tail, show: [['With treatment', { s: ref, step: c.steps.length - 1, tx: 1 }], ['Without', { s: ref, step: c.steps.length - 1 }]] });
-      const n = Math.min(K().seq[ref] || 0, c.steps.length); if (n > 2) push({ ...orderOf(c.steps.map(x => cap(x[0].replace(/\s*\([^)]*\)/, '').replace(/^(day|week|month|next week|in some|phase)[^:]*: /i, ''))), `Put what you just saw in order: ${low(cap(c.t))}`, 'How it happens', n), shows: c.steps.slice(0, n).map((_, i) => ({ s: ref, step: i })), show: [['Close-up', { s: ref, step: tail ? c.steps.length - 1 : 1 }]] });
+      const n = Math.min(K().seq[ref] || 0, c.steps.length); if (n > 2) push({ ...orderOf(c.steps.map(x => [cap(x[0].replace(/\s*\([^)]*\)/, '').replace(/^(day|week|month|next week|in some|phase)[^:]*: /i, '')), x[1]]), `Put what you just saw in order: ${low(cap(c.t))}`, 'How it happens', n), shows: c.steps.slice(0, n).map((_, i) => ({ s: ref, step: i })), show: [['Close-up', { s: ref, step: tail ? c.steps.length - 1 : 1 }]] });
     }
     let st2 = 'In this patient';
     for (const [s, i] of by(['cause', 'organ', 'body'])) { push(card(s, i, s.kind === 'body' ? 'pic' : '3d'), st2); st2 = null; }
@@ -172,7 +188,7 @@ window.GuideCase = (() => {
       for (const q of extra.at[k] || []) push(q);
       if (c.note?.err?.length && mist < 2 && C.sim !== 'whole' && !/^inside /i.test(name(s.t))) { const q = mistake(c.note, name(s.t), rnd); if (q) { push(q); mist++; } }
     }
-    const pq = purpose(txs.filter(([s]) => s.kind === 'tx' && !s.no).map(x => x[0]), rnd); if (pq) push(pq);
+    for (const q of purpose(C, txs.filter(([s]) => s.kind === 'tx' && !s.no).map(x => x[0]), rnd)) push(q);
     for (const q of extra.end) push(q);
     let st5 = 'Without treatment'; for (const [s, i] of by(['harm'])) { push(card(s, i), st5); st5 = null; }
     let st6 = 'Afterward'; for (const [s, i] of by(['watch'])) { push(card(s, i, 'pic'), st6); st6 = null; }
@@ -215,7 +231,7 @@ window.GuideCase = (() => {
       } else if (s.k === 'walk') s.list.forEach((i, j) => { const x = C.steps[i], seen = x?.kind === 'tx' && window.liveOf?.(C.sim, x.t); if (x) push({ kind: 'step', tag: x.tag, title: x.t, html: x.html, li: x.li, why: x.why, warn: x.warn, tip: x.tip, watch: x.watch, vit: x.vit, facts: x.facts, show: [...(seen && !live.has('dev/' + seen.n) ? [[window.LIVE.dev.name, seen]] : []), ...views(C, i, x, ['cause', 'organ'].includes(x.kind) ? '3d' : 'tx')] }, j ? null : s.stage); });
       else if (s.k === 'ask') push({ kind: 'ask', q: s.q, topic: s.topic, options: s.o, answer: s.a, show: pics(s.pics) }, s.stage);
       else if (s.k === 'match') push({ kind: 'match', q: s.q, topic: s.topic, pairs: s.pairs, show: pics(s.pics) }, s.stage);
-      else if (s.k === 'order') push({ kind: 'order', q: s.q, topic: s.topic, items: s.items, shows: s.ref ? s.items.map((_, i) => ({ s: s.ref, step: i })) : undefined, show: pics(s.pics) }, s.stage);
+      else if (s.k === 'order') push({ kind: 'order', q: s.q, topic: s.topic, items: s.items, yes: s.yes, no: s.no, shows: s.ref ? s.items.map((_, i) => ({ s: s.ref, step: i })) : undefined, show: pics(s.pics) }, s.stage);
       else if (s.k === 'do') push({ kind: 'do', q: s.t, title: s.t, html: s.h, ex: s.ex, topic: s.topic || 'Hands on', show: null }, s.stage);
     }
     // a page without a picture of its own opens on the 3D model at a step its neighbors do not show
@@ -239,9 +255,10 @@ window.GuideCase = (() => {
     if (C.sim === 'whole') {
       const L = tx.map(s => [s, labels(s.html)]), ask = [['Watch for', 'What to watch', n => `What do you watch for: ${n}?`], ['Easy mistakes', 'Easy mistakes', n => `Which mistake is easy to make here: ${n}?`], ['Numbers to know', 'Numbers', n => `Which numbers belong here: ${n}?`]]; let last = 0, turn = 0;
       L.forEach(([s, l], i) => { if (i < 2 || i - last < 3 || turn > 5 || s.no) return;
-        for (let k = 0; k < 3; k++) { const [key, topic, say] = ask[(turn + k) % 3]; if (!l[key]) continue; const q = pickOne(topic, say(low(cap(s.t))), first(l[key]), `Yes. ${dot(l[key])}`, L.filter(x => x[0] !== s && x[1][key]).map(x => [first(x[1][key]), `This belongs to another step: ${low(cap(x[0].t))}.`]), rnd); if (q) { (at[i] = at[i] || []).push(q); last = i; turn++; return; } } });
-      const early = tx.filter(s => !s.no).slice(0, 5); if (early.length === 5) (at[tx.indexOf(early[4]) + 1] = at[tx.indexOf(early[4]) + 1] || []).unshift({ kind: 'order', topic: 'What comes first', q: 'Put the first five things in the order they were done', items: early.map(s => cap(s.t)) });
-      const found = C.steps.filter(s => s.kind === 'cause').map(s => [cap(s.t.replace(/\s*\([^)]*\)/g, '')), first(labels(s.html)['What you find'])]).filter(x => x[1]); if (found.length >= 3) end.push({ kind: 'match', topic: 'Findings', q: 'Match each problem to what you find in this patient', pairs: shuffle(found, rnd).slice(0, 4) });
+        for (let k = 0; k < 3; k++) { const [key, topic, ask1] = ask[(turn + k) % 3]; if (!l[key]) continue; const q = pickOne(topic, ask1(low(cap(s.t))), first(l[key]), sure(first(l[key]), l[key], fitsIn(C, name(s.t))?.why || say(s)), L.filter(x => x[0] !== s && x[1][key]).map(x => [first(x[1][key]), `This belongs to another step: ${low(cap(x[0].t))}.`]), rnd); if (q) { (at[i] = at[i] || []).push(q); last = i; turn++; return; } } });
+      const early = tx.filter(s => !s.no).slice(0, 5); if (early.length === 5) (at[tx.indexOf(early[4]) + 1] = at[tx.indexOf(early[4]) + 1] || []).unshift(orderOf(early.map(s => [cap(s.t), `${dot(say(s))} ${plain(fitsIn(C, name(s.t))?.why || '')}`]), 'Put the first five things in the order they were done', 'What comes first', 5, 'Something else could not wait.'));
+      const found = C.steps.filter(s => s.kind === 'cause').map(s => [cap(s.t.replace(/\s*\([^)]*\)/g, '')), first(labels(s.html)['What you find']), s]).filter(x => x[1]);
+      for (const [n, f, s] of shuffle(found, rnd).slice(0, 2)) { const q = pickOne('Findings', `What do you find in this patient because of this: ${low(n)}?`, f, sure(f, say(s)), found.filter(o => o[2] !== s).map(o => [o[1], `This comes from something else: ${low(o[0])}.`]), rnd, 2); if (q) end.push(q); }
       const cl = t => cap(t.replace(/^🚫\s*/, '').replace(/^(avoid|hold|do not give|no)\s+/i, '')), yes = tx.filter(s => !s.no), help = new Set(yes.map(s => cl(s.t))), about = s => plain(s.html).split(/ Systems acting| Numbers to know| Easy to miss| How it helps/)[0].slice(0, 420);
       for (const s of shuffle(tx.filter(s => s.no && !help.has(cl(s.t))), rnd).slice(0, 2)) { const w = shuffle([...new Map(yes.map(o => [cl(o.t), o])).values()], rnd).slice(0, 3); if (w.length < 3) break;
         const opts = shuffle([[cl(s.t), `Yes. ${about(s)}`, 1], ...w.map(o => [cl(o.t), `This one helps. ${dot(about(o).split(/(?<=[.!?])\s/)[0])}`])], rnd);

@@ -26,9 +26,25 @@ row: Phenylephrine | Vessels only | 10 to 200 mcg/min | Bridge. Slows the heart
 row: Dopamine | Changes with the dose | 5 to 20 mcg/kg/min | More rhythm problems: avoid
 ~ Match the patient to the drug | Choosing | g7
 Septic shock, mean pressure 52 after fluid => Norepinephrine
++ It narrows the vessels, which are too wide in sepsis, and it helps the heart a little.
+-2 This patient gets it already. More and more of it brings little.
+-3 It would raise the pressure, but it does not open the airways and does not stop the reaction.
+-4 It would only add load to a heart that hardly squeezes.
 On norepinephrine 0.22 mcg/kg/min and still 60 => Add vasopressin 0.03
++ It works at another receptor, so the first drug can stay lower.
+-1 This is the second step, and the first one has not been taken yet.
+-3 It does not open the airways.
+-4 It narrows the vessels and gives the weak heart nothing.
 Allergic shock with wheezing => Epinephrine
++ It narrows the vessels, opens the airways and stops the cells from releasing more.
+-1 It works, but it speeds up the heart and raises lactate. Another drug comes first here.
+-2 It comes later, when two other drugs are not enough.
+-4 It is part of the answer, but look for the choice that names this problem.
 Septic shock, and the heart barely squeezes on ultrasound => Epinephrine or dobutamine on top
++ The heart needs force now, not only narrow vessels.
+-1 Nothing says that the heart is weak here.
+-2 Nothing says that the heart is weak here.
+-3 One of these would work, but the other would let the pressure fall further.
 ? There is no central line yet. The mean pressure is 48 after 2 liters. What about norepinephrine? | Starting | g8
 + Start now through a good vein in the forearm || Right. Check the site every hour. Leaks are rare (3 to 5%) and hardly ever do harm when they are found early.
 - Wait for the central line, because the arm could die || Waiting an hour at 48 does more harm.
@@ -40,12 +56,25 @@ src: Early management of sepsis, 2026 (free at NIH) | https://pmc.ncbi.nlm.nih.g
 <p>Fluid is in, antibiotics are running, and the mean pressure is still too low. The clock runs ten times as fast here.</p>
 > Put the first hour in order | Order | g8
 Blood cultures and lactate
++ After the first dose of an antibiotic the germ is harder to find.
 Antibiotics
++ In septic shock every hour counts.
+- After the first dose the germ can hide from the lab, and you would treat blindly.
 30 mL/kg of balanced fluid
++ Most patients need it in the first 3 hours. Go slower with a weak heart.
+- Fluid helps the pressure, but it does not touch the cause, and the clock is running.
 Norepinephrine, by a small vein if needed
++ Do not wait for a central line.
+- It squeezes vessels that are still too empty.
 Look at refill, lactate and the heart with ultrasound
++ Now you see whether fluid still helps or already harms.
+- The first treatment has to run before you can judge it.
 Vasopressin when norepinephrine reaches about 0.2
++ Adding a second drug early keeps the first one low.
+- The first drug has not reached its limit yet.
 Hydrocortisone 200 mg a day if the need goes on
++ It helps the vessels to answer to the drugs again.
+- This is for patients who need the drugs for hours.
 why: Older patients, 65 and up, may do as well with a goal of 60 to 65. Less drug, fewer rhythm problems.
 # When it goes wrong
 ## Pale skin around the IV | g8b;g8
@@ -92,9 +121,25 @@ row: Epinephrine | Both | 0.01 to 0.2 mcg/kg/min | Lactate, rhythm, more deaths 
 why: The coronary arteries fill between beats, from the pressure in the aorta. Too low, and the heart starves. Too high, and it cannot empty.
 ~ Match the patient to the choice | Choosing | g8
 Cold, 74/50 => Norepinephrine first, then a drug that helps the pump
++ At this pressure the heart itself gets too little blood. Pressure first, force second.
+-2 The pressure is good here. A drug that narrows the vessels makes the work harder.
+-3 The pressure is not mentioned. The question is why the drug does nothing.
+-4 It helps the pressure, but it also narrows the vessels of the lung.
 Cold, 118/88, high wedge => Dobutamine or milrinone, with a vessel opener
++ There is enough pressure to open the vessels, and that makes the work easier for the heart.
+-1 Opening the vessels at this pressure would be dangerous.
+-3 One of the two will not work here. Think about the tablet.
+-4 Opening the vessels alone lets the pressure fall and starves the right heart.
 Takes carvedilol, dobutamine does nothing => Milrinone
++ It works inside the cell, behind the blocked receptor.
+-1 It opens the vessels, and there is no pressure to give away.
+-2 It is a good drug here, but the choice leaves out half of the plan.
+-4 Alone it lets the pressure fall, and the right heart needs that pressure.
 Right heart fails, lung pressure high => Milrinone with vasopressin
++ One opens the vessels of the lung, the other keeps the pressure of the body up.
+-1 One of the two opens vessels, and this patient has no pressure to give away.
+-2 The pressure is high enough. Nothing has to be narrowed here.
+-3 One half fits well. The other half answers a problem that is not mentioned here.
 # Do it
 ! Get this heart moving | drip-cardio | Hands on: norepinephrine and dobutamine
 <p>The large artery in front is blocked. The cath lab gets ready. Keep the patient alive until then.</p>
@@ -105,11 +150,22 @@ Right heart fails, lung pressure high => Milrinone with vasopressin
 - Leave it, because the output is better || At 148 it will not stay better.
 > Put the steps in order | Order | g9
 EKG and ultrasound of the heart
++ They show whether a closed artery is the reason.
 Call the cath lab
++ Opening the artery is what saves lives. Drugs only buy time.
+- They will ask what you have seen, and you have nothing to show yet.
 Pressure to 65 with norepinephrine
++ The heart feeds itself with this pressure.
+- This takes minutes to work. Something that takes only seconds should already be on its way.
 Dobutamine or milrinone if the output stays low
++ They make the heart work harder, so only when they are needed.
+- Without pressure this drug can make things worse.
 Open the artery
++ The muscle that still lives can recover.
+- The patient has to reach the table alive.
 Talk about a pump before the second drug fails
++ After the second drug, the chance falls quickly.
+- This is plan B. Plan A has not been done yet.
 @walk 11
 # Remember
 ## What to take with you | g12
@@ -143,9 +199,25 @@ row: Bleed in the brain | 130 to 150, smoothly | Nicardipine, clevidipine
 row: Pre-eclampsia over 160/110 | Under 160/110 within 30 to 60 minutes | Labetalol, hydralazine, nifedipine; magnesium
 ~ Match the emergency to the first drug | Drugs | g6
 Tearing back pain, 190/100, pulse 110 => Esmolol
++ It slows the heart first, so each beat tears less at the wall. The goal is a rate under 60 and an upper pressure under 120.
+-2 It weakens the heart, and the lungs are already full of water.
+-3 Other drugs are better known in pregnancy.
+-4 With only the beta side blocked, cocaine can narrow the vessels even more.
 Foam in the lungs, 212/118 => Nitroglycerin in high doses
++ It opens the veins and the arteries within minutes, and the water leaves the lungs.
+-1 It makes the heart beat faster, and each beat pulls at the tear.
+-3 This does not protect from a seizure.
+-4 It treats the number, but not the storm in the brain that drives it.
 36 weeks pregnant, 176/114, headache => Labetalol and magnesium
++ One lowers the pressure, the other prevents a seizure.
+-1 One of the two would work, but the other does nothing for a torn wall.
+-2 It slows a heart that already struggles, and it does not empty the lungs fast enough.
+-4 It would block the part that opens the vessels, and the other part narrows them even more.
 Cocaine, 220/130, wide pupils => Lorazepam
++ It calms the brain, and that turns the adrenaline down.
+-1 Calm helps, but it does not take the force out of each beat.
+-2 It takes away the drive to breathe, and the lungs are full of water.
+-3 Another drug works better against this kind of seizure.
 ? Why does esmolol come before nicardipine in a torn aorta? | Drugs | g3
 + Opening the vessels first makes the heart beat faster and harder || Right. Each beat hits the tear. Slow the heart first.
 - Nicardipine does not work in the aorta || It lowers the pressure there too.
@@ -192,9 +264,25 @@ warn: Never with a leaking aortic valve, a torn aorta or a large aneurysm: the b
 src: Cardiogenic shock and mechanical support: year in review, ACC | https://www.acc.org/Latest-in-Cardiology/Articles/2026/08/03/15/28/Cardiogenic-Shock-and-Mechanical-Circulatory-Support
 ~ Yes or no? | Who gets one | g8
 New loud murmur on day 4 after a heart attack, waiting for surgery => Yes: takes load off the torn valve
++ The balloon empties just before the beat, so more blood takes the right way out.
+-2 More pressure in the aorta during the pause makes this worse.
+-3 Every push of the balloon would hit the weak wall.
+-4 It sounds good, but hundreds of patients have shown that it does not hold as a routine.
 Severe leak of the aortic valve => No: more blood would run back
++ It fills while the heart rests, and presses blood back through the leaking valve.
+-1 The leak is in another valve here, and the balloon works in the opposite direction there.
+-3 It ends in a no as well, but for a different reason.
+-4 It ends in a no as well, but the valve is not the reason.
 Tear in the aorta => No: it would push into the tear
++ Every beat of the balloon could make the tear longer.
+-1 The aorta is healthy here.
+-2 It ends in a no as well, but the wall is not the reason.
+-4 It ends in a no as well, but the wall is not the reason.
 Every shock after a heart attack, as a routine => No: it did not save lives in the trials
++ A large trial found the same number of deaths with and without it.
+-1 This is no routine. There is a hole to bridge until the operation.
+-2 It ends in a no as well, but here nobody needs a trial to know it.
+-3 It ends in a no as well, but here nobody needs a trial to know it.
 # Step by step
 @cut c:iabp | From the groin to the chest
 +2 watch: Too high: it covers the artery to the left arm. Too low: it covers the arteries to the kidneys. Check the left wrist and the urine.
@@ -225,10 +313,19 @@ warn: Never leave the balloon still for more than 30 minutes: clots form on it. 
 - Lower the head of the bed || The position of the tip stays the same.
 > The gas line shows blood. Put the steps in order | Emergency | g12
 Stop the pump
++ Every beat can press gas into the blood.
 Clamp the gas line
++ It keeps gas from going in and blood from coming out.
+- The next beat of the balloon would push against the clamp.
 Call for removal at once
++ A clot forms in the balloon within minutes, and then it can no longer be pulled out.
+- Make it safe first. It takes two seconds.
 Left side down if air could have got out
++ Then the gas collects at the tip of the heart and not in the brain.
+- It helps if gas has got out, but it does not solve the problem.
 Drips ready to hold the pressure
++ Without the balloon the pressure may fall.
+- Other steps are more urgent than the next hours.
 # Remember
 ## What to take with you | g12
 - Full when the heart rests, empty when it beats.
@@ -264,12 +361,25 @@ src: DanGer Shock trial, 2024 | https://pubmed.ncbi.nlm.nih.gov/38587239/
 +3 h: <p>The sheath is much wider here: 14 Fr, almost 5 mm. Then the pump goes over a wire through the aorta and the aortic valve. The inlet belongs about 3.5 cm below the valve, seen on ultrasound.</p>
 > Put the steps in order | Device skill | g10
 Picture of the leg arteries: are they wide enough?
++ The tube is almost 5 mm thick. In a narrow artery it stops the blood to the leg.
 Puncture with ultrasound, over the head of the thigh bone
++ There you can press on it later.
+- You could puncture an artery that is too narrow for the pump.
 Heparin
++ A clot in the pump stops it.
+- There is no way into the artery yet.
 Wire through the aortic valve into the ventricle
++ A soft loop protects the valve and the wall.
+- Blood would clot on everything foreign that you push into the heart now.
 Pump over the wire, inlet 3.5 cm below the valve
++ Too deep it sucks at the wall, too high it only pumps in the aorta.
+- It needs something to slide on.
 Wire out, start slowly, look at flow and curve
++ The curve of the pump tells you where it lies.
+- The pump is not in place yet.
 Check the foot
++ The leg can lose its blood flow without anybody noticing.
+- It is important, but the heart is still without help.
 # Watch closely
 ## Three things go wrong | g11b;g11
 table: Alarm or sign | Cause | What you do
@@ -279,9 +389,25 @@ row: Dark urine, falling hemoglobin | Red cells are crushed | Position, lower sp
 row: Cold foot | The sheath fills the artery | Small extra sheath to the leg, or change the side
 ~ Match the finding to the next step | Trouble | g11
 Suction alarm, wedge 6, small ventricle => Fluid and a lower speed
++ The pump pulls more than comes in.
+-2 The body has enough fluid. It is stuck on the way to the left side.
+-3 The pump is not dry here. The red cells break for another reason.
+-4 It would not bring one more drop into this leg.
 Suction alarm, right atrium 20, wedge 7 => Help the right heart
++ The left side is empty, because the right side brings nothing.
+-1 The number for the right side is missing here. Do the simple things first.
+-3 The right side does not break red cells.
+-4 The right side is not mentioned. Look further down.
 Cola-colored urine, LDH 2,400 => Check the depth with ultrasound
++ Red cells break when the inlet lies wrong.
+-1 The place of the pump can also be the reason, but the ventricle is small and dry here.
+-2 The number in front of the lungs gives you a better clue.
+-4 The depth of the pump does not change the blood flow of the leg.
 White foot without pulse => New way for blood to the leg, now
++ Muscle starts to die after about 6 hours.
+-1 The leg is not mentioned here.
+-2 The leg is not mentioned here.
+-3 The leg is not mentioned here. The color of the urine is.
 ? The pulse curve is almost flat, 74/70, and the pump gives 3.6 L/min. Is this an arrest? | Reading | g12
 + No: the pump does the work and the heart hardly opens the valve || Right. Look at the mean pressure, the flow and the patient. Use a Doppler to measure.
 - Yes: start compressions || They can move or break the pump. First look at the flow and the mean pressure.
@@ -311,18 +437,47 @@ row: Gas flow (sweep) | Carbon dioxide: more flow, less carbon dioxide
 row: Oxygen in the gas | Oxygen of the blood that comes back
 ~ Match the problem to the dial | The circuit | g9
 Carbon dioxide 58 => Sweep up
++ The gas that flows through the membrane takes carbon dioxide away.
+-2 It washes out more carbon dioxide and leaves the pressure as it is.
+-3 It washes out more carbon dioxide and hardly changes the oxygen.
+-4 The gas does not reach the line that shakes.
 Mean pressure 48, veins well filled => Pump speed up
++ More turns give more flow, and flow gives pressure.
+-1 More blood does little for this number. Something else washes it out.
+-3 A tired membrane does not get better with more blood per minute.
+-4 The faster the pump pulls, the more the vein closes around the tube.
 Oxygen after the membrane 90 => Oxygen in the gas up, and look at the membrane
++ Healthy, it should be over 200. A clot in the membrane makes it fall.
+-1 Oxygen does not wash out carbon dioxide.
+-2 Oxygen does not lift the pressure.
+-4 Oxygen does not make the line stand still.
 Line shakes and flow falls => Speed down a little, then fluid
++ The vein is empty around the tube. If you turn up the speed, it only gets worse.
+-1 Less flow does not lower this number.
+-2 Less flow makes this pressure fall further.
+-3 The line runs quietly here. The blood comes back too dark.
 @cut c:ecmo | Cannulas in the groin
 > Put the start in order | Device skill | g9
 Decide: what will this lead to?
++ It buys time: for the heart to recover, for a pump, for a new heart. Without a goal it only prolongs dying.
 Heparin, ultrasound of vein and artery
++ The size of the vessels decides about the cannulas.
+- One question comes before every needle.
 Wire up the vein, wire up the artery
++ Two wires, two vessels: check both with ultrasound.
+- Vessels and blood are not ready for it yet.
 Widen step by step
++ In small steps, always over the wire.
+- You need a guide in the vessel first.
 Long cannula into the right atrium, short one into the artery
++ The long one takes the blood, the short one brings it back.
+- The way is still too narrow.
 Clamp, connect without a bubble
++ A bubble of air in the artery can go to the brain.
+- There is nothing to connect yet.
 Pump up slowly, then the small cannula for the leg
++ The large cannula closes the way to the leg, so the leg gets its own.
+- The circuit is not one closed loop yet.
 ? Before you start: which question comes first? | Decision | g7
 + What is the way out: healing, a pump inside, or a new heart? || Right. Without a way out it becomes a bridge to nowhere.
 - Which brand is the pump? || It does not change the result.
@@ -391,9 +546,25 @@ row: Saturation that is normal | 80 to 90% | Over 92%
 row: Air in the line | Goes to the lungs | Goes to the brain
 ~ VV or VA? | Choosing | g8
 Flu pneumonia, heart squeezes well => VV, for oxygen
++ The heart does its job. Only the lungs need a pause.
+-2 It would only give oxygen to a heart that cannot pump it around.
+-3 The oxygen is not the number that is out of control here.
+-4 The right side of the heart would still push against the clot.
 Large heart attack, cold, lungs wet => VA, for pressure and flow
++ It takes over the work of the heart, and of the lungs as well.
+-1 The heart does its work. A tube in the artery would only bring extra danger.
+-3 The heart is not the problem. The gas is.
+-4 The direction is right, but the choice for this one names the side of the heart.
 Asthma, carbon dioxide 140 => VV, mostly sweep gas and little flow
++ Carbon dioxide leaves the blood easily, so little flow is enough.
+-1 With little flow this patient would not get enough oxygen.
+-2 The heart needs help here, not only the gas.
+-4 Little flow cannot replace a heart that has stopped.
 Massive clot in the lungs with an arrest => VA, because the right heart has to be bypassed
++ The blood goes around the clot.
+-1 The right heart is fine here.
+-2 The direction is right, but the reason is on the other side of the heart.
+-3 The right heart does its work here.
 @cut c:ecmo 4-5 | The large cannula
 ## The same blood twice | g9p;g9
 If the two cannulas lie close together, the rich blood is sucked out again at once. More flow then gives less oxygen.
@@ -408,11 +579,22 @@ num: Tidal volume 4 mL/kg or less ; Plateau 25 or less ; PEEP 10 or more ; Rate 
 why: The circuit takes care of the gas. The ventilator now only keeps the lung a little open, so it can heal. A saturation of 80 to 90% with a good hemoglobin and output is enough.
 > Put the day on ECMO in order | Order | g6
 Look at the patient, the cannulas and the stitches
++ Bleeding, a cannula that has moved, a pale foot: you see it at the bed first.
 Flashlight over the membrane
++ Dark spots are clots.
+- The machine can look fine while the patient bleeds.
 Gas before and after the membrane
++ A small gain in oxygen means a tired membrane.
+- A test shows what is wrong. Your eyes show it faster.
 Ventilator on rest settings
++ The lung heals best when it is left alone.
+- You can only rest the lungs when something else surely does their work.
 Platelets, fibrinogen, hemoglobin, clotting
++ Too much bleeds, too little clots.
+- What you can see at the bed comes before the lab.
 Can the sedation be lower? Can the patient sit?
++ Muscles that work now walk earlier.
+- First be sure that the rest is stable.
 ? Tidal volume at 10 over 10 pressure was 90 mL for a week. Today it is 320 mL. What does it mean? | Coming off | g9
 + The lung opens up again: try with the sweep gas off || Right. VV is tested by turning off the gas, not the pump. If blood gases hold for some hours, the cannulas come out.
 - The ventilator has a leak || Then the breath out would be small.

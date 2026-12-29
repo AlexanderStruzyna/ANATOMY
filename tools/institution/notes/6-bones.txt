@@ -1,5 +1,5 @@
 # Necks that must not be pulled, and necks that may
-=== /head held still, no traction|halo or head held/i
+=== /head held still, no traction|halo or head held/i | name: holding the head still
 why: In this injury the ligaments between skull and spine are torn through. Only skin and muscle still hold the head. A pull would lift it off the spine and stretch the brainstem.
 how: Hold the head in line by hand, then with blocks and tape. A collar can push the head away from the spine: look at a film with it on.
 how: Turn and lift the patient in one piece, as rarely as possible.
@@ -8,7 +8,7 @@ how: The surgeon can fix the head with a halo until the operation.
 how: Skull and upper neck are joined with rods as soon as the patient is steady.
 err: Weights on the tongs, as for other neck injuries.
 
-=== /halter|chin-strap/i
+=== /halter|chin-strap/i | name: a halter for the neck
 why: The first neck bone has turned on the second and got stuck, because the muscles are in spasm after a cold, an operation in the throat or a small injury. A light steady pull, warmth and pain relief let it slide back.
 how: In the first week a soft collar and ibuprofen are often enough.
 how: Longer than that: the strap in bed, with a small weight and a drug that relaxes the muscles.
@@ -19,7 +19,7 @@ how: Stuck for more than a month: it often comes back, and may need a halo or an
 err: Twisting the head straight with force.
 src: Halter traction in children | https://pubmed.ncbi.nlm.nih.gov/34932516/
 
-=== /night (wrist )?splint/i | on: /tunnel/i
+=== /night (wrist )?splint/i | on: /tunnel/i | name: a wrist splint at night
 why: During sleep the wrist or the elbow stays bent for hours. That narrows the tunnel, stretches the nerve and squeezes its small vessels. Held almost straight, the tunnel is at its widest and the nerve gets blood all night.
 how: Straight, not bent back. A splint for a broken wrist holds the hand the wrong way for this nerve.
 how: Every night for at least 6 weeks before you judge it.
@@ -29,7 +29,7 @@ num: In a study of the pressure inside the carpal tunnel it was about 2.5 mm Hg 
 err: Going on with splints for months while the thumb muscle gets thinner. Weakness means the nerve is losing fibers.
 src: Pressure in the carpal tunnel (Gelberman 1981) | https://pubmed.ncbi.nlm.nih.gov/7204435/
 
-=== /brace/i | on: /scoliosis|marfan/i
+=== /brace/i | on: /scoliosis|marfan/i | name: a brace for a curved spine
 why: Growth drives the curve. The brace presses at three points and holds the spine while the child grows. It does not make it straight. It keeps the curve from reaching the size that needs an operation.
 how: For a child who is still growing, with a curve of about 25 to 40 degrees.
 how: Made to measure, checked with an X-ray in the brace, and again after growth.
@@ -42,7 +42,7 @@ err: Wearing it only at night when more hours were agreed, and telling nobody.
 src: BrAIST trial | https://pubmed.ncbi.nlm.nih.gov/24047455/
 
 # Putting it back
-=== /reduction of the nose|nasal (bone )?reduction/i
+=== /reduction of the nose|nasal (bone )?reduction/i | name: setting a broken nose
 why: The thin bones of the nose knit within about two weeks. Until then they can be pushed back into the middle from inside and outside, without a cut.
 how: Look inside first. A blue, soft swelling on the wall in the middle is blood, and it has to be drained today: the cartilage under it dies within days.
 how: Clear fluid that keeps dripping: think of a break in the base of the skull.
@@ -51,7 +51,7 @@ how: Then within about 10 days, sooner in a child: numb the nose, lift the bone 
 how: A splint on the nose for a week. No ball sports for 6 weeks.
 err: Looking only from outside, and missing the blood in the middle wall.
 
-=== /reduction|spica|harness|pavlik/i | on: /dysplasia of the hip|\bDDH\b|developmental/i
+=== /reduction|spica|harness|pavlik/i | on: /dysplasia of the hip|\bDDH\b|developmental/i | name: treating the hip of an infant
 why: Ball and socket shape each other. When the ball lies outside, the socket stays flat. Brought in early and held there, both become round as the child grows.
 how: Under 6 months a soft harness is usually enough. Later the ball is put back under anesthesia.
 how: Contrast in the joint shows whether it really sits deep, with nothing caught in between.
@@ -63,7 +63,7 @@ err: Spreading the legs too far. It shuts off the blood supply of the ball.
 src: Dysplasia of the hip, review | https://pubmed.ncbi.nlm.nih.gov/31598333/
 
 # Tendons and swelling
-=== /barbotage|washout of the calcium/i
+=== /barbotage|washout of the calcium/i | name: washing out a calcium deposit
 why: The calcium in the tendon hurts most when the body begins to dissolve it. Then it is as soft as toothpaste. A needle breaks it up and washes it out, and the body clears the rest.
 how: Ultrasound finds the spot and leads the needle.
 how: Numb the skin and the bursa.
@@ -73,7 +73,7 @@ how: It can hurt more for some days. Ice and ibuprofen help.
 how: Then exercises for the shoulder over weeks.
 err: Needling a hard, quiet lump that does not hurt.
 
-=== /elevate the (limb|leg|arm)|compression and leg elevation|leg elevation/i | not: /rest, ice|mark the edge/i
+=== /elevate the (limb|leg|arm)|compression and leg elevation|leg elevation/i | not: /rest, ice|mark the edge/i | name: raising a swollen limb
 why: Blood and water in the veins run downhill. With the hand or foot above the heart they flow home by themselves, the pressure in the vein falls almost to zero, and the swelling goes down.
 how: Higher than the heart: heel above the knee, knee above the hip.
 how: Pillows along the whole length, the heel free.

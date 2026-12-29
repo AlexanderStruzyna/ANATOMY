@@ -7,9 +7,25 @@ Air gets into the space around the lung with every breath and cannot get out. Th
 why: The heart itself is healthy. This is obstructive shock: take the obstacle away and the pressure is back within seconds.
 ~ Match the sign to its reason | Recognition | g4
 No breath sounds on one side => The lung has collapsed
++ The lung no longer touches the chest wall, so no sound reaches your ear.
+-2 It is true, but it does not make the veins swell.
+-3 A lung that only collapses lets the windpipe stay where it is.
+-4 It is part of the story, but a machine shows another side of it.
 Distended neck veins => Blood cannot get into the chest
++ The pressure in the chest closes the large veins in front of the heart.
+-1 Blood makes no sound that you could miss here.
+-3 Blood in the veins does not push a windpipe to the side.
+-4 The machine measures air, not blood.
 Windpipe pushed to the other side, late => The pressure moves the whole middle of the chest
++ It comes late and is often missing. Do not wait for it.
+-1 It is true, and it comes later. It does not explain the silence.
+-2 It takes something more direct to close a vein.
+-4 The machine does not feel where the windpipe lies.
 Rising airway pressure on a ventilator => The lung has no room to expand
++ The same breath now meets much more resistance.
+-1 It is true, but you hear something else here, or rather nothing at all.
+-2 This explains a pressure in the airway. Here the sign is on the neck.
+-3 This explains a pressure in the airway. Here something moves.
 ? A man with a stab wound has a pressure of 64/40, no breath sounds on the left and distended neck veins. The X-ray machine is 3 minutes away. What do you do? | Recognition | g4
 + Let the air out of the left chest now || Right. The diagnosis is made at the bedside. In 3 minutes the heart may have stopped.
 - Wait for the X-ray, so that the right side is treated || The side is clear: no breath sounds on the left.
@@ -28,12 +44,25 @@ why: A normal IV needle is 5 cm long. In up to half of adults it does not reach 
 +1 err: Needle under the rib instead of over it: bleeding ; Too short, or bent flat along the skin ; Waiting for a hiss: in a loud room you will not hear it. Look at the blood pressure
 > Put the first minute in order | Device skill | g5
 Call it: "Tension pneumothorax, left"
++ Saying it out loud gives the team one goal. No X-ray comes first.
 100% oxygen
++ It gives you a little time.
+- Oxygen alone does not solve this, and nobody in the room knows yet what you have seen.
 Find the 4th or 5th space at the front of the armpit
++ The wall is thinner there than under the collarbone.
+- One thing can already run while you look for the place.
 Needle straight in over the upper edge of the rib
++ The vessels and the nerve run along the lower edge of each rib.
+- A needle in the wrong place hits the heart, a vessel or the liver.
 Take the needle out, leave the plastic tube
++ The soft tube stays open and does not hurt the lung.
+- Nothing is in the chest yet.
 Look at pressure and oxygen
++ The pressure should rise within a minute.
+- There is nothing new to see yet, or something sharp still lies close to the lung.
 Chest tube
++ The plastic tube kinks or clots within an hour.
+- This is the lasting answer, but it takes minutes that the patient does not have yet.
 ? The pressure rises to 100, then falls again after 5 minutes. What happened? | Trouble | g5
 + The thin tube is bent or blocked: a second needle, then the chest tube || Right. It buys minutes, not hours.
 - The diagnosis was wrong, since the pressure did not stay up || It rose at once. That proves the diagnosis.
@@ -90,12 +119,25 @@ why: There are few muscles here, no breast tissue, and the diaphragm is still lo
 +3 err: Side holes left outside: the skin blows up with air ; Tube not sewn: it slides out at the first turn
 > Put the steps in order | Device skill | g6
 Check the side on the X-ray and with ultrasound
++ The wrong side is the worst mistake here. Ultrasound shows the lung and the diaphragm.
 Arm up, clean widely, numb down to the lining
++ The lining of the lung hurts the most. Give it time to go numb.
+- If this is the wrong side, everything after it is wrong as well.
 Needle over the rib, air comes back
++ Air in the syringe proves the place. Over the rib you miss the vessels.
+- This would hurt badly, and germs would go in with the needle.
 Wire, small cut, dilator
++ The wire keeps the way, and the dilator goes only through the wall.
+- You have not reached the space yet.
 Tube over the wire until all holes are inside
++ A hole outside lets air into the skin.
+- The way is still too narrow for a tube.
 Connect to the drain box, sew, dressing
++ Water lets the air out and not back in.
+- There is no tube yet that sits deep enough.
 X-ray
++ It shows the place of the tube and whether the lung has opened.
+- A picture makes sense when everything is in place and connected.
 # Read the drain box
 ## Three things to look at | g6b;g6
 table: Look at | What you see | What it means
@@ -107,9 +149,25 @@ row: Volume | Over 200 mL an hour of blood | Call the surgeon
 tip: To find a loose connection, pinch the tube for a moment at the chest. Bubbles stop: the leak is in the lung. Bubbles go on: it is in the tubing.
 ~ Match what you see to what you do | The drain box | g6
 Bubbles stopped, swing stopped, the patient feels well => X-ray: the lung may be open
++ No bubbles, no swing and a patient who breathes well: the leak has closed.
+-2 This patient is short of breath. That does not fit a lung that has healed.
+-3 The bubbles go on, so something still leaks.
+-4 Air under the skin means that not everything goes out through the tube.
 Swing stopped suddenly, short of breath => Look for a kink or clot
++ The way out is closed, and air collects again.
+-1 This patient feels well. Nothing is blocked.
+-3 Bubbles go on, so the tube is open.
+-4 The tube may be open. The air takes another way.
 Bubbles go on with the tube pinched at the skin => Tighten the connections
++ With the tube closed at the skin, the air can only come from outside.
+-1 There are no bubbles left that could come from a loose connection.
+-2 A loose connection would make bubbles. Here nothing moves.
+-4 The connections lie outside the body. The air under the skin comes from inside.
 Skin around the tube crackles => Check that all holes are inside, larger tube if needed
++ Air follows the outside of the tube into the skin.
+-1 The skin is quiet here, and the patient feels well.
+-2 It happened suddenly. A hole that lies outside would show from the start.
+-3 With the tube pinched at the skin, the inside no longer counts.
 ? A colleague wants to clamp the tube for the ride to the scanner. It still bubbles. What do you say? | Safety | g6
 + No: keep it open and below the chest || Right. A clamped tube with a leak makes a tension pneumothorax on the way.
 - Yes: otherwise air gets in during the ride || The water seal keeps the air out by itself.
@@ -147,21 +205,50 @@ row: Milky | Triglycerides over 110 | Injury of the lymph duct | Often
 num: Light's criteria, exudate if one is true: protein over 0.5 of serum ; LDH over 0.6 of serum ; LDH over two thirds of the upper normal limit
 ~ Match the fluid to the cause | Reading the fluid | g4
 Protein 1.8, LDH low, both sides, swollen legs => Heart failure
++ Few proteins and both sides: water is pressed out by the pressure in the veins.
+-2 Water from the veins is clear and full of sugar.
+-3 Water from the veins holds hardly any red cells.
+-4 Water from the veins holds no fat.
 pH 7.05, glucose 22, cloudy => Infected: needs a tube
++ Bacteria eat the sugar and make acid. Antibiotics alone do not reach them.
+-1 The fluid is poor in protein and cells. Germs would change both.
+-3 It is full of red cells. That says something else.
+-4 The cloud comes from fat here, not from pus.
 Hematocrit 38% after a car crash => Hemothorax
++ More than half of the value in the blood counts as blood.
+-1 This fluid holds hardly any red cells.
+-2 It is cloudy, not red.
+-4 It is milky, not red.
 Triglycerides 620 after surgery on the esophagus => Lymph duct is hurt
++ Fat from the gut travels in this vessel, and it runs past the esophagus.
+-1 There is no fat in this fluid, and both sides are full.
+-2 It is cloudy, but the acid and the sugar tell you why.
+-3 Red cells do not travel in this vessel.
 # Step by step
 @cut c:chestfluid | A larger tube for blood
 +2 h: <p>Open the space over the rib with a blunt clamp, then put a finger in. The finger feels if the lung sticks to the wall, and that you are not in the belly.</p>
 +3 watch: Blood falls to the back and the bottom when the patient lies down. The tube has to go there.
 > Put the steps in order | Device skill | g5
 Two large IV lines and blood ordered
++ When the tube goes in, a lot of blood can come at once.
 Arm up, find the 5th space
++ High enough to stay above the diaphragm.
+- One thing has to be ready before you open the chest.
 Cut the skin, open the muscle over the rib with a clamp
++ Over the rib, because the vessels run below it.
+- Too low, you would cut into the liver or the spleen.
 Finger in, turn it in a circle
++ The finger feels whether the lung sticks to the wall, and it feels the diaphragm.
+- There is no way in yet.
 Tube toward the back
++ Blood collects at the back when the patient lies down.
+- If the lung sticks to the wall, the tube would go into it.
 Write down how much comes out at once
++ More than 1,500 mL at once, or 200 mL an hour for some hours, means surgery.
+- Nothing can come out yet.
 X-ray
++ It shows the tube and the blood that is left.
+- The picture can wait some minutes. Something tells you faster whether the patient needs surgery.
 # The limits
 ## Two limits, two dangers | g5p;g5
 num: Blood at once over 1,500 mL, or over 200 mL an hour for 2 to 4 hours: surgery ; Old effusion: stop at about 1.5 L, or when the patient coughs or feels pressure
@@ -206,9 +293,25 @@ why: The curve is flat first, then steep. At the steep part 50 mL more stops the
 @walk 5
 ~ Match the sign to its reason | Recognition | g6
 Pressure falls by more than 10 with a breath in => The two halves of the heart fight for the same space
++ With a breath in, the right side fills and pushes the wall over to the left.
+-2 It explains what changes with a breath. This sign is there all the time.
+-3 It explains what changes with a breath. This sign changes with each beat.
+-4 It explains what changes with a breath, not what you hear.
 Distended neck veins => The right side cannot fill
++ The blood waits in the veins, because the pressure around the heart is too high.
+-1 It is true, but it does not explain why a breath changes the number.
+-3 It is true, but the veins do not change the strip.
+-4 It is true, but veins that are full make no sound quieter.
 Small spikes that change size from beat to beat => The heart swings in the fluid
++ With each beat the heart comes closer to the electrode and moves away again.
+-1 It swings with each beat, not with each breath.
+-2 A heart that swings does not hold the blood back in the neck.
+-4 The movement changes the strip. The sound suffers for another reason.
 Quiet heart sounds => Fluid lies between the heart and the stethoscope
++ Fluid carries sound badly.
+-1 It keeps the sound away from your ear. The pressure does not care about that.
+-2 It keeps the sound away from your ear. The neck does not care about that.
+-3 It makes all spikes small, but it does not change them from beat to beat.
 # Keep the patient alive
 ## Until the needle is in | g7b;g7
 - Fluid, 250 to 500 mL, if the patient looks dry.
@@ -228,11 +331,22 @@ warn: Sedation plus positive pressure can stop the heart within a minute in tamp
 +2 watch: Inject shaken saline. Bubbles in the sac: go on. Bubbles in the ventricle: stop, do not dilate.
 > Put the steps in order | Device skill | g8
 Ultrasound: where is the fluid thickest and closest?
++ The best way is where the fluid is thick and nothing lies in between.
 Patient up 30 to 45 degrees, clean, numb
++ Sitting up lets the fluid sink toward the needle.
+- You do not know yet from which side the needle should come.
 Needle in while pulling on the syringe
++ The moment fluid comes, you know that you are there.
+- The skin is not ready yet.
 Shaken saline shows the needle is in the sac
++ The small bubbles show up in the sac and not in the right ventricle.
+- The needle has not reached the fluid yet.
 Wire, dilator, soft curled drain
++ A soft drain can stay for a day or two without hurting the heart.
+- If the tip lies in the heart, this would make a large hole in it.
 Take out fluid until the pressure is better, then let it run
++ Too much at once can weaken the heart suddenly.
+- A sharp needle beside a beating heart is not safe for this.
 ? You pull back dark blood. How do you tell quickly whether you are in the sac or in the heart? | Safety | g8
 + Inject shaken saline and look where the bubbles go || Right. It takes seconds and is safe.
 - See if the blood pressure goes up after you take 200 mL || If you are in the ventricle you have just bled the patient.
@@ -279,12 +393,25 @@ why: One in five patients with cirrhosis and ascites in the hospital has an infe
 +2 err: Bottle suction too strong: the bowel is pulled onto the catheter. Turn the patient or the catheter ; No blood culture bottles at the bedside: fill them right there, 10 mL each
 > Put the steps in order | Device skill | g5
 Ultrasound: deep pocket, no bowel, no vessels
++ It keeps you away from the bowel and from the vessels of the belly wall.
 Clean, numb the skin and the lining
++ The lining is the part that hurts.
+- Numbing the wrong place does not help. A vessel or the bowel can lie right below.
 Pull the skin down 2 cm
++ Later the hole in the skin and the hole below no longer lie on top of each other, so less leaks.
+- This is the last move before the needle, and the belly is not ready for the needle.
 Needle in while pulling on the syringe
++ Fluid in the syringe tells you that you are in.
+- If it goes straight in now, the hole will leak later, or the belly is not ready yet.
 Catheter in, needle out
++ The soft catheter can stay while the fluid runs.
+- The fluid has not been reached yet.
 Fill the blood culture bottles
++ At the bed the bottles find twice as many infections as the lab does.
+- There is no fluid to fill in yet.
 Drain, then let the skin slide back
++ The skin closes the way like a valve.
+- Once it runs into the bag, germs from outside get in, and the lab can no longer use it.
 # What the fluid says
 ## Two numbers first | g4p;g4
 num: Neutrophils 250/µL or more: infection, treat now ; Serum albumin minus fluid albumin (SAAG) 1.1 or more: high pressure in the portal vein
@@ -295,9 +422,21 @@ row: Under 1.1 | 2.5 or more | Cancer, tuberculosis, pancreas
 row: Under 1.1 | Under 2.5 | Kidneys lose protein
 ~ Match the fluid to the cause | Reading the fluid | g4
 SAAG 1.8, protein 1.0 => Cirrhosis
++ A high difference means pressure in the liver veins, and little protein means a scarred liver.
+-2 The pressure fits, but a scarred liver lets little protein through.
+-3 A low difference speaks against high pressure in the liver veins.
+-4 This enzyme does not come from the liver.
 SAAG 1.6, protein 3.9 => Heart failure
++ The pressure comes from the heart. The liver is healthy enough to let protein through.
+-1 The pressure fits, but the protein is too low for this.
+-3 A low difference speaks against high pressure in the veins.
+-4 This enzyme does not come from the veins.
 SAAG 0.6, protein 4.4, cancer cells => Cancer on the lining of the belly
++ No pressure problem, a lot of protein, and the cells prove it.
+- Look at the difference between blood and fluid, and at the cells. They do not fit here.
 Amylase 12,000 => A leaking pancreas
++ It is far higher than in the blood, so it has leaked out.
+- There is no sign of digestive juice in this fluid.
 ? Neutrophils are 640/µL, the patient has no fever. What do you give? | Infection | g5
 + Ceftriaxone or cefotaxime, and albumin on day 1 and 3 || Right. Albumin 1.5 g/kg, then 1 g/kg, protects the kidneys and saves lives.
 - Nothing until the culture is positive || Half of the cultures stay negative.
@@ -334,17 +473,46 @@ num: Liver abscess up to about 3 to 5 cm: antibiotics, sometimes one needle ; La
 +0 watch: The way from the left side behind the bowel is best: a surgeon can use the same track later.
 ~ Match the patient to the plan | Choosing | g4
 Liver abscess, 9 cm, fever => Drain through the skin and 4 weeks of antibiotics
++ Too large for antibiotics alone. Over 5 cm a drain works best.
+-2 Weeks of antibiotics do not empty this organ. The patient would die before that.
+-3 Without germs nobody needs antibiotics.
+-4 It can start like this, but the drain alone may not be enough here.
 Gallbladder inflamed, on two pressors => Drain now, surgery later
++ An operation now would be too much. The drain takes the pressure off within hours.
+-1 This organ stays. Nobody takes it out for an abscess.
+-3 There is nothing to drain, and surgery in the first week does harm.
+-4 Surgery is the last step here, not a fixed plan.
 Pancreas dead but not infected, week 1 => Wait, feed, no drain
++ Dead tissue without bacteria does no harm. A drain would let them in.
+-1 A pocket this large does not go away by waiting.
+-2 Two drugs for the pressure mean that the patient cannot wait.
+-4 Gas and fever mean germs. Waiting was right until now.
 Pancreas with gas bubbles, week 4, fever => Drain, then step up if it is not enough
++ Gas means infection, and after four weeks a wall has formed around it.
+-1 One drain is usually enough here. There is no dead tissue to clear.
+-2 The next step is not a larger drain here.
+-3 Without germs a drain only brings them in.
 > Put the steps in order | Device skill | g9
 CT or ultrasound shows a safe way
++ No bowel, no large vessel and no lung in the way.
 Blood cultures and antibiotics
++ The needle can push bacteria into the blood.
+- They matter, but you do not know yet whether a needle can get there at all.
 Needle in, pus or bile comes back
++ What comes back tells you that you are in.
+- The needle can wash germs into the blood, and nothing is there to catch them.
 Wire curls up inside
++ The soft loop keeps the way open and does not hurt the wall.
+- The needle has not reached the place yet.
 Dilate the track
++ Step by step, always over the wire.
+- Something has to keep the way before you make it wider.
 Curled drain in, string locked
++ The loop keeps the drain from slipping out.
+- The way is still too narrow.
 Send fluid, flush, fix
++ The lab tells you which drug works. The flush keeps the drain open.
+- The drain is not in place yet.
 ? Why start antibiotics first and not wait for the pus? | Order | g7
 + The needle can push germs into the blood || Right. Without cover, patients can go into shock within an hour. The culture still grows.
 - Pus becomes thinner after antibiotics || It does not change within hours.
@@ -399,17 +567,46 @@ why: Too much blood raises the pressure in the portal vein, and the varices blee
 +3 watch: Scissors taped to the bed. If the patient suddenly cannot breathe: cut across all channels and pull.
 > Put the steps in order | Device skill | g8
 Breathing tube in, head up
++ Blood and a balloon in the throat can close the airway.
 Test the balloons
++ A leak that you find later costs minutes you do not have.
+- Blood can run into the lungs while you test.
 Tube through the mouth to 50 cm
++ Deep enough to be sure to reach the stomach.
+- A leak that shows up inside the patient costs minutes.
 50 mL of air, then an X-ray
++ A little air shows on the X-ray where the balloon lies.
+- The tube is not deep enough yet.
 Fill the stomach balloon
++ Filled in the esophagus, it would tear it.
+- Filled in the wrong place, this balloon tears the esophagus.
 Pull up gently, fix with about 1 kg
++ The balloon presses on the veins where the stomach begins.
+- A small balloon would slip through.
 Suck above and below the balloon
++ It shows whether the bleeding has stopped, and it keeps the lungs clean.
+- The bleeding goes on, so there is nothing to judge yet.
 ~ Match the danger to how you prevent it | Safety | g8
 Torn esophagus => X-ray before the balloon is filled
++ The picture proves that the balloon lies in the stomach.
+-2 The picture shows one moment. The balloon can slip later.
+-3 The picture shows the place, not how long the wall can stand it.
+-4 The picture does not stop what collects above the balloon.
 Balloon slips up and closes the airway => Breathing tube, and scissors at the bed
++ One cut empties all the balloons at once.
+-1 These help when the airway is in danger. The danger here is another one.
+-3 These help when the airway is in danger. The danger here is another one.
+-4 The tube protects as well, but it does not take the blood away.
 Dead tissue from pressure => Stomach balloon for 24 hours at most
++ Pressure stops the blood flow in the wall of the stomach.
+-1 The wall tears within seconds, not after a day.
+-2 A balloon can slip in the first minute.
+-4 Less time does not help while blood collects above.
 Blood runs into the lungs => Suck above the balloon
++ The balloon closes the way down, so blood and saliva collect above it.
+-1 Suction does not show where the balloon lies.
+-2 Suction does not hold a balloon in place.
+-3 Suction does not take the pressure off the wall.
 ? The bleeding stops with the balloon in place. What is next? | Bridge | g13
 + TIPS or another endoscopy within 24 hours || Right. Half of the patients bleed again when the balloon goes down.
 - Leave the balloon for 5 days until the vein has healed || The wall dies under the pressure.
@@ -440,19 +637,32 @@ tip: The blue side channel lets air in, so the tube does not suck itself onto th
 + Through the mouth || Right. Through the nose the tube can go into the skull.
 - Through the nose, with more gel || Gel does not close the hole in the bone.
 - Through the nose on the side that is dry || The break can reach across the middle.
-- Not at all while in the hospital || The mouth is safe.
+- Not at all while in the hospital || Food and drugs cannot wait that long, and there is a way that stays clear of the base of the skull.
 # Step by step
 @cut c:ng | From the nose to the stomach
 +0 how: Ask which side breathes better ; Sit up straight ; Numbing gel in the nose 5 minutes before
 +1 err: Pushing up toward the eyes ; Pushing against resistance ; Head bent back: it opens the windpipe
 > Put the steps in order | Device skill | g7
 Measure nose, ear, breastbone
++ The length tells you when the tip has reached the stomach.
 Sit up, gel in the nose
++ Upright the tube takes the way behind the windpipe more easily.
+- You would not know how far to go.
 Straight back along the floor of the nose
++ The way goes straight back and not up.
+- Dry, this hurts and makes the nose bleed.
 Chin down, swallow, push with each swallow
++ Swallowing closes the windpipe and opens the esophagus.
+- The tip has not reached the throat yet.
 On to the mark, tape
++ Do not push against resistance.
+- The tip is still in the throat.
 Test the acid or take an X-ray
++ A pH of 5.5 or less, or an X-ray. Listening while you push air is not safe.
+- Too early: the tip has not come far enough for a test.
 Write the length on the chart
++ The next person can see whether it has moved.
+- The length on paper proves nothing about the place.
 # The wrong turn
 @cut c:nglung | When it goes into the lung
 +0 warn: An awake patient coughs. A sedated patient on a ventilator may show nothing at all, even with the tube next to a cuffed airway.
@@ -463,9 +673,25 @@ Write the length on the chart
 - No: the patient has to feel it as well || What the patient feels proves nothing.
 ~ Match the X-ray to the place | Proof | g5
 Straight down the middle, past the split of the windpipe, tip under the left diaphragm => Stomach
++ All four signs together: middle, past the split, across the diaphragm, tip on the left.
+-2 The tube leaves the middle. The way to the stomach does not.
+-3 It never went down.
+-4 It is on the right way, but it has not arrived.
 Follows the right main airway => Right lung
++ The tube turns off at the split. Take it out at once.
+-1 It crosses the diaphragm in the middle. An airway never does that.
+-3 It turns back. An airway leads down and to the side.
+-4 It stays in the middle. An airway turns off at the split.
 Curled up behind the breastbone => Esophagus
++ It never went down. Take it out and start again.
+-1 There is no loop, and the tip lies far below.
+-2 There is no loop, and the tube turns to the side.
+-4 There is no loop. The tube runs straight.
 Tip above the diaphragm in the middle => Not deep enough
++ Push it on by some centimeters and take another picture.
+-1 The tip lies below the diaphragm.
+-2 The way itself is wrong here, not the depth.
+-3 Pushing it on would only make the loop larger.
 # Every day
 ## Keep it safe | g8b;g8
 - Check the length at the nose before each use.

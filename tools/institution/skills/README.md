@@ -18,8 +18,10 @@ table: head | head      row: cell | cell
 src: name | https://...                  under a question it goes to the page before
 
 ? Question | topic | pictures            one "+ right || why" and three "- wrong || why"; the build shuffles them
-~ Match these | topic | pictures         a => b, at least three
-> Put in order | topic | pictures        one item on each line
+~ Match these | topic | pictures         a => b, at least three, each with its reasons below it
+> Put in order | topic | pictures        one item on each line, each with its reasons below it
++ why it is right here                   shown after the right tap
+- why it is not, elsewhere               shown when it is tapped too early or for another item; -3 only when it is tapped for item 3
 ! Title | exercise | topic               hands on: an exercise of institution/hands.js
 
 @cut c:chest 0-3 | name                  pages from an insertion cutaway, one for each step; +1 watch: ... adds to step 1
@@ -40,6 +42,10 @@ Hands-on exercises: `institution/hands.js` drives a device panel that a simulato
 settings), with `panel` the part of the simulator to show and `also` a second part above it. `institution/bench.js` holds the small working
 models we draw ourselves (bladder irrigation, dialysis machine, belly dialysis bags). Both list tasks (what to reach), slips (dangerous choices
 that are written in the report) and what to say at the end.
+
+Reasons: every answer of every question has one. A wrong pick says why this answer is not the best one here, what it would do or what is
+still missing, and never names the right answer ("The heart answers well. More current would only hurt more."). A right pick says why it is
+right. The build stops when a reason is missing.
 
 Rules: no page opens on the picture of the page before; the right answer is not the obviously longest; every number follows a current
 national guideline or an NIH source; plain words, US drug names and units.
