@@ -3,7 +3,7 @@
 // (needle, guidewire, dilator, catheter, balloon, tunnel) and the physiology running (blood, urine, dialysate).
 // Tap a layer to read about it. Scenes and text live in cutspecs.js. Opened from the device view and the device list.
 // Shared copy (root cutaway.js, copied into each simulator folder with cutlib.js). Loaded as
-// <script type="module" src="cutaway.js?v=729" data-sim="<folder>" [data-three="../nervous-system/"]>. Exposes
+// <script type="module" src="cutaway.js?v=745" data-sim="<folder>" [data-three="../nervous-system/"]>. Exposes
 // window.__cut = {has(key), open(key), list()}; the shared device view (devview.js) adds a "🔍 Insertion cutaway" button for
 // any device that has a scene. Every sim also gets a "🔍 Insertion cutaways" button in its study dock (a list of its scenes),
 // "🔍 Insertion cutaway" chips on its own floating cards whose heading names a device (KW in cutlib2.js), and ?cut=<scene>.
