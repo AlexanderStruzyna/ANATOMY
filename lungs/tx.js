@@ -1,12 +1,12 @@
 // Treatments: every action changes the physiology (numbers) and the visual state (anatomy). Effects that take hours
 // in real life run as a time-lapse (compressed to tens of seconds) and say so.
-import {Sx, pbw, baseVent} from './phys.js?v=740';
-import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=740';
-import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=740';
-import {makeTX7} from './cases7.js?v=740';
-import {makeTX8} from './cases8.js?v=740';
-import {makeTX9} from './cases9.js?v=740';
-import {VS} from './path.js?v=740';
+import {Sx, pbw, baseVent} from './phys.js?v=741';
+import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=741';
+import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=741';
+import {makeTX7} from './cases7.js?v=741';
+import {makeTX8} from './cases8.js?v=741';
+import {makeTX9} from './cases9.js?v=741';
+import {VS} from './path.js?v=741';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // ---------------------------------------------------------------- ramps and timers (real seconds)
