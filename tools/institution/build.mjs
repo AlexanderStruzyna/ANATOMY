@@ -24,18 +24,32 @@ for (const [k, s] of Object.entries(K)) put('k:' + k, s);
 // which close-ups explain which case (scene-map.txt), and the look-alike group of every case, checked against the simulators' own lists
 const PRE = { h: 'heart', l: 'lungs', r: 'renal', b: 'brain-sim', n: 'nervous-system', v: 'vascular', B: 'blood', e: 'endocrine', d: 'digestive', m: 'musculoskeletal', R: 'reproductive' };
 (0, eval)(read('caseindex.js'));
-const known = new Set(), map = {}, refs = new Set(cells.map(c => c.ref));
+const known = new Set(), map = {}, treat = {}, own1 = {}, looks = {}, refs = new Set(cells.map(c => c.ref));
 for (const [sim, list] of Object.entries(window.CASEINDEX)) {
   window.DDX_DATA = null; if (fs.existsSync(at(`${sim}/ddxdata.js`))) (0, eval)(read(`${sim}/ddxdata.js`));
-  for (const [id] of list) { known.add(`${sim}:${id}`); const k = window.DDX_DATA?.C[id]; if (k) known.add(k).add(`${sim}/${k}`); }
+  for (const [id] of list) { known.add(`${sim}:${id}`); const k = window.DDX_DATA?.C[id]; if (k) { known.add(k).add(`${sim}/${k}`); looks[`${sim}:${id}`] = window.DDX_DATA.E[k].dx.map(x => x[0]); } }
 }
 for (const line of read('tools/institution/scene-map.txt').split('\n')) {
   if (!line.trim() || line.startsWith('#')) continue;
-  const [who, what] = line.split(' : '), list = what.trim() === '-' ? [] : what.trim().split(/\s+/).map(r => { const [p, id] = r.split('/'), ref = `${PRE[p]}/${id}`; if (!refs.has(ref)) throw Error(`scene-map.txt: no scene ${r}`); return ref; });
-  for (const k of who.trim().split(/\s+/)) { if (!known.has(k)) throw Error(`scene-map.txt: no case or group ${k}`); map[k] = [...new Set([...(map[k] || []), ...list])].slice(0, 3); }
+  // the treatment page of a close-up: "only h/myo-ap : keys" or "not h/myo-ap : keys"
+  const rule = /^(only|not) (\w)\/([\w-]+) : (.+)$/.exec(line);
+  if (rule) { const ref = `${PRE[rule[2]]}/${rule[3]}`, l = rule[4].trim() === '-' ? [] : rule[4].trim().split(/\s+/); if (!cells.find(c => c.ref === ref)?.tx) throw Error(`scene-map.txt: no treatment in ${ref}`); if (treat[ref]) throw Error(`scene-map.txt: two rules for ${ref}`); for (const k of l) if (!known.has(k)) throw Error(`scene-map.txt: no case or group ${k}`); treat[ref] = { [rule[1]]: l }; continue; }
+  // "h/af?" is a scene that is still to be drawn: left out until it exists; "-" means no close-up; a later line replaces an earlier one
+  const [who, what] = line.split(' : '), list = what.trim() === '-' ? [] : what.trim().split(/\s+/).map(r => { const later = r.endsWith('?'), [p, id] = r.replace('?', '').split('/'), ref = `${PRE[p]}/${id}`; if (!refs.has(ref)) { if (later && PRE[p]) return null; throw Error(`scene-map.txt: no scene ${r}`); } return ref; }).filter(Boolean);
+  for (const k of who.trim().split(/\s+/)) { if (!known.has(k)) throw Error(`scene-map.txt: no case or group ${k}`); map[k] = [...new Set(list)].slice(0, 3); }
 }
 
-const out = `// Made by tools/institution/build.mjs from the simulators' own scenes. Do not edit by hand.\nwindow.GUIDE_SCENES=${JSON.stringify({ cells, cuts, map })};\n`;
+// the patient's own illness among its look-alikes (own-map.txt)
+{ let n = 0; for (const l of read('tools/institution/own-map.txt').split('\n')) { n++; if (!l.trim() || l.startsWith('#')) continue; const [ref, what] = l.split(' : '), bad = m => { throw Error(`own-map.txt:${n}: ${m}`); }, list = (what || bad('case : name')).split(' ; ').map(x => x.trim());
+  if (!looks[ref]) bad(`no look-alikes for ${ref}`); if (own1[ref]) bad(`${ref} twice`); for (const x of list) if (!['~', '-', 'no tip'].includes(x) && !looks[ref].some(y => y.startsWith(x.replace(/^=/, '')))) bad(`"${x}" is not in the list of ${ref}`); own1[ref] = list; } }
+
+// which questions of a simulator's exam bank are about which case (bank-map.txt): at most three for a case
+const bank = {}; { let sim = '', Q = [], n = 0; const bad = m => { throw Error(`bank-map.txt:${n}: ${m}`); };
+  for (const l of read('tools/institution/bank-map.txt').split('\n')) { n++; if (l.startsWith('## ')) { sim = l.slice(3).trim(); if (!window.CASEINDEX[sim]) bad(`no simulator ${sim}`); window.EXAMX_Q = null; for (const f of ['qx.js', 'qx2.js']) if (fs.existsSync(at(`${sim}/${f}`))) (0, eval)(read(`${sim}/${f}`)); Q = window.EXAMX_Q || []; continue; }
+    if (!l.trim() || l.startsWith('#')) continue; const [i, who] = l.split(' : '), q = Q[+i]; if (!q || !Array.isArray(q[2]) || q[2].length !== 4 || q[5]) bad(`no plain question ${i} in ${sim}`);
+    for (const id of who.trim().split(/\s+/)) { if (!known.has(`${sim}:${id}`)) bad(`no case ${sim}:${id}`); const b = bank[`${sim}:${id}`] ??= []; if (b.length < 3) b.push(+i); } } }
+
+const out = `// Made by tools/institution/build.mjs from the simulators' own scenes. Do not edit by hand.\nwindow.GUIDE_SCENES=${JSON.stringify({ cells, cuts, map, treat, bank, own: own1 })};\n`;
 // notes for tests and treatments; the simulators' texts are plain, notes.mjs may use <b>
 const { NOTES, SEQ } = await import('./notes.mjs'), { TX } = await mod('whole/moreinfo.js'), esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 for (const [ref, n] of SEQ) { const c = cells.find(x => x.ref === ref); if (!c || c.steps.length < n) throw Error(`notes.mjs: SEQ ${ref} ${n}`); }

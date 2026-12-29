@@ -109,7 +109,7 @@
 
 ## mscc | Metastatic spinal cord compression
 @ nervous-system: mscc x4_lepto
-@ musculoskeletal: spinal-mets pathological-fracture
+@ musculoskeletal: spinal-mets
 - Osteoporotic compression fracture | Older, no cord signs, no soft tissue mass.
 - Spinal epidural abscess | Fever, IV drug use, raised CRP.
 - Disc herniation | Younger, root pain, no cancer.
@@ -264,7 +264,7 @@
 = Down-and-out eye with ptosis; pupil involvement means compression until imaging excludes it.
 
 ## eye-nerve | Fourth, sixth nerve and brainstem gaze problems
-@ nervous-system: cn6 cn4 x4_iih x4_parin
+@ nervous-system: cn6 cn4 x4_iih
 - Raised ICP | Bilateral VI palsy (false localizing) with papilledema.
 - Myasthenia | Diplopia and ptosis that change through the day and with fatigue.
 - Thyroid eye disease | Restricted movement, proptosis.
@@ -335,8 +335,8 @@
 = MRI cord signal with vascular imaging; after aortic or scoliosis surgery, raise MAP and drain CSF.
 
 ## spine-surg | Problems after spine surgery
-@ nervous-system: nonunion fbss dspond csfleak screw ssi adjseg
-@ musculoskeletal: pseudarthrosis adjacent-segment postop-spine-ssi degen-spondy-fusion laminectomy dcm-acdf cervical-lamfusion
+@ nervous-system: nonunion fbss csfleak screw ssi adjseg
+@ musculoskeletal: pseudarthrosis adjacent-segment postop-spine-ssi
 - Non-union | Loose screws, motion on flexion films, CT showing no fusion.
 - Adjacent segment disease | New stenosis above or below the fusion.
 - Infection | Fever, wound drainage, raised CRP.
@@ -365,7 +365,7 @@
 = Leg pain on walking relieved by sitting or bending forward with stenosis on MRI.
 
 ## muscle | Muscle disease
-@ nervous-system: x4_myos x5_statin x5_dmd x5_dm1 x5_ibm x5_sma
+@ nervous-system: x4_myos x5_statin x5_dmd x5_ibm x5_sma
 @ musculoskeletal: dmd dermatomyositis
 - Polymyositis or dermatomyositis | Rash (heliotrope, Gottron papules), high CK.
 - Statin myopathy | On a statin, high CK.

@@ -44,8 +44,7 @@
     A.trap8 = (G, p) => {
       G.bg('#15181d', '#060708'); const c = G.ctx, f = G.k(1.4, 7), {ph} = beat(G, 16, 'breath'), br = .5 - .5 * Math.cos(ph * TAU);
       // bag, mask, lungs
-      box(c, 20, 80, 330, 330); const L = 1 + .13 * br; for (const s of [-1, 1]) { c.fillStyle = rad(c, 185 + s * 62, 280, 80, G.mix('#a88a9a', '#eeb4b4', f), '#8a4a55'); c.beginPath(); c.ellipse(185 + s * 62 * L, 285, 46 * L, 96 * L, s * .16, 0, TAU); c.fill(); }
-      line(c, [[185, 120], [185, 215]], '#e0c4b4', 16); line(c, curve([[185, 210], [165, 232], [135, 250]]), '#e0c4b4', 9); line(c, curve([[185, 210], [205, 232], [235, 250]]), '#e0c4b4', 9); c.fillStyle = '#3a9ac0'; c.beginPath(); c.ellipse(275, 118, 48, 24 - 10 * br, .1, 0, TAU); c.fill(); line(c, [[228, 118], [185, 122]], '#cfe6f0', 12);
+      box(c, 20, 80, 330, 330); c.save(); RR(c, 24, 84, 322, 322, 6); c.clip(); G.art('lungs', 185, 275, 236 * (1 + .05 * br), {tint: ['#4a3a5a', .4 * (1 - f)]}); G.art('airway', 185, 226, 150); c.restore(); line(c, [[185, 122], [185, 160]], '#cfe6f0', 12); c.fillStyle = rad(c, 275, 118, 50, '#7fd0ea', '#1f6f92'); c.beginPath(); c.ellipse(285, 118, 50, 27 - 11 * br, .1, 0, TAU); c.fill(); line(c, [[234, 118], [185, 122]], '#cfe6f0', 12);
       G.flow(9, 4, u => [280 - Math.min(1, u * 3) * 95, 118 + Math.max(0, u - .33) * 200], .3, (x, y) => G.dot(x, y, 5, '#7fe0ff', 5)); G.text(185, 392, 'Breathe for the patient: 100% oxygen', {fs: 14, w: 700, col: '#9fe0ff', max: 310});
       const pH = lerp(7.08, 7.38, f), co = Math.round(lerp(72, 40, f)); G.readout(20, 424, 330, [[`pH ${pH.toFixed(2)}   CO₂ ${co} mmHg`, pH < 7.3 ? BAD : OK], [f > .3 ? 'Midazolam: the seizure stops making acid' : 'The seizure makes acid and burns oxygen', f > .3 ? OK : BAD]], 14);
       // heart cell: neutral form (plain) crosses the membrane, charged form (+) cannot

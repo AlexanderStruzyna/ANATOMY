@@ -174,7 +174,7 @@
 = Endoscopy with biopsy, H. pylori testing or emptying study.
 
 ## celiac | Chronic diarrhea, malabsorption and polyposis
-@ digestive: coeliac ibs hos fap
+@ digestive: coeliac ibs hos
 - Celiac disease | Iron deficiency, bloating, weight loss; positive anti-tTG IgA (check total IgA) and villous atrophy on duodenal biopsy while eating gluten.
 - Irritable bowel syndrome | Pain linked to bowel movements over months, no alarm features (bleeding, weight loss, night symptoms, age over 45, family history of cancer or IBD), normal calprotectin.
 - Inflammatory bowel disease | High fecal calprotectin, blood, inflammation on colonoscopy.

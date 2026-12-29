@@ -21,7 +21,7 @@
 = Scrotal ultrasound for every intratesticular lump.
 
 ## penile | Penile emergencies and conditions
-@ reproductive: priapism paraphimosis penfx phimosis peyronie hypospadias
+@ reproductive: priapism paraphimosis penfx phimosis peyronie
 - Ischemic priapism | Painful rigid erection over 4 hours, dark acidic blood on aspiration (sickle cell, drugs): aspirate and give phenylephrine.
 - Non-ischemic priapism | Painless, after trauma, bright red blood.
 - Paraphimosis | Retracted foreskin swollen behind the glans: reduce urgently.

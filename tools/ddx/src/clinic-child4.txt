@@ -31,7 +31,7 @@
 * 160/110 or more for 15 minutes is an emergency whatever the label.
 
 ## earlybleed | Bleeding in early pregnancy
-@ reproductive: threat, recloss
+@ reproductive: threat
 - !Ectopic pregnancy | One-sided pain, empty uterus on ultrasound, hCG that rises too slowly.
 - Threatened miscarriage | Closed cervix, living embryo in the uterus.
 - Miscarriage under way or complete | Open cervix or tissue passed; no heartbeat.

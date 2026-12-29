@@ -21,6 +21,14 @@
       c.restore(); }
     if (o.hyal) { c.save(); G.blobPath(x, y, rx * .9, ry * .9, o.seed || x * .01, .05); c.lineWidth = 9 * o.hyal; c.strokeStyle = 'rgba(240,120,170,.75)'; c.stroke(); c.restore(); }
     G.blobPath(x, y, rx, ry, o.seed || x * .01, .07); c.lineWidth = 6 + (o.thick || 0) * 18; c.strokeStyle = o.wall || '#d98c94'; c.stroke();
+    if (G.real && r > 34 && !o.plain) { // cut wall: a capillary full of red cells runs inside it, fibers and cells around
+      const w = 13 + r * .05 + (o.thick || 0) * 15, n = Math.round((rx + ry) * TAU / 2 / 21), sd0 = o.seed || x * .01, wob = a => 1 + .07 * (Math.sin(a * 3 + sd0 + G.t * .7) * .6 + Math.sin(a * 5 + sd0 * 2 - G.t * .5) * .4);
+      const wc = (o.wall || '#d98c94').length === 7 ? o.wall || '#d98c94' : '#d98c94', loop = (d, col, lw) => { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); for (let i = 0; i <= 90; i++) { const a = i / 90 * TAU, k = wob(a); c.lineTo(x + Math.cos(a) * (rx * k + d), y + Math.sin(a) * (ry * k + d)); } c.closePath(); c.stroke(); };
+      loop(w * .5, G.mix(wc, '#3a1018', .45), w + 5); loop(w * .5, wc, w + 1); loop(w * .5, '#7a2432', w * .52); loop(0, G.mix(wc, '#ffffff', .4), 3); loop(w, G.mix(wc, '#ffffff', .25), 2.5);
+      if (o.thick) for (let i = 0; i < 26 * o.thick; i++) { const a = i * 2.4; c.strokeStyle = 'rgba(244,232,214,.75)'; c.lineWidth = 2; c.beginPath(); for (let q = 0; q < 6; q++) { const b = a + q * .06; c.lineTo(x + Math.cos(b) * (rx + w * (.15 + .7 * ((i * .37) % 1)) + Math.sin(q * 2 + i) * 2), y + Math.sin(b) * (ry + w * (.15 + .7 * ((i * .37) % 1)))); } c.stroke(); }
+      for (let i = 0; i < n; i++) { const a = i / n * TAU + G.t * .1, k = wob(a), u = (Math.sin(a) + 1) / 2, dead = (o.fill || 0) > .5 || (o.col || 0) > .5; c.save(); c.translate(x + Math.cos(a) * (rx * k + w * .5), y + Math.sin(a) * (ry * k + w * .5)); c.rotate(a + Math.PI / 2); c.fillStyle = G.mix('#565cc0', '#dc2a30', dead ? .12 : clamp(.15 + u)); c.beginPath(); c.ellipse(0, 0, 7.5, 4.4, 0, 0, TAU); c.fill(); c.fillStyle = 'rgba(40,0,10,.25)'; c.beginPath(); c.ellipse(0, 0, 3.4, 1.8, 0, 0, TAU); c.fill(); c.restore(); }
+      const g = c.createRadialGradient(x - rx * .35, y - ry * .4, 2, x, y, Math.max(rx, ry)); g.addColorStop(0, 'rgba(190,220,236,.26)'); g.addColorStop(.6, 'rgba(120,160,180,.05)'); g.addColorStop(1, 'rgba(0,0,0,.3)'); G.blobPath(x, y, rx, ry, sd0, .07); c.fillStyle = g; c.fill();
+    }
     if (G.real && r > 25) { // realistic: surfactant sheen, flat type I cells with their nuclei, plump type II cells with lamellar bodies, red cells in the septal capillaries
       const sd = o.seed || x * .01, wl = 3 + (o.thick || 0) * 9;
       G.blobPath(x, y, rx - wl - 1, ry - wl - 1, sd, .07); c.lineWidth = 2; c.strokeStyle = 'rgba(200,235,255,.22)'; c.stroke();
@@ -34,6 +42,7 @@
     }
     c.restore();
   }
+  const LF = (G, h = 392) => { if (!G.real) return; G.lungfield(0, 0, 1000, h, {sz: 62}); const c = G.ctx, g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(12,8,14,.72)'); g.addColorStop(.7, 'rgba(12,8,14,.6)'); g.addColorStop(1, 'rgba(12,8,14,.8)'); c.fillStyle = g; c.fillRect(0, 0, 1000, h); };
   // capillary under a row of alveoli; ox(x) gives how much oxygen the blood has picked up by x (0..1)
   function cap(G, y, r, ox, o = {}) {
     G.tube(40, 960, y, r, {wall: o.wall || '#b5555f', lum: '#3a1218', wt: 8});
@@ -87,7 +96,7 @@
   // ---------------------------------------------------------------- animations
   const A = {};
   A.normal_breath = (G, p) => {
-    G.bg('#152430', '#060b10');
+    G.bg('#152430', '#060b10'); LF(G);
     [220, 500, 780].forEach((x, i) => alv(G, x, 250, 105, {rr: 14, seed: i}));
     cap(G, 420, 26, x => (x - 40) / 600);
     [220, 500, 780].forEach(x => { o2(G, x - 30, 200, x - 30, 410, 4, .25); o2(G, x + 30, 410, x + 30, 200, 3, .2, 1, 'CO₂', '#ffb060'); });
@@ -95,7 +104,7 @@
     G.title(p.title || 'Normal gas exchange: oxygen crosses a membrane thinner than a red cell in about 0.25 s; CO₂ goes the other way');
   };
   A.alv_infect = (G, p) => {
-    G.bg('#22161a', '#080507');
+    G.bg('#22161a', '#080507'); LF(G);
     const f = G.k(.5, 6), k = p.kind || 'bact', pus = k === 'abscess' ? '#d8c050' : k === 'aspir' ? 'rgba(200,190,110,.9)' : 'rgba(225,200,110,.88)';
     [220, 500, 780].forEach((x, i) => alv(G, x, 250, 105, {fill: clamp(f * (i === 2 ? .55 : 1.05)), fc: pus, speck: 'pmn', seed: i, amp: .02}));
     cap(G, 420, 26, x => x > 640 ? (x - 640) / 700 : .05);
@@ -109,18 +118,18 @@
     G.title(p.title || 'Bacteria multiply in the alveoli; neutrophils and fluid flood in and the airspaces fill with pus');
   };
   A.alv_viral = (G, p) => {
-    G.bg('#1a1a24', '#07070b');
+    G.bg('#1a1a24', '#07070b'); LF(G);
     const f = G.k(.5, 6);
     [220, 500, 780].forEach((x, i) => alv(G, x, 250, 105, {thick: .7 * f, fill: .22 * f, fc: 'rgba(200,210,230,.5)', seed: i, amp: .03}));
     cap(G, 420, 26, x => (x - 40) / 1600);
     if (p.kind === 'pcp') G.swarm(14, 7, 140, 170, 720, 150, (x, y) => { G.ctx.save(); G.ctx.strokeStyle = '#c0d8f0'; G.ctx.lineWidth = 2; G.ctx.beginPath(); G.ctx.arc(x, y, 9, 0, TAU); G.ctx.stroke(); G.ctx.restore(); }, 6);
-    else G.swarm(30, 7, 140, 150, 720, 200, (x, y, i) => { G.dot(x, y, 6, '#ff5a7a', 4); for (let k = 0; k < 8; k++) { const a = k / 8 * TAU + G.t; G.dot(x + Math.cos(a) * 9, y + Math.sin(a) * 9, 2, '#ffb0c0'); } }, 10);
+    else G.swarm(30, 7, 140, 150, 720, 200, (x, y, i) => { G.virus(x, y, 12, '#e0567a', i + G.t * .3); }, 10);
     o2(G, 500, 200, 500, 400, 4, .12, .6);
     if (G.lab) { lbl(G, 500, 145, 'Thick, inflamed wall', 500, 95, G.k(1, 2)); lbl(G, 780, 300, 'Thin fluid haze = ground glass', 820, 520, G.k(2, 3)); }
     G.title(p.title || (p.kind === 'pcp' ? 'Pneumocystis cysts and foamy exudate coat the alveoli: the wall thickens and oxygen diffuses slowly' : 'Virus infects the cells lining the alveoli; the wall swells and leaks: oxygen has further to travel'));
   };
   A.alv_ards = (G, p) => {
-    G.bg('#22161c', '#080508');
+    G.bg('#22161c', '#080508'); LF(G);
     const f = G.k(.5, 6);
     [220, 500, 780].forEach((x, i) => alv(G, x, 250, 105, {fill: [.9, .45, .1][i] * f, fc: 'rgba(240,150,150,.7)', speck: i === 0 ? 'rbc' : 0, hyal: [.9, .7, 0][i] * f, col: [.35, .1, 0][i] * f, seed: i, amp: .02}));
     cap(G, 420, 26, x => x > 640 ? (x - 640) / 700 : .03);
@@ -130,10 +139,10 @@
     G.title(p.title || 'ARDS: inflammation breaks the capillary wall; protein-rich fluid floods the alveoli and surfactant fails, so they collapse');
   };
   A.alv_edema = (G, p) => {
-    G.bg('#151c26', '#06090d');
+    G.bg('#151c26', '#06090d'); LF(G);
     const f = G.k(.5, 6), k = p.kind || 'cardio';
     // interstitium between alveoli and capillary swells first, then the alveoli flood
-    G.tissue(40, 345, 920, 40 + 30 * f, 'rgba(120,170,220,.35)', 3, 60);
+    G.tissue(40, 345, 920, 40 + 30 * f, '#8fb0cc', 3, 200, .75);
     [220, 500, 780].forEach((x, i) => alv(G, x, 240, 100, {fill: clamp(f * 1.4 - .3) * [.7, .55, .5][i], fc: k === 'hape' ? 'rgba(220,150,160,.7)' : 'rgba(150,200,255,.6)', seed: i, amp: .03}));
     cap(G, 440, 28 + 6 * f, x => (x - 40) / 1400, {wall: '#c06070'});
     G.flow(26, 6, u => [80 + u * 840, 430 - u * 0 - 70 * ease(u * 3 % 1)], .12, (x, y) => G.dot(x, y, 4, '#9fd8ff', 4, f));
@@ -143,7 +152,7 @@
     G.title(p.title || T[k] || T.cardio);
   };
   A.alv_blood = (G, p) => {
-    G.bg('#24120f', '#080404');
+    G.bg('#24120f', '#080404'); LF(G);
     const f = G.k(.5, 6);
     [220, 500, 780].forEach((x, i) => alv(G, x, 250, 105, {fill: f * [.9, .6, .35][i], fc: 'rgba(150,20,30,.85)', speck: 'rbc', seed: i, amp: .02}));
     cap(G, 420, 26, x => (x - 40) / 1800, {wall: '#c04050'});
@@ -153,28 +162,17 @@
     G.title(p.title || 'Bleeding into the airspaces: blood fills the alveoli (no gas exchange) and is coughed up');
   };
   A.airway_spasm = (G, p) => {
-    G.bg('#1a1620', '#07060a');
-    const f = G.k(.5, 5), br = Math.sin(G.t * TAU * 24 / 60), c = G.ctx, cx = 330, cy = 320;
-    // bronchiole cross-section: muscle ring squeezes, mucosa swells, mucus
-    const R = 190, lum = 120 * (1 - .62 * f);
-    c.save(); c.translate(cx, cy);
-    for (let i = 0; i < 22; i++) { const a = i / 22 * TAU; c.save(); c.rotate(a); c.fillStyle = G.mix('#b06070', '#e04050', f); c.beginPath(); c.ellipse(R - 22 - 30 * f, 0, 26, 10, 0, 0, TAU); c.fill(); c.restore(); }
-    c.fillStyle = '#e8a8a8'; G.blobPath(0, 0, lum + 40 + 25 * f, lum + 40 + 25 * f, 2, .12 * f + .03); c.fill();
-    c.fillStyle = '#1b2d3a'; G.blobPath(0, 0, lum, lum, 3, .25 * f + .03); c.fill();
-    if (p.kind !== 'anaph') { c.fillStyle = 'rgba(240,240,200,.85)'; G.blobPath(lum * .35, lum * .3, lum * .45 * f, lum * .35 * f, 5, .2); c.fill(); }
-    c.restore();
-    // air trying to get out: little arrow pulse
-    G.flow(10, 2, u => [cx - lum * .5 + u * lum, cy + Math.sin(u * 7) * lum * .4], .4 * (1 - .7 * f), (x, y) => G.dot(x, y, 4, '#bfe8ff', 4, .8));
-    // right: flow-volume / air trapping bar
-    G.wave(640, 300, 300, 90, u => Math.sin(u * Math.PI) * (u < .5 ? 1 : 1 - .6 * f) * (1 - .3 * f), '#ffe066', 3);
-    G.text(790, 330, 'Breath out is slow and incomplete', {fs: 14, col: '#ffe9a0'});
-    G.bar(900, 380, 34, 150, .3 + .6 * f, '#ff7a6a', 'Trapped air');
-    if (G.lab) { lbl(G, cx + R - 50, cy, 'Smooth muscle squeezes', 560, 140, G.k(1, 2)); lbl(G, cx, cy - lum - 50, 'Swollen, inflamed lining', 330, 90, G.k(2, 3)); if (p.kind !== 'anaph') lbl(G, cx + lum * .35, cy + lum * .3, 'Sticky mucus plug', 520, 520, G.k(3, 4)); }
+    G.bg('#1a1620', '#07060a'); LF(G, 600);
+    const f = G.k(.5, 5), cx = 350, cy = 316, an = p.kind === 'anaph', rl = G.airway(cx, cy, 238, .85 * f, {sw: .85 * f, mu: an ? 0 : .85 * f});
+    G.flow(10, 2, u => [cx - rl * .4 + u * rl * .8, cy + Math.sin(u * 7) * rl * .3], .4 * (1 - .7 * f), (x, y) => G.dot(x, y, 5, '#bfe8ff', 4, .8));
+    if (!an && p.kind !== 'copd' || an) for (let i = 0; i < 5; i++) { const a = -1 + i * .5, x = cx + Math.cos(a) * 186, y = cy + Math.sin(a) * 186; G.cell(x, y, 25, 21, {fill: '#b48ad0', edge: '#5a3a80', nr: .4, seed: i}); G.flow(5, 11 + i, u => [x - Math.cos(a) * u * 60 + Math.sin(u * 9) * 8, y - Math.sin(a) * u * 60], .3, (qx, qy) => G.dot(qx, qy, 4, '#ffb04a', 5, f)); }
+    G.screen(668, 130, 290, 130, u => u < .35 ? Math.sin(u / .35 * Math.PI) * .95 : -Math.sin((u - .35) / .65 * Math.PI) * (.8 - .5 * f) * (1 - .4 * f * u), 'Flow in and out'); G.text(813, 284, 'Breath out is slow and incomplete', {fs: 15, col: '#ffe9a0'}); G.bar(794, 330, 38, 170, .3 + .6 * f, '#ff7a6a', 'Trapped air');
+    if (G.lab) { lbl(G, cx + 206, cy + 60, 'Smooth muscle squeezes', 600, 560, G.k(1, 2)); lbl(G, cx - 60, cy - 150, 'Swollen, inflamed lining', 120, 78, G.k(2, 3)); if (!an) lbl(G, cx - rl * .4, cy + rl * .5, 'Sticky mucus plug', 110, 560, G.k(3, 4)); }
     const T = {asthma: 'Asthma: mast cells and eosinophils release histamine and leukotrienes; airway muscle spasms, the lining swells and mucus plugs the lumen', copd: 'COPD: chronic inflammation narrows small airways and destroys their elastic support, so they close on breathing out', anaph: 'Anaphylaxis: histamine and leukotrienes from mast cells squeeze the airways and leak fluid into their lining'};
     G.title(p.title || T[p.kind] || T.asthma);
   };
   A.emphysema = (G, p) => {
-    G.bg('#181c24', '#07080b');
+    G.bg('#181c24', '#07080b'); LF(G, 600);
     const f = G.k(.5, 5);
     alv(G, 250, 260, 110, {seed: 1, amp: .04});
     alv(G, 640, 260, 110 + 120 * f, {seed: 2, amp: .015, wall: '#b88088'});
@@ -187,157 +185,109 @@
     G.title(p.title || 'Emphysema: proteases from smoke-driven inflammation destroy alveolar walls; less surface, and the floppy airways close on breathing out (air trapping)');
   };
   A.plug = (G, p) => {
-    G.bg('#161c22', '#06080b');
-    const f = G.k(.5, 6), k = p.kind || 'mucus';
-    const pts = [[60, 300], [300, 300], [420, 300]];
-    G.duct(pts, 46, {wall: '#d8a0a0', lum: '#1b2d3a'});
-    G.duct([[420, 300], [560, 220], [640, 180]], 32, {wall: '#d8a0a0', lum: '#1b2d3a'}); G.duct([[420, 300], [560, 380], [640, 420]], 32, {wall: '#d8a0a0', lum: '#1b2d3a'});
-    // blockage
-    const bx = 330, c = G.ctx;
-    if (k === 'tumour') { c.fillStyle = '#e8e0d0'; G.blobPath(bx, 300, 30 + 30 * f, 40 + 10 * f, 4, .2); c.fill(); }
-    else if (k === 'fb') { c.save(); c.translate(bx - 20 + 40 * (1 - f), 300); c.fillStyle = '#c89050'; c.beginPath(); c.ellipse(0, 0, 34, 30, 0, 0, TAU); c.fill(); c.restore(); }
-    else if (k !== 'atel' && k !== 'mainstem') { c.fillStyle = 'rgba(240,240,190,.95)'; G.blobPath(bx, 300, 40 * f + 4, 44 * f + 4, 4, .2); c.fill(); }
-    if (k === 'mainstem') { c.strokeStyle = '#e8f4ff'; c.lineWidth = 22; c.beginPath(); c.moveTo(40, 300); c.lineTo(400 + 120 * f, 300 + 60 * f); c.stroke(); }
-    // distal alveoli: the trapped gas is absorbed and they collapse
-    const colA = k === 'atel' ? f * .8 : f;
-    [[740, 160], [860, 200], [760, 440], [880, 400]].forEach(([x, y], i) => alv(G, x, y, 62, {col: k === 'mainstem' ? (i < 2 ? colA : 0) : colA * (i % 2 ? .9 : 1), seed: i, amp: .03}));
-    if (f < .9 && k !== 'atel') G.flow(10, 2, u => [60 + u * 360 * (1 - .8 * f), 300 + Math.sin(u * 9) * 20], .3, (x, y) => G.dot(x, y, 4, '#bfe8ff', 4, .8));
-    if (G.lab) { lbl(G, bx, 300, {mucus: 'Mucus plug', fb: 'Foreign body', tumour: 'Tumor in the bronchus', atel: 'Small airways close (shallow breaths, pain, obesity)', mainstem: 'Tube too deep: in the right main bronchus'}[k] || 'Blockage', 330, 120); lbl(G, 820, 300, k === 'mainstem' ? 'The other lung gets no air and collapses' : 'Gas behind it is absorbed: the lung collapses', 800, 540, G.k(2, 3)); }
+    G.bg('#161c22', '#06080b'); LF(G, 600);
+    const f = G.k(.5, 6), k = p.kind || 'mucus', c = G.ctx, colA = k === 'atel' ? f * .8 : f;
+    // the air sacs at the ends collapse as the trapped gas is absorbed
+    [[800, 128], [890, 262], [800, 474], [890, 366]].forEach(([x, y], i) => alv(G, x, y, 74, {col: (k === 'mainstem' ? (i < 2 ? colA : 0) : colA * (i % 2 ? .9 : 1)) * .9, seed: i, amp: .03}));
+    G.tree([[[[-20, 300], [240, 300], [400, 300]], 56], [[[330, 300], [470, 262], [600, 170], [742, 130]], 36], [[[330, 300], [470, 338], [600, 430], [742, 472]], 36], [[[560, 196], [700, 200], [830, 256]], 20], [[[560, 404], [700, 400], [830, 370]], 20]]); for (let i = 0; i < 8; i++) { c.strokeStyle = 'rgba(214,232,232,.8)'; c.lineWidth = 9; c.lineCap = 'round'; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(24 + i * 42, 300 + s * 74); c.lineTo(42 + i * 42, 300 + s * 74); c.stroke(); } }
+    const bx = 306, gl = (x, y, a, b, hi, lo, sd = 4, w = .14) => { G.blobPath(x, y, a, b, sd, w); const g = c.createRadialGradient(x - a * .3, y - b * .4, 1, x, y, Math.max(a, b)); g.addColorStop(0, hi); g.addColorStop(1, lo); c.fillStyle = g; c.fill(); };
+    if (k === 'tumour') { gl(bx, 316, 46 + 30 * f, 38 + 20 * f, '#f6e4d6', '#b88a80', 4, .2); for (let i = 0; i < 16; i++) G.dot(bx + Math.cos(i * 2.4) * 11 * Math.sqrt(i), 316 + Math.sin(i * 2.4) * 8 * Math.sqrt(i), 7, i % 3 ? '#d9b0a4' : '#8a4a70'); c.strokeStyle = '#b8323a'; c.lineWidth = 3; c.beginPath(); c.moveTo(bx - 40, 340); c.bezierCurveTo(bx - 10, 300, bx + 10, 336, bx + 40, 300); c.stroke(); }
+    else if (k === 'fb') { const x = bx - 30 + 34 * f; gl(x, 300, 52, 45, '#e6b777', '#8a5a26', 6, .05); c.strokeStyle = 'rgba(90,50,16,.6)'; c.lineWidth = 2.5; for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(x - 46, 300 + i * 14); c.quadraticCurveTo(x, 300 + i * 20, x + 46, 300 + i * 14); c.stroke(); } }
+    else if (k !== 'atel' && k !== 'mainstem') { gl(bx, 300, 78 * f + 8, 50 * f + 6, '#fbf7cf', '#b9ad5c', 4, .12); c.strokeStyle = 'rgba(255,255,230,.6)'; c.lineWidth = 3; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(bx - 60 * f, 270 + i * 12); c.quadraticCurveTo(bx, 262 + i * 14, bx + 60 * f, 274 + i * 11); c.stroke(); } }
+    if (k === 'mainstem') for (const [w, col] of [[42, '#7f97a6'], [36, 'rgba(232,244,252,.95)'], [24, '#8fb0c2']]) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'butt'; c.beginPath(); c.moveTo(-20, 300); c.lineTo(300, 300); c.quadraticCurveTo(380, 300, 400 + 110 * f, 326 + 70 * f); c.stroke(); }
+    if (f < .9 && k !== 'atel') G.flow(14, 2, u => [u * 260, 300 + Math.sin(u * 9) * 30], .3, (x, y) => G.dot(x, y, 5, '#bfe8ff', 4, .8));
+    if (G.lab) { lbl(G, bx, 300, {mucus: 'Mucus plug', fb: 'Foreign body', tumour: 'Tumor in the bronchus', atel: 'Small airways close (shallow breaths, pain, obesity)', mainstem: 'Tube too deep: in the right main bronchus'}[k] || 'Blockage', 230, 110); lbl(G, 800, 128, k === 'mainstem' ? 'The other lung gets no air and collapses' : 'Gas behind it is absorbed: the lung collapses', 560, 566, G.k(2, 3)); }
     G.title(p.title || 'Air cannot get past the blockage; the gas trapped beyond is absorbed into the blood within hours, so that part of the lung collapses (atelectasis)');
   };
   A.pleura_air = (G, p) => {
     G.bg('#121820', '#05070a');
-    const f = G.k(.5, 6), c = G.ctx, ten = !!p.tension, side = p.side ?? 0;
-    // chest cross-section (axial): left of screen = patient's right
-    c.save(); c.fillStyle = '#3a2a24'; c.beginPath(); c.ellipse(500, 330, 420, 250, 0, 0, TAU); c.fill();
-    c.fillStyle = '#0d1820'; c.beginPath(); c.ellipse(500, 330, 390, 222, 0, 0, TAU); c.fill(); c.restore();
-    const shift = ten ? (side ? -1 : 1) * 110 * f : 0;
-    const L = (x, s, col) => { c.fillStyle = '#d89aa0'; G.blobPath(x, 330, 150 * s, 170 * s, x * .01, .05); c.fill(); };
-    const badX = side ? 690 : 310, goodX = side ? 310 : 690;
-    L(goodX + shift * .5, 1 - (ten ? .25 * f : 0));
-    L(badX + (side ? 1 : -1) * 0 + shift * .2, 1 - .62 * f);
-    // mediastinum (heart) shifts with tension
-    G.cell(500 + shift, 360, 80, 70, {fill: '#a83a3a', edge: '#5a1418', nuc: false});
-    c.fillStyle = '#e8e0d0'; c.beginPath(); c.arc(500 + shift * .7, 230, 18, 0, TAU); c.fill();
-    // air pouring in through the leak
-    const lk = side ? [badX - 120, 250] : [badX + 120, 250];
-    G.flow(ten ? 18 : 8, 3, u => [lk[0] + (side ? -1 : 1) * 0 + Math.cos(u * 6) * 120 * u, lk[1] + Math.sin(u * 5) * 140 * u], .2, (x, y) => G.dot(x, y, 5, '#bfe8ff', 6, .8));
-    if (G.lab) { lbl(G, badX, 330, 'Lung collapses toward its root', badX, 560, G.k(1, 2)); lbl(G, side ? 860 : 140, 330, 'Air in the pleural space', side ? 860 : 140, 90, G.k(1.5, 2.5)); if (ten) lbl(G, 500 + shift, 360, 'Heart and trachea pushed across, veins kink: obstructive shock', 500, 120, G.k(3, 4)); }
+    const f = G.k(.5, 6), ten = !!p.tension, side = p.side ?? 0, s = side ? 1 : -1, sick = {k: 1 - (ten ? .66 : .5) * f, tint: ['#5a3a6a', .35 * f], still: 1}, ok = {k: 1 - (ten ? .1 * f : 0)};
+    G.chest({[side ? 'l' : 'r']: sick, [side ? 'r' : 'l']: ok, shift: ten ? -s * f : 0, rr: 16 + 14 * f, hr: 80 + 40 * f}); const wx = 500 + s * 150;
+    G.flow(ten ? 34 : 18, 3, u => [500 + s * (70 + (150 + 20 * Math.sin(u * 40)) * Math.sqrt(u)) + s * 10, 210 - 60 * u + 330 * u * (Math.sin(u * 57) * .5 + .5)], ten ? .22 : .12, (x, y) => G.dot(x, y, 5, '#bfe8ff', 6, .8 * f)); G.glow(500 + s * 96, 214, 40, '#ff6a4a', .6 * f);
+    if (G.lab) { lbl(G, 500 + s * (90 + 40 * (1 - f)), 330, 'Lung collapses toward its root', 500 + s * 370, 440, G.k(1, 2)); lbl(G, 500 + s * 215, 250, 'Air in the pleural space', 500 + s * 370, 190, G.k(1.5, 2.5)); if (ten) lbl(G, 520 - s * 62 * f, 400, 'Heart and trachea pushed across, veins kink: obstructive shock', 500 - s * 370, 330, G.k(3, 4)); else lbl(G, 500 + s * 96, 214, 'The leak', 500 + s * 370, 90, G.k(.8, 1.6)); }
     G.title(p.title || (ten ? 'Tension: a one-way valve lets air in with every breath but never out; pressure builds, collapses the lung and shoves the mediastinum across' : 'A small bleb on the lung surface bursts; air leaks into the pleural space and the lung springs back on itself'));
   };
   A.pleura_fluid = (G, p) => {
     G.bg('#121820', '#05070a');
-    const f = G.k(.5, 6), c = G.ctx, side = p.side ?? 0;
-    const FC = {blood: 'rgba(170,20,30,.9)', pus: 'rgba(220,200,90,.9)', chyle: 'rgba(240,240,225,.92)', trans: 'rgba(160,210,255,.6)', exud: 'rgba(230,210,150,.75)'}[p.fluid || 'trans'];
-    c.fillStyle = '#3a2a24'; c.beginPath(); c.ellipse(500, 320, 360, 270, 0, 0, TAU); c.fill();
-    // front view of one hemithorax: lung, pleural space filling from the base
-    const x0 = side ? 520 : 160, w = 320;
-    c.fillStyle = '#0d1820'; c.beginPath(); c.roundRect ? c.roundRect(x0, 80, w, 460, 120) : c.rect(x0, 80, w, 460); c.fill();
-    c.save(); c.beginPath(); c.roundRect ? c.roundRect(x0, 80, w, 460, 120) : c.rect(x0, 80, w, 460); c.clip();
-    const lvl = 460 * .62 * f; c.fillStyle = FC; c.beginPath(); c.moveTo(x0, 540); c.lineTo(x0, 540 - lvl + (side ? 30 : -30)); c.quadraticCurveTo(x0 + w / 2, 540 - lvl - 50, x0 + w, 540 - lvl + (side ? -30 : 30)); c.lineTo(x0 + w, 540); c.fill();
-    if (p.fluid === 'pus') G.swarm(20, 3, x0, 540 - lvl, w, lvl, (x, y) => G.wbc(x, y, 8, .8), 4);
-    if (p.fluid === 'blood') G.swarm(30, 3, x0, 540 - lvl, w, lvl, (x, y, i) => G.rbc(x, y, 6, i), 4);
-    c.restore();
-    c.fillStyle = '#d89aa0'; G.blobPath(x0 + w / 2, 300 - lvl * .25, w * .38, 180 - lvl * .32, 3, .05); c.fill();
-    G.cell(side ? 400 : 600, 360, 80, 70, {fill: '#a83a3a', edge: '#5a1418', nuc: false});
-    if (G.lab) { lbl(G, x0 + w / 2, 500, {blood: 'Blood (hemothorax)', pus: 'Pus (empyema)', chyle: 'Chyle: milky lymph (chylothorax)', trans: 'Watery fluid (transudate)', exud: 'Protein-rich fluid (exudate)'}[p.fluid || 'trans'], x0 + w / 2, 575, G.k(1, 2)); lbl(G, x0 + w / 2, 200, 'Lung squashed upward (compressive collapse)', x0 + w / 2, 70, G.k(2, 3)); }
+    const f = G.k(.5, 6), side = p.side ?? 0, s = side ? 1 : -1, k = p.fluid || 'trans', FC = {blood: 'rgba(158,16,26,.92)', pus: 'rgba(214,196,96,.92)', chyle: 'rgba(240,240,225,.94)', trans: 'rgba(150,204,246,.66)', exud: 'rgba(226,204,140,.8)'}[k];
+    G.chest({[side ? 'l' : 'r']: {k: 1 - .26 * f, up: .55 * f, fill: .06 + .5 * f, fc: FC, speck: k === 'pus' ? 'pmn' : k === 'blood' ? 'rbc' : 0}, shift: -s * .35 * f, rr: 16 + 10 * f});
+    if (G.lab) { lbl(G, 500 + s * 170, 470, {blood: 'Blood (hemothorax)', pus: 'Pus (empyema)', chyle: 'Chyle: milky lymph (chylothorax)', trans: 'Watery fluid (transudate)', exud: 'Protein-rich fluid (exudate)'}[k], 500 + s * 370, 500, G.k(1, 2)); lbl(G, 500 + s * 130, 210, 'Lung squashed upward (compressive collapse)', 500 + s * 370, 170, G.k(2, 3)); }
     G.title(p.title || 'Fluid collects in the pleural space, pools at the base and squashes the lung above it');
   };
   A.flail = (G, p) => {
     G.bg('#151a20', '#060709');
-    const c = G.ctx, br = Math.sin(G.t * TAU * 26 / 60), seg = -br * 26;
-    c.strokeStyle = '#e8dcc8'; c.lineWidth = 14; c.lineCap = 'round';
-    for (let i = 0; i < 6; i++) { const y = 140 + i * 60, inF = i >= 2 && i <= 4;
-      c.beginPath(); c.moveTo(220, y); c.quadraticCurveTo(450, y - 30 + br * 14, 560, y + br * 10); c.stroke();
-      if (inF) { c.strokeStyle = '#ff9a8a'; c.beginPath(); c.moveTo(600, y + seg); c.lineTo(700, y + seg + 6); c.stroke(); c.strokeStyle = '#e8dcc8'; c.beginPath(); c.moveTo(740, y + br * 8); c.lineTo(820, y + br * 8 + 10); c.stroke(); }
-      else { c.beginPath(); c.moveTo(560, y + br * 10); c.lineTo(820, y + br * 10 + 10); c.stroke(); } }
-    // contused lung under the flail
-    c.fillStyle = 'rgba(160,30,40,.55)'; G.blobPath(660, 330, 110, 90, 3, .2); c.fill();
-    G.arrow(650, 330 + seg * 2, 650, 330 + seg * 3.4, '#ffd34a', 4);
-    if (G.lab) { lbl(G, 650, 260 + seg, 'Flail segment: 3+ ribs broken in 2+ places', 650, 80); lbl(G, 660, 380, 'Bruised lung underneath (contusion)', 660, 540, G.k(1.5, 2.5)); }
+    const c = G.ctx, br = Math.sin(G.turn('fl', 26 / 60) * TAU), seg = -br * 15; G.chest({rr: 26, br, ribs: 0, l: {tint: ['#7a1420', .4]}});
+    // the ribs in front; three of them are broken in two places and that piece moves the wrong way
+    c.lineCap = 'round'; const rib = (P, a = 1) => { for (const [w, q] of [[21, '#8d7a55'], [17, '#eadfc6'], [6, '#fffaf0']]) { c.strokeStyle = q; c.lineWidth = w; c.globalAlpha = a; c.beginPath(); c.moveTo(P[0], P[1]); c.quadraticCurveTo(P[2], P[3], P[4], P[5]); c.stroke(); } c.globalAlpha = 1; }; for (let i = 0; i < 6; i++) { const y = 130 + i * 58, up = -br * 5, w = 212 + Math.min(44, i * 14); rib([500 - w, y + 6 + up, 500 - 150, y + 50 + up, 500 - 62, y + 26 + up], .92); if (i < 1 || i > 3) { rib([500 + w, y + 6 + up, 650, y + 50 + up, 562, y + 26 + up], .92); continue; }
+      rib([500 + w, y + 6 + up, 500 + w - 10, y + 16 + up, 500 + w - 30, y + 20 + up]); rib([586, y + 33 + up, 574, y + 32 + up, 562, y + 26 + up]); c.save(); c.translate(seg * .5, seg); rib([500 + w - 52, y + 30, 648, y + 48, 604, y + 41]); for (const x of [500 + w - 50, 606]) { c.fillStyle = '#b8202a'; c.beginPath(); for (let q = 0; q < 7; q++) c.lineTo(x + (q % 2 ? 7 : -7), y + 26 + q * 4); c.fill(); } c.restore(); }
+    c.save(); c.globalAlpha = .5; c.setLineDash([9, 8]); c.strokeStyle = '#ffd34a'; c.lineWidth = 3; c.beginPath(); c.roundRect(588 + seg * .5, 178 + seg, 132, 184, 26); c.stroke(); c.restore(); G.arrow(770, 270, 770 + seg * 3.4, 270, '#ffd34a', 6);
+    if (G.lab) { lbl(G, 655, 225 + seg, 'Flail segment: 3+ ribs broken in 2+ places', 880, 130, G.k(.5, 1.5)); lbl(G, 660, 430, 'Bruised lung underneath (contusion)', 880, 470, G.k(1.5, 2.5)); }
     G.title(p.title || 'The broken segment moves the wrong way: sucked in as you breathe in, pushed out as you breathe out (paradoxical movement)');
   };
   A.pe_clot = (G, p) => {
     G.bg('#181218', '#060407');
-    const c = G.ctx, k = p.kind || 'thrombus', f = G.k(.3, 5);
-    // path: leg vein -> IVC -> right heart -> pulmonary artery
-    const pts = [[120, 560], [140, 420], [200, 330], [300, 300], [420, 290], [520, 240], [640, 200], [760, 180], [880, 200]];
-    G.duct(pts.slice(0, 5), 26, {wall: '#5a4a8a', lum: '#2a1f3a'});
-    G.cell(460, 300, 70, 60, {fill: '#a84040', edge: '#5a1418', nuc: false});
-    G.duct(pts.slice(5), 22 - 10 * clamp((G.lt - 5) / 2), {wall: '#6a5aa0', lum: '#2a1f3a'});
-    G.text(460, 300, 'RV', {fs: 16, col: '#fff', w: 800});
-    const pos = G.along(pts, f), stuck = f >= 1;
-    const draw = (x, y) => { if (k === 'fat') for (let i = 0; i < 5; i++) G.dot(x + i * 9 - 18, y + (i % 2) * 8, 7, '#f0e070', 4); else if (k === 'air') for (let i = 0; i < 4; i++) { c.save(); c.strokeStyle = '#dff6ff'; c.lineWidth = 2.5; c.beginPath(); c.arc(x + i * 12 - 18, y, 9, 0, TAU); c.stroke(); c.restore(); } else if (k === 'septic') { G.dot(x, y, 14, '#d8c050', 4); G.dot(x + 6, y - 4, 4, '#c04a80'); } else { c.save(); c.translate(x, y); c.fillStyle = '#5a0c10'; G.blobPath(0, 0, 34, 15, 2, .25); c.fill(); c.strokeStyle = 'rgba(255,220,220,.5)'; c.lineWidth = 1; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(-30 + i * 10, -12); c.lineTo(-20 + i * 10, 12); c.stroke(); } c.restore(); } };
-    draw(...(stuck ? [800, 186] : pos));
-    // lung beyond: ventilated but no blood (dead space)
-    alv(G, 860, 360, 70, {seed: 3, amp: .05}); G.tube(780, 940, 450, 14, {wall: '#6a5aa0', lum: stuck ? '#1a1220' : '#3a1218', wt: 5});
-    if (!stuck) G.flow(8, 2, u => [780 + u * 160, 450], .2, (x, y, i) => G.rbc(x, y, 8, i, BLUE));
-    if (G.lab) { lbl(G, 140, 500, {thrombus: 'Clot forms in a deep leg vein (stasis, injury, hypercoagulability)', fat: 'Fat globules from broken long-bone marrow', air: 'Air sucked into an open central vein', septic: 'Infected clumps from a valve vegetation'}[k], 360, 540); if (stuck) { lbl(G, 800, 186, 'Wedges in the pulmonary artery', 660, 100); lbl(G, 860, 360, 'Air in, no blood: dead space (EtCO₂ falls)', 760, 290); } }
+    const c = G.ctx, k = p.kind || 'thrombus', f = G.k(.3, 5), stuck = f >= .99, block = clamp((G.lt - 4.6) / 1.2);
+    // leg vein, inferior vena cava, right heart, lung artery over the real organs
+    G.art('lungs', 560, 250, 470, {tint: ['#3a3450', .3 * block]}); const V = '#6a62a8', L = '#262040'; G.duct([[60, 590], [80, 470], [190, 440], [330, 470], [430, 460], [488, 420]], 21, {wall: V, lum: L, wt: 9}); G.flow(20, 9, u => G.along([[60, 590], [80, 470], [190, 440], [330, 470], [430, 460], [488, 420]], u), .13, (x, y, i) => G.rbc(x, y + (i % 3 - 1) * 8, 9, i, '#5a5fc0'));
+    G.art('heart', 555, 380, 200 * (1 + .05 * block), {tint: ['#5a2a6a', .25 * block]}); G.duct([[566, 300], [580, 236], [650, 214], [712, 230]], 18, {wall: '#7a72b8', lum: L, wt: 8}); G.duct([[566, 300], [560, 236], [490, 220], [430, 240]], 15, {wall: '#7a72b8', lum: L, wt: 8}); if (!stuck) G.flow(9, 5, u => G.along([[566, 300], [580, 236], [650, 214], [712, 230]], u), .3, (x, y, i) => G.rbc(x, y, 8, i, '#5a5fc0'));
+    const path = [[70, 560], [84, 470], [190, 442], [330, 468], [430, 458], [500, 410], [560, 360], [568, 290], [590, 236], [640, 217]], [x, y] = G.along(path, f), show = f > .56 && f < .78 ? .55 : 1; c.save(); c.globalAlpha = show; c.translate(x, y); if (k === 'fat') for (let i = 0; i < 9; i++) G.dot((i % 3) * 12 - 12 + (i > 5 ? 5 : 0), Math.floor(i / 3) * 10 - 10, 8, '#f4e07a', 3); else if (k === 'air') for (let i = 0; i < 6; i++) { c.fillStyle = 'rgba(214,240,255,.35)'; c.strokeStyle = '#e6f6ff'; c.lineWidth = 2; c.beginPath(); c.arc((i % 3) * 14 - 14, i > 2 ? 9 : -6, 8 + i % 2 * 3, 0, TAU); c.fill(); c.stroke(); } else if (k === 'septic') { G.blobPath(0, 0, 24, 17, 2, .2); c.fillStyle = '#d2bc5a'; c.fill(); for (let i = 0; i < 6; i++) G.germ(Math.cos(i) * 12, Math.sin(i * 2) * 8, 4, i, '#b0508a'); } else { G.blobPath(0, 0, 40, 18, 2, .16); const g = c.createRadialGradient(-10, -6, 2, 0, 0, 40); g.addColorStop(0, '#a8323a'); g.addColorStop(1, '#4a080e'); c.fillStyle = g; c.fill(); c.strokeStyle = 'rgba(255,222,214,.45)'; c.lineWidth = 1.3; for (let i = 0; i < 11; i++) { c.beginPath(); c.moveTo(-36 + i * 7, -12); c.quadraticCurveTo(-26 + i * 6, 2, -34 + i * 7, 13); c.stroke(); } } c.restore();
+    // lung beyond: air but no blood
+    c.save(); c.globalAlpha = G.k(4.2, 5.2); c.strokeStyle = '#ffd7c8'; c.lineWidth = 2; c.beginPath(); c.moveTo(716, 236); c.lineTo(800, 330); c.stroke(); c.restore(); alv(G, 868, 400, 92, {seed: 3, amp: .06}); if (block > 0) { c.save(); c.globalAlpha = block * .8; c.strokeStyle = '#1c1420'; c.lineWidth = 11; G.blobPath(868, 400, 103, 103, 3, .07); c.stroke(); c.restore(); }
+    if (G.lab) { lbl(G, 84, 500, {thrombus: 'Clot forms in a deep leg vein (stasis, injury, hypercoagulability)', fat: 'Fat globules from broken long-bone marrow', air: 'Air sucked into an open central vein', septic: 'Infected clumps from a valve vegetation'}[k], 150, 320); if (stuck) { lbl(G, 640, 217, 'Wedges in the pulmonary artery', 860, 90); lbl(G, 868, 400, 'Air in, no blood: dead space (EtCO₂ falls)', 830, 560); } }
     G.title(p.title || 'The embolus travels up the vena cava, through the right heart, and lodges in the pulmonary arteries');
   };
   A.vasc_ph = (G, p) => {
     G.bg('#1a1418', '#07050a');
     const f = G.k(.5, 5), c = G.ctx, hps = p.kind === 'hps';
-    c.save(); c.translate(330, 320);
-    const R = 150, lum = hps ? 70 + 50 * f : 70 - 45 * f;
-    c.fillStyle = '#c87a8a'; c.beginPath(); c.arc(0, 0, R, 0, TAU); c.fill();
-    c.fillStyle = '#e8a0a8'; c.beginPath(); c.arc(0, 0, lum + 30 + (hps ? 0 : 50 * f), 0, TAU); c.fill();
-    c.fillStyle = '#2a0c14'; c.beginPath(); c.arc(0, 0, lum, 0, TAU); c.fill();
-    c.restore();
-    G.swarm(hps ? 10 : 4, 3, 330 - lum, 320 - lum * .6, lum * 1.6, lum * 1.2, (x, y, i) => G.rbc(x, y, 12, i, BLUE), 6);
+    const lum = hps ? 70 + 50 * f : 70 - 45 * f; LF(G, 600); G.artery(320, 320, 205, hps ? .5 - .75 * f : .3 + .68 * f, {cells: hps ? 26 : 10, seed: 5});
+    if (0) G.swarm(hps ? 10 : 4, 3, 330 - lum, 320 - lum * .6, lum * 1.6, lum * 1.2, (x, y, i) => G.rbc(x, y, 12, i, BLUE), 6);
     // right ventricle working against it
-    const rv = 1 + .3 * f; G.cell(760, 330, 110 * rv, 90 * rv, {fill: '#a84040', edge: '#5a1418', nuc: false}); G.text(760, 330, 'RV', {fs: 20, w: 800});
+    const rv = 1 + .16 * f, hb = Math.sin(G.turn('rv', 1.5) * TAU); G.art('heart', 740, 350, 290 * rv * (1 + .02 * hb)); G.text(700, 420, 'RV', {fs: 22, w: 800});
     G.bar(915, 78, 34, 124, hps ? .2 : .3 + .6 * f, '#ff7a6a', 'PA pressure');
     if (G.lab) lbl(G, 330, 320 - (hps ? lum : lum + 60), hps ? (p.lb || 'Capillaries dilate: blood rushes past too fast to load O₂') : 'Wall thickens, lumen narrows (remodeling)', 330, 90, G.k(1, 2));
     G.title(p.title || (hps ? 'Hepatopulmonary syndrome: liver disease dilates the lung capillaries (worst at the bases, so worse sitting up)' : 'Pulmonary hypertension: the small arteries thicken and narrow; the right ventricle strains, then dilates and fails'));
   };
   A.drive_low = (G, p) => {
-    G.bg('#16161e', '#06060a');
-    const f = G.k(.5, 5), c = G.ctx, k = p.kind || 'opioid';
-    G.cell(300, 250, 170, 120, {fill: '#c89aa8', edge: '#7a4a5a', nuc: false}); G.text(300, 210, 'Brainstem breathing center', {fs: 16, col: '#20101a', w: 700});
-    if (k === 'opioid') G.swarm(Math.round(16 * f), 4, 180, 220, 240, 100, (x, y) => G.dot(x, y, 8, '#c070ff', 8), 6);
-    const rr = 16 - 11 * f, ph = G.turn('breath', rr / 60) % 1;
-    G.flow(Math.round(6 - 4 * f) + 1, 1, u => [470 + u * 300, 250 + u * 60], .4 * (1 - .7 * f), (x, y) => G.dot(x, y, 6, '#ffe066', 8));
-    G.cell(820, 330, 110, 70 + 25 * Math.sin(ph * TAU) * (1 - .6 * f), {fill: '#d8a0a8', edge: '#8a4a5a', nuc: false}); G.text(820, 330, 'Lungs', {fs: 16, col: '#20101a', w: 700});
-    G.bar(140, 430, 40, 130, .3 + .6 * f, '#ffb060', 'CO₂'); G.bar(220, 430, 40, 130, .9 - .35 * f, '#5fd0ff', 'O₂');
-    G.text(600, 470, 'RR ' + Math.round(rr) + ' / min', {fs: 26, w: 800, col: f > .5 ? '#ff7a6a' : '#e6eef4'});
-    if (G.lab) { if (k === 'opioid') lbl(G, 300, 280, 'Opioid on mu receptors: the center ignores rising CO₂', 300, 400, G.k(1, 2)); if (k === 'ohs') lbl(G, 820, 330, 'Heavy chest wall and blunted CO₂ drive', 820, 470, G.k(1, 2)); }
+    G.bg('#16162a', '#06060c');
+    const f = G.k(.5, 5), k = p.kind || 'opioid', rr = Math.round(14 - 9 * f), dim = 1 - .8 * f, c = G.ctx; G.art('brain', 250, 190, 330, {}); const stem = [272, 300]; G.glow(...stem, 60, '#ffd34a', .8 * dim); if (k === 'opioid') for (let i = 0; i < 10; i++) G.mol(stem[0] + Math.cos(i * .63) * (34 + 60 * (1 - f)), stem[1] + Math.sin(i * .63) * (30 + 50 * (1 - f)), 12, '#c070ff', i + G.t * .3);
+    const nerve = [[272, 330], [300, 420], [420, 470], [560, 440], [640, 470]]; for (const [w, q] of [[16, '#8a7440'], [11, '#f2d98c']]) { c.strokeStyle = q; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(...nerve[0]); c.bezierCurveTo(300, 450, 460, 500, 640, 474); c.stroke(); } G.flow(5, 3, u => { const m = 1 - u; return [m * m * m * 272 + 3 * m * m * u * 300 + 3 * m * u * u * 460 + u * u * u * 640, m * m * m * 330 + 3 * m * m * u * 450 + 3 * m * u * u * 500 + u * u * u * 474]; }, .5 * dim + .05, (x, y) => G.dot(x, y, 9, '#ffb04a', 10, .3 + .7 * dim));
+    const br = Math.sin(G.turn('dl', rr / 60) * TAU), amp = 1 - .6 * f; G.art('lungs', 760, 250, 300 * (1 + .035 * br * amp), {tint: ['#4a4a90', .38 * f]}); for (const s of [-1, 1]) { c.strokeStyle = '#7d2723'; c.lineWidth = 20; c.lineCap = 'butt'; c.beginPath(); c.moveTo(760 + s * 165, 480); c.quadraticCurveTo(760 + s * 84, 392 + 14 * br * amp, 760 + s * 6, 446); c.stroke(); c.strokeStyle = '#c25a4c'; c.lineWidth = 11; c.stroke(); }
+    G.bar(70, 420, 34, 140, .4 + .5 * f, '#ff9a4a', 'CO₂'); G.bar(134, 420, 34, 140, .95 - .45 * f, '#5fd0ff', 'O₂'); G.text(500, 90, 'RR ' + rr + ' / min', {fs: 30, w: 800, col: rr < 9 ? '#ff7a6a' : '#a8f0c0'});
+    if (G.lab) { lbl(G, ...stem, k === 'opioid' ? 'Opioid on mu receptors: the center ignores rising CO₂' : 'Brainstem breathing center', 440, 330, G.k(.5, 1.2)); lbl(G, 700, 300, k === 'ohs' ? 'Heavy chest wall and blunted CO₂ drive' : 'Slow, shallow breaths', 760, 560, G.k(2, 3)); }
     G.title(p.title || (k === 'ohs' ? 'Obesity hypoventilation: a heavy chest and a blunted brainstem response to CO₂ give too few, too shallow breaths' : 'Opioids dull the brainstem response to CO₂: breaths become slow and shallow, CO₂ rises and the patient drifts off'));
   };
   A.nm_weak = (G, p) => {
-    G.bg('#16181e', '#06070a');
+    G.bg('#16181e', '#06070a'); G.tissue(0, 0, 1000, 600, '#6a3a40', 7, 90, .35);
     const f = G.k(.5, 5), c = G.ctx, k = p.kind || 'mg';
     // nerve terminal and muscle (neuromuscular junction)
-    c.fillStyle = '#e8c87a'; c.beginPath(); c.moveTo(80, 120); c.lineTo(360, 120); c.quadraticCurveTo(470, 120, 470, 220); c.quadraticCurveTo(470, 300, 360, 300); c.lineTo(80, 300); c.fill();
-    if (k === 'gbs') { c.fillStyle = `rgba(30,30,40,${.7 * f})`; for (let i = 0; i < 4; i++) c.fillRect(110 + i * 60, 120, 30, 180); }
-    G.membrane(500, 380, 940, 380, {});
-    G.flow(14, 3, u => [440 + u * 80, 200 + u * 170], .3 * (k === 'gbs' ? 1 - .8 * f : 1), (x, y) => G.dot(x, y, 5, '#7fd8ff', 4));
-    for (let i = 0; i < 7; i++) { const x = 540 + i * 56; G.channel(x, 380, {col: '#5fe08a', open: .8}); if (k === 'mg' && i / 7 < f * .8) G.dot(x, 350, 10, '#ff5a7a', 8); }
-    const amp = 1 - .7 * f; G.cell(720, 520, 200 * (1 + .05 * Math.sin(G.t * 3) * amp), 50, {fill: '#b04050', edge: '#6a2028', nuc: false}); G.text(720, 520, 'Diaphragm', {fs: 16, w: 700});
+    // the nerve ending over the folded muscle surface: sacs of acetylcholine, the gap, receptors on the crests
+    const als = k === 'als' ? f : 0, sig = k === 'gbs' ? 1 - .8 * f : k === 'mg' ? 1 : 1 - .7 * f, nerveC = G.mix('#f2d68e', '#9a8f7a', als); const shape = () => { c.beginPath(); c.moveTo(-20, 96); c.lineTo(330, 96); c.bezierCurveTo(480, 96, 620, 70, 730, 120); c.bezierCurveTo(820, 170, 800, 290, 690, 306); c.bezierCurveTo(560, 320, 420, 300, 360, 236); c.bezierCurveTo(340, 206, 320, 196, 280, 196); c.lineTo(-20, 196); c.closePath(); };
+    shape(); const ng = c.createLinearGradient(0, 80, 0, 310); ng.addColorStop(0, G.mix(nerveC, '#ffffff', .4)); ng.addColorStop(1, G.mix(nerveC, '#7a5a20', .4)); c.fillStyle = ng; c.fill(); c.save(); c.clip(); c.strokeStyle = 'rgba(150,110,50,.4)'; c.lineWidth = 2; for (let i = 0; i < 7; i++) { c.beginPath(); c.moveTo(-20, 108 + i * 13); c.bezierCurveTo(300, 108 + i * 13, 420, 120 + i * 18, 560, 150 + i * 14); c.stroke(); } for (const [x, y, r] of [[470, 150, .3], [600, 140, -.2], [700, 180, .5]]) { c.save(); c.translate(x, y); c.rotate(r); c.fillStyle = '#c0603a'; c.strokeStyle = '#6a2a14'; c.beginPath(); c.roundRect(-34, -14, 68, 28, 14); c.fill(); c.stroke(); c.strokeStyle = '#f6c49a'; for (let q = -24; q < 28; q += 9) { c.beginPath(); c.moveTo(q, -10); c.lineTo(q + 3, 6); c.stroke(); } c.restore(); } for (let i = 0; i < 34; i++) { const x = 420 + (i * 61 % 340), y = 210 + (i * 37 % 76); G.dot(x, y, 10, '#bfe6f6'); G.dot(x, y, 5, '#58b0dc'); } c.restore(); shape(); c.strokeStyle = '#7a5a20'; c.lineWidth = 4; c.stroke();
+    for (let i = 0; i < 3; i++) { const x = 6 + i * 106, gone = k === 'gbs' ? clamp(f * 2 - i * .3) : als; for (const y of [82, 210]) { c.save(); c.globalAlpha = 1 - .8 * gone; c.fillStyle = '#efe4bd'; c.strokeStyle = '#9a8a5a'; c.lineWidth = 2; for (let q = 0; q < 3; q++) { c.beginPath(); c.roundRect(x + gone * 8 * Math.sin(q * 5), y - 22 + (y > 100 ? 6 : 0) + q * 10 - 4, 92 - 40 * gone, 11, 5); c.fill(); c.stroke(); } c.restore(); } if (k === 'gbs' && f > .3) G.wbc(x + 46, i % 2 ? 252 : 44, 27, f); } G.flow(4, 4, u => [u * 560, 146 + 40 * u * u], .5, (x, y) => { if (k === 'gbs' && x > 160 + 200 * (1 - f)) return; G.dot(x, y, 11, '#ff9a3a', 16, .4 + .6 * sig); });
+    // muscle surface with its folds
+    c.beginPath(); c.moveTo(300, 610); c.lineTo(300, 390); for (let i = 0; i < 9; i++) { const x = 330 + i * 72; c.quadraticCurveTo(x + 2, 358, x + 22, 360); c.quadraticCurveTo(x + 40, 362, x + 38, 420); c.quadraticCurveTo(x + 40, 446, x + 50, 442); c.quadraticCurveTo(x + 58, 440, x + 54, 400); } c.lineTo(1010, 380); c.lineTo(1010, 610); c.closePath(); const mg = c.createLinearGradient(0, 350, 0, 610); mg.addColorStop(0, '#e08a80'); mg.addColorStop(1, '#8a2c30'); c.fillStyle = mg; c.fill(); c.strokeStyle = '#6a1c24'; c.lineWidth = 4; c.stroke(); c.save(); c.clip(); const tw = Math.sin(G.t * 3) * 6 * sig * (k === 'mg' ? 1 - .7 * f : 1); for (let r = 0; r < 6; r++) for (let i = 0; i < 26; i++) { c.fillStyle = i % 2 ? 'rgba(110,20,30,.55)' : 'rgba(255,200,180,.28)'; c.fillRect(290 + i * (28 - tw * .3), 470 + r * 24, 20, 19); } c.restore();
+    G.flow(Math.round(22 * sig), 3, u => [430 + (u * 71 % 1) * 330, 306 + ((u * 13) % 1) * 50], .3, (x, y) => G.dot(x, y, 5, '#7fd8ff', 5)); for (let i = 0; i < 9; i++) { const x = 352 + i * 72, b = k === 'mg' && i / 9 < f * .85; for (const q of [-6, 6]) { c.fillStyle = b ? '#7a8a80' : '#57d98a'; c.strokeStyle = '#1c4a30'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(x + q, 360, 5, 13, q * .02, 0, TAU); c.fill(); c.stroke(); } if (b) { for (const [w, q] of [[9, '#7a1a34'], [5.5, '#ff7a9a']]) { c.strokeStyle = q; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, 316); c.lineTo(x, 330); c.lineTo(x - 9, 345); c.moveTo(x, 330); c.lineTo(x + 9, 345); c.stroke(); } } } G.text(640, 580, 'Diaphragm', {fs: 18, w: 700});
     G.bar(900, 90, 34, 150, 1 - .6 * f, '#5fe08a', 'VC');
-    if (G.lab) { lbl(G, 260, 210, k === 'gbs' ? 'Immune attack strips the myelin: signals slow and fail' : 'Nerve signal arrives', 260, 80, G.k(1, 2)); if (k === 'mg') lbl(G, 600, 350, 'Antibodies block acetylcholine receptors', 640, 250, G.k(2, 3)); if (k === 'sci') lbl(G, 260, 210, 'Cord injury above C5: intercostals lost, diaphragm weak', 260, 80); if (k === 'als') lbl(G, 260, 210, 'Motor neurons die', 260, 80); }
+    if (G.lab) { lbl(G, 260, 210, k === 'gbs' ? 'Immune attack strips the myelin: signals slow and fail' : 'Nerve signal arrives', 260, 80, G.k(1, 2)); if (k === 'mg') lbl(G, 496, 330, 'Antibodies block acetylcholine receptors', 860, 250, G.k(2, 3)); if (k === 'sci') lbl(G, 260, 210, 'Cord injury above C5: intercostals lost, diaphragm weak', 260, 80); if (k === 'als') lbl(G, 260, 210, 'Motor neurons die', 260, 80); }
     const T = {mg: 'Myasthenic crisis: antibodies block acetylcholine receptors, so the breathing muscles tire with use', gbs: 'Guillain–Barré: the immune system attacks peripheral nerves, so weakness climbs to the diaphragm', als: 'ALS: motor neurons die and the breathing muscles weaken, first at night', sci: 'High spinal cord injury: the chest wall muscles are paralyzed, the cough is weak and secretions pool'};
     G.title(p.title || T[k] || T.mg);
   };
   A.acid_drive = (G, p) => {
-    G.bg('#1a1818', '#070606');
-    const f = G.k(.5, 5), sal = p.kind === 'sal';
-    G.swarm(Math.round(12 + 26 * f), 3, 60, 120, 400, 400, (x, y) => G.ion(x, y, 'H⁺', '#ff7a6a', 10), 10);
-    if (sal) G.swarm(8, 5, 60, 120, 400, 400, (x, y) => G.dot(x, y, 7, '#ffd34a', 6), 8);
-    G.dot(520, 260, 18, '#5fd0ff', 14); G.text(520, 222, 'Chemoreceptors', {fs: 15});
-    G.cell(800, 330, 120 + 30 * Math.sin(G.t * TAU * 28 / 60), 90, {fill: '#d8a0a8', edge: '#8a4a5a', nuc: false});
-    G.flow(16, 4, u => [800 + u * 0 - 160 * u, 330 - 120 * u], .8, (x, y) => G.ion(x, y, 'CO₂', '#ffb060', 9));
-    if (G.lab) { lbl(G, 250, 320, sal ? 'Salicylate: stimulates the center directly AND adds acid' : 'Ketoacids (DKA) flood the blood', 250, 560); lbl(G, 800, 330, 'Deep, fast (Kussmaul) breaths blow off CO₂ to buffer the acid', 760, 120, G.k(1.5, 2.5)); }
+    G.bg('#1a1614', '#070605');
+    const f = G.k(.5, 5), rr = 16 + 16 * f, br = Math.sin(G.turn('ad', rr / 60) * TAU); G.tube(-10, 470, 390, 118, {wall: '#b5555f', lum: '#4a141a', wt: 17}); G.flow(20, 2, u => [u * 470, 390 + Math.sin(u * 22) * 80], .1, (x, y, i) => G.rbc(x, y, 18, i)); G.swarm(Math.round(10 + 22 * f), 3, 20, 296, 420, 180, (x, y) => G.ion(x, y, 'H⁺', '#ff7a6a', 11));
+    G.art('brain', 330, 140, 200); G.glow(344, 208, 44, '#ffd34a', .5 + .4 * f); G.flow(7, 6, u => [260 + 80 * u, 300 - 90 * u], .5, (x, y) => G.dot(x, y, 6, '#5fd0ff', 8)); G.flow(9, 8, u => [350 + 250 * u, 214 + 60 * u - 50 * Math.sin(u * Math.PI)], .5 + .3 * f, (x, y) => G.dot(x, y, 7, '#ffb04a', 9));
+    G.art('lungs', 740, 340, 380 * (1 + (.03 + .035 * f) * br)); G.flow(20, 7, u => [742 + Math.sin(u * 18) * 26 * u, 180 - 160 * u], .4 + .4 * f, (x, y) => G.ion(x, y, 'CO₂', '#ffb060', 12, f)); 
+    if (G.lab) { lbl(G, 230, 420, p.kind === 'sal' ? 'Salicylate: stimulates the center directly AND adds acid' : p.lb || 'Ketoacids (DKA) flood the blood', 200, 566); lbl(G, 260, 296, 'Chemoreceptors', 90, 200, G.k(1, 2)); lbl(G, 742, 110, 'Deep, fast (Kussmaul) breaths blow off CO₂ to buffer the acid', 860, 84, G.k(2, 3)); }
     G.title(p.title || 'Metabolic acidosis: the body breathes off CO₂ to bring the pH back toward normal (respiratory compensation)');
   };
   // branching hyphae growing out of an alveolus into a vessel (invasive mold)
   A.mold = (G, p) => {
     G.bg('#1a1218', '#070508');
     const f = G.k(.3, 5), c = G.ctx;
-    G.cell(300, 210, 230, 160, {fill: '#1c2a34', edge: '#d88a94', org: 0, nuc: false});
+    LF(G, 600); alv(G, 310, 196, 168, {seed: 2, amp: .02});
     G.tube(0, 1000, 450, 62, {wall: '#a04050', lum: '#3a0c12', wt: 12});
     G.flow(Math.round(16 * (1 - .75 * f)) + 2, 2, u => [u * (f > .6 ? 420 : 1000), 450 + Math.sin(u * 22) * 32], .12, (x, y, i) => G.rbc(x, y, 12, i));
-    const hy = (x, y, a, len, d, t0) => { const u = Math.max(0, Math.min(1, (f - t0) / .22)); if (!u) return; const x2 = x + Math.cos(a) * len * u, y2 = y + Math.sin(a) * len * u; c.strokeStyle = '#b8e07a'; c.lineCap = 'round'; c.lineWidth = 9 - d * 1.4; c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.stroke(); if (u >= 1 && d < 4) { hy(x2, y2, a - .39, len * .82, d + 1, t0 + .18); hy(x2, y2, a + .39, len * .82, d + 1, t0 + .18); } };
+    const hy = (x, y, a, len, d, t0) => { const u = Math.max(0, Math.min(1, (f - t0) / .22)); if (!u) return; const x2 = x + Math.cos(a) * len * u, y2 = y + Math.sin(a) * len * u; c.lineCap = 'round'; for (const [w, q] of [[15 - d * 2, '#4f6e24'], [11 - d * 1.7, '#b4d878'], [4 - d * .7, '#e8f8c4']]) { c.strokeStyle = q; c.lineWidth = w; c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2); c.stroke(); } if (u > .4) for (let q = 1; q < 4; q++) { c.strokeStyle = 'rgba(60,90,24,.7)'; c.lineWidth = 2; const mx = x + (x2 - x) * q / 4, my = y + (y2 - y) * q / 4, r = 5 - d; c.beginPath(); c.moveTo(mx - Math.sin(a) * r, my + Math.cos(a) * r); c.lineTo(mx + Math.sin(a) * r, my - Math.cos(a) * r); c.stroke(); } if (u >= 1 && d < 4) { hy(x2, y2, a - .39, len * .82, d + 1, t0 + .18); hy(x2, y2, a + .39, len * .82, d + 1, t0 + .18); } };
     for (const [x, y, a] of [[230, 190, 1.35], [310, 150, 1.6], [390, 200, 1.8]]) { G.dot(x, y, 13, '#7fae4a', 8); hy(x, y, a, 92, 0, 0); }
     if (f > .6) { const u = (f - .6) / .4; c.globalAlpha = u; c.fillStyle = '#5a1420'; G.blobPath(500, 450, 85, 50, 4, .1); c.fill(); c.globalAlpha = 1; G.swarm(Math.round(14 * u), 5, 330, 300, 300, 70, (x, y) => G.rbc(x, y, 9, 1), 6); }
     if (G.lab) { lbl(G, 300, 150, 'Spores sprout in the air sac: no neutrophils to stop them', 250, 90, G.k(.5, 1.5)); lbl(G, 370, 390, 'Hyphae branch at about 45° and pierce the vessel wall', 760, 260, G.k(2, 3)); lbl(G, 500, 450, 'Clot: the lung beyond it dies and bleeds', 720, 545, G.k(3.6, 4.6)); }
@@ -346,53 +296,40 @@
   // stomach pulled up through a torn left diaphragm
   A.diaph = (G, p) => {
     G.bg('#16141a', '#060508');
-    const f = G.k(.8, 5), c = G.ctx, br = Math.sin(G.t * 2) * 6 * (1 - .5 * f);
-    G.cell(330, 230, 130, 190, {fill: '#e8a0a8', edge: '#8a4a54', org: 0, nuc: false});
-    G.cell(690, 230 - 60 * f, 130 - 25 * f, 190 - 105 * f, {fill: '#e8a0a8', edge: '#8a4a54', org: 0, nuc: false});
-    G.cell(505 - 35 * f, 300, 72, 88, {fill: '#b8323c', edge: '#5a1018', org: 0, nuc: false});
-    c.strokeStyle = '#c87860'; c.lineWidth = 13; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(170, 470); c.quadraticCurveTo(330, 370 + br, 500, 440); c.stroke();
-    c.beginPath(); c.moveTo(500, 440); c.quadraticCurveTo(560, 400 + br, 610 - 20 * f, 402 + br); c.stroke();
-    c.beginPath(); c.moveTo(850, 470); c.quadraticCurveTo(810, 410 + br, 640 + 110 * f, 402 + 12 * f + br); c.stroke();
-    G.cell(320, 500, 150, 60, {fill: '#7a3428', edge: '#40180f', org: 0, nuc: false});
-    G.cell(690 - 5 * f, 500 - 185 * f, 95 + 10 * f, 60 + 22 * f, {fill: '#e0a088', edge: '#9a5a40', org: 0, nuc: false});
-    if (f > .5) G.glow(690, 290, 50, '#9fd8ff', .35);
-    if (G.lab) { lbl(G, 640, 405, 'The left diaphragm splits', 840, 545, G.k(1, 2)); lbl(G, 690, 310, 'Stomach sucked up into the chest, full of gas', 780, 90, G.k(3, 4)); lbl(G, 320, 500, 'The liver protects the right side', 230, 575, G.k(1.5, 2.5)); lbl(G, 480, 300, 'Heart pushed across', 440, 80, G.k(4, 5)); }
+    const f = G.k(.8, 5), br = Math.sin(G.t * 2);
+    G.chest({l: {k: 1 - .45 * f, up: .5 * f, tint: ['#5a3a6a', .3 * f]}, shift: -.6 * f, gap: f > .12, rr: 26}); G.art('stomach', 650, 560 - 170 * f, 210 + 20 * f + 5 * br, {sx: 1 - .12 * Math.sin(Math.PI * f)}); if (f > .4) G.glow(660, 350, 70, '#cfeaff', .35 * f); G.art('liver', 380, 606, 250);
+    if (G.lab) { lbl(G, 600, 512, 'The left diaphragm splits', 870, 560, G.k(1, 2)); lbl(G, 690, 370, 'Stomach sucked up into the chest, full of gas', 880, 250, G.k(3, 4)); lbl(G, 360, 570, 'The liver protects the right side', 110, 520, G.k(1.5, 2.5)); lbl(G, 480, 400, 'Heart pushed across', 110, 300, G.k(4, 5)); }
     G.title(p.title || 'Ruptured diaphragm: each breath in pulls the stomach up and squashes the left lung');
   };
+  const redcell = (G, x, y, r, col) => { const c = G.ctx, g = c.createRadialGradient(x, y, r * .08, x, y, r); g.addColorStop(0, G.mix(col, '#20040a', .35)); g.addColorStop(.4, G.mix(col, '#20040a', .12)); g.addColorStop(.72, G.mix(col, '#ffffff', .16)); g.addColorStop(.93, col); g.addColorStop(1, G.mix(col, '#20040a', .5)); G.blobPath(x, y, r, r * .93, 3, .015); c.fillStyle = g; c.fill(); c.strokeStyle = G.mix(col, '#ffffff', .3); c.lineWidth = 3; c.stroke(); };
+  // hemoglobin: four folded chains, each holding a flat ring with iron in the middle
+  const hemo = (G, x, y, r, sites) => { const c = G.ctx; for (let i = 0; i < 4; i++) { const sx = i % 2 ? 1 : -1, sy = i > 1 ? 1 : -1, px = x + sx * r * .5, py = y + sy * r * .46, col = i === 0 || i === 3 ? '#d98a9a' : '#a9a0dc'; G.blobPath(px, py, r * .54, r * .5, i * 2, .1); const g = c.createRadialGradient(px - r * .2, py - r * .2, 2, px, py, r * .6); g.addColorStop(0, G.mix(col, '#ffffff', .45)); g.addColorStop(1, G.mix(col, '#30102a', .3)); c.fillStyle = g; c.fill(); c.lineCap = 'round'; for (const [w, q] of [[r * .1, G.mix(col, '#30102a', .4)], [r * .055, G.mix(col, '#ffffff', .35)]]) { c.strokeStyle = q; c.lineWidth = w; c.beginPath(); for (let k = 0; k <= 40; k++) { const a = k / 40 * TAU, m = .36 + .1 * Math.sin(a * 5 + i); c.lineTo(px + Math.cos(a) * r * m, py + Math.sin(a) * r * m * .92); } c.stroke(); } const hx = x + sx * r * .56, hy = y + sy * r * .5; c.save(); c.translate(hx, hy); c.fillStyle = '#7a1a2a'; c.strokeStyle = '#ffb0a0'; c.lineWidth = 2; c.beginPath(); for (let k = 0; k < 8; k++) c.lineTo(Math.cos(k * TAU / 8) * r * .2, Math.sin(k * TAU / 8) * r * .2); c.closePath(); c.fill(); c.stroke(); c.restore(); const [sym, sc] = sites[i]; G.ion(hx, hy, sym, sc, r * .125); } };
   A.toxic_co = (G, p) => {
     G.bg('#1c1416', '#070506');
     const f = G.k(.5, 5);
     if (p.met) {
-      G.cell(260, 300, 170, 150, {fill: G.mix('#d02a3a', '#5a3020', f), edge: '#4a1810', nuc: false});
-      for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + .4, x = 260 + Math.cos(a) * 75, y = 300 + Math.sin(a) * 65, bad = i / 4 < f; G.ion(x, y, bad ? 'Fe³⁺' : 'Fe²⁺', bad ? '#b08a60' : '#ff7a6a', 20); if (!bad) G.ion(x + 26, y - 20, 'O₂', '#7fd8ff', 11); }
+      redcell(G, 280, 310, 240, G.mix('#d02a3a', '#6a3a22', f)); hemo(G, 280, 310, 150, [0, 1, 2, 3].map(i => i / 4 < f ? ['Fe³⁺', '#c09a6a'] : ['O₂', '#7fd8ff']));
       G.flow(8, 3, u => [40 + u * 160, 130 + u * 120], .2, (x, y) => G.dot(x, y, 8, '#ffd34a', 8)); G.text(110, 110, 'Benzocaine', {fs: 15, col: '#ffe9a0'});
       G.bar(620, 170, 46, 240, .86, '#ff9a6a', 'SpO₂ 86%'); G.bar(740, 170, 46, 240, .95, '#7fd8ff', 'PaO₂ 312'); G.bar(860, 170, 46, 240, .34 * f, '#b08a60', 'MetHb 34%');
       if (G.lab) { lbl(G, 260, 300, 'Ferric iron holds no oxygen: brown blood', 230, 520, G.k(1, 2)); lbl(G, 763, 250, 'Low saturation, high PaO₂: the clue', 760, 520, G.k(2, 3)); }
       G.title(p.title || 'Methemoglobin: the oxidized iron cannot carry oxygen, although the lungs are normal'); return;
     }
-    G.cell(260, 300, 160, 140, {fill: '#d02a3a', edge: '#7a1018', nuc: false});
-    for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + .4, x = 260 + Math.cos(a) * 70, y = 300 + Math.sin(a) * 60; G.ion(x, y, i / 4 < f ? 'CO' : 'O₂', i / 4 < f ? '#ff4aa0' : '#7fd8ff', 16); }
-    G.cell(720, 300, 200, 140, {fill: '#c8a090', edge: '#6a3a30', org: 0});
-    for (let i = 0; i < 6; i++) { const x = 620 + i * 40; G.ctx.save(); G.ctx.fillStyle = '#c0603a'; G.ctx.beginPath(); G.ctx.ellipse(x, 300 + (i % 2) * 30, 18, 8, .4, 0, TAU); G.ctx.fill(); G.ctx.restore(); if (p.cn && i / 6 < f) G.dot(x, 290 + (i % 2) * 30, 7, '#9aff5a', 6); }
+    redcell(G, 270, 316, 236, G.mix('#c8242c', '#e8203a', f)); hemo(G, 270, 316, 148, [0, 1, 2, 3].map(i => i / 4 < f ? ['CO', '#ff4aa0'] : ['O₂', '#7fd8ff'])); G.flow(8, 3, u => [20 + u * 220, 110 + u * 120], .2, (x, y) => G.ion(x, y, 'CO', '#ff4aa0', 13));
+    // a mitochondrion cut open: outer coat, folded inner membrane with the oxidase that cyanide jams
+    const c = G.ctx, X = 750, Y = 310; c.save(); c.translate(X, Y); c.rotate(-.12); const bod = (a, b) => { c.beginPath(); c.roundRect(-a, -b, 2 * a, 2 * b, b); }; bod(222, 138); let mg = c.createLinearGradient(0, -138, 0, 138); mg.addColorStop(0, '#f0a878'); mg.addColorStop(1, '#8a3a1e'); c.fillStyle = mg; c.fill(); c.strokeStyle = '#5e2412'; c.lineWidth = 4; c.stroke(); bod(206, 122); c.fillStyle = '#f7d2b0'; c.fill(); bod(198, 114); c.fillStyle = '#c0603a'; c.fill(); c.save(); c.clip(); for (let i = 0; i < 9; i++) { const x = -176 + i * 44, d = i % 2 ? 1 : -1; c.lineCap = 'round'; for (const [w, q] of [[27, '#7a2e16'], [22, '#f7d2b0'], [10, '#9a4626']]) { c.strokeStyle = q; c.lineWidth = w; c.beginPath(); c.moveTo(x, d * 134); c.bezierCurveTo(x + 8, d * 60, x - 8, 0, x + 4, -d * 56); c.stroke(); } } c.restore(); for (let i = 0; i < 8; i++) { const x = -154 + i * 44, y = (i % 2 ? 1 : -1) * 34, bad = p.cn && i / 8 < f; G.dot(x + 14, y, 12, bad ? '#7a7f8a' : '#5fd0a0', bad ? 0 : 7); if (bad) G.ion(x + 14, y - 20, 'CN', '#b0ff6a', 12); else G.dot(x + 14 + 24 * ((G.t * .8 + i * .3) % 1), y + 22, 5, '#ffe066', 6); } c.restore();
     if (G.lab) { lbl(G, 260, 300, 'CO binds hemoglobin 200x tighter than O₂: cherry-red blood, normal-looking SpO₂', 300, 520, G.k(1, 2)); if (p.cn) lbl(G, 720, 300, 'Cyanide blocks mitochondrial cytochrome oxidase: cells cannot use O₂ (high lactate)', 700, 100, G.k(2, 3)); }
     G.title(p.title || 'Smoke: carbon monoxide steals hemoglobin and cyanide poisons the mitochondria');
   };
   A.upper_airway = (G, p) => {
     G.bg('#161a20', '#060709');
-    const f = G.k(.5, 5), c = G.ctx, k = p.kind || 'epig';
-    // side view of the throat
-    c.fillStyle = '#e0a8a0'; c.beginPath(); c.moveTo(200, 80); c.quadraticCurveTo(160, 300, 300, 560); c.lineTo(420, 560); c.quadraticCurveTo(320, 320, 360, 80); c.fill();
-    c.fillStyle = '#1b2d3a'; c.beginPath(); c.moveTo(250, 80); c.quadraticCurveTo(230, 300, 340, 560); c.lineTo(370, 560); c.quadraticCurveTo(300 + 30 * f, 300, 320, 80); c.fill();
-    // epiglottis or swollen cords
-    c.fillStyle = G.mix('#e0a0a0', '#ff5a5a', f); c.beginPath(); c.ellipse(300, 300, k === 'epig' ? 24 + 36 * f : 18, k === 'epig' ? 48 + 30 * f : 12 + 22 * f, k === 'epig' ? -.6 : 0, 0, TAU); c.fill();
-    G.flow(12, 2, u => [280 + u * 70, 80 + u * 480], .5 * (1 - .75 * f), (x, y) => G.dot(x, y, 4, '#bfe8ff', 4, .8));
-    G.wave(560, 300, 380, 80, u => Math.sin(u * TAU * 3) * (.3 + .7 * f) * (Math.sin(u * TAU * 40) * .5 + .5), '#ffe066', 2.5); G.text(750, 360, f > .5 ? 'Stridor: high-pitched noise breathing in' : 'Air flow', {fs: 15});
-    if (G.lab) lbl(G, 300, 300, {epig: 'Swollen cherry-red epiglottis', stridor: (p.lb || 'Swollen vocal cords after the tube'), angio: 'Tongue and larynx swell'}[k] || 'Swelling', 520, 160, G.k(1, 2));
+    const f = G.k(.5, 5), k = p.kind || 'epig'; G.throat({epi: k === 'epig' ? f : k === 'angio' ? .5 * f : 0, cords: k === 'epig' ? .2 * f : f, ton: k === 'angio' ? f : 0, back: k === 'angio' ? .7 * f : 0});
+    G.flow(18, 2, u => G.along(G.throatway(0), u), .22 * (1 - .7 * f), (x, y) => G.dot(x, y, 5, '#bfe8ff', 4, .85));
+    G.screen(690, 170, 280, 150, u => Math.sin(u * TAU * 3 - G.t * 4) * (.3 + .6 * f) * (Math.sin(u * TAU * 40) * .5 * f + 1 - .5 * f), 'Sound of the breath'); G.text(830, 350, f > .5 ? 'Stridor: high-pitched noise breathing in' : 'Air flow', {fs: 16}); G.bar(810, 390, 40, 150, 1 - .82 * f, f > .6 ? '#ff7a6a' : '#5fd0ff', 'Opening left');
+    if (G.lab) { const at = {epig: [388, 350], stridor: [360, 462], angio: [300, 300]}[k] || [360, 462]; lbl(G, ...at, {epig: 'Swollen cherry-red epiglottis', stridor: (p.lb || 'Swollen vocal cords after the tube'), angio: 'Tongue and larynx swell'}[k] || 'Swelling', 180, 520, G.k(1, 2)); }
     G.title(p.title || 'Upper airway swelling: resistance rises with the 4th power of narrowing (Poiseuille), so a little more swelling can close it');
   };
   A.fibrosis = (G, p) => {
-    G.bg('#1a1a1e', '#07070a');
+    G.bg('#1a1a1e', '#07070a'); LF(G);
     const f = G.k(.5, 5);
     [220, 500, 780].forEach((x, i) => alv(G, x, 250, 105 - 25 * f, {thick: .3 + .9 * f, wall: '#c8a8a0', seed: i, amp: .015}));
     G.ctx.save(); G.ctx.strokeStyle = 'rgba(230,220,200,.6)'; G.ctx.lineWidth = 3; for (let i = 0; i < 18; i++) { G.ctx.beginPath(); const x = 80 + i * 50; G.ctx.moveTo(x, 340); G.ctx.quadraticCurveTo(x + 20, 370 - 30 * f, x + 40, 340); G.ctx.stroke(); } G.ctx.restore();
@@ -404,33 +341,25 @@
   A.granuloma = (G, p) => {
     G.bg('#1c1a16', '#070605');
     const f = G.k(.5, 5), c = G.ctx;
-    c.fillStyle = '#c8b090'; G.blobPath(500, 320, 220, 190, 2, .08); c.fill();
-    G.swarm(30, 3, 300, 150, 400, 340, (x, y) => G.wbc(x, y, 12, .9, '#e8d8f2'), 4);
+    LF(G, 600); c.fillStyle = '#c9a894'; G.blobPath(500, 320, 262, 226, 2, .06); c.fill(); for (let q = 0; q < 3; q++) { const n = 20 + q * 7; for (let i = 0; i < n; i++) { const a = i / n * TAU + q, R = 132 + q * 40; c.save(); c.translate(500 + Math.cos(a) * R * 1.12, 320 + Math.sin(a) * R * .96); c.rotate(a + Math.PI / 2); G.cell(0, 0, 25, 15, {fill: q < 2 ? '#e0c0aa' : '#d0a8b8', edge: '#8a6a58', nr: .42, seed: i + q * 9}); c.restore(); } }
+    for (let i = 0; i < 46; i++) { const a = i / 46 * TAU + G.t * .02, R = 250 + 12 * Math.sin(i * 5); G.dot(500 + Math.cos(a) * R * 1.1, 320 + Math.sin(a) * R * .94, 11, '#5a3a9a'); }
     c.fillStyle = G.mix('#e8e0c0', '#1b2d3a', f); G.blobPath(500, 320, 110, 90, 4, .1); c.fill();
-    G.swarm(14, 5, 420, 250, 160, 140, (x, y, i) => { c.save(); c.translate(x, y); c.rotate(i); c.fillStyle = '#ff5a8a'; c.fillRect(-7, -2, 14, 4); c.restore(); }, 4);
+    G.swarm(14, 5, 420, 250, 160, 140, (x, y, i) => { G.germ(x, y, 5, i, '#e0487a'); }, 4);
     if (G.lab) { lbl(G, 500, 320, f > .5 ? 'Caseous center liquefies and empties into a bronchus: a cavity full of bacilli' : 'Cheese-like (caseous) necrosis', 500, 90); lbl(G, 680, 380, 'Macrophages and T cells wall it off (granuloma)', 760, 550); }
     G.title(p.title || 'Tuberculosis: macrophages wall the bacilli into granulomas; when immunity wanes the center liquefies and coughs out (infectious)');
   };
   A.vent_tube = (G, p) => {
     G.bg('#141a20', '#05070a');
-    const c = G.ctx, f = G.k(.5, 4), k = p.kind || 'disp';
-    // trachea with tube
-    c.fillStyle = '#d8a0a0'; c.fillRect(380, 60, 120, 380); c.fillStyle = '#1b2d3a'; c.fillRect(400, 60, 80, 380);
-    for (let i = 0; i < 8; i++) { c.fillStyle = '#e8dcc8'; c.fillRect(378, 80 + i * 44, 124, 10); }
-    G.duct([[440, 430], [330, 540]], 30, {wall: '#d8a0a0', lum: '#1b2d3a'}); G.duct([[440, 430], [560, 540]], 30, {wall: '#d8a0a0', lum: '#1b2d3a'});
-    const tipY = k === 'disp' ? 300 - 300 * f : 380;
-    c.fillStyle = 'rgba(230,240,250,.9)'; c.fillRect(424, 0, 32, tipY);
-    if (k === 'cuff') { c.fillStyle = `rgba(190,230,255,${.8 - .6 * f})`; c.beginPath(); c.ellipse(440, tipY - 30, 30 - 12 * f, 18, 0, 0, TAU); c.fill(); G.flow(10, 3, u => [400 + Math.sin(u * 30) * 6, tipY - 30 - u * 260], .4 * f, (x, y) => G.dot(x, y, 4, '#bfe8ff', 4)); }
-    else { c.fillStyle = 'rgba(190,230,255,.8)'; c.beginPath(); c.ellipse(440, tipY - 30, 30, 18, 0, 0, TAU); c.fill(); }
-    if (k === 'obst') { c.fillStyle = 'rgba(240,240,190,.95)'; G.blobPath(440, 200, 14 * f + 2, 30 * f + 2, 2, .2); c.fill(); }
-    if (k === 'disp' && f > .6) { c.fillStyle = '#c0a080'; c.fillRect(600, 60, 90, 380); G.text(645, 470, 'Esophagus', {fs: 14}); }
-    // capnography: waveform present or not
-    const ok = k === 'equip' ? 1 : k === 'disp' ? 1 - f : k === 'obst' ? 1 - .7 * f : k === 'cuff' ? 1 - .5 * f : 1;
-    G.wave(640, 200, 320, 80, u => { const ph = (u * 3 + G.t * .25) % 1; return (ph > .2 && ph < .6 ? 1 : ph > .6 && ph < .66 ? 1 - (ph - .6) / .06 : 0) * ok; }, '#ffe066', 3);
-    G.text(800, 230, 'EtCO₂ waveform', {fs: 14, col: '#ffe9a0'});
-    if (k === 'equip') { G.text(800, 330, 'O₂ supply: ' + (f > .5 ? '0 psi' : 'falling'), {fs: 22, w: 800, col: '#ff7a6a'}); }
-    const L = {disp: 'Tube pulled out of the trachea: no breath sounds, no CO₂ trace', obst: 'Secretions block the tube: peak pressure alarms, low volumes', cuff: 'Cuff leaks: air escapes up past the tube (gurgle, low exhaled volume)', equip: 'Equipment: no oxygen reaching the patient'};
-    if (G.lab) lbl(G, 440, k === 'obst' ? 200 : tipY - 30, L[k], 440, 560, G.k(1, 2));
+    const c = G.ctx, f = G.k(.5, 4), k = p.kind || 'disp', back = p.fixup ? 1 - f : f, tipY = k === 'disp' ? 360 - 400 * back : 360, X = 400, out = k === 'disp' && back > .55;
+    // windpipe and gullet cut open, large
+    c.fillStyle = '#7a3a36'; c.fillRect(0, 0, 640, 600); G.tissue(0, 0, 640, 600, '#9a564e', 5, 90, .8); for (const [w, q] of [[78, '#8a3a38'], [66, '#cf8378'], [20, '#4a171b']]) { c.strokeStyle = q; c.lineWidth = w; c.beginPath(); c.moveTo(560, -10); c.lineTo(566, 610); c.stroke(); }
+    G.tree([[[[X, -30], [X, 200], [X, 440]], 58], [[[X, 400], [X - 30, 470], [X - 170, 630]], 46], [[[X, 400], [X + 30, 470], [X + 150, 630]], 40]], {wall: '#e0a59b'}); for (let i = 0; i < 8; i++) for (const s of [-1, 1]) { c.fillStyle = '#c3dadd'; c.strokeStyle = '#6d8f96'; c.lineWidth = 2; c.beginPath(); c.roundRect(X + s * 88 - 10, 12 + i * 47, 20, 30, 9); c.fill(); c.stroke(); }
+    if (tipY > 0) { const g = c.createLinearGradient(X - 30, 0, X + 30, 0); g.addColorStop(0, '#9fb8c6'); g.addColorStop(.3, '#f6fbfe'); g.addColorStop(1, '#8aa5b4'); c.fillStyle = g; c.beginPath(); c.moveTo(X - 29, -10); c.lineTo(X + 29, -10); c.lineTo(X + 29, tipY - 14); c.lineTo(X - 29, tipY + 16); c.fill(); c.fillStyle = 'rgba(60,96,116,.5)'; c.fillRect(X - 17, -10, 34, tipY); c.fillStyle = '#3a78b8'; c.fillRect(X + 20, -10, 3, tipY); const cu = k === 'cuff' ? 1 - .7 * f : 1; for (const s of [-1, 1]) { c.fillStyle = 'rgba(196,232,252,.72)'; c.strokeStyle = '#f0faff'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(X + s * (29 + 17 * cu), tipY - 74, 20 * cu, 42, 0, 0, TAU); c.fill(); c.stroke(); } }
+    if (k === 'cuff') G.flow(20, 3, u => [X + (u * 57 % 1 > .5 ? 1 : -1) * 54 + Math.sin(u * 30) * 5, tipY - 40 - u * 330], .4 * f, (x, y) => G.dot(x, y, 5, '#bfe8ff', 4)); if (k === 'obst') { G.blobPath(X, 210, 20 * f + 3, 58 * f + 3, 2, .16); const g = c.createRadialGradient(X - 6, 190, 2, X, 210, 60); g.addColorStop(0, '#fbf7cf'); g.addColorStop(1, '#b0a24e'); c.fillStyle = g; c.fill(); }
+    const ok = k === 'equip' ? 1 : k === 'disp' ? 1 - back : k === 'obst' ? 1 - .7 * f : k === 'cuff' ? 1 - .5 * f : 1; if (ok > .3) G.flow(Math.round(16 * ok), 6, u => [X + Math.sin(u * 20) * 10 - (u > .8 ? (u - .8) * 400 : 0), u * 440 + (u > .8 ? (u - .8) * 300 : 0)], .35, (x, y) => G.dot(x, y, 5, '#bfe8ff', 4, .9));
+    G.screen(680, 130, 290, 150, u => { const ph = (u * 3 + G.t * .25) % 1; return (ph > .2 && ph < .6 ? 1 : ph > .6 && ph < .66 ? 1 - (ph - .6) / .06 : 0) * ok * .95; }, 'EtCO₂ waveform'); G.text(566, 560, 'Esophagus', {fs: 15}); if (k === 'equip') G.text(825, 350, 'O₂ supply: ' + (f > .5 ? '0 psi' : 'falling'), {fs: 24, w: 800, col: '#ff7a6a'});
+    const LL = {disp: 'Tube pulled out of the trachea: no breath sounds, no CO₂ trace', obst: 'Secretions block the tube: peak pressure alarms, low volumes', cuff: 'Cuff leaks: air escapes up past the tube (gurgle, low exhaled volume)', equip: 'Equipment: no oxygen reaching the patient'};
+    if (G.lab) lbl(G, X, k === 'obst' ? 200 : Math.max(20, tipY - 30), LL[k], 820, 460, G.k(1, 2));
     G.title(p.title || 'DOPE: Displaced tube, Obstruction, Pneumothorax, Equipment: off the vent and bag by hand while you check each one');
   };
   A.balance = (G, p) => {
@@ -446,10 +375,10 @@
   };
   // V/Q: what the disease does to oxygen (step 3)
   A.vq = (G, p) => {
-    G.bg('#121c24', '#05090d');
+    G.bg('#121c24', '#05090d'); LF(G, 430);
     const m = p.mode || 'shunt', f = G.k(.3, 3), c = G.ctx;
     const unit = (x, air, blood, label) => {
-      alv(G, x, 220, 92, {fill: air ? 0 : .95, fc: p.fc || 'rgba(225,200,110,.88)', col: air === 'col' ? .6 : 0, seed: x, amp: air ? .05 : .01});
+      alv(G, x, 215, 128, {fill: air ? 0 : .95, fc: p.fc || 'rgba(225,200,110,.88)', col: air === 'col' ? .6 : 0, seed: x, amp: air ? .05 : .01});
       G.tube(x - 150, x + 150, 380, blood ? 22 : 8, {wall: '#b5555f', lum: blood ? '#3a1218' : '#1a0c10', wt: 6});
       if (blood) G.flow(9, x, u => [x - 150 + u * 300, 380], .12, (xx, yy, i, u) => G.rbc(xx, yy, 11, i, G.mix(BLUE, RED, air === true ? u * 1.8 : 0)));
       if (air === true && blood) o2(G, x, 190, x, 370, 3, .3);
@@ -458,8 +387,8 @@
     if (m === 'shunt') { unit(270, true, true, 'Normal: V/Q ≈ 1'); unit(730, false, true, 'Shunt: blood, no air'); }
     else if (m === 'dead') { unit(270, true, true, 'Normal: V/Q ≈ 1'); unit(730, true, false, 'Dead space: air, no blood'); }
     else if (m === 'low') { unit(270, true, true, 'Normal'); unit(730, 'col', true, 'Low V/Q: narrowed airway, little air'); }
-    else if (m === 'diff') { unit(270, true, true, 'Normal'); alv(G, 730, 220, 92, {thick: 1, seed: 7}); G.tube(580, 880, 380, 22, {wall: '#b5555f', lum: '#3a1218', wt: 6}); G.flow(9, 3, u => [580 + u * 300, 380], .12, (xx, yy, i, u) => G.rbc(xx, yy, 11, i, G.mix(BLUE, RED, u * .7))); G.text(730, 470, 'Diffusion: thick barrier', {fs: 16, w: 700}); }
-    else if (m === 'hypo') { [270, 500, 730].forEach((x, i) => { alv(G, x, 220, 80, {rr: 5, amp: .02, seed: i}); G.tube(x - 100, x + 100, 380, 18, {wall: '#b5555f', lum: '#3a1218', wt: 6}); G.flow(6, x, u => [x - 100 + u * 200, 380], .12, (xx, yy, k, u) => G.rbc(xx, yy, 10, k, G.mix(BLUE, RED, u * 1.1))); G.swarm(8, x, x - 60, 160, 120, 110, (a, b) => G.ion(a, b, 'CO₂', '#ffb060', 8), 4); }); G.text(500, 470, 'Too little fresh air for every unit: CO₂ builds up, O₂ falls with it', {fs: 16, w: 700}); }
+    else if (m === 'diff') { unit(270, true, true, 'Normal'); alv(G, 730, 215, 128, {thick: 1, seed: 7}); G.tube(580, 880, 380, 22, {wall: '#b5555f', lum: '#3a1218', wt: 6}); G.flow(9, 3, u => [580 + u * 300, 380], .12, (xx, yy, i, u) => G.rbc(xx, yy, 11, i, G.mix(BLUE, RED, u * .7))); G.text(730, 470, 'Diffusion: thick barrier', {fs: 16, w: 700}); }
+    else if (m === 'hypo') { [270, 500, 730].forEach((x, i) => { alv(G, x, 215, 104, {rr: 5, amp: .02, seed: i}); G.tube(x - 100, x + 100, 380, 18, {wall: '#b5555f', lum: '#3a1218', wt: 6}); G.flow(6, x, u => [x - 100 + u * 200, 380], .12, (xx, yy, k, u) => G.rbc(xx, yy, 10, k, G.mix(BLUE, RED, u * 1.1))); G.swarm(8, x, x - 60, 160, 120, 110, (a, b) => G.ion(a, b, 'CO₂', '#ffb060', 8), 4); }); G.text(500, 470, 'Too little fresh air for every unit: CO₂ builds up, O₂ falls with it', {fs: 16, w: 700}); }
     else { unit(500, true, true, 'Matched air and blood: V/Q ≈ 1'); }
     const Lm = {shunt: ['Extra O₂ helps little: shunted blood never meets it', 'Fix: open the alveoli (PEEP, drain, antibiotics, diuretic)'], dead: ['O₂ usually falls modestly; CO₂ rises if minute ventilation cannot rise', 'EtCO₂ drops far below PaCO₂'], low: ['Extra O₂ helps a lot here', 'Fix: open the airways (bronchodilator)'], diff: ['Worse with exercise: less time in the capillary', 'Extra O₂ helps'], hypo: ['A–a gradient stays normal', 'Fix: more ventilation (stimulus, reversal, NIV)'], none: ['Normal A–a gradient', '']}[m] || [];
     if (G.lab) Lm.forEach((s, i) => s && G.text(500, 520 + i * 26, s, {fs: 15, a: G.k(1 + i, 2 + i), col: i ? '#a8f0c0' : '#ffd7a8'}));
@@ -512,30 +441,21 @@
     G.title(p.title || 'More oxygen in the alveoli means a bigger pressure gradient pushing it into the blood');
   };
   A.tx_niv = (G, p) => {
-    G.bg('#142030', '#05090e');
+    G.bg('#142030', '#05090e'); { const c = G.ctx; c.save(); c.beginPath(); c.rect(545, 215, 455, 385); c.clip(); LF(G, 600); c.restore(); }
     const f = G.k(.5, 4), br = (G.t * 18 / 60) % 1, ip = br < .4;
     CaseWalk.bed(G, 320, 420, .85, {rr: 18, spo2: 86 + 8 * f, o2: 'niv', posture: 'semi'});
     G.wave(560, 160, 380, 70, u => { const ph = (u * 2 + G.t * 18 / 60) % 1; return ph < .4 ? 1 : .35; }, '#ffe066', 3); G.text(750, 190, 'IPAP 12 on the breath in, EPAP 5 between', {fs: 14, col: '#ffe9a0'});
-    [660, 840].forEach((x, i) => alv(G, x, 360, 80 * (ip ? 1.12 : 1), {col: (1 - f) * .5 * (i ? 1 : 0), fill: p.edema ? .4 * (1 - f) : 0, fc: 'rgba(150,200,255,.6)', still: true, seed: i}));
-    if (G.lab) { lbl(G, 660, 360, 'EPAP holds alveoli open (like PEEP)', 660, 500); lbl(G, 840, 360, 'IPAP helps tired muscles: bigger breaths, CO₂ falls', 800, 560); }
+    [660, 840].forEach((x, i) => alv(G, x - (i ? -14 : 6), 370, 88 * (ip ? 1.12 : 1), {col: (1 - f) * .5 * (i ? 1 : 0), fill: p.edema ? .4 * (1 - f) : 0, fc: 'rgba(150,200,255,.6)', still: true, seed: i}));
+    if (G.lab) { lbl(G, 660, 360, 'EPAP holds alveoli open (like PEEP)', 700, 520); lbl(G, 840, 360, 'IPAP helps tired muscles: bigger breaths, CO₂ falls', 800, 560); }
     G.title(p.title || 'BiPAP: pressure through a tight mask splints the alveoli open and takes over part of the work of breathing');
   };
   A.tx_intubate = (G, p) => {
     G.bg('#151a20', '#05070a');
-    const c = G.ctx, u1 = G.k(.3, 2), u2 = G.k(2.2, 4.5), u3 = G.k(4.8, 5.6);
-    // head tilted back: mouth at left, airway path curving down to the trachea
-    c.fillStyle = '#e0b090'; c.beginPath(); c.ellipse(230, 230, 170, 140, -.2, 0, TAU); c.fill();
-    c.fillStyle = '#c88070'; c.beginPath(); c.moveTo(300, 260); c.quadraticCurveTo(470, 260, 520, 360); c.lineTo(560, 600); c.lineTo(660, 600); c.lineTo(630, 360); c.quadraticCurveTo(560, 210, 300, 210); c.fill();
-    c.fillStyle = '#1b2d3a'; c.beginPath(); c.moveTo(310, 232); c.quadraticCurveTo(500, 236, 560, 360); c.lineTo(590, 600); c.lineTo(620, 600); c.lineTo(600, 360); c.quadraticCurveTo(540, 220, 310, 222); c.fill();
-    c.fillStyle = '#b0a080'; c.fillRect(640, 300, 80, 300); G.text(680, 590, 'Esophagus', {fs: 13});
-    // epiglottis lifted by the blade
-    c.save(); c.translate(560, 330); c.rotate(-.9 * u1); c.fillStyle = '#e8a0a0'; c.beginPath(); c.ellipse(0, -20, 12, 30, .3, 0, TAU); c.fill(); c.restore();
-    c.strokeStyle = '#c8d4de'; c.lineWidth = 12; c.lineCap = 'round'; c.beginPath(); c.moveTo(250, 150); c.lineTo(250 + 280 * u1, 160 + 150 * u1); c.stroke();
-    // tube
-    if (u2 > 0) { c.strokeStyle = 'rgba(230,240,250,.95)'; c.lineWidth = 14; c.beginPath(); const pts = [[200, 228], [420, 238], [540, 320], [575, 440], [590, 560]]; const e = G.along(pts, u2); c.moveTo(200, 228); for (let i = 1; i < pts.length; i++) { const q = G.along(pts, Math.min(u2, i / (pts.length - 1))); c.lineTo(q[0], q[1]); } c.lineTo(e[0], e[1]); c.stroke();
-      if (u3 > 0) { c.fillStyle = 'rgba(190,230,255,.85)'; c.beginPath(); c.ellipse(e[0] - 3, e[1] - 30, 16 * u3, 22, 0, 0, TAU); c.fill(); } }
-    G.wave(760, 150, 210, 60, u => { const ph = (u * 3 + G.t * .25) % 1; return (ph > .2 && ph < .6 ? 1 : 0) * u3; }, '#ffe066', 3); G.text(865, 190, u3 > .5 ? 'EtCO₂ trace: in the trachea' : 'Waiting for EtCO₂', {fs: 13, col: '#ffe9a0'});
-    if (G.lab) { lbl(G, 560, 330, 'Blade lifts the epiglottis to show the cords', 760, 330, G.k(.5, 1.5)); if (u2 > .5) lbl(G, 575, 440, 'Tube through the cords; tip 3–5 cm above the carina', 760, 460, G.k(3, 4)); if (u3 > .5) lbl(G, 575, 510, 'Cuff inflated (20–30 cmH₂O) seals the airway', 760, 540); }
+    const c = G.ctx, u1 = G.k(.3, 2), u2 = G.k(2.2, 4.5), u3 = G.k(4.8, 5.6); G.throat({lift: u1, back: .35 * (1 - u1)});
+    const blade = () => { c.beginPath(); c.moveTo(20, 330 - 90 * u1); c.lineTo(110, 282 - 16 * u1); c.quadraticCurveTo(110 + 150 * u1, 262 - 14 * u1, 110 + 232 * u1, 262 + 88 * u1); }; c.lineCap = 'round'; for (const [w, q] of [[20, '#5a6874'], [15, '#d5dee6'], [5, '#ffffff']]) { blade(); c.strokeStyle = q; c.lineWidth = w; c.stroke(); } c.strokeStyle = '#39444e'; c.lineWidth = 34; c.beginPath(); c.moveTo(24, 320 - 90 * u1); c.lineTo(24, 160 - 60 * u1); c.stroke(); G.glow(110 + 232 * u1, 250 + 80 * u1, 60, '#fff6d0', .7 * u1);
+    if (u2 > 0) { const P = [[40, 262], [140, 258], [300, 252], [400, 290], [408, 370], [380, 450], [376, 556]], q = () => { c.beginPath(); for (let i = 0; i <= 40; i++) { const v = i / 40 * u2; c.lineTo(...G.along(P, v)); } }; c.lineJoin = 'round'; for (const [w, col] of [[25, '#6f8a9a'], [21, '#eef6fb'], [11, '#a9c8d8']]) { q(); c.strokeStyle = col; c.lineWidth = w; c.stroke(); } if (u3 > 0) { c.fillStyle = 'rgba(190,226,250,.85)'; c.strokeStyle = '#e8f6ff'; c.lineWidth = 2; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(376 + s * 19, 520, 11 * u3, 28, 0, 0, TAU); c.fill(); c.stroke(); } G.flow(12, 4, v => [376 + Math.sin(v * 20) * 4, 260 + v * 340 * 1], .4, (x, y) => G.dot(x, y, 4, '#bfe8ff', 4, y > 430 ? .9 : 0)); } }
+    G.screen(690, 120, 280, 130, u => { const ph = (u * 3 + G.t * .25) % 1; return (ph > .2 && ph < .6 ? 1 : 0) * u3 * .9; }, 'EtCO₂'); G.text(830, 278, u3 > .5 ? 'EtCO₂ trace: in the trachea' : 'Waiting for EtCO₂', {fs: 16, col: '#ffe9a0'});
+    if (G.lab) { lbl(G, 110 + 232 * u1, 262 + 88 * u1, 'Blade lifts the epiglottis to show the cords', 120, 470, G.k(.5, 1.5)); if (u2 > .5) lbl(G, 380, 455, 'Tube through the cords; tip 3–5 cm above the carina', 810, 390, G.k(3, 4)); if (u3 > .5) lbl(G, 392, 520, 'Cuff inflated (20–30 cmH₂O) seals the airway', 810, 520); }
     G.title(p.title || 'Rapid sequence intubation: pre-oxygenate, sedative + paralytic, laryngoscope, tube through the cords, cuff up, confirm with waveform CO₂');
   };
   A.tx_vent = (G, p) => {
@@ -544,75 +464,56 @@
     G.wave(80, 170, 420, 80, u => { const q = (u * 2 + G.t * (k === 'slow' ? 10 : 20) / 60) % 1; const ins = k === 'slow' ? q < .1 : q < .33; return ins ? .9 : (k === 'peep' || k === 'lung' ? .3 * f + .08 : .08) + (k === 'slow' ? 0 : 0); }, '#ffe066', 3);
     G.text(290, 200, 'Airway pressure', {fs: 13, col: '#ffe9a0'});
     G.wave(80, 300, 420, 60, u => { const q = (u * 2 + G.t * (k === 'slow' ? 10 : 20) / 60) % 1; const ins = k === 'slow' ? q < .1 : q < .33; return ins ? .9 : k === 'slow' ? -Math.exp(-(q - .1) * 4) * .9 : -Math.exp(-(q - .33) * (k === 'stack' ? 3 : 14)) * .9; }, '#5fd0ff', 3);
-    G.text(290, 330, 'Flow (breath out must reach zero)', {fs: 13, col: '#9fe0ff'});
-    [620, 820].forEach((x, i) => alv(G, x, 330, 90 * (insp ? 1.12 : 1), {still: true, col: k === 'peep' || k === 'lung' ? (insp ? 0 : (i ? .55 * (1 - f) : 0)) : 0, seed: i, fill: p.fill ? .4 * (1 - f) : 0, fc: 'rgba(240,150,150,.6)'}));
+    G.text(290, 372, 'Flow (breath out must reach zero)', {fs: 13, col: '#9fe0ff'});
+    { const c = G.ctx; c.save(); c.beginPath(); c.rect(530, 60, 470, 540); c.clip(); LF(G, 600); c.restore(); } [645, 870].forEach((x, i) => alv(G, x, 310, 92 * (insp ? 1.12 : 1), {still: true, col: k === 'peep' || k === 'lung' ? (insp ? 0 : (i ? .55 * (1 - f) : 0)) : 0, seed: i, fill: p.fill ? .4 * (1 - f) : 0, fc: 'rgba(240,150,150,.6)'}));
     const L = {lung: 'Low tidal volume (6 mL/kg of predicted body weight), plateau ≤ 30, driving pressure < 15', peep: 'PEEP keeps the collapsed alveoli open at the end of each breath: less shunt, less shear injury', slow: 'Slow rate, short inspiration, long expiration: trapped air has time to empty (auto-PEEP falls)', fio2: '100% oxygen while you find the cause', stack: 'Breath stacking: each breath starts before the last one has emptied', sbt: 'Spontaneous breathing trial: minimal support for 30–120 min', rest: 'Back to full support to rest tired muscles'};
-    if (G.lab) G.label(720, 330, L[k] ? L[k].split(':')[0] : 'Ventilator', 720, 520, {});
+    if (G.lab) G.label(660, 330, L[k] ? L[k].split(':')[0] : 'Ventilator', 720, 520, {});
     G.title(p.title || L[k] || L.lung);
   };
   A.tx_prone = (G, p) => {
     G.bg('#142030', '#05090e');
-    const f = G.k(.5, 4.5), c = G.ctx;
-    c.save(); c.translate(500, 300); c.rotate(Math.PI * f);
-    c.fillStyle = '#3a2a24'; c.beginPath(); c.ellipse(0, 0, 360, 200, 0, 0, TAU); c.fill();
-    c.fillStyle = '#0d1820'; c.beginPath(); c.ellipse(0, 0, 335, 178, 0, 0, TAU); c.fill();
-    for (const s of [-1, 1]) { c.fillStyle = '#d89aa0'; G.blobPath(s * 160, 0, 140, 150, s, .05); c.fill();
-      // dense dependent part (back) at +y before turning, clears as it turns
-      c.save(); c.beginPath(); c.ellipse(s * 160, 0, 140, 150, 0, 0, TAU); c.clip(); c.fillStyle = `rgba(140,30,40,${.85 * (1 - f * .7)})`; c.fillRect(s * 160 - 150, 150 - 150 * (1 - f * .6) - 0, 300, 170); c.restore(); }
-    c.fillStyle = '#e8dcc8'; c.beginPath(); c.arc(0, 150, 26, 0, TAU); c.fill();
-    c.restore();
-    G.text(500, 560, f < .5 ? 'Lying on the back: the back of the lungs is squashed by the heart and gut' : 'Prone: the back (more lung tissue) opens; blood flow stays similar, so V/Q improves', {fs: 16, w: 700});
+    const f = G.k(.5, 4.5); G.axial({turn: Math.PI * f, dens: f < .5 ? .62 : .62 - .4 * (f - .5) * 2, y: 300, k: .96, rr: 20});
+    G.text(500, 566, f < .5 ? 'Lying on the back: the back of the lungs is squashed by the heart and gut' : 'Prone: the back (more lung tissue) opens; blood flow stays similar, so V/Q improves', {fs: 17, w: 700});
     G.title(p.title || 'Prone positioning 16 h a day in severe ARDS (PaO₂/FiO₂ under 150) improves oxygen and survival (PROSEVA)');
   };
   A.tx_position = (G, p) => {
     G.bg('#142030', '#05090e');
-    const f = G.k(.5, 4), k = p.kind || 'situp';
-    CaseWalk.bed(G, 380, 430, 1, {rr: 22 - 6 * f, spo2: 88 + 6 * f, posture: k === 'supine' ? 'supine' : f > .4 ? (k === 'situp' ? 'upright' : 'semi') : 'supine', o2: p.o2});
+    const f = G.k(.5, 4), k = p.kind || 'situp', c = G.ctx, up = k === 'supine' ? 1 - f : k === 'gooddown' ? .3 : f; 
+    if (k === 'gooddown') { G.axial({k: .9, y: 300, turn: Math.PI / 2 * f, dens: .3 * (1 - f), rr: 18}); if (G.lab) lbl(G, 500, 300 + 190 * f, 'Good lung lowest: most blood goes here', 800, 540, G.k(3, 4)); }
+    else { CaseWalk.bed(G, 275, 440, .74, {rr: 22 - 6 * f, spo2: 88 + 6 * f, posture: k === 'supine' ? 'supine' : f > .4 ? (k === 'situp' ? 'upright' : 'semi') : 'supine', o2: p.o2});
+      c.save(); c.translate(560 - 230 * .72, 60); c.scale(.72, .72); c.beginPath(); c.rect(150, -30, 700, 680); c.clip(); G.chest({rr: 22 - 6 * f, ribs: 0, r: {k: .88 + .12 * up, up: .22 * (1 - up), tint: ['#4a1420', .3 * (1 - up)]}, l: {k: .88 + .12 * up, up: .22 * (1 - up), tint: ['#4a1420', .3 * (1 - up)]}, hy: 30 * (up - 1)}); c.restore(); G.arrow(800, 470 - 40 * (1 - up), 800, 470 + 40 * up, up > .5 ? '#7fe8a0' : '#ff9a7a', 6); if (G.lab) lbl(G, 660, 470 - 20 * (1 - up), up > .5 ? 'Diaphragm drops: the lung bases open' : 'Gut pushes the diaphragm up', 640, 560, G.k(1, 2)); }
     const T = {situp: 'Sitting up: the gut drops, the diaphragm moves down, the lung bases open and venous return falls (good in pulmonary edema)', semi: 'Head of the bed 30–45°: less reflux and aspiration, better lung volumes (VAP bundle)', supine: 'Lying flat: in hepatopulmonary syndrome the dilated vessels at the bases get less blood, so oxygen rises', gooddown: 'Good lung down: gravity sends more blood to the healthy lung, so V/Q improves (for bleeding, bad lung down protects the good one)'};
     G.title(p.title || T[k] || T.situp);
   };
   A.tx_bronchodil = (G, p) => {
-    G.bg('#16182a', '#06060c');
-    const f = G.k(.5, 5), k = p.kind || 'b2', c = G.ctx;
-    G.membrane(80, 200, 920, 200, {});
-    for (let i = 0; i < 6; i++) { const x = 160 + i * 130; G.channel(x, 200, {col: k === 'ipra' ? '#c08aff' : k === 'mag' ? '#9aff7a' : '#5fd0ff', open: .6 + .3 * f}); }
-    G.flow(14, 2, u => [100 + u * 800, 90 + Math.sin(u * 12) * 30], .12, (x, y) => G.dot(x, y, 8, k === 'ipra' ? '#c08aff' : k === 'mag' ? '#9aff7a' : k === 'epi' ? '#ff7a6a' : '#5fd0ff', 8));
-    G.swarm(Math.round(16 * f), 3, 120, 240, 760, 70, (x, y) => G.ion(x, y, k === 'mag' ? 'Mg' : 'cAMP', '#ffd34a', 12), 8);
-    // smooth muscle relaxing
-    const w = 1 - .55 * f; c.fillStyle = G.mix('#e04050', '#b06070', f); for (let i = 0; i < 6; i++) { c.beginPath(); c.ellipse(180 + i * 130, 450, 60 * w + 20, 22 / (w + .2), 0, 0, TAU); c.fill(); }
-    G.bar(900, 380, 34, 140, .3 + .6 * f, '#5fe08a', 'Airway');
+    G.bg('#16182a', '#06060c'); LF(G, 600);
+    const f = G.k(.5, 5), k = p.kind || 'b2', c = G.ctx, dc = k === 'ipra' ? '#c08aff' : k === 'mag' ? '#9aff7a' : k === 'epi' ? '#ff8a6a' : '#5fd0ff', rl = G.airway(300, 320, 226, 1 - f, {sw: .7 - (k === 'epi' ? .6 : .25) * f, mu: k === 'ipra' ? .6 - .4 * f : .4}); G.flow(12, 5, u => [300 - rl * .5 + u * rl, 320 + Math.sin(u * 7) * rl * .4], .2 + .3 * f, (x, y) => G.dot(x, y, 5, '#bfe8ff', 4, .85));
+    // one muscle cell of the wall, large: the drug lands on its receptors, the threads inside let go
+    const L = 172 + 34 * f, T0 = 78 - 26 * f, X = 770, Y = 380; c.save(); c.strokeStyle = 'rgba(255,220,200,.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(498, 260); c.lineTo(X - L, Y); c.moveTo(498, 380); c.lineTo(X - L, Y); c.stroke(); const cell = () => { c.beginPath(); c.moveTo(X - L, Y); c.bezierCurveTo(X - L * .5, Y - T0 * 1.3, X + L * .5, Y - T0 * 1.3, X + L, Y); c.bezierCurveTo(X + L * .5, Y + T0 * 1.3, X - L * .5, Y + T0 * 1.3, X - L, Y); c.closePath(); }; cell(); const g = c.createLinearGradient(0, Y - T0, 0, Y + T0); g.addColorStop(0, '#f0a49a'); g.addColorStop(.5, G.mix('#e0404a', '#cf7a7a', f)); g.addColorStop(1, '#8a2a34'); c.fillStyle = g; c.fill(); c.save(); c.clip(); for (let i = 0; i < 18; i++) { c.strokeStyle = i % 2 ? 'rgba(255,220,206,.45)' : 'rgba(110,20,34,.45)'; c.lineWidth = 2.4; c.beginPath(); const y = Y - T0 + i * T0 * 2 / 17; c.moveTo(X - L, y + (i % 2 ? 26 : -26) * (1 - f)); c.lineTo(X + L, y - (i % 2 ? 26 : -26) * (1 - f)); c.stroke(); } c.restore(); cell(); c.strokeStyle = '#7a1e28'; c.lineWidth = 4; c.stroke(); c.restore(); G.nucleus(X, Y, 24);
+    for (let i = 0; i < 5; i++) { const x = X - 112 + i * 56, y = Y - T0 * (.98 - .13 * Math.abs(i - 2)); G.recep(x, y, -Math.PI / 2, Math.max(0, Math.min(1, f * 6 - i)), '#8fa8e8', f * 6 > i ? dc : null); } G.swarm(Math.round(12 * f), 3, X - 120, Y - 24, 240, 50, (x, y) => G.ion(x, y, k === 'mag' ? 'Mg' : k === 'ipra' ? '' : 'cAMP', '#ffd34a', 11), 6); G.flow(12, 2, u => [560 + u * 420, 130 + Math.sin(u * 12) * 34 + u * 60], .1, (x, y, i) => G.mol(x, y, 13, dc, i + G.t * .4));
+    G.bar(930, 440, 32, 120, .3 + .6 * f, '#5fe08a', 'Airway');
     const T = {b2: 'Albuterol: beta-2 receptors → cAMP rises → airway smooth muscle relaxes (minutes)', ipra: 'Ipratropium blocks M3 muscarinic receptors: less vagal squeeze and less mucus', mag: 'Magnesium blocks calcium entry into the smooth muscle: it relaxes', epi: 'Epinephrine: beta-2 opens the airways; alpha-1 shrinks the swollen lining and raises BP', ketamine: 'Ketamine relaxes airway muscle and keeps breathing going'};
-    if (G.lab) lbl(G, 180, 450, 'Smooth muscle relaxes: the airway widens', 300, 560, G.k(2, 3));
+    if (G.lab) lbl(G, X, Y + 20, 'Smooth muscle relaxes: the airway widens', 720, 560, G.k(2, 3));
     G.title(p.title || T[k] || T.b2);
   };
   A.tx_chesttube = (G, p) => {
     G.bg('#121820', '#05070a');
-    const c = G.ctx, u = G.k(.3, 2.2), dr = G.k(2.4, 7), k = p.kind || 'air', side = p.side ?? 0, ndl = p.needle;
-    // the drain goes into the side being treated: screen left is the patient's right (as on a CT)
-    const flip = side === 0; c.save(); if (flip) { c.translate(1000, 0); c.scale(-1, 1); }
-    c.fillStyle = '#3a2a24'; c.beginPath(); c.ellipse(420, 330, 330, 250, 0, 0, TAU); c.fill();
-    c.fillStyle = '#0d1820'; c.beginPath(); c.ellipse(420, 330, 300, 222, 0, 0, TAU); c.fill();
-    const col = k === 'air' ? 0 : k === 'blood' ? 'rgba(170,20,30,.9)' : k === 'pus' ? 'rgba(220,200,90,.9)' : k === 'chyle' ? 'rgba(240,240,225,.92)' : 'rgba(160,210,255,.6)';
-    if (col) { c.save(); c.beginPath(); c.ellipse(420, 330, 300, 222, 0, 0, TAU); c.clip(); c.fillStyle = col; c.fillRect(100, 330 + 200 * dr - 40, 640, 300); c.restore(); }
-    c.fillStyle = '#d89aa0'; G.blobPath(420, 300, 120 + 150 * dr, 120 + 80 * dr, 3, .05); c.fill();
-    if (k === 'air') G.flow(Math.round(10 * (1 - dr)) + 1, 4, uu => [700 - uu * 120, 300 - uu * 80], .3, (x, y) => G.dot(x, y, 6, '#bfe8ff', 6));
-    // tube from the side wall
-    c.strokeStyle = ndl ? '#c8d4de' : 'rgba(240,240,240,.95)'; c.lineWidth = ndl ? 6 : 14; c.beginPath(); c.moveTo(960, ndl ? 262 : 400); c.lineTo(960 - 272 * u, (ndl ? 262 : 400) - (ndl ? 0 : 140) * u); c.stroke();
-    // bottle: bubbles or fluid
-    if (!ndl) { c.strokeStyle = '#8aa0b0'; c.lineWidth = 3; c.strokeRect(860, 440, 110, 140); c.fillStyle = col || 'rgba(160,210,255,.4)'; c.fillRect(862, 580 - 30 - (col ? 90 * dr : 0), 106, 30 + (col ? 90 * dr : 0)); if (k === 'air' && dr < .9) G.flow(6, 2, uu => [915, 575 - uu * 40], .9, (x, y) => G.dot(x, y, 4, '#dff6ff', 2)); }
-    c.restore(); const X = x => flip ? 1000 - x : x;
-    if (G.lab) { lbl(G, X(960 - 260 * u), (ndl ? 262 : 400) - (ndl ? 0 : 140) * u, ndl ? '14G cannula, 8 cm: 4th or 5th space, just in front of the mid-axillary line' : 'Tube over the top of the rib (vessels run under it), 4th–5th space mid-axillary', 500, ndl ? 128 : 90, G.k(1, 2)); lbl(G, X(420), 300, 'Lung re-expands as the space empties', X(420), 560, G.k(3, 4)); }
+    const c = G.ctx, u = G.k(.3, 2.2), dr = G.k(2.4, 7), k = p.kind || 'air', side = p.side ?? 0, s = side ? 1 : -1, ndl = p.needle, FC = k === 'air' ? 0 : k === 'blood' ? 'rgba(158,16,26,.92)' : k === 'pus' ? 'rgba(214,196,96,.92)' : k === 'chyle' ? 'rgba(240,240,225,.94)' : 'rgba(150,204,246,.66)';
+    G.chest({[side ? 'l' : 'r']: k === 'air' ? {k: .42 + .57 * dr, tint: ['#5a3a6a', .3 * (1 - dr)]} : {k: .76 + .23 * dr, up: .5 * (1 - dr), fill: .5 * (1 - dr) + .02, fc: FC, speck: k === 'pus' ? 'pmn' : k === 'blood' ? 'rbc' : 0}, shift: -s * .5 * (1 - dr), rr: 28 - 12 * dr});
+    if (k === 'air') G.flow(Math.round(26 * (1 - dr)) + 1, 4, q => [500 + s * (120 + q * 150), 180 + 200 * Math.abs(Math.sin(q * 31)) * (1 - q) + 124 * q], .3, (x, y) => G.dot(x, y, 5, '#bfe8ff', 6));
+    const y0 = 300, xo = 500 + s * 420, tipx = 500 + s * (420 - 250 * u); if (ndl) { c.strokeStyle = '#dfe8ee'; c.lineWidth = 9; c.beginPath(); c.moveTo(xo, y0); c.lineTo(500 + s * (420 - 190 * u), y0); c.stroke(); c.fillStyle = '#ff9a3a'; c.fillRect(xo - 20 - s * 190 * u + s * 150, y0 - 16, 40, 32); G.flow(12, 7, q => [500 + s * (340 + q * 120), y0 + Math.sin(q * 20) * 9 * q], .9, (x, y) => G.dot(x, y, 4, '#dff6ff', 4, u * (1 - dr * .6))); }
+    else { const tube = () => { c.beginPath(); c.moveTo(500 + s * 415, 600); c.bezierCurveTo(500 + s * 415, 420, 500 + s * 400, 330, 500 + s * 300, 316); if (u > .3) c.quadraticCurveTo(500 + s * 236, 306, 500 + s * (300 - 90 * (u - .3) / .7), 316 - 170 * (u - .3) / .7); }; c.lineCap = 'round'; for (const [w, q] of [[26, '#6f8a9a'], [21, '#eaf4fa'], [11, FC ? FC : '#b8d6e6']]) { tube(); c.strokeStyle = q; c.lineWidth = w; c.stroke(); }
+      const bx = 500 + s * 415 - 62; c.fillStyle = 'rgba(214,232,242,.24)'; c.strokeStyle = '#d4e6f0'; c.lineWidth = 3; c.beginPath(); c.roundRect(bx, 452, 124, 138, 12); c.fill(); c.save(); c.clip(); c.fillStyle = FC || 'rgba(120,196,250,.6)'; const lv = FC ? 24 + 86 * dr : 44; c.fillRect(bx, 590 - lv, 124, lv); if (!FC) G.flow(12, 2, q => [bx + 62 + Math.sin(q * 30) * 26, 588 - q * 44], .9, (x, y) => G.dot(x, y, 5, '#eafaff', 2, 1 - dr * .8)); c.restore(); c.stroke(); }
+    if (G.lab) { lbl(G, 500 + s * 290, ndl ? y0 : 316, ndl ? '14G cannula, 8 cm: 4th or 5th space, just in front of the mid-axillary line' : 'Tube over the top of the rib (vessels run under it), 4th–5th space mid-axillary', 500 + s * 385, 130, G.k(1, 2)); lbl(G, 500 + s * 130, 260, 'Lung re-expands as the space empties', 500 - s * 385, 480, G.k(3, 4)); }
     G.title(p.title || (ndl ? 'Needle decompression: lets the trapped air out under pressure (a hiss); always follow with a chest drain' : 'Chest drain: the air or fluid leaves into an underwater seal and the lung re-expands against the chest wall'));
   };
   A.tx_suction = (G, p) => {
-    G.bg('#141a20', '#05070a');
-    const c = G.ctx, u = G.k(.3, 2.5), cl = G.k(2.5, 5), bron = p.kind === 'bronch';
-    G.duct([[60, 300], [520, 300]], 50, {wall: '#d8a0a0', lum: '#1b2d3a'}); G.duct([[520, 300], [700, 200], [900, 150]], 36, {wall: '#d8a0a0', lum: '#1b2d3a'}); G.duct([[520, 300], [700, 400], [900, 460]], 36, {wall: '#d8a0a0', lum: '#1b2d3a'});
-    c.fillStyle = 'rgba(240,240,190,.95)'; G.blobPath(bron ? 760 : 360 - 200 * cl, bron ? 410 : 300, 36 * (1 - cl) + 2, 40 * (1 - cl) + 2, 2, .2); c.fill();
-    c.strokeStyle = bron ? '#2a2a2a' : 'rgba(240,240,250,.95)'; c.lineWidth = bron ? 20 : 12; c.beginPath(); c.moveTo(0, 300); const tip = bron ? G.along([[0, 300], [520, 300], [700, 400], [740, 410]], u) : [420 * u, 300]; c.lineTo(520 * Math.min(1, u * 1.4), 300); c.lineTo(...tip); c.stroke();
-    if (bron) { G.glow(tip[0], tip[1], 40, '#ffffe0', .6); }
-    [[900, 150], [900, 460]].forEach(([x, y], i) => alv(G, x, y + (i ? 60 : -60), 50, {col: (1 - cl) * (bron && i === 1 ? .9 : bron ? 0 : .3), seed: i}));
-    if (G.lab) lbl(G, 360, 300, bron ? 'Bronchoscope: see, suction or grab what blocks the airway' : 'Suction catheter: no more than 10–15 s, pre-oxygenate', 360, 520, G.k(.6, 1.6));
+    G.bg('#141a20', '#05070a'); LF(G, 600);
+    const c = G.ctx, u = G.k(.3, 2.5), cl = G.k(2.5, 5), bron = p.kind === 'bronch'; [[880, 120], [880, 480]].forEach(([x, y], i) => alv(G, x, y, 80, {col: (1 - cl) * (bron && i === 1 ? .9 : bron ? 0 : .3), seed: i}));
+    G.tree([[[[-20, 300], [300, 300], [480, 300]], 60], [[[400, 300], [540, 262], [680, 180], [800, 136]], 40], [[[400, 300], [540, 338], [680, 420], [800, 464]], 40]]);
+    const mx = bron ? 700 : 340 - 220 * cl, my = bron ? 426 : 300, m = 1 - cl; if (m > .04) for (let i = 0; i < 4; i++) { const x = mx + (i - 1.5) * 26 * m, y = my + Math.sin(i * 2.4) * 16; G.blobPath(x, y, 40 * m + 3, 34 * m + 3, i + 2, .16); const g = c.createRadialGradient(x - 10, y - 12, 1, x, y, 44); g.addColorStop(0, '#fbf7cf'); g.addColorStop(1, '#b9ad5c'); c.fillStyle = g; c.fill(); }
+    const P = bron ? [[-20, 300], [380, 300], [540, 338], [650, 402]] : [[-20, 300], [320, 300]], tip = G.along(P, u), q = () => { c.beginPath(); for (let i = 0; i <= 40; i++) c.lineTo(...G.along(P, u * i / 40)); }; c.lineCap = 'round'; c.lineJoin = 'round'; for (const [w, col] of bron ? [[38, '#0c0f12'], [32, '#30383f'], [8, '#6a7680']] : [[26, '#7f97a6'], [21, '#eef7fc'], [10, '#b0a24e']]) { q(); c.strokeStyle = col; c.lineWidth = w; c.stroke(); } if (bron) { G.glow(tip[0] + 20, tip[1] + 12, 90, '#fff6c8', .7); G.dot(tip[0], tip[1], 9, '#fff6c8', 12); } else G.flow(12, 4, v => [tip[0] - v * tip[0], 300], .8, (x, y) => G.dot(x, y, 5, '#e6dc9a', 0, m > .05 ? 1 : 0));
+    if (G.lab) lbl(G, tip[0], tip[1], bron ? 'Bronchoscope: see, suction or grab what blocks the airway' : 'Suction catheter: no more than 10–15 s, pre-oxygenate', 330, 520, G.k(.6, 1.6));
     G.title(p.title || (bron ? 'Bronchoscopy: a camera down the airway to clear plugs, remove a foreign body, find a bleed or biopsy' : 'Suction clears the secretions; the airway re-opens and the collapsed alveoli refill'));
   };
   A.tx_anticoag = (G, p) => {
@@ -633,22 +534,25 @@
   A.tx_antidote = (G, p) => {
     G.bg('#16162a', '#06060c');
     const f = G.k(.5, 4), k = p.kind || 'naloxone';
-    G.membrane(80, 330, 920, 330, {});
-    for (let i = 0; i < 6; i++) { const x = 170 + i * 130; G.channel(x, 330, {col: '#c070ff', open: .4}); G.dot(x, 290 - 50 * (i / 6 < f ? ease(f * 2) : 0), 11, i / 6 < f ? '#5fe08a' : '#c070ff', 8); if (i / 6 < f) G.dot(x - 40 - 200 * f, 200 - 80 * f, 9, '#c070ff', 6, 1 - f); }
-    const rr = 6 + 10 * f; G.text(500, 470, 'Breathing rate ' + Math.round(rr) + ' / min', {fs: 24, w: 800, col: rr > 10 ? '#a8f0c0' : '#ff9a8a'});
+    G.tissue(0, 0, 1000, 600, '#5a4a6a', 5, 130, .3);G.coat(500, 1330, 1000, 1000, {org: 0}, '#c9a8b4', '#8a5a78'); for (let i = 0; i < 6; i++) { const x = 170 + i * 130, y = 330 + (x - 500) ** 2 / 2000, on = i / 6 < f; G.recep(x, y, -Math.PI / 2, on ? 0 : 1, on ? '#7aa890' : '#c070ff', on ? '#5fe08a' : '#c070ff'); if (on) G.mol(x - 40 - 160 * f, 210 - 80 * f, 15, '#c070ff', G.t + i); } G.flow(8, 2, u => [40 + u * 900, 120 + Math.sin(u * 14) * 40], .1, (x, y, i) => G.mol(x, y, 13, '#5fe08a', i + G.t * .5));
+    const rr = 6 + 10 * f; G.text(500, 520, 'Breathing rate ' + Math.round(rr) + ' / min', {fs: 24, w: 800, col: rr > 10 ? '#a8f0c0' : '#ff9a8a'});
     if (G.lab) lbl(G, 170, 290, k === 'naloxone' ? 'Naloxone knocks the opioid off the mu receptor' : 'Antidote binds the poison', 300, 120, G.k(.5, 1.5));
     const T = {naloxone: 'Naloxone: small doses (0.04–0.1 mg) restore breathing without throwing the patient into withdrawal; it wears off before many opioids (re-dose or infuse)', hydroxo: 'Hydroxocobalamin binds cyanide to form cyanocobalamin (vitamin B12), which the kidneys excrete', hbo: 'High-pressure oxygen pushes CO off hemoglobin much faster'};
     G.title(p.title || T[k] || T.naloxone);
   };
+  // a smooth hose with blood cells running through it
+  const hose = (G, P, w, col, cell, n = 12, sp = .12) => { const c = G.ctx, q = () => { c.beginPath(); c.moveTo(P[0][0], P[0][1]); for (let i = 1; i < P.length - 1; i++) c.quadraticCurveTo(P[i][0], P[i][1], (P[i][0] + P[i + 1][0]) / 2, (P[i][1] + P[i + 1][1]) / 2); const e = P[P.length - 1]; c.lineTo(e[0], e[1]); }; c.lineCap = 'round'; c.lineJoin = 'round'; for (const [k, s] of [[w, '#dfe8ee'], [w * .8, col], [w * .24, 'rgba(255,255,255,.35)']]) { q(); c.strokeStyle = s; c.lineWidth = k; c.stroke(); } const S = []; for (let i = 1, a = P[0]; i < P.length - 1; i++) { const m = i === P.length - 2 ? P[i + 1] : [(P[i][0] + P[i + 1][0]) / 2, (P[i][1] + P[i + 1][1]) / 2]; for (let k = 0; k < 8; k++) { const t = k / 8; S.push([0, 1].map(j => (1 - t) ** 2 * a[j] + 2 * t * (1 - t) * P[i][j] + t * t * m[j])); } a = m; } S.push(P[P.length - 1]); G.flow(n, w + n, u => G.along(S, u), sp, (x, y, i) => G.rbc(x, y, w * .3, i, cell)); };
   A.tx_ecmo = (G, p) => {
     G.bg('#141a22', '#05080c');
-    const c = G.ctx;
-    CaseWalk.bed(G, 300, 470, .7, {rr: 10, spo2: 92, o2: 'ett'});
-    c.strokeStyle = '#7a4aa0'; c.lineWidth = 12; c.beginPath(); c.moveTo(380, 440); c.quadraticCurveTo(520, 520, 640, 420); c.stroke();
-    c.strokeStyle = '#d0262e'; c.beginPath(); c.moveTo(700, 300); c.quadraticCurveTo(560, 220, 200, 380); c.stroke();
-    c.fillStyle = '#2a3a48'; c.fillRect(620, 300, 200, 140); G.text(720, 330, 'Pump', {fs: 15}); c.fillStyle = '#3a5a70'; c.fillRect(840, 260, 110, 200); G.text(895, 360, 'Oxygenator', {fs: 13});
-    G.flow(14, 2, u => G.along([[380, 440], [520, 490], [640, 420], [700, 380], [840, 360]], u), .2, (x, y, i) => G.rbc(x, y, 9, i, BLUE));
-    G.flow(14, 6, u => G.along([[840, 300], [700, 300], [560, 240], [200, 380]], u), .2, (x, y, i) => G.rbc(x, y, 9, i, RED));
+    const c = G.ctx, f = G.k(.5, 4); c.save(); c.translate(-190, 0); G.chest({rr: 10, l: {tint: ['#3a1420', .45 - .25 * f]}, r: {tint: ['#3a1420', .45 - .25 * f]}, ribs: 0}); c.restore();
+    // drainage from the vena cava, membrane lung, return to the right atrium
+    hose(G, [[262, 620], [264, 560], [262, 500], [258, 440], [258, 400]].reverse(), 22, '#4a1c4c', '#6a58a8', 7); hose(G, [[264, 590], [330, 590], [560, 590], [640, 560], [664, 470]], 22, '#4a1c4c', '#6a58a8', 12);
+    hose(G, [[850, 210], [850, 90], [700, 40], [420, 40], [250, 40], [256, 150], [262, 330]], 20, '#a8141e', RED, 18);
+    // pump head with its spinning cone
+    const X = 690, Y = 420; const g = c.createRadialGradient(X - 20, Y - 24, 6, X, Y, 74); g.addColorStop(0, '#f2f8fc'); g.addColorStop(1, '#6a7d8c'); c.fillStyle = g; c.beginPath(); c.arc(X, Y, 72, 0, TAU); c.fill(); c.fillStyle = '#4a1c4c'; c.beginPath(); c.arc(X, Y, 56, 0, TAU); c.fill(); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + G.t * 6; c.strokeStyle = '#d8c8e8'; c.lineWidth = 6; c.beginPath(); c.moveTo(X + Math.cos(a) * 12, Y + Math.sin(a) * 12); c.quadraticCurveTo(X + Math.cos(a + .5) * 34, Y + Math.sin(a + .5) * 34, X + Math.cos(a + .6) * 52, Y + Math.sin(a + .6) * 52); c.stroke(); } hose(G, [[742, 400], [762, 380], [770, 350], [790, 330]], 20, '#4a1c4c', '#6a58a8', 3);
+    // the membrane lung: thousands of hollow fibers, blood outside, oxygen inside
+    c.save(); c.translate(870, 300); c.fillStyle = 'rgba(214,232,242,.24)'; c.strokeStyle = '#dcebf4'; c.lineWidth = 5; c.beginPath(); c.roundRect(-92, -110, 190, 220, 16); c.fill(); c.stroke(); const bl = c.createLinearGradient(-80, 60, 80, -60); bl.addColorStop(0, '#4a2450'); bl.addColorStop(.55, '#8a1c34'); bl.addColorStop(1, '#d0202a'); c.fillStyle = bl; c.fillRect(-78, -96, 162, 192); for (let i = 0; i < 17; i++) { const y = -90 + i * 11.4; c.strokeStyle = '#f2f6f8'; c.lineWidth = 5; c.beginPath(); c.moveTo(-78, y); c.lineTo(84, y); c.stroke(); c.strokeStyle = 'rgba(90,120,140,.5)'; c.lineWidth = 1.4; c.stroke(); } c.restore(); G.flow(12, 3, (u, i) => [790 + u * 166, 210 + (i * 5 % 17) * 11.4], .25, (x, y) => G.dot(x, y, 4, '#7fd8ff', 6)); G.text(870, 440, 'Sweep gas: O₂ in, CO₂ out', {fs: 15, w: 700});
+    if (G.lab) { lbl(G, 870, 300, 'Membrane lung (oxygenator)', 860, 500, G.k(1, 2)); lbl(G, 690, 420, 'Pump', 560, 480, G.k(.6, 1.4)); lbl(G, 259, 470, 'Drains dark blood from the vena cava', 170, 555, G.k(.3, 1)); lbl(G, 262, 320, 'Returns red blood to the right atrium', 470, 100, G.k(1.4, 2.4)); }
     G.title(p.title || 'VV-ECMO: blood drained from a big vein runs through a membrane lung that adds O₂ and removes CO₂, then returns: the lungs can rest on very gentle settings');
   };
   A.tx_insulin = (G, p) => {

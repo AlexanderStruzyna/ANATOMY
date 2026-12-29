@@ -106,7 +106,7 @@
 = X-ray views and MRI; perilunate dislocations need urgent reduction.
 
 ## hand-frac | Hand fractures and ligament injuries
-@ musculoskeletal: boxers bennett gamekeeper mallet jersey-finger pip-dislocation turf-toe
+@ musculoskeletal: boxers bennett gamekeeper mallet jersey-finger pip-dislocation
 - Boxer fracture | Fifth metacarpal neck; check rotation and look for a fight bite.
 - Bennett fracture | Intra-articular thumb base fracture, unstable.
 - Skier thumb | UCL tear at the thumb MCP; a Stener lesion needs surgery.

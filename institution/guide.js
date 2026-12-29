@@ -18,6 +18,8 @@ window.GuideCase = (() => {
     const out = []; for (const s of C.steps) for (const c of S().cells) if (c.ref.startsWith(C.sim + '/') && s.t.includes(c.t) && !out.includes(c.ref)) out.push(c.ref);
     return out.slice(0, 2);
   }
+  // is the close-up's treatment this patient's treatment? ("only" and "not" lines in scene-map.txt)
+  function mine(ref, C) { const r = S().treat?.[ref], me = [`${C.sim}:${C.id}`, `${C.sim}/${C.key}`, C.key]; return !r || (r.only ? r.only.some(k => me.includes(k)) : !r.not.some(k => me.includes(k))); }
   // ---------- which device goes in with this treatment ----------
   const DEVICE = [[/chest (tube|drain)|tube thoracostomy|pleural drain/i, (t) => /hemothorax|blood|effusion|empyema|pus|fluid/i.test(t) ? 'c:chestfluid' : 'c:chest'], [/needle (chest )?decompress|decompress.{0,20}needle|finger thoracostomy/i, 'c:needle'], [/tracheostomy(?! care)/i, 'c:trach'],
     [/\bintubat(e|ion)\b|endotracheal tube|rapid sequence/i, 'c:ett'], [/pericardiocentesis|pericardial drain/i, 'c:pericard'], [/transvenous pac|temporary pac.{0,12}wire/i, 'c:ijpace'], [/\b(permanent )?pacemaker\b(?!.{0,20}(check|interrog))|\bICD\b.{0,14}(implant|placement|insert)|dual.chamber pac/i, 'c:pacer'],
@@ -38,8 +40,14 @@ window.GuideCase = (() => {
     const opts = shuffle([[text, yes, 1], ...nearest(pool, text.length, rnd)], rnd); return fair(opts) ? { kind: 'ask', topic, q, options: opts.map(o => [o[0], o[1]]), answer: opts.findIndex(o => o[2]) } : null; };
   /** The parts of a step that start with a bold label: { 'Watch for': '...', 'How': '...' }, the first of each. */
   const labels = html => { const d = new DOMParser().parseFromString(html || '', 'text/html'), o = {}; for (const b of d.querySelectorAll('p > b:first-child')) { const k = b.textContent.trim(); if (k.endsWith(':') && !(k.slice(0, -1) in o)) o[k.slice(0, -1)] = b.parentElement.textContent.slice(b.parentElement.textContent.indexOf(k) + k.length).trim(); } return o; };
+  /** The look-alikes of this patient: without the patient's own illness, which a shared list may name too (tools/institution/own-map.txt). */
+  function fit(C) {
+    const D = C.ddx, L = S().own?.[`${C.sim}:${C.id}`]; if (!D || !L) return D; if (L[0] === '-') return null;
+    const at = n => D.dx.find(([x]) => x.startsWith(n.replace(/^=/, ''))), out = L.map(at), me = L.find(n => n[0] === '='), x = me && at(me);
+    return { ...D, dx: D.dx.filter(d => !out.includes(d)), ...(x ? { t: x[0], k: x[1] } : L[0] === '~' ? { k: '' } : {}), ...(L.includes('no tip') ? { p: '' } : {}) };
+  }
   function lookalikes(C, rnd) {
-    const D = C.ddx; if (!D || !D.dx?.length) return { asks: [], match: null, settle: null };
+    const D = fit(C); if (!D || !D.dx?.length) return { asks: [], match: null, settle: null };
     const all = D.dx.map(([n, c, bad]) => ({ n, c, bad })), asks = [], near = (list, len) => shuffle(list, rnd).sort((a, b) => Math.abs(a[0].length - len) - Math.abs(b[0].length - len)).slice(0, 3);   // wrong answers of about the same length
     const clue = (x, topic) => {
       const others = all.filter(o => o !== x).map(o => [o.c, `This one points to ${low(o.n)}.`]); if (others.length < 3 && D.k) others.push([D.k, `This is what settles this patient's own diagnosis: ${low(D.t)}.`]); if (others.length < 3) return null;
@@ -131,7 +139,7 @@ window.GuideCase = (() => {
 
     const ups = closeups(C); let stage = 'How it happens';
     for (const ref of ups) {
-      const c = S().cells.find(x => x.ref === ref), tail = c.tx && c.tx[2];
+      const c = S().cells.find(x => x.ref === ref), tail = c.tx && mine(ref, C) && c.tx[2];
       c.steps.forEach(([t, d], i) => push({ kind: 'step', tag: `${c.lv === 'Cell' ? 'Inside the cells' : c.lv === 'Tissue' ? 'Inside the tissue' : 'The organ, cut open'}, step ${i + 1} of ${c.steps.length}`, title: t, html: d, src: c.src, show: [['Close-up', { s: ref, step: i }], [C.view, { g: spot(i), m: '3d' }]] }, i === 0 ? stage : null)); stage = null;
       if (tail) push({ kind: 'step', tag: 'What treatment changes here', title: c.tx[0], html: tail, show: [['With treatment', { s: ref, step: c.steps.length - 1, tx: 1 }], ['Without', { s: ref, step: c.steps.length - 1 }]] });
       const n = K().seq[ref]; if (n) push({ ...orderOf(c.steps.map(x => cap(x[0].replace(/\s*\([^)]*\)/, '').replace(/^(day|week|month|next week|in some|phase)[^:]*: /i, ''))), `Put what you just saw in order: ${low(cap(c.t))}`, 'How it happens', n), shows: c.steps.slice(0, n).map((_, i) => ({ s: ref, step: i })), show: [['Close-up', { s: ref, step: tail ? c.steps.length - 1 : 1 }]] });
@@ -142,7 +150,7 @@ window.GuideCase = (() => {
     let st3 = 'Exam and tests';
     for (const [s, i] of by(['find', 'test'])) { const c = push(card(s, i, 'pic'), st3); st3 = null; if (s.labs?.length && !c.table) c.table = { head: ['Test', 'Result'], rows: s.labs.map(l => [l[0], `${l[1]}${l[2] === 'hi' ? ' (high)' : l[2] === 'lo' ? ' (low)' : ''}`]) }; note(c, c.title); const dev = DEVICE.find(([re]) => re.test(s.t)); if (dev && !NOTDEV.test(s.t)) cutSteps(typeof dev[1] === 'string' ? dev[1] : dev[1](s.t + C.name)); }
 
-    const D = C.ddx, L = lookalikes(C, rnd);
+    const D = fit(C), L = lookalikes(C, rnd);
     if (D) {
       if (L.settle) push(L.settle, 'Tell it apart');
       push({ kind: 'step', tag: 'Look-alikes', title: 'What else could it be?', html: `Several problems can look like this one. Read what gives each of them away before you answer the questions.`, table: { head: ['Could be', 'What gives it away'], rows: D.dx.map(([n, c, bad]) => [cap(n) + (bad ? ' (do not miss)' : ''), c]) }, tip: D.k && `<b>What settles it here:</b> ${D.k}`, warn: D.p && `<b>Easy to get wrong:</b> ${D.p}`, show: null }, L.settle ? undefined : 'Tell it apart');
@@ -234,13 +242,10 @@ window.GuideCase = (() => {
     }
     return { at, end };
   }
-  // one or two questions from the simulator's exam bank that are about this same problem
-  const STOP = new Set('with from this that than into after before acute chronic severe disease syndrome patient left right type case failure injury primary secondary simple during without other infection fracture pain blood'.split(' '));
+  // up to three questions from the simulator's exam bank that are about this same problem: tools/institution/bank-map.txt names them
   function bank(C, rnd) {
-    const B = C.win?.EXAMX_Q; if (!Array.isArray(B)) return [];
-    const words = t => new Set((plain(t).toLowerCase().match(/[a-z]{4,}/g) || []).map(w => w.replace(/s$/, '')).filter(w => !STOP.has(w))), mine = words(`${C.name} ${C.dx || ''} ${C.ddx?.t || ''}`);
-    const hits = B.filter(q => Array.isArray(q[2]) && q[2].length === 4 && !q[5]).map(q => { const a = words(q[1]), b = words(q[2][0]); let n = 0; for (const w of mine) n += a.has(w) ? 2 : b.has(w) ? 1 : 0; return [n, q]; }).filter(x => x[0] >= 2).sort((a, b) => b[0] - a[0]).slice(0, 2);
-    return hits.map(([, q]) => { const opts = shuffle(q[2].map((t, i) => [t, i ? (q[4]?.[i - 1] || 'Not this one.') : `Yes. ${q[3]}`, !i]), rnd); return { kind: 'ask', topic: q[0], q: q[1], options: opts.map(o => [o[0], o[1]]), answer: opts.findIndex(o => o[2]) }; });
+    const B = C.win?.EXAMX_Q, own = S().bank?.[`${C.sim}:${C.id}`]; if (!Array.isArray(B) || !own) return [];
+    return own.map(i => B[i]).filter(q => Array.isArray(q?.[2]) && q[2].length === 4 && !q[5]).map(q => { const opts = shuffle(q[2].map((t, i) => [t, i ? (q[4]?.[i - 1] || 'Not this one.') : `Yes. ${q[3]}`, !i]), rnd); return { kind: 'ask', topic: q[0], q: q[1], options: opts.map(o => [o[0], o[1]]), answer: opts.findIndex(o => o[2]) }; });
   }
   return { build, skill, NAMES, plain };
 })();
