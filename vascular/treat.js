@@ -1,10 +1,10 @@
 // Treat tab: pick a case and a level, then manage the patient while the circulation responds.
 // Easy: the next step is suggested and the patient does not get worse. Medium: no suggestions (Hint costs a little),
 // the patient slowly worsens until you act. Extreme: faster decline, surprise complications, and harmful choices cost more.
-import * as C from './core.js?v=752';
-import {TX, TX_CATS} from './tx.js?v=752';
-import {CASES, caseById} from './cases.js?v=752';
-import {DEV} from './devices.js?v=752';
+import * as C from './core.js?v=768';
+import {TX, TX_CATS} from './tx.js?v=768';
+import {CASES, caseById} from './cases.js?v=768';
+import {DEV} from './devices.js?v=768';
 const fitN = (c, k) => window.VTXFIT?.[c.id]?.[k]?.[0] || TX[k].n, fitW = (c, k) => window.VTXFIT?.[c.id]?.[k]?.[1] || TX[k].why || '';   // txfit.js: this patient's own words
 const {S} = C;
 const $ = s => document.querySelector(s);
@@ -94,6 +94,7 @@ export function initTreat(UI) {
     else { const pen = G.lvl === 'easy' ? 0 : 3; G.stab = clamp(G.stab - pen, 0, 100); G.log.push({c:'mid', t:`• ${tx.n}: not what this patient needs now.${pen ? '' : ' (No penalty on Easy.)'}`}); }
     applyVitals(); renderGame();
   }
+  const clear = id => S.dev[id]?.traverse(o => { if (o.name === 'embolus') o.visible = false; });      // the clot is gone, the graft stays
   function visual(k) {
     const tx = TX[k], c = G.c;
     if (tx.dev) C.addDevice(tx.dev, DEV[tx.dev]);
@@ -104,6 +105,9 @@ export function initTreat(UI) {
       C.setLesions(S.les);
     }
     if (k === 'tpa') { for (let i = 0; i < 6; i++) C.LOBEF[i] = Math.max(C.LOBEF[i], 0.85); C.removeDevice('emboli'); S.les = S.les.filter(l => l.t !== 'occl' && l.t !== 'clot'); C.setLesions(S.les); }
+    if (k === 'embolect' || k === 'cdt') { C.removeDevice('emboli'); clear('bypass'); }
+    if (k === 'dpc') C.addDevice('dpc', {items:[{route:[['sfa_R', 0.05, 0.2]], entry:['sfa_R', 0.03, [0, -0.5, 1.6]], r:0.08, tip:1, mat:'devR'}]});
+    if (k === 'reposition' && c.devx?.iabp) C.addDevice('iabp', DEV.iabp);
     if (k === 'pci') { C.CORF[1] = 0.9; C.recompute(); }
     if (k === 'airpos' || k === 'aspirate') C.removeDevice('air');
     if (k === 'band') C.removeDevice('varices');

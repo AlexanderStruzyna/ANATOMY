@@ -1,25 +1,25 @@
 // Page wiring: views, maps, tools, the Cases / Exam / Explore / About tabs, picking, labels, impulses and lesions in 3D.
 import {upright, wholeBody} from '../fitview.js?v=1';
 import {names} from '../names.js?v=1';
-import * as C from './core.js?v=752';
+import * as C from './core.js?v=768';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX, RX_ORDER, KEY_MUSCLES, EXTRA_MUSCLES, CRANIAL, motorRoute, sensRoute} from './data.js?v=752';
-import {evaluate, MOD, GRADE, rxText, sensWord, family, SITE_U} from './lesion.js?v=752';
-import {GROUPS, CASES, byId, TX as NTX} from './cases.js?v=752';
-import {TID} from './tidbits.js?v=752';
-import {IMG, imgsFor} from './images.js?v=752';
-import {popup} from './xsec.js?v=752';
-import {CASEMORE} from './casemore.js?v=752';
-import {vitals, hasVitals, whyTx} from './casefit.js?v=752';
-import {XCATS, XP} from './examdata.js?v=752';
-import * as STG from './stage3d.js?v=752';
-import {ACT} from './stagecases.js?v=752';
+import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX, RX_ORDER, KEY_MUSCLES, EXTRA_MUSCLES, CRANIAL, motorRoute, sensRoute} from './data.js?v=768';
+import {evaluate, MOD, GRADE, rxText, sensWord, family, siteU} from './lesion.js?v=768';
+import {GROUPS, CASES, byId, TX as NTX} from './cases.js?v=768';
+import {TID} from './tidbits.js?v=768';
+import {IMG, imgsFor} from './images.js?v=768';
+import {popup} from './xsec.js?v=768';
+import {CASEMORE} from './casemore.js?v=768';
+import {vitals, hasVitals, whyTx} from './casefit.js?v=768';
+import {XCATS, XP} from './examdata.js?v=768';
+import * as STG from './stage3d.js?v=768';
+import {ACT} from './stagecases.js?v=768';
 const {THREE, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null) e.append(k); return e; };
 const Q = new URLSearchParams(location.search);
 export const APP = {case:null, st:evaluate([]), map:'none', tool:'pin', labels:true, mod:'pt', xcat:'ks', xdots:true, xsel:null};
-let XPOS = null; fetch('points.json?v=752').then(r => r.json()).then(j => { XPOS = j; showDots(); }).catch(() => {});
+let XPOS = null; fetch('points.json?v=768').then(r => r.json()).then(j => { XPOS = j; showDots(); }).catch(() => {});
 window.__APP = APP;
 C.init($('#stage'));
 
@@ -66,7 +66,7 @@ export function setMap(k) {
   if (['derm', 'cut', 'def'].includes(k)) { if (!S.layer.skin) { C.setLayer('skin', true); seeOn(!APP.case?.zoster && APP.tab !== 'exam'); APP.skinAuto = 1; syncLayerBoxes(); } }
   else if (APP.skinAuto && APP.tab !== 'exam') { C.setLayer('skin', false); APP.skinAuto = 0; syncLayerBoxes(); }
   if (k === 'myo' || k === 'weak') { if (!S.layer.muscle) { C.setLayer('muscle', true); APP.musAuto = 1; } } else if (APP.musAuto) { C.setLayer('muscle', false); APP.musAuto = 0; syncLayerBoxes(); }
-  hud(); legend(); import('./keys.js?v=752').then(m => m.refreshKey(APP)).catch(() => {});
+  hud(); legend(); import('./keys.js?v=768').then(m => m.refreshKey(APP)).catch(() => {});
 }
 function paintAll() {
   const k = APP.map, D = DERMS(), CT = CUTS(), st = APP.st, sel = APP.selDerm;
@@ -105,10 +105,10 @@ function seeOn(v) { C.setSee(v); bSee.setAttribute('aria-pressed', !!v); }
 tbtn('Ghost bones', 'Make the skeleton translucent to see the cord and roots', b => { C.setGhost(!S.ghost); b.setAttribute('aria-pressed', !!S.ghost); }, false);
 const bCut = tbtn('Open the spine', 'Cut away the back of the spine to show the cord, cauda equina and roots', b => setSpineCut(!APP.cut), false);
 tbtn('Labels', 'Show names on highlighted nerves', b => { APP.labels = !APP.labels; b.setAttribute('aria-pressed', APP.labels); }, true);
-tbtn('🎨 Key', 'Color key: nerves, lesions, maps, MRC power grades, reflex grades', () => import('./keys.js?v=752').then(m => m.openKey(APP)));
+tbtn('🎨 Key', 'Color key: nerves, lesions, maps, MRC power grades, reflex grades', () => import('./keys.js?v=768').then(m => m.openKey(APP)));
 tbtn('⚡ Impulse', 'Send a motor impulse from the cord down every nerve', () => demoImpulse());
-tbtn('Cord section', 'Open the spinal cord cross-section', () => import('./xsec.js?v=752').then(m => m.openX(APP)));
-tbtn('Plexus map', 'Open the brachial and lumbosacral plexus diagram', () => import('./xsec.js?v=752').then(m => m.openP(APP)));
+tbtn('Cord section', 'Open the spinal cord cross-section', () => import('./xsec.js?v=768').then(m => m.openX(APP)));
+tbtn('Plexus map', 'Open the brachial and lumbosacral plexus diagram', () => import('./xsec.js?v=768').then(m => m.openP(APP)));
 tbtn('↺ Reset', 'Clear the case, maps and highlights and return to the whole body', () => reset());
 function setSpineCut(on) {
   APP.cut = on; bCut.setAttribute('aria-pressed', on);
@@ -144,7 +144,7 @@ $('#cutd').min = -12; $('#cutd').max = 14; $('#cutd').value = 3; $('#cutname').t
 }
 
 // ---------------- tabs ----------------
-$$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); const was = APP.tab; APP.tab = t.dataset.p; if (APP.tab === 'exam') { const near = STG.active(); stageOff(); if (near) view('body'); } else if (was === 'exam' && APP.case) stageOn(APP.case); showDots(); if (t.dataset.p === 'exam') { if (!S.layer.skin) { C.setLayer('skin', true); APP.skinAuto = 1; syncLayerBoxes(); } seeOn(false); } if (t.dataset.p === 'quiz') import('./quiz.js?v=752').then(m => m.renderQuiz(APP)); if (t.dataset.p === 'chal') import('./treat.js?v=752').then(m => m.renderTreat(APP)); hud(); });
+$$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); const was = APP.tab; APP.tab = t.dataset.p; if (APP.tab === 'exam') { const near = STG.active(); stageOff(); if (near) view('body'); } else if (was === 'exam' && APP.case) stageOn(APP.case); showDots(); if (t.dataset.p === 'exam') { if (!S.layer.skin) { C.setLayer('skin', true); APP.skinAuto = 1; syncLayerBoxes(); } seeOn(false); } if (t.dataset.p === 'quiz') import('./quiz.js?v=768').then(m => m.renderQuiz(APP)); if (t.dataset.p === 'chal') import('./treat.js?v=768').then(m => m.renderTreat(APP)); hud(); });
 export function openTab(p) { $(`.tab[data-p="${p}"]`)?.click(); }
 
 // ---------------- cases tab ----------------
@@ -182,10 +182,10 @@ export function loadCase(id, opts = {}) {
   STG.stop(true); show3D(c); renderCaseBox(); renderExam();
   setMap('none'); if (APP.cut && !opts.keepCut) setSpineCut(false);
   if (APP.tab !== 'exam') stageOn(c, {noView:opts.noView}); else if (c.view && !opts.noView) caseView(c);
-  import('./xsec.js?v=752').then(m => m.refresh(APP));
-  if (APP.tab === 'chal') import('./treat.js?v=752').then(m => m.renderTreat(APP));
+  import('./xsec.js?v=768').then(m => m.refresh(APP));
+  if (APP.tab === 'chal') import('./treat.js?v=768').then(m => m.renderTreat(APP));
   if (opts.jump) jumpToCase();
-  import('./keys.js?v=752').then(m => m.refreshKey(APP)).catch(() => {});
+  import('./keys.js?v=768').then(m => m.refreshKey(APP)).catch(() => {});
 }
 // picking a case from the list jumps straight to its details (the box below the list), on phones and computers
 function jumpToCase() {
@@ -196,15 +196,15 @@ function renderCaseBox() {
   const c = APP.case, st = APP.st, b = $('#casebox'); b.innerHTML = ''; if (!c) return;
   b.append(el('div', {class:'bar cnav'}, el('button', {class:'btn sm', on:{click:() => { $('#caselist').scrollIntoView({block:'start', behavior:'smooth'}); }}}, '↑ All cases'),
     innerWidth <= 960 ? el('button', {class:'btn sm', on:{click:() => $('#stage').scrollIntoView({block:'start', behavior:'smooth'})}}, '👁 See the body') : null,
-    el('button', {class:'btn sm', on:{click:() => import('./keys.js?v=752').then(m => m.openKey(APP, 'mrc'))}}, '🎨 Color and MRC key')));
+    el('button', {class:'btn sm', on:{click:() => import('./keys.js?v=768').then(m => m.openKey(APP, 'mrc'))}}, '🎨 Color and MRC key')));
   b.append(el('h2', {}, c.t), el('p', {}, c.story));
-  if (c.tx) b.append(el('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', on:{click:() => { openTab('chal'); import('./treat.js?v=752').then(m => m.treatNow(APP)); }}}, '🎯 Jump to treat'));
+  if (c.tx) b.append(el('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', on:{click:() => { openTab('chal'); import('./treat.js?v=768').then(m => m.treatNow(APP)); }}}, '🎯 Jump to treat'));
   const row = el('div', {class:'bar'},
     el('button', {class:'btn go', on:{click:() => { stageOn(c); if (innerWidth <= 960) $('#stage').scrollIntoView({block:'start', behavior:'smooth'}); }}}, 'Show the lesion'),
     el('button', {class:'btn', on:{click:() => openTab('exam')}}, '🔨 Examine'),
     el('button', {class:'btn', on:{click:() => openTab('chal')}}, '🎯 Treat'),
-    c.les.some(l => l.type === 'cord' || l.type === 'roots') ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=752').then(m => m.openX(APP))}}, 'Cord section') : null,
-    c.les.some(l => l.type === 'plexus' || (l.type === 'root' && /^C|^T1/.test(l.level))) ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=752').then(m => m.openP(APP))}}, 'Plexus map') : null);
+    c.les.some(l => l.type === 'cord' || l.type === 'roots') ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=768').then(m => m.openX(APP))}}, 'Cord section') : null,
+    c.les.some(l => l.type === 'plexus' || (l.type === 'root' && /^C|^T1/.test(l.level))) ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=768').then(m => m.openP(APP))}}, 'Plexus map') : null);
   b.append(row);
   if (imgsFor('case:' + c.id).length) { const pi = el('div', {class:'pimg'}); b.append(el('h3', {}, '🩻 Real imaging'), pi); showImgs(pi, 'case:' + c.id); }
   b.append(el('h3', {}, 'What to know'), el('ul', {}, ...c.key.map(k => el('li', {}, k))));
@@ -230,7 +230,7 @@ function findings() {
 }
 function mrcMini() {
   return el('div', {class:'legend mrcmini'}, el('b', {}, 'MRC: '), ...[0, 1, 2, 3, 4, 5].map(g => el('span', {title:GRADE[g]}, el('span', {class:'grade g' + g}, String(g)), ' ' + ['none', 'flicker', 'no gravity', 'vs gravity', 'some resistance', 'normal'][g])),
-    el('button', {class:'btn sm', style:'min-height:26px', on:{click:() => import('./keys.js?v=752').then(m => m.openKey(APP, 'mrc'))}}, 'Full key'));
+    el('button', {class:'btn sm', style:'min-height:26px', on:{click:() => import('./keys.js?v=768').then(m => m.openKey(APP, 'mrc'))}}, 'Full key'));
 }
 const rxShort = g => ['0', '1+', '2+', '3+', '4+'][g];
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -271,23 +271,29 @@ function isncsci() {
 // ---------------- 3D lesion display ----------------
 // branches that leave a damaged nerve below the lesion share its fate (branches above it are spared)
 function branchU(pob, p0) { let best = 0, bd = 1e9; for (let i = 0; i <= 40; i++) { const d = pob.curve.getPointAt(i / 40).distanceToSquared(p0); if (d < bd) { bd = d; best = i / 40; } } return best; }
-function distalOf(k, side, u, col) {
+function distalOf(k, side, u, col, spare = []) {
   const pob = S.nerves[k + '_' + side]; if (!pob) return;
   for (const ob of S.nerveList) if (ob.d.par === k && ob.d.side === side && !ob.state && ob.d.k !== pob.d.k) {
-    if (u > 0 && branchU(pob, new THREE.Vector3(...ob.d.pts[0])) < u - 0.06) continue;
-    C.setNerveState(ob.d.k, [{from:0, to:1, col}]); distalOf(ob.d.k.replace(/_[RL]$/, ''), side, 0, col);
+    if (u > 0 && branchU(pob, new THREE.Vector3(...ob.d.pts[0])) < u - 0.06 || spare.some(m => ob.d.n.endsWith(m.replace(/^\w+ head of /, '')))) continue;
+    C.setNerveState(ob.d.k, [{from:0, to:1, col}]); distalOf(ob.d.k.replace(/_[RL]$/, ''), side, 0, col, spare);
   }
+}
+// does nerve f leave the sick nerve below its injured place?
+function belowSite(f, nv) {
+  const u = siteU(nv); let ob = S.nerves[f + '_' + nv.side];
+  for (let i = 0; i < 7 && ob; i++) { const p = ob.d.par && (S.nerves[ob.d.par + '_' + nv.side] || S.nerves[ob.d.par]); if (!p) return true; if (p.d.k === nv.k + '_' + nv.side) return branchU(p, new THREE.Vector3(...ob.d.pts[0])) >= u - 0.06; ob = p; }
+  return true;
 }
 function show3D(c) {
   C.clearNerveStates(); C.clearMarks(); C.paintCord(null); C.highlight([]);
   const st = APP.st, hl = new Set(c?.hl || []); (c?.hlx || []).forEach(k => hl.add(k));
   for (const nv of st.nerveVis) {
-    const k = nv.k + '_' + nv.side, u = SITE_U[nv.k]?.[nv.site] ?? 0.5, ob = S.nerves[k]; if (!ob) continue;
+    const k = nv.k + '_' + nv.side, u = siteU(nv), ob = S.nerves[k]; if (!ob) continue;
     const distal = nv.kind === 'cut' ? C.STATE_COL.dist : nv.kind === 'demy' ? C.STATE_COL.demy : C.STATE_COL.comp;
     C.setNerveState(k, [{from:u - 0.03, to:u + 0.03, col:C.STATE_COL.les}, {from:u + 0.03, to:1, col:distal}]);
-    for (const f of family(nv.k)) if (f !== nv.k) { const kk = f + '_' + nv.side; if (!S.nerves[kk]) continue; if (nv.k === 'n_rad' && f === 'n_pin' && nv.site === 'pin') continue; C.setNerveState(kk, [{from:0, to:1, col:distal}]); }
+    for (const f of family(nv.k)) if (f !== nv.k) { const kk = f + '_' + nv.side; if (!S.nerves[kk] || !belowSite(f, nv)) continue; C.setNerveState(kk, [{from:0, to:1, col:distal}]); }
     C.mark(ob.curve.getPointAt(Math.min(1, Math.max(0, u))), 0xff3b30, 1.0);
-    for (const f of family(nv.k)) if (S.nerves[f + '_' + nv.side] && !(nv.k === 'n_rad' && f === 'n_pin' && nv.site === 'pin')) distalOf(f, nv.side, f === nv.k ? u : 0, distal);
+    for (const f of family(nv.k)) if (S.nerves[f + '_' + nv.side] && (f === nv.k || belowSite(f, nv))) distalOf(f, nv.side, f === nv.k ? u : 0, distal, nv.spare);
   }
   for (const rv of st.rootVis) for (const sd of ['d', 'v']) { const k = `root_${rv.level}_${sd}_${rv.side}`; if (S.nerves[k]) C.setNerveState(k, [{from:0.55, to:1, col:C.STATE_COL.comp}]); const sn = S.nerves[`sn_${rv.level}_${rv.side}`]; if (sn) C.setNerveState(sn.d.k, [{from:0, to:1, col:C.STATE_COL.comp}]); }
   if (c?.disc) { const [lv, side] = c.disc; const f = S.N.foramina[nextRoot(lv) + side]; if (f) C.mark(new THREE.Vector3(f[0] * 0.55, f[1] + (lv[0] === 'C' ? 0 : 0.2), f[2] + 0.4), 0xff7a1a, 0.75); }
@@ -324,7 +330,7 @@ const stageHooks = {
     const on = !!m || !!rash; if (on !== S.layer.skin) { C.setLayer('skin', on); APP.skinAuto = on ? 1 : 0; syncLayerBoxes(); }
     C.skinGlass(on ? 1 : 0); if (on) C.setSee(true); if (m) paintAll(); else if (rash) paintRash(rash); else paintAll(); hud(); legend();
   },
-  key:() => import('./keys.js?v=752').then(m => m.openKey(APP, '3d')),
+  key:() => import('./keys.js?v=768').then(m => m.openKey(APP, '3d')),
   top:() => { const h = $('#hud'), c = $('#chip'); return Math.max(h.offsetHeight ? h.offsetTop + h.offsetHeight : 0, c.offsetTop + c.offsetHeight); }
 };
 function paintRash([root, side, old]) {
@@ -381,7 +387,7 @@ C.on('pick', h => {
   } else if (h.cord) {
     const y = h.point.y; const seg = Object.entries(S.N.seg).reduce((b, [k, v]) => Math.abs(v.y - y) < Math.abs(b[1] - y) ? [k, v.y] : b, ['', 999])[0];
     title = 'Spinal cord: ' + seg + ' segment'; html = `<p>At this height the cord segment is <b>${seg}</b>, which lies about ${segVsVert(seg)}. The cord ends at the conus (about L1-L2); below that only roots (cauda equina).</p>`;
-    btns.push(['Cross-section here', () => import('./xsec.js?v=752').then(m => { APP.xlevel = seg; m.openX(APP); })]);
+    btns.push(['Cross-section here', () => import('./xsec.js?v=768').then(m => { APP.xlevel = seg; m.openX(APP); })]);
     tid = TID._cord; imgKey = 'cord';
     fly = () => new THREE.Box3().setFromCenterAndSize(h.point, new THREE.Vector3(8, 14, 8));
   } else if (h.part) {
@@ -405,7 +411,7 @@ C.on('pick', h => {
   if (fly && !h.noFly && APP.tab !== 'exam') { const b = fly(); if (b) flyToBox(b); }
 });
 function tidFor(b, d) {
-  for (const k of [b, b.replace(/_[A-Z]\d+$/, ''), b.replace(/_\d+$/, ''), b.replace(/\d+$/, ''), b.replace(/_[a-z]+$/, '')]) if (TID[k]) return TID[k];
+  for (const k of [b, b.replace(/_[A-Z]\d+$/, ''), b.replace(/_\d+[a-z]?$/, ''), b.replace(/\d+$/, ''), b.replace(/_[a-z]+$/, '')]) if (TID[k]) return TID[k];
   if (d.mb) return TID._mb; if (d.ganglion) return TID._gang; if (d.cn) return TID['cn' + d.cn];
   return TID['_' + d.g] || null;
 }
@@ -448,10 +454,28 @@ function segVsVert(seg) { const t = {C: 'the same vertebral level (one higher in
 // ---------------- impulses ----------------
 function cordFrac(seg) { const y = S.N.seg[seg]?.y ?? 120, top = S.N.cord[0].p[1], bot = S.N.conusY; return Math.min(1, Math.max(0, (top - y) / (top - bot))); }
 function blockFor(route, side) {   // first lesion along a route
-  for (const nv of APP.st.nerveVis) if (nv.side === side) { const k = nv.k + '_' + side; if (route.some(r => r.k === k)) return {k, u:SITE_U[nv.k]?.[nv.site] ?? 0.5}; for (const f of family(nv.k)) if (f !== nv.k && route.some(r => r.k === f + '_' + side)) return {k:route.find(r => r.k === f + '_' + side).k, u:0.02}; }
+  for (const nv of APP.st.nerveVis) if (nv.side === side) { const k = nv.k + '_' + side; if (route.some(r => r.k === k)) return {k, u:siteU(nv)}; for (const f of family(nv.k)) if (f !== nv.k && belowSite(f, nv) && route.some(r => r.k === f + '_' + side)) return {k:route.find(r => r.k === f + '_' + side).k, u:0.02}; }
   for (const rv of APP.st.rootVis) if (rv.side === side) { const r = route.find(r => r.k.startsWith(`root_${rv.level}_`)); if (r) return {k:r.k, u:0.75}; }
   return null;
 }
+// the real way of a signal: from a branch back to the main nerve it comes from (written from the main nerve outward)
+function branchWay(ob, main, upto = 1) {
+  const way = [{k:ob.d.k, from:0, upto}]; let d = ob.d;
+  for (let n = 0; n < 7 && d.k !== main; n++) { const p = d.par && (S.nerves[d.par + '_' + d.side] || S.nerves[d.par]); if (!p) return null; way.unshift({k:p.d.k, from:0, upto:Math.max(0.03, branchU(p, new THREE.Vector3(...d.pts[0])))}); d = p.d; }
+  return d.k === main ? way : null;
+}
+// a touch on the skin starts in the skin branch nearest to it, a muscle gets its order through its own branch
+function skinWay(main, side, point) {
+  let best = null, bd = 1e9; const q = new THREE.Vector3();
+  for (const ob of S.nerveList) { if (ob.d.side !== side || /^(mb_|gn_|n_pin|n_ain|n_udb|n_rmb|n_lpld|n_obt_(hip|p)|n_fem_hip)/.test(ob.d.k) || !branchWay(ob, main)) continue; for (let j = 1; j <= 16; j++) { const d = ob.curve.getPointAt(j / 16, q).distanceToSquared(point); if (d < bd) { bd = d; best = [ob, j / 16]; } } }
+  return best && branchWay(best[0], main, best[1]);
+}
+function muscleWay(main, side, part) {
+  let best = null, bd = 6; const a = part.geo.attributes.position, box = part.geo.boundingBox || (part.geo.computeBoundingBox(), part.geo.boundingBox), v = new THREE.Vector3();
+  for (const ob of S.nerveList) { if (ob.d.side !== side || !/^(mb_|n_phr_|cn)/.test(ob.d.k)) continue; const e = ob.curve.getPointAt(1); if (box.distanceToPoint(e) > 2.4) continue; const w = branchWay(ob, main); if (!w) continue; let d = 1e9; for (let i = 0; i < a.count; i++) d = Math.min(d, v.fromBufferAttribute(a, i).distanceToSquared(e)); if (d < bd) { bd = d; best = w; } }
+  return best;
+}
+const back = way => way.map(w => ({...w, rev:true})).reverse();
 function pulseNerve(d) { C.impulse([{k:d.k}], 'm', 60); }
 function demoImpulse() {
   const roots = ['C5', 'C7', 'C8', 'L3', 'L5', 'S1']; let n = 0;
@@ -470,9 +494,9 @@ export function testMuscle(m, side, quiet) {
   const p = S.parts.find(p => p.c === 'muscle' && p.base === m && (p.side === side || p.side === 'M'));
   if (p) { S.showParts = new Set([...(S.showParts || []), p]); C.applyLayers(); flash(p, g); }
   const r0 = d.r[0]; let route = motorRoute(d.n, side);
-  const seg = ROOTS.includes(r0) ? r0 : null;
+  const seg = ROOTS.includes(r0) ? r0 : null, own = p && muscleWay(d.n + '_' + side, side, p); if (own && route) route = [...route.slice(0, -1), ...own];
   if (!route && seg) route = [{k:`root_${seg}_v_${side}`}, {k:`sn_${seg}_${side}`}];
-  if (!route && d.n.startsWith('cn')) route = [{k:d.n + '_' + side}];
+  if (!route && d.n.startsWith('cn')) route = own || [{k:d.n + '_' + side}];
   if (route) { if (seg) route = [{k:'cordline', from:0, upto:cordFrac(seg)}, ...route]; C.impulse(route, 'm', 80, {block:blockFor(route, side) || (seg ? cordBlock(seg, side) : null)}); }
   return g;
 }
@@ -484,12 +508,14 @@ function flash(p, g) {
 export function runReflex(rk, side) {
   const R = REFLEX[rk], g = rk === 'plantar' ? null : (APP.st.reflex[rk]?.[side] ?? 2); const nerve = R.nerve, root = R.roots[0];
   const sroute = (nerve.startsWith('n_') ? sensRoute(nerve, side, ROOTS.includes(root) ? root : null) : null) || (ROOTS.includes(root) ? [{k:`ic_${root}_${side}`, rev:true}, {k:`root_${root}_d_${side}`, rev:true}] : [{k:nerve + '_' + side, rev:true}]);
+  const p = R.part && S.parts.find(p => p.c === 'muscle' && p.base === R.part && (p.side === side || p.side === 'M')), own = p && muscleWay(nerve + '_' + side, side, p); if (own && sroute[0]?.k === own[0].k) sroute.splice(0, 1, ...back(own));
   const b = blockFor(sroute.map(x => ({k:x.k})), side);
-  C.impulse(sroute, 's', 90, {block:b ? {k:b.k, u:1 - b.u} : null, onEnd:() => {
+  C.impulse(sroute, 's', 90, {block:b, onEnd:() => {
     let mroute = motorRoute(nerve, side) || [{k:`root_${root}_v_${side}`}];
     if (ROOTS.includes(root) && !mroute[0].k.startsWith('root_')) mroute = [{k:`root_${root}_v_${side}`}, ...mroute];
+    if (own && mroute.at(-1).k === own[0].k) mroute.splice(-1, 1, ...own);
     C.impulse(mroute, 'm', 90, {block:blockFor(mroute, side)});
-    const p = R.part && S.parts.find(p => p.c === 'muscle' && p.base === R.part && (p.side === side || p.side === 'M')); if (p) setTimeout(() => { S.showParts = new Set([...(S.showParts || []), p]); C.applyLayers(); flash(p, g === 0 ? 0 : 5); }, 900);
+    if (p) setTimeout(() => { S.showParts = new Set([...(S.showParts || []), p]); C.applyLayers(); flash(p, g === 0 ? 0 : 5); }, 900);
   }});
   return g;
 }
@@ -593,6 +619,7 @@ function sensRun(dn, cn, side, dist, point) {
   let route = nk && sensRoute(nk, side, ROOTS.includes(root) ? root : null);
   if (!route && ROOTS.includes(root)) route = [{k:`ic_${root}_${side}`, rev:true}, {k:`root_${root}_d_${side}`, rev:true}].filter(r => S.nerves[r.k]);
   if (!route && nk) route = [{k:nk + '_' + side, rev:true}];
+  const way = route?.[0]?.k === nk + '_' + side && skinWay(nk + '_' + side, side, point); if (way) route = [...back(way), ...route.slice(1)];
   if (route?.length) { if (ROOTS.includes(root)) route.push({k:'cordline', from:0, upto:cordFrac(root), rev:true}); C.impulse(route, 's', 110, {size:0.22, block:s === 0 ? sensBlock(route, side) : null}); }
   return s;
 }
@@ -655,7 +682,7 @@ function xpTest(k, side) {
   showDots();
   if (innerWidth < 760) $('#stage').scrollIntoView({block:'start', behavior:'smooth'});   // phone: show the body; the result is in the box below it
 }
-function sensBlock(route, side) { const b = blockFor(route.map(r => ({k:r.k})), side); if (b) return {k:b.k, u:1 - b.u}; const cv = APP.st.cordVis; if (cv) return {k:'cordline', u:1 - cordFrac(cv.level)}; return null; }
+function sensBlock(route, side) { const b = blockFor(route.map(r => ({k:r.k})), side); if (b) return b; const cv = APP.st.cordVis; if (cv) return {k:'cordline', u:cordFrac(cv.level)}; return null; }
 function sweepLevel() {
   // run a pin from the feet up the front of the body until sensation becomes normal
   setMap('def'); APP.mod = 'pt'; paintAll(); legend(); view('body');
@@ -718,7 +745,7 @@ C.onFrame(() => {
     for (const k of S.hl) { const ob = S.nerves[k]; if (!ob || !ob.mesh.visible || seen.has(ob.d.n)) continue; seen.add(ob.d.n); items.push([ob.curve.getPointAt(0.55), ob.d.n.replace(/ \(.*\)$/, ''), 'k']); }
     // nothing picked, no case: the main nerves of the view, each named once
     if (!items.length && !APP.case && !APP.st.nerveVis.length && !APP.st.cordVis) for (const k of NAMED[APP.view] || NAMED.body) { const ob = S.nerves[k]; if (ob && ob.mesh.visible) items.push([ob.curve.getPointAt(NAT[k.replace(/_[RL]$/, '')] ?? 0.5), ob.d.n.replace(/ \(.*\)$/, ''), '']); }
-    for (const nv of APP.st.nerveVis) { const ob = S.nerves[nv.k + '_' + nv.side]; if (ob) items.push([ob.curve.getPointAt(Math.min(1, SITE_U[nv.k]?.[nv.site] ?? 0.5)), 'Lesion: ' + (NERVES[nv.k]?.sites?.find(s => s[0] === nv.site)?.[1] || NERVES[nv.k]?.n || ''), 'les']); }
+    for (const nv of APP.st.nerveVis) { const ob = S.nerves[nv.k + '_' + nv.side]; if (ob) items.push([ob.curve.getPointAt(Math.min(1, siteU(nv))), 'Lesion: ' + (NERVES[nv.k]?.sites?.find(s => s[0] === nv.site)?.[1] || NERVES[nv.k]?.n || ''), 'les']); }
     if (APP.st.cordVis) { const y = S.N.seg[APP.st.cordVis.level]?.y; if (y) items.push([new THREE.Vector3(0, y, canalZ(y)), `${APP.st.cordVis.level} cord lesion`, 'les']); }
   }
   NM.begin(); const now = new Set();
@@ -750,7 +777,7 @@ export function reset() {
   APP.case = null; APP.st = evaluate([]); APP.selDerm = null; C.clearPulses(); C.clearMarks(); C.clearNerveStates(); C.paintCord(null); C.highlight([]);
   S.showParts = new Set(); setMap('none'); C.setLayer('skin', false); APP.skinAuto = 0; syncLayerBoxes(); if (APP.cut) setSpineCut(false); C.setSee(false); C.setGhost(false); $$('#tools .btn[aria-pressed]').forEach(b => { if (b.textContent === 'Labels') return; if (b.id !== 'bPanel') b.setAttribute('aria-pressed', 'false'); });
   $$('#caselist .cbtn').forEach(b => b.setAttribute('aria-pressed', 'false')); $('#casebox').innerHTML = ''; renderExam(); hud(); view('body'); $('#pick').classList.remove('on');
-  import('./xsec.js?v=752').then(m => m.refresh(APP));
+  import('./xsec.js?v=768').then(m => m.refresh(APP));
 }
 renderCases(); renderAbout();
 C.load(p => $('#lbar').style.width = (p * 100) + '%').then(() => {

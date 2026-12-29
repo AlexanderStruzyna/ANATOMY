@@ -1,14 +1,14 @@
 // The case on the real body. For every case it builds the actual problem (disc, clot, tumor, swollen nerve, dying tract ...) at the
 // real place, lights up the nerves and muscles that suffer, adds a magnified view (stagemag.js) and acts out each step of the player.
 // stagecases.js says which builders (OB) a case uses. L = how far the disease has gone, T = how far treatment has gone, D = L * (1 - T).
-import * as C from './core.js?v=752';
-import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=752';
-import {MAG} from './stagemag.js?v=752';
-import {STAGE, ACT} from './stagecases.js?v=752';
-import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=752';
-import {OV} from './stageact.js?v=752';
-import {MUSC, CRANIAL} from './data.js?v=752';
-import {keyItems, nerveWord} from './stagekey.js?v=752';
+import * as C from './core.js?v=768';
+import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=768';
+import {MAG} from './stagemag.js?v=768';
+import {STAGE, ACT} from './stagecases.js?v=768';
+import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=768';
+import {OV} from './stageact.js?v=768';
+import {MUSC, CRANIAL} from './data.js?v=768';
+import {keyItems, nerveWord} from './stagekey.js?v=768';
 const {THREE, S} = C;
 let APP = null, H = {}, ST = null, VES = null, hold = false;
 const $ = s => document.querySelector(s);
@@ -24,7 +24,7 @@ function looks() {
   M.hero = new THREE.MeshPhysicalMaterial({vertexColors:true, roughness:0.4, clearcoat:0.5});
   M.hero.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, HU);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uInf; varying float vAl, vWy;').replace('#include <begin_vertex>', 'vec3 transformed = position + normal * uInf; vAl = uv.x; vWy = position.y;');
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uInf; varying float vAl, vWy;').replace('#include <begin_vertex>', 'vec3 transformed = position + normal * uInf * (uv.y > 1.5 ? 0.22 : 1.0); vAl = uv.x; vWy = position.y;');
     // vertex color = the fully diseased nerve. Sick colors have little green, healthy ones a lot, so K can blend from healthy to sick
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uK, uMode, uTime, uSig, uFire; varying float vAl, vWy; float vSick;')
       .replace('#include <color_fragment>', `float sk = 1.0 - smoothstep(0.6, 0.7, vColor.g); float kk = uK;
@@ -62,7 +62,7 @@ const SPN = /^(disc|sten|hw|epi|leak|discitis|burst|cord|ant|stab|syrinx|vmet|fi
 // ---------------- open a case ----------------
 export function start(app, c, hooks, opts = {}) {
   APP = app; H = hooks; stop(true); looks();
-  if (!VES) { if (!VES0) VES0 = fetch('stagevess.json?v=282').then(r => r.json()).then(j => { VES = j; setVessels(j); }).catch(() => { VES = {}; setVessels({}); }); VES0.then(() => { if (APP.case === c && !ST) start(app, c, hooks, opts); }); return; }
+  if (!VES) { if (!VES0) VES0 = fetch('stagevess.json?v=768').then(r => r.json()).then(j => { VES = j; setVessels(j); }).catch(() => { VES = {}; setVessels({}); }); VES0.then(() => { if (APP.case === c && !ST) start(app, c, hooks, opts); }); return; }
   const def = c.cbstage ? {...STAGE[c.id], ...c.cbstage} : STAGE[c.id];   // cbstage: a built case (buildkit.js) rewords the line if (!def) return;
   const {root} = C.get(), g = new THREE.Group(); root.add(g);
   const reg = def.o.some(o => SPN.test(o[0])) && !isHead(c) && c.id !== 'x4_lepto' || c.id === 'x4_lepto' ? 'spine' : def.o.some(o => o[0] === 'tract') && !isHead(c) && !def.o.some(o => o[0] === 'horn') || c.les.some(l => l.type === 'brain') && !/^(uncal|dejer|mg_mg|weber)$/.test(c.id) && !def.o.some(o => o[0] === 'bs') ? 'brain' : isHead(c) && !/^(mg|x5_mg|tick|botulism|op)$/.test(c.id) || def.o.some(o => o[0] === 'cnv' || o[0] === 'bs') ? 'head' : 'limb';
@@ -76,7 +76,7 @@ export function start(app, c, hooks, opts = {}) {
   opts.ready && opts.ready(); if (!opts.noView) go(opts.wide ? 'wide' : 'focus', opts.ms ?? 900); else inset();
 }
 let VES0 = null;
-export function preload() { if (!VES0) VES0 = fetch('stagevess.json?v=282').then(r => r.json()).then(j => { VES = j; setVessels(j); }).catch(() => { VES = {}; setVessels({}); }); }
+export function preload() { if (!VES0) VES0 = fetch('stagevess.json?v=768').then(r => r.json()).then(j => { VES = j; setVessels(j); }).catch(() => { VES = {}; setVessels({}); }); }
 function guess() {
   const w = ST.weak.filter(x => x.g < 4).slice(0, 80), b = new THREE.Box3(); for (const x of w) b.union(x.p.geo.boundingBox);
   if (b.isEmpty()) b.set(V(-20, 60, 0), V(20, 160, 10)); return {p:b.getCenter(V(0, 0, 0)), R:Math.min(80, b.getSize(V(0, 0, 0)).length() / 2.2), body:1};

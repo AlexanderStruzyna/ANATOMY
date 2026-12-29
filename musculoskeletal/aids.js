@@ -2,9 +2,9 @@
 // What is shown follows the treatment's own label in this case ("Rigid neck collar", "Heat and gentle turning"). Everything lies on the patient's measured outline (casts.js).
 //   aid(kind, scn, side, label, T)   builds it and returns true, or false when this place has nothing of its own
 //   aidLook(kind, scn, label)        the preset it is seen best with: skinFull (whole skin), frame (skin with an opening), all (muscles), cut (muscles, body cut through)
-import {THREE, S, find1, find, landmark} from './core.js?v=752';
-import {band} from './pose.js?v=752';
-import {limb, sleeve, stiffen, shell, paths, along, onLimb, turnOf, lerpRow, tex, cloth, frogLegs, STUFF} from './casts.js?v=752';
+import {THREE, S, find1, find, landmark} from './core.js?v=768';
+import {band} from './pose.js?v=768';
+import {limb, sleeve, stiffen, shell, paths, along, onLimb, turnOf, lerpRow, tex, cloth, frogLegs, STUFF} from './casts.js?v=768';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const skin = () => S.parts.find(p => p.c === 'skin'), rest = p => p.geo.userData.base || p.geo.attributes.position.array, ARM = /^(shoulder|arm|elbow|forearm|wrist|hand)$/;

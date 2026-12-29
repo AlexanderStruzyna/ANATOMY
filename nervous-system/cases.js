@@ -1,11 +1,11 @@
-import {MORE, TX2} from './cases2.js?v=752';
-import {MORE3, TX3} from './cases3.js?v=752';
-import {MORE4, TX4, GROUPS4} from './cases4.js?v=752';
-import {MORE5, TX5} from './cases5.js?v=752';
-import {MORE6, TX6, GROUPS6} from './cases6.js?v=752';
-import {MORE7, TX7} from './cases7.js?v=752';
-import {MORE8, TX8, GROUPS8} from './cases8.js?v=752';
-import {TX9, MORE9} from './cases9.js?v=752';
+import {MORE, TX2} from './cases2.js?v=768';
+import {MORE3, TX3} from './cases3.js?v=768';
+import {MORE4, TX4, GROUPS4} from './cases4.js?v=768';
+import {MORE5, TX5} from './cases5.js?v=768';
+import {MORE6, TX6, GROUPS6} from './cases6.js?v=768';
+import {MORE7, TX7} from './cases7.js?v=768';
+import {MORE8, TX8, GROUPS8} from './cases8.js?v=768';
+import {TX9, MORE9} from './cases9.js?v=768';
 // Clinical cases. Each case: group, title, short story, lesions for the engine (lesion.js), the 3D view to open,
 // teaching points, treatment steps for the Treat tab and quiz questions. Management follows current guidance
 // (AANS/CNS 2013 and AO Spine 2017 for acute SCI, GIRFT 2023 national pathway for cauda equina, NICE NG234 for spinal
@@ -211,7 +211,7 @@ export const CASES = [
     key:['The nerve wraps superficially around the fibular neck: pressure from rails, casts, compression stockings, crossed legs, weight loss.', 'Dorsiflexion and eversion weak, INVERSION normal (tibialis posterior = tibial nerve), reflexes normal.', 'Pad and reposition, ankle-foot orthosis; most recover.'],
     tx:{steps:['pad', 'afo', 'ncs'], ok:['physio'], harm:['bed', 'ctr']}, q:[{q:'Fibular palsy versus L5 radiculopathy: which muscle is normal in fibular palsy?', a:['Tibialis anterior', 'Extensor hallucis longus', 'Tibialis posterior', 'Fibularis longus'], c:2, why:'Tibialis posterior is supplied by the tibial nerve (L5); it is weak in L5 radiculopathy only.', w:['This nerve supplies it, so it is weak in both.', 'This nerve supplies it, so it is weak in both.', '', 'This nerve supplies it, so it is weak.']}]}),
   C('femoral', 'll', 'Femoral neuropathy from a retroperitoneal hematoma', {sum:'Anticoagulated, groin pain, weak knee extension, lost knee jerk', story:'A 70-year-old woman (retired school librarian) on heparin after a femoral angiogram has severe groin and flank pain, a falling hemoglobin, a buckling knee and a numb front of thigh.',
-    les:[{type:'nerve', k:'n_fem', site:'fem', side:'R', sev:0.85}], view:'lsp', hl:['n_fem_R', 'n_saph_R'],
+    les:[{type:'nerve', k:'n_fem', site:'fem', u:0.15, side:'R', sev:0.85}], view:'lsp', hl:['n_fem_R', 'n_saph_R'],
     key:['Iliacus or psoas hematoma compresses the femoral nerve within the pelvis (hip flexion weak too).', 'Quadriceps weak, knee jerk lost, numb anterior thigh and medial leg (saphenous).', 'CT abdomen and pelvis, reverse anticoagulation, consider drainage.'],
     tx:{steps:['rev', 'ctP', 'ffemb'], ok:['physio', 'ncs'], harm:['dvt']}, q:[{q:'Femoral neuropathy affects which reflex?', a:['Ankle jerk', 'Knee jerk', 'Cremasteric', 'Biceps'], c:1, why:'Knee jerk is quadriceps via the femoral nerve (L3-4).', w:['It tests S1.', '', 'It tests L1 and L2 through another nerve.', 'It is in the arm.']}]}),
   C('sciatic', 'll', 'Sciatic nerve injury after posterior hip dislocation', {sum:'Flail foot and weak knee flexion; adduction and knee extension normal', story:'A front-seat passenger hit the dashboard with his knee. The hip is flexed, adducted and internally rotated, and the foot hangs.',
