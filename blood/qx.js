@@ -43,7 +43,7 @@ window.EXAMX_Q = [
 ['Sodium and water', 'Glucose is 700 mg/dL and measured sodium 128. What is the sodium corrected for glucose?',
  ['About 138: add 1.6 per 100 mg/dL', 'About 128: no correction is needed', 'About 118: subtract the correction', 'About 150: add 3.5 per 100 mg/dL'],
  'Glucose pulls water out of cells and dilutes sodium. Correction: 128 + 1.6 \u00d7 6 = 137.6. A corrected sodium that RISES during treatment warns you to give less free water.',
- ['Ignoring glucose hides a real water deficit.', 'The correction is added, not subtracted.', 'That overestimates: the factor is 1.6 (2.4 above 400 in some formulas).']],
+ ['Ignoring glucose hides a real water deficit.', 'The correction is added, not subtracted.', 'That overestimates the sodium. No formula in use adds this much for each 100 mg/dL.']],
 ['Sodium and water', 'Sodium 165 in a drowsy patient with urine osmolality 150 and high urine output. What fits?',
  ['Diabetes insipidus', 'SIADH', 'Hyperglycemic pseudohypernatremia', 'Primary polydipsia'],
  'Dilute urine in the face of a high serum sodium means the kidney is not responding to (or not making) ADH. Desmopressin separates central from nephrogenic.',
