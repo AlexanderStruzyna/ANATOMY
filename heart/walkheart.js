@@ -267,20 +267,22 @@
     G.readout(610, 320, 375, [['Hs: hypoxia, hypovolemia, H⁺ (acidosis),', '#ffd34a'], ['hypo/hyperkalemia, hypothermia', '#ffd34a'], ['Ts: tension pneumothorax, tamponade,', '#9fe0ff'], ['toxins, thrombosis (coronary, PE)', '#9fe0ff']], 15);
     G.title(p.title || (k === 'asys' ? 'Asystole: no electrical activity at all; not shockable: CPR, epinephrine, find the cause' : 'PEA: organized electrical activity but no pulse; find and fix the cause (Hs and Ts)'));
   };
+  // the membrane of a heart muscle cell, large: striped muscle below, blood side above, ion channels standing in it
+  const sarc = (G, n, o = {}) => { const c = G.ctx, Y = o.y || 270, im = window.MyoSheet && window.MyoSheet({h: 70, seed: 3}); if (im) { c.save(); c.beginPath(); c.rect(0, Y, 1000, 600 - Y); c.clip(); c.drawImage(im, 0, 0, 1000, 600); const g = c.createLinearGradient(0, Y, 0, 600); g.addColorStop(0, 'rgba(20,4,10,.15)'); g.addColorStop(1, 'rgba(10,2,6,.72)'); c.fillStyle = g; c.fillRect(0, Y, 1000, 600 - Y); c.restore(); } G.membrane(-10, Y, 1010, Y, {th: 44, sp: 14}); const P = []; for (let i = 0; i < n; i++) { const x = (o.x0 || 90) + i * ((o.w || 820) / Math.max(1, n - 1)); P.push(x); G.channel(x, Y, Object.assign({h: 84, w: 62}, o.ch(i))); } return P; };
   A.ion = (G, p) => {
     G.bg('#141822', '#05070c');
     const k = p.kind || 'hyperk', c = G.ctx, f = G.k(.5, 4);
-    G.membrane(60, 200, 600, 200, {});
+    const Y = 230;
     const ch = {hyperk: ['K⁺', '#c08aff'], hypok: ['K⁺', '#c08aff'], hypoca: ['Ca²⁺', '#9aff7a'], hypercal: ['Ca²⁺', '#9aff7a'], dig: ['Na⁺', '#ffd34a'], tca: ['Na⁺', '#ffd34a'], bbccb: ['Ca²⁺', '#9aff7a'], lqt: ['K⁺', '#c08aff'], hypotherm: ['', '#9fd8ff'], last: ['Na⁺', '#ffd34a']}[k] || ['K⁺', '#c08aff'];
-    for (let i = 0; i < 5; i++) G.channel(120 + i * 110, 200, {col: ch[1], open: k === 'tca' || k === 'last' || k === 'bbccb' || k === 'lqt' ? .3 : .8, x: (k === 'tca' || k === 'last' || k === 'bbccb' || k === 'lqt' || k === 'dig') && i % 2 === 0 && f > .5});
+    const X = sarc(G, 5, {y: Y, x0: 80, w: 480, ch: i => ({col: ch[1], open: k === 'tca' || k === 'last' || k === 'bbccb' || k === 'lqt' ? .3 : .8, x: (k === 'tca' || k === 'last' || k === 'bbccb' || k === 'lqt' || k === 'dig') && i % 2 === 0 && f > .5})});
     const outN = k === 'hyperk' || k === 'hypercal' ? 30 : k === 'hypok' || k === 'hypoca' ? 6 : 14;
-    G.swarm(outN, 3, 60, 70, 540, 100, (x, y) => G.ion(x, y, ch[0], ch[1], 10), 8);
-    G.swarm(12, 7, 60, 230, 540, 110, (x, y) => G.ion(x, y, ch[0] === 'K⁺' ? 'K⁺' : 'Na⁺', ch[0] === 'K⁺' ? '#c08aff' : '#ffd34a', 9, .7), 8);
-    G.text(330, G.fk > 1.3 ? 108 : 60, 'Outside the cell', {fs: 13, col: '#9fb3c2', ...(G.fk > 1.3 ? {top: 1} : {})}); G.text(330, 360, 'Inside the heart muscle cell', {fs: 13, col: '#9fb3c2'});
-    // action potential
+    G.swarm(outN, 3, 30, 60, 590, 120, (x, y) => G.ion(x, y, ch[0], ch[1], 14), 8);
+    G.swarm(12, 7, 30, 290, 590, 150, (x, y) => G.ion(x, y, ch[0] === 'K⁺' ? 'K⁺' : 'Na⁺', ch[0] === 'K⁺' ? '#c08aff' : '#ffd34a', 13, .85), 8);
+    G.text(330, G.fk > 1.3 ? 108 : 60, 'Outside the cell', {fs: 13, col: '#9fb3c2', ...(G.fk > 1.3 ? {top: 1} : {})}); G.text(330, 470, 'Inside the heart muscle cell', {fs: 13, col: '#9fb3c2'});
+    { const c = G.ctx; c.fillStyle = 'rgba(5,10,14,.9)'; c.beginPath(); c.roundRect(636, 84, 346, 420, 12); c.fill(); }
     const ap = u => { const L = {lqt: .7, hypok: .6, hypoca: .65, hypercal: .3, dig: .32}[k] || .45, up = {hyperk: .55, tca: .4, last: .35}[k] || 1; return u < .05 ? u / .05 * up : u < L ? up * (.85 - .1 * (u / L)) : u < L + .12 ? up * .75 * (1 - (u - L) / .12) : 0; };
-    G.wave(640, 300, 320, 180, ap, '#ffe066', 3); G.text(800, 330, 'Action potential', {fs: 13, col: '#ffe9a0'});
-    G.wave(640, 470, 320, 80, ecgFn({hyperk: 'peak', hypok: 'u', hypoca: 'longqt', hypercal: 'shortqt', dig: 'stdep', tca: 'lbbb', last: 'lbbb', lqt: 'longqt', hypotherm: 'osborn', bbccb: 'chb'}[k] || 'nsr', k === 'bbccb' || k === 'last' ? 40 : 70, G), '#5fe08a', 2.5);
+    G.wave(650, 300, 318, 180, ap, '#ffe066', 3); G.text(800, 330, 'Action potential', {fs: 13, col: '#ffe9a0'});
+    G.wave(650, 460, 318, 80, ecgFn({hyperk: 'peak', hypok: 'u', hypoca: 'longqt', hypercal: 'shortqt', dig: 'stdep', tca: 'lbbb', last: 'lbbb', lqt: 'longqt', hypotherm: 'osborn', bbccb: 'chb'}[k] || 'nsr', k === 'bbccb' || k === 'last' ? 40 : 70, G), '#5fe08a', 2.5);
     const T = {last: 'Local anesthetic plugs the sodium channels from inside the cell: slow conduction, wide QRS and a weak squeeze', hyperk: 'High potassium makes the resting potential less negative: sodium channels inactivate, conduction slows (peaked T, wide QRS, sine wave, arrest)', hypok: 'Low potassium slows repolarization: U waves, ectopics, torsades (replace Mg too)', hypoca: 'Low calcium lengthens the plateau: long QT; tetany, tingling, Chvostek and Trousseau signs', hypercal: 'High calcium shortens the plateau: short QT; confusion, constipation, kidney stones', dig: 'Digoxin blocks the Na/K pump: more calcium inside (stronger beat) but toxic afterdepolarizations and AV block; high K⁺ in acute overdose', tca: 'Tricyclics block fast sodium channels: wide QRS, R in aVR, seizures, low BP; sodium bicarbonate overrides the block', bbccb: 'Beta-blocker and calcium channel blocker overdose: less calcium enters, so the heart slows, blocks and squeezes weakly', lqt: 'Congenital long QT: faulty potassium channels prolong repolarization; a sudden fright or alarm (epinephrine) triggers torsades', hypotherm: 'Cold slows every channel: bradycardia, Osborn (J) waves, long intervals; VF risk under 28 °C'};
     G.title(p.title || T[k] || T.hyperk);
   };
@@ -346,10 +348,10 @@
   A.support = (G, p) => {
     G.bg('#141822', '#05070c');
     const k = p.kind || 'lvad', c = G.ctx;
-    heart4(G, 300, 330, .7, {dil: [0, .05, .05, .12], kin: .3, rate: 80, flow: .5});
-    if (k === 'lvad') { c.fillStyle = '#9aa6b2'; c.beginPath(); c.arc(420, 520, 40, 0, TAU); c.fill(); c.strokeStyle = '#9dff5a'; c.lineWidth = 10; c.beginPath(); c.moveTo(390, 440); c.lineTo(410, 490); c.moveTo(450, 510); c.quadraticCurveTo(520, 300, 330, 100); c.stroke(); G.flow(10, 2, u => G.along([[410, 490], [450, 510], [500, 380], [330, 100]], u), .5, (x, y, i) => G.rbc(x, y, 8, i)); }
-    if (k === 'ecmo' || k === 'cpb') { c.strokeStyle = '#7a4aa0'; c.lineWidth = 12; c.beginPath(); c.moveTo(210, 250); c.quadraticCurveTo(120, 500, 640, 500); c.stroke(); c.strokeStyle = '#d0262e'; c.beginPath(); c.moveTo(800, 420); c.quadraticCurveTo(700, 100, 330, 90); c.stroke(); c.fillStyle = '#3a5a70'; c.fillRect(640, 420, 180, 120); G.text(730, 480, k === 'cpb' ? 'Heart-lung machine' : 'Pump + oxygenator', {fs: 14}); }
-    if (k === 'cabg') { c.strokeStyle = '#ff7ab0'; c.lineWidth = 7; c.beginPath(); c.moveTo(330, 90); c.quadraticCurveTo(460, 150, 410, 380); c.stroke(); c.strokeStyle = '#ffb0d0'; c.beginPath(); c.moveTo(340, 100); c.quadraticCurveTo(200, 200, 230, 420); c.stroke(); }
+    heart4(G, 300, 320, .86, {dil: [0, .05, .05, .12], kin: .3, rate: 80, flow: .5});
+    if (k === 'lvad') { G.pipe([[388, 430], [412, 500]], 13, '#c8d2da', '#6a1420'); G.pipe([[430, 528], [500, 480], [540, 360], [510, 220], [430, 120], [350, 88]], 14, '#eef0ea', '#a8141e'); const g = c.createRadialGradient(404, 504, 4, 418, 520, 52); g.addColorStop(0, '#f6fafc'); g.addColorStop(.6, '#9aa8b4'); g.addColorStop(1, '#4c5964'); c.fillStyle = g; c.beginPath(); c.arc(418, 520, 50, 0, TAU); c.fill(); c.strokeStyle = '#2f3a44'; c.lineWidth = 2; c.stroke(); for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + G.t * 9; c.strokeStyle = 'rgba(40,52,64,.75)'; c.lineWidth = 5; c.beginPath(); c.moveTo(418 + Math.cos(a) * 8, 520 + Math.sin(a) * 8); c.quadraticCurveTo(418 + Math.cos(a + .5) * 22, 520 + Math.sin(a + .5) * 22, 418 + Math.cos(a + .7) * 34, 520 + Math.sin(a + .7) * 34); c.stroke(); } c.strokeStyle = '#1b2228'; c.lineWidth = 7; c.beginPath(); c.moveTo(460, 546); c.quadraticCurveTo(560, 600, 640, 580); c.stroke(); G.flow(10, 2, u => G.along([[430, 528], [500, 480], [535, 360], [508, 225], [430, 125], [350, 88]], u), .5, (x, y, i) => G.rbc(x, y, 8, i)); }
+    if (k === 'ecmo' || k === 'cpb') { const q = (a, b, n = 40) => { const o = []; for (let i = 0; i <= n; i++) { const u = i / n, v = 1 - u; o.push([v * v * a[0][0] + 2 * v * u * a[1][0] + u * u * a[2][0], v * v * a[0][1] + 2 * v * u * a[1][1] + u * u * a[2][1]]); } return o; }, V = q([[190, 230], [80, 590], [660, 520]]), W = q([[720, 430], [640, 30], [345, 84]]); G.pipe(V, 13, '#dfe8ee', '#4a1c4c'); G.pipe(W, 13, '#dfe8ee', '#a8141e'); G.flow(14, 3, u => G.along(V, u), .16, (x, y, i) => G.rbc(x, y, 8, i, '#6a58a8')); G.flow(14, 4, u => G.along(W, u), .16, (x, y, i) => G.rbc(x, y, 8, i)); c.fillStyle = 'rgba(214,232,242,.24)'; c.strokeStyle = '#dcebf4'; c.lineWidth = 4; c.beginPath(); c.roundRect(640, 424, 190, 128, 14); c.fill(); c.stroke(); const bg2 = c.createLinearGradient(650, 0, 820, 0); bg2.addColorStop(0, '#4a2450'); bg2.addColorStop(1, '#d0202a'); c.fillStyle = bg2; c.fillRect(652, 436, 166, 104); for (let i = 0; i < 10; i++) { c.strokeStyle = 'rgba(244,248,250,.85)'; c.lineWidth = 4; c.beginPath(); c.moveTo(652, 442 + i * 10.2); c.lineTo(818, 442 + i * 10.2); c.stroke(); } G.text(735, 572, k === 'cpb' ? 'Heart-lung machine' : 'Pump + oxygenator', {fs: 14}); }
+    if (k === 'cabg') { G.pipe([[330, 90], [400, 120], [440, 190], [440, 280], [410, 380]], 7, '#e8857c', '#9c1824'); G.pipe([[340, 100], [260, 150], [220, 240], [214, 330], [230, 420]], 8, '#a595cc', '#8c1624'); }
     if (k === 'transplant') { G.text(300, 560, 'No nerves: no vagal slowing, no sympathetic speeding', {fs: 15, col: '#ffd7a8'}); }
     const L = {lvad: ['Continuous-flow pump: little or no pulse', 'Check MAP by Doppler (target 70–90)', 'Watch: suction events, pump thrombosis, driveline infection, RV failure, bleeding'], ecmo: ['VA-ECMO: drains venous blood, oxygenates it and pumps it into an artery', 'Supports heart and lungs together', 'Watch the LV distending, limb ischemia, north-south hypoxia'], cpb: ['Bypass: blood is drained from the RA, oxygenated and returned to the aorta', 'Cross-clamp: the heart is stopped with cold cardioplegia', 'Coming off bypass: rewarm, reperfuse, restart'], cabg: ['Grafts bypass the blocked arteries', 'LIMA to LAD lasts best (>90% open at 10 years)', 'Post-op: bleeding, tamponade, AF, low output'], transplant: ['The donor heart has no nerve supply', 'Resting rate ~100; atropine does nothing', 'Use direct beta agonists (isoproterenol) or pacing']}[k] || [];
     G.readout(600, 150, 380, L.map((t, i) => [t, i ? '#cfe0ec' : '#ffd34a']), 14);
@@ -392,21 +394,20 @@
   A.tx_lysis = (G, p) => {
     G.bg('#1c1214', '#070405');
     const c = G.ctx, f = G.k(.8, 6);
-    G.tube(40, 960, 300, 100, {wall: '#c06060', lum: '#3a0c12'});
-    c.save(); c.translate(500, 300); const s = 1 - .9 * f; c.scale(s, s); c.fillStyle = '#6a0c14'; G.blobPath(0, 0, 150, 88, 4, .2); c.fill();
-    c.strokeStyle = 'rgba(255,230,200,.6)'; c.lineWidth = 2; for (let i = 0; i < 14; i++) { c.beginPath(); c.moveTo(-140 + i * 20, -80); c.lineTo(-110 + i * 16, 80); c.stroke(); } c.restore();
-    G.flow(16, 7, u => [60 + u * 440 * (1 - .2 * f), 300 + Math.sin(u * 12) * 60], .15, (x, y) => G.dot(x, y, 7, '#ffd34a', 8));
-    G.flow(Math.round(2 + 14 * f), 2, u => [40 + u * 920, 300 + Math.sin(u * 20) * 60], .15, (x, y, i) => G.rbc(x, y, 11, i));
+    { const c = G.ctx; G.tissue(0, 0, 1000, 600, '#7a4648', 6, 110, .5); G.pipe([[-40, 300], [1040, 300]], 130, '#d08a80', '#4a0c16'); for (const s of [-1, 1]) for (let i = 0; i < 15; i++) { const x = 20 + i * 70, y = 300 + s * (130 + 3); c.fillStyle = '#f4c6b8'; c.beginPath(); c.ellipse(x, y, 34, 7, 0, 0, TAU); c.fill(); c.fillStyle = '#6a3c8e'; c.beginPath(); c.ellipse(x, y, 10, 4, 0, 0, TAU); c.fill(); } }
+    G.clot(500, 300, 190, 128, 1 - .9 * f, 4); if (f > .1) G.flow(16, 11, u => [520 + u * 460, 300 + Math.sin(u * 17) * 90], .2, (x, y, i) => { c.strokeStyle = 'rgba(255,240,214,.8)'; c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, 9, i, i + 2.2); c.stroke(); });
+    G.flow(16, 7, u => [60 + u * 440 * (1 - .2 * f), 300 + Math.sin(u * 12) * 60], .15, (x, y) => G.mol(x, y, 13, '#ffd34a', x * .02));
+    G.flow(Math.round(2 + 14 * f), 2, u => [40 + u * 920, 300 + Math.sin(u * 20) * 60], .15, (x, y, i) => G.rbc(x, y, 16, i));
     if (G.lab) lbl(G, 300, 300, 'tPA activates plasmin, which cuts fibrin strands', 300, 470, G.k(.5, 1.5));
     G.title(p.title || 'Thrombolysis: tenecteplase or alteplase dissolves the fibrin in the clot (works best in the first 3 hours; bleeding risk)');
   };
   A.tx_antiplt = (G, p) => {
     G.bg('#1c1214', '#070405');
     const f = G.k(.5, 5);
-    G.tube(40, 960, 300, 120, {wall: '#c06060', lum: '#3a0c12'});
-    G.swarm(26, 3, 380, 220, 240, 160, (x, y, i) => G.platelet(x, y, 9, i / 26 < f ? 0 : 1), 6);
-    G.flow(10, 4, u => [60 + u * 300, 220 + u * 60], .2, (x, y, i) => G.dot(x, y, 7, i % 2 ? '#5fd0ff' : '#ffd34a', 8));
-    G.flow(12, 2, u => [40 + u * 920, 300 + Math.sin(u * 20) * 80], .15, (x, y, i) => G.rbc(x, y, 11, i));
+    { const c = G.ctx; G.tissue(0, 0, 1000, 600, '#7a4648', 6, 110, .5); G.pipe([[-40, 300], [1040, 300]], 150, '#d08a80', '#4a0c16'); for (const s of [-1, 1]) for (let i = 0; i < 15; i++) { const x = 20 + i * 70, y = 300 + s * (150 + 3); c.fillStyle = '#f4c6b8'; c.beginPath(); c.ellipse(x, y, 34, 7, 0, 0, TAU); c.fill(); c.fillStyle = '#6a3c8e'; c.beginPath(); c.ellipse(x, y, 10, 4, 0, 0, TAU); c.fill(); } } { const c = G.ctx; G.blobPath(500, 442, 190, 34, 3, .16); c.fillStyle = '#e6cf8e'; c.fill(); G.clot(500, 398, 130, 46, 1 - .45 * f); }
+    G.swarm(26, 3, 320, 190, 360, 190, (x, y, i) => G.platelet(x, y, 13, i / 26 < f ? 0 : 1), 6);
+    G.flow(10, 4, u => [60 + u * 300, 220 + u * 60], .2, (x, y, i) => G.mol(x, y, 13, i % 2 ? '#5fd0ff' : '#ffd34a', i + x * .02));
+    G.flow(12, 2, u => [40 + u * 920, 300 + Math.sin(u * 20) * 110], .15, (x, y, i) => G.rbc(x, y, 16, i));
     G.title(p.title || 'Antiplatelets and heparin: aspirin blocks thromboxane, P2Y12 inhibitors block ADP signaling, heparin stops thrombin: the clot stops growing');
   };
   A.tx_shock = (G, p) => {
@@ -451,12 +452,12 @@
   A.tx_antiarr = (G, p) => {
     G.bg('#141822', '#05070c');
     const k = p.kind || 'amio', f = G.k(.5, 5);
-    G.membrane(80, 220, 560, 220, {});
-    for (let i = 0; i < 4; i++) G.channel(150 + i * 120, 220, {col: k === 'mag' ? '#9aff7a' : '#c08aff', open: .9 - .5 * f});
-    G.flow(10, 3, u => [80 + u * 480, 120 + Math.sin(u * 9) * 30], .14, (x, y) => G.dot(x, y, 8, k === 'mag' ? '#9aff7a' : '#ff9ad0', 8));
+    
+    sarc(G, 4, {y: 250, x0: 90, w: 430, ch: () => ({col: k === 'mag' ? '#9aff7a' : '#c08aff', open: .9 - .5 * f})}); G.swarm(14, 5, 40, 310, 540, 130, (x, y) => G.ion(x, y, 'K⁺', '#c08aff', 13)); { const c = G.ctx; c.fillStyle = 'rgba(5,10,14,.9)'; c.beginPath(); c.roundRect(606, 100, 376, 260, 12); c.fill(); }
+    G.flow(10, 3, u => [80 + u * 480, 120 + Math.sin(u * 9) * 30], .14, (x, y) => k === 'mag' ? G.ion(x, y, 'Mg²⁺', '#9aff7a', 16) : G.mol(x, y, 15, '#ff9ad0', x * .02));
     const ap = u => u < .05 ? u / .05 : u < .45 + .1 * f * (k === 'amio' ? 1 : 0) ? .85 : u < .6 + .1 * f ? .85 * (1 - (u - .45) / .15) : 0;
-    G.wave(600, 300, 370, 160, ap, '#ffe066', 3); G.text(785, 330, 'Action potential', {fs: 13, col: '#ffe9a0'});
-    G.text(330, 320, k === 'mag' ? 'Magnesium stabilizes the membrane and stops afterdepolarizations' : 'Amiodarone blocks K⁺ (and Na⁺, Ca²⁺, beta): longer refractory period', {fs: 15, col: '#ffd7a8'});
+    G.wave(622, 300, 344, 160, ap, '#ffe066', 3); G.text(785, 330, 'Action potential', {fs: 13, col: '#ffe9a0'});
+    G.text(330, 500, k === 'mag' ? 'Magnesium stabilizes the membrane and stops afterdepolarizations' : 'Amiodarone blocks K⁺ (and Na⁺, Ca²⁺, beta): longer refractory period', {fs: 15, col: '#ffd7a8'});
     G.title(p.title || (k === 'mag' ? 'Magnesium 2 g IV: first-line for torsades whatever the Mg level' : 'Antiarrhythmics make the muscle refractory for longer, so a re-entry wave runs into tissue that cannot fire'));
   };
   A.tx_inotrope = (G, p) => {
@@ -504,16 +505,16 @@
   A.tx_ion = (G, p) => {
     G.bg('#141822', '#05070c');
     const k = p.kind || 'ca', f = G.k(.5, 5);
-    G.membrane(60, 260, 940, 260, {});
-    for (let i = 0; i < 6; i++) G.channel(140 + i * 140, 260, {col: '#ffd34a', open: .6});
-    if (k === 'ca') { G.swarm(Math.round(6 + 20 * f), 3, 80, 90, 840, 120, (x, y) => G.ion(x, y, 'Ca²⁺', '#9aff7a', 11), 8); G.text(500, 400, 'Calcium raises the threshold: the membrane is stable again within minutes (does not lower K⁺)', {fs: 15, col: '#ffd7a8'}); }
-    if (k === 'insulin') { G.flow(Math.round(4 + 14 * f), 5, u => [200 + u * 300, 120 + u * 260], .2, (x, y) => G.ion(x, y, 'K⁺', '#c08aff', 10)); G.text(500, 440, 'Insulin + dextrose drive K⁺ into cells (Na/K pump): falls 0.5–1.2 in 30–60 min', {fs: 15, col: '#ffd7a8'}); }
-    if (k === 'bicarb') { G.swarm(Math.round(6 + 18 * f), 3, 80, 90, 840, 120, (x, y) => G.ion(x, y, 'Na⁺', '#ffd34a', 10), 8); G.text(500, 400, 'Sodium bicarbonate: a sodium load overcomes the channel block and alkalosis frees the channel; QRS narrows', {fs: 15, col: '#ffd7a8'}); }
-    if (k === 'k') { G.flow(Math.round(4 + 14 * f), 5, u => [200 + u * 300, 120 + u * 260], .2, (x, y) => G.ion(x, y, 'K⁺', '#c08aff', 10)); G.text(500, 440, 'Replace potassium (max ~10–20 mEq/h peripherally) and magnesium first', {fs: 15, col: '#ffd7a8'}); }
-    if (k === 'digifab') { G.swarm(16, 3, 80, 90, 840, 120, (x, y, i) => { G.dot(x, y, 9, '#ffd34a', 6); if (i / 16 < f) G.dot(x + 12, y, 12, '#9fe0ff', 6, .8); }, 8); G.text(500, 400, 'Digoxin-specific antibody fragments bind digoxin and pull it off the Na/K pump', {fs: 15, col: '#ffd7a8'}); }
-    if (k === 'hormone') { G.swarm(16, 3, 80, 90, 840, 120, (x, y) => G.dot(x, y, 9, '#c9a0ff', 6), 8); G.text(500, 400, p.sub || 'Hormone replacement restores metabolism and heart rate', {fs: 15, col: '#ffd7a8'}); }
-    if (k === 'warm') { G.glow(500, 300, 300 * f + 50, '#ff9a5a', .5); G.text(500, 400, 'Active rewarming: warm fluids, forced air, ECMO if arrested; "not dead until warm and dead"', {fs: 15, col: '#ffd7a8'}); }
-    G.wave(300, 560, 400, 60, ecgFn({ca: 'peak', insulin: 'nsr', bicarb: 'nsr', k: 'nsr', digifab: 'nsr', warm: 'nsr'}[k] || 'nsr', 75, G), '#5fe08a', 2.5);
+    
+    sarc(G, 6, {y: 270, ch: i => ({col: i % 2 ? '#c08aff' : '#ffd34a', open: .6})}); { const c = G.ctx; c.fillStyle = 'rgba(5,10,14,.86)'; c.beginPath(); c.roundRect(120, 398, 760, 186, 12); c.fill(); }
+    if (k === 'ca') { G.swarm(Math.round(6 + 20 * f), 3, 80, 90, 840, 120, (x, y) => G.ion(x, y, 'Ca²⁺', '#9aff7a', 16), 8); G.text(500, 428, 'Calcium raises the threshold: the membrane is stable again within minutes (does not lower K⁺)', {fs: 15, col: '#ffd7a8'}); }
+    if (k === 'insulin') { G.flow(Math.round(4 + 14 * f), 5, u => [200 + u * 300, 120 + u * 260], .2, (x, y) => G.ion(x, y, 'K⁺', '#c08aff', 15)); G.text(500, 428, 'Insulin + dextrose drive K⁺ into cells (Na/K pump): falls 0.5–1.2 in 30–60 min', {fs: 15, col: '#ffd7a8'}); }
+    if (k === 'bicarb') { G.swarm(Math.round(6 + 18 * f), 3, 80, 90, 840, 120, (x, y) => G.ion(x, y, 'Na⁺', '#ffd34a', 15), 8); G.text(500, 428, 'Sodium bicarbonate: a sodium load overcomes the channel block and alkalosis frees the channel; QRS narrows', {fs: 15, col: '#ffd7a8'}); }
+    if (k === 'k') { G.flow(Math.round(4 + 14 * f), 5, u => [200 + u * 300, 120 + u * 260], .2, (x, y) => G.ion(x, y, 'K⁺', '#c08aff', 15)); G.text(500, 428, 'Replace potassium (max ~10–20 mEq/h peripherally) and magnesium first', {fs: 15, col: '#ffd7a8'}); }
+    if (k === 'digifab') { G.swarm(16, 3, 80, 90, 840, 120, (x, y, i) => { G.mol(x, y, 15, '#ffd34a', x * .02); if (i / 16 < f) G.dot(x + 12, y, 12, '#9fe0ff', 6, .8); }, 8); G.text(500, 428, 'Digoxin-specific antibody fragments bind digoxin and pull it off the Na/K pump', {fs: 15, col: '#ffd7a8'}); }
+    if (k === 'hormone') { G.swarm(16, 3, 80, 90, 840, 120, (x, y) => G.mol(x, y, 15, '#c9a0ff', x * .02), 8); G.text(500, 428, p.sub || 'Hormone replacement restores metabolism and heart rate', {fs: 15, col: '#ffd7a8'}); }
+    if (k === 'warm') { G.glow(500, 300, 300 * f + 50, '#ff9a5a', .5); G.text(500, 428, 'Active rewarming: warm fluids, forced air, ECMO if arrested; "not dead until warm and dead"', {fs: 15, col: '#ffd7a8'}); }
+    G.wave(250, 556, 500, 80, ecgFn({ca: 'peak', insulin: 'nsr', bicarb: 'nsr', k: 'nsr', digifab: 'nsr', warm: 'nsr'}[k] || 'nsr', 75, G), '#5fe08a', 2.5);
     G.title(p.title || 'Correcting the ions restores normal electrical activity');
   };
 
