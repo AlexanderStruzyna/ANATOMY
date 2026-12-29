@@ -63,6 +63,7 @@ for (const [sim, list] of Object.entries(window.CASEINDEX)) {
   for (const l of read(f).split('\n').map(l => l.trim())) {
     n++; if (!l || l.startsWith('//')) continue;
     if (l.startsWith('= ')) { if (!last || last[4]) bad('"= what the numbers say" stands once under its patient'); last[4] = l.slice(2); continue; }
+    if (l.startsWith('@ ')) { if (!last || last[5]) bad('"@ hr 124, bp 84/52, …" stands once under its patient'); const v = {}; for (const x of l.slice(2).split(',')) { const m = /^\s*(hr|bp|spo2|rr|temp) (\S+)\s*$/.exec(x); if (!m) bad(`the measurement "${x.trim()}": hr, bp, spo2, rr or temp and its number`); v[m[1]] = m[2] === 'none' ? null : m[1] === 'bp' ? m[2] : +m[2]; } last[4] ??= ''; last[5] = v; continue; }
     const [id, ...p] = l.split(' | ').map(x => x.trim()); if (p.length !== 4 || p.some(x => !x)) bad('id | who | what happened | history | on arrival'); if (!ids.has(id)) bad(`no case ${id}`); if (P[id]) bad(`${id} twice`); P[id] = last = p;
     const age = /^[\d.]+-(year|month|week|day|hour)-old|^newborn/i.exec(p[0])?.[0]; if (!age) bad(`who starts with the age: ${p[0].slice(0, 40)}`); if (!p[1].toLowerCase().includes(age.toLowerCase())) bad(`${id}: the story says another age than "${age}"`);
     const he = /\b(he|she|his|her|him|hers)\b/i.exec(p[1]), noun = /\b(man|woman|boy|girl|infant|baby|newborn|toddler|teenager|child|son|daughter|student)\b/i.exec(p[1]); if (!noun || he && he.index < noun.index) bad(`${id}: "${he?.[0] || p[1].slice(0, 30)}" comes before the patient is introduced`);
