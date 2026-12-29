@@ -138,11 +138,57 @@ function pickModality(s, ob, ty) {
 
 // ---------------- drawing kit ----------------
 let ctx = null, LAB = true;
+// the drawing kit shared with "What's happening" (cellview.js): real cells, clots and tissue. FX: this picture gets the tissue finish; words wait until it is done
+let K = null, FX = false, WAIT = [];
+const kd = f => { if (!K) return; ctx.save(); ctx.scale(.6, .6); try { f(K); } finally { ctx.restore(); } };
+const tissue = () => { FX = !!(K && window.TissueFX && window.TissueFX.on); };
+const sheet = {}, cached = (key, w, h, draw) => { let c = sheet[key]; if (!c) { c = sheet[key] = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); } return c; };
+// packed fat cells and collagen around a vessel
+const fatCv = () => cached('fat', 1200, 680, (d, w, h) => { d.fillStyle = '#3a2416'; d.fillRect(0, 0, w, h);
+  for (let j = 0; j < 9; j++) for (let i = 0; i < 15; i++) { const x = i * 86 + (j % 2) * 43 + (hash(i + j * 17) - .5) * 30, y = j * 78 + (hash(i * 3 + j) - .5) * 26, R = 44 + hash(i * 7 + j * 5) * 10, n = 9; d.beginPath(); for (let q = 0; q <= n; q++) { const a = q / n * TAU, rr = R * (.93 + .12 * hash(q % n + i * 13 + j * 7)); q ? d.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr * .92) : d.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr * .92); } d.closePath(); const g = d.createRadialGradient(x - R * .3, y - R * .35, 3, x, y, R); g.addColorStop(0, '#d8b068'); g.addColorStop(.75, '#b08440'); g.addColorStop(1, '#7a5426'); d.fillStyle = g; d.fill(); d.strokeStyle = '#e4c890'; d.lineWidth = 2.5; d.lineJoin = 'round'; d.stroke(); const a = hash(i + j) * TAU; d.fillStyle = '#5a3070'; d.beginPath(); d.ellipse(x + Math.cos(a) * R * .86, y + Math.sin(a) * R * .8, 8, 4, a + 1.57, 0, TAU); d.fill(); }
+  d.lineCap = 'round'; for (let i = 0; i < 40; i++) { const x = hash(i) * w, y = hash(i * 3) * h; d.strokeStyle = i % 3 ? 'rgba(236,206,186,.35)' : 'rgba(168,40,48,.6)'; d.lineWidth = i % 3 ? 2 : 3; d.beginPath(); d.moveTo(x, y); d.bezierCurveTo(x + 60, y + 30 * (hash(i + 5) - .5), x + 110, y + 60 * (hash(i + 7) - .5), x + 180, y + 40 * (hash(i + 9) - .5)); d.stroke(); }
+  d.fillStyle = 'rgba(16,8,8,.42)'; d.fillRect(0, 0, w, h); });
+// clot: packed red cells in a fibrin net; pathFn makes the outline
+const clotCv = () => cached('clot', 900, 520, (d, w, h) => { d.fillStyle = '#4a0a12'; d.fillRect(0, 0, w, h); for (let i = 0; i < 1500; i++) { const X = hash(i) * w, Y = hash(i * 3 + 1) * h, r = 11 + hash(i * 7) * 5, g = d.createRadialGradient(X, Y, 1, X, Y, r); g.addColorStop(0, '#6a0e18'); g.addColorStop(.55, '#a01c28'); g.addColorStop(1, '#540a14'); d.fillStyle = g; d.beginPath(); d.ellipse(X, Y, r, r * (.55 + hash(i * 5) * .45), hash(i * 9) * 3, 0, TAU); d.fill(); d.strokeStyle = 'rgba(30,2,8,.5)'; d.lineWidth = 1; d.stroke(); } for (let i = 0; i < 170; i++) { d.strokeStyle = `rgba(244,220,196,${.16 + hash(i) * .3})`; d.lineWidth = .8 + hash(i * 3) * 1.6; const X = hash(i) * w, Y = hash(i * 5) * h; d.beginPath(); d.moveTo(X, Y); d.quadraticCurveTo(X + (hash(i * 2) - .5) * 180, Y + (hash(i * 4) - .5) * 120, X + (hash(i * 6) - .5) * 260, Y + (hash(i * 8) - .5) * 180); d.stroke(); } });
+function clotFill(pathFn, ox = 0, oy = 0) { ctx.save(); pathFn(); ctx.fillStyle = '#5a0a14'; ctx.fill(); ctx.save(); ctx.clip(); ctx.drawImage(clotCv(), ox - 30, oy - 20, 600, 347); ctx.restore(); pathFn(); ctx.strokeStyle = 'rgba(255,190,170,.45)'; ctx.lineWidth = 1.8; ctx.stroke(); ctx.restore(); }
+// a vessel cut across: coat, muscle in rings with its nuclei, elastic line and lining
+function ring(x, y, r, wt, lum = '#3a0c14', c = 1) { const cs = [[1, '#7a5648'], [.86, '#d8b09a'], [.68, '#a83a46'], [.2, '#f0d8c4'], [.12, '#e8a49c'], [0, lum]]; ctx.save(); for (const [f, q] of cs) { ctx.fillStyle = q; ctx.beginPath(); ctx.arc(x, y, r + wt * f, 0, TAU); ctx.fill(); }
+  const rows = wt > 14 ? 3 : wt > 8 ? 2 : 1; for (let q = 0; q < rows; q++) { const R = r + wt * (.3 + (q + .5) * .36 / rows), n = Math.round(R * TAU / 22); for (let i = 0; i < n; i++) { const a = (i + q * .5) / n * TAU; ctx.fillStyle = 'rgba(60,16,60,.7)'; ctx.beginPath(); ctx.ellipse(x + Math.cos(a) * R, y + Math.sin(a) * R, 6, Math.max(1, wt * .055), a + 1.57, 0, TAU); ctx.fill(); } }
+  const n = Math.round(r * TAU / 26); for (let i = 0; i < n; i++) { const a = i / n * TAU; ctx.fillStyle = 'rgba(96,50,130,.85)'; ctx.beginPath(); ctx.ellipse(x + Math.cos(a) * r, y + Math.sin(a) * r, 5, 1.8, a + 1.57, 0, TAU); ctx.fill(); } const g = ctx.createRadialGradient(x, y - r * .2, r * .2, x, y, r); g.addColorStop(0, 'rgba(150,40,44,.35)'); g.addColorStop(1, 'rgba(0,0,0,.35)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.restore(); }
+// the patient's own body from the 3D model, seen from the front: skin and bones drawn once, the vessels on top of them live
+const BK = 14, BX = -36, BY = 167;
+const bodyCv = () => cached('body', 72 * BK, 172 * BK, d => {
+  const tri = (geo, light, col, dark, rim) => { const P = geo.attributes.position.array, I = geo.index ? geo.index.array : null, n = I ? I.length : P.length / 3, L = []; for (let i = 0; i < n; i += 3) { const a = (I ? I[i] : i) * 3, b = (I ? I[i + 1] : i + 1) * 3, e = (I ? I[i + 2] : i + 2) * 3, ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[e] - P[a], vy = P[e + 1] - P[a + 1], vz = P[e + 2] - P[a + 2], nz = ux * vy - uy * vx; if (nz <= 0) continue; const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, l = Math.hypot(nx, ny, nz) || 1; L.push([(P[a + 2] + P[b + 2] + P[e + 2]) / 3, a, b, e, nz / l, (nx * -.35 + ny * .5 + nz * .8) / l]); } return {P, L, col, dark, rim}; };
+  const paint = (T, a) => { const o = document.createElement('canvas'); o.width = 72 * BK; o.height = 172 * BK; const q = o.getContext('2d'); let all = []; for (const t of T) for (const l of t.L) all.push([l, t]); all.sort((x, y) => x[0][0] - y[0][0]); for (const [[, A, B, E, nz, li], t] of all) { const P = t.P, u = clamp(li), f = t.rim ? 1 - nz : 0, c = t.dark.map((v, i) => Math.round(lerp(v, t.col[i], clamp(.15 + .85 * u)) + (t.rim ? f * 60 : 0))); q.fillStyle = q.strokeStyle = `rgb(${c})`; q.lineWidth = .8; q.beginPath(); for (const j of [A, B, E]) q.lineTo((P[j] - BX) * BK, (BY - P[j + 1]) * BK); q.closePath(); q.fill(); q.stroke(); } d.globalAlpha = a; d.drawImage(o, 0, 0); d.globalAlpha = 1; };
+  if (S.skin && S.skin.geo) paint([tri(S.skin.geo, 0, [196, 134, 112], [70, 38, 34], 1)], .62);
+  const B = S.parts.filter(p => p.c === 'bone' && p.geo && p.geo.attributes.position); if (B.length) paint(B.map(p => tri(p.geo, 0, [232, 220, 196], [96, 82, 66], 0)), .5);
+});
+// v: {x, y, h} center and height in body units shown in the rectangle R = [X, Y, w, h] of the picture
+const mapOf = (v, R) => { const k = R[3] / v.h; return {k, X: x => R[0] + R[2] / 2 + (x - v.x) * k, Y: y => R[1] + R[3] / 2 - (y - v.y) * k}; };
+const VIEWS = new Map();
+function vline(ob, m, i0 = 0, i1 = ob.n - 1, c = ctx) { const st = Math.max(1, Math.floor((i1 - i0) / 60)); c.beginPath(); for (let i = i0; i < i1; i += st) c.lineTo(m.X(ob.P[i * 3]), m.Y(ob.P[i * 3 + 1])); c.lineTo(m.X(ob.P[i1 * 3]), m.Y(ob.P[i1 * 3 + 1])); }
+function bodyView(v, R, o = {}) {
+  const m = mapOf(v, R), z = cv ? cv.width / W : 2, key = [v.x, v.y, v.h, R, o.kind, z].join(); let L0 = VIEWS.get(key);
+  if (!L0) { if (VIEWS.size > 5) VIEWS.delete(VIEWS.keys().next().value); L0 = document.createElement('canvas'); L0.width = Math.ceil(R[2] * z); L0.height = Math.ceil(R[3] * z); VIEWS.set(key, L0); const c = L0.getContext('2d'); c.scale(z, z); c.translate(-R[0], -R[1]);
+    const g = c.createRadialGradient(R[0] + R[2] / 2, R[1] + R[3] / 2, 20, R[0] + R[2] / 2, R[1] + R[3] / 2, R[3]); g.addColorStop(0, '#182630'); g.addColorStop(1, '#05090c'); c.fillStyle = g; c.fillRect(...R);
+  const cvb = bodyCv(); c.drawImage(cvb, m.X(BX), m.Y(BY), 72 * m.k, 172 * m.k); c.lineCap = c.lineJoin = 'round';
+  const x0 = v.x - R[2] / m.k / 2 - 2, x1 = v.x + R[2] / m.k / 2 + 2, y0 = v.y - v.h / 2 - 2, y1 = v.y + v.h / 2 + 2, L = S.ves.filter(b => b.P && (!o.kind || (b.kind === 'a') === (o.kind === 'a')) && (b.P[0] > x0 && b.P[0] < x1 && b.P[1] > y0 && b.P[1] < y1 || b.P[b.n * 3 - 3] > x0 && b.P[b.n * 3 - 3] < x1 && b.P[b.n * 3 - 2] > y0 && b.P[b.n * 3 - 2] < y1));
+  for (const pass of [0, 1, 2]) for (const b of L) { const w = Math.max(1, b.R[b.n >> 1] * 2 * m.k), a = b.kind === 'a'; c.strokeStyle = pass === 0 ? 'rgba(10,4,8,.8)' : pass === 1 ? a ? '#a02a34' : '#4a5aa8' : a ? 'rgba(255,170,160,.55)' : 'rgba(190,200,255,.5)'; c.lineWidth = pass === 0 ? w + 1.6 : pass === 1 ? w : w * .25; if (pass === 2 && w < 3) continue; vline(b, m, 0, b.n - 1, c); c.stroke(); }
+  }
+  ctx.save(); ctx.beginPath(); ctx.rect(...R); ctx.clip(); ctx.drawImage(L0, R[0], R[1], R[2], R[3]);
+  o.over && o.over(m); ctx.restore(); return m;
+}
+// the way from the heart to a point of a vessel, as body points: each branch joins its parent at the nearest place
+function wayTo(ob, u) { const out = []; let cur = ob, at0 = Math.round(clamp(u) * (ob.n - 1)), n = 0; const pt = (o, i) => [o.P[i * 3], o.P[i * 3 + 1], o.P[i * 3 + 2]], d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2, heart = [1.5, 121, 12];
+  while (cur && n++ < 14) { const par = cur.p && cur.p.P ? cur.p : null, ends = [0, cur.n - 1]; let e = 0, j = 0, bd = 1e9; for (const q of ends) { if (par) { for (let i = 0; i < par.n; i++) { const d = d2(pt(cur, q), pt(par, i)); if (d < bd) { bd = d; e = q; j = i; } } } else { const d = d2(pt(cur, q), heart); if (d < bd) { bd = d; e = q; } } }
+    const dir = e < at0 ? -1 : 1; for (let i = at0; dir < 0 ? i >= e : i <= e; i += dir * Math.min(3, Math.max(1, Math.abs(e - i)))) { out.push(pt(cur, i)); if (i === e) break; } cur = par; at0 = j; }
+  return out.reverse(); }
 function rbc(x, y, r, ang, col = '#c8242c', a = 1) {
-  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(ang); ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.42, 0, 0, TAU); ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(0, 0, r * 0.45, r * 0.18, 0, 0, TAU); ctx.fill(); ctx.restore();
+  if (K) { ctx.save(); ctx.translate(x, y); ctx.scale(.6, .6); K.rbc(0, 0, r * 1.35, ang + x * .013, col, a); ctx.restore(); return; }
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(ang); ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.42, 0, 0, TAU); ctx.fill(); ctx.restore();
 }
 function plt(x, y, r, act, a = 1) {
+  if (K) { ctx.save(); ctx.translate(x, y); ctx.scale(.6, .6); K.platelet(0, 0, r * 1.5, act ? .9 : .1, a); ctx.restore(); return; }
   ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = act ? '#e9d38a' : '#d9c7a0'; ctx.beginPath();
   if (act) { for (let i = 0; i < 10; i++) { const an = i / 10 * TAU, rr = i % 2 ? r * 0.55 : r * 1.25; ctx.lineTo(x + Math.cos(an) * rr, y + Math.sin(an) * rr); } ctx.closePath(); }
   else ctx.ellipse(x, y, r, r * 0.6, 0.4, 0, TAU);
@@ -150,7 +196,7 @@ function plt(x, y, r, act, a = 1) {
 }
 // Words always fit the picture: a line wider than the room (o.mw, or the picture) takes two or three lines, then gets a little
 // smaller; words near an edge move in instead of being cut off by it.
-function text(x, y, s, o = {}) { s = String(s); if (!s) return; ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.fillStyle = o.col || '#e8eef5'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+function text(x, y, s, o = {}) { s = String(s); if (!s) return; if (FX) { const ga = ctx.globalAlpha; WAIT.push(() => { ctx.globalAlpha = ga; text(x, y, s, o); }); return; } ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.fillStyle = o.col || '#e8eef5'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
   const room = Math.min(o.mw || W - 12, W - 12); let fs = o.fs || 21, L, w;
   for (;; fs--) { ctx.font = `${o.w || 700} ${fs}px system-ui,-apple-system,sans-serif`; L = ['']; for (const q of s.split(' ')) { const l = L[L.length - 1], t = l ? l + ' ' + q : q; if (l && ctx.measureText(t).width > room) L.push(q); else L[L.length - 1] = t; }
     w = Math.max(...L.map(l => ctx.measureText(l).width)); if (fs <= 11 || (w <= room && L.length <= (o.ml || 3))) break; }
@@ -158,9 +204,9 @@ function text(x, y, s, o = {}) { s = String(s); if (!s) return; ctx.save(); ctx.
   if (o.bg) { ctx.fillStyle = o.bg; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0 - 6, y - h / 2, w + 12, h, 6) : ctx.rect(x0 - 6, y - h / 2, w + 12, h); ctx.fill(); ctx.fillStyle = o.col || '#e8eef5'; }
   L.forEach((l, i) => { const lw = ctx.measureText(l).width; ctx.fillText(l, x0 + (o.al === 'left' ? 0 : o.al === 'right' ? w - lw : (w - lw) / 2), y + (i - (L.length - 1) / 2) * lh); }); ctx.restore(); }
 function label(x, y, s, tx, ty, o = {}) {   // text at (x,y) with a leader to (tx,ty)
-  if (!LAB) return; ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.strokeStyle = o.lc || 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke();
+  if (!LAB) return; if (FX) { const ga = ctx.globalAlpha; WAIT.push(() => { ctx.globalAlpha = ga; label(x, y, s, tx, ty, o); }); return; } ctx.save(); ctx.globalAlpha *= o.a ?? 1; ctx.strokeStyle = o.lc || 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke();
   ctx.fillStyle = o.lc || '#fff'; ctx.beginPath(); ctx.arc(tx, ty, 3, 0, TAU); ctx.fill(); ctx.restore();
-  text(x, y, s, {fs:o.fs || 19, bg:'rgba(6,12,18,.82)', col:o.col || '#f2f6fa', a:o.a, al:o.al});
+  text(x, y, s, {fs:o.fs || 19, bg:'rgba(6,12,18,.82)', col:o.col || '#f2f6fa', a:o.a, al:o.al, mw:o.mw});
 }
 function glow(x, y, r, col, a = 0.5) { ctx.save(); const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, rgba(col, a)); g.addColorStop(1, rgba(col, 0)); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); ctx.restore(); }
 function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; }
@@ -203,47 +249,42 @@ function drawVessel(o, t, dt) {
   // o: {type, kind:'a'|'v', g, fx, cat, open, mono, labels:true}
   const P = profile(o), ven = o.kind === 'v', g = o.g, ty = o.type; const L0 = o.labels; o = {...o, labels:o.labels && o.mode !== 'tx'};
   bg(ven ? '#11101c' : '#1b0e12', '#060507');
-  // connective tissue with fat lobules
-  ctx.save(); for (let i = 0; i < 26; i++) { const x = hash(i) * W, y = hash(i + 9) < 0.5 ? hash(i + 3) * 70 + 4 : H - hash(i + 5) * 66 - 4; ctx.fillStyle = 'rgba(233,194,90,.10)'; ctx.beginPath(); ctx.ellipse(x, y, 22 + hash(i + 2) * 18, 14 + hash(i + 4) * 10, hash(i) * 3, 0, TAU); ctx.fill(); } ctx.restore();
-  // wall: adventitia, media, intima (veins: thin media); the wall thins over an aneurysm
-  const thin = x => ty === 'aneur' ? 1 - 0.55 * g * Math.exp(-(((x - LX) / 120) ** 2)) : 1;
+  tissue(); ctx.drawImage(fatCv(), 0, 0, W, H);
+  // wall: outer coat with collagen, muscle with its nuclei, elastic line, lining (veins: thin muscle); the wall thins over an aneurysm
+  const thin = x => ty === 'aneur' ? 1 - 0.55 * g * Math.exp(-(((x - LX) / 120) ** 2)) : 1, sq = x => ty === 'spasm' ? 1 + 0.8 * g * Math.exp(-(((x - LX) / 170) ** 2)) : 1;
   const mt = ven ? 9 : 20, at_ = ven ? 11 : 13;
   for (const [arr, sg] of [[P.top, 1], [P.bot, -1]]) {
-    const pts = P.xs.map((x, i) => thin(x));
-    ctx.save(); ctx.fillStyle = ven ? '#8c7a9a' : '#c48a7c'; ctx.beginPath();
-    for (let i = 0; i < P.N; i++) ctx.lineTo(P.xs[i], arr[i] - sg * (3 + mt + at_) * pts[i]); for (let i = P.N - 1; i >= 0; i--) ctx.lineTo(P.xs[i], arr[i] - sg * (3 + mt) * pts[i]); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = ven ? '#6a5d98' : (ty === 'spasm' ? '#c23848' : '#a83a46'); ctx.beginPath();
-    for (let i = 0; i < P.N; i++) ctx.lineTo(P.xs[i], arr[i] - sg * (3 + mt * (ty === 'spasm' ? 1 + 0.8 * g * Math.exp(-(((P.xs[i] - LX) / 170) ** 2)) : 1)) * pts[i]); for (let i = P.N - 1; i >= 0; i--) ctx.lineTo(P.xs[i], arr[i] - sg * 3); ctx.closePath(); ctx.fill();
-    // smooth muscle nuclei in the media
-    ctx.fillStyle = 'rgba(40,10,30,.45)'; for (let i = 0; i < 34; i++) { const x = (i * 17.3 + (sg > 0 ? 5 : 11)) % 610, k = clamp((x + 10) / 10.4, 0, P.N - 1.001) | 0; const sq = ty === 'spasm' ? 1 - 0.5 * g * Math.exp(-(((x - LX) / 170) ** 2)) : 1; ctx.beginPath(); ctx.ellipse(x, arr[k] - sg * (3 + mt * 0.5) * pts[k], 6 * sq, 2.2 / sq, 0, 0, TAU); ctx.fill(); }
-    ctx.strokeStyle = '#f3c8c8'; ctx.lineWidth = 3; ctx.beginPath(); for (let i = 0; i < P.N; i++) ctx.lineTo(P.xs[i], arr[i]); ctx.stroke(); ctx.restore();
+    const band = (a, b, col) => { ctx.fillStyle = col; ctx.beginPath(); for (let i = 0; i < P.N; i++) ctx.lineTo(P.xs[i], arr[i] - sg * a(P.xs[i])); for (let i = P.N - 1; i >= 0; i--) ctx.lineTo(P.xs[i], arr[i] - sg * b(P.xs[i])); ctx.closePath(); ctx.fill(); };
+    const M = x => (3 + mt * sq(x)) * thin(x), O = x => (3 + mt * sq(x) + at_) * thin(x); ctx.save();
+    band(x => O(x) + 2.5, M, ven ? '#3a2c48' : '#4a2620'); band(O, M, ven ? '#a896b4' : '#d0a08c'); band(M, x => 2, ven ? '#6a5d98' : ty === 'spasm' ? '#b83444' : '#a23642'); band(x => M(x) * .62, x => M(x) * .3, ven ? '#8074ac' : '#bc5058'); band(x => 5, x => 2.6, '#ecd4bc'); band(x => 2.8, x => -1.5, ven ? '#c4b0dc' : '#eeb0a6');
+    ctx.lineWidth = 1; for (let k = 0; k < 3; k++) { ctx.strokeStyle = 'rgba(255,236,214,.4)'; ctx.beginPath(); for (let x = -10; x <= 610; x += 8) { const a = M(x), b = O(x); ctx.lineTo(x, at(P, arr, x) - sg * (lerp(a, b, (k + .5) / 3) + Math.sin(x / 13 + k * 2) * 1.2)); } ctx.stroke(); }
+    const rows = ven ? 1 : 2; for (let q = 0; q < rows; q++) for (let i = 0; i < 24; i++) { const x = i * 26 + q * 13 + (sg > 0 ? 5 : 11), d = M(x) * (rows > 1 ? .4 + q * .32 : .6), z = 1 / sq(x), y = at(P, arr, x) - sg * d, an = Math.atan2(at(P, arr, x + 6) - at(P, arr, x - 6), 12); ctx.fillStyle = 'rgba(44,10,44,.65)'; ctx.beginPath(); ctx.ellipse(x, y, 7.5 * z, (ven ? 1.5 : 2) / z, an, 0, TAU); ctx.fill(); }
+    for (let i = 0; i < 16; i++) { const x = i * 40 + (sg > 0 ? 9 : 27), an = Math.atan2(at(P, arr, x + 6) - at(P, arr, x - 6), 12); ctx.fillStyle = 'rgba(98,52,134,.9)'; ctx.beginPath(); ctx.ellipse(x, at(P, arr, x) - sg * .5, 7, 2.2, an, 0, TAU); ctx.fill(); }
+    ctx.restore();
   }
   // lumen
-  ctx.save(); ctx.fillStyle = ven ? '#26101e' : '#3a0c14'; ctx.beginPath(); for (let i = 0; i < P.N; i++) ctx.lineTo(P.xs[i], P.top[i] + 1.5); for (let i = P.N - 1; i >= 0; i--) ctx.lineTo(P.xs[i], P.bot[i] - 1.5); ctx.closePath(); ctx.fill(); ctx.restore();
+  ctx.save(); { const lg = ctx.createLinearGradient(0, VY - R0, 0, VY + R0); lg.addColorStop(0, ven ? '#1a0a18' : '#24060c'); lg.addColorStop(.5, ven ? '#3e1a34' : '#5a141e'); lg.addColorStop(1, ven ? '#1a0a18' : '#24060c'); ctx.fillStyle = lg; } ctx.beginPath(); for (let i = 0; i < P.N; i++) ctx.lineTo(P.xs[i], P.top[i] + 1.5); for (let i = P.N - 1; i >= 0; i--) ctx.lineTo(P.xs[i], P.bot[i] - 1.5); ctx.closePath(); ctx.fill(); ctx.restore();
   // venous valves
   if (ven) for (const vx of [140, 470]) { ctx.save(); ctx.fillStyle = 'rgba(176,186,230,.85)'; for (const s of [-1, 1]) { const yw = s < 0 ? at(P, P.top, vx) : at(P, P.bot, vx); ctx.beginPath(); ctx.moveTo(vx - 14, yw); ctx.quadraticCurveTo(vx + 26, yw - s * (-30), vx + 50, VY + s * 8); ctx.quadraticCurveTo(vx + 14, yw - s * (-16), vx - 2, yw); ctx.fill(); } ctx.restore(); }
   // ---- lesion drawing (under the cells) ----
   let block = null;   // x range where cells cannot pass
   if (ty === 'sten' || ty === 'occl') {
     // plaque: fibrous cap over a yellow lipid core with cholesterol clefts, under the intima
-    const pg = g * (1 - (o.open || 0) * 0.85); ctx.save(); ctx.fillStyle = '#e6cf86'; ctx.beginPath();
-    for (let i = 0; i < P.N; i++) ctx.lineTo(P.xs[i], VY - R0); for (let i = P.N - 1; i >= 0; i--) ctx.lineTo(P.xs[i], P.top[i]); ctx.closePath(); ctx.fill();
-    if (pg > 0.2) { ctx.fillStyle = '#f0e2a6'; ctx.beginPath(); ctx.ellipse(LX - 6, VY - R0 + 30 * pg, 58 * pg, 14 * pg, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.5; for (let k = 0; k < 6; k++) { const x = LX - 40 * pg + k * 14 * pg; ctx.beginPath(); ctx.moveTo(x, VY - R0 + 24 * pg); ctx.lineTo(x + 8, VY - R0 + 34 * pg); ctx.stroke(); } }
+    const pg = g * (1 - (o.open || 0) * 0.85); ctx.save(); const out = (m = 0) => { ctx.beginPath(); for (let i = 0; i < P.N; i++) ctx.lineTo(P.xs[i], VY - R0 - 1); for (let i = P.N - 1; i >= 0; i--) ctx.lineTo(P.xs[i], Math.max(VY - R0 - 1, P.top[i] - m)); ctx.closePath(); };
+    out(); ctx.fillStyle = '#ecd8c0'; ctx.fill(); if (pg > .12) { out(9 * pg); const pgd = ctx.createLinearGradient(0, VY - R0, 0, VY - R0 + 70 * pg); pgd.addColorStop(0, '#c89030'); pgd.addColorStop(1, '#f0d480'); ctx.fillStyle = pgd; ctx.fill(); ctx.save(); out(9 * pg); ctx.clip();
+      for (let k = 0; k < 90; k++) { const x = LX + (hash(k) - .5) * 280, y = VY - R0 + hash(k * 3) * 72 * pg, rr = 3 + hash(k * 7) * 5; if (k % 4) { ctx.fillStyle = 'rgba(255,240,190,.75)'; ctx.beginPath(); ctx.arc(x, y, rr, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(140,90,30,.5)'; ctx.lineWidth = .8; ctx.stroke(); if (k % 3 === 0) { ctx.fillStyle = 'rgba(80,40,110,.8)'; ctx.beginPath(); ctx.arc(x + 1, y, rr * .35, 0, TAU); ctx.fill(); } } else { ctx.strokeStyle = 'rgba(255,255,250,.9)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 13, y + (hash(k * 5) - .5) * 9); ctx.stroke(); } } ctx.restore(); }
     ctx.restore();
     if (o.labels && pg > 0.4) { label(LX - 150, 44, 'Plaque: lipid core', LX - 10, VY - R0 + 28 * pg); label(LX + 150, 44, 'Fibrous cap', LX + 40, at(P, P.top, LX + 40) - 2); }
     if (ty === 'occl') {   // thrombus on the plaque closes the remaining lumen
       const th = clamp((g - 0.35) / 0.65) * (1 - (o.clear || 0));
-      if (th > 0) { ctx.save(); ctx.fillStyle = '#5c0a18'; ctx.beginPath(); const x0 = LX - 70, x1 = LX - 70 + 160 * th; ctx.moveTo(x0, at(P, P.top, x0)); for (let x = x0; x <= x1; x += 8) ctx.lineTo(x, at(P, P.top, x)); for (let x = x1; x >= x0; x -= 8) ctx.lineTo(x, lerp(at(P, P.top, x), at(P, P.bot, x), th)); ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = 'rgba(240,232,216,.55)'; ctx.lineWidth = 1.2; for (let k = 0; k < 12; k++) { const x = x0 + hash(k) * (x1 - x0); ctx.beginPath(); ctx.moveTo(x, at(P, P.top, x) + 6); ctx.lineTo(x + 18 * (hash(k + 4) - 0.5), lerp(at(P, P.top, x), at(P, P.bot, x), th) - 6); ctx.stroke(); }
-        ctx.restore(); if (th > 0.9) block = [x0, x1]; if (o.labels && th > 0.5) label(LX + 120, H - 26, 'Thrombus (clot)', LX + 20, lerp(at(P, P.top, LX + 20), at(P, P.bot, LX + 20), 0.6)); }
+      if (th > 0) { const x0 = LX - 70, x1 = LX - 70 + 160 * th; clotFill(() => { ctx.beginPath(); ctx.moveTo(x0, at(P, P.top, x0)); for (let x = x0; x <= x1; x += 8) ctx.lineTo(x, at(P, P.top, x)); for (let x = x1; x >= x0; x -= 8) ctx.lineTo(x, lerp(at(P, P.top, x), at(P, P.bot, x), th) + 2.5 * Math.sin(x / 9)); ctx.closePath(); }); if (th > 0.9) block = [x0, x1]; if (o.labels && th > 0.5) label(LX + 120, H - 26, 'Thrombus (clot)', LX + 20, lerp(at(P, P.top, LX + 20), at(P, P.bot, LX + 20), 0.6)); }
     }
   }
   if (ty === 'clotV') {
     const len = 30 + 330 * g * (1 - (o.clear || 0)), x0 = 150, th = 0.72 * Math.min(1, g * 1.4) * (1 - (o.clear || 0));
-    if (len > 32 && th > 0.02) { ctx.save(); ctx.fillStyle = '#5a0a1a'; ctx.beginPath(); ctx.moveTo(x0, at(P, P.bot, x0)); for (let x = x0; x <= x0 + len; x += 8) ctx.lineTo(x, at(P, P.bot, x) - (at(P, P.bot, x) - at(P, P.top, x)) * th * Math.min(1, (x0 + len - x) / 60 + 0.25)); for (let x = x0 + len; x >= x0; x -= 8) ctx.lineTo(x, at(P, P.bot, x)); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = 'rgba(240,232,216,.5)'; ctx.lineWidth = 1.2; for (let k = 0; k < 14; k++) { const x = x0 + hash(k) * len; ctx.beginPath(); ctx.moveTo(x, at(P, P.bot, x) - 4); ctx.lineTo(x + 14, at(P, P.bot, x) - 40 * th); ctx.stroke(); } ctx.restore();
+    if (len > 32 && th > 0.02) { clotFill(() => { ctx.beginPath(); ctx.moveTo(x0, at(P, P.bot, x0)); for (let x = x0; x <= x0 + len; x += 6) ctx.lineTo(x, at(P, P.bot, x) - (at(P, P.bot, x) - at(P, P.top, x)) * th * Math.min(1, Math.sqrt(Math.max(0, x0 + len - x) / 60), Math.sqrt((x - x0) / 14 + .05)) + 2.5 * Math.sin(x / 11)); for (let x = x0 + len; x >= x0; x -= 8) ctx.lineTo(x, at(P, P.bot, x)); ctx.closePath(); });
       if (o.labels) label(330, 30, 'Red (fibrin) clot', x0 + len * 0.5, at(P, P.bot, x0 + len * 0.5) - 20 * th); }
-    if (o.embolus) { const u = ((t * 0.18) % 1), ex = x0 + len + u * (620 - x0 - len); ctx.save(); ctx.fillStyle = '#6a0c1e'; ctx.beginPath(); ctx.ellipse(ex, VY + 8 * Math.sin(t * 2), 34, 15, 0.1 * Math.sin(t), 0, TAU); ctx.fill(); ctx.restore(); if (o.labels) label(ex > 420 ? ex - 90 : ex + 80, H - 24, 'Embolus to the lungs', ex, VY + 12); }
+    if (o.embolus) { const u = ((t * 0.18) % 1), ex = x0 + len + u * (620 - x0 - len); kd(G => G.clot(ex / .6, (VY + 8 * Math.sin(t * 2)) / .6, 58, 27, 1, 4)); if (o.labels) label(ex > 420 ? ex - 90 : ex + 80, H - 24, 'Embolus to the lungs', ex, VY + 12); }
   }
   if (ty === 'aneur' && g > 0.4) {
     // laminated mural thrombus lining the sac
@@ -261,7 +302,7 @@ function drawVessel(o, t, dt) {
     }
   }
   if (ty === 'compress') {
-    const a = g * (1 - (o.open || 0)); ctx.save(); ctx.fillStyle = '#9a5a4a'; ctx.beginPath(); ctx.ellipse(LX, VY - R0 - 70 + 52 * a, 110, 62, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 2; for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.moveTo(LX - 90 + k * 28, VY - R0 - 120 + 52 * a); ctx.lineTo(LX - 80 + k * 28, VY - R0 - 30 + 52 * a); ctx.stroke(); } ctx.restore();
+    const a = g * (1 - (o.open || 0)); const nm = o.compName || '', cy = VY - R0 - 70 + 52 * a; ctx.save(); if (/artery|SMA/.test(nm)) ring(LX, cy, 40, 20); else { const mus = /muscle|compartment|scalene|ligament|uterus/i.test(nm), el = () => { ctx.beginPath(); ctx.ellipse(LX, cy, 110, 62, 0, 0, TAU); }; el(); ctx.fillStyle = '#5a2a2a'; ctx.fill(); ctx.save(); ctx.beginPath(); ctx.ellipse(LX, cy, 106, 58, 0, 0, TAU); ctx.clip(); if (/hematoma/i.test(nm)) ctx.drawImage(clotCv(), LX - 150, cy - 80, 420, 243); else if (mus) { ctx.fillStyle = '#7a2a30'; ctx.fillRect(LX - 110, cy - 62, 220, 124); for (let k = 0; k < 70; k++) { const x = LX - 104 + (k % 10) * 23 + (Math.floor(k / 10) % 2) * 11, y = cy - 56 + Math.floor(k / 10) * 19; ctx.fillStyle = k % 4 ? '#c25a5c' : '#b04c50'; ctx.beginPath(); ctx.ellipse(x, y, 10.5, 9, hash(k), 0, TAU); ctx.fill(); ctx.fillStyle = '#5a2a70'; ctx.beginPath(); ctx.ellipse(x + 8, y + 4, 2.6, 1.4, 1, 0, TAU); ctx.fill(); } } else kd(G => { for (let k = 0; k < 60; k++) { const q = Math.sqrt(k / 60), b = k * 2.4; G.cell(LX / .6 + Math.cos(b) * q * 176, cy / .6 + Math.sin(b) * q * 96, 19, 15, {fill: k % 5 ? '#b088bc' : '#c494b4', edge: '#4a2a58', nr: .5, seed: k, wob: .12, org: 0}); } }); ctx.restore(); } ctx.restore();
     if (o.labels) label(LX + 190, 30, o.compName || 'Structure pressing on it', LX + 70, VY - R0 - 40 + 52 * a);
   }
   if (ty === 'spasm' && o.labels && g > 0.3) label(LX + 170, 30, 'Smooth muscle contracted', LX + 60, at(P, P.top, LX + 60) - 14);
@@ -269,7 +310,7 @@ function drawVessel(o, t, dt) {
   if (ty === 'bleed') {
     hole = g * (1 - (o.open || 0)); const hx = LX;
     // haematoma outside the wall
-    ctx.save(); ctx.fillStyle = 'rgba(110,12,28,.85)'; ctx.beginPath(); ctx.ellipse(hx + 10, VY - R0 - 54, 40 + 130 * g, 18 + 36 * g, 0, 0, TAU); ctx.fill(); ctx.restore();
+    clotFill(() => { const A = 40 + 130 * g, B = 18 + 36 * g; ctx.beginPath(); for (let q = 0; q <= 40; q++) { const a = q / 40 * TAU, w = 1 + .05 * Math.sin(a * 5) + .04 * Math.sin(a * 3 + 1); ctx.lineTo(hx + 10 + Math.cos(a) * A * w, VY - R0 - 54 + Math.sin(a) * B * w); } ctx.closePath(); });
     if (hole > 0.05) { ctx.save(); ctx.fillStyle = ven ? '#26101e' : '#3a0c14'; ctx.fillRect(hx - 14 * hole, VY - R0 - 40, 28 * hole, 42); ctx.restore(); }
     if (o.labels) { label(hx + 200, H - 26, ven ? 'Dark blood welling out' : 'Bright blood spurting with each beat', hx + 8, VY - R0 - 8); label(hx - 190, 30, 'Hematoma', hx - 40, VY - R0 - 54); }
   }
@@ -314,7 +355,7 @@ function drawTx(o, P, t) {
   const wire = (col = '#cfd8e0') => { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-10, VY + 4); for (let x = -10; x <= x1; x += 10) ctx.lineTo(x, (at(P, P.top, x) + at(P, P.bot, x)) / 2 + 4); ctx.stroke(); ctx.restore(); };
   if (c === 'endo') {
     wire(); const bal = clamp((fx - 0.33) * 3), st = clamp((fx - 0.55) * 2.5);
-    if (bal > 0 && bal < 1 || (fx > 0.33 && fx < 0.7)) { const r = lerp(6, R0 * 0.9, Math.sin(Math.min(1, bal) * Math.PI)); ctx.save(); ctx.fillStyle = 'rgba(120,200,255,.55)'; ctx.beginPath(); ctx.ellipse(LX, VY, 110, r, 0, 0, TAU); ctx.fill(); ctx.restore(); if (o.labels) label(LX - 170, H - 24, 'Balloon', LX - 70, VY + r * 0.6); }
+    if (bal > 0 && bal < 1 || (fx > 0.33 && fx < 0.7)) { const r = lerp(6, R0 * 0.9, Math.sin(Math.min(1, bal) * Math.PI)); ctx.save(); { const bg_ = ctx.createLinearGradient(0, VY - r, 0, VY + r); bg_.addColorStop(0, 'rgba(210,236,255,.85)'); bg_.addColorStop(.4, 'rgba(110,180,230,.55)'); bg_.addColorStop(1, 'rgba(40,90,140,.75)'); ctx.fillStyle = bg_; } ctx.beginPath(); ctx.ellipse(LX, VY, 110, r, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(230,246,255,.8)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore(); if (o.labels) label(LX - 170, H - 24, 'Balloon', LX - 70, VY + r * 0.6); }
     if (st > 0) { ctx.save(); ctx.strokeStyle = 'rgba(220,230,240,.9)'; ctx.lineWidth = 2; for (let x = LX - 110; x < LX + 110; x += 14) { const a = at(P, P.top, x) + 3, b = at(P, P.bot, x) - 3; ctx.globalAlpha = st; ctx.beginPath(); ctx.moveTo(x, a); ctx.lineTo(x + 14, b); ctx.moveTo(x + 14, a); ctx.lineTo(x, b); ctx.stroke(); } ctx.restore(); if (o.labels) label(LX + 170, 30, 'Stent holds it open', LX + 60, at(P, P.top, LX + 60) + 6); }
   }
   if (c === 'graft') {
@@ -329,11 +370,11 @@ function drawTx(o, P, t) {
   }
   if (c === 'retrieve') {
     wire(); const pull = clamp((fx - 0.4) * 2.2), x = lerp(LX + 60, -40, pull);
-    if (fx > 0.3) { ctx.save(); ctx.strokeStyle = '#d8e0ea'; ctx.lineWidth = 1.6; for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.ellipse(x - 30 + k * 10, VY, 6, R0 * 0.5, 0, 0, TAU); ctx.stroke(); } if (pull > 0) { ctx.fillStyle = '#5c0a18'; ctx.beginPath(); ctx.ellipse(x, VY, 50, 26, 0, 0, TAU); ctx.fill(); } ctx.restore(); if (o.labels) label(x + 60 > 560 ? 470 : x + 110, H - 24, 'Clot pulled out', x, VY + 10); }
+    if (fx > 0.3) { ctx.save(); ctx.strokeStyle = '#d8e0ea'; ctx.lineWidth = 1.6; for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.ellipse(x - 30 + k * 10, VY, 6, R0 * 0.5, 0, 0, TAU); ctx.stroke(); } if (pull > 0) { kd(G => G.clot(x / .6, VY / .6, 84, 44, 1, 5)); } ctx.restore(); if (o.labels) label(x + 60 > 560 ? 470 : x + 110, H - 24, 'Clot pulled out', x, VY + 10); }
   }
   if (c === 'bypass') {
-    const d = clamp(fx * 1.6); ctx.save(); ctx.strokeStyle = 'rgba(232,212,190,.95)'; ctx.lineWidth = 26; ctx.lineCap = 'round'; ctx.beginPath(); const a0 = LX - 200, a1 = LX + 200;
-    for (let k = 0; k <= 40 * d; k++) { const u = k / 40, x = lerp(a0, a1, u), y = VY - R0 - 10 - Math.sin(u * Math.PI) * 70; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); ctx.restore();
+    const d = clamp(fx * 1.6), a0 = LX - 200, a1 = LX + 200; ctx.save(); for (const [gc, gw] of [['#6a4a3e', 33], ['#e0c4b0', 30], ['#b04a54', 25], ['#4a1018', 17]]) { ctx.strokeStyle = gc; ctx.lineWidth = gw; ctx.lineCap = 'round'; ctx.beginPath();
+    for (let k = 0; k <= 40 * d; k++) { const u = k / 40, x = lerp(a0, a1, u), y = VY - R0 - 10 - Math.sin(u * Math.PI) * 70; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); } ctx.restore();
     if (d >= 1) { for (let k = 0; k < 9; k++) { const u = (hash(k) + t * 0.6) % 1, x = lerp(a0, a1, u), y = VY - R0 - 10 - Math.sin(u * Math.PI) * 70; rbc(x, y, 8, Math.cos(u * Math.PI) * -0.8, '#c8242c'); } if (o.labels) label(LX, 22, 'Bypass graft carries blood around', LX, VY - R0 - 75); }
   }
   if (c === 'cea') { const lift = clamp((fx - 0.2) * 1.8); if (lift > 0 && lift < 1) { ctx.save(); ctx.fillStyle = '#e6cf86'; ctx.beginPath(); ctx.ellipse(LX, VY - R0 - 30 - 80 * lift, 100, 20, 0, 0, TAU); ctx.fill(); ctx.restore(); if (o.labels) label(LX + 180, 30, 'Plaque peeled out', LX + 60, VY - R0 - 30 - 80 * lift); } }
@@ -368,27 +409,28 @@ function drawMonitor(v, t) {
   box(30, 'HR', String(v.hr), '#5fe08a', v.hr > 110 || v.hr < 50);
   box(110, 'ABP (MAP ' + map + ')', `${v.sbp}/${v.dbp}`, '#ff5a5a', map < 65 || v.sbp > 180);
   box(190, 'SpO₂', v.spo2 + '%', '#5ad0ff', v.spo2 < 92);
-  text(440, 284, `RR ${v.rr ?? '–'}   T ${v.t ?? '–'}°`, {al:'left', fs:16, col:'#d8e6ee'}); text(440, 306, `Lactate ${v.lac ?? '–'}`, {al:'left', fs:16, col:v.lac > 2 ? '#ffb347' : '#d8e6ee'}); text(440, 326, `Urine ${v.uop ?? '–'} mL/h`, {al:'left', fs:16, col:v.uop < 30 ? '#ffb347' : '#d8e6ee'});
+  text(440, 284, `RR ${v.rr ?? '–'}   T ${v.t ? (v.t * 1.8 + 32).toFixed(1) : '–'} °F`, {al:'left', fs:16, col:'#d8e6ee'}); text(440, 306, `Lactate ${v.lac ?? '–'}`, {al:'left', fs:16, col:v.lac > 2 ? '#ffb347' : '#d8e6ee'}); text(440, 326, `Urine ${v.uop ?? '–'} mL/h`, {al:'left', fs:16, col:v.uop < 30 ? '#ffb347' : '#d8e6ee'});
   if (ph < 0.08) glow(560, 50, 20, '#5fe08a', 0.5);
 }
 function chainOf(ob) { const ch = []; let o = ob, n = 0; while (o && n++ < 12) { ch.unshift(o); o = o.p; } return ch; }
 function drawRoute(st, t) {
-  bg('#0c1418', '#040608'); const ob = S.vk[st.l.v], ven = ob.kind !== 'a';
-  let ch = chainOf(ob); if (ch.length > 6) ch = [ch[0], {name:'…'}, ...ch.slice(-4)];
-  const nodes = ven ? [...ch.slice().reverse().map(o => o.name), 'Heart (right atrium)'] : ['Heart (left ventricle)', ...ch.map(o => o.name)];
-  const kids = (ob.children || []).slice(0, 3).map(c => short(c.name));
-  const n = nodes.length, li = ven ? 0 : n - 1;
-  const pos = nodes.map((_, i) => { const cols = Math.min(n, 4); const r = Math.floor(i / cols), cI = i % cols, x = r % 2 ? W - 80 - cI * ((W - 160) / Math.max(1, cols - 1)) : 80 + cI * ((W - 160) / Math.max(1, cols - 1)); return [cols === 1 ? W / 2 : x, 88 + r * 120]; });
-  ctx.save(); ctx.strokeStyle = ven ? '#5a6ab8' : '#b8323c'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); pos.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore();
-  // a drop of blood travelling the route, stopping at the lesion
-  const tot = pos.length - 1, u = Math.min(tot, (t * 0.8) % (tot + 1.5)); const i0 = Math.min(tot - 1, Math.floor(u)), f = u - i0;
-  const dp = tot > 0 ? [lerp(pos[i0][0], pos[i0 + 1][0], Math.min(1, f)), lerp(pos[i0][1], pos[i0 + 1][1], Math.min(1, f))] : pos[0];
-  pos.forEach((p, i) => { const les = i === li; if (les) glow(p[0], p[1], 46, '#ffd166', 0.35 + 0.25 * Math.sin(t * 4)); ctx.save(); ctx.fillStyle = les ? '#ffd166' : '#1c2a33'; ctx.strokeStyle = '#9fd8ea'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p[0], p[1], les ? 13 : 9, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore();
-    const nm = short(nodes[i]); text(p[0], p[1] + (i % 2 ? -17 : 17), nm, {fs:16, up:i % 2, dn:!(i % 2), mw:nodes.length > 4 ? 150 : 200, bg:'rgba(6,12,18,.85)', col:les ? '#ffe9b0' : '#e8eef5'}); });
-  rbc(dp[0], dp[1], 11, t * 2, ven ? '#7a1a3a' : '#e0303a');
-  if (kids.length && !ven) text(W / 2, H - 16, 'Branches beyond: ' + kids.join(', '), {fs:15, col:'#b8c8d2', bg:'rgba(6,12,18,.85)'});
-  title(ven ? 'Route back to the heart' : 'Route from the heart');
+  const ob = S.vk[st.l.v], ven = ob.kind !== 'a', way = st._way || (st._way = wayTo(ob, st.l.u ?? .5)), at0 = C.vPoint(st.l.v, st.l.u ?? .5);
+  bg('#0c1418', '#040608'); tissue();
+  let ch = chainOf(ob); if (ch.length > 5) ch = [ch[0], ...ch.slice(-4)];
+  const ys = way.map(p => p[1]).concat(at0.y), y0 = Math.min(...ys), y1 = Math.max(...ys), h = clamp((y1 - y0) * 1.35 + 14, 46, 172), LW = 330;
+  const flow = (m, w) => { ctx.lineCap = ctx.lineJoin = 'round'; for (const [q, lw] of [[ven ? '#1a2050' : '#4a0a10', w + 3], [ven ? '#7a8cf0' : '#ff4a50', w], ['rgba(255,255,255,.55)', w * .25]]) { ctx.strokeStyle = q; ctx.lineWidth = lw; ctx.beginPath(); for (const p of way) ctx.lineTo(m.X(p[0]), m.Y(p[1])); ctx.stroke(); }
+    let L = 0; const D = [0]; for (let i = 1; i < way.length; i++) D.push(L += Math.hypot(way[i][0] - way[i - 1][0], way[i][1] - way[i - 1][1])); for (let i = 0; i < 9; i++) { let u = (i / 9 + t * .11) % 1; if (ven) u = 1 - u; const d = u * L; let j = 1; while (j < D.length - 1 && D[j] < d) j++; const f = (d - D[j - 1]) / ((D[j] - D[j - 1]) || 1), a = way[j - 1], b = way[j] || a; rbc(m.X(lerp(a[0], b[0], f)), m.Y(lerp(a[1], b[1], f)), clamp(w * 1.1, 5, 13), t * 2 + i, ven ? '#8a2a5a' : '#e0303a'); }
+    const X = m.X(at0.x), Y = m.Y(at0.y), pu = 12 + 3 * Math.sin(t * 4); glow(X, Y, 34, '#ffd166', .5); ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X, Y, pu, 0, TAU); ctx.stroke(); };
+  const xs = way.map(p => p[0]), cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+  const bodyX = cx + 46 / (H / h), m1 = bodyView({x: bodyX, y: (y0 + y1) / 2, h}, [0, 0, LW, H], {kind: ven ? 'v' : 'a', over: m => { kd(G => { G.art && G.art('heart', m.X(1.5) / .6, m.Y(121) / .6, 13 * m.k / .6, {a: .9}); }); flow(m, clamp(H / h * 1.1, 3, 7)); }});
+  const zh = clamp(vR(ob) * 60, 15, 34); bodyView({x: at0.x, y: at0.y, h: zh}, [LW + 6, 0, W - LW - 6, H], {kind: ven ? 'v' : 'a', over: m => flow(m, clamp(vR(ob) * 2 * m.k, 5, 24))});
+  // the names along the way, in the order the blood passes them
+  const names = [[ven ? 'Heart (right atrium)' : 'Heart (left ventricle)', [1.5, 121]], ...ch.map((o, i) => { const i2 = o === ob ? null : o.n >> 1; return [short(o.name), i2 == null ? [at0.x, at0.y] : [o.P[i2 * 3], o.P[i2 * 3 + 1]], o === ob]; })]; const n = names.length, down = names[n - 1][1][1] < 121, step = Math.min(62, (H - 66) / Math.max(1, n - 1));
+  names.forEach(([nm, p, les], i) => { const y = down ? 48 + i * step : H - 30 - i * step; label(250, y, nm, clamp(m1.X(p[0]), 4, LW - 4), clamp(m1.Y(p[1]), 4, H - 4), {fs: 15, col: les ? '#ffe9b0' : '#e8eef5', lc: les ? '#ffd166' : 'rgba(255,255,255,.6)', mw: 150}); });
+  const kids = (ob.children || []).slice(0, 3).map(c => short(c.name)); if (kids.length && !ven) text(LW + (W - LW) / 2, H - 16, 'Beyond: ' + kids.join(', '), {fs: 14, col: '#b8c8d2', bg: 'rgba(6,12,18,.85)', mw: W - LW - 24});
+  text(LW + 14, 18, 'Close up', {al: 'left', fs: 15, col: '#9fd8ea', bg: 'rgba(6,12,18,.7)'}); title(ven ? 'Route back to the heart' : 'Route from the heart');
 }
+const vR = ob => ob.R[ob.n >> 1] || .3;
 function drawDown(st, t) {
   const dk = st.dk;
   if (dk === 'isch' || dk === 'cong') return drawBed(st, t);
@@ -404,18 +446,18 @@ function drawBed(st, t) {
   const q = isch ? clamp(st.q ?? 0.2, 0.02, 1) : 1, cong = isch ? 0 : clamp(st.cong ?? 0.8, 0, 1);
   const k = ease(clamp(st.tt / 4));   // time course
   const qq = lerp(1, q, k), cg = cong * k;
-  // tissue cells: pink when perfused, pale then grey-blue and swollen when ischaemic; spread apart by oedema
-  for (let i = 0; i < 30; i++) { const cx = 70 + (i % 6) * 92 + (Math.floor(i / 6) % 2) * 40, cy = 50 + Math.floor(i / 6) * 62; const sw = 1 + (1 - qq) * 0.18 + cg * 0.05; const spread = cg * 10 * (hash(i) - 0.5);
-    const col = isch ? `rgb(${Math.round(lerp(120, 150, 1 - qq))},${Math.round(lerp(50, 120, 1 - qq))},${Math.round(lerp(64, 150, 1 - qq))})` : 'rgb(130,56,70)';
-    ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(cx + spread, cy, 38 * sw, 20 * sw, 0.15, 0, TAU); ctx.fill(); ctx.fillStyle = 'rgba(30,10,40,.5)'; ctx.beginPath(); ctx.ellipse(cx + spread, cy, 7, 5, 0, 0, TAU); ctx.fill(); ctx.restore(); }
-  // capillaries
-  const caps = 5;
-  for (let j = 0; j < caps; j++) { const y = 54 + j * 58; ctx.save(); ctx.strokeStyle = 'rgba(200,70,80,.55)'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(60, y); ctx.bezierCurveTo(200, y + 20, 400, y - 20, 540, y); ctx.stroke(); ctx.restore();
-    const n = Math.round(6 * qq + (cg > 0 ? 3 : 0)); for (let m = 0; m < n; m++) { const u = (hash(j * 9 + m) + t * 0.22 * qq * (1 - 0.7 * cg)) % 1; const x = lerp(60, 540, u), y2 = y + Math.sin(u * Math.PI * 2) * 6; rbc(x, y2, 6, 0, lerp(1, 0, u) > 0.5 ? '#c8242c' : '#7a1a3a'); }
-    if (cg > 0.2) for (let m = 0; m < 4; m++) { const u = (hash(j * 4 + m) + t * 0.3) % 1; ctx.save(); ctx.fillStyle = 'rgba(120,190,255,.75)'; ctx.beginPath(); ctx.arc(lerp(180, 480, hash(j + m * 3)), y + 8 + u * 24 * cg, 3.5, 0, TAU); ctx.fill(); ctx.restore(); }
+  tissue();
+  // striated muscle fibers between the capillaries: pink when perfused, pale and grey-blue when starved; pushed apart by edema
+  // the tissue is the one this vessel feeds: brain above the neck, muscle in the limbs, organ cells in the trunk
+  const vp = st.l && S.vk[st.l.v] ? C.vPoint(st.l.v, st.l.u ?? .5) : null, kindT = !vp ? 'limb' : vp.y > 146 ? 'brain' : vp.y < 84 || Math.abs(vp.x) > 13 ? 'limb' : 'organ';
+  kd(G => { if (kindT === 'brain') { ctx.fillStyle = '#5a3444'; ctx.fillRect(0, 0, 1000, 600); for (let i = 0; i < 90; i++) { const x = hash(i) * 1000, y = hash(i * 3) * 600; ctx.strokeStyle = 'rgba(236,190,206,.2)'; ctx.lineWidth = 1 + hash(i * 5) * 4; ctx.beginPath(); ctx.moveTo(x - 90, y - 20); ctx.quadraticCurveTo(x, y + 20, x + 90, y + (hash(i * 7) - .5) * 80); ctx.stroke(); } } for (let j = 0; j < 6; j++) { const y = 4 + j * 97 - cg * 6 + (j ? 0 : -20), h = 62 - cg * 14; if (kindT === 'brain') { for (let q = 0; q < 5; q++) G.neuron(150 + q * 172 + (j % 2) * 80, y + h / 2, 21, {n: 7, len: 2.1, col: q % 3 === 2 ? '#8a9cc8' : '#e0a8c4', sick: isch ? 1 - qq : 0, seed: j * 5 + q, rot: q + j}); continue; } if (kindT === 'organ') { for (let q = 0; q < 12; q++) G.cell(120 + q * 72 + (j % 2) * 30, y + h / 2, 38, 28 - cg * 4, {fill: '#d8948c', edge: '#7a3a40', seed: j * 12 + q, wob: .08, org: 0, nr: .38}); continue; } G.stripes(-10, y, 1020, h, 0, j); for (let q = 0; q < 6; q++) { ctx.fillStyle = '#4a2468'; ctx.beginPath(); ctx.ellipse(120 + q * 160 + j * 37 % 90, y + (q % 2 ? 4 : h - 4), 17, 4.5, 0, 0, TAU); ctx.fill(); } } if (isch) { ctx.fillStyle = `rgba(118,120,150,${.62 * (1 - qq)})`; ctx.fillRect(0, 0, 1000, 600); } if (cg > .1) { ctx.fillStyle = `rgba(110,170,235,${.16 * cg})`; ctx.fillRect(0, 0, 1000, 600); } });
+  const caps = 5; for (let j = 0; j < caps; j++) { const y = 54 + j * 58, yy = u => y + Math.sin(u * Math.PI * 2) * 6; kd(G => G.pipe([0, .125, .25, .375, .5, .625, .75, .875, 1].map(u => [lerp(60, 540, u) / .6, yy(u) / .6]), 15, isch ? G.mix('#d8848a', '#8a8098', 1 - qq) : '#d8848a', '#4a1018'));
+    for (let q = 0; q < 6; q++) { const u = (q + .5) / 6; ctx.fillStyle = 'rgba(98,52,134,.9)'; ctx.beginPath(); ctx.ellipse(lerp(60, 540, u), yy(u) + (q % 2 ? 8 : -8), 7, 2, 0, 0, TAU); ctx.fill(); }
+    const n = Math.round(6 * qq + (cg > 0 ? 3 : 0)); for (let m = 0; m < n; m++) { const u = (hash(j * 9 + m) + t * 0.22 * qq * (1 - 0.7 * cg)) % 1; rbc(lerp(60, 540, u), yy(u), 6.5, 0, u < .5 ? '#c8242c' : '#8a2a4a'); }
+    if (cg > 0.2) for (let m = 0; m < 4; m++) { const u = (hash(j * 4 + m) + t * 0.3) % 1; ctx.save(); ctx.fillStyle = 'rgba(150,210,255,.85)'; ctx.beginPath(); ctx.arc(lerp(180, 480, hash(j + m * 3)), yy(.5) + 8 + u * 24 * cg, 3.5, 0, TAU); ctx.fill(); ctx.restore(); }
   }
-  ctx.save(); ctx.fillStyle = '#b8323c'; ctx.fillRect(40, 30, 22, 280); ctx.fillStyle = '#4a4ea0'; ctx.fillRect(538, 30, 22, 280); ctx.restore();
-  text(51, 326, 'Arteriole', {fs:15, col:'#ffb3b3'}); text(549, 326, 'Venule', {fs:15, col:'#b7b9ff'});
+  kd(G => { G.pipe([[84, -30], [84, 630]], 34, '#b8404a', '#4a0e16'); G.pipe([[916, -30], [916, 630]], 40 + 12 * cg, '#6a68a8', '#24143a'); }); for (let i = 0; i < 8; i++) { const u = (i / 8 + t * .15 * Math.max(.15, qq)) % 1; rbc(50 + (i % 2 ? 5 : -5), u * 350, 8, i, '#c8242c', isch && i / 8 > qq + .1 ? .15 : 1); rbc(550 + (i % 2 ? 6 : -6), 340 - u * 350, 8, i, '#7a1a3a'); }
+  text(51, 326, 'Arteriole', {fs:15, bg:'rgba(6,12,18,.8)', col:'#ffb3b3'}); text(549, 326, 'Venule', {fs:15, bg:'rgba(6,12,18,.8)', col:'#b7b9ff'});
   if (isch) { const lac = lerp(1, 1 + 7 * (1 - q), k); text(300, 22, `Blood arriving: ${Math.round(qq * 100)}%   Lactate ↑ ${lac.toFixed(1)}`, {fs:18, bg:'rgba(6,12,18,.85)', col:qq < 0.5 ? '#ffb347' : '#e8eef5'}); }
   else text(300, 22, 'Venous pressure ↑: fluid leaks into the tissue (edema)', {fs:18, bg:'rgba(6,12,18,.85)', col:'#9fd8ff'});
 }
@@ -429,15 +471,15 @@ function drawOwn(st, t) {
 }
 function drawValves(st, t) {
   // two upright veins: working valves on the left, this patient on the right; the calf squeezes once every 2.4 s
-  bg('#14121e', '#050508'); const tx = st.anim === 'tx', k = ease(clamp(((st.tt ?? stT) - 0.6) / 4)), comp = tx && (st.keys || []).includes('compr'), abl = tx && (st.keys || []).includes('ablate');
+  tissue(); ctx.drawImage(fatCv(), 0, 0, W, H); ctx.fillStyle = 'rgba(12,8,14,.5)'; ctx.fillRect(0, 0, W, H); const tx = st.anim === 'tx', k = ease(clamp(((st.tt ?? stT) - 0.6) / 4)), comp = tx && (st.keys || []).includes('compr'), abl = tx && (st.keys || []).includes('ablate');
   const ph = (t % 2.4) / 2.4, up = ph < 0.35, sq = up ? Math.sin(ph / 0.35 * Math.PI) : 0;
   const one = (x, w, bad, name, col) => {
     const wv = y => w * (1 + (bad ? 0.16 * Math.sin(y / 22) : 0)), mid = y => x + (bad ? 14 * Math.sin(y / 40) * (w / 40) : 0);
-    ctx.save(); ctx.lineJoin = 'round'; for (const [ex, c] of [[8, '#8c7a9a'], [3, '#5b4f92'], [0, '#1c1838']]) { ctx.fillStyle = c; ctx.beginPath(); for (let y = 44; y <= 300; y += 6) ctx.lineTo(mid(y) - wv(y) - ex, y); for (let y = 300; y >= 44; y -= 6) ctx.lineTo(mid(y) + wv(y) + ex, y); ctx.closePath(); ctx.fill(); } ctx.restore();
+    ctx.save(); ctx.lineJoin = 'round'; for (const [ex, c] of [[15, '#3a2c48'], [13, '#a896b4'], [8, '#6a5d98'], [5, '#8074ac'], [2, '#d4c0e4'], [0, '#1c1430']]) { ctx.fillStyle = c; ctx.beginPath(); for (let y = 44; y <= 300; y += 6) ctx.lineTo(mid(y) - wv(y) - ex, y); for (let y = 300; y >= 44; y -= 6) ctx.lineTo(mid(y) + wv(y) + ex, y); ctx.closePath(); ctx.fill(); } for (let y = 56, q = 0; y < 296; y += 21, q++) for (const sg of [-1, 1]) { ctx.fillStyle = q % 2 ? 'rgba(50,20,70,.75)' : 'rgba(110,60,150,.9)'; ctx.beginPath(); ctx.ellipse(mid(y) + sg * (wv(y) + (q % 2 ? 7 : 1)), y, 1.8, 7, 0, 0, TAU); ctx.fill(); } ctx.restore();
     const shut = abl && bad ? k : 0;
     for (let i = 0; i < 26 * (1 - shut); i++) { const net = bad ? (up ? 1 : -0.85) : (up ? 1 : 0), trav = bad ? 46 * (up ? Math.sin(ph / 0.35 * Math.PI / 2) : 1 - (ph - 0.35) / 0.65) : 64 * (up ? Math.sin(ph / 0.35 * Math.PI / 2) : 1) + 64 * Math.floor(t / 2.4); const y = 300 - ((hash(i) * 256 + trav) % 256), u = (hash(i + 7) - 0.5) * 1.5; rbc(mid(y) + u * wv(y), y, 6, i + net * 0.2, '#7a2a5a'); }
-    for (const y of [110, 180, 250]) { const op = up ? 0.75 * sq + 0.15 : bad ? 0.55 - (comp ? 0.4 * k : 0) : 0; ctx.save(); ctx.strokeStyle = bad && !comp ? '#ffb347' : '#f0e2c8'; ctx.lineWidth = 5; ctx.lineCap = 'round'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(mid(y) + s * wv(y), y + 16); ctx.quadraticCurveTo(mid(y) + s * wv(y) * 0.6, y - 4, mid(y) + s * wv(y) * op, y - 12); ctx.stroke(); } ctx.restore(); }
-    ctx.save(); ctx.fillStyle = 'rgba(190,80,80,' + (0.25 + 0.5 * sq) + ')'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(x + s * (w + 44 - 12 * sq), 262, 22, 44, 0, 0, TAU); ctx.fill(); } ctx.restore();
+    for (const y of [110, 180, 250]) { const op = up ? 0.75 * sq + 0.15 : bad ? 0.55 - (comp ? 0.4 * k : 0) : 0; ctx.save(); ctx.strokeStyle = bad && !comp ? '#ffb347' : '#f0e2c8'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 4; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(mid(y) + s * wv(y), y + 16); ctx.quadraticCurveTo(mid(y) + s * wv(y) * 0.6, y - 4, mid(y) + s * wv(y) * op, y - 12); ctx.stroke(); } ctx.restore(); }
+    for (const s of [-1, 1]) { ctx.save(); ctx.beginPath(); ctx.ellipse(x + s * (w + 50 - 12 * sq), 240, 26 + 5 * sq, 76 - 8 * sq, 0, 0, TAU); ctx.clip(); ctx.translate(x + s * (w + 50 - 12 * sq), 240); ctx.rotate(Math.PI / 2); kd(G => { for (let q = -3; q < 3; q++) G.stripes(-140, q * 19, 280, 17.5, .6 * sq, q + 5); }); ctx.restore(); }
     text(x, 322, name, {fs:16, w:700, col}); };
   const w = 40 - (comp ? 12 * k : 0) - (abl ? 27 * k : 0);
   one(140, 24, false, 'Working valves', '#5fe08a'); one(400, w, true, abl ? 'Closed by heat' : comp ? 'With a stocking' : 'Leaking valves', '#ffb347');
@@ -448,75 +490,69 @@ function drawValves(st, t) {
 function bad2(comp, k) { return comp && k > 0.6 ? 'Narrower vein: the cusps meet better' : 'Then it falls back through the open cusps'; }
 function drawLymph(st, t) {
   // tissue with a blood capillary, first lymph vessels with their flap openings, a collecting vessel and the armpit nodes
-  bg('#17130f', '#060505'); const tx = st.anim === 'tx', k = ease(clamp(((st.tt ?? stT) - 0.6) / 4)), done = tx ? st.frac[0] : 0, fluid = tx ? 1 - 0.75 * lerp(st.frac[0], st.frac[1], k) : st.anim === 'down' ? 0.5 + 0.5 * k : 0.15 + 0.6 * k, firm = st.anim === 'down' ? k : 0.4;
-  ctx.save(); ctx.fillStyle = `rgba(110,170,235,${0.08 + 0.3 * fluid})`; ctx.fillRect(0, 40, 390, 270); ctx.restore();
-  for (let i = 0; i < 20; i++) { const x = 40 + (i % 5) * 76 + (i / 5 | 0) % 2 * 22 + (hash(i) - 0.5) * 26 * fluid, y = 92 + (i / 5 | 0) * 58 + (hash(i + 4) - 0.5) * 18 * fluid; ctx.save(); ctx.fillStyle = '#c98a78'; ctx.beginPath(); ctx.ellipse(x, y, 25, 14, hash(i) * 0.6 - 0.3, 0, TAU); ctx.fill(); ctx.fillStyle = '#6a3a48'; ctx.beginPath(); ctx.ellipse(x, y, 7, 5, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+  bg('#2a1a18', '#0a0606'); tissue(); const tx = st.anim === 'tx', k = ease(clamp(((st.tt ?? stT) - 0.6) / 4)), done = tx ? st.frac[0] : 0, fluid = tx ? 1 - 0.75 * lerp(st.frac[0], st.frac[1], k) : st.anim === 'down' ? 0.5 + 0.5 * k : 0.15 + 0.6 * k, firm = st.anim === 'down' ? k : 0.4;
+  ctx.save(); ctx.lineCap = 'round'; for (let i = 0; i < 70; i++) { const x = hash(i) * W, y = 40 + hash(i * 3) * 280; ctx.strokeStyle = i % 3 ? 'rgba(236,200,180,.22)' : 'rgba(200,120,110,.25)'; ctx.lineWidth = 1 + hash(i * 5) * 3; ctx.beginPath(); ctx.moveTo(x - 60, y); ctx.quadraticCurveTo(x, y + (hash(i * 7) - .5) * 50, x + 70, y + (hash(i * 9) - .5) * 30); ctx.stroke(); } ctx.fillStyle = `rgba(110,170,235,${0.06 + 0.24 * fluid})`; ctx.fillRect(0, 40, W, 270); ctx.restore();
+  for (let i = 0; i < 20; i++) { const x = 40 + (i % 5) * 76 + (i / 5 | 0) % 2 * 22 + (hash(i) - 0.5) * 26 * fluid, y = 92 + (i / 5 | 0) * 58 + (hash(i + 4) - 0.5) * 18 * fluid; kd(G => { ctx.save(); ctx.translate(x / .6, y / .6); ctx.rotate(hash(i) * .6 - .3); G.cell(0, 0, 44, 24, {fill: '#d89a86', edge: '#7a4034', seed: i, wob: .08, org: 0}); ctx.restore(); }); }
   if (st.anim === 'down') { ctx.save(); ctx.strokeStyle = `rgba(240,225,190,${0.7 * firm})`; ctx.lineWidth = 2.5; for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.moveTo(10 + i * 32, 66 + (i % 3) * 20); ctx.bezierCurveTo(40 + i * 28, 140, i * 34, 210, 30 + i * 30, 292); ctx.stroke(); } ctx.restore(); }
   // blood capillary leaking fluid and protein
-  ctx.save(); ctx.strokeStyle = '#a83a46'; ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(0, 60); ctx.bezierCurveTo(140, 44, 250, 76, 390, 58); ctx.stroke(); ctx.strokeStyle = '#3a0c12'; ctx.lineWidth = 16; ctx.stroke(); ctx.restore(); for (let i = 0; i < 10; i++) { const u = (hash(i) + t * 0.12) % 1; rbc(u * 390, 60 + 6 * Math.sin(u * 6), 7, 0, '#c8242c'); }
+  kd(G => G.pipe([[-20, 100], [120, 90], [300, 104], [450, 108], [640, 97]], 25, '#c04a54', '#4a0e16')); for (let i = 0; i < 10; i++) { const u = (hash(i) + t * 0.12) % 1; rbc(u * 390, 60 + 6 * Math.sin(u * 6), 7, 0, '#c8242c'); }
   for (let i = 0; i < 10 + 26 * fluid; i++) { const u = (hash(i + 3) + t * 0.05) % 1, x = 20 + hash(i * 3) * 350, y = 78 + (i % 4 ? hash(i + 8) * 215 : u * 200); ctx.save(); ctx.fillStyle = i % 4 ? 'rgba(140,200,255,.8)' : '#ffd166'; ctx.beginPath(); ctx.arc(x + 3 * Math.sin(t + i), y + 3 * Math.cos(t * 0.8 + i), i % 4 ? 3 : 4.5, 0, TAU); ctx.fill(); ctx.restore(); }
   // lymph vessel, green, with valves; nodes beyond it
-  const flow = tx ? 0.15 + 0.6 * lerp(st.frac[0], st.frac[1], k) : 0.12; ctx.save(); ctx.lineCap = 'round'; const P = () => { ctx.beginPath(); ctx.moveTo(110, 300); ctx.bezierCurveTo(180, 230, 300, 236, 430, 206); }; P(); ctx.strokeStyle = '#4f8f62'; ctx.lineWidth = 30; ctx.stroke(); P(); ctx.strokeStyle = '#123020'; ctx.lineWidth = 20; ctx.stroke(); ctx.restore();
+  const flow = tx ? 0.15 + 0.6 * lerp(st.frac[0], st.frac[1], k) : 0.12; ctx.save(); ctx.lineCap = 'round'; const P = () => { ctx.beginPath(); ctx.moveTo(110, 300); ctx.bezierCurveTo(180, 230, 300, 236, 430, 206); }; for (const [q, lw] of [['#1c4028', 35], ['#a8d8b0', 32], ['#5a9a6c', 28], ['#cfeed4', 22], ['#16382a', 19]]) { P(); ctx.strokeStyle = q; ctx.lineWidth = lw; ctx.stroke(); } ctx.restore();
   const at2 = u => { const a = [110, 300], b = [180, 230], c = [300, 236], d = [430, 206], m = 1 - u; return [0, 1].map(j => m * m * m * a[j] + 3 * m * m * u * b[j] + 3 * m * u * u * c[j] + u * u * u * d[j]); };
   for (let i = 0; i < 12; i++) { const u = (hash(i + 5) + t * 0.12 * (flow + 0.05)) % 1, [x, y] = at2(u); ctx.save(); ctx.fillStyle = i % 3 ? '#bfeccb' : '#ffd166'; ctx.beginPath(); ctx.arc(x, y + (hash(i) - 0.5) * 10, 4, 0, TAU); ctx.fill(); ctx.restore(); }
   for (const u of [0.35, 0.65, 0.9]) { const [x, y] = at2(u); ctx.save(); ctx.strokeStyle = '#e4f4e4'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - 6, y - 10); ctx.lineTo(x + 6, y - 2); ctx.moveTo(x - 6, y + 11); ctx.lineTo(x + 6, y + 4); ctx.stroke(); ctx.restore(); }
   ctx.save(); ctx.setLineDash([7, 6]); ctx.strokeStyle = '#ff9a8a'; ctx.lineWidth = 3; for (const [x, y] of [[476, 190], [520, 226], [512, 164]]) { ctx.beginPath(); ctx.ellipse(x, y, 24, 17, 0.4, 0, TAU); ctx.stroke(); } ctx.setLineDash([]); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(436, 184); ctx.lineTo(456, 226); ctx.moveTo(456, 184); ctx.lineTo(436, 226); ctx.stroke(); ctx.restore();
   if (tx) { // detour over the shoulder to working nodes
-    const a = (st.keys || []).includes('cdt7') ? k : 1; ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#4f8f62'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(400, 214); ctx.bezierCurveTo(420, 100, 470, 90, 540, 84); ctx.stroke(); ctx.fillStyle = '#7fc08a'; ctx.beginPath(); ctx.ellipse(560, 84, 26, 18, 0.3, 0, TAU); ctx.fill(); ctx.restore(); for (let i = 0; i < 6; i++) { const u = (i / 6 + t * 0.2) % 1, m = 1 - u, q = j => m * m * m * [400, 214][j] + 3 * m * m * u * [420, 100][j] + 3 * m * u * u * [470, 90][j] + u * u * u * [540, 84][j]; ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#e4ffe8'; ctx.beginPath(); ctx.arc(q(0), q(1), 4, 0, TAU); ctx.fill(); ctx.restore(); }
+    const a = (st.keys || []).includes('cdt7') ? k : 1; ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#4f8f62'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(400, 214); ctx.bezierCurveTo(420, 100, 470, 90, 540, 84); ctx.stroke(); for (const [q, z] of [['#2a5a38', 1.12], ['#8fcf9a', 1], ['#c8b0dc', .8]]) { ctx.fillStyle = q; ctx.beginPath(); ctx.ellipse(560, 84, 28 * z, 20 * z, 0.3, 0, TAU); ctx.fill(); } for (let i = 0; i < 7; i++) { ctx.fillStyle = i % 2 ? '#7a50a0' : '#9a70c0'; ctx.beginPath(); ctx.arc(560 + Math.cos(i * .9) * (i ? 14 : 0), 84 + Math.sin(i * .9) * (i ? 9 : 0), 4.6, 0, TAU); ctx.fill(); } ctx.restore(); for (let i = 0; i < 6; i++) { const u = (i / 6 + t * 0.2) % 1, m = 1 - u, q = j => m * m * m * [400, 214][j] + 3 * m * m * u * [420, 100][j] + 3 * m * u * u * [470, 90][j] + u * u * u * [540, 84][j]; ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#e4ffe8'; ctx.beginPath(); ctx.arc(q(0), q(1), 4, 0, TAU); ctx.fill(); ctx.restore(); }
     if (!(st.keys || []).includes('skin7')) { const pr = 6 * Math.sin(t * 2.4); ctx.save(); ctx.fillStyle = 'rgba(95,224,184,.35)'; ctx.fillRect(0, 296 - pr, 390, 20); ctx.fillStyle = '#5fe0b8'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(30 + i * 64, 292 - pr); ctx.lineTo(42 + i * 64, 292 - pr); ctx.lineTo(36 + i * 64, 278 - pr); ctx.fill(); } ctx.restore(); } }
   if (LAB) { label(190, 26, 'Blood capillary leaks a little all day', 190, 52); label(470, 256, 'Nodes removed: road closed', 480, 206); label(250, 322, 'Lymph vessel', 250, 240); if (tx) label(520, 52, 'Detour to working nodes', 548, 74); else if (st.anim === 'down') label(490, 300, 'Trapped protein turns into scar', 340, 250); else label(490, 300, 'Yellow: protein that stays behind', 350, 180);
     text(500, 128, `Arm volume +${Math.round(4 + 24 * fluid)}%`, {fs:18, w:700, col:fluid < 0.5 ? '#5fe08a' : '#ffb347', bg:'rgba(6,12,18,.85)'}); }
 }
 function drawVolume(st, t) {
-  bg('#170a0e', '#050304'); const v0 = st.vit || {}, k = ease(clamp(st.tt / 5));
+  bg('#241418', '#070406'); tissue(); const v0 = st.vit || {}, k = ease(clamp(st.tt / 5));
   const vol = lerp(100, 62, k), hr = Math.round(lerp(78, Math.max(110, v0.hr || 120), k)), sbp = Math.round(lerp(124, Math.min(96, v0.sbp || 85), k));
-  // tank of circulating blood
-  ctx.save(); ctx.strokeStyle = '#9fb3bf'; ctx.lineWidth = 3; ctx.strokeRect(50, 60, 110, 240); ctx.fillStyle = '#a3121e'; ctx.fillRect(52, 60 + 240 * (1 - vol / 100), 106, 240 * vol / 100 - 2); ctx.restore();
-  for (let i = 0; i < 6; i++) { const u = (t * 0.7 + i / 6) % 1; rbc(105 + Math.sin(i * 2) * 30, 300 - 4 + u * 40, 7, 1.5, '#d8202c', 1 - u); }
-  text(105, 40, `Blood volume ${Math.round(vol)}%`, {fs:17, bg:'rgba(6,12,18,.85)'});
+  // the blood left in the body
+  kd(G => G.man(175, 306, .9, {inside: c => { const y = lerp(-250, 235, 1 - vol / 100), g = c.createLinearGradient(0, y, 0, 235); g.addColorStop(0, '#c0303a'); g.addColorStop(1, '#6a0c16'); c.save(); c.globalAlpha = .82; c.fillStyle = g; c.beginPath(); c.moveTo(-100, y + 4 * Math.sin(t * 2)); c.quadraticCurveTo(0, y - 6 * Math.sin(t * 2), 100, y + 4 * Math.sin(t * 2)); c.lineTo(100, 240); c.lineTo(-100, 240); c.fill(); c.restore(); }}));
+  for (let i = 0; i < 6; i++) { const u = (t * 0.7 + i / 6) % 1; rbc(125 + u * 26 + Math.sin(i * 2) * 4, 226 + u * 70, 6, 1.5, '#d8202c', 1 - u); }
+  text(105, 324, `Blood volume ${Math.round(vol)}%`, {fs:17, bg:'rgba(6,12,18,.85)'});
   // heart beating faster, arteriole clamping
   const ph = (t * hr / 60) % 1, sq = 1 - 0.12 * Math.exp(-(((ph - 0.15) / 0.08) ** 2));
-  ctx.save(); ctx.translate(320, 150); ctx.scale(sq, sq); ctx.fillStyle = '#a8303a'; ctx.beginPath(); ctx.moveTo(0, 60); ctx.bezierCurveTo(-80, 0, -50, -60, 0, -25); ctx.bezierCurveTo(50, -60, 80, 0, 0, 60); ctx.fill(); ctx.restore();
+  kd(G => G.art('heart', 320 / .6, 140 / .6, 190 * sq));
   text(320, 236, `HR ${hr}`, {fs:22, col:hr > 100 ? '#ffb347' : '#5fe08a'}); text(320, 266, `BP ${sbp}`, {fs:22, col:sbp < 90 ? '#ffb347' : '#ff8a8a'});
-  const cl = lerp(1, 0.4, k); ctx.save(); ctx.fillStyle = '#a83a46'; ctx.fillRect(440, 130 - 30 * cl - 14, 140, 14); ctx.fillRect(440, 130 + 30 * cl, 140, 14); ctx.fillStyle = '#3a0c14'; ctx.fillRect(440, 130 - 30 * cl, 140, 60 * cl); ctx.restore();
+  const cl = lerp(1, 0.4, k); kd(G => { ctx.save(); ctx.beginPath(); ctx.rect(722, 100, 260, 240); ctx.clip(); ctx.drawImage(fatCv(), 700, 60, 500, 290); G.tube(722, 982, 217, 50 * cl, {wt: 24 + 8 * (1 - cl), wall: '#b8404a'}); ctx.restore(); });
   for (let i = 0; i < 5; i++) { const u = (t * 0.5 * cl + i / 5) % 1; rbc(440 + u * 140, 130 + (hash(i) - 0.5) * 30 * cl, 7, 0, '#c8242c'); }
-  text(510, 80, 'Skin arterioles clamp', {fs:16, bg:'rgba(6,12,18,.85)'}); text(510, 200, 'Cold, pale, mottled', {fs:16, col:'#c8d4dc'});
+  text(510, 46, 'Skin arterioles clamp', {fs:16, bg:'rgba(6,12,18,.85)'}); text(510, 226, 'Cold, pale, mottled', {fs:16, col:'#c8d4dc'});
   title('Losing blood: how the body compensates');
 }
 function drawLaplace(st, t) {
-  bg('#120c10', '#050304'); const k = 0.5 + 0.5 * Math.sin(t * 0.7), r = lerp(40, 120, k), ph = beat(t), pr = 1 + 0.05 * Math.exp(-(((ph - 0.15) / 0.08) ** 2));
-  ctx.save(); ctx.strokeStyle = '#c48a7c'; ctx.lineWidth = lerp(14, 5, k); ctx.beginPath(); ctx.arc(220, 180, r * pr, 0, TAU); ctx.stroke(); ctx.fillStyle = '#3a0c14'; ctx.beginPath(); ctx.arc(220, 180, r * pr - 6, 0, TAU); ctx.fill(); ctx.restore();
-  for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; arrow(220 + Math.cos(a) * (r - 20), 180 + Math.sin(a) * (r - 20), 220 + Math.cos(a) * (r + 22), 180 + Math.sin(a) * (r + 22), '#ffd166', 2 + 3 * k, 0.85); }
+  tissue(); ctx.drawImage(fatCv(), 0, 0, W, H); ctx.fillStyle = 'rgba(8,4,6,.72)'; ctx.fillRect(360, 0, 240, H); const k = 0.5 + 0.5 * Math.sin(t * 0.7), r = lerp(40, 120, k), ph = beat(t), pr = 1 + 0.05 * Math.exp(-(((ph - 0.15) / 0.08) ** 2));
+  ring(190, 180, r * pr, lerp(26, 8, k)); for (let i = 0; i < 26; i++) { const a = hash(i) * TAU + t * .25, q = Math.sqrt(hash(i * 3)) * (r * pr - 10); rbc(190 + Math.cos(a) * q, 180 + Math.sin(a) * q, 7, i + t, '#c8242c'); }
+  for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; arrow(190 + Math.cos(a) * (r - 20), 180 + Math.sin(a) * (r - 20), 190 + Math.cos(a) * (r + 22), 180 + Math.sin(a) * (r + 22), '#ffd166', 2 + 3 * k, 0.85); }
   const cm = lerp(3, 7.5, k); text(470, 90, `Diameter ${cm.toFixed(1)} cm`, {fs:22}); text(470, 140, `Wall tension ∝ P × r`, {fs:20, col:'#ffd166'});
   const risk = cm < 5.5 ? 'Rupture risk low (<1%/yr)' : cm < 7 ? 'Rupture risk 5–15%/yr: repair' : 'Rupture risk >20%/yr';
   text(470, 200, risk, {fs:18, col:cm >= 5.5 ? '#ffb347' : '#5fe08a', bg:'rgba(6,12,18,.85)'}); text(470, 250, 'Thinner wall, same pressure,', {fs:16, col:'#c8d4dc'}); text(470, 274, 'more stress: it grows faster', {fs:16, col:'#c8d4dc'});
   title("Laplace's law: why big aneurysms burst");
 }
 function drawMalperf(st, t) {
-  bg('#120c10', '#050304'); const ph = beat(t), sw = 0.5 + 0.5 * Math.sin(ph * TAU - 1), cx = 210, cy = 180, R = 104;
+  tissue(); ctx.drawImage(fatCv(), 0, 0, W, H); ctx.fillStyle = 'rgba(8,4,6,.72)'; ctx.fillRect(372, 0, 228, H); const ph = beat(t), sw = 0.5 + 0.5 * Math.sin(ph * TAU - 1), cx = 210, cy = 180, R = 104;
   const fy = lerp(110, 330, sw);   // the flap bows down toward the branch opening in diastole
   const oa = 0.75, ox = cx + Math.cos(oa) * R, oy = cy + Math.sin(oa) * R;
-  ctx.save(); ctx.fillStyle = '#c48a7c'; ctx.beginPath(); ctx.arc(cx, cy, R + 16, 0, TAU); ctx.fill();
-  // branch leaving the lower right
-  ctx.strokeStyle = '#c48a7c'; ctx.lineWidth = 40; ctx.beginPath(); ctx.moveTo(ox - 10, oy - 6); ctx.lineTo(ox + 150, oy + 70); ctx.stroke(); ctx.strokeStyle = '#3a0c14'; ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(ox - 14, oy - 8); ctx.lineTo(ox + 150, oy + 70); ctx.stroke();
-  ctx.fillStyle = '#3a0c14'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+  ctx.save(); ring(cx, cy, R, 22); kd(G => G.pipe([[(ox - 4) / .6, (oy - 3) / .6], [(ox + 150) / .6, (oy + 70) / .6]], 24, '#b5515a', '#3a0c14')); ctx.fillStyle = '#3a0c14'; ctx.beginPath(); ctx.arc(cx, cy, R - 1, 0, TAU); ctx.fill();
   ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.clip(); ctx.fillStyle = '#5a1024'; ctx.beginPath(); ctx.moveTo(cx - R - 5, cy - 30); ctx.quadraticCurveTo(cx, fy, cx + R + 5, cy - 30); ctx.lineTo(cx + R + 5, cy - R - 5); ctx.lineTo(cx - R - 5, cy - R - 5); ctx.closePath(); ctx.fill(); ctx.restore();
-  ctx.strokeStyle = '#f3c8c8'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx - R + 4, cy - 30); ctx.quadraticCurveTo(cx, fy, cx + R - 4, cy - 30); ctx.stroke(); ctx.restore();
+  for (const [q, w] of [['#7a2a34', 9], ['#b84a54', 6.5], ['#f3c8c8', 2]]) { ctx.strokeStyle = q; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(cx - R + 2, cy - 30); ctx.quadraticCurveTo(cx, fy, cx + R - 2, cy - 30); ctx.stroke(); } ctx.restore(); for (let i = 0; i < 16; i++) { const a = hash(i) * TAU, q = hash(i * 3) * 60; rbc(cx + Math.cos(a + t * .4) * q, cy + 62 + Math.sin(a + t * .4) * 22 * (1 - sw * .3), 7, i, '#c8242c'); }
   const blocked = sw > 0.62;
   for (let i = 0; i < 6; i++) { const u = (t * 0.8 + i / 6) % 1; if (!blocked || u > 0.7) rbc(lerp(ox, ox + 150, u), lerp(oy, oy + 70, u), 8, 0.42, '#c8242c', blocked ? 0.3 : 1); }
   for (let k = 0; k < 8; k++) rbc(cx + Math.cos(t * 0.5 + k) * 60, cy - 60 + Math.sin(t * 0.5 + k * 2) * 20, 7, k, '#8a1a2c', 0.8);
   text(470, 300, blocked ? 'Flap covers the branch: no flow' : 'Branch filling', {fs:17, col:blocked ? '#ffb347' : '#5fe08a', bg:'rgba(6,12,18,.85)'});
   label(470, 60, 'False lumen (big, slow)', cx + 30, cy - 70); label(470, 110, 'True lumen (squeezed)', cx + 20, cy + 60);
-  text(470, 170, 'Gut, kidneys, legs,', {fs:16, col:'#c8d4dc'}); text(470, 194, 'spinal cord or brain', {fs:16, col:'#c8d4dc'}); text(470, 218, 'can be starved', {fs:16, col:'#c8d4dc'});
+  text(486, 170, 'Gut, kidneys, legs,', {fs:16, col:'#c8d4dc'}); text(470, 194, 'spinal cord or brain', {fs:16, col:'#c8d4dc'}); text(470, 218, 'can be starved', {fs:16, col:'#c8d4dc'});
   title('Dynamic obstruction: the flap covers a branch');
 }
 function drawSteal(st, t) {
   bg('#0c1418', '#040608'); const ex = 0.5 + 0.5 * Math.sin(t * 0.6);
-  ctx.save(); ctx.strokeStyle = '#b8323c'; ctx.lineWidth = 16; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(300, 320); ctx.lineTo(300, 260); ctx.lineTo(160, 220); ctx.lineTo(40, 240); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(300, 260); ctx.lineTo(440, 220); ctx.lineTo(560, 240); ctx.stroke();
-  ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(190, 228); ctx.lineTo(240, 70); ctx.stroke(); ctx.beginPath(); ctx.moveTo(410, 228); ctx.lineTo(360, 70); ctx.stroke(); ctx.beginPath(); ctx.moveTo(240, 70); ctx.lineTo(300, 40); ctx.lineTo(360, 70); ctx.stroke(); ctx.restore();
-  ctx.save(); ctx.fillStyle = '#e6cf86'; ctx.fillRect(110, 208, 22, 26); ctx.restore(); label(90, 300, 'Tight narrowing', 121, 230);
+  tissue(); kd(G => { const z = L => L.map(p => [p[0] / .6, p[1] / .6]); if (G.vert) { ctx.save(); ctx.globalAlpha *= .35; for (let i = 0; i < 4; i++) G.vert(500, 170 + i * 82, .55, {}); ctx.restore(); } G.pipe(z([[190, 228], [205, 180], [222, 120], [240, 74], [300, 44]]), 9, '#c04a52', '#4a0e16'); G.pipe(z([[410, 228], [395, 180], [378, 120], [360, 74], [300, 44]]), 9, '#c04a52', '#4a0e16'); G.pipe(z([[300, 44], [300, 4]]), 10, '#c04a52', '#4a0e16'); G.pipe(z([[300, 330], [300, 262], [230, 236], [160, 222], [40, 242]]), 16, '#b8404a', '#3a0c14'); G.pipe(z([[300, 330], [300, 262], [370, 236], [440, 222], [560, 242]]), 16, '#b8404a', '#3a0c14'); });
+  ctx.save(); for (const sg of [-1, 1]) { const pg = ctx.createLinearGradient(0, 221 + sg * 12, 0, 221); pg.addColorStop(0, '#c89030'); pg.addColorStop(1, '#f4e0a0'); ctx.fillStyle = pg; ctx.beginPath(); ctx.moveTo(92, 230 + sg * 10); ctx.quadraticCurveTo(121, 226 + sg * 1, 150, 223 + sg * 10); ctx.closePath(); ctx.fill(); } ctx.restore(); label(90, 300, 'Tight narrowing', 121, 230);
   for (let i = 0; i < 5; i++) { const u = (t * (0.4 + ex * 0.4) + i / 5) % 1; rbc(lerp(360, 410, u), lerp(70, 228, u), 7, 1.2, '#c8242c'); rbc(lerp(240, 190, u), lerp(70, 228, u), 7, 1.9, '#c8242c'); rbc(lerp(190, 50, u), lerp(228, 240, u), 7, 0, '#c8242c'); }
   text(300, 22, 'Blood runs UP one vertebral, across the basilar,', {fs:16}); text(300, 44 + 0, '', {}); text(150, 120, 'and DOWN the other', {fs:16, col:'#ffd166', bg:'rgba(6,12,18,.85)'});
   text(80, 330 - 0, `Arm exercise: ${Math.round(ex * 100)}%`, {fs:15, col:'#9fd8ea', al:'left'});
@@ -524,13 +560,11 @@ function drawSteal(st, t) {
 // pulses on a body outline, with Doppler traces of the worst one against the other side
 const P2 = {carotid:[22, 112], temporal:[30, 50], facial:[20, 80], axillary:[64, 150], brachial:[82, 205], radial:[104, 278], ulnar:[92, 282], femoral:[30, 300], popliteal:[36, 382], pt:[30, 468], dp:[40, 474]};
 function drawPulses(st, t) {
-  bg('#0c1418', '#040608');
-  ctx.save(); ctx.translate(130, 6); ctx.scale(0.64, 0.64); ctx.strokeStyle = 'rgba(160,190,205,.55)'; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.beginPath(); ctx.arc(0, 60, 36, 0, TAU); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, 96); ctx.lineTo(0, 290); ctx.moveTo(-54, 135); ctx.lineTo(54, 135); ctx.moveTo(-54, 135); ctx.lineTo(-88, 210); ctx.lineTo(-108, 290); ctx.moveTo(54, 135); ctx.lineTo(88, 210); ctx.lineTo(108, 290); ctx.moveTo(-30, 290); ctx.lineTo(30, 290); ctx.moveTo(-30, 290); ctx.lineTo(-36, 385); ctx.lineTo(-34, 470); ctx.lineTo(-46, 480); ctx.moveTo(30, 290); ctx.lineTo(36, 385); ctx.lineTo(34, 470); ctx.lineTo(46, 480); ctx.stroke();
-  const ph = beat(t); let worst = null;
-  for (const pl of C.PULSES) for (const s of ['R', 'L']) { const g = C.pulseGrade(pl.k, s), p = P2[pl.k]; if (!p) continue; const x = (s === 'R' ? -1 : 1) * p[0], y = p[1];
-    const amp = g ? 1 + 0.35 * g * Math.exp(-(((ph - 0.12) / 0.08) ** 2)) : 1; const col = g === 0 ? '#ff4b3a' : g === 1 ? '#ffc04a' : g === 3 ? '#ff7af0' : '#2bc4e0';
-    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 8 * amp, 0, TAU); ctx.fill();
+  bg('#0c1418', '#040608'); tissue();
+  const ph = beat(t); let worst = null; const m0 = bodyView({x: 0, y: 81.5, h: 171}, [0, 0, 284, 318], {kind: 'a'}); ctx.save();
+  for (const pl of C.PULSES) for (const s of ['R', 'L']) { const g = C.pulseGrade(pl.k, s); if (!P2[pl.k] || !S.vk[pl.v + '_' + s]) continue; const q = C.vPoint(pl.v + '_' + s, pl.u), x = m0.X(q.x), y = m0.Y(q.y);
+    const amp = g ? 1 + 0.3 * g * Math.exp(-(((ph - 0.12) / 0.08) ** 2)) : 1; const col = g === 0 ? '#ff4b3a' : g === 1 ? '#ffc04a' : g === 3 ? '#ff7af0' : '#2bc4e0';
+    if (g < 2) glow(x, y, 20, col, .7); ctx.fillStyle = col; ctx.strokeStyle = '#04141b'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, (g < 2 ? 6 : 4.6) * amp, 0, TAU); ctx.fill(); ctx.stroke();
     if (g < 2 && (!worst || g < worst.g)) worst = {pl, s, g}; }
   ctx.restore();
   text(10, 330, 'Pt right', {al:'left', fs:14, col:'#9fb3bf'}); text(250, 330, 'left', {al:'right', fs:14, col:'#9fb3bf'});
@@ -550,6 +584,7 @@ function drawPulses(st, t) {
   st._worst = worst;
 }
 // test views
+const usCv = () => cached('us', 1200, 408, (d, w, h) => { const im = d.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const u = y / h, wav = Math.sin(x / 170 + 1) * 9 + Math.sin(x / 71) * 4, Y = y + wav; let b = u < .06 ? 170 : u < .3 ? 58 : 84; b *= 1 - .35 * u; const str = Math.sin(Y / (u < .3 ? 17 : 7.5) + Math.sin(x / 90) * 1.6); b *= .72 + .42 * str * str; for (const f of [.055, .3, .72, .93]) b += 150 * Math.exp(-(((Y / h - f) / .009) ** 2)) * (.6 + .4 * Math.sin(x / 40 + f * 30)); const n = Math.sqrt(-Math.log(1 - Math.random() * .98)); const i = (y * w + x) * 4; im.data[i] = im.data[i + 1] = im.data[i + 2] = Math.min(255, b * n); im.data[i + 3] = 255; } d.putImageData(im, 0, 0); d.globalAlpha = .55; d.filter = 'blur(1.4px)'; d.drawImage(d.canvas, 0, 0); d.filter = 'none'; });
 let speckle = null;
 function getSpeckle() { if (speckle) return speckle; const c = document.createElement('canvas'); c.width = 300; c.height = 170; const x = c.getContext('2d'), d = x.createImageData(300, 170); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() ** 2 * 150; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); return speckle = c; }
 // a real angiogram or a real CT slice for the vessel in this case, when there is one (../angio.js, ../realscan.js)
@@ -572,78 +607,88 @@ function realCT(st) {
 function drawTest(st, t) {
   const m = st.mod, ty = st.type, ven = st.kind === 'v', vname = st.l ? short(S.vk[st.l.v]?.name).toLowerCase() : 'vessel';
   if (m === 'list') {
-    bg('#0c1418', '#040608'); title('Tests for this patient');
-    const rows = []; for (const s of (st.list || [])) { const w = String(s).split(' '); let ln = ''; const part = []; for (const x of w) { if ((ln + ' ' + x).length > 58) { part.push(ln); ln = x; } else ln = ln ? ln + ' ' + x : x; } if (ln) part.push(ln); part.slice(0, 2).forEach((p, i) => rows.push([i ? '' : '•', p + (i === 1 && part.length > 2 ? ' …' : '')])); }
-    const n = Math.min(rows.length, 9), k = clamp((t - 0.2) * 3, 0, n);
-    for (let i = 0; i < n; i++) { if (i > k) break; const y = 58 + i * 30; if (rows[i][0]) text(26, y, '•', {al:'left', fs:18, col:'#ffd166'}); text(44, y, rows[i][1], {al:'left', fs:16, col:rows[i][0] ? '#e8eef5' : '#b8c6d0'}); }
+    bg('#0c1418', '#040608'); tissue(); if (st.l && S.vk[st.l.v]) { const q = C.vPoint(st.l.v, st.l.u ?? .5); bodyView({x: q.x, y: q.y, h: 48}, [400, 0, 200, H], {kind: st.kind === 'v' ? 'v' : 'a', over: m => { glow(m.X(q.x), m.Y(q.y), 34, '#ffd166', .5); ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(m.X(q.x), m.Y(q.y), 13 + 3 * Math.sin(t * 4), 0, TAU); ctx.stroke(); }}); } title('Tests for this patient');
+    const rows = []; for (const s of (st.list || [])) { const w = String(s).split(' '); let ln = ''; const part = []; for (const x of w) { if ((ln + ' ' + x).length > 40) { part.push(ln); ln = x; } else ln = ln ? ln + ' ' + x : x; } if (ln) part.push(ln); part.slice(0, 3).forEach((p, i) => rows.push([i ? '' : '•', p + (i === 2 && part.length > 3 ? ' …' : '')])); }
+    const n = Math.min(rows.length, 10), k = clamp((t - 0.2) * 3, 0, n);
+    for (let i = 0; i < n; i++) { if (i > k) break; const y = 56 + i * 28; if (rows[i][0]) text(26, y, '•', {al:'left', fs:18, col:'#ffd166'}); text(44, y, rows[i][1], {al:"left", fs:16, mw:350, col:rows[i][0] ? '#e8eef5' : '#b8c6d0'}); }
     if (!n) text(300, 170, 'The diagnosis is made at the bedside', {fs:18});
     return;
   }
   if (m === 'duplex') {
-    bg('#000', '#000'); ctx.drawImage(getSpeckle(), 0, 0, W, 200); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(0, 0, W, 200);
-    // vessel in B-mode, with a compression test for veins
+    // gray-scale picture: skin line, fat, fascia and muscle in speckle, then the vessel with its bright double wall line and the shadow or shine under it
     const press = ven ? 0.5 + 0.5 * Math.sin(t * 1.4) : 0, clot = ty === 'clotV' || ty === 'occl';
-    const hgt = ven ? lerp(46, clot ? 40 : 4, press) : (ty === 'sten' || ty === 'compress' ? 24 : ty === 'spasm' ? 16 : 44);
-    ctx.save(); ctx.fillStyle = 'rgba(230,230,230,.75)'; ctx.fillRect(40, 100 - hgt / 2 - 5, 520, 4); ctx.fillRect(40, 100 + hgt / 2 + 1, 520, 4); ctx.fillStyle = '#050505'; ctx.fillRect(40, 100 - hgt / 2, 520, hgt); if (clot) { ctx.fillStyle = 'rgba(120,120,120,.6)'; ctx.fillRect(140, 100 - hgt / 2 + 2, 260, hgt - 4); } ctx.restore();
-    if (ty === 'aneur') { ctx.save(); ctx.fillStyle = '#050505'; ctx.beginPath(); ctx.ellipse(300, 100, 120, 70, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(150,150,150,.6)'; ctx.lineWidth = 14; ctx.beginPath(); ctx.ellipse(300, 100, 108, 58, 0, 0, TAU); ctx.stroke(); ctx.restore(); }
-    // colour box
+    bg('#000', '#000'); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 204); ctx.clip(); ctx.translate(0, press * 5); ctx.drawImage(usCv(), 0, 0, W, 204); ctx.restore();
+    const hgt = ven ? lerp(46, clot ? 40 : 4, press) : ty === 'spasm' ? 18 : 44, nar = x => (ty === 'sten' || ty === 'compress') ? 1 - 0.7 * Math.exp(-(((x - 300) / 42) ** 2)) : ty === 'aneur' ? 1 + 2.1 * Math.exp(-(((x - 300) / 80) ** 2)) : 1, tilt = x => (x - 300) * .035, hh = x => hgt / 2 * nar(x), out = f => { ctx.beginPath(); for (let x = -4; x <= 604; x += 8) ctx.lineTo(x, 100 + tilt(x) - f(x)); for (let x = 604; x >= -4; x -= 8) ctx.lineTo(x, 100 + tilt(x) + f(x)); ctx.closePath(); }, W0 = x => ty === 'aneur' ? hh(x) : hgt / 2;
+    ctx.save(); out(x => W0(x) + 9); ctx.fillStyle = 'rgba(200,200,200,.22)'; ctx.fill(); out(W0); ctx.fillStyle = '#060606'; ctx.fill(); ctx.lineWidth = 2.4; out(x => W0(x) + 7); ctx.strokeStyle = 'rgba(235,235,235,.75)'; ctx.stroke(); ctx.lineWidth = 1.3; out(x => W0(x) + 1); ctx.strokeStyle = 'rgba(225,225,225,.7)'; ctx.stroke();
+    const spk = (path, a) => { ctx.save(); path(); ctx.clip(); ctx.globalAlpha = a; ctx.drawImage(getSpeckle(), 0, 40, W, 130); ctx.fillStyle = 'rgba(190,190,190,.28)'; ctx.fillRect(0, 0, W, 204); ctx.restore(); };
+    if (clot) spk(() => { ctx.beginPath(); for (let x = 130; x <= 420; x += 10) ctx.lineTo(x, 100 + tilt(x) - (hgt / 2 - 3) * Math.min(1, Math.sqrt((x - 128) / 26), Math.sqrt((424 - x) / 40))); for (let x = 420; x >= 130; x -= 10) ctx.lineTo(x, 100 + tilt(x) + hgt / 2 - 2); ctx.closePath(); }, .8);
+    if (ty === 'sten') { for (const q of [-1, 1]) { spk(() => { ctx.beginPath(); for (let x = 190; x <= 410; x += 8) ctx.lineTo(x, 100 + tilt(x) + q * hgt / 2); for (let x = 410; x >= 190; x -= 8) ctx.lineTo(x, 100 + tilt(x) + q * hh(x)); ctx.closePath(); }, .95); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(272, 100 + q * (hh(272) + 4)); ctx.lineTo(320, 100 + q * (hh(320) + 4)); ctx.stroke(); } const sh = ctx.createLinearGradient(0, 124, 0, 204); sh.addColorStop(0, 'rgba(0,0,0,.75)'); sh.addColorStop(1, 'rgba(0,0,0,.35)'); ctx.fillStyle = sh; ctx.fillRect(270, 124, 54, 80); }
+    if (ty === 'aneur') for (const q of [-1, 1]) spk(() => { ctx.beginPath(); for (let x = 200; x <= 400; x += 8) ctx.lineTo(x, 100 + tilt(x) + q * hh(x)); for (let x = 400; x >= 200; x -= 8) ctx.lineTo(x, 100 + tilt(x) + q * Math.min(hh(x), 24 + 14 * Math.cos((x - 300) / 60))); ctx.closePath(); }, .75);
+    ctx.restore();
+    // color box: fastest in the middle, mixed colors where the flow is turbulent
     const ph = beat(t), fl = ven ? (clot ? 0 : 0.6) : (ty === 'occl' ? 0 : artV(ph));
-    ctx.save(); ctx.globalAlpha = 0.7; for (let x = 60; x < 540; x += 6) { if (fl < 0.05 && !(ty === 'sten' && x < 300)) break; const sten = (ty === 'sten' || ty === 'compress') && Math.abs(x - 300) < 60; ctx.fillStyle = sten ? (Math.floor(x / 6 + t * 20) % 2 ? '#ffe35a' : '#3ad0ff') : ven ? '#3a6aff' : '#ff3030'; ctx.fillRect(x, 100 - hgt / 2 + 2, 6, hgt - 4); } ctx.restore();
-    ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 1.5; ctx.strokeRect(50, 100 - Math.max(hgt, 50) / 2 - 8, 500, Math.max(hgt, 50) + 16);
-    if (ven) { ctx.save(); ctx.fillStyle = '#dfe6ea'; ctx.fillRect(250, 6 + press * 14, 100, 16); ctx.restore(); text(300, 44 + press * 14, clot ? 'Probe presses: the vein will NOT collapse' : 'Probe presses: the vein collapses (no clot)', {fs:16, col:clot ? '#ffb347' : '#5fe08a', bg:'rgba(0,0,0,.75)'}); }
+    ctx.save(); out(x => Math.max(1, (ty === 'aneur' ? Math.min(hh(x), 26 + 14 * Math.cos(clamp((x - 300) / 60, -3, 3))) : hh(x)) - 2)); ctx.clip(); ctx.beginPath(); ctx.moveTo(74, 30); ctx.lineTo(560, 30); ctx.lineTo(526, 178); ctx.lineTo(40, 178); ctx.clip();
+    if (Math.abs(fl) > .04) for (let x = 40; x < 560; x += 5) { if (ty === 'occl' && x > 130) break; const h = Math.max(3, hh(x)); for (let y = -h; y < h; y += 5) { const v = Math.abs(fl) * (1 - .75 * (y / h) ** 2) * (.85 + .3 * hash(Math.floor(x / 5) * 7 + Math.floor(y / 5) + Math.floor(t * 9))), mix = ty === 'sten' && x > 280 && x < 390, sw = ty === 'aneur' && ((x - 300) / 84) ** 2 + ((y - 34) / 26) ** 2 < 1; ctx.fillStyle = mix ? ['#ffe95a', '#36d0ff', '#ff5a30', '#2a5aff', '#ffffff'][Math.floor(hash(Math.floor(x / 5) + Math.floor(y / 5) * 9 + Math.floor(t * 12)) * 5)] : ven || sw || fl < 0 ? `rgb(${Math.round(20 + 60 * v)},${Math.round(60 + 130 * v)},${Math.round(170 + 85 * Math.min(1, v))})` : `rgb(${Math.round(150 + 105 * Math.min(1, v))},${Math.round(10 + 170 * Math.max(0, v - .35))},${Math.round(20 + 30 * v)})`; ctx.fillRect(x, 100 + tilt(x) + y, 5.4, 5.4); } }
+    ctx.restore(); ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 1.5; ctx.beginPath(); { const z = Math.max(34, ty === 'aneur' ? 78 : 40); ctx.moveTo(56 + 12, 100 - z); ctx.lineTo(548 + 12, 100 - z); ctx.lineTo(548 - 12, 100 + z); ctx.lineTo(56 - 12, 100 + z); ctx.closePath(); } ctx.stroke();
+    if (ven) { ctx.save(); const pg = ctx.createLinearGradient(0, 0, 0, 24); pg.addColorStop(0, '#f4f7f8'); pg.addColorStop(1, '#8c989e'); ctx.fillStyle = pg; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(236, -10 + press * 14, 128, 26, 9) : ctx.rect(236, -10 + press * 14, 128, 26); ctx.fill(); ctx.restore(); text(300, 34 + press * 14, clot ? 'Probe presses: the vein will NOT collapse' : 'Probe presses: the vein collapses (no clot)', {fs:16, col:clot ? '#ffb347' : '#5fe08a', bg:'rgba(0,0,0,.75)'}); }
     // spectral trace
     ctx.fillStyle = '#05080a'; ctx.fillRect(0, 206, W, 134); ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.beginPath(); ctx.moveTo(0, 300); ctx.lineTo(W, 300); ctx.stroke();
     const psv = ty === 'sten' ? 340 : ty === 'occl' ? 0 : 95;
-    for (let i = 0; i < W; i += 2) { const p = beat(t - (W - i) / W * 2.6); let v = ven ? (clot ? 0 : 0.25 + 0.1 * Math.sin((t - (W - i) / W * 2.6) * 1.3)) : ty === 'occl' ? 0 : ty === 'spasm' ? 0.18 + 0.25 * Math.exp(-(((p - 0.24) / 0.18) ** 2)) : ty === 'sten' ? 0.5 + 0.9 * Math.exp(-(((p - 0.18) / 0.12) ** 2)) : artV(p); if (Math.abs(v) < 0.02) continue; const top = 300 - v * 70; ctx.fillStyle = 'rgba(255,255,255,.8)'; v > 0 ? ctx.fillRect(i, top, 2, 300 - top) : ctx.fillRect(i, 300, 2, -v * 70); }
+    for (let i = 0; i < W; i += 2) { const p = beat(t - (W - i) / W * 2.6); let v = ven ? (clot ? 0 : 0.25 + 0.1 * Math.sin((t - (W - i) / W * 2.6) * 1.3)) : ty === 'occl' ? 0 : ty === 'spasm' ? 0.18 + 0.25 * Math.exp(-(((p - 0.24) / 0.18) ** 2)) : ty === 'sten' ? 0.5 + 0.9 * Math.exp(-(((p - 0.18) / 0.12) ** 2)) : artV(p); if (Math.abs(v) < 0.02) continue; const top = 300 - v * 70; const n = Math.max(2, Math.round(Math.abs(v) * 14)); for (let q = 0; q < n; q++) { const e = q / n, a = (ty === 'sten' ? .35 + .5 * e : e > .55 ? .9 : .12) * (.55 + .45 * hash(i * 3 + q * 7 + Math.floor(t * 20))); ctx.fillStyle = `rgba(255,255,250,${a})`; const y = v > 0 ? 300 - (300 - top) * (e + 1 / n) : 300 + -v * 70 * e; ctx.fillRect(i, y, 2, Math.abs(v) * 70 / n + .6); } }
     text(10, 222, ven ? (clot ? 'No flow, no compression: DVT' : 'Phasic venous flow') : ty === 'occl' ? 'No flow: occluded' : ty === 'spasm' ? 'Thin vessel, damped low flow: vasospasm' : ty === 'sten' ? `PSV ${psv} cm/s: severe stenosis (>70%)` : 'PSV 95 cm/s, triphasic', {al:'left', fs:17, col:'#ffd166', bg:'rgba(0,0,0,.8)'});
     text(10, 190, 'Duplex ultrasound: ' + vname, {al:'left', fs:15, w:700, col:'#9fd8ea', bg:'rgba(6,12,18,.8)'}); return;
   }
   if (m === 'dsa') {
     const ra = realAngio(st); if (ra) { const A = window.Angio, u = (st.tt || 0) % A.CYC, n = Math.floor((st.tt || 0) / A.CYC), T = A.TREES[ra.tree]; A.paint(ctx, 0, 0, W, H, {...A.strip(ra), t: u, clock: st.tt, open: !!ra.open && n % 2 === 1, names: LAB, fs: 15, yaw: (ra.yaw ?? T.yaw) + Math.sin((st.tt || 0) * .35) * .3, res: 460}); text(10, 18, (n % 2 && ra.open ? 'After treatment' : 'Angiogram') + ', arteries from a real scan', {al: 'left', fs: 16, col: '#202020'}); return; }
-    ctx.fillStyle = '#d8d8d4'; ctx.fillRect(0, 0, W, H); const fill = clamp((t % 5) / 2.2);
-    const path = u => [lerp(40, 560, u), 170 + Math.sin(u * 3) * 30];
-    ctx.save(); ctx.strokeStyle = '#151515'; ctx.lineCap = 'round';
-    const cut = ty === 'occl' || ty === 'clotV' ? 0.5 : 1;
-    for (let k = 0; k <= 60 * Math.min(fill, cut); k++) { const u = k / 60, p = path(u); let w = 24; if (ty === 'sten' || ty === 'compress' || ty === 'spasm') w *= 1 - 0.7 * Math.exp(-(((u - 0.5) / 0.06) ** 2)); if (ty === 'aneur') w *= 1 + 2.4 * Math.exp(-(((u - 0.5) / 0.1) ** 2)); ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(...path(Math.max(0, u - 1 / 60))); ctx.lineTo(...p); ctx.stroke(); }
-    if (fill > 0.3) for (let b = 0; b < 4; b++) { const u0 = 0.15 + b * 0.22; if (u0 > Math.min(fill, cut)) continue; const p = path(u0); ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(...p); ctx.lineTo(p[0] + 40, p[1] + (b % 2 ? 70 : -70)); ctx.stroke(); }
-    if (ty === 'bleed' && fill > 0.6) { ctx.fillStyle = 'rgba(20,20,20,.6)'; ctx.beginPath(); ctx.ellipse(310, 110, 40 * fill, 22 * fill, 0.3, 0, TAU); ctx.fill(); }
-    if (cut < 1 && fill > 0.5) { ctx.restore(); text(320, 300, 'Abrupt cut-off: no contrast beyond the block', {fs:17, col:'#202020'}); }
-    else ctx.restore();
+    const ob = st.l && S.vk[st.l.v]; { const g = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, 380); g.addColorStop(0, '#dcdedc'); g.addColorStop(1, '#a4a8a8'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+    if (ob) { const T = (st.tt ?? t) % 7, u0 = st.l.u ?? .5, p = C.vPoint(st.l.v, u0), h = clamp(ob.len * 1.15, 16, 46), m = mapOf({x: p.x, y: p.y, h}, [0, 0, W, H]), fade = clamp((7 - T) / 1.6), cutAt = ty === 'occl' || ty === 'clotV', li = Math.round(u0 * (ob.n - 1)); const src = ob.p || ob, s0 = [src.P[0], src.P[1]];
+      const under = o => { for (let q = o, n = 0; q && n++ < 14; q = q.p) { if (q.p === ob) return (q.tpc || 0) / (ob.len || 1); } return -1; }; const kin = new Set(); for (let q = ob, n = 0; q && n++ < 3; q = q.p) kin.add(q);
+      ctx.save(); ctx.lineCap = 'round'; for (const o of S.ves) { if (!o.P || (o.kind === 'a') !== (ob.kind === 'a')) continue; const k = under(o); let near = kin.has(o) || k >= 0; for (let q = o.p, n = 0; q && n++ < 3 && !near; q = q.p) near = kin.has(q); if (!near || (cutAt && k > u0 + .02)) continue; const sz = Math.max(1, Math.floor(o.n / 50)), e = o === ob && cutAt ? li : o.n - 1;
+        for (let i = 0; i < e; i += sz) { const j = Math.min(e, i + sz), x = o.P[i * 3], y = o.P[i * 3 + 1], X = m.X(x), Y = m.Y(y); if (X < -40 || X > W + 40 || Y < -40 || Y > H + 40) continue; const d = Math.hypot(x - s0[0], y - s0[1]), a = clamp(T * 1.1 - d / h * 1.7) * fade; if (a <= 0) continue; let w = Math.max(1.3, o.R[i] * 2 * m.k); if (o === ob) { const g = Math.exp(-(((i - li) / Math.max(2, ob.n * .06)) ** 2)); if (ty === 'sten' || ty === 'compress') w *= 1 - .72 * g; if (ty === 'spasm') w *= .55 + .15 * Math.sin(i * .9); if (ty === 'aneur') w *= 1 + 2.2 * g; } ctx.strokeStyle = `rgba(16,18,20,${(o === ob ? .9 : .72) * a})`; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(m.X(o.P[j * 3]), m.Y(o.P[j * 3 + 1])); ctx.stroke(); } }
+      const X = m.X(p.x), Y = m.Y(p.y); if (ty === 'bleed' && T > 1.6) for (let q = 0; q < 14; q++) { const a = hash(q) * TAU, z = hash(q * 3) * 30 * clamp((T - 1.6) / 2.5); glow(X + 16 + Math.cos(a) * z, Y + Math.sin(a) * z * .7, 20, '#141618', .3 * fade); }
+      ctx.restore(); if (T > 1.4) { ctx.save(); ctx.strokeStyle = '#d65c14'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(X, Y, 24 + 2 * Math.sin(t * 5), 0, TAU); ctx.stroke(); ctx.restore(); text(X, Y > H - 90 ? Y - 44 : Y + 44, {occl: 'Dye stops here', clotV: 'Dye stops here', sten: 'Narrow waist', compress: 'Squeezed from outside', spasm: 'Thin, beaded artery', aneur: 'Aneurysm', bleed: 'Dye leaks out', dissect: 'Flap'}[ty] || 'The problem is here', {fs: 16, col: '#fff', bg: 'rgba(16,20,24,.8)'}); } }
     text(10, 18, 'Angiogram (digital subtraction): ' + vname, {al:'left', fs:16, col:'#202020'}); return;
   }
   if (m === 'abi') {
     bg('#0c1418', '#040608'); const q = clamp(st.q ?? 0.6, 0, 1); const arm = 140, ank = Math.round(arm * (st.abi || lerp(0.35, 1.1, q))); const abi = ank / arm;
-    text(150, 70, `Arm systolic ${arm}`, {fs:22}); text(150, 120, `Ankle systolic ${ank}`, {fs:22});
-    text(150, 190, `ABI = ${abi.toFixed(2)}`, {fs:34, col:abi < 0.9 || abi > 1.4 ? '#ffb347' : '#5fe08a'});
+    tissue(); const pf = 0.5 + 0.5 * Math.sin(t), mm = bodyView({x: 0, y: 81.5, h: 171}, [0, 0, 190, H], {kind: 'a', over: m => { for (const [v, u, w] of [['brach_L', .45, 9], ['pta_L', .8, 7]]) { const q = S.vk[v] && C.vPoint(v, u); if (!q) continue; const X = m.X(q.x), Y = m.Y(q.y), hw = (w / 2 + pf) * m.k, g = ctx.createLinearGradient(X - hw, 0, X + hw, 0); g.addColorStop(0, '#1c3a5a'); g.addColorStop(.4, '#5a9ad8'); g.addColorStop(1, '#1c3a5a'); ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(X - hw, Y - 11, hw * 2, 22, 5) : ctx.rect(X - hw, Y - 11, hw * 2, 22); ctx.fill(); ctx.strokeStyle = '#0c1c2c'; ctx.stroke(); } }});
+    text(290, 60, `Arm ${arm} mmHg`, {fs:19, mw:190}); text(290, 96, `Ankle ${ank} mmHg`, {fs:19, mw:190});
+    text(290, 160, `ABI ${abi.toFixed(2)}`, {fs:32, col:abi < 0.9 || abi > 1.4 ? '#ffb347' : '#5fe08a'});
     const band = [[1.4, '>1.4 non-compressible (calcified)'], [1.0, '1.0–1.4 normal'], [0.9, '0.9–1.0 borderline'], [0.5, '0.5–0.9 PAD (claudication)'], [0, '<0.5 severe, limb at risk']];
-    band.forEach(([v, s], i) => text(440, 60 + i * 44, s, {fs:16, col:(abi >= v && (i === 0 || abi < band[i - 1][0])) ? '#ffd166' : '#8fa2ad', bg:'rgba(6,12,18,.8)'}));
-    const ph = beat(t); ctx.save(); ctx.fillStyle = '#2a3a46'; ctx.fillRect(60, 250, 180, 34); ctx.fillStyle = '#5ad0ff'; ctx.fillRect(60, 250, 180 * (0.5 + 0.5 * Math.sin(t)), 34); ctx.restore(); text(150, 300, 'Cuff and hand-held Doppler', {fs:15, col:'#9fb3bf'});
+    band.forEach(([v, s], i) => text(488, 60 + i * 50, s, {fs:15, mw:190, col:(abi >= v && (i === 0 || abi < band[i - 1][0])) ? '#ffd166' : '#8fa2ad', bg:'rgba(6,12,18,.8)'}));
+    text(290, 230, 'Cuffs on the arm and ankle, with a hand-held Doppler', {fs:15, mw:180, col:'#9fb3bf'});
     title('Ankle-brachial index'); return;
   }
   // CT angiogram axial slice: a real one when there is one for this vessel
   const rc = realCT(st); if (rc && rc.cv) { bg('#000', '#000'); const k = H / 300, dx = W / 2 - 210 * k, dy = H / 2 - 205 * k; ctx.drawImage(rc.cv, dx, dy, 420 * k, 420 * k); const X = dx + rc.fx * k, Y = dy + rc.fy * k; const SM = window.SCANMARK; if (SM) { const ol = rc.cv.ol; SM.outline(ctx, ol, x => dx + x * k, y => dy + y * k, {lw: 2.2, off: -t * 10}); const e = ol && ol.length ? SM.edge(ol, 420, 60) : null; SM.arrow(ctx, Math.min(W - 20, X + 120), Math.max(40, Y - 70), e ? dx + e[0] * k : X, e ? dy + e[1] * k : Y, {lw: 2.6}); SM.letter(ctx, 'R', dx + 22 * k, H / 2, 17); SM.letter(ctx, 'L', dx + 398 * k, H / 2, 17); } else { ctx.save(); ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(X, Y, 34, 0, TAU); ctx.stroke(); ctx.restore(); } text(W / 2, H - 16, rc.lab, {fs: 15, col: '#ffe3a0', bg: 'rgba(0,0,0,.75)'}); text(10, 18, rc.src ? 'CT, real scan' : 'CT, real scan, finding added', {al: 'left', fs: 15, col: '#c6d4de', bg: 'rgba(0,0,0,.6)'}); return; }
-  bg('#000', '#000'); ctx.save(); ctx.fillStyle = '#5a5a5a'; ctx.beginPath(); ctx.ellipse(300, 180, 250, 150, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#3c3c3c'; ctx.beginPath(); ctx.ellipse(300, 180, 236, 136, 0, 0, TAU); ctx.fill();
-  ctx.fillStyle = '#e8e8e8'; ctx.beginPath(); ctx.ellipse(300, 268, 40, 32, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#7a7a7a'; ctx.beginPath(); ctx.arc(300, 268, 16, 0, TAU); ctx.fill();
-  const cx = 290, cy = 200; const fill = clamp((t % 6) / 2);
+  bg('#000', '#000'); { const q = st.l && S.vk[st.l.v] ? C.vPoint(st.l.v, st.l.u ?? .5) : null, side = q && Math.abs(q.x) > 14, key = !q || side ? null : q.y > 148 ? 'ct|head' : q.y > 113 && q.y < 134 ? 'ct|chest' : q.y > 96 && q.y <= 113 ? 'ct|abd' : q.y > 80 && q.y <= 96 ? 'ct|pelvis' : null, sl = key && window.RealScan && window.RealScan.get(key);
+    if (sl && sl.cv) { ctx.save(); ctx.beginPath(); ctx.rect(0, 30, 318, 290); ctx.clip(); ctx.drawImage(sl.cv, -8, 14, 330, 330); ctx.restore(); text(159, H - 14, 'Real slice at this level', {fs: 14, col: '#ffe3a0', bg: 'rgba(0,0,0,.75)'}); }
+    else if (q) { bodyView({x: q.x, y: q.y, h: 44}, [0, 30, 318, 310], {kind: st.kind, over: m => { ctx.fillStyle = 'rgba(120,210,255,.28)'; ctx.fillRect(0, m.Y(q.y) - 5, 318, 10); ctx.strokeStyle = '#9fd8ea'; ctx.lineWidth = 1.4; ctx.strokeRect(-4, m.Y(q.y) - 5, 326, 10); }}); text(159, H - 14, 'Where the slice is taken', {fs: 14, col: '#9fd8ea', bg: 'rgba(0,0,0,.75)'}); }
+    ctx.save(); ctx.beginPath(); ctx.rect(326, 30, 274, 290); ctx.clip(); ctx.fillStyle = '#565656'; ctx.fillRect(326, 30, 274, 290); ctx.globalAlpha = .28; ctx.drawImage(getSpeckle(), 326, 30, 274, 290); ctx.globalAlpha = 1; for (const [x, y, a, b, c] of [[360, 90, 60, 44, '#6e6e6e'], [560, 100, 56, 60, '#707070'], [380, 270, 70, 50, '#6a6a6a'], [560, 280, 60, 46, '#727272']]) { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x, y, a, b, .4, 0, TAU); ctx.fill(); ctx.strokeStyle = '#3a3a3a'; ctx.lineWidth = 4; ctx.stroke(); } ctx.fillStyle = '#353535'; ctx.beginPath(); ctx.arc(463, 190, 92, 0, TAU); ctx.fill(); ctx.translate(463, 190); ctx.scale(1.55, 1.55); ctx.translate(-290, -200); }
+  const cx = 290, cy = 200, clab = (x, y, w, tx, ty) => label(463, x < 300 ? H - 14 : 48, w, 463 + (tx - 290) * 1.55, 190 + (ty - 200) * 1.55, {fs: 16, mw: 260}); const fill = clamp((t % 6) / 2);
   const lumR = 26, con = `rgba(250,250,250,${0.3 + 0.7 * fill})`;
-  if (ty === 'aneur') { ctx.fillStyle = '#8a8a8a'; ctx.beginPath(); ctx.arc(cx, cy, 70, 0, TAU); ctx.fill(); ctx.fillStyle = con; ctx.beginPath(); ctx.arc(cx + 12, cy - 6, 32, 0, TAU); ctx.fill(); ctx.restore(); label(470, 60, 'Mural clot in the sac', cx - 50, cy + 20); label(140, 50, 'Contrast in the lumen', cx + 12, cy - 6); }
-  else if (ty === 'dissect') { ctx.fillStyle = con; ctx.beginPath(); ctx.arc(cx, cy, 40, 0, TAU); ctx.fill(); ctx.fillStyle = 'rgba(170,170,170,1)'; ctx.beginPath(); ctx.arc(cx, cy, 40, Math.PI * 0.95, Math.PI * 2.05); ctx.fill(); ctx.strokeStyle = '#222'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx - 40, cy + 3); ctx.quadraticCurveTo(cx, cy - 10, cx + 40, cy - 3); ctx.stroke(); ctx.restore(); label(470, 60, 'Intimal flap', cx + 10, cy - 6); label(130, 60, 'False lumen fills late', cx - 10, cy - 24); }
-  else if (ty === 'occl' || ty === 'clotV') { ctx.fillStyle = '#6a6a6a'; ctx.beginPath(); ctx.arc(cx, cy, lumR, 0, TAU); ctx.fill(); ctx.restore(); label(470, 60, 'No contrast: filling defect', cx, cy); }
-  else if (ty === 'bleed') { ctx.fillStyle = con; ctx.beginPath(); ctx.arc(cx, cy, lumR, 0, TAU); ctx.fill(); ctx.fillStyle = '#7e7e7e'; ctx.beginPath(); ctx.ellipse(cx + 80, cy - 30, 70, 46, 0.2, 0, TAU); ctx.fill(); ctx.fillStyle = `rgba(250,250,250,${0.8 * fill})`; ctx.beginPath(); ctx.ellipse(cx + 50, cy - 18, 14 + 20 * fill, 8 + 6 * fill, 0.4, 0, TAU); ctx.fill(); ctx.restore(); label(480, 60, 'Contrast blush: active bleeding', cx + 52, cy - 18); label(130, 60, 'Hematoma', cx + 90, cy - 50); }
-  else if (ty === 'sten' || ty === 'compress' || ty === 'spasm') { ctx.fillStyle = '#e6e0c0'; ctx.beginPath(); ctx.arc(cx, cy, lumR, 0, TAU); ctx.fill(); ctx.fillStyle = con; ctx.beginPath(); ctx.arc(cx + 9, cy - 8, 9, 0, TAU); ctx.fill(); ctx.restore(); label(470, 60, 'Narrowed lumen', cx + 9, cy - 8); }
+  if (ty === 'aneur') { ctx.fillStyle = '#8a8a8a'; ctx.beginPath(); ctx.arc(cx, cy, 70, 0, TAU); ctx.fill(); ctx.fillStyle = con; ctx.beginPath(); ctx.arc(cx + 12, cy - 6, 32, 0, TAU); ctx.fill(); ctx.restore(); clab(470, 60, 'Mural clot in the sac', cx - 50, cy + 20); clab(140, 50, 'Contrast in the lumen', cx + 12, cy - 6); }
+  else if (ty === 'dissect') { ctx.fillStyle = con; ctx.beginPath(); ctx.arc(cx, cy, 40, 0, TAU); ctx.fill(); ctx.fillStyle = 'rgba(170,170,170,1)'; ctx.beginPath(); ctx.arc(cx, cy, 40, Math.PI * 0.95, Math.PI * 2.05); ctx.fill(); ctx.strokeStyle = '#222'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx - 40, cy + 3); ctx.quadraticCurveTo(cx, cy - 10, cx + 40, cy - 3); ctx.stroke(); ctx.restore(); clab(470, 60, 'Intimal flap', cx + 10, cy - 6); clab(130, 60, 'False lumen fills late', cx - 10, cy - 24); }
+  else if (ty === 'occl' || ty === 'clotV') { ctx.fillStyle = '#6a6a6a'; ctx.beginPath(); ctx.arc(cx, cy, lumR, 0, TAU); ctx.fill(); ctx.restore(); clab(470, 60, 'No contrast: filling defect', cx, cy); }
+  else if (ty === 'bleed') { ctx.fillStyle = con; ctx.beginPath(); ctx.arc(cx, cy, lumR, 0, TAU); ctx.fill(); ctx.fillStyle = '#7e7e7e'; ctx.beginPath(); ctx.ellipse(cx + 80, cy - 30, 70, 46, 0.2, 0, TAU); ctx.fill(); ctx.fillStyle = `rgba(250,250,250,${0.8 * fill})`; ctx.beginPath(); ctx.ellipse(cx + 50, cy - 18, 14 + 20 * fill, 8 + 6 * fill, 0.4, 0, TAU); ctx.fill(); ctx.restore(); clab(480, 60, 'Contrast blush: active bleeding', cx + 52, cy - 18); clab(130, 60, 'Hematoma', cx + 90, cy - 50); }
+  else if (ty === 'compress') { ctx.fillStyle = '#8c8c8c'; ctx.beginPath(); for (let q = 0; q <= 30; q++) { const a = q / 30 * TAU, z = 1 + .1 * Math.sin(a * 5) + .06 * Math.cos(a * 3); ctx.lineTo(cx + 22 + Math.cos(a) * 44 * z, cy - 26 + Math.sin(a) * 34 * z); } ctx.fill(); ctx.fillStyle = '#707070'; ctx.beginPath(); ctx.ellipse(cx + 28, cy - 30, 18, 12, .4, 0, TAU); ctx.fill(); ctx.strokeStyle = '#b8b8b8'; ctx.lineWidth = 2; ctx.fillStyle = con; ctx.beginPath(); ctx.ellipse(cx - 8, cy + 14, 30, 7, .35, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore(); clab(470, 60, 'Pressed flat from outside', cx - 8, cy + 14); }
+  else if (ty === 'sten' || ty === 'spasm') { ctx.fillStyle = '#e6e0c0'; ctx.beginPath(); ctx.arc(cx, cy, lumR, 0, TAU); ctx.fill(); ctx.fillStyle = con; ctx.beginPath(); ctx.arc(cx + 9, cy - 8, 9, 0, TAU); ctx.fill(); ctx.restore(); clab(470, 60, 'Narrowed lumen', cx + 9, cy - 8); }
   else { ctx.fillStyle = con; ctx.beginPath(); ctx.arc(cx, cy, lumR, 0, TAU); ctx.fill(); ctx.restore(); }
   title('CT angiogram: slice through the ' + vname);
 }
 function drawTxScene(st, t) {
   const c = st.cat, fx = st.fxv;
   if (c === 'support' || (!st.l && c !== 'fasc')) { const v = st.vit || {}, w = st.vit2 || v, k = fx; drawMonitor({hr:Math.round(lerp(v.hr, w.hr, k)), sbp:Math.round(lerp(v.sbp, w.sbp, k)), dbp:Math.round(lerp(v.dbp, w.dbp, k)), spo2:Math.round(lerp(v.spo2, w.spo2, k)), rr:Math.round(lerp(v.rr, w.rr, k)), t:v.t, lac:+lerp(v.lac || 1, w.lac || 1, k).toFixed(1), uop:Math.round(lerp(v.uop || 40, w.uop || 40, k))}, t); return; }
-  if (c === 'fasc') { bg('#160c10', '#050304'); const open = ease(clamp((st.tt - 1) / 3)); ctx.save(); ctx.strokeStyle = '#e9e2cf'; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(300, 180, 230 + 30 * open, 120 + 26 * open, 0, 0, TAU); ctx.stroke(); ctx.restore();
-    for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + 0.4; ctx.save(); ctx.fillStyle = '#a8433d'; ctx.beginPath(); ctx.ellipse(300 + Math.cos(a) * 110 * (1 + open * 0.15), 180 + Math.sin(a) * 55, 90 + 12 * open, 44 + 8 * open, a, 0, TAU); ctx.fill(); ctx.restore(); }
-    if (open > 0.1) { ctx.save(); ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 3; ctx.setLineDash([8, 6]); ctx.beginPath(); ctx.moveTo(70, 180); ctx.lineTo(110, 180); ctx.moveTo(490, 180); ctx.lineTo(530, 180); ctx.stroke(); ctx.restore(); }
+  if (c === 'fasc') { bg('#1a1014', '#050304'); tissue(); const open = ease(clamp((st.tt - 1) / 3)), sw = 1 - open; kd(G => { const X = 500, Y = 322, oval = (rx, ry, col) => { ctx.beginPath(); for (let i = 0; i <= 80; i++) { const a = i / 80 * TAU, q = 1 + .05 * Math.cos(a * 3 + 1); ctx.lineTo(X + Math.cos(a) * rx * q, Y + Math.sin(a) * ry * q); } ctx.closePath(); ctx.fillStyle = col; ctx.fill(); };
+      oval(352, 252, '#7a4a3a'); oval(346, 246, '#e0ac90'); oval(336, 236, '#e8c070'); ctx.save(); ctx.beginPath(); ctx.ellipse(X, Y, 330, 232, 0, 0, TAU); ctx.clip(); ctx.globalAlpha = .75; ctx.drawImage(fatCv(), 140, 60, 720, 520); ctx.restore(); oval(300 + 8 * open, 202 + 6 * open, '#f0e6d4'); oval(294 + 8 * open, 196 + 6 * open, '#4a1a20');
+      const col = q => G.mix('#c04a48', '#8a5a78', sw * q), M = [[415, 205, 150, 84, -.42, .9], [672, 232, 98, 112, .2, .8], [492, 336, 128, 52, .06, .9], [508, 440, 238, 82, 0, .7]]; M.forEach(([x, y, a, b, an, q], i) => { const z = 1 + .05 * sw, d = 6 * open; G.muscut(x + (x - X) / 300 * d, y + (y - Y) / 200 * d, a * z, b * z, an, {col: col(q), seed: i + 2}); });
+      G.bonering(330, 300, 66, 1); G.bonering(652, 335, 32, 1); for (const [x, y] of [[560, 296], [586, 372], [440, 388]]) { ctx.save(); ctx.scale(1 / .6, 1 / .6); ring(x * .6, y * .6, 5 + 3 * open, 3.4); ctx.restore(); G.dot(x + 24, y + 6, 9, '#4a4a90', 0); G.dot(x - 20, y + 8, 7, '#ecd890', 0); }
+      if (open > .05) for (const [an, len] of [[-2.55, 1], [-.62, 1], [2.7, .8]]) { ctx.save(); ctx.translate(X + Math.cos(an) * 322, Y + Math.sin(an) * 226); ctx.rotate(Math.atan2(Math.sin(an) * 322, Math.cos(an) * 226)); ctx.fillStyle = '#1a0a0c'; ctx.beginPath(); ctx.moveTo(44, -34 * open); ctx.lineTo(-46 * len, 0); ctx.lineTo(44, 34 * open); ctx.fill(); ctx.strokeStyle = '#d06060'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(40, -32 * open); ctx.lineTo(-44 * len, 0); ctx.lineTo(40, 32 * open); ctx.stroke(); ctx.restore(); } });
+    if (LAB) { label(86, 312, open > .3 ? 'Skin and fascia opened' : 'Tight fascia', 138, 250, {fs: 16}); label(520, 312, 'Calf muscles', 380, 268, {fs: 16}); label(70, 60, 'Tibia', 196, 172, {fs: 16}); }
     text(300, 22, `Compartment pressure ${Math.round(lerp(55, 12, open))} mmHg`, {fs:19, col:open > 0.6 ? '#5fe08a' : '#ffb347', bg:'rgba(6,12,18,.85)'}); title(''); return; }
   if (['ct', 'duplex', 'abi', 'dsa'].includes(c)) return drawTest({...st, mod:c}, t);
   const ty = st.type, healed = st.fx ? ease(clamp((fx - 0.55) / 0.4)) : 0;
-  const o = {type:ty, kind:st.kind, g:1, labels:LAB, mode:'tx', cat:c, fx, cath:c === 'lysis' && /cdt/.test(st.t), open:0, clear:0, flow:1};
+  const o = {type:ty, kind:st.kind, g:1, labels:LAB, mode:'tx', compName:compName(cs), cat:c, fx, cath:c === 'lysis' && /cdt/.test(st.t), open:0, clear:0, flow:1};
   if (['endo', 'relax', 'press', 'graft', 'cea'].includes(c)) o.open = (c === 'press' ? 0 : healed);
   if (c === 'graft' && ty === 'dissect') o.open = healed;
   if (['lysis', 'retrieve'].includes(c)) { o.clear = healed; if (ty === 'sten') o.open = healed * 0.5; if (ty === 'occl') o.clear = healed; }
@@ -762,6 +807,9 @@ function frame(now) {
   ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
   const t = performance.now() / 1000 * (paused ? 0 : 1) + (paused ? (st._tp ||= performance.now() / 1000) : 0); if (!paused) st._tp = 0;
   HR = (cs.v && cs.v.hr) || 76; st.tt = stT; st._dt = paused ? 0 : dt;
+  if (!K && window.CellView && window.CellView.kit) K = window.CellView.kit(ctx);
+  if (K) { K.scene = 'vs' + cur; K.fx = false; K.lab = false; K.rows = null; K.begin('vs' + cur); K.t = t; K.lt = stT; K.k = (a, b) => ease((stT - a) / (b - a)); K.fk = 1; }
+  FX = false; WAIT = [];
   try {
     if (st.anim === 'own') { ctx.save(); ctx.scale(W / 640, H / 363); st.draw(ctx, 640, 363, t); ctx.restore(); }
     else if (st.anim === 'monitor') drawMonitor(st.vit, t);
@@ -772,11 +820,12 @@ function frame(now) {
     else if (st.anim === 'pulses') drawPulses(st, t);
     else if (st.anim === 'test') drawTest(st, t);
     else if (st.anim === 'tx') { st.fxv = ease(clamp((stT - 0.6) / 5)); drawTxScene(st, t); if (follow && st.fx) { const [a, b] = st.frac; lesionScale(1 - lerp(a, b, st.fxv) * 0.96); } }
-  } catch (e) { ctx.setTransform(1, 0, 0, 1, 0, 0); console.warn('vsteps', e); }
+    if (FX) { FX = false; const box = {x: 0, y: 0, w: cv.width, h: cv.height}; ctx.save(); K.fx = true; K.finish(box); K.fx = false; ctx.restore(); ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); for (const f of WAIT.splice(0)) f(); ctx.globalAlpha = 1; }
+  } catch (e) { FX = false; ctx.setTransform(1, 0, 0, 1, 0, 0); console.warn('vsteps', e); }
   if (autoAdv && !paused && stT > 9 + ((st.txt || '').length + (st.list || []).join('').length) * 0.025 && cur < steps.length - 1) go(cur + 1);
 }
 function compName(c) {
-  const s = [c.story, ...(c.find || [])].join(' ');
+  const s = [c.n, c.story, ...(c.find || [])].join(' ');
   for (const [re, n] of [[/median arcuate/i, 'Median arcuate ligament'], [/superior mesenteric artery|\bSMA\b/i, 'SMA pressing on the vein'], [/right common iliac artery|iliac artery/i, 'Right common iliac artery'], [/gastrocnemius/i, 'Gastrocnemius muscle'], [/cervical rib|first rib|scalene/i, 'Rib and scalene muscle'], [/uterus|pregnan/i, 'Pregnant uterus'], [/tumou?r|mass|cancer|lymphoma/i, 'Tumor'], [/hematoma|hematoma/i, 'Hematoma'], [/compartment/i, 'Swollen compartment']]) if (re.test(s)) return n;
   return 'Structure pressing on it';
 }

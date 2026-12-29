@@ -61,30 +61,20 @@ S.push({id: 'hf-neuro', sim: 'heart', lv: 'Organ', title: 'Heart failure: a weak
   draw(G) { const {ctx} = G; G.bg('#1c1014', '#070405');
     const weak = G.on(1) * (1 - G.tx * .45), horm = G.on(2) * (1 - G.tx * .8), wet = G.on(3) * (1 - G.tx * .85), scar = G.on(3) * (1 - G.tx * .4);
     const hr = 1.1 + horm * .5, ph = G.turn('beat', hr) % 1, sq = (ph < .35 ? Math.sin(ph / .35 * Math.PI) : 0) * (1 - weak * .72);
-    // lungs behind, filling with fluid
-    for (const s of [-1, 1]) { ctx.fillStyle = G.mix('#c88a96', '#6f8fb8', wet * .7); G.blobPath(330 + s * 175, 175, 92, 140, 3 + s, .03); ctx.fill(); ctx.strokeStyle = 'rgba(90,30,50,.6)'; ctx.lineWidth = 3; ctx.stroke(); }
-    if (wet > .03) for (const s of [-1, 1]) G.swarm(16, 5 + s, 270 + s * 175, 200, 120, 90, (x, y) => G.dot(x, y, 5, '#9ad0ff', 4, wet), 4);
-    // vessels: aorta out, lung veins in
-    G.duct([[345, 210], [350, 90], [430, 50], [520, 110], [560, 330], [600, 470]], 17 - horm * 5, {wall: '#c8434a', lum: '#5a0e14', wt: 7 + horm * 3});
-    G.duct([[600, 500], [420, 560], [230, 520], [215, 330], [262, 270]], 19 + wet * 7, {wall: '#4a62b0', lum: '#141c48', wt: 6});
-    // heart: outer muscle, right and left ventricle
-    const rx = 112 + weak * 26, ry = 128 + weak * 6, x = 330, y = 330;
-    ctx.save(); ctx.fillStyle = '#a83440'; G.blobPath(x, y, rx, ry, 2, .02); ctx.fill(); ctx.strokeStyle = '#5a1420'; ctx.lineWidth = 4; ctx.stroke();
-    ctx.fillStyle = 'rgba(255,190,190,.10)'; ctx.beginPath(); ctx.ellipse(x - 35, y - 50, 45, 38, -.4, 0, G.TAU); ctx.fill();
-    ctx.fillStyle = '#26307a'; ctx.beginPath(); ctx.ellipse(x - rx * .55, y + 5, 26 + wet * 7, ry * .52 * (1 - sq * .2), .2, 0, G.TAU); ctx.fill();
-    ctx.fillStyle = '#5c0b12'; ctx.beginPath(); ctx.ellipse(x + rx * .2, y + 5, (46 + weak * 27) * (1 - sq * .52), (78 + weak * 10) * (1 - sq * .3), -.12, 0, G.TAU); ctx.fill();
-    if (scar > .03) { ctx.strokeStyle = G.rgba('#e8dcc8', .75 * scar); ctx.lineWidth = 3; for (let i = 0; i < 16; i++) { const a = -1.2 + i * .19, r0 = .82, r1 = .97; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * rx * r0, y + Math.sin(a) * ry * r0); ctx.lineTo(x + Math.cos(a + .1) * rx * r1, y + Math.sin(a + .1) * ry * r1); ctx.stroke(); } }
-    ctx.restore();
-    const out = 1 - weak * .6; G.flow(12, 3, u => G.along([[350, 280], [348, 90], [430, 50], [520, 110], [560, 330], [600, 470]], u), .22 * out + .03, (px, py, i) => { if (i / 12 < .35 + out * .65) G.rbc(px, py, 8, i, '#d8323a'); });
-    G.flow(12, 8, u => G.along([[600, 500], [420, 560], [230, 520], [215, 330], [262, 270]], u), .1 + .1 * out, (px, py, i) => G.rbc(px, py, 8, i, '#7a4aa0'));
+    G.art('lungs', 330, 215, 500, {tint: ['#5a80b8', .5 * wet]}); if (wet > .03) for (const s of [-1, 1]) G.swarm(18, 5 + s, 270 + s * 175, 230, 120, 130, (x, y) => G.dot(x, y, 5, '#9ad0ff', 4, wet), 4);
+    const AO = [[362, 180], [400, 152], [470, 175], [560, 300], [600, 420], [668, 462]], VN = [[668, 486], [580, 540], [420, 590], [270, 570], [238, 470]]; const x = 320, y = 345, rx = 130, ry = 150;
+    G.pipe(VN, 13 + wet * 4, '#6a72b8', '#23245e'); const at = G.fourch(x, y, .82, {sq: ph < .35 ? Math.sin(ph / .35 * Math.PI) : 0, weak, lv: weak * .9 + wet * .1, rv: wet * .7, la: weak * .5 + wet * .5, leak: wet * .6, scar: 0}); G.pipe(AO, 13 - horm * 4, '#c8434a', '#5a0e14');
+    if (scar > .03) { ctx.save(); ctx.globalAlpha *= scar; for (let i = 0; i < 26; i++) { const p = at([139 + hash(i) * 12, -20 + i * 5]); ctx.strokeStyle = '#f0e6d2'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(p[0] - 7, p[1] - 4); ctx.quadraticCurveTo(p[0], p[1] + 5, p[0] + 7, p[1] + 1); ctx.stroke(); } ctx.restore(); }
+    const out = 1 - weak * .6; G.flow(12, 3, u => G.along(AO, u), .22 * out + .03, (px, py, i) => { if (i / 12 < .35 + out * .65) G.rbc(px, py, 8, i, '#d8323a'); });
+    G.flow(12, 8, u => G.along(VN, u), .1 + .1 * out, (px, py, i) => G.rbc(px, py, 8, i, '#7a4aa0'));
     // kidney
-    ctx.save(); ctx.translate(690, 470); ctx.rotate(.25); const kg = ctx.createRadialGradient(-10, -20, 5, 0, 0, 90); kg.addColorStop(0, '#d8786a'); kg.addColorStop(1, '#7a2a2a'); ctx.fillStyle = kg; ctx.beginPath(); ctx.moveTo(-20, -75); ctx.bezierCurveTo(60, -80, 70, 80, -15, 75); ctx.bezierCurveTo(-55, 60, -5, 25, -12, 0); ctx.bezierCurveTo(-5, -25, -55, -60, -20, -75); ctx.fill(); ctx.strokeStyle = '#4a1414'; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+    G.art('kidney', 715, 470, 135, {flip: true, tint: ['#6a5a70', .35 * horm]});
     const ur = 1 - horm * .8 + G.tx * .7; G.flow(8, 4, u => [672 - u * 10, 545 + u * 60], .5, (px, py, i) => { if (i / 8 < ur) G.dot(px, py, 4, '#f0d860', 3); });
     G.label(690, 440, 'Kidney', 800, 560, {fs: 13});
     // hormones travel back to heart and vessels
     if (horm > .03) { G.flow(12, 15, u => G.along([[700, 420], [660, 260], [560, 200], [430, 300]], u), .25, (px, py) => G.dot(px, py, 6, '#ffb84a', 8, horm)); G.flow(9, 21, u => [600 - u * 180, 90 + u * 190], .3, (px, py) => G.dot(px, py, 5, '#8affc0', 8, horm));
       G.label(664, 262, 'Angiotensin II, aldosterone', 850, 250, {fs: 13, col: '#ffcf8a', a: horm}); G.label(590, 100, 'Norepinephrine', 850, 90, {fs: 13, col: '#a0ffd0', a: horm}); }
-    G.label(x + rx * .25, y + 10, weak > .3 ? 'Stretched left ventricle' : 'Left ventricle', 90, 580, {fs: 13}); if (scar > .3) G.label(x + rx * .8, y - 40, 'Scar', 480, 250, {fs: 13, col: '#f0e4d0', a: scar}); if (wet > .3) G.label(505, 235, 'Fluid in the lungs', 660, 170, {fs: 13, col: '#a8d8ff', a: wet});
+    G.label(...at('lv'), weak > .3 ? 'Stretched left ventricle' : 'Left ventricle', 90, 580, {fs: 13}); if (scar > .3) G.label(...at([168, 10]), 'Scar', 560, 210, {fs: 13, col: '#f0e4d0', a: scar}); if (wet > .3) G.label(505, 285, 'Fluid in the lungs', 660, 130, {fs: 13, col: '#a8d8ff', a: wet});
     const ef = Math.round(62 - weak * 38), pw = Math.round(9 + weak * 7 + wet * 12), bnp = Math.round((40 + weak * 350 + wet * 1400) / 10) * 10;
     G.readout(765, 330, 225, [['Ejection fraction ' + ef + '%', ef < 40 ? '#ff7a6a' : '#5fe08a'], ['Lung filling pressure ' + pw, pw > 18 ? '#ff7a6a' : '#5fe08a'], ['BNP ' + bnp + ' pg/mL', bnp > 400 ? '#ffb03a' : '#cfdbe4']], 15);
   }});

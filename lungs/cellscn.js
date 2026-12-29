@@ -93,33 +93,15 @@ S.push({id: 'vent-organ', sim: 'lungs', lv: 'Organ', title: 'Cutaway: a ventilat
     const vent = G.on(1), ptx = G.on(2) * (1 - G.tx), ten = G.on(3) * (1 - G.tx);
     const ph = (G.t * .33) % 1, insp = ph < .4 ? Math.sin(ph / .4 * Math.PI / 2) : Math.cos((ph - .4) / .6 * Math.PI / 2), shift = ten * 70;
     const cx = 450, cy = 320;
-    // diaphragm
-    ctx.strokeStyle = '#c06a6a'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(cx - 300, cy + 200); ctx.quadraticCurveTo(cx - 150, cy + 80 + insp * 40 + ten * 50, cx, cy + 140); ctx.quadraticCurveTo(cx + 150, cy + 80 + insp * 40, cx + 300, cy + 200); ctx.stroke();
-    // lungs
-    const lung = (side, scale) => { const x = cx + side * 150; ctx.save(); ctx.translate(x + (side > 0 ? shift * .4 : 0), cy - 10); ctx.scale(side * scale * (1 + insp * .06), scale * (1 + insp * .08));
-      const g = ctx.createRadialGradient(40, -40, 10, 20, 0, 220); g.addColorStop(0, '#f8c4cc'); g.addColorStop(.7, '#d88898'); g.addColorStop(1, '#a85868'); ctx.fillStyle = g;
-      ctx.beginPath(); ctx.moveTo(-30, -200); ctx.bezierCurveTo(40, -215, 120, -120, 135, 20); ctx.bezierCurveTo(145, 110, 140, 160, 125, 185);
-      ctx.bezierCurveTo(70, 150, 10, 150, -60, 175); ctx.bezierCurveTo(side > 0 ? -20 : -70, 120, side > 0 ? -5 : -70, 60, side > 0 ? -40 : -75, 20); ctx.bezierCurveTo(-80, -60, -75, -150, -30, -200); ctx.fill();
-      ctx.strokeStyle = 'rgba(120,40,60,.45)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-60, -60); ctx.quadraticCurveTo(40, 0, 130, 60); ctx.stroke();
-      ctx.fillStyle = 'rgba(90,30,50,.12)'; for (let i = 0; i < 40; i++) { ctx.beginPath(); ctx.arc(-40 + hash(i) * 160, -170 + hash(i + 5) * 330, 6 + hash(i + 2) * 8, 0, G.TAU); ctx.fill(); } ctx.restore(); };
-    // pleural air on patient right (image left)
-    if (ptx > .02) { ctx.fillStyle = G.rgba('#203848', .9); ctx.beginPath(); ctx.ellipse(cx - 160, cy, 150, 220, 0, 0, G.TAU); ctx.fill(); }
-    lung(-1, 1 - ptx * .55); lung(1, 1);
-    G.label(cx - 210, cy + 60, ptx > .3 ? 'Collapsed lung' : 'Right lung', 90, 500, {fs: 13}); if (ptx > .2) G.label(cx - 260, cy - 120, 'Air trapped in pleural space', 120, 60, {fs: 13, col: '#9ae0ff', a: ptx});
-    // ribcage
-    ctx.strokeStyle = '#e8dcc0'; ctx.lineWidth = 9; ctx.globalAlpha = .55;
-    for (let i = 0; i < 7; i++) { const y = cy - 170 + i * 50; ctx.beginPath(); ctx.ellipse(cx, y, 300 + insp * 8, 40, 0, Math.PI * .05, Math.PI * .95); ctx.stroke(); }
-    ctx.globalAlpha = 1;
-    // mediastinum heart + trachea
-    const mx = cx + shift;
-    ctx.fillStyle = '#c03a44'; ctx.beginPath(); ctx.ellipse(mx + 30, cy + 60, 75, 90, -.4, 0, G.TAU); ctx.fill();
-    ctx.strokeStyle = '#d8d0c0'; ctx.lineWidth = 22; ctx.beginPath(); ctx.moveTo(cx, 20); ctx.quadraticCurveTo(cx, 80, mx, cy - 130); ctx.stroke();
-    ctx.strokeStyle = '#4050a8'; ctx.lineWidth = 18 - ten * 12; ctx.beginPath(); ctx.moveTo(mx - 40, cy - 160); ctx.quadraticCurveTo(mx - 50 - ten * 30, cy - 40, mx - 20, cy + 20); ctx.moveTo(mx - 10, cy + 260); ctx.lineTo(mx, cy + 120); ctx.stroke();
-    G.label(mx + 30, cy + 60, 'Heart', mx + 230, cy + 150, {fs: 13}); G.label(mx - 45, cy - 80, ten > .3 ? 'Vena cava kinked' : 'Superior vena cava', 820, 80, {fs: 13, col: ten > .3 ? '#ffb0a0' : undefined});
+    ctx.save(); ctx.translate(-70, 0); G.chest({br: vent > .5 ? insp * 2 - 1 : insp * 1.6 - .8, shift: ten, r: {k: 1 - ptx * .55, still: ptx > .4}, hr: 84 + ten * 50}); ctx.restore(); const mx = 430 + shift * .9;
+    if (ptx > .02) { ctx.save(); ctx.globalAlpha *= ptx; ctx.strokeStyle = '#9ae0ff'; ctx.lineWidth = 3; ctx.setLineDash([8, 7]); ctx.beginPath(); ctx.ellipse(258, 330, 96, 205, .06, 0, G.TAU); ctx.stroke(); ctx.restore(); }
+    G.pipe([[mx - 52, 150], [mx - 60 - ten * 26, 240], [mx - 40, 330]], 13 - ten * 8, '#6a72b8', '#23245e');
+    G.label(ptx > .3 ? 330 : 270, 330, ptx > .3 ? 'Collapsed lung' : 'Right lung', 90, 500, {fs: 13}); if (ptx > .2) G.label(210, 240, 'Air trapped in pleural space', 130, 60, {fs: 13, col: '#9ae0ff', a: ptx});
+    G.label(mx + 24, 400, 'Heart', 700, 330, {fs: 13}); G.label(mx - 56 - ten * 12, 230, ten > .3 ? 'Vena cava kinked' : 'Superior vena cava', 790, 90, {fs: 13, col: ten > .3 ? '#ffb0a0' : undefined});
     // air in
-    if (vent > .05) G.flow(8, 2, u => [cx + Math.sin(u * 12) * 5, 20 + u * 150], .3 * (ph < .4 ? 1 : 0) + .02, (x, y) => G.ion(x, y, '', '#6ad0ff', 6, vent * insp));
-    if (ptx > .05) G.flow(6, 9, u => [cx - 180 - u * 80, cy - 40 + Math.sin(u * 8) * 20], .5, (x, y) => G.dot(x, y, 6, '#9ae0ff', 8, ptx * insp));
-    if (G.tx > .05) { G.arrow(40, cy - 120, cx - 280, cy - 120, '#7af0a0', 4, G.tx); G.label(80, cy - 120, 'Needle / chest tube', 120, cy - 160, {fs: 13, col: '#7af0a0', a: G.tx}); }
+    if (vent > .05) G.flow(8, 2, u => [430 + shift * .5 * u + Math.sin(u * 12) * 5, 10 + u * 170], .3 * (ph < .4 ? 1 : 0) + .02, (x, y) => G.ion(x, y, '', '#6ad0ff', 6, vent * insp));
+    if (ptx > .05) G.flow(6, 9, u => [330 - u * 110, 270 + Math.sin(u * 8) * 20], .5, (x, y) => G.dot(x, y, 6, '#9ae0ff', 8, ptx * insp));
+    if (G.tx > .05) { G.arrow(20, 200, 190, 200, '#7af0a0', 4, G.tx); G.label(100, 200, 'Needle / chest tube', 110, 130, {fs: 13, col: '#7af0a0', a: G.tx}); }
     // waveform + numbers
     ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(760, 380, 225, 205);
     const pk = Math.round((vent ? 18 : 0) + ten * 22 + ptx * 6), sbp = Math.round(120 - vent * 6 - ten * 55);

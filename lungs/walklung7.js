@@ -51,7 +51,7 @@
     contacts7: card('Protect everyone around her', ['Azithromycin for the whole household', 'Tdap for those due', 'Report it', 'Next pregnancy: Tdap at 27 to 36 weeks'], 'shot'),
     babycpap: ['surf7', {mode: 'cpap'}], surf: ['surf7', {mode: 'give'}],
     caffeine: ['tx_generic', {drug: 'Caffeine', col: '#d8b080', title: 'Caffeine blocks adenosine receptors in the brainstem: the breathing center stops falling asleep'}],
-    warm7: card('Warm, sweet, and safe from infection', ['36.5 to 37.5 °C: plastic wrap, hat, heater', 'Dextrose by vein', 'Ampicillin and gentamicin until cultures are clean', 'SpO₂ 90 to 95%, no higher'], 'baby'),
+    warm7: card('Warm, sweet, and safe from infection', ['97.7 to 99.5 °F: plastic wrap, hat, heater', 'Dextrose by vein', 'Ampicillin and gentamicin until cultures are clean', 'SpO₂ 90 to 95%, no higher'], 'baby'),
     babyno: ['tx_generic', {drug: 'Inhaled nitric oxide', col: '#9fe0ff', title: 'Nitric oxide crosses from open alveoli into the artery next door and relaxes it: more blood reaches the lungs'}],
     babypress: ['tx_pressor', {title: 'Raise body pressure above lung artery pressure and blood stops taking the shortcut past the lungs'}], ecmo7: ['tx_ecmo', {}],
     cdhtube: ['cdh7', {mode: 'tube'}], og7: ['cdh7', {mode: 'og'}], cdhrepair: ['cdh7', {mode: 'repair'}],

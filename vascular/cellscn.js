@@ -1,6 +1,9 @@
 // Vessel close-ups for cellview.js
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const lipid = (G, x, y, rx, ry) => { const {ctx} = G; G.blobPath(x, y, rx, ry, 7, .05); const g = ctx.createRadialGradient(x - rx * .3, y - ry * .5, 4, x, y, rx); g.addColorStop(0, '#f4dc88'); g.addColorStop(1, '#a87a28'); ctx.fillStyle = g; ctx.fill(); ctx.save(); ctx.clip(); for (let i = 0; i < 60; i++) { const X = x + (hash(i * 3) - .5) * 2 * rx, Y = y + (hash(i * 7) - .5) * 2 * ry, r = 3 + hash(i) * 6; ctx.fillStyle = i % 3 ? 'rgba(255,240,180,.75)' : 'rgba(130,84,20,.5)'; ctx.beginPath(); ctx.arc(X, Y, r, 0, G.TAU); ctx.fill(); } for (let i = 0; i < rx / 7; i++) { const X = x + (hash(i * 5 + 1) - .5) * 1.8 * rx, Y = y + (hash(i * 9 + 2) - .5) * 1.5 * ry, a = hash(i * 11) * 3.1; ctx.save(); ctx.translate(X, Y); ctx.rotate(a); ctx.fillStyle = 'rgba(255,255,246,.92)'; ctx.beginPath(); ctx.moveTo(-15, 0); ctx.lineTo(0, -2.6); ctx.lineTo(15, 0); ctx.lineTo(0, 2.6); ctx.fill(); ctx.restore(); } ctx.restore(); G.blobPath(x, y, rx, ry, 7, .05); ctx.strokeStyle = 'rgba(120,70,20,.6)'; ctx.lineWidth = 2; ctx.stroke(); };
+const ldlp = (G, x, y, r, ox, a = 1) => { const {ctx} = G; ctx.save(); ctx.globalAlpha *= a; const g = ctx.createRadialGradient(x - r * .4, y - r * .4, 1, x, y, r); g.addColorStop(0, '#fff6c0'); g.addColorStop(1, ox ? '#a86a10' : '#e0b030'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, G.TAU); ctx.fill(); ctx.strokeStyle = ox ? '#c84a20' : '#7a9ad0'; ctx.lineWidth = r * .32; ctx.beginPath(); ctx.arc(x, y, r, -2.4, 1.1); ctx.stroke(); ctx.restore(); };
+const foamc = (G, x, y, r, sd, a = 1) => { const {ctx} = G; ctx.save(); ctx.globalAlpha *= a; G.blobPath(x, y, r, r * .85, sd + 3, .07); ctx.fillStyle = '#e8c8a0'; ctx.fill(); ctx.strokeStyle = '#8a5a30'; ctx.lineWidth = 1.6; ctx.stroke(); for (let k = 0; k < 15; k++) { const q = Math.sqrt((k + .5) / 15) * r * .78, b = k * 2.4; ctx.fillStyle = '#fff2c4'; ctx.beginPath(); ctx.arc(x + Math.cos(b) * q, y + Math.sin(b) * q * .85, r * .15, 0, G.TAU); ctx.fill(); ctx.strokeStyle = 'rgba(160,110,50,.6)'; ctx.lineWidth = .9; ctx.stroke(); } ctx.fillStyle = '#5a3490'; ctx.beginPath(); ctx.ellipse(x + r * .5, y - r * .35, r * .26, r * .2, .5, 0, G.TAU); ctx.fill(); ctx.restore(); };
 S.push({id: 'dvt-pe', sim: 'vascular', lv: 'Tissue', title: 'Deep vein clot: how it forms and breaks off', zout: 'pe-organ',
   kw: /dvt|deep vein|thromb|embol|\bpe\b|pulmonary embol|heparin|enoxaparin|apixaban|rivaroxaban|warfarin|virchow|clot|coag/i,
   steps: [
@@ -9,11 +12,11 @@ S.push({id: 'dvt-pe', sim: 'vascular', lv: 'Tissue', title: 'Deep vein clot: how
     {t: 'The clot grows', d: 'Thrombin turns fibrinogen into <b>fibrin</b>, trapping red cells: a red, fibrin-rich venous clot. It grows along the vein toward the heart. The leg swells and aches.'},
     {t: 'A piece breaks off', d: 'The loose tail of the clot breaks away (an <b>embolus</b>) and travels up the inferior vena cava, through the right atrium and ventricle, into the pulmonary arteries.'}],
   tx: {on: 'Start anticoagulation', d: 'Heparin boosts antithrombin, which switches off thrombin and factor Xa; enoxaparin, apixaban and rivaroxaban mainly block Xa. They stop the clot growing and new clot forming, and the body\'s own plasmin slowly dissolves the existing one over weeks. Anticoagulants do not dissolve the clot themselves.', at: 1},
-  draw(G) { const {ctx} = G; G.bg('#14101a', '#050407');
+  draw(G) { const {ctx} = G; G.bg('#14101a', '#050407'); G.tissue(0, 0, 1000, 600, '#8a5054', 6, 150);
     const tri = G.on(1), grow = G.on(2) * (1 - G.tx * .6), emb = G.on(3) * (1 - G.tx);
     const y = 300; G.tube(0, 1000, y, 140, {wall: '#5a6ab8', lum: '#2a0c1e', wt: 22});
     // valve cusps
-    ctx.fillStyle = '#a8b4e8'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(420, y + s * 140); ctx.quadraticCurveTo(520, y + s * 90, 600, y + s * 18); ctx.quadraticCurveTo(470, y + s * 70, 450, y + s * 140); ctx.fill(); }
+    for (const s of [-1, 1]) { const q = Math.sin(G.t * 1.3) * 5; ctx.beginPath(); ctx.moveTo(400, y + s * 138); ctx.bezierCurveTo(460, y + s * 118, 540, y + s * (70 + q), 610, y + s * (22 + q)); ctx.bezierCurveTo(550, y + s * (62 + q), 500, y + s * 92, 470, y + s * 138); ctx.closePath(); const g = ctx.createLinearGradient(400, 0, 610, 0); g.addColorStop(0, '#8a88c8'); g.addColorStop(1, '#e8e4fa'); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#4a4488'; ctx.lineWidth = 1.6; ctx.stroke(); }
     G.label(560, y - 50, 'Valve cusp', 560, 110, {fs: 13});
     // flow
     const sp = .18 * (1 - tri * .4);
@@ -22,13 +25,11 @@ S.push({id: 'dvt-pe', sim: 'vascular', lv: 'Tissue', title: 'Deep vein clot: how
     G.flow(8, 4, (u, i) => [470 + Math.cos(u * G.TAU + i) * 30, y + 105 + Math.sin(u * G.TAU + i) * 18], .2, (x, yy, i) => G.rbc(x, yy, 11, i, '#7a1a3a', tri));
     // clot
     const cl = tri * .35 + grow * .65;
-    if (cl > .03) { ctx.save(); ctx.fillStyle = '#5a0a1a'; ctx.beginPath(); ctx.ellipse(480 + cl * 120, y + 100 - cl * 30, 40 + cl * 180, 26 + cl * 30, -.1, 0, G.TAU); ctx.fill();
-      ctx.strokeStyle = '#f0e8d8'; ctx.lineWidth = 1.5; ctx.globalAlpha = .8; for (let i = 0; i < 24 * cl; i++) { ctx.beginPath(); const x0 = 450 + hash(i) * 330 * cl; ctx.moveTo(x0, y + 70 + hash(i + 1) * 60); ctx.lineTo(x0 + 40, y + 70 + hash(i + 2) * 60); ctx.stroke(); } ctx.restore();
-      for (let i = 0; i < 10 * cl; i++) G.platelet(460 + hash(i + 3) * 200 * cl, y + 80 + hash(i + 4) * 40, 6, 1);
+    if (cl > .03) { G.clot(480 + cl * 120, y + 98 - cl * 34, 40 + cl * 190, 28 + cl * 42, 1, 4); for (let i = 0; i < 10 * cl; i++) G.platelet(460 + hash(i + 3) * 260 * cl, y + 70 + hash(i + 4) * 50, 9, 1);
       G.label(520, y + 110, 'Clot in the valve pocket', 300, 540, {fs: 13}); }
-    if (emb > .02) { const u = (G.t * .25) % 1, ex = 700 + u * 340; ctx.save(); ctx.globalAlpha = emb; ctx.fillStyle = '#5a0a1a'; ctx.beginPath(); ctx.ellipse(ex, y + 20 - u * 20, 60, 24, 0, 0, G.TAU); ctx.fill(); ctx.restore();
+    if (emb > .02) { const u = (G.t * .25) % 1, ex = 700 + u * 340; ctx.save(); ctx.globalAlpha = emb; G.clot(ex, y + 10 - u * 20, 74, 32, 1, 8); ctx.restore();
       G.label(Math.min(ex, 900), y + 20, 'Embolus heading to the lungs', 800, 90, {fs: 13, col: '#ffb0a0', a: emb}); }
-    if (G.tx > .05) { G.swarm(14, 7, 200, y - 120, 600, 240, (x, yy) => G.dot(x, yy, 5, '#7af0a0', 8, G.tx)); G.label(300, y - 100, 'Heparin + antithrombin', 200, 60, {fs: 13, col: '#7af0a0', a: G.tx}); }
+    if (G.tx > .05) { G.swarm(14, 7, 200, y - 120, 600, 240, (x, yy) => G.protein(x, yy, 10, '#7af0a0', {seed: 2, a: G.tx})); G.label(300, y - 100, 'Heparin + antithrombin', 200, 60, {fs: 13, col: '#7af0a0', a: G.tx}); }
     G.text(80, 560, 'Muscle pump / blood flow →', {al: 'left', fs: 13, col: '#9fb3c2'});
   }});
 S.push({id: 'pe-organ', sim: 'vascular', lv: 'Organ', title: 'Cutaway: a pulmonary embolus strains the right heart', zin: 'dvt-pe',
@@ -43,21 +44,12 @@ S.push({id: 'pe-organ', sim: 'vascular', lv: 'Organ', title: 'Cutaway: a pulmona
     const lod = G.on(1) * (1 - G.tx), dil = G.on(2) * (1 - G.tx * .8), shock = G.on(3) * (1 - G.tx);
     const beat = G.turn('beat', 1.1 + dil * .5) % 1, sq = beat < .35 ? Math.sin(beat / .35 * Math.PI) : 0;
     const cx = 380, cy = 360;
-    ctx.fillStyle = '#7a2a32'; ctx.beginPath(); ctx.ellipse(cx, cy, 210 + dil * 30, 180, 0, 0, G.TAU); ctx.fill();
-    const rv = 1 + dil * .6 - sq * .2 * (1 - dil * .6); ctx.fillStyle = '#3a4a9a'; ctx.beginPath(); ctx.ellipse(cx - 90 - dil * 20, cy + 10, 70 * rv, 120 * Math.min(1.2, rv), .1, 0, G.TAU); ctx.fill();
-    const lv = 1 - dil * .35 - sq * .25; ctx.fillStyle = '#b8202a'; ctx.beginPath(); ctx.ellipse(cx + 90, cy + 10, 60 * lv, 120 * lv, -.1, 0, G.TAU); ctx.fill();
-    G.label(cx - 90, cy + 10, dil > .3 ? 'Dilated right ventricle' : 'Right ventricle', 120, 560, {fs: 13}); G.label(cx + 90, cy + 10, dil > .3 ? 'Squashed left ventricle' : 'Left ventricle', 560, 560, {fs: 13});
-    // PA tree
-    ctx.strokeStyle = '#4a5ac0'; ctx.lineCap = 'round';
-    const br = (x1, y1, x2, y2, w) => { ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
-    br(cx - 60, cy - 120, cx - 20, cy - 250, 40); br(cx - 20, cy - 250, cx - 240, cy - 280, 28); br(cx - 20, cy - 250, cx + 260, cy - 270, 28);
-    for (let i = 0; i < 4; i++) { br(cx - 240, cy - 280, cx - 330 - i * 20, cy - 330 + i * 40, 12); br(cx + 260, cy - 270, cx + 360 + i * 20, cy - 320 + i * 40, 12); }
-    // lungs perfusion
-    for (const [x, side] of [[cx - 380, -1], [cx + 440, 1]]) { const perf = side > 0 ? 1 - lod * .85 : 1; ctx.fillStyle = G.rgba(G.mix('#606a80', '#e890a0', perf), .5); ctx.beginPath(); ctx.ellipse(x, cy - 260, 90, 140, 0, 0, G.TAU); ctx.fill(); }
-    G.label(cx + 440, cy - 260, lod > .3 ? 'Ventilated, not perfused' : 'Left lung', 860, 60, {fs: 13});
+    { const L = (x0, x1, t) => { ctx.save(); ctx.beginPath(); ctx.rect(x0, -20, x1 - x0, 640); ctx.clip(); G.art('lungs', 360, 178, 520, {tint: t}); ctx.restore(); }; L(0, 360, null); L(360, 760, ['#5a6a8a', .5 * lod]); }
+    const T = (P, r) => G.pipe(P, r, '#7a84d8', '#2a2c78'); T([[360, 330], [362, 250], [360, 176]], 25); for (const m of [-1, 1]) { const X = q => 360 + m * q; T([[360, 182], [X(60), 168], [X(130), 186]], 18); for (const [a, b, e, f] of [[165, 120, 190, 74], [180, 178, 225, 172], [170, 236, 205, 290], [150, 220, 158, 276]]) { T([[X(122), 184], [X(a), b], [X(e), f]], 9); T([[X(e), f], [X(e + 22), f - 14]], 5); T([[X(e), f], [X(e + 14), f + 24]], 5); } }
+    G.sax(330, 440, 1.02, {rv: dil, sq}); G.label(150 + 10, 450, dil > .3 ? 'Dilated right ventricle' : 'Right ventricle', 90, 330, {fs: 13}); G.label(356, 440, dil > .3 ? 'Squashed left ventricle' : 'Left ventricle', 610, 560, {fs: 13}); G.label(560, 230, lod > .3 ? 'Ventilated, not perfused' : 'Left lung', 860, 60, {fs: 13});
     // clot
-    if (lod > .02) { ctx.save(); ctx.globalAlpha = lod; ctx.fillStyle = '#4a0812'; ctx.beginPath(); ctx.ellipse(cx + 150, cy - 260, 70, 20, -.05, 0, G.TAU); ctx.fill(); ctx.restore(); G.label(cx + 150, cy - 260, 'Saddle / main PA clot', cx + 120, cy - 330, {fs: 13, col: '#ffb0a0', a: lod}); }
-    G.flow(14, 2, u => [cx - 60 + u * 40, cy - 120 - u * 130], .4 * (1 - lod * .7), (x, y) => G.rbc(x, y, 9, 0, '#5a2a6a'));
+    if (lod > .02) { ctx.save(); ctx.globalAlpha = lod; G.clot(430, 172, 62, 19, 1, 3); G.clot(352, 180, 40, 15, 1, 6); ctx.restore(); G.label(440, 172, 'Saddle / main PA clot', 440, 26, {fs: 13, col: '#ffb0a0', a: lod}); }
+    G.flow(14, 2, u => [360 + Math.sin(u * 9) * 8, 325 - u * 140], .4 * (1 - lod * .7), (x, y) => G.rbc(x, y, 9, 0, '#8a4a98'));
     ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(760, 380, 225, 200);
     const sbp = Math.round(124 - shock * 50 - dil * 8), hr = Math.round(80 + lod * 30 + shock * 15), sp = Math.round(97 - lod * 6 - shock * 4);
     G.text(775, 410, 'BP ' + sbp + '/' + Math.round(sbp * .6), {al: 'left', fs: 19, col: sbp < 90 ? '#ff6060' : '#5fe08a'}); G.text(775, 445, 'HR ' + hr, {al: 'left', fs: 19, col: hr > 100 ? '#ffb03a' : '#5fe08a'});
@@ -76,21 +68,19 @@ S.push({id: 'sepsis-endo', sim: 'vascular', lv: 'Cell', title: 'Septic shock at 
     const alarm = G.on(1), dil = G.on(2) * (1 - G.tx * .8), leak = G.on(3) * (1 - G.tx * .5);
     const y = 280, r = 110 + dil * 50;
     // smooth muscle
-    for (const s of [-1, 1]) for (let i = 0; i < 14; i++) G.cell(40 + i * 70, y + s * (r + 52), 34, 14 - dil * 4, {fill: G.mix('#c05060', '#d88890', dil), edge: '#803040', nr: .3, seed: i + s});
+    G.tissue(0, 0, 1000, 600, '#8a5054', 6, 150); if (leak > .05) { ctx.fillStyle = G.rgba('#e8d8a0', .16 * leak); ctx.fillRect(0, 0, 1000, 600); } ctx.fillStyle = '#5a1822'; ctx.fillRect(0, y - r - 74, 1000, 2 * r + 148); for (const s of [-1, 1]) for (let j = 0; j < 2; j++) for (let i = 0; i < 13; i++) G.spindle(-10 + i * 88 + j * 44, y + s * (r + 34 + j * 24), 52, 14 - dil * 3, {sq: 1 - dil, fill: G.mix('#c85a64', '#d89a9c', dil)});
     G.label(500, y - r - 52, dil > .3 ? 'Relaxed smooth muscle (NO)' : 'Smooth muscle keeping tone', 500, 40, {fs: 13});
-    // endothelium
-    for (const s of [-1, 1]) for (let i = 0; i < 10; i++) { const gap = leak * 18; G.cell(50 + i * 100, y + s * (r + 16), 46 - gap / 2, 12, {fill: '#f0b8c0', edge: '#b06070', nr: .35, seed: i * s});
-      if ((1 - leak) > .05) for (let k = 0; k < 6; k++) { ctx.strokeStyle = G.rgba('#9af0d0', .8 * (1 - leak)); ctx.lineWidth = 2; ctx.beginPath(); const x = 20 + i * 100 + k * 12, yy = y + s * (r + 4); ctx.moveTo(x, yy); ctx.lineTo(x + Math.sin(G.t * 2 + k) * 3, yy - s * 12); ctx.stroke(); } }
-    G.label(260, y + r + 4, 'Glycocalyx', 160, 470, {fs: 13, a: 1 - leak * .7});
-    ctx.fillStyle = '#3a0c14'; ctx.fillRect(0, y - r + 4, 1000, 2 * r - 8);
+    ctx.fillStyle = '#3a0c14'; ctx.fillRect(0, y - r, 1000, 2 * r);
+    for (const s of [-1, 1]) { const yy = y + s * (r + 6); G.endo(() => yy, {n: 11, h: 12, gap: leak, up: s > 0}); if (leak < .95) for (let i = 0; i < 125; i++) { const x = i * 8 + 3, q = y + s * (r - 6), h = 15 + hash(i) * 6; ctx.strokeStyle = G.rgba(i % 2 ? '#b8f0d8' : '#8ad0b8', .85 * (1 - leak)); ctx.lineWidth = 1.7; ctx.beginPath(); ctx.moveTo(x, q); ctx.quadraticCurveTo(x + Math.sin(G.t * 2 + i) * 3, q - s * h * .5, x + Math.sin(G.t * 2 + i) * 5, q - s * h); ctx.stroke(); } }
+    G.label(260, y + r - 14, 'Glycocalyx', 160, 540, {fs: 13, a: 1 - leak * .7});
     G.flow(28, 2, (u, i) => [u * 1050 - 25, y + ((i * 37) % (2 * r - 40)) - r + 20], .25 * (1 - dil * .4), (x, yy, i) => G.rbc(x, yy, 12, i));
-    if (alarm > .05) { G.swarm(10, 5, 100, y - 60, 800, 120, (x, yy, i) => i % 3 ? G.dot(x, yy, 5, '#c0ff60', 6, alarm) : G.wbc(x, yy, 18, alarm)); G.label(150, y - 40, 'Cytokines + neutrophils', 150, 130, {fs: 13, col: '#d0ff90', a: alarm}); }
+    if (alarm > .05) { G.swarm(10, 5, 100, y - 60, 800, 120, (x, yy, i) => i % 3 ? G.protein(x, yy, 9, '#b8e060', {seed: i, a: alarm}) : G.wbc(x, yy, 18, alarm)); G.label(150, y - 40, 'Cytokines + neutrophils', 150, 130, {fs: 13, col: '#d0ff90', a: alarm}); }
     if (dil > .05) G.swarm(16, 9, 20, y - r - 90, 960, 40, (x, yy) => G.ion(x, yy, 'NO', '#ffa060', 9, dil * .9));
-    if (leak > .05) { G.flow(16, 13, (u, i) => [80 + i * 58, y + (i % 2 ? 1 : -1) * (r - 10 + u * 120)], .4, (x, yy) => G.dot(x, yy, 4, '#f0e070', 5, leak)); G.label(700, y + r + 80, 'Plasma leaking into tissue', 750, 560, {fs: 13, col: '#ffe090', a: leak});
+    if (leak > .05) { G.flow(16, 13, (u, i) => [80 + i * 58, y + (i % 2 ? 1 : -1) * (r - 10 + u * 120)], .4, (x, yy) => G.dot(x, yy, 4, '#f0e070', 5, leak)); G.label(560, y + r + 80, 'Plasma leaking into tissue', 480, 560, {fs: 13, col: '#ffe090', a: leak});
       for (let i = 0; i < 3; i++) { const x = 300 + i * 220; for (let k = 0; k < 6; k++) G.platelet(x + hash(k + i) * 30, y - 20 + hash(k * 2 + i) * 40, 6, 1, leak); } }
     if (G.tx > .05) G.swarm(12, 21, 20, y - r - 80, 960, 30, (x, yy) => G.ion(x, yy, 'NE', '#7af0a0', 10, G.tx));
     const map = Math.round(82 - dil * 28 - leak * 6 + G.tx * 12), lac = (1 + leak * 4 * (1 - G.tx * .5)).toFixed(1);
-    G.readout(20, 512, 190, [['MAP ' + map + ' mmHg', map < 65 ? '#ff6060' : '#5fe08a'], ['Lactate ' + lac, lac > 2 ? '#ffb03a' : '#5fe08a']], 18);
+    G.readout(765, 505, 215, [['MAP ' + map + ' mmHg', map < 65 ? '#ff6060' : '#5fe08a'], ['Lactate ' + lac, lac > 2 ? '#ffb03a' : '#5fe08a']], 18);
   }});
 
 // ---------------- 2026-12-19: nine more detailed scenes ----------------
@@ -114,16 +104,11 @@ S.push({id: 'athero', sim: 'vascular', lv: 'Cell', title: 'Atherosclerosis: how 
     ctx.fillStyle = '#3a0a12'; ctx.fillRect(0, 0, 1000, 210);
     G.flow(22, 3, (u, i) => [u * 1050 - 25, 30 + ((i * 29) % 150) * (1 - grow * .35 * Math.exp(-(((u * 1000 - 500) / 260) ** 2)))], .22, (x, y, i) => G.rbc(x, y, 12, i));
     // media + IEL
-    wall(G, 330, [14, 130, 60], ['#e8d6a8', '#b8454f', '#e2c4b0']);
-    for (let i = 0; i < 16; i++) G.cell(30 + i * 62, 410, 30, 12, {fill: '#c05a64', edge: '#7a2a34', nr: .3, seed: i});
+    const pf = x => 212 - Math.exp(-(((x - 500) / 260) ** 2)) * grow * 140; G.artwall(pf, 330, 500, 600);
     G.label(80, 337, 'Internal elastic lamina', 140, 312, {fs: 12}); G.label(900, 410, 'Media (smooth muscle)', 860, 470, {fs: 12}); G.label(900, 545, 'Adventitia', 900, 560, {fs: 12});
     // intima / plaque body
-    ctx.fillStyle = '#e7c9b8'; ctx.beginPath(); ctx.moveTo(0, 330); ctx.lineTo(0, 210);
-    for (let x = 0; x <= 1000; x += 20) { const b = Math.exp(-(((x - 500) / 260) ** 2)); ctx.lineTo(x, 210 - b * grow * 140); }
-    ctx.lineTo(1000, 330); ctx.closePath(); ctx.fill();
     // necrotic core
-    if (cap > .02) { ctx.save(); ctx.globalAlpha = cap; const core = (1 - tx * .45); ctx.fillStyle = '#d8b040'; ctx.beginPath(); ctx.ellipse(500, 270 - grow * 40, 190 * core, 50 * core, 0, 0, G.TAU); ctx.fill();
-      for (let i = 0; i < 26 * core; i++) { ctx.fillStyle = '#f4e8b0'; ctx.fillRect(360 + hash(i) * 280 * core + (1 - core) * 140, 245 - grow * 40 + hash(i + 7) * 40 * core, 12, 3); }
+    if (cap > .02) { ctx.save(); ctx.globalAlpha = cap; const core = (1 - tx * .45); lipid(G, 500, 268 - grow * 40, 196 * core, 52 * core);
       ctx.restore(); G.label(500, 270 - grow * 40, 'Necrotic lipid core (cholesterol crystals)', 640, 300, {fs: 12, a: cap}); }
     // fibrous cap
     if (cap > .02) { const th = 8 + tx * 14; ctx.save(); ctx.globalAlpha = cap; ctx.strokeStyle = '#f4f0e8'; ctx.lineWidth = th; ctx.beginPath();
@@ -131,14 +116,14 @@ S.push({id: 'athero', sim: 'vascular', lv: 'Cell', title: 'Atherosclerosis: how 
       G.label(400, 214 - .86 * grow * 140, tx > .3 ? 'Thick, stable fibrous cap' : 'Fibrous cap (collagen)', 230, 120 - grow * 30, {fs: 13, a: cap});
       for (let i = 0; i < 5; i++) G.cell(380 + i * 60, 215 - grow * 105 + (i % 2) * 8, 22, 8, {fill: '#c87880', edge: '#7a3a44', nr: .3, alpha: cap, seed: i + 40}); }
     // endothelium
-    for (let i = 0; i < 14; i++) { const x = 35 + i * 72, b = Math.exp(-(((x - 500) / 260) ** 2)); G.cell(x, 206 - b * grow * 140, 32, 7, {fill: G.mix('#f0b8c0', '#d090a0', ldl * (1 - tx)), edge: '#a05060', nr: .3, seed: i + 9}); }
+    G.endo(x => pf(x) - 3, {n: 16, h: 9, col: ldl * (1 - tx) > .5 ? '#d8909c' : undefined});
     // LDL particles entering
-    if (ldl > .02) { G.flow(18, 6, (u, i) => [260 + i * 26, 120 + u * 160], .12, (x, y, i, u) => G.dot(x, y, 7, u > .55 ? '#c8a020' : '#f0d050', 3, ldl * (1 - tx * .7)));
+    if (ldl > .02) { G.flow(18, 6, (u, i) => [260 + i * 26, 120 + u * 160], .12, (x, y, i, u) => ldlp(G, x, y, 9, u > .55, ldl * (1 - tx * .7)));
       G.label(300, 120, 'LDL', 280, 90, {fs: 13, col: '#ffe080', a: ldl * (1 - tx * .7)}); G.label(330, 285, 'Oxidized LDL', 230, 300, {fs: 12, col: '#ffe080', a: ldl * (1 - cap)}); }
     // monocytes rolling in -> foam cells
     if (foam > .02) { const u = (G.t * .18) % 1; G.wbc(80 + u * 280, 175 + Math.sin(u * 9) * 4, 18, foam * (1 - cap * .6), '#d8d0f0');
       G.label(150, 175, 'Monocyte sticks and crawls in', 170, 60, {fs: 12, a: foam * (1 - cap * .6)});
-      for (let i = 0; i < 7; i++) { const x = 360 + i * 46, y = 262 + (i % 2) * 22 - grow * 40; G.cell(x, y, 20, 17, {fill: '#f2dca0', edge: '#b09040', nr: .22, alpha: foam * (1 - tx * .5), seed: i + 20}); for (let k = 0; k < 5; k++) G.dot(x - 8 + hash(i * 5 + k) * 16, y - 6 + hash(i * 7 + k) * 12, 3.5, '#fff6c8', 0, foam); }
+      for (let i = 0; i < 7; i++) { const x = 360 + i * 46, y = 262 + (i % 2) * 22 - grow * 40; foamc(G, x, y, 24, i, foam * (1 - tx * .5)); }
       G.label(620, 285 - grow * 40, 'Foam cells (fat-filled macrophages)', 760, 250, {fs: 12, a: foam * (1 - cap * .5)}); }
     // stenosis meter
     const st = Math.round(grow * 72);
@@ -155,14 +140,13 @@ S.push({id: 'plaque-rupture', sim: 'vascular', lv: 'Tissue', title: 'Plaque rupt
   draw(G) { const {ctx} = G; G.bg('#170c10', '#060304');
     const crack = G.on(1), plt = G.on(2), fib = G.on(3), tx = G.tx;
     const occ = (plt * .35 + fib * .55) * (1 - tx * .85);
-    ctx.fillStyle = '#3a0a12'; ctx.fillRect(0, 0, 1000, 330);
+    ctx.fillStyle = '#3a0a12'; ctx.fillRect(0, 0, 1000, 600);
     // blood flow slows as it occludes
     G.flow(26, 5, (u, i) => [u * 1050 - 25, 40 + ((i * 31) % 230) * (1 - .6 * occ * Math.exp(-(((u * 1000 - 520) / 140) ** 2)))], .24 * (1 - occ * .85), (x, y, i) => G.rbc(x, y, 12, i));
     // plaque
-    ctx.fillStyle = '#e7c9b8'; ctx.beginPath(); ctx.moveTo(0, 600); ctx.lineTo(0, 470); for (let x = 0; x <= 1000; x += 20) ctx.lineTo(x, 470 - 140 * Math.exp(-(((x - 500) / 230) ** 2))); ctx.lineTo(1000, 600); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#d8b040'; ctx.beginPath(); ctx.ellipse(500, 410, 170, 55, 0, 0, G.TAU); ctx.fill();
-    for (let i = 0; i < 30; i++) { ctx.fillStyle = '#f4e8b0'; ctx.fillRect(360 + hash(i) * 280, 380 + hash(i + 7) * 55, 12, 3); }
-    for (let i = 0; i < 6; i++) G.wbc(380 + i * 48, 440 + (i % 2) * 14, 13, 1, '#d8d0f0');
+    const pf = x => 470 - 140 * Math.exp(-(((x - 500) / 230) ** 2)); G.artwall(pf, 500, 580, 640); lipid(G, 500, 412, 178, 56);
+    G.endo(x => pf(x) - 3, {n: 16, h: 9, skip: x => crack > .1 && Math.abs(x - 455) < 34});
+    for (let i = 0; i < 6; i++) foamc(G, 380 + i * 48, 446 + (i % 2) * 12, 19, i);
     G.label(560, 430, 'Lipid core + macrophages', 760, 470, {fs: 12});
     // thin cap with a crack
     ctx.strokeStyle = '#f4f0e8'; ctx.lineWidth = 5; ctx.beginPath(); for (let x = 300; x <= 700; x += 10) { if (crack > .1 && x > 440 && x < 470) { ctx.stroke(); ctx.beginPath(); continue; } const y = 336 - 140 * Math.exp(-(((x - 500) / 230) ** 2)) + 140; x === 300 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke();
@@ -174,8 +158,7 @@ S.push({id: 'plaque-rupture', sim: 'vascular', lv: 'Tissue', title: 'Plaque rupt
       G.flow(6, 9, u => [u * 455, 120 + u * 200], .25, (x, y) => G.platelet(x, y, 6, 0, plt)); }
     // fibrin mesh and trapped red cells
     if (fib > .02) { ctx.save(); ctx.globalAlpha = fib * (1 - tx * .85); ctx.strokeStyle = '#f4ecd8'; ctx.lineWidth = 1.6;
-      for (let i = 0; i < 46; i++) { const x = 330 + hash(i) * 260, y = 340 - hash(i + 1) * (40 + occ * 250); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 40 + hash(i + 2) * 60, y - 30 + hash(i + 4) * 60); ctx.stroke(); }
-      for (let i = 0; i < 26; i++) G.rbc(340 + hash(i + 9) * 250, 330 - hash(i + 11) * (30 + occ * 240), 11, i, '#9a1420'); ctx.restore();
+      G.clot(465, 330 - (20 + occ * 105), 150, 20 + occ * 120, 1, 5); ctx.restore();
       G.label(470, 180, 'Fibrin traps red cells: red clot', 620, 120, {fs: 13, col: '#ffb0a0', a: fib * (1 - tx * .8)}); }
     if (tx > .05) { G.swarm(10, 33, 60, 60, 300, 200, (x, y, i) => G.ion(x, y, ['ASA', 'P2Y12', 'Hep'][i % 3], ['#7af0a0', '#80c8ff', '#ffd080'][i % 3], 15, tx)); }
     const fl = Math.round(100 * (1 - occ * .95)); G.readout(20, 20, 160, [['Flow ' + fl + '%', fl < 30 ? '#ff6060' : fl < 70 ? '#ffb03a' : '#5fe08a']], 18);
@@ -192,25 +175,22 @@ S.push({id: 'dissect-wall', sim: 'vascular', lv: 'Tissue', title: 'Cutaway: aort
     const tear = G.on(1), fl = G.on(2), mal = G.on(3), tx = G.tx;
     const beat = Math.pow(G.pulse(1.25 * (1 - tx * .4)), 4), gr = fl * (1 - tx * .7);
     const y0 = 220, H = 120;
-    ctx.fillStyle = '#3a0a12'; ctx.fillRect(0, y0 - H, 1000, 2 * H - gr * 70);
+    ctx.fillStyle = '#3a0a12'; ctx.fillRect(0, y0 - H, 1000, 2 * H - gr * 70); ctx.save(); ctx.translate(0, y0 - H); ctx.scale(1, -1); G.artwall(() => 0, 10, 78, 130); G.endo(() => -3, {n: 16, h: 8}); ctx.restore();
     G.flow(24, 4, (u, i) => [u * 1050 - 25, y0 - H + 15 + ((i * 23) % Math.max(40, 2 * H - 30 - gr * 70))], .3 * (1 - tx * .3) * (.6 + beat * .8), (x, y, i) => G.rbc(x, y, 12, i));
     // wall layers below the lumen: intima, media (lamellae), adventitia
     const yi = y0 + H - gr * 70;
-    ctx.fillStyle = '#f0d6cc'; ctx.fillRect(0, yi, 1000, 10); G.label(120, yi + 5, 'Intima', 120, yi - 20, {fs: 12});
-    const fy = yi + 10, fh = gr * (80 + beat * 14);
-    ctx.fillStyle = '#b8454f'; ctx.fillRect(0, fy, 1000, 170);
-    ctx.strokeStyle = '#f0c8a0'; ctx.lineWidth = 2; for (let k = 0; k < 9; k++) { ctx.beginPath(); for (let x = 0; x <= 1000; x += 20) ctx.lineTo(x, fy + 14 + k * 17 + Math.sin(x * .03 + k) * 2); ctx.stroke(); }
+    const fy = yi + 10, fh = gr * (80 + beat * 14); G.artwall(() => yi, yi + 12, yi + 182, 640); G.endo(() => yi - 3, {n: 16, h: 8, skip: x => tear > .1 && Math.abs(x - 300) < 30}); G.label(120, yi + 5, 'Intima', 120, yi - 34, {fs: 12});
     G.label(880, fy + 80, 'Media: elastic lamellae + smooth muscle', 820, fy + 150, {fs: 12});
-    ctx.fillStyle = '#e2c4b0'; ctx.fillRect(0, fy + 170, 1000, 60); G.label(880, fy + 200, 'Adventitia', 880, fy + 200, {fs: 12});
+    G.label(880, fy + 200, 'Adventitia', 880, fy + 200, {fs: 12});
     // tear and false lumen
     const tx0 = 300;
     if (tear > .02) { ctx.fillStyle = '#3a0a12'; ctx.fillRect(tx0 - 14 * tear, yi - 2, 28 * tear, 14); G.label(tx0, yi, 'Intimal tear (entry)', tx0 - 120, yi - 60, {fs: 13, col: '#ffd0a0', a: tear}); G.arrow(tx0 - 30, y0, tx0, yi + 30, '#ffd070', 3, tear * (1 - tx)); }
-    if (fl > .02) { const len = 650 * fl; ctx.fillStyle = '#5a0a1a'; ctx.beginPath(); ctx.moveTo(tx0, fy + 40); ctx.quadraticCurveTo(tx0 + len * .5, fy + 40 + fh, tx0 + len, fy + 40); ctx.quadraticCurveTo(tx0 + len * .5, fy + 40 - fh * .25, tx0, fy + 40); ctx.fill();
+    if (fl > .02) { const len = 650 * fl; ctx.fillStyle = '#4a0614'; ctx.strokeStyle = '#e89a90'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(tx0 - 14, yi + 8); ctx.lineTo(tx0, fy + 40); ctx.quadraticCurveTo(tx0 + len * .5, fy + 40 + fh, tx0 + len, fy + 40); ctx.quadraticCurveTo(tx0 + len * .5, fy + 40 - fh * .25, tx0 + 16, fy + 26); ctx.lineTo(tx0 + 12, yi + 6); ctx.fill(); ctx.stroke();
       G.flow(12, 8, (u, i) => [tx0 + u * len, fy + 40 + Math.sin(u * Math.PI) * fh * (.2 + (i % 4) * .15)], .35 * (1 - tx * .9), (x, y, i) => G.rbc(x, y, 10, i, '#b01a28', gr));
       G.label(tx0 + len * .55, fy + 40 + fh * .4, 'False lumen', tx0 + len * .55, fy + 120, {fs: 14, b: 1, col: '#ffb0a0', a: fl});
       G.label(500, y0 - 40, 'True lumen', 500, y0 - H + 22, {fs: 13}); }
     // branch artery being covered
-    if (mal > .02) { const bx = 760; ctx.fillStyle = G.mix('#3a0a12', '#262026', mal * (1 - tx)); ctx.fillRect(bx, y0 - H - 80, 46, 80); ctx.fillStyle = '#b8454f'; ctx.fillRect(bx - 8, y0 - H - 80, 8, 80); ctx.fillRect(bx + 46, y0 - H - 80, 8, 80);
+    if (mal > .02) { const bx = 760; ctx.fillStyle = G.mix('#3a0a12', '#262026', mal * (1 - tx)); ctx.fillRect(bx, y0 - H - 80, 46, 80); G.duct([[bx + 23, y0 - H + 4], [bx + 23, y0 - H - 110]], 23, {wall: '#c8505a', lum: mal * (1 - tx) > .4 ? '#2a2024' : '#5a0c18', wt: 14});
       G.label(bx + 23, y0 - H - 40, mal * (1 - tx) > .4 ? 'Branch cut off: no flow (malperfusion)' : 'Branch artery (e.g. renal, SMA)', 640, 30, {fs: 12, col: mal * (1 - tx) > .4 ? '#ff9080' : '#e8f6fa'});
       if (mal * (1 - tx) < .4) G.flow(5, 12, u => [bx + 23, y0 - H - u * 80], .4, (x, y, i) => G.rbc(x, y, 8, i)); }
     if (tx > .05) { ctx.save(); ctx.globalAlpha = tx; ctx.strokeStyle = '#c8d8e8'; ctx.lineWidth = 3; ctx.setLineDash([10, 6]); ctx.strokeRect(150, y0 - H + 6, 380, 2 * H - 20); ctx.restore(); G.label(340, y0 - H + 30, 'Stent graft seals the entry tear', 340, 30, {fs: 13, col: '#c8f0ff', a: tx}); }
@@ -227,15 +207,11 @@ S.push({id: 'dissect-organ', sim: 'vascular', lv: 'Organ', title: 'Cutaway: wher
   tx: {on: 'Repair', d: 'Type A: replace the ascending aorta (with the valve or root if needed). Type B complicated: TEVAR covers the entry tear, the false lumen stops filling and the true lumen re-expands.', at: 1},
   draw(G) { const {ctx} = G; G.bg('#120c10', '#050304');
     const A = G.only(1) + G.on(3) * .0, B = G.on(2), arm = G.on(3), tx = G.tx;
-    const path = (w) => { ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(420, 560); ctx.bezierCurveTo(400, 420, 380, 200, 500, 150); ctx.bezierCurveTo(620, 110, 680, 170, 660, 260); ctx.lineTo(650, 600); ctx.stroke(); };
-    ctx.lineCap = 'round'; ctx.strokeStyle = '#a83a42'; path(86); ctx.strokeStyle = '#5a0a14'; path(66);
-    // branches
-    for (const [x1, y1, x2, y2, n] of [[480, 150, 440, 30, 'Brachiocephalic'], [545, 130, 545, 20, 'Left carotid'], [600, 135, 680, 40, 'Left subclavian']]) { ctx.strokeStyle = '#a83a42'; ctx.lineWidth = 24; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.strokeStyle = '#5a0a14'; ctx.lineWidth = 14; ctx.stroke(); G.label(x2, y2 + 10, n, x2 + (x2 < 500 ? -60 : 60), y2 + 20, {fs: 12}); }
-    // heart and valve
-    G.cell(420, 580, 120, 60, {fill: '#8a2a34', edge: '#5a1a20', nuc: false}); G.label(420, 560, 'Aortic valve and coronaries', 230, 560, {fs: 12});
+    G.art('heart', 455, 610, 330); const AP = [[420, 560], [404, 440], [398, 330], [420, 235], [470, 170], [545, 140], [615, 150], [656, 200], [662, 270], [656, 420], [650, 620]]; for (const [P, n, lx, ly] of [[[[476, 150], [462, 90], [440, 20]], 'Brachiocephalic', 340, 60], [[[545, 130], [546, 70], [545, 5]], 'Left carotid', 470, 24], [[[612, 142], [646, 90], [684, 22]], 'Left subclavian', 800, 60]]) { G.duct(P, 13, {wall: '#c8444a', lum: '#6a0c16', wt: 8}); G.label(...P[1], n, lx, ly, {fs: 12}); } G.duct(AP, 35, {wall: '#c04a4c', lum: '#5a0a14', wt: 15}); G.flow(26, 61, u => G.along(AP, u), .16, (x, y, i) => G.rbc(x + (hash(i) - .5) * 40, y + (hash(i * 3) - .5) * 24, 9, i));
+    G.label(430, 560, 'Aortic valve and coronaries', 190, 560, {fs: 12});
     // flaps
-    const flap = (t0, t1, a) => { ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#f4e8d8'; ctx.lineWidth = 4; ctx.setLineDash([2, 0]); ctx.beginPath();
-      for (let k = 0; k <= 40; k++) { const t = t0 + (t1 - t0) * k / 40; const p = pt(t); k ? ctx.lineTo(p[0] + 12, p[1]) : ctx.moveTo(p[0] + 12, p[1]); } ctx.stroke(); ctx.restore(); };
+    const flap = (t0, t1, a) => { ctx.save(); ctx.globalAlpha = a; for (const [w, q, off] of [[24, 'rgba(60,4,20,.75)', 22], [6, '#8a4a40', 9], [3.5, '#fbe4d0', 9]]) { ctx.strokeStyle = q; ctx.lineWidth = w; ctx.beginPath();
+      for (let k = 0; k <= 40; k++) { const t = t0 + (t1 - t0) * k / 40; const p = pt(t); const wv = off + Math.sin(k * .9 + G.t * 5) * (off < 20 ? 3 : 1); k ? ctx.lineTo(p[0] + wv, p[1]) : ctx.moveTo(p[0] + wv, p[1]); } ctx.stroke(); } ctx.restore(); };
     const pt = t => t < .5 ? bez([420, 560], [400, 420], [380, 200], [500, 150], t * 2) : t < .75 ? bez([500, 150], [620, 110], [680, 170], [660, 260], (t - .5) * 4) : [660 - (t - .75) * 40, 260 + (t - .75) * 4 * 340];
     const bez = (a, b, c, d, t) => [0, 1].map(j => (1 - t) ** 3 * a[j] + 3 * (1 - t) ** 2 * t * b[j] + 3 * (1 - t) * t * t * c[j] + t ** 3 * d[j]);
     if (A > .02) { flap(.1, 1, A * (1 - tx)); G.label(390, 330, 'Type A: flap in the ascending aorta', 200, 300, {fs: 14, b: 1, col: '#ffb0a0', a: A});
@@ -257,17 +233,16 @@ S.push({id: 'aaa-organ', sim: 'vascular', lv: 'Organ', title: 'Cutaway: an abdom
     const weak = G.on(1), lap = G.on(2), rup = G.on(3) * (1 - G.tx), tx = G.tx;
     const beat = Math.pow(G.pulse(1.2), 3), D = 1 + weak * .9 + lap * .7, bulge = (D - 1) * (1 + beat * .05);
     const cx = 420, top = 60, bot = 520;
-    // renal arteries + iliacs
-    ctx.strokeStyle = '#a83a42'; ctx.lineCap = 'round'; ctx.lineWidth = 22; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(cx, 130); ctx.lineTo(cx + s * 170, 110); ctx.stroke(); ctx.beginPath(); ctx.moveTo(cx, bot); ctx.lineTo(cx + s * 120, 600); ctx.stroke(); }
-    G.label(cx + 170, 110, 'Renal artery', cx + 250, 80, {fs: 12}); G.label(cx + 120, 590, 'Iliac artery', cx + 230, 570, {fs: 12});
+    ctx.save(); ctx.globalAlpha = .5; G.art('spine', cx - 6, 330, 270); ctx.restore(); G.art('kidney', 170, 170, 130, {flip: true}); G.art('kidney', 670, 170, 130); for (const s of [-1, 1]) { G.duct([[cx + s * 30, 128], [cx + s * 110, 132], [cx + s * 205, 172]], 9, {wall: '#c8444a', lum: '#6a0c16', wt: 6}); G.duct([[cx + s * 14, bot - 24], [cx + s * 60, 560], [cx + s * 118, 620]], 19, {wall: '#c8444a', lum: '#6a0c16', wt: 9}); }
+    G.label(cx + 120, 134, 'Renal artery', cx + 340, 50, {fs: 12}); G.label(cx + 92, 590, 'Iliac artery', cx + 230, 560, {fs: 12});
     // aorta outline
     const half = y => { const b = Math.exp(-(((y - 330) / 120) ** 2)); return 34 + b * 34 * bulge * 2.2; };
-    ctx.fillStyle = '#a83a42'; ctx.beginPath(); for (let y = top; y <= bot; y += 6) ctx.lineTo(cx - half(y) - 12, y); for (let y = bot; y >= top; y -= 6) ctx.lineTo(cx + half(y) + 12 - (rup > .3 && y > 320 && y < 380 ? 10 : 0), y); ctx.fill();
+    for (const [e, q] of [[17, '#d8b098'], [13, '#c8505a'], [6, '#f0c890'], [3.5, '#d88a88']]) { ctx.fillStyle = q; ctx.beginPath(); for (let y = top; y <= bot; y += 6) ctx.lineTo(cx - half(y) - e, y); for (let y = bot; y >= top; y -= 6) ctx.lineTo(cx + half(y) + e - (rup > .3 && y > 320 && y < 380 ? e - 1 : 0), y); ctx.fill(); }
     // mural thrombus then lumen
-    ctx.fillStyle = '#7a3a2a'; ctx.beginPath(); for (let y = top; y <= bot; y += 6) ctx.lineTo(cx - half(y), y); for (let y = bot; y >= top; y -= 6) ctx.lineTo(cx + half(y), y); ctx.fill();
+    ctx.fillStyle = '#8a3a30'; ctx.beginPath(); for (let y = top; y <= bot; y += 6) ctx.lineTo(cx - half(y), y); for (let y = bot; y >= top; y -= 6) ctx.lineTo(cx + half(y), y); ctx.fill(); if (lap > .1) for (let k = 1; k < 7; k++) for (const s of [-1, 1]) { const t = k / 7, L = y => 30 + Math.exp(-(((y - 330) / 120) ** 2)) * 30 * Math.min(1, bulge); ctx.strokeStyle = k % 2 ? 'rgba(238,190,150,.55)' : 'rgba(70,14,16,.6)'; ctx.lineWidth = 3.4; ctx.beginPath(); for (let y = top + 90; y <= bot - 30; y += 8) ctx.lineTo(cx + s * (L(y) + (half(y) - L(y)) * t + Math.sin(y * .08 + k) * 2.5), y); ctx.stroke(); }
     const lum = y => 30 + Math.exp(-(((y - 330) / 120) ** 2)) * 30 * Math.min(1, bulge);
     ctx.fillStyle = tx > .3 ? '#2a1a20' : '#4a0a14'; ctx.beginPath(); for (let y = top; y <= bot; y += 6) ctx.lineTo(cx - (lap > .1 ? lum(y) : half(y)), y); for (let y = bot; y >= top; y -= 6) ctx.lineTo(cx + (lap > .1 ? lum(y) : half(y)), y); ctx.fill();
-    if (lap > .1) G.label(cx - half(330) + 14, 330, 'Mural thrombus', cx - 260, 300, {fs: 12, a: lap});
+    if (lap > .1) G.label(cx - half(330) + 14, 330, 'Mural thrombus', cx - 290, 400, {fs: 12, a: lap});
     G.flow(20, 4, (u, i) => [cx + ((i * 17) % 50 - 25), top + u * (bot - top)], .3, (x, y, i) => G.rbc(x, y, 10, i, '#b81a28', 1 - tx * .6));
     // MMP particles chewing elastin
     if (weak > .05) { G.swarm(16, 11, cx + half(330) - 10, 250, 40, 160, (x, y) => G.dot(x, y, 4, '#c0ff60', 5, weak * (1 - lap * .5))); G.label(cx + half(330) + 10, 290, 'MMPs digest elastin', 780, 230, {fs: 12, col: '#d0ff90', a: weak}); }
@@ -275,11 +250,11 @@ S.push({id: 'aaa-organ', sim: 'vascular', lv: 'Organ', title: 'Cutaway: an abdom
     const diam = (2 * (1 + bulge * 1.5)).toFixed(1), T = Math.round(100 * (1 + bulge * 1.5) / (1 - weak * .35));
     G.readout(740, 360, 240, [['Diameter ' + diam + ' cm', diam >= 5.5 ? '#ff6060' : diam >= 3 ? '#ffb03a' : '#5fe08a'], ['Wall tension ' + T + '%'], ['T = P × r ÷ wall', '#9fb3c2']], 18);
     // rupture
-    if (rup > .02) { ctx.save(); ctx.globalAlpha = rup; ctx.fillStyle = '#8a0a14'; ctx.beginPath(); ctx.ellipse(cx + half(350) + 80, 380, 110 * rup, 70 * rup, .3, 0, G.TAU); ctx.fill(); ctx.restore();
+    if (rup > .02) { ctx.save(); ctx.globalAlpha = rup; G.clot(cx + half(350) + 80, 380, 120 * rup, 78 * rup, 1, 4); ctx.restore();
       G.flow(10, 17, u => [cx + half(350) + u * 120, 360 + u * 30], .5, (x, y, i) => G.rbc(x, y, 9, i, '#d01a28', rup)); G.label(cx + half(350) + 120, 400, 'Retroperitoneal bleed', 820, 520, {fs: 13, col: '#ff9080', a: rup}); }
     // EVAR graft
-    if (tx > .05) { ctx.save(); ctx.globalAlpha = tx; ctx.strokeStyle = '#d8e4ee'; ctx.lineWidth = 3; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(cx + s * 30, 150); ctx.lineTo(cx + s * 30, 480); ctx.lineTo(cx + s * 100, 590); ctx.stroke(); }
-      for (let y = 160; y < 480; y += 18) { ctx.beginPath(); ctx.moveTo(cx - 30, y); ctx.lineTo(cx + 30, y + 9); ctx.stroke(); } ctx.restore(); G.label(cx, 200, 'Stent graft: sac excluded', 200, 160, {fs: 13, col: '#c8f0ff', a: tx}); }
+    if (tx > .05) { ctx.save(); ctx.globalAlpha = tx; ctx.fillStyle = 'rgba(214,226,236,.5)'; ctx.fillRect(cx - 30, 150, 60, 330); ctx.strokeStyle = '#eaf2f8'; ctx.lineWidth = 3; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(cx + s * 30, 150); ctx.lineTo(cx + s * 30, 480); ctx.lineTo(cx + s * 100, 590); ctx.stroke(); }
+      for (let y = 160; y < 480; y += 18) { ctx.beginPath(); for (let q = 0; q <= 8; q++) ctx.lineTo(cx - 30 + q * 7.5, y + (q % 2) * 14); ctx.stroke(); } ctx.restore(); G.label(cx, 230, 'Stent graft: sac excluded', 140, 330, {fs: 13, col: '#c8f0ff', a: tx}); }
   }});
 S.push({id: 'compartment', sim: 'vascular', lv: 'Tissue', title: 'Cross-section: compartment syndrome of the leg', zout: null,
   kw: /compart|fasciotom|crush|reperfusion|tibial fracture|tense|pain on passive|swollen calf|ecmo|limb isch/i,
@@ -292,21 +267,15 @@ S.push({id: 'compartment', sim: 'vascular', lv: 'Tissue', title: 'Cross-section:
   draw(G) { const {ctx} = G; G.bg('#140c10', '#050304');
     const sw = G.on(1) * (1 - G.tx), ven = G.on(2) * (1 - G.tx), dead = G.on(3) * (1 - G.tx), tx = G.tx;
     const cx = 420, cy = 300, R = 240;
-    ctx.fillStyle = '#d9a88c'; ctx.beginPath(); ctx.ellipse(cx, cy, R + 18, R * .86 + 18, 0, 0, G.TAU); ctx.fill();
-    ctx.fillStyle = '#f0e0c0'; ctx.beginPath(); ctx.ellipse(cx, cy, R, R * .86, 0, 0, G.TAU); ctx.fill();
-    // bones
-    G.cell(cx + 40, cy - 110, 52, 40, {fill: '#f4ecd8', edge: '#b8a888', nuc: false}); G.cell(cx + 170, cy - 10, 24, 22, {fill: '#f4ecd8', edge: '#b8a888', nuc: false});
-    G.label(cx + 40, cy - 110, 'Tibia', cx + 40, cy - 190, {fs: 12}); G.label(cx + 170, cy - 10, 'Fibula', cx + 300, cy - 60, {fs: 12});
-    // compartments
-    const comps = [['Anterior', cx + 110, cy - 160, 70, 52, -0.6], ['Lateral', cx + 220, cy + 40, 48, 60, 0.4], ['Deep posterior', cx + 50, cy + 20, 90, 52, 0], ['Superficial posterior', cx - 40, cy + 140, 170, 70, -0.1]];
-    comps.forEach(([n, x, y, rx, ry, a], i) => { const s = 1 + sw * (i === 0 ? .22 : .1); const col = G.mix('#c04a50', '#6a4a5a', dead); ctx.save(); ctx.translate(x, y); ctx.rotate(a);
-      ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, 0, rx * s, ry * s, 0, 0, G.TAU); ctx.fill(); ctx.strokeStyle = '#f8f4ec'; ctx.lineWidth = 4 + sw * 2; ctx.stroke(); ctx.restore();
-      G.label(x, y, n, i === 0 ? cx + 250 : i === 1 ? cx + 360 : i === 2 ? cx - 200 : cx - 250, i === 0 ? cy - 230 : i === 1 ? cy + 120 : i === 2 ? cy - 120 : cy + 250, {fs: 12}); });
+    const EL = (a, b, q, s, w = 2) => { ctx.beginPath(); ctx.ellipse(cx, cy, a, b, 0, 0, G.TAU); ctx.fillStyle = q; ctx.fill(); if (s) { ctx.strokeStyle = s; ctx.lineWidth = w; ctx.stroke(); } };
+    EL(268, 256, '#c8886c', '#f0c4a8', 4); EL(258, 246, '#ecc878'); for (let i = 0; i < 300; i++) { const a = i * 2.4, q = .885 + G.hash(i) * .1; ctx.beginPath(); ctx.ellipse(cx + Math.cos(a) * 258 * q, cy + Math.sin(a) * 246 * q, 8, 7, 0, 0, G.TAU); ctx.fillStyle = i % 2 ? '#f6dc98' : '#e8c070'; ctx.fill(); ctx.strokeStyle = 'rgba(170,120,50,.5)'; ctx.lineWidth = 1; ctx.stroke(); } EL(226, 214, '#d8a890', '#fbf4e6', 5);
+    const s0 = 1 + sw * .06, dc = G.mix('#b84a48', '#5a3a4a', dead), comps = [['Superficial posterior', cx - 14, cy + 124, 178 * s0, 76 * s0, .02, 170, 560], ['Deep posterior', cx - 26, cy + 14, 142 * s0, 46 * s0, -.06, 90, 90], ['Lateral', cx + 172, cy + 8, 44 * s0, 74 * s0, .12, 800, 372], ['Anterior', cx + 96, cy - 118, 104 * (1 + sw * .1), 62 * (1 + sw * .14), .42, 690, 40]]; ctx.save(); ctx.beginPath(); ctx.ellipse(cx, cy, 226, 214, 0, 0, G.TAU); ctx.clip(); ctx.strokeStyle = '#f4ecdc'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(cx - 40, cy - 80); ctx.lineTo(cx + 116, cy - 14); ctx.stroke(); comps.forEach(([n, x, y, rx, ry, a], i) => G.muscut(x, y, rx, ry, a, {col: i === 3 ? dc : G.mix('#b84a48', '#5a3a4a', dead * .7), seed: i + 2, lw: 4 + sw * 2})); ctx.restore();
+    ctx.save(); ctx.translate(cx - 86, cy - 104); ctx.rotate(-.5); G.bonering(0, 0, 76, .8); ctx.restore(); G.bonering(cx + 122, cy - 12, 26, .9); G.label(cx - 86, cy - 104, 'Tibia', 200, 24, {fs: 12}); G.label(cx + 122, cy - 12, 'Fibula', 860, 330, {fs: 12}); comps.forEach(([n, x, y, rx, ry, a, lx, ly]) => G.label(x + (n === 'Anterior' ? 30 : 0), y - (n === 'Anterior' ? 20 : 0), n, lx, ly, {fs: 12}));
     // vessels: artery stays open, vein collapses, capillaries stop
-    const vx = cx + 90, vy = cy - 150; G.dot(vx, vy, 8, '#d01a28'); ctx.fillStyle = '#4a2a6a'; ctx.beginPath(); ctx.ellipse(vx + 20, vy + 4, 8, 8 * (1 - ven * .85), 0, 0, G.TAU); ctx.fill(); G.dot(vx - 16, vy + 4, 5, '#f0d040');
-    G.label(vx, vy, 'Anterior tibial artery (open)', 760, 120, {fs: 12}); G.label(vx + 20, vy + 4, ven > .3 ? 'Vein squashed flat' : 'Veins', 760, 160, {fs: 12, col: ven > .3 ? '#ffb0a0' : '#e8f6fa'}); G.label(vx - 16, vy + 4, dead > .3 ? 'Nerve ischemic' : 'Deep fibular nerve', 760, 200, {fs: 12});
-    G.flow(18, 7, (u, i) => [cx + 70 + Math.cos(i) * 40 + u * 60, cy - 180 + Math.sin(i * 2) * 30], .4 * (1 - ven * .95), (x, y, i) => G.rbc(x, y, 5, i, '#c8242c', 1 - ven * .8));
-    if (sw > .05) for (let i = 0; i < 12; i++) G.arrow(cx + 110 + Math.cos(i / 12 * G.TAU) * 50, cy - 160 + Math.sin(i / 12 * G.TAU) * 36, cx + 110 + Math.cos(i / 12 * G.TAU) * 80, cy - 160 + Math.sin(i / 12 * G.TAU) * 60, '#ffd070', 2, sw * .7);
+    const vx = cx + 78, vy = cy - 74; G.artery(vx, vy, 13, .2); ctx.fillStyle = '#8a80d0'; ctx.beginPath(); ctx.ellipse(vx + 24, vy + 7, 12, 2.5 + 9 * (1 - ven * .85), 0, 0, G.TAU); ctx.fill(); ctx.fillStyle = '#2a2070'; ctx.beginPath(); ctx.ellipse(vx + 24, vy + 7, 9, .8 + 6.5 * (1 - ven * .9), 0, 0, G.TAU); ctx.fill(); G.dot(vx - 21, vy - 4, 8, '#8a6a30', 0); G.dot(vx - 21, vy - 4, 6.4, '#f2e0a0', 0); for (const [X, Y, r] of [[-60, 66, 11], [30, 66, 10]]) { G.artery(cx + X, cy + X * 0 + 58, r, .2); ctx.fillStyle = '#7a70c8'; ctx.beginPath(); ctx.ellipse(cx + X + 20, cy + 60, 9, 7, 0, 0, G.TAU); ctx.fill(); ctx.fillStyle = '#2a2070'; ctx.beginPath(); ctx.ellipse(cx + X + 20, cy + 60, 6, 4.5, 0, 0, G.TAU); ctx.fill(); }
+    G.label(vx, vy, 'Anterior tibial artery (open)', 760, 120, {fs: 12}); G.label(vx + 24, vy + 7, ven > .3 ? 'Vein squashed flat' : 'Veins', 760, 160, {fs: 12, col: ven > .3 ? '#ffb0a0' : '#e8f6fa'}); G.label(vx - 21, vy - 4, dead > .3 ? 'Nerve ischemic' : 'Deep fibular nerve', 760, 200, {fs: 12});
+    G.flow(18, 7, (u, i) => [cx + 60 + Math.cos(i) * 40 + u * 60, cy - 130 + Math.sin(i * 2) * 34], .4 * (1 - ven * .95), (x, y, i) => G.rbc(x, y, 5, i, '#c8242c', 1 - ven * .8));
+    if (sw > .05) for (let i = 0; i < 12; i++) G.arrow(cx + 96 + Math.cos(i / 12 * G.TAU) * 56, cy - 118 + Math.sin(i / 12 * G.TAU) * 34, cx + 96 + Math.cos(i / 12 * G.TAU) * 94, cy - 118 + Math.sin(i / 12 * G.TAU) * 58, '#ffd070', 2, sw * .7);
     if (tx > .05) { ctx.save(); ctx.globalAlpha = tx; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; ctx.setLineDash([12, 8]); ctx.beginPath(); ctx.moveTo(cx + 230, cy - 120); ctx.lineTo(cx + 250, cy + 30); ctx.moveTo(cx - 200, cy + 40); ctx.lineTo(cx - 190, cy + 180); ctx.stroke(); ctx.restore(); G.label(cx + 240, cy - 50, 'Fasciotomy incisions', 760, 300, {fs: 13, col: '#c8f0ff', a: tx}); }
     const cp = Math.round(8 + sw * 30 + ven * 12), dia = 74, dp = dia - cp;
     G.readout(740, 400, 240, [['Compartment ' + cp + ' mmHg', cp > 30 ? '#ff6060' : '#5fe08a'], ['Diastolic BP ' + dia], ['Delta P ' + dp + (dp < 30 ? '  → fasciotomy' : ''), dp < 30 ? '#ff6060' : '#5fe08a'], ['Pulse ' + (dead > .5 ? 'often still present' : 'present'), '#9fb3c2']], 17);
@@ -323,7 +292,7 @@ S.push({id: 'starling', sim: 'vascular', lv: 'Cell', title: 'Capillary: why flui
     const hp = G.on(1) * (1 - G.tx), alb = G.only(2) + G.on(3) * 0, leak = G.on(3), tx = G.tx;
     const y = 260, r = 60;
     // interstitium
-    ctx.fillStyle = G.mix('#1c2430', '#24405a', (hp + leak) * .5); ctx.fillRect(0, 0, 1000, 600);
+    ctx.fillStyle = G.mix('#1c2430', '#24405a', (hp + leak) * .5); ctx.fillRect(0, 0, 1000, 600); G.tissue(0, 0, 1000, 600, G.mix('#7a4e52', '#6a6a80', (hp + leak) * .4), 5, 130, .8);
     // capillary tube tapering
     G.tube(60, 940, y, r, {wall: '#e8a0a8', lum: '#4a1218', wt: 14});
     for (let i = 0; i < 9; i++) { const gx = 100 + i * 100; ctx.fillStyle = '#1c2430'; if (leak > .1) { ctx.fillRect(gx, y - r - 14, 8 * leak, 14); ctx.fillRect(gx, y + r, 8 * leak, 14); } }
@@ -332,16 +301,16 @@ S.push({id: 'starling', sim: 'vascular', lv: 'Cell', title: 'Capillary: why flui
     G.label(150, y - r + 8, 'Glycocalyx', 150, 120, {fs: 12, a: 1 - leak * .6});
     G.flow(20, 3, (u, i) => [60 + u * 880, y + ((i * 19) % 80) - 40], .2, (x, yy, i) => G.rbc(x, yy, 12, i));
     // albumin
-    const na = Math.round(26 * (1 - alb * .6)); for (let i = 0; i < na; i++) G.dot(80 + hash(i) * 840, y - 45 + hash(i + 5) * 90, 4, '#ffe080', 2);
+    const na = Math.round(26 * (1 - alb * .6)); for (let i = 0; i < na; i++) G.protein(80 + hash(i) * 840, y - 42 + hash(i + 5) * 84, 10, '#f0d070', {seed: 3});
     G.label(300, y + 10, alb > .3 ? 'Little albumin: weak pull' : 'Albumin (oncotic pull)', 300, 400, {fs: 12, col: '#ffe090'});
     // fluid out arrows (arterial end) and back in
     const out = .5 + hp * .9 + leak * .6 + alb * .2;
     for (let i = 0; i < 5; i++) { G.arrow(150 + i * 70, y - r - 16, 150 + i * 70, y - r - 40 - out * 40, '#80c8ff', 3, .9); G.arrow(150 + i * 70, y + r + 16, 150 + i * 70, y + r + 40 + out * 40, '#80c8ff', 3, .9); }
     for (let i = 0; i < 3; i++) G.arrow(680 + i * 80, y + r + 70, 680 + i * 80, y + r + 22, '#80c8ff', 2, Math.max(.15, .7 - alb * .5 - leak * .4));
     G.swarm(Math.round(20 + out * 30), 4, 60, 40, 880, 120, (x, yy) => G.dot(x, yy, 3, '#80c8ff', 3, .7)); G.swarm(Math.round(20 + out * 30), 8, 60, 400, 880, 130, (x, yy) => G.dot(x, yy, 3, '#80c8ff', 3, .7));
-    if (leak > .05) G.swarm(14, 12, 100, 420, 800, 100, (x, yy) => G.dot(x, yy, 4, '#ffe080', 2, leak));
+    if (leak > .05) G.swarm(14, 12, 100, 420, 800, 100, (x, yy) => G.protein(x, yy, 10, '#f0d070', {seed: 3, a: leak}));
     // lymphatic
-    ctx.strokeStyle = '#a8d878'; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(100, 560); ctx.bezierCurveTo(400, 520, 600, 590, 950, 540); ctx.stroke(); G.label(800, 555, 'Lymphatic drains extra fluid', 820, 500, {fs: 12, col: '#d0f0a0'});
+    G.duct([[90, 556], [300, 540], [520, 560], [740, 558], [1010, 534]], 15, {wall: '#a8c878', lum: '#3a4a28', wt: 8, cap: 'round'}); G.label(800, 555, 'Lymphatic drains extra fluid', 820, 500, {fs: 12, col: '#d0f0a0'});
     G.text(160, 40, 'Arterial end', {fs: 14, col: '#ff9080'}); G.text(860, 40, 'Venous end', {fs: 14, col: '#a0a0ff'});
     const P = Math.round(35 + hp * 15), O = Math.round(25 - alb * 12 - leak * 6);
       G.readout(740, 360, 240, [['Push out (Pc) ' + P + ' mmHg', P > 40 ? '#ffb03a' : '#cfdbe4'], ['Pull in (πc) ' + O + ' mmHg', O < 20 ? '#ffb03a' : '#cfdbe4'], [(P - O > 14 ? 'Edema forming' : 'Balanced: lymph keeps up'), P - O > 14 ? '#ff7060' : '#5fe08a']], 16);
@@ -358,23 +327,22 @@ S.push({id: 'vein-valve', sim: 'vascular', lv: 'Tissue', title: 'Calf muscle pum
     const ph = (G.t * .5) % 1, squeeze = ph < .45 ? Math.sin(ph / .45 * Math.PI) : 0, up = squeeze > .05;
     const x = 380, w0 = 46 + fail * 30 - tx * 14;
     // calf muscle
-    ctx.fillStyle = '#b84a52'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(x + s * (w0 + 60 - squeeze * 18), 300, 50 + squeeze * 14, 230, 0, 0, G.TAU); ctx.fill(); }
+    for (const s of [-1, 1]) { const X = x + s * (w0 + 84 - squeeze * 18), W = 58 + squeeze * 16, mp = () => { ctx.beginPath(); ctx.moveTo(X, -20); ctx.bezierCurveTo(X - W * 1.35, 130, X - W * 1.2, 430, X - 8, 620); ctx.lineTo(X + 8, 620); ctx.bezierCurveTo(X + W * 1.2, 430, X + W * 1.35, 130, X, -20); ctx.closePath(); }; mp(); const g = ctx.createLinearGradient(X - W, 0, X + W, 0); g.addColorStop(0, '#7a2028'); g.addColorStop(.4, '#d0645e'); g.addColorStop(1, '#8a2a30'); ctx.fillStyle = g; ctx.fill(); ctx.save(); mp(); ctx.clip(); for (let i = -7; i <= 7; i++) { ctx.strokeStyle = i % 2 ? 'rgba(255,196,180,.4)' : 'rgba(80,10,18,.5)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(X, -20); ctx.bezierCurveTo(X + i * W * .19, 130, X + i * W * .17, 430, X + i, 620); ctx.stroke(); } for (let y = 40; y < 560; y += 9) { ctx.strokeStyle = 'rgba(90,14,24,.16)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X - W, y); ctx.lineTo(X + W, y + 3); ctx.stroke(); } ctx.restore(); mp(); ctx.strokeStyle = '#e8c8bc'; ctx.lineWidth = 2.5; ctx.stroke(); }
     G.label(x + w0 + 60, 150, up ? 'Calf contracts: squeezes the vein' : 'Calf relaxes', 640, 90, {fs: 13});
     // deep vein
-    const w = w0 - squeeze * 14; ctx.fillStyle = '#3a2a5a'; ctx.fillRect(x - w, 40, 2 * w, 520); ctx.strokeStyle = '#7a6ab8'; ctx.lineWidth = 5; ctx.strokeRect(x - w, 40, 2 * w, 520);
+    const w = w0 - squeeze * 14; G.duct([[x, -20], [x, 200], [x, 400], [x, 620]], w, {wall: '#8a80c8', lum: '#241848', wt: 13});
     // valves at y 180, 380
-    for (const vy of [160, 360]) { const closed = !up; const gap = closed ? fail * w * .9 : w * .8; ctx.fillStyle = '#c8c0f0';
-      for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + s * w, vy + 40); ctx.quadraticCurveTo(x + s * w * .4, vy + 20, x + s * gap / 2, vy - (closed ? 10 : 40)); ctx.lineTo(x + s * w, vy); ctx.fill(); }
+    for (const vy of [160, 360]) { const closed = !up; const gap = closed ? fail * w * .9 : w * .8; ctx.strokeStyle = '#5a4a90'; ctx.lineWidth = 1.5; ctx.fillStyle = 'rgba(222,212,246,.94)';
+      for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + s * w, vy + 40); ctx.bezierCurveTo(x + s * w * .7, vy + 34, x + s * (gap / 2 + 6), vy + 20, x + s * gap / 2, vy - (closed ? 26 : 56)); ctx.bezierCurveTo(x + s * (gap / 2 + 14), vy + 2, x + s * w * .82, vy + 14, x + s * w, vy + 22); ctx.closePath(); ctx.fill(); ctx.stroke(); }
       G.label(x + w, vy, closed ? (fail > .3 ? 'Leaflets do not meet: reflux' : 'Valve closed') : 'Valve open', 150, vy - 20, {fs: 12, col: closed && fail > .3 ? '#ffb0a0' : '#e8f6fa'}); }
     // blood moving
     const dir = up ? -1 : (fail > .3 ? 1 : 0); G.flow(18, 5, (u, i) => [x - w + 10 + ((i * 13) % Math.max(10, 2 * w - 20)), dir < 0 ? 560 - u * 520 : 40 + u * 520], dir ? .5 : .02, (xx, yy, i) => G.rbc(xx, yy, 9, i, '#6a2a5a'));
     G.arrow(x, 300, x, dir < 0 ? 200 : dir > 0 ? 400 : 300, dir > 0 ? '#ff8060' : '#80c8ff', 4, dir ? .9 : 0);
     // skin panel
-    ctx.fillStyle = G.mix('#d9a88c', '#8a5a3a', skin * .8); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(700, 240, 260, 300, 20) : ctx.rect(700, 240, 260, 300); ctx.fill();
-    if (skin > .05) { G.swarm(30, 6, 720, 380, 220, 140, (xx, yy) => G.dot(xx, yy, 5, '#6a3a1a', 0, skin)); ctx.fillStyle = G.rgba('#e8c0a0', skin); ctx.beginPath(); ctx.ellipse(830, 480, 60 * skin, 30 * skin, 0, 0, G.TAU); ctx.fill(); ctx.strokeStyle = G.rgba('#c0505a', skin); ctx.lineWidth = 3; ctx.stroke();
-      G.label(830, 480, 'Venous ulcer (medial ankle)', 830, 570, {fs: 12, col: '#ffd0a0', a: skin}); G.label(760, 400, 'Hemosiderin staining', 800, 210, {fs: 12, a: skin});
-      ctx.strokeStyle = G.rgba('#4a3a8a', skin); ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(740, 250); for (let k = 0; k < 8; k++) ctx.quadraticCurveTo(760 + (k % 2 ? 40 : -10), 270 + k * 16, 750 + (k % 2 ? -10 : 30), 280 + k * 16); ctx.stroke(); }
-    else G.text(830, 390, 'Healthy skin', {fs: 14});
+    ctx.save(); ctx.beginPath(); ctx.roundRect(690, 240, 285, 300, 14); ctx.clip(); ctx.save(); ctx.translate(560, 250); ctx.scale(.62, .62); G.skin(20, 480, {}); ctx.restore(); if (skin > .05) { ctx.fillStyle = G.rgba('#5a2c14', .42 * skin); ctx.fillRect(690, 262, 285, 90); G.pipe([[690, 470], [740, 420], [780, 476], [820, 420], [860, 474], [905, 420], [980, 452]], 9 + skin * 6, '#8a80d0', '#2a1c60'); const u = 66 * skin; ctx.fillStyle = '#1a0a0c'; ctx.beginPath(); ctx.moveTo(840 - u, 236); ctx.quadraticCurveTo(840 - u * .8, 300, 840, 304 + 26 * skin); ctx.quadraticCurveTo(840 + u * .8, 300, 840 + u, 236); ctx.fill(); ctx.strokeStyle = '#c84a50'; ctx.lineWidth = 9; ctx.stroke(); ctx.strokeStyle = '#f0c890'; ctx.lineWidth = 3; ctx.stroke(); } ctx.restore(); ctx.strokeStyle = '#5a4048'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(690, 240, 285, 300, 14); ctx.stroke();
+    if (skin > .05) { G.swarm(34, 6, 700, 290, 260, 60, (xx, yy) => G.dot(xx, yy, 4, '#7a3a14', 0, skin)); G.label(840, 316, 'Venous ulcer (medial ankle)', 830, 570, {fs: 12, col: '#ffd0a0', a: skin}); G.label(730, 320, 'Hemosiderin staining', 800, 210, {fs: 12, a: skin});
+}
+    else G.text(830, 562, 'Healthy skin', {fs: 14});
     if (tx > .05) { ctx.save(); ctx.globalAlpha = tx * .5; ctx.fillStyle = '#c8d8e8'; for (let k = 0; k < 10; k++) ctx.fillRect(x - w0 - 140, 60 + k * 50, 2 * (w0 + 140), 6); ctx.restore(); G.label(x - w0 - 120, 520, 'Compression narrows the vein', 140, 560, {fs: 13, col: '#c8f0ff', a: tx}); }
     const p = Math.round(up ? 30 : 30 + fail * 55); G.readout(700, 30, 260, [['Ankle vein pressure ' + p, p > 60 ? '#ff7060' : '#5fe08a']], 17);
   }});
@@ -389,18 +357,18 @@ S.push({id: 'gca-wall', sim: 'vascular', lv: 'Tissue', title: 'Giant cell arteri
   draw(G) { const {ctx} = G; G.bg('#140c12', '#050305');
     const inf = G.on(1) * (1 - G.tx * .8), gc = G.on(2) * (1 - G.tx * .6), clos = G.on(3) * (1 - G.tx * .5), tx = G.tx;
     const cx = 380, cy = 300, R = 230;
-    ctx.fillStyle = '#e2c4b0'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, G.TAU); ctx.fill(); G.label(cx - R + 20, cy, 'Adventitia', 80, 80, {fs: 12});
-    ctx.fillStyle = '#b8454f'; ctx.beginPath(); ctx.arc(cx, cy, R - 50, 0, G.TAU); ctx.fill(); G.label(cx, cy - R + 75, 'Media', 500, 50, {fs: 12});
+    ctx.fillStyle = '#dcb498'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, G.TAU); ctx.fill(); for (let i = 0; i < 260; i++) { const a = hash(i * 3) * G.TAU, q = R - 48 + hash(i * 7) * 46, w = .1 + hash(i) * .16; ctx.strokeStyle = i % 3 ? 'rgba(255,240,222,.6)' : 'rgba(140,86,60,.45)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(cx, cy, q, a, a + w); ctx.stroke(); } G.label(cx - R + 20, cy, 'Adventitia', 80, 80, {fs: 12});
+    ctx.fillStyle = '#8a2c38'; ctx.beginPath(); ctx.arc(cx, cy, R - 50, 0, G.TAU); ctx.fill(); for (let j = 0; j < 3; j++) { const q = R - 60 - j * 18, n = 20 - j * 2; for (let i = 0; i < n; i++) { const a = (i + j * .5) / n * G.TAU; G.spindle(cx + Math.cos(a) * q, cy + Math.sin(a) * q, G.TAU * q / n * .6, 10, {rot: a + Math.PI / 2, sq: .3}); } } G.label(cx, cy - R + 75, 'Media', 500, 50, {fs: 12});
     ctx.strokeStyle = gc > .4 ? '#c8b080' : '#f0e0a8'; ctx.lineWidth = 6; ctx.setLineDash(gc > .1 ? [18 - gc * 10, 6 + gc * 14] : []); ctx.beginPath(); ctx.arc(cx, cy, R - 110, 0, G.TAU); ctx.stroke(); ctx.setLineDash([]);
     G.label(cx + R - 110, cy, gc > .3 ? 'Broken internal elastic lamina' : 'Internal elastic lamina', 760, 300, {fs: 12});
-    const lr = (R - 120) * (1 - clos * .78); ctx.fillStyle = '#ecd2c4'; ctx.beginPath(); ctx.arc(cx, cy, R - 114, 0, G.TAU); ctx.fill();
-    ctx.fillStyle = '#4a0a14'; ctx.beginPath(); ctx.arc(cx, cy, lr, 0, G.TAU); ctx.fill(); if (clos > .2) G.label(cx, cy - lr - (R - 114 - lr) / 2, 'Thickened intima', 760, 220, {fs: 12, col: '#ffd0a0'});
+    const lr = (R - 120) * (1 - clos * .78); ctx.fillStyle = '#e8c4b0'; ctx.beginPath(); ctx.arc(cx, cy, R - 114, 0, G.TAU); ctx.fill(); for (let i = 0; i < 90; i++) { const q = lr + hash(i * 3) * (R - 116 - lr), a = hash(i * 7) * G.TAU; ctx.strokeStyle = i % 2 ? 'rgba(255,246,236,.6)' : 'rgba(160,96,80,.45)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(cx, cy, q, a, a + .3); ctx.stroke(); }
+    ctx.fillStyle = '#4a0a14'; ctx.beginPath(); ctx.arc(cx, cy, lr, 0, G.TAU); ctx.fill(); { const n = Math.max(8, Math.round(lr / 6)); for (let i = 0; i < n; i++) { const a = i / n * G.TAU; ctx.save(); ctx.translate(cx + Math.cos(a) * lr, cy + Math.sin(a) * lr); ctx.rotate(a + Math.PI / 2); ctx.fillStyle = '#f0b8b4'; ctx.beginPath(); ctx.ellipse(0, 0, G.TAU * lr / n * .52, 5.5, 0, 0, G.TAU); ctx.fill(); ctx.strokeStyle = '#8a3a4a'; ctx.lineWidth = 1; ctx.stroke(); ctx.fillStyle = '#5a3490'; ctx.beginPath(); ctx.ellipse(0, 0, 5, 2.4, 0, 0, G.TAU); ctx.fill(); ctx.restore(); } } if (clos > .2) G.label(cx, cy - lr - (R - 114 - lr) / 2, 'Thickened intima', 760, 220, {fs: 12, col: '#ffd0a0'});
     G.flow(Math.round(4 + 14 * (1 - clos)), 3, (u, i) => [cx + Math.cos(i * 2.3) * lr * .6 * u, cy + Math.sin(i * 2.3) * lr * .6 * u], .3, (x, y, i) => G.rbc(x, y, 10, i));
     // vasa vasorum + dendritic cells
     for (let i = 0; i < 8; i++) { const a = i / 8 * G.TAU; G.dot(cx + Math.cos(a) * (R - 18), cy + Math.sin(a) * (R - 18), 5, '#c01a28'); }
     if (inf > .02) { G.swarm(Math.round(34 * inf), 5, cx - R, cy - R, 2 * R, 2 * R, (x, y, i) => { const d = Math.hypot(x - cx, y - cy); if (d < R - 20 && d > R - 120 - clos * 60) i % 2 ? G.wbc(x, y, 11, inf, '#d0e0ff') : G.dot(x, y, 6, '#9ab0ff', 4, inf); });
       G.label(cx - R + 60, cy + 120, 'T cells + macrophages', 80, 540, {fs: 12, col: '#c0d0ff', a: inf}); G.swarm(14, 9, 40, 40, 920, 520, (x, y) => G.ion(x, y, 'IL-6', '#ffa060', 13, inf * .7)); }
-    if (gc > .02) for (let i = 0; i < 6; i++) { const a = i / 6 * G.TAU + .3, x = cx + Math.cos(a) * (R - 110), y = cy + Math.sin(a) * (R - 110); G.cell(x, y, 22, 18, {fill: '#e8d8f0', edge: '#8a6ab0', nuc: false, alpha: gc, seed: i + 50}); for (let k = 0; k < 6; k++) G.dot(x - 12 + k * 5, y - 4 + (k % 2) * 8, 3.5, '#6a4aa0', 0, gc); }
+    if (gc > .02) for (let i = 0; i < 6; i++) { const a = i / 6 * G.TAU + .3, x = cx + Math.cos(a) * (R - 110), y = cy + Math.sin(a) * (R - 110); G.cell(x, y, 32, 26, {fill: '#d8b8d8', edge: '#7a4a90', nuc: false, alpha: gc, seed: i + 50, org: 0}); for (let k = 0; k < 11; k++) { const b = k / 11 * 5 + .6; G.dot(x + Math.cos(b) * 21, y + Math.sin(b) * 16, 4.4, '#5a2a90', 0, gc); } }
     if (gc > .1) G.label(cx + Math.cos(.3) * (R - 110), cy + Math.sin(.3) * (R - 110), 'Giant cells', 760, 380, {fs: 12, col: '#e0d0ff', a: gc});
     const cr = Math.round(5 + inf * 95 * (1 - tx * .9)), esr = Math.round(10 + inf * 80 * (1 - tx * .7)), fl = Math.round(100 * (1 - clos * .85));
     G.readout(720, 440, 260, [['CRP ' + cr + '  ESR ' + esr, cr > 20 ? '#ffb03a' : '#5fe08a'], ['Lumen flow ' + fl + '%', fl < 40 ? '#ff6060' : '#5fe08a'], [fl < 40 ? 'Risk: sudden blindness' : 'Vision safe so far', fl < 40 ? '#ff9080' : '#cfdbe4']], 17);
@@ -415,18 +383,17 @@ S.push({id: 'hit-cell', sim: 'vascular', lv: 'Cell', title: 'Heparin-induced thr
   tx: {on: 'Stop all heparin, start a non-heparin anticoagulant', d: 'Stop every source of heparin (including flushes and coated lines). Start argatroban or bivalirudin (direct thrombin inhibitors) or fondaparinux; a DOAC once stable. Do not give platelets unless bleeding. Do not start warfarin until platelets recover (it can cause venous limb gangrene).', at: 2},
   draw(G) { const {ctx} = G; G.bg('#101420', '#040508');
     const ab = G.on(1), act = G.on(2) * (1 - G.tx), thr = G.on(3) * (1 - G.tx), tx = G.tx;
-    ctx.fillStyle = '#3a0a14'; ctx.fillRect(0, 60, 1000, 420); ctx.fillStyle = '#e8a0a8'; ctx.fillRect(0, 40, 1000, 20); ctx.fillRect(0, 480, 1000, 20);
+    G.inblood({a: .3});
     G.flow(16, 2, (u, i) => [u * 1050 - 25, 90 + (i * 23) % 360], .15, (x, y, i) => G.rbc(x, y, 12, i, '#c8242c', .7));
     const n = Math.round(22 * (1 - act * .55));
-    for (let i = 0; i < n; i++) { const x = 60 + hash(i) * 880 + Math.sin(G.t + i) * 10, y = 100 + hash(i + 3) * 340; G.platelet(x, y, 10, act, 1);
-      if (i % 2 === 0) { G.dot(x + 14, y - 8, 4, '#ffb060', 0, 1 - tx); G.ion(x + 28, y - 18, 'H', '#80d0ff', 8, (1 - tx) * .9); }
-      if (ab > .1 && i % 2 === 0) { ctx.save(); ctx.globalAlpha = ab * (1 - tx); ctx.strokeStyle = '#d0ff90'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x + 30, y - 22); ctx.lineTo(x + 40, y - 36); ctx.moveTo(x + 40, y - 36); ctx.lineTo(x + 34, y - 46); ctx.moveTo(x + 40, y - 36); ctx.lineTo(x + 50, y - 44); ctx.stroke(); ctx.restore(); } }
+    for (let i = 0; i < n; i++) { const x = 60 + hash(i) * 880 + Math.sin(G.t + i) * 10, y = 100 + hash(i + 3) * 340; G.platelet(x, y, 19, act, 1);
+      if (i % 2 === 0 && tx < .95) { G.protein(x + 26, y - 20, 14, '#e8b84a', {seed: 5, a: 1 - tx}); for (let k = 0; k < 6; k++) G.dot(x + 10 + k * 7, y - 20 + Math.sin(k * 1.9) * 5, 4, k % 2 ? '#8fd4e8' : '#f0e070', 0, 1 - tx); if (ab > .1) for (const [p, q, r, an] of [[0, -2, 6, 1.57], [-10, -15, 7, .9], [10, -15, 7, 2.2]]) G.protein(x + 27 + p, y - 44 + q, r + 2, '#b08ae0', {ry: r * .7, rot: an, seed: 2, a: ab * (1 - tx)}); } }
     G.label(80, 120, 'Platelet + PF4 + Heparin (H)', 200, 20, {fs: 12}); if (ab > .1) G.label(400, 200, 'IgG antibody (Y) on the complex', 520, 20, {fs: 12, col: '#d0ff90', a: ab * (1 - tx)});
     if (thr > .02) { G.swarm(30, 7, 60, 90, 880, 360, (x, y, i) => G.ion(x, y, 'IIa', '#ff8060', 11, thr * .8));
-      ctx.save(); ctx.globalAlpha = thr; ctx.fillStyle = '#5a0a1a'; ctx.beginPath(); ctx.ellipse(760, 380, 150, 70, 0, 0, G.TAU); ctx.fill(); ctx.strokeStyle = '#f4ecd8'; ctx.lineWidth = 1.5; for (let i = 0; i < 20; i++) { ctx.beginPath(); ctx.moveTo(640 + hash(i) * 220, 340 + hash(i + 2) * 70); ctx.lineTo(680 + hash(i + 4) * 200, 340 + hash(i + 6) * 80); ctx.stroke(); } ctx.restore();
+      ctx.save(); ctx.globalAlpha = thr; G.clot(760, 400, 190, 100, 1, 4); ctx.restore();
       G.label(760, 380, 'Clot despite low platelets', 760, 550, {fs: 13, col: '#ffb0a0', a: thr}); }
     if (tx > .05) G.swarm(10, 15, 60, 100, 500, 300, (x, y) => G.ion(x, y, 'Arg', '#7af0a0', 13, tx));
     const plt = Math.round(240 * (1 - G.on(2) * .6 * (1 - tx * .6)));
-    G.readout(20, 520, 260, [['Platelets ' + plt + ' ×10⁹/L', plt < 150 ? '#ffb03a' : '#5fe08a'], ['Day ' + (5 + Math.round(G.on(1) * 3)) + ' of heparin']], 18);
+    G.readout(20, 500, 260, [['Platelets ' + plt + ' K/µL', plt < 150 ? '#ffb03a' : '#5fe08a'], ['Day ' + (5 + Math.round(G.on(1) * 3)) + ' of heparin']], 18);
   }});
 })();
