@@ -376,8 +376,8 @@ export function gasStep(dtPhys, settle) {
   const lowCO = clamp((4.5 - Sx.CO) / 4, 0, 1);
   // in COPD, too much oxygen releases hypoxic vasoconstriction (more dead space) and the Haldane effect adds CO2
   const o2x = p.hypoxicDrive ? 0.14 * clamp((Sx.PaO2 - 75) / 120, 0, 1) : 0;
-  const trap = (p.trapDead || 0) * clamp((Sx.PEEPi || 0) / 16, 0, 1.3);   // trapped air presses on the capillaries: overfilled sacs get air but no blood
-  const alvDead = clamp(p.alveolarDead + o2x + 0.25 * overd + 0.35 * lowCO + trap, 0, 0.9); Sx.alvDead = alvDead;
+  const full = clamp((Sx.PEEPi || 0) / 16, 0, 1.6), trap = (p.trapDead || 0) * (full > 1 ? 1 + (full - 1) * 0.55 : full);   // trapped air presses on the capillaries: overfilled sacs get air but no blood
+  const alvDead = clamp(p.alveolarDead + o2x + (p.trapDead ? 0.12 : 0.25) * overd + 0.35 * lowCO + trap, 0, 0.9); Sx.alvDead = alvDead;
   const fa = VTavg > 0.05 ? clamp(anat / VTavg, 0, 1) : 1;
   const vdvt = clamp(fa + (1 - fa) * alvDead, 0.15, 0.98);
   Sx.VDVT = vdvt;

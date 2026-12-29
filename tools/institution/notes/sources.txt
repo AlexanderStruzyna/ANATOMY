@@ -153,3 +153,29 @@ no16 | Cochrane review on nitric oxide, 2016 | https://pubmed.ncbi.nlm.nih.gov/2
 hfov13 | OSCILLATE, NEJM 2013 (548 patients) | https://pubmed.ncbi.nlm.nih.gov/23339639/
 ardsfive11 | Five years after ARDS, NEJM 2011 | https://pubmed.ncbi.nlm.nih.gov/21470008/
 ssc21 | Surviving Sepsis Campaign 2021 | https://pubmed.ncbi.nlm.nih.gov/34605781/
+asthvent15 | Review on the ventilator in severe asthma, Chest 2015 | https://pubmed.ncbi.nlm.nih.gov/26033128/
+asth24 | Review on the ventilator in asthma, 2024 | https://pmc.ncbi.nlm.nih.gov/articles/PMC10856115/
+asth25 | Review on severe asthma and COPD attacks, CHEST Critical Care 2025 | https://pmc.ncbi.nlm.nih.gov/articles/PMC12054689/
+gina26 | GINA 2026, the world guideline on asthma | https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf
+tuxen87 | Study of 9 ventilated patients, 1987 | https://pubmed.ncbi.nlm.nih.gov/3662241/
+tuxpeep89 | Study of PEEP in 6 patients, 1989 | https://pubmed.ncbi.nlm.nih.gov/2665589/
+tuxen92 | Study of 88 stays in intensive care, 1992 | https://pubmed.ncbi.nlm.nih.gov/1519836/
+hidden96 | Critical Care Medicine 1996 (4 patients) | https://pubmed.ncbi.nlm.nih.gov/8625647/
+slow04 | Critical Care Medicine 2004 (12 patients) | https://pubmed.ncbi.nlm.nih.gov/15241099/
+weak96 | Study of 107 asthma attacks, 1996 | https://pubmed.ncbi.nlm.nih.gov/8630621/
+weak09 | Intensive Care Medicine 2009 (170 patients) | https://pubmed.ncbi.nlm.nih.gov/18807012/
+asthket26 | Ketamine study, 2026 (38 patients) | https://pubmed.ncbi.nlm.nih.gov/41511832/
+asthvol25 | Study of anesthetic gases, 2025 (62 patients) | https://pubmed.ncbi.nlm.nih.gov/40737011/
+heliox18 | Respiratory Care 2018 (13 patients) | https://pubmed.ncbi.nlm.nih.gov/29279363/
+asthecmo23 | CHEST 2023 (13,714 patients) | https://pubmed.ncbi.nlm.nih.gov/36191634/
+hosp16 | 97 US hospitals, 2016 (13,930 patients) | https://pubmed.ncbi.nlm.nih.gov/27070493/
+after92 | Six years after the ventilator, 1992 (145 patients) | https://pubmed.ncbi.nlm.nih.gov/1626819/
+ics00 | NEJM 2000 (30,569 people with asthma) | https://pubmed.ncbi.nlm.nih.gov/10922423/
+austin10 | BMJ 2010 (405 patients) | https://pubmed.ncbi.nlm.nih.gov/20959284/
+copdniv17 | Cochrane review 2017 (17 studies) | https://pubmed.ncbi.nlm.nih.gov/28702957/
+caos07 | CAOS, BMJ 2007 (832 patients) | https://pubmed.ncbi.nlm.nih.gov/17975254/
+alkal09 | Study of 84 patients with COPD, 2009 | https://pubmed.ncbi.nlm.nih.gov/19938966/
+waterfall93 | Study of 9 patients with COPD, 1993 | https://pubmed.ncbi.nlm.nih.gov/8420430/
+tryout05 | Critical Care Medicine 2005 (8 patients) | https://pmc.ncbi.nlm.nih.gov/articles/PMC2287196/
+missed09 | Critical Care Medicine 2009 (60 patients) | https://pubmed.ncbi.nlm.nih.gov/19886000/
+reduce13 | REDUCE, JAMA 2013 (314 patients) | https://pubmed.ncbi.nlm.nih.gov/23695200/

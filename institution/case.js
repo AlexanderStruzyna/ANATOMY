@@ -139,7 +139,7 @@
   // a table whose longest words do not fit side by side (on a phone) is shown row by row, each value with its column name
   const fit = () => { if (!document.body.classList.contains('guided')) return; for (const t of card.querySelectorAll('.cmp')) { t.classList.remove('stack'); if (t.getBoundingClientRect().right > card.getBoundingClientRect().right - parseFloat(getComputedStyle(card).paddingRight) + 1) t.classList.add('stack'); } };
   addEventListener('resize', fit); document.fonts?.ready.then(fit);
-  function page(...kids) { kids = kids.filter(Boolean); if (C.who && at < C.steps.length && !C.steps[at].pt) kids.splice(kids[0].className === 'count' ? 1 : 0, 0, el('p', {class: 'pline'}, el('b', {}, 'Your patient: '), C.who)); card.replaceChildren(...kids); fit(); card.focus({preventScroll: true}); $('#side').scrollTop = 0; }
+  function page(...kids) { kids = kids.filter(Boolean); const who = C.steps[at]?.who || C.who; if (who && at < C.steps.length && !C.steps[at].pt) kids.splice(kids[0].className === 'count' ? 1 : 0, 0, el('p', {class: 'pline'}, el('b', {}, 'Your patient: '), who)); card.replaceChildren(...kids); fit(); card.focus({preventScroll: true}); $('#side').scrollTop = 0; }
   const go = to => { log[at] = Object.assign(log[at] || {}, {time: (log[at]?.time || 0) + spent}); spent = 0; at = to; render(); }, next = () => go(at + 1);
   // a guided lesson is long, so this browser remembers where it was left; nothing of it is sent anywhere
   const KEEP = G && `lesson:${SKILL ? 'skill:' + LESSON : GUIDE[1] + ':' + GUIDE[2]}:${ASKED.get('work') || ''}:${C.steps.length}`;
