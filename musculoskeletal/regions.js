@@ -1,10 +1,10 @@
 // Region close-ups: fly to one joint or area, show only that part of the body, and list every structure there
 // (the real 3D bones and muscles plus the drawn cartilage, menisci, ligaments, bursae, glands, ear and nerves) to tap.
-import * as C from './core.js?v=690';
-import * as FX from './fx.js?v=690';
-import {STRUCT} from './struct.js?v=690';
-import {LIGS, NVS} from './fx.js?v=690';
-import {moreRegions, EXTRA} from './regmore.js?v=690';
+import * as C from './core.js?v=750';
+import * as FX from './fx.js?v=750';
+import {STRUCT} from './struct.js?v=750';
+import {LIGS, NVS} from './fx.js?v=750';
+import {moreRegions, EXTRA} from './regmore.js?v=750';
 const {THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -308,7 +308,11 @@ function tick() {
   if (!cur && labs.length) { labHost().innerHTML = ''; labs = []; }
   const {camera, renderer} = C.get(), cv = renderer.domElement, W = cv.clientWidth, H = cv.clientHeight;
   shiftView(camera, W, H); if (!cur) return;
-  if (labelsDirty) buildLabels(); if (!labs.length) return;
+  if (labelsDirty) buildLabels(); place(camera);
+}
+// also right before each picture (S.pre), with the view of that picture: placed in their own turn the names were a step behind the model
+function place(camera) {
+  if (!cur || !labs.length) return; const cv = C.get().renderer.domElement, W = cv.clientWidth, H = cv.clientHeight;
   const key = camera.matrixWorld.elements.map(v => v.toFixed(3)).join() + W + 'x' + H + (C.S.explode || 0) + (camera.view ? camera.view.offsetX + ',' + camera.view.offsetY : '');
   if (key === lastKey) return; lastKey = key; clearTimeout(occT); occT = setTimeout(occlusion, 260);
   const placed = [];
@@ -338,7 +342,7 @@ function occlusion() {
     const behind = hits.length && !own; l.t.style.opacity = behind ? 0.5 : ''; l.d.style.opacity = behind ? 0.5 : '';
     l.t.title = behind ? 'Behind other structures' : ''; }
 }
-requestAnimationFrame(tick);
+requestAnimationFrame(tick); C.S.pre.push(place);
 C.on && C.on('layers', () => { labelsDirty = true; });
 
 export function openRegion(id, sd) {

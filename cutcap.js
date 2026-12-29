@@ -70,8 +70,9 @@
     var g = pl === X.renderer.clippingPlanes[0], i = 0; for (; i < PASS.length; i++) if (PASS[i].pl === (g ? null : pl)) return PASS[i];
     var o = {pl: g ? null : pl, up: pass(T.BackSide, T.IncrementWrapStencilOp), down: pass(T.FrontSide, T.DecrementWrapStencilOp), zero: pass(T.FrontSide, T.ZeroStencilOp)}; if (!g) [o.up, o.down, o.zero].forEach(function (m) { m.clippingPlanes = [pl]; }); PASS.push(o); return o;
   }
+  function size(r) { r.getDrawingBufferSize(ccSz.value); }      // asked while the picture is being drawn: it may be smaller than the screen (real3d.js, section 14)
   function trueFace(m, k, pl) {
-    var P = passes(pl), L = [P.up, P.down, matSolid(k[0], k[1], k[2]), P.zero].map(function (mt) { var c = new T.Mesh(m.geometry, mt); c.userData.cutcap = true; c.raycast = function () {}; c.matrixAutoUpdate = false; c.frustumCulled = m.frustumCulled; m.add(c); return c; });
+    var P = passes(pl), L = [P.up, P.down, matSolid(k[0], k[1], k[2]), P.zero].map(function (mt) { var c = new T.Mesh(m.geometry, mt); c.userData.cutcap = true; c.raycast = function () {}; c.matrixAutoUpdate = false; c.frustumCulled = m.frustumCulled; c.onBeforeRender = size; m.add(c); return c; });
     if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); var b = m.geometry.boundingBox, o = {L: L, v: (b.max.x - b.min.x) * (b.max.y - b.min.y) * (b.max.z - b.min.z), on: false}; SOL.push(o);
     SOL.sort(function (p, q) { return q.v - p.v; }).forEach(function (o, i) { o.L.forEach(function (c, j) { c.renderOrder = -9000 + i * 4 + j; }); });   // big parts first, small ones over them
     return o;

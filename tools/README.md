@@ -207,3 +207,11 @@ The bones simulator draws every treatment on the real model. Which file does wha
 ### Insertion cutaways
 
 Step texts of the insertion cutaways: edit `tools/cellview/words/cuts.txt`, then run `node tools/cellview/cutwords.mjs` (writes cutlib.js, cutlib2.js and renal/cutspecs.js) and `node tools/institution/build.mjs`.
+
+## Turning, zooming and sliding a model (OrbitControls.js, perf.js)
+`tools/OrbitControls.js` is the master of the camera control; copy it into brain-sim, digestive, endocrine, heart, lungs, musculoskeletal,
+nervous-system, renal, reproductive, surgery and vascular after an edit (whole and senses use the one in surgery) and raise every `OrbitControls.js?v=`,
+also in the `cutaway.js` copies. It has the names of three.js' own control, but moves the camera once per picture by the time that has gone by, not with
+every signal of the finger. Call `controls.update()` before anything that places names over the model. `tools/perf.js` is the master of the
+sharpness copies; where real3d.js draws, its section 14 looks after the sharpness instead. `lite.js` section 6 keeps a turn or a pinch from
+counting as a tap. Switches for a test: `?pace=0` always full sharpness, `?pace=0.6` always this share, `?near=0` without the moved front plane.

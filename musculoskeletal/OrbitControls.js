@@ -1,1418 +1,174 @@
-import {
-	EventDispatcher,
-	MOUSE,
-	Quaternion,
-	Spherical,
-	TOUCH,
-	Vector2,
-	Vector3,
-	Plane,
-	Ray,
-	MathUtils
-} from './three.module.min.js';
-
-// OrbitControls performs orbiting, dollying (zooming), and panning.
-// Unlike TrackballControls, it maintains the "up" direction object.up (+Y by default).
+// Turning, zooming and sliding the camera with a finger or the mouse, for every simulator. Master copy: tools/OrbitControls.js,
+// the same file stands in each simulator's folder. It has the names of three.js' own OrbitControls, so nothing else has to know.
 //
-//    Orbit - left mouse / touch: one-finger move
-//    Zoom - middle mouse, or mousewheel / touch: two-finger spread or squish
-//    Pan - right mouse, or left mouse + ctrl/meta/shiftKey, or arrow keys / touch: two-finger move
-
-const _changeEvent = { type: 'change' };
-const _startEvent = { type: 'start' };
-const _endEvent = { type: 'end' };
-const _ray = new Ray();
-const _plane = new Plane();
-const TILT_LIMIT = Math.cos( 70 * MathUtils.DEG2RAD );
-
-class OrbitControls extends EventDispatcher {
-
-	constructor( object, domElement ) {
-
-		super();
-
-		this.object = object;
-		this.domElement = domElement;
-		this.domElement.style.touchAction = 'none'; // disable touch scroll
-
-		// Set to false to disable this control
-		this.enabled = true;
-
-		// "target" sets the location of focus, where the object orbits around
-		this.target = new Vector3();
-
-		// Sets the 3D cursor (similar to Blender), from which the maxTargetRadius takes effect
-		this.cursor = new Vector3();
-
-		// How far you can dolly in and out ( PerspectiveCamera only )
-		this.minDistance = 0;
-		this.maxDistance = Infinity;
-
-		// How far you can zoom in and out ( OrthographicCamera only )
-		this.minZoom = 0;
-		this.maxZoom = Infinity;
-
-		// Limit camera target within a spherical area around the cursor
-		this.minTargetRadius = 0;
-		this.maxTargetRadius = Infinity;
-
-		// How far you can orbit vertically, upper and lower limits.
-		// Range is 0 to Math.PI radians.
-		this.minPolarAngle = 0; // radians
-		this.maxPolarAngle = Math.PI; // radians
-
-		// How far you can orbit horizontally, upper and lower limits.
-		// If set, the interval [ min, max ] must be a sub-interval of [ - 2 PI, 2 PI ], with ( max - min < 2 PI )
-		this.minAzimuthAngle = - Infinity; // radians
-		this.maxAzimuthAngle = Infinity; // radians
-
-		// Set to true to enable damping (inertia)
-		// If damping is enabled, you must call controls.update() in your animation loop
-		this.enableDamping = false;
-		this.dampingFactor = 0.05;
-
-		// This option actually enables dollying in and out; left as "zoom" for backwards compatibility.
-		// Set to false to disable zooming
-		this.enableZoom = true;
-		this.zoomSpeed = 1.0;
-
-		// Set to false to disable rotating
-		this.enableRotate = true;
-		this.rotateSpeed = 1.0;
-
-		// Set to false to disable panning
-		this.enablePan = true;
-		this.panSpeed = 1.0;
-		this.screenSpacePanning = true; // if false, pan orthogonal to world-space direction camera.up
-		this.keyPanSpeed = 7.0;	// pixels moved per arrow key push
-		this.zoomToCursor = false;
-
-		// Set to true to automatically rotate around the target
-		// If auto-rotate is enabled, you must call controls.update() in your animation loop
-		this.autoRotate = false;
-		this.autoRotateSpeed = 2.0; // 30 seconds per orbit when fps is 60
-
-		// The four arrow keys
-		this.keys = { LEFT: 'ArrowLeft', UP: 'ArrowUp', RIGHT: 'ArrowRight', BOTTOM: 'ArrowDown' };
-
-		// Mouse buttons
-		this.mouseButtons = { LEFT: MOUSE.ROTATE, MIDDLE: MOUSE.DOLLY, RIGHT: MOUSE.PAN };
-
-		// Touch fingers
-		this.touches = { ONE: TOUCH.ROTATE, TWO: TOUCH.DOLLY_PAN };
-
-		// for reset
-		this.target0 = this.target.clone();
-		this.position0 = this.object.position.clone();
-		this.zoom0 = this.object.zoom;
-
-		// the target DOM element for key events
-		this._domElementKeyEvents = null;
-
-		//
-		// public methods
-		//
-
-		this.getPolarAngle = function () {
-
-			return spherical.phi;
-
-		};
-
-		this.getAzimuthalAngle = function () {
-
-			return spherical.theta;
-
-		};
-
-		this.getDistance = function () {
-
-			return this.object.position.distanceTo( this.target );
-
-		};
-
-		this.listenToKeyEvents = function ( domElement ) {
-
-			domElement.addEventListener( 'keydown', onKeyDown );
-			this._domElementKeyEvents = domElement;
-
-		};
-
-		this.stopListenToKeyEvents = function () {
-
-			this._domElementKeyEvents.removeEventListener( 'keydown', onKeyDown );
-			this._domElementKeyEvents = null;
-
-		};
-
-		this.saveState = function () {
-
-			scope.target0.copy( scope.target );
-			scope.position0.copy( scope.object.position );
-			scope.zoom0 = scope.object.zoom;
-
-		};
-
-		this.reset = function () {
-
-			scope.target.copy( scope.target0 );
-			scope.object.position.copy( scope.position0 );
-			scope.object.zoom = scope.zoom0;
-
-			scope.object.updateProjectionMatrix();
-			scope.dispatchEvent( _changeEvent );
-
-			scope.update();
-
-			state = STATE.NONE;
-
-		};
-
-		// this method is exposed, but perhaps it would be better if we can make it private...
-		this.update = function () {
-
-			const offset = new Vector3();
-
-			// so camera.up is the orbit axis
-			const quat = new Quaternion().setFromUnitVectors( object.up, new Vector3( 0, 1, 0 ) );
-			const quatInverse = quat.clone().invert();
-
-			const lastPosition = new Vector3();
-			const lastQuaternion = new Quaternion();
-			const lastTargetPosition = new Vector3();
-
-			const twoPI = 2 * Math.PI;
-
-			return function update( deltaTime = null ) {
-
-				const position = scope.object.position;
-
-				offset.copy( position ).sub( scope.target );
-
-				// rotate offset to "y-axis-is-up" space
-				offset.applyQuaternion( quat );
-
-				// angle from z-axis around y-axis
-				spherical.setFromVector3( offset );
-
-				if ( scope.autoRotate && state === STATE.NONE ) {
-
-					rotateLeft( getAutoRotationAngle( deltaTime ) );
-
-				}
-
-				if ( scope.enableDamping ) {
-
-					spherical.theta += sphericalDelta.theta * scope.dampingFactor;
-					spherical.phi += sphericalDelta.phi * scope.dampingFactor;
-
-				} else {
-
-					spherical.theta += sphericalDelta.theta;
-					spherical.phi += sphericalDelta.phi;
-
-				}
-
-				// restrict theta to be between desired limits
-
-				let min = scope.minAzimuthAngle;
-				let max = scope.maxAzimuthAngle;
-
-				if ( isFinite( min ) && isFinite( max ) ) {
-
-					if ( min < - Math.PI ) min += twoPI; else if ( min > Math.PI ) min -= twoPI;
-
-					if ( max < - Math.PI ) max += twoPI; else if ( max > Math.PI ) max -= twoPI;
-
-					if ( min <= max ) {
-
-						spherical.theta = Math.max( min, Math.min( max, spherical.theta ) );
-
-					} else {
-
-						spherical.theta = ( spherical.theta > ( min + max ) / 2 ) ?
-							Math.max( min, spherical.theta ) :
-							Math.min( max, spherical.theta );
-
-					}
-
-				}
-
-				// restrict phi to be between desired limits
-				spherical.phi = Math.max( scope.minPolarAngle, Math.min( scope.maxPolarAngle, spherical.phi ) );
-
-				spherical.makeSafe();
-
-
-				// move target to panned location
-
-				if ( scope.enableDamping === true ) {
-
-					scope.target.addScaledVector( panOffset, scope.dampingFactor );
-
-				} else {
-
-					scope.target.add( panOffset );
-
-				}
-
-				// Limit the target distance from the cursor to create a sphere around the center of interest
-				scope.target.sub( scope.cursor );
-				scope.target.clampLength( scope.minTargetRadius, scope.maxTargetRadius );
-				scope.target.add( scope.cursor );
-
-				// adjust the camera position based on zoom only if we're not zooming to the cursor or if it's an ortho camera
-				// we adjust zoom later in these cases
-				if ( scope.zoomToCursor && performCursorZoom || scope.object.isOrthographicCamera ) {
-
-					spherical.radius = clampDistance( spherical.radius );
-
-				} else {
-
-					spherical.radius = clampDistance( spherical.radius * scale );
-
-				}
-
-				offset.setFromSpherical( spherical );
-
-				// rotate offset back to "camera-up-vector-is-up" space
-				offset.applyQuaternion( quatInverse );
-
-				position.copy( scope.target ).add( offset );
-
-				scope.object.lookAt( scope.target );
-
-				if ( scope.enableDamping === true ) {
-
-					sphericalDelta.theta *= ( 1 - scope.dampingFactor );
-					sphericalDelta.phi *= ( 1 - scope.dampingFactor );
-
-					panOffset.multiplyScalar( 1 - scope.dampingFactor );
-
-				} else {
-
-					sphericalDelta.set( 0, 0, 0 );
-
-					panOffset.set( 0, 0, 0 );
-
-				}
-
-				// adjust camera position
-				let zoomChanged = false;
-				if ( scope.zoomToCursor && performCursorZoom ) {
-
-					let newRadius = null;
-					if ( scope.object.isPerspectiveCamera ) {
-
-						// move the camera down the pointer ray
-						// this method avoids floating point error
-						const prevRadius = offset.length();
-						newRadius = clampDistance( prevRadius * scale );
-
-						const radiusDelta = prevRadius - newRadius;
-						scope.object.position.addScaledVector( dollyDirection, radiusDelta );
-						scope.object.updateMatrixWorld();
-
-					} else if ( scope.object.isOrthographicCamera ) {
-
-						// adjust the ortho camera position based on zoom changes
-						const mouseBefore = new Vector3( mouse.x, mouse.y, 0 );
-						mouseBefore.unproject( scope.object );
-
-						scope.object.zoom = Math.max( scope.minZoom, Math.min( scope.maxZoom, scope.object.zoom / scale ) );
-						scope.object.updateProjectionMatrix();
-						zoomChanged = true;
-
-						const mouseAfter = new Vector3( mouse.x, mouse.y, 0 );
-						mouseAfter.unproject( scope.object );
-
-						scope.object.position.sub( mouseAfter ).add( mouseBefore );
-						scope.object.updateMatrixWorld();
-
-						newRadius = offset.length();
-
-					} else {
-
-						console.warn( 'WARNING: OrbitControls.js encountered an unknown camera type - zoom to cursor disabled.' );
-						scope.zoomToCursor = false;
-
-					}
-
-					// handle the placement of the target
-					if ( newRadius !== null ) {
-
-						if ( this.screenSpacePanning ) {
-
-							// position the orbit target in front of the new camera position
-							scope.target.set( 0, 0, - 1 )
-								.transformDirection( scope.object.matrix )
-								.multiplyScalar( newRadius )
-								.add( scope.object.position );
-
-						} else {
-
-							// get the ray and translation plane to compute target
-							_ray.origin.copy( scope.object.position );
-							_ray.direction.set( 0, 0, - 1 ).transformDirection( scope.object.matrix );
-
-							// if the camera is 20 degrees above the horizon then don't adjust the focus target to avoid
-							// extremely large values
-							if ( Math.abs( scope.object.up.dot( _ray.direction ) ) < TILT_LIMIT ) {
-
-								object.lookAt( scope.target );
-
-							} else {
-
-								_plane.setFromNormalAndCoplanarPoint( scope.object.up, scope.target );
-								_ray.intersectPlane( _plane, scope.target );
-
-							}
-
-						}
-
-					}
-
-				} else if ( scope.object.isOrthographicCamera ) {
-
-					scope.object.zoom = Math.max( scope.minZoom, Math.min( scope.maxZoom, scope.object.zoom / scale ) );
-					scope.object.updateProjectionMatrix();
-					zoomChanged = true;
-
-				}
-
-				scale = 1;
-				performCursorZoom = false;
-
-				// update condition is:
-				// min(camera displacement, camera rotation in radians)^2 > EPS
-				// using small-angle approximation cos(x/2) = 1 - x^2 / 8
-
-				if ( zoomChanged ||
-					lastPosition.distanceToSquared( scope.object.position ) > EPS ||
-					8 * ( 1 - lastQuaternion.dot( scope.object.quaternion ) ) > EPS ||
-					lastTargetPosition.distanceToSquared( scope.target ) > 0 ) {
-
-					scope.dispatchEvent( _changeEvent );
-
-					lastPosition.copy( scope.object.position );
-					lastQuaternion.copy( scope.object.quaternion );
-					lastTargetPosition.copy( scope.target );
-
-					return true;
-
-				}
-
-				return false;
-
-			};
-
-		}();
-
-		this.dispose = function () {
-
-			scope.domElement.removeEventListener( 'contextmenu', onContextMenu );
-
-			scope.domElement.removeEventListener( 'pointerdown', onPointerDown );
-			scope.domElement.removeEventListener( 'pointercancel', onPointerUp );
-			scope.domElement.removeEventListener( 'wheel', onMouseWheel );
-
-			scope.domElement.removeEventListener( 'pointermove', onPointerMove );
-			scope.domElement.removeEventListener( 'pointerup', onPointerUp );
-
-
-			if ( scope._domElementKeyEvents !== null ) {
-
-				scope._domElementKeyEvents.removeEventListener( 'keydown', onKeyDown );
-				scope._domElementKeyEvents = null;
-
-			}
-
-			//scope.dispatchEvent( { type: 'dispose' } ); // should this be added here?
-
-		};
-
-		//
-		// internals
-		//
-
-		const scope = this;
-
-		const STATE = {
-			NONE: - 1,
-			ROTATE: 0,
-			DOLLY: 1,
-			PAN: 2,
-			TOUCH_ROTATE: 3,
-			TOUCH_PAN: 4,
-			TOUCH_DOLLY_PAN: 5,
-			TOUCH_DOLLY_ROTATE: 6
-		};
-
-		let state = STATE.NONE;
-
-		const EPS = 0.000001;
-
-		// current position in spherical coordinates
-		const spherical = new Spherical();
-		const sphericalDelta = new Spherical();
-
-		let scale = 1;
-		const panOffset = new Vector3();
-
-		const rotateStart = new Vector2();
-		const rotateEnd = new Vector2();
-		const rotateDelta = new Vector2();
-
-		const panStart = new Vector2();
-		const panEnd = new Vector2();
-		const panDelta = new Vector2();
-
-		const dollyStart = new Vector2();
-		const dollyEnd = new Vector2();
-		const dollyDelta = new Vector2();
-
-		const dollyDirection = new Vector3();
-		const mouse = new Vector2();
-		let performCursorZoom = false;
-
-		const pointers = [];
-		const pointerPositions = {};
-
-		function getAutoRotationAngle( deltaTime ) {
-
-			if ( deltaTime !== null ) {
-
-				return ( 2 * Math.PI / 60 * scope.autoRotateSpeed ) * deltaTime;
-
-			} else {
-
-				return 2 * Math.PI / 60 / 60 * scope.autoRotateSpeed;
-
-			}
-
-		}
-
-		function getZoomScale( delta ) {
-
-			const normalized_delta = Math.abs( delta ) / ( 100 * ( window.devicePixelRatio | 0 ) );
-			return Math.pow( 0.95, scope.zoomSpeed * normalized_delta );
-
-		}
-
-		function rotateLeft( angle ) {
-
-			sphericalDelta.theta -= angle;
-
-		}
-
-		function rotateUp( angle ) {
-
-			sphericalDelta.phi -= angle;
-
-		}
-
-		const panLeft = function () {
-
-			const v = new Vector3();
-
-			return function panLeft( distance, objectMatrix ) {
-
-				v.setFromMatrixColumn( objectMatrix, 0 ); // get X column of objectMatrix
-				v.multiplyScalar( - distance );
-
-				panOffset.add( v );
-
-			};
-
-		}();
-
-		const panUp = function () {
-
-			const v = new Vector3();
-
-			return function panUp( distance, objectMatrix ) {
-
-				if ( scope.screenSpacePanning === true ) {
-
-					v.setFromMatrixColumn( objectMatrix, 1 );
-
-				} else {
-
-					v.setFromMatrixColumn( objectMatrix, 0 );
-					v.crossVectors( scope.object.up, v );
-
-				}
-
-				v.multiplyScalar( distance );
-
-				panOffset.add( v );
-
-			};
-
-		}();
-
-		// deltaX and deltaY are in pixels; right and down are positive
-		const pan = function () {
-
-			const offset = new Vector3();
-
-			return function pan( deltaX, deltaY ) {
-
-				const element = scope.domElement;
-
-				if ( scope.object.isPerspectiveCamera ) {
-
-					// perspective
-					const position = scope.object.position;
-					offset.copy( position ).sub( scope.target );
-					let targetDistance = offset.length();
-
-					// half of the fov is center to top of screen
-					targetDistance *= Math.tan( ( scope.object.fov / 2 ) * Math.PI / 180.0 );
-
-					// we use only clientHeight here so aspect ratio does not distort speed
-					panLeft( 2 * deltaX * targetDistance / element.clientHeight, scope.object.matrix );
-					panUp( 2 * deltaY * targetDistance / element.clientHeight, scope.object.matrix );
-
-				} else if ( scope.object.isOrthographicCamera ) {
-
-					// orthographic
-					panLeft( deltaX * ( scope.object.right - scope.object.left ) / scope.object.zoom / element.clientWidth, scope.object.matrix );
-					panUp( deltaY * ( scope.object.top - scope.object.bottom ) / scope.object.zoom / element.clientHeight, scope.object.matrix );
-
-				} else {
-
-					// camera neither orthographic nor perspective
-					console.warn( 'WARNING: OrbitControls.js encountered an unknown camera type - pan disabled.' );
-					scope.enablePan = false;
-
-				}
-
-			};
-
-		}();
-
-		function dollyOut( dollyScale ) {
-
-			if ( scope.object.isPerspectiveCamera || scope.object.isOrthographicCamera ) {
-
-				scale /= dollyScale;
-
-			} else {
-
-				console.warn( 'WARNING: OrbitControls.js encountered an unknown camera type - dolly/zoom disabled.' );
-				scope.enableZoom = false;
-
-			}
-
-		}
-
-		function dollyIn( dollyScale ) {
-
-			if ( scope.object.isPerspectiveCamera || scope.object.isOrthographicCamera ) {
-
-				scale *= dollyScale;
-
-			} else {
-
-				console.warn( 'WARNING: OrbitControls.js encountered an unknown camera type - dolly/zoom disabled.' );
-				scope.enableZoom = false;
-
-			}
-
-		}
-
-		function updateZoomParameters( x, y ) {
-
-			if ( ! scope.zoomToCursor ) {
-
-				return;
-
-			}
-
-			performCursorZoom = true;
-
-			const rect = scope.domElement.getBoundingClientRect();
-			const dx = x - rect.left;
-			const dy = y - rect.top;
-			const w = rect.width;
-			const h = rect.height;
-
-			mouse.x = ( dx / w ) * 2 - 1;
-			mouse.y = - ( dy / h ) * 2 + 1;
-
-			dollyDirection.set( mouse.x, mouse.y, 1 ).unproject( scope.object ).sub( scope.object.position ).normalize();
-
-		}
-
-		function clampDistance( dist ) {
-
-			return Math.max( scope.minDistance, Math.min( scope.maxDistance, dist ) );
-
-		}
-
-		//
-		// event callbacks - update the object state
-		//
-
-		function handleMouseDownRotate( event ) {
-
-			rotateStart.set( event.clientX, event.clientY );
-
-		}
-
-		function handleMouseDownDolly( event ) {
-
-			updateZoomParameters( event.clientX, event.clientY );
-			dollyStart.set( event.clientX, event.clientY );
-
-		}
-
-		function handleMouseDownPan( event ) {
-
-			panStart.set( event.clientX, event.clientY );
-
-		}
-
-		function handleMouseMoveRotate( event ) {
-
-			rotateEnd.set( event.clientX, event.clientY );
-
-			rotateDelta.subVectors( rotateEnd, rotateStart ).multiplyScalar( scope.rotateSpeed );
-
-			const element = scope.domElement;
-
-			rotateLeft( 2 * Math.PI * rotateDelta.x / element.clientHeight ); // yes, height
-
-			rotateUp( 2 * Math.PI * rotateDelta.y / element.clientHeight );
-
-			rotateStart.copy( rotateEnd );
-
-			scope.update();
-
-		}
-
-		function handleMouseMoveDolly( event ) {
-
-			dollyEnd.set( event.clientX, event.clientY );
-
-			dollyDelta.subVectors( dollyEnd, dollyStart );
-
-			if ( dollyDelta.y > 0 ) {
-
-				dollyOut( getZoomScale( dollyDelta.y ) );
-
-			} else if ( dollyDelta.y < 0 ) {
-
-				dollyIn( getZoomScale( dollyDelta.y ) );
-
-			}
-
-			dollyStart.copy( dollyEnd );
-
-			scope.update();
-
-		}
-
-		function handleMouseMovePan( event ) {
-
-			panEnd.set( event.clientX, event.clientY );
-
-			panDelta.subVectors( panEnd, panStart ).multiplyScalar( scope.panSpeed );
-
-			pan( panDelta.x, panDelta.y );
-
-			panStart.copy( panEnd );
-
-			scope.update();
-
-		}
-
-		function handleMouseWheel( event ) {
-
-			updateZoomParameters( event.clientX, event.clientY );
-
-			if ( event.deltaY < 0 ) {
-
-				dollyIn( getZoomScale( event.deltaY ) );
-
-			} else if ( event.deltaY > 0 ) {
-
-				dollyOut( getZoomScale( event.deltaY ) );
-
-			}
-
-			scope.update();
-
-		}
-
-		function handleKeyDown( event ) {
-
-			let needsUpdate = false;
-
-			switch ( event.code ) {
-
-				case scope.keys.UP:
-
-					if ( event.ctrlKey || event.metaKey || event.shiftKey ) {
-
-						rotateUp( 2 * Math.PI * scope.rotateSpeed / scope.domElement.clientHeight );
-
-					} else {
-
-						pan( 0, scope.keyPanSpeed );
-
-					}
-
-					needsUpdate = true;
-					break;
-
-				case scope.keys.BOTTOM:
-
-					if ( event.ctrlKey || event.metaKey || event.shiftKey ) {
-
-						rotateUp( - 2 * Math.PI * scope.rotateSpeed / scope.domElement.clientHeight );
-
-					} else {
-
-						pan( 0, - scope.keyPanSpeed );
-
-					}
-
-					needsUpdate = true;
-					break;
-
-				case scope.keys.LEFT:
-
-					if ( event.ctrlKey || event.metaKey || event.shiftKey ) {
-
-						rotateLeft( 2 * Math.PI * scope.rotateSpeed / scope.domElement.clientHeight );
-
-					} else {
-
-						pan( scope.keyPanSpeed, 0 );
-
-					}
-
-					needsUpdate = true;
-					break;
-
-				case scope.keys.RIGHT:
-
-					if ( event.ctrlKey || event.metaKey || event.shiftKey ) {
-
-						rotateLeft( - 2 * Math.PI * scope.rotateSpeed / scope.domElement.clientHeight );
-
-					} else {
-
-						pan( - scope.keyPanSpeed, 0 );
-
-					}
-
-					needsUpdate = true;
-					break;
-
-			}
-
-			if ( needsUpdate ) {
-
-				// prevent the browser from scrolling on cursor keys
-				event.preventDefault();
-
-				scope.update();
-
-			}
-
-
-		}
-
-		function handleTouchStartRotate( event ) {
-
-			if ( pointers.length === 1 ) {
-
-				rotateStart.set( event.pageX, event.pageY );
-
-			} else {
-
-				const position = getSecondPointerPosition( event );
-
-				const x = 0.5 * ( event.pageX + position.x );
-				const y = 0.5 * ( event.pageY + position.y );
-
-				rotateStart.set( x, y );
-
-			}
-
-		}
-
-		function handleTouchStartPan( event ) {
-
-			if ( pointers.length === 1 ) {
-
-				panStart.set( event.pageX, event.pageY );
-
-			} else {
-
-				const position = getSecondPointerPosition( event );
-
-				const x = 0.5 * ( event.pageX + position.x );
-				const y = 0.5 * ( event.pageY + position.y );
-
-				panStart.set( x, y );
-
-			}
-
-		}
-
-		function handleTouchStartDolly( event ) {
-
-			const position = getSecondPointerPosition( event );
-
-			const dx = event.pageX - position.x;
-			const dy = event.pageY - position.y;
-
-			const distance = Math.sqrt( dx * dx + dy * dy );
-
-			dollyStart.set( 0, distance );
-
-		}
-
-		function handleTouchStartDollyPan( event ) {
-
-			if ( scope.enableZoom ) handleTouchStartDolly( event );
-
-			if ( scope.enablePan ) handleTouchStartPan( event );
-
-		}
-
-		function handleTouchStartDollyRotate( event ) {
-
-			if ( scope.enableZoom ) handleTouchStartDolly( event );
-
-			if ( scope.enableRotate ) handleTouchStartRotate( event );
-
-		}
-
-		function handleTouchMoveRotate( event ) {
-
-			if ( pointers.length == 1 ) {
-
-				rotateEnd.set( event.pageX, event.pageY );
-
-			} else {
-
-				const position = getSecondPointerPosition( event );
-
-				const x = 0.5 * ( event.pageX + position.x );
-				const y = 0.5 * ( event.pageY + position.y );
-
-				rotateEnd.set( x, y );
-
-			}
-
-			rotateDelta.subVectors( rotateEnd, rotateStart ).multiplyScalar( scope.rotateSpeed );
-
-			const element = scope.domElement;
-
-			rotateLeft( 2 * Math.PI * rotateDelta.x / element.clientHeight ); // yes, height
-
-			rotateUp( 2 * Math.PI * rotateDelta.y / element.clientHeight );
-
-			rotateStart.copy( rotateEnd );
-
-		}
-
-		function handleTouchMovePan( event ) {
-
-			if ( pointers.length === 1 ) {
-
-				panEnd.set( event.pageX, event.pageY );
-
-			} else {
-
-				const position = getSecondPointerPosition( event );
-
-				const x = 0.5 * ( event.pageX + position.x );
-				const y = 0.5 * ( event.pageY + position.y );
-
-				panEnd.set( x, y );
-
-			}
-
-			panDelta.subVectors( panEnd, panStart ).multiplyScalar( scope.panSpeed );
-
-			pan( panDelta.x, panDelta.y );
-
-			panStart.copy( panEnd );
-
-		}
-
-		function handleTouchMoveDolly( event ) {
-
-			const position = getSecondPointerPosition( event );
-
-			const dx = event.pageX - position.x;
-			const dy = event.pageY - position.y;
-
-			const distance = Math.sqrt( dx * dx + dy * dy );
-
-			dollyEnd.set( 0, distance );
-
-			dollyDelta.set( 0, Math.pow( dollyEnd.y / dollyStart.y, scope.zoomSpeed ) );
-
-			dollyOut( dollyDelta.y );
-
-			dollyStart.copy( dollyEnd );
-
-			// page coordinates include the page scroll; the zoom point needs viewport coordinates
-			const centerX = ( event.pageX + position.x ) * 0.5 - window.scrollX;
-			const centerY = ( event.pageY + position.y ) * 0.5 - window.scrollY;
-
-			updateZoomParameters( centerX, centerY );
-
-		}
-
-		function handleTouchMoveDollyPan( event ) {
-
-			if ( scope.enableZoom ) handleTouchMoveDolly( event );
-
-			if ( scope.enablePan ) handleTouchMovePan( event );
-
-		}
-
-		function handleTouchMoveDollyRotate( event ) {
-
-			if ( scope.enableZoom ) handleTouchMoveDolly( event );
-
-			if ( scope.enableRotate ) handleTouchMoveRotate( event );
-
-		}
-
-		//
-		// event handlers - FSM: listen for events and reset state
-		//
-
-		function onPointerDown( event ) {
-
-			if ( scope.enabled === false ) return;
-
-			if ( pointers.length === 0 ) {
-
-				scope.domElement.setPointerCapture( event.pointerId );
-
-				scope.domElement.addEventListener( 'pointermove', onPointerMove );
-				scope.domElement.addEventListener( 'pointerup', onPointerUp );
-
-			}
-
-			//
-
-			addPointer( event );
-
-			if ( event.pointerType === 'touch' ) {
-
-				onTouchStart( event );
-
-			} else {
-
-				onMouseDown( event );
-
-			}
-
-		}
-
-		function onPointerMove( event ) {
-
-			if ( scope.enabled === false ) return;
-
-			if ( event.pointerType === 'touch' ) {
-
-				onTouchMove( event );
-
-			} else {
-
-				onMouseMove( event );
-
-			}
-
-		}
-
-		function onPointerUp( event ) {
-
-			removePointer( event );
-
-			if ( pointers.length === 0 ) {
-
-				scope.domElement.releasePointerCapture( event.pointerId );
-
-				scope.domElement.removeEventListener( 'pointermove', onPointerMove );
-				scope.domElement.removeEventListener( 'pointerup', onPointerUp );
-
-			}
-
-			scope.dispatchEvent( _endEvent );
-
-			state = STATE.NONE;
-
-		}
-
-		function onMouseDown( event ) {
-
-			let mouseAction;
-
-			switch ( event.button ) {
-
-				case 0:
-
-					mouseAction = scope.mouseButtons.LEFT;
-					break;
-
-				case 1:
-
-					mouseAction = scope.mouseButtons.MIDDLE;
-					break;
-
-				case 2:
-
-					mouseAction = scope.mouseButtons.RIGHT;
-					break;
-
-				default:
-
-					mouseAction = - 1;
-
-			}
-
-			switch ( mouseAction ) {
-
-				case MOUSE.DOLLY:
-
-					if ( scope.enableZoom === false ) return;
-
-					handleMouseDownDolly( event );
-
-					state = STATE.DOLLY;
-
-					break;
-
-				case MOUSE.ROTATE:
-
-					if ( event.ctrlKey || event.metaKey || event.shiftKey ) {
-
-						if ( scope.enablePan === false ) return;
-
-						handleMouseDownPan( event );
-
-						state = STATE.PAN;
-
-					} else {
-
-						if ( scope.enableRotate === false ) return;
-
-						handleMouseDownRotate( event );
-
-						state = STATE.ROTATE;
-
-					}
-
-					break;
-
-				case MOUSE.PAN:
-
-					if ( event.ctrlKey || event.metaKey || event.shiftKey ) {
-
-						if ( scope.enableRotate === false ) return;
-
-						handleMouseDownRotate( event );
-
-						state = STATE.ROTATE;
-
-					} else {
-
-						if ( scope.enablePan === false ) return;
-
-						handleMouseDownPan( event );
-
-						state = STATE.PAN;
-
-					}
-
-					break;
-
-				default:
-
-					state = STATE.NONE;
-
-			}
-
-			if ( state !== STATE.NONE ) {
-
-				scope.dispatchEvent( _startEvent );
-
-			}
-
-		}
-
-		function onMouseMove( event ) {
-
-			switch ( state ) {
-
-				case STATE.ROTATE:
-
-					if ( scope.enableRotate === false ) return;
-
-					handleMouseMoveRotate( event );
-
-					break;
-
-				case STATE.DOLLY:
-
-					if ( scope.enableZoom === false ) return;
-
-					handleMouseMoveDolly( event );
-
-					break;
-
-				case STATE.PAN:
-
-					if ( scope.enablePan === false ) return;
-
-					handleMouseMovePan( event );
-
-					break;
-
-			}
-
-		}
-
-		function onMouseWheel( event ) {
-
-			if ( scope.enabled === false || scope.enableZoom === false || state !== STATE.NONE ) return;
-
-			event.preventDefault();
-
-			scope.dispatchEvent( _startEvent );
-
-			handleMouseWheel( event );
-
-			scope.dispatchEvent( _endEvent );
-
-		}
-
-		function onKeyDown( event ) {
-
-			if ( scope.enabled === false || scope.enablePan === false ) return;
-
-			handleKeyDown( event );
-
-		}
-
-		function onTouchStart( event ) {
-
-			trackPointer( event );
-
-			switch ( pointers.length ) {
-
-				case 1:
-
-					switch ( scope.touches.ONE ) {
-
-						case TOUCH.ROTATE:
-
-							if ( scope.enableRotate === false ) return;
-
-							handleTouchStartRotate( event );
-
-							state = STATE.TOUCH_ROTATE;
-
-							break;
-
-						case TOUCH.PAN:
-
-							if ( scope.enablePan === false ) return;
-
-							handleTouchStartPan( event );
-
-							state = STATE.TOUCH_PAN;
-
-							break;
-
-						default:
-
-							state = STATE.NONE;
-
-					}
-
-					break;
-
-				case 2:
-
-					switch ( scope.touches.TWO ) {
-
-						case TOUCH.DOLLY_PAN:
-
-							if ( scope.enableZoom === false && scope.enablePan === false ) return;
-
-							handleTouchStartDollyPan( event );
-
-							state = STATE.TOUCH_DOLLY_PAN;
-
-							break;
-
-						case TOUCH.DOLLY_ROTATE:
-
-							if ( scope.enableZoom === false && scope.enableRotate === false ) return;
-
-							handleTouchStartDollyRotate( event );
-
-							state = STATE.TOUCH_DOLLY_ROTATE;
-
-							break;
-
-						default:
-
-							state = STATE.NONE;
-
-					}
-
-					break;
-
-				default:
-
-					state = STATE.NONE;
-
-			}
-
-			if ( state !== STATE.NONE ) {
-
-				scope.dispatchEvent( _startEvent );
-
-			}
-
-		}
-
-		function onTouchMove( event ) {
-
-			trackPointer( event );
-
-			switch ( state ) {
-
-				case STATE.TOUCH_ROTATE:
-
-					if ( scope.enableRotate === false ) return;
-
-					handleTouchMoveRotate( event );
-
-					scope.update();
-
-					break;
-
-				case STATE.TOUCH_PAN:
-
-					if ( scope.enablePan === false ) return;
-
-					handleTouchMovePan( event );
-
-					scope.update();
-
-					break;
-
-				case STATE.TOUCH_DOLLY_PAN:
-
-					if ( scope.enableZoom === false && scope.enablePan === false ) return;
-
-					handleTouchMoveDollyPan( event );
-
-					scope.update();
-
-					break;
-
-				case STATE.TOUCH_DOLLY_ROTATE:
-
-					if ( scope.enableZoom === false && scope.enableRotate === false ) return;
-
-					handleTouchMoveDollyRotate( event );
-
-					scope.update();
-
-					break;
-
-				default:
-
-					state = STATE.NONE;
-
-			}
-
-		}
-
-		function onContextMenu( event ) {
-
-			if ( scope.enabled === false ) return;
-
-			event.preventDefault();
-
-		}
-
-		function addPointer( event ) {
-
-			pointers.push( event.pointerId );
-
-		}
-
-		function removePointer( event ) {
-
-			delete pointerPositions[ event.pointerId ];
-
-			for ( let i = 0; i < pointers.length; i ++ ) {
-
-				if ( pointers[ i ] == event.pointerId ) {
-
-					pointers.splice( i, 1 );
-					return;
-
-				}
-
-			}
-
-		}
-
-		function trackPointer( event ) {
-
-			let position = pointerPositions[ event.pointerId ];
-
-			if ( position === undefined ) {
-
-				position = new Vector2();
-				pointerPositions[ event.pointerId ] = position;
-
-			}
-
-			position.set( event.pageX, event.pageY );
-
-		}
-
-		function getSecondPointerPosition( event ) {
-
-			const pointerId = ( event.pointerId === pointers[ 0 ] ) ? pointers[ 1 ] : pointers[ 0 ];
-
-			return pointerPositions[ pointerId ];
-
-		}
-
-		//
-
-		scope.domElement.addEventListener( 'contextmenu', onContextMenu );
-
-		scope.domElement.addEventListener( 'pointerdown', onPointerDown );
-		scope.domElement.addEventListener( 'pointercancel', onPointerUp );
-		scope.domElement.addEventListener( 'wheel', onMouseWheel, { passive: false } );
-
-		// force an update at start
-
-		this.update();
-
-	}
-
+// What is different is when the camera moves. The original moved it with every signal of the finger and once more with every
+// picture. One picture gets no signal, the next one three, so the model turned in small jerks; and because each step took only
+// a share of what was left, it trailed the finger by a tenth of a second, on a slow device by half a second (2026-12-29).
+// Here a signal is only noted down with its time, and the camera moves once per picture, by the time that has really gone by:
+//   1. where was the finger 16 ms before this picture? That is worked out between the two signals around that moment.
+//   2. The rest of the unevenness goes into a short follow-up (FOLLOW).
+//   3. Let go while it moves, and the model rolls out from exactly the speed it had. Held still before that, it stays.
+//   4. The wheel glides to its goal. Two fingers on a screen hold the places they touch; a pinch on a trackpad works too.
+// All times are in milliseconds.
+const LAG = 16, AHEAD = 8, FOLLOW = 22, SPEED = 70, TURN = 0, DOLLY = 1, SLIDE = 2, BOTH = 3, ZOOMTURN = 4, NONE = -1, PI2 = 2 * Math.PI;
+const near = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+export class OrbitControls {
+  constructor(object, domElement) {
+    const V3 = object.position.constructor, Quat = object.quaternion.constructor, me = this;
+    Object.assign(me, {
+      object, domElement, enabled: true, target: new V3(), cursor: new V3(), minTargetRadius: 0, maxTargetRadius: Infinity,
+      minDistance: 0, maxDistance: Infinity, minZoom: 0, maxZoom: Infinity, minPolarAngle: 0, maxPolarAngle: Math.PI, minAzimuthAngle: -Infinity, maxAzimuthAngle: Infinity,
+      enableDamping: false, dampingFactor: 0.05, enableZoom: true, zoomSpeed: 1, enableRotate: true, rotateSpeed: 1, enablePan: true, panSpeed: 1, screenSpacePanning: true,
+      zoomToCursor: false, autoRotate: false, autoRotateSpeed: 2, mouseButtons: {LEFT: 0, MIDDLE: 1, RIGHT: 2}, touches: {ONE: 0, TWO: 2}
+    });
+    domElement.style.touchAction = 'none';
+
+    // ---- events: the few that three.js' EventDispatcher offers
+    const ears = {};
+    me.addEventListener = (k, f) => { const l = ears[k] || (ears[k] = []); if (!l.includes(f)) l.push(f); };
+    me.hasEventListener = (k, f) => !!ears[k] && ears[k].includes(f);
+    me.removeEventListener = (k, f) => { if (ears[k]) ears[k] = ears[k].filter(g => g !== f); };
+    me.dispatchEvent = e => { const l = ears[e.type]; if (l) { e.target = me; for (const f of l.slice()) f.call(me, e); } };
+
+    // ---- time: that of the picture being made, the same for everything asked during it
+    let last = -1, even = 16.7;
+    const clock = () => { const t = typeof document !== 'undefined' && document.timeline ? document.timeline.currentTime : null; return typeof t === 'number' ? t : performance.now(); };
+    function passed(t) {
+      if (last < 0) { last = t; return 16.7; }
+      let d = t - last; if (d <= 0) return 0; last = t; if (d > 250) return 250;
+      if (Math.abs(d - even) < 4) { even += (d - even) * 0.1; return even; }          // browsers round their clocks: a steady 60 a second stays steady
+      even = d; return d;
+    }
+
+    // ---- fingers. q: signals of the last tenth of a second, x y: where the follow-up is, on: has it left its starting place?
+    const P = new Map(); let mode = NONE, zoomAt = null, wheel = 0, wheelT = 80, roll = null, tail = null;
+    const time = e => { const n = performance.now(), t = e.timeStamp; return Math.abs(n - t) < 1000 ? t : n; };
+    function note(p, e) { const t = time(e), l = p.q[p.q.length - 1]; if (t <= l.t && p.q.length > 1) { l.x = e.clientX; l.y = e.clientY; } else p.q.push({t: Math.max(t, l.t + 0.1), x: e.clientX, y: e.clientY}); }
+    function place(p, t) {                              // where was this finger at the time t?
+      const q = p.q; let i = q.length - 1;
+      if (t >= q[i].t) {                                // no newer signal yet: for a few milliseconds it goes on as it was going
+        const b = q[i], a = q[Math.max(0, i - 2)], d = b.t - a.t, g = i && b.t - q[i - 1].t < 40 && d > 4 ? Math.min(t - b.t, AHEAD) / d : 0;
+        return g ? {x: b.x + (b.x - a.x) * g, y: b.y + (b.y - a.y) * g} : b;
+      }
+      while (i > 0 && q[i - 1].t > t) i--; if (!i) return q[0];
+      const a = q[i - 1], b = q[i], u = (t - a.t) / (b.t - a.t); return {x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u};
+    }
+    function anew(p) { const l = p.q[p.q.length - 1]; p.q = [l]; p.x = p.gx = l.x; p.y = p.gy = l.y; }  // count from here on
+    function begin(m) { mode = m; P.forEach(anew); roll = tail = null; if (m !== NONE) me.dispatchEvent({type: 'start'}); }
+
+    function down(e) {
+      if (!me.enabled) return; P.delete(e.pointerId);    // still there: its end was never told (released outside the window)
+      if (!P.size) { try { domElement.setPointerCapture(e.pointerId); } catch (x) {} domElement.addEventListener('pointermove', move); domElement.addEventListener('pointerup', up); }
+      const touch = e.pointerType === 'touch', p = {q: [{t: time(e), x: e.clientX, y: e.clientY}], x: e.clientX, y: e.clientY, gx: e.clientX, gy: e.clientY, on: false, slop: touch ? 4 : 1.5};
+      if (!touch) P.clear(); P.set(e.pointerId, p); wheel = 0;
+      if (touch) {
+        if (P.size === 1) { const t = me.touches.ONE; begin(t === 1 ? me.enablePan ? SLIDE : NONE : t === 0 && me.enableRotate ? TURN : NONE); }
+        else if (P.size === 2) { P.forEach(o => { o.on = true; }); const t = me.touches.TWO; begin(t === 2 ? me.enableZoom || me.enablePan ? BOTH : NONE : t === 3 && (me.enableZoom || me.enableRotate) ? ZOOMTURN : NONE); }
+        else begin(NONE);
+        return;
+      }
+      let a = e.button === 0 ? me.mouseButtons.LEFT : e.button === 1 ? me.mouseButtons.MIDDLE : e.button === 2 ? me.mouseButtons.RIGHT : -1;
+      if (e.ctrlKey || e.metaKey || e.shiftKey) a = a === 0 ? 2 : a === 2 ? 0 : a;
+      begin(a === 0 && me.enableRotate ? TURN : a === 2 && me.enablePan ? SLIDE : a === 1 && me.enableZoom ? DOLLY : NONE); if (mode === DOLLY) aim(e);
+    }
+    function move(e) {
+      const p = P.get(e.pointerId); if (!p || !me.enabled) return;
+      if (e.pointerType === 'mouse' && e.isTrusted && e.buttons === 0) { up(e); return; }
+      const c = e.getCoalescedEvents ? e.getCoalescedEvents() : null; if (c && c.length > 1) for (const x of c) note(p, x); note(p, e);
+      if (!p.on) { const a = p.q[0]; if (Math.hypot(e.clientX - a.x, e.clientY - a.y) < p.slop) p.q.length = 1; else { p.on = true; anew(p); } }   // a finger that only trembles does not turn anything
+    }
+    function up(e) {
+      const p = P.get(e.pointerId); if (!p) return;
+      if (e.type === 'pointerup' && p.on && me.enabled) letGo(e);
+      P.delete(e.pointerId);
+      if (!P.size) { try { domElement.releasePointerCapture(e.pointerId); } catch (x) {} domElement.removeEventListener('pointermove', move); domElement.removeEventListener('pointerup', up); }
+      mode = NONE; me.dispatchEvent({type: 'end'});     // a finger that stays after a pinch does nothing until it is lifted, too
+    }
+    function letGo(e) {                                 // roll out with the speed of the last moments
+      const t = time(e); let vx = 0, vy = 0, rx = 0, ry = 0, n = 0;
+      P.forEach(p => { const b = p.q[p.q.length - 1], w = Math.min(SPEED, Math.max(16, t - p.q[0].t)), a = place(p, t - w); vx += (b.x - a.x) / w; vy += (b.y - a.y) / w; rx += b.x - p.x; ry += b.y - p.y; n++; });
+      vx /= n; vy /= n; rx /= n; ry /= n; const v = Math.hypot(vx, vy), k = near((v - 0.03) / 0.15, 0, 1), tau = me.enableDamping ? rolling() * (mode === TURN || mode === SLIDE ? 1 : 0.5) : 0;
+      if (v * k * tau > Math.hypot(rx, ry)) roll = {m: mode, x: vx * k, y: vy * k, tau}; else if (Math.hypot(rx, ry) > 5) tail = {m: mode, x: rx, y: ry};
+    }
+    const rolling = () => -20 / Math.log(1 - near(me.dampingFactor, 0.01, 0.9));       // the share per picture that the simulators ask for, as a time
+
+    // ---- wheel, and a pinch on a trackpad (Chrome and Firefox send it as a wheel with the control key, Safari as a gesture)
+    function aim(e) { const r = domElement.getBoundingClientRect(); zoomAt = {x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2}; }
+    function spin(e) {
+      if (!me.enabled || !me.enableZoom || mode !== NONE) return; e.preventDefault(); me.dispatchEvent({type: 'start'}); aim(e); roll = tail = null;
+      const d = e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? 300 : 1), pinch = e.ctrlKey && Math.abs(d) < 40;
+      wheel += pinch ? d * 0.01 : near(d, -240, 240) * 0.0009 * me.zoomSpeed; wheelT = pinch ? 30 : Math.abs(d) >= 50 ? 85 : 45; me.dispatchEvent({type: 'end'});
+    }
+    let grow = 1;
+    function gesture(e) { if (P.size || !me.enabled || !me.enableZoom) return; e.preventDefault(); if (e.type === 'gesturestart') { grow = 1; me.dispatchEvent({type: 'start'}); roll = tail = null; } else if (e.type === 'gesturechange' && e.scale > 0) { aim(e); wheel -= Math.log(e.scale / grow); wheelT = 30; grow = e.scale; } else me.dispatchEvent({type: 'end'}); }
+    const menu = e => { if (me.enabled) e.preventDefault(); }, G = ['gesturestart', 'gesturechange', 'gestureend'];
+    domElement.addEventListener('contextmenu', menu); domElement.addEventListener('pointerdown', down); domElement.addEventListener('pointercancel', up);
+    domElement.addEventListener('wheel', spin, {passive: false}); G.forEach(k => domElement.addEventListener(k, gesture, {passive: false}));
+    me.dispose = () => { domElement.removeEventListener('contextmenu', menu); domElement.removeEventListener('pointerdown', down); domElement.removeEventListener('pointercancel', up); domElement.removeEventListener('pointermove', move); domElement.removeEventListener('pointerup', up); domElement.removeEventListener('wheel', spin); G.forEach(k => domElement.removeEventListener(k, gesture)); };
+
+    // ---- one step of the camera for one picture
+    const upright = new Quat().setFromUnitVectors(object.up, new V3(0, 1, 0)), back = upright.clone().invert(), off = new V3(), v = new V3(), dir = new V3(), was = new V3(1e9, 0, 0), wasT = new V3(), wasQ = new Quat(), saw = new V3(1e9, 0, 0), sawT = new V3(), keep = {t: new V3(), p: object.position.clone(), z: object.zoom};
+    let theta = 0, phi = 1, radius = 1;
+    function look() { off.copy(object.position).sub(me.target).applyQuaternion(upright); radius = off.length(); if (radius > 0) { theta = Math.atan2(off.x, off.z); phi = Math.acos(near(off.y / radius, -1, 1)); } else theta = phi = 0; }
+    me.getPolarAngle = () => { look(); return phi; }; me.getAzimuthalAngle = () => { look(); return theta; }; me.getDistance = () => object.position.distanceTo(me.target);
+    me.saveState = () => { keep.t.copy(me.target); keep.p.copy(object.position); keep.z = object.zoom; };
+    me.reset = () => { me.target.copy(keep.t); object.position.copy(keep.p); object.zoom = keep.z; object.updateProjectionMatrix(); roll = tail = null; wheel = 0; me.update(); };
+    const step = {turnX: 0, turnY: 0, slideX: 0, slideY: 0, zoom: 0};
+    function add(m, x, y) { if (m === TURN || m === ZOOMTURN) { step.turnX += x; step.turnY += y; } else if (m === SLIDE || m === BOTH) { step.slideX += x; step.slideY += y; } else if (m === DOLLY) step.zoom += y * 0.004 * me.zoomSpeed; }
+    // a follower x of a goal that went evenly from g0 to g1 in the time dt: exact, so that long and short pictures give the same course
+    const after = (x, g0, g1, dt) => { if (!me.enableDamping) return g1; const w = (g1 - g0) / dt * FOLLOW; return g1 - w + (x - g0 + w) * Math.exp(-dt / FOLLOW); };
+    function gather(t, dt) {                            // everything that wants to move the camera in this picture
+      step.turnX = step.turnY = step.slideX = step.slideY = step.zoom = 0; if (!dt) return;
+      if (P.size && mode !== NONE && me.enabled) {
+        let ax = 0, ay = 0, bx = 0, by = 0, n = 0, a = null, d0 = 0, d1 = 0, ox, oy;
+        P.forEach(p => {
+          const g = place(p, t - LAG), x = p.x, y = p.y; p.x = after(p.x, p.gx, g.x, dt); p.y = after(p.y, p.gy, g.y, dt); p.gx = g.x; p.gy = g.y;
+          while (p.q.length > 2 && p.q[1].t < t - LAG - SPEED * 1.5) p.q.shift();
+          ax += x; ay += y; bx += p.x; by += p.y; n++; if (a) { d0 = Math.hypot(x - ox, y - oy); d1 = Math.hypot(p.x - a.x, p.y - a.y); } else { a = p; ox = x; oy = y; }
+        });
+        add(mode, (bx - ax) / n, (by - ay) / n);
+        if ((mode === BOTH || mode === ZOOMTURN) && me.enableZoom && d0 > 8 && d1 > 8) { step.zoom -= Math.log(d1 / d0) * me.zoomSpeed; aim({clientX: bx / n, clientY: by / n}); }
+      }
+      if (tail) { const f = 1 - Math.exp(-dt / FOLLOW); add(tail.m, tail.x * f, tail.y * f); tail.x *= 1 - f; tail.y *= 1 - f; if (Math.abs(tail.x) + Math.abs(tail.y) < 0.05) tail = null; }
+      if (roll) { const k = Math.exp(-dt / roll.tau), s = roll.tau * (1 - k); add(roll.m, roll.x * s, roll.y * s); roll.x *= k; roll.y *= k; if (Math.hypot(roll.x, roll.y) < 0.004) roll = null; }
+      if (wheel) { const s = Math.abs(wheel) < 0.0004 ? wheel : wheel * (1 - Math.exp(-dt / wheelT)); step.zoom += s; wheel -= s; }
+      if (me.autoRotate && mode === NONE) theta0 -= PI2 / 60000 * me.autoRotateSpeed * dt;
+    }
+    let theta0 = 0;
+    const within = d => near(d, me.minDistance, me.maxDistance);
+
+    me.update = () => {
+      const t = clock(), dt = passed(t), p = object.position, h = domElement.clientHeight || 1;
+      if (!P.size && (roll || tail || wheel)) { const far = radius * radius * 1e-4; if (saw.distanceToSquared(p) > far || sawT.distanceToSquared(me.target) > far) { roll = tail = null; wheel = 0; } }   // the simulator has moved the camera itself: that is where it goes now (a slow sway of its own may go on beside the hand)
+      theta0 = 0; gather(t, dt); look();
+      theta += theta0 - PI2 * step.turnX * me.rotateSpeed / h; phi -= PI2 * step.turnY * me.rotateSpeed / h;
+      let lo = me.minAzimuthAngle, hi = me.maxAzimuthAngle;
+      if (isFinite(lo) && isFinite(hi)) { if (lo < -Math.PI) lo += PI2; else if (lo > Math.PI) lo -= PI2; if (hi < -Math.PI) hi += PI2; else if (hi > Math.PI) hi -= PI2; theta = lo <= hi ? near(theta, lo, hi) : theta > (lo + hi) / 2 ? Math.max(lo, theta) : Math.min(hi, theta); }
+      phi = near(near(phi, me.minPolarAngle, me.maxPolarAngle), 1e-6, Math.PI - 1e-6);
+      if (step.slideX || step.slideY) {
+        const x = step.slideX * me.panSpeed, y = step.slideY * me.panSpeed, e = object.matrix.elements; let sx, sy; object.updateMatrix();
+        if (object.isOrthographicCamera) { sx = x * (object.right - object.left) / object.zoom / (domElement.clientWidth || 1); sy = y * (object.top - object.bottom) / object.zoom / h; }
+        else sx = sy = 2 * radius * Math.tan(object.fov / 2 * Math.PI / 180) / h, sx *= x, sy *= y;
+        v.set(e[0], e[1], e[2]); me.target.addScaledVector(v, -sx); if (me.screenSpacePanning) v.set(e[4], e[5], e[6]); else v.crossVectors(object.up, v); me.target.addScaledVector(v, sy);
+      }
+      me.target.sub(me.cursor); if (isFinite(me.maxTargetRadius) || me.minTargetRadius > 0) me.target.clampLength(me.minTargetRadius, me.maxTargetRadius); me.target.add(me.cursor);
+      const scale = Math.exp(step.zoom), cursor = step.zoom && me.zoomToCursor && zoomAt, flat = object.isOrthographicCamera;
+      const r = within(cursor || flat ? radius : radius * scale), s = Math.sin(phi);
+      off.set(r * s * Math.sin(theta), r * Math.cos(phi), r * s * Math.cos(theta)).applyQuaternion(back); p.copy(me.target).add(off); object.lookAt(me.target);
+      let zoomed = false;
+      if (step.zoom && flat) {
+        if (cursor) { object.updateMatrixWorld(); v.set(zoomAt.x, zoomAt.y, 0).unproject(object); } object.zoom = near(object.zoom / scale, me.minZoom, me.maxZoom); object.updateProjectionMatrix(); zoomed = true;
+        if (cursor) { dir.set(zoomAt.x, zoomAt.y, 0).unproject(object); p.sub(dir).add(v); me.target.sub(dir).add(v); object.updateMatrixWorld(); }
+      } else if (cursor) {                              // toward the place under the pointer; what is looked at stays in the middle, ahead
+        const to = within(r * scale); object.updateMatrixWorld(); dir.set(zoomAt.x, zoomAt.y, 1).unproject(object).sub(p).normalize(); p.addScaledVector(dir, r - to);
+        v.set(0, 0, -1).applyQuaternion(object.quaternion); me.target.copy(p).addScaledVector(v, to); object.updateMatrixWorld();
+      }
+      object.updateMatrixWorld();                        // names over the picture ask where a point is on the screen before the picture is drawn: without this they were a step behind the model
+      saw.copy(p); sawT.copy(me.target);
+      if (zoomed || was.distanceToSquared(p) > 1e-6 || 8 * (1 - wasQ.dot(object.quaternion)) > 1e-6 || wasT.distanceToSquared(me.target) > 0) { was.copy(p); wasQ.copy(object.quaternion); wasT.copy(me.target); me.dispatchEvent({type: 'change'}); return true; }
+      return false;
+    };
+    me.update();
+  }
 }
-
-export { OrbitControls };
