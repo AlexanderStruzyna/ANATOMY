@@ -24,7 +24,7 @@ function looks() {
   M.hero = new THREE.MeshPhysicalMaterial({vertexColors:true, roughness:0.4, clearcoat:0.5});
   M.hero.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, HU);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uInf; varying float vAl, vWy;').replace('#include <begin_vertex>', 'vec3 transformed = position + normal * uInf; vAl = uv.x; vWy = position.y;');
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uInf; varying float vAl, vWy;').replace('#include <begin_vertex>', 'vec3 transformed = position + normal * uInf * (uv.y > 1.5 ? 0.22 : 1.0); vAl = uv.x; vWy = position.y;');
     // vertex color = the fully diseased nerve. Sick colors have little green, healthy ones a lot, so K can blend from healthy to sick
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uK, uMode, uTime, uSig, uFire; varying float vAl, vWy; float vSick;')
       .replace('#include <color_fragment>', `float sk = 1.0 - smoothstep(0.6, 0.7, vColor.g); float kk = uK;

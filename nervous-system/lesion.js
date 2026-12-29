@@ -17,6 +17,7 @@ export function family(k) { const out = new Set([k]); const go = x => (KIDS[x] |
 export const SITE_U = {n_rad:{ax:0.17, spiral:0.64, elbow:0.985}, n_pin:{pin:0.18, elbow:0.05}, n_med:{elbow:0.48, ain:0.63, wrist:0.965}, n_ain:{ain:0.12}, n_med1:{wrist:0.05}, n_uln:{elbow:0.5, wrist:0.98},
   n_ax:{ax:0.55}, n_musc:{musc:0.4}, n_ss:{ss:0.45}, n_lt:{lt:0.6}, n_ds:{ds:0.4}, n_td:{td:0.4}, n_ssc:{ssc:0.4}, n_phr:{phr:0.55}, n_acc_c:{xi:0.66}, n_fem:{fem:0.62}, n_obt:{obt:0.38}, n_lfcn:{lfcn:0.345},
   n_sci:{thigh:0.12}, n_tib:{knee:0.1, ankle:0.935}, n_cfn:{dfn:0.93}, n_dfn:{dfn:0.2}, n_sfn:{sfn:0.2}, n_sur:{sur:0.5}, n_saph:{saph:0.5}, n_sgl:{sgl:0.4}, n_igl:{igl:0.4}, n_pud:{pud:0.35}, n_srad:{srad:0.57}, n_iin:{iin:0.8}, n_ihy:{ihy:0.7}, n_gf:{gf:0.5}};
+export const siteU = nv => nv.u ?? SITE_U[nv.k]?.[nv.site] ?? 0.5;      // a case may give its own place (u) on the nerve
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 // ----------------------------------------------------------------------------------------------------------------
@@ -196,7 +197,7 @@ function nerve(k, site, side, sev, st, setM, setR, rule, L) {
     st.sensRules.push((d, c, s) => s === side && fields.has(c) ? {pt:lvl, lt:lvl, vp:L.kind === 'demy' ? 1 : lvl} : null);
     st.fieldsHit = (st.fieldsHit || []).concat([...fields].map(f => [f, side]));
   }
-  st.nerveVis.push({k, site, side, sev, kind:L.kind || (sev >= 0.95 ? 'cut' : 'comp')});
+  st.nerveVis.push({k, site, side, sev, kind:L.kind || (sev >= 0.95 ? 'cut' : 'comp'), u:L.u, spare:L.spare});
 }
 // ---------------- brachial / lumbosacral plexus ----------------
 const PLEX = {upper:['C5', 'C6'], middle:['C7'], lower:['C8', 'T1'], pan:['C5', 'C6', 'C7', 'C8', 'T1'], lumbar:['L2', 'L3', 'L4'], sacral:['L5', 'S1', 'S2']};

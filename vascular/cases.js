@@ -69,7 +69,7 @@ export const CASES = [
     story:'19-year-old student with BP 162/88 in the right arm at a sports physical. Femoral pulses weak and delayed compared with the radial. Cold feet, leg cramps on running.',
     v:v({hr:76, sbp:162, dbp:88}), g2:{sbp:124, dbp:74},
     les:[{t:'sten', v:'desc', u:0.04, len:1.4, sev:0.86}],
-    view:'aorta', hl:['desc', 'ita_R', 'ita_L'],
+    view:'aorta', hl:['desc', 'ita_R', 'ita_L', 'sepig_R', 'sepig_L', 'iepi_R', 'iepi_L'],
     find:['Upper body hypertension; leg BP lower than arm BP (normally legs are higher)', 'Radio-femoral delay', 'Collaterals through the internal thoracic and intercostal arteries notch the ribs on CXR (rib notching) and cause a back murmur', 'Associations: bicuspid aortic valve, Turner syndrome, berry aneurysms'],
     dx:['CXR: "3 sign" and rib notching', 'Echo and CT or MR angiography: narrowing just distal to the left subclavian'],
     mgmt:['Balloon angioplasty and stent or surgical repair', 'Lifelong follow-up for hypertension and re-coarctation'],

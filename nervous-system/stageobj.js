@@ -2,7 +2,7 @@
 // OB[name](cx, ...args) -> {f focus point, R size of the close-up, labs, up(t, L, T, D, dist), paint(), off()} or a list of these.
 import * as C from './core.js?v=690';
 import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, many, glow} from './stagekit.js?v=690';
-import {SITE_U} from './lesion.js?v=690';
+import {SITE_U, siteU} from './lesion.js?v=690';
 import {NERVES} from './data.js?v=690';
 const {THREE, S} = C, UP = V(0, 1, 0);
 export const OB = {};
@@ -178,7 +178,7 @@ const WHY = {inflam:'Inflamed', stretch:'Overstretched', isch:'Starved of blood'
 OB.site = (cx, kind, words) => {
   const L = cx.st.nerveVis, out = [];
   L.forEach((x, i) => {
-    const k = x.k + '_' + x.side, n = nv(k); if (!n) return; const u = SITE_U[x.k]?.[x.site] ?? .5, len = n.len, p = n.curve.getPointAt(cl(u, .01, .99)), tn = n.curve.getTangentAt(cl(u, .01, .99)), kk = /thigh|lfcn|fem|obt|sgl|pud|^lt$|phr/.test(x.site || '') ? 1.35 : Math.abs(p.x) > 21 && p.y < 84 ? .55 : p.y < 12 ? .6 : 1, hw = 2.2 * kk / len;
+    const k = x.k + '_' + x.side, n = nv(k); if (!n) return; const u = siteU(x), len = n.len, p = n.curve.getPointAt(cl(u, .01, .99)), tn = n.curve.getTangentAt(cl(u, .01, .99)), kk = /thigh|lfcn|fem|obt|sgl|pud|^lt$|phr/.test(x.site || '') ? 1.35 : Math.abs(p.x) > 21 && p.y < 84 ? .55 : p.y < 12 ? .6 : 1, hw = 2.2 * kk / len;
     const col = {inflam:0xe2503c, stretch:0xf0803a, isch:0x8a7aa8, swell:0xe2503c, cut:0xc02a20, thick:0xd8a060, block:0x6fc8e8, scar:0xc8b4a0, tox:0x9ab84a}[kind] ?? 0xe2503c, sl = sleeve(cx, k, u - hw, u + hw, {col, fat:{stretch:.1, thick:2.4, cut:.6, block:.3}[kind] ?? 1.1, lump:kind === 'thick', pinch:/band|press|cuff|cyst|hema/.test(kind), min:.13 * kk}), ups = [], labs = [];
     const side = V(tn.z, 0, -tn.x); if (side.lengthSq() < .01) side.set(1, 0, 0); side.normalize(); const fr = V(0, 0, 1).addScaledVector(tn, -tn.z).normalize(), r = Math.max(.4 * kk, (sl?.R || .2) * 1.7);
     if (kind === 'band') { const g = new THREE.Group(), m = P.fib(), T1 = [0, 1].map(j => { const h = mesh(new THREE.TorusGeometry(r, .17 * kk, 12, 30, Math.PI * .98), m, null, g); h.scale.z = 2.6; h.rotation.z = j * Math.PI; return h; }); g.quaternion.setFromUnitVectors(V(0, 0, 1), tn); g.position.copy(p); cx.g.add(g); ups.push((t, L, T, D) => { const e = 1.35 - .5 * ez(D); g.scale.set(e, e, 1); T1[0].position.y = T1[1].position.y = 0; T1[0].position.y = T * .5 * kk; T1[1].position.y = -T * .5 * kk; }); }

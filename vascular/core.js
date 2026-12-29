@@ -263,45 +263,88 @@ function buildVessels(list) {
   const dist = ob => { if (ob._dd != null) return ob._dd; ob._dd = ob.p && ob.dir === 'out' ? dist(ob.p) + ob.tpc : 0; return ob._dd; };
   for (const ob of S.ves) ob.dist0 = dist(ob);
   const meshParts = {}; for (const p of S.parts) if (p.c === 'ves') meshParts[p.ves] = p;
+  const scan = new Map();        // vessels from the scan. Some of them stop halfway (both common carotids): those are drawn like the others
+  for (const ob of S.ves) { const mp = meshParts[ob.k]; if (mp && linkMesh(ob, mp.geo)) scan.set(ob, mp.geo); }
   for (const ob of S.ves) {
-    const mp = meshParts[ob.k];
-    const g = mp ? mp.geo : tubeGeo(ob);
-    if (mp) linkMesh(ob, g);
+    let g = null; if (scan.has(ob)) g = scan.get(ob); else ob.geo0 = g = tubeGeo(ob);
     ob.geo = g; ob.mesh = new THREE.Mesh(g, MAT.ves); ob.mesh.userData.ves = ob; ob.mesh.renderOrder = 2;
     root.add(ob.mesh);
   }
 }
-function tubeGeo(ob) {
-  const seg = ob.r[0] > 0.2 ? 14 : ob.r[0] > 0.1 ? 10 : 7, n = ob.n;
-  const vc = n * (seg + 1) + 2, pos = new Float32Array(vc * 3), nor = new Float32Array(vc * 3), aC = new Float32Array(vc * 3), aU = new Float32Array(vc), idx = [];
-  let k = 0;
-  for (let i = 0; i < n; i++) for (let j = 0; j <= seg; j++) {
-    const a = j / seg * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), r = ob.R[i];
-    const nx = ob.N[i].x * c + ob.B[i].x * s, ny = ob.N[i].y * c + ob.B[i].y * s, nz = ob.N[i].z * c + ob.B[i].z * s;
-    pos.set([ob.P[i * 3] + nx * r, ob.P[i * 3 + 1] + ny * r, ob.P[i * 3 + 2] + nz * r], k * 3); nor.set([nx, ny, nz], k * 3);
-    aC.set([ob.P[i * 3], ob.P[i * 3 + 1], ob.P[i * 3 + 2]], k * 3); aU[k] = i; k++;
+// the centre line read off every 0.12 cm (centripetal, the same curve as three.js draws); W is the way along it
+function spline(P) {
+  const L = P.length, X = [], Y = [], Z = [], W = [0], q = new Float64Array(12), at = (i, k) => i < 0 ? 2 * P[0][k] - P[1][k] : i >= L ? 2 * P[L - 1][k] - P[L - 2][k] : P[i][k];
+  for (let i = 0; i < L - 1; i++) {
+    let a = 0, b = 0, c = 0; for (let k = 0; k < 3; k++) { a += (at(i, k) - at(i - 1, k)) ** 2; b += (at(i + 1, k) - at(i, k)) ** 2; c += (at(i + 2, k) - at(i + 1, k)) ** 2; }
+    const m = Math.max(1, Math.ceil(Math.sqrt(b) / 0.12)); let d0 = Math.pow(a, 0.25), d1 = Math.pow(b, 0.25), d2 = Math.pow(c, 0.25); if (d1 < 1e-4) d1 = 1; if (d0 < 1e-4) d0 = d1; if (d2 < 1e-4) d2 = d1;
+    for (let k = 0; k < 3; k++) {
+      const p0 = at(i - 1, k), p1 = at(i, k), p2 = at(i + 1, k), p3 = at(i + 2, k), t1 = ((p1 - p0) / d0 - (p2 - p0) / (d0 + d1) + (p2 - p1) / d1) * d1, t2 = ((p2 - p1) / d1 - (p3 - p1) / (d1 + d2) + (p3 - p2) / d2) * d1;
+      q[k * 4] = p1; q[k * 4 + 1] = t1; q[k * 4 + 2] = 3 * (p2 - p1) - 2 * t1 - t2; q[k * 4 + 3] = 2 * (p1 - p2) + t1 + t2;
+    }
+    for (let j = 0; j < m; j++) { const t = j / m; X.push(q[0] + t * (q[1] + t * (q[2] + t * q[3]))); Y.push(q[4] + t * (q[5] + t * (q[6] + t * q[7]))); Z.push(q[8] + t * (q[9] + t * (q[10] + t * q[11]))); }
   }
-  for (let i = 0; i < n - 1; i++) for (let j = 0; j < seg; j++) { const a = i * (seg + 1) + j, b = a + seg + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
-  // rounded end caps (a centre point pushed out by the radius)
-  for (const [i, sg] of [[0, -1], [n - 1, 1]]) {
-    const t = ob.T[i]; pos.set([ob.P[i * 3] + t.x * sg * ob.R[i] * 0.6, ob.P[i * 3 + 1] + t.y * sg * ob.R[i] * 0.6, ob.P[i * 3 + 2] + t.z * sg * ob.R[i] * 0.6], k * 3);
-    nor.set([t.x * sg, t.y * sg, t.z * sg], k * 3); aC.set([ob.P[i * 3], ob.P[i * 3 + 1], ob.P[i * 3 + 2]], k * 3); aU[k] = i;
-    for (let j = 0; j < seg; j++) { const a = i * (seg + 1) + j; if (sg < 0) idx.push(k, a + 1, a); else idx.push(k, a, a + 1); }
-    k++;
+  X.push(P[L - 1][0]); Y.push(P[L - 1][1]); Z.push(P[L - 1][2]); for (let i = 1; i < X.length; i++) W.push(W[i - 1] + Math.hypot(X[i] - X[i - 1], Y[i] - Y[i - 1], Z[i] - Z[i - 1]));
+  return {X, Y, Z, W, N:X.length, len:W[X.length - 1] || 1e-3};
+}
+// how the ends look (d.e = 3 * start + end: 0 round, 1 opens softly into the vessel it belongs to, 2 thins out in the tissue). inn: how deep the end lies inside that vessel.
+// Where a vessel only goes on under another name (the iliac artery as the femoral artery) or forks, it starts as wide as the one before
+function endShape(ob, len) {
+  let e0 = (ob.e || 0) / 3 | 0, e1 = (ob.e || 0) % 3, go0 = 0, go1 = 0, wide = 1, r0 = ob.R[0], r1 = ob.R[ob.n - 1], n = ob.n, out = ob.dir === 'out', p = ob.p, inn = 0;
+  if (p) { const j = clamp(Math.round((ob.tp ?? 1) * (p.n - 1)), 0, p.n - 1), i = out ? 0 : n - 1; inn = clamp(p.R[j] - Math.hypot(p.P[j * 3] - ob.P[i * 3], p.P[j * 3 + 1] - ob.P[i * 3 + 1], p.P[j * 3 + 2] - ob.P[i * 3 + 2]), 0, len * 0.4);
+    if (out ? j > p.n - 5 : j < 4) { const kin = p.children.filter(c => c.dir === ob.dir && (out ? (c.tp ?? 1) * (p.n - 1) > p.n - 5 : (c.tp ?? 1) * (p.n - 1) < 4)).length, w = (p.RW || p.R)[clamp(j, 2, p.n - 3)] || p.R[j], t = w * (kin > 1 ? 0.84 : 0.98) / (out ? r0 : r1); if (t < 2.4 && t > 0.6) { wide = Math.min(len * 0.5, w * (kin > 1 ? 1.5 : 3.5)); inn = 0; if (out) { go0 = t - 1; e0 = 0; } else { go1 = t - 1; e1 = 0; } } } }
+  const f0 = Math.min(len * 0.45, Math.max(0.6, r0 * 8)), f1 = Math.min(len * 0.45, Math.max(0.6, r1 * 8)), a = out ? inn : 0, b = out ? 0 : inn;
+  return {e0, e1, go0, go1, wide, r0, r1, f0, f1, a, b, k(w) { let k = 1; if (go0) k += go0 * Math.exp(-((w / wide) ** 2)); if (go1) k += go1 * Math.exp(-(((len - w) / wide) ** 2)); if (e0 === 1) k *= 1 + 0.32 * Math.exp(-Math.max(0, w - a) / (r0 * 1.3)); if (e1 === 1) k *= 1 + 0.32 * Math.exp(-Math.max(0, len - w - b) / (r1 * 1.3));
+    if (e0 === 2 && w < f0) k *= 0.38 + 0.62 * Math.sqrt(w / f0); if (e1 === 2 && len - w < f1) k *= 0.38 + 0.62 * Math.sqrt((len - w) / f1); return k; }};
+}
+// a drawn vessel as a round tube: rings lie close together only where it bends, where it opens or ends, and where something is wrong with it (dense = [[from, to], ...] in cm along it)
+function tubeGeo(ob, dense) {
+  const {X, Y, Z, W, N, len} = spline(ob.pts), E = ob.shape = endShape(ob, len), rm = Math.max(ob.R[0], ob.R[ob.n - 1], ob.R[ob.n >> 1]), sides = dense ? 36 : rm > 0.5 ? 26 : rm > 0.3 ? 20 : rm > 0.18 ? 16 : rm > 0.1 ? 12 : rm > 0.06 ? 9 : 7, sc = (ob.n - 1) / len;
+  const R0 = w => { const x = w * sc, i = Math.min(ob.n - 2, x | 0); return mix(ob.R[i], ob.R[i + 1], x - i); }, rad = w => R0(w) * E.k(w);
+  const dir = (i, out) => { const a = Math.max(0, i - 1), b = Math.min(N - 1, i + 1), x = X[b] - X[a], y = Y[b] - Y[a], z = Z[b] - Z[a], l = Math.hypot(x, y, z) || 1; out[0] = x / l; out[1] = y / l; out[2] = z / l; return out; };
+  const need = [0, len], A = dir(0, []), B = [0, 0, 0], turn = rm > 0.3 ? 0.085 : 0.11; let li = 0;
+  for (let i = 1; i < N - 1; i++) { dir(i, B); const c = A[0] * B[0] + A[1] * B[1] + A[2] * B[2], r = R0(W[i]), dr = Math.abs(r - R0(W[li])); if (Math.acos(Math.min(1, c)) > turn || W[i] - W[li] > 2 || dr > r * 0.06) { need.push(W[i]); li = i; A[0] = B[0]; A[1] = B[1]; A[2] = B[2]; } }
+  const ends = (e, r, inn, fine, put) => { if (e === 1) for (const k of [0, 0.6, 1.4, 2.6, 4.4]) put(inn + k * r); else if (e === 2) for (const k of [0.03, 0.16, 0.45, 1]) put(fine * k); else put(0.5 * r); };
+  for (const k of [0.25, 0.5, 0.8, 1.15, 1.6]) { if (E.go0) need.push(Math.min(len, k * E.wide)); if (E.go1) need.push(Math.max(0, len - k * E.wide)); }
+  ends(E.e0, E.r0, E.a, E.f0, w => w < len * 0.48 && need.push(w)); ends(E.e1, E.r1, E.b, E.f1, w => w < len * 0.48 && need.push(len - w));
+  for (const [a, b] of dense || []) for (let w = Math.max(0, a); w < Math.min(len, b); w += Math.max(0.07, rm * 0.13)) need.push(w);
+  need.sort((a, b) => a - b); const Q = [0]; for (const w of need) if (w - Q[Q.length - 1] > Math.min(0.025, len * 0.03)) Q.push(w); Q[Q.length - 1] = len;
+  const n = Q.length + 1, vc = (n + 1) * sides, pos = new Float32Array(vc * 3), nor = new Float32Array(vc * 3), aC = new Float32Array(vc * 3), aU = new Float32Array(vc), T = [0, 0, 0], U = [ob.N[0].x, ob.N[0].y, ob.N[0].z]; let i = 0, o = 0;
+  for (let q = 0; q <= n; q++) {       // the first and the last ring close the ends
+    const cap = q === 0 ? -1 : q === n ? 1 : 0, w = cap ? (q ? len : 0) : Q[q - 1]; if (q === 1) i = 0; while (i < N - 2 && W[i + 1] < w) i++;
+    const f = clamp((w - W[i]) / ((W[i + 1] - W[i]) || 1), 0, 1), r = rad(w), rr = cap ? 0 : r; dir(i, A); dir(Math.min(N - 1, i + 1), B); for (let k = 0; k < 3; k++) T[k] = A[k] + (B[k] - A[k]) * f; let l = Math.hypot(T[0], T[1], T[2]) || 1; T[0] /= l; T[1] /= l; T[2] /= l;
+    const uT = U[0] * T[0] + U[1] * T[1] + U[2] * T[2]; U[0] -= uT * T[0]; U[1] -= uT * T[1]; U[2] -= uT * T[2]; l = Math.hypot(U[0], U[1], U[2]) || 1; U[0] /= l; U[1] /= l; U[2] /= l;
+    const bx = T[1] * U[2] - T[2] * U[1], by = T[2] * U[0] - T[0] * U[2], bz = T[0] * U[1] - T[1] * U[0], cx = X[i] + (X[i + 1] - X[i]) * f, cy = Y[i] + (Y[i + 1] - Y[i]) * f, cz = Z[i] + (Z[i + 1] - Z[i]) * f, push = cap * r * 0.6;
+    for (let j = 0; j < sides; j++, o += 3) { const a = j / sides * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), nx = U[0] * c + bx * s, ny = U[1] * c + by * s, nz = U[2] * c + bz * s;
+      pos[o] = cx + T[0] * push + nx * rr; pos[o + 1] = cy + T[1] * push + ny * rr; pos[o + 2] = cz + T[2] * push + nz * rr; nor[o] = cap ? T[0] * cap : nx; nor[o + 1] = cap ? T[1] * cap : ny; nor[o + 2] = cap ? T[2] * cap : nz; aC[o] = cx; aC[o + 1] = cy; aC[o + 2] = cz; aU[o / 3] = w * sc; }
   }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setIndex(idx);
-  g.setAttribute('aC', new THREE.BufferAttribute(aC, 3)); g.userData.si = aU;   // sample index per vertex
+  const idx = new (vc > 65535 ? Uint32Array : Uint16Array)(n * sides * 6); o = 0;
+  for (let q = 0; q < n; q++) for (let j = 0; j < sides; j++) { const a = q * sides + j, b = q * sides + (j + 1) % sides, c = a + sides, e = b + sides; if (q) { idx[o++] = a; idx[o++] = b; idx[o++] = c; } if (q < n - 1) { idx[o++] = b; idx[o++] = e; idx[o++] = c; } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setIndex(new THREE.BufferAttribute(idx.slice(0, o), 1));
+  g.setAttribute('aC', new THREE.BufferAttribute(aC, 3)); g.userData.si = aU;   // place along the vessel, in samples
   finishVesselGeo(ob, g); return g;
 }
-function linkMesh(ob, g) {   // BodyParts3D vessel: each vertex follows the nearest sample of its centre line
-  const pos = g.attributes.position.array, cnt = pos.length / 3, aC = new Float32Array(cnt * 3), si = new Float32Array(cnt);
+function linkMesh(ob, g) {   // BodyParts3D vessel: each vertex follows the nearest place of its centre line
+  const pos = g.attributes.position.array, cnt = pos.length / 3, aC = new Float32Array(cnt * 3), si = new Float32Array(cnt), P = ob.P;
   for (let v = 0; v < cnt; v++) {
     let best = 1e9, bi = 0; const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2];
-    for (let i = 0; i < ob.n; i++) { const d = (ob.P[i * 3] - x) ** 2 + (ob.P[i * 3 + 1] - y) ** 2 + (ob.P[i * 3 + 2] - z) ** 2; if (d < best) { best = d; bi = i; } }
-    aC.set([ob.P[bi * 3], ob.P[bi * 3 + 1], ob.P[bi * 3 + 2]], v * 3); si[v] = bi;
+    for (let i = 0; i < ob.n; i++) { const d = (P[i * 3] - x) ** 2 + (P[i * 3 + 1] - y) ** 2 + (P[i * 3 + 2] - z) ** 2; if (d < best) { best = d; bi = i; } }
+    let s = bi, cx = P[bi * 3], cy = P[bi * 3 + 1], cz = P[bi * 3 + 2];
+    for (const i of [bi - 1, bi]) if (i >= 0 && i < ob.n - 1) { const a = i * 3, ux = P[a + 3] - P[a], uy = P[a + 4] - P[a + 1], uz = P[a + 5] - P[a + 2], t = clamp(((x - P[a]) * ux + (y - P[a + 1]) * uy + (z - P[a + 2]) * uz) / (ux * ux + uy * uy + uz * uz || 1), 0, 1), qx = P[a] + ux * t, qy = P[a + 1] + uy * t, qz = P[a + 2] + uz * t, d = (qx - x) ** 2 + (qy - y) ** 2 + (qz - z) ** 2; if (d < best) { best = d; s = i + t; cx = qx; cy = qy; cz = qz; } }
+    aC[v * 3] = cx; aC[v * 3 + 1] = cy; aC[v * 3 + 2] = cz; si[v] = s;
   }
-  g.setAttribute('aC', new THREE.BufferAttribute(aC, 3)); g.userData.si = si; finishVesselGeo(ob, g);
+  // how wide the wall really is along the way, and whether a long stretch has none
+  const sum = new Float32Array(ob.n), num = new Float32Array(ob.n); for (let v = 0; v < cnt; v++) { const i = Math.round(si[v]); sum[i] += Math.hypot(pos[v * 3] - aC[v * 3], pos[v * 3 + 1] - aC[v * 3 + 1], pos[v * 3 + 2] - aC[v * 3 + 2]); num[i]++; }
+  let last = 0, gap = 0; for (let i = 0; i < ob.n; i++) if (num[i] || i === ob.n - 1) { gap = Math.max(gap, i - last); last = i; } if (gap * STEP > 2.5) return false;
+  ob.RW = Float32Array.from(sum, (x, i) => { let a = 0, b = 0; for (let j = Math.max(0, i - 3); j <= Math.min(ob.n - 1, i + 3); j++) { a += sum[j]; b += num[j]; } return b ? a / b : ob.R[i]; });
+  g.setAttribute('aC', new THREE.BufferAttribute(aC, 3)); g.userData.si = si; finishVesselGeo(ob, g); return true;
+}
+// a sick stretch needs closer rings than a healthy vessel: its tube is built again for the case and put back afterwards
+function sickTubes() {
+  for (const ob of S.ves) {
+    if (ob.geo0 === undefined) continue; const L = S.les.filter(l => l.v === ob.k && /^(aneur|sten|clot|occl|dissect|spasm|comp|bleed)/.test(l.t)).map(l => { const c = l.u * ob.len, w = Math.max(STEP, (l.len || 2) / 2) + 0.6; return [c - w, c + w]; }), key = JSON.stringify(L);
+    if (key === (ob.sickKey || '[]')) continue; ob.sickKey = key; if (ob.geo !== ob.geo0) ob.geo.dispose();
+    ob.geo = L.length ? tubeGeo(ob, L) : ob.geo0; ob.mesh.geometry = ob.geo;
+  }
 }
 function finishVesselGeo(ob, g) {
   const cnt = g.attributes.position.count, si = g.userData.si;
@@ -358,7 +401,7 @@ const ORGCOL = {Liver:0x7a2a22, Spleen:0x6b2340, 'Right kidney':0x8a3a2c, 'Left 
 // ---------------- state: flow, congestion, colours ----------------
 // lesion types: occl (occlusion, sev 0..1 = how complete), sten (stenosis), aneur (aneurysm, scale), dissect, clot (venous
 // thrombus), bleed (rupture / haematoma), spasm, dil (diffuse dilation), embol (moving embolus is handled by ui)
-export function setLesions(list) { S.les = (list || []).map(l => ({...l})); for (const ob of S.ves) ob.rev = S.les.some(l => l.t === 'rev' && l.v === ob.k); recompute(); buildLesionMeshes(); }
+export function setLesions(list) { S.les = (list || []).map(l => ({...l})); for (const ob of S.ves) ob.rev = S.les.some(l => l.t === 'rev' && l.v === ob.k); sickTubes(); recompute(); buildLesionMeshes(); }
 export function recompute() {
   for (const ob of S.ves) { ob.flowArr.fill(1); ob.gArr.fill(1); ob.cong = 0; ob.congArr = null; ob.mark = null; }
   // diffuse states
@@ -446,8 +489,8 @@ function vesselColour(ob, i) {
 export function paintAll() {
   for (const ob of S.ves) {
     const g = ob.geo, col = g.attributes.color, F = g.attributes.aF, G = g.attributes.aG, si = g.userData.si;
-    const cache = []; for (let i = 0; i < ob.n; i++) cache.push(vesselColour(ob, i));
-    for (let v = 0; v < col.count; v++) { const i = si[v] | 0, c = cache[i]; col.setXYZ(v, c[0], c[1], c[2]); F.array[v] = ob.flowArr[i]; G.array[v] = ob.gArr[i]; }
+    const cache = [], ca = col.array, fl = ob.flowArr, ga = ob.gArr, m = ob.n - 1; for (let i = 0; i <= m; i++) cache.push(vesselColour(ob, i));
+    for (let v = 0, o = 0; v < col.count; v++, o += 3) { const i = Math.min(m, si[v] | 0), j = Math.min(m, i + 1), f = si[v] - i, c = cache[i], d = cache[j]; ca[o] = c[0] + (d[0] - c[0]) * f; ca[o + 1] = c[1] + (d[1] - c[1]) * f; ca[o + 2] = c[2] + (d[2] - c[2]) * f; F.array[v] = fl[i] + (fl[j] - fl[i]) * f; G.array[v] = ga[i] + (ga[j] - ga[i]) * f; }
     const H = g.attributes.aH; if (H) { H.array.fill(S.hl.has(ob.k) ? 1 : 0); H.needsUpdate = true; }
     col.needsUpdate = F.needsUpdate = G.needsUpdate = true;
     if (ob.geo.boundingSphere) ob.geo.boundingSphere.radius *= 1.0;
@@ -630,9 +673,9 @@ export function clearDevices() { for (const id of Object.keys(S.dev)) removeDevi
 const NP = 2600; let pm = null; const PT = [], UP = new THREE.Vector3(0, 1, 0);
 let venousStarts = [], arterialEnds = {};
 function buildParticles() {
-  const g = new THREE.SphereGeometry(1, 8, 6); g.scale(1, 0.42, 1);
+  const g = new THREE.LatheGeometry([[0, -0.1], [0.42, -0.15], [0.8, -0.25], [1, 0], [0.8, 0.25], [0.42, 0.15], [0, 0.1]].map(p => new THREE.Vector2(p[0], p[1])), 9);     // red cells are discs with a dip in the middle
   pm = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.4, emissive:0x220000}), NP);
-  pm.instanceMatrix.setUsage(THREE.DynamicDrawUsage); pm.frustumCulled = false; pm.renderOrder = 3;
+  pm.instanceMatrix.setUsage(THREE.DynamicDrawUsage); pm.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(NP * 3), 3); pm.instanceColor.setUsage(THREE.DynamicDrawUsage); for (let i = 0; i < NP; i++) pm.instanceMatrix.array[i * 16 + 15] = 1; pm.frustumCulled = false; pm.renderOrder = 3;
   root.add(pm);
   venousStarts = S.ves.filter(ob => ob.dir === 'in' && !ob.children.some(c => c.dir === 'in') && ob.kind !== 'a');
   // where blood leaving each terminal artery comes back: the nearest venous start
@@ -703,20 +746,26 @@ function stepParticles(dt, warm) {
   // reversed vessels are fed from their far end (the basilar side in subclavian steal)
   for (const ob of S.ves) if (ob.rev && Math.random() < 0.6) { const p = PT[Math.floor(Math.random() * NP)]; if (p.ob && p.ob.kind === 'a' && !p.ob.rev) { p.ob = ob; p.s = ob.len; } }
   if (warm) return;
-  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), pos = new THREE.Vector3(), col = new THREE.Color();
-  const tb = S.colours === 'text';
-  for (let k = 0; k < NP; k++) {
-    const p = PT[k], ob = p.ob; const i = clamp(Math.round(p.s / STEP), 0, ob.n - 1);
-    const r = ob.R[i] * ob.gArr[i] * p.rr, ca = Math.cos(p.a), sa = Math.sin(p.a);
-    pos.set(ob.P[i * 3] + (ob.N[i].x * ca + ob.B[i].x * sa) * r, ob.P[i * 3 + 1] + (ob.N[i].y * ca + ob.B[i].y * sa) * r, ob.P[i * 3 + 2] + (ob.N[i].z * ca + ob.B[i].z * sa) * r);
-    const vis = S.flowOn && ob.mesh.visible;   // hidden vessels (layers off, or outside focus mode) carry no visible cells
-    const size = vis ? Math.min(0.16, Math.max(0.045, ob.R[i] * 0.33)) : 0;
-    q.setFromUnitVectors(UP, ob.T[i]); sc.set(size, size, size); m.compose(pos, q, sc); pm.setMatrixAt(k, m);
-    if (ob.kind === 'a') col.setRGB(tb ? 1 : 0.95, tb ? 0.15 : 0.12, tb ? 0.1 : 0.1); else col.setRGB(tb ? 0.25 : 0.42, tb ? 0.4 : 0.06, tb ? 1 : 0.16);
-    pm.setColorAt(k, col);
-  }
-  pm.instanceMatrix.needsUpdate = true; if (pm.instanceColor) pm.instanceColor.needsUpdate = true;
+  drawCells();
 }
+// the cells glide along the smooth course of the vessel (between its samples), tumble a little and stay inside the wall. Cells in hidden vessels are not drawn at all
+function drawCells() {
+  const tb = S.colours === 'text' ? 2 : 0, M = pm.instanceMatrix.array, C = pm.instanceColor.array, t = S.t; let c = 0;
+  if (S.flowOn) for (let k = 0; k < NP; k++) {
+    const p = PT[k], ob = p.ob; if (!ob || !ob.mesh.visible) continue;
+    const m = ob.n - 1, x = clamp(p.s / ob.len, 0, 1) * m, i = Math.min(m - 1, x | 0), f = x - i, j = i + 1, a = i * 3, P = ob.P, Na = ob.N[i], Nb = ob.N[j], Ba = ob.B[i], Bb = ob.B[j], Ta = ob.T[i], Tb = ob.T[j], R = (ob.R[i] + (ob.R[j] - ob.R[i]) * f) * (ob.shape ? Math.min(1, ob.shape.k(p.s)) : 1), g = ob.gArr[i] + (ob.gArr[j] - ob.gArr[i]) * f;
+    const size = Math.min(0.16, Math.max(0.03, R * 0.33)), r = Math.min(R * g * p.rr, Math.max(0, R * g - size * 0.95)), ca = Math.cos(p.a), sa = Math.sin(p.a);
+    const nx = Na.x + (Nb.x - Na.x) * f, ny = Na.y + (Nb.y - Na.y) * f, nz = Na.z + (Nb.z - Na.z) * f, bx = Ba.x + (Bb.x - Ba.x) * f, by = Ba.y + (Bb.y - Ba.y) * f, bz = Ba.z + (Bb.z - Ba.z) * f, ox = nx * ca + bx * sa, oy = ny * ca + by * sa, oz = nz * ca + bz * sa;
+    // the disc's axis: along the stream, tipped to and fro
+    const w = t * (0.9 + (k % 7) * 0.13) + k * 2.4, tp = 0.75, u1 = Math.cos(w) * tp, u2 = Math.sin(w) * tp; let ax = Ta.x + (Tb.x - Ta.x) * f + nx * u1 + bx * u2, ay = Ta.y + (Tb.y - Ta.y) * f + ny * u1 + by * u2, az = Ta.z + (Tb.z - Ta.z) * f + nz * u1 + bz * u2, l = 1 / Math.hypot(ax, ay, az); ax *= l; ay *= l; az *= l;
+    let ex = ay * oz - az * oy, ey = az * ox - ax * oz, ez = ax * oy - ay * ox; l = 1 / (Math.hypot(ex, ey, ez) || 1); ex *= l; ey *= l; ez *= l; const hx = ey * az - ez * ay, hy = ez * ax - ex * az, hz = ex * ay - ey * ax, q = c * 16, h = c * 3;
+    M[q] = ex * size; M[q + 1] = ey * size; M[q + 2] = ez * size; M[q + 4] = ax * size; M[q + 5] = ay * size; M[q + 6] = az * size; M[q + 8] = hx * size; M[q + 9] = hy * size; M[q + 10] = hz * size;
+    M[q + 12] = P[a] + (P[a + 3] - P[a]) * f + ox * r; M[q + 13] = P[a + 1] + (P[a + 4] - P[a + 1]) * f + oy * r; M[q + 14] = P[a + 2] + (P[a + 5] - P[a + 2]) * f + oz * r;
+    const z = CELL[tb + (ob.kind === 'a' ? 0 : 1)]; C[h] = z[0]; C[h + 1] = z[1]; C[h + 2] = z[2]; c++;
+  }
+  pm.count = c; pm.visible = c > 0; pm.instanceMatrix.needsUpdate = true; pm.instanceColor.needsUpdate = true;
+}
+const CELL = [[0.95, 0.12, 0.1], [0.42, 0.06, 0.16], [1, 0.15, 0.1], [0.25, 0.4, 1]];
 S.flowMul = 1;
 
 // ---------------- pulse points ----------------

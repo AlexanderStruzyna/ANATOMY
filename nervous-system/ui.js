@@ -2,7 +2,7 @@
 import * as C from './core.js?v=690';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX, RX_ORDER, KEY_MUSCLES, EXTRA_MUSCLES, CRANIAL, motorRoute, sensRoute} from './data.js?v=690';
-import {evaluate, MOD, GRADE, rxText, sensWord, family, SITE_U} from './lesion.js?v=690';
+import {evaluate, MOD, GRADE, rxText, sensWord, family, siteU} from './lesion.js?v=690';
 import {GROUPS, CASES, byId, TX as NTX} from './cases.js?v=693';
 import {TID} from './tidbits.js?v=690';
 import {IMG, imgsFor} from './images.js?v=690';
@@ -267,23 +267,29 @@ function isncsci() {
 // ---------------- 3D lesion display ----------------
 // branches that leave a damaged nerve below the lesion share its fate (branches above it are spared)
 function branchU(pob, p0) { let best = 0, bd = 1e9; for (let i = 0; i <= 40; i++) { const d = pob.curve.getPointAt(i / 40).distanceToSquared(p0); if (d < bd) { bd = d; best = i / 40; } } return best; }
-function distalOf(k, side, u, col) {
+function distalOf(k, side, u, col, spare = []) {
   const pob = S.nerves[k + '_' + side]; if (!pob) return;
   for (const ob of S.nerveList) if (ob.d.par === k && ob.d.side === side && !ob.state && ob.d.k !== pob.d.k) {
-    if (u > 0 && branchU(pob, new THREE.Vector3(...ob.d.pts[0])) < u - 0.06) continue;
-    C.setNerveState(ob.d.k, [{from:0, to:1, col}]); distalOf(ob.d.k.replace(/_[RL]$/, ''), side, 0, col);
+    if (u > 0 && branchU(pob, new THREE.Vector3(...ob.d.pts[0])) < u - 0.06 || spare.some(m => ob.d.n.endsWith(m.replace(/^\w+ head of /, '')))) continue;
+    C.setNerveState(ob.d.k, [{from:0, to:1, col}]); distalOf(ob.d.k.replace(/_[RL]$/, ''), side, 0, col, spare);
   }
+}
+// does nerve f leave the sick nerve below its injured place?
+function belowSite(f, nv) {
+  const u = siteU(nv); let ob = S.nerves[f + '_' + nv.side];
+  for (let i = 0; i < 7 && ob; i++) { const p = ob.d.par && (S.nerves[ob.d.par + '_' + nv.side] || S.nerves[ob.d.par]); if (!p) return true; if (p.d.k === nv.k + '_' + nv.side) return branchU(p, new THREE.Vector3(...ob.d.pts[0])) >= u - 0.06; ob = p; }
+  return true;
 }
 function show3D(c) {
   C.clearNerveStates(); C.clearMarks(); C.paintCord(null); C.highlight([]);
   const st = APP.st, hl = new Set(c?.hl || []); (c?.hlx || []).forEach(k => hl.add(k));
   for (const nv of st.nerveVis) {
-    const k = nv.k + '_' + nv.side, u = SITE_U[nv.k]?.[nv.site] ?? 0.5, ob = S.nerves[k]; if (!ob) continue;
+    const k = nv.k + '_' + nv.side, u = siteU(nv), ob = S.nerves[k]; if (!ob) continue;
     const distal = nv.kind === 'cut' ? C.STATE_COL.dist : nv.kind === 'demy' ? C.STATE_COL.demy : C.STATE_COL.comp;
     C.setNerveState(k, [{from:u - 0.03, to:u + 0.03, col:C.STATE_COL.les}, {from:u + 0.03, to:1, col:distal}]);
-    for (const f of family(nv.k)) if (f !== nv.k) { const kk = f + '_' + nv.side; if (!S.nerves[kk]) continue; if (nv.k === 'n_rad' && f === 'n_pin' && nv.site === 'pin') continue; C.setNerveState(kk, [{from:0, to:1, col:distal}]); }
+    for (const f of family(nv.k)) if (f !== nv.k) { const kk = f + '_' + nv.side; if (!S.nerves[kk] || !belowSite(f, nv)) continue; C.setNerveState(kk, [{from:0, to:1, col:distal}]); }
     C.mark(ob.curve.getPointAt(Math.min(1, Math.max(0, u))), 0xff3b30, 1.0);
-    for (const f of family(nv.k)) if (S.nerves[f + '_' + nv.side] && !(nv.k === 'n_rad' && f === 'n_pin' && nv.site === 'pin')) distalOf(f, nv.side, f === nv.k ? u : 0, distal);
+    for (const f of family(nv.k)) if (S.nerves[f + '_' + nv.side] && (f === nv.k || belowSite(f, nv))) distalOf(f, nv.side, f === nv.k ? u : 0, distal, nv.spare);
   }
   for (const rv of st.rootVis) for (const sd of ['d', 'v']) { const k = `root_${rv.level}_${sd}_${rv.side}`; if (S.nerves[k]) C.setNerveState(k, [{from:0.55, to:1, col:C.STATE_COL.comp}]); const sn = S.nerves[`sn_${rv.level}_${rv.side}`]; if (sn) C.setNerveState(sn.d.k, [{from:0, to:1, col:C.STATE_COL.comp}]); }
   if (c?.disc) { const [lv, side] = c.disc; const f = S.N.foramina[nextRoot(lv) + side]; if (f) C.mark(new THREE.Vector3(f[0] * 0.55, f[1] + (lv[0] === 'C' ? 0 : 0.2), f[2] + 0.4), 0xff7a1a, 0.75); }
@@ -401,7 +407,7 @@ C.on('pick', h => {
   if (fly && !h.noFly && APP.tab !== 'exam') { const b = fly(); if (b) flyToBox(b); }
 });
 function tidFor(b, d) {
-  for (const k of [b, b.replace(/_[A-Z]\d+$/, ''), b.replace(/_\d+$/, ''), b.replace(/\d+$/, ''), b.replace(/_[a-z]+$/, '')]) if (TID[k]) return TID[k];
+  for (const k of [b, b.replace(/_[A-Z]\d+$/, ''), b.replace(/_\d+[a-z]?$/, ''), b.replace(/\d+$/, ''), b.replace(/_[a-z]+$/, '')]) if (TID[k]) return TID[k];
   if (d.mb) return TID._mb; if (d.ganglion) return TID._gang; if (d.cn) return TID['cn' + d.cn];
   return TID['_' + d.g] || null;
 }
@@ -444,7 +450,7 @@ function segVsVert(seg) { const t = {C: 'the same vertebral level (one higher in
 // ---------------- impulses ----------------
 function cordFrac(seg) { const y = S.N.seg[seg]?.y ?? 120, top = S.N.cord[0].p[1], bot = S.N.conusY; return Math.min(1, Math.max(0, (top - y) / (top - bot))); }
 function blockFor(route, side) {   // first lesion along a route
-  for (const nv of APP.st.nerveVis) if (nv.side === side) { const k = nv.k + '_' + side; if (route.some(r => r.k === k)) return {k, u:SITE_U[nv.k]?.[nv.site] ?? 0.5}; for (const f of family(nv.k)) if (f !== nv.k && route.some(r => r.k === f + '_' + side)) return {k:route.find(r => r.k === f + '_' + side).k, u:0.02}; }
+  for (const nv of APP.st.nerveVis) if (nv.side === side) { const k = nv.k + '_' + side; if (route.some(r => r.k === k)) return {k, u:siteU(nv)}; for (const f of family(nv.k)) if (f !== nv.k && belowSite(f, nv) && route.some(r => r.k === f + '_' + side)) return {k:route.find(r => r.k === f + '_' + side).k, u:0.02}; }
   for (const rv of APP.st.rootVis) if (rv.side === side) { const r = route.find(r => r.k.startsWith(`root_${rv.level}_`)); if (r) return {k:r.k, u:0.75}; }
   return null;
 }
@@ -719,7 +725,7 @@ C.onFrame(() => {
   if (APP.labels && !STG.active()) {
     const seen = new Set();
     for (const k of S.hl) { const ob = S.nerves[k]; if (!ob || !ob.mesh.visible || seen.has(ob.d.n)) continue; seen.add(ob.d.n); items.push([ob.curve.getPointAt(0.55), ob.d.n.replace(/ \(.*\)$/, ''), 'k']); }
-    for (const nv of APP.st.nerveVis) { const ob = S.nerves[nv.k + '_' + nv.side]; if (ob) items.push([ob.curve.getPointAt(Math.min(1, SITE_U[nv.k]?.[nv.site] ?? 0.5)), 'Lesion: ' + (NERVES[nv.k]?.sites?.find(s => s[0] === nv.site)?.[1] || NERVES[nv.k]?.n || ''), 'les']); }
+    for (const nv of APP.st.nerveVis) { const ob = S.nerves[nv.k + '_' + nv.side]; if (ob) items.push([ob.curve.getPointAt(Math.min(1, siteU(nv))), 'Lesion: ' + (NERVES[nv.k]?.sites?.find(s => s[0] === nv.site)?.[1] || NERVES[nv.k]?.n || ''), 'les']); }
     if (APP.st.cordVis) { const y = S.N.seg[APP.st.cordVis.level]?.y; if (y) items.push([new THREE.Vector3(0, y, canalZ(y)), `${APP.st.cordVis.level} cord lesion`, 'les']); }
   }
   for (const [p, t, cls] of items.slice(0, 12)) {
