@@ -142,7 +142,7 @@ export const MORE6 = [
   {id:'ilendo', g:'Limb arteries', n:'Leg goes weak when sprinting on the bike: iliac endofibrosis', sum:'Elite cyclist with thigh pain and power loss only at maximal effort.',
     story:'29-year-old competitive cyclist. At full effort his left thigh becomes painful and weak and he loses power; normal within minutes of stopping. Normal pulses at rest; a bruit over the left groin after exercise.',
     v:v({}), g2:{},
-    les:[{t:'sten', v:'eia_L', u:0.35, len:5, sev:0.6}],
+    les:[{t:'sten', v:'eia_L', u:0.399, len:5, sev:0.6}],
     view:'pelvis', hl:['eia_L', 'cia_L', 'cfa_L'],
     find:['Repeated hip flexion in an aerodynamic position plus very high flow thickens the intima of the external iliac artery (fibrous, not atherosclerotic); the artery may also become kinked and too long', 'Symptoms only at maximal effort; resting tests are normal', 'Usually one side, most often the left'],
     dx:['ABI after maximal exercise (fall below about 0.66 is typical), duplex in hip flexion', 'CT or MR angiography to measure length and kinking'],
