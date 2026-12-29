@@ -13,3 +13,8 @@
 # Junctional rhythms
 2|Beats from the AV junction|Recognize early beats and backup rhythms from the junction, and look for digoxin and other drugs behind them.|@ekg-pjc @ekg-junc @ekg-ajr heart:digoxin heart:bbccb
 3|Junctional tachycardia|Know a junctional tachycardia by the way it warms up, and treat it with cooling and less adrenaline.|@ekg-jtach heart:jet
+# AV blocks and bundle branch blocks
+1|Block in the AV node|Measure a long PR interval, recognize the grouped beats of Mobitz I, and know why this block is usually harmless.|@ekg-avb1 @ekg-mob1 heart:arf heart:wenck
+2|The dangerous second-degree block|Tell Mobitz II from Mobitz I, find the hidden P wave when every second beat is missing, and have pacing ready before it is needed.|@ekg-mob2 @ekg-avb21 @ekg-hgavb heart:mob2 heart:lyme heart:tavrchb
+2|Complete heart block|Prove that no wave gets through, say where the backup comes from, and keep the patient alive until the cause is treated or a pacemaker is in.|@ekg-chb @ekg-chbn @ekg-afchb heart:chb heart:icimyo
+2|Bundle branch blocks|Tell right from left with one look at V1, and find a heart attack behind a left bundle branch block.|@ekg-rbbb @ekg-lbbb heart:sgarb heart:asd

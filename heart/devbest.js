@@ -89,7 +89,7 @@ export function hasBest(k) { return !!SPEC[k]; }
 export function devBest(k) {
   const s = SPEC[k]; if (!s) return false;
   if (DVW?.active) DVW.exit(true);   // put the last device's layers back first, or its exit would undo what this one switches on
-  H.show?.(k);
+  H.whole?.(); H.show?.(k);   // a cut left on would slice the leads and tubes away
   if (!saved) saved = {layer:{...S.layer}, see:S.see};
   for (const [l, v] of Object.entries(s.layers || {})) S.layer[l] = !!v;
   if (!['chest', 'pleural', 'pads', 'swires', 'epi', 'lvad', 'cabg'].includes(k)) H.see?.(true);

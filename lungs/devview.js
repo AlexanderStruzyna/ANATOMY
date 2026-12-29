@@ -13,8 +13,8 @@
     if (cssDone) return; cssDone = true;
     const st = document.createElement('style'); st.textContent = `
 .dvLab{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
-.dvLab .dl{position:absolute;transform:translate(-50%,-100%);font:600 12px/1.15 system-ui,sans-serif;color:#eaf6ff;background:rgba(8,18,26,.84);border:1px solid rgba(110,200,240,.55);border-radius:6px;padding:2px 6px;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis}
-.dvLab .dl::after{content:'';position:absolute;left:50%;bottom:-7px;width:1px;height:7px;background:rgba(110,200,240,.75)}
+.dvLab .dl{position:absolute;transform:translate(-50%,-100%);font:600 12px/1.15 system-ui,sans-serif;color:#eaf6ff;background:rgba(8,18,26,.84);border:1px solid rgba(110,200,240,.55);border-radius:6px;padding:2px 6px;text-align:center;width:max-content;max-width:min(46%,220px)}
+.dvLab .dl::after{content:'';position:absolute;left:calc(50% + var(--dx,0px));top:100%;width:1px;height:var(--dy,7px);background:rgba(110,200,240,.75)}
 .dvLab .dd{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#6fd6ff;box-shadow:0 0 6px #6fd6ff}
 .dvCap{position:absolute;left:8px;right:8px;bottom:8px;z-index:7;display:none;gap:6px;align-items:center;flex-wrap:wrap;background:rgba(8,16,22,.88);border:1px solid rgba(110,200,240,.4);border-radius:10px;padding:6px 8px;font:13px/1.3 system-ui,sans-serif;color:#dfeaf2}
 .dvCap.on{display:flex}.dvCap b{color:#9fe6f4}.dvCap .ph{color:#ffd166;font-weight:700}.dvCap .sp{flex:1 1 140px;min-width:0}
@@ -37,16 +37,17 @@
       if (!cur.show) { lab.innerHTML = ''; lab.dataset.k = ''; raf = requestAnimationFrame(draw); return; }
       if (lab.dataset.k !== cur.key || lab.childElementCount !== cur.labels.length * 2) { lab.dataset.k = cur.key; lab.innerHTML = cur.labels.map(([t]) => `<div class="dd"></div><div class="dl">${esc(t)}</div>`).join(''); }
       const kids = lab.children, bot = H - (cap.offsetHeight || 50) - 10;
+      if (cur.mw !== W || cur.mk !== lab.dataset.k) { for (const e of kids) e.style.display = ''; cur.size = cur.labels.map((_, i) => [kids[i * 2 + 1].offsetWidth, kids[i * 2 + 1].offsetHeight]); cur.mw = W; cur.mk = lab.dataset.k; }   // real sizes: long labels can take two lines
       cur.labels.forEach(([t, p], i) => {
         const dd = kids[i * 2], dl = kids[i * 2 + 1]; if (!dd) return;
         const q = p && o.project(typeof p === 'function' ? p() : p);
         if (!q || q[0] < 4 || q[1] < 4 || q[0] > W - 4 || q[1] > H - 4) { dd.style.display = dl.style.display = 'none'; return; }
         const [x, y] = q; dd.style.display = ''; dd.style.left = x + 'px'; dd.style.top = y + 'px';
-        const w = Math.min(W * 0.46, t.length * (phone() ? 6 : 6.6) + 14), h = 19, lx = Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, x));
-        const clash = yy => used.find(r => Math.abs(r[0] - lx) < (r[2] + w) / 2 + 3 && Math.abs(r[1] - yy) < h + 1);
-        let ly = y - 8, n = 0; while (n < 3 && clash(ly)) { const c = clash(ly); ly = n === 1 ? y + 26 : c[1] - h - 3; n++; }
+        const w = cur.size[i][0] || Math.min(W * 0.46, t.length * (phone() ? 6 : 6.6) + 14), h = cur.size[i][1] || 19, lx = Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, x));
+        const clash = yy => used.find(r => Math.abs(r[0] - lx) < (r[2] + w) / 2 + 3 && yy - h < r[1] + 2 && yy > r[1] - r[3] - 2);
+        let ly = y - 8, n = 0; while (n < 4 && clash(ly)) { const c = clash(ly); ly = n === 1 ? y + h + 8 : (n === 2 ? Math.min(y - 8, c[1]) : c[1]) - c[3] - 3; n++; }
         if (clash(ly) || ly - h < (o.top ? o.top() : phone() ? 96 : 40) || ly > bot) { dl.style.display = 'none'; return; }
-        used.push([lx, ly, w]); dl.style.display = ''; dl.style.left = lx + 'px'; dl.style.top = ly + 'px';
+        used.push([lx, ly, w, h]); dl.style.display = ''; dl.style.left = lx + 'px'; dl.style.top = ly + 'px'; dl.style.setProperty('--dx', Math.round(x - lx) + 'px'); dl.style.setProperty('--dy', Math.max(0, Math.round(y - ly - 3)) + 'px');
       });
       if (cur.tick) cur.tick(cap);
       raf = requestAnimationFrame(draw);
