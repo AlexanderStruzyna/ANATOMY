@@ -101,3 +101,33 @@ pfo84 | 965 hearts, Mayo Clin Proc 1984 | https://pubmed.ncbi.nlm.nih.gov/669442
 mening04 | 696 adults, NEJM 2004 | https://pubmed.ncbi.nlm.nih.gov/15509818/
 clus09 | Oxygen trial, JAMA 2009 | https://pubmed.ncbi.nlm.nih.gov/19996400/
 patch16 | PATCH, Lancet 2016 | https://pubmed.ncbi.nlm.nih.gov/27178479/
+
+// the ventilator
+vent26 | Ventilation guideline 2026 (28 medical societies of Germany, Austria and Switzerland) | https://pmc.ncbi.nlm.nih.gov/articles/PMC12885501/
+vent18 | Review of the ventilator, 2018 | https://pmc.ncbi.nlm.nih.gov/articles/PMC6284234/
+sbt24 | US guideline on breathing trials, AARC 2024 | https://pubmed.ncbi.nlm.nih.gov/38443142/
+wean17 | US guideline on coming off the ventilator, ATS and CHEST 2017 | https://pubmed.ncbi.nlm.nih.gov/27762595/
+niv17 | US guideline on coming off the ventilator, CHEST and ATS 2017 | https://pubmed.ncbi.nlm.nih.gov/27818331/
+vap22 | US guideline against pneumonia, SHEA 2022 | https://pmc.ncbi.nlm.nih.gov/articles/PMC10903147/
+padis18 | US guideline on pain, sedation and delirium, 2018 | https://pubmed.ncbi.nlm.nih.gov/30113379/
+wake08 | Awakening and Breathing trial, Lancet 2008 (336 patients) | https://pubmed.ncbi.nlm.nih.gov/18191684/
+rsbi91 | NEJM 1991 | https://pubmed.ncbi.nlm.nih.gov/2023603/
+wean95 | NEJM 1995 (four ways of coming off) | https://pubmed.ncbi.nlm.nih.gov/7823995/
+sbt19 | Breathing trials compared, JAMA 2019 (1,153 patients) | https://pubmed.ncbi.nlm.nih.gov/31184740/
+nivhf19 | JAMA 2019 (641 patients) | https://pubmed.ncbi.nlm.nih.gov/31577036/
+diaph08 | Muscle samples, NEJM 2008 | https://pubmed.ncbi.nlm.nih.gov/18367735/
+ukrox25 | UK-ROX, JAMA 2025 (16,500 patients) | https://pubmed.ncbi.nlm.nih.gov/40501321/
+async06 | Intensive Care Medicine 2006 (62 patients) | https://pubmed.ncbi.nlm.nih.gov/16896854/
+pcvc15 | Cochrane review 2015 | https://pubmed.ncbi.nlm.nih.gov/25586462/
+arma00 | ARDS Network, NEJM 2000 (861 patients) | https://pubmed.ncbi.nlm.nih.gov/10793162/
+improve13 | IMPROVE, NEJM 2013 (400 patients) | https://pubmed.ncbi.nlm.nih.gov/23902482/
+prevent18 | PReVENT, JAMA 2018 (961 patients) | https://pubmed.ncbi.nlm.nih.gov/30357256/
+relax20 | RELAx, JAMA 2020 (980 patients) | https://pubmed.ncbi.nlm.nih.gov/33295981/
+drive15 | Driving pressure, NEJM 2015 (3,562 patients) | https://pubmed.ncbi.nlm.nih.gov/25693014/
+exhale24 | Review of trapped air, 2024 | https://pmc.ncbi.nlm.nih.gov/articles/PMC11141232/
+cuff84 | BMJ 1984, camera pictures of the windpipe | https://pmc.ncbi.nlm.nih.gov/articles/PMC1442489/
+cuff96 | Study of 83 patients, 1996 | https://pubmed.ncbi.nlm.nih.gov/8680665/
+depth10 | BMJ 2010 (160 patients) | https://pmc.ncbi.nlm.nih.gov/articles/PMC2977961/
+revise24 | REVISE, NEJM 2024 (4,821 patients) | https://pubmed.ncbi.nlm.nih.gov/38875111/
+winters67 | Winters formula, Annals of Internal Medicine 1967 | https://pubmed.ncbi.nlm.nih.gov/6016545/
+acid22 | StatPearls, acid and base in the body, 2022 | https://pubmed.ncbi.nlm.nih.gov/29939584/

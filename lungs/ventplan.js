@@ -1,7 +1,7 @@
 // Ventilator planning: the patient's body size (sex, height, weight -> predicted body weight), the reason for intubation
 // (which sets the starting ventilator settings and what to watch), and a live "how to adjust" guide that reads the
 // gas, pressures and monitor and says what to change and why, with one-tap adjustments.
-import {Sx, pbw, KNOBS, onVent, measure, estPplat} from './phys.js?v=742';
+import {Sx, pbw, KNOBS, onVent, measure, estPplat} from './phys.js?v=743';
 
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'}[c]));
@@ -238,7 +238,7 @@ function tablePEEP(fio2, hi) { const T = hi ? PEEP_HI : PEEP_LO, row = T.find(r 
 
 function adj(k, delta, abs) {
   const v = Sx.vent, K = KNOBS[k]; if (!K) return;
-  const nv = clamp(abs !== undefined ? abs : v[k] + delta, K.min, K.max); v[k] = Math.round(nv / K.st) * K.st; v[k] = Math.round(v[k] * 100) / 100;
+  const nv = clamp(abs !== undefined ? abs : v[k] + delta, K.min, K.max); v[k] = clamp(Math.round(nv / K.st) * K.st, K.min, K.max); v[k] = Math.round(v[k] * 100) / 100;
   deps.changed(K.l);
 }
 function qb(label, fn, cls = '') { const b = h('button', {class:'btn sm ' + cls}, esc(label)); b.onclick = () => { fn(); setTimeout(drawGuide, 50); }; return b; }
