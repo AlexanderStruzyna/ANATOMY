@@ -293,7 +293,7 @@
     '  return vec3( 1.0, 0.97, 0.92 ) * ( ( exp( ( a - 1.0 ) * k ) * 16.0 + exp( ( b - 1.0 ) * k * 2.2 ) * 7.0 ) * g ) + vec3( 0.8, 0.88, 1.0 ) * ( 0.03 + 0.09 * smoothstep( -0.3, 0.9, d.y ) );\n' +
     '}\n';
   // color, second color and roughness: placed after the roughness is known and before the lights are worked out
-  var F_COLOR = '\nvec3 r3nx = vec3( 0.5, 0.5, 0.0 ), r3ny = r3nx, r3nz = r3nx; vec3 r3w = vec3( 0.0 );\n' +
+  var F_COLOR = '\nvec3 r3nx = vec3( 0.5, 0.5, 0.0 ), r3ny = r3nx, r3nz = r3nx; vec3 r3w = vec3( 0.0 );\n#ifdef R3D_NOT\nvec3 r3dC0 = diffuseColor.rgb; float r3dR0 = roughnessFactor;\n#endif\n' +      // R3D_NOT: a simulator says where a part is something else than its tissue (shorts painted on the skin)
     'if ( opacity > 0.55 ) {\n' +
     '  r3dOn = 1.0;\n' +
     '  r3w = abs( normalize( vR3dN ) ); r3w *= r3w; r3w *= r3w; r3w.y *= abs( r3dM.w ); r3w /= ( r3w.x + r3w.y + r3w.z + 1e-5 );\n' +
@@ -364,7 +364,7 @@
     '    float a = length( vec3( abs( vR3dP.x ) - 10.72, vR3dP.y - 122.5, ( vR3dP.z - 21.4 ) * 0.8 ) ) + ( r3g - 1.0 ) * 1.5; diffuseColor.rgb *= mix( vec3( 1.0 ), vec3( 0.66, 0.43, 0.41 ), smoothstep( 1.42, 1.12, a ) * ( 0.8 + 0.2 * smoothstep( 0.6, 0.4, a ) ) );\n' +
     '  }\n  #endif\n' +
     '  #endif\n' +
-    '}\n';
+    '}\n#ifdef R3D_NOT\nif ( R3D_NOT ) { diffuseColor.rgb = r3dC0; roughnessFactor = r3dR0; r3dOn = 0.0; r3dHr = 0.0; }\n#endif\n';
   // relief: the three projected slopes are turned into one change of the surface direction, in view space
   var F_NORMAL = '\nr3dNs = normal; r3dNf = normal;\n' +
     'if ( r3dOn > 0.5 ) {\n' +
@@ -788,7 +788,7 @@
     // parts that are fully solid right now are handed over as solid, for this picture only. So is a body that has been cut
     // open: it needs no windows, its organs lie open on the cut
     var open = !!(WIN && r.clippingPlanes && r.clippingPlanes.length);
-    var sk = false; BACK.value = 0; for (var h = 0; h < SKN.length; h++) { var kn = SKN[h].material; if (kn.opacity > 0.05 && shown(SKN[h])) { BACK.value = Math.max(BACK.value, kn.opacity > 0.9 ? 0.6 : 0.2); sk = true; } }
+    var sk = false; BACK.value = 0; for (var h = 0; h < SKN.length; h++) { var kn = SKN[h].material; if (kn.opacity > 0.05 && kn.colorWrite !== false && shown(SKN[h])) { BACK.value = Math.max(BACK.value, kn.opacity > 0.9 ? 0.6 : 0.2); sk = true; } }
     if (sk || HD) headStart(r, cam); if (!sk && STATE.eye) STATE.eye.uU.value[3] = 0;
     for (var i = 0; i < SOL.length; i++) {
       var m = SOL[i], s = m.__r3d;

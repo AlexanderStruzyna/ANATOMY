@@ -8,12 +8,12 @@
 // farther away: a second list of triangles over the same points. Nothing in the simulators has to change: fine/<sim>.json
 // tells which detailed shape belongs to which of the simulator's shapes (number of points and triangles, and where it lies).
 import {MeshoptSimplifier as S, MeshoptEncoder as E} from 'meshoptimizer';
+import {normals, near, soft, readSTL as read, heal} from './original.mjs';
 import fs from 'fs'; import os from 'os'; import path from 'path'; import url from 'url'; import vm from 'vm'; import zlib from 'zlib'; import {spawn} from 'child_process';
 const here = path.dirname(url.fileURLToPath(import.meta.url)), root = path.join(here, '..', '..'), out = path.join(root, 'fine');
 const [src, job] = process.argv.slice(2), STL = path.join(src || '', 'assets/BodyParts3D_data/stl/'), TMP = path.join(os.tmpdir(), 'anatomy-fine'), JOBS = 4;
 if (!src || !fs.existsSync(STL)) { console.log('usage: node fine/build.mjs <BodyParts3D folder>'); process.exit(1); }
 fs.mkdirSync(TMP, {recursive: true}); await S.ready; await E.ready;
-vm.runInThisContext(fs.readFileSync(path.join(here, 'worker-src.js'), 'utf8')); const {normals, near} = globalThis.FineShapes;
 
 // the simulators, their shape file, and where their body stands (cm) against the original: x = X / 10, y = Z / 10, z = -Y / 10
 const SIMS = {digestive: ['gi.bin'], renal: ['renal.bin'], vascular: ['vasc.bin'], endocrine: ['endo.bin'], musculoskeletal: ['body.bin'], 'nervous-system': ['ns.bin'], reproductive: ['repro.bin'], lungs: ['lungs.bin', [0, -124, -10.6]], heart: ['heart.bin', [-2, -123.7, -12.2]]};
@@ -40,14 +40,7 @@ function readSim(sim) {                                  // the light shapes of 
   });
 }
 function box(p) { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let k = 0; k < p.length; k += 3) for (let j = 0; j < 3; j++) { lo[j] = Math.min(lo[j], p[k + j]); hi[j] = Math.max(hi[j], p[k + j]); } return [lo, hi]; }
-function readSTL(id) {                                   // the original, with its corners joined, in the simulators' space
-  const b = fs.readFileSync(STL + id + '.stl'), n = b.readUInt32LE(80), dv = new DataView(b.buffer, b.byteOffset), M = new Map(), P = [], I = new Uint32Array(n * 3), T = new Uint32Array(n); let w = 0;
-  for (let t = 0; t < n; t++) {
-    const q = []; for (let k = 0; k < 3; k++) { const o = 96 + t * 50 + k * 12, x = dv.getFloat32(o, true), y = dv.getFloat32(o + 4, true), z = dv.getFloat32(o + 8, true), s = x + ',' + y + ',' + z; let i = M.get(s); if (i === undefined) { i = P.length / 3; M.set(s, i); P.push(x * 0.1, z * 0.1, -y * 0.1); } q.push(i); }
-    if (q[0] !== q[1] && q[1] !== q[2] && q[0] !== q[2]) { I.set(q, w * 3); T[w++] = t; }
-  }
-  return {p: new Float32Array(P), i: I.slice(0, w * 3), t: T.slice(0, w)};
-}
+const readSTL = id => read(STL + id + '.stl');
 // The linea alba of the scans lies in a trench, and the cut edges of the two belly sheaths stand up on both sides of it. In a body
 // the sheaths are woven into it without a step: its front is brought forward to them (seen from the front that closes a ragged gap).
 function flush(m) {
@@ -58,27 +51,6 @@ function flush(m) {
   D = D.map((d, i) => { for (let n = 0; isNaN(d) && n < Y.length; n++) d = D[i + n] >= 0 ? D[i + n] : D[i - n]; return d; }); D = D.map((d, i) => (D[Math.max(0, i - 1)] + 2 * d + D[Math.min(D.length - 1, i + 1)]) / 4); console.log('linea alba brought forward by', D.map(d => d.toFixed(2)).join(' '));
   for (let k = 0; k < m.p.length; k += 3) { const y = m.p[k + 1] - Y[0], i = Math.max(0, Math.min(Y.length - 2, Math.floor(y))), t = Math.max(0, Math.min(1, y - i)), mix = T => T[i] * (1 - t) + T[i + 1] * t; m.p[k + 2] += mix(D) * Math.max(0, Math.min(1, 1 - (mix(F) - m.p[k + 2] - 0.35) / 0.4)); }
 }
-// Small faults of the scanned skin where skin is smooth: two dents on the forehead, pits beside the nose, at the brows, under the jaw
-// and on the neck, a small fold on the thumb. [x, y, z, radius in cm]. What lies there is laid onto the curved surface that its
-// surroundings make (a cubic through the ring around it).
-const HEAL = [[2.6, 159.45, 17.5, 0.85], [-3.28, 158.96, 17.54, 0.8], [1.71, 163.75, 11.08, 0.7], [2.39, 155.27, 18.82, 0.7], [-2.21, 155.34, 18.88, 0.7], [1.5, 151.16, 18.02, 0.55], [-1.54, 151.27, 18.03, 0.55], [0.42, 153.56, 18.31, 0.4],
-  [4.65, 145.22, 11.23, 0.6], [-4.75, 145.08, 11.23, 0.6], [-2.87, 143.32, 13.07, 0.6], [3.32, 143.74, 12.7, 0.6], [0.35, 142.33, 14.74, 0.7], [-1.81, 142.65, 14.24, 0.7], [-3.25, 139.84, 13.31, 0.6], [-0.2, 136.72, 13.96, 0.7], [6.76, 136.87, 13.02, 0.7], [-7.94, 138.01, 9.67, 0.6],
-  [0.13, 129.87, -1.32, 0.6], [-0.2, 139.21, 0.83, 0.5], [-7.04, 134.87, -1.89, 0.6], [6.69, 130.56, -3.11, 0.6], [8.15, 134.95, -1.71, 0.6], [7.03, 134.97, -1.85, 0.6], [2.02, 46.22, 5.42, 0.5], [-32.5, 74.65, 15.12, 0.45]];
-function heal(m, seen) {
-  const N = normals(m.p, m.i), on = new Uint8Array(m.p.length / 3); for (let t = 0; t < m.t.length; t++) if (seen[m.t[t]]) for (let j = 0; j < 3; j++) on[m.i[t * 3 + j]] = 1;
-  for (const [x, y, z, r] of HEAL) {
-    const L = [], a = [0, 0, 0]; for (let i = 0; i < on.length; i++) if (on[i]) { const d = Math.hypot(m.p[i * 3] - x, m.p[i * 3 + 1] - y, m.p[i * 3 + 2] - z); if (d < r * 2.4) { L.push([i, d]); if (d > r) for (let j = 0; j < 3; j++) a[j] += N[i * 3 + j]; } }
-    const l = Math.hypot(...a), n = a.map(q => q / l), s = Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0], cr = (p, q) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]; let u = cr(s, n); const ul = Math.hypot(...u); u = u.map(q => q / ul); const v = cr(n, u);
-    const at = i => { const d = [m.p[i * 3] - x, m.p[i * 3 + 1] - y, m.p[i * 3 + 2] - z], dot = q => (d[0] * q[0] + d[1] * q[1] + d[2] * q[2]) / r; return [dot(u), dot(v), dot(n)]; }, row = (p, q) => [1, p, q, p * p, p * q, q * q, p * p * p, p * p * q, p * q * q, q * q * q];
-    const M = Array.from({length: 10}, () => new Float64Array(11)); let rms = 0, k = 0, most = 0, moved = 0;
-    for (const [i, d] of L) { if (N[i * 3] * n[0] + N[i * 3 + 1] * n[1] + N[i * 3 + 2] * n[2] < 0.5) continue; const [p, q, h] = at(i), R = row(p, q), w = d < r ? 0.01 : 1; for (let g = 0; g < 10; g++) { for (let c = 0; c < 10; c++) M[g][c] += w * R[g] * R[c]; M[g][10] += w * R[g] * h; } }
-    for (let g = 0; g < 10; g++) M[g][g] += 1e-6;
-    for (let g = 0; g < 10; g++) { let b = g; for (let c = g + 1; c < 10; c++) if (Math.abs(M[c][g]) > Math.abs(M[b][g])) b = c; [M[g], M[b]] = [M[b], M[g]]; for (let c = 0; c < 10; c++) if (c !== g) { const f = M[c][g] / M[g][g]; for (let e = g; e < 11; e++) M[c][e] -= f * M[g][e]; } }
-    const fit = M.map((R, g) => R[10] / R[g]);
-    for (const [i, d] of L) { const [p, q, h] = at(i), e = row(p, q).reduce((b, c, g) => b + c * fit[g], 0) - h; if (d > r) { rms += e * e; k++; continue; } const w = 1 - soft(0.55, 1, d / r); most = Math.max(most, Math.abs(e) * w * r); moved++; for (let j = 0; j < 3; j++) m.p[i * 3 + j] += n[j] * e * r * w; }
-    console.log('healed at', x, y, z, ':', moved, 'points by up to', most.toFixed(3), 'cm; the ring lies on the curve within', (Math.sqrt(rms / k) * r).toFixed(3));
-  }
-}
 // the share of tendon of every point of the muscles in the bones simulator (musculoskeletal/tendon.js), for those that have any
 const HAS = (() => {
   const T = zlib.gunzipSync(Buffer.from(fs.readFileSync(path.join(root, 'musculoskeletal/tendon.js'), 'utf8').match(/export default "([^"]+)"/)[1], 'base64')), R = {}; let at = 0;
@@ -87,7 +59,7 @@ const HAS = (() => {
 // A white tendon sheet is smooth and shiny. The originals carry the relief of the muscle bundles on into it, which looks like fur in
 // white. There the relief is taken off: what is finer than CALM (cm), pits and tiny tunnels with it. Only on sheets: where ironing the
 // ironed surface once more would still move it (by more than FLAT cm), it is a round tendon or an edge, and that keeps its shape.
-const CALM = 0.3, FLAT = 0.012, soft = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+const CALM = 0.3, FLAT = 0.012;
 function calm(m, b) {
   const n = m.p.length / 3, q = near(b.p, b.i), I = m.i, c = new Uint32Array(n + 1), J = new Uint32Array(I.length * 2); let e = 0, k;
   for (k = 0; k < I.length; k++) c[I[k] + 1] += 2; for (let i = 0; i < n; i++) c[i + 1] += c[i]; const at = c.slice();

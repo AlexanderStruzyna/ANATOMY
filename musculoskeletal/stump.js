@@ -1,5 +1,5 @@
 // A healed residual limb: skin, muscles and bones of the lower leg are laid over rounded ends, one inside the other; what lies wholly below them is left out.
-import {THREE, S, find1} from './core.js?v=671';
+import {THREE, S, find1} from './core.js?v=674';
 
 const N = 48, H2 = Math.PI / 2, sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** The outline of a part at height y: its middle and the distance to its edge in each direction (0 = front). */

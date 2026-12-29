@@ -6,8 +6,8 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE, {kick: () => { S.dirty = true; }}); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=671';
-import {WIN, setWindow as winSet, openWindow, inWindow} from './opening.js?v=671';
+import {OrbitControls} from './OrbitControls.js?v=674';
+import {WIN, setWindow as winSet, openWindow, inWindow} from './opening.js?v=674';
 export {THREE};
 
 export const LAYERS = [
@@ -135,21 +135,25 @@ function skinMat() {
       if (uWinS.w > 0.5) { float D = length(mvPosition.xyz); vec4 q = projectionMatrix * vec4(mvPosition.xyz * (1.0 - 1.4 * smoothstep(0.0, 0.35, dot(normalize(normalMatrix * normal), -mvPosition.xyz / D)) / max(D, 4.0)), 1.0); gl_Position.z = q.z / q.w * gl_Position.w; }`);
     sh.vertexShader = 'attribute float aCloth; attribute float ao; attribute vec3 aAt; varying float vCl; varying float vAo; varying vec3 vSP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vCl = aCloth; vSP = aAt; vAo = ao; transformed += normal * 0.32 * aCloth * smoothstep(61.0, 62.5, aAt.y) * (1.0 - smoothstep(uWaist - 1.1, uWaist + 0.4, aAt.y));'); sh.uniforms.uWaist = WAIST; sh.vertexShader = 'uniform float uWaist;\n' + sh.vertexShader;
     sh.fragmentShader = 'uniform float uWaist; uniform float uWinArm; varying float vCl; varying float vAo; varying vec3 vSP;\n' + NOISE + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      #define R3D_NOT shorts > 0.5
       float shorts = step(0.5, vCl) * step(61.6, vSP.y) * step(vSP.y, uWaist), hair = 0.0, rgh = 0.0;
       if (shorts > 0.5) { float th = 0.9 + 0.1 * sin(vSP.y * 41.0) * sin((vSP.x + vSP.z) * 41.0), fold = 0.9 + 0.1 * sin(vSP.x * 1.3 + 2.0 * sin(vSP.y * 0.35) + vSP.z * 0.8) * sin(vSP.y * 0.9 + vSP.x * 0.3), hem = max(step(uWaist - 2.6, vSP.y), step(vSP.y, 62.9)); diffuseColor.rgb = mix(vec3(0.030, 0.038, 0.054), vec3(0.055, 0.064, 0.082), hem) * th * fold; }
       else {
         float pxs = length(fwidth(vSP)), fine = 1.0 - smoothstep(0.06, 0.2, pxs), n1 = nS(vSP * 0.35), n2 = nS(vSP * 1.7 + 9.0), n3 = nS(vSP * 11.0);
         diffuseColor.rgb *= mix(vec3(1.03, 0.97, 0.95), vec3(0.98, 1.02, 1.03), n1) * (0.965 + 0.07 * n2) * (1.0 + fine * (n3 - 0.5) * 0.10); rgh = 0.12 * (n2 - 0.5);
         float ax = abs(vSP.x);
+        #ifndef R3D_MAP   // real3d.js and head3d.js have real lips, brows and hair
         if (vSP.y > 143.0) {
           float up = step(147.24, vSP.y), dl = vSP.y - 147.24, lip = (1.0 - smoothstep(0.82, 1.0, length(vec2(ax / 2.45, dl / mix(0.98, 0.62 - 0.12 * exp(-ax * ax * 9.0), up))))) * step(15.5, vSP.z); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.52, 0.20, 0.17), vec3(0.42, 0.15, 0.13), up), 0.5 * lip);
           float br = (1.0 - smoothstep(0.55, 1.0, abs(vSP.y - 154.55 - 0.28 * sin((ax - 1.2) * 0.85)) / 0.42)) * smoothstep(1.1, 1.7, ax) * (1.0 - smoothstep(4.0, 5.0, ax)) * step(13.0, vSP.z);
           float ph = atan(ax, vSP.z - 8.0), line = mix(159.3, 149.6, smoothstep(0.55, 1.35, ph)); line = mix(line, 151.4, smoothstep(1.35, 1.75, ph)); line = mix(line, 145.6, smoothstep(1.85, 2.45, ph)) + 0.5 * (n2 - 0.5); hair = smoothstep(line - 0.5, line + 0.6, vSP.y) * (1.0 - max(smoothstep(0.0, 0.25, ax - 5.9 - (vSP.y - 148.5) * 0.28) * smoothstep(7.2, 7.7, vSP.z) * (1.0 - smoothstep(11.0, 11.5, vSP.z)), 1.0 - smoothstep(0.85, 1.1, length(vec2((vSP.z - 9.4) / 1.6, (vSP.y - 150.9) / 2.7)))));   // the hairline: forehead, temple, above the ear, nape; the ear itself is bare
           float st = 0.55 + 0.45 * nS(vec3(vSP.x * 9.0, vSP.y * 2.2, vSP.z * 5.0)), cover = max(hair * 0.93, br * 0.75 * st); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.036, 0.022, 0.015) * (0.6 + 0.8 * st), cover); }
+        #endif
       }
       diffuseColor.rgb *= mix(vec3(0.42, 0.24, 0.20), vec3(1.0), smoothstep(0.0, 0.9, vAo));`)   // ao: creases are darker and warmer
       .replace('#include <roughnessmap_fragment>', 'if (uWinS.w > 0.5) diffuseColor.rgb = winSkin(diffuseColor.rgb, winW);\n#include <roughnessmap_fragment>\n roughnessFactor = shorts > 0.5 ? 0.95 : mix(clamp(roughnessFactor + rgh, 0.0, 1.0), 0.85, hair);');
   };
+  m.userData.open = sh => openWindow(sh, false);   // for the hair of ../head3d.js
   m.customProgramCacheKey = () => 'skin'; return m;
 }
 /** Wet eyes with an iris and a pupil. The direction from the middle of each eye is kept per point. */
@@ -193,19 +197,20 @@ export function principal(pos) {
   return {c, axis:v, lo, hi, len:hi - lo};
 }
 
-/** The skin as a finer surface of the same body (made from senses/m/fig.mpk: hands and feet closed, laid on this body; tools/README.md). One part, laid out as in the other packs, with the baked shade of the creases (ao). */
-const SKIN = {v:63302, t:126480, lo:[-32.7352, -1.3101, -4.4842], hi:[32.6352, 164.4256, 23.8015]};
+/** The skin at the full detail of the original scan, as one closed surface with smooth hips under the shorts (tools/skin/bones.mjs). One part, laid out as in the other packs, with the baked shade of the creases (ao).
+    Ears, hair, brows, lashes and nails come from ../head3d.js. */
+const SKIN = {v:65000, t:129990, lo:[-32.9912, -1.3518, -4.4984], hi:[32.8657, 164.168, 23.9327]};
 async function fineSkin() {
-  const m = SKIN, buf = await (await import('./meshpack.js?v=671')).unpackMesh('skin.mpk?v=1'), q = new Uint16Array(buf, 0, m.v * 3), pos = new Float32Array(m.v * 3), ao = Float32Array.from(new Uint8Array(buf, m.v * 6 + m.t * 6, m.v), v => v / 255);
+  const m = SKIN, buf = await (await import('./meshpack.js?v=674')).unpackMesh('skin.mpk?v=2'), q = new Uint16Array(buf, 0, m.v * 3), pos = new Float32Array(m.v * 3), ao = Float32Array.from(new Uint8Array(buf, m.v * 6 + m.t * 6, m.v), v => v / 255);
   for (let i = 0; i < pos.length; i++) { const h = i % 3; pos[i] = m.lo[h] + q[i] * (m.hi[h] - m.lo[h]) / 65535; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('ao', new THREE.BufferAttribute(ao, 1)); g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf.slice(m.v * 6, m.v * 6 + m.t * 6)), 1)); g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere(); return g;
 }
 export async function load(onProgress) {
   const fine = fineSkin().catch(e => { console.warn('fine skin', e); return null; });
-  const meta = await (await fetch('meta.json?v=671')).json();
+  const meta = await (await fetch('meta.json?v=674')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=671')).unpackMesh('body.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=674')).unpackMesh('body.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('body.bin?v=24'); if (!res.ok) res = null; } catch (e) { res = null; }
@@ -246,7 +251,7 @@ export async function load(onProgress) {
   const sk = S.parts.find(p => p.c === 'skin'), fg = sk && await fine; if (fg) { sk.geo.dispose(); sk.geo = fg; sk.box = fg.boundingBox.clone(); sk.center = sk.box.getCenter(new THREE.Vector3()); S.fine = true; }   // the coarse skin of the pack stays when the fine one does not load
   // tendon portions of each muscle (precomputed per vertex: thin parts near the muscle ends)
   try {
-    const {default:b64, FLAT} = await import('./tendon.js?v=671');
+    const {default:b64, FLAT} = await import('./tendon.js?v=674');
     const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
     const w = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
     let o = 0;
@@ -259,7 +264,7 @@ export async function load(onProgress) {
 
 export function build(canvas) {
   renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); import('./perf.js?v=671').then(m => m.tune(renderer, () => { S.dirty = true; })).catch(() => {});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); import('./perf.js?v=674').then(m => m.tune(renderer, () => { S.dirty = true; })).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.localClippingEnabled = true;
@@ -648,7 +653,7 @@ export function zoneLabel(key) {
   const s = sk && z.subs.find(x => x[0] === sk); return s ? `${s[1]} (${z.n.toLowerCase()})` : z.n;
 }
 S.zoneMap = null; S.zone = null;
-export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=671')).json(); } catch (e) { S.zoneMap = {}; } }
+export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=674')).json(); } catch (e) { S.zoneMap = {}; } }
 export function showZone(key, dir) {
   S.zone = key || null;
   if (!key) { S.iso = null; applyLayers(); reExplode(); curRegion = null; view(dir || 'front'); emit('zone', null); return; }
