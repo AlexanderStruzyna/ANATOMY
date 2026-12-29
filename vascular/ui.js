@@ -239,9 +239,9 @@ function caseFocus(c) {
     [...ob.children].sort((x, y) => y.R[0] - x.R[0]).slice(0, ob.children.length > 8 ? 6 : 8).forEach(ch => set.add(ch.k));
     if (ob.p && ob.p.children.length <= 6) for (const sib of ob.p.children) if (sib.len < 25 && sib.kind === ob.kind) set.add(sib.k);   // neighbours at the same branch point
   }
-  const keep = ['bone']; if (c.cor || ['cardio', 'tamp'].includes(c.id) || c.focusHeart) keep.push('heart'); if (c.emb) keep.push('pulm'); else if (c.lobe || /pe$|^pe|pulm/.test(c.id)) keep.push('pulm', 'heart'); if (c.focusOrg) keep.push('organ'); if ((c.les || []).some(l => /lens|crescent/.test(l.as))) keep.push('brain');
+  const keep = ['bone']; if (c.cor || ['cardio', 'tamp', 'tension'].includes(c.id) || c.focusHeart || c.air) keep.push('heart'); if (c.emb) keep.push('pulm'); else if (c.lobe || /pe$|^pe|pulm/.test(c.id)) keep.push('pulm', 'heart'); if (c.focusOrg) keep.push('organ'); if ((c.les || []).some(l => /lens|crescent/.test(l.as))) keep.push('brain');
   // the picture shows the first lesion from near and takes in the others as long as they lie close by; a lesion marked "far" never moves the camera
-  const side = b => Math.max(...[0, 1, 2].map(j => b[1][j] - b[0][j])), join = (a, b) => [a[0].map((v, j) => Math.min(v, b[0][j])), a[1].map((v, j) => Math.max(v, b[1][j]))]; let box = c.emb ? [0, 1].map(s => [0, 1, 2].map(j => Math[s ? 'max' : 'min'](...c.emb.flatMap(e => e.p.map(p => p[j]))) + (s ? 1 : -1))) : null;
+  const side = b => Math.max(...[0, 1, 2].map(j => b[1][j] - b[0][j])), join = (a, b) => [a[0].map((v, j) => Math.min(v, b[0][j])), a[1].map((v, j) => Math.max(v, b[1][j]))]; let box = c.emb ? [0, 1].map(s => [0, 1, 2].map(j => Math[s ? 'max' : 'min'](...c.emb.flatMap(e => e.p.map(p => p[j]))) + (s ? 1 : -1))) : c.air ? [[-4.6, 118.6, 9], [5.4, 131.5, 17]] : keep.includes('heart') ? [[-5.5, 117.5, 8], [7.5, 133, 17]] : null;
   for (const l of c.les || []) { const ob = S.vk[l.v]; if (!ob || l.far || l.t === 'rev') continue; const R = ob.R[Math.round(l.u * (ob.n - 1))], hw = Math.min(11, Math.max(1.8 + 6 * R, (l.len || 3) * 0.9)) / Math.max(1, ob.len); let bb = boxOf([], [{v:l.v, u0:Math.max(0, l.u - hw), u1:Math.min(1, l.u + hw)}], 0);
     const add = (m, r) => { bb = join(bb, [m.map((v, j) => v - r[j]), m.map((v, j) => v + r[j])]); }, P = C.vPoint(l.v, l.u).toArray(); if (l.as === 'cast') add(P, [3.4, 2.6, 2.6]); else if (/lens|crescent/.test(l.as)) add([0, 154, 1.5], [4.6, 5, 5]); else if (l.as === 'level') add(l.of ? P : [4, 110, 7], l.of ? [6, 6, 3] : [8, 8, 4]); else if (l.t === 'bleed') add(P.map((v, j) => v + (l.off || [0, 0, 0])[j]), (l.size || [2, 2, 2]).map(v => v * 0.95)); if (l.at && !l.as) add(l.at, l.size || [1, 1, 1]); if (l.dome) add(P, [1.7 * l.dome, 1.7 * l.dome, 1.7 * l.dome]);
     const u = box ? join(box, bb) : bb; if (!box || side(u) <= Math.max(24, 1.4 * side(box))) box = u; }
@@ -582,7 +582,7 @@ export function loadCase(id, opts = {}) {
   for (const d of c?.dev || []) C.addDevice(d, DEV[d]);
   for (const [k, sp] of Object.entries(c?.devx || {})) C.addDevice(k, sp);   // a built case's own repair (patch, bypass, graft)
   if (c?.emb) C.addEmboli(c.emb);
-  if (c?.air) C.addDevice('air', {items:[[-1.6, 123.6, 12.4, 0.55], [-1.2, 123.0, 13.0, 0.4], [0.8, 122.0, 15.0, 0.45], [1.4, 126.8, 14.0, 0.35]].map(s => ({sphere:s, mat:'balloon'}))});
+  if (c?.air) C.addDevice('air', {items:[{bubbles:airBubbles()}]});
   if (c?.varices) addVarices();
   if (wi.length) C.applyLayers();
   S.arrest = false;
@@ -618,6 +618,12 @@ function buildSkinFx(sk) {
   const lump = L ? i => { const d = Math.hypot(pos2[i * 3] - L[0], pos2[i * 3 + 1] - L[1], pos2[i * 3 + 2] - L[2]); return d < L[3] ? L[4] * (0.5 + 0.5 * Math.cos(Math.PI * d / L[3])) : 0; } : null;
   if (reg || lump) fx.swell = i => (reg ? reg(i) : 0) + (lump ? lump(i) : 0); else delete fx.swell;
   return fx;
+}
+// air that was sucked in through the line: single bubbles in the big vein, more and more of them in the right atrium, froth in the outflow tract of the right ventricle
+function airBubbles() {
+  const way = [[...C.vPoint('ij_R', 0.7).toArray(), 0.25, 5], [...C.vPoint('svc', 0.3).toArray(), 0.5, 9], [-1.7, 124.2, 12.0, 0.9, 26], [-0.4, 122.6, 14.2, 0.9, 26], [1.2, 122.4, 15.6, 0.9, 40], [1.7, 125.0, 15.2, 0.8, 70], [1.9, 127.6, 13.8, 0.6, 34]], o = []; let q = 71; const rnd = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+  way.forEach((w, i) => { const nx = way[Math.min(way.length - 1, i + 1)]; for (let k = 0; k < w[4]; k++) { const t = rnd(), a = rnd() * 6.2832, y = rnd() * 2 - 1, z = Math.sqrt(1 - y * y), d = w[3] * Math.cbrt(rnd()), r = (0.05 + 0.24 * rnd() ** 2.6) * (w[3] > 0.55 ? 1 : 0.8); o.push([w[0] + (nx[0] - w[0]) * t * 0.7 + Math.cos(a) * z * d, w[1] + (nx[1] - w[1]) * t * 0.7 + y * d, w[2] + (nx[2] - w[2]) * t * 0.7 + Math.sin(a) * z * d, r]); } });
+  return o;
 }
 function addVarices() {
   // tortuous dilated veins around the lower oesophagus fed by the left gastric (coronary) vein

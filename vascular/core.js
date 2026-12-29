@@ -148,6 +148,7 @@ function mats() {
   MAT.metal = new THREE.MeshStandardMaterial({color:0xc9d1d8, metalness:0.9, roughness:0.25, wireframe:true});
   MAT.graft = new THREE.MeshStandardMaterial({color:0xf0f0ea, roughness:0.8, transparent:true, opacity:0.85});
   MAT.ring = new THREE.MeshBasicMaterial({color:0x2bc4e0, transparent:true, opacity:0.95, depthTest:false});
+  MAT.sewn = new THREE.MeshPhysicalMaterial({color:0x8e3a34, roughness:0.4, clearcoat:0.5, clearcoatRoughness:0.3});
   MAT.cuff = new THREE.MeshStandardMaterial({color:0x2e5a88, roughness:0.7});
 }
 export const COL = {art:[0.62, 0.035, 0.03], artTB:[0.92, 0.1, 0.08], vein:[0.17, 0.07, 0.22], veinTB:[0.15, 0.32, 0.85], portal:[0.38, 0.16, 0.28], portalTB:[0.62, 0.3, 0.75],
@@ -537,14 +538,13 @@ export function addDevice(id, spec) {
       if (it.link) { const a = pts[0], b = pts[1]; pts.splice(1, 0, a.clone().lerp(b, 0.5).add(new THREE.Vector3(0, 0, 0.5))); }
       if (it.extra) pts.push(...it.extra.map(V3));
       if (pts.length < 2) continue;
-      const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.3);
-      m = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(16, pts.length * 3), it.r || 0.07, 8, false), MAT[it.mat || 'dev']);
-      if (it.tip) { const tp = new THREE.Mesh(new THREE.SphereGeometry((it.r || 0.07) * 1.6, 10, 8), MAT[it.tipMat || 'devY']); tp.position.copy(pts.at(-1)); g.add(tp); }
+      const r = it.r || 0.07, mt = it.mat || 'dev', wide = r > 0.17 && /^dev[BR]$/.test(mt);
+      if (it.link || !/^dev/.test(mt)) { m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), Math.max(40, pts.length * 8), r, 16, false), it.link ? MAT.sewn : MAT[mt]); }      // a vein, or a vessel joined by the surgeon
+      else m = STENT.line(pts, r, {color:{dev:0xdfe8ec, devB:0x6ea6d4, devR:0xd66a58, devY:0xe0b45a}[mt], wire:wide ? (mt === 'devB' ? 0x4a0710 : 0x9c0e0c) : 0, drain:mt === 'devB', tip:!!it.tip && !wide});
+      if (it.tipMat) { const tp = new THREE.Mesh(new THREE.SphereGeometry(r * 4.2, 24, 18), STENT.film(0xe8d9b8, {lo:0.34})); tp.position.copy(pts.at(-1)); tp.renderOrder = 5; g.add(tp); }      // the little balloon of a lung artery catheter
     } else if (it.balloon) {
-      const [k, u0, u1] = it.balloon; const a = vPoint(k, u0), b = vPoint(k, u1), r = vRadius(k, (u0 + u1) / 2) * (it.fill || 0.85);
-      const len = a.distanceTo(b); const geo = new THREE.CapsuleGeometry(r, Math.max(0.1, len - 2 * r), 6, 14);
-      m = new THREE.Mesh(geo, MAT[it.mat || 'balloon']); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
-      if (it.pulse) m.userData.iabp = 1;
+      const [k, u0, u1] = it.balloon, pts = []; for (let i = 0; i <= 16; i++) pts.push(vPoint(k, mix(u0, u1, i / 16)));      // it lies along the vessel
+      m = STENT.balloon(pts, vRadius(k, (u0 + u1) / 2) * (it.fill || 0.85), it.pulse); if (it.pulse) m.userData.beat = m.userData.k; g.add(STENT.line(pts, 0.07, {color:0xcfd8dc, blunt:1}));
     } else if (it.stent || it.graft) {
       const [k, u0, u1] = it.stent || it.graft; const ob = S.vk[k]; const pts = []; for (let i = Math.round(u0 * (ob.n - 1)); i <= Math.round(u1 * (ob.n - 1)); i++) pts.push(new THREE.Vector3(ob.P[i * 3], ob.P[i * 3 + 1], ob.P[i * 3 + 2]));
       if (pts.length < 2) continue;
@@ -559,8 +559,11 @@ export function addDevice(id, spec) {
       m = gg;
     } else if (it.cuff) {   // tourniquet or BP cuff around a limb point
       m = new THREE.Mesh(new THREE.TorusGeometry(it.cuff[3], it.w || 0.9, 10, 32), MAT.cuff); m.position.set(it.cuff[0], it.cuff[1], it.cuff[2]); m.rotation.x = Math.PI / 2;
+    } else if (it.bubbles) { m = STENT.bubbles(it.bubbles.map(b => b.v ? [...vPoint(b.v, b.u).toArray(), b.r] : b));
+    } else if (it.bypass) {   // a ringed graft sewn past a closed artery, cut open to show the clot in it
+      const pts = it.bypass.map(V3); m = new THREE.Group(); m.add(STENT.ringed(pts, it.r || 0.3, it.open || [2, 14])); if (it.clot) m.add(LES.emboli([{p:it.bypass, r:(it.r || 0.3) * 0.9, thin:0.02}], U));
     } else if (it.sphere) { m = new THREE.Mesh(new THREE.SphereGeometry(it.sphere[3], 14, 10), MAT[it.mat || 'devY']); m.position.set(it.sphere[0], it.sphere[1], it.sphere[2]); }
-    if (m) { m.renderOrder = 3; g.add(m); parts.push(m); }
+    if (m) { if (!m.renderOrder) m.renderOrder = 3; g.add(m); parts.push(m); }
   }
   root.add(g); S.dev[id] = g; return g;
 }
@@ -731,6 +734,7 @@ export function applyLayers() {
   if (lesGroup) { lesGroup.visible = !cover; for (const h of lesGroup.children) if (h.userData.ves) h.visible = h.userData.ves.mesh.visible; } for (const g of Object.values(S.dev || {})) if (g) g.visible = !cover;
   window.__anat3dCover = cover;   // read by anat3d.js: the extra 3D parts are hidden too
   MAT.bone.opacity = iso ? 0.13 : 0.32; if (MAT.tooth) MAT.tooth.opacity = MAT.bone.opacity; MAT.cart.opacity = iso ? 0.14 : 0.4;
+  { const g = !!(iso && S.dev?.air); MAT.heart.opacity = g ? 0.2 : 1; MAT.heart.depthWrite = !g; if (S.heart?.mesh) S.heart.mesh.renderOrder = g ? 4 : 0; }      // air inside the heart: its wall turns to glass
   // skin: 0 solid, 1 see-through, 2 hidden
   MAT.skin.opacity = S.see === 1 ? 0.13 : 1; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true;
 }
@@ -806,8 +810,8 @@ function frame() {
   if (fly) { const k = clamp((performance.now() - fly.t0) / fly.ms, 0, 1), e = k * k * (3 - 2 * k); controls.target.lerpVectors(fly.a, fly.ta, e); camera.position.lerpVectors(fly.b, fly.pb, e); if (k >= 1) fly = null; }
   if (pm && !S.paused) stepParticles(dt); if (lesS) { if (!S.flowOn) lesS.m.visible = false; else if (!S.paused) LES.flow(lesS, dt * (S.arrest ? 0 : 1), S.t, S, i => CELL[(S.colours === 'text' ? 2 : 0) + i]); }
   // IABP balloons inflate in diastole; bleeding grows to full size
-  for (const g of Object.values(S.dev)) g.traverse(o => { if (o.userData.iabp) { const d = ph > 0.42 && ph < 0.95 ? 1 : 0.35; o.scale.setScalar(mix(o.scale.x, d, 0.3)); } });
-  for (const l of S.les) if (l._mesh) { const k = 1 + 0.012 * U.uBeat.value; l._mesh.scale.set(l._full[0] * k, l._full[1] * k, l._full[2] * k); }
+  for (const g of Object.values(S.dev)) g.traverse(o => { if (o.userData.beat) { const u = o.userData.beat; u.value = mix(u.value, ph > 0.42 && ph < 0.95 ? 1 : 0.24, 0.3); } });
+  for (const l of S.les) if (l._mesh) { const k = l.as ? 1 : 1 + 0.012 * U.uBeat.value; l._mesh.scale.set(l._full[0] * k, l._full[1] * k, l._full[2] * k); }
   for (const r of S.pulseMarks) if (r.visible) { const g = r.userData.grade ?? 2; const s = 1 + (g ? 0.12 * g * Math.exp(-(((ph - 0.12) / 0.08) ** 2)) : 0); r.scale.setScalar(s); r.material.color.set(g === 0 ? 0xff4b3a : g === 1 ? 0xffc04a : g === 3 ? 0xff7af0 : 0x2bc4e0); }
   controls.update(); if (lesB && (lesB.all.length || lesB.pools.length)) LES.turn(lesB, camera.position.toArray(), performance.now(), openWall);
   emit('frame', dt);

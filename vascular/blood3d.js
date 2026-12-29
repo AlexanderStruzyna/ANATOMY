@@ -152,7 +152,8 @@ function casts(b, G, ctx) {
       if (last) grid(2, S + 1, at + (rows - 1) * (S + 1), idx, false); last = 1; rows++;
     }
   }
-  const A = mesh(G, pos.length / 3, idx, look('cist', ctx.U)); A.pos.set(pos); A.ctr.set(ctr); A.Q.set(Q); A.K.set(K); A.g.computeVertexNormals(); A.m.name = 'hematoma'; A.m.renderOrder = 5; b.size = [1, 1, 1]; return {b, m: A.m, d: 1};
+  const A = mesh(G, pos.length / 3, idx, look('cist', ctx.U)); A.pos.set(pos); A.ctr.set(ctr); A.Q.set(Q); A.K.set(K); A.g.computeVertexNormals(); for (let i = 0; i < A.pos.length; i++) { A.pos[i] -= b.V[i % 3]; A.ctr[i] -= b.V[i % 3]; } A.m.position.set(...b.V);      // around its own place, so that it can grow
+  A.m.name = 'hematoma'; A.m.renderOrder = 5; b.size = [1, 1, 1]; return {b, m: A.m, d: 1};
 }
 
 // ---- blood that stands in the stomach: the shape of the stomach a little smaller, level at the top ----

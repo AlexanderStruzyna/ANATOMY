@@ -123,6 +123,15 @@ function exit(v, i, j) {
 
 // as many sides as the width asks for, always the same for one vessel, because its neighbors use its last ring
 const sides = v => { const r = Math.max(v.R[0], v.R[v.n - 1], v.R[v.n >> 1]); return r > 0.5 ? 32 : r > 0.3 ? 24 : r > 0.18 ? 17 : r > 0.1 ? 12 : r > 0.06 ? 9 : 7; };
+// where the first ring of a side branch lies on its parent's wall: for every side the way beyond the place of exit; j.top the farthest of them
+function rim(v, i) {
+  const j = v.J[i]; if (!j || j.e >= 0) return null; if (j.t) return j.t; const S = sides(v), o = new Float64Array(12), t = j.t = new Float64Array(S), r = v.R[i ? v.n - 1 : 0], {D, T, c, f0} = j; place(v.L, i ? v.len - j.xe : j.xe, o);
+  const Rp = j.Rp * (Math.cos(Math.PI / sides(j.p)) - 0.02) - 0.004, dt = D[0] * T[0] + D[1] * T[1] + D[2] * T[2], A = Math.max(0.16, 1 - dt * dt), k0 = j.k0 = r * (1 + f0); let top = -1e9;
+  for (let a = 0; a < S; a++) { const C1 = Math.cos(a / S * Math.PI * 2), S1 = Math.sin(a / S * Math.PI * 2), q = [0, 1, 2].map(k => j.E0[k] + (o[6 + k] * C1 + o[9 + k] * S1) * k0 - c[k]), qt = q[0] * T[0] + q[1] * T[1] + q[2] * T[2]; let B = 0, C = -Rp * Rp; for (let k = 0; k < 3; k++) { const u = q[k] - qt * T[k]; B += u * (D[k] - dt * T[k]); C += u * u; } t[a] = clamp((-B + Math.sqrt(Math.max(0, B * B - A * C))) / A, -2.4 * k0 - 0.3, 2.4 * k0 + 0.1); top = Math.max(top, t[a]); }
+  j.top = top; return t;
+}
+// how far from an end the vessel stands free of its parent (0 where it has none, or goes on from it)
+export function lip(v, i) { return rim(v, i) ? v.J[i].xe + v.J[i].top + 0.8 * v.J[i].r : 0; }
 // ---- the wall of one vessel ----
 // dense: [[from, to], ...] in cm along it that need closer rings (a sick stretch)
 export function tube(v, dense) {
@@ -133,9 +142,8 @@ export function tube(v, dense) {
     const j = v.J[i], R = ends[i], W = x => i ? len - x : x, r = v.R[i ? v.n - 1 : 0];
     if (j && j.e >= 0) { E(v, i); zone[i] = 0; for (const k of [0.12, 0.25, 0.5, 0.8, 1.15, 1.6]) if (k * j.wide < len * 0.47) more.push(W(k * j.wide)); }
     else if (j) {                                  // a side branch: its first ring lies on the parent's wall
-      place(L, W(j.xe), o); const t = new Float64Array(S), {D, T, c, f0} = j, Rp = j.Rp * (Math.cos(Math.PI / sides(j.p)) - 0.02) - 0.004, dt = D[0] * T[0] + D[1] * T[1] + D[2] * T[2], A = Math.max(0.16, 1 - dt * dt), k0 = r * (1 + f0); let top = -1e9;
-      for (let a = 0; a < S; a++) { const q = [0, 1, 2].map(k => j.E0[k] + (o[6 + k] * CO[a] + o[9 + k] * SI[a]) * k0 - c[k]), qt = q[0] * T[0] + q[1] * T[1] + q[2] * T[2]; let B = 0, C = -Rp * Rp; for (let k = 0; k < 3; k++) { const u = q[k] - qt * T[k]; B += u * (D[k] - dt * T[k]); C += u * u; } t[a] = clamp((-B + Math.sqrt(Math.max(0, B * B - A * C))) / A, -2.4 * k0 - 0.3, 2.4 * k0 + 0.1); top = Math.max(top, t[a]); }
-      const Y = clamp(len * 0.46 - j.xe - top, 0.15 * r, 3 * r), end = j.xe + top + Y;
+      const t = rim(v, i), {f0, top} = j, near = (dense || []).reduce((m, d) => Math.min(m, i ? len - d[1] : d[0]), 1e9);      // a sick stretch close by: a shorter rounded edge
+      const Y = clamp(Math.min(len * 0.46, Math.max(near, j.xe + top + 0.8 * r)) - j.xe - top, 0.15 * r, 3 * r), end = j.xe + top + Y;
       for (const y of [0, 0.04, 0.1, 0.2, 0.36, 0.62, 1]) { const w = new Float64Array(S), f = new Float64Array(S); for (let a = 0; a < S; a++) { const x = j.xe + t[a] + y * (end - j.xe - t[a]); w[a] = W(x); f[a] = 1 + edge(x - j.xe - t[a], r, f0, end - j.xe - t[a]); } R.push({w, f, wall: y < 0.5 ? Math.exp(-y * Y / (0.3 * r)) : 0, j}); }
       zone[i] = end;
     } else if (v.kin[i].length) { R.push({w: W(0), n: 1}); zone[i] = 0.05 * r; for (const k of [0.3, 0.7]) more.push(W(k * r)); }

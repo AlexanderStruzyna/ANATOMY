@@ -2,7 +2,7 @@
 // with their layers, the plaque, clot or torn lining inside, and the channel that is left for the blood. core.js hands over the list of lesions; a lesion says with "how" what
 // it looks like in that disease (see HOW), with "dir" where in the body it points to (x left, y up, z front). Everything is measured in cm along and across the vessel.
 import * as THREE from './three.module.min.js';
-import {place, girth} from '../vesseltree.js?v=1';
+import {place, girth, lip} from '../vesseltree.js?v=1';
 import * as BL from './blood3d.js?v=741';
 export const TAU = Math.PI * 2, clamp = (x, a, b) => x < a ? a : x > b ? b : x, mix = (a, b, t) => a + (b - a) * t, ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, wrap = a => { a = (a + Math.PI) % TAU; return (a < 0 ? a + TAU : a) - Math.PI; };
 export {place};
@@ -10,9 +10,9 @@ const bell = (x, L) => Math.abs(x) < L ? 0.5 + 0.5 * Math.cos(Math.PI * x / L) :
 // the usual look of each kind of lesion
 const HOW = {sten: 'plaque', occl: 'embolus', clot: 'red', aneur: 'dil', dissect: 'flap', compress: 'press', comp: 'soft', spasm: 'spasm'};
 // what is opened, and what lies in it: 1 plaque, 2 scar (smooth pale lining), 3 inflamed wall, 4 layered clot against the wall, 5 blood inside the wall, 6 chalk, 7 old closed artery
-const IN = {plaque: 1, ulcer: 1, web: 2, shelf: 2, beads: 2, scar: 2, wall: 3, aaa: 4, popa: 4, imh: 5, calc: 6, cto: 7, flap: 0, embolus: 0, red: 0, white: 0, septic: 0, chol: 0, bare: 0, tear: 0};
+const IN = {plaque: 1, ulcer: 1, web: 2, shelf: 2, beads: 2, scar: 2, wall: 3, aaa: 4, popa: 4, imh: 5, calc: 6, cto: 7, pau: 5, flap: 0, embolus: 0, red: 0, white: 0, septic: 0, chol: 0, bare: 0, tear: 0};
 const CAST = {embolus: 1, red: 2, white: 3, septic: 4, chol: 5, tear: 1};
-const SAC = {berry: 1, sac: 1};
+const SAC = {berry: 1, sac: 1}, STEN = {plaque: 1, ulcer: 1, calc: 1, scar: 1, wall: 1, web: 1, embolus: 1};
 // a lesion that does not say how it looks: aneurysms by their place, clots by the kind of vessel
 const usual = (l, ob) => l.t === 'aneur' ? (ob.kind !== 'a' ? 'dil' : /^(desc|cia|iia)/.test(ob.k) ? 'aaa' : /^(asc|arch)/.test(ob.k) ? 'bare' : /^(pop|sub|ax)/.test(ob.k) ? 'popa' : /^(acom|pcom|mca|aca|ica|basilar|pca|pica|vert|sca|aica)/.test(ob.k) ? 'berry' : 'sac') : l.t === 'clot' && ob.kind === 'a' ? 'embolus' : HOW[l.t];
 const num = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return (h % 9973) / 9973; };
@@ -25,8 +25,8 @@ export function sick(ob, list) {
     q.push({l, how, w, R: girth(ob, w), L: Math.max(0.2, (l.len || 2) / 2), sev: l.sev ?? 0.6, s: l.s ?? 1.6, f, a: d ? Math.atan2(d[0] * o[9] + d[1] * o[10] + d[2] * o[11], d[0] * o[6] + d[1] * o[7] + d[2] * o[8]) : f * TAU});
   }
   if (!q.length) return null;
-  const X = {ob, q, art: ob.kind === 'a', win: []};
-  for (const c of q) if (IN[c.how] !== undefined) { const m = 0.9 * c.R + (c.how === 'aaa' ? 0.2 * c.L : 0.25), a = Math.max(0.02, c.w - c.L - m), b = Math.min(ob.len - 0.02, c.w + c.L + m); if (b - a > 0.2) X.win.push([a, b]); }
+  const X = {ob, q, art: ob.kind === 'a', win: []}, w0 = Math.min(ob.J ? lip(ob, 0) + 0.02 : 0.02, 0.4 * ob.len), w1 = ob.len - Math.min(ob.J ? lip(ob, 1) + 0.02 : 0.02, 0.4 * ob.len); X.go = [0, 1].map(i => !!(ob.J && ob.J[i] && ob.J[i].e >= 0 || ob.kin && ob.kin[i].length)); for (const c of q) if (STEN[c.how]) { const m = 0.8 * c.L + 0.5 * c.R; c.w = Math.max(Math.min(c.w, w1 - m), Math.min(w0 + m, 0.5 * ob.len)); }      // the rounded edge where a branch leaves its parent stays closed
+  for (const c of q) if (IN[c.how] !== undefined) { const m = 0.9 * c.R + (c.how === 'aaa' ? 0.2 * c.L : 0.25), a = Math.max(X.go[0] ? Math.min(c.w - c.L * 0.8, w0 + 0.9 * c.R) : w0, c.w - c.L - m), b = Math.min(X.go[1] ? Math.max(c.w + c.L * 0.8, w1 - 0.9 * c.R) : w1, c.w + c.L + m); if (b - a > 0.2) X.win.push([a, b]); }
   X.win.sort((a, b) => a[0] - b[0]); for (let k = 1; k < X.win.length;) if (X.win[k][0] < X.win[k - 1][1] + 0.6 * girth(ob, X.win[k][0])) { X.win[k - 1][1] = Math.max(X.win[k - 1][1], X.win[k][1]); X.win.splice(k, 1); } else k++;
   return X;
 }
@@ -34,7 +34,7 @@ const long = (c, w) => (w - c.w) / c.L;
 const puff = x => { x += 0.14 * (1 - x * x); return Math.abs(x) < 1 ? Math.pow(1 - x * x, 1.25) : 0; };        // outline of a spindle-shaped aneurysm, fuller below
 // the cross-section at the way w: outer wall (circle with center x, y and radius r, pressed flat by sq in the direction sa), wall thickness t, channel (lx, ly, lr), what is in it (code, amt)
 export function cross(X, w, o = {}) {
-  const ob = X.ob, R = girth(ob, clamp(w, 0, ob.len)); let r = R, x = 0, y = 0, sq = 0, sa = 0, bump = 0, thin = 1;
+  const ob = X.ob, R = girth(ob, clamp(w, 0, ob.len)); let r = R, x = 0, y = 0, sq = 0, sa = 0, bump = 0, thin = 1, pit = 0, pa = 0;
   for (const c of X.q) {
     const d = w - c.w, u = d / c.L; let b;
     switch (c.how) {
@@ -42,6 +42,7 @@ export function cross(X, w, o = {}) {
       case 'dil': b = flat(d, c.L * 1.1, Math.min(c.L, 3 * R)); r *= 1 + (c.s - 1) * b; break;
       case 'varix': b = flat(d, c.L * 1.05, Math.min(c.L * 0.5, 4 * R)); r *= 1 + b * ((c.s - 1) * (0.62 + 0.5 * Math.sin(w * 1.35 / Math.max(R, 0.18) * 0.32 + c.f * 9) + 0.22 * Math.sin(w * 0.61 / Math.max(R, 0.18) + 2))); { const m = b * R * 1.5; x += m * Math.sin(w * 0.42 / Math.max(R, 0.18) + c.f * 6); y += m * Math.cos(w * 0.35 / Math.max(R, 0.18) + 1); } break;
       case 'micro': b = Math.max(0, bell(d, c.L * 1.15)); { const g = (c.s - 1) * R * b * 1.5; r += g; x += Math.cos(c.a) * g * 0.7; y += Math.sin(c.a) * g * 0.7; } break;
+      case 'pau': pit = ease(1.7 * (1 - Math.abs(d) / (0.72 * c.L)) + 0.12 * Math.sin(d * 17)); pa = c.a; break;
       case 'spasm': r *= 1 - 0.62 * c.sev * flat(d, c.L, Math.min(c.L * 0.6, 5 * R)) * (0.93 + 0.07 * Math.sin(w / R * 1.7)); break;
       case 'small': r *= 1 - 0.7 * c.sev * flat(d, c.L * 1.2, c.L * 0.8); break;
       case 'soft': r *= 1 - 0.36 * c.sev * flat(d, c.L, c.L * 0.5); break;
@@ -71,12 +72,13 @@ export function cross(X, w, o = {}) {
     }
     if (k <= 0 && !n) continue; k = clamp(k, 0, 0.95); const nr = Math.min(lr, ri * (1 - k)), m = (lr - nr) * e; if (nr < lr) { lx -= Math.cos(c.a) * m; ly -= Math.sin(c.a) * m; lr = nr; } if (k > amt) { amt = k; code = n; }
   }
-  o.w = w; o.R = R; o.r = r; o.x = x; o.y = y; o.sq = sq; o.sa = sa; o.bump = bump; o.t = t; o.lx = lx; o.ly = ly; o.lr = lr; o.code = code; o.amt = amt; o.f = X.q[0].f * 6; return o;
+  o.w = w; o.R = R; o.r = r; o.x = x; o.y = y; o.sq = sq; o.sa = sa; o.bump = bump; o.t = t; o.lx = lx; o.ly = ly; o.lr = lr; o.code = code; o.amt = amt; o.pit = pit; o.pa = pa; o.f = X.q[0].f * 6; return o;
 }
 // how far the outer wall is from the middle line in the direction h
 export function reach(o, h) {
   const e = Math.hypot(o.x, o.y); let r = o.r; if (e > 1e-5) { const c = (o.x * Math.cos(h) + o.y * Math.sin(h)), s = e * e - c * c; r = c + Math.sqrt(Math.max(0.01, o.r * o.r - s)); }
   if (o.bump) { const v = o.w / Math.max(0.4, o.R); r *= 1 + o.bump * (0.55 * Math.sin(2 * h + 1.1 * v + o.f) + 0.45 * Math.sin(3 * h - 1.7 * v + 2 * o.f) + 0.3 * Math.sin(5 * h + 2.3 * v + 3 * o.f)); }
+  if (o.pit) r *= 1 + 0.30 * o.pit * Math.exp(-((wrap(h - o.pa) / 0.62) ** 2));
   if (o.sq) { const p = h - o.sa, a = Math.cos(p) / (1 - o.sq), b = Math.sin(p) / (1 + 0.32 * o.sq); r /= Math.sqrt(a * a + b * b); }
   return r;
 }
@@ -85,7 +87,9 @@ const LP = [0, 0];
 function inner(o, h) {
   const m = ease(o.amt * 12), c = Math.cos(h), s = Math.sin(h), a = Math.max(0.1 * o.R, reach(o, h) - o.t); let k = o.lr;
   if (m > 0) { const v = o.w / Math.max(0.15, o.R), g = o.code === 1 || o.code === 4 || o.code === 7 ? 0.1 : o.code === 3 || o.code === 5 ? 0.04 : 0.012; k *= 1 + g * o.amt * (0.8 * Math.sin(2 * h + 3.1 * v + o.f) + 0.6 * Math.sin(3 * h - 4.3 * v + 1.7) + 0.5 * Math.sin(5 * h + 6.1 * v + 2 * o.f) + 0.3 * Math.sin(8 * h - 9 * v)); }
-  LP[0] = mix(a * c, o.lx + k * c, m); LP[1] = mix(a * s, o.ly + k * s, m); return LP;
+  LP[0] = mix(a * c, o.lx + k * c, m); LP[1] = mix(a * s, o.ly + k * s, m);
+  if (o.pit) { const z = o.pit * Math.exp(-((wrap(h - o.pa) / 0.42) ** 6)), q = reach(o, h) - (0.42 + 0.10 * Math.sin(h * 13 + o.w * 11) + 0.07 * Math.sin(h * 23 - o.w * 19)) * o.t; LP[0] = mix(LP[0], q * c, Math.min(1, z)); LP[1] = mix(LP[1], q * s, Math.min(1, z)); }      // the crater of a penetrating ulcer
+  return LP;
 }
 
 // ---- how the opened tissue looks ----
@@ -94,7 +98,7 @@ float lh(vec3 p){ p = fract(p*0.3183099 + vec3(.71,.113,.419)); p *= 17.0; retur
 float ln(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.0-2.0*f); return mix(mix(mix(lh(i),lh(i+vec3(1,0,0)),f.x),mix(lh(i+vec3(0,1,0)),lh(i+vec3(1,1,0)),f.x),f.y),mix(mix(lh(i+vec3(0,0,1)),lh(i+vec3(1,0,1)),f.x),mix(lh(i+vec3(0,1,1)),lh(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float lf(vec3 p){ return ln(p)*0.55+ln(p*2.07+3.1)*0.29+ln(p*4.3+7.7)*0.16; }
 vec3 sr(float r,float g,float b){ return pow(vec3(r,g,b), vec3(2.2)); }
-float lRough, lBump;
+float lRough, lBump, lCoat = 1.0;
 float lsee(vec3 p, float k){ return 1.0 - smoothstep(.35, 1.0, length(fwidth(p))*k); }
 float lgr(vec3 p, float s){ return mix(0.5, ln(p*s*37.0+2.0), lsee(p, s*37.0)); }   // the finest grain
 // lQ: x depth below the inner surface in cm, y whole depth here, z thickness of the wall itself, w one over the vessel's radius. lK: x what lies in it, y strength, z 1 on a cut face, w artery
@@ -117,8 +121,8 @@ vec3 tissue(vec3 p) {
       } else if (k == 2) { r = mix(sr(.95,.84,.76), sr(.86,.62,.55), 0.5+0.5*sin(d*s*40.0+n*7.0)); r = mix(r, sr(.96,.90,.84), 0.4); }
       else if (k == 3) { r = mix(sr(.88,.62,.55), sr(.70,.24,.22), smoothstep(.45,.7,lf(p*s*4.0))); r = mix(r, sr(.93,.78,.70), smoothstep(.35,.0,e)); r *= .9+.14*sin(d*s*30.0+n*8.0); lBump = .2; }
       else if (k == 4) {                                         // clot laid down in layers
-        float a = d*s*12.0 + 2.6*n; float l = smoothstep(.2,.95,0.5+0.5*sin(a)); vec3 old = mix(sr(.56,.27,.20), sr(.74,.48,.37), l), young = mix(sr(.34,.05,.05), sr(.54,.16,.14), l); r = mix(young, old, smoothstep(.15,.95,e+.3*(n-.5))); r *= .88+.24*m; lRough = .5; lBump = .30;
-      } else if (k == 5) { r = mix(sr(.17,.015,.03), sr(.38,.05,.06), smoothstep(.35,.7,n)); r = mix(sr(.93,.76,.66), r, smoothstep(.0,.12/s,d)*1.0); lRough = .25; lBump = .22; }
+        float a = d*s*12.0 + 2.6*n; float l = smoothstep(.2,.95,0.5+0.5*sin(a)); vec3 old = mix(sr(.56,.27,.20), sr(.74,.48,.37), l), young = mix(sr(.34,.05,.05), sr(.54,.16,.14), l); r = mix(young, old, smoothstep(.15,.95,e+.3*(n-.5))); r *= .88+.24*m; lRough = .55; lBump = .30; lCoat = .45;
+      } else if (k == 5) { r = mix(sr(.17,.015,.03), sr(.38,.05,.06), smoothstep(.35,.7,n)); r = mix(sr(.93,.76,.66), r, smoothstep(.0,.12/s,d)*1.0); lRough = .62; lBump = .10; lCoat = .16; }
       else if (k == 6) { r = mix(sr(.94,.92,.87)*(.85+.25*m), sr(.86,.62,.52), smoothstep(.55,.65,lf(p*s*3.0+3.0))); lRough = .75; lBump = .35; }
       q = mix(q, r, smoothstep(.0,.05,c*s));
     }
@@ -140,7 +144,7 @@ vec3 tissue(vec3 p) {
 vec3 clot(vec3 p) {
   float s = lQ.w, n = lf(p*s*1.7), m = mix(mix(.5, ln(p*s*8.0), lsee(p, s*8.0)), lgr(p, s*.7), .3), a = lQ.x*s*1.9 + 3.6*n + lQ.y; float l = smoothstep(.72,1.0,.5+.5*sin(a*2.2))*smoothstep(.30,.62,lf(p*s*1.1+4.0)); int k = int(lK.x+0.5); lRough = .24; lBump = .20;
   vec3 dark = mix(sr(.20,.015,.03), sr(.44,.05,.055), smoothstep(.28,.72,n)), pale = mix(sr(.62,.27,.24), sr(.80,.52,.45), m); vec3 q = mix(dark, pale, l*.62); q = mix(q, sr(.52,.10,.10), .35*smoothstep(.6,.8,m));
-  if (k == 1 || k == 5) q = mix(q, mix(sr(.72,.42,.36), sr(.86,.66,.56), m), .55*smoothstep(.52,.66,lf(p*s*1.25+19.0)));      // older clot from the heart: mixed red and tan
+  if (k == 1 || k == 5) q = mix(q, mix(sr(.56,.27,.23), sr(.74,.47,.39), m), .50*smoothstep(.54,.70,lf(p*s*1.25+19.0)));      // older clot from the heart: mixed red and tan
   if (k == 3) { q = mix(sr(.93,.88,.80), sr(.82,.68,.60), smoothstep(.4,.75,n)); q = mix(q, sr(.62,.24,.22), .55*smoothstep(.62,.8,lf(p*s*2.6+5.0))); }
   if (k == 4) { vec3 w = p*s*1.5 + 1.6*vec3(lf(p*s*1.1+3.0), lf(p*s*1.1+13.0), lf(p*s*1.1+23.0)); float u = smoothstep(.36,.74,lf(w+11.0)); q = mix(q, mix(sr(.60,.34,.22), sr(.80,.68,.42), smoothstep(.3,.8,ln(w*3.1)*.6+m*.5)), .72*u); q = mix(q, sr(.86,.78,.54), .5*smoothstep(.66,.80,ln(w*5.3+5.0))*u); }
   if (k == 5) { q = mix(sr(.66,.47,.24), sr(.84,.70,.42), smoothstep(.25,.8,m)); q = mix(q, sr(.92,.86,.66), .7*smoothstep(.62,.80,ln(p*s*vec3(17.0,5.0,17.0)))); q = mix(q, sr(.40,.06,.06), smoothstep(.44,.60,n)); lRough = .5; }   // grit from a plaque: yellow fat with crystals, held in clot
@@ -163,7 +167,7 @@ float lpw = lw(fract(uT*uHR/60.0 - aP.x/uPWV)); transformed = aC + (transformed 
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 lP; varying vec4 lQ; uniform float uT;' + GL.slice(0, GL.indexOf('float lRough')).replace(/\n[^\n]*$/, '\n'))
       .replace('#include <color_fragment>', `#include <color_fragment>
 float lu = clamp(1.0 - lQ.x*lQ.x, 0.0, 1.0); diffuseColor.rgb = mix(sr(.66,.025,.03), sr(.27,.012,.045), lQ.y); diffuseColor.a = lQ.z*pow(lu, .4);`)
-      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{ vec3 lb = vec3(lP.x*1.3, lP.y*1.6 - uT*2.4*(1.0-0.7*lQ.y), lP.z); normal = normalize(normal + (vec3(ln(lb), ln(lb+9.1), 0.5) - 0.5)*0.42); }');
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{ vec3 lb = vec3(lP.x*1.3, lP.y*1.6 - uT*2.4*(1.0-0.7*lQ.y), lP.z); normal = normalize(normal + (vec3(ln(lb), ln(lb+9.1), 0.5) - 0.5)*0.30); }');
   };
   m.customProgramCacheKey = () => 'vas-lesion-blood'; return m;
 }
@@ -183,6 +187,7 @@ varying vec3 lP; varying vec4 lQ; ${kind === 'torn' ? '' : 'flat'} varying vec4 
       .replace('#include <color_fragment>', `#include <color_fragment>
 ${kind === 'torn' ? 'if (lQ.x < 0.0 || lQ.y > 0.0) discard; diffuseColor.rgb = torn(lP, gl_FrontFacing);' : kind === 'clot' ? 'diffuseColor.rgb = clot(lP);' : 'diffuseColor.rgb = tissue(lP);'}`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = lRough;')
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat *= lCoat;')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{ vec3 lb = lP*lQ.w*9.0, l2 = lb*3.3; float s1 = lsee(lb, 1.0), s2 = lsee(l2, 1.0); normal = normalize(normal + (vec3(ln(lb), ln(lb+9.1), ln(lb+17.7)) - 0.5)*lBump*2.0*s1 + (vec3(ln(l2), ln(l2+9.1), ln(l2+17.7)) - 0.5)*lBump*1.1*s2); }');
   };
   m.customProgramCacheKey = () => 'vas-lesion-' + kind; return m;
@@ -315,31 +320,35 @@ function fiberMat(see) {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aB; varying vec3 vB;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvB = aB;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vB;' + GL.slice(0, GL.indexOf('// lQ: x depth')) + 'float lH(vec2 u){ return ln(vec3(u.y*13.0, u.x*.35, 2.0))*.45 + ln(vec3(u.y*41.0, u.x*.7, 5.0))*.35 + ln(vec3(u.y*110.0, u.x*1.4, 9.0))*.20; }')
       .replace('#include <color_fragment>', `#include <color_fragment>
-{ float s = fwidth(vB.y)*41.0, h = mix(lH(vB.xy), .5, smoothstep(.4,1.2,s)), sp = smoothstep(.60,.70, ln(vec3(vB.y*17.0, vB.x*.28, 1.0))); vec3 q = mix(${see ? 'sr(.30,.07,.10), sr(.56,.17,.19)' : 'sr(.40,.085,.075), sr(.68,.23,.19)'}, smoothstep(.3,.75,h)); q = mix(q, sr(.82,.58,.50), .38*sp); q = mix(q, sr(.90,.84,.74)*(.86+.2*h), vB.z); diffuseColor.rgb = q; }`)
+{ float s = fwidth(vB.y)*41.0, h = mix(lH(vB.xy), .5, smoothstep(.4,1.2,s)), sp = smoothstep(.60,.70, ln(vec3(vB.y*17.0, vB.x*.28, 1.0))); vec3 q = mix(${see ? 'sr(.30,.07,.10), sr(.56,.17,.19)' : 'sr(.38,.080,.070), sr(.64,.21,.17)'}, smoothstep(.3,.75,h)); q = mix(q, sr(.82,.58,.50), .38*sp); q = mix(q, sr(.90,.84,.74)*(.86+.2*h), vB.z); diffuseColor.rgb = q; }`)
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{ float a = lH(vB.xy), s = smoothstep(1.2, .3, fwidth(vB.y)*41.0); vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition); float hx = lH(vB.xy + dFdx(vB.xy)) - a, hy = lH(vB.xy + dFdy(vB.xy)) - a; vec3 r1 = cross(dy, normal), r2 = cross(normal, dx); float dt = dot(dx, r1); normal = normalize(abs(dt)*normal - sign(dt)*(hx*r1 + hy*r2)*0.055*s); }');
   };
   m.customProgramCacheKey = () => 'vas-lesion-muscle' + (see ? 1 : 0); if (see) FG = m; else FM = m; return m;
 }
 // a belly along points: [x, y, z, half width, half thickness]; dir: where its thickness points to
-function belly(add, P, dir, see, ten = 0.13) {
+function belly(add, P, dir, see, ten = 0.13, arch = 0) {
   const cv = new THREE.CatmullRomCurve3(P.map(p => new THREE.Vector3(p[0], p[1], p[2])), false, 'centripetal'), L = cv.getLength(), n = 80, s = 28, pos = [], uv = [], idx = [], D = new THREE.Vector3(...dir); grid(n + 1, s + 1, 0, idx, false);
   for (let i = 0; i <= n; i++) { const t = i / n, p = cv.getPointAt(t), d = cv.getTangentAt(t), x = cv.getUtoTmapping(t) * (P.length - 1), k = Math.min(P.length - 2, Math.floor(x)), f = ease(x - k), cl = Math.sqrt(1 - (1 - Math.min(1, Math.min(t, 1 - t) * L / 0.3)) ** 2) + 0.001, w = mix(P[k][3], P[k + 1][3], f) * cl, h = mix(P[k][4], P[k + 1][4], f) * cl, b = D.clone().addScaledVector(d, -D.dot(d)).normalize(), a = d.clone().cross(b);
-    for (let j = 0; j <= s; j++) { const e = j / s * TAU, q = 1 + 0.03 * Math.sin(3 * e + t * 9), X = Math.cos(e) * w * q, Y = Math.sin(e) * h * q; pos.push(p.x + a.x * X + b.x * Y, p.y + a.y * X + b.y * Y, p.z + a.z * X + b.z * Y); uv.push(t * L, j / s, ease(1 - Math.min(t, 1 - t) / ten)); } }
+    for (let j = 0; j <= s; j++) { const e = j / s * TAU, q = 1 + 0.03 * Math.sin(3 * e + t * 9), X = Math.cos(e) * w * q, Y = Math.sin(e) * h * q; pos.push(p.x + a.x * X + b.x * Y, p.y + a.y * X + b.y * Y, p.z + a.z * X + b.z * Y); uv.push(t * L, j / s, arch ? ease((arch - Math.abs(t - 0.5) + 0.03 * Math.sin(j * 2.7)) / 0.06 + 0.5) : ease(1 - Math.min(t, 1 - t) / ten)); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aB', new THREE.Float32BufferAttribute(uv, 3)); g.setIndex(idx); g.computeVertexNormals(); seam({g}, n + 1, s + 1); const N = g.attributes.normal, m = (n >> 1) * (s + 1), c = cv.getPointAt(0.5); if ((pos[m * 3] - c.x) * N.getX(m) + (pos[m * 3 + 1] - c.y) * N.getY(m) + (pos[m * 3 + 2] - c.z) * N.getZ(m) < 0) BL.flip({g}); return add(g, fiberMat(see), 'muscle');
 }
 function presser(X, c, G, S0) {
   const ob = X.ob, o = place(ob.L, c.w, new Float64Array(12)), by = c.l.by, ca = Math.cos(c.a), sa = Math.sin(c.a), v3 = a => new THREE.Vector3(a[0], a[1], a[2]), D = v3([0, 1, 2].map(k => o[6 + k] * ca + o[9 + k] * sa)), C = v3(o), T = v3([o[3], o[4], o[5]]), B = T.clone().cross(D), R = c.R, face = R * (1 - 0.82 * c.sev), add = (g, m, cat) => { const x = new THREE.Mesh(g, m); x.userData.cat = cat; x.raycast = () => {}; x.name = by; G.add(x); return x; };
   if (by === 'swell') {                                    // the front compartment of the leg, swollen and dusky: tibialis anterior, extensor digitorum longus, extensor hallucis longus around the artery
     for (const P of [[[-8.6, 39, 8.2, 0.5, 0.4], [-8.9, 35, 9.0, 1.15, 0.95], [-8.8, 29, 9.1, 1.4, 1.2], [-8.5, 22, 8.7, 1.25, 1.05], [-8.0, 16, 8.4, 0.6, 0.55], [-7.4, 11, 8.6, 0.32, 0.25]], [[-10.6, 39, 6.6, 0.5, 0.4], [-11.3, 35, 7.2, 1.0, 0.85], [-11.3, 28, 7.5, 1.1, 1.05], [-10.8, 21, 7.6, 0.95, 0.9], [-10.0, 15, 7.7, 0.5, 0.45], [-9.2, 10.5, 8.2, 0.35, 0.22]], [[-10.3, 27, 7.1, 0.35, 0.3], [-10.0, 22, 7.6, 0.7, 0.6], [-9.4, 17, 7.7, 0.6, 0.5], [-8.5, 11.5, 8.4, 0.25, 0.2]]]) belly(add, P, [0, 0, 1], 0.62).renderOrder = 5;
+  } else if (by === 'muscle' && c.l.belly) { belly(add, c.l.belly, c.l.back || [0, 0, 1], 0, 0.09);
   } else if (by === 'muscle') {
     const Q = (c.l.path || [[-2.4, -1.9], [-1.3, -0.45], [-0.5, 0.02], [0.5, 0.02], [1.3, -0.45], [2.4, -1.9]]).map(q => q.length === 3 ? C.clone().add(v3(q)) : C.clone().addScaledVector(B, q[0]).addScaledVector(D, face + 0.1 + q[1])), w = c.l.wide || 0.55, h = c.l.thick || 0.34, n = Q.length - 1; belly(add, Q.map((p, i) => [p.x, p.y, p.z, w * (1 + 0.5 * Math.abs(2 * i / n - 1)), h * (0.7 + 0.6 * Math.abs(2 * i / n - 1))]), D.toArray(), 0, 0.05);
   } else if (by === 'tumor' || by === 'cyst') {
     const z = c.l.size || [1, 1.4, 1], W = lobes(c.f * 9 + 2), k = Math.hypot(D.x * z[0], D.y * z[1], D.z * z[2]); if (by === 'cyst') for (const w of W) w[4] *= 0.4;
     const m = add(lump(W, 22), by === 'cyst' ? tissueMat(0xcfa873, {transparent: true, opacity: 0.72, roughness: 0.12, clearcoat: 1}) : tissueMat(c.l.col || 0xc9a184), by === 'cyst' ? 'peri' : c.l.at ? 'gland' : 'node'); m.scale.set(...z); const at = c.l.at; m.position.copy(at ? v3(at) : C.clone().addScaledVector(D, face + k * 0.86));
-  } else if (by === 'band' || by === 'muscle' || by === 'rib') {
-    const pts = (c.l.path || [[-2.4, -1.9], [-1.3, -0.45], [-0.5, 0.02], [0.5, 0.02], [1.3, -0.45], [2.4, -1.9]]).map(q => q.length === 3 ? C.clone().add(v3(q)) : C.clone().addScaledVector(B, q[0]).addScaledVector(D, face + 0.1 + q[1])), cv = new THREE.CatmullRomCurve3(pts, false, 'centripetal'), n = 60, s = 14, wide = c.l.wide || (by === 'rib' ? 0.42 : 0.55), thick = c.l.thick || (by === 'rib' ? 0.3 : by === 'muscle' ? 0.34 : 0.1), pos = [], idx = []; grid(n + 1, s + 1, 0, idx, false);
-    for (let i = 0; i <= n; i++) { const t = i / n, p = cv.getPointAt(t), d = cv.getTangentAt(t), a = T.clone().addScaledVector(d, -T.dot(d)).normalize(), b = d.clone().cross(a), e = by === 'rib' ? 1 - 0.55 * Math.abs(t - 0.5) ** 4 * 16 : 1 + 0.5 * Math.abs(2 * t - 1); for (let j = 0; j <= s; j++) { const h = j / s * TAU, x = Math.cos(h) * wide * e * (1 + 0.05 * Math.sin(t * 23 + j)), y = Math.sin(h) * thick * (by === 'muscle' ? 0.6 + 0.6 * e : 1); pos.push(p.x + a.x * x + b.x * y, p.y + a.y * x + b.y * y, p.z + a.z * x + b.z * y); } }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); seam({g}, n + 1, s + 1); add(g, tissueMat(by === 'rib' ? 0xe3d8c0 : by === 'muscle' ? 0x8e2f28 : 0xe2d3c0), by === 'rib' ? 'bone' : by === 'muscle' ? 'muscle' : 'lig');
+  } else if (by === 'band') {                              // the two crura of the diaphragm and the tendon arch between them
+    const Q = c.l.path.map(q => C.clone().add(v3(q))), n = Q.length - 1, w = c.l.wide || 0.55, h = c.l.thick || 0.14; belly(add, Q.map((p, i) => { const e = Math.abs(2 * i / n - 1); return [p.x, p.y, p.z, w * (0.8 + 0.75 * e), h * (0.8 + 1.9 * e)]; }), D.toArray(), 0, 0.02, c.l.arch || 0.2);
+  } else if (by === 'rib') {                               // an extra rib of the neck: flat, thicker at its root, with a blunt tip and a tight band that ties it to the first rib
+    const pts = c.l.path.map(q => C.clone().add(v3(q))), cv = new THREE.CatmullRomCurve3(pts, false, 'centripetal'), L = cv.getLength(), n = 90, s = 24, wide = c.l.wide || 0.40, thick = c.l.thick || 0.25, pos = [], idx = []; grid(n + 1, s + 1, 0, idx, false);
+    for (let i = 0; i <= n; i++) { const t = i / n, p = cv.getPointAt(t), d = cv.getTangentAt(t), a = T.clone().addScaledVector(d, -T.dot(d)).normalize(), b = d.clone().cross(a), z = Math.min(1, Math.min(t * L / 0.4, (1 - t) * L / 0.34)), e = Math.sqrt(1 - (1 - z) ** 2) * (1.18 - 0.36 * t + 0.14 * Math.exp(-((((1 - t) * L - 0.35) / 0.3) ** 2)) + 0.03 * Math.sin(t * 21)); for (let j = 0; j <= s; j++) { const h = j / s * TAU, k = 1 / Math.pow(Math.abs(Math.cos(h)) ** 2.6 + Math.abs(Math.sin(h)) ** 2.6, 1 / 2.6), x = Math.cos(h) * k * wide * e, y = Math.sin(h) * k * thick * e; pos.push(p.x + a.x * x + b.x * y, p.y + a.y * x + b.y * y, p.z + a.z * x + b.z * y); } }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); seam({g}, n + 1, s + 1); add(g, tissueMat(0xc2ad84, {roughness: 0.62, clearcoat: 0.12}), 'bone');
+    if (c.l.tie) { const e = pts[pts.length - 1], q = C.clone().add(v3(c.l.tie)), m = e.clone().lerp(q, 0.5); const u = e.clone().lerp(cv.getPointAt(0.86), 0.9); belly(add, [[u.x, u.y, u.z, 0.16, 0.12], [e.x, e.y, e.z, 0.14, 0.10], [m.x, m.y, m.z, 0.09, 0.06], [q.x, q.y, q.z, 0.17, 0.07]], D.toArray(), 0, 1.4); }
   } else if (by === 'nidus') {                             // arteries that run straight into veins through a tangle
     let q = c.f * 1e4; const rnd = () => { q = (q * 16807 + 11) % 2147483647; return q / 2147483647; }, r0 = c.l.size || 0.85, mid = C.clone().addScaledVector(D, r0 * 0.8), red = tissueMat(0xa31712), blue = tissueMat(0x4a2a63), tube = (pts, r, m, cat) => add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), pts.length * 9, r, 8, false), m, cat);
     for (let i = 0; i < 15; i++) { const pts = []; let a = rnd() * TAU, y = rnd() * 2 - 1; for (let j = 0; j < 9; j++) { a += 0.9 + rnd() * 1.3; y = clamp(y + (rnd() - 0.5) * 1.3, -0.95, 0.95); const w = Math.sqrt(1 - y * y), k = r0 * (0.45 + 0.6 * rnd()); pts.push(mid.clone().add(new THREE.Vector3(Math.cos(a) * w * k, y * k, Math.sin(a) * w * k))); } tube(pts, 0.05 + 0.05 * rnd(), i % 3 ? red : blue, i % 3 ? 'artery' : 'vein'); }
@@ -381,7 +390,7 @@ export function build(sicks, G, ctx) {
 }
 // where on the tube (sample s, angle h) the wall is cut away (> 0), and how solid it is drawn there (0 to 1)
 export function edge(X, w, h, out) {
-  let e = -1, so = 0; for (const W of X.W) { const x = Math.min(w - W.a, W.b - w); so = Math.max(so, ease((x + 3.4 * W.R) / (1.9 * W.R))); if (x < -1.2 * W.R) continue;
+  let e = -1, so = 0; const len = X.ob.len; for (const W of X.W) { const x = Math.min(w - W.a, W.b - w), z = Math.min(X.go[0] ? w : 9, X.go[1] ? len - w : 9); so = Math.max(so, Math.min(ease((x + 3.4 * W.R) / (1.9 * W.R)), ease(z / (1.6 * W.R) + 0.02))); if (x < -1.2 * W.R) continue;
     if (x <= 0) { e = Math.max(e, x / W.e * 2 - 0.02); continue; } let i = 0; const Q = W.rows; let lo = W.i0, hi = W.i1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (Q[m].w > w) hi = m; else lo = m; } const f = clamp((w - Q[lo].w) / (Q[hi].w - Q[lo].w || 1), 0, 1), k = Q[lo].k + (Q[hi].k - Q[lo].k) * f; e = Math.max(e, half(w, W) - Math.abs(wrap(h - k))); }
   out[0] = e; out[1] = so; return out;
 }
@@ -427,7 +436,7 @@ export function flow(ST, dt, t, S, color) {
     else { const rr = Math.max(0, lr - sz0) * p.r; x = tb[q] + (tb[q + 3] - tb[q]) * d + Math.cos(p.a) * rr; yy = tb[q + 1] + (tb[q + 4] - tb[q + 1]) * d + Math.sin(p.a) * rr; }
     const g = t * (0.8 + p.f) + p.f * 40, s1 = Math.cos(g) * 0.8, s2 = Math.sin(g) * 0.8; let ax = o[3] + o[6] * s1 + o[9] * s2, ay = o[4] + o[7] * s1 + o[10] * s2, az = o[5] + o[8] * s1 + o[11] * s2, l = 1 / Math.hypot(ax, ay, az); ax *= l; ay *= l; az *= l; let ex = ay * o[8] - az * o[7], ey = az * o[6] - ax * o[8], ez = ax * o[7] - ay * o[6]; l = 1 / (Math.hypot(ex, ey, ez) || 1); ex *= l; ey *= l; ez *= l; const j = c * 16, h = c * 3, z = sz0;
     A[j] = ex * z; A[j + 1] = ey * z; A[j + 2] = ez * z; A[j + 4] = ax * z; A[j + 5] = ay * z; A[j + 6] = az * z; A[j + 8] = (ey * az - ez * ay) * z; A[j + 9] = (ez * ax - ex * az) * z; A[j + 10] = (ex * ay - ey * ax) * z; A[j + 12] = o[0] + o[6] * x + o[9] * yy; A[j + 13] = o[1] + o[7] * x + o[10] * yy; A[j + 14] = o[2] + o[8] * x + o[11] * yy; A[j + 15] = 1;
-    const k = color(X.art && !(p.fl && p.side) ? 0 : 1); C[h] = k[0]; C[h + 1] = k[1]; C[h + 2] = k[2]; c++;
+    const k = color(X.art ? 0 : 1), q2 = p.fl && p.side ? 0.52 : 1; C[h] = k[0] * q2; C[h + 1] = k[1] * q2; C[h + 2] = k[2] * q2; c++;
   }
   m.count = c; m.visible = c > 0; m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true;
 }
