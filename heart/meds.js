@@ -37,7 +37,7 @@ export const MEDS = [
   {id:'meto', g:'Rate control', name:'Metoprolol', dose:'2.5 to 5 mg IV every 5 min, up to 15 mg', rec:'β1-selective blocker',
     hr:-0.2, con:-0.12, svr:0.03, pre:0.04, rx:{af:'slow', flutter:'slow', stach:'slow', svt:'convert?'}, use:'Rate control in AF and flutter, ACS (without heart failure or shock), hypertension.', watch:'Hypotension, bradycardia, heart failure, bronchospasm. Avoid in cocaine chest pain with hypertension (debated), decompensated HF and shock.'},
   {id:'esmolol', g:'Rate control', name:'Esmolol', dose:'500 mcg/kg bolus, then 50 to 300 mcg/kg/min', rec:'β1-selective, half-life about 9 minutes',
-    hr:-0.22, con:-0.12, svr:0.02, pre:0.04, rx:{af:'slow', flutter:'slow', stach:'slow'}, use:'Rapid titratable heart rate control, aortic dissection (target HR under 60 and SBP under 120), post-op hypertension.', watch:'Hypotension (wears off within 10 to 20 minutes of stopping), bradycardia.'},
+    hr:-0.22, con:-0.12, svr:0.02, pre:0.04, rx:{af:'slow', flutter:'slow', stach:'slow'}, use:'Rapid titratable heart rate control, aortic dissection (target HR 60 to 80 and SBP under 120), post-op hypertension.', watch:'Hypotension (wears off within 10 to 20 minutes of stopping), bradycardia.'},
   {id:'labet', g:'Rate control', name:'Labetalol', dose:'10 to 20 mg IV, repeat or 1 to 2 mg/min', rec:'α1 and non-selective β blocker',
     hr:-0.12, con:-0.08, svr:-0.18, pre:0, use:'Hypertensive emergency, stroke BP control, pregnancy, aortic dissection.', watch:'Bradycardia, heart block, bronchospasm, orthostasis.'},
   {id:'dilt', g:'Rate control', name:'Diltiazem', dose:'0.25 mg/kg IV over 2 min, then 5 to 15 mg/h', rec:'Non-dihydropyridine calcium channel blocker: slows the AV node',

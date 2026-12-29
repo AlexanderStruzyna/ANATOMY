@@ -8,12 +8,19 @@ go into the category EKG, all others into Skills and devices. One lesson for eac
 === skill-chest | Chest tube for air | 2 | 25 | lungs:ptx-secondary | Drains and tubes
     id          | name               | level 1 to 3 | minutes | the simulator case behind it | group
 goal: One sentence.
+stands: lungs:normal-vent                this lesson is played wherever the guided lesson of that case would be (optional)
 
 # Stage                                  the steps along the top of the page
+@patient                                 the page that introduces the patient (from ../patients/<sim>.txt) and what the numbers on arrival say
 ## Page title | g4b;g4                   a page and its pictures, the first one opens
-A paragraph. - list item                 (each on its own line)
+A paragraph. - list item                 (each on its own line; everything stays in the order it is written)
+h: Heading                               a heading inside a page
 why: | tip: | watch: | warn:             a box under the text
-num: a ; b      how: a ; b      err: a ; b       numbers to know, how it is done, common mistakes
+how: a ; b                               how it is done, step by step
+num: value | what it is | why it matters for this patient | codes     one number with its reason and its source
+err: mistake | why it is dangerous | what to do instead               one common mistake
+sum: what is worked out | the sum | what it means                      a sum on a line of its own
+[code]                                   a source right behind the sentence it belongs to; codes are in ../notes/sources.txt, one per bracket
 table: head | head      row: cell | cell
 src: name | https://...                  under a question it goes to the page before
 
@@ -38,10 +45,16 @@ treatments, and last what to watch.
   `LIVE_CUT` there says which of them opens before an insertion cutaway in the guided lessons ("See it in the body first"), `LIVE_TX` which
   one a treatment step shows. `institution/eye.js` moves the camera on when a page would open on the same 3D view as the page before.
 
+- `x:vent/<state>` the ventilator screen beside the breathing lungs in one given state (`VENT` in `institution/live.js`: vc, big, small, hold, pc, ps, stiff, tight,
+  trap and more). A button can have its own name: `x:vent/stiff=Stiff lungs;x:vent/vc=His lungs`.
+
 Hands-on exercises: `institution/hands.js` drives a device panel that a simulator already has (defibrillator, ventilator, drips, dialysis
 settings), with `panel` the part of the simulator to show and `also` a second part above it. `institution/bench.js` holds the small working
 models we draw ourselves (bladder irrigation, dialysis machine, belly dialysis bags). Both list tasks (what to reach), slips (dangerous choices
-that are written in the report) and what to say at the end.
+that are written in the report) and what to say at the end. Every task needs `say`: what just happened and why, in plain words, with the numbers
+of this patient. It stays under the finished task. A task with `pick` is a question with answers inside the exercise (`[answer, why not, right?]`), and
+`acts` are buttons; the third entry names the tasks they belong to. `only` names the dials and buttons of the ventilator that the exercise needs; all
+others are hidden, and on a phone the dials take the place of the 3D model.
 
 Reasons: every answer of every question has one. A wrong pick says why this answer is not the best one here, what it would do or what is
 still missing, and never names the right answer ("The heart answers well. More current would only hurt more."). A right pick says why it is

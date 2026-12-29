@@ -128,7 +128,7 @@ window.ORGAN_PARTS = {
  groups:[
  ['Gross parts', [
   ['Scrotum and dartos', 'Skin with dartos smooth muscle; cremaster muscle around the cord.', 'Temperature control.', 'Absent cremasteric reflex suggests torsion.'],
-  ['Tunica vaginalis', 'Double peritoneal sac around the front of the testis.', 'Lets it move.', 'Hydrocele (transilluminates); bell-clapper deformity predisposes to torsion: emergency surgery within 6 hours.', 'testicular torsion'],
+  ['Tunica vaginalis', 'Double peritoneal sac around the front of the testis.', 'Lets it move.', 'Hydrocele (transilluminates); bell-clapper deformity predisposes to torsion: emergency surgery at once, best within 6 hours.', 'testicular torsion'],
   ['Tunica albuginea', 'Tough white capsule with septa dividing about 250 lobules.', 'Encloses the tubules.', 'Rupture in trauma needs surgery.'],
   ['Mediastinum testis and rete testis', 'Thickened back of the capsule with a channel network.', 'Collects sperm from tubules.'],
   ['Epididymis (head, body, tail)', 'Coiled duct about 6 m long on the back of the testis.', 'Sperm mature and gain motility (about 2 weeks) and are stored.', 'Epididymitis (chlamydia, gonorrhea, E. coli): gradual pain, Prehn sign.'],

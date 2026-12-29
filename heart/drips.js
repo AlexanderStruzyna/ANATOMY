@@ -35,7 +35,7 @@ export const DR = {
   nicard:{n:'Nicardipine', u:'mg/h', min:2.5, max:15, st:2.5, start:5, on:600, off:2400, g:'Vasodilator',
     fx:x => ({svr:-0.42 * sat(x, 5), hr:0.06 * sat(x, 6)}), note:'Arterial calcium channel blocker: steady BP control (stroke, ICH, dissection after a beta blocker). Slow to wear off (30 min to hours).'},
   esmolol:{n:'Esmolol', u:'mcg/kg/min', min:25, max:300, st:25, start:50, on:120, off:600, g:'Rate control',
-    fx:x => ({hr:-0.32 * sat(x, 90), con:-0.2 * sat(x, 120), block:sat(x, 100)}), note:'β1 blocker, half-life about 9 min: off within 10-20 min of stopping. Dissection: HR under 60 before vasodilators.'},
+    fx:x => ({hr:-0.32 * sat(x, 90), con:-0.2 * sat(x, 120), block:sat(x, 100)}), note:'β1 blocker, half-life about 9 min: off within 10-20 min of stopping. Dissection: HR 60 to 80 before vasodilators.'},
   dilt:{n:'Diltiazem', u:'mg/h', min:5, max:15, st:2.5, start:5, on:400, off:3600, g:'Rate control',
     fx:x => ({hr:-0.24 * sat(x, 6), con:-0.12 * sat(x, 8), svr:-0.16 * sat(x, 8), avn:sat(x, 6)}), note:'Slows AV conduction (AF rate control) and dilates arteries. Avoid in decompensated HFrEF and WPW.'},
 };

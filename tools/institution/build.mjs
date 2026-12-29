@@ -80,6 +80,8 @@ const SRC = {}, cited = new Set(); for (const l of read('tools/institution/notes
 // what was found and what it means (findings/*.txt, findings.mjs): for each patient the entries that fit, with the patient's own words; the entries a simulator needs stand under "_"
 { const E = readFindings(SRC, c => cited.add(c), Object.keys(window.CASEINDEX)); for (const [sim, P] of Object.entries(people)) { const L = [], at = new Map(), key = keysOf(sim, window.CASEINDEX[sim]), put = (e, name) => { const k = e.re ? name : e; if (!at.has(k)) { at.set(k, L.length); L.push([name, e.why, ...(e.ask ? [e.ask.q, e.ask.o] : [])]); } return at.get(k); };
   for (const [id, p] of Object.entries(P)) { p[4] ??= ''; p[5] = findingsOf(E, sim, p).map(x => [put(x.e, x.name), /score/.test(x.name) ? '' : x.said]); const sum = sumOf(E, sim, key[id]); if (sum) p[6] = put(sum, sum.name); } P._ = L; people[sim] = JSON.stringify(P); } }
+const lessonFiles = fs.readdirSync(at('tools/institution/skills')).filter(f => /^\w.*\.txt$/.test(f)).sort().map(f => [f, read(`tools/institution/skills/${f}`)]);
+for (const [f, t] of lessonFiles) for (const [, a, b] of t.matchAll(/\[([a-z]+\d\d)\]|^(?:\+\d+ )?num: .+ \| .+ \| .+ \| (.+)$/gm)) for (const c of (a || b).trim().split(/ +/)) { if (!SRC[c]) throw Error(`skills/${f}: no source ${c} in notes/sources.txt`); cited.add(c); }   // the sources that the skill lessons name
 const VALUES = ['sbp', 'dbp', 'map', 'hr', 'rr', 'spo2', 'temp', 'glu', 'gcs', 'nih', 'age', 'is'];   // what a line "pt: condition => words" can ask about this patient
 let book = 0; const TEXT = [], fams = [], own = { why: 'why', num: 'num', err: 'err', how: 'steps', src: 'src' };
 for (const f of fs.readdirSync(at('tools/institution/notes')).filter(f => f.endsWith('.txt') && f !== 'sources.txt').sort()) {
@@ -116,7 +118,7 @@ const know = `// Made by tools/institution/build.mjs from notes/*.txt, notes.mjs
 const shelf = {}, files = {}, cellOf = new Map(cells.map(c => [c.ref, c])); (0, eval)(read('institution/cases.js')); (0, eval)(read('institution/live.js')); (0, eval)(read('institution/hands.js')); (0, eval)(read('institution/bench.js'));
 // the rhythm lessons of the EKG course are put together from the heart simulator's own rhythm library and ekg/*.txt (ekg.mjs)
 const { ekgWords, ekgLessons } = await import('./ekg.mjs'); fs.writeFileSync(path.join(tmp, 'rhythm.mjs'), read('heart/rhythm.js')); fs.writeFileSync(path.join(tmp, 'ekgrhythms.mjs'), read('heart/ekgrhythms.js').replace(/rhythm\.js\?v=\w+/, 'rhythm.mjs'));
-const RL = await import(pathToFileURL(path.join(tmp, 'ekgrhythms.mjs'))), rhythms = new Set(RL.EKG.map(x => x.id)), texts = fs.readdirSync(at('tools/institution/skills')).filter(f => /^\w.*\.txt$/.test(f)).sort().map(f => [f, read(`tools/institution/skills/${f}`)]); texts.push(['ekg (made by ekg.mjs)', ekgLessons(RL, ekgWords(at('tools/institution/ekg')))]);
+const RL = await import(pathToFileURL(path.join(tmp, 'ekgrhythms.mjs'))), rhythms = new Set(RL.EKG.map(x => x.id)), texts = [...lessonFiles]; texts.push(['ekg (made by ekg.mjs)', ekgLessons(RL, ekgWords(at('tools/institution/ekg')))]);
 const FIELD = { why: 'why', watch: 'watch', tip: 'tip', warn: 'warn', tag: 'tag' }, LISTS = { num: 'num', err: 'err', how: 'how' };
 const seat = (() => { let n = 0; const o = []; return () => { if (!o.length) { o.push(0, 1, 2, 3); for (let i = 3; i > 0; i--) { n = (n * 9301 + 49297) % 233280; const j = Math.floor(n / 233280 * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } } return o.pop(); }; })();
 for (const [f, text] of texts) {
@@ -130,10 +132,12 @@ for (const [f, text] of texts) {
       D = { steps: [] }; files[id] = D; shelf[id] = { skill: true, name, category: f.startsWith('ekg') ? 'EKG' : 'Skills and devices', group, level: +level, mins: +mins, on, ...(rhythms.has(id.replace(/^ekg-/, '')) ? { rhythm: id.slice(4) } : {}) }; s = null; stage = null; continue; }
     if (!D) bad('no lesson yet'); const id = Object.keys(files).at(-1);
     if ((m = /^goal: (.+)$/.exec(t))) { shelf[id].goal = m[1]; continue; }
+    if ((m = /^stands: (.+)$/.exec(t))) { if (m[1] !== shelf[id].on) bad('stands: names the case of this lesson'); shelf[id].stands = m[1]; continue; }   // ?guide=<case> opens this lesson in place of the one made from the simulator
+    if (t === '@patient') { const [sim, c] = shelf[id].on.split(':'); if (!people[sim] || !JSON.parse(people[sim])[c]) bad(`patients/${sim}.txt does not introduce ${c}`); next({ k: 'patient' }); continue; }
     if ((m = /^# (.+)$/.exec(t))) { stage = m[1]; continue; }
     const [head, ...more] = t.slice(2).split('|').map(x => x.trim());
     if (t.startsWith('## ')) { const [title, p] = t.slice(3).split('|').map(x => x.trim()); next({ k: 'p', t: title, h: '', ...(p ? { pics: pics(p) } : {}) }); continue; }
-    if (t.startsWith('? ')) { next({ k: 'ask', q: head, topic: more[0], ...(more[1] ? { pics: pics(more[1]) } : {}), o: [] }); if (!more[0]) bad('no topic'); continue; }
+    if (t.startsWith('? ')) { next({ k: 'ask', q: head, topic: more[0], ...(more[1] ? { pics: pics(more[1]) } : {}), o: [] }); if (!more[0]) bad('no topic'); if (/<\w|\*\*/.test(head)) bad('a question is plain text'); continue; }
     if (t.startsWith('~ ')) { next({ k: 'match', q: head, topic: more[0], ...(more[1] ? { pics: pics(more[1]) } : {}), pairs: [] }); continue; }
     if (t.startsWith('> ')) { next({ k: 'order', q: head, topic: more[0], ...(more[1] ? { pics: pics(more[1]) } : {}), items: [] }); continue; }
     if (t.startsWith('! ')) { if (!window.HANDS[more[0]]) bad(`no exercise ${more[0]}`); next({ k: 'do', t: head, h: '', ex: more[0], topic: more[1] || 'Hands on' }); continue; }
@@ -141,6 +145,7 @@ for (const [f, text] of texts) {
     if ((m = /^@walk ([\d ]+)$/.exec(t))) { next({ k: 'walk', list: m[1].trim().split(/\s+/).map(Number) }); continue; }
     if (t[0] === '@') bad(`unknown line: ${t}`);
     if (!s) bad(`words before a page: ${t}`);
+    if (s.k === 'patient') bad('the page of the patient comes from patients/*.txt');
     if (/^(src|why|tip|warn|watch): /.test(t) && ['ask', 'match', 'order', 'do', 'walk'].includes(s.k)) { const p = D.steps.findLast(x => x.k === 'p') || bad('no page for this'); add1(p, t); continue; }   // a source or a note under a question belongs to the page before it
     if (s.k === 'ask') { const [text, why] = t.slice(2).split('||').map(x => x.trim()); if (!/^[+-] /.test(t) || !why || s.o.length > 3 || (t[0] === '+') !== !s.o.length) bad('an answer is "+ right || why", then three "- wrong || why"'); s.o.push([text, why]); continue; }
     if ((s.k === 'match' || s.k === 'order') && (m = /^([+-])(\d*) (.+)$/.exec(t))) { const i = (s.pairs || s.items).length - 1; if (i < 0 || m[1] === '+' && m[2]) bad('a reason stands under its answer');   // why this answer is right here (+), and why it is not when it is tapped for another one (-, or -3 for number 3)
@@ -153,10 +158,15 @@ for (const [f, text] of texts) {
   }
   function add1(o, t) {
     let m; if ((m = /^(\w+): (.+)$/.exec(t))) {
+      const p = m[2].split(' | ').map(x => x.trim());
+      if (m[1] === 'num' && p.length > 1) { if (p.length !== 4) bad('num: value | what it is | why it matters | source codes'); (o.nums ||= []).push(p); return; }
+      if (m[1] === 'err' && p.length > 1) { if (p.length !== 3) bad('err: mistake | why it matters | do this instead'); (o.errs ||= []).push(p); return; }
+      if (m[1] === 'sum') { if (p.length < 2 || p.length > 3) bad('sum: what is worked out | the sum | what it means'); (o.sums ||= []).push(p); return; }
+      if (m[1] === 'h') { o.h = (o.h || '') + `<h2>${m[2]}</h2>`; return; }
       if (FIELD[m[1]]) { o[FIELD[m[1]]] = (o[FIELD[m[1]]] ? o[FIELD[m[1]]] + ' ' : '') + m[2]; return; } if (LISTS[m[1]]) { o[m[1]] = m[2].split(/\s*;\s+/); return; }
       if (m[1] === 'pics') { o.pics = pics(m[2]); return; } if (m[1] === 'src') { (o.src ||= []).push(m[2].split('|').map(x => x.trim())); return; }
       if (m[1] === 'table') { o.table = { head: m[2].split('|').map(x => x.trim()), rows: [] }; return; } if (m[1] === 'row') { o.table.rows.push(m[2].split('|').map(x => x.trim())); return; } }
-    if (t.startsWith('- ')) { (o.li ||= []).push(t.slice(2)); return; }
+    if (t.startsWith('- ')) { if (o.h) o.h = o.h.endsWith('</ul>') ? o.h.slice(0, -5) + `<li>${t.slice(2)}</li></ul>` : `${o.h}<ul><li>${t.slice(2)}</li></ul>`; else (o.li ||= []).push(t.slice(2)); return; }   // a list stays where it was written: under its heading or after its paragraph
     o.h = (o.h || '') + (t.startsWith('<p>') ? t : `<p>${t}</p>`);
   }
 }

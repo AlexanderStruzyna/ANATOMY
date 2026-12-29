@@ -33,7 +33,7 @@ const LEVELS = {
     {n:'Bladder, seminal vesicles and prostate', y:80, t:[0, 80, 7.5], d:20, cut:1, side:1, txt:'Seminal vesicles lie behind the bladder; their ducts join the vas ampullae to form the ejaculatory ducts, which pierce the prostate to open on the verumontanum.'},
     {n:'Pelvic floor and urogenital diaphragm', y:76.5, t:[0, 76.5, 8], d:20, below:1, txt:'The membranous urethra passes through the external sphincter: the weakest point of the male urethra, torn in pelvic fractures (high-riding prostate, blood at the meatus).'},
     {n:'Penis', y:74, t:[0, 74, 14], d:22, txt:'Two corpora cavernosa (erection) and the corpus spongiosum around the urethra, ending in the glans. Buck\'s fascia limits a penile fracture hematoma to the shaft.'},
-    {n:'Scrotum and testes', y:70.5, t:[0, 70.5, 15], d:20, txt:'The left testis usually hangs lower. Each sits in the tunica vaginalis with the epididymis behind; torsion twists the cord and needs surgery within about 6 hours.'},
+    {n:'Scrotum and testes', y:70.5, t:[0, 70.5, 15], d:20, txt:'The left testis usually hangs lower. Each sits in the tunica vaginalis with the epididymis behind; torsion twists the cord and needs surgery at once, best within 6 hours.'},
   ],
 };
 

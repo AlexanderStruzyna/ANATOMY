@@ -664,7 +664,7 @@ export const CASES = [
     vis:{kid:{side:'both', scar:0.4, swell:0.15}}, neph:{gfr:0.42}, level:'nephron', focus:'glom',
     find:['Albuminuria first, then falling GFR; retinopathy is usually present (if not, look for another cause)', 'Glomerular hyperfiltration, thick basement membrane, mesangial expansion, Kimmelstiel-Wilson nodules, arteriolar hyalinosis of both arterioles', 'Kidneys are normal-sized or large until late'],
     dx:['Urine albumin to creatinine ratio and eGFR at least yearly', 'Biopsy only for atypical features: no retinopathy, rapid decline, active sediment'],
-    mgmt:['ACEi or ARB to maximum tolerated dose (expect a small creatinine rise)', 'SGLT2 inhibitor (continue to dialysis once started)', 'Finerenone for persistent albuminuria; GLP-1 agonist (semaglutide slowed kidney decline in FLOW)', 'BP under 130/80, statin, stop smoking, adjust metformin for eGFR'],
+    mgmt:['ACEi or ARB to maximum tolerated dose (expect a small creatinine rise)', 'SGLT2 inhibitor (continue to dialysis once started)', 'Finerenone for persistent albuminuria; GLP-1 agonist (semaglutide slowed kidney decline in FLOW)', 'BP under 130/80, and a systolic under 120 if it is tolerated (KDIGO 2024); statin, stop smoking, adjust metformin for eGFR'],
     pearl:'An ACE inhibitor plus an SGLT2 inhibitor are the two pillars; together they lower intraglomerular pressure from both ends.',
     tx:{steps:[['ua'], ['bmp'], ['ace'], ['sglt2']], harm:{}}},
   {id:'alport', g:'Glomerular disease', n:'Alport syndrome', sum:'Hematuria since childhood, hearing loss and slowly rising creatinine in a young man.',

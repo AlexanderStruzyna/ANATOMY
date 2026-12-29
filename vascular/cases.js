@@ -1,5 +1,5 @@
 import {MORE} from './cases2.js?v=741';
-import {MORE4} from './cases4.js?v=741';
+import {MORE4} from './cases4.js?v=743';
 import {MORE5} from './cases5.js?v=741';
 import {MORE6} from './cases6.js?v=741';
 import {MORE7} from './cases7.js?v=741';
@@ -20,7 +20,7 @@ export const CASES = [
     view:'aorta', hl:['asc', 'arch', 'desc'],
     find:['Pain maximal at onset, tearing, radiating to the back', 'Pulse and BP difference between the arms (left weaker: the flap covers the left subclavian)', 'Aortic regurgitation murmur (tear reaches the valve)', 'Watch for tamponade (muffled sounds, pulsus paradoxus), stroke, limb, bowel or kidney ischemia'],
     dx:['CT angiogram: intimal flap from the ascending aorta through the arch into the descending aorta (Stanford A, DeBakey I)', 'Bedside echo: dilated root, flap, aortic regurgitation, pericardial effusion', 'ECG: may mimic STEMI if the flap covers the right coronary ostium; giving lytics would be catastrophic'],
-    mgmt:['Opioid analgesia', 'IV beta-blocker first: heart rate under 60', 'Then a vasodilator: systolic 100–120 mmHg', 'Emergency cardiothoracic surgery (mortality rises about 1–2% per hour untreated)', 'No anticoagulation or thrombolysis'],
+    mgmt:['Opioid analgesia', 'IV beta-blocker first: heart rate 60 to 80', 'Then a vasodilator: systolic 100–120 mmHg', 'Emergency cardiothoracic surgery (without it, about 1 in 4 die within 48 hours)', 'No anticoagulation or thrombolysis'],
     pearl:'Beta-blocker before vasodilator: a vasodilator alone causes reflex tachycardia and more shear on the flap.',
     tx:{steps:[['abc'], ['opioid'], ['esmolol'], ['vasodil'], ['ctA', 'echo'], ['surgA']], harm:{heparin:'Anticoagulation extends the false lumen and risks fatal bleeding.', tpa:'Thrombolysis in dissection is often fatal (rupture, tamponade).', vasodil_first:'Vasodilator before the beta-blocker: reflex tachycardia increases shear on the flap.', fluids:'Aggressive fluid raises the BP and shear (unless tamponade or rupture).', tevar:'Type A needs open surgery: the ascending aorta can not be covered by TEVAR.'}}},
   {id:'dissB', g:'Aorta', n:'Type B aortic dissection', sum:'Back pain between the shoulder blades in a hypertensive smoker.',
@@ -30,7 +30,7 @@ export const CASES = [
     view:'aorta', hl:['desc'],
     find:['Interscapular pain migrating down the back', 'Hypertension, equal arm pressures (arch branches spared)', 'Check for malperfusion: abdominal pain (mesenteric), oliguria (renal), cold leg, leg weakness (spinal cord)'],
     dx:['CT angiogram: entry tear just beyond the left subclavian, flap down the descending aorta (Stanford B, DeBakey III)', 'Lactate and creatinine for malperfusion'],
-    mgmt:['Analgesia, IV beta-blocker then vasodilator: HR under 60, SBP 100–120', 'Uncomplicated: medical therapy in the ICU, CT surveillance, lifelong BP control', 'Complicated (rupture, malperfusion, uncontrollable pain or BP, rapid growth): TEVAR'],
+    mgmt:['Analgesia, IV beta-blocker then vasodilator: HR 60 to 80, SBP 100–120', 'Uncomplicated: medical therapy in the ICU, CT surveillance, lifelong BP control', 'Complicated (rupture, malperfusion, uncontrollable pain or BP, rapid growth): TEVAR'],
     pearl:'Uncomplicated type B is a medical disease; type A is a surgical one.',
     tx:{steps:[['abc'], ['opioid'], ['esmolol'], ['vasodil'], ['ctA'], ['aline']], harm:{heparin:'Anticoagulation risks bleeding into the false lumen.', tpa:'Thrombolysis in dissection can cause rupture.', surgA:'Open surgery is for type A or complicated type B; medical therapy first here.', fluids:'Raising the BP increases shear on the flap.'}}},
   {id:'aaa', g:'Aorta', n:'Abdominal aortic aneurysm (stable)', sum:'Pulsatile abdominal mass on a screening exam.',
@@ -585,7 +585,7 @@ export const CASES = [
     view:'aorta', hl:['desc', 'cia_L', 'ra_L'],
     find:['Starts after the left subclavian artery (Stanford B), so arm pressures match', 'Complicated if malperfusion (leg, kidney, bowel, spinal cord), rupture, refractory pain or uncontrolled hypertension', 'Spinal cord ischemia: watch leg power'],
     dx:['CT angiogram: flap from beyond the left subclavian to the iliacs; false lumen compresses the left renal and iliac arteries'],
-    mgmt:['Opioid; IV beta-blocker to HR under 60, then vasodilator to SBP 100–120', 'Uncomplicated: medical therapy alone', 'Complicated (malperfusion here): TEVAR to cover the entry tear', 'Lifelong BP control and CT surveillance'],
+    mgmt:['Opioid; IV beta-blocker to HR 60 to 80, then vasodilator to SBP 100–120', 'Uncomplicated: medical therapy alone', 'Complicated (malperfusion here): TEVAR to cover the entry tear', 'Lifelong BP control and CT surveillance'],
     pearl:'Type A goes to surgery; type B is medical unless it is complicated, then TEVAR.',
     tx:{steps:[['abc'], ['opioid'], ['esmolol'], ['vasodil'], ['ctA'], ['tevar']], harm:{heparin:'Anticoagulation risks rupture of the false lumen.', tpa:'Never thrombolyze a dissection.', surgA:'Open surgery for type B carries much higher mortality than TEVAR.'}}},
   {id:'maythurner', g:'Veins and clots', n:'May-Thurner syndrome: left iliac vein compression', sum:'Swollen left leg in a young woman: the right iliac artery squeezes the left iliac vein.',

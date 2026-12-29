@@ -312,7 +312,7 @@
       G.flow(14, 2, u => G.along(pts, u), .2, (x, y, i) => G.rbc(x, y, 9, i));
       if (G.lab) { const [x, y] = G.along(pts, startU); lbl(G, x + 10, y, 'Intimal tear: blood splits the media (false lumen)', 760, 420, G.k(1, 2)); }
     }
-    const L = {A: 'Type A dissection: the tear involves the ascending aorta; it can rupture into the pericardium (tamponade), shear off the coronaries or make the aortic valve leak: emergency surgery', B: 'Type B dissection: starts beyond the left subclavian; treat with rate then pressure control (HR under 60, SBP 100–120); stent if branches are cut off', coarct: 'Coarctation: a narrowing near the ductus; high BP in the arms, weak delayed femoral pulses, rib notching from collateral arteries'};
+    const L = {A: 'Type A dissection: the tear involves the ascending aorta; it can rupture into the pericardium (tamponade), shear off the coronaries or make the aortic valve leak: emergency surgery', B: 'Type B dissection: starts beyond the left subclavian; treat with rate then pressure control (HR 60 to 80, SBP 100–120); stent if branches are cut off', coarct: 'Coarctation: a narrowing near the ductus; high BP in the arms, weak delayed femoral pulses, rib notching from collateral arteries'};
     G.title(p.title || L[k] || L.A);
   };
   A.pe_rv = (G, p) => {

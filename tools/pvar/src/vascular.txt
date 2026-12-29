@@ -4,7 +4,7 @@
 ### 🤰 | Pregnant, 32 weeks, Marfan syndrome
 > Same type A dissection at 32 weeks in a patient with Marfan syndrome.
 - tx | Emergency surgery; at this gestation, cesarean delivery is often done right before aortic repair in the same operating room.
-- target | Heart rate under 60 and systolic BP 100 to 120 with IV labetalol or esmolol.
+- target | Heart rate 60 to 80 and systolic BP 100 to 120 with IV labetalol or esmolol.
 * Pregnancy is a high-risk time for dissection in Marfan.
 
 ### 👵 | 88 years old, frail

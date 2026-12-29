@@ -262,8 +262,8 @@ export const STUDY = {
   dissection:{course:[
     {when:'Seconds', text:'An intimal tear lets blood split the aortic wall into a false lumen. Sudden tearing pain, maximal at onset, radiating to the back.'},
     {when:'Minutes to hours', text:'The dissection propagates. Type A can tear back to the root: aortic regurgitation, coronary occlusion (often RCA: inferior STEMI), rupture into the pericardium (tamponade), stroke, limb or gut ischemia.'},
-    {when:'Without surgery', text:'Type A mortality is about 1 to 2% per hour in the first 48 hours.'}],
-    use:['Beta-blocker first (esmolol or labetalol) to HR under 60, then a vasodilator (nicardipine, nitroprusside) to SBP 100 to 120', 'Analgesia (opioid) to reduce sympathetic drive', 'Emergency surgery for type A'],
+    {when:'Without surgery', text:'About 1 in 4 patients with type A die within 48 hours (0.5% every hour). Of those sent to surgery at once, about 1 in 23 do.'}],
+    use:['Beta-blocker first (esmolol or labetalol) to HR 60 to 80, then a vasodilator (nicardipine, nitroprusside) to SBP 100 to 120', 'Analgesia (opioid) to reduce sympathetic drive', 'Emergency surgery for type A'],
     avoid:['Vasodilators before beta-blockade (reflex tachycardia raises wall shear stress)', 'Anticoagulants and antiplatelets (it may look like an MI)', 'Pericardiocentesis for tamponade from dissection except as a last-resort bridge (can worsen bleeding)']},
 
   mrpap:{course:[
