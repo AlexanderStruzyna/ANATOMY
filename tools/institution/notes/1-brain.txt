@@ -1,7 +1,7 @@
 // Explanations for treatments and tests in the guided lessons. How this file works: README.md in this folder.
 
 # Pressure in the head
-=== /external ventricular drain|\bEVD\b|ventriculostomy/i | not: /wean|clamp trial|cultures|send CSF|remove/i
+=== /external ventricular drain|\bEVD\b|ventriculostomy/i | not: /wean|clamp trial|cultures|send CSF|remove/i | name: a brain drain (EVD)
 why: The brain makes about 20 mL of fluid an hour, day and night. When blood or swelling blocks the way out, the ventricles fill like a blocked sink and press on the brain from inside. A thin tube into the ventricle lets the extra run out and shows the pressure at the same time.
 how: The chamber hangs at a chosen height. Fluid runs out only when the pressure in the head is higher than that.
 how: Put the zero mark level with the opening of the ear. Check it again after every change of the bed.
@@ -14,7 +14,7 @@ num: A pressure above 22 mm Hg that lasts is treated.
 err: Raising the bed with the drain open. The head is now above the chamber, too much runs out, and veins on the brain can tear.
 src: Neurocritical Care Society on ventricular drains | https://pubmed.ncbi.nlm.nih.gov/26738503/
 
-=== /ICP monitor|pressure monitor in the skull|intracranial pressure monitor|\(bolt\)/i | not: /remove/i
+=== /ICP monitor|pressure monitor in the skull|intracranial pressure monitor|\(bolt\)/i | not: /remove/i | name: a pressure probe in the skull
 why: A patient in a coma cannot tell you that the head hurts more. The pupil changes late, when the brain is already pushed down. A thin probe shows the pressure hours earlier, and together with the arterial line it shows how much pressure is left to push blood into the brain.
 how: Perfusion pressure is the mean arterial pressure minus the pressure in the head. Set the zero of the arterial line at the ear as well.
 how: Rising? First the simple things: head up, neck straight, tube ties loose, no pain, no fever, normal carbon dioxide.
@@ -26,7 +26,7 @@ err: Treating the number without a look at the patient, the zero point and the w
 src: Brain Trauma Foundation guideline | https://pubmed.ncbi.nlm.nih.gov/27654000/
 src: Step by step plan of 42 experts (SIBICC) | https://pubmed.ncbi.nlm.nih.gov/31659383/
 
-=== /hyperventilation/i | not: /absence|spell|3 minutes|central neurogenic/i
+=== /hyperventilation/i | not: /absence|spell|3 minutes|central neurogenic/i | name: fast breathing to lower the brain pressure
 why: Carbon dioxide opens the arteries of the brain. Breathe faster and it falls, the arteries tighten within a minute, and the head holds less blood. That buys a few minutes. The price is less blood for brain that is already short of it.
 how: Only with signs of herniation: a wide pupil that does not react, stiff straight arms, a slow pulse with a high pressure.
 how: Squeeze the bag about 20 times a minute in an adult instead of 10.
@@ -37,7 +37,7 @@ num: Long hyperventilation down to 25 mm Hg or less is advised against: it starv
 err: Leaving the fast rate on after the danger is over, or bagging too fast without noticing it.
 src: Brain Trauma Foundation guideline | https://pubmed.ncbi.nlm.nih.gov/27654000/
 
-=== /(repeat|second|new|follow-up|control) CT|repeat the (head )?CT|watch,? and repeat/i | not: /MRI/i | sim: brain-sim whole vascular nervous-system
+=== /(repeat|second|new|follow-up|control) CT|repeat the (head )?CT|watch,? and repeat/i | not: /MRI/i | sim: brain-sim whole vascular nervous-system | name: a second CT
 why: The bleeding is not always over at the first scan. It grows mostly in the first hours. A second scan at a set time shows it before the patient has to pay for it.
 how: When: about 6 hours after the first. At once when the patient gets worse, earlier with blood thinners.
 how: Lay the same slices side by side. Is the clot thicker, has the midline moved, are the fluid spaces smaller?
@@ -47,7 +47,7 @@ how: It did not: write that down, and ask when low-dose heparin against leg clot
 num: A fall of 2 points on the coma scale means worse, whatever the clock says.
 err: Waiting for the planned scan while the patient gets sleepier.
 
-=== /evacuation of (the )?pus|craniotomy and washout|empyema/i | sim: brain-sim
+=== /evacuation of (the )?pus|craniotomy and washout|empyema/i | sim: brain-sim | name: surgery for pus in the skull
 why: Pus under the dura has nothing to stop it. It spreads over half the brain within hours, closes the veins, and starts seizures. No antibiotic gets there in time or in a high enough dose.
 how: A wide opening in the bone lets the surgeon wash out every pocket, also the one between the two halves of the brain.
 how: Send pus for germs that need air and germs that do not, before it touches anything else.
@@ -57,7 +57,7 @@ how: New weakness, fever or sleepiness: a new MRI. Pus likes to come back in a c
 err: Doing a lumbar puncture first. With pressure on one side of the brain it can pull the brain down.
 
 # Aneurysm and bleeding around the brain
-=== /nimodipine/i
+=== /nimodipine/i | name: nimodipine
 why: It closes calcium channels. That relaxes small arteries and also protects the nerve cells themselves in the days after the bleed. The big arteries look the same on the scan afterward: it protects the brain, it does not cure the spasm.
 how: 60 mg every 4 hours by mouth or feeding tube, for 21 days, starting on the first day.
 how: Measure the pressure before each dose and again within the hour.
@@ -69,7 +69,7 @@ err: Stopping it at the first low pressure. Half the dose, twice as often, usual
 src: British aneurysm nimodipine trial | https://pubmed.ncbi.nlm.nih.gov/2496789/
 src: AHA/ASA guideline 2023, subarachnoid hemorrhage | https://pubmed.ncbi.nlm.nih.gov/37212182/
 
-=== /lumbar drain/i | on: /subarach|\bSAH\b|aneurysm|vasospasm|spasm|perimesen|artery|bleed/i
+=== /lumbar drain/i | on: /subarach|\bSAH\b|aneurysm|vasospasm|spasm|perimesen|artery|bleed/i | name: a drain in the lower back
 why: Old blood around the arteries at the base of the brain makes them tighten days later. A thin tube low in the back, far below the end of the cord, lets the bloody fluid run out and clears the clot sooner.
 how: A scan first: no mass, no blocked ventricle, and open spaces at the base. Otherwise the drain pulls the brain down.
 how: Check blood thinners, platelets and clotting.
@@ -81,7 +81,7 @@ num: EARLYDRAIN trial, 287 patients: a poor outcome after 6 months in 33% with t
 err: Leaving it open when the bed is raised. Headache, double vision and sleepiness mean that too much has run out.
 src: EARLYDRAIN trial | https://pubmed.ncbi.nlm.nih.gov/37330974/
 
-=== /induced hypertension|raise the (blood )?pressure (on purpose|for)/i
+=== /induced hypertension|raise the (blood )?pressure (on purpose|for)/i | name: raising the blood pressure on purpose
 why: A tight artery lets less blood through. When the brain cannot open its small vessels any wider, the flow follows the pressure. More pressure pushes blood through the narrow stretch until the spasm fades, about two weeks after the bleed.
 how: Only after the aneurysm is closed, and only for a new weakness or a loss of alertness.
 how: Look for other reasons first: glucose, sodium, fever, a seizure, too much fluid in the ventricles, a new bleed. CT and CT angiogram.
@@ -93,7 +93,7 @@ num: The danger time is day 4 to 14 after the bleed.
 err: Raising the pressure to prevent spasm in a patient without symptoms. It does not help and it harms.
 src: AHA/ASA guideline 2023, subarachnoid hemorrhage | https://pubmed.ncbi.nlm.nih.gov/37212182/
 
-=== /\bcoiling|coil (the|embol)/i | sim: brain-sim nervous-system vascular
+=== /\bcoiling|coil (the|embol)/i | sim: brain-sim nervous-system vascular | name: coiling an aneurysm
 why: Only a fragile clot closes the hole in the aneurysm. Every heartbeat pulls at it, and a second bleed is worse than the first. Soft platinum coils fill the sac from inside: the blood stands still, clots, and the pressure no longer reaches the weak wall.
 how: As early as possible, best within 24 hours of the bleed.
 how: Under general anesthesia: no cough, no movement.
@@ -106,7 +106,7 @@ err: Thinking that the danger is over. Spasm and blocked ventricles are still ah
 src: ISAT trial | https://pubmed.ncbi.nlm.nih.gov/16139655/
 src: AHA/ASA guideline 2023, subarachnoid hemorrhage | https://pubmed.ncbi.nlm.nih.gov/37212182/
 
-=== /\bclipping|clip the aneurysm/i | sim: brain-sim nervous-system vascular
+=== /\bclipping|clip the aneurysm/i | sim: brain-sim nervous-system vascular | name: clipping an aneurysm
 why: A small titanium clip across the neck shuts the sac off from the outside, where the wall is still strong. It stays for life. In the same operation the surgeon can take out a clot that presses on the brain.
 how: Often chosen for a large clot in the brain, a wide neck, a branch that leaves from the sac, or an aneurysm of the middle cerebral artery.
 how: A bone flap, then along the natural folds of the brain under the microscope, so that little brain is touched.
@@ -117,7 +117,7 @@ num: Over the years, clips needed a second treatment less often than coils.
 err: Waiting for a better day. The second bleed comes early, most often in the first 24 hours.
 src: ISAT, 18 years later | https://pubmed.ncbi.nlm.nih.gov/25465111/
 
-=== /\bWEB device|woven endobridge/i
+=== /\bWEB device|woven endobridge/i | name: a WEB device in an aneurysm
 why: A small basket of fine wire mesh opens inside the sac and covers its mouth. Blood no longer swirls inside, so it clots. Nothing stays behind in the normal artery, so strong drugs against platelets are often not needed for long.
 how: Made for an aneurysm with a wide neck at a fork of the artery.
 how: The sac is measured in two directions. The basket is chosen a little wider than the sac, so that it holds.
@@ -129,7 +129,7 @@ num: After 5 years, 87 of 100 sacs were closed well enough, 58 completely, and n
 err: Choosing it too small. It turns or sinks, and blood finds a way around.
 src: WEB-IT study, 5 years | https://pubmed.ncbi.nlm.nih.gov/37355252/
 
-=== /middle meningeal/i
+=== /middle meningeal/i | name: closing the artery of the dura
 why: A chronic subdural hematoma lives on a thin skin of fragile new vessels that leak again and again. They are fed by the middle meningeal artery, which supplies the covering and not the brain. Close it, and the leak dries up.
 how: A large clot with weakness or sleepiness needs burr holes first. The catheter takes no pressure away today.
 how: From the groin or the wrist into the outer neck artery, then into the meningeal artery.
@@ -142,7 +142,7 @@ src: EMBOLISE trial | https://pubmed.ncbi.nlm.nih.gov/39565988/
 src: STEM trial | https://pubmed.ncbi.nlm.nih.gov/39565980/
 
 # Care of the sick brain
-=== /swallow(ing)? (screen|test|check)/i
+=== /swallow(ing)? (screen|test|check)/i | name: a swallow test
 why: The muscles of the throat get their orders from the brain and the brainstem. After a stroke or a head injury they can close the airway too late, and a sip runs into the lungs. Often there is no cough to warn you: silent aspiration.
 how: Nothing by mouth until it is done, tablets included.
 how: Awake, upright and able to hold the head? If not, wait and try again later.
@@ -155,7 +155,7 @@ err: Trusting the gag reflex. It can be there in a patient who aspirates, and mi
 src: Swallowing after stroke, review of 24 studies | https://pubmed.ncbi.nlm.nih.gov/16269630/
 src: AHA/ASA guideline 2026, ischemic stroke | https://pubmed.ncbi.nlm.nih.gov/41582814/
 
-=== /treat the glucose|glucose (goal|target|control)|140 to 180/i | not: /ventilator|mobiliz|podiatry|foot care/i
+=== /treat the glucose|glucose (goal|target|control)|140 to 180/i | not: /ventilator|mobiliz|podiatry|foot care/i | name: the glucose goal
 why: The brain lives on sugar and has no store. Low sugar starves it within minutes. High sugar turns to acid in cells without oxygen, opens leaky vessels further and feeds infection. The safe place is in between.
 how: Measure every 1 to 4 hours, always from the same place: finger, vein or artery.
 how: Twice above 180 mg/dL: start insulin. In a patient with low pressure or swelling, by vein, because the skin takes it up unevenly.
@@ -168,7 +168,7 @@ err: Aiming too low. In NICE-SUGAR severe low sugar came in 6.8% with the tight 
 src: NICE-SUGAR trial | https://pubmed.ncbi.nlm.nih.gov/19318384/
 src: SHINE trial | https://pubmed.ncbi.nlm.nih.gov/31334795/
 
-=== /clot prevention|leg sleeves|compression sleeves|pneumatic compression|(DVT|VTE) (prophylaxis|prevention)|LMWH prophylaxis/i | not: /turning every|skin checks/i
+=== /clot prevention|leg sleeves|compression sleeves|pneumatic compression|(DVT|VTE) (prophylaxis|prevention)|LMWH prophylaxis/i | not: /turning every|skin checks/i | name: prevention of clots in the legs
 why: A leg that does not move does not pump. Blood stands still in the deep veins, and after an injury, a bleed or an operation it clots more easily. The sleeves squeeze the calves in turn and keep it moving. Low-dose heparin slows the chain that makes fibrin.
 how: Sleeves on both legs from the first day, day and night, until the patient walks.
 how: Look at the skin under them twice a day. Not over an open wound, a known clot, or a leg with a blocked artery.
@@ -181,7 +181,7 @@ err: Relying on elastic stockings. After a stroke they did not prevent clots, an
 src: CLOTS 3 trial | https://pubmed.ncbi.nlm.nih.gov/26418530/
 src: Neurocritical Care Society on clot prevention | https://pubmed.ncbi.nlm.nih.gov/26646118/
 
-=== /maximal safe resection/i
+=== /maximal safe resection/i | name: surgery for a brain tumor
 why: Fewer tumor cells left behind means more time, less pressure, and a sure diagnosis. But at the edge, tumor and working brain are mixed. The last bit is taken only where it costs no speech and no strength.
 how: MRI first, with maps of the speech and movement areas and the fibers between them. Dexamethasone brings the swelling down.
 how: A drink of 5-ALA some hours before makes a high-grade tumor glow pink under blue light.
