@@ -247,7 +247,7 @@ Pressure bag, watch the calf
 - Pressure of 80 to 90 is enough until the bleeding is stopped, but not with a brain injury.
 ~ Match the danger to the fix | Massive transfusion | g8
 Ionized calcium 0.8, weak heart => Calcium chloride 1 g
-Temperature 34 °C => Blood warmer and warm blankets
+Temperature 93.2 °F (34 °C) => Blood warmer and warm blankets
 Potassium 6.6 after old red cells => Calcium, insulin, fresher units
 Fibrinogen 90 => Cryoprecipitate
 @walk 9

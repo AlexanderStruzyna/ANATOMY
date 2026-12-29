@@ -2,17 +2,17 @@
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
 import * as C from './core.js?v=674';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, keyFor} from './info.js?v=674';
-import {CASES, GROUPS, caseById} from './cases.js?v=674';
-import {EXAMS, REVIEW} from './exam.js?v=674';
-import {QB} from './qbank.js?v=674';
+import {INFO, keyFor} from './info.js?v=676';
+import {CASES, GROUPS, caseById} from './cases.js?v=676';
+import {EXAMS, REVIEW} from './exam.js?v=676';
+import {QB} from './qbank.js?v=676';
 import {IMG, IMGP} from './images.js?v=674';
-import {initTreat} from './treat.js?v=674';
+import {initTreat} from './treat.js?v=676';
 import {initLearn} from './learn.js?v=674';
 import * as PGX from './pregui.js?v=674';
-import './travel.js?v=674';
+import './travel.js?v=676';
 import * as LAB from './labour.js?v=674';
-import * as TLM from './timeline.js?v=674';
+import * as TLM from './timeline.js?v=676';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -223,7 +223,7 @@ function hormones(day) {   // relative levels (0-1) for the chart: FSH, LH, estr
   const g = (x, m, s) => Math.exp(-(((x - m) / s) ** 2));
   return {fsh:0.35 + 0.25 * g(day, 3, 4) + 0.3 * g(day, 13.5, 0.9), lh:0.2 + 0.8 * g(day, 13.8, 0.8), e2:0.15 + 0.75 * g(day, 12.8, 2.4) + 0.35 * g(day, 21, 3.2), p4:0.05 + 0.85 * g(day, 21, 3.6)};
 }
-const PHASE = d => d <= 5 ? 'Menstrual phase: progesterone has fallen, the functional endometrium sheds. FSH rises to recruit follicles.' : d < 13 ? 'Follicular (proliferative) phase: the dominant follicle grows and makes estradiol; the endometrium thickens; cervical mucus becomes thin and stretchy.' : d <= 15 ? 'Ovulation: estradiol switches to positive feedback, the LH surge ruptures the follicle ~24–36 h after it starts. Fertile window: the 5 days before and the day of ovulation.' : d <= 26 ? 'Luteal (secretory) phase, a fairly fixed ~14 days (cycle-length differences come from the follicular phase): the corpus luteum makes progesterone; the endometrium becomes secretory; basal temperature rises ~0.3–0.5 °C. If pregnant, hCG keeps the corpus luteum alive.' : 'Late luteal: the corpus luteum regresses (corpus albicans), progesterone falls, spiral arteries constrict, and menses follows.';
+const PHASE = d => d <= 5 ? 'Menstrual phase: progesterone has fallen, the functional endometrium sheds. FSH rises to recruit follicles.' : d < 13 ? 'Follicular (proliferative) phase: the dominant follicle grows and makes estradiol; the endometrium thickens; cervical mucus becomes thin and stretchy.' : d <= 15 ? 'Ovulation: estradiol switches to positive feedback, the LH surge ruptures the follicle ~24–36 h after it starts. Fertile window: the 5 days before and the day of ovulation.' : d <= 26 ? 'Luteal (secretory) phase, a fairly fixed ~14 days (cycle-length differences come from the follicular phase): the corpus luteum makes progesterone; the endometrium becomes secretory; basal temperature rises ~0.5–0.9 °F (0.3–0.5 °C). If pregnant, hCG keeps the corpus luteum alive.' : 'Late luteal: the corpus luteum regresses (corpus albicans), progesterone falls, spiral arteries constrict, and menses follows.';
 const WEEK = w => w < 12 ? 'First trimester: organogenesis (embryonic weeks 3–8 after conception, i.e. gestational weeks 5–10, are the most sensitive to teratogens). hCG rises ~50–100% every 48 h early (a rise under ~35% in 48 h is worrying) and peaks at 8–10 weeks. Fetal heart visible from ~6 weeks on transvaginal ultrasound.' : w < 20 ? 'Second trimester: the uterus rises out of the pelvis (12 weeks). Quickening at 16–20 weeks. Anatomy scan at 18–22 weeks. BP lowest now.' : w < 28 ? 'Fundus at the umbilicus at 20 weeks. Viability ~22–24 weeks. Glucose screening at 24–28 weeks. After 20 weeks, lying flat compresses the IVC: tilt left.' : w < 37 ? 'Third trimester: anti-D at 28 weeks if Rh-negative; Tdap at 27–36 weeks; GBS swab at 36–37+6 weeks; cardiac output and plasma volume near their peak; watch BP for pre-eclampsia.' : 'Term: early 37–38+6, full 39–40+6, late 41–41+6 weeks. In a first pregnancy the head often engages before labor (lightening), the cervix ripens. Induction is offered at 41 weeks; at 39 weeks for some.';
 function renderCycle() {
   const host = $('#p-cyc'); const P = S.preg;
@@ -423,7 +423,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k;
-import('./tx.js?v=674').then(m => { TXN = k => m.TX[k]?.n || k; });
+import('./tx.js?v=676').then(m => { TXN = k => m.TX[k]?.n || k; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);

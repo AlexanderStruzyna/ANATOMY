@@ -344,7 +344,7 @@
 - Sepsis | Hypothermia is a bad sign in sepsis; look for a source.
 - Hypoglycemia | Low glucose can lower temperature.
 - Drug overdose | Sedatives and alcohol impair shivering.
-= Core temperature under 35 °C (severe under 28) with Osborn (J) waves, bradycardia and arrhythmias.
+= Core temperature under 95 °F (35 °C) (severe under 82.4 °F, 28 °C) with Osborn (J) waves, bradycardia and arrhythmias.
 * "Not dead until warm and dead": continue CPR and rewarm, ideally on ECMO for arrest.
 
 ## tca | Tricyclic antidepressant overdose

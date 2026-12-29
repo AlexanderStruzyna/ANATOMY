@@ -3,7 +3,7 @@
 // drugs and interventions, the patient worsens while you wait, and wrong choices can cause an arrest.
 // Effects are teaching approximations, not a physiological model. Doses follow current US guidelines.
 import {MEDS, MED_GROUPS} from './meds.js?v=674';
-import {PEARL} from './pearls.js?v=674';
+import {PEARL} from './pearls.js?v=676';
 
 // procedures and non-drip treatments (drugs come from meds.js)
 export const PROC = [
@@ -36,7 +36,7 @@ export const PROC = [
   ['neb', 'Albuterol nebulizer 10 to 20 mg', 'Shifts potassium into cells; adds to insulin.'],
   ['dialysis', 'Remove potassium (dialysis or binders)', 'Calcium and insulin only buy time. Hemodialysis or a binder actually removes potassium from the body.'],
   ['digifab', 'Digoxin immune Fab (DigiFab)', 'Antibody fragments bind digoxin. For dig toxicity with dangerous arrhythmias, K over 5 to 5.5, or end-organ damage.'],
-  ['rewarm', 'Active rewarming (warm fluids, forced air, ECMO if arrested)', 'Re-warm to over 32 °C. A cold heart responds poorly to drugs and shocks.'],
+  ['rewarm', 'Active rewarming (warm fluids, forced air, ECMO if arrested)', 'Re-warm to over 89.6 °F (32 °C). A cold heart responds poorly to drugs and shocks.'],
   ['ino', 'Inhaled nitric oxide', 'Dilates pulmonary vessels in ventilated lungs only, lowering PA pressure and RV afterload without dropping the systemic pressure.'],
   ['stopqt', 'Stop QT-prolonging drugs, fix K and Mg', 'Remove the trigger (antiarrhythmics, antipsychotics, macrolides, ondansetron, methadone); keep K over 4 and Mg over 2.'],
   ['cause', 'Find and treat the cause (Hs and Ts)', 'Hypovolemia, hypoxia, acidosis, hypo or hyperkalemia, hypothermia; tension pneumothorax, tamponade, toxins, thrombosis (coronary or pulmonary).'],
@@ -188,7 +188,7 @@ export const CH = {
     extreme:[s(['bipap', 'intubate'], 'SpO₂ 84 with flash edema: ventilate.'), s(['ntp', 'nicard'], 'Afterload reduction.'), s(['dobut'], 'Inotrope if hypotensive.'), s(['iabp', 'impella'], 'Mechanical support.'), s(['surgery'], 'Surgery.')],
     harm:{phenyl:{msg:'Raising afterload increases the regurgitant volume.', dmg:1.2}, fluid:{msg:'More volume worsens pulmonary edema.', dmg:0.8}},
     tx:0},
-  hypothermia:{goal:'Core temperature over 32 °C.',
+  hypothermia:{goal:'Core temperature over 89.6 °F (32 °C).',
     easy:[s(['rewarm'], 'Rewarming is the treatment; the bradycardia follows the temperature.')],
     medium:[s(['rewarm'], 'Active rewarming.'), s(['fluid'], 'Warm fluid: rewarming opens vessels and drops the pressure.')],
     extreme:[s(['rewarm'], 'Active external and internal rewarming.'), s(['fluid'], 'Warm IV fluid.'), s(['o2'], 'Oxygen.'), s(['ecmo'], 'If arrest develops, ECMO rewarming.')],

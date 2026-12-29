@@ -10,7 +10,7 @@ import * as C from './core.js?v=660';
 import {TL} from './tl1.js?v=660';
 import {TL2} from './tl2.js?v=660';
 import {TL3} from './tl3.js?v=660';
-import {TL4} from './tl4.js?v=660';
+import {TL4} from './tl4.js?v=676';
 
 const ALL = {...TL, ...TL2, ...TL3, ...TL4};
 const $ = s => document.querySelector(s);

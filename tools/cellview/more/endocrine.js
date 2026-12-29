@@ -75,7 +75,7 @@ S.push({id: 'storm', sim: SIM, lv: 'Organ', title: 'Thyroid storm: a body in ove
     G.text(700, 438, 'HR ' + hr + (af > .5 ? ' · fast AF' : ''), {fs: 14, col: hr > 120 ? '#ff6060' : '#9fb3c2'});
     if (tx > .05) G.swarm(8, 9, 40, 300, 340, 80, (x, y, i) => G.ion(x, y, ['β-bl', 'PTU', 'I', 'HC'][i % 4], '#5fe08a', 14, tx));
     const temp = (36.9 + grv * .6 + st * 3 - tx * 2.8 * st).toFixed(1);
-    G.readout(20, 420, 360, [['Temp ' + temp + '°C', temp > 38.5 ? '#ff6060' : '#5fe08a'], ['TSH ' + (grv > .3 ? '< 0.01' : '1.8') + '   Free T4 ' + (grv > .3 ? (60 + st * 30).toFixed(0) : '15') + ' pmol/L', grv > .3 ? '#ffb03a' : '#5fe08a'], [st > .3 && tx < .5 ? 'Delirium, vomiting, heart failure' : ' ', '#ffb090']], 15);
+    G.readout(20, 420, 360, [['Temp ' + (temp * 1.8 + 32).toFixed(1) + ' °F', temp > 38.5 ? '#ff6060' : '#5fe08a'], ['TSH ' + (grv > .3 ? '< 0.01' : '1.8') + '   Free T4 ' + (grv > .3 ? (60 + st * 30).toFixed(0) : '15') + ' pmol/L', grv > .3 ? '#ffb03a' : '#5fe08a'], [st > .3 && tx < .5 ? 'Delirium, vomiting, heart failure' : ' ', '#ffb090']], 15);
   }});
 
 S.push({id: 'pheo', sim: SIM, lv: 'Organ', title: 'Pheochromocytoma crisis: why alpha-block before beta-block', zin: 'hpa-organ',

@@ -42,7 +42,7 @@ export default [
  pearl:'A ferritin over 5 times normal with daily spikes should make you think of Still disease, and watch the platelets.',
  fx:[{mark:'lunate', at:{f:[0.5,0.5,0.5]}, k:'heat', r:[2,1.4,1.8], label:'Inflamed wrist'}, {mark:'femur', at:{sl:[0,0.06], f:[0.5,0.5,0.85]}, k:'effusion', r:[3,2.6,2], label:'Inflamed knee'}, {mark:'humerus', at:{sl:[0.9,1], f:[0.6,0.6,0.4]}, k:'heat', r:[2.6,2.6,2.6], label:'Inflamed shoulder'}], tx:['meds','meds2'],
  txn:{meds:['Anakinra (interleukin-1 blocker)', 'A daily injection that sits on the IL-1 receptor. Fever often stops within a day, which also supports the diagnosis.'], meds2:['Prednisone, as short as possible', 'Bridges the first weeks. Used in high dose at once if macrophage activation starts.']},
- sc:{k:'inflam', p:{title:'Macrophages pour out interleukin-1, 6 and 18 without a brake'}}, mon:[['Temperature', 37, 39.6, '°C', 37.1], ['Ferritin', 90, 11400, 'ng/mL', 900]], layers:'boneOnly', view:'whole', related:['ra-hand','reactive','jia']},
+ sc:{k:'inflam', p:{title:'Macrophages pour out interleukin-1, 6 and 18 without a brake'}}, mon:[['Temperature', 98.6, 103.3, '°F', 98.8], ['Ferritin', 90, 11400, 'ng/mL', 900]], layers:'boneOnly', view:'whole', related:['ra-hand','reactive','jia']},
 
 {id:'pttd', t:'Arch falling on one side: posterior tibial tendon dysfunction', r:'ankle', k:'tendon', a:'R', syn:'PTTD adult acquired flatfoot progressive collapsing foot deformity too many toes sign single heel raise navicular pain medial ankle',
  sum:'Pain behind the inner ankle, then a foot that slowly turns flat. Caught early, a brace and exercises stop it.',

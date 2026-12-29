@@ -370,7 +370,7 @@
 
 ## braindeath | Brain death
 @ brain-sim: ebd
-- Severe hypothermia | Core temperature must be over 36 °C before testing.
+- Severe hypothermia | Core temperature must be over 96.8 °F (36 °C) before testing.
 - Sedative or paralytic drug effect | Drug levels, enough half-lives, train-of-four twitches present.
 - Locked-in syndrome | Awake with vertical eye movements and blinking; reflexes of the brainstem partly present.
 - Severe metabolic derangement | Correct sodium, glucose, acid-base and endocrine problems first.

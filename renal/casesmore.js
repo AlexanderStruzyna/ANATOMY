@@ -1,7 +1,7 @@
 // More kidney cases (2026-12-09): device problems (blocked irrigation, forgotten stent, dialysis line infection, fistula
 // steal, CRRT filter clotting, a fallen-out suprapubic catheter), plus gentamicin toxicity, calciphylaxis, diuretic
 // resistance, drug hyperkalaemia, pyelonephritis in pregnancy and cystinuria. Same format as cases.js; appended to CASES.
-import {CASES} from './cases.js?v=674';
+import {CASES} from './cases.js?v=676';
 const SEPTIC = {temp:38.9, hr:118, sbp:84, dbp:46, rr:24};
 CASES.push(
   {id:'cbiblock', g:'Bladder and prostate', n:'Blocked bladder irrigation after TURP', sum:'Irrigation running, nothing draining, severe suprapubic pain.',
@@ -14,7 +14,7 @@ CASES.push(
     pearl:'With bladder irrigation, no outflow is never oliguria: it is a blocked catheter until proven otherwise. Stop the inflow, then unblock.',
     tx:{steps:[['bscan'], ['cbi'], ['bmp'], ['urology']], harm:{furo:'A diuretic adds more volume to a bladder that cannot drain.', lr:'Fluid will not unblock a catheter.'}}},
   {id:'stentforgot', g:'Obstruction and stones', n:'Forgotten encrusted ureteric stent', sum:'Stent placed 14 months ago, never removed: flank pain, infection, AKI.',
-    story:'48-year-old woman (real estate agent) had a right double-J stent for an obstructing stone during urosepsis 14 months ago and missed the removal appointment. Now right flank pain, fever 38.4, foul urine and creatinine 2.3 (baseline 0.8). X-ray shows the stent coated with calcification at both curls.',
+    story:'48-year-old woman (real estate agent) had a right double-J stent for an obstructing stone during urosepsis 14 months ago and missed the removal appointment. Now right flank pain, fever 101.1 °F (38.4 °C), foul urine and creatinine 2.3 (baseline 0.8). X-ray shows the stent coated with calcification at both curls.',
     v:{temp:38.4, hr:104, sbp:112, dbp:66}, lab:{cr:2.3, bun:36, k:4.9, wbc:15}, p:{gfrT:0.45, frac:0.02, dx:'obstr', cr0:0.8, obstr:0.5},
     vis:{hydro:'R', kid:{side:'R', pyelo:0.5, swell:1}, dev:['stentR'], urine:'#d0b070', urineA:0.85}, level:'body', focus:'ureR', img:'hydro_us',
     find:['Stent coated in crystal (calcium oxalate, struvite) and biofilm: blocked lumen and infection', 'Hydronephrosis above, often with stones forming on the curls', 'Fever and flank pain: an obstructed infected kidney is an emergency'],
@@ -23,7 +23,7 @@ CASES.push(
     pearl:'Every stent needs a removal date: a forgotten stent can quietly destroy a kidney.',
     tx:{steps:[['cultures', 'ctkub'], ['abx'], ['neph'], ['urology']], harm:{tamsulosin:'Nothing will pass: the stent itself is the problem.', furo:'Diuretics push more urine into a blocked kidney.'}}},
   {id:'hdline', g:'CKD, dialysis and transplant', n:'Dialysis catheter bloodstream infection', sum:'Rigors 20 minutes into dialysis through a tunneled line.',
-    story:'63-year-old man (office manager) on hemodialysis through a right IJ tunneled catheter for 5 months while his fistula matures. Twenty minutes into the session he has shaking chills, temperature 39.2, BP falling. Exit site slightly red with no pus.',
+    story:'63-year-old man (office manager) on hemodialysis through a right IJ tunneled catheter for 5 months while his fistula matures. Twenty minutes into the session he has shaking chills, temperature 102.6 °F (39.2 °C), BP falling. Exit site slightly red with no pus.',
     v:SEPTIC, lab:{cr:6.8, bun:52, k:5.2, wbc:17, lac:3.1}, p:{gfrB:8, sepsis:0.8, dx:'atn', cr0:6.8},
     iso:false, vis:{dev:['hd'], kid:{side:'both', shrink:1, scar:1}}, level:'body', focus:'kidR', img:'crrt',
     find:['Rigors starting soon after the line is flushed and blood pumped: bacteria shed from biofilm in the lumen', 'Staphylococcus aureus and coagulase-negative staphylococci most common, then Gram-negatives', 'Complications: endocarditis, septic thrombophlebitis, osteomyelitis and discitis'],
@@ -95,7 +95,7 @@ CASES.push(
     pearl:'Trimethoprim behaves like amiloride in the collecting duct: watch K when it is added to RAAS blockers.',
     tx:{steps:[['ecg', 'bmp'], ['calcium'], ['insdex'], ['albuterol'], ['holdace'], ['binder']], harm:{kiv:'Potassium is the problem.', kpo:'Potassium is the problem.'}}},
   {id:'pyelopreg', g:'Infection', n:'Pyelonephritis in pregnancy', sum:'24 weeks pregnant: right flank pain, fever, rigors.',
-    story:'27-year-old woman at 24 weeks of pregnancy with 2 days of right flank pain, fever 39.1, rigors and vomiting. Tender right renal angle. Untreated asymptomatic bacteriuria at her booking visit.',
+    story:'27-year-old woman at 24 weeks of pregnancy with 2 days of right flank pain, fever 102.4 °F (39.1 °C), rigors and vomiting. Tender right renal angle. Untreated asymptomatic bacteriuria at her booking visit.',
     v:{temp:39.1, hr:118, sbp:104, dbp:58, rr:22}, lab:{cr:0.9, wbc:18, lac:2.2}, p:{sepsis:0.4, dx:'normal', cr0:0.5},
     hydro:'R', vis:{hydro:'R', kid:{side:'R', pyelo:0.8, swell:1}, urine:'#d8c890', urineA:0.85}, level:'kidney', focus:'k_cortex', img:'pyelo_ct',
     find:['Progesterone relaxes the ureters and the uterus compresses them at the pelvic brim (right more than left): physiological hydronephrosis and urinary stasis', 'Untreated bacteriuria in pregnancy leads to pyelonephritis in up to about 30%', 'Normal creatinine in pregnancy is lower (about 0.4-0.7): 0.9 is already abnormal', 'Risk of sepsis, ARDS, preterm labor'],

@@ -808,7 +808,7 @@ window.CASEINDEX = {
 ["di_central","Liters of pale urine after pituitary surgery"],
 ["ards","P/F ratio of 80 on day 2 of pneumonia"],
 ["hypervent","Tingling fingers and a pH of 7.56"],
-["heatstroke","Collapsed at a summer marathon, 41.8 °C"],
+["heatstroke","Collapsed at a summer marathon, 107.2 °F (41.8 °C)"],
 ["cbd_stone","Jaundice, fever and right upper quadrant pain"],
 ["pancreatitis","Epigastric pain through to the back"],
 ["ugib","Black stools and a BUN of 62"],

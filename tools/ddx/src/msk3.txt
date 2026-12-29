@@ -17,7 +17,7 @@
 - Gout | Negatively birefringent needle-shaped urate crystals; triggers include diuretics, alcohol, dehydration and surgery.
 - Pseudogout (CPPD) | Positively birefringent rhomboid crystals, chondrocalcinosis, often the knee in older adults.
 - Reactive arthritis | Weeks after GI or genitourinary infection, with conjunctivitis or urethritis; sterile joint fluid.
-- Transient synovitis vs septic hip in a child | Kocher criteria: fever over 38.5 °C, refusal to bear weight, ESR over 40, white count over 12,000; more criteria means septic.
+- Transient synovitis vs septic hip in a child | Kocher criteria: fever over 101.3 °F (38.5 °C), refusal to bear weight, ESR over 40, white count over 12,000; more criteria means septic.
 - Prosthetic joint infection | Joint replacement with pain, wound drainage or sinus; aspirate before antibiotics.
 = Joint aspiration for cell count, Gram stain, culture and crystals; crystals do not rule out infection (they can coexist).
 
@@ -46,7 +46,7 @@
 - !Necrotizing fasciitis | Pain out of proportion, rapid spread, tense skin, crepitus, shock; surgical exploration is the test (LRINEC helps only to rule in).
 - Cellulitis | Superficial spreading redness without severe pain or systemic toxicity.
 - Pyomyositis | Muscle abscess (thigh) on MRI, often Staph aureus.
-- Charcot neuroarthropathy | Hot, swollen, deformed foot in neuropathy without an ulcer or fever; temperature 2 °C warmer than the other foot.
+- Charcot neuroarthropathy | Hot, swollen, deformed foot in neuropathy without an ulcer or fever; temperature 3.6 °F (2 °C) warmer than the other foot.
 - Diabetic foot osteomyelitis | Probe-to-bone positive, ulcer over 2 cm, ESR over 70.
 = MRI with bone biopsy for culture; necrotizing fasciitis is a surgical diagnosis.
 

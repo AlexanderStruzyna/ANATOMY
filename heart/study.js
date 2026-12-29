@@ -325,10 +325,10 @@ export const STUDY = {
     avoid:['Starting anticoagulation for the vegetation (no benefit, bleeding and hemorrhagic stroke risk)', 'Short or oral-only courses for Staph aureus bacteremia']},
 
   hypothermia:{course:[
-    {when:'Mild (32 to 35°C)', text:'Shivering, tachycardia, then slowing.'},
-    {when:'Moderate (28 to 32°C)', text:'Shivering stops, bradycardia, Osborn (J) waves, AF, confusion.'},
-    {when:'Severe (under 28°C)', text:'VF or asystole; rough handling can trigger VF.', set:{rhythm:'vf', hr:0, vit:{sbp:20, dbp:10}, vis:{qv:1}}}],
-    use:['Gentle handling, active rewarming (warm IV fluids, forced air, ECMO for arrest)', 'In arrest below 30°C: CPR, up to 3 shocks; hold drugs until 30°C, then double the interval until 35°C'],
+    {when:'Mild (89.6 to 95 °F, 32 to 35 °C)', text:'Shivering, tachycardia, then slowing.'},
+    {when:'Moderate (82.4 to 89.6 °F, 28 to 32 °C)', text:'Shivering stops, bradycardia, Osborn (J) waves, AF, confusion.'},
+    {when:'Severe (under 82.4 °F, 28 °C)', text:'VF or asystole; rough handling can trigger VF.', set:{rhythm:'vf', hr:0, vit:{sbp:20, dbp:10}, vis:{qv:1}}}],
+    use:['Gentle handling, active rewarming (warm IV fluids, forced air, ECMO for arrest)', 'In arrest below 86 °F (30 °C): CPR, up to 3 shocks; hold drugs until 86 °F (30 °C), then double the interval until 95 °F (35 °C)'],
     avoid:['Treating the bradycardia with atropine or pacing (it is physiological for the temperature)', 'Declaring death before rewarming ("not dead until warm and dead")']},
 
   digoxin:{course:[

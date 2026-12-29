@@ -175,7 +175,7 @@ export const MORE = [
     pearl:'Testing after going gluten-free gives false negatives: the gut heals and antibodies fall.',
     tx:{steps:[['labs'], ['egd'], ['gfd'], ['vitrepl']], harm:{pred:'Steroids are only for refractory disease; they mask a diagnosis that the diet treats.', lopera:'Slowing the bowel does not treat the flat villi.'}}},
   {id:'typhlitis', g:'Inflammation and infection', n:'Neutropenic enterocolitis (typhlitis)', sum:'Fever, right lower quadrant pain and a thickened cecum after chemotherapy.',
-    story:'34-year-old man (IT support technician) 10 days after induction chemotherapy for leukemia: neutrophils 0.1, fever 39 °C, watery diarrhea and right lower quadrant pain.',
+    story:'34-year-old man (IT support technician) 10 days after induction chemotherapy for leukemia: neutrophils 0.1, fever 102.2 °F (39 °C), watery diarrhea and right lower quadrant pain.',
     v:v({hr:124, sbp:96, dbp:54, t:39.2, rr:24}), g2:{hr:96, sbp:112, t:37.8}, lab:{ANC:'0.1', Plt:'18', Lactate:'2.8'},
     fx:[{from:0.655, to:0.71, type:2, amt:0.95}, {from:0.63, to:0.66, type:2, amt:0.6}], view:'col', hl:['Cecum', 'Ascending colon', 'Terminal ileum'],
     find:['Chemotherapy damage to the mucosa plus neutropenia lets bacteria invade the cecal wall', 'The cecum is most affected (distensible, poor blood supply)', 'Can progress to necrosis and perforation'],

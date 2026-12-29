@@ -4,7 +4,7 @@
 // the aorta, the stretched left ventricle, wet lungs, the arterial line and the numbers. Text and values: ecmodata.js.
 // One shared root file (not copied into the simulators). Loaded as <script type="module" src="../ecmo.js?v=N" data-sim="heart">.
 // three.js and the body load only when the window first opens. window.EcmoTypes = {open(id, step), close, list}; ?ecmo=<id>[&estep=n].
-import {TYPES, FILTERS, SOURCES} from './ecmodata.js?v=2';
+import {TYPES, FILTERS, SOURCES} from './ecmodata.js?v=676';
 const URLB = f => new URL(f, import.meta.url).href;
 let T, Orbit;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
