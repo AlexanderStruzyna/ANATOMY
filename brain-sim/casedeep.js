@@ -213,7 +213,7 @@ const EM={
 const WS={mech:['Border zones lie between the ACA, MCA and PCA territories (cortical) or between deep perforators and cortical branches (internal). They are the last fields to get flow, so they fail first when blood pressure falls, especially beyond a stenosis.'],
  look:['"Man in a barrel" (both shoulders and upper arms weak, hands and legs relatively strong), transcortical aphasia, cortical visual problems (Balint syndrome: cannot direct gaze or reach accurately).'],
  test:['Test shoulder abduction and hip flexion against hand grip on both sides; test visual reaching and scanning.'],
- ev:['After cardiac arrest: prevent fever (37.5 °C or less) for at least 72 hours; 91.4 °F (33 °C) was not better than 96.8 °F (36 °C) or normothermia (the TTM2 trial). Prognosticate no earlier than 72 hours with more than one test: absent pupil and corneal reflexes, bilaterally absent N20 SSEP waves, high NSE at 48 to 72 h, status myoclonus, diffuse anoxic injury on CT or MRI (ERC-ESICM 2021).'],
+ ev:['After cardiac arrest: prevent fever (99.5 °F, 37.5 °C or less) for at least 72 hours; 91.4 °F (33 °C) was not better than 96.8 °F (36 °C) or normothermia (the TTM2 trial). Prognosticate no earlier than 72 hours with more than one test: absent pupil and corneal reflexes, bilaterally absent N20 SSEP waves, high NSE at 48 to 72 h, status myoclonus, diffuse anoxic injury on CT or MRI (ERC-ESICM 2021).'],
  watch:['Keep MAP at target: drops in pressure enlarge watershed infarcts. Watch for myoclonus and seizures after anoxia.']};
 
 /* ---------------- case-specific notes (preset id) ---------------- */

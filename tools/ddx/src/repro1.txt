@@ -64,7 +64,7 @@
 - Endometritis | Fever after delivery with a tender uterus and foul lochia.
 - Group B strep carrier | Colonized but well; give penicillin in labor to prevent neonatal infection.
 - Appendicitis | Localized right-sided pain and tenderness; appendix moves up in pregnancy.
-= Maternal fever 39 °C, or 38 to 38.9 with fetal tachycardia, maternal white cells over 15,000 or purulent fluid; ampicillin plus gentamicin.
+= Maternal fever 102.2 °F (39 °C), or 100.4 to 102 °F (38 to 38.9 °C) with fetal tachycardia, maternal white cells over 15,000 or purulent fluid; ampicillin plus gentamicin.
 
 ## ptl | Preterm labor and rupture of membranes
 @ reproductive: ptl pprom insuff

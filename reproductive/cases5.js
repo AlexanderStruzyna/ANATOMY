@@ -61,7 +61,7 @@ export const MORE5 = [
     tx:{steps:[['ctg'], ['kb'], ['antiD']], harm:{wait:'Missing the 72-hour window risks sensitization and disease in future pregnancies.'}}},
 
   {id:'gbslabour', g:'Pregnancy and labor', sex:'F', n:'Group B strep carrier in labor: prophylactic antibiotics', sum:'IV penicillin during labor prevents early-onset neonatal GBS sepsis.',
-    story:'30-year-old at 39 weeks in active labor, 5 cm dilated, membranes intact. Vaginal-rectal swab at 36 weeks grew group B streptococcus. No penicillin allergy. Temperature 37.0.',
+    story:'30-year-old at 39 weeks in active labor, 5 cm dilated, membranes intact. Vaginal-rectal swab at 36 weeks grew group B streptococcus. No penicillin allergy. Temperature 98.6 °F (37.0 °C).',
     v:v({}), g2:{}, fhr:'normal',
     preg:{week:39, plac:'fundal', labor:1, dil:5, eff:80, station:-1}, hl:['fetus', 'vagina', 'cervix'], view:'belly',
     find:['About 1 in 4 women carry group B streptococcus in the vagina or rectum without symptoms', 'Early-onset neonatal GBS (first week): sepsis, pneumonia, meningitis, usually in the first 24 hours', 'Risk is higher with preterm labor, prolonged rupture of membranes, intrapartum fever, a previous baby with GBS, GBS bacteriuria in this pregnancy'],
@@ -72,7 +72,7 @@ export const MORE5 = [
     tx:{steps:[['penicillin'], ['ctg']], harm:{csection:'GBS carriage is not an indication for cesarean.', wait:'Without intrapartum antibiotics the baby\'s risk of early sepsis is much higher.'}}},
 
   {id:'secpph', g:'Obstetric emergencies', sex:'F', n:'Heavy bleeding 10 days after birth: secondary postpartum hemorrhage', sum:'Retained products and endometritis: antibiotics, then evacuation.',
-    story:'33-year-old, 10 days after a vaginal birth where the placenta was delivered "possibly incomplete". Bleeding has increased over 2 days with clots, offensive lochia, lower abdominal pain and a temperature of 38.2. Uterus tender and bigger than expected; cervical os open.',
+    story:'33-year-old, 10 days after a vaginal birth where the placenta was delivered "possibly incomplete". Bleeding has increased over 2 days with clots, offensive lochia, lower abdominal pain and a temperature of 100.8 °F (38.2 °C). Uterus tender and bigger than expected; cervical os open.',
     v:v({hr:108, sbp:108, dbp:64, t:38.2}), g2:{hr:84, t:37.0},
     preg:{pp:1, week:40, retained:1, ppH:6}, ov:[vagBleed(0.7, 'Heavy bleeding with clots')], hl:['uterus', 'endometrium'], view:'belly',
     find:['Secondary PPH: abnormal bleeding from 24 hours to 12 weeks after birth', 'Usually retained placental tissue and/or endometritis; rarer causes are a false aneurysm of the uterine artery, AV malformation and trophoblastic disease', 'Fever and offensive discharge mean infection'],

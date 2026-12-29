@@ -95,7 +95,7 @@ const NEWIV=[['abxAbs','Ceftriaxone + metronidazole (add vancomycin if post-surg
  ['thiamW','Thiamine 500 mg IV three times a day'],['gluW','Dextrose infusion'],['mgW','Replace magnesium'],['mriW','MRI brain'],
  ['lact','Lactulose until the bowels move'],['rifx','Add rifaximin 550 mg twice a day'],['precip','Find the trigger: tap the ascites, cultures, look for bleeding'],['airwayH','Intubate to protect the airway (grade 3 to 4)'],['benzH','Lorazepam for the agitation'],
  ['stopNL','Stop the antipsychotic'],['coolN','Active cooling'],['fluN','IV fluids; follow CK, potassium and kidneys'],['dantro','Dantrolene 1 to 2.5 mg/kg IV'],['bromo','Bromocriptine 2.5 mg every 6 to 8 h'],['benzN','Lorazepam for rigidity and agitation'],['haloN','More haloperidol for the agitation'],
- ['stopSer','Stop every serotonergic drug'],['benzS','Benzodiazepine'],['cypro','Cyproheptadine 12 mg, then 2 mg every 2 h'],['coolS','Active cooling (paralyze and intubate if over 41.1 °C)'],['fentS','Fentanyl for comfort'],
+ ['stopSer','Stop every serotonergic drug'],['benzS','Benzodiazepine'],['cypro','Cyproheptadine 12 mg, then 2 mg every 2 h'],['coolS','Active cooling (paralyze and intubate if over 106 °F, 41.1 °C)'],['fentS','Fentanyl for comfort'],
  ['sepsisP','Exclude infection, clot and seizures first'],['trigP','Reduce triggers: cluster care, pain relief before turning'],['propP','Propranolol 20 to 60 mg every 4 to 6 h'],['gabaP','Gabapentin'],['clonP','Clonidine or dexmedetomidine'],['morP','Morphine IV for an episode'],['haloP','Haloperidol for the episodes'],
  ['fvcM','Vital capacity and inspiratory force every 2 to 4 h'],['bipapM','Trial of BiPAP (early, before the CO₂ rises)'],['intubM','Intubate electively (20/30/40 rule)'],['plexM','Plasma exchange (5 exchanges)'],['ivigM','IVIG 2 g/kg over 2 to 5 days'],['stopM','Stop the drugs that worsen myasthenia'],['steM','High-dose steroid (after exchange or IVIG has started)'],['mgM','IV magnesium for the low level'],
  ['lpG','Lumbar puncture'],['fvcG','Vital capacity and inspiratory force every 4 h'],['ivigG','IVIG 0.4 g/kg daily for 5 days'],['plexG','Plasma exchange (4 to 5 exchanges)'],['intubG','Intubate electively (20/30/40 rule)'],['autoG','Continuous rhythm and BP monitoring'],['sterG','Steroids'],['suxG','Succinylcholine for the intubation'],
@@ -175,7 +175,7 @@ const row=(a,b)=>`<tr><td>${esc(a)}</td><td class="n">${esc(b)}</td></tr>`;
 {const _c=clinical;clinical=function(){if(!isX())return _c();
  const S=SC,M=M0(),t=S.t,st=xState(t),el=$('#clin');
  const vit=[vitBox('BP',st.sbp+'/'+Math.round(st.sbp*0.58),st.sbp>180||st.sbp<92?'bad':st.sbp>160?'warn':''),vitBox('HR',st.hr,st.hr>130||st.hr<45?'bad':st.hr>110?'warn':''),vitBox('RR',st.rr,st.rr>30||st.rr<9?'bad':st.rr>24?'warn':''),
-  vitBox('SpO2',st.spo+'%',st.spo<90?'bad':''),vitBox('Temp',(st.temp*9/5+32).toFixed(1)+' °F',(st.temp>=40?'bad':st.temp>38.3?'warn':'')+' bvx').replace('</strong>','</strong><em>'+(st.temp*9/5+32).toFixed(1)+' °F</em>'),vitBox('GCS',st.gcs,st.gcs<=8?'bad':st.gcs<=12?'warn':'')];
+  vitBox('SpO2',st.spo+'%',st.spo<90?'bad':''),vitBox('Temp',(st.temp*9/5+32).toFixed(1)+' °F',(st.temp>=40?'bad':st.temp>38.3?'warn':'')+' bvx').replace('</strong>','</strong><em>'+(st.temp).toFixed(1)+' °C</em>'),vitBox('GCS',st.gcs,st.gcs<=8?'bad':st.gcs<=12?'warn':'')];
  let h=`<div class="sum"><b>${esc(S.title)}</b><span class="note">${esc(fmtT(t))}</span></div>`;
  if(S.ai&&S.ai.summary)h+=`<p class="sum">${esc(S.ai.summary)}</p>`;
  h+=`<h2>Vitals</h2><div class="vit">${vit.join('')}</div>`;

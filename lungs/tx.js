@@ -3,9 +3,9 @@
 import {Sx, pbw, baseVent} from './phys.js?v=675';
 import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=675';
 import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=675';
-import {makeTX7} from './cases7.js?v=675';
-import {makeTX8} from './cases8.js?v=675';
-import {makeTX9} from './cases9.js?v=675';
+import {makeTX7} from './cases7.js?v=676';
+import {makeTX8} from './cases8.js?v=676';
+import {makeTX9} from './cases9.js?v=676';
 import {VS} from './path.js?v=675';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 

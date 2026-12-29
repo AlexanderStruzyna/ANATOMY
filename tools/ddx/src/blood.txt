@@ -156,7 +156,7 @@
 - Tumor fever | Lymphoma or leukemia itself can cause fever, but never assume it while neutropenic.
 - Transfusion reaction | Fever starts during or soon after a blood product and settles when it stops.
 - Typhlitis | Right lower quadrant pain, thick cecum on CT.
-= Temperature 38.3 °C once or 38.0 sustained with neutrophils under 500/µL; start broad antibiotics within the hour without waiting for a source.
+= Temperature 100.9 °F (38.3 °C) once or 100.4 °F (38.0 °C) sustained with neutrophils under 500/µL; start broad antibiotics within the hour without waiting for a source.
 
 ## addison | Adrenal crisis
 @ blood: addison
@@ -288,12 +288,12 @@
 
 ## heatstroke | Heat stroke
 @ blood: heatstroke
-- Sepsis | Fever with an infection source; usually not over 41 °C and no exertional or heat history.
+- Sepsis | Fever with an infection source; usually not over 105.8 °F (41 °C) and no exertional or heat history.
 - Neuroleptic malignant syndrome | Antipsychotic, rigidity.
 - Serotonin syndrome | Hours after serotonergic drugs with clonus, hyperreflexia and diarrhea.
 - Thyroid storm | Suppressed TSH with high free T4, goiter, AF.
 - Sympathomimetic toxicity | Cocaine, amphetamines or MDMA with dilated pupils and agitation.
-= Core temperature over 40 °C with CNS dysfunction after exertion or heat exposure; cool fast.
+= Core temperature over 104 °F (40 °C) with CNS dysfunction after exertion or heat exposure; cool fast.
 
 ## myeloprolif | Myeloproliferative neoplasm and marrow failure
 @ blood: pv myelofib aplastic hyperviscosity

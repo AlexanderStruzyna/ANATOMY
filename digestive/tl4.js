@@ -168,7 +168,7 @@ export const TL4 = {
 
   asuc:{st:[
     S('Months', 'Ulcerative colitis', 'Continuous mucosal inflammation spreading from the rectum upward; bloody diarrhea with urgency.', {k:0.4, cam:'col'}),
-    S('Arrival', 'Acute severe colitis', 'Truelove and Witts: 6 or more bloody stools a day plus one of HR over 90, temperature over 37.8, Hb under 10.5 or ESR over 30. Check for C. difficile and CMV.', {k:1, cam:'close'}),
+    S('Arrival', 'Acute severe colitis', 'Truelove and Witts: 6 or more bloody stools a day plus one of HR over 90, temperature over 100 °F (37.8 °C), Hb under 10.5 or ESR over 30. Check for C. difficile and CMV.', {k:1, cam:'close'}),
     U('Days', 'Toxic megacolon', 'Inflammation goes through all layers and paralyzes the muscle: transverse colon over 6 cm, systemic toxicity, perforation risk.', {k:1.2, fx:[{from:'caecum', to:'anus', type:2, amt:1}, {from:'tc', to:'sf', type:1, amt:2}], v:{hr:132, t:39}, lab:{CRP:'180', Alb:'2.2'}}),
     T('Day 1 to 3', 'IV steroids', 'IV methylprednisolone or hydrocortisone, VTE prophylaxis (high clot risk), fluids, stop opioids and anticholinergics.', {k:0.7, v:{hr:92}}),
     T('Day 3', 'Rescue or colectomy', 'Over 8 stools or CRP over 45 with 3 to 8 stools on day 3 predicts colectomy: rescue with infliximab or cyclosporine, or subtotal colectomy with ileostomy.', {k:0.2, v:{hr:80}}),

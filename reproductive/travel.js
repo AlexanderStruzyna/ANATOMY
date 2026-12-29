@@ -115,7 +115,7 @@ const JOURNEY = {
     [1, 'Day 20–21 · Hatching and implantation', 'The blastocyst hatches from the zona and attaches, usually high on the back wall. Syncytiotrophoblast invades the decidua and starts making hCG, which rescues the corpus luteum. hCG shows in blood ~8–11 days after ovulation; a urine test turns positive around the missed period.'],
   ]},
   sperm:{sex:'M', n:"Sperm's journey", stops:[
-    [0, 'Seminiferous tubules · ~64–74 days', 'Spermatogonia divide on the basement membrane; Sertoli cells (driven by FSH and high local testosterone from Leydig cells, driven by LH) nurse them through meiosis into spermatids and then spermatozoa. Needs ~2–3 °C below body temperature.'],
+    [0, 'Seminiferous tubules · ~64–74 days', 'Spermatogonia divide on the basement membrane; Sertoli cells (driven by FSH and high local testosterone from Leydig cells, driven by LH) nurse them through meiosis into spermatids and then spermatozoa. Needs ~3.6–5.4 °F (2–3 °C) below body temperature.'],
     [0.03, 'Rete testis', 'Straight tubules drain into the rete testis in the mediastinum, then 10–15 efferent ductules carry sperm (still immotile) into the epididymal head.'],
     [0.07, 'Epididymis · ~2 weeks', 'A 6-meter coiled duct. Sperm gain forward motility and the ability to fertilize; they are stored in the tail. Epididymitis makes this swollen and tender (Prehn sign: lifting may ease the pain).'],
     [0.18, 'Vas deferens up the spermatic cord', 'A thick muscular tube (feels like a cord of string in the scrotum: cut at vasectomy). At emission, sympathetic nerves (T10–L2, hypogastric) fire peristaltic waves that move sperm up through the inguinal canal into the pelvis.'],

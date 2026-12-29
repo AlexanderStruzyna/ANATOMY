@@ -244,7 +244,7 @@ S.push({id: 'pyelo', sim: SIM, lv: 'Organ', title: 'Urinary infection climbing t
     if (sep > .05) { G.flow(Math.round(8 * k + 1), 8, u => G.along([[330, 140], [600, 200], [620, 400]], u), .3, (x, y, i) => bug(G, x, y, i, sep)); G.swarm(10, 3, 560, 80, 80, 440, (x, y) => G.ion(x, y, 'LPS', '#ff6060', 11, sep * k)); G.label(620, 300, 'Bacteria and endotoxin in the blood', 820, 300, {fs: 13, col: '#ff9090', a: sep * k}); }
     if (tx > .05) G.swarm(10, 12, 150, 30, 500, 60, (x, y) => G.ion(x, y, 'Abx', '#5fe08a', 13, tx));
     const t = (37 + pye * 1.8 * k + sep * .4 * k).toFixed(1), map = Math.round(88 - sep * 30 * k);
-    G.readout(760, 60, 225, [['Temp ' + t + '°C', t > 38 ? '#ff6060' : '#5fe08a'], ['MAP ' + map, map < 65 ? '#ff6060' : '#5fe08a'], ['Urine: ' + (pye > .3 ? 'WBC casts' : cyst > .3 ? 'nitrite +, LE +' : 'clear'), cyst > .3 ? '#ffb03a' : '#9fb3c2']], 15);
+    G.readout(760, 60, 225, [['Temp ' + (t * 1.8 + 32).toFixed(1) + ' °F', t > 38 ? '#ff6060' : '#5fe08a'], ['MAP ' + map, map < 65 ? '#ff6060' : '#5fe08a'], ['Urine: ' + (pye > .3 ? 'WBC casts' : cyst > .3 ? 'nitrite +, LE +' : 'clear'), cyst > .3 ? '#ffb03a' : '#9fb3c2']], 15);
   }});
 
 S.push({id: 'ckd', sim: SIM, lv: 'Organ', title: 'Chronic kidney disease: bones, blood and acid', zin: 'glomerulus',

@@ -359,6 +359,6 @@ S.push({id: 'appendicitis', sim: SIM, lv: 'Organ', title: 'Appendicitis: why the
     G.label(930, 330, 'Appendicular artery (end artery)', 870, 110, {fs: 12});
     if (perf > .2 && tx < .5) { G.swarm(18, 5, 800, 470, 180, 110, (x, y, i) => G.dot(x, y, 5, '#d0c070', 0, perf)); G.label(860, 520, 'Perforation: pus and bacteria spill', 760, 585, {fs: 13, col: '#ff9090', a: perf}); }
     if (tx > .05) G.label(840, 440, 'Removed laparoscopically', 960, 560, {fs: 12, col: '#9ff0b0', a: tx});
-    G.readout(20, 520, 300, [['T ' + (37 + inf * 1.4 + perf * .8 - tx).toFixed(1) + '°C   WBC ' + Math.round(8 + inf * 7 + perf * 6 - tx * 8), inf > .3 ? '#ffb03a' : '#5fe08a']], 15);
+    G.readout(20, 520, 300, [['T ' + ((37 + inf * 1.4 + perf * .8 - tx) * 1.8 + 32).toFixed(1) + ' °F   WBC ' + Math.round(8 + inf * 7 + perf * 6 - tx * 8), inf > .3 ? '#ffb03a' : '#5fe08a']], 15);
   }});
 })();

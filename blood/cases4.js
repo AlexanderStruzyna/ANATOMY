@@ -33,8 +33,8 @@
     note: 'Aggressive fluid caused more fluid overload without better outcomes (WATERFALL trial). Feed early by mouth if tolerated.'});
   T('albumin_neph', 'Diuretic, ACE inhibitor and anticoagulation review', 'Specific', {d: 'Supportive care for nephrotic syndrome.', eff: {alb: 0.3}, t: 10080,
     note: 'Loop diuretic for edema, ACE inhibitor or ARB to cut protein loss, a statin, and anticoagulation if albumin is very low (especially membranous). A biopsy decides the specific treatment.'});
-  T('cooling', 'Rapid cooling', 'Support', {d: 'Cold-water immersion or evaporative cooling to below 39 °C within 30 minutes.', eff: {ck: -2000, lac: -2}, t: 30,
-    note: 'Cool first, transport second: every minute above 40 °C adds organ injury. Antipyretics do not work in heat stroke.'});
+  T('cooling', 'Rapid cooling', 'Support', {d: 'Cold-water immersion or evaporative cooling to below 102.2 °F (39 °C) within 30 minutes.', eff: {ck: -2000, lac: -2}, t: 30,
+    note: 'Cool first, transport second: every minute above 104 °F (40 °C) adds organ injury. Antipyretics do not work in heat stroke.'});
   T('rebreathe', 'Calm explanation and slow breathing', 'Support', {d: 'Reassure, treat the cause of the anxiety.', eff: {pco2: 10, ph: -0.12, ica: 0.2}, t: 30,
     note: 'Do not use a paper bag (can cause hypoxia). Hyperventilation is a diagnosis of exclusion: check for PE, DKA, sepsis and salicylate first.'});
   T('prone', 'Lung-protective ventilation and proning', 'Support', {d: '6 mL/kg ideal-body-weight breaths, plateau under 30, PEEP, prone 16 h a day if P/F < 150.', eff: {po2: 40, pco2: 4}, t: 960,
@@ -123,15 +123,15 @@
     tx: ['rebreathe'], bad: ['cagluc', 'ctpa', 'sedate'], smear: 'normo',
     next: [['Minutes', 'Slow breathing with reassurance; symptoms fade as CO2 recovers.'], ['Before discharge', 'Make sure the A–a gradient is normal and there is no other explanation.']]});
 
-  add('Ward and ICU chemistry', {id: 'heatstroke', n: 'Collapsed at a summer marathon, 41.8 °C', sex: 'M', age: 31,
-    story: 'A 31-year-old man (bank teller) collapsed at mile 22 on a hot day. He is confused, hot and dry, with a core temperature of 41.8 °C.',
+  add('Ward and ICU chemistry', {id: 'heatstroke', n: 'Collapsed at a summer marathon, 107.2 °F (41.8 °C)', sex: 'M', age: 31,
+    story: 'A 31-year-old man (bank teller) collapsed at mile 22 on a hot day. He is confused, hot and dry, with a core temperature of 107.2 °F (41.8 °C).',
     L: {rbc: 4.73, na: 131, k: 5.4, hco3: 15, bun: 28, cr: 2.1, glu: 70, ck: 18500, ast: 420, alt: 280, lac: 7.5, ph: 7.22, pco2: 30, plt: 92, inr: 1.7, fib: 150, dd: 6.0, phos: 5.6},
     man: ['rbc'], ctx: {},
     find: ['Lactic acidosis with low bicarbonate', 'CK 18,500: rhabdomyolysis', 'Low platelets, high INR, low fibrinogen, high D-dimer: DIC', 'AKI and rising transaminases: multi-organ injury'],
     dx: 'Exertional heat stroke with rhabdomyolysis, AKI, liver injury and DIC.',
-    why: 'Above about 40 °C, proteins and cell membranes fail, the gut leaks endotoxin and a sepsis-like inflammatory storm follows. Muscle breaks down, clotting is consumed, kidneys and liver are injured. Outcome depends on how fast the temperature comes down.',
+    why: 'Above about 104 °F (40 °C), proteins and cell membranes fail, the gut leaks endotoxin and a sepsis-like inflammatory storm follows. Muscle breaks down, clotting is consumed, kidneys and liver are injured. Outcome depends on how fast the temperature comes down.',
     tx: ['cooling', 'fluids', 'monitorq6', 'ffp'], bad: ['nsaid', 'warm'], smear: 'dic',
-    next: [['First 30 min', 'Cold-water immersion until 38.5–39 °C, then stop to avoid overshoot.'], ['Hours', 'Fluids for the rhabdomyolysis, treat potassium, replace clotting factors only if bleeding.'], ['Days', 'Liver tests can peak at 48–72 hours; watch kidneys and platelets.']]});
+    next: [['First 30 min', 'Cold-water immersion until 101.3–102.2 °F (38.5–39 °C), then stop to avoid overshoot.'], ['Hours', 'Fluids for the rhabdomyolysis, treat potassium, replace clotting factors only if bleeding.'], ['Days', 'Liver tests can peak at 48–72 hours; watch kidneys and platelets.']]});
 
   // ---------- liver, pancreas and gut ----------
   add('Liver, pancreas and gut', {id: 'cbd_stone', n: 'Jaundice, fever and right upper quadrant pain', sex: 'F', age: 64,

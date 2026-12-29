@@ -11,7 +11,7 @@
   const ASKED = new URLSearchParams(location.search), frame = $('#frame'), card = $('#card'), report = $('#report');
   const own = Object.hasOwn(window.SCHOOL_CASES, ASKED.get('case') || '') ? window.SCHOOL_CASES[ASKED.get('case')] : null, SKILL = own?.skill ? own : null;   // a skill lesson: written pages on one case of a simulator (skills.js)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=26', 'know.js?v=27', 'live.js?v=18', 'eye.js?v=18', 'drive.js?v=25', 'guide.js?v=25', ...(SKILL ? ['hands.js?v=18', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=676', 'know.js?v=676', 'live.js?v=18', 'eye.js?v=18', 'drive.js?v=25', 'guide.js?v=25', ...(SKILL ? ['hands.js?v=18', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {
@@ -197,12 +197,12 @@
     for (const x of d.body.querySelectorAll('*')) for (const a of [...x.attributes]) if (!(x.tagName === 'A' && a.name === 'href' && /^https:/.test(a.value))) x.removeAttribute(a.name);
     return el(tag, props, ...d.body.childNodes);
   }
-  const VITALS = [['hr', 'Heart rate', ''], ['bp', 'Blood pressure', ''], ['spo2', 'Oxygen', '%'], ['rr', 'Breaths a minute', ''], ['temp', 'Temperature', ' °C']];
+  const VITALS = [['hr', 'Heart rate', ''], ['bp', 'Blood pressure', ''], ['spo2', 'Oxygen', '%'], ['rr', 'Breaths a minute', ''], ['temp', 'Temperature', ' °F']];
   const note = (name, html, cls = '') => html ? el('section', {class: 'note ' + cls}, el('h2', {}, name), rich(html)) : null;
   const fold = (name, ...kids) => el('details', {class: 'fold'}, el('summary', {}, name), ...kids);
   const list = items => el('ul', {}, ...items.map(x => rich(x, 'li')));
   function step(s) {
-    const lone = C.steps.filter(x => x.kind === 'step'), n = lone.indexOf(s), h = s.how, facts = s.vit ? VITALS.filter(([k]) => s.vit[k] !== null && s.vit[k] !== undefined).map(([k, name, unit]) => [name, String(s.vit[k]).replace(/%$|\s*°C$/, '') + unit]) : s.facts || [];
+    const lone = C.steps.filter(x => x.kind === 'step'), n = lone.indexOf(s), h = s.how, facts = s.vit ? VITALS.filter(([k]) => s.vit[k] !== null && s.vit[k] !== undefined).map(([k, name, unit]) => [name, (k === 'temp' && +s.vit[k] < 60 ? (s.vit[k] * 1.8 + 32).toFixed(1) : String(s.vit[k]).replace(/%$|\s*°[CF]$/, '')) + unit]) : s.facts || [];
     page(el('p', {class: 'count'}, `Step ${n + 1} of ${lone.length}`, s.tag ? ` · ${s.tag}` : ''), rich(s.title, 'h1'),
       facts.length ? el('dl', {class: 'facts'}, ...facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {class: String(v).length > 12 ? 'long' : ''}, String(v))))) : null,
       s.html ? rich(s.html, 'div', {class: 'words'}) : null, s.li?.length ? list(s.li) : null,

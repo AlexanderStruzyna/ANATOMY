@@ -23,7 +23,7 @@ src: Guideline on enterocolitis in Hirschsprung disease | https://pubmed.ncbi.nl
 === /rapid rewarming|thaw/i | on: /frostbite|frozen/i
 why: Ice crystals tear the cells. When blood comes back, the damaged vessels clot. Thaw once, fast and completely. Slow thawing lets the crystals grow, and freezing again kills the tissue.
 how: Only when it surely will not freeze again.
-how: Moving water at 37 to 39 °C (98.6 to 102 °F), checked with a thermometer, until the skin is soft and red or purple. Often 30 minutes.
+how: Moving water at 98.6 to 102 °F (37 to 39 °C), checked with a thermometer, until the skin is soft and red or purple. Often 30 minutes.
 how: Strong pain relief beforehand. Thawing hurts.
 how: No rubbing, no fire, no heating pad: the skin cannot feel a burn.
 how: Dry it gently, pads between the toes, raise it, ibuprofen, tetanus.

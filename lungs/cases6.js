@@ -8,7 +8,7 @@ export const MORE6 = [
 
 {id:'air-leak', grp:'Airway and ventilator problems (DOPE)', t:'Air leak that will not stop: bronchopleural fistula on the ventilator', view:'right',
   sum:'A 59-year-old man (truck driver) with severe necrotizing pneumonia had a right pneumothorax drained 5 days ago. The water-seal chamber still bubbles with every ventilator breath, and the exhaled volume is far below the set volume.',
-  exam:['Ventilator: volume control, set VT 500 mL, exhaled VT 340 mL, RR 24, PEEP 12, FiO2 60%', 'Bubbling in the water seal through the whole breath cycle, worse in inspiration', 'SpO2 91%, HR 108, BP 112/64, T 38.3 °C', 'Drain secure at the skin, connections tight: the leak is from the lung, not the tubing'],
+  exam:['Ventilator: volume control, set VT 500 mL, exhaled VT 340 mL, RR 24, PEEP 12, FiO2 60%', 'Bubbling in the water seal through the whole breath cycle, worse in inspiration', 'SpO2 91%, HR 108, BP 112/64, T 100.9 °F (38.3 °C)', 'Drain secure at the skin, connections tight: the leak is from the lung, not the tubing'],
   cxr:'Right chest drain in place, small residual pneumothorax, dense right lower lobe consolidation with small lucencies (necrosis).',
   labs:'ABG: pH 7.29, PaCO2 56, PaO2 66 on FiO2 60%. WBC 19 ×10³/µL.',
   pat:{age:59, sex:'M', ht:178, wt:84, C:0.036, shunt:0.24, sedation:0.75, temp:38.3, HR0:104, vq:0.15, alveolarDead:0.35},
@@ -58,7 +58,7 @@ export const MORE6 = [
 
 {id:'ipa', grp:'Infection', t:'Fever that antibiotics do not touch: invasive aspergillosis', view:'right',
   sum:'A 52-year-old woman (piano teacher) with acute myeloid leukemia has had no neutrophils for 16 days. She has had fever for 6 days on piperacillin-tazobactam, and now has right-sided pleuritic pain and streaks of blood in her sputum.',
-  exam:['T 38.9 °C, RR 26, SpO2 90% on room air, HR 116, BP 104/62', 'Pleural rub over the right upper chest', 'No sputum to speak of: without neutrophils there is no pus'],
+  exam:['T 102 °F (38.9 °C), RR 26, SpO2 90% on room air, HR 116, BP 104/62', 'Pleural rub over the right upper chest', 'No sputum to speak of: without neutrophils there is no pus'],
   cxr:'X-ray: vague nodules only. CT: several dense nodules, the largest in the right upper lobe, each with a ring of ground glass (halo sign: bleeding around the nodule).',
   labs:'Neutrophils 0 ×10³/µL, platelets 18 ×10³/µL. Serum galactomannan index 1.9 (positive over 0.5). Beta-D-glucan high.',
   pat:{age:52, sex:'F', ht:166, wt:61, shunt:0.15, drive:1.35, temp:38.9, HR0:112, MAP0:76, Hb:8.1, pain:0.5, vq:0.12}, start:{},
@@ -107,7 +107,7 @@ export const MORE6 = [
 
 {id:'ludwig', grp:'Toxic and other', t:'Ludwig angina: neck infection closing the airway', view:'front',
   sum:'A 38-year-old man (line cook) with type 2 diabetes had a toothache in a lower molar for a week. Since yesterday the floor of his mouth has swollen, and he can no longer swallow or lie down.',
-  exam:['T 39.3 °C, RR 28, SpO2 94% on room air, HR 126, BP 108/64', 'Hard, wooden swelling under the jaw on both sides; tongue pushed up and back; mouth opens only 2 cm', 'Drooling, muffled voice, faint stridor when he turns his head', 'Redness spreading down the front of the neck'],
+  exam:['T 102.7 °F (39.3 °C), RR 28, SpO2 94% on room air, HR 126, BP 108/64', 'Hard, wooden swelling under the jaw on both sides; tongue pushed up and back; mouth opens only 2 cm', 'Drooling, muffled voice, faint stridor when he turns his head', 'Redness spreading down the front of the neck'],
   cxr:'Chest X-ray normal: check the mediastinum for widening. CT of the neck and chest only once the airway is safe: gas and swelling in both submandibular spaces.',
   labs:'WBC 21 ×10³/µL, glucose 342 mg/dL, lactate 2.8 mmol/L.',
   pat:{age:38, sex:'M', ht:176, wt:98, upper:0.45, stridor:0.7, drive:1.4, temp:39.3, HR0:98, MAP0:78, preload:0.6, pain:0.6}, start:{}, vs:{posture:'upright'},

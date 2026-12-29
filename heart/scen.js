@@ -1,10 +1,10 @@
 import {SCEN2} from './scen2.js?v=674';
 import {SCEN3} from './scen3.js?v=674';
-import {SCEN4} from './scen4.js?v=674';
+import {SCEN4} from './scen4.js?v=676';
 import {SCEN5} from './scen5.js?v=674';
 import {SCEN6} from './scen6.js?v=674';
 import {SCEN7} from './scen7.js?v=674';
-import {deepen} from './scen-deep.js?v=674';
+import {deepen} from './scen-deep.js?v=676';
 // ICU cardiac scenarios. Each sets the rhythm, vital signs and haemodynamics, what happens to the 3D heart,
 // and the key findings, management and pitfalls. Study aid only: check your local protocols and current guidelines.
 // vis: inf / kin (coronary territories lad, lcx, rca), dil [RA,RV,LA,LV] in fractions, eff (pericardial fluid, cm),
@@ -343,9 +343,9 @@ export const SCEN = [
  watch:['Left-sided vegetations embolize to the brain, kidneys and spleen']},
 
 {id:'hypothermia', g:'Electrolytes, drugs and pacing', title:'Severe hypothermia (Osborn waves)', rhythm:'sbrady', hr:38, vit:V({hr:38, sbp:84, dbp:50, spo2:90, ci:1.8}), lead:'V4', mods:{jwave:true, longQT:true}, view:'front',
- sum:'Core temperature under 30°C slows conduction: bradycardia, J (Osborn) waves, long intervals, and a heart prone to VF when handled.',
+ sum:'Core temperature under 86 °F (30 °C) slows conduction: bradycardia, J (Osborn) waves, long intervals, and a heart prone to VF when handled.',
  find:['J waves at the end of the QRS, bradycardia, prolonged PR, QRS and QT', 'AF and VF risk rises as temperature falls'],
- mgmt:['Gentle handling, active rewarming (warm fluids, forced air, ECMO for arrest)', 'In arrest: CPR; defibrillation may fail below 30°C; "not dead until warm and dead"'], watch:['Rewarming shock and hyperkalemia'],
+ mgmt:['Gentle handling, active rewarming (warm fluids, forced air, ECMO for arrest)', 'In arrest: CPR; defibrillation may fail below 86 °F (30 °C); "not dead until warm and dead"'], watch:['Rewarming shock and hyperkalemia'],
  tx:[{label:'Active rewarming', set:{rhythm:'nsr', hr:76, mods:{}, vit:{hr:76, sbp:110, dbp:66, spo2:96, ci:2.6}}, note:'Waves and intervals normalize as the core warms.'}]},
 
 {id:'digoxin', g:'Electrolytes, drugs and pacing', title:'Digoxin toxicity', rhythm:'mob1', hr:72, vit:V({hr:58, sbp:104, dbp:62}), lead:'V5', mods:{dig:true}, view:'front',
@@ -564,7 +564,7 @@ export const SCEN = [
  vit:V({hr:112, sbp:84, dbp:50, spo2:91, cvp:12, pas:34, pad:18, paop:18, ci:1.8, svo2:52, rr:16}), lead:'II', st:'isch', vis:{kin:{lad:0.6, lcx:0.6, rca:0.6}}, view:'front',
  sum:'Pulses are back after 18 minutes of VF arrest. The next hours decide the outcome: the brain, heart and every other organ have been without flow (post-cardiac arrest syndrome), and the heart is stunned.',
  find:['Hypotension from myocardial stunning and vasodilation (an inflammatory, sepsis-like state)', 'Comatose; lactate high; ECG may show diffuse ischemia or a STEMI', 'Risk of re-arrest, seizures, fever and hypoxic brain injury'],
- mgmt:['Airway and ventilation: SpO₂ 90 to 98%, normal PaCO₂ (35 to 45); avoid hyperoxia and hyperventilation', 'MAP 65 or more (many aim higher), fluids then norepinephrine; dobutamine for low output', '12-lead ECG: emergency angiography for STEMI or a likely cardiac cause with shock', 'Temperature control: actively prevent fever (37.5°C or less) for at least 36 hours, longer if still unresponsive; some centers cool to 33 to 36°C', 'Glucose 140 to 180; treat seizures; neuroprognosis no earlier than 72 hours after normothermia'],
+ mgmt:['Airway and ventilation: SpO₂ 90 to 98%, normal PaCO₂ (35 to 45); avoid hyperoxia and hyperventilation', 'MAP 65 or more (many aim higher), fluids then norepinephrine; dobutamine for low output', '12-lead ECG: emergency angiography for STEMI or a likely cardiac cause with shock', 'Temperature control: actively prevent fever (99.5 °F, 37.5 °C or less) for at least 36 hours, longer if still unresponsive; some centers cool to 91.4 to 96.8 °F (33 to 36 °C)', 'Glucose 140 to 180; treat seizures; neuroprognosis no earlier than 72 hours after normothermia'],
  watch:['Hypotension and hypoxia after ROSC worsen brain injury', 'Shivering during temperature control raises oxygen demand'],
  tx:[{label:'Norepinephrine, ventilate to targets', set:{hr:98, vit:{hr:98, sbp:110, dbp:64, spo2:96, ci:2.2, svo2:62}}, note:'MAP above 65 and normal oxygen and CO₂.'},
      {label:'Angiography and recovery of stunning', set:{rhythm:'nsr', hr:86, st:null, vis:{kin:{lad:0.85, lcx:0.85, rca:0.85}}, vit:{hr:86, sbp:118, dbp:70, spo2:97, ci:2.7, svo2:68}}, note:'Stunned muscle recovers over 24 to 72 hours.'}]},
@@ -645,7 +645,7 @@ export const SCEN = [
 {id:'storm', g:'Electrolytes, drugs and pacing', title:'Thyroid storm with atrial fibrillation', rhythm:'af', hr:156,
  vit:V({hr:156, sbp:148, dbp:58, spo2:95, cvp:9, paop:18, ci:4.4, svr:700, svo2:76, rr:28}), lead:'II', vis:{qa:true, dil:[0.1, 0.05, 0.12, 0.1]}, view:'front',
  sum:'A 36-year-old with untreated Graves disease has fever, agitation, vomiting and fast AF after an infection. Thyroid hormone drives a high-output state that can turn into heart failure.',
- find:['Fast AF, wide pulse pressure, warm skin, fever 40 °C', 'High cardiac output, low SVR on the PA catheter', 'Burch-Wartofsky score 45 or more suggests storm'],
+ find:['Fast AF, wide pulse pressure, warm skin, fever 104 °F (40 °C)', 'High cardiac output, low SVR on the PA catheter', 'Burch-Wartofsky score 45 or more suggests storm'],
  mgmt:['Beta-blocker (propranolol also lowers T4 to T3 conversion); esmolol if unstable', 'Thionamide (PTU or methimazole), then iodine at least 1 hour later', 'Hydrocortisone, cooling (acetaminophen; avoid aspirin, which frees thyroid hormone), treat the trigger'],
  watch:['Beta-blockers can precipitate collapse if thyrotoxic cardiomyopathy with low output is present: echo first if possible', 'AF usually reverts once euthyroid; anticoagulate by stroke risk'],
  tx:[{label:'Propranolol, PTU, iodine, hydrocortisone', set:{hr:96, vit:{hr:96, sbp:128, dbp:70, ci:3.4, svr:950, rr:20}}, note:'Rate slows as the adrenergic drive and hormone levels fall.'}]},

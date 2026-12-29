@@ -92,7 +92,7 @@ const row=(a,b)=>`<tr><td>${esc(a)}</td><td class="n">${esc(b)}</td></tr>`;
 {const _c=clinical;clinical=function(){if(!isNew())return _c();
  const S=SC,T=S.type,t=S.t,st=emState(t),el=$('#clin');const vit=[],img=[],tx=[],notes=[];
  vit.push(vitBox('BP',st.sbp+'/'+Math.round(st.sbp*0.6),st.sbp>170?'bad':st.sbp>150?'warn':''),vitBox('HR',st.hr,st.hr>130?'bad':st.hr>110?'warn':''),
-  vitBox('Temp',st.temp+' °C',st.temp>38.3?'warn':''),vitBox('RASS',(st.rass>0?'+':'')+st.rass,Math.abs(st.rass)>2?'warn':''));
+  vitBox('Temp',(st.temp*1.8+32).toFixed(1)+' °F',st.temp>38.3?'warn':''),vitBox('RASS',(st.rass>0?'+':'')+st.rass,Math.abs(st.rass)>2?'warn':''));
  if(T==='awd'){
   img.push(['Hours since the last drink',Math.round(t)+' h'],['CIWA-Ar',st.ciwa+(st.ciwa>=20?' (severe)':st.ciwa>=10?' (moderate)':' (mild)')],
    ['Stage',t<6?'Not yet withdrawing':t<24?'Tremor, sweating, anxiety (6 to 24 h)':t<48?'Seizure window and alcoholic hallucinosis (12 to 48 h)':st.dt?'Delirium tremens (48 to 96 h)':'Past the peak, settling'],

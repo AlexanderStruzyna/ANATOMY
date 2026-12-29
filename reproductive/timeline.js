@@ -9,9 +9,9 @@
 //   fx: animations (see stepfx.js); when a stage has none, they are worked out from the case and the stage's words.
 import * as C from './core.js?v=674';
 import {TL} from './tlrep.js?v=674';
-import {TL2} from './tlrep2.js?v=674';
+import {TL2} from './tlrep2.js?v=676';
 import {TL3} from './tlrep3.js?v=674';
-import {TX} from './tx.js?v=674';
+import {TX} from './tx.js?v=676';
 import * as FX from './stepfx.js?v=674';
 const {S} = C;
 const $ = s => document.querySelector(s);

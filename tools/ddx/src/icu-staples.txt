@@ -47,7 +47,7 @@
 - !Serotonin syndrome | Clonus and hyperreflexia, worse in the legs, within hours of a serotonergic drug.
 - !Neuroleptic malignant syndrome | Lead-pipe rigidity over days, very high creatine kinase, bradyreflexia.
 - !Sepsis or meningitis or encephalitis | Source, raised inflammatory markers, neck stiffness; lumbar puncture if in doubt.
-- !Heat stroke | Exertion or hot weather, temperature over 40 degrees C, often dry skin too.
+- !Heat stroke | Exertion or hot weather, temperature over 104 °F (40 °C), often dry skin too.
 - Alcohol or sedative withdrawal | Timeline from the last drink or dose, tremor, seizures.
 - Thyroid storm | Goiter, suppressed TSH, atrial fibrillation, a precipitant.
 = A delirious patient who is dry in the axillae with quiet bowel sounds, dilated unreactive pupils and urinary retention, after an antihistamine, tricyclic, antispasmodic or jimsonweed.
@@ -88,8 +88,8 @@
 - Sympathomimetic toxidrome | Sweating and mydriasis without clonus.
 - Thyroid storm | Goiter, suppressed TSH, atrial fibrillation.
 - Baclofen or alcohol withdrawal | Stopping an intrathecal pump or heavy drinking; rigidity and fever can mimic both syndromes.
-= The Hunter criteria: a serotonergic drug plus spontaneous, inducible or ocular clonus, or tremor with hyperreflexia, or hypertonia with a temperature over 38 degrees C and clonus.
-* Antipyretics do not work in any of these: the heat comes from muscle, so the answer is benzodiazepines, cooling and, above 40 degrees C, paralysis.
+= The Hunter criteria: a serotonergic drug plus spontaneous, inducible or ocular clonus, or tremor with hyperreflexia, or hypertonia with a temperature over 100.4 °F (38 °C) and clonus.
+* Antipyretics do not work in any of these: the heat comes from muscle, so the answer is benzodiazepines, cooling and, above 104 °F (40 °C), paralysis.
 
 ## snakebite-neuro | Weakness after a snakebite
 @ nervous-system: x6_snakebite

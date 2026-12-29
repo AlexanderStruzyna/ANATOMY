@@ -1,6 +1,6 @@
 import {MORE} from './cases2.js?v=674';
-import {MORE4} from './cases4.js?v=674';
-import {MORE5} from './cases5.js?v=674';
+import {MORE4} from './cases4.js?v=676';
+import {MORE5} from './cases5.js?v=676';
 import {MORE6} from './cases6.js?v=674';
 import {MORE7} from './cases7.js?v=674';
 // ICU vascular cases. Each case sets the vital signs (v), lesions on named vessels (les), body-wide

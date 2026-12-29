@@ -2,9 +2,9 @@
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
 import * as C from './core.js?v=674';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=674';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=676';
 import {AXES, axisByKey} from './axes.js?v=674';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=674';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=676';
 import {TX, TX_CATS} from './tx.js?v=674';
 import {QB} from './qbank.js?v=674';
 import {IMG, GIMG} from './images.js?v=674';

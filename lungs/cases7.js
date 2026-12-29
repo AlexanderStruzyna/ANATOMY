@@ -42,8 +42,8 @@ export const MORE7 = [
 
 {id:'bronchitis', grp:'Infection', t:'Acute bronchitis: "I need antibiotics for this cough"', view:'front',
   sum:'A 39-year-old man (bus mechanic) has had a cough for 9 days after a cold. The sputum turned from clear to yellow-green 4 days ago. He has no fever, eats normally and asks for "the Z-pack that worked last time".',
-  exam:['T 37.1 °C, HR 76, RR 16, BP 126/78, SpO2 98% on room air', 'A few coarse sounds that clear when he coughs; no crackles in one spot', 'No confusion, no breathlessness at rest', 'Lungs clear to tapping'],
-  cxr:'Normal. Not needed: heart rate under 100, breathing rate under 24, temperature under 38 °C and no focal chest signs make pneumonia very unlikely in a healthy adult.',
+  exam:['T 98.8 °F (37.1 °C), HR 76, RR 16, BP 126/78, SpO2 98% on room air', 'A few coarse sounds that clear when he coughs; no crackles in one spot', 'No confusion, no breathlessness at rest', 'Lungs clear to tapping'],
+  cxr:'Normal. Not needed: heart rate under 100, breathing rate under 24, temperature under 100.4 °F (38 °C) and no focal chest signs make pneumonia very unlikely in a healthy adult.',
   labs:'None needed. Test for COVID-19 or flu only if the result would change what you do.',
   pat:{sex:'M', age:39, ht:180, wt:88, cough:1, secretions:0.35, HR0:76, RR0:15, MAP0:94}, start:{}, vs:{posture:'upright', muc:[0.2, 0.1, 0.2, 0.2, 0.2, 0.1, 0.1, 0.1], spasm:0.1},
   dx:{bronchitis:true, clinic:true}, key:['explain7', 'symptom7'],
@@ -99,7 +99,7 @@ export const MORE7 = [
 
 {id:'hp', grp:IL, t:'Hypersensitivity pneumonitis: the pigeon keeper', view:'back',
   sum:'A 52-year-old man (pastry chef) keeps 30 racing pigeons. For 3 months he has had chills, cough and tight breathing in the evening after cleaning the loft, better by the next day. Now he is breathless all the time and has lost 9 lb. Two courses of antibiotics did nothing.',
-  exam:['RR 24, SpO2 90% on room air, 83% after walking', 'Fine crackles on both sides and short squeaks in mid-breath in', 'T 37.9 °C in the evening', 'No clubbing (it can appear in the scarring form)'],
+  exam:['RR 24, SpO2 90% on room air, 83% after walking', 'Fine crackles on both sides and short squeaks in mid-breath in', 'T 100.2 °F (37.9 °C) in the evening', 'No clubbing (it can appear in the scarring form)'],
   cxr:'Hazy shadowing on both sides. CT: hazy patches, tiny soft nodules around the airways, and black areas of trapped air: the "three-density" pattern.',
   labs:'Fluid washed from the lung: 48% lymphocytes (normal under 15%). Pigeon antibodies positive: this shows exposure, not disease. FVC 64%, DLCO 48%.',
   pat:{sex:'M', age:52, ht:174, wt:76, C:0.042, shunt:0.12, vq:0.22, drive:1.35, temp:37.9, HR0:88, RR0:18, MAP0:90}, start:{}, vs:{posture:'upright', ggo:0.75, fib:0.15},
@@ -142,7 +142,7 @@ export const MORE7 = [
 // ---------------------------------------------------------------- newborns and children
 {id:'croup', grp:CH, t:'Croup: barking cough and stridor at night', view:'front',
   sum:'An 18-month-old boy had a runny nose for 2 days. At 1 am he woke with a cough like a barking seal and a harsh noise each time he breathed in. In the emergency department the noise is there even when he is quiet on his father\'s lap.',
-  exam:['RR 42, HR 148, SpO2 96% on room air, T 38.1 °C', 'Stridor at rest, skin pulling in above and below the breastbone', 'Alert, drinks a little, no drooling', 'Westley score 5: moderate (0 to 2 mild, 3 to 7 moderate, 8 or more severe)'],
+  exam:['RR 42, HR 148, SpO2 96% on room air, T 100.6 °F (38.1 °C)', 'Stridor at rest, skin pulling in above and below the breastbone', 'Alert, drinks a little, no drooling', 'Westley score 5: moderate (0 to 2 mild, 3 to 7 moderate, 8 or more severe)'],
   cxr:'Not needed when the picture is typical. Neck film: the air column narrows to a point below the cords ("steeple sign").',
   labs:'None. Blood tests and swabs upset him and make the narrowing worse.',
   pat:{sex:'M', age:1.5, ht:165, wt:11, kid:kid(11, '18 months', '3.5 cuffed', 12, TOD), upper:0.42, stridor:0.8, RR0:30, A0:8, VCO2:300, VO2:220, HR0:122, MAP0:66, temp:38.1, anxiety:0.4, drive:1.1, R:3, Rexp:3.5}, start:{}, vs:{posture:'upright'},
@@ -156,7 +156,7 @@ export const MORE7 = [
 
 {id:'bronchiolitis', grp:CH, t:'Bronchiolitis (RSV) in a 3-month-old', view:'front',
   sum:'A 3-month-old girl, born at 34 weeks, has had a cold for 3 days. She is breathing fast, wheezing, and has taken less than half of her usual milk since yesterday, with only two wet diapers. Her brother in preschool has a cough.',
-  exam:['RR 64, HR 166, SpO2 88% on room air, T 38.0 °C', 'Nostrils flaring, skin pulling in below and between the ribs, head bobbing', 'Wheeze and fine crackles on both sides', 'Thick mucus filling the nose; dry mouth'],
+  exam:['RR 64, HR 166, SpO2 88% on room air, T 100.4 °F (38.0 °C)', 'Nostrils flaring, skin pulling in below and between the ribs, head bobbing', 'Wheeze and fine crackles on both sides', 'Thick mucus filling the nose; dry mouth'],
   cxr:'Not routine: it leads to unneeded antibiotics. If done: big, dark lungs with small patches of collapse.',
   labs:'RSV test positive (it does not change the care; useful for grouping babies on a ward). Capillary gas: pH 7.34, PaCO2 49.',
   pat:{sex:'F', age:0.25, ht:160, wt:4.9, kid:kid(4.9, '3 months', '3.5', 10.5, INF), R:4, Rexp:6, wheeze:0.6, crackles:0.5, secretions:0.7, shunt:0.13, vq:0.24, RR0:42, A0:9, VCO2:450, VO2:220, HR0:138, MAP0:58, temp:38, drive:1.1, C:0.055}, start:{}, vs:{posture:'semi', muc:[0.6, 0.5, 0.6, 0.6, 0.6, 0.5, 0.5, 0.5], hyp:0.7, lob:[0.25, 0.3, 0, 0, 0.15], spasm:0.1},
@@ -170,7 +170,7 @@ export const MORE7 = [
 
 {id:'pertussis', grp:CH, t:'Whooping cough in a 6-week-old', view:'front',
   sum:'A 6-week-old girl has had a runny nose for 8 days. Now she coughs in long fits until she turns purple, then vomits. Twice she went limp and stopped breathing. Her grandmother has had "bronchitis" for a month. Her mother had no vaccine in this pregnancy.',
-  exam:['Between fits: RR 44, HR 158, SpO2 97%, T 37.2 °C, lungs clear', 'In a fit: face purple, SpO2 71%, HR drops to 78, then apnea for 18 seconds', 'No whoop: babies this young are too weak to whoop', 'Small red spots in the whites of the eyes from straining'],
+  exam:['Between fits: RR 44, HR 158, SpO2 97%, T 99 °F (37.2 °C), lungs clear', 'In a fit: face purple, SpO2 71%, HR drops to 78, then apnea for 18 seconds', 'No whoop: babies this young are too weak to whoop', 'Small red spots in the whites of the eyes from straining'],
   cxr:'Often normal; sometimes a fuzzy heart border. Pneumonia on the film is a bad sign.',
   labs:'White cells 48,000/µL, 78% lymphocytes. PCR of a nose swab positive for Bordetella pertussis. Glucose normal.',
   pat:{sex:'F', age:0.12, ht:160, wt:4.2, kid:kid(4.2, '6 weeks', '3.5', 10, NB), cough:1, secretions:0.75, shunt:0.05, RR0:42, A0:6.5, VCO2:380, VO2:210, HR0:156, MAP0:54, C:0.065, R:3, Rexp:4}, start:{}, vs:{posture:'semi', muc:[0.5, 0.3, 0.5, 0.5, 0.5, 0.3, 0.4, 0.3]},
@@ -279,7 +279,7 @@ export function makeTX7({Sx, VS, P, DX, ramp, after, setDev}) {
       if (DX().rds) { ramp(VS, 'ards', 0.05, 25); for (const i of [0, 1, 2, 3, 4]) ramp(VS.lob, i, 0, 20, i); ramp(P(), 'shunt', 0.08, 20); ramp(P(), 'C', 0.05, 20); ramp(P(), 'drive', 1, 20); after(18, () => { if (Sx.devSet) Sx.devSet.F = 25; }); return '1.08 kg × 200 = 216 mg through a thin catheter between the cords while he breathes on CPAP. Surface tension falls and the alveoli stay open. Within minutes the oxygen need drops: turn it down as you watch.'; }
       ramp(P(), 'shunt', Math.max(0.3, P().shunt - 0.07), 20); ramp(P(), 'C', 0.04, 20); muc(0.35, 25); return 'Meconium switches off surfactant. Giving it back, or washing with dilute surfactant, lowers the need for ECMO in severe cases.'; }},
     caffeine:{n:'Caffeine citrate 20 mg/kg', grp:'Medication', fx() { if (!DX().rds) return no('Caffeine is for apnea of prematurity.'); ramp(P(), 'fatigue', 0, 10); return 'Wakes up the immature breathing center: fewer pauses, earlier off support, less chronic lung disease and better development at 18 months. Then 5 to 10 mg/kg a day until about 34 weeks.'; }},
-    warm7:{n:'Warmth, glucose, and antibiotics until cultures are back', grp:'Position', fx() { if (!DX().rds) return no('Not the main step here.'); ramp(P(), 'temp', 37, 15); return 'Plastic wrap, a heater and a hat keep him at 36.5 to 37.5 °C: cold uses up oxygen and surfactant. Sugar by vein. Ampicillin and gentamicin stop at 36 to 48 hours if the culture stays clean.'; }},
+    warm7:{n:'Warmth, glucose, and antibiotics until cultures are back', grp:'Position', fx() { if (!DX().rds) return no('Not the main step here.'); ramp(P(), 'temp', 37, 15); return 'Plastic wrap, a heater and a hat keep him at 97.7 to 99.5 °F (36.5 to 37.5 °C): cold uses up oxygen and surfactant. Sugar by vein. Ampicillin and gentamicin stop at 36 to 48 hours if the culture stays clean.'; }},
     babyno:{n:'Inhaled nitric oxide 20 ppm', grp:'Medication', fx() { if (!DX().pphn) return no('For high pressure in the lung arteries only.'); if (!Sx.intubated) return no('Secure the airway first.'); ramp(VS, 'pah', DX().cdh ? VS.pah * 0.8 : 0.35, 20); ramp(P(), 'shunt', Math.max(DX().cdh ? 0.2 : 0.25, P().shunt * (DX().cdh ? 0.92 : 0.7)), 20); ramp(P(), 'alveolarDead', 0.06, 20); return DX().cdh ? 'Often tried in diaphragmatic hernia, but it has not lowered deaths or ECMO there: use echo, and stop it if nothing improves.' : 'The gas reaches only open alveoli and relaxes the arteries beside them: right-hand and foot readings come together. It halves the need for ECMO in term babies. Wean slowly to avoid a rebound; check methemoglobin.'; }},
     babypress:{n:'Support blood pressure, sedate, handle little', grp:'Medication', fx() { if (!DX().pphn) return no('Not the main step here.'); Sx.mapDrug = (Sx.mapDrug || 0) + 8; ramp(P(), 'sedation', 0.8, 10); ramp(P(), 'shunt', P().shunt * 0.88, 15); return 'When body pressure is higher than lung artery pressure, blood stops crossing the ductus the wrong way. Fluid if she is dry, then norepinephrine, vasopressin or milrinone, guided by echo. Low noise and few procedures.'; }},
     ecmo7:{n:'ECMO if the oxygenation index stays over 40', grp:'Procedure', fx() { if (!DX().pphn) return no('Not indicated.'); return 'She improves before this is needed. ECMO rests the lungs for some days while the meconium clears. Meconium aspiration has the best ECMO survival of any newborn disease, about 90%. Call the center when the index passes 25, not 40.'; }},

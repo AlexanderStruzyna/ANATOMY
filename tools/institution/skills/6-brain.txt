@@ -128,7 +128,7 @@ table: Step | What
 row: Everyone | Head up 30 degrees, neck straight, loose collar, no fever, sodium not low, pain relief, carbon dioxide 35 to 40
 row: 1 | Drain CSF, deeper sedation, mannitol 0.25 to 1 g/kg or strong saline
 row: 2 | Muscle relaxant, carbon dioxide 32 to 35, raise the mean pressure and see
-row: 3 | Barbiturate, open the skull, cooling to 35 to 36 °C
+row: 3 | Barbiturate, open the skull, cooling to 95 to 96.8 °F (35 to 36 °C)
 src: Management of severe TBI: SIBICC algorithm, 2019 | https://pubmed.ncbi.nlm.nih.gov/31659383/
 @walk 9 10 11
 > ICP goes up to 31. Put your moves in order | The ladder | g9

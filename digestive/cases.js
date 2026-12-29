@@ -1,8 +1,8 @@
-import {MORE} from './cases2.js?v=660';
-import {MORE3} from './cases3.js?v=660';
+import {MORE} from './cases2.js?v=676';
+import {MORE3} from './cases3.js?v=676';
 import {MORE4} from './cases4.js?v=660';
-import {MORE5, GROUP5} from './cases5.js?v=660';
-import {MORE6, GROUP6} from './cases6.js?v=660';
+import {MORE5, GROUP5} from './cases5.js?v=676';
+import {MORE6, GROUP6} from './cases6.js?v=676';
 // ICU, NP and ward GI cases. Each case sets vital signs (v), labs (lab), what the 3D model shows (fx = gut segments by
 // position with type 1 dilate, 2 inflame, 3 ischaemia, 4 blood in lumen, 5 tumour, 6 narrow, 7 dark stool/melena, 8 gas;
 // org = liver/pancreas/gallbladder/spleen look; les = lesions; asc = ascites 0..1; jaund = jaundice 0..1; dev = devices),
@@ -119,7 +119,7 @@ export const CASES = [
     pearl:'NAPQI, the toxic metabolite, is made in zone 3 around the central vein: that is where the necrosis is.',
     tx:{steps:[['abc'], ['apaplevel'], ['nac'], ['dextrose'], ['txref']], harm:{ffp:'Correcting the INR without bleeding hides the main prognostic marker and adds volume.', benzo:'Sedation hides encephalopathy grade.', nsaid:'Kidney injury in liver failure.'}}},
   {id:'ah', g:'Liver', n:'Alcohol-associated hepatitis', sum:'Jaundice, fever, tender big liver and leukocytosis after weeks of heavy drinking.',
-    story:'44-year-old woman drinking a bottle of wine a day: 3 weeks of yellow eyes, fever 38.0, tender enlarged liver. AST 210, ALT 84, bilirubin 14, INR 2.0, WBC 16.',
+    story:'44-year-old woman drinking a bottle of wine a day: 3 weeks of yellow eyes, fever 100.4 °F (38.0 °C), tender enlarged liver. AST 210, ALT 84, bilirubin 14, INR 2.0, WBC 16.',
     v:v({hr:108, sbp:108, dbp:62, t:38.0}), g2:{hr:84, t:37}, lab:{AST:'210', ALT:'84', 'AST:ALT':'2.5', Bili:'14 mg/dL', INR:'2.0', WBC:'16', Maddrey:'about 65'},
     org:{liv:{uD:0.7, uSc:1.14}}, jaund:0.9, view:'liv', img:'fattyliver',
     find:['AST higher than ALT (ratio over 1.5), AST usually under 400', 'Jaundice, fever and leukocytosis even without infection', 'Tender hepatomegaly with a bruit'],
@@ -167,7 +167,7 @@ export const CASES = [
     tx:{steps:[['ctap'], ['mdt'], ['ablate'], ['tace'], ['sysonc']], harm:{lapchole:'This is not gallbladder disease.', nsaid:'NSAIDs in cirrhosis bring bleeding and kidney failure.'}}},
   // ---------------- biliary ----------------
   {id:'chole', g:'Biliary', n:'Acute calculous cholecystitis', sum:'Constant right upper quadrant pain over 6 h, fever and Murphy sign.',
-    story:'43-year-old woman (store manager) with known gallstones: 18 h of constant right upper quadrant pain after a fatty meal, radiating to the right shoulder tip, with fever 38.3 and inspiratory arrest on RUQ palpation.',
+    story:'43-year-old woman (store manager) with known gallstones: 18 h of constant right upper quadrant pain after a fatty meal, radiating to the right shoulder tip, with fever 100.9 °F (38.3 °C) and inspiratory arrest on RUQ palpation.',
     v:v({hr:104, t:38.3}), g2:{hr:80, t:37}, lab:{WBC:'15.2', Bili:'1.0', ALP:'110', Lipase:'normal'},
     org:{gb:{uA:0.8, uSc:1.25}}, les:[{t:'stones', at:'gb_neck', off:[-0.3, -0.5, 0.3], n:3, r:0.33, key:'Gallstones'}, {t:'stones', at:'gb', n:4, r:0.28, key:'Gallstones'}], view:'gb', hl:['Gallbladder'], keys:['Cystic duct', 'Cystic artery'], img:'chole',
     find:['Murphy sign', 'Pain over 6 h (colic resolves within hours)', 'Fever and leukocytosis', 'Normal bilirubin (if high, think CBD stone or Mirizzi)'],
@@ -314,7 +314,7 @@ export const CASES = [
     pearl:'The appendicular artery is an end artery: obstruction leads quickly to gangrene and perforation (often within 24 to 72 h).',
     tx:{steps:[['ctap'], ['analg'], ['abx'], ['appy']], harm:{lopera:'No role.'}}},
   {id:'diverticulitis', g:'Inflammation and infection', n:'Diverticulitis with abscess', sum:'Left lower quadrant pain and fever; 5 cm pericolic abscess.',
-    story:'64-year-old woman (real estate agent): 4 days of left lower quadrant pain, fever 38.6 and a tender mass. CT: sigmoid diverticulitis with a 5 cm pericolic abscess.',
+    story:'64-year-old woman (real estate agent): 4 days of left lower quadrant pain, fever 101.5 °F (38.6 °C) and a tender mass. CT: sigmoid diverticulitis with a 5 cm pericolic abscess.',
     v:v({hr:108, t:38.6}), g2:{hr:82, t:37}, lab:{WBC:'17', CRP:'180'},
     fx:[{from:0.91, to:0.945, type:2, amt:0.8}], les:[{t:'abscess', at:'sig', off:[1.8, 0.6, 1], s:[1.6, 1.3, 1.4], key:'Pericolic abscess'}], view:'col', hl:['Sigmoid colon'], img:'divert',
     find:['Left lower quadrant pain and tenderness, fever', 'Hinchey I (pericolic abscess) to IV (fecal peritonitis)'],

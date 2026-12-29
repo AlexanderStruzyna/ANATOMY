@@ -123,7 +123,7 @@ window.ORGAN_PARTS = {
  ]],
 ]},
 
-'Testis': {aka:['Testis', 'Testes', 'Testicle', 'Scrotum', 'Epididymis'], sum:'Paired glands in the scrotum, about 2 to 3 °C below core temperature, making sperm (about 100 million a day) and testosterone.',
+'Testis': {aka:['Testis', 'Testes', 'Testicle', 'Scrotum', 'Epididymis'], sum:'Paired glands in the scrotum, about 3.6 to 5.4 °F (2 to 3 °C) below core temperature, making sperm (about 100 million a day) and testosterone.',
  pics:[['Seminiferous tubules histology', 'seminiferous tubule histology'], ['Testis ultrasound', 'testis ultrasound']],
  groups:[
  ['Gross parts', [

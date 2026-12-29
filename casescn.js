@@ -84,7 +84,7 @@
     di_central: '| hormone | No ADH leaves the pituitary, so the kidney lets pale water pour out | ADH is missing | gland=Pituitary, target=Kidney collecting duct, dir=low',
     ards: '| inflam | Inflamed lung capillaries leak and flood the air sacs | Leaky lung capillary: protein-rich fluid escapes; White cells injure the air sacs',
     hypervent: '| metabolic | Fast breathing blows off carbon dioxide and the blood turns alkaline | | sym=CO₂, gauge=CO₂, low=1',
-    heatstroke: '| inflam | Above 40 °C proteins and vessel walls fail and the whole body inflames | Heat-injured vessel wall leaks; White cells and clotting switch on',
+    heatstroke: '| inflam | Above 104 °F (40 °C) proteins and vessel walls fail and the whole body inflames | Heat-injured vessel wall leaks; White cells and clotting switch on',
     cbd_stone: 'bili*', pancreatitis: '| inflam | Digestive enzymes switch on inside the pancreas and it digests itself | Inflamed pancreas vessels leak fluid; White cells and enzymes injure the gland',
     ugib: '| bleed', haemochrom: 'hemochrom*, iron#0-1 | metabolic | The gut takes in iron without a brake and it settles in liver, heart, joints and glands | | sym=Fe, gauge=Iron',
     hypoca_neck: '| metabolic | The parathyroid glands are stunned: calcium falls and nerves fire too easily | | sym=Ca, gauge=Calcium, low=1',

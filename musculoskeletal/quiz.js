@@ -2,8 +2,8 @@
 // muscle cards, the drawn nerves, vessels and ligaments, and a hand-written core bank. One question at a time with
 // instant feedback, a rationale for every option, scores by track and body region, and retry of missed questions.
 import * as C from './core.js?v=671';
-import * as FX from './fx.js?v=671';
-import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=671';
+import * as FX from './fx.js?v=676';
+import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=676';
 import {INFO} from './anatomy.js?v=671';
 import {STRUCT} from './struct.js?v=671';
 import {BANK} from './quizbank.js?v=671';

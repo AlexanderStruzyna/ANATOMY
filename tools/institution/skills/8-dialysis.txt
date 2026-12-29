@@ -46,7 +46,7 @@ X-ray, then fill both sides with the lock
 - Swap red and blue for good || It is a rescue for an hour. It makes the mixing worse.
 # Germs in the line
 @walk 0 1 2 3 4
-? Twenty minutes into the session he shakes, 39.2 °C. What comes first? | Infection | g4b
+? Twenty minutes into the session he shakes, 102.6 °F (39.2 °C). What comes first? | Infection | g4b
 + Blood cultures from the line and from a vein, then antibiotics within the hour || Right. The pump has just washed the germs out of the catheter.
 - Warm blankets, and go on with the session || Chills on dialysis with a catheter mean germs in the blood until proven otherwise.
 - Vancomycin first, cultures afterward || Then you may never know the germ. He needs it by name for weeks of treatment.
@@ -227,7 +227,7 @@ src: Hemodialysis adequacy, KDOQI 2015 | https://pubmed.ncbi.nlm.nih.gov/2649841
 # Trouble at the machine
 ## The pressure falls | renal/dialysis/2;g3p
 The pump takes water out of the blood faster than it can come back from the tissue. A stiff heart, a meal during the session and pressure pills before it make it worse.
-how: Stop taking off water ; Legs up, head down ; 100 to 250 mL of saline ; Oxygen, blood sugar, ECG ; Then go on slower, with fluid cooled to 35.5 to 36 °C
+how: Stop taking off water ; Legs up, head down ; 100 to 250 mL of saline ; Oxygen, blood sugar, ECG ; Then go on slower, with fluid cooled to 95.9 to 96.8 °F (35.5 to 36 °C)
 watch: Chest pain, fever, a dry cough, bleeding, or a fall within the first minutes: this is more than lost water.
 src: Low blood pressure during dialysis, 2020 | https://pubmed.ncbi.nlm.nih.gov/33391741/
 ~ Match the scene to its cause | Trouble | g12

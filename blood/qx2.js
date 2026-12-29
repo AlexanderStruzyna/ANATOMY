@@ -74,7 +74,7 @@
  ['Transfusion-associated circulatory overload', 'Transfusion-related acute lung injury', 'An acute hemolytic reaction', 'Anaphylaxis to a plasma protein'],
  'Overload is hypertensive and wet with a raised BNP and responds to diuresis. TRALI is normotensive or hypotensive with white lungs and a normal BNP within 6 hours.',
  ['TRALI would not be hypertensive with a raised BNP', 'Hemolysis gives fever, loin pain and dark urine', 'Anaphylaxis is immediate, with urticaria and wheeze']],
-['White cells', 'A neutropenic patient on chemotherapy spikes a temperature of 38.5. The absolute neutrophil count is 0.3. What must happen first?',
+['White cells', 'A neutropenic patient on chemotherapy spikes a temperature of 101.3 °F (38.5 °C). The absolute neutrophil count is 0.3. What must happen first?',
  ['Cultures, then broad-spectrum antibiotics', 'Cultures, then wait for them to grow', 'G-CSF now and review in the morning', 'Acetaminophen, then repeat the count'],
  'Survival in febrile neutropenia falls with every hour of delay. Antibiotics go in after cultures but without waiting for them, and the line is considered as a source.',
  ['Waiting costs lives', 'G-CSF shortens neutropenia but does not treat the infection', 'Antipyretics mask the only sign']],

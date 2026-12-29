@@ -12,7 +12,7 @@ export class Monitor {
     this.ti.textContent = a ? 'Cardiac arrest: ' + o.rhythm : o.rhythm === 'af' ? 'Atrial fibrillation' : o.rhythm ? o.rhythm[0].toUpperCase() + o.rhythm.slice(1) : '';
     const cell = (c, n, v, bad) => `<div class="${c}${bad ? ' bad' : ''}"><small>${n}</small><b>${v}</b></div>`;
     this.nb.innerHTML = cell('c-hr', 'Heart rate', a ? '0' : o.hr, o.hr > 130 || o.hr < 45) + cell('c-bp', 'Pressure', a ? '--/--' : `${o.sbp}/${o.dbp} <small style="display:inline;font-size:13px">(${Math.round(o.map)})</small>`, o.map < 65) + cell('c-sp', 'Saturation', Math.round(o.spo2) + '%', o.spo2 < 90) + cell('c-rr', 'Breaths', (s.vent ? s.vent.rr : o.rr) + (s.vent ? ' <small style="display:inline;font-size:13px">vent</small>' : ''), !s.vent && (o.rr > 30 || o.rr < 8)) +
-      cell('c-co', 'End CO2', s.vent ? o.etco2 : '--', false) + cell('c-t', 'Temp °C', o.temp.toFixed(1), o.temp < 35 || o.temp > 39) + cell('c-g', 'GCS', o.gcs, o.gcs <= 8) + (icp ? cell('c-icp', 'ICP / CPP', `${Math.round(o.icp)} / ${Math.round(o.cpp)}`, o.icp > 22 || o.cpp < 60) : cell('c-icp', 'Urine /h', Math.round(o.uo), o.uo < 20));
+      cell('c-co', 'End CO2', s.vent ? o.etco2 : '--', false) + cell('c-t', 'Temp °F', (o.temp * 1.8 + 32).toFixed(1), o.temp < 35 || o.temp > 39) + cell('c-g', 'GCS', o.gcs, o.gcs <= 8) + (icp ? cell('c-icp', 'ICP / CPP', `${Math.round(o.icp)} / ${Math.round(o.cpp)}`, o.icp > 22 || o.cpp < 60) : cell('c-icp', 'Urine /h', Math.round(o.uo), o.uo < 20));
   }
   ecg(p, o) {
     const r = o.rh; if (o.arrest) return /fibrillation/.test(r) ? .35 * Math.sin(this.t * 31) * Math.sin(this.t * 7.3) + .2 * Math.sin(this.t * 19.7) : .5 * G(p, .3, .05) - .2 * G(p, .42, .06);

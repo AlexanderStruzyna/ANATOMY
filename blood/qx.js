@@ -99,7 +99,7 @@ window.EXAMX_Q = [
  'During hemolysis the oldest, most deficient cells have gone and young cells are enzyme-rich, so test 3 months later. Bite cells and Heinz bodies are the clue.',
  ['Spherocytosis gives spherocytes and a family history, not bite cells.', 'Coombs-negative autoimmune hemolysis exists but does not follow an oxidant drug with bite cells.', 'PNH causes morning hemoglobinuria and thrombosis; flow cytometry is reliable.']],
 // ---------- white cells ----------
-['White cells', 'WBC 0.8 with 10% neutrophils and 5% bands, temperature 38.5 \u00b0C. What is the ANC and what must happen within an hour?',
+['White cells', 'WBC 0.8 with 10% neutrophils and 5% bands, temperature 101.3 °F (38.5 °C). What is the ANC and what must happen within an hour?',
  ['ANC 0.12; blood cultures then antipseudomonal antibiotics', 'ANC 0.8; wait for the cultures before any antibiotics', 'ANC 1.2; oral antibiotics and discharge', 'ANC 0.12; G-CSF alone, with cultures if it persists'],
  'ANC = WBC \u00d7 (neutrophils + bands)% = 0.8 \u00d7 0.15 = 0.12 \u00d710\u00b3/\u00b5L. Febrile neutropenia needs cultures and broad antibiotics within 60 minutes; delay costs lives.',
  ['The percentage must be applied to the count.', 'The maths and the plan are both wrong.', 'G-CSF does not cover the next 12 hours of bacteremia.']],

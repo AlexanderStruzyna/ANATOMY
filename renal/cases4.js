@@ -2,7 +2,7 @@
 // febrile UTI in a toddler with reflux, normal anion gap acidosis, tenofovir Fanconi syndrome, CKD mineral bone disease,
 // stress incontinence, magnesium toxicity in pre-eclampsia, methanol, a falsely high potassium, Wilms tumour).
 // Same format as cases.js; appended to CASES. Next-step timelines are built automatically for these cases.
-import {CASES} from './cases.js?v=674';
+import {CASES} from './cases.js?v=676';
 CASES.push(
   {id:'cystitis', g:'Infection', n:'Burning and frequency in a young woman: uncomplicated cystitis', sum:'Lower UTI with no fever or flank pain: short antibiotic course, no imaging.',
     story:'24-year-old woman (police dispatcher), sexually active, 2 days of burning on passing urine, frequency, urgency and suprapubic discomfort. No fever, no flank pain, no vaginal discharge. Not pregnant.',
@@ -15,7 +15,7 @@ CASES.push(
     tx:{steps:[['ua'], ['oralabx']], harm:{ctcon:'Imaging is not needed for simple cystitis.', foley:'A catheter adds infection risk and has no role.'}}},
 
   {id:'vurkid', g:'Infection', n:'Fever with no focus in a toddler: febrile UTI and reflux', sum:'A 14-month-old with fever and irritability; the urine is the source; reflux on imaging.',
-    story:'14-month-old girl with 2 days of fever to 39.6 °C, irritability, poor feeding and vomiting. No cough, ears and throat normal. A catheter urine sample shows nitrites and many white cells. Second febrile UTI in 6 months.',
+    story:'14-month-old girl with 2 days of fever to 103.3 °F (39.6 °C), irritability, poor feeding and vomiting. No cough, ears and throat normal. A catheter urine sample shows nitrites and many white cells. Second febrile UTI in 6 months.',
     v:{hr:168, sbp:90, dbp:54, rr:34, temp:39.6}, lab:{cr:0.3, wbc:21}, p:{vol:-0.8, sepsis:0.3, gfrT:0.95, dx:'normal'},
     vis:{kid:{side:'R', pyelo:0.8, swell:0.6}, hydro:'R', urine:'#d8c890', urineA:0.9}, level:'kidney', focus:'k_cortex', img:'pyelo_ct',
     find:['Young children with UTI often have only fever, vomiting or poor feeding; the urine must be tested in any febrile infant without a clear source', 'Vesicoureteric reflux: a short tunnel of ureter through the bladder wall lets urine flow back up to the kidney with each void', 'Repeated pyelonephritis scars the growing kidney (later hypertension and CKD)'],

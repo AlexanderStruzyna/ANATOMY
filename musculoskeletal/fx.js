@@ -8,7 +8,7 @@ import {armPose, legPose} from './pose.js?v=671';
 import {stump} from './stump.js?v=671';
 import {implant, hipScrew, hipStem, hipPlane, cement} from './implants.js?v=671';
 import {onlyInside} from './opening.js?v=671';
-import {aid, aidLook, incision} from './aids.js?v=671';
+import {aid, aidLook, incision} from './aids.js?v=676';
 import {repair, repairLook} from './repairs.js?v=671';
 
 const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);

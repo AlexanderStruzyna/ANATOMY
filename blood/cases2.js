@@ -317,7 +317,7 @@
 
   // =================== Hormones ===================
   add('Hormones', {id: 'thyroid_storm', n: 'Fever, atrial fibrillation and agitation', sex: 'F', age: 41,
-    story: 'A 41-year-old woman (pastor) with untreated Graves disease has a chest infection and arrives with a temperature of 39.4, a heart rate of 168 in atrial fibrillation and florid agitation.',
+    story: 'A 41-year-old woman (pastor) with untreated Graves disease has a chest infection and arrives with a temperature of 102.9 °F (39.4 °C), a heart rate of 168 in atrial fibrillation and florid agitation.',
     L: {tsh: 0.01, glu: 166, k: 3.2, ca: 10.8, alp: 180, alt: 70, wbc: 14, neut: 11.4, crp: 90, na: 139, hco3: 20, lac: 3.2, trop: 70, bnp: 600},
     ctx: {sex: 'F'},
     find: ['TSH undetectable with a clinical storm: the number does not grade the severity', 'Hypokalemia (can be profound in thyrotoxic periodic paralysis)', 'Mild hypercalcemia and a raised ALP from bone turnover', 'A precipitant: infection'],
@@ -327,7 +327,7 @@
     next: [['Now', 'Beta blockade for the rate, thionamide to block synthesis.'], ['1 h', 'Iodine only after the thionamide, or it fuels the gland. Steroid blocks conversion and covers relative adrenal insufficiency.'], ['6 h', 'Treat the precipitant and cool actively.'], ['Day 3', 'Mortality is still around 10%: this is an intensive care illness.']]});
 
   add('Hormones', {id: 'myxoedema', n: 'Cold, slow and hyponatremic', sex: 'F', age: 78,
-    story: 'A 78-year-old woman (retired mail carrier) is found at home in winter, drowsy, with a temperature of 34.2 and a heart rate of 44. She stopped her thyroxine months ago.',
+    story: 'A 78-year-old woman (retired mail carrier) is found at home in winter, drowsy, with a temperature of 93.6 °F (34.2 °C) and a heart rate of 44. She stopped her thyroxine months ago.',
     L: {tsh: 68, na: 122, k: 4.4, glu: 54, ck: 980, cr: 1.4, hco3: 22, pco2: 52, ph: 7.3, po2: 62, cort: 6, uosm: 420, una: 36, ldh: 300, alt: 50},
     man: ['tsh'], ctx: {abg: 1, urine: 1, sex: 'F'},
     find: ['TSH 68 with hypothermia and hypoventilation', 'Hyponatremia (reduced free water clearance) and hypoglycemia', 'Raised CK from a myopathy', 'A respiratory acidosis: the drive is depressed'],
