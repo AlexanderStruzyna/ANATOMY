@@ -1,0 +1,75 @@
+// The steps of "Learn" in the EKG section of the heart simulator, and the pages "In the heart" of the rhythm lessons. Format: README.md in this folder.
+
+=== nsr
+## A heartbeat is a wave of electricity | four | ra=Right atrium ; la=Left atrium ; rv=Right ventricle ; lv=Left ventricle
+strip: nsr live half
+You are looking into a heart that was cut open. It has four rooms: two atria on top that collect the blood, and two ventricles below that pump it out.
+Every beat starts as a small electrical signal. It runs through the muscle like a wave through the crowd in a stadium: one cell fires and wakes up its neighbor. The bright yellow band is this wave. A moment after a cell has fired, it squeezes. So the electricity always comes first, and the squeeze follows.
+ekg: The line under the heart is the EKG. Electrodes on the skin record the electricity of the whole heart as one line. When no wave is running, the line is flat. The more muscle fires at the same time, the more the line moves.
+why: A muscle cell at rest is like a charged battery. To fire means that this charge flips for a moment, because sodium rushes in from outside. Calcium follows, and it is the calcium that makes the cell squeeze.
+
+## The sinus node starts the beat | right | sa*=Sinus node ; svc=Large vein from the upper body
+strip: nsr p p-.1 p+.05 6
+High up in the right atrium, where the large vein from the upper body enters, lies a small patch of special cells: the sinus node. It is the pacemaker you were born with.
+These cells need no order from a nerve. Between two beats their charge creeps up by itself until it reaches a limit, and then they fire [sinus26]. The nerves only change the pace: adrenaline lets the charge rise faster, and the vagus nerve, the brake, lets it rise more slowly.
+ekg: You see nothing yet. The sinus node is too small to move the line. You only know that it has fired because a P wave comes next.
+why: Other parts of the heart can fire on their own too, but more slowly. The sinus node is the fastest, with 60 to 100 beats a minute at rest. Its wave reaches all the others before their own turn comes and sets them back to zero. That is why it leads.
+
+## The wave crosses the atria: the P wave | right | sa=Sinus node ; ra=Right atrium ; node=AV node
+strip: nsr p p-.02 p+.12 7
+mark: p > P wave
+From the sinus node the wave spreads over the right atrium, and a band of muscle carries it over the roof to the left atrium. It covers 60 to 120 cm in a second [wires26], so both atria have fired within about a tenth of a second.
+Then they squeeze and push the last part of the blood into the ventricles. How much this push matters depends on age. In healthy people it brought 12% of the filling at the age of 20 and 46% at the age of 80 [atrial87].
+ekg: The first small bump is the P wave. It is small because the walls of the atria are thin. In lead II it points up, because the wave runs toward that electrode, down and to the left.
+why: An old ventricle is stiffer and fills more slowly by itself, so it depends on the last push. This is why losing it, as in atrial fibrillation, can make an old person breathless and hardly bothers a young one.
+
+## The AV node makes the wave wait | node | node=AV node ; his=Bundle of His
+strip: nsr p p+.05 q-.02 8
+mark: p q PR
+A ring of tough tissue lies between the atria and the ventricles. It does not conduct, so the wave cannot jump across just anywhere. There is one door: the AV node, with the bundle of His behind it.
+Inside the node the wave slows down to 2 to 5 cm in a second. In the atria it was more than ten times faster. This costs about 0.06 to 0.08 s [wires26].
+ekg: The line is flat again. The atria are done, and the few cells of the node are too small to show. The distance from the start of the P wave to the start of the QRS is the PR interval. Normal is 0.12 to 0.20 s, which is three to five small boxes.
+why: The wait is useful. It gives the atria time to empty before the ventricles squeeze. The node is slow because its cells are thin and have few contacts to each other [wires26], so each cell needs longer to wake up the next one.
+
+## Down the fast wiring | right | his=Bundle of His ; rbb=Right bundle branch ; sept=Wall between the ventricles
+strip: nsr p q-.06 q+.025 8
+Behind the node the wave enters the bundle of His, the only bridge through the tough ring [his23]. It splits into a right and a left branch, and these split again and again into a fine net on the inner surface of both ventricles.
+This wiring is fast. In the bundle of His the wave covers 130 to 170 cm in a second, against 2 to 5 cm in the AV node [wires26].
+ekg: The line is still flat. The wiring is thin, so its signal is too weak to be seen on the skin.
+why: A sleeve of tissue insulates the wiring on its way down, like the plastic around a cable. So the signal does not leak out on the way, and it reaches all parts of the ventricles at almost the same moment. A ventricle pumps well only when all its walls squeeze together.
+
+## The ventricles fire: the QRS | four | sept=It starts here ; lv=Left ventricle ; rv=Right ventricle
+strip: nsr p q-.01 e+.02 8
+mark: q e QRS
+Now the wave breaks out into the muscle. It starts in the wall between the ventricles, runs to the tip, and then spreads through each wall from the inside to the outside. In less than a tenth of a second the whole pump has fired, and it squeezes.
+ekg: The tall, narrow spike is the QRS. It is tall because the ventricles have so much muscle. It is narrow because the wiring reaches every part quickly. Normal is less than 0.12 s, three small boxes [ekgwide09].
+why: This is one of the most useful signs on any EKG. A narrow QRS means that the beat came down the normal wiring. A wide QRS means that the wave had to creep from cell to cell somewhere: because a branch is blocked, or because the beat started in the ventricle itself.
+
+## Everything sleeps: the ST segment | four | lv=Asleep: cannot fire
+strip: nsr p e t-.09 7
+All of the ventricle is blue now: every cell has just fired and has to charge itself up again. Until then it is asleep. Whatever signal arrives, it cannot answer. In human heart muscle this takes about 0.32 to 0.36 s at a normal pace [sleep15].
+Meanwhile the ventricles squeeze and push the blood into the two large arteries.
+ekg: The line is flat again, although a lot is going on. All cells are in the same state, so there is no difference between them that could be recorded. This flat piece is the ST segment. In a heart attack a part of the wall is in another state than the rest, and the ST segment moves up or down.
+why: The sleep protects the heart. The wave cannot turn around into muscle that it has just left, so every beat ends by itself, and the pump gets time to relax and fill. When somewhere a path stays open, the wave can run in a circle. Many fast rhythms come about that way.
+
+## Waking up: the T wave | four | lv=Wakes up: outside first
+strip: nsr p t-.11 t+.12 8
+mark: t > T wave
+The cells load their charge and wake up. The outer layer of the wall was the last to fire, but it sleeps for a shorter time than the inner layer: 0.32 s against 0.36 s. So it is awake a little earlier [sleep15].
+Now the ventricles relax, and the valves to the arteries close.
+ekg: The broad, soft bump is the T wave. It is broader than the QRS because the cells wake up one after the other, without the help of the fast wiring.
+why: For a short moment some cells are awake while their neighbors still sleep. An extra beat that hits exactly this moment finds a patchwork: it can run through some parts and not through others. In a sick heart this can start a dangerous rhythm.
+
+## Rest: the ventricles fill | four | la=Blood flows down ; lv=Left ventricle fills ; rv=Right ventricle fills
+strip: nsr p t+.12 n-.18 7
+All cells are awake and ready again. The valves between the atria and the ventricles are open, and blood flows down without any squeeze. Most of the filling happens now.
+ekg: From the end of the T wave to the next P wave the line is flat. This is the baseline against which everything else is measured.
+why: When the heart beats faster, it is mainly this rest that gets shorter. At 75 beats a minute one beat has 0.8 s, at 180 it has only 0.33 s. That is why a very fast heart pumps less blood with each beat, although it works harder.
+
+## Read it from the paper | right | sa=Sinus node: rate and P wave ; node=AV node: PR interval ; his=Wiring: width of the QRS
+strip: nsr p p-.05 n+.1 9
+mark: q n R to R
+EKG paper runs at the same speed everywhere: a small box is 0.04 s, a large box is 0.2 s. So you can measure time with your eyes.
+Count the large boxes from one R wave to the next and divide 300 by that number. Here it is four boxes: 300 divided by 4 is 75 beats a minute. It works because 300 large boxes pass in one minute.
+ekg: Normal sinus rhythm means: 60 to 100 beats a minute, the same gap from beat to beat, one upright P wave in front of every QRS, PR 0.12 to 0.20 s, QRS under 0.12 s.
+why: Each of these five points tests one part of what you have just seen. The rate and the P wave test the sinus node, the PR interval tests the AV node, and the QRS tests the wiring and the muscle. If you read every strip in this order, you will find the place where the trouble is.

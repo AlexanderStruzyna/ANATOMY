@@ -1,0 +1,84 @@
+// Steps for the supraventricular tachycardias. Format: README.md in this folder.
+
+=== svt
+## A wave that runs in a circle | right | fast=Fast way ; slow=Slow way
+strip: svt live slow
+go: nsr | First see a normal beat, step by step
+This heart beats 180 times a minute, although the person is at rest. The sinus node is not to blame. Beside the AV node a wave is caught in a small circle. It runs around about three times in a second, and every lap sends one beat down to the ventricles.
+The name says the same: AV nodal re-entry tachycardia, or AVNRT for short. AV nodal is the place. Re-entry means that the wave keeps entering the same tissue again. Tachycardia means a fast heart. It is the most common cause of attacks with a sudden, fast and regular heartbeat in adults [avnrt26].
+ekg: Narrow QRS complexes, regular as a clock, and no P wave in front of them. In the next steps you will see where each of these three signs comes from.
+why: A normal wave dies out by itself, because all the muscle behind it is asleep. To run in a circle it needs a way back that is already awake. The next steps show how it finds one.
+
+## First a normal beat | right | sa=Sinus node ; node=AV node: the only door ; his=Bundle of His
+strip: nsr p p-.04 e+.05 9
+mark: p q PR
+Follow the yellow light. The beat starts in the sinus node and spreads over both atria. Then it has to pass the AV node, the only door to the ventricles, where it slows down. Behind the door it runs down the fast wiring, and the ventricles fire.
+ekg: The atria make the small P wave. The wait at the AV node is the flat piece behind it. The ventricles make the tall QRS. From the start of the P wave to the start of the QRS it takes 0.16 s here. Keep this number in mind.
+why: One door, one wave, one direction: that is the normal order. In AVNRT everything goes wrong right at this door, so let us take a closer look at it.
+
+## The door has two entrances | node | fast=Fast way: short, from above ; slow=Slow way: longer, from below ; node=AV node ; his=Bundle of His
+strip: nsr p p+.03 q-.02 10
+From close by you can see that fibers reach the AV node from two sides. The fast way comes from above. The slow way comes from below, past the opening of a large vein of the heart, and the wave needs longer on it.
+In a normal beat the wave takes both. The fast way wins the race. When the wave in the slow way arrives, the node has just fired and is asleep, so this second wave dies there. It leaves no trace, and nobody notices it.
+ekg: Only the wave from the fast way reaches the ventricles. This is why the PR interval is short and normal.
+why: Having two ways is not a disease. Tests find them in 10 to 35 of 100 healthy people [dual14]. Most of them never have an attack, because something else has to happen first. How the two ways are built is still being studied. What matters is that they behave differently, and you see that in the next step.
+
+## The fast way sleeps longer | node | fast=Fast way: still asleep ; slow=Slow way: awake again
+strip: avnrt n4:p+.03 n4:q+.26 10
+After a wave has passed, the tissue is asleep for a moment (blue) and cannot answer. The two ways need different times to wake up. In patients with this rhythm the fast way needed about 0.36 s [fastway97], the slow way only about 0.26 s in women and 0.29 s in men [twoways06].
+Watch the end of this step: the slow way is ready again, and the fast way is still blue. For about a tenth of a second only one of the two entrances is open.
+ekg: This short gap lies in the T wave, soon after a normal beat. The line shows nothing special.
+why: This gap is the trap. A normal beat never falls into it, because the sinus node waits much longer before it fires again. Women have a wider gap than men, and they also get this rhythm more often [twoways06].
+
+## An early beat falls into the gap | node | fast!=Closed: still asleep ; slow=Open: the wave creeps down
+strip: avnrt early:p-.02 early:q 11
+mark: n4:p n4:q ; early:p early:q
+Now a spot in the atrium fires too early, just behind the T wave. Such early beats are normal. In people over 50 a recording over 24 hours found at least one in 99 of 100 [pacs12].
+But this one comes at the wrong moment. The fast way is still asleep, so the wave is stopped there. The slow way is open. The wave turns into it and creeps down to the AV node.
+ekg: Compare the two yellow brackets. The normal beat has a PR interval of 0.16 s, the early beat 0.34 s. The wave did not get tired. It took the other way. A sudden jump of 0.05 s or more is what heart specialists use as proof that there are two ways [dual14].
+why: Two things have now come together: one way is blocked, and the wave is late because it took the slow one. Because it is late, the fast way has time to wake up. That is the whole secret of this rhythm.
+
+## At the bottom the wave turns around | node | fast=Awake again: the way back is open ; slow=Slow way ; his=Down to the ventricles
+strip: avnrt early:q-.1 l1:q-.08 11
+Look at the moment when the wave comes out of the slow way. It does two things at once.
+It runs down through the bundle of His into the ventricles, and they beat. And it finds the fast way in front of it, which has had 0.3 s to wake up. So it also runs up the fast way, back into the atrium. From there it is only a short step to the entrance of the slow way, and that one is awake too. The circle is closed.
+ekg: After the long PR interval comes a normal, narrow QRS. The next QRS follows after only 0.34 s, and it has no P wave in front of it.
+why: The ventricles are not a part of the circle. They only get a copy of each lap. This is why the QRS is narrow: every lap uses the normal wiring on its way down.
+
+## Round and round | node | fast=Up the fast way ; slow=Down the slow way
+strip: svt q q-.05 n+.3 12
+mark: q n One lap
+The wave runs down the slow way, up the fast way, and down again. One lap takes about a third of a second here, and three laps in a second make 180 beats a minute. In patients the average lap took 0.35 s in women and 0.38 s in men [twoways06], which is about 170 and 160 beats a minute.
+Every lap takes the same path at the same speed. So every gap is the same.
+ekg: Put the calipers on two R waves and move them along the strip: they fit everywhere. An excited sinus node speeds up and slows down over minutes. A circle is either closed or broken, so this rhythm starts from one beat to the next, like a light that is switched on.
+why: Why does the sinus node not step in? On every lap the wave also spreads through the atria and reaches the sinus node before its own turn. The node is set back to zero each time and never gets to fire.
+
+## Where is the P wave? | four | ra=The atria fire from below ; lv=The ventricles fire at the same time
+strip: svt q q-.04 q+.16 10
+mark: q+.075 > P wave hidden here
+The atria do fire, on every lap. But the wave enters them from below, at the end of the fast way, and it does so at the same moment as it reaches the ventricles.
+ekg: The small P wave is buried under the end of the large QRS. If you know where to look, you may find a trace of it: a tiny extra dip at the end of the QRS in the leads II, III and aVF, or a tiny extra bump in V1 [avnrt26]. Compare with an old EKG of the same person. In normal rhythm the extra bump is gone.
+why: The turning point lies between the atria and the ventricles. From there the wave needs about the same time up as down. In other fast rhythms the way back is longer, and then the P wave stands visibly behind the QRS. This is how you tell them apart.
+
+## What the heart and the person feel | four | ra=Atria squeeze against closed valves ; lv=Little time to fill
+strip: svt live slow pulse
+The atria squeeze while the ventricles below them are squeezing too. The valves between them are shut, so the blood cannot go down. It is pushed back into the veins of the neck, with every single beat. People feel a fast, regular pounding in the neck. This feeling points so strongly to AVNRT that hardly any other question about palpitations tells you as much [palp09].
+The ventricles have 0.33 s for each beat instead of 0.8 s, so they fill badly. When the attacks of ten people were measured, blood pressure and the amount of blood per beat dropped sharply at the start. The pressure then recovered in part, because the body tightened its vessels, but it stayed lower than before until the attack was over [svtflow78].
+ekg: Look at the red pressure curve below the strip: small waves, close together. Each one is a beat that had too little blood to push.
+why: This explains what people tell you: dizzy in the first moments and when they stand up, short of breath, tight in the chest. Some have to pass a lot of urine after an attack. The stretched atria release a hormone that tells the kidneys to let water go; its level doubled during attacks [anp87].
+
+## Break the circle once, and it is over | right | slow!=Blocked here for one lap ; sa=The sinus node takes over again
+strip: avnrt l10:q-.05 n1:e+.1 14
+Every lap has to go through the slow way and the AV node. If the wave finds this way closed just once, nothing is left that could go around. The rhythm does not slow down. It stops, from one beat to the next.
+Now it is quiet for a moment. Then the sinus node, which was never broken, takes over again.
+ekg: After the last QRS there is a pause, and then a normal beat with its P wave. Always let the strip run while you treat, because the end of the attack shows how the circle worked.
+why: This is the idea behind every treatment of this rhythm. You do not have to slow the heart. You have to close the AV node for a few seconds. In atrial fibrillation or flutter the same trick only slows the beat for a moment, because their circle does not need the AV node.
+
+## How you close the door | node | node!=AV node closed for seconds
+strip: avnrt l9:q-.05 end:q+.6 12
+- <b>The brake nerve first.</b> The person blows hard for 15 seconds, half sitting, and is then laid flat with the legs lifted for 15 seconds. The wave of blood that returns presses on the sensors in the neck, and the vagus nerve brakes the AV node. This ended the attack in 43 of 100 people. Blowing without lying down helped only 17 of 100 [revert15].
+- <b>Then adenosine</b>, 6 mg into a large vein, and 12 mg if that was not enough [als25]. It switches the AV node off. The body breaks it down in less than 10 seconds [adenosine91], so it has to be pushed fast and followed by a flush of saline, or it is gone before it reaches the heart.
+- <b>With active asthma choose something else.</b> Adenosine tightens the airways of people with asthma, but not healthy ones. It makes the allergy cells in the airway wall (mast cells) pour out the substances that also cause an asthma attack [adenasthma05]. Diltiazem or verapamil slows the AV node without this effect.
+- <b>Low pressure, confusion or chest pain from the fast rhythm:</b> do not wait for drugs. A synchronized shock ends it at once [als25].
+ekg: Tell the person before you give adenosine that they will feel hot, short of breath and tight in the chest for a few seconds, and that this passes. The strip may show a pause without any beat. That is the effect you want.
+why: For people with many attacks there is a cure. Through a vein in the groin a thin wire is brought to the slow way, and its tip heats this spot. In 3,234 patients this worked in 99 of 100. Fewer than 3 in 1,000 needed a pacemaker because the AV node was hurt, and in 6 of 100 the attacks came back [ablate11].

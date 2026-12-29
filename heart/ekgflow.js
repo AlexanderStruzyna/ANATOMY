@@ -1,0 +1,40 @@
+// When does the wave pass each part of the heart? From the beats of the rhythm engine (rhythm.js) this works out, for every beat,
+// the passes through the atria, the two entrances of the AV node, the node, the bundle of His, the bundle branches and the
+// ventricles. The electrical map (ekgmap.js) and the wiring (ekgwire.js) draw them. No three.js in here.
+//
+// A pass of a line: {a: time it enters at the end toward the atria, b: time it enters at the other end, d: seconds for the way,
+// stop: the share of the way after which it dies out, apd: seconds the line then stays asleep}. A pass of muscle: {t, w: seconds, map: name}.
+import {EXTRA} from './rhythm.js?v=752';
+
+const HV = 0.045, FROM = {1:'ra', 2:'la', 3:'hira'};   // from the bundle of His to the first muscle of the ventricles: 45 thousandths of a second
+/** All passes of one rhythm. x: the entry of the rhythm library, qrs(b): width of a beat in seconds, qt: length of the QT interval */
+export function passes(eng, x, qrs, qt) {
+  const o = {A:[], V:[], atr:[], bach:[], fast:[], slow:[], node:[], his:[], lbb:[], rbb:[], path:[]}, K = eng.kind, m = eng.mods, f = x.f || {}, put = (k, v) => o[k].push(v);
+  const L = eng.beats.filter(b => !b.mute).sort((a, b) => (a.p ?? a.q ?? a.spike ?? 0) - (b.p ?? b.q ?? b.spike ?? 0)), Q = L.filter(b => b.q != null).sort((a, b) => a.q - b.q);
+  const down = (q, from) => { put('his', {a:q - HV, d:0.015, apd:qt * 0.8}); if (from !== 'rbbb') put('rbb', {a:q, d:1, apd:qt * 0.85}); if (from !== 'lbbb') put('lbb', {a:q, d:1, apd:qt * 0.85}); };
+  const kindV = b => b.biv ? 'biv' : b.pace || b.tcp ? 'rva' : b.wide ? b.tdp ? ['lv', 'rvot', 'rva', 'low'][Math.floor(b.q * 7.3) & 3] : b.u === 'pvc' || x.id === 'pvc' || f.src === 'rvot' || m.rvot ? 'rvot' : b.u === 'wpw' ? 'wpw' : b.u === 'rvp' ? 'rva' : b.esc || f.esc || K === 'chb' ? 'low' : 'lv' : m.delta || b.pre ? 'wpw' : m.lbbb ? 'lbbb' : m.rbbb ? 'rbbb' : 'his';
+  let was = null;   // the last beat of the ventricles
+  for (const b of L) {
+    const q = b.q, map = q != null ? kindV(b) : '', own = !b.wide || b.pre;   // own: this beat came down the wiring
+    if (q != null) { put('V', {t:q, w:b.tdp ? 0.2 : qrs(b), map}); if (own) down(q, map); }
+    const loop = b.loop || K === 'svt' && b.p == null && own;
+    if (b.p != null || b.aspike != null) { const p = b.p ?? b.aspike + 0.015, src = b.aspike != null ? 'hira' : FROM[b.pv] || (b.ect && b.pv == null ? 'ra' : 'sa'), near = src === 'sa' ? 0.045 : 0.03; put('A', {t:p, w:0.1, map:src}); if (src === 'sa') { put('atr', {a:p, d:1, apd:0.2}); put('bach', {a:p, d:1, apd:0.2}); }
+      const nIn = p + near + 0.03;
+      if (b.via === 'slow') {   // an early beat finds the fast entrance asleep and comes down the slow one
+        put('fast', {a:p + near, d:0.03, stop:0.16, apd:0.12}); put('slow', {a:p + near + 0.01, d:q - 0.075 - p - near - 0.01, apd:0.24}); put('node', {a:q - 0.075, d:0.03, apd:0.2}); if (b.echo) { put('fast', {b:q - 0.03, d:0.05, apd:0.2}); put('A', {t:q + 0.02, w:0.085, map:'avn'}); } }
+      else if (q != null && own) { put('fast', {a:p + near, d:0.03, apd:b.apd || 0.4}); put('slow', {a:p + near + 0.01, b:nIn + 0.005, d:0.2, apd:0.26}); put('node', {a:nIn, d:Math.max(0.02, q - HV - nIn), apd:0.24}); }
+      else if (q == null || b.wide) { const low = f.block === 'his' || f.block === 'lbb', clash = Q.some(c => c.wide && c.q > p - 0.25 && c.q < p + 0.2); put('fast', {a:p + near, d:0.03, apd:0.3}); put('slow', {a:p + near + 0.01, b:nIn + 0.005, d:0.2, apd:0.26}); if (low && !clash) { put('node', {a:nIn, d:0.05, apd:0.24}); put('his', {a:nIn + 0.05, d:0.03, stop:0.55, apd:0.25}); } else put('node', {a:nIn, d:0.1, stop:clash ? 0.35 : 0.6, apd:0.24}); } }
+    else if (loop) {   // round and round: down the slow entrance, through the node, up the fast one, across the wall of the atrium
+      if (x.f?.loop === 'avrt') { const u = q + (b.rp || 0.14) - 0.03; put('path', {b:u - 0.03, d:0.03, apd:0.2}); put('A', {t:u, w:0.1, map:'ap'}); const n = Q.find(c => c.q > q + 0.05), z = n ? n.q : q + 60 / Math.max(eng.hr, 60); put('fast', {a:u + 0.05, d:0.03, apd:0.2}); put('slow', {a:u + 0.06, b:u + 0.085, d:0.16, apd:0.2}); put('node', {a:u + 0.08, d:Math.max(0.02, z - HV - u - 0.08), apd:0.2}); }
+      else { const z = was && q - was.q < 0.6 ? was.q + 0.045 : q - 0.3; put('slow', {a:z, d:Math.max(0.05, q - 0.075 - z), apd:0.2}); put('node', {a:q - 0.075, d:0.03, apd:0.18}); put('fast', {b:q - 0.03, d:0.05, apd:0.2}); put('A', {t:q + 0.02, w:0.085, map:'avn'}); if (b.last) put('slow', {a:q + 0.045, d:0.25, stop:0.55, apd:0.2}); } }
+    else if (q != null && own && ['junc'].includes(K)) { put('node', {b:q - HV, d:0.05, apd:0.24}); put('fast', {b:q - 0.005, d:0.04, apd:0.3}); put('slow', {b:q - 0.005, d:0.2, apd:0.26}); put('A', {t:q + 0.05, w:0.085, map:'avn'}); }
+    else if (q != null && own && ['af', 'flutter'].includes(K)) put('node', {a:q - HV - 0.07, d:0.07, apd:0.24});
+    if (q != null) was = b;
+  }
+  if (K === 'flutter') { const per = 60 / (EXTRA[eng.rhythm]?.fr || 300); o.A = [{t:eng.flOff || 0, w:per, map:'flutter', cyc:per}]; }
+  if (K === 'af' || eng.rhythm === 'sss' && (((eng.t % 16) + 16) % 16) < 6.2) o.A = [{t:0, w:0.17, map:'rotor', cyc:0.17, wob:0.9}];
+  if (K === 'vf') { o.V = [{t:0, w:0.2, map:'rotorv', cyc:0.2, wob:0.9}]; }
+  return o;
+}
+/** The last two passes of a part that have started at time t. */
+export function lastTwo(l, t) { let a = null, b = null; const s = p => p.t ?? Math.min(p.a ?? 1e9, p.b ?? 1e9); for (const p of l) { if (p.cyc) return [p, null]; if (s(p) > t) continue; if (!a || s(p) >= s(a)) { b = a; a = p; } else if (!b || s(p) > s(b)) b = p; } return [a, b]; }

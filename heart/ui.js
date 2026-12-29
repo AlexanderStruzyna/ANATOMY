@@ -1,6 +1,6 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=752';
-import * as LES from './lesion3d.js?v=752';
-import * as __C from './core.js?v=752'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=754';
+import * as LES from './lesion3d.js?v=754';
+import * as __C from './core.js?v=754'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=752';
 import {RX, DX} from './explain.js?v=752';
 import {SCEN, GROUPS} from './scen.js?v=752';
@@ -9,19 +9,19 @@ window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm, PT[id]]) : ''; };
-import * as EX from './extras.js?v=752';
-import * as DV2 from './devices2.js?v=752';
-import {addOutline, outlineFrame} from './devoutline.js?v=752';
-import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=752';
-import * as FLOW from './flow.js?v=752';
+import * as EX from './extras.js?v=754';
+import * as DV2 from './devices2.js?v=754';
+import {addOutline, outlineFrame} from './devoutline.js?v=754';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=754';
+import * as FLOW from './flow.js?v=754';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=752';
 import {IMG} from './images.js?v=752';
 import {STUDY} from './study.js?v=752';
-import * as L3 from './leads3d.js?v=752';
+import * as L3 from './leads3d.js?v=754';
 import {PEARL, together} from './pearls.js?v=752';
 import {LEADDIR, leadOf} from './rhythm.js?v=752';
 import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=752';
-import * as CL from './clot.js?v=752';
+import * as CL from './clot.js?v=754';
 import * as HS from './sounds.js?v=752';
 import * as DRP from './drips.js?v=752';
 
@@ -93,7 +93,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=752').then(m => m.on('error', showErr));
+import('./core.js?v=754').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
