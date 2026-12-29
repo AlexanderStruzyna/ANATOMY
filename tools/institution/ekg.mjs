@@ -47,7 +47,7 @@ export function ekgLessons({ EKG, GROUPS, STEPS, misread }, W, L = {}) {
     put(`! Work on the strip | ekg-${id} | Hands on: the strip`, '<p>This is the live strip, with the heart above it. Drag the yellow lines and tap the beats: the heart follows.</p>', ...w.strip);
     // ---- in the heart
     put('# In the heart'); const flat = t => t.startsWith('<ul>') ? t.replace(/^<ul><li>|<\/li><\/ul>$/g, '').split('</li><li>').map(q => `- ${q}`) : [t];
-    if (L[id]) { L[id].forEach((s, i) => put(`## ${s.t} | ${P(`step${i + 1}`)}`, ...s.p.flatMap(flat), s.ekg && `tip: <b>On the strip:</b> ${s.ekg}`, s.why && `why: ${s.why}`)); put(...w.heart); }
+    if (L[id]) { L[id].forEach((s, i) => put(`## ${s.t} | ${P(`step${i + 1}`)}`, ...s.p.flatMap(flat), s.ekg && `<b>On the strip:</b> ${s.ekg}`, s.why && `why: ${s.why}`)); put(...w.heart); }
     else { put(`## Why the strip looks like this | ${w.why || P('heart-slow')}`, x.why, ...w.mech.split(/\s*;\s+/).map(t => `- ${dot(t)}`));
       put(`## What the heart and the pulse do | ${P(x.f?.block || x.f?.ect || /p/.test(want(1)) ? 'pulse-odd' : 'pulse')}`, x.heart, w.pulse, ...w.heart); }
     // ---- the patient

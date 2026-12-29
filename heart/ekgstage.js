@@ -91,7 +91,7 @@ function layout() {
 /** Opens the cut heart. o: {view, labels: [[place, name, kind]…], path: true for the extra pathway, now: without a flight} */
 export async function open(entry, o) {
   const my = ++want, [a, b] = await Promise.all([EM.ready(), EW.load()]); if (!a || !b) return false; if (my !== want) return true; const sim = window.__sim;   // a later call, or close, has taken over
-  if (!on) { on = true; document.body.classList.add('ekcut'); back = {node:S.layer.node}; S.layer.node = false; if (S.see) sim.toggleSee(false); sim.setCond(false); EM.show(true); band(false); }
+  if (!on) { on = true; document.body.classList.add('ekcut'); back = {node:S.layer.node}; S.layer.node = false; if (S.see) sim.toggleSee(false); sim.setCond(false); EM.show(true); }
   x = entry; pk = ''; const k = VIEW[o.view] ? o.view : 'four', v = VIEW[k](), portrait = get().camera.aspect < 1.05; hide(v.hide || []); if (v.n) { const n = un(v.n); setCut(true, n, -n.dot(v.p), 'EKG'); } else setCut(false);
   const same = view === k; view = k; EW.build(o.path ? wayOf() : null); wipe(); G = new THREE.Group(); get().scene.add(G); for (const l of o.labels || []) mark(l);
   if (!same || o.now) { stopFly(); flyTo(v.to, v.dir, v.d * (portrait ? 1.16 : 1), o.now); } return true;
@@ -103,7 +103,7 @@ export const isOn = () => on;
 /** Puts the camera back to its place, for example after the picture got a new size. */
 export function aim(now) { if (!on) return; const v = VIEW[view](); stopFly(); flyTo(v.to, v.dir, v.d * (get().camera.aspect < 1.05 ? 1.16 : 1), now); }
 
-let P = null, pk = '';
+let P = null, pk = '', n1 = 0;
 /** One frame: the heart at time t of the beat list. qrs(b): width of a beat, qt: length of the QT interval, both in seconds. */
 export function frame(eng, t, qrs, qt) {
   if (!on || !x) return; const key = eng.rhythm + eng.gen + '|' + eng.beats.length + '|' + (eng.beats[eng.beats.length - 1]?.q ?? 0); if (key !== pk || !P) { P = passes(eng, x, qrs, qt); pk = key; }
@@ -111,5 +111,6 @@ export function frame(eng, t, qrs, qt) {
   EM.frame(t, {a:A, v:Q}, A[0]?.cyc ? A[0].cyc * 0.62 : Math.min(0.2, 0.5 * 60 / Math.max(eng.hr, 40)), Q[0]?.cyc ? Q[0].cyc * 0.68 : inner, Q[0]?.cyc ? 0 : grad);
   for (const k of EW.SEG) { const [a, b] = lastTwo(P[k], t); EW.time(k, t, a, b); }
   U.uPaceA.value.w = U.uPaceV.value.w = 99;   // the older wave of light of this section stays dark
+  if (n1++ % 90 === 0) band(false);   // it may be loaded later than this section
   wires(); flashes(); layout();
 }

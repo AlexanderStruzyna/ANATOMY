@@ -62,7 +62,7 @@ window.GuideDrive = (() => {
     for (let e = stage.parentElement; e && e !== R; e = e.parentElement) chain.push(e);
     const tidy = () => {
       for (const p of chain) for (const c of p.children) if (c !== stage && !chain.includes(c) && !c.matches(KEEP) && !c.hasAttribute('data-gh') && !c.hasAttribute('data-gp') && !c.hasAttribute('data-gq')) c.setAttribute('data-gh', '');
-      for (const c of stage.children) if (!c.matches('canvas,.dvLab,.dvCap,#dbLab,#dbCap,' + over.stage) && !c.querySelector(':scope>canvas:only-child') && !c.hasAttribute('data-gh')) c.setAttribute('data-gh', '');
+      for (const c of stage.children) if (!c.matches('canvas,.dvLab,.dvCap,#dbLab,#dbCap,#ektags,#ekkey,' + over.stage) && !c.querySelector(':scope>canvas:only-child') && !c.hasAttribute('data-gh')) c.setAttribute('data-gh', '');
     };
     for (const p of chain) if (p !== d.body) p.setAttribute('data-gc', '');
     stage.setAttribute('data-gs', ''); tidy();
