@@ -472,7 +472,7 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=690').then(() => import('./drag.js?v=690')).then(() => import('./resize.js?v=690')).then(() => import('./exam.js?v=690')).then(() => import('./quiz.js?v=692')).then(() => import('./bodymap.js?v=690')).then(() => import('./regions.js?v=690'));
+import('./explore.js?v=690').then(() => import('./drag.js?v=690')).then(() => import('./resize.js?v=690')).then(() => import('./exam.js?v=690')).then(() => import('./quiz.js?v=695')).then(() => import('./bodymap.js?v=690')).then(() => import('./regions.js?v=690'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {

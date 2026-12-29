@@ -329,6 +329,7 @@ const count = () => sql('SELECT COUNT(*) AS n FROM module')[0].n, had = count();
 await L.goto(B + '/welcome/organization'); await L.waitForFunction(() => /in ICU Monday/.test(document.body.textContent)); ok(true, 'a student sees their class on the organization page');
 await T.setViewportSize({ width: 390, height: 844 }); for (const pg of ['results?module=' + M2, 'builder?new=1', 'builder', 'classes', 'students'])
   { await T.goto(B + '/welcome/' + pg); await T.waitForSelector('.lead, #found li, #ready li, #on li, .steps, #list li, #none:not([hidden])'); ok(await T.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${pg.split('?')[0]} page fits a phone`); await snap(T, 'class-' + pg.split('?')[0] + '-phone'); }
+{ let out = '', good = true; try { out = execFileSync('node', [path.join(repo, 'tools/quiz_check.mjs')]).toString(); } catch (e) { good = false; out = String(e.stdout || e); } ok(good, 'every wrong choice of every quiz has a reason ' + (good ? '' : out.slice(0, 400))); }
 ok(!errors.length, 'no page errors ' + errors.slice(0, 3));
 await br.close();
 console.log(`${n - bad} of ${n} passed`); process.exit(bad ? 1 : 0);
