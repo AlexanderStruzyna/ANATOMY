@@ -41,16 +41,7 @@
   const lay = (G, a, f) => { if (a > .01) { G.ctx.save(); G.ctx.globalAlpha *= a; f(); G.ctx.restore(); } };
   // a number that moves from one step's value to the next
   const steps = (G, v) => { let r = v[0]; for (let i = 1; i < v.length; i++) r += (v[i] - v[i - 1]) * G.on(i); return r; };
-  // a vessel wall cut open and seen large: lining cells with nuclei, a thin sheet, then collagen with wall cells. up = the wall above the blood
-  function bigwall(G, y, up, o = {}) {
-    const {ctx} = G, H = o.h || 220, sk = o.skip || (() => 0); ctx.save(); ctx.translate(0, y); ctx.scale(1, up ? -1 : 1);
-    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#d38c88'); g.addColorStop(1, '#7c4046'); ctx.fillStyle = g; ctx.fillRect(-10, 0, 1020, H);
-    ctx.lineCap = 'round'; for (let j = 0; j < H / 21 - 1; j++) { ctx.strokeStyle = `rgba(248,226,178,${.6 - j * .035})`; ctx.lineWidth = 3.4; ctx.beginPath(); for (let x = -10; x <= 1010; x += 12) ctx.lineTo(x, 36 + j * 21 + Math.sin(x / 38 + j * 1.9) * 5); ctx.stroke(); }
-    for (let i = 0; i < 16; i++) { const x = (i + .3 + G.hash(i) * .5) * 64, q = 46 + G.hash(i + 30) * (H - 70); ctx.fillStyle = '#b4585e'; ctx.beginPath(); ctx.ellipse(x, q, 40, 8, .06, 0, TAU); ctx.fill(); ctx.fillStyle = '#5a2c5c'; ctx.beginPath(); ctx.ellipse(x, q, 11, 4, .06, 0, TAU); ctx.fill(); }
-    ctx.fillStyle = '#f2deb0'; ctx.fillRect(-10, 19, 1020, 5);
-    for (let i = -1; i < 12; i++) { const x = i * 92 + 46; if (sk(x)) continue; const c = ctx.createLinearGradient(0, -8, 0, 20); c.addColorStop(0, '#f8cfc8'); c.addColorStop(1, '#c97874'); ctx.fillStyle = c; ctx.strokeStyle = '#9c5054'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x - 47, 19); ctx.bezierCurveTo(x - 40, 2, x - 22, 4, x - 14, -4); ctx.quadraticCurveTo(x, -11, x + 14, -4); ctx.bezierCurveTo(x + 22, 4, x + 40, 2, x + 47, 19); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#6c3f7c'; ctx.beginPath(); ctx.ellipse(x, 5, 17, 7, 0, 0, TAU); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.ellipse(x - 5, 3, 6, 2, 0, 0, TAU); ctx.fill(); }
-    ctx.restore();
-  }
+  const bigwall = (G, ...a) => G.wallcut(...a);
   const blood = G => { const g = G.ctx.createLinearGradient(0, 0, 0, 600); g.addColorStop(0, '#5a1018'); g.addColorStop(.5, '#7a1c26'); g.addColorStop(1, '#4a0c14'); G.ctx.fillStyle = g; G.ctx.fillRect(0, 0, 1000, 600); };
   // a labelled reaction arrow between two factor chips
   function chip(G, x, y, txt, o = {}) {
