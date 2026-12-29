@@ -498,8 +498,8 @@ nervous-system:x4_fnd nervous-system:csfleak nervous-system:cn3d : -
 nervous-system:vfall : n/cord-organ n/spastic
 nervous-system:uncal nervous-system:x4_parin : b/icp-organ
 nervous-system:parasag : b/bbb-tissue n/spastic
-nervous-system:x5_statin : r/rhabdo m/muscle?
-nervous-system:x4_myos nervous-system:x5_dmd nervous-system:x5_dm1 nervous-system:x5_ibm musculoskeletal:dmd musculoskeletal:dermatomyositis : m/muscle?
+nervous-system:x5_statin : r/rhabdo m/muscle
+nervous-system:x4_myos nervous-system:x5_dmd nervous-system:x5_dm1 nervous-system:x5_ibm musculoskeletal:dmd musculoskeletal:dermatomyositis : m/muscle
 nervous-system:ssi musculoskeletal:postop-spine-ssi : B/neut
 nervous-system:fbss : n/pain-sens n/disc-root
 nervous-system:nonunion musculoskeletal:pseudarthrosis : m/fx-heal
