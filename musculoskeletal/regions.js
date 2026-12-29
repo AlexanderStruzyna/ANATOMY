@@ -334,6 +334,7 @@ function shiftView(camera, W, H) {
 }
 function tick() {
   requestAnimationFrame(tick);
+  if (!C.get().renderer) return;      // the program can be here before the model
   const {camera, renderer} = C.get(), cv = renderer.domElement, W = cv.clientWidth, H = cv.clientHeight;
   shiftView(camera, W, H); const pl = plateOf(camera); if (pl !== plate || !cur && labelsDirty) { plate = pl; if (!cur) { labelsDirty = false; buildPlate(); } if (!labs.length && NM) { NM.clear(); C.redraw(); } }
   if (cur && labelsDirty) buildLabels(); place(camera);

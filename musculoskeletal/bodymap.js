@@ -8,6 +8,7 @@ const NS = 'http://www.w3.org/2000/svg';
 let box = null, svg, frame, W = 0, H = 0, X0 = 0, Y1 = 0, pad = 2;
 
 function build() {
+  if (!C.get().controls) return false;      // the program can be here before the model
   const stage = $('#stage'); if (!stage || $('#bmap')) return true;
   const bones = C.S.parts.filter(p => p.c === 'bone' && p.geo);
   if (bones.length < 50) return false;
