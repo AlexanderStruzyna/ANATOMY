@@ -107,7 +107,7 @@
   var PX = 0.5;                                          // points of the picture (not of the page: a sharp screen has two of them in each)
   function level(b, m, r, cam, old) {                    // b: a box, m: where it stands, old: the level it had (it must be clearly better to change)
     if (hide || !b || b.min.x > b.max.x) return 0;
-    var p = cam.projectionMatrix.elements, h = r.domElement.height, c = cam.matrixWorld.elements, e = m.elements, k = Math.sqrt(e[0] * e[0] + e[1] * e[1] + e[2] * e[2]) || 1, f, l;
+    var p = cam.projectionMatrix.elements, h = H.tall ? H.tall(r) : r.domElement.height, c = cam.matrixWorld.elements, e = m.elements, k = Math.sqrt(e[0] * e[0] + e[1] * e[1] + e[2] * e[2]) || 1, f, l;
     if (p[11] === 0) f = p[5] * h / 2 * k;
     else {
       var x = c[12] - e[12], y = c[13] - e[13], z = c[14] - e[14], q = 1 / (k * k), dx = (x * e[0] + y * e[1] + z * e[2]) * q, dy = (x * e[4] + y * e[5] + z * e[6]) * q, dz = (x * e[8] + y * e[9] + z * e[10]) * q;

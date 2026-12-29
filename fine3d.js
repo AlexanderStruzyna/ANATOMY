@@ -45,7 +45,7 @@
 
   // ---- what is needed: how many points of the screen the light shape is off, for everything in view
   function aim(r, cam) {
-    var t = performance.now(), h = r.domElement.height, e = cam.matrixWorldInverse.elements, p = cam.projectionMatrix.elements, sig = [h, e[0], e[1], e[2], e[4], e[12], e[13], e[14], p[0], p[5], LIST.length].join();
+    var t = performance.now(), h = H.tall ? H.tall(r) : r.domElement.height, e = cam.matrixWorldInverse.elements, p = cam.projectionMatrix.elements, sig = [h, e[0], e[1], e[2], e[4], e[12], e[13], e[14], p[0], p[5], LIST.length].join();
     if (t - aimed < 260 || (sig === camSig && t - aimed < 2500)) return; aimed = t; camSig = sig;
     var i, o, g, s, b, m, x, y, z, c, f = p[5] * h / 2, persp = p[11] !== 0, R, want = [], sum = 0, all = 0, k;
     for (i = 0; i < LIST.length; i++) { s = LIST[i].geometry.__fine; if (s) s.now = s.cm = 0; }
