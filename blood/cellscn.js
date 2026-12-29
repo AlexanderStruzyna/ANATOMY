@@ -37,6 +37,21 @@
     }
     ctx.restore();
   }
+  // a layer of the picture that fades in and out as a whole
+  const lay = (G, a, f) => { if (a > .01) { G.ctx.save(); G.ctx.globalAlpha *= a; f(); G.ctx.restore(); } };
+  // a number that moves from one step's value to the next
+  const steps = (G, v) => { let r = v[0]; for (let i = 1; i < v.length; i++) r += (v[i] - v[i - 1]) * G.on(i); return r; };
+  // a vessel wall cut open and seen large: lining cells with nuclei, a thin sheet, then collagen with wall cells. up = the wall above the blood
+  function bigwall(G, y, up, o = {}) {
+    const {ctx} = G, H = o.h || 220, sk = o.skip || (() => 0); ctx.save(); ctx.translate(0, y); ctx.scale(1, up ? -1 : 1);
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#d38c88'); g.addColorStop(1, '#7c4046'); ctx.fillStyle = g; ctx.fillRect(-10, 0, 1020, H);
+    ctx.lineCap = 'round'; for (let j = 0; j < H / 21 - 1; j++) { ctx.strokeStyle = `rgba(248,226,178,${.6 - j * .035})`; ctx.lineWidth = 3.4; ctx.beginPath(); for (let x = -10; x <= 1010; x += 12) ctx.lineTo(x, 36 + j * 21 + Math.sin(x / 38 + j * 1.9) * 5); ctx.stroke(); }
+    for (let i = 0; i < 16; i++) { const x = (i + .3 + G.hash(i) * .5) * 64, q = 46 + G.hash(i + 30) * (H - 70); ctx.fillStyle = '#b4585e'; ctx.beginPath(); ctx.ellipse(x, q, 40, 8, .06, 0, TAU); ctx.fill(); ctx.fillStyle = '#5a2c5c'; ctx.beginPath(); ctx.ellipse(x, q, 11, 4, .06, 0, TAU); ctx.fill(); }
+    ctx.fillStyle = '#f2deb0'; ctx.fillRect(-10, 19, 1020, 5);
+    for (let i = -1; i < 12; i++) { const x = i * 92 + 46; if (sk(x)) continue; const c = ctx.createLinearGradient(0, -8, 0, 20); c.addColorStop(0, '#f8cfc8'); c.addColorStop(1, '#c97874'); ctx.fillStyle = c; ctx.strokeStyle = '#9c5054'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x - 47, 19); ctx.bezierCurveTo(x - 40, 2, x - 22, 4, x - 14, -4); ctx.quadraticCurveTo(x, -11, x + 14, -4); ctx.bezierCurveTo(x + 22, 4, x + 40, 2, x + 47, 19); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#6c3f7c'; ctx.beginPath(); ctx.ellipse(x, 5, 17, 7, 0, 0, TAU); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.ellipse(x - 5, 3, 6, 2, 0, 0, TAU); ctx.fill(); }
+    ctx.restore();
+  }
+  const blood = G => { const g = G.ctx.createLinearGradient(0, 0, 0, 600); g.addColorStop(0, '#5a1018'); g.addColorStop(.5, '#7a1c26'); g.addColorStop(1, '#4a0c14'); G.ctx.fillStyle = g; G.ctx.fillRect(0, 0, 1000, 600); };
   // a labelled reaction arrow between two factor chips
   function chip(G, x, y, txt, o = {}) {
     const ctx = G.ctx, a = o.a ?? 1; if (a < .03) return;
@@ -60,7 +75,7 @@
     ctx.beginPath(); ctx.moveTo(x - 15, y - 15); ctx.lineTo(x + 15, y + 15); ctx.moveTo(x + 15, y - 15); ctx.lineTo(x - 15, y + 15); ctx.stroke();
     ctx.restore(); if (txt) G.label(x, y, txt, x, y - 36, {col: '#ffb4b4', a});
   }
-  window.BSCN = {vessel, cells, collagen, fibrin, chip, blocked};
+  window.BSCN = {vessel, cells, collagen, fibrin, chip, blocked, lay, steps, bigwall, blood};
 
   // ===========================================================================
   S({
@@ -68,68 +83,34 @@
     kw: /platelet|bleed|hemostas|hemostas|plug|aspirin|ITP|purpura|petechia/i,
     src: 'Primary hemostasis: von Willebrand factor, GPIb, activation, GPIIb/IIIa.',
     steps: [
-      {t: 'An intact vessel', d: 'Red cells stream past a smooth endothelial lining. Platelets drift at the edge and touch nothing: healthy endothelium actively keeps them asleep with prostacyclin and nitric oxide.'},
-      {t: 'The wall tears', d: 'A cut opens the wall and blood starts to leave. Under the endothelium sits collagen, which the blood has never seen before.'},
-      {t: 'von Willebrand factor tethers', d: 'vWF unrolls on the exposed collagen like flypaper. Platelets catch on it through their GPIb receptor. This is the only way a platelet can hold on against flowing blood, which is why von Willebrand disease bleeds from mucosa.'},
-      {t: 'The platelet wakes up', d: 'A tethered platelet changes shape, throws out arms and empties its granules: ADP, serotonin and thromboxane A2. Those recruit the next platelets, so the process feeds itself.'},
-      {t: 'They stick to each other', d: 'Activation flips GPIIb/IIIa into its sticky form. Fibrinogen bridges one platelet to the next, and the plug grows across the hole. This plug alone stops small bleeding: that is why a low platelet count shows up as petechiae and bruising.'},
-      {t: 'Fibrin locks it down', d: 'Thrombin made on the platelet surface turns fibrinogen into fibrin, which nets the plug and traps red cells. Now the plug can hold against arterial pressure.'}
+      {t: 'An intact vessel', d: '<b>What you see:</b> the wall of a vessel, cut open. A smooth layer of flat lining cells keeps the blood apart from the pink collagen below. Small yellow platelets drift along the edge and touch nothing.<br><b>Why they stay calm:</b> healthy lining cells constantly release two substances, prostacyclin and nitric oxide, that tell platelets to stay asleep.<br><b>Good to know:</b> a vessel does not clot because it is healthy, not because nothing is there to clot. Damage, infection or a stent takes this protection away.'},
+      {t: 'The wall tears', d: '<b>What you see:</b> the lining is open and red cells leave through the tear. The pale fibers sticking out are <b>collagen</b>.<br><b>Why it matters:</b> blood never meets collagen in a healthy vessel. Touching it is the alarm that starts everything that follows. The muscle in the wall also squeezes, which slows the loss for the first minutes.<br><b>At the bedside:</b> firm pressure works for the same reason. It slows the flow, so platelets have time to hold on.'},
+      {t: 'von Willebrand factor catches platelets', d: '<b>What you see:</b> blue strings unroll from the torn collagen, and passing platelets get caught on them.<br><b>Why it is needed:</b> blood rushes past too fast for a platelet to hold on to collagen by itself. <b>Von Willebrand factor</b> works like flypaper: one end sticks to collagen, the other to a hook on the platelet called GPIb.<br><b>At the bedside:</b> people with too little of it (von Willebrand disease, the most common inherited bleeding problem) have nosebleeds, heavy periods and bleeding after dental work.'},
+      {t: 'The platelet wakes up', d: '<b>What you see:</b> the caught platelets change from smooth discs into spiky stars and release small dots.<br><b>Why:</b> the dots are messages, mainly <b>ADP</b> and <b>thromboxane A2</b>. They call in the next platelets, and those call in more, so a few platelets become hundreds within a minute.<br><b>At the bedside:</b> most platelet drugs cut these two messages. Aspirin stops thromboxane, clopidogrel and ticagrelor block the ADP message.'},
+      {t: 'They stick to each other', d: '<b>What you see:</b> platelets are packed across the tear and the leak nearly stops.<br><b>Why they hold together:</b> a waking platelet opens a second hook, <b>GPIIb/IIIa</b>. A blood protein called fibrinogen fits into it at both ends and ties one platelet to the next.<br><b>At the bedside:</b> this plug alone stops small bleeding. With too few platelets, tiny vessels leak all the time, which shows as pinpoint red dots (petechiae), bruises and bleeding gums.'},
+      {t: 'Fibrin locks it down', d: '<b>What you see:</b> pale strands of <b>fibrin</b> now cover the plug and hold red cells in it.<br><b>Why the plug needs a net:</b> platelets alone are washed away within hours. The clotting factors work on the platelet surface and turn fibrinogen into strong threads.<br><b>At the bedside:</b> this explains two patterns. A platelet problem bleeds at once from skin and gums. A clotting factor problem stops at first and bleeds again hours later, deep in joints and muscles.'}
     ],
-    tx: {on: 'Aspirin on board', at: 3, d: 'Aspirin blocks cyclo-oxygenase for the life of the platelet, so no thromboxane A2 is released. Recruitment is weak, the plug stays small and loose, and the bleeding time lengthens even though the platelet count and the clotting times are perfectly normal.'},
+    tx: {on: 'Aspirin on board', at: 3, d: '<b>What changes:</b> no thromboxane is released, so fewer platelets come and the plug stays small and loose.<br><b>Why it lasts:</b> aspirin breaks the enzyme for good, and a platelet has no nucleus to build a new one. The effect fades only as new platelets are made, over 7 to 10 days.<br><b>At the bedside:</b> the platelet count, PT and aPTT all stay normal. A normal blood test does not show that aspirin is working. You have to ask.'},
     draw(G) {
-      const y = 300, r = 128, hx = 420, hw = 170;
-      G.bg('#120a0d', '#05090d');
-      vessel(G, y, r, {hole: G.on(1) > .3 ? {x: hx, w: hw * G.on(1)} : null});
-      cells(G, y, r, 16, .07);
-      if (G.on(1) > .2) collagen(G, hx, y + r, hw);
-      // blood escaping
-      if (G.on(1) > .3 && G.on(4) < .9) {
-        const leak = G.on(1) * (1 - G.on(4) * .85);
-        G.flow(10, 11, u => [hx + 20 + G.hash(u * 40) * hw * .7, y + r + u * 90], .5,
-          (x, yy, i, u) => G.dot(x, yy + u * 20, 7 - u * 3, '#b01822', 0, leak * (1 - u)));
+      const {ctx} = G, Y = 385, L = 390, R = 610, M = 500, cut = G.on(1), vwf = G.on(2), act = G.on(3), agg = G.on(4), net = G.on(5), asp = G.tx, plugK = agg * (1 - asp * .55), leak = cut * (1 - agg * .93 * (1 - asp * .5));
+      blood(G);
+      G.flow(13, 3, (u, i) => [u * 1180 - 90, 50 + G.hash(i * 3) * 215 + Math.sin(u * 7 + i) * 12], .045, (x, y, i, u) => G.rbc(x, y, 35, i + u * 3));
+      G.flow(7, 21, (u, i) => [u * 1100 - 50, 318 + G.hash(i) * 26], .05, (x, y) => G.platelet(x, y, 13, 0, 1));
+      bigwall(G, Y, false, {skip: x => cut > .4 && x > L - 20 && x < R + 20});
+      if (cut > .02) { // the tear
+        const w = cut; ctx.save(); ctx.globalAlpha *= Math.min(1, cut * 2); ctx.beginPath(); ctx.moveTo(M - 108 * w, Y - 2); ctx.bezierCurveTo(M - 76 * w, Y + 60, M - 92 * w, Y + 130, M - 60 * w, 602); ctx.lineTo(M + 66 * w, 602); ctx.bezierCurveTo(M + 88 * w, Y + 140, M + 72 * w, Y + 70, M + 108 * w, Y - 2); ctx.closePath(); ctx.fillStyle = '#5a0e18'; ctx.fill(); ctx.strokeStyle = '#f6e2b2'; ctx.lineWidth = 5; ctx.stroke();
+        ctx.lineWidth = 4; for (let i = 0; i < 9; i++) for (const s of [-1, 1]) { const y = Y + 14 + i * 22, x = M + s * (92 - i * 3) * w; ctx.strokeStyle = i % 2 ? '#f6e2b2' : '#dcbf82'; ctx.beginPath(); ctx.moveTo(x + s * 14, y); ctx.quadraticCurveTo(x - s * 8, y - 8, x - s * (18 + G.hash(i) * 12), y + 5); ctx.stroke(); } ctx.restore();
+        G.flow(8, 11, (u, i) => G.along([[330, 270], [430, 330], [M - 20 + G.hash(i) * 40, 430], [M, 640]], u), .16 + .1 * leak, (x, y, i, u) => G.rbc(x, y, 27, i + u * 5, '#c8242c', leak * Math.min(1, u * 6)));
       }
-      // vWF strings
-      if (G.on(2) > .05) {
-        const ctx = G.ctx; ctx.save(); ctx.globalAlpha = G.on(2); ctx.strokeStyle = '#7fd6e8'; ctx.lineWidth = 2.4;
-        for (let i = 0; i < 5; i++) {
-          const x0 = hx + 15 + i * 30;
-          ctx.beginPath(); ctx.moveTo(x0, y + r);
-          for (let s = 1; s <= 6; s++) ctx.lineTo(x0 + Math.sin(G.t * 1.6 + s + i) * 9, y + r - s * 11);
-          ctx.stroke();
-        }
-        ctx.restore();
-        G.label(hx + 60, y + r - 40, 'von Willebrand factor on collagen', 250, 530, {a: G.only(2) * .9 + G.on(3) * .4});
-      }
-      // platelets: free, tethered, activated, aggregated
-      const act = G.on(3), agg = G.on(4);
-      G.flow(7, 21, u => [u * (G.W + 100) - 50, y - r * .6 + Math.sin(u * 7) * 14], .06, (x, yy, i) => G.platelet(x, yy, 7, 0, 1 - agg * .4));
-      for (let i = 0; i < 11; i++) {
-        const u = i / 10, px = hx + 12 + u * (hw - 20) + Math.sin(G.t + i) * 2 * (1 - agg);
-        const rest = y + r - 12 - G.hash(i * 3) * 10;
-        const piled = y + r - 26 - Math.sin(u * Math.PI) * 46 - G.hash(i) * 8;
-        const py = G.lerp(rest, piled, agg);
-        if (G.on(2) * (i < 6 ? 1 : agg) < .05) continue;
-        G.platelet(px, py, 8 + agg * 2, act * (.7 + .3 * Math.sin(G.t * 3 + i)), Math.min(1, G.on(2) * (i < 6 ? 1 : agg * 1.4)));
-      }
-      // granule release
-      if (act > .1 && G.tx < .5) {
-        G.swarm(16, 5, hx + 10, y + r - 90, hw, 70, (x, yy, i) => G.dot(x, yy, 3.6, i % 3 ? '#ffd166' : '#9ae6b4', 7, act * (1 - G.tx) * .9));
-        G.label(hx + hw / 2, y + r - 70, 'ADP + thromboxane A2 call in more platelets', 700, 120, {a: G.only(3) * (1 - G.tx)});
-      }
-      if (G.tx > .2 && G.step >= 3) {
-        blocked(G, hx + hw / 2, y + r - 86, G.tx, 'Aspirin: no thromboxane A2');
-        G.text(G.W / 2, 560, 'Plug is small and loose \u00b7 platelet count and PT/APTT unchanged', {col: '#ffb4b4', fs: 15, a: G.tx});
-      }
-      // GPIIb/IIIa bridges
-      if (agg > .2 && G.tx < .6) {
-        const ctx = G.ctx; ctx.save(); ctx.globalAlpha = agg * (1 - G.tx * .6); ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2;
-        for (let i = 0; i < 9; i++) { const x1 = hx + 20 + i * 14; ctx.beginPath(); ctx.moveTo(x1, y + r - 40 - G.hash(i) * 20); ctx.lineTo(x1 + 16, y + r - 34 - G.hash(i + 9) * 24); ctx.stroke(); }
-        ctx.restore();
-        G.label(hx + hw / 2, y + r - 60, 'GPIIb/IIIa + fibrinogen bridges', 820, 120, {a: G.only(4)});
-      }
-      fibrin(G, hx - 10, y + r - 90, hw + 20, 80, G.on(5) * (1 - G.tx * .4));
-      if (G.on(5) > .2) G.label(hx + hw / 2, y + r - 70, 'Fibrin mesh, red cells trapped', 760, 540, {a: G.on(5) * .9});
-      G.text(16, 36, G.step === 0 ? 'Endothelium keeps platelets asleep' : 'Injured vessel wall', {fs: 16, col: '#cfe3ee', al: 'left'});
+      // von Willebrand factor: long strings held by the collagen
+      if (vwf > .03) { ctx.save(); ctx.globalAlpha *= vwf * (1 - plugK * .6); ctx.lineCap = 'round'; for (let i = 0; i < 8; i++) { const s = i % 2 ? 1 : -1, x0 = M + s * (92 - (i >> 1) * 5), y0 = Y + 4 + (i >> 1) * 24; for (const [w, c] of [[6, '#14465a'], [3.4, '#8fe0f4']]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); for (let k = 1; k <= 9; k++) ctx.lineTo(x0 - s * k * 8 + Math.sin(G.t * 1.1 + k * .8 + i) * 5, y0 - k * (6 - (i >> 1)) + Math.cos(k * 1.4 + i) * 6); ctx.stroke(); } } ctx.restore(); }
+      // platelets: first on the strings, then a pile that closes the hole
+      const N = 34; for (let i = 0; i < N; i++) { const first = i < 8, a = first ? vwf : agg * (asp > .5 && i > 17 ? 1 - asp : 1); if (a < .03) continue; const s = i % 2 ? 1 : -1, j = i >> 1, x1 = M + s * (74 - (j % 4) * 15), y1 = Y - 8 + (j % 4) * 16, col = i % 9, row = Math.floor(i / 9), x2 = M - 128 + col * 30 + row % 2 * 15 + G.hash(i) * 8, y2 = Y + 40 - row * 27 - Math.sin((col + .5) / 9 * Math.PI) * 26, x = first ? G.lerp(x1, x2, plugK) : x2, y = first ? G.lerp(y1, y2, plugK) : y2; G.platelet(x, y, 17 + act * 3, act * (first ? 1 : .8), a); }
+      if (act > .1 && net < .9) G.flow(18, 5, (u, i) => { const q = G.hash(i) * Math.PI; return [M - Math.cos(q) * (60 + u * 190), Y - 20 - Math.sin(q) * (30 + u * 150)]; }, .22, (x, y, i, u) => G.dot(x, y, 6, i % 2 ? '#ffd166' : '#9ae6b4', 8, act * (1 - net) * (1 - asp * (i % 2 ? 1 : .3)) * (1 - u)));
+      if (net > .03) { ctx.save(); ctx.globalAlpha *= net * (1 - asp * .3); for (let i = 0; i < 34; i++) { const x1 = M - 160 + G.hash(i) * 320, y1 = Y - 78 + G.hash(i + 40) * 118, an = G.hash(i + 9) * 3.1, l = 60 + G.hash(i + 70) * 70; for (const [w, c] of [[5, '#7a6a48'], [2.8, '#fbf3dc']]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1 - Math.cos(an) * l, y1 - Math.sin(an) * l * .45); ctx.quadraticCurveTo(x1, y1 - 12, x1 + Math.cos(an) * l, y1 + Math.sin(an) * l * .45); ctx.stroke(); } } for (const [x, y, q] of [[440, 330, 1], [560, 345, 2], [505, 300, .4]]) G.rbc(x, y, 27, q); ctx.restore(); }
+      G.label(230, Y + 6, 'Lining cells', 150, 470, {a: G.only(0)}); G.label(700, 330, 'Platelet at rest', 800, 250, {a: G.only(0)}); G.label(M + 90, Y + 60, 'Torn collagen', 800, 500, {a: G.only(1)}); G.label(M - 60, Y - 14, 'von Willebrand factor', 210, 300, {a: G.only(2)}); G.label(M + 60, Y - 10, 'Platelet caught', 800, 300, {a: G.only(2)});
+      G.label(M + 60, Y - 90, 'ADP and thromboxane A2', 790, 190, {a: G.only(3) * (1 - asp)}); G.label(M, Y - 30, 'Platelet plug', 790, 200, {a: G.only(4) * (1 - asp)}); G.label(M + 90, Y - 60, 'Fibrin net', 800, 200, {a: net * (1 - asp)});
+      G.label(M, Y - 10, 'Aspirin: small, loose plug', 760, 190, {a: asp, col: '#ffb4b4'});
     }
   });
 
@@ -139,14 +120,14 @@
     kw: /cascade|INR|PT\b|APTT|aPTT|warfarin|heparin|DOAC|apixaban|rivaroxaban|factor|thrombin|fibrin|hemophilia|hemophilia|vitamin K/i,
     src: 'Cell-based model: initiation on tissue factor, amplification on the platelet, propagation to a thrombin burst.',
     steps: [
-      {t: 'Initiation on tissue factor', d: 'Tissue factor sits outside every vessel. When the wall breaks it meets factor VII, and the tiny amount of VIIa in blood switches on. TF/VIIa makes the first few molecules of Xa and thrombin: a spark, not a fire.'},
-      {t: 'Amplification on the platelet', d: 'That first thrombin does not make much fibrin. It goes back and switches on the platelet and its cofactors, factors V and VIII, and factor XI. This is why hemophilia bleeds: without VIII or IX the spark never becomes a fire.'},
-      {t: 'Propagation: the thrombin burst', d: 'On the activated platelet surface, IXa with VIIIa (the tenase complex) makes Xa fast, and Xa with Va (the prothrombinase complex) makes thrombin a thousand times faster. Calcium and the platelet phospholipid hold the complexes together.'},
-      {t: 'Fibrin and factor XIII', d: 'Thrombin clips fibrinogen into fibrin, which polymerizes, and switches on factor XIII to cross-link it. The clot becomes tough and resists plasmin.'},
-      {t: 'What the laboratory sees', d: 'PT/INR watches the tissue factor arm (VII, then X, V, II, fibrinogen). aPTT watches the contact arm (XII, XI, IX, VIII, then the same common path). A long aPTT that corrects on mixing means a missing factor; one that does not correct means an inhibitor.'},
-      {t: 'Where the drugs cut', d: 'Warfarin starves the liver of vitamin K, so II, VII, IX and X are made without their calcium hooks: PT rises first because factor VII has the shortest half-life. Heparin works through antithrombin on Xa and thrombin. Apixaban and rivaroxaban block Xa directly, dabigatran blocks thrombin.'}
+      {t: 'The spark: tissue factor', d: '<b>What you see:</b> the purple pair at the top left is <b>tissue factor</b> with <b>factor VIIa</b>. It switches on factor X (blue), which switches on a little thrombin (red, factor IIa).<br><b>Why it starts:</b> tissue factor sits on cells outside the vessels. Blood only meets it when a wall is torn. The small "a" after a number means "activated".<br><b>Good to know:</b> this first round makes only a trace of thrombin. It is a spark, not yet a clot.'},
+      {t: 'Thrombin turns up the volume', d: '<b>What you see:</b> the dashed arrow leads from thrombin back down to three green factors on the platelet surface: V, VIII and XI.<br><b>Why:</b> thrombin switches on its own helpers. Factors V and VIII do not cut anything themselves. They hold the working enzymes in the right place and make them many thousand times faster.<br><b>At the bedside:</b> in hemophilia factor VIII or IX is missing. The spark is there, but it never becomes a fire.'},
+      {t: 'The thrombin burst', d: '<b>What you see:</b> two teams work on the platelet surface. IXa with VIIIa makes factor Xa, and Xa with Va makes a cloud of thrombin (small red dots).<br><b>Why so fast:</b> the teams need the platelet surface and <b>calcium</b>, which clips the factors onto it.<br><b>At the bedside:</b> this is why someone who has received many units of blood needs calcium. The citrate in the bags binds it, and without calcium these teams fall apart.'},
+      {t: 'Fibrin and factor XIII', d: '<b>What you see:</b> pale threads spread through the picture. Thrombin cuts <b>fibrinogen</b> into <b>fibrin</b>, and the pieces join by themselves into threads. <b>Factor XIII</b> then ties the threads to each other.<br><b>Why the ties matter:</b> without them the net dissolves within a day.<br><b>At the bedside:</b> fibrinogen is the raw material and often the first to run out in heavy bleeding. Below about 150 mg/dL a clot stays weak, however many other factors are there.'},
+      {t: 'What the lab tests see', d: '<b>What you see:</b> two frames show which part each test looks at. <b>PT/INR</b> (yellow) tests the arm with tissue factor and VII. <b>aPTT</b> (blue) tests the arm with VIII, IX, XI and XII. Both need the last shared part: X, V, thrombin and fibrinogen.<br><b>How to use it:</b> only the INR is high: think warfarin, low vitamin K or early liver failure. Only the aPTT is long: heparin, hemophilia or an antibody. Both long: a severe shortage, DIC or a large dose of a blood thinner.<br><b>Good to know:</b> a <b>mixing study</b> adds normal plasma. If the time becomes normal, a factor was missing. If not, something is blocking.'},
+      {t: 'Where the drugs cut', d: '<b>What you see:</b> red crosses on factor Xa and on thrombin, the two places where most drugs work.<br><b>Which drug where:</b> apixaban, rivaroxaban and edoxaban block <b>Xa</b>. Dabigatran and argatroban block <b>thrombin</b>. Heparin makes the body\'s own brake, antithrombin, much stronger and hits both. Warfarin works earlier, in the liver, where the factors are made.<br><b>At the bedside:</b> the cut tells you the antidote. Protamine for heparin, idarucizumab for dabigatran, and a concentrate of clotting factors (PCC) for warfarin and the Xa blockers.'}
     ],
-    tx: {on: 'Give warfarin', at: 4, d: 'Vitamin K dependent factors fall over days, not minutes, and the INR rises. Protein C falls first, which is why bridging matters early. Vitamin K reverses it slowly; four-factor prothrombin complex concentrate replaces the missing factors in minutes when someone is bleeding.'},
+    tx: {on: 'Give warfarin', at: 4, d: '<b>What changes:</b> the liver needs vitamin K to finish factors II, VII, IX and X. Warfarin blocks that, so new factors come out useless. The old ones must run out first, which takes about 5 days.<br><b>Why the first days are tricky:</b> factor VII disappears within hours, so the INR rises early while the patient is not yet protected. Protein C, a natural brake on clotting, falls just as fast. That is why an acute clot needs heparin for at least 5 days alongside warfarin.<br><b>If it bleeds:</b> four-factor PCC replaces the factors within minutes, with intravenous vitamin K so that the effect lasts.'},
     draw(G) {
       G.inblood();
       const ctx = G.ctx;
@@ -178,34 +159,34 @@
         chip(G, 860, 300, 'Xa + Va', {a: C, col: '#7a2f3f', edge: '#f0a0b0', glow: G.step === 2});
         G.text(860, 252, 'prothrombinase', {fs: 13, col: '#f0a0b0', a: C});
         // thrombin burst particles
-        G.swarm(Math.round(30 * C), 7, 560, 120, 380, 260, (x, y, i) => G.protein(x, y, 11, '#f06a86', {seed: i % 3 + 1, a: C}));
+        G.swarm(Math.round(30 * C), 7, 560, 120, 380, 260, (x, y, i) => G.protein(x, y, 11, '#f06a86', {seed: i % 3 + 1, a: C * (1 - E)}));
         G.label(760, 180, 'thrombin burst: a thousand times faster', 700, 90, {a: G.only(2)});
       }
       // fibrin
-      if (D > .05) {
-        fibrin(G, 60, 60, 880, 440, D * .5, '#e8e0cf');
-        chip(G, 500, 160, 'fibrinogen \u2192 fibrin', {a: D, col: '#5a5340', edge: '#e8e0cf'});
-        chip(G, 500, 96, 'XIIIa cross-links', {a: D * G.on(3), col: '#5a5340', edge: '#e8e0cf'});
+      if (D > .05 && E < .95) {
+        fibrin(G, 60, 60, 880, 440, G.only(3) * .8, '#e8e0cf');
+        chip(G, 500, 160, 'fibrinogen \u2192 fibrin', {a: G.only(3), col: '#5a5340', edge: '#e8e0cf'});
+        chip(G, 500, 330, 'XIIIa cross-links', {a: G.only(3), col: '#5a5340', edge: '#e8e0cf'});
       }
       // lab arms
       if (E > .05) {
-        ctx.save(); ctx.globalAlpha = E * .9;
+        ctx.save(); ctx.globalAlpha = G.only(4) * .9;
         ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2.5; ctx.setLineDash([6, 5]);
         ctx.beginPath(); ctx.roundRect ? ctx.roundRect(70, 80, 330, 200, 14) : ctx.rect(70, 80, 330, 200); ctx.stroke();
         ctx.strokeStyle = '#7fd6e8';
         ctx.beginPath(); ctx.roundRect ? ctx.roundRect(600, 250, 330, 240, 14) : ctx.rect(600, 250, 330, 240); ctx.stroke();
         ctx.restore();
-        G.text(235, 70, 'PT / INR watches this arm', {fs: 15, col: '#ffd166', a: E});
-        G.text(765, 240, 'aPTT watches this arm', {fs: 15, col: '#7fd6e8', a: E});
+        G.text(235, 70, 'PT / INR watches this arm', {fs: 15, col: '#ffd166', a: G.only(4)});
+        G.text(765, 218, 'aPTT watches this arm', {fs: 15, col: '#7fd6e8', a: G.only(4)});
       }
       // drug cuts
       if (F > .05 || G.tx > .05) {
         const w = Math.max(F, G.tx);
         blocked(G, 150, 236, w * (G.tx > .3 ? 1 : .7), G.tx > .3 ? 'Warfarin: II, VII, IX, X made useless' : 'Xa inhibitors');
         blocked(G, 360, 236, w * .8, 'thrombin inhibitors');
-        G.text(500, 600 - 16, 'Heparin works through antithrombin \u00b7 apixaban and rivaroxaban hit Xa \u00b7 dabigatran hits thrombin', {fs: 14, col: '#cfe3ee', a: F});
+        
       }
-      if (G.tx > .3) G.text(500, 36, 'INR rising \u00b7 factor VII falls first \u00b7 protein C falls first too', {fs: 16, col: '#ffb4b4', a: G.tx});
+      if (G.tx > .3) G.text(500, 36, 'INR rises over days', {fs: 18, col: '#ffb4b4', a: G.tx});
     }
   });
 
@@ -214,13 +195,13 @@
     id: 'lysis', title: 'Breaking the clot down, and what D-dimer means', lv: 'Tissue', group: 'Clotting',
     kw: /fibrinolysis|D-dimer|plasmin|tPA|alteplase|tranexamic|lysis|PE\b|pulmonary embol/i,
     steps: [
-      {t: 'A clot has formed', d: 'Fibrin strands hold a mesh of red cells and platelets in the vessel. Useful over a wound, dangerous inside a deep vein.'},
-      {t: 'Plasminogen is already inside', d: 'Plasminogen was caught in the mesh while the clot formed. It sits there inert, waiting for an activator. This is why lysis works from inside the clot rather than from the blood.'},
-      {t: 'Endothelium releases tPA', d: 'The vessel lining releases tissue plasminogen activator, which only works efficiently when bound to fibrin. Plasminogen becomes plasmin exactly where the clot is.'},
-      {t: 'Plasmin chews the mesh', d: 'Plasmin cuts fibrin into fragments. The cross-linked pieces released are D-dimers, which is why D-dimer rises whenever a clot is being broken down anywhere: clot, surgery, pregnancy, infection, cancer.'},
-      {t: 'Why a negative D-dimer helps', d: 'The test is sensitive and not specific. In someone with a low pre-test probability a normal D-dimer safely rules a clot out; a raised one proves nothing on its own and needs imaging.'}
+      {t: 'A clot has formed', d: '<b>What you see:</b> pale fibrin threads fill the vessel and hold red cells and platelets like a net.<br><b>Why it matters where it is:</b> over a wound this net saves you. Inside a deep vein of the leg it blocks the way back to the heart and can break off to the lung.<br><b>Good to know:</b> the body builds clots quickly and clears them slowly, over days to weeks.'},
+      {t: 'The scissors are already inside', d: '<b>What you see:</b> pale dots lie between the threads. This is <b>plasminogen</b>, a sleeping enzyme that was caught in the net while it formed.<br><b>Why:</b> the body plans the removal at the moment it builds the clot. Plasminogen does nothing until it is switched on.<br><b>At the bedside:</b> it is one reason why clot-dissolving drugs work better on fresh clots. Old clots are tighter and hold less of it.'},
+      {t: 'The vessel wall sends the switch', d: '<b>What you see:</b> blue dots come from the lining of the vessel, and the sleeping dots in the clot turn green. The blue dots are <b>tPA</b>, the green ones <b>plasmin</b>, the active scissors.<br><b>Why it stays local:</b> tPA works well only where it sits on fibrin, so the cutting happens in the clot and not in all of the blood.<br><b>At the bedside:</b> alteplase and tenecteplase are tPA made as a drug. The dose is so high that healthy clots elsewhere dissolve too, which is why bleeding in the brain is the feared side effect.'},
+      {t: 'Plasmin cuts the net', d: '<b>What you see:</b> the net falls apart and small yellow double pieces drift away: <b>D-dimers</b>.<br><b>Why they mean something:</b> they come only from fibrin that factor XIII had tied together. A high D-dimer says that a clot is being broken down somewhere. It does not say where or why.<br><b>At the bedside:</b> surgery, pregnancy, infection, cancer, a large bruise and older age all raise it.'},
+      {t: 'What a D-dimer can tell you', d: '<b>What you see:</b> two bars, low without a clot and high with one.<br><b>How to use it:</b> the test misses few clots but gives many false alarms. So it is good for ruling a clot <b>out</b>, and only when the risk was low or moderate to begin with. After age 50, age times 10 (in ng/mL) is often used as the limit.<br><b>Common mistake:</b> ordering it when the suspicion is high. A normal result is not safe enough then. Go straight to the scan.'}
     ],
-    tx: {on: 'Give tranexamic acid', at: 3, d: 'Tranexamic acid blocks the lysine sites plasminogen uses to dock onto fibrin, so plasmin never forms on the clot. Breakdown stops and the clot holds. That is the point in trauma and heavy bleeding, and the reason it is the wrong drug when the clot is the problem.'},
+    tx: {on: 'Give tranexamic acid', at: 3, d: '<b>What changes:</b> the drug sits on plasminogen exactly where it would hold on to fibrin. The scissors cannot reach the net, so the clot stays.<br><b>When it helps:</b> heavy bleeding after an injury or childbirth, if given within 3 hours. Each delay makes it weaker, and later than 3 hours after an injury it can do harm.<br><b>When not:</b> when the clot itself is the problem, such as a leg clot or a clot in the lung.'},
     draw(G) {
       G.bg('#140b10', '#05090d');
       const y = 300, r = 110;
@@ -275,77 +256,35 @@
 (() => {
   const SC = window.CellScenes = window.CellScenes || [];
   const S = o => SC.push(Object.assign({sim: 'blood'}, o));
-  const {vessel, cells, fibrin, chip, blocked} = window.BSCN;
+  const {chip, blocked, vessel, cells, lay, steps, bigwall, blood} = window.BSCN, TAU = Math.PI * 2;
 
   S({
     id: 'ttp', title: 'TTP: strings of vWF shredding red cells', lv: 'Tissue', group: 'Red cells',
     kw: /TTP|thrombotic thrombocytopenic|ADAMTS13|schistocyte|microangiopath|MAHA|HUS|caplacizumab|plasma exchange/i,
     src: 'Microangiopathic hemolysis: ADAMTS13 deficiency, platelet-rich microthrombi, mechanical red cell damage.',
     steps: [
-      {t: 'Normally ADAMTS13 trims vWF', d: 'The endothelium releases enormous strings of von Willebrand factor. The enzyme ADAMTS13 cuts them down to size within seconds, so platelets never get a chance to stick.'},
-      {t: 'The enzyme is missing', d: 'In TTP an autoantibody wipes out ADAMTS13 activity, usually to under 10%. The giant strings stay anchored to the endothelium and wave in the bloodstream.'},
-      {t: 'Platelets are caught', d: 'Platelets pile onto the strings all through the small vessels. The platelet count falls fast because they are being consumed, not destroyed by an antibody, and the clotting times stay normal because the cascade is not involved.'},
-      {t: 'Red cells are sliced', d: 'Red cells driven through these strands at arterial speed are cut apart. The fragments are schistocytes. Hemoglobin and LDH pour out, haptoglobin is mopped up to nothing, and bilirubin rises.'},
-      {t: 'Organs behind the blockage', d: 'Brain, kidney and heart sit downstream of thousands of tiny plugs: confusion, a rising creatinine, a rising troponin. Fever completes the classic pentad, but waiting for all five costs lives.'},
-      {t: 'It is an emergency', d: 'Plasma exchange replaces ADAMTS13 and removes the antibody, and it turned a disease that killed nine in ten into one most people survive. Steroids and caplacizumab are added; platelets are withheld unless there is life-threatening bleeding.'}
+      {t: 'Normally the strings are trimmed', d: '<b>What you see:</b> the lining releases short blue strings of <b>von Willebrand factor</b>. The green enzyme <b>ADAMTS13</b> cuts them as they come out.<br><b>Why cutting is needed:</b> fresh strings are huge and catch platelets by themselves. Cut to normal size, they stick only where a wall is torn.<br><b>Good to know:</b> one enzyme does this job, and there is no backup.'},
+      {t: 'The enzyme is missing', d: '<b>What you see:</b> no green enzyme. Long strings stay fixed to the wall and wave in the blood.<br><b>Why:</b> in <b>TTP</b> the body makes an antibody against its own ADAMTS13, and less than 10% of its activity is left. Rarely the gene is broken from birth.<br><b>At the bedside:</b> take the blood sample for ADAMTS13 before plasma is given. Do not wait for the result, which often takes a day or more.'},
+      {t: 'Platelets are caught', d: '<b>What you see:</b> platelets hang on every string like beads.<br><b>Why the count falls:</b> they are used up in thousands of tiny clots. Nothing is wrong with the bone marrow.<br><b>How it differs from DIC:</b> the clotting factors are not used here, so PT, aPTT and fibrinogen stay <b>normal</b>. In DIC they are abnormal. That one difference points to the right treatment.'},
+      {t: 'Red cells are torn', d: '<b>What you see:</b> red cells hit the strings and come out as pieces with corners. In the blood film they are called <b>schistocytes</b>. The numbers show few platelets, low hemoglobin and a very high LDH, which spills from broken cells.<br><b>Why it is the clue:</b> low platelets <b>plus</b> torn red cells means something in small vessels is cutting them.<br><b>At the bedside:</b> a low platelet count alone is often harmless. With schistocytes it is an emergency until proven otherwise.'},
+      {t: 'Organs behind the plugs', d: '<b>What you see:</b> the same vessel, now with a rising creatinine and a confused patient.<br><b>Why:</b> brain, kidney and heart are full of tiny vessels. Plugs come and go, so the signs can change within hours: confusion, weakness, a seizure, chest pain.<br><b>Common mistake:</b> waiting for the five textbook signs with fever and kidney failure. Fewer than 1 in 10 patients have all five.'},
+      {t: 'An emergency by the hour', d: '<b>What you see:</b> nothing has been done yet, and the strings are still full.<br><b>Why speed matters:</b> without treatment about 9 in 10 people die. With it, about 9 in 10 survive.<br><b>What to do:</b> call hematology at once, start <b>plasma exchange</b> the same day, and give steroids. If exchange has to wait, give plasma. Hold platelet transfusions unless there is life-threatening bleeding, because new platelets may only feed the plugs.'}
     ],
-    tx: {on: 'Plasma exchange + caplacizumab', at: 3, d: 'Exchange gives back the missing enzyme and takes away the antibody, so the strings are trimmed and the microthrombi dissolve. Caplacizumab blocks the vWF A1 domain so platelets cannot dock in the first place; the count recovers within days and the fragments disappear.'},
+    tx: {on: 'Plasma exchange and caplacizumab', at: 3, d: '<b>What changes:</b> exchange removes the antibody and brings fresh ADAMTS13 (green). The strings are trimmed again and platelets float free.<br><b>What each part does:</b> steroids and <b>rituximab</b> stop the antibody from being made. <b>Caplacizumab</b> covers the spot where platelets grab the string, so new plugs stop forming at once.<br><b>At the bedside:</b> the platelet count is the guide. It should rise within days. Caplacizumab makes bleeding from nose and gums more likely.'},
     draw(G) {
-      G.bg('#120b14', '#05090d');
-      const y = 300, r = 120, heal = G.tx;
-      vessel(G, y, r, {wall: '#6d3a58', lum: '#20101c'});
-      const ctx = G.ctx;
-      // vWF strings from the top wall
-      const nStr = 6;
-      for (let i = 0; i < nStr; i++) {
-        const x0 = 120 + i * 145, len = G.lerp(60, r * 1.7, Math.min(1, G.on(1) + .15)) * (1 - heal * .8);
-        const a = Math.max(G.on(0) * .5, G.on(1)) * (1 - heal * .75);
-        if (a < .04) continue;
-        ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#8fd4e8'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(x0, y - r);
-        for (let s = 1; s <= 8; s++) ctx.lineTo(x0 + Math.sin(G.t * 2 + s * .7 + i) * 13, y - r + s * len / 8);
-        ctx.stroke(); ctx.restore();
-        // platelets stuck on the strings
-        if (G.on(2) > .05) for (let k = 0; k < 4; k++) {
-          const s = 2 + k * 1.6;
-          G.platelet(x0 + Math.sin(G.t * 2 + s * .7 + i) * 13, y - r + s * len / 8, 8, .8, G.on(2) * (1 - heal));
-        }
-      }
-      if (G.only(0) > .1) {
-        chip(G, 500, 80, 'ADAMTS13 trims them', {a: G.only(0), col: '#2f6f55', edge: '#9ae6b4'});
-      }
-      if (G.on(1) > .1 && heal < .5) blocked(G, 500, 80, G.on(1) * (1 - heal), 'ADAMTS13 activity under 10%');
-      if (heal > .3) chip(G, 500, 80, 'ADAMTS13 replaced', {a: heal, col: '#2f6f55', edge: '#9ae6b4', glow: true});
-      // red cells, some sliced
-      const frag = G.on(3) * (1 - heal * .9);
-      G.flow(13, 3, u => [u * (G.W + 120) - 60, y + Math.sin(u * 9 + 3) * r * .5], .09, (x, yy, i) => {
-        const hit = i % 3 === 0 && frag > .2 && x > 160;
-        if (!hit) return G.rbc(x, yy, 16, Math.sin(G.t + i) * .4, '#c8242c');
-        // two fragments with a torn edge
-        ctx.save(); ctx.globalAlpha = 1; ctx.translate(x, yy); ctx.rotate(Math.sin(G.t + i) * .6);
-        for (const s of [-1, 1]) {
-          ctx.save(); ctx.translate(s * 8 * frag, s * 3);
-          ctx.beginPath(); ctx.moveTo(0, -12); ctx.lineTo(s * 11, -3); ctx.lineTo(s * 5, 4); ctx.lineTo(s * 12, 11); ctx.lineTo(0, 12); ctx.closePath();
-          ctx.fillStyle = '#b4202a'; ctx.fill(); ctx.strokeStyle = '#7a1018'; ctx.lineWidth = 1.6; ctx.stroke(); ctx.restore();
-        }
-        ctx.restore();
-      });
-      if (G.only(3) > .1) G.label(300, y + 70, 'schistocytes: red cells cut on the strands', 620, 500, {a: G.only(3)});
-      // labs panel
-      if (G.on(3) > .2) {
-        const v = k => ({plt: .12, ldh: .95, hapt: .04, bili: .7})[k];
-        const h = heal;
-        G.bar(50, 440, 40, 96, G.lerp(v('plt'), .55, h), '#ffd166', 'platelets');
-        G.bar(134, 440, 40, 96, G.lerp(v('ldh'), .3, h), '#ff8a8a', 'LDH');
-        G.bar(218, 440, 40, 96, G.lerp(v('hapt'), .6, h), '#7fd6e8', 'hapto');
-        G.text(154, 422, 'what the labs do', {fs: 13, col: '#cfe3ee'});
-      }
-      if (G.on(4) > .1) {
-        for (const [x, lab] of [[250, 'brain: confusion'], [520, 'kidney: creatinine up'], [800, 'heart: troponin up']])
-          G.label(x, y - r - 28, lab, x, 60, {a: G.on(4) * (1 - heal * .8), col: '#ffb4b4'});
-      }
-      if (G.on(5) > .2 && heal < .3) G.text(560, 570, 'Withhold platelet transfusion unless there is life-threatening bleeding', {fs: 15, col: '#ffb4b4', a: G.on(5)});
-      if (heal > .4) G.text(560, 570, 'Strings trimmed \u00b7 platelets released \u00b7 fragments clearing', {fs: 16, col: '#7fe0a0', a: heal});
+      const {ctx} = G, heal = G.tx, big = G.on(1) * (1 - heal), stick = G.on(2) * (1 - heal), cutc = G.on(3) * (1 - heal), T = 84, B = 516; blood(G);
+      const S = i => { const x0 = 40 + i * 172, len = G.lerp(74, 330, big), pt = k => [x0 + k * len + Math.sin(G.t * .9 + k * 5 + i) * 7 * k, T + 6 + k * (60 + 230 * big * (.6 + .4 * G.hash(i))) + Math.sin(G.t * 1.2 + k * 7 + i * 2) * 9 * k]; return pt; };
+      G.flow(12, 3, (u, i) => [u * 1200 - 100, 165 + G.hash(i * 5) * 290 + Math.sin(u * 6 + i) * 16], .06 * (1 - stick * .45), (x, y, i, u) => {
+        if (!(i % 2 === 0 && cutc > .3 && x > 260)) return G.rbc(x, y, 33, i + u * 3);
+        ctx.save(); ctx.translate(x, y); ctx.rotate(i + u * 4); // torn pieces: a helmet and a triangle
+        for (const [dx, p] of [[-17, [[-20, 6], [-16, -16], [6, -20], [16, -8], [6, -2], [12, 12], [-6, 16]]], [22, [[-10, 12], [2, -14], [14, 10]]]]) { ctx.beginPath(); p.forEach(([a, b], k) => k ? ctx.lineTo(dx + a, b) : ctx.moveTo(dx + a, b)); ctx.closePath(); const g = ctx.createRadialGradient(dx - 4, -5, 2, dx, 0, 24); g.addColorStop(0, '#f0626a'); g.addColorStop(1, '#a0121c'); ctx.fillStyle = g; ctx.lineJoin = 'round'; ctx.strokeStyle = '#6a0a12'; ctx.lineWidth = 2.5; ctx.fill(); ctx.stroke(); } ctx.restore(); });
+      G.flow(6, 21, (u, i) => [u * 1100 - 50, 150 + G.hash(i) * 300], .05, (x, y) => G.platelet(x, y, 13, 0, 1 - stick * .8));
+      ctx.lineCap = 'round'; for (let i = -1; i < 6; i++) { const P = S(i); for (const [w, c] of [[7, '#123c50'], [4, '#8fe0f4']]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); for (let k = 0; k <= 20; k++) ctx.lineTo(...P(k / 20)); ctx.stroke(); } if (stick > .03) for (let k = 0; k < 7; k++) { const [x, y] = P(.22 + k * .125); G.platelet(x + G.hash(i * 7 + k) * 10 - 5, y + G.hash(k + i) * 12 - 6, 17, 1, stick); } }
+      bigwall(G, T, true, {h: 100}); bigwall(G, B, false, {h: 100});
+      const ok = Math.max(1 - G.on(1), heal); if (ok > .05) for (const i of [0, 2, 4]) { const [x, y] = S(i)(1); G.protein(x + 14, y + 8, 27, '#5fd08a', {seed: 4, a: ok}); }
+      if (G.step === 0 || heal > .5) { const [x, y] = S(2)(1); G.label(x + 14, y + 12, heal > .5 ? 'ADAMTS13 is back' : 'ADAMTS13 trims the string', 560, 300, {a: Math.max(G.only(0), heal)}); }
+      const [ax, ay] = S(1)(.6); G.label(ax, ay, 'Giant untrimmed string', 640, 440, {a: G.only(1) * (1 - heal)}); G.label(ax, ay, 'Platelets stuck on it', 640, 440, {a: G.only(2) * (1 - heal)});
+      if (G.on(3) > .4) { const v = G.lerp(0, 1, heal), bad = heal < .5 ? '#ff8a8a' : '#7fe0a0'; G.readout(700, 330, 275, [['Platelets ' + (heal > .5 ? '165,000' : '12,000'), bad], ['Hemoglobin ' + (heal > .5 ? '9.8' : '7.6') + ' g/dL', heal > .5 ? '#ffd166' : bad], ['LDH ' + (heal > .5 ? '230' : '1,450') + ' U/L', bad], ...(G.on(4) > .4 ? [['Creatinine ' + (heal > .5 ? '1.0' : '1.9') + ' mg/dL', bad], [heal > .5 ? 'Alert' : 'Confused', bad]] : [])], 17); }
     }
   });
 
@@ -353,13 +292,13 @@
     id: 'dic', title: 'DIC: clotting everywhere, then bleeding everywhere', lv: 'Tissue', group: 'Clotting',
     kw: /DIC|disseminated intravascular|consumptive|sepsis|fibrinogen|placental abruption|APL/i,
     steps: [
-      {t: 'A trigger floods the blood with tissue factor', d: 'Sepsis, major trauma, an abruption or acute promyelocytic leukemia dumps tissue factor into the circulation. The cascade starts everywhere at once instead of at one wound.'},
-      {t: 'Microthrombi fill the small vessels', d: 'Fibrin and platelets plug capillaries throughout the body. Fingers, toes and kidneys ischemic; red cells shear on the strands, so schistocytes appear here as well.'},
-      {t: 'The factory runs dry', d: 'Platelets, fibrinogen and factors V and VIII are consumed faster than the liver and marrow can replace them. Platelet count falls, PT and aPTT lengthen, fibrinogen drops. A falling fibrinogen is the most useful single trend.'},
-      {t: 'Fibrinolysis kicks in', d: 'Plasmin attacks the fibrin that is everywhere, and D-dimer climbs. Now the patient has no clotting factors left and an active lysis system, so the needle sites and the mouth start to ooze.'},
-      {t: 'Treat the cause first', d: 'No product fixes DIC while the trigger runs. Treat the sepsis, deliver the baby, give ATRA for APL. Replace only what is low in someone who is bleeding: platelets, cryoprecipitate or fibrinogen concentrate, fresh frozen plasma.'}
+      {t: 'The clotting starts everywhere', d: '<b>What you see:</b> a net of tiny vessels in healthy tissue. Purple dots of <b>tissue factor</b> appear in the blood.<br><b>Why:</b> normally tissue factor stays outside the vessels. Sepsis, major injury, a torn placenta or some leukemias release it straight into the blood, so clotting starts everywhere at once.<br><b>Good to know:</b> DIC (disseminated intravascular coagulation) is never a disease by itself. There is always a cause behind it.'},
+      {t: 'Tiny clots plug the vessels', d: '<b>What you see:</b> yellow clots of fibrin and platelets sit at the crossings and stop the flow.<br><b>Why organs suffer:</b> the cells behind each plug get no oxygen. Kidneys, lungs, fingers and toes are hit first.<br><b>At the bedside:</b> little urine, cold blue fingertips, or a purple rash that does not fade under pressure.'},
+      {t: 'The supplies run out', d: '<b>What you see:</b> the bars for platelets and fibrinogen drop and the PT gets longer.<br><b>Why:</b> liver and marrow cannot make them as fast as they are used.<br><b>How to read it:</b> look at the <b>trend</b>. Fibrinogen rises in infection, so a "normal" 200 mg/dL in sepsis can already be a fall from 600. Repeat the tests every 4 to 6 hours.'},
+      {t: 'Now it bleeds', d: '<b>What you see:</b> the D-dimer bar is high and blood seeps out of the vessels.<br><b>Why clotting and bleeding come together:</b> the body dissolves the many clots, which raises the D-dimer, and has nothing left to close real holes.<br><b>At the bedside:</b> oozing from several places at once (drip sites, gums, the wound, the bladder catheter) is the sign to look for.'},
+      {t: 'Treat the cause first', d: '<b>What you see:</b> the process is still running, because its cause is still there.<br><b>What to do:</b> treat what started it: antibiotics and drainage for sepsis, delivery for a placenta that has come loose, ATRA at once for the leukemia APL.<br><b>When to replace:</b> treat the bleeding patient, not the number. If the patient bleeds, aim for platelets above 50,000 and fibrinogen above 150 mg/dL, and give plasma for a long PT.<br><b>Good to know:</b> without bleeding most people get low-dose heparin, because clots are a danger too.'}
     ],
-    tx: {on: 'Treat the trigger + replace', at: 3, d: 'With the source controlled, tissue factor stops arriving, consumption slows, and the marrow and liver catch up. Fibrinogen and platelets rise, the PT shortens and the oozing settles. Replacement alone, without source control, simply feeds the fire.'},
+    tx: {on: 'Treat the cause and replace', at: 3, d: '<b>What changes:</b> no new tissue factor arrives, so the tiny clots stop forming. Liver and marrow catch up and the bars move back to normal.<br><b>In which order:</b> fibrinogen and platelets recover over 1 to 3 days. The D-dimer stays high the longest.<br><b>Common mistake:</b> giving only blood products. As long as the cause runs, they are used up as fast as you give them.'},
     draw(G) {
       G.bg('#140a0a', '#05090d');
       const ctx = G.ctx, heal = G.tx;
@@ -401,34 +340,34 @@
     id: 'haemolysis', title: 'Where red cells die, and what the labs show', lv: 'Cell', group: 'Red cells',
     kw: /hemolysis|hemolysis|haptoglobin|LDH|bilirubin|Coombs|AIHA|spherocyt|reticulocyt|jaundice/i,
     steps: [
-      {t: 'A red cell lives 120 days', d: 'No nucleus, no mitochondria: it cannot repair itself. It stiffens with age and the spleen pulls it out of circulation. Around one percent of red cells is replaced every day.'},
-      {t: 'Outside the vessel: the spleen', d: 'In extravascular hemolysis the spleen eats cells that are coated with antibody or misshapen. Hemoglobin is broken down inside the macrophage, so unconjugated bilirubin and LDH rise, but free hemoglobin never reaches the plasma in quantity.'},
-      {t: 'Inside the vessel: lysis in the blood', d: 'In intravascular hemolysis the cell bursts where it flows. Free hemoglobin spills into plasma, haptoglobin binds it and is cleared, so haptoglobin falls to nothing. When haptoglobin is saturated, hemoglobin reaches the urine.'},
-      {t: 'The marrow answers', d: 'Erythropoietin rises and the marrow pushes out reticulocytes, bigger and bluer than mature cells. A reticulocyte count that is not raised after a few days means the marrow cannot answer: iron, B12, folate or marrow failure.'},
-      {t: 'Reading the panel', d: 'Hemolysis is LDH up, haptoglobin down, unconjugated bilirubin up, reticulocytes up. The direct antiglobulin test then splits it: positive means antibody-mediated, negative sends you to the film, the shape, the enzymes and the valves.'}
+      {t: 'A red cell lives 120 days', d: '<b>What you see:</b> on the right, young red cells in a vessel. On the left, an old one is swallowed by a <b>macrophage</b>, a cleaning cell in the spleen.<br><b>Why they wear out:</b> a red cell has no nucleus and cannot repair itself. It gets stiff and no longer fits through the narrow gaps of the spleen.<br><b>Good to know:</b> about 1% of all red cells are replaced every day. <b>Hemolysis</b> means that they die faster than that.'},
+      {t: 'Broken down in the spleen', d: '<b>What you see:</b> the red cell is now covered with blue dots, which are antibodies. The macrophage recognizes them and eats the cell.<br><b>What follows:</b> this happens inside the macrophage, so little hemoglobin gets into the blood. Its waste product, <b>bilirubin</b>, rises, and the skin turns yellow.<br><b>At the bedside:</b> a large spleen and small round red cells (spherocytes) fit. Causes are antibodies, inherited cell shapes and sickle cells.'},
+      {t: 'Broken in the blood', d: '<b>What you see:</b> red cells burst inside the vessel and free hemoglobin floats in the plasma.<br><b>What follows:</b> a protein called <b>haptoglobin</b> picks it up and is used up doing so. That is why its level falls to almost nothing. What is left over passes the kidney and turns the urine dark.<br><b>At the bedside:</b> think of the wrong unit of blood, G6PD deficiency, a leaking mechanical valve and TTP. Free hemoglobin harms the kidney, so watch the urine.'},
+      {t: 'The marrow answers', d: '<b>What you see:</b> larger, bluish young cells stream in: <b>reticulocytes</b>.<br><b>Why:</b> the kidney senses too little oxygen and sends erythropoietin. The marrow then releases cells early, within 3 to 5 days.<br><b>At the bedside:</b> a high reticulocyte count tells you that the marrow works and cells are being lost or destroyed. A low one means that the marrow itself needs help: iron, vitamin B12, folate or a marrow test.'},
+      {t: 'Reading the panel', d: '<b>What you see:</b> three bars: LDH high, haptoglobin close to zero, bilirubin high.<br><b>Why these three:</b> LDH leaks from broken cells, haptoglobin is used up and bilirubin is the waste. Together with many reticulocytes they prove hemolysis.<br><b>The next step:</b> the <b>direct antiglobulin test</b> (Coombs) asks whether antibodies sit on the red cells. Positive: an immune cause. Negative: look at the blood film, the heart valves, the enzymes and the drug list.'}
     ],
-    tx: {on: 'Steroids for warm AIHA', at: 4, d: 'Prednisone reduces antibody production and, faster than that, blunts the splenic macrophage Fc receptors, so coated cells survive. Hemoglobin starts to rise over days, LDH and bilirubin settle, and the reticulocyte count stays high while the marrow catches up.'},
+    tx: {on: 'Steroids for warm antibodies', at: 4, d: '<b>What changes:</b> prednisone makes the macrophage less hungry for coated cells and, more slowly, lowers the antibodies. More cells survive.<br><b>How fast:</b> hemoglobin starts to rise after about a week. LDH and bilirubin fall first.<br><b>At the bedside:</b> add folic acid, because the marrow is working at full speed. If hemoglobin is dangerously low, transfuse even when no unit matches perfectly, slowly and under observation. Rituximab is added early or when steroids fail.'},
     draw(G) {
       G.bg('#0f1016', '#05090d');
       const ctx = G.ctx;
       // left: spleen; right: vessel
-      const sx = 250, sy = 300;
-      if (G.on(1) > .05) {
-        G.glow(sx, sy, 190, '#7a2f3f', .35 * G.on(1));
-        G.art('spleen', 105, 110, 150, {a: G.on(1)}); ctx.save(); ctx.globalAlpha *= G.on(1); ctx.strokeStyle = 'rgba(240,180,192,.6)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(130, 150); ctx.lineTo(170, 215); ctx.stroke(); ctx.beginPath(); ctx.arc(sx, sy, 178, 0, G.TAU); ctx.save(); ctx.clip(); G.tissue(sx - 180, sy - 180, 360, 360, '#8a2c3a', 4, 90); for (let i = 0; i < 34; i++) { const a = i * 2.4, q = 90 + (i * 37) % 88; G.rbc(sx + Math.cos(a) * q, sy + Math.sin(a) * q, 13, i, '#9a202c', .75); } ctx.restore(); ctx.strokeStyle = '#e0a0ac'; ctx.lineWidth = 3; ctx.stroke(); ctx.restore(); G.cell(sx - 18, sy + 6, 118, 96, {fill: '#c8b4d8', edge: '#7a5a9a', nr: .3, nx: -.45, ny: .1, seed: 4, wob: .06, alpha: G.on(1)}); for (let i = 0; i < 3; i++) { G.dot(sx - 10 + i * 24, sy + 50 - i * 9, 14, '#8a5a9a', 0, .7 * G.on(1)); G.rbc(sx - 10 + i * 24, sy + 50 - i * 9, 8, i, '#a02832', .8 * G.on(1)); }
-        G.text(105, 30, 'spleen', {fs: 17, col: '#f0b4c0', a: G.on(1)});
-        G.text(sx, sy + 200, 'macrophage in the spleen', {fs: 14, col: '#e8d8f4', a: G.on(1)});
+      const sx = 250, sy = 300, SP = G.on(0), AB = G.on(1);
+      if (SP > .05) {
+        G.glow(sx, sy, 190, '#7a2f3f', .35 * SP);
+        G.art('spleen', 105, 110, 150, {a: SP}); ctx.save(); ctx.globalAlpha *= SP; ctx.strokeStyle = 'rgba(240,180,192,.6)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(130, 150); ctx.lineTo(170, 215); ctx.stroke(); ctx.beginPath(); ctx.arc(sx, sy, 178, 0, G.TAU); ctx.save(); ctx.clip(); G.tissue(sx - 180, sy - 180, 360, 360, '#8a2c3a', 4, 90); for (let i = 0; i < 34; i++) { const a = i * 2.4, q = 90 + (i * 37) % 88; G.rbc(sx + Math.cos(a) * q, sy + Math.sin(a) * q, 13, i, '#9a202c', .75); } ctx.restore(); ctx.strokeStyle = '#e0a0ac'; ctx.lineWidth = 3; ctx.stroke(); ctx.restore(); G.cell(sx - 18, sy + 6, 118, 96, {fill: '#c8b4d8', edge: '#7a5a9a', nr: .3, nx: -.45, ny: .1, seed: 4, wob: .06, alpha: SP}); for (let i = 0; i < 3; i++) { G.dot(sx - 10 + i * 24, sy + 50 - i * 9, 14, '#8a5a9a', 0, .7 * SP); G.rbc(sx - 10 + i * 24, sy + 50 - i * 9, 8, i, '#a02832', .8 * SP); }
+        G.text(105, 30, 'spleen', {fs: 17, col: '#f0b4c0', a: SP});
+        G.text(sx, sy + 200, 'macrophage in the spleen', {fs: 14, col: '#e8d8f4', a: SP});
         // antibody-coated cell being eaten
         const eat = (Math.sin(G.t * .9) * .5 + .5);
         const cx = sx + 148 - eat * 110, cy = sy - 10;
-        G.rbc(cx, cy, 18 * (1 - eat * .55), 0, '#c8242c', G.on(1) * (1 - G.tx * .7));
-        for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; G.dot(cx + Math.cos(a) * 20, cy + Math.sin(a) * 15, 4, '#7fd6e8', 5, G.on(1) * (1 - G.tx * .6)); }
-        G.label(cx, cy - 26, 'antibody-coated red cell', 420, 120, {a: G.only(1)});
+        G.rbc(cx, cy, 18 * (1 - eat * .55), 0, G.mix('#8a1a2c', '#c8242c', AB), SP * (1 - G.tx * .7));
+        for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; G.dot(cx + Math.cos(a) * 20, cy + Math.sin(a) * 15, 4, '#7fd6e8', 5, AB * (1 - G.tx * .6)); }
+        G.label(cx, cy, 'Old, stiff red cell', 420, 120, {a: G.only(0)}); G.label(cx, cy - 26, 'antibody-coated red cell', 420, 120, {a: G.only(1)});
         if (G.tx > .3) blocked(G, sx + 50, sy + 40, G.tx, 'steroids blunt the macrophage');
       }
       const vy = 300, vr = 70;
       ctx.save(); ctx.globalAlpha = .95;
-      G.tube(490, 1010, vy, vr, {wall: '#b8545a', lum: '#4a0e18', wt: 24});
+      G.tube(470, 1010, vy, vr, {wall: '#b8545a', lum: '#4a0e18', wt: 24});
       ctx.restore();
       G.flow(8, 6, u => [490 + u * 520, vy + Math.sin(u * 8) * vr * .5], .09, (x, y, i) => {
         const pop = G.on(2) > .3 && i % 4 === 0;
@@ -440,7 +379,7 @@
       if (G.on(2) > .1) {
         G.swarm(14, 8, 580, vy - 40, 400, 90, (x, y) => G.hemo(x, y, 9, 4, G.on(2) * .95));
         G.label(780, vy - 50, 'free hemoglobin in plasma', 790, 110, {a: G.only(2)});
-        G.text(750, vy + vr + 52, 'haptoglobin mops it up and is cleared \u2192 haptoglobin falls to zero', {fs: 14, col: '#cfe3ee', a: G.on(2)});
+        G.text(735, vy + vr + 56, 'Haptoglobin is used up', {fs: 16, col: '#cfe3ee', a: G.only(2)});
       }
       // marrow answer: reticulocytes
       if (G.on(3) > .05) {
@@ -448,14 +387,14 @@
           G.rbc(x, y, 17, i, '#b0506a', G.on(3));
           G.dot(x - 4, y - 3, 4, '#7fa8e8', 4, G.on(3) * .8);
         });
-        G.label(300, 520, 'reticulocytes: bigger, bluer, straight from the marrow', 300, 560, {a: G.only(3)});
+        G.label(300, 520, 'Young cells from the marrow', 300, 560, {a: G.only(3)});
       }
       if (G.on(4) > .1) {
         const h = G.tx;
         G.bar(880, 380, 34, 140, G.lerp(.92, .4, h), '#ff8a8a', 'LDH');
         G.bar(922, 380, 34, 140, G.lerp(.05, .5, h), '#7fd6e8', 'hapto');
         G.bar(964, 380, 34, 140, G.lerp(.8, .35, h), '#ffd166', 'bili');
-        G.text(500, 44, 'LDH up \u00b7 haptoglobin down \u00b7 unconjugated bilirubin up \u00b7 reticulocytes up', {fs: 16, col: '#cfe3ee', a: G.on(4)});
+        
       }
     }
   });
@@ -465,21 +404,21 @@
 (() => {
   const SC = window.CellScenes = window.CellScenes || [];
   const S = o => SC.push(Object.assign({sim: 'blood'}, o));
-  const {chip, blocked} = window.BSCN;
+  const {chip, blocked, vessel, cells, lay, steps, bigwall, blood} = window.BSCN, TAU = Math.PI * 2;
 
   S({
     id: 'buffer', title: 'Acid arrives: buffering, then the lungs', lv: 'Cell', group: 'Acid-base',
     kw: /acidosis|alkalosis|bicarbonate|pH|buffer|Winters|compensation|CO2|lactate|ketoacid|DKA/i,
     src: 'The bicarbonate buffer, respiratory compensation and why the expected PaCO2 matters.',
     steps: [
-      {t: 'The buffer sits ready', d: 'Bicarbonate and carbon dioxide are in equilibrium through carbonic acid. The pH depends only on their ratio, not on either value alone: this is the Henderson-Hasselbalch equation in one picture.'},
-      {t: 'Acid is produced', d: 'Ketoacids in diabetic ketoacidosis, lactate in shock, or acid retained by failing kidneys. Each hydrogen ion arrives looking for something to soak it up.'},
-      {t: 'Bicarbonate takes the hit', d: 'Hydrogen joins bicarbonate to make carbonic acid, which splits into water and carbon dioxide. The bicarbonate level falls, which is exactly what a low bicarbonate on the panel is telling you: it has been spent.'},
-      {t: 'The lungs blow it off', d: 'Chemoreceptors sense the acid and drive respiration. Deep sighing Kussmaul breathing clears carbon dioxide, which pulls the reaction further and keeps the pH closer to normal. This starts within minutes and is maximal in about a day.'},
-      {t: 'Is the compensation right?', d: 'Expected PaCO2 is roughly 1.5 times the bicarbonate plus 8, give or take 2. Higher than expected means a second problem, a respiratory acidosis: a tiring patient. Lower means a respiratory alkalosis on top, often sepsis or pain.'},
-      {t: 'The kidney finishes the job', d: 'Over days the kidney excretes the acid load as ammonium and regenerates bicarbonate. Fast buffering buys time; only the kidney and the liver actually remove the acid.'}
+      {t: 'The buffer stands ready', d: '<b>What you see:</b> one line of molecules: acid (H⁺) and <b>bicarbonate</b> on the left, carbonic acid in the middle, water and <b>carbon dioxide</b> on the right. Bicarbonate is 24 and the pH 7.40.<br><b>Why it matters:</b> the line can run both ways. The pH depends on the balance between bicarbonate, which the kidneys control, and carbon dioxide, which the lungs control.<br><b>Good to know:</b> pH runs the "wrong" way. More acid means a lower number. Normal is 7.35 to 7.45.'},
+      {t: 'Acid arrives', d: '<b>What you see:</b> red dots of acid enter the blood. The pH has not changed yet.<br><b>Where it comes from:</b> ketones when insulin is missing, lactate when tissue gets too little oxygen, or acid that failing kidneys can no longer remove. Some poisons do it too.<br><b>Why the body cares:</b> enzymes, heart muscle and the drugs that raise blood pressure all work worse in acid blood.'},
+      {t: 'Bicarbonate takes the hit', d: '<b>What you see:</b> the green bar falls from 24 to 8 and the pH drops to 7.12.<br><b>Why:</b> each bit of acid is caught by one bicarbonate and turned into carbon dioxide and water. The buffer is used up.<br><b>How to read it:</b> a low bicarbonate with a low pH means <b>metabolic acidosis</b>. The number tells you how much acid came in, not which acid.'},
+      {t: 'The lungs blow it off', d: '<b>What you see:</b> the lungs breathe deep and fast, carbon dioxide leaves, and the pH rises to 7.21.<br><b>Why it helps:</b> removing carbon dioxide pulls the whole line to the right, so more acid is cleared. This starts within minutes and is complete after 12 to 24 hours.<br><b>At the bedside:</b> deep, sighing breathing without any lung problem is a sign of acid blood (<b>Kussmaul breathing</b>). If such a patient needs a breathing machine, set a high rate. A normal rate can stop the heart.'},
+      {t: 'Are the lungs doing enough?', d: '<b>What you see:</b> the rule at the top: expected carbon dioxide = 1.5 × bicarbonate + 8, give or take 2. Here 1.5 × 8 + 8 = <b>20 mmHg</b>.<br><b>How to use it:</b> compare with the blood gas. About 20: the lungs answer as they should. Clearly higher, for example 32: the patient is getting tired or cannot breathe enough. That is an emergency even though 32 looks "low". Clearly lower: something else drives the breathing too, such as sepsis, pain or aspirin poisoning.'},
+      {t: 'The kidney finishes the job', d: '<b>What you see:</b> the kidney now sends acid out and gives bicarbonate back.<br><b>Why it is slow:</b> it has to build ammonia to carry the acid into the urine. That takes 2 to 5 days to reach full strength.<br><b>Good to know:</b> lungs buy time. Only the kidney removes this acid for good, while liver and muscle can burn off ketones and lactate once the cause is treated.'}
     ],
-    tx: {on: 'Fix the cause (insulin, fluids)', at: 2, d: 'Insulin stops ketone production and lets the liver burn the ketones already made, regenerating bicarbonate. Fluids restore perfusion so lactate is cleared. The gap closes, bicarbonate climbs back, and the breathing settles. Bicarbonate from a bottle is rarely the answer: it buys numbers, not time.'},
+    tx: {on: 'Fix the cause', at: 2, d: '<b>What changes:</b> the acid stops coming, the green bar climbs and the breathing calms down.<br><b>What that means in practice:</b> insulin and fluid for ketones, oxygen and circulation for lactate, dialysis for kidney failure or some poisons.<br><b>About bicarbonate from a bottle:</b> it turns into carbon dioxide, which the lungs must remove, and it lowers potassium and calcium. It is kept for a pH below about 6.9 to 7.1, depending on the cause, or for bicarbonate that was lost.'},
     draw(G) {
       G.inblood({a: .26});
       const ctx = G.ctx, heal = G.tx, load = G.on(1) * (1 - heal * .9);
@@ -532,11 +471,11 @@
     id: 'gap', title: 'The anion gap: what is taking bicarbonate\u2019s place', lv: 'Cell', group: 'Acid-base',
     kw: /anion gap|delta ratio|NAGMA|normal anion gap|RTA|diarrhea|diarrhea|unmeasured|albumin correct/i,
     steps: [
-      {t: 'Blood is electrically neutral', d: 'Every positive charge is matched by a negative one. The laboratory measures sodium on one side and chloride and bicarbonate on the other, and the difference, the anion gap, is simply the anions nobody measured: mostly albumin, with phosphate, sulfate and lactate.'},
-      {t: 'Acid displaces bicarbonate', d: 'Add an acid such as lactate or a ketoacid. Hydrogen is soaked up by bicarbonate, which disappears, while the acid\u2019s own anion stays behind unmeasured. Bicarbonate falls, the unmeasured anion rises, and the gap widens.'},
-      {t: 'Or chloride takes its place', d: 'Lose bicarbonate through diarrhea or a renal tubular acidosis, or pour in saline, and chloride rises to fill the space. Bicarbonate is low but the gap is normal: a hyperchloremic acidosis. The urine anion gap then separates gut losses from renal ones.'},
-      {t: 'Correct for albumin', d: 'Albumin carries most of the gap. In a sick patient with an albumin of 2.0 g/dL, the gap looks four to five points lower than it really is, so add 2.5 for every 1 g/dL the albumin is below 4 g/dL. A missed wide gap hides in a low albumin.'},
-      {t: 'The delta ratio', d: 'Compare how far the gap has risen with how far bicarbonate has fallen. About one to one is a pure high gap acidosis. Much less than one means a normal gap acidosis as well; much more than one means a metabolic alkalosis is hiding underneath, such as the vomiting that started the illness.'}
+      {t: 'Plus and minus are always equal', d: '<b>What you see:</b> the red column is sodium (140, positive). The blue and green column is chloride (100) and bicarbonate (24), both negative. The small white block is what is missing: 16.<br><b>Why there is a gap:</b> blood always holds as many positive as negative charges. The lab simply does not measure all the negative ones. The rest is mostly the protein <b>albumin</b>.<br><b>How to work it out:</b> sodium − chloride − bicarbonate. Normal is about 8 to 12, up to 16 in some labs. Use the range of your own lab.'},
+      {t: 'An acid takes the place', d: '<b>What you see:</b> bicarbonate has fallen from 24 to 10 and the yellow block has grown from 16 to 30.<br><b>Why:</b> the acid used up bicarbonate and left its own negative partner behind, for example lactate or a ketone. The lab does not count that partner, so the gap grows.<br><b>At the bedside:</b> a wide gap means that an acid has been <b>added</b>. Check lactate, ketones and kidney function first. If these do not explain it, think of methanol, ethylene glycol and aspirin.'},
+      {t: 'Or chloride takes the place', d: '<b>What you see:</b> bicarbonate is again 10, but now chloride has risen to 114. The gap is still 16.<br><b>Why:</b> here bicarbonate was <b>lost</b>, and the body kept chloride to replace it.<br><b>At the bedside:</b> the usual causes are diarrhea, large amounts of normal saline and kidneys that waste bicarbonate (renal tubular acidosis). Balanced fluids such as lactated Ringer\'s contain less chloride.'},
+      {t: 'Correct for low albumin', d: '<b>What you see:</b> a tag shows albumin of only 2 g/dL.<br><b>Why it matters:</b> albumin makes up most of the normal gap. Sick people often have little, so their gap looks smaller than it is.<br><b>How to correct:</b> add 2.5 for every 1 g/dL below 4. With an albumin of 2 you add 5, so a measured gap of 12 is really <b>17</b>.<br><b>Common mistake:</b> calling the gap normal in a very sick patient without looking at albumin.'},
+      {t: 'Is there a second problem?', d: '<b>What you see:</b> the question for the last step: do both changes match?<br><b>How to check:</b> divide the rise of the gap by the fall of bicarbonate. In the second step the gap rose by 14 and bicarbonate fell by 14, so the ratio is <b>1</b>. That is a pure wide-gap acidosis.<br><b>What other results mean:</b> well below 1: bicarbonate is also being lost, for example diarrhea on top. Above 2: bicarbonate was high before, often from vomiting or water tablets.'}
     ],
     draw(G) {
       G.inblood({a: .22});
@@ -583,13 +522,13 @@
     id: 'kshift', title: 'Potassium: 98% of it is hiding inside cells', lv: 'Cell', group: 'Electrolytes',
     kw: /potassium|hyperkalaem|hyperkalem|hypokalaem|hypokalem|insulin|albuterol|albuterol|Na.K.ATPase|K\+/i,
     steps: [
-      {t: 'Where potassium lives', d: 'Only about 2% of body potassium is in the blood. The sodium-potassium pump keeps the rest inside cells, three sodium out for two potassium in, which is also what sets the resting membrane voltage.'},
-      {t: 'A serum level is a window, not a total', d: 'Someone can be profoundly depleted with a normal level, or have a frightening level with normal total body potassium. What moved it is usually a shift, not a gain or a loss.'},
-      {t: 'Acidosis pushes it out', d: 'In acidosis hydrogen moves into cells and potassium comes out to keep the charge balanced. Insulin deficiency does the same. This is why someone in diabetic ketoacidosis often arrives hyperkalemic while being severely potassium depleted.'},
-      {t: 'Insulin and beta-2 push it back', d: 'Insulin drives the pump, and so do albuterol and epinephrine. Potassium moves into cells within 15 to 30 minutes. Nothing has been removed from the body: the level will drift back up if the cause is untreated.'},
-      {t: 'Removing it takes longer', d: 'Only the kidney, the gut or dialysis takes potassium out. Loop diuretics with fluid, potassium binders, and dialysis when the kidney cannot. Plan the shift and the removal at the same time.'}
+      {t: 'Where potassium lives', d: '<b>What you see:</b> the wall of a cell. Below it, inside the cell, are many purple potassium dots. Above it, in the blood, only a few. The level is 4.0.<br><b>Why:</b> the blue pump moves 3 sodium out and 2 potassium in, day and night. About 98% of all potassium is inside cells.<br><b>Why it matters:</b> this difference gives nerves and heart muscle their electrical charge. A small change in the blood is a big change for the heart.'},
+      {t: 'The level is only a window', d: '<b>What you see:</b> the same cell. The lab measures only the few dots above the wall.<br><b>What that means:</b> the number tells you how dangerous the moment is, not how much potassium the body has. Someone can be very short of it and still show a normal level, or the other way round.<br><b>At the bedside:</b> always ask two questions. Did potassium move, or was it gained or lost? And is the ECG changing?'},
+      {t: 'What pushes it out', d: '<b>What you see:</b> potassium leaves the cell while acid goes in. The level rises to 6.6 and the bar turns red.<br><b>Why:</b> without enough insulin the pump slows down and potassium leaks out. Acid from outside the body\'s own fuels adds to it. Damaged cells also spill it: crushed muscle, burns, a dying tumor.<br><b>At the bedside:</b> in diabetic ketoacidosis the level is often high while the body has lost several hundred mEq in the urine.'},
+      {t: 'What pulls it back in', d: '<b>What you see:</b> insulin with sugar, and albuterol, make the pump work faster. Potassium moves back into the cell.<br><b>How fast:</b> both start within about 15 to 30 minutes and last 4 to 6 hours. Insulin lowers the level by about 0.6 to 1 mEq/L.<br><b>Good to know:</b> nothing has left the body. The level climbs again when the effect ends, so use these hours.'},
+      {t: 'Getting it out of the body', d: '<b>What you see:</b> the level stays high as long as potassium is only moved around.<br><b>What really removes it:</b> the kidneys, helped by fluid and a loop diuretic if they still work. <b>Binders</b> hold it in the gut, but need hours. <b>Dialysis</b> removes it fastest and is needed when the kidneys have failed.<br><b>At the bedside:</b> plan three things together: protect the heart (calcium), move it (insulin), remove it.'}
     ],
-    tx: {on: 'Insulin with dextrose', at: 2, d: 'Insulin activates the pump and potassium moves into cells within about 15 minutes, lasting a few hours. Dextrose goes with it to stop the glucose falling; check the glucose hourly, because late hypoglycemia is the usual complication. Total body potassium has not changed.'},
+    tx: {on: 'Insulin with sugar', at: 2, d: '<b>What changes:</b> insulin speeds up the pump and potassium enters the cells.<br><b>How it is given:</b> usually 5 to 10 units of regular insulin into a vein with 25 g of dextrose, unless the blood sugar is already above 250 mg/dL.<br><b>The main risk:</b> low blood sugar, often 1 to 3 hours later, and most of all with weak kidneys, because insulin lasts longer there. Check the sugar every hour for 4 to 6 hours.'},
     draw(G) {
       G.bg('#3a0e18', '#24080f'); { const c = G.ctx; G.flow(12, 172, (u, i) => [u * 1080 - 40, 70 + G.hash(i) * 170], .03, (x, y, i) => G.rbc(x, y, 20, i, '#a82832', .5)); c.fillStyle = '#d8a49c'; c.fillRect(0, 300, 1000, 300); G.inside(500, 1090, 1500, 800, {fill: '#d89a94', seed: 5, nr: .1}); c.fillStyle = 'rgba(40,14,24,.35)'; c.fillRect(0, 300, 1000, 300); }
       const ctx = G.ctx;
@@ -633,61 +572,34 @@
     id: 'hyperk', title: 'Hyperkalemia at the myocyte, and what calcium does', lv: 'Cell', group: 'Electrolytes',
     kw: /hyperkalaem|hyperkalem|peaked T|calcium gluconate|sine wave|ECG|membrane potential|arrest/i,
     steps: [
-      {t: 'The resting voltage drifts up', d: 'The cell sits at about minus 90 millivolts because potassium leaks out down a steep gradient. Raise the potassium outside and the gradient flattens, so the resting voltage becomes less negative.'},
-      {t: 'Repolarization speeds up first', d: 'Potassium channels conduct better in a high-potassium bath, so the cell repolarizes fast. On the ECG that is the tall, narrow, peaked T wave: the earliest change, and not a reliable one.'},
-      {t: 'Sodium channels stop resetting', d: 'A less negative resting voltage leaves sodium channels stuck inactivated. Fewer are available, the upstroke is slower, conduction drags: the P wave flattens and disappears and the QRS widens.'},
-      {t: 'The sine wave', d: 'A wide QRS merging into the T wave is the last picture before ventricular fibrillation or asystole. At this point minutes matter and the number on the gas is less important than the tracing.'},
-      {t: 'Calcium changes nothing and saves the day', d: 'Calcium raises the threshold voltage back away from the resting voltage, so the cell can fire properly again. The potassium is untouched. It works in 1 to 3 minutes and lasts 30 to 60, which is exactly the time you need for insulin, and for whatever will actually remove the potassium.'}
+      {t: 'Potassium rises to 5.8', d: '<b>What you see:</b> top left the wall of a heart muscle cell, with potassium (purple) in the blood above it. On the right the electrical charge of the cell during one beat: gray is normal, pink is now. The <b>resting</b> line has moved from −90 up to −81 mV.<br><b>Why:</b> a cell is charged because potassium leaks out of it. More potassium outside means less leaks out, so the cell is less charged.<br><b>At the bedside:</b> the ECG can still be normal. A normal ECG does not make a high potassium safe.'},
+      {t: '6.5: tall, pointed T waves', d: '<b>What you see:</b> the T wave, the bump after each beat, is now tall and narrow.<br><b>Why:</b> the T wave shows the cell charging up again after the beat. With much potassium outside, the potassium channels let more through, so this happens faster and all at once.<br><b>At the bedside:</b> look at V2 to V4 and compare with an old ECG. This is often the first sign, but it is missing in many patients.'},
+      {t: '7.5: sodium channels get stuck', d: '<b>What you see:</b> two of the five channels are gray and shut. The pink curve rises more slowly. On the ECG the P wave fades and the QRS gets wide.<br><b>Why:</b> sodium channels only reset when the cell is fully charged. At −75 mV some stay locked, so the signal travels more slowly through the heart.<br><b>At the bedside:</b> a wide QRS or a missing P wave needs <b>calcium now</b>, before the lab confirms the level.'},
+      {t: '9.0: the sine wave', d: '<b>What you see:</b> four of five channels are shut, resting and threshold lines almost touch, and the ECG is one smooth wave.<br><b>Why:</b> the slow QRS runs into the T wave. The next step is ventricular fibrillation or standstill.<br><b>At the bedside:</b> minutes count. Give calcium into a vein, repeat it after about 5 minutes if the ECG does not change, and call for dialysis. A very slow heartbeat that does not respond to atropine can also be high potassium.'},
+      {t: 'Calcium protects the heart', d: '<b>What you see:</b> green calcium sits on the cell. The <b>threshold</b> line has moved up from −65 to −54 mV, the channels work again and the QRS is narrow. Potassium is still 9.0.<br><b>Why it works:</b> the distance between resting and threshold is back, so the channels can reset.<br><b>At the bedside:</b> it works within 1 to 3 minutes and lasts only 30 to 60. Use that time for insulin with sugar, albuterol and removing the potassium.'}
     ],
-    tx: {on: 'Calcium gluconate', at: 2, d: 'The gap between the resting voltage and the threshold is restored, sodium channels recover, the QRS narrows and the rhythm stabilizes, usually within minutes. Nothing has been shifted or removed, so it must be followed by insulin and dextrose and by a plan to clear the potassium.'},
+    tx: {on: 'Calcium gluconate', at: 2, d: '<b>What changes:</b> the gap between resting and threshold line opens again and the ECG gets narrow, usually within minutes. The potassium has not moved.<br><b>How it is given:</b> 3 g of calcium gluconate over 5 to 10 minutes, faster when the heart is about to stop. Calcium chloride is three times as strong and burns small veins, so it belongs in a large or central line.<br><b>Next:</b> insulin with sugar and a plan to remove the potassium.'},
     draw(G) {
-      G.bg('#0d0f16', '#05090d'); { const im = window.MyoSheet && window.MyoSheet({h: 62, seed: 5}); if (im) { G.ctx.save(); G.ctx.beginPath(); G.ctx.rect(0, 130, 505, 276); G.ctx.clip(); G.ctx.drawImage(im, 0, 0, 1000, 600); G.ctx.fillStyle = 'rgba(16,8,16,.55)'; G.ctx.fillRect(0, 130, 505, 276); G.ctx.restore(); } }
-      const k = G.lerp(4.2, 7.6, G.on(0) + G.on(1) * .3);
-      const sev = G.clamp((k - 5) / 2.6) * (1 - G.tx * .8);
-      // myocyte
-      const cx = 270, cy = 270;
-      G.cell(cx, cy, 205, 98, {fill: G.mix('#b4555f', '#7a3f8a', sev * .5), edge: '#e8a0b0', wob: .05});
-      G.text(cx, cy + 118, 'cardiac myocyte', {fs: 16, col: '#f0b4c0'});
-      // voltage scale
-      const vx = 540, v0 = 180, v1 = 420;
-      const rest = G.lerp(-90, -62, sev), thr = G.lerp(-70, -70 + G.tx * 22, 1);
-      const yFor = v => v1 - (v + 100) / 60 * (v1 - v0);
-      G.ctx.save(); G.ctx.strokeStyle = '#3a4f5e'; G.ctx.lineWidth = 2;
-      G.ctx.beginPath(); G.ctx.moveTo(vx, v0); G.ctx.lineTo(vx, v1); G.ctx.stroke(); G.ctx.restore();
-      for (const [v, col, lab] of [[rest, '#8fd4e8', 'resting ' + rest.toFixed(0) + ' mV'], [thr, '#ffd166', 'threshold ' + thr.toFixed(0) + ' mV']]) {
-        G.ctx.save(); G.ctx.strokeStyle = col; G.ctx.lineWidth = 3; G.ctx.beginPath();
-        G.ctx.moveTo(vx - 70, yFor(v)); G.ctx.lineTo(vx + 90, yFor(v)); G.ctx.stroke(); G.ctx.restore();
-        G.text(vx + 180, yFor(v), lab, {fs: 14, col});
-      }
-      G.text(vx + 120, v0 - 40, 'the gap that lets the cell fire', {fs: 14, col: '#cfe3ee'});
-      // potassium outside
-      G.swarm(Math.round(8 + sev * 22), 3, 60, 72, 400, 86, (x, y) => G.ion(x, y, 'K', '#c9a8e8', 10, .9));
-      G.text(700, 56, 'K\u207a ' + k.toFixed(1) + ' mEq/L', {fs: 22, col: sev > .5 ? '#ff8a8a' : '#e8f6fa'});
-      // ECG strip
-      const ey = 492, ew = 900, ex = 50;
-      G.ctx.save(); G.ctx.strokeStyle = 'rgba(255,90,90,.18)'; G.ctx.lineWidth = 1;
-      for (let i = 0; i <= 18; i++) { G.ctx.beginPath(); G.ctx.moveTo(ex + i * ew / 18, ey - 60); G.ctx.lineTo(ex + i * ew / 18, ey + 60); G.ctx.stroke(); }
-      G.ctx.restore();
-      const wide = sev;
-      G.wave(ex, ey, ew, 54, u => {
-        const beats = 4; const p = (u * beats + G.t * .45) % 1;
-        const pw = (1 - wide) * .9;
-        let v = 0;
-        if (p < .14) v += pw * .16 * Math.sin(p / .14 * Math.PI);           // P wave fades
-        if (p > .18 && p < .18 + .07 + wide * .16) {                         // QRS widens
-          const q = (p - .18) / (.07 + wide * .16); v += Math.sin(q * Math.PI) * (1 - wide * .25);
-        }
-        const tw = .18 + wide * .5, tc = .42 + wide * .12;
-        v += tw * Math.exp(-Math.pow((p - tc) / (.07 - wide * .02 + .02), 2));
-        if (wide > .8) v = Math.sin((u * 3 + G.t * .5) * Math.PI * 2) * .7;   // sine wave
-        return v;
-      }, sev > .8 ? '#ff5a5a' : sev > .45 ? '#ffd166' : '#5fe08a', 3);
-      G.text(500, ey + 80, sev > .8 ? 'sine wave: arrest is next' : sev > .45 ? 'P wave gone, QRS widening' : sev > .2 ? 'peaked T waves' : 'normal complexes', {fs: 17, col: sev > .45 ? '#ff8a8a' : '#cfe3ee'});
-      if (G.tx > .2) {
-        chip(G, 800, 120, 'calcium gluconate', {a: G.tx, col: '#2f6f55', edge: '#9ae6b4', glow: true});
-        G.text(800, 162, 'threshold pushed back up \u00b7 K\u207a unchanged', {fs: 14, col: '#9ae6b4', a: G.tx});
-        G.text(800, 186, 'works in 1\u20133 min, lasts 30\u201360', {fs: 14, col: '#9ae6b4', a: G.tx});
-      }
+      const {ctx} = G, k = steps(G, [5.8, 6.5, 7.5, 9, 9]), ca = Math.max(G.tx, G.on(4)), rest = 61 * Math.log10(k / 140) + 3, thr = -65 + 11 * ca, sick = G.clamp((k - 5) / 4), eff = sick * (1 - ca * .72), my = 176;
+      // left: the surface of one heart muscle cell
+      G.bg('#0d0f16', '#05090d'); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 540, 380); ctx.clip(); let g = ctx.createLinearGradient(0, 0, 0, my); g.addColorStop(0, '#46101a'); g.addColorStop(1, '#5c1a24'); ctx.fillStyle = g; ctx.fillRect(0, 0, 540, my); g = ctx.createLinearGradient(0, my, 0, 380); g.addColorStop(0, '#c0747a'); g.addColorStop(1, '#8a3e4a'); ctx.fillStyle = g; ctx.fillRect(0, my, 540, 210);
+      for (let r = 0; r < 4; r++) for (let i = 0; i < 9; i++) { const x = i * 66 - 20 + (r % 2) * 20, y = 268 + r * 32; ctx.fillStyle = '#7a2834'; ctx.fillRect(x, y, 50, 9); ctx.fillStyle = '#e8b0a4'; ctx.fillRect(x - 10, y - 2, 6, 13); ctx.fillStyle = 'rgba(255,220,210,.3)'; ctx.fillRect(x, y + 1, 50, 2); }
+      G.membrane(-10, my, 550, my, {th: 34, core: 'rgba(230,200,120,.3)', head: '#e6ba62'});
+      const nOut = Math.round(k * 3.2); G.swarm(nOut, 3, 24, 44, 490, 88, (x, y) => G.ion(x, y, 'K', '#b48ae8', 13), 4); G.swarm(26, 9, 20, my + 40, 500, 50, (x, y) => G.ion(x, y, 'K', '#b48ae8', 11), 4);
+      const shut = steps(G, [0, 0, 2, 4, 4]) * (1 - ca); for (let i = 0; i < 5; i++) { const off = G.clamp(shut - i), x = 66 + i * 102; G.channel(x, my, {col: G.mix('#3fae78', '#8a8f98', off), open: 1 - off, h: 66, w: 50, x: off > .5}); if (off < .5 && i % 2 === 0) G.flow(3, 40 + i, u => [x, my - 50 + u * 105], .5, (X, Y, j, u) => G.dot(X, Y, 6, '#ffd166', 6, 1 - off)); }
+      if (ca > .05) for (let i = 0; i < 9; i++) G.ion(40 + i * 57, my - 30 + (i % 2) * 7, 'Ca', '#9ae6b4', 14, ca);
+      ctx.restore(); G.text(16, 24, 'Blood', {fs: 16, col: '#ffc4cc', al: 'left'}); G.text(16, 356, 'Inside the heart muscle cell', {fs: 16, col: '#ffe0dc', al: 'left'});
+      G.label(66, my, 'Sodium channel', 150, 250, {a: G.only(0)}); G.label(66, my, 'Sodium channel stuck shut', 170, 250, {a: G.only(2) * (1 - G.tx), col: '#ffb4b4'}); G.label(270, my - 28, 'Calcium on the surface', 270, 250, {a: ca, col: '#9ae6b4'});
+      // right: voltage of the cell during one beat
+      G.later(() => { const X = 575, W = 400, y0 = 330, y = v => y0 - (v + 100) / 145 * 270; ctx.save(); ctx.fillStyle = '#081019'; ctx.fillRect(X - 14, 14, W + 28, 366); G.taken(X - 14, 14, W + 28, 30);
+        const curve = (r, th, up, dur, col, w) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(X, y(r)); ctx.lineTo(X + 60, y(r)); ctx.lineTo(X + 60 + 10 + (1 - up) * 46, y(-25 + 60 * up)); const x1 = X + 74 + (1 - up) * 46; ctx.bezierCurveTo(x1 + 30, y(12 * up), x1 + dur * .6, y(8 * up), x1 + dur * .75, y(-15)); ctx.bezierCurveTo(x1 + dur * .92, y(-40), x1 + dur * .95, y(r), x1 + dur + 14, y(r)); ctx.lineTo(X + W, y(r)); ctx.stroke(); };
+        curve(-90, -65, 1, 235, 'rgba(170,190,205,.4)', 3); for (const [v, c] of [[rest, '#8fd4e8'], [thr, '#ffd166']]) { ctx.setLineDash([8, 7]); ctx.strokeStyle = c; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(X, y(v)); ctx.lineTo(X + W, y(v)); ctx.stroke(); } ctx.setLineDash([]); curve(rest, thr, 1 - eff * .8, 235 - sick * 45, '#ff8f98', 5); ctx.restore();
+        G.text(X + W / 2, 36, 'Voltage of the cell in one beat', {fs: 16, col: '#dbe9f2'}); G.text(X + W, y(thr) - 14, 'Threshold ' + thr.toFixed(0) + ' mV', {fs: 15, col: '#ffd166', al: 'right'}); G.text(X + W, y(rest) + 18, 'Resting ' + rest.toFixed(0) + ' mV', {fs: 15, col: '#8fd4e8', al: 'right'}); });
+      // bottom: the ECG
+      const e = ca > .5 ? {p: .5, w: .035, t: .5, s: 0} : {p: steps(G, [.9, .8, .12, 0, 0]), w: steps(G, [.022, .024, .06, .09, .09]), t: steps(G, [.34, .85, .75, .6, .6]), s: steps(G, [0, 0, 0, 1, 1])}, gs = (p, c, w) => Math.exp(-(((p - c) / w) ** 2)), run = G.turn('ecg', .9);
+      G.later(() => { ctx.save(); ctx.fillStyle = '#081a14'; ctx.fillRect(0, 398, 1000, 202); ctx.strokeStyle = 'rgba(120,220,170,.13)'; ctx.lineWidth = 1; for (let i = 0; i <= 40; i++) { ctx.beginPath(); ctx.moveTo(i * 25, 398); ctx.lineTo(i * 25, 600); ctx.stroke(); } for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.moveTo(0, 398 + i * 25); ctx.lineTo(1000, 398 + i * 25); ctx.stroke(); } ctx.restore();
+        G.wave(0, 520, 1000, 88, u => { const p = ((u * 4 + run) % 1 + 1) % 1, n = .14 * e.p * gs(p, .16, .03) - .1 * gs(p, .3 - e.w * 1.6, .012 + e.w * .3) + (1 - e.w * 3) * gs(p, .3, e.w) - .22 * gs(p, .3 + e.w * 1.9, .014 + e.w * .4) + e.t * gs(p, .56 + e.w * .5, e.t > .6 ? .038 : .06); return n * (1 - e.s) + e.s * Math.sin(p * TAU) * .62; }, eff > .8 ? '#ff6a6a' : eff > .3 ? '#ffd166' : '#6cf09a', 4); });
+      G.text(500, 418, ca > .5 ? 'QRS narrow again, potassium still high' : ['Still normal', 'Tall, pointed T waves', 'P wave fading, QRS wide', 'Sine wave: arrest is near', ''][G.step], {fs: 18, col: '#e8f6fa', top: 1}); G.text(985, 584, 'Potassium ' + k.toFixed(1) + ' mEq/L', {fs: 18, col: '#ffb0b0', al: 'right', top: 1});
     }
   });
 
@@ -695,13 +607,13 @@
     id: 'osmo', title: 'Sodium is about water, and the brain pays for it', lv: 'Cell', group: 'Electrolytes',
     kw: /sodium|hyponatraem|hyponatrem|hypernatraem|SIADH|osmolality|ADH|vasopressin|hypertonic|osmotic demyelination/i,
     steps: [
-      {t: 'Sodium measures water, not salt', d: 'The number tells you how much water the sodium is dissolved in. Most hyponatremia is too much water, not too little salt, which is why the treatment is usually about water.'},
-      {t: 'ADH holds water back', d: 'Vasopressin opens aquaporin channels in the collecting duct, so water returns to the blood and the urine concentrates. Pain, nausea, lung and brain disease and many drugs switch it on when it should be off: that is SIADH, and the giveaway is concentrated urine with a high urine sodium while the plasma is dilute.'},
-      {t: 'Water follows into brain cells', d: 'Plasma becomes hypotonic, so water moves into cells by osmosis. In a skull that cannot expand, swelling means headache, nausea, confusion, and at the extreme seizures and coning.'},
-      {t: 'The brain adapts over days', d: 'Within 48 hours brain cells pump out organic osmolytes to shrink back to size. This is why chronic hyponatremia can be remarkably well tolerated, and exactly why it is dangerous to correct quickly.'},
-      {t: 'Correct slowly, except when fitting', d: 'Raise sodium by no more than 10 to 12 mEq/L in 24 hours, or 8 if high risk. Faster and the adapted cells, now short of osmolytes, lose water and the myelin is damaged: osmotic demyelination, days later, often irreversible. Someone actively seizing gets 100 mL of hypertonic saline to lift the sodium 4 to 6 mEq/L and stop the fit, then the slow plan resumes.'}
+      {t: 'Sodium measures water', d: '<b>What you see:</b> a brain that fits well in its skull. On the right a <b>collecting duct</b> of the kidney next to a blood vessel. Sodium is 140.<br><b>Why sodium is about water:</b> the number says how much sodium there is in each liter of water. If water is added, it falls, although no salt was lost.<br><b>Good to know:</b> a low sodium therefore usually means too much water, not too little salt.'},
+      {t: 'ADH holds water back', d: '<b>What you see:</b> the hormone <b>ADH</b> has arrived. Blue water channels open in the duct and water returns to the blood instead of leaving as urine.<br><b>Why it can go wrong:</b> ADH should be off when the blood is thin. Pain, nausea, lung and brain disease, some cancers and drugs such as SSRIs and thiazides keep it on. If no other cause is found, this is called <b>SIADH</b>.<br><b>At the bedside:</b> the clue is concentrated urine while the blood is thin.'},
+      {t: 'Water moves into the brain', d: '<b>What you see:</b> sodium has fallen to 116. Water flows into the brain, which swells and presses on the skull.<br><b>Why:</b> water always moves to the side with more dissolved substances, here into the cells. Other organs can swell, but the skull does not give way.<br><b>At the bedside:</b> headache, nausea and confusion come first. Vomiting, seizures or deep drowsiness mean the brain is in danger. A fast fall is much worse than a slow one.'},
+      {t: 'The brain adapts', d: '<b>What you see:</b> the brain has let go of some of its own dissolved substances and shrinks back, while sodium is still 116.<br><b>Why it matters:</b> this takes about 48 hours. Someone whose sodium fell slowly may only be tired or unsteady.<br><b>The catch:</b> the brain cells now hold less inside. If sodium rises too fast, water is pulled out of them and they shrink too much.'},
+      {t: 'Correct slowly', d: '<b>What you see:</b> the limit: no more than 10 to 12 mEq/L in 24 hours, or <b>8</b> if the risk is high.<br><b>Who is at high risk:</b> sodium of 105 or less, low potassium, alcohol use, poor nutrition or liver disease.<br><b>What happens if it is too fast:</b> the insulating layer of the nerves in the brainstem is damaged (<b>osmotic demyelination</b>). Trouble speaking, swallowing and moving appears 2 to 6 days later and may stay.<br><b>At the bedside:</b> check sodium every 2 to 4 hours and measure the urine. Suddenly much thin urine means that sodium is about to jump.'}
     ],
-    tx: {on: '3% saline, 100 mL bolus', at: 2, d: 'A small bolus pulls water back out of brain cells within minutes and buys a 4 to 6 mEq/L rise, enough to stop seizures. It is a rescue, not a correction: after it, the rate is capped again, sodium is checked every 2 hours, and desmopressin is held ready to re-lower if the correction overshoots.'},
+    tx: {on: '3% saline, 100 mL', at: 2, d: '<b>When:</b> seizures, vomiting with drowsiness, or coma from low sodium.<br><b>What changes:</b> strong salt water pulls water out of the brain within minutes. A rise of only <b>4 to 6 mEq/L</b> is enough to stop the danger. Give 100 to 150 mL over 10 minutes, up to three times.<br><b>Afterwards:</b> the daily limit still counts, and this rise is part of it. Check sodium every 2 hours. If it climbs too fast, desmopressin and sugar water can bring it down again.'},
     draw(G) {
       G.bg('#0a1220', '#05090d');
       const ctx = G.ctx;
@@ -770,71 +682,34 @@
 (() => {
   const SC = window.CellScenes = window.CellScenes || [];
   const S = o => SC.push(Object.assign({sim: 'blood'}, o));
-  const {chip, blocked, vessel, cells} = window.BSCN;
+  const {chip, blocked, vessel, cells, lay, steps, bigwall, blood} = window.BSCN, TAU = Math.PI * 2;
 
   S({
     id: 'marrow', title: 'Making a red cell, and what stops the line', lv: 'Tissue', group: 'Marrow',
     kw: /marrow|erythropoie|EPO|erythropoietin|reticulocyt|B12|folate|megaloblast|aplastic|iron|anemia|anemia/i,
     steps: [
-      {t: 'The kidney counts oxygen', d: 'Cells in the renal cortex sense how much oxygen reaches them and release erythropoietin. Lose kidney tissue and the signal goes with it, which is why anemia is part of chronic kidney disease.'},
-      {t: 'The line in the marrow', d: 'A stem cell becomes a proerythroblast, then divides down through smaller and smaller cells, loading hemoglobin at every step and finally throwing out its nucleus. Four to five days from start to a reticulocyte.'},
-      {t: 'Iron is the bottleneck', d: 'Each cell needs iron for heme. Short of iron, the cells divide one extra time before they are full, so they come out small and pale: a low MCV with a low MCH. Ferritin is low, transferrin saturation is low, and the red cell distribution width is wide because new small cells mix with old normal ones.'},
-      {t: 'B12 and folate run the copier', d: 'They are needed to make DNA. Without them the nucleus lags behind a cytoplasm that keeps growing, so cells come out large: a high MCV, oval macrocytes and hypersegmented neutrophils on the film. The marrow is busy but the cells die before they leave, so the reticulocyte count stays low and LDH and bilirubin rise.'},
-      {t: 'Reticulocytes answer the question', d: 'After bleeding or hemolysis a healthy marrow lifts the reticulocyte count within 3 to 5 days. A low count then means the marrow cannot answer: missing iron, B12 or folate, suppressed by inflammation or kidney disease, or crowded out.'},
-      {t: 'When the marrow is crowded out', d: 'Leukemia, myeloma, fibrosis or metastasis leaves no room, and all three lines fall at once. A pancytopenia with blasts, tear-drop cells or a leucoerythroblastic film is a marrow problem until the marrow is looked at.'}
+      {t: 'The kidney gives the order', d: '<b>What you see:</b> the kidney, top left, sends green messenger molecules into the bone marrow. This is <b>erythropoietin</b>. In the marrow, young blood cells wait between the pale beams of bone.<br><b>Why the kidney:</b> its cells sense how much oxygen the blood brings. Less oxygen means more of the messenger.<br><b>At the bedside:</b> damaged kidneys send too little, so people with chronic kidney disease get anemia. It can be replaced by injection.'},
+      {t: 'From early cell to red cell', d: '<b>What you see:</b> from left to right a large blue cell gets smaller and redder with each division. It fills with hemoglobin, pushes out its nucleus and becomes a <b>reticulocyte</b>, then a red cell.<br><b>How long:</b> 4 to 5 days in the marrow, then 1 to 2 days in the blood until the last blue rest is gone.<br><b>Good to know:</b> a healthy marrow makes about 2 million red cells every second and can speed up several times.'},
+      {t: 'Too little iron: small and pale', d: '<b>What you see:</b> only a few orange iron dots arrive, and the last cells are small and pale. Ferritin is 6 and the cell size (MCV) 68.<br><b>Why small:</b> iron is the center of hemoglobin. A cell that does not fill up divides once more than usual, so it ends up small.<br><b>At the bedside:</b> iron deficiency is a <b>finding, not a diagnosis</b>. In men and in women after menopause look for bleeding in the stomach or bowel until you have found the reason.'},
+      {t: 'Too little B12 or folate: large cells', d: '<b>What you see:</b> large cells with a big, immature nucleus. The MCV is 118.<br><b>Why large:</b> both vitamins are needed to copy DNA. Without them the cell keeps growing but cannot divide. Many die in the marrow, which raises LDH and bilirubin.<br><b>At the bedside:</b> lack of B12 also harms nerves: numb feet, unsteady walking, poor memory. Do not treat with folic acid alone. The blood improves while the nerves get worse.'},
+      {t: 'Young cells show the answer', d: '<b>What you see:</b> many reticulocytes leave the marrow, 9% instead of the usual 1 to 2%.<br><b>What it tells you:</b> the marrow is healthy and answers to a loss. After bleeding or hemolysis this takes 3 to 5 days.<br><b>How to use it:</b> in every anemia check this count. <b>High:</b> cells are being lost or destroyed. <b>Low:</b> the marrow cannot build them because of missing iron, B12 or folate, kidney disease, inflammation or marrow disease.'},
+      {t: 'No room left', d: '<b>What you see:</b> purple cancer cells (<b>blasts</b>) fill the marrow. Hemoglobin, neutrophils and platelets are all very low.<br><b>Why all three:</b> they are made in the same place, and it is full. Scar tissue, metastases or a marrow that has stopped working give the same picture.<br><b>At the bedside:</b> when all three blood lines fall together (<b>pancytopenia</b>), look at the blood film the same day and plan a marrow test. Fever is an emergency now.'}
     ],
-    tx: {on: 'Iron replacement', at: 2, d: 'Oral iron on alternate days is better absorbed than daily, because each dose raises hepcidin for about a day. Intravenous iron when the gut will not do it. The reticulocytes rise within a week and hemoglobin by about 1 g/dL every two weeks; the MCV stays low for months while the old small cells are still in circulation.'},
+    tx: {on: 'Give iron', at: 2, d: '<b>What changes:</b> iron reaches every cell, and new red cells are normal in size and color.<br><b>How to give it:</b> one tablet every other day works as well as daily and upsets the stomach less, because each dose blocks the next one for about a day. Iron into a vein is used when tablets fail or time is short.<br><b>What to expect:</b> reticulocytes rise within a week and hemoglobin by about 1 g/dL every 2 weeks. Continue for about 3 months after it is normal, to refill the stores. And treat the cause.'},
     draw(G) {
-      G.bg('#140e10', '#05090d'); const ctx = G.ctx; G.bonecut(-20, 205, 1040, 215, {}); ctx.fillStyle = 'rgba(48,8,14,.62)'; ctx.fillRect(0, 228, 1000, 169);
-      // kidney + EPO
-      if (G.on(0) > .05) {
-        G.kidcut(100, 95, .48, {});
-        G.text(60, 186, 'kidney', {fs: 14, col: '#d8a080', a: G.on(0)});
-        G.flow(7, 2, u => [150 + u * 180, 110 + u * 60 + Math.sin(u * 6) * 30], .3, (x, y, i, u) => G.dot(x, y, 6, '#9ae6b4', 7, G.on(0) * (1 - u * .3)));
-        G.label(230, 110, 'erythropoietin', 330, 60, {a: G.only(0)});
-      }
-      // the production line
-      const stages = [
-        ['proerythroblast', 54, '#8a4a5a', true],
-        ['basophilic', 46, '#8a3f5f', true],
-        ['polychromatic', 40, '#a04a52', true],
-        ['orthochromatic', 34, '#b84a46', true],
-        ['reticulocyte', 28, '#c05058', false],
-        ['red cell', 26, '#c8242c', false]
-      ];
-      const lim = G.step <= 1 ? 6 : 6;
-      stages.forEach(([n, r, col, nuc], i) => {
-        const x = 150 + i * 145, y = 300, a = G.on(1) * G.clamp((G.t * .8 - i * .25) / 1.5 + .3);
-        if (a < .05) return;
-        const small = G.on(2) * (1 - G.tx) * (i > 2 ? .34 : .12);
-        const big = G.on(3) * (i > 1 ? .3 : .12);
-        const rr = r * (1 - small + big);
-        if (nuc) G.cell(x, y, rr, rr * .95, {fill: col, edge: '#e8a0b0', nr: G.on(3) > .3 ? .52 : .42, wob: .05, alpha: a});
-        else G.rbc(x, y, rr * 1.12, 0, G.mix(col, G.on(2) > .3 ? '#e8b0b0' : col, G.on(2) * (1 - G.tx)), a);
-        G.text(x, y + 72, n, {fs: 12.5, col: '#cfe3ee', a});
-        if (i < 5) G.arrow(x + rr + 6, y, x + 145 - r - 10, y, 'rgba(200,220,235,.6)', 2.5, a);
-      });
-      G.text(560, 186, '4 to 5 days from stem cell to reticulocyte', {fs: 15, col: '#9fb3c2', a: G.on(1)});
-      // iron supply
-      if (G.on(2) > .05) {
-        const flowA = G.on(2) * (G.tx > .3 ? 1 : .22);
-        G.flow(10, 8, u => [60 + u * 820, 470 - Math.sin(u * 3) * 24], .22, (x, y, i, u) => G.ion(x, y, 'Fe', '#e8a24a', 11, flowA));
-        G.text(500, 510, G.tx > .3 ? 'iron replaced: cells fill properly again' : 'iron short: an extra division, so small and pale cells', {fs: 16, col: G.tx > .3 ? '#7fe0a0' : '#ffd166', a: G.on(2)});
-        if (G.tx < .3) blocked(G, 760, 470, G.on(2) * .8);
-        G.bar(930, 300, 30, 120, G.lerp(.08, .55, G.tx), '#e8a24a', 'ferritin');
-      }
-      if (G.on(3) > .05) {
-        chip(G, 180, 548, 'B12 / folate: DNA', {a: G.on(3), col: '#6b3f8a', edge: '#c9a8e8'});
-        G.text(600, 548, 'nucleus lags, cytoplasm grows \u2192 big oval cells, hypersegmented neutrophils', {fs: 15, col: '#c9a8e8', a: G.on(3)});
-      }
-      if (G.on(4) > .1) {
-        G.bar(60, 300, 34, 150, G.tx > .3 ? .8 : .12, '#7fd6e8', 'retics');
-        G.text(540, 34, 'A marrow that can answer lifts the reticulocytes in 3 to 5 days', {fs: 16, col: '#7fd6e8', a: G.on(4)});
-      }
-      if (G.on(5) > .1) {
-        G.swarm(16, 21, 120, 250, 760, 120, (x, y, i) => G.cell(x, y, 26, 24, {fill: '#5f5f8a', edge: '#b0b0e8', nr: .6, alpha: G.on(5) * .9, wob: .07, seed: i}));
-        G.text(540, 66, 'crowded out: blasts fill the marrow and all three lines fall', {fs: 17, col: '#c9a8e8', a: G.on(5)});
-      }
+      const {ctx} = G, st = G.step, fe = G.only(2) * (1 - G.tx), big = G.only(3), ret = G.only(4), full = G.on(5);
+      G.bg('#241014', '#0a0506'); G.spongy(0, 0, 1000, 600, {d: 74, fat: .4}); ctx.fillStyle = 'rgba(74,12,20,.55)'; ctx.fillRect(0, 0, 1000, 600);
+      lay(G, .94, () => { ctx.fillStyle = '#5c1420'; ctx.beginPath(); ctx.roundRect(-20, 206, 1040, 270, 40); ctx.fill(); });
+      const NM = ['Early cell', 'Starts making hemoglobin', 'Fills up', 'Nucleus about to leave', 'Reticulocyte', 'Red cell'], RR = [66, 58, 52, 46, 42, 38], CO = ['#8c86c8', '#7c70b8', '#a07ab0', '#d06a6c', '#d85a62', '#d82a32'];
+      const A = Math.max(.45 * G.on(0), G.on(1)); for (let i = 0; i < 6; i++) { const x = 88 + i * 166, y = 322, sm = 1 - fe * (i > 2 ? .3 : .08) + big * (i > 1 ? .32 : .1), r = RR[i] * sm, a = A * (big && i > 3 ? 1 - big * .25 : 1); lay(G, a, () => { if (i < 4) { G.cell(x, y, r, r * .96, {fill: G.mix(CO[i], '#e8b8b0', fe * .4), edge: '#4a2a50', nr: big > .4 ? .6 : [.68, .6, .5, .4][i], seed: i + 2, wob: .03, nx: i === 3 ? .45 : 0}); } else { G.rbc(x, y, r * 1.12, .2, G.mix(CO[i], '#f2c8c2', fe * .75)); if (i === 4) for (let k = 0; k < 6; k++) G.dot(x - 18 + G.hash(k) * 36, y - 10 + G.hash(k + 8) * 22, 4, '#6a7ad0', 0); } }); if (i < 5) G.arrow(x + r + 10, y, x + 166 - RR[i + 1] * 1.1 - 12, y, '#ffe2cc', 5, A); }
+      if (G.on(1) > .5 && !full) { G.text(88, 432, 'Early cell', {fs: 16}); G.text(420, 432, 'Fills with hemoglobin', {fs: 16}); G.text(752, 432, 'Reticulocyte', {fs: 16}); G.text(918, 432, 'Red cell', {fs: 16}); }
+      // kidney and its hormone
+      const kd = Math.max(G.only(0), G.only(1) * .9); lay(G, Math.max(kd, .001), () => { G.kidcut(150, 105, .62, {}); G.flow(12, 2, u => [240 + u * 560, 100 + u * 150 + Math.sin(u * 9) * 16], .11, (x, y, i, u) => G.protein(x, y, 13, '#6ae89a', {seed: 2, a: Math.min(1, (1 - u) * 5)})); }); G.label(470, 160, 'Erythropoietin from the kidney', 640, 70, {a: G.only(0)}); G.text(500, 560, '4 to 5 days from early cell to reticulocyte', {fs: 17, col: '#ffe0c8', a: G.only(1)});
+      // iron: carried in by transferrin
+      const ir = G.only(2); if (ir > .03) { G.flow(16, 8, (u, i) => { const x = 170 + (i % 4) * 166; return [x + Math.sin(u * 5 + i) * 14, 590 - u * 220]; }, .12, (x, y, i, u) => G.ion(x, y, 'Fe', '#e89a3a', 14, ir * (i % 5 === 0 || G.tx > .5 ? 1 : .06) * Math.min(1, (1 - u) * 6))); G.readout(20, 20, 330, [['Ferritin ' + (G.tx > .5 ? 60 : 6) + ' ng/mL', G.tx > .5 ? '#7fe0a0' : '#ff8a8a'], [G.tx > .5 ? 'New cells: normal size' : 'MCV 68 fL: small, pale cells', G.tx > .5 ? '#7fe0a0' : '#ff8a8a']], 18); G.label(918, 322, G.tx > .5 ? 'Full of hemoglobin again' : 'Small and pale', 800, 120, {a: ir}); }
+      if (big > .4) { G.readout(20, 20, 330, [['MCV 118 fL: large cells', '#ff8a8a'], ['Vitamin B12 110 pg/mL', '#ff8a8a']], 18); G.label(420, 300, 'Large, young nucleus', 520, 130, {a: big}); G.label(918, 322, 'Large oval cell', 840, 130, {a: big}); }
+      if (ret > .03) { G.flow(10, 31, (u, i) => [700 + u * 380, 510 + (G.hash(i) - .5) * 80], .1, (x, y, i) => { G.rbc(x, y, 30, i, '#d0606c', ret); G.dot(x - 6, y - 4, 4, '#6a7ad0', 0, ret); G.dot(x + 7, y + 4, 3.5, '#6a7ad0', 0, ret); }); G.readout(20, 20, 400, [['Reticulocytes 9%', '#7fe0a0'], ['Healthy answer, day 5 after bleeding', '#7fe0a0']], 18); G.label(800, 510, 'Many young cells leave', 420, 545, {a: ret}); }
+      lay(G, full, () => { for (let r = 0; r < 5; r++) for (let i = 0; i < 12; i++) G.cell(38 + i * 86 + (r % 2) * 40, 210 + r * 78 - 20, 44, 42, {fill: '#9a86c8', edge: '#4a2a78', nr: .74, seed: i + r * 3, wob: .06}); G.readout(20, 14, 330, [['Hemoglobin 7.1 g/dL', '#ff8a8a'], ['Neutrophils 400', '#ff8a8a'], ['Platelets 18,000', '#ff8a8a']], 18); }); G.label(560, 350, 'Blasts leave no room', 700, 80, {a: full});
     }
   });
 
@@ -842,14 +717,14 @@
     id: 'neut', title: 'Infection: what the white cell count is telling you', lv: 'Tissue', group: 'White cells',
     kw: /neutrophil|white cell|WCC|WBC|left shift|band|sepsis|infection|neutropen|G-CSF|toxic granulation|ANC/i,
     steps: [
-      {t: 'Rolling along the wall', d: 'Neutrophils are not evenly mixed in blood. Half of them are stuck lightly to vessel walls, the marginated pool. Epinephrine, exercise or steroids knock them off and the count jumps within minutes with no infection at all.'},
-      {t: 'The alarm', d: 'Bacteria and damaged tissue release signals, and endothelium near the infection puts out selectins and ICAM. Neutrophils slow, roll, stick firmly and then squeeze between the cells of the wall.'},
-      {t: 'Into the tissue', d: 'They crawl up the chemical gradient to the bacteria, swallow them, and kill them with an oxidative burst and granule enzymes. Dead neutrophils and bacteria are pus.'},
-      {t: 'The marrow empties its shelf', d: 'The marrow releases its storage pool, including immature band forms: a left shift. On the film the cells look angry, with toxic granulation and vacuoles. This is the picture of an acute bacterial response.'},
-      {t: 'When the count falls instead', d: 'Overwhelming sepsis, chemotherapy or marrow failure drops the count. What matters is the absolute neutrophil count, not the total white cells: below 1.0 is risky, below 0.5 is febrile neutropenia, an emergency where antibiotics go in within the hour and before the source is known.'},
-      {t: 'Reading the differential', d: 'Neutrophils for bacteria and stress, lymphocytes for viruses and for the chronic leukemias, eosinophils for allergy, drugs and parasites, monocytes for chronic infection and recovery, basophils rarely and never ignore them in a myeloproliferative picture.'}
+      {t: 'White cells roll along the wall', d: '<b>What you see:</b> white <b>neutrophils</b> roll slowly along the wall of a vessel while red cells rush past. Green bacteria lie in the tissue below.<br><b>Why it matters:</b> about half of these cells stick loosely to vessel walls and are not counted in a blood test.<br><b>At the bedside:</b> stress, exercise, epinephrine or steroids shake them loose. The count can double within hours without any infection.'},
+      {t: 'The alarm', d: '<b>What you see:</b> bacteria release signals and the white cells slow down above them.<br><b>Why there:</b> the signals make the lining sticky at exactly that spot. The cells roll, stop, hold on and squeeze between the lining cells.<br><b>At the bedside:</b> you see the same process from outside as redness, warmth and swelling.'},
+      {t: 'Into the tissue', d: '<b>What you see:</b> neutrophils have left the vessel and swallow the bacteria.<br><b>How they kill:</b> inside the cell they pour on oxygen radicals, close to bleach, and digesting enzymes. The cell dies with its prey. <b>Pus</b> is what is left of both.<br><b>Good to know:</b> a closed pocket of pus has no blood supply, so antibiotics hardly reach it. It has to be drained.'},
+      {t: 'The marrow opens its store', d: '<b>What you see:</b> the store at the top left releases cells. The count climbs to 18,000.<br><b>Why some look young:</b> when the need is great, unfinished cells called <b>bands</b> are sent out too. This is a <b>left shift</b>.<br><b>At the bedside:</b> many bands with fever point to a serious bacterial infection, even if the total count is still normal.'},
+      {t: 'When the count falls', d: '<b>What you see:</b> only 200 neutrophils per µL are left and the store is empty.<br><b>Why:</b> chemotherapy, a failing marrow or an overwhelming infection has used them up.<br><b>At the bedside:</b> below 500 with fever (100.4 °F, 38 °C, lasting an hour, or once 101 °F, 38.3 °C) is <b>febrile neutropenia</b>. Without neutrophils there is no pus, no redness and little to see on an X-ray. Fever may be the only sign.'},
+      {t: 'Reading the other white cells', d: '<b>What you see:</b> the same vessel. The "differential" tells you which kind of white cell has changed.<br><b>A first guide:</b> neutrophils: bacteria, stress, steroids. Lymphocytes: viruses, and in older people chronic leukemia. Eosinophils: allergy, drugs, worms. Monocytes: long infections and recovery. Basophils: rare, and if they stay high think of a marrow disease.<br><b>Common mistake:</b> reading percentages. Always use the <b>absolute number</b>.'}
     ],
-    tx: {on: 'Antibiotics within the hour', at: 4, d: 'In febrile neutropenia survival falls with every hour of delay. Broad cover goes in after cultures but without waiting for them, with the central line considered as the source. G-CSF shortens the neutropenia in selected patients but does not replace the antibiotic.'},
+    tx: {on: 'Antibiotics within the hour', at: 4, d: '<b>What changes:</b> the drugs do the work of the missing cells.<br><b>What to do:</b> take blood cultures from the central line and from a vein, then give one broad antibiotic that also covers Pseudomonas, such as cefepime or piperacillin-tazobactam, within 60 minutes. Do not wait for results.<br><b>Good to know:</b> add vancomycin only for a reason, such as an infected line, skin infection or shock. If fever lasts 4 to 7 days, think of a fungus.'},
     draw(G) {
       G.bg('#0e1216', '#05090d');
       const ctx = G.ctx, y = 220, r = 92;
@@ -894,9 +769,9 @@
       }
       // counts
       const anc = G.on(4) > .2 ? G.lerp(1.1, 0.2, G.on(4)) : G.lerp(6, 18, G.on(3));
-      G.text(500, 36, 'neutrophils ' + anc.toFixed(1) + ' \u00d7 10\u2079/L', {fs: 20, col: anc < .5 ? '#ff8a8a' : anc > 12 ? '#ffd166' : '#e8f6fa'});
+      G.text(500, 36, 'Neutrophils ' + (Math.round(anc * 10) * 100).toLocaleString('en-US') + ' per \u00b5L', {fs: 20, col: anc < .5 ? '#ff8a8a' : anc > 12 ? '#ffd166' : '#e8f6fa'});
       if (G.on(4) > .2) {
-        G.text(694, 58, 'under 0.5: febrile neutropenia \u00b7 antibiotics within the hour', {fs: 16, col: '#ff8a8a', a: G.on(4), al: 'left', box: [690, 4, 994, 114], ln: 3});
+        G.text(694, 58, 'Under 500 with fever: antibiotics within the hour', {fs: 16, col: '#ff8a8a', a: G.on(4), al: 'left', box: [690, 4, 994, 114], ln: 3});
         if (G.tx > .3) chip(G, 840, 146, 'antibiotics in', {a: G.tx, col: '#2f6f55', edge: '#9ae6b4', glow: true});
       }
       if (G.on(5) > .1) G.text(500, 570, 'neutrophils bacterial \u00b7 lymphocytes viral \u00b7 eosinophils allergy, drugs, parasites \u00b7 monocytes chronic', {fs: 14.5, col: '#cfe3ee', a: G.on(5)});
@@ -907,13 +782,13 @@
     id: 'tls', title: 'Tumor lysis: a million cells bursting at once', lv: 'Cell', group: 'Marrow',
     kw: /tumor lysis|tumor lysis|TLS|urate|uric acid|rasburicase|phosphate|hyperkalemia after chemo|allopurinol/i,
     steps: [
-      {t: 'Cells full of potassium, phosphate and nucleic acid', d: 'A bulky, fast-growing leukemia or lymphoma holds an enormous mass of cells. Everything that is normally kept inside them is about to arrive in the blood at once.'},
-      {t: 'Treatment kills them all together', d: 'Within hours of the first chemotherapy, and sometimes before any treatment at all, the cells rupture. Potassium, phosphate and nucleic acids pour out.'},
-      {t: 'Four numbers move together', d: 'Potassium up, phosphate up, urate up and calcium down, because the phosphate binds it. Calcium falling with phosphate rising is the pairing that gives it away.'},
-      {t: 'The kidney blocks', d: 'Urate crystals and calcium phosphate precipitate in the tubules. Urine output falls, creatinine climbs, and the potassium that the kidney should be clearing stays in the blood: the arrhythmia risk rises steeply.'},
-      {t: 'Prevent rather than treat', d: 'Fluids first and plenty of them, allopurinol for those at lower risk, rasburicase when the urate is already high or the burden is large. Do not give calcium for a low calcium unless it is causing symptoms, because it adds to the precipitation. Dialysis when the potassium or the kidney will not come back.'}
+      {t: 'A tumor full of cells', d: '<b>What you see:</b> tightly packed cells of a fast-growing leukemia or lymphoma.<br><b>Why this is a risk:</b> each cell holds potassium, phosphate and DNA. As long as the cells live, none of it reaches the blood.<br><b>At the bedside:</b> the risk is highest with very high white counts, Burkitt lymphoma, acute leukemia, a high LDH and kidneys that were weak before.'},
+      {t: 'They all burst at once', d: '<b>What you see:</b> the cells fall apart, and potassium (K), phosphate (PO₄) and uric acid (UA) spill out.<br><b>When:</b> usually 12 to 72 hours after the first chemotherapy, but sometimes before any treatment.<br><b>Good to know:</b> steroids alone can start it in a lymphoma. The treatment works, and that is the problem.'},
+      {t: 'Four numbers move together', d: '<b>What you see:</b> potassium 6.4, phosphate 8.1 and uric acid 13.1 are high. Calcium has dropped to 7.0.<br><b>Why calcium falls:</b> phosphate binds it and forms crystals.<br><b>At the bedside:</b> three high and one low is the pattern to remember. High potassium threatens the heart. Low calcium causes cramps, tingling, a long QT and seizures. Check these numbers every 4 to 6 hours in the first days.'},
+      {t: 'Crystals block the kidney', d: '<b>What you see:</b> yellow crystals of uric acid and calcium phosphate fill a kidney tubule.<br><b>Why it gets worse by itself:</b> blocked tubules make less urine, so potassium and phosphate can no longer leave and rise faster.<br><b>At the bedside:</b> falling urine and rising creatinine are late signs. By then dialysis may be needed.'},
+      {t: 'Prevent it', d: '<b>What you see:</b> the damage that prevention avoids.<br><b>What to do:</b> start fluids <b>before</b> chemotherapy and aim for plenty of urine, at least about 100 mL an hour. <b>Allopurinol</b> stops new uric acid and suits a moderate risk. <b>Rasburicase</b> destroys the uric acid that is already there and suits a high risk.<br><b>Common mistake:</b> treating a low calcium without symptoms. It feeds the crystals. Give calcium only for cramps, seizures or ECG changes.'}
     ],
-    tx: {on: 'Fluids + rasburicase', at: 3, d: 'Rasburicase is the enzyme other mammals have and we lost: it converts urate into allantoin, which is far more soluble, and the urate falls within hours rather than days. Generous fluid keeps the tubules flushed. Check G6PD first, because rasburicase causes hemolysis in those who are deficient.'},
+    tx: {on: 'Fluids and rasburicase', at: 3, d: '<b>What changes:</b> rasburicase turns uric acid into allantoin, which dissolves easily. The level falls within about 4 hours, and fluid washes the tubules clear.<br><b>Before you give it:</b> test for <b>G6PD deficiency</b>. In these people it destroys red cells.<br><b>At the bedside:</b> send later uric acid samples <b>on ice</b>, because the drug keeps working in the tube and gives a false low result.'},
     draw(G) {
       G.bg('#1c0e1c', '#0a060c'); G.tissue(0, 0, 1000, 600, '#4a2438', 5, 90, .45);
       const ctx = G.ctx, burst = G.on(1), heal = G.tx;
@@ -974,51 +849,29 @@
     id: 'ahtr', title: 'The wrong unit of blood', lv: 'Cell', group: 'Transfusion',
     kw: /transfusion|ABO|hemolytic reaction|hemolytic reaction|AHTR|TRALI|TACO|febrile reaction|crossmatch|wrong blood/i,
     steps: [
-      {t: 'Antibodies that were always there', d: 'A group O person carries anti-A and anti-B from infancy without ever meeting those cells. They are IgM, they fix complement, and they act immediately: this is why ABO mismatch is violent while other red cell antibodies take days.'},
-      {t: 'Complement punches holes', d: 'IgM binds the donor cells and drives complement all the way to the membrane attack complex. The donor cells burst inside the vessel within minutes of the transfusion starting.'},
-      {t: 'The patient knows first', d: 'Fever, rigors, loin or chest pain, dark urine, a feeling of doom, hypotension. In an anesthetized patient the first sign may be oozing from the wound and a falling pressure. Stop the transfusion at the first sign and keep the line open with saline.'},
-      {t: 'Three organs in trouble', d: 'Free hemoglobin and stroma trigger DIC, so bleeding starts. Hypotension and pigment damage the kidney. Potassium from the burst cells adds an arrhythmia risk.'},
-      {t: 'What separates the reactions', d: 'Fever with rigors alone and nothing else is usually a febrile non-hemolytic reaction. Breathlessness with a raised pressure and a wet chest within hours is circulatory overload. Breathlessness with a normal pressure and white lungs within six hours is TRALI. Hemolysis with a positive antiglobulin test and a clerical error is the one that kills quickest.'}
+      {t: 'Antibodies are waiting', d: '<b>What you see:</b> group A blood from the bag runs into someone with group O. The pale donor cells carry yellow A markers. Purple Y-shaped <b>antibodies</b> grab them at once. The patient\'s own cells are left alone.<br><b>Why they are already there:</b> we meet similar markers on bacteria in the gut early in life. So a group O person has antibodies against A and B without ever having had a transfusion.<br><b>Good to know:</b> this is why this mistake is violent from the first few milliliters.'},
+      {t: 'Holes in the cell wall', d: '<b>What you see:</b> small blue rings appear on the donor cells. They are holes, made by a chain of blood proteins called <b>complement</b>.<br><b>What happens:</b> water rushes in and the cells burst inside the vessel, within minutes.<br><b>At the bedside:</b> stay with the patient for the first 15 minutes of every unit and take the vital signs again. Most of these reactions start in that time.'},
+      {t: 'The patient notices first', d: '<b>What you see:</b> free hemoglobin colors the blood red. Temperature 102.6 °F, blood pressure 78/42, heart rate 128.<br><b>What the patient says:</b> chills, pain in the back or chest, burning at the drip site, or "something is terribly wrong". Take that sentence seriously.<br><b>At the bedside:</b> under anesthesia the only signs may be low pressure, oozing from the wound and red urine. <b>Stop the unit at the first suspicion.</b>'},
+      {t: 'Three dangers', d: '<b>What you see:</b> a clot on the wall, an injured kidney and burst cells that release potassium.<br><b>Why:</b> broken cells start clotting everywhere (DIC), which uses up the factors, and then it bleeds. Low pressure and hemoglobin damage the kidney. Potassium can disturb the heart rhythm.<br><b>What to do:</b> check clotting tests, fibrinogen, potassium, creatinine and urine, and repeat them every few hours. Keep an ECG running.'},
+      {t: 'Which reaction is it?', d: '<b>What you see:</b> four patterns side by side in the box.<br><b>How to tell them apart:</b> fever and nothing else is usually harmless. Breathless with <b>high</b> pressure is too much volume (TACO). Breathless with <b>low</b> pressure and white lungs within 6 hours is lung injury (TRALI). Itching and swelling is an allergy. Dark urine and burst cells mean the wrong blood.<br><b>At the bedside:</b> you cannot tell in the first minute. Stop every one of them first, then sort it out.'}
     ],
-    tx: {on: 'Stop it, fluids, support', at: 2, d: 'Stopping the unit is the treatment that matters most; everything else supports. Saline to keep the kidneys perfused and the pressure up, the unit and a new sample back to the laboratory, and the identity of the patient and the bag checked against each other. Most of these events start as a clerical error, not an immunological one.'},
+    tx: {on: 'Stop it', at: 2, d: '<b>What changes:</b> no more donor cells arrive.<br><b>What to do, in this order:</b> clamp the unit, change the tubing down to the vein, keep the vein open with normal saline. Check name, date of birth and unit number again. Call the doctor and the blood bank, and send back the bag with new blood and urine samples.<br><b>Then:</b> fluid to keep the urine flowing, and drugs for blood pressure if needed.<br><b>Think of the other patient:</b> if two bags were switched, someone else is getting the wrong blood too.'},
     draw(G) {
-      G.bg('#140a0c', '#05090d');
-      const ctx = G.ctx, y = 300, r = 100, stop = G.tx;
-      G.tube(0, 1000, y, r, {wall: '#7d3a44', lum: '#2a0d12', wt: 12});
+      const {ctx} = G, stop = G.tx, y0 = 330, r = 178, lys = G.on(1) * (1 - stop * .85), sic = G.on(2) * (1 - stop * .6); G.bg('#2a1218', '#0c0507'); G.tube(-10, 1010, y0, r, {wall: '#d08a86', lum: '#5a1018', wt: 26});
+      if (lys > .05) { ctx.save(); ctx.globalAlpha *= .3 * G.on(2) * (1 - stop * .5); ctx.fillStyle = '#ff5a6a'; ctx.fillRect(0, y0 - r, 1000, 2 * r); ctx.restore(); }
+      // the patient's own cells (group O): plain
+      G.flow(7, 3, (u, i) => [u * 1160 - 80, y0 - 130 + G.hash(i * 3) * 260], .05, (x, y, i, u) => G.rbc(x, y, 34, i + u * 3, '#b81c28'));
+      // donor cells (group A): carry the A marker
+      const donor = (x, y, i, u) => { const ph = G.clamp((u - .3 - G.hash(i) * .2) * 4) * lys; if (ph < .55) { G.rbc(x, y, 34 + ph * 8, i, '#f0707a', 1); for (let k = 0; k < 8; k++) { const a = k / 8 * TAU + i; G.dot(x + Math.cos(a) * 38, y + Math.sin(a) * 32, 5, '#ffd166', 0); } if (G.on(0) > .3) for (let k = 0; k < 3; k++) { const a = k / 3 * TAU + i * 2 + .4; ab(x + Math.cos(a) * 62, y + Math.sin(a) * 54, a, G.on(0) * (u > .12 ? 1 : u * 8)); } for (let k = 0; k < 5; k++) if (ph > .05) { const a = k / 5 * TAU + i; ctx.save(); ctx.translate(x + Math.cos(a) * 28, y + Math.sin(a) * 23); ctx.fillStyle = '#1a0a10'; ctx.strokeStyle = '#8fe0f4'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, 7, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore(); } }
+        else { const q = (ph - .55) / .45, f = Math.min(1, (1 - u) * 5); ctx.save(); ctx.globalAlpha *= f * .8; ctx.strokeStyle = '#f0a0a6'; ctx.lineWidth = 4; ctx.setLineDash([26, 15]); ctx.beginPath(); ctx.ellipse(x, y, 44, 32, i, 0, TAU); ctx.stroke(); ctx.restore(); for (let k = 0; k < 7; k++) { const a = k * .9 + i; G.hemo(x + Math.cos(a) * (14 + q * 60), y + Math.sin(a) * (12 + q * 46), 11, 4, f); } } };
+      const ab = (x, y, a, al) => { ctx.save(); ctx.globalAlpha *= al; ctx.translate(x, y); ctx.rotate(a - Math.PI / 2); for (const [w, c] of [[9, '#3a2466'], [5, '#c8a8f8']]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 16); ctx.lineTo(0, 0); ctx.lineTo(-11, -14); ctx.moveTo(0, 0); ctx.lineTo(11, -14); ctx.stroke(); } ctx.restore(); };
+      if (stop < .95) lay(G, 1 - stop, () => G.flow(6, 12, (u, i) => [150 + u * 900, y0 - 120 + 60 * Math.min(1, u * 4) + (G.hash(i * 7) - .2) * 190 * Math.min(1, u * 4)], .045, donor));
       // bag and line
-      ctx.save(); ctx.globalAlpha = stop > .4 ? .35 : 1;
-      ctx.fillStyle = '#8a1620'; ctx.strokeStyle = '#cfd8e0'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(40, 40, 110, 150, 12) : ctx.rect(40, 40, 110, 150); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = '#cfd8e0'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(95, 190); ctx.lineTo(95, y - r); ctx.stroke();
-      ctx.restore();
-      G.text(95, 214, stop > .4 ? 'STOPPED' : 'group A unit', {fs: 15, col: stop > .4 ? '#7fe0a0' : '#ff8a8a'});
-      if (stop < .4) G.flow(6, 2, u => [95, 200 + u * (y - r - 200)], .5, (x, yy, i, u) => G.dot(x, yy, 5, '#c01824', 0, 1 - stop));
-      // recipient cells and donor cells
-      cells(G, y, r, 8, .07, {r: 15});
-      const lysed = G.on(1) * (1 - stop * .7);
-      for (let i = 0; i < 9; i++) {
-        const u = ((G.hash(i) + G.t * .05) % 1), x = 120 + u * 820, yy = y + Math.sin(u * 7 + i) * r * .5;
-        if (lysed < .2) { G.rbc(x, yy, 15, i, '#e06a74'); continue; }
-        const ph = (G.t * .5 + i * .2) % 1;
-        if (ph < .45) {
-          G.rbc(x, yy, 15, i, '#e06a74', 1 - ph);
-          for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; G.dot(x + Math.cos(a) * 19, yy + Math.sin(a) * 15, 4, '#8fd4e8', 5, lysed); }
-        } else { G.glow(x, yy, 44, '#ff6a6a', .45 * (1 - ph) * lysed); }
-      }
-      if (G.only(0) > .1) G.label(500, y - 60, 'anti-A and anti-B were there all along', 520, 90, {a: G.only(0)});
-      if (G.on(1) > .2) G.label(620, y + 50, 'complement: membrane attack complex', 640, 540, {a: G.only(1) * (1 - stop * .6)});
-      // symptoms
-      if (G.on(2) > .05) {
-        const s = G.on(2) * (1 - stop * .5);
-        ['fever and rigors', 'loin and chest pain', 'dark urine', 'hypotension', 'a feeling of doom'].forEach((t, i) =>
-          G.text(880, 100 + i * 34, t, {fs: 15, col: '#ff8a8a', a: s, al: 'right'}));
-      }
-      if (G.on(3) > .05) {
-        ['DIC and bleeding', 'acute kidney injury', 'hyperkalemia'].forEach((t, i) =>
-          chip(G, 180 + i * 300, 490, t, {a: G.on(3) * (1 - stop * .6), col: '#7a2f3f', edge: '#ff9aa6'}));
-      }
-      if (G.on(4) > .1) G.text(500, 560, 'fever alone: febrile \u00b7 wet and hypertensive: TACO \u00b7 white lungs, normal pressure: TRALI', {fs: 14.5, col: '#cfe3ee', a: G.on(4)});
-      if (stop > .3) G.text(500, 44, 'Unit stopped \u00b7 saline running \u00b7 bag and patient identity re-checked', {fs: 16, col: '#7fe0a0', a: stop});
+      ctx.save(); ctx.globalAlpha *= stop > .4 ? .45 : 1; G.pipe([[108, 96], [108, 170]], 8, '#cfd8e0', '#8a1620'); ctx.fillStyle = '#8a1620'; ctx.strokeStyle = '#e4ecf2'; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(48, -14, 120, 122, 16); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f4f1e8'; ctx.fillRect(66, 22, 84, 50); ctx.restore(); G.later(() => { ctx.save(); ctx.fillStyle = '#b01822'; ctx.font = '700 34px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('A', 108, 48); ctx.restore(); });
+      if (stop > .4) blocked(G, 108, 140, stop); G.label(108, 60, stop > .4 ? 'Stopped' : 'Group A blood', 270, 40, {});
+      G.label(520, y0 - 40, 'Antibody against A', 560, 60, {a: G.only(0)}); G.label(560, y0, 'Complement opens holes', 560, 60, {a: G.only(1) * (1 - stop)});
+      if (G.on(2) > .4) { const ok = stop > .5, b = ok ? '#7fe0a0' : '#ff8a8a'; if (G.step < 4 || ok) G.readout(690, 12, 296, [['Temperature ' + (ok ? '100.2 °F' : '102.6 °F'), ok ? '#ffd166' : b], ['Blood pressure ' + (ok ? '106/64' : '78/42'), b], ['Heart rate ' + (ok ? 98 : 128), b]], 17); else G.readout(600, 12, 390, [['Fever only: febrile reaction', '#ffd166'], ['Wet lungs, high pressure: TACO', '#8fd4e8'], ['White lungs, low pressure: TRALI', '#c9a8e8'], ['Burst cells, dark urine: wrong blood', '#ff8a8a']], 17); }
+      const org = G.on(3) * (1 - stop * .4); lay(G, org, () => { G.kidcut(500, 548, .42, {sick: .7}); ctx.save(); G.clot(190, 480, 92, 26, 1, 4); ctx.restore(); }); G.label(190, 480, 'Clots everywhere, then bleeding', 210, 580, {a: G.only(3)}); G.label(520, 548, 'Kidney injury', 670, 580, {a: G.only(3)}); G.label(860, y0 + 40, 'Potassium from burst cells', 830, 470, {a: G.only(3)});
     }
   });
 
@@ -1026,51 +879,33 @@
     id: 'sickle', title: 'Sickle cell: hemoglobin that crystallizes', lv: 'Cell', group: 'Red cells',
     kw: /sickle|HbS|vaso-occlusive|crisis|acute chest|exchange transfusion|hydroxyurea|hydroxyurea/i,
     steps: [
-      {t: 'One amino acid', d: 'Valine replaces glutamate at position 6 of the beta chain. Oxygenated, HbS behaves almost normally. Deoxygenated, the valine slots into a pocket on a neighboring molecule and the chains polymerize into stiff fibers.'},
-      {t: 'The cell deforms', d: 'The fibers stretch the cell into a crescent. Early on it springs back when it is re-oxygenated, but each cycle damages the membrane until some cells stay sickled for good.'},
-      {t: 'Small vessels block', d: 'Stiff cells, a sticky endothelium and activated white cells jam the microcirculation. The tissue behind it is starved, which is the pain: bone, chest, abdomen, spleen, and in the brain a stroke.'},
-      {t: 'The cycle feeds itself', d: 'Ischemia means more acid and less oxygen, which makes more cells sickle. Cold, dehydration, infection and hypoxia all push the same way, which is why warmth, fluid, oxygen and treating infection matter as much as the analgesia.'},
-      {t: 'Hemolysis in the background', d: 'These cells survive 10 to 20 days instead of 120. Reticulocytes are always high, bilirubin and LDH are always up, and pigment gallstones are common. A sudden fall in hemoglobin with a reticulocyte count that collapses is parvovirus B19 shutting the marrow down.'},
-      {t: 'What actually changes the disease', d: 'Hydroxyurea raises fetal hemoglobin, which will not polymerize, and cuts crises and chest syndrome. Exchange transfusion lowers the HbS fraction quickly for stroke, acute chest or before major surgery. Simple top-up transfusion raises viscosity and can make a crisis worse.'}
+      {t: 'Hemoglobin that forms fibers', d: '<b>What you see:</b> left, sickle hemoglobin with oxygen: the molecules float apart. Right, without oxygen: they lock together into long, stiff fibers.<br><b>Why:</b> one single building block of the protein is different (valine instead of glutamate). It makes a sticky spot that shows only when the oxygen is gone.<br><b>Good to know:</b> with one changed gene (<b>sickle cell trait</b>) people are nearly always healthy. The disease needs two.'},
+      {t: 'The cell is bent', d: '<b>What you see:</b> a round, soft red cell. Fibers form inside and stretch it into a stiff <b>crescent</b>.<br><b>Why it matters:</b> a normal red cell folds to pass vessels narrower than itself. A crescent cannot.<br><b>Good to know:</b> with oxygen the cell springs back at first. After several rounds the wall is damaged and it stays bent for good.'},
+      {t: 'Small vessels jam', d: '<b>What you see:</b> crescents and white cells block a branching vessel. The tissue behind it turns dark and dull, because no oxygen arrives.<br><b>Why it hurts so much:</b> starved tissue sends the same pain signal as a heart attack, here in bone, back or chest.<br><b>At the bedside:</b> there is no test that proves the pain. Believe the patient, and give strong pain relief within an hour. <b>Chest pain, fever and low oxygen</b> together mean acute chest syndrome, the most common cause of death in adults.'},
+      {t: 'The cycle feeds itself', d: '<b>What you see:</b> four words in a circle. Less oxygen bends more cells, bent cells jam the vessel, the starved tissue makes acid, and acid makes hemoglobin let go of even more oxygen.<br><b>What starts it:</b> cold, too little fluid, infection, high altitude, stress.<br><b>At the bedside:</b> each of these can be treated, and each one breaks the circle: warmth, fluid, antibiotics, oxygen if the saturation is below about 95%.'},
+      {t: 'Red cells die early', d: '<b>What you see:</b> the usual values between two crises: hemoglobin 7.8, many reticulocytes, bilirubin and LDH high.<br><b>Why:</b> sickle cells live 10 to 20 days instead of 120, so the marrow always works at full speed.<br><b>At the bedside:</b> learn the patient\'s <b>own normal value</b>. A hemoglobin of 7.8 can be usual here. A sudden fall with <b>few</b> reticulocytes means parvovirus B19 has stopped the marrow. A sudden fall with a large belly means blood is trapped in the spleen or liver.'},
+      {t: 'What changes the disease', d: '<b>What you see:</b> the main treatments in the box.<br><b>How they work:</b> <b>Hydroxyurea</b> makes the body produce fetal hemoglobin (HbF), which does not form fibers. It means fewer crises and a longer life. <b>Exchange transfusion</b> swaps sickle cells for normal ones, for stroke or severe chest syndrome.<br><b>Why not simply give blood:</b> thicker blood flows worse. Do not lift hemoglobin far above 10 g/dL.<br><b>Good to know:</b> a stem cell transplant or gene therapy can cure it in selected patients.'}
     ],
-    tx: {on: 'Oxygen, warmth, fluid, analgesia', at: 2, d: 'Each of these removes one of the things that drives polymerization. Cells unsickle, the blocked vessels open, and the pain settles. None of it treats the gene: the effect lasts only as long as the oxygen, warmth and hydration do.'},
+    tx: {on: 'Oxygen, warmth, fluid, pain relief', at: 2, d: '<b>What changes:</b> round cells flow through all branches again.<br><b>What each one does:</b> oxygen lets the fibers dissolve, fluid makes the cell content thinner, warmth opens the vessels, and pain relief lowers stress.<br><b>How much:</b> oxygen only if the level is low, and fluid only as much as is missing. Too much water ends up in the lungs and can cause the chest syndrome. Let the patient breathe deeply with a breathing trainer every 2 hours.'},
     draw(G) {
-      G.bg('#1c0c10', '#080406'); G.tissue(0, 290, 1000, 310, G.mix('#8a4a4c', '#4a3a4a', G.on(2) * (1 - G.tx * .85)), 7, 160);
-      const ctx = G.ctx, deox = G.clamp(G.on(0) + G.on(2) * .5 - G.tx * .8), sick = G.clamp(G.on(1) + G.on(2) * .4 - G.tx * .75);
-      // molecule panel
-      ctx.save(); ctx.globalAlpha = .9;
-      for (let i = 0; i < 8; i++) { const j = deox > .3, x = j ? 60 + i * 44 : 80 + (i % 4) * 78, y = j ? 116 + (i % 2) * 40 : 78 + Math.floor(i / 4) * 78; G.hemo(x, y, 31, j ? 0 : 4); } if (deox > .3) for (let i = 0; i < 8; i++) G.hemo(82 + i * 44, 76 + (i % 2) * 40, 31, 0);
-      ctx.restore();
-      G.text(200, 220, deox > .3 ? 'deoxygenated HbS polymerizes' : 'oxygenated HbS behaves normally', {fs: 15, col: deox > .3 ? '#ffd166' : '#7fe0a0'});
-      // capillary with sickled cells
-      const y = 390, r = 44;
-      G.tube(-10, 1010, y, r + 8, {wall: '#c86a6c', lum: '#4a0e18', wt: 15});
-      const jam = G.on(2) * (1 - G.tx * .85);
-      for (let i = 0; i < 11; i++) {
-        const base = 110 + i * 78;
-        const stuck = jam > .3 && i > 3 && i < 8;
-        const x = stuck ? base : ((base + G.t * 70 * (1 - jam * .8)) % 900) + 70;
-        if (sick > .3 && (i % 2 === 0 || stuck)) {
-          ctx.save(); ctx.translate(x, y + Math.sin(i) * 12); ctx.rotate(Math.sin(G.t * .5 + i) * .5);
-          ctx.beginPath();
-          ctx.scale(1.35, 1.35); ctx.moveTo(-26, 7); ctx.bezierCurveTo(-14, -17, 14, -17, 26, 7); ctx.bezierCurveTo(12, -4, -12, -4, -26, 7); ctx.closePath();
-          const g = ctx.createLinearGradient(-20, 0, 20, 0); g.addColorStop(0, '#8a1018'); g.addColorStop(.5, '#e0444a'); g.addColorStop(1, '#a01820');
-          ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = '#5f0a10'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
-        } else G.rbc(x, y + Math.sin(i) * 12, 20, i, '#c8242c');
-      }
-      if (jam > .3) {
-        G.glow(520, y, 120, '#ff5a5a', .25 * jam);
-        G.label(520, y - 60, 'blocked: the tissue behind it is starved', 520, 300, {a: jam, col: '#ffb4b4'});
-      }
-      if (G.on(3) > .1 && G.tx < .4) G.text(500, 500, 'cold, dehydration, infection and hypoxia all push the same way', {fs: 16, col: '#ffd166', a: G.on(3)});
-      if (G.tx > .3) G.text(500, 500, 'warm, hydrated, oxygenated: cells unsickle and the vessel opens', {fs: 16, col: '#7fe0a0', a: G.tx});
-      if (G.on(4) > .1) {
-        G.bar(820, 90, 36, 120, .85, '#7fd6e8', 'retics');
-        G.bar(866, 90, 36, 120, .8, '#ffd166', 'bili');
-        G.bar(912, 90, 36, 120, .9, '#ff8a8a', 'LDH');
-        G.text(880, 236, 'always hemolyzing', {fs: 14, col: '#cfe3ee', a: G.on(4)});
-      }
-      if (G.on(5) > .1) G.text(500, 560, 'hydroxyurea raises HbF \u00b7 exchange, not top-up, for stroke and chest syndrome', {fs: 15, col: '#9ae6b4', a: G.on(5)});
+      const {ctx} = G, heal = G.tx, st = G.step;
+      const sk = (x, y, r, an, fib = 0) => { ctx.save(); ctx.translate(x, y); ctx.rotate(an); const P = () => { ctx.beginPath(); ctx.moveTo(-1.55 * r, .42 * r); ctx.bezierCurveTo(-.95 * r, -.95 * r, .95 * r, -.95 * r, 1.55 * r, .42 * r); ctx.bezierCurveTo(.8 * r, -.12 * r, -.8 * r, -.12 * r, -1.55 * r, .42 * r); ctx.closePath(); }; P(); const g = ctx.createLinearGradient(0, -r * .7, 0, r * .4); g.addColorStop(0, '#f0565e'); g.addColorStop(.5, '#c01c28'); g.addColorStop(1, '#7a0c16'); ctx.fillStyle = g; ctx.fill(); if (fib) { ctx.save(); P(); ctx.clip(); ctx.strokeStyle = 'rgba(255,214,190,.65)'; ctx.lineWidth = 2.5; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(-1.6 * r, .5 * r + i * 5); ctx.quadraticCurveTo(0, (-1.3 + i * .16) * r, 1.6 * r, .5 * r + i * 5); ctx.stroke(); } ctx.restore(); } P(); ctx.strokeStyle = '#5a0810'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore(); };
+      G.bg('#2a0f16', '#0a0406');
+      lay(G, G.only(0), () => { blood(G); for (let i = 0; i < 7; i++) { const x = 90 + (i % 3) * 150 + (i > 2 ? 40 : 0) - (i > 4 ? 60 : 0), y = 170 + Math.floor(i / 3) * 135; G.hemo(x + Math.sin(G.t * .6 + i) * 7, y + Math.cos(G.t * .5 + i * 2) * 7, 50, 4); }
+        ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(499, 60, 2, 480); for (let r = 0; r < 4; r++) for (let i = 0; i < 7; i++) G.hemo(548 + i * 70 + (r % 2) * 32, 190 + r * 66 + Math.sin(i * .8 + r) * 5, 44, 0); G.text(250, 64, 'With oxygen: separate', {fs: 20, col: '#9ae6b4', w: 700}); G.text(755, 64, 'Without oxygen: stiff fibers', {fs: 20, col: '#ffb4b4', w: 700}); });
+      lay(G, G.only(1), () => { blood(G); const q = .5 - .5 * Math.cos(G.t * .7); G.rbc(170, 290, 118, 0); ctx.save(); ctx.translate(480, 290); ctx.rotate(-.25); G.rbc(0, 0, 104, .8); ctx.restore(); sk(800, 300, 112, -.2, 1); ctx.save(); ctx.strokeStyle = 'rgba(255,214,190,.7)'; ctx.lineWidth = 3; for (let i = 0; i < 8; i++) { ctx.beginPath(); ctx.moveTo(430 + G.hash(i) * 30, 235 + i * 15); ctx.lineTo(500 + G.hash(i + 5) * 40, 230 + i * 15); ctx.stroke(); } ctx.restore();
+        G.arrow(300, 300, 356, 300, '#ffd9c4', 5); G.arrow(592, 300, 640, 300, '#ffd9c4', 5); G.text(170, 460, 'Round and soft', {fs: 19, col: '#fff'}); G.text(480, 460, 'Fibers form', {fs: 19, col: '#ffe0b0'}); G.text(800, 460, 'Stiff crescent', {fs: 19, col: '#ffb4b4'}); });
+      lay(G, G.on(2), () => { // a small vein branch jammed by stiff cells
+        const jam = 1 - heal, cold = jam; G.tissue(0, 0, 1000, 600, '#a85c58', 7, 160); ctx.save(); ctx.globalAlpha *= .62 * jam; const g = ctx.createLinearGradient(430, 0, 1000, 0); g.addColorStop(0, 'rgba(60,44,84,0)'); g.addColorStop(.35, '#3c2c54'); ctx.fillStyle = g; ctx.fillRect(430, 0, 570, 600); ctx.restore();
+        const V = [[[[-20, 300], [1020, 300]], 92], ...[-1, 1].map(q => [[[440, 300 + q * 30], [560, 300 + q * 130], [660, 300 + q * 215], [1030, 300 + q * 225]], 46])], ln = (P, w, c) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(...P[0]); for (let i = 1; i < P.length - 1; i++) ctx.quadraticCurveTo(...P[i], (P[i][0] + P[i + 1][0]) / 2, (P[i][1] + P[i + 1][1]) / 2); ctx.lineTo(...P[P.length - 1]); ctx.stroke(); };
+        for (const [d, c] of [[23, '#7a3a3c'], [20, '#e0a098'], [9, '#c0706c'], [5, '#f2c4bc'], [0, '#5a1018'], [-26, '#6c1822'], [-56, '#7a202a']]) for (const [P, r] of V) if (r + d > 4) ln(P, 2 * (r + d), c);
+        const run = .05 * (1 - .8 * jam); G.flow(9, 3, (u, i) => [u * 520 - 60, 300 + (G.hash(i) - .5) * 120], run + .01, (x, y, i, u) => { const f = Math.min(1, (1 - u) * 6 + heal); lay(G, f, () => i % 3 && jam > .4 ? sk(x, y, 30, i + u) : G.rbc(x, y, 32, i + u * 3)); });
+        if (heal > .05) G.flow(8, 8, (u, i) => [430 + u * 640, 300 + (G.hash(i) - .5) * 110], .07, (x, y, i, u) => G.rbc(x, y, 32, i + u * 3, '#d8303a', heal)); 
+        if (jam > .05) lay(G, jam, () => { [[520, 250, .4], [560, 305, -.7], [530, 350, 1.2], [600, 262, 2.2], [612, 340, .2], [655, 300, 1.5], [575, 172, -.9], [630, 110, -.8], [578, 430, .9], [640, 495, .8], [668, 372 - 100, .1]].forEach(([x, y, a], i) => sk(x + Math.sin(G.t * 1.3 + i) * 1.5, y, 32, a)); for (const [x, y] of [[500, 224], [545, 388]]) G.wbc(x, y, 34); });
+        G.label(610, 262, 'Jammed: nothing passes', 800, 40, {a: G.only(2) * jam}); G.label(880, 420, 'No oxygen here: pain', 820, 560, {a: G.only(2) * jam, col: '#ffb4b4'});
+        const cyc = G.only(3) * jam; if (cyc > .05) { const P = [[500, 56, 'Less oxygen'], [872, 300, 'More cells sickle'], [500, 548, 'Vessels jam'], [128, 300, 'More acid']]; lay(G, cyc, () => { for (const [x1, y1, x2, y2] of [[610, 60, 860, 256], [860, 344, 610, 540], [390, 540, 140, 344], [140, 256, 390, 60]]) G.arrow(x1, y1, x2, y2, '#ffd166', 6); P.forEach(([x, y, t]) => chip(G, x, y, t, {col: '#7a2f3f', edge: '#ffd166'})); }); }
+        if (G.only(4) > .4) G.readout(690, 200, 290, [['Red cell life 10 to 20 days', '#ffd166'], ['Hemoglobin 7.8 g/dL', '#ff8a8a'], ['Reticulocytes 12%', '#ff8a8a'], ['Bilirubin 3.4 mg/dL', '#ffd166'], ['LDH 480 U/L', '#ffd166']], 17);
+        if (G.on(5) > .4) G.readout(690, 200, 290, [['Hydroxyurea: more HbF', '#9ae6b4'], ['Exchange: HbS under 30%', '#9ae6b4'], ['Simple transfusion:', '#ffd166'], ['keep hemoglobin near 10', '#ffd166']], 17); });
     }
   });
 
@@ -1078,13 +913,13 @@
     id: 'g6pd', title: 'G6PD: the red cell with no defense against oxidation', lv: 'Cell', group: 'Red cells',
     kw: /G6PD|oxidative|Heinz|bite cell|favism|primaquine|rasburicase|nitrofurantoin|methemoglobin/i,
     steps: [
-      {t: 'One pathway, one job', d: 'A red cell has no nucleus and no mitochondria. Its only source of reducing power is the pentose phosphate pathway, and glucose-6-phosphate dehydrogenase is the first enzyme in it. It makes NADPH, which keeps glutathione reduced.'},
-      {t: 'Glutathione mops up peroxide', d: 'Oxidants appear constantly. Reduced glutathione neutralizes them before they touch hemoglobin or the membrane. With normal enzyme, the supply is endless.'},
-      {t: 'An oxidant arrives', d: 'An infection, fava beans, primaquine, dapsone, nitrofurantoin or rasburicase floods the cell with oxidant stress. With low enzyme activity, NADPH runs out within hours and glutathione stays oxidized.'},
-      {t: 'Hemoglobin precipitates', d: 'Unprotected hemoglobin denatures and clumps against the membrane as Heinz bodies. The spleen bites these clumps out as the cell passes, leaving the bite cells and blister cells that give the diagnosis away on the film.'},
-      {t: 'Sudden hemolysis, then recovery', d: 'Hemoglobin drops over two to four days, with dark urine and jaundice. Young cells have more enzyme, so the attack is self-limiting and the enzyme level measured during the attack can look falsely normal: test again weeks later. The treatment is to stop the trigger, give fluid, and transfuse only if the fall is severe.'}
+      {t: 'One pathway protects the cell', d: '<b>What you see:</b> a red cell and above it a short chain: a sugar, the enzyme <b>G6PD</b>, and <b>NADPH</b>, a charged battery.<br><b>Why this one enzyme matters:</b> other cells can charge this battery in several ways. A red cell has no mitochondria and only this way.<br><b>Good to know:</b> the gene lies on the X chromosome, so mostly men are affected. It is common where malaria was common, because it gives some protection against it.'},
+      {t: 'Glutathione catches the sparks', d: '<b>What you see:</b> the battery charges <b>glutathione</b>, the green shield on the right.<br><b>Why it is needed:</b> a cell full of oxygen and iron constantly makes aggressive oxygen compounds, like sparks. Glutathione puts them out before they damage hemoglobin.<br><b>Good to know:</b> with G6PD deficiency there is enough shield for normal days. Most people never notice anything.'},
+      {t: 'Too many sparks', d: '<b>What you see:</b> red oxidants flood in and the enzyme cannot keep up.<br><b>What brings them:</b> <b>infection</b> is the most common trigger. Others are fava beans and drugs such as primaquine, tafenoquine, dapsone, rasburicase and methylene blue.<br><b>At the bedside:</b> test before giving one of these drugs. Tell the patient to carry a list.'},
+      {t: 'Hemoglobin clumps', d: '<b>What you see:</b> dark clumps stick to the inside of the cell. They are called <b>Heinz bodies</b>. A white cleaning cell of the spleen bites one of them out.<br><b>What remains:</b> a red cell with a piece missing, the <b>bite cell</b>.<br><b>At the bedside:</b> bite cells in the blood film with a sudden anemia are almost a signature.'},
+      {t: 'A sudden attack that ends by itself', d: '<b>What you see:</b> the cell with bites and damage at the height of the attack.<br><b>How it runs:</b> 1 to 3 days after the trigger come pallor, yellow eyes, back pain and dark urine. After about a week it stops, because the young cells that remain have more enzyme.<br><b>Common mistake:</b> testing the enzyme during the attack. The weak cells are gone and the result looks normal. Repeat it after 2 to 3 months.'}
     ],
-    tx: {on: 'Stop the trigger', at: 2, d: 'Removing the oxidant is the whole treatment. The surviving cells, which are the youngest and have the most enzyme, keep going; the reticulocyte response arrives within days and the hemoglobin recovers without anything else. Give fluid to protect the kidneys from the pigment load.'},
+    tx: {on: 'Stop the trigger', at: 2, d: '<b>What changes:</b> the oxidants disappear and the remaining cells survive.<br><b>What to do:</b> stop the drug, treat the infection, give fluid to protect the kidneys, and watch hemoglobin and urine. Transfuse if it falls fast or the patient has chest pain or is breathless.<br><b>Trap:</b> methylene blue, the usual treatment for methemoglobin, needs this very enzyme. Here it makes things worse.'},
     draw(G) {
       G.inblood({a: .24});
       const ctx = G.ctx, stress = G.on(2) * (1 - G.tx * .9), dam = G.on(3) * (1 - G.tx * .75);
@@ -1132,19 +967,19 @@
 (() => {
   const SC = window.CellScenes = window.CellScenes || [];
   const S = o => SC.push(Object.assign({sim: 'blood'}, o));
-  const {chip, blocked} = window.BSCN;
+  const {chip, blocked, vessel, cells, lay, steps, bigwall, blood} = window.BSCN, TAU = Math.PI * 2;
 
   S({
     id: 'bili', title: 'Bilirubin, and what the liver tests are telling you', lv: 'Cell', group: 'Liver',
     kw: /bilirubin|jaundice|ALT|AST|ALP|GGT|cholestasis|hepatitis|R factor|Gilbert|liver/i,
     steps: [
-      {t: 'Where bilirubin comes from', d: 'Old red cells are broken down in the spleen. Heme becomes biliverdin and then bilirubin, which is fat-soluble and travels to the liver stuck to albumin. This unconjugated form cannot enter urine, so jaundice with no bilirubin in the urine points before the liver.'},
-      {t: 'The liver conjugates it', d: 'The hepatocyte adds glucuronic acid, which makes it water-soluble so it can be pumped into bile. Gilbert syndrome is a mild shortage of that enzyme: a slightly raised unconjugated bilirubin when fasting or unwell, with everything else normal, and nothing to treat.'},
-      {t: 'Three places it can go wrong', d: 'Too much heme arriving (hemolysis), a hepatocyte that cannot process it (hepatitis, drugs, cirrhosis), or bile that cannot get out (a stone, a stricture, a tumor). The split between unconjugated and conjugated tells you which.'},
-      {t: 'Pattern, not individual numbers', d: 'ALT and AST come from inside the hepatocyte: high means the cells are being injured. ALP and GGT come from the bile ducts: high together means obstruction, while a high ALP with a normal GGT is usually bone. AST above twice ALT with a high GGT is the alcohol pattern.'},
-      {t: 'What the liver is still doing', d: 'ALT and bilirubin say what is being damaged; albumin, INR and glucose say what the liver can still do. A rising INR in acute liver injury is the warning that matters, because it is synthetic failure, not a clotting problem to be corrected with plasma.'}
+      {t: 'Where bilirubin comes from', d: '<b>What you see:</b> the spleen, on the left, breaks down old red cells. Yellow <b>bilirubin</b> rides on a carrier protein (albumin) to a liver cell in the middle.<br><b>Why it needs a ride:</b> this first form does not dissolve in water. It is called <b>unconjugated</b> or indirect.<br><b>At the bedside:</b> it cannot get into the urine. Yellow eyes with normal-colored urine point to a problem before the liver, mostly too many red cells breaking down.'},
+      {t: 'The liver makes it soluble', d: '<b>What you see:</b> inside the liver cell an enzyme (UGT1A1) attaches a sugar acid. Bilirubin now dissolves in water and flows through the green bile duct to the gut.<br><b>What it does there:</b> it colors the stool brown.<br><b>At the bedside:</b> in <b>Gilbert syndrome</b>, found in about 1 in 15 people, this enzyme is a bit slow. The eyes turn slightly yellow after fasting or with a cold. It is harmless and needs no treatment.'},
+      {t: 'Three places it can fail', d: '<b>What you see:</b> a stone blocks the bile duct. The three boxes name the possible places: too much arriving, a sick liver cell, or no way out.<br><b>How to tell:</b> mostly unconjugated means too much is arriving. Mostly <b>conjugated</b> means the liver or the way out.<br><b>At the bedside:</b> dark urine and pale stool mean bile is not reaching the gut. Order an ultrasound: wide ducts mean a blockage.'},
+      {t: 'Read the pattern', d: '<b>What you see:</b> three bars. <b>ALP</b> and <b>GGT</b> are very high, <b>ALT</b> only a little.<br><b>Why:</b> ALT sits inside liver cells and leaks when they are hurt. ALP and GGT come from the bile ducts and rise when bile is held back.<br><b>A first guide:</b> ALT and AST in the thousands: acetaminophen, too little blood flow or viral hepatitis. ALP and GGT high: blocked ducts. ALP high with normal GGT: bone. AST twice as high as ALT: often alcohol.'},
+      {t: 'What the liver can still do', d: '<b>What you see:</b> two more bars, albumin and <b>INR</b>.<br><b>Why these are different:</b> ALT and bilirubin show damage. Albumin, INR and blood sugar show whether the liver still <b>works</b>, because it makes the proteins and the sugar.<br><b>At the bedside:</b> a rising INR together with confusion means acute liver failure. Call a transplant center early. A falling ALT with a rising INR is not recovery: there are no cells left to leak.'}
     ],
-    tx: {on: 'Relieve the obstruction', at: 3, d: 'ERCP and a stent, or a drain, lets bile out. The conjugated bilirubin and the ALP fall over days, the itch settles, and the liver cells recover unless the back pressure has gone on too long. Cholangitis on top of an obstructed duct is drained urgently, not treated with antibiotics alone.'},
+    tx: {on: 'Open the duct', at: 3, d: '<b>What changes:</b> the stone is gone, the bile flows and the bars fall.<br><b>How:</b> with an endoscope through the mouth (<b>ERCP</b>) a stone is removed or a small tube (stent) is placed. If that fails, a drain goes in through the skin.<br><b>What to expect:</b> ALP and bilirubin fall over days, the itching sooner.<br><b>Emergency:</b> fever, jaundice and pain together mean infected bile (<b>cholangitis</b>). Antibiotics alone are not enough. The duct must be opened, within 24 hours if the patient is very ill.'},
     draw(G) {
       G.bg('#1c1208', '#080503');
       const ctx = G.ctx, heal = G.tx;
@@ -1169,30 +1004,30 @@
       if (obstructed) {
         ctx.save(); ctx.translate(700, dy); ctx.fillStyle = '#cfc8a0'; ctx.strokeStyle = '#8a8060'; ctx.lineWidth = 3;
         const sg = ctx.createRadialGradient(-6, -8, 1, 0, 0, 23); sg.addColorStop(0, '#fbeeb8'); sg.addColorStop(.5, '#c8a050'); sg.addColorStop(1, '#5a3c14'); ctx.fillStyle = sg; G.blobPath(0, 0, 23, 21, 4, .1); ctx.fill(); ctx.restore();
-        G.label(700, dy - 26, 'stone: bile cannot get out', 700, 520, {a: G.on(2), col: '#ffd166'});
+        G.label(700, dy - 20, 'Stone', 620, 330, {a: G.on(2), col: '#ffd166'});
         G.glow(560, dy - 40, 120, '#e8c45a', .25);
       }
       if (!obstructed && G.on(1) > .2) G.flow(8, 9, u => [lx + u * 380, dy], .3, (x, y, i, u) => G.dot(x, y, 7, '#e8d45a', 4, Math.min(1, G.on(1) + heal)));
       // the three failure points
       if (G.on(2) > .05) {
-        ['too much heme', 'hepatocyte cannot process', 'bile cannot get out'].forEach((t, i) =>
+        ['Too much arriving', 'Liver cell is sick', 'No way out'].forEach((t, i) =>
           chip(G, 180 + i * 320, 540, t, {a: G.on(2), col: '#5a3a3a', edge: '#ff9aa6'}));
       }
       // enzyme bars
       if (G.on(3) > .05) {
         const chol = obstructed ? 1 : .25;
-        G.bar(60, 300, 40, 150, obstructed ? .35 : .9, '#ff8a8a', 'ALT');
-        G.bar(108, 300, 40, 150, chol, '#ffd166', 'ALP');
-        G.bar(156, 300, 40, 150, chol * .95, '#9ae6b4', 'GGT');
-        G.text(130, 282, 'pattern', {fs: 14, col: '#cfe3ee'});
-        G.text(500, 86, obstructed ? 'ALP and GGT up together: obstruction' : 'ALT dominant: hepatocyte injury', {fs: 17, col: obstructed ? '#ffd166' : '#ff8a8a', a: G.on(3)});
+        G.bar(60, 330, 40, 150, obstructed ? .35 : .15, '#ff8a8a', 'ALT');
+        G.bar(108, 330, 40, 150, chol, '#ffd166', 'ALP');
+        G.bar(156, 330, 40, 150, chol * .95, '#9ae6b4', 'GGT');
+        
+        G.text(500, 46, obstructed ? 'ALP and GGT high: bile is held back' : 'Bile flows, bars falling', {fs: 18, col: obstructed ? '#ffd166' : '#7fe0a0', a: G.on(3)});
       }
       if (G.on(4) > .1) {
-        G.bar(900, 300, 40, 150, .4, '#7fd6e8', 'albumin');
-        G.bar(948, 300, 40, 150, .75, '#c9a8e8', 'INR');
-        G.text(500, 46, 'ALT and bilirubin: what is damaged \u00b7 albumin, INR and glucose: what still works', {fs: 16, col: '#cfe3ee', a: G.on(4)});
+        G.bar(224, 330, 40, 150, .4, '#7fd6e8', 'albumin');
+        G.bar(284, 330, 40, 150, .75, '#c9a8e8', 'INR');
+        
       }
-      if (heal > .3) G.text(500, 120, 'Duct drained \u00b7 conjugated bilirubin and ALP falling over days', {fs: 16, col: '#7fe0a0', a: heal});
+      
     }
   });
 
@@ -1200,14 +1035,14 @@
     id: 'hit', title: 'Heparin-induced thrombocytopenia: a low count that clots', lv: 'Cell', group: 'Clotting',
     kw: /HIT|heparin|PF4|argatroban|fondaparinux|4T|thrombocytopenia on heparin/i,
     steps: [
-      {t: 'Heparin meets platelet factor 4', d: 'Activated platelets release PF4, a small positive protein. Heparin is strongly negative, so the two wrap around each other and form a complex that the immune system has never seen.'},
-      {t: 'An antibody is made', d: 'IgG against the heparin-PF4 complex appears after about 5 to 10 days, sooner if there has been heparin in the last three months. Most people who make the antibody never develop the disease: the test being positive is not the diagnosis.'},
-      {t: 'The antibody switches platelets on', d: 'The complex with its antibody binds the platelet FcγRIIa receptor and activates it directly. Platelets aggregate and are cleared, so the count falls, typically by half rather than to a dangerously low number.'},
-      {t: 'Thrombosis, not bleeding', d: 'Those activated platelets, plus tissue factor from monocytes and endothelium, drive clot. This is the paradox: a falling platelet count on heparin that presents with a DVT, a PE, a limb or a line thrombosis. Bleeding is unusual.'},
-      {t: 'Score before you test', d: 'The 4T score weighs how low the count went, when it fell, whether there is thrombosis, and whether anything else explains it. A low score makes HIT very unlikely and no test is needed; intermediate or high means stop all heparin now and send the immunoassay, with a functional assay to confirm.'},
-      {t: 'Stopping heparin is not enough', d: 'The clotting risk continues for days, so an alternative anticoagulant goes in straight away: argatroban, bivalirudin or fondaparinux. No platelet transfusion, and no warfarin until the platelets have recovered, because warfarin early can cause venous limb gangrene.'}
+      {t: 'Heparin meets a platelet protein', d: '<b>What you see:</b> a chain of heparin wraps around a yellow protein, <b>platelet factor 4</b> (PF4). On the right platelets are calm and the count is 240,000.<br><b>Why they join:</b> heparin has a strong negative charge and PF4 a positive one.<br><b>Good to know:</b> together they look foreign to the immune system. It happens more with ordinary heparin than with enoxaparin, and more after surgery.'},
+      {t: 'An antibody appears', d: '<b>What you see:</b> a purple antibody sits on the pair.<br><b>When:</b> 5 to 10 days after heparin was started. If the patient had heparin in the last 1 to 3 months, it can happen within a day.<br><b>Good to know:</b> many people make this antibody and never get ill. A positive antibody test alone does not prove the disease.'},
+      {t: 'The antibody wakes the platelets', d: '<b>What you see:</b> the platelets on the right turn into spiky stars and the count falls to 85,000.<br><b>Why:</b> the tail of the antibody fits a switch on the platelet and turns it on. Active platelets clump and are removed.<br><b>At the bedside:</b> the usual fall is <b>50% or more</b> from the highest value, often to 50,000 to 80,000. Compare with earlier counts. A fall from 400,000 to 180,000 counts too, although 180,000 is "normal".'},
+      {t: 'Clots, not bleeding', d: '<b>What you see:</b> a clot fills the vessel at the bottom, although there are fewer platelets.<br><b>Why:</b> the platelets that are left are switched on and drive thrombin.<br><b>At the bedside:</b> up to half of untreated patients get a clot: leg veins, lungs, an artery of the leg, or a line that keeps blocking. <b>Low platelets and a new clot during heparin</b> means HIT until proven otherwise.'},
+      {t: 'Score first, then test', d: '<b>What you see:</b> the note at the top: the <b>4T score</b> comes first.<br><b>The four Ts:</b> how far the count fell (<b>t</b>hrombocytopenia), <b>t</b>iming, <b>t</b>hrombosis, and o<b>t</b>her causes. Each gives 0 to 2 points.<br><b>How to use it:</b> 0 to 3 points: HIT is very unlikely, so no test is needed and heparin can stay. 4 or more: stop heparin, start another drug and send the PF4 antibody test. A second test (serotonin release) confirms it.'},
+      {t: 'Stopping heparin is not enough', d: '<b>What you see:</b> heparin is crossed out, but the clot is still there.<br><b>Why:</b> the antibody stays active for weeks. In the first month about half of the patients would still clot without another drug.<br><b>Two traps:</b> no <b>warfarin</b> until the count is above 150,000. Early on it can kill skin and limbs. And no platelet transfusion unless there is serious bleeding.<br><b>Do not forget:</b> flushes, coated catheters and dialysis circuits contain heparin too.'}
     ],
-    tx: {on: 'Stop heparin, start argatroban', at: 4, d: 'Every heparin source goes, including flushes and coated lines. A direct thrombin inhibitor covers the clotting risk while the antibody clears. The platelet count usually recovers within a week, and warfarin is only started once it is above 150 and with overlap.'},
+    tx: {on: 'Stop heparin, start argatroban', at: 4, d: '<b>What changes:</b> no heparin means no new pairs. <b>Argatroban</b> blocks thrombin directly, and the clot can dissolve.<br><b>Which drug:</b> argatroban when the kidneys are weak, because the liver clears it. Bivalirudin when the liver is weak. Fondaparinux or a tablet such as rivaroxaban when the patient is stable.<br><b>What to expect:</b> platelets rise within days. Write "heparin allergy (HIT)" in the chart and tell the patient.'},
     draw(G) {
       G.inblood({a: .26});
       const ctx = G.ctx, stop = G.tx;
@@ -1261,63 +1096,37 @@
     kw: /hemolyzed sample|hemolyzed|pseudohyperkalemia|artifact|artifact|clumping|drip arm|contaminat|EDTA|lipemic|repeat the sample/i,
     src: 'Pre-analytical error: the commonest cause of a result that does not fit the patient.',
     steps: [
-      {t: 'The result has to survive the journey', d: 'Needle, tube, transport, centrifuge, analyzer. Most results that do not fit the patient were damaged somewhere along that path, not produced by disease.'},
-      {t: 'A difficult draw bursts cells', d: 'A fine needle, a long tourniquet, fist clenching or shaking the tube breaks red cells open. Potassium, LDH and AST pour out of them into the plasma, and the plasma turns pink. The laboratory flags it as hemolyzed: that potassium belongs to the tube, not to the patient.'},
-      {t: 'Blood from above a drip', d: 'Sampling from an arm with fluid running gives the drip, diluted with a little blood. Sodium and glucose follow the bag, potassium and hemoglobin look oddly low, and nothing matches the patient. Take it from the other arm.'},
-      {t: 'Platelets that clump in the tube', d: 'EDTA makes some people\u2019s platelets clump together. The analyzer counts a clump as one platelet, so the count comes back frighteningly low in someone with no bruising at all. The film shows the clumps; a citrate tube gives the true count.'},
-      {t: 'A very high white count or lipemia', d: 'Leukemic cells keep consuming glucose and releasing potassium in the tube, which lowers the glucose and raises the potassium falsely. Lipemic plasma scatters light and upsets several assays. Both are solved by getting the sample to the analyzer quickly, and by telling the laboratory.'},
-      {t: 'When to believe a number', d: 'Ask whether it fits the patient and the trend. A critical result that does not fit, with no ECG change and no symptoms, is repeated properly before anyone is treated for it. Treating the tube has harmed more people than waiting twenty minutes ever has.'}
+      {t: 'What the lab measures', d: '<b>What you see:</b> a tube after spinning. The heavy red cells are at the bottom, a thin layer of white cells and platelets above them, and clear yellow <b>plasma</b> on top. The circle shows the same blood under the microscope.<br><b>Why it matters:</b> potassium, sodium and sugar are measured in the plasma. Everything that changes the blood between vein and machine changes the result.<br><b>Good to know:</b> most laboratory errors happen before the sample reaches the machine.'},
+      {t: 'Red cells burst in the tube', d: '<b>What you see:</b> the plasma is pink and the potassium reads 7.9. In the circle red cells have burst and release potassium (purple).<br><b>Why:</b> cells hold about 30 times more potassium than plasma. A thin needle, a hard pull on the syringe, shaking, or a clenched fist breaks them.<br><b>At the bedside:</b> the report says "<b>hemolyzed</b>". LDH and AST are falsely high too. If the ECG is normal, repeat it. If the ECG has changed or the kidneys have failed, treat first.'},
+      {t: 'Blood taken above a drip', d: '<b>What you see:</b> pale fluid from the IV bag has mixed in, and there are few red cells left.<br><b>How it looks in the results:</b> hemoglobin, potassium and calcium are all oddly low. Sodium, chloride or sugar match what is in the bag.<br><b>At the bedside:</b> a hemoglobin that fell by half in a patient who looks well should make you think of this. Use the other arm, or stop the drip for a few minutes and draw below it.'},
+      {t: 'Platelets clump in the tube', d: '<b>What you see:</b> yellow platelets stick together. The machine counts each clump as one.<br><b>Why:</b> in about 1 in 1,000 people a substance in the purple tube (EDTA) makes platelets stick. It happens only in the tube.<br><b>At the bedside:</b> a report of 18,000 in someone without a single bruise. Ask for the blood film and a new sample in a <b>blue (citrate) tube</b>. Do not transfuse.'},
+      {t: 'Too many white cells', d: '<b>What you see:</b> a thick pale layer of white cells in the tube, and purple leukemia cells in the circle.<br><b>What they do:</b> they keep using up sugar and oxygen in the tube, and fragile ones burst. So the sugar reads too low, the oxygen too low and the potassium too high.<br><b>At the bedside:</b> send the sample on ice, by hand and not through the tube system, and tell the lab. Compare with a finger-stick sugar and a pulse oximeter.'},
+      {t: 'Does it fit the patient?', d: '<b>What you see:</b> the first result and the repeated one side by side. The patient was the same all along.<br><b>What to ask:</b> Does it fit how the patient looks? Does it fit yesterday\'s result? Is the ECG changed? How was the sample taken?<br><b>At the bedside:</b> repeat a surprising result before you treat it, unless waiting is dangerous. Insulin for a false potassium can cause a real, dangerous drop in blood sugar.'}
     ],
-    tx: {on: 'Repeat the sample properly', at: 1, d: 'A clean draw from a free-flowing vein, no prolonged tourniquet, the right tube, straight to the laboratory. The potassium comes back normal, the ECG stays clean, and nobody receives insulin or calcium for an artifact.'},
+    tx: {on: 'Take it again, properly', at: 1, d: '<b>What changes:</b> clear plasma and a potassium of 4.2.<br><b>How to take a good sample:</b> find a vein that fills well, leave the tourniquet on for less than a minute, no pumping with the fist, and let the tube fill by itself. Turn it gently 8 to 10 times, do not shake.<br><b>Order of tubes:</b> blood culture, blue, gold or red, green, purple, gray. The purple tube contains potassium, so it must not come before the chemistry tubes.'},
     draw(G) {
-      G.bg('#0b1016', '#05090d');
-      const ctx = G.ctx, fixed = G.tx;
-      // tube
-      function tube(x, y, fill, plasmaCol, label, bad) {
-        ctx.save(); const glass = d => { ctx.beginPath(); ctx.moveTo(x - 42 + d, y - 150); ctx.lineTo(x - 42 + d, y + 96); ctx.arc(x, y + 96, 42 - d, Math.PI, 0, true); ctx.lineTo(x + 42 - d, y - 150); ctx.closePath(); }, lg = (c, y0, h) => { const g = ctx.createLinearGradient(x - 40, 0, x + 40, 0); g.addColorStop(0, G.mix(c, '#000000', .45)); g.addColorStop(.28, G.mix(c, '#ffffff', .28)); g.addColorStop(.6, c); g.addColorStop(1, G.mix(c, '#000000', .55)); ctx.fillStyle = g; ctx.fillRect(x - 42, y0, 84, h); };
-        glass(0); ctx.fillStyle = 'rgba(200,225,240,.16)'; ctx.fill(); ctx.save(); glass(3); ctx.clip(); lg(plasmaCol, y - 104, 122); lg('#e8e4d8', y + 10, 13); lg(fill, y + 22, 130); ctx.fillStyle = G.mix(plasmaCol, '#ffffff', .5); ctx.beginPath(); ctx.ellipse(x, y - 104, 38, 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); glass(0); ctx.strokeStyle = 'rgba(226,240,248,.85)'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(x - 31, y - 140, 6, 220); const cg = ctx.createLinearGradient(x - 50, 0, x + 50, 0); cg.addColorStop(0, '#6a2a80'); cg.addColorStop(.35, '#c07ae0'); cg.addColorStop(1, '#4a1a60'); ctx.fillStyle = cg; ctx.beginPath(); ctx.roundRect(x - 50, y - 186, 100, 46, 8); ctx.fill(); ctx.strokeStyle = 'rgba(40,10,60,.45)'; ctx.lineWidth = 2; for (let k = -4; k < 5; k++) { ctx.beginPath(); ctx.moveTo(x + k * 10, y - 182); ctx.lineTo(x + k * 10, y - 144); ctx.stroke(); } ctx.fillStyle = 'rgba(246,246,240,.9)'; ctx.fillRect(x - 41, y - 60, 56, 60); ctx.fillStyle = '#30404c'; for (let k = 0; k < 9; k++) ctx.fillRect(x - 36 + k * 5, y - 50, 1 + (k * 7) % 3, 24); ctx.restore();
-        G.text(x, y + 168, label, {fs: 14, col: bad ? '#ff8a8a' : '#7fe0a0'});
-      }
-      const st = G.step;
-      if (st <= 1) {
-        tube(250, 280, '#8a1018', st === 1 && fixed < .4 ? '#d87a8a' : '#e8d49a', st === 1 && fixed < .4 ? 'hemolyzed: pink plasma' : 'clean sample', st === 1 && fixed < .4);
-        if (st === 1 && fixed < .4) {
-          G.flow(12, 4, u => [430 + u * 180, 200 + G.hash(u * 40) * 160], .3, (x, y, i, u) => G.ion(x, y, i % 2 ? 'K' : 'LDH', i % 2 ? '#c9a8e8' : '#ff8a8a', i % 2 ? 10 : 12, .9));
-          G.text(700, 240, 'potassium, LDH and AST leak out of burst cells', {fs: 16, col: '#ffd166'});
-          G.text(700, 276, 'the number belongs to the tube', {fs: 16, col: '#ff8a8a'});
-        }
-        if (fixed > .3) G.text(700, 260, 'repeated cleanly: K\u207a 4.2, no ECG change', {fs: 17, col: '#7fe0a0'});
-      } else if (st === 2) {
-        tube(250, 280, '#c86a72', '#f0e8d8', 'from the drip arm', true);
-        ctx.save(); ctx.strokeStyle = '#8fd4e8'; ctx.lineWidth = 6;
-        ctx.restore(); { ctx.fillStyle = 'rgba(190,225,240,.35)'; ctx.strokeStyle = '#d8ecf6'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(400, 30, 74, 104, 14); ctx.fill(); ctx.stroke(); ctx.fillStyle = 'rgba(150,210,235,.6)'; ctx.fillRect(404, 62, 66, 68); ctx.beginPath(); ctx.moveTo(437, 134); ctx.bezierCurveTo(437, 220, 330, 60, 300, 120); ctx.stroke(); G.flow(5, 7, u => [437, 62 + u * 66], .5, (x, y) => G.dot(x, y, 4, '#8fd4e8', 4)); }
-        
-        G.text(680, 240, 'sodium and glucose follow the bag', {fs: 17, col: '#ffd166'});
-        G.text(680, 280, 'hemoglobin and potassium look oddly low', {fs: 17, col: '#ffd166'});
-        G.text(680, 330, 'take it from the other arm', {fs: 17, col: '#7fe0a0'});
-      } else if (st === 3) {
-        G.text(500, 70, 'EDTA tube: platelets clumping', {fs: 18, col: '#ffd166'});
-        for (let i = 0; i < 5; i++) {
-          const cx = 220 + i * 150, cy = 300;
-          for (let k = 0; k < 7; k++) {
-            const a = k / 7 * Math.PI * 2;
-            G.platelet(cx + Math.cos(a) * 16, cy + Math.sin(a) * 13, 11, .3, 1);
-          }
-          G.text(cx, cy + 56, 'counted as 1', {fs: 13, col: '#ff8a8a'});
-        }
-        G.text(500, 470, 'count comes back 18 \u00b7 patient has no bruising \u00b7 film shows the clumps', {fs: 17, col: '#cfe3ee'});
-        G.text(500, 510, 'citrate tube gives the true count', {fs: 16, col: '#7fe0a0'});
-      } else if (st === 4) {
-        tube(250, 280, '#9a2a2a', '#e8e0b0', 'white count 300', true);
-        G.swarm(26, 3, 400, 180, 520, 220, (x, y, i) => G.cell(x, y, 20, 19, {fill: '#5f5f8a', edge: '#b0b0e8', nr: .6, wob: .06, seed: i}));
-        G.text(660, 440, 'cells keep eating glucose and leaking potassium in the tube', {fs: 16, col: '#ffd166'});
-        G.text(660, 478, 'get it to the analyzer quickly and tell the laboratory', {fs: 16, col: '#7fe0a0'});
-      } else {
-        G.text(500, 200, 'Does this number fit this patient?', {fs: 26, col: '#e8f6fa'});
-        ['the trend', 'the symptoms', 'the ECG', 'how the sample was taken'].forEach((t, i) =>
-          chip(G, 220 + i * 190, 320, t, {a: 1, col: '#2f5f7a', edge: '#8fd4e8'}));
-        G.text(500, 440, 'A critical result that fits nothing is repeated before anyone is treated for it', {fs: 18, col: '#ffd166'});
-      }
+      const {ctx} = G, st = G.step, fix = G.tx > .4 && st === 1; G.bg('#16222c', '#070c11');
+      // the tube after the centrifuge: plasma on top, white cells and platelets in the middle, red cells below
+      const pl = fix ? '#ecd890' : ['#ecd890', '#e2808c', '#f4ecd8', '#ecd890', '#f0e8c8', '#ecd890'][st], low = [0, 0, 90, 0, 0, 0][st], thick = st === 4 ? 46 : 12, x = 190, top = 60, bot = 540, r = 74;
+      ctx.save(); const glass = d => { ctx.beginPath(); ctx.moveTo(x - r + d, top); ctx.lineTo(x - r + d, bot - r); ctx.arc(x, bot - r, r - d, Math.PI, 0, true); ctx.lineTo(x + r - d, top); ctx.closePath(); }, layer = (c, y, h) => { const g = ctx.createLinearGradient(x - r, 0, x + r, 0); g.addColorStop(0, G.mix(c, '#000000', .35)); g.addColorStop(.3, G.mix(c, '#ffffff', .22)); g.addColorStop(1, G.mix(c, '#000000', .4)); ctx.fillStyle = g; ctx.fillRect(x - r, y, 2 * r, h); };
+      const yb = 318 + low; glass(0); ctx.fillStyle = 'rgba(200,225,240,.2)'; ctx.fill(); ctx.save(); glass(6); ctx.clip(); layer(pl, 130, yb - 130); layer('#efe8da', yb - thick, thick); layer('#8a1018', yb, 260); ctx.fillStyle = G.mix(pl, '#ffffff', .5); ctx.beginPath(); ctx.ellipse(x, 130, r - 6, 9, 0, 0, TAU); ctx.fill(); ctx.restore(); glass(0); ctx.strokeStyle = '#d8ecf6'; ctx.lineWidth = 4; ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.fillRect(x - r + 14, 80, 9, 380);
+      const cap = ctx.createLinearGradient(x - r, 0, x + r, 0), cc = st === 3 || st === 4 ? '#7a4ab0' : '#3f9a58'; cap.addColorStop(0, G.mix(cc, '#000000', .3)); cap.addColorStop(.35, G.mix(cc, '#ffffff', .3)); cap.addColorStop(1, G.mix(cc, '#000000', .4)); ctx.fillStyle = cap; ctx.beginPath(); ctx.roundRect(x - r - 8, 10, 2 * r + 16, 62, 10); ctx.fill(); ctx.restore();
+      if (st === 5) { // two results side by side
+        for (const [X, t, rows, c] of [[330, 'First result', ['Potassium 7.9', 'Sample: hemolyzed', 'ECG: normal', 'No symptoms'], '#ff8a8a'], [665, 'Repeated sample', ['Potassium 4.2', 'Sample: clean', 'ECG: normal', 'No treatment needed'], '#7fe0a0']]) { ctx.fillStyle = 'rgba(8,16,22,.9)'; ctx.strokeStyle = c; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(X, 130, 310, 320, 18); ctx.fill(); ctx.stroke(); G.text(X + 155, 170, t, {fs: 20, col: c, w: 700}); rows.forEach((q, i) => G.text(X + 155, 230 + i * 56, q, {fs: 19})); } return; }
+      // what a microscope shows in that tube
+      const cx = 680, cy = 300, R = 252; ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fillStyle = G.mix(pl, '#f8f0dc', .55); ctx.fill(); ctx.clip();
+      const n = [34, 20, 9, 26, 12, 0][st] + (fix ? 14 : 0); for (let i = 0; i < n; i++) { const a = i * 2.4, q = Math.sqrt((i + .5) / n) * (R - 26); G.rbc(cx + Math.cos(a) * q + Math.sin(G.t * .5 + i) * 4, cy + Math.sin(a) * q + Math.cos(G.t * .4 + i * 2) * 4, 34, i, '#d03a40'); }
+      if (st === 1 && !fix) for (let i = 0; i < 8; i++) { const a = i * 2.4 + .8, q = 60 + G.hash(i) * 150, X = cx + Math.cos(a) * q, Y = cy + Math.sin(a) * q; ctx.strokeStyle = '#c05a62'; ctx.lineWidth = 4; ctx.setLineDash([22, 13]); ctx.beginPath(); ctx.ellipse(X, Y, 37, 30, i, 0, TAU); ctx.stroke(); ctx.setLineDash([]); G.flow(4, 50 + i, (u, k) => [X + Math.cos(k * 1.7 + i) * u * 84, Y + Math.sin(k * 1.7 + i) * u * 84], .16, (x2, y2, k, u) => G.ion(x2, y2, 'K', '#8a5ad0', 13, Math.min(1, (1 - u) * 3))); }
+      if (st === 2) G.flow(34, 9, (u, i) => [cx + (G.hash(i) - .5) * 480, cy - R + u * 2 * R], .05, (x2, y2, i) => G.dot(x2, y2, 8, i % 3 ? '#58b4e0' : '#e0a030', 3));
+      if (st === 3) for (const [X, Y, m] of [[600, 220, 11], [770, 390, 9], [720, 170, 7]]) for (let k = 0; k < m; k++) { const a = k * 2.4, q = Math.sqrt(k) * 17; G.platelet(X + Math.cos(a) * q, Y + Math.sin(a) * q, 17, .5, 1); }
+      if (st === 4) for (let i = 0; i < 22; i++) { const a = i * 2.4 + 1, q = Math.sqrt((i + .5) / 22) * (R - 30); G.cell(cx + Math.cos(a) * q, cy + Math.sin(a) * q, 42, 40, {fill: '#a08ad0', edge: '#4a2a78', nr: .72, seed: i, wob: .06}); }
+      if (!st || fix) for (let i = 0; i < 7; i++) G.platelet(cx - 170 + i * 56, cy - 60 + G.hash(i) * 150, 12, 0, 1);
+      ctx.restore(); ctx.strokeStyle = '#c8d4dc'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+      if (!st) { G.label(x, 220, 'Plasma: tested here', 370, 130, {}); G.label(x, yb - 6, 'White cells, platelets', 370, 300, {}); G.label(x, 450, 'Red cells', 370, 480, {}); }
+      if (st === 1) G.label(x, 220, fix ? 'Clear plasma, potassium 4.2' : 'Pink plasma, potassium 7.9', 360, 90, {col: fix ? '#9ae6b4' : '#ffb4b4'});
+      if (st === 2) { ctx.save(); ctx.strokeStyle = '#bfe4f4'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(390, 120); ctx.bezierCurveTo(390, 200, 300, 40, 268, 40); ctx.stroke(); ctx.fillStyle = 'rgba(170,220,240,.75)'; ctx.strokeStyle = '#eaf6fb'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(344, 8, 92, 116, 14); ctx.fill(); ctx.stroke(); ctx.restore(); G.label(390, 70, 'IV fluid mixed in', 370, 200, {}); G.label(x, 250, 'Too few red cells', 360, 540, {}); }
+      if (st === 3) { G.label(600, 220, 'Clump counted as 1', 400, 90, {}); G.label(x, 200, 'Purple tube (EDTA)', 370, 560, {}); }
+      if (st === 4) { G.label(x, yb - 22, 'Thick white cell layer', 370, 560, {}); G.label(680, 300, 'Leukemia cells use up sugar', 400, 60, {}); }
     }
   });
 
@@ -1325,51 +1134,27 @@
     id: 'dkacell', title: 'Diabetic ketoacidosis, from the inside of the cell', lv: 'Cell', group: 'Acid-base',
     kw: /DKA|ketoacidosis|ketone|insulin|beta-hydroxybutyrate|HHS|hyperglycaem|hyperglycem|osmotic diuresis/i,
     steps: [
-      {t: 'Glucose outside, starvation inside', d: 'Without insulin, glucose cannot get into muscle and fat. The cell behaves as though it is starving even while the blood sugar climbs, so the liver obligingly makes more glucose.'},
-      {t: 'Fat is broken down instead', d: 'Lipolysis releases free fatty acids. The liver turns them into ketone bodies: acetoacetate and beta-hydroxybutyrate, both acids. Beta-hydroxybutyrate dominates, which is why urine ketone sticks, which detect acetoacetate, understate how sick someone is.'},
-      {t: 'Water and salt pour out', d: 'Glucose above the renal threshold drags water, sodium and potassium into the urine. Liters are lost. The measured sodium looks low because of the glucose, so correct it: add about 1.6 to 2.4 mEq/L for every 100 mg/dL of glucose above normal.'},
-      {t: 'Potassium is the trap', d: 'Acidosis and insulin deficiency push potassium out of cells, so the measured level often looks normal or high while total body potassium is several hundred millimoles down. Start insulin and it moves back in fast.'},
-      {t: 'The order of treatment', d: 'Fluid first, because most of the harm is volume. Potassium before or with insulin unless it is above 5.3. Insulin by infusion, not a bolus. Dextrose is added once the glucose falls below about 14 so the insulin can keep running until the ketones clear.'},
-      {t: 'What tells you it is over', d: 'Not the glucose: the ketones and the bicarbonate. Beta-hydroxybutyrate under 0.6 and bicarbonate back above 18 with a closed gap. Stopping insulin when the sugar normalizes but the ketones are still high is how people relapse.'}
+      {t: 'Sugar outside, hunger inside', d: '<b>What you see:</b> the blood above the cell wall is full of sugar (yellow), 504 mg/dL. The blue-gray doors are shut and the muscle cell below gets almost none.<br><b>Why:</b> <b>insulin</b> is the key that opens these doors. Without it the cell starves in the middle of plenty, and the liver makes even more sugar because it believes that you are fasting.<br><b>At the bedside:</b> thirst, much urine and weight loss over days. In about a third of young people with type 1 diabetes this is the first sign of the disease.'},
+      {t: 'The liver turns fat into acid', d: '<b>What you see:</b> fat from the body reaches the liver, which turns yellow and sends out <b>ketones</b>. The pH falls to 7.08.<br><b>Why:</b> without insulin fat tissue breaks down without a brake. Ketones are an emergency fuel, but they are acids.<br><b>At the bedside:</b> the breath smells of fruit, breathing is deep and fast, the belly hurts. Measure <b>beta-hydroxybutyrate</b> in the blood. The urine test misses this main ketone. With SGLT2 drugs the sugar can be nearly normal.'},
+      {t: 'Water and salt are lost', d: '<b>What you see:</b> sugar runs over into the urine and pulls water, sodium and potassium with it.<br><b>How much:</b> an adult loses about 6 liters of water. This makes the blood thicker, the kidneys weaker and the sugar even higher.<br><b>At the bedside:</b> sodium looks too low because sugar pulls water into the blood. Correct it: add 1.6 for every 100 mg/dL of sugar above 100. Here 504 adds about <b>6</b>.'},
+      {t: 'Potassium is the trap', d: '<b>What you see:</b> potassium in the blood is 5.4, but the body has lost a great deal of it into the urine.<br><b>Why it looks fine:</b> without insulin potassium leaves the cells and fills up the blood. As soon as insulin arrives it rushes back in, and the level can fall within an hour to a point where the heart fails.<br><b>At the bedside:</b> check potassium <b>before</b> insulin. Below 3.5: give potassium first and wait with insulin.'},
+      {t: 'The order of treatment', d: '<b>What you see:</b> the doors open, sugar enters the cell, and the numbers improve.<br><b>Step by step:</b> 1. Fluid: about 1 liter in the first hour. 2. Potassium in the fluid once it is 5.0 or less and urine is flowing. 3. Insulin into a vein, 0.1 unit per kg an hour. 4. When sugar is below 250, add <b>dextrose</b> and keep the insulin running.<br><b>Why add sugar to someone with high sugar:</b> the insulin is needed to stop the ketones, not only to lower the sugar.'},
+      {t: 'When is it over?', d: '<b>What you see:</b> glucose 180, pH 7.35, bicarbonate 19, ketones 0.4. The liver has stopped making acid.<br><b>The rule:</b> ketones below 0.6 <b>and</b> a pH of 7.3 or more or a bicarbonate of 18 or more. A normal sugar alone is not enough.<br><b>Common mistake:</b> stopping the drip as soon as the sugar is fine. Give long-acting insulin under the skin <b>1 to 2 hours before</b> you stop it, or the ketones return.'}
     ],
-    tx: {on: 'Fluid, potassium, insulin infusion', at: 3, d: 'Volume restores perfusion and drops the glucose before any insulin acts. Potassium goes in early, because insulin will drive it into cells within the hour. The infusion switches off ketone production, the gap closes, and the bicarbonate climbs. Dextrose joins once glucose falls below 250 mg/dL so the insulin can continue.'},
+    tx: {on: 'Fluid, potassium, insulin', at: 3, d: '<b>What changes:</b> the doors open, sugar goes in and the liver stops making ketones.<br><b>How fast it should go:</b> sugar down by 50 to 75 mg/dL an hour, bicarbonate up by about 3 an hour. Check sugar every hour, potassium and the gas every 2 to 4 hours.<br><b>Watch out for:</b> headache, drowsiness or a slow pulse, above all in children. This can be brain swelling. Also look for the trigger: infection, missed insulin, a heart attack.'},
     draw(G) {
-      G.bg('#0c1016', '#05090d'); const ctx = G.ctx, tx = G.tx; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 660, 415); ctx.clip(); ctx.fillStyle = '#3a0e18'; ctx.fillRect(0, 0, 660, 230); G.flow(8, 172, (u, i) => [u * 740 - 40, 40 + G.hash(i) * 150], .03, (x, y, i) => G.rbc(x, y, 18, i, '#a82832', .5)); ctx.fillStyle = '#c88a84'; ctx.fillRect(0, 230, 660, 185); { const im = window.MyoSheet && window.MyoSheet({h: 62, seed: 4}); if (im) ctx.drawImage(im, 0, 296, 1000, 130); } ctx.restore();
-      // membrane with glucose outside
-      const my = 230;
-      G.membrane(-10, my, 660, my, {th: 30, core: 'rgba(230,200,120,.22)', head: '#e0b45a'});
-      G.text(560, 30, 'blood', {fs: 15, col: '#f0a0b0'});
-      G.text(340, my + 120, 'muscle and fat cell', {fs: 15, col: '#9ae6b4'});
-      const glu = G.lerp(28, 11, tx), glc = (x, y) => { ctx.save(); ctx.translate(x, y); ctx.rotate(x * .02); for (const [r, c] of [[12, '#7a5210'], [10, '#f0b83a']]) { ctx.fillStyle = c; ctx.beginPath(); for (let k = 0; k < 6; k++) ctx.lineTo(Math.cos(k * 1.047) * r, Math.sin(k * 1.047) * r); ctx.closePath(); ctx.fill(); } ctx.restore(); G.dot(x + 9, y - 6, 3.4, '#e8443c', 0); G.dot(x - 9, y + 6, 3.4, '#e8443c', 0); G.dot(x - 2, y - 3, 3, '#fff0b8', 0); };
-      G.swarm(Math.round(6 + glu), 2, 70, my - 100, 540, 80, (x, y) => glc(x, y));
-      G.swarm(tx > .3 ? 10 : 2, 7, 70, my + 40, 540, 80, (x, y) => glc(x, y));
-      G.channel(340, my, {col: '#4aa8d8', open: tx > .3 ? .9 : .05, h: 50, w: 40, x: tx < .3});
-      G.text(340, my - 54, tx > .3 ? 'insulin: GLUT4 open' : 'no insulin: the door is shut', {fs: 14, col: tx > .3 ? '#9ae6b4' : '#ff8a8a'});
-      G.text(170, 60, 'glucose ' + Math.round(glu * 18) + ' mg/dL', {fs: 20, col: '#ffd166'});
-      // liver making ketones
-      if (G.on(1) > .05) {
-        const k = G.on(1) * (1 - tx * .85);
-        G.art('liver', 815, 170, 270, {tint: ['#e8a040', .2 * k]});
-        G.text(800, 276, 'liver', {fs: 15, col: '#d8a070'});
-        G.flow(10, 5, u => [800 + Math.sin(u * 7) * 80, 280 + u * 160], .3, (x, y, i, u) => G.ion(x, y, 'K', '#c9a8e8', 10, k * (1 - u * .2)));
-        G.text(800, 470, 'beta-hydroxybutyrate ' + (3.8 * (1 - tx * .85)).toFixed(1) + ' mmol/L', {fs: 16, col: k > .3 ? '#ff8a8a' : '#7fe0a0'});
-        G.text(800, 500, 'urine sticks miss this one', {fs: 13.5, col: '#9fb3c2', a: k});
-      }
-      // osmotic diuresis
-      if (G.on(2) > .05) { G.kidcut(60, 500, .42, {pipes: false}); G.tubule([[100, 470], [300, 470], [480, 470], [660, 470]], 16, {wt: 13});
-        const d = G.on(2) * (1 - tx * .5);
-        G.flow(12, 11, u => [100 + u * 540, 470 + Math.sin(u * 5) * 6], .35, (x, y, i, u) => G.dot(x, y, 7, '#7fd6e8', 4, d * (1 - u * .3)));
-        G.text(390, 528, 'liters of water, sodium and potassium into the urine', {fs: 15, col: '#8fd4e8', a: d});
-      }
-      // potassium gauge
-      if (G.on(3) > .05) {
-        const kserum = G.lerp(5.4, 3.6, tx);
-        G.bar(930, 330, 50, 180, (kserum - 2.5) / 5, kserum < 3.5 ? '#ffd166' : '#7fe0a0', '');
-        G.text(955, 532, 'K\u207a ' + kserum.toFixed(1), {fs: 15, col: '#cfe3ee'});
-        G.text(760, 320, 'total body potassium is hundreds of mEq down', {fs: 14, col: '#ffd166', a: G.on(3)});
-      }
-      if (G.on(4) > .1) G.text(500, 570, 'fluid first \u00b7 potassium with or before insulin \u00b7 infusion, not a bolus \u00b7 dextrose once glucose is under 250', {fs: 15.5, col: '#9ae6b4', a: G.on(4)});
-      if (G.on(5) > .1) G.text(500, 100, 'It is over when the ketones and bicarbonate say so, not the glucose', {fs: 17, col: '#7fd6e8', a: G.on(5)});
+      const {ctx} = G, h = Math.max(G.tx, G.on(5), G.on(4) * .45), open = G.clamp(h * 2.5), my = 200, f = (a, b) => a + (b - a) * h; G.bg('#2a1418', '#0a0507');
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 640, 400); ctx.clip(); let g = ctx.createLinearGradient(0, 0, 0, my); g.addColorStop(0, '#4a0e18'); g.addColorStop(1, '#6a1a26'); ctx.fillStyle = g; ctx.fillRect(0, 0, 640, my); G.flow(6, 172, (u, i) => [u * 760 - 60, 30 + G.hash(i) * 100], .03, (x, y, i) => G.rbc(x, y, 30, i, '#a82832', .75)); g = ctx.createLinearGradient(0, my, 0, 400); g.addColorStop(0, '#d89a92'); g.addColorStop(1, '#a86460'); ctx.fillStyle = g; ctx.fillRect(0, my, 640, 200);
+      for (let i = 0; i < 9; i++) { ctx.fillStyle = '#a04a4c'; ctx.fillRect(i * 76 - 20, 352, 58, 14); ctx.fillRect(i * 76 + 6, 380, 58, 14); ctx.fillStyle = '#f0c8b8'; ctx.fillRect(i * 76 + 44, 348, 7, 22); }
+      G.membrane(-10, my, 650, my, {th: 32, core: 'rgba(230,200,120,.3)', head: '#e6ba62'});
+      const sug = (x, y, a = 1) => G.mol(x, y, 13, '#ffc93a', x * .02, a); G.swarm(Math.round(f(34, 13)), 2, 24, 60, 590, 104, (x, y) => sug(x, y)); G.swarm(Math.round(f(2, 13)), 7, 40, my + 44, 560, 90, (x, y) => sug(x, y));
+      for (const x of [130, 320, 510]) { G.channel(x, my, {col: G.mix('#8a94a0', '#3f9ad8', open), open: open, h: 64, w: 50, x: open < .3}); if (open > .3) G.flow(3, 60 + x, u => [x, my - 56 + u * 112], .4, (X, Y) => sug(X, Y, open)); } ctx.restore();
+      G.text(16, 24, 'Blood', {fs: 16, col: '#ffc4cc', al: 'left'}); G.text(16, 326, 'Muscle cell', {fs: 16, col: '#3a1414', al: 'left'}); G.label(320, my, open > .3 ? 'Insulin opens the doors' : 'No insulin: doors shut', 320, 290, {a: G.step === 0 || open > .3 ? 1 : 0, col: open > .3 ? '#9ae6b4' : '#ffb4b4'});
+      // liver: fat in, ketones out
+      const k = G.on(1); G.art('liver', 822, 112, 300, {tint: ['#e8a040', .28 * k * (1 - h)], a: .5 + .5 * k}); if (k > .03) { G.flow(9, 15, u => [990 - u * 110, 20 + u * 70], .2, (x, y, i, u) => G.dot(x, y, 9, '#f7d774', 5, k * (1 - h) * (1 - u * .5))); G.flow(13, 5, (u, i) => [760 - u * 160, 170 + u * 60 - (G.hash(i) - .5) * 60], .16, (x, y, i, u) => G.atoms(x, y, 13, 'CO2', k * (1 - h * .92) * Math.min(1, (1 - u) * 4), i)); G.label(700, 192, 'Ketones, which are acids', 806, 262, {a: G.only(1)}); G.label(930, 60, 'Fat from the body', 860, 20, {a: G.only(1)}); } else G.label(822, 112, 'Liver', 822, 220, {});
+      // kidney: sugar drags water out
+      const d = G.on(2); lay(G, .5 + .5 * d, () => { G.kidcut(84, 505, .72, {pipes: false}); G.tubule([[170, 510], [400, 510], [660, 510], [1020, 510]], 34, {wt: 24}); G.flow(16, 11, (u, i) => [180 + u * 860, 510 + (G.hash(i) - .5) * 40], .13 * (1 - h * .5), (x, y, i) => { if (d < .1 && i % 3) return; if (i % 4 === 0) sug(x, y, (1 - h) * d); else if (i % 4 === 1) G.ion(x, y, 'K', '#b48ae8', 13, d * (1 - h * .6)); else G.dot(x, y, 9, '#7fd6f8', 5, 1 - h * .4); }); }); G.label(560, 510, 'Sugar pulls water, sodium and potassium out', 560, 432, {a: G.only(2)});
+      if (G.step < 3 && !G.tx) G.readout(655, 292, 330, [['Glucose 504 mg/dL', '#ff8a8a'], ...(k > .4 ? [['Ketones (BHB) 6.2 mmol/L', '#ff8a8a'], ['pH 7.08, bicarbonate 8', '#ff8a8a']] : [])], 16); else { const K = G.tx > .5 || G.step > 4 ? 4.1 : G.step === 4 ? 4.6 : 5.4, ok = '#7fe0a0', am = '#ffd166', bad = '#ff8a8a', q = (v, a, b) => v ? a : b; G.readout(655, 236, 330, [['Glucose ' + Math.round(f(504, 180)) + ' mg/dL', q(h > .9, ok, am)], ['pH ' + f(7.08, 7.35).toFixed(2) + ', bicarbonate ' + Math.round(f(8, 19)), q(h > .9, ok, bad)], ['Ketones (BHB) ' + f(6.2, .4).toFixed(1) + ' mmol/L', q(h > .9, ok, bad)], ['Potassium in blood ' + K.toFixed(1), G.step === 3 && !G.tx ? am : ok], [G.step === 3 && !G.tx ? 'Potassium in body: very low' : h > .9 ? 'Gap closed: it is over' : 'Insulin keeps running', G.step === 3 && !G.tx ? bad : ok]], 16); }
     }
   });
 })();
