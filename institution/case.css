@@ -45,7 +45,7 @@ h1{font-size:25px;line-height:1.22;letter-spacing:-.02em;font-weight:650;text-wr
 .found{padding:10px 14px 8px;display:grid;gap:10px}.found img{display:block;width:100%;border-radius:8px;background:#000}figcaption{font-size:13px;margin-top:6px}figcaption a{color:#4d5861}
 .opts{display:grid;gap:8px}.opt{display:flex;gap:12px}.opt b{color:#0b6b80}.opt:disabled{cursor:default;color:#5a666e}
 .opt.right{border-color:#1b7a4b;background:#e9f6ee;color:#14181c}.opt.wrong{border-color:#b4541a;background:#fdf1e8;color:#14181c}.opt.right b,.ok h2,h2.ok{color:#1b7a4b}.opt.wrong b,h2.no{color:#a3470f}
-.said{display:grid;gap:10px;scroll-margin:16px}.said h2{font-size:19px}
+.said{display:grid;gap:10px;scroll-margin:16px}.said+.ends,.said+.ends+.ends{scroll-margin-bottom:22px}.said h2{font-size:19px}
 .done{height:auto;min-height:100dvh}.done main{display:block;background:#f7f8f8}
 .in{max-width:1120px;margin:0 auto;padding:44px 24px 72px;display:grid;gap:14px}.in h1{font-size:36px}.score{font-size:19px}.score b{font-size:26px}
 .two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px 48px;margin-top:20px;align-items:start}.two h2{font-size:20px;margin-bottom:12px}
