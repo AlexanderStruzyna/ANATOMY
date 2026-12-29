@@ -445,11 +445,11 @@
     var t = new C(a, n, n, n); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.minFilter = t.magFilter = T.LinearFilter;
     t.wrapS = t.wrapT = t.wrapR = T.RepeatWrapping; t.unpackAlignment = 1; t.needsUpdate = true; return t;
   }
-  function quick(sh, r) {
+  function quick(sh, r, on) {                            // on: the tissue surface comes with it, so a part of the shader under #ifndef R3D_TONE is out
     var fs = sh.fragmentShader, at, n = 0;
     if (/[?&]nz=0/.test(Q) || !T || !(T.Data3DTexture || T.DataTexture3D) || !(r && r.capabilities && r.capabilities.isWebGL2) || typeof fs !== 'string') return;
     at = fs.indexOf(A_COMMON); if (at < 0 || fs.indexOf('r3dNz;') >= 0) return;
-    fs = fs.replace(RE_NZ, function (x, name, p, pos) { if (pos < at || /dFdx\(\s*hgt/.test(fs)) return x; n++; return 'float ' + name + '( vec3 p ) { vec3 i = floor( p ), f = p - i; return texture( r3dNz, ( i + f * f * ( 3.0 - 2.0 * f ) + 0.5 ) * 0.03125 ).x; }'; });
+    fs = fs.replace(RE_NZ, function (x, name, p, pos) { if (pos < at || !(on ? /#ifndef R3D_TONE[^#]*dFdx\(\s*hgt/ : /$^/).test(fs) && /dFdx\(\s*hgt/.test(fs)) return x; n++; return 'float ' + name + '( vec3 p ) { vec3 i = floor( p ), f = p - i; return texture( r3dNz, ( i + f * f * ( 3.0 - 2.0 * f ) + 0.5 ) * 0.03125 ).x; }'; });
     if (!n && fs.indexOf('R3D_NZ') < 0) return;
     if (!NZ.value) NZ.value = noiseBox();
     sh.uniforms.r3dNz = NZ; sh.fragmentShader = fs.replace(A_COMMON, A_COMMON + '\n#define R3D_NZ 1\nuniform highp sampler3D r3dNz;\n');
@@ -505,7 +505,7 @@
     unbump(m);                                         // the older speckle from anat3d.js steps aside
     var s = {K: tissue(key), known: false, alpha: false, drawn: false}, busy = false;
     s.orig = m.onBeforeCompile; s.hadKey = own(m, 'customProgramCacheKey'); s.keyFn = s.hadKey ? m.customProgramCacheKey : null;
-    var w = function (sh, r) { s.orig.call(this, sh, r); if (ON) { try { quick(sh, r); inject(sh, s, this); } catch (e) { fail(e); } } };
+    var w = function (sh, r) { s.orig.call(this, sh, r); if (ON) { try { quick(sh, r, look() && !!s.K); inject(sh, s, this); } catch (e) { fail(e); } } };
     w.__r3d = s;
     // The shader's name. It never asks the material it sits on: a copy may carry this name together with another hook, and
     // the two would then ask each other forever ("Maximum call stack size exceeded" on every picture).

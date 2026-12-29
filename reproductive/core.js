@@ -9,8 +9,8 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=674';
-import {LINES, NODES} from './lines.js?v=674';
+import {OrbitControls} from './OrbitControls.js?v=740';
+import {LINES, NODES} from './lines.js?v=740';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
@@ -80,11 +80,13 @@ function mkMat(c) {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvZone = zone; vW = (modelMatrix*vec4(position,1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uCut;uniform vec4 uTint;uniform float uT;uniform float uPulse;uniform float uZones;uniform vec4 uTex;varying float vZone;varying vec3 vW;\n' + NOISE)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-        // tissue surface: fine bumps (cortex, rugae, lobules) from 3D noise in body space
+        // tissue surface: fine bumps (cortex, rugae, lobules) from 3D noise in body space. real3d.js brings a real surface instead
+        #ifndef R3D_TONE
         { vec3 q = vW * uTex.w; float hgt = tfbm(q) + 0.35 * tfbm(q * 3.1);
           vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition); float bx = dFdx(hgt), by = dFdy(hgt);
           vec3 r1 = cross(sy, normal), r2 = cross(normal, sx); float det = dot(sx, r1) * faceDirection;
-          normal = normalize(abs(det) * normal - sign(det) * (bx * r1 + by * r2) * uTex.y * 0.045); }`)
+          normal = normalize(abs(det) * normal - sign(det) * (bx * r1 + by * r2) * uTex.y * 0.045); }
+        #endif`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         { vec3 q = vW * uTex.w; float mot = tfbm(q * 0.7) - 0.5;
           diffuseColor.rgb *= 1.0 + mot * uTex.x * 2.0;
@@ -134,7 +136,7 @@ function ownMat(c) { const m = mkMat(c); return m; }   // per-mesh copy (for tin
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true, stencil:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=674').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=740').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -183,7 +185,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=674')).unpackMesh('repro.mpk?v=3', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=740')).unpackMesh('repro.mpk?v=3', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('repro.bin?v=4'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
