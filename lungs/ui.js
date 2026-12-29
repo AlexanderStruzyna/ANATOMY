@@ -108,7 +108,7 @@ const CUTS = [['off', 'Off'], ['cor', 'Coronal'], ['ax', 'Axial (CT)'], ['sagR',
 for (const [k, n] of CUTS) $('#cuts').append(h('button', {class:'btn', 'data-k':k, 'aria-pressed':k === 'off', onclick:() => setCut(k)}, n));
 const ctBtn = h('button', {class:'btn', 'aria-pressed':'false', onclick:() => { C.setCT(!S.ct); ctBtn.setAttribute('aria-pressed', S.ct); chip(S.ct ? 'CT picture: a flat slice like the scanner shows. Air black, fat dark gray, muscle, blood and fluid gray, bone white. Solid (consolidated) lung turns gray with black air-filled bronchi.' : ''); }}, 'CT colors');
 $('#cuts').append(ctBtn);
-function setCut(k, d) {
+function setCut(k, d, far) {   // far: how far away, for a narrow picture in a lesson. There the slice is there at once: on the way to it a flat slice would look squashed
   $$('#cuts [data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
   $('#cutrow').classList.toggle('on', k !== 'off');
   const cam = C.get().camera;
@@ -118,7 +118,8 @@ function setCut(k, d) {
   const dd = d ?? {cor:-0.5, ax:2, sagR:5.5, sagL:5.5}[k];
   C.setCut(true, new THREE.Vector3(...n), dd, k); $('#cutd').value = -dd * (k === 'ax' ? -1 : 1);
   $('#cutname').textContent = {cor:'Front ↔ back', ax:'Up ↔ down', sagR:'Middle ↔ side', sagL:'Middle ↔ side'}[k];
-  if (k === 'ax') { cam.up.set(0, 0, 1); C.flyTo(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, -1, 0.001), C.defaultDist() * 0.85); chip('Axial slice seen from the feet, like a CT: patient’s right on your left, front at the top.'); }
+  const face = VS.posture === 'prone' ? -1 : 1;   // face down: the slice is turned over with the patient, as on a scan
+  if (k === 'ax') { cam.up.set(0, 0, face); C.flyTo(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, -1, 0.001 * face), C.defaultDist() * (far || 0.85), !!far); chip(face > 0 ? 'Axial slice seen from the feet, like a CT: patient’s right on your left, front at the top.' : 'Axial slice seen from the feet. The patient lies face down: the front is at the bottom, the back at the top.'); }
   else if (k === 'cor') C.setView('front'); else C.flyTo(new THREE.Vector3(0, 0, 0), new THREE.Vector3(k === 'sagR' ? -1 : 1, 0.05, 0.02), C.defaultDist());
   if (!S.ct && k === 'ax') ctBtn.click();
 }
@@ -167,7 +168,7 @@ function applyFocus(c) {
   if (f.mus) setTool('mus', true);
   if (f.ribs) setTool('ribs', true);
   if (f.vq) setVQon(true);
-  if (f.airway) setView('airway'); else if (f.cut) setCut(f.cut, f.d); else setView(f.view || c.view || 'front');
+  if (f.airway) setView('airway'); else if (f.cut) setCut(f.cut, f.d, f.far); else setView(f.view || c.view || 'front');
   if (f.hi) for (const i of f.hi) flashLobe(i, 5);
   look(f.look);
 }

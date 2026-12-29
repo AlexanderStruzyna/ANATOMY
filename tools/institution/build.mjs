@@ -119,6 +119,9 @@ const shelf = {}, files = {}, cellOf = new Map(cells.map(c => [c.ref, c])); (0, 
 // the rhythm lessons of the EKG course are put together from the heart simulator's own rhythm library and ekg/*.txt (ekg.mjs)
 const { ekgWords, ekgLessons } = await import('./ekg.mjs'); fs.writeFileSync(path.join(tmp, 'rhythm.mjs'), read('heart/rhythm.js')); fs.writeFileSync(path.join(tmp, 'ekgrhythms.mjs'), read('heart/ekgrhythms.js').replace(/rhythm\.js\?v=\w+/, 'rhythm.mjs'));
 const RL = await import(pathToFileURL(path.join(tmp, 'ekgrhythms.mjs'))), rhythms = new Set(RL.EKG.map(x => x.id)), texts = [...lessonFiles]; texts.push(['ekg (made by ekg.mjs)', ekgLessons(RL, ekgWords(at('tools/institution/ekg')))]);
+// the boxes of a page stand where they were written; order: how case.js lines them up by itself, under the text
+const BOX = { table: 'table', sum: 'sums', num: 'nums', err: 'errs', why: 'why', watch: 'watch', tip: 'tip', warn: 'warn', how: 'steps' }, order = Object.values(BOX), mark = /<i data-at="\w+"><\/i>/g;
+function boxes(o) { if (!o.at) return; const at = o.at, seen = o.h.split(mark), tail = seen.slice(1).some(x => x.trim()); delete o.at; if (!['sums', 'nums', 'errs', 'table'].some(k => o[k]) || !tail && at.every((k, i) => !i || order.indexOf(at[i - 1]) < order.indexOf(k))) o.h = o.h.replace(mark, ''); else if (o.li) { o.h = `<ul>${o.li.map(x => `<li>${x}</li>`).join('')}</ul>${o.h}`; delete o.li; } if (!o.h) delete o.h; }
 const FIELD = { why: 'why', watch: 'watch', tip: 'tip', warn: 'warn', tag: 'tag' }, LISTS = { num: 'num', err: 'err', how: 'how' };
 const seat = (() => { let n = 0; const o = []; return () => { if (!o.length) { o.push(0, 1, 2, 3); for (let i = 3; i > 0; i--) { n = (n * 9301 + 49297) % 233280; const j = Math.floor(n / 233280 * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } } return o.pop(); }; })();
 for (const [f, text] of texts) {
@@ -157,7 +160,7 @@ for (const [f, text] of texts) {
     add1(s, t);
   }
   function add1(o, t) {
-    let m; if ((m = /^(\w+): (.+)$/.exec(t))) {
+    let m; if ((m = /^(\w+): (.+)$/.exec(t))) { if (BOX[m[1]] && !(o.at ||= []).includes(BOX[m[1]])) { o.at.push(BOX[m[1]]); o.h = `${o.h || ''}<i data-at="${BOX[m[1]]}"></i>`; }
       const p = m[2].split(' | ').map(x => x.trim());
       if (m[1] === 'num' && p.length > 1) { if (p.length !== 4) bad('num: value | what it is | why it matters | source codes'); (o.nums ||= []).push(p); return; }
       if (m[1] === 'err' && p.length > 1) { if (p.length !== 3) bad('err: mistake | why it matters | do this instead'); (o.errs ||= []).push(p); return; }
@@ -171,7 +174,7 @@ for (const [f, text] of texts) {
   }
 }
 for (const [id, D] of Object.entries(files)) { const S = shelf[id], where = `skill ${id}: `; if (!S.goal || !D.steps[0]?.stage) throw Error(where + 'needs a goal and a first stage'); let asks = 0;
-  for (const s of D.steps) { if (['ask', 'match', 'order', 'do'].includes(s.k)) asks++;
+  for (const s of D.steps) { boxes(s); for (const a of Object.values(s.add || {})) boxes(a); if (['ask', 'match', 'order', 'do'].includes(s.k)) asks++;
     if (s.k === 'ask') { if (s.o.length !== 4) throw Error(`${where}"${s.q}" needs four answers`); const i = seat(), [right, ...wrong] = s.o; s.o = wrong; s.o.splice(i, 0, right); s.a = i; const len = right[0].length; if (len > 1.8 * Math.max(...wrong.map(w => w[0].length))) console.log(`${where}the right answer of "${s.q}" is much the longest`); }
     if (s.k === 'match' && (s.pairs.length < 3 || new Set(s.pairs.map(p => p[1])).size !== s.pairs.length) || s.k === 'order' && s.items.length < 3) throw Error(`${where}"${s.q}" is too short or repeats itself`);
     if (s.k === 'match') s.pairs.forEach((p, i) => { if (!p[2] || s.pairs.some((_, j) => j !== i && !p[3]?.[j + 1] && !p[3]?.[0]) || Object.keys(p[3]).some(n => +n > s.pairs.length || +n === i + 1)) throw Error(`${where}"${p[1]}" in "${s.q}" needs a reason (+) and one for every wrong place (- or -3)`); });

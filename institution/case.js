@@ -226,7 +226,7 @@
   // the simulators' own words, with their bold and line breaks but none of their buttons or styles
   function rich(html, tag = 'div', props = {}) {
     const d = new DOMParser().parseFromString(String(html ?? ''), 'text/html'); d.querySelectorAll('script,style,button,select,input,iframe,svg,canvas,img').forEach(x => x.remove());
-    for (const x of d.body.querySelectorAll('*')) for (const a of [...x.attributes]) if (!(x.tagName === 'A' && a.name === 'href' && /^https:/.test(a.value))) x.removeAttribute(a.name);
+    for (const x of d.body.querySelectorAll('*')) for (const a of [...x.attributes]) if (!(x.tagName === 'A' && a.name === 'href' && /^https:/.test(a.value) || x.tagName === 'I' && a.name === 'data-at')) x.removeAttribute(a.name);
     for (const a of d.body.querySelectorAll('a')) { a.target = '_blank'; a.rel = 'noopener'; }   // a source opens beside the lesson, not in its place
     return el(tag, props, ...d.body.childNodes);
   }
@@ -240,17 +240,21 @@
     const lone = C.steps.filter(x => x.kind === 'step'), n = lone.indexOf(s), h = s.how, facts = s.facts || [];
     if (s.pt) return page(el('p', {class: 'count'}, `Step ${n + 1} of ${lone.length}`), rich(s.title, 'h1'), el('p', {class: 'who'}, s.pt.who), ...s.pt.parts.map(([name, t]) => el('section', {class: 'part'}, el('h2', {}, name), rich(t, 'p'))),
       s.vit?.length ? el('section', {class: 'part'}, el('h2', {}, 'First measurements'), vitals(s.vit)) : null, note('What these numbers tell you', s.pt.say), note('', s.tip, 'tip'), note('', s.warn, 'warn'), el('div', {class: 'ends'}, BACK(), NEXT('go', true)));
+    // the boxes of a page. A lesson says with <i data-at> where one was written; the others follow under the text
+    const box = {
+      table: s.table?.rows?.length ? el('table', {class: 'cmp'}, el('thead', {}, el('tr', {}, ...s.table.head.map(x => el('th', {scope: 'col'}, x)))), el('tbody', {}, ...s.table.rows.map(r => el('tr', {}, ...r.map((c, i) => rich(c, i ? 'td' : 'th', i ? {} : {scope: 'row'})))))) : null,
+      sums: s.sums?.length ? el('section', {class: 'part'}, el('h2', {}, 'Work it out for this patient'), el('ol', {class: 'sums'}, ...s.sums.map(([what, sum, so]) => el('li', {}, rich(what, 'p'), rich(sum, 'b'), so ? rich(so, 'p') : null)))) : null,
+      nums: s.nums?.length ? el('section', {class: 'part'}, el('h2', {}, 'Numbers to know'), el('div', {class: 'nums'}, ...s.nums.map(x => Array.isArray(x) ? el('div', {}, rich(x[0], 'b'), rich(x[1], 'p'), rich(`<b>Why it matters:</b> ${x[2]}`, 'p'), el('p', {class: 'small'}, ...cite(x[3]))) : rich(x, 'div')))) : null,
+      errs: s.errs?.length ? el('section', {class: 'part'}, el('h2', {}, 'Common mistakes'), el('div', {class: 'errs'}, ...s.errs.map(x => Array.isArray(x) ? el('div', {}, rich(x[0], 'b'), rich(`<b>Why it matters:</b> ${x[1]}`, 'p'), rich(`<b>Do this instead:</b> ${x[2]}`, 'p', {class: 'do'})) : rich(x, 'div')))) : null,
+      why: note(s.whyName || 'Why', s.why), watch: note('Watch for', s.watch), tip: note('', s.tip, 'tip'), warn: note('', s.warn, 'warn'),
+      steps: h?.steps?.length ? (l => C.skill ? el('section', {class: 'part'}, el('h2', {}, h.stepsName || 'Step by step'), l) : fold(h.stepsName || 'How it is done, step by step', l))(el('ol', {class: 'how'}, ...h.steps.map(x => el('li', {}, rich(x, 'span'))))) : null }, text = [];
+    if (s.html) { let words = null; for (const x of [...rich(s.html).childNodes]) { const k = x.dataset?.at; if (k) { if (box[k]) text.push(box[k]); box[k] = words = null; } else { if (!words) text.push(words = el('div', {class: 'words'})); words.append(x); } } }
     page(el('p', {class: 'count'}, `Step ${n + 1} of ${lone.length}`, s.tag ? ` · ${s.tag}` : ''), rich(s.title, 'h1'),
       facts.length ? el('dl', {class: 'facts'}, ...facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {class: String(v).length > 12 ? 'long' : ''}, String(v))))) : null,
-      s.vit?.length ? vitals(s.vit) : null, s.html ? rich(s.html, 'div', {class: 'words'}) : null, s.li?.length ? list(s.li) : null,
-      s.table?.rows?.length ? el('table', {class: 'cmp'}, el('thead', {}, el('tr', {}, ...s.table.head.map(x => el('th', {scope: 'col'}, x)))), el('tbody', {}, ...s.table.rows.map(r => el('tr', {}, ...r.map((c, i) => rich(c, i ? 'td' : 'th', i ? {} : {scope: 'row'})))))) : null,
+      s.vit?.length ? vitals(s.vit) : null, ...text, s.li?.length ? list(s.li) : null, box.table,
       s.finds?.length ? el('div', {class: 'finds'}, ...s.finds.map(([name, said, why]) => el('section', {}, rich(name, 'h2'), said ? el('p', {class: 'seen'}, el('b', {}, 'In this patient: '), /[.!?]$/.test(said) ? said : said + '.') : null, rich(why, 'p')))) : null,
       s.you?.length ? el('section', {class: 'note tip'}, el('h2', {}, 'For this patient'), ...s.you.map(x => rich(x, 'p'))) : null,
-      s.sums?.length ? el('section', {class: 'part'}, el('h2', {}, 'Work it out for this patient'), el('ol', {class: 'sums'}, ...s.sums.map(([what, sum, so]) => el('li', {}, rich(what, 'p'), rich(sum, 'b'), so ? rich(so, 'p') : null)))) : null,
-      s.nums?.length ? el('section', {class: 'part'}, el('h2', {}, 'Numbers to know'), el('div', {class: 'nums'}, ...s.nums.map(x => Array.isArray(x) ? el('div', {}, rich(x[0], 'b'), rich(x[1], 'p'), rich(`<b>Why it matters:</b> ${x[2]}`, 'p'), el('p', {class: 'small'}, ...cite(x[3]))) : rich(x, 'div')))) : null,
-      s.errs?.length ? el('section', {class: 'part'}, el('h2', {}, 'Common mistakes'), el('div', {class: 'errs'}, ...s.errs.map(x => Array.isArray(x) ? el('div', {}, rich(x[0], 'b'), rich(`<b>Why it matters:</b> ${x[1]}`, 'p'), rich(`<b>Do this instead:</b> ${x[2]}`, 'p', {class: 'do'})) : rich(x, 'div')))) : null,
-      note(s.whyName || 'Why', s.why), h ? note('Why it works', h.why) : null, note('Watch for', s.watch), note('', s.tip, 'tip'), note('', s.warn, 'warn'),
-      h?.steps?.length ? fold(h.stepsName || 'How it is done, step by step', el('ol', {class: 'how'}, ...h.steps.map(x => el('li', {}, rich(x, 'span'))))) : null,
+      box.sums, box.nums, box.errs, box.why, h ? note('Why it works', h.why) : null, box.watch, box.tip, box.warn, box.steps,
       h?.num?.length ? fold('Numbers to know', list(h.num)) : null, h?.err?.length ? fold('Easy mistakes', list(h.err)) : null,
       s.tools?.length ? el('p', {class: 'small'}, el('b', {}, 'In the surgeon\'s hands: '), s.tools.join(', ')) : null,
       s.detail ? fold(s.detail.name, s.detail.list ? list(s.detail.list) : rich(s.detail.html)) : null,
@@ -290,11 +294,11 @@
     reel.forEach(clearTimeout); reel = []; now = null; clearTimeout(fading); clearTimeout(capT); $('#cap').hidden = true; close?.f.classList.remove('on'); $('#views').replaceChildren(); $('#screen').classList.remove('fade');
     document.body.classList.toggle('dials', /g-dials/.test(X.cls || ''));
     const live = el('dl', {class: 'facts live'}), said = el('div', {class: 'said', role: 'status'}, el('p', {}, 'Getting the patient ready.')), hint = el('p', {class: 'hint', hidden: true}), list = el('ol', {class: 'tasks'}, ...X.tasks.map(t => el('li', {}, el('span', {}, t.t)))), phone = matchMedia('(max-width:860px)');
-    const own = X.acts ? el('div', {class: 'acts'}, ...X.acts.map(([t, f]) => el('button', {class: 'view', on: {click: () => { if (ready) f(w); }}}, t))) : null, picks = el('div', {class: 'opts', hidden: true});
+    const own = X.acts ? el('div', {class: 'acts'}, ...X.acts.map(([t, f]) => el('button', {class: 'view', on: {click: () => { if (ready) f(w, w.document); }}}, t))) : null, picks = el('div', {class: 'opts', hidden: true});
     // a task with answers (pick: [[answer, reason, right?], …]) waits for the right one; a button of acts with task numbers is there only for them
     const show1 = () => { [...list.children].forEach((li, i) => { li.className = i < k ? 'ok' : i === k ? 'now' : ''; if (i >= k) li.querySelector('.got')?.remove(); }); list.children[k]?.append(hint, ...(own ? [own] : []), picks); hint.hidden = true; G.light(null); own && [...own.children].forEach((b, i) => { const l = X.acts[i][2]; b.hidden = l !== undefined && ![].concat(l).includes(k); }); if (own) own.hidden = [...own.children].every(b => b.hidden);
       const P = X.tasks[k]?.pick, task = k; picks.hidden = !P; picks.replaceChildren(...(P || []).map(([t, why, right], i) => { const b = el('button', {class: 'opt', on: {click: () => { if (!ready || k !== task) return; if (right) { chose = task; return; } slips++; b.classList.add('wrong'); b.disabled = true; said.replaceChildren(el('h2', {class: 'no'}, 'Not the best answer'), rich(why, 'p')); see(said); }}}, el('b', {}, 'ABCD'[i]), rich(typeof t === 'function' ? t(w) : t, 'span')); return b; })); };
-    const ask1 = () => { if (!ready || k >= X.tasks.length || !X.tasks[k].hint) return; hints++; hint.textContent = X.tasks[k].hint; hint.hidden = false; G.light(X.tasks[k].at); };
+    const ask1 = () => { if (!ready || k >= X.tasks.length || !X.tasks[k].hint) return; hints++; const h = X.tasks[k].hint; hint.textContent = typeof h === 'function' ? h(w) : h; hint.hidden = false; G.light(X.tasks[k].at); };
     const reset = async () => { ready = false; k = 0; chose = -1; told = ''; show1(); said.replaceChildren(el('p', {}, 'Getting the patient ready.')); G.light(null); try { await G.hands(X); } catch (e) { console.error(e); if (at === here) said.replaceChildren(el('p', {}, 'The device did not open. You can go on to the next page.')); return; } if (at !== here) return; ready = true; said.replaceChildren(); };
     const done = last => { ready = false; if (!redo && !rec.picks.length) { rec.picks.push(hints + slips ? 1 : 0); rec.tries = 1 + hints + slips; rec.hints = hints; rec.slips = slips; } G.light(null); hint.hidden = true;
       said.replaceChildren(el('h2', {class: 'ok'}, 'Done'), last ? rich(last, 'p') : '', rich(typeof X.done === 'function' ? X.done(w) : X.done, 'p')); rec.solved = true; help.hidden = true; keep(); foot.ready(); };

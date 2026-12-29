@@ -93,7 +93,7 @@ body.list h1{font-size:30px;line-height:1.2;margin:14px 0 6px}.lead{color:#c6d0d
 .fold summary::after{content:'+';color:#0b6b80;font-size:20px;line-height:1.2}.fold[open] summary::after{content:'−'}.fold summary:hover{background:#eff7f9;border-radius:10px}.fold>:not(summary){margin:0 14px 14px}
 .how{counter-reset:how;display:grid;gap:10px}#card .how li,.in .how li{display:grid;grid-template-columns:28px 1fr;gap:0 10px;padding:0;border:0;counter-increment:how}.how li::before{content:counter(how);grid-row:1/span 9;display:grid;place-content:center;width:26px;height:26px;border-radius:50%;background:#0b6b80;color:#fff;font-size:13.5px;font-weight:650}
 .how li>*{grid-column:2}.how li>span{display:block}
-.guided .cmp{table-layout:fixed}.guided .cmp th,.guided .cmp td{vertical-align:top;overflow-wrap:anywhere}
+.guided .cmp th,.guided .cmp td{vertical-align:top;overflow-wrap:break-word}@media(max-width:640px){.guided .cmp{table-layout:fixed}.guided .cmp th,.guided .cmp td{overflow-wrap:anywhere}}
 .facts dd.long{font-size:16px;line-height:1.35;font-weight:550}.guided .facts{background:none;border:0;border-radius:0;gap:8px}.guided .facts div{border:1px solid #d3dadd;border-radius:10px}
 .now{font-size:17px}.said .no{color:#a3470f}.said .go{justify-self:start}
 .pairs{display:grid;gap:8px}.pairs div{display:grid;gap:2px}.pairs dt{font-weight:600;color:#14181c}.pairs dd{font-size:16px;font-weight:400}

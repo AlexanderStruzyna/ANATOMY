@@ -75,7 +75,7 @@ export const CASES = [
   pearls:['Pleural fluid pH < 7.2, glucose low, or frank pus = complicated effusion or empyema: drain it.', 'Loculated empyema: intrapleural tPA plus DNase (MIST-2) or surgery (VATS).']},
 // ------------------------------------------------------------------ ARDS and oedema
 {id:'ards', view:'back', grp:'ARDS and edema', t:'Severe ARDS from sepsis', sum:'52-year-old man (175 cm, PBW 70 kg), septic from pneumonia, intubated overnight. Oxygenation worsening.',
-  exam:['Sedated, on VC VT 600, RR 18, PEEP 5, FiO2 80%', 'SpO2 86%, HR 118, MAP 66 on low-dose norepinephrine', 'Diffuse crackles; no signs of heart failure (echo: good LV)'],
+  exam:['Sedated, on VC VT 600, RR 18, PEEP 5, FiO2 80%', 'SpO2 88%, HR 118, MAP 66 on low-dose norepinephrine', 'Diffuse crackles; no signs of heart failure (echo: good LV)'],
   cxr:'Bilateral diffuse opacities, worse in the dependent (posterior) lung, with air bronchograms; heart size normal.',
   labs:'P/F about 70 on PEEP 5 (severe). Lactate 2.8.',
   pat:{C:0.024, shunt:0.42, recruit:0.6, ards:true, sedation:0.85, drive:1.6, temp:38.5, HR0:110, MAP0:70, preload:0.5, VCO2:240, vq:0.1}, start:{intubated:true, vent:{VT:600, RR:18, PEEP:5, FiO2:80, Plim:50}},
