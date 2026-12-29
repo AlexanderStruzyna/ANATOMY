@@ -357,12 +357,12 @@ function stepPulses(dt) {
   for (const p of [...S.pulses]) {
     if (performance.now() - p.t0 < p.delay) { p.mesh.visible = false; continue; } p.mesh.visible = true;
     const s = p.segs[p.i]; const span = (s.upto - s.from) * s.ob.len; p.u += dt * p.speed / Math.max(span, 0.5);
-    if (p.block && p.block.k === s.ob.d.k) {
-      const at = s.rev ? 1 - p.block.u : p.block.u; const frac = (at - s.from) / (s.upto - s.from);
-      if (p.u >= frac) { p.u = frac; p.stuck = (p.stuck || 0) + dt; p.mesh.scale.setScalar(1 + Math.sin(p.stuck * 20) * 0.4); if (p.stuck > 0.9) { kill(p); continue; } }
+    if (p.block && p.block.k === s.ob.d.k) {   // the injured place, if the signal has it still ahead on this stretch
+      const frac = (s.rev ? s.upto - p.block.u : p.block.u - s.from) / Math.max(1e-6, s.upto - s.from);
+      if (frac >= 0 && frac <= 1 && p.u >= frac) { p.u = frac; p.stuck = (p.stuck || 0) + dt; p.mesh.scale.setScalar(1 + Math.sin(p.stuck * 20) * 0.4); if (p.stuck > 0.9) { kill(p); continue; } }
     }
     if (p.u >= 1) { p.i++; p.u = 0; if (p.i >= p.segs.length) { kill(p); p.onEnd && p.onEnd(); continue; } }
-    const ss = p.segs[p.i]; let u = ss.from + (ss.upto - ss.from) * p.u; if (ss.rev) u = 1 - u;
+    const ss = p.segs[p.i], u = ss.rev ? ss.upto - (ss.upto - ss.from) * p.u : ss.from + (ss.upto - ss.from) * p.u;
     p.mesh.position.copy(ss.ob.curve.getPointAt(Math.min(1, Math.max(0, u))));
   }
 }

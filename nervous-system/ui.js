@@ -448,6 +448,24 @@ function blockFor(route, side) {   // first lesion along a route
   for (const rv of APP.st.rootVis) if (rv.side === side) { const r = route.find(r => r.k.startsWith(`root_${rv.level}_`)); if (r) return {k:r.k, u:0.75}; }
   return null;
 }
+// the real way of a signal: from a branch back to the main nerve it comes from (written from the main nerve outward)
+function branchWay(ob, main, upto = 1) {
+  const way = [{k:ob.d.k, from:0, upto}]; let d = ob.d;
+  for (let n = 0; n < 7 && d.k !== main; n++) { const p = d.par && (S.nerves[d.par + '_' + d.side] || S.nerves[d.par]); if (!p) return null; way.unshift({k:p.d.k, from:0, upto:Math.max(0.03, branchU(p, new THREE.Vector3(...d.pts[0])))}); d = p.d; }
+  return d.k === main ? way : null;
+}
+// a touch on the skin starts in the skin branch nearest to it, a muscle gets its order through its own branch
+function skinWay(main, side, point) {
+  let best = null, bd = 1e9; const q = new THREE.Vector3();
+  for (const ob of S.nerveList) { if (ob.d.side !== side || /^(mb_|gn_|n_pin|n_ain|n_udb|n_rmb|n_lpld|n_obt_(hip|p)|n_fem_hip)/.test(ob.d.k) || !branchWay(ob, main)) continue; for (let j = 1; j <= 16; j++) { const d = ob.curve.getPointAt(j / 16, q).distanceToSquared(point); if (d < bd) { bd = d; best = [ob, j / 16]; } } }
+  return best && branchWay(best[0], main, best[1]);
+}
+function muscleWay(main, side, part) {
+  let best = null, bd = 6; const a = part.geo.attributes.position, box = part.geo.boundingBox || (part.geo.computeBoundingBox(), part.geo.boundingBox), v = new THREE.Vector3();
+  for (const ob of S.nerveList) { if (ob.d.side !== side || !/^(mb_|n_phr_|cn)/.test(ob.d.k)) continue; const e = ob.curve.getPointAt(1); if (box.distanceToPoint(e) > 2.4) continue; const w = branchWay(ob, main); if (!w) continue; let d = 1e9; for (let i = 0; i < a.count; i++) d = Math.min(d, v.fromBufferAttribute(a, i).distanceToSquared(e)); if (d < bd) { bd = d; best = w; } }
+  return best;
+}
+const back = way => way.map(w => ({...w, rev:true})).reverse();
 function pulseNerve(d) { C.impulse([{k:d.k}], 'm', 60); }
 function demoImpulse() {
   const roots = ['C5', 'C7', 'C8', 'L3', 'L5', 'S1']; let n = 0;
@@ -466,9 +484,9 @@ export function testMuscle(m, side, quiet) {
   const p = S.parts.find(p => p.c === 'muscle' && p.base === m && (p.side === side || p.side === 'M'));
   if (p) { S.showParts = new Set([...(S.showParts || []), p]); C.applyLayers(); flash(p, g); }
   const r0 = d.r[0]; let route = motorRoute(d.n, side);
-  const seg = ROOTS.includes(r0) ? r0 : null;
+  const seg = ROOTS.includes(r0) ? r0 : null, own = p && muscleWay(d.n + '_' + side, side, p); if (own && route) route = [...route.slice(0, -1), ...own];
   if (!route && seg) route = [{k:`root_${seg}_v_${side}`}, {k:`sn_${seg}_${side}`}];
-  if (!route && d.n.startsWith('cn')) route = [{k:d.n + '_' + side}];
+  if (!route && d.n.startsWith('cn')) route = own || [{k:d.n + '_' + side}];
   if (route) { if (seg) route = [{k:'cordline', from:0, upto:cordFrac(seg)}, ...route]; C.impulse(route, 'm', 80, {block:blockFor(route, side) || (seg ? cordBlock(seg, side) : null)}); }
   return g;
 }
@@ -480,12 +498,14 @@ function flash(p, g) {
 export function runReflex(rk, side) {
   const R = REFLEX[rk], g = rk === 'plantar' ? null : (APP.st.reflex[rk]?.[side] ?? 2); const nerve = R.nerve, root = R.roots[0];
   const sroute = (nerve.startsWith('n_') ? sensRoute(nerve, side, ROOTS.includes(root) ? root : null) : null) || (ROOTS.includes(root) ? [{k:`ic_${root}_${side}`, rev:true}, {k:`root_${root}_d_${side}`, rev:true}] : [{k:nerve + '_' + side, rev:true}]);
+  const p = R.part && S.parts.find(p => p.c === 'muscle' && p.base === R.part && (p.side === side || p.side === 'M')), own = p && muscleWay(nerve + '_' + side, side, p); if (own && sroute[0]?.k === own[0].k) sroute.splice(0, 1, ...back(own));
   const b = blockFor(sroute.map(x => ({k:x.k})), side);
-  C.impulse(sroute, 's', 90, {block:b ? {k:b.k, u:1 - b.u} : null, onEnd:() => {
+  C.impulse(sroute, 's', 90, {block:b, onEnd:() => {
     let mroute = motorRoute(nerve, side) || [{k:`root_${root}_v_${side}`}];
     if (ROOTS.includes(root) && !mroute[0].k.startsWith('root_')) mroute = [{k:`root_${root}_v_${side}`}, ...mroute];
+    if (own && mroute.at(-1).k === own[0].k) mroute.splice(-1, 1, ...own);
     C.impulse(mroute, 'm', 90, {block:blockFor(mroute, side)});
-    const p = R.part && S.parts.find(p => p.c === 'muscle' && p.base === R.part && (p.side === side || p.side === 'M')); if (p) setTimeout(() => { S.showParts = new Set([...(S.showParts || []), p]); C.applyLayers(); flash(p, g === 0 ? 0 : 5); }, 900);
+    if (p) setTimeout(() => { S.showParts = new Set([...(S.showParts || []), p]); C.applyLayers(); flash(p, g === 0 ? 0 : 5); }, 900);
   }});
   return g;
 }
@@ -589,6 +609,7 @@ function sensRun(dn, cn, side, dist, point) {
   let route = nk && sensRoute(nk, side, ROOTS.includes(root) ? root : null);
   if (!route && ROOTS.includes(root)) route = [{k:`ic_${root}_${side}`, rev:true}, {k:`root_${root}_d_${side}`, rev:true}].filter(r => S.nerves[r.k]);
   if (!route && nk) route = [{k:nk + '_' + side, rev:true}];
+  const way = route?.[0]?.k === nk + '_' + side && skinWay(nk + '_' + side, side, point); if (way) route = [...back(way), ...route.slice(1)];
   if (route?.length) { if (ROOTS.includes(root)) route.push({k:'cordline', from:0, upto:cordFrac(root), rev:true}); C.impulse(route, 's', 110, {size:0.22, block:s === 0 ? sensBlock(route, side) : null}); }
   return s;
 }
@@ -651,7 +672,7 @@ function xpTest(k, side) {
   showDots();
   if (innerWidth < 760) $('#stage').scrollIntoView({block:'start', behavior:'smooth'});   // phone: show the body; the result is in the box below it
 }
-function sensBlock(route, side) { const b = blockFor(route.map(r => ({k:r.k})), side); if (b) return {k:b.k, u:1 - b.u}; const cv = APP.st.cordVis; if (cv) return {k:'cordline', u:1 - cordFrac(cv.level)}; return null; }
+function sensBlock(route, side) { const b = blockFor(route.map(r => ({k:r.k})), side); if (b) return b; const cv = APP.st.cordVis; if (cv) return {k:'cordline', u:cordFrac(cv.level)}; return null; }
 function sweepLevel() {
   // run a pin from the feet up the front of the body until sensation becomes normal
   setMap('def'); APP.mod = 'pt'; paintAll(); legend(); view('body');

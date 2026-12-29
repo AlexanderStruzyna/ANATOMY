@@ -11,10 +11,12 @@ const other = s => s === 'R' ? 'L' : 'R';
 export const KIDS = {n_med:['n_ain', 'n_med1'], n_rad:['n_pin'], n_sci:['n_tib', 'n_cfn', 'n_dfn', 'n_sfn', 'n_sur', 'n_mpl', 'n_lpl', 'n_pfc'], n_tib:['n_mpl', 'n_lpl', 'n_sur'], n_cfn:['n_dfn', 'n_sfn'], n_fem:['n_saph'],
   bp_ut:['n_musc', 'n_ax', 'n_ss', 'n_lp'], n_gf:['n_gf_g', 'n_gf_f']};
 export function family(k) { const out = new Set([k]); const go = x => (KIDS[x] || []).forEach(c => { out.add(c); go(c); }); go(k); return out; }
-// where along each nerve tube a named site sits (fraction 0 = start, 1 = end); used to draw the lesion
-export const SITE_U = {n_rad:{ax:0.1, spiral:0.36, elbow:0.6}, n_pin:{pin:0.2, elbow:0.05}, n_med:{elbow:0.5, ain:0.58, wrist:0.86}, n_ain:{ain:0.1}, n_med1:{wrist:0.05}, n_uln:{elbow:0.5, wrist:0.86},
-  n_ax:{ax:0.55}, n_musc:{musc:0.3}, n_ss:{ss:0.45}, n_lt:{lt:0.6}, n_ds:{ds:0.4}, n_td:{td:0.4}, n_ssc:{ssc:0.4}, n_phr:{phr:0.55}, n_acc_c:{xi:0.66}, n_fem:{fem:0.6}, n_obt:{obt:0.55}, n_lfcn:{lfcn:0.72},
-  n_sci:{thigh:0.12}, n_tib:{knee:0.15, ankle:0.84}, n_cfn:{dfn:0.82}, n_dfn:{dfn:0.4}, n_sfn:{sfn:0.4}, n_sur:{sur:0.5}, n_saph:{saph:0.5}, n_sgl:{sgl:0.4}, n_igl:{igl:0.4}, n_pud:{pud:0.35}, n_srad:{srad:0.5}, n_iin:{iin:0.7}, n_ihy:{ihy:0.6}, n_gf:{gf:0.5}};
+// where along each nerve a named site sits (fraction 0 = start, 1 = end); used to draw the lesion. Measured on the paths against the bones:
+// spiral groove, carpal tunnel, Guyon canal, inguinal ligament, neck of the fibula, tarsal tunnel. What leaves the nerve above the site stays healthy,
+// so a site must lie above the branches that the case loses and below those it spares (see distalOf in ui.js)
+export const SITE_U = {n_rad:{ax:0.17, spiral:0.64, elbow:0.985}, n_pin:{pin:0.18, elbow:0.05}, n_med:{elbow:0.48, ain:0.63, wrist:0.965}, n_ain:{ain:0.12}, n_med1:{wrist:0.05}, n_uln:{elbow:0.5, wrist:0.98},
+  n_ax:{ax:0.55}, n_musc:{musc:0.4}, n_ss:{ss:0.45}, n_lt:{lt:0.6}, n_ds:{ds:0.4}, n_td:{td:0.4}, n_ssc:{ssc:0.4}, n_phr:{phr:0.55}, n_acc_c:{xi:0.66}, n_fem:{fem:0.62}, n_obt:{obt:0.38}, n_lfcn:{lfcn:0.345},
+  n_sci:{thigh:0.12}, n_tib:{knee:0.1, ankle:0.935}, n_cfn:{dfn:0.93}, n_dfn:{dfn:0.2}, n_sfn:{sfn:0.2}, n_sur:{sur:0.5}, n_saph:{saph:0.5}, n_sgl:{sgl:0.4}, n_igl:{igl:0.4}, n_pud:{pud:0.35}, n_srad:{srad:0.57}, n_iin:{iin:0.8}, n_ihy:{ihy:0.7}, n_gf:{gf:0.5}};
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 // ----------------------------------------------------------------------------------------------------------------
