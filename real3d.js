@@ -472,6 +472,9 @@
       fs = fs.replace(/vec4 diffuseColor = vec4\(\s*diffuse,\s*opacity\s*\);/, 'vec4 diffuseColor = vec4( vR3dK.x < -0.5 ? diffuse : vR3dK * vR3dK, opacity );');
       var hk = lightHook(); if (hk && fs.indexOf(A_LIGHT) >= 0) fs = fs.replace(A_LIGHT, A_LIGHT + hk);
       sh.vertexShader = vs; s.drawn = true;
+    } else if (!look() && !BU.off && RE_MAIN.test(vs) && vs.indexOf(A_COMMON) >= 0) {      // light mode: only the color that a bundle (section 9) carries on its points
+      sh.vertexShader = vs.replace(A_COMMON, A_COMMON + '\nattribute vec4 r3dK;\nvarying vec3 vR3dK;\n').replace(RE_MAIN, function (x) { return x + '\nvR3dK = r3dK.a < 0.5 ? r3dK.rgb : vec3( -1.0 );\n'; });
+      fs = fs.replace(A_COMMON, A_COMMON + '\nvarying vec3 vR3dK;\n').replace(/vec4 diffuseColor = vec4\(\s*diffuse,\s*opacity\s*\);/, 'vec4 diffuseColor = vec4( vR3dK.x < -0.5 ? diffuse : vR3dK * vR3dK, opacity );');
     }
     if (s.drawn && WIN && WIN[s.K.key] !== undefined && fs.indexOf(A_OUT) >= 0) {
       sh.uniforms.r3dW = winU.d; sh.uniforms.r3dWp = winU.p;
@@ -781,7 +784,7 @@
       var mm = o.material; if (!mm) return; if (FI && lk) FI.see(o); if (FA) FA.see(o);
       if (Array.isArray(mm)) for (var i = 0; i < mm.length; i++) one(o, mm[i], flip); else one(o, mm, flip);
     });
-    if (lk && !BU.off) try { bunchSort(r); } catch (e) { bunchDrop(e); }
+    if (T && !BU.off) try { bunchSort(r); } catch (e) { bunchDrop(e); }
   }
   function one(o, m, flip) {
     if (!m) return; seen++;
@@ -1087,9 +1090,7 @@
       if (!(m && m.transparent === true && m.opacity >= 0.5 && m.depthTest !== false && m.colorWrite !== false && !m.wireframe && o.layers.test(cam.layers) && shown(o))) continue;
       if (!solidNow(m)) { WP.push(o); continue; }
       // a see-through vessel full of blood: its far wall is drawn solid and dark, so that the bones behind it do not shine through
-      if (!winWall) { winWall = new T.MeshBasicMaterial({vertexColors: true, side: T.BackSide, color: 0x8a6a6a}); winWall.name = 'r3dWall'; winWall.onBeforeCompile = tube; }
-      if (!own(o, '__r3dW')) { o.__r3dW = Object.create(o); o.__r3dW.children = []; o.__r3dW.material = winWall; }
-      L.push(o.__r3dW);
+      L.push(wall(o));
     }
     if (!winM1) {
       winM1 = marker(1e7 - 1, function (rr) { if (snap(rr, rr.getContext().DEPTH_BUFFER_BIT) && winGo) winGo(rr); });
@@ -1121,6 +1122,11 @@
     };
     winU.d.value = AO.snap.depthTexture; var rw = Math.max(4, h * 0.009); winU.p.value = [1 / w, 1 / h, rw, Math.min(WTAPS, Math.max(8, Math.round(rw)))];       // how wide the soft rim of a window is, and with how many looks around it is found
     winTw.children = L; sc.children.push(winM1, winM2, winTw); winM1.parent = winM2.parent = winTw.parent = sc; return true;
+  }
+  function wall(o) {
+    if (!winWall) { winWall = new T.MeshBasicMaterial({vertexColors: true, side: T.BackSide, color: 0x8a6a6a}); winWall.name = 'r3dWall'; winWall.onBeforeCompile = tube; }
+    if (!own(o, '__r3dW')) { o.__r3dW = Object.create(o); o.__r3dW.children = []; o.__r3dW.material = winWall; }
+    return o.__r3dW;
   }
   function tube(sh) { sh.vertexShader = sh.vertexShader.replace(A_COMMON, A_COMMON + '\nattribute vec3 aC; attribute float aG;\n').replace('#include <begin_vertex>', '#include <begin_vertex>\nif ( aG > 0.0 ) transformed = aC + ( transformed - aC ) * aG;\n'); }
   function marker(order, f) {                            // draws nothing; it is there to do something at its place in the drawing order
@@ -1185,11 +1191,13 @@
     var M = new Map(), out = [], i, o, t, k, q, old = {}, fresh = false;
     for (i = 0; i < BU.all.length; i++) {
       o = BU.all[i]; if (o.isInstancedMesh || o.isSkinnedMesh || o.isBatchedMesh || own(o, 'onBeforeRender') || own(o, 'onAfterRender') || !(t = kindOfGeo(o.geometry))) continue;
-      k = kindOfMat(o.material, r.properties) + '/' + t + '/' + o.renderOrder + (o.castShadow ? 'c' : '') + (o.receiveShadow ? 'r' : ''); if (!(q = M.get(k))) M.set(k, q = {L: [], h: 0}); q.L.push(o); q.h = (q.h * 31 + o.id * 7 + o.geometry.id) | 0;
+      k = kindOfMat(o.material, r.properties) + '/' + t + '/' + o.renderOrder + (o.castShadow ? 'c' : '') + (o.receiveShadow ? 'r' : '');
+      if (!look() && o.material.transparent === true && !walled(o.material)) { t = o.geometry; if (!t.boundingSphere) t.computeBoundingSphere(); t = t.boundingSphere.center; k += '/' + Math.round(t.x / 22) + ',' + Math.round(t.y / 22) + ',' + Math.round(t.z / 11); }      // light mode, glass: only neighbors, so that front and back ribs keep their places among the organs
+      if (!(q = M.get(k))) M.set(k, q = {L: [], h: 0}); q.L.push(o); q.h = (q.h * 31 + o.id * 7 + o.geometry.id) | 0;
     }
     BU.list.forEach(function (c) { old[c.key] = (old[c.key] || []).concat(c); });
     M.forEach(function (q, k) {
-      var L = q.L, key = k + '/' + L.length + '/' + q.h, c = null, i, n = 0; if (L.length < 8) return;
+      var L = q.L, key = k + '/' + L.length + '/' + q.h, c = null, i, n = 0; if (L.length < (look() ? 8 : 4)) return;
       if (old[key]) { out = out.concat(old[key]); delete old[key]; return; }
       L = L.map(function (o) { var g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); return {o: o, y: (g.boundingBox.min.y + g.boundingBox.max.y) / 2}; }).sort(function (a, b) { return a.y - b.y; });
       for (i = 0; i < L.length; i++) {
@@ -1291,11 +1299,19 @@
       if (!c.used) { c.used = true; first++; } c.mesh.matrixWorld = c.at; c.mesh.material = c.R; BU.on.push(c.mesh);
     }
     if (!BU.on.length) return;
+    if (WIN && !look()) {                                // light mode: the far walls of the vessels, one drawing step for a bundle
+      for (i = 0, j = BU.on.length; i < j; i++) if (walled(BU.on[i].material)) BU.on.push(wall(BU.on[i]));
+      if (BU.on.length > j) for (i = 0; i < SUB.length; i++) if ((c = SUB[i]).__r3dH !== BU.n && c.material && c.geometry.attributes.aC && walled(c.material) && shown(c)) BU.on.push(wall(c));
+    }
     if (!BU.box) { BU.box = new T.Object3D(); BU.box.name = 'r3d bundles'; BU.box.updateMatrixWorld = function () {}; }
     BU.box.children = BU.on; sc.children.push(BU.box); BU.box.parent = sc;
   }
-  function fit(m, ok) {                                  // solid right now, or drawn as a window or with a far wall by section 8
-    var s = m && m.__r3d; return !!s && m.visible && (m.transparent === false || !!(ok && AO.snapFb && !AO.noSnap && WIN && s.K && (WIN[s.K.key] ? m.opacity >= WIN[s.K.key][0] : solidNow(m))));
+  // Light mode has no windows. Glass bones are all of one color, so their order among each other does not show; vessels get their
+  // far wall, as in section 8, which hides whatever lies behind them. Other see-through parts are drawn one by one there.
+  var GLASS = {bone: 1, cartilage: 1};
+  function walled(m) { return !!WIN && m.transparent === true && m.opacity >= 0.5 && solidNow(m); }
+  function fit(m, ok) {                                  // solid right now, or drawn as a window or with a far wall by section 8.
+    var s = m && m.__r3d; return !!s && m.visible && (m.transparent === false || !look() && !!s.K && (GLASS[s.K.key] === 1 || walled(m)) || !!(ok && AO.snapFb && !AO.noSnap && WIN && s.K && (WIN[s.K.key] ? m.opacity >= WIN[s.K.key][0] : solidNow(m))));
   }
   function fresh(c, e, k, a) {                           // a part has a new color, width ...: the same in the bundle
     var g = c.mesh.geometry, b = g.attributes[c.K[k]], o = e.v * a.itemSize, n = Math.min(a.count, e.n) * a.itemSize; b.array.set(a.array.length === n ? a.array : a.array.subarray(0, n), o);
