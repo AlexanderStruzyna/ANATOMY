@@ -19,7 +19,17 @@ how: Stuck for more than a month: it often comes back, and may need a halo or an
 err: Twisting the head straight with force.
 src: Halter traction in children | https://pubmed.ncbi.nlm.nih.gov/34932516/
 
-=== /brace/i | on: /scoliosis/i
+=== /night (wrist )?splint/i | on: /tunnel/i
+why: During sleep the wrist or the elbow stays bent for hours. That narrows the tunnel, stretches the nerve and squeezes its small vessels. Held almost straight, the tunnel is at its widest and the nerve gets blood all night.
+how: Straight, not bent back. A splint for a broken wrist holds the hand the wrong way for this nerve.
+how: Every night for at least 6 weeks before you judge it.
+how: By day only for work that bends the joint again and again.
+how: Look at feeling in the fingers and at the muscle of the thumb or the hand at each visit.
+num: In a study of the pressure inside the carpal tunnel it was about 2.5 mm Hg in healthy wrists held straight and about 32 in patients. Fully bent, it rose to about 94 in the patients.
+err: Going on with splints for months while the thumb muscle gets thinner. Weakness means the nerve is losing fibers.
+src: Pressure in the carpal tunnel (Gelberman 1981) | https://pubmed.ncbi.nlm.nih.gov/7204435/
+
+=== /brace/i | on: /scoliosis|marfan/i
 why: Growth drives the curve. The brace presses at three points and holds the spine while the child grows. It does not make it straight. It keeps the curve from reaching the size that needs an operation.
 how: For a child who is still growing, with a curve of about 25 to 40 degrees.
 how: Made to measure, checked with an X-ray in the brace, and again after growth.

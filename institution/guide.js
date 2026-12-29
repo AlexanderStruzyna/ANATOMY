@@ -29,7 +29,7 @@ window.GuideCase = (() => {
     [/balloon pump|\bIABP\b/i, 'c:iabp'], [/impella/i, 'c:impella'], [/\bECMO\b/i, 'c:ecmo'], [/pulmonary artery catheter|swan/i, 'c:ijswan'], [/arterial line/i, 'c:art'], [/\bPICC\b/i, 'c:picc'], [/intraosseous|\bIO access/i, 'c:io'], [/central (venous )?(line|catheter|access)/i, 'c:ij'],
     [/external ventricular drain|\bEVD\b|ventriculostomy/i, 'c:evd'], [/ICP (monitor|bolt)|intracranial pressure monitor/i, 'c:bolt'], [/lumbar drain/i, 'c:lumbardrain'], [/lumbar puncture|spinal tap/i, 'c:lp'], [/blood patch/i, 'c:bloodpatch'], [/labor epidural|epidural.{0,20}labor/i, 'c:labourepi'], [/epidural (analges|catheter|anesth)/i, 'c:epidural'], [/spinal anesth/i, 'c:spinal'],
     [/interscalene/i, 'c:isb'], [/femoral nerve block|fascia iliaca/i, 'c:femblock'], [/paracentesis/i, 'c:para'], [/balloon tamponade.{0,30}(varic|esoph)|minnesota|blakemore/i, 'c:minnesota'], [/cholecystostomy/i, 'c:chcy'], [/nasogastric|\bNG tube|feeding tube/i, 'c:ng'],
-    [/skeletal traction/i, 'c:traction'], [/external fix/i, 'c:exfix'], [/insulin pump/i, 'c:pump'], [/continuous glucose monitor|\bCGM\b/i, 'c:cgm'], [/\bIUD\b|intrauterine device/i, 'c:iud'], [/bakri|uterine balloon|intrauterine balloon/i, 'c:bakri'], [/cervical (ripening )?balloon/i, 'c:cervballoon'],
+    [/skeletal traction|traction through the femur|^weights on the leg/i, 'c:traction'], [/external fix/i, 'c:exfix'], [/insulin pump/i, 'c:pump'], [/continuous glucose monitor|\bCGM\b/i, 'c:cgm'], [/\bIUD\b|intrauterine device/i, 'c:iud'], [/bakri|uterine balloon|intrauterine balloon/i, 'c:bakri'], [/cervical (ripening )?balloon/i, 'c:cervballoon'],
     [/suprapubic (catheter|tube)/i, 'k:spc'], [/nephrostomy/i, 'k:nephR'], [/ureter(al|ic) stent|JJ stent|double.J/i, 'k:stentR'], [/bladder irrigation|three.way catheter/i, 'k:cbi'], [/coud[eé]/i, 'k:coude'], [/peritoneal dialysis catheter/i, 'k:pd'], [/tunneled dialysis catheter/i, 'k:hd'], [/(temporary|urgent) dialysis (catheter|access)|dialysis catheter/i, 'k:hd'], [/(bladder|urinary|foley) catheter(?!-)|catheterize the bladder/i, 'k:foley']];
   const NOTDEV = /avoid|remove|removal|no need|not needed|stop |without|do not|don.t |hold /i;
 
@@ -134,7 +134,7 @@ window.GuideCase = (() => {
     const card = (s, i, first) => ({ kind: 'step', tag: s.tag, title: name(s.t), html: once(here(s.html)), li: s.li, why: s.why, warn: s.warn, tip: here(s.tip), watch: s.watch, table: s.table && { head: ['Test', 'Result'], rows: s.table }, detail: s.detail && { name: 'In detail', html: s.detail }, tools: s.tools, vit: s.vit, facts: s.facts, no: s.no, show: view(i, s, first) });
     const fits = text => K().tx.find(x => x.re.test(text) && (!x.sim || x.sim.includes(C.sim)) && (!x.on || x.on.test(C.name)) && !x.not?.test(x.on ? C.name + ' ' + text : text)), inside = t => /^inside /i.test(t);
     // each explanation is shown once; a close-up ("Inside the cells: ...") leaves it to the page of the treatment itself
-    const note = (c, text, all = []) => { const k = fits(text); if (!k || told.has(k) || inside(text) && all.some(t => !inside(t) && fits(t) === k)) return; told.add(k); c.note = k; c.src ||= k.src; c.how = { why: c.why ? '' : k.why, num: k.num, err: k.err, steps: k.steps }; };
+    const note = (c, text, all = [], sort = '') => { const k = fits(text) || (sort && !inside(text) ? fits(sort) : null); if (!k || told.has(k) || inside(text) && all.some(t => !inside(t) && fits(t) === k)) return; told.add(k); c.note = k; c.src ||= k.src; c.how = { why: c.why ? '' : k.why, num: k.num, err: k.err, steps: k.steps }; };
 
     // the simulator's own guide to this treatment (bones: txguide.js, txfit.js): how it is done where no explanation says so, then recovery, care and risks
     const care = (c, g) => { if (!g) return; if (!c.how?.steps?.length && g.steps?.length) c.how = { ...c.how, steps: g.steps };
@@ -167,8 +167,8 @@ window.GuideCase = (() => {
     let st4 = C.sim === 'surgery' ? 'The operation' : 'Treatment';
     const txs = by(['tx', 'op']); let mist = 0;
     for (const [k, [s, i]] of txs.entries()) {
-      const c = push(card(s, i, 'tx'), st4); st4 = null; note(c, c.title, txs.map(([x]) => name(x.t))); care(c, s.guide); const seen = s.kind === 'tx' && window.liveOf?.(C.sim, s.t); if (seen) c.show = [[window.LIVE.dev.name, seen], ...c.show];
-      const dev = s.kind === 'tx' && DEVICE.find(([re]) => re.test(s.t)); if (dev && !NOTDEV.test(s.t)) cutSteps(typeof dev[1] === 'string' ? dev[1] : dev[1](s.t + ' ' + C.name + ' ' + (C.ddx?.t || '')));
+      const c = push(card(s, i, 'tx'), st4); st4 = null; note(c, c.title, txs.map(([x]) => name(x.t)), s.sort); care(c, s.guide); const seen = s.kind === 'tx' && window.liveOf?.(C.sim, s.t); if (seen) c.show = [[window.LIVE.dev.name, seen], ...c.show];
+      const dev = s.kind === 'tx' && DEVICE.find(([re]) => re.test(s.t) || s.sort && re.test(s.sort)); if (dev && !NOTDEV.test(s.t)) cutSteps(typeof dev[1] === 'string' ? dev[1] : dev[1](s.t + ' ' + C.name + ' ' + (C.ddx?.t || '')));
       for (const q of extra.at[k] || []) push(q);
       if (c.note?.err?.length && mist < 2 && C.sim !== 'whole' && !/^inside /i.test(name(s.t))) { const q = mistake(c.note, name(s.t), rnd); if (q) { push(q); mist++; } }
     }

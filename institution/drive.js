@@ -78,7 +78,7 @@ window.GuideDrive = (() => {
       try { w.localStorage.setItem('cw:follow', '1'); } catch { /* private window */ }
       for (let i = 0; i < 60; i++) { try { w.CaseWalk.open(id); } catch { /* the simulator is still building its page */ } if (w.CaseWalk.cur?.steps?.length && (w.CaseWalk.cur.id === undefined || w.CaseWalk.cur.id === id)) break; await wait(300); }
       const c = w.CaseWalk.cur; if (!c?.steps?.length) throw Error('no steps');
-      return { name: c.title, steps: c.steps.map(s => ({ kind: kindOf(s), tag: s.lv, t: s.t, html: sent(s.d), li: (s.li || []).map(String), tip: s.tip, warn: s.warn, vit: s.p && s.p.plain ? null : vitOf(s.p), signs: s.p && s.p.signs, labs: s.p && s.p.labs, three: s.three, pic: true, guide: s.sy?.k === 'tx' && s.sy.tx && w.__txGuide?.(id, s.sy.tx) || null })) };
+      return { name: c.title, steps: c.steps.map(s => ({ kind: kindOf(s), tag: s.lv, t: s.t, html: sent(s.d), li: (s.li || []).map(String), tip: s.tip, warn: s.warn, vit: s.p && s.p.plain ? null : vitOf(s.p), signs: s.p && s.p.signs, labs: s.p && s.p.labs, three: s.three, pic: true, guide: s.sy?.k === 'tx' && s.sy.tx && w.__txGuide?.(id, s.sy.tx) || null, sort: s.sy?.k === 'tx' && s.sy.tx && w.__txKind?.(id, s.sy.tx) || '' })) };
     },
     go(w, i) { w.CaseWalk.go(i); },
   };

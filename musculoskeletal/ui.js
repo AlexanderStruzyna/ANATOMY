@@ -208,6 +208,14 @@ function guideOf(k, s = UI.scn) {
   return set === null ? {n, steps:[], recovery:'', care:[], risks:[]} : set ? {...g, ...M[set]} : g;
 }
 window.__txGuide = (id, k) => guideOf(k, SCENARIOS.find(c => c.id === id));   // the lessons read it (institution/drive.js)
+// what kind of treatment it is, for the explanations that are written once for all patients who get it
+const SORTS = ['reduce', 'plate', 'nail', 'screws', 'kwire', 'exfix', 'traction', 'fasciotomy', 'abx', 'arthroscopy'];
+window.__txKind = (id, k) => SORTS.includes(k) && `${id}:${k}` !== 'turf-toe:traction' ? TXG[k].n : '';
+// the drawn picture of a treatment follows its kind, not single words of its name
+const DRAWN = {plate:['fixation', 'plate'], nail:['fixation', 'nail'], screws:['fixation', 'screw'], kwire:['fixation', 'wire'], rods:['fixation', 'fusion'], exfix:['fixation', 'frame'], arthro:['fixation', 'replace'], tkr:['fixation', 'replace'], cast:['splint'], splint:['splint'], sling:['splint'], boot:['splint'], brace:['splint'], harness:['splint'], abx:['abx'], repair:['surgery'], fasciotomy:['surgery'], traction:['reduce']};
+const HOLDS = {replace:'worn or broken surfaces are replaced by metal and plastic', fusion:'the bones are held still until they have grown together', frame:'pins in the bone, joined by a frame outside the skin'};
+const redraw = (l, s) => { for (const x of l) { const k = x.tx && /^(tx_|tests$)/.test(x.anim) ? x.sy?.tx : null, [a, kind] = ['rickets:brace', 'turf-toe:traction'].includes(`${s.id}:${k}`) ? [] : DRAWN[k] || []; if (!a) continue;
+  x.anim = 'tx_' + a; const p = x.p ||= {}; if (kind) { p.kind = kind; if (kind === 'frame') p.what = 'Pins in the bone, joined by a frame outside the skin'; p.title = `${x.t}: ${HOLDS[kind] || 'the pieces are held in place with metal'}`; } else if (a === 'splint') { p.soft = s.k === 'fracture' || s.k === 'dislocation' ? 0 : 1; p.title = undefined; } else if (a !== 'reduce') p.title = x.t; } };
 // treatments named in the management text get a visual too, so every scenario has some
 const TXK = [['reduce', /\breduc(e|tion)\b|relocat/], ['splint', /splint/], ['cast', /\bcast(ing)?\b/], ['boot', /\bboot\b|walker/], ['sling', /\bsling\b/],
   ['plate', /\bplates?\b|orif/], ['nail', /\bnail|intramedullary|telescoping rod/], ['screws', /\bscrews?\b/], ['kwire', /k-wire|pinning/], ['exfix', /external fix|ex-fix/],
@@ -518,7 +526,7 @@ import('./explore.js?v=671').then(() => import('./drag.js?v=671')).then(() => im
           mechKind:s.sc || BSC[s.id] ? null : s.k === 'fracture' ? 'fracture' : s.k === 'dislocation' ? 'dislocate' : /ligament|tendon|muscle|tear|sprain/.test(s.k) ? 'tear' : null,
           where:({knee:['knee'], tlspine:['spine'], leg:['leg'], hand:['forearm'], hip:['hip'], cspine:['neck'], shoulder:['shoulder'], elbow:['elbow'], thigh:['thigh'], foot:['leg'], wrist:['forearm'], ankle:['leg'], pelvis:['pelvis'], chest:['lungs'], head:['brain'], forearm:['forearm'], arm:['arm']})[s.r],
           stages:s.k === 'fracture' ? ['Day 1', 'Week 2', 'Week 6', 'Month 3', 'Month 6'] : ['Day 1', 'Week 1', 'Week 3', 'Week 6', 'Month 3']}; },
-      tune:(steps, c, raw) => { window.MSK7?.tune(steps, c, raw); window.SpineScan?.tune(steps, raw); const l = steps[steps.length - 1]; if (l?.sy?.k === 'after') l.sy.last = 1; },   // last: the healed limb from the outside
+      tune:(steps, c, raw) => { redraw(steps, raw); window.MSK7?.tune(steps, c, raw); window.SpineScan?.tune(steps, raw); const l = steps[steps.length - 1]; if (l?.sy?.k === 'after') l.sy.last = 1; },   // last: the healed limb from the outside
       sync:(sy, s) => {
         if (UI.scn?.id !== s.id) return; const V = allViews(s); if (sy.k !== 'after') stopHeal();
         if (sy.k === 'wide') { txOn(null); xray(false); stopPlay(); applyView(s, V[0]); setT(0); }
