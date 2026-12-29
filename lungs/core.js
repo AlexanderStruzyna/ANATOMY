@@ -48,15 +48,20 @@ float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
              mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float fbm(vec3 p){ return vn(p)*0.5+vn(p*2.03+3.1)*0.3+vn(p*4.07+7.7)*0.2; }
+#ifdef R3D_NZ                                          // three random numbers for a cell, read from the small picture that real3d.js brings
+vec3 rnd3(vec3 c){ return texelFetch(r3dNz,ivec3(c)&31,0).yzw; }
+#else
+vec3 rnd3(vec3 c){ return vec3(hsh(c),hsh(c+17.13),hsh(c+31.71)); }
+#endif
 vec2 vor(vec3 p){ vec3 i=floor(p), f=fract(p); float d1=8.0, d2=8.0;
   for(int z=-1;z<=1;z++) for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec3 g=vec3(float(x),float(y),float(z));
-    vec3 o=vec3(hsh(i+g),hsh(i+g+17.13),hsh(i+g+31.71)); vec3 r=g+o-f; float d=dot(r,r);
+    vec3 r=g+rnd3(i+g)-f; float d=dot(r,r);
     if(d<d1){ d2=d1; d1=d; } else if(d<d2) d2=d; }
   return vec2(sqrt(d1),sqrt(d2)); }
 // the same from the 8 cells around the point only, a third of the work: enough for the lobule outlines on the lung surface
 vec2 vor8(vec3 p){ vec3 i=floor(p-0.5), f=p-i; float d1=9.0, d2=9.0;
   for(int z=0;z<2;z++) for(int y=0;y<2;y++) for(int x=0;x<2;x++){ vec3 o=vec3(float(x),float(y),float(z)), g=i+o;
-    vec3 r=o+0.5+(vec3(hsh(g),hsh(g+17.13),hsh(g+31.71))-0.5)*0.75-f; float d=dot(r,r);
+    vec3 r=o+0.5+(rnd3(g)-0.5)*0.75-f; float d=dot(r,r);
     if(d<d1){ d2=d1; d1=d; } else if(d<d2) d2=d; }
   return vec2(sqrt(d1),sqrt(d2)); }
 `;

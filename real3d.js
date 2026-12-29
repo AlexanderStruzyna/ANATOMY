@@ -435,6 +435,25 @@
   }
   var A_COMMON = '#include <common>', A_COLOR = '#include <metalnessmap_fragment>', A_NORMAL = '#include <clearcoat_normal_fragment_begin>',
     A_LIGHT = '#include <lights_physical_pars_fragment>', A_FILM = '#include <aomap_fragment>', RE_MAIN = /void\s+main\s*\(\s*\)\s*\{/;
+  // Quick noise. The simulators mix their own speckle into many surfaces: each lookup of that noise works out 8 random numbers, up to
+  // 24 lookups for every point of the picture. The same kind of noise comes from one look into a small 3D picture full of random
+  // numbers (32 x 32 x 32, blended by the graphics card). A simulator can read the picture itself inside #ifdef R3D_NZ: r3dNz.
+  var NZ = {value: null}, RE_NZ = /float\s+(\w+)\s*\(\s*vec3\s+(\w+)\s*\)\s*\{\s*vec3\s+i\s*=\s*floor\(\s*\2\s*\)\s*,\s*f\s*=\s*fract\(\s*\2\s*\)\s*;\s*f\s*=\s*f\s*\*\s*f\s*\*\s*\(\s*3\.0?\s*-\s*2\.0?\s*\*\s*f\s*\)\s*;\s*return\s+mix\(\s*mix\(\s*mix\([^;{}]*;\s*\}/g;
+  function noiseBox() {
+    var n = 32, a = new Uint8Array(n * n * n * 4), i, s = 40503, C = T.Data3DTexture || T.DataTexture3D;
+    for (i = 0; i < a.length; i++) { s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff; a[i] = (s >> 16) & 255; }
+    var t = new C(a, n, n, n); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.minFilter = t.magFilter = T.LinearFilter;
+    t.wrapS = t.wrapT = t.wrapR = T.RepeatWrapping; t.unpackAlignment = 1; t.needsUpdate = true; return t;
+  }
+  function quick(sh, r) {
+    var fs = sh.fragmentShader, at, n = 0;
+    if (/[?&]nz=0/.test(Q) || !T || !(T.Data3DTexture || T.DataTexture3D) || !(r && r.capabilities && r.capabilities.isWebGL2) || typeof fs !== 'string') return;
+    at = fs.indexOf(A_COMMON); if (at < 0 || fs.indexOf('r3dNz;') >= 0) return;
+    fs = fs.replace(RE_NZ, function (x, name, p, pos) { if (pos < at || /dFdx\(\s*hgt/.test(fs)) return x; n++; return 'float ' + name + '( vec3 p ) { vec3 i = floor( p ), f = p - i; return texture( r3dNz, ( i + f * f * ( 3.0 - 2.0 * f ) + 0.5 ) * 0.03125 ).x; }'; });
+    if (!n && fs.indexOf('R3D_NZ') < 0) return;
+    if (!NZ.value) NZ.value = noiseBox();
+    sh.uniforms.r3dNz = NZ; sh.fragmentShader = fs.replace(A_COMMON, A_COMMON + '\n#define R3D_NZ 1\nuniform highp sampler3D r3dNz;\n');
+  }
   function inject(sh, s, m) {
     var vs = sh.vertexShader, fs = sh.fragmentShader;
     if (typeof vs !== 'string' || typeof fs !== 'string' || fs.indexOf('r3dOpq') >= 0) return;
@@ -483,7 +502,7 @@
     unbump(m);                                         // the older speckle from anat3d.js steps aside
     var s = {K: tissue(key), known: false, alpha: false, drawn: false}, busy = false;
     s.orig = m.onBeforeCompile; s.hadKey = own(m, 'customProgramCacheKey'); s.keyFn = s.hadKey ? m.customProgramCacheKey : null;
-    var w = function (sh, r) { s.orig.call(this, sh, r); if (ON) { try { inject(sh, s, this); } catch (e) { fail(e); } } };
+    var w = function (sh, r) { s.orig.call(this, sh, r); if (ON) { try { quick(sh, r); inject(sh, s, this); } catch (e) { fail(e); } } };
     w.__r3d = s;
     // The shader's name. It never asks the material it sits on: a copy may carry this name together with another hook, and
     // the two would then ask each other forever ("Maximum call stack size exceeded" on every picture).

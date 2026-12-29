@@ -42,7 +42,12 @@ float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
              mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float fbm(vec3 p){ return vn(p)*0.5+vn(p*2.03+3.1)*0.3+vn(p*4.07+7.7)*0.2; }
-float cells(vec3 p){ vec3 i=floor(p), f=fract(p); float d=1.0; for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){ vec3 g=vec3(x,y,z); vec3 o=vec3(hsh(i+g),hsh(i+g+7.1),hsh(i+g+3.3)); d=min(d,length(g+o-f)); } return d; }`;
+#ifdef R3D_NZ                                          // real3d.js brings a small picture of random numbers: 8 looks instead of 81 numbers worked out for every point
+float cells(vec3 p){ vec3 i=floor(p-0.5), f=p-i; float d=1.0; for(int k=0;k<8;k++){ vec3 g=vec3(k&1,(k>>1)&1,k>>2); g+=texelFetch(r3dNz,ivec3(i+g)&31,0).yzw-f; d=min(d,dot(g,g)); } return sqrt(d); }
+#else
+float cells(vec3 p){ vec3 i=floor(p), f=fract(p); float d=1.0; for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){ vec3 g=vec3(x,y,z); vec3 o=vec3(hsh(i+g),hsh(i+g+7.1),hsh(i+g+3.3)); d=min(d,length(g+o-f)); } return d; }
+#endif
+`;
 // kind-specific surface shading. Local (object) position vL is used so close-ups shade the same wherever they sit.
 const SHADE = {
   kidney:`float n=fbm(vL*3.0); col*=0.86+0.22*n; float cv=abs(fbm(vL*0.9+1.3)-0.5); col=mix(col,col*vec3(0.62,0.5,0.62),smoothstep(0.022,0.0,cv)*0.55); float lb=cells(vL*0.42); col*=0.94+0.1*smoothstep(0.15,0.55,lb);

@@ -318,10 +318,14 @@ export function setSee(v) { S.see = v; applyLayers(); }
 // The face is the gland's own back surface seen through the cut, coloured by where the view ray crosses the cut plane.
 const CUTK = {paraganglia:1, adrenal:1, thyroid:2, pituitary:3, pancreas:4, kidney:5, testis:6, ovary:7, thymus:8, parathyroid:9, hypothal:10, pineal:11, liver:12, heart:13};
 const CUTGLSL = `
+#ifdef R3D_NZ
+float cellD(vec3 p){ vec3 i=floor(p-0.5), f=p-i; float d=8.0; for(int k=0;k<8;k++){ vec3 g=vec3(k&1,(k>>1)&1,k>>2); g+=texelFetch(r3dNz,ivec3(i+g)&31,0).yzw-f; d=min(d,dot(g,g)); } return sqrt(d); }
+#else
 float cellD(vec3 p){ vec3 i=floor(p), f=fract(p); float d=8.0;
   for(int x=-1;x<=1;x++) for(int y=-1;y<=1;y++) for(int z=-1;z<=1;z++){ vec3 o=vec3(float(x),float(y),float(z));
     vec3 r=o+vec3(hsh(i+o),hsh(i+o+17.13),hsh(i+o+31.7))-f; d=min(d,dot(r,r)); }
   return sqrt(d); }
+#endif
 vec3 cutCol(vec3 P, vec3 q, int k){
   float r=length(q), n=fbm(P*6.0), n2=fbm(P*18.0);
   float ang=atan(q.y,q.x);
