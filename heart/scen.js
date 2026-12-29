@@ -273,7 +273,7 @@ export const SCEN = [
  vit:V({hr:112, sbp:186, dbp:58, spo2:96, cvp:7, paop:14, ci:2.6, svo2:64}), lead:'II', mods:{}, vis:{eff:0.25}, dev:['dissect'], see:true, view:'front', layers:{peri:true},
  sum:'A tear in the inner layer of the ascending aorta lets blood split the wall. The flap can block the coronary arteries, stretch the aortic valve so it leaks, or rupture into the pericardium.',
  find:['Sudden tearing chest or back pain at its worst at onset', 'Pulse or BP differential between arms over 20 mmHg, new diastolic murmur of aortic regurgitation (wide pulse pressure)', 'Widened mediastinum; CT angiography confirms', 'Can mimic an inferior STEMI if the flap covers the RCA'],
- mgmt:['Emergency cardiac surgery for type A', 'Pain control, then IV beta-blocker first (esmolol or labetalol) to HR under 60, then vasodilator if needed, aiming for SBP 100 to 120', 'Two large-bore IVs, type and crossmatch'],
+ mgmt:['Emergency cardiac surgery for type A', 'Pain control, then IV beta-blocker first (esmolol or labetalol) to HR 60 to 80, then vasodilator if needed, aiming for SBP 100 to 120', 'Two large-bore IVs, type and crossmatch'],
  watch:['Do not give antiplatelets, heparin or lytics until dissection is excluded', 'Tamponade from rupture: pericardiocentesis is risky; go to the OR'],
  tx:[{label:'Esmolol, then surgery', set:{rhythm:'sbrady', hr:58, vit:{hr:58, sbp:112, dbp:62}, vis:{eff:0}, dev:[]}, note:'Rate and shear stress lowered, then the ascending aorta is replaced with a graft.'}]},
 
@@ -715,10 +715,10 @@ export const SCEN = [
  vit:V({hr:104, sbp:198, dbp:108, spo2:97, cvp:7, ci:3.0}), lead:'II', mods:{lvh:true}, vis:{sept:0.2}, view:'back',
  sum:'A 64-year-old smoker with poorly controlled blood pressure has sudden tearing pain between the shoulder blades. The tear starts beyond the left subclavian artery and runs down the descending aorta.',
  find:['Tearing back pain, maximal at onset', 'Often severe hypertension (unlike many type A dissections with shock)', 'CT angiography: intimal flap in the descending aorta, ascending aorta spared', 'Look for malperfusion: gut ischemia (pain, lactate), kidney injury, leg ischemia, spinal cord ischemia'],
- mgmt:['Pain control (opioids)', 'IV beta-blocker FIRST (esmolol or labetalol): heart rate under 60', 'Then a vasodilator if needed (nicardipine or nitroprusside): systolic 100 to 120 mmHg', 'Uncomplicated: medical therapy in the ICU. Complicated (rupture, malperfusion, uncontrolled pain or pressure): endovascular stent graft (TEVAR)'],
+ mgmt:['Pain control (opioids)', 'IV beta-blocker FIRST (esmolol or labetalol): heart rate 60 to 80', 'Then a vasodilator if needed (nicardipine or nitroprusside): systolic 100 to 120 mmHg', 'Uncomplicated: medical therapy in the ICU. Complicated (rupture, malperfusion, uncontrolled pain or pressure): endovascular stent graft (TEVAR)'],
  watch:['A vasodilator before the beta-blocker causes reflex tachycardia and more shear on the flap', 'Type A (ascending aorta) needs emergency surgery: always image the whole aorta'],
  tx:[{label:'IV esmolol (rate first)', set:{rhythm:'nsr', hr:62, vit:{hr:62, sbp:156, dbp:92}}, note:'Lower dP/dt (force of each beat) reduces the shear on the tear.'},
-     {label:'Esmolol, then nicardipine', set:{rhythm:'nsr', hr:60, vit:{hr:60, sbp:114, dbp:70}}, note:'Targets met: heart rate under 60, systolic 100 to 120.'}]},
+     {label:'Esmolol, then nicardipine', set:{rhythm:'nsr', hr:60, vit:{hr:60, sbp:114, dbp:70}}, note:'Targets met: heart rate 60 to 80, systolic 100 to 120.'}]},
 
 {id:'oversense', g:'Electrolytes, drugs and pacing', title:'Pacemaker oversensing (long pauses)', rhythm:'chb', hr:30,
  vit:V({hr:30, sbp:82, dbp:48, spo2:95, cvp:10, ci:1.7}), lead:'II', dev:['ppm'], view:'front',

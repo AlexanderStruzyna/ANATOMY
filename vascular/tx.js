@@ -30,7 +30,7 @@ export const TX = {
   reverse:{n:'Reverse anticoagulation (PCC, vitamin K)', cat:'Fluids and blood', why:'Life-threatening bleeding on warfarin: 4-factor PCC plus IV vitamin K. 4-factor PCC for factor Xa inhibitors (andexanet alfa was withdrawn from the US market in December 2025).'},
   calcium:{n:'IV calcium', cat:'Fluids and blood', why:'Citrate in transfused blood binds calcium; low ionized calcium worsens bleeding and contractility.'},
   // drugs
-  esmolol:{n:'IV beta-blocker (esmolol / labetalol)', cat:'Drugs', why:'In dissection, lower the heart rate below 60 first to reduce the force of each beat (dP/dt) on the aortic wall.'},
+  esmolol:{n:'IV beta-blocker (esmolol / labetalol)', cat:'Drugs', why:'In dissection, lower the heart rate to 60 to 80 first to reduce the force of each beat (dP/dt) on the aortic wall.'},
   vasodil:{n:'Vasodilator (nicardipine / clevidipine)', cat:'Drugs', why:'Add after the beta-blocker to bring the systolic below 120 (dissection) or lower the MAP by no more than 25% in the first hour (hypertensive emergency).'},
   opioid:{n:'IV opioid analgesia', cat:'Drugs', why:'Pain drives catecholamines, tachycardia and hypertension.'},
   heparin:{n:'IV unfractionated heparin', cat:'Drugs', why:'Stops clot propagation (acute limb ischemia, high-risk PE, mesenteric ischemia). Easy to reverse and stop before surgery.'},

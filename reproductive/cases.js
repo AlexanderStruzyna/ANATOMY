@@ -433,7 +433,7 @@ export const CASES = [
     dx:['Clinical: high probability (TWIST ≥ 5) goes straight to surgery; Doppler ultrasound only if unclear'],
     patho:'Intravaginal torsion in a bell-clapper testis (tunica vaginalis attached high so the testis can spin): the cord twists, first occluding veins (swelling, congestion), then the testicular artery → ischemia. Peaks in neonates and at puberty.',
     mgmt:['Immediate surgical exploration: detorsion, check viability, bilateral orchiopexy (or orchiectomy if dead)', 'Manual detorsion (outward, "open the book") as a bridge if surgery is delayed', 'Analgesia'],
-    pearl:'Salvage ~90% within 6 hours, ~50% at 12 hours, ~10% after 24 hours: time is testis.',
+    pearl:'Time is testis. In a review of 1,283 patients the testis was saved in 97% within 6 hours, 79% at 7 to 12 hours, 61% at 13 to 18 hours and 43% at 19 to 24 hours. On the second day it was still 24%, so operate even when the patient comes late.',
     tx:{steps:[['analgesia'], ['manualDet', 'doppScr'], ['explore']], harm:{wait:'Delay loses the testis.', abxGC:'Treating as epididymitis without excluding torsion is the classic error.', ice:'Supportive care delays surgery.'}}},
   {id:'epididymitis', g:'Male and urology', sex:'M', n:'Acute epididymitis', sum:'Gradual scrotal pain, dysuria and a tender epididymis.',
     story:'24-year-old with 3 days of gradually worsening right scrotal pain, dysuria and urethral discharge. Tender swollen epididymis, testis normal position, cremasteric reflex present. Fever 100.6 °F (38.1 °C).',
