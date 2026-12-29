@@ -299,7 +299,9 @@
     '  r3w = abs( normalize( vR3dN ) ); r3w *= r3w; r3w *= r3w; r3w.y *= abs( r3dM.w ); r3w /= ( r3w.x + r3w.y + r3w.z + 1e-5 );\n' +
     '  vec3 r3p = vR3dP * r3dA.x;\n' +
     '  vec3 r3dx = dFdx( r3p ), r3dy = dFdy( r3p ); if ( vR3dL > 0.5 ) { r3dx.x *= exp2( vR3dE ); r3dy.x *= exp2( vR3dE ); }\n' +
-    '  r3dFd = 1.0 - 0.7 * smoothstep( 2.0, 6.5, 0.5 * log2( max( dot( r3dx, r3dx ), dot( r3dy, r3dy ) ) + 1e-12 ) + 10.0 );\n' +
+    '  float r3lv = 0.5 * log2( max( dot( r3dx, r3dx ), dot( r3dy, r3dy ) ) + 1e-12 ) + 10.0, r3nr = 1.0; r3dFd = 1.0 - 0.7 * smoothstep( 2.0, 6.5, r3lv );\n' +
+    // from far away the fine marks are smaller than a point of the screen, and on thin glass nobody sees them: not looked up there
+    '  #if __VERSION__ >= 300\n  r3nr = opacity > 2.5 ? 0.0 : 1.0 - smoothstep( 4.6, 5.6, r3lv );\n  #endif\n' +
     '  vec2 r3ux = r3p.zy + vec2( 0.37, 0.11 ), r3uy = r3p.xz + vec2( 0.71, 0.53 ), r3uz = r3p.xy;\n' +
     '  vec3 r3q = r3p * r3dM.x, r3c; float r3g;\n' +
     // laid fibers: one picture on the surface instead of three from the sides. Where the fibers draw together or spread the
@@ -313,9 +315,13 @@
     '      r3nz = mix( r3nz, R3G( r3dN, r3uz * r3e, r3ex, r3ey ).rgb, r3kf ); r3c = mix( r3c, R3G( r3dC, r3uz * r3e, r3ex, r3ey ).rgb * 2.0, r3kf ); r3g = mix( r3g, R3G( r3dC, r3q.xy * r3e + 0.41, r3ex * r3dM.x, r3ey * r3dM.x ).g * 2.0, r3kf );\n' +
     '    }\n' +
     '  } else {\n' +
-    '    r3nx = texture2D( r3dN, r3ux ).rgb; r3ny = texture2D( r3dN, r3uy ).rgb; r3nz = texture2D( r3dN, r3uz ).rgb;\n' +
-    '    r3c = ( texture2D( r3dC, r3ux ).rgb * r3w.x + texture2D( r3dC, r3uy ).rgb * r3w.y + texture2D( r3dC, r3uz ).rgb * r3w.z ) * 2.0;\n' +
-    '    r3g = ( texture2D( r3dC, r3q.zy + 0.19 ).g * r3w.x + texture2D( r3dC, r3q.xz + 0.63 ).g * r3w.y + texture2D( r3dC, r3q.xy + 0.41 ).g * r3w.z ) * 2.0;\n' +
+    '    r3g = 1.0; r3c = vec3( 1.0 );\n' +
+    '    if ( opacity < 2.5 ) r3c = ( texture2D( r3dC, r3ux ).rgb * r3w.x + texture2D( r3dC, r3uy ).rgb * r3w.y + texture2D( r3dC, r3uz ).rgb * r3w.z ) * 2.0;\n' +
+    '    if ( r3nr > 0.0 ) {\n' +
+    '      r3nx = texture2D( r3dN, r3ux ).rgb; r3ny = texture2D( r3dN, r3uy ).rgb; r3nz = texture2D( r3dN, r3uz ).rgb;\n' +
+    '      r3g = mix( 1.0, ( texture2D( r3dC, r3q.zy + 0.19 ).g * r3w.x + texture2D( r3dC, r3q.xz + 0.63 ).g * r3w.y + texture2D( r3dC, r3q.xy + 0.41 ).g * r3w.z ) * 2.0, r3nr );\n' +
+    '    }\n' +
+    '    #if __VERSION__ >= 300\n    if ( r3nr < 1.0 ) { vec3 r3m = vec3( 0.5, 0.5, textureLod( r3dN, vec2( 0.5 ), 10.0 ).b ); r3nx = mix( r3m, r3nx, r3nr ); r3ny = mix( r3m, r3ny, r3nr ); r3nz = mix( r3m, r3nz, r3nr ); }\n    #endif\n' +
     '  }\n' +
     '  float r3th = 1.0, r3so = 1.0;\n' +
     // tendon in a muscle: a simulator's own share of it, or the one from section 5, where strands of red run out into the white
@@ -388,24 +394,27 @@
     '  reflectedLight.indirectSpecular += r3dLamp( reflect( - r3e, r3dNf ), r3lw, r3lw / r3lk ) * ( ( 0.04 + 0.96 * r3k2 * r3k2 * r3k ) * r3dF.x * ( 1.0 + 1.6 * r3dHr ) );\n' +
     '}\n';
   // the window in a solid part where an organ lies behind it (section 8). An opacity of 2 says: the solid share of the part,
-  // an opacity of 3: its glass share, which are the points with an organ right behind them
+  // an opacity of 3: its glass share, which are the points with an organ right behind them. An opacity of 4 is the solid share
+  // once more, drawn first and only for its depth: then the costly surface is worked out for the front of a rib cage or a
+  // skull alone, not for every bone behind it
   var A_OUT = '#include <opaque_fragment>';
   var W_DECL = '\nuniform highp sampler2D r3dW;\nuniform vec4 r3dWp;\nfloat r3dWin = 0.0;\n';
   var WTAPS = TOUCH ? 10 : 16, W_MAIN = '\nif ( opacity > 1.5 ) {\n' +
     '  vec2 r3wu = gl_FragCoord.xy * r3dWp.xy; float r3wz = gl_FragCoord.z, r3wd = texture2D( r3dW, r3wu ).x;\n' +
-    '  if ( ( opacity > 2.5 ) != ( r3wd > r3wz && r3wd < 0.999999 ) ) discard;\n' +
+    '  if ( ( opacity > 2.5 && opacity < 3.5 ) != ( r3wd > r3wz && r3wd < 0.999999 ) ) discard;\n' +
+    '  if ( opacity > 3.5 ) { gl_FragColor = vec4( 0.0 ); return; }\n' +
     '  float r3ws = 0.0, r3wk = 0.001, r3wn = opacity > 2.5 ? 1.0 : 0.0, r3wm = 1.0;\n' +
     '  for ( int i = 0; i < ' + WTAPS + '; i ++ ) {\n' +
-    '    float a = ( float( i ) + 0.5 ) / ' + WTAPS + '.0, th = float( i ) * 2.39996, k = 1.0 - 0.7 * a;\n' +
+    '    float a = ( float( i ) + 0.5 ) / r3dWp.w, th = float( i ) * 2.39996, k = 1.0 - 0.7 * a; if ( a > 1.0 ) break;\n' +
     '    float t = texture2D( r3dW, r3wu + vec2( cos( th ), sin( th ) ) * ( sqrt( a ) * r3dWp.z ) * r3dWp.xy ).x;\n' +
-    '    if ( t > r3wz ) { float b = t < 0.999999 ? 1.0 : 0.0; r3wk += k; r3ws += b * k; if ( i < 5 ) { r3wn += b; r3wm += 1.0; } }\n' +      // where the organ comes through to the front it has no say
+    '    if ( t > r3wz ) { float b = t < 0.999999 ? 1.0 : 0.0; r3wk += k; r3ws += b * k; if ( a < 0.3 ) { r3wn += b; r3wm += 1.0; } }\n' +      // where the organ comes through to the front it has no say
 
     '  }\n' +
-    '  r3dWin = max( 0.5 * smoothstep( 0.02, 0.4, r3ws / r3wk ), smoothstep( 0.08, 0.92, r3wn / r3wm ) );\n' +      // clear over the organ, half clear just around it
+    '  r3dWin = max( 0.3 * smoothstep( 0.02, 0.4, r3ws / r3wk ), smoothstep( 0.08, 0.92, r3wn / r3wm ) );\n' +      // clear over the organ, half clear just around it
     '}\n';
   var W_OUT = '\nif ( opacity > 1.5 ) {\n' +
     '  float r3wr = 1.0 - abs( dot( r3dNs, normalize( vViewPosition ) ) );\n' +
-    '  diffuseColor.a = mix( 1.0, min( r3dWp.w + 0.75 * r3wr * r3wr, 1.0 ), r3dWin );\n' +
+    '  diffuseColor.a = mix( 1.0, min( 0.14 + 0.75 * r3wr * r3wr, 1.0 ), r3dWin );\n' +
     '}\n';
   var hookCache = null;
   function lightHook() {                   // soaked-in light, added to three's own direct light function (its form differs by version)
@@ -747,10 +756,10 @@
   function scan(sc, r) {
     var lk = look(), flip = wasLook !== null && wasLook !== lk; wasLook = lk;
     SOL.length = SKN.length = EYES.length = 0; CTX.length = SUB.length = BU.all.length = 0; seen = 0; taken = 0;
-    if (lk) blanks(); if (FI) FI.begin();
+    if (lk) blanks(); if (FI) FI.begin(); if (FA) FA.begin();
     sc.traverse(function (o) {
       if (!o.isMesh || !o.geometry) return;
-      var mm = o.material; if (!mm) return; if (FI && lk) FI.see(o);
+      var mm = o.material; if (!mm) return; if (FI && lk) FI.see(o); if (FA) FA.see(o);
       if (Array.isArray(mm)) for (var i = 0; i < mm.length; i++) one(o, mm[i], flip); else one(o, mm, flip);
     });
     if (lk && !BU.off) try { bunchSort(r); } catch (e) { bunchDrop(e); }
@@ -1037,9 +1046,9 @@
       if (s.win !== winN) {                                // the first part with this material in this picture
         if (m.transparent !== true || !(m.opacity >= k[0]) || m.opacity >= (k[1] > 1 ? 0.995 : 0.79)) continue;
         u = r.properties.get(m).uniforms; if (!u || !u.r3dW) continue;         // not drawn yet, or by a shader without the window
-        if (!s.twin) { s.twin = Object.create(m); Object.defineProperty(s.twin, 'id', {value: 1e6 + m.id}); s.twin.opacity = 3; s.twin.depthWrite = false; blend(s.twin); }
+        if (!s.twin) { s.twin = Object.create(m); Object.defineProperty(s.twin, 'id', {value: 1e6 + m.id}); s.twin.opacity = 3; s.twin.depthWrite = false; blend(s.twin); s.deep = Object.create(m); Object.defineProperty(s.deep, 'id', {value: 2e6 + m.id}); s.deep.opacity = 4; s.deep.transparent = false; s.deep.depthWrite = true; s.deep.colorWrite = false; s.deep.blending = T.NoBlending; }
         WM.push(m, m.opacity, m.depthWrite, m.blending, m.blendSrc, m.blendDst, m.blendSrcAlpha, m.blendDstAlpha); s.win = winN;
-        m.opacity = 2; m.depthWrite = true; blend(m);
+        m.opacity = 2; m.depthWrite = false; blend(m);
       }
       g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); if (k[1] < 2) w1++;
       WO.push({o: o, n: o.renderOrder, l: k[1], s: s, d: winV.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld).applyMatrix4(cam.matrixWorldInverse).z});
@@ -1047,9 +1056,10 @@
     if (!WO.length) return false;
     WO.sort(function (a, b) { return a.l - b.l || a.d - b.d; });        // from the inside out, and the far ones first, so that glass shows what is behind it
     for (i = 0; i < WO.length; i++) {
-      o = WO[i].o; o.renderOrder = WO[i].l * 1e7 + i;
+      o = WO[i].o; o.renderOrder = WO[i].l * 1e7 + 2e5 + i;
       if (!own(o, '__r3dT')) { o.__r3dT = Object.create(o); o.__r3dT.children = []; }
       g = o.__r3dT; g.material = WO[i].s.twin; g.renderOrder = o.renderOrder + 5e5; L.push(g);
+      if (!own(o, '__r3dD')) { o.__r3dD = Object.create(o); o.__r3dD.children = []; } g = o.__r3dD; g.material = WO[i].s.deep; g.renderOrder = WO[i].l * 1e7 + i; L.push(g);
     }
     // organs that are see-through themselves leave no depth behind: a plain stand-in of each goes into the copy
     for (i = 0; i < SUB.length + BU.on.length; i++) {
@@ -1089,7 +1099,7 @@
       winMg.uniforms.tD.value = AO.rt.depthTexture; var mm = AO.mesh.material; AO.mesh.material = winMg;
       try { inside(rr, AO.scene, AO.cam); } finally { AO.mesh.material = mm; }
     };
-    winU.d.value = AO.snap.depthTexture; winU.p.value = [1 / w, 1 / h, Math.max(4, h * 0.009), 0.14];
+    winU.d.value = AO.snap.depthTexture; var rw = Math.max(4, h * 0.009); winU.p.value = [1 / w, 1 / h, rw, Math.min(WTAPS, Math.max(8, Math.round(rw)))];       // how wide the soft rim of a window is, and with how many looks around it is found
     winTw.children = L; sc.children.push(winM1, winM2, winTw); winM1.parent = winM2.parent = winTw.parent = sc; return true;
   }
   function tube(sh) { sh.vertexShader = sh.vertexShader.replace(A_COMMON, A_COMMON + '\nattribute vec3 aC; attribute float aG;\n').replace('#include <begin_vertex>', '#include <begin_vertex>\nif ( aG > 0.0 ) transformed = aC + ( transformed - aC ) * aG;\n'); }
@@ -1163,7 +1173,7 @@
       if (old[key]) { out = out.concat(old[key]); delete old[key]; return; }
       L = L.map(function (o) { var g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); return {o: o, y: (g.boundingBox.min.y + g.boundingBox.max.y) / 2}; }).sort(function (a, b) { return a.y - b.y; });
       for (i = 0; i < L.length; i++) {
-        if (!c || n > 1.8e5) { fresh = true; c = {key: key, geo: kindOfGeo(L[i].o.geometry), P: [], G: [], mesh: null, vis: -1, r: 0, same: true, ro: L[i].o.renderOrder}; out.push(c); n = 0; }
+        if (!c || n > 1.8e5) { fresh = true; c = {key: key, geo: kindOfGeo(L[i].o.geometry), P: [], G: [], mesh: null, r: 0, same: true, ro: L[i].o.renderOrder}; out.push(c); n = 0; }
         o = L[i].o; c.P.push(o); if (o.material !== c.P[0].material) c.same = false; n += o.geometry.index.count;
       }
     });
@@ -1182,7 +1192,7 @@
     }
     M.forEach(function (L) {
       if (L.length < 4) return; L = L.map(function (o) { var b = o.geometry.boundingSphere; return {o: o, y: b ? b.center.y : 0}; }).sort(function (a, b) { return a.y - b.y; }); c = null; n = 0;
-      for (i = 0; i < L.length; i++) { o = L[i].o; if (!c || n > 7e4) { c = {key: 'fine', fine: true, geo: kindOfGeo(o.geometry), P: [], G: [], mesh: null, vis: -1, r: 0, same: true, ro: o.renderOrder}; out.push(c); n = 0; } c.P.push(o); if (o.material !== c.P[0].material) c.same = false; n += FI.tri(o.geometry); }
+      for (i = 0; i < L.length; i++) { o = L[i].o; if (!c || n > 7e4) { c = {key: 'fine', fine: true, geo: kindOfGeo(o.geometry), P: [], G: [], mesh: null, r: 0, same: true, ro: o.renderOrder}; out.push(c); n = 0; } c.P.push(o); if (o.material !== c.P[0].material) c.same = false; n += FI.tri(o.geometry); }
     });
     return out;
   }
@@ -1203,9 +1213,9 @@
       g.setAttribute(k, b);
     });
     if (!c.same) g.setAttribute('r3dK', new T.BufferAttribute(new Uint8Array(nv * 4), 4, true));
-    g.setIndex(new T.BufferAttribute(new Uint32Array(ni), 1)); g.boundingBox = box; g.boundingSphere = box.getBoundingSphere(new T.Sphere());
+    g.setIndex(new T.BufferAttribute(new Uint32Array(3), 1)); g.boundingBox = box; c.X = []; c.l = 0; c.most = ni; g.boundingSphere = box.getBoundingSphere(new T.Sphere());
     var o = c.P[0], b = c.mesh = new T.Mesh(g, o.material); b.name = 'r3d bundle'; b.userData.ghost = true; b.matrixAutoUpdate = false; b.raycast = function () {}; b.renderOrder = c.ro; b.frustumCulled = o.frustumCulled; b.castShadow = o.castShadow; b.receiveShadow = o.receiveShadow;
-    c.V = new Uint8Array(c.P.length); c.vis = -1;
+    c.V = new Uint8Array(c.P.length);
   }
   function paint(c, e, k) {                              // the color of a part, on its points (the root of it, which keeps dark colors fine in 8 bits)
     var b = c.mesh.geometry.attributes.r3dK, a = b.array, i = e.v * 4, z = i + e.n * 4, r = Math.round(Math.sqrt(Math.min(Math.max(k.r, 0), 1)) * 255), g = Math.round(Math.sqrt(Math.min(Math.max(k.g, 0), 1)) * 255), q = Math.round(Math.sqrt(Math.min(Math.max(k.b, 0), 1)) * 255);
@@ -1232,7 +1242,7 @@
     for (var j = 0, k, n, g; j < c.P.length; j++) { g = c.P[j].geometry; if (c.fine && !g.index.of) continue; n = 0; for (k in g.attributes) n++; if (n !== c.K.length) return true; }
     return false;
   }
-  function bunchOn(r, sc, ok) {
+  function bunchOn(r, sc, ok, cam) {
     var i, j, k, c, m, s, e, a, h, V, first = 0;
     for (i = 0; i < BU.list.length; i++) {
       c = BU.list[i]; if (c.P.length < 4 || !c.P[c.r].material) continue;
@@ -1243,16 +1253,20 @@
       }
       if (!c.used && first > 2) continue;                // the graphics chip gets at most three new ones in a picture
       if (members(c, r.properties) < 4 || !fit(c.R, ok)) continue;
-      for (j = h = 0, V = c.V; j < V.length; j++) {
+      var l = FA && !c.fine ? c.l = FA.level(c.mesh.geometry.boundingBox, c.at, r, cam, c.l || 0) : 0;
+      for (h = l ? FA.ver : 0, j = 0, V = c.V; j < V.length; j++) {
         h = (h * 33 + (V[j] ? 2 + c.G[j].g.index.version + (c.fine ? c.G[j].g.index.count : 0) : 1)) | 0; if (!V[j]) continue; e = c.G[j];
         for (k = 0; k < c.K.length; k++) { a = e.g.attributes[c.K[k]]; if (a !== e.A[k] || a.version !== e.ver[k]) { fresh(c, e, k, a); e.A[k] = a; e.ver[k] = a.version; } }
         if (!c.same) { m = c.P[j].material.color; if (m.r !== e.cr || m.g !== e.cg || m.b !== e.cb) paint(c, e, m); }
       }
-      if (h !== c.vis) {                                 // another choice of visible parts
-        var X = c.mesh.geometry.index, x = X.array, w = 0, y, v, q;
-        for (j = 0; j < V.length; j++) if (V[j]) { y = c.G[j].g.index; v = c.G[j].v; q = y.array; for (k = 0; k < y.count; k++) x[w++] = q[k] + v; }
-        c.vis = h; X.needsUpdate = true; c.mesh.geometry.setDrawRange(0, w);
+      var X = c.X[l], g = c.mesh.geometry, w = 0, y, v, q;  // the triangles of the visible parts, one list for each level of far3d.js
+      if (!X || X.h !== h) {                             // another choice of visible parts
+        for (j = 0; j < V.length; j++) if (V[j]) { q = l && FA.list(c.G[j].g, l); w += q ? q.length : c.G[j].g.index.count; }
+        if (!X || X.at.array.length < w) X = c.X[l] = {at: new T.BufferAttribute(new Uint32Array(l ? Math.ceil(w * 1.1) : Math.max(w, c.most)), 1)}; X.h = h; X.n = w; w = 0; var x = X.at.array;
+        for (j = 0; j < V.length; j++) if (V[j]) { y = c.G[j].g.index; v = c.G[j].v; q = l && FA.list(c.G[j].g, l); if (q) for (k = 0; k < q.length; k++) x[w++] = q[k] + v; else for (q = y.array, k = 0; k < y.count; k++) x[w++] = q[k] + v; }
+        X.at.needsUpdate = true;
       }
+      if (g.index !== X.at) g.index = X.at; if (g.drawRange.count !== X.n) g.setDrawRange(0, X.n);
       for (j = 0; j < V.length; j++) if (V[j]) { c.P[j].layers.mask = 0; c.P[j].__r3dH = BU.n; BU.held.push(c.P[j]); }
       if (!c.used) { c.used = true; first++; } c.mesh.matrixWorld = c.at; c.mesh.material = c.R; BU.on.push(c.mesh);
     }
@@ -1265,7 +1279,7 @@
   }
   function fresh(c, e, k, a) {                           // a part has a new color, width ...: the same in the bundle
     var g = c.mesh.geometry, b = g.attributes[c.K[k]], o = e.v * a.itemSize, n = Math.min(a.count, e.n) * a.itemSize; b.array.set(a.array.length === n ? a.array : a.array.subarray(0, n), o);
-    if (c.used && b.addUpdateRange) b.addUpdateRange(o, n); b.needsUpdate = true; if (c.K[k] === 'position') c.mesh.frustumCulled = false;
+    if (c.used && b.addUpdateRange) b.addUpdateRange(o, n); b.needsUpdate = true; if (c.K[k] === 'position') c.mesh.frustumCulled = false; if (FA && !c.fine) FA.touch(e.g, c.K[k]);
   }
   function bunchOff(sc) {
     for (var i = 0; i < BU.held.length; i++) BU.held[i].layers.mask = 1; BU.held.length = 0;
@@ -1284,6 +1298,16 @@
     var e = D.createElement('script'); e.src = BASE + 'fine3d.js?v=3'; e.async = true; (D.head || D.documentElement).appendChild(e);
   }
   function fineDrop(e) { var f = FI; FI = null; try { f.off(); } catch (x) {} BU.list = BU.list.filter(function (c) { return !c.fine; }); try { console.warn('real3d: light shapes only', e); } catch (x) {} }
+  // ---------------------------------------------------------------- 13. simpler shapes for what is far away
+  // The work is in far3d.js: half of the time of a picture of the whole body went into triangles smaller than a point of the
+  // screen. In light mode too. Switch: ?far=0
+  var FA = null;
+  function farStart() {
+    if (farStart.on || /[?&]far=0\b/.test(Q) || typeof Worker === 'undefined' || typeof WebAssembly === 'undefined') return; farStart.on = true;
+    W.__r3dFar = {base: BASE, k: CFG.far, three: function () { return T || findT() && T; }, busy: function () { return look() && axBusy && performance.now() < 15000; }, poke: poke, ready: function (f) { FA = f; dirty = true; poke(); }};
+    var e = D.createElement('script'); e.src = BASE + 'far3d.js?v=1'; e.async = true; (D.head || D.documentElement).appendChild(e);
+  }
+  function farDrop(e) { var f = FA; FA = null; try { f.off(); } catch (x) {} BU.list = []; dirty = true; try { console.warn('real3d: full shapes everywhere', e); } catch (x) {} }
   // ---------------------------------------------------------------- 12. the head: ears, hair, brows, lashes
   // The skin of the simulators ends at a bald head without ears. The original scan has ears, hair and brows as parts of their
   // own. head3d.js puts them on the skin when it is first shown, and they follow it: seen, see-through, cut, painted, moved.
@@ -1328,10 +1352,11 @@
     if (++SH.n >= 60) { var slow = SH.acc / SH.n > 22; SH.n = SH.acc = 0; if (slow) { SH.slow = true; ss('anat.sharp.slow', '1'); sharpSet(r, st); } }
   }
   function draw(r, self, inner, args, sc, cam) {
-    var ok = aoOk(r, sc, cam); if (!BU.n++ && (WIN || !BU.off)) trial(r); if (BU.n === 3) setTimeout(fineStart, 900);
-    if (!BU.off) try { bunchOn(r, sc, ok); } catch (e) { bunchOff(sc); bunchDrop(e); }
+    var ok = aoOk(r, sc, cam); if (!BU.n++ && (WIN || !BU.off)) trial(r); if (BU.n === 3) { setTimeout(farStart, 250); setTimeout(fineStart, 900); }
+    if (!BU.off) try { bunchOn(r, sc, ok, cam); } catch (e) { bunchOff(sc); bunchDrop(e); }
+    if (FA) try { FA.on(r, cam); } catch (e) { farDrop(e); }
     try { return ok ? aoDraw(r, self, inner, args, sc, cam) : inner.apply(self, args); }
-    finally { BU.last = BU.held.length; if (BU.on.length) bunchOff(sc); }
+    finally { if (FA) FA.off(); BU.last = BU.held.length; if (BU.on.length) bunchOff(sc); }
   }
   function attach(r) {
     if (!r || r.__r3d || typeof r.render !== 'function' || !r.domElement) return;
