@@ -867,6 +867,41 @@
       return pts[0];
     };
     // smooth shaded tube (vessel, duct, gut loop) along a polyline: wall colour, lumen colour, radius
+    // a vessel wall cut open and seen large: lining cells with nuclei, a thin sheet, then collagen with wall cells. up = the wall above the blood
+    G.wallcut = (y, up, o = {}) => {
+      const H = o.h || 220, sk = o.skip || (() => 0); ctx.save(); ctx.translate(0, y); ctx.scale(1, up ? -1 : 1);
+      const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#d38c88'); g.addColorStop(1, '#7c4046'); ctx.fillStyle = g; ctx.fillRect(-10, 0, 1020, H);
+      ctx.lineCap = 'round'; for (let j = 0; j < H / 21 - 1; j++) { ctx.strokeStyle = `rgba(248,226,178,${.6 - j * .035})`; ctx.lineWidth = 3.4; ctx.beginPath(); for (let x = -10; x <= 1010; x += 12) ctx.lineTo(x, 36 + j * 21 + Math.sin(x / 38 + j * 1.9) * 5); ctx.stroke(); }
+      for (let i = 0; i < 16; i++) { const x = (i + .3 + G.hash(i) * .5) * 64, q = 46 + G.hash(i + 30) * (H - 70); ctx.fillStyle = '#b4585e'; ctx.beginPath(); ctx.ellipse(x, q, 40, 8, .06, 0, TAU); ctx.fill(); ctx.fillStyle = '#5a2c5c'; ctx.beginPath(); ctx.ellipse(x, q, 11, 4, .06, 0, TAU); ctx.fill(); }
+      ctx.fillStyle = '#f2deb0'; ctx.fillRect(-10, 19, 1020, 5);
+      for (let i = -1; i < 12; i++) { const x = i * 92 + 46; if (sk(x)) continue; const c = ctx.createLinearGradient(0, -8, 0, 20); c.addColorStop(0, '#f8cfc8'); c.addColorStop(1, '#c97874'); ctx.fillStyle = c; ctx.strokeStyle = '#9c5054'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x - 47, 19); ctx.bezierCurveTo(x - 40, 2, x - 22, 4, x - 14, -4); ctx.quadraticCurveTo(x, -11, x + 14, -4); ctx.bezierCurveTo(x + 22, 4, x + 40, 2, x + 47, 19); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#6c3f7c'; ctx.beginPath(); ctx.ellipse(x, 5, 17, 7, 0, 0, TAU); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.ellipse(x - 5, 3, 6, 2, 0, 0, TAU); ctx.fill(); }
+      ctx.restore();
+    };
+    // high potassium: the wall of a heart muscle cell, its voltage in one beat and the ECG.
+    // o: k = potassium, shut = sodium channels stuck shut (0..5), ca = calcium given, ecg = {p, w, t, s} sizes of P, width of QRS, T, sine wave, cap = words over the ECG, la / lb = labels, pump = potassium moving in
+    G.hiK = o => {
+      const k = o.k, ca = o.ca || 0, rest = 61 * Math.log10(k / 140) + 3, thr = -65 + 11 * ca, sick = G.clamp((k - 5) / 4), eff = sick * (1 - ca * .72), my = 176;
+      // left: the surface of one heart muscle cell
+      G.bg('#0d0f16', '#05090d'); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 540, 380); ctx.clip(); let g = ctx.createLinearGradient(0, 0, 0, my); g.addColorStop(0, '#46101a'); g.addColorStop(1, '#5c1a24'); ctx.fillStyle = g; ctx.fillRect(0, 0, 540, my); g = ctx.createLinearGradient(0, my, 0, 380); g.addColorStop(0, '#c0747a'); g.addColorStop(1, '#8a3e4a'); ctx.fillStyle = g; ctx.fillRect(0, my, 540, 210);
+      for (let r = 0; r < 4; r++) for (let i = 0; i < 9; i++) { const x = i * 66 - 20 + (r % 2) * 20, y = 268 + r * 32; ctx.fillStyle = '#7a2834'; ctx.fillRect(x, y, 50, 9); ctx.fillStyle = '#e8b0a4'; ctx.fillRect(x - 10, y - 2, 6, 13); ctx.fillStyle = 'rgba(255,220,210,.3)'; ctx.fillRect(x, y + 1, 50, 2); }
+      G.membrane(-10, my, 550, my, {th: 34, core: 'rgba(230,200,120,.3)', head: '#e6ba62'});
+      const nOut = Math.round(k * 3.2); G.swarm(nOut, 3, 24, 44, 490, 88, (x, y) => G.ion(x, y, 'K', '#b48ae8', 13), 4); G.swarm(26, 9, 20, my + 40, 500, 50, (x, y) => G.ion(x, y, 'K', '#b48ae8', 11), 4);
+      const shut = (o.shut || 0) * (1 - ca); for (let i = 0; i < 5; i++) { const off = G.clamp(shut - i), x = 66 + i * 102; G.channel(x, my, {col: G.mix('#3fae78', '#8a8f98', off), open: 1 - off, h: 66, w: 50, x: off > .5}); if (off < .5 && i % 2 === 0) G.flow(3, 40 + i, u => [x, my - 50 + u * 105], .5, (X, Y, j, u) => G.dot(X, Y, 6, '#ffd166', 6, 1 - off)); }
+      if (ca > .05) for (let i = 0; i < 9; i++) G.ion(40 + i * 57, my - 30 + (i % 2) * 7, 'Ca', '#9ae6b4', 14, ca);
+      ctx.restore(); G.text(16, 24, 'Blood', {fs: 16, col: '#ffc4cc', al: 'left'}); G.text(16, 356, 'Inside the heart muscle cell', {fs: 16, col: '#ffe0dc', al: 'left'});
+      G.label(66, my, 'Sodium channel', 150, 250, {a: o.la || 0}); G.label(66, my, 'Sodium channel stuck shut', 170, 250, {a: (o.lb || 0) * (1 - ca), col: '#ffb4b4'}); G.label(270, my - 28, 'Calcium on the surface', 270, 250, {a: ca, col: '#9ae6b4'});
+      // right: voltage of the cell during one beat
+      G.later(() => { const X = 575, W = 400, y0 = 330, y = v => y0 - (v + 100) / 145 * 270; ctx.save(); ctx.fillStyle = '#081019'; ctx.fillRect(X - 14, 14, W + 28, 366); G.taken(X - 14, 14, W + 28, 30);
+        const curve = (r, th, up, dur, col, w) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(X, y(r)); ctx.lineTo(X + 60, y(r)); ctx.lineTo(X + 60 + 10 + (1 - up) * 46, y(-25 + 60 * up)); const x1 = X + 74 + (1 - up) * 46; ctx.bezierCurveTo(x1 + 30, y(12 * up), x1 + dur * .6, y(8 * up), x1 + dur * .75, y(-15)); ctx.bezierCurveTo(x1 + dur * .92, y(-40), x1 + dur * .95, y(r), x1 + dur + 14, y(r)); ctx.lineTo(X + W, y(r)); ctx.stroke(); };
+        curve(-90, -65, 1, 235, 'rgba(170,190,205,.4)', 3); for (const [v, c] of [[rest, '#8fd4e8'], [thr, '#ffd166']]) { ctx.setLineDash([8, 7]); ctx.strokeStyle = c; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(X, y(v)); ctx.lineTo(X + W, y(v)); ctx.stroke(); } ctx.setLineDash([]); curve(rest, thr, 1 - eff * .8, 235 - sick * 45, '#ff8f98', 5); ctx.restore();
+        G.text(X + W / 2, 36, 'Voltage of the cell in one beat', {fs: 16, col: '#dbe9f2'}); G.text(X + W, y(thr) - 14, 'Threshold ' + thr.toFixed(0) + ' mV', {fs: 15, col: '#ffd166', al: 'right'}); G.text(X + W, y(rest) + 18, 'Resting ' + rest.toFixed(0) + ' mV', {fs: 15, col: '#8fd4e8', al: 'right'}); });
+      // bottom: the ECG
+      const e = ca > .5 ? {p: .5, w: .035, t: .5, s: 0} : o.ecg, gs = (p, c, w) => Math.exp(-(((p - c) / w) ** 2)), run = G.turn('ecg', .9);
+      G.later(() => { ctx.save(); ctx.fillStyle = '#081a14'; ctx.fillRect(0, 398, 1000, 202); ctx.strokeStyle = 'rgba(120,220,170,.13)'; ctx.lineWidth = 1; for (let i = 0; i <= 40; i++) { ctx.beginPath(); ctx.moveTo(i * 25, 398); ctx.lineTo(i * 25, 600); ctx.stroke(); } for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.moveTo(0, 398 + i * 25); ctx.lineTo(1000, 398 + i * 25); ctx.stroke(); } ctx.restore();
+        G.wave(0, 520, 1000, 88, u => { const p = ((u * 4 + run) % 1 + 1) % 1, n = .14 * e.p * gs(p, .16, .03) - .1 * gs(p, .3 - e.w * 1.6, .012 + e.w * .3) + (1 - e.w * 3) * gs(p, .3, e.w) - .22 * gs(p, .3 + e.w * 1.9, .014 + e.w * .4) + e.t * gs(p, .56 + e.w * .5, e.t > .6 ? .038 : .06); return n * (1 - e.s) + e.s * Math.sin(p * TAU) * .62; }, eff > .8 ? '#ff6a6a' : eff > .3 ? '#ffd166' : '#6cf09a', 4); });
+      G.text(500, 418, ca > .5 ? 'QRS narrow again' : o.cap, {fs: 18, col: '#e8f6fa', top: 1}); G.text(985, 584, 'Potassium ' + k.toFixed(1) + ' mEq/L', {fs: 18, col: '#ffb0b0', al: 'right', top: 1});
+      if (o.pump > .05) { G.channel(472, my, {col: '#3ac08a', open: .6, h: 70, w: 58, alpha: o.pump}); G.flow(5, 61, u => [472, 30 + u * 190], .4, (x, y, i, u) => G.ion(x, y, 'K', '#b48ae8', 13, o.pump * Math.min(1, (1 - u) * 4))); G.label(472, my, 'Insulin speeds up the pump', 390, 300, {a: o.pump, col: '#9ae6b4'}); }
+    };
     G.duct = (pts, r, o = {}) => {
       const wall = o.wall || '#b5555f', lum = o.lum || '#4a1218', a = o.a ?? 1;
       ctx.save(); ctx.globalAlpha *= a; ctx.lineCap = o.cap || (o.solid ? 'round' : 'butt'); ctx.lineJoin = 'round';
