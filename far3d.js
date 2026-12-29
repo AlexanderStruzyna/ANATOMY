@@ -122,7 +122,7 @@
   function on(r, cam) {
     if (hide || !done || !cam || !cam.isCamera) return; T = T || H.three(); if (!T) return; single = 0;
     for (var i = 0; i < LIST.length; i++) {
-      var o = LIST[i], g = o.geometry, s = g.__far, l, a; if (!s || s.state !== 2 || o.layers.mask === 0 || s.in || g.index !== s.I || g.drawRange.start || g.drawRange.count !== Infinity || !shown(o) || o.material.wireframe) continue;
+      var o = LIST[i], g = o.geometry, s = g.__far, l, a; if (!s || s.state !== 2 || o.layers.mask === 0 || H.held(o) || s.in || g.index !== s.I || g.drawRange.start || g.drawRange.count !== Infinity || !shown(o) || o.material.wireframe) continue;
       if (!right(s)) { s.L = null; F.ver++; continue; }
       if (!g.boundingBox) g.computeBoundingBox(); l = s.l = level(g.boundingBox, o.matrixWorld, r, cam, s.l || 0); if (!l || !(a = s.L[l])) continue;
       while (l > 1 && s.L[l - 1] === a) l--; if (!s.at[l]) s.at[l] = new T.BufferAttribute(a, 1); s.o = o; s.in = true; g.index = s.at[l]; IN.push(s); single++;

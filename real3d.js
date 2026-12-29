@@ -131,13 +131,15 @@
     heart: {cats: {wall: 'heart', pap: 'heart', node: null}},
     lungs: {cats: {lobe: 'lung', pleura: null}},                  // the lobes draw their lobules themselves (R3D_BARE) and take the wet film and the light
     'brain-sim': {def: 'brain', film: 0.7},
+    // see-through parts that may be drawn together (section 9), from the inside out
+    musculoskeletal: {see: {cartilage: 1, tendon: 2, nerve: 2, vessel: 2, organ: 3, node: 3, membrane: 4}},
     // the body around the organs, see section 8: [lowest opacity that still counts as the normal look, layer from the inside out]
     renal: {win: {bone: [0.3, 2], cartilage: [0.3, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.25, 1], gut: [0.25, 1], gland: [0.25, 1]}},
     digestive: {win: {bone: [0.3, 2], cartilage: [0.3, 2], muscle: [0.25, 2], tendon: [0.4, 2], lung: [0.15, 1]}},
     vascular: {win: {bone: [0.25, 2], tooth: [0.25, 2], cartilage: [0.25, 2], organ: [0.3, 1], gut: [0.3, 1], gland: [0.3, 1], brain: [0.5, 1]}},
-    endocrine: {win: {bone: [0.2, 2], cartilage: [0.2, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.4, 1], gut: [0.2, 1], gland: [0.4, 1], brain: [0.2, 1], heart: [0.4, 1], vessel: [0.6, 1], lung: [0.1, 1], fat: [0.4, 2]}}
+    endocrine: {own: true, win: {bone: [0.2, 2], cartilage: [0.2, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.4, 1], gut: [0.2, 1], gland: [0.4, 1], brain: [0.2, 1], heart: [0.4, 1], vessel: [0.6, 1], lung: [0.1, 1], fat: [0.4, 2]}}
   };
-  var CFG = SIMS[SIM] || {}, WIN = !SAFE && CFG.win || null;
+  var CFG = SIMS[SIM] || {}, WIN = !SAFE && CFG.win || null, SEE = !SAFE && CFG.see || null;
   if (CFG.cats) for (var ck in CFG.cats) { CATS[ck] = CFG.cats[ck]; delete BROAD[ck]; }
 
   // names. PRE is asked before the category words: things that are never tissue, whatever category they sit in.
@@ -284,7 +286,7 @@
 
   // ---------------------------------------------------------------- 3. the shader
   var TAG = 'r3d8', GEN = 0;      // GEN: one more each time the look is switched. three.js keeps the shaders of a material by name; found again under the old name they came back without our pictures (brown organs)
-  var V_DECL = '\nvarying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nattribute vec4 r3dAx;\nattribute vec3 r3dQ;\nattribute vec4 r3dK;\nattribute float r3dT;\nuniform float r3dTh;\nuniform float r3dPx;\nvarying float vR3dW;\nvarying float vR3dS;\nvarying vec3 vR3dK;\nvarying float vR3dL;\nvarying float vR3dR;\nvarying float vR3dE;\nuniform float r3dBk;\n#ifdef R3D_BODY\nuniform vec4 r3dSp[ ' + SPOTS + ' ];\nuniform vec2 r3dSq[ ' + SPOTS + ' ];\nvarying vec2 vR3dH;\n#endif\n';     // r3dK: section 9
+  var V_DECL = '\nvarying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nattribute vec4 r3dAx;\nattribute vec3 r3dQ;\nattribute vec4 r3dK;' + (CFG.own ? '\nattribute vec3 r3dO;' : '') + '\nattribute float r3dT;\nuniform float r3dTh;\nuniform float r3dPx;\nvarying float vR3dW;\nvarying float vR3dS;\nvarying vec3 vR3dK;\nvarying float vR3dL;\nvarying float vR3dR;\nvarying float vR3dE;\nuniform float r3dBk;\n#ifdef R3D_BODY\nuniform vec4 r3dSp[ ' + SPOTS + ' ];\nuniform vec2 r3dSq[ ' + SPOTS + ' ];\nvarying vec2 vR3dH;\n#endif\n';     // r3dK: section 9
   // Under the skin: thin face muscles and nerves lie so close to it that bits of them came through. While the skin of the body
   // is shown, everything else counts as r3dBk cm deeper than it is (only for what covers what; its place in the picture stays).
   // Thin lines. A nerve, a small artery or a tendon seen from far away is thinner than one point of the screen. The graphics chip then
@@ -303,7 +305,7 @@
     '  bool r3f = r3l > 0.1 && r3dAx.w < -0.1, r3m = r3dAx.w > 0.15 && r3dAx.w < 0.9; vR3dL = r3m && r3l > 0.1 ? 1.0 : 0.0; vR3dR = r3m ? ( r3dAx.w - 0.5 ) / 0.3 : 0.0; vR3dE = ( 0.76 - sqrt( r3l ) ) / 0.12;\n' +
     '  vec3 r3r = r3f ? ( r3dAx.w > -0.5 ? vec3( 1.0, 0.0, 0.0 ) : r3dAx.w > -0.8 ? vec3( 0.0, 1.0, 0.0 ) : vec3( 0.0, 0.0, 1.0 ) ) : ( abs( r3a.z ) < 0.9 ? vec3( 0.0, 0.0, 1.0 ) : vec3( 1.0, 0.0, 0.0 ) );\n' +
     '  vec3 r3t = normalize( cross( r3a, r3r ) + vec3( 1e-6, 0.0, 1e-6 ) );\n' +
-    '  vec3 r3b = cross( r3t, r3a ); vec3 r3p = position * r3s;\n' +
+    '  vec3 r3b = cross( r3t, r3a ); vec3 r3p = ' + (CFG.own ? '( position - r3dO )' : 'position') + ' * r3s;\n' +
     '  vR3dP = r3f ? r3dQ * r3s : vec3( dot( r3p, r3t ), dot( r3p, r3a ), dot( r3p, r3b ) );\n' +
     '  vR3dN = vec3( dot( normal, r3t ), dot( normal, r3a ), dot( normal, r3b ) );\n' +
     '  if ( vR3dL > 0.5 ) { r3t = cross( r3a, normal ) * r3dQ.z; r3b = normal; vR3dP = vec3( r3dQ.xy * r3s, 0.0 ); vR3dN = vec3( 0.0, 0.0, 1.0 ); }\n' +      // laid fibers: the picture lies on the surface itself
@@ -839,7 +841,7 @@
     PTS.length = ALLM.length = 0;
     sc.traverse(function (o) {
       if (!o.isMesh || !o.geometry) { if (o.isPoints && o.material) PTS.push(o); return; } if (o.frustumCulled && !o.isInstancedMesh) ALLM.push(o);
-      var mm = o.material; if (!mm) return; if (FI && lk) FI.see(o); if (FA) FA.see(o);
+      var mm = o.material; if (!mm) return; if (FI && lk) FI.see(o); if (FA) FA.see(o); if (mm.side === 2 && mm.transparent === true) twoSides(mm, r);
       if (Array.isArray(mm)) for (var i = 0; i < mm.length; i++) one(o, mm[i], flip); else one(o, mm, flip);
     });
     if (T && !BU.off) try { bunchSort(r); } catch (e) { bunchDrop(e); }
@@ -860,6 +862,21 @@
     if (s.K && s.K.key === 'eye' && !(o.userData && o.userData.head)) EYES.push(o);
     if (s.K && s.K.key === 'skin' && FSIM.test(SIM) && !(o.userData && o.userData.head)) { var bs = o.geometry.boundingSphere; if (!bs) { o.geometry.computeBoundingSphere(); bs = o.geometry.boundingSphere; } if (bs.radius > 20) SKN.push(o); }
     if (s.K && look()) if (s.K.d.ax) wantAxis(o.geometry, nameOf(o), s.K.key); else if (s.K.d.rad && !o.geometry.attributes.aC) wantAxis(o.geometry, '', 'rad');
+  }
+  // A see-through part with two sides is drawn in two steps by three.js, the far side first, and for each of them it looks for the
+  // right shader anew: a long text of some 200 settings is put together and compared, up to 20 times a picture in the lungs and the
+  // bones. Here both shaders are remembered as they were in the last picture and handed over, as long as nothing else has changed.
+  var DRAWS = false;
+  function twoSides(m, r) {
+    if (m.__r3dTwo || m.forceSinglePass !== false || !r || !r.properties) return; m.__r3dTwo = 1; var S = [null, null], last = -1, P = r.properties;
+    Object.defineProperty(m, 'needsUpdate', {configurable: true, set: function (v) {
+      if (v !== true) return; var s = this.side, p, q;
+      if (!DRAWS || s > 1 || !(p = P.get(this)).currentProgram) { this.version++; S[0] = S[1] = null; last = -1; return; }
+      if (last >= 0 && last !== s && p.__version === this.version && p.uniformsList) { q = S[last] || (S[last] = {}); q.p = p.currentProgram; q.u = p.uniformsList; q.a = p.numClippingPlanes; q.b = p.numIntersection; q.c = p.toneMapping; q.d = p.outputColorSpace; q.e = p.envMap; q.f = p.fog; q.g = p.lightsStateVersion; q.h = p.vertexAlphas; q.i = p.uniforms; q.j = p.receiveShadow; }
+      last = s; q = S[s];
+      if (q && q.i === p.uniforms && q.a === p.numClippingPlanes && q.b === p.numIntersection && q.c === p.toneMapping && q.d === p.outputColorSpace && q.e === p.envMap && q.f === p.fog && q.g === p.lightsStateVersion && q.h === p.vertexAlphas && p.__version === this.version) { p.currentProgram = q.p; p.uniformsList = q.u; }
+      else this.version++;
+    }});
   }
   var SOLID = WIN ? 0.79 : 0.995;                      // around organs that are drawn as windows, a nearly solid part is solid
   function solidNow(m) { return !!(m.userData && typeof m.userData.solid === 'function' && m.userData.solid()); }      // a simulator's own word on it
@@ -1149,19 +1166,23 @@
   }
   function r14() { return AO.n > 0 && !AO.bad && !AO.off; }      // is it this file that draws?
   function goal14() { var o = W.__X3D && W.__X3D.controls || W.__stage && W.__stage.ctl; if (o && o.target) return o.target; try { if (typeof ORB !== 'undefined' && ORB.tg) return ORB.tg; } catch (e) {} return null; }
-  function pace(r, cam, w, h) {
-    r.__r3dPace = performance.now(); if (PC.fix) return PC.k = Math.min(1, PC.fix);
-    var t = now14(), d = t - PC.t, R = r.getPixelRatio(), H = h / R, f = cam.isPerspectiveCamera ? cam.fov * Math.PI / 360 : 0.3, p = cam.position, q = cam.quaternion, px = 0, L, g; PC.t = t; if (!PC.t0) PC.t0 = t;
-    if (R !== PC.R) {                                    // how far each level may go, in screen points: 2 are as sharp as before, a phone can show 3
-      PC.R = R; PC.lo = R >= 1.9 ? 1.25 / R : R > 1 ? Math.max(0.7, 1.05 / R) : 0.72; PC.hi = R > 2.05 ? 2 / R : 1; PC.clo = R > 2.05 ? 1.8 / R : R >= 1.9 ? 0.8 : 1;
-      PC.go = level14(Math.max(PC.lo, Math.min(PC.hi, +ss('anat.pace') / R || PC.hi))); PC.calm = level14(1);
-    }
+  function moving(r, cam) {                              // is the model being moved? Asked before every picture, in light mode too
+    var t = now14(), R = r.getPixelRatio(), H = tall(r) / R, f = cam.isPerspectiveCamera ? cam.fov * Math.PI / 360 : 0.3, p = cam.position, q = cam.quaternion, px = 0, g;
     var o = goal14() || {x: p.x * 0.5, y: p.y * 0.5, z: p.z * 0.5}, far = Math.max(0.1, Math.sqrt(Math.pow(p.x - o.x, 2) + Math.pow(p.y - o.y, 2) + Math.pow(p.z - o.z, 2))), was = PC.p;
     if (was) px = Math.max(                              // by how many points has the picture turned, come closer or slid since the last one?
       Math.acos(Math.min(1, Math.abs(q.x * was[0] + q.y * was[1] + q.z * was[2] + q.w * was[3]))) * H, Math.abs(far - was[7]) / far * H * 0.5,
       Math.sqrt(Math.pow(o.x - was[4], 2) + Math.pow(o.y - was[5], 2) + Math.pow(o.z - was[6], 2)) / far * H * 0.5 / Math.tan(f));
     PC.p = [q.x, q.y, q.z, q.w, o.x, o.y, o.z, far];
-    if (px > 0.3) PC.last = t; g = t - PC.last < 160; if (g !== PC.going) { PC.going = g; PC.L.length = 0; } L = g ? PC.go : PC.calm;
+    if (px > 0.3) PC.last = t; g = t - PC.last < 160; if (g !== PC.going) { PC.going = g; PC.L.length = 0; } if (g && SIM === 'musculoskeletal') rest14();
+  }
+  function pace(r, cam, w, h) {
+    r.__r3dPace = performance.now(); if (PC.fix) return PC.k = Math.min(1, PC.fix);
+    var t = now14(), d = t - PC.t, R = r.getPixelRatio(), L, g = PC.going; PC.t = t; if (!PC.t0) PC.t0 = t;
+    if (R !== PC.R) {                                    // how far each level may go, in screen points: 2 are as sharp as before, a phone can show 3
+      PC.R = R; PC.lo = R >= 1.9 ? 1.25 / R : R > 1 ? Math.max(0.7, 1.05 / R) : 0.72; PC.hi = R > 2.05 ? 2 / R : 1; PC.clo = R > 2.05 ? 1.8 / R : R >= 1.9 ? 0.8 : 1;
+      PC.go = level14(Math.max(PC.lo, Math.min(PC.hi, +ss('anat.pace') / R || PC.hi))); PC.calm = level14(1);
+    }
+    L = g ? PC.go : PC.calm;
     if (d > 0 && d < 260 && !D.hidden && t - PC.t0 > (g ? 1500 : 5000)) {
       PC.L.push(d);
       if (PC.L.length >= (g ? 10 : 30)) {                // the two or three longest do not count: a hiccup is not a slow device
@@ -1198,12 +1219,12 @@
   function winOn(r, self, inner, sc, cam, w, h, hs) {
     var i, o, m, s, u, g, w1 = 0, k, L = []; if (!cam.isPerspectiveCamera) return false; winN++; if (!winV) winV = new T.Vector3();
     for (i = 0; i < CTX.length + BU.on.length; i++) {
-      o = i < CTX.length ? CTX[i] : BU.on[i - CTX.length]; m = o.material; s = m && m.__r3d; if (!s || !s.K || o.__r3dH === BU.n || !shown(o)) continue; k = WIN[s.K.key]; if (!k) continue;
+      o = i < CTX.length ? CTX[i] : BU.on[i - CTX.length]; m = o.material; s = m && m.__r3d; if (!s || !s.K || o.__r3dH === BU.mark || !shown(o)) continue; k = WIN[s.K.key]; if (!k) continue;
       if (s.win !== winN) {                                // the first part with this material in this picture
         if (m.transparent !== true || !(m.opacity >= k[0]) || m.opacity >= (k[1] > 1 ? 0.995 : 0.79)) continue;
         u = r.properties.get(m).uniforms; if (!u || !u.r3dW) continue;         // not drawn yet, or by a shader without the window
         if (!s.twin) { s.twin = Object.create(m); Object.defineProperty(s.twin, 'id', {value: 1e6 + m.id}); s.twin.opacity = 3; s.twin.depthWrite = false; blend(s.twin); s.deep = Object.create(m); Object.defineProperty(s.deep, 'id', {value: 2e6 + m.id}); s.deep.opacity = 4; s.deep.transparent = false; s.deep.depthWrite = true; s.deep.colorWrite = false; s.deep.blending = T.NoBlending; }
-        WM.push(m, m.opacity, m.depthWrite, m.blending, m.blendSrc, m.blendDst, m.blendSrcAlpha, m.blendDstAlpha); s.win = winN;
+        u = r.properties.get(m).currentProgram; s.pr = u && u.id || 0; WM.push(m, m.opacity, m.depthWrite, m.blending, m.blendSrc, m.blendDst, m.blendSrcAlpha, m.blendDstAlpha); s.win = winN;
         m.opacity = 2; m.depthWrite = false; blend(m);
       }
       g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); if (k[1] < 2) w1++;
@@ -1215,11 +1236,11 @@
       o = WO[i].o; o.renderOrder = WO[i].l * 1e7 + 2e5 + i;
       if (!own(o, '__r3dT')) { o.__r3dT = Object.create(o); o.__r3dT.children = []; }
       g = o.__r3dT; g.material = WO[i].s.twin; g.renderOrder = o.renderOrder + 5e5; L.push(g);
-      if (!own(o, '__r3dD')) { o.__r3dD = Object.create(o); o.__r3dD.children = []; } g = o.__r3dD; g.material = WO[i].s.deep; g.renderOrder = WO[i].l * 1e7 + i; L.push(g);
+      if (!own(o, '__r3dD')) { o.__r3dD = Object.create(o); o.__r3dD.children = []; } g = o.__r3dD; g.material = WO[i].s.deep; g.renderOrder = WO[i].l * 1e7 + WO[i].s.pr; L.push(g);      // (leaves only a depth: in the order of the shaders)
     }
     // organs that are see-through themselves leave no depth behind: a plain stand-in of each goes into the copy
     for (i = 0; i < SUB.length + BU.on.length; i++) {
-      o = i < SUB.length ? SUB[i] : BU.on[i - SUB.length]; m = o.material; if (o.__r3dH === BU.n || i >= SUB.length && m.__r3d.win === winN) continue;
+      o = i < SUB.length ? SUB[i] : BU.on[i - SUB.length]; m = o.material; if (o.__r3dH === BU.mark || i >= SUB.length && m.__r3d.win === winN) continue;
       if (!(m && m.transparent === true && m.opacity >= 0.5 && m.depthTest !== false && m.colorWrite !== false && !m.wireframe && o.layers.test(cam.layers) && shown(o))) continue;
       if (!solidNow(m)) { WP.push(o); continue; }
       // a see-through vessel full of blood: its far wall is drawn solid and dark, so that the bones behind it do not shine through
@@ -1285,11 +1306,13 @@
   // For the picture the parts step aside (their layer mask) and the bundles are drawn; everything else (picking, highlights,
   // hiding a part, a new color or width of a vessel) keeps working on the parts themselves. Before every picture a bundle
   // looks at its parts: one that is hidden, looks different or has moved is left out of the bundle and drawn by itself.
+  // Hormones: each gland swells and shrinks around its own middle and therefore has a place of its own. There the places are added
+  // to the copied points, r3dO keeps them for the tissue picture, and a gland that has changed its size is drawn by itself.
   // See-through parts have to be drawn one by one, far to near, so only solid ones and those of section 8 are bundled.
   // Bundles are put together in the pauses between pictures, a few at a time, and only when a picture asked for them.
   // Switch: ?bunch=0 in the address.
-  var BU = W.__BU = {all: [], list: [], on: [], held: [], n: 0, off: SAFE || /[?&]bunch=0\b/.test(Q) || typeof WeakMap !== 'function', box: null, wait: 0, tick: 0};
-  var UIDS = BU.off ? null : new WeakMap(), uidN = 0, KINDS = {}, kindN = 0;
+  var BU = W.__BU = {all: [], list: [], on: [], held: 0, n: 0, off: SAFE || /[?&]bunch=0\b/.test(Q) || typeof WeakMap !== 'function', box: null, wait: 0, tick: 0, t: 0, run: 0, turn: 0, K: 3, mark: 1, chg: true, par: null, keep: [], out: null, now: []};
+  var UIDS = BU.off ? null : new WeakMap(), uidN = 0, KINDS = {}, kindN = 0, sortN = 0;
   // the shader values that three keeps for every material; any other one belongs to a simulator or to this file and is compared by
   // itself (a simulator marks a value that this look does not use with r3dOwn: true)
   var STDU = /^(diffuse|emissive|specular\w*|opacity|\w*[mM]ap\w*|roughness|metalness|ior|clearcoat\w*|sheen\w*|iridescence\w*|transmission\w*|thickness|attenuation\w*|anisotropy\w*|fog\w*|ambientLight\w*|lightProbe|directional\w*|spot\w*|point\w*|rect\w*|hemi\w*|ltc\w*|reflectivity|refractionRatio|bump\w*|normal\w*|displacement\w*|receiveShadow|toneMapping\w*|alphaTest|shininess|clippingPlanes|uvTransform|uv2Transform)$/;
@@ -1304,11 +1327,24 @@
     g[f] = {n: n, i: g.index && g.index.of || g.index, t: t ? kind(t) : 0}; return g[f].t;
   }
   function kindOfMat(m, props) {                         // which materials can stand in for each other: same shader, same extra values, same finish
-    var c = m.__r3dS, p, u, k, t; if (c && c.v === m.version) return c.t;
+    var c = m.__r3dS, p, u, k, t, i; if (c && c.n === sortN) return c.t;
     p = props.get(m); u = p.uniforms; if (!p.currentProgram || !u) return 'm' + m.id;       // not drawn yet
-    t = 'p' + uid(p.currentProgram); for (k in u) if (!STDU.test(k) && !(u[k] && u[k].r3dOwn)) t += '.' + uid(u[k]);
+    if (!c || c.v !== m.version || c.u !== u) { c = m.__r3dS = {v: m.version, u: u, L: [], n: 0, t: 0}; for (k in u) if (u[k] && typeof u[k] === 'object' && !STDU.test(k)) { c.L.push(u[k]); if (!u[k].__r3dM) u[k].__r3dM = m.id; else if (u[k].__r3dM !== m.id) u[k].__r3dM = -1; } }
+    t = 'p' + uid(p.currentProgram); for (i = 0; i < c.L.length; i++) if (!c.L[i].r3dOwn) t += '.' + (c.L[i].__r3dM === -1 ? 'u' + uid(c.L[i]) : says(c.L[i].value));      // -1: one value for many materials (a clock)
     t += '/' + [m.side, m.roughness, m.metalness, uid(m.normalMap), uid(m.roughnessMap), uid(m.envMap), m.envMapIntensity, m.clearcoat, m.clearcoatRoughness, m.sheen, m.sheenRoughness, m.sheenColor && m.sheenColor.getHex(), m.ior, m.specularIntensity, m.specularColor && m.specularColor.getHex(), m.stencilWrite, m.stencilRef, m.polygonOffset, m.polygonOffsetFactor].join();
-    m.__r3dS = {v: m.version, t: kind(t)}; return m.__r3dS.t;
+    c.n = sortN; return c.t = kind(t);
+  }
+  function says(v) {                                     // what a shader value says, as text
+    if (!v || typeof v !== 'object') return String(v); if (v.isTexture) return 't' + uid(v); if (v.isColor) return v.r + ',' + v.g + ',' + v.b; if (v.elements) return Array.prototype.join.call(v.elements);
+    if (v.x !== undefined) return v.x + ',' + v.y + ',' + v.z + ',' + v.w; if (v.length !== undefined && v.length < 65) { for (var i = 0, t = ''; i < v.length; i++) t += says(v[i]) + ';'; return t; } return 'o' + uid(v);
+  }
+  function alike(a, b) {                                 // the same question for two values, without making anything
+    if (a === b) return true; if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || a.isTexture || b.isTexture) return false; var i;
+    if (a.isColor) return a.r === b.r && a.g === b.g && a.b === b.b; if (a.elements) { a = a.elements; b = b.elements; if (!b) return false; } else if (a.x !== undefined) return a.x === b.x && a.y === b.y && a.z === b.z && a.w === b.w;
+    if (a.length === undefined || a.length !== b.length || a.length > 64) return false; for (i = 0; i < a.length; i++) if (!alike(a[i], b[i])) return false; return true;
+  }
+  function glance(a, b) {                                // the same in short, for a part that has just been compared: what a highlight, a fading or a cut changes
+    return a.opacity === b.opacity && a.transparent === b.transparent && a.visible === b.visible && a.depthWrite === b.depthWrite && a.colorWrite === b.colorWrite && a.emissiveIntensity === b.emissiveIntensity && a.emissive.r === b.emissive.r && a.emissive.g === b.emissive.g && planes(a.clippingPlanes, b.clippingPlanes);
   }
   function planes(a, b) { if (a === b) return true; var n = a ? a.length : 0, i; if (n !== (b ? b.length : 0)) return false; for (i = 0; i < n; i++) if (a[i] !== b[i]) return false; return true; }
   function looks(a, b) {                                 // do two materials look alike right now, but for the color?
@@ -1318,24 +1354,30 @@
       a.clearcoat === b.clearcoat && a.clearcoatRoughness === b.clearcoatRoughness && a.sheen === b.sheen && a.sheenRoughness === b.sheenRoughness && a.stencilWrite === b.stencilWrite && a.stencilRef === b.stencilRef && a.stencilFunc === b.stencilFunc && a.stencilZPass === b.stencilZPass &&
       a.polygonOffset === b.polygonOffset && a.polygonOffsetFactor === b.polygonOffsetFactor && a.polygonOffsetUnits === b.polygonOffsetUnits && a.alphaTest === b.alphaTest && a.vertexColors === b.vertexColors && a.flatShading === b.flatShading && planes(a.clippingPlanes, b.clippingPlanes);
   }
-  function sameShader(e, m, R, props) {                  // the same shader with the same extra values; asked again only after a change
-    if (e.m === m && e.R === R && e.mv === m.version && e.Rv === R.version) return e.ok;
-    var p = props.get(m), q = props.get(R), u = p.uniforms, w = q.uniforms, k, ok = !!(p.currentProgram && u && w) && p.__version === m.version && q.__version === R.version;
-    if (!ok) { e.m = null; return false; }               // three has not seen the change yet: by itself once more
-    ok = p.currentProgram === q.currentProgram; if (ok) for (k in u) if (u[k] !== w[k] && !STDU.test(k) && !(u[k] && u[k].r3dOwn)) { ok = false; break; }
-    e.m = m; e.R = R; e.mv = m.version; e.Rv = R.version; return e.ok = ok;
+  // The same shader (asked again only after a change) with extra values that say the same right now: a bone that breaks, a part
+  // that gets a tint or a cut has values of its own from that moment on and is drawn by itself.
+  function sameShader(e, m, R, props) {
+    if (!(e.m === m && e.R === R && e.mv === m.version && e.Rv === R.version)) {
+      var p = props.get(m), q = props.get(R), u = p.uniforms, w = q.uniforms, k, ok = !!(p.currentProgram && u && w) && p.__version === m.version && q.__version === R.version;
+      if (!ok) { e.m = null; return false; }             // three has not seen the change yet: by itself once more
+      e.W = null; ok = p.currentProgram === q.currentProgram; if (ok) for (k in u) if (u[k] !== w[k] && !STDU.test(k) && !(u[k] && u[k].r3dOwn)) { if (!u[k] || !w[k]) { ok = false; break; } (e.W || (e.W = [])).push(u[k], w[k]); }
+      e.m = m; e.R = R; e.mv = m.version; e.Rv = R.version; e.ok = ok;
+    }
+    if (e.ok && e.W) for (var i = 0; i < e.W.length; i += 2) if (!alike(e.W[i].value, e.W[i + 1].value)) return false;
+    return e.ok;
   }
   function bunchSort(r) {                                // after every look through the scene: which parts belong together
-    var M = new Map(), out = [], i, o, t, k, q, old = {}, fresh = false;
+    var M = new Map(), out = [], i, o, t, k, q, old = {}, fresh = false; sortN++;
     for (i = 0; i < BU.all.length; i++) {
       o = BU.all[i]; if (o.isInstancedMesh || o.isSkinnedMesh || o.isBatchedMesh || own(o, 'onBeforeRender') || own(o, 'onAfterRender') || !(t = kindOfGeo(o.geometry))) continue;
       k = kindOfMat(o.material, r.properties) + '/' + t + '/' + o.renderOrder + (o.castShadow ? 'c' : '') + (o.receiveShadow ? 'r' : '');
+      if (seen9(o.material)) k += '/see' + o.material.opacity;
       if (!look() && o.material.transparent === true && !walled(o.material)) { t = o.geometry; if (!t.boundingSphere) t.computeBoundingSphere(); t = t.boundingSphere.center; k += '/' + Math.round(t.x / 22) + ',' + Math.round(t.y / 22) + ',' + Math.round(t.z / 11); }      // light mode, glass: only neighbors, so that front and back ribs keep their places among the organs
       if (!(q = M.get(k))) M.set(k, q = {L: [], h: 0}); q.L.push(o); q.h = (q.h * 31 + o.id * 7 + o.geometry.id) | 0;
     }
     BU.list.forEach(function (c) { old[c.key] = (old[c.key] || []).concat(c); });
     M.forEach(function (q, k) {
-      var L = q.L, key = k + '/' + L.length + '/' + q.h, c = null, i, n = 0; if (L.length < (look() ? 8 : 4)) return;
+      var L = q.L, key = k + '/' + L.length + '/' + q.h, c = null, i, n = 0; if (L.length < (look() ? 5 : 4)) return;
       if (old[key]) { out = out.concat(old[key]); delete old[key]; return; }
       L = L.map(function (o) { var g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); return {o: o, y: (g.boundingBox.min.y + g.boundingBox.max.y) / 2}; }).sort(function (a, b) { return a.y - b.y; });
       for (i = 0; i < L.length; i++) {
@@ -1344,7 +1386,7 @@
       }
     });
     for (k in old) if (k !== 'fine') old[k].forEach(function (c) { if (c.mesh) c.mesh.geometry.dispose(); });
-    if (fresh) BU.wait = performance.now() + 700; BU.list = FI ? out.concat(bunchFine(r, old.fine || [])) : out;
+    if (fresh) BU.wait = performance.now() + 700; BU.list = FI ? out.concat(bunchFine(r, old.fine || [])) : out; bunchTurns();
   }
   // Detailed shapes (section 11) come a few at a time. Each is drawn by itself first; once nothing new has come for a second,
   // those that are not in a bundle yet make new ones. A bundle that has lost most of its parts is given up.
@@ -1372,96 +1414,151 @@
   function bunchMake(c) {                                // copy the parts of one bundle together
     var nv = 0, ni = 0, g = new T.BufferGeometry(), A = c.P[0].geometry.attributes, box = new T.Box3();
     if (c.P.some(function (o) { return kindOfGeo(o.geometry) !== c.geo || !!o.geometry.index.of !== !!c.fine; })) { c.want = false; dirty = true; return; }       // changed since (new fiber courses): sorted again first
-    c.G = c.P.map(function (o) { var q = o.geometry; if (!q.boundingBox) q.computeBoundingBox(); box.union(q.boundingBox); var e = {g: q, ix: q.index, at: q.attributes, v: nv, n: q.attributes.position.count, A: [], ver: [], cr: -1, cg: -1, cb: -1, m: null, R: null, mv: 0, Rv: 0, ok: false}; nv += e.n; ni += c.fine ? FI.most(q) : q.index.count; return e; });
+    var par = c.P[0].parent, own9 = !!CFG.own && !A.aC && c.P.every(function (o) { return o.parent === par; }) && c.P.some(function (o) { return !o.position.equals(c.P[0].position); }); c.base = own9 ? par : null;
+    c.G = c.P.map(function (o) { var q = o.geometry; if (!q.boundingBox) q.computeBoundingBox(); box.union(own9 ? q.boundingBox.clone().translate(o.position) : q.boundingBox); var e = {p: own9 ? o.position.clone() : null, g: q, ix: q.index, at: q.attributes, v: nv, n: q.attributes.position.count, A: [], ver: [], cr: -1, cg: -1, cb: -1, m: null, R: null, mv: 0, Rv: 0, ok: false}; nv += e.n; ni += c.fine ? FI.most(q) : q.index.count; return e; });
     c.K = Object.keys(A);
     c.K.forEach(function (k) {
       var a = A[k], b = new T.BufferAttribute(new a.array.constructor(nv * a.itemSize), a.itemSize, a.normalized);
-      c.G.forEach(function (e) { var q = e.g.attributes[k]; b.array.set(q.array.length === q.count * q.itemSize ? q.array : q.array.subarray(0, q.count * q.itemSize), e.v * a.itemSize); e.A.push(q); e.ver.push(q.version); });
+      c.G.forEach(function (e) { var q = e.g.attributes[k]; b.array.set(q.array.length === q.count * q.itemSize ? q.array : q.array.subarray(0, q.count * q.itemSize), e.v * a.itemSize); e.A.push(q); e.ver.push(q.version); if (own9 && k === 'position') shift(b.array, e.v * 3, e.n, e.p); });
       g.setAttribute(k, b);
     });
+    if (own9) { var O = new T.BufferAttribute(new Float32Array(nv * 3), 3); c.G.forEach(function (e) { shift(O.array, e.v * 3, e.n, e.p); }); g.setAttribute('r3dO', O); }
     if (!c.same) g.setAttribute('r3dK', new T.BufferAttribute(new Uint8Array(nv * 4), 4, true));
     g.setIndex(new T.BufferAttribute(new Uint32Array(3), 1)); g.boundingBox = box; c.X = []; c.l = 0; c.most = ni; g.boundingSphere = box.getBoundingSphere(new T.Sphere());
-    var o = c.P[0], b = c.mesh = new T.Mesh(g, o.material); b.name = 'r3d bundle'; b.userData.ghost = true; b.matrixAutoUpdate = false; b.raycast = function () {}; b.renderOrder = c.ro; b.frustumCulled = o.frustumCulled; b.castShadow = o.castShadow; b.receiveShadow = o.receiveShadow;
+    var o = c.P[0], b = c.mesh = new T.Mesh(g, o.material); c.see = seen9(o.material); b.name = 'r3d bundle'; b.userData.ghost = true; b.matrixAutoUpdate = false; b.raycast = function () {}; b.renderOrder = c.ro + c.see * 1e-3; b.frustumCulled = o.frustumCulled; b.castShadow = o.castShadow; b.receiveShadow = o.receiveShadow;
     c.V = new Uint8Array(c.P.length);
   }
+  function shift(a, i, n, p) { for (n = i + n * 3; i < n; i += 3) { a[i] += p.x; a[i + 1] += p.y; a[i + 2] += p.z; } }
+  function placed(o, p) { var a = o.position, q = o.quaternion, s = o.scale; return a.x === p.x && a.y === p.y && a.z === p.z && q._x === 0 && q._y === 0 && q._z === 0 && s.x === 1 && s.y === 1 && s.z === 1; }
   function paint(c, e, k) {                              // the color of a part, on its points (the root of it, which keeps dark colors fine in 8 bits)
     var b = c.mesh.geometry.attributes.r3dK, a = b.array, i = e.v * 4, z = i + e.n * 4, r = Math.round(Math.sqrt(Math.min(Math.max(k.r, 0), 1)) * 255), g = Math.round(Math.sqrt(Math.min(Math.max(k.g, 0), 1)) * 255), q = Math.round(Math.sqrt(Math.min(Math.max(k.b, 0), 1)) * 255);
     for (; i < z; i += 4) { a[i] = r; a[i + 1] = g; a[i + 2] = q; }
     if (c.used && b.addUpdateRange) b.addUpdateRange(e.v * 4, e.n * 4); b.needsUpdate = true; e.cr = k.r; e.cg = k.g; e.cb = k.b;
   }
   function samePlace(a, b) { if (a === b) return true; a = a.elements; b = b.elements; for (var i = 14; i >= 0; i--) if (a[i] !== b[i]) return false; return true; }
+  function samePose(a, b) { var p = a.position, q = b.position, u = a.quaternion, v = b.quaternion, s = a.scale, t = b.scale; return p.x === q.x && p.y === q.y && p.z === q.z && u._x === v._x && u._y === v._y && u._z === v._z && u._w === v._w && s.x === t.x && s.y === t.y && s.z === t.z; }
   function members(c, props) {                           // which parts of a bundle go together in this picture: their number
-    var P = c.P, G = c.G, V = c.V, tries = 0, R, j, o, e, m, n, q, bad, miss, par, pv, at;
+    var P = c.P, G = c.G, V = c.V, tries = 0, was = c.was, R0 = was ? c.R : null, W = c.V0 || (c.V0 = new Uint8Array(P.length)), R, j, o, e, m, n, q, bad, miss, par, pv, at, L, chg = false; W.set(V); c.deep = ((c.deep || 0) + 1) % 4;
     for (;;) {
-      R = P[c.r].material; par = at = null; pv = false; n = bad = 0; miss = -1;
+      R = P[c.r].material; par = at = L = null; pv = false; n = bad = 0; miss = -1;
       for (j = 0; j < P.length; j++) {
         o = P[j]; e = G[j]; if (o.parent !== par) { par = o.parent; pv = !!par && shown(par); }
         q = pv && o.visible && o.geometry === e.g && (c.fine ? e.g.attributes === e.at : e.g.index === e.ix) && o.layers.mask === 1 && o.renderOrder === c.ro && e.g.drawRange.count === Infinity;
-        if (q && (m = o.material) !== R && (c.same || !m || !m.__r3d || !looks(m, R) || !sameShader(e, m, R, props))) { q = false; bad++; if (miss < 0) miss = j; }
-        if (q) { if (!at) at = o.matrixWorld; else if (!samePlace(o.matrixWorld, at)) q = false; }
+        if (q && (m = o.material) !== R && (c.same || !m || !m.__r3d || !(W[j] && R === R0 && c.deep ? glance(m, R) : looks(m, R)) || !sameShader(e, m, R, props))) { q = false; bad++; if (miss < 0) miss = j; }
+        if (q && c.base) {                               // still at the place that was added to its points?
+          if (par !== c.base || !o.matrixAutoUpdate || !placed(o, e.p)) q = false; else { at = par.matrixWorld; c.at0 = -1; if (was) o.updateWorldMatrix(false, false); }
+        } else if (q) {                                  // where does it stand? three.js has not walked past the parts of a bundle (aside)
+          if (!at) { at = o.matrixWorld; L = o; c.at0 = j; }
+          else if (o.parent === L.parent && o.matrixAutoUpdate && L.matrixAutoUpdate) { if (!samePose(o, L)) q = false; else if (!samePlace(o.matrixWorld, at)) o.matrixWorld.copy(at); }
+          else { if (was) o.updateWorldMatrix(false, false); if (!samePlace(o.matrixWorld, at)) q = false; }
+        }
         if (q) n++; V[j] = q ? 1 : 0;
       }
       if (bad <= n || ++tries > 2) break; c.r = miss;    // most of them look like another one: that one leads
     }
+    for (j = 0; j < V.length; j++) if (V[j] !== W[j]) { chg = true; break; } if (chg || c.at !== at) { BU.chg = true; if (was) c.live = 30; }
     c.R = R; c.at = at; return n;
   }
   function old(c) {                                      // has a part got a new kind of value on its points (tendon, fibers) since it was copied? (a part that shows its other shape right now has nothing to say)
-    for (var j = 0, k, n, g; j < c.P.length; j++) { g = c.P[j].geometry; if (!!g.index.of !== !!c.fine) continue; n = 0; for (k in g.attributes) n++; if (n !== c.K.length) return true; }
-    return false;
+    for (var j = c.o9 || 0, z = Math.min(c.P.length, j + (c.used ? 16 : 1e4)), k, n, g; j < z; j++) { g = c.P[j].geometry; if (!!g.index.of !== !!c.fine) continue; n = 0; for (k in g.attributes) n++; if (n !== c.K.length) return true; }
+    c.o9 = j < c.P.length ? j : 0; return false;           // (16 parts at a time)
+  }
+  // Asking 1,500 parts for every picture whether they are still the same takes a phone several milliseconds. While the model is
+  // being moved, or in a simulator that draws all the time anyway, only every third to sixth bundle is asked in a picture, so a part
+  // that is hidden or changes its look follows within a tenth of a second. A bundle in which something is going on is asked every
+  // time. (Bones draws only when something has changed, so there the last picture has to be right: it asks all of them unless a
+  // finger is moving the model.)
+  function bunchTurn() {
+    var t = performance.now(), d = t - BU.t; BU.t = t; BU.run = d < 80 ? BU.run + 1 : 0; BU.turn = (BU.turn + 1) % BU.K;
+    return BU.run > 6 && (PC.going || SIM !== 'musculoskeletal' && look());
+  }
+  function bunchTurns() {                                // the same number of parts for each turn
+    var n = 0, B = [], L = BU.list.slice(), i, k; L.forEach(function (c) { n += c.P.length; }); BU.K = Math.max(3, Math.min(6, Math.round(n / 220))); for (i = 0; i < BU.K; i++) B.push(0); BU.chg = true;
+    L.sort(function (a, b) { return b.P.length - a.P.length; }).forEach(function (c) { k = B.indexOf(Math.min.apply(null, B)); c.turn = k; B[k] += c.P.length; });
   }
   function bunchOn(r, sc, ok, cam) {
-    var i, j, k, c, m, s, e, a, h, V, first = 0;
+    var i, j, k, c, m, s, e, a, h, V, first = 0, some = bunchTurn(), D = BU.now; D.length = 0;
     for (i = 0; i < BU.list.length; i++) {
       c = BU.list[i]; if (c.P.length < 4 || !c.P[c.r].material) continue;
-      if (c.mesh && old(c)) { c.mesh.geometry.dispose(); BU.list.splice(i--, 1); dirty = true; continue; }
+      if (some && c.used && c.ok === ok && !(c.live > 0) && c.turn !== BU.turn) { if (c.in) { D.push(c); BU.on.push(c.mesh); } continue; }      // as in the last picture
+      c.was = c.in; c.in = false; c.ok = ok; if (c.live > 0) c.live--;
+      if (c.mesh && old(c)) { c.mesh.geometry.dispose(); BU.list.splice(i--, 1); dirty = BU.chg = true; continue; }
       if (!c.mesh) {                                     // asked for as soon as a few of its parts are on screen
         for (j = k = 0; j < c.P.length && k < 4; j++) if (shown(c.P[j]) && fit(c.P[j].material, ok) && !!c.P[j].geometry.index.of === !!c.fine) k++;
         if (k > 3) { c.want = true; bunchLater(); } continue;
       }
       if (!c.used && first > 2) continue;                // the graphics chip gets at most three new ones in a picture
-      if (members(c, r.properties) < 4 || !fit(c.R, ok)) continue;
+      if (members(c, r.properties) < 4 || !fit(c.R, ok)) { if (c.was) BU.chg = true; continue; } if (!c.was) BU.chg = true;
       var l = FA && !c.fine ? c.l = FA.level(c.mesh.geometry.boundingBox, c.at, r, cam, c.l || 0) : 0;
-      for (h = l ? FA.ver : 0, j = 0, V = c.V; j < V.length; j++) {
+      if (c.see) inOrder(c, cam);
+      for (h = (l ? FA.ver : 0) + (c.og || 0) * 977, j = 0, V = c.V; j < V.length; j++) {
         h = (h * 33 + (V[j] ? 2 + c.G[j].g.index.version + (c.fine ? c.G[j].g.index.count : 0) : 1)) | 0; if (!V[j]) continue; e = c.G[j];
-        for (k = 0; k < c.K.length; k++) { a = e.g.attributes[c.K[k]]; if (a !== e.A[k] || a.version !== e.ver[k]) { fresh(c, e, k, a); e.A[k] = a; e.ver[k] = a.version; } }
-        if (!c.same) { m = c.P[j].material.color; if (m.r !== e.cr || m.g !== e.cg || m.b !== e.cb) paint(c, e, m); }
+        for (k = 0; k < c.K.length; k++) { a = e.g.attributes[c.K[k]]; if (a !== e.A[k] || a.version !== e.ver[k]) { fresh(c, e, k, a); e.A[k] = a; e.ver[k] = a.version; if (c.used) c.live = 30; } }
+        if (!c.same) { m = c.P[j].material.color; if (m.r !== e.cr || m.g !== e.cg || m.b !== e.cb) { paint(c, e, m); if (c.used) c.live = 30; } }
       }
       var X = c.X[l], g = c.mesh.geometry, w = 0, y, v, q;  // the triangles of the visible parts, one list for each level of far3d.js
       if (!X || X.h !== h) {                             // another choice of visible parts
         for (j = 0; j < V.length; j++) if (V[j]) { q = l && FA.list(c.G[j].g, l); w += q ? q.length : c.G[j].g.index.count; }
         if (!X || X.at.array.length < w) X = c.X[l] = {at: new T.BufferAttribute(new Uint32Array(l ? Math.ceil(w * 1.1) : Math.max(w, c.most)), 1)}; X.h = h; X.n = w; w = 0; var x = X.at.array;
-        for (j = 0; j < V.length; j++) if (V[j]) { y = c.G[j].g.index; v = c.G[j].v; q = l && FA.list(c.G[j].g, l); if (q) for (k = 0; k < q.length; k++) x[w++] = q[k] + v; else for (q = y.array, k = 0; k < y.count; k++) x[w++] = q[k] + v; }
+        for (var z = 0; z < V.length; z++) if (V[j = c.ord ? c.ord[z] : z]) { y = c.G[j].g.index; v = c.G[j].v; q = l && FA.list(c.G[j].g, l); if (q) for (k = 0; k < q.length; k++) x[w++] = q[k] + v; else for (q = y.array, k = 0; k < y.count; k++) x[w++] = q[k] + v; }
         X.at.needsUpdate = true;
       }
       if (g.index !== X.at) g.index = X.at; if (g.drawRange.count !== X.n) g.setDrawRange(0, X.n);
-      for (j = 0; j < V.length; j++) if (V[j]) { c.P[j].layers.mask = 0; c.P[j].__r3dH = BU.n; BU.held.push(c.P[j]); }
-      if (!c.used) { c.used = true; first++; } c.mesh.matrixWorld = c.at; c.mesh.material = c.R; BU.on.push(c.mesh);
+      if (!c.used) { c.used = true; first++; } c.mesh.matrixWorld = c.at; c.mesh.material = c.R; c.in = true; D.push(c); BU.on.push(c.mesh);
     }
-    if (!BU.on.length) return;
+    if (!BU.on.length) { BU.mark++; BU.held = 0; BU.chg = true; return; }
+    aside(D);
     if (WIN && !look()) {                                // light mode: the far walls of the vessels, one drawing step for a bundle
       for (i = 0, j = BU.on.length; i < j; i++) if (walled(BU.on[i].material)) BU.on.push(wall(BU.on[i]));
-      if (BU.on.length > j) for (i = 0; i < SUB.length; i++) if ((c = SUB[i]).__r3dH !== BU.n && c.material && c.geometry.attributes.aC && walled(c.material) && shown(c)) BU.on.push(wall(c));
+      if (BU.on.length > j) for (i = 0; i < SUB.length; i++) if ((c = SUB[i]).__r3dH !== BU.mark && c.material && c.geometry.attributes.aC && walled(c.material) && shown(c)) BU.on.push(wall(c));
     }
     if (!BU.box) { BU.box = new T.Object3D(); BU.box.name = 'r3d bundles'; BU.box.updateMatrixWorld = function () {}; }
     BU.box.children = BU.on; sc.children.push(BU.box); BU.box.parent = sc;
   }
+  // The parts in the bundles are taken out of the lists that three.js walks through (place of each part, is it in view?): for
+  // this picture their parents have only the other children. The short lists are kept until something changes. One part of each
+  // bundle stays, with an empty layer mask: its place, which three.js works out before it draws, is the place of the bundle.
+  function aside(D) {
+    var L = BU.par, i, j, c, q, o, a, n = BU.mark, ok = !!L && !BU.chg;
+    if (ok) for (i = 0; ok && i < L.length; i++) { q = L[i]; a = q.p.children; if (a.length !== q.n) ok = false; else for (j = 0; j < a.length; j++) if (a[j] !== q.a[j]) { ok = false; break; } }
+    if (!ok) {
+      n = ++BU.mark; L = BU.par = []; BU.keep.length = BU.held = 0; BU.chg = false;
+      for (i = 0; i < D.length; i++) for (c = D[i], j = 0; j < c.P.length; j++) if (c.V[j]) {
+        o = c.P[j]; o.__r3dH = n; BU.held++; q = o.parent; if (j === c.at0 || o.children.length || !q || q.isScene) { o.__r3dJ = n; BU.keep.push(o); continue; }
+        if (q.__r3dP !== n) { q.__r3dP = n; L.push({p: q, n: 0, a: null, rest: null, was: null}); }
+      }
+      for (i = 0; i < L.length; i++) { q = L[i]; q.a = q.p.children.slice(); q.n = q.a.length; q.rest = q.a.filter(function (o) { return o.__r3dH !== n || o.__r3dJ === n; }); }
+    }
+    for (i = 0; i < L.length; i++) { q = L[i]; q.was = q.p.children; q.p.children = q.rest; } BU.out = L;
+    for (i = 0; i < BU.keep.length; i++) BU.keep[i].layers.mask = 0;
+  }
   // Light mode has no windows. Glass bones are all of one color, so their order among each other does not show; vessels get their
   // far wall, as in section 8, which hides whatever lies behind them. Other see-through parts are drawn one by one there.
   var GLASS = {bone: 1, cartilage: 1};
+  // Full look: small see-through parts of the joints (SIMS.see). They are drawn far to near inside their bundle, as three.js
+  // does it with single parts, and put in order again after each 10 degrees of a turn.
+  function seen9(m) { var s = m && m.__r3d; return SEE && look() && s && s.K && m.transparent === true && m.opacity < 0.995 && SEE[s.K.key] || 0; }
+  function inOrder(c, cam) {
+    var e = cam.matrixWorld.elements, l = 1 / (Math.sqrt(e[8] * e[8] + e[9] * e[9] + e[10] * e[10]) || 1), x = e[8] * l, y = e[9] * l, z = e[10] * l, d = c.ax, i, n = c.P.length, was;
+    if (d && d[0] * x + d[1] * y + d[2] * z > 0.985) return; c.ax = [x, y, z]; was = c.ord; if (!c.far) c.far = new Float32Array(n);
+    for (i = 0; i < n; i++) { var q = c.G[i].g.boundingBox; c.far[i] = (q.min.x + q.max.x) * x + (q.min.y + q.max.y) * y + (q.min.z + q.max.z) * z; }
+    c.ord = Array.from(c.far.keys()).sort(function (a, b) { return c.far[a] - c.far[b]; }); if (was && c.ord.some(function (v, i) { return v !== was[i]; })) c.og = (c.og || 0) + 1;
+  }
   function walled(m) { return !!WIN && m.transparent === true && m.opacity >= 0.5 && solidNow(m); }
   function fit(m, ok) {                                  // solid right now, or drawn as a window or with a far wall by section 8.
-    var s = m && m.__r3d; return !!s && m.visible && (m.transparent === false || !look() && !!s.K && (GLASS[s.K.key] === 1 || walled(m)) || !!(ok && AO.snapFb && !AO.noSnap && WIN && s.K && (WIN[s.K.key] ? m.opacity >= WIN[s.K.key][0] : solidNow(m))));
+    var s = m && m.__r3d; return !!s && m.visible && (m.transparent === false || seen9(m) > 0 || !look() && !!s.K && (GLASS[s.K.key] === 1 || walled(m)) || !!(ok && AO.snapFb && !AO.noSnap && WIN && s.K && (WIN[s.K.key] ? m.opacity >= WIN[s.K.key][0] : solidNow(m))));
   }
   function fresh(c, e, k, a) {                           // a part has a new color, width ...: the same in the bundle
-    var g = c.mesh.geometry, b = g.attributes[c.K[k]], o = e.v * a.itemSize, n = Math.min(a.count, e.n) * a.itemSize; b.array.set(a.array.length === n ? a.array : a.array.subarray(0, n), o);
+    var g = c.mesh.geometry, b = g.attributes[c.K[k]], o = e.v * a.itemSize, n = Math.min(a.count, e.n) * a.itemSize; b.array.set(a.array.length === n ? a.array : a.array.subarray(0, n), o); if (e.p && c.K[k] === 'position') shift(b.array, o, n / 3, e.p);
     if (c.used && b.addUpdateRange) b.addUpdateRange(o, n); b.needsUpdate = true; if (c.K[k] === 'position') c.mesh.frustumCulled = false; if (FA && !c.fine) FA.touch(e.g, c.K[k]);
   }
   function bunchOff(sc) {
-    for (var i = 0; i < BU.held.length; i++) BU.held[i].layers.mask = 1; BU.held.length = 0;
+    if (BU.out) { for (var k = 0; k < BU.out.length; k++) BU.out[k].p.children = BU.out[k].was; BU.out = null; }
+    for (var i = 0; i < BU.keep.length; i++) BU.keep[i].layers.mask = 1;
     if (BU.box) { i = sc.children.lastIndexOf(BU.box); if (i >= 0) sc.children.splice(i, 1); BU.box.parent = null; }
     BU.on = [];
   }
-  function bunchDrop(e) { BU.off = true; BU.err = String(e && e.stack || e); BU.list = []; BU.all.length = 0; try { console.warn('real3d: parts are drawn one by one', e); } catch (x) {} }
+  function bunchDrop(e) { BU.off = true; BU.mark++; BU.err = String(e && e.stack || e); BU.list = []; BU.all.length = 0; try { console.warn('real3d: parts are drawn one by one', e); } catch (x) {} }
   // ---------------------------------------------------------------- 11. detailed shapes for what is seen up close
   // The work is in fine3d.js, which is loaded after the first pictures, so that opening a simulator takes no longer for it.
   // Not in light mode, on a device that has shown trouble, or when the visitor asked the browser to save data. Switch: ?fine=0
@@ -1480,8 +1577,8 @@
   var FA = null;
   function farStart() {
     if (farStart.on || /[?&]far=0\b/.test(Q) || typeof Worker === 'undefined' || typeof WebAssembly === 'undefined') return; farStart.on = true;
-    W.__r3dFar = {tall: tall, base: BASE, k: CFG.far, wide: /[?&]line=0\b/.test(Q) ? 0 : WIDE, thin: THIN, three: function () { return T || findT() && T; }, busy: function () { return look() && axBusy && performance.now() < 15000; }, poke: poke, ready: function (f) { FA = f; dirty = true; poke(); }};
-    var e = D.createElement('script'); e.src = BASE + 'far3d.js?v=2'; e.async = true; (D.head || D.documentElement).appendChild(e);
+    W.__r3dFar = {tall: tall, base: BASE, k: CFG.far, wide: /[?&]line=0\b/.test(Q) ? 0 : WIDE, thin: THIN, three: function () { return T || findT() && T; }, held: function (o) { return o.__r3dH === BU.mark; }, busy: function () { return look() && axBusy && performance.now() < 15000; }, poke: poke, ready: function (f) { FA = f; dirty = true; poke(); }};
+    var e = D.createElement('script'); e.src = BASE + 'far3d.js?v=3'; e.async = true; (D.head || D.documentElement).appendChild(e);
   }
   function farDrop(e) { var f = FA; FA = null; try { f.off(); } catch (x) {} BU.list = []; dirty = true; try { console.warn('real3d: full shapes everywhere', e); } catch (x) {} }
   // ---------------------------------------------------------------- 12. the head: ears, hair, brows, lashes
@@ -1563,15 +1660,24 @@
   // simulators put that plane 0.05 to 1 cm in front of the eye, for close-ups. With the whole body in view, on a phone 3 to 4 m
   // away, one step was up to 1.5 mm, and a vein on a muscle or a cut face on its organ took turns in front while the model moved.
   // So for each picture the front plane goes to just before the nearest part that can be seen, and back after it.
+  // A third of the parts is measured in each picture. For the others counts what was measured last, less the way the camera has
+  // come since and what its turn can bring closer.
+  var N15 = [], n15 = 0;
   function nearest(cam) {
-    var e = cam.matrixWorld.elements, l = Math.sqrt(e[8] * e[8] + e[9] * e[9] + e[10] * e[10]) || 1, fx = -e[8] / l, fy = -e[9] / l, fz = -e[10] / l, x = e[12], y = e[13], z = e[14], best = cam.far, stop = cam.near / 0.6, i, o, b, m, c, R, d;
-    for (i = 0; i < ALLM.length; i++) {
-      o = ALLM[i]; b = o.geometry.boundingSphere; if (!b) { o.geometry.computeBoundingSphere(); b = o.geometry.boundingSphere; if (!b) return 0; } m = o.matrixWorld.elements; c = b.center;
-      R = b.radius * Math.sqrt(Math.max(m[0] * m[0] + m[1] * m[1] + m[2] * m[2], m[4] * m[4] + m[5] * m[5] + m[6] * m[6], m[8] * m[8] + m[9] * m[9] + m[10] * m[10]));
-      d = (m[0] * c.x + m[4] * c.y + m[8] * c.z + m[12] - x) * fx + (m[1] * c.x + m[5] * c.y + m[9] * c.z + m[13] - y) * fy + (m[2] * c.x + m[6] * c.y + m[10] * c.z + m[14] - z) * fz;
-      if (!(d + R > 0)) { if (d !== d || R !== R) return 0; continue; } d -= R; if (d < best && shown(o)) { best = d; if (d <= stop) return 0; }      // (a part without a size: no guess)
+    var e = cam.matrixWorld.elements, l = Math.sqrt(e[8] * e[8] + e[9] * e[9] + e[10] * e[10]) || 1, fx = -e[8] / l, fy = -e[9] / l, fz = -e[10] / l, x = e[12], y = e[13], z = e[14], best, all = cam.far, stop = cam.near / 0.6, i, k, o, b, m, c, R, d, q;
+    n15 = (n15 + 1) % 3;
+    for (k = 0; k < 3; k++) {
+      q = N15[k]; if (q && k !== n15 && q.n === ALLM.length && q.cam === cam && BU.run > 6) { all = Math.min(all, q.best - Math.sqrt((q.x - x) * (q.x - x) + (q.y - y) * (q.y - y) + (q.z - z) * (q.z - z)) - 320 * Math.sqrt((q.fx - fx) * (q.fx - fx) + (q.fy - fy) * (q.fy - fy) + (q.fz - fz) * (q.fz - fz))); if (!(all > stop)) return 0; continue; }
+      if (!q) q = N15[k] = {}; best = cam.far; q.n = -1;
+      for (i = k; i < ALLM.length; i += 3) {
+        o = ALLM[i]; b = o.geometry.boundingSphere; if (!b) { o.geometry.computeBoundingSphere(); b = o.geometry.boundingSphere; if (!b) return 0; } m = o.matrixWorld.elements; c = b.center;
+        R = b.radius * Math.sqrt(Math.max(m[0] * m[0] + m[1] * m[1] + m[2] * m[2], m[4] * m[4] + m[5] * m[5] + m[6] * m[6], m[8] * m[8] + m[9] * m[9] + m[10] * m[10]));
+        d = (m[0] * c.x + m[4] * c.y + m[8] * c.z + m[12] - x) * fx + (m[1] * c.x + m[5] * c.y + m[9] * c.z + m[13] - y) * fy + (m[2] * c.x + m[6] * c.y + m[10] * c.z + m[14] - z) * fz;
+        if (!(d + R > 0)) { if (d !== d || R !== R) return 0; continue; } d -= R; if (d < best && shown(o)) { best = d; if (d <= stop) return 0; }      // (a part without a size: no guess)
+      }
+      q.n = ALLM.length; q.cam = cam; q.best = best; q.x = x; q.y = y; q.z = z; q.fx = fx; q.fy = fy; q.fz = fz; all = Math.min(all, best);
     }
-    return best * 0.6;
+    return all * 0.6;
   }
   function draw(r, self, inner, args, sc, cam) {
     if (!ON) return aoOk(r, sc, cam) ? aoDraw(r, self, inner, args, sc, cam) : inner.apply(self, args);
@@ -1582,11 +1688,12 @@
   var NEARER = !/[?&]near=0\b/.test(Q), TWO = null;
   function draw1(r, self, inner, args, sc, cam) {
     var ok = aoOk(r, sc, cam); if (!BU.n++ && (WIN || !BU.off)) trial(r); if (BU.n === 3) { setTimeout(farStart, 250); setTimeout(fineStart, 900); }
+    if (cam && cam.position) try { moving(r, cam); } catch (e) {}
     if (!BU.off) try { bunchOn(r, sc, ok && !AO.plain, cam); } catch (e) { bunchOff(sc); bunchDrop(e); }
     if (FA) try { FA.on(r, cam); } catch (e) { farDrop(e); }
     if (!ok) PXU.value = T && cam && r.getDrawingBufferSize && look() ? point(cam, Math.max(1, r.getDrawingBufferSize(TWO || (TWO = new T.Vector2())).y)) * Math.max(1, r.getPixelRatio() / 2) : 0;
-    try { return ok ? aoDraw(r, self, inner, args, sc, cam) : inner.apply(self, args); }
-    finally { if (FA) FA.off(); BU.last = BU.held.length; if (BU.on.length) bunchOff(sc); }
+    DRAWS = true; try { return ok ? aoDraw(r, self, inner, args, sc, cam) : inner.apply(self, args); }
+    finally { DRAWS = false; if (FA) FA.off(); BU.last = BU.on.length ? BU.held : 0; if (BU.on.length) bunchOff(sc); }
   }
   function attach(r) {
     if (!r || r.__r3d || typeof r.render !== 'function' || !r.domElement) return;
