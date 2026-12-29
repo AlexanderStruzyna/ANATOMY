@@ -1,7 +1,7 @@
 // Core viewer: loads the BodyParts3D thorax (lobes, airways, pulmonary vessels, heart, chest wall), builds realistic
 // materials, moves everything with one shared breathing/disease deformation field, and renders solid stencil-capped slices.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=675';
+import {OrbitControls} from './OrbitControls.js?v=742';
 export {THREE};
 
 export const LAYERS = [
@@ -33,7 +33,7 @@ export const U = {
   uG:{value:new THREE.Vector3(0, 1, 0)}, uLes:{value:Array.from({length:12}, v4)}, uLesK:{value:Array.from({length:12}, v4)},
   uDiff:{value:v4()}, uDiff2:{value:new THREE.Vector4(0, 0.35, 0, 0)}, uMuc:{value:[0, 0, 0, 0, 0, 0, 0, 0]}, uAcc:{value:0}, uInsp:{value:0},
   uTeach:{value:0}, uSee:{value:0}, uCT:{value:0}, uCut:{value:new THREE.Vector4(0, 0, -1, 0)}, uCutOn:{value:0}, uPAH:{value:0}, uSpasm:{value:0}, uVQon:{value:0}, uV:{value:[1, 1, 1, 1, 1]}, uQ:{value:[1, 1, 1, 1, 1]}, uRV:{value:0}, uQpa:{value:[1, 1, 1, 1, 1]},
-  uParadox:{value:0}, uCons:{value:[0, 0, 0, 0, 0]}, uFlail:{value:new THREE.Vector4(0, 0, 0, 0)}, uAbd:{value:0}, uTrach:{value:0},
+  uParadox:{value:0}, uPath:{value:1}, uCons:{value:[0, 0, 0, 0, 0]}, uFlail:{value:new THREE.Vector4(0, 0, 0, 0)}, uAbd:{value:0}, uTrach:{value:0},
 };
 
 const COL = {lobe:0xd9a19c, trach:0xe8dfd2, air:0xe2d6c6, pa:0x6d7fb8, pv:0xb24c4c, heart:0x8a2c24, aorta:0xc0574a, cava:0x4c4677,
@@ -42,21 +42,31 @@ const COL = {lobe:0xd9a19c, trach:0xe8dfd2, air:0xe2d6c6, pa:0x6d7fb8, pv:0xb24c
 const TEACH_LOBE = ['vec3(0.95,0.62,0.30)', 'vec3(0.35,0.80,0.45)', 'vec3(0.30,0.55,0.95)', 'vec3(0.92,0.80,0.30)', 'vec3(0.75,0.40,0.90)'];
 
 // ---------------------------------------------------------------- shared GLSL
+// Random numbers come from the small 3D picture that real3d.js keeps (one look instead of 8 hashes, 8 or 27 instead of 24 or 81 for
+// the cell patterns); where it is missing they are worked out. HEAD goes in front of every shader that uses NOISE.
+let HEAD = '';
+function noiseHead() { const nz = window.Real3D && window.Real3D.noise ? window.Real3D.noise(THREE, renderer) : null; if (!nz) return; U.r3dNz = nz; HEAD = '#define R3D_NZ 1\nuniform highp sampler3D r3dNz;\n'; }
 const NOISE = `
 float hsh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
+#ifdef R3D_NZ
+float vn(vec3 p){ vec3 i=floor(p), f=p-i; return texture(r3dNz,(i+f*f*(3.0-2.0*f)+0.5)*0.03125).x; }
+vec3 rnd3(vec3 c){ return texelFetch(r3dNz,ivec3(c)&31,0).yzw; }
+#else
 float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
              mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
+vec3 rnd3(vec3 c){ return vec3(hsh(c),hsh(c+17.13),hsh(c+31.71)); }
+#endif
 float fbm(vec3 p){ return vn(p)*0.5+vn(p*2.03+3.1)*0.3+vn(p*4.07+7.7)*0.2; }
 vec2 vor(vec3 p){ vec3 i=floor(p), f=fract(p); float d1=8.0, d2=8.0;
   for(int z=-1;z<=1;z++) for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec3 g=vec3(float(x),float(y),float(z));
-    vec3 o=vec3(hsh(i+g),hsh(i+g+17.13),hsh(i+g+31.71)); vec3 r=g+o-f; float d=dot(r,r);
+    vec3 r=g+rnd3(i+g)-f; float d=dot(r,r);
     if(d<d1){ d2=d1; d1=d; } else if(d<d2) d2=d; }
   return vec2(sqrt(d1),sqrt(d2)); }
 // the same from the 8 cells around the point only, a third of the work: enough for the lobule outlines on the lung surface
 vec2 vor8(vec3 p){ vec3 i=floor(p-0.5), f=p-i; float d1=9.0, d2=9.0;
   for(int z=0;z<2;z++) for(int y=0;y<2;y++) for(int x=0;x<2;x++){ vec3 o=vec3(float(x),float(y),float(z)), g=i+o;
-    vec3 r=o+0.5+(vec3(hsh(g),hsh(g+17.13),hsh(g+31.71))-0.5)*0.75-f; float d=dot(r,r);
+    vec3 r=o+0.5+(rnd3(g)-0.5)*0.75-f; float d=dot(r,r);
     if(d<d1){ d2=d1; d1=d; } else if(d<d2) d2=d; }
   return vec2(sqrt(d1),sqrt(d2)); }
 `;
@@ -115,7 +125,7 @@ vec3 midDef(vec3 p, float k){ float sg=p.x<0.0?-1.0:1.0; float b=0.5*(uBr.x+uBr.
 // pathology colouring shared by the lung surface and the lung cut face
 const PATH = `
 uniform vec4 uLes[12]; uniform vec4 uLesK[12]; uniform vec4 uDiff,uDiff2; uniform float uHi[5]; uniform float uT; uniform vec3 uG; uniform vec2 uCol,uFluT; uniform float uLob[5],uTeach,uCT; uniform float uCons[5];
-uniform float uVQon; uniform float uV[5]; uniform float uQ[5];
+uniform float uPath; uniform float uVQon; uniform float uV[5]; uniform float uQ[5];
 // V/Q map: green = matched, red/purple = low V/Q or shunt (perfused, not ventilated), blue = high V/Q or dead space (ventilated, not perfused)
 vec3 vqCol(vec3 p, int lobe, float dens){
   float dep = clamp(0.5 - dot(p,uG)/16.0, 0.0, 1.0);
@@ -138,6 +148,7 @@ vec3 lesCol(float ty){
 }
 // returns how dense (airless) the tissue is at p: 0 aerated .. 1 solid; colors col
 float lungPath(vec3 p, int lobe, inout vec3 col, inout float rough, inout float bh){
+  if(uPath<0.5) return 0.0;                                 // a healthy lung
   float dens=0.0;
   int side = lobe<3?0:1;
   float dep = clamp(0.5 - dot(p,uG)/16.0, 0.0, 1.0);        // 0 non-dependent .. 1 most dependent
@@ -280,7 +291,7 @@ function makeMat(cat) {
     if (cat === 'lobe') body += `
       // cut face of the lung: spongy parenchyma, or CT densities
       if(!gl_FrontFacing && uCutOn>0.5){ }`;
-    sh.fragmentShader = NOISE + bumpChunk() + (cat === 'lobe' ? PATH : 'uniform float uTeach,uSee,uCT; uniform float uMuc[8]; uniform float uSpasm,uAcc,uInsp,uAbd;')
+    sh.fragmentShader = HEAD + NOISE + bumpChunk() + (cat === 'lobe' ? PATH : 'uniform float uTeach,uSee,uCT; uniform float uMuc[8]; uniform float uSpasm,uAcc,uInsp,uAbd;')
       + 'uniform float uCutOn; varying vec4 vAw; varying vec3 vOP; varying vec3 vWP;\n'
       + (cat === 'lobe' ? 'uniform float uSee; uniform vec2 uFlu;\n' : '')
       + (cat === 'pleura' ? 'uniform vec2 uFlu,uFluT,uCol; uniform vec3 uG; uniform float uT;\n' : '')
@@ -316,8 +327,9 @@ function envMap() {
 export async function init(stage, onProgress) {
   renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, stencil:true, powerPreference:'high-performance'});
   if (!renderer.getContext()) throw new Error('WebGL is not available in this browser');
+  noiseHead();
   renderer.debug.onShaderError = (gl, prog, vs, fs) => { const log = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || ''); emit('error', 'Graphics shader failed: ' + log.slice(0, 400)); };
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=675').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=742').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
   renderer.localClippingEnabled = true;
   stage.prepend(renderer.domElement);
@@ -360,7 +372,7 @@ export async function init(stage, onProgress) {
 }
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=675')).unpackMesh('lungs.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=742')).unpackMesh('lungs.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   try {
     const res = await fetch('lungs.bin?v=2');
     const ct = res.headers.get('content-type') || '';
@@ -489,7 +501,7 @@ export function buildCaps() {
     const kind = G.kind, back = kind === 0 || kind === 6;
     const cm = new THREE.ShaderMaterial({uniforms:Object.assign({}, U, {uCutP:U.uCut, uKind:{value:kind}, uLobeI:{value:G.lobe || 0}, uSide:{value:G.side || 0}, uPTX:PTXU}),
       vertexShader:'varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
-      fragmentShader:CAPFRAG, depthWrite:true, depthTest:true, depthFunc:THREE.LessEqualDepth,
+      fragmentShader:HEAD + CAPFRAG, depthWrite:true, depthTest:true, depthFunc:THREE.LessEqualDepth,
       stencilWrite:true, stencilRef:0, stencilFunc:THREE.NotEqualStencilFunc, stencilFuncMask:b, stencilWriteMask:b,
       stencilFail:THREE.ReplaceStencilOp, stencilZFail:THREE.ReplaceStencilOp, stencilZPass:THREE.ReplaceStencilOp,
       polygonOffset:true, polygonOffsetFactor:back ? 1 : -1, polygonOffsetUnits:back ? 1 : -1});
@@ -499,7 +511,7 @@ export function buildCaps() {
   // the body outline for the flat CT slice: one plane with the chest drawn by formula, behind every other cut face
   const bm = new THREE.ShaderMaterial({uniforms:Object.assign({}, U, {uCutP:U.uCut, uKind:{value:7}, uLobeI:{value:0}, uSide:{value:0}, uPTX:PTXU}),
     vertexShader:'varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
-    fragmentShader:CAPFRAG, depthWrite:true, depthTest:true, polygonOffset:true, polygonOffsetFactor:3, polygonOffsetUnits:3});
+    fragmentShader:HEAD + CAPFRAG, depthWrite:true, depthTest:true, polygonOffset:true, polygonOffsetFactor:3, polygonOffsetUnits:3});
   bodyCap = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), bm); bodyCap.renderOrder = 90; bodyCap.visible = false; capGroup.add(bodyCap);
 }
 const PTXU = {value:0}; let bodyCap = null;

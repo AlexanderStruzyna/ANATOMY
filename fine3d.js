@@ -55,7 +55,8 @@
       if (vz < -R) continue; var w = persp ? Math.max(vz, R * 0.3, 0.5) : 1, sx = p[0] / w, sy = p[5] / w; if (Math.abs(vx) * sx > 1 + R * sx || Math.abs(vy) * sy > 1 + R * sy) continue;      // out of view
       s.cm = Math.max(s.cm, k * f / (persp ? Math.max(vz - R * 0.7, vz * 0.25, 0.5) : 1)); s.now = s.cm * s.s.e;            // points of the screen in a centimeter there
     }
-    for (i = 0; i < LIST.length; i++) { s = LIST[i].geometry.__fine; if (!s || s.state < 0 || s.mark === aimed) continue; s.mark = aimed; s.px = s.now || s.px * 0.8; if (s.state || s.now > NEED) want.push(s); }
+    for (i = 0; i < LIST.length; i++) { s = LIST[i].geometry.__fine; if (!s || s.state < 0 || s.mark === aimed) continue; s.mark = aimed; if (s.now) s.far = s.now < NEED * (s.far ? 0.8 : 0.55); s.px = s.now || s.px * 0.8;      // far: seen from so far away again that the light shape does
+      if (s.state || s.now > NEED) want.push(s); }
     want.sort(function (a, b) { return b.px - a.px; });
     for (i = 0; i < want.length; i++) {                  // the most needed ones first, as many as fit: all in the middle version ...
       s = want[i]; k = s.s.mid || s.s.tri; s.fits = !i || sum + k <= MAX && all + s.s.tri <= 2 * MAX; if (s.fits) { sum += k; all += s.s.tri; } else if (s.state) drop(s);
@@ -155,7 +156,7 @@
     if (depth++ || hide) return; var t0 = performance.now(), n = 0, i, s, g; late = false;
     if (first) { pace.n++; pace.at = t0; if (!pace.on && pace.less < 9) { pace.on = true; W.requestAnimationFrame(function (t) { pace.t = t; pace.n = 0; W.requestAnimationFrame(tick); }); } }
     for (i = ON.length - 1; i >= 0; i--) {
-      s = ON[i]; if (!s) continue; g = s.g; if (s.rest > t0 || g.drawRange.start || g.drawRange.count !== Infinity) continue;
+      s = ON[i]; if (!s || first && s.far) continue; g = s.g; if (s.rest > t0 || g.drawRange.start || g.drawRange.count !== Infinity) continue;
       if (!s.used && (!first || n > GIVE)) { late = late || !!first; continue; }                   // the graphics chip gets a few new ones in each picture
       if (!fresh(s, t0)) { if (s.state < 0) { total -= s.s.tri; ON.splice(ON.indexOf(s), 1); } continue; }
       if (!s.used) { s.used = true; n += s.s.tri; came = t0; }
@@ -171,7 +172,7 @@
   W.Fine3D = {
     begin: function () { LIST.length = 0; }, see: see, aim: function (r, cam) { if (KEYS && LIST.length && cam && cam.isCamera) aim(r, cam); }, on: on, off: off,
     fine: function (g) { var s = g.__fine; return !!(!hide && s && s.state === 2 && s.used); }, calm: function () { return performance.now() - came > 900; }, tri: function (g) { return g.__fine.s.tri; }, most: function (g) { return g.__fine.full.count; },
-    stats: function () { return {list: LIST.length, ready: ON.length, drawn: ON.reduce(function (a, s) { return a + (s.used ? s.ix.count / 3 : 0); }, 0), inUse: ON.filter(function (s) { return s.used; }).length, triangles: total, asked: QUEUE.length + open, carried: carried, refused: NO, err: err, budget: Math.round(MAX), less: pace.less, pace: Math.round(pace.m)}; },
+    stats: function () { return {list: LIST.length, ready: ON.length, drawn: ON.reduce(function (a, s) { return a + (s.used ? s.ix.count / 3 : 0); }, 0), inUse: ON.filter(function (s) { return s.used && !s.far; }).length, resting: ON.filter(function (s) { return s.far; }).length, triangles: total, asked: QUEUE.length + open, carried: carried, refused: NO, err: err, budget: Math.round(MAX), less: pace.less, pace: Math.round(pace.m)}; },
     show: function (v) { hide = !v; H.changed(); },       // Fine3D.show(false): the light shapes again, to compare
     names: function () { return ON.map(function (s) { return s.s.name + ' ' + s.s.tri; }); }, set: function (m, n, g, ms) { if (m) MAX = m; if (n) NEED = n; if (g) GIVE = g; if (ms) MS = ms; pace.less = 9; camSig = ''; H.poke(); }
   };
