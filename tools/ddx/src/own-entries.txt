@@ -1,0 +1,242 @@
+# Cases that used to share a list that did not fit them (2026-12-28). US English, mg/dL.
+
+## burnshock | Low blood pressure after a major burn
+@ heart: burnshock
+- !Hidden bleeding from an injury | Jumped, fell or was in an explosion; the hemoglobin falls. Burn shock raises the hematocrit instead.
+- !Cyanide or carbon monoxide poisoning | Fire in a closed space, lactate over 8 mmol/L that does not come down with fluid, high carboxyhemoglobin on co-oximetry.
+- !Belly or chest compartment syndrome | Tense belly or stiff burned chest, rising airway pressures, urine falling although more fluid is given.
+- Septic shock | Not on the first day: fever, new confusion or a wound that changes color later in the week.
+- Heart attack or stress cardiomyopathy | Older patient or known heart disease, ECG changes, a weak wall on echo.
+= A deep burn over more than 20% of the body, shock that builds over hours with a rising hematocrit, and urine that comes back with carefully adjusted fluid.
+* Adjust the fluid to the urine every hour. Too much fluid is as dangerous as too little.
+
+## polyposis | A colon full of polyps
+@ digestive: fap
+- !Colon cancer that has already grown | Bleeding, iron deficiency, weight loss or a narrowed segment; biopsy of that spot.
+- Lynch syndrome | Colon or uterine cancer before 50 in the family, with few polyps; mismatch repair genes.
+- MUTYH-associated polyposis | 10 to 100 adenomas, both parents healthy, normal APC gene.
+- Peutz-Jeghers syndrome | Dark spots on the lips and in the mouth, hamartomas in the small bowel, intussusception.
+- Juvenile polyposis | Hamartomas that bleed in a child or teenager.
+- Inflammatory polyps | Years of ulcerative colitis; the biopsy shows inflamed tissue, not adenomas.
+= More than 100 adenomas at colonoscopy and a change in the APC gene, often with a parent who had colon cancer young.
+* The duodenum gets polyps too: it still needs endoscopy after the colon is gone.
+
+## fattyliver | Fatty liver on a scan
+@ digestive: masld
+- Alcohol-associated liver disease | AST about twice the ALT, and more than 140 g of alcohol a week in women or 210 g in men.
+- !Hepatitis C or B | Hepatitis C antibody and hepatitis B surface antigen: every adult is tested once.
+- Fat from medicines | Amiodarone, methotrexate, tamoxifen or long-term steroids.
+- Hereditary hemochromatosis | Transferrin saturation over 45% together with a high ferritin; ferritin alone is also raised in fatty liver.
+- Autoimmune hepatitis | High IgG, antinuclear and smooth muscle antibodies, ALT in the hundreds.
+- !Wilson disease | Under 40, low ceruloplasmin, tremor or a change in personality.
+= Fat in the liver plus at least one metabolic risk (overweight, diabetes or prediabetes, high blood pressure, high triglycerides, low HDL) with little alcohol.
+* The amount of scar decides the future, not the ALT: FIB-4 first, then elastography.
+
+## nelsonsyn | Skin that darkens after both adrenals were removed
+@ endocrine: nelson
+- !Too little hydrocortisone | Tired, nauseated and dizzy on standing; the skin fades again with the right dose.
+- Cushing disease that came back | Easy bruising and weak thighs again, from adrenal tissue that was left behind; high cortisol.
+- Another pituitary tumor | High prolactin or growth hormone, or no hormone at all, with a normal ACTH.
+- !Bleeding into the pituitary (apoplexy) | Sudden headache, double vision and shock: stress-dose steroids and an urgent MRI.
+- Dark skin from iron or medicines | High ferritin, minocycline or amiodarone, with a normal ACTH.
+= Very high and rising ACTH, darkening skin and a pituitary tumor that grows on MRI after both adrenals were taken out for Cushing disease.
+
+## men1fam | Kidney stones and ulcers in a young adult
+@ endocrine: men1
+- Single parathyroid adenoma | Usually over 50, one enlarged gland, nobody else in the family.
+- MEN2A | High calcium with medullary thyroid cancer and pheochromocytoma; RET gene.
+- Zollinger-Ellison syndrome alone | High gastrin with ulcers and diarrhea but normal calcium and prolactin.
+- Familial hypocalciuric hypercalcemia | Mild high calcium for life with very little calcium in the urine; no stones, no tumors.
+- !Cancer with high calcium | PTH is low, the calcium climbs within weeks.
+= Two of the three P tumors (parathyroid, pancreas or duodenum, pituitary), or one plus a parent, brother, sister or child with MEN1; the MEN1 gene confirms it.
+* High calcium is usually the first sign, and several glands are enlarged.
+
+## weightgain | Weight gain and tiredness
+@ endocrine: obesity
+- Hypothyroidism | Cold, dry skin, constipation, high TSH; it explains only a few pounds.
+- !Cushing syndrome | Thin skin, easy bruises, wide purple stretch marks, weak thighs; late-night saliva cortisol.
+- Weight gain from medicines | Antipsychotics, insulin, sulfonylureas, steroids, some antidepressants.
+- Polycystic ovary syndrome | Irregular periods, acne and facial hair.
+- !Fluid from heart, liver or kidney disease | Pounds within days, swollen legs, breathless lying flat.
+- Binge eating disorder | Large meals with loss of control at least once a week for 3 months.
+= Body mass index of 30 or more, HbA1c of 5.7 to 6.4%, and a sleep study with 5 or more breathing pauses an hour.
+* Ask everyone with obesity about snoring and sleepiness by day.
+
+## normallabor | Is this labor going well?
+@ reproductive: labour
+- False labor (Braxton Hicks) | Irregular tightening that eases with rest or water; the cervix does not change.
+- !Placental abruption | Constant pain, a hard uterus, dark blood, changes in the baby's heart rate.
+- !Arrest of labor | 6 cm or more with the water broken and no change: 4 hours with strong contractions, or 6 hours on oxytocin with weak ones.
+- !Too many contractions (tachysystole) | More than 5 in 10 minutes: turn the oxytocin down.
+- !Cord prolapse | A sudden deep drop in the baby's heart rate just after the water breaks; the cord is felt in the vagina.
+= Regular contractions that grow stronger, a cervix that keeps opening, clear fluid and a normal (category I) fetal heart tracing.
+* Before 6 cm slow progress is usually normal.
+
+## vulvarpain | Burning pain at the vaginal opening
+@ reproductive: vulvodynia
+- Yeast infection | Itching and thick white discharge; a culture proves it.
+- Genital herpes | Grouped blisters or sores; a PCR swab proves it.
+- Lichen sclerosus or lichen planus | White thin patches, cracks or raw areas; biopsy.
+- Genitourinary syndrome of menopause | Pale, dry, thin tissue after menopause or while breastfeeding; vaginal estrogen helps.
+- Tight pelvic floor muscles | Tender bands on a one-finger exam; often there as well.
+- !Vulvar cancer or precancer | A lump, sore or color change that does not heal; biopsy.
+= Pain for 3 months or more with normal skin, swabs and biopsy, brought back by the light touch of a cotton swab at the vestibule.
+
+## hypospad | Urine opening on the underside of the penis
+@ reproductive: hypospadias
+- !Difference of sex development | One or both testes cannot be felt: chromosomes, 17-hydroxyprogesterone and electrolytes before anything else.
+- Curved penis with a normal opening (chordee) | Opening at the tip, bend seen on erection.
+- Epispadias | Opening on the upper side, often with leaking urine and a gap between the pubic bones.
+- Buried or webbed penis | Normal shaft and opening hidden by skin or fat.
+= Opening on the underside, a foreskin that hangs like a hood and is missing underneath, often a downward bend, and both testes in the scrotum.
+* No circumcision: the foreskin may be needed for the repair.
+
+## aurapill | Headache with flashing lights before starting the pill
+@ reproductive: contramig
+- Migraine without aura | Throbbing headache with nausea, but no lights, tingling or speech trouble before it.
+- Tension-type headache | Tight band on both sides, no nausea.
+- !TIA or stroke | Sudden loss of vision, strength or speech, all at once instead of spreading, often without headache.
+- !Clot in a brain vein | New daily headache while on estrogen, worse lying down, seizures or blurred vision.
+- Retinal detachment | Flashes and floaters in one eye, then a curtain; no headache.
+= Zigzag lines, blind spots or tingling that spread over 5 minutes or more and fade within an hour, before or with the headache: migraine with aura.
+* With aura, no estrogen in any form (CDC category 4). Progestin-only methods and IUDs are safe choices.
+
+## lossagain | Several early pregnancy losses
+@ reproductive: recloss
+- Wrong number of chromosomes in the embryo | The most common cause of any single loss, more often from age 35; tissue test.
+- Balanced translocation in a parent | Blood test of both parents' chromosomes.
+- Uterine septum | A wall inside the uterus on 3D ultrasound or hysteroscopy.
+- Uncontrolled thyroid disease or diabetes | TSH and HbA1c.
+- Cervical insufficiency | Painless loss in the second trimester, not the first.
+= Repeated early losses, or one after 10 weeks, plus lupus anticoagulant, anticardiolipin or anti-beta-2 glycoprotein I antibodies that are positive twice, at least 12 weeks apart.
+* Low-dose aspirin and preventive heparin in the next pregnancy; no warfarin and no direct oral anticoagulant while pregnant.
+
+## turftoe | Painful big toe after a push-off
+@ musculoskeletal: turf-toe
+- !Sesamoid fracture | Sharp tenderness under the ball of the foot; an uneven gap on X-ray. A sesamoid that was always in two parts has smooth edges.
+- !Complete tear or dislocation of the joint | Sesamoids pulled back toward the heel on a standing X-ray, no strength to push off.
+- !Lisfranc injury | Pain and bruising in the middle of the foot, a gap at the first two metatarsals when standing.
+- Gout | Red, hot and swollen overnight, without an injury.
+- Hallux rigidus | Stiffness that builds over years, a bone spur on top of the joint.
+= The big toe was forced upward: swelling at its base, pain when it is bent up, and MRI that shows how much of the plantar plate is torn.
+
+## pathfx | Thigh bone that breaks while turning
+@ musculoskeletal: pathological-fracture
+- Osteoporotic hip fracture | Simple fall, older person, thin but even bone without a hole.
+- Atypical fracture on a bone medicine | Years of a bisphosphonate or denosumab, thigh ache for weeks, a straight crack that starts at a thickened outer edge.
+- !Primary bone sarcoma | One lesion and no known spread of cancer: biopsy before any nail, because the nail carries tumor cells along the bone.
+- Multiple myeloma | Punched-out holes in several bones, anemia, an M spike in blood or urine.
+- Bone infection | Fever, high CRP, weeks of pain before the break.
+= A break through a dark hole in the bone after almost no force, in someone with a cancer that spreads to bone.
+* X-ray the whole femur and check the calcium before the operation.
+
+## clubft | Newborn foot turned in and down
+@ musculoskeletal: clubfoot
+- Positional foot | Easily moved to the normal position by hand, heel comes down fully.
+- Metatarsus adductus | Only the front of the foot turns in; heel and ankle move normally.
+- !Spina bifida or tethered cord | Dimple, hair or a birthmark over the spine, weak legs.
+- !Arthrogryposis | Stiff elbows, wrists, hips and knees as well.
+- Congenital vertical talus | Rocker-bottom sole, the foot points up and out.
+= A stiff foot that cannot be brought to neutral by hand: high arch, front turned in, heel turned in and ankle pointing down.
+* Check both hips and the spine in every baby with clubfoot.
+
+## bowedshin | Bowed shin in a small child
+@ musculoskeletal: nf1-pseudarthrosis
+- Normal bow legs | Both legs, smooth outward curve in a toddler that straightens by about age 2 to 3.
+- Rickets | Wide, frayed growth plates and a high alkaline phosphatase.
+- Backward bow of the shin | Bent backward and inward at birth, straightens by itself, leaves the leg shorter.
+- !Child abuse | The story does not fit, breaks of different ages.
+- Osteogenesis imperfecta | Many breaks, blue sclerae, hearing loss in the family.
+= One shin bowed forward and outward, or a break there that never heals, with six or more café-au-lait spots: neurofibromatosis type 1.
+* Protect a bowed shin that has not broken yet with a brace.
+
+## bonebumps | Several hard lumps near the joints
+@ musculoskeletal: exostoses
+- Single osteochondroma | One lump and nobody else in the family.
+- !Chondrosarcoma in an old lump | Grows or hurts after growth has finished; cartilage cap over 2 cm thick on MRI.
+- !Osteosarcoma | One painful lump, night pain, destroyed bone.
+- Enchondromas (Ollier disease) | Cartilage tumors inside the bone, mostly in the hands and on one side.
+- Bone in a bruised muscle (myositis ossificans) | After a blow; a clear rim, not joined to the bone.
+= Many bumps near the growth plates whose bone runs straight into the bone they sit on, a parent with the same lumps, and a change in the EXT1 or EXT2 gene.
+
+## pmrheum | Stiff, sore shoulders and hips in an older adult
+@ musculoskeletal: pmr
+- !Giant cell arteritis | New headache, jaw pain on chewing, scalp tenderness or loss of vision: high-dose steroids now.
+- Rheumatoid arthritis that starts late | Swollen small joints of the hands and feet, anti-CCP antibodies.
+- Myositis or statin muscle injury | Real weakness and a high CK; in polymyalgia the CK is normal.
+- Rotator cuff tear or frozen shoulder | One side, normal CRP.
+- Hypothyroidism | Slow and cold, high TSH.
+- !Cancer, myeloma or endocarditis | Weight loss, fever, night pain, little change on prednisone.
+= Age over 50, aching on both sides, morning stiffness for more than 45 minutes, high CRP, and clear relief within days on a low dose of prednisone.
+* Ask about headache, jaw and vision at every visit.
+
+## kidelbow | Child with a swollen elbow after a fall
+@ musculoskeletal: supracondylar
+- Nursemaid's elbow | Pulled by the hand, age 1 to 4, arm held still, no swelling.
+- !Lateral condyle fracture | Swelling on the outer side; easily missed, and it runs into the joint.
+- Radial neck fracture | Pain when the forearm is turned, little swelling.
+- !Elbow dislocation with a trapped bone chip | Older child, bent elbow, a chip inside the joint.
+- !Growth plate pushed off in an infant | Under 3, soft grinding, think of abuse.
+- Joint infection | Fever and no clear injury.
+= Swelling just above the elbow, and an X-ray where the line along the front of the humerus misses the middle of the capitellum, or a fat pad shows behind the bone.
+* Check the pulse, the color of the hand and the "OK" sign before and after every splint.
+
+## alportd | Blood in the urine and hearing aids at 19
+@ renal: alport
+- Thin basement membrane disease | Blood in the urine only: normal hearing, normal kidney function in most.
+- IgA nephropathy | Red urine within a day or two of a sore throat; IgA in the biopsy.
+- Post-streptococcal glomerulonephritis | One to three weeks after a throat or skin infection, low C3, then recovery.
+- Lupus nephritis | Rash and joint pain, anti-dsDNA, low C3 and C4.
+- Kidney stones or high urine calcium | Pain, round normal red cells, no protein.
+= Blood in the urine since childhood, hearing loss for high tones, relatives on dialysis, and a change in a type IV collagen gene (COL4A3, A4 or A5).
+
+## rpfibro | Both ureters blocked without a stone
+@ renal: rpf
+- !Lymphoma or metastases | A lumpy mass behind the aorta that pushes it forward and the ureters outward; biopsy.
+- !Prostate, cervical or bladder cancer | The block sits low in the pelvis; a mass on exam.
+- !Aortic aneurysm with an inflamed wall | Wide aorta with a thick rim.
+- Stones on both sides | Colic, stones on CT.
+- Urinary retention | Full bladder on the scan; the kidneys drain after a catheter.
+= A sheet of tissue around the aorta on CT or MRI that pulls both ureters toward the middle, with a high ESR or CRP, sometimes a high IgG4.
+
+## pujblock | Flank pain after drinking a lot
+@ renal: puj
+- Kidney stone | Colic with blood in the urine, a stone on CT.
+- Wide kidney without a block (extrarenal pelvis or reflux) | Wide on ultrasound, but the MAG3 scan drains quickly.
+- !Infected blocked kidney | Fever, chills and low pressure: drain it within hours.
+- Gallstones | Right side, after fatty meals; normal kidneys.
+- Muscle strain | Hurts on movement, normal ultrasound.
+= A wide renal pelvis with a ureter of normal width, and a MAG3 scan that empties slowly even after furosemide.
+
+## stressleak | Leaking urine with a cough
+@ renal: sui
+- Overactive bladder | A sudden urge first, leaks on the way, up at night.
+- Overflow from a full bladder | Dribbling and a weak stream, much urine left after voiding; diabetes or certain medicines.
+- Urinary tract infection | New leaking with burning; urine test.
+- !Fistula from the bladder | Leaks all the time, after surgery, radiation or a difficult birth.
+- !Cauda equina syndrome | Numb saddle, weak legs, new back pain.
+= Urine that escapes at the very moment of a cough with a full bladder, and little urine left after voiding.
+
+## myotonia | Hand that will not let go
+@ nervous-system: x5_dm1
+- Myotonia congenita | Stiff since childhood, big strong muscles, loosens with repetition; no cataracts and normal face strength.
+- Myotonic dystrophy type 2 | Hips and shoulders first, muscle pain, starts in midlife.
+- Periodic paralysis | Attacks of weakness for hours with a high or low potassium.
+- Inclusion body myositis | Over 50, weak finger flexors and thighs, no stiffness on release.
+- Trigger finger | One finger catches with a click; strength is normal.
+- Hypothyroidism | Slowly relaxing reflexes and cramps, high TSH.
+= Slow release of the grip, a weak face, neck and fingers, early cataracts or balding, an affected parent, and a long CTG repeat in the DMPK gene.
+* An ECG every year: heart block and sudden death are the main dangers, and anesthesia needs special care.
+
+## upgaze | Eyes that cannot look up
+@ nervous-system: x4_parin
+- !Blocked CSF flow or a blocked shunt | Headache, vomiting, drowsiness, large ventricles; it is often the cause of this eye sign.
+- Progressive supranuclear palsy | Over 60, falls backward, looking down fails first.
+- Thyroid eye disease | Bulging eyes; the muscles are swollen on CT and block the movement.
+- Myasthenia gravis | Changes over the day, drooping lids, normal pupils.
+- !Stroke at the top of the basilar artery | Sudden, sleepy, other cranial nerve signs.
+= Upward gaze lost, pupils that tighten for near but not for light, eyes that jerk inward on trying to look up, and a lesion at the back of the midbrain or the pineal gland on MRI.
+
++ myelopathy musculoskeletal: dcm-acdf cervical-lamfusion
++ stenosis-lumbar musculoskeletal: laminectomy degen-spondy-fusion
++ stenosis-lumbar nervous-system: dspond

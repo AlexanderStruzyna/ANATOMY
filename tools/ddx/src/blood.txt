@@ -180,7 +180,7 @@
 
 ## cirrhosis | Decompensated cirrhosis
 @ blood: cirrhosis
-@ digestive: he refasc masld
+@ digestive: he refasc
 - Hepatic encephalopathy | Asterixis, trigger (bleed, infection, constipation).
 - SBP | Ascitic neutrophils over 250.
 - Hyponatremia | Low sodium from free water retention.

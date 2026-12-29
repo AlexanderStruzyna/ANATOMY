@@ -117,7 +117,6 @@
 
 ## burn-airway | Airway and breathing after a fire
 @ lungs: burn-airway
-@ heart: burnshock
 - Inhalation injury with laryngeal swelling | Enclosed-space fire, soot in the nose or mouth, singed hairs, hoarseness, stridor, face and neck burns.
 - !Carbon monoxide poisoning | Headache, confusion, a normal-looking SpO2 with a raised carboxyhemoglobin on co-oximetry.
 - !Cyanide poisoning | Lactate over 8 mmol/L after burning plastics, with a narrow arterial-venous oxygen difference.

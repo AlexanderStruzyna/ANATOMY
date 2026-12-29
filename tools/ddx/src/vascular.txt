@@ -47,7 +47,6 @@
 
 ## ali | Acute limb ischemia
 @ vascular: ali brach popan saddle ecmolimb iainj supracon sfainj
-@ musculoskeletal: supracondylar
 - DVT or phlegmasia | Swollen, blue, warm leg with pulses present (until late in phlegmasia).
 - Compartment syndrome | Tense compartment with pain on stretch, pulses usually present.
 - Low cardiac output with vasoconstriction | Both legs cool, shock.
@@ -81,7 +80,6 @@
 
 ## gca | Giant cell (temporal) arteritis
 @ vascular: gca
-@ musculoskeletal: pmr
 - Polymyalgia rheumatica alone | Shoulder and hip stiffness without headache or vision symptoms; often overlaps.
 - Migraine or tension headache | Normal ESR and CRP.
 - Trigeminal neuralgia | Shock-like facial pain.

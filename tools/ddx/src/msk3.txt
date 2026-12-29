@@ -138,7 +138,7 @@
 = Injuries that do not fit the story or development (classic metaphyseal lesions, posterior rib fractures, fractures of different ages, bruises in a non-mobile baby) with a skeletal survey, CT head and eye exam; refer to child protection.
 
 ## genetic-bone | Genetic and developmental skeletal conditions
-@ musculoskeletal: oi marfan eds achondroplasia nf1-pseudarthrosis fibrous-dysplasia exostoses scoliosis clubfoot
+@ musculoskeletal: oi marfan eds achondroplasia fibrous-dysplasia scoliosis
 - Osteogenesis imperfecta | Repeated fractures, blue sclerae, hearing loss; collagen type I gene.
 - Marfan syndrome | Tall with long limbs, lens dislocation, aortic root dilation; FBN1. Echo every patient.
 - Ehlers-Danlos (hypermobile) vs vascular | Hypermobility and dislocations in hypermobile EDS; thin skin and arterial rupture in vascular EDS (COL3A1).

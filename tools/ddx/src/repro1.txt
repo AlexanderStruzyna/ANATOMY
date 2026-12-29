@@ -37,7 +37,7 @@
 = Prolonged fetal bradycardia (most common first sign), loss of station, abdominal pain and bleeding in a trial of labor after cesarean; laparotomy.
 
 ## labor-emerg | Labor and delivery emergencies
-@ reproductive: cordprolapse dystocia inversion tachysys variable labour breech
+@ reproductive: cordprolapse dystocia inversion tachysys variable breech
 - Cord prolapse | Cord felt or seen after membranes rupture with fetal bradycardia: lift the presenting part, knee-chest position, emergency cesarean.
 - Shoulder dystocia | Turtle sign after delivery of the head: McRoberts, suprapubic pressure, then internal maneuvers (HELPERR).
 - Uterine inversion | Shock out of proportion to blood loss, fundus not palpable: replace immediately.

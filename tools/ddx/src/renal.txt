@@ -365,7 +365,6 @@
 = Sterile pyuria with acid-fast bacilli on early morning urine cultures.
 
 ## other-kid | Other kidney and bladder conditions
-@ renal: alport rpf puj sui
 - Thin basement membrane disease | Isolated hematuria without deafness.
 - Retroperitoneal lymphoma | Mass around the aorta that displaces it forward; biopsy.
 - Overactive bladder | Urgency rather than stress leakage.
