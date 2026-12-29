@@ -2,6 +2,7 @@
 // organs (repro.bin), draws the small vessels, nerves and ligaments as tubes (lines.js), and builds the pregnant uterus,
 // placenta, cord and fetus for any gestational week. Cases add overlays: masses, cysts, blood, twisted cords,
 // swelling and colour changes.
+import {closer} from '../fitview.js?v=1';
 import {smooth} from '../lump.js?v=1';
 import * as THREE from './three.module.min.js';
 
@@ -624,7 +625,7 @@ let fly = null;
 export function flyTo(target, pos, ms = 900) { fly = {t0:performance.now(), ms, a:controls.target.clone(), b:camera.position.clone(), ta:V3(target), pb:V3(pos)}; }
 export function frameBox(min, max, dir = [0, 0, 1], pad = 1.3) {
   const c = V3(min).add(V3(max)).multiplyScalar(0.5); const size = Math.max(3, V3(max).sub(V3(min)).length() * pad);
-  const d = size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.2 / Math.max(0.45, camera.aspect) : 1);
+  const d = closer(size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.2 / Math.max(0.45, camera.aspect) : 1), min, max, dir, pad, camera);
   const dn = V3(dir).normalize(), pos = c.clone().addScaledVector(dn, d);
   if (S.viewShift) {   // an info card covers the right of the view: slide the camera so the target sits left of it
     const right = new THREE.Vector3(0, 1, 0).cross(dn).normalize(), w = 2 * d * Math.tan(camera.fov * Math.PI / 360) * camera.aspect;

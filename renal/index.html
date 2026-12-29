@@ -180,6 +180,7 @@ body.full #simnav{position:absolute;top:auto;bottom:96px;right:10px;z-index:7}
 #rail .rt{height:24px;width:36px;font-size:12px}
 #rail .rs{display:none;flex-direction:column;align-items:flex-end;gap:3px;border-right:3px solid #2a4452;padding-right:6px;margin-right:16px}
 #rail.body .rs{display:flex}#rail.body.nolist .rs .full{display:none}#rail:not(.nolist) .rs .sh{display:none}
+@media(max-width:640px){#rail.body.nolist .rs{display:none}#rail:not(.nolist) .rs .sh{display:inline}#rail:not(.nolist) .rs .full{display:none}body.nmon #stage #key{display:none}}
 #rail .rst{background:rgba(8,12,16,.8);border:1px solid #2c4250;color:#cfe3ee;border-radius:7px;padding:1px 7px;font-size:11.5px;cursor:pointer;white-space:nowrap;min-height:22px}
 #rail .rst.on{background:#2bc4e0;color:#04161c;border-color:#2bc4e0;font-weight:700}
 #rail:not(.body) .rt{display:none}

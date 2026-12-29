@@ -2,6 +2,7 @@
 // nerves, thyroid and adrenal vessels and the pituitary stalk from meta.json lines, and animates hormones travelling
 // from each gland to its targets. Case states change the glands (enlarged, shrunken, overactive glow, underactive grey,
 // nodules, tumours, bleeding) so the disease is visible on the model.
+import {closer} from '../fitview.js?v=1';
 import {smooth} from '../lump.js?v=1';
 import * as THREE from './three.module.min.js';
 
@@ -610,7 +611,7 @@ let fly = null;
 export function flyTo(target, pos, ms = 900) { fly = {t0:performance.now(), ms, a:controls.target.clone(), b:camera.position.clone(), ta:V3(target), pb:V3(pos)}; }
 export function frameBox(min, max, dir = [0, 0, 1], pad = 1.3) {
   const c = new THREE.Vector3().addVectors(V3(min), V3(max)).multiplyScalar(0.5); const size = Math.max(1.2, V3(max).sub(V3(min)).length() * pad);
-  const d = size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.25 / Math.max(0.45, camera.aspect) : 1);
+  const d = closer(size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.25 / Math.max(0.45, camera.aspect) : 1), min, max, dir, pad, camera);
   flyTo(c.toArray(), c.clone().addScaledVector(V3(dir).normalize(), d).toArray());
 }
 export function frameParts(list, dir = [0, 0, 1], pad = 1.4) {

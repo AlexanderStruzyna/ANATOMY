@@ -2,6 +2,7 @@
 // (vasc.bin), builds every other named vessel as a tube from vessels.json, and runs the circulation: a pressure wave that
 // travels out along the arteries with each heartbeat, red cells flowing through the tree, and per-case lesions
 // (occlusion, stenosis, aneurysm, dissection, clot, bleeding) that change flow, colour and shape downstream.
+import {closer} from '../fitview.js?v=1';
 import {smooth} from '../lump.js?v=1';
 import * as THREE from './three.module.min.js';
 
@@ -793,7 +794,7 @@ export function flyTo(target, pos, ms = 900) {
 export function frameBox(min, max, dir = [0, 0, 1], pad = 1.25, shift = 0) {
   // shift > 0 moves the aim point to the right by that fraction of the view width, so the box sits left of a card
   const c = new THREE.Vector3().addVectors(V3(min), V3(max)).multiplyScalar(0.5); const size = V3(max).sub(V3(min)).length() * pad;
-  const d = size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.25 / Math.max(0.45, camera.aspect) : 1);
+  const d = closer(size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.25 / Math.max(0.45, camera.aspect) : 1), min, max, dir, pad, camera);
   const eye = c.clone().addScaledVector(V3(dir).normalize(), d);
   if (shift) { const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), V3(dir).normalize()).normalize(); const off = right.multiplyScalar(shift * 2 * d * Math.tan(camera.fov * Math.PI / 360) * camera.aspect); c.add(off); eye.add(off); }
   flyTo(c.toArray(), eye.toArray());

@@ -18,7 +18,7 @@ function build() {
   st.textContent = `#bmap{position:absolute;right:10px;bottom:10px;z-index:3;width:58px;height:${Math.round(58 * H / W)}px;max-height:44%;aspect-ratio:${W}/${H};background:rgba(10,15,21,.72);border:1px solid #2b3a48;border-radius:10px;padding:5px 4px;touch-action:none;cursor:pointer;box-sizing:content-box}
 #bmap svg{display:block;width:100%;height:100%}#bmap:hover{border-color:#1fb6d6}
 #bmap .lbl{position:absolute;left:auto;right:0;top:-16px;text-align:right;white-space:nowrap;margin:0;font:600 11px/1 system-ui,sans-serif;color:#9fb3c2;text-shadow:0 1px 2px #000;pointer-events:none}
-@media(max-width:700px){#bmap{width:44px;right:8px;bottom:8px}}
+@media(max-width:700px){#bmap{width:44px;right:8px;bottom:8px}#bmap.all{display:none}}
 body.pcol #bmap{right:10px}`;
   document.head.appendChild(st);
   box = document.createElement('div'); box.id = 'bmap'; box.title = 'Body map: tap or drag to move up and down the body (arrow keys work too)';
@@ -58,6 +58,7 @@ function update() {
   const y0 = Math.max(0, Y1 - v.t.y - v.hh), y1 = Math.min(H, Y1 - v.t.y + v.hh);
   let x0 = 0, x1 = W;
   if (!v.side) { x0 = Math.max(0, v.t.x - v.hw - X0); x1 = Math.min(W, v.t.x + v.hw - X0); }
+  box.classList.toggle('all', y1 - y0 > H * 0.93);      // a phone shows the map only once the view is closer than the whole body
   frame.setAttribute('x', x0); frame.setAttribute('width', Math.max(0, x1 - x0)); frame.setAttribute('y', y0); frame.setAttribute('height', Math.max(0, y1 - y0));
   box.setAttribute('aria-valuenow', Math.round(100 * (Y1 - v.t.y) / H)); box.setAttribute('aria-valuemin', 0); box.setAttribute('aria-valuemax', 100);
 }

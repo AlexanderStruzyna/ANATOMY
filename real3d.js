@@ -1434,8 +1434,8 @@
   var FA = null;
   function farStart() {
     if (farStart.on || /[?&]far=0\b/.test(Q) || typeof Worker === 'undefined' || typeof WebAssembly === 'undefined') return; farStart.on = true;
-    W.__r3dFar = {base: BASE, k: CFG.far, three: function () { return T || findT() && T; }, busy: function () { return look() && axBusy && performance.now() < 15000; }, poke: poke, ready: function (f) { FA = f; dirty = true; poke(); }};
-    var e = D.createElement('script'); e.src = BASE + 'far3d.js?v=1'; e.async = true; (D.head || D.documentElement).appendChild(e);
+    W.__r3dFar = {base: BASE, k: CFG.far, wide: /[?&]line=0\b/.test(Q) ? 0 : WIDE, thin: THIN, three: function () { return T || findT() && T; }, busy: function () { return look() && axBusy && performance.now() < 15000; }, poke: poke, ready: function (f) { FA = f; dirty = true; poke(); }};
+    var e = D.createElement('script'); e.src = BASE + 'far3d.js?v=2'; e.async = true; (D.head || D.documentElement).appendChild(e);
   }
   function farDrop(e) { var f = FA; FA = null; try { f.off(); } catch (x) {} BU.list = []; dirty = true; try { console.warn('real3d: full shapes everywhere', e); } catch (x) {} }
   // ---------------------------------------------------------------- 12. the head: ears, hair, brows, lashes

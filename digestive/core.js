@@ -2,6 +2,7 @@
 // (mouth and salivary glands, pharynx, bile ducts, portal and hepatic veins, gut arteries, sphincters, omentum, ligaments),
 // and shows disease on them: dilated or narrowed bowel, inflamed, ischaemic or bleeding segments, a cirrhotic or fatty
 // liver, pancreatitis, stones, ulcers, varices, ascites, free air and the tubes and devices used to treat them.
+import {closer} from '../fitview.js?v=1';
 import * as THREE from './three.module.min.js';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
@@ -711,7 +712,7 @@ export function flyTo(target, pos, ms = 900) { fly = {t0:performance.now(), ms, 
 export function frameBox(min, max, dir = [0, 0, 1], pad = 1.3) {
   S.focusR = 0;
   const c = new THREE.Vector3().addVectors(V3(min), V3(max)).multiplyScalar(0.5); const size = V3(max).sub(V3(min)).length() * pad;
-  const d = Math.max(9, size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.2 / Math.max(0.45, camera.aspect) : 1));
+  const d = Math.max(9, closer(size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.2 / Math.max(0.45, camera.aspect) : 1), min, max, dir, pad * 1.1, camera));
   const dn = V3(dir).normalize(), pos = c.clone().addScaledVector(dn, d);
   if (S.viewShift) {   // keep the target left of an open info card: slide the view sideways
     const right = new THREE.Vector3(0, 1, 0).cross(dn).normalize(), w = 2 * d * Math.tan(camera.fov * Math.PI / 360) * camera.aspect;

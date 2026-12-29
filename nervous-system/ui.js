@@ -1,4 +1,6 @@
 // Page wiring: views, maps, tools, the Cases / Exam / Explore / About tabs, picking, labels, impulses and lesions in 3D.
+import {fitDist, upright} from '../fitview.js?v=1';
+import {names} from '../names.js?v=1';
 import * as C from './core.js?v=750';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX, RX_ORDER, KEY_MUSCLES, EXTRA_MUSCLES, CRANIAL, motorRoute, sensRoute} from './data.js?v=750';
@@ -23,21 +25,23 @@ C.init($('#stage'));
 
 // ---------------- views ----------------
 export const VIEWS = {
-  body:{n:'Whole body', t:[0, 86, 8], d:300, dir:[0, 0.05, 1]},
-  back:{n:'Back', t:[0, 100, 4], d:230, dir:[0, 0.08, -1]},
-  spine:{n:'Spine and cord', t:[0, 118, 4], d:125, dir:[0.45, 0.05, -1]},
+  body:{n:'Whole body', t:[0, 86, 8], d:300, dir:[0, 0.05, 1], w:0},
+  back:{n:'Back', t:[0, 100, 4], d:230, dir:[0, 0.08, -1], w:0.55},
+  spine:{n:'Spine and cord', t:[0, 118, 4], d:125, dir:[0.45, 0.05, -1], w:0.6},
   bp:{n:'Brachial plexus', t:[-7, 135, 9], d:58, dir:[-0.25, 0.12, 1]},
   lsp:{n:'Lumbosacral plexus', t:[-4, 90, 8], d:70, dir:[-0.3, 0.05, 1]},
   head:{n:'Head and cranial nerves', t:[-1, 150, 10], d:42, dir:[-0.85, 0.12, 0.55]},
-  arm:{n:'Arm', t:[-20, 104, 8], d:95, dir:[-0.15, 0, 1]},
+  arm:{n:'Arm', t:[-20, 104, 8], d:95, dir:[-0.15, 0, 1], w:0.6},
   hand:{n:'Hand', t:[-27, 75, 13], d:30, dir:[-0.2, 0, 1]},
-  leg:{n:'Leg', t:[-7, 46, 7], d:150, dir:[-0.2, 0, 1]},
+  leg:{n:'Leg', t:[-7, 46, 7], d:150, dir:[-0.2, 0, 1], w:0.5},
   foot:{n:'Foot', t:[-8, 4, 10], d:38, dir:[-0.5, 0.7, 0.8]},
 };
+// on an upright screen: as close as the part allows, the whole body from top to bottom (../fitview.js)
+const distOf = v => { const cam = C.get().camera; return v.w === 0 ? (cam.aspect < 1 ? fitDist([-27.5, 0, -4], [27.5, 171, 20], v.dir, cam.fov, cam.aspect, 0.94) : v.d) : upright(v.d, cam, v.w); };
 export function view(k, side) {
   const v = VIEWS[k]; if (!v) return; const t = [...v.t], dir = [...v.dir];
   if (side === 'L') { t[0] = -t[0]; dir[0] = -dir[0]; }
-  C.flyTo(new THREE.Vector3(...t), v.d * (innerWidth < 600 ? 1.25 : 1), new THREE.Vector3(...dir));
+  C.flyTo(new THREE.Vector3(...t), distOf(v), new THREE.Vector3(...dir)); APP.view = k;
 }
 // a case opens on its lesion: keep the preset's angle, aim at the lesion marks and come close enough to see them
 function caseView(c) {
@@ -47,7 +51,7 @@ function caseView(c) {
   let R = 0; ms.forEach(m => { R = Math.max(R, m.position.distanceTo(cen)); });
   const dir = new THREE.Vector3(...v.dir); if (c.side === 'L') dir.x = -dir.x;
   const near = c.view === 'spine' ? 70 : ['bp', 'lsp'].includes(c.view) ? 50 : 58;
-  C.flyTo(cen, Math.min(v.d, Math.max(R * 3.2, near)) * (innerWidth < 600 ? 1.25 : 1), dir);
+  C.flyTo(cen, upright(Math.min(v.d, Math.max(R * 3.2, near)), C.get().camera), dir);
 }
 for (const [k, v] of Object.entries(VIEWS)) $('#views').append(el('button', {class:'btn', on:{click:() => view(k, APP.case?.side)}}, v.n));
 
@@ -692,21 +696,38 @@ function focusNerve(d) {
 }
 
 // ---------------- labels on highlighted nerves and lesions ----------------
-const LB = $('#labels'), pool = [];
+// the main nerves of each view, seen from its side; NAT: where on the nerve the line ends (0 = where it starts, middle if not given)
+const NAMED = {
+  body:['cn10_R', 'n_phr_L', 'n_ax_L', 'n_musc_R', 'n_rad_L', 'n_med_R', 'n_uln_L', 'ic_T7_R', 'n_fem_R', 'n_obt_L', 'n_sci_L', 'n_saph_R', 'n_cfn_R', 'n_tib_L', 'n_dfn_R', 'n_lfcn_L'],
+  back:['n_ds_R', 'n_ax_L', 'n_rad_R', 'n_uln_L', 'ic_T6_R', 'ic_T10_L', 'n_sci_R', 'n_pfc_L', 'n_ss_R', 'n_lt_L'],
+  spine:['sn_C5_R', 'sn_C8_L', 'sn_T4_R', 'sn_T8_L', 'sn_T12_R', 'sn_L3_L', 'sn_L5_R', 'sn_S1_L'],
+  bp:['bp_root_C5_R', 'bp_root_C6_R', 'bp_root_C7_R', 'bp_root_C8_R', 'bp_root_T1_R', 'bp_ut_R', 'bp_mt_R', 'bp_lt_R', 'bp_lc_R', 'bp_pc_R', 'bp_mc_R', 'n_musc_R', 'n_ax_R', 'n_rad_R', 'n_med_R', 'n_uln_R', 'n_ss_R', 'n_lt_R', 'n_phr_R'],
+  lsp:['sn_L1_R', 'sn_L2_R', 'sn_L3_R', 'sn_L4_R', 'sn_L5_R', 'sn_S1_R', 'n_fem_R', 'n_obt_R', 'n_lfcn_R', 'n_gf_R', 'n_sci_R', 'n_pud_R', 'n_ihy_R', 'n_iin_R'],
+  arm:['n_ax_R', 'n_musc_R', 'n_med_R', 'n_rad_R', 'n_uln_R', 'n_ain_R', 'n_pin_R'],
+  hand:['n_med_R', 'n_uln_R', 'n_med1_R', 'n_mpcb_R', 'n_udb_R', 'n_pdig_m_2_R', 'n_pdig_m_3_R', 'n_pdig_u_6_R', 'n_pdig_m_1_R'],
+  leg:['n_fem_R', 'n_saph_R', 'n_sci_R', 'n_cfn_R', 'n_dfn_R', 'n_sfn_R', 'n_tib_R', 'n_sur_R', 'n_obt_R', 'n_lfcn_R'],
+  foot:['n_dfn_R', 'n_sfn_R', 'n_sur_R', 'n_saph_R', 'n_tib_R', 'n_mpl_R', 'n_lpl_R'],
+  head:['cn5_1_R', 'cn5_2_R', 'cn5_3_R', 'cn7_R', 'cn10_R', 'cn11_R', 'cn12_R', 'cn9_R', 'cn2_R', 'cn3_R'],
+}, NAT = {n_med:0.55, n_uln:0.6, n_rad:0.4, n_sci:0.45, n_tib:0.4, n_saph:0.75, cn10:0.35, n_phr:0.6, n_dfn:0.5};
+// left and right of the body, each with a thin line to its place (../names.js)
+const LB = $('#labels'), pool = new Map(), NM = names(LB), BODY = [-28, 0, -4, 28, 172, 22], _nv = new THREE.Vector3();
 C.onFrame(() => {
-  let n = 0; const items = [];
+  const items = [];
   if (APP.labels && !STG.active()) {
     const seen = new Set();
     for (const k of S.hl) { const ob = S.nerves[k]; if (!ob || !ob.mesh.visible || seen.has(ob.d.n)) continue; seen.add(ob.d.n); items.push([ob.curve.getPointAt(0.55), ob.d.n.replace(/ \(.*\)$/, ''), 'k']); }
+    // nothing picked, no case: the main nerves of the view, each named once
+    if (!items.length && !APP.case && !APP.st.nerveVis.length && !APP.st.cordVis) for (const k of NAMED[APP.view] || NAMED.body) { const ob = S.nerves[k]; if (ob && ob.mesh.visible) items.push([ob.curve.getPointAt(NAT[k.replace(/_[RL]$/, '')] ?? 0.5), ob.d.n.replace(/ \(.*\)$/, ''), '']); }
     for (const nv of APP.st.nerveVis) { const ob = S.nerves[nv.k + '_' + nv.side]; if (ob) items.push([ob.curve.getPointAt(Math.min(1, SITE_U[nv.k]?.[nv.site] ?? 0.5)), 'Lesion: ' + (NERVES[nv.k]?.sites?.find(s => s[0] === nv.site)?.[1] || NERVES[nv.k]?.n || ''), 'les']); }
     if (APP.st.cordVis) { const y = S.N.seg[APP.st.cordVis.level]?.y; if (y) items.push([new THREE.Vector3(0, y, canalZ(y)), `${APP.st.cordVis.level} cord lesion`, 'les']); }
   }
-  for (const [p, t, cls] of items.slice(0, 12)) {
-    const pr = C.project(p); if (pr.behind) continue; const w = LB.clientWidth, h = LB.clientHeight; if (pr.x < 0 || pr.y < 0 || pr.x > w || pr.y > h) continue;
-    let e = pool[n]; if (!e) { e = el('div', {class:'lbl'}); LB.append(e); pool.push(e); }
-    e.className = 'lbl ' + cls; e.textContent = t; e.style.display = ''; e.style.transform = `translate(${Math.min(pr.x + 8, w - e.offsetWidth - 4)}px,${pr.y - 10}px)`; n++;
-  }
-  for (let i = n; i < pool.length; i++) pool[i].style.display = 'none';
+  NM.begin(); const now = new Set();
+  items.slice(0, 20).forEach(([p, t, cls], i) => {
+    const pr = C.project(p); if (pr.behind || now.has(t)) return; now.add(t); let e = pool.get(t); if (!e) { e = el('div', {class:'lbl ' + cls}); e.textContent = t; LB.append(e); pool.set(t, e); }
+    NM.add(e, pr.x, pr.y, {pri:cls === 'les' ? 0.1 : 1 + i * 0.01});
+  });
+  for (const [t, e] of pool) if (!now.has(t)) { e.remove(); pool.delete(t); }
+  NM.end({box:BODY, proj:(x, y, z) => { const q = C.project(_nv.set(x, y, z)); return q.behind ? null : [q.x, q.y]; }});
 });
 
 // ---------------- about ----------------

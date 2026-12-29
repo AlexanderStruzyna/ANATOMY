@@ -1,5 +1,6 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
+import {names} from '../names.js?v=1';
 import * as C from './core.js?v=750';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {INFO, keyFor} from './info.js?v=750';
@@ -116,46 +117,16 @@ function setLabels(ids) {
   for (const ov of S.ov) { const n = ov.userData.ov?.n2 || ov.userData.ov?.n; if (!n || typeof n !== 'string' || ov.userData.ov.t === 'xf') continue; const el = document.createElement('div'); el.className = 'lbl dev'; el.textContent = n.length > 42 ? n.slice(0, 40) + '…' : n; $('#labels').appendChild(el); labs.push({o:ov, el}); }
 }
 UI.setLabels = setLabels;
-const tmpB = new THREE.Box3(), tmpV = new THREE.Vector3();
-let labCam = '';
-C.on('frame', dt => {
-  const cm = C.get ? C.get().camera.matrixWorld.elements.map(v => v.toFixed(3)).join() : '', moves = cm !== labCam, glide = 1 - Math.exp(-Math.max(dt || 0.016, 0.004) / 0.045); labCam = cm;
-  // place each label just above its part, then nudge overlapping labels apart and draw a leader line back to the part
-  const placed = [], st = $('#labels');
-  // keep labels off the case note and the step-by-step bar: they count as already-placed boxes, so labels lift above them
-  if (labs.length) { const sr = st.getBoundingClientRect(); for (const ob of document.querySelectorAll('#look.on,#tlbar.on,#fxlab .fxl')) { const r = ob.getBoundingClientRect(); if (r.width) placed.push([r.left - sr.left, r.top - sr.top, r.width, r.height]); } }
-  let svg = st.querySelector('svg.lead'); if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'lead'); st.prepend(svg); }
-  let lines = '';
+const tmpB = new THREE.Box3(), tmpV = new THREE.Vector3(), NM = names($('#labels')), BODY = [-28, 0, -4, 28, 172, 22];
+C.on('frame', () => {                                    // names left and right of the body, each with a line to its part (../names.js)
+  NM.begin();
   for (const l of labs) {
-    let vis = true, x = l.o, top = l.o; while (x) { if (!x.visible) { vis = false; break; } top = x; x = x.parent; } if (!top.isScene) vis = false;   // removed findings lose their label
-    if (!vis) { l.el.style.display = 'none'; l.on = 0; continue; }
-    // anchor: animated findings (falling droplets) anchor on their fixed source point, never on the moving drops,
-    // so the label stays still (the box of the drops changed every frame and made the label vibrate)
-    let a, s; const stm = l.o.userData?.stream;
-    if (stm) { tmpV.copy(stm.from); l.o.localToWorld(tmpV); a = C.project(tmpV); tmpV.y += 1.2; s = C.project(tmpV); }
-    else { tmpB.setFromObject(l.o); if (tmpB.isEmpty()) { l.el.style.display = 'none'; continue; }
-      tmpB.getCenter(tmpV); a = C.project(tmpV); tmpV.y = tmpB.max.y; s = C.project(tmpV); }
-    if (!s || !a) { l.el.style.display = 'none'; l.on = 0; continue; }
-    l.el.style.display = 'block'; const w = l.el.offsetWidth, h = l.el.offsetHeight;
-    let bx = s[0] - w / 2, by = s[1] - h * 1.2 - 4;
-    for (let k = 0; k < 12; k++) { const hit = placed.find(r => bx < r[0] + r[2] + 4 && bx + w + 4 > r[0] && by < r[1] + r[3] + 3 && by + h + 3 > r[1]); if (!hit) break; by = hit[1] - h - 3; }
-    if (by < 2) {   // pushed off the top: go below whatever it hit instead
-      by = s[1] - h * 1.2 - 4;
-      for (let k = 0; k < 12; k++) { const hit = placed.find(r => bx < r[0] + r[2] + 4 && bx + w + 4 > r[0] && by < r[1] + r[3] + 3 && by + h + 3 > r[1]); if (!hit) break; by = hit[1] + hit[3] + 3; }
-      by = Math.max(2, by);
-    }
-    placed.push([bx, by, w, h]);
-    // the label goes with its part exactly while the view moves, and only its distance to the part glides (another label in the way).
-    // With the view at rest a small wobble under 3 px (breathing, pulsing tissue) is left out, a real move glides
-    const ox = bx - s[0], oy = by - s[1];
-    if (l.x == null || !l.on) { l.sx = s[0]; l.sy = s[1]; l.ox = ox; l.oy = oy; l.mv = 0; }
-    else { const dx = s[0] - l.sx, dy = s[1] - l.sy, d = Math.hypot(dx, dy); if (moves || d > 40) { l.sx = s[0]; l.sy = s[1]; l.mv = 0; } else if (l.mv || d > 3) { l.sx += dx * glide; l.sy += dy * glide; l.mv = d > 0.6; }
-      l.ox += (ox - l.ox) * glide; l.oy += (oy - l.oy) * glide; }
-    l.on = 1; l.x = l.sx + l.ox; l.y = l.sy + l.oy; if (!moves) { l.x = Math.round(l.x); l.y = Math.round(l.y); }
-    l.el.style.transform = `translate(${l.x.toFixed(1)}px,${l.y.toFixed(1)}px)`; bx = l.x; by = l.y;
-    if (Math.hypot(s[0] - (bx + w / 2), a[1] - (by + h)) > h * 1.5) lines += `<line x1="${a[0]}" y1="${a[1]}" x2="${bx + w / 2}" y2="${by + h}"/><circle cx="${a[0]}" cy="${a[1]}" r="2.5"/>`;
+    let vis = true, x = l.o, top = l.o; while (x) { if (!x.visible) { vis = false; break; } top = x; x = x.parent; } if (!vis || !top.isScene) continue;      // removed findings lose their name
+    // falling droplets are named at the spot they come from, never at the moving drops
+    const stm = l.o.userData?.stream; if (stm) { tmpV.copy(stm.from); l.o.localToWorld(tmpV); } else { tmpB.setFromObject(l.o); if (tmpB.isEmpty()) continue; tmpB.getCenter(tmpV); }
+    const a = C.project(tmpV); if (a) NM.add(l.el, a[0], a[1], {pri:/les|dev/.test(l.el.className) ? 0.1 : 1});
   }
-  svg.innerHTML = lines;
+  NM.end({box:BODY, proj:(x, y, z) => C.project([x, y, z])});
   drawMonitor();
 });
 

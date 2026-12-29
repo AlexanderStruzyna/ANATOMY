@@ -1,4 +1,5 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
+import {names} from '../names.js?v=1';
 import * as C from './core.js?v=750';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import * as Ph from './phys.js?v=750';
@@ -323,14 +324,15 @@ function hiddenBehind(p, mid) {
   if (_p.dot(_d) < (mid ? -2.5 : 0.5)) return true;                 // well behind the middle of the chest
   return mid && Math.abs(_d.x) > 0.75;                // heart and carina sit between the lungs: hidden in side views
 }
+// left and right of the lungs, each with a thin line to its part (../names.js)
+const NM = names(labelsEl);
 function updateLabels() {
-  const vis = showLabels && !S.cut.on;
-  for (const L of LBL) {
-    const p = L.getPos(); if (!vis || !p || L.e.textContent === '') { L.e.style.display = 'none'; continue; }
-    const s = C.project(p); if (s.behind || hiddenBehind(p, L.mid)) { L.e.style.display = 'none'; continue; }
-    L.e.style.display = 'block'; L.e.style.transform = `translate(${s.x}px,${s.y}px)`;
-  }
-  const lobeHidden = S.iso || !S.layer.lung; lobeLbl.forEach((e, k) => { if (lobeHidden || S.hidden.has(LOBE_IDS[k])) e.style.display = 'none'; });
+  const vis = showLabels && !S.cut.on, noLobe = S.iso || !S.layer.lung; NM.begin();
+  if (vis) LBL.forEach((L, i) => {
+    const k = lobeLbl.indexOf(L.e); if (k >= 0 && (noLobe || S.hidden.has(LOBE_IDS[k])) || L.e.textContent === '') return;
+    const p = L.getPos(); if (!p) return; const s = C.project(p); if (!s.behind && !hiddenBehind(p, L.mid)) NM.add(L.e, s.x, s.y, {pri:/dev|les/.test(L.e.className) ? 0.1 : 1 + i * 0.01});
+  });
+  NM.end();
 }
 devLbl.textContent = ''; LBL[LBL.length - 1].getPos = () => { const d = VS.dev; if (d.ett) return devTip('ett-' + d.ett); return null; };
 LBL[LBL.length - 1].e.textContent = 'Tip of the breathing tube, inside the windpipe';

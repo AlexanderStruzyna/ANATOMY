@@ -573,7 +573,7 @@ export function setView(name, now, dist) {
   const v = VIEWS[name]; if (!v) return;
   flyTo(v.tgt ? V3(v.tgt) : new THREE.Vector3(0, 0, 0), new THREE.Vector3(...v.dir).normalize(), dist || defaultDist(), now);
 }
-export function defaultDist() { const a = camera.aspect; return a < 0.8 ? 62 : a < 1.2 ? 70 : 66; }
+export function defaultDist() { const a = camera.aspect, k = Math.tan(camera.fov * Math.PI / 360) * 2; return a < 1.2 ? Math.max(32 / (k * a), 33 / k) : 66; }      // both lungs across the screen (32 cm), on an upright one as well
 export function flyTo(target, dir, dist, now) {
   const toPos = target.clone().addScaledVector(dir.clone().normalize(), dist);
   if (Math.abs(dir.clone().normalize().y) > 0.97) toPos.z += 0.05;

@@ -1,5 +1,6 @@
 // Core viewer: loads the BodyParts3D meshes, materials, layers, picking, camera views, X-ray and cutaway.
 // Designed to extend to other body systems later: each part has a system category (c) and layers are data driven.
+import {fitDist, upright} from '../fitview.js?v=1';
 import * as THREE from './three.module.min.js';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
@@ -451,27 +452,28 @@ let curRegion = null;
 export function view(dir, instant) {
   const r = curRegion || REGIONS.whole;
   const v = dir.isVector3 ? dir : new THREE.Vector3(...DIRS[dir]);
-  flyTo(r.t(), r.d * fitK(), v, instant);
+  // an upright screen: the whole body from top to bottom, any other region as close as its width allows (../fitview.js)
+  const D = r.box ? fitDist(r.box[0], r.box[1], v.toArray(), camera.fov, camera.aspect, 0.93) : r === REGIONS.whole && camera.aspect < 1 ? fitDist([-27.5, 0, -10], [27.5, 172, 14], v.toArray(), camera.fov, camera.aspect, 0.94) : upright(r.d, camera, r.w);
+  flyTo(r.t(), D, v, instant);
 }
-function fitK() { const a = camera.aspect || 1; return a < 0.8 ? 1.25 / Math.max(a, 0.45) * 0.75 : 1; }
 const LM = (b, s, f, sl) => () => landmark(b, s, {f, sl});
 export const REGIONS = {
   whole:{n:'Whole body', t:() => new THREE.Vector3(0, 86, 0), d:300},
   head:{n:'Skull and face', t:LM('frontal bone','M',[0.5,0.2,0.3]), d:77},
   cspine:{n:'Neck (cervical spine)', t:LM('fourth cervical vertebra','M',[0.5,0.5,0.5]), d:69},
   chest:{n:'Chest and ribs', t:LM('body of sternum','M',[0.5,0.5,0.0]), d:133},
-  tlspine:{n:'Thoracolumbar spine', t:LM('first lumbar vertebra','M',[0.5,0.5,0.5]), d:121},
+  tlspine:{n:'Thoracolumbar spine', t:LM('first lumbar vertebra','M',[0.5,0.5,0.5]), d:121, w:0.7},
   pelvis:{n:'Pelvis and hips', t:LM('sacrum','M',[0.5,0.4,1]), d:133},
   shoulder:{n:'Shoulder', t:LM('humerus','R',[0.5,0.5,0.5],[0.9,1]), d:69},
-  arm:{n:'Upper arm', t:LM('humerus','R',[0.5,0.5,0.5],[0.3,0.7]), d:89},
+  arm:{n:'Upper arm', t:LM('humerus','R',[0.5,0.5,0.5],[0.3,0.7]), d:89, w:0.55},
   elbow:{n:'Elbow', t:LM('humerus','R',[0.5,0.5,0.5],[0,0.06]), d:57},
-  forearm:{n:'Forearm', t:LM('radius','R',[0.5,0.5,0.5],[0.3,0.7]), d:82},
+  forearm:{n:'Forearm', t:LM('radius','R',[0.5,0.5,0.5],[0.3,0.7]), d:82, w:0.55},
   wrist:{n:'Wrist', t:LM('capitate','R',[0.5,0.5,0.5]), d:40},
   hand:{n:'Hand and fingers', t:LM('third metacarpal bone','R',[0.5,0.2,0.5]), d:51},
   hip:{n:'Hip', t:LM('femur','R',[0.5,0.5,0.5],[0.85,1]), d:73},
-  thigh:{n:'Thigh', t:LM('femur','R',[0.5,0.5,0.5],[0.3,0.7]), d:121},
+  thigh:{n:'Thigh', t:LM('femur','R',[0.5,0.5,0.5],[0.3,0.7]), d:121, w:0.55},
   knee:{n:'Knee', t:LM('femur','R',[0.5,0.5,0.5],[0,0.04]), d:62},
-  leg:{n:'Lower leg', t:LM('tibia','R',[0.5,0.5,0.5],[0.3,0.7]), d:111},
+  leg:{n:'Lower leg', t:LM('tibia','R',[0.5,0.5,0.5],[0.3,0.7]), d:111, w:0.5},
   ankle:{n:'Ankle', t:LM('talus','R',[0.5,0.5,0.5]), d:48},
   foot:{n:'Foot and toes', t:LM('second metatarsal bone','R',[0.5,0.5,0.5]), d:57},
 };
@@ -666,7 +668,7 @@ export function showZone(key, dir) {
   if (!box.isEmpty()) {
     const c = box.getCenter(new THREE.Vector3()), r = box.getBoundingSphere(new THREE.Sphere()).radius;
     const d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.0;
-    curRegion = {t:() => c.clone(), d};
+    curRegion = {t:() => c.clone(), d, box:camera.aspect < 1 ? [box.min.toArray(), box.max.toArray()] : null};
     const zk = key.split(':')[0];
     view(dir || (zk === 'armR' || zk === 'legR' ? 'front' : 'front'));
   }
