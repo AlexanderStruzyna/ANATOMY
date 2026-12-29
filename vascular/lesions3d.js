@@ -93,9 +93,11 @@ float ln(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.0-2.0*f); return mix(mix
 float lf(vec3 p){ return ln(p)*0.55+ln(p*2.07+3.1)*0.29+ln(p*4.3+7.7)*0.16; }
 vec3 sr(float r,float g,float b){ return pow(vec3(r,g,b), vec3(2.2)); }
 float lRough, lBump;
+float lsee(vec3 p, float k){ return 1.0 - smoothstep(.35, 1.0, length(fwidth(p))*k); }
+float lgr(vec3 p, float s){ return mix(0.5, ln(p*s*37.0+2.0), lsee(p, s*37.0)); }   // the finest grain
 // lQ: x depth below the inner surface in cm, y whole depth here, z thickness of the wall itself, w one over the vessel's radius. lK: x what lies in it, y strength, z 1 on a cut face, w artery
 vec3 tissue(vec3 p) {
-  float d = lQ.x, t = max(lQ.z, 1e-4), D = lQ.y, c = max(D - t, 0.0), s = lQ.w, n = lf(p*s*3.2), m = ln(p*s*11.0+5.0); int k = int(lK.x + 0.5); vec3 q; lRough = 0.42; lBump = 0.10;
+  float d = lQ.x, t = max(lQ.z, 1e-4), D = lQ.y, c = max(D - t, 0.0), s = lQ.w, n = lf(p*s*3.2), g = lgr(p, s), m = mix(mix(0.5, ln(p*s*11.0+5.0), lsee(p, s*11.0)), g, 0.32); int k = int(lK.x + 0.5); vec3 q; lRough = 0.42; lBump = 0.10;
   if (lK.z > 0.5) {                                              // a cut face
     float y = (D - d)/t;                                         // 0 at the outside of the wall, 1 at its inner face
     vec3 adv = mix(sr(.83,.60,.50), sr(.90,.76,.58), smoothstep(.5,.75,m)), med = lK.w > 0.5 ? sr(.77,.33,.28) : sr(.62,.36,.44);
@@ -106,10 +108,10 @@ vec3 tissue(vec3 p) {
       if (k == 1 || k == 7) {                                    // fat core under a fibrous cap, chalk at its base
         float cap = min(0.34*c, 0.13/s)*(0.8+0.6*n); r = mix(sr(.95,.86,.76), sr(.86,.66,.55), smoothstep(.35,.75,m));
         float core = smoothstep(cap*0.85, cap*1.15, d)*smoothstep(1.0, .86, e + .22*(n-.5))*smoothstep(.10,.24,z);
-        vec3 fat = mix(sr(.91,.75,.42), sr(.97,.89,.64), smoothstep(.35,.75,ln(p*s*14.0))); fat = mix(fat, sr(.78,.55,.30), .6*smoothstep(.58,.80,lf(p*s*4.0+9.0)));
+        vec3 fat = mix(sr(.90,.73,.41), sr(.96,.87,.61), smoothstep(.35,.75,ln(p*s*14.0)*.6+g*.4)); fat *= .90+.20*g; fat = mix(fat, sr(.78,.55,.30), .6*smoothstep(.58,.80,lf(p*s*4.0+9.0)));
         if (k == 7) fat = mix(sr(.80,.60,.48), sr(.55,.24,.20), smoothstep(.4,.68,lf(p*s*5.0+2.0)));
         r = mix(r, fat, core); float bl = smoothstep(.66,.74,lf(p*s*1.9+21.0))*core; r = mix(r, sr(.45,.08,.07), bl*0.75);
-        float ch = smoothstep(.60,.64,lf(p*s*1.7+vec3(4.0,17.0,2.0)))*smoothstep(.42,.58,e)*smoothstep(.12,.26,z); r = mix(r, sr(.95,.94,.90)*(0.86+0.2*m), ch); lRough = mix(mix(.4,.62,core), .8, ch); lBump = mix(.16,.42,max(core,ch));
+        float cq = lf(p*s*1.7+vec3(4.0,17.0,2.0)) + .05*(g-.5), ch = smoothstep(.605,.622,cq)*smoothstep(.42,.52,e)*smoothstep(.12,.22,z); r = mix(r, sr(.62,.40,.24), .55*smoothstep(.57,.605,cq)*(1.0-ch)*smoothstep(.42,.58,e)*core); r = mix(r, sr(.93,.91,.86)*(0.80+0.30*g), ch); lRough = mix(mix(.4,.62,core), .8, ch); lBump = mix(.16,.42,max(core,ch));
       } else if (k == 2) { r = mix(sr(.95,.84,.76), sr(.86,.62,.55), 0.5+0.5*sin(d*s*40.0+n*7.0)); r = mix(r, sr(.96,.90,.84), 0.4); }
       else if (k == 3) { r = mix(sr(.88,.62,.55), sr(.70,.24,.22), smoothstep(.45,.7,lf(p*s*4.0))); r = mix(r, sr(.93,.78,.70), smoothstep(.35,.0,e)); r *= .9+.14*sin(d*s*30.0+n*8.0); lBump = .2; }
       else if (k == 4) {                                         // clot laid down in layers
@@ -134,12 +136,12 @@ vec3 tissue(vec3 p) {
 }
 // a clot: lK.x says which. Dark red with pale lines of fibrin across the stream (lines of Zahn), white ones of platelets, yellow ones of fat crystals or pus
 vec3 clot(vec3 p) {
-  float s = lQ.w, n = lf(p*s*1.7), m = ln(p*s*8.0), a = lQ.x*s*1.9 + 3.6*n + lQ.y; float l = smoothstep(.72,1.0,.5+.5*sin(a*2.2))*smoothstep(.30,.62,lf(p*s*1.1+4.0)); int k = int(lK.x+0.5); lRough = .24; lBump = .20;
+  float s = lQ.w, n = lf(p*s*1.7), m = mix(mix(.5, ln(p*s*8.0), lsee(p, s*8.0)), lgr(p, s*.7), .3), a = lQ.x*s*1.9 + 3.6*n + lQ.y; float l = smoothstep(.72,1.0,.5+.5*sin(a*2.2))*smoothstep(.30,.62,lf(p*s*1.1+4.0)); int k = int(lK.x+0.5); lRough = .24; lBump = .20;
   vec3 dark = mix(sr(.20,.015,.03), sr(.44,.05,.055), smoothstep(.28,.72,n)), pale = mix(sr(.62,.27,.24), sr(.80,.52,.45), m); vec3 q = mix(dark, pale, l*.62); q = mix(q, sr(.52,.10,.10), .35*smoothstep(.6,.8,m));
   if (k == 1 || k == 5) q = mix(q, mix(sr(.72,.42,.36), sr(.86,.66,.56), m), .55*smoothstep(.52,.66,lf(p*s*1.25+19.0)));      // older clot from the heart: mixed red and tan
   if (k == 3) { q = mix(sr(.93,.88,.80), sr(.82,.68,.60), smoothstep(.4,.75,n)); q = mix(q, sr(.62,.24,.22), .55*smoothstep(.62,.8,lf(p*s*2.6+5.0))); }
   if (k == 4) q = mix(q, sr(.84,.74,.48), .75*smoothstep(.47,.62,lf(p*s*2.1+11.0)));
-  if (k == 5) { q = mix(sr(.95,.84,.52), sr(.99,.95,.78), m); q = mix(q, sr(.55,.10,.10), smoothstep(.55,.66,n)); lRough = .3; }
+  if (k == 5) { q = mix(sr(.66,.47,.24), sr(.84,.70,.42), smoothstep(.25,.8,m)); q = mix(q, sr(.92,.86,.66), .7*smoothstep(.62,.80,ln(p*s*vec3(17.0,5.0,17.0)))); q = mix(q, sr(.40,.06,.06), smoothstep(.44,.60,n)); lRough = .5; }   // grit from a plaque: yellow fat with crystals, held in clot
   if (k == 8) {                                                  // a pool of blood cut through: jelly in the middle, layers at the edge, squeezed fat around it
     float r = lQ.x + .10*(n-.5), b = .5+.5*sin((r*13.0 + 3.0*n)*2.2); q = mix(sr(.20,.012,.02), sr(.42,.04,.045), smoothstep(.25,.75,n)); q = mix(q, sr(.52,.12,.10), .45*smoothstep(.55,1.0,b)*smoothstep(.35,.95,r)); q = mix(q, sr(.70,.36,.28), .5*smoothstep(.70,.80,lf(p*s*3.0+7.0))*smoothstep(.2,.7,r));
     q = mix(q, sr(.62,.20,.17), smoothstep(.93,.965,lQ.x)); q = mix(q, sr(.90,.70,.48), smoothstep(.972,.985,lQ.x)); lRough = .2; lBump = .16;
@@ -148,7 +150,7 @@ vec3 clot(vec3 p) {
 }
 // the torn lining: smooth on the side of the true channel, raw on the other
 vec3 torn(vec3 p, bool front) {
-  float s = lQ.w, n = lf(p*s*3.0), m = ln(p*s*12.0); vec3 a = mix(sr(.97,.84,.74), sr(.90,.62,.53), n), b = mix(sr(.80,.34,.29), sr(.60,.14,.14), n); lRough = .32; lBump = front ? .08 : .3; vec3 q = front ? a : b*(.85+.2*sin(lQ.z*60.0+n*6.0));
+  float s = lQ.w, n = lf(p*s*3.0), m = mix(.5, ln(p*s*12.0), lsee(p, s*12.0)); vec3 a = mix(sr(.97,.84,.74), sr(.90,.62,.53), n), b = mix(sr(.80,.34,.29), sr(.60,.14,.14), n); lRough = .32; lBump = front ? .06 : .13; if (!front) lRough = .5; vec3 q = front ? a : b*(.85+.2*sin(lQ.z*60.0+n*6.0));
   float e = min(lQ.x, -lQ.y*s*1.4); return mix(sr(.93,.55,.47), q, smoothstep(.0,.10,e))*(.92+.16*m);
 }`;
 let UN = null;
@@ -183,7 +185,7 @@ varying vec3 lP; varying vec4 lQ; ${kind === 'torn' ? '' : 'flat'} varying vec4 
       .replace('#include <color_fragment>', `#include <color_fragment>
 ${kind === 'torn' ? 'if (lQ.x < 0.0 || lQ.y > 0.0) discard; diffuseColor.rgb = torn(lP, gl_FrontFacing);' : kind === 'clot' ? 'diffuseColor.rgb = clot(lP);' : 'diffuseColor.rgb = tissue(lP);'}`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = lRough;')
-      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{ vec3 lb = lP*lQ.w*9.0; normal = normalize(normal + (vec3(ln(lb), ln(lb+9.1), ln(lb+17.7)) - 0.5)*lBump*2.0); }');
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{ vec3 lb = lP*lQ.w*9.0, l2 = lb*3.3; float s1 = lsee(lb, 1.0), s2 = lsee(l2, 1.0); normal = normalize(normal + (vec3(ln(lb), ln(lb+9.1), ln(lb+17.7)) - 0.5)*lBump*2.0*s1 + (vec3(ln(l2), ln(l2+9.1), ln(l2+17.7)) - 0.5)*lBump*1.1*s2); }');
   };
   m.customProgramCacheKey = () => 'vas-lesion-' + kind; return m;
 }
