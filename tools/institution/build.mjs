@@ -113,9 +113,13 @@ const lines = [...TEXT, ...NOTES].map(n => {
   const when = `{re:${n.re}${n.on ? `,on:${n.on}` : ''}${n.not ? `,not:${n.not}` : ''}${n.pt?.length ? `,pt:[${n.pt.map(([c, t]) => `[({${VALUES}})=>${c},${JSON.stringify(t)}]`)}]` : ''}`, rest = JSON.stringify(o).slice(1);
   return rest === '}' ? `${when}}` : `${when},${rest}`;
 });
-const know = `// Made by tools/institution/build.mjs from notes/*.txt, notes.mjs and whole/moreinfo.js. Do not edit by hand.\nwindow.GUIDE_KNOW={seq:${JSON.stringify(Object.fromEntries(SEQ))},src:${JSON.stringify(Object.fromEntries([...cited].sort().map(c => [c, SRC[c]])))},pat:${JSON.stringify(Object.fromEntries(Object.entries(people).map(([s, x]) => [s, hash(x)])))},tx:[\n${lines.join(',\n')}\n]};\n`;
+// the medicines at work on their real proteins, in plain words (molecules.txt)
+const MOLS = {}; { let m = null; for (const [n, l] of read('tools/institution/molecules.txt').split('\n').entries()) { const stop = t => { throw Error(`molecules.txt:${n + 1}: ${t}`); }; if (!l.trim() || l[0] === '#') continue;
+  if (l.startsWith('= ')) { const [ref, name, cap] = l.slice(2).split(' | '); if (!cap || MOLS[ref]) stop('= scene-step | name | line under the picture'); if (cap.length > 125) stop('the line under the picture is too long'); m = MOLS[ref] = { n: name, cap }; continue; }
+  const [, k, v] = l.match(/^(see|on|not|like): (.+)$/) || stop('see: on: not: like:'); if (k === 'like') { const [p, t] = v.split(' => '); if (!t) stop('like: pattern => sentence'); (m.like ||= []).push([p.split(' | ').join('|'), t]); } else m[k] = k === 'see' ? v : v.split(' | ').join('|'); } }
+const know = `// Made by tools/institution/build.mjs from notes/*.txt, notes.mjs and whole/moreinfo.js. Do not edit by hand.\nwindow.GUIDE_KNOW={seq:${JSON.stringify(Object.fromEntries(SEQ))},src:${JSON.stringify(Object.fromEntries([...cited].sort().map(c => [c, SRC[c]])))},pat:${JSON.stringify(Object.fromEntries(Object.entries(people).map(([s, x]) => [s, hash(x)])))},mol:${JSON.stringify(MOLS)},tx:[\n${lines.join(',\n')}\n]};\n`;
 // the skill lessons and the EKG course (skills/*.txt; how they are written: skills/README.md): one file for each lesson, and a list of them that joins SCHOOL_CASES
-const shelf = {}, files = {}, cellOf = new Map(cells.map(c => [c.ref, c])); (0, eval)(read('institution/cases.js')); (0, eval)(read('institution/live.js')); (0, eval)(read('institution/hands.js')); (0, eval)(read('institution/bench.js'));
+const shelf = {}, files = {}, cellOf = new Map(cells.map(c => [c.ref, c])); (0, eval)(read('institution/cases.js')); (0, eval)(read('institution/live.js')); for (const r in MOLS) if (!window.LIVE.mol.ok('lungs', r)) throw Error(`molecules.txt: no scene ${r}`); (0, eval)(read('institution/hands.js')); (0, eval)(read('institution/bench.js'));
 // the rhythm lessons of the EKG course are put together from the heart simulator's own rhythm library and ekg/*.txt (ekg.mjs)
 const { ekgWords, ekgLessons } = await import('./ekg.mjs'); fs.writeFileSync(path.join(tmp, 'rhythm.mjs'), read('heart/rhythm.js')); fs.writeFileSync(path.join(tmp, 'ekgrhythms.mjs'), read('heart/ekgrhythms.js').replace(/rhythm\.js\?v=\w+/, 'rhythm.mjs'));
 const RL = await import(pathToFileURL(path.join(tmp, 'ekgrhythms.mjs'))), rhythms = new Set(RL.EKG.map(x => x.id)), texts = [...lessonFiles]; texts.push(['ekg (made by ekg.mjs)', ekgLessons(RL, ekgWords(at('tools/institution/ekg')))]);
@@ -136,7 +140,9 @@ for (const [f, text] of texts) {
     if (!D) bad('no lesson yet'); const id = Object.keys(files).at(-1);
     if ((m = /^goal: (.+)$/.exec(t))) { shelf[id].goal = m[1]; continue; }
     if ((m = /^stands: (.+)$/.exec(t))) { if (m[1] !== shelf[id].on) bad('stands: names the case of this lesson'); shelf[id].stands = m[1]; continue; }   // ?guide=<case> opens this lesson in place of the one made from the simulator
-    if (t === '@patient') { const [sim, c] = shelf[id].on.split(':'); if (!people[sim] || !JSON.parse(people[sim])[c]) bad(`patients/${sim}.txt does not introduce ${c}`); next({ k: 'patient' }); continue; }
+    if ((m = /^@patient(?: ([\w-]+) \| (.+))?$/.exec(t))) { const [sim, own] = shelf[id].on.split(':'), c = m[1] || own, P = people[sim] && JSON.parse(people[sim])[c]; if (!P) bad(`patients/${sim}.txt does not introduce ${c}`);
+      if (!m[1]) { next({ k: 'patient' }); continue; }   // a second patient, from another case of the same simulator, with the first measurements in words
+      const vit = {}; for (const x of m[2].split(',')) { const [, a, b] = /^\s*(HR|BP|SpO2|RR|T) ([\d./]+)%?\s*$/.exec(x) || bad(`measurement ${x}`); vit[{ HR: 'hr', BP: 'bp', SpO2: 'spo2', RR: 'rr', T: 'temp' }[a]] = b; } next({ k: 'patient', of: c, pt: P.slice(0, 5), vit }); continue; }
     if ((m = /^# (.+)$/.exec(t))) { stage = m[1]; continue; }
     const [head, ...more] = t.slice(2).split('|').map(x => x.trim());
     if (t.startsWith('## ')) { const [title, p] = t.slice(3).split('|').map(x => x.trim()); next({ k: 'p', t: title, h: '', ...(p ? { pics: pics(p) } : {}) }); continue; }

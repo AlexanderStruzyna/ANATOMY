@@ -1,0 +1,17 @@
+# The 3D views of a medicine at work on its real protein (the scenes of mol3d.js), in plain words. build.mjs writes them into institution/know.js.
+#
+#   = scene-step | name of the button | the line under the picture (up to about 110 letters)
+#   see: what you see, for somebody who has never heard of a receptor. Two to four full sentences.
+#   on: pattern | pattern        names of medicines on the treatment pages of the cases that get this picture by themselves
+#   not: pattern                 but not when the title also says this
+#   like: pattern => sentence    a relative of the medicine in the picture: what is the same and what is different
+#
+# "x:mol/b2ar-2" in a skill lesson shows the same picture with the same line under it.
+
+= b2ar-2 | Albuterol at work | Albuterol lies in the receptor. Inside the cell, the signal to relax starts.
+= gr-2 | The steroid at work | The steroid lies in the pocket, and the protein closes over it like a lid.
+= nmda-3 | Ketamine at work | Ketamine plugs the channel. Calcium can no longer flow into the nerve cell.
+= cav-2 | Calcium enters a muscle cell | The channel is open, and calcium streams into the muscle cell.
+= nachr-3 | The receptor on the muscle, blocked | Both places for the messenger are taken. The channel stays shut, and the muscle stays limp.
+= hgb-2 | Oxygen docks onto hemoglobin | Oxygen docks onto the iron. Each one that docks makes it easier for the next.
+= m3r-2 | The nerve signal, blocked | The medicine fills the place of the messenger, so the order to squeeze does not arrive.
