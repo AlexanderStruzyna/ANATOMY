@@ -453,7 +453,7 @@ export function view(dir, instant) {
   const r = curRegion || REGIONS.whole;
   const v = dir.isVector3 ? dir : new THREE.Vector3(...DIRS[dir]);
   // an upright screen: the whole body from top to bottom, any other region as close as its width allows (../fitview.js)
-  if (r === REGIONS.whole && camera.aspect < 1) { const w = wholeBody(v.toArray(), camera.fov, camera.aspect); return flyTo(new THREE.Vector3(...w.t), w.d, v, instant); }
+  if (r === REGIONS.whole && (camera.aspect < 1 || Math.abs(v.y) < v.length() * 0.8)) { const w = wholeBody(v.toArray(), camera.fov, camera.aspect); return flyTo(new THREE.Vector3(...w.t), w.d, v, instant); }
   flyTo(r.t(), r.box ? fitDist(r.box[0], r.box[1], v.toArray(), camera.fov, camera.aspect, 0.93) : upright(r.d, camera, r.w), v, instant);
 }
 const LM = (b, s, f, sl) => () => landmark(b, s, {f, sl});

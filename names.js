@@ -52,16 +52,22 @@ export function names(host) {
     see(st, 3);
     for (const e of host.children) if (!e.classList.contains('atl') && e.tagName !== 'svg' && e.style.display !== 'none') { const r = e.getBoundingClientRect(); if (r.width > 3 && r.width < W * 0.7) obs.push([r.left - b.left - 3, r.top - b.top - 3, r.right - b.left + 3, r.bottom - b.top + 3]); }      // tags of other parts of the page (a step, a device, a lead)
   }
-  // one column: every name as close to the height of its part as its neighbors allow. free: the stretches of the edge without buttons
-  function stack(L, H, hits) {
-    const n = L.length; if (!n) return; hits = hits.slice().sort((a, b) => a[0] - b[0]); let cut = 0; const seg = [];      // the edge without the buttons, squeezed together
-    let at = 3; for (const h of hits) { if (h[0] > at) seg.push([at, h[0], cut]); if (h[1] > at) { cut += h[1] - Math.max(at, h[0]); at = h[1]; } } if (H - 3 > at) seg.push([at, H - 3, cut]);
-    const inn = y => { for (const s of seg) { if (y < s[0]) return s[0] - s[2]; if (y <= s[1]) return y - s[2]; } const s = seg[seg.length - 1]; return s ? s[1] - s[2] : 0; }, len = seg.length ? seg[seg.length - 1][1] - seg[seg.length - 1][2] : 0, first = 3;
-    let o = 0; const B = []; for (const r of L) { const w = r.pri < 0.5 ? 4 : 1; let b = {z:inn(r.ay) - r.h / 2 - o, w, n:1}; r.o = o; o += r.h + GAP; while (B.length && B[B.length - 1].z > b.z) { const a = B.pop(); b = {z:(a.z * a.w + b.z * b.w) / (a.w + b.w), w:a.w + b.w, n:a.n + b.n}; } B.push(b); }
-    let i = 0; const hi = len - (o - GAP); for (const b of B) for (let k = 0; k < b.n; k++, i++) L[i].q = Math.max(first, Math.min(hi, b.z)) + L[i].o;
-    // back to the real edge; a name that would lie across a button moves below or above it, and pushes the next ones on
-    let y = 0; for (const r of L) { let q = Math.max(y, r.q), s = seg.find(s => q >= s[0] - s[2] - 0.01 && q + r.h <= s[1] - s[2] + 0.01); if (!s) { s = seg.find(s => s[0] - s[2] >= q - r.h * 0.5 && s[1] - s[0] >= r.h) || seg.filter(s => s[1] - s[0] >= r.h).pop(); if (!s) { r.ty = q; y = q + r.h + GAP; continue; } q = Math.max(q, s[0] - s[2]); } r.ty = q + s[2]; y = q + r.h + GAP; }
+  // one column: every name as close to the height of its part as its neighbors allow. The buttons cut the edge into stretches; which names
+  // stand in which stretch is tried out, there are only a handful of each. False: they do not all fit
+  const Q = [], O = [];
+  function run(L, i, j, a, b) {
+    let o = 0, c = 0, k = i; const B = []; for (let m = i; m < j; m++) o += L[m].h + (m > i ? GAP : 0); const hi = b - o; if (hi < a - 0.5) return Infinity; o = 0;
+    for (let m = i; m < j; m++) { const r = L[m]; let g = {z:r.ay - r.h / 2 - o, w:r.pri < 0.5 ? 4 : 1, n:1}; O[m] = o; o += r.h + GAP; while (B.length && B[B.length - 1].z > g.z) { const e = B.pop(); g = {z:(e.z * e.w + g.z * g.w) / (e.w + g.w), w:e.w + g.w, n:e.n + g.n}; } B.push(g); }
+    for (const g of B) for (let m = 0; m < g.n; m++, k++) { const r = L[k], q = Math.max(a, Math.min(hi, g.z)) + O[k], d = q + r.h / 2 - r.ay; Q[k] = q; c += (r.pri < 0.5 ? 4 : 1) * d * d; } return c;
   }
+  function stack(L, seg) {
+    const n = L.length; if (!n) return true; let best = Array(n + 1).fill(Infinity); best[0] = 0; const from = [];
+    for (const s of seg) { const nb = best.slice(), fr = Array(n + 1).fill(-1); for (let k = 1; k <= n; k++) for (let i = 0; i < k; i++) if (best[i] < Infinity) { const c = best[i] + run(L, i, k, s[0], s[1]); if (c < nb[k]) { nb[k] = c; fr[k] = i; } } best = nb; from.push(fr); }
+    if (best[n] === Infinity) return false; for (let s = seg.length - 1, k = n; s >= 0 && k > 0; s--) { const i = from[s][k]; if (i < 0) continue; run(L, i, k, seg[s][0], seg[s][1]); for (let m = i; m < k; m++) L[m].ty = Q[m]; k = i; } return true;
+  }
+  // the free stretches of the edge between x = a and b
+  const free = (a, b, stop, H) => { const h = stop.filter(o => o[0] < b && o[2] > a).sort((p, q) => p[1] - q[1]), seg = []; let at = 3; for (const o of h) { if (o[1] - at > 15) seg.push([at, o[1]]); at = Math.max(at, o[3]); } if (H - 3 - at > 15) seg.push([at, H - 3]); return seg; };
+  const sum = seg => seg.reduce((v, s) => v + s[1] - s[0], 0), lane = [0, 0]; let wm = 0;      // wm: width of the widest name; shrinks slowly, so that the column does not hop with every name that comes or goes
   return {
     begin() { list = []; },
     add(el, x, y, o = {}) { list.push([el, x, y, o]); },
@@ -73,13 +79,19 @@ export function names(host) {
       let x0 = 1e9, x1 = -1e9; if (v.box && v.proj) for (let i = 0; i < 8; i++) { const p = v.proj(v.box[i & 1 ? 3 : 0], v.box[i & 2 ? 4 : 1], v.box[i & 4 ? 5 : 2]); if (!p) { x0 = -1; x1 = W + 1; break; } x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); }
       if (x0 > x1) { x0 = 0; x1 = W; } const mid = Math.max(W * 0.3, Math.min(W * 0.7, (Math.max(0, x0) + Math.min(W, x1)) / 2));
       // who takes part
-      const on = new Set(), A = []; for (const [el, x, y, o] of list) { if (x < 0 || y < 0 || x > W || y > H) continue; let r = REC.get(el); if (!r) { r = {el, side:-1, on:0}; REC.set(el, r); el.classList.add('atl'); } on.add(r); r.ax = x; r.ay = y; r.pri = o.pri === undefined ? 1 : o.pri; r.to = o.to; A.push(r); }
+      const on = new Set(), A = []; for (const [el, x, y, o] of list) { if (x < 0 || y < 0 || x > W || y > H) continue; let r = REC.get(el); if (r && r.off > now) continue; if (!r) { r = {el, side:-1, on:0}; REC.set(el, r); el.classList.add('atl'); } on.add(r); r.ax = x; r.ay = y; r.pri = o.pri === undefined ? 1 : o.pri; r.to = o.to; A.push(r); }
       for (const r of REC.values()) if (!on.has(r)) { if (r.on !== -1) { r.on = -1; r.el.style.display = 'none'; r.side = -1; } if (!r.el.isConnected) REC.delete(r.el); }
       for (const r of A) { const k = r.el.textContent + r.el.className.replace(/ [lr]\b| __lbx\b/g, ''); if (r.key !== k || !r.w || now > r.again) { r.again = now + (r.key === k && now > 2e4 ? 6000 : 900); r.key = k; if (r.on !== 1) r.el.style.display = 'block'; size(r); } }      // measured again now and then: the page font arrives late, the text size can be changed
       // the side: where the part is. A name keeps its side until the part is clearly on the other one; parts in the middle fill the emptier column
-      const near = W * (small ? 0.06 : 0.04), load = [0, 0]; A.sort((a, b) => a.pri - b.pri); let room = [H, H];
-      const edge = s => { const hits = []; for (const o of stop) { const a = s ? Math.min(W - M - mw * 0.75, x1 + AIR) : Math.max(M, 0), b = s ? W : Math.max(M + mw * 0.75, x0 - AIR); if (o[0] < (s ? W - M : Math.max(M + 20, Math.min(b, W * 0.5))) && o[2] > (s ? a : M)) hits.push([o[1], o[3]]); } return hits; };
-      const E = [edge(0), edge(1)]; for (let s = 0; s < 2; s++) { let at = 0, f = 0; for (const h of E[s].slice().sort((a, b) => a[0] - b[0])) { if (h[0] > at) f += h[0] - at; at = Math.max(at, h[1]); } room[s] = f + Math.max(0, H - at) - 6; }
+      const near = W * (small ? 0.06 : 0.04), load = [0, 0]; A.sort((a, b) => a.pri - b.pri);
+      // where the columns stand: close to the body if it leaves room, otherwise at the edge of the picture; beside a slider or a list that takes
+      // up much of the edge, if no part lies there
+      wm = Math.max(40, ...A.map(r => r.w), wm - dt * 0.03); const wide = wm, S = [0, 1].map(s => {
+        const a = s ? Math.min(W - M - wide, Math.max(x1 + AIR, W * 0.5)) : Math.max(M, Math.min(x0 - AIR, W * 0.5) - wide), seg = free(a, a + wide, stop, H); let best = {a, seg, f:sum(seg), in:0}; if (small || best.f > H * 0.72) { lane[s] = 0; return best; }
+        const P = A.filter(r => (r.side >= 0 ? r.side : r.ax < mid ? 0 : 1) === s).map(r => r.ax), slack = lane[s] ? 0 : 24, lim = P.length ? s ? Math.max(...P) + 14 + slack : Math.min(...P) - 14 - slack : mid;
+        for (const o of stop) { if (o[0] >= a + wide || o[2] <= a || o[3] - o[1] < 40) continue; const b = s ? o[0] - wide - 6 : o[2] + 6; if (s ? b < lim : b + wide > lim) continue; const g = free(b, b + wide, stop, H), f = sum(g); if (f > best.f * 1.3) best = {a:b, seg:g, f, in:1}; }
+        lane[s] = best.in; return best;
+      }), room = [S[0].f, S[1].f];
       const keep = []; for (const r of A) if (Math.abs(r.ax - mid) > near || r.side >= 0 || r.to >= 0) { let s = r.side; if (s < 0 || (s ? mid - r.ax : r.ax - mid) > near * 1.8) s = Math.abs(r.ax - mid) <= near && r.to >= 0 ? r.to : r.ax < mid ? 0 : 1; r.ns = s; if (load[s] + r.h > room[s]) { r.ns = -1; keep.push(r); } else load[s] += r.h + GAP; } else keep.push(r);
       for (const r of keep) { let s = room[0] - load[0] >= room[1] - load[1] ? 0 : 1; if (load[s] + r.h > room[s]) { s = -1; } else if (Math.abs(r.ax - mid) > W * 0.3 && (s ? r.ax < mid : r.ax > mid)) s = -1; r.ns = s; if (s >= 0) load[s] += r.h + GAP; }
       const was = col; col = [[], []];
@@ -95,9 +107,9 @@ export function names(host) {
       }
       let c = '', d = '', s2 = '', d2 = '', dots = '', moves = false; const k = 1 - Math.exp(-dt / 70);
       for (let s = 0; s < 2; s++) {
-        const L = col[s]; stack(L, H, E[s]);
+        const L = col[s]; while (!stack(L, S[s].seg)) { let i = 0; L.forEach((r, k) => { if (r.pri >= L[i].pri) i = k; }); const r = L.splice(i, 1)[0]; r.el.style.display = 'none'; r.on = 0; r.side = -1; r.off = now + 500; }      // no room for all: the least important one goes
         for (const r of L) {
-          const tx = s ? Math.min(W - M - r.w, Math.max(x1 + AIR, W * 0.5)) : Math.max(M, Math.min(x0 - AIR, W * 0.5) - r.w);
+          const tx = S[s].in || !small ? s ? S[s].a : S[s].a + wide - r.w : s ? Math.min(W - M - r.w, Math.max(x1 + AIR, W * 0.5)) : Math.max(M, Math.min(x0 - AIR, W * 0.5) - r.w);      // on a phone each name keeps to the edge, elsewhere they line up toward the body
           if (r.fresh) { r.x = tx; r.y = r.ty; r.fresh = false; } else { r.x += (tx - r.x) * k; r.y += (r.ty - r.y) * k; if (Math.abs(tx - r.x) < 0.3) r.x = tx; if (Math.abs(r.ty - r.y) < 0.3) r.y = r.ty; if (r.x !== tx || r.y !== r.ty) moves = true; }
           const t = `translate(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px)`; if (r.t !== t) { r.t = t; r.el.style.transform = t; }
           const ex = s ? r.x : r.x + r.w, ey = r.y + r.h / 2, bx = ex + (s ? -7 : 7), strong = r.pri < 0.5, R = strong ? 3 : 2.2, X = r.ax.toFixed(1), Y = r.ay.toFixed(1);

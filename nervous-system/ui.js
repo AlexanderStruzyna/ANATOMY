@@ -37,7 +37,7 @@ export const VIEWS = {
   foot:{n:'Foot', t:[-8, 4, 10], d:38, dir:[-0.5, 0.7, 0.8]},
 };
 // on an upright screen: as close as the part allows, the whole body from top to bottom (../fitview.js)
-const poseOf = v => { const cam = C.get().camera; return v.w === 0 && cam.aspect < 1 ? wholeBody(v.dir, cam.fov, cam.aspect) : {t:[...v.t], d:upright(v.d, cam, v.w)}; };
+const poseOf = v => { const cam = C.get().camera; return v.w === 0 ? wholeBody(v.dir, cam.fov, cam.aspect) : {t:[...v.t], d:upright(v.d, cam, v.w)}; };
 export function view(k, side) {
   const v = VIEWS[k]; if (!v) return; const {t, d} = poseOf(v), dir = [...v.dir];
   if (side === 'L') { t[0] = -t[0]; dir[0] = -dir[0]; }

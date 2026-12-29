@@ -272,8 +272,8 @@ function renderCard() {
 // [part, side, name if not its own, a place on it that is seen from there (cm)]; the first ones stay when there is not room for all
 const PLATE = {
   muscleF:[['Sternocostal part of pectoralis major', 'R', 'Pectoralis major', [-8.3, 126.1, 19.9]], ['Acromial part of deltoid', 'L', 'Deltoid', [20.3, 130.3, 9.6]], ['Long head of biceps brachii', 'R', 'Biceps brachii', [-21, 116, 10.2]], ['external oblique', 'L', 'Rectus sheath (over rectus abdominis)', [4.8, 104, 19.4]], ['external oblique', 'R', '', [-13, 106, 13]], ['rectus femoris', 'R', '', [-8.9, 54.9, 14.2]], ['sartorius', 'L', '', [5.3, 59.2, 12.4]],
-    ['tibialis anterior', 'R', '', [-9.3, 19.8, 8.7]], ['Medial head of gastrocnemius', 'L', 'Gastrocnemius', [3.6, 30.6, 5.2]], ['sternocleidomastoid', 'R', '', [-1.8, 134, 15.4]], ['Descending part of trapezius', 'L', 'Trapezius', [6.1, 139, 6]], ['brachioradialis', 'R', '', [-25.6, 97.9, 10.5]], ['flexor carpi radialis', 'L', '', [22.8, 93.2, 11.8]], ['vastus lateralis', 'R', '', [-12.1, 52.2, 12.9]], ['vastus medialis', 'L', '', [6, 52.3, 13.4]], ['adductor longus', 'L', '', [3.6, 74, 14.1]],
-    ['serratus anterior', 'L', '', [13.6, 118.7, 10.9]], ['tensor fasciae latae', 'R', '', [-13.7, 83.5, 13.6]], ['Orbital part of orbicularis oculi', 'L', 'Orbicularis oculi', [4.6, 153.8, 16.4]], ['fibularis longus', 'R', '', [-12.2, 25.7, 6]], ['frontalis', 'R', '', [-3.2, 157.7, 17.9]]],
+    ['tibialis anterior', 'R', '', [-9.3, 19.8, 8.7]], ['Medial head of gastrocnemius', 'L', 'Gastrocnemius', [3.6, 30.6, 5.2]], ['sternocleidomastoid', 'R', '', [-1.8, 134, 15.4]], ['brachioradialis', 'R', '', [-25.6, 97.9, 10.5]], ['flexor carpi radialis', 'L', '', [22.8, 93.2, 11.8]], ['vastus lateralis', 'R', '', [-12.1, 52.2, 12.9]], ['vastus medialis', 'L', '', [6, 52.3, 13.4]], ['adductor longus', 'L', '', [3.6, 74, 14.1]],
+    ['serratus anterior', 'L', '', [13.6, 118.7, 10.9]], ['tensor fasciae latae', 'R', '', [-13.7, 83.5, 13.6]], ['Orbital part of orbicularis oculi', 'L', 'Orbicularis oculi', [3.9, 153, 16.9]], ['fibularis longus', 'R', '', [-12.2, 25.7, 6]], ['frontalis', 'R', '', [-3.2, 157.7, 17.9]], ['Orbicularis oris', 'L', '', [0.6, 145.8, 18.1]]],
   muscleB:[['Transverse part of trapezius', 'L', 'Trapezius', [5.6, 135.8, 0.1]], ['latissimus dorsi', 'R', '', [-7.5, 111, 0.4]], ['Spinal part of deltoid', 'R', 'Deltoid', [-17.7, 129.6, 0.5]], ['Long head of triceps brachii', 'L', 'Triceps brachii', [17.9, 116, 1.8]], ['gluteus maximus', 'R', '', [-7.9, 82.4, -0.4]], ['Long head of biceps femoris', 'R', 'Biceps femoris', [-9.9, 57.5, 3]], ['semitendinosus', 'L', '', [4.4, 57.5, 2.7]], ['Lateral head of gastrocnemius', 'L', 'Gastrocnemius', [9.6, 34.8, 0]], ['calcaneal tendon', 'R', 'Achilles (calcaneal) tendon', [-7.8, 14.6, 2.5]],
     ['infraspinatus', 'L', '', [10.8, 127.3, -1.4]], ['teres major', 'R', '', [-12, 125.2, 0.5]], ['gluteus medius', 'L', '', [10.8, 92.1, 5.5]], ['extensor digitorum', 'R', '', [-25.2, 87, 8.6]], ['external oblique', 'L', '', [9.9, 100.2, 6.4]], ['iliotibial tract', 'R', '', [-13.6, 73.9, 7.6]], ['soleus', 'R', '', [-10.4, 18.1, 3]], ['semimembranosus', 'L', '', [3.5, 52.7, 4.2]], ['splenius capitis', 'R', '', [-3.8, 148.3, 5.3]], ['Humeral head of flexor carpi ulnaris', 'L', 'Flexor carpi ulnaris', [18.7, 98.3, 6.9]]],
   boneF:[['clavicle', 'R', '', [-8.5, 135.4, 11.3]], ['humerus', 'L', '', [18.6, 118.7, 6.6]], ['Body of sternum', 'M', 'Sternum', [0.3, 124.4, 19.6]], ['radius', 'R', '', [-24.2, 92.8, 8.7]], ['ulna', 'L', '', [22.9, 94.8, 8.4]], ['hip bone', 'R', '', [-10.5, 91, 9.6]], ['Sacrum', 'M', '', [0.3, 87.3, 4.1]], ['femur', 'L', '', [9.5, 61.3, 10.9]], ['patella', 'R', '', [-8.1, 41.8, 11.5]], ['tibia', 'L', '', [6.9, 28, 7.3]], ['fibula', 'R', '', [-10.8, 22.6, 5.8]], ['scapula', 'L', '', [12.3, 132, 5.6]],
@@ -288,7 +288,7 @@ function plateOf(camera) {
   const e = camera.matrixWorld.elements; if (e[10] > 0.25) face = 'F'; else if (e[10] < -0.25) face = 'B'; return (L.muscle.on && L.muscle.op > 0.45 && !C.S.xray ? 'muscle' : L.bone.on ? 'bone' : '') + face;
 }
 function buildPlate() {
-  const host = labHost(); if (!host) return; host.innerHTML = ''; labs = []; lastKey = ''; (PLATE[plate] || []).forEach(([b, s, n, at], i) => {
+  const host = labHost(); if (!host) return; host.innerHTML = ''; labs = []; lastKey = place.at = ''; (PLATE[plate] || []).forEach(([b, s, n, at], i) => {
     const p = C.find(b, s === 'M' ? 'R' : s)[0]; if (!p || !p.mesh.visible) return;
     const t = document.createElement('div'); t.textContent = n || partName(p); t.className = 'lbl'; t.style.display = 'none'; host.append(t); labs.push({m:p.mesh, base:V(...at).sub(p.mesh.position), t, pri:1 + i * 0.01, to:s === 'M' ? undefined : (s === 'R') === plate.endsWith('F') ? 0 : 1});
   });
@@ -315,7 +315,7 @@ function buildLabels() {
     labs.push({m:x.m, base, t, pri:hiSet.has(k) ? 0 : 1});
   }
   labs.sort((a, b) => a.pri - b.pri);
-  lastKey = '';
+  lastKey = place.at = '';
 }
 function labHost() { let h = $('#rgLabels'); if (!h) { const s = $('#stage'); if (!s) return null; h = document.createElement('div'); h.id = 'rgLabels'; s.appendChild(h); } return h; }
 const P3 = new THREE.Vector3(), BODY = [-28, 0, -8, 28, 172, 18];
@@ -341,8 +341,8 @@ function tick() {
 // also right before each picture (S.pre), with the view of that picture: placed in their own turn the names were a step behind the model
 function place(camera) {
   if (!labs.length || !cur && !plate) return; const cv = C.get().renderer.domElement, W = cv.clientWidth, H = cv.clientHeight;
-  const key = camera.matrixWorld.elements.map(v => v.toFixed(3)).join() + W + 'x' + H + (C.S.explode || 0) + (camera.view ? camera.view.offsetX + ',' + camera.view.offsetY : '');
-  if (!NM) NM = names(labHost()); if (key === lastKey && !NM.go) return; if (key !== lastKey) { clearTimeout(occT); occT = setTimeout(occlusion, 260); } lastKey = key;
+  const key = camera.matrixWorld.elements.map(v => v.toFixed(3)).join() + W + 'x' + H + (C.S.explode || 0) + '|' + Math.floor(performance.now() / 1500) + (camera.view ? camera.view.offsetX + ',' + camera.view.offsetY : '');
+  if (!NM) NM = names(labHost()); if (key === lastKey && !NM.go) return; const at = camera.matrixWorld.elements.join(); if (at !== place.at) { place.at = at; clearTimeout(occT); occT = setTimeout(occlusion, 260); } lastKey = key;
   NM.begin();                                            // left and right of the part, each with a thin line to its place (../names.js)
   for (const l of labs) {
     let ok = l.m.visible; let o = l.m; while (ok && o.parent) { o = o.parent; if (!o.visible) ok = false; }
