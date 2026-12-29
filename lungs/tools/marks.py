@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-# Marks the outline of the fissures on the lung lobes: one byte per point, 255 = at the edge where two lobes meet on the outside of the lung,
-# fading out over about 3 mm. core.js draws a soft rounded groove there. Points deep between two lobes get 0 (they are only seen when a lobe is hidden).
-#   cd lungs && python3 tools/fissure.py && cd ../tools && node meshpack.mjs ../lungs lungs.bin
-# then raise the numbers of lungs.mpk, lungs.bin and meta.json in core.js and index.html and write lungsbin.js again (tools/b64.py does it).
-import json, os, sys
+# Extra marks on the points of the lung model (can be run again at any time, it writes the same bytes once more):
+#   lobes: the outline of the fissures, 255 = at the edge where two lobes meet on the outside of the lung, fading out over about 3 mm. core.js
+#          draws a soft rounded groove there. Points deep between two lobes get 0 (they are only seen when a lobe is hidden).
+#   airways and vessels: how far the point is from the middle line of its tube in 0.01 cm, rounded to 0.05 (packs well). A slice draws them as open tubes with a wall of its own.
+#   cd lungs && python3 tools/marks.py && cd ../tools && node meshpack.mjs ../lungs lungs.bin
+# lungsbin.js (the copy for places that cannot fetch files) is written as well. Then raise the numbers of lungs.mpk, lungs.bin, lungsbin.js and meta.json
+# in core.js and index.html.
+import base64, gzip, json, os, sys
 import numpy as np
 from scipy.spatial import cKDTree
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -40,8 +43,28 @@ for side in SIDE:
         x = L[k]; A = x[3]; lobe, ao = A[:, 0], A[:, -1]
         x[3] = np.stack([lobe, np.round(g * 255).astype(np.uint8), ao], 1); x[0]['a'] = 3
         print(k, 'points', len(V), 'at the edge', int((g > 0.6).sum()), 'faint', int(((g > 0.05) & (g <= 0.6)).sum()), 'ao there', round(float(ao[g > 0.6].mean()), 1), 'elsewhere', round(float(ao[g < 0.05].mean()), 1))
+# ---- radius of the tubes
+fp = json.load(open(D + '/flowpaths.json'))
+def middle(t):                                                                    # points on the middle lines, about 0.05 cm apart
+    X = np.array(t['p']).reshape(-1, 3); o = []
+    for i, j in enumerate(t['par']):
+        if j < 0: o.append(X[i:i + 1]); continue
+        n = max(1, int(np.ceil(np.linalg.norm(X[i] - X[j]) / 0.05))); o.append(X[j] + (X[i] - X[j]) * (np.arange(1, n + 1) / n)[:, None])
+    return np.concatenate(o)
+T = {k: cKDTree(middle(fp[k])) for k in ('air', 'pa', 'pv')}
+for x in P:
+    p, q, I, A = x; c = p['c']
+    if c not in ('air', 'trach', 'pa', 'pv', 'aorta', 'cava'): continue
+    lo, hi = np.array(p['lo']), np.array(p['hi']); V = lo + q * (hi - lo) / 65535.0
+    if c in ('aorta', 'cava'):                                                # no middle line: twice the volume over the surface
+        a, b, d = V[I[:, 0].astype(int)], V[I[:, 1].astype(int)], V[I[:, 2].astype(int)]; f = np.cross(b - a, d - a)
+        r = np.full(len(V), 2 * abs((a * f).sum() / 6) / (np.linalg.norm(f, axis=1).sum() / 2)); lobe = gen = np.zeros(len(V), np.uint8)
+    else: r, _ = T['air' if c == 'trach' else c].query(V); lobe, gen = A[:, 0], A[:, 1]
+    x[3] = np.stack([lobe, gen, np.clip(np.round(r * 20) * 5, 4, 255).astype(np.uint8), A[:, -1]], 1); p['a'] = 4
+    print(p['n'], 'radius', ' '.join('%.2f' % v for v in np.percentile(r, [0, 10, 50, 90, 100])))
 out = b''
 for p, q, I, A in P:
     for b in (q.tobytes(), I.tobytes(), A.tobytes()): out += b + b'\0' * (al(len(b)) - len(b))
 open(D + '/lungs.bin', 'wb').write(out); json.dump(meta, open(D + '/meta.json', 'w'), separators=(',', ':'), ensure_ascii=False)
+open(D + '/lungsbin.js', 'w').write('export default "' + base64.b64encode(gzip.compress(out, 9, mtime=0)).decode() + '";\n')
 print('lungs.bin', len(buf), '->', len(out))
