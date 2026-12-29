@@ -2,7 +2,7 @@
 // treatment would do harm). One question at a time. A wrong pick says why it is not the best answer without giving the
 // right one away, and the others stay open; the right pick says why it is right (deal.js QPICK). Next is always there, the
 // first pick counts, score by topic, retry the missed ones. Correct answers are spread evenly across A–D.
-import {BANK} from './qbank.js?v=674';
+import {BANK} from './qbank.js?v=692';
 import {CASES} from './cases.js?v=676';
 import {TX} from './tx.js?v=674';
 
