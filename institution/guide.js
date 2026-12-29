@@ -151,10 +151,14 @@ window.GuideCase = (() => {
   }
 
   /** The page that introduces the patient (tools/institution/patients). */
-  const meet = C => ({ tag: null, title: 'Meet your patient', html: '', li: null, pt: { who: C.pt[0], parts: [['What happened', C.pt[1]], ['Medical history', C.pt[2]], ['On arrival', C.pt[3]]], say: C.pt[4] } });
+  const meet = C => ({ tag: null, title: 'Meet your patient', html: '', li: null, pt: { who: C.pt[0][0].toUpperCase() + C.pt[0].slice(1), parts: [['What happened', C.pt[1]], ['Medical history', C.pt[2]], ['At the bedside', C.pt[3]]], say: C.pt[4] } });
+
+  /** Measurements that patients/*.txt gives for this patient (the line "@ hr 124, bp 84/52") stand in for those the simulator starts with. */
+  const measured = C => { const s = C.steps.find(s => s.kind === 'patient') || C.steps[0]; if (C.pt?.[5] && s) s.vit = { ...s.vit, ...C.pt[5] }; };
 
   // ---------- the lesson ----------
   function build(C) {
+    measured(C);
     const rnd = seeded(C.sim + ':' + C.id), out = [], recap = [];
     const Q = [];
     const view = (i, s, first) => views(C, i, s, first);
@@ -263,6 +267,7 @@ window.GuideCase = (() => {
   // ---------- skill lessons (skills/<id>.json, written in tools/institution/skills/*.txt) ----------
   /** Turns a written lesson into the steps the player knows. Pictures: g3 (a step of the case, 3D), g3p (its animated picture), g3b (both), "c:chest/2" or "heart/hf-neuro/1+" (close-ups, + is with treatment), and "x:evdin/3" (a view of LIVE in live.js). "@vascular" or "@lungs:covid" after a picture takes it from another simulator. */
   function skill(C, D) {
+    measured(C);
     const out = []; let turn = 0;
     const pic = ref0 => { const [ref, label] = ref0.split('='), v = seen1(ref); return label ? [label, v[1]] : v; };   // "x:ekg/mob2-lad=Mobitz II": its own name on the button
     const seen1 = ref => { const [x, far] = ref.split('@'), [sim, home] = (far || '').split(':'); if (far) { const [t, o] = near(x, sim); return [t, { ...o, sim, home }]; } return near(x); };

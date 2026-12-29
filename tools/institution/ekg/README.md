@@ -47,4 +47,4 @@ The builder adds by itself: three questions on the strip, the table of the five 
 Pictures of the strip: `x:ekg/<rhythm>-<words>`, words as in `view()` of `heart/ekg.js`: `hide` without the name, `bare` without the letters, `near`
 enlarged, `heart` the heart large, `ask` the lines without the number, `lad` ladder diagram, `meas` measurements, `pulse` pressure curve, `v1` second
 lead, `half` and `slow` slow motion, `step3` step 3 of "Learn", `sa p pr q t` one moment of the beat, `beat` a normal beat, `odd` the special one, `still` frozen,
-`march crr cpp cpr cqrs cqt` the calipers.
+`march crr cpp cpr cqrs cqt` the calipers (`odd-crr` puts them on the long pause, for example `x:ekg/spause-odd-crr`).
