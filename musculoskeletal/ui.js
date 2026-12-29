@@ -1,21 +1,21 @@
-import * as C from './core.js?v=670';
+import * as C from './core.js?v=671';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as FX from './fx.js?v=670';
-import {buildIndex, search, esc, highlight} from './search.js?v=670';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=670';
-import {MSKPT} from './mskpatients.js?v=670';
-import {INFO, infoFor} from './anatomy.js?v=670';
-import {describe, story, viewsFor, sideDir} from './views.js?v=670';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=670';
-import {IMG, imgKey, imgFits} from './images.js?v=670';
-import {TXG} from './txguide.js?v=670';
-import {txPic} from './txpics.js?v=670';
-import {OIPIC} from './oipics.js?v=670';
+import * as FX from './fx.js?v=671';
+import {buildIndex, search, esc, highlight} from './search.js?v=671';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=671';
+import {MSKPT} from './mskpatients.js?v=671';
+import {INFO, infoFor} from './anatomy.js?v=671';
+import {describe, story, viewsFor, sideDir} from './views.js?v=671';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=671';
+import {IMG, imgKey, imgFits} from './images.js?v=671';
+import {TXG} from './txguide.js?v=671';
+import {txPic} from './txpics.js?v=671';
+import {OIPIC} from './oipics.js?v=671';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(!s.cbpt && OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=670';
+import {initBuilder} from './builder.js?v=671';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -464,7 +464,7 @@ function renderLayers() {
     $('#loadTxt').textContent = 'Could not load the 3D body: ' + e.message; console.error(e);
   }
 })();
-import('./explore.js?v=670').then(() => import('./drag.js?v=670')).then(() => import('./resize.js?v=670')).then(() => import('./exam.js?v=670')).then(() => import('./quiz.js?v=670')).then(() => import('./bodymap.js?v=670')).then(() => import('./regions.js?v=670'));
+import('./explore.js?v=671').then(() => import('./drag.js?v=671')).then(() => import('./resize.js?v=671')).then(() => import('./exam.js?v=671')).then(() => import('./quiz.js?v=671')).then(() => import('./bodymap.js?v=671')).then(() => import('./regions.js?v=671'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {
@@ -476,7 +476,7 @@ import('./explore.js?v=670').then(() => import('./drag.js?v=670')).then(() => im
     // labels on the injured parts of the model while Step by step plays (drawn by ../walkact.js)
     window.__WALKACT = {labels:kind => {
       const ST = FX.state, out = [], seen = new Set(), tx = ST.tx.size > 0, heal = kind === 'after';
-      const add = (name, say, col, at) => { const k = name + '|' + say; if (seen.has(k) || out.length >= 6 || !at) return; seen.add(k); out.push({name, say, col, at}); };
+      const add = (name, say, col, at) => { const k = name + '|' + say; if (seen.has(k) || out.length >= 6 || !at) return; seen.add(k); out.push({name, say, col, at:() => FX.posed(at())}); };
       const T3 = window.__X3D.THREE, nm = p => { const n = p.name || ''; return n.charAt(0).toUpperCase() + n.slice(1); }, mid = p => { const c = p.box.getCenter(new T3.Vector3()); return () => c; };
       for (const e of ST.effects) {
         if (e.kind === 'rigid' && e.e.fr) add(nm(e.p), heal ? () => stage < 0 ? 'The break has healed' : HEAL[stage][0] + ': ' + HEAL[stage][2] : tx ? 'Broken bone, held in line by the treatment' : 'Broken: the pieces shift out of line', '#ff5a4a', () => FX.injuryCenter() || mid(e.p)());

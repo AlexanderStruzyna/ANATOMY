@@ -1,15 +1,15 @@
 // Injury dynamics engine: fractures, dislocations, ligament and tendon tears, swelling, markers, hardware and monitors.
 // Every effect is driven by one progression value t (0 = uninjured, 1 = full injury) plus treatment toggles.
-import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=670';
-import {STRUCT, lm, NV_ALIAS} from './struct.js?v=670';
-import {profile, cutBone, cutFlat, callus, setSpots} from './bonecut.js?v=670';
-import {dress, sling, bentArm, frogLegs, walker} from './casts.js?v=670';
-import {armPose, legPose} from './pose.js?v=670';
-import {stump} from './stump.js?v=670';
-import {implant, hipScrew, hipStem, hipPlane, cement} from './implants.js?v=670';
-import {onlyInside} from './opening.js?v=670';
-import {aid, aidLook, incision} from './aids.js?v=670';
-import {repair, repairLook} from './repairs.js?v=670';
+import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=671';
+import {STRUCT, lm, NV_ALIAS} from './struct.js?v=671';
+import {profile, cutBone, cutFlat, callus, setSpots} from './bonecut.js?v=671';
+import {dress, sling, bentArm, frogLegs, walker} from './casts.js?v=671';
+import {armPose, legPose} from './pose.js?v=671';
+import {stump} from './stump.js?v=671';
+import {implant, hipScrew, hipStem, hipPlane, cement} from './implants.js?v=671';
+import {onlyInside} from './opening.js?v=671';
+import {aid, aidLook, incision} from './aids.js?v=671';
+import {repair, repairLook} from './repairs.js?v=671';
 
 const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -967,6 +967,8 @@ function txTarget() {
   return null;
 }
 // where the camera should look: the joint for a dislocation, the break for a fracture, else the treatment target
+/** Where a point of the straight limb is now, when the arm or the legs are bent by a sling, splint or harness. */
+export const posed = v => v && ST.pose?.on && ST.pose.k > 0 ? ST.pose.map(v) : v;
 export function injuryCenter() {
   if (ST.scn?.look) { const p = find1(ST.scn.look, 'M') || find1(ST.scn.look, ST.side); if (p) return p.box.getCenter(V()); }   // look: the bone to aim the camera at
   const d = ST.effects.find(e => e.kind === 'rigid' && !e.e.fr && e.pivot);

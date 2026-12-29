@@ -6,8 +6,8 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE, {kick: () => { S.dirty = true; }}); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=670';
-import {WIN, setWindow as winSet, openWindow, inWindow} from './opening.js?v=670';
+import {OrbitControls} from './OrbitControls.js?v=671';
+import {WIN, setWindow as winSet, openWindow, inWindow} from './opening.js?v=671';
 export {THREE};
 
 export const LAYERS = [
@@ -196,16 +196,16 @@ export function principal(pos) {
 /** The skin as a finer surface of the same body (made from senses/m/fig.mpk: hands and feet closed, laid on this body; tools/README.md). One part, laid out as in the other packs, with the baked shade of the creases (ao). */
 const SKIN = {v:63302, t:126480, lo:[-32.7352, -1.3101, -4.4842], hi:[32.6352, 164.4256, 23.8015]};
 async function fineSkin() {
-  const m = SKIN, buf = await (await import('./meshpack.js?v=670')).unpackMesh('skin.mpk?v=1'), q = new Uint16Array(buf, 0, m.v * 3), pos = new Float32Array(m.v * 3), ao = Float32Array.from(new Uint8Array(buf, m.v * 6 + m.t * 6, m.v), v => v / 255);
+  const m = SKIN, buf = await (await import('./meshpack.js?v=671')).unpackMesh('skin.mpk?v=1'), q = new Uint16Array(buf, 0, m.v * 3), pos = new Float32Array(m.v * 3), ao = Float32Array.from(new Uint8Array(buf, m.v * 6 + m.t * 6, m.v), v => v / 255);
   for (let i = 0; i < pos.length; i++) { const h = i % 3; pos[i] = m.lo[h] + q[i] * (m.hi[h] - m.lo[h]) / 65535; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('ao', new THREE.BufferAttribute(ao, 1)); g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf.slice(m.v * 6, m.v * 6 + m.t * 6)), 1)); g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere(); return g;
 }
 export async function load(onProgress) {
   const fine = fineSkin().catch(e => { console.warn('fine skin', e); return null; });
-  const meta = await (await fetch('meta.json?v=670')).json();
+  const meta = await (await fetch('meta.json?v=671')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=670')).unpackMesh('body.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=671')).unpackMesh('body.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('body.bin?v=24'); if (!res.ok) res = null; } catch (e) { res = null; }
@@ -246,7 +246,7 @@ export async function load(onProgress) {
   const sk = S.parts.find(p => p.c === 'skin'), fg = sk && await fine; if (fg) { sk.geo.dispose(); sk.geo = fg; sk.box = fg.boundingBox.clone(); sk.center = sk.box.getCenter(new THREE.Vector3()); S.fine = true; }   // the coarse skin of the pack stays when the fine one does not load
   // tendon portions of each muscle (precomputed per vertex: thin parts near the muscle ends)
   try {
-    const {default:b64, FLAT} = await import('./tendon.js?v=670');
+    const {default:b64, FLAT} = await import('./tendon.js?v=671');
     const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
     const w = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
     let o = 0;
@@ -259,7 +259,7 @@ export async function load(onProgress) {
 
 export function build(canvas) {
   renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); import('./perf.js?v=670').then(m => m.tune(renderer, () => { S.dirty = true; })).catch(() => {});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); import('./perf.js?v=671').then(m => m.tune(renderer, () => { S.dirty = true; })).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.localClippingEnabled = true;
@@ -648,7 +648,7 @@ export function zoneLabel(key) {
   const s = sk && z.subs.find(x => x[0] === sk); return s ? `${s[1]} (${z.n.toLowerCase()})` : z.n;
 }
 S.zoneMap = null; S.zone = null;
-export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=670')).json(); } catch (e) { S.zoneMap = {}; } }
+export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=671')).json(); } catch (e) { S.zoneMap = {}; } }
 export function showZone(key, dir) {
   S.zone = key || null;
   if (!key) { S.iso = null; applyLayers(); reExplode(); curRegion = null; view(dir || 'front'); emit('zone', null); return; }
