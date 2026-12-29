@@ -272,3 +272,21 @@ fastslow03 | Circulation 2003, 20 people with long pauses after AF | https://pub
 danpace11 | DANPACE, Eur Heart J 2011 | https://pubmed.ncbi.nlm.nih.gov/21300730/
 most03 | MOST, Circulation 2003 | https://pubmed.ncbi.nlm.nih.gov/12782566/
 af23 | 2023 ACC/AHA/ACCP/HRS guideline on atrial fibrillation | https://pubmed.ncbi.nlm.nih.gov/38033089/
+faint17 | 2017 ACC/AHA/HRS guideline on fainting | https://pubmed.ncbi.nlm.nih.gov/28280231/
+jerks94 | Ann Neurol 1994, 56 people fainting on video | https://pubmed.ncbi.nlm.nih.gov/8053660/
+faintseize02 | J Am Coll Cardiol 2002, 671 people who lost consciousness | https://pubmed.ncbi.nlm.nih.gov/12103268/
+faintlife02 | Framingham Heart Study, N Engl J Med 2002 | https://pubmed.ncbi.nlm.nih.gov/12239256/
+faintscore20 | JAMA Intern Med 2020, 3,819 people after a faint | https://pubmed.ncbi.nlm.nih.gov/32202605/
+csspace07 | Europace 2007, pacemaker or not after pauses from the neck | https://pubmed.ncbi.nlm.nih.gov/17823136/
+nervetest85 | Diabetes Care 1985, nerve tests of the heart | https://pubmed.ncbi.nlm.nih.gov/4053936/
+acs25 | 2025 ACC/AHA guideline on heart attacks | https://pubmed.ncbi.nlm.nih.gov/40014670/
+normalekg01 | JAMA 2001, 391,208 heart attacks and their first EKG | https://pubmed.ncbi.nlm.nih.gov/11667934/
+proppr15 | PROPPR, JAMA 2015 | https://pubmed.ncbi.nlm.nih.gov/25647203/
+shockindex23 | Crit Care 2023, pulse and pressure in 670,728 injured people | https://pubmed.ncbi.nlm.nih.gov/36872322/
+lowbp18 | J Trauma Acute Care Surg 2018, lower pressure until the bleeding stops | https://pubmed.ncbi.nlm.nih.gov/29370058/
+bleed23 | 2023 European guideline on major bleeding after injury | https://pubmed.ncbi.nlm.nih.gov/36859355/
+warf07 | Ann Intern Med 2007, blood thinners in atrial fibrillation | https://pubmed.ncbi.nlm.nih.gov/17577005/
+apix11 | ARISTOTLE, N Engl J Med 2011 | https://pubmed.ncbi.nlm.nih.gov/21870978/
+va17 | 2017 AHA/ACC/HRS guideline on ventricular arrhythmias | https://pubmed.ncbi.nlm.nih.gov/29084731/
+patch21 | Int J Cardiol 2021, 158 people with a patch and a one-day recorder | https://pubmed.ncbi.nlm.nih.gov/33727122/
+loop17 | Int J Cardiol 2017, recorders under the skin after faints | https://pubmed.ncbi.nlm.nih.gov/28052814/

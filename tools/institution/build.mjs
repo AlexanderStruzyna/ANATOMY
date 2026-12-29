@@ -183,6 +183,7 @@ for (const [f, text] of texts) {
       if (m[1] === 'pics') { o.pics = pics(m[2]); return; } if (m[1] === 'src') { (o.src ||= []).push(m[2].split('|').map(x => x.trim())); return; }
       if (m[1] === 'table') { o.table = { head: m[2].split('|').map(x => x.trim()), rows: [] }; return; } if (m[1] === 'row') { o.table.rows.push(m[2].split('|').map(x => x.trim())); return; } }
     if (t.startsWith('- ')) { if (o.h) o.h = o.h.endsWith('</ul>') ? o.h.slice(0, -5) + `<li>${t.slice(2)}</li></ul>` : `${o.h}<ul><li>${t.slice(2)}</li></ul>`; else (o.li ||= []).push(t.slice(2)); return; }   // a list stays where it was written: under its heading or after its paragraph
+    if (o.k === 'p' && o.li && !o.h) { o.h = `<ul>${o.li.map(x => `<li>${x}</li>`).join('')}</ul>`; delete o.li; }   // a page that begins with a list: what follows stays below it
     o.h = (o.h || '') + (t.startsWith('<p>') ? t : `<p>${t}</p>`);
   }
 }
