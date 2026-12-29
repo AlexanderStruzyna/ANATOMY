@@ -4,15 +4,15 @@
 // Files: ekgrhythms.js (rhythms, criteria, treatment), ekgstage.js (the cut-open heart with the wave on its muscle: ekgmap.js, ekgwire.js, ekgflow.js),
 // ekglearn.js + ekgsteps.js (the steps of Learn), ekgstory.js (how a rhythm starts and stops), ekg3d.js (the see-through heart with marks, where the cut heart cannot be drawn).
 // Opens from the 📈 EKG tab or ?ekg=<rhythm id>.
-import {Engine, EXTRA} from './rhythm.js?v=752';
-import {EKG, BY, GROUPS, LEVEL, STEPS, misread} from './ekgrhythms.js?v=757';
-import * as H3 from './ekg3d.js?v=754';
-import * as ES from './ekgstage.js?v=760';
-import * as EL from './ekglearn.js?v=760';
-import {story} from './ekgstory.js?v=756';
-import {clock, trace as charge} from './ekgnode.js?v=755';
-import {twelve, twelveAt} from './ekg12.js?v=757';
-import {phasesOf, ODD} from './ekgphase.js?v=752';
+import {Engine, EXTRA} from './rhythm.js?v=768';
+import {EKG, BY, GROUPS, LEVEL, STEPS, misread} from './ekgrhythms.js?v=768';
+import * as H3 from './ekg3d.js?v=768';
+import * as ES from './ekgstage.js?v=768';
+import * as EL from './ekglearn.js?v=768';
+import {story} from './ekgstory.js?v=768';
+import {clock, trace as charge} from './ekgnode.js?v=768';
+import {twelve, twelveAt} from './ekg12.js?v=768';
+import {phasesOf, ODD} from './ekgphase.js?v=768';
 
 const $ = s => document.querySelector(s);
 const el = (tag, a, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(a || {})) { if (k === 'on') for (const [n, f] of Object.entries(v)) e.addEventListener(n, f); else if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v); }

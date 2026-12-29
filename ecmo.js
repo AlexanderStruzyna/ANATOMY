@@ -134,7 +134,7 @@ function easeJoints(ch) {
 }
 async function loadBody(prog) {
   if (BODY) return BODY;
-  const meta = await (await fetch(URLB('vascular/meta.json?v=2'))).json(), VJ = await (await fetch(URLB('vascular/vessels.json?v=3'))).json();
+  const meta = await (await fetch(URLB('vascular/meta.json?v=2'))).json(), VJ = await (await fetch(URLB('vascular/vessels.json?v=4'))).json();
   let buf = null;
   try { buf = await (await import(URLB('vascular/meshpack.js?v=282'))).unpackMesh(URLB('vascular/vasc.mpk?v=5'), prog); } catch (e) { console.warn('ecmo pack', e); }
   if (!buf) buf = await (await fetch(URLB('vascular/vasc.bin?v=2'))).arrayBuffer();
