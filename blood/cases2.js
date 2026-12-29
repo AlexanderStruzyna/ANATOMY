@@ -256,7 +256,7 @@
 
   add('Children and young people', {id: 'all_child', n: 'Bone pain, pallor and a limp', sex: 'F', age: 6,
     story: 'A six-year-old has stopped walking properly, is pale, bruises easily and has had fevers for three weeks.',
-    L: {wbc: 32, blast: 68, neut: 0.6, lymph: 8, hgb: 7.2, rbc: 2.4, plt: 28, ldh: 1800, uric: 8.7, k: 4.6, phos: 1.9, ca: 8.4, cr: 0.6, alt: 60},
+    L: {wbc: 32, blast: 68, neut: 2, lymph: 25, hgb: 7.2, rbc: 2.4, plt: 28, ldh: 1800, uric: 8.7, k: 4.6, phos: 5.9, ca: 8.4, cr: 0.6, alt: 60},
     man: ['rbc'], ctx: {child: 1, sex: 'F'},
     find: ['Blasts on the film with a high white count', 'Pancytopenia of the normal lines despite the high total count', 'Very high LDH and urate: a large cell turnover already', 'Bone pain: marrow expansion'],
     dx: 'Acute lymphoblastic leukemia.',
