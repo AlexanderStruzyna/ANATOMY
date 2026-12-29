@@ -9,7 +9,7 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=674';
+import {OrbitControls} from './OrbitControls.js?v=741';
 export {THREE};
 
 export const S = {parts:[], ves:[], vk:{}, layer:{}, listeners:{}, skin:null, brain:[], organs:[], heart:null, lungs:[], pa:null, pv:null,
@@ -63,9 +63,13 @@ transformed = aC + (transformed - aC)*sc; vF = aF;`)
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying float vF, vH, vD; uniform float uDim, uT;' + NOISE)
       .replace('#include <color_fragment>', `#include <color_fragment>
+#ifdef R3D_TONE
+diffuseColor.rgb *= 0.96;   // real3d.js gives the wall its own fine marks; the speckles below cost more than all the rest of it
+#else
 float n = fbm(vW*7.0); diffuseColor.rgb *= 0.86 + 0.2*n;
 float vv = 1.0 - abs(fbm(vW*2.6 + 3.1)*2.0 - 1.0); vv = smoothstep(0.86, 0.98, vv);
 diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb*vec3(1.25,0.7,0.75), vv*0.55);
+#endif
 float lum = dot(diffuseColor.rgb, vec3(0.3,0.5,0.2));
 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(lum*0.55), uDim*(1.0-vH)*0.7);   // when something is selected, fade the rest
 diffuseColor.a *= 1.0 - uDim*(1.0-vH)*0.45;`)
@@ -74,7 +78,9 @@ if (vH > 0.5) { float fr = pow(1.0 - abs(dot(normalize(normal), normalize(vViewP
   float run = 0.5 + 0.5*sin(vD*0.35 - uT*6.0 + vW.y*0.4);
   totalEmissiveRadiance += vec3(0.25,0.85,1.0) * (0.35 + 0.25*run + 0.9*fr); }`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-vec3 dn = vec3(fbm(vW*11.0+1.3), fbm(vW*11.0+7.1), fbm(vW*11.0+3.7)) - 0.5; normal = normalize(normal + dn*0.32);`);
+#ifndef R3D_TONE
+vec3 dn = vec3(fbm(vW*11.0+1.3), fbm(vW*11.0+7.1), fbm(vW*11.0+3.7)) - 0.5; normal = normalize(normal + dn*0.32);
+#endif`);
   };
   m.envMapIntensity = 0.8;
   m.customProgramCacheKey = () => 'vas-ves';
@@ -97,10 +103,10 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.55,0.36,0.52), uMottle*ext*lace*
 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86,0.8,0.76), uPale*0.55);
 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93,0.45,0.4), uFlush*0.35);
 diffuseColor.rgb = mix(diffuseColor.rgb, vOv.rgb, vOv.a*uOver);`,
-        organ:`float n=fbm(vW*3.0); diffuseColor.rgb*=0.85+0.25*n;`,
-        brain:`float g=fbm(vW*5.0); diffuseColor.rgb*=0.8+0.3*g;`,
-        heart:`float g=fbm(vW*4.0); diffuseColor.rgb*=0.82+0.28*g;`,
-        bone:`float g=fbm(vW*4.0); diffuseColor.rgb*=0.9+0.14*g;`}[kind] || ''));
+        organ:`\n#ifdef R3D_TONE\ndiffuseColor.rgb*=0.975;\n#else\nfloat n=fbm(vW*3.0); diffuseColor.rgb*=0.85+0.25*n;\n#endif\n`,
+        brain:`\n#ifdef R3D_TONE\ndiffuseColor.rgb*=0.95;\n#else\nfloat g=fbm(vW*5.0); diffuseColor.rgb*=0.8+0.3*g;\n#endif\n`,
+        heart:`\n#ifdef R3D_TONE\ndiffuseColor.rgb*=0.96;\n#else\nfloat g=fbm(vW*4.0); diffuseColor.rgb*=0.82+0.28*g;\n#endif\n`,
+        bone:`\n#ifdef R3D_TONE\ndiffuseColor.rgb*=0.97;\n#else\nfloat g=fbm(vW*4.0); diffuseColor.rgb*=0.9+0.14*g;\n#endif\n`}[kind] || ''));
   };
   mat.customProgramCacheKey = () => 'vas-' + kind;
   return mat;
@@ -139,7 +145,7 @@ export const COL = {art:[0.62, 0.035, 0.03], artTB:[0.92, 0.1, 0.08], vein:[0.17
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=674').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=741').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
@@ -182,7 +188,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=674')).unpackMesh('vasc.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=741')).unpackMesh('vasc.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('vasc.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }

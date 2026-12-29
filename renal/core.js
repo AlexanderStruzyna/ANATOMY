@@ -15,7 +15,7 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=674';
+import {OrbitControls} from './OrbitControls.js?v=741';
 export {THREE};
 
 export const S = {parts:[], byK:{}, byId:{}, listeners:{}, level:'body', layer:{}, meta:null, vis:{}, t:0, kidCut:true, kidVes:true, kidFat:true, hydroView:false};
@@ -42,7 +42,12 @@ float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),
              mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float fbm(vec3 p){ return vn(p)*0.5+vn(p*2.03+3.1)*0.3+vn(p*4.07+7.7)*0.2; }
-float cells(vec3 p){ vec3 i=floor(p), f=fract(p); float d=1.0; for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){ vec3 g=vec3(x,y,z); vec3 o=vec3(hsh(i+g),hsh(i+g+7.1),hsh(i+g+3.3)); d=min(d,length(g+o-f)); } return d; }`;
+#ifdef R3D_NZ                                          // real3d.js brings a small picture of random numbers: 8 looks instead of 81 numbers worked out for every point
+float cells(vec3 p){ vec3 i=floor(p-0.5), f=p-i; float d=1.0; for(int k=0;k<8;k++){ vec3 g=vec3(k&1,(k>>1)&1,k>>2); g+=texelFetch(r3dNz,ivec3(i+g)&31,0).yzw-f; d=min(d,dot(g,g)); } return sqrt(d); }
+#else
+float cells(vec3 p){ vec3 i=floor(p), f=fract(p); float d=1.0; for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){ vec3 g=vec3(x,y,z); vec3 o=vec3(hsh(i+g),hsh(i+g+7.1),hsh(i+g+3.3)); d=min(d,length(g+o-f)); } return d; }
+#endif
+`;
 // kind-specific surface shading. Local (object) position vL is used so close-ups shade the same wherever they sit.
 const SHADE = {
   kidney:`float n=fbm(vL*3.0); col*=0.86+0.22*n; float cv=abs(fbm(vL*0.9+1.3)-0.5); col=mix(col,col*vec3(0.62,0.5,0.62),smoothstep(0.022,0.0,cv)*0.55); float lb=cells(vL*0.42); col*=0.94+0.1*smoothstep(0.15,0.55,lb);
@@ -169,7 +174,7 @@ const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', muscle:'muscle', organ:
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=674').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=741').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -208,7 +213,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json(); S.meta = meta;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=674')).unpackMesh('renal.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=741')).unpackMesh('renal.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('renal.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }

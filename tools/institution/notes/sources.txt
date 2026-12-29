@@ -1,0 +1,90 @@
+// Where the numbers come from: code | short name | link. A number names its source by the code: "num: … | … | … | stroke26",
+// and inside a sentence as [stroke26]. Every source here was opened and read (at least its abstract) before it was used.
+
+// guidelines
+stroke26 | 2026 AHA/ASA guideline on acute stroke | https://pubmed.ncbi.nlm.nih.gov/41582814/
+strokeed26 | What the 2026 stroke guideline changes, Int J Emerg Med 2026 | https://pmc.ncbi.nlm.nih.gov/articles/PMC13786581/
+strokekey26 | Key updates of the 2026 stroke guideline, Brain Circ 2026 | https://pmc.ncbi.nlm.nih.gov/articles/PMC13832830/
+ich26 | 2026 AHA/ASA guideline on bleeding in the brain | https://pubmed.ncbi.nlm.nih.gov/43202381/
+reverse26 | 2026 guideline on reversing blood thinners, Neurocritical Care Society | https://pubmed.ncbi.nlm.nih.gov/42786382/
+sah23 | 2023 AHA/ASA guideline on aneurysm bleeding | https://pubmed.ncbi.nlm.nih.gov/37212182/
+btf17 | Brain Trauma Foundation guideline | https://pubmed.ncbi.nlm.nih.gov/27654000/
+sibicc19 | SIBICC: a step by step plan for brain pressure | https://pubmed.ncbi.nlm.nih.gov/31659383/
+edema20 | Neurocritical Care Society guideline on brain swelling, 2020 | https://pubmed.ncbi.nlm.nih.gov/32227294/
+
+// stroke
+saver06 | Stroke 2006 | https://pubmed.ncbi.nlm.nih.gov/16339467/
+emberson14 | Lancet 2014, nine trials with 6,756 patients | https://pubmed.ncbi.nlm.nih.gov/25106063/
+door13 | JAMA 2013, 58,353 patients | https://pubmed.ncbi.nlm.nih.gov/23780461/
+angio15 | J Neurol Neurosurg Psychiatry 2015 | https://pubmed.ncbi.nlm.nih.gov/25016564/
+hermes16 | HERMES, Lancet 2016 (five trials) | https://pubmed.ncbi.nlm.nih.gov/26898852/
+dawn18 | DAWN, N Engl J Med 2018 | https://pubmed.ncbi.nlm.nih.gov/29129157/
+select23 | SELECT2, N Engl J Med 2023 | https://pubmed.ncbi.nlm.nih.gov/36762865/
+attention22 | ATTENTION, N Engl J Med 2022 | https://pubmed.ncbi.nlm.nih.gov/36239644/
+baoche22 | BAOCHE, N Engl J Med 2022 | https://pubmed.ncbi.nlm.nih.gov/36239645/
+wakeup18 | WAKE-UP, N Engl J Med 2018 | https://pubmed.ncbi.nlm.nih.gov/29766770/
+saver16 | HERMES time analysis, JAMA 2016 | https://pubmed.ncbi.nlm.nih.gov/27673305/
+mevo25 | ESCAPE-MeVO, N Engl J Med 2025 | https://pubmed.ncbi.nlm.nih.gov/39908448/
+cast00 | Two trials with 40,000 patients, Stroke 2000 | https://pubmed.ncbi.nlm.nih.gov/10835439/
+chance13 | CHANCE, N Engl J Med 2013 | https://pubmed.ncbi.nlm.nih.gov/23803136/
+point18 | POINT, N Engl J Med 2018 | https://pubmed.ncbi.nlm.nih.gov/29766750/
+optimas24 | OPTIMAS, Lancet 2024 | https://pubmed.ncbi.nlm.nih.gov/39491870/
+sparcl06 | SPARCL, N Engl J Med 2006 | https://pubmed.ncbi.nlm.nih.gov/16899775/
+tst20 | Treat Stroke to Target, N Engl J Med 2020 | https://pubmed.ncbi.nlm.nih.gov/31738483/
+clots13 | CLOTS 3, Lancet 2013 | https://pubmed.ncbi.nlm.nih.gov/23727163/
+avert15 | AVERT, Lancet 2015 | https://pubmed.ncbi.nlm.nih.gov/25892679/
+swallow05 | Stroke 2005, 2,532 patients | https://pubmed.ncbi.nlm.nih.gov/16109909/
+swallow22 | 42 studies with 26,366 patients, BMC Geriatr 2022 | https://pmc.ncbi.nlm.nih.gov/articles/PMC9103417/
+shine19 | SHINE, JAMA 2019 | https://pubmed.ncbi.nlm.nih.gov/31334795/
+water08 | 3,000 patients with camera control, Dysphagia 2008 | https://pubmed.ncbi.nlm.nih.gov/18058175/
+gag05 | 242 stroke patients, Dysphagia 2005 | https://pubmed.ncbi.nlm.nih.gov/16172818/
+
+// the brain under pressure, injuries, breathing tube
+esicm20 | European consensus on ventilation in brain injury, 2020 | https://pmc.ncbi.nlm.nih.gov/articles/PMC7655906/
+intube21 | INTUBE, JAMA 2021 (2,964 patients in 29 countries) | https://pubmed.ncbi.nlm.nih.gov/33755076/
+device23 | DEVICE, N Engl J Med 2023 | https://pubmed.ncbi.nlm.nih.gov/37326325/
+btrauma93 | Trauma registry, J Trauma 1993 | https://pubmed.ncbi.nlm.nih.gov/8459458/
+sux06 | Review, Anesthesiology 2006 | https://pubmed.ncbi.nlm.nih.gov/16394702/
+aware23 | 886 emergency patients, Chest 2023 | https://pubmed.ncbi.nlm.nih.gov/36089069/
+head92 | J Neurosurg 1992 | https://pubmed.ncbi.nlm.nih.gov/1730949/
+csf25 | StatPearls: physiology of the brain fluid | https://pubmed.ncbi.nlm.nih.gov/30085549/
+evd23 | Review of drains placed at the bed, 2023 | https://pubmed.ncbi.nlm.nih.gov/37399698/
+evdinf23 | Infections of brain drains, 2023 | https://pubmed.ncbi.nlm.nih.gov/36827759/
+synapse21 | SYNAPSE-ICU, Lancet Neurol 2021 | https://pubmed.ncbi.nlm.nih.gov/34146513/
+besttrip12 | BEST:TRIP, N Engl J Med 2012 | https://pubmed.ncbi.nlm.nih.gov/23234472/
+salt08 | Neurology 2008, 68 patients | https://pubmed.ncbi.nlm.nih.gov/18272864/
+hyperv21 | Review of hyperventilation, 2021 | https://pmc.ncbi.nlm.nih.gov/articles/PMC7875871/
+hyperv91 | J Neurosurg 1991, trial with 113 patients | https://pubmed.ncbi.nlm.nih.gov/1919695/
+hemi07 | Three trials together, Lancet Neurol 2007 | https://pubmed.ncbi.nlm.nih.gov/17303527/
+destiny14 | DESTINY II, N Engl J Med 2014 | https://pubmed.ncbi.nlm.nih.gov/24645942/
+rescue16 | RESCUEicp, N Engl J Med 2016 | https://pubmed.ncbi.nlm.nih.gov/27602507/
+decra11 | DECRA, N Engl J Med 2011 | https://pubmed.ncbi.nlm.nih.gov/21434843/
+rescueasdh23 | RESCUE-ASDH, N Engl J Med 2023 | https://pubmed.ncbi.nlm.nih.gov/37092792/
+sdh06 | Guideline for surgery of subdural clots, Neurosurgery 2006 | https://pubmed.ncbi.nlm.nih.gov/16710968/
+edh06 | Guideline for surgery of epidural clots, Neurosurgery 2006 | https://pubmed.ncbi.nlm.nih.gov/16710967/
+seize90 | Trial with 404 patients, N Engl J Med 1990 | https://pubmed.ncbi.nlm.nih.gov/2115976/
+crash19 | CRASH-3, Lancet 2019 | https://pubmed.ncbi.nlm.nih.gov/31623894/
+seelig81 | N Engl J Med 1981 | https://pubmed.ncbi.nlm.nih.gov/7231489/
+
+// bleeding in the brain, aneurysms
+growth97 | Stroke 1997, CT after 1 and 20 hours | https://pubmed.ncbi.nlm.nih.gov/8996478/
+atach16 | ATACH-2, N Engl J Med 2016 | https://pubmed.ncbi.nlm.nih.gov/27276234/
+bundle23 | INTERACT3, Lancet 2023 | https://pubmed.ncbi.nlm.nih.gov/37245517/
+inch16 | INCH, Lancet Neurol 2016 | https://pubmed.ncbi.nlm.nih.gov/27302126/
+retrace15 | RETRACE, JAMA 2015 | https://pubmed.ncbi.nlm.nih.gov/25710659/
+idaru17 | RE-VERSE AD, N Engl J Med 2017 | https://pubmed.ncbi.nlm.nih.gov/28693366/
+annexa24 | ANNEXA-I, N Engl J Med 2024 | https://pubmed.ncbi.nlm.nih.gov/38749032/
+cereb19 | Bleeds in the cerebellum, JAMA 2019 | https://pubmed.ncbi.nlm.nih.gov/31593272/
+enrich24 | ENRICH, N Engl J Med 2024 | https://pubmed.ncbi.nlm.nih.gov/38598795/
+sbp160 | Review of blood pressure before closure, 2024 | https://pubmed.ncbi.nlm.nih.gov/39395550/
+sahicm24 | Review for intensive care, Intensive Care Med 2024 | https://pmc.ncbi.nlm.nih.gov/articles/PMC11078858/
+isat05 | ISAT, Lancet 2005 | https://pubmed.ncbi.nlm.nih.gov/16139655/
+isatre07 | ISAT, second treatments, Stroke 2007 | https://pubmed.ncbi.nlm.nih.gov/17395870/
+isat15 | ISAT after 10 to 18 years, Lancet 2015 | https://pmc.ncbi.nlm.nih.gov/articles/PMC4356153/
+web23 | WEB-IT after 5 years, J Neurointerv Surg 2023 | https://pmc.ncbi.nlm.nih.gov/articles/PMC10715507/
+nimo89 | British aneurysm nimodipine trial, BMJ 1989 | https://pubmed.ncbi.nlm.nih.gov/2496789/
+lumbar23 | EARLYDRAIN, JAMA Neurol 2023 | https://pubmed.ncbi.nlm.nih.gov/37330974/
+himalaia18 | HIMALAIA, Stroke 2018 | https://pubmed.ncbi.nlm.nih.gov/29158449/
+spasm26 | Review of catheter treatment, Neuroradiology 2026 | https://pmc.ncbi.nlm.nih.gov/articles/PMC13139267/
+sahseiz26 | 2026 guideline on preventing seizures after aneurysm bleeding | https://pmc.ncbi.nlm.nih.gov/articles/PMC13642444/
+switch24 | SWITCH, Lancet 2024 | https://pubmed.ncbi.nlm.nih.gov/38761811/

@@ -1,0 +1,262 @@
+// Explanations for the treatments of a brain under pressure and of a head injury. How this file works: README.md in this folder.
+
+# Keeping the brain safe
+=== /^Intubate/i | sim: brain-sim | not: /electively|cooling/i | name: the breathing tube in a patient with a sick brain
+why: A sleeping person coughs when saliva runs the wrong way. A person in a coma does not. The tongue falls back, the throat goes slack, and saliva, blood or vomit run into the lungs. At the same time the breathing gets shallow. Less oxygen comes in, and carbon dioxide stays in the blood. Carbon dioxide widens the vessels of the brain, more blood fills the skull, and the pressure rises further. A tube with a cuff in the windpipe keeps the airway open and keeps saliva out, and a machine keeps oxygen and carbon dioxide steady. The tube does not heal the brain. It wins time for the treatment that does.
+how: Before any drug, examine the patient: eyes, words and movement (the coma score), the size of both pupils and how they react to light, and which limbs move. After the drugs nobody can check this for a while.
+how: Give oxygen for 3 minutes with the head of the bed raised. The lungs fill with oxygen, and that is the reserve for the time without a breath.
+how: Connect a drip that raises the blood pressure before you start. Nearly all drugs for sleep lower it.
+how: Give a drug for sleep and right after it one that relaxes the muscles. Place the tube with a camera blade, at the first try if possible.
+how: Prove that it is in the windpipe: carbon dioxide comes back with every breath, and both sides of the chest rise. Then an X-ray for the depth.
+how: Set a rate that keeps the carbon dioxide between 35 and 45. Send a blood gas after 15 to 20 minutes and correct the machine.
+how: Start a steady drip for sleep and pain, bring the head of the bed back to 30 degrees, and look at both pupils again.
+pt: gcs <= 8 => <b>Coma score {gcs}:</b> at 8 or less the reflexes that guard the airway are usually gone. This patient needs the tube now, before the lungs fill.
+pt: gcs > 8 => <b>Coma score {gcs}:</b> the number alone would not demand a tube. Here it is the course that decides: getting sleepier, vomiting, choking on saliva, or a transport and an operation ahead.
+pt: sbp < 110 => <b>Blood pressure {bp}:</b> low already before the drugs. Raise it first, or the drugs for sleep will take away what is left.
+pt: sbp > 160 => <b>Blood pressure {bp}:</b> looks safe, but it often drops within minutes after the drugs, because the body no longer fights. Have the drug that raises it at hand all the same.
+num: 8 or less | The coma score at which a breathing tube is considered. | It is a warning line and not a law. Somebody with a score of 11 who chokes on saliva needs a tube, and somebody who sleeps off alcohol, coughs and can be woken may not. | esicm20
+num: 35 to 45 mmHg | The goal for carbon dioxide in the arteries (PaCO2). | Above it the vessels of the brain widen and the pressure in the skull rises. Below it they narrow and the brain gets too little blood. Both sides do harm. | esicm20
+num: 80 to 120 mmHg | The goal for oxygen in the arteries (PaO2). | Less starves the brain. More does not help it. | esicm20
+num: 45 of 100 | very sick patients had a dangerous event within 30 minutes of the start: in 43 the circulation failed, in 9 the oxygen fell under 80%, in 3 the heart stopped. | That is why pressure and oxygen are prepared first, and why the most experienced person holds the blade. | intube21
+num: 85 instead of 71 of 100 | patients had the tube in place at the first try with a camera blade, compared with a plain one. | Every further try means more swelling, more blood and more time without oxygen. | device23
+err: Giving the drugs first and examining later | For the next hours nobody can say whether the arm moved or the pupil was already wide before. Decisions about an operation hang on exactly this. | Take 60 seconds: eyes, words, movement of all four limbs, both pupils. Say it aloud and write it down with the time.
+err: Letting the blood pressure fall during the procedure | A sick brain cannot adjust its vessels any more, so its blood flow falls together with the pressure. In severe head injuries a pressure under 90 went along with 150% more deaths [btrauma93]. | Fill the veins and start the pressure drip before the drugs. Measure every minute, and treat a fall at once and not after the X-ray.
+err: Squeezing the bag fast after the tube is in | Everybody is excited, and 30 breaths a minute happen easily. Carbon dioxide falls, the vessels of the brain narrow, and the brain loses blood. | One breath every 5 to 6 seconds, and look at the number for carbon dioxide on the monitor.
+err: Using succinylcholine in somebody who has been paralyzed for days | After about 3 days a muscle without its nerve grows many extra docking places for this drug. All of them let potassium out at once, and the heart can stop [sux06]. | Use rocuronium.
+err: Forgetting the drip for sleep | The drug that relaxes the muscles often works much longer than the first dose for sleep. The patient can then be awake and unable to move. In one study 7 of 100 patients remembered something like this [aware23]. | Start sleep and pain medicine right after the tube is in, before the X-ray and the paperwork.
+ask: The tube is in. The bag is squeezed quickly, and the monitor shows 24 mmHg of carbon dioxide in the breath. Both pupils are equal and react to light. What do you do?
++ Slow the breaths down until the number is back at 35 to 40 || At 24 the vessels of the brain are narrowed, and healthy and injured areas get less blood. There is no sign here that the brain is being pushed out of place, so nothing justifies this price.
+- Keep it at 24, because it lowers the pressure in the skull || It does lower the pressure, but only by keeping blood out of the brain. That is a bridge of minutes for a patient whose pupil has just become wide, not a normal setting.
+- Breathe even faster, to be on the safe side || Under 25 the flow can fall so low that brain tissue dies, although the pressure looks good on the monitor.
+- Turn the oxygen down, because the patient gets too much || The oxygen setting hardly changes carbon dioxide. The number comes from how much and how often air is moved.
+
+=== /HOB 30|Head up 30|head midline/i | sim: brain-sim | name: raising the head of the bed
+why: Blood runs into the head with pressure and out of it only by its own weight, through the veins of the neck. When the head is higher than the heart, this blood runs off more easily, and brain fluid also moves down into the spine. Both make room in the skull, and the pressure falls within a minute. It costs nothing and needs no order. But the veins must be free: a neck bent to one side, a tight collar or tape around the neck close them like a foot on a garden hose.
+how: Raise the head of the bed to 30 degrees. Check it with the scale on the bed frame, because most people guess too high.
+how: Nose, chin and breastbone in one line. Put a small roll at each side of the head if it falls over.
+how: Loosen whatever presses on the neck: the collar, the tape of the breathing tube, a gown.
+how: Do not bend the hips sharply. A folded belly pushes blood back into the chest and neck.
+how: With an injured or unchecked spine, keep the body straight and tilt the whole bed instead.
+how: After every change look at the pressure in the skull and at the blood pressure. Both must stay in range.
+pt: is(/fall|fell|crash|struck|hit by|trauma|jumped/i) => <b>There was an injury.</b> Until the spine is cleared, tilt the whole bed instead of bending the patient at the hips.
+pt: sbp < 100 => <b>Blood pressure {bp}:</b> with a low pressure the raised head gets even less blood. Correct the pressure first.
+num: 30 degrees | The height of the head of the bed. | The pressure in the skull was 14 mmHg with the head raised, and 20 lying flat, and the blood flow of the brain stayed the same. | head92 edema20
+num: 45 degrees | Not higher than this. | Above it the blood pressure at the level of the brain falls more than the pressure in the skull, and the brain gets less blood. | edema20
+err: Laying the patient flat for washing or a line and leaving it so for half an hour | In a tight skull the pressure climbs within minutes. | Prepare everything first, keep the flat time short, watch the pressure or the pupils meanwhile, and stop when they change.
+err: Turning the head to the side to reach a neck line | The vein on that side closes. | Keep the head in the middle, or use another place for the line.
+err: Tying the breathing tube tightly around the neck | The tape works like a tourniquet for the veins, all night long. | Fix the tube to the face, and leave room for two fingers under every tape.
+ask: The pressure in the skull rises from 15 to 26 right after the patient has been turned. What do you look at first?
++ The position: head in the middle, neck free, bed at 30 degrees || A bent neck after turning is the most frequent reason, and it is corrected within seconds. The number should fall within a minute. If it does not, the next steps follow.
+- The drugs: give strong saline at once, before anything else || It may be needed in a minute. But if the neck veins are closed, the pressure rises again as soon as the drug wears off, and the cause is still there.
+- The brain itself: send the patient to a new CT right away || If the number stays high, a CT makes sense. First the simple causes at the bed are checked, because a transport with a high pressure is dangerous in itself.
+- Set the zero of the probe again and wait an hour || A wrong zero is possible, but an hour with 26 can cost brain tissue. Look at the patient first, not at the cable.
+
+# Making room in the skull
+=== /^External ventricular drain|^Ventricular drain|\bEVD\b/i | sim: brain-sim | name: the drain from the chambers of the brain
+why: The brain makes about a pint of clear fluid every day in hollow chambers inside it. The fluid leaves through narrow channels, flows around the brain and goes back into the blood. When blood, swelling or a tumor closes a channel, the chambers go on making fluid that has no way out. They swell and press the brain against the skull from inside. A thin soft tube through a small hole in the bone lets the fluid out. It is the fastest help when trapped fluid is the reason, and it measures the pressure at the same time.
+how: Check that the blood clots well enough before anybody drills, and undo a blood thinner first.
+how: Shave, clean and drape as for an operation. The usual place is above the forehead on the right, because in most people speech is on the left.
+how: The tube goes about 2 to 2.5 inches (5 to 6 cm) deep. Clear or bloody fluid shows that it is in the chamber. It is led under the skin and sewn down.
+how: Bring the zero mark of the drain to the height of the ear canal. This is the height of the chambers. Then hang the drip chamber at the ordered height above it.
+how: Every hour write down: height, amount, color, and whether the fluid still moves with the heartbeat.
+how: Close the drain before you turn the patient, change the height of the bed or suction the windpipe. Afterward set the zero mark again and open it.
+how: When the fluid is clear and the patient better, the chamber is raised or the drain closed for a day. If the pressure stays normal and the CT is unchanged, the tube comes out.
+pt: is(/aneurysm|SAH|subarachnoid/i) => <b>A burst aneurysm:</b> until it is closed, let out only a little. The fluid presses on the aneurysm from outside. If too much runs out, this support is gone, and it can bleed again.
+pt: is(/cerebell|posterior fossa|fourth ventricle/i) => <b>The trouble is below, at the back of the head.</b> If much fluid is let out above while the swelling stays below, the brain can be pulled upward. The operation should follow soon.
+pt: is(/warfarin|apixaban|rivaroxaban|dabigatran|heparin/i) => <b>A blood thinner is on the list.</b> It has to be undone before the skull is opened.
+num: 20 mL an hour | of fluid is made by the brain, about 400 to 600 mL a day. | Now you can judge the amount in the chamber. 5 to 20 mL an hour is usual. Nothing at all means a blocked tube or a closed clamp until you have proved something else. | csf25
+num: 22 mmHg | The pressure above which treatment starts when it stays there for more than 5 minutes. | A healthy person has 5 to 15. Above 22 more patients with head injuries die. | btf17
+num: 7 and 5 of 100 | patients get a bleed along the tube, or an infection. | Placed by eye at the bed, the tube is in the right spot at the first try in 78 of 100. | evd23
+num: 8 days longer | in intensive care when the drain gets infected. | Every time the system is opened, bacteria can get in. Take samples only for a reason. | evdinf23
+err: Raising the head of the bed and forgetting the drain | The ear is now higher than the zero mark, and the drain works like a siphon. Too much fluid runs out, the brain sinks, and veins on its surface can tear. | Close it, move the bed, set the zero mark at the ear again, open it. Everybody who touches the bed must know this, visitors too.
+err: Reading the pressure while the drain is open | An open tube cannot show the true pressure, because it is letting it off. A dangerous value looks harmless. | Turn the tap so that only the gauge is connected, wait until the curve is steady, read, and open the drain again.
+err: Being pleased that nothing comes out any more | A clot can block the tube while the pressure rises unseen. | Look at the clamps and for a kink, see whether the fluid moves with the heartbeat, and lower the chamber for a moment. If no drop comes, call the neurosurgeon at once. Do not flush it yourself.
+err: Closing the drain for a transport and not opening it again | Two hours in the CT with a closed drain can be enough for a coma. | One person is responsible for the drain during the whole transport, and says aloud when it is open again.
+ask: The head of the bed was raised from 30 to 60 degrees for washing. Now the fluid drips much faster than before. What has happened, and what do you do?
++ The ear is now above the zero mark: close the drain, set the mark at the ear again, and open it || The height difference between ear and chamber decides how much runs out. With the head raised and the drain left hanging, it pulls fluid out of the head like a siphon.
+- The brain makes more fluid when the patient sits up: leave the drain as it is and write it down || The amount of fluid that the brain makes hardly depends on the position. What changed is the height of the head beside the drain.
+- The pressure in the skull is rising: give strong saline and hang the chamber a little lower || Faster dripping after moving the bed comes from the wrong height. Treating a pressure that nobody has measured can do harm.
+- The tube has slipped out of the chamber: pull it out completely and cover the wound || If it had slipped, the dripping would become less or stop. Pulling out a working drain would close the only way out for the fluid.
+
+=== /ICP monitor|\bbolt\b/i | sim: brain-sim | name: the probe that measures the pressure in the skull
+why: The skull is a closed box with three things in it: brain, blood and clear fluid. When one of them grows, a little of the others is pushed out, and for a while the pressure stays normal. Then the reserve is used up, and from this point every extra teaspoon makes the pressure jump. In a patient who is awake we would see it: headache, sleepiness, vomiting. In a coma or under sleep drugs there is nothing to see until a pupil goes wide, and that is late. A probe as thin as a wire, screwed through a small hole in the bone, shows the number with every heartbeat.
+how: Check the blood clotting, then place the probe through the bone about 1 inch (2 cm) into the brain, usually on the right in front.
+how: Read the number when the patient lies quietly. Coughing, suction and turning make short peaks.
+how: Calculate the pressure that drives blood through the brain (CPP): mean blood pressure minus pressure in the skull.
+how: Write both numbers down every hour, and look at the shape of the wave. When the second hump gets higher than the first, the reserve is nearly used up.
+how: Agree on a plan before the alarm rings: position, sleep and pain medicine, letting out fluid, strong saline or mannitol, and when to call the surgeon.
+pt: map > 0 => <b>An example with this patient's numbers:</b> the mean blood pressure is {map}. If the probe shows 25, then {map} minus 25 leaves {map-25} mmHg to drive blood through the brain. The goal is 60 to 70.
+pt: gcs <= 8 => <b>Coma score {gcs}:</b> from the outside we can no longer see whether the pressure rises. That is the reason for the probe.
+num: 22 mmHg | The pressure above which treatment starts when it stays there for more than 5 minutes. | A healthy person has 5 to 15. Above 22 more patients die. | btf17
+num: 60 to 70 mmHg | The goal for the pressure that drives blood through the brain (CPP). | Under 60 the brain gets too little. Forcing it above 70 with fluid and drugs damages the lungs. | btf17
+num: 34 instead of 49 of 100 | patients had died after 6 months in hospitals that used a probe, compared with patients without one. | This comes from watching and comparing 2,400 patients, so it is no proof. In a trial that drew lots the two ways were equal: 39 and 41. The probe helps only when somebody acts on the number. | synapse21 besttrip12
+err: Treating every peak | Coughing sends the number to 40 for seconds. Drugs against it would last for hours. | Wait and look: more than 22 for more than 5 minutes in a quiet patient is a reason to act.
+err: Looking only at the pressure in the skull | A value of 18 looks good. But with a mean blood pressure of 65 only 47 is left for the brain. | Always write both numbers side by side, and calculate the difference.
+err: Believing the number more than the patient | Probes drift, and they measure only one spot. | A pupil that has just become wide is an emergency, even if the number says 12.
+ask: The mean blood pressure is 72 and the pressure in the skull is 20. What does this mean for the brain?
++ 52 mmHg are left to drive the blood, and that is too little || 72 minus 20 is 52, and the goal is 60 to 70. Raising the blood pressure or lowering the pressure in the skull both help. The skull pressure alone would have looked acceptable.
+- All is well, because 20 is under the limit of 22 || The limit of 22 is only half of the story. With a low blood pressure too little reaches the brain, although the number in the skull is acceptable.
+- The driving pressure is 92, because both are added || The pressure in the skull pushes against the blood that wants to come in. So it is taken away from the blood pressure and not added to it.
+- The blood pressure should be lowered to protect the brain || That would take away even more of the flow. In a brain under pressure a fall in blood pressure is one of the most harmful events.
+
+=== /^Mannitol|^Hyperosmolar|bridge\)/i | sim: brain-sim | name: mannitol, the sugar that pulls water out of the brain
+why: Mannitol is a sugar that the body cannot use and that cannot pass the wall of the brain vessels. It stays in the blood and makes it "thicker" than the brain tissue. Water always moves toward the thicker side, so it leaves the brain and enters the blood. The brain shrinks a little, and in a closed skull a few teaspoons decide whether it is pushed out of place. Then the kidneys throw the mannitol out together with a lot of water. That is why it works for hours only, and why the patient can dry out.
+how: Look at the bag. In the cold mannitol forms crystals. Give it only clear, and through a filter.
+how: 0.25 to 1 g for each kg of body weight over 15 to 20 minutes. Faster lowers the blood pressure, slower does not work.
+how: Place a bladder catheter first. One to two quarts of urine can follow within hours.
+how: Measure what runs out, and give back the volume with normal saline, so that the blood pressure stays up.
+how: Check sodium, osmolality and creatinine every 6 hours. Look at pupils and coma score after 15 to 30 minutes.
+how: Use the hour that it gives you: CT, operating room, drain.
+pt: sbp < 100 => <b>Blood pressure {bp}:</b> mannitol would lower it further through the loss of water. Strong saline is the better choice here.
+pt: sbp >= 100 => <b>Blood pressure {bp}:</b> high enough for mannitol. Watch it for the next two hours, because the urine takes water with it.
+pt: is(/kidney disease|dialysis|kidney failure|creatinine/i) => <b>The kidneys are weak.</b> Mannitol leaves the body only through them. If it stays, it overloads the heart and later pulls water back into the brain. Use strong saline.
+num: 0.25 to 1 g for each kg | The dose, over 15 to 20 minutes. | A person of 80 kg gets 20 to 80 g. In a 20% bag that is 100 to 400 mL. Check the strength on the bag before you calculate. | sibicc19
+num: 6 to 12 of 100 | patients had kidney damage after mannitol. | The kidneys have to remove all of it. The osmolar gap (measured minus calculated osmolality) shows how much is still in the blood. When it climbs above 20, wait with the next dose. | edema20
+num: Not on a schedule | After a stroke mannitol is not given "every 6 hours to be safe". | In that use it did not prevent swelling and may do harm. It is for a brain that is under pressure now. | edema20
+err: Seeing it as the treatment | Within hours the effect is gone, and the clot or the swelling is still there. Then the pressure comes back, sometimes higher. | Give it and call the surgeon at the same time. Write down when it started, and expect the effect to end after 4 to 6 hours.
+err: Giving it without a bladder catheter | The bladder fills with a quart or more. The pain drives up the blood pressure and the pressure in the skull. | Catheter first, or at least at the same moment.
+err: Not replacing the lost water | The blood pressure falls, and the brain gets less blood than before the drug. | Count the urine every hour and give normal saline back.
+ask: One hour after mannitol the patient has passed 1,200 mL of urine. The blood pressure has gone from 150/80 to 98/55. What is most important now?
++ Give normal saline and bring the blood pressure back up || The water that mannitol pulled out came from the whole body, not only from the brain. With a low pressure the brain gets too little blood, and all that was won is lost.
+- Give a second dose, because the first one worked well || The large amount of urine shows that the drug works, but the second dose would dry out the patient even more.
+- Wait, because so much urine is a good sign || It shows that the kidneys work. But a systolic pressure under 100 does harm to a brain under pressure within minutes.
+- Give a water tablet to get rid of the rest || That would take even more water from a patient whose blood pressure is already falling.
+
+=== /23\.4% saline|3% saline|hypertonic saline/i | sim: brain-sim | name: strong saline
+why: Normal saline is as salty as blood. This one is about 25 times as strong (23.4%), or 3 times as strong (3%). Salt cannot pass the wall of the brain vessels quickly, so it stays in the blood and pulls water out of the brain. The brain shrinks, and the pressure falls within minutes. Mannitol does the same. But mannitol drives water out through the kidneys and can lower the blood pressure, while salt keeps water in the vessels and holds the pressure up. That is why strong saline is often the first choice in a patient who has lost blood.
+how: 23.4% needs a safe way into a large vein: a central line, or a needle in the bone when seconds count. In a small vein it burns the wall.
+how: Give 30 mL slowly over 10 to 20 minutes, by hand or by pump. Never as a fast push.
+how: 3% can go through a good vein in the arm: 250 mL over 10 to 20 minutes in an adult, 2 to 5 mL for each kg in a child.
+how: Look at pupils, coma score and blood pressure every few minutes. The effect should be visible within 15 to 20 minutes.
+how: Measure sodium after one hour, then every 4 to 6 hours.
+how: Use the time that it gives you: CT, surgeon, drain.
+pt: sbp < 110 => <b>Blood pressure {bp}:</b> strong saline holds the pressure up. Mannitol would lower it. That speaks for salt here.
+pt: is(/heart failure|dialysis|kidney disease/i) => <b>Weak heart or kidneys:</b> the salt draws water into the vessels. Listen to the lungs after each dose.
+pt: is(/cirrhosis|alcohol|low sodium|hyponatremia/i) => <b>Look at the first sodium value.</b> If it has been low for days, a fast rise can damage the nerve sheaths in the brainstem.
+num: 75 of 100 | patients whose brain was being pushed out of place got better after 23.4% saline: a wide pupil became small again, or the coma got lighter. | The pressure fell from 23 to 14 within an hour. But only 32 of 100 left the hospital alive. The drug wins time; the cause decides the outcome. | salt08
+num: 17 of 100 | patients had a fall in blood pressure during the dose. | It happens when the salt is pushed in too fast, because the vessels widen for a moment. | salt08
+num: 145 to 155 | The sodium that is usually aimed at while the brain is swollen. | Above 155 to 160 the kidneys get damaged, so this is the upper end. | edema20
+num: 110 to 115 | The upper limit for chloride. | Every dose brings as much chloride as sodium. Too much of it harms the kidneys and makes the blood acid. | edema20
+err: Confusing the bottles | 30 mL of 23.4% looks like harmless saline. Pushed through a small vein by mistake it destroys tissue and can stop the heart. | Keep it locked away from normal saline, and let a second person read the label aloud before it is given.
+err: Letting sodium fall quickly afterward | The brain has adapted to the salty blood. When sodium falls fast, water flows back in, and the swelling returns. | Do not stop suddenly after days, and let sodium come down by no more than about 10 a day.
+err: Giving the second and third dose without a plan | Each dose works a little less, and sodium climbs. | After the first dose ask: what makes the pressure, and who removes it?
+ask: A man with a head injury has just lost much blood from his thigh. His pressure is 92/50, and his left pupil has become wide. What pulls water out of the brain without making things worse?
++ Strong saline through a large vein or the bone || Salt shrinks the brain and at the same time keeps water in the vessels, so the blood pressure is supported. He also needs blood and the surgeon at once.
+- Mannitol over 15 minutes through the same line || It shrinks the brain too, but the kidneys then throw out a quart of water. With 92/50 he cannot afford that.
+- A high dose of a steroid into a vein || Steroids need hours, and in head injuries more patients died with them than without.
+- Sugar water (5% dextrose) as a fast drip || The sugar is used up, and pure water stays behind. It flows into the brain and makes the swelling worse.
+
+=== /^Brief hyperventilation/i | sim: brain-sim | name: breathing faster for a few minutes
+why: The vessels of the brain look at carbon dioxide. When it falls, they narrow within a minute. Less blood is then in the skull, and the pressure falls at once, faster than with any drug. But the price is high: narrow vessels bring less blood to a brain that is already starving. So this is an emergency exit for the minutes until a drug or the surgeon takes over, not a treatment for the day.
+how: Only when there are signs that the brain is being pushed out of place: a pupil that has just become wide, arms and legs that stretch by themselves, a slow pulse with a very high pressure.
+how: About 20 breaths a minute in an adult. Look at the carbon dioxide on the monitor and aim at 30 to 35.
+how: At the same time strong saline or mannitol, head up, and a call to the surgeon.
+how: As soon as the drug works or the skull is open, go back to a normal rate, step by step over an hour or so.
+how: Check with a blood gas, because the number in the breath reads lower than the one in the blood.
+pt: is(/pupil/i) => <b>Look at the pupils in this story.</b> They are the reason to do it, and they show whether it works. When they are small again and react, the fast breathing can end.
+num: 30 to 35 mmHg | The goal for carbon dioxide during these minutes. Normal is 35 to 45. | Under 25 so little blood reaches the brain that tissue can die. | sibicc19 hyperv21
+num: 3 and 6 months later | fewer patients had recovered well when they were kept at 25 for five days after a severe head injury. | The pressure looked better on the screen, and the brain was worse off. This is why it stays a matter of minutes. | hyperv91
+err: Going on because the number looks good | After some hours the vessels adapt and widen again, although carbon dioxide is still low. The effect is gone, and when the breathing slows down, the pressure shoots up. | Set an alarm for 15 to 20 minutes, and ask then: what takes over now?
+err: Bagging as fast as possible | Air gets trapped in the lungs, the blood pressure falls, and carbon dioxide drops far too low. | Count: one breath every 3 seconds, with an eye on the number.
+err: Using it to prevent swelling | Without a brain that is being pushed out of place there is only harm and no gain. | Keep carbon dioxide at 35 to 45 in everybody else.
+
+# Operations that make room
+=== /^Decompressive|^Hemicraniectomy|craniectomy/i | sim: brain-sim | on: /\b(lvo-|b7-mca|mca|stroke|infarct|cere-inf)/i | not: /Just drunk/i | name: taking off a piece of the skull after a large stroke
+why: Dead brain tissue draws water for days. After a large stroke the swelling peaks between the second and the fifth day. The skull cannot stretch, so the swollen half pushes over to the healthy one and down onto the brainstem, where breathing and waking are controlled. No drug holds this up for long. The surgeon takes off a piece of bone as large as a hand and opens the tough skin under it, and the swelling goes outward instead of inward. The operation does not bring back what the stroke has destroyed. It saves the healthy rest, and the life.
+how: Look for the danger on day 1: a very large stroke on the CT or MRI, sleepiness, vomiting. Bring the patient to a place with a neurosurgeon early.
+how: Talk with the family before it is urgent. They have to know that the operation saves lives, and that the paralysis stays.
+how: Operate within 48 hours, better before the pupil goes wide than after.
+how: The piece of bone must be large, at least 5 inches (12 cm) across. A small hole pinches the swelling brain at its edge.
+how: Mark the bed and the chart: "No bone on this side." Never lay the patient on it.
+how: The bone goes to a freezer or under the skin of the belly, and is put back after weeks to months. Until then a helmet when the patient gets up.
+pt: age > 60 => <b>Age {age}:</b> over 60 the operation also saves lives, but many survivors need care for good. What the patient would want decides here.
+pt: age <= 60 => <b>Age {age}:</b> up to 60 the gain is clearest: many survivors can walk again, with or without help.
+num: 78 instead of 29 of 100 | patients aged 60 or younger were alive after one year. | Two patients have to be operated on to save one life. Few operations achieve that. | hemi07
+num: 75 instead of 24 of 100 | patients up to 60 were alive and not bedridden after one year. | So the operation does not only produce survivors who need everything done for them. | hemi07
+num: 38 instead of 18 of 100 | patients over 60 were alive without the most severe disability. | Deaths fell from 70 to 33 of 100. But more people also lived with a very severe disability: 28 instead of 13 of 100. This has to be said openly to the family. | destiny14
+num: 48 hours | The time in which the operation should be done. | The trials that proved the benefit operated within this time. | hemi07 stroke26
+err: Waiting until the pupil is wide | Then the brainstem has already been pressed, and part of the damage stays. | Decide by the size of the stroke and by growing sleepiness, not by the last sign.
+err: Speaking to the family only about survival | They agree to the operation and are shocked by the paralysis later. | Tell them both numbers: how many live, and how they live.
+err: Forgetting that the bone is missing | Lying on that side, or a fall from the bed, hits the bare brain. | A sign at the bed, a helmet for getting up, and a word at every change of shift.
+ask: A man of 48 had a very large stroke 20 hours ago. This morning he is sleepier. The pupils are equal. The surgeon is on the phone. What do you say?
++ Please come now: he is under 60, within 48 hours, and he is getting sleepier || He has everything that promises a benefit, and the operation is best done before the brainstem is pressed. Growing sleepiness is the sign to act on.
+- He can wait, because both pupils are still equal and react to light || A wide pupil is a late sign. Whoever waits for it operates on a brainstem that has already been harmed.
+- An operation makes no sense, because the stroke is so large || The size of the stroke is exactly the reason for the danger. In his age group the operation lowers the number of deaths from about 7 to 2 of 10.
+- First mannitol on a schedule for two days, then we will see || Mannitol wins hours at best. On a schedule it does not prevent the swelling after a stroke, and the best time would pass.
+
+=== /^Decompressive|craniectomy/i | sim: brain-sim | on: /\b(ich-|b7-shift)/i | name: taking off a piece of the skull in a large brain bleed
+why: A large clot and the swelling around it take up room that does not exist. The skull is a closed box, so the brain is pushed aside and down onto the brainstem. Taking the clot out would mean going through healthy brain. So the surgeon sometimes leaves the clot where it is and takes off a large piece of the bone above it. The pressure falls, and the body has time to take up the blood by itself. What the bleed has destroyed does not come back.
+how: Think of it when the pressure stays above 22 or the patient gets sleepier, although the steps with drugs, drain and position have been used.
+how: Undo blood thinners and hold the blood pressure at 130 to 140 first.
+how: Talk with the family openly: the chance to survive gets better, and a severe disability is still likely.
+how: The piece of bone must be large, about 5 by 6 inches (12 by 15 cm), and the tough skin under it is opened as well.
+how: Mark the bed and the chart: "No bone on this side." Put the bone back after weeks to months.
+num: 44 instead of 58 of 100 | patients with a large, deep bleed had died or could not leave the bed after 6 months. | The difference was just short of being certain. So it is an offer for the individual patient and not a rule. | switch24
+num: 22 mmHg | The pressure in the skull above which treatment starts when it stays there for more than 5 minutes. | The operation is for a pressure that does not give way to the other steps. | btf17
+err: Waiting until both pupils are wide | Then the brainstem has been pressed for too long, and the operation only prolongs dying. | Decide while the patient still reacts, and watch the coma score every hour.
+err: Promising the family that everything will be as before | The clot has already cut through nerve paths. | Explain what the operation can do: give room and time.
+err: Forgetting that the bone is missing | Lying on that side, or a fall, hits the bare brain. | A sign at the bed, a helmet for getting up, and a word at every change of shift.
+
+=== /^Decompressive|craniectomy/i | sim: brain-sim | name: taking off a piece of the skull after an injury
+why: After a hard blow the brain can swell so much that drugs no longer keep the pressure down. The skull is a closed box, so the pressure crushes the small vessels, less blood gets in, and the brain swells even more. The surgeon breaks this circle by taking off a large piece of bone. The pressure falls at once. But the injury itself stays, and part of the people whose life is saved remain severely disabled. So the operation comes last in the row of treatments, or right away when the skull is open anyway to remove a clot and the brain bulges out.
+how: Check that the earlier steps have been used: position, sleep and pain medicine, letting out fluid, strong saline or mannitol, carbon dioxide and temperature in range.
+how: Talk with the family about both sides: more people survive, and some of them with a severe disability.
+how: The piece of bone must be large, at least 5 by 6 inches (12 by 15 cm), and the tough skin under it is opened as well.
+how: Mark the bed and the chart: "No bone on this side." Never lay the patient on it.
+how: Watch for the time after it: fluid under the scalp, seizures, infection. The bone is put back after weeks to months.
+pt: is(/clot|hematoma|subdural/i) => <b>There is a clot to remove.</b> The skull is opened anyway. Whether the bone goes back at the end depends on how swollen the brain is when the surgeon looks at it.
+num: 30 instead of 52 of 100 | patients died within 12 months when the bone was removed because all other steps had failed. | But more survivors needed care for good. Nobody can say beforehand to which group a patient will belong. | rescue16
+num: Early is not better | When the bone was removed after only 15 minutes above 20 mmHg, more patients had a bad outcome. | A moderate rise in pressure can often be treated with drugs. The operation is for pressure that does not give way. | decra11
+num: 30 and 32 of 100 | patients with a subdural clot died within a year, with the bone left off or put back. | So if the brain is not swollen, the bone can go back at once. That saves a second operation. | rescueasdh23
+err: Taking too small a piece | The brain swells through the hole and is pinched at its edge. | At least 12 by 15 cm, down to the floor of the temple.
+err: Using it as a first step | It has its own dangers, and many patients do well without it. | Go through the steps in order, and check each one before you say that it has failed.
+err: Forgetting that the bone is missing | Lying on that side, or a fall, hits the bare brain. | A sign at the bed, a helmet for getting up, and a word at every change of shift.
+
+=== /^Craniotomy|^Surgical evacuation|Evacuate the|Remove the clot|remove the (hematoma|clot)/i | sim: brain-sim | on: /\b(edh-sdh|b7-shift|b7-edh|b7-mxsdh|tbi|herniation|trauma|epidural|subdural|contusion|Just drunk)/i | name: opening the skull to remove a clot after an injury
+why: A clot between skull and brain takes up room that does not exist. A little of it is balanced, because fluid and blood make way. Then the brain is pushed to the other side, and its inner edge slips down beside the brainstem. There it squeezes the nerve that makes the pupil small, and this is why the pupil on the side of the clot goes wide. The brain itself is often hardly damaged at this point. When the clot is taken out in time, many patients recover, and few hours in medicine count as much as these.
+how: Read the CT for three things: how thick is the clot, how far is the midline pushed over, and are the spaces around the brainstem still open?
+how: Win time on the way: head up, strong saline or mannitol, breathing a little faster if a pupil is wide.
+how: Undo blood thinners at once. Do not wait for the laboratory if the drug is known.
+how: The surgeon lifts a piece of bone, washes the clot out, stops the bleeding vessel, and looks at how swollen the brain is.
+how: A CT within 6 to 24 hours afterward, earlier if the patient wakes up more slowly than expected.
+pt: gcs <= 8 => <b>Coma score {gcs}:</b> every minute until the clot is out counts now.
+pt: is(/pupil/i) => <b>A pupil has changed.</b> The brain is already being pushed onto the brainstem. Call the surgeon now, and treat the pressure on the way.
+pt: is(/warfarin|apixaban|rivaroxaban|clopidogrel|aspirin/i) => <b>A drug against clotting is on the list.</b> The bleeding will not stop by itself. Undo it while the operating room is being prepared.
+num: 10 mm or 5 mm | A subdural clot thicker than 10 mm, or a midline that is pushed over by more than 5 mm, is operated on. | This is true whatever the coma score is, because at this size the reserve in the skull is used up. | sdh06
+num: 30 mL | An epidural clot larger than this is operated on, again whatever the coma score is. | Smaller than 30 mL, thinner than 15 mm, less than 5 mm of shift, awake and without paralysis: then it can be watched, with a second CT and a surgeon close by. | edh06
+num: 4 hours | the time in which a patient in a coma with a subdural clot should be operated on. | Of the patients operated on within 4 hours 30 of 100 died, and later 90 of 100. It is an old observation, and it still sets the pace: from the door to the operating room without detours. | seelig81
+err: Being calmed by a patient who talks | After an epidural bleed many patients are awake for an hour or two, while an artery goes on pumping behind the bone. | Watch the coma score every 15 minutes. One point less is a reason for a new CT and a call.
+err: Waiting for the coma | A patient who is operated on while still awake almost always survives an epidural clot. In a deep coma many die. | Let the size on the CT decide, not the coma score alone.
+err: Transport without preparation | In the elevator nobody finds the strong saline. | Take along: strong saline, a bag for breathing, drugs for the pressure, and somebody who looks at the pupils.
+ask: A young woman was hit on the temple. She was out for a minute, then talked normally for an hour. Now she is sleepy, and the right pupil is larger. What does this mean?
++ Blood behind the bone already presses on the brainstem: call the surgeon now || The clear hour is typical for a bleed from an artery under the bone. The wide pupil says that the reserve is used up. She needs the operation within the hour, and strong saline on the way.
+- She is tired after the shock: let her sleep and look again in the morning || Sleepiness after a clear interval is a sign of rising pressure. Letting her sleep would hide the most important warning.
+- It is a concussion: a CT tomorrow morning will be early enough || A concussion gets better from the beginning. She was better and is now getting worse, and that points to something that grows.
+- The large pupil comes from the blow to the eye: call the eye doctor || That can happen, but a pupil that gets larger together with sleepiness must be taken as pressure on the brain until the CT has shown otherwise.
+
+# Preventing the second injury
+=== /^Levetiracetam \(7-day|seizure prophylaxis/i | sim: brain-sim | name: preventing seizures in the first week after an injury
+why: Blood on the surface of the brain and bruised tissue irritate the nerve cells. A seizure makes them fire all at once. They burn oxygen and sugar at several times the usual rate, more blood rushes in, and the pressure in the skull jumps, exactly when the brain can stand it least. A drug for the first seven days prevents most of these early seizures. It does not prevent epilepsy that starts months later, and so it ends after a week.
+how: Start on the first day: levetiracetam 20 mg for each kg into a vein, then 500 to 1,000 mg twice a day.
+how: Use a smaller dose when the kidneys are weak, because they remove the drug.
+how: Write the last day into the chart when you start.
+how: If the patient does not wake up as expected, ask for an EEG. Seizures can go on without any movement.
+pt: gcs <= 12 => <b>Coma score {gcs}:</b> a seizure without movement could hide behind this sleepiness. Ask for an EEG if the score does not fit the CT.
+pt: is(/seizure|convuls/i) => <b>There has already been a seizure.</b> Then this is treatment and not prevention, and the drug is usually given for longer than a week.
+num: 3.6 instead of 14.2 of 100 | patients had a seizure in the first week with a preventive drug. | One seizure is prevented for every ten patients treated. | seize90
+num: 7 days | The length of the treatment. | After the first week the drug made no difference: later seizures were as frequent as without it. | seize90 btf17
+err: Sending the patient home with the drug and without an end date | Levetiracetam makes some people irritable or sad, and after a head injury that is easily blamed on the injury. | Stop on day 7 if there was no seizure.
+err: Thinking that a patient who lies still has no seizures | In a coma many seizures show only on the EEG. | No recovery after 24 hours, or a coma that the CT does not explain: ask for a continuous EEG.
+
+=== /Tranexamic acid/i | on: /\b(tbi|edh-sdh|trauma|contusion|injury|b7-)/i | sim: brain-sim | name: tranexamic acid after a head injury
+why: A clot is held together by threads of fibrin. The body starts to cut these threads almost as soon as they are made. After an injury this cutting often runs too fast, and small bleeds in the brain go on growing for hours. Tranexamic acid sits on the place where the scissors take hold, and the threads stay whole. It makes no new clots. It keeps the good ones.
+how: Find out the time of the injury. After 3 hours the drug is not started any more.
+how: 1 g into a vein over 10 minutes, then 1 g as a drip over 8 hours.
+how: Give it before the transfer, if the way is long.
+how: Not too fast: a quick push lowers the blood pressure, and high doses can cause seizures.
+pt: gcs >= 9 => <b>Coma score {gcs}:</b> this is the group with the clearest benefit.
+pt: gcs < 9 => <b>Coma score {gcs}:</b> in a severe injury the benefit is uncertain, because much of the damage has already been done. It is still often given when the patient also bleeds elsewhere.
+num: 3 hours | from the injury. | Bleeding in the brain grows mostly in the first hours. Later the drug prevents nothing more. | crash19
+num: 22% fewer | deaths from the head injury when the injury was mild or moderate. | In severe injuries there was no clear difference, because much of the damage has been done before the drug arrives. | crash19
+err: Giving it "just in case" after many hours | Later the body changes over to protecting its clots by itself. | Ask for the time of the injury first, and leave it out after 3 hours.
+err: Waiting for the CT | The effect gets smaller with every quarter of an hour. | With a clear head injury, a coma score of 12 or less and less than 3 hours, give it on the way to the CT.
