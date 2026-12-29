@@ -1,0 +1,106 @@
+// Rhythms of the AV junction. How to write an entry: README.md in this folder.
+
+=== pjc | heart:digoxin | 18
+sign: An early narrow beat with no P wave in front of it
+goal: Tell the three kinds of early beats apart: from the atrium, the junction and the ventricle.
+feel: An 86-year-old woman, a retired piano teacher, takes digoxin. Since last week she has been nauseated and sees yellow-green rings around lamps. On the monitor single beats come too early.
+mech: A spot around the AV node fires before the SA node does ; Downward it uses the normal wiring, so the QRS is as narrow as the others ; Upward the wave may reach the atria from below: then an upside-down P wave stands just before, in or after the QRS ; Digoxin lets calcium pile up in the cells, and that makes them fire on their own
+pulse: The atria do not fill the ventricles before this beat, and it comes early, so its pulse is small.
+look: Step 1: is the early QRS wide or narrow? ; Step 2: if it is narrow, look for a P wave in the T wave before it: with one it is a PAC, without one a PJC ; Ask about digoxin, and about new drugs that raise its level: clarithromycin, amiodarone, verapamil ; Check potassium, magnesium, kidney values and the digoxin level
+plan: The beat itself is harmless. In this patient it is a message: look for the cause.
+do: A healthy person with a few of them: no treatment ; On digoxin with nausea or strange vision: hold the next dose, and check the level and potassium ; Keep her on a monitor, because other rhythms may follow ; Correct low potassium and low magnesium
+num: PR under 0.12 s if an upside-down P wave stands in front ; Draw the digoxin level at least 6 hours after the last dose
+err: Calling it a PAC without looking for the P wave ; Treating the beat and missing the poison
+src: sp 29939537 Junctional Rhythm ; sp 29083729 Cardiac Glycoside and Digoxin Toxicity ; ekg3
+tx: g7;g7p
+# heart
+? The early beat has a narrow QRS. What does that tell you? | Where it starts | x:ekg/pjc-heart-odd
++ It started above the ventricles, or at the top of their wiring || Right. Only then do both ventricles get the wave at the same time.
+- It started in the wall of the left ventricle || Then the wave would creep from cell to cell, and the QRS would be wide.
+- It was weaker than the other beats || The width shows the way of the wave, not its force.
+- The next beat will be blocked || The width does not tell you that.
+# patient
+? She took clarithromycin for a chest infection. What does it have to do with her heart? | Drugs that meet | g1
++ It keeps digoxin in the body, so the level rises || Right. The pump that moves digoxin out through kidney and gut is blocked. Amiodarone and verapamil do the same.
+- It is an antibiotic and has no effect on other drugs || It changes the level of many drugs.
+- It lowers the level of digoxin, so the heart beats early || The level rises, and too much digoxin makes the early beats.
+- The infection has reached the valves of the heart || That would give fever and a murmur, and it does not explain the yellow-green rings.
+
+=== junc | heart:bbccb | 22
+sign: Slow, narrow and regular, with no normal P wave
+goal: Recognize the backup rhythm, and treat what has silenced the SA node.
+feel: A 54-year-old woman took her husband's metoprolol and her own verapamil three hours ago. She is drowsy, dizzy and vomits. Her pulse is 38 and even.
+mech: The SA node is silent or too slow ; Cells at the AV junction have a clock of their own, set to 40 to 60 a minute, and nobody resets it now ; Their beat goes down the normal wiring: the QRS is narrow ; Upward it may reach the atria from below, as an upside-down P wave, or not at all ; Both poisons also weaken the muscle and open the vessels, so the pressure falls for three reasons at once
+pulse: Atria and ventricles squeeze together, and the kick of the atria is lost. With a healthy muscle that is hardly felt. Here the muscle is weak as well.
+look: What silenced the SA node: beta blocker, calcium channel blocker, digoxin, clonidine ; An inferior heart attack: record 12 leads ; Potassium: a high level can hide the P waves ; Low body temperature, low thyroid ; Glucose: high with a calcium channel blocker, normal or low with a beta blocker
+plan: Never suppress a backup rhythm. Speed it up or replace it, and treat the cause.
+do: Low pressure or confusion: atropine 1 mg into a vein, and do not wait for it to work ; Poisoning with these drugs: calcium into a vein, and insulin in a high dose with glucose ; Norepinephrine or epinephrine to hold the pressure ; Glucagon for a beta blocker, with a drug against vomiting ; Pace when the slow rate itself is the problem ; Call the poison center early, and think of ECMO before the arrest
+num: Junction 40 to 60 a minute, ventricle 20 to 40 ; Calcium chloride 1 to 2 g, or calcium gluconate 3 to 6 g ; Insulin 1 unit/kg at once, then a drip of 1 unit/kg an hour or more, with glucose ; Glucagon 3 to 10 mg over several minutes
+err: Lidocaine or amiodarone for a slow backup rhythm: it can end in asystole ; Trusting the pacemaker alone when the muscle does not squeeze ; Forgetting to check glucose and potassium every 15 to 30 minutes with high-dose insulin
+src: brady ; pm 37721023 2023 AHA update on poisoning ; sp 29939537 Junctional Rhythm
+tx: g7;g7p
+# heart
+@cell heart/conduct 4 | The backup pacemakers
+? Why is there no P wave in front of the QRS? | The way up | x:ekg/junc-heart-beat
++ The beat starts below the atria and reaches them late or not at all || Right. When the wave does get up there, the P wave is upside down and close to the QRS.
+- The atria have died from the poison || They are alive and can be paced.
+- The P wave is there but too fast to be seen || A P wave is slow enough. It is missing or hidden in the QRS.
+- The electrodes are in the wrong place || Then the QRS would look strange as well.
+# patient
+? Calcium and atropine did not help. Her pressure is 70/40, and the echo shows a heart that hardly squeezes. What is next? | Poisoned muscle | g7
++ High-dose insulin with glucose, and a pressor || Right. The poisoned muscle needs sugar to work, and verapamil holds back the insulin that brings it in. The force returns within 15 to 60 minutes.
+- A pacemaker wire alone || It raises the rate, but a muscle that does not squeeze pumps nothing.
+- Amiodarone to make the rhythm normal || It slows the heart and lowers the pressure even more.
+- 3 liters of saline as fast as possible || The heart cannot pump it on. The fluid ends up in the lungs.
+
+=== ajr | heart:digoxin | 20
+sign: A normal rate, narrow and regular, but P waves are missing or upside down
+goal: Notice the rhythm that looks normal on the monitor and is not.
+feel: The 86-year-old woman with yellow-green vision has had AF for years. Her pulse was always irregular. Today it is a steady 80, and her family is glad about it.
+mech: Digoxin has blocked the AV node, so none of the AF waves gets through ; At the same time it irritates the cells of the junction ; These cells now fire on their own, faster than their normal 40 to 60 and perfectly even ; So AF gets regular without getting better: the atria still quiver, and the ventricles have a pacemaker of their own
+pulse: The rate is good, and the pressure may be normal. The atrial kick is missing.
+look: A regular pulse in a person with known AF: always ask why ; Digoxin: level, kidneys, potassium, new drugs ; An inferior heart attack: record 12 leads ; The first days after a valve operation ; Inflammation of the heart muscle
+plan: The rhythm needs no drug of its own. It tells you to look for the cause today.
+do: Record 12 leads and compare them with an old EKG ; Hold digoxin and check its level, potassium, magnesium and creatinine ; Give digoxin antibodies when a dangerous rhythm, a high potassium or shock comes with it ; Correct low potassium, but carefully when the kidneys fail ; Keep the patient on a monitor
+num: Rate 60 to 100 ; One vial of the antibody binds about 0.5 mg of digoxin ; With acute poisoning a potassium over 5 mEq/L is a warning sign
+err: Being glad that AF has become regular ; Shocking a patient with too much digoxin without need: VF can follow ; Reading only the number on the monitor
+src: sp 29083729 Cardiac Glycoside and Digoxin Toxicity ; sp 29939537 Junctional Rhythm ; pm 37721023 2023 AHA update on poisoning
+tx: g7;g7p
+# heart
+? Her AF is still there. Why are the ventricles regular? | Two rhythms | x:ekg/ajr-heart-slow
++ The junction fires on its own, and no AF wave gets through || Right. This is a complete block with a fast backup. In a person on digoxin it means poisoning until proven otherwise.
+- The AF has changed into sinus rhythm || Then normal P waves would stand before each QRS.
+- Digoxin has made the AF waves regular || AF is never regular. The ventricles have only stopped listening to it.
+- The heart has learned to live with AF || The heart does not learn a rhythm.
+# patient
+? Her digoxin level is high, potassium is 5.6 and she vomits. What is the treatment? | Digoxin poisoning | g7
++ Antibodies against digoxin into a vein || Right. They bind the drug in the blood and pull it off the heart. The rhythm often gets better within an hour.
+- Dialysis for four hours || Digoxin sits in the tissues, so dialysis removes very little of it.
+- A shock with 200 J || The rhythm carries her, and a shock can set off VF here.
+- More digoxin, because the rate is over 60 || This would be the worst choice.
+
+=== jtach | heart:digoxin | 22
+sign: Narrow, regular and over 100, without sinus P waves, and it speeds up slowly
+goal: Know the fast junction, and why a shock or adenosine does not end it.
+feel: Four hours later the same 86-year-old woman is more confused. The regular rhythm on the monitor has climbed step by step from 80 to 124.
+mech: A group of cells in the junction fires by itself, faster and faster ; It is a spot and not a loop, so it warms up and cools down instead of starting in one beat ; The atria follow from below, or they go on with their own rhythm: then more QRS complexes than P waves pass by ; Too much digoxin, a stitch or swelling near the node after surgery, and adrenaline all feed it
+pulse: The ventricles are fast, and the atrial kick is missing. A small child after heart surgery can lose a third of the output this way.
+look: How did it start: slowly, or in one beat? ; Digoxin: level, kidneys, potassium ; In a child: the first two days after heart surgery ; Look for P waves that are slower than the QRS ; Fever, pain, epinephrine or milrinone drips
+plan: Take away what drives the spot. Shocks and adenosine stop loops, and this is not a loop.
+do: Adults: stop digoxin and give antibodies when it is the cause ; Other causes: a beta blocker, diltiazem or verapamil if the pumping function allows it ; Children after surgery: cool to 95 °F (35 °C) or a little under, give sedation, and lower the epinephrine ; Then amiodarone slowly, or procainamide ; Pace the atria a little faster than the spot: the atrial kick comes back
+num: 100 to 130 in adults, over 170 in small children ; It usually ends within 2 to 3 days after an operation
+err: Repeated shocks for a rhythm that starts again at once ; Taking it for AVNRT because no P wave is in front ; Overlooking fever in a child after heart surgery
+src: svt ; pm 40143746 Junctional ectopic tachycardia revisited ; sp 29083729 Cardiac Glycoside and Digoxin Toxicity
+tx: g7;g8@heart:jet;g10@heart:jet
+# heart
+? Adenosine is given, and the rate stays at 124. Why? | Spot or loop | x:ekg/jtach-heart-beat
++ The spot fires on its own and does not need the AV node as a road || Right. Adenosine ends loops that run through the node. This spot sits below it and goes on.
+- The dose was too low || A bigger dose changes nothing for a spot that fires by itself.
+- It was given too fast || Fast is the right way.
+- It is sinus tachycardia || Sinus P waves would stand before each QRS.
+# patient
+? A 5-month-old girl has this rhythm at 206 a minute, eight hours after heart surgery. What helps first? | A child after surgery | g8@heart:jet
++ Cooling, sedation, and less epinephrine || Right. Heat, pain and adrenaline drive the spot. Then come amiodarone and pacing of the atria.
+- A shock, repeated until it stops || It starts again within seconds.
+- More epinephrine, because the pressure is low || It feeds the spot, and the pressure falls further.
+- Digoxin, to slow the ventricles || It can irritate the junction even more.

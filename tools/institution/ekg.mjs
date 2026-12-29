@@ -38,7 +38,7 @@ export function ekgWords(dir) {
     for (const l of fs.readFileSync(path.join(dir, f), 'utf8').split('\n').map(l => l.trim())) { n++; if (!l || l.startsWith('//')) continue;
       if (l.startsWith('=== ')) { const [id, on, mins] = l.slice(4).split('|').map(x => x.trim()); if (!NAMES[id] || W[id] || !on || !+mins) bad('=== rhythm | heart:case | minutes'); W[id] = o = { on, mins, src: [], heart: [], patient: [], strip: [] }; part = null; continue; }
       if (!o) bad('no rhythm yet'); const s = /^# (strip|heart|patient)$/.exec(l); if (s) { part = s[1]; continue; } if (part) { o[part].push(l); continue; }
-      const m = /^(sign|goal|feel|mech|pulse|look|do|plan|num|err|warn|tip|watch|why|tx|ask|seen|src): (.+)$/.exec(l) || bad(l.slice(0, 60)); if (m[1] === 'src') o.src.push(m[2]); else if (o[m[1]]) bad(`${m[1]} twice`); else o[m[1]] = m[2]; } }
+      const m = /^(sign|goal|feel|mech|pulse|look|do|plan|num|err|warn|tip|watch|why|find|tx|ask|seen|src): (.+)$/.exec(l) || bad(l.slice(0, 60)); if (m[1] === 'src') o.src.push(m[2]); else if (o[m[1]]) bad(`${m[1]} twice`); else o[m[1]] = m[2]; } }
   return W;
 }
 /** The text of all lessons that have words. */
@@ -60,7 +60,7 @@ export function ekgLessons({ EKG, GROUPS, STEPS }, W) {
     put('# In the heart', `## Why the strip looks like this | ${w.why || P('heart-slow')}`, x.why, ...w.mech.split(/\s*;\s+/).map(t => `- ${dot(t)}`));
     put(`## What the heart and the pulse do | ${P(x.f?.block || x.f?.ect || /p/.test(want(1)) ? 'pulse-odd' : 'pulse')}`, x.heart, w.pulse, ...w.heart);
     // ---- the patient
-    put('# The patient', '## Find the reason | g1p;g1', `Think of: ${low(x.cause)}`, ...w.look.split(/\s*;\s+/).map(t => `- ${dot(t)}`));
+    put('# The patient', `## Find the reason | ${w.find || 'g1p;g1'}`, `Think of: ${low(x.cause)}`, ...w.look.split(/\s*;\s+/).map(t => `- ${dot(t)}`));
     put(`## What you do | ${w.tx}`, w.plan, `how: ${w.do}`, w.num && `num: ${w.num}`, `err: ${w.err}`, w.warn && `warn: ${w.warn}`, w.watch && `watch: ${w.watch}`, w.tip && `tip: ${w.tip}`, ...w.src.flatMap(s => s.split(/\s*;\s+/)).map(s => `src: ${source(s)}`), ...w.patient);
     // ---- look-alikes
     put('# Look-alikes'); const vs = x.vs.filter(v => BY[v[0]]);
