@@ -5,7 +5,7 @@
 import {Engine, EXTRA} from './rhythm.js?v=700';
 import {EKG, BY, GROUPS, LEVEL, STEPS, misread} from './ekgrhythms.js?v=700';
 import * as H3 from './ekg3d.js?v=700';
-import {twelve, twelveAt} from './ekg12.js?v=700';
+import {twelve, twelveAt} from './ekg12.js?v=743';
 import {phasesOf, ODD} from './ekgphase.js?v=709';
 
 const $ = s => document.querySelector(s);

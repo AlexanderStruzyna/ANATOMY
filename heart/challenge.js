@@ -2,8 +2,8 @@
 // Easy: one correct first-line treatment fixes it. Medium: several correct steps. Extreme: many drips,
 // drugs and interventions, the patient worsens while you wait, and wrong choices can cause an arrest.
 // Effects are teaching approximations, not a physiological model. Doses follow current US guidelines.
-import {MEDS, MED_GROUPS} from './meds.js?v=674';
-import {PEARL} from './pearls.js?v=676';
+import {MEDS, MED_GROUPS} from './meds.js?v=743';
+import {PEARL} from './pearls.js?v=743';
 
 // procedures and non-drip treatments (drugs come from meds.js)
 export const PROC = [
@@ -164,9 +164,9 @@ export const CH = {
     extreme:[s(['cardiovert'], 'Unstable: synchronized cardioversion.'), s(['procain'], 'Procainamide to keep it from returning.'), s(['hep'], 'Anticoagulation.'), s(['cause'], 'Refer for ablation of the accessory pathway.')],
     harm:harmAll(NODAL.concat(['amio']), {msg:'Blocking the AV node in pre-excited AF sends every impulse down the accessory pathway: the rate climbs into VF.', arrest:'vf', rescue:[s(['cpr'], 'CPR.'), s(['defib'], 'Defibrillate.')]}),
     tx:0},
-  dissection:{goal:'HR under 60, SBP 100 to 120, to the OR.',
+  dissection:{goal:'HR 60 to 80, SBP 100 to 120, to the OR.',
     easy:[s(['esmolol', 'labet'], 'Beta-blockade first lowers the force of each ejection on the torn wall.')],
-    medium:[s(['esmolol', 'labet'], 'Beta-blocker to HR under 60.'), s(['ntp', 'nicard'], 'Then a vasodilator to SBP 100 to 120.', 0), s(['surgery'], 'Type A goes straight to surgery.')],
+    medium:[s(['esmolol', 'labet'], 'Beta-blocker to HR 60 to 80.'), s(['ntp', 'nicard'], 'Then a vasodilator to SBP 100 to 120.', 0), s(['surgery'], 'Type A goes straight to surgery.')],
     extreme:[s(['morphine'], 'Pain control lowers catecholamine drive.'), s(['esmolol', 'labet'], 'Beta-blocker first.'), s(['ntp', 'nicard'], 'Vasodilator after beta-blockade.', 1), s(['surgery'], 'Emergency aortic repair.')],
     harm:Object.assign(harmAll(['hep', 'tpa', 'asa'], {msg:'Anticoagulants or lytics in a dissection can cause fatal bleeding.', dmg:2}), {hydral:{msg:'Hydralazine causes reflex tachycardia and raises shear stress.', dmg:1}}),
     tx:0},

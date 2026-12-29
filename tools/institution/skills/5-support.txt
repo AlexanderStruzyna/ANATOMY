@@ -191,7 +191,7 @@ why: After years of high pressure the vessels of the brain are set to a higher r
 ## The disease sets the speed | g6p;g6
 table: Emergency | Goal | Drug
 row: Most | A quarter less in the first hour, 160/100 by hour 6 | Nicardipine, clevidipine, labetalol
-row: Torn aorta | Under 120 within 20 minutes, pulse under 60 | Esmolol first, then a vessel opener
+row: Torn aorta | Under 120 within 20 minutes, pulse 60 to 80 | Esmolol first, then a vessel opener
 row: Water in the lungs | Fast, until breathing is easier | Nitroglycerin, clevidipine
 row: Stroke, no clot drug | Leave it up to 220/120 | None
 row: Stroke with a clot drug | Under 185/110 before, 180/105 after | Labetalol, nicardipine
@@ -199,7 +199,7 @@ row: Bleed in the brain | 130 to 150, smoothly | Nicardipine, clevidipine
 row: Pre-eclampsia over 160/110 | Under 160/110 within 30 to 60 minutes | Labetalol, hydralazine, nifedipine; magnesium
 ~ Match the emergency to the first drug | Drugs | g6
 Tearing back pain, 190/100, pulse 110 => Esmolol
-+ It slows the heart first, so each beat tears less at the wall. The goal is a rate under 60 and an upper pressure under 120.
++ It slows the heart first, so each beat tears less at the wall. The goal is a rate of 60 to 80 and an upper pressure under 120.
 -2 It weakens the heart, and the lungs are already full of water.
 -3 Other drugs are better known in pregnancy.
 -4 With only the beta side blocked, cocaine can narrow the vessels even more.

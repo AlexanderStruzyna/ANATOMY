@@ -140,7 +140,7 @@ export const INFO = {
   'Eyeball':{g:'Body', d:'The sclera is where jaundice shows first (bilirubin over about 2.5 to 3 mg/dL).'},
   // ---------- lesions ----------
   'Gallstones':{g:'Disease', d:'Cholesterol stones (most), black pigment (hemolysis, cirrhosis) or brown pigment (infection).', c:'Risk: female, forties, fertile, fat, rapid weight loss, TPN (no gallbladder emptying), ileal disease. Ultrasound is the first test.'},
-  'Common bile duct stone':{g:'Disease', d:'A stone in the CBD blocks bile: jaundice, dark urine, pale stool, raised ALP and bilirubin.', c:'With fever and sepsis this is ascending cholangitis: urgent drainage by ERCP within 24 h (sooner if in shock).'},
+  'Common bile duct stone':{g:'Disease', d:'A stone in the CBD blocks bile: jaundice, dark urine, pale stool, raised ALP and bilirubin.', c:'With fever and sepsis this is ascending cholangitis: urgent drainage by ERCP within 48 h (within 12 h in septic shock).'},
   'Bleeding ulcer':{g:'Disease', d:'A crater through the mucosa into the submucosa, eroding an artery.', c:'Forrest classification: Ia spurting, Ib oozing, IIa visible vessel, IIb adherent clot, IIc flat spot, III clean base. Ia to IIa need endoscopic therapy (two methods: epinephrine injection plus clips or thermal) and high-dose PPI.'},
   'Esophageal varices':{g:'Disease', d:'Dilated submucosal veins in the lower esophagus fed by the left gastric vein in portal hypertension.', c:'Bleeding: protect the airway, restrictive transfusion (target Hb 7 to 8), octreotide, ceftriaxone, endoscopic band ligation within 12 hours; balloon tamponade or early TIPS for uncontrolled bleeding. Primary prevention: non-selective beta-blocker (carvedilol) or banding.', img:'varices'},
 };
