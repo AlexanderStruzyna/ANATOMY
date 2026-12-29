@@ -1,0 +1,125 @@
+Sources of the insertion cutaways and close-ups: code | name shown | PubMed or PMC number. Then scene: codes.
+Only list a source that was opened, and that supports a fact in the text (doses, sites, depths, pressures, checks). Put in with cutwords.mjs / words.mjs.
+
+clabsi22 | US hospital guideline on preventing central line infections, 2022 | PMC9096710
+icucath20 | Expert guideline on lines in intensive care, 2020 | PMC7477021
+ukka25 | UK Kidney Association guideline on dialysis access, 2025 | PMC12351868
+pac21 | Review of the pulmonary artery catheter, 2021 | PMC8894225
+tvp19 | Review of temporary pacing wires, 2019 | PMC6773795
+tvpem24 | Review of pacing wires in the emergency department, 2024 | 38453595
+crrt26 | Guideline on dialysis in intensive care, 2026 | PMC12849416
+elsovv21 | ELSO guideline on lung ECMO | PMC8315725
+artinf26 | Review of arterial line infections, Critical Care 2026 | PMC13386913
+impct25 | Position of the Impella pump on scans, 2025 | PMC12057210
+mcs20 | Complications of heart pumps, 2020 | PMC7396259
+iabp24 | Guide to the balloon pump during transport, 2024 | PMC11307388
+magic15 | MAGIC: when a PICC is appropriate | 26369828
+io09 | Bone needles in adults, 2009 | PMC2760700
+kacls25 | Korean resuscitation guideline 2025 (IV first, then bone) | PMC13277415
+thora24 | Review of draining chest fluid, 2024 | PMC10766253
+thorac26 | Review of chest decompression and chest tubes in trauma, 2026 | PMC13844968
+easthtx21 | EAST guideline on blood in the chest, 2021 | 33487403
+needle25 | Needle length and site for tension pneumothorax, 2025 | PMC12087068
+pds19 | Review of pressure drop after draining the heart sac, 2019 | PMC6937413
+ascites21 | BSG/BASL guideline on ascites, 2021 | PMC7788190
+cied26 | Review of preventing pacemaker infections, 2026 | PMC13208313
+pug22 | PUMA guideline on tubes in the esophagus, 2022 | PMC9804892
+cuff26 | Review of cuff pressure, 2026 | PMC13719067
+trach17 | Review of percutaneous tracheostomy, 2017 | PMC5299824
+ngt23 | Review of stomach tube length and checks, 2023 | PMC10439641
+var23 | Review of the guidelines on varices, 2023 | PMC10047815
+refvar21 | Review of varices that keep bleeding, 2021 | PMC9077219
+labsc16 | Drainage of liver abscesses, 2016 | PMC5074673
+irbasic19 | Review of image-guided drains, 2019 | PMC6639855
+ameb24 | Review of amebic liver abscess | PMC10989314
+chole24 | Review of acute gallbladder infection, 2024 | PMC11084823
+aga20 | AGA advice on pancreatic necrosis, 2020 | 31479658
+infnec25 | Review of infected pancreatic necrosis, 2025 | PMC12146945
+evd23 | Review of 6,313 brain drains, 2023 | 37399698
+evdinf23 | Infections of brain drains, 2023 | 36827759
+sibicc19 | SIBICC: a step by step plan for brain pressure | PMC6863785
+pbto24 | Review of brain oxygen probes, 2024 | PMC11440050
+lp17 | Consensus guideline on lumbar puncture, 2017 | PMC5454085
+pdph24 | Review of headache after dural puncture, 2024 | PMC11062605
+csfdiv25 | Review of draining brain fluid after aneurysm bleeding, 2025 | PMC12777169
+hypo22 | Consensus on low blood pressure after spinal block, 2022 | PMC10245435
+last25 | Local anesthetic poisoning and the 2020 ASRA steps, 2025 | PMC12234403
+lastasra18 | ASRA advisory on local anesthetic poisoning | 29356773
+phren25 | Review of the phrenic nerve block, 2025 | PMC12611511
+hip24 | Review of nerve blocks for a broken hip, 2024 | PMC11204338
+kneetr15 | Traction or splint for broken thighs, 2015 | PMC4302053
+pinsite22 | Review of pin care, 2022 | PMC9357789
+openfx26 | Review of early antibiotics in open breaks, 2026 | PMC13787159
+aaosacs25 | AAOS guideline on compartment syndrome, 2025 (summary) | 42749320
+iis16 | Expert advice on insulin infusion sets, 2016 | PMC5040072
+tir19 | International consensus on time in range, 2019 | PMC6973648
+spr24 | CDC contraception guideline (US SPR), 2024 | PMC11340200
+iudpain25 | Expert advice on pain with IUD placement, 2025 | 39909325
+soap21 | SOAP statement on low platelets and epidurals, 2021 | PMC13109829
+labor21 | Review of labor pain blocks, 2021 | PMC8390543
+epicoch18 | Cochrane review of labor epidurals, 2018 | PMC6494646
+cochmech23 | Cochrane review of balloons to start labor | PMC10061553
+whoubt22 | WHO recommendation on the uterine balloon | PMC8843394
+pph26 | Review of the bleeding after birth guidelines, 2026 | PMC13155169
+ispd16 | ISPD guideline on peritonitis, 2016 | PMC5033625
+spcaud13 | Suprapubic catheter safety, 2013 | PMC3649592
+cirse26 | CIRSE standards for kidney drains and stents, 2026 | PMC12963180
+cauti23 | US hospital guideline on preventing catheter infections, 2023 | PMC11287483
+
+c:ij: clabsi22 icucath20
+c:ijdial: clabsi22 ukka25
+c:ijswan: pac21 clabsi22
+c:ijpace: tvpem24 tvp19
+c:sc: clabsi22 icucath20
+c:fem: clabsi22 icucath20
+c:femdial: ukka25 icucath20
+c:ecmo: elsovv21
+c:art: icucath20 artinf26
+c:artfem: icucath20 artinf26
+c:sheath: icucath20
+c:impella: impct25 mcs20
+c:iabp: iabp24
+c:picc: magic15 ukka25 clabsi22
+c:io: kacls25 io09
+c:chest: thora24 thorac26
+c:chestfluid: easthtx21 thorac26 thora24
+c:needle: needle25 thorac26
+c:pericard: pds19
+c:para: ascites21
+c:pacer: cied26
+c:ett: pug22 cuff26
+c:ettwrong: pug22
+c:trach: trach17 cuff26
+c:ng: ngt23
+c:nglung: ngt23
+c:minnesota: var23 refvar21
+c:liverabs: irbasic19 labsc16 ameb24
+c:chcy: chole24 irbasic19
+c:pancdrain: aga20 infnec25
+c:evd: evd23 evdinf23 sibicc19
+c:bolt: sibicc19 pbto24
+c:lp: lp17 pdph24
+c:lumbardrain: csfdiv25
+c:spinal: hypo22
+c:epidural: lastasra18 pdph24
+c:bloodpatch: pdph24
+c:isb: last25 lastasra18 phren25
+c:femblock: hip24 lastasra18
+c:traction: kneetr15
+c:exfix: pinsite22 openfx26 aaosacs25
+c:pump: iis16
+c:cgm: tir19 iis16
+c:iud: spr24 iudpain25
+c:labourepi: soap21 labor21 epicoch18
+c:cervballoon: cochmech23
+c:bakri: whoubt22 pph26
+k:hd: ukka25 clabsi22
+k:fem: crrt26 ukka25
+k:avf: ukka25
+k:pd: ispd16
+k:spc: spcaud13 cauti23
+k:nephR: cirse26
+k:stentR: cirse26
+k:foley: cauti23
+k:coude: cauti23
+k:cbi: cauti23
