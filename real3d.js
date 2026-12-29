@@ -991,6 +991,7 @@
     else if (fix && !bg) { cc = r.getClearColor(AO.col2).clone(); ca = r.getClearAlpha(); r.setClearColor(AO.col.copy(cc).convertLinearToSRGB(), ca); }
     var mark = AO.snapFb && !AO.noSnap && sc.children ? AO.senG : null, wn = mark && WIN && winOn(r, self, inner, sc, cam, w, h);
     AO.snapped = false; if (mark) { sc.children.push(mark); mark.parent = sc; }
+    if (AO.fresh) { var gl0 = r.getContext(), ne = 0; while (gl0.getError() && ++ne < 20); }      // old errors of something else must not count against the new buffers
     r.setRenderTarget(AO.rt);
     try { out = inner.apply(self, args); }
     finally {
@@ -1238,8 +1239,8 @@
     }
     c.R = R; c.at = at; return n;
   }
-  function old(c) {                                      // has a part got a new kind of value on its points (tendon, fibers) since it was copied?
-    for (var j = 0, k, n, g; j < c.P.length; j++) { g = c.P[j].geometry; if (c.fine && !g.index.of) continue; n = 0; for (k in g.attributes) n++; if (n !== c.K.length) return true; }
+  function old(c) {                                      // has a part got a new kind of value on its points (tendon, fibers) since it was copied? (a part that shows its other shape right now has nothing to say)
+    for (var j = 0, k, n, g; j < c.P.length; j++) { g = c.P[j].geometry; if (!!g.index.of !== !!c.fine) continue; n = 0; for (k in g.attributes) n++; if (n !== c.K.length) return true; }
     return false;
   }
   function bunchOn(r, sc, ok, cam) {
