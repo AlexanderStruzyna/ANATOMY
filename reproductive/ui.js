@@ -117,7 +117,9 @@ function setLabels(ids) {
 }
 UI.setLabels = setLabels;
 const tmpB = new THREE.Box3(), tmpV = new THREE.Vector3();
-C.on('frame', () => {
+let labCam = '';
+C.on('frame', dt => {
+  const cm = C.get ? C.get().camera.matrixWorld.elements.map(v => v.toFixed(3)).join() : '', moves = cm !== labCam, glide = 1 - Math.exp(-Math.max(dt || 0.016, 0.004) / 0.045); labCam = cm;
   // place each label just above its part, then nudge overlapping labels apart and draw a leader line back to the part
   const placed = [], st = $('#labels');
   // keep labels off the case note and the step-by-step bar: they count as already-placed boxes, so labels lift above them
@@ -143,12 +145,14 @@ C.on('frame', () => {
       by = Math.max(2, by);
     }
     placed.push([bx, by, w, h]);
-    // steady the label: ignore sub-3 px wobble (breathing, pulsing tissue, rounding), glide on real moves
-    if (l.x == null || !l.on) { l.x = bx; l.y = by; l.mv = 0; }
-    else { const dx = bx - l.x, dy = by - l.y, d = Math.hypot(dx, dy);
-      if (d > 40) { l.x = bx; l.y = by; l.mv = 0; } else if (l.mv || d > 3) { l.x += dx * 0.35; l.y += dy * 0.35; l.mv = d > 0.6; } }
-    l.on = 1;
-    l.el.style.transform = `translate(${Math.round(l.x)}px,${Math.round(l.y)}px)`; bx = l.x; by = l.y;
+    // the label goes with its part exactly while the view moves, and only its distance to the part glides (another label in the way).
+    // With the view at rest a small wobble under 3 px (breathing, pulsing tissue) is left out, a real move glides
+    const ox = bx - s[0], oy = by - s[1];
+    if (l.x == null || !l.on) { l.sx = s[0]; l.sy = s[1]; l.ox = ox; l.oy = oy; l.mv = 0; }
+    else { const dx = s[0] - l.sx, dy = s[1] - l.sy, d = Math.hypot(dx, dy); if (moves || d > 40) { l.sx = s[0]; l.sy = s[1]; l.mv = 0; } else if (l.mv || d > 3) { l.sx += dx * glide; l.sy += dy * glide; l.mv = d > 0.6; }
+      l.ox += (ox - l.ox) * glide; l.oy += (oy - l.oy) * glide; }
+    l.on = 1; l.x = l.sx + l.ox; l.y = l.sy + l.oy; if (!moves) { l.x = Math.round(l.x); l.y = Math.round(l.y); }
+    l.el.style.transform = `translate(${l.x.toFixed(1)}px,${l.y.toFixed(1)}px)`; bx = l.x; by = l.y;
     if (Math.hypot(s[0] - (bx + w / 2), a[1] - (by + h)) > h * 1.5) lines += `<line x1="${a[0]}" y1="${a[1]}" x2="${bx + w / 2}" y2="${by + h}"/><circle cx="${a[0]}" cy="${a[1]}" r="2.5"/>`;
   }
   svg.innerHTML = lines;

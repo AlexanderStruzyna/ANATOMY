@@ -139,7 +139,8 @@ import('./core.js?v=674').then(m => m.on('error', showErr));
     // frame-time average: below ~45 fps, draw the 3D heart on every other frame and keep the monitor on every frame
     ft = ft * 0.92 + Math.min(0.2, raw) * 0.08;     // (switching back and forth every few frames looks like stutter, so it changes over slowly)
     if (now > half.until) { const h = half.on ? ft > 0.0185 : ft > 0.03; if (h !== half.on) { half.on = h; half.until = now + 5000; } }
-    if (half.on && (++fc & 1)) skipNextRender();
+    // where real3d.js draws, it keeps the pace by drawing a little softer instead, and every picture shows the beating heart
+    if (half.on && !(now - (get().renderer.__r3dPace || -1e9) < 1000) && (++fc & 1)) skipNextRender();
     if (playing) { eng.step(dt * speed); U.uT.value = eng.t; }
     frame(playing ? dt * speed : 0, dt);
     mt += dt; if (mt > 0.5) { mt = 0; mon.measure(); }

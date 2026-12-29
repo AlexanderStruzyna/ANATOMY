@@ -19,7 +19,7 @@ const ME = document.querySelector('script[src*="cutaway.js"]');
 async function libs() {
   if (THREE) return;
   const base = new URL(ME?.dataset.three || './', import.meta.url).href;
-  THREE = await import(base + 'three.module.min.js'); ({OrbitControls} = await import(base + (ME?.dataset.three ? 'OrbitControls.js' : 'OrbitControls.js?v=161')));
+  THREE = await import(base + 'three.module.min.js'); ({OrbitControls} = await import(base + (ME?.dataset.three ? 'OrbitControls.js' : 'OrbitControls.js?v=162')));
   CLIP = [new THREE.Plane(new THREE.Vector3(0, 0, -1), 0)];   // keep z <= 0: everything is cut open on the front face
 }
 

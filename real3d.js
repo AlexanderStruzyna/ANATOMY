@@ -769,7 +769,7 @@
   }
 
   // ---------------------------------------------------------------- 6. watching the main scene
-  var dirty = true, scanT = -1e9, SOL = [], SKN = [], EYES = [], TMP = [], checkUntil = 0, wasLook = null, seen = 0, taken = 0, UNK = {};
+  var dirty = true, scanT = -1e9, ALLM = [], SOL = [], SKN = [], EYES = [], TMP = [], checkUntil = 0, wasLook = null, seen = 0, taken = 0, UNK = {};
   function mainScene() {
     try {
       if (W.__X3D && W.__X3D.scene) return W.__X3D.scene;
@@ -782,8 +782,9 @@
     var lk = look(), flip = wasLook !== null && wasLook !== lk; wasLook = lk;
     SOL.length = SKN.length = EYES.length = 0; CTX.length = SUB.length = BU.all.length = 0; seen = 0; taken = 0;
     if (lk) blanks(); if (FI) FI.begin(); if (FA) FA.begin();
+    PTS.length = ALLM.length = 0;
     sc.traverse(function (o) {
-      if (!o.isMesh || !o.geometry) return;
+      if (!o.isMesh || !o.geometry) { if (o.isPoints && o.material) PTS.push(o); return; } if (o.frustumCulled && !o.isInstancedMesh) ALLM.push(o);
       var mm = o.material; if (!mm) return; if (FI && lk) FI.see(o); if (FA) FA.see(o);
       if (Array.isArray(mm)) for (var i = 0; i < mm.length; i++) one(o, mm[i], flip); else one(o, mm, flip);
     });
@@ -814,7 +815,7 @@
     if (!ON || sc !== mainScene() || (r.getRenderTarget && r.getRenderTarget())) return false;
     if (!findT() && look()) return false;
     var t = performance.now();
-    if ((dirty && t - scanT > 90) || t - scanT > 700 || wasLook !== look()) {
+    if ((dirty && t - scanT > 90) || t - scanT > (PC.going ? 4000 : 700) || wasLook !== look()) {      // (while the model is moved only when there is something new: a look at 1,500 parts is a hitch on a phone)
       dirty = false; scanT = t;
       try { if (r.capabilities && r.capabilities.getMaxAnisotropy) aniso = Math.min(4, r.capabilities.getMaxAnisotropy() || 1); GAMMA = !!(T && +T.REVISION < 140 && r.outputEncoding !== undefined && r.outputEncoding !== 3001); } catch (e) {}
       scan(sc, r);
@@ -867,8 +868,8 @@
   var OLD = false;                                     // three.js before its color management (r152): the brain's r128
   var FS_V = 'varying vec2 vUv;\nvoid main() { vUv = uv; gl_Position = vec4( position.xy, 0.0, 1.0 ); }';
   var G_UP = 'float r3up( vec3 e ) { return dot( e, vec3( 1.0, 0.00392156863, 0.0000153787005 ) ); }\n';
-  var AO_F = 'uniform highp sampler2D tD;\nuniform mat4 uPI;\nuniform vec4 uA;\nuniform vec4 uR;\nuniform vec2 uPx;\nvarying vec2 vUv;\n' +
-    'float dep( vec2 u ) { return texture2D( tD, u ).x; }\n' +
+  var AO_F = 'uniform highp sampler2D tD;\nuniform mat4 uPI;\nuniform vec4 uA;\nuniform vec4 uR;\nuniform vec2 uPx;\nuniform vec4 uSc;\nvarying vec2 vUv;\n' +
+    'float dep( vec2 u ) { return texture2D( tD, u * uSc.xy ).x; }\n' +
     'vec2 mid( vec2 u ) { return ( floor( u / uPx ) + 0.5 ) * uPx; }\n' +
     'vec3 vpos( vec2 u, float d ) { vec4 v = uPI * vec4( u * 2.0 - 1.0, d * 2.0 - 1.0, 1.0 ); return v.xyz / v.w; }\n' +
     'vec3 pk( float v ) { vec3 e = fract( v * vec3( 1.0, 255.0, 65025.0 ) ); e.xy -= e.yz * 0.00392156863; return e; }\n' +
@@ -903,33 +904,44 @@
     '  A = mix( 1.0, A, 1.0 - smoothstep( 2.0, 4.0, ( zf - z ) / ( span * 2.0 * uPx.y ) ) );\n' +
     '  gl_FragColor = vec4( A, pk( min( z / uA.z, 0.99999 ) ) );\n' +
     '}\n';
-  var BL_F = 'uniform sampler2D tA;\nuniform vec2 uDir;\nvarying vec2 vUv;\n' + G_UP +
+  var BL_F = 'uniform sampler2D tA;\nuniform vec2 uDir;\nuniform vec2 uHf;\nuniform vec4 uSc;\nvarying vec2 vUv;\n' + G_UP +
+    'vec4 at( vec2 u ) { return texture2D( tA, clamp( u, uHf, 1.0 - uHf ) * uSc.zw ); }\n' +
     'void main() {\n' +
-    '  vec4 c = texture2D( tA, vUv ); float k = r3up( c.gba ), s = c.r, w = 1.0;\n' +
+    '  vec4 c = at( vUv ); float k = r3up( c.gba ), s = c.r, w = 1.0;\n' +
     '  for ( int i = 1; i <= 4; i ++ ) {\n' +
     '    float fi = float( i ), g = exp( - fi * fi * 0.09 ), tol = k * ( 0.004 + 0.0025 * fi );\n' +
-    '    vec4 t = texture2D( tA, vUv + uDir * fi ); float q = g * max( 0.0, 1.0 - abs( r3up( t.gba ) - k ) / tol ); s += t.r * q; w += q;\n' +
-    '    t = texture2D( tA, vUv - uDir * fi ); q = g * max( 0.0, 1.0 - abs( r3up( t.gba ) - k ) / tol ); s += t.r * q; w += q;\n' +
+    '    vec4 t = at( vUv + uDir * fi ); float q = g * max( 0.0, 1.0 - abs( r3up( t.gba ) - k ) / tol ); s += t.r * q; w += q;\n' +
+    '    t = at( vUv - uDir * fi ); q = g * max( 0.0, 1.0 - abs( r3up( t.gba ) - k ) / tol ); s += t.r * q; w += q;\n' +
     '  }\n' +
     '  gl_FragColor = vec4( s / w, c.gba );\n' +
     '}\n';
-  var OUT_F = 'uniform sampler2D tC;\nuniform highp sampler2D tD;\nuniform highp sampler2D tD2;\nuniform sampler2D tS;\nuniform float uK;\nuniform sampler2D tA;\nuniform mat4 uPI;\nuniform vec4 uA;\nuniform vec2 uAp;\nuniform vec4 uS;\nvarying vec2 vUv;\n' + G_UP +
+  var OUT_F = 'uniform sampler2D tC;\nuniform highp sampler2D tD;\nuniform highp sampler2D tD2;\nuniform sampler2D tS;\nuniform float uK;\nuniform sampler2D tA;\nuniform mat4 uPI;\nuniform vec4 uA;\nuniform vec2 uAp;\nuniform vec4 uS;\nuniform vec4 uSc;\nuniform vec4 uN;\nvarying vec2 vUv;\n' + G_UP +
+    // drawn smaller than the screen (section 14): brought to full size by a curve through 16 points instead of 4, which keeps edges crisp
+    'vec3 crisp( vec2 p ) {\n' +
+    '  vec2 c = floor( p - 0.5 ) + 0.5, f = p - c, a = f * ( -0.5 + f * ( 1.0 - 0.5 * f ) ), b = f * ( 0.5 + f * ( 2.0 - 1.5 * f ) ), e = f * f * ( 0.5 * f - 0.5 ), m = 1.0 - a - e;\n' +
+    '  vec2 hi = uN.xy - 0.5, tm = min( c + b / m, hi ) * uN.zw, t0 = max( c - 1.0, 0.5 ) * uN.zw, t3 = min( c + 2.0, hi ) * uN.zw;\n' +
+    '  vec4 r = vec4( texture2D( tC, tm ).rgb, 1.0 ) * ( m.x * m.y ) + vec4( texture2D( tC, vec2( tm.x, t0.y ) ).rgb, 1.0 ) * ( m.x * a.y ) + vec4( texture2D( tC, vec2( t0.x, tm.y ) ).rgb, 1.0 ) * ( a.x * m.y )\n' +
+    '    + vec4( texture2D( tC, vec2( t3.x, tm.y ) ).rgb, 1.0 ) * ( e.x * m.y ) + vec4( texture2D( tC, vec2( tm.x, t3.y ) ).rgb, 1.0 ) * ( m.x * e.y );\n' +
+    '  return clamp( r.rgb / r.a, 0.0, 1.0 );\n' +
+    '}\n' +
     'void main() {\n' +
-    '  vec4 c = texture2D( tC, vUv ); gl_FragDepth = texture2D( tD, vUv ).x;\n' +
-    '  float ao = 1.0, d = texture2D( tD2, vUv ).x;\n' +
+    '  vec2 pt = uSc.x < 1.0 ? ( floor( vUv * uN.xy ) + 0.5 ) * uN.zw : vUv;\n' +
+    '  vec4 c = texture2D( tC, pt ), sh = c; if ( uSc.x < 1.0 ) sh.rgb = crisp( vUv * uN.xy ); gl_FragDepth = texture2D( tD, pt ).x;\n' +
+    '  float ao = 1.0, d = texture2D( tD2, pt ).x;\n' +
     '  if ( d < 0.999999 && d >= 0.05 ) {\n' +
     '    vec4 v = uPI * vec4( vUv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0 ); float k = min( - v.z / v.w / uA.z, 0.99999 );\n' +
     '    vec2 f = vUv / uAp - 0.5, b = ( floor( f ) + 0.5 ) * uAp; f = fract( f );\n' +
-    '    vec4 t00 = texture2D( tA, b ), t10 = texture2D( tA, b + vec2( uAp.x, 0.0 ) ), t01 = texture2D( tA, b + vec2( 0.0, uAp.y ) ), t11 = texture2D( tA, b + uAp );\n' +
+    '    vec2 b1 = min( b + uAp, 1.0 - 0.5 * uAp ) * uSc.zw; b = max( b, 0.5 * uAp ) * uSc.zw;\n' +
+    '    vec4 t00 = texture2D( tA, b ), t10 = texture2D( tA, vec2( b1.x, b.y ) ), t01 = texture2D( tA, vec2( b.x, b1.y ) ), t11 = texture2D( tA, b1 );\n' +
     '    vec4 wq = vec4( ( 1.0 - f.x ) * ( 1.0 - f.y ), f.x * ( 1.0 - f.y ), ( 1.0 - f.x ) * f.y, f.x * f.y ) + 0.01;\n' +
     '    wq *= max( vec4( 0.0 ), 1.0 - abs( vec4( r3up( t00.gba ), r3up( t10.gba ), r3up( t01.gba ), r3up( t11.gba ) ) - k ) / ( k * 0.005 ) );\n' +
     '    float sw = wq.x + wq.y + wq.z + wq.w;\n' +
     '    ao = mix( 1.0, dot( wq, vec4( t00.r, t10.r, t01.r, t11.r ) ) / max( sw, 0.00001 ), smoothstep( 0.0, 0.04, sw ) );\n' +
-    '    if ( uK > 0.5 ) ao = mix( ao, 1.0, smoothstep( 0.03, 0.2, distance( c.rgb, texture2D( tS, vUv ).rgb ) ) );\n' +
+    '    if ( uK > 0.5 ) ao = mix( ao, 1.0, smoothstep( 0.03, 0.2, distance( c.rgb, texture2D( tS, pt ).rgb ) ) );\n' +
     '  }\n' +
     // on pale tissue (tendon, bone, fat) light is thrown to and fro in a crease, so it stays lighter there
     '  vec3 e = uS.xyz * ( 1.0 - 0.5 * smoothstep( 0.35, 0.72, dot( c.rgb, vec3( 0.3, 0.6, 0.1 ) ) ) );\n' +
-    '  gl_FragColor = uS.w > 0.5 ? vec4( vec3( ao ), 1.0 ) : vec4( c.rgb * pow( vec3( ao ), e ), c.a );\n' +
+    '  gl_FragColor = uS.w > 0.5 ? vec4( vec3( ao ), 1.0 ) : vec4( sh.rgb * pow( vec3( ao ), e ), c.a );\n' +
     '}\n';
   function aoDrop() {
     if (AO.rt) { try { AO.rt.dispose(); if (AO.rt.depthTexture) AO.rt.depthTexture.dispose(); AO.a.dispose(); AO.b.dispose(); if (AO.snap) { AO.snap.dispose(); AO.snap.depthTexture.dispose(); } } catch (e) {} }
@@ -939,7 +951,7 @@
     aoDrop(); OLD = +T.REVISION < 152;
     var ca = r.getContext().getContextAttributes() || {}, st = !!ca.stencil, hw = Math.max(1, w >> 1), hh = Math.max(1, h >> 1);
     var dt = new T.DepthTexture(w, h); dt.type = st ? T.UnsignedInt248Type : T.UnsignedIntType; dt.format = st ? T.DepthStencilFormat : T.DepthFormat;
-    var ro = {depthBuffer: true, stencilBuffer: st, depthTexture: dt, format: T.RGBAFormat, type: T.UnsignedByteType, minFilter: T.NearestFilter, magFilter: T.NearestFilter, generateMipmaps: false}, rt;
+    var ro = {depthBuffer: true, stencilBuffer: st, depthTexture: dt, format: T.RGBAFormat, type: T.UnsignedByteType, minFilter: T.LinearFilter, magFilter: T.LinearFilter, generateMipmaps: false}, rt;      // (smooth lookups only matter when it is brought to size, section 14)
     if (OLD) {                         // the brain's older three.js: its own kind of smooth-edged target, and colors are written as they are
       rt = ca.antialias && T.WebGLMultisampleRenderTarget ? new T.WebGLMultisampleRenderTarget(w, h, ro) : new T.WebGLRenderTarget(w, h, ro);
       if (rt.isWebGLMultisampleRenderTarget) rt.samples = 4;
@@ -969,11 +981,11 @@
       var m = new T.ShaderMaterial({name: name, vertexShader: FS_V, fragmentShader: fs, uniforms: u, depthTest: !!depth, depthWrite: !!depth, toneMapped: false});
       m.blending = T.NoBlending; if (depth) m.depthFunc = T.AlwaysDepth; return m;
     }
-    AO.uPI = {value: new T.Matrix4()}; AO.uA = {value: new T.Vector4()};
+    AO.uPI = {value: new T.Matrix4()}; AO.uA = {value: new T.Vector4()}; AO.uSc = {value: new T.Vector4(1, 1, 1, 1)}; AO.uN = {value: new T.Vector4(1, 1, 1, 1)};
     AO.mAO = mat('r3dAO', '#define TAPS ' + (touch ? 9 : 13) + '\n#define TURNS ' + (touch ? '5.0' : '7.0') + '\n' + AO_F,
-      {tD: {value: null}, uPI: AO.uPI, uA: AO.uA, uR: {value: new T.Vector4(0.035, 0.15, 5.0, (CFG.aoK || 1.0) * 1.8)}, uPx: {value: new T.Vector2()}});
-    AO.mBl = mat('r3dBlur', BL_F, {tA: {value: null}, uDir: {value: new T.Vector2()}});
-    AO.mOut = mat('r3dOut', OUT_F, {tC: {value: null}, tD: {value: null}, tD2: {value: null}, tS: {value: null}, uK: {value: 0}, tA: {value: null}, uPI: AO.uPI, uA: AO.uA, uAp: {value: new T.Vector2()}, uS: {value: new T.Vector4(1.0, 1.3, 1.45, /[?&]ao=show\b/.test(Q) ? 1 : 0)}}, true);
+      {tD: {value: null}, uPI: AO.uPI, uA: AO.uA, uSc: AO.uSc, uR: {value: new T.Vector4(0.035, 0.15, 5.0, (CFG.aoK || 1.0) * 1.8)}, uPx: {value: new T.Vector2()}});
+    AO.mBl = mat('r3dBlur', BL_F, {tA: {value: null}, uDir: {value: new T.Vector2()}, uHf: {value: new T.Vector2()}, uSc: AO.uSc});
+    AO.mOut = mat('r3dOut', OUT_F, {tC: {value: null}, tD: {value: null}, tD2: {value: null}, tS: {value: null}, uK: {value: 0}, tA: {value: null}, uPI: AO.uPI, uA: AO.uA, uSc: AO.uSc, uN: AO.uN, uAp: {value: new T.Vector2()}, uS: {value: new T.Vector4(1.0, 1.3, 1.45, /[?&]ao=show\b/.test(Q) ? 1 : 0)}}, true);
     var g = new T.BufferGeometry();
     g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array([0, 0, 2, 0, 0, 2]), 2));
     AO.mesh = new T.Mesh(g, AO.mAO); AO.mesh.frustumCulled = false; AO.scene = new T.Scene(); AO.scene.add(AO.mesh); AO.cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -991,7 +1003,7 @@
     var gl = r.getContext(), rd = gl.getParameter(gl.READ_FRAMEBUFFER_BINDING), dr = gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING);
     if (dr !== AO.mainFb) return false;                  // not our target (a simulator drawing into its own from a callback)
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, dr); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, to || AO.snapFb);
-    gl.blitFramebuffer(0, 0, AO.w, AO.h, 0, 0, AO.w, AO.h, bits, gl.NEAREST);
+    gl.blitFramebuffer(0, 0, AO.bw, AO.bh, 0, 0, AO.bw, AO.bh, bits, gl.NEAREST);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, rd); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, dr);
     return true;
   }
@@ -1008,18 +1020,24 @@
     var sz = r.getDrawingBufferSize(AO.v2 || new T.Vector2()), w = sz.x | 0, h = sz.y | 0;
     if (w < 32 || h < 32) return inner.apply(self, args);
     if (!AO.rt || AO.w !== w || AO.h !== h) aoMake(r, w, h);
-    var raw = inner, info = r.info, ar = info.autoReset, out;
+    var raw = inner, info = r.info, ar = info.autoReset, out, k = pace(r, cam, w, h), gs = r.getDrawingBufferSize, dots = null;
+    // the part of the drawing space this picture uses (section 14), and a rim of empty points around it for whoever looks beside it
+    var ws = k < 1 ? Math.max(32, Math.round(w * k / 2) * 2) : w, hs = k < 1 ? Math.max(32, Math.round(h * k / 2) * 2) : h, aw = Math.max(1, ws >> 1), ah = Math.max(1, hs >> 1);
+    AO.bw = AO.rt.width = Math.min(w, ws + 24); AO.bh = AO.rt.height = Math.min(h, hs + 24); AO.rt.viewport.set(0, 0, ws, hs); AO.snap && AO.snap.viewport.set(0, 0, ws, hs); AO.a.viewport.set(0, 0, aw, ah); AO.b.viewport.set(0, 0, aw, ah);
+    AO.uSc.value.set(ws / w, hs / h, aw / AO.a.width, ah / AO.a.height); AO.uN.value.set(ws, hs, 1 / w, 1 / h); AO.k = ws / w;
     // a plain background color has to arrive in the off-screen copy as the screen color it is
     var bg = sc.background, cc = null, ca = 1;
     var fix = !OLD && r.outputColorSpace === 'srgb';
     if (fix && bg && bg.isColor) sc.background = AO.col.copy(bg).convertLinearToSRGB();
     else if (fix && !bg) { cc = r.getClearColor(AO.col2).clone(); ca = r.getClearAlpha(); r.setClearColor(AO.col.copy(cc).convertLinearToSRGB(), ca); }
-    var mark = AO.snapFb && !AO.noSnap && sc.children ? AO.senG : null, wn = mark && WIN && winOn(r, self, inner, sc, cam, w, h);
+    var mark = AO.snapFb && !AO.noSnap && sc.children ? AO.senG : null, wn = mark && WIN && winOn(r, self, inner, sc, cam, w, h, hs);
     AO.snapped = false; if (mark) { sc.children.push(mark); mark.parent = sc; }
     if (AO.fresh) { var gl0 = r.getContext(), ne = 0; while (gl0.getError() && ++ne < 20); }      // old errors of something else must not count against the new buffers
     r.setRenderTarget(AO.rt);
+    if (ws < w) { r.getDrawingBufferSize = function (v) { return v.set(ws, hs); }; dots = dotsTo(AO.k); }
     try { out = inner.apply(self, args); }
     finally {
+      if (ws < w) { r.getDrawingBufferSize = gs; dotsBack(dots); }
       if (mark) { var mi = sc.children.lastIndexOf(mark); if (mi >= 0) sc.children.splice(mi, 1); mark.parent = null; }
       if (wn) winOff(sc);
       r.setRenderTarget(null); if (fix && bg && bg.isColor) sc.background = bg; else if (cc) r.setClearColor(cc, ca);
@@ -1028,13 +1046,13 @@
     info.autoReset = false;
     try {
       var P = cam.projectionMatrix.elements, far = cam.far || 1000;
-      AO.uPI.value.copy(cam.projectionMatrixInverse); AO.uA.value.set(2 / P[5], cam.isOrthographicCamera ? 1 : 0, far, h / w);
-      var u = AO.mAO.uniforms; u.tD.value = sd; u.uPx.value.set(1 / w, 1 / h);
+      AO.uPI.value.copy(cam.projectionMatrixInverse); AO.uA.value.set(2 / P[5], cam.isOrthographicCamera ? 1 : 0, far, hs / ws);
+      var u = AO.mAO.uniforms; u.tD.value = sd; u.uPx.value.set(1 / ws, 1 / hs);
       AO.mesh.material = AO.mAO; r.setRenderTarget(AO.a); raw.call(r, AO.scene, AO.cam);
-      u = AO.mBl.uniforms; AO.mesh.material = AO.mBl;
-      u.tA.value = AO.a.texture; u.uDir.value.set(1 / AO.a.width, 0); r.setRenderTarget(AO.b); raw.call(r, AO.scene, AO.cam);
-      u.tA.value = AO.b.texture; u.uDir.value.set(0, 1 / AO.a.height); r.setRenderTarget(AO.a); raw.call(r, AO.scene, AO.cam);
-      u = AO.mOut.uniforms; u.tC.value = AO.rt.texture; u.tD.value = AO.rt.depthTexture; u.tD2.value = sd; u.tS.value = AO.snapped ? AO.snap.texture : AO.rt.texture; u.uK.value = AO.snapped ? 1 : 0; u.tA.value = AO.a.texture; u.uAp.value.set(1 / AO.a.width, 1 / AO.a.height);
+      u = AO.mBl.uniforms; AO.mesh.material = AO.mBl; u.uHf.value.set(0.5 / aw, 0.5 / ah);
+      u.tA.value = AO.a.texture; u.uDir.value.set(1 / aw, 0); r.setRenderTarget(AO.b); raw.call(r, AO.scene, AO.cam);
+      u.tA.value = AO.b.texture; u.uDir.value.set(0, 1 / ah); r.setRenderTarget(AO.a); raw.call(r, AO.scene, AO.cam);
+      u = AO.mOut.uniforms; u.tC.value = AO.rt.texture; u.tD.value = AO.rt.depthTexture; u.tD2.value = sd; u.tS.value = AO.snapped ? AO.snap.texture : AO.rt.texture; u.uK.value = AO.snapped ? 1 : 0; u.tA.value = AO.a.texture; u.uAp.value.set(1 / aw, 1 / ah);
       AO.mesh.material = AO.mOut; r.setRenderTarget(null); raw.call(r, AO.scene, AO.cam);
       AO.n++;
       if (AO.fresh) {                                      // first picture with new buffers: did everything build and draw?
@@ -1050,6 +1068,56 @@
     } finally { info.autoReset = ar; }
     return out;
   }
+  // ---------------------------------------------------------------- 14. as sharp as the device can keep up with
+  // A phone that has become warm, an old tablet, a big window: the picture is drawn off screen anyway, so it can take a smaller
+  // part of that space, and the last step brings it to full size. Nothing is built anew for that, so the sharpness can follow
+  // the speed of the device from one picture to the next. (Before, the whole canvas was made smaller with the finger still
+  // down and larger again after it: blur, a stall, now and then an empty view, sharp again.) While the model is moving the
+  // picture goes down as far as it must for about 55 pictures a second; as soon as it stands still it is drawn at full
+  // sharpness. If a softer picture does not come faster, something else is slow, and it stays sharp.
+  // Switches: ?pace=0 always full, ?pace=0.6 always this share.
+  var PTS = [], PQ = (/[?&]pace=([\d.]+)/.exec(Q) || [])[1], PC = {fix: PQ === undefined ? 0 : +PQ || 1, t: -1e9, t0: 0, last: -1e9, going: false, L: [], R: 0, k: 1, ms: 0, go: null, calm: null, p: null};
+  function now14() { var t = D.timeline && D.timeline.currentTime; return typeof t === 'number' ? t : performance.now(); }      // the same for everything drawn in one picture
+  function level14(k) { return {k: k, ms: 0, no: 0, from: k, up: 0, good: 0, lock: 0, hold: 0, wait: 12000}; }
+  function judge(L, ms, t, lo, hi, slow) {
+    var was = L.ms, up = L.up, k = L.k; L.ms = L.up = 0;
+    if (was && ms > was * 0.95) { if (++L.no > 1) { L.k = L.from; L.no = 0; L.lock = t + L.wait; L.wait = Math.min(2e5, L.wait * 2); return; } } else L.no = 0;      // two steps down brought nothing
+    if (ms > slow) {
+      L.good = 0; if (t < L.lock) return;
+      if (up) { L.k = up; L.hold = t + 3e4; return; }                              // the last step up was one too many
+      if (k > lo + 0.005) { if (!L.no) L.from = k; L.ms = ms; L.k = Math.max(lo, k * Math.max(0.78, Math.min(0.94, Math.sqrt(17 / ms)))); }
+    } else if (ms < 17.9 && k < hi - 0.005 && t > L.hold) { if (++L.good > 5) { L.good = 0; L.up = k; L.k = Math.min(hi, k * 1.1); } } else L.good = 0;
+  }
+  function r14() { return AO.n > 0 && !AO.bad && !AO.off; }      // is it this file that draws?
+  function goal14() { var o = W.__X3D && W.__X3D.controls || W.__stage && W.__stage.ctl; if (o && o.target) return o.target; try { if (typeof ORB !== 'undefined' && ORB.tg) return ORB.tg; } catch (e) {} return null; }
+  function pace(r, cam, w, h) {
+    r.__r3dPace = performance.now(); if (PC.fix) return PC.k = Math.min(1, PC.fix);
+    var t = now14(), d = t - PC.t, R = r.getPixelRatio(), H = h / R, f = cam.isPerspectiveCamera ? cam.fov * Math.PI / 360 : 0.3, p = cam.position, q = cam.quaternion, px = 0, L, g; PC.t = t; if (!PC.t0) PC.t0 = t;
+    if (R !== PC.R) {                                    // how far each level may go, in screen points: 2 are as sharp as before, a phone can show 3
+      PC.R = R; PC.lo = R >= 1.9 ? 1.25 / R : R > 1 ? Math.max(0.7, 1.05 / R) : 0.72; PC.hi = R > 2.05 ? 2 / R : 1; PC.clo = R > 2.05 ? 1.8 / R : R >= 1.9 ? 0.8 : 1;
+      PC.go = level14(Math.max(PC.lo, Math.min(PC.hi, +ss('anat.pace') / R || PC.hi))); PC.calm = level14(1);
+    }
+    var o = goal14() || {x: p.x * 0.5, y: p.y * 0.5, z: p.z * 0.5}, far = Math.max(0.1, Math.sqrt(Math.pow(p.x - o.x, 2) + Math.pow(p.y - o.y, 2) + Math.pow(p.z - o.z, 2))), was = PC.p;
+    if (was) px = Math.max(                              // by how many points has the picture turned, come closer or slid since the last one?
+      Math.acos(Math.min(1, Math.abs(q.x * was[0] + q.y * was[1] + q.z * was[2] + q.w * was[3]))) * H, Math.abs(far - was[7]) / far * H * 0.5,
+      Math.sqrt(Math.pow(o.x - was[4], 2) + Math.pow(o.y - was[5], 2) + Math.pow(o.z - was[6], 2)) / far * H * 0.5 / Math.tan(f));
+    PC.p = [q.x, q.y, q.z, q.w, o.x, o.y, o.z, far];
+    if (px > 0.3) PC.last = t; g = t - PC.last < 160; if (g !== PC.going) { PC.going = g; PC.L.length = 0; } L = g ? PC.go : PC.calm;
+    if (d > 0 && d < 260 && !D.hidden && t - PC.t0 > (g ? 1500 : 5000)) {
+      PC.L.push(d);
+      if (PC.L.length >= (g ? 10 : 30)) {                // the two or three longest do not count: a hiccup is not a slow device
+        var a = PC.L.sort(function (x, y) { return x - y; }), n = a.length - (g ? 2 : 4), m = 0, i; for (i = 0; i < n; i++) m += a[i]; PC.ms = m /= n; PC.L = [];
+        i = L.k; if (g) judge(L, m, t, PC.lo, PC.hi, 20.5); else judge(L, m, t, PC.clo, 1, 26); if (g && L.k !== i) ss('anat.pace', String(Math.round(L.k * R * 100) / 100));
+      }
+    }
+    return PC.k = L.k;
+  }
+  // points (blood cells, smoke) are sized in points of the screen: in a smaller picture they have to be smaller as well
+  function dotsTo(k) {
+    var a = []; for (var i = 0; i < PTS.length; i++) { var m = PTS[i].material, u = m.uniforms; if (!shown(PTS[i])) continue; if (m.isPointsMaterial) { a.push(m, null, m.size); m.size *= k; } else if (u && u.uPx && typeof u.uPx.value === 'number') { a.push(u.uPx, 1, u.uPx.value); u.uPx.value *= k; } }
+    return a;
+  }
+  function dotsBack(a) { for (var i = a.length - 3; i >= 0; i -= 3) if (a[i + 1]) a[i].value = a[i + 2]; else a[i].size = a[i + 2]; }
   // ---------------------------------------------------------------- 8. the body around the organs
   // Kidney, digestive, vessels and hormones show what they are about inside a body that they draw as gray glass, so that it
   // hides nothing. Here that body is solid, with its real surface, and opens like a window only where a part of it lies in
@@ -1065,7 +1133,7 @@
   var winM1 = null, winM2 = null, winMg = null, winSc = null, winTw = null, winWall = null, winGo = null, winNo = null, winV = null, COVER = {skin: 1, fat: 1};      // skin and fat never open a window
   function shown(o) { for (; o; o = o.parent) if (!o.visible) return false; return true; }
   function blend(m) { m.transparent = false; m.blending = T.CustomBlending; m.blendSrc = T.SrcAlphaFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendSrcAlpha = T.OneFactor; m.blendDstAlpha = T.OneMinusSrcAlphaFactor; }
-  function winOn(r, self, inner, sc, cam, w, h) {
+  function winOn(r, self, inner, sc, cam, w, h, hs) {
     var i, o, m, s, u, g, w1 = 0, k, L = []; if (!cam.isPerspectiveCamera) return false; winN++; if (!winV) winV = new T.Vector3();
     for (i = 0; i < CTX.length + BU.on.length; i++) {
       o = i < CTX.length ? CTX[i] : BU.on[i - CTX.length]; m = o.material; s = m && m.__r3d; if (!s || !s.K || o.__r3dH === BU.n || !shown(o)) continue; k = WIN[s.K.key]; if (!k) continue;
@@ -1103,7 +1171,7 @@
       m = winSc.overrideMaterial = new T.MeshBasicMaterial({side: T.DoubleSide}); m.colorWrite = false; m.name = 'r3dStand';
       // vessels of the vessel simulator are drawn around their center line with the width they have right now (tube)
       m.onBeforeCompile = tube;
-      winMg = new T.ShaderMaterial({name: 'r3dMerge', vertexShader: FS_V, fragmentShader: 'uniform highp sampler2D tD;\nvarying vec2 vUv;\nvoid main() { gl_FragDepth = texture2D( tD, vUv ).x; gl_FragColor = vec4( 0.0 ); }\n', uniforms: {tD: {value: null}}, toneMapped: false}); winMg.blending = T.NoBlending; winMg.colorWrite = false;
+      winMg = new T.ShaderMaterial({name: 'r3dMerge', vertexShader: FS_V, fragmentShader: 'uniform highp sampler2D tD;\nvarying vec2 vUv;\nuniform vec4 uSc;\nvoid main() { gl_FragDepth = texture2D( tD, vUv * uSc.xy ).x; gl_FragColor = vec4( 0.0 ); }\n', uniforms: {tD: {value: null}, uSc: AO.uSc}, toneMapped: false}); winMg.blending = T.NoBlending; winMg.colorWrite = false;
     }
     function inside(rr, scene, c) {                      // draw into the copy, in the middle of the main picture
       var was = rr.getRenderTarget(), ac = rr.autoClear, ar = rr.info.autoReset; rr.autoClear = false; rr.info.autoReset = false;
@@ -1123,7 +1191,7 @@
       winMg.uniforms.tD.value = AO.rt.depthTexture; var mm = AO.mesh.material; AO.mesh.material = winMg;
       try { inside(rr, AO.scene, AO.cam); } finally { AO.mesh.material = mm; }
     };
-    winU.d.value = AO.snap.depthTexture; var rw = Math.max(4, h * 0.009); winU.p.value = [1 / w, 1 / h, rw, Math.min(WTAPS, Math.max(8, Math.round(rw)))];       // how wide the soft rim of a window is, and with how many looks around it is found
+    winU.d.value = AO.snap.depthTexture; var rw = Math.max(4, hs * 0.009); winU.p.value = [1 / w, 1 / h, rw, Math.min(WTAPS, Math.max(8, Math.round(rw)))];       // how wide the soft rim of a window is, and with how many looks around it is found
     winTw.children = L; sc.children.push(winM1, winM2, winTw); winM1.parent = winM2.parent = winTw.parent = sc; return true;
   }
   function wall(o) {
@@ -1230,7 +1298,8 @@
   function bunchLater() { if (!BU.tick && !BU.off) BU.tick = setTimeout(bunchIdle, 60); }
   function bunchIdle() {
     BU.tick = 0; var t = performance.now(), i, c; if (BU.off) return;
-    if (!axBusy && t > BU.wait) for (i = 0; i < BU.list.length && performance.now() - t < 6; i++) if ((c = BU.list[i]).want && !c.mesh) try { if (c.fine) FI.on(); bunchMake(c); } catch (e) { return bunchDrop(e); } finally { if (c.fine && FI) FI.off(); }
+    if (!axBusy && t > BU.wait && !PC.going) for (i = 0; i < BU.list.length && performance.now() - t < 6; i++)      // (not under the finger: a new bundle is up to 5 MB for the graphics chip)
+      if ((c = BU.list[i]).want && !c.mesh) try { if (c.fine) FI.on(); bunchMake(c); } catch (e) { return bunchDrop(e); } finally { if (c.fine && FI) FI.off(); }
     for (i = 0; i < BU.list.length; i++) if (BU.list[i].want && !BU.list[i].mesh) return bunchLater();
   }
   function bunchMake(c) {                                // copy the parts of one bundle together
@@ -1333,7 +1402,8 @@
   function fineStart() {
     if (fineStart.on || !look() || SAFE || FQ === '0' || !FSIM.test(SIM) || typeof Worker === 'undefined' || typeof DecompressionStream === 'undefined' || typeof WebAssembly === 'undefined') return; fineStart.on = true;
     var c = navigator.connection; if (FQ !== '1' && (c && (c.saveData || /2g/.test(c.effectiveType || '')) || W.__lite && W.__lite.soft)) return;
-    W.__r3dFine = {base: BASE, sim: SIM, touch: TOUCH, three: function () { return T; }, poke: function () { trial(); poke(); }, changed: function () { dirty = true; poke(); }, ready: function (f) { FI = f; dirty = true; poke(); }};
+    W.__r3dFine = {base: BASE, sim: SIM, touch: TOUCH, going: function () { return PC.going; }, soft: function () { var L = PC.go; return !!(L && !PC.fix && r14() && L.k > PC.lo + 0.02 && now14() >= L.lock); },      // the picture itself can still be drawn softer
+      three: function () { return T; }, poke: function () { trial(); poke(); }, changed: function () { dirty = true; poke(); }, ready: function (f) { FI = f; dirty = true; poke(); }};
     var e = D.createElement('script'); e.src = BASE + 'fine3d.js?v=4'; e.async = true; (D.head || D.documentElement).appendChild(e);
   }
   function fineDrop(e) { var f = FI; FI = null; try { f.off(); } catch (x) {} BU.list = BU.list.filter(function (c) { return !c.fine; }); try { console.warn('real3d: light shapes only', e); } catch (x) {} }
@@ -1390,7 +1460,28 @@
     SH.acc += dt;
     if (++SH.n >= 60) { var slow = SH.acc / SH.n > 22; SH.n = SH.acc = 0; if (slow) { SH.slow = true; ss('anat.sharp.slow', '1'); sharpSet(r, st); } }
   }
+  // ---------------------------------------------------------------- 15. surfaces that lie close together must not flicker
+  // The depth of a point is kept in steps, and the steps are wide far from the camera and fine near its front plane. The
+  // simulators put that plane 0.05 to 1 cm in front of the eye, for close-ups. With the whole body in view, on a phone 3 to 4 m
+  // away, one step was up to 1.5 mm, and a vein on a muscle or a cut face on its organ took turns in front while the model moved.
+  // So for each picture the front plane goes to just before the nearest part that can be seen, and back after it.
+  function nearest(cam) {
+    var e = cam.matrixWorld.elements, l = Math.sqrt(e[8] * e[8] + e[9] * e[9] + e[10] * e[10]) || 1, fx = -e[8] / l, fy = -e[9] / l, fz = -e[10] / l, x = e[12], y = e[13], z = e[14], best = cam.far, stop = cam.near / 0.6, i, o, b, m, c, R, d;
+    for (i = 0; i < ALLM.length; i++) {
+      o = ALLM[i]; b = o.geometry.boundingSphere; if (!b) { o.geometry.computeBoundingSphere(); b = o.geometry.boundingSphere; if (!b) return 0; } m = o.matrixWorld.elements; c = b.center;
+      R = b.radius * Math.sqrt(Math.max(m[0] * m[0] + m[1] * m[1] + m[2] * m[2], m[4] * m[4] + m[5] * m[5] + m[6] * m[6], m[8] * m[8] + m[9] * m[9] + m[10] * m[10]));
+      d = (m[0] * c.x + m[4] * c.y + m[8] * c.z + m[12] - x) * fx + (m[1] * c.x + m[5] * c.y + m[9] * c.z + m[13] - y) * fy + (m[2] * c.x + m[6] * c.y + m[10] * c.z + m[14] - z) * fz;
+      if (!(d + R > 0)) { if (d !== d || R !== R) return 0; continue; } d -= R; if (d < best && shown(o)) { best = d; if (d <= stop) return 0; }      // (a part without a size: no guess)
+    }
+    return best * 0.6;
+  }
   function draw(r, self, inner, args, sc, cam) {
+    var nr = 0, n0 = cam && cam.near;
+    if (cam && cam.isPerspectiveCamera && (!cam.parent || cam.parent === sc) && NEARER) { cam.updateMatrixWorld(); nr = nearest(cam); if (nr > n0 * 1.2 && nr < cam.far * 0.5) { cam.near = nr; cam.updateProjectionMatrix(); } else nr = 0; }
+    try { return draw1(r, self, inner, args, sc, cam); } finally { if (nr) { cam.near = n0; cam.updateProjectionMatrix(); } }
+  }
+  var NEARER = !/[?&]near=0\b/.test(Q);
+  function draw1(r, self, inner, args, sc, cam) {
     var ok = aoOk(r, sc, cam); if (!BU.n++ && (WIN || !BU.off)) trial(r); if (BU.n === 3) { setTimeout(farStart, 250); setTimeout(fineStart, 900); }
     if (!BU.off) try { bunchOn(r, sc, ok, cam); } catch (e) { bunchOff(sc); bunchDrop(e); }
     if (FA) try { FA.on(r, cam); } catch (e) { farDrop(e); }
@@ -1451,7 +1542,7 @@
     depth: function (v) { if (v === undefined) return !AO.off && !AO.bad; AO.off = !v; try { if (v) localStorage.removeItem('anat.r3d.ao'); else localStorage.setItem('anat.r3d.ao', 'off'); } catch (e) {} if (!v) aoDrop(); poke(); },
     stats: function () {
       var k = {}, o; for (o in STATE) k[o] = STATE[o].n;
-      return {on: ON, look: look(), safe: SAFE, sim: SIM, three: T ? T.REVISION : null, sharp: SHARP ? (SH.slow ? 'too slow here' : SHARP) : 'off', seen: seen, taken: taken, depth: AO.off ? 'off' : AO.bad ? 'failed' : AO.n, solidCopy: AO.noSnap ? 'off' : !!AO.snapped, fibersLeft: axQueue.length + axOpen, fiberJobs: [axQueue.length, axOpen, axBusy, !!axW], detail: FI ? FI.stats() : null, bundles: BU.off ? 'off' : [BU.list.filter(function (c) { return c.mesh; }).length, BU.last], kinds: k, pictures: Object.keys(PICS).filter(function (p) { return PICS[p].c && PICS[p].n; }), left: Object.keys(UNK)};
+      return {on: ON, look: look(), safe: SAFE, sim: SIM, three: T ? T.REVISION : null, sharp: SHARP ? (SH.slow ? 'too slow here' : SHARP) : 'off', seen: seen, taken: taken, depth: AO.off ? 'off' : AO.bad ? 'failed' : AO.n, solidCopy: AO.noSnap ? 'off' : !!AO.snapped, pace: {share: PC.k, moving: PC.go && PC.go.k, still: PC.calm && PC.calm.k, ms: Math.round(PC.ms * 10) / 10}, fibersLeft: axQueue.length + axOpen, fiberJobs: [axQueue.length, axOpen, axBusy, !!axW], detail: FI ? FI.stats() : null, bundles: BU.off ? 'off' : [BU.list.filter(function (c) { return c.mesh; }).length, BU.last], kinds: k, pictures: Object.keys(PICS).filter(function (p) { return PICS[p].c && PICS[p].n; }), left: Object.keys(UNK)};
     },
     kindOf: kindOf, nameOf: nameOf
   };

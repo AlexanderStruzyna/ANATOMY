@@ -28,7 +28,7 @@ export const LAYERS = [
 ];
 for (const [k, , d] of LAYERS) S.layer[k] = d;
 
-let shadowKey = null, shadowTick = 0;
+let shadowKey = null;
 let renderer, scene, camera, controls, stage, root, raycaster = new THREE.Raycaster(), clock = new THREE.Clock();
 export const get = () => ({renderer, scene, camera, controls, root});
 // cut planes: 0 none, 1 midsagittal (subject's right half removed), 2 coronal (front removed)
@@ -714,12 +714,22 @@ STF.stencilZPass = STF.stencilFail = STF.stencilZFail = THREE.DecrementWrapStenc
 const capScene = new THREE.Scene(), capQuad = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshBasicMaterial({colorWrite:false, depthWrite:true, depthTest:true,
   stencilWrite:true, stencilRef:0, stencilFunc:THREE.NotEqualStencilFunc, stencilZPass:THREE.ZeroStencilOp, stencilFail:THREE.ZeroStencilOp, stencilZFail:THREE.ZeroStencilOp}));
 capScene.add(capQuad);
+// The light stands still, so the shadow map (300 drawing steps) is made again only when a part has moved, changed or gone, and once more
+// when the view has come to rest (the detailed shapes come in then). Before, a phone made it in every second picture, which made every
+// second picture three times as long: the model turned unevenly.
+let shSum = 0, shCam = 0, shAt = 0, shCalm = true;
+function shadowDue() {
+  let h = 0; const go = (o, v) => { v = v && o.visible; if (o.isMesh && v && o.castShadow) { const e = o.matrixWorld.elements, g = o.geometry, p = g.attributes.position; h = (h * 31 + g.id * 7 + (p ? p.version : 0)) % 1e9 + e[0] * 1.3 + e[5] * 1.7 + e[10] * 1.9 + e[12] * 2.3 + e[13] * 2.9 + e[14] * 3.1; } for (const c of o.children) go(c, v); }; go(root, true);
+  const p = CLIP[0], c = camera.matrixWorld.elements, t = performance.now(); if (p) h += p.constant * 7 + p.normal.x * 11 + p.normal.y * 13 + p.normal.z * 17;
+  const k = c[12] * 3 + c[13] * 5 + c[14] * 7; if (Math.abs(k - shCam) > 1e-3) { shCam = k; shAt = t; shCalm = false; }
+  const due = Math.abs(h - shSum) > 1e-4 || !shCalm && t - shAt > 700; if (due) shSum = h; if (!shCalm && t - shAt > 700) shCalm = true; return due;
+}
 function draw() {
   let nTr = 0;
   root.traverse(o => { if (!o.isMesh) return; const m = o.material, tr = !!(m && m.transparent && m.opacity < 0.95);
     o.layers.set(tr ? 1 : 0); if (tr && o.visible) nTr++;
     if (shadowKey) { o.castShadow = !tr; o.receiveShadow = true; if (m && !m.clipShadows) { m.clipShadows = true; m.needsUpdate = true; } } });
-  if (shadowKey) { const touch = shadowKey.shadow.mapSize.x < 2048; renderer.shadowMap.autoUpdate = false; if (!touch || (shadowTick++ % 2) === 0) renderer.shadowMap.needsUpdate = true; }
+  if (shadowKey) { renderer.shadowMap.autoUpdate = false; if (shadowDue()) renderer.shadowMap.needsUpdate = true; }
   const pl = CLIP[0];
   if (!pl) { camera.layers.enableAll(); renderer.render(scene, camera); return; }
   camera.layers.set(0); renderer.render(scene, camera);

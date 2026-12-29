@@ -385,7 +385,7 @@ function frame() {
     controls.target.lerpVectors(tween.ft, tween.tt, e); camera.position.lerpVectors(tween.fp, tween.tp, e); if (k >= 1) tween = null;
   }
   for (const m of marks) if (m.userData.pulse) m.material.opacity = 0.35 + 0.3 * Math.sin(U.uT.value * 5);
-  stepPulses(dt); for (const f of listeners) f(dt);
+  stepPulses(dt); controls.update(); for (const f of listeners) f(dt);      // the names are placed with the view of this picture
   controls.update(); S.before && S.before(renderer); renderer.render(scene, camera); S.after && S.after(renderer);   // S.after draws the magnified view of an open case
 }
 export function nerveAt(key, u) { const ob = S.nerves[key]; return ob ? ob.curve.getPointAt(Math.min(1, Math.max(0, u))) : null; }
