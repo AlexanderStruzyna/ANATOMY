@@ -58,7 +58,7 @@
   // The close-ups and the insertion cutaways of a guided lesson have a frame of their own (stage.html), over the simulator.
   function closeup(o) {
     if (!close) {
-      const f = el('iframe', {class: 'guest full', title: 'Animated close-up', src: 'stage.html?v=27'}); $('#screen').append(f);
+      const f = el('iframe', {class: 'guest full', title: 'Animated close-up', src: 'stage.html?v=28'}); $('#screen').append(f);
       close = {f, up: new Promise(ok => f.addEventListener('load', () => { const poll = setInterval(() => { if (f.contentWindow?.GStage) { clearInterval(poll); f.classList.add('ready'); ok(f.contentWindow.GStage); } }, 80); }))};
       f.addEventListener('load', () => { for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel']) f.contentWindow.addEventListener(e, active, {passive: true}); });
     }
