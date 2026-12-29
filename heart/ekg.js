@@ -4,14 +4,14 @@
 // Files: ekgrhythms.js (rhythms, criteria, treatment), ekgstage.js (the cut-open heart with the wave on its muscle: ekgmap.js, ekgwire.js, ekgflow.js),
 // ekglearn.js + ekgsteps.js (the steps of Learn), ekgstory.js (how a rhythm starts and stops), ekg3d.js (the see-through heart with marks, where the cut heart cannot be drawn).
 // Opens from the 📈 EKG tab or ?ekg=<rhythm id>.
-import {Engine, EXTRA} from './rhythm.js?v=750';
-import {EKG, BY, GROUPS, LEVEL, STEPS, misread} from './ekgrhythms.js?v=750';
-import * as H3 from './ekg3d.js?v=750';
-import * as ES from './ekgstage.js?v=750';
-import * as EL from './ekglearn.js?v=750';
-import {story} from './ekgstory.js?v=750';
-import {twelve, twelveAt} from './ekg12.js?v=750';
-import {phasesOf, ODD} from './ekgphase.js?v=750';
+import {Engine, EXTRA} from './rhythm.js?v=752';
+import {EKG, BY, GROUPS, LEVEL, STEPS, misread} from './ekgrhythms.js?v=754';
+import * as H3 from './ekg3d.js?v=754';
+import * as ES from './ekgstage.js?v=754';
+import * as EL from './ekglearn.js?v=754';
+import {story} from './ekgstory.js?v=754';
+import {twelve, twelveAt} from './ekg12.js?v=754';
+import {phasesOf, ODD} from './ekgphase.js?v=752';
 
 const $ = s => document.querySelector(s);
 const el = (tag, a, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(a || {})) { if (k === 'on') for (const [n, f] of Object.entries(v)) e.addEventListener(n, f); else if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v); }
@@ -432,7 +432,7 @@ const css = `
 #ekdock{display:none;flex-direction:column;gap:6px;flex:none}body.ekg #ekdock{display:flex}
 body.ekg :is(#views,#cuts,#cutrow,#tools,#qtx,.mon,#stagebtns,#vhud,#phase,#bctrav,#bbig,#explain,#w3cap,.focuslbl,#m3hint){display:none!important}
 body:not(.ek12) #ek12{display:none}#ek12{position:absolute;inset:0;z-index:45}#ek12 canvas{width:100%;height:100%;display:block}
-body.ekg #labels .lbl:not(.ekglbl){display:none!important}.ekglbl{margin:0!important;pointer-events:none;border-color:#ff9f43!important;font-size:13px}.ekglbl.bad{border-color:#ff5b4d!important}
+body.ekg #labels .lbl:not(.ekglbl),body.ekg #labels svg.atl{display:none!important}.ekglbl{margin:0!important;pointer-events:none;border-color:#ff9f43!important;font-size:13px}.ekglbl.bad{border-color:#ff5b4d!important}
 .ekbar,.ekph,.ekcalr{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.eksp{flex:1}body:not(.ekcalon) .ekcalr{display:none}.ekcalr{font-size:13px;color:#ffe99a}.ekcalr .ekb{border-color:#6b6120}body.ekhid :is(.ekph,.ekcalr),#ekdock .ekb:disabled{display:none}
 .ekb{background:var(--chip,#17212b);border:1px solid var(--line,#2a3744);color:var(--ink,#e6edf3);border-radius:9px;padding:5px 9px;min-height:34px;font:600 13px system-ui,sans-serif;cursor:pointer}.ekb[aria-pressed=true]{border-color:#2bc4e0;background:#123b46}.ekb.main{background:#2bc4e0;color:#04222b;border-color:#2bc4e0}.ekb:disabled{opacity:.4;cursor:default}
 .ekb:focus-visible,.ekp:focus-visible,#ekc:focus-visible{outline:2px solid var(--acc,#2bc4e0);outline-offset:2px}

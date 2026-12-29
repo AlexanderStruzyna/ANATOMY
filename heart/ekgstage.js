@@ -1,10 +1,11 @@
 // The cut-open heart of the EKG section: the real model with the electrical map on its muscle (ekgmap.js) and the wiring on its
 // inner surface (ekgwire.js), at the moment that the strip shows (ekgflow.js), seen from one of a few fixed places, with names
 // beside the heart and thin lines to the places they mean.
-import {THREE, S, U, get, project, setCut, applyVis, flyTo, stopFly, flying} from './core.js?v=750';
-import * as EM from './ekgmap.js?v=750';
-import * as EW from './ekgwire.js?v=750';
-import {passes, lastTwo} from './ekgflow.js?v=750';
+import {THREE, S, U, get, project, setCut, applyVis, flyTo, stopFly, flying} from './core.js?v=754';
+import * as EM from './ekgmap.js?v=754';
+import * as EW from './ekgwire.js?v=754';
+import {passes, lastTwo} from './ekgflow.js?v=754';
+import * as FLOW from './flow.js?v=754';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), un = v => v.clone().normalize(), L = k => V(...S.lmk[k]), sn = () => un(U.sn.value), AVN = V(-1.27, -0.69, -0.83);
 const plane = (a, b, c, up) => { const n = new THREE.Vector3().crossVectors(b.clone().sub(a), c.clone().sub(a)).normalize(); return n.dot(up) > 0 ? n.negate() : n; };
@@ -91,14 +92,14 @@ function layout() {
 /** Opens the cut heart. o: {view, labels: [[place, name, kind]…], path: true for the extra pathway, now: without a flight} */
 export async function open(entry, o) {
   const my = ++want, [a, b] = await Promise.all([EM.ready(), EW.load()]); if (!a || !b) return false; if (my !== want) return true; const sim = window.__sim;   // a later call, or close, has taken over
-  if (!on) { on = true; document.body.classList.add('ekcut'); back = {node:S.layer.node}; S.layer.node = false; if (S.see) sim.toggleSee(false); sim.setCond(false); EM.show(true); }
+  if (!on) { on = true; document.body.classList.add('ekcut'); back = {node:S.layer.node, flow:FLOW.isOn()}; if (back.flow) FLOW.setOn(false); S.layer.node = false; if (S.see) sim.toggleSee(false); sim.setCond(false); EM.show(true); }
   x = entry; pk = ''; const k = VIEW[o.view] ? o.view : 'four', v = VIEW[k](), portrait = get().camera.aspect < 1.05; hide(v.hide || []); if (v.n) { const n = un(v.n); setCut(true, n, -n.dot(v.p), 'EKG'); } else setCut(false);
   const same = view === k; view = k; EW.build(o.path ? wayOf() : null); wipe(); G = new THREE.Group(); get().scene.add(G); for (const l of o.labels || []) mark(l);
   if (!same || o.now) { stopFly(); flyTo(v.to, v.dir, v.d * (portrait ? 1.16 : 1), o.now); } return true;
 }
 // from the wall of the left atrium over the groove into the wall of the left ventricle
 const wayOf = () => { const p = AP(), up = un(L('aL').sub(L('apex'))), o = p.clone().sub(L('cLV')), out = un(o.addScaledVector(up, -o.dot(up))), at = (a, b) => p.clone().addScaledVector(up, a).addScaledVector(out, b); return [at(0.95, 0.02), at(0.45, 0.2), at(0, 0.26), at(-0.45, 0.32), at(-0.95, 0.5)]; };
-export function close() { want++; if (!on) return; on = false; document.body.classList.remove('ekcut'); EM.show(false); band(true); EW.drop(); S.layer.node = back.node; wipe(); view = ''; hide([]); setCut(false); applyVis(); }
+export function close() { want++; if (!on) return; on = false; document.body.classList.remove('ekcut'); EM.show(false); band(true); EW.drop(); S.layer.node = back.node; wipe(); view = ''; hide([]); setCut(false); applyVis(); if (back.flow) FLOW.setOn(true); }
 export const isOn = () => on;
 /** Puts the camera back to its place, for example after the picture got a new size. */
 export function aim(now) { if (!on) return; const v = VIEW[view](); stopFly(); flyTo(v.to, v.dir, v.d * (get().camera.aspect < 1.05 ? 1.16 : 1), now); }
@@ -111,6 +112,6 @@ export function frame(eng, t, qrs, qt) {
   EM.frame(t, {a:A, v:Q}, A[0]?.cyc ? A[0].cyc * 0.62 : Math.min(0.2, 0.5 * 60 / Math.max(eng.hr, 40)), Q[0]?.cyc ? Q[0].cyc * 0.68 : inner, Q[0]?.cyc ? 0 : grad);
   for (const k of EW.SEG) { const [a, b] = lastTwo(P[k], t); EW.time(k, t, a, b); }
   U.uPaceA.value.w = U.uPaceV.value.w = 99;   // the older wave of light of this section stays dark
-  if (n1++ % 90 === 0) band(false);   // it may be loaded later than this section
+  if (n1++ % 90 === 0) { band(false); if (FLOW.isOn()) { FLOW.setOn(false); back.flow = true; } }   // the band may be loaded later than this section, and a case may switch the blood cells on: they would cover the wave
   wires(); flashes(); layout();
 }

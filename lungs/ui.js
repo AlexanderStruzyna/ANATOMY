@@ -1,27 +1,28 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
-import * as C from './core.js?v=751';
+import {names} from '../names.js?v=1';
+import * as C from './core.js?v=752';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as Ph from './phys.js?v=751';
-import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=751';
-import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=751';
-import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=751';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=751';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=751';
+import * as Ph from './phys.js?v=752';
+import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=752';
+import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=752';
+import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=752';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=752';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=752';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
-import {MEDS} from './meds.js?v=750';
-import {IMG} from './images.js?v=750';
-import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=751';
-import {initVentConsole, openVentConsole} from './ventui.js?v=751';
-import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=751';
-import {initBehave, openBehave, behTick, behReset} from './behave.js?v=751';
-import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=751';
-import {lookFor} from './focus.js?v=750';
-import {initDevBest} from './devbest.js?v=751';
-import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=751';
-import {initAlveoli, openAlveoli} from './alv.js?v=751';
-import {setFlow, flowTick, flowState} from './flow.js?v=751';
+import {MEDS} from './meds.js?v=752';
+import {IMG} from './images.js?v=752';
+import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=752';
+import {initVentConsole, openVentConsole} from './ventui.js?v=752';
+import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=752';
+import {initBehave, openBehave, behTick, behReset} from './behave.js?v=752';
+import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=752';
+import {lookFor} from './focus.js?v=752';
+import {initDevBest} from './devbest.js?v=752';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=752';
+import {initAlveoli, openAlveoli} from './alv.js?v=752';
+import {setFlow, flowTick, flowState} from './flow.js?v=752';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -306,7 +307,7 @@ function flashLobe(i, s = 4) { if (window.__hlOff) return; U.uHi.value[i] = 1; s
 
 // ---------------------------------------------------------------- labels
 const labelsEl = $('#labels'); const LBL = [];
-function addLabel(text, getPos, cls = '', mid = false) { const e = h('div', {class:'lbl ' + cls}, text); labelsEl.append(e); LBL.push({e, getPos, mid}); return e; }
+function addLabel(text, getPos, cls = '', mid = false) { const e = h('div', {class:'lbl ' + cls, style:'display:none'}, text); labelsEl.append(e); LBL.push({e, getPos, mid}); return e; }
 const lobeLbl = LOBES.map((n, k) => addLabel(n.replace(' lobe', ''), () => { const {camera, controls} = C.get(); const d = camera.position.clone().sub(controls.target).normalize();
   return LM.lobeC[k].clone().add(new THREE.Vector3(k === 0 ? -4.5 : k < 3 ? -2 : 2, 0, 0)).addScaledVector(d, 4); }, ''));
 addLabel('Trachea', () => LM.trTop.clone().add(new THREE.Vector3(0, -3, 0.5)));
@@ -323,14 +324,15 @@ function hiddenBehind(p, mid) {
   if (_p.dot(_d) < (mid ? -2.5 : 0.5)) return true;                 // well behind the middle of the chest
   return mid && Math.abs(_d.x) > 0.75;                // heart and carina sit between the lungs: hidden in side views
 }
+// left and right of the lungs, each with a thin line to its part (../names.js)
+const NM = names(labelsEl);
 function updateLabels() {
-  const vis = showLabels && !S.cut.on;
-  for (const L of LBL) {
-    const p = L.getPos(); if (!vis || !p || L.e.textContent === '') { L.e.style.display = 'none'; continue; }
-    const s = C.project(p); if (s.behind || hiddenBehind(p, L.mid)) { L.e.style.display = 'none'; continue; }
-    L.e.style.display = 'block'; L.e.style.transform = `translate(${s.x}px,${s.y}px)`;
-  }
-  const lobeHidden = S.iso || !S.layer.lung; lobeLbl.forEach((e, k) => { if (lobeHidden || S.hidden.has(LOBE_IDS[k])) e.style.display = 'none'; });
+  const vis = showLabels && !S.cut.on, noLobe = S.iso || !S.layer.lung; NM.begin();
+  if (vis) LBL.forEach((L, i) => {
+    const k = lobeLbl.indexOf(L.e); if (k >= 0 && (noLobe || S.hidden.has(LOBE_IDS[k])) || L.e.textContent === '') return;
+    const p = L.getPos(); if (!p) return; const s = C.project(p); if (!s.behind && !hiddenBehind(p, L.mid)) NM.add(L.e, s.x, s.y, {pri:/dev|les/.test(L.e.className) ? 0.1 : 1 + i * 0.01});
+  });
+  NM.end();
 }
 devLbl.textContent = ''; LBL[LBL.length - 1].getPos = () => { const d = VS.dev; if (d.ett) return devTip('ett-' + d.ett); return null; };
 LBL[LBL.length - 1].e.textContent = 'Tip of the breathing tube, inside the windpipe';
@@ -654,6 +656,6 @@ if (q.get('view')) setView(q.get('view'));
 if (['cor', 'ax', 'sagR', 'sagL'].includes(q.get('cut'))) setCut(q.get('cut'));   // ?cut=<scene> opens an insertion cutaway instead
 if (q.get('tab')) tabTo(q.get('tab'));
 if (q.get('flow')) q.get('flow').split(',').forEach(k => (k === 'air' || k === 'blood') && setFlow(k, true));
-if (q.get('beh')) setTimeout(() => import('./behave.js?v=751').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
+if (q.get('beh')) setTimeout(() => import('./behave.js?v=752').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
 if (q.get('tx')) q.get('tx').split(',').forEach(k => applyAction(k, k === 'intubate' ? {reason:q.get('reason') || suggestReasons()[0]} : {}));
 requestAnimationFrame(frame);

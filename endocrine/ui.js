@@ -1,17 +1,18 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=750';
+import {names} from '../names.js?v=1';
+import * as C from './core.js?v=752';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=750';
-import {AXES, axisByKey} from './axes.js?v=750';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=750';
-import {TX, TX_CATS} from './tx.js?v=750';
-import {QB} from './qbank.js?v=750';
-import {IMG, GIMG} from './images.js?v=750';
-import {FX, mergeFX} from './casefx.js?v=750';
-import {mountScene} from './cellanim.js?v=750';
-import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=750';
-import {CIMG} from './cellimgs.js?v=750';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=752';
+import {AXES, axisByKey} from './axes.js?v=752';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=752';
+import {TX, TX_CATS} from './tx.js?v=752';
+import {QB} from './qbank.js?v=752';
+import {IMG, GIMG} from './images.js?v=752';
+import {FX, mergeFX} from './casefx.js?v=752';
+import {mountScene} from './cellanim.js?v=752';
+import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=752';
+import {CIMG} from './cellimgs.js?v=752';
 const {S} = C;
 for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -224,66 +225,32 @@ function resetAll() { if (S.cut) cutGland(null); clearSlice(); C.clearFlows(); C
 
 // ---------------- labels ----------------
 const LBL = [['hypothal', 'Hypothalamus'], ['pituitary', 'Pituitary'], ['pineal', 'Pineal'], ['thyroid', 'Thyroid'], ['parathyroid', 'Parathyroids'], ['thymus', 'Thymus'], ['adrenal', 'Adrenals'], ['pancreas', 'Pancreas'], ['testis', 'Testes'], ['ovary', 'Ovaries']];
-const labEls = {}, findEls = [];
-C.on('frame', () => {
-  const host = $('#labels'), shown = [];
-  const finds = UI.finds || [];
-  for (const [g, n] of LBL) {
-    let el = labEls[g]; if (!el) { el = labEls[g] = document.createElement('div'); el.className = 'lbl'; el.textContent = n; host.appendChild(el); }
-    const parts = glandParts(g).filter(p => p.mesh.visible && p.c !== 'nucleus' && !p.line);
-    if (!S.labelsOn || !parts.length || finds.length || UI.calls) { el.style.display = 'none'; continue; }
+const labEls = {}, findEls = [], NM = names($('#labels')), BODY = [-28, 0, -4, 28, 172, 22], _w = new C.THREE.Vector3();
+C.on('frame', () => {                                    // names left and right of the body, each with a line to its gland (../names.js)
+  const host = $('#labels'), finds = UI.finds || [], add = (el, pt, pri) => { if (pt) NM.add(el, pt[0], pt[1], {pri}); };
+  NM.begin();
+  LBL.forEach(([g, n], i) => {
+    let el = labEls[g]; if (!el) { el = labEls[g] = document.createElement('div'); el.className = 'lbl'; el.textContent = n; el.style.display = 'none'; host.appendChild(el); }
+    if (!S.labelsOn || finds.length || UI.calls) return; const parts = glandParts(g).filter(p => p.mesh.visible && p.c !== 'nucleus' && !p.line); if (!parts.length) return;
     const p = parts[0]; if (!p.ctr) { p.mesh.updateMatrixWorld(); p.ctr = new C.THREE.Box3().setFromObject(p.mesh, true).getCenter(new C.THREE.Vector3()); }
-    const pt = C.project(p.ctr);
-    if (!pt || pt[0] < 0 || pt[1] < 0 || pt[0] > stage.clientWidth || pt[1] > stage.clientHeight) { el.style.display = 'none'; continue; }
-    el.style.display = 'block'; shown.push([el, pt[0], pt[1] - 22]);
-  }
+    add(el, C.project(p.ctr), 1 + i * 0.01);
+  });
   // findings of the loaded case, pointing at the lesion or the structure it affects
   findEls.forEach((el, i) => { if (i >= finds.length) el.style.display = 'none'; });
   finds.forEach((f, i) => {
-    let el = findEls[i]; if (!el) { el = findEls[i] = document.createElement('div'); host.appendChild(el); }
-    el.className = 'lbl find ' + (f.kind || ''); if (el.textContent !== f.t) el.textContent = f.t;
+    let el = findEls[i]; if (!el) { el = findEls[i] = document.createElement('div'); el.className = 'lbl find'; host.appendChild(el); }
+    const kd = f.kind || ''; if (el.dataset.k !== kd) { el.classList.remove(...(el.dataset.k || '').split(' ').filter(Boolean)); el.classList.add(...kd.split(' ').filter(Boolean)); el.dataset.k = kd; } if (el.textContent !== f.t) el.textContent = f.t;
     let vis = S.labelsOn && f.o.visible; for (let q = f.o.parent; vis && q; q = q.parent) if (!q.visible) vis = false;
-    const pt = vis && C.project(f.o.getWorldPosition(new C.THREE.Vector3()));
-    if (!pt || pt[0] < 0 || pt[1] < 0 || pt[0] > stage.clientWidth || pt[1] > stage.clientHeight) { el.style.display = 'none'; return; }
-    el.style.display = 'block'; shown.push([el, pt[0], pt[1] - 26]);
+    if (vis) add(el, C.project(f.o.getWorldPosition(_w)), i * 0.01);
   });
-  drawCalls();
-  // nudge labels apart so neighbours (hypothalamus and pineal, adrenals and pancreas) stay readable
-  shown.sort((a, b) => a[2] - b[2]);
-  let side = 1;
-  const hit = i => { for (let j = 0; j < i; j++) { const a = shown[i], b = shown[j]; if (Math.abs(a[1] - b[1]) < (a[0].offsetWidth + b[0].offsetWidth) / 2 + 4 && Math.abs(a[2] - b[2]) < (a[0].offsetHeight + b[0].offsetHeight) / 2 + 3) return true; } return false; };
-  for (let i = 0; i < shown.length; i++) if (hit(i)) { const a = shown[i], x0 = a[1], y0 = a[2], dy = a[0].offsetHeight + 4; a[2] = y0 + dy; if (!hit(i)) continue; side = -side; for (let k = 1; k <= 4 && hit(i); k++) { a[1] = x0 + side * k * (a[0].offsetWidth * 0.55 + 6); a[2] = y0; } }
-  for (const [el, x, y] of shown) el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`;
-});
-
-// callouts for slice views: labels stacked in columns at the sides, each with a leader line to its spot on the cut face
-const callEls = [];
-function drawCalls() {
-  const host = $('#labels'); let svg = host.querySelector('svg.calls');
-  if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'calls'); host.appendChild(svg); }
-  const calls = (S.labelsOn && UI.calls) || [];
-  callEls.forEach((el, i) => { if (i >= calls.length) el.style.display = 'none'; });
-  if (!calls.length) { if (svg.innerHTML) svg.innerHTML = ''; return; }
-  const W = stage.clientWidth, H = stage.clientHeight, M = 6, cols = [[], []];
-  calls.forEach((c, i) => {
+  if (S.labelsOn && UI.calls) UI.calls.forEach((c, i) => {      // slices: a name for every spot on the cut face
     let el = callEls[i]; if (!el) { el = callEls[i] = document.createElement('div'); el.className = 'lbl call'; host.appendChild(el); }
-    if (el.textContent !== c.t) el.textContent = c.t;
-    const pt = C.project(c.p); if (!pt || pt[0] < 0 || pt[1] < 0 || pt[0] > W || pt[1] > H) { el.style.display = 'none'; return; }
-    el.style.display = 'block'; cols[pt[0] < W / 2 ? 0 : 1].push({el, pt, h:el.offsetHeight, w:el.offsetWidth});
+    if (el.textContent !== c.t) el.textContent = c.t; add(el, C.project(c.p), 1 + i * 0.01);
   });
-  let lines = '';
-  cols.forEach((col, side) => {
-    col.sort((a, b) => a.pt[1] - b.pt[1]);
-    let y = 4; for (const c of col) { c.y = Math.max(y, c.pt[1] - c.h / 2); y = c.y + c.h + 3; }
-    let over = y - H; for (let i = col.length - 1; i >= 0 && over > 0; i--) { const c = col[i], lim = i === col.length - 1 ? H - c.h - 2 : col[i + 1].y - c.h - 3; if (c.y > lim) c.y = Math.max(2, lim); }
-    for (const c of col) {
-      const x = side ? W - M - c.w : M; c.el.style.transform = `translate(${x}px,${c.y}px)`;
-      const lx = side ? x : x + c.w, ly = c.y + c.h / 2;
-      lines += `<polyline points="${lx},${ly} ${lx + (side ? -8 : 8)},${ly} ${c.pt[0]},${c.pt[1]}"/><circle cx="${c.pt[0]}" cy="${c.pt[1]}" r="2.6"/>`;
-    }
-  });
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = lines;
-}
+  NM.end({box:UI.calls ? null : BODY, proj:(x, y, z) => C.project([x, y, z])});
+});
+const callEls = [];
+
 
 // ---------------- Explore ----------------
 const PART_INFO = {

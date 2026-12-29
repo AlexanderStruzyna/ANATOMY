@@ -52,7 +52,7 @@ Meanwhile the ventricles squeeze and push the blood into the two large arteries.
 ekg: The line is flat again, although a lot is going on. All cells are in the same state, so there is no difference between them that could be recorded. This flat piece is the ST segment. In a heart attack a part of the wall is in another state than the rest, and the ST segment moves up or down.
 why: The sleep protects the heart. The wave cannot turn around into muscle that it has just left, so every beat ends by itself, and the pump gets time to relax and fill. When somewhere a path stays open, the wave can run in a circle. Many fast rhythms come about that way.
 
-## Waking up: the T wave | four | lv=Wakes up from the outside to the inside
+## Waking up: the T wave | four | lv=Wakes up: outside first
 strip: nsr p t-.11 t+.12 8
 mark: t > T wave
 The cells load their charge and wake up. The outer layer of the wall was the last to fire, but it sleeps for a shorter time than the inner layer: 0.32 s against 0.36 s. So it is awake a little earlier [sleep15].

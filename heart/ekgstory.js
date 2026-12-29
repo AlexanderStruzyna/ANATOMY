@@ -1,7 +1,7 @@
 // Rhythms that tell a story, for the steps of the EKG section: how a fast rhythm starts, runs and ends, over and over, always with
 // the same beats. A beat has a name (tag), so that a step can point at it: n1 n2 n3 n4 = normal beats, early = the early beat,
 // l1 l2 … = laps of the loop, end = the last lap. They stand in no list. Beat fields: rhythm.js, via echo loop last: ekgflow.js.
-import {EXTRA, RHYTHMS} from './rhythm.js?v=750';
+import {EXTRA, RHYTHMS} from './rhythm.js?v=752';
 
 const RR = 0.8, sinus = (push, q, tag, o) => push(Object.assign({p:q - 0.16, q, pr:0.16, tag}, o));
 Object.assign(EXTRA, {

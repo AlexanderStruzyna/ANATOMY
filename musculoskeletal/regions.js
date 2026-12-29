@@ -1,10 +1,12 @@
 // Region close-ups: fly to one joint or area, show only that part of the body, and list every structure there
 // (the real 3D bones and muscles plus the drawn cartilage, menisci, ligaments, bursae, glands, ear and nerves) to tap.
-import * as C from './core.js?v=750';
-import * as FX from './fx.js?v=750';
-import {STRUCT} from './struct.js?v=750';
-import {LIGS, NVS} from './fx.js?v=750';
-import {moreRegions, EXTRA} from './regmore.js?v=750';
+import {upright} from '../fitview.js?v=1';
+import {names} from '../names.js?v=1';
+import * as C from './core.js?v=752';
+import * as FX from './fx.js?v=752';
+import {STRUCT} from './struct.js?v=752';
+import {LIGS, NVS} from './fx.js?v=752';
+import {moreRegions, EXTRA} from './regmore.js?v=752';
 const {THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -159,7 +161,7 @@ function applyView(v, keepExplode) {
   const depth = v.depth || R.depth || (R.deep ? 'deep' : 'muscle'); setDepth(depth); x3d(depth);
   const dir = V(...(v.dir || R.dir)); if (side === 'L' && R.side !== 'M') dir.x = -dir.x;
   const c = R._c.clone(); if (v.up) c.y += v.up; if (v.out) c.x += (side === 'L' && R.side !== 'M' ? 1 : -1) * v.out; if (v.fwd) c.z += v.fwd;
-  C.flyTo(c, R.d * (v.d || 1), dir);
+  C.flyTo(c, upright(R.d * (v.d || 1), C.get().camera), dir);
   if (v.explode && !keepExplode) exTimer = setTimeout(() => setExplode(v.explode), 720);
   $$('#rgCard [data-rgv]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.rgv === viewIx));
   labelsDirty = true;
@@ -214,11 +216,9 @@ st0.textContent = `#rgCard{position:absolute;left:10px;bottom:10px;z-index:5;wid
 #rgCard .rg-rs::before{content:"";position:absolute;right:4px;bottom:4px;width:9px;height:9px;border-right:2px solid #8fb3c4;border-bottom:2px solid #8fb3c4}
 #rgCard.flow{position:relative;left:auto;right:auto;bottom:auto;top:auto;width:auto;max-height:none;margin:6px 0;box-shadow:none}#rgCard.flow .rg-grip,#rgCard.flow .rg-rs{display:none}#rgCard.flow .rg-hd{padding-top:8px}
 #rgLabels{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
-#rgLabels i{position:absolute;left:0;top:0;font:600 12px/1.15 system-ui,sans-serif;font-style:normal;color:#f2f7fa;background:rgba(8,14,20,.78);border:1px solid #3a5466;border-radius:6px;padding:2px 6px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-7px}
-#rgLabels i.h{border-color:#3ff0ff;color:#bff7ff}#rgLabels i::after{content:"";position:absolute;left:50%;bottom:-7px;width:1px;height:6px;background:#9fc6d6}
-#rgLabels b{position:absolute;left:0;top:0;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#9fe3f2;box-shadow:0 0 0 1px #0009}
+#rgLabels .lbl{font:600 12.5px/1.16 Inter,system-ui,sans-serif;color:#f2f7fa;border-color:#5f8296}#rgLabels .lbl.h{border-color:#3ff0ff;color:#bff7ff}
 #pickbar select#rgSel2{max-width:230px}
-@media (max-width:700px){#rgLabels i{font-size:13px}}`;
+@media (max-width:700px){#rgLabels .lbl{font-size:13px}}`;
 document.head.appendChild(st0);
 
 let LABMODE = localStorage.getItem('msk:rglab') || 'key';
@@ -268,8 +268,39 @@ function renderCard() {
   const ex = el.querySelector('#rgEx'); ex.oninput = () => { clearTimeout(exTimer); setExplode(ex.value / 100); };
 }
 
+// ---------- the whole body with nothing picked: named like the plate of an atlas, front and back, muscles or (X-ray, muscles off) bones ----------
+// [part, side, name if not its own, a place on it that is seen from there (cm)]; the first ones stay when there is not room for all
+const PLATE = {
+  muscleF:[['Sternocostal part of pectoralis major', 'R', 'Pectoralis major', [-8.3, 126.1, 19.9]], ['Acromial part of deltoid', 'L', 'Deltoid', [20.3, 130.3, 9.6]], ['Long head of biceps brachii', 'R', 'Biceps brachii', [-21, 116, 10.2]], ['external oblique', 'L', 'Rectus sheath (over rectus abdominis)', [4.8, 104, 19.4]], ['external oblique', 'R', '', [-13, 106, 13]], ['rectus femoris', 'R', '', [-8.9, 54.9, 14.2]], ['sartorius', 'L', '', [5.3, 59.2, 12.4]],
+    ['tibialis anterior', 'R', '', [-9.3, 19.8, 8.7]], ['Medial head of gastrocnemius', 'L', 'Gastrocnemius', [3.6, 30.6, 5.2]], ['sternocleidomastoid', 'R', '', [-1.8, 134, 15.4]], ['brachioradialis', 'R', '', [-25.6, 97.9, 10.5]], ['flexor carpi radialis', 'L', '', [22.8, 93.2, 11.8]], ['vastus lateralis', 'R', '', [-12.1, 52.2, 12.9]], ['vastus medialis', 'L', '', [6, 52.3, 13.4]], ['adductor longus', 'L', '', [3.6, 74, 14.1]],
+    ['serratus anterior', 'L', '', [13.6, 118.7, 10.9]], ['tensor fasciae latae', 'R', '', [-13.7, 83.5, 13.6]], ['Orbital part of orbicularis oculi', 'L', 'Orbicularis oculi', [3.9, 153, 16.9]], ['fibularis longus', 'R', '', [-12.2, 25.7, 6]], ['frontalis', 'R', '', [-3.2, 157.7, 17.9]], ['Orbicularis oris', 'L', '', [0.6, 145.8, 18.1]]],
+  muscleB:[['Transverse part of trapezius', 'L', 'Trapezius', [5.6, 135.8, 0.1]], ['latissimus dorsi', 'R', '', [-7.5, 111, 0.4]], ['Spinal part of deltoid', 'R', 'Deltoid', [-17.7, 129.6, 0.5]], ['Long head of triceps brachii', 'L', 'Triceps brachii', [17.9, 116, 1.8]], ['gluteus maximus', 'R', '', [-7.9, 82.4, -0.4]], ['Long head of biceps femoris', 'R', 'Biceps femoris', [-9.9, 57.5, 3]], ['semitendinosus', 'L', '', [4.4, 57.5, 2.7]], ['Lateral head of gastrocnemius', 'L', 'Gastrocnemius', [9.6, 34.8, 0]], ['calcaneal tendon', 'R', 'Achilles (calcaneal) tendon', [-7.8, 14.6, 2.5]],
+    ['infraspinatus', 'L', '', [10.8, 127.3, -1.4]], ['teres major', 'R', '', [-12, 125.2, 0.5]], ['gluteus medius', 'L', '', [10.8, 92.1, 5.5]], ['extensor digitorum', 'R', '', [-25.2, 87, 8.6]], ['external oblique', 'L', '', [9.9, 100.2, 6.4]], ['iliotibial tract', 'R', '', [-13.6, 73.9, 7.6]], ['soleus', 'R', '', [-10.4, 18.1, 3]], ['semimembranosus', 'L', '', [3.5, 52.7, 4.2]], ['splenius capitis', 'R', '', [-3.8, 148.3, 5.3]], ['Humeral head of flexor carpi ulnaris', 'L', 'Flexor carpi ulnaris', [18.7, 98.3, 6.9]]],
+  boneF:[['clavicle', 'R', '', [-8.5, 135.4, 11.3]], ['humerus', 'L', '', [18.6, 118.7, 6.6]], ['Body of sternum', 'M', 'Sternum', [0.3, 124.4, 19.6]], ['radius', 'R', '', [-24.2, 92.8, 8.7]], ['ulna', 'L', '', [22.9, 94.8, 8.4]], ['hip bone', 'R', '', [-10.5, 91, 9.6]], ['Sacrum', 'M', '', [0.3, 87.3, 4.1]], ['femur', 'L', '', [9.5, 61.3, 10.9]], ['patella', 'R', '', [-8.1, 41.8, 11.5]], ['tibia', 'L', '', [6.9, 28, 7.3]], ['fibula', 'R', '', [-10.8, 22.6, 5.8]], ['scapula', 'L', '', [12.3, 132, 5.6]],
+    ['mandible', 'M', '', [0.4, 145.8, 17.8]], ['Third lumbar vertebra', 'M', 'Lumbar spine (L3)', [-0.3, 100.4, 11.5]], ['fifth rib', 'R', 'Ribs', [-11.3, 122.8, 14.4]], ['talus', 'L', '', [7.2, 6.1, 8.2]], ['frontal bone', 'M', '', [-1.8, 158.6, 17.7]], ['third metacarpal bone', 'R', 'Metacarpals', [-26, 76.7, 12.2]]],
+  boneB:[['scapula', 'L', '', [10.4, 129.2, 2.4]], ['humerus', 'R', '', [-19.6, 119.7, 5.5]], ['Sacrum', 'M', '', [0.8, 85.2, 0.7]], ['hip bone', 'R', '', [-8.5, 90, 6.4]], ['radius', 'R', '', [-25.4, 91.8, 7.9]], ['ulna', 'L', '', [22.3, 95.1, 6.9]], ['femur', 'L', '', [9, 60.7, 8.1]], ['tibia', 'R', '', [-7.1, 28, 7]], ['fibula', 'L', '', [10.2, 21.8, 5]], ['calcaneus', 'R', '', [-8.6, 2.4, 1.4]], ['Sixth thoracic vertebra', 'M', 'Thoracic spine (T6)', [-0.2, 126.4, 0.9]],
+    ['Third lumbar vertebra', 'M', 'Lumbar spine (L3)', [0.2, 100, 5.6]], ['ninth rib', 'L', 'Ribs', [7.8, 114.7, 1.6]], ['occipital bone', 'M', '', [1.1, 153.7, 0.6]], ['Fifth cervical vertebra', 'M', 'Cervical spine (C5)', [0.1, 141.9, 5.9]]],
+};
+let plate = '', face = 'F', plateOn = localStorage.getItem('msk:plate') !== '0';
+// which plate fits the picture ('' = none: a case, a region, a single part or the skin is shown)
+function plateOf(camera) {
+  if (!plateOn || cur || C.S.iso || C.S.zone || C.S.explode || C.S.clip.on || window.__simBuild?.cur?.()) return ''; const L = C.S.layer; if (L.skin.on && L.skin.op > 0.5) return '';
+  const e = camera.matrixWorld.elements; if (e[10] > 0.25) face = 'F'; else if (e[10] < -0.25) face = 'B'; return (L.muscle.on && L.muscle.op > 0.45 && !C.S.xray ? 'muscle' : L.bone.on ? 'bone' : '') + face;
+}
+function buildPlate() {
+  const host = labHost(); if (!host) return; host.innerHTML = ''; labs = []; lastKey = place.at = ''; (PLATE[plate] || []).forEach(([b, s, n, at], i) => {
+    const p = C.find(b, s === 'M' ? 'R' : s)[0]; if (!p || !p.mesh.visible) return;
+    const t = document.createElement('div'); t.textContent = n || partName(p); t.className = 'lbl'; t.style.display = 'none'; host.append(t); labs.push({m:p.mesh, base:V(...at).sub(p.mesh.position), t, pri:1 + i * 0.01, to:s === 'M' ? undefined : (s === 'R') === plate.endsWith('F') ? 0 : 1});
+  });
+}
+export function setPlate(on) {
+  plateOn = on; localStorage.setItem('msk:plate', on ? '1' : '0'); plate = '-'; $('#bNames')?.setAttribute('aria-pressed', on);
+  if (cur) { LABMODE = on ? 'key' : 'off'; localStorage.setItem('msk:rglab', LABMODE); labelsDirty = true; renderCard(); } C.redraw();
+}
+{ const b = $('#bNames'); if (b) { b.setAttribute('aria-pressed', plateOn); b.onclick = () => setPlate(!plateOn); } }
+
 // ---------- labels: leader-dot tags on the structures, decluttered so they never pile on top of each other ----------
-let labelsDirty = true, labs = [], lastKey = '';
+let labelsDirty = true, labs = [], lastKey = '', NM = null;
 function buildLabels() {
   labelsDirty = false; const host = labHost(); if (!host) return; host.innerHTML = ''; labs = [];
   if (!cur || LABMODE === 'off') return;
@@ -280,16 +311,14 @@ function buildLabels() {
   for (const k of keys) for (const x of meshesFor(k)) {
     if (!x.m || seen.has(x.m)) continue; seen.add(x.m);
     let base; if (x.p) base = x.p.center.clone(); else { x.m.updateMatrixWorld(); base = new THREE.Box3().setFromObject(x.m).getCenter(V()).sub(x.m.position); }
-    const t = document.createElement('i'); t.textContent = x.n; if (hiSet.has(k)) t.className = 'h';
-    const d = document.createElement('b'); host.append(d, t);
-    labs.push({m:x.m, base, t, d, pri:hiSet.has(k) ? 0 : 1, w:0, h:0});
+    const t = document.createElement('div'); t.textContent = x.n; t.className = hiSet.has(k) ? 'lbl h' : 'lbl'; t.style.display = 'none'; host.append(t);
+    labs.push({m:x.m, base, t, pri:hiSet.has(k) ? 0 : 1});
   }
   labs.sort((a, b) => a.pri - b.pri);
-  for (const l of labs) { l.w = l.t.offsetWidth; l.h = l.t.offsetHeight; }
-  lastKey = '';
+  lastKey = place.at = '';
 }
 function labHost() { let h = $('#rgLabels'); if (!h) { const s = $('#stage'); if (!s) return null; h = document.createElement('div'); h.id = 'rgLabels'; s.appendChild(h); } return h; }
-const P3 = new THREE.Vector3();
+const P3 = new THREE.Vector3(), BODY = [-28, 0, -8, 28, 172, 18];
 // slide the picture over so the close-up sits in the part of the view the guide card does not cover
 let shifted = null;
 function shiftView(camera, W, H) {
@@ -305,41 +334,35 @@ function shiftView(camera, W, H) {
 }
 function tick() {
   requestAnimationFrame(tick);
-  if (!cur && labs.length) { labHost().innerHTML = ''; labs = []; }
+  if (!C.get().renderer) return;      // the program can be here before the model
   const {camera, renderer} = C.get(), cv = renderer.domElement, W = cv.clientWidth, H = cv.clientHeight;
-  shiftView(camera, W, H); if (!cur) return;
-  if (labelsDirty) buildLabels(); place(camera);
+  shiftView(camera, W, H); const pl = plateOf(camera); if (pl !== plate || !cur && labelsDirty) { plate = pl; if (!cur) { labelsDirty = false; buildPlate(); } if (!labs.length && NM) { NM.clear(); C.redraw(); } }
+  if (cur && labelsDirty) buildLabels(); place(camera);
 }
 // also right before each picture (S.pre), with the view of that picture: placed in their own turn the names were a step behind the model
 function place(camera) {
-  if (!cur || !labs.length) return; const cv = C.get().renderer.domElement, W = cv.clientWidth, H = cv.clientHeight;
-  const key = camera.matrixWorld.elements.map(v => v.toFixed(3)).join() + W + 'x' + H + (C.S.explode || 0) + (camera.view ? camera.view.offsetX + ',' + camera.view.offsetY : '');
-  if (key === lastKey) return; lastKey = key; clearTimeout(occT); occT = setTimeout(occlusion, 260);
-  const placed = [];
+  if (!labs.length || !cur && !plate) return; const cv = C.get().renderer.domElement, W = cv.clientWidth, H = cv.clientHeight;
+  const key = camera.matrixWorld.elements.map(v => v.toFixed(3)).join() + W + 'x' + H + (C.S.explode || 0) + '|' + Math.floor(performance.now() / 1500) + (camera.view ? camera.view.offsetX + ',' + camera.view.offsetY : '');
+  if (!NM) NM = names(labHost()); if (key === lastKey && !NM.go) return; const at = camera.matrixWorld.elements.join(); if (at !== place.at) { place.at = at; clearTimeout(occT); occT = setTimeout(occlusion, 260); } lastKey = key;
+  NM.begin();                                            // left and right of the part, each with a thin line to its place (../names.js)
   for (const l of labs) {
     let ok = l.m.visible; let o = l.m; while (ok && o.parent) { o = o.parent; if (!o.visible) ok = false; }
     P3.copy(l.base).add(l.m.position);
     if (ok && clipAbs && P3[clipAbs.axis] > clipAbs.v + 0.3) ok = false;
     if (ok) { P3.project(camera); ok = P3.z < 1 && Math.abs(P3.x) < 0.98 && Math.abs(P3.y) < 0.98; }
-    let x = 0, y = 0;
-    if (ok) { x = (P3.x + 1) / 2 * W; y = (1 - P3.y) / 2 * H;
-      const r = {x0:x - l.w / 2 - 2, x1:x + l.w / 2 + 2, y0:y - l.h - 9, y1:y + 1};
-      if (r.y0 < 0 || placed.some(q => r.x0 < q.x1 && r.x1 > q.x0 && r.y0 < q.y1 && r.y1 > q.y0)) ok = l.pri === 0 && placed.length < 3 ? !placed.some(q => r.x0 < q.x1 && r.x1 > q.x0 && r.y0 < q.y1 && r.y1 > q.y0) : false;
-      if (ok) placed.push(r); }
-    l.ndc = ok ? [P3.x, P3.y] : null;
-    l.t.style.display = l.d.style.display = ok ? '' : 'none';
-    if (ok) { l.t.style.left = l.d.style.left = x + 'px'; l.t.style.top = l.d.style.top = y + 'px'; }
+    l.ndc = ok ? [P3.x, P3.y] : null; if (ok) NM.add(l.t, (P3.x + 1) / 2 * W, (1 - P3.y) / 2 * H, {pri:l.pri || 0.5, to:l.to});
   }
+  NM.go = NM.end(cur ? {} : {box:BODY, proj:(x, y, z) => { P3.set(x, y, z).project(camera); return P3.z < 1 ? [(P3.x + 1) / 2 * W, (1 - P3.y) / 2 * H] : null; }});
 }
 // labels whose structure is hidden behind something else fade, checked once the camera settles
 let occT = 0; const RC = new THREE.Raycaster();
 function occlusion() {
-  if (!cur || !labs.length) return; const {camera, fxGroup} = C.get();
+  if (!cur && !plate || !labs.length) return; const {camera, fxGroup} = C.get();
   const objs = C.S.meshes.filter(m => m.visible && m.userData.part?.c !== 'skin'); fxGroup.traverse(o => { if (o.isMesh && o.visible) objs.push(o); });
   for (const l of labs) { if (!l.ndc) continue; RC.setFromCamera({x:l.ndc[0], y:l.ndc[1]}, camera);
     const hits = RC.intersectObjects(objs, false).filter(h => !clipAbs || h.point[clipAbs.axis] <= clipAbs.v + 0.05);
     let o = hits[0]?.object, own = false; while (o) { if (o === l.m) { own = true; break; } o = o.parent; }
-    const behind = hits.length && !own; l.t.style.opacity = behind ? 0.5 : ''; l.d.style.opacity = behind ? 0.5 : '';
+    const behind = hits.length && !own; l.t.style.opacity = behind ? 0.6 : '';
     l.t.title = behind ? 'Behind other structures' : ''; }
 }
 requestAnimationFrame(tick); C.S.pre.push(place);

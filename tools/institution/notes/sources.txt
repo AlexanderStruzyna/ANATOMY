@@ -206,3 +206,20 @@ revert15 | REVERT, Lancet 2015, 433 patients | https://pubmed.ncbi.nlm.nih.gov/2
 adenosine91 | Drugs 1991, a review of adenosine | https://pubmed.ncbi.nlm.nih.gov/1711962/
 adenasthma05 | Br J Pharmacol 2005, adenosine and asthma | https://pubmed.ncbi.nlm.nih.gov/15980878/
 ablate11 | German Ablation Registry 2011, 3,234 patients | https://pubmed.ncbi.nlm.nih.gov/21315834/
+valsalva26 | Nine studies with 1,415 patients, Intern Emerg Med 2026 | https://pmc.ncbi.nlm.nih.gov/articles/PMC13694366/
+syringe09 | Emerg Med Australas 2009 | https://pubmed.ncbi.nlm.nih.gov/20002714/
+csm98 | Am J Cardiol 1998 | https://pubmed.ncbi.nlm.nih.gov/9604965/
+caffeine10 | Acad Emerg Med 2010, 68 patients | https://pubmed.ncbi.nlm.nih.gov/20003123/
+panic97 | Arch Intern Med 1997, 107 patients | https://pubmed.ncbi.nlm.nih.gov/9066458/
+svtst90 | Can J Cardiol 1990, 100 patients | https://pubmed.ncbi.nlm.nih.gov/2268794/
+svtpop98 | J Am Coll Cardiol 1998, a region with 50,000 people | https://pubmed.ncbi.nlm.nih.gov/9426034/
+maxrate01 | J Am Coll Cardiol 2001, 18,712 people | https://pubmed.ncbi.nlm.nih.gov/11153730/
+adencvc93 | J Am Coll Cardiol 1993, 30 patients | https://pubmed.ncbi.nlm.nih.gov/8354807/
+adenaf97 | Ann Intern Med 1997, 200 patients | https://pubmed.ncbi.nlm.nih.gov/9312997/
+adenccb17 | Cochrane review 2017 | https://pubmed.ncbi.nlm.nih.gov/29025197/
+slowccb09 | Resuscitation 2009, 206 patients | https://pubmed.ncbi.nlm.nih.gov/19261367/
+adentx90 | Circulation 1990, 28 people with a transplanted heart | https://pubmed.ncbi.nlm.nih.gov/2306833/
+adenrev97 | Am J Cardiol 1997, a review of adenosine | https://pubmed.ncbi.nlm.nih.gov/9223361/
+adenwheeze94 | J Pediatr 1994 | https://pubmed.ncbi.nlm.nih.gov/7965442/
+nasal23 | RAPID, Lancet 2023 | https://pubmed.ncbi.nlm.nih.gov/37331368/
+nasal26 | Ann Pharmacother 2026, a review of etripamil | https://pubmed.ncbi.nlm.nih.gov/42421197/

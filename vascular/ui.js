@@ -1,21 +1,22 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
-import * as C from './core.js?v=750';
+import {names} from '../names.js?v=1';
+import * as C from './core.js?v=752';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, infoFor} from './info.js?v=750';
-import {CASES, GROUPS, caseById} from './cases.js?v=750';
-import {setWounds} from './wound.js?v=750';
+import {INFO, infoFor} from './info.js?v=752';
+import {CASES, GROUPS, caseById} from './cases.js?v=752';
+import {setWounds} from './wound.js?v=752';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
-import {DEV, DEV_GROUPS} from './devices.js?v=750';
-import {initDevBest, devBest, devExit} from './devbest.js?v=750';
-import {drawXsec, stopXsec} from './xsec.js?v=750';
-import {playDoppler, dopplerKind} from './audio.js?v=750';
-import {initTreat} from './treat.js?v=750';
-import {initQuiz} from './quiz.js?v=750';
-import {partInfo} from './parts.js?v=750';
-import {IMG, IMGV} from './images.js?v=750';
+import {DEV, DEV_GROUPS} from './devices.js?v=752';
+import {initDevBest, devBest, devExit} from './devbest.js?v=752';
+import {drawXsec, stopXsec} from './xsec.js?v=752';
+import {playDoppler, dopplerKind} from './audio.js?v=752';
+import {initTreat} from './treat.js?v=752';
+import {initQuiz} from './quiz.js?v=752';
+import {partInfo} from './parts.js?v=752';
+import {IMG, IMGV} from './images.js?v=752';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -313,7 +314,7 @@ const LBL = {
   footR:['dpa_R', 'pta_R', 'lpl_R', 'mpl_R', 'ata_R', 'pera_R', 'gsv_R', 'ssv_R', 'arcua_R', 'dvarch_R', 'latmv_R'],
 };
 for (const [id, r] of Object.entries(REGIONS)) LBL['r_' + id] = r.k.flatMap(k => [k + '_R', k]);
-const labelEls = {};
+const labelEls = {}, NM = names($('#labels')), BODY = [-28, 0, -4, 28, 172, 22];
 const shortName = n => n.replace(/^(Right|Left) /, '').replace(/ \(.*\)/, '').replace(/^./, c => c.toUpperCase());
 // Names: 'auto' (in a case only the problem vessels, placed off the lesion with a stem; otherwise the view's list),
 // 'all' (every name for the view or focus set), 'off'. Other names never sit on top of a lesion (keep-clear circle).
@@ -326,27 +327,17 @@ function updLabels() {
     else { if (UI.focus) { for (const k of UI.focus.core) want.add(k); for (const k of UI.focus.keys) if (want.size < 16) want.add(k); } else for (const k of LBL[UI.view] || LBL.body) want.add(k); for (const k of S.hl) want.add(k); }
   }
   for (const k of Object.keys(labelEls)) if (!want.has(k)) { labelEls[k].remove(); delete labelEls[k]; }
-  // screen points of each lesion: nothing else may cover them
-  const clear = []; if (c) for (const l of c.les || []) { if (!S.vk[l.v] || !S.vk[l.v].mesh.visible) continue; const q = C.project(C.vPoint(l.v, l.u)); if (q) clear.push([q[0], q[1], l]); }
-  const R = innerWidth < 640 ? 54 : 74;
-  const placed = [], order = [...[...want].filter(k => lesK.has(k)), ...[...want].filter(k => !lesK.has(k) && S.hl.has(k)), ...[...want].filter(k => !lesK.has(k) && !S.hl.has(k))];
-  for (const k of order) {
+  // the names stand left and right of the body with a line to their vessel (../names.js); a lesion stays clear of them
+  const clear = []; if (c) for (const l of c.les || []) { if (!S.vk[l.v] || !S.vk[l.v].mesh.visible) continue; const q = C.project(C.vPoint(l.v, l.u)); if (q) clear.push([q[0], q[1], innerWidth < 640 ? 26 : 40, l.v]); }
+  NM.begin(); let i = 0;
+  for (const k of want) {
     const ob = S.vk[k]; if (!ob || !ob.mesh.visible) { if (labelEls[k]) { labelEls[k].remove(); delete labelEls[k]; } continue; }
-    const isLes = lesK.has(k);
-    let el = labelEls[k];
-    if (!el) { el = labelEls[k] = h('div', {class:'lbl ' + ob.kind + (S.hl.has(k) || isLes ? ' les' : '')}, esc(shortName(ob.name)) + (isLes ? '<i class="stem"></i>' : '')); host.appendChild(el); }
-    let p, lift = 0;
-    if (isLes) {   // anchor at the lesion itself, lifted up and to the side so the lesion stays in clear view
-      const cl = clear.find(q => q[2].v === k); p = cl ? [cl[0], cl[1]] : null; lift = innerWidth < 640 ? 46 : 58;
-    }
-    if (!p) { const i = Math.floor(ob.n * 0.5); p = C.project(new THREE.Vector3(ob.P[i * 3], ob.P[i * 3 + 1], ob.P[i * 3 + 2])); }
-    if (!p || p[0] < -40 || p[1] < -10 || p[0] > stage.clientWidth + 40 || p[1] > stage.clientHeight + 10) { el.style.display = 'none'; continue; }
-    const w = el.offsetWidth || 120, bx = [p[0] - w / 2 - 3, p[1] - 30 - lift, p[0] + w / 2 + 3, p[1] - 4 - lift];
-    if (placed.some(q => bx[0] < q[2] && bx[2] > q[0] && bx[1] < q[3] && bx[3] > q[1])) { el.style.display = 'none'; continue; }
-    if (!isLes && clear.some(q => { const nx = clamp(q[0], bx[0], bx[2]), ny = clamp(q[1], bx[1], bx[3]); return (nx - q[0]) ** 2 + (ny - q[1]) ** 2 < R * R; })) { el.style.display = 'none'; continue; }
-    placed.push(bx); el.style.display = ''; el.style.transform = `translate(${p[0]}px,${p[1] - lift}px) translate(-50%,-130%)`;
-    if (isLes) { const st = el.firstElementChild; if (st) st.style.height = (lift + 4) + 'px'; }
+    const isLes = lesK.has(k); let el = labelEls[k];
+    if (!el) { el = labelEls[k] = h('div', {class:'lbl ' + ob.kind + (S.hl.has(k) || isLes ? ' les' : '')}, esc(shortName(ob.name))); host.appendChild(el); }
+    let p = isLes && clear.find(q => q[3] === k); if (!p) { const j = Math.floor(ob.n * 0.5); p = C.project(new THREE.Vector3(ob.P[j * 3], ob.P[j * 3 + 1], ob.P[j * 3 + 2])); }
+    if (p) NM.add(el, p[0], p[1], {pri:isLes ? 0 : S.hl.has(k) ? 0.5 : 1 + 0.01 * i++});
   }
+  NM.end({box:BODY, proj:(x, y, z) => C.project([x, y, z]), clear});
 }
 
 // ---------------- tools ----------------
@@ -805,7 +796,7 @@ function boot() {
   buildTools(); buildNav(); buildGrip(); renderExplore(); renderCases(); renderPulses(); renderLines(); renderAbout();
   initDevBest({card:() => $('#popI')?.classList.contains('on') ? $('#popI') : null, sync:() => renderLines(), details:id => { selTab?.('lines'); setTimeout(() => document.querySelector(`#p-lines [data-dev="${id}"]`)?.scrollIntoView({block:'center', behavior:'smooth'}), 80); }});
   initTreat(UI); initQuiz($('#p-quiz'));
-  import('./bodymap.js?v=750').catch(e => console.warn('bodymap', e));
+  import('./bodymap.js?v=752').catch(e => console.warn('bodymap', e));
   setGlass();
   const q = new URLSearchParams(location.search);
   if (q.get('case')) loadCase(q.get('case')); else goView(q.get('view') || 'body');

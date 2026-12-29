@@ -17,7 +17,8 @@ why: Two things have now come together ...                                      
 - **View**: `front` (closed heart), `four` (four chambers), `right` (right heart opened), `node` (AV node from close by), `left`, `ring` (both atria from
   below), `path` (four chambers, cut along an extra pathway). Defined in `heart/ekgstage.js`.
 - **Names**: `place=Text`, `place*=Text` a beat starts here, `place!=Text` the way is closed here. Places: sa node fast slow his cs ra la rv lv hira low
-  lefta rvot wall apex tv mv ap svc sept rbb lbb.
+  lefta rvot wall apex tv mv ap svc sept rbb lbb, and the tips of the pacing wires: wa (right atrium) wv (right ventricle) wi wl (the two wires of a
+  pacemaker for both ventricles). On a phone only the words before ":" are shown, so put the short name first.
 - **strip**: `<rhythm or story> <from> <to> <seconds>`, or `<rhythm> live [real|half|slow]` for a strip that runs. Times are marks of a beat: `p` start of
   the P wave, `q` start and `e` end of the QRS, `t` peak of the T wave, `n` the next QRS, plus or minus seconds. In a story (`heart/ekgstory.js`) the beat
   comes first: `early:p`. In a normal rhythm a letter in front picks the beat: `p` one with P wave and QRS, `q` one with QRS, `P` a P wave without QRS,

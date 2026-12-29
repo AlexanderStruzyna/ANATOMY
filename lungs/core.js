@@ -1,7 +1,7 @@
 // Core viewer: loads the BodyParts3D thorax (lobes, airways, pulmonary vessels, heart, chest wall), builds realistic
 // materials, moves everything with one shared breathing/disease deformation field, and renders solid stencil-capped slices.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=750';
+import {OrbitControls} from './OrbitControls.js?v=752';
 export {THREE};
 
 export const LAYERS = [
@@ -57,18 +57,20 @@ float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
              mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z); }
 vec3 rnd3(vec3 c){ return vec3(hsh(c),hsh(c+17.13),hsh(c+31.71)); }
 #endif
+const mat3 TILT=mat3(0.7604,0.4895,-0.4268,-0.3140,0.8553,0.4122,0.5668,-0.1794,0.8041);      // turns a place obliquely, so that no slice runs along the grid of the noise
 float fbm(vec3 p){ return vn(p)*0.5+vn(p*2.03+3.1)*0.3+vn(p*4.07+7.7)*0.2; }
-vec2 vor(vec3 p){ vec3 i=floor(p), f=fract(p); float d1=8.0, d2=8.0;
+vec2 vor(vec3 p, out vec3 g1, out vec3 g12){ vec3 i=floor(p), f=fract(p), r1=vec3(1.0), r2=vec3(1.0); float d1=8.0, d2=8.0;   // g1: how x changes from place to place, g12: how y - x does
   for(int z=-1;z<=1;z++) for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec3 g=vec3(float(x),float(y),float(z));
     vec3 r=g+rnd3(i+g)-f; float d=dot(r,r);
-    if(d<d1){ d2=d1; d1=d; } else if(d<d2) d2=d; }
-  return vec2(sqrt(d1),sqrt(d2)); }
+    if(d<d1){ d2=d1; r2=r1; d1=d; r1=r; } else if(d<d2){ d2=d; r2=r; } }
+  vec2 v=vec2(sqrt(d1),sqrt(d2)); g1=-r1/(v.x+1e-4); g12=-g1-r2/(v.y+1e-4); return v; }
+vec2 vor(vec3 p){ vec3 a, b; return vor(p, a, b); }
 // the same from the 8 cells around the point only, a third of the work: enough for the lobule outlines on the lung surface
-vec2 vor8(vec3 p){ vec3 i=floor(p-0.5), f=p-i; float d1=9.0, d2=9.0;
-  for(int z=0;z<2;z++) for(int y=0;y<2;y++) for(int x=0;x<2;x++){ vec3 o=vec3(float(x),float(y),float(z)), g=i+o;
-    vec3 r=o+0.5+(rnd3(g)-0.5)*0.75-f; float d=dot(r,r);
-    if(d<d1){ d2=d1; d1=d; } else if(d<d2) d2=d; }
-  return vec2(sqrt(d1),sqrt(d2)); }
+vec2 vor8(vec3 p, out vec3 g12, out vec3 id){ vec3 i=floor(p-0.5), f=p-i, r1=vec3(1.0), r2=vec3(1.0); float d1=9.0, d2=9.0; id=vec3(0.5);
+  for(int z=0;z<2;z++) for(int y=0;y<2;y++) for(int x=0;x<2;x++){ vec3 o=vec3(float(x),float(y),float(z)), g=i+o, k=rnd3(g);
+    vec3 r=o+0.5+(k-0.5)*0.75-f; float d=dot(r,r);
+    if(d<d1){ d2=d1; r2=r1; d1=d; r1=r; id=k; } else if(d<d2){ d2=d; r2=r; } }
+  vec2 v=vec2(sqrt(d1),sqrt(d2)); g12=r1/(v.x+1e-4)-r2/(v.y+1e-4); return v; }   // g12: how y - x changes from place to place; id: three numbers of its own for each cell
 `;
 const DEFORM = `
 uniform float uT,uShift,uHyp,uAcc,uInsp,uPAH,uSpasm,uParadox,uAbd,uTrach,uRV; uniform vec2 uBr,uCol,uTen,uFlu; uniform vec3 uG;
@@ -129,7 +131,7 @@ vec3 midDef(vec3 p, float k){ float sg=p.x<0.0?-1.0:1.0; float b=0.5*(uBr.x+uBr.
 // pathology colouring shared by the lung surface and the lung cut face
 const PATH = `
 uniform vec4 uLes[12]; uniform vec4 uLesK[12]; uniform vec4 uDiff,uDiff2; uniform float uHi[5]; uniform float uT; uniform vec3 uG; uniform vec2 uCol,uFluT; uniform float uLob[5],uTeach,uCT; uniform float uCons[5];
-uniform float uPath; uniform float uVQon; uniform float uV[5]; uniform float uQ[5];
+uniform float uPath; uniform float uVQon; uniform float uV[5]; uniform float uQ[5]; uniform vec3 uHil[5];
 // V/Q map: green = matched, red/purple = low V/Q or shunt (perfused, not ventilated), blue = high V/Q or dead space (ventilated, not perfused)
 vec3 vqCol(vec3 p, int lobe, float dens){
   float dep = clamp(0.5 - dot(p,uG)/16.0, 0.0, 1.0);
@@ -151,12 +153,12 @@ vec3 lesCol(float ty){
   return vec3(0.85,0.75,0.35);                   // pus / abscess
 }
 // returns how dense (airless) the tissue is at p: 0 aerated .. 1 solid; colors col
-float lungPath(vec3 p, int lobe, inout vec3 col, inout float rough, inout float bh){
+float lungPath(vec3 p, int lobe, inout vec3 col, inout float rough, inout vec3 bh){
   if(uPath<0.5) return 0.0;                                 // a healthy lung
-  float dens=0.0;
+  float dens=0.0; vec3 px=dFdx(p), py=dFdy(p);
   int side = lobe<3?0:1;
   float dep = clamp(0.5 - dot(p,uG)/16.0, 0.0, 1.0);        // 0 non-dependent .. 1 most dependent
-  float n1=fbm(p*1.3), n2=vn(p*4.0);
+  float n1=fbm(p*1.3), n2=clamp((fbm(p*3.3)-0.5)*1.5+0.5,0.0,1.0);
   // ARDS: heavy, wet, dusky dependent lung; patchy elsewhere
   if(uDiff.x>0.0){ float o=uDiff2.z, w=uDiff.x*clamp(smoothstep(0.25+o,0.75+o,dep+0.25*(n1-0.5))*0.9 + 0.35*smoothstep(0.55+0.6*o,0.8+0.6*o,n1),0.0,1.0);   // o: how far PEEP has opened it, uDiff2.w: the open part is overstretched
     dens-=uDiff2.w*smoothstep(0.6,0.25,dep)*0.6;
@@ -165,11 +167,11 @@ float lungPath(vec3 p, int lobe, inout vec3 col, inout float rough, inout float 
   if(uDiff.y>0.0){ vec3 hs=side==0?vec3(-2.0,3.0,-1.5):vec3(2.5,3.0,-1.5); float w=uDiff.y*clamp(exp(-dot(p-hs,p-hs)/45.0)*1.3+0.45*dep+0.2*(n1-0.5),0.0,1.0);
     col=mix(col, vec3(0.62,0.27,0.27), w*0.8); rough=mix(rough,0.18,w); dens=max(dens,w*0.75); }
   // fibrosis (UIP): basal, subpleural, cobblestone honeycombing
-  if(uDiff.z>0.0){ float w=uDiff.z*clamp(smoothstep(4.0,-9.0,p.y)+0.2*(n1-0.5),0.0,1.0); vec2 v=vor(p*2.4); float hc=smoothstep(0.0,0.18,v.y-v.x);
-    col=mix(col, mix(vec3(0.55,0.47,0.45),vec3(0.75,0.62,0.58),hc), w*0.85); bh+=w*(1.0-hc)*1.5; rough=mix(rough,0.75,w); dens=max(dens,w*0.6); }
+  if(uDiff.z>0.0){ float w=uDiff.z*clamp(smoothstep(4.0,-9.0,p.y)+0.2*(n1-0.5),0.0,1.0); vec3 g1, g2; vec2 v=vor(p*2.4,g1,g2); vec3 h3=smoothstep(0.0,0.18,v.y-v.x+vec3(0.0,dot(g2,dFdx(p)),dot(g2,dFdy(p)))*2.4); float hc=h3.x;
+    col=mix(col, mix(vec3(0.55,0.47,0.45),vec3(0.75,0.62,0.58),hc), w*0.85); bh-=w*h3*1.5; rough=mix(rough,0.75,w); dens=max(dens,w*0.6); }
   // emphysema: pale, over-inflated upper lobes with small bullae and soot
-  if(uDiff.w>0.0){ float w=uDiff.w*clamp(smoothstep(-3.0,9.0,p.y)+0.3,0.0,1.0); vec2 v=vor(p*1.6); float bl=1.0-smoothstep(0.0,0.35,v.x);
-    col=mix(col, vec3(0.86,0.74,0.72), w*0.6); col=mix(col, vec3(0.95,0.92,0.9), w*bl*0.5); bh+=w*bl*1.2; dens-=w*0.3; }
+  if(uDiff.w>0.0){ float w=uDiff.w*clamp(smoothstep(-3.0,9.0,p.y)+0.3,0.0,1.0); vec3 g1, g2; vec2 v=vor(p*1.6,g1,g2); vec3 b3=1.0-smoothstep(0.0,0.35,v.x+vec3(0.0,dot(g1,dFdx(p)),dot(g1,dFdy(p)))*1.6); float bl=b3.x;
+    col=mix(col, vec3(0.86,0.74,0.72), w*0.6); col=mix(col, vec3(0.95,0.92,0.9), w*bl*0.5); bh+=w*b3*1.2; dens-=w*0.3; }
   // ground glass (viral pneumonia): patchy, peripheral, lower zones
   if(uDiff2.x>0.0){ float per=smoothstep(4.0,9.0,length(p.xz-vec2(side==0?-1.5:1.5,-1.0))+0.5*abs(p.x)); float w=uDiff2.x*clamp(per*smoothstep(0.42,0.62,n1)+0.25*smoothstep(8.0,-8.0,p.y)*smoothstep(0.5,0.7,n1),0.0,1.0);
     col=mix(col, vec3(0.74,0.48,0.46), w*0.75); dens=max(dens,w*0.45); }
@@ -177,15 +179,25 @@ float lungPath(vec3 p, int lobe, inout vec3 col, inout float rough, inout float 
   float cs=uCons[lobe]; if(cs>0.0){ float w=cs*clamp(0.55+0.9*(n1-0.5)+0.6*cs,0.0,1.0); vec3 cc=mix(vec3(0.5,0.14,0.15),vec3(0.62,0.42,0.38),smoothstep(0.75,1.0,cs)*n2);
     col=mix(col, cc*(0.85+0.3*n2), w*0.9); rough=mix(rough,0.55,w); dens=max(dens,w); }
   // focal lesions
-  for(int i=0;i<12;i++){ vec4 L=uLes[i]; vec4 K=uLesK[i]; if(K.y<=0.0) continue;
-    float d=distance(p,L.xyz); float r=L.w*(0.85+0.3*(vn(p*1.7+float(i))-0.5));
-    float w=K.y*(1.0-smoothstep(r*0.55,r,d)); if(w<=0.0) continue;
-    vec3 lc=lesCol(K.x);
-    if(K.x>5.5 && K.x<6.5){ float rim=smoothstep(r*0.35,r*0.5,d); lc=mix(vec3(0.08,0.06,0.05),lc,rim); }   // cavity: hollow center
-    if(K.x>7.5){ lc=mix(vec3(0.85,0.75,0.35),vec3(0.5,0.12,0.12),smoothstep(r*0.3,r*0.6,d)); }
-    col=mix(col, lc*(0.85+0.3*n2), w*0.92); rough=mix(rough, K.x>2.5&&K.x<3.5?0.7:0.45, w);
-    if(K.x>2.5&&K.x<3.5) bh+=w*vn(p*6.0)*1.5;
-    dens=max(dens, (K.x>4.5&&K.x<5.5)?-0.6*w:(K.x>6.5&&K.x<7.5?w*0.45:w)); }
+  for(int i=0;i<12;i++){ vec4 L=uLes[i]; vec4 K=uLesK[i]; if(K.y<=0.0) continue; vec3 rl=p-L.xyz; float d=length(rl); if(d>L.w*1.5) continue; float ty=K.x, fr=fbm(p*2.6+float(i)*3.0)-0.5, ft=vn(p*9.0)-0.5;
+    vec3 lc; float w, solid;
+    if(ty>2.5 && ty<3.5){                                    // tumor: a firm gray-white mass with a sharp border and strands that pull on the lung around it, coal pigment and a dull center
+      float an=vn(normalize(rl+1e-4)*3.4+float(i)*7.0)-0.5, r=L.w*(0.86+0.34*an+0.16*fr), strand=smoothstep(0.16,0.34,vn(normalize(rl+1e-4)*7.5+float(i))-0.42)*(1.0-smoothstep(r,r*1.38,d));
+      w=max(1.0-smoothstep(r*0.95,r*1.01,d), strand*0.75); lc=mix(vec3(0.95,0.87,0.82),vec3(0.83,0.70,0.65),clamp(0.5+fr*1.6,0.0,1.0)); lc=mix(lc, vec3(0.84,0.74,0.55), smoothstep(0.5,0.15,d/r)*0.4*smoothstep(0.4,0.6,vn(p*2.2)));
+      lc*=0.93+0.16*vn(p*15.0); lc=mix(lc, vec3(0.13,0.11,0.12), smoothstep(0.64,0.80,vn(TILT*p*4.3+3.0+1.3*fr)*0.7+vn(TILT*p*11.0)*0.3)*0.5*smoothstep(0.35,0.9,d/r)); w*=K.y; rough=mix(rough,0.6,w);
+      bh+=w*vec3(vn(p*6.0),vn((p+px)*6.0),vn((p+py)*6.0))*0.8; solid=w; }
+    else if(ty>3.5 && ty<4.5){                               // infarct: a dark red wedge with its tip toward the lung root and a pale rim where it borders on living lung
+      vec3 ax=normalize(L.xyz-uHil[lobe]+1e-3); float al=dot(rl,ax), wd=(al+L.w*1.05)*0.62, rd=length(rl-ax*al), q=max(rd-wd, (al-L.w*0.95)*1.2)+fr*L.w*0.16+ft*0.05; w=K.y*(1.0-smoothstep(-0.10,0.05,q));
+      lc=mix(vec3(0.40,0.06,0.085),vec3(0.52,0.11,0.12),n2); lc=mix(lc, vec3(0.66,0.42,0.36), smoothstep(-0.26,-0.08,q)*0.4); rough=mix(rough,0.42,w); solid=w; }
+    else if(ty>5.5 && ty<6.5){                               // caseous cavity: cheesy yellow-white wall, ragged inside, a red rim outside
+      float r=L.w*(0.80+0.30*fr), ri=r*(0.46+0.35*fr+0.16*ft); w=K.y*(1.0-smoothstep(r,r*1.22,d)); lc=mix(vec3(0.90,0.85,0.68),vec3(0.78,0.68,0.46),n2)*(0.92+0.16*vn(p*14.0)); lc=mix(lc, vec3(0.47,0.13,0.14), smoothstep(r*0.92,r*1.02,d));
+      lc=mix(lc, mix(vec3(0.07,0.025,0.02),vec3(0.36,0.25,0.17),smoothstep(ri*0.55,ri,d)), 1.0-smoothstep(ri*0.94,ri*1.02,d)); bh-=w*(1.0-smoothstep(ri*0.7,ri*1.04,vec3(d,length(rl+px),length(rl+py))))*3.0; rough=mix(rough,0.5,w); solid=w*smoothstep(ri*0.94,ri*1.02,d); }
+    else if(ty>7.5){                                         // abscess: thick pus in a dark red wall
+      float r=L.w*(0.84+0.30*fr), ri=r*(0.62+0.10*ft); w=K.y*(1.0-smoothstep(r,r*1.2,d)); lc=mix(vec3(0.43,0.09,0.10),vec3(0.56,0.20,0.17),n2); lc=mix(lc, vec3(0.80,0.66,0.52), (smoothstep(ri*0.95,ri*1.02,d)-smoothstep(ri*1.05,ri*1.2,d))*0.6);
+      lc=mix(lc, mix(vec3(0.83,0.76,0.42),vec3(0.70,0.62,0.33),n2)*(0.92+0.14*vn(p*7.0)), 1.0-smoothstep(ri*0.96,ri*1.02,d)); rough=mix(rough, d<ri?0.2:0.45, w); solid=w; }
+    else { float r=L.w*(0.88+0.42*fr+0.10*ft); w=K.y*(1.0-smoothstep(r*0.62,r,d)); if(w<=0.0) continue;       // consolidation, blood, bulla, ground glass: no sharp border
+      lc=lesCol(ty)*(0.86+0.28*n2); rough=mix(rough,0.45,w); solid=(ty>4.5&&ty<5.5)?-0.6*w:(ty>6.5&&ty<7.5?w*0.45:w); }
+    if(w<=0.0) continue; col=mix(col, lc, w*0.94); dens=max(dens, solid); }
   // collapsed (airless) lung: dark, purple-red and solid
   float lc=uLob[lobe]; float c=side==0?uCol.x:uCol.y; float a=max(lc,c*0.85);
   if(a>0.0){ col=mix(col, vec3(0.36,0.1,0.15)*(0.9+0.2*n2), a*0.85); dens=max(dens,a); }
@@ -193,32 +205,44 @@ float lungPath(vec3 p, int lobe, inout vec3 col, inout float rough, inout float 
   float fl=side==0?uFluT.x:uFluT.y; if(fl>0.0){ col=mix(col, vec3(0.42,0.13,0.16), fl*smoothstep(0.55,0.95,dep)); }
   return clamp(dens,-1.0,1.0);
 }
-vec3 lungBase(vec3 p, int lobe, float ao, out float bh, out float rough){
+vec3 lungBase(vec3 p, int lobe, float ao, out vec3 bh, out float rough){
   float n=fbm(p*2.2), f=vn(p*9.0), a=vn(p*0.8), g=vn(p*0.6+3.0), px=length(fwidth(p));
-  // secondary lobules, 1 to 2 cm across. The septa between them are thin, a little sunken and unevenly pigmented, so they show as
-  // bent, broken gray lines and not as a net of even cracks; each lobule bulges slightly between them
-  vec2 v=vor8((p+0.7*(vec3(a,g,0.5+(n-0.5)*0.45)-0.5))*0.85); float e=v.y-v.x, sw=0.04+px*1.2, sept=(1.0-smoothstep(0.0,sw,e))*min(1.0,0.055/sw), pil=smoothstep(0.0,0.16,e);   // from far away the lines get fainter, not thicker
-  vec3 c=mix(vec3(0.86,0.55,0.53), vec3(0.93,0.68,0.64), n);
+  vec3 pa=dFdx(p), pb=dFdy(p), gv, id, w=0.7*(vec3(a,g,0.5+(n-0.5)*0.45)-0.5)+0.1*(vec3(vn(p*3.1+2.0),vn(p*3.1+8.0),f)-0.5);
+  // Secondary lobules, 1 to 2 cm across, seen through a smooth wet membrane. The septa between them are thin and unevenly pigmented, so
+  // they show as bent, broken gray lines and not as a net of even cracks; every lobule holds a little more or less blood than the next.
+  vec2 v=vor8((p+w)*0.85, gv, id); float e=v.y-v.x, sw=0.035+px*1.2, sept=(1.0-smoothstep(0.0,sw,e))*min(1.0,0.05/sw);   // from far away the lines get fainter, not thicker
+  float brk=smoothstep(0.28,0.6,vn(p*1.7+21.0)), halo=1.0-smoothstep(0.0,0.2,e);
+  vec3 c=mix(vec3(0.85,0.53,0.51), vec3(0.93,0.68,0.64), n);
+  c*=0.93+0.13*id.x; c=mix(c, vec3(0.75,0.45,0.49), 0.34*smoothstep(0.62,0.95,id.y));                     // fuller and emptier lobules
   c=mix(c, vec3(0.78,0.58,0.61), 0.22*smoothstep(0.45,0.8,g));               // gray-lilac patches
   float dep=clamp(0.5 - dot(p,uG)/16.0, 0.0, 1.0);
   c=mix(c, vec3(0.7,0.33,0.34), smoothstep(0.55,1.0,dep)*0.45);            // dependent congestion
+  // groups of air sacs, 2 to 3 mm across: a second, finer net inside each lobule, gone from farther away
+  float k2=1.0-smoothstep(0.035,0.09,px), e2=1.0; vec3 g2=vec3(0.0), id2=vec3(0.5);
+  if(k2>0.0){ vec2 v2=vor8((p+0.12*vec3(f,vn(p*7.0+5.0),n))*3.6, g2, id2); e2=v2.y-v2.x; float l2=(1.0-smoothstep(0.0,0.05+px*4.0,e2))*k2;
+    c*=1.0+(0.09*(id2.x-0.5))*k2; c=mix(c, vec3(0.66,0.4,0.42), l2*(0.12+0.2*brk)); }
   float soot=uDiff2.y*smoothstep(0.62,0.8,vn(p*3.0+11.0))*(sept*0.8+smoothstep(0.85,0.95,f));   // anthracotic pigment
   c=mix(c, vec3(0.12,0.1,0.11), clamp(soot,0.0,0.85));
-  c=mix(c, vec3(0.5,0.35,0.41), sept*(0.1+0.4*smoothstep(0.3,0.62,a)));
-  c*=0.97+0.06*pil;
-  float al=0.5; if(px<0.04) al=mix(vn(p*30.0), 0.5, smoothstep(0.012,0.04,px));   // air sacs: a fine sponge grain, close up only
-  c*=0.96+0.1*al;
-  bh = pil*0.4 + al*0.2 + n*0.3; rough = 0.42 + 0.2*f;
+  c=mix(c, vec3(0.45,0.33,0.38), sept*(0.12+0.5*brk)); c=mix(c, vec3(0.62,0.42,0.45), halo*brk*0.2);
+  // the air sacs themselves, a quarter of a millimeter: a fine foam under the membrane, close up only
+  vec3 al=vec3(0.5); float k3=1.0-smoothstep(0.010,0.024,px);
+  if(k3>0.0){ vec3 g3, id3; vec2 v3=vor8(p*27.0, g3, id3); float e3=v3.y-v3.x; al=smoothstep(0.0,0.55,e3+vec3(0.0,dot(g3,pa),dot(g3,pb))*27.0); c*=1.0+(al.x-0.62)*0.16*k3; al=mix(vec3(0.5),al,k3); }
+  bh = smoothstep(0.0,0.22,e+vec3(0.0,dot(gv,pa),dot(gv,pb))*0.85)*0.2 + smoothstep(0.0,0.3,e2+vec3(0.0,dot(g2,pa),dot(g2,pb))*3.6)*0.05*k2 + al*0.045
+     + (vec3(vn(p*4.466+3.1),vn((p+pa)*4.466+3.1),vn((p+pb)*4.466+3.1))*0.3 + n)*0.3; rough = 0.42 + 0.2*f;
   if(uTeach>0.5){ vec3 tc[5]; tc[0]=${TEACH_LOBE[0]}; tc[1]=${TEACH_LOBE[1]}; tc[2]=${TEACH_LOBE[2]}; tc[3]=${TEACH_LOBE[3]}; tc[4]=${TEACH_LOBE[4]}; c=mix(c,tc[lobe],0.7); }
   return c;
 }
 `;
 
+// The relief: h holds the height at this point, one point of the screen to the right and one up. dFdx(height) would give one slope to
+// every block of 2 x 2 points, and wet highlights would show a fine mosaic.
 function bumpChunk() {
-  return `vec3 bumpN(vec3 n, float h, float k, vec3 vp){ vec3 dpx=dFdx(-vp), dpy=dFdy(-vp); float dhx=dFdx(h), dhy=dFdy(h);
+  return `vec3 bumpN(vec3 n, vec3 h, float k, vec3 vp){ vec3 dpx=dFdx(-vp), dpy=dFdy(-vp); float dhx=h.y-h.x, dhy=h.z-h.x;
   vec3 r1=cross(dpy,n), r2=cross(n,dpx); float det=dot(dpx,r1); vec3 g=sign(det)*(dhx*r1+dhy*r2); return normalize(abs(det)*n - g*k); }`;
 }
 
+// a grain of its own, only where real3d.js does not bring the tissue's relief
+const grain = (at, h, k) => `\n#ifndef R3D_TONE\n { vec3 a = dFdx(vOP), b = dFdy(vOP); bh = vec3(vn(${at}), vn(${at.replace('vOP', '(vOP+a)')}), vn(${at.replace('vOP', '(vOP+b)')}))*${h.toFixed(2)}; rk = ${k}; }\n#endif\n`;
 function makeMat(cat) {
   const tissue = ['lobe', 'heart', 'aorta', 'cava', 'pa', 'pv', 'eso', 'thymus', 'diaph', 'icm', 'acc', 'abd', 'air', 'trach'].includes(cat);
   const bone = ['rib', 'vert', 'bone', 'cart', 'cart_l'].includes(cat);
@@ -246,44 +270,46 @@ function makeMat(cat) {
         transformed += normalize(objectNormal)*uRV*1.6*w; }`;
     else if (cat === 'dev') def = 'transformed = position;';
     sh.vertexShader = DEFORM + 'attribute vec4 aw; varying vec4 vAw; varying vec3 vOP; varying vec3 vWP;\n' + sh.vertexShader
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; ' + def)
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; ' + def + (TUBES.has(cat) ? `\n#ifdef R3D_INNER\n transformed -= objectNormal*aw.z*2.55*${['air', 'trach'].includes(cat) ? '0.2' : '0.13'};\n#endif\n` : ''))
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vWP = (modelMatrix*vec4(transformed,1.0)).xyz;');
     if (!sh.vertexShader.includes('vWP = (')) sh.vertexShader = sh.vertexShader.replace('#include <fog_vertex>', '#include <fog_vertex>\n vWP = (modelMatrix*vec4(transformed,1.0)).xyz;');
-    let body = '#include <color_fragment>\n float ao = vAw.w; float bh=0.0, rk=0.0, rough2=-1.0;';
+    let body = '#include <color_fragment>\n float ao = vAw.w; vec3 bh=vec3(0.0); float rk=0.0, rough2=-1.0;';
     if (cat === 'lobe') body += `
+      #define R3D_BARE true
       int lobe=int(vAw.x*255.0+0.5); float rr; vec3 lc0 = lungBase(vOP, lobe, ao, bh, rr); rough2=rr;
       float dn = lungPath(vOP, lobe, lc0, rough2, bh); if(uVQon>0.5) lc0 = mix(lc0, vqCol(vOP, lobe, dn), 0.85); diffuseColor.rgb = pow(lc0, vec3(2.2));
+      { float fg=vAw.y; vec3 f3=fg+vec3(0.0,dFdx(fg),dFdy(fg)); bh -= f3*f3*(3.0-f3)*1.7; diffuseColor.rgb *= mix(vec3(1.0),vec3(0.34,0.2,0.2),smoothstep(0.45,1.05,fg)); }   // the fissure: two rounded edges with a shadow between them (tools/fissure.py)
       diffuseColor.rgb *= 0.45+0.55*ao; rk=0.03;
       if(uHi[lobe]>0.0) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0,0.7,0.1)*(0.5+0.5*ao), 0.55*uHi[lobe]*(0.75+0.25*sin(uT*5.0)));
       if(uSee>0.5){ diffuseColor.a *= 0.32; }`;
     else if (cat === 'air' || cat === 'trach') body += `
       int lc=int(vAw.x*255.0+0.5); float rings = 0.5+0.5*sin(vOP.y*${cat === 'trach' ? '13.0' : '9.0'} + vOP.x*2.0);
-      diffuseColor.rgb *= 0.86 + 0.16*smoothstep(0.2,0.8,rings); bh = rings*0.8; rk=0.04;
+      diffuseColor.rgb *= 0.86 + 0.16*smoothstep(0.2,0.8,rings); float rp = vOP.y*${cat === 'trach' ? '13.0' : '9.0'} + vOP.x*2.0; bh = (0.5+0.5*sin(rp + vec3(0.0,dFdx(rp),dFdy(rp))))*0.8; rk=0.04;
       float mu = uMuc[lc]; if(mu>0.0) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.74,0.72,0.32), mu*0.85);
       diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86,0.42,0.4), uSpasm*0.6*smoothstep(0.1,0.5,vAw.y));
       diffuseColor.rgb *= 0.45+0.55*ao;
       if(uTeach>0.5) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.97,0.95,0.9), 0.5);`;
     else if (cat === 'pa' || cat === 'pv') body += `
-      float nz=vn(vOP*5.0); diffuseColor.rgb *= 0.9+0.2*nz; diffuseColor.rgb *= 0.45+0.55*ao; bh=nz*0.4; rk=0.02;
+      float nz=vn(vOP*5.0); diffuseColor.rgb *= 0.9+0.2*nz; diffuseColor.rgb *= 0.45+0.55*ao; ${grain('vOP*5.0', 0.4, 0.02)}
       if(uTeach>0.5) diffuseColor.rgb = ${cat === 'pa' ? 'vec3(0.25,0.42,0.95)' : 'vec3(0.92,0.25,0.22)'}*(0.5+0.5*ao);`;
     else if (cat === 'heart') body += `
       float nz=vn(vOP*6.0)*0.6+vn(vOP*14.0)*0.4; float fm=smoothstep(0.62,0.85,(1.0-ao)*0.9+vn(vOP*1.6+2.0)*0.3);
       diffuseColor.rgb = mix(diffuseColor.rgb*(0.85+0.25*nz), vec3(0.78,0.6,0.28)*(0.85+0.3*vn(vOP*9.0)), fm*0.75);
-      diffuseColor.rgb *= 0.4+0.6*ao; bh = nz*0.6 + fm*vn(vOP*9.0); rk=0.035;`;
+      diffuseColor.rgb *= 0.4+0.6*ao; ${grain('vOP*6.0', 0.6, 0.035)}`;
     else if (['diaph', 'icm', 'acc', 'abd'].includes(cat)) body += `
 
 #ifdef R3D_TONE
       diffuseColor.rgb *= 0.94;   // the fibers are drawn by real3d.js
 #else
       float st = 0.5+0.5*sin(dot(vOP, vec3(${cat === 'diaph' ? '2.0,1.0,3.0' : '1.0,9.0,2.0'})*2.4) + 2.0*vn(vOP*2.0));
-      diffuseColor.rgb *= 0.82+0.24*st; bh=st*0.7; rk=0.03;
+      diffuseColor.rgb *= 0.82+0.24*st; bh=vec3(st,st+dFdx(st),st+dFdy(st))*0.7; rk=0.03;
 #endif
       ${cat === 'diaph' ? 'float tend=smoothstep(4.5,1.5,length(vOP.xz-vec2(0.5,1.0))); diffuseColor.rgb=mix(diffuseColor.rgb, vec3(0.86,0.82,0.74), tend*0.8);\n#define R3D_SOFT tend\n' : ''}
       ${cat === 'acc' ? 'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0,0.25,0.15), uAcc*(0.35+0.45*uInsp));' : ''}
       ${cat === 'abd' ? 'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0,0.25,0.15), uAbd*(0.3+0.5*(1.0-uInsp)));' : ''}
       diffuseColor.rgb *= 0.45+0.55*ao;`;
     else if (['rib', 'vert', 'bone', 'cart', 'cart_l'].includes(cat)) body += `
-      float nz=vn(vOP*7.0); diffuseColor.rgb *= 0.88+0.18*nz; diffuseColor.rgb *= 0.4+0.6*ao; bh=nz*0.5; rk=0.02;`;
+      float nz=vn(vOP*7.0); diffuseColor.rgb *= 0.88+0.18*nz; diffuseColor.rgb *= 0.4+0.6*ao; ${grain('vOP*7.0', 0.5, 0.02)}`;
     else if (cat === 'pleura') body += `
       int sd = vOP.x<0.0?0:1; float lv = sd==0?uFlu.x:uFlu.y; float ft = sd==0?uFluT.x:uFluT.y; float px = sd==0?uCol.x:uCol.y;
       if(lv>-90.0 && dot(vWP,uG)<lv){
@@ -292,12 +318,14 @@ function makeMat(cat) {
         float edge = smoothstep(lv-0.25, lv, dot(vWP,uG)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), edge*0.35);
       } else if(px>0.02){ diffuseColor.rgb = vec3(0.65,0.85,1.0); diffuseColor.a = 0.16*min(1.0,px*2.0); }
       else discard;`;
-    else body += `float nz=vn(vOP*5.0); diffuseColor.rgb *= (0.9+0.2*nz)*(0.45+0.55*ao); bh=nz*0.4; rk=0.02;`;
-    if (cat === 'lobe') body += `
-      // cut face of the lung: spongy parenchyma, or CT densities
-      if(!gl_FrontFacing && uCutOn>0.5){ }`;
+    else body += `float nz=vn(vOP*5.0); diffuseColor.rgb *= (0.9+0.2*nz)*(0.45+0.55*ao); ${grain('vOP*5.0', 0.4, 0.02)}`;
+    if (TUBES.has(cat)) body += `
+      // in a slice you look into the open tube: a wet lining that gets darker with depth
+      #define R3D_NOT (!gl_FrontFacing && uCutOn > 0.5)
+      if(R3D_NOT){ float dd=max(dot(vWP,uCut.xyz)+uCut.w,0.0), tr=vAw.z*2.55+0.05; vec3 lin=vec3(${LINING[cat].map(v => Math.pow(v, 2.2).toFixed(3))}); if(uTeach>0.5) lin=mix(lin,diffuseColor.rgb,0.6);
+        diffuseColor.rgb=lin*(0.92+0.16*vn(vOP*6.0))*(0.05+0.95*exp(-dd/(tr*1.5))); rough2=0.32; rk=0.0; }`;
     sh.fragmentShader = HEAD + NOISE + bumpChunk() + (cat === 'lobe' ? PATH : 'uniform float uTeach,uSee,uCT; uniform float uMuc[8]; uniform float uSpasm,uAcc,uInsp,uAbd;')
-      + 'uniform float uCutOn; varying vec4 vAw; varying vec3 vOP; varying vec3 vWP;\n'
+      + 'uniform float uCutOn; uniform vec4 uCut; varying vec4 vAw; varying vec3 vOP; varying vec3 vWP;\n'
       + (cat === 'lobe' ? 'uniform float uSee; uniform vec2 uFlu;\n' : '')
       + (cat === 'pleura' ? 'uniform vec2 uFlu,uFluT,uCol; uniform vec3 uG; uniform float uT;\n' : '')
       + sh.fragmentShader
@@ -322,6 +350,7 @@ export {matFor, makeMat, DEFORM};
 let renderer, scene, camera, controls, root, dirL, envTex, capGroup;
 export const get = () => ({renderer, scene, camera, controls, root, capGroup});
 export const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+const xPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e4);      // the same cut for the extra parts of more3d.js, far away while nothing is cut
 
 function envMap() {
   const sc = new THREE.Scene(); sc.background = new THREE.Color(0x101418);
@@ -334,7 +363,7 @@ export async function init(stage, onProgress) {
   if (!renderer.getContext()) throw new Error('WebGL is not available in this browser');
   noiseHead();
   renderer.debug.onShaderError = (gl, prog, vs, fs) => { const log = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || ''); emit('error', 'Graphics shader failed: ' + log.slice(0, 400)); };
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=750').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=752').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
   renderer.localClippingEnabled = true;
   stage.prepend(renderer.domElement);
@@ -342,14 +371,14 @@ export async function init(stage, onProgress) {
   envTex = envMap(); scene.environment = envTex;
   camera = new THREE.PerspectiveCamera(34, 1, 0.5, 600);
   controls = new OrbitControls(camera, renderer.domElement);
-  window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:null};   // hook for the shared extra anatomy and realism module (anat3d.js)
+  window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:null, clip:[xPlane]};   // hook for the shared extra anatomy and realism module (anat3d.js)
   controls.enableDamping = true; controls.dampingFactor = 0.09; controls.minDistance = 8; controls.maxDistance = 200; controls.rotateSpeed = 0.8;
   scene.add(new THREE.HemisphereLight(0xfff4ee, 0x2a1d1b, 0.6));
   dirL = new THREE.DirectionalLight(0xfff1e6, 1.6); scene.add(dirL); scene.add(dirL.target);
   const rim = new THREE.DirectionalLight(0xbcd4ff, 0.7); rim.position.set(-30, 15, -35); scene.add(rim);
   root = new THREE.Group(); scene.add(root);
   capGroup = new THREE.Group(); scene.add(capGroup);
-  const [meta, lmk] = await Promise.all([fetch('meta.json?v=2').then(r => r.json()), fetch('lmk.json?v=2').then(r => r.json())]);
+  const [meta, lmk] = await Promise.all([fetch('meta.json?v=3').then(r => r.json()), fetch('lmk.json?v=2').then(r => r.json())]);
   S.lmk = lmk;
   for (let k = 0; k < 5; k++) U.uHil.value[k].copy(V3(lmk['hil' + k]));
   U.uHilS.value[0].copy(V3(lmk.hilumR)); U.uHilS.value[1].copy(V3(lmk.hilumL));
@@ -377,14 +406,14 @@ export async function init(stage, onProgress) {
 }
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=750')).unpackMesh('lungs.mpk?v=5', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=752')).unpackMesh('lungs.mpk?v=6', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   try {
-    const res = await fetch('lungs.bin?v=2');
+    const res = await fetch('lungs.bin?v=3');
     const ct = res.headers.get('content-type') || '';
     if (res.ok && !/html|json|text/.test(ct)) { const buf = await readAll(res, onProgress, expect); if (buf.byteLength === expect) return buf; }
   } catch (e) { /* fall through to the packed copy */ }
   onProgress(0.25);
-  const b64 = (await import('./lungsbin.js?v=20')).default; onProgress(0.5);
+  const b64 = (await import('./lungsbin.js?v=21')).default; onProgress(0.5);
   const bin = atob(b64), raw = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) raw[i] = bin.charCodeAt(i);
   if (typeof DecompressionStream === 'undefined') throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
@@ -438,42 +467,67 @@ const CAPGROUPS = [
   {k:'l3', ids:['FMA7370'], kind:0, lobe:3}, {k:'l4', ids:['FMA7371'], kind:0, lobe:4},
   {k:'air', cats:['air', 'trach'], kind:1}, {k:'pa', cats:['pa'], kind:2}, {k:'pv', cats:['pv'], kind:2}, {k:'heart', cats:['heart'], kind:3},
   {k:'great', cats:['aorta', 'cava'], kind:2}, {k:'mus', cats:['diaph', 'icm', 'acc', 'abd', 'eso', 'thymus'], kind:4}, {k:'bone', cats:['rib', 'vert', 'bone', 'cart', 'cart_l'], kind:5}];
-const caps = [];
+const caps = [], lumens = [], OPEN = 64, TUBES = new Set(['air', 'trach', 'pa', 'pv', 'aorta', 'cava']);
+const LINING = {air:[0.86, 0.52, 0.47], trach:[0.86, 0.52, 0.47], pa:[0.62, 0.25, 0.25], pv:[0.60, 0.22, 0.24], aorta:[0.84, 0.58, 0.53], cava:[0.60, 0.32, 0.36]};      // inner lining of the tubes
 const CAPFRAG = `
 uniform vec4 uCutP; uniform float uKind, uLobeI; uniform float uSide; uniform vec2 uFlu; uniform float uPTX;
 varying vec3 vW;
 ${NOISE}
 ${PATH}
+// like vor8, with the way to the middle of the cell (rc) as well
+vec2 vorC(vec3 p, out vec3 g12, out vec3 id, out vec3 rc){ vec3 i=floor(p-0.5), f=p-i, r1=vec3(1.0), r2=vec3(1.0); float d1=9.0, d2=9.0; id=vec3(0.5);
+  for(int k=0;k<8;k++){ vec3 o=vec3(float(k&1),float((k>>1)&1),float((k>>2)&1)), h=rnd3(i+o), r=o+0.5+(h-0.5)*0.75-f; float d=dot(r,r);
+    if(d<d1){ d2=d1; r2=r1; d1=d; r1=r; id=h; } else if(d<d2){ d2=d; r2=r; } }
+  vec2 v=vec2(sqrt(d1),sqrt(d2)); g12=r1/(v.x+1e-4)-r2/(v.y+1e-4); rc=r1; return v; }
+// Cut lung: a wet sponge. The air sacs are open pits between thin pink walls, thin septa divide the lobules, and in the middle of each lobule runs a small
+// airway with a white ring and beside it the branch of the pulmonary artery, both coming from the lung root. h: height at this point, one to the right, one up.
+vec3 sponge(vec3 p, vec3 q, int lobe, float px, out vec3 h, out float lum, out float foam){
+  float n=fbm(p*1.7), a=vn(p*0.8), g=vn(p*0.6+3.0), f=vn(p*9.0); vec3 pa=dFdx(q), pb=dFdy(q), gv, id, rc;
+  vec3 w=0.7*(vec3(a,g,0.5+(fbm(p*2.2)-0.5)*0.45)-0.5)+0.1*(vec3(vn(p*3.1+2.0),vn(p*3.1+8.0),f)-0.5);
+  vec2 v=vorC((p+w)*0.85, gv, id, rc); float e=v.y-v.x, dep=clamp(0.5-dot(p,uG)/16.0,0.0,1.0);
+  vec3 c=mix(vec3(0.63,0.31,0.295), vec3(0.75,0.455,0.425), n); c*=0.95+0.10*id.x; c=mix(c, vec3(0.53,0.225,0.235), 0.26*smoothstep(0.55,0.95,id.y)); c=mix(c, vec3(0.47,0.155,0.17), smoothstep(0.35,1.0,dep)*0.6); c*=0.86+0.28*vn(p*0.45+7.0);
+  h=vec3(0.0); foam=0.0;
+  // passages between the air sacs, about 1 mm, and the air sacs themselves, a quarter of that
+  float k1=1.0-smoothstep(0.03,0.075,px), k2=1.0-smoothstep(0.009,0.022,px); vec3 g1, i1; vec3 qb=TILT*(q+0.09*(vec3(vn(q*4.1),vn(q*4.1+7.0),vn(q*4.1+17.0))-0.5)); pa=TILT*pa; pb=TILT*pb;
+  if(k1>0.0){ vec2 v1=vor8(qb*8.5, g1, i1); float open=0.35+0.9*i1.x; vec3 e1=vec3(v1.y-v1.x)+vec3(0.0,dot(g1,pa),dot(g1,pb))*8.5; vec3 pit=smoothstep(0.10,0.62,e1)*open; foam=pit.x*k1;
+    c=mix(c, c*mix(vec3(1.16,1.13,1.12), vec3(0.47,0.27,0.28), pit.x), k1*0.9); h-=pit*0.055*k1; }
+  if(k2>0.0){ vec2 v2=vor8(qb*31.0, g1, i1); vec3 e2=vec3(v2.y-v2.x)+vec3(0.0,dot(g1,pa),dot(g1,pb))*31.0; vec3 pit=smoothstep(0.08,0.6,e2)*(0.4+0.8*i1.y); c=mix(c, c*mix(vec3(1.16,1.12,1.11), vec3(0.60,0.42,0.42), pit.x), k2*0.8); h-=pit*0.014*k2; }
+  // septa between the lobules
+  float sw=0.02+px*1.1, sept=(1.0-smoothstep(sw*0.4,sw,e/0.85*0.6))*min(1.0,0.035/sw), brk=smoothstep(0.25,0.6,vn(p*1.7+21.0));
+  c=mix(c, vec3(0.74,0.55,0.53), sept*(0.08+0.42*brk));
+  // the small airway and its artery
+  vec3 m=rc/0.85-w*0.0, dir=normalize(p-uHil[lobe]+(id-0.5)*7.0), sd=normalize(cross(dir,id-0.5+vec3(0.01,0.02,0.03))); m-=dir*dot(m,dir); float R=0.032+0.030*id.z, edge=px*0.9+0.004;
+  float r1=length(m+sd*0.03); vec3 m2=m-sd*(R*2.0+0.028); m2-=dir*dot(m2,dir); float r2=length(m2), A=R*0.78;
+  vec3 t=c; float far=1.0-0.75*smoothstep(0.02,0.09,px);                    // from far away these small marks get fainter
+  t=mix(t, vec3(0.48,0.19,0.19), (1.0-smoothstep(R*1.5,R*2.3,r1))*0.35);
+  t=mix(t, vec3(0.86,0.76,0.71), 1.0-smoothstep(R*1.32,R*1.32+edge,r1)); lum=1.0-smoothstep(R*0.88,R*0.88+edge,r1); t=mix(t, vec3(0.15,0.045,0.05), lum);
+  t=mix(t, vec3(0.66,0.38,0.36), 1.0-smoothstep(A*1.28,A*1.28+edge,r2)); t=mix(t, vec3(0.20,0.02,0.035), 1.0-smoothstep(A,A+edge,r2));
+  c=mix(c,t,far); h-=0.05*lum*far; return c; }
+// cut muscle: bundles of fibers with thin pale sheets between them
+vec3 fleshCut(vec3 p, vec3 d, float s, float px, vec3 lo, vec3 hi, out vec3 h){ vec3 q=p-d*dot(p,d)*0.86; q+=0.05*(vec3(vn(p*3.0),vn(p*3.0+5.0),vn(p*3.0+9.0))-0.5); vec3 pa=dFdx(q), pb=dFdy(q), g, id;
+  q=TILT*q; pa=TILT*pa; pb=TILT*pb; vec2 v=vor8(q*s, g, id); float e=v.y-v.x, k=1.0-smoothstep(0.02,0.08,px); vec3 f3=vec3(vn(q*s*6.0),vn((q+pa)*s*6.0),vn((q+pb)*s*6.0)); float f=mix(0.5,f3.x*0.6+vn(q*s*14.0)*0.4,k);
+  vec3 c=mix(lo,hi,smoothstep(0.2,0.8,f))*(0.88+0.24*id.x)*(0.88+0.24*vn(p*1.3)); c=mix(c, vec3(0.80,0.50,0.44), (1.0-smoothstep(0.0,0.07+px*s,e))*0.4*mix(0.4,1.0,k)*smoothstep(0.3,0.7,vn(p*2.0+4.0)));
+  h=(f3*0.012+smoothstep(0.0,0.25,vec3(e)+vec3(0.0,dot(g,pa),dot(g,pb))*s)*0.02)*k; return c; }
 void main(){
-  vec3 p=vW; vec3 col; float dn=0.0, rough=0.5, bh=0.0;
-  if(uKind<0.5){                                           // lung parenchyma
-    int lobe=int(uLobeI+0.5); float r2; col=lungBase(p,lobe,1.0,bh,r2);
-    vec2 v=vor(p*3.2); float hole=1.0-smoothstep(0.03,0.09,v.x);               // cut bronchioles and vessels
-    float ring=smoothstep(0.06,0.09,v.x)*(1.0-smoothstep(0.1,0.14,v.x));          // cartilage / wall ring round each airway
-    vec2 vb=vor(p*3.2+vec3(0.21,0.13,0.17)); float art=1.0-smoothstep(0.025,0.06,vb.x);   // pulmonary artery beside each airway
-    vec2 al=vor(p*15.0); float sep=1.0-smoothstep(0.0,0.06,al.y-al.x);           // alveolar walls (septa): a fine sponge
-    vec2 al2=vor(p*34.0); float sep2=1.0-smoothstep(0.0,0.08,al2.y-al2.x);
-    vec2 lob=vor(p*1.15); float isep=1.0-smoothstep(0.0,0.05,lob.y-lob.x);       // interlobular septa
-    col=mix(vec3(0.93,0.7,0.68),vec3(0.97,0.78,0.75),fbm(p*3.0));                 // air spaces
-    col=mix(col, vec3(0.72,0.33,0.35), clamp(sep*0.75+sep2*0.45,0.0,1.0));        // alveolar septa with capillaries
-    col=mix(col, vec3(0.62,0.38,0.4), isep*0.6);
-    col=mix(col, vec3(0.92,0.88,0.82), ring*0.8); col=mix(col, vec3(0.16,0.05,0.06), hole*0.9);
-    col=mix(col, vec3(0.42,0.08,0.12), art*0.85);
-    float sp=vn(p*14.0); col*=0.9+0.15*sp;
-    vec3 c0=col; dn = lungPath(p, lobe, col, rough, bh);
-    if(dn>0.05) col=mix(col, mix(col*0.85, c0*0.6+col*0.4, sep*0.5), 0.5);              // filled alveoli keep a faint outline
-    if(uDiff.w>0.0 && uCT<0.5){                             // emphysema: the walls between the air sacs are gone, holes of all sizes are left, most in the upper lobes
-      float w=uDiff.w*clamp(0.4+0.6*smoothstep(-10.0,8.0,p.y),0.0,1.0), pt=fbm(p*0.55+3.0); vec3 q=p+0.35*vec3(vn(p*1.7),vn(p*1.7+5.0),vn(p*1.7+9.0));
-      vec2 e1=vor(q*1.05), e2=vor(q*2.6+7.0); float t1=mix(0.95,0.16,clamp(w*1.25-0.55+0.9*(pt-0.5),0.0,1.0)), t2=mix(0.9,0.12,clamp(w*1.2-0.25+0.8*(vn(p*0.9)-0.5),0.0,1.0));
-      float b1=smoothstep(t1,t1+0.07,e1.y-e1.x), b2=smoothstep(t2,t2+0.09,e2.y-e2.x), cav=max(b1,b2*0.92), rim=max(smoothstep(t1-0.09,t1,e1.y-e1.x)*(1.0-b1),smoothstep(t2-0.12,t2,e2.y-e2.x)*(1.0-b2));
-      vec3 deep=mix(vec3(0.34,0.17,0.16),vec3(0.17,0.08,0.08),smoothstep(0.0,0.5,max(e1.y-e1.x-t1,(e2.y-e2.x-t2)*0.8))); col=mix(col, vec3(0.9,0.72,0.68), rim*0.6); col=mix(col, deep, cav*0.93); }
+  vec3 p=vW, col, bh=vec3(0.0), hc=vec3(0.0); float dn=0.0, rough=0.5, wet=0.55, px=length(fwidth(p));
+  if(uKind<0.5){                                           // lung
+    int lobe=int(uLobeI+0.5); float hole, foam; vec3 q=p; col=sponge(p, q, lobe, px, hc, hole, foam); vec3 c0=col; float sp=vn(p*14.0);
+    dn = lungPath(p, lobe, col, rough, bh);
+    if(dn>0.05){ float k=clamp(dn,0.0,1.0); col*=mix(1.0, 0.92+0.16*fbm(p*9.0), k); col=mix(col, col*(c0/(dot(c0,vec3(0.333))+0.02)*0.45), 0.25*(1.0-0.6*k)); col=mix(col, c0, hole*0.7); hc*=1.0-0.75*k; }              // filled air sacs keep a faint outline
+    if(uDiff.w>0.0 && uCT<0.5){                             // emphysema: the walls between the air sacs are gone, holes of all sizes are left, most in the upper lobes (half cells with straight sides, half round bubbles)
+      float w=uDiff.w*clamp(0.4+0.6*smoothstep(-10.0,8.0,p.y),0.0,1.0), pt=fbm(p*0.55+3.0); vec3 q=TILT*(p+0.35*vec3(vn(p*1.7),vn(p*1.7+5.0),vn(p*1.7+9.0))), qa=dFdx(q), qb=dFdy(q), ga, gb, g1, g2;
+      vec2 e1=vor(q*1.05,ga,g1), e2=vor(q*2.6+7.0,gb,g2); g1=g1*0.55-ga*0.62; g2=g2*0.55-gb*0.62; float t1=mix(0.95,0.22,clamp(w*1.25-0.55+0.9*(pt-0.5),0.0,1.0)), t2=mix(0.9,0.19,clamp(w*1.2-0.25+0.8*(vn(p*0.9)-0.5),0.0,1.0));
+      vec3 y1=vec3((e1.y-e1.x)*0.55+(0.72-e1.x)*0.62)+vec3(0.0,dot(g1,qa),dot(g1,qb))*1.05, y2=vec3((e2.y-e2.x)*0.55+(0.72-e2.x)*0.62)+vec3(0.0,dot(g2,qa),dot(g2,qb))*2.6;
+      float b1=smoothstep(t1,t1+0.07,y1.x), b2=smoothstep(t2,t2+0.09,y2.x), cav=max(b1,b2*0.92), rim=max(smoothstep(t1-0.09,t1,y1.x)*(1.0-b1),smoothstep(t2-0.12,t2,y2.x)*(1.0-b2));
+      vec3 deep=mix(vec3(0.42,0.21,0.19),vec3(0.13,0.055,0.055),smoothstep(0.0,0.42,max(y1.x-t1,(y2.x-t2)*0.8))); col=mix(col, vec3(0.88,0.68,0.63), rim*0.55); col=mix(col, deep, cav*0.95); hc*=1.0-cav;
+      hc-=(smoothstep(t1,t1+0.4,y1)*0.22+smoothstep(t2,t2+0.4,y2)*0.10*(1.0-b1)); }
     if(uVQon>0.5) col=mix(col, vqCol(p, lobe, dn), 0.8);
     if(uCT>0.5){ float hu=-0.85+0.95*max(dn,0.0)+0.1*hole+0.06*(sp-0.5); hu=dn<0.0?-0.97:hu; col=vec3(clamp(0.5+0.5*hu,0.0,1.0)); }
-  } else if(uKind<1.5){ col=vec3(0.92,0.88,0.8); if(uCT>0.5) col=vec3(0.02); }                     // cartilage ring / airway wall
-  else if(uKind<2.5){ col=vec3(0.3,0.06,0.08); if(uCT>0.5) col=vec3(0.62); }                       // vessel full of blood
-  else if(uKind<3.5){ col=mix(vec3(0.55,0.12,0.1),vec3(0.65,0.2,0.16),vn(p*8.0)); if(uCT>0.5) col=vec3(0.6); }   // heart muscle
-  else if(uKind<4.5){ col=vec3(0.6,0.18,0.14)*(0.85+0.3*vn(p*6.0)); if(uCT>0.5) col=vec3(0.58); }    // muscle
-  else if(uKind<5.5){ col=mix(vec3(0.93,0.88,0.76),vec3(0.7,0.45,0.35),smoothstep(0.3,0.7,vn(p*5.0))*0.4); if(uCT>0.5) col=vec3(0.97); }  // bone
+  } else if(uKind<1.5){ float m=smoothstep(0.35,0.62,vn(p*3.4)); vec3 n3=vec3(vn(p*21.0),vn((p+dFdx(p))*21.0),vn((p+dFdy(p))*21.0)); hc=n3*0.006; col=mix(vec3(0.78,0.50,0.46),vec3(0.90,0.87,0.82),m)*(0.92+0.12*n3.x); if(uCT>0.5) col=vec3(0.02); }    // wall of an airway: plates of cartilage in pink tissue
+  else if(uKind<2.5){ float f=vn(p*vec3(23.0)); col=mix(vec3(0.72,0.44,0.39),vec3(0.86,0.66,0.58),f*0.7+0.3*vn(p*6.0)); if(uCT>0.5) col=vec3(0.62); }                       // wall of a vessel
+  else if(uKind<3.5){ vec3 c0=p-vec3(1.6,-2.6,2.2), ax=normalize(vec3(0.62,-0.62,0.48)), t=normalize(cross(ax,c0)+0.35*ax*sin(length(c0)*2.4)); col=fleshCut(p,t,4.2,px,vec3(0.36,0.075,0.065),vec3(0.62,0.17,0.135),hc); if(uCT>0.5) col=vec3(0.6); }   // heart muscle
+  else if(uKind<4.5){ vec3 t=normalize(vec3(p.x*0.4+0.01,1.0,p.z*0.2)); col=fleshCut(p,t,4.6,px,vec3(0.40,0.085,0.07),vec3(0.66,0.21,0.16),hc); if(uCT>0.5) col=vec3(0.58); }    // muscle
+  else if(uKind<5.5){ vec3 g, id, pa=TILT*dFdx(p), pb=TILT*dFdy(p); vec2 v=vor8(TILT*(p+0.08*(vec3(vn(p*4.0),vn(p*4.0+5.0),vn(p*4.0+9.0))-0.5))*8.0,g,id); vec3 e=vec3(v.y-v.x)+vec3(0.0,dot(g,pa),dot(g,pb))*8.0; float k=1.0-smoothstep(0.03,0.09,px); vec3 pit=smoothstep(0.12,0.5,e); hc=-pit*0.05*k; col=mix(vec3(0.70,0.47,0.38), mix(vec3(0.92,0.85,0.72),vec3(0.42,0.13,0.10),pit.x), k)*(0.92+0.16*vn(p*2.0)); if(uCT>0.5) col=vec3(0.97); }  // spongy bone with red marrow
   else if(uKind>6.5){                                      // CT only: the rest of the chest (skin, fat, muscle, mediastinum, blood in the heart)
     if(uCT<0.5) discard;
     float y=p.y; float ax=mix(15.6,17.2,smoothstep(-14.0,6.0,y)); ax=mix(ax,21.5,smoothstep(9.5,14.5,y)); float bz=mix(11.8,12.6,smoothstep(-14.0,2.0,y)); bz=mix(bz,9.0,smoothstep(11.0,17.0,y));
@@ -493,27 +547,35 @@ void main(){
     else if(uPTX>0.0 || uCT>0.5){ col=vec3(0.03); if(uCT<0.5) col=vec3(0.06,0.08,0.1); }
     else discard;
   }
-  if(uKind>0.5 && uKind<2.5 && uCT<0.5){ }
-  float lum = 0.7 + 0.3*max(0.0, dot(normalize(vec3(0.3,0.8,0.5)), -uCutP.xyz));
-  gl_FragColor = vec4(pow(col*(uCT>0.5?1.0:lum), vec3(2.2)), 1.0);
+  if(uKind>5.5 && uKind<6.5) wet=0.0;
+  col=pow(col, vec3(2.2));
+  if(uCT<0.5){                                             // light on the cut face: from the upper left of the viewer, with the film of a wet specimen
+    vec3 N=-uCutP.xyz, V=normalize(cameraPosition-p), dx=dFdx(p), dy=dFdy(p); if(dot(N,V)<0.0) N=-N; vec3 r1=cross(dy,N), r2=cross(N,dx); float det=dot(dx,r1); vec3 g=sign(det)*((hc.y-hc.x)*r1+(hc.z-hc.x)*r2);
+    N=normalize(abs(det)*N-g); vec3 L=normalize((vec4(-0.42,0.62,0.66,0.0)*viewMatrix).xyz), L2=normalize((vec4(0.75,0.25,0.5,0.0)*viewMatrix).xyz), H=normalize(L+V), H2=normalize(L2+V); float d1=max(dot(N,L),0.0), d2=max(dot(N,L2),0.0);
+    col*=vec3(0.34,0.32,0.33)+vec3(0.98,0.95,0.90)*d1+vec3(0.16,0.18,0.22)*d2;
+    float s1=pow(max(dot(N,H),0.0),70.0), s2=pow(max(dot(N,H2),0.0),40.0), s3=pow(max(dot(N,H),0.0),11.0); col+=wet*(vec3(0.30,0.29,0.28)*s1+vec3(0.06,0.07,0.09)*s2+vec3(0.035)*s3); }
+  gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>
 }`;
 export function buildCaps() {
+  // bits 0 to 5: cut faces, bit 6: the inside of open tubes, bit 7 belongs to the outline of a picked part (selglow.js)
+  const stMat = (mm, b, inner) => { const s = mm.clone(), code = mm.onBeforeCompile, key = mm.customProgramCacheKey; s.onBeforeCompile = !inner ? code : (sh, r) => { code.call(s, sh, r); sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#define R3D_INNER\n#include <begin_vertex>'); };
+    s.customProgramCacheKey = !inner ? key : () => key.call(mm) + '-in';
+    Object.assign(s, {colorWrite:false, depthWrite:false, depthTest:false, side:THREE.DoubleSide, transparent:false, opacity:1, stencilWrite:true, stencilRef:0,
+      stencilFunc:THREE.AlwaysStencilFunc, stencilFail:THREE.KeepStencilOp, stencilZFail:THREE.InvertStencilOp, stencilZPass:THREE.InvertStencilOp, stencilWriteMask:b,
+      clippingPlanes:[clipPlane]}); return s; };
+  for (const m of S.meshes) if (TUBES.has(m.userData.cat)) { const s = new THREE.Mesh(m.geometry, stMat(m.material, OPEN, true)); s.renderOrder = 80; s.userData.src = m; s.visible = false; root.add(s); lumens.push(s); }
   CAPGROUPS.forEach((G, gi) => {
     const meshes = S.meshes.filter(m => (G.ids && G.ids.includes(m.userData.id)) || (G.cats && G.cats.includes(m.userData.cat)));
     if (!meshes.length) return;
-    const b = 1 << (gi % 7), order = 100 + Math.floor(gi / 7) * 50;
-    const stMat = mm => { const s = mm.clone(); s.onBeforeCompile = mm.onBeforeCompile; s.customProgramCacheKey = mm.customProgramCacheKey;
-      Object.assign(s, {colorWrite:false, depthWrite:false, depthTest:false, side:THREE.DoubleSide, transparent:false, opacity:1, stencilWrite:true, stencilRef:0,
-        stencilFunc:THREE.AlwaysStencilFunc, stencilFail:THREE.KeepStencilOp, stencilZFail:THREE.InvertStencilOp, stencilZPass:THREE.InvertStencilOp, stencilWriteMask:b,
-        clippingPlanes:[clipPlane]}); return s; };
-    const shadows = meshes.map(m => { const s = new THREE.Mesh(m.geometry, stMat(m.material)); s.renderOrder = order + gi; s.userData.src = m; s.visible = false; root.add(s); return s; });
+    const b = 1 << (gi % 6), order = 100 + Math.floor(gi / 6) * 50;
+    const shadows = meshes.map(m => { const s = new THREE.Mesh(m.geometry, stMat(m.material, b)); s.renderOrder = order + gi; s.userData.src = m; s.visible = false; root.add(s); return s; });
     const kind = G.kind, back = kind === 0 || kind === 6;
     const cm = new THREE.ShaderMaterial({uniforms:Object.assign({}, U, {uCutP:U.uCut, uKind:{value:kind}, uLobeI:{value:G.lobe || 0}, uSide:{value:G.side || 0}, uPTX:PTXU}),
       vertexShader:'varying vec3 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
       fragmentShader:HEAD + CAPFRAG, depthWrite:true, depthTest:true, depthFunc:THREE.LessEqualDepth,
-      stencilWrite:true, stencilRef:0, stencilFunc:THREE.NotEqualStencilFunc, stencilFuncMask:b, stencilWriteMask:b,
-      stencilFail:THREE.ReplaceStencilOp, stencilZFail:THREE.ReplaceStencilOp, stencilZPass:THREE.ReplaceStencilOp,
+      stencilWrite:true, stencilRef:b, stencilFunc:THREE.EqualStencilFunc, stencilFuncMask:b | OPEN, stencilWriteMask:b,
+      stencilFail:THREE.ZeroStencilOp, stencilZFail:THREE.ZeroStencilOp, stencilZPass:THREE.ZeroStencilOp,
       polygonOffset:true, polygonOffsetFactor:back ? 1 : -1, polygonOffsetUnits:back ? 1 : -1});
     const cap = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), cm); cap.renderOrder = order + 30 + gi; cap.visible = false;
     capGroup.add(cap); caps.push({G, shadows, cap, meshes, kind});
@@ -532,14 +594,14 @@ export function setCut(on, n, d, name) {
   if (!caps.length) buildCaps();
   clipPlane.normal.copy(S.cut.n); clipPlane.constant = S.cut.d;
   for (const m of S.meshes) { m.material.clippingPlanes = on ? [clipPlane] : null; }
-  if (window.__X3D) window.__X3D.clip = on ? [clipPlane] : null;   // extra parts that load later are cut as well
+  xPlane.copy(clipPlane); if (!on) xPlane.constant = 1e4;
   for (const k in MATS) { MATS[k].clippingPlanes = on ? [clipPlane] : null; MATS[k].needsUpdate = true; }
   U.uCutOn.value = on ? 1 : 0;
   placeCaps(); syncCaps();
   emit('cut');
 }
 export function setCT(on) { S.ct = !!on; U.uCT.value = S.ct ? 1 : 0; if (caps.length) syncCaps(); emit('ct'); }
-export function moveCut(d) { S.cut.d = d; clipPlane.constant = d; placeCaps(); }
+export function moveCut(d) { S.cut.d = d; clipPlane.constant = d; if (S.cut.on) xPlane.constant = d; placeCaps(); }
 function placeCaps() {
   const p = clipPlane.coplanarPoint(new THREE.Vector3());
   U.uCut.value.set(clipPlane.normal.x, clipPlane.normal.y, clipPlane.normal.z, clipPlane.constant);
@@ -555,6 +617,7 @@ export function syncCaps() {
     c.cap.visible = S.cut.on && vis;
     c.shadows.forEach(s => { s.visible = S.cut.on && (c.kind === 6 ? vis : wall || s.userData.src.visible); });
   }
+  for (const s of lumens) s.visible = S.cut.on && !fl && s.userData.src.visible;       // a CT slice shows air black and contrast white instead
   if (bodyCap) bodyCap.visible = fl;
   hideExtras(fl);
 }
@@ -582,7 +645,7 @@ export function setView(name, now, dist) {
   const v = VIEWS[name]; if (!v) return;
   flyTo(v.tgt ? V3(v.tgt) : new THREE.Vector3(0, 0, 0), new THREE.Vector3(...v.dir).normalize(), dist || defaultDist(), now);
 }
-export function defaultDist() { const a = camera.aspect; return a < 0.8 ? 62 : a < 1.2 ? 70 : 66; }
+export function defaultDist() { const a = camera.aspect, k = Math.tan(camera.fov * Math.PI / 360) * 2; return a < 1.2 ? Math.max(32 / (k * a), 33 / k) : 66; }      // both lungs across the screen (32 cm), on an upright one as well
 export function flyTo(target, dir, dist, now) {
   const toPos = target.clone().addScaledVector(dir.clone().normalize(), dist);
   if (Math.abs(dir.clone().normalize().y) > 0.97) toPos.z += 0.05;
