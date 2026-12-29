@@ -1,10 +1,15 @@
 // 📈 EKG section of the heart simulator: a live rhythm strip under the beating 3D heart.
 // The strip and the heart run from the same beat list (rhythm.js), so tapping a beat freezes the strip and replays that one
 // beat slowly on the heart. Three ways to use it: Learn (library), Read it (five guided steps), Name it (scored practice).
-// Files: ekgrhythms.js (rhythms, criteria, treatment), ekg3d.js (marks on the heart). Opens from the 📈 EKG tab or ?ekg=<rhythm id>.
+// Files: ekgrhythms.js (rhythms, criteria, treatment), ekgstage.js (the cut-open heart with the wave on its muscle: ekgmap.js, ekgwire.js, ekgflow.js),
+// ekglearn.js + ekgsteps.js (the steps of Learn), ekgstory.js (how a rhythm starts and stops), ekg3d.js (the see-through heart with marks, where the cut heart cannot be drawn).
+// Opens from the 📈 EKG tab or ?ekg=<rhythm id>.
 import {Engine, EXTRA} from './rhythm.js?v=750';
 import {EKG, BY, GROUPS, LEVEL, STEPS, misread} from './ekgrhythms.js?v=750';
 import * as H3 from './ekg3d.js?v=750';
+import * as ES from './ekgstage.js?v=750';
+import * as EL from './ekglearn.js?v=750';
+import {story} from './ekgstory.js?v=750';
 import {twelve, twelveAt} from './ekg12.js?v=750';
 import {phasesOf, ODD} from './ekgphase.js?v=750';
 
@@ -26,20 +31,26 @@ const cal = {a:null, b:null};
 const vitals = x => { const [s, d] = x.bp || [118, 72], hr = x.hr, low = s < 60, co = low ? Math.max(0.3, s / 60) : Math.min(5.6, 5.2 * (s / 118)); return {hr, sbp:s, dbp:d, cvp:low ? 10 : 6, pas:24, pad:10, paop:10, co, ci:co / 1.8, svr:1150, svo2:low ? 35 : 70, spo2:low ? 78 : 97, rr:14}; };
 // a fast heart opens in slow motion, so that the eye can follow the wave: 1 = real time
 const paceOf = x => x.hr >= 140 || ['vt', 'svt', 'tdp', 'pmvt'].includes(x.r) ? 0.2 : x.hr >= 100 || ['flut4', 'flutv', 'nsvt', 'vf', 'vffine'].includes(x.id) ? 0.5 : 1;
-function run(x, hide) {
+let see3 = false;   // true: the cut heart cannot be drawn here, so the see-through heart with its marks takes over
+/** The heart above the strip. o: {view, labels, path, now}; without it the view that fits the rhythm. */
+function heart3(x, hide, o) {
+  if (see3) { H3.show(x, hide); return; } H3.show(null);
+  ES.open(x, Object.assign(hide ? {view:'four'} : {view:ES.viewOf(x), labels:ES.namesOf(x), path:!!x.f?.path || x.f?.loop === 'avrt'}, o)).then(ok => { if (ok || !on) return; see3 = true; ES.close(); sim.S.layer.cond = true; sim.setCond(true); if (!sim.S.see) sim.toggleSee(true); zoom(); H3.show(x, hide); });
+}
+function run(x, hide, still) {
   cur = x; mystery = !!hide; unfreeze(); sim.dropFocus(); speed(paceOf(x));
   mine = {rhythm:x.r, hr:x.hr, vit:vitals(x), mods:Object.assign({}, x.m || {}), dev:hide ? [] : x.dev || []};
-  setState(true); buf.gen = -1; opt.cal = false; cal.a = cal.b = null; H3.show(x, hide); chipText(); phaseRow(); syncBar(); caption();
+  setState(true); buf.gen = -1; opt.cal = false; cal.a = cal.b = null; marksAt = []; if (!still) heart3(x, hide); chipText(); phaseRow(); syncBar(); caption();
   if (eng.t < 12) buf.gen = -1;
 }
 const chipText = () => { const c = $('#chip'); if (c) c.textContent = mystery ? 'Which rhythm is this?' : cur.name; };
 function enter() {
   if (on || !sim) return; on = true; document.body.classList.add('ekg'); document.body.classList.remove('drawer', 'solo', 'big', 'full');
-  back = {see:sim.S.see, cond:!!sim.S.layer.cond}; sim.S.layer.cond = true; sim.setCond(true); if (!sim.S.see) sim.toggleSee(true);
-  sim.goView('front'); zoom(); play(true); run(cur, mystery); draw(); fitSoon();
+  back = {see:sim.S.see, cond:!!sim.S.layer.cond}; if (see3) { sim.S.layer.cond = true; sim.setCond(true); if (!sim.S.see) sim.toggleSee(true); zoom(); }
+  sim.goView('front'); play(true); run(cur, mystery); draw(); fitSoon(); setTimeout(() => ES.aim(true), 320);
 }
 function exit() {
-  if (!on) return; unfreeze(); on = false; document.body.classList.remove('ekg'); H3.show(null); mystery = false;
+  if (!on) return; unfreeze(); on = false; document.body.classList.remove('ekg', 'eklearn', 'ektools'); H3.show(null); ES.close(); mystery = false; LX = null; marksAt = [];
   sim.setCond(back.cond); if (sim.S.see !== back.see) sim.toggleSee(back.see); speed(1);
   if (sim.st === mineSt) sim.restoreCase();   // a newly picked case has already set its own state
   sim.goView(sim.cur?.view || 'front'); fitSoon();
@@ -66,7 +77,7 @@ function buildDock() {
     el('div', {class:'ekcalr', role:'group', 'aria-label':'Put the calipers on'}, el('span', {}, 'Put the calipers on:'), CALS.map(([k, t]) => el('button', {type:'button', class:'ekb', 'data-cl':k, on:{click:() => { if (!calTo(k)) capEl.replaceChildren(NOCAL[k]); }}}, t))),
     el('div', {class:'ekph'}),
     cv = el('canvas', {id:'ekc', tabindex:'0', role:'img', 'aria-label':'Live rhythm strip. Tap a beat to replay it slowly on the heart.'}), capEl = el('div', {class:'ekcap', 'aria-live':'polite'}));
-  $('.stagecol').append(d); ctx = cv.getContext('2d');
+  $('.stagecol').append(d); ctx = cv.getContext('2d'); $('#stage').append(el('div', {id:'ekkey'}, [['#ffc23d', 'Firing now'], ['#4a5fd6', 'Asleep'], ['#b3262b', 'Awake, ready']].map(([c, t]) => el('span', {}, el('i', {style:'background:' + c}), t))));
   cv.addEventListener('pointerdown', e => { const t = tAt(e); scrub = {x:e.clientX, t, moved:false, id:e.pointerId}; if (opt.cal) { scrub.cal = Math.abs(t - cal.a) < Math.abs(t - cal.b) ? 'a' : 'b'; } });
   cv.addEventListener('pointermove', e => { if (!scrub || e.pointerId !== scrub.id) return; if (!scrub.moved && Math.abs(e.clientX - scrub.x) < 5) return;
     if (!scrub.moved) { scrub.moved = true; try { cv.setPointerCapture(e.pointerId); } catch (_) {} freeze(); }
@@ -168,6 +179,14 @@ function fill() {
   for (let j = buf.k1 + 1; j <= k; j++) { const t = j * dt, i = ((j % N) + N) % N; buf.L.II[i] = eng.ecg(t, 'II'); buf.L.V1[i] = eng.ecg(t, 'V1'); buf.L.art[i] = eng.art(t); }
   buf.k1 = k; buf.gen = eng.gen;
 }
+// what a step points at on its strip: a distance between two moments, or one moment. M: {a, z, t: words}
+let marksAt = [], slower = 1;
+function pointOut(S, y1) {
+  const {c, w, t0, mm} = S, X = t => (t - t0) * 25 * mm, tight = w < 520, f = tight ? 12.5 : 14; c.font = `700 ${f}px system-ui,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; const rows = [-99, -99];
+  for (const m of marksAt) { const a = X(m.a), z = m.z == null ? a : X(m.z), mid = (a + z) / 2, tw = c.measureText(m.t).width + 12; if (z < 0 || a > w) continue; let x = Math.max(tw / 2 + 2, Math.min(w - tw / 2 - 2, mid)), r = rows[0] < x - tw / 2 ? 0 : rows[1] < x - tw / 2 ? 1 : -1; if (r < 0) { x = rows[0] + tw / 2 + 2; r = 0; } rows[r] = x + tw / 2 + 4; const ty = y1 - 11 - r * 21, by = y1 - 27 - (rows[1] > 0 || r ? 21 : 0);
+    c.strokeStyle = '#ffe14a'; c.lineWidth = 2; c.beginPath(); if (m.z != null) { c.moveTo(a, by - 7); c.lineTo(a, by + 5); c.moveTo(a, by); c.lineTo(z, by); c.moveTo(z, by - 7); c.lineTo(z, by + 5); } else { c.moveTo(a, ty - 9); c.lineTo(a, by - 20); c.moveTo(a - 4, by - 14); c.lineTo(a, by - 21); c.lineTo(a + 4, by - 14); } c.stroke();
+    c.fillStyle = 'rgba(28,24,4,.93)'; c.beginPath(); c.roundRect(x - tw / 2, ty - 10, tw, 20, 6); c.fill(); c.fillStyle = '#ffe98a'; c.fillText(m.t, x, ty + 0.5); }
+}
 let mag = 1;   // 2 = magnified paper, for measuring one beat (lessons)
 const mmOf = w => { const long = w < 520 && GAP.includes(cur.id); return Math.max(long ? 2.3 : 2.9, Math.min(5.2, w / (25 * (long ? 6.2 : w < 520 ? 4.6 : 7)))) * mag; };   // a phone: smaller paper where a whole pause has to fit
 const win = () => Math.min(10.4, (W || 700) / (25 * mmOf(W || 700)));
@@ -223,7 +242,7 @@ function draw() {
   const r = cv.getBoundingClientRect(); if (r.width < 60 || r.height < 40) return;
   const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(r.width), h = Math.round(r.height), mm = mmOf(w);
   if (w !== W || h !== HH || !grid) { W = w; HH = h; cv.width = w * dpr; cv.height = h * dpr; grid = document.createElement('canvas'); grid.width = w * dpr; grid.height = h * dpr; const g = grid.getContext('2d'); g.scale(dpr, dpr); paper(g, w, h, mm); }
-  if (replay) { const len = Math.max(phase && phase !== 'x' ? 1500 : 0, (replay.b - replay.a) / 0.22 * 1000), k = (performance.now() - replay.at) % (len + 500); tHead = replay.a + Math.min(1, k / len) * (replay.b - replay.a); }
+  if (replay) { const len = (replay.ms || Math.max(phase && phase !== 'x' ? 1500 : 0, (replay.b - replay.a) / 0.22 * 1000)) * slower, k = (performance.now() - replay.at) % (len + (replay.rest ?? 500)); tHead = replay.a + Math.min(1, k / len) * (replay.b - replay.a); }
   fill(); const c = ctx, t1 = eng.t, t0 = t1 - win(), S = {c, w, mm, t0, t1, E:eng, qw:qrsW}; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(grid, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0);
   const lad = show('lad') ? Math.min(54, h * 0.24) : 0, art = opt.pulse ? Math.min(46, h * 0.2) : 0, two = opt.v1 || (cur.v1 && h > 200), eh = h - lad - art, lh = two ? eh / 2 : eh, X = t => (t - t0) * 25 * mm;
   if (show('lab')) marksOn(S, lad, lad + eh);
@@ -234,7 +253,7 @@ function draw() {
   const mv = Math.min(mm * 10, lh * (mag > 1 ? 0.46 : 0.36));
   c.save(); c.beginPath(); c.rect(0, lad, w, eh); c.clip(); trace('II', lad + lh * 0.62, mv, '#eaf4f7', 1.9); if (two) trace('V1', lad + lh * 1.5, mv, '#eaf4f7', 1.9); c.restore();
   c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '700 13px system-ui,sans-serif'; c.fillStyle = '#9fe3f2'; c.fillText('II', 6, lad + lh * 0.62 + 18); if (two) c.fillText('V1', 6, lad + lh * 1.5 + 18);
-  if (show('lab')) tags(S, lad + eh - (show('meas') ? 34 : 12)); if (show('meas')) measures(S, lad + eh - 23);
+  if (show('lab') && !LX) tags(S, lad + eh - (show('meas') ? 34 : 12)); if (show('meas')) measures(S, lad + eh - 23); if (marksAt.length && !opt.cal) pointOut(S, lad + eh);
   if (art) { const y = h - art; c.fillStyle = '#0b0f13'; c.fillRect(0, y, w, art); c.save(); c.beginPath(); c.rect(0, y, w, art); c.clip(); if (++artN % 12 === 1) { let a = 1e9, z = -1e9; const B = buf.L.art, {dt, N} = buf; for (let j = Math.ceil(t0 / dt); j <= buf.k1; j += 3) { const v = B[((j % N) + N) % N]; if (v < a) a = v; if (v > z) z = v; } artR = [a, z]; }
     const flat = artR[1] - artR[0] < 9, lo = Math.min(20, artR[0] - 6), hi = Math.max(lo + 60, artR[1] + 8), k = (art - 6) / (hi - lo); trace('art', h - 3 + lo * k, k, '#ff6b62', 1.6); c.restore(); c.fillStyle = '#ff8a82'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '600 11.5px system-ui,sans-serif'; const s = flat ? 'Pressure: no pulse' : `Pressure ${Math.round(artR[1])}/${Math.round(artR[0])}`; c.fillStyle = '#0b0f13cc'; c.fillRect(2, y + 1, c.measureText(s).width + 8, 15); c.fillStyle = '#ff8a82'; c.fillText(s, 6, y + 12); }
   if (lad) ladder(S, lad);
@@ -286,7 +305,7 @@ function buildPane() {
     el('details', {class:'small eksrc'}, el('summary', {}, 'Sources and limits'), el('p', {}, 'Criteria and treatment follow the 2025 AHA adult advanced life support guideline and algorithms, the 2018 ACC/AHA/HRS bradycardia and conduction guideline, the 2015 ACC/AHA/HRS supraventricular tachycardia guideline, the 2017 AHA/ACC/HRS ventricular arrhythmia guideline, the 2023 ACC/AHA/ACCP/HRS atrial fibrillation guideline, the AHA/ACCF/HRS recommendations for reading the electrocardiogram, and StatPearls (NIH Bookshelf) for junctional and escape rates.'), el('p', {}, 'The strips are generated by the simulator, so they are cleaner than real recordings. Teaching model, not for clinical decisions. Follow your local protocols.')));
   const rt = $('#p-rhy'); if (rt && !rt.querySelector('.ekgo')) rt.prepend(el('button', {class:'btn ekgo', type:'button', style:'width:100%;margin-bottom:8px;white-space:normal', on:{click:() => document.querySelector('.tab[data-p=ekg]')?.click()}}, '📈 Learn and practice reading these: open the EKG section'));
 }
-function setMode(m, x) { mode = m; hintOn = false; document.querySelectorAll('[data-em]').forEach(b => b.setAttribute('aria-pressed', b.dataset.em === m)); if (m === 'learn') learn(x || (mystery ? BY.nsr : cur)); else if (m === 'read') { rd = null; readNew(); } else quizHome(); }
+function setMode(m, x) { mode = m; hintOn = false; if (m !== 'learn') { LX = null; marksAt = []; document.body.classList.remove('eklearn', 'ektools'); Object.assign(opt, {lab:true, lad:true, meas:false, pulse:true, v1:false}, store.get('heart.ekgopt', {}), {cal:false, beep:false}); } document.querySelectorAll('[data-em]').forEach(b => b.setAttribute('aria-pressed', b.dataset.em === m)); if (m === 'learn') learn(x || (mystery ? BY.nsr : cur)); else if (m === 'read') { rd = null; readNew(); } else quizHome(); }
 const top = () => { pane.scrollTop = 0; };
 const isDone = id => { const s = stats().s['ekg:' + id]; return s && !s[2]; };
 
@@ -302,13 +321,38 @@ function card(x, o) {
 }
 function compare(out, x, y, d, m) { out.innerHTML = ''; out.append(el('b', {}, x.name), still(x), el('b', {}, y.name), still(y), el('p', {}, el('b', {}, 'The difference: '), `in ${low(y.name)}, ${low(d)}`), el('p', {}, el('b', {}, 'What is behind it: '), m), el('button', {class:'btn', type:'button', on:{click:() => { setMode('learn', y); }}}, 'Run this one on the heart')); }
 
-function learn(x) {
-  if (x !== cur || mystery || !mine) run(x, false); else { mystery = false; H3.show(x); chipText(); phaseRow(); syncBar(); }
-  body.innerHTML = ''; const i = EKG.indexOf(x), go = d => { learn(EKG[(i + d + EKG.length) % EKG.length]); top(); };
-  body.append(el('div', {class:'eknav'}, el('button', {class:'btn', type:'button', 'aria-label':'Previous rhythm', on:{click:() => go(-1)}}, '◀'), el('span', {class:'small'}, `${i + 1} of ${EKG.length} · ${GROUPS[x.g]}`), el('button', {class:'btn', type:'button', 'aria-label':'Next rhythm', on:{click:() => go(1)}}, '▶')), card(x));
+// ---- Learn: one step after the other. The strip and the cut heart go to each step together.
+let LX = null, LI = 0;   // the rhythm that is being learned, and its step
+// finds the beat that a step means and lets the strip run on until this part of it stands in the middle. Gives {a, z, b: beat}, in seconds
+function seekPart(st) {
+  const tagged = (g, c) => { let r = null; for (const b of eng.beats) if (b.tag === g && (!r || Math.abs(beatT(b) - beatT(c)) < Math.abs(beatT(r) - beatT(c)))) r = b; return r; };
+  const at = (m, c) => { const [g, k] = m.includes(':') ? m.split(':') : ['', m], b = g ? tagged(g, c) : c; return b && !(/^[qetn]/.test(k) && b.q == null) && !(/^[pP]/.test(k) && b.p == null) ? mark(k, b) : null; };
+  const l0 = () => eng.beats.filter(b => !b.mute && beatT(b) != null).sort((x, y) => beatT(x) - beatT(y)), is = (b, i, l) => st.b === 'odd' ? oddBeat(b, i, l) : st.b === 'P' ? b.p != null && b.q == null : st.b === 'p' ? b.p != null && b.q != null && !b.ect && !b.pv : st.b === 'q' ? b.q != null : b.tag === st.b;
+  for (let n = 0; n < 3000; n++) { const l = l0(); for (let i = 0; i < l.length; i++) { const b = l[i]; if (beatT(b) < eng.t - win() || !is(b, i, l)) continue; const a = at(st.a, b), z = at(st.z, b); if (a == null || z == null) continue; const room = Math.max(0.12, (win() - (z - a)) / 2), w = eng.t - z; if (w >= room - 0.02 && w < room + 0.06) return {a, z, b, at:m => at(m, b), tagged:g => tagged(g, b)}; } eng.step(0.02); }
+  return null;
+}
+/** Shows one step: x is the rhythm that is learned, st the step (ekglearn.js). */
+function showStep(x, st, now) {
+  const X = !st.r || st.r === x.id ? x : BY[st.r] || story(x, st.r), part = st.ph; asking = false; at = ''; mag = 1; grid = null;
+  opt.lab = true; opt.lad = !!st.lad; opt.meas = !!st.meas; opt.pulse = !!st.pulse; opt.v1 = !!st.v1; opt.cal = false; marksAt = [];
+  if (!mine || cur !== X && !(cur.id === X.id && cur.r === X.r) || mystery) run(X, false, true); else { mystery = false; unfreeze(); }
+  heart3(X, false, {view:st.v || ES.viewOf(X), labels:st.l || [], path:st.path ?? (!!X.f?.path || X.f?.loop === 'avrt'), now}); chipText(); phaseRow();
+  if (st.live) { speed(st.live === 'real' ? 1 : st.live === 'slow' ? 0.2 : st.live === 'half' ? 0.5 : paceOf(X)); syncBar(); caption(); return; }
+  if (W < 60) W = cv.getBoundingClientRect().width || 700;
+  if (part) { if (part === 'x' || phasesOf(X.id)[part][1]) { if (part !== 'x') { const f = phasesOf(X.id)[part]; sel = seek(b => fitsBeat(f, b) && !b.ect, 0.35, 0.7) || seek(b => fitsBeat(f, b), 0.35, 0.7); buf.gen = -1; } toPhase(part); } else { seek(b => b.q != null, 0.4, 0.7); buf.gen = -1; freeze(); sel = replay = phase = null; } return; }
+  const g = seekPart(st); buf.gen = -1; if (!g) { syncBar(); caption(); return; } freeze(); sel = g.b; phase = null; replay = {a:g.a, b:g.z, at:performance.now(), ms:(st.s || 6) * 1000, rest:1300};
+  marksAt = (st.m || []).map(m => { const f = k => g.at(k.includes(':') || !m.b ? k : m.b + ':' + k), a = f(m.a), z = m.z ? f(m.z) : null; return a == null || m.z && z == null ? null : {a, z, t:m.z && !m.own ? `${m.t ? m.t + ' ' : ''}${(z - a).toFixed(2)} s` : m.t}; }).filter(Boolean).sort((a, b) => a.a - b.a); syncBar(); caption();
+}
+function learn(x, i = 0) {
+  LX = x; LI = i; document.body.classList.add('eklearn'); const k = EKG.indexOf(x), go = d => { learn(EKG[(k + d + EKG.length) % EKG.length]); top(); };
+  const main = el('div', {class:'ekmain'}), nav = el('div', {class:'eknav'}, el('button', {class:'btn', type:'button', 'aria-label':'Previous rhythm', on:{click:() => go(-1)}}, '◀'), el('span', {class:'small'}, `${k + 1} of ${EKG.length} · ${GROUPS[x.g]}`), el('button', {class:'btn', type:'button', 'aria-label':'Next rhythm', on:{click:() => go(1)}}, '▶'));
+  body.replaceChildren(nav, el('h3', {class:'ekname'}, x.name), main); if (lesson) { LX = null; document.body.classList.remove('eklearn'); if (x !== cur || !mine) run(x, false); return; } EL.load().then(() => { if (LX !== x) return; const list = EL.stepsOf(x), to = j => { LI = Math.max(0, Math.min(list.length - 1, j)); main.replaceChildren(EL.panel({el, x, list, i:LI, go:j => { to(j); toStep(); }, again:() => showStep(x, list[LI]), next:() => go(1), card:() => card(x), other:id => { learn(BY[id]); top(); }})); showStep(x, list[LI]); }; to(i); });
+  body.append(el('button', {class:'btn ektl', type:'button', 'aria-pressed':'false', on:{click:e => { const v = document.body.classList.toggle('ektools'); e.currentTarget.setAttribute('aria-pressed', v); fitSoon(); }}}, '📏 Calipers and strip tools'));
   const q = el('input', {type:'search', class:'chq', placeholder:'Find a rhythm: afib, wide, pause, digoxin', 'aria-label':'Find a rhythm'}), list = el('div', {class:'eklist'}); q.oninput = () => fillList(list, q.value);
   body.append(el('h3', {}, 'All rhythms'), q, list); fillList(list, '');
 }
+// a new step starts at the top of its text. On a phone the heart and the strip stay in sight above it
+function toStep() { const b = body.querySelector('.ekprog'); if (!b) return; if (pane.scrollHeight > pane.clientHeight + 4 && getComputedStyle(pane).overflowY !== 'visible') { pane.scrollTop += b.getBoundingClientRect().top - pane.getBoundingClientRect().top - 8; return; } const s = $('.stagecol').getBoundingClientRect(), y = b.getBoundingClientRect().top - (innerWidth <= 960 ? s.height + 8 : 60); window.scrollBy({top:innerWidth <= 960 ? y : Math.min(0, y)}); }
 const ALIAS = {af:'afib a-fib', afrvr:'afib a-fib rvr', flutter:'aflutter a-flutter', svt:'psvt reentry', vt:'vtach v-tach', vf:'vfib v-fib', chb:'third degree 3rd', chbn:'third degree 3rd', mob1:'wenckebach second degree type 1', mob2:'second degree type 2', avb1:'first degree 1st', pvc:'pvcs vpc extrasystole', pac:'pacs apc', asys:'flatline', tdp:'long qt', aivr:'reperfusion', wpw:'delta', hyperk:'potassium', sine:'potassium', biv:'crt'};
 const plain = s => s.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ');
 function fillList(box, q) {
@@ -341,7 +385,7 @@ function naming(x, next, first) {
   const btns = o.map((y, i) => el('button', {class:'btn', type:'button', 'data-id':y.id}, el('b', {}, 'ABCD'[i] + '  '), y.name)); box.append(...btns);
   const r = o.indexOf(x), c = x.c.filter(Boolean).map((t, i) => STEPS[i] && ['Rate', 'Rhythm', 'P waves', 'PR interval', 'QRS'][i] + ': ' + t[0].toLowerCase() + t.slice(1)).filter(Boolean).join('. ');
   QPICK({opts:btns, texts:o.map(y => y.name), right:r, why:`This is ${low(x.name)}. ${x.key} ${c}.`, reason:i => whyNot(x, o[i]), box:say, next, lit:'go', cls:['right', 'wrong'], first:ok => { record(x, ok); if (first) first(ok); },
-    each:ok => { if (!ok) return; mystery = false; hintOn = false; Object.assign(mine, {dev:x.dev || []}); setState(false); H3.show(x); chipText(); phaseRow(); syncBar(); caption(); after.replaceChildren(card(x)); }});
+    each:ok => { if (!ok) return; mystery = false; hintOn = false; Object.assign(mine, {dev:x.dev || []}); setState(false); heart3(x); chipText(); phaseRow(); syncBar(); caption(); after.replaceChildren(card(x)); }});
   return el('div', {}, box, say, after);
 }
 // ---- Read it: five steps, then the name
@@ -364,7 +408,7 @@ function readDraw() {
 // ---- Name it: a scored round
 let qz = null;
 function quizHome() {
-  mystery = false; if (mine) { H3.show(cur); chipText(); syncBar(); caption(); }
+  mystery = false; if (mine) { heart3(cur); chipText(); syncBar(); caption(); }
   const s = stats().s, done = EKG.filter(x => s['ekg:' + x.id]), miss = EKG.filter(x => s['ekg:' + x.id]?.[2]); body.innerHTML = '';
   body.append(el('p', {}, 'A rhythm runs on the strip and on the heart. Name it from four choices. Every choice gets a reason, and you can choose again; the first pick counts. Rhythms you miss come back more often.'), levels(quizHome));
   body.append(el('div', {class:'ekvs'}, [10, 20].map(n => el('button', {class:'btn go', type:'button', on:{click:() => quizStart(pool(lv), n)}}, `Start ${n} strips`)), miss.length ? el('button', {class:'btn', type:'button', on:{click:() => quizStart(miss, miss.length)}}, `Retry ${miss.length} missed`) : ''));
@@ -399,14 +443,21 @@ body.ekg #labels .lbl:not(.ekglbl){display:none!important}.ekglbl{margin:0!impor
 .ekkey{background:#14262c;border:1px solid #1f4550;border-radius:9px;padding:8px 10px;margin:6px 0 8px!important}
 .ekt th{text-align:left;color:var(--mute);font-weight:600;padding:4px 8px 4px 0;vertical-align:top;white-space:nowrap;border-bottom:1px solid var(--line)}table.hd.ekt td{text-align:left!important;font-weight:500}
 .ekvs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ekvs .btn,.ekans .btn{white-space:normal;text-align:left}.ekans{display:grid;gap:6px;margin:6px 0}.ekans .btn:disabled{opacity:.75;cursor:default}.ekans .btn.right{border-color:#38a169;background:#12331f;opacity:1}.ekans .btn.wrong{border-color:#d0505a;background:#3a1518;opacity:1}
+#ektags{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}body:not(.ekg) #ektags{display:none}.ektag{position:absolute;white-space:nowrap;font-size:13.5px;font-weight:600;color:#fff;background:rgba(8,12,16,.78);border:1px solid #c9a26a;padding:3px 8px;border-radius:8px;pointer-events:none;transition:opacity .25s}.ektag.spark{border-color:#ffd24a}.ektag.bad{border-color:#ff5b4d}.ekfly :is(.ektag,.eklead){opacity:0;transition:none}.eklead{transition:opacity .25s;position:absolute;height:0;border-top:1.5px solid rgba(255,214,150,.75);transform-origin:0 0;pointer-events:none}
+#ekkey{position:absolute;left:10px;bottom:8px;z-index:6;display:none;flex-wrap:wrap;gap:3px 12px;font:600 13px system-ui,sans-serif;color:#e6edf3;background:rgba(8,12,16,.72);border-radius:9px;padding:5px 10px;pointer-events:none;max-width:calc(100% - 20px)}body.ekg.ekcut #ekkey{display:flex}#ekkey i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+body.eklearn:not(.ektools) :is(.ekbar,.ekph,.ekcalr,.ekcap),body.ekstepv :is(.ekph,.ekcalr,.ekcap){display:none!important}
+.ekplay{margin:4px 0 10px}.ekprog{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:14px;color:#9fe3f2}.ekdots{display:flex;flex-wrap:wrap}.ekdots button{width:24px;height:28px;padding:0;border:0;background:none;cursor:pointer}.ekdots button::before{content:'';display:block;width:12px;height:12px;margin:auto;border-radius:50%;background:#2b3a46;border:1.5px solid #51687a;box-sizing:border-box}.ekdots .was::before{background:#2f7f91;border-color:#2f7f91}.ekdots .on::before{background:#2bc4e0;border-color:#fff;width:15px;height:15px}.ekdots button:focus-visible{outline:2px solid #2bc4e0;border-radius:6px}
+.eksb{min-height:120px}.eksb h4{font-size:18px;margin:8px 0 6px;color:#fff;line-height:1.3}.eksb>p{font-size:15.5px;line-height:1.55;margin:0 0 9px}.eksb .eknote{background:#10191f;border-left:3px solid #ffe14a;border-radius:0 9px 9px 0;padding:8px 11px}.eksb .eknote.why{border-color:#2bc4e0}.eksb .eksp1{font-size:15.5px;line-height:1.55;margin:0 0 9px}.eksb ul{margin:0;padding-left:18px}.eksb li{margin:0 0 8px}.eksb .ekc{font-size:12.5px;color:#8fd6e6;border:1px solid #2c4a56;border-radius:6px;padding:0 5px;text-decoration:none;white-space:normal}.ekgo2{width:100%;margin:0 0 10px;white-space:normal}
+.ekfoot{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;padding:9px 0;margin-top:8px;background:linear-gradient(rgba(13,18,23,0),var(--panel,#0f151b) 22%)}.ekfoot .btn{flex:1 1 0;min-height:46px;font-weight:700;font-size:15px;white-space:normal}.ekfoot .btn.go{flex:1.5 1 0;background:#2bc4e0;color:#04222b;border-color:#2bc4e0}.ekfoot .btn:disabled{opacity:.35}.ektl{width:100%;margin:2px 0 6px}
 .ekstill{width:100%;height:92px;display:block;border-radius:8px;border:1px solid var(--line);margin:3px 0 8px}.ekcmp:not(:empty){margin-top:8px}
 .eknav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
 .ekfb{border-radius:9px;padding:8px 10px;margin:6px 0 8px!important;border:1px solid #2e6b46;background:#10301f}.ekfb.bad{border-color:#8a3a40;background:#331316}
 .ekbarrow{display:grid;grid-template-columns:minmax(0,1fr) 84px 40px;gap:8px;align-items:center;font-size:14px;margin:4px 0}.ekm{height:8px;background:#22303b;border-radius:5px;overflow:hidden}.ekm i{display:block;height:100%;background:#38a169}
 @media (max-width:960px){body.ekg #stage,body.ekg #stagerow #stage{height:40vh;min-height:220px}
 body.ekg .stagecol{position:sticky;top:0;z-index:40;background:var(--bg,#0b1117);padding-bottom:4px}}
-@media (max-width:620px){body.ekg #stage,body.ekg #stagerow #stage{height:27vh;height:27dvh;min-height:180px}#ekdock{gap:4px}#ekc{height:22vh;height:22dvh;min-height:150px}
-.ekbar{gap:4px}.ekb{padding:4px 7px;min-height:32px;font-size:12.5px}.eksp{display:none}.ekph{display:flex;flex-wrap:nowrap;gap:4px}.ekp{flex:1 1 0;min-width:0;padding:3px 2px;font-size:13px;line-height:1.15}.ekp i{display:none}.ekcap{font-size:13px;min-height:2.8em;max-height:4.2em;overflow:auto}.ekglbl{font-size:12px}}
+@media (max-width:620px){body.eklearn>div[role=status]:is([style*='position:fixed'],[style*='position: fixed']){bottom:70px!important}#ekkey{font-size:12px;left:6px;bottom:5px;gap:2px 9px;padding:3px 8px}#ekkey i{width:9px;height:9px;margin-right:4px}.ektag{font-size:12.5px;padding:2px 6px;white-space:normal;max-width:42%;line-height:1.25}.ekfoot .btn{padding:8px 6px}body.ekg #stage,body.ekg #stagerow #stage{height:27vh;height:27dvh;min-height:180px}#ekdock{gap:4px}#ekc{height:22vh;height:22dvh;min-height:150px}
+.ekbar{gap:4px}.ekb{padding:4px 7px;min-height:32px;font-size:12.5px}.eksp{display:none}.ekph{display:flex;flex-wrap:nowrap;gap:4px}.ekp{flex:1 1 0;min-width:0;padding:3px 2px;font-size:13px;line-height:1.15}.ekp i{display:none}.ekcap{font-size:13px;min-height:2.8em;max-height:4.2em;overflow:auto}.ekglbl{font-size:12px}
+body.ekg.eklearn:not(.ektools) #stage,body.ekg.eklearn:not(.ektools) #stagerow #stage{height:35vh;height:35dvh;min-height:220px}body.eklearn:not(.ektools) #ekc{height:17vh;height:17dvh;min-height:118px}}
 `;
 function start() {
   sim = window.__sim; eng = sim.eng; document.head.append(el('style', {id:'ekgcss'}, css)); buildDock(); buildPane();
@@ -420,7 +471,7 @@ function start() {
 //   ask (the caption lets the student count the boxes), march (it asks whether the R waves land on the thin lines), cal (the calipers are out, at rest at the left edge: a student sets them, institution/hands.js; even: away from a pause)
 //   and one thing to hold still: sa p pr q t (a moment of the beat), beat (one beat, replayed slowly), odd (the beat that makes this rhythm, replayed), still (the strip stands, the odd beat is somewhere on it),
 //   crr cpp cpr cqrs cqt (the calipers on that distance)
-let at = '';
+let at = '', lesson = false;   // lesson: a lesson shows this strip (institution/live.js) and brings its own words
 const GAP = ['spause', 'saexit', 'sss', 'oversense'], LOST = ['mob1', 'mob2', 'avb21', 'hgavb', 'chb', 'chbn', 'pstand', 'pacnc'];
 const gapTo = (b, i, l) => { const p = b.q != null && l.slice(0, i).filter(c => c.q != null).pop(); return p ? b.q - p.q : 0; };
 const oddBeat = (b, i, l) => cur.id === 'pac' ? !!b.pv : cur.id === 'pvc' ? !!b.wide : ['vpacefail', 'undersense'].includes(cur.id) ? b.q == null && b.spike != null : GAP.includes(cur.id) ? gapTo(b, i, l) > 1.5 : ['wap', 'mat'].includes(cur.id) ? b.pv === 1 || b.pv === 2 : LOST.includes(cur.id) ? b.p != null && b.q == null : cur.id === 'preaf' ? b.sw > 0.9 : !!b.ect || !!b.esc;
@@ -434,13 +485,16 @@ const siteOf = x => { const f = x.f || {}; return f.loop ? {flutter:'aR', avnrt:
 const CAL = {crr:1, cpp:1, cpr:1, cqrs:1, cqt:1}, PHASE = {sa:'sa', p:'ra', pr:'avn', q:'mid', t:'lv'};
 // k: a place of the wiring (null = the whole heart); big: the heart has most of the frame, so the camera may keep more of it
 const LEFTY = {ap:1, lv:1, lbb:1, la:1};
+const EYE = {avn:'node', his:'node', la:'four', mid:'four', lbb:'four', lv:'left', rvot:'front', ap:'path', aR:'ring'};
 let eyeOn = null;
-function lookAt(k, big, now) { eyeOn = [k, big]; const C = window.__simC; if (!C?.flyTo) return; const s = k && H3.spot(k), v = s ? s.clone().lerp(new C.THREE.Vector3(0.5, -0.6, 0.3), big ? 0.6 : 0.45) : new C.THREE.Vector3(0.5, -0.6, 0.3); setTimeout(() => on && C.flyTo(v, LEFTY[k] && big ? new C.THREE.Vector3(0.5, 0.12, 0.86) : k === 'rvot' && big ? new C.THREE.Vector3(-0.1, 0.3, 0.95) : new C.THREE.Vector3(0.12, 0.14, 1), C.defaultDist() * (big ? 0.58 : s ? 0.52 : 0.66), now), 70); }
-function view(ref) { const was = on; set(ref); if (!was) for (const d of [60, 420]) setTimeout(() => { if (on && at === ref && eyeOn) lookAt(eyeOn[0], eyeOn[1], true); }, d); }   // on the way in: no flight, and once more when the picture has its new size
+function lookAt(k, big, now) { eyeOn = [k, big]; if (!see3) { const v = mystery ? 'four' : !k ? ES.viewOf(cur) : EYE[k] || 'right'; heart3(cur, mystery, {view:v === 'node' && !big ? 'right' : v, now}); return; } const C = window.__simC; if (!C?.flyTo) return; const s = k && H3.spot(k), v = s ? s.clone().lerp(new C.THREE.Vector3(0.5, -0.6, 0.3), big ? 0.6 : 0.45) : new C.THREE.Vector3(0.5, -0.6, 0.3); setTimeout(() => on && C.flyTo(v, LEFTY[k] && big ? new C.THREE.Vector3(0.5, 0.12, 0.86) : k === 'rvot' && big ? new C.THREE.Vector3(-0.1, 0.3, 0.95) : new C.THREE.Vector3(0.12, 0.14, 1), C.defaultDist() * (big ? 0.58 : s ? 0.52 : 0.66), now), 70); }
+function view(ref) { const was = on; lesson = true; set(ref); if (!was) for (const d of [60, 420]) setTimeout(() => { if (!on || at !== ref) return; if (!see3) ES.aim(true); else if (eyeOn) lookAt(eyeOn[0], eyeOn[1], true); }, d); }   // on the way in: no flight, and once more when the picture has its new size
 function set(ref) {
   const [id, ...w] = ref.split('-'), x = BY[id], has = k => w.includes(k); if (!x) throw Error('no rhythm ' + id); twelve(null);
   if (!on) { cur = x; mode = 'learn'; document.querySelector('.tab[data-p=ekg]')?.click(); if (!on) enter(); if (!on) return; }
-  if (ref === at) return; const hide = has('hide'), hold = w.find(k => CAL[k] || PHASE[k] || ['beat', 'odd', 'cal', 'still'].includes(k));
+  if (ref === at) return; const nth = /^step(\d+)$/.exec(w[0] || ''); document.body.classList.toggle('ekstepv', !!nth);
+  if (nth) { document.body.classList.add('ekheart'); document.body.classList.remove('ekask', 'ekbig'); cal.goal = ''; EL.load().then(() => { if (!on || !lesson) return; showStep(x, EL.stepsOf(x)[nth[1] - 1], true); at = ref; }); at = ref; return; }
+  marksAt = []; const hide = has('hide'), hold = w.find(k => CAL[k] || PHASE[k] || ['beat', 'odd', 'cal', 'still'].includes(k));
   Object.assign(opt, {lab:!has('bare') && !hide, lad:has('lad'), meas:has('meas'), pulse:has('pulse'), v1:has('v1'), cal:false, beep:false});
   asking = has('ask') || has('bare'); cal.goal = ''; document.body.classList.toggle('ekask', asking); const big = has('heart'); document.body.classList.toggle('ekheart', big);
   const m2 = has('near') || ['cpr', 'cqrs', 'cqt'].includes(hold) ? 2.1 : 1; if (m2 !== mag) { mag = m2; grid = null; } document.body.classList.toggle('ekbig', mag > 1);
@@ -457,8 +511,8 @@ function set(ref) {
   if (!calTo(hold, b)) restCal(); else if (asking && !has('march')) { const d = hold === 'cqrs' ? 0.07 : 0.11; cal.goal = hold; cal.a -= d; cal.b += d; cal.k = ''; }   // a question about this distance: the student puts the lines on it
   syncBar(); caption();
 }
-const leave = () => { twelve(null); at = ''; mag = 1; grid = null; document.body.classList.remove('ekbig', 'ekheart'); if (on) { speed(1); document.querySelector('.tab[data-p=cases]')?.click(); } };
+const leave = () => { lesson = false; twelve(null); at = ''; mag = 1; grid = null; document.body.classList.remove('ekbig', 'ekheart', 'ekstepv'); if (on) { speed(1); document.querySelector('.tab[data-p=cases]')?.click(); } };
 window.__ekg = {view, leave, get at() { return at; }, twelve:ref => { if (on && ref) leave(); twelve(ref, document.querySelector('.stagecol')); }, get twelveAt() { return twelveAt(); }, get on() { return on; }, get opt() { return opt; }, get key() { return cur.key; }, get moved() { return !!opt.cal && cal.k === ''; }, get cal() { return opt.cal && cal.a != null ? [Math.min(cal.a, cal.b), Math.max(cal.a, cal.b)] : null; }, get beats() { return eng.beats; }, get spikes() { return eng.spikes(eng.t - win(), eng.t).sort((a, b) => a - b); }, get span() { return [eng.t - win(), eng.t]; }, get pressure() { let a = 1e9, z = -1e9; for (let t = eng.t - Math.max(win(), 4); t < eng.t; t += 0.02) { const v = eng.art(t); a = Math.min(a, v); z = Math.max(z, v); } return [Math.round(z), Math.round(a)]; }, get sel() { return sel; }, get seg() { return replay ? [replay.a, replay.b] : null; }, get phase() { return phase; }, get odd() { const l = events(), i = l.indexOf(sel); return i >= 0 && oddBeat(sel, i, l); }, width:b => qrsW(b),
-  get mystery() { return on && mystery; }, get title() { return mystery ? 'Which rhythm is this?' : cur.name; }, get time() { return on && frozen ? tHead : null; }, frame:t => { if (on) H3.frame(eng, t); },
+  get mystery() { return on && mystery; }, get title() { return mystery ? 'Which rhythm is this?' : cur.name; }, get time() { return on && frozen ? tHead : null; }, frame:t => { if (on) ES.isOn() ? ES.frame(eng, t, qrsW, QT()) : H3.frame(eng, t); },
   open:id => { const x = BY[id] || cur; if (!on) { cur = x; mode = 'learn'; document.querySelector('.tab[data-p=ekg]')?.click(); } else setMode('learn', x); }, list:() => EKG.map(x => [x.id, x.name]), get cur() { return cur.id; }, setMode, freeze, pickBeat, events};
 const w8 = setInterval(() => { if (window.__sim && window.__ready && $('#p-ekg')) { clearInterval(w8); start(); } }, 120);

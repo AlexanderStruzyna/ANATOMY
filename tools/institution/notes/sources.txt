@@ -183,3 +183,26 @@ crash11 | CRASH-2, when the dose was given, Lancet 2011 | https://pubmed.ncbi.nl
 carbon00 | Carbon monoxide on pure oxygen, Chest 2000 | https://pubmed.ncbi.nlm.nih.gov/10713010/
 hyperkca24 | Calcium in high potassium, Crit Care Med 2024 | https://pubmed.ncbi.nlm.nih.gov/39046789/
 dka24 | Consensus on diabetic emergencies, Diabetes Care 2024 | https://pubmed.ncbi.nlm.nih.gov/39052901/
+
+// the heart rhythm: how the wave runs, and AVNRT
+svt15 | 2015 ACC/AHA/HRS guideline on supraventricular tachycardia | https://pubmed.ncbi.nlm.nih.gov/26409259/
+als25 | 2025 AHA guidelines, adult advanced life support | https://pubmed.ncbi.nlm.nih.gov/41122884/
+ekgwide09 | AHA/ACCF/HRS recommendations for the EKG, part III: conduction | https://pubmed.ncbi.nlm.nih.gov/19228822/
+ekg26 | NIH StatPearls: Electrocardiogram | https://pubmed.ncbi.nlm.nih.gov/31747210/
+sinus26 | NIH StatPearls: Sinoatrial Node | https://pubmed.ncbi.nlm.nih.gov/29083608/
+his23 | NIH StatPearls: Bundle of His | https://pubmed.ncbi.nlm.nih.gov/30285393/
+wires26 | Front Cardiovasc Med 2026, the wiring of the human heart | https://pmc.ncbi.nlm.nih.gov/articles/PMC13727475/
+atrial87 | Am J Cardiol 1987, 41 healthy people | https://pubmed.ncbi.nlm.nih.gov/2953229/
+sleep15 | Cardiovasc Res 2015, muscle of 10 human hearts | https://pubmed.ncbi.nlm.nih.gov/26209251/
+avnrt26 | NIH StatPearls: AVNRT | https://pubmed.ncbi.nlm.nih.gov/29763111/
+dual14 | Indian Pacing Electrophysiol J 2014, a review of the two ways | https://pmc.ncbi.nlm.nih.gov/articles/PMC3893335/
+twoways06 | Am J Cardiol 2006, 203 patients | https://pubmed.ncbi.nlm.nih.gov/16442401/
+fastway97 | Am J Cardiol 1997, 42 patients | https://pubmed.ncbi.nlm.nih.gov/9230151/
+pacs12 | 24-hour recordings of 1,742 people | https://pubmed.ncbi.nlm.nih.gov/23048073/
+palp09 | JAMA 2009, a review of studies on palpitations | https://pubmed.ncbi.nlm.nih.gov/19920238/
+svtflow78 | Cardiovasc Res 1978, 10 patients measured during an attack | https://pubmed.ncbi.nlm.nih.gov/639077/
+anp87 | J Am Coll Cardiol 1987, 14 patients during an attack | https://pubmed.ncbi.nlm.nih.gov/2950154/
+revert15 | REVERT, Lancet 2015, 433 patients | https://pubmed.ncbi.nlm.nih.gov/26314489/
+adenosine91 | Drugs 1991, a review of adenosine | https://pubmed.ncbi.nlm.nih.gov/1711962/
+adenasthma05 | Br J Pharmacol 2005, adenosine and asthma | https://pubmed.ncbi.nlm.nih.gov/15980878/
+ablate11 | German Ablation Registry 2011, 3,234 patients | https://pubmed.ncbi.nlm.nih.gov/21315834/
