@@ -43,6 +43,7 @@
     var L = []; X.scene.traverseVisible(function (o) { if (o.isMesh && o.geometry && o.geometry.attributes.position && !(o.material && o.material.transparent && o.material.opacity < .35) && nameOf(o)) L.push(o); });
     var hit = rc.intersectObjects(L, false); if (X.renderer.clippingPlanes && X.renderer.clippingPlanes.length) hit = hit.filter(function (k) { return X.renderer.clippingPlanes.every(function (p) { return p.distanceToPoint(k.point) >= 0; }); });
     hit = hit.filter(function (k) { var p = k.object.material && k.object.material.clippingPlanes; return !p || p.every(function (z) { return z.distanceToPoint(k.point) >= 0; }); });
+    if (X.cut) hit = hit.filter(function (k) { return !X.cut(k); });   // bones: muscles inside the opening are not drawn, so their names stay away too
     if (!hit.length) return; var n = tidy(nameOf(hit[0].object)); if (!n || st.parts.some(function (p) { return p.n === n; }) || onPage(n)) return;
     var el = document.createElement('div'); el.className = 'pn'; el.textContent = n; el.style.display = 'none'; lay.appendChild(el); st.parts.push({n: n, p: hit[0].point.clone(), el: el});
   }

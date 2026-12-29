@@ -18,15 +18,18 @@ window.GuideCase = (() => {
     const out = []; for (const s of C.steps) for (const c of S().cells) if (c.ref.startsWith(C.sim + '/') && s.t.includes(c.t) && !out.includes(c.ref)) out.push(c.ref);
     return out.slice(0, 2);
   }
+  const me = C => [`${C.sim}:${C.id}`, `${C.sim}/${C.key}`, C.key];
+  // how many steps of a close-up belong to this case ("steps" lines in scene-map.txt)
+  function upTo(ref, C) { const r = S().short?.[ref]; return r && r.keys.some(k => me(C).includes(k)) ? r.n : 99; }
   // is the close-up's treatment this patient's treatment? ("only" and "not" lines in scene-map.txt)
-  function mine(ref, C) { const r = S().treat?.[ref], me = [`${C.sim}:${C.id}`, `${C.sim}/${C.key}`, C.key]; return !r || (r.only ? r.only.some(k => me.includes(k)) : !r.not.some(k => me.includes(k))); }
+  function mine(ref, C) { const r = S().treat?.[ref], w = me(C); return !r || (r.only ? r.only.some(k => w.includes(k)) : !r.not.some(k => w.includes(k))); }
   // ---------- which device goes in with this treatment ----------
   const DEVICE = [[/chest (tube|drain)|tube thoracostomy|pleural drain/i, (t) => /hemothorax|blood|effusion|empyema|pus|fluid/i.test(t) ? 'c:chestfluid' : 'c:chest'], [/needle (chest )?decompress|decompress.{0,20}needle|finger thoracostomy/i, 'c:needle'], [/tracheostomy(?! care)/i, 'c:trach'],
     [/\bintubat(e|ion)\b|endotracheal tube|rapid sequence/i, 'c:ett'], [/pericardiocentesis|pericardial drain/i, 'c:pericard'], [/transvenous pac|temporary pac.{0,12}wire/i, 'c:ijpace'], [/\b(permanent )?pacemaker\b(?!.{0,20}(check|interrog))|\bICD\b.{0,14}(implant|placement|insert)|dual.chamber pac/i, 'c:pacer'],
     [/balloon pump|\bIABP\b/i, 'c:iabp'], [/impella/i, 'c:impella'], [/\bECMO\b/i, 'c:ecmo'], [/pulmonary artery catheter|swan/i, 'c:ijswan'], [/arterial line/i, 'c:art'], [/\bPICC\b/i, 'c:picc'], [/intraosseous|\bIO access/i, 'c:io'], [/central (venous )?(line|catheter|access)/i, 'c:ij'],
     [/external ventricular drain|\bEVD\b|ventriculostomy/i, 'c:evd'], [/ICP (monitor|bolt)|intracranial pressure monitor/i, 'c:bolt'], [/lumbar drain/i, 'c:lumbardrain'], [/lumbar puncture|spinal tap/i, 'c:lp'], [/blood patch/i, 'c:bloodpatch'], [/labor epidural|epidural.{0,20}labor/i, 'c:labourepi'], [/epidural (analges|catheter|anesth)/i, 'c:epidural'], [/spinal anesth/i, 'c:spinal'],
     [/interscalene/i, 'c:isb'], [/femoral nerve block|fascia iliaca/i, 'c:femblock'], [/paracentesis/i, 'c:para'], [/balloon tamponade.{0,30}(varic|esoph)|minnesota|blakemore/i, 'c:minnesota'], [/cholecystostomy/i, 'c:chcy'], [/nasogastric|\bNG tube|feeding tube/i, 'c:ng'],
-    [/skeletal traction/i, 'c:traction'], [/external fix/i, 'c:exfix'], [/insulin pump/i, 'c:pump'], [/continuous glucose monitor|\bCGM\b/i, 'c:cgm'], [/\bIUD\b|intrauterine device/i, 'c:iud'], [/bakri|uterine balloon|intrauterine balloon/i, 'c:bakri'], [/cervical (ripening )?balloon/i, 'c:cervballoon'],
+    [/skeletal traction|traction through the femur|^weights on the leg/i, 'c:traction'], [/external fix/i, 'c:exfix'], [/insulin pump/i, 'c:pump'], [/continuous glucose monitor|\bCGM\b/i, 'c:cgm'], [/\bIUD\b|intrauterine device/i, 'c:iud'], [/bakri|uterine balloon|intrauterine balloon/i, 'c:bakri'], [/cervical (ripening )?balloon/i, 'c:cervballoon'],
     [/suprapubic (catheter|tube)/i, 'k:spc'], [/nephrostomy/i, 'k:nephR'], [/ureter(al|ic) stent|JJ stent|double.J/i, 'k:stentR'], [/bladder irrigation|three.way catheter/i, 'k:cbi'], [/coud[eé]/i, 'k:coude'], [/peritoneal dialysis catheter/i, 'k:pd'], [/tunneled dialysis catheter/i, 'k:hd'], [/(temporary|urgent) dialysis (catheter|access)|dialysis catheter/i, 'k:hd'], [/(bladder|urinary|foley) catheter(?!-)|catheterize the bladder/i, 'k:foley']];
   const NOTDEV = /avoid|remove|removal|no need|not needed|stop |without|do not|don.t |hold /i;
 
@@ -86,7 +89,7 @@ window.GuideCase = (() => {
     const T = K().tx, at = T.indexOf(k), text = first(plain(k.err[0])), from = test => T.filter((x, i) => x !== k && x.err?.length && test(x, i)), book = x => Math.floor(x.fam / 100);
     let L = k.fam === undefined ? from((x, i) => x.fam === undefined && Math.abs(i - at) < 14) : from(x => x.fam !== undefined && x.fam !== k.fam && book(x) === book(k)); if (k.fam !== undefined && L.length < 3) L = from(x => x.fam !== undefined && x.fam !== k.fam);
     const others = L.map(x => [first(plain(x.err[0])), 'A real mistake, but it belongs to another treatment or test.']);
-    return pickOne('Easy mistakes', `Which mistake is easy to make here: ${low(cap(title))}?`, text, `Yes. ${dot(plain(k.err[0]))}`, others, rnd);
+    return pickOne('Easy mistakes', `Which mistake is easy to make here: ${low(cap(title)).replace(/,? \((?!.*\().*$|, (?=within|if|about|\d|for|then|when|not|best|once|as|up|only|first|most|with|worn|which).*$/, '')}?`, text, `Yes. ${dot(plain(k.err[0]))}`, others, rnd);
   }
   const orderOf = (steps, q, topic, n = 5) => ({ kind: 'order', topic, q, items: steps.slice(0, n) });
 
@@ -131,7 +134,11 @@ window.GuideCase = (() => {
     const card = (s, i, first) => ({ kind: 'step', tag: s.tag, title: name(s.t), html: once(here(s.html)), li: s.li, why: s.why, warn: s.warn, tip: here(s.tip), watch: s.watch, table: s.table && { head: ['Test', 'Result'], rows: s.table }, detail: s.detail && { name: 'In detail', html: s.detail }, tools: s.tools, vit: s.vit, facts: s.facts, no: s.no, show: view(i, s, first) });
     const fits = text => K().tx.find(x => x.re.test(text) && (!x.sim || x.sim.includes(C.sim)) && (!x.on || x.on.test(C.name)) && !x.not?.test(x.on ? C.name + ' ' + text : text)), inside = t => /^inside /i.test(t);
     // each explanation is shown once; a close-up ("Inside the cells: ...") leaves it to the page of the treatment itself
-    const note = (c, text, all = []) => { const k = fits(text); if (!k || told.has(k) || inside(text) && all.some(t => !inside(t) && fits(t) === k)) return; told.add(k); c.note = k; c.src ||= k.src; c.how = { why: c.why ? '' : k.why, num: k.num, err: k.err, steps: k.steps }; };
+    const note = (c, text, all = [], sort = '') => { const k = fits(text) || (sort && !inside(text) ? fits(sort) : null); if (!k || told.has(k) || inside(text) && all.some(t => !inside(t) && fits(t) === k)) return; told.add(k); c.note = k; c.src ||= k.src; c.how = { why: c.why ? '' : k.why, num: k.num, err: k.err, steps: k.steps }; };
+
+    // the simulator's own guide to this treatment (bones: txguide.js, txfit.js): how it is done where no explanation says so, then recovery, care and risks
+    const care = (c, g) => { if (!g) return; if (!c.how?.steps?.length && g.steps?.length) c.how = { ...c.how, steps: g.steps };
+      const l = [g.recovery && `<b>Recovery:</b> ${g.recovery}`, ...(g.care || []).map((x, i) => i ? x : `<b>At the bedside:</b> ${x}`), g.risks?.length && `<b>What can go wrong:</b> ${dot(low(g.risks.join('; ')))}`].filter(Boolean); if (l.length && !c.detail) c.detail = { name: 'Recovery, care and what can go wrong', list: l }; };
 
     const [pt, pi] = by(['patient'])[0] || [steps[0], 0];
     const p0 = push(card(pt, pi, '3d'), 'The patient'); if (!p0.li?.length && pt.signs?.length) p0.li = pt.signs.filter(x => x !== C.name);
@@ -139,10 +146,10 @@ window.GuideCase = (() => {
 
     const ups = closeups(C); let stage = 'How it happens';
     for (const ref of ups) {
-      const c = S().cells.find(x => x.ref === ref), tail = c.tx && mine(ref, C) && c.tx[2];
+      const c0 = S().cells.find(x => x.ref === ref), c = { ...c0, steps: c0.steps.slice(0, upTo(ref, C)) }, tail = c.tx && mine(ref, C) && c.tx[2];
       c.steps.forEach(([t, d], i) => push({ kind: 'step', tag: `${c.lv === 'Cell' ? 'Inside the cells' : c.lv === 'Tissue' ? 'Inside the tissue' : 'The organ, cut open'}, step ${i + 1} of ${c.steps.length}`, title: t, html: d, src: c.src, show: [['Close-up', { s: ref, step: i }], [C.view, { g: spot(i), m: '3d' }]] }, i === 0 ? stage : null)); stage = null;
       if (tail) push({ kind: 'step', tag: 'What treatment changes here', title: c.tx[0], html: tail, show: [['With treatment', { s: ref, step: c.steps.length - 1, tx: 1 }], ['Without', { s: ref, step: c.steps.length - 1 }]] });
-      const n = K().seq[ref]; if (n) push({ ...orderOf(c.steps.map(x => cap(x[0].replace(/\s*\([^)]*\)/, '').replace(/^(day|week|month|next week|in some|phase)[^:]*: /i, ''))), `Put what you just saw in order: ${low(cap(c.t))}`, 'How it happens', n), shows: c.steps.slice(0, n).map((_, i) => ({ s: ref, step: i })), show: [['Close-up', { s: ref, step: tail ? c.steps.length - 1 : 1 }]] });
+      const n = Math.min(K().seq[ref] || 0, c.steps.length); if (n > 2) push({ ...orderOf(c.steps.map(x => cap(x[0].replace(/\s*\([^)]*\)/, '').replace(/^(day|week|month|next week|in some|phase)[^:]*: /i, ''))), `Put what you just saw in order: ${low(cap(c.t))}`, 'How it happens', n), shows: c.steps.slice(0, n).map((_, i) => ({ s: ref, step: i })), show: [['Close-up', { s: ref, step: tail ? c.steps.length - 1 : 1 }]] });
     }
     let st2 = 'In this patient';
     for (const [s, i] of by(['cause', 'organ', 'body'])) { push(card(s, i, s.kind === 'body' ? 'pic' : '3d'), st2); st2 = null; }
@@ -160,8 +167,8 @@ window.GuideCase = (() => {
     let st4 = C.sim === 'surgery' ? 'The operation' : 'Treatment';
     const txs = by(['tx', 'op']); let mist = 0;
     for (const [k, [s, i]] of txs.entries()) {
-      const c = push(card(s, i, 'tx'), st4); st4 = null; note(c, c.title, txs.map(([x]) => name(x.t))); const seen = s.kind === 'tx' && window.liveOf?.(C.sim, s.t); if (seen) c.show = [[window.LIVE.dev.name, seen], ...c.show];
-      const dev = s.kind === 'tx' && DEVICE.find(([re]) => re.test(s.t)); if (dev && !NOTDEV.test(s.t)) cutSteps(typeof dev[1] === 'string' ? dev[1] : dev[1](s.t + ' ' + C.name + ' ' + (C.ddx?.t || '')));
+      const c = push(card(s, i, 'tx'), st4); st4 = null; note(c, c.title, txs.map(([x]) => name(x.t)), s.sort); care(c, s.guide); const seen = s.kind === 'tx' && window.liveOf?.(C.sim, s.t); if (seen) c.show = [[window.LIVE.dev.name, seen], ...c.show];
+      const dev = s.kind === 'tx' && DEVICE.find(([re]) => re.test(s.t) || s.sort && re.test(s.sort)); if (dev && !NOTDEV.test(s.t)) cutSteps(typeof dev[1] === 'string' ? dev[1] : dev[1](s.t + ' ' + C.name + ' ' + (C.ddx?.t || '')));
       for (const q of extra.at[k] || []) push(q);
       if (c.note?.err?.length && mist < 2 && C.sim !== 'whole' && !/^inside /i.test(name(s.t))) { const q = mistake(c.note, name(s.t), rnd); if (q) { push(q); mist++; } }
     }

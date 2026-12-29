@@ -1,10 +1,10 @@
 // Region close-ups: fly to one joint or area, show only that part of the body, and list every structure there
 // (the real 3D bones and muscles plus the drawn cartilage, menisci, ligaments, bursae, glands, ear and nerves) to tap.
-import * as C from './core.js?v=663';
-import * as FX from './fx.js?v=663';
-import {STRUCT} from './struct.js?v=663';
-import {LIGS, NVS} from './fx.js?v=663';
-import {moreRegions, EXTRA} from './regmore.js?v=663';
+import * as C from './core.js?v=671';
+import * as FX from './fx.js?v=671';
+import {STRUCT} from './struct.js?v=671';
+import {LIGS, NVS} from './fx.js?v=671';
+import {moreRegions, EXTRA} from './regmore.js?v=671';
 const {THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -342,7 +342,7 @@ requestAnimationFrame(tick);
 C.on && C.on('layers', () => { labelsDirty = true; });
 
 export function openRegion(id, sd) {
-  unghost(); if (sd) side = sd; setExplode(0);
+  unghost(); window.MSK?.UI?.plain?.(); if (sd) side = sd; setExplode(0);
   for (const i of extraHidden) C.S.hidden.delete(i); extraHidden = [];
   const R = REGIONS[id]; cur = R || null; curId = R ? id : ''; step = -1; viewIx = 0; hiKeys = []; C.glow(null); labelsDirty = true;
   const body = $('#rgBody');

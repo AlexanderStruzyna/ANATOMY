@@ -1,6 +1,6 @@
 // Explore tools on the 3D view: layer switches, pull apart, isolate the injured area, full window.
-import * as C from './core.js?v=663';
-import * as FX from './fx.js?v=663';
+import * as C from './core.js?v=671';
+import * as FX from './fx.js?v=671';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const LAY = [['skin', 'Skin'], ['muscle', 'Muscles'], ['connective', 'Tendons'], ['cartilage', 'Cartilage'], ['bone', 'Bones'], ['lig', 'Ligaments'], ['nerve', 'Nerves'], ['artery', 'Arteries'], ['vein', 'Veins'], ['bursa', 'Bursae'], ['organ', 'Organs']];
 
@@ -34,6 +34,7 @@ $('#tIso').onclick = () => {
 };
 // reset: every layer back to its start, nothing hidden or pulled apart, no X-ray or cutaway, whole body from the front
 function resetBody() {
+  window.MSK?.UI?.plain?.();
   for (const l of C.LAYERS) C.S.layer[l.id] = {on:l.on, op:l.op};
   if (C.S.moveMode) { C.setMoveMode(false); $('#bMove')?.setAttribute('aria-pressed', false); }
   if (C.S.xray) C.setXray(false); if (C.S.clip.on) C.setClip(false);

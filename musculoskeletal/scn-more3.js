@@ -42,7 +42,7 @@ export default [
  mgmt:['Physical therapy, activity pacing, analgesia; epidural steroid for short-term relief', 'Laminectomy when disabling symptoms persist (SPORT: better than non-operative care)', 'Fusion is NOT needed for most stenosis (Swedish Spinal Stenosis Study); consider it for an unstable slip or deformity'],
  comp:['Dural tear and CSF leak (3 to 10%)', 'Epidural hematoma, wound infection', 'Instability if too much facet is removed'],
  pearl:'Remove the lamina, keep the facets: taking more than half of both facet joints risks a slip later.',
- fx:[{mark:'third lumbar vertebra', at:{f:[0.5,0.5,0.1]}, k:'edema', r:[0.8,1,0.5]}, {mark:'fourth lumbar vertebra', at:{f:[0.5,0.5,0.1]}, k:'edema', r:[0.8,1,0.5]}], tx:['rest'], cut:['x',0.02], layers:'bone', view:'tlspine', dir:'left', related:['lumbar-stenosis','degen-spondy-fusion']},
+ rodLevels:['fourth lumbar vertebra','fifth lumbar vertebra'], fx:[{mark:'third lumbar vertebra', at:{f:[0.5,0.5,0.1]}, k:'edema', r:[0.8,1,0.5]}, {mark:'fourth lumbar vertebra', at:{f:[0.5,0.5,0.1]}, k:'edema', r:[0.8,1,0.5]}], tx:['rest'], cut:['x',0.02], layers:'bone', view:'tlspine', dir:'left', related:['lumbar-stenosis','degen-spondy-fusion']},
 {id:'degen-spondy-fusion', t:'Degenerative spondylolisthesis L4-5: decompression and fusion', r:'tlspine', k:'joint', a:'R', syn:'degenerative spondylolisthesis L4 L5 slip fusion TLIF PLIF pedicle screws instability',
  sum:'Arthritic facet joints let L4 slide forward on L5 and pinch the nerves; decompression with pedicle screws, rods and often a cage stabilizes it.',
  mech:'Facet arthritis and disc degeneration in older adults, more in women; the pars is intact (unlike isthmic slips).',

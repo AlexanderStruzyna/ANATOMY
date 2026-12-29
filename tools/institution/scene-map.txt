@@ -694,3 +694,6 @@ only v/starling : heart:ms heart:mvp heart:mrpap heart:ar heart:myxoma heart:fla
 not v/vein-valve : reproductive:pelvcong
 not v/gca-wall : musculoskeletal:pmr
 not e/pit-adenoma : endocrine:nelson
+
+# Close-ups of which a case needs only the first steps ("steps <number> <scene> : keys"): bone tissue without the last step about osteoporosis.
+steps 3 m/bone-remodel : musculoskeletal:spondylolysis musculoskeletal:femoral-neck-stress musculoskeletal:metatarsal-stress musculoskeletal:mtss musculoskeletal:charcot roundback
