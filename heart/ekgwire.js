@@ -36,20 +36,22 @@ function mesh(list, kind) {   // many tubes as one object
   const m = new THREE.Mesh(g, material(kind)); m.frustumCulled = false; m.raycast = () => {}; m.renderOrder = {solid:9, halo:28, ghost:27}[kind]; return m;
 }
 let G = null, D = null, wait = null, own = null;
-export const load = () => wait ||= fetch(new URL('ekgwires.json?v=1', import.meta.url)).then(r => r.json()).then(j => { D = j; return true; }).catch(e => { console.warn('wiring', e); wait = null; return false; });
+export const load = () => wait ||= fetch(new URL('ekgwires.json?v=2', import.meta.url)).then(r => r.json()).then(j => { D = j; return true; }).catch(e => { console.warn('wiring', e); wait = null; return false; });
 /** A place of the detailed AV node: node, fast, slow, his, cs (the opening of the coronary sinus). */
 export const at = k => D?.at[k] ? new THREE.Vector3(...D.at[k].map(x => x / 100)) : null;
 const RAD = {atr:() => 0.032, bach:() => 0.032, fast:k => 0.034 - 0.006 * k, slow:k => 0.036 - 0.006 * k, node:k => 0.05 + 0.085 * Math.sin(Math.PI * Math.min(1, 0.12 + 0.95 * k)), his:k => 0.062 - 0.008 * k};
 /** Builds the wiring. path: true = with an extra pathway beside the mitral valve (points given by the caller) */
 export function build(path) {
   drop(); if (!D) return null; G = new THREE.Group(); const L = [], X = [], halo = [], ghost = [], pts = l => { const a = []; for (let i = 0; i < l.p.length; i += 3) a.push(new THREE.Vector3(l.p[i] / 100, l.p[i + 1] / 100, l.p[i + 2] / 100)); return a; };
-  for (const l of D.lines.concat(path ? [{k:'path', n:1, d:0, p:path.flatMap(v => [v.x * 100, v.y * 100, v.z * 100])}] : [])) { const p = pts(l); let d = l.d; const w = p.map((x, i) => i ? d += x.distanceTo(p[i - 1]) : d), len = w[w.length - 1] - w[0], big = Math.sqrt(l.n), tr = l.k === 'lbb' || l.k === 'rbb';
+  for (const l of D.lines.filter(l => !l.nn).concat(path ? [{k:'path', n:1, d:0, p:path.flatMap(v => [v.x * 100, v.y * 100, v.z * 100])}] : [])) { const p = pts(l); let d = l.d; const w = p.map((x, i) => i ? d += x.distanceTo(p[i - 1]) : d), len = w[w.length - 1] - w[0], big = Math.sqrt(l.n), tr = l.k === 'lbb' || l.k === 'rbb';
     const u = tr ? w.map(x => -0.030 + x / 230) : SEC[l.k] ? w.map(x => x / 125) : w.map(x => (x - w[0]) / len), rad = tr ? k => (0.018 + 0.012 * big) * (1 - 0.42 * k) : RAD[l.k] || (() => 0.1);
     (l.k === 'path' ? X : L).push(tube(p, u, rad, l.k)); if (!tr || l.n > 3) halo.push(tube(p, u, k => rad(k) * 2 + 0.05, l.k)); if (['node', 'his', 'path'].includes(l.k) || tr && l.n > 9) ghost.push(tube(p, u, rad, l.k)); }
   G.add(mesh(L, 'solid'), mesh(halo, 'halo'), mesh(ghost, 'ghost')); if (X.length) { const m = mesh(X, 'solid'); m.material.clippingPlanes = null; G.add(m); } get().root.add(G); own ||= S.meshes.filter(m => m.userData.cat === 'node'); for (const m of own) m.userData.wasV ??= true; return G;
 }
 export function drop() { if (G) { G.traverse(o => { o.geometry?.dispose?.(); o.material?.dispose?.(); }); G.removeFromParent(); G = null; } }
-export const isOn = () => !!G;
+export const isOn = () => !!G, lines = () => D?.lines || [];
+/** The wiring that shines through the muscle of the closed heart: on or off. */
+export const ghost = v => { G?.traverse(o => { if (o.renderOrder === 27) o.visible = v; }); };
 /** The passes of the wave through one part at time t: now and before = {a: start at the end toward the atria, b: start at the other end, d: seconds for the whole way, stop: share of the way it gets, apd: how long the part stays asleep}. */
 export function time(seg, t, now, before, lit = 1) {
   const i = SEG.indexOf(seg), put = (v, x) => v.set(x?.a != null ? t - x.a : -99, x?.b != null ? t - x.b : -99, x?.d || 1, x?.stop ?? 9); put(uA.value[i], now); put(uB.value[i], before); uC.value[i].set(now?.apd || 0.22, before?.apd || 0.22, lit, SEC[seg] || 0);

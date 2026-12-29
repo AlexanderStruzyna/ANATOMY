@@ -223,3 +223,52 @@ adenrev97 | Am J Cardiol 1997, a review of adenosine | https://pubmed.ncbi.nlm.n
 adenwheeze94 | J Pediatr 1994 | https://pubmed.ncbi.nlm.nih.gov/7965442/
 nasal23 | RAPID, Lancet 2023 | https://pubmed.ncbi.nlm.nih.gov/37331368/
 nasal26 | Ann Pharmacother 2026, a review of etripamil | https://pubmed.ncbi.nlm.nih.gov/42421197/
+
+// slow, fast and uneven sinus rhythms
+brady18 | 2018 ACC/AHA/HRS guideline on slow rhythms | https://pubmed.ncbi.nlm.nih.gov/30412709/
+rates07 | J Electrocardiol 2007, EKGs of 79,743 people | https://pubmed.ncbi.nlm.nih.gov/17276451/
+rest25 | Radiol Cardiothorac Imaging 2025, 161 healthy adults in the scanner | https://pubmed.ncbi.nlm.nih.gov/40471075/
+junct26 | NIH StatPearls: Junctional Rhythm | https://pubmed.ncbi.nlm.nih.gov/29939537/
+exit16 | Prog Biophys Mol Biol 2016, the ways out of the human sinus node | https://pubmed.ncbi.nlm.nih.gov/26743207/
+exit17 | Sci Transl Med 2017, the reserves of the human sinus node | https://pubmed.ncbi.nlm.nih.gov/28747516/
+exit83 | Circulation 1983, a wire next to the sinus node | https://pubmed.ncbi.nlm.nih.gov/6851052/
+scar15 | Front Physiol 2015, scar tissue in the sinus node | https://pubmed.ncbi.nlm.nih.gov/25729366/
+intrinsic95 | Am J Physiol 1995, the heart without its nerves | https://pubmed.ncbi.nlm.nih.gov/7733345/
+athlete99 | Br J Sports Med 1999, 1,000 young athletes | https://pubmed.ncbi.nlm.nih.gov/10522633/
+athlete26 | Circulation 2026, 465 endurance athletes | https://pubmed.ncbi.nlm.nih.gov/41410046/
+trained14 | Nat Commun 2014, the sinus node of trained mice | https://pubmed.ncbi.nlm.nih.gov/24825544/
+slowok16 | MESA, JAMA Intern Med 2016, people with a slow heart | https://pubmed.ncbi.nlm.nih.gov/26785103/
+holter16 | J Clin Pharmacol 2016, 1,273 healthy people over 24 hours | https://pubmed.ncbi.nlm.nih.gov/26626443/
+students77 | Am J Cardiol 1977, 50 healthy students over 24 hours | https://pubmed.ncbi.nlm.nih.gov/65912/
+syncope09 | Brain 2009, what happens in a faint | https://pubmed.ncbi.nlm.nih.gov/19587129/
+faintage22 | JACC Clin Electrophysiol 2022, 163 faints on a tilting table | https://pubmed.ncbi.nlm.nih.gov/35981805/
+tense06 | PC-Trial, J Am Coll Cardiol 2006 | https://pubmed.ncbi.nlm.nih.gov/17045903/
+donors09 | Ann Clin Lab Sci 2009, first blood donations of teenagers | https://pubmed.ncbi.nlm.nih.gov/19429799/
+issue12 | ISSUE-3, Circulation 2012 | https://pubmed.ncbi.nlm.nih.gov/22565936/
+csh06 | Arch Intern Med 2006, 272 people over 65 | https://pubmed.ncbi.nlm.nih.gov/16534037/
+slowed07 | Resuscitation 2007, 277 emergencies with a slow heart | https://pubmed.ncbi.nlm.nih.gov/17212976/
+atropine99 | Resuscitation 1999, 131 emergencies treated with atropine | https://pubmed.ncbi.nlm.nih.gov/10459592/
+atroptx04 | Transplantation 2004, atropine after a heart transplant | https://pubmed.ncbi.nlm.nih.gov/15114081/
+fill08 | Cardiovasc Ultrasound 2008, 161 people in a stress test | https://pubmed.ncbi.nlm.nih.gov/18426559/
+commit05 | COMMIT, Lancet 2005 | https://pubmed.ncbi.nlm.nih.gov/16271643/
+trauma03 | J Am Coll Surg 2003, 14,325 injured people | https://pubmed.ncbi.nlm.nih.gov/12742195/
+bloodloss13 | Resuscitation 2013, 36,504 injured people | https://pubmed.ncbi.nlm.nih.gov/22835498/
+fever86 | Arch Intern Med 1986, 27 young men with a fever | https://pubmed.ncbi.nlm.nih.gov/2424378/
+sinarr22 | NIH StatPearls: Sinus Arrhythmia | https://pubmed.ncbi.nlm.nih.gov/30725696/
+gate03 | J Physiol 2003, how breathing gates the nerves of the heart | https://pubmed.ncbi.nlm.nih.gov/12626671/
+breath96 | Circulation 1996, 7 dogs | https://pubmed.ncbi.nlm.nih.gov/8772709/
+breathwork12 | J Physiol 2012, a computer model | https://pubmed.ncbi.nlm.nih.gov/22289913/
+breathage01 | Clin Auton Res 2001, 309 healthy people | https://pubmed.ncbi.nlm.nih.gov/11570610/
+rigid03 | Diabetes Care 2003, 15 studies | https://pubmed.ncbi.nlm.nih.gov/12766130/
+apnea10 | Heart Vessels 2010, 1,394 people with sleep apnea studies | https://pubmed.ncbi.nlm.nih.gov/20091401/
+apnea25 | Sleep Breath 2025, 15 people with sleep apnea and a slow heart | https://pubmed.ncbi.nlm.nih.gov/39869151/
+exitcase26 | JACC Case Rep 2026 | https://pubmed.ncbi.nlm.nih.gov/41335055/
+sicknode13 | Am Fam Physician 2013, a review of sick sinus syndrome | https://pubmed.ncbi.nlm.nih.gov/23939447/
+sicknode14 | J Am Coll Cardiol 2014, 20,572 people | https://pubmed.ncbi.nlm.nih.gov/25104519/
+sickfate98 | Am J Cardiol 1998, 35 people without treatment | https://pubmed.ncbi.nlm.nih.gov/9832095/
+sickaf17 | Pacing Clin Electrophysiol 2017, a review | https://pubmed.ncbi.nlm.nih.gov/28155995/
+fastslow26 | Cardiovasc Ther 2026, a review of the fast and slow heart | https://pubmed.ncbi.nlm.nih.gov/43065177/
+fastslow03 | Circulation 2003, 20 people with long pauses after AF | https://pubmed.ncbi.nlm.nih.gov/12952840/
+danpace11 | DANPACE, Eur Heart J 2011 | https://pubmed.ncbi.nlm.nih.gov/21300730/
+most03 | MOST, Circulation 2003 | https://pubmed.ncbi.nlm.nih.gov/12782566/
+af23 | 2023 ACC/AHA/ACCP/HRS guideline on atrial fibrillation | https://pubmed.ncbi.nlm.nih.gov/38033089/
