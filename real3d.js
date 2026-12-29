@@ -1331,7 +1331,7 @@
     if (fineStart.on || !look() || SAFE || FQ === '0' || !FSIM.test(SIM) || typeof Worker === 'undefined' || typeof DecompressionStream === 'undefined' || typeof WebAssembly === 'undefined') return; fineStart.on = true;
     var c = navigator.connection; if (FQ !== '1' && (c && (c.saveData || /2g/.test(c.effectiveType || '')) || W.__lite && W.__lite.soft)) return;
     W.__r3dFine = {base: BASE, sim: SIM, touch: TOUCH, three: function () { return T; }, poke: function () { trial(); poke(); }, changed: function () { dirty = true; poke(); }, ready: function (f) { FI = f; dirty = true; poke(); }};
-    var e = D.createElement('script'); e.src = BASE + 'fine3d.js?v=3'; e.async = true; (D.head || D.documentElement).appendChild(e);
+    var e = D.createElement('script'); e.src = BASE + 'fine3d.js?v=4'; e.async = true; (D.head || D.documentElement).appendChild(e);
   }
   function fineDrop(e) { var f = FI; FI = null; try { f.off(); } catch (x) {} BU.list = BU.list.filter(function (c) { return !c.fine; }); try { console.warn('real3d: light shapes only', e); } catch (x) {} }
   // ---------------------------------------------------------------- 13. simpler shapes for what is far away
