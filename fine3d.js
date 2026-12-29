@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var W = window, H = W.__r3dFine; if (!H || W.Fine3D) return;
-  var V = 2, BASE = H.base + 'fine/', KEYS = null, OFF = [0, 0, 0], LIST = [], ON = [], IN = [], HERE = [], WAIT = {}, NO = {}, id = 0, open = 0, worker = null, T = null;
+  var V = 3, BASE = H.base + 'fine/', KEYS = null, OFF = [0, 0, 0], LIST = [], ON = [], IN = [], HERE = [], WAIT = {}, NO = {}, id = 0, open = 0, worker = null, T = null;
   var MAX = H.touch ? 6e5 : 2.4e6;                       // triangles of detail in a picture; what is kept ready may be twice that
   var NEED = H.touch ? 1.2 : 0.5;                        // how far off (in points of the screen) a light shape may be; the middle one half as much again.
                                                          // Half a point does not show in the outline, but the fibers and grooves of a muscle do (a computer draws them at almost no cost: 85 shapes 0.1 ms)
