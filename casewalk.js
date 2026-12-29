@@ -383,22 +383,24 @@ html.cwsplit body{overflow:hidden}`;
     q('.fw').onclick = () => { follow = !follow; store('follow', follow ? '1' : '0'); q('.fw').classList.toggle('on', follow); if (follow) doSync(); else { REG.unfollow && REG.unfollow(); window.Walk3D && window.Walk3D.stop(); } ui(); };
     q('.fw').classList.toggle('on', follow);
     pan.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(step + 1); else if (e.key === 'ArrowLeft') go(step - 1); else if (e.key === 'Escape') close(); });
-    cv.addEventListener('click', () => go(step + 1));
+    if (window.DrawView) { zoom = window.DrawView.attach(cv, W, H); window.DrawView.on.push(size); }
+    cv.addEventListener('click', () => { if (!zoom || zoom.tap()) go(step + 1); });
     drag(); new ResizeObserver(size).observe(q('.cww'));
     document.addEventListener('visibilitychange', () => { if (!document.hidden && pan.classList.contains('on')) loop(); });
   }
   // the canvas is only resized when its box really changed, and drawn again at once: setting its size wipes it, and on a slow
   // phone the next frame can be a while away (that was the black picture)
+  let zoom = null, fk1 = 1;
   function size() {
     if (!cv) return; const r = {width: cv.parentElement.clientWidth, height: cv.parentElement.clientHeight}; if (r.width < 2 || r.height < 2) return;   // layout size: the box is turned sideways on phones when made bigger
-    const shown = Math.min(r.width, r.height / .6), d = Math.min(2, window.devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d);
-    if (G) G.fk = shown < 720 ? Math.min(1.75, (document.documentElement.classList.contains('winside') ? 1.15 : 0.95) * 720 / shown) : 1;
+    const shown = Math.min(r.width, r.height / .6), d = window.DrawView ? window.DrawView.ratio(r.width, r.height) : Math.min(2, window.devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d);
+    fk1 = shown < 720 ? Math.min(1.75, (document.documentElement.classList.contains('winside') ? 1.15 : 0.95) * 720 / shown) : 1;
     if (cv.width === w && cv.height === h) return;
     cv.width = w; cv.height = h; if (cur) try { draw(performance.now()); } catch (e) {}
   }
   function load(id) {
     const w = REG.build && REG.build(id); if (!w || !w.steps?.length) return false;
-    cur = Object.assign({id}, w); try { window.Angio && window.Angio.addStep(cur); } catch (e) { console.warn('angiogram step', e); } step = 0; prev = null; fadeT = 1; t0 = stepT0 = performance.now(); playT = 0;
+    if (zoom) zoom.reset(); cur = Object.assign({id}, w); try { window.Angio && window.Angio.addStep(cur); } catch (e) { console.warn('angiogram step', e); } step = 0; prev = null; fadeT = 1; t0 = stepT0 = performance.now(); playT = 0;
     pan.querySelector('.tt').textContent = '🎬 ' + (w.title || 'Step by step');
     REG.reset && REG.reset(cur);
     ui(); doSync(); return true;
@@ -461,8 +463,8 @@ html.cwsplit body{overflow:hidden}`;
     // a new step fades in over the last picture of the step before it
     if (prev && fadeT < 1 && !snapOn) { snap = snap || document.createElement('canvas'); snap.width = cw; snap.height = ch; snap.getContext('2d').drawImage(cv, 0, 0); snapOn = true; }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#05090d'; ctx.fillRect(0, 0, cw, ch);
-    const sc = Math.min(cw / W, ch / H), box = {x: (cw - W * sc) / 2, y: (ch - H * sc) / 2, w: W * sc, h: H * sc}; ctx.setTransform(sc, 0, 0, sc, box.x, box.y);
-    small = G.fk > 1; drawStep(cur.steps[step], (now - stepT0) / 1000, now, box); cap();
+    const sc = Math.min(cw / W, ch / H), box = {x: (cw - W * sc) / 2, y: (ch - H * sc) / 2, w: W * sc, h: H * sc}; if (zoom) zoom.set(ctx, sc, box.x, box.y); else ctx.setTransform(sc, 0, 0, sc, box.x, box.y);
+    small = fk1 > 1; G.zw = zoom ? 1 / zoom.words() : 1; G.fk = fk1 * G.zw; drawStep(cur.steps[step], (now - stepT0) / 1000, now, zoom ? zoom.box(box) : box); cap();
     if (snapOn) { if (prev && fadeT < 1) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1 - ease(fadeT); ctx.drawImage(snap, 0, 0, cw, ch); ctx.restore(); } else snapOn = false; }
   }
   // Where the window stands when it opens on a computer, until the user moves it.
