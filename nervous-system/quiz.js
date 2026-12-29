@@ -1,5 +1,5 @@
 // Quiz tab: Exam review questions from the cases, the muscle and reflex tables, the dermatome key points and a
-// hand-written core bank. Instant feedback with a rationale, correct answers spread evenly across A to D, score by
+// hand-written core bank. A reason after every pick (../deal.js QPICK), correct answers spread evenly across A to D, score by
 // topic, and retry of the missed questions.
 import {CASES, GROUPS} from './cases.js?v=690';
 import {MUSC, NERVES, REFLEX, ROOT_INFO, CRANIAL} from './data.js?v=690';
@@ -62,36 +62,36 @@ function caseQs() {
   const out = [];
   for (const c of CASES) {
     const tp = GT[c.g] || 'icu';
-    (c.q || []).forEach((q, i) => out.push({key:`${c.id}:q${i}`, tp, q:q.q, a:q.a[q.c], w:q.a.filter((_, j) => j !== q.c).map(t => [t, null]), why:q.why, link:c.id}));
+    (c.q || []).forEach((q, i) => out.push({key:`${c.id}:q${i}`, tp, q:q.q, a:q.a[q.c], w:q.a.map((t, j) => [t, q.w?.[j] || null]).filter((_, j) => j !== q.c), why:q.why, link:c.id}));
     // presentation -> diagnosis
     const same = CASES.filter(x => x.g === c.g && x.id !== c.id), pool = same.length >= 3 ? same : same.concat(CASES.filter(x => x.id !== c.id && GT[x.g] === tp));
     const r = rng(c.id + 'dx'), w = shuffle(pool, r).slice(0, 3);
-    if (w.length === 3) out.push({key:`${c.id}:dx`, tp, q:`${c.story} What is the most likely diagnosis?`, a:c.t, w:w.map(x => [x.t, `${x.t}: ${x.sum}.`]), why:(c.key || []).slice(0, 2).join(' '), link:c.id});
+    if (w.length === 3) out.push({key:`${c.id}:dx`, tp, q:`${c.story} What is the most likely diagnosis?`, a:c.t, w:w.map(x => [x.t, `That would look different: ${x.sum.replace(/\.$/, '')}.`]), why:(c.key || []).slice(0, 2).join(' '), link:c.id});
   }
   return out;
 }
 function tableQs() {
   const out = [], names = Object.keys(MUSC), nerveKeys = [...new Set(Object.values(MUSC).map(m => m.n))];
-  const nn = k => NERVES[k]?.n || k;
+  const nn = k => NERVES[k]?.n || k, some = l => l.length > 3 ? l.slice(0, 3).join(', ') + ' and others' : l.join(' and ');
   for (const m of names) {
     const d = MUSC[m]; if (!NERVES[d.n]) continue; const r = rng(m);
     const wrong = shuffle(nerveKeys.filter(k => k !== d.n && NERVES[k]), r).slice(0, 3);
-    out.push({key:'mn:' + m, tp:'pn', q:`Which nerve supplies ${m}?`, a:nn(d.n), w:wrong.map(k => [nn(k), null]), why:`${m[0].toUpperCase() + m.slice(1)}: ${nn(d.n)}, roots ${d.r.join(', ')}. Test: ${d.a}.`});
+    out.push({key:'mn:' + m, tp:'pn', q:`Which nerve supplies ${m}?`, a:nn(d.n), w:wrong.map(k => [nn(k), `It supplies other muscles: ${some(names.filter(x => MUSC[x].n === k))}.`]), why:`${m[0].toUpperCase() + m.slice(1)}: ${nn(d.n)}, roots ${d.r.join(', ')}. Test: ${d.a}.`});
     if (d.r?.length) { const main = d.r[0], idx = ['C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'T1', 'L2', 'L3', 'L4', 'L5', 'S1', 'S2'].filter(x => !d.r.includes(x));
-      const near = shuffle(idx.filter(x => x[0] === main[0]), r).slice(0, 3); if (near.length === 3) out.push({key:'mr:' + m, tp:'derm', q:`Which root is the MAIN supply of ${m}?`, a:main, w:near.map(x => [x, null]), why:`${m}: roots ${d.r.join(', ')} (main ${main}). ${d.a}.`}); }
+      const near = shuffle(idx.filter(x => x[0] === main[0]), r).slice(0, 3); if (near.length === 3) out.push({key:'mr:' + m, tp:'derm', q:`Which root is the MAIN supply of ${m}?`, a:main, w:near.map(x => { const l = names.filter(y => MUSC[y].r?.[0] === x); return [x, l.length ? `${x} is the main root of other muscles: ${some(l)}.` : `${x} is not the main root of any muscle that is tested at the bedside.`]; }), why:`${m}: roots ${d.r.join(', ')} (main ${main}). ${d.a}.`}); }
   }
   const rx = Object.entries(REFLEX).filter(([k, v]) => v.roots?.length && !['plantar'].includes(k));
   for (const [k, v] of rx) { const r = rng('rx' + k); const others = shuffle(rx.filter(([k2, v2]) => v2.roots[0] !== v.roots[0]).map(([, v2]) => v2.roots.join('-')), r); const w = [...new Set(others)].slice(0, 3);
-    if (w.length === 3) out.push({key:'rx:' + k, tp:'derm', q:`The ${v.n} reflex tests which root level?`, a:v.roots.join('-'), w:w.map(x => [x, null]), why:`${v.n}: ${v.roots.join(', ')} via the ${NERVES[v.nerve]?.n || v.nerve}. How: ${v.how}`}); }
+    if (w.length === 3) out.push({key:'rx:' + k, tp:'derm', q:`The ${v.n} reflex tests which root level?`, a:v.roots.join('-'), w:w.map(x => [x, `That level belongs to another reflex: ${rx.filter(([, y]) => y.roots.join('-') === x).map(([, y]) => y.n.toLowerCase()).join(' or ')}.`]), why:`${v.n}: ${v.roots.join(', ')} via the ${NERVES[v.nerve]?.n || v.nerve}. How: ${v.how}`}); }
   const kp = Object.entries(ROOT_INFO).filter(([, v]) => v.kp);
   for (const [k, v] of kp) { const r = rng('kp' + k); const w = shuffle(kp.filter(([k2]) => k2 !== k), r).slice(0, 3);
-    out.push({key:'kp:' + k, tp:'derm', q:`Which dermatome's ASIA sensory key point is: "${v.kp}"?`, a:k, w:w.map(([k2]) => [k2, `${k2} key point: ${ROOT_INFO[k2].kp}.`]), why:`${k} key point: ${v.kp}.${v.km ? ' Key muscle: ' + v.km + '.' : ''}`}); }
+    out.push({key:'kp:' + k, tp:'derm', q:`Which dermatome's ASIA sensory key point is: "${v.kp}"?`, a:k, w:w.map(([k2]) => [k2, `The key point of ${k2} is another place: ${ROOT_INFO[k2].kp}.`]), why:`${k} key point: ${v.kp}.${v.km ? ' Key muscle: ' + v.km + '.' : ''}`}); }
   const km = Object.entries(ROOT_INFO).filter(([, v]) => v.km);
   for (const [k, v] of km) { const r = rng('km' + k); const w = shuffle(km.filter(([k2]) => k2 !== k), r).slice(0, 3);
-    out.push({key:'km:' + k, tp:'derm', q:`The ASIA key muscle "${v.km}" tests which root?`, a:k, w:w.map(([k2]) => [k2, `${k2} key muscle: ${ROOT_INFO[k2].km}.`]), why:`${k}: ${v.km}.`}); }
+    out.push({key:'km:' + k, tp:'derm', q:`The ASIA key muscle "${v.km}" tests which root?`, a:k, w:w.map(([k2]) => [k2, `The key muscle of ${k2} is another one: ${ROOT_INFO[k2].km}.`]), why:`${k}: ${v.km}.`}); }
   const cn = Object.values(CRANIAL);
   for (const c of cn) { const r = rng('cn' + c.n); const w = shuffle(cn.filter(x => x !== c), r).slice(0, 3);
-    out.push({key:'cn:' + c.n, tp:'cn', q:`Which cranial nerve do you test like this: "${c.test.split('.')[0]}"?`, a:c.n, w:w.map(x => [x.n, `${x.n}: ${x.f}.`]), why:`${c.n}: ${c.f}. ${c.test}`}); }
+    out.push({key:'cn:' + c.n, tp:'cn', q:`Which cranial nerve do you test like this: "${c.test.split('.')[0]}"?`, a:c.n, w:w.map(x => [x.n, `This nerve has other jobs: ${x.f}.`]), why:`${c.n}: ${c.f}. ${c.test}`}); }
   return out;
 }
 let ALL = null;
@@ -101,7 +101,7 @@ function all() {
   return ALL;
 }
 
-const Z = {topic:'all', n:15, list:[], i:0, ans:{}, missed:[], done:false};
+const Z = {topic:'all', n:15, list:[], i:0, ans:{}, picks:{}, missed:[], done:false};   // ans: the first pick of each question, picks: all of them
 const STORE = 'ns.quiz';
 const saved = () => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } };
 function newQuiz(keys) {
@@ -113,7 +113,7 @@ function newQuiz(keys) {
   // spread correct letters evenly over A to D with no pattern (../deal.js)
   const next = DEAL();
   Z.opts = Z.list.map(q => { const w = shuffle(q.w).slice(0, 3); const o = [...w]; o.splice(next(w.length + 1), 0, [q.a, null, true]); return o; });
-  Z.i = 0; Z.ans = {}; Z.done = false;
+  Z.i = 0; Z.ans = {}; Z.picks = {}; Z.done = false;
 }
 export function renderQuiz(APP) {
   const p = $('#p-quiz'); p.innerHTML = '';
@@ -127,26 +127,17 @@ export function renderQuiz(APP) {
   top.append(sel, nsel, el('button', {class:'btn sm', on:{click:() => { newQuiz(); renderQuiz(APP); }}}, '↺ New quiz'));
   if ((sv.missed || []).length) top.append(el('button', {class:'btn sm', on:{click:() => { newQuiz(sv.missed); renderQuiz(APP); }}}, `Retry missed (${sv.missed.length})`));
   p.append(top);
-  p.append(el('p', {class:'small'}, `${all().length} questions in the bank. Correct answers are spread evenly across A to D.`));
+  p.append(el('p', {class:'small'}, `${all().length} questions in the bank. Every choice gets a reason: why it is not the best answer, or why it is right. The first pick counts, and you can choose again.`));
   if (Z.done) return p.append(summary(APP));
-  const q = Z.list[Z.i], opts = Z.opts[Z.i], a = Z.ans[Z.i];
-  p.append(el('div', {class:'small', style:'margin-bottom:4px'}, `Question ${Z.i + 1} of ${Z.list.length} · ${TOPICS[q.tp]}`));
+  const q = Z.list[Z.i], opts = Z.opts[Z.i], at = Z.i, last = at === Z.list.length - 1;
+  p.append(el('div', {class:'small', style:'margin-bottom:4px'}, `Question ${at + 1} of ${Z.list.length} · ${TOPICS[q.tp]}`));
   p.append(el('div', {class:'qbox', style:'font-weight:600;line-height:1.45;margin-bottom:8px'}, q.q));
-  const L = 'ABCD';
-  opts.forEach((o, j) => {
-    const chosen = a === j, right = !!o[2];
-    const st = a == null ? '' : right ? 'border-color:#3cb371;background:rgba(60,179,113,.16)' : chosen ? 'border-color:#e0533d;background:rgba(224,83,61,.16)' : 'opacity:.7';
-    p.append(el('button', {class:'btn', style:`display:block;width:100%;text-align:left;white-space:normal;line-height:1.35;margin:5px 0;padding:9px 10px;${st}`, on:{click:() => { if (a != null) return; Z.ans[Z.i] = j; renderQuiz(APP); }}}, el('b', {}, L[j] + '. '), o[0]));
-  });
-  if (a != null) {
-    const ok = !!opts[a][2];
-    const box = el('div', {class:'note', style:`border-color:${ok ? '#3cb371' : '#e0533d'};margin-top:6px`});
-    box.append(el('p', {}, el('b', {}, ok ? '✓ Correct. ' : `✗ Not quite. The answer is ${L[opts.findIndex(o => o[2])]}: ${q.a}. `), q.why || ''));
-    if (!ok && opts[a][1]) box.append(el('p', {class:'small'}, el('b', {}, 'Why not your choice: '), opts[a][1]));
-    if (q.link) box.append(el('button', {class:'btn sm', on:{click:() => { window.__ui.loadCase(q.link); window.__ui.openTab('cases'); }}}, 'Open this case in 3D'));
-    p.append(box);
-    p.append(el('button', {class:'btn go', style:'margin-top:8px', on:{click:() => { if (Z.i < Z.list.length - 1) Z.i++; else finishQuiz(); renderQuiz(APP); }}}, Z.i < Z.list.length - 1 ? 'Next ›' : 'See results'));
-  }
+  const btns = opts.map((o, j) => el('button', {class:'btn qopt', style:'line-height:1.35;padding:9px 10px'}, el('b', {}, 'ABCD'[j] + '. '), o[0])), box = el('div');
+  const next = el('button', {class:'btn', on:{click:() => { if (last) finishQuiz(); else Z.i++; renderQuiz(APP); }}}, last ? 'See results' : 'Next ›');
+  p.append(...btns, box, el('div', {style:'display:flex;gap:8px;margin-top:8px'}, next, at ? el('button', {class:'btn', on:{click:() => { Z.i--; renderQuiz(APP); }}}, 'Back') : null));
+  // a reason after every pick, Next always there (../deal.js QPICK)
+  QPICK({opts:btns, texts:opts.map(o => o[0]), right:opts.findIndex(o => o[2]), why:q.why, reason:j => opts[j][1], box, next, lit:'go', cls:['right', 'wrong'], done:Z.picks[at] ||= [], first:(ok, j) => { Z.ans[at] = j; },
+    more:ok => ok && q.link ? el('button', {class:'btn sm', on:{click:() => { window.__ui.loadCase(q.link); window.__ui.openTab('cases'); }}}, 'Open this case in 3D') : null});
 }
 function finishQuiz() {
   Z.done = true; const sv = saved(); const missed = new Set(sv.missed || []), byT = sv.byT || {};
@@ -162,7 +153,7 @@ function summary(APP) {
   for (const [k, n] of Object.entries(TOPICS)) { const a = t[k], at = sv.byT?.[k]; if (!a && !at) continue; tb.append(el('tr', {}, el('td', {}, n), el('td', {}, a ? `${a[0]}/${a[1]}` : '–'), el('td', {}, at ? `${Math.round(at[0] / at[1] * 100)}% of ${at[1]}` : '–'))); }
   b.append(tb);
   const wrong = Z.list.map((q, i) => [q, i]).filter(([, i]) => !Z.opts[i][Z.ans[i]]?.[2]);
-  if (wrong.length) { b.append(el('h4', {}, 'Review')); for (const [q] of wrong) b.append(el('div', {class:'note', style:'margin:6px 0'}, el('b', {}, q.q), el('p', {}, '✓ ' + q.a), el('p', {class:'small'}, q.why || ''))); b.append(el('button', {class:'btn', on:{click:() => { newQuiz(wrong.map(([q]) => q.key)); renderQuiz(APP); }}}, `Retry these ${wrong.length}`)); }
+  if (wrong.length) { const host = el('div'); b.append(el('h4', {}, 'Look again at what you missed'), host); QREVIEW(host, wrong.map(([q, i]) => ({topic:TOPICS[q.tp], q:q.q, opts:Z.opts[i].map(o => o[0]), right:Z.opts[i].findIndex(o => o[2]), why:q.why, reason:j => Z.opts[i][j][1], picks:Z.picks[i] || []}))); b.append(el('button', {class:'btn', on:{click:() => { newQuiz(wrong.map(([q]) => q.key)); renderQuiz(APP); }}}, `Retry these ${wrong.length}`)); }
   b.append(el('button', {class:'btn', style:'margin-left:6px', on:{click:() => { localStorage.removeItem(STORE); renderQuiz(APP); }}}, 'Reset all-time scores'));
   return b;
 }

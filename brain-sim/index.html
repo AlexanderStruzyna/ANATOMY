@@ -104,8 +104,8 @@ html body #quiz .qzn,html body #quiz .qzx,html body #quiz .qzcn{color:#93a0ae!im
 html body #quiz .qzo button{background:#1a2633!important;color:#e6ebf1!important;border-color:#3a4a5a!important}
 html body #quiz .qzo button b{color:#7fd6e8!important}
 html body #quiz .qzo button:hover:not([disabled]){background:#22303f!important}
-html body #quiz .qzo button.ok,html body #quiz .qzw.ok{background:#123526!important;border-color:#2f8f5b!important}
-html body #quiz .qzo button.bad,html body #quiz .qzw.bad{background:#3a1820!important;border-color:#b8475a!important}
+html body #quiz .qzo button.ok{background:#123526!important;border-color:#2f8f5b!important}
+html body #quiz .qzo button.bad{background:#33201a!important;border-color:#e8925c!important}
 html body #quiz .qzb button,html body #quiz .qzcnt button{background:#1a2633!important;color:#7fd6e8!important}
 html body #quiz .qzb button.qzp,html body #quiz .qzcnt button.on{background:#1f8fa8!important;color:#fff!important}
 html body #cdeep .cdbox{background:#13261f!important;border-color:#2c5a4c!important;color:#e6ebf1!important}
@@ -3834,7 +3834,7 @@ addEventListener('resize',()=>{const g=$('#trend .trg');if(g){g.dataset.k='';trD
 <script type="text/x-brainwait">/* ===== quiz.js: "Quiz me on this case". Exam review questions about the scenario on screen, some built from its live numbers
    (time since onset, ICP, GCS, pupils), the rest from a bank for the condition. Rationale after every answer, score by topic,
    retry the ones missed. Correct answers rotate through A to D so they are spread evenly. ===== */
-/* bank entry: [topic, question, correct, [wrong, wrong, wrong], rationale] */
+/* bank entry: [topic, question, correct, [wrong, wrong, wrong], why it is right, [why each wrong one is not the best]] */
 const QB={
  ischemic:[
   ['Thrombolysis','Before IV thrombolysis, blood pressure must be at or below:','185/110',['220/120','160/90','140/90'],'Lower BP to 185/110 or less before tenecteplase or alteplase, then keep it 180/105 or less for 24 h. Higher pressures raise the risk of symptomatic hemorrhage.'],
@@ -3932,27 +3932,32 @@ const qzNext=DEAL();
 function qzBuild(){const S=SC;if(!S)return[];const k=S.kind==='hern'&&S.type&&QBT[S.type]?'hern':S.kind;let pool=[...(QBT[S.type]||[]),...(QB[k]||[])];
  const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  const live=qzLive().slice(0,3);let qs=[...live,...sh(pool)];const all=sh([...QB.all]);while(qs.length<6&&all.length)qs.push(all.pop());qs=qs.slice(0,6);
- return qs.map(q=>{const opts=sh([...q[3]]);const p=qzNext(opts.length+1);opts.splice(p,0,q[2]);return{topic:q[0],q:q[1],opts,a:p,why:q[4]}})}
-function qzStart(list){QZ.qs=list||qzBuild();if(!QZ.qs.length)return;localStorage.setItem('qzPos',String(QZ.pos%4));QZ.i=0;QZ.res=[];QZ.on=true;qzShow()}
+ return qs.map(qzDeal)}
+/* the choices in a new order, each wrong one with its reason */
+function qzDeal(q){const w=q[3].map((o,i)=>[o,(q[5]||[])[i]||'']);for(let i=w.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[w[i],w[j]]=[w[j],w[i]]}
+ const l=w.slice(0,3),p=qzNext(l.length+1);l.splice(p,0,[q[2],'']);return{topic:q[0],q:q[1],opts:l.map(x=>x[0]),ww:l.map(x=>x[1]),a:p,why:q[4],picks:[]}}
+function qzStart(list){QZ.qs=(list||qzBuild()).map(q=>({...q,picks:[]}));if(!QZ.qs.length)return;localStorage.setItem('qzPos',String(QZ.pos%4));QZ.i=0;QZ.on=true;qzShow()}
 function qzEl(){let el=$('#quiz');if(!el){el=document.createElement('div');el.id='quiz';el.innerHTML='<div class="qzc"></div>';$('.stage').appendChild(el);
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;e.stopPropagation();const a=b.dataset.q;
-   if(a==='x'){QZ.on=false;el.style.display='none'}else if(a==='n'){QZ.i++;qzShow()}else if(a==='r'){qzStart(QZ.res.filter(r=>!r.ok).map(r=>({...r.qq})))}else if(a==='new')qzStart();else qzAns(+a)})}return el}
-function qzAns(i){const q=QZ.qs[QZ.i];if(q.done!=null)return;q.done=i;const ok=i===q.a;QZ.res.push({ok,topic:q.topic,qq:{topic:q.topic,q:q.q,opts:q.opts,a:q.a,why:q.why}});
- const st=qzStats();const t=st[q.topic]||[0,0];t[1]++;if(ok)t[0]++;st[q.topic]=t;localStorage.setItem('qzStats',JSON.stringify(st));qzShow()}
+  el.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-q]');if(!b)return;const a=b.dataset.q;
+   if(a==='x'){QZ.on=false;el.style.display='none'}else if(a==='n'){QZ.i++;qzShow()}else if(a==='b'){QZ.i--;qzShow()}else if(a==='r'){qzStart(QZ.qs.filter(q=>q.picks.length&&q.picks[0]!==q.a))}else if(a==='new')qzStart()})}return el}
+/* A wrong pick says why it is not the best answer without giving the right one away, and the others stay open; the right pick says why it is
+   right (../deal.js QPICK). Next is always there. The first pick counts. */
+function qzCount(ok){const q=QZ.qs[QZ.i],st=qzStats(),t=st[q.topic]||[0,0];t[1]++;if(ok)t[0]++;st[q.topic]=t;localStorage.setItem('qzStats',JSON.stringify(st))}
 function qzShow(){const box=qzEl();box.style.display='block';const el=box.querySelector('.qzc');const L='ABCD';
- if(QZ.i>=QZ.qs.length){const n=QZ.res.filter(r=>r.ok).length;const by={};for(const r of QZ.res){const b=by[r.topic]||(by[r.topic]=[0,0]);b[1]++;if(r.ok)b[0]++}const st=qzStats();
-  el.innerHTML=`<div class="qzh"><b>Score: ${n} of ${QZ.res.length}</b><button data-q="x" class="qzx" title="Close">✕</button></div><table class="qzt">${Object.entries(by).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v[0]}/${v[1]}</td><td class="qzall">all time ${(st[k]||v)[0]}/${(st[k]||v)[1]}</td></tr>`).join('')}</table>
-  <div class="qzb">${n<QZ.res.length?'<button data-q="r" class="qzp">Retry the ones I missed</button>':''}<button data-q="new" class="${n<QZ.res.length?'':'qzp'}">New questions</button></div>`;return}
- const q=QZ.qs[QZ.i];const d=q.done!=null;q.opts=q.opts.slice(0,4);
+ if(QZ.i>=QZ.qs.length){const done=QZ.qs.filter(q=>q.picks.length),ok=q=>q.picks[0]===q.a,miss=done.filter(q=>!ok(q)),by={};for(const q of done){const b=by[q.topic]||(by[q.topic]=[0,0]);b[1]++;if(ok(q))b[0]++}const st=qzStats();
+  el.innerHTML=`<div class="qzh"><b>Score: ${done.length-miss.length} of ${done.length}</b><button data-q="x" class="qzx" title="Close">✕</button></div><table class="qzt">${Object.entries(by).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v[0]}/${v[1]}</td><td class="qzall">all time ${(st[k]||v)[0]}/${(st[k]||v)[1]}</td></tr>`).join('')}</table>
+  <div class="qzb">${miss.length?'<button data-q="r" class="qzp">Retry the ones I missed</button>':''}<button data-q="new" class="${miss.length?'':'qzp'}">New questions</button></div>${miss.length?'<p style="font-weight:700;margin:12px 0 4px">Look again at what you missed</p><div class="qzm"></div>':''}`;
+  if(miss.length)QREVIEW(el.querySelector('.qzm'),miss.map(q=>({topic:q.topic,q:q.q,opts:q.opts,right:q.a,why:q.why,reason:i=>q.ww[i],picks:q.picks})));return}
+ const q=QZ.qs[QZ.i];
  el.innerHTML=`<div class="qzh"><span class="qzn">Question ${QZ.i+1} of ${QZ.qs.length} · ${esc(q.topic)}</span><button data-q="x" class="qzx" title="Close">✕</button></div><div class="qzq">${esc(q.q)}</div>
- <div class="qzo">${q.opts.map((o,i)=>`<button data-q="${i}" class="${d?(i===q.a?'ok':i===q.done?'bad':''):''}" ${d?'disabled':''}><b>${L[i]}</b> ${esc(o)}</button>`).join('')}</div>
- ${d?`<div class="qzw ${q.done===q.a?'ok':'bad'}"><b>${q.done===q.a?'Correct.':'Not quite. The answer is '+L[q.a]+'.'}</b> ${esc(q.why)}</div><div class="qzb"><button data-q="n" class="qzp">${QZ.i+1<QZ.qs.length?'Next question':'See my score'}</button></div>`:''}`}
+ <div class="qzo">${q.opts.map((o,i)=>`<button type="button"><b>${L[i]}</b> ${esc(o)}</button>`).join('')}</div><div class="qzw"></div>
+ <div class="qzb">${QZ.i?'<button data-q="b">Back</button>':''}<button data-q="n">${QZ.i+1<QZ.qs.length?'Next question':'See my score'}</button></div>`;
+ QPICK({opts:el.querySelectorAll('.qzo button'),texts:q.opts,right:q.a,why:q.why,reason:i=>q.ww[i],box:el.querySelector('.qzw'),next:el.querySelector('[data-q=n]'),lit:'qzp',done:q.picks,first:qzCount})}
 (()=>{const st=document.createElement('style');st.textContent=`#quiz{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:8;width:min(440px,calc(100% - 20px));max-height:calc(100% - 90px);overflow:auto;background:#fffaf0;color:#1d2a33;border:1px solid #e3c98a;border-radius:12px;box-shadow:0 8px 28px #000a;padding:10px 12px;display:none;font-family:"Source Sans 3",sans-serif}
 #quiz .qzh{display:flex;align-items:center;gap:8px;margin-bottom:6px}#quiz .qzn{font-size:12.5px;color:#5b6b76}#quiz .qzx{margin-left:auto;border:0;background:none;font-size:16px;cursor:pointer;color:#5b6b76}
 #quiz .qzq{font-weight:700;font-size:15px;line-height:1.35;margin-bottom:8px}#quiz .qzo{display:flex;flex-direction:column;gap:6px}
 #quiz .qzo button{text-align:left;font-size:14px;line-height:1.3;padding:8px 10px;border-radius:9px;border:1px solid #cdb68c;background:#fff;color:#1d2a33;cursor:pointer}#quiz .qzo button b{color:#16708a;margin-right:4px}
 #quiz .qzo button:hover:not([disabled]){background:#f4ede1}#quiz .qzo button.ok{background:#e3f4ea;border-color:#2f8f5b}#quiz .qzo button.bad{background:#fbe6e8;border-color:#b8475a}#quiz .qzo button[disabled]{cursor:default;opacity:1}
-#quiz .qzw{margin-top:8px;font-size:13.5px;line-height:1.4;padding:8px 10px;border-radius:9px}#quiz .qzw.ok{background:#e3f4ea}#quiz .qzw.bad{background:#fbe6e8}
 #quiz .qzb{display:flex;gap:8px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}#quiz .qzb button{font-size:13px;padding:6px 11px;border-radius:8px;border:1px solid #1f8fa8;background:#fff;color:#16708a;cursor:pointer}#quiz .qzb button.qzp{background:#1f8fa8;color:#fff}
 #quiz .qzt{width:100%;font-size:13.5px;border-collapse:collapse}#quiz .qzt td{padding:3px 2px;border-bottom:1px solid #efe5d2}#quiz .qzall{color:#6b7a86;font-size:12px;text-align:right}
 @media(max-width:600px){#quiz{top:8px;max-height:calc(100% - 16px)}}
@@ -4073,7 +4078,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 })();
 </script>
 
-<script src="../deal.js?v=1"></script><script type="text/x-brainwait" src="../nav.js?v=625" defer></script>
+<script src="../deal.js?v=691"></script><script type="text/x-brainwait" src="../nav.js?v=625" defer></script>
 <script type="text/x-brainwait" src="components.js?v=214" defer></script>
 <script type="text/x-brainwait" src="deep.js?v=243" defer></script>
 <script type="text/x-brainwait" src="partsimg.js?v=462i9" defer></script>
@@ -4082,7 +4087,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="qx.js?v=677" defer></script>
 <script type="text/x-brainwait" src="exampics.js?v=477" defer></script>
 <script type="text/x-brainwait" src="cellscn.js?v=667" defer></script><script type="text/x-brainwait" src="cellscn2.js?v=667" defer></script><script type="text/x-brainwait" src="cellscn3.js?v=667" defer></script><script src="../animlook.js?v=300"></script><script src="../tissuefx.js?v=663" defer></script><script type="text/x-brainwait" src="../cellview.js?v=672" defer></script><script type="text/x-brainwait" src="../bloodlink.js?v=669" defer></script>
-<script type="text/x-brainwait" src="../examx.js?v=467" data-sim="brain-sim" data-name="Brain" data-banks="@brain" data-pane="#p-quiz" defer></script><script type="text/x-brainwait" src="../txfind.js?v=214" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="../casefind.js?v=214" data-sel="#grps" data-items="button[data-p]" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=477" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
+<script type="text/x-brainwait" src="../examx.js?v=691" data-sim="brain-sim" data-name="Brain" data-banks="@brain" data-pane="#p-quiz" defer></script><script type="text/x-brainwait" src="../txfind.js?v=214" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="../casefind.js?v=214" data-sel="#grps" data-items="button[data-p]" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=477" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
 <script type="text/x-brainwait" src="hern2d.js?v=305" defer></script>
 <script type="text/x-brainwait" src="deepcut.js?v=372" defer></script>
 <script type="text/x-brainwait" src="artnotes.js?v=214" defer></script>
@@ -4109,7 +4114,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="../selglow.js?v=261" defer></script>
 <script type="text/x-brainwait" src="glowwire.js?v=1" defer></script>
 <script type="text/x-brainwait" src="casedeep.js?v=676" defer></script>
-<script type="text/x-brainwait" src="qzcount.js?v=382" defer></script>
+<script type="text/x-brainwait" src="qzcount.js?v=691" defer></script>
 <script type="text/x-brainwait" src="bodywire.js?v=1" defer></script>
 <script type="text/x-brainwait" src="../bodyctl.js?v=5" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="txclear.js?v=676" defer></script>

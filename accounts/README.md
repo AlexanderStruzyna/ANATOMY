@@ -27,9 +27,9 @@ page and sign-in instead of Cloudflare Access.
   - Only work done through a module is recorded. Instructors never see practice outside modules. This is written in
     `../privacy.html`; keep the two in step.
   - Quizzes are scored in the browser (the questions are in the page), so they suit practice and coursework, not graded exams.
-    Everyone in a module gets the same questions (`quizSet` in `cls.js`); the first quiz shows no answers, the last quiz
-    asks the same questions and explains them. Answers are stored by position in `qx.js`, so reordering a question bank
-    would mislabel old answers on the results page: add new questions at the end.
+    Everyone in a module gets the same questions (`quizSet` in `cls.js`); the first and the last quiz ask
+    the same questions. Every pick gets a reason (`/deal.js`), and the first pick counts. Answers are stored by position in
+    `qx.js` (-1: left open), so reordering a question bank would mislabel old answers on the results page: add new questions at the end.
 - `migrations/` is the database (Cloudflare D1). The first admin is added by hand in the D1 console:
   `INSERT INTO user (id, email, createdAt, updatedAt, role) VALUES ('<any id>', '<email in lower case>', '<ISO time>', '<ISO time>', 'admin');`
 - `AUTH_SECRET` (at least 32 random characters) is a Worker secret. Changing it signs everyone out.

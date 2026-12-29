@@ -2,10 +2,12 @@
 // for this exam (qx.js: window.EXAMX_Q), the simulator's own quiz bank (loaded from data-banks), image questions built
 // from the real images the simulator ships (exampics.js: window.EXAMX_PICS) and part-function questions built from the
 // organ parts data (window.ORGAN_PARTS).
-// Study mode: instant feedback with the rationale and why the chosen option is wrong. Exam mode: no feedback until the
-// end, optional timer. Score by topic, retry missed, review weak topics, and progress remembered on this device.
+// Study mode: a reason after every pick (deal.js QPICK): a wrong one says why it is not the best answer, without giving the
+// right one away, and the others stay open. The first pick counts. Exam mode: no feedback until the end, optional timer;
+// then the same reasons in the review (QREVIEW). Next is there on every question. Score by topic, retry missed, review weak
+// topics, and progress remembered on this device.
 // Correct answers are dealt round-robin across A–D so every letter is used equally.
-// Script tag: <script src="examx.js?v=690" data-sim="heart" data-name="Heart" data-banks="qbank.js:arr" data-pane="#p-quiz" defer>
+// Script tag: <script src="examx.js" data-sim="heart" data-name="Heart" data-banks="qbank.js:arr" data-pane="#p-quiz" defer>
 //   banks: comma list of url:format. Formats: arr [t,q,[c,w,w,w],why,{i:why}] (export BANK); qb {t,q,a,why} (export QB);
 //   msk {tr,r,q,a:[c,why],w:[[o,why]]} (export BANK); ns [t,q,c,[[w,why]],why] (export BANK, export TOPICS);
 //   @brain = the brain simulator's globals QB and CASES2.  pane: CSS selector of an existing quiz pane to add a launcher to.
@@ -27,7 +29,7 @@
   const qid = h => (window.EXAMX_IDS || {})[h] || h;   // reworded questions keep their old id, so saved progress still counts
   const mk = (t, q, o, why, ww, img, from) => (Array.isArray(ww) && (ww = Object.fromEntries(ww.map((w, i) => [i + 1, w]))), {id: qid(hash(q + '|' + o[0])), t: t || 'General', q, o: o.slice(0, 4), why: why || '', ww: ww || {}, img: typeof img === 'string' ? {src: img, cap: '', credit: ''} : img || null, from});
   const fromArr = (b, from) => b.filter(x => Array.isArray(x) && x[2] && x[2].length >= 4).map(x => mk(x[0], x[1], x[2], x[3], x[4], x[5], from));
-  const fromQB = (b, from) => b.filter(x => x && x.a && x.a.length >= 4).map(x => mk(x.t, x.q, x.a, x.why, null, null, from));
+  const fromQB = (b, from) => b.filter(x => x && x.a && x.a.length >= 4).map(x => mk(x.t, x.q, x.a, x.why, x.ww, null, from));
   const MSKT = {anat: 'Anatomy', patho: 'Pathophysiology', nurse: 'Bedside care', crit: 'Acute care'};
   const fromMSK = b => b.filter(x => x && x.a && x.w && x.w.length >= 3).map(x => { const ww = {}; x.w.forEach((w, i) => { ww[i + 1] = w[1]; });
     return mk(MSKT[x.tr] || x.tr, x.q, [x.a[0], ...x.w.map(w => w[0])], x.a[1], ww, null, 'sim'); });
@@ -36,8 +38,8 @@
 
   function brainBanks() {
     const out = [];
-    try { /* global QB */ if (typeof QB !== 'undefined' && QB && !Array.isArray(QB)) for (const k in QB) for (const x of QB[k]) if (x[3] && x[3].length >= 3) out.push(mk(x[0], x[1], [x[2], ...x[3]], x[4], null, null, 'sim')); } catch (_) {}
-    try { const C = window.CASES2 || {}; for (const g in C) for (const c of C[g] || []) for (const x of (c && (c.cq || (c[2] && c[2].cq))) || []) if (x[3] && x[3].length >= 3) out.push(mk(x[0], x[1], [x[2], ...x[3]], x[4], null, null, 'sim')); } catch (_) {}
+    try { /* global QB */ if (typeof QB !== 'undefined' && QB && !Array.isArray(QB)) for (const k in QB) for (const x of QB[k]) if (x[3] && x[3].length >= 3) out.push(mk(x[0], x[1], [x[2], ...x[3]], x[4], x[5], null, 'sim')); } catch (_) {}
+    try { const C = window.CASES2 || {}; for (const g in C) for (const c of C[g] || []) for (const x of (c && (c.cq || (c[2] && c[2].cq))) || []) if (x[3] && x[3].length >= 3) out.push(mk(x[0], x[1], [x[2], ...x[3]], x[4], x[5], null, 'sim')); } catch (_) {}
     return out;
   }
 
@@ -46,6 +48,7 @@
   const MODS = [['ecg', /\b(ecg|12-lead|monitor|rhythm strip|torsades|fibrillation|mobitz|heart block|st elevation|st depression)\b/i], ['ct', /\bct\b|computed tomograph/i],
     ['mri', /\bmri\b|\bdwi\b|flair|t2\b|t1\b/i], ['xray', /x-ray|radiograph|\bcxr\b/i], ['us', /ultrasound|echo|doppler|sonograph/i], ['endo', /endoscop|colonoscop|bronchoscop|laparoscop|cystoscop|at surgery|operative|intraoperative/i],
     ['path', /biopsy|histolog|stain|microscop|sediment|smear|cells?\b.*\(|\bh&e\b|immunofluor|autopsy|specimen/i], ['angio', /angiogra|venogra|arteriogra|dsa\b/i], ['photo', /photo|clinical image|skin|rash|appearance/i]];
+  const KIND = {ecg: 'an EKG', ct: 'a CT scan', mri: 'an MRI', xray: 'an X-ray', us: 'an ultrasound', endo: 'a view through a scope or during surgery', path: 'a view through the microscope', angio: 'an angiogram', photo: 'a photo of a patient'};
   const modOf = c => (MODS.find(m => m[1].test(c)) || ['other'])[0];
   const capShort = c => { c = String(c).replace(/\s*\((?:arrows?|arrowheads?|circled|outlined|red arrow|measured)\)/gi, '').replace(/\s+/g, ' ').trim();
     const s = c.split(/(?<=[a-z0-9)])\.\s/)[0].replace(/\.$/, ''); return s.length > 170 ? s.slice(0, 167).replace(/\s+\S*$/, '') + '…' : s; };
@@ -62,8 +65,8 @@
       const cand = pics.filter(o => o !== p && o.cap !== p.cap && overlap(o.cap, p.cap) < 0.5);
       const same = shuf(cand.filter(o => modOf(o.cap) === m)), other = shuf(cand.filter(o => modOf(o.cap) !== m));
       const wr = [...same, ...other].slice(0, 3); if (wr.length < 3) continue;
-      const ww = {}; wr.forEach((o, i) => { ww[i + 1] = `That describes a different image: ${o.cap}.`; });
-      out.push(mk('Image recognition', 'What does this image show?', [p.cap, ...wr.map(o => o.cap)], `This image shows: ${p.cap}. Look for the key finding named in the caption, then compare with the normal appearance.`, ww, {src: p.src, cap: '', credit: p.credit}, 'img'));
+      const ww = {}, wi = {}; wr.forEach((o, i) => { ww[i + 1] = modOf(o.cap) !== m && KIND[m] && KIND[modOf(o.cap)] ? `That belongs to ${KIND[modOf(o.cap)]}. The picture in the question is ${KIND[m]}.` : 'That belongs to another picture.'; wi[i + 1] = o.src; });
+      out.push(mk('Image recognition', 'What does this image show?', [p.cap, ...wr.map(o => o.cap)], `This image shows: ${p.cap}. Look for the key finding named in the caption, then compare with the normal appearance.`, ww, {src: p.src, cap: '', credit: p.credit}, 'img')); out[out.length - 1].wi = wi;
     }
     return out;
   }
@@ -79,7 +82,7 @@
         if (key.some(w => p.does.toLowerCase().includes(w))) continue;   // the prompt would give the answer away
         const pool = parts.filter(x => x !== p && x.n !== p.n && overlap(x.n, p.n) < 0.5);
         const wr = [...shuf(pool.filter(x => x.g === p.g)), ...shuf(pool.filter(x => x.g !== p.g))].slice(0, 3); if (wr.length < 3) continue;
-        const ww = {}; wr.forEach((x, i) => { ww[i + 1] = `${x.n}: ${x.does}`; });
+        const ww = {}; wr.forEach((x, i) => { ww[i + 1] = `${x.n} has another job: ${x.does}`; });
         out.push(mk('Organ parts: ' + organ, `${organ}: which part does this? "${p.does}"`, [p.n, ...wr.map(x => x.n)], `${p.n}: ${p.what}${p.cl ? ' Clinically: ' + p.cl : ''}`, ww, null, 'parts'));
       }
     }
@@ -126,11 +129,11 @@
   // spaced-review deck of missed questions, stored whole so the progress page can ask them without loading this
   // simulator. A miss goes in at box 0 (due now); each later right answer moves it up a box (due again in 1, 3, 7,
   // 16 days); right in box 4 and it is learnt and leaves the deck.
-  const SRK = 'examx:srs', GAP = [0, 1, 3, 7, 16];
+  const SRK = 'examx:srs', GAP = [0, 1, 3, 7, 16], toRoot = u => new URL(u, location.href).href.replace(new URL('../', location.href).href, '');
   function srs(q, ok) {
     let D; try { D = JSON.parse(localStorage.getItem(SRK) || '{}') || {}; } catch (_) { D = {}; }
     const k = SIM + '|' + q.id, e = D[k], day = 864e5;
-    if (!ok) D[k] = {s: SIM, n: NAME, t: q.t, q: q.q, o: q.o, w: q.ww, y: q.why, i: q.img && q.img.src ? new URL(q.img.src, location.href).href.replace(new URL('../', location.href).href, '') : '', b: 0, d: Date.now(), m: (e ? e.m : 0) + 1};
+    if (!ok) D[k] = {s: SIM, n: NAME, t: q.t, q: q.q, o: q.o, w: q.ww, y: q.why, i: q.img && q.img.src ? toRoot(q.img.src) : '', ...(q.wi ? {wi: Object.fromEntries(Object.entries(q.wi).map(([k, v]) => [k, toRoot(v)]))} : {}), b: 0, d: Date.now(), m: (e ? e.m : 0) + 1};
     else if (e) { if (e.b >= GAP.length - 1) delete D[k]; else { e.b++; e.d = Date.now() + GAP[e.b] * day; } }
     else return;
     const ks = Object.keys(D); if (ks.length > 700) ks.sort((a, b) => (D[b].b - D[a].b) || (D[a].d - D[b].d)).slice(0, ks.length - 700).forEach(x => delete D[x]);
@@ -180,17 +183,13 @@ border:1px solid #5a4a2a;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #expanel .op:hover:not([disabled]){background:#1c2731;border-color:#5a6b7a}
 #expanel .op.pick{border-color:#f0b54a;background:#2a2312}
 #expanel .op.ok{border-color:#38a169;background:#11301f}#expanel .op.ok b{background:#38a169}
-#expanel .op.bad{border-color:#d0505a;background:#3a1418}#expanel .op.bad b{background:#d0505a}
+#expanel .op.bad{border-color:#e8925c;background:#33201a}#expanel .op.bad b{background:#b5613a}
 #expanel .op[disabled]{cursor:default}
-#expanel .fb{border-radius:10px;padding:9px 11px;margin:8px 0;font-size:14px}
-#expanel .fb.ok{background:#11301f;border:1px solid #2c7a50}#expanel .fb.bad{background:#3a1418;border:1px solid #8a3a40}
-#expanel .fb p{margin:5px 0;color:#e8eef3}#expanel .fb,#expanel .rv,#expanel .qq{color:#e8eef3}
+#expanel .qq{color:#e8eef3}
 #expanel .nav{display:flex;gap:8px;justify-content:space-between;margin-top:10px}
 #expanel .nav button{background:#1a222b;color:#e8eef3;border:1px solid #3a4652;border-radius:9px;padding:8px 14px;cursor:pointer}
 #expanel .nav .nx{background:#b8801c;border-color:#b8801c;color:#fff;font-weight:700;margin-left:auto}
 #expanel .big{font-size:34px;font-weight:800;color:#ffd27a;text-align:center;margin:6px 0 0}
-#expanel .rv{border:1px solid #33404c;border-radius:10px;padding:8px 10px;margin:6px 0;background:#141b22}
-#expanel .rv .a{color:#7ee0a5}#expanel .rv .y{color:#ff9aa2}
 #expanel .grip{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#5a4a2a 50%,#5a4a2a 60%,transparent 60%,transparent 70%,#5a4a2a 70%,#5a4a2a 80%,transparent 80%)}
 #exzoom{position:fixed;inset:0;z-index:10003;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:12px}#exzoom.on{display:flex}#exzoom img{max-width:100%;max-height:100%;border-radius:6px}
 .exlaunch{display:block;width:100%;text-align:left;margin:0 0 10px;background:#3a2c12;color:#ffe2a8;border:1px solid #f0b54a;border-radius:10px;padding:9px 12px;font:600 14px system-ui,sans-serif;cursor:pointer}
@@ -225,7 +224,7 @@ border:1px solid #5a4a2a;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     const row = t => { const n = pool.filter(q => q.t === t).length, p = topicPct(pool, t);
       return `<label class="tp"><input type="checkbox" value="${esc(t)}"${sel.has(t) ? ' checked' : ''}><span>${esc(t)}</span><em>${n} q${p == null ? '' : ' · ' + p + '%'}</em>${p == null ? '' : `<span class="bar"><i style="width:${p}%"></i></span>`}</label>`; };
     bd.innerHTML = `<p class="muted">${pool.length} questions · ${seenN} answered${window.ANATOMY_ACCOUNT ? '' : ' on this device'} · ${missN} to review${last ? ` · last score ${last.c}/${last.n}` : ''}</p>
-<h4>Mode</h4><div class="chips" data-k="mode">${[['study', 'Study: answer and rationale after each'], ['exam', 'Exam: results at the end']].map(([k, l]) => `<button class="chip${opt.mode === k ? ' on' : ''}" data-v="${k}">${l}</button>`).join('')}</div>
+<h4>Mode</h4><div class="chips" data-k="mode">${[['study', 'Study: a reason after every pick'], ['exam', 'Exam: results at the end']].map(([k, l]) => `<button class="chip${opt.mode === k ? ' on' : ''}" data-v="${k}">${l}</button>`).join('')}</div>
 <div class="chips" style="margin-top:6px" data-k="timer"><button class="chip${opt.timer ? ' on' : ''}" data-v="t">⏱ Timed (72 s a question)</button></div>
 <h4>Questions</h4><div class="chips" data-k="n">${[10, 20, 40, 75, 0].map(n => `<button class="chip${opt.n === n ? ' on' : ''}" data-v="${n}">${n || 'All'}</button>`).join('')}</div>
 <h4>Which questions</h4><div class="chips" data-k="deck">${DECKS.map(([k, l]) => `<button class="chip${opt.deck === k ? ' on' : ''}" data-v="${k}">${l}</button>`).join('')}</div>
@@ -268,7 +267,7 @@ border:1px solid #5a4a2a;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     const keys = shuf(Object.keys(by)), seq = []; let more = true;
     while (more) { more = false; for (const k of keys) if (by[k].length) { seq.push(by[k].pop()); more = true; } }
     const next = DEAL();
-    return seq.map(q => { const wrong = shuf(q.o.slice(1).map((o, j) => [o, q.ww[j + 1] || q.ww[String(j + 1)] || ''])); const a = next(wrong.length + 1), opts = wrong.slice(); opts.splice(a, 0, [q.o[0], null]);
+    return seq.map(q => { const wrong = shuf(q.o.slice(1).map((o, j) => [o, q.wi ? {t: q.ww[j + 1], img: q.wi[j + 1]} : q.ww[j + 1] || ''])); const a = next(wrong.length + 1), opts = wrong.slice(); opts.splice(a, 0, [q.o[0], null]);
       return {q, opts, a}; });
   }
   function start(list) {
@@ -277,7 +276,7 @@ border:1px solid #5a4a2a;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     // pick first the questions never seen, then those missed, then the rest
     const pri = q => { const s = stat(q.id); return s[2] ? 1 : !s[0] ? 0 : 2; };
     const chosen = shuf(list).sort((x, y) => pri(x) - pri(y)).slice(0, n);
-    run = {qs: deal(chosen), i: 0, ans: [], mode: opt.mode, t0: Date.now(), limit: opt.timer ? n * 72 : 0};
+    run = {qs: deal(chosen), i: 0, ans: [], picks: [], mode: opt.mode, t0: Date.now(), limit: opt.timer ? n * 72 : 0};
     startTimer(); show();
   }
   let tmr = null;
@@ -291,29 +290,21 @@ border:1px solid #5a4a2a;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
   }
   const imgHtml = im => im ? `<div class="qi"><img src="${esc(im.src)}" alt="Question image" data-z="${esc(im.src)}" loading="lazy">${im.cap || im.credit ? `<small>${esc(im.cap || '')}${im.cap && im.credit ? ' · ' : ''}${im.credit ? 'Image: ' + esc(im.credit) : ''}</small>` : ''}</div>` : '';
   function show() {
-    const r = run, it = r.qs[r.i], q = it.q, done = r.ans[r.i] != null, study = r.mode === 'study';
-    const reveal = done && study;
-    bd.innerHTML = `<div class="muted">Question ${r.i + 1} of ${r.qs.length}${study ? ` · ${r.ans.filter((a, i) => a === r.qs[i].a).length} right so far` : ''}</div>
-<div class="prog"><i style="width:${100 * (r.i + (done ? 1 : 0)) / r.qs.length}%"></i></div>
+    const r = run, it = r.qs[r.i], q = it.q, study = r.mode === 'study', P = r.picks[r.i] = r.picks[r.i] || [];
+    const count = () => { bd.querySelector('.qn').textContent = `Question ${r.i + 1} of ${r.qs.length}${study ? ` · ${r.ans.filter((a, i) => a === r.qs[i].a).length} right at the first try` : ''}`; bd.querySelector('.prog i').style.width = 100 * (r.i + (r.ans[r.i] != null ? 1 : 0)) / r.qs.length + '%'; };
+    bd.innerHTML = `<div class="muted qn"></div><div class="prog"><i></i></div>
 <div class="qt">${esc(q.t)}</div><div class="qq">${esc(q.q)}</div>${imgHtml(q.img)}
-<div class="ops">${it.opts.map((o, i) => `<button class="op${reveal ? (i === it.a ? ' ok' : i === r.ans[r.i] ? ' bad' : '') : (!study && r.ans[r.i] === i ? ' pick' : '')}" data-i="${i}"${reveal ? ' disabled' : ''}><b>${L[i]}</b><span>${esc(o[0])}</span></button>`).join('')}</div>
-${reveal ? fbHtml(it, r.ans[r.i]) : ''}
-<div class="nav">${r.i ? '<button class="pv">◀ Back</button>' : '<span></span>'}${(done || !study) ? `<button class="nx">${r.i + 1 < r.qs.length ? 'Next ▶' : 'Finish'}</button>` : ''}</div>
+<div class="ops">${it.opts.map((o, i) => `<button type="button" class="op" data-i="${i}"><b>${L[i]}</b><span>${esc(o[0])}</span></button>`).join('')}</div><div class="said"></div>
+<div class="nav">${r.i ? '<button type="button" class="pv">◀ Back</button>' : '<span></span>'}<button type="button" class="fwd${study ? '' : ' nx'}">${r.i + 1 < r.qs.length ? 'Next ▶' : 'Finish'}</button></div>
 <p class="muted" style="margin-top:10px">Keys: 1–4 or A–D to answer, Enter for next.</p>`;
-    bd.scrollTop = 0;
-    bd.querySelectorAll('.op').forEach(b => b.onclick = () => answer(+b.dataset.i));
-    const nx = bd.querySelector('.nx'); if (nx) nx.onclick = next;
+    bd.scrollTop = 0; count();
+    const ops = bd.querySelectorAll('.op');
+    if (study) r.pick = QPICK({opts: ops, texts: it.opts.map(o => o[0]), right: it.a, why: q.why, reason: i => it.opts[i][1], box: bd.querySelector('.said'), next: bd.querySelector('.fwd'), lit: 'nx', done: P,
+      first: (ok, i) => { r.ans[r.i] = i; record(q, ok); saveST(); count(); }});
+    else { r.pick = i => { r.ans[r.i] = i; r.picks[r.i] = [i]; ops.forEach((b, k) => { b.classList.toggle('pick', k === i); b.setAttribute('aria-pressed', String(k === i)); }); count(); };
+      ops.forEach((b, i) => { b.onclick = () => r.pick(i); }); if (P.length) r.pick(P[0]); }
+    bd.querySelector('.fwd').onclick = next;
     const pv = bd.querySelector('.pv'); if (pv) pv.onclick = () => { r.i--; show(); };
-  }
-  function fbHtml(it, pick) {
-    const ok = pick === it.a, q = it.q, w = pick != null && !ok ? it.opts[pick] : null;
-    return `<div class="fb ${ok ? 'ok' : 'bad'}"><p><b>${ok ? '✓ Correct.' : pick == null ? `Not answered. The answer is ${L[it.a]}.` : `✗ Not quite. The answer is ${L[it.a]}: ${esc(it.opts[it.a][0])}.`}</b></p>
-${w ? `<p><b>Why ${L[pick]} is wrong:</b> ${esc(w[1] || 'It does not fit the question as well as the correct answer; see the rationale.')}</p>` : ''}<p><b>Rationale:</b> ${esc(q.why)}</p></div>`;
-  }
-  function answer(i) {
-    const r = run; if (!r) return;
-    if (r.mode === 'study') { if (r.ans[r.i] != null) return; r.ans[r.i] = i; record(r.qs[r.i].q, i === r.qs[r.i].a); saveST(); show(); }
-    else { r.ans[r.i] = i; show(); }
   }
   function next() { const r = run; if (!r) return; if (r.i + 1 < r.qs.length) { r.i++; show(); } else finish(false); }
   function finish(timeUp) {
@@ -322,15 +313,16 @@ ${w ? `<p><b>Why ${L[pick]} is wrong:</b> ${esc(w[1] || 'It does not fit the que
     const c = r.qs.filter((it, i) => r.ans[i] === it.a).length, n = r.qs.length, secs = Math.round((Date.now() - r.t0) / 1000);
     ST.h.push({d: Date.now(), n, c}); ST.h = ST.h.slice(-40); saveST();
     const by = {}; r.qs.forEach((it, i) => { const t = it.q.t; by[t] = by[t] || [0, 0]; by[t][1]++; if (r.ans[i] === it.a) by[t][0]++; });
-    const missed = r.qs.map((it, i) => [it, r.ans[i]]).filter(([it, a]) => a !== it.a);
+    const missed = [], got = []; r.qs.forEach((it, i) => (r.ans[i] === it.a ? got : missed).push(i));
     const pct = Math.round(100 * c / n);
-    bd.innerHTML = `${timeUp ? '<p class="muted">⏱ Time is up.</p>' : ''}<div class="big">${c} / ${n}</div><p style="text-align:center;margin:2px 0 8px">${pct}% · ${Math.floor(secs / 60)} min ${secs % 60} s · ${pct >= 80 ? 'Strong work.' : pct >= 65 ? 'Getting there: review the missed ones.' : 'Keep at it: the rationales below are the fastest way up.'}</p>
+    bd.innerHTML = `${timeUp ? '<p class="muted">⏱ Time is up.</p>' : ''}<div class="big">${c} / ${n}</div><p style="text-align:center;margin:2px 0 8px">${pct}% · ${Math.floor(secs / 60)} min ${secs % 60} s · ${pct >= 80 ? 'Strong work.' : pct >= 65 ? 'Getting there: review the missed ones.' : 'Keep at it: the reasons below are the fastest way up.'}</p>
 <div style="text-align:center">${missed.length ? '<button class="sec rm">↻ Retry the ' + missed.length + ' missed</button>' : ''}<button class="sec ag">New exam</button>${ST.h.length > 1 ? '<button class="sec hs">History</button>' : ''}</div>
 <h4>Score by topic</h4>${Object.entries(by).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).map(([t, [k, m]]) => `<div class="tp" style="cursor:default"><span>${esc(t)}</span><em>${k}/${m}</em><span class="bar"><i style="width:${100 * k / m}%;background:${k / m >= .7 ? '#38a169' : '#d0505a'}"></i></span></div>`).join('')}
-${missed.length ? `<h4>Review what you missed</h4>${missed.map(([it, a]) => `<div class="rv"><div class="qt">${esc(it.q.t)}</div><div><b>${esc(it.q.q)}</b></div>${it.q.img ? imgHtml(it.q.img) : ''}
-<div class="a">✓ ${esc(it.opts[it.a][0])}</div>${a != null ? `<div class="y">✗ You chose: ${esc(it.opts[a][0])}${it.opts[a][1] ? ' — ' + esc(it.opts[a][1]) : ''}</div>` : '<div class="y">Not answered</div>'}<div class="muted" style="margin-top:4px">${esc(it.q.why)}</div></div>`).join('')}` : ''}`;
+${missed.length ? '<h4>Look again at what you missed</h4><p class="muted">Each one says why your choice was not the best. Choose again here, or retry them all.</p><div class="ms"></div>' : ''}${got.length ? `<details class="gt"${missed.length ? '' : ' open'}><summary style="cursor:pointer;margin-top:12px;font-weight:650">What you got right, and why (${got.length})</summary><div class="rs"></div></details>` : ''}`;
+    const card = i => { const it = r.qs[i]; return {topic: it.q.t, q: it.q.q, html: imgHtml(it.q.img), opts: it.opts.map(o => o[0]), right: it.a, why: it.q.why, reason: k => it.opts[k][1], picks: r.picks[i] || []}; };
+    if (missed.length) QREVIEW(bd.querySelector('.ms'), missed.map(card)); if (got.length) QREVIEW(bd.querySelector('.rs'), got.map(card));
     bd.scrollTop = 0;
-    const rm = bd.querySelector('.rm'); if (rm) rm.onclick = () => { run = {qs: deal(missed.map(([it]) => it.q)), i: 0, ans: [], mode: r.mode, t0: Date.now(), limit: r.limit ? missed.length * 72 : 0}; startTimer(); show(); };
+    const rm = bd.querySelector('.rm'); if (rm) rm.onclick = () => { run = {qs: deal(missed.map(i => r.qs[i].q)), i: 0, ans: [], picks: [], mode: r.mode, t0: Date.now(), limit: r.limit ? missed.length * 72 : 0}; startTimer(); show(); };
     bd.querySelector('.ag').onclick = setup;
     const hs = bd.querySelector('.hs'); if (hs) hs.onclick = () => { bd.innerHTML = `<h4>Your last ${ST.h.length} exams</h4>${ST.h.slice().reverse().map(h => `<div class="tp" style="cursor:default"><span>${new Date(h.d).toLocaleString()}</span><em>${h.c}/${h.n}</em><span class="bar"><i style="width:${100 * h.c / h.n}%"></i></span></div>`).join('')}<button class="sec ag2">Back</button>`; bd.querySelector('.ag2').onclick = setup; };
     run = null; tmEl.textContent = '';
@@ -345,8 +337,8 @@ ${missed.length ? `<h4>Review what you missed</h4>${missed.map(([it, a]) => `<di
     if (e.key === 'Escape' && Z.classList.contains('on')) { Z.classList.remove('on'); return; }
     if (!P.classList.contains('on') || !run || /input|textarea|select/i.test(e.target.tagName)) return;
     const k = e.key.toUpperCase(), i = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : L.indexOf(k);
-    if (i >= 0 && k.length === 1) { e.preventDefault(); answer(i); }
-    else if (e.key === 'Enter') { const nx = bd.querySelector('.nx'); if (nx) { e.preventDefault(); nx.click(); } }
+    if (i >= 0 && k.length === 1) { e.preventDefault(); run.pick(i); }
+    else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('summary,.op,.pv'))) { const nx = bd.querySelector('.fwd'); if (nx) { e.preventDefault(); nx.click(); } }
   });
   btn.onclick = () => { if (btn._moved) { btn._moved = false; return; } P.classList.contains('on') ? P.classList.remove('on') : open(); };
   const BK = 'exbtn:' + SIM;

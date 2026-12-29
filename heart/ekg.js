@@ -269,26 +269,49 @@ const levels = go => el('div', {class:'ekvs'}, [[1, 'Core'], [2, 'Core + interme
 const hintBtn = () => el('button', {class:'btn', type:'button', on:{click:e => { hintOn = true; e.currentTarget.disabled = true; syncBar(); caption(); }}}, '💡 Name the waves');
 let seen = [];
 function pickNext(l, avoid) { const s = stats().s, w = l.filter(x => !avoid.includes(x)); const c = w.length ? w : l, wt = c.map(x => { const v = s['ekg:' + x.id]; return !v ? 2 : v[2] ? 4 : 1; }); let r = Math.random() * wt.reduce((a, b) => a + b, 0); for (let i = 0; i < c.length; i++) if ((r -= wt[i]) <= 0) return c[i]; return c[c.length - 1]; }
-const nameBtns = (x, done) => { const o = options(x), box = el('div', {class:'ekans'}); o.forEach((y, i) => box.append(el('button', {class:'btn', type:'button', 'data-id':y.id, on:{click:() => { if (box.dataset.done) return; box.dataset.done = 1; const ok = y === x; box.querySelectorAll('.btn').forEach(b => { b.disabled = true; if (b.dataset.id === x.id) b.classList.add('right'); else if (b.dataset.id === y.id) b.classList.add('wrong'); }); done(ok, y); }}}, el('b', {}, 'ABCD'[i] + '  '), y.name))); return box; };
-function reveal(x, ok, y) {
-  mystery = false; hintOn = false; Object.assign(mine, {dev:x.dev || []}); setState(false); H3.show(x); chipText(); syncBar(); caption(); const d = !ok && (x.vs.find(v => v[0] === y.id)?.[1]);
-  const back2 = !ok && !d && y.vs.find(v => v[0] === x.id)?.[1];
-  return el('div', {class:'ekfb ' + (ok ? 'ok' : 'bad')}, el('b', {}, ok ? 'Correct. ' : `Not quite: this is ${x.name}. `), ok ? '' : d ? `You chose ${y.name}. There, ${d}. ` : back2 ? `You chose ${y.name}. Here, ${back2}. ` : `You chose ${y.name}. For that you would look for this: ${y.key} `);
+// Naming a strip: a wrong name says what that rhythm would look like, without giving the right one away, and the others stay
+// open. The right name tells why, and the strip gets its marks. first(ok) runs once, at the first pick: that one counts.
+const whyNot = (x, y) => { const d = x.vs.find(v => v[0] === y.id)?.[1], h = y.vs.find(v => v[0] === x.id)?.[1]; return d ? `In ${low(y.name)} you would see this: ${d}. That does not fit this strip.` : h ? `It is close, but on this strip you see this: ${h}.` : `For ${low(y.name)} you would look for this: ${y.key} That does not fit this strip.`; };
+const low = s => /^(?:[A-Z]{2}|Wolff|Mobitz|Wenck|Junctional ectopic)/.test(s) ? s : s[0].toLowerCase() + s.slice(1);
+function naming(x, next, first) {
+  const o = options(x), box = el('div', {class:'ekans'}), say = el('div'), after = el('div');
+  const btns = o.map((y, i) => el('button', {class:'btn', type:'button', 'data-id':y.id}, el('b', {}, 'ABCD'[i] + '  '), y.name)); box.append(...btns);
+  const r = o.indexOf(x), c = x.c.filter(Boolean).map((t, i) => STEPS[i] && ['Rate', 'Rhythm', 'P waves', 'PR interval', 'QRS'][i] + ': ' + t[0].toLowerCase() + t.slice(1)).filter(Boolean).join('. ');
+  QPICK({opts:btns, texts:o.map(y => y.name), right:r, why:`This is ${low(x.name)}. ${x.key} ${c}.`, reason:i => whyNot(x, o[i]), box:say, next, lit:'go', cls:['right', 'wrong'], first:ok => { record(x, ok); if (first) first(ok); },
+    each:ok => { if (!ok) return; mystery = false; hintOn = false; Object.assign(mine, {dev:x.dev || []}); setState(false); H3.show(x); chipText(); syncBar(); caption(); after.replaceChildren(card(x)); }});
+  return el('div', {}, box, say, after);
 }
+// why one reading of the five steps does not fit, without telling which one does: [step][choice][what the strip shows, * = anything else]
+const NOSEE = 'First look whether there is a true QRS at all: a sharp wave of the same kind that comes back again and again.';
+const MISREAD = [
+  {0:{'*':'There are sharp waves on this strip that come back again and again. Those are QRS complexes, so they can be counted.'}, s:{0:NOSEE, '*':'Under 60 means more than five large boxes between two R waves. Here they stand closer together.'},
+    n:{0:NOSEE, s:'60 to 100 means three to five large boxes between two R waves. Here the gap is wider.', '*':'60 to 100 means three to five large boxes between two R waves. Here the gap is smaller.'}, f:{0:NOSEE, '*':'Over 100 means fewer than three large boxes between two R waves. Here there is more room.'}},
+  {0:{'*':'There are R waves on this strip, so their gaps can be compared.'}, r:{0:NOSEE, '*':'Mark two R waves on a piece of paper and move it along the strip. Not every gap matches.'},
+    p:{0:NOSEE, r:'Look for the early beat or the pause. On this strip there is none.', '*':'A pattern would come back. Try to find the same group of beats twice.'}, i:{0:NOSEE, '*':'Compare the gaps along the whole strip once more. They are not all different.'}},
+  {1:{m:'Follow the P waves along the whole strip, also inside the T waves. They do not go one to one with the QRS complexes.', d:'Look at the shape and the timing of every P wave, not only the first one.', '*':'A normal P wave is a small round wave with a flat line around it. You cannot find one before each QRS here.'},
+    m:{1:'Count them: there are as many P waves as QRS complexes, and each one stands right before its QRS.', '*':'P waves that march through on their own keep the same shape and the same gap. That is not what the atria do here.'},
+    d:{1:'Lay the P waves on top of each other: they all look the same and come on time.', m:'The P waves look alike and come on time. Ask how many there are, and whether each one leads to a QRS.', '*':'You would still see single P waves with a flat line between them. Look at the baseline again.'},
+    w:{'*':'Look between the beats: the baseline is flat there. Flutter and fibrillation never let it rest.'}, n:{w:'The line between the beats is not flat. The atria are doing something.', '*':'There are small waves from the atria on this strip. Look in front of the QRS, in the T waves and between the beats.'}},
+  {n:{l:'Count the small boxes from the start of the P wave to the start of the QRS. There are more than five.', s:'Count the small boxes from the start of the P wave to the start of the QRS. There are fewer than three.', v:'Measure more than one beat before you decide.', '*':'You need a P wave that leads to the QRS. Without it there is nothing to measure.'},
+    l:{v:'Measure more than one beat before you decide.', x:'You need a P wave that leads to the QRS. Without it there is nothing to measure.', '*':'Long means more than five small boxes. Count again on a clear beat.'}, s:{v:'Measure more than one beat before you decide.', x:'You need a P wave that leads to the QRS. Without it there is nothing to measure.', '*':'Short means fewer than three small boxes. Count again on a clear beat.'},
+    v:{x:'You need P waves that lead to the QRS. Without them there is nothing to compare.', '*':'Measure three beats in a row: the distance is the same.'}, x:{'*':'There is a P wave before the QRS on this strip, so the distance can be measured.'}},
+  {0:{'*':'There are sharp waves on this strip that come back again and again. Those are QRS complexes.'}, n:{0:NOSEE, m:'Look at every beat, not only the first ones.', '*':'Narrow means fewer than three small boxes. Count again on a clear beat.'}, w:{0:NOSEE, m:'Look at every beat, not only the widest one.', '*':'Wide means three small boxes or more. Count again on a clear beat.'},
+    m:{0:NOSEE, '*':'Compare the beats with each other: they all have the same width.'}}];
+const misread = (i, k, want) => { const l = MISREAD[i][k] || {}; return l[[...want].find(w => l[w])] || l['*']; };
 
 // ---- Read it: five steps, then the name
 let rd = null;
-function readNew() { const x = pickNext(pool(lv), seen.slice(-6)); seen.push(x); hintOn = false; rd = {x, i:0, right:0}; run(x, true); readDraw(); top(); }
+function readNew() { const x = pickNext(pool(lv), seen.slice(-6)); seen.push(x); hintOn = false; rd = {x, i:0}; run(x, true); readDraw(); top(); }
 function readDraw() {
   const {x} = rd; body.innerHTML = '';
-  body.append(el('p', {class:'small'}, 'Read every strip the same way: rate, rhythm, P waves, PR, QRS. Then name it.'), levels(readNew));
-  const box = el('div', {class:'eksteps'}); body.append(box);
+  body.append(el('p', {class:'small'}, 'Read every strip the same way: rate, rhythm, P waves, PR, QRS. Then name it. Every choice gets a reason, and you can choose again.'), levels(readNew));
+  const box = el('div', {class:'eksteps'}), next = el('button', {class:'btn', type:'button', on:{click:readNew}}, 'Next strip ▶'); body.append(box, el('div', {class:'ekvs', style:'margin-top:10px'}, next));
   const ask = i => {
-    if (i === 5) { const b = el('div', {class:'ekstep'}, el('h4', {}, '6. Name the rhythm')); b.append(nameBtns(x, (ok, y) => { record(x, ok); b.append(reveal(x, ok, y), el('button', {class:'btn go', type:'button', on:{click:readNew}}, 'Next strip ▶'), card(x)); b.scrollIntoView({block:'nearest', behavior:'smooth'}); })); box.append(b); if (i) b.scrollIntoView({block:'nearest', behavior:'smooth'}); return; }
-    const s = STEPS[i], want = String(x.a[i]), b = el('div', {class:'ekstep'}, el('h4', {}, `${i + 1}. ${s.q}`), el('details', {class:'small'}, el('summary', {}, 'How to check'), el('p', {}, s.how))), row = el('div', {class:'ekans'});
-    for (const [k, t] of Object.entries(s.o)) row.append(el('button', {class:'btn', type:'button', on:{click:e => { if (row.dataset.done) return; row.dataset.done = 1; const ok = want.includes(k); row.querySelectorAll('.btn').forEach(q => { q.disabled = true; if (want.includes(q.dataset.k)) q.classList.add('right'); }); if (!ok) e.currentTarget.classList.add('wrong'); rd.right += ok ? 1 : 0;
-      b.append(el('p', {class:'ekfb ' + (ok ? 'ok' : 'bad')}, el('b', {}, ok ? 'Right. ' : 'Look again. '), x.c[i] + '.')); ask(i + 1); }}, 'data-k':k}, t));
-    b.append(row); box.append(b); if (i) b.scrollIntoView({block:'nearest', behavior:'smooth'});
+    if (i === 5) { const b = el('div', {class:'ekstep'}, el('h4', {}, '6. Name the rhythm'), naming(x, next)); box.append(b); b.scrollIntoView({block:'nearest', behavior:'smooth'}); return; }
+    const s = STEPS[i], want = String(x.a[i]), keys = Object.keys(s.o), row = el('div', {class:'ekans'}), say = el('div'), b = el('div', {class:'ekstep'}, el('h4', {}, `${i + 1}. ${s.q}`), el('details', {class:'small'}, el('summary', {}, 'How to check'), el('p', {}, s.how)), row, say);
+    let open = true; const btns = keys.map(k => el('button', {class:'btn', type:'button', 'data-k':k, on:{click:e => { if (!open || e.currentTarget.disabled) return; const ok = want.includes(k); e.currentTarget.classList.add(ok ? 'right' : 'wrong'); e.currentTarget.disabled = true;
+      say.replaceChildren(el('p', {class:'ekfb ' + (ok ? 'ok' : 'bad')}, el('b', {}, ok ? 'Right. ' : 'Not the best answer. '), ok ? x.c[i] + '.' : misread(i, k, want) + ' Choose another answer.')); if (ok) { open = false; btns.forEach(q => { q.disabled = true; }); ask(i + 1); } else say.scrollIntoView({block:'nearest', behavior:'smooth'}); }}}, s.o[k]));
+    row.append(...btns); box.append(b); if (i) b.scrollIntoView({block:'nearest', behavior:'smooth'});
   };
   ask(0);
 }
@@ -298,15 +321,16 @@ let qz = null;
 function quizHome() {
   mystery = false; if (mine) { H3.show(cur); chipText(); syncBar(); caption(); }
   const s = stats().s, done = EKG.filter(x => s['ekg:' + x.id]), miss = EKG.filter(x => s['ekg:' + x.id]?.[2]); body.innerHTML = '';
-  body.append(el('p', {}, 'A rhythm runs on the strip and on the heart. Name it from four choices. Rhythms you miss come back more often.'), levels(quizHome));
+  body.append(el('p', {}, 'A rhythm runs on the strip and on the heart. Name it from four choices. Every choice gets a reason, and you can choose again; the first pick counts. Rhythms you miss come back more often.'), levels(quizHome));
   body.append(el('div', {class:'ekvs'}, [10, 20].map(n => el('button', {class:'btn go', type:'button', on:{click:() => quizStart(pool(lv), n)}}, `Start ${n} strips`)), miss.length ? el('button', {class:'btn', type:'button', on:{click:() => quizStart(miss, miss.length)}}, `Retry ${miss.length} missed`) : ''));
   if (done.length) { body.append(el('h3', {}, 'So far')); for (const [g, t] of Object.entries(GROUPS)) { const l = done.filter(x => x.g === g); if (!l.length) continue; const r = l.filter(x => !s['ekg:' + x.id][2]).length; body.append(el('div', {class:'ekbarrow'}, el('span', {}, t), el('span', {class:'ekm'}, el('i', {style:`width:${Math.round(100 * r / l.length)}%`})), el('span', {}, `${r}/${l.length}`))); } body.append(el('p', {class:'small'}, 'Right the last time you saw them. Saved on this device and counted in My progress.')); }
 }
 function quizStart(l, n) { qz = {l, n:Math.min(n, Math.max(n, 1)), i:0, ok:0, used:[], res:[]}; quizNext(); }
 function quizNext() {
   if (qz.i >= qz.n) return quizEnd(); const fresh = qz.l.filter(x => !qz.used.includes(x)), x = fresh.length ? pickNext(fresh, []) : pickNext(qz.l, qz.used.slice(-1)); qz.used.push(x); qz.i++; hintOn = false; run(x, true); body.innerHTML = '';
-  const b = el('div', {class:'ekstep'}, el('h4', {}, 'Which rhythm is this?')); b.append(nameBtns(x, (ok, y) => { record(x, ok); qz.ok += ok ? 1 : 0; qz.res.push([x, ok]); tl.querySelector('b').textContent = qz.ok; hb.remove(); b.append(reveal(x, ok, y), el('button', {class:'btn go', type:'button', on:{click:quizNext}}, qz.i < qz.n ? 'Next strip ▶' : 'See the score ▶'), card(x)); b.querySelector('.ekfb').scrollIntoView({block:'nearest', behavior:'smooth'}); }));
-  const tl = el('div', {class:'eknav'}, el('span', {}, `Strip ${qz.i} of ${qz.n}`), el('span', {}, 'Right: ', el('b', {}, String(qz.ok))), el('button', {class:'btn', type:'button', on:{click:() => { mystery = false; quizHome(); }}}, 'Stop')), hb = hintBtn(); body.append(tl, b, hb); top();
+  const n = qz.i, go = el('button', {class:'btn', type:'button', on:{click:() => { if (qz.res.length < n) qz.res.push([x, null]); quizNext(); }}}, n < qz.n ? 'Next strip ▶' : 'See the score ▶');
+  const tl = el('div', {class:'eknav'}, el('span', {}, `Strip ${qz.i} of ${qz.n}`), el('span', {}, 'Right at the first try: ', el('b', {}, String(qz.ok))), el('button', {class:'btn', type:'button', on:{click:() => { mystery = false; quizHome(); }}}, 'Stop'));
+  body.append(tl, el('div', {class:'ekstep'}, el('h4', {}, 'Which rhythm is this?'), naming(x, go, ok => { qz.ok += ok ? 1 : 0; qz.res.push([x, ok]); tl.querySelector('b').textContent = qz.ok; })), el('div', {class:'ekvs', style:'margin-top:10px'}, go, hintBtn())); top();
 }
 function quizEnd() {
   const p = Math.round(100 * qz.ok / qz.n), miss = [...new Set(qz.res.filter(r => !r[1]).map(r => r[0]))]; const st = stats(); st.h.push({d:Date.now(), n:qz.n, c:qz.ok}); store.set(KEY, st); body.innerHTML = '';
