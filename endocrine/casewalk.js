@@ -132,7 +132,7 @@
     const num = (yy, lab, val, col, lo, hi) => { G.text(nx, yy - fs * (fk0 > 1.2 ? .68 : .55), lab, {fs: fk0 > 1.2 ? Math.max(18, fs * .42) : fs * .42, col: '#8aa0b0', al: 'left', w: 600}); const vt = val == null ? '--' : String(val); let vf = fs; c.font = `800 ${vf}px system-ui,sans-serif`; const vw = c.measureText(vt).width, vr = x + w - 8 - nx; if (vw > vr) vf = Math.floor(vf * vr / vw); G.text(nx, yy + fs * .2, vt, {raw: 1, fs: vf, col: bad(+String(val).split('/')[0], lo, hi) ? '#ff5a5a' : col, al: 'left', w: 800}); };
     num(y + row * .55, 'HR', v.flat || v.vf ? '--' : v.hr, '#5fe08a', 50, 120); num(y + row * 1.6, 'SpO₂', v.spo2 == null ? null : v.spo2 + '%', '#5fd0ff', 92, 101);
     num(y + row * 2.6, 'RR', v.rr, '#ffe066', 8, 26); num(y + row * 3.55, 'BP', v.bp || null, '#ff9ab0', 90, 180);
-    G.text(x + 12, y + h - 14, v.temp ? 'T ' + v.temp + ' °C' : '', {fs: fk0 > 1.2 ? Math.max(18, fs * .45) : fs * .45, col: '#c8d4de', al: 'left'});
+    G.text(x + 12, y + h - 14, v.temp ? 'T ' + (v.temp * 1.8 + 32).toFixed(1) + ' °F' : '', {fs: fk0 > 1.2 ? Math.max(18, fs * .45) : fs * .45, col: '#c8d4de', al: 'left'});
     c.restore(); G.fk = fk0; G._rw = rw;
   }
   A.patient = (G, p) => {
@@ -475,13 +475,14 @@ html.cwsplit body{overflow:hidden}`;
     // the stage changes size as the simulator makes room for the walkthrough (the brain hides its timeline): the window follows it
     if (sg && !sg.__cwRO && window.ResizeObserver) { sg.__cwRO = 1; new ResizeObserver(() => { if (pan.classList.contains('on')) home(); }).observe(sg); }
     if (s && s.width >= 700 && s.height >= 420) {
-      const w = clamp(Math.round(s.width * .45), 350, 420), h = Math.min(680, Math.round(s.height - 20));
+      const w = clamp(Math.round(s.width * .5), 350, 640), h = Math.min(680, Math.round(s.height - 20));
       // a control on that edge of the stage (the brain's Hide panel tab) stays in reach
       const tb = REG.clear && document.querySelector(REG.clear), q = tb && tb.offsetWidth ? tb.getBoundingClientRect() : null, x1 = q && q.right > s.right - 60 && q.left < s.right ? q.left : s.right;
       Object.assign(st, {left: Math.round(x1 - w - 4) + 'px', top: Math.round(s.top + 10) + 'px', right: 'auto', bottom: 'auto', width: w + 'px', height: h + 'px'}); return;
     }
     Object.assign(st, {left: '', top: '', right: '', height: ''});
-    if (side) st.width = Math.min(560, Math.round(innerWidth - r.left - 12)) + 'px';
+    // a little wider than the panel on a computer, so the picture is large enough to read
+    if (side) st.width = Math.max(Math.min(560, Math.round(innerWidth - r.left - 12)), clamp(Math.round(innerWidth * .36), 420, 640)) + 'px';
   }
   function drag() {
     const hd = pan.querySelector('.hd'), grip = pan.querySelector('.grip');
