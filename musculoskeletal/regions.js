@@ -2,11 +2,11 @@
 // (the real 3D bones and muscles plus the drawn cartilage, menisci, ligaments, bursae, glands, ear and nerves) to tap.
 import {upright} from '../fitview.js?v=1';
 import {names} from '../names.js?v=1';
-import * as C from './core.js?v=750';
-import * as FX from './fx.js?v=750';
-import {STRUCT} from './struct.js?v=750';
-import {LIGS, NVS} from './fx.js?v=750';
-import {moreRegions, EXTRA} from './regmore.js?v=750';
+import * as C from './core.js?v=752';
+import * as FX from './fx.js?v=752';
+import {STRUCT} from './struct.js?v=752';
+import {LIGS, NVS} from './fx.js?v=752';
+import {moreRegions, EXTRA} from './regmore.js?v=752';
 const {THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
