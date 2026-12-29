@@ -259,7 +259,7 @@ await T.fill('#find', 'quiz'); await T.click('#found li button'); await T.fill('
 await T.locator('#steps li').first().locator('select').nth(1).selectOption('30'); await snap(T, 'class-builder');
 await T.click('#preview'); await T.waitForURL(/classes\?preview=/); await T.waitForSelector('.steps a');
 ok((await T.textContent('.steps')).includes('30 questions') && !(await T.locator('#prev').isHidden()), '"Preview as a student" saves the module and shows it, with 30 questions'); await snap(T, 'class-preview');
-await T.click('.steps a'); await T.waitForSelector('#card button.go'); await T.click('#card button.go'); await T.waitForSelector('.opt'); await T.click('.opt'); await T.click('.row .go'); await T.waitForSelector('.opt');
+await T.click('.steps a'); await T.waitForSelector('#card button.go'); await T.click('#card button.go'); await T.waitForSelector('.opt'); await T.click('.opt'); await T.click('#qnext'); await T.waitForSelector('.opt:not([disabled])');
 ok(!sql("SELECT 1 FROM stepwork s JOIN module m ON m.id = s.moduleId WHERE m.name = 'Rhythms'").length, 'a preview records nothing');
 await enter(L, 'lb@example.edu'); ok(new URL(L.url()).pathname === '/welcome/classes', 'a learner with modules starts on their classes');
 await L.waitForSelector('.steps a'); ok((await L.textContent('h1')) === 'Assigned modules' && await L.locator('#build').isHidden() && await L.locator('#tabs').isHidden(), 'students see assigned modules and nothing to build');
@@ -272,7 +272,14 @@ await L.locator('header a', { hasText: 'Simulators' }).click(); await L.waitForS
 await L.goto(B + '/welcome/classes'); await L.waitForSelector('.steps a'); await snap(L, 'class-modules-phone');
 ok(await L.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'modules page fits a phone');
 await L.click('#next a'); await L.waitForSelector('#card button.go'); await L.click('#card button.go');
-for (let i = 0; i < 10; i++) { await L.waitForSelector('.opt:enabled'); if (i === 3) await snap(L, 'class-quiz-phone'); await L.locator('.opt').nth(i % 4).click(); await L.click('.row .go'); }
+const spoke = [];
+for (let i = 0; i < 10; i++) {
+  await L.waitForFunction(n => new RegExp(`^Question ${n} of`).test(document.querySelector('#card .count')?.textContent), i + 1); await L.locator('.opt').nth(i % 4).click(); if (i === 3) await snap(L, 'class-quiz-phone');
+  spoke.push(await L.evaluate(k => { const s = document.querySelector('.qp'), w = s.classList.contains('bad'), right = EXAMX_Q.find(q => q[1] === document.querySelector('#card h2').textContent)[2][0];
+    return s.children[1].textContent.length > 8 && (!w || !s.textContent.includes(right)) && document.querySelectorAll('.opt:enabled').length === (w ? 3 : 0) && !document.querySelector('#qnext').disabled; }, i));
+  await L.click('#qnext');
+}
+ok(spoke.every(Boolean), 'every pick in a quiz gets a reason, a wrong one does not name the best answer and leaves the others open, and Next is always there');
 await L.waitForFunction(() => /^Saved/.test(document.querySelector('#card [role=status]')?.textContent || '')); await snap(L, 'class-quiz-end-phone');
 const quizRow = sql(`SELECT score, total, detail FROM stepwork WHERE moduleId = '${M2}' AND finishedAt IS NOT NULL`)[0];
 ok(quizRow && quizRow.total === 10 && JSON.parse(quizRow.detail).a.length === 10 && (await L.textContent('.score')).includes(`${quizRow.score} of 10`), 'a learner finishes a 10-question quiz and the score is saved');

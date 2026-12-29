@@ -9,8 +9,8 @@ const TOP={ischemic:['Stroke syndromes','Acute stroke care','Neuroanatomy'],wate
  ich:['Hemorrhage','ICP and herniation'],sah:['Hemorrhage','ICP and herniation'],aneu:['Hemorrhage','Neuroanatomy'],hern:['ICP and herniation','Head trauma'],
  tbi:['Head trauma','ICP and herniation'],venous:['Acute stroke care','ICP and herniation','Stroke syndromes'],emerg:['Seizures and neuro emergencies','ICP and herniation'],
  tumor:['Neuroanatomy','ICP and herniation'],degen:['Neuroanatomy']};
-/* every question as [topic, question, right, [wrong...], why] */
-const fromX=q=>[q[0],q[1],q[2][0],q[2].slice(1),q[3]];
+/* every question as [topic, question, right, [wrong...], why, [why not each wrong one]] */
+const fromX=q=>[q[0],q[1],q[2][0],q[2].slice(1),q[3],q[4]];
 function tiers(){const S=SC;const k=S.kind==='hern'&&S.type&&QBT[S.type]?'hern':S.kind;const id=(document.querySelector('.chip[data-p].on')||{}).dataset;const pid=id?id.p:'';
  const X=(window.EXAMX_Q||[]).filter(q=>!q[5]&&q[0]!=='Image questions'&&Array.isArray(q[2]));
  const cases=[];for(const g in PRE)for(const p of PRE[g]){const o=p[2]||{};if(p[0]!==pid&&o.cq&&o.cq.length)cases.push({g,kind:o.kind,cq:o.cq})}
@@ -27,7 +27,7 @@ function tiers(){const S=SC;const k=S.kind==='hern'&&S.type&&QBT[S.type]?'hern':
  T.push(sh(rest));return T}
 function pool(){const seen=new Set(),out=[];for(const t of tiers())for(const q of t){if(!q||!q[1]||seen.has(q[1]))continue;seen.add(q[1]);out.push(q)}return out}
 function make(n){const P=pool().slice(0,n);const own=(SC.cq||[]).length;const head=P.slice(0,Math.min(own,3)),tail=sh(P.slice(head.length));
- return[...head,...tail].map(q=>{const opts=sh([...q[3]]).slice(0,3);const p=qzNext(opts.length+1);opts.splice(p,0,q[2]);return{topic:q[0],q:q[1],opts,a:p,why:q[4]}})}
+ return[...head,...tail].map(qzDeal)}
 function show(){const S=SC;if(!S)return;const box=qzEl();box.style.display='block';QZ.on=true;const el=box.querySelector('.qzc');const max=pool().length;
  const last=+localStorage.getItem('qzN')||10;
  el.innerHTML=`<div class="qzh"><b>Quiz me on this case</b><button data-q="x" class="qzx" title="Close">✕</button></div>
