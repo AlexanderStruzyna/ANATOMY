@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   var W = window, H = W.__r3dHead; if (!H || W.Head3D) return;
-  var V = 1, D = null, T = null, SET = {}, earG = null, nailG = null, hairM = null, wispM = null, eyeG = null, eyeM = null, U = {eye: {value: null}, px: {value: 0}}, grow = [], busy = false, err = null;
+  var V = 2, D = null, T = null, SET = {}, earG = null, nailG = null, hairM = null, wispM = null, eyeG = null, eyeM = null, U = {eye: {value: null}, px: {value: 0}}, grow = [], busy = false, err = null;
   var MANY = H.touch ? 9000 : 26000;                     // hairs on the head
 
   fetch(H.base + 'fine/head.bin?v=' + V).then(function (r) { if (!r.ok) throw new Error('no head ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) {
@@ -232,7 +232,7 @@
       var m = o.material, w = m.userData && m.userData.fem === true ? 'F' : 'M', g = SET[w]; if (w === 'F') fem = true; if (!g) { start(w); g = SET[w]; } if (g.hair && h.hair.geometry !== g.hair) { h.hair.geometry = g.hair; h.wisp.geometry = g.wisp; }
       var solid = !Array.isArray(m) && m.opacity > 0.9 && !m.userData.glass && m.visible !== false && m.colorWrite !== false && H.look() && m.isMeshStandardMaterial, hair = solid && !!g.hair && !paintedOn(h);
       along(h); h.ear.material = h.nail.material = m; h.ear.renderOrder = h.nail.renderOrder = o.renderOrder; h.hair.renderOrder = h.wisp.renderOrder = o.renderOrder + 0.5; h.ear.layers.mask = h.nail.layers.mask = h.eye.layers.mask = h.hair.layers.mask = h.wisp.layers.mask = o.layers.mask; follow(h, h.ear); follow(h, h.nail);
-      h.hair.visible = hair; h.wisp.visible = solid && !!g.hair; h.eye.visible = solid && !H.eyes(); if (hair) up = 1; if (solid) lid = 1; if (!solid) continue;
+      h.hair.visible = hair; h.wisp.visible = solid && !!g.hair; h.eye.visible = solid && !H.eyes(); if (solid && !paintedOn(h)) up = 1; if (solid) lid = 1; if (!solid) continue;      // (the scalp is dark before its hairs are ready)
       hairM.clippingPlanes = wispM.clippingPlanes = eyeM.clippingPlanes = m.clippingPlanes; hairM.clipIntersection = wispM.clipIntersection = m.clipIntersection;
       // the eye of the viewer in the space of the head, and how wide a point of the screen is there
       m4.copy(h.wisp.matrixWorld).invert(); var f = cam.projectionMatrix.elements, px = 2 / (f[5] * r.domElement.height), q = U.eye.value || (U.eye.value = new T.Vector4());

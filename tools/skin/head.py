@@ -237,12 +237,13 @@ def nail(S, B, foot, big, moon, most):
     while a > 0 and on[a - 1]: a -= 1
     b = 80
     while b < 160 and on[b + 1]: b += 1
-    mid, wide = (u[a] + u[b]) / 2, min(u[b] - u[a], most); mid = np.clip(mid, -0.08, 0.08) if foot else mid; W = wide * (0.86 if not foot else 0.80); L = W * (1.12 if not foot and not big else 1.0 if not foot else 0.88 if big else 0.74); e = 0.10 if not foot or big else 0.07      # (toes touch each other)
+    mid, wide = (u[a] + u[b]) / 2, min(u[b] - u[a], most); mid = np.clip(mid, -0.08, 0.08) if foot else mid; W = wide * (0.86 if not foot else 0.80); L = W * (1.12 if not foot and not big else 1.0 if not foot else 0.88 if big else 0.74); e = 0.15 if not foot or big else 0.07      # (toes touch each other)
     # the plate is a smooth arch laid over the skin, a little above it in the middle, its sides and root sunk into the skin
     s, t = np.meshgrid(np.linspace(-1, 1, NU), np.linspace(0, 1, NV) ** 0.8); w = np.where(t < 0.34, 0.66 + 0.34 * np.sqrt(np.clip(1 - (1 - t / 0.34) ** 2, 0, 1)), 1.0) * (1 - 0.10 * smooth(0.6, 1.0, t))
     U = mid + s * w * W / 2; V = e + L * (1 - t) + (0.17 if not foot else 0.13) * L * s * s * t * t - 0.10 * L * s * s * (1 - t)
     z = skin(U, V); m = np.isfinite(z) & (t < 0.86); A = lambda u, v: np.stack([np.ones_like(u), u, u * u, u ** 4, v, v * v, u * u * v], -1); q, *_ = np.linalg.lstsq(A((U - mid)[m] / W * 2, V[m] / L), z[m], rcond=None); Z = A((U - mid) / W * 2, V / L) @ q
     k = (np.abs(s) < 0.7) & (t > 0.2) & (t < 0.85) & np.isfinite(z); Z += np.percentile((z - Z)[k], 85) + 0.018 * (W / 0.9) - 0.06 * W * np.exp(-t / 0.05)
+    g = Z[:, NU // 2] - z[:, NU // 2]; g = np.where(np.isfinite(g), g, np.nanmax(g)); Z -= (0.6 * np.maximum(0, g - 0.06) * smooth(0.6, 1.0, t[:, 0]))[:, None]      # its end bends down with the tip of the finger
     side_ = smooth(0.74, 1.0, np.abs(s)); under = np.where(np.isfinite(z), z, Z - 0.3) - 0.035 * (W / 1.1); Z = Z * (1 - side_) + np.minimum(Z, under) * side_
     P = tip - ax * V[..., None] + side * U[..., None] + back * Z[..., None]
     r2 = (t / (0.27 * moon + 1e-3)) ** 2 + (s / 0.62) ** 2; lun = smooth(1.15, 0.85, r2) * (moon > 0); free = smooth(0.92, 0.96, t + 0.006 * np.sin(s * 9)) * (0.8 if not foot else 0.62); rim = np.clip(smooth(0.70, 0.97, np.abs(s)) + smooth(0.08, 0.0, t), 0, 1) * (1 - free)

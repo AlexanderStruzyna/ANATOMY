@@ -1000,7 +1000,7 @@ export function opening() {   // a case can say open: false, give its own size, 
 // and each point learns which limb it belongs to (geo.userData.limb: 1 right arm, 2 left arm, 0 the rest).
 function modest() {
   const sk = S.parts.find(p => p.c === 'skin'), a = sk.geo.attributes.position.array, limb = limbs(sk.geo), cl = new Float32Array(limb.length);
-  for (let i = 0; i < a.length; i += 3) { const y = a[i+1]; if (Math.abs(a[i]) < 5.6 && y > 58 && y < 80.5) a[i+2] = Math.min(a[i+2], 13.4 + 3.2 * sm(69, 80, y)); cl[i/3] = limb[i/3] ? 0 : 1; }
+  for (let i = 0; i < a.length; i += 3) { const y = a[i+1]; const w = (1 - sm(2.6, 5.2, Math.abs(a[i]))) * sm(62, 67, y) * (1 - sm(79, 83, y)); if (w > 0) a[i+2] += (Math.min(a[i+2], 13.4 + 3.2 * sm(69, 80, y)) - a[i+2]) * w; cl[i/3] = limb[i/3] ? 0 : 1; }
   const ao = sk.geo.attributes.ao?.array || new Float32Array(limb.length).fill(1);   // the baked shade between arm and body would stay on an arm that has moved away, and the toenails carry stains of it
   for (let i = 0; i < limb.length; i++) { const x = Math.abs(a[i*3]), y = a[i*3+1]; if (limb[i] || x > 9 && y > 55 && y < 136) ao[i] = 0.68 + 0.32 * ao[i]; else if (y < 4) ao[i] = Math.max(ao[i], 0.72); }
   sk.geo.setAttribute('ao', new THREE.BufferAttribute(ao, 1)); sk.geo.setAttribute('aCloth', new THREE.BufferAttribute(cl, 1)); sk.geo.setAttribute('aAt', new THREE.BufferAttribute(a.slice(), 3));   // aAt: the place on the healthy body, for brows, lips, hair and shorts
@@ -1026,7 +1026,12 @@ function limbs(geo) {
   geo.userData.limb = limb; return limb;
 }
 let flat = false;
-on('layers', () => { if (!flat && S.parts.length) { flat = true; modest(); } ST.pose?.show(!!S.cover, ST.hw); });   // the bent arm is seen only under whole skin
+on('layers', () => { if (!flat && S.parts.length) { flat = true; modest(); } ST.pose?.show(!!S.cover, ST.hw); leftBehind(); });   // the bent arm is seen only under whole skin
+/** Marks and devices inside a limb that has been bent do not go along with it: under whole skin they would hang in the air where the straight limb was. */
+function leftBehind() {
+  const P = ST.pose; if (!P?.on || !P.k) return; const b = new THREE.Box3(), c = V();
+  for (const m of [...ST.hw, ...ST.marks.map(M => M.m)]) { if (!m.visible || m.userData.worn || m.userData.done) continue; m.updateMatrixWorld(); b.setFromObject(m).getCenter(c); if (P.map(c).distanceTo(c) > 1.5) m.visible = false; }
+}
 function skinArr() { const sk = S.parts.find(p => p.c === 'skin'); return sk ? sk.geo.attributes.position.array : null; }
 // furthest skin point along a ray (the skin surface over the target)
 function skinHit(from, dir) {

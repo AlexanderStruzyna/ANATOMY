@@ -26,11 +26,13 @@ export function skinLoop(c, n, ref, own, all, noarm, arm) {   // arm: only the s
 }
 
 /** Measures the limb at stations [{c, n}] and smooths the result. ref: the direction that counts as the front. A station with thumb (the side it is on, 1 or -1) leaves the thumb out:
- *  that side is held to the width of the other one. most: leave out the stations at either end that are much wider than the usual one (where a thumb joins the palm, or the arm the chest). */
+ *  that side is held to the width of the other one. A station with cap goes no further out than that (cm): the base of the thumb, where the plane also cuts the palm. most: leave out the stations at either end that are much wider than the usual one (where a thumb joins the palm, or the arm the chest). */
 export function limb(st, ref = V(0, 0, 1), {most} = {}) {
-  let R = []; const s0 = st[0]?.arm; for (const s of st) { const l = skinLoop(s.c, s.n, s.ref || ref, s.thumb || s.all || s.own, s.all, s.noarm, s.arm); if (l) { l.thumb = s.thumb; R.push(l); } } if (R.length < 3) return null;
+  let R = []; const s0 = st[0]?.arm; for (const s of st) { const l = skinLoop(s.c, s.n, s.ref || ref, s.thumb || s.all || s.own, s.all, s.noarm, s.arm); if (l) { l.thumb = s.thumb; l.cap = s.cap; R.push(l); } } if (R.length < 3) return null;
   if (most) { const q = R.map(l => l.ar).sort((x, y) => x - y), a = q[Math.floor(q.length * 0.4)]; let i = R.length - 1; while (i > 0 && R[i].ar > a * most) i--; R.length = i + 1; while (i > 0 && R[i-1].ar < a * most) i--; R = R.slice(i); if (R.length < 3) return null; }
+  for (const l of R) if (l.cap) for (let j = 0; j < NA; j++) l.r[j] = Math.min(l.r[j], l.cap);
   for (const l of R) if (l.thumb) { const q = l.r.slice(); for (let j = 0; j < NA; j++) if (Math.sin(j / NA * 2 * Math.PI) * l.thumb > 0) l.r[j] = Math.min(q[j], q[(NA - j) % NA] * 1.08 + 0.15); }
+  for (const l of R) { const q = l.r.slice(); for (let j = 0; j < NA; j++) l.r[j] = [0, 1, 2, 3, 4].map(k => q[(j + k + NA - 2) % NA]).sort((x, y) => x - y)[2]; }   // a single direction that sticks out is a fault of the measuring, not of the limb
   for (const l of R) { const o = [...l.r].sort((x, y) => x - y), hit = o.filter(x => x > 0), md = s0 && hit.length ? hit[hit.length >> 1] : o[NA >> 1]; l.open = NA - hit.length; for (let j = 0; j < NA; j++) l.r[j] ||= md; l.raw = l.r.slice(); }
   for (let k = 0; k < 3; k++) { const c = R.map(l => l.c.clone()); for (let i = 1; i < R.length - 1; i++) R[i].c.copy(c[i-1]).add(c[i]).add(c[i]).add(c[i+1]).multiplyScalar(0.25); }
   for (let k = 0; k < 3; k++) { const q = R.map(l => l.r.slice()); for (let i = 0; i < R.length; i++) for (let j = 0; j < NA; j++) R[i].r[j] = (q[Math.max(0, i-1)][j] + q[Math.min(R.length-1, i+1)][j] + q[i][(j+1) % NA] + q[i][(j+NA-1) % NA] + 2 * q[i][j]) / 6; }
@@ -143,7 +145,7 @@ export function dress(kind, scn, bone, side, fr, put) {
   const full = (R, s0, s1, {mat, label, pad = 0.62, inner = 0.3, pitch = 4.2, over = 0.9, padLabel = 'Soft padding under it', bump} = {}) => {
     put(sleeve(R, {s0:Math.max(0, s0 - over), s1:Math.min(R.len, s1 + over), pad:inner, base:0.04, round:0.16, pitch:5, bump}), STUFF.pad(), padLabel, {wrap:1}); put(sleeve(R, {s0, s1, pad, base:inner * 0.7, pitch, bump}), mat, label, {wrap:1}); };
   const slab = (R, s0, s1, arc, label = 'Plaster slab', pad = 0.72) => put(sleeve(R, {s0, s1, pad, base:0.28, round:0.2, arc}), STUFF.plaster(), label, {wrap:1});
-  const forearm = (o = {}) => limb(P.arm(o), V(0, 0, 1), o.up != null ? {most:3} : {}), shin = o => limb(P.leg(o)), thumb = to => limb(P.digit([['first metacarpal bone', 0.6], ['proximal phalanx of thumb', 0.1], ['proximal phalanx of thumb', to]]), V(0, 0, 1), {most:1.9});
+  const forearm = (o = {}) => limb(P.arm(o), V(0, 0, 1), o.up != null ? {most:3} : {}), shin = o => limb(P.leg(o)), thumb = to => { const st = P.digit([['first metacarpal bone', 0.02], ['first metacarpal bone', 0.6], ['proximal phalanx of thumb', 0.1], ['proximal phalanx of thumb', to]]); st.forEach((s, i) => { s.own = true; s.cap = 3.2 - 1.7 * sm(0, 0.75, i / (st.length - 1)); }); return limb(st); };   // from inside the part around the palm to the end joint, without a gap
   const glass = () => STUFF.glass(col), CAST = 'Fiberglass cast', WRAP = 'Elastic bandage around the slab';
   if (kind === 'cast') {
     if (frogLegs(kind, scn)) {   // hip cast of a baby: from the nipples to above the ankles, hips bent and out to the sides, open between the legs
