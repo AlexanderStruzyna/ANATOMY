@@ -734,54 +734,36 @@
     id: 'o2', title: 'Hemoglobin picking up and letting go of oxygen', lv: 'Cell', group: 'Gas',
     kw: /oxygen|saturation|SaO2|PaO2|Bohr|2,3-DPG|dissociation|P\/F|A-a|hypoxaem|hypoxem|anemia/i,
     steps: [
-      {t: 'Four seats, and they cooperate', d: 'Each hemoglobin carries four oxygen molecules. The first one binds reluctantly; once it does, the molecule changes shape and the rest bind easily. That cooperation is what bends the dissociation curve into an S.'},
-      {t: 'In the lung: loading', d: 'At a PaO2 of 100 the curve is flat and saturation is 97 to 100%. The flat top is a safety margin: large falls in PaO2 barely move the saturation, which is why a pulse oximeter is a late warning of a failing lung.'},
-      {t: 'In the tissue: unloading', d: 'Working muscle is warm, acidic and full of carbon dioxide, and its red cells are rich in 2,3-DPG. All of these shift the curve to the right, so hemoglobin lets go of oxygen exactly where it is needed. That is the Bohr effect.'},
-      {t: 'What shifts it the other way', d: 'Alkalosis, cold, low 2,3-DPG in stored blood, carbon monoxide and methemoglobin all shift the curve left and hold oxygen on. Content can be adequate while delivery is not.'},
-      {t: 'Content, not saturation', d: 'Oxygen delivery is hemoglobin times saturation times 1.34, plus a trivial dissolved part, times cardiac output. A saturation of 100% with a hemoglobin of 6 g/dL carries less oxygen than 90% with a normal hemoglobin: the saturation tells you nothing about how much is being carried.'}
+      {t: 'Four seats for oxygen', d: '<b>What you see:</b> one hemoglobin molecule, the red protein that fills a red blood cell. It is built from four chains, and each chain holds one oxygen molecule on an iron atom.<br><b>Why it matters:</b> the seats help each other. The first oxygen binds slowly. Once it is in, the whole molecule changes shape and the next ones bind easily. In the same way, once one leaves, the others leave more easily. So hemoglobin fills up completely in the lung and still lets go in the body.'},
+      {t: 'In the lung: all seats fill', d: '<b>What you see:</b> in the lung the oxygen pressure is about 100 mmHg, and nearly all seats are taken: 97 to 98%. That percentage is the <b>saturation</b>, the number a finger clip shows.<br><b>Why the flat top matters:</b> the pressure can fall from 100 to 60 and the saturation only drops to about 90%. That protects you, but it also hides trouble: a lung can lose a lot of its function before the finger clip shows it. Below 60 the curve is steep and saturation falls fast.'},
+      {t: 'In the body: oxygen gets off', d: '<b>What you see:</b> around resting cells the oxygen pressure is about 40 mmHg, so hemoglobin gives up about one seat in four. The blood that returns to the heart is still about 75% full.<br><b>Why it matters:</b> those 75% are a reserve. When the heart pumps less or the body needs more, cells take more oxygen from each drop of blood, and the saturation of the returning blood falls. A low value there is a warning that too little oxygen is being delivered.'},
+      {t: 'The curve can move', d: '<b>To the right, oxygen gets off more easily:</b> heat, acid, much carbon dioxide and much 2,3-DPG (a substance in red cells that rises at high altitude and in long-lasting anemia). A working muscle makes just these conditions, so it gets more oxygen. The part played by acid and carbon dioxide is the <b>Bohr effect</b>.<br><b>To the left, oxygen is held tighter:</b> cold, a high pH, stored blood and carbon monoxide. The saturation can look fine while the cells get less.'},
+      {t: 'Saturation is not the whole story', d: '<b>What you see:</b> on the left normal blood that is only 90% saturated. On the right blood with very few red cells that is 100% saturated. The left one carries more than twice as much oxygen.<br><b>How to work it out:</b> oxygen in 100 mL of blood = hemoglobin × 1.34 × saturation. That is 15 × 1.34 × 0.90 = 18 mL on the left and 6 × 1.34 × 1.00 = 8 mL on the right.<br><b>At the bedside:</b> a normal finger clip never rules out too little oxygen in someone who is bleeding or very pale. Check the hemoglobin and how well the heart pumps.'}
     ],
-    tx: {on: 'Transfuse one unit', at: 4, d: 'Content rises with every gram of hemoglobin, roughly 1 g/dL per unit in an adult who is not bleeding. Saturation does not change at all, which is the point: the monitor looks identical while delivery improves. Stored blood is low in 2,3-DPG for the first day, so it unloads a little less readily.'},
+    tx: {on: 'Transfuse one unit', at: 4, d: 'One unit of red cells raises hemoglobin by about 1 g/dL in an adult who is not bleeding, here from 6 to 7. The blood now carries 9.4 mL of oxygen in 100 mL instead of 8. The saturation does not change at all, so the monitor looks the same while more oxygen reaches the cells.'},
     draw(G) {
-      G.inblood({a: .24}); G.art('lungs', 90, 95, 150, {a: G.step === 1 ? 1 : .55}); 
-      const ctx = G.ctx;
-      // dissociation curve
-      const gx = 520, gy = 100, gw = 420, gh = 340;
-      ctx.save(); ctx.strokeStyle = '#3a4f5e'; ctx.lineWidth = 2;
-      ctx.fillStyle = 'rgba(5,10,16,.82)'; ctx.beginPath(); ctx.roundRect(gx - 58, gy - 46, gw + 72, gh + 96, 12); ctx.fill(); ctx.strokeRect(gx, gy, gw, gh); ctx.restore();
-      G.text(gx + gw / 2, gy + gh + 28, 'PaO\u2082 (mmHg)', {fs: 14, col: '#9fb3c2'});
-      G.text(gx - 30, gy + gh / 2, 'SaO\u2082', {fs: 14, col: '#9fb3c2'});
-      const shift = G.on(2) * .5 - G.on(3) * .35;
-      const p50 = 26.6 * (1 + shift * .7);
-      const sat = p => Math.pow(p / p50, 2.7) / (1 + Math.pow(p / p50, 2.7));
-      G.wave(gx, gy + gh, gw, gh, u => sat(u * 120), '#5fe08a', 3.5);
-      if (Math.abs(shift) > .05) G.wave(gx, gy + gh, gw, gh, u => Math.pow(u * 120 / 26.6, 2.7) / (1 + Math.pow(u * 120 / 26.6, 2.7)), 'rgba(160,180,200,.5)', 2);
-      // markers
-      for (const [p, lab, col] of [[100, 'lung', '#8fd4e8'], [40, 'tissue', '#ffd166']]) {
-        const x = gx + p / 120 * gw, y = gy + gh - sat(p) * gh;
-        G.dot(x, y, 7, col, 10); G.label(x, y, lab + '  ' + Math.round(sat(p) * 100) + '%', x + (p > 60 ? -60 : 60), y + (p > 60 ? -40 : 40), {a: 1, col});
-      }
-      if (G.on(2) > .1) G.text(gx + gw / 2, gy - 22, shift > .05 ? 'right shift: warm, acid, CO\u2082, 2,3-DPG \u2192 oxygen let go' : shift < -.05 ? 'left shift: cold, alkalotic, stored blood \u2192 oxygen held on' : '', {fs: 15, col: '#ffd166'});
-      // the molecule
-      const mx = 240, my = 280, loaded = G.step === 1 ? 4 : G.step === 2 ? 1.5 : 2 + Math.sin(G.t) * 1.4;
-      G.hemo(mx, my + 10, 122, loaded); if (G.step === 2) G.flow(8, 6, u => [mx + 40 + u * 190, my + 90 + u * 60], .3, (x, y, i, u) => G.atoms(x, y, 9, 'O2', 1 - u, i));
-      G.text(mx, my + 152, 'hemoglobin \u00b7 four seats', {fs: 16, col: '#f0b4c0'});
-      G.flow(10, 4, u => [70 + u * 130, 130 + u * 70 + Math.sin(u * 8) * 16], .3, (x, y, i, u) => G.atoms(x, y, 10, 'O2', G.step <= 1 ? 1 : .3, i + G.t * .3));
-      if (G.on(4) > .1) {
-        const hb = G.lerp(60, 90, G.tx);
-        G.text(500, 560, 'Delivery = Hb ' + (hb / 10).toFixed(1) + ' g/dL \u00d7 SaO\u2082 \u00d7 1.34 \u00d7 cardiac output', {fs: 17, col: '#cfe3ee', a: G.on(4)});
-        G.bar(60, 420, 50, 130, hb / 150, '#ff8a8a', 'Hb');
-        G.bar(120, 420, 50, 130, .98, '#7fe0a0', 'SaO\u2082');
-        if (G.tx > .2) G.text(240, 470, 'one unit: content up, saturation unchanged', {fs: 15, col: '#7fe0a0', a: G.tx, al: 'left'});
-      }
+      const ctx = G.ctx, s0 = G.only(0), s1 = G.only(1), s2 = G.only(2), s3 = G.only(3), s4 = G.on(4), cur = (1 - s0) * (1 - s4), RED = '#ff8478', GRN = '#6ae89a', AIR = '#8fdcff';
+      G.inblood({a: .2, n: 16});
+      // the molecule: large in the first picture, then beside the curve
+      const mx = G.lerp(230, 500, s0), my = G.lerp(285, 300, s0), R = G.lerp(148, 200, s0), n = G.clamp(s0 * (2 + 2.2 * Math.sin(G.t * .7)) + s1 * 4 + s2 * 3 + s3 * (3 + Math.sin(G.t * .6)), 0, 4);
+      if (s4 < .98) { ctx.save(); ctx.globalAlpha *= 1 - s4; G.hemo(mx, my, R, n);
+        G.flow(8, 4, (u, i) => { const a = i * .9 + .3, d = R * (2.1 - 1.1 * u); return [mx + Math.cos(a) * d, my + Math.sin(a) * d * .8]; }, .22, (x, y, i, u) => G.atoms(x, y, 14, 'O2', (s0 * .8 + s1 + s3 * .4) * Math.sin(u * Math.PI), i + G.t * .4));
+        G.flow(5, 6, (u, i) => [mx + R * .5 + u * 150, my + R * .5 + i * 14 + u * 70], .25, (x, y, i, u) => G.atoms(x, y, 14, 'O2', s2 * Math.sin(u * Math.PI), i)); ctx.restore();
+        G.label(mx - R * .5, my - R * .48, 'One of four chains', mx - R * 1.45, my - R * .95, {a: s0}); G.label(mx + R * .5, my + R * .48, 'Seat with an iron atom', mx + R * 1.5, my + R * .95, {a: s0}); G.label(mx + R * 1.5, my - R * .7, 'Oxygen on its way', mx + R * 1.55, my - R * 1.05, {a: s0});
+        G.text(mx, 545, s2 > .5 ? '3 of 4 seats full' : s1 > .5 ? '4 of 4 seats full' : 'Hemoglobin', {fs: 23, a: (1 - s0) * (1 - s4), col: '#ffc4cc'}); }
+      // the curve, one point or one comparison at a time
+      if (cur > .02) { const X = 545, Y = 470, W = 410, H = 380, sat = (p, k) => { const q = Math.pow(p / k, 2.7); return q / (1 + q); }, px = p => X + p / 110 * W, py = v => Y - v * H, line = (k, col, w, a) => { ctx.save(); ctx.globalAlpha *= cur * a; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.beginPath(); for (let p = 0; p <= 110; p += 1) ctx.lineTo(px(p), py(sat(p, k))); ctx.stroke(); ctx.restore(); };
+        G.later(() => { ctx.save(); ctx.globalAlpha *= cur; ctx.fillStyle = 'rgba(4,12,18,.92)'; ctx.beginPath(); ctx.roundRect(470, 40, 515, 520, 14); ctx.fill(); ctx.strokeStyle = 'rgba(160,190,210,.22)'; ctx.lineWidth = 1; for (const v of [0, .25, .5, .75, 1]) { ctx.beginPath(); ctx.moveTo(X, py(v)); ctx.lineTo(X + W, py(v)); ctx.stroke(); } ctx.restore(); line(26.6, '#ff9a9a', 6, 1 - .45 * s3); if (s3 > .02) { line(36, '#ffd166', 5, s3); line(19, '#8fb8ff', 5, s3); }
+          for (const [p, a, col] of [[100, s1, AIR], [40, s2, '#ffd166']]) if (a > .02) { const v = sat(p, 26.6); ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.setLineDash([8, 7]); ctx.beginPath(); ctx.moveTo(px(p), Y); ctx.lineTo(px(p), py(v)); ctx.lineTo(X, py(v)); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 18; ctx.beginPath(); ctx.arc(px(p), py(v), 11 + 2 * Math.sin(G.t * 3), 0, 7); ctx.fill(); ctx.restore(); } });
+        for (const v of [0, 25, 50, 75, 100]) G.text(X - 10, py(v / 100), v + '%', {al: 'right', fs: 15, col: '#9fb6c4', raw: 1, a: cur}); for (const p of [20, 40, 60, 80, 100]) G.text(px(p), Y + 20, String(p), {fs: 15, col: '#9fb6c4', raw: 1, a: cur}); G.text(750, 530, 'Oxygen pressure in blood (mmHg)', {fs: 17, col: '#cfe0ea', a: cur}); G.text(750, 62, 'Saturation', {fs: 17, col: '#cfe0ea', a: cur});
+        G.label(px(100), py(.97), 'Lung: 100 mmHg, 97%', 800, 200, {a: s1, fs: 19, col: AIR}); G.label(px(40), py(.75), 'Body at rest: 40 mmHg, 75%', 830, 300, {a: s2, fs: 19, col: '#ffd166'});
+        G.label(px(38), py(sat(38, 36)), 'Right: lets go more easily', 830, 330, {a: s3, fs: 18, col: '#ffd166'}); G.label(px(19), py(.5), 'Left: holds on tighter', 660, 120, {a: s3, fs: 18, col: '#a8c8ff'}); }
+      // same size of vessel, many or few red cells
+      if (s4 > .02) { ctx.save(); ctx.globalAlpha *= s4; ctx.fillStyle = '#12080c'; ctx.fillRect(0, 0, 1000, 600); const hb = 6 + G.tx;
+        for (const [cx, m, sa] of [[250, 34, .9], [750, 14 + 3 * G.tx, 1]]) { ctx.save(); const x0 = cx - 215, y0 = 92, w = 430, h = 330; ctx.beginPath(); ctx.roundRect(x0 - 14, y0 - 14, w + 28, h + 28, 44); ctx.fillStyle = '#b5656a'; ctx.fill(); ctx.beginPath(); ctx.roundRect(x0, y0, w, h, 34); ctx.fillStyle = cx < 500 ? '#5a141e' : '#6b3a34'; ctx.fill(); ctx.clip(); const run = G.turn('o2v' + cx, .05); for (let i = 0; i < m; i++) { const u = (G.hash(i * 3.7 + 2) + run) % 1, y = y0 + 30 + ((i * 3) % 7 + .2 + .6 * G.hash(i * 5.1)) / 7 * (h - 60); G.rbc(x0 - 40 + u * (w + 80), y, 31, i * 1.3 + G.t * .15, sa < .95 ? '#b8242e' : '#e22a2e', G.clamp(m - i)); } ctx.restore(); }
+        G.text(250, 40, 'Normal blood, 90% saturated', {fs: 22, w: 700, col: GRN, top: 1}); G.text(750, 40, 'Few red cells, 100% saturated', {fs: 22, w: 700, col: RED, top: 1}); G.text(250, 478, 'Hemoglobin 15 g/dL', {fs: 20}); G.text(750, 478, 'Hemoglobin ' + hb.toFixed(G.tx > .02 && G.tx < .98 ? 1 : 0) + ' g/dL', {fs: 20}); G.text(250, 535, '18 mL oxygen in 100 mL', {fs: 25, w: 700, col: GRN, top: 1}); G.text(750, 535, (hb * 1.34).toFixed(G.tx > .02 ? 1 : 0) + ' mL oxygen in 100 mL', {fs: 25, w: 700, col: RED, top: 1}); ctx.restore(); }
     }
   });
-})();
-
-// ---- marrow, iron, white cells and the red cell diseases -------------------
-(() => {
-  const SC = window.CellScenes = window.CellScenes || [];
-  const S = o => SC.push(Object.assign({sim: 'blood'}, o));
-  const {chip, blocked, vessel, cells} = window.BSCN;
 
   S({
     id: 'marrow', title: 'Making a red cell, and what stops the line', lv: 'Tissue', group: 'Marrow',

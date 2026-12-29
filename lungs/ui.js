@@ -332,7 +332,7 @@ function updateLabels() {
   const lobeHidden = S.iso || !S.layer.lung; lobeLbl.forEach((e, k) => { if (lobeHidden || S.hidden.has(LOBE_IDS[k])) e.style.display = 'none'; });
 }
 devLbl.textContent = ''; LBL[LBL.length - 1].getPos = () => { const d = VS.dev; if (d.ett) return devTip('ett-' + d.ett); return null; };
-LBL[LBL.length - 1].e.textContent = 'ETT tip';
+LBL[LBL.length - 1].e.textContent = 'Tip of the breathing tube, inside the windpipe';
 
 // ---------------------------------------------------------------- cases panel
 function lesionsFor(c) { return (c.vs?.les || []).map((l, i) => ({id:c.id + i, p:l.p || lobePoint(l.lobe, l.dir, Math.min(1.2, l.r * 0.3)), r:l.r, ty:l.ty, k:1})); }
