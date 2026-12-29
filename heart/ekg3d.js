@@ -34,6 +34,9 @@ function clear() {
 }
 const label = (p, text, cls) => { const box = document.getElementById('labels'); if (!box) return; const e = document.createElement('div'); e.className = 'lbl ekglbl ' + (cls || ''); e.textContent = text; box.append(e); labels.push({p, e}); };
 
+/** A named place of the wiring, for the camera: sa, avn, mid, lv, ra, la, rvot, apex. */
+export const spot = k => (P ||= places())[k];
+
 // x: an entry of the rhythm library; hide: draw only the waves, not the answer
 export function show(x, hide) {
   clear(); if (!x) return; tex ||= dot(); xTex ||= dot('x'); P ||= places(); hidden = !!hide; cfg = x; G = new THREE.Group(); get().scene.add(G); if (hide) return;

@@ -3,6 +3,8 @@
 (() => {
   // Views a simulator can show outside its cases: name on the button, how many there are (or their ids in each simulator), go(w, which, d), shut(w, d)
   const press = (d, sel) => d.querySelector(sel)?.click(), LUNG = { ett: ['ett', 'trach'], deep: ['ett', 'R'], high: ['ett', 'high'], eso: ['ett', 'eso'], trach: ['trach', 1], drainR: ['ctube', 0], drainL: ['ctube', 1], needleR: ['needle', 0], needleL: ['needle', 1], cvc: ['cvc', 'RIJ'], ngt: ['ngt', 1], bronch: ['bronch', 1] };
+  // the rhythms of the EKG section (heart/ekgrhythms.js)
+  const RHY = 'nsr sbrady stach sarr spause saexit sss pac pacnc wap mat af afrvr flutter flut4 flutv svt avrt atach svtab wpw preaf pjc junc ajr jtach avb1 mob1 mob2 avb21 hgavb chb chbn afchb rbbb lbbb pvc bigem trigem multipvc nsvt ivr aivr vt vtcap bidir tdp pmvt vf vffine asys pstand agonal pea apace vpace ddd biv vpacefail undersense oversense tcp hyperk sine artifact'.split(' ');
   window.LIVE = {
     evdin: { name: 'Going in, 3D', sims: ['brain-sim'], n: 9, go: (w, n) => w.EVDREAL.insGo(+n), shut: w => { w.eval('SC&&(SC.dev={})'); } },
     evdtip: { name: 'Tip in 3D', sims: ['brain-sim'], n: 8, go: (w, n) => w.EVDREAL.placeSet(['ok', 'third', 'contra', 'short', 'lat', 'deep', 'left', 'both'][+n]) },
@@ -18,6 +20,13 @@
         else if (w.__lungBest) { const [k, v] = LUNG[id], D = w.__sim.VS.dev, two = k === 'ctube' || k === 'needle'; Object.assign(D, { ett: null, trach: false, cvc: null, ngt: false, bronch: false, ctube: [0, 0], needle: [0, 0] }); if (two) D[k][v] = 1; else D[k] = v; w.__lungBest.show(two || k === 'ett' ? `${k}:${v}` : k); }
       }, on: d => !!d.querySelector('.dvCap.on,#dbCap.on') || !!d.defaultView.DEVINFO,
       shut(w, d) { press(d, '.dvCap.on [data-dv=x]'); press(d, '#dbCap.on [data-db=x]'); w.DEVINFO?.hide(); } },
+    // a rhythm on the strip and on the beating heart, in one given state: "mob1-odd-lad" (the words: heart/ekg.js, view)
+    ekg: { name: 'Heart and strip', ok: (sim, ref) => { const [id, ...w] = ref.split('-'); return sim === 'heart' && RHY.includes(id) && w.every(x => /^(hide|bare|near|heart|ask|lad|meas|pulse|v1|half|slow|sa|p|pr|q|t|beat|odd|crr|cpp|cpr|cqrs|cqt)$/.test(x)); }, ids: RHY,
+      called: ref => /-heart\b/.test(ref) ? 'Heart, large' : /-(near|cpr|cqrs|cqt)\b/.test(ref) ? 'Strip, large' : 'Heart and strip',
+      go: (w, ref) => w.__ekg.view(ref), on: d => !!d.defaultView.__ekg?.at, shut: w => w.__ekg.leave() },
+    // all 12 leads on paper: a case of the heart ("antstemi-ant-st") or a rhythm ("r_vt"), with leads lit (the words: heart/ekg12.js)
+    leads: { name: '12 leads', ok: (sim, ref) => { const [id, ...w] = ref.split('-'); return sim === 'heart' && (id.startsWith('r_') ? RHY.includes(id.slice(2)) : (window.CASEINDEX?.heart || [[id]]).some(c => c[0] === id)) && w.every(x => /^(inf|sep|ant|lat|avr|rv|back|st|I|II|III|aVR|aVL|aVF|V[1-9]|V4R)$/.test(x)); },
+      go: (w, ref) => w.__ekg.twelve(ref), on: d => !!d.defaultView.__ekg?.twelveAt, shut: w => w.__ekg.twelve(null) },
     // the heart simulator lets its devices grow in from the skin: "iabp-2" is step 2, and it holds there
     ins: { name: 'Going in, 3D', ids: { heart: ['cvc-3', 'pacer-3', 'ppm-3', 'iabp-3', 'impella-3', 'ecmo-3', 'pleural-3', 'pdrain-3'].flatMap(x => [0, 1, 2, 3].map(i => x.slice(0, -1) + i)) },
       go(w, ref, d) { const [id, i] = ref.split('-'); clearTimeout(w.__insT); if (w.__insK !== id || !d.querySelector('#dins')) { w.__heartBest(id); w.__insK = id; press(d, '.dvCap [data-dv=x0]'); } d.querySelector(`#dins [data-i="${i}"]`)?.click(); w.__insT = setTimeout(() => press(d, '#dins [data-a=play]'), 5000); },
