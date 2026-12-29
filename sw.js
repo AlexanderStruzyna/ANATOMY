@@ -43,7 +43,7 @@ self.addEventListener('fetch', e => {
     const load = async r => { const res = await fetch(r); if (res.ok && res.type === 'basic') e.waitUntil(put(req, res.clone()).catch(() => {})); return res; };
     if (!hit) return load(req);
     const stamped = u.searchParams.has('v');
-    if (!stamped && /\.(js|json)$/.test(u.pathname) && !/\.min\.js$|OrbitControls/.test(u.pathname)) {
+    if (!stamped && /\.(js|json)$/.test(u.pathname) && !/\.min\.js$/.test(u.pathname)) {
       const net = load(req); e.waitUntil(net.catch(() => {}));
       return Promise.race([net.catch(() => hit), new Promise(r => setTimeout(r, 3000, hit))]);   // weak signal: use the copy
     }

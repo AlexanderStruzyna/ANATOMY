@@ -39,6 +39,7 @@
   // ---- 1. contexts made in light mode have no multisampling
   var _ctx = HTMLCanvasElement.prototype.getContext;
   HTMLCanvasElement.prototype.getContext = function (t, a) {
+    if (/^webgl/.test(t)) this.__3d = true;
     if (on && /^webgl/.test(t) && a && a.antialias) { var b = {}; for (var k in a) b[k] = a[k]; b.antialias = false; return _ctx.call(this, t, b); }
     return _ctx.apply(this, arguments);
   };
@@ -249,6 +250,27 @@
   function start() { if (on) return; on = true; look(); ALL.forEach(function (s) { s.want = Math.max(s.want, s.r.getPixelRatio()); s.force = true; }); }
   function look() { document.documentElement.classList.toggle('lite', on); }
   look(); var css = document.createElement('style'); css.textContent = 'html.lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}'; (document.head || document.documentElement).appendChild(css);
+
+  // ---- 6. moving a model is never a tap (every device). The simulators compared where a finger went down with where it was
+  // lifted: a turn that ended near its start, or two fingers that zoomed, counted as a tap, and the view jumped to a part in the
+  // middle of the movement. Here every finger is followed. If it was ever away from its place, or not alone, the end of it is
+  // reported from far away, so each simulator's own test for a tap says no; a click that a mouse sends after a drag is dropped.
+  var FNG = {}, nF = 0, dragT = -1e9, XY = ['clientX', 'clientY', 'pageX', 'pageY', 'x', 'y', 'offsetX', 'offsetY'];
+  function finger(e) {
+    var c = e.target, p = FNG[e.pointerId], k;
+    if (e.type === 'pointerdown') {
+      if (!c || !c.__3d) return; if (!p) nF++; FNG[e.pointerId] = p = {x: e.clientX, y: e.clientY, r: e.pointerType === 'touch' ? 9 : 5, far: false};
+      if (nF > 1) for (k in FNG) FNG[k].far = true;
+      return;
+    }
+    if (!p) return;
+    if (!p.far && Math.abs(e.clientX - p.x) + Math.abs(e.clientY - p.y) > p.r && Math.hypot(e.clientX - p.x, e.clientY - p.y) > p.r) p.far = true;
+    if (e.type === 'pointermove') return;
+    delete FNG[e.pointerId]; nF--;
+    if (p.far && e.type === 'pointerup') { dragT = now(); for (k = 0; k < XY.length; k++) try { Object.defineProperty(e, XY[k], {value: -1e5}); } catch (x) {} }
+  }
+  ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'].forEach(function (k) { addEventListener(k, finger, {capture: true, passive: true}); });
+  addEventListener('click', function (e) { if (e.target && e.target.__3d && now() - dragT < 350) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 
   var L = W.__lite = {drawn: 0, get on() { return on; }, soft: soft, gpu: name, pref: pref, all: ALL, start: start,
     ready: function (r, sc, cam) { return !r.__lite || prep(r.__lite, sc, cam); },   // for one-off pictures: false = ask again next frame
