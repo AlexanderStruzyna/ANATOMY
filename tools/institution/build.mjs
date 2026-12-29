@@ -19,7 +19,7 @@ for (const sim of fs.readdirSync(ROOT).filter(d => fs.existsSync(at(d + '/cellsc
 }
 const cuts = {}, { CUT } = await mod('whole/cutlib.js'), { CUT2 } = await mod('whole/cutlib2.js'), K = (await mod('renal/cutspecs.js')).CUT;
 const rich = t => String(t || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/ *\/\/ */g, '<br>');
-const put = (ref, s) => { cuts[ref] = { n: s.n, w: String(s.sum || ''), layers: (s.layers || []).map(l => [l.n, l.t]), steps: s.steps.map(x => [x.t, rich(x.x), rich(x.phys)]), more: s.more || [] }; };
+const put = (ref, s) => { cuts[ref] = { n: s.n, w: String(s.sum || ''), layers: (s.layers || []).map(l => [l.n, l.t]), steps: s.steps.map(x => [x.t, rich(x.x), rich(x.phys)]), more: s.more || [], ...(s.src ? { src: s.src } : {}) }; };
 for (const [k, s] of Object.entries({ ...CUT, ...CUT2 })) put('c:' + k, s);
 for (const [k, s] of Object.entries(K)) put('k:' + k, s);
 

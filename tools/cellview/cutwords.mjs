@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {sources} from './sources.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, '../..');
 const A = '\n// ---- step texts from tools/cellview/words/cuts.txt (written by cutwords.mjs, do not edit here) ----\n', B = '// ---- end of step texts ----\n';
 const W = {}; let cur = null, st = null, bad = [];
@@ -20,13 +21,14 @@ const strip = f => { const s = fs.readFileSync(f, 'utf8'), a = s.indexOf(A); ret
 const out = []; let n = 0;
 for (const [file, pre, name] of [['cutlib.js', 'c', 'CUT'], ['cutlib2.js', 'c', 'CUT2'], ['renal/cutspecs.js', 'k', 'CUT']]) {
   const f = path.join(ROOT, file), base = strip(f), lib = (await import(pathToFileURL(f) + '?w'))[name];
-  const T = {}, idx = new Map(), list = [];
+  const T = {}, Q = {}, idx = new Map(), list = [];
   for (const k of Object.keys(lib)) {
     const id = pre + ':' + k; if (!W[id]) { bad.push(id + ' has no texts'); continue; }
     if (W[id].length !== lib[k].steps.length) { bad.push(`${id}: ${W[id].length} texts, ${lib[k].steps.length} steps`); continue; }
+    if (sources(id)) Q[k] = sources(id); else bad.push(id + ' has no source in sources.lst');
     T[k] = W[id].map((_, i) => { const s = get(id, i); if (!s.x || !s.p) bad.push(`${id}.${i}: text or why missing`); n++; if (!idx.has(s)) { idx.set(s, list.length); list.push([s.t, s.x, s.p]); } return idx.get(s); });
   }
-  const js = `${A}{ const W = [\n${list.map(a => JSON.stringify(a)).join(',\n')}];\n  const T = ${JSON.stringify(T)};\n  for (const k in T) ${name}[k].steps = ${name}[k].steps.map((s, i) => { const w = W[T[k][i]]; return {...s, t:w[0], x:w[1], phys:w[2]}; }); }\n${B}`;
+  const js = `${A}{ const W = [\n${list.map(a => JSON.stringify(a)).join(',\n')}];\n  const T = ${JSON.stringify(T)};\n  const Q = ${JSON.stringify(Q)};\n  for (const k in Q) ${name}[k].src = Q[k];\n  for (const k in T) ${name}[k].steps = ${name}[k].steps.map((s, i) => { const w = W[T[k][i]]; return {...s, t:w[0], x:w[1], phys:w[2]}; }); }\n${B}`;
   out.push([f, base.replace(/\n*$/, '\n') + js]);
 }
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }

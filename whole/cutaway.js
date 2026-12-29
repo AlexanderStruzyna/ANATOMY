@@ -3,15 +3,15 @@
 // (needle, guidewire, dilator, catheter, balloon, tunnel) and the physiology running (blood, urine, dialysate).
 // Tap a layer to read about it. Scenes and text live in cutspecs.js. Opened from the device view and the device list.
 // Shared copy (root cutaway.js, copied into each simulator folder with cutlib.js). Loaded as
-// <script type="module" src="cutaway.js?v=728" data-sim="<folder>" [data-three="../nervous-system/"]>. Exposes
+// <script type="module" src="cutaway.js?v=729" data-sim="<folder>" [data-three="../nervous-system/"]>. Exposes
 // window.__cut = {has(key), open(key), list()}; the shared device view (devview.js) adds a "🔍 Insertion cutaway" button for
 // any device that has a scene. Every sim also gets a "🔍 Insertion cutaways" button in its study dock (a list of its scenes),
 // "🔍 Insertion cutaway" chips on its own floating cards whose heading names a device (KW in cutlib2.js), and ?cut=<scene>.
 // three.js loads only when a cutaway is first opened (data-three gives its folder; default this folder).
 import {makeBody} from '../cutbody.js?v=330';
 import {makeWhy} from '../cutfx.js?v=330';
-import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=728';
-import {CUT2, MAP2, KW} from './cutlib2.js?v=728';
+import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=729';
+import {CUT2, MAP2, KW} from './cutlib2.js?v=729';
 const CUT = {...CUT1, ...CUT2}, MAP = {...MAP1};
 for (const [k, m] of Object.entries(MAP2)) MAP[k] = {...(MAP[k] || {}), ...m};
 let THREE, OrbitControls, CLIP;
@@ -361,7 +361,7 @@ export async function openCut(key) {
     <div id="cutdots">${spec.steps.map((_, i) => `<i data-i="${i}"></i>`).join('')}</div>
     <div id="cutwhy"></div><div id="cuthow"><h3 id="cutt"></h3><div id="cutx"></div></div><div id="cutinfo" class="small"><span class="small">Tap a layer, vessel or part of the device to read about it.</span></div>
     ${(spec.more || []).map(([h, t]) => `<details class="grp"><summary>${esc(h)}</summary><div class="cutmore">${t.split('\n').map(l => l.startsWith('- ') ? `<li>${esc(l.slice(2))}</li>` : `<p>${esc(l)}</p>`).join('').replace(/(<li>.*?<\/li>)+/gs, m => `<ul>${m}</ul>`)}</div></details>`).join('')}
-    <details class="grp"><summary>Layers it passes through</summary><ol class="cutmore">${(spec.layers || []).map(L => `<li><b>${esc(L.n)}</b>: ${esc(L.t)}</li>`).join('')}</ol></details>`;
+    <details class="grp"><summary>Layers it passes through</summary><ol class="cutmore">${(spec.layers || []).map(L => `<li><b>${esc(L.n)}</b>: ${esc(L.t)}</li>`).join('')}</ol></details>${spec.src ? `<p class="small">Key facts checked against: ${spec.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener" style="color:#8ad0e8">${esc(n)}</a>`).join('; ')}. Follow your hospital’s own protocol.</p>` : ''}`;
   ensure(host); R3.w = 0; applyLook(); buildScene(spec);
   if (AL()) { host.querySelector('.alhost').appendChild(AL().button('btn sm')); }
   st && cancelAnimationFrame(st.raf);
