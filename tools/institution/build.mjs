@@ -18,7 +18,8 @@ for (const sim of fs.readdirSync(ROOT).filter(d => fs.existsSync(at(d + '/cellsc
   for (const s of window.CellScenes) cells.push({ ref: `${sim}/${s.id}`, f: `${sim}/${f}`, lv: s.lv, t: s.title, kw: s.kw ? s.kw.source : '', steps: s.steps.map(x => [x.t, x.d]), tx: s.tx ? [s.tx.on, s.tx.off, s.tx.d, s.tx.at ?? null] : null, src: Array.isArray(s.src) ? s.src : []});
 }
 const cuts = {}, { CUT } = await mod('whole/cutlib.js'), { CUT2 } = await mod('whole/cutlib2.js'), K = (await mod('renal/cutspecs.js')).CUT;
-const put = (ref, s) => { cuts[ref] = { n: s.n, w: String(s.sum || ''), layers: (s.layers || []).map(l => [l.n, l.t]), steps: s.steps.map(x => [x.t, x.x || '', x.phys || '']), more: s.more || [] }; };
+const rich = t => String(t || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/ *\/\/ */g, '<br>');
+const put = (ref, s) => { cuts[ref] = { n: s.n, w: String(s.sum || ''), layers: (s.layers || []).map(l => [l.n, l.t]), steps: s.steps.map(x => [x.t, rich(x.x), rich(x.phys)]), more: s.more || [] }; };
 for (const [k, s] of Object.entries({ ...CUT, ...CUT2 })) put('c:' + k, s);
 for (const [k, s] of Object.entries(K)) put('k:' + k, s);
 

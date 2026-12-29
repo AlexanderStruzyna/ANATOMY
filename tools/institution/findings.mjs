@@ -12,6 +12,7 @@ function clause(t, m) {
   let a = 0, b = t.length; for (const x of t.slice(0, m.index).matchAll(/[.!?:;] /g)) a = x.index + 2; const from = m.index + m[0].replace(/[.\s]+$/, '').length, e = /[.!?;](?=\s|"|$)/.exec(t.slice(from)); if (e) b = from + e.index;
   const s = t.slice(a, b), i = m.index - a, j = Math.min(s.length, i + m[0].length); let p = 0, q = s.length;
   for (const x of s.matchAll(/, (?:and |but |while )?| and (?=(?:her|his|she|he|both|no|the(?! white))\b)| but /g)) { if (x.index + x[0].length <= i) p = x.index + x[0].length; else if (x.index >= j - 1 && q === s.length) q = x.index; }
+  if (/\bbetween\b(?!.* and )/i.test(s.slice(p, q))) q = s.length;   // "between the skull and the brain" is one thing
   const own = /^(?:\w+ly )?(?:her|his|he|she|the|both)\b|^(?:one|no|a|an|all|there|it|its|when|in|on|at|since|after|today|this|now|they|between|blood|pain|clear|strength|lying|small|spasms|storms)\b/i; if (p && !own.test(s.slice(p, q))) p = 0;   // "is getting sleepy" alone says nothing about who
   return s.slice(p, q).replace(/^(?:"|but |and )/i, '').replace(/^\w/, x => x.toUpperCase());
 }
