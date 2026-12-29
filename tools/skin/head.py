@@ -183,7 +183,7 @@ def face(S, W=1024, size=16.0, mid=(0.0, 149.0)):
 
 def crown(g, dens, W=1024):
     """the scalp laid flat: hair density, broken up into single roots at its edge"""
-    X, Z = np.meshgrid((np.arange(W) + 0.5) / W * 2 - 1, (np.arange(W) + 0.5) / W * 2 - 1); a, b = X * 2.5, Z * 2.5; q = a * a + b * b; d = np.stack([2 * a, 1 - q, 2 * b], -1) / (1 + q)[..., None]
+    X, Z = np.meshgrid((np.arange(W) + 0.5) / W * 2 - 1, (np.arange(W) + 0.5) / W * 2 - 1); a, b = X * 3.0, Z * 3.0; q = a * a + b * b; d = np.stack([2 * a, (1 - q) * 0.64 + 2 * b * 0.7684, (1 - q) * -0.7684 + 2 * b * 0.64], -1) / (1 + q)[..., None]     # seen from above and behind, so that the nape is not at the edge
     T = cKDTree(np.asarray(g.vertices)); s, k = T.query(d.reshape(-1, 3), k=3); w = 1 / (s + 1e-4); m = ((dens[k] * w).sum(1) / w.sum(1)).reshape(W, W)
     r = noise((W, W), 1.4, 31) * 0.5 + noise((W, W), 5, 32) * 0.35; m = smooth(0.22, 0.80, m + r * 0.10); return np.stack([m, np.full((W, W), 0.5), np.zeros((W, W))], -1)
 

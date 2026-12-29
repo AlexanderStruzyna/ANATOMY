@@ -37,16 +37,26 @@
   function spots(s) {                                    // to the shader: place, 1 / size squared; blood, brown
     var n = Math.min(H.spots, D.spot.length / 6), i, a = s.uP.value, b = s.uQ.value, d = D.spot; for (i = 0; i < n; i++) { a[i * 4] = d[i * 6] / 100; a[i * 4 + 1] = d[i * 6 + 1] / 100; a[i * 4 + 2] = d[i * 6 + 2] / 100; a[i * 4 + 3] = 1e4 / (d[i * 6 + 3] * d[i * 6 + 3]); b[i * 2] = d[i * 6 + 4] / 100; b[i * 2 + 1] = d[i * 6 + 5] / 100; }
   }
-  // whatever else the simulator keeps on the points of its skin (paint, swelling), each point of ears and nails has from the
-  // nearest skin point
+  // whatever else the simulator keeps on the points of its skin (paint, swelling): a point of a nail has it from the nearest skin
+  // point, a point of an ear from the eight nearest on the side of the head (not from the walls of the ear canal behind it)
   var OWN = {position: 1, normal: 1, uv: 1, r3dAx: 1, r3dT: 1, r3dQ: 1, r3dK: 1};
   function follow(h, m) {
     var A = h.skin.geometry.attributes, E = m.geometry.attributes, k, i, j, a, e, n = E.position.count;
     for (k in A) {
       if (OWN[k]) continue; a = A[k]; if (!a.array || a.isInterleavedBufferAttribute) continue; e = E[k]; if (e && e.from === a && e.at === a.version) continue;
-      if (!m.near) m.near = near(h, A.position, E.position.array); if (!e || e.array.constructor !== a.array.constructor || e.itemSize !== a.itemSize) { e = new T.BufferAttribute(new a.array.constructor(n * a.itemSize), a.itemSize, a.normalized); m.geometry.setAttribute(k, e); }
-      for (i = 0; i < n; i++) for (j = 0; j < a.itemSize; j++) e.array[i * a.itemSize + j] = a.array[m.near[i] * a.itemSize + j]; e.from = a; e.at = a.version; e.needsUpdate = true;
+      if (!m.near) m.near = m === h.ear ? side(h, A.position, A.normal, E.position.array) : near(h, A.position, E.position.array); if (!e || e.array.constructor !== a.array.constructor || e.itemSize !== a.itemSize) { e = new T.BufferAttribute(new a.array.constructor(n * a.itemSize), a.itemSize, a.normalized); m.geometry.setAttribute(k, e); }
+      var w = m.near.w, l, v; for (i = 0; i < n; i++) for (j = 0; j < a.itemSize; j++) { if (w) { for (v = 0, l = i * 8; l < i * 8 + 8; l++) v += w[l] * a.array[m.near[l] * a.itemSize + j]; } else v = a.array[m.near[i] * a.itemSize + j]; e.array[i * a.itemSize + j] = v; } e.from = a; e.at = a.version; e.needsUpdate = true;
     }
+  }
+  function side(h, P, N, E) {
+    var p = P.array, m = N.array, u = N.normalized ? 127 : 1, L = [[], []], i, j, k, x, y, z, d, n = E.length / 3, out = new Uint32Array(n * 8), w = new Float32Array(n * 8), D = new Float32Array(8);
+    for (i = 0; i < P.count; i++) { x = (p[i * 3] - h.o[0]) / h.k; y = (p[i * 3 + 1] - h.o[1]) / h.k; if (y > 145.5 && y < 159 && Math.abs(x) > 5.4 && m[i * N.itemSize] / u * (x < 0 ? -1 : 1) > 0.5) L[x < 0 ? 0 : 1].push(i, x, y, (p[i * 3 + 2] - h.o[2]) / h.k); }
+    for (i = 0; i < n; i++) {
+      x = E[i * 3]; y = E[i * 3 + 1]; z = E[i * 3 + 2]; var q = L[x < 0 ? 0 : 1], s = 0; D.fill(1e9);
+      for (j = 0; j < q.length; j += 4) { d = (q[j + 1] - x) * (q[j + 1] - x) + (q[j + 2] - y) * (q[j + 2] - y) + (q[j + 3] - z) * (q[j + 3] - z); if (d >= D[7]) continue; for (k = 7; k && D[k - 1] > d; k--) { D[k] = D[k - 1]; out[i * 8 + k] = out[i * 8 + k - 1]; } D[k] = d; out[i * 8 + k] = q[j]; }
+      for (k = 0; k < 8; k++) s += w[i * 8 + k] = 1 / (D[k] + 0.25); for (k = 0; k < 8; k++) w[i * 8 + k] /= s;
+    }
+    out.w = w; return out;
   }
   function near(h, P, E) {                               // looked up through boxes of 1 cm
     var p = P.array, s = h.k, o = h.o, B = {}, i, j, b, d, x, y, z, q, X, Y, Z, w, n = E.length / 3, out = new Uint32Array(n), key = function (x, y, z) { return (Math.floor(x) + 64) * 65536 + (Math.floor(y) + 16) * 128 + Math.floor(z) + 32; };
@@ -134,6 +144,7 @@
     });
     SET[fem ? 'F' : 'M'].wisp = shape(S);
   }
+  // Roots are not drawn when seen from inside the head (in a cut they would speckle the cut face of the scalp).
   // Thin round hairs. A hair finer than a point of the screen is drawn wider and fainter instead, so nothing flickers. Light on
   // hair is not light on a surface: it shines in a band across the hairs (Kajiya and Kay), white near the root side and in the
   // hair's own color a little farther out.
@@ -145,7 +156,7 @@
         .replace('#include <begin_vertex>', 'vec3 transformed = position;\n{ vec3 v = hEye.w > 0.5 ? hEye.xyz - position : hEye.xyz; float d = hEye.w > 0.5 ? length( v ) : 1.0; vec3 b = normalize( cross( hT.xyz, v ) );\n' +
           '  float w0 = hW.x * 0.0255 * ( 1.0 - 0.5 * hW.y * hW.y ), w = max( w0, d * hPx * hMin ); transformed += b * ( hT.w * w );\n  vHT = normalMatrix * hT.xyz; vHA = vec4( w0 / w, hW.y, hW.z, hW.w ); }');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec4 hCol;\nvarying vec3 vHT;\nvarying vec4 vHA;')
-        .replace('#include <color_fragment>', 'diffuseColor.rgb = hCol.rgb * mix( 0.6, 1.25, smoothstep( 0.0, 0.85, vHA.y ) ) * mix( 0.72, 1.3, vHA.z ) * mix( 0.75, 1.25, vHA.w ); diffuseColor.a *= vHA.x;')
+        .replace('#include <color_fragment>', 'if ( vHA.y < 0.34 && dot( normalize( vNormal ), normalize( vViewPosition ) ) < 0.12 ) discard;\ndiffuseColor.rgb = hCol.rgb * mix( 0.6, 1.25, smoothstep( 0.0, 0.85, vHA.y ) ) * mix( 0.72, 1.3, vHA.z ) * mix( 0.75, 1.25, vHA.w ); diffuseColor.a *= vHA.x;')
         .replace('#include <normal_fragment_maps>', 'vec3 hTv = normalize( vHT ), hN = normalize( vNormal ); normal = normalize( hN * 0.6 + normalize( normalize( vViewPosition ) - hTv * dot( hTv, normalize( vViewPosition ) ) ) * 0.4 );')
         .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n#undef RE_Direct\n#define RE_Direct RE_Direct_Hair\n' +
           'void RE_Direct_Hair( const in IncidentLight directLight, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in PhysicalMaterial material, inout ReflectedLight reflectedLight ) {\n' +
@@ -171,22 +182,22 @@
     var a = h.skin.geometry.attributes.ovc, p, i, n = 0; if (!a || a.itemSize !== 4) return false; if (h.seen === a.version && h.from === a) return h.painted; h.seen = a.version; h.from = a; p = h.skin.geometry.attributes.position.array;
     for (i = 0; i < a.count; i++) if ((p[i * 3 + 1] - h.o[1]) / h.k > 154 && a.array[i * 4 + 3] > 0.05) n++; return h.painted = n > 20;
   }
-  var v3 = null, m4 = null;
+  var v3 = null, m4 = null, ALL = [], tick = 0;
   function start(k) { SET[k] = {}; grow.push(wisps(k === 'F'), scalp(k === 'F')); if (!busy) { busy = true; setTimeout(bit, 1); } }
   function bit() {                                       // a few hundred hairs at a time, so that the model keeps turning smoothly
     var t = performance.now(); try { while (grow.length && performance.now() - t < 6) if (grow[0].next().done) grow.shift(); } catch (e) { err = String(e && e.stack || e); return; }
     if (grow.length) setTimeout(bit, 4); else { busy = false; H.poke(); }
   }
   function pre(r, skins, cam) {
-    if (!D || !(T = T || H.three())) return;
+    if (!D || !(T = T || H.three())) return; tick++;
     if (!earG) {
       earG = ears(); nailG = nails(); hairM = hairy(0.55, [0.040, 0.0235, 0.0150], 1); wispM = hairy(0.55, [0.050, 0.0255, 0.0140], 0.35); v3 = new T.Vector3(); m4 = new T.Matrix4();
     }
     var s = H.skin(), e = H.eye(), up = 0, lid = 0, fem = false; if (s && s.uP && s.spots !== D) { s.spots = D; spots(s); }
     for (var i = 0; i < skins.length; i++) {
-      var o = skins[i], h = o.__head; if (h === undefined) h = o.__head = place(o); if (!h) continue;
+      var o = skins[i], h = o.__head; if (h === undefined) { h = o.__head = place(o); if (h) ALL.push(h); } if (!h) continue; h.tick = tick;
       var m = o.material, w = m.userData && m.userData.fem === true ? 'F' : 'M', g = SET[w]; if (w === 'F') fem = true; if (!g) { start(w); g = SET[w]; } if (g.hair && h.hair.geometry !== g.hair) { h.hair.geometry = g.hair; h.wisp.geometry = g.wisp; }
-      var solid = !Array.isArray(m) && m.opacity > 0.9 && m.visible !== false && H.look() && m.isMeshStandardMaterial, hair = solid && !!g.hair && !paintedOn(h);
+      var solid = !Array.isArray(m) && m.opacity > 0.9 && !m.userData.glass && m.visible !== false && H.look() && m.isMeshStandardMaterial, hair = solid && !!g.hair && !paintedOn(h);
       h.ear.material = h.nail.material = m; h.ear.renderOrder = h.nail.renderOrder = o.renderOrder; h.hair.renderOrder = h.wisp.renderOrder = o.renderOrder + 0.5; h.ear.layers.mask = h.nail.layers.mask = h.eye.layers.mask = h.hair.layers.mask = h.wisp.layers.mask = o.layers.mask; follow(h, h.ear); follow(h, h.nail);
       h.hair.visible = hair; h.wisp.visible = solid && !!g.hair; h.eye.visible = solid && !H.eyes(); if (hair) up = 1; if (solid) lid = 1; if (!solid) continue;
       hairM.clippingPlanes = wispM.clippingPlanes = eyeM.clippingPlanes = m.clippingPlanes; hairM.clipIntersection = wispM.clipIntersection = m.clipIntersection;
@@ -196,6 +207,8 @@
       // from far away a part of the hairs is enough: they are drawn wider there
       if (!g.hair) continue; var cm = 1 / (px * (q.w ? Math.max(4, Math.hypot(q.x, q.y - 156, q.z - 8) - 9) : 1 / h.k)); g.hair.setDrawRange(0, Math.ceil(g.hair.total / 15 * Math.min(1, Math.max(0.15, cm / 24))) * 15);
     }
+    // a skin that wears another material now (the x-ray look): ears and nails go along, hair and eyes are not there
+    for (i = 0; i < ALL.length; i++) if ((h = ALL[i]).tick !== tick) { h.hair.visible = h.wisp.visible = h.eye.visible = false; h.ear.material = h.nail.material = h.skin.material; }
     if (s) { s.uU.value[1] = up; s.uU.value[2] = fem ? 2 : 1; } if (e) e.uU.value[3] = lid;
   }
   W.Head3D = {pre: pre, stats: function () { var g = SET.F || SET.M || {}; return {ready: !!g.hair, hairs: g.hair && g.hair.total / 15, err: err}; }};

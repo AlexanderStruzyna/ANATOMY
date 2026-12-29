@@ -39,7 +39,7 @@
         '  vec3 hv = normalize(normalize(v + vec3(0.25, 0.6, 0.2)) + v); col += pow(max(dot(hv, n * s), 0.0), 42.0) * 0.16 * ccReal * (0.6 + 0.8 * ccN(uv * 7.0));'].join('\n');
   function shader() {
     var cs = parseInt(T.REVISION, 10) >= 154 ? '#include <colorspace_fragment>' : '#include <encodings_fragment>';
-    return {vs: 'varying vec3 ccW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); ccW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+    return {vs: 'varying vec3 ccW; void main(){ ccW = (modelMatrix * vec4(position, 1.0)).xyz; vec4 mvPosition = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mvPosition; }',       // the place on the screen is worked out as three.js does it for the part itself
       fs: ['uniform vec4 ccPl; uniform vec3 ccA; uniform vec3 ccB; uniform float ccK; uniform float ccU; uniform float ccReal; varying vec3 ccW;',
         FN,
         'void main(){',
@@ -50,7 +50,7 @@
   function matFor(kind, a, b, late) {
     var key = kind + a + '.' + b + (late ? 'L' : ''); if (MATS[key]) return MATS[key];
     var sh = shader();
-    return MATS[key] = new T.ShaderMaterial({vertexShader: sh.vs, fragmentShader: sh.fs, side: T.BackSide, transparent: !!late, depthWrite: true,   // late: in the see-through pass, after its own two-sided part (which draws the same faces)
+    return MATS[key] = new T.ShaderMaterial({vertexShader: sh.vs, fragmentShader: sh.fs, side: T.BackSide, transparent: !!late, depthWrite: true, polygonOffset: !!late, polygonOffsetFactor: 0, polygonOffsetUnits: -2,   // late: in the see-through pass, after its own two-sided part (which draws the same faces)
       uniforms: {ccPl: ccPl, ccReal: ccReal, ccU: {value: U}, ccK: {value: KINDS[kind] || 0}, ccA: {value: new T.Color(a)}, ccB: {value: new T.Color(b)}}});
   }
   function kindOf(m) {

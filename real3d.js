@@ -347,8 +347,8 @@
     '    vec3 r3h = mix( vec3( 0.0, 0.5, 0.0 ), R3G( r3dH, r3hv * vec2( 0.5, 1.0 ), dFdx( vR3dP.xy ) / vec2( 32.0, -16.0 ), dFdy( vR3dP.xy ) / vec2( 32.0, -16.0 ) ).rgb, r3hf * ( 1.0 - r3he ) );\n' +
     '    float r3hw = 1.0; if ( r3dU.z > 1.5 ) { r3h.b *= max( step( 150.6, vR3dP.y ) * step( abs( vR3dP.x ), 5.2 ), step( abs( vR3dP.x ), 1.4 ) * step( 148.5, vR3dP.y ) ); r3hw = mix( 1.0, smoothstep( 151.9, 153.3, vR3dP.y ), smoothstep( 7.6, 8.4, vR3dP.z ) ); }\n' +      // a woman: no beard, no sideburns
 
-    '    vec3 r3hd = normalize( vR3dP - vec3( 0.0, 156.0, 8.0 ) ); vec2 r3hs = r3hd.xz / ( 1.0001 + r3hd.y ) * 0.4;\n' +
-    '    vec2 r3hx = vec2( 0.25, 0.5 ), r3hc = 0.5 + 0.5 * clamp( r3hs, -0.99, 0.99 ); float r3hh = R3G( r3dH, vec2( 0.5 + 0.5 * r3hc.x, r3hc.y ), dFdx( r3hs ) * r3hx, dFdy( r3hs ) * r3hx ).r * r3dU.y * ( 1.0 - r3he ) * smoothstep( 145.6, 147.4, vR3dP.y ) * r3hw;\n' +
+    '    vec3 r3hd = normalize( vR3dP - vec3( 0.0, 156.0, 8.0 ) ); vec2 r3hs = vec2( r3hd.x, dot( r3hd.yz, vec2( 0.7684, 0.64 ) ) ) / ( 1.0001 + dot( r3hd.yz, vec2( 0.64, -0.7684 ) ) ) / 3.0;\n' +
+    '    vec2 r3hx = vec2( 0.25, 0.5 ), r3hc = 0.5 + 0.5 * clamp( r3hs, -0.99, 0.99 ); float r3hh = R3G( r3dH, vec2( 0.5 + 0.5 * r3hc.x, r3hc.y ), dFdx( r3hs ) * r3hx, dFdy( r3hs ) * r3hx ).r * step( max( abs( r3hs.x ), abs( r3hs.y ) ), 0.98 ) * r3dU.y * ( 1.0 - r3he ) * smoothstep( 145.2, 147.0, vR3dP.y - ( r3dU.z > 1.5 ? 1.0 : 0.0 ) ) * r3hw;\n' +
     '    float r3hb = ( r3h.g * 2.0 - 1.0 ) + r3he * ( 0.30 + 0.35 * smoothstep( 7.0, 9.0, abs( vR3dP.x ) ) );\n' +
     '    diffuseColor.rgb *= exp2( r3hb * vec3( 0.03, -0.72, -0.60 ) );\n' +
     '    diffuseColor.rgb *= mix( vec3( 1.0 ), vec3( 0.60, 0.345, 0.43 ), r3h.r );\n' +
@@ -789,7 +789,7 @@
     // open: it needs no windows, its organs lie open on the cut
     var open = !!(WIN && r.clippingPlanes && r.clippingPlanes.length);
     var sk = false; BACK.value = 0; for (var h = 0; h < SKN.length; h++) { var kn = SKN[h].material; if (kn.opacity > 0.05 && shown(SKN[h])) { BACK.value = Math.max(BACK.value, kn.opacity > 0.9 ? 0.6 : 0.2); sk = true; } }
-    if (sk) headStart(r, cam); else if (STATE.eye) STATE.eye.uU.value[3] = 0;
+    if (sk || HD) headStart(r, cam); if (!sk && STATE.eye) STATE.eye.uU.value[3] = 0;
     for (var i = 0; i < SOL.length; i++) {
       var m = SOL[i], s = m.__r3d;
       if (m.transparent === true && (m.opacity >= (s && s.K && COVER[s.K.key] ? 0.995 : SOLID) || open && solidly(m)) && s && s.known && (!s.alpha || solidNow(m))) { TMP.push(m, m.depthWrite, m.opacity); m.transparent = false; m.depthWrite = true; m.opacity = 1; }
@@ -1281,7 +1281,7 @@
     if (fineStart.on || !look() || SAFE || FQ === '0' || !FSIM.test(SIM) || typeof Worker === 'undefined' || typeof DecompressionStream === 'undefined' || typeof WebAssembly === 'undefined') return; fineStart.on = true;
     var c = navigator.connection; if (FQ !== '1' && (c && (c.saveData || /2g/.test(c.effectiveType || '')) || W.__lite && W.__lite.soft)) return;
     W.__r3dFine = {base: BASE, sim: SIM, touch: TOUCH, three: function () { return T; }, poke: function () { trial(); poke(); }, changed: function () { dirty = true; poke(); }, ready: function (f) { FI = f; dirty = true; poke(); }};
-    var e = D.createElement('script'); e.src = BASE + 'fine3d.js?v=2'; e.async = true; (D.head || D.documentElement).appendChild(e);
+    var e = D.createElement('script'); e.src = BASE + 'fine3d.js?v=3'; e.async = true; (D.head || D.documentElement).appendChild(e);
   }
   function fineDrop(e) { var f = FI; FI = null; try { f.off(); } catch (x) {} BU.list = BU.list.filter(function (c) { return !c.fine; }); try { console.warn('real3d: light shapes only', e); } catch (x) {} }
   // ---------------------------------------------------------------- 12. the head: ears, hair, brows, lashes
@@ -1292,7 +1292,7 @@
     if (!headUp) {
       headUp = true; if (typeof DecompressionStream === 'undefined') return;
       W.__r3dHead = {base: BASE, touch: TOUCH, three: function () { return T; }, poke: poke, look: look, spots: SPOTS, skin: function () { return STATE.skin; }, eye: function () { return STATE.eye; }, eyes: function () { return EYES.some(shown); }, ready: function (h) { HD = h; dirty = true; poke(); }};
-      var e = D.createElement('script'); e.src = BASE + 'head3d.js?v=1'; e.async = true; (D.head || D.documentElement).appendChild(e);
+      var e = D.createElement('script'); e.src = BASE + 'head3d.js?v=2'; e.async = true; (D.head || D.documentElement).appendChild(e);
       if (STATE.skin && look()) mapFor(STATE.skin);
     }
     if (HD) try { HD.pre(r, SKN, cam); } catch (e) { HD = null; try { console.warn('real3d: head left as it is', e); } catch (x) {} }

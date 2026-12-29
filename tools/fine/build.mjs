@@ -36,7 +36,7 @@ function readSim(sim) {                                  // the light shapes of 
     const w = m.w ? 4 : 2, i = Uint32Array.from(w === 4 ? new Uint32Array(ab.slice(off, off + m.t * 12)) : new Uint16Array(ab.slice(off, off + m.t * 6))); off += m.t * 3 * w; if (layout === 2) off = al(off);
     if (m.a) { off += m.v * m.a; if (layout === 1 && off % 2) off++; if (layout === 2) off = al(off); }
     const p = new Float32Array(m.v * 3); for (let k = 0; k < m.v; k++) { const c = [0, 1, 2].map(j => m.lo[j] + q[k * 3 + j] * (m.hi[j] - m.lo[j]) / 65535); if (msk) { p[k * 3] = c[0] * 0.1; p[k * 3 + 1] = c[2] * 0.1; p[k * 3 + 2] = -c[1] * 0.1; } else p.set(c, k * 3); }
-    return {id: m.id, n: m.n, c: m.c, v: m.v, t: m.t, p, i};
+    return {id: m.id === 'skin' ? 'FMA7163' : m.id, n: m.n, c: m.c, v: m.v, t: m.t, p, i};
   });
 }
 function box(p) { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let k = 0; k < p.length; k += 3) for (let j = 0; j < 3; j++) { lo[j] = Math.min(lo[j], p[k + j]); hi[j] = Math.max(hi[j], p[k + j]); } return [lo, hi]; }
@@ -57,6 +57,27 @@ function flush(m) {
   const Y = Object.keys(own).map(Number).sort((a, b) => a - b), F = Y.map(y => Math.max(...own[y])); let D = Y.map((y, i) => rim[y] && rim[y].length > 1 ? Math.min(0.7, Math.max(0, Math.min(...rim[y]) - 0.05 - F[i])) : NaN);
   D = D.map((d, i) => { for (let n = 0; isNaN(d) && n < Y.length; n++) d = D[i + n] >= 0 ? D[i + n] : D[i - n]; return d; }); D = D.map((d, i) => (D[Math.max(0, i - 1)] + 2 * d + D[Math.min(D.length - 1, i + 1)]) / 4); console.log('linea alba brought forward by', D.map(d => d.toFixed(2)).join(' '));
   for (let k = 0; k < m.p.length; k += 3) { const y = m.p[k + 1] - Y[0], i = Math.max(0, Math.min(Y.length - 2, Math.floor(y))), t = Math.max(0, Math.min(1, y - i)), mix = T => T[i] * (1 - t) + T[i + 1] * t; m.p[k + 2] += mix(D) * Math.max(0, Math.min(1, 1 - (mix(F) - m.p[k + 2] - 0.35) / 0.4)); }
+}
+// Small faults of the scanned skin where skin is smooth: two dents on the forehead, pits beside the nose, at the brows, under the jaw
+// and on the neck, a small fold on the thumb. [x, y, z, radius in cm]. What lies there is laid onto the curved surface that its
+// surroundings make (a cubic through the ring around it).
+const HEAL = [[2.6, 159.45, 17.5, 0.85], [-3.28, 158.96, 17.54, 0.8], [1.71, 163.75, 11.08, 0.7], [2.39, 155.27, 18.82, 0.7], [-2.21, 155.34, 18.88, 0.7], [1.5, 151.16, 18.02, 0.55], [-1.54, 151.27, 18.03, 0.55], [0.42, 153.56, 18.31, 0.4],
+  [4.65, 145.22, 11.23, 0.6], [-4.75, 145.08, 11.23, 0.6], [-2.87, 143.32, 13.07, 0.6], [3.32, 143.74, 12.7, 0.6], [0.35, 142.33, 14.74, 0.7], [-1.81, 142.65, 14.24, 0.7], [-3.25, 139.84, 13.31, 0.6], [-0.2, 136.72, 13.96, 0.7], [6.76, 136.87, 13.02, 0.7], [-7.94, 138.01, 9.67, 0.6],
+  [0.13, 129.87, -1.32, 0.6], [-0.2, 139.21, 0.83, 0.5], [-7.04, 134.87, -1.89, 0.6], [6.69, 130.56, -3.11, 0.6], [8.15, 134.95, -1.71, 0.6], [7.03, 134.97, -1.85, 0.6], [2.02, 46.22, 5.42, 0.5], [-32.5, 74.65, 15.12, 0.45]];
+function heal(m, seen) {
+  const N = normals(m.p, m.i), on = new Uint8Array(m.p.length / 3); for (let t = 0; t < m.t.length; t++) if (seen[m.t[t]]) for (let j = 0; j < 3; j++) on[m.i[t * 3 + j]] = 1;
+  for (const [x, y, z, r] of HEAL) {
+    const L = [], a = [0, 0, 0]; for (let i = 0; i < on.length; i++) if (on[i]) { const d = Math.hypot(m.p[i * 3] - x, m.p[i * 3 + 1] - y, m.p[i * 3 + 2] - z); if (d < r * 2.4) { L.push([i, d]); if (d > r) for (let j = 0; j < 3; j++) a[j] += N[i * 3 + j]; } }
+    const l = Math.hypot(...a), n = a.map(q => q / l), s = Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0], cr = (p, q) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]; let u = cr(s, n); const ul = Math.hypot(...u); u = u.map(q => q / ul); const v = cr(n, u);
+    const at = i => { const d = [m.p[i * 3] - x, m.p[i * 3 + 1] - y, m.p[i * 3 + 2] - z], dot = q => (d[0] * q[0] + d[1] * q[1] + d[2] * q[2]) / r; return [dot(u), dot(v), dot(n)]; }, row = (p, q) => [1, p, q, p * p, p * q, q * q, p * p * p, p * p * q, p * q * q, q * q * q];
+    const M = Array.from({length: 10}, () => new Float64Array(11)); let rms = 0, k = 0, most = 0, moved = 0;
+    for (const [i, d] of L) { if (N[i * 3] * n[0] + N[i * 3 + 1] * n[1] + N[i * 3 + 2] * n[2] < 0.5) continue; const [p, q, h] = at(i), R = row(p, q), w = d < r ? 0.01 : 1; for (let g = 0; g < 10; g++) { for (let c = 0; c < 10; c++) M[g][c] += w * R[g] * R[c]; M[g][10] += w * R[g] * h; } }
+    for (let g = 0; g < 10; g++) M[g][g] += 1e-6;
+    for (let g = 0; g < 10; g++) { let b = g; for (let c = g + 1; c < 10; c++) if (Math.abs(M[c][g]) > Math.abs(M[b][g])) b = c; [M[g], M[b]] = [M[b], M[g]]; for (let c = 0; c < 10; c++) if (c !== g) { const f = M[c][g] / M[g][g]; for (let e = g; e < 11; e++) M[c][e] -= f * M[g][e]; } }
+    const fit = M.map((R, g) => R[10] / R[g]);
+    for (const [i, d] of L) { const [p, q, h] = at(i), e = row(p, q).reduce((b, c, g) => b + c * fit[g], 0) - h; if (d > r) { rms += e * e; k++; continue; } const w = 1 - soft(0.55, 1, d / r); most = Math.max(most, Math.abs(e) * w * r); moved++; for (let j = 0; j < 3; j++) m.p[i * 3 + j] += n[j] * e * r * w; }
+    console.log('healed at', x, y, z, ':', moved, 'points by up to', most.toFixed(3), 'cm; the ring lies on the curve within', (Math.sqrt(rms / k) * r).toFixed(3));
+  }
 }
 // the share of tendon of every point of the muscles in the bones simulator (musculoskeletal/tendon.js), for those that have any
 const HAS = (() => {
@@ -90,6 +111,12 @@ function order(I) {                                      // triangles of the lig
   const T = Array.from({length: I.length / 3}, (_, t) => t), k = t => Math.min(I[t * 3], I[t * 3 + 1], I[t * 3 + 2]); T.sort((a, b) => k(a) - k(b)); const O = new Uint32Array(I.length); T.forEach((t, i) => O.set(I.subarray(t * 3, t * 3 + 3), i * 3)); return O;
 }
 const pad = b => [Buffer.from(b), Buffer.alloc(((b.length + 3) & ~3) - b.length)];             // files count in steps of four bytes
+// The inner wall of the skin is reduced harder than the outer one, so where the body is hollow (nape, neck) it would cut through it:
+// it is laid deeper where the skin is thin.
+function deeper(m, O, b) {
+  const own = new Uint8Array(m.p.length / 3), at = near(m.p, new Uint32Array(O)); for (const i of O) own[i] = 1; let n = 0;
+  for (const i of new Set(b)) { if (own[i]) continue; const x = i * 3, d = Math.sqrt(at(m.p[x], m.p[x + 1], m.p[x + 2]).d), push = 0.28 * (1 - soft(0.35, 0.8, d)); if (push > 0) n++; for (let j = 0; j < 3; j++) m.p[x + j] += m.n[x + j] * push; } console.log('inner wall: points laid deeper', n);
+}
 function reduce(m, I, err, border) { return S.simplifyWithAttributes(I.slice(), m.p, 3, m.n, 3, [NORMAL, NORMAL, NORMAL], null, 0, err, border ? ['ErrorAbsolute', 'LockBorder'] : ['ErrorAbsolute'])[0]; }
 
 const USE = {}, CLASS = {};                              // original -> the light shapes made from it
@@ -98,10 +125,10 @@ const ids = Object.keys(USE).sort((a, b) => fs.statSync(STL + b + '.stl').size -
 if (job !== undefined && process.env.ONLY) ids.splice(0, ids.length, ...process.env.ONLY.split(','));       // a helper by hand, for a few shapes: ONLY=FMA13336,FMA13337 node fine/build.mjs <folder> 0
 if (job !== undefined) {                                 // one of the helpers: every JOBS-th shape
   for (let k = +job; k < ids.length; k += JOBS) {
-    const id = ids[k], m = readSTL(id), fam = CLASS[id]; if (id === 'FMA11336') flush(m); else if (HAS[id]) calm(m, HAS[id]); m.n = normals(m.p, m.i); let I;
+    const id = ids[k], m = readSTL(id), fam = CLASS[id]; if (id === 'FMA11336') flush(m); else if (fam === 'skin') heal(m, fs.readFileSync(path.join(TMP, 'outer.bin'))); else if (HAS[id]) calm(m, HAS[id]); m.n = normals(m.p, m.i); let I;
     if (fam === 'skin') {
       const seen = fs.readFileSync(path.join(TMP, 'outer.bin')), O = [], N = []; for (let t = 0; t < m.t.length; t++) (seen[m.t[t]] ? O : N).push(m.i[t * 3], m.i[t * 3 + 1], m.i[t * 3 + 2]);
-      const a = reduce(m, new Uint32Array(O), ERR.skin, true), b = reduce(m, new Uint32Array(N), INNER, true); I = new Uint32Array(a.length + b.length); I.set(a); I.set(b, a.length); console.log('skin: seen', a.length / 3, 'inner wall', b.length / 3);
+      const a = reduce(m, new Uint32Array(O), ERR.skin, true), b = reduce(m, new Uint32Array(N), INNER, true); deeper(m, O, b); I = new Uint32Array(a.length + b.length); I.set(a); I.set(b, a.length); console.log('skin: seen', a.length / 3, 'inner wall', b.length / 3);
     } else I = reduce(m, USE[id].some(s => s.c === 'lobe') ? pieces(m.i, m.p.length / 3, 300) : m.i, ERR[fam]);
     let J = reduce(m, I, ERR[fam] * MID); if (J.length > I.length * 0.8) J = new Uint32Array(0);
     const [map, nv] = E.reorderMesh(I, true, true), P = new Float32Array(nv * 3); for (let i = 0; i < map.length; i++) if (map[i] !== 0xffffffff) P.set(m.p.subarray(i * 3, i * 3 + 3), map[i] * 3);
@@ -118,7 +145,7 @@ if (job !== undefined) {                                 // one of the helpers: 
     // for fibers.py: the detailed shape, and for a muscle the known course at the points of a light one
     const u = USE[id].find(s => !SIMS[s.sim][1]) || USE[id][0], d = SIMS[u.sim][1] || [0, 0, 0], r = fam === 'muscle' && COURSE(u.n, u.p, u.i), L = new Float32Array(r ? u.v * 6 : 0); if (r) for (let i = 0; i < u.v; i++) for (let j = 0; j < 3; j++) { L[i * 6 + j] = u.p[i * 3 + j] - d[j]; L[i * 6 + 3 + j] = r[0][i * 4 + j] / 127; }
     const put = (ext, ...L) => fs.writeFileSync(path.join(TMP, id + ext), Buffer.concat(L.map(x => Buffer.from(x.buffer, x.byteOffset, x.byteLength))));
-    put('.fib', new Uint32Array([nv, I.length / 3, L.length / 6]), P, I, L); put('.pos', q); put('.bin', H, ...pad(bI), ...pad(bJ));
+    put('.fib', new Uint32Array([nv, I.length / 3, L.length / 6]), P, I, L); if (process.env.OWN && fam === 'skin') { const seen = fs.readFileSync(path.join(TMP, 'outer.bin')), w = new Uint8Array(nv); for (let t = 0; t < m.t.length; t++) if (seen[m.t[t]]) for (let j = 0; j < 3; j++) { const v = map[m.i[t * 3 + j]]; if (v !== 0xffffffff) w[v] = 1; } put('.own', w); } put('.pos', q); put('.bin', H, ...pad(bI), ...pad(bJ));
     fs.writeFileSync(path.join(TMP, id + '.json'), JSON.stringify({id, fam, t0: m.i.length / 3, t: I.length / 3, t1: J.length / 3, v: nv, mid: [0, 1, 2].map(j => (lo[j] + hi[j]) / 2), far}));
   }
   process.exit(0);
@@ -141,7 +168,7 @@ for (const p of parts) {
 }
 function split(L) { const n = L.reduce((a, p) => a + p.bytes, 0); if (n <= SIZE || L.length < 2) { files.push(L); return; } let ax = 0, best = -1; for (let j = 0; j < 3; j++) { const q = L.map(p => p.mid[j]), r = Math.max(...q) - Math.min(...q); if (r > best) { best = r; ax = j; } } L.sort((a, b) => a.mid[ax] - b.mid[ax]); let h = 0, k = 0; while (h < n / 2) h += L[k++].bytes; k = Math.max(1, Math.min(L.length - 1, k)); split(L.slice(0, k)); split(L.slice(k)); }
 for (const g of Object.keys(groups).sort()) split(groups[g]);
-fs.mkdirSync(out, {recursive: true}); for (const f of fs.readdirSync(out)) if (/\.(bin|json|ten)$/.test(f)) fs.unlinkSync(path.join(out, f));
+fs.mkdirSync(out, {recursive: true}); for (const f of fs.readdirSync(out)) if (/\.(bin|json|ten)$/.test(f) && f !== 'head.bin') fs.unlinkSync(path.join(out, f));
 let bytes = 0; const no = {};
 files.forEach(L => {
   const head = Buffer.alloc(8); head.writeUInt32LE(0x454e4946, 0); head.writeUInt32LE(L.length, 4); const name = L[0].fam + String(no[L[0].fam] = (no[L[0].fam] || 0) + 1).padStart(2, '0');
