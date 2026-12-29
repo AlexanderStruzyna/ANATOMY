@@ -1,0 +1,382 @@
+// "What it adds up to": one for each patient, by the group of the case in brain-sim/ddxdata.js or by its id. How this file works: README.md in this folder. The first one that fits is shown.
+
+# Strokes from a closed artery
+=== all | on: / lica /i | name: What it adds up to
+why: A clumsy hand for one hour, and now a perfectly normal exam. It would be easy to send this patient home. But the scan shows that the large artery on the left side of the neck is closed. The brain lives on detours from the other side. They are just enough while the blood pressure is good. So the hand was the first sign that the reserve is small. The danger is now a fall in pressure, from a tablet, from too little to drink or from getting up fast.
+
+=== all | on: /^lvo-left\b/i | name: What it adds up to
+why: Weakness on the right, trouble with language, or both. Their places lie side by side in the left half of the brain, and the same artery feeds them. One spot explains everything, and it happened from one minute to the next: that is how a closed artery behaves. Low sugar, a seizure or a migraine can imitate it, so the sugar is checked within a minute. Whether it is a clot or a bleed nobody can see from outside. That is what the CT is for.
+
+=== all | on: / ldom /i | name: What it adds up to
+why: The left arm is weak, so the trouble sits in the right half of the brain. But language is lost too, and in most people that lies on the left. In some left-handed people it lies on the right, and then one closed artery takes both. So ask which hand the patient writes with. And do not conclude "both halves are hit" only because the picture does not fit the book.
+
+=== all | on: /^lvo-right\b/i | name: What it adds up to
+why: Weakness on the left and no attention for the left. Both have their place in the right half of the brain, and the same artery feeds them. The speech is clear, so the patient seems less ill than after a stroke on the other side, and often denies being ill at all. That is why these strokes are noticed later and treated later. One spot explains everything, and it came suddenly: that speaks for a closed artery until the scan shows something else.
+
+=== all | on: /^mca-branch lmcent /i | name: What it adds up to
+why: One hand is weak, everything else works. A nerve in the arm could do that too, but it would take only some of the fingers, and usually with pain or tingling. Here the whole hand failed within a minute. So a small branch of the middle artery is closed, right at the hill on the brain's surface that moves the hand. The cause has to be found today, because the next clot can take a larger branch.
+
+=== all | on: /^mca-branch (broca|vspeech) /i | name: What it adds up to
+why: The language is lost and the strength is almost intact. So it is not the whole middle artery but one of its branches. If the upper one is closed, the words get stuck. If the lower one is closed, the words flow and make no sense. Because nobody sees a limp arm, such patients are taken for confused or drunk. The clock runs just the same, and losing the language is reason enough to treat, even when the score is low.
+
+=== all | on: /^mca-branch /i | name: What it adds up to
+why: Strength is good or nearly good, but a special ability is gone. That fits one small branch of the middle artery and the piece of brain behind it. Such strokes are easily missed, because the usual quick test asks only for face, arm and speech. They come from the same causes as large ones: an irregular heartbeat or a narrow artery in the neck. Finding the cause now can prevent the large one.
+
+=== all | on: /^post-circ (lpca|lcalc|anton|rpca) /i | name: What it adds up to
+why: The patient sees badly, but the eyes are healthy. The place for seeing lies at the very back of the brain and gets its blood from the back arteries, which run up inside the bones of the neck. Arms, legs and speech are fed by other arteries, so they still work. That is why the quick stroke test is normal here. Sudden trouble with seeing, on one side and in both eyes, is a stroke until a scan shows something else.
+
+=== all | on: /^post-circ (bas) /i | name: What it adds up to
+why: Dizziness and double vision that come and go together point to the brainstem, because the centers for balance and for the eyes lie side by side there. They come when the patient stands and go when lying down. So it is not a clot that flies but a narrow pipe: when the pressure falls, too little gets through. The danger is large although the exam is normal. If this artery closes, there is hardly any detour.
+
+=== all | on: /^post-circ /i | name: What it adds up to
+why: Eyes that do not move as they should, trouble with waking, weakness on both sides or on crossed sides. No single spot in the large halves of the brain could do all this. In the brainstem all these paths and centers lie within the width of a thumb. It is fed by one artery, and there is no second supply. So the search is for a clot in this artery, even when the plain CT looks normal. It is one of the most dangerous strokes, and one of those that are missed most often.
+
+=== all | on: /^lacune cadasil /i | name: What it adds up to
+why: Several small strokes, migraine, forgetting, and relatives who had the same at a young age. No single clot explains this. The smallest arteries deep in the brain are sick in their walls, all of them, and the reason lies in a gene. So the aim is not to open an artery. It is to protect the small ones: a good blood pressure, no smoking, and care with drugs that make people bleed.
+
+=== all | on: /^lacune /i | name: What it adds up to
+why: One ability is lost on one whole side, and speech, seeing and attention are intact. This only happens deep inside, where the path for face, arm and leg is as narrow as a finger. A very small artery has closed there. It was damaged for years by high blood pressure or sugar. A catheter cannot reach such a thin vessel. But the clot-dissolving drug can, and good values for pressure and sugar prevent the next one.
+
+=== all | on: /^wallen /i | name: What it adds up to
+why: Everything spins, and signs of the face are on one side and signs of the body on the other. This crossing is only found at the brainstem, where the path of the body has already changed sides and that of the face has not. A sick inner ear cannot do that. The arteries for this area come from the back of the neck. In a young person, or with pain in the neck, you therefore look for a tear in the wall of the artery.
+
+=== all | on: /^cere-inf /i | name: What it adds up to
+why: The strength is normal, but the aim and the balance are gone, on one side of the body. That is the job of the cerebellum on the same side. The quick stroke test can be completely normal here. The danger comes later: on day 2 to 4 the dead part swells, and it lies in a narrow chamber beside the brainstem and the outflow of the brain fluid. So this patient is watched closely, although the arms and legs are strong.
+
+=== all | on: /^stenosis /i | name: What it adds up to
+why: The signs came suddenly, lasted minutes and are gone, always the same ones. A muscle, a nerve or a tumor does not behave like that. A narrow artery does. A small clot gets stuck there for a moment, or too little blood gets through when the pressure falls. So nothing is dead yet, but the narrow place is still there. The risk of a real stroke is highest in the first days. That is why the search for the cause starts now, in a patient who feels perfectly well.
+
+=== all | on: /^embolic (emb|canc|postop) /i | name: What it adds up to
+why: The signs do not fit one place. Seeing is disturbed on one side and a hand on the other, or several spots light up on the scan. A narrow artery only harms its own area. So clots have come from farther away and were spread by the blood: from the heart, from the large artery above it, or because the blood itself clots too easily, for example in cancer. The search therefore leaves the brain and goes to the heart and the blood.
+
+=== all | on: /^embolic pfo /i | name: What it adds up to
+why: A young patient with a stroke, no high pressure, no sugar, no irregular heartbeat. And a calf that is thicker than the other. Each of these seems harmless. Together they tell a story: a long flight without moving, a clot in the leg, and a small door between the two upper chambers of the heart through which it slipped to the left side. So two more tests are needed that an old patient would hardly get: an ultrasound of the leg veins, and one of the heart with tiny bubbles.
+
+=== all | on: /^young-stroke endo /i | name: What it adds up to
+why: Weakness on one side, and that is a stroke. But fever and a new sound over the heart do not belong to it. Together they mean: a heart valve is infected, and crumbs of it have flown into the brain. This changes everything. The clot-dissolving drug, which helps other patients, can make the inflamed vessels burst here. So blood cultures, antibiotics and an ultrasound of the heart come first, and a clot in a large artery is pulled out and not dissolved.
+
+=== all | on: /^young-stroke rcad /i | name: What it adds up to
+why: The left arm is weak, so the right half of the brain is hit. The right eyelid hangs and the right pupil is small, and that is the same side as the brain damage. Both together fit only one place: the carotid artery in the neck, with the nerve for the eye running along its wall. Add the pain in the neck, and it is a tear in this artery. In people under 50 that is one of the most common causes of a stroke.
+
+=== all | on: /^young-stroke (moya|rcvs|sickle) /i | name: What it adds up to
+why: This patient is far too young for a stroke from calcified arteries. So the question is different: what else can close or narrow an artery? The wall can grow inward over years, it can cramp for some weeks, or sick red blood cells can clump and damage it. Each of these needs a treatment of its own, and some usual drugs would do harm. That is why the arteries themselves are looked at so closely here, and the blood as well.
+
+=== all | on: /^aca-terr /i | name: What it adds up to
+why: The leg is weaker than the arm, and the drive is gone. The leg has its place on the inner side of the brain, where the two halves face each other, and the push to act and speak comes from the same strip farther in front. The front artery feeds both. The quick test of face, arm and speech can miss such a stroke. And because the patient is so quiet, others think of a depression.
+
+=== all | on: /^acha-terr /i | name: What it adds up to
+why: Weakness, numbness and a missing half of the picture, all on the same side, while language and attention are intact. On the surface these three lie far apart. Deep in the brain their paths come together for a short distance, and one thin artery feeds exactly this place. So a vessel no thicker than a thread causes three large losses. After an operation on an aneurysm nearby, this artery is the first thing to think of.
+
+=== all | on: /^oph-terr /i | name: What it adds up to
+why: A curtain over one eye, for some minutes, without pain. The artery of the eye is the first branch of the carotid artery inside the skull. A crumb of plaque from the neck was stuck there and has dissolved. The eye is well again, but the source is still there. The next crumb can take the path into the brain. So this is a warning stroke, and it belongs in the hospital today and not to the optician next week.
+
+=== all | on: /^minor-stroke /i | name: What it adds up to
+why: Little is lost, and it did not go away. So it is a real stroke, only a small one. That is a chance and a danger. The chance: hardly anything has died, and the patient can recover fully. The danger: the clot has shown that it can come. In the first weeks after a small stroke the risk of a second one is highest. Two mild drugs against platelets for a short time protect better than one [chance13] [point18].
+
+=== all | on: /^ws /i | name: What it adds up to
+why: Both sides are weak in the same strip, and before that the blood pressure was very low. A clot does not hit two mirror places at once. A lack of pressure does: the areas at the end of two arteries get their blood last and lose it first. So nobody looks for a clot to dissolve here. The aim is to bring the pressure up, to hold it, and to find out why it fell.
+
+=== all | on: /^angioedema-tpa /i | name: What it adds up to
+why: The weakness of the left side is the stroke. The thick tongue is something new, and it began during the drug that dissolves clots. In people who take an ACE inhibitor, a tablet for blood pressure, this happens clearly more often. It begins on one side, often the side of the weakness, and that is why it is mistaken for a hanging face. From now on the airway comes first, and the brain second.
+
+# Bleeds inside the brain
+=== all | on: /^ich-tpa /i | name: What it adds up to
+why: The stroke itself makes one side weak, and that was known. New headache, vomiting and sleepiness during the drip are not part of it. They come from pressure, and pressure that rises within minutes comes from blood. So nobody waits to see whether it gets better. The drip is stopped first, and then the CT is repeated. In this order, because every minute more drug means more blood.
+
+=== all | on: /^(ich-lobar) (ichfr|ichoc|ichaa|ichavm|ichcoc|ichmyc|ichmel|ichecl|vseiz|mlsich) /i | name: What it adds up to
+why: What is lost shows the place, as in every stroke. Headache, vomiting and sleepiness speak for a bleed, but they are missing in many patients. Only the CT decides. It also shows that this bleed lies near the surface. That is why the next question is not only "how do we stop it?" but "why here?" High pressure alone rarely bleeds at this place. Brittle vessels in old age, a tangle of vessels, a tumor, a clotted vein, a drug or a blood thinner are looked for one after the other.
+
+=== all | on: /^(ich-htn ichpo|b7-midbrain|b7-medulla) /i | name: What it adds up to
+why: The eyes, the voice, the balance or the waking are disturbed, and the paths for all of them meet in the brainstem. The CT shows blood there. The amount seems tiny, but in this place every milliliter counts. Now two things decide how it goes on: whether the patient can breathe and swallow safely, and whether the brain fluid can still flow out. Both are checked again and again in the first days.
+
+=== all | on: /^(ich-cerebellar|ich-anticoag ichlc) /i | name: What it adds up to
+why: Headache, vomiting and a walk that suddenly fails, with strong arms and legs. That fits the cerebellum. An upset stomach or a sick inner ear can look like it, and many of these patients first get a drug against nausea. The CT shows the blood. From now on every hour counts, because the brainstem lies right in front of it, and a clot of this kind can be taken out by a surgeon.
+
+=== all | on: / ichplt /i | name: What it adds up to
+why: The weak side and the slurred speech show the place, and the CT shows the blood, deep inside. What makes this patient special are two tablets that keep platelets from sticking together. There is no real antidote. It sounds logical to give platelets from a donor, but in a trial of patients who had no operation this did harm [patch16]. So the pressure is brought down, the tablets are stopped, and the heart doctor is asked at once, because the new stent needs them.
+
+=== all | on: /^ich-anticoag /i | name: What it adds up to
+why: The signs show the place, and the CT shows the blood. What makes this patient special is the blood thinner. In others a small vessel leaks and is soon plugged. Here the plug does not form, so the bleed can go on growing for many hours. That is why the most important question at the bed is not "how big is it?" but "which drug, how much, and when was the last tablet?" The antidote depends on the answer, and it is given at once.
+
+=== all | on: /^(ich-htn|b7-ivh) (ichcd|ichrc|ichivh) /i | name: What it adds up to
+why: Sudden headache, vomiting and a stiff neck, but strong arms and legs. That looks like a burst aneurysm, because blood in the brain fluid irritates in the same way, wherever it comes from. The CT shows where it is: in the fluid chambers. Two questions follow. Where did it start? That is why the vessels are scanned. And can the fluid still flow out? Growing sleepiness would be the first sign that it cannot.
+
+=== all | on: /^(ich-htn) /i | name: What it adds up to
+why: Weakness or numbness on one side came within minutes, together with a very high pressure. From outside a clot and a bleed look the same, and the two need opposite treatment. The CT has shown blood, deep inside, where high pressure has worn out the small arteries for years. Now there are three tasks, all in the first hour: bring the pressure down evenly, make sure that the blood can clot, and watch whether the patient gets sleepier.
+
+# Bleeds around the brain
+=== all | on: /^(sah vcollapse|sentinel) /i | name: What it adds up to
+why: The pain came within seconds, and that is the one fact that counts. Everything else can fool you: the patient may be drunk, may have a normal exam, or may already feel better. In some people a small leak comes days before the great bleed. If it is found now, a surgeon or a catheter can close it in time. So the rule is: a headache at its worst within a minute gets a CT today, and if needed a sample of the brain fluid or a scan of the vessels.
+
+=== all | on: /^(sah (sahp|arpc)) /i | name: What it adds up to
+why: A sudden headache, and an eyelid that hangs with a wide pupil below it. The nerve that does both runs right beside one certain artery at the base of the brain. An aneurysm there presses on it and has now burst. So the sign at the eye tells you the place before any scan does. If you ever see this eye without the headache, act just as fast, because then it has not burst yet.
+
+=== all | on: /^sah /i | name: What it adds up to
+why: A headache that struck like a blow, then vomiting, a stiff neck or a loss of consciousness. Blood has shot into the space around the brain. No migraine and no infection begins within a second. How awake the patient is now says more about the outlook than anything else. The first danger is a second bleed, most of all in the first hours. So the pressure is kept steady, the patient is kept quiet, and the aneurysm is found and closed within a day.
+
+=== all | on: /^sah-late ana5 /i | name: What it adds up to
+why: The aneurysm is closed, and yet the patient gets slower. Nothing new shows on the scan. The answer lies in the blood and in the urine bag: the sodium is low, and a lot of urine has gone out. The brain soaks up water and works badly. In these days it also has tight arteries, and it does not forgive a lack of fluid. So the usual answer to a low sodium, "drink less", would be wrong here.
+
+=== all | on: /^sah-late /i | name: What it adds up to
+why: The bleed was days ago, the aneurysm is closed, and now something new is lost. Between day 4 and day 14 the arteries around the old blood can tighten. The ultrasound shows blood racing through them, and the exam shows which area gets too little. This is a stroke in the making that can still be stopped. That is why these patients stay in intensive care for two weeks even when they feel well, and why the exam is repeated every hour.
+
+=== all | on: /^aneu-unrupt (para) /i | name: What it adds up to
+why: One eye sees worse and worse over months, slowly and without pain. Glasses do not help. If only one eye is affected, the trouble lies in front of the place where the nerves of both eyes meet. Something is pressing on this one nerve. Here it is an aneurysm, a bubble on the artery beside it. It has not bled. But it is large and it grows, and both are reasons to treat it before it does.
+
+=== all | on: /^aneu-unrupt /i | name: What it adds up to
+why: The aneurysm was found by chance, and it is not the reason for the complaint that led to the scan. The patient is healthy at this moment. So this is a question about the future: is the danger that it bursts in the coming years larger than the danger of the operation? Size, place, shape, age, smoking, blood pressure and bleeds in the family decide. There is time to think. Smoking and high pressure should stop today, whatever is decided.
+
+=== all | on: /^b7-pmsah /i | name: What it adds up to
+why: The headache was sudden and the neck is stiff, so blood has got into the space around the brain. But the patient is awake and well, and the blood lies only in front of the brainstem. This pattern often comes from a small vein and not from an aneurysm. The outlook is then very good. But it is only allowed to be called harmless after a thorough look at the vessels has found no aneurysm.
+
+=== all | on: /^b7-cvxsah /i | name: What it adds up to
+why: Short spells of tingling that wander from the fingers to the mouth, always the same way. They look like warning strokes, but a warning stroke takes everything away at once. This wandering comes from a thin layer of old blood on the surface, which irritates the brain below it. In an older person it points to brittle vessels. It matters a great deal, because the usual drugs against a warning stroke, blood thinners, could cause a large bleed here.
+
+# Bleeds between skull and brain, injuries
+=== all | on: /^hygroma /i | name: What it adds up to
+why: The report sounds dangerous, but take it apart. The fluid is dark, so it is water and not fresh blood. The middle is pushed over by 3 mm, which is little. The patient is awake and walks. A picture alone is no reason to operate. What decides is the patient: does the headache grow, does the hand get weaker, does the sleepiness begin? So there is a plan for a second CT, and a clear list of signs for coming back earlier.
+
+=== all | on: /^csdh /i | name: What it adds up to
+why: Forgetful, unsteady, a little weak on one side, and all of it within some weeks. That is too slow for a stroke and too fast for dementia. Old blood under the skull fits exactly. The fall behind it was often so light that nobody mentions it, so ask for it, and ask for blood thinners. It is one of the few causes of "getting old" that a surgeon can take away in an hour.
+
+=== all | on: /^b7-shift-small /i | name: What it adds up to
+why: There is blood, but it is a thin layer, the middle is hardly pushed over, and the patient is awake. The brain still has room to give way. So nobody operates because of the picture. The next hours decide: thin layers can grow, above all with blood thinners. The first sign would be a patient who gets sleepier or whose headache gets worse. That is why somebody looks every hour, and why the CT is repeated.
+
+=== all | on: /^b7-edh-unusual /i | name: What it adds up to
+why: A blow to the head, a clear head at first, then headache and vomiting. That is the picture of a bleed between bone and brain. But the usual alarm, a wide pupil on one side, is missing, because this one does not lie at the temple. It lies in front, behind, at the top or low down at the back. So what you see is something else: a change in behavior, a gap in the field of view, weak legs or an unsteady hand. The CT has to be looked at in all directions.
+
+=== all | on: /^edh-sdh (sdhkid) /i | name: What it adds up to
+why: A sleepy baby who vomits seems to have a stomach bug. But the soft spot bulges, there is blood over the brain, and there are bleeds in both eyes. And the story, a small fall, does not fit such injuries. Each point alone could have another reason. Together they raise the suspicion that somebody shook this child. The treatment of the brain comes first. At the same time the child is protected, and the suspicion is reported. That is the law, and it is not an accusation.
+
+=== all | on: /^edh-sdh (edh|ledh|tedh|edhkid) /i | name: What it adds up to
+why: A blow to the temple, perhaps a short faint, then a clear hour in which everybody relaxes. After that headache, vomiting and sleepiness. In this time an artery has pumped blood between the bone and the brain. As long as there is room, the patient talks to you. When the room is used up, it goes very fast. So the clear hour is not a sign of recovery. It is the time in which the patient can be saved, because the bleed can be taken out and the brain below it is often healthy.
+
+=== all | on: /^edh-sdh /i | name: What it adds up to
+why: One side is weak, the patient gets sleepier, and the CT shows blood that pushes the brain to the other side. A fall may be the cause, sometimes a very light one, and blood thinners or age make it worse. How dangerous it is can be read from three things: how thick the layer is, how far the middle is pushed over, and above all how the patient changes. If one pupil gets wide, the brain is already sliding, and minutes count.
+
+=== all | on: /^tbi (tconc) /i | name: What it adds up to
+why: Headache, a gap in the memory, light hurts, the answers are slow, and the CT is normal. Nothing is torn that one could see. But the nerve cells have been shaken, and for some days they need more fuel than they get. A second blow in this time is far more dangerous than the first. So this patient does not go back to the game today, not even when everything seems fine after an hour.
+
+=== all | on: /^tbi (tbsf|mxsah) /i | name: What it adds up to
+why: A bruise behind the ear or around the eyes, fluid from the nose or blood behind the eardrum, and bubbles of air inside the skull. These are all traces of the same thing: a crack in the floor of the skull. The crack itself usually heals alone. Dangerous are its companions: an open way for bacteria, a torn artery in the canal through which the carotid runs, and a nerve for the face or for hearing that is squeezed.
+
+=== all | on: /^tbi (tcont|tanti|ttsah|ttsahw|mxold|tdep) /i | name: What it adds up to
+why: A blow to the head, a patient who is awake but not quite clear, and a CT that shows small damage. Today this looks mild. But bruises and thin layers of blood can grow in the first two days, and blood thinners double the worry. So the exam is repeated every hour, the CT once more, and the clotting is put in order. The first sign of trouble is not the pupil. It is a patient who answers a little worse than an hour ago.
+
+=== all | on: /^tbi (mxsdh|mxbil|mxedh) /i | name: What it adds up to
+why: The patient talked after the accident and is now hard to wake. That is the most important sentence of the whole story. Whoever could talk had a brain that was not destroyed by the blow. What harms it now has come afterward: blood and swelling. The CT shows several injuries side by side, such as a broken bone, a layer of blood and bruises. The question for the surgeon is which of them makes the pressure. That one is taken out first, and it is a race against minutes.
+
+=== all | on: /^tbi mxpf /i | name: What it adds up to
+why: A blow to the back of the head, vomiting that does not stop, and a body that sways when it sits up. Arms, legs and pupils are normal, and that is what fools people. The back of the skull is a small chamber of its own, with the cerebellum, the brainstem and the outflow of the brain fluid. Blood there has nowhere to go. The patient can talk until shortly before the breathing stops. So this is one of the fastest emergencies after a fall.
+
+=== all | on: /^tbi mxfuji /i | name: What it adds up to
+why: She was awake. Then a mask was used to help her breathe, and after that she became drowsy. The CT shows broken bones behind the forehead and a lot of air behind them. The mask pressed the air through the crack, and it cannot get out again. Her oxygen was low, so help was needed, but it had a price. When the bones of the face or the base of the skull are broken, it is better to pass a tube through the mouth than to press air in with a mask.
+
+=== all | on: /^tbi /i | name: What it adds up to
+why: After a hard blow the patient does not wake up. That means that both halves of the brain or the brainstem are affected: by pressure, by torn nerve fibers, or by both. The first damage has happened and nobody can undo it. The second one, in the hours and days after, can be prevented: too little oxygen, too little pressure, swelling, fever. Every single one of these makes the outlook worse, and every one can be treated. That is what intensive care does here.
+
+=== all | on: /^b7-mca-swell /i | name: What it adds up to
+why: The large stroke came first and explains the weak side. What is new is the sleepiness on the second day. A stroke on one side does not make anybody sleepy by itself. So the dead part has swollen and presses on the healthy half and on the brainstem. Drugs only win a few hours. In a patient under 60 the bone is taken off now, before the pupil changes, because that saves many lives [hemi07].
+
+=== all | on: /^b7-tumor-shift /i | name: What it adds up to
+why: Words are missing, the arm sinks, and it got worse over weeks. That is the pace of something that grows. The ring on the MRI and the swelling around it fit a fast tumor. Much of what is lost now comes from the swelling and not from the tumor itself, and that is good news: a steroid can bring some of it back within one or two days. It wins time for the operation, but it does not treat the tumor.
+
+=== all | on: /^b7-sink /i | name: What it adds up to
+why: The patient is worse when sitting and better when lying. That is the opposite of what high pressure does. The scalp over the gap is sunken, and the brain is pushed away from the gap. So the pressure inside is too low, and the air outside is winning. Everything that helps against high pressure would do harm here: raising the head, draining fluid, mannitol. This is one of the few moments when you do the opposite of the habit.
+
+=== all | on: /^herniation (alf|dkaed) /i | name: What it adds up to
+why: The whole patient is ill, and the brain gets worse without any weakness on one side. So it is not a clot and not a bleed. The brain cells are full of water, everywhere at once. In liver failure ammonia pulls it in, in a child with very high sugar it happens while the treatment is running. There is no surgeon for that. The pressure is brought down with concentrated salt solution or mannitol, and what is wrong in the blood is corrected at the right speed.
+
+=== all | on: / vcoma /i | name: What it adds up to
+why: Unconscious, pupils as small as pinpoints, eyes that do not move to the side, limp arms and legs. Naloxone changed nothing, so it is not an opioid. Now the exam alone tells the place. The switches for all of this lie in one spot, the pons in the middle of the brainstem. Nothing in the blood would stop the eyes and spare the reaction of the pupils like this. It is either a bleed there or a clot in the artery that feeds it, and the two need opposite treatment. So the next stop is the scanner.
+
+=== all | on: / tich /i | name: What it adds up to
+why: The words are wrong and the arms and legs are strong. That points to the left temple, and the CT shows the blood exactly there. The coma score is still 15, so it looks calm. But this part of the brain lies right beside the opening through which it can be pushed down, and the brainstem is next to it. A bleed here needs less room to become deadly than one anywhere else. So the left pupil and the waking are checked at short intervals, and the surgeon already knows the patient.
+
+=== all | on: /^herniation /i | name: What it adds up to
+why: The patient gets sleepier or is already in a coma, and the CT shows that the brain has no room left. The skull is a closed box. When something inside grows, the brain is pushed toward the only large opening, at the bottom, and the brainstem lies there. A wide pupil, a slow pulse with a high pressure, and irregular breathing are the last signs before it is too late. So the treatment runs at the same time as the search for the cause.
+
+=== all | on: /^hie /i | name: What it adds up to
+why: The heart stood still, and for minutes the brain got nothing. The heart beats again, but the patient does not wake up. In these first days nobody can say how it will end, because drugs, cold and exhausted cells all look like damage. What can be done now is protect: a steady blood pressure, enough oxygen but not too much, no fever, and an EEG, because many seizures cannot be seen from outside. The question about the outlook is asked later, and with several tests.
+
+# Clots in the veins
+=== all | on: /^cvst /i | name: What it adds up to
+why: A headache that grew over days, then a seizure, or signs that come and go. That is too slow for a closed artery. And the damage does not fit the area of any artery. It fits a drain. The reason is usually in the story: the pill, the weeks after a birth, an infection of the ear, too little to drink, or blood that clots easily. The plain CT is often normal. So whoever does not think of it and does not ask for a scan of the veins will miss it.
+
+# Tumors
+=== all | on: /^pit-mass /i | name: What it adds up to
+why: Both outer halves of the picture are missing, and it came slowly. There is only one place where a single thing can do that: the crossing of the optic nerves, right above the pituitary gland. The gland itself also runs the hormones. So the questions go on, to things that seem to have nothing to do with the eyes: tiredness, no periods or no desire, milk from the breast, rings and shoes that have become too small. A blood test for the hormones belongs to the diagnosis.
+
+=== all | on: /^cpa /i | name: What it adds up to
+why: Poor hearing in one ear, a numb cheek and an unsteady walk, all on the same side and all slowly growing. The nerves for hearing, balance and the face leave the brainstem at the same corner. So a lump in this corner explains the whole picture. Ear wax or old age would affect hearing alone, and usually in both ears. The lesson for daily life: one ear that hears worse and worse needs an MRI.
+
+=== all | on: /^tumor pft /i | name: What it adds up to
+why: A child vomits in the morning and is fine by noon, week after week. The stomach does not keep such a schedule. During the night the child lies flat, breathing is shallow, and the pressure in the skull is highest in the morning. Add the unsteady walk, and the place is clear: the back of the skull, where a tumor blocks the way for the brain fluid. It often takes weeks or months until somebody thinks of it. A look into the eyes and a walk along a line take one minute.
+
+=== all | on: /^tumor /i | name: What it adds up to
+why: The signs did not come like a blow, they grew over weeks. Or an adult had a first seizure out of the blue. Both speak for something that grows. The MRI shows a mass. It shows where it is, how much swelling it makes, and whether there is one or several. It does not prove what it is: an abscess, inflammation and different tumors look alike. So the plan is made around one question: how do we get a sample safely?
+
+# Slow diseases
+=== all | on: /^dementia hd /i | name: What it adds up to
+why: Movements that nobody ordered, a changed mood and trouble with planning, in the middle of life, and a parent who had the same. One disease does all this, and one gene causes it. The gene test has proved it. This name does not only concern the patient. Brothers, sisters and children now carry a question that they may or may not want to have answered. So good advice about the family belongs to the diagnosis like a drug.
+
+=== all | on: /^dementia (ftd|ftdals) /i | name: What it adds up to
+why: The memory is good, but the person has changed: no tact, no brakes, no drive. That is the front of the brain and not the place for memory. Because these patients are often between 50 and 65, others think of a crisis, a depression or a drinking problem. It takes years until the right name is found. If muscles shrink and ripple as well, the same protein is also harming the nerve cells for movement, and then swallowing and breathing need attention early.
+
+=== all | on: /^dementia /i | name: What it adds up to
+why: The abilities fade over months and years, while the patient is awake and attentive. That separates dementia from a delirium, which comes within days and first takes the attention. What fades first shows the kind: the new memories, the planning and the pace, or the seeing and the sleep. Before the word dementia is written down, everything that can be reversed is looked for: thyroid, vitamin B12, depression, tablets that make the brain slow, old blood under the skull.
+
+=== all | on: /^nph /i | name: What it adds up to
+why: First the walk, then the bladder, then the memory, in this order and over about a year. Each of the three is common in old age, so they are often written down one by one and accepted. Together they form a pattern: the fluid chambers are too wide and pull at the fibers around them. It is worth looking for, because it is one of the few kinds of dementia that can get better, with a thin tube that leads the fluid away.
+
+=== all | on: /^pd phs /i | name: What it adds up to
+why: Stiff as a board, hot, soaked with sweat and confused. An infection could explain the fever, but not this stiffness. The clue is in the list of drugs: the tablets for Parkinson disease were stopped. The brain lost its dopamine from one day to the next. The muscles work without a pause, make heat and break down. The most important treatment is not in the intensive care cabinet. It is the patient's own tablets.
+
+=== all | on: /^pd /i | name: What it adds up to
+why: Slow, stiff, and a tremble at rest, more on one side than on the other. Nobody needs a scan for this. The diagnosis is made by watching: how somebody gets up, walks, turns and buttons a shirt. That the signs began on one side is an important point, because damage from drugs or many small strokes usually affects both sides alike. A clear improvement with levodopa is the last piece of the proof.
+
+=== all | on: /^ms (cis) /i | name: What it adds up to
+why: One eye sees fog, colors look pale, it hurts when the eye moves, and all this grew over days. The eye itself looks healthy. So the nerve behind it is inflamed. In a young adult this can remain a single event. Or it is the first one of a disease that attacks the wrapping of the nerves in many places. The MRI of the brain tells the two apart: silent spots that the patient has never noticed.
+
+=== all | on: /^ms /i | name: What it adds up to
+why: Numb from the feet up to the waist, brisk reflexes, and it grew over days. A numb belt around the body means the spinal cord. And some time ago there was something else, somewhere else, that went away again. Two places, two points in time: that is the pattern of this disease. A stroke comes in seconds, a tumor does not go away, and a diseased nerve in the leg would make the reflexes weaker and not stronger.
+
+# Seizures, infections, sick blood
+=== all | on: /^seizure ncse /i | name: What it adds up to
+why: The shaking has stopped, but the patient does not wake up. After a seizure people should get clearer every few minutes. Here nothing changes, the eyes are pulled to one side and the lids twitch. The storm in the brain goes on, only the muscles no longer show it. Nobody can prove that from outside. So the rule is: whoever does not wake up after a seizure gets an EEG now, and treatment does not wait for the morning.
+
+=== all | on: /^seizure /i | name: What it adds up to
+why: Rhythmic jerking of both sides, unconscious, and it does not stop. Most seizures end by themselves within two or three minutes. After five minutes that is no longer likely, and with every further minute the drugs work less well, because the brain cells pull in the switches that the drugs need. So the clock decides, and not the look of it. Sugar is measured at once, since it is the one cause that can be cured in a minute.
+
+=== all | on: /^meningitis /i | name: What it adds up to
+why: Fever, headache, a stiff neck and a clouded mind. In a study of 696 adults with bacterial meningitis 95% had at least two of these four. But fever, stiff neck and clouded mind all together were present in only 44% [mening04]. So nobody waits until the picture is complete. The infection sits in the skin of the brain and reaches the brain within hours. Blood cultures and antibiotics come first, within the hour. The sample from the back proves it, and it can be taken after the first dose.
+
+=== all | on: /^hsv /i | name: What it adds up to
+why: Fever, words that are missing, a strange behavior and a seizure. A stroke has no fever, and a simple infection does not take away words. The place is typical: the temples, where language, memory and feelings lie. One virus has a liking for exactly this place, the one that also causes cold sores. Without the drug against it most patients die. So it is given on suspicion, within the hour, and stopped if the test of the brain fluid is negative.
+
+=== all | on: /^hydro /i | name: What it adds up to
+why: Headache, vomiting, and then sleepiness, within hours. No weakness on one side and no fever. The CT shows the reason: the fluid chambers are too wide. The brain makes about a teaspoon of fluid every 15 minutes, and it cannot get out. So the pressure keeps rising like water in a sink with a plugged drain. This kind of coma can be reversed completely, with a thin tube in the right place, if it comes in time.
+
+=== all | on: /^pres /i | name: What it adds up to
+why: A very high blood pressure, headache, blurred seeing and a seizure. The back of the brain is affected on both sides. A clot does not do that. The pressure was too much for the small vessels, water leaked through their walls, and it did so where the vessels have the weakest protection: at the back. The good news is in the pattern. Nothing has died there yet. If the pressure comes down evenly and the cause is removed, most of it goes away within days.
+
+=== all | on: /^ods /i | name: What it adds up to
+why: On admission the sodium was very low, it was corrected quickly, and the patient got better. Days later the patient cannot speak, swallow or move the limbs. This gap of a few days is the key. A stroke would have no such story. The wrapping of the nerve fibers in the pons has been damaged by the fast rise. There is no drug that repairs it. But many patients recover over weeks and months, so nobody should give up early.
+
+=== all | on: /^braindeath /i | name: What it adds up to
+why: The deepest coma, no reflex of the brainstem and no breath, after a cause that is known and cannot be repaired. Each point alone can have a harmless reason. That is why the order is fixed: first the cause, then everything that could imitate it is ruled out, then the exam, then the test of breathing. Only when all of it fits is the person dead by law, although the heart still beats. The family needs plain words for this, and time.
+
+=== all | on: /^x-abscess /i | name: What it adds up to
+why: A headache for some days, slow thinking, a weak hand and a seizure. That could be a tumor. But the story has an infection in it, and in the center of the ring water hardly moves, as in pus. This decides it. Pus in the skull is drained by a surgeon, and the antibiotics are chosen for what is found in it. If the ball bursts into the fluid chambers, it is often deadly. So this happens today, not after the weekend.
+
+=== all | on: /^x-nmda /i | name: What it adds up to
+why: A young person hears voices, then stops speaking, makes strange movements and has seizures. The first idea is a mental illness. But mental illnesses do not cause seizures, and they do not make the mouth chew. The body's own defense is attacking a switch on the nerve cells. A sample of the brain fluid proves it. Then the search goes on to the ovaries, because a small growth there can be what taught the defense to do it.
+
+=== all | on: /^x-wernicke /i | name: What it adds up to
+why: Confused, eyes that jerk, and a walk like that of a drunk person. All three together are found in only a few patients, so one of them is enough if somebody has eaten badly or vomited for weeks. The brain has run out of vitamin B1 and cannot burn sugar without it. Alcohol is the best known reason, but not the only one. The vitamin costs little and does no harm. So it is given on suspicion, into a vein, and before any sugar.
+
+=== all | on: /^x-hepenc /i | name: What it adds up to
+why: Yellow skin, a swollen belly, and over two days sleepier and more muddled. The liver no longer cleans the blood, and ammonia reaches the brain. But the liver was sick last month as well. So the real question is: what was new? A bleed in the bowel, an infection of the fluid in the belly, constipation, a sleeping pill, low potassium. If the trigger is found and treated, the mind clears again within a day or two.
+
+=== all | on: /^x-nms /i | name: What it adds up to
+why: Stiff in every joint, hot, soaked with sweat and silent, and it grew over days after a new drug against psychosis. The drug blocks dopamine. Without it the muscles do not let go, they produce heat and break down. An infection gives fever without this stiffness. The other drug reaction that looks like it comes within hours, with jerking legs and brisk reflexes. The first treatment is simple: the drug is stopped, and the patient is cooled.
+
+=== all | on: /^x-serotonin /i | name: What it adds up to
+why: Restless, sweating, trembling, wide pupils and legs that jerk, a few hours after a second drug was added. Two drugs that both raise serotonin are too much together. The jerking of the legs is the most reliable sign. The other drug reaction, from drugs against psychosis, takes days, and there the body is stiff as lead and the reflexes are quiet. If the drugs are stopped, most patients are well again within a day.
+
+=== all | on: /^x-psh /i | name: What it adds up to
+why: After a severe injury the pulse, the pressure, the breathing and the temperature shoot up together, several times a day, and fall again. Each alone would make you think of pain, infection, a clot in the lung or a seizure. All of them together, in attacks and always after a touch, are the pattern of storming. The name is only allowed after the others have been ruled out. Then it is treated: with calm, with fewer triggers and with drugs that quiet the nerves of stress.
+
+=== all | on: /^x-mgcrisis /i | name: What it adds up to
+why: Both lids hang, the voice is weak, water goes the wrong way, and it gets worse the longer the patient uses the muscles. The mind is clear and the feeling is normal. So it is neither the brain nor the nerves. The signal gets lost between nerve and muscle. What kills is not the drooping lid but the tired breathing muscles. They fail quietly, and the oxygen value stays normal until shortly before the end. So the strength of the breath is measured, every few hours.
+
+=== all | on: /^x-gbs /i | name: What it adds up to
+why: Weak legs, then weak arms, tingling feet and no reflexes, climbing within days, often two weeks after a bout of diarrhea or a cold. Missing reflexes and tingling in the feet speak for the nerves and against the spinal cord. The body's defense attacks their wrapping by mistake. It can climb up to the breathing muscles, and then the patient needs a ventilator for weeks. So the strength of the breath and the heartbeat are watched from the first hour, also in a patient who still walks.
+
+=== all | on: /^x-co /i | name: What it adds up to
+why: Headache, vomiting, confusion, and somebody else in the house, or the dog, is sick as well. The oxygen value on the finger is perfect, and that is the trap: the device takes the poisoned red cells for healthy ones. So it is not a virus. It is a gas from a heater or an engine. Only a blood test in the right machine shows it. Pure oxygen starts before the result is there, and the fire department goes to the house.
+
+=== all | on: /^awd-seizure /i | name: What it adds up to
+why: A seizure, and then trembling and confusion, 1 to 2 days after the last drink. For years alcohol did the work of the brakes in the brain. Now the brakes are missing. Such a seizure is a warning: in some of these patients seeing things, fever and a racing heart follow on day 2 to 4, and that can kill. The usual drugs against seizures do not help here. What helps is the drug that replaces the brakes.
+
+=== all | on: /^awd /i | name: What it adds up to
+why: Trembling, soaked with sweat, a racing heart, and insects on the wall, two or three days after the last drink. The day fits. It is not a mental illness and not simply an infection, although an infection can be there as well. The brain has lost the brake that alcohol replaced. The heart, the pressure and the temperature run away. Large doses of a calming drug, fluid and vitamin B1 before sugar save lives here.
+
+=== all | on: /^icu-delirium /i | name: What it adds up to
+why: The attention has failed, it came within days, and it changes from hour to hour. That is a delirium. It is not a disease with one place in the brain. It is the brain's way of saying that the body or the treatment is too much for it. So the question is never "which pill?" but "what is behind it?": infection, pain, oxygen, a sleeping drug, no sleep, no glasses, a full bladder. Each one that is removed helps.
+
+=== all | on: /^stroke-mimic-v vdizzy /i | name: What it adds up to
+why: Everything spins and the patient vomits. In most people that comes from the inner ear, and it is harmless. But somebody with a sick inner ear can still walk, even if it is unsteady. This patient falls to the same side every time. That is the cerebellum. The CT hardly ever shows such a stroke on the first day. So the most important test costs nothing: let every dizzy patient get up and take three steps.
+
+=== all | on: /^stroke-mimic-v vdrunk /i | name: What it adds up to
+why: He smells of alcohol, he is confused, and everybody has made up their mind. But alcohol does not make one pupil wide, and it does not paralyze one arm. These two signs say that something is pressing on the brain from one side. Drunk people fall more often, and their blood clots worse. So the rule for every drunk person: undress, look at the pupils, let both arms and legs move, and measure the sugar.
+
+=== all | on: /^stroke-mimic-v vfever /i | name: What it adds up to
+why: Fever and "confused" sound like an infection of the bladder. But listen closely: the patient is not confused, the words are wrong. And one half of the picture is missing. These are signs of two places in the brain. Together with the fever and the new sound over the heart, it is an infected valve that is sending out crumbs. Three organs, one cause. So blood cultures are taken before the first antibiotic, and somebody looks at the heart.
+
+=== all | on: /^stroke-mimic-v /i | name: What it adds up to
+why: First double vision, then slurred speech, then sleepiness, step by step within hours. The eyes, the tongue and the waking are run from one place: the brainstem. Each sign alone seems harmless, and that is why the patient was sent home or told to wait. A story that goes on in steps like this fits a clot that grows in the large artery at the back. The plain CT can be normal. A scan of the arteries is needed at once.
+
+# Headaches and the rest
+=== all | on: /^xvent /i | name: What it adds up to
+why: A tube leads from the fluid chambers to the outside. Last night a fever began, and this morning the patient is sleepier. The tube that saves the life is also a road for bacteria. The number of cells in the fluid shows it, compared with the days before, because the old blood brings cells with it too. Every other source of fever is looked for as well. But here nobody waits for the culture. The antibiotics start today, and the tube is changed.
+
+=== all | on: /^xtbm /i | name: What it adds up to
+why: Headache and fever for weeks, not days, then confusion and an eye that does not turn outward. Ordinary bacteria would have killed long before. This pace fits tuberculosis, which settles at the base of the brain and presses on the nerves there. The germ is hard to find, and a negative first test proves nothing. Whoever waits for the proof loses the time in which the drugs still help. So the treatment starts on suspicion.
+
+=== all | on: /^xcrypt /i | name: What it adds up to
+why: A headache that grows for weeks, seeing double, and a defense that is weakened by HIV. The CT is normal and there is hardly any fever, and still the pressure in the skull is dangerously high. A yeast fills the fluid and plugs the places where it should be taken up. So two things are urgent at the same time: the drugs against the yeast, and taking out fluid, every day if needed. The pressure is measured at the first tap, and that is what many forget.
+
+=== all | on: /^xtoxo /i | name: What it adds up to
+why: Weakness on one side and several spots with bright rings, in somebody whose defense against infections is almost gone. A parasite that many healthy people carry quietly for life has woken up. A lymphoma can look the same. The way to tell them apart is unusual: the patient gets the drugs against the parasite, and after two weeks the MRI is repeated. If the spots have become smaller, the diagnosis is proved without a needle in the brain.
+
+=== all | on: /^xsde /i | name: What it adds up to
+why: A sinus infection, then a severe headache, fever, vomiting, confusion and a weak arm, all within days. The pus has found the way through the bone and spreads over the surface of the brain. The layer on the scan looks thin, and that is what fools people. It harms because it irritates the surface and closes the veins. Antibiotics alone do not get there. So the surgeon is called on the same day.
+
+=== all | on: /^xcavm /i | name: What it adds up to
+why: A first seizure in a young woman, a mild headache and a few words that come slowly. The CT shows a little blood. High pressure is not the reason at this age and in this place. The MRI shows a small tangle of wide, slow vessels that has bled before. It is not a tumor and not an artery that bursts. Most of these bleeds stay small. So the first task is to stop the seizures, and there is time to think about an operation.
+
+=== all | on: /^xdavf /i | name: What it adds up to
+why: Slower and more forgetful within three months: that looks like dementia. But it is too fast for that, and there is a sound in the ear that keeps time with the pulse. Both have one cause. An artery empties directly into a vein, and the blood backs up in the brain. It is one of the rare kinds of "dementia" that can be cured, by a catheter that closes the connection. So a stethoscope behind the ear belongs to the exam.
+
+=== all | on: /^xpcnsl /i | name: What it adds up to
+why: Slow, indifferent and forgetful within weeks, and spots in front of one eye. The mass is evenly bright and crosses to the other side. All this fits a lymphoma that lives only in the brain and the eye. The usual reflex, a steroid against the swelling, can make it vanish for some weeks, and with it the chance of a diagnosis. So the sample comes first. The treatment is a drug, and not the knife.
+
+=== all | on: /^xadem /i | name: What it adds up to
+why: A child had a cold two weeks ago. Now fever, headache, sleepiness and new signs come from several places at once. The defense that fought the virus has turned against the wrapping of the nerves in the brain. An infection of the brain can look the same in the first hours, and it is more dangerous. So the child gets drugs against germs until the tests are back, and then a steroid. Most children recover well.
+
+=== all | on: /^migraura /i | name: What it adds up to
+why: First a flickering that wanders and grows, then tingling that climbs, then the headache, and the exam is normal. The signs add something, such as light and tingling, and they wander over 20 minutes. A stroke takes something away, and all at once. That is the best way to tell them apart. If an aura is new after 50, always the same side, longer than an hour or with real weakness, it still needs a scan.
+
+=== all | on: /^tensha /i | name: What it adds up to
+why: A dull band around the head, on both sides, that does not get worse on the stairs, without nausea, and with a normal exam. A scan would show nothing. More important is one question that is often forgotten: "How many days a month do you take something for it?" Painkillers on more than 10 to 15 days a month keep the headache alive. Then the treatment is to take less and not more.
+
+=== all | on: /^cluster /i | name: What it adds up to
+why: The worst pain around one eye, always the same side, for about an hour, at the same time every night, with a red, watering eye. The patient cannot sit still and walks up and down. With a migraine people lie down in the dark. No other headache keeps such a clock. It is often taken for a sinus or a tooth problem for years. Pure oxygen through a mask ended the pain within 15 minutes in 78% of the attacks, plain air in 20% [clus09].
+
+=== all | on: /^focalsz /i | name: What it adds up to
+why: A strange feeling that rises from the belly, a stare, smacking lips, a hand that plucks at the shirt, and afterward no memory of it. Every spell is the same, and it lasts one or two minutes. A daydream ends when somebody touches you, and a faint begins with going pale and limp. This comes from the temple of the brain. The best test is the film that a friend makes with a phone.
+
+=== all | on: /^esstrem /i | name: What it adds up to
+why: Both hands tremble while they do something and are still in the lap. It began years ago, a parent had it, and a glass of wine makes it better. Walking, face and muscles are normal. So it is not Parkinson disease, and this sentence alone is a relief for many. Before a drug is given, look for things that make every hand tremble: an overactive thyroid, coffee, an asthma spray, valproate or lithium.
+
+=== all | on: /^tga /i | name: What it adds up to
+why: Suddenly nothing new is stored. The patient asks the same question every two minutes, but knows who she is, speaks well and is strong. A stroke would also take something else away, and after a blow or a seizure the person would not be so clear. This gap lasts some hours and rarely comes back. It is frightening for the family and harmless for the brain. Nobody needs a drug. Somebody should stay with her until it is over.
+
+=== all | on: /^csfleak /i | name: What it adds up to
+why: The headache comes within minutes after getting up and goes when lying down. Hardly anything else does that. The brain fluid is leaking out, somewhere along the spine, after a tap, after a strain or without any reason. A scan of the head can look like a tumor or a bleed to somebody who does not know this story, because the brain hangs low. So the story has to be on the request for the scan.
+
+=== all | on: /^chiari /i | name: What it adds up to
+why: A headache at the back of the head with every cough, and hands that do not feel heat. At the lower end of the skull a part of the cerebellum hangs too low, like a cork in the neck of a bottle. When somebody coughs, the fluid cannot get past it. The pressure has pushed a hollow space into the spinal cord. A cough headache that lasts for minutes is therefore a reason for an MRI, also in a young person.
+
+=== all | on: /^narcolepsy /i | name: What it adds up to
+why: Sleepy by day in spite of enough sleep, and knees that give way when he laughs. This second sign is found in hardly any other disease. The brain has lost the cells that keep waking and dreaming apart, so pieces of the dream slip into the day. On average it takes years until somebody gives it a name, and until then the patient passes for lazy. Driving is the first thing to talk about today.
+
+=== all | on: /^febrsz /i | name: What it adds up to
+why: A small child with a high fever stiffens, jerks on both sides for two minutes and is then tired but well. Between six months and five years the brain reacts like that to a fast rise in temperature. It looks terrible and does no damage. The work is to find out where the fever comes from, and to make sure that it is not a meningitis: a stiff neck, spots on the skin, or a child who does not become clear again.
+
+=== all | on: /^absence /i | name: What it adds up to
+why: A stare for ten seconds, many times a day, then the child goes on in the middle of the sentence. At school it is called dreaming. A dreaming child can be reached with a touch, this one cannot. And deep breathing brings the spell on in front of your eyes. The EEG shows a pattern that hardly any other epilepsy has. It is important to give it the right name, because some drugs that help in other kinds of epilepsy make this one worse.
+
+=== all | on: /^infspasm /i | name: What it adds up to
+why: Rows of short jerks after waking up, less eye contact, and a baby who can do less than a month ago. Each of these is easy to explain away: a startle, colic, a slow phase. Together they are an emergency, although nobody looks acutely ill. The EEG of the brain is in chaos all day long, and it is this chaos that stops the development. So the EEG is done tomorrow and not next month.

@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { readFindings, findingsOf, sumOf, keysOf } from './findings.mjs';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..'), at = f => path.join(ROOT, f), read = f => fs.readFileSync(at(f), 'utf8');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'scn'));
 const mod = async f => { const t = path.join(tmp, f.replace(/\W/g, '_') + '.mjs'); fs.writeFileSync(t, read(f)); return import(pathToFileURL(t)); };
@@ -66,7 +67,7 @@ for (const [sim, list] of Object.entries(window.CASEINDEX)) {
     const he = /\b(he|she|his|her|him|hers)\b/i.exec(p[1]), noun = /\b(man|woman|boy|girl|infant|baby|newborn|toddler|teenager|child|son|daughter|student)\b/i.exec(p[1]); if (!noun || he && he.index < noun.index) bad(`${id}: "${he?.[0] || p[1].slice(0, 30)}" comes before the patient is introduced`);
     if (/—|->|→|Doctors call/.test(l)) bad(`${id}: no dashes, arrows or "Doctors call"`);
   }
-  const left = [...ids].filter(x => !P[x]); if (left.length) strangers.push(`${sim} ${left.length}`); const mute = Object.keys(P).filter(x => !P[x][4]); if (mute.length) console.log(`patients/${sim}.txt: no "= what the numbers say": ${mute.slice(0, 12).join(' ')}${mute.length > 12 ? ` and ${mute.length - 12} more` : ''}`); people[sim] = JSON.stringify(P);
+  const left = [...ids].filter(x => !P[x]); if (left.length) strangers.push(`${sim} ${left.length}`); const mute = Object.keys(P).filter(x => !P[x][4]); if (mute.length) console.log(`patients/${sim}.txt: no "= what the numbers say": ${mute.slice(0, 12).join(' ')}${mute.length > 12 ? ` and ${mute.length - 12} more` : ''}`); people[sim] = P;
 }
 if (strangers.length) console.log(`cases without an introduction of the patient: ${strangers.join(', ')}`);
 // notes for tests and treatments; the simulators' texts are plain, notes.mjs may use <b>
@@ -75,6 +76,9 @@ for (const [ref, n] of SEQ) { const c = cells.find(x => x.ref === ref); if (!c |
 // notes/*.txt first (how they are written: notes/README.md), then notes.mjs; a family is everything under one # heading: number of the file * 100 + number of the heading
 // where a number comes from: notes/sources.txt, "code | short name | https://…"
 const SRC = {}, cited = new Set(); for (const l of read('tools/institution/notes/sources.txt').split('\n')) { if (!l.trim() || l.startsWith('//')) continue; const [c, t, u] = l.split(' | ').map(x => x.trim()); if (!/^\w+$/.test(c) || !/^https:/.test(u || '') || SRC[c]) throw Error(`notes/sources.txt: ${l}`); SRC[c] = [t, u]; }
+// what was found and what it means (findings/*.txt, findings.mjs): for each patient the entries that fit, with the patient's own words; the entries a simulator needs stand under "_"
+{ const E = readFindings(SRC, c => cited.add(c), Object.keys(window.CASEINDEX)); for (const [sim, P] of Object.entries(people)) { const L = [], at = new Map(), key = keysOf(sim, window.CASEINDEX[sim]), put = (e, name) => { const k = e.re ? name : e; if (!at.has(k)) { at.set(k, L.length); L.push([name, e.why, ...(e.ask ? [e.ask.q, e.ask.o] : [])]); } return at.get(k); };
+  for (const [id, p] of Object.entries(P)) { p[4] ??= ''; p[5] = findingsOf(E, sim, p).map(x => [put(x.e, x.name), /score/.test(x.name) ? '' : x.said]); const sum = sumOf(E, sim, key[id]); if (sum) p[6] = put(sum, sum.name); } P._ = L; people[sim] = JSON.stringify(P); } }
 const VALUES = ['sbp', 'dbp', 'map', 'hr', 'rr', 'spo2', 'temp', 'glu', 'gcs', 'nih', 'age', 'is'];   // what a line "pt: condition => words" can ask about this patient
 let book = 0; const TEXT = [], fams = [], own = { why: 'why', num: 'num', err: 'err', how: 'steps', src: 'src' };
 for (const f of fs.readdirSync(at('tools/institution/notes')).filter(f => f.endsWith('.txt') && f !== 'sources.txt').sort()) {
