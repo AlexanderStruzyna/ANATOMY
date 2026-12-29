@@ -8,13 +8,14 @@
 //   nephron - one juxtamedullary nephron with its blood supply (nephron.js)
 // Case visuals (pale ATN cortex, pyelonephritis, infarcts, cysts, stones, hydronephrosis, BPH, distended bladder,
 // devices) are driven by setVis().
+import {smooth} from '../lump.js?v=1';
 import * as THREE from './three.module.min.js';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=660';
+import {OrbitControls} from './OrbitControls.js?v=674';
 export {THREE};
 
 export const S = {parts:[], byK:{}, byId:{}, listeners:{}, level:'body', layer:{}, meta:null, vis:{}, t:0, kidCut:true, kidVes:true, kidFat:true, hydroView:false};
@@ -168,7 +169,7 @@ const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', muscle:'muscle', organ:
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=660').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=674').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -207,7 +208,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json(); S.meta = meta;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=660')).unpackMesh('renal.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=674')).unpackMesh('renal.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('renal.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -565,9 +566,9 @@ function graft(g) {
 function scaleAbout(mesh, c, s) { mesh.scale.setScalar(s); mesh.position.copy(c).multiplyScalar(1 - s); }
 function tag(m, n, k, txt) { m.userData.info = {n, k, txt}; return m; }
 function rock(r, rough, mat, spiky) {
-  const g = new THREE.IcosahedronGeometry(r, 3), a = g.attributes.position;
+  const g = new THREE.IcosahedronGeometry(r, 14), a = g.attributes.position;
   for (let i = 0; i < a.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(a, i), n = v.clone().normalize(); const s = Math.sin(v.x * 9.1 + v.y * 3.3) * Math.cos(v.z * 7.7 - v.x * 2.1); v.add(n.multiplyScalar(r * rough * (spiky ? Math.max(0, s) ** 3 * 1.4 : s * 0.4))); a.setXYZ(i, v.x, v.y, v.z); }
-  g.computeVertexNormals(); return new THREE.Mesh(g, mat);
+  smooth(g); return new THREE.Mesh(g, mat);
 }
 const STONE = {caox:[0x5a4030, 'Calcium oxalate stone (about 75% of stones): hard, dark, often spiky; radio-opaque'], uric:[0xd08a2a, 'Uric acid stone: smooth, orange; radiolucent on plain film, seen on CT; dissolves with urine alkalinization'],
   struvite:[0x9c8a58, 'Struvite (magnesium ammonium phosphate) stone: grows into a staghorn with urease-producing bacteria such as Proteus'], cystine:[0xe0d070, 'Cystine stone: waxy yellow, hexagonal crystals; inherited cystinuria']};

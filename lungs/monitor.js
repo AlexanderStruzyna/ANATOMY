@@ -1,5 +1,5 @@
 // Bedside monitor (ECG, pleth, capnogram, numbers) and ventilator screen (pressure, flow, volume, loops, numbers).
-import {Sx, measure, onVent, MODES} from './phys.js?v=646';
+import {Sx, measure, onVent, MODES} from './phys.js?v=674';
 
 function fit(cv) {
   const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
@@ -73,7 +73,7 @@ export function drawMonitor(cv) {
   num(c, x + 4 * d, rh + 2 * d, 'ABP (' + f(Sx.MAP) + ')', bp, '', '#ff6b6b', big * 0.72, nw);
   num(c, x + 4 * d, rh * 2 + 2 * d, 'RR', f(Sx.RRtot), '', '#ffffff', big * 0.85, nw / 2);
   num(c, col2, rh * 2 + 2 * d, 'EtCO₂', f(Sx.EtCO2), 'mmHg', '#ffd84a', big * 0.85, nw / 2);
-  c.fillStyle = '#9fb3c2'; c.font = `${10.5 * d}px system-ui`; c.fillText(`T ${Sx.Tc.toFixed(1)}°C   FiO₂ ${Math.round(Sx.FiO2 * 100)}%`, x + 4 * d, h - 14 * d);
+  c.fillStyle = '#9fb3c2'; c.font = `${10.5 * d}px system-ui`; c.fillText(`T ${(Sx.Tc * 1.8 + 32).toFixed(1)}°F   FiO₂ ${Math.round(Sx.FiO2 * 100)}%`, x + 4 * d, h - 14 * d);
 }
 // ---------------------------------------------------------------- ventilator screen
 export const VSCR = {loops:false, frozen:false};

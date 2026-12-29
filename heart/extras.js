@@ -1,6 +1,7 @@
 // Drawn overlays on the real heart: conduction system, devices (PA catheter, pacing lead, central line, IABP, Impella, TAVR),
 // clots, stents, and anatomical labels. Paths are placed from landmarks measured on the BodyParts3D meshes.
-import {THREE, S, U, addPart, get, project} from './core.js?v=642';
+import {smooth} from '../lump.js?v=1';
+import {THREE, S, U, addPart, get, project} from './core.js?v=674';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => V(...S.lmk[k]);
@@ -127,9 +128,9 @@ export function build() {
   clotMat.clippingPlanes = stentMat.clippingPlanes = window.__X3D?.clip || null;   // cut away together with the wall they sit in
   X.clot = {}; X.stent = {};
   for (const [k, p] of Object.entries(sites)) { if (!p) continue;
-    const g = group('Clot ' + k); const geo = new THREE.IcosahedronGeometry(0.34, 2); const pa = geo.attributes.position;
+    const g = group('Clot ' + k); const geo = new THREE.IcosahedronGeometry(0.34, 10); const pa = geo.attributes.position;
     for (let i = 0; i < pa.count; i++) { const f = 1 + 0.25 * Math.sin(pa.getX(i) * 13 + pa.getY(i) * 7) * Math.cos(pa.getZ(i) * 11); pa.setXYZ(i, pa.getX(i) * f, pa.getY(i) * f, pa.getZ(i) * f); }
-    geo.computeVertexNormals(); const m = new THREE.Mesh(geo, clotMat); m.position.copy(p); g.add(m);
+    smooth(geo); const m = new THREE.Mesh(geo, clotMat); m.position.copy(p); g.add(m);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.06, 8, 40), new THREE.MeshBasicMaterial({color:0xffd23c, transparent:true, opacity:0.9, depthTest:false, clippingPlanes:window.__X3D?.clip || null}));
     ring.position.copy(p); ring.renderOrder = 20; g.add(ring); g.userData.ring = ring; X.clot[k] = g;
     tag(g, 'Clot blocking the ' + {lad:'proximal LAD', lcx:'proximal circumflex', rca:'proximal right coronary artery'}[k]);

@@ -1,18 +1,18 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=661';
+import * as C from './core.js?v=674';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, keyFor} from './info.js?v=661';
-import {CASES, GROUPS, caseById} from './cases.js?v=661';
-import {EXAMS, REVIEW} from './exam.js?v=661';
-import {QB} from './qbank.js?v=661';
-import {IMG, IMGP} from './images.js?v=661';
-import {initTreat} from './treat.js?v=661';
-import {initLearn} from './learn.js?v=661';
-import * as PGX from './pregui.js?v=661';
-import './travel.js?v=661';
-import * as LAB from './labour.js?v=661';
-import * as TLM from './timeline.js?v=661';
+import {INFO, keyFor} from './info.js?v=674';
+import {CASES, GROUPS, caseById} from './cases.js?v=674';
+import {EXAMS, REVIEW} from './exam.js?v=674';
+import {QB} from './qbank.js?v=674';
+import {IMG, IMGP} from './images.js?v=674';
+import {initTreat} from './treat.js?v=674';
+import {initLearn} from './learn.js?v=674';
+import * as PGX from './pregui.js?v=674';
+import './travel.js?v=674';
+import * as LAB from './labour.js?v=674';
+import * as TLM from './timeline.js?v=674';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -356,7 +356,7 @@ TLM.initTimeline(UI);
 function renderCase(c) {
   const im = c.cbuilt ? null : IMG[c.id];
   $('#caseBody').innerHTML = `<h2>${esc(c.n)}</h2><button class="btn sm go tlstart" id="tlgo" title="Watch this case unfold step by step, animated on the model">🎬 Step by step</button>${c.tx ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to treating this patient">🎯 Jump to treat</button>` : ''}<p class="small">${esc(c.g)}</p><p>${esc(c.story)}</p>
-    <div class="kv"><div><b>${c.v.hr}</b><span>HR</span></div><div><b>${c.v.sbp}/${c.v.dbp}</b><span>BP</span></div><div><b>${c.v.spo2}%</b><span>SpO₂</span></div><div><b>${c.v.rr}</b><span>RR</span></div><div><b>${c.v.t.toFixed(1)}</b><span>Temp °C</span></div>${UI.fhr ? `<div><b>${{normal:'140', late:'150', variable:'135', brady:'70', minimal:'135', tachy:'175', sinus:'150', tachysys:'145', none:'Absent'}[UI.fhr]}</b><span>Fetal HR</span></div>` : ''}</div>
+    <div class="kv"><div><b>${c.v.hr}</b><span>HR</span></div><div><b>${c.v.sbp}/${c.v.dbp}</b><span>BP</span></div><div><b>${c.v.spo2}%</b><span>SpO₂</span></div><div><b>${c.v.rr}</b><span>RR</span></div><div><b>${(c.v.t * 1.8 + 32).toFixed(1)}</b><span>Temp °F</span></div>${UI.fhr ? `<div><b>${{normal:'140', late:'150', variable:'135', brady:'70', minimal:'135', tachy:'175', sinus:'150', tachysys:'145', none:'Absent'}[UI.fhr]}</b><span>Fetal HR</span></div>` : ''}</div>
     <div class="bar"><button class="btn go" id="ctreat">🎯 Treat this patient</button><button class="btn" id="cshow">👁 Show the problem</button></div>
     <div id="tlbox"></div>
     ${fig(im)}
@@ -423,7 +423,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k;
-import('./tx.js?v=661').then(m => { TXN = k => m.TX[k]?.n || k; });
+import('./tx.js?v=674').then(m => { TXN = k => m.TX[k]?.n || k; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);
@@ -499,7 +499,7 @@ function drawMonitor() {
   const lastF = tr.fhr.length ? Math.round(tr.fhr[tr.fhr.length - 1]) : null;
   big('HR', arrest ? '0' : Math.round(v.hr), '#4fe08a', 0, 26); big('BP', arrest ? '--/--' : `${Math.round(v.sbp)}/${Math.round(v.dbp)}`, '#ff8a7a', 1);
   big('SpO₂', arrest ? '--' : Math.round(v.spo2) + '%', '#7fd3e6', 2);
-  if (ctg) big('FHR', lastF, '#ffd166', 3); else big('RR · T', `${Math.round(v.rr)} · ${(+v.t).toFixed(1)}°`, '#cfd8e1', 3, 18);
+  if (ctg) big('FHR', lastF, '#ffd166', 3); else big('RR · T', `${Math.round(v.rr)} · ${(v.t * 1.8 + 32).toFixed(1)}°F`, '#cfd8e1', 3, 18);
   const al = $('#alarm'); const msg = arrest ? 'NO PULSE' : v.sbp < 90 ? 'LOW BP' : v.sbp >= 160 ? 'BP ≥ 160 (severe range)' : v.spo2 < 92 ? 'LOW SpO₂' : ctg && (lastF < 110 || lastF > 160) ? 'FETAL HR ' + lastF : v.rr <= 10 ? 'LOW RESP RATE' : '';
   al.textContent = msg; al.className = msg ? 'on ' + (arrest || v.sbp < 90 || lastF < 100 ? 'hi' : 'med') : '';
 }

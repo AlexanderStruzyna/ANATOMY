@@ -1,21 +1,21 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
-import * as C from './core.js?v=660';
+import * as C from './core.js?v=674';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, infoFor} from './info.js?v=660';
-import {CASES, GROUPS, caseById} from './cases.js?v=660';
-import {setWounds} from './wound.js?v=660';
+import {INFO, infoFor} from './info.js?v=674';
+import {CASES, GROUPS, caseById} from './cases.js?v=674';
+import {setWounds} from './wound.js?v=674';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
-import {DEV, DEV_GROUPS} from './devices.js?v=660';
-import {initDevBest, devBest, devExit} from './devbest.js?v=660';
-import {drawXsec, stopXsec} from './xsec.js?v=660';
-import {playDoppler, dopplerKind} from './audio.js?v=660';
-import {initTreat} from './treat.js?v=660';
-import {initQuiz} from './quiz.js?v=660';
-import {partInfo} from './parts.js?v=660';
-import {IMG, IMGV} from './images.js?v=660';
+import {DEV, DEV_GROUPS} from './devices.js?v=674';
+import {initDevBest, devBest, devExit} from './devbest.js?v=674';
+import {drawXsec, stopXsec} from './xsec.js?v=674';
+import {playDoppler, dopplerKind} from './audio.js?v=674';
+import {initTreat} from './treat.js?v=674';
+import {initQuiz} from './quiz.js?v=674';
+import {partInfo} from './parts.js?v=674';
+import {IMG, IMGV} from './images.js?v=674';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -545,7 +545,7 @@ function drawMonitor(dt) {
     cell(x0 + 6, rh, 'ABP', S.arrest ? '--/--' : `${Math.round(v.sbp)}/${Math.round(v.dbp)}`, '#ff5a4a', v.sbp < 90 || v.sbp > 180);
     cell(x0 + cw, rh, 'MAP', S.arrest ? '--' : map, '#ff8a7a', map < 65);
     g.font = `${sm * 1.1}px system-ui`; g.fillStyle = '#cfd8e1';
-    g.fillText(`RR ${Math.round(v.rr)}  T ${v.t.toFixed(1)}  CVP ${Math.round(v.cvp)}`, x0 + 6, 2 * rh + sm * 1.6);
+    g.fillText(`RR ${Math.round(v.rr)}  T ${(v.t * 1.8 + 32).toFixed(1)}°F  CVP ${Math.round(v.cvp)}`, x0 + 6, 2 * rh + sm * 1.6);
     g.fillStyle = v.lac > 2 ? '#ffb45a' : '#cfd8e1'; g.fillText(`Lactate ${v.lac.toFixed(1)}`, x0 + 6, 2 * rh + sm * 3.2);
     g.fillStyle = v.uop < 30 ? '#ffb45a' : '#cfd8e1'; g.fillText(`Urine ${Math.round(v.uop)} mL/h`, x0 + nw / 2, 2 * rh + sm * 3.2);
   } else {
@@ -805,7 +805,7 @@ function boot() {
   buildTools(); buildNav(); buildGrip(); renderExplore(); renderCases(); renderPulses(); renderLines(); renderAbout();
   initDevBest({card:() => $('#popI')?.classList.contains('on') ? $('#popI') : null, sync:() => renderLines(), details:id => { selTab?.('lines'); setTimeout(() => document.querySelector(`#p-lines [data-dev="${id}"]`)?.scrollIntoView({block:'center', behavior:'smooth'}), 80); }});
   initTreat(UI); initQuiz($('#p-quiz'));
-  import('./bodymap.js?v=660').catch(e => console.warn('bodymap', e));
+  import('./bodymap.js?v=674').catch(e => console.warn('bodymap', e));
   setGlass();
   const q = new URLSearchParams(location.search);
   if (q.get('case')) loadCase(q.get('case')); else goView(q.get('view') || 'body');
