@@ -76,7 +76,7 @@ export function inductionGiven(drug, para) {
 }
 export function startCaseMeds() {
   resetMeds();
-  if (Sx.intubated && P().sedation > 0.5) { setDrip('fentanyl', 50); setDrip('propofol', 25); Sx.meds.managed = true; }
+  if (Sx.intubated && (P().sedation > 0.5 || P().light)) { setDrip('fentanyl', 50); setDrip('propofol', P().light ? 10 : 25); Sx.meds.managed = true; }   // light: the usual goal, RASS -2 to 0 (SCCM 2018: -2 to +1 is light sedation)
 }
 
 // every frame (dt in real seconds × speed)
