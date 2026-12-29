@@ -1,17 +1,17 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
-import * as C from './core.js?v=690';
+import * as C from './core.js?v=742';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=690';
-import {AXES, axisByKey} from './axes.js?v=690';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=690';
-import {TX, TX_CATS} from './tx.js?v=690';
-import {QB} from './qbank.js?v=690';
-import {IMG, GIMG} from './images.js?v=690';
-import {FX, mergeFX} from './casefx.js?v=690';
-import {mountScene} from './cellanim.js?v=690';
-import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=690';
-import {CIMG} from './cellimgs.js?v=690';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=742';
+import {AXES, axisByKey} from './axes.js?v=742';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=742';
+import {TX, TX_CATS} from './tx.js?v=742';
+import {QB} from './qbank.js?v=742';
+import {IMG, GIMG} from './images.js?v=742';
+import {FX, mergeFX} from './casefx.js?v=742';
+import {mountScene} from './cellanim.js?v=742';
+import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=742';
+import {CIMG} from './cellimgs.js?v=742';
 const {S} = C;
 for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -778,9 +778,11 @@ C.on('frame', dt => {
 function genQs() {
   // lab-pattern questions from every axis pattern: "which diagnosis fits these labs?"
   const out = [];
-  for (const a of AXES) { const keys = Object.keys(a.pats).filter(k => k !== 'normal'); for (const k of keys) { const p = a.pats[k]; const wrong = keys.filter(x => x !== k).sort(() => Math.random() - 0.5).slice(0, 3).map(x => a.pats[x].n); for (const f of ['Normal', 'Lab error', 'Assay interference']) if (wrong.length < 3 && !wrong.includes(f)) wrong.push(f); out.push({t:'Lab patterns', q:`${a.n}: ${p.lab.map(l => l[0] + ' ' + l[1]).join('; ')}. Which fits best?`, a:[p.n, ...wrong.slice(0, 3)], why:p.why || ''}); } }
-  for (const c of CASES) if (c.tx?.steps?.length > 1) { const s = c.tx.steps[1], right = TX[s.tx[0]].n; const harm = Object.keys(c.tx.harm || {}).filter(k => TX[k] && !c.tx.harm[k].ok); const pool = [...harm.map(k => TX[k].n), ...Object.values(TX).map(t => t.n).sort(() => Math.random() - 0.5)].filter(n => !c.tx.steps.some(st => st.tx.some(k => TX[k].n === n))); const wrong = [...new Set(pool)].slice(0, 3);
-    if (wrong.length === 3) out.push({t:'Cases', q:`${c.who}: ${c.n}. After the first checks, which is the best next step?`, a:[right, ...wrong], why:s.why}); }
+  for (const a of AXES) { const keys = Object.keys(a.pats).filter(k => k !== 'normal'); for (const k of keys) { const p = a.pats[k]; const wrong = keys.filter(x => x !== k).sort(() => Math.random() - 0.5).slice(0, 3).map(x => [a.pats[x].n, `There you would expect other numbers: ${a.pats[x].lab.map(l => l[0] + ' ' + l[1]).join('; ')}.`]);
+    for (const f of [['Normal', 'At least one of these values is outside its normal range.'], ['Lab error', 'The values fit each other and one pattern, which makes a mistake in the lab unlikely.'], ['Assay interference', 'Interference usually gives one odd value that fits neither the others nor the patient. Here they fit each other.']]) if (wrong.length < 3) wrong.push(f);
+    out.push({t:'Lab patterns', q:`${a.n}: ${p.lab.map(l => l[0] + ' ' + l[1]).join('; ')}. Which fits best?`, a:[p.n, ...wrong.map(w => w[0])], ww:wrong.map(w => w[1]), why:p.why || ''}); } }
+  for (const c of CASES) if (c.tx?.steps?.length > 1) { const s = c.tx.steps[1], right = TX[s.tx[0]].n; const harm = Object.keys(c.tx.harm || {}).filter(k => TX[k] && !c.tx.harm[k].ok); const pool = [...harm, ...Object.keys(TX).sort(() => Math.random() - 0.5)].filter(k => !c.tx.steps.some(st => st.tx.some(x => TX[x].n === TX[k].n))); const seen = new Set(), wrong = pool.filter(k => !seen.has(TX[k].n) && seen.add(TX[k].n)).slice(0, 3);
+    if (wrong.length === 3) out.push({t:'Cases', q:`${c.who}: ${c.n}. After the first checks, which is the best next step?`, a:[right, ...wrong.map(k => TX[k].n)], ww:wrong.map(k => c.tx.harm?.[k]?.msg || `It has its place in other patients, not as the next step here. What it does: ${TX[k].w}`), why:s.why}); }
   return out;
 }
 let QZ = null;
@@ -829,7 +831,7 @@ for (const el of $$('.pop')) { if (!el) continue; stripEmoji(el); new MutationOb
 
 function buildQuiz() {
   const host = $('#p-quiz'); const all = [...QB, ...genQs()]; const topics = [...new Set(all.map(q => q.t))];
-  host.innerHTML = `<h2>Questions</h2><p class="small">${all.length} exam-style questions with explanations, scored by topic. Missed questions can be retried.</p>
+  host.innerHTML = `<h2>Questions</h2><p class="small">${all.length} exam-style questions, scored by topic. Every choice gets a reason: why it is not the best answer, or why it is right. The first pick counts, and you can choose again.</p>
     <select id="qt" aria-label="Topic"><option value="">All topics</option>${topics.map(t => `<option>${esc(t)}</option>`).join('')}</select>
     <div class="seg"><button class="btn" data-n="10">10 questions</button><button class="btn" data-n="25">25</button><button class="btn" data-n="999">All</button></div><div id="qbox"></div>`;
   for (const b of host.querySelectorAll('[data-n]')) b.onclick = () => { const t = $('#qt').value; startQuiz(all.filter(q => !t || q.t === t), +b.dataset.n); };
@@ -838,24 +840,23 @@ function startQuiz(pool, n) {
   const qs = pool.slice().sort(() => Math.random() - 0.5).slice(0, n);
   // spread the correct letter evenly over A-D
   const next = DEAL();
-  QZ = {qs:qs.map(q => { const w = q.a.slice(1).sort(() => Math.random() - 0.5), r = next(q.a.length), o = [...w]; o.splice(r, 0, q.a[0]); return {...q, o, r}; }), i:0, right:0, by:{}, missed:[]};
+  QZ = {qs:qs.map(q => { const w = q.a.map((_, i) => i).slice(1).sort(() => Math.random() - 0.5), r = next(q.a.length), at = [...w]; at.splice(r, 0, 0); return {...q, o:at.map(i => q.a[i]), y:at.map(i => q.ww?.[i - 1]), r, picks:[]}; }), i:0};
   showQ();
 }
 function showQ() {
   const box = $('#qbox'), z = QZ;
+  const done = z.qs.filter(q => q.picks.length), firstOk = q => q.picks[0] === q.r;
   if (z.i >= z.qs.length) {
-    box.innerHTML = `<p class="score">${z.right} / ${z.qs.length}</p><table class="hd"><tr><th>Topic</th><th>Score</th></tr>${Object.entries(z.by).map(([t, [r, n]]) => `<tr><td>${esc(t)}</td><td>${r}/${n}</td></tr>`).join('')}</table>${z.missed.length ? `<button class="btn go" id="qretry">Retry the ${z.missed.length} missed</button>` : '<p>All correct!</p>'}`;
-    $('#qretry')?.addEventListener('click', () => startQuiz(z.missed, 999)); return;
+    const by = {}, missed = done.filter(q => !firstOk(q)); for (const q of done) { const t = (by[q.t] ||= [0, 0]); t[1]++; if (firstOk(q)) t[0]++; }
+    box.innerHTML = `<p class="score">${done.length - missed.length} / ${done.length}</p><table class="hd"><tr><th>Topic</th><th>Score</th></tr>${Object.entries(by).map(([t, [r, n]]) => `<tr><td>${esc(t)}</td><td>${r}/${n}</td></tr>`).join('')}</table>${missed.length ? `<button class="btn go" id="qretry">Retry the ${missed.length} missed</button><h3>Look again at what you missed</h3><div id="qmiss"></div>` : done.length ? '<p>All right at the first try.</p>' : '<p>No questions answered.</p>'}`;
+    if (missed.length) QREVIEW($('#qmiss'), missed.map(q => ({topic:q.t, q:q.q, opts:q.o, right:q.r, why:q.why, reason:i => q.y[i], picks:q.picks})));
+    $('#qretry')?.addEventListener('click', () => startQuiz(missed, 999)); return;
   }
-  const q = z.qs[z.i];
-  box.innerHTML = `<div class="qmeta"><span>Question ${z.i + 1} of ${z.qs.length}</span><span>${esc(q.t)} · ${z.right} right</span></div><p><b>${esc(q.q)}</b></p>${q.o.map((o, i) => `<button class="btn qopt" data-i="${i}">${'ABCD'[i]}. ${esc(o)}</button>`).join('')}<div id="qwhy"></div>`;
-  for (const b of box.querySelectorAll('.qopt')) b.onclick = () => {
-    if (box.dataset.done === String(z.i)) return; box.dataset.done = z.i;
-    const ok = +b.dataset.i === q.r; const t = (z.by[q.t] ||= [0, 0]); t[1]++; if (ok) { t[0]++; z.right++; } else z.missed.push(QZ.qs[z.i]);
-    b.classList.add(ok ? 'right' : 'wrong'); box.querySelectorAll('.qopt')[q.r].classList.add('right');
-    $('#qwhy').innerHTML = `<div class="why">${ok ? '✓ Correct. ' : `✗ The answer is ${'ABCD'[q.r]}. `}${esc(q.why)}</div><button class="btn go" id="qnext">Next</button>`;
-    $('#qnext').onclick = () => { z.i++; showQ(); };
-  };
+  // a reason after every pick, Next always there (deal.js QPICK)
+  const q = z.qs[z.i], count = () => { $('#qcnt').textContent = `${q.t} · ${z.qs.filter(x => x.picks.length && firstOk(x)).length} right at the first try`; };
+  box.innerHTML = `<div class="qmeta"><span>Question ${z.i + 1} of ${z.qs.length}</span><span id="qcnt"></span></div><p><b>${esc(q.q)}</b></p>${q.o.map((o, i) => `<button class="btn qopt" data-i="${i}">${'ABCD'[i]}. ${esc(o)}</button>`).join('')}<div id="qwhy"></div><div class="seg" style="margin-top:8px">${z.i ? '<button class="btn" id="qback">Back</button>' : ''}<button class="btn" id="qnext">${z.i + 1 < z.qs.length ? 'Next' : 'See results'}</button></div>`;
+  QPICK({opts:box.querySelectorAll('.qopt'), texts:q.o, right:q.r, why:q.why, reason:i => q.y[i], box:$('#qwhy'), next:$('#qnext'), lit:'go', cls:['right', 'wrong'], done:q.picks, first:() => count()});
+  $('#qnext').onclick = () => { z.i++; showQ(); }; if (z.i) $('#qback').onclick = () => { z.i--; showQ(); }; count();
 }
 
 // ---------------- about ----------------

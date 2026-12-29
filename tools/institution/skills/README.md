@@ -2,7 +2,7 @@
 
 One text file for each group of lessons. `node tools/institution/build.mjs` (from the repository root) checks them and writes
 `institution/skills.js` and `institution/skills/<id>.json`; `--check` only says whether they are up to date. Files that start with `ekg`
-go into the category EKG, all others into Skills and devices. Every lesson must be in a module of `../library/skills.txt` or `../library/ekg.txt`.
+go into the category EKG, all others into Skills and devices. One lesson for each heart rhythm is made by `../ekg.mjs` from `../ekg/*.txt` (README there). Every lesson must be in a module of `../library/skills.txt` or `../library/ekg.txt`.
 
 ```
 === skill-chest | Chest tube for air | 2 | 25 | lungs:ptx-secondary | Drains and tubes
@@ -25,7 +25,7 @@ src: name | https://...                  under a question it goes to the page be
 ! Title | exercise | topic               hands on: an exercise of institution/hands.js
 
 @cut c:chest 0-3 | name                  pages from an insertion cutaway, one for each step; +1 watch: ... adds to step 1
-@cell heart/reentry 0-2 | name           pages from a close-up
+@cell heart/reentry 0-2 | name           pages from a close-up; "2" instead of "0-2" takes one step only
 @walk 0 1 7                              pages from the case itself, as in the guided lesson
 ```
 

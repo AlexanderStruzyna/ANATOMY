@@ -17,6 +17,8 @@ Made by tools/fine/build.mjs, read by fine3d.js.
                         (tools/skin/head.py, read by head3d.js; the pictures tex/face.webp and tex/eye.webp come from there too)
   worker.js             unpacks and fits them beside the page; holds the meshoptimizer decoder
                         (MIT license, copyright (c) 2016-2026 Arseny Kapoulkine, https://github.com/zeux/meshoptimizer)
+  far.js                works out simpler versions of a simulator's own shapes for whatever is far away (read by far3d.js);
+                        holds the meshoptimizer simplifier (same license and author)
 
 The skin of the bones simulator (musculoskeletal/skin.mpk) is the outer surface of the same scan, with smooth neutral hips in
 place of its own (tools/skin/bones.mjs). It is shared under the same license.

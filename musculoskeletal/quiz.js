@@ -1,12 +1,12 @@
 // Quiz mode: questions in four tracks (anatomy, pathophysiology, bedside care, acute care), built from the 212 scenarios, the
 // muscle cards, the drawn nerves, vessels and ligaments, and a hand-written core bank. One question at a time with
-// instant feedback, a rationale for every option, scores by track and body region, and retry of missed questions.
+// a reason after every pick (../deal.js QPICK), scores by track and body region, and retry of missed questions.
 import * as C from './core.js?v=690';
 import * as FX from './fx.js?v=690';
 import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=690';
 import {INFO} from './anatomy.js?v=690';
 import {STRUCT} from './struct.js?v=690';
-import {BANK} from './quizbank.js?v=690';
+import {BANK} from './quizbank.js?v=695';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
 export const TRACKS = {anat:'Anatomy (med school)', patho:'Pathophysiology', nurse:'Bedside care', crit:'Acute care and management'};
@@ -166,7 +166,7 @@ function start(list) {
   if (!list) { const p = pool(), core = shuffle(p.filter(q => q.src === 'core')), gen = shuffle(p.filter(q => q.src !== 'core'));
     const n = Z.n === 'all' ? p.length : Math.min(+Z.n, p.length), nc = Math.min(core.length, Z.src === 'mix' ? Math.ceil(n * 0.4) : n);
     const g = gen.slice(0, n - nc); list = shuffle([...core.slice(0, n - g.length), ...g]); }
-  Z.qs = build(list); Z.i = 0; Z.ans = [];
+  Z.qs = build(list); Z.i = 0; Z.ans = []; Z.picks = [];
   renderQ();
 }
 
@@ -179,7 +179,7 @@ function renderSetup() {
   const hist = Object.keys(TRACKS).filter(t => tot[t]?.n).map(t => `<span class="qz-pill">${esc(TRACKS[t])}: ${Math.round(100 * tot[t].ok / tot[t].n)}% of ${tot[t].n}</span>`).join('');
   pane.innerHTML = `<div class="qz">
     <h2 style="margin:0 0 4px">Questions</h2>
-    <p class="note" style="margin:0 0 10px">${all.length.toLocaleString()} questions for medical school anatomy, pathophysiology, bedside care and acute care review, built from the ${SCENARIOS.length} injury scenarios, the 3D muscle, nerve, vessel and ligament cards, and a core bank. Every answer has a rationale.</p>
+    <p class="note" style="margin:0 0 10px">${all.length.toLocaleString()} questions for medical school anatomy, pathophysiology, bedside care and acute care review, built from the ${SCENARIOS.length} injury scenarios, the 3D muscle, nerve, vessel and ligament cards, and a core bank. Every choice gets a reason: why it is not the best answer, or why it is right. The first pick counts, and you can choose again.</p>
     <div class="sec">Tracks</div><div class="qz-chips">${Object.entries(TRACKS).map(([k, v]) => `<button class="btn" data-qt="${k}" aria-pressed="${Z.tracks.has(k)}">${esc(v)}</button>`).join('')}</div>
     <div class="sec">Body region</div><select id="qzReg" class="qz-sel"><option value="">All regions</option>${Object.entries(REGION_NAMES).map(([k, v]) => `<option value="${k}"${Z.region === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>
     <div class="sec">Questions</div><div class="qz-row"><select id="qzN" class="qz-sel">${[10, 20, 40, 80, 'all'].map(v => `<option value="${v}"${String(Z.n) === String(v) ? ' selected' : ''}>${v === 'all' ? 'All matching' : v + ' questions'}</option>`).join('')}</select>
@@ -196,43 +196,35 @@ function renderSetup() {
   if ($('#qzMissed')) $('#qzMissed').onclick = () => start(shuffle(allQuestions().filter(q => missed.includes(q.key))));
   if ($('#qzClear')) $('#qzClear').onclick = () => { save({tot:{}, missed:[]}); renderSetup(); };
 }
+// A wrong pick says why it is not the best answer without giving the right one away, and the others stay open; the right pick
+// says why it is right (../deal.js QPICK). Next is always there. The first pick counts, here and in the totals kept between visits.
 function renderQ() {
   const q = Z.qs[Z.i]; if (!q) return renderEnd();
-  const ok = Z.ans.filter(a => a.ok).length;
+  const top = () => { const l = Z.ans.filter(Boolean); $('#qzSc').textContent = `Right at the first try: ${l.filter(a => a.ok).length} of ${l.length}`; };
   pane.innerHTML = `<div class="qz">
-    <div class="qz-top"><span>Question ${Z.i + 1} of ${Z.qs.length}</span><span>${esc(REGION_NAMES[q.r] || 'General')} · ${esc(TRACKS[q.tr])}</span><span>Score ${ok}/${Z.ans.length}</span></div>
+    <div class="qz-top"><span>Question ${Z.i + 1} of ${Z.qs.length}</span><span>${esc(REGION_NAMES[q.r] || 'General')} · ${esc(TRACKS[q.tr])}</span><span id="qzSc"></span></div>
     <div class="qz-bar"><i style="width:${100 * Z.i / Z.qs.length}%"></i></div>
     <p class="qz-q">${esc(q.q)}</p>
     <div class="qz-opts">${q.opts.map((o, j) => `<button class="qz-opt" data-qo="${j}"><b>${L[j]}</b><span>${esc(o.t)}</span></button>`).join('')}</div>
-    <div id="qzFb" aria-live="polite"></div>
-    <div class="qz-row" style="margin-top:10px"><button class="btn" id="qzQuit">End quiz</button></div>
+    <div id="qzFb"></div>
+    <div class="qz-row" style="margin-top:10px">${Z.i ? '<button class="btn" id="qzBack">Back</button>' : ''}<button class="btn" id="qzNext">${Z.i + 1 < Z.qs.length ? 'Next question' : 'See results'}</button><button class="btn" id="qzQuit" style="margin-left:auto">End quiz</button></div>
   </div>`;
-  pane.querySelectorAll('[data-qo]').forEach(b => b.onclick = () => answer(+b.dataset.qo));
-  $('#qzQuit').onclick = () => renderEnd();
-  pane.scrollTop = 0;
-}
-function answer(j) {
-  const q = Z.qs[Z.i]; if (Z.ans[Z.i]) return;
-  const ok = q.opts[j].ok; Z.ans[Z.i] = {ok, pick:j, key:q.key, tr:q.tr, r:q.r};
-  pane.querySelectorAll('[data-qo]').forEach((b, k) => { b.disabled = true; if (q.opts[k].ok) b.classList.add('ok'); else if (k === j) b.classList.add('bad'); });
-  const right = q.slot, others = q.opts.map((o, k) => [o, k]).filter(([o, k]) => !o.ok && k !== j);
-  $('#qzFb').innerHTML = `<div class="qz-fb ${ok ? 'ok' : 'bad'}">
-    <p class="qz-v">${ok ? 'Correct.' : `Not quite. The answer is ${L[right]}.`}</p>
-    ${ok ? '' : `<p><b>Why ${L[j]} is wrong:</b> ${esc(q.opts[j].why)}</p>`}
-    <p><b>Why ${L[right]} is right:</b> ${esc(q.opts[right].why)}</p>
-    <details><summary>Why the other options are wrong</summary>${others.map(([o, k]) => `<p><b>${L[k]}.</b> ${esc(o.why)}</p>`).join('')}</details>
-    <div class="qz-row" style="margin-top:8px">${q.link ? `<button class="btn" id="qzShow">Show in 3D</button>` : ''}<button class="btn qz-go" id="qzNext">${Z.i + 1 < Z.qs.length ? 'Next question' : 'See results'}</button></div></div>`;
+  Z.pick = QPICK({opts:pane.querySelectorAll('[data-qo]'), texts:q.opts.map(o => o.t), right:q.slot, why:q.opts[q.slot].why, reason:j => q.opts[j].why, box:$('#qzFb'), next:$('#qzNext'), lit:'qz-go', done:Z.picks[Z.i] ||= [],
+    first:(ok, j) => { Z.ans[Z.i] = {ok, pick:j, key:q.key, tr:q.tr, r:q.r}; count(q, ok); top(); },
+    more:ok => { if (!ok || !q.link) return null; const b = document.createElement('button'); b.className = 'btn'; b.style.marginTop = '8px'; b.textContent = 'Show in 3D'; b.onclick = () => show(q.link); return b; }});
   $('#qzNext').onclick = () => { Z.i++; renderQ(); };
-  if ($('#qzShow')) $('#qzShow').onclick = () => show(q.link);
-  // running totals and missed list, kept between visits
+  if (Z.i) $('#qzBack').onclick = () => { Z.i--; renderQ(); };
+  $('#qzQuit').onclick = () => renderEnd();
+  top(); pane.scrollTop = 0;
+}
+// running totals and missed list, kept between visits
+function count(q, ok) {
   const st = store(), tot = st.tot || {}, t = tot[q.tr] || {ok:0, n:0}; t.n++; if (ok) t.ok++; tot[q.tr] = t;
   const missed = new Set(st.missed || []); if (ok) missed.delete(q.key); else missed.add(q.key);
   save({tot, missed:[...missed].slice(-400)});
-  $('#qzNext').focus({preventScroll:true});
-  $('#qzFb').scrollIntoView({block:'nearest', behavior:'smooth'});
 }
 function table(by, names) {
-  const g = {}; for (const a of Z.ans) { const k = a[by]; g[k] = g[k] || {ok:0, n:0}; g[k].n++; if (a.ok) g[k].ok++; }
+  const g = {}; for (const a of Z.ans.filter(Boolean)) { const k = a[by]; g[k] = g[k] || {ok:0, n:0}; g[k].n++; if (a.ok) g[k].ok++; }
   return Object.entries(g).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n).map(([k, v]) => { const p = Math.round(100 * v.ok / v.n);
     return `<div class="qz-trow"><span>${esc(names[k] || k)}</span><span class="qz-m"><i style="width:${p}%;background:${p >= 80 ? 'var(--ok)' : p >= 60 ? 'var(--warn)' : 'var(--bad)'}"></i></span><b>${v.ok}/${v.n}</b></div>`; }).join('');
 }
@@ -244,8 +236,9 @@ function renderEnd() {
     <p class="qz-score"><b>${ok}</b> of ${n} correct (${p}%)</p>
     ${n ? `<div class="sec">By track</div>${table('tr', TRACKS)}<div class="sec">By body region (weakest first)</div>${table('r', REGION_NAMES)}` : '<p class="note">No questions answered.</p>'}
     <div class="qz-row" style="margin-top:12px">${miss.length ? `<button class="btn qz-go" id="qzRetry">Retry the ${miss.length} missed</button>` : ''}<button class="btn" id="qzNew">New quiz</button></div>
-    ${miss.length ? `<div class="sec">Review missed questions</div>${miss.map(q => `<div class="qz-rev"><p>${esc(q.q)}</p><p><b>Answer:</b> ${esc(q.a[0])}</p><p class="note">${esc(q.a[1])}</p></div>`).join('')}` : ''}
+    ${miss.length ? '<div class="sec">Look again at what you missed</div><div id="qzMiss"></div>' : ''}
   </div>`;
+  if (miss.length) QREVIEW($('#qzMiss'), Z.qs.map((q, i) => [q, i]).filter(([, i]) => Z.ans[i] && !Z.ans[i].ok).map(([q, i]) => ({topic:`${REGION_NAMES[q.r] || 'General'} · ${TRACKS[q.tr]}`, q:q.q, opts:q.opts.map(o => o.t), right:q.slot, why:q.opts[q.slot].why, reason:j => q.opts[j].why, picks:Z.picks[i]})));
   if ($('#qzRetry')) $('#qzRetry').onclick = () => start(shuffle(miss.map(({opts, slot, ...q}) => q)));
   $('#qzNew').onclick = renderSetup;
   pane.scrollTop = 0;
@@ -283,12 +276,9 @@ function mount() {
 .qz-opt:hover:not(:disabled){border-color:var(--acc)}.qz-opt:disabled{cursor:default}
 .qz-opt.ok{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}.qz-opt.ok b{background:var(--ok);color:#06210f}
 .qz-opt.bad{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad) inset}.qz-opt.bad b{background:var(--bad);color:#fff}
-.qz-fb{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--chip);border-left:4px solid var(--ok);font-size:15px;line-height:1.4}.qz-fb.bad{border-left-color:var(--bad)}
-.qz-fb p{margin:4px 0}.qz-v{font-weight:700;font-size:16px}.qz-fb details{margin-top:6px}.qz-fb summary{cursor:pointer;color:var(--acc)}
 .qz-score{font-size:18px;margin:4px 0 6px}.qz-score b{font-size:30px}
 .qz-trow{display:grid;grid-template-columns:minmax(0,1fr) 90px 48px;gap:8px;align-items:center;font-size:14.5px;margin:3px 0}.qz-trow b{text-align:right;font-variant-numeric:tabular-nums}
 .qz-m{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.qz-m i{display:block;height:100%}
-.qz-rev{border-top:1px solid var(--line);padding:6px 0;font-size:14.5px}.qz-rev p{margin:3px 0}
 @media (max-width:420px){.tabs .tab{font-size:14px;padding:10px 2px}}`;
   document.head.appendChild(st);
   // tab switching (ui.js wires the existing tabs; this one joins them)
@@ -298,7 +288,7 @@ function mount() {
   // keyboard: 1 to 4 or A to D answers, Enter moves on
   addEventListener('keydown', e => { if (!pane.classList.contains('on') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
     const k = e.key.toUpperCase(), i = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'ABCD'.indexOf(k);
-    if (i >= 0 && k.length === 1 && pane.querySelector(`[data-qo="${i}"]:not(:disabled)`)) { e.preventDefault(); answer(i); }
+    if (i >= 0 && k.length === 1 && pane.querySelector(`[data-qo="${i}"]:not(:disabled)`)) { e.preventDefault(); Z.pick(i); }
     else if (e.key === 'Enter' && $('#qzNext') && document.activeElement?.id !== 'qzNext') { e.preventDefault(); $('#qzNext').click(); } });
   let t0 = null; try { t0 = localStorage.getItem('msk.tab'); } catch (e) {}
   if (t0 === 'pQ') b.click();

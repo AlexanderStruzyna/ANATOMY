@@ -4,7 +4,7 @@
 // the aorta, the stretched left ventricle, wet lungs, the arterial line and the numbers. Text and values: ecmodata.js.
 // One shared root file (not copied into the simulators). Loaded as <script type="module" src="../ecmo.js?v=N" data-sim="heart">.
 // three.js and the body load only when the window first opens. window.EcmoTypes = {open(id, step), close, list}; ?ecmo=<id>[&estep=n].
-import {TYPES, FILTERS, SOURCES} from './ecmodata.js?v=676';
+import {TYPES, FILTERS, SOURCES} from './ecmodata.js?v=691';
 const URLB = f => new URL(f, import.meta.url).href;
 let T, Orbit;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -402,6 +402,7 @@ const CSS = `#ecmpan{position:fixed;z-index:9996;left:max(8px,calc(50vw - 590px)
 @media(max-width:600px){#ecmpan{left:3px!important;top:auto!important;bottom:3px;width:auto!important;right:3px;height:94vh!important;height:94dvh!important}
 #ecmpan .hd .cmp .w{display:none}#ecmpan .hd select{font-size:13px;padding:6px 4px}}`;
 let pan, cur = null, raf = 0, last = 0, showLab = true, filter = 'all', vkey = 'full';
+const qdone = {};   // picks of "Check yourself", so a step forward and back keeps them
 const q = s => pan.querySelector(s), SIM = document.querySelector('script[src*="ecmo.js"]')?.dataset.sim || '';
 const DOTS = n => ['none', 'some', 'good', 'full'][n];
 function shell() {
@@ -438,13 +439,13 @@ function side() {
 <div class="card${isPb(st) ? ' pb' : ''}" aria-live="polite"><h4>${cur.step + 1}. ${esc(st.t)}</h4><p>${st.d}</p>${st.fix ? `<button type="button" class="fx">✔ ${esc(st.fix.t)}</button><p class="fxd" hidden></p>` : ''}${st.alt ? `<p style="margin-top:8px">${st.alt}</p>` : ''}</div>
 <div class="nav"><button type="button" class="bk"${cur.step ? '' : ' disabled'}>◀ Back</button><button type="button" class="nx"${cur.step < n - 1 ? '' : ' disabled'}>Next ▶</button></div>
 <details class="try"${open ? ' open' : ''}><summary>Try it yourself</summary>${(CTL.h && t.ctl).map(k => { const c = CTL[k]; return typeof c === 'string' ? `<label class="ck"><input type="checkbox" data-k="${k}"${cur.P[k] ? ' checked' : ''}> ${c}</label>` : `<label class="sl"><span>${c[0]} <b data-b="${k}">${c[4](cur.P[k])}</b></span><input type="range" data-k="${k}" min="${c[1]}" max="${k === 'q' && t.id === 'ecco2r' ? 1.5 : k === 'h' && t.p.h > .8 ? 1.3 : c[2]}" step="${k === 'q' && t.id === 'ecco2r' ? .05 : c[3]}" value="${cur.P[k]}"></label>`; }).join('')}<button type="button" class="rs" style="margin-top:9px">↺ Reset this step</button></details>
-<details class="qz"><summary>❓ Check yourself</summary><p style="margin:6px 0 2px">${esc(t.q[0])}</p>${t.q[1].map((o, i) => `<button type="button" data-o="${i}">${'ABCD'[i]}. ${esc(o)}</button>`).join('')}<p class="why" style="margin:8px 0 0" hidden></p></details>
+<details class="qz"><summary>❓ Check yourself</summary><p style="margin:6px 0 2px">${esc(t.q[0])}</p>${t.q[1].map((o, i) => `<button type="button" data-o="${i}">${'ABCD'[i]}. ${esc(o)}</button>`).join('')}<div class="why"></div></details>
 <details class="src"><summary>📚 Sources</summary><ul>${SOURCES.map(s => `<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul><p style="margin:6px 0 0;color:#9fb3c2">Teaching model. The numbers come from a simplified calculation and are not for treating patients. Follow your ECMO center’s protocol.</p></details>`;
   rt.querySelectorAll('.stp button').forEach((b, i) => { b.onclick = () => go(i); }); rt.querySelector('.bk').onclick = () => go(cur.step - 1); rt.querySelector('.nx').onclick = () => go(cur.step + 1);
   const fx = rt.querySelector('.fx'); if (fx) fx.onclick = () => { const f = st.fix; if (f.go) return load(f.go); Object.assign(cur.P, f.p); calc(); sync(); const p = rt.querySelector('.fxd'); p.innerHTML = f.d; p.hidden = false; fx.disabled = true; };
   rt.querySelectorAll('[data-k]').forEach(el => { el.oninput = () => { cur.P[el.dataset.k] = el.type === 'checkbox' ? +el.checked : +el.value; calc(); sync(el); }; });
   rt.querySelector('.rs').onclick = () => { const i = cur.step; cur.step = -1; go(i); };
-  rt.querySelectorAll('.qz button').forEach(b => { b.onclick = () => { rt.querySelectorAll('.qz button').forEach((x, i) => { x.disabled = true; if (i === t.q[2]) x.classList.add('ok'); else if (x === b) x.classList.add('no'); }); const w = rt.querySelector('.why'); w.hidden = false; w.innerHTML = (+b.dataset.o === t.q[2] ? '<b>Correct.</b> ' : '<b>Not quite.</b> ') + esc(t.q[3]); }; });
+  QPICK({opts: rt.querySelectorAll('.qz button'), texts: t.q[1], right: t.q[2], why: t.q[3], reason: i => t.q[4][i], box: rt.querySelector('.qz .why'), cls: ['ok', 'no'], done: qdone[t.id] ||= []});   // deal.js
 }
 function sync(skip) { pan.querySelectorAll('.rt [data-k]').forEach(el => { const k = el.dataset.k; if (el !== skip) { if (el.type === 'checkbox') el.checked = !!cur.P[k]; else el.value = cur.P[k]; } const b = pan.querySelector(`[data-b="${k}"]`); if (b) b.textContent = CTL[k][4](cur.P[k]); }); }
 const SHORT = {'Right hand SpO₂': 'R SpO₂', 'Left hand SpO₂': 'L SpO₂', 'Brain artery O₂': 'Brain', 'Pre-oxygenator': 'Pre-oxy', 'MAP (mmHg)': 'MAP', 'LA pressure': 'LA press.', 'PaCO₂ (mmHg)': 'PaCO₂', 'Left foot flow': 'L foot', Recirculation: 'Recirc.'};

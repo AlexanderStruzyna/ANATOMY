@@ -1,7 +1,7 @@
 // Active medicines: boluses given (induction, paralytic, push-dose pressors) and running infusions (sedation, analgesia,
 // pressors, paralytic). Each drug adds to sedation depth, blood pressure and heart rate; the panel also breaks the
 // blood pressure down into its causes so a drop after intubation can be explained.
-import {Sx, GT, onVent} from './phys.js?v=675';
+import {Sx, GT, onVent} from './phys.js?v=742';
 
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'}[c]));
@@ -76,7 +76,7 @@ export function inductionGiven(drug, para) {
 }
 export function startCaseMeds() {
   resetMeds();
-  if (Sx.intubated && P().sedation > 0.5) { setDrip('fentanyl', 50); setDrip('propofol', 25); Sx.meds.managed = true; }
+  if (Sx.intubated && (P().sedation > 0.5 || P().light)) { setDrip('fentanyl', 50); setDrip('propofol', P().light ? 10 : 25); Sx.meds.managed = true; }   // light: the usual goal, RASS -2 to 0 (SCCM 2018: -2 to +1 is light sedation)
 }
 
 // every frame (dt in real seconds × speed)

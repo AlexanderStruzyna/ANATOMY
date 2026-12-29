@@ -1,18 +1,18 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=674';
+import * as C from './core.js?v=741';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, keyFor} from './info.js?v=676';
-import {CASES, GROUPS, caseById} from './cases.js?v=676';
-import {EXAMS, REVIEW} from './exam.js?v=676';
-import {QB} from './qbank.js?v=676';
-import {IMG, IMGP} from './images.js?v=674';
-import {initTreat} from './treat.js?v=676';
-import {initLearn} from './learn.js?v=674';
-import * as PGX from './pregui.js?v=674';
-import './travel.js?v=676';
-import * as LAB from './labour.js?v=674';
-import * as TLM from './timeline.js?v=676';
+import {INFO, keyFor} from './info.js?v=741';
+import {CASES, GROUPS, caseById} from './cases.js?v=741';
+import {EXAMS, REVIEW} from './exam.js?v=741';
+import {QB} from './qbank.js?v=741';
+import {IMG, IMGP} from './images.js?v=741';
+import {initTreat} from './treat.js?v=741';
+import {initLearn} from './learn.js?v=741';
+import * as PGX from './pregui.js?v=741';
+import './travel.js?v=741';
+import * as LAB from './labour.js?v=741';
+import * as TLM from './timeline.js?v=741';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -407,7 +407,7 @@ let Q = null;
 function buildReview() {
   const host = $('#p-rev'); const topics = [...new Set(QB.map(q => q.t))];
   host.innerHTML = `<h2>Review and questions</h2>${REVIEW.map(([t, h]) => `<details class="grp"><summary>${esc(t)}</summary><div style="padding:2px 4px 8px">${h}</div></details>`).join('')}
-    <h2 style="margin-top:16px">Questions</h2><p class="small">${QB.length} questions plus case questions. Rationale after each answer, score by topic, retry the ones you missed.</p>
+    <h2 style="margin-top:16px">Questions</h2><p class="small">${QB.length} questions plus case questions, scored by topic. Every choice gets a reason: why it is not the best answer, or why it is right. The first pick counts, and you can choose again.</p>
     <select id="qt" aria-label="Topic"><option value="">All topics</option>${topics.map(t => `<option>${esc(t)}</option>`).join('')}<option value="cases">From the cases</option></select>
     <button class="btn go" id="qgo">Start</button><div id="qbox"></div>`;
   $('#qgo').onclick = () => startQuiz($('#qt').value);
@@ -417,39 +417,35 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   for (const c of CASES) {
     const others = CASES.filter(x => x.id !== c.id && x.g === c.g); if (others.length < 3) continue;
     const pick = others.sort(() => Math.random() - 0.5).slice(0, 3);
-    out.push({t:'Cases', q:`Which condition fits: "${c.sum}"`, a:[c.n, ...pick.map(x => x.n)], why:c.pearl});
-    const steps = c.tx.steps; if (steps.length > 2) { const harm = Object.entries(c.tx.harm || {})[0]; if (harm) { const wrongs = steps.slice(0, 3).map(s => s[0]); out.push({t:'Cases', q:`${c.n}: which choice is harmful here?`, a:[TXN(harm[0]), ...wrongs.map(TXN)], why:harm[1]}); } }
+    out.push({t:'Cases', q:`Which condition fits: "${c.sum}"`, a:[c.n, ...pick.map(x => x.n)], ww:pick.map(x => `That would look different: ${x.sum}`), why:c.pearl});
+    const steps = c.tx.steps; if (steps.length > 2) { const harm = Object.entries(c.tx.harm || {})[0]; if (harm) { const wrongs = steps.slice(0, 3).map(s => s[0]); out.push({t:'Cases', q:`${c.n}: which choice is harmful here?`, a:[TXN(harm[0]), ...wrongs.map(TXN)], ww:wrongs.map(k => `This one helps here. ${TXW(k)}`), why:harm[1]}); } }
   }
   return out;
 }
-let TXN = k => k;
-import('./tx.js?v=676').then(m => { TXN = k => m.TX[k]?.n || k; });
+let TXN = k => k, TXW = () => '';
+import('./tx.js?v=741').then(m => { TXN = k => m.TX[k]?.n || k; TXW = k => m.TX[k]?.why || ''; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);
   // spread the correct answer evenly over A-D
   const next = DEAL();
-  pool = pool.map(q => { const pos = next(q.a.length); const wrong = q.a.slice(1).sort(() => Math.random() - 0.5); const opts = wrong.slice(); opts.splice(pos, 0, q.a[0]); return {...q, opts, right:pos}; });
-  Q = {pool, i:0, score:{}, missed:[]}; showQ();
+  pool = pool.map(q => { const pos = next(q.a.length); const at = q.a.map((_, i) => i).slice(1).sort(() => Math.random() - 0.5); at.splice(pos, 0, 0); return {...q, opts:at.map(i => q.a[i]), y:at.map(i => q.ww?.[i - 1]), right:pos, picks:[]}; });
+  Q = {pool, i:0}; showQ();
 }
 function showQ() {
   const box = $('#qbox'); if (!Q) return;
+  const done = Q.pool.filter(q => q.picks.length), firstOk = q => q.picks[0] === q.right;
   if (Q.i >= Q.pool.length) {
-    const rows = Object.entries(Q.score).map(([t, [r, n]]) => `<tr><td>${esc(t)}</td><td>${r}/${n}</td><td>${Math.round(r / n * 100)}%</td></tr>`).join('');
-    const tot = Object.values(Q.score).reduce((a, [r, n]) => [a[0] + r, a[1] + n], [0, 0]);
-    box.innerHTML = `<div class="note ok"><b>Score ${tot[0]}/${tot[1]}</b></div><table class="hd"><tr><th>Topic</th><th>Right</th><th>%</th></tr>${rows}</table>${Q.missed.length ? '<button class="btn go" id="qretry" style="margin-top:8px">Retry the ' + Q.missed.length + ' missed</button>' : ''}`;
-    const rb = $('#qretry'); if (rb) rb.onclick = () => startQuiz(null, Q.missed.map(q => ({t:q.t, q:q.q, a:[q.opts[q.right], ...q.opts.filter((_, i) => i !== q.right)], why:q.why})));
+    const by = {}, missed = done.filter(q => !firstOk(q)); for (const q of done) { const t = (by[q.t] ||= [0, 0]); t[1]++; if (firstOk(q)) t[0]++; }
+    box.innerHTML = `<div class="note ok"><b>Score ${done.length - missed.length}/${done.length}</b></div><table class="hd"><tr><th>Topic</th><th>Right</th><th>%</th></tr>${Object.entries(by).map(([t, [r, n]]) => `<tr><td>${esc(t)}</td><td>${r}/${n}</td><td>${Math.round(r / n * 100)}%</td></tr>`).join('')}</table>${missed.length ? `<button class="btn go" id="qretry" style="margin-top:8px">Retry the ${missed.length} missed</button><h3>Look again at what you missed</h3><div id="qmiss"></div>` : ''}`;
+    if (missed.length) { QREVIEW($('#qmiss'), missed.map(q => ({topic:q.t, q:q.q, opts:q.opts, right:q.right, why:q.why, reason:i => q.y[i], picks:q.picks}))); $('#qretry').onclick = () => startQuiz(null, missed); }
     return;
   }
+  // a reason after every pick, Next always there (deal.js QPICK)
   const q = Q.pool[Q.i];
-  box.innerHTML = `<div class="qmeta"><span>${esc(q.t)}</span><span>${Q.i + 1} / ${Q.pool.length}</span></div><p><b>${esc(q.q)}</b></p>` + q.opts.map((o, i) => `<button class="btn qopt" data-i="${i}">${'ABCD'[i]}. ${esc(o)}</button>`).join('') + '<div id="qwhy"></div>';
-  for (const b of box.querySelectorAll('.qopt')) b.onclick = () => {
-    if (box.dataset.done === String(Q.i)) return; box.dataset.done = String(Q.i);
-    const i = +b.dataset.i, ok = i === q.right; const sc = Q.score[q.t] ||= [0, 0]; sc[1]++; if (ok) sc[0]++; else Q.missed.push(q);
-    box.querySelectorAll('.qopt')[q.right].classList.add('right'); if (!ok) b.classList.add('wrong');
-    $('#qwhy').innerHTML = `<div class="why">${ok ? '✓ Correct. ' : '✗ Not quite. '}${esc(q.why)}</div><button class="btn go" id="qnext">Next</button>`;
-    $('#qnext').onclick = () => { Q.i++; showQ(); };
-  };
+  box.innerHTML = `<div class="qmeta"><span>${esc(q.t)}</span><span>${Q.i + 1} / ${Q.pool.length}</span></div><p><b>${esc(q.q)}</b></p>` + q.opts.map((o, i) => `<button class="btn qopt" data-i="${i}">${'ABCD'[i]}. ${esc(o)}</button>`).join('') + `<div id="qwhy"></div><div class="seg" style="margin-top:8px">${Q.i ? '<button class="btn" id="qback">Back</button>' : ''}<button class="btn" id="qnext">${Q.i + 1 < Q.pool.length ? 'Next' : 'See results'}</button><button class="btn" id="qend">End</button></div>`;
+  QPICK({opts:box.querySelectorAll('.qopt'), texts:q.opts, right:q.right, why:q.why, reason:i => q.y[i], box:$('#qwhy'), next:$('#qnext'), lit:'go', cls:['right', 'wrong'], done:q.picks});
+  $('#qnext').onclick = () => { Q.i++; showQ(); }; if (Q.i) $('#qback').onclick = () => { Q.i--; showQ(); }; $('#qend').onclick = () => { Q.i = Q.pool.length; showQ(); };
 }
 
 // ---------------- About ----------------

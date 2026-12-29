@@ -93,7 +93,7 @@
     const each = new Map();   // question -> [right first, asked, {option: times chosen first}]
     for (const [, w] of ws) for (const a of answers(s, w)) { const x = each.get(a.key) || [0, 0, {}]; x[1]++; if (a.right) x[0]++; x[2][a.pick] = (x[2][a.pick] || 0) + 1; if (a.best) x[3] = a.best; each.set(a.key, x); }
     const worst = [...each].sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1])[0], Q = worst && question(s, worst[0], worst[1]), opt = i => told(s) ? Q.options[i] : i, asked = s.kind !== 'sim';
-    const firstPick = w => { const a = worst && answers(s, w).find(x => x.key === worst[0]); return a ? told(s) ? a.pick : Q.options[a.pick] : 'No answer yet'; };
+    const firstPick = w => { const a = worst && answers(s, w).find(x => x.key === worst[0]); return a ? told(s) ? a.pick : Q.options[a.pick] ?? 'Left open' : 'No answer yet'; };
     const stepTopics = lowest(people.reduce((t, p) => add(t, topicsOf(p, [s])), new Map()));
     body.append(
       el('div', { class: 'row' }, el('a', { class: 'quiet', href: link({ module: M.id }) }, `All results for ${M.name}`)),

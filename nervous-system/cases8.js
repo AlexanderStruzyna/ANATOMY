@@ -92,8 +92,8 @@ export const MORE8 = [
       'Mild: therapy first. Moderate to severe: an SSRI, therapy, or both. Continue for at least 6 to 12 months after recovery; longer after three episodes. Under age 25, watch closely for new suicidal thoughts in the first weeks.',
       'What else could it be? Low thyroid, anemia, sleep apnea, bipolar depression, grief, alcohol use, steroids or interferon, early dementia or Parkinson disease.'],
     tx:{steps:['phq', 'labMood', 'ssri'], ok:['cbt', 'safePlan'], harm:['stopEarly']},
-    q:[{q:'Which question matters most before starting an antidepressant?', a:['Do you like your job?', 'Have you ever had days of high energy with little need for sleep?', 'Do you drink coffee?', 'Did your parents live long?'], c:1, why:'An antidepressant alone in bipolar disorder can tip a person into mania.'},
-      {q:'She feels no better after 10 days of sertraline. What do you tell her?', a:['It has failed, stop it', 'Double the dose every 3 days', 'Mood usually takes 4 to 6 weeks; keep going and check side effects and safety now', 'Add a benzodiazepine for good'], c:2, why:'Sleep and energy may improve first. A trial is judged at 4 to 6 weeks at an adequate dose.'}]}),
+    q:[{q:'Which question matters most before starting an antidepressant?', a:['Do you like your job?', 'Have you ever had days of high energy with little need for sleep?', 'Do you drink coffee?', 'Did your parents live long?'], c:1, why:'An antidepressant alone in bipolar disorder can tip a person into mania.', w:['It is good to know, but it does not change the safety of the drug.', '', 'It is minor.', 'It does not help with the choice.']},
+      {q:'She feels no better after 10 days of sertraline. What do you tell her?', a:['It has failed, stop it', 'Double the dose every 3 days', 'Mood usually takes 4 to 6 weeks; keep going and check side effects and safety now', 'Add a benzodiazepine for good'], c:2, why:'Sleep and energy may improve first. A trial is judged at 4 to 6 weeks at an adequate dose.', w:['It is far too early to judge.', 'It adds side effects without a faster effect.', '', 'It leads to dependence.']}]}),
 
   C8('x8_suic', 'psych', 'Suicide risk: how to ask, and what to do in the next hour', {
     sum:'Ask directly, keep the person safe now, write a safety plan, make the home safer, follow up within days',
@@ -105,8 +105,8 @@ export const MORE8 = [
       'A written safety plan with follow-up calls roughly halves later suicidal behavior. In the US, call or text 988 at any hour.',
       'What else is feeding it? Depression, bipolar disorder, alcohol, untreated pain, insomnia, delirium, new medicines.'],
     tx:{steps:['askSui', 'means', 'safePlan', 'followS'], ok:['watch1', 'ssri'], harm:['noHarmC']},
-    q:[{q:'What does asking directly about suicide do?', a:['It lowers distress and does not raise the risk', 'It plants the idea', 'It should be left to psychiatry', 'It is only for people who look sad'], c:0, why:'Studies show no increase in suicidal thoughts after asking, and many people feel relief.'},
-      {q:'Which step has the best evidence of preventing a death in the coming weeks?', a:['A signed no-harm contract', 'A leaflet', 'A longer drug list', 'Making firearms and large medicine supplies hard to reach'], c:3, why:'Limiting access to lethal means works because many crises are brief. Contracts have no proven benefit.'}]}),
+    q:[{q:'What does asking directly about suicide do?', a:['It lowers distress and does not raise the risk', 'It plants the idea', 'It should be left to psychiatry', 'It is only for people who look sad'], c:0, why:'Studies show no increase in suicidal thoughts after asking, and many people feel relief.', w:['', 'Studies show that it does not.', 'Every clinician should ask.', 'Many people hide how they feel.']},
+      {q:'Which step has the best evidence of preventing a death in the coming weeks?', a:['A signed no-harm contract', 'A leaflet', 'A longer drug list', 'Making firearms and large medicine supplies hard to reach'], c:3, why:'Limiting access to lethal means works because many crises are brief. Contracts have no proven benefit.', w:['It has no proven effect and gives false safety.', 'It is not enough.', 'More drugs at home can add to the danger.', '']}]}),
 
   C8('x8_mania', 'psych', 'Bipolar mania: four nights without sleep and three new credit cards', {
     sum:'A week of high or irritable mood with little need for sleep; stop the antidepressant, treat with lithium or an antipsychotic',
@@ -118,8 +118,8 @@ export const MORE8 = [
       'Valproate harms an unborn child (spine defects, lower IQ): avoid it when pregnancy is possible. Lithium needs steady salt and fluids; NSAIDs, thiazides and ACE inhibitors raise the level.',
       'What else could it be? Stimulant or steroid use, high thyroid, delirium, frontal lobe disease, schizophrenia, ADHD (lifelong rather than episodic).'],
     tx:{steps:['stopAD', 'medPsy', 'sga', 'liMood'], ok:['lowStim', 'metab'], harm:['ssriAlone']},
-    q:[{q:'What best separates mania from ordinary insomnia?', a:['Snoring', 'Waking at 4 a.m.', 'Little sleep without feeling tired', 'Daytime naps'], c:2, why:'In mania the need for sleep falls. In insomnia the person wants sleep and is tired.'},
-      {q:'He starts lithium. Which common pill is most likely to push the level into the toxic range?', a:['Acetaminophen', 'Ibuprofen', 'Loratadine', 'Calcium carbonate'], c:1, why:'NSAIDs reduce the kidney blood flow that clears lithium. Thiazides and ACE inhibitors do the same.'}]}),
+    q:[{q:'What best separates mania from ordinary insomnia?', a:['Snoring', 'Waking at 4 a.m.', 'Little sleep without feeling tired', 'Daytime naps'], c:2, why:'In mania the need for sleep falls. In insomnia the person wants sleep and is tired.', w:['It suggests sleep apnea.', 'It is common in depression.', '', 'They show that the person is tired.']},
+      {q:'He starts lithium. Which common pill is most likely to push the level into the toxic range?', a:['Acetaminophen', 'Ibuprofen', 'Loratadine', 'Calcium carbonate'], c:1, why:'NSAIDs reduce the kidney blood flow that clears lithium. Thiazides and ACE inhibitors do the same.', w:['It does not change the level.', '', 'It does not change the level.', 'It does not change the level.']}]}),
 
   C8('x8_psychosis', 'psych', 'First episode of schizophrenia: voices and a frightened student', {
     sum:'Exclude a medical or drug cause, start one antipsychotic at low dose, and bring in an early psychosis team quickly',
@@ -131,8 +131,8 @@ export const MORE8 = [
       'If two good trials fail, clozapine is the drug that works best. It needs blood counts and attention to constipation and the heart muscle.',
       'What else could it be? Cannabis, stimulants or steroids, bipolar or depressive psychosis, autoimmune encephalitis (seizures, movements, fever), temporal lobe epilepsy, HIV, syphilis, Wilson disease.'],
     tx:{steps:['medPsy', 'sga', 'csc', 'metab'], ok:['benztro', 'askSui'], harm:['twoAP']},
-    q:[{q:'Two days after a dose of haloperidol his neck twists and his eyes roll upward. What do you give?', a:['More haloperidol', 'Lithium', 'Phenytoin', 'Benztropine or diphenhydramine'], c:3, why:'This is acute dystonia. An anticholinergic restores the balance with dopamine within minutes.'},
-      {q:'Which finding suggests autoimmune encephalitis rather than schizophrenia?', a:['Seizures and odd mouth movements with fever', 'Voices for 7 months', 'A flat face', 'Onset at age 20'], c:0, why:'NMDA receptor encephalitis in young people often starts with psychosis. Seizures, abnormal movements and autonomic swings give it away.'}]}),
+    q:[{q:'Two days after a dose of haloperidol his neck twists and his eyes roll upward. What do you give?', a:['More haloperidol', 'Lithium', 'Phenytoin', 'Benztropine or diphenhydramine'], c:3, why:'This is acute dystonia. An anticholinergic restores the balance with dopamine within minutes.', w:['It makes it worse.', 'It does not help.', 'It treats seizures. This is not a seizure.', '']},
+      {q:'Which finding suggests autoimmune encephalitis rather than schizophrenia?', a:['Seizures and odd mouth movements with fever', 'Voices for 7 months', 'A flat face', 'Onset at age 20'], c:0, why:'NMDA receptor encephalitis in young people often starts with psychosis. Seizures, abnormal movements and autonomic swings give it away.', w:['', 'It fits schizophrenia.', 'It fits schizophrenia.', 'It is the usual age.']}]}),
 
   C8('x8_anx', 'psych', 'Panic attacks and constant worry: four normal emergency visits', {
     sum:'Sudden peaks of fear on top of daily worry; one good work-up, an explanation, an SSRI and CBT',
@@ -144,8 +144,8 @@ export const MORE8 = [
       'Benzodiazepines work in minutes, but daily use brings dependence, falls and rebound. Never together with opioids if it can be avoided.',
       'What else could it be? Supraventricular tachycardia (starts and stops like a switch), overactive thyroid, asthma, pulmonary embolism, low glucose, pheochromocytoma, caffeine, alcohol withdrawal.'],
     tx:{steps:['ecgA', 'breath', 'ssri', 'cbt'], ok:['askSui'], harm:['benzoD']},
-    q:[{q:'Why do lips and fingers tingle in a panic attack?', a:['A small stroke', 'Low blood sugar', 'Fast breathing lowers carbon dioxide and free calcium', 'A pinched nerve'], c:2, why:'Alkalosis makes more calcium bind to albumin, so nerves fire more easily.'},
-      {q:'Which story points to SVT instead of panic?', a:['Fear comes first, then the pulse rises', 'It switches on and off abruptly at 180 a minute', 'It peaks in 10 minutes', 'It happens in crowds'], c:1, why:'A sudden start and stop with a very fast regular pulse suggests a re-entry circuit. A monitor worn at home can prove it.'}]}),
+    q:[{q:'Why do lips and fingers tingle in a panic attack?', a:['A small stroke', 'Low blood sugar', 'Fast breathing lowers carbon dioxide and free calcium', 'A pinched nerve'], c:2, why:'Alkalosis makes more calcium bind to albumin, so nerves fire more easily.', w:['It affects one side and does not come with fear and fast breathing.', 'It can feel the same, but it is normal here.', '', 'It affects one area only.']},
+      {q:'Which story points to SVT instead of panic?', a:['Fear comes first, then the pulse rises', 'It switches on and off abruptly at 180 a minute', 'It peaks in 10 minutes', 'It happens in crowds'], c:1, why:'A sudden start and stop with a very fast regular pulse suggests a re-entry circuit. A monitor worn at home can prove it.', w:['It fits panic.', '', 'It fits panic.', 'It fits panic.']}]}),
 
   C8('x8_ptsd', 'psych', 'PTSD after intensive care: nightmares about the ventilator', {
     sum:'Flashbacks, avoidance, dark mood and a body on guard for more than a month; about 1 in 5 ICU survivors',
@@ -157,8 +157,8 @@ export const MORE8 = [
       'Benzodiazepines do not help and may make it more likely.',
       'Prevention starts in the ICU: less deep sedation, less delirium, a diary, explaining what is real.'],
     tx:{steps:['pcl', 'tft', 'ssri'], ok:['diaryI', 'askSui'], harm:['benzoD']},
-    q:[{q:'What is the first-choice treatment for PTSD?', a:['Trauma-focused psychotherapy', 'Lorazepam each night', 'One group debriefing', 'An antipsychotic'], c:0, why:'Prolonged exposure, cognitive processing therapy and EMDR have the largest and longest effect.'},
-      {q:'Which ICU practice may lower the risk of PTSD?', a:['Deeper sedation', 'Physical restraints', 'No visitors', 'Light sedation, delirium prevention and an ICU diary'], c:3, why:'Delusional memories from deep sedation and delirium are a main driver.'}]}),
+    q:[{q:'What is the first-choice treatment for PTSD?', a:['Trauma-focused psychotherapy', 'Lorazepam each night', 'One group debriefing', 'An antipsychotic'], c:0, why:'Prolonged exposure, cognitive processing therapy and EMDR have the largest and longest effect.', w:['', 'It slows recovery and leads to dependence.', 'It does not help and can do harm.', 'It is not a first choice.']},
+      {q:'Which ICU practice may lower the risk of PTSD?', a:['Deeper sedation', 'Physical restraints', 'No visitors', 'Light sedation, delirium prevention and an ICU diary'], c:3, why:'Delusional memories from deep sedation and delirium are a main driver.', w:['It raises the risk.', 'They raise the risk and frighten the patient.', 'Family gives safety and orientation.', '']}]}),
 
   C8('x8_oud', 'psych', 'Opioid use disorder: treatment that starts today', {
     sum:'A treatable long-term illness; buprenorphine or methadone about halves the risk of death, so start at this visit',
@@ -170,8 +170,8 @@ export const MORE8 = [
       'Detox alone is dangerous: tolerance is lost, and the next dose can kill. Extended-release naltrexone needs 7 to 10 days without opioids first.',
       'Give naloxone to everyone. Test and treat HIV and hepatitis C, offer vaccines and clean supplies. In pregnancy: buprenorphine or methadone, not detox.'],
     tx:{steps:['oudDx', 'bupM', 'narcan'], ok:['methM', 'cbt', 'askSui'], harm:['detox']},
-    q:[{q:'What lowers her risk of death the most?', a:['A one-week detox', 'Buprenorphine or methadone, continued long term', 'Counseling before any medicine', 'Naltrexone today'], c:1, why:'Both medicines about halve deaths while they are taken. Naltrexone now would cause severe withdrawal.'},
-      {q:'A man with cancer takes morphine as prescribed. He needs a higher dose over time and feels ill if he misses one. Does he have opioid use disorder?', a:['Yes, severe', 'Yes, mild', 'No: tolerance and withdrawal are expected with prescribed use', 'Only if the urine test is positive'], c:2, why:'The diagnosis needs loss of control, craving or harm, not physical dependence alone.'}]}),
+    q:[{q:'What lowers her risk of death the most?', a:['A one-week detox', 'Buprenorphine or methadone, continued long term', 'Counseling before any medicine', 'Naltrexone today'], c:1, why:'Both medicines about halve deaths while they are taken. Naltrexone now would cause severe withdrawal.', w:['Tolerance is lost, and the danger of an overdose rises.', '', 'Waiting costs lives. Counseling can start at the same time.', 'It would cause severe withdrawal now.']},
+      {q:'A man with cancer takes morphine as prescribed. He needs a higher dose over time and feels ill if he misses one. Does he have opioid use disorder?', a:['Yes, severe', 'Yes, mild', 'No: tolerance and withdrawal are expected with prescribed use', 'Only if the urine test is positive'], c:2, why:'The diagnosis needs loss of control, craving or harm, not physical dependence alone.', w:['Loss of control, craving and harm are missing.', 'Loss of control, craving and harm are missing.', '', 'The test shows the drug that was prescribed.']}]}),
 
   C8('x8_an', 'psych', 'Anorexia nervosa with a heart rate of 34', {
     sum:'Starvation slows the heart and shrinks its muscle; monitor, feed stepwise, watch phosphate, involve the family',
@@ -183,8 +183,8 @@ export const MORE8 = [
       'One of the highest death rates in mental illness, from the heart and from suicide. Boys and people who are not thin can have it as well.',
       'What else could it be? Overactive thyroid, diabetes, celiac or Crohn disease, adrenal insufficiency (low sodium, high potassium), cancer, pregnancy.'],
     tx:{steps:['anAdm', 'anFeed', 'fbt'], ok:['askSui', 'ssri'], harm:['fluidB', 'bupr']},
-    q:[{q:'On day 3 of feeding she is weak and short of breath. What do you check first?', a:['TSH', 'Phosphate', 'Iron', 'Vitamin D'], c:1, why:'Phosphate falls when feeding restarts. Without it muscle, including the diaphragm and heart, cannot make ATP.'},
-      {q:'Why avoid bupropion in eating disorders with purging?', a:['It causes weight gain', 'It slows the heart', 'It raises potassium', 'It makes seizures more likely'], c:3, why:'It is contraindicated in bulimia and anorexia because of seizures.'}]}),
+    q:[{q:'On day 3 of feeding she is weak and short of breath. What do you check first?', a:['TSH', 'Phosphate', 'Iron', 'Vitamin D'], c:1, why:'Phosphate falls when feeding restarts. Without it muscle, including the diaphragm and heart, cannot make ATP.', w:['It does not change within 3 days.', '', 'It does not explain sudden weakness.', 'It does not explain sudden weakness.']},
+      {q:'Why avoid bupropion in eating disorders with purging?', a:['It causes weight gain', 'It slows the heart', 'It raises potassium', 'It makes seizures more likely'], c:3, why:'It is contraindicated in bulimia and anorexia because of seizures.', w:['It does the opposite.', 'It can make it faster.', 'It does not raise it.', '']}]}),
 
   C8('x8_cat', 'psych', 'Catatonia: silent, rigid and staring', {
     sum:'A treatable syndrome, not stubbornness; lorazepam test dose, then ECT, and no haloperidol',
@@ -196,8 +196,8 @@ export const MORE8 = [
       'Dopamine blockers can turn it into neuroleptic malignant syndrome. Hold them.',
       'What else could it be? Nonconvulsive seizures (EEG), NMDA receptor encephalitis, neuroleptic malignant syndrome, serotonin syndrome, locked-in state, stroke, severe Parkinson disease, delirium.'],
     tx:{steps:['bfcrs', 'lorCh', 'ect'], ok:['immob', 'medPsy'], harm:['apCat']},
-    q:[{q:'What is the best first test and treatment in one?', a:['Haloperidol 5 mg IM', 'Naloxone', 'Lorazepam 1 to 2 mg IV', 'Physostigmine'], c:2, why:'A clear response within minutes supports the diagnosis and starts the treatment.'},
-      {q:'He develops 103.1 °F (39.5 °C), rigidity and swings in blood pressure. What now?', a:['ECT and intensive care without delay, no antipsychotics', 'Add olanzapine', 'Wait a week', 'Oral antibiotics only'], c:0, why:'Malignant catatonia is deadly without treatment and responds to ECT. Look for infection at the same time.'}]}),
+    q:[{q:'What is the best first test and treatment in one?', a:['Haloperidol 5 mg IM', 'Naloxone', 'Lorazepam 1 to 2 mg IV', 'Physostigmine'], c:2, why:'A clear response within minutes supports the diagnosis and starts the treatment.', w:['It can make it worse.', 'It is for opioids.', '', 'It is for anticholinergic poisoning.']},
+      {q:'He develops 103.1 °F (39.5 °C), rigidity and swings in blood pressure. What now?', a:['ECT and intensive care without delay, no antipsychotics', 'Add olanzapine', 'Wait a week', 'Oral antibiotics only'], c:0, why:'Malignant catatonia is deadly without treatment and responds to ECT. Look for infection at the same time.', w:['', 'This group of drugs can make it deadly.', 'He can die within days.', 'An infection must be sought, but this does not treat the main problem.']}]}),
 
   C8('x8_adhd', 'psych', 'ADHD in an 8-year-old: bright, dreamy and falling behind', {
     sum:'Inattention or overactivity in two settings since before age 12; school support plus a stimulant',
@@ -209,8 +209,8 @@ export const MORE8 = [
       'Expect less appetite and later sleep. Ask about fainting, heart disease and sudden death in the family; a routine ECG is not needed without those.',
       'What else could it be? Poor sleep or sleep apnea, hearing or vision loss, learning disorder, anxiety, absence seizures (stares that cannot be interrupted), trauma, thyroid disease, lead.'],
     tx:{steps:['adhdS', 'behav', 'stim'], ok:['growth'], harm:['waitG']},
-    q:[{q:'How do absence seizures differ from daydreaming in ADHD?', a:['They last an hour', 'They stop when the name is called', 'They only occur in boring lessons', 'They cannot be interrupted, last seconds and may show eyelid flutter'], c:3, why:'A touch or a call ends a daydream. An absence seizure continues for 5 to 15 seconds and can strike in mid-sentence.'},
-      {q:'What is needed to make the diagnosis?', a:['A brain scan', 'Evidence of symptoms in at least two settings', 'A blood test', 'A trial of caffeine'], c:1, why:'It is a clinical diagnosis that uses reports from home and school. No scan or blood test shows it.'}]}),
+    q:[{q:'How do absence seizures differ from daydreaming in ADHD?', a:['They last an hour', 'They stop when the name is called', 'They only occur in boring lessons', 'They cannot be interrupted, last seconds and may show eyelid flutter'], c:3, why:'A touch or a call ends a daydream. An absence seizure continues for 5 to 15 seconds and can strike in mid-sentence.', w:['They are over within seconds.', 'That is what daydreams do.', 'They also come during play or in mid-sentence.', '']},
+      {q:'What is needed to make the diagnosis?', a:['A brain scan', 'Evidence of symptoms in at least two settings', 'A blood test', 'A trial of caffeine'], c:1, why:'It is a clinical diagnosis that uses reports from home and school. No scan or blood test shows it.', w:['It is normal in this disorder.', '', 'There is no such test.', 'It is not a test.']}]}),
 
   C8('x8_bppv', 'cn', 'Benign positional vertigo (BPPV): the room spins when rolling over', {
     sum:'Loose crystals in a balance canal; spinning for under a minute on moving the head; the Epley maneuver cures it',
@@ -222,8 +222,8 @@ export const MORE8 = [
       'Vestibular sedatives do not move crystals. They slow recovery and cause falls.',
       'What else could it be? Vestibular neuritis (constant for days), Ménière disease (hours, with hearing change), vestibular migraine, low blood pressure on standing, stroke of the cerebellum (cannot walk, constant).'],
     tx:{steps:['dixH', 'epley'], ok:['vRehab'], harm:['mecli']},
-    q:[{q:'Which duration fits BPPV?', a:['Under a minute', '20 minutes to 12 hours', '3 days', 'Constant for months'], c:0, why:'Seconds: BPPV. Hours: Ménière disease or migraine. Days: neuritis or stroke.'},
-      {q:'What is the best treatment?', a:['Meclizine for a month', 'Prednisone', 'The Epley maneuver', 'MRI, then wait'], c:2, why:'It moves the crystals out of the canal, often in a single visit.'}]}),
+    q:[{q:'Which duration fits BPPV?', a:['Under a minute', '20 minutes to 12 hours', '3 days', 'Constant for months'], c:0, why:'Seconds: BPPV. Hours: Ménière disease or migraine. Days: neuritis or stroke.', w:['', 'It suggests Ménière disease.', 'It suggests neuritis or a stroke.', 'It suggests another cause, such as a chronic balance problem.']},
+      {q:'What is the best treatment?', a:['Meclizine for a month', 'Prednisone', 'The Epley maneuver', 'MRI, then wait'], c:2, why:'It moves the crystals out of the canal, often in a single visit.', w:['It dulls the balance system and slows recovery.', 'There is no inflammation to treat.', '', 'A scan is not needed with a typical test.']}]}),
 
   C8('x8_men', 'cn', 'Ménière disease: spinning for hours with a roaring ear', {
     sum:'Attacks of vertigo for 20 minutes to 12 hours with low-pitch hearing loss, roaring and fullness in one ear',
@@ -235,8 +235,8 @@ export const MORE8 = [
       'Attacks tend to burn out over years, but hearing is slowly lost. Hearing aids and balance therapy help between attacks.',
       'What else could it be? Vestibular migraine (light sensitivity, hearing stable), BPPV (seconds), vestibular schwannoma, TIA of the brainstem, syphilis or autoimmune inner ear disease (both ears).'],
     tx:{steps:['audio', 'mriC', 'lowNa', 'itInj'], ok:['attackM', 'vRehab'], harm:['benzLT']},
-    q:[{q:'Which hearing loss is typical early in Ménière disease?', a:['High pitch in both ears', 'Low pitch in one ear', 'All pitches in both ears', 'A 4,000 Hz notch'], c:1, why:'The swollen membrane at the tip of the cochlea affects low pitches first. A 4,000 Hz notch is noise damage.'},
-      {q:'Why is gentamicin through the eardrum kept for late cases?', a:['It harms the kidneys at once', 'It does not work', 'It needs surgery', 'It destroys balance cells and can cost hearing'], c:3, why:'It stops attacks by silencing that ear. Hearing loss is the price in some.'}]}),
+    q:[{q:'Which hearing loss is typical early in Ménière disease?', a:['High pitch in both ears', 'Low pitch in one ear', 'All pitches in both ears', 'A 4,000 Hz notch'], c:1, why:'The swollen membrane at the tip of the cochlea affects low pitches first. A 4,000 Hz notch is noise damage.', w:['It is the pattern of aging.', '', 'It suggests another cause.', 'It is the pattern of noise.']},
+      {q:'Why is gentamicin through the eardrum kept for late cases?', a:['It harms the kidneys at once', 'It does not work', 'It needs surgery', 'It destroys balance cells and can cost hearing'], c:3, why:'It stops attacks by silencing that ear. Hearing loss is the price in some.', w:['Very little gets into the blood.', 'It works well against the attacks.', 'It is an injection in the office.', '']}]}),
 
   C8('x8_ssnhl', 'cn', 'Sudden hearing loss in one ear: not just wax', {
     sum:'An emergency missed every week: normal-looking ear, Weber to the good side, steroids within days',
@@ -248,8 +248,8 @@ export const MORE8 = [
       'MRI for everyone: about 1 to 3 in 100 have a vestibular schwannoma. No antivirals and no routine clotting tests.',
       'About a third to two thirds recover some hearing, mostly in the first 2 weeks.'],
     tx:{steps:['fork', 'audio', 'predE', 'mriE'], ok:['itInj'], harm:['waitE']},
-    q:[{q:'The right ear is suddenly deaf and Weber goes to the left. What does it mean?', a:['Wax on the right', 'Fluid behind the right drum', 'Inner ear or nerve loss on the right: start steroids', 'A normal test'], c:2, why:'Sound goes to the better cochlea in sensorineural loss. With wax it would go to the blocked right ear.'},
-      {q:'Which extra finding makes you call the stroke team?', a:['New vertigo with unsteady walking and a weak face', 'Ringing', 'A feeling of fullness', 'Age over 50'], c:0, why:'The AICA feeds both the inner ear and the side of the pons.'}]}),
+    q:[{q:'The right ear is suddenly deaf and Weber goes to the left. What does it mean?', a:['Wax on the right', 'Fluid behind the right drum', 'Inner ear or nerve loss on the right: start steroids', 'A normal test'], c:2, why:'Sound goes to the better cochlea in sensorineural loss. With wax it would go to the blocked right ear.', w:['Then the sound would go to the right.', 'Then the sound would go to the right.', '', 'One ear is deaf, so it is not normal.']},
+      {q:'Which extra finding makes you call the stroke team?', a:['New vertigo with unsteady walking and a weak face', 'Ringing', 'A feeling of fullness', 'Age over 50'], c:0, why:'The AICA feeds both the inner ear and the side of the pons.', w:['', 'It is common in ear disease.', 'It is common in ear disease.', 'It adds risk, but it is not an acute sign.']}]}),
 
   C8('x8_sbif', 'cord', 'Newborn with open spina bifida (myelomeningocele)', {
     sum:'The spine did not close by day 28 of pregnancy; protect the sac, close it early, watch the head, bladder and latex',
@@ -261,8 +261,8 @@ export const MORE8 = [
       'Lifelong: catheters to protect the kidneys, bowel routine, braces, skin checks. New weakness, back pain or a change in bladder means a tethered cord; new headache or sleepiness means a blocked shunt.',
       'Prevention: folic acid 0.4 mg a day for everyone who could become pregnant, 4 mg after an affected pregnancy. Avoid valproate.'],
     tx:{steps:['sacCare', 'latexF', 'sacClose', 'headUS'], ok:['cicSB', 'folicP'], harm:['sacAir']},
-    q:[{q:'How should the baby be placed and the sac covered?', a:['On the back with dry gauze', 'Face down, with a moist sterile dressing under plastic wrap', 'On the side, sac open to air', 'Sitting, with a tight bandage'], c:1, why:'It keeps the tissue moist and free of pressure, which protects the exposed nerves.'},
-      {q:'At age 9 he has back pain, a worse limp and new wetting. What is most likely?', a:['Growing pains', 'A cold', 'Constipation only', 'A tethered cord'], c:3, why:'Scar holds the cord down as the child grows. Always check the shunt as well.'}]}),
+    q:[{q:'How should the baby be placed and the sac covered?', a:['On the back with dry gauze', 'Face down, with a moist sterile dressing under plastic wrap', 'On the side, sac open to air', 'Sitting, with a tight bandage'], c:1, why:'It keeps the tissue moist and free of pressure, which protects the exposed nerves.', w:['The pressure hurts the nerves, and dry gauze sticks to them.', '', 'The tissue dries out.', 'Pressure hurts the nerves.']},
+      {q:'At age 9 he has back pain, a worse limp and new wetting. What is most likely?', a:['Growing pains', 'A cold', 'Constipation only', 'A tethered cord'], c:3, why:'Scar holds the cord down as the child grows. Always check the shunt as well.', w:['They do not cause a limp or wetting.', 'It has nothing to do with it.', 'It can add to the wetting, but it does not explain the limp.', '']}]}),
 
   C8('x8_cp', 'umn', 'Cerebral palsy: a toddler who walks on tiptoe', {
     sum:'A fixed injury of the early brain; the injury does not grow, but muscles and hips change as the child does',
@@ -274,6 +274,6 @@ export const MORE8 = [
       'Stiffness pulls joints out of shape: hip X-rays catch a hip that slides out before it hurts. Look for pain, epilepsy (about 1 in 3), vision, hearing, feeding and sleep problems.',
       'What else could it be? Hereditary spastic paraplegia, spinal cord lesion, leukodystrophy (skills are lost), dopa-responsive dystonia (worse in the evening, cured by levodopa), muscular dystrophy.'],
     tx:{steps:['hammer', 'cpTher', 'botoxC', 'hipX'], ok:['bacl'], harm:['hboC']},
-    q:[{q:'Why are the legs hit harder than the arms in a child born very early?', a:['The spinal cord is cut', 'Leg nerves are longer', 'Leg fibers pass closest to the ventricles', 'The arms are used more'], c:2, why:'Damage beside the ventricles reaches the leg fibers of the corticospinal tract first.'},
-      {q:'Which finding does NOT fit cerebral palsy?', a:['Losing words and steps he had last year', 'Tiptoe walking', 'Brisk reflexes', 'Normal understanding'], c:0, why:'The injury is fixed. Loss of skills points to a progressive or genetic disease.'}]}),
+    q:[{q:'Why are the legs hit harder than the arms in a child born very early?', a:['The spinal cord is cut', 'Leg nerves are longer', 'Leg fibers pass closest to the ventricles', 'The arms are used more'], c:2, why:'Damage beside the ventricles reaches the leg fibers of the corticospinal tract first.', w:['The injury is in the brain.', 'The length does not matter here.', '', 'Use does not explain it.']},
+      {q:'Which finding does NOT fit cerebral palsy?', a:['Losing words and steps he had last year', 'Tiptoe walking', 'Brisk reflexes', 'Normal understanding'], c:0, why:'The injury is fixed. Loss of skills points to a progressive or genetic disease.', w:['', 'It is typical.', 'It is typical.', 'It is common.']}]}),
 ];
