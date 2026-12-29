@@ -56,6 +56,8 @@ treatments, and last what to watch.
   (`x:mol/b2ar-2`: albuterol in its receptor). The names of the scenes and how many steps each has: `MOL` in `institution/live.js`. The line under the
   picture comes from `../molecules.txt` and is written there in plain words; the captions of the molecule window itself are too hard for a beginner.
   The last steps of a scene ("zoom out", "at the bedside") are less good to look at than the steps with the protein.
+  The box "What you see in the picture" comes from there too and changes with the picture the student opens, so do not describe the picture again in the text.
+  `x:mol/b1ar-2~norepi` is the same picture with the words for another medicine; the words after `~` must exist in `../molecules.txt`.
 
 Hands-on exercises: `institution/hands.js` drives a device panel that a simulator already has (defibrillator, ventilator, drips, dialysis
 settings), with `panel` the part of the simulator to show and `also` a second part above it. `institution/bench.js` holds the small working
