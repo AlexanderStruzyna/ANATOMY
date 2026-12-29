@@ -178,6 +178,13 @@ Only CC BY, CC BY-SA or CC0 pictures; credit them in the About text (`ui.js`) an
 
 Browsers keep every stamped file, so a changed file needs a new stamp everywhere it is asked for, and so does every module that imports it. If only `core.js` gets a new stamp, a returning visitor runs two copies of it and the simulator stops ("Cannot read properties of null"). After changing a module, run `python3 stamp.py <new number>` in the simulator's folder, then `python3 tools/check_stamps.py` from the root: it lists files that changed but kept their old stamp.
 
+## Questions: a reason for every choice (tools/quiz_check.mjs)
+
+- After a wrong pick the student reads why that choice is not the best answer, without being told the right one. After the right pick they read why it is right. `../deal.js` does this for every quiz (`QPICK` for one question, `QREVIEW` for the list at the end); do not build another one.
+- So every wrong choice needs a reason of its own: a short full sentence in plain words that never names the right answer. Where it goes: `<sim>/qx.js` 5th element `{1:…, 2:…, 3:…}`; `qbank.js` of digestive, renal, vascular 5th element `[…3]`, of endocrine and reproductive `ww:[…3]`; `musculoskeletal/quizbank.js` `w:[[choice, reason]…]`; `nervous-system/quiz.js` the same as 4th element; questions in nerve cases `w:[…4]` in the order of `a`, `''` at the right one; brain quiz (`index.html`, `cases*.js`, `mixlab.js`) 6th element `[…3]`; lessons: `tools/institution/skills/README.md`.
+- Run `node tools/quiz_check.mjs` after changing questions. It lists choices without a reason and reasons that name the right answer.
+- Add new questions at the END of a bank, and do not reword a question or its right answer: saved answers point to them.
+
 ## Bones: cuts, implants, casts and repairs (musculoskeletal/)
 The bones simulator draws every treatment on the real model. Which file does what:
 - `opening.js` `setWindow({...})`: the oval opening in skin and muscles over an injury. `bonecut.js`: bones cut open along the shaft or flat at any
