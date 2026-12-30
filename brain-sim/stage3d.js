@@ -276,30 +276,35 @@
     for (let i = 0; i < up; i++) { const q = E.find(x => x.kind === e.kind && x.b === e.a && !list.includes(x)); if (!q) break; list.unshift(q); e = q; }
     const pts = []; list.forEach(x => { for (let i = 0; i <= 14; i++) if (i || !pts.length) pts.push(x.curve.getPointAt(i / 14)); });
     const c = new THREE.CatmullRomCurve3(pts, false, 'centripetal'); c.arcLengthDivisions = 300; const lens = list.map(x => x.curve.getLength()), tot = lens.reduce((a, b) => a + b, 0);
-    return {c, list, tot, stop: (tot - lens[lens.length - 1] * (1 - (EI[id].len > 2 ? .12 : .4))) / tot, r: EI[id].r};
+    // w(u): how wide the vessel really is at the share u of the route (brainlook.js), with soft steps where one vessel goes over into the next
+    const end = []; lens.reduce((a, b) => { end.push((a + b) / tot); return a + b; }, 0); const w1 = u => { let k = 0; while (k < list.length - 1 && u > end[k]) k++; const a = k ? end[k - 1] : 0, e = list[k]; return e.r * BL.taper(e)(cl((u - a) / Math.max(1e-6, end[k] - a), 0, 1)); }, h = Math.min(.04, .18 / tot);
+    const w = u => (w1(cl(u - h, 0, 1)) + 2 * w1(cl(u, 0, 1)) + w1(cl(u + h, 0, 1))) / 4;
+    return {c, list, tot, w, stop: (tot - lens[lens.length - 1] * (1 - (EI[id].len > 2 ? .12 : .4))) / tot, r: EI[id].r};
   }
   // red cells streaming along a route, slowing and stacking up behind a blockage
   function stream(R, o) {
-    const n = phone() ? 70 : 130, m = cells(n, o.col || 0xd61f2c), P = []; for (let i = 0; i < n; i++) P.push({u: rnd(), a: rnd() * 6.28, k: Math.sqrt(rnd()), s: .8 + .4 * rnd()}); const p = v3(0, 0, 0), t = v3(0, 0, 0), s1 = v3(0, 0, 0), s2 = v3(0, 0, 0);
+    const n = phone() ? 70 : 130, m = cells(n, o.col || 0xa01322), P = []; for (let i = 0; i < n; i++) P.push({u: rnd(), a: rnd() * 6.28, k: Math.sqrt(rnd()), s: .8 + .4 * rnd()}); const p = v3(0, 0, 0), t = v3(0, 0, 0), s1 = v3(0, 0, 0), s2 = v3(0, 0, 0);
     return (lt, dt) => { const bl = o.block(lt), beat = o.col ? .5 : calm ? 1 : .6 + .9 * Math.pow(Math.max(0, Math.sin(lt * 7.5)), 3), v = 1.9 / R.tot * (o.speed || 1);
       P.forEach((a, i) => { let sp = v * a.s * beat; if (bl > .5) { const d = R.stop - .02 - a.u; if (d < 0) sp = 0; else sp *= cl(d * 5, 0, 1) * .55; } a.u += dt * sp; if (a.u > 1) a.u -= 1;
         const gone = bl > .5 && a.u > R.stop + .005; if (gone) { put(m, i, HID, .001, 0); if (o.block(lt + 1) < .5) a.u = rnd(); return; }
-        R.c.getPointAt(cl(a.u, 0, .999), p); R.c.getTangentAt(cl(a.u, 0, .999), t); s1.set(0, 1, 0).cross(t).normalize(); s2.crossVectors(t, s1); const rr = R.r * .72 * a.k; p.addScaledVector(s1, Math.cos(a.a + lt * .4) * rr).addScaledVector(s2, Math.sin(a.a + lt * .4) * rr); put(m, i, p, Math.min(.07, R.r * .36), lt * 3 + i); }); m.instanceMatrix.needsUpdate = true; };
+        R.c.getPointAt(cl(a.u, 0, .999), p); R.c.getTangentAt(cl(a.u, 0, .999), t); s1.set(0, 1, 0).cross(t).normalize(); s2.crossVectors(t, s1); const wd = R.w(cl(a.u, 0, 1)), rr = wd * .74 * a.k; p.addScaledVector(s1, Math.cos(a.a + lt * .4) * rr).addScaledVector(s2, Math.sin(a.a + lt * .4) * rr); put(m, i, p, Math.min(.07, wd * .36), lt * 3 + i); }); m.instanceMatrix.needsUpdate = true; };
   }
-  // the artery wall as wet glass so the cells inside can be seen
-  function glass(R) { const g = new THREE.TubeGeometry(R.c, 140, R.r * 1.12, 18, false), m = new THREE.MeshPhysicalMaterial({color: 0xf0a6ae, roughness: .18, clearcoat: 1, clearcoatRoughness: .1, transparent: true, opacity: .3, side: THREE.DoubleSide, depthWrite: false}); const o = new THREE.Mesh(g, m); o.renderOrder = 1310; o.frustumCulled = false; FX.add(o); return o; }
+  // the wall as wet glass so the cells inside can be seen; the solid vessels of the route are away meanwhile
+  let GLASS = null;
+  const glassy = on => { if (GLASS) for (const e of GLASS) e.mesh.visible = !on; };
+  function glass(R, col) { const g = BL.tube(R.c, u => R.w(u) * 1.03, {sides: phone() ? 16 : 24, fine: .07}), m = new THREE.MeshPhysicalMaterial({color: col || 0xb04a56, roughness: .3, clearcoat: .7, clearcoatRoughness: .15, transparent: true, opacity: .36, side: THREE.DoubleSide, depthWrite: false}); const o = new THREE.Mesh(g, m); o.userData.look = 'none'; o.renderOrder = 1310; o.frustumCulled = false; FX.add(o); GLASS = R.list; glassy(1); return o; }
   function lumpGeo(r, sd) { const g = new THREE.IcosahedronGeometry(r, 4), a = g.attributes.position, p = v3(0, 0, 0); for (let i = 0; i < a.count; i++) { p.fromBufferAttribute(a, i); const n = p.clone().normalize(), k = 1 + .14 * Math.sin(n.x * 5 + sd) * Math.cos(n.y * 6 + sd) + .07 * Math.sin(n.z * 13 + n.x * 9); a.setXYZ(i, p.x * k, p.y * k, p.z * k); } g.computeVertexNormals(); { const N = g.attributes.normal, M = new Map(), K = []; for (let i = 0; i < a.count; i++) { const k = [a.getX(i), a.getY(i), a.getZ(i)].map(v => Math.round(v / r * 1e4)).join(); let s = M.get(k); if (!s) M.set(k, s = [0, 0, 0]); K.push(s); s[0] += N.getX(i); s[1] += N.getY(i); s[2] += N.getZ(i); } for (let i = 0; i < a.count; i++) { const q = K[i], l = Math.hypot(...q) || 1; N.setXYZ(i, q[0] / l, q[1] / l, q[2] / l); } } return g; }
   // a clot that rides the stream and lodges at the blockage (dark red with paler fibrin)
   function embolus(R, o) {
     const m = new THREE.Mesh(lumpGeo(R.r * .98, 3), new THREE.MeshPhysicalMaterial({color: 0x5c1019, roughness: .42, clearcoat: .7, clearcoatRoughness: .25})); m.renderOrder = 1305; FX.add(m); const p = v3(0, 0, 0), t = v3(0, 0, 0);
-    return lt => { const u = o.at(lt); if (u == null) { m.visible = false; return; } m.visible = true; const k = o.size ? o.size(lt) : 1; R.c.getPointAt(cl(u, 0, .995), p); R.c.getTangentAt(cl(u, 0, .995), t); m.position.copy(p); m.quaternion.setFromUnitVectors(v3(0, 0, 1), t); m.scale.set(k, k, 1.7 * k); if (u < R.stop - .01) m.rotateZ(lt * 2); };
+    return lt => { const u = o.at(lt); if (u == null) { m.visible = false; return; } m.visible = true; const k = o.size ? o.size(lt) : 1; R.c.getPointAt(cl(u, 0, .995), p); R.c.getTangentAt(cl(u, 0, .995), t); m.position.copy(p); m.quaternion.setFromUnitVectors(v3(0, 0, 1), t); const q = k * Math.min(1, R.w(u) / R.r); m.scale.set(q, q, 1.7 * q); if (u < R.stop - .01) m.rotateZ(lt * 2); };
   }
   function stent(R, o) { const pts = [], n = 6; const g = new THREE.Group(); const m = new THREE.MeshStandardMaterial({color: 0xcfd6dc, metalness: .9, roughness: .25}); const L = Math.min(.12, .9 / R.tot);
-    for (let k = 0; k < n; k++) for (const dir of [1, -1]) { const q = []; for (let i = 0; i <= 30; i++) { const u = cl(R.stop - L + 2 * L * i / 30, .001, .999), p = R.c.getPointAt(u), t = R.c.getTangentAt(u), s1 = v3(0, 1, 0).cross(t).normalize(), s2 = v3(0, 0, 0).crossVectors(t, s1), a = k / n * 6.283 + dir * i * .34; q.push(p.addScaledVector(s1, Math.cos(a) * R.r * .9).addScaledVector(s2, Math.sin(a) * R.r * .9)); } g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q), 60, .012, 5), m)); }
+    for (let k = 0; k < n; k++) for (const dir of [1, -1]) { const q = []; for (let i = 0; i <= 30; i++) { const u = cl(R.stop - L + 2 * L * i / 30, .001, .999), p = R.c.getPointAt(u), t = R.c.getTangentAt(u), s1 = v3(0, 1, 0).cross(t).normalize(), s2 = v3(0, 0, 0).crossVectors(t, s1), a = k / n * 6.283 + dir * i * .34; const rs = R.w(u) * .94; q.push(p.addScaledVector(s1, Math.cos(a) * rs).addScaledVector(s2, Math.sin(a) * rs)); } g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q), 60, .012, 5), m)); }
     FX.add(g); return lt => { const k = o.at(lt); g.visible = k > 0; g.traverse(x => { if (x.isMesh) { x.geometry.setDrawRange(0, Math.floor(x.geometry.index.count * cl(k, 0, 1))); } }); }; }
   // a soft halo that marks a target
   function halo(p, r, col = 0x7fe3ff) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: .16, depthWrite: false, depthTest: false})); m.renderOrder = 1295; m.position.copy(p); FX.add(m); return lt => { const k = (lt * .7) % 1; m.scale.setScalar(r * (1 + (calm ? 0 : .35 * k))); m.material.opacity = calm ? .16 : .24 * (1 - k); }; }
-  function clearFx() { for (const o of [...FX.children]) { FX.remove(o); o.traverse(x => { if (x.geometry && !(B3 && x.geometry === B3.rbc)) x.geometry.dispose(); if (x.material) x.material.dispose(); }); } }
+  function clearFx() { glassy(0); GLASS = null; for (const o of [...FX.children]) { FX.remove(o); o.traverse(x => { if (x.geometry && !(B3 && x.geometry === B3.rbc)) x.geometry.dispose(); if (x.material) x.material.dispose(); }); } }
 
   // ---------------------------------------------------------------- labels, arrows and the status strip
   const css = document.createElement('style'); css.textContent = `
@@ -471,7 +476,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
     if (S.kind === 'ischemic' && (S.occl || []).length) {
       const id = S.occl.find(x => /M1|ICA$|ICAt|BA/.test(x)) || S.occl[0], R = route(id, 3), P = R.c.getPointAt(R.stop), up = R.c.getPointAt(Math.max(0, R.stop - .16)), arr = .45 * 6, thr = /LM1s|lac|lsa|th0|pon/.test(id);
       const w = id[1] === '_' ? (id[0] === 'L' ? 1 : -1) : 0, post = /BA|VA|PICA|AICA|SCA|P1|P2|pon|th/.test(id);
-      return {view: {th: post ? .5 * (w || 1) : .45 * (w || 1), ph: post ? 1.75 : 2.0, half: Math.max(1.9, R.r * 9), tg: P.clone().lerp(up, .35), op: .05, on: 'art'}, glassy: R, segs: [
+      return {view: {th: post ? .5 * (w || 1) : .45 * (w || 1), ph: post ? 1.75 : 2.0, half: Math.max(1.9, R.r * 9), tg: P.clone().lerp(up, .35), op: .05, on: 'art'}, segs: [
         {d: 6, t: [0, 0], amp: [0, 0], pre: 1, say: thr ? 'Blood flows through the small artery until a clot closes it' : 'A clot travels up the artery and lodges where it narrows'}, {d: 2.5, t: [0, 12], amp: [1, 1], say: 'Flow stops at the clot. Nothing gets past it'},
         {d: 8, t: [12, sp[1]], amp: [1, 1], say: 'The brain it feeds starves: gold is at risk, magenta has died', view: Object.assign(V.close(I.L, 6.6, 1, 'art'), {cortv: 1, drift: .12})}],
         labels: [{n: EI[id].label.replace(/^./, c => c.toUpperCase()), p: () => R.c.getPointAt(Math.max(0, R.stop - .1)), t: 'Pulsing blood', until: 8.5, cut: false}, {n: 'Clot', p: () => P, t: 'Blocks the artery', key: 1, at: 5.5, until: 8.5, cut: false}, ...I.defs.slice(0, 3).map(d => ({n: d.name.replace(/^./, c => c.toUpperCase()), p: () => regAt(REG.findIndex(r => (r.side === 'M' ? '' : SN[r.side] + ' ') + r.name.charAt(0).toLowerCase() + r.name.slice(1) === d.name)), t: d.list[0], at: 11.5, cut: false}))],
@@ -497,7 +502,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
     if (S.kind === 'venous') {
       const id = S.thromb[Math.floor(S.thromb.length / 2)], R = route(id, 2), P = R.c.getPointAt(R.stop); const [th, ph] = out(P);
       return {view: {th, ph: cl(ph, .5, 2), half: 3.4, tg: P.clone(), op: .3, on: 'vein', cortv: 1}, noflow: 1, segs: [{d: 5, t: [0, 0], amp: [1, 1], say: 'Slow, dark blood drains from the brain through the sinus'}, {d: 3, t: [0, 4], amp: [1, 1], say: 'A clot forms and blocks the way out'}, {d: 7, t: [4, I.sp[1]], amp: [1, 1], say: 'Blood backs up behind it: the brain swells and can bleed', view: Object.assign(V.whole(th, cl(ph, .6, 1.3), 'vein', 1), {cortv: 1, drift: .1})}],
-        labels: [{n: EI[id].label.replace(/^./, c => c.toUpperCase()), p: () => R.c.getPointAt(.2), t: 'Drains the brain', cut: false, until: 8}, {n: 'Clot', p: () => P, key: 1, t: 'Blocks the drainage', at: 4.5, cut: false}, {n: 'Congested brain', p: () => I.L, t: 'Pressure rises in the veins', at: 10, cut: false}], fx: () => [stream(R, {block: lt => lt > 4.6 ? 1 : 0, col: 0x5a2a6e, speed: .35}), embolus(R, {at: () => R.stop, size: lt => cl((lt - 1.5) / 3.2, .02, 1)})]};
+        labels: [{n: EI[id].label.replace(/^./, c => c.toUpperCase()), p: () => R.c.getPointAt(.2), t: 'Drains the brain', cut: false, until: 8}, {n: 'Clot', p: () => P, key: 1, t: 'Blocks the drainage', at: 4.5, cut: false}, {n: 'Congested brain', p: () => I.L, t: 'Pressure rises in the veins', at: 10, cut: false}], fx: () => [glass(R, 0x7a6596) && stream(R, {block: lt => lt > 4.6 ? 1 : 0, col: 0x3f1c4c, speed: .35}), embolus(R, {at: () => R.stop, size: lt => cl((lt - 1.5) / 3.2, .02, 1)})]};
     }
     if (S.kind === 'watershed') return {view: Object.assign(V.whole(I.L.x < 0 ? -.75 : .75, .95, 'art', 1), {cortv: 1, drift: .15}), segs: [{d: 2, t: [0, 0], amp: [1, 1], say: 'Blood pressure falls everywhere at once'}, {d: 8, t: [0, I.sp[1]], amp: [1, 1], say: 'The border zones between two arteries lie furthest downstream and fail first'}], labels: I.defs.slice(0, 3).map((d, i) => ({n: d.name.replace(/^./, c => c.toUpperCase()), p: () => regAt(REG.findIndex(r => (r.side === 'M' ? '' : SN[r.side] + ' ') + r.name.charAt(0).toLowerCase() + r.name.slice(1) === d.name)), t: d.list[0], at: 5 + i * .5, cut: false}))};
     if (S.kind === 'hern' || (S.kind === 'tbi' && S.type === 'dai')) return pressAct(I, 'The whole brain swells inside a closed skull');
@@ -662,7 +667,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
     st.fx = safe(() => a.fx ? a.fx() : [], []) || []; mkLabels(a); st.f = freeRect(); camTo(a.view, 1.6);
   }
   // devices and herniation arrows switch layers on by themselves: put the act's own choice back
-  function look2(v) { const L = ' ' + (v.on || '') + ' '; for (const k of ['skull', 'dura', 'hern', 'labels', 'land']) if (G[k]) { const w = L.includes(' ' + k + ' '); if (G[k].visible !== w) setLayer(k, w); } if (G.dev) G.dev.visible = true; if (st.act && st.act.glassy) for (const e of st.act.glassy.list) e.mesh.visible = !st.act.glassOn; }
+  function look2(v) { const L = ' ' + (v.on || '') + ' '; for (const k of ['skull', 'dura', 'hern', 'labels', 'land']) if (G[k]) { const w = L.includes(' ' + k + ' '); if (G[k].visible !== w) setLayer(k, w); } if (G.dev) G.dev.visible = true; glassy(1); }
   function redo(force) { try { paint(); applyMass(!!force); if (force) paint(); if (clipFlip) clipPlane.set(...clipFlip); } catch (e) { console.warn('stage3d', e); } st.drawn = performance.now(); }
   function stop(o = {}) {
     if (!st.on) return; st.on = false; st.act = null; st.g = null; st.amp = 1; st.fx = []; clearFx(); IC = {}; VF.got = null; safe(vfClear); clipFlip = null; document.body.classList.remove('s3on'); lay.style.display = 'none';
@@ -683,7 +688,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
     if (!moved && !st.force && st.rough && now - st.drawn > 120) st.force = 1;
     if ((moved || st.force) && (st.force || now - st.drawn > Math.min(300, Math.max(gap, (st.cost || 0) * 1.6)))) { st.g.t = t; st.amp = amp; const c0 = performance.now(), fast = moved && !st.force; window.__massFast = fast ? 1 : 0; st.rough = fast; try { redo(!!st.force); } finally { window.__massFast = 0; } st.cost = performance.now() - c0; st.force = 0; look2(st.vw || a.view); if (st.act.noflow && G.flow) G.flow.visible = false; }
     if (clipFlip && !clipPlane.normal.equals(clipFlip[0])) clipPlane.set(...clipFlip);
-    camTick(dt); camUpdate(); camera.updateMatrixWorld(); for (const f of st.fx) safe(() => f(lt, dt)); strip(a, s, lt); drawLabels(a, lt, s); vfTick(now);
+    glassy(1); camTick(dt); camUpdate(); camera.updateMatrixWorld(); for (const f of st.fx) safe(() => f(lt, dt)); strip(a, s, lt); drawLabels(a, lt, s); vfTick(now);
   })();
   const loose = () => { if (st.on) { st.free = true; st.cam = null; } };
   canvas.addEventListener('pointerdown', loose); canvas.addEventListener('wheel', loose, {passive: true});
