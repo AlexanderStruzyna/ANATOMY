@@ -6,7 +6,7 @@ import {makeBody} from '../cutbody.js?v=330';
 import {makeWhy} from '../cutfx.js?v=330';
 import {THREE, S as SIM} from './core.js?v=780';
 import {OrbitControls} from './OrbitControls.js?v=780';
-import {CUT} from './cutspecs.js?v=780';
+import {CUT} from './cutspecs.js?v=782';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const rich = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(/ *\/\/ */).map((p, i, a) => a.length > 1 ? `<p>${p}</p>` : p).join('');   // **bold** and // for a new paragraph (tools/cellview/words/cuts.txt)
