@@ -1,0 +1,3 @@
+# fp.sh "query" [n] : PMC open full texts for a query (id, year, title)
+ids=$(curl -s -G "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi" --data-urlencode "db=pmc" --data-urlencode "retmax=${2:-5}" --data-urlencode "sort=relevance" --data-urlencode "term=$1" | grep -oP '(?<=<Id>)\d+' | paste -sd,); sleep .4
+curl -s "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pmc&id=$ids" | tr '\n' ' ' | grep -oP '<DocSum>.*?</DocSum>' | while read -r d; do echo "PMC$(echo "$d" | grep -oP '(?<=<Id>)\d+') $(echo "$d" | grep -oP '(?<=Name="PubDate" Type="String">)[^<]*' | cut -c1-4) $(echo "$d" | grep -oP '(?<=Name="Title" Type="String">)[^<]*' | cut -c1-110)"; done
