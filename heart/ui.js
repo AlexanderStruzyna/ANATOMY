@@ -1,9 +1,9 @@
 import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, mitralShape, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=800';
 import * as LES from './lesion3d.js?v=800';
 import * as __C from './core.js?v=800'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=800';
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=806';
 import {RX, DX} from './explain.js?v=800';
-import {SCEN, GROUPS} from './scen.js?v=802';
+import {SCEN, GROUPS} from './scen.js?v=806';
 import {PT} from './patients.js?v=802';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
@@ -17,9 +17,9 @@ import * as FLOW from './flow.js?v=800';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=800';
 import {IMG} from './images.js?v=800';
 import {STUDY} from './study.js?v=800';
-import * as L3 from './leads3d.js?v=800';
+import * as L3 from './leads3d.js?v=806';
 import {PEARL, together} from './pearls.js?v=800';
-import {LEADDIR, leadOf} from './rhythm.js?v=800';
+import {LEADDIR, leadOf} from './rhythm.js?v=806';
 import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=800';
 import * as CL from './clot.js?v=800';
 import * as HS from './sounds.js?v=800';
@@ -162,6 +162,7 @@ import('./core.js?v=800').then(m => m.on('error', showErr));
     if (now > half.until) { const h = half.on ? ft > 0.0185 : ft > 0.03; if (h !== half.on) { half.on = h; half.until = now + 5000; } }
     // where real3d.js draws, it keeps the pace by drawing a little softer instead, and every picture shows the beating heart
     if (half.on && !(now - (get().renderer.__r3dPace || -1e9) < 1000) && (++fc & 1)) skipNextRender();
+    if (document.documentElement.classList.contains('g-pic')) skipNextRender();   // a lesson shows only the step picture: the hidden model takes no time from it
     if (playing) { eng.step(dt * speed); U.uT.value = eng.t; }
     frame(playing ? dt * speed : 0, dt);
     mt += dt; if (mt > 0.5) { mt = 0; mon.measure(); }
@@ -171,7 +172,9 @@ import('./core.js?v=800').then(m => m.on('error', showErr));
   LES.build(cutDefs()['4ch']); setTimeout(warm, 1500);
   // nerves, outer vessels and lymph nodes around the heart stay out of cutaways and case views (their switch brings them back)
   window.__X3D.hideGroups = g => S.quiet ? window.MORE3D.groups.map(x => x.id) : S.cut.on || walking() || window.__ekg?.on ? ['nerve', 'ves'] : cur && cur.id !== 'normal' ? ['nerve', 'ves'].filter(k => g[k] !== true) : null;
-  window.__ex = EX; window.__sim = {runState:(st, first) => { applyState(Object.assign({st:null, mods:{}, vis:{}, dev:[], layers:{}, show:{}, lead:'II'}, st), first); target.qa = 0; target.qv = 0; hdTable(); }, restoreCase:() => { if (!cur) return; const st = stateOf(cur, curTx); applyState(st); hdTable(st); }, dropFocus:() => { clearFocus(); closePick(); $('#explain')?.classList.remove('on'); }, get curTx() { return curTx; }, setCond:v => { S.layer.cond = v; EX.showCond(v); syncLayerUI(); }, showLayer:k => { S.layer[k] = true; applyVis(); syncLayerUI(); }, callouts, caption, walkSync:v => { walkSync = v; if (v) $('#explain')?.classList.remove('on'); }, LES, snap, goPart:n => goPart(n), restore, shock, FLOW, flowLook, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, makeDrag, explain, mon,
+  // a rhythm of its own for a drawn picture (walkheart.js): the same beats, leads and movement as the monitor. o: rhythm, hr, st, mods, or a case with its treatment
+  const newRhythm = o => { const e = new Engine(); if (o.id) { const c = SCEN.find(s => s.id === o.id), s = c && stateOf(c, o.tx ?? -1); if (s) o = Object.assign({}, s, o.hr ? {hr:o.hr} : {}); } const r = RHYTHMS[o.rhythm] || EKX[o.rhythm] ? o.rhythm : 'nsr'; e.set({rhythm:r, hr:o.hr, st:o.st ? ST_SETS[o.st] : {}, mods:Object.assign({}, o.mods), prefill:true}); return e; };
+  window.__ex = EX; window.__sim = {newRhythm, runState:(st, first) => { applyState(Object.assign({st:null, mods:{}, vis:{}, dev:[], layers:{}, show:{}, lead:'II'}, st), first); target.qa = 0; target.qv = 0; hdTable(); }, restoreCase:() => { if (!cur) return; const st = stateOf(cur, curTx); applyState(st); hdTable(st); }, dropFocus:() => { clearFocus(); closePick(); $('#explain')?.classList.remove('on'); }, get curTx() { return curTx; }, setCond:v => { S.layer.cond = v; EX.showCond(v); syncLayerUI(); }, showLayer:k => { S.layer[k] = true; applyVis(); syncLayerUI(); }, callouts, caption, walkSync:v => { walkSync = v; if (v) $('#explain')?.classList.remove('on'); }, LES, snap, goPart:n => goPart(n), restore, shock, FLOW, flowLook, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, makeDrag, explain, mon,
     study:id => STUDY[id], showStage:i => showStage(i), setFlow:on => setFlow(on, true), zoomAt:k => zoomAt(k), focusKey:() => PEARL.case[cur?.id]?.focus, focusOn:(k, l, quiet) => focusOn(k, l, true, quiet),
     get st() { return lastState; }, get cur() { return cur; }, get vit() { return dripVit || medVit || lastState?.vit; }, get paOn() { return paOn; }, removePA:() => { paOn = false; showAllDev(lastState?.dev || []); mon.paMode = null; mon.resize(); }, step:(n, live) => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); if (live) { const mm = eng.mech(eng.t); mm.sys = mm.open > 0; flowStep(1 / 60, mm); } } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
 })();
@@ -256,7 +259,7 @@ function chip(extra) { const c = cur ? cur.title : ''; $('#chip').textContent = 
 function buildTools() {
   const box = $('#tools');
   const play = el('button', {class:'btn', 'aria-pressed':'true', on:{click:() => { playing = !playing; play.setAttribute('aria-pressed', playing); play.textContent = playing ? 'Beating' : 'Paused'; }}}, 'Beating');
-  const sp = el('select', {'aria-label':'Speed', class:'btn', on:{change:e => speed = +e.target.value}}, el('option', {value:1}, 'Real time'), el('option', {value:0.5}, 'Half speed'), el('option', {value:0.2}, 'Slow motion'));
+  const sp = el('select', {'aria-label':'Speed', class:'btn', on:{change:e => speed = +e.target.value}}, el('option', {value:1}, 'Real time'), el('option', {value:0.5}, 'Half speed'), el('option', {value:0.35}, 'Slow motion'));
   const see = el('button', {class:'btn', id:'bsee', 'aria-pressed':'false', title:'Make the heart muscle glassy so you can see the valves, conduction system and devices inside', on:{click:() => toggleSee()}}, 'See-through');
   const lab = el('button', {class:'btn', 'aria-pressed':'true', on:{click:() => { labelsOn = !labelsOn; lab.setAttribute('aria-pressed', labelsOn); }}}, 'Labels');
   const tc = el('button', {class:'btn', 'aria-pressed':'false', title:'Color each chamber and use red/blue for oxygenated and deoxygenated vessels', on:{click:() => { S.teach = !S.teach; tc.setAttribute('aria-pressed', S.teach); applyVis(); }}}, 'Teaching colors');

@@ -18,10 +18,12 @@
   function pic(n) { let i = H4[n]; if (!i) { i = H4[n] = new Image(); i.decoding = 'async'; i.src = 'img/h4/' + n + '.webp?v=2'; } return i.complete && i.naturalWidth ? i : null; }
   let SIL = null;
   function sil() { if (SIL) return SIL; const im = pic('n'); if (!im) return null; const CELL = im.naturalWidth / 3; SIL = {}; for (const [k, col] of [['fluid', '#d9b45e'], ['sac', '#efe3bd']]) { const c = document.createElement('canvas'); c.width = c.height = CELL; const x = c.getContext('2d'); x.drawImage(im, 0, 0, CELL, CELL, 0, 0, CELL, CELL); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, CELL, CELL); SIL[k] = c; } return SIL; }
-  function beat(c, im, A, V) {   // the two nearest moments of the beat, blended
+  function beat(c, im, A, V) {   // the two nearest moments of the beat, blended. The atria let go while the ventricles begin to squeeze, so nothing jumps between the two
     const CELL = im.naturalWidth / 3, cell = i => c.drawImage(im, (i % 3) * CELL, Math.floor(i / 3) * CELL, CELL, CELL, -OX * K4, -OY * K4, K4, K4), a0 = c.globalAlpha;
-    const f = V > 0 ? Math.min(.999, V) * 5 : Math.min(.999, A) * 2, i = Math.floor(f), at = j => V > 0 ? (j ? 2 + j : 0) : j;
-    cell(at(i)); if (f - i > .03) { c.globalAlpha = a0 * (f - i); cell(at(i + 1)); c.globalAlpha = a0; }
+    const put = (i, a) => { if (a < .012) return; c.globalAlpha = a0 * Math.min(1, a); cell(i); c.globalAlpha = a0; };
+    const v = clamp(V, 0, .999) * 5, i = Math.floor(v), f = v - i;
+    if (i > 0) { put(2 + i, 1); put(3 + i, f); return; }
+    const a = clamp(A, 0, .999) * 2, j = Math.floor(a); put(j, 1); put(j + 1, a - j); put(3, f);
   }
   function look4(p) {
     const d = p.dil || [0, 0, 0, 0], L = [];
@@ -31,9 +33,9 @@
     return L.sort((a, b) => b[1] - a[1])[0] || ['n', 1];
   }
   function heart4(G, cx, cy, s, p = {}) {
-    const c = G.ctx, hr = p.rate || 72, ph = G.turn('h4', hr / 60) % 1, sys = ph > .12 && ph < .45 ? Math.sin((ph - .12) / .33 * Math.PI) : 0, atr = ph < .12 ? Math.sin(ph / .12 * Math.PI) : 0;
+    const c = G.ctx, hr = p.rate || 72, mm = heartNow(G, hr, p.qa), sys = mm.V, atr = mm.A;
     if (cx >= 280 && cx <= 380) cx = Math.min(cx, 290); if (G.clean && cy > 300 && cy < 350) { cy = 306; s = Math.max(s, .98); }   // leaves the right half for the readings
-    const kin = p.kin ?? 1, V = sys * (kin < .15 ? kin : .3 + .7 * kin), A = p.qa ? .3 + .1 * Math.sin(G.t * 21) + .07 * Math.sin(G.t * 13) : atr;
+    const kin = p.kin ?? 1, V = sys * (kin < .15 ? kin : .3 + .7 * kin), A = p.qa ? .3 + .1 * Math.sin(G.t * 21) + .07 * Math.sin(G.t * 13) : atr;   // fibrillating atria only quiver
     c.save(); c.translate(cx, cy); c.scale(s, s);
     // fluid or a thick sac around the heart: the outline of the heart itself, a little larger
     const around = (k, z, a) => { const S = sil(); if (!S) return; c.save(); c.globalAlpha *= a; c.scale(z, z); c.drawImage(S[k], -OX * K4, -OY * K4, K4, K4); c.restore(); };
@@ -68,54 +70,27 @@
   }
   // things drawn on top of a heart asked for at 330, cy, s: moved to where heart4 really puts it
   const on4 = (G, s, cy = 330) => { const cl = G.clean && cy > 300 && cy < 350, S = cl ? Math.max(s, .98) : s, c = G.ctx; c.translate(290, cl ? 306 : cy); c.scale(S / s, S / s); c.translate(-330, -cy); };
-  // ECG strip: pattern keys
-  function ecgFn(k, hr, G) {
-    const run = G.turn('ecg' + k, .5 * hr / 60);   // beats that have scrolled past
-    const beat = (ph, o = {}) => {
-      let v = 0; const pw = o.noP ? 0 : (ph > .0 && ph < .08 ? Math.sin(ph / .08 * Math.PI) * .12 : 0);
-      const qs = o.pr || .16, qw = o.wide ? .1 : .05;
-      if (ph > qs && ph < qs + qw) { const u = (ph - qs) / qw; v = o.wide ? Math.sin(u * Math.PI) * .9 * (o.neg ? -1 : 1) : (u < .3 ? -.1 : u < .6 ? 1 : -.25); }
-      const st = o.st || 0, tw = o.peak ? .55 : o.inv ? -.2 : .22, tq = o.qt || .4;
-      if (ph >= qs + qw && ph < qs + qw + .08) v = st;
-      if (ph >= qs + qw + .08 && ph < qs + tq) v = st * (1 - (ph - qs - qw - .08) / (tq - qw - .08)) + Math.sin((ph - qs - qw - .08) / (tq - qw - .08) * Math.PI) * tw;
-      if (o.u && ph > qs + tq + .02 && ph < qs + tq + .12) v += Math.sin((ph - qs - tq - .02) / .1 * Math.PI) * .1;
-      if (o.delta && ph > qs - .04 && ph < qs) v += (ph - qs + .04) / .04 * .3;
-      if (o.osb && ph >= qs + qw && ph < qs + qw + .04) v += .35;
-      return v + pw;
-    };
-    return u => {
-      const tt = u * 2.5 + G.t * .5; const bt = u * 2.5 * hr / 60 + run, ph = bt % 1, n = Math.floor(bt);
-      switch (k) {
-        case 'vf': return Math.sin(tt * 37) * .4 + Math.sin(tt * 23 + 1) * .3 + Math.sin(tt * 11) * .2;
-        case 'tdp': return Math.sin(tt * 30) * (.3 + .6 * Math.abs(Math.sin(tt * 2.2)));
-        case 'asys': return Math.sin(tt * 3) * .02;
-        case 'af': { const irr = Math.sin(n * 12.9898) * .5 + .5, p2 = Math.min(1, ph * (.8 + .5 * irr)); return beat(p2, {noP: true}) + Math.sin(tt * 47) * .04 + Math.sin(tt * 31) * .03; }
-        case 'flutter': return beat(ph, {noP: true}) + (((tt * 5) % 1) - .5) * -.25;
-        case 'svt': return beat(ph, {noP: true});
-        case 'vt': return Math.sin(ph * TAU) * .8;
-        case 'chb': { const pp = (tt * 80 / 60) % 1; const pw = pp < .08 ? Math.sin(pp / .08 * Math.PI) * .12 : 0; return pw + beat(ph, {noP: true, wide: true}); }
-        case 'mob2': return n % 3 === 2 ? (ph < .08 ? Math.sin(ph / .08 * Math.PI) * .12 : 0) : beat(ph, {wide: true});
-        case 'wenck': { const k3 = n % 4; return k3 === 3 ? (ph < .08 ? Math.sin(ph / .08 * Math.PI) * .12 : 0) : beat(ph, {pr: .14 + k3 * .05}); }
-        case 'stemi': return beat(ph, {st: .35});
-        case 'stdep': return beat(ph, {st: -.15});
-        case 'peak': return beat(ph, {peak: true, wide: hr < 60});
-        case 'u': return beat(ph, {u: true, inv: false});
-        case 'longqt': return beat(ph, {qt: .62});
-        case 'shortqt': return beat(ph, {qt: .26});
-        case 'delta': return beat(ph, {pr: .1, delta: true});
-        case 'osborn': return beat(ph, {osb: true});
-        case 'lbbb': return beat(ph, {wide: true, st: -.1});
-        case 'paced': return (ph > .14 && ph < .145 ? 1.2 : 0) + beat(ph, {noP: true, wide: true, pr: .15});
-        case 'nocap': return (ph > .14 && ph < .145 ? 1.2 : 0) + (n % 2 ? 0 : beat(ph, {noP: true, wide: true, pr: .15}));
-        case 'lowv': return beat(ph) * .35;
-        case 'pea': return beat(ph);
-        case 'bigem': return n % 2 ? beat(ph, {noP: true, wide: true, neg: true}) : beat(ph);
-        case 'bidir': return beat(ph, {noP: true, wide: true, neg: n % 2 === 1});
-        case 'pause': return n % 6 > 2 ? 0 : beat(ph);
-        case 'inv': return beat(ph, {inv: true});
-        default: return beat(ph);
-      }
-    };
+  // ECG strips. The curve comes from the rhythm engine of this simulator (rhythm.js), so every lead has its own true shape and the beats are
+  // those of the monitor. RH: pattern key -> rhythm, ST segment (st) and changes (mods)
+  const RH = {vf: {rhythm: 'vf'}, tdp: {rhythm: 'tdp'}, asys: {rhythm: 'asys'}, af: {rhythm: 'af'}, flutter: {rhythm: 'flutter'}, svt: {rhythm: 'svt'}, vt: {rhythm: 'vt'}, chb: {rhythm: 'chb'}, mob2: {rhythm: 'mob2'}, wenck: {rhythm: 'mob1'}, stemi: {st: 'rca'}, stdep: {st: 'isch'},
+    peak: {mods: {peakedT: 1}}, u: {mods: {uWave: 1}}, longqt: {mods: {longQT: 1}}, shortqt: {mods: {shortQT: 1}}, delta: {mods: {delta: 1}}, osborn: {mods: {jwave: 1}}, lbbb: {mods: {lbbb: 1}}, paced: {rhythm: 'vpace'}, nocap: {rhythm: 'vpacefail'}, lowv: {mods: {lowVolt: 1}}, pea: {rhythm: 'pea'}, bigem: {rhythm: 'bigem'}, bidir: {rhythm: 'bidir'}, inv: {mods: {invT: 1}}};
+  const ENG = new Map(), MAIN = new Map();   // one rhythm for each picture and pattern; MAIN: the one whose strip stands beside the heart
+  function rhythmOf(G, key, o) {
+    const k = G.scene + '|' + key; let r = ENG.get(k);
+    if (!r || G.t < r.t - .001) { if (!window.__sim?.newRhythm) return null; if (ENG.size > 40) { ENG.clear(); MAIN.clear(); } ENG.set(k, r = {e: window.__sim.newRhythm(o), t: G.t, hr: o.hr, a: null}); }
+    if (o.hr && Math.abs(o.hr - r.hr) >= 1 && !o.id) { r.hr = o.hr; r.e.set({hr: o.hr}); }
+    let d = Math.min(1, G.t - r.t); r.t = G.t; if (d > 0) r.e.step(d); return r;
+  }
+  function ecgFn(k, hr, G, lead = 'II', sec = 3) {
+    const o = Object.assign({hr, rhythm: 'nsr'}, RH[k]), r = rhythmOf(G, 'ecg' + k, o); if (!r) return u => G.beats(u * sec + G.t, hr);
+    MAIN.set(G.scene, r); const e = r.e; return u => e.ecg(e.t - sec * (1 - u), lead);
+  }
+  // the monitor beside the bed: the rhythm of this case as long as the rate is the one it came with
+  function strip(G, hr, id) { const c = window.__simBuild?.get(id), h = c && (c.vit?.hr || c.hr); if (!c || !(h > 0) || Math.abs(h - hr) > 6) return null; const r = rhythmOf(G, 'own', {id, hr: c.hr}); if (!r) return null; const e = r.e, l = c.lead || 'II'; return {ecg: u => Math.max(-1.1, Math.min(1.5, e.ecg(e.t - 3 * (1 - u), l))) * .85, pleth: u => e.pleth(e.t - 3 * (1 - u))}; }
+  // how hard the atria (A) and ventricles (V) squeeze at this moment: with the strip in the same picture, or with a rhythm of their own
+  function heartNow(G, hr, af) {
+    if (!(hr > 0)) return {A: 0, V: 0}; const m = MAIN.get(G.scene), ok = m && Math.abs(m.hr - hr) < 8 && (m.e.kind === 'af') === !!af && !/^(vf|asys|tdp|pmvt)$/.test(m.e.kind) && G.t - m.t < .5;
+    const r = ok ? m : rhythmOf(G, af ? 'h4af' : 'h4', {rhythm: af ? 'af' : 'nsr', hr}); if (!r) return {A: 0, V: 0}; return r.e.mech(G.t - r.t + r.e.t);
   }
   // ---------------------------------------------------------------- animations
   const A = {};
@@ -367,15 +342,27 @@
     const k = p.kind || 'vaso', f = G.k(.5, 5);
     (A.reflex || window.CaseWalk.anims.reflex)(G, k === 'vaso' ? {sensor: 'Trigger: needle, pain, standing', hr: 40, vaso: false, kidney: false, title: 'Vasovagal: a reflex surge of vagal tone slows the heart and widens the vessels; the brain loses perfusion briefly', lines: ['Vagus → slow heart (cardioinhibitory)', 'Sympathetic withdrawal → vessels dilate (vasodepressor)', 'Lie flat, legs up: recovers in seconds']} : {sensor: 'Tumor releases epinephrine', hr: 140, vaso: true, title: 'Pheochromocytoma: bursts of catecholamines from an adrenal tumor: spells of headache, sweating, palpitations, very high BP', lines: ['Alpha-1 → severe vasoconstriction (hypertensive crisis)', 'Beta-1 → fast, strong heart; catecholamine cardiomyopathy', 'Alpha-block FIRST, beta-block only after']});
   };
+  // Two leads of this patient on EKG paper, drawn like a bedside monitor: the curve stands still and a bright point writes the next beats over it.
+  // Small box 0.04 s and 0.1 mV, large box 0.2 s and 0.5 mV. The time between two beats is written above the first lead.
   A.ecg = (G, p) => {
-    G.bg('#06100a', '#020604');
-    const c = G.ctx; c.strokeStyle = 'rgba(255,80,80,.12)'; c.lineWidth = 1; for (let x = 0; x < 1000; x += 20) { c.beginPath(); c.moveTo(x, 70); c.lineTo(x, 430); c.stroke(); } for (let y = 70; y < 430; y += 20) { c.beginPath(); c.moveTo(0, y); c.lineTo(1000, y); c.stroke(); }
-    const u = G.k(.2, 2.5);
-    c.save(); c.beginPath(); c.rect(0, 0, 40 + 940 * u, 600); c.clip();
-    G.wave(40, 190, 920, 100, ecgFn(p.pat || 'nsr', p.hr || 75, G), '#5fe08a', 2.6);
-    G.wave(40, 340, 920, 80, ecgFn(p.pat2 || p.pat || 'nsr', p.hr || 75, G), '#5fe08a', 2.2);
-    c.restore();
-    G.text(50, 100, p.lead || 'II', {fs: 15, al: 'left', col: '#a8f0c0'}); G.text(50, 270, p.lead2 || 'V2', {fs: 15, al: 'left', col: '#a8f0c0'});
+    G.bg('#06100a', '#020604'); const L = [p.lead || 'II', p.lead2 || 'V2'], SEC = 5, HZ = 250, N = SEC * HZ, x0 = 78, w = 906, y0 = 34, y1 = G.clean ? 574 : 436, S = w / SEC;
+    const r = rhythmOf(G, 'strip', p.id ? {id: p.id} : Object.assign({hr: p.hr || 75, rhythm: 'nsr'}, RH[p.pat])); if (!r) return; const e = r.e;
+    if (!r.a) r.a = {n: -1e9, b: L.map(() => new Float32Array(N))}; const B = r.a, now = Math.floor(e.t * HZ);
+    for (let k = Math.max(B.n + 1, now - N + 1); k <= now; k++) for (let j = 0; j < 2; j++) B.b[j][((k % N) + N) % N] = e.ecg(k / HZ, L[j]);
+    if (!B.y) { const tall = B.b.map(b => { let lo = 0, hi = 0; for (const v of b) { lo = Math.min(lo, v); hi = Math.max(hi, v); } return [lo, hi]; }), room = (y1 - y0 - 36) / (S / 2.5); B.g = tall.reduce((q, t) => q + t[1] - t[0], 0) + .7 > room ? .5 : 1; const sp = tall.map(t => Math.max(.8, t[1] - t[0]) + .35), all = sp[0] + sp[1], H = y1 - y0 - 36; let y = y0 + 36; B.y = tall.map((t, i) => { const h = H * sp[i] / all, mid = y + h / 2 + (t[1] + t[0]) / 2 * B.g * S / 2.5; y += h; return mid; }); B.top = B.y.map((q, i) => q - tall[i][1] * B.g * S / 2.5); }
+    B.n = now; const mV = S / 2.5 * B.g, head = ((e.t / SEC) % 1 + 1) % 1 * w, gap = 26;
+    G.later(() => { const c = G.ctx, box = S / 25;
+      c.fillStyle = '#04100b'; c.fillRect(14, y0, x0 + w - 14, y1 - y0); c.save(); c.beginPath(); c.rect(x0, y0, w, y1 - y0); c.clip();
+      for (const [q, col, lw] of [[box, 'rgba(255,110,110,.15)', .7], [box * 5, 'rgba(255,110,110,.36)', 1.1]]) { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); for (let x = 0; x <= w + .1; x += q) { c.moveTo(x0 + x, y0); c.lineTo(x0 + x, y1); } for (let y = 0; y <= y1 - y0; y += q) { c.moveTo(x0, y0 + y); c.lineTo(x0 + w, y0 + y); } c.stroke(); }
+      L.forEach((ld, j) => { const b = B.b[j], Y = v => B.y[j] - v * mV, f = head / w * N, hi = Math.floor(f); c.strokeStyle = '#6cf59a'; c.lineWidth = 2.6; c.lineJoin = c.lineCap = 'round';
+        const run = (i0, i1, end) => { if (i1 <= i0) return; c.beginPath(); for (let i = i0; i <= i1; i++) { const x = x0 + i / N * w; i > i0 ? c.lineTo(x, Y(b[i % N])) : c.moveTo(x, Y(b[i % N])); } if (end) c.lineTo(x0 + head, Y(e.ecg(e.t, ld))); c.stroke(); };
+        run(0, Math.min(N - 1, hi), 1); c.globalAlpha = .62; run(Math.min(N, hi + Math.ceil(gap / w * N)), N - 1); c.globalAlpha = 1;
+        const hy = Y(e.ecg(e.t, ld)), g = c.createRadialGradient(x0 + head, hy, 0, x0 + head, hy, 13); g.addColorStop(0, '#f2fff6'); g.addColorStop(.3, 'rgba(150,255,190,.75)'); g.addColorStop(1, 'rgba(108,245,154,0)'); c.fillStyle = g; c.beginPath(); c.arc(x0 + head, hy, 13, 0, TAU); c.fill(); });
+      // the time from beat to beat
+      const X = t => x0 + (((t / SEC) % 1 + 1) % 1) * w, qs = e.beats.filter(b => b.q != null && b.q < e.t && b.q > e.t - SEC + .15).map(b => b.q + .035).sort((a, b) => a - b); c.strokeStyle = '#ffd97a'; c.lineWidth = 1.4; c.font = `600 ${Math.round(15 * Math.min(1.5, G.fk || 1))}px system-ui,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; const yb = y0 + 17;
+      if (!/^(vf|asys|tdp|pmvt)$/.test(e.kind)) qs.forEach((q, i) => { const n = qs[i + 1], a = X(q); c.beginPath(); c.moveTo(a, yb - 7); c.lineTo(a, yb + 7); c.stroke(); if (!n) return; const z = X(n); if (z < a || z - a < 30) return; const s = (n - q).toFixed(2) + ' s', t = c.measureText(s).width + 8, fit = t < z - a - 8; c.beginPath(); c.moveTo(a, yb); if (fit) { c.lineTo((a + z - t) / 2, yb); c.moveTo((a + z + t) / 2, yb); } c.lineTo(z, yb); c.stroke(); if (fit) { c.fillStyle = '#ffe6a8'; c.fillText(s, (a + z) / 2, yb + .5); } });
+      c.restore(); });
+    L.forEach((ld, j) => { G.text(46, B.y[j] - 8, ld, {fs: 24, w: 800, col: '#c8ffd8', raw: 1}); if (B.g < 1) G.text(46, B.y[j] + 20, 'half size', {fs: 12, w: 600, col: '#9fd8b4', raw: 1}); });
     const v = p.vit || {};
     G.readout(30, 450, 940, [[`HR ${v.hr ?? '--'}   BP ${v.sbp ?? '--'}/${v.dbp ?? '--'}   SpO₂ ${v.spo2 ?? '--'}%   CVP ${v.cvp ?? '--'}   PAOP ${v.paop ?? '--'}`, '#e6eef4'], [`CI ${v.ci ?? '--'}   SVR ${v.svr ?? '--'}   SvO₂ ${v.svo2 ?? '--'}%   ${p.sub || ''}`, '#cfe0ec']], 17);
     G.title(p.title || 'ECG and numbers');
@@ -424,6 +411,22 @@
     if (!after && from === 'vf') G.screen(630, 90, 355, 170, ecgFn(p.from === 'tdp' ? 'tdp' : 'vf', 200, G), 'Before'); else G.ecg(630, 90, 355, 170, after ? E.beats.filter(b => b.t > G.t - t + 3.1) : E.beats, after ? 'After: normal beats' : 'Before', from === 'af' && !after ? 1 : 0);
     if (p.sync) G.text(808, 292, 'SYNC: the shock lands on the R wave', {fs: 16, col: '#ffd34a'}); G.text(808, 390, p.j || '200 J biphasic', {fs: 20, w: 700, col: '#e6eef4'});
     G.title(p.title || (p.sync ? 'Synchronized cardioversion: the shock is timed to the QRS so it never lands on the vulnerable T wave' : 'Defibrillation: a big current depolarizes the whole heart at once, so organized rhythm can restart'));
+  };
+  // compressions and shock with the patient on the belly: where the hands and the pads go
+  A.tx_prone = (G, p) => {
+    G.bg('#16151a', '#050506');
+    const c = G.ctx, t = G.lt % 9, zap = t > 6 && t < 6.25, after = t > 6, b = t < 5.6 ? Math.max(0, Math.sin(G.t * TAU * 1.83)) : 0, dy = 13 * b, X = 262, Y = 376;
+    c.save(); if (zap) c.translate(0, -6); CaseWalk.bed(G, 452, 470, 1.2, {posture: 'prone', o2: 'ett', rr: 10, spo2: 80}); c.restore();
+    // drape with the open wound, below the hands
+    c.fillStyle = '#2f7f78'; c.beginPath(); c.moveTo(322, 366); c.quadraticCurveTo(400, 356, 470, 376); c.lineTo(474, 436); c.lineTo(326, 436); c.closePath(); c.fill(); c.fillStyle = '#7a1c22'; c.beginPath(); c.ellipse(394, 366, 44, 9, .03, 0, TAU); c.fill(); c.strokeStyle = '#d9808a'; c.lineWidth = 3; c.stroke();
+    // pads: one under each armpit; the near one is seen
+    for (const [x, y] of [[236, 408]]) { c.save(); c.translate(x, y); c.rotate(-.06); c.beginPath(); c.roundRect(-34, -24, 68, 46, 10); c.fillStyle = '#e8eef2'; c.fill(); c.beginPath(); c.roundRect(-26, -17, 52, 32, 7); c.fillStyle = '#e0a23c'; c.fill(); c.restore(); }
+    // two arms from above, the heel of the hand on the spine
+    c.lineCap = 'round'; c.lineJoin = 'round'; if (t < 5.6) for (const [s, q] of [[-1, '#c98f70'], [1, '#e0a888']]) { c.strokeStyle = '#3f6f9a'; c.lineWidth = 48; c.beginPath(); c.moveTo(X + s * 78, 40 + dy); c.lineTo(X + s * 48, 150 + dy); c.stroke(); c.strokeStyle = q; c.lineWidth = 33; c.beginPath(); c.moveTo(X + s * 44, 166 + dy); c.lineTo(X + s * 7, Y - 32 + dy); c.stroke(); } if (t < 5.6) { c.fillStyle = '#e0a888'; c.beginPath(); c.roundRect(X - 46, Y - 34 + dy, 92, 30, 14); c.fill(); c.strokeStyle = '#a86f54'; c.lineWidth = 3; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(X - 40, Y - 27 + i * 8 + dy); c.lineTo(X - 14, Y - 27 + i * 8 + dy); c.stroke(); } G.arrow(X - 110, 250, X - 110, 320, '#7fe8a0', 9); }
+    if (zap) G.glow(X, 400, 240, '#fff6d0', .9);
+    if (G.lab) { if (t < 5.6) lbl(G, X + 24, Y - 14, 'On the spine, at the lower tips of the shoulder blades', 680, 262, G.k(.3, 1)); lbl(G, 236, 410, 'One pad under each armpit', 150, 566, G.k(1, 2)); lbl(G, 400, 366, 'Open wound: hands stay above it', 640, 566, G.k(1.6, 2.6)); }
+    G.ecg ? (after ? G.ecg(660, 70, 325, 130, ep4(G, {mode: 'nsr', hr: 80}).beats.filter(q => q.t > G.t - t + 6.8), 'After the shock') : G.screen(660, 70, 325, 130, ecgFn('vf', 200, G), 'Before')) : 0;
+    G.title(p.title || 'Arrest on the belly: compressions and shock start at once, in this position');
   };
   A.tx_pace = (G, p) => {
     G.bg('#1b1116', '#050305');
@@ -642,7 +645,7 @@
     const L = t.label;
     const R = [
       [/PCI|stent|angiograph|cath lab/i, 'tx_pci', {}], [/thromboly|alteplase|tenecteplase/i, 'tx_lysis', {}],
-      [/defibrillat/i, 'tx_shock', {from: PAT(s.id) === 'tdp' ? 'tdp' : 'vf'}], [/cardioversion/i, 'tx_shock', {sync: true, from: PAT(s.id) || 'af', j: /svt|vt|sarcoid|arvc|lvaneur/i.test(s.id) ? '100 J synchronized' : '200 J synchronized'}],
+      [/^Prone CPR/i, 'tx_prone', {}], [/defibrillat/i, 'tx_shock', {from: PAT(s.id) === 'tdp' ? 'tdp' : 'vf'}], [/cardioversion/i, 'tx_shock', {sync: true, from: PAT(s.id) || 'af', j: /svt|vt|sarcoid|arvc|lvaneur/i.test(s.id) ? '100 J synchronized' : '200 J synchronized'}],
       [/transcutaneous/i, 'tx_pace', {kind: 'tc'}], [/permanent pacemaker|dual-chamber pacemaker/i, 'tx_pace', {kind: 'ppm'}], [/pacing|Increase output|epicardial/i, 'tx_pace', {kind: 'tv'}], [/Reprogram|Magnet/i, 'device', {kind: s.id}],
       [/Adenosine|Valsalva/i, 'tx_adenosine', {}], [/Atropine|Isoproterenol/i, 'tx_ratectl', {kind: 'atropine', pat: 'wenck'}],
       [/diltiazem/i, 'tx_ratectl', {kind: 'ccb'}], [/beta-?blocker|esmolol|propranolol|nadolol|Rate control/i, 'tx_ratectl', {kind: 'bb', pat: PAT(s.id) === 'af' ? 'af' : 'nsr'}],
@@ -668,7 +671,7 @@
     const sim = window.__sim, s = sim?.cur; if (!s || s.id !== id) return null;
     const v = s.vit || {}, m = mechOf(s), sd = sim.study?.(id) || {}, steps = [];
     const signs = (s.find || []).slice(0, 4);
-    steps.push({t: 'The patient', lv: 'Bedside', anim: 'patient', p: {hr: v.hr, spo2: v.spo2, rr: v.rr, bp: v.sbp ? v.sbp + '/' + v.dbp : null, posture: 'semi', o2: (v.spo2 || 98) < 92 ? 'mask' : 'none', distress: (v.sbp || 120) < 90 || (v.hr || 70) > 130 ? .6 : 0, signs: [s.title], flat: /asys/.test(PAT(id) || '') || ['pea', 'pregarrest'].includes(id), vf: PAT(id) === 'vf' || PAT(id) === 'tdp', st: PAT(id) === 'stemi' || s.st ? .3 : 0, pleth: (v.sbp || 120) < 80 ? .3 : 1},
+    steps.push({t: 'The patient', lv: 'Bedside', anim: 'patient', p: {hr: v.hr, spo2: v.spo2, rr: v.rr, bp: v.sbp ? v.sbp + '/' + v.dbp : null, posture: id === 'pronearrest' ? 'prone' : 'semi', o2: id === 'pronearrest' ? 'ett' : (v.spo2 || 98) < 92 ? 'mask' : 'none', distress: (v.sbp || 120) < 90 || (v.hr || 70) > 130 ? .6 : 0, signs: [s.title], flat: /asys/.test(PAT(id) || '') || ['pea', 'pregarrest'].includes(id), vf: PAT(id) === 'vf' || PAT(id) === 'tdp', st: PAT(id) === 'stemi' || s.st ? .3 : 0, pleth: (v.sbp || 120) < 80 ? .3 : 1},
       d: (window.__heartPT?.[id] ? '<b>' + window.__heartPT[id].who + '.</b> ' + window.__heartPT[id].story : s.sum), li: [window.__heartPT?.[id]?.ex ? 'Exam: ' + window.__heartPT[id].ex : '', `HR ${v.hr ?? '--'}, BP ${v.sbp ?? '--'}/${v.dbp ?? '--'}, SpO₂ ${v.spo2 ?? '--'}%, RR ${v.rr ?? '--'}`, v.ci != null ? `Cardiac index ${v.ci}, CVP ${v.cvp}, PAOP ${v.paop}, SvO₂ ${v.svo2}%` : ''].filter(Boolean), three: 'The 3D heart shows this patient before treatment', sync: {tx: -1, view: s.view || 'front'}});
     steps.push({t: 'What went wrong', lv: m.a === 'cor_occl' || m.a === 'ion' || m.a === 'myo_isch' ? 'Cell level' : 'Inside the heart', anim: m.a, p: m.p, d: m.d || s.sum, three: 'The 3D view moves to where it is happening', sync: {tx: -1, focus: true}});
     if (m.a === 'cor_occl' && !['stable', 'kawasaki'].includes(m.key)) { const c0 = (s.vis?.clot || [])[0] || Object.entries(s.vis?.inf || {}).sort((a, b) => b[1] - a[1])[0]?.[0] || 'lad'; const tr = TERR[c0] || TERR.lad;
@@ -683,7 +686,7 @@
       d: 'A trigger (a needle, pain, fear, long standing) sets off a burst in the <b>vagus nerve</b>, so the heart slows, while the <b>sympathetic nerves go quiet</b>, so the vessels open. Pressure falls and the brain is short of blood for some seconds. Lying flat with the legs up brings blood back to the heart and the person wakes quickly.', sync: {view: 'front'}});
     else if (comp || m.a === 'pump') steps.push({t: 'How the body reacts', lv: 'Whole body', anim: 'reflex', p: {sensor: 'Baroreceptors sense low pressure', hr: Math.min(150, v.hr || 100), vaso: !/septic|anaph|vasopleg|mediast/.test(s.id), breath: (v.spo2 || 98) < 94, title: /septic|anaph|vasopleg|mediast/.test(s.id) ? 'Baroreflex and the stress response try to hold BP while vessels stay dilated' : 'Baroreflex and neurohormones defend blood pressure, at a cost', lines: ['Sympathetic drive: faster, stronger heart; arterioles and veins constrict', 'Renin-angiotensin-aldosterone and ADH: kidneys hold salt and water', 'Helps BP short term; raises afterload and congestion if the pump is failing']},
       d: 'Falling arterial pressure unloads the baroreceptors in the carotid sinus and aortic arch. The brainstem raises sympathetic output (heart rate, contractility, vasoconstriction) and withdraws vagal tone. The kidneys sense low flow and release renin: angiotensin II constricts vessels and aldosterone retains sodium; ADH retains water. In shock these keep the brain and heart perfused while the skin, gut and kidneys get less (cool peripheries, low urine output, rising lactate).', sync: {tx: -1, view: s.view || 'front', see: false, flow: false}});
-    steps.push({t: 'What you find', lv: 'Tests', anim: 'ecg', p: {pat: PAT(id) || (s.st ? 'stemi' : 'nsr'), hr: Math.min(220, v.hr || 75), lead: s.lead || 'II', lead2: s.lead === 'V1' ? 'II' : s.st === 'lad' ? 'V3' : s.st === 'rca' ? 'III' : s.st ? 'aVL' : 'V1', vit: v, title: 'ECG and hemodynamics: ' + ((s.find || [])[0] || '').split(/[,;]/)[0], sub: ''}, d: '<b>Key findings</b>', li: [...(s.find || []).slice(0, 7), ...(window.__heartPT?.[id] ? ['<b>This patient\'s labs:</b> ' + window.__heartPT[id].labs, '<b>This patient\'s ECG and imaging:</b> ' + window.__heartPT[id].img] : [])], three: 'Open the 12-lead (ECG menu) to see every lead live', sync: {tx: -1, view: s.view || 'front'}});
+    steps.push({t: 'What you find', lv: 'Tests', anim: 'ecg', p: {pat: PAT(id) || (s.st ? 'stemi' : 'nsr'), hr: Math.min(220, v.hr || 75), lead: s.lead || 'II', id, lead2: s.lead === 'V1' ? 'II' : s.st === 'lad' ? 'V3' : s.st === 'rca' ? 'III' : s.st ? 'aVL' : 'V1', vit: v, title: 'ECG and hemodynamics: ' + ((s.find || [])[0] || '').split(/[,;]/)[0], sub: ''}, d: '<b>Key findings</b>', li: [...(s.find || []).slice(0, 7), ...(window.__heartPT?.[id] ? ['<b>This patient\'s labs:</b> ' + window.__heartPT[id].labs, '<b>This patient\'s ECG and imaging:</b> ' + window.__heartPT[id].img] : [])], three: 'Open the 12-lead (ECG menu) to see every lead live', sync: {tx: -1, view: s.view || 'front'}});
     (s.tx || []).slice(0, 5).forEach((t, i, arr) => { const [a, p] = txAnim(t, s, i); if (/8$/.test(a) && a !== 'cabg7') { p.v0 = v; p.v = Object.assign({}, v, t.set?.vit); if (!p.title) p.title = t.label; } steps.push({t: `Treatment ${i + 1} of ${arr.length}: ${t.label}`, lv: 'Treatment', anim: a, p, tx: 1, d: t.note, li: i === 0 ? (s.mgmt || []).slice(0, 7) : null, three: 'Applied to the 3D heart and the monitor: ' + t.label, sync: {tx: i, focus: 'quiet'}}); });
     if (!(s.tx || []).length && (s.mgmt || []).length) steps.push({t: 'Management', lv: 'Treatment', anim: H6.mgmt?.[id]?.[0] || 'tx_generic', p: H6.mgmt?.[id] ? Object.assign({}, H6.mgmt[id][1]) : {drug: (s.mgmt[0] || '').split(/[,:(]/)[0], title: (s.mgmt[0] || '').split('.')[0]}, d: '', li: s.mgmt.slice(0, 6), sync: {tx: -1, view: s.view || 'front'}});
     const last = s.tx?.length ? s.tx[Math.min(4, s.tx.length - 1)].set?.vit || {} : {};
@@ -739,13 +742,16 @@
     if (a === 'ion') return organ ? pump4 : w([['sn', 'Sinus node: starts each beat'], ['avn', 'AV node'], ['septum', s.id === 'tca' || s.id === 'last' ? 'Bundle branches: signal slowed' : 'Bundle branches']], s.id === 'tca' || s.id === 'last' ? "See-through heart. The yellow lines are the heart's wiring. The drug blocks sodium channels in it, so the signal travels slowly and the QRS gets wide." : "See-through heart. The yellow lines are the heart's wiring. The abnormal salt level or drug changes how every one of these cells fires.");
     if (a === 'cardiomyo') return f(k === 'hcm' ? 'lax' : '4ch', {hcm: [['septum', 'Thick septum'], ['AV', 'Narrow way out to the aorta']], amyloid: [['cLV', 'Thick, stiff walls'], ['cLA', 'Big left atrium']], arvc: [['cRV', 'Right wall replaced by fat and scar']], sarcoid: [['septum', 'Granulomas in the septum']]}[k] || [['cLV', 'Big, weak left ventricle']], {hcm: 'The thick septum crowds the way out of the left ventricle.', arvc: 'The right ventricle is thin, fatty and dilated.'}[k] || 'Cut open to compare wall thickness and squeeze.');
     if (a === 'aorta') return organ ? pump4 : {focus: 'aorta', see: false, tags: [['aorta', {A: 'Tear in the ascending aorta', B: 'Tear beyond the arch', coarct: 'Narrowed aorta'}[k] || 'Aorta']], cap: k === 'coarct' ? 'A narrow segment of the aorta: high pressure before it, low pressure after it.' : 'Blood has split the wall of the aorta into a true and a false channel.', keys: [['#d7a293', 'Aorta'], ['#ffa040', 'Tear and flap']]};
-    if (a === 'pe_rv') return organ ? f('sax', [['cRV', 'Right ventricle stretched'], ['septum', 'Septum pushed left'], ['cLV', 'Left ventricle squashed']], 'A slice across both ventricles: the overloaded right side pushes the septum into the left.') : k === 'pe' ? {view: 'peview', see: true, tags: [['pa', 'Pulmonary artery']], cap: 'See-through vessels: the clot blocks blood on its way to the lungs.', keys: [[BLUEK, 'Pulmonary arteries'], ['#8a1a1a', 'Clot']]} : f('4ch', [['cRV', 'Thick, stretched right ventricle'], ['pa', 'High lung pressure']], 'The right ventricle has to push against high pressure in the lungs.');
+    if (a === 'pe_rv') return organ ? f('sax', [['cRV', 'Right ventricle stretched'], ['septum', 'Septum pushed left'], ['cLV', 'Left ventricle squashed']], 'A slice across both ventricles: the overloaded right side pushes the septum into the left.') : k === 'pe' ? {view: 'peview', see: true, tags: [['pa', 'Pulmonary artery']], cap: 'See-through heart. The clot lies across the fork of the pulmonary artery and reaches into both lungs, so little blood gets through.', keys: [['#d9a7a0', 'Arteries inside the lungs'], ['#d8302c', 'Clot']]} : f('4ch', [['cRV', 'Thick, stretched right ventricle'], ['pa', 'High lung pressure']], 'The right ventricle has to push against high pressure in the lungs.');
     if (a === 'congenital') { if (k === 'asd') return f('4ch', [], 'Cut through the hole between the two atria. Red blood crosses from the left atrium to the right; the dark clot from a leg vein crosses the other way and heads for the brain.', [[REDK, 'Oxygen-rich blood crossing the hole'], [BLUEK, 'Oxygen-poor blood'], ['#6a1a1c', 'Clot from the leg vein']]);
       if (k === 'vsd') return f('4ch', [], 'Cut through the hole between the ventricles. With each squeeze blood jets from left to right.'); if (k === 'tof') return f('4ch', [['cRV', 'Thick right ventricle'], ['septum', 'Hole high in the septum'], ['PV', 'Narrow way to the lungs']], 'Oxygen-poor blood cannot reach the lungs easily, so some crosses to the left side.');
       return {focus: 'aorta', see: false, tags: [['aorta', 'Aorta'], ['pa', 'Pulmonary artery']], cap: k === 'pda' ? 'A leftover fetal vessel joins the aorta to the pulmonary artery.' : 'In this condition the aorta and pulmonary artery are swapped. The model shows normal anatomy for comparison.', keys: [['#d7a293', 'Aorta'], ['#c99488', 'Pulmonary artery']]}; }
     return null;
   }
+  // the arteries inside the lungs, only shown where a clot travels into them
+  const lungTree = (sim, on) => { for (const m of sim.S?.meshes || []) if (m.userData.cat === 'patree' && !!m.userData.forceShow !== on) { m.userData.forceShow = on; m.visible = on; } };
   function stage(sim, g) {
+    lungTree(sim, g.view === 'peview');
     if (g.cut) { if (sim.S.see) sim.toggleSee(false); sim.goView(g.cut); }
     else { if (sim.S.cut.on || g.view) sim.goView(g.view || 'front'); sim.toggleSee(!!g.see); if (g.focus) sim.focusOn?.(g.focus, null, true); }
     if (g.zoom) sim.zoomAt?.(g.zoom);
@@ -757,13 +763,13 @@
     const head = `Step ${i + 1} of ${n}: ${st.t}`;
     if (g) { stage(sim, g); const occ = y.tx >= 0 && /device closure/i.test(st.t);
       sim.caption?.({head, cap: occ ? 'The catheter comes up from the leg vein, through the hole. One woven metal disc opens on each side and they clamp the septum shut.' : y.tx >= 0 ? 'After this treatment. ' + g.cap : g.cap || st.three || '', keys: occ ? [['#dfe5ea', 'Closure device'], ['#4f8fd0', 'Delivery catheter'], [REDK, 'Blood still leaking']] : g.keys || (g.cond ? [...WIRE, ...FLOWK] : g.flow ? FLOWK : [[REDK, 'Coronary artery'], ['#6a5a98', 'Cardiac vein']])}); return; }
-    sim.callouts?.([]); sim.setCond?.(false); sim.caption?.({head, cap: st.three || '', keys: []});
+    lungTree(sim, false); sim.callouts?.([]); sim.setCond?.(false); sim.caption?.({head, cap: st.three || '', keys: []});
     if (y.see != null) sim.toggleSee(!!y.see);
     if (y.flow != null) sim.setFlow?.(!!y.flow);
     if (y.focus) { const f = sim.focusKey?.(); if (f) sim.focusOn?.(f, null, true); else sim.goView(s.view || 'front'); } else if (y.view) sim.goView(y.view);
   }
-  function closed() { const sim = window.__sim; sim?.callouts?.([]); sim?.caption?.(null); }
+  function closed() { const sim = window.__sim; if (sim) lungTree(sim, false); sim?.callouts?.([]); sim?.caption?.(null); }
   if (H6.anims) Object.assign(A, H6.anims({ecgFn, lbl, clamp, heart4}));
-  const reg = () => window.CaseWalk && window.__sim?.cur ? (window.CaseWalk.register({sim: 'heart', frame: {pe_rv: 560, tx_surgery: 560, valve: 560, congenital: x => /pda|tga/.test(x.kind) ? 0 : 560, cardiomyo: 560, heart4: 560, fontan7: 740, suck7: 740, fiber8: 664}, host: '#cbody > h2', current: () => window.__sim?.cur?.id, build, anims: A, sync, own3d: true, reset: () => {}, closed, unfollow: closed}), true) : false;
+  const reg = () => window.CaseWalk && window.__sim?.cur ? (window.CaseWalk.register({sim: 'heart', frame: {pe_rv: 560, tx_surgery: 560, valve: 560, congenital: x => /pda|tga/.test(x.kind) ? 0 : 560, cardiomyo: 560, heart4: 560, fontan7: 740, suck7: 740, fiber8: 664}, host: '#cbody > h2', current: () => window.__sim?.cur?.id, build, anims: A, sync, own3d: true, strip, speed: v => { const q = window.__ui?.sp; if (q && +q.value !== v) { q.value = String(v); q.dispatchEvent(new Event('change')); } }, fast: id => { const q = window.__simBuild?.get(id); return !!q && ((q.hr ?? 0) >= 120 || (q.vit?.hr ?? 0) >= 120); }, reset: () => {}, closed, unfollow: closed}), true) : false;
   if (!reg()) { const t = setInterval(() => { if (reg()) clearInterval(t); }, 300); }
 })();

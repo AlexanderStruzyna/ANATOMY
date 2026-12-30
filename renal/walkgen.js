@@ -16,7 +16,7 @@
 //   norm returns {title, story, v:{hr, sbp, dbp, rr, spo2, temp}, signs:[], find:[], mech:'', dx:[], labs:[[name, value]],
 //                 tx:[{n, why, k}], pearl:'', after:{hr, sbp, ...}, text:'all words for matching', heal:true for injuries}
 //   sy (what the 3D view should do) = {k:'wide'|'cause'|'organ'|'find'|'test'|'tx'|'after', i, tx}
-// Load after casewalk.js (classic script): <script src="walkgen.js?v=800" defer></script>
+// Load after casewalk.js (classic script): <script src="walkgen.js?v=806" defer></script>
 (() => {
   if (window.WalkGen) return;
   const W = 1000, H = 600, TAU = Math.PI * 2;
@@ -402,7 +402,7 @@
       if (a > 0) { const SM = window.SCANMARK, ty0 = Y0 + S + (ph ? 6 : 26); if (SM) { if (SC.ol) SM.outline(c, SC.ol, x => X0 + x * k, y => Y0 + y * k, {a, lw: 2.4, off: -G.t * 10}); if (G.lab) { const e = SC.ol && SC.ol.length ? SM.edge(SC.ol, 210, 460) : null, tx = e ? X0 + e[0] * k : fx, ty = e ? Y0 + e[1] * k : fy, sx = X0 + S / 2 + (tx < X0 + S / 2 ? -1 : 1) * Math.min(120, Math.abs(tx - X0 - S / 2)); SM.arrow(c, sx, ty0, tx, ty, {a, lw: 3, head: 16}); } } else { c.save(); c.globalAlpha = a; c.strokeStyle = '#ffd34a'; c.lineWidth = 3; c.setLineDash([7, 5]); c.lineDashOffset = -G.t * 14; c.beginPath(); c.arc(fx, fy, 30 + 3 * Math.sin(G.t * 3), 0, TAU); c.stroke(); c.restore(); } }
       if (G.lab && a > 0) { const lx = X0 + S / 2, ly = Y0 + S + (ph ? 6 : 26); G.label(window.SCANMARK ? lx : fx, window.SCANMARK ? ly : fy, SC.lab, lx, ly, {}); }
     } else if (kind === 'ecg') { c.fillStyle = '#071008'; c.fillRect(60, 120, 880, 360); c.strokeStyle = 'rgba(255,80,80,.15)'; for (let x = 60; x < 940; x += 22) { c.beginPath(); c.moveTo(x, 120); c.lineTo(x, 480); c.stroke(); }
-      G.wave(60, 300, 880 * f, 90, u => { const ph = (u * 6) % 1; return ph > .2 && ph < .24 ? 1 : ph > .24 && ph < .28 ? -.3 : ph > .4 && ph < .55 ? Math.sin((ph - .4) / .15 * Math.PI) * (p.peak ? .7 : .25) : 0; }, '#5fe08a', 3);
+      G.wave(60, 300, 880 * f, 90, u => G.beats(u * 4.8 - .25, 75, {t: p.peak ? .7 : .24}), '#5fe08a', 3);
     } else if (kind === 'scope') { c.fillStyle = '#2a0a0e'; c.beginPath(); c.arc(500, 300, 250, 0, TAU); c.fill(); const g = c.createRadialGradient(500, 300, 20, 500, 300, 250); g.addColorStop(0, '#f0a0a0'); g.addColorStop(.6, '#c05a60'); g.addColorStop(1, '#3a0a10'); c.fillStyle = g; c.beginPath(); c.arc(500, 300, 245, 0, TAU); c.fill();
       c.fillStyle = '#1a0408'; c.beginPath(); c.ellipse(500 + 20 * Math.sin(G.t * .5), 300, 60 + 20 * f, 50, 0, 0, TAU); c.fill(); G.glow(560, 340, 40, '#ffffff', .4); if (G.lab) G.label(560, 340, 'Seen directly through the scope', 780, 560, {});
     } else if (kind === 'nerve') { c.fillStyle = '#060b10'; c.fillRect(60, 120, 880, 360); G.wave(80, 230, 840, 60, u => u > .15 && u < .3 ? Math.sin((u - .15) / .15 * TAU) : 0, '#5fd0ff', 3); G.wave(80, 380, 840, 60 * (1 - .6 * f), u => u > .15 + .15 * f && u < .3 + .15 * f ? Math.sin((u - .15 - .15 * f) / .15 * TAU) : 0, '#ffb04a', 3);

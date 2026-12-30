@@ -114,7 +114,7 @@ export const SCEN3 = [
  watch:['Screen with echo after any large anterior MI, and consider MRI if the apex is not seen well', 'Bleeding risk on triple therapy is high: add a PPI'],
  tx:[{label:'Anticoagulation (after stroke imaging)', set:{vis:{inf:{lad:0.7}, kin:{lad:0.25}, dil:[0, 0, 0.05, 0.2]}}, note:'Over weeks the thrombus organizes and resolves on repeat imaging; the scarred apex stays akinetic.'}]},
 
-{id:'hypercal', g:'Electrolytes, drugs and pacing', title:'Confused and constipated with a short QT: severe hypercalcemia', rhythm:'sbrady', hr:52, lead:'II',
+{id:'hypercal', g:'Electrolytes, drugs and pacing', title:'Confused and constipated with a short QT: severe hypercalcemia', rhythm:'sbrady', hr:52, lead:'II', mods:{shortQT:true},
  vit:V({hr:52, sbp:150, dbp:84, cvp:2, ci:2.4, svo2:64, rr:16}), view:'front', show:{cond:true},
  sum:'A 68-year-old with lung cancer is confused, very thirsty, constipated and passing lots of urine. Corrected calcium 15.6 mg/dL. ECG: short QT, slow rate.',
  find:['Short QT from a shortened ST segment; Osborn-like J waves at very high levels; bradycardia and AV block', '"Bones, stones, groans and psychic moans": pain, kidney stones, constipation and abdominal pain, confusion', 'Cancer (PTH-related peptide, bone metastases) and primary hyperparathyroidism cause 9 in 10 cases'],

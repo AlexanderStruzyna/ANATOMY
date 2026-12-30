@@ -190,13 +190,15 @@ export class Engine {
   }
   // ---- mechanical state for the 3D heart. Uses the same beat list as the ECG and the heart vector, so every
   // contraction follows its own electrical event: atria about 70 ms after the P wave, ventricles about 30 ms after QRS onset.
-  vAt(t) {   // ventricular squeeze (0..1) and semilunar opening at time t
+  // ventricular squeeze (0..1) and semilunar opening at time t. seg: one wall (see delays), which follows each beat with that beat's own delay.
+  // The squeeze starts and ends softly, as in a real heart: a sudden start looked like a jerk, a quarter of the whole movement in one picture
+  vAt(t, seg) {
     let V = 0, open = 0;
     for (const b of this.beats) {
       if (b.q === null || !(b.stroke > 0)) continue;
-      const rr = 60 / Math.max(this.hr, 30), sd = Math.min(0.36, 0.3 * Math.sqrt(rr) + 0.05), x = t - (b.q + 0.03);
-      if (x > 0 && x < sd + 0.16) {
-        const e = x < 0.1 ? Math.sin(Math.PI / 2 * x / 0.1) : x < sd ? 1 : Math.cos(Math.PI / 2 * (x - sd) / 0.16);
+      const rr = 60 / Math.max(this.hr, 30), sd = Math.min(0.36, 0.3 * Math.sqrt(rr) + 0.05), x = t - (b.q + 0.015) - (seg == null ? 0 : this.lag(b)[seg]);
+      if (x > 0 && x < sd + 0.2) {
+        const e = smooth(x, 0, 0.17) * (1 - smooth(x, sd - 0.02, sd + 0.2));
         V = Math.max(V, e * Math.min(1, 0.35 + 0.65 * b.stroke)); if (x > 0.05 && x < sd) open = Math.max(open, Math.min(1, (x - 0.05) / 0.04, (sd - x) / 0.04) * b.stroke);
       }
     }
@@ -206,8 +208,10 @@ export class Engine {
   // [septum and anterior (LAD), lateral (circumflex), inferior (RCA), RV free wall]
   delays(t) {
     let b = null; for (const x of this.beats) if (x.q !== null && x.q <= t + 0.02 && (!b || x.q > b.q)) b = x;
+    return !b || t - b.q > 0.9 ? [0, 0, 0, 0] : this.lag(b);
+  }
+  lag(b) {
     const m = this.mods, z = [0, 0, 0, 0];
-    if (!b || t - b.q > 0.9) return z;
     if (b.biv) return [0, 0.01, 0.01, 0];                                  // CRT: both ventricles together
     if (b.pace || m.lbbb) return [0.03, 0.11, 0.06, 0];                    // RV pacing and LBBB: septum early ("septal flash"), lateral wall late
     if (m.rbbb) return [0, 0.01, 0.03, 0.07];                              // RBBB: the right ventricle squeezes late
@@ -219,18 +223,18 @@ export class Engine {
     let A = 0;
     const r = this.kind, X = EXTRA[this.rhythm], retro = r === 'junc' || r === 'svt';
     for (const b of this.beats) {
-      if (b.p !== null) { const x = t - (b.p + 0.07); if (x > 0 && x < 0.22) A = Math.max(A, Math.sin(Math.PI * x / 0.22)); }
-      if (b.rp) { const x = t - (b.q + b.rp + 0.03); if (x > 0 && x < 0.2) A = Math.max(A, 0.8 * Math.sin(Math.PI * x / 0.2)); }
+      if (b.p !== null) { const x = t - (b.p + 0.07); if (x > -0.02 && x < 0.22) A = Math.max(A, Math.sin(Math.PI * (x + 0.02) / 0.24) ** 2); }
+      if (b.rp) { const x = t - (b.q + b.rp + 0.03); if (x > 0 && x < 0.2) A = Math.max(A, 0.8 * Math.sin(Math.PI * x / 0.2) ** 2); }
       // junctional rhythm and AVNRT: the atria are activated backwards at the same moment as the ventricles and squeeze against shut AV valves (cannon a waves)
-      if (retro && b.q !== null) { const x = t - (b.q + 0.02); if (x > 0 && x < 0.2) A = Math.max(A, 0.8 * Math.sin(Math.PI * x / 0.2)); }
+      if (retro && b.q !== null) { const x = t - (b.q + 0.02); if (x > 0 && x < 0.2) A = Math.max(A, 0.8 * Math.sin(Math.PI * x / 0.2) ** 2); }
     }
     // atrial flutter: the atria contract weakly with every flutter wave (about 300 a minute), not just with each QRS
     if (r === 'flutter') A = 0.45 * Math.pow(Math.max(0, Math.sin(Math.PI * (t - (this.flOff || 0)) * (X?.fr || 300) / 60)), 2);
     // AF (and the AF bursts of sick sinus syndrome): no organised atrial contraction, only a quiver
     const lastQ = [...this.beats].reverse().find(b => b.q !== null && b.q <= t);
     const af = r === 'af' || (r === 'sss' && lastQ?.afib) || this.fibAt(t);
-    if (af) A = 0;
-    const d = this.delays(t), main = this.vAt(t), Vt = d.map(x => x ? this.vAt(t - x).V : main.V);
+    if (af && r !== 'sss') A = 0;
+    const main = this.vAt(t), Vt = [0, 1, 2, 3].map(j => this.vAt(t, j).V);
     return {A, V:main.V, open:main.open, Vt, qa:af ? 1 : r === 'vf' ? 0.5 : 0, qv:r === 'vf' ? 1 : r === 'tdp' || r === 'pmvt' ? 0.45 : 0};
   }
   // ---- ECG
@@ -274,7 +278,7 @@ export class Engine {
     // fibrillatory atrial activity is largest in V1 and the inferior leads; flutter waves are negative in II, III, aVF and positive in V1
     if (r === 'af' || (r === 'sss' && (((t % 16) + 16) % 16) < 6.2) || this.fibAt(t)) add(F_AF, 0.12 * (Math.sin(t * 41) + 0.7 * Math.sin(t * 53 + 1.3) + 0.5 * Math.sin(t * 37 + Math.sin(t * 5))));
     if (r === 'flutter') { const ph = ((((t - (this.flOff || 0)) * (X?.fr || 300) / 60) % 1) + 1) % 1; add(F_FL, 0.48 * (ph < 0.8 ? ph / 0.8 : (1 - ph) / 0.2) - 0.2); }
-    const rr = 60 / Math.max(this.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1) * (m.dig ? 0.85 : 1);
+    const rr = 60 / Math.max(this.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1) * (m.dig ? 0.85 : 1) * (m.shortQT ? 0.74 : 1);
     const st = this.st && this.st.v ? this.st : null;
     for (const b of this.beats) {
       if (b.p !== null) { const x = t - b.p; if (x > -0.05 && x < 0.16) { const pa = m.peakedT ? 0.35 : 1;
