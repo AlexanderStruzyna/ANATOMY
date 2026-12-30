@@ -13,6 +13,7 @@ ask: one question about it (may be missing)
 ```
 
 - `/pattern/i` is tested on the introduction. The part of the sentence around the match becomes the line "In this patient: …", so let the pattern match words that say it.
+- A line `@sim brain-sim` at the top of a file says for which simulators its entries are written, unless an entry has its own `sim:` (`sim: all` for every simulator). The reasons of the brain file are true for a sick brain only: a patient with a stomach ulcer does not vomit because of the pressure in the skull. So never leave this line out.
 - `not:` is tested on the whole introduction, `if:` on `gcs`, `nih` (the scores in the text) and `age` in years.
 - In `name:`, `{gcs}` and `{nih}` stand for the scores.
 - A source inside a sentence is `[code]`, from `../notes/sources.txt`. Read the source before you use it. Every number that is not common knowledge needs one.

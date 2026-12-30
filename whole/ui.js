@@ -17,7 +17,7 @@ window.__simCases = () => WB.CASES.map(c => [c.id, c.n]);
 const pname = id => P[id] ? (P[id].short || P[id].n) : id, sysOf = id => WB.SYS[P[id].sys] || WB.SYS.msk;
 const sideTxt = p => p.side && /side/.test(JSON.stringify(P[p.id].opt || {})) ? (p.side === 'R' ? ', right' : ', left') : '';
 const sevTxt = p => { const o = (P[p.id].opt || {}).sev; return Array.isArray(o) && p.sev ? ' (' + o[p.sev - 1] + ')' : ''; };
-A.plabel = p => pname(p.id) + sideTxt(p) + (p.id === 'burn' ? `, ${p.tbsa}% of the body` : p.id === 'preg' ? `, ${p.weeks} weeks` : '') + sevTxt(p);
+A.plabel = p => pname(p.id) + sideTxt(p) + (p.id === 'burn' ? `, ${p.tbsa}% of the body` : p.id === 'preg' ? `, ${p.weeks} weeks` : p.id === 'stemi' ? (p.wall === 2 ? ', lower wall and right ventricle' : ', front wall') : '') + sevTxt(p);
 
 // ---------------------------------------------------------------- the body
 let S = null;

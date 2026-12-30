@@ -20,14 +20,14 @@ function clause(t, m) {
 export function readFindings(src, cite = () => {}, sims) {
   const E = [];
   for (const f of fs.readdirSync(path.join(here, 'findings')).filter(f => f.endsWith('.txt')).sort()) {
-    let e = null, n = 0; const stop = m => { throw Error(`findings/${f}:${n}: ${m}`); }, words = t => { if (/—|->|→|Doctors call/.test(t)) stop('no dashes, arrows or "Doctors call"'); if (src) for (const [, c] of t.matchAll(/\[([a-z]+\d\d)\]/g)) { if (!src[c]) stop(`no source ${c} in notes/sources.txt`); cite(c); } return t; };
+    let e = null, n = 0, base; const stop = m => { throw Error(`findings/${f}:${n}: ${m}`); }, words = t => { if (/—|->|→|Doctors call/.test(t)) stop('no dashes, arrows or "Doctors call"'); if (src) for (const [, c] of t.matchAll(/\[([a-z]+\d\d)\]/g)) { if (!src[c]) stop(`no source ${c} in notes/sources.txt`); cite(c); } return t; };
     const whole = () => { if (e && !e.why) stop('"why:" is missing above'); if (e?.ask && e.ask.o.length !== 4) stop('the question above needs four answers'); };
     for (const l of fs.readFileSync(path.join(here, 'findings', f), 'utf8').split('\n').map(l => l.trim())) {
-      n++; if (!l || l.startsWith('//')) continue; if (l.startsWith('# ')) { whole(); e = null; continue; }
+      n++; if (!l || l.startsWith('//')) continue; if (l.startsWith('@sim ')) { base = l.slice(5).trim().split(/\s+/); continue; } if (l.startsWith('# ')) { whole(); e = null; continue; }
       if (l.startsWith('=== ')) {
-        whole(); const [re, ...r] = l.slice(4).split(' | '), o = Object.fromEntries(r.map(x => { const m = /^(on|not|sim|if|name): (.+)$/.exec(x); return m ? [m[1], m[2]] : stop(`"${x}" is not on:, not:, sim:, if: or name:`); })); if (!o.name) stop('name: is missing'); if ((re === 'all') !== !!o.on) stop('"=== all" needs on:, and only that'); for (const x of [re === 'all' ? undefined : re, o.not, o.on]) if (x !== undefined && !/^\/.+\/i$/.test(x)) stop(`${x} is not a pattern /…/i`); if (sims) for (const x of o.sim?.split(' ') || []) if (!sims.includes(x)) stop(`no simulator ${x}`);
+        whole(); const [re, ...r] = l.slice(4).split(' | '), o = Object.fromEntries(r.map(x => { const m = /^(on|not|sim|if|name): (.+)$/.exec(x); return m ? [m[1], m[2]] : stop(`"${x}" is not on:, not:, sim:, if: or name:`); })); if (!o.name) stop('name: is missing'); if ((re === 'all') !== !!o.on) stop('"=== all" needs on:, and only that'); for (const x of [re === 'all' ? undefined : re, o.not, o.on]) if (x !== undefined && !/^\/.+\/i$/.test(x)) stop(`${x} is not a pattern /…/i`); const S = o.sim === 'all' ? undefined : o.sim?.split(' ') || base; if (sims) for (const x of S || []) if (!sims.includes(x)) stop(`no simulator ${x}`);
         let when; if (o.if) try { when = new Function('{gcs,nih,age}', `return ${o.if}`); when({}); } catch (x) { stop(`if: ${x.message}`); }
-        E.push(e = { re: re === 'all' ? null : rx(re), on: rx(o.on), not: rx(o.not), sim: o.sim?.split(' '), when, name: o.name }); continue;
+        E.push(e = { re: re === 'all' ? null : rx(re), on: rx(o.on), not: rx(o.not), sim: S, when, name: o.name }); continue;
       }
       if (!e) stop('words before the first ==='); const m = /^(why|ask|[+-]):? (.+)$/.exec(l); if (!m) stop(l.slice(0, 60));
       if (m[1] === 'why') { if (e.why) stop('one why: for each finding'); e.why = words(m[2]); } else if (m[1] === 'ask') e.ask = { q: words(m[2]), o: [] };
