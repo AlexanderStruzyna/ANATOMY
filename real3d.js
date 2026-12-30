@@ -340,6 +340,14 @@
     '    w = mix( w, R3S( 0.900, 0.765, 0.500 ) * ( 0.82 + 0.3 * n2 ), fat );\n' +
     '    diffuseColor.rgb = mix( c, w, 0.86 * k ); r3vp = mix( diffuseColor.rgb * 1.15, mix( R3S( 0.950, 0.870, 0.800 ), R3S( 0.800, 0.770, 0.840 ), v ), 0.65 * k );\n' +
     '  }\n#endif\n';
+  // the same in light mode, without a picture and without noise: the coat paler toward the edges, never plain red and blue
+  var A_TINT = '#include <color_fragment>', F_PALE = '\n  {\n' +
+    '    vec3 c = diffuseColor.rgb; float h = max( c.r, max( c.g, c.b ) ) + 1e-4, v = smoothstep( 0.35, 0.70, c.b / ( c.r + 1e-4 ) ), g = c.g / h, mu = abs( dot( normalize( vNormal ), normalize( vViewPosition ) ) );\n' +
+    '    float k = mix( smoothstep( 0.42, 0.26, g ), smoothstep( 0.85, 0.60, g ) * smoothstep( 1.0, 0.8, c.r / h * step( c.b, c.r ) * 0.95 ), v );\n' +
+    '    vec3 w = mix( mix( vec3( 0.900, 0.740, 0.660 ), vec3( 0.800, 0.470, 0.430 ), mu ), mix( vec3( 0.660, 0.600, 0.680 ), vec3( 0.440, 0.370, 0.520 ), mu ), v );\n' +
+    '    #ifndef R3D_GAMMA\n    w = pow( w, vec3( 2.2 ) );\n    #endif\n' +
+    '    diffuseColor.rgb = mix( c, w * pow( clamp( h / mix( 0.62, 0.24, v ), 0.35, 1.5 ), 0.3 ), 0.8 * k );\n' +
+    '  }\n';
   // color, second color and roughness: placed after the roughness is known and before the lights are worked out
   var F_COLOR = '\nvec3 r3nx = vec3( 0.5, 0.5, 0.0 ), r3ny = r3nx, r3nz = r3nx; vec3 r3w = vec3( 0.0 );\n#ifdef R3D_NOT\nvec3 r3dC0 = diffuseColor.rgb; float r3dR0 = roughnessFactor;\n#endif\n' +      // R3D_NOT: a simulator says where a part is something else than its tissue (shorts painted on the skin)
     'if ( opacity > 0.55 ) {\n' +
@@ -550,6 +558,7 @@
     } else if (!look() && !BU.off && RE_MAIN.test(vs) && vs.indexOf(A_COMMON) >= 0) {      // light mode: only the color that a bundle (section 9) carries on its points
       sh.vertexShader = vs.replace(A_COMMON, A_COMMON + '\nattribute vec4 r3dK;\nvarying vec3 vR3dK;\n').replace(RE_MAIN, function (x) { return x + '\nvR3dK = r3dK.a < 0.5 ? r3dK.rgb : vec3( -1.0 );\n'; });
       fs = fs.replace(A_COMMON, A_COMMON + '\nvarying vec3 vR3dK;\n').replace(/vec4 diffuseColor = vec4\(\s*diffuse,\s*opacity\s*\);/, 'vec4 diffuseColor = vec4( vR3dK.x < -0.5 ? diffuse : vR3dK * vR3dK, opacity );');
+      if (s.K && s.K.d.ves && /varying vec3 vViewPosition;/.test(fs) && fs.indexOf('<normal_pars_fragment>') >= 0) fs = fs.replace(A_TINT, A_TINT + (GAMMA ? '\n#define R3D_GAMMA 1' : '') + F_PALE);      // and a vessel the color of its wall
     }
     if (s.drawn && WIN && WIN[s.K.key] !== undefined && fs.indexOf(A_OUT) >= 0) {
       sh.uniforms.r3dW = winU.d; sh.uniforms.r3dWp = winU.p;

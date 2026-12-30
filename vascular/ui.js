@@ -243,11 +243,11 @@ function caseFocus(c) {
   if ((c.les || []).some(l => /lens|crescent/.test(l.as))) keep.push('brain');
   // a vessel of the brain: everything it feeds belongs to the picture, and the brain as glass around it shows the part that goes without blood
   const inner = (c.les || []).map(l => S.vk[l.v]).filter(o => o && o.cereb && !/^(cav|sov)/.test(o.k)); if (inner.length) { if (!keep.includes('brain')) keep.push('brain'); const down = o => { for (const ch of o.children) if (ch.cereb) { set.add(ch.k); down(ch); } }; inner.forEach(down); }
-  // a branch that would run right in front of the opened stretch stays away (it says nothing about the case and covers what matters)
+  // a small branch that would run right in front of the opened stretch stays away (it says nothing about the case and covers what matters)
   const L0 = (c.les || []).find(l => S.vk[l.v] && !l.far && !l.as && l.t !== 'bleed' && !S.vk[l.v].cereb), eye = c.look || VIEWS[c.view]?.d || [0.35, 0.15, 1], el = Math.hypot(...eye);
   if (L0) { const ob = S.vk[L0.v], R = ob.R[Math.round(L0.u * (ob.n - 1))], half = Math.min(6, (L0.len || 2) / 2), i0 = Math.max(0, Math.round((L0.u * ob.len - half) / ob.len * (ob.n - 1))), i1 = Math.min(ob.n - 1, Math.round((L0.u * ob.len + half) / ob.len * (ob.n - 1)));
-    for (const k of [...set]) { const o = S.vk[k]; if (core.includes(k) || o === ob.p || o.p !== ob || o.J.some(j => j && j.e >= 0)) continue; let hit = 0;
-      for (let q = 0; q < o.n; q++) for (let i = i0; i <= i1; i++) { const d = [0, 1, 2].map(j => o.P[q * 3 + j] - ob.P[i * 3 + j]), a = (d[0] * eye[0] + d[1] * eye[1] + d[2] * eye[2]) / el; if (a < 0.8 * R || a > 25) continue; if (Math.sqrt(Math.max(0, d[0] ** 2 + d[1] ** 2 + d[2] ** 2 - a * a)) < 0.6 * R + o.R[q]) { hit++; break; } }
+    for (const k of [...set]) { const o = S.vk[k]; if (core.includes(k) || o === ob.p || o.p !== ob || o.J.some(j => j && j.e >= 0) || Math.max(o.R[0], o.R[o.n - 1]) > 0.6 * R) continue; let hit = 0;
+      for (let q = 0; q < o.n; q++) for (let i = i0; i <= i1; i++) { const d = [0, 1, 2].map(j => o.P[q * 3 + j] - ob.P[i * 3 + j]), a = (d[0] * eye[0] + d[1] * eye[1] + d[2] * eye[2]) / el; if (a < 0.8 * R || a > 25) continue; if (Math.sqrt(Math.max(0, d[0] ** 2 + d[1] ** 2 + d[2] ** 2 - a * a)) < 0.95 * R + o.R[q]) { hit++; break; } }
       if (hit > 1) set.delete(k); } }
   // the picture shows the first lesion from near and takes in the others as long as they lie close by; a lesion marked "far" never moves the camera
   const side = b => Math.max(...[0, 1, 2].map(j => b[1][j] - b[0][j])), join = (a, b) => [a[0].map((v, j) => Math.min(v, b[0][j])), a[1].map((v, j) => Math.max(v, b[1][j]))]; let box = c.emb ? [0, 1].map(s => [0, 1, 2].map(j => Math[s ? 'max' : 'min'](...c.emb.flatMap(e => e.p.map(p => p[j]))) + (s ? 1 : -1))) : c.air ? [[-4.6, 118.6, 9], [5.4, 131.5, 17]] : keep.includes('heart') ? [[-5.5, 117.5, 8], [7.5, 133, 17]] : null;
