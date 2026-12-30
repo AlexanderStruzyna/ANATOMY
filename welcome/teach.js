@@ -1,6 +1,6 @@
 // For instructors and admins, on the Classes page: what is assigned to whom, and how a class (or everyone) is doing.
 window.TEACH = async () => {
-  const { $, el, call, CATS, day, time, when, pct, today, tabs, fail, whom, assignees, assignButton, orgPick, person, table } = window.CLS;
+  const { $, el, call, CATS, day, time, when, pct, today, tabs, fail, whom, assignees, assignButton, orgPick, person, table, twice } = window.CLS;
   const P = new URLSearchParams(location.search), B = await call('GET', 'modules?work=1&org=' + encodeURIComponent(P.get('org') || ''));
   if (B.error) return fail(B.error);
   tabs('learn', B.admin ? B.org : null); orgPick(B, 'classes');
@@ -40,10 +40,17 @@ window.TEACH = async () => {
       return el('li', {}, el('div', {}, el('b', {}, m.name), el('small', {}, [m.category, m.steps.length === 1 ? '1 step' : m.steps.length + ' steps', m.opensOn && m.opensOn > today() && 'opens ' + day(m.opensOn), m.dueOn && (late ? 'was due ' : 'due ') + day(m.dueOn)].filter(Boolean).join(', ')),
         el('small', { class: 'to' }, 'Assigned to ' + whom(m.to, B))),
       idle(m) ? null : el('div', { class: 'far' }, who.length ? [bar(pct(f, who.length), `${f} of ${who.length} finished`), el('small', {}, s === null ? 'No scores yet' : `Average score ${s}%`)] : el('small', {}, 'No students yet')),
-      el('div', { class: 'row' }, assignButton(m, B, draw), idle(m) ? null : el('a', { class: 'quiet small', href: 'results' + q({ module: m.id, ...(cls ? { class: now } : {}) }) }, 'Results'), el('a', { class: 'quiet small', href: 'builder' + q({ id: m.id }) }, 'Edit'), el('a', { class: 'quiet small', href: 'classes?preview=' + m.id }, 'Preview as a student'))); };
+      el('div', { class: 'row' }, assignButton(m, B, draw), idle(m) ? null : el('a', { class: 'quiet small', href: 'results' + q({ module: m.id, ...(cls ? { class: now } : {}) }) }, 'Results'), el('a', { class: 'quiet small', href: 'builder' + q({ id: m.id }) }, 'Edit'), el('a', { class: 'quiet small', href: 'classes?preview=' + m.id }, 'Preview as a student'),
+        twice('Remove', 'Tap again to remove', async b => { const r = await call('DELETE', 'modules', { id: m.id }); if (r.error) { fail(r.error); b.disabled = false; return; } fail(''); B.modules = B.modules.filter(x => x !== m); B.removed.push({ id: m.id, name: m.name, category: m.category, steps: m.steps.length, removedAt: new Date().toISOString(), was: m }); draw(); }))); };
     $('#on').replaceChildren(...on.map(row)); $('#onnone').hidden = on.length > 0;
     $('#onnone').textContent = B.modules.length ? `Nothing is assigned to ${cls ? cls.name : 'anyone'} yet. Use Assign on a module, or add one below.` : 'No modules yet. Start with a ready-made one below, or build your own.';
     $('#offbox').hidden = !off.length; $('#off').replaceChildren(...off.map(row));
+
+    // removed modules: out of everyone's list, results kept until they are erased for good
+    $('#gonebox').hidden = !B.removed.length;
+    $('#gone').replaceChildren(...B.removed.map(g => el('li', {}, el('div', {}, el('b', {}, g.name), el('small', {}, [g.category, g.steps === 1 ? '1 step' : g.steps + ' steps', 'removed ' + when(g.removedAt).toLowerCase()].join(', '))),
+      el('div', { class: 'row' }, el('button', { type: 'button', class: 'quiet small', 'aria-label': `Bring back ${g.name}`, on: { click: async e => { e.target.disabled = true; const r = await call('POST', 'restore', { id: g.id }); if (r.error) { fail(r.error); e.target.disabled = false; return; } if (!g.was) return location.reload(); B.removed = B.removed.filter(x => x !== g); B.modules.push(g.was); draw(); } } }, 'Bring back'),
+        twice('Erase for good', 'Tap again: erases its results', async b => { const r = await call('DELETE', 'modules', { id: g.id, forever: true }); if (r.error) { fail(r.error); b.disabled = false; return; } B.removed = B.removed.filter(x => x !== g); draw(); })))));
 
     $('#whobox').hidden = !people.length; $('#whoh').textContent = cls ? `Students in ${cls.name}` : 'All students';
     $('#who').replaceChildren(table(['Student', 'Modules finished', 'Average score', 'Time spent', 'Last active'], jobs.map(([p, ms]) => {

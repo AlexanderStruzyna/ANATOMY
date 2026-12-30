@@ -105,7 +105,7 @@
       el('div', {}, el('b', {}, m.name), el('small', {}, [m.category, m.steps.length === 1 ? '1 step' : m.steps.length + ' steps', m.opensOn && 'opens ' + day(m.opensOn), m.dueOn && 'due ' + day(m.dueOn)].filter(Boolean).join(', ')), el('small', { class: 'to' }, 'Assigned to ' + whom(m.to, B))),
       el('div', { class: 'row' }, assignButton(m, B, () => { list0(); redraw(); }), el('a', { class: 'quiet small', href: 'builder' + q({ id: m.id }) }, 'Edit'), el('a', { class: 'quiet small', href: 'results' + q({ module: m.id }) }, 'Results'),
         el('a', { class: 'quiet small', href: 'classes?preview=' + m.id }, 'Preview as a student'),
-        twice('Remove', 'Tap again: erases its results', async b => { const r = await call('DELETE', 'modules', { id: m.id }); if (r.error) { fail(r.error); b.disabled = false; } else location.reload(); })))));
+        twice('Remove', 'Tap again to remove', async b => { const r = await call('DELETE', 'modules', { id: m.id }); if (r.error) { fail(r.error); b.disabled = false; } else location.reload(); })))));
   }
 
   // ---------- one module ----------
