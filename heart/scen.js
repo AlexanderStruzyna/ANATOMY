@@ -1,4 +1,4 @@
-import {SCEN2} from './scen2.js?v=800';
+import {SCEN2} from './scen2.js?v=802';
 import {SCEN3} from './scen3.js?v=800';
 import {SCEN4} from './scen4.js?v=800';
 import {SCEN5} from './scen5.js?v=800';

@@ -584,7 +584,7 @@ pronearrest:{who:'63-year-old woman, retired postal clerk, during a T10 to L3 sp
  hx:'Degenerative scoliosis with severe back pain. Hypertension, COPD, prior anterior MI with a stent 3 years ago. Aspirin held for surgery.',
  ex:'Under general anesthesia. No arterial pulse trace, end-tidal CO2 drops from 36 to 8 mmHg. Too risky to turn quickly with the wound open.',
  labs:'Last gas 10 minutes earlier: hemoglobin 7.4 g/dL, potassium 5.2 mEq/L, ionized calcium 3.7 mg/dL (citrate from transfusion), pH 7.28, lactate 3.4 mmol/L.',
- img:'Monitor: VF. Pads placed on the back (posterior-lateral) and CPR given prone by compressing between the shoulder blades, with a fist under the sternum if possible. After ROSC: echo for RV strain (air or fat embolism) and hypovolemia.'},
+ img:'Monitor: VF. Pads placed below the shoulder blade and on the side of the chest, and CPR given prone by compressing the spine at the lower tips of the shoulder blades, with a fist under the sternum if possible. After ROSC: echo for RV strain (air or fat embolism) and hypovolemia.'},
 'brady-drugs':{who:'80-year-old man, retired restaurant cook',
  story:'Three days of vomiting and diarrhea from a stomach bug, still taking all his medicines. Now dizzy, weak and too slow to stand up.',
  hx:'Hypertension, heart failure with mildly reduced EF, chronic kidney disease (baseline creatinine 1.4 mg/dL). Takes metoprolol succinate 100 mg, lisinopril 20 mg, spironolactone 25 mg.',
