@@ -20,6 +20,7 @@ export function cleanPost(p) {
 }
 
 // ---------- the bank ----------
+const FILL = 40;   // under this many questions of its own, a module also gets general questions of its simulators
 const fileOf = s => s.kind === 'simcase' ? s.ref.replace(':', '/') + '.json' : s.kind === 'case' ? `case/${s.ref}.json` : `${s.ref}/_bank.json`;
 async function bank(file) {
   try { const r = await env.ASSETS.fetch(new Request('https://assets.local/posttest/bank/' + file.split('/').map(encodeURIComponent).join('/'))); return r.ok ? await r.json() : null; } catch { return null; }
@@ -29,6 +30,11 @@ export async function poolOf(steps) {
   const files = [...new Set(steps.map(fileOf))], got = new Map(await Promise.all(files.map(async f => [f, await bank(f)])));
   const seen = new Set(), pool = [];
   steps.forEach((s, i) => { const lesson = s.kind === 'simcase' || s.kind === 'case', f = got.get(fileOf(s)), from = lesson ? s.name + (f?.about && !s.name.includes(f.about) ? ` (${f.about})` : '') : ''; for (const q of f?.q || []) { if (seen.has(q.id)) continue; seen.add(q.id); pool.push({ ...q, from, step: i }); } });
+  // a module with few lessons: general questions of the same simulators fill the test up, after the lessons' own
+  if (pool.length < FILL) {
+    const sims = [...new Set(steps.filter(s => s.kind === 'simcase').map(s => s.ref.split(':')[0] + '/_bank.json'))].filter(f => !got.has(f));
+    for (const f of await Promise.all(sims.map(bank))) for (const q of f?.q || []) { if (seen.has(q.id)) continue; seen.add(q.id); pool.push({ ...q, from: '', step: steps.length }); }
+  }
   return pool;
 }
 
