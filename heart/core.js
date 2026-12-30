@@ -301,7 +301,7 @@ function unfold(A, n) { const N = new Float32Array(n * 3);
   return N; }
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=780')).unpackMesh('heart.mpk?v=6', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=781')).unpackMesh('heart.mpk?v=7', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   // 1) the raw .bin (GitHub Pages, local); only trusted if it is exactly the expected size
   try {
     const res = await fetch('heart.bin?v=4');
@@ -374,7 +374,7 @@ function depthFirst(mesh) {
 }
 
 // the inflow valves with their leaflets and tendon cords (valves3d.js)
-function addValves() { for (const [k, id, n] of [['tricuspid', 'FMA7234', 'Tricuspid valve'], ['mitral', 'FMA7235', 'Mitral valve']]) addPart({id, n, c:'valve'}, VL.inflow(THREE, k)); }
+function addValves() { for (const [k, id, n] of [['tricuspid', 'FMA7234', 'Tricuspid valve'], ['mitral', 'FMA7235', 'Mitral valve'], ['pulmonary', 'FMA7246', 'Pulmonary valve']]) addPart({id, n, c:'valve'}, k === 'pulmonary' ? VL.outflow(THREE, k) : VL.inflow(THREE, k)); }
 function addAorticValve() {
   // BodyParts3D has no aortic valve, so three semilunar cusps are built inside the measured aortic root (lmk.json root): each hangs
   // from a crown-shaped line on the wall, lowest in the middle and highest at the commissures where two cusps meet, forms a
@@ -406,7 +406,7 @@ function addAorticValve() {
       const a = i * H1 + M, b = a + H1, d = i * H1, e = d + H1; quad(a, b, B + b, B + a); quad(d, B + d, B + e, e); }
     for (let j = 0; j < M; j++) { const z = N * H1; quad(j, j + 1, B + j + 1, B + j); quad(z + j, B + z + j, B + z + j + 1, z + j + 1); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(shut.slice(), 3)); geo.setIndex(idx);
-    const aw = new Uint8Array(B * 8).fill(0); for (let i = 3; i < aw.length; i += 4) aw[i] = 200;
+    const aw = new Uint8Array(B * 8); for (let i = 0; i < B * 2; i++) { const t = i % H1 / M, r = Math.min(1, Math.max(0, (t - 0.62) / 0.23)); aw[4 * i] = t * 230; aw[4 * i + 2] = 255 * r * r * (3 - 2 * r); aw[4 * i + 3] = 235; }      // way to the free edge, the zone where the cusps touch, light
     geo.setAttribute('aw', new THREE.BufferAttribute(aw, 4, true)); geo.computeVertexNormals();
     geo.userData.shut = shut; geo.userData.open = open; geo.userData.J = H1;
     cusps.push(addPart({id:'AVX' + k, n:'Aortic valve', c:'avx'}, geo));
@@ -617,8 +617,8 @@ vec3 bend(vec3 p){ return p + 0.16*(vec3(cn(p*2.1), cn(p*2.1+9.0), cn(p*2.1+19.0
 // u: a place among the fibers that climb, w: among those that run around (whole numbers of cells around, so no seam). fine: with the thinnest fibers
 vec4 meat(vec3 u, vec3 w, vec3 q, float g, float fine){                           // x: light and dark of the fibers, y: seams, z: clefts, w: height
   float a = cn(u*13.0)*0.55 + cn(u*29.0)*0.45, b = cn(w*vec3(17.0,17.0,1.0))*0.5 + cn(w*vec3(37.0,37.0,2.0))*0.5, f = mix(b, a, 0.3+0.6*g), s2 = SEAM(cn(u*6.1+7.0)), cleft = smoothstep(0.88,0.98,s2);
-  if(fine > 0.0) f = mix(f, mix(cn(w*vec3(71.0,71.0,4.0)), cn(u*61.0), 0.3+0.6*g), 0.3*fine);
-  cleft *= smoothstep(0.52,0.8,cn(q*3.1+4.0));
+  if(fine > 0.0) f = mix(f, 0.6*mix(cn(w*vec3(71.0,71.0,4.0)), cn(u*61.0), 0.3+0.6*g) + 0.4*cn(q*47.0), 0.42*fine);
+  cleft *= 0.55*smoothstep(0.55,0.85,cn(q*3.1+4.0))*smoothstep(0.35,0.75,cn(q*11.0+1.0));
   return vec4(f, fine > 0.0 ? smoothstep(0.90,1.0,SEAM(cn(u*4.6)))*(0.3+0.7*cn(q*5.0)) : 0.0, cleft, f - cleft*0.8); }
 // small vessels in the wall: a pale ring around a dark lumen
 vec3 wallVessel(vec3 col, vec3 p, float px){ vec3 g = p*1.5, i = floor(g-0.5); for(int k=0;k<8;k++){ vec3 o = i+vec3(float(k&1), float((k>>1)&1), float((k>>2)&1)), h = rnd3(o); if(h.x > 0.42) continue;
@@ -632,9 +632,9 @@ vec3 capColour(vec3 p, inout float rough, out vec3 hgt){           // p: the pla
   vec3 u = TILT*(q - ax*(h*0.86)), v = vec3(r*0.82+h*0.57, h*0.82-r*0.57, atan(dot(rad,cross(ax,e1)), dot(rad,e1))*5.0930);
   vec4 m = meat(u, v, q, g, 1.0-smoothstep(0.006,0.02,px)), mx = meat(u+dFdx(u), v+dFdx(v), q, g, 0.0), my = meat(u+dFdy(u), v+dFdy(v), q, g, 0.0);
   float fib = mix(0.5, m.x, 1.0-smoothstep(0.03,0.12,px));
-  vec3 myo = mix(vec3(0.27,0.040,0.031), vec3(0.52,0.110,0.080), smoothstep(0.25,0.78,fib))*(0.88+0.24*cn(p*1.4));
-  myo = mix(myo, vec3(0.25,0.032,0.044), 0.35*smoothstep(0.45,0.8,cn(p*0.9+6.0)));      // some regions darker and more purple
-  myo = mix(myo, vec3(0.52,0.215,0.165), 0.34*m.y); myo *= 1.0-0.45*m.z;
+  vec3 myo = mix(vec3(0.170,0.028,0.021), vec3(0.345,0.084,0.058), smoothstep(0.25,0.78,fib))*(0.86+0.28*cn(p*1.4));
+  myo = mix(myo, vec3(0.190,0.034,0.040), 0.35*smoothstep(0.45,0.8,cn(p*0.9+6.0)));      // some regions darker and more purple
+  myo = mix(myo, vec3(0.385,0.170,0.125), 0.34*m.y); myo *= 1.0-0.45*m.z;
   if(px < 0.05) myo = wallVessel(myo, p, px);
   // inner wall: darker toward the ridges, then a thin pale shiny lining
   float inner = 1.0-outer; myo *= 1.0-0.14*inner*(1.0-smoothstep(0.15,0.55,d));
@@ -664,7 +664,7 @@ float vnz(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
 `;
 function addBackCap(m) {
   const cat = m.userData.cat, isVes = VES.has(cat) && !!vesTex;
-  const mat = new THREE.MeshBasicMaterial({side:THREE.BackSide, clippingPlanes:[clipPlane], polygonOffset:true, polygonOffsetFactor:-1, polygonOffsetUnits:-2});
+  const mat = new THREE.MeshBasicMaterial({side:THREE.BackSide, clippingPlanes:[clipPlane], polygonOffset:!GREATS.includes(cat), polygonOffsetFactor:-1, polygonOffsetUnits:-2});     // the great vessels stay behind the muscle's cut face, otherwise a thin pale line shows where a tube runs inside the muscle
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U, {uVes:{value:vesTex}, uDLo:{value:DLO}, uDSz:{value:DSZ}, uCapCol:{value:new THREE.Color(CAP[cat])}, uIsVes:{value:isVes ? (GREATS.includes(cat) ? 2 : 1) : 0},
       uPlane:{value:new THREE.Vector4()}, uProj:{value:camera.projectionMatrix}});

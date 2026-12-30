@@ -8,10 +8,13 @@ export const U = {h3Net:{value:null}, h3C:{value:null}};
 const CENTER = [1.6, -1.1, 0.7];                       // from here every place on the outside of the ventricles is seen once
 
 export const PARS = `
-uniform samplerCube h3Net; uniform vec4 h3C; vec3 h3W = vec3(0.0); float h3Fat = 0.0;
+uniform samplerCube h3Net; uniform vec4 h3C; vec3 h3W = vec3(0.0); float h3Fat = 0.0, h3In = 0.0;
 vec3 h3s(float r, float g, float b){ vec3 c = vec3(r,g,b); return c*c*(0.68+0.32*c); }     // from the color on the screen to amounts of light
 // the wet skin over everything: it is never quite even, so a lamp comes back as a swarm of small glints
 #define R3D_WET(n) normalize((n) + mat3(viewMatrix)*h3W)
+// streaks along the heart, from its base to its tip: bundles of muscle and the fibers in them. At three points, for the relief
+const vec3 h3L = vec3(-0.6777,0.4877,-0.5503);
+vec3 h3St(vec3 p, vec3 a, vec3 b, float f){ p -= h3L*(dot(p,h3L)*0.88); a -= h3L*(dot(a,h3L)*0.88); b -= h3L*(dot(b,h3L)*0.88); return vec3(vn(p*f), vn((p+a)*f), vn((p+b)*f)); }
 `;
 
 // wants: vOP, pa, pb (how the place changes to the next point of the screen), px, fk (1 = close enough for fine marks), ao, w1, w4, n6 (noise 1.1, 4, 6), cw (how much of
@@ -50,7 +53,7 @@ export const OUTSIDE = `
     // the epicardium itself: a thin whitish veil, a little thicker over the atria
     oc = mix(oc, h3s(0.80,0.66,0.60), 0.055 + 0.05*at + 0.05*n6);
     // fine vessels in it: veins dark and bluish, arteries lighter red with a pale wall
-    oc = mix(oc, h3s(0.345,0.105,0.145), nt.x*0.80); oc = mix(oc, h3s(0.660,0.235,0.175), nt.y*0.72);
+    oc = mix(oc, mix(oc*0.45, h3s(0.360,0.135,0.170), 0.55), nt.x*0.74); oc = mix(oc, mix(oc, h3s(0.655,0.225,0.170), 0.62), nt.y*0.80);
     oc *= 0.40 + 0.60*ao;
     vec3 dm = (1.0-q1*q1)*0.7 + (1.0-q2*q2)*0.3;
     oh = dm*0.024*cov + (vec3(nt.x,na.x,nb.x) + vec3(nt.y,na.y,nb.y))*0.005;
@@ -82,18 +85,20 @@ export const VESSEL = art => `
 // four chambers), eF (how milky, 0..1), eR (1 = root of the aorta), eA (light). Gives ec color, eh relief in cm at three points, eW for the wet lining
 export const ENDO = `
   vec3 ec, eh = vec3(0.0), eW = vec3(0.0); {
-    float n14 = mix(0.5, vn(vOP*14.0), fk), at = clamp(eC.x+eC.z, 0.0, 1.0), g = 0.45*w4 + 0.30*n6 + 0.25*n14; vec3 vq = vOP*vec3(9.0,3.4,7.0);
-    float st = mix(0.5, vn(vq + 0.8*w4), fk); g = mix(g, st, 0.35);
-    vec3 m = mix(h3s(0.375,0.135,0.095), h3s(0.600,0.275,0.200), smoothstep(0.22,0.80,g)) * mix(vec3(0.88,0.80,0.90), vec3(1.10,1.10,1.02), vn(vOP*0.7+9.0));
-    m = mix(m, h3s(0.665,0.480,0.435), 0.07 + 0.10*w1*w4);
-    vec3 ra = mix(h3s(0.435,0.195,0.165), h3s(0.645,0.390,0.330), 0.55*w1+0.45*w4), la = mix(h3s(0.640,0.415,0.375), h3s(0.775,0.610,0.535), 0.6*w1+0.4*w4); la = mix(la, h3s(0.58,0.33,0.36), 0.35*smoothstep(0.55,0.85,vn(vOP*0.9+2.0)));
-    ec = m*(eC.y+eC.w) + ra*eC.x + la*eC.z;
-    vec3 film = mix(h3s(0.700,0.590,0.565), h3s(0.840,0.765,0.700), 0.5*w4+0.5*n14); ec = mix(ec, film, clamp(eF*(0.75+0.5*w4), 0.0, 0.92));
+    float n14 = mix(0.5, vn(vOP*14.0), fk), at = clamp(eC.x+eC.z, 0.0, 1.0), fi = 1.0-smoothstep(0.008,0.03,px), fr = 1.0-abs(dot(normalize(vNormal), normalize(vViewPosition)));
+    vec3 e1 = dFdx(vOP), e2 = dFdy(vOP), q = vOP + 0.16*(vec3(w1,w4,n6)-0.5), s1 = h3St(q, e1, e2, 7.0), s2 = mix(vec3(0.5), h3St(q+3.1, e1, e2, 18.0), fk), s3 = mix(vec3(0.5), h3St(q+7.7, e1, e2, 41.0), fi);
+    float g = 0.36*w4 + 0.16*n6 + 0.28*s1.x + 0.20*s2.x;
+    vec3 m = mix(h3s(0.400,0.160,0.120), h3s(0.640,0.335,0.255), smoothstep(0.24,0.76,g)) * mix(vec3(0.90,0.84,0.93), vec3(1.08,1.08,1.02), vn(vOP*0.7+9.0)) * (0.90 + 0.20*s3.x);
+    // the lining over it: a thin whitish veil, more of it where one looks along the surface
+    m = mix(m, h3s(0.720,0.570,0.535), 0.07 + 0.16*smoothstep(0.35,0.80,w1)*(0.5+0.5*s1.x) + 0.26*fr*fr);
+    vec3 ra = mix(h3s(0.455,0.215,0.185), h3s(0.660,0.420,0.360), 0.40*w1+0.30*w4+0.30*s1.x), la = mix(h3s(0.640,0.430,0.390), h3s(0.785,0.625,0.555), 0.45*w1+0.35*w4+0.20*s1.x); la = mix(la, h3s(0.58,0.34,0.36), 0.35*smoothstep(0.55,0.85,vn(vOP*0.9+2.0)));
+    ec = m*(eC.y+eC.w) + mix(ra, h3s(0.760,0.610,0.570), 0.08+0.24*fr*fr)*eC.x + la*eC.z;
+    vec3 film = mix(h3s(0.700,0.570,0.545), h3s(0.850,0.775,0.715), 0.4*w4+0.3*n14+0.3*s1.x); ec = mix(ec, film, clamp(eF*(0.70+0.35*w4+0.30*s1.x), 0.0, 0.92));
     ec = mix(ec, mix(h3s(0.800,0.570,0.450), h3s(0.880,0.715,0.590), 0.5*w1+0.5*w4), eR);
-    ec *= mix(vec3(0.20,0.085,0.075), vec3(1.0), clamp(eA*1.08, 0.0, 1.0));
-    float hh = 1.0-max(max(eR, at*0.7), eF); eh = vec3(st + 0.6*n14)*0.010*hh; eh.y = eh.x; eh.z = eh.x;
+    ec *= mix(vec3(0.19,0.080,0.070), vec3(1.0), clamp(eA*1.08, 0.0, 1.0));
+    float hh = 1.0-max(max(eR, at*0.6), eF*0.7); eh = (s1*0.50 + s2*0.34 + s3*0.16)*0.024*hh;
     #ifdef R3D_NZ
-    { vec3 u1 = vOP*0.1637+0.41, u2 = vOP*0.41+0.77, u3 = vOP*0.93+0.21; eW = (texture(r3dNz,u1).yzw-0.5)*0.42 + (texture(r3dNz,u2).yzw-0.5)*(0.30+0.22*hh)*fk + (texture(r3dNz,u3).yzw-0.5)*0.34*hh*(1.0-smoothstep(0.008,0.03,px)); }
+    { vec3 u1 = vOP*0.1637+0.41, u2 = vOP*0.41+0.77, u3 = vOP*0.93+0.21; eW = (texture(r3dNz,u1).yzw-0.5)*0.42 + (texture(r3dNz,u2).yzw-0.5)*(0.30+0.22*hh)*fk + (texture(r3dNz,u3).yzw-0.5)*0.34*hh*fi; }
     #endif
   }
 `;
@@ -102,7 +107,7 @@ export const ENDO = `
 export const RIDGE = `
   { vec3 pa = dFdx(vOP), pb = dFdy(vOP); float px = length(abs(pa)+abs(pb)), fk = 1.0-smoothstep(0.02,0.07,px), w1 = vn(vOP*1.1), w4 = vn(vOP*4.0), n6 = vn(vOP*6.0), eF = smoothstep(0.05,0.95,vAw.x)*0.85, eR = 0.0, eA = vAw.w; vec4 eC = vec4(vAw.z,0.0,0.0,1.0-vAw.z);
 ${ENDO}
-    diffuseColor.rgb = ec; bumpH = eh; bumpK = 1.0; roughMod = 0.95; h3W = eW;
+    diffuseColor.rgb = ec; bumpH = eh*1.5; bumpK = 1.0; roughMod = 0.95; h3W = eW;
     if(uInf.y+uInf.z+uInf.w > 0.0 && vAw.z < 0.5) diffuseColor.rgb = infarct(diffuseColor.rgb, vOP, uInf, vn(vOP*2.6)*0.65+vn(vOP*7.0)*0.35, vn(vOP*18.0)); }
   #define R3D_SOFT 0.8
 `;
@@ -110,8 +115,8 @@ ${ENDO}
 // Leaflets and tendon cords: vAw.x way from the ring to the free edge (1 = a cord), vAw.z the rough zone where the leaflets touch. Thin where it is clear, so it takes on the red of what lies behind
 export const VALVE = `
   { vec3 pa = dFdx(vOP), pb = dFdy(vOP); float px = length(abs(pa)+abs(pb)), fk = 1.0-smoothstep(0.02,0.07,px), v = vAw.x/0.9, co = step(1.05, v), w1 = vn(vOP*1.6+3.0), w4 = vn(vOP*5.0), n14 = mix(0.5, vn(vOP*15.0), fk), n30 = mix(0.5, vn(vOP*31.0), 1.0-smoothstep(0.008,0.03,px));
-    float th = clamp(0.20 + 0.75*vAw.z + 0.55*(1.0-smoothstep(0.0,0.22,v)) + 0.9*(w1-0.5) + 0.35*(w4-0.5), 0.0, 1.0);
-    vec3 c = mix(h3s(0.740,0.505,0.455), h3s(0.885,0.785,0.690), th); c = mix(c, h3s(0.880,0.735,0.545), 0.42*smoothstep(0.52,0.80,vn(vOP*2.3+8.0))); c *= 0.93+0.14*n14;
+    float th = clamp(0.34 + 0.65*vAw.z + 0.45*(1.0-smoothstep(0.0,0.22,v)) + 0.62*(w1-0.5) + 0.42*(w4-0.5), 0.0, 1.0);
+    vec3 c = mix(h3s(0.770,0.575,0.530), h3s(0.885,0.795,0.715), th); c = mix(c, h3s(0.880,0.755,0.600), 0.30*smoothstep(0.50,0.85,vn(vOP*2.3+8.0))); c *= 0.93+0.14*n14;
     vec3 k = mix(h3s(0.780,0.700,0.660), h3s(0.905,0.830,0.730), smoothstep(0.1,0.7,vAw.z))*(0.90+0.16*w4);
     diffuseColor.rgb = mix(c, k, co)*(0.35+0.65*vAw.w); float r = (0.55*n14 + 0.45*n30)*(0.004 + 0.010*vAw.z)*(1.0-co); bumpH = vec3(r); bumpK = 1.0; roughMod = 0.95;
     #ifdef R3D_NZ
@@ -128,9 +133,10 @@ export const GREAT = cat => { const [a, b, edge, ins] = TUBE[cat]; return `
       float fat = vAw.y*0.2; vec3 pa = dFdx(vOP), pb = dFdy(vOP); float px = length(abs(pa)+abs(pb)), fk = 1.0-smoothstep(0.02,0.07,px), w1 = vn(vOP*1.1), w4 = vn(vOP*4.0), n6 = vn(vOP*6.0); vec4 cw = vec4(0.0);
       #define H3_WALL mix(${a}, ${b}, 0.62*vn(vOP*0.8+4.0)+0.38*w4)
 ${OUTSIDE}
-      { float cutE = step(0.25, vAw.x), ins = step(0.75, vAw.x); float li = uTrim.w > 0.0 ? 0.35+0.65*vAw.z : vAw.w; vec3 lin = mix(h3s(0.115,0.020,0.025), ${ins}, li)*(0.25+0.75*li); if(!gl_FrontFacing) { cutE = 1.0; ins = 0.0; } oc = mix(oc, ${edge}*(0.86+0.22*w4), cutE); oc = mix(oc, lin, ins); oh *= 1.0-cutE; h3Fat = max(h3Fat*(1.0-cutE), 0.45*cutE); }
+      { float cutE = step(0.25, vAw.x), ins = step(0.75, vAw.x); float li = uTrim.w > 0.0 ? 0.35+0.65*vAw.z : vAw.w; vec3 lin = mix(h3s(0.115,0.020,0.025), ${ins}, li)*(0.25+0.75*li); if(!gl_FrontFacing) { cutE = 1.0; ins = 0.0; } oc = mix(oc, ${edge}*(0.86+0.22*w4), cutE); oc = mix(oc, lin, ins); oh *= 1.0-cutE; h3Fat = max(h3Fat*(1.0-cutE), 0.45*cutE); h3In = ins; }
       diffuseColor.rgb = oc; bumpH = oh; bumpK = 1.0; roughMod = mix(1.05, 0.9, h3Fat);
-      #define R3D_SOFT max(0.30, h3Fat)
+      #define R3D_SOFT max(0.30, max(h3Fat, 0.93*h3In))
+      #define R3D_BARE h3In > 0.5
 `; };
 
 // The fine vessels are lines in space. Seen from the middle of the heart each is a narrow band; six pictures around that point hold them all.
@@ -141,7 +147,7 @@ export async function net(THREE, renderer, base, size) {
   for (let k = 0; k < 3; k++) { let s = 0; for (let i = 0; i < np; i++) { s = (s + D[k * np + i]) << 16 >> 16; P[3 * i + k] = s / 32767 * 8; } }
   // the points lie 1.3 mm apart: two more between them, on a smooth curve
   const K = 3, H2 = [], P2 = [], R2 = []; for (let c = 0, q = 0; c < nc; c++) { const n = head[2 * c]; for (let i = 0; i < n; i++) for (let u = 0; u < (i < n - 1 ? K : 1); u++) { const t = u / K, a = q + Math.max(0, i - 1), b = q + i, d = q + Math.min(n - 1, i + 1), e = q + Math.min(n - 1, i + 2);
-    for (let k = 0; k < 3; k++) { const A = P[3 * a + k], B = P[3 * b + k], D_ = P[3 * d + k], E_ = P[3 * e + k]; P2.push(B + 0.5 * t * (D_ - A + t * (2 * A - 5 * B + 4 * D_ - E_ + t * (3 * (B - D_) + E_ - A)))); } R2.push(R[b] + (R[d] - R[b]) * t); } H2.push((n - 1) * K + 1); q += n; }
+    for (let k = 0; k < 3; k++) { const A = P[3 * a + k], B = P[3 * b + k], D_ = P[3 * d + k], E_ = P[3 * e + k]; P2.push(B + 0.5 * t * (D_ - A + t * (2 * A - 5 * B + 4 * D_ - E_ + t * (3 * (B - D_) + E_ - A)))); } const w_ = Math.min(1, (Math.min(i + t, n - 1 - i - t) + 0.35) / Math.min(5, n * 0.3)); R2.push((R[b] + (R[d] - R[b]) * t) * (0.25 + 0.75 * Math.pow(w_, 0.7))); } H2.push((n - 1) * K + 1); q += n; }
   P = P2; R = R2; np = R2.length;
   const pos = new Float32Array(np * 6), at = new Float32Array(np * 6), idx = [], C = new THREE.Vector3(...CENTER), t = new THREE.Vector3(), v = new THREE.Vector3(), s = new THREE.Vector3(), SOFT = 0.012; let q = 0;
   for (let c = 0; c < nc; c++) { const n = H2[c], kind = head[2 * c + 1];

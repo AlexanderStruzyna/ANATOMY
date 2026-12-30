@@ -1,21 +1,6 @@
 // Extra 3D anatomy for the heart simulator (anat3d.js draws these). Units: about 1 cm. +x patient's left, +y up, +z front.
 window.MORE3D = {unit: 1, minDist: 6, ready: 'Heart wall', groups: [
  {id: 'valve', name: 'Valve apparatus', items: [
-  {n: 'Chordae tendineae: tricuspid valve (anterior papillary muscle)', type: 'fan', kind: 'chorda', r: 0.035, count: 9, spread: 0.25, within: 1.5, bow: 0.15,
-   from: ['Anterior papillary muscle \\(RV\\)', 0.45, 0.95, 0.45], to: 'Tricuspid valve', near: ['@Tricuspid valve', 0.82, 0.25, 0.85],
-   what: 'Thin collagen cords (strings) running from the tip of the papillary muscle to the free edges of the tricuspid leaflets.', does: 'Tighten as the papillary muscles contract in systole, so the leaflets meet and do not flip back (prolapse) into the right atrium.', clin: 'Rupture (trauma, endocarditis, after a pacing lead or biopsy) gives a flail leaflet and acute tricuspid regurgitation: raised JVP with large v waves, pulsatile liver.'},
-  {n: 'Chordae tendineae: tricuspid valve (posterior papillary muscle)', type: 'fan', kind: 'chorda', r: 0.032, count: 7, spread: 0.2, within: 1.4, bow: 0.12,
-   from: ['Posterior papillary muscle \\(RV\\)', 0.5, 0.95, 0.5], to: 'Tricuspid valve', near: ['@Tricuspid valve', 0.75, 0.12, 0.8],
-   what: 'Chordae from the posterior papillary muscle of the right ventricle to the posterior and septal leaflets.', does: 'Hold the leaflet edges together in systole.', clin: 'A transvenous pacing or ICD lead can tangle in or tear these chordae, causing new tricuspid regurgitation.'},
-  {n: 'Chordae tendineae: tricuspid valve (septal papillary muscle)', type: 'fan', kind: 'chorda', r: 0.03, count: 6, spread: 0.15, within: 1.2, bow: 0.1,
-   from: ['Septal papillary muscle \\(RV\\)', 0.5, 0.7, 0.6], to: 'Tricuspid valve', near: ['@Tricuspid valve', 0.8, 0.6, 0.75],
-   what: 'Short chordae from the small septal papillary muscle (and directly from the septum) to the septal leaflet.', does: 'Anchor the septal leaflet close to the septum.', clin: 'The septal leaflet sits next to the membranous septum and the AV node: a perimembranous VSD can be partly closed by this leaflet tissue.'},
-  {n: 'Chordae tendineae: mitral valve (anterolateral papillary muscle)', type: 'fan', kind: 'chorda', r: 0.04, count: 10, spread: 0.25, within: 1.6, bow: 0.15,
-   from: ['Anterior papillary muscle \\(LV\\)', 0.5, 0.95, 0.45], to: 'Mitral valve', near: ['@Mitral valve', 0.62, 0.2, 0.85],
-   what: 'Chordae from the anterolateral papillary muscle to both mitral leaflets (each muscle sends cords to both leaflets).', does: 'Keep the mitral leaflets from prolapsing into the left atrium when the LV pressure rises to about 120 mmHg.', clin: 'The anterolateral muscle has a dual blood supply (LAD diagonals and circumflex), so it rarely ruptures after MI. Myxomatous chordae elongate in mitral valve prolapse (mid-systolic click, late systolic murmur).'},
-  {n: 'Chordae tendineae: mitral valve (posteromedial papillary muscle)', type: 'fan', kind: 'chorda', r: 0.04, count: 10, spread: 0.25, within: 1.6, bow: 0.15,
-   from: ['Posterior papillary muscle \\(LV\\)', 0.45, 0.95, 0.5], to: 'Mitral valve', near: ['@Mitral valve', 0.85, 0.2, 0.7],
-   what: 'Chordae from the posteromedial papillary muscle to both mitral leaflets.', does: 'Hold the leaflets shut in systole.', clin: 'This muscle usually has a single supply (the PDA, from the RCA in right-dominant hearts). Papillary muscle or chordal rupture 2 to 7 days after an inferior MI causes flash pulmonary edema and cardiogenic shock; the murmur may be soft or absent. Urgent echo and surgery.'},
   {n: 'Moderator band (septomarginal trabecula)', kind: 'muscle', r: 0.17, pts: [[1.1, -2.2, 2.0], [1.0, -2.9, 2.8], ['Anterior papillary muscle \\(RV\\)', 0.5, 0.25, 0.45]],
    what: 'A muscular bar crossing the right ventricular cavity from the interventricular septum to the base of the anterior papillary muscle.', does: 'Carries the right bundle branch straight to the anterior papillary muscle so it contracts early, tensing the tricuspid chordae before the ventricle ejects.', clin: 'An echo landmark that identifies the morphological right ventricle (important in congenital heart disease). It can be a source of ventricular ectopy and VF triggers.'}]},
  {id: 'nerve', name: 'Nerves around the heart', items: [
