@@ -7,7 +7,7 @@ TEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tex'
 BASE = dict(muscle=((0.62, 0.20, 0.17), (0.93, 0.80, 0.76)), tendon=((0.86, 0.83, 0.76), (0.90, 0.80, 0.55)), bone=((0.89, 0.85, 0.75), (0.85, 0.62, 0.55)),
             cartilage=((0.80, 0.86, 0.88), (0.70, 0.82, 0.92)), fat=((0.93, 0.78, 0.36), (0.70, 0.16, 0.12)), organ=((0.50, 0.17, 0.14), (0.25, 0.06, 0.08)),
             gland=((0.85, 0.66, 0.50), (0.93, 0.80, 0.42)), gut=((0.88, 0.62, 0.58), (0.60, 0.10, 0.10)), mucosa=((0.85, 0.42, 0.42), (0.55, 0.08, 0.10)),
-            brain=((0.89, 0.64, 0.68), (0.62, 0.10, 0.12)), vessel=((0.72, 0.15, 0.12), (0.95, 0.85, 0.80)), nerve=((0.95, 0.88, 0.60), (0.70, 0.18, 0.14)),
+            brain=((0.89, 0.64, 0.68), (0.62, 0.10, 0.12)), vessel=((0.72, 0.15, 0.12), (0.95, 0.85, 0.80)), wall=((0.88, 0.70, 0.61), (0.95, 0.87, 0.80)), nerve=((0.95, 0.88, 0.60), (0.70, 0.18, 0.14)),
             skin=((0.85, 0.66, 0.55), (0.80, 0.42, 0.38)), lung=((0.88, 0.60, 0.60), (0.20, 0.18, 0.19)), membrane=((0.85, 0.88, 0.90), (0.65, 0.14, 0.12)),
             heart=((0.60, 0.16, 0.14), (0.93, 0.78, 0.36)), clot=((0.30, 0.03, 0.04), (0.62, 0.45, 0.35)))
 def lin(c): return np.asarray(c, float) ** 2.2
@@ -15,7 +15,7 @@ def show(kind, size=384, rep=1.5):
     C = np.asarray(Image.open(os.path.join(TEX, kind + '_c.webp')).convert('RGB'), float) / 255 * 2
     S = np.asarray(Image.open(os.path.join(TEX, kind + '_r.webp')).convert('L'), float) / 255   # three gray pictures one above the other, each with a rim of 16 points
     w = S.shape[1]; R = np.stack([S[i * w + 16:(i + 1) * w - 16, 16:w - 16] for i in range(3)], -1)
-    n = C.shape[0]; idx = (np.arange(int(n * rep)) % n)
+    n = C.shape[0]; R = R.repeat(n // R.shape[0], 0).repeat(n // R.shape[1], 1); idx = (np.arange(int(n * rep)) % n)
     C = C[np.ix_(idx, idx)]; R = R[np.ix_(idx, idx)]
     base, over = BASE[kind]
     alb = lin(base)[None, None, :] * C

@@ -6,7 +6,8 @@
 // place it stands for on the light shape: three points and their shares. With these the page carries over whatever the
 // simulator keeps on the light shape: colors, tendon, fiber courses, how much a place moves.
 (function (S) {
-  // normals of a shape: every triangle counts by its angle at the point
+  // normals of a shape: every triangle counts by its angle at the point. A needle hardly counts: its angle is wide, but the way it faces is
+  // chance, and one of them was enough to turn a point of the skin by 30 degrees (a bright fleck on the thigh).
   function normals(P, I) {
     var N = new Float32Array(P.length), t, k, a, b, c, i, l;
     for (t = 0; t < I.length; t += 3) {
@@ -14,7 +15,7 @@
       var ex = P[b] - P[a], ey = P[b + 1] - P[a + 1], ez = P[b + 2] - P[a + 2], fx = P[c] - P[a], fy = P[c + 1] - P[a + 1], fz = P[c + 2] - P[a + 2], gx = P[c] - P[b], gy = P[c + 1] - P[b + 1], gz = P[c + 2] - P[b + 2];
       var nx = ey * fz - ez * fy, ny = ez * fx - ex * fz, nz = ex * fy - ey * fx; l = Math.sqrt(nx * nx + ny * ny + nz * nz); if (l < 1e-14) continue; nx /= l; ny /= l; nz /= l;
       var le = Math.sqrt(ex * ex + ey * ey + ez * ez), lf = Math.sqrt(fx * fx + fy * fy + fz * fz), lg = Math.sqrt(gx * gx + gy * gy + gz * gz);
-      var A = Math.acos(Math.max(-1, Math.min(1, (ex * fx + ey * fy + ez * fz) / (le * lf)))), B = Math.acos(Math.max(-1, Math.min(1, -(ex * gx + ey * gy + ez * gz) / (le * lg)))), C = Math.PI - A - B;
+      var A = Math.acos(Math.max(-1, Math.min(1, (ex * fx + ey * fy + ez * fz) / (le * lf)))), B = Math.acos(Math.max(-1, Math.min(1, -(ex * gx + ey * gy + ez * gz) / (le * lg)))), C = Math.PI - A - B, w = Math.min(1, 8 * l / Math.pow(Math.max(le, lf, lg), 2)); A *= w; B *= w; C *= w;
       N[a] += nx * A; N[a + 1] += ny * A; N[a + 2] += nz * A; N[b] += nx * B; N[b + 1] += ny * B; N[b + 2] += nz * B; N[c] += nx * C; N[c + 1] += ny * C; N[c + 2] += nz * C;
     }
     for (i = 0; i < N.length; i += 3) { l = Math.sqrt(N[i] * N[i] + N[i + 1] * N[i + 1] + N[i + 2] * N[i + 2]) || 1; for (k = 0; k < 3; k++) N[i + k] /= l; }

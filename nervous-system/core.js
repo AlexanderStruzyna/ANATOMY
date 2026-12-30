@@ -2,8 +2,8 @@
 // dura, roots, ganglia, plexuses and nerves as tubes from nerves.json, colours the skin by dermatome / cutaneous nerve /
 // deficit, colours muscles by root or weakness, and animates nerve impulses travelling along the real paths.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=795';
-import {crown} from './twigs.js?v=795';
+import {OrbitControls} from './OrbitControls.js?v=800';
+import {crown} from './twigs.js?v=800';
 export {THREE};
 
 export const S = {parts:[], byId:{}, meshes:[], nerves:{}, nerveList:[], cord:null, layer:{}, listeners:{}, skin:null, meta:null, N:null,
@@ -75,6 +75,7 @@ function mats() {
   MAT.bs = surface(new THREE.MeshPhysicalMaterial({color:0xe8c7bd, roughness:0.5, clearcoat:0.2}), 'brain');
   MAT.deep = new THREE.MeshStandardMaterial({color:0xb7857f, roughness:0.6});
   MAT.vent = new THREE.MeshStandardMaterial({color:0x7fb3d9, roughness:0.3, transparent:true, opacity:0.75});
+  MAT.chor = surface(new THREE.MeshPhysicalMaterial({color:0xb5483f, roughness:0.45, clearcoat:0.35}), 'brain');
   MAT.cn2 = surface(new THREE.MeshPhysicalMaterial({color:0xf1e6c4, roughness:0.4, clearcoat:0.4}), 'nerve');
   MAT.eye = new THREE.MeshPhysicalMaterial({color:0xf4f1ea, roughness:0.15, clearcoat:1});
   MAT.nerve = surface(new THREE.MeshPhysicalMaterial({color:0xffffff, vertexColors:true, roughness:0.38, clearcoat:0.5, clearcoatRoughness:0.35, sheen:0.3, sheenColor:new THREE.Color(0xfff2c0)}), 'nerve');
@@ -92,7 +93,7 @@ export const STATE_COL = {ok:null, hl:[0.25, 0.95, 1.0], les:[1.0, 0.16, 0.12], 
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=795').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=800').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
@@ -119,24 +120,24 @@ function resize() {
 
 // ---------------- loading ----------------
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=795')).json(); S.meta = meta;
+  const meta = await (await fetch('meta.json?v=800')).json(); S.meta = meta;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=795')).unpackMesh('ns.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=800')).unpackMesh('ns.mpk?v=3', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
-    try { res = await fetch('ns.bin?v=795'); if (!res.ok) res = null; } catch (e) { res = null; }
-    if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
-      onProgress(0.2); const b64 = (await import('./nsbin.js')).default; onProgress(0.6);
-      const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-      res = new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')));
+    try { res = await fetch('ns.bin?v=800'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
+    if (!res) {   // the same pack as text, for hosts that cannot serve .mpk or .bin files
+      onProgress(0.2); const b64 = (await import('./nsbin.js?v=2')).default; onProgress(0.6);
+      buf = await (await import('./meshpack.js?v=800')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+      if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
     }
-    const total = +res.headers.get('content-length') || 10237888;
-    if (res.body && res.body.getReader) {
+    const total = res && +res.headers.get('content-length') || 10694128;
+    if (res && res.body && res.body.getReader) {
       const rd = res.body.getReader(), chunks = []; let got = 0;
       for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; onProgress(Math.min(0.95, got / total)); }
       buf = new Uint8Array(got); let o = 0; for (const ch of chunks) { buf.set(ch, o); o += ch.length; } buf = buf.buffer;
-    } else buf = await res.arrayBuffer();
+    } else if (res) buf = await res.arrayBuffer();
   }
   let off = 0;
   for (const p of meta.parts) {
@@ -152,7 +153,7 @@ export async function load(onProgress) {
     S.parts.push(part); S.byId[p.id] = part;
   }
   build();
-  const N = await (await fetch('nerves.json?v=795')).json(); S.N = N;
+  const N = await (await fetch('nerves.json?v=800')).json(); S.N = N;
   buildNerves(N); onProgress(1);
   applyLayers(); emit('loaded');
   import('../teeth3d.js?v=1').then(m => m.teeth(THREE)).then(L => {     // the jaws of the pack are empty
@@ -170,7 +171,7 @@ async function tendons() {
   let o = 0;
   for (const p of S.parts) if (p.c === 'muscle') { const n = p.geo.attributes.position.count; p.geo.setAttribute('aT', new THREE.BufferAttribute(Float32Array.from(w.subarray(o, o + n), x => x / 255), 1)); o += n; }
 }
-const LAYER_OF = c => ({skin:'skin', bone:'bone', cartilage:'bone', connective:'muscle', muscle:'muscle', organ:'brain', wm:'brain', cbl:'brain', bs:'brain', deep:'brain', vent:'brain', cn2:'cranial', gyr:'brain'}[c] || 'bone');
+const LAYER_OF = c => ({skin:'skin', bone:'bone', cartilage:'bone', connective:'muscle', muscle:'muscle', organ:'brain', wm:'brain', cbl:'brain', bs:'brain', deep:'brain', vent:'brain', chor:'brain', cn2:'cranial', gyr:'brain'}[c] || 'bone');
 function build() {
   for (const p of S.parts) {
     let m;
@@ -327,7 +328,7 @@ export function applyLayers() {
   for (const m of S.meshes) m.visible = (!!S.layer[m.userData.part.layer] || !!S.showParts?.has(m.userData.part)) && !S.hiddenParts?.has(m.userData.part.id);
   for (const ob of S.nerveList) { const v = !!S.layer[ob.layer]; ob.mesh.visible = v; if (ob.drg) ob.drg.visible = v; }
   if (S.cord) { S.cord.visible = S.filum.visible = S.layer.cord; S.dura.visible = S.layer.cord && !S.noDura; }
-  MAT.skin.opacity = S.see ? 0.28 : 1; MAT.skin.depthWrite = !S.see; MAT.skin.needsUpdate = true;
+  MAT.skin.opacity = S.see ? 0.28 : 1; MAT.skin.transparent = !!S.see; MAT.skin.depthWrite = !S.see; MAT.skin.needsUpdate = true;      // (solid skin is drawn with the solid parts: otherwise the soft shade in the creases of what lies under it shows on it)
   for (const k of ['bone', 'cart', 'ten']) { MAT[k].opacity = S.ghost ? 0.22 : 1; MAT[k].depthWrite = !S.ghost; }
   S.stageVis && S.stageVis();   // an open case decides what is glass, hidden or solid (stage3d.js)
 }
@@ -350,7 +351,7 @@ export function setCut(on, normal, d) {
   cutPlane.normal.copy(S.cut.n); cutPlane.constant = S.cut.d; xPlane.copy(cutPlane); if (!on) xPlane.constant = 1e4;
   const planes = on ? [cutPlane] : [];
   for (const m of S.meshes) if (m.userData.part.c !== 'gyr' || true) { m.material.clippingPlanes = planes; m.material.clipShadows = true; }
-  for (const k of ['skin', 'bone', 'cart', 'ten', 'brain', 'wm', 'cbl', 'bs', 'deep', 'vent']) { MAT[k].clippingPlanes = planes; MAT[k].needsUpdate = true; }
+  for (const k of ['skin', 'bone', 'cart', 'ten', 'brain', 'wm', 'cbl', 'bs', 'deep', 'vent', 'chor']) { MAT[k].clippingPlanes = planes; MAT[k].needsUpdate = true; }
   MAT.dura.clippingPlanes = planes; MAT.dura.needsUpdate = true;
 }
 

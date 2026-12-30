@@ -3,7 +3,7 @@ T=__import__('os').path.join(__import__('os').path.dirname(__import__('os').path
 import numpy as np
 from PIL import Image
 from scipy.optimize import least_squares
-KINDS='muscle tendon bone cartilage fat organ gland gut mucosa brain vessel nerve skin lung membrane heart clot'.split(); out={}
+KINDS='muscle tendon bone cartilage fat organ gland gut mucosa brain vessel wall nerve skin lung membrane heart clot'.split(); out={}
 for k in KINDS:
     a=np.asarray(Image.open(f'{T}/{k}_r.webp').convert('L')).astype(float); s=a.shape[1]; n=s-32
     x,y=[a[i*s+16:i*s+16+n,16:16+n]/127.5-1 for i in (0,1)]; x=x-x.mean(); y=y-y.mean(); V=[]; 

@@ -1,8 +1,8 @@
-import {MORE} from './cases2.js?v=795';
-import {MORE4} from './cases4.js?v=795';
-import {MORE5} from './cases5.js?v=795';
-import {MORE6} from './cases6.js?v=795';
-import {MORE7} from './cases7.js?v=795';
+import {MORE} from './cases2.js?v=800';
+import {MORE4} from './cases4.js?v=800';
+import {MORE5} from './cases5.js?v=800';
+import {MORE6} from './cases6.js?v=800';
+import {MORE7} from './cases7.js?v=800';
 // ICU vascular cases. Each case sets the vital signs (v), lesions on named vessels (les), body-wide
 // circulation changes (glob: perf = forward flow, vasodil, constrict, veinFlat, veinFull), skin signs (shock, skin),
 // coronary and pulmonary lobe flow (cor, lobe), devices, the camera view, the findings, tests and management, and the
@@ -195,7 +195,7 @@ export const CASES = [
   {id:'ica', g:'Brain and neck', n:'Symptomatic carotid stenosis (TIA)', sum:'Transient right arm weakness and "curtain" over the left eye.',
     story:'69-year-old man (retired pharmacist) had 15 minutes of right hand weakness and difficulty finding words, and last week a curtain came down over his left eye for 5 minutes (amaurosis fugax). Now normal. Bruit over the left carotid.',
     v:v({hr:74, sbp:166, dbp:90}), g2:{sbp:136, dbp:80},
-    les:[{t:'sten', how:'ulcer', dir:[0.7, 0, -0.5], v:'ica_L', u:0.06, len:1.6, sev:0.88}],
+    les:[{t:'sten', how:'ulcer', dir:[0.7, 0, -0.5], v:'ica_L', u:0.053, len:1.6, sev:0.88}],
     view:'neck', hl:['ica_L', 'cca_L'],
     find:['Carotid TIA: contralateral weakness or numbness, aphasia (left), amaurosis fugax in the same-side eye', 'Bruit may be absent in a very tight stenosis'],
     dx:['Carotid duplex: 80% left ICA stenosis', 'CT angiogram of head and neck; MRI DWI'],
@@ -205,7 +205,7 @@ export const CASES = [
   {id:'mca', g:'Brain and neck', n:'Left MCA stroke (large vessel occlusion)', sum:'Sudden right hemiplegia and aphasia.',
     story:'71-year-old woman (retired musician) with AF found at 08:10 with right face and arm weakness and unable to speak; last known well at 07:20. Eyes deviate to the left. NIHSS 19. Glucose 110 mg/dL.',
     v:v({hr:104, sbp:184, dbp:96, rr:18}), g2:{hr:84, sbp:160, dbp:84},
-    les:[{t:'occl', v:'mca_L', u:0.3, len:1.2, sev:1, coll:0.12}],
+    les:[{t:'occl', v:'mca_L', u:0.42, len:1.2, sev:1, coll:0.12}],
     view:'brain', hl:['mca_L', 'ica_L'],
     find:['Contralateral face and arm more than leg weakness and sensory loss', 'Gaze deviation toward the lesion', 'Aphasia (dominant hemisphere)', 'Hyperdense MCA sign on CT'],
     dx:['Non-contrast CT: no hemorrhage', 'CT angiogram: left M1 occlusion; CT perfusion: small core, large penumbra'],
@@ -225,7 +225,7 @@ export const CASES = [
   {id:'vertd', g:'Brain and neck', n:'Vertebral artery dissection (Wallenberg)', sum:'Neck pain after manipulation, then vertigo and hoarseness.',
     story:'38-year-old woman (school librarian) had neck manipulation 2 days ago. Now posterior neck pain, vertigo, hoarse voice, difficulty swallowing, left Horner syndrome, left face numb and right body pain/temperature loss.',
     v:v({hr:86, sbp:146, dbp:88}), g2:{sbp:130, dbp:80},
-    les:[{t:'occl', how:'imh', v:'vert_L', u:0.78, len:3, sev:0.95, coll:0.06}],
+    les:[{t:'occl', how:'imh', v:'vert_L', u:0.796, len:3, sev:0.95, coll:0.06}],
     view:'brain', hl:['vert_L', 'pica_L'],
     find:['Lateral medullary syndrome: vertigo, nystagmus, dysphagia, hoarseness, ipsilateral Horner, ipsilateral face and contralateral body pain/temperature loss, ipsilateral ataxia', 'Neck pain or headache precedes the stroke'],
     dx:['MRI with DWI and MR or CT angiography of the neck'],
@@ -246,7 +246,7 @@ export const CASES = [
     story:'29-year-old woman (college professor) on the combined pill with 5 days of worsening headache, worse lying down, blurred vision and today a seizure. Papilledema.',
     v:v({hr:92, sbp:134, dbp:80}),
     les:[{t:'clot', v:'sss', u:0.55, len:10, sev:0.95}, {t:'clot', v:'sig_R', u:0.4, len:5, sev:0.9}],
-    view:'brain', hl:['sss', 'sig_R', 'sig_L'],
+    view:'brain', look:[-0.62, 0.5, -0.8], hl:['sss', 'sig_R', 'sig_L'],
     find:['Headache (often progressive), raised intracranial pressure (papilledema, sixth nerve palsy)', 'Seizures and focal deficits from venous infarcts that may bleed', 'Risk factors: pregnancy and postpartum, estrogen, dehydration, infection, thrombophilia, cancer'],
     dx:['CT or MR venogram: empty delta sign, filling defect in the superior sagittal and right transverse/sigmoid sinuses'],
     mgmt:['Anticoagulate (LMWH, then warfarin or a DOAC) even if there is hemorrhage', 'Treat seizures, raised ICP', 'Stop estrogen'],

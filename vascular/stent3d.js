@@ -39,15 +39,18 @@ export function tube(pts, r, graft, mat, side) {
 // ---- catheters, cannulas, bypass grafts ----
 // plain: a catheter with a dark X-ray line and a mark at every centimeter; wire: a clear cannula wound with steel wire, blood inside, side holes at its tip when it drains;
 // ring: a white graft with rings around it, cut open toward the viewer between two places
-const VERT = '#include <common>\nattribute vec4 aS; varying vec4 vS;', FRAG = `#include <common>
+// a thin catheter seen from far away is drawn a little bolder than it is, never thinner than about 4 pixels
+export const PX = {value: 0};      // the size of one pixel at a distance of 1 (core.js)
+const VERT = '#include <common>\nattribute vec4 aS; varying vec4 vS; uniform float uPx;', FRAG = `#include <common>
 varying vec4 vS; float sR = 0.35, sM = 0.0, sK = 1.0; vec2 sT = vec2(0.0);
 float sHash(vec3 p){ p = fract(p*0.3183099 + vec3(.71,.113,.419)); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float sNoise(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.0-2.0*f); return mix(mix(mix(sHash(i),sHash(i+vec3(1,0,0)),f.x),mix(sHash(i+vec3(0,1,0)),sHash(i+vec3(1,1,0)),f.x),f.y),mix(mix(sHash(i+vec3(0,0,1)),sHash(i+vec3(1,0,1)),f.x),mix(sHash(i+vec3(0,1,1)),sHash(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float sLine(float d, float w){ float a = max(fwidth(d), 1e-4); return (1.0 - smoothstep(w - a*0.5, w + a*0.7, d))*min(1.0, 2.0*w/a); }`;
 function style(kind, color, o = {}) {
   const key = kind + color + (o.drain ? 'd' : '') + (o.tip ? 't' : '') + (o.open || ''); if (cache[key]) return cache[key];
-  const m = new THREE.MeshPhysicalMaterial({color, roughness: 0.32, clearcoat: kind === 'ring' ? 0.05 : 0.9, clearcoatRoughness: 0.18, side: kind === 'ring' ? THREE.DoubleSide : THREE.FrontSide}); m.name = {plain: 'catheter', wire: 'cannula', ring: 'bypass graft'}[kind]; m.envMapIntensity = 0.9;
+  const m = new THREE.MeshPhysicalMaterial({color, roughness: 0.32, clearcoat: kind === 'ring' ? 0.05 : 0.9, clearcoatRoughness: 0.18, side: kind === 'ring' ? THREE.DoubleSide : THREE.FrontSide}); m.name = {plain: 'catheter', wire: 'cannula', ring: 'bypass graft', steel: 'filter'}[kind]; m.envMapIntensity = 0.9;
   const body = {
+    steel: `sR = 0.27; float nv = abs(dot(normalize(vNormal), normalize(vViewPosition))); diffuseColor.rgb *= 0.72 + 0.28*nv;`,
     plain: `float x = vS.x, d = abs(fract(x) - 0.5), k = floor(x + 0.5), five = step(abs(mod(k, 5.0)), 0.5); float mark = sLine(0.5 - d, 0.028 + 0.03*five), ray = sLine(abs(vS.y - 0.5)*6.2832*vS.z, 0.10*vS.z); float nv = abs(dot(normalize(vNormal), normalize(vViewPosition)));
       diffuseColor.rgb *= mix(0.80, 1.0, smoothstep(0.1, 0.8, nv)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.16,0.19,0.23), 0.75*ray); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.05), 0.85*mark*step(1.0, vS.x)*step(1.0, vS.w - vS.x)); ${o.tip ? 'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0,0.60,0.10), smoothstep(0.62, 0.56, vS.w - vS.x));' : ''}`,
     wire: `float x = vS.x, p = clamp(vS.z*0.62, 0.09, 0.16), w = fract(x/p + vS.y) - 0.5, d = abs(w)*p, hw = p*0.17; float tail = vS.w - x, nv = abs(dot(normalize(vNormal), normalize(vViewPosition))); float tip = smoothstep(0.9, 0.75, tail);
@@ -61,10 +64,10 @@ function style(kind, color, o = {}) {
       if (gl_FrontFacing) { diffuseColor.rgb *= (0.90 + 0.12*fib)*mix(1.0, 1.06, s); float seam = sLine(abs(vS.y - 0.5)*6.2832*vS.z, 0.035); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.08,0.20,0.48), 0.8*seam*(1.0 - s)); float cut = 1.0 - smoothstep(0.0, 0.10, lim - f); if (e > 0.0) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93,0.91,0.87), cut); }
       else diffuseColor.rgb = mix(vec3(0.72,0.34,0.28), vec3(0.42,0.07,0.06), smoothstep(0.3, 0.7, sNoise(vec3(vS.x*2.2, vS.y*9.0, 5.0)))); sR = gl_FrontFacing ? 0.72 : 0.4;`}[kind];
   m.onBeforeCompile = sh => {
-    sh.uniforms.uOpen = {value: new THREE.Vector2(...(o.open || [1, 0]))};
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', VERT).replace('#include <begin_vertex>', '#include <begin_vertex>\nvS = aS;');
+    sh.uniforms.uOpen = {value: new THREE.Vector2(...(o.open || [1, 0]))}; sh.uniforms.uPx = PX;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', VERT).replace('#include <begin_vertex>', '#include <begin_vertex>\nvS = aS;' + (kind === 'plain' || kind === 'steel' ? ' transformed += normal*clamp(-2.2*uPx*(modelViewMatrix*vec4(position, 1.0)).z - aS.z, 0.0, 3.0*aS.z);' : ''));
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', FRAG + '\nuniform vec2 uOpen;').replace('#include <color_fragment>', '#include <color_fragment>\n{ ' + body + ' }')
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = sR;').replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>\n${kind === 'wire' ? 'metalnessFactor = 0.55*sM;' : ''}`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = sR;').replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>\n${kind === 'wire' ? 'metalnessFactor = 0.55*sM;' : kind === 'steel' ? 'metalnessFactor = 0.85;' : ''}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n{ vec3 ax = vec3(dFdx(vS.x), dFdy(vS.x), 0.0); float l = length(ax); if (l > 1e-6 && l < 0.12) normal = normalize(normal*sqrt(max(0.05, 1.0 - 0.8*sT.x*sT.x*sM)) + ax/l*sT.x*sM*0.85); }`)
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat *= sK;');
   };
@@ -74,6 +77,14 @@ const soft = (L, r, tip) => t => { const x = (1 - t) * L; return x < tip ? r * (
 // a catheter or cannula. o: color, wire (blood color: a wire-wound cannula), drain (side holes)
 export function line(pts, r, o = {}) {
   const L = new THREE.CatmullRomCurve3(pts, false, 'centripetal').getLength(), m = tube(pts, o.blunt ? r : soft(L, r, Math.min(L * 0.2, o.wire ? 0.7 : 0.35)), 0, o.wire ? style('wire', o.wire, {drain: o.drain}) : style('plain', o.color ?? 0xdfe8ec, {tip: o.tip}), r > 0.15 ? 28 : r > 0.07 ? 18 : 12); return m;
+}
+// a filter for the vena cava: four legs with anchor hooks that hold on to the wall, eight curved arms between them that center it, all from one head with a hook, by which it is pulled out again
+// o: place (12 numbers of place(): point, direction of the blood, two directions across), r: radius of the vessel. The head points along the stream
+export function filter(o, r) {
+  const g = new THREE.Group(), at = (h, x, y) => { const c = Math.cos(h) * x, s = Math.sin(h) * x; return new THREE.Vector3(...[0, 1, 2].map(k => o[k] + o[3 + k] * y + o[6 + k] * c + o[9 + k] * s)); }, mat = style('steel', 0xc3c9cf), add = (P, w) => g.add(tube(P, w, 0, mat, 10));
+  for (let i = 0; i < 4; i++) { const h = i * Math.PI / 2 + 0.3; add([[0, 0.02 * r + 0.02, 1.95], [0.01, 0.30 * r, 1.45], [0.02, 0.72 * r, 0.45], [0.02, 0.96 * r, -1.0], [0.02, 0.99 * r, -1.95], [0.02, 1.05 * r, -2.12], [0.02, 1.09 * r, -1.92]].map(q => at(h + q[0], q[1], q[2])), 0.026); }
+  for (let i = 0; i < 8; i++) { const h = i * Math.PI / 4 + 0.68, s = i % 2 ? 1 : -1; add([[0, 0.02 * r + 0.02, 1.90], [0.05 * s, 0.42 * r, 1.62], [0.16 * s, 0.85 * r, 0.98], [0.24 * s, 0.96 * r, 0.30], [0.26 * s, 0.93 * r, -0.35], [0.22 * s, 0.84 * r, -0.62]].map(q => at(h + q[0], q[1], q[2])), 0.017); }
+  add([[0, 0, 1.78], [0, 0, 2.12]].map(q => at(q[0], q[1], q[2])), 0.062); add([[0, 0, 2.10], [0, 0, 2.34], [0, 0.05, 2.46], [0, 0.12, 2.42], [0, 0.13, 2.32]].map(q => at(q[0], q[1], q[2])), 0.026); g.name = 'filter'; return g;
 }
 // a ringed graft with clot in it; open: from where to where it is cut open, in cm along it
 export const ringed = (pts, r, open) => tube(pts, r, 0, style('ring', 0xe4e0d6, {open}), 40);

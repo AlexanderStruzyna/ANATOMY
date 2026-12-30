@@ -1,22 +1,22 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
 import {names} from '../names.js?v=2';
-import * as C from './core.js?v=795';
+import * as C from './core.js?v=800';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, infoFor} from './info.js?v=795';
-import {CASES, GROUPS, caseById} from './cases.js?v=795';
-import {setWounds} from './wound.js?v=795';
+import {INFO, infoFor} from './info.js?v=800';
+import {CASES, GROUPS, caseById} from './cases.js?v=800';
+import {setWounds} from './wound.js?v=800';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
-import {DEV, DEV_GROUPS} from './devices.js?v=795';
-import {initDevBest, devBest, devExit} from './devbest.js?v=795';
-import {drawXsec, stopXsec} from './xsec.js?v=795';
-import {playDoppler, dopplerKind} from './audio.js?v=795';
-import {initTreat} from './treat.js?v=795';
-import {initQuiz} from './quiz.js?v=795';
-import {partInfo} from './parts.js?v=795';
-import {IMG, IMGV} from './images.js?v=795';
+import {DEV, DEV_GROUPS} from './devices.js?v=800';
+import {initDevBest, devBest, devExit} from './devbest.js?v=800';
+import {drawXsec, stopXsec} from './xsec.js?v=800';
+import {playDoppler, dopplerKind} from './audio.js?v=800';
+import {initTreat} from './treat.js?v=800';
+import {initQuiz} from './quiz.js?v=800';
+import {partInfo} from './parts.js?v=800';
+import {IMG, IMGV} from './images.js?v=800';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -172,7 +172,7 @@ Object.assign(REGIONS, {
       'Bridging veins cross the subdural space from the brain surface to the sinuses; they tear with acceleration and deceleration (older people with brain atrophy, infants in shaking injury): subdural hematoma.',
       'Cerebral venous sinus thrombosis causes headache, seizures, papilledema and bleeds that do not fit an arterial territory. Deep venous thrombosis affects both thalami. Treatment is anticoagulation, even when there is hemorrhage.',
       'The cavernous sinus holds the internal carotid and cranial nerve 6, with nerves 3, 4, V1 and V2 in its wall. It drains the face through the ophthalmic veins: the danger triangle of the face.'],
-    k:['sss', 'iss', 'strs', 'galen', 'sig', 'sps', 'ips', 'cav', 'labbe', 'trol', 'bridg0', 'bridg1', 'bridg2', 'ij', 'iju', 'mastem', 'sov']},
+    k:['sss', 'iss', 'strs', 'galen', 'icerv', 'bvr', 'sig', 'sps', 'ips', 'cav', 'smcv', 'labbe', 'trol', 'bridg0', 'bridg1', 'bridg2', 'bridg3', 'bridg4', 'bridg5', 'bridg6', 'ij', 'iju', 'mastem', 'sov']},
   spine:{n:'Spinal cord blood supply', iso:1, d:[0.4, 0.1, -1],
     p:['One anterior spinal artery (from both vertebral arteries) feeds the front two thirds of the cord; two posterior spinal arteries feed the back third. Below the neck they depend on segmental feeders from the intercostal and lumbar arteries.',
       'The largest feeder, the artery of Adamkiewicz, enters from the left between T9 and T12 in most people. Covering it during aortic aneurysm repair or TEVAR, or a long period of low pressure, causes anterior spinal cord syndrome: paraplegia and loss of pain and temperature with touch and position sense spared.',
@@ -241,24 +241,32 @@ function caseFocus(c) {
   }
   const keep = ['bone']; if (c.cor || ['cardio', 'tamp', 'tension'].includes(c.id) || c.focusHeart || c.air) keep.push('heart'); if (c.emb) keep.push('pulm'); else if (c.lobe || /pe$|^pe|pulm/.test(c.id)) keep.push('pulm', 'heart'); if (c.focusOrg) keep.push(...(Array.isArray(c.focusOrg) ? c.focusOrg : ['organ']));      // a list of organs; with ~ in front: as glass
   if ((c.les || []).some(l => /lens|crescent/.test(l.as))) keep.push('brain');
+  // a vessel of the brain: everything it feeds belongs to the picture, and the brain as glass around it shows the part that goes without blood
+  const inner = (c.les || []).map(l => S.vk[l.v]).filter(o => o && o.cereb && !/^(cav|sov)/.test(o.k)); if (inner.length) { if (!keep.includes('brain')) keep.push('brain'); const down = o => { for (const ch of o.children) if (ch.cereb) { set.add(ch.k); down(ch); } }; inner.forEach(down); }
+  // a small branch that would run right in front of the opened stretch stays away (it says nothing about the case and covers what matters)
+  const L0 = (c.les || []).find(l => S.vk[l.v] && !l.far && !l.as && l.t !== 'bleed' && !S.vk[l.v].cereb), eye = c.look || VIEWS[c.view]?.d || [0.35, 0.15, 1], el = Math.hypot(...eye);
+  if (L0) { const ob = S.vk[L0.v], R = ob.R[Math.round(L0.u * (ob.n - 1))], half = Math.min(6, (L0.len || 2) / 2), i0 = Math.max(0, Math.round((L0.u * ob.len - half) / ob.len * (ob.n - 1))), i1 = Math.min(ob.n - 1, Math.round((L0.u * ob.len + half) / ob.len * (ob.n - 1)));
+    for (const k of [...set]) { const o = S.vk[k]; if (core.includes(k) || o === ob.p || o.p !== ob || o.J.some(j => j && j.e >= 0) || Math.max(o.R[0], o.R[o.n - 1]) > 0.6 * R) continue; let hit = 0;
+      for (let q = 0; q < o.n; q++) for (let i = i0; i <= i1; i++) { const d = [0, 1, 2].map(j => o.P[q * 3 + j] - ob.P[i * 3 + j]), a = (d[0] * eye[0] + d[1] * eye[1] + d[2] * eye[2]) / el; if (a < 0.8 * R || a > 25) continue; if (Math.sqrt(Math.max(0, d[0] ** 2 + d[1] ** 2 + d[2] ** 2 - a * a)) < 0.95 * R + o.R[q]) { hit++; break; } }
+      if (hit > 1) set.delete(k); } }
   // the picture shows the first lesion from near and takes in the others as long as they lie close by; a lesion marked "far" never moves the camera
   const side = b => Math.max(...[0, 1, 2].map(j => b[1][j] - b[0][j])), join = (a, b) => [a[0].map((v, j) => Math.min(v, b[0][j])), a[1].map((v, j) => Math.max(v, b[1][j]))]; let box = c.emb ? [0, 1].map(s => [0, 1, 2].map(j => Math[s ? 'max' : 'min'](...c.emb.flatMap(e => e.p.map(p => p[j]))) + (s ? 1 : -1))) : c.air ? [[-4.6, 118.6, 9], [5.4, 131.5, 17]] : keep.includes('heart') ? [[-5.5, 117.5, 8], [7.5, 133, 17]] : null;
   for (const l of c.les || []) { const ob = S.vk[l.v]; if (!ob || l.far || l.t === 'rev') continue; const R = ob.R[Math.round(l.u * (ob.n - 1))], hw = Math.min(11, Math.max(1.8 + 6 * R, (l.len || 3) * 0.9)) / Math.max(1, ob.len); let bb = boxOf([], [{v:l.v, u0:Math.max(0, l.u - hw), u1:Math.min(1, l.u + hw)}], 0);
     const add = (m, r) => { bb = join(bb, [m.map((v, j) => v - r[j]), m.map((v, j) => v + r[j])]); }, P = C.vPoint(l.v, l.u).toArray(); if (l.as === 'cast') add(P, [3.4, 2.6, 2.6]); else if (/lens|crescent/.test(l.as)) add([0, 154, 1.5], [4.6, 5, 5]); else if (l.as === 'level') add(l.of ? P : [4.2, 113, 11], l.of ? [6, 6, 3] : [6.6, 6.8, 4]); else if (l.t === 'bleed') add(P.map((v, j) => v + (l.off || [0, 0, 0])[j]), (l.size || [2, 2, 2]).map(v => v * 0.95)); if (l.at && !l.as) add(l.at, l.size || [1, 1, 1]); if (l.dome) add(P, [1.7 * l.dome, 1.7 * l.dome, 1.7 * l.dome]);
     const u = box ? join(box, bb) : bb; if (!box || side(u) <= Math.max(24, 1.4 * side(box))) box = u; }
-  return {keys:[...set], core, keep, box};
+  return {keys:[...set], core, keep, box, room:inner.length ? 9 : 0};
 }
 function focusOn(keys, o = {}) {
   C.setIso(keys, o.keep); UI.focus = {keys, core:o.core || keys, why:o.why || '', back:o.back};
   if (S.see !== 2) { C.setSee(2); syncSkin(); }
-  if (!o.noFrame) { let bb = o.box ? o.box.map(v => v.slice()) : boxOf(o.core || keys); if (o.box) { const z = Math.max(...bb[0].map((v, j) => bb[1][j] - v)); for (let j = 0; j < 3; j++) { const g = Math.max(0, 4.6 - z) / 2; bb[0][j] -= g; bb[1][j] += g; } } C.frameBox(bb[0], bb[1], o.dir || [0.35, 0.15, 1], o.pad || 1.3, innerWidth > 640 ? 0.12 : 0); }
+  if (!o.noFrame) { let bb = o.box ? o.box.map(v => v.slice()) : boxOf(o.core || keys); if (o.box) { const z = Math.max(...bb[0].map((v, j) => bb[1][j] - v)); for (let j = 0; j < 3; j++) { const g = Math.max(0, (o.room || 4.6) - z) / 2; bb[0][j] -= g; bb[1][j] += g; } } C.frameBox(bb[0], bb[1], o.dir || [0.35, 0.15, 1], o.pad || 1.3, innerWidth > 640 ? 0.12 : 0); }
   focusBar();
 }
 function unfocus(quiet) { C.setIso(null); UI.focus = null; focusBar();
   const c = UI.case; if (c && c.wounds && UI.wounds?.length && !quiet) { C.setSee(0); syncSkin(); } else if (c && (c.skin || Object.values(c.shock || {}).some(x => x)) && S.see === 2) { C.setSee(1); syncSkin(); } if (!quiet && UI.case) goView(UI.case.view || 'body', true); }
 UI.unfocus = q => unfocus(q); UI.goView = (k, keep) => goView(k, keep);
 UI.focusProblem = () => { const c = UI.case; if (!c) return false; const f = caseFocus(c); if (!f) return false;
-  const v = VIEWS[c.view]; focusOn(f.keys, {core:f.core, keep:f.keep, box:f.box, dir:c.look || v?.d, why:c.n}); return true; };
+  const v = VIEWS[c.view]; focusOn(f.keys, {core:f.core, keep:f.keep, box:f.box, room:f.room, dir:c.look || v?.d, why:c.n}); return true; };
 function focusBar() {
   let b = $('#focusbar');
   if (!b) { b = h('div', {id:'focusbar'}); stage.appendChild(b); }
@@ -338,7 +346,9 @@ function updLabels() {
   for (const k of want) {
     const ob = S.vk[k]; if (!ob || !ob.mesh.visible) { if (labelEls[k]) { labelEls[k].remove(); delete labelEls[k]; } continue; }
     const isLes = lesK.has(k); let el = labelEls[k];
-    if (!el) { el = labelEls[k] = h('div', {class:'lbl ' + ob.kind + (S.hl.has(k) || isLes ? ' les' : '')}, esc(shortName(ob.name))); host.appendChild(el); }
+    if (!el) { el = labelEls[k] = h('div', {class:'lbl ' + ob.kind + (S.hl.has(k) || isLes ? ' les' : '')}); host.appendChild(el); }
+    // the descending aorta is one vessel in the model: above or below its way through the diaphragm (T12) a lesion gets the name of that part
+    const l0 = isLes && k === 'desc' && c.les.find(l => l.v === k && l.u != null), nm = l0 ? (C.vPoint(k, l0.u).y < 111 ? 'Abdominal aorta' : 'Descending thoracic aorta') : shortName(ob.name); if (el.__nm !== nm) el.textContent = el.__nm = nm;
     let p = isLes && clear.find(q => q[3] === k); if (!p) { const j = Math.floor(ob.n * 0.5); p = C.project(new THREE.Vector3(ob.P[j * 3], ob.P[j * 3 + 1], ob.P[j * 3 + 2])); }
     if (p) NM.add(el, p[0], p[1], {pri:isLes ? 0 : S.hl.has(k) ? 0.5 : 1 + 0.01 * i++});
   }
@@ -355,7 +365,7 @@ function buildTools() {
   const t = $('#tools');
   
   const sb = toolBtn(skinNames[S.see], null, () => { C.setSee((S.see + 2) % 3); syncSkin(); }); sb.id = 'skinBtn'; t.appendChild(sb);
-  t.appendChild(toolBtn('Blood flow', S.flowOn, b => { S.flowOn = !S.flowOn; b.setAttribute('aria-pressed', S.flowOn); setGlass(); }));
+  t.appendChild(toolBtn('Blood flow', S.flowOn, b => { S.flowOn = !S.flowOn; b.setAttribute('aria-pressed', S.flowOn); }));
   const NM = {auto:['🏷 Names: key', 'In a case only the problem vessels are named, off the lesion. Tap for all names.'], all:['🏷 Names: all', 'Every name for this view. Tap to hide names.'], off:['🏷 Names: off', 'No names. Tap for key names only.']};
   const nb = toolBtn(NM.auto[0], true, b => { UI.labelMode = {auto:'all', all:'off', off:'auto'}[UI.labelMode]; UI.labelsOn = UI.labelMode !== 'off'; b.textContent = NM[UI.labelMode][0]; b.title = NM[UI.labelMode][1]; b.setAttribute('aria-pressed', UI.labelsOn); }, NM.auto[1]);
   nb.id = 'namesBtn'; t.appendChild(nb);
@@ -369,7 +379,6 @@ function buildTools() {
 }
 const skinNames = ['Skin: solid', 'Skin: see-through', 'Skin: off'];
 function syncSkin() { const b = $('#skinBtn'); if (b) b.textContent = skinNames[S.see]; const cb = $('#layer-skin'); if (cb) cb.checked = S.see !== 2; }
-function setGlass() { C.setVesselGlass(S.flowOn); }   // with blood flow on, vessel walls turn partly see-through so you can watch the cells
 function keyBox() {
   const k = $('#key'); const rows = [];
   if (S.terr) rows.push('<b>Brain territories</b>', '<span><i style="background:#5aa6ff"></i>ACA</span>', '<span><i style="background:#ffbf40"></i>MCA</span>', '<span><i style="background:#73e680"></i>PCA</span>', '<span><i style="background:#c080ff"></i>Vertebrobasilar</span>');
@@ -393,7 +402,9 @@ function focusVessel(ob) {
   const side = Math.abs(c[0]) > 1.2 ? Math.sign(c[0]) : 0;
   const back = c[2] < 4.5 && c[1] > 60 && c[1] < 140;   // gluteal, intercostal, scapular, occipital vessels: view from behind
   const dir = [side * 0.55, 0.22, back ? -0.95 : 0.95];
-  if (ob.cereb || /sinus|bridging|Galen|Labb|Trolard|cerebral vein|meningeal/.test(ob.name)) dir[1] = 0.45;
+  if (ob.cereb) {                                        // on the outside of the brain: straight at it; at its base: from below; between its halves or deep in it: from the side
+    const v = [c[0], c[1] - 156, c[2] - 8.5], base = /^(basilar|pont|pcom|acom|aica|pica|vert|aca|mca|achor|heub|pcb[01]|sca)(\d*)(_[RL])?$/.test(ob.k); dir[0] = base ? side * 0.25 : side ? v[0] * 1.2 : 0.9; dir[1] = base ? -1 : Math.max(-0.4, v[1] * 0.7); dir[2] = base ? 0.55 : v[2] * 0.8 + 0.2; if (!base && Math.abs(c[0]) < 1.2) { dir[0] = (Math.sign(c[0]) || 1) * -5; dir[1] = 0.6; dir[2] = 1.2; }
+  } else if (/meningeal/.test(ob.name)) dir[1] = 0.45;
   if (S.see === 0) { C.setSee(1); syncSkin(); }
   C.frameBox(mn, mx, dir, 1.35);
 }
@@ -409,7 +420,7 @@ function infoCard(ob, point, fly = true) {
   const eb = popup('popI', ob.name);
   const kids = ob.children.filter(c => c.dir === 'out').map(c => shortName(c.name));
   const trib = ob.children.filter(c => c.dir === 'in').map(c => shortName(c.name));
-  const dia = (ob.R[Math.floor(ob.n / 2)] * 20 / (ob.mesh?.userData?.big ? 1 : 1.25)).toFixed(1);
+  const dia = (ob.r[ob.r.length >> 1] * 20).toFixed(1);
   const kind = ob.kind === 'a' ? 'Artery' : ob.kind === 'p' ? 'Portal venous system' : 'Vein';
   eb.innerHTML = `<p class="small">${kind}${ob.p ? ' · ' + (ob.kind === 'a' ? 'branch of the ' : 'drains into the ') + esc(shortName(ob.p.name).toLowerCase()) : ''} · about ${dia} mm wide, ${Math.round(ob.len)} cm long in this model</p>
     ${inf.d ? `<p>${esc(inf.d)}</p>` : ''}${inf.c ? `<p><b>Clinical:</b> ${esc(inf.c)}</p>` : ''}
@@ -430,10 +441,16 @@ function infoCard(ob, point, fly = true) {
 }
 function nearestU(ob, p) { if (!p) return 0.5; let best = 1e9, bi = 0; for (let i = 0; i < ob.n; i++) { const d = (ob.P[i * 3] - p.x) ** 2 + (ob.P[i * 3 + 1] - p.y) ** 2 + (ob.P[i * 3 + 2] - p.z) ** 2; if (d < best) { best = d; bi = i; } } return bi / (ob.n - 1); }
 function treeOf(ob) { const s = new Set([ob.k]); const walk = o => { for (const c of o.children) if ((ob.dir === 'out') === (c.dir === 'out')) { s.add(c.k); walk(c); } }; walk(ob); return s; }
+// the arteries that feed a part of the brain, with their share of it and what flows through them now
+function fedBy(p) {
+  const n = {}; let all = 0; if (!p.attr) return ''; for (const a of p.attr) { const o = (S.fed || [])[a]; if (o) { n[o.k] = (n[o.k] || 0) + 1; all++; } }
+  const L = Object.entries(n).map(([k, c]) => [S.vk[k], c / all]).sort((a, b) => b[1] - a[1]).filter(([, f], i) => i < 4 && f > 0.06); if (!L.length) return '';
+  return `<p><b>Fed by:</b> ${L.map(([o, f]) => { const q = C.minFlow(o.k); return `${esc(shortName(o.name))} (about ${Math.max(10, Math.round(f * 10) * 10)}%${q < 0.95 ? `, <b>flow now ${Math.round(q * 100)}%</b>` : ''})`; }).join(', ')}.</p><p class="small">"Brain territories" paints every area in the color of its artery.</p>`;
+}
 function partCard(p) {
   if (p.mesh && p.c !== 'skin') C.glow(p.mesh);
   const inf = partInfo(p);
-  const live = p.c === 'organ' && p.art ? `<p class="small">Arterial supply: ${esc(shortName(S.vk[p.art]?.name || p.art))}. Flow now <b>${Math.round(C.minFlow(p.art) * 100)}%</b>.</p>` : p.c === 'heart' ? '<p class="small">The heart muscle is colored by its coronary supply: dusky = ischemic.</p>' : p.c === 'brain' ? '<p class="small">Turn on "Brain territories" to see which artery supplies each area.</p>' : '';
+  const live = p.c === 'organ' && p.art ? `<p class="small">Arterial supply: ${esc(shortName(S.vk[p.art]?.name || p.art))}. Flow now <b>${Math.round(C.minFlow(p.art) * 100)}%</b>.</p>` : p.c === 'heart' ? '<p class="small">The heart muscle is colored by its coronary supply: dusky = ischemic.</p>' : p.c === 'brain' ? fedBy(p) : '';
   const eb = popup('popI', p.n.replace(/^./, c => c.toUpperCase()));
   eb.innerHTML = `<p class="small">${esc(inf.kind)}</p>${inf.d ? `<p>${esc(inf.d)}</p>` : ''}${inf.c ? `<p><b>Clinical:</b> ${esc(inf.c)}</p>` : ''}${inf.t ? `<div class="tb"><b>Tidbit:</b> ${esc(inf.t)}</div>` : ''}${live}${figure(inf.img)}`;
   const row = h('div', {class:'bar'}); row.appendChild(toolBtn('Best view', null, () => focusPart(p))); eb.appendChild(row);
@@ -599,7 +616,6 @@ export function loadCase(id, opts = {}) {
   keyBox(); gradePulses(); renderCase(); renderPulses();
   if (c && !opts.quiet) look(c);
   else $('#look').classList.remove('on');
-  setGlass();
   document.dispatchEvent(new CustomEvent('case', {detail:c}));
 }
 UI.loadCase = loadCase;
@@ -812,8 +828,7 @@ function boot() {
   buildTools(); buildNav(); buildGrip(); renderExplore(); renderCases(); renderPulses(); renderLines(); renderAbout();
   initDevBest({card:() => $('#popI')?.classList.contains('on') ? $('#popI') : null, sync:() => renderLines(), details:id => { selTab?.('lines'); setTimeout(() => document.querySelector(`#p-lines [data-dev="${id}"]`)?.scrollIntoView({block:'center', behavior:'smooth'}), 80); }});
   initTreat(UI); initQuiz($('#p-quiz'));
-  import('./bodymap.js?v=795').catch(e => console.warn('bodymap', e));
-  setGlass();
+  import('./bodymap.js?v=800').catch(e => console.warn('bodymap', e));
   const q = new URLSearchParams(location.search);
   if (q.get('case')) loadCase(q.get('case')); else goView(q.get('view') || 'body');
   if (q.get('view') && q.get('case')) goView(q.get('view'));

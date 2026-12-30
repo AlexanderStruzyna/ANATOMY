@@ -46,7 +46,7 @@ export const MORE = [
   {id:'icadis', g:'Brain and neck', n:'Neck pain and a droopy eyelid: carotid dissection', sum:'Young adult, one-sided neck pain, small pupil, then brief speech problem.',
     story:'38-year-old man (IT support technician) after a long session of overhead painting has left neck pain and a left-sided headache for 3 days, a slightly droopy left eyelid and a small left pupil. This morning his speech was jumbled for 10 minutes.',
     v:v({hr:74, sbp:136, dbp:82}), g2:{},
-    les:[{t:'dissect', how:'none', v:'ica_L', u:0.25, len:3, s:1.1, flow:0.5}, {t:'sten', how:'imh', dir:[0.7, 0, -0.5], v:'ica_L', u:0.3, len:2, sev:0.75}],
+    les:[{t:'dissect', how:'none', v:'ica_L', u:0.205, len:3, s:1.1, flow:0.5}, {t:'sten', how:'imh', dir:[0.7, 0, -0.5], v:'ica_L', u:0.244, len:2, sev:0.75}],
     view:'neck', hl:['ica_L', 'cca_L', 'mca_L'],
     find:['A tear in the inner wall lets blood into the wall, narrowing the lumen; clot forms and embolizes to the brain', 'Partial Horner syndrome (ptosis, miosis, no anhidrosis) from stretched sympathetic fibers on the ICA wall', 'Pain often precedes stroke by hours to days'],
     dx:['CT or MR angiogram of the neck: tapering "flame" or "string sign", intramural hematoma on fat-saturated MRI'],
