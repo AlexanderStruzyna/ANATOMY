@@ -12,57 +12,20 @@ const C = {skin: '#d9a087', skinD: '#a8685a', bone: '#eadfc6', boneD: '#bfae8a',
 // coronal cut of the head. o: cx, cy, s (scale), vent (ventricle size 1 normal), shift (midline shift px, + moves to viewer right),
 // swell (right hemisphere swelling 0..1, viewer left), flap (0..1 skull piece removed on viewer left), sink (scalp sinking), sdh (0..1 crescent on viewer right)
 function coronal(G, o = {}) {
-  const {ctx} = G, cx = o.cx ?? 500, cy = o.cy ?? 330, s = o.s ?? 1, R = 215 * s, v = o.vent ?? 1, sh = o.shift || 0, sw = o.swell || 0, flap = o.flap || 0;
-  const Rx = R * 1.06, Ry = R * .96;
-  const inFlap = a => flap > 0 && Math.cos(a) < -.15 && Math.sin(a) < .55; // viewer-left upper side
-  const ell = (rx, ry, fn, wob = 0, n = 160) => { ctx.beginPath(); for (let i = 0; i <= n; i++) { const a = i / n * TAU; const k = fn ? fn(a) : 0; const px = cx + Math.cos(a) * (rx + k), py = cy + Math.sin(a) * (ry + k) + (wob ? Math.sin(a * 23) * wob : 0); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); };
-  // brain bulge outward through a flap
-  const bulge = a => inFlap(a) ? sw * 34 * s * Math.max(0, -Math.cos(a) - .15) : 0;
-  const sink = a => inFlap(a) ? -(o.sink || 0) * 26 * s * Math.max(0, -Math.cos(a) - .15) : 0;
-  // scalp
-  ctx.fillStyle = C.skin; ell(Rx + 46 * s, Ry + 46 * s, a => Math.max(bulge(a), sink(a))); ctx.fill(); ctx.strokeStyle = C.skinD; ctx.lineWidth = 3; ctx.stroke();
-  ctx.fillStyle = '#c98c78'; ell(Rx + 36 * s, Ry + 36 * s, a => Math.max(bulge(a), sink(a))); ctx.fill();
-  // skull (with diploe)
-  ctx.fillStyle = C.bone; ell(Rx + 30 * s, Ry + 30 * s); ctx.fill();
-  ctx.fillStyle = '#d8c7a2'; ell(Rx + 21 * s, Ry + 21 * s); ctx.fill();
-  ctx.save(); ctx.fillStyle = 'rgba(160,120,90,.45)'; for (let i = 0; i < 120; i++) { const a = hash(i) * TAU, r = 1 + (19 + hash(i + 7) * 6) / R * s; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * Rx * r, cy + Math.sin(a) * Ry * r, 2.2 * s, 0, TAU); ctx.fill(); } ctx.restore();
-  ctx.fillStyle = C.bone; ell(Rx + 12 * s, Ry + 12 * s); ctx.fill();
-  if (flap > 0) { // remove bone over the viewer-left upper side
-    ctx.save(); ctx.globalAlpha = flap; ctx.fillStyle = '#b97e6c'; ctx.beginPath(); for (let i = 0; i <= 60; i++) { const a = Math.PI * .7 + i / 60 * Math.PI * .72; const r = 1 + 31 * s / R; i ? ctx.lineTo(cx + Math.cos(a) * Rx * r, cy + Math.sin(a) * Ry * r) : ctx.moveTo(cx + Math.cos(a) * Rx * r, cy + Math.sin(a) * Ry * r); }
-    for (let i = 60; i >= 0; i--) { const a = Math.PI * .7 + i / 60 * Math.PI * .72; const r = 1 + 2 * s / R; ctx.lineTo(cx + Math.cos(a) * Rx * r, cy + Math.sin(a) * Ry * r); } ctx.closePath(); ctx.fill(); ctx.restore(); }
-  // dura and CSF space
-  ctx.fillStyle = C.dura; ell(Rx + 5 * s, Ry + 5 * s, a => bulge(a) * .8); ctx.fill();
-  ctx.fillStyle = C.csf; ell(Rx, Ry, a => bulge(a) * .8); ctx.fill();
-  // brain: two hemispheres with gyri, shifted by sh
-  const gy = (a, k) => Math.sin(a * 26 + k) * 6 * s + Math.sin(a * 11 + k * 2) * 3 * s;
-  ctx.save(); ctx.beginPath(); ell(Rx - 2, Ry - 2, a => bulge(a) * .8); ctx.clip();
-  for (const side of [-1, 1]) {
-    const hx = cx + side * 6 * s + sh, extra = side < 0 ? sw * 14 * s : 0;
-    ctx.save(); ctx.beginPath(); ctx.rect(side < 0 ? 0 : hx, 0, side < 0 ? hx : 1000, 1000); ctx.clip();
-    ctx.fillStyle = C.grey; ell(Rx - 8 * s + extra, Ry - 8 * s, a => gy(a, side) + bulge(a) * .8); ctx.fill();
-    ctx.fillStyle = C.white; ell(Rx - 34 * s + extra, Ry - 36 * s, a => gy(a, side + 3) * .8 + bulge(a) * .7); ctx.fill();
-    ctx.restore();
-  }
-  // interhemispheric fissure and falx
-  ctx.strokeStyle = C.csf; ctx.lineWidth = 9 * s; ctx.beginPath(); ctx.moveTo(cx + sh * .2, cy - Ry); ctx.quadraticCurveTo(cx + sh, cy - Ry * .45, cx + sh, cy - 40 * s); ctx.stroke();
-  ctx.strokeStyle = C.dura; ctx.lineWidth = 3 * s; ctx.beginPath(); ctx.moveTo(cx + sh * .2, cy - Ry - 4); ctx.quadraticCurveTo(cx + sh * .9, cy - Ry * .45, cx + sh * .9, cy - 70 * s); ctx.stroke();
-  // sylvian fissures
-  for (const side of [-1, 1]) { ctx.strokeStyle = C.csf; ctx.lineWidth = 6 * s; ctx.beginPath(); ctx.moveTo(cx + side * (Rx - 10), cy + 30 * s); ctx.quadraticCurveTo(cx + side * Rx * .65 + sh, cy + 20 * s, cx + side * Rx * .45 + sh, cy + 40 * s); ctx.stroke(); }
-  // basal ganglia and thalami
-  for (const side of [-1, 1]) { const bx = cx + side * 70 * s + sh; ctx.fillStyle = '#cf8aa0'; ctx.beginPath(); ctx.ellipse(bx, cy + 30 * s, 26 * s, 42 * s, side * .2, 0, TAU); ctx.fill();
-    ctx.fillStyle = '#c98298'; ctx.beginPath(); ctx.ellipse(cx + side * 30 * s + sh, cy + 55 * s, 26 * s, 30 * s, 0, 0, TAU); ctx.fill(); }
-  // lateral ventricles + third ventricle
-  const vent = [];
-  ctx.fillStyle = C.csfL;
-  for (const side of [-1, 1]) { const vx = cx + side * 30 * s * (.8 + .2 * v) + sh * (side < 0 ? 1.1 : .9), vy = cy - 8 * s; const vs = side < 0 ? v * (1 - sw * .45) : v;
-    ctx.save(); ctx.translate(vx, vy); ctx.rotate(side * .5); ctx.beginPath(); ctx.ellipse(0, 0, 13 * s * vs + 4, 38 * s * Math.sqrt(vs), 0, 0, TAU); ctx.fill(); ctx.restore(); vent.push([vx, vy]); }
-  ctx.beginPath(); ctx.ellipse(cx + sh, cy + 50 * s, 5 * s * v + 1, 24 * s, 0, 0, TAU); ctx.fill();
-  ctx.restore();
-  // sdh crescent (viewer right)
-  if (o.sdh) { ctx.save(); ctx.globalAlpha = o.sdh; ctx.fillStyle = o.sdhCol || '#5b3a1e'; ctx.beginPath(); for (let i = 0; i <= 40; i++) { const a = -1.1 + i / 40 * 1.9; const px = cx + Math.cos(a) * (Rx - 1), py = cy + Math.sin(a) * (Ry - 1); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
-    for (let i = 40; i >= 0; i--) { const a = -1.1 + i / 40 * 1.9; const th = Math.sin((i / 40) * Math.PI) * 34 * s * o.sdh; ctx.lineTo(cx + Math.cos(a) * (Rx - th), cy + Math.sin(a) * (Ry - th)); } ctx.closePath(); ctx.fill(); ctx.restore(); }
+  const {ctx} = G, cx = o.cx ?? 500, cy = o.cy ?? 330, s = o.s ?? 1, R = 215 * s, v = o.vent ?? 1, sh = o.shift || 0, sw = o.swell || 0, flap = o.flap || 0, k = .9 * s, Rx = R * 1.06, Ry = R * .96, sd = o.sdh || 0;
+  const lim = [Math.PI * .7, Math.PI * 1.42], arc = (f, g, n = 60) => { ctx.beginPath(); for (let i = 0; i <= n; i++) { const a = lim[0] + (lim[1] - lim[0]) * i / n; ctx.lineTo(...f(a, Math.sin(i / n * Math.PI))); } for (let i = n; i >= 0; i--) { const a = lim[0] + (lim[1] - lim[0]) * i / n; ctx.lineTo(...g(a, Math.sin(i / n * Math.PI))); } ctx.closePath(); };
+  const at = (a, d) => [cx + Math.cos(a) * (Rx + d * s), cy + Math.sin(a) * (Ry + d * s)];
+  // the slice itself comes from the shared kit; a collection on the viewer's right is the same slice in the mirror
+  let q; const D = sd * 46, base = (X, Y, kk, scalp) => G.coronal(X, Y, kk, {S: sd ? Math.abs(sh) / k : sh / k, D, vl: Math.max(.35, v * (1 - sw * .45)), vr: v, tight: Math.max(sw * .6, sd * .5), scalp, over: sd ? c => { c.beginPath(); c.ellipse(0, 0, 259, 225, 0, 0, TAU); c.clip(); c.beginPath(); c.ellipse(-252, -20, D * 1.02 + 12, 172, 0, 0, TAU); c.clip(); const g = c.createLinearGradient(-264, 0, -190, 0); g.addColorStop(0, G.mix(o.sdhCol || '#5b3a1e', '#e0a060', .25)); g.addColorStop(1, o.sdhCol || '#5b3a1e'); c.fillStyle = g; c.fillRect(-290, -230, 220, 440); for (let i = 0; i < 40; i++) { c.fillStyle = i % 2 ? 'rgba(30,10,6,.35)' : 'rgba(214,150,90,.3)'; c.beginPath(); c.ellipse(-256 + hash(i) * D, -180 + hash(i + 40) * 320, 3 + hash(i + 9) * 7, 2 + hash(i + 7) * 3, 1.3, 0, TAU); c.fill(); } } : undefined});
+  if (sd) { ctx.save(); ctx.translate(cx * 2, 0); ctx.scale(-1, 1); q = base(cx, cy, k); ctx.restore(); const f = q; q = p => { const r = f([-p[0], p[1]]); return [2 * cx - r[0], r[1]]; }; } else q = base(cx, cy, k);
+  if (flap > .01) { const bu = sw * 40, si = (o.sink || 0) * 30;
+    // no bone here: the scalp and muscle lie on the dura; the brain bulges out through the gap, or the scalp sinks in
+    ctx.save(); ctx.globalAlpha *= Math.min(1, flap * 1.4); arc((a, u) => at(a, 52 + bu * u), a => at(a, -34)); ctx.fillStyle = '#070b10'; ctx.fill();
+    ctx.save(); arc((a, u) => at(a, (bu - si) * u + 2), a => at(a, -40)); ctx.clip(); const kb = k * (1 + (bu - si) / 232); G.coronal(cx + sh * .2, cy, bu > si ? kb : k * (1 - si / 330), {S: sh / k, vl: v, vr: v, tight: bu ? .5 : 0, scalp: false}); ctx.restore();
+    const band = (i, o2, col) => { arc((a, u) => at(a, o2 + (bu - si) * u), (a, u) => at(a, i + (bu - si) * u)); ctx.fillStyle = col; ctx.fill(); }; band(1, 5, '#c9d4e4'); band(5, 22, '#9c4a46'); band(22, 32, '#e0b868'); band(32, 41, '#c88a78');
+    ctx.strokeStyle = 'rgba(220,120,104,.5)'; ctx.lineWidth = 1.2; for (let i = 0; i < 46; i++) { const a = lim[0] + (lim[1] - lim[0]) * (i + .5) / 46, u = Math.sin((i + .5) / 46 * Math.PI) * (bu - si); ctx.beginPath(); ctx.moveTo(...at(a, 6 + u)); ctx.lineTo(...at(a + .05, 21 + u)); ctx.stroke(); } ctx.restore(); }
   if (G.lab && o.rl !== false) { G.text(cx - Rx - 40 * s, cy - Ry - 10 * s, 'R', {fs: 18, col: '#9fb3c2'}); G.text(cx + Rx + 40 * s, cy - Ry - 10 * s, 'L', {fs: 18, col: '#9fb3c2'}); }
-  return {cx, cy, Rx, Ry, s, vent, top: a => [cx + Math.cos(a) * (Rx + 46 * s), cy + Math.sin(a) * (Ry + 46 * s)], at: (a, k) => [cx + Math.cos(a) * (Rx + k * s), cy + Math.sin(a) * (Ry + k * s)]};
+  return {cx, cy, Rx, Ry, s, q, vent: [q([-38, -48]), q([38, -48])], top: a => at(a, 46), at};
 }
 // tube or catheter along points
 function line(G, pts, w, col, a = 1, dash) { const {ctx} = G; ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; if (dash) ctx.setLineDash(dash); ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore(); }
@@ -121,7 +84,7 @@ add('icp', 'ICP bolt: a pressure sensor in the white matter', [
     const a0 = -1.85, ent = H.at(a0, 30), out = H.at(a0, 80), tip = H.at(a0, -70);
     G.dot(ent[0], ent[1], 8, '#1a1210'); const bolt = [out, H.at(a0, 36)]; line(G, bolt, 22, C.ti); line(G, bolt, 6, '#6a7480'); G.label(out[0], out[1], 'Bolt', out[0] - 60, out[1] - 40);
     if (G.on(1) > 0) { const p = partial([H.at(a0, 36), tip], G.on(1)); line(G, p, 4, '#ffd35a'); line(G, [[out[0], out[1]], [out[0] + 80, out[1] - 120], [700, 60]], 4, '#2a2d33');
-      if (G.on(1) > .9) { G.glow(tip[0], tip[1], 26, '#ffd35a', .5 + .3 * G.pulse(1.2)); G.label(tip[0], tip[1], 'Sensor tip (white matter)', tip[0] + 130, tip[1] + 120); } }
+      if (G.on(1) > .9) { G.glow(tip[0], tip[1], 26, '#ffd35a', .5 + .3 * G.pulse(1.2)); G.label(tip[0], tip[1], 'Sensor tip (white matter)', 850, 330); } }
     if (G.on(2) > 0) monitor(G, 680, 380, 300, 170, 'ICP', Math.round(11 + sw * 17) + ' mmHg', '#ffd35a', icpWave(G, sw));
   });
 
@@ -131,28 +94,34 @@ add('ld', 'Lumbar drain: catheter in the lumbar CSF sac', [
   {t: 'A Tuohy needle between L3 and L4', d: 'With the patient curled on their side, the needle passes skin, ligaments and the dura into the CSF sac.'},
   {t: 'A catheter threads upward and CSF drains', d: 'A soft catheter is threaded a few centimeters up the sac and the needle is withdrawn. CSF drips out to a chamber and bag, set by height or by mL per hour.'},
   {t: 'Never with mass effect', d: 'Draining from below drops the pressure under the brain. If there is a mass or a blocked ventricle above, the brain is pushed down and the <b>cerebellar tonsils herniate</b> through the foramen magnum, compressing the medulla.'}],
-  G => { const {ctx} = G; G.bg('#1c1a24', '#06050a'); const xs = 330;
-    // vertebrae L1..S1 (vertical spine, anterior to the left)
+  G => { const {ctx} = G; G.bg('#141a22', '#06080c'); const xs = 330, lg = (x0, x1, ...q) => { const g = ctx.createLinearGradient(x0, 0, x1, 0); q.forEach((k, i) => g.addColorStop(i / (q.length - 1), k)); return g; }, sh = (d, f, st, w = 1.6) => { const p = new Path2D(d); if (f) { ctx.fillStyle = f; ctx.fill(p); } if (st) { ctx.strokeStyle = st; ctx.lineWidth = w; ctx.stroke(p); } return p; };
+    // the back cut down the middle: belly side on the left, skin on the right
+    ctx.fillStyle = lg(0, 180, '#5c2a30', '#8a4a48'); ctx.fillRect(0, 0, 182, 600); G.tube(0, 0, 0, 1); { ctx.fillStyle = lg(86, 140, '#8a2a30', '#e08a80', '#8a2a30'); ctx.fillRect(86, 0, 56, 600); ctx.fillStyle = lg(94, 134, '#4a0a12', '#a02430', '#4a0a12'); ctx.fillRect(94, 0, 40, 600); G.flow(12, 5, (u, i) => [104 + (i * 13) % 22, u * 640 - 20], .1, (x, y, i) => G.rbc(x, y, 7, i)); }
+    ctx.fillStyle = '#e8d8c0'; ctx.fillRect(176, 0, 8, 600);
+    ctx.fillStyle = lg(376, 500, '#c9a04e', '#a8504a', '#8f3c3c'); ctx.fillRect(376, 0, 128, 600); ctx.fillStyle = lg(500, 540, '#e6bc62', '#f0cf80'); ctx.fillRect(500, 0, 40, 600); for (let i = 0; i < 70; i++) { ctx.strokeStyle = 'rgba(160,110,40,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(504 + hash(i) * 32, i * 8.8, 7, 5.5, 0, 0, TAU); ctx.stroke(); }
+    ctx.fillStyle = lg(538, 552, '#d89a84', '#efc2aa'); ctx.fillRect(538, 0, 13, 600); ctx.fillStyle = '#b87a64'; ctx.fillRect(550, 0, 1.6, 600);
+    for (let y = 0; y < 600; y += 7) { ctx.strokeStyle = y % 14 ? 'rgba(236,196,170,.4)' : 'rgba(90,20,24,.35)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(388, y); ctx.lineTo(498, y + 22); ctx.stroke(); }
     const names = ['L1', 'L2', 'L3', 'L4', 'L5', 'S1'];
-    for (let i = 0; i < 6; i++) { const y = 70 + i * 88; ctx.fillStyle = C.bone; ctx.fillRect(xs - 150, y, 110, 70); ctx.fillStyle = '#d8c7a2'; ctx.fillRect(xs - 140, y + 8, 90, 54);
-      if (i < 5) { ctx.fillStyle = '#9fb2c0'; ctx.fillRect(xs - 146, y + 72, 102, 14); } ctx.fillStyle = C.bone; ctx.beginPath(); ctx.moveTo(xs + 50, y + 10); ctx.lineTo(xs + 150, y + 30); ctx.lineTo(xs + 150, y + 55); ctx.lineTo(xs + 50, y + 60); ctx.fill();
-      G.text(xs - 95, y + 35, names[i], {fs: 15, col: '#5a4a30'}); }
-    // thecal sac
-    ctx.fillStyle = C.dura; ctx.fillRect(xs - 30, 40, 76, 470); ctx.fillStyle = '#163a55'; ctx.fillRect(xs - 25, 40, 66, 465);
-    ctx.fillStyle = '#e8c9a8'; ctx.beginPath(); ctx.moveTo(xs - 6, 40); ctx.lineTo(xs + 24, 40); ctx.lineTo(xs + 9, 205); ctx.closePath(); ctx.fill(); G.label(xs + 9, 150, 'Spinal cord ends (conus, L1-L2)', xs + 260, 70);
-    ctx.strokeStyle = '#e8d8b8'; ctx.lineWidth = 1.5; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.moveTo(xs + 9, 190); ctx.quadraticCurveTo(xs - 18 + i * 6, 350, xs - 20 + i * 7 + Math.sin(G.t + i) * 2, 505); ctx.stroke(); }
-    G.label(xs, 420, 'Cauda equina in CSF', xs - 230, 560);
-    // skin line on the back
-    line(G, [[xs + 210, 30], [xs + 210, 570]], 10, C.skin);
+    for (let i = -1; i < 6; i++) { const y = 70 + i * 88, body = `M184 ${y - 1}C216 ${y + 5} 258 ${y + 5} 292 ${y - 1}C286 ${y + 24} 286 ${y + 46} 292 ${y + 71}C258 ${y + 65} 216 ${y + 65} 184 ${y + 71}C191 ${y + 46} 191 ${y + 24} 184 ${y - 1}Z`;
+      ctx.save(); ctx.clip(sh(body, '#ecdcb6')); G.spongy(184, y - 2, 110, 76, {d: 17, seed: 3}); ctx.restore(); sh(body, null, '#f6ebcd', 6); sh(body, null, '#8a7048', 1.4);
+      // the disc: a firm ring around a soft core
+      const d = `M184 ${y + 72}C216 ${y + 67} 258 ${y + 67} 292 ${y + 72}C298 ${y + 78} 298 ${y + 81} 292 ${y + 87}C258 ${y + 93} 216 ${y + 93} 184 ${y + 87}C178 ${y + 81} 178 ${y + 78} 184 ${y + 72}Z`; if (i < 5) { sh(d, lg(180, 296, '#c8d4d6', '#8fa6ae', '#dcecf0', '#8fa6ae', '#c8d4d6'), '#5f747c'); ctx.fillStyle = '#e6f4f6'; ctx.beginPath(); ctx.ellipse(242, y + 79.5, 26, 7, 0, 0, TAU); ctx.fill(); }
+      // lamina and spinous process, the yellow ligament and the ligament between the processes
+      const sp = `M386 ${y + 6}C404 ${y + 2} 436 ${y + 22} 476 ${y + 28}C488 ${y + 34} 488 ${y + 58} 476 ${y + 62}C446 ${y + 62} 414 ${y + 58} 388 ${y + 56}C380 ${y + 40} 380 ${y + 20} 386 ${y + 6}Z`; ctx.save(); ctx.clip(sh(sp, '#ecdcb6')); G.spongy(380, y, 110, 64, {d: 15, seed: 5}); ctx.restore(); sh(sp, null, '#f6ebcd', 5); sh(sp, null, '#8a7048', 1.4);
+      sh(`M384 ${y + 52}L396 ${y + 56}L396 ${y + 96}L384 ${y + 98}Z`, '#e6c25a', '#9a7a24', 1); for (let j = 0; j < 7; j++) sh(`M${402 + j * 11} ${y + 62}L${408 + j * 11} ${y + 90 + j * 3}`, null, 'rgba(246,232,208,.75)', 2.6); if (names[i]) { ctx.fillStyle = 'rgba(24,16,10,.82)'; ctx.beginPath(); ctx.roundRect(xs - 92 - 17 * (G.fk || 1), y + 35 - 13 * (G.fk || 1), 34 * (G.fk || 1), 26 * (G.fk || 1), 7); ctx.fill(); G.text(xs - 92, y + 36, names[i], {fs: 16, col: '#ffe9c4', w: 800}); } }
+    // epidural fat, the dural sac, CSF, the cord with its tip, the nerve roots
+    ctx.fillStyle = '#d8b050'; ctx.fillRect(xs - 34, 0, 88, 600); const sac = 'M302 0L370 0L370 470C368 500 352 520 342 540C330 520 304 500 302 470Z'; sh(sac, '#12324c', '#b9c8e0', 6); ctx.save(); ctx.clip(new Path2D(sac)); ctx.fillStyle = lg(302, 370, '#0e2c46', '#2a628a', '#0e2c46'); ctx.fillRect(300, 0, 72, 560);
+    for (let i = 0; i < 12; i++) { const x1 = 306 + i * 5.3 + Math.sin(G.t * .8 + i) * 2.4; for (const [w, q] of [[4, '#8a6a4a'], [2.6, '#f0dcb4']]) { ctx.strokeStyle = q; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(326 + i * 2, i % 2 ? 30 : 120); ctx.bezierCurveTo(x1, 230, x1, 330, x1 + 2, 540); ctx.stroke(); } }
+    sh('M320 0L356 0C356 70 350 130 339 178C328 130 320 70 320 0Z', lg(320, 356, '#c8a080', '#fbe8d0', '#c8a080'), '#8a6040'); sh('M338 0L338 170', null, '#c0303a', 1.6); ctx.restore();
+    G.label(xs + 9, 150, 'Spinal cord ends (conus, L1-L2)', xs + 380, 70); G.label(xs, 420, 'Cauda equina in CSF', xs - 200, 568);
     const gap = 70 + 2 * 88 + 79; // L3-L4
     const needle = [[xs + 330, gap - 40], [xs + 210, gap - 10], [xs + 20, gap + 8]];
-    if (G.on(1) > 0) { const k = G.on(1) * (1 - G.on(2) * .9); line(G, partial(needle, Math.min(1, G.on(1))), 6, '#cfd8e2', Math.max(.25, 1 - G.on(2))); G.label(xs + 260, gap - 25, 'Tuohy needle, L3-L4', xs + 330, gap - 90, {a: k}); }
+    if (G.on(1) > 0) { const k = G.on(1) * (1 - G.on(2) * .9); line(G, partial(needle, Math.min(1, G.on(1))), 6, '#cfd8e2', Math.max(.25, 1 - G.on(2))); G.label(xs + 260, gap - 25, 'Tuohy needle, L3-L4', xs + 400, gap - 100, {a: k}); }
     if (G.on(2) > 0) { const cath = [[xs + 420, gap - 70], [xs + 210, gap - 10], [xs + 20, gap + 8], [xs + 4, gap - 40], [xs + 4, gap - 40 - 100 * G.on(2)]]; catheter(G, cath, 6);
       G.flow(7, 4, u => along([[xs + 4, gap - 100], [xs + 20, gap + 8], [xs + 210, gap - 10], [xs + 420, gap - 70], [880, 60]], u), .25, (x, y) => G.dot(x, y, 4, C.csfL, 6, G.on(2)));
       line(G, [[xs + 420, gap - 70], [880, 60]], 5, C.dev, G.on(2)); G.label(880, 60, 'To chamber and bag', 860, 110, {a: G.on(2)}); }
     if (G.on(3) > 0) { const a = G.on(3), bx = 830, by = 420; ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(6,12,18,.9)'; ctx.fillRect(bx - 150, by - 140, 300, 280); ctx.strokeStyle = '#ff6a5a'; ctx.strokeRect(bx - 150, by - 140, 300, 280);
-      ctx.fillStyle = C.grey; ctx.beginPath(); ctx.ellipse(bx, by - 50, 110, 70, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#7a3040'; ctx.beginPath(); ctx.ellipse(bx - 30, by - 70, 26, 22, 0, 0, TAU); ctx.fill();
-      ctx.fillStyle = '#c98298'; const dn = 26 * a * (.6 + .4 * G.pulse(.5)); ctx.beginPath(); ctx.ellipse(bx + 10, by + 30 + dn * .3, 60, 30, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#b06a80'; ctx.beginPath(); ctx.ellipse(bx + 25, by + 62 + dn, 16, 22, 0, 0, TAU); ctx.fill();
+      const dn = 24 * a * (.6 + .4 * G.pulse(.5)); G.art('brain', bx, by - 26 + dn * .25, 190); G.glow(bx - 26, by - 66, 34, '#7a0c18', .9); G.clot(bx - 26, by - 66, 25, 20, 1, 4); ctx.fillStyle = '#c4707e'; ctx.beginPath(); ctx.ellipse(bx + 28, by + 58 + dn, 13, 22, .1, 0, TAU); ctx.fill(); ctx.strokeStyle = '#7a3444'; ctx.lineWidth = 1.4; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(bx + 17, by + 46 + dn + i * 8); ctx.lineTo(bx + 39, by + 44 + dn + i * 8); ctx.stroke(); }
       ctx.fillStyle = C.bone; ctx.fillRect(bx - 60, by + 70, 50, 14); ctx.fillRect(bx + 50, by + 70, 50, 14); ctx.restore();
       G.arrow(bx + 25, by + 40, bx + 25, by + 100, '#ff6a5a', 4, a); G.text(bx, by - 120, 'Mass above + drain below', {fs: 14, col: '#ffb3a8', a}); G.label(bx + 25, by + 85, 'Tonsils pushed into the foramen magnum', bx, by + 125, {a, col: '#ffb3a8'}); } });
 
@@ -163,21 +132,16 @@ add('vps', 'VP shunt: ventricle to valve to abdomen', [
   {t: 'The peritoneum absorbs the CSF', d: 'CSF pours out among the bowel loops and is absorbed by the peritoneum back into the blood. Extra tubing is left coiled so a child can grow.'},
   {t: 'Failure: the catheter blocks', d: 'Choroid plexus, debris or protein can block the ventricular catheter. CSF backs up, the ventricles enlarge and ICP rises: headache, vomiting, drowsiness. A shunt patient who is drowsy has a blocked shunt until proven otherwise.'}],
   G => { const {ctx} = G; G.bg('#1a1e26', '#05070a'); const blk = G.on(3) * (1 - G.tx);
-    // body silhouette (facing right)
-    ctx.fillStyle = '#c98c78'; ctx.beginPath(); ctx.ellipse(250, 150, 120, 110, 0, 0, TAU); ctx.fill(); ctx.fillRect(210, 230, 90, 80); ctx.beginPath(); ctx.moveTo(150, 300); ctx.lineTo(380, 300); ctx.lineTo(420, 580); ctx.lineTo(120, 580); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = C.grey; ctx.beginPath(); ctx.ellipse(250, 145, 100, 88, 0, 0, TAU); ctx.fill();
-    const vs = 1 + blk * .8; ctx.fillStyle = C.csfL; ctx.beginPath(); ctx.ellipse(250, 140, 50 * vs, 15 * vs, -.15, 0, TAU); ctx.fill(); G.label(240, 140, 'Lateral ventricle', 300, 40);
-    // abdomen and bowel
-    ctx.fillStyle = '#b8707a'; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.ellipse(200 + (i % 3) * 65, 455 + Math.floor(i / 3) * 40, 32, 17, i, 0, TAU); ctx.fill(); }
-    const route = [[230, 140], [175, 160], [158, 176], [170, 215], [205, 260], [215, 320], [235, 380], [230, 440]];
-    catheter(G, route, 7, C.dev); G.dot(165, 170, 9, '#1a1210');
-    const vx = 168, vy = 212; ctx.save(); ctx.translate(vx, vy); ctx.rotate(.7); ctx.fillStyle = '#8fb6d9'; ctx.fillRect(-14, -26, 28, 52); ctx.fillStyle = '#d7e6f2'; ctx.beginPath(); ctx.ellipse(0, -14, 12, 10, 0, 0, TAU); ctx.fill();
-    const open = G.on(1) * (1 - blk) * (.5 + .5 * G.pulse(.8)); ctx.fillStyle = '#2a4a6a'; ctx.fillRect(-3 - open * 4, 4, 6 + open * 8, 14); ctx.restore(); G.label(vx, vy, 'Valve + reservoir', 70, 280);
-    // coil in abdomen
-    const coil = []; for (let i = 0; i <= 60; i++) { const a = i / 60 * TAU * 2.2; coil.push([230 + Math.cos(a) * 40 + i * .3, 470 + Math.sin(a) * 22]); } catheter(G, [[230, 440], ...coil], 6, C.dev);
-    if (blk > .05) { G.dot(232, 140, 10, '#b98a6a', 0, blk); G.label(232, 140, 'Blocked tip', 330, 210, {a: blk, col: '#ffb3a8'}); }
-    const fl = G.on(1) * (1 - blk); G.flow(14, 7, u => along([...route, ...coil], u), .12, (x, y) => G.dot(x, y, 4, C.csfL, 6, fl));
-    if (G.on(2) > 0) { G.swarm(14, 9, 150, 430, 180, 90, (x, y) => G.dot(x, y, 3, C.csfL, 4, G.on(2) * .8 * (1 - blk)), 10); G.label(260, 500, 'Absorbed by the peritoneum', 520, 520, {a: G.on(2)}); }
+    // the whole person with the shunt under the skin, and the brain cut open beside the head
+    const mk = 2.1, mx = 215, my = 510, P = G.man(mx, my, mk, {rest: 0, org: {brain: [.95], bowel: [.95], liver: [.4, ['#2a3442', .3]], stomach: [.35, ['#2a3442', .3]]}}), vs = 1 + blk * .9;
+    const cx = 480, cy = 150, r = 122; ctx.save(); ctx.strokeStyle = 'rgba(160,214,236,.5)'; ctx.lineWidth = 1.5; const hd = P(0, -232); ctx.beginPath(); ctx.moveTo(hd[0] + 20, hd[1] - 34); ctx.lineTo(cx - 60, cy - r + 14); ctx.moveTo(hd[0] + 20, hd[1] + 30); ctx.lineTo(cx - 60, cy + r - 14); ctx.stroke(); ctx.restore();
+    const q = G.coronal(cx, cy, .43, {vl: vs, vr: vs, tight: blk * .7}), tip = q([-40, -48]), hole = q([-176, -186]), out = [hole[0] - 22, hole[1] + 30]; catheter(G, [out, hole, tip], 6, C.dev); G.dot(hole[0], hole[1], 6, '#1a1210'); G.label(...q([44, -48]), 'Lateral ventricle', 560, 24);
+    const route = [[-15, -244], [-24, -232], [-22, -214], [-14, -196], [-26, -178], [-32, -140], [-30, -90], [-26, -50], [-14, -34]].map(p => P(...p)); catheter(G, route, 7, C.dev); G.dot(route[0][0], route[0][1], 6, '#1a1210');
+    const [vx, vy] = P(-23, -222), open = G.on(1) * (1 - blk) * (.5 + .5 * G.pulse(.8)); ctx.save(); ctx.translate(vx, vy); ctx.rotate(-.1); ctx.beginPath(); ctx.roundRect(-9, -17, 18, 36, 7); const vg = ctx.createLinearGradient(-9, 0, 9, 0); vg.addColorStop(0, '#5f8ab0'); vg.addColorStop(.5, '#e2f0fa'); vg.addColorStop(1, '#5f8ab0'); ctx.fillStyle = vg; ctx.fill(); ctx.strokeStyle = '#2a4a6a'; ctx.lineWidth = 1.4; ctx.stroke(); ctx.fillStyle = '#f6fbff'; ctx.beginPath(); ctx.ellipse(0, -8, 7, 6, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#1f3c58'; ctx.fillRect(-2 - open * 2.5, 3, 4 + open * 5, 11); ctx.restore(); G.label(vx, vy, 'Valve + reservoir', 100, 160);
+    const cc = P(4, -22), coil = []; for (let i = 0; i <= 60; i++) { const a = -2.6 + i / 60 * TAU * 2.2; coil.push([cc[0] + Math.cos(a) * (46 - i * .25), cc[1] + Math.sin(a) * (26 - i * .1)]); } catheter(G, [route[route.length - 1], ...coil], 6, C.dev);
+    if (blk > .05) { G.dot(tip[0], tip[1], 9, '#b98a6a', 0, blk); G.label(tip[0], tip[1], 'Blocked tip', 470, 300, {a: blk, col: '#ffb3a8'}); }
+    const fl = G.on(1) * (1 - blk); G.flow(6, 3, u => along([tip, hole, out], u), .2, (x, y) => G.dot(x, y, 3.4, C.csfL, 5, fl)); G.flow(16, 7, u => along([...route, ...coil], u), .12, (x, y) => G.dot(x, y, 4, C.csfL, 6, fl));
+    if (G.on(2) > 0) { G.swarm(18, 9, cc[0] - 80, cc[1] - 45, 160, 90, (x, y) => G.dot(x, y, 3.4, C.csfL, 5, G.on(2) * .9 * (1 - blk)), 10); G.label(cc[0] + 30, cc[1] + 20, 'Absorbed by the peritoneum', 440, 572, {a: G.on(2)}); }
     monitor(G, 620, 80, 330, 150, 'Ventricular pressure', blk > .5 ? '28 mmHg' : '8 mmHg', blk > .5 ? '#ff8a7a' : '#7fe0a0', icpWave(G, blk));
     G.text(785, 290, 'Valve opening pressure: medium', {fs: 14, col: '#cfe3ee'}); G.bar(640, 320, 40, 200, .25 + blk * .6, blk > .5 ? '#ff8a7a' : '#7fc8f0', 'ICP'); G.text(810, 420, blk > .5 ? 'CSF backs up: ventricles grow' : 'CSF flows when pressure > valve', {fs: 15, col: blk > .5 ? '#ffb3a8' : '#bfe6f2'}); },
   {on: 'Neurosurgeon replaces the blocked catheter', d: 'Shunt revision: the blocked ventricular catheter is swapped, CSF flows again and the ventricles shrink back.', at: 3});
@@ -264,8 +228,10 @@ add('eeg', 'Continuous EEG: catching seizures you cannot see', [
   {t: 'Normal background', d: 'Awake or lightly sedated: a mix of rhythms with no repeating spikes.'},
   {t: 'A non-convulsive seizure', d: 'A group of neurons starts firing in synchrony and spreads. On EEG: rhythmic, evolving <b>spikes</b>. The patient may only look drowsy or confused; no jerking. Many ICU seizures are like this.'}],
   G => { const {ctx} = G; G.bg('#16202a', '#05080c'); const sz = G.on(2) * (1 - G.tx);
-    ctx.fillStyle = '#c98c78'; ctx.beginPath(); ctx.ellipse(250, 300, 210, 240, 0, 0, TAU); ctx.fill(); ctx.fillStyle = C.grey; ctx.beginPath(); ctx.ellipse(250, 300, 180, 210, 0, 0, TAU); ctx.fill();
-    ctx.strokeStyle = '#b86a82'; ctx.lineWidth = 3; for (let i = 0; i < 14; i++) { ctx.beginPath(); ctx.moveTo(110 + hash(i) * 280, 120 + hash(i + 1) * 360); ctx.quadraticCurveTo(110 + hash(i + 2) * 280, 120 + hash(i + 3) * 360, 110 + hash(i + 4) * 280, 120 + hash(i + 5) * 360); ctx.stroke(); }
+    ctx.fillStyle = '#c98c78'; ctx.beginPath(); ctx.ellipse(250, 300, 212, 242, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#eadfc6'; ctx.beginPath(); ctx.ellipse(250, 300, 200, 230, 0, 0, TAU); ctx.fill(); ctx.fillStyle = '#1c3450'; ctx.beginPath(); ctx.ellipse(250, 300, 188, 218, 0, 0, TAU); ctx.fill();
+    // the brain from above: two halves, folds and the vessels on them
+    for (const sd of [-1, 1]) { ctx.save(); ctx.beginPath(); ctx.moveTo(250 + sd * 4, 100); ctx.bezierCurveTo(250 + sd * 120, 60, 250 + sd * 186, 200, 250 + sd * 182, 320); ctx.bezierCurveTo(250 + sd * 176, 450, 250 + sd * 90, 530, 250 + sd * 4, 500); ctx.closePath(); ctx.clip(); ctx.translate(250, 0); ctx.scale(sd, 1); G.gyri(0, 80, 200, 440); ctx.restore(); }
+    ctx.strokeStyle = '#2a1420'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(250, 96); ctx.lineTo(250, 506); ctx.stroke();
     const el = [[200, 110], [300, 110], [150, 200], [250, 190], [350, 200], [120, 300], [250, 300], [380, 300], [150, 400], [250, 410], [350, 400], [200, 490], [300, 490]];
     if (sz > .05) G.glow(340, 230, 80 + 90 * sz * (.6 + .4 * G.pulse(3)), '#ff5050', .45 * sz);
     el.forEach(([x, y], i) => { G.dot(x, y, 10, '#c9b35a', 6); line(G, [[x, y], [470, 120 + i * 30]], 1.5, '#37506b', .7); });
@@ -285,7 +251,7 @@ add('tcd', 'Transcranial Doppler: ultrasound speed of blood in the MCA', [
   G => { const {ctx} = G; G.bg('#16202a', '#05080c'); const sp = G.on(2) * (1 - G.tx);
     const H = coronal(G, {cx: 360, cy: 330, s: .95, rl: false}); const pr = H.at(Math.PI + .12, 70);
     ctx.save(); ctx.translate(pr[0], pr[1]); ctx.fillStyle = '#3a4250'; ctx.fillRect(-50, -26, 60, 52); ctx.fillStyle = '#58c4ff'; ctx.fillRect(10, -20, 10, 40); ctx.restore(); G.label(pr[0] - 20, pr[1], 'TCD probe (temporal window)', pr[0] + 20, 40);
-    const mca = [H.cx - 40, H.cy + 40]; const r = 16 * (1 - sp * .55);
+    const mca = H.q([-150, 44]); const r = 16 * (1 - sp * .55);
     for (let i = 0; i < 5; i++) { const k = ((G.t * .8 + i / 5) % 1); ctx.save(); ctx.strokeStyle = G.rgba('#58c4ff', .5 * (1 - k)); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(pr[0] + 20, pr[1], 30 + k * (mca[0] - pr[0]), -.15, .15); ctx.stroke(); ctx.restore(); }
     ctx.save(); ctx.fillStyle = 'rgba(88,196,255,.12)'; ctx.beginPath(); ctx.moveTo(pr[0] + 20, pr[1] - 8); ctx.lineTo(mca[0], mca[1] - 30); ctx.lineTo(mca[0], mca[1] + 30); ctx.lineTo(pr[0] + 20, pr[1] + 8); ctx.fill(); ctx.restore();
     // zoomed MCA segment
@@ -320,7 +286,7 @@ add('dhc', 'Decompressive hemicraniectomy: letting the swollen brain out', [
   {t: 'Malignant swelling', d: 'A large right MCA infarct (or severe TBI) swells over 2 to 4 days. In the closed skull it pushes the brain across the midline and down: <b>subfalcine and uncal herniation</b>.'},
   {t: 'A large bone flap is removed', d: 'At least 12 x 15 cm of skull is removed, down to the floor of the middle fossa. The bone is stored frozen or in an abdominal pocket.'},
   {t: 'The dura is opened and patched', d: 'With the dura opened and widened by a patch, the swollen brain bulges outward instead of inward. The midline shift falls and ICP drops.'}],
-  G => { G.bg('#16202a', '#05080c'); const fl = G.on(1), op = G.on(2); const H = coronal(G, {cx: 500, cy: 320, s: 1.05, swell: 1, flap: fl, shift: 46 * (1 - op * .8)});
+  G => { G.bg('#16202a', '#05080c'); const fl = G.on(1), op = G.on(2); const H = coronal(G, {cx: 440, cy: 330, s: 1.05, swell: 1, flap: fl, shift: 46 * (1 - op * .8)});
     if (fl > .05 && fl < .95) { const p = H.at(Math.PI * 1.05, 70); G.label(p[0], p[1], 'Bone flap lifting off', 140, 60); }
     G.glow(H.cx - 120, H.cy - 20, 160, '#ff5050', .2 * (1 - op * .6)); G.label(H.cx - 130, H.cy + 20, 'Swollen right hemisphere', 150, 560);
     G.arrow(H.cx + 30, H.cy - 60, H.cx + 30 + 40 * (1 - op), H.cy - 60, '#ff6a5a', 4, 1 - op); if (op > .3) G.arrow(H.cx - 220, H.cy - 120, H.cx - 290, H.cy - 160, '#7fe0a0', 5, op);
@@ -332,7 +298,7 @@ add('cpl', 'Cranioplasty: putting the skull back', [
   {t: 'The bone or an implant is fitted', d: 'The stored bone flap, or a custom titanium, PMMA or PEEK implant, is placed into the defect.'},
   {t: 'Plates and screws hold it', d: 'Small titanium plates fix it. The skull contour is restored and the brain is protected; symptoms of the sunken flap often improve.'}],
   G => { G.bg('#16202a', '#05080c'); const pl = G.on(1); const H = coronal(G, {cx: 500, cy: 320, s: 1.05, flap: 1 - pl, sink: 1 - pl});
-    if (pl < .98) G.label(H.cx - H.Rx - 20, H.cy - 80, 'Sunken scalp over the gap', 170, 60, {a: 1 - pl});
+    if (pl < .98) G.label(H.cx - H.Rx + 2, H.cy - 60, 'Sunken scalp over the gap', 150, 40, {a: 1 - pl});
     if (G.on(2) > 0) for (const a of [Math.PI * .73, Math.PI * 1.05, Math.PI * 1.38]) { const p = H.at(a, 24); G.dot(p[0], p[1], 7, '#aab4be', 4, G.on(2)); }
     if (G.on(2) > .5) G.label(H.at(Math.PI * 1.05, 24)[0], H.at(Math.PI * 1.05, 24)[1], 'Titanium mini-plates', 150, 520, {a: G.on(2)}); });
 
@@ -342,9 +308,9 @@ add('dbs', 'Deep brain stimulation: a lead in the subthalamic nucleus', [
   {t: 'The lead goes in through a burr hole', d: 'Guided by MRI and a stereotactic frame (often with the patient awake for testing), a lead with 4 to 8 contacts is passed to the STN.'},
   {t: 'High-frequency pulses', d: 'A battery under the collarbone sends pulses (often about 130 per second) through chosen contacts. This overrides the abnormal rhythmic firing of the basal ganglia circuit.'}],
   G => { const {ctx} = G; G.bg('#16202a', '#05080c'); const on = G.tx * G.on(2);
-    const H = coronal(G, {cx: 380, cy: 330, s: 1.1, rl: true}); const stn = [H.cx + 40 * H.s, H.cy + 90 * H.s];
-    ctx.fillStyle = '#6a3fa0'; ctx.beginPath(); ctx.ellipse(stn[0], stn[1], 22, 11, -.3, 0, TAU); ctx.fill(); G.label(stn[0], stn[1], 'Subthalamic nucleus', 760, 300);
-    G.label(H.cx + 33 * H.s, H.cy + 55 * H.s, 'Thalamus', 760, 250); G.label(H.cx + 77 * H.s, H.cy + 30 * H.s, 'Globus pallidus / putamen', 760, 200);
+    const H = coronal(G, {cx: 380, cy: 330, s: 1.1, rl: true}); const stn = H.q([34, 46]);
+    ctx.fillStyle = '#6a3fa0'; ctx.beginPath(); ctx.ellipse(stn[0], stn[1], 15, 7, -.3, 0, TAU); ctx.fill(); G.label(stn[0], stn[1], 'Subthalamic nucleus', 760, 300);
+    G.label(...H.q([32, 10]), 'Thalamus', 760, 250); G.label(...H.q([100, 0]), 'Globus pallidus / putamen', 760, 200);
     const ent = H.at(-1.35, 30), top = H.at(-1.35, 90); if (G.on(1) > 0) { const p = partial([top, ent, stn], G.on(1)); line(G, p, 7, '#2a2d33'); if (G.on(1) > .95) for (let k = 0; k < 4; k++) { const q = along([stn, ent], k * .035); G.dot(q[0], q[1], 4.5, '#d8dde4'); } G.dot(ent[0], ent[1], 10, '#1a1210'); }
     if (G.on(2) > 0) { const k = (G.t * 4) % 1; G.glow(stn[0], stn[1], 30 + 30 * k, '#7fd6ff', .6 * on * (1 - k)); }
     monitor(G, 700, 420, 280, 140, 'Hand tremor', on > .5 ? 'stim ON' : 'stim OFF', on > .5 ? '#7fe0a0' : '#ffc56b', u => Math.sin((u * 6 + G.t) * TAU * 1.6) * .45 * (1 - on * .85) + .5); },
@@ -368,7 +334,7 @@ add('clip', 'Aneurysm clip: closing the neck from outside', [
   {t: 'A berry aneurysm at a branch point', d: 'Blood jets into a thin-walled sac at an arterial fork (here the MCA bifurcation). Each pulse stretches it; rupture causes subarachnoid hemorrhage.'},
   {t: 'The clip is opened across the neck', d: 'Through a craniotomy the surgeon dissects the neck under the microscope and slides the open clip blades around it, sparing the branches.'},
   {t: 'The blades close: the sac is excluded', d: 'The spring clip closes, flow into the sac stops and it collapses. Indocyanine green angiography checks that the branches stay open.'}],
-  G => { const {ctx} = G; G.bg('#26161c', '#0a0406'); const cl = G.on(2);
+  G => { const {ctx} = G; G.bg('#26161c', '#0a0406'); G.gyri(0, 0, 1000, 600); ctx.fillStyle = 'rgba(14,4,8,.5)'; ctx.fillRect(0, 0, 1000, 600); const cl = G.on(2);
     const parent = [[0, 400], [420, 380]], b1 = [[420, 380], [600, 200], [1000, 110]], b2 = [[420, 380], [600, 560], [1000, 610]];
     vessel(G, parent, 34); vessel(G, b1, 26); vessel(G, b2, 26);
     const sr = 72 * (1 - cl * .4), sx = 470 + sr, sy = 380; sac(G, sx, sy, sr, {lum: G.mix('#8a1a24', '#4a2226', cl)}); ctx.fillStyle = '#5a1018'; ctx.beginPath(); ctx.ellipse(458, 380, 30, 20 * (1 - cl * .8) + 2, 0, 0, TAU); ctx.fill();
@@ -383,7 +349,7 @@ add('coil', 'Coiling: filling the sac from inside the artery', [
   {t: 'A microcatheter into the sac', d: 'From the groin or wrist, a guide catheter goes to the neck arteries and a <b>microcatheter</b> is steered over a wire into the aneurysm.'},
   {t: 'Platinum coils are packed in', d: 'Soft platinum coils are pushed out one at a time; each curls into loops that line and then fill the sac. Each is detached once it sits well.'},
   {t: 'The sac clots off', d: 'Blood trapped between the loops stagnates and clots. Flow into the sac stops while the parent artery stays open. Follow-up imaging checks for coil compaction.'}],
-  G => { const {ctx} = G; G.bg('#26161c', '#0a0406'); const fill = G.on(1), clot = G.on(2);
+  G => { const {ctx} = G; G.bg('#26161c', '#0a0406'); G.gyri(0, 0, 1000, 600); ctx.fillStyle = 'rgba(14,4,8,.5)'; ctx.fillRect(0, 0, 1000, 600); const fill = G.on(1), clot = G.on(2);
     const parent = [[0, 440], [1000, 440]]; vessel(G, parent, 40); const sx = 520, sy = 290, sr = 95; sac(G, sx, sy, sr, {lum: G.mix('#5a1018', '#3a0a10', clot)}); ctx.fillStyle = '#5a1018'; ctx.fillRect(480, 360, 80, 50);
     G.flow(16, 2, (u, i) => [u * 1040 - 20, 440 + ((i * 19) % 50 - 25)], .2, (x, y, i) => G.rbc(x, y, 11, i));
     G.flow(8, 7, u => [sx + Math.cos(u * TAU) * 55, sy + Math.sin(u * TAU) * 50], .5, (x, y, i) => G.rbc(x, y, 9, i, '#c8242c', 1 - Math.min(1, fill * .6 + clot)));
@@ -399,7 +365,7 @@ add('fd', 'Flow diverter: rebuilding the artery wall', [
   {t: 'A dense braided stent is opened', d: 'A <b>flow diverter</b> is unsheathed along the parent artery across the neck. Its fine mesh covers about 30% of the wall.'},
   {t: 'Flow into the sac slows', d: 'Blood is guided along the artery; the jet into the sac weakens and stagnates. Dual antiplatelet drugs stop clot forming on the metal.'},
   {t: 'Over months the sac clots and shrinks', d: 'The sac thromboses and shrinks, and a new lining (endothelium) grows over the mesh, sealing the neck. Complete occlusion takes months.'}],
-  G => { const {ctx} = G; G.bg('#26161c', '#0a0406'); const dep = G.on(1), slow = G.on(2), mo = G.on(3);
+  G => { const {ctx} = G; G.bg('#26161c', '#0a0406'); G.gyri(0, 0, 1000, 600); ctx.fillStyle = 'rgba(14,4,8,.5)'; ctx.fillRect(0, 0, 1000, 600); const dep = G.on(1), slow = G.on(2), mo = G.on(3);
     vessel(G, [[0, 400], [1000, 400]], 46); const sx = 500, sy = 260 - mo * 10, sr = 120 * (1 - mo * .5); sac(G, sx, sy, sr, {lum: G.mix('#5a1018', '#3a0a10', mo)}); ctx.fillStyle = '#5a1018'; ctx.fillRect(400, 300, 200, 60);
     G.flow(18, 2, (u, i) => [u * 1040 - 20, 400 + ((i * 19) % 60 - 30)], .2, (x, y, i) => G.rbc(x, y, 11, i));
     const inS = 1 - slow * .85 - mo * .15; G.flow(10, 9, u => [sx + Math.cos(u * TAU) * sr * .6, sy + Math.sin(u * TAU) * sr * .55], .45 * (1 - slow * .7), (x, y, i) => G.rbc(x, y, 9, i, '#c8242c', Math.max(0, inS)));
@@ -414,11 +380,12 @@ add('mt', 'Thrombectomy: pulling the clot out of the MCA', [
   {t: 'The stent retriever opens in the clot', d: 'Pulling back the microcatheter unsheathes a self-expanding mesh <b>stent retriever</b>, which pushes into the clot and grips it. Flow often returns at once.'},
   {t: 'Clot out, flow restored', d: 'The stent and clot are pulled back into the aspiration catheter under suction. Success is reperfusion of eTICI 2b to 3; the downstream brain pinks up.'}],
   G => { const {ctx} = G; G.bg('#26161c', '#0a0406'); const cross = G.on(1), open = G.on(2), out = G.on(3);
-    const art = [[0, 330], [380, 320], [700, 300], [1000, 250]]; vessel(G, art, 34);
+    G.gyri(0, 0, 1000, 600, {col: '#8d6f80'}); if (Math.max(out > .5 ? (out - .5) * 2 : 0, open * .3) > .02) G.gyri(0, 0, 1000, 600, {a: Math.max(out > .5 ? (out - .5) * 2 : 0, open * .3)}); ctx.fillStyle = 'rgba(10,4,8,.42)'; ctx.fillRect(0, 0, 1000, 600);
+    const art = [[0, 330], [380, 320], [700, 300], [1000, 250]]; G.pipe(art, 34);
     const cx = 560 - out * 420; const cX = 560 - out * 380;
-    ctx.save(); ctx.globalAlpha = 1 - Math.max(0, out - .8) * 5; ctx.fillStyle = '#2a0a0e'; G.blobPath(cX, 312, 66, 31, 5, .1); ctx.fill(); ctx.strokeStyle = '#e8dcc8'; ctx.lineWidth = 1.3; for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.moveTo(cX - 55 + hash(i) * 110, 290 + hash(i + 1) * 44); ctx.lineTo(cX - 55 + hash(i + 2) * 110, 290 + hash(i + 3) * 44); ctx.stroke(); } ctx.restore(); if (out < .9) G.label(cX, 300, 'Clot', cX, 200);
+    ctx.save(); ctx.globalAlpha = 1 - Math.max(0, out - .8) * 5; ctx.fillStyle = '#2a0a0e'; G.clot(cX, 312, 66, 31, 1, 5); ctx.restore(); if (out < .9) G.label(cX, 300, 'Clot', cX, 200);
     const fl = out > .5 ? 1 : open * .5; G.flow(20, 3, (u, i) => along(art, u), .2, (x, y, i) => { if (fl < .2 && x > 500) return; if (out < .5 && x > cX - 70 && x < cX + 70 && open < .5) return; G.rbc(x, y + ((i * 13) % 30 - 15), 10, i); });
-    ctx.save(); ctx.globalAlpha = .9 - fl * .6; ctx.fillStyle = '#20141a'; ctx.fillRect(700, 380, 300, 220); ctx.restore(); G.text(850, 490, fl > .6 ? 'Brain reperfused' : 'Starved brain (penumbra)', {fs: 15, col: fl > .6 ? '#7fe0a0' : '#ffb3a8'});
+    G.label(820, 420, fl > .6 ? 'Brain reperfused' : 'Starved brain (penumbra)', 800, 500, {col: fl > .6 ? '#7fe0a0' : '#ffb3a8'});
     line(G, [[0, 328], [260 - out * 200, 326]], 22, '#3a7bd5'); G.label(120, 328, 'Aspiration catheter', 140, 440);
     if (cross > 0 && out < .95) line(G, [[260, 326], [260 + 440 * cross, 316 - 10 * cross]], 4, '#f2f2ee');
     if (open > 0) { ctx.save(); ctx.strokeStyle = '#d6dde6'; ctx.lineWidth = 1.6; const x0 = cx - 80, h = 12 + 16 * open; for (let k = 0; k < 16; k++) { const x = x0 + k * 10; ctx.beginPath(); ctx.moveTo(x, 312 - h); ctx.lineTo(x + 10, 312 + h); ctx.moveTo(x + 10, 312 - h); ctx.lineTo(x, 312 + h); ctx.stroke(); } ctx.restore(); G.label(cx, 312 + 28, 'Stent retriever', cx + 60, 470, {a: open * (1 - out)}); }

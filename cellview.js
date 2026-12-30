@@ -806,6 +806,7 @@
       ctx.restore(); return h;
     };
     { const nat = ctx.fillText; ctx.fillText = function (...a) { if (!(G.fx && G._rw)) return nat.apply(this, a); const {font, fillStyle, textAlign, textBaseline} = this; later(() => { Object.assign(ctx, {font, fillStyle, textAlign, textBaseline}); nat.apply(ctx, a); }); }; }
+    G.frame = w => { const was = VW; VW = G.vw = w; return was; };   // casewalk.js: how wide the picture is while it draws a step
     // call before G.done(): puts the finish on what has been drawn so far, then writes the waiting words
     G.finish = box => {
       const q = LATER.splice(0); if (G.fx) { const r = window.TissueFX && window.TissueFX.frame(ctx.canvas, box, artOn ? art : null); artOn = false; if (r) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'copy'; ctx.drawImage(r, 0, 0); ctx.restore(); } }

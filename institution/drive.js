@@ -112,7 +112,8 @@ window.GuideDrive = (() => {
     go(w, i) { w.VSteps.go(i); },
   };
   const womb = {
-    stageKeep: '#labels,#lay,.lbl', ready: w => !!w.__tl && !!w.__simBuild?.ready() && !!w.CellView,
+    stageKeep: '#labels,#lay,.lbl', css: '.gd body.tlon #labels>.lbl.les{visibility:visible!important}',   // the simulator hides these names behind its own step bar and leaves their lines: here both stay
+    ready: w => !!w.__tl && !!w.__simBuild?.ready() && !!w.CellView,
     async open(w, id) {
       for (let i = 0; i < 90 && w.__tl.id() !== id; i++) { if (i > 40 && i % 10 === 0) try { w.__simBuild.load(id); } catch { /* still starting */ } await wait(300); }
       const T = w.__tl; if (T.id() !== id) throw Error('no case');
