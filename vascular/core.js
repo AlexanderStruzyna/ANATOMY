@@ -4,19 +4,19 @@
 // (occlusion, stenosis, aneurysm, dissection, clot, bleeding) that change flow, colour and shape downstream.
 import {closer} from '../fitview.js?v=1';
 import {smooth} from '../lump.js?v=1';
-import {plan, samples, tube, girth, place, STEP} from '../vesseltree.js?v=1';
-import * as LES from './lesions3d.js?v=780';
-import {envelope} from './blood3d.js?v=780';
-import * as STENT from './stent3d.js?v=780';
-import * as SK from './skinfx.js?v=780';
-import {makeCells, cellGeo, CELL} from './cells.js?v=780';
+import {plan, samples, tube, girth, place, STEP} from '../vesseltree.js?v=2';
+import * as LES from './lesions3d.js?v=790';
+import {envelope} from './blood3d.js?v=790';
+import * as STENT from './stent3d.js?v=790';
+import * as SK from './skinfx.js?v=790';
+import {makeCells, cellGeo, CELL} from './cells.js?v=790';
 import * as THREE from './three.module.min.js';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=780';
+import {OrbitControls} from './OrbitControls.js?v=790';
 export {THREE};
 
 export const S = {parts:[], ves:[], vk:{}, layer:{}, listeners:{}, skin:null, brain:[], organs:[], heart:null, lungs:[], pa:null, pv:null,
@@ -160,7 +160,7 @@ export const COL = {art:[0.62, 0.035, 0.03], artTB:[0.92, 0.1, 0.08], vein:[0.17
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=780').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=790').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
@@ -203,7 +203,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=780')).unpackMesh('vasc.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=790')).unpackMesh('vasc.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('vasc.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }

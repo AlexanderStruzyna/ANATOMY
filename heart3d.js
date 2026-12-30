@@ -142,7 +142,7 @@ ${OUTSIDE}
 // The fine vessels are lines in space. Seen from the middle of the heart each is a narrow band; six pictures around that point hold them all.
 export async function net(THREE, renderer, base, size) {
   if (U.h3Net.value || !renderer.capabilities.isWebGL2) return U.h3Net.value;
-  const b = await fetch(new URL('fine/heartnet.bin?v=1', base || import.meta.url)).then(r => { if (!r.ok) throw Error('heart net ' + r.status); return r.arrayBuffer(); });
+  const b = await fetch(new URL('fine/heartnet.bin?v=2', base || import.meta.url)).then(r => { if (!r.ok) throw Error('heart net ' + r.status); return r.arrayBuffer(); });
   let [nc, np] = new Uint32Array(b, 0, 2); const head = new Uint8Array(b, 8, nc * 2), D = new Int16Array(b.slice(8 + nc * 2, 8 + nc * 2 + np * 6)), bytes = new Uint8Array(b, 8 + nc * 2 + np * 6, np); let R = bytes, P = new Float32Array(np * 3);
   for (let k = 0; k < 3; k++) { let s = 0; for (let i = 0; i < np; i++) { s = (s + D[k * np + i]) << 16 >> 16; P[3 * i + k] = s / 32767 * 8; } }
   // the points lie 1.3 mm apart: two more between them, on a smooth curve
