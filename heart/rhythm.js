@@ -44,7 +44,7 @@ const P_RA = [0.03, -0.09, 0.07], P_LA = [0.08, -0.06, -0.05], P_RETRO = nrm([-0
 const Q_SEPT = [-0.22, -0.04, 0.2], Q_APEX = [0.38, -0.7, 0.42], Q_LVF = [0.88, -0.62, -0.85], Q_BASE = [-0.2, 0.3, -0.36];
 const Q_SEPT_LAF = [-0.12, -0.3, 0.2], Q_APEX_LAF = [0.5, 0.05, 0.42], Q_LVF_LAF = [0.95, 0.75, -0.8], Q_RBBB = [-0.55, 0.05, 0.62];
 const Q_LB1 = [0.35, -0.12, -0.3], Q_LB2 = [0.95, -0.25, -0.95], Q_LB3 = [0.5, 0.1, -0.45];
-const P_LOW = [-0.03, 0.06, 0.05], P_LEFT = [-0.06, -0.05, -0.04], P_HIGH = [0.09, -0.11, 0.02];   // ectopic atrial foci: low (inverted in II), left atrial, high crista
+const P_LOW = [-0.03, 0.06, 0.05], P_LEFT = [-0.06, -0.05, -0.04], P_HIGH = [0.09, -0.11, 0.02], P_VEIN = [-0.03, -0.12, 0.08];   // ectopic atrial foci: low (inverted in II), left atrial, high crista, the mouth of an upper left lung vein
 const Q_DELTA = [-0.25, -0.35, 0.65], Q_J = [0.5, -0.75, 0.25];
 const T_NORM = [0.32, -0.3, 0.17], T_INV = [-0.42, 0.4, -0.22], T_WELL = [0.25, -0.15, -0.5], T_RVS = [0.35, 0.22, -0.3];
 const T_STRAIN = [-0.3, 0.15, 0.32], T_LBBB = [-0.35, 0.12, 0.42], T_RBBB = [0.12, 0, -0.18], DIG = [-0.45, 0.32, 0.22];
@@ -67,7 +67,7 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const VEC = {rvp:W_RVP, vt:W_VT, pvc:W_PVC, esc:W_ESC, fasc:W_FASC, wpw:nrm([0.1, -0.7, 0.7])};   // directions a wide beat can take, for beats that name one (b.u)
 // muscle tremor and a loose electrode: fast irregular noise that comes in bursts and differs from lead to lead (the QRS still marches through)
 const artifact = (t, k) => { const e = 0.35 + 0.65 * Math.max(0, Math.sin(t * 0.8 + k)); return e * (0.2 * Math.sin(t * 37 + k) + 0.16 * Math.sin(t * 51 + Math.sin(t * 7) * 2 + k * 2) + 0.12 * Math.sin(t * 83 + k) + 0.1 * Math.sin(t * 137)); };
-const RANGE = new Map(), UNEVEN = new Set('af flutv spause saexit pacnc mat mob1 mob2 avb21 hgavb chb ivr aivr avrt preaf vt vtcap bidir sine vpacefail oversense tcp pvc bigem trigem multipvc nsvt pjc undersense biv'.split(' '));
+const RANGE = new Map(), UNEVEN = new Set('pac af flutv spause saexit pacnc mat mob1 mob2 avb21 hgavb chb ivr aivr avrt preaf vt vtcap bidir sine vpacefail oversense tcp pvc bigem trigem multipvc nsvt pjc undersense biv deficit uncover oneone'.split(' '));
 export class Engine {
   get kind() { return EXTRA[this.rhythm]?.base || this.rhythm; }        // the basic rhythm whose waves and movement apply
   constructor() {
@@ -78,11 +78,13 @@ export class Engine {
   set(o) {
     const r = o.rhythm || this.rhythm; this.gen = (this.gen || 0) + 1;   // tells the live 12-lead to redraw its history
     const changed = r !== this.rhythm;
-    if (changed) { this.beats = this.beats.filter(b => (b.q ?? b.p) < this.t); this.cycle = 0; this.nextBeat = this.t + 0.15; this.nextP = this.t + 0.1; }
+    if (changed) { this.beats = this.beats.filter(b => (b.q ?? b.p) < this.t); this.cycle = 0; this.fib = []; this.flOff = 0; this.nextBeat = this.t + 0.15; this.nextP = this.t + 0.1; }
     this.rhythm = r; this.hr = o.hr ?? (EXTRA[r] || RHYTHMS[r]).hr; if (o.st) this.st = o.st; if (o.mods) this.mods = o.mods;
-    this.fl = 0; this.flOff = 0; this.cal();
-    if (o.prefill) { this.beats = []; this.nextBeat = this.t - 10; this.nextP = this.t - 10.1; this.cycle = 0; while (this.t + 1.5 > Math.min(this.nextBeat, this.nextP)) this.schedule(); }
+    this.cal();
+    if (o.prefill) { this.beats = []; this.fib = []; this.nextBeat = this.t - 10; this.nextP = this.t - 10.1; this.cycle = 0; while (this.t + 1.5 > Math.min(this.nextBeat, this.nextP)) this.schedule(); }
   }
+  // the atria fibrillate for a while inside another rhythm: a list of {a, z}, from and to (the stories of the EKG section)
+  fibAt(t) { for (const w of this.fib || []) if (t >= w.a && t < w.z) return true; return false; }
   setVitals(v) { Object.assign(this.vit, v); this.cal(); }
   // external pacer: {on, rate, mA, thr}. Capture needs the output at or above the threshold, and a heart that can respond
   extCap() { const E = this.ext; return !!(E && E.on && E.mA >= E.thr && !['vf', 'tdp', 'pmvt'].includes(this.kind)); }
@@ -97,7 +99,7 @@ export class Engine {
     const r = this.rhythm, tard = !!this.mods.tardus, hr = Math.round(this.hr || 75), key = r + '|' + hr + '|' + tard; if (RANGE.has(key)) return RANGE.get(key);
     const rr = 60 / Math.max(40, Math.min(hr, 180)), sh = tard ? artShapeT : x => artShape(x, rr); let mx = -1e9, mn = 1e9;
     if (UNEVEN.has(r)) {
-      const e = Object.assign(Object.create(this), {beats:[], t:0, nextBeat:0.3, nextP:0.2, cycle:0, fl:0, flOff:0, ext:null}); while (Math.min(e.nextBeat, e.nextP) < 14) e.schedule();
+      const e = Object.assign(Object.create(this), {beats:[], fib:[], t:0, nextBeat:0.3, nextP:0.2, cycle:0, flOff:0, ext:null}); while (Math.min(e.nextBeat, e.nextP) < 14) e.schedule();
       const L = e.beats.filter(b => b.q != null && b.stroke > 0).sort((a, b) => a.q - b.q), S = t => L.reduce((s, b) => s + b.stroke * sh(t - b.q), 0), hi = [], lo = [], up = (a, b) => a - b;
       L.forEach((b, i) => { if (b.q > 3.5 && L[i + 1]) { hi.push(Math.max(...[0.08, 0.1, 0.12, 0.14, 0.17].map(x => S(b.q + x)))); lo.push(S(L[i + 1].q)); } });
       if (hi.length > 1) { mx = hi.sort(up)[Math.floor(0.8 * (hi.length - 1))]; mn = lo.sort(up)[Math.floor(lo.length / 2)]; }
@@ -164,13 +166,13 @@ export class Engine {
     let pr = 0.16, q = this.nextBeat, hasP = true, drop = false, wide = false, stroke = 1, pace = 0;
     let next = rr + jit();
     if (r === 'af') { hasP = false; next = rr * rnd(0.55, 1.5); stroke = Math.min(1, 0.55 + 0.45 * next / rr); }
-    if (r === 'flutter') { hasP = false; next = rr; }
+    if (r === 'flutter') { hasP = false; next = rr; if (!this.cycle++) this.flOff = q - 0.1; }   // the same place in the sawtooth for every QRS
     if (r === 'svt' || r === 'junc') hasP = false;
     if (r === 'avb1') pr = 0.34;
     if (r === 'mob1') { const k = this.cycle % 4; pr = [0.18, 0.28, 0.34][k] ?? 0; drop = k === 3; this.cycle++; if (drop) next = rr; }
     if (r === 'mob2') { const k = this.cycle % 3; drop = k === 2; this.cycle++; }
     if (r === 'pac') { const k = this.cycle % 5; this.cycle++; if (k === 3) { const eq = q - rr * 0.32;   // early beat from an ectopic atrial focus; the sinus node resets, so the pause is not compensatory
-        push({p:eq - 0.14, q:eq, pr:0.14, pv:1}); this.nextBeat = eq + rr + jit(); this.nextP = this.nextBeat; return; } }
+        push({p:eq - 0.14, q:eq, pr:0.14, pv:1, stroke:0.6}); this.nextBeat = eq + rr + jit(); this.nextP = this.nextBeat; return; } if (k === 4) stroke = 1.1; }   // little time to fill, then a stronger beat
     if (r === 'mat') { const f = Math.floor(Math.random() * 3); pr = [0.13, 0.17, 0.2][f]; next = rr * rnd(0.72, 1.32); push({p:q - pr, q, pr, pv:f + 1}); this.nextBeat += next; this.nextP = this.nextBeat; return; }
     if (r === 'avb21') { this.cycle++; if (this.cycle % 2) { push({p:q - 0.18 - rr, q:null}); } push({p:q - 0.18, q, pr:0.18}); this.nextBeat += rr * 2; this.nextP = this.nextBeat; return; }
     if (r === 'pvc') { const k = this.cycle % 5; this.cycle++; if (k === 3) { push({q:q - rr * 0.35, wide:true, stroke:0.45}); push({p:q - 0.16 + 0.02, q:null}); this.nextBeat += rr; this.nextP = this.nextBeat; return; } }
@@ -226,7 +228,7 @@ export class Engine {
     if (r === 'flutter') A = 0.45 * Math.pow(Math.max(0, Math.sin(Math.PI * (t - (this.flOff || 0)) * (X?.fr || 300) / 60)), 2);
     // AF (and the AF bursts of sick sinus syndrome): no organised atrial contraction, only a quiver
     const lastQ = [...this.beats].reverse().find(b => b.q !== null && b.q <= t);
-    const af = r === 'af' || (r === 'sss' && lastQ?.afib);
+    const af = r === 'af' || (r === 'sss' && lastQ?.afib) || this.fibAt(t);
     if (af) A = 0;
     const d = this.delays(t), main = this.vAt(t), Vt = d.map(x => x ? this.vAt(t - x).V : main.V);
     return {A, V:main.V, open:main.open, Vt, qa:af ? 1 : r === 'vf' ? 0.5 : 0, qv:r === 'vf' ? 1 : r === 'tdp' || r === 'pmvt' ? 0.45 : 0};
@@ -270,28 +272,28 @@ export class Engine {
       D[2] = 0.3 * e * (Math.sin(t * 29 + 4) + 0.5 * Math.sin(t * 19 + Math.sin(t * 4))); return D; }
     if (r === 'asys') { D[1] = -0.02 * Math.sin(t * 2.1) - 0.01 * Math.sin(t * 13); return D; }
     // fibrillatory atrial activity is largest in V1 and the inferior leads; flutter waves are negative in II, III, aVF and positive in V1
-    if (r === 'af' || (r === 'sss' && (((t % 16) + 16) % 16) < 6.2)) add(F_AF, 0.07 * (Math.sin(t * 41) + 0.7 * Math.sin(t * 53 + 1.3) + 0.5 * Math.sin(t * 37 + Math.sin(t * 5))));
-    if (r === 'flutter') { const ph = ((((t - (this.flOff || 0)) * (X?.fr || 300) / 60) % 1) + 1) % 1; add(F_FL, 0.24 * (ph < 0.8 ? ph / 0.8 : (1 - ph) / 0.2) - 0.1); }
+    if (r === 'af' || (r === 'sss' && (((t % 16) + 16) % 16) < 6.2) || this.fibAt(t)) add(F_AF, 0.12 * (Math.sin(t * 41) + 0.7 * Math.sin(t * 53 + 1.3) + 0.5 * Math.sin(t * 37 + Math.sin(t * 5))));
+    if (r === 'flutter') { const ph = ((((t - (this.flOff || 0)) * (X?.fr || 300) / 60) % 1) + 1) % 1; add(F_FL, 0.48 * (ph < 0.8 ? ph / 0.8 : (1 - ph) / 0.2) - 0.2); }
     const rr = 60 / Math.max(this.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1) * (m.dig ? 0.85 : 1);
     const st = this.st && this.st.v ? this.st : null;
     for (const b of this.beats) {
       if (b.p !== null) { const x = t - b.p; if (x > -0.05 && x < 0.16) { const pa = m.peakedT ? 0.35 : 1;
-        if (b.pv) { const u = [P_LOW, P_LEFT, P_HIGH][(b.pv - 1) % 3]; add(u, 1.3 * g(x, 0.04, 0.022)); add(P_LA, 0.5 * pa * g(x, 0.07, 0.02)); }
+        if (b.pv) { const u = [P_LOW, P_LEFT, P_HIGH, P_VEIN][b.pv - 1]; add(u, 1.3 * g(x, 0.04, 0.022)); add(P_LA, 0.5 * pa * g(x, 0.07, 0.02)); }
         else { add(P_RA, pa * g(x, 0.035, 0.02)); add(P_LA, pa * g(x, 0.068, 0.02)); } } }
       if (b.q === null) continue;
       const x = t - b.q; if (x < -0.12 || x > 0.9) continue;
       const amp = b.alt * (m.lowVolt ? 0.35 : 1);
       if (m.prDep && st && x < -0.01) add(st.v, -st.m * 0.4 * smooth(x, -0.1, -0.08) * (1 - smooth(x, -0.03, -0.01)));
       if (b.wide) { this.wideQRS(b, x, t, qt, amp, add); continue; }
-      const w = m.wideQRS ? 1.7 : 1, lv = m.lvh ? 1.8 : 1;
+      const w = m.wideQRS ? 1.7 : 1, lv = m.lvh ? 1.8 : 1, rb = m.rbbb || b.rb;   // b.rb: the right bundle branch is still asleep in this one beat
       if (m.delta) add(Q_DELTA, 0.45 * smooth(x, -0.045, 0.01) * (1 - smooth(x, 0.03, 0.065)));
       if (m.lbbb) { add(Q_LB1, amp * g(x, 0.03, 0.016)); add(Q_LB2, amp * 1.5 * g(x, 0.075, 0.03)); add(Q_LB3, amp * 0.5 * g(x, 0.115, 0.016)); }
       else {
         add(m.lafb ? Q_SEPT_LAF : Q_SEPT, amp * g(x, 0.012 * w, 0.006 * w));
         add(m.lafb ? Q_APEX_LAF : Q_APEX, amp * g(x, 0.03 * w, 0.009 * w));
         add(m.lafb ? Q_LVF_LAF : Q_LVF, amp * lv * g(x, 0.047 * w, 0.0105 * w));
-        add(Q_BASE, amp * (m.rbbb ? 0.4 : 1) * g(x, 0.068 * w, 0.01 * w));
-        if (m.rbbb) add(Q_RBBB, amp * g(x, 0.1, 0.022));
+        add(Q_BASE, amp * (rb ? 0.4 : 1) * g(x, 0.068 * w, 0.01 * w));
+        if (rb) add(Q_RBBB, amp * g(x, 0.1, 0.022));
         if (m.s1q3t3) { add([0, 0.4, 0], g(x, 0.012, 0.006)); add([-0.6, 0, 0.15], g(x, 0.072, 0.013)); }
         if (m.jwave) add(Q_J, 0.5 * g(x, 0.085, 0.017));
       }
@@ -304,7 +306,7 @@ export class Engine {
       let tv = T_NORM;
       if (m.lbbb) tv = T_LBBB; else if (m.lvh) tv = T_STRAIN; else if (m.invT) tv = T_INV; else if (m.invTV) tv = T_WELL; else if (m.s1q3t3) tv = T_RVS;
       let ta = (m.peakedT ? 2.6 : 1) * (m.dig ? 0.45 : 1);
-      if (m.rbbb) add(T_RBBB, plat * 0.6 + g(x, tc, tw));
+      if (rb) add(T_RBBB, plat * 0.6 + g(x, tc, tw));
       if (m.lvh || m.lbbb) add(tv, 0.45 * plat);                 // strain / secondary ST depression in the leads with tall R waves
       if (st) { add(st.v, st.m * plat); add(st.v, st.m * 0.5 * g(x, tc, tw)); }   // injury current points at the injured wall
       if (m.dig) add(DIG, 0.16 * Math.pow(Math.sin(Math.PI * Math.max(0, Math.min(1, (x - 0.07) / (tc - 0.02)))), 0.7));

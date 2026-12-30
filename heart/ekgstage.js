@@ -2,10 +2,10 @@
 // inner surface (ekgwire.js), at the moment that the strip shows (ekgflow.js), seen from one of a few fixed places, with names
 // beside the heart and thin lines to the places they mean.
 import {THREE, S, U, get, project, setCut, applyVis, flyTo, stopFly, flying} from './core.js?v=780';
-import * as EM from './ekgmap.js?v=780';
+import * as EM from './ekgmap.js?v=787';
 import * as EW from './ekgwire.js?v=780';
-import {passes, lastTwo} from './ekgflow.js?v=780';
-import * as SN from './ekgnode.js?v=780';
+import {passes, lastTwo} from './ekgflow.js?v=787';
+import * as SN from './ekgnode.js?v=787';
 import * as FLOW from './flow.js?v=780';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), un = v => v.clone().normalize(), L = k => V(...S.lmk[k]), sn = () => un(U.sn.value), AVN = V(-1.27, -0.69, -0.83);
@@ -27,6 +27,10 @@ const VIEW = {
   left:() => ({n:sn().negate(), p:AVN.clone().addScaledVector(sn(), 2.3), to:V(1.9, -1.0, -0.6), dir:V(0.62, 0.16, -0.77), d:20}),
   // both atria from below: the look through the ring of the tricuspid valve, with the ventricles taken away
   ring:() => { const n = L('nR').normalize(); return {n:n.clone().negate(), p:L('aR').addScaledVector(n, -0.6), to:L('aR').add(V(-0.3, 0.9, 0)), dir:n.clone().add(V(-0.25, 0.1, 0)), d:14}; },
+  // from behind: the left atrium with its four lung veins
+  back:() => ({hide:['FMA3784', 'FMA3768', 'FMA66326'], to:V(-0.7, 0.9, -3.2), dir:V(0.16, 0.24, -1), d:16}),   // without the large artery that runs down behind the heart and the lung arteries
+  // from above, with the roof of the atria taken away: the left atrium and its pouch, where clots form
+  pouch:() => ({n:V(0.05, -1, -0.12), p:V(0, 2.0, 0), to:V(1.9, 1.2, -1.0), dir:V(0.2, 1, 0.42), d:13.5}),
   // four chambers again, turned so that the cut runs along the extra pathway
   path:() => { const n = plane(L('apex'), AP(), L('aR'), V(0.3, 0.9, 0.5)); return {hide:['FMA66326', 'FMA66643'], n, p:AP().addScaledVector(n, 0.04), to:V(0.85, -1.05, -0.4), dir:n.clone().negate().add(V(0, 0, 0.75)), d:21}; }};   // without the lung vessels, of which this cut leaves only scraps
 export const views = Object.keys(VIEW);
@@ -47,6 +51,7 @@ export function namesOf(x) {
 }
 const WHERE = {sa:() => V(-3.75, 4.0, 0.1), node:() => EW.at('node'), avn:() => EW.at('node'), fast:() => EW.at('fast'), slow:() => EW.at('slow'), his:() => EW.at('his'), cs:() => EW.at('cs'), ra:() => L('cRA').add(V(0.2, 1.4, 0)), la:() => L('cLA').add(V(0.3, 0.5, 0)), rv:() => L('cRV').add(V(0.4, -1.6, -0.4)), lv:() => L('cLV'),
   exit:() => EW.at('exit'), vagus:() => EW.at('vagus'), symp:() => EW.at('symp'), artery:() => EW.at('artery'), coat:() => EW.at('sa'), hira:() => V(-3.0, 1.8, 0.7), low:() => L('aR').add(V(-0.9, -0.5, 0.1)), lefta:() => L('cLA').add(V(0.8, 0.6, -0.4)), rvot:() => V(0.35, 1.7, 2.5), wall:() => L('cLV').add(V(1.5, 0.5, 0.2)), apex:() => L('apex'), tv:() => L('aR'), mv:() => L('aL'), ap:AP, svc:() => L('SVC'),
+  vein:() => V(2.0, 2.75, -3.5), pouch:() => V(3.55, 2.0, -0.35), clot:() => V(3.62, 1.92, 0.55), isth:() => V(-3.1, -2.45, -0.5),
   wa:() => tip('ppmA'), wv:() => tip('ppmV'), wi:() => tip('rv'), wl:() => tip('lv'),
   sept:() => EW.at('his').lerp(L('apex'), 0.45), rbb:() => EW.at('his').lerp(L('apex'), 0.3).addScaledVector(sn(), -0.6), lbb:() => EW.at('his').lerp(L('apex'), 0.3).addScaledVector(sn(), 0.65)};
 const OV = () => window.__ex?.OV || {}, tip = k => OV().tips?.[k]?.clone();   // the devices of the simulator (extras.js) and the tips of the pacing wires
@@ -74,12 +79,18 @@ function wipe() { sparks = {}; for (const t of tags) { t.e.remove(); t.line?.rem
 // l: [place or point, name, kind]. kind: '' = a name, 'spark' = a beat starts here, 'block' = the way is closed here
 // the names have a layer of their own: the shared tidying of labels (nav.js) would hide the long ones
 const layer = () => { let e = document.getElementById('ektags'); const l = document.getElementById('labels'); if (!e && l) { e = document.createElement('div'); e.id = 'ektags'; l.after(e); } return e; };
+// a clot as it forms in the pouch of the left atrium: a dark, lumpy ball
+function clot(p) {
+  const g = new THREE.SphereGeometry(1, 48, 32), a = g.attributes.position, q = new THREE.Vector3(); for (let i = 0; i < a.count; i++) { q.fromBufferAttribute(a, i); const k = 1 + 0.12 * Math.sin(q.x * 4 + q.y * 3) * Math.cos(q.z * 5) + 0.05 * Math.sin(q.x * 11 + q.z * 13) * Math.cos(q.y * 10); q.multiplyScalar(k); a.setXYZ(i, q.x * 0.27, q.y * 0.34, q.z * 0.62); }
+  g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color:0x5c0d12, roughness:0.42, emissive:0x1c0203})); m.position.copy(p); m.raycast = () => {}; G.add(m);
+}
 const NEAR = {sa:() => EW.at('sa'), ra:() => V(-4.75, 1.9, 1.25), svc:() => V(-3.9, 5.75, 0.5)};   // from close by: places on the outside of the right atrium
 const CHAMBER = {la:'cLA'};   // its name points to the middle of the chamber on the cut face
 function mark(l) {
   const box = layer(), v = VIEW[view](); if (!box || l[0] === 'sa' && !['right', 'front', 'sa'].includes(view)) return; const [k, s, kind] = l, near = view === 'sa';   // the sinus node is cut away in the other views
   let p = Array.isArray(k) ? V(...k) : near && NEAR[k] ? NEAR[k]() : spot(k); if (!p) return;
   if (CHAMBER[k] && v.n) { const n = un(v.n); p = L(CHAMBER[k]); p.addScaledVector(n, -p.clone().sub(v.p).dot(n)); }
+  if (k === 'clot') clot(p);
   const sign = (q, size) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({map:dot(kind === 'block' ? 'x' : 'o'), transparent:true, depthTest:false, depthWrite:false, toneMapped:false})); m.position.copy(q); m.scale.setScalar(size); m.renderOrder = 31; m.raycast = () => {}; G.add(m); return m; };
   if (near && k === 'exit' && kind === 'block') shut = EW.lines().filter(l => l.k === 'exit' && !l.d).map(l => sign(V(...l.p.slice(9, 12).map(c => c / 100)), 0.4));   // on every way out, but only while a wave is stopped there
   else if (kind && !(near && ['sa', 'vagus', 'symp'].includes(k) && kind === 'spark')) sign(p, kind === 'block' ? near ? 0.6 : 0.95 : 1.1);
@@ -92,7 +103,7 @@ function layout() {
   const cv = get().renderer.domElement, W = cv.clientWidth, H = cv.clientHeight, side = {l:[], r:[]}, top = 44, low = H - 40;
   for (const t of tags) { const s = project(t.p); t.s = s; if (!t.w || t.W !== W) { t.w = t.e.offsetWidth; t.h = t.e.offsetHeight; t.W = W; } t.side ||= s.x < W * 0.5 ? 'l' : 'r'; side[t.side].push(t); }
   if (!box) return; for (const [k, l] of Object.entries(side)) { l.sort((a, b) => a.s.y - b.s.y); let y = top; for (const t of l) { t.y = Math.max(y, Math.min(low, t.s.y) - t.h / 2); y = t.y + t.h + 5; } let z = low + 14; for (const t of [...l].reverse()) { if (t.y + t.h > z) t.y = Math.max(4, z - t.h); z = t.y - 5; }
-    for (const t of l) { const gap = Math.min(70, W * 0.1), a = k === 'l' ? Math.max(6, Math.min(t.s.x - gap - t.w, W * 0.24 - t.w * 0.5)) : Math.min(W - t.w - 6, Math.max(t.s.x + gap, W * 0.76 - t.w * 0.5)), x0 = k === 'l' ? a + t.w : a, y0 = t.y + t.h / 2, dx = t.s.x - x0, dy = t.s.y - y0, gone = t.s.behind; t.e.style.display = t.line.style.display = gone ? 'none' : ''; t.e.style.left = a + 'px'; t.e.style.top = t.y + 'px'; t.line.style.left = x0 + 'px'; t.line.style.top = y0 + 'px'; t.line.style.width = Math.hypot(dx, dy) + 'px'; t.line.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`; } }
+    for (const t of l) { const gap = Math.min(70, W * 0.1), edge = W < 520 ? 6 : 34, a = k === 'l' ? Math.max(6, Math.min(t.s.x - gap - t.w, W * 0.24 - t.w * 0.5)) : Math.min(W - t.w - edge, Math.max(t.s.x + gap, W * 0.76 - t.w * 0.5)), x0 = k === 'l' ? a + t.w : a, y0 = t.y + t.h / 2, dx = t.s.x - x0, dy = t.s.y - y0, gone = t.s.behind; t.e.style.display = t.line.style.display = gone ? 'none' : ''; t.e.style.left = a + 'px'; t.e.style.top = t.y + 'px'; t.line.style.left = x0 + 'px'; t.line.style.top = y0 + 'px'; t.line.style.width = Math.hypot(dx, dy) + 'px'; t.line.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`; } }
 }
 
 /** Opens the cut heart. o: {view, labels: [[place, name, kind]…], path: true for the extra pathway, now: without a flight} */

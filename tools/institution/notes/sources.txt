@@ -290,3 +290,57 @@ apix11 | ARISTOTLE, N Engl J Med 2011 | https://pubmed.ncbi.nlm.nih.gov/21870978
 va17 | 2017 AHA/ACC/HRS guideline on ventricular arrhythmias | https://pubmed.ncbi.nlm.nih.gov/29084731/
 patch21 | Int J Cardiol 2021, 158 people with a patch and a one-day recorder | https://pubmed.ncbi.nlm.nih.gov/33727122/
 loop17 | Int J Cardiol 2017, recorders under the skin after faints | https://pubmed.ncbi.nlm.nih.gov/28052814/
+pacs19 | Europace 2019, 33 studies with 198,876 people | https://pubmed.ncbi.nlm.nih.gov/30508087/
+pacs13 | Ann Intern Med 2013, 1,260 adults | https://pubmed.ncbi.nlm.nih.gov/24297188/
+pactrial26 | Circulation 2026, 241 people with 1,000 or more early beats a day | https://pubmed.ncbi.nlm.nih.gov/41853846/
+coffee23 | N Engl J Med 2023, 100 adults on days with and without coffee | https://pubmed.ncbi.nlm.nih.gov/36947466/
+lowmag02 | Am J Clin Nutr 2002, 22 women on a diet with little magnesium | https://pubmed.ncbi.nlm.nih.gov/11864862/
+apneapac14 | J Cardiol 2014, 431 people with a sleep study | https://pubmed.ncbi.nlm.nih.gov/24016621/
+veins98 | N Engl J Med 1998, 45 people with attacks of AF | https://pubmed.ncbi.nlm.nih.gov/9725923/
+veindrug99 | Circulation 1999, early beats from the lung veins | https://pubmed.ncbi.nlm.nih.gov/10545432/
+pwave06 | J Am Coll Cardiol 2006, 126 people with one fast spot in the atria | https://pubmed.ncbi.nlm.nih.gov/16949495/
+calcium90 | J Clin Invest 1990, strips of human heart muscle | https://pubmed.ncbi.nlm.nih.gov/2332508/
+ashman24 | StatPearls, Ashman phenomenon | https://pubmed.ncbi.nlm.nih.gov/32965982/
+ashman92 | J Emerg Med 1992 | https://pubmed.ncbi.nlm.nih.gov/1376740/
+aberr23 | Heart Lung Circ 2023, a review of beats on a detour | https://pubmed.ncbi.nlm.nih.gov/36967303/
+avrest85 | Eur Heart J 1985, 20 healthy people | https://pubmed.ncbi.nlm.nih.gov/4043107/
+mimic93 | J Emerg Med 1993, a review of block and its look-alikes | https://pubmed.ncbi.nlm.nih.gov/8445186/
+bigblock25 | Int Med Case Rep J 2025, a pulse of 42 from blocked early beats | https://pubmed.ncbi.nlm.nih.gov/41287759/
+shift78 | Circulation 1978, dogs with 100 electrodes on the atria | https://pubmed.ncbi.nlm.nih.gov/709760/
+matold14 | Ikaria study 2014, 283 people over 60 | https://pubmed.ncbi.nlm.nih.gov/24750225/
+matsp23 | StatPearls, multifocal atrial tachycardia | https://pubmed.ncbi.nlm.nih.gov/29083603/
+mat98 | Chest 1998, a review of MAT | https://pubmed.ncbi.nlm.nih.gov/9440591/
+matrev89 | Am Heart J 1989, a review of MAT | https://pubmed.ncbi.nlm.nih.gov/2570520/
+matdrug88 | Am J Med 1988, 13 people with MAT | https://pubmed.ncbi.nlm.nih.gov/3052051/
+matmag98 | Am J Cardiol 1998, magnesium in MAT | https://pubmed.ncbi.nlm.nih.gov/9462615/
+matcopd91 | Study of 121 people with COPD on a ventilator, 1991 | https://pubmed.ncbi.nlm.nih.gov/1933624/
+theo85 | Chest 1985, MAT with theophylline | https://pubmed.ncbi.nlm.nih.gov/4064786/
+hide90 | Am Heart J 1990, 12 people with AF | https://pubmed.ncbi.nlm.nih.gov/2389697/
+avfilter19 | Review of the AV node in AF, 2019 | https://pubmed.ncbi.nlm.nih.gov/31144331/
+pouch96 | Ann Thorac Surg 1996, clots in the left atrium | https://pubmed.ncbi.nlm.nih.gov/8572814/
+uneven97 | J Am Coll Cardiol 1997, 16 people with AF | https://pubmed.ncbi.nlm.nih.gov/9316536/
+simaf22 | Study of 12 people with AF imitated by a pacemaker, 2022 | https://pubmed.ncbi.nlm.nih.gov/36069129/
+race10 | RACE II, N Engl J Med 2010 | https://pubmed.ncbi.nlm.nih.gov/20231232/
+wait19 | RACE 7, N Engl J Med 2019 | https://pubmed.ncbi.nlm.nih.gov/30883054/
+shock20 | CHESS, Eur Heart J 2020, 276 people | https://pubmed.ncbi.nlm.nih.gov/31504412/
+east20 | EAST-AFNET 4, N Engl J Med 2020 | https://pubmed.ncbi.nlm.nih.gov/32865375/
+earlyaf21 | EARLY-AF, N Engl J Med 2021, 303 people | https://pubmed.ncbi.nlm.nih.gov/33197159/
+drinks21 | Ann Intern Med 2021, 100 people with AF | https://pubmed.ncbi.nlm.nih.gov/34461028/
+abstain20 | N Engl J Med 2020, 140 people with AF who drank | https://pubmed.ncbi.nlm.nih.gov/31893513/
+weight15 | LEGACY, J Am Coll Cardiol 2015 | https://pubmed.ncbi.nlm.nih.gov/25792361/
+dilt22 | Indian Heart J 2022, 14 studies with 1,732 people | https://pubmed.ncbi.nlm.nih.gov/36334652/
+tachy97 | J Am Coll Cardiol 1997, a review of hearts worn out by a fast rate | https://pubmed.ncbi.nlm.nih.gov/9091514/
+pulse21 | Kardiol Pol 2021, 273 people with AF | https://pubmed.ncbi.nlm.nih.gov/34506629/
+vary98 | Study of 39 people with AF, 1998 | https://pubmed.ncbi.nlm.nih.gov/9874054/
+illaf15 | Ann Emerg Med 2015, 416 acutely ill people with AF or flutter | https://pubmed.ncbi.nlm.nih.gov/25441768/
+flutsp22 | StatPearls, atrial flutter | https://pubmed.ncbi.nlm.nih.gov/31082029/
+flutabl09 | Review of 158 studies on ablation, 2009 | https://pubmed.ncbi.nlm.nih.gov/19808495/
+flutshock05 | Study of the energy for a shock in flutter and AF, 2005 | https://pubmed.ncbi.nlm.nih.gov/16133842/
+clotfl24 | Study of 438 people before a shock, 2024 | https://pubmed.ncbi.nlm.nih.gov/38192356/
+adendx93 | Adenosine to unmask flutter, 1993 | https://pubmed.ncbi.nlm.nih.gov/8485069/
+flec21 | Case report of 1:1 flutter with flecainide, 2021 | https://pubmed.ncbi.nlm.nih.gov/34703982/
+flec23 | Case report of 1:1 flutter in spite of diltiazem, 2023 | https://pubmed.ncbi.nlm.nih.gov/37464369/
+afwrong04 | Am J Med 2004, 2,298 EKGs that a computer had called AF | https://pubmed.ncbi.nlm.nih.gov/15501200/
+afwrong19 | Scand J Prim Health Care 2019, 988 EKGs read by a computer | https://pubmed.ncbi.nlm.nih.gov/31684791/
+nodeage89 | J Electrocardiol 1989, 30 healthy people from 18 to 73 years | https://pubmed.ncbi.nlm.nih.gov/2760556/
+matcase23 | HeartRhythm Case Rep 2023, treating MAT | https://pmc.ncbi.nlm.nih.gov/articles/PMC9968908/

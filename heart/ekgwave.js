@@ -35,7 +35,7 @@ const toLine = (p, l) => { let m = 1e9; for (let i = 1; i < l.length; i++) { con
 /** The named places of the wiring, from the measured landmarks of the model (heart/lmk.json). */
 export function places(L) {
   const avn = add(add(mix(L.aR, L.aL, 0.33), L.avn, 0.15), [0.2, -0.1, 0.4]), his = mix(avn, L.apex, 0.12), sept = (t, off = 0) => add(mix(his, L.apex, t), L.sn, off);
-  return {sa:[-3.75, 4.0, 0.1], avn, his, sept, apex:L.apex, ra:add(L.aR, [-0.9, -0.5, 0.1]), la:add(L.cLA, [0.8, 0.6, -0.4]), hiRA:[-3.0, 1.8, 0.7], rvot:[0.35, 1.7, 2.5], lv:add(L.cLV, [1.5, 0.5, 0.2]), ap:add(L.aL, [2.0, -0.3, 0.6]),
+  return {vein:[2.0, 2.7, -3.4], sa:[-3.75, 4.0, 0.1], avn, his, sept, apex:L.apex, ra:add(L.aR, [-0.9, -0.5, 0.1]), la:add(L.cLA, [0.8, 0.6, -0.4]), hiRA:[-3.0, 1.8, 0.7], rvot:[0.35, 1.7, 2.5], lv:add(L.cLV, [1.5, 0.5, 0.2]), ap:add(L.aL, [2.0, -0.3, 0.6]),
     bach:[[-3.75, 4.0, 0.1], [-2.2, 3.4, -1.2], [-0.6, 2.6, -2.4], [1.8, 2.2, -3.0]], tract:[[-3.75, 4.0, 0.1], [-3.3, 2.2, 0.4], [-2.6, 0.6, 0.1], avn], rva:sept(0.86, -0.75), cLV:L.cLV, cRV:L.cRV, cRA:L.cRA, cLA:L.cLA, aR:L.aR, nR:unit(L.nR), aL:L.aL};
 }
 
@@ -48,7 +48,7 @@ export function waves(G, L) {
   // the ends of the three branches on the left side of the septum and of the right bundle branch
   const LV3 = () => [[near(P.sept(0.42, 0.8), inL), 0], [near(P.sept(0.3, 1.5), inL), 0.003], [near(P.sept(0.72, 0.9), inL), 0.002]], RV1 = t => [near(P.sept(0.8, -0.8), inR), t], sV = (left, right, wall) => v => lining(b[v]) ? chamber(b[v]) === 3 ? left : right : wall;
   const A = {   // atria
-    sa:() => spread([[near(P.sa, atr), 0]], sA, atr), ra:() => spread([[near(P.ra, atr), 0]], sA, atr), la:() => spread([[near(P.la, atr), 0]], sA, atr), hira:() => spread([[near(P.hiRA, atr), 0]], sA, atr),
+    sa:() => spread([[near(P.sa, atr), 0]], sA, atr), ra:() => spread([[near(P.ra, atr), 0]], sA, atr), la:() => spread([[near(P.la, atr), 0]], sA, atr), vein:() => spread([[near(P.vein, atr), 0]], sA, atr), hira:() => spread([[near(P.hiRA, atr), 0]], sA, atr),
     avn:() => spread([[near(add(P.avn, [-0.1, 0.35, 0.05]), atr), 0]], sA, atr), ap:() => spread([[near(add(P.ap, [-0.1, 0.8, -0.1]), atr), 0]], sA, atr)};
   const V = {   // ventricles
     his:() => spread([...LV3(), RV1(0.007)], sV(120, 135, 36), ven), lbbb:() => spread([RV1(0)], sV(62, 150, 40), ven), rbbb:() => spread(LV3(), sV(120, 62, 40), ven),
