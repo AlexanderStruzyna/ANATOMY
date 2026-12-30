@@ -84,7 +84,7 @@ export function resetSim(pat, opts = {}) {
   if (Sx.intubated) Sx.dev = 'vent';
   const g = opts.gas || {};
   Sx.PaCO2 = g.PaCO2 ?? 40; Sx.PaO2 = g.PaO2 ?? 90; Sx.HCO3 = pat.HCO3; Sx.lact = pat.lact; Sx.HR = pat.HR0; Sx.MAP = pat.MAP0; Sx.SBP = pat.SBP0;
-  Sx.V = Sx.endExpV = peepNow() * pat.C; Sx.effA = 4.5; Sx.held = 0; Sx.holdNext = null; Sx.rec0 = recNow();
+  Sx.V = Sx.endExpV = restV(); Sx.effA = 4.5; Sx.held = 0; Sx.holdNext = null; Sx.rec0 = recNow();
   for (const k of ['P', 'F', 'V', 'E', 'I']) Sx.wave[k] = []; Sx.wave.n = 0;
   Sx.wave.loop = []; Sx.wave.loopPrev = []; Sx.wave.miss = [];
   gasStep(30, true);
@@ -118,8 +118,10 @@ function compliance(V = Sx.V) {
   const p = Sx.pat; let c = p.C;
   const over = V - 1.6; if (over > 0) c *= 1 / (1 + over * 1.6);
   if (p.tension > 0) c *= 1 - 0.55 * p.tension;
+  if (onVent() && Sx.ett.pos === 'R') c *= 0.58;   // the whole breath goes into one lung
   return Math.max(0.008, c);
 }
+const restV = () => peepNow() * compliance(0);   // what the lungs hold at the end of a full breath out: PEEP keeps this much inside, less when they are stiff
 // behaviour modifiers from the chosen patient scenario (behave.js fills Sx.bx); defaults = calm, in sync
 export const BX0 = {drive:1, rr:1, ti:0, amp:1, pexp:0, irr:0, fight:0, cough:0, bite:0, biteOn:0, secr:0, rev:0, auto:0};
 const BX = () => Sx.bx || BX0;
@@ -267,7 +269,7 @@ function beginBreath(start, mode, since, mand) {
   // CPAP: no pressure support, the patient's own effort sets the flow
   // double triggering / breath stacking: the patient is still pulling as the last breath ends, so a second breath
   // starts before any real exhalation
-  if (start === 'pt' && Sx.t - Sx.tEndInsp < 0.7 && Sx.V - peepNow() * Sx.pat.C > 0.15) { Sx.double++; Sx.doubleT.push(Sx.t); }
+  if (start === 'pt' && Sx.t - Sx.tEndInsp < 0.7 && Sx.V - restV() > 0.15) { Sx.double++; Sx.doubleT.push(Sx.t); }
   Sx.breathType = type; Sx.phase = 'insp'; Sx.tPhase = 0; Sx.tLast = Sx.t; Sx.peakQ = 0; Sx.vtAcc = 0; Sx.trig = start;
 }
 function endInsp() {
@@ -309,9 +311,9 @@ function endHold() {
 }
 function record(dt) {
   const w = Sx.wave, n = 800; w.n = (w.n || 0) + 1; (w.I ||= []).push(Sx.phase !== 'insp' || Sx.hold?.armed && Sx.hold.kind === 'exp' ? 0 : onVent() && Sx.trig === 'pt' ? 2 : 1); if (w.I.length > n) w.I.shift();   // n: how many values there have been; I: breath in, 1 started by the ventilator, 2 by the patient
-  w.P.push(Sx.Paw); w.F.push(Sx.Q * 60); w.V.push(Math.max(0, (Sx.V - peepNow() * Sx.pat.C)) * 1000); w.E.push(Sx.capno ?? 0);
+  w.P.push(Sx.Paw); w.F.push(Sx.Q * 60); w.V.push(Math.max(0, Sx.V - restV()) * 1000); w.E.push(Sx.capno ?? 0);
   if (w.P.length > n) { w.P.shift(); w.F.shift(); w.V.shift(); } if (w.E.length > 600) w.E.shift();
-  w.loop.push([Sx.Paw, Sx.Q * 60, Math.max(0, (Sx.V - peepNow() * Sx.pat.C)) * 1000]);
+  w.loop.push([Sx.Paw, Sx.Q * 60, Math.max(0, Sx.V - restV()) * 1000]);
   if (w.loop.length > 600) w.loop.shift();
   // capnogram: CO2 at the airway opening; rises in expiration with a slope set by airway obstruction
   const et = Sx.EtCO2;
@@ -358,7 +360,7 @@ function titrateO2(dtPhys) {
   else if (onVent()) Sx.vent.FiO2 = clamp((Sx.vent.FiO2 || 40) + (up ? 6 : -3) * k, 21, 100);
 }
 export function gasStep(dtPhys, settle) {
-  const p = Sx.pat, off = Sx.disconnected && onVent() && !settle; if (off) { dtPhys /= GT; Sx.offT = Sx.t; }   // a minute off the ventilator is shown as it is, not in fast motion
+  const p = Sx.pat, idle = /^(PS|CPAP)$/.test(Sx.vent.mode) && !Sx.backup && Sx.t - Sx.tLast > 10, off = (Sx.disconnected || idle) && onVent() && !settle; if (off) { dtPhys /= GT; Sx.offT = Sx.t; }   // a minute off the ventilator, or a pause in the breathing, is shown as it is, not in fast motion
   titrateO2(dtPhys);
   // minute and alveolar ventilation from the breaths actually delivered over the last 30 s
   const bs = Sx.lastBreaths.filter(b => Sx.t - b.t < 30);
@@ -500,7 +502,7 @@ function alarmsEval() {
 // how much closed lung PEEP holds open, compared with the PEEP this patient came with, where the case says that it can be opened; and how far the open part is overstretched
 const recNow = () => sm(4, 16, onVent() && Sx.vent.mode === 'APRV' ? Sx.Pmean : peepNow());
 export function lungVolumes() {
-  const p = Sx.pat, base = peepNow() * p.C;
+  const p = Sx.pat, base = restV();
   const v = Math.max(0, Sx.V - base), dyn = Math.max(0, Sx.V - 0.45) * 0.0;
   let fr = p.fracR; if (onVent() && Sx.ett.pos === 'R') fr = 0.97;
   return {R:v * fr * 2, L:v * (1 - fr) * 2, base, insp:Sx.phase === 'insp' ? 1 : 0, ee:(Sx.endExpV || base),

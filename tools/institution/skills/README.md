@@ -11,6 +11,7 @@ goal: One sentence.
 stands: lungs:normal-vent                this lesson is played wherever the guided lesson of that case would be (optional)
 
 # Stage                                  the steps along the top of the page
+# Stage | 62-year-old man, barber        the same, and from here on the line "Your patient" names this person; # Stage | -  names nobody
 @patient                                 the page that introduces the patient (from ../patients/<sim>.txt) and what the numbers on arrival say
 @patient copd | HR 112, BP 154/86, SpO2 99%, RR 30    a second patient of the lesson: another case of the simulator and the numbers on arrival. From here
                                          on, the line "Your patient" names this one.

@@ -1,7 +1,7 @@
 // Ventilation (V) and perfusion (Q) of each lobe, and how the lungs are loading the heart.
 // V/Q drives the "V/Q map" colours in 3D; heartLung() drives the Heart–lung panel and the right ventricle size.
-import {Sx, onVent} from './phys.js?v=790';
-import {current} from './path.js?v=790';
+import {Sx, onVent} from './phys.js?v=792';
+import {current} from './path.js?v=792';
 import {U} from './core.js?v=790';
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));

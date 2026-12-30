@@ -119,19 +119,20 @@ function ettPath(pos) {
   const t = L.trach; const top = [new THREE.Vector3(0.4, 32, 9), new THREE.Vector3(0.3, 27, 6.5), new THREE.Vector3(0.2, 22.5, 3.2), new THREE.Vector3(L.trTop.x, L.trTop.y + 2.2, L.trTop.z + 1.2)];
   const inT = t.filter(p => p.y > L.carina.y + 3.2);
   if (pos === 'R') return [...top, ...t.filter(p => p.y > L.carina.y + 0.8), L.carina.clone().lerp(L.mainR, 0.5), L.mainR.clone().lerp(L.carina, -0.15)];
-  if (pos === 'high') return [...top, ...t.filter(p => p.y > L.trTop.y - 2.5)];
+  if (pos === 'high') return [...top, ...t.filter(p => p.y > L.trTop.y - 1.6)];
+  if (pos === 'out') return [...top.slice(0, 2), new THREE.Vector3(0.2, 24.3, 5)];   // slipped up into the throat: the tip lies above the vocal cords
   if (pos === 'eso') return [...top, ...L.eso.filter(p => p.y < L.trTop.y + 1 && p.y > 6)];
   return [...top, ...inT];
 }
 export function buildDevices() {
   const blueLine = new THREE.MeshStandardMaterial({color:0x2a6dd8, roughness:0.4});
   // endotracheal tube with cuff, one per position
-  for (const pos of ['trach', 'R', 'high', 'eso']) {
+  for (const pos of ['trach', 'R', 'high', 'eso', 'out']) {
     const g = group('ett-' + pos), pts = ettPath(pos);
     const t = tube('Endotracheal tube', pts, 0.52, plastic(0xe8f2f5, 0.55)); g.add(t);
-    const c = t.userData.curve, end = c.getPoint(1), back = c.getPoint(0.93);
-    const cuff = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), plastic(0xd8eef8, 0.45)); cuff.scale.set(0.95, 1.5, 0.95); cuff.position.copy(back.clone().lerp(end, 0.2));
-    cuff.lookAt(end); cuff.rotateX(Math.PI / 2); cuff.userData = {name:'ETT cuff', cat:'dev'}; g.add(cuff);
+    const c = t.userData.curve, end = c.getPoint(1), at = Math.max(0.4, 1 - 3.3 / c.getLength());   // the middle of the cuff lies about 3.3 cm above the tip, as in a real tube
+    const cuff = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), plastic(0xd8eef8, 0.45)); cuff.scale.set(0.95, 1.5, 0.95); cuff.position.copy(c.getPointAt(at));
+    cuff.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), c.getTangentAt(at)); cuff.userData = {name:'ETT cuff', cat:'dev'}; g.add(cuff);
     const tip = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), new THREE.MeshStandardMaterial({color:0x222222})); tip.position.copy(end); g.add(tip);
     g.userData.tip = end;
   }
@@ -225,7 +226,7 @@ export function updateVisuals(dt, lungs) {
   if (VS.flail) U.uFlail.value.set(...VS.flail, 1); else U.uFlail.value.set(0, 0, 0, 0);
   // devices
   const d = VS.dev;
-  for (const pos of ['trach', 'R', 'high', 'eso']) if (DEV['ett-' + pos]) DEV['ett-' + pos].visible = d.ett === pos && S.layer.dev;
+  for (const pos of ['trach', 'R', 'high', 'eso', 'out']) if (DEV['ett-' + pos]) DEV['ett-' + pos].visible = d.ett === pos && S.layer.dev;
   if (DEV.trach) DEV.trach.visible = !!d.trach && S.layer.dev;
   for (const s of [0, 1]) { DEV['ctube' + s].visible = !!d.ctube[s] && S.layer.dev; DEV['needle' + s].visible = !!d.needle[s] && S.layer.dev;
     const f = DEV['ctube' + s].userData.fluid; f.material.color.set(VS.fluT[s] > 1.5 ? 0xa01818 : VS.fluT[s] > 2.5 ? 0xc8b040 : 0xe8d890); f.visible = (VS.fluT[s] || 0) > 0; }

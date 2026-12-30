@@ -1,12 +1,12 @@
 // Treatments: every action changes the physiology (numbers) and the visual state (anatomy). Effects that take hours
 // in real life run as a time-lapse (compressed to tens of seconds) and say so.
-import {Sx, pbw, baseVent} from './phys.js?v=790';
-import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=790';
-import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=790';
+import {Sx, pbw, baseVent} from './phys.js?v=792';
+import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=792';
+import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=792';
 import {makeTX7} from './cases7.js?v=790';
 import {makeTX8} from './cases8.js?v=790';
 import {makeTX9} from './cases9.js?v=790';
-import {VS} from './path.js?v=790';
+import {VS} from './path.js?v=792';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // ---------------------------------------------------------------- ramps and timers (real seconds)
@@ -75,6 +75,7 @@ export const TX = {
     if (Sx.ett.obst > 0) { ramp(Sx.ett, 'obst', 0, 2); m += 'thick plug cleared from the tube, peak pressure falls. '; }
     for (const i of [5, 6, 7]) ramp(VS.muc, i, 0, 2, i);
     if (DX().secretions) { P().secretions = Math.max(0, P().secretions - 0.5); P().R = Math.max(5, P().R - 4); }
+    if (DX().plugShunt) { ramp(P(), 'shunt', Math.max(0.05, P().shunt - DX().plugShunt), 20); DX().plugShunt = 0; }   // air reaches the parts behind the mucus again
     return m + 'Pre-oxygenate and keep each pass under 15 seconds.'; }},
   ettback:{n:'Pull the tube back 2–3 cm', grp:'Airway', fx() {
     if (!Sx.intubated) return 'Not intubated.';

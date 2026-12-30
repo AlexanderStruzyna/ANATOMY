@@ -12,7 +12,7 @@
   const stands = Object.keys(window.SCHOOL_CASES).find(k => window.SCHOOL_CASES[k].stands && window.SCHOOL_CASES[k].stands === ASKED.get('guide')), LESSON = stands || ASKED.get('case') || '';   // a case can have a lesson written by hand in place of the one made from the simulator
   const own = Object.hasOwn(window.SCHOOL_CASES, LESSON) ? window.SCHOOL_CASES[LESSON] : null, SKILL = own?.skill ? own : null;   // a skill lesson: written pages on one case of a simulator (skills.js)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=783', 'know.js?v=791', 'live.js?v=754', 'eye.js?v=18', 'drive.js?v=781', 'guide.js?v=781', ...(SKILL ? ['hands.js?v=751', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=783', 'know.js?v=792', 'live.js?v=792', 'eye.js?v=18', 'drive.js?v=781', 'guide.js?v=792', ...(SKILL ? ['hands.js?v=751', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {
@@ -146,7 +146,7 @@
   // a table whose longest words do not fit side by side (on a phone) is shown row by row, each value with its column name
   const fit = () => { if (!document.body.classList.contains('guided')) return; for (const t of card.querySelectorAll('.cmp')) { t.classList.remove('stack'); if (t.getBoundingClientRect().right > card.getBoundingClientRect().right - parseFloat(getComputedStyle(card).paddingRight) + 1) t.classList.add('stack'); } };
   addEventListener('resize', fit); document.fonts?.ready.then(fit);
-  function page(...kids) { kids = kids.filter(Boolean); const who = C.steps[at]?.who || C.who; if (who && at < C.steps.length && !C.steps[at].pt) kids.splice(kids[0].className === 'count' ? 1 : 0, 0, el('p', {class: 'pline'}, el('b', {}, 'Your patient: '), who)); card.replaceChildren(...kids); fit(); card.focus({preventScroll: true}); $('#side').scrollTop = 0; }
+  function page(...kids) { kids = kids.filter(Boolean); const S = C.steps[at], who = /^(An?|Another|Two) .{0,70}\b(man|woman|men|women|patients?|boy|girl|child|baby|infant|newborn|person|people|adult|teenager)\b/.test(S?.q || '') ? '' : S?.who ?? C.who; if (who && at < C.steps.length && !C.steps[at].pt) kids.splice(kids[0].className === 'count' ? 1 : 0, 0, el('p', {class: 'pline'}, el('b', {}, 'Your patient: '), who)); card.replaceChildren(...kids); fit(); card.focus({preventScroll: true}); $('#side').scrollTop = 0; }
   const go = to => { log[at] = Object.assign(log[at] || {}, {time: (log[at]?.time || 0) + spent}); spent = 0; at = to; render(); }, next = () => go(at + 1);
   // a guided lesson is long, so this browser remembers where it was left; nothing of it is sent anywhere
   const KEEP = G && `lesson:${SKILL ? 'skill:' + LESSON : GUIDE[1] + ':' + GUIDE[2]}:${ASKED.get('work') || ''}:${C.steps.length}`;
