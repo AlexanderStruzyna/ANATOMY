@@ -94,7 +94,7 @@
       const yb = 520, h = 360, y = q => yb - q / 40 * h; box(c, 690, 90, 130, 470); const g = c.createLinearGradient(0, y(40), 0, yb); g.addColorStop(0, '#ff4a4a'); g.addColorStop(.5, '#ffb04a'); g.addColorStop(1, '#5fe08a'); c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(735, y(40), 40, h); c.fillStyle = g; c.fillRect(735, y(pc), 40, yb - y(pc));
       for (const [q, col] of [[18, '#ffb04a'], [25, '#ff6a5a']]) line(c, [[726, y(q)], [784, y(q)]], col, 3);
       G.text(755, 112, 'mmHg', {fs: 13, col: '#9fb3c2'}); G.text(755, 542, Math.round(pc), {fs: 24, w: 800});
-      G.text(832, y(18), '18: fluid leaks into the wall', {fs: 14, col: '#ffcf8a', al: 'left', max: 150}); G.text(832, y(25) - 12, '25: air sacs flood', {fs: 14, col: '#ff9a8a', al: 'left', max: 150});
+      G.text(832, y(18), '18: fluid leaks into the wall', {fs: 14, col: '#ffcf8a', al: 'left', ln: 3, box: [832, y(18) - 14, 996, y(18) + 70]}); G.text(832, y(25) - 12, '25: air sacs flood', {fs: 14, col: '#ff9a8a', al: 'left', ln: 2, box: [832, y(25) - 66, 996, y(25) - 2]});
       G.title(p.title);
     };
 
@@ -178,9 +178,9 @@
       G.pipe(AO, 21, '#d8867e', '#7a0f1a'); G.flow(Math.round(10 + 18 * fl), 2, u => G.along(AO, u), .1 + .2 * fl, (x, y, i) => G.rbc(x + (i % 3 - 1) * 8, y, 9, i, RED));
       O.forEach(([n, im, y, w, keep, bad], i) => { const q = warm && i === 4 ? 1 : Math.max(lo * (i < 2 ? 1.3 : .6), 1 - (1 - fl) * (1.25 - keep * .7)), ff = clamp(q), r = 4 + 9 * ff, P = curve([[318, y + 4], [400, y - 4], [498, y]]); G.pipe(P, r, '#d8867e', '#7a0f1a'); G.flow(Math.round(3 + 11 * ff), 10 + i, u => G.along(P, u), .1 + .28 * ff, (x, yy, j) => G.rbc(x, yy, Math.min(8, r), j, RED));
         const pale = 1 - ff; if (im) { G.art(im, 566, y, w * 1.12, {tint: ['#56607e', .6 * pale]}); if (i === 3) G.art('liver', 624, y - 18, 78, {tint: ['#56607e', .6 * pale]}); if (i === 2) G.art(im, 622, y, w * 1.12, {flip: true, tint: ['#56607e', .6 * pale]}); } else { c.save(); RR(c, 508, y - 40, 136, 82, 12); c.clip(); G.skin(y - 22, 90); c.fillStyle = `rgba(${warm ? '220,60,50' : '96,84,140'},${warm ? .3 : .55 * pale})`; c.fillRect(500, y - 60, 160, 120); c.restore(); }
-        G.text(676, y - 15, n, {fs: 17, w: 700, al: 'left'}); G.text(676, y + 15, ff < .55 ? bad : ff < .85 ? 'less than it needs' : 'enough blood', {fs: 15, al: 'left', col: ff < .55 ? BAD : ff < .85 ? '#ffd27a' : OK}); c.fillStyle = 'rgba(255,255,255,.12)'; RR(c, 866, y - 9, 114, 18, 9); c.fill(); c.fillStyle = ff < .55 ? '#ff6a5a' : ff < .85 ? '#ffc04a' : '#5fe08a'; RR(c, 866, y - 9, Math.max(18, 114 * ff), 18, 9); c.fill(); });
+        G.text(676, y - 15, n, {fs: 17, w: 700, al: 'left'}); G.text(676, y + 15, ff < .55 ? bad : ff < .85 ? 'too little' : 'enough blood', {fs: 15, al: 'left', col: ff < .55 ? BAD : ff < .85 ? '#ffd27a' : OK}); c.fillStyle = 'rgba(255,255,255,.12)'; RR(c, 866, y - 9, 114, 18, 9); c.fill(); c.fillStyle = ff < .55 ? '#ff6a5a' : ff < .85 ? '#ffc04a' : '#5fe08a'; RR(c, 866, y - 9, Math.max(18, 114 * ff), 18, 9); c.fill(); });
       G.art('heart', 150, 300, 250 * (1 - .035 * sys), {tint: ['#5a4a60', .3 * (1 - fl)]});
-      const lac = up ? lerp(p.lac || 6, 1.4, f) : lerp(1.2, p.lac || 6, f); G.text(135, 500, 'Lactate ' + lac.toFixed(1), {fs: 24, w: 800, col: lac > 2.5 ? BAD : OK}); G.text(135, 527, 'example, normal under 2', {fs: 13, col: '#9fb3c2'}); G.text(923, 84, 'Flow', {fs: 14, col: '#9fb3c2'}); if (p.v) G.text(135, 560, `BP ${p.v.sbp}/${p.v.dbp}  HR ${p.v.hr}`, {fs: 17, w: 700}); G.title(p.title);
+      const lac = up ? lerp(p.lac || 6, 1.4, f) : lerp(1.2, p.lac || 6, f); G.text(135, 500, 'Lactate ' + lac.toFixed(1), {fs: 24, w: 800, col: lac > 2.5 ? BAD : OK}); G.text(135, 527, 'normal under 2', {fs: 12, col: '#9fb3c2'}); G.text(923, 84, 'Flow', {fs: 14, col: '#9fb3c2'}); if (p.v) G.text(135, 560, `BP ${p.v.sbp}/${p.v.dbp}  HR ${p.v.hr}`, {fs: 17, w: 700}); G.title(p.title);
     };
 
     // ================================================================ blood volume: how full the circulation is

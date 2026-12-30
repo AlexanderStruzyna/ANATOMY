@@ -4,9 +4,9 @@
 // Tap a layer to read about it. Scenes and text live in cutspecs.js. Opened from the device view and the device list.
 import {makeBody} from '../cutbody.js?v=330';
 import {makeWhy} from '../cutfx.js?v=330';
-import {THREE} from './core.js?v=780';
+import {THREE, S as SIM} from './core.js?v=780';
 import {OrbitControls} from './OrbitControls.js?v=780';
-import {CUT} from './cutspecs.js?v=780';
+import {CUT} from './cutspecs.js?v=782';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const rich = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(/ *\/\/ */).map((p, i, a) => a.length > 1 ? `<p>${p}</p>` : p).join('');   // **bold** and // for a new paragraph (tools/cellview/words/cuts.txt)
@@ -282,7 +282,9 @@ function loop(now) {
   st.raf = requestAnimationFrame(loop);
 }
 export const hasCut = k => !!CUT[k];
-export function openCut(k, popup) {
+// Some scenes exist for a man and for a woman (key + 'F'). The open patient decides; the two buttons switch.
+export function openCut(k, popup, sex) {
+  const base = k.replace(/F$/, ''), both = !!CUT[base + 'F']; if (both) k = (sex || (/F$/.test(k) || SIM.woman ? 'F' : 'M')) === 'F' ? base + 'F' : base;
   const spec = CUT[k]; if (!spec) return;
   if (!document.getElementById('cutcss')) { const c = document.createElement('style'); c.id = 'cutcss'; c.textContent = `
 #popK{width:min(640px,calc(100vw - 24px))}
@@ -292,6 +294,7 @@ export function openCut(k, popup) {
 .cutlab .cl{position:absolute;transform:translate(-50%,-50%);font:600 11.5px/1.15 system-ui,sans-serif;color:#eaf6ff;background:rgba(8,18,26,.78);border:1px solid rgba(110,200,240,.45);border-radius:6px;padding:1px 6px;width:max-content;max-width:48%;text-align:center}
 .cutlab .cl.hl{background:#1d4a5a;border-color:#ffd166;color:#fff3c4}
 .cuthint{position:absolute;left:8px;bottom:6px;color:#9ab;pointer-events:none}
+.cutsex{margin:0 0 6px;gap:4px}.cutsex [aria-pressed=true]{background:#1d4a5a;border-color:#ffd166;color:#fff3c4}
 .cutnav{margin:6px 0;align-items:center;flex-wrap:wrap;gap:4px}#cutn{min-width:48px;text-align:center}
 #cutdots{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0 4px}#cutdots i{width:16px;height:6px;border-radius:3px;background:#2c4452;cursor:pointer}#cutdots i.on{background:#ffd166}
 #cutt{margin:6px 0 2px}#cutx{font-size:14px;line-height:1.5}#cutx p{margin:0 0 7px}.cutphys{margin-top:6px;padding:6px 8px;border-left:3px solid #6fd6ff;background:rgba(111,214,255,.07);border-radius:4px}
@@ -302,6 +305,7 @@ export function openCut(k, popup) {
   if (!pop.dataset.moved) { pop.style.maxHeight = (innerHeight - (innerWidth > 640 ? 24 : 16)) + 'px'; pop.style.top = (innerWidth > 640 ? 12 : 8) + 'px'; }
   host.innerHTML = `<div class="cutwrap"><canvas></canvas><div class="cutlab"></div><div class="cuthint small"></div></div>
     <div class="bar cutnav"><button class="btn sm" data-c="prev">◀ Back</button><span id="cutn" class="small"></span><button class="btn sm go" data-c="next">Next ▶</button><button class="btn sm" data-c="play" aria-pressed="false">⏯ Play all</button><button class="btn sm" data-c="slow" aria-pressed="false">🐢 Slow</button><button class="btn sm" data-c="home">⟲ View</button><span class="alhost"></span></div>
+    ${both ? `<div class="bar cutsex" role="group" aria-label="Anatomy shown">${[['M', 'Man'], ['F', 'Woman']].map(([x, n]) => `<button class="btn sm" data-sex="${x}" aria-pressed="${(k !== base) === (x === 'F')}">${n}</button>`).join('')}</div>` : ''}
     <div id="cutdots">${spec.steps.map((_, i) => `<i data-i="${i}"></i>`).join('')}</div>
     <div id="cutwhy"></div><div id="cuthow"><h3 id="cutt"></h3><div id="cutx"></div></div><div id="cutinfo" class="small"><span class="small">Tap a layer, vessel or part of the device to read about it.</span></div>
     ${(spec.more || []).map(([h, t]) => `<details class="grp"><summary>${esc(h)}</summary><div class="cutmore">${t.split('\n').map(l => l.startsWith('- ') ? `<li>${esc(l.slice(2))}</li>` : `<p>${esc(l)}</p>`).join('').replace(/(<li>.*?<\/li>)+/gs, m => `<ul>${m}</ul>`)}</div></details>`).join('')}
@@ -319,6 +323,7 @@ export function openCut(k, popup) {
     else if (a === 'home' && st.body.has) st.body.home();
     else if (a === 'home') { st.camFrom = {p:R3.camera.position.clone(), t:R3.controls.target.clone()}; st.camTo = {p:V(...R3.home.pos), t:V(...R3.home.at)}; st.t0 = performance.now(); } };
   host.querySelector('#cutdots').onclick = e => { const d = e.target.closest('[data-i]'); if (d) go(+d.dataset.i); };
+  host.querySelector('.cutsex')?.addEventListener('click', e => { const b = e.target.closest('[data-sex]'); if (b && b.getAttribute('aria-pressed') !== 'true') openCut(base, popup, b.dataset.sex); });
   go(0); st.raf = requestAnimationFrame(loop);
   if (AL() && !R3.lookOn) R3.lookOn = AL().on(relook);
 
