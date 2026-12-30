@@ -207,11 +207,12 @@
     G.readout(640, 140, 340, T.map((t, i) => [t, i ? '#cfe0ec' : '#ffd34a']), 14);
     G.title(p.title || T[0] || 'Valve disease');
   };
+  const HRN = id => { try { const c = id && window.__simBuild && window.__simBuild.get(id); return c && c.hr ? Math.round(c.hr) + ' a minute' : ''; } catch (e) { return ''; } };
   A.reentry = (G, p) => {
     G.bg('#1b1116', '#050305');
     const k = p.kind || 'avnrt', E = ep4(G, {mode: k}); const L = {avnrt: ['AVNRT: two pathways in the AV node (fast and slow)', 'An early beat goes down the slow path and back up the fast one', 'Narrow regular tachycardia 150–250, P hidden in the QRS'], avrt: ['AVRT (WPW): an extra wire (accessory pathway) joins atria and ventricles', 'Orthodromic: down the AV node, back up the pathway (narrow)', 'Delta wave when in sinus rhythm'], flutter: ['Atrial flutter: one big loop round the right atrium', 'Through the cavo-tricuspid isthmus about 300 times a minute', 'Sawtooth waves; usually 2:1 block → rate 150'], vt: ['VT: a loop round a scar (old MI)', 'The impulse spreads through muscle, not the conduction system', 'Wide regular QRS, AV dissociation']}[k] || [];
     if (G.lab) { if (k === 'avnrt') { lbl(G, E.av[0] - 26, E.av[1] - 24, 'Loop inside the AV node', 90, 90); lbl(G, E.lbb[0], E.lbb[1], 'A beat goes down on every lap', 570, 500); } else if (k === 'avrt') { lbl(G, E.acc[0], E.acc[1], 'Extra pathway: back up', 575, 420); lbl(G, E.av[0], E.av[1], 'AV node: down', 110, 80); } else if (k === 'flutter') { lbl(G, E.loop[0], E.loop[1], 'One big loop in the right atrium', 130, 80); lbl(G, E.av[0], E.av[1], 'AV node: every second lap gets through', 570, 500); } else { lbl(G, E.scar[0], E.scar[1], 'Old scar', 575, 530); lbl(G, E.scar[0] + 26, E.scar[1] - 50, 'Loop round it', 590, 330); } }
-    G.ecg(610, 90, 375, 190, E.beats, {avnrt: 'Narrow, regular, about 180', avrt: 'Narrow, regular, about 190', flutter: 'Sawtooth waves, about 150', vt: 'Wide, regular, about 170'}[k]);
+    G.ecg(610, 90, 375, 190, E.beats, {avnrt: 'Narrow, regular, ' + (HRN(p.id) || 'about 180'), avrt: 'Narrow, regular, ' + (HRN(p.id) || 'about 190'), flutter: 'Sawtooth waves, about 150', vt: 'Wide, regular, about 170'}[k]);
     G.readout(610, 330, 375, L.map((t, i) => [t, i ? '#cfe0ec' : '#ffd34a']), 15);
     G.title(p.title || 'Re-entry: the impulse chases its own tail round a circuit, firing the heart on every lap');
   };
@@ -231,7 +232,7 @@
     if (G.lab) { lbl(G, E.pv[0], E.pv[1], 'Early beats from the veins', E.pv[0] + 150, 60); lbl(G, cl[0] + 8, cl[1], 'Clot', 600, 190); lbl(G, E.av[0], E.av[1], 'AV node', 560, 330); lbl(G, E.ra[0], E.ra[1], 'Many small waves', 120, 70); }
     G.ecg(640, G.clean ? 380 : 352, 345, 190, E.beats, 'No P waves, uneven beats', 1);
     G.readout(640, 100, 345, [['400 to 600 waves a minute: the atria quiver', '#ffd34a'], ['No atrial squeeze: up to 20% less output', '#cfe0ec'], ['Still blood in the appendage: clot, stroke', '#ff9a8a']], 15);
-    G.title(p.title || 'Atrial fibrillation: many small waves from the pulmonary veins whirl through stretched, scarred atria');
+    G.title(p.title || (p.id === 'wpwaf' ? 'Atrial fibrillation with an extra pathway: the waves reach the ventricles around the AV node, with no filter' : p.id && p.id !== 'afrvr' ? 'Atrial fibrillation: many small waves from the pulmonary veins whirl through the atria' : 'Atrial fibrillation: many small waves from the pulmonary veins whirl through stretched, scarred atria'));
   };
   A.block = (G, p) => {
     G.bg('#1b1116', '#050305');
@@ -463,7 +464,7 @@
     if (G.lab) { lbl(G, E.av[0], E.av[1], slow ? 'AV node: passes beats faster' : 'AV node: passes fewer beats', p.v0 ? 300 : 570, p.v0 ? 576 : 330); if (slow) lbl(G, E.sa[0], E.sa[1], 'Sinus node speeds up', 110, 560); }
     G.ecg(610, 90, 375, 180, E.beats, 'Heart rate ' + Math.round(hr), af ? 1 : 0);
     G.text(797, 420, slow ? 'Atropine blocks the vagus (M2) at the SA and AV nodes' : k === 'ccb' ? 'Diltiazem blocks L-type Ca²⁺ channels in the AV node' : 'Beta-blocker blocks beta-1 receptors on the nodes', {fs: 17, col: '#ffd7a8', box: p.v0 ? [610, 278, 985, 386] : [610, 370, 985, 480]});
-    G.title(p.title || (slow ? 'Atropine speeds the sinus node and AV conduction (useless in a denervated transplant heart or block below the node)' : 'Rate control: slowing the AV node gives the ventricles time to fill, so output rises even though the rate falls'));
+    G.title(p.title || (slow ? 'Atropine speeds the sinus node and AV conduction (useless in a denervated transplant heart or block below the node)' : (p.v && p.v0 && p.v.ci < p.v0.ci ? 'Rate control: slowing the AV node gives the ventricles time to fill; the output settles from its driven high toward normal' : 'Rate control: slowing the AV node gives the ventricles time to fill, so output rises even though the rate falls')));
   };
   A.tx_antiarr = (G, p) => {
     G.bg('#141822', '#05070c');
@@ -474,7 +475,7 @@
     const ap = u => u < .05 ? u / .05 : u < .45 + .1 * f * (k === 'amio' ? 1 : 0) ? .85 : u < .6 + .1 * f ? .85 * (1 - (u - .45) / .15) : 0;
     G.wave(622, 300, 344, 160, ap, '#ffe066', 3); G.text(785, 330, 'Action potential', {fs: 13, col: '#ffe9a0'});
     G.text(330, 500, k === 'mag' ? 'Magnesium stabilizes the membrane and stops afterdepolarizations' : 'Amiodarone blocks K⁺ (and Na⁺, Ca²⁺, beta): longer refractory period', {fs: 15, col: '#ffd7a8'});
-    G.title(p.title || (k === 'mag' ? 'Magnesium 2 g IV: first-line for torsades whatever the Mg level' : 'Antiarrhythmics make the muscle refractory for longer, so a re-entry wave runs into tissue that cannot fire'));
+    G.title(p.title || (k === 'mag' ? (p.cid && !/^(tdp|lqt|pmvt)/.test(p.cid) ? 'Magnesium: a low level keeps heart cells irritable, so it is replaced along with potassium' : 'Magnesium 2 g IV: first-line for torsades whatever the Mg level') : 'Antiarrhythmics make the muscle refractory for longer, so a re-entry wave runs into tissue that cannot fire'));
   };
   A.tx_inotrope = (G, p) => {
     G.bg('#16141a', '#060508');
@@ -526,7 +527,7 @@
     if (k === 'ca') { G.swarm(Math.round(6 + 20 * f), 3, 80, 90, 840, 120, (x, y) => G.ion(x, y, 'Ca²⁺', '#9aff7a', 16), 8); G.text(500, 428, 'Calcium raises the threshold: the membrane is stable again within minutes (does not lower K⁺)', {fs: 15, col: '#ffd7a8'}); }
     if (k === 'insulin') { G.flow(Math.round(4 + 14 * f), 5, u => [200 + u * 300, 120 + u * 260], .2, (x, y) => G.ion(x, y, 'K⁺', '#c08aff', 15)); G.text(500, 428, 'Insulin + dextrose drive K⁺ into cells (Na/K pump): falls 0.5–1.2 in 30–60 min', {fs: 15, col: '#ffd7a8'}); }
     if (k === 'bicarb') { G.swarm(Math.round(6 + 18 * f), 3, 80, 90, 840, 120, (x, y) => G.ion(x, y, 'Na⁺', '#ffd34a', 15), 8); G.text(500, 428, 'Sodium bicarbonate: a sodium load overcomes the channel block and alkalosis frees the channel; QRS narrows', {fs: 15, col: '#ffd7a8'}); }
-    if (k === 'k') { G.flow(Math.round(4 + 14 * f), 5, u => [200 + u * 300, 120 + u * 260], .2, (x, y) => G.ion(x, y, 'K⁺', '#c08aff', 15)); G.text(500, 428, 'Replace potassium (max ~10–20 mEq/h peripherally) and magnesium first', {fs: 15, col: '#ffd7a8'}); }
+    if (k === 'k') { G.flow(Math.round(4 + 14 * f), 5, u => [200 + u * 300, 120 + u * 260], .2, (x, y) => G.ion(x, y, 'K⁺', '#c08aff', 15)); G.text(500, 428, 'Replace potassium (10 mEq an hour through an arm vein) and magnesium first', {fs: 15, col: '#ffd7a8'}); }
     if (k === 'digifab') { G.swarm(16, 3, 80, 90, 840, 120, (x, y, i) => { G.mol(x, y, 15, '#ffd34a', x * .02); if (i / 16 < f) G.dot(x + 12, y, 12, '#9fe0ff', 6, .8); }, 8); G.text(500, 428, 'Digoxin-specific antibody fragments bind digoxin and pull it off the Na/K pump', {fs: 15, col: '#ffd7a8'}); }
     if (k === 'hormone') { G.swarm(16, 3, 80, 90, 840, 120, (x, y) => G.mol(x, y, 15, '#c9a0ff', x * .02), 8); G.text(500, 428, p.sub || 'Hormone replacement restores metabolism and heart rate', {fs: 15, col: '#ffd7a8'}); }
     if (k === 'warm') { G.glow(500, 300, 300 * f + 50, '#ff9a5a', .5); G.text(500, 428, 'Active rewarming: warm fluids, forced air, ECMO if arrested; "not dead until warm and dead"', {fs: 15, col: '#ffd7a8'}); }
@@ -617,7 +618,7 @@
     hypovol: 'hypovol', septic: 'septic', anaphylaxis: 'anaph', tamponade: 'tamponade', postopbleed: 'tamponade', stabtampo: 'tamponade', myxed: 'tamponade', uremicperi: 'pericarditis', pericarditis: 'pericarditis', dressler: 'pericarditis', constrict: 'constrict', contusion: 'pump',
     pe: 'pe', pah: 'pah', eisenmenger: 'eisen', hcm: 'hcm', amyloid: 'amyloid', arvc: 'arvc', sarcoid: 'sarcoid', peripartum: 'peripartum', takotsubo: 'takotsubo', myocarditis: 'myocarditis', hfpef: 'dias', pheo: 'pheo',
     as: 'as', ms: 'ms', ar: 'ar', aoendo: 'endo', pve: 'endo', endocarditis: 'tveg', mvp: 'mvp', pvt: 'pvt', myxoma: 'myxoma',
-    afrvr: 'af', postopaf: 'af', holiday: 'af', storm: 'af', wpwaf: 'avrt', aflutter: 'flutter', svt: 'avnrt', svtwpw: 'avrt', mat: 'af', vtpulse: 'vt', vf: 'vf', commotio: 'vf', pronearrest: 'vf', brugada: 'vf', tdp: 'tdp', lqt: 'ion', bigeminy: 'vt',
+    afrvr: 'af', postopaf: 'af', holiday: 'af', storm: 'af', wpwaf: 'af', aflutter: 'flutter', svt: 'avnrt', svtwpw: 'avrt', mat: 'af', vtpulse: 'vt', vf: 'vf', commotio: 'vf', pronearrest: 'vf', brugada: 'vf', tdp: 'tdp', lqt: 'ion', bigeminy: 'vt',
     pea: 'pea', asystole: 'asys', pregarrest: 'pea', hyperkarrest: 'ion', rosc: 'pump', neoresus: 'pea', burnshock: 'hypovol', dtaf: 'af',
     chb: 'chb', mob2: 'mob2', sss: 'sss', lyme: 'chb', tavrchb: 'device', brady_drugs: 'ion', 'brady-drugs': 'ion', vasovagal: 'vaso', transplant: 'transplant',
     pacefail: 'device', oversense: 'device', undersense: 'device', hyperk: 'ion', hypok: 'ion', hypoca: 'ion', hypercal: 'ion', digoxin: 'ion', tca: 'ion', bbccb: 'ion', hypothermia: 'ion',
@@ -688,6 +689,7 @@
     ['urine', /purulent urine|cloudy urine|urine in the bag/i, 'Cloudy urine in the bag'], ['calf', /calf (swollen|swelling|tender)|calf.{0,20}(swollen|larger)/i, 'One calf swollen'], ['scar', /sternotomy|sternal (wound|incision|dressing)|breastbone|wound edges|chest tube/i, 'Wound over the breastbone'], ['pocket', /pocket|generator/i, 'Pacemaker under the skin'], ['red', /red eyes|conjunctivitis|conjunctival injection|bloodshot/i, 'Red eyes'], ['mott', /mottl/i, 'Mottled knees'],
     ['jvp', /JVP|neck veins?|jugular/i, 'Neck veins stand out'], ['blue', /cyano|\bblue\b|dusky/i, 'Blue lips'], ['edema', /edema|swelling of (the|both) (legs|ankles)|ankles? (are )?swollen/i, 'Thumb leaves a pit'], ['crackle', /crackles|crepitations|rales/i, 'Crackles: wet lungs'], ['nourine', /no urine|little urine|anuri|oligur|urine output/i, 'Almost no urine'], ['warm', /warm.{0,14}(skin|hand|feet|periph|extrem|pink|trunk)|(skin|hands|periph\w*).{0,12}warm|flushed/i, 'Warm, flushed hands'], ['sweat', /sweat|diaphor|clammy/i, 'Sweating'],
     ['cool', /\bcool\b|\bcold\b|refill/i, 'Cold hands, slow refill'], ['pale', /\bpale|pallor|gray\b/i, 'Pale'], ['murmur', /murmur|\brub\b|gallop|S3|S4|heart sounds/i, 'Listen here'], ['pulse', /pulse/i, 'Feel the pulse']];
+  const SPX = (id, d) => +(/SpO2 (\d+) ?%/.exec(window.__heartPT?.[id]?.ex || '') || [])[1] || d;   // the saturation of the written exam wins over the engine's value
   function signsOf(id) {
     const ex = window.__heartPT?.[id]?.ex; if (!ex) return []; const cl = ex.replace(/\([^)]*\)/g, ' ').split(/[.;](?!\d)|,(?! ?\d)/).map(q => q.trim()).filter(Boolean), out = [], used = new Set();
     for (const [k, re, w] of SIGN) { const q = cl.find(q => re.test(q) && !/\b(no|not|without|clear|normal|never|warm and dry|absent|minimal|only mildly)\b/i.test(k === 'jvp' ? q.split(' with ')[0] : q) || re.test(q) && k === 'nourine' && !/normal/i.test(q)); if (!q || used.has(q) || k === 'jvp' && /flat|low|empty|not vis|collaps/i.test(q) || k === 'cool' && out.some(o => o[0] === 'mott') || k === 'warm' && /cool|cold/i.test(q)) continue;
@@ -739,7 +741,7 @@
     const sim = window.__sim, s = sim?.cur; if (!s || s.id !== id) return null;
     const v = s.vit || {}, m = mechOf(s), sd = sim.study?.(id) || {}, steps = [];
     const signs = (s.find || []).slice(0, 4);
-    steps.push({t: 'The patient', lv: 'Bedside', anim: 'patient', p: {id, hr: v.hr, spo2: v.spo2, rr: v.rr, bp: v.sbp ? v.sbp + '/' + v.dbp : null, posture: id === 'pronearrest' ? 'prone' : postOf(id, v), sg: signsOf(id), look: lookOf(id), o2: id === 'pronearrest' ? 'ett' : (v.spo2 || 98) < 92 ? 'mask' : 'none', distress: (v.sbp || 120) < 90 || (v.hr || 70) > 130 ? .6 : 0, signs: [s.title], flat: /asys/.test(PAT(id) || '') || ['pea', 'pregarrest'].includes(id), vf: PAT(id) === 'vf' || PAT(id) === 'tdp', st: PAT(id) === 'stemi' || s.st ? .3 : 0, pleth: (v.sbp || 120) < 80 ? .3 : 1},
+    steps.push({t: 'The patient', lv: 'Bedside', anim: 'patient', p: {id, hr: v.hr, spo2: SPX(id, v.spo2), rr: v.rr, bp: v.sbp ? v.sbp + '/' + v.dbp : null, posture: id === 'pronearrest' ? 'prone' : postOf(id, v), sg: signsOf(id), look: lookOf(id), o2: id === 'pronearrest' ? 'ett' : (SPX(id, v.spo2) || 98) < 92 ? 'mask' : 'none', distress: (v.sbp || 120) < 90 || (v.hr || 70) > 130 ? .6 : 0, signs: [s.title], flat: /asys/.test(PAT(id) || '') || ['pea', 'pregarrest'].includes(id), vf: PAT(id) === 'vf' || PAT(id) === 'tdp', st: PAT(id) === 'stemi' || s.st ? .3 : 0, pleth: (v.sbp || 120) < 80 ? .3 : 1},
       d: (window.__heartPT?.[id] ? '<b>' + window.__heartPT[id].who + '.</b> ' + window.__heartPT[id].story : s.sum), li: [window.__heartPT?.[id]?.ex ? 'Exam: ' + window.__heartPT[id].ex : '', `HR ${v.hr ?? '--'}, BP ${v.sbp ?? '--'}/${v.dbp ?? '--'}, SpO₂ ${v.spo2 ?? '--'}%, RR ${v.rr ?? '--'}`, v.ci != null ? `Cardiac index ${v.ci}, CVP ${v.cvp}, PAOP ${v.paop}, SvO₂ ${v.svo2}%` : ''].filter(Boolean), three: 'The 3D heart shows this patient before treatment', sync: {tx: -1, view: s.view || 'front'}});
     steps.push({t: 'What went wrong', lv: m.a === 'cor_occl' || m.a === 'ion' || m.a === 'myo_isch' ? 'Cell level' : 'Inside the heart', anim: m.a, p: SPOT[m.a] ? Object.assign({id}, m.p) : m.p, d: m.d || s.sum, three: 'The 3D view moves to where it is happening', sync: {tx: -1, focus: true}});
     if (m.a === 'cor_occl' && !['stable', 'kawasaki'].includes(m.key)) { const cx = (s.vis?.clot || [])[0] || Object.entries(s.vis?.inf || {}).sort((a, b) => b[1] - a[1])[0]?.[0], c0 = TERR[cx] ? cx : 'lad'; const tr = TERR[c0] || TERR.lad;
@@ -760,7 +762,7 @@
     steps.push({t: 'What to watch, and which drugs to avoid', lv: 'Course', anim: 'trend', p: {series: [{n: 'HR', col: '#5fe08a', a: v.hr || 75, b: last.hr || Math.max(60, Math.min(100, v.hr || 75)), lo: 0, hi: 200}, {n: 'SBP', col: '#ff9ab0', a: v.sbp || 110, b: last.sbp || Math.max(100, Math.min(140, v.sbp || 110)), lo: 0, hi: 220}, trend3(v, last)], marks: (s.tx || []).slice(0, 5).map((t, i, a) => ({n: t.label.split(/[,(]/)[0].trim(), at: (i + 1) / (a.length + 1.5)}))},
       d: (s.watch || []).length ? '<b>Watch for:</b>' : '', li: (s.watch || []).slice(0, 6).concat((sd.use || []).slice(0, 2).map(x => '✓ ' + x)), warn: (sd.avoid || []).length ? '<b>Avoid or use with care:</b><br>' + sd.avoid.slice(0, 3).join('<br>') : null, sync: {keep: true}});
     if (H6.assign) { const cause = stageOf(s, false), org = stageOf(s, true), ok = id !== 'normal', base = {view: [cause, org].some(x => x && H6.sig(x) === 'front||') ? 'left' : 'front', tags: [], cap: ''};
-      H6.id = id; H6.assign(steps, steps.map((st, i) => i === 0 ? ok ? null : base : !ok ? null : st.t === 'What went wrong' ? cause : /as a pump/.test(st.t) ? (org && cause && H6.sig(org) !== H6.sig(cause) && st.anim !== 'pump8' ? org : null) : /device closure/i.test(st.t) ? Object.assign({}, cause, {zoom: 'septum'}) : null), !!H6.chd[id] || ['tga', 'pda'].includes(id), {LAD: 'lad', RCA: 'rca', LCx: 'lcx', 'Right coronary': 'rca', Circumflex: 'lcx'}[ART(s)] || 'lad'); }
+      steps.forEach(st => { if (st.p && /^tx_(antiarr|ion)$/.test(st.anim) && !st.p.cid) st.p = Object.assign({cid: id}, st.p); }); H6.id = id; H6.assign(steps, steps.map((st, i) => i === 0 ? ok ? null : base : !ok ? null : st.t === 'What went wrong' ? cause : /as a pump/.test(st.t) ? (org && cause && H6.sig(org) !== H6.sig(cause) && st.anim !== 'pump8' ? org : null) : /device closure/i.test(st.t) ? Object.assign({}, cause, {zoom: 'septum'}) : null), !!H6.chd[id] || ['tga', 'pda'].includes(id), {LAD: 'lad', RCA: 'rca', LCx: 'lcx', 'Right coronary': 'rca', Circumflex: 'lcx'}[ART(s)] || 'lad'); }
     if (H6.chd[id]) for (const st of steps) if (st.anim === 'heart4') { st.anim = 'chd6'; st.p = {kind: H6.chd[id], mode: 'open', title: st.p.title}; }
     return {title: s.title, steps};
   }
