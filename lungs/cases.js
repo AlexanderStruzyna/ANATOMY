@@ -1,11 +1,11 @@
 import {MORE} from './cases2.js?v=795';
-import {MORE3} from './cases3.js?v=795';
+import {MORE3} from './cases3.js?v=797';
 import {MORE4} from './cases4.js?v=795';
 import {MORE5} from './cases5.js?v=795';
 import {MORE7} from './cases7.js?v=795';
-import {MORE8} from './cases8.js?v=795';
-import {MORE9} from './cases9.js?v=795';
-import {DEEP8} from './casedeep8.js?v=795';
+import {MORE8} from './cases8.js?v=797';
+import {MORE9} from './cases9.js?v=797';
+import {DEEP8} from './casedeep8.js?v=796';
 import {MORE6} from './cases6.js?v=795';
 // ICU lung cases. pat: physiology overrides; start: support at the start; vs: what the 3D lungs show;
 // dx: what the treatments act on; key: the steps the Treat tab expects (in order of priority); harm: actions that hurt here.
@@ -273,40 +273,40 @@ export const CASES = [
 {id:'mainstem', grp:'Airway and ventilator problems (DOPE)', t:'Right mainstem intubation', sum:'Intubated in the emergency department 20 minutes ago (tube 26 cm at the teeth). SpO2 keeps drifting down.',
   exam:['VC VT 450, RR 16, PEEP 5, FiO2 60%; SpO2 87%', 'Breath sounds only on the right; left chest barely moves', 'Peak pressure higher than expected'],
   cxr:'ETT tip in the right main bronchus; left lung collapsing (volume loss, mediastinal shift to the left).',
-  pat:{sedation:0.85, C:0.055}, start:{intubated:true, ett:{pos:'R', depth:26}, vent:{VT:450, RR:16, PEEP:5, FiO2:60}}, vs:{lob:[0, 0, 0, 0.75, 0.8], shift:0.8, posture:'semi', dev:{ett:'R'}},
+  pat:{sedation:0.85, C:0.055, shunt:0.09}, start:{intubated:true, ett:{pos:'R', depth:26}, vent:{VT:450, RR:16, PEEP:5, FiO2:60}}, vs:{lob:[0, 0, 0, 0.75, 0.8], shift:0.8, posture:'semi', dev:{ett:'R'}},
   dx:{mainstem:true}, img:'mainstem',
   key:['ettback'], harm:{ctubeL:'No pneumothorax: this is a tube position problem.', needleL:'No pneumothorax.'},
   pearls:['Usual ETT depth at the teeth: about 21 cm in women, 23 cm in men. Tip 3–5 cm above the carina (roughly level with the clavicular heads, T2–T4).', 'Neck flexion pushes the tube in, extension pulls it out ("the tube follows the chin").', 'Listen in both axillae after every intubation and every move.']},
 {id:'dope-disp', grp:'Airway and ventilator problems (DOPE)', t:'Sudden desaturation: tube displaced', sum:'Ventilated patient was turned for a linen change. The ventilator alarms, SpO2 falls fast.',
   exam:['Low exhaled volume alarm, low pressures, no capnography waveform', 'Patient vocalizing (a sign the tube is above the cords)', 'Gurgling from the mouth'],
   cxr:'Not needed: no EtCO2 waveform means the tube is not in the trachea until proven otherwise.',
-  pat:{sedation:0.5, C:0.055}, start:{intubated:true, ett:{pos:'out'}, vent:{VT:450, RR:16, PEEP:5, FiO2:50}}, vs:{posture:'supine', dev:{ett:'high'}},
+  pat:{sedation:0.5, C:0.055}, start:{intubated:true, ett:{pos:'out'}, vent:{VT:450, RR:16, PEEP:5, FiO2:50}}, vs:{posture:'supine', dev:{ett:'out'}},
   dx:{displaced:true}, img:'dope',
   key:['bvm', 'reintubate'], harm:{suction:'Suctioning a tube that is not in the airway wastes time.', sedate:'More sedation without a working airway.'},
   pearls:['DOPE: Displacement, Obstruction, Pneumothorax, Equipment failure (+ Stacked breaths).', 'First move for any ventilated patient in trouble: take them OFF the ventilator and bag with 100% O2.', 'Loss of the capnography waveform is the fastest sign of a displaced tube.']},
 {id:'dope-obst', grp:'Airway and ventilator problems (DOPE)', t:'Peak pressure alarm: obstructed tube', sum:'Ventilated for 5 days with thick secretions. Sudden high-pressure alarms and falling tidal volumes.',
   exam:['Ppeak 48 but plateau 18 (big gap)', 'Coarse sounds over the trachea; suction catheter passes with difficulty', 'SpO2 89%'],
-  cxr:'Unchanged.', pat:{sedation:0.8, C:0.05, secretions:0.8}, start:{intubated:true, ett:{obst:0.55}, vent:{VT:450, RR:16, PEEP:5, FiO2:50, Plim:50}}, vs:{muc:[0, 0, 0, 0, 0, 0.6, 0.6, 0.9], posture:'semi', dev:{ett:'trach'}},
-  dx:{obst:true, secretions:true}, img:'dope',
+  cxr:'Unchanged.', pat:{sedation:0.8, C:0.04, secretions:0.8, shunt:0.35}, start:{intubated:true, ett:{obst:0.53}, vent:{VT:450, RR:16, PEEP:5, FiO2:50, Plim:47}}, vs:{muc:[0, 0, 0, 0, 0, 0.6, 0.6, 0.9], posture:'semi', dev:{ett:'trach'}},
+  dx:{obst:true, secretions:true, plugShunt:0.2}, img:'dope',
   key:['bvm', 'suction'], harm:{ctubeR:'Plateau is normal: the problem is resistance, not a pneumothorax.', paralyse:'Treats a symptom (pressure) not the plug.'},
   pearls:['High peak with a normal plateau = resistance: secretions, kinked or bitten tube, bronchospasm.', 'If a suction catheter will not pass, the tube is blocked: be ready to replace it.', 'Humidification and regular suctioning prevent tube occlusion.']},
 {id:'dope-ptx', grp:'Airway and ventilator problems (DOPE)', t:'Ventilated patient: new pneumothorax', sum:'ARDS patient on PEEP 14. Ten minutes after a right subclavian line, peak AND plateau pressures jump and BP falls.',
   exam:['Ppeak 48, plateau 40 (was 28)', 'SpO2 82%, BP 80/44', 'Absent breath sounds right'],
   cxr:'Deep sulcus sign on the right (supine film): air collects anteriorly and inferiorly.',
-  pat:{C:0.03, shunt:0.51, recruit:0.4, ards:true, sedation:0.9, tension:0.6, tensionSide:0, fracR:0.15, preload:0.5}, start:{intubated:true, vent:{VT:420, RR:24, PEEP:14, FiO2:80, Plim:55}},
+  pat:{C:0.03, shunt:0.445, recruit:0.4, ards:true, sedation:0.9, tension:0.84, tensionSide:0, fracR:0.15, preload:0.5, MAP0:114, HR0:106}, start:{intubated:true, vent:{VT:420, RR:24, PEEP:14, FiO2:80, Plim:55}},
   vs:{col:[0.85, 0], ten:[0.8, 0], shift:2.0, ards:0.6, posture:'supine', dev:{ett:'trach', cvc:'RIJ'}},
   dx:{ptx:{side:0, tension:true}, ptxShunt:0.12, ards:true, badSide:0}, img:'tension',
   key:['bvm', 'needleR', 'ctubeR'], harm:{needleL:'Wrong side.', peepup:'More pressure feeds the tension.'},
   pearls:['Both peak and plateau up suddenly = a compliance problem: pneumothorax, mainstem tube, abdominal compartment, breath stacking.', 'Ventilated pneumothoraces tend to become tension quickly: drain them.', 'Supine films hide pneumothorax: look for a deep sulcus, or use ultrasound (no lung sliding, lung point).']},
 {id:'dope-equip', grp:'Airway and ventilator problems (DOPE)', t:'Equipment failure: oxygen supply lost', sum:'During transport to CT the oxygen cylinder empties. SpO2 falls steadily; ventilator shows a gas supply alarm.',
   exam:['SpO2 dropping 2–3% a minute', 'Waveforms look normal', 'FiO2 reads 21%'],
-  cxr:'Not needed.', pat:{sedation:0.85, C:0.045, shunt:0.18}, start:{intubated:true, vent:{VT:450, RR:16, PEEP:8, FiO2:60}}, vs:{posture:'supine', dev:{ett:'trach'}, cons:[0, 0, 0.5, 0, 0.4]},
+  cxr:'Not needed.', pat:{sedation:0.85, C:0.045, shunt:0.2, vq:0.25}, start:{intubated:true, vent:{VT:450, RR:16, PEEP:8, FiO2:60}}, vs:{posture:'supine', dev:{ett:'trach'}, cons:[0, 0, 0.5, 0, 0.4]},
   dx:{equip:true}, img:'dope', onStart:'o2fail',
   key:['bvm'], harm:{suction:'The airway is fine.', ctubeR:'No pneumothorax.'},
   pearls:['Equipment: oxygen supply, circuit disconnection or leak, ventilator failure. A self-inflating bag with its own oxygen source (or room air) always works.', 'Always check the cylinder before transport and carry a spare.']},
 {id:'cuffleak', grp:'Airway and ventilator problems (DOPE)', t:'Cuff leak (gurgling, low VTe)', sum:'Ventilated patient: audible gurgling from the mouth, low exhaled volume alarm, VTi 450 but VTe 230.',
   exam:['Gurgling at the mouth during inspiration', 'Tube 20 cm at the teeth (was 23)'],
-  cxr:'Tube tip high, cuff at the level of the vocal cords.', pat:{sedation:0.8, C:0.055}, start:{intubated:true, ett:{pos:'high', cuff:0.35, depth:20}, vent:{VT:450, RR:16, PEEP:5, FiO2:40}}, vs:{posture:'semi', dev:{ett:'high'}},
+  cxr:'Tube tip high, cuff at the level of the vocal cords.', pat:{sedation:0.8, C:0.055}, start:{intubated:true, ett:{pos:'high', cuff:0.19, depth:20}, vent:{VT:450, RR:16, PEEP:5, FiO2:40}}, vs:{posture:'semi', dev:{ett:'high'}},
   dx:{leak:true}, img:'dope', key:['advance', 'cuff'], harm:{},
   pearls:['A leak with a tube that has slipped out is fixed by advancing it (with a bougie or exchange), not by over-inflating the cuff.', 'Cuff pressure 20–30 cmH2O: enough to seal, low enough to protect the tracheal mucosa.']},
 // ------------------------------------------------------------------ control of breathing and muscles
@@ -368,13 +368,13 @@ export const CASES = [
 // ------------------------------------------------------------------ weaning
 {id:'wean', grp:'Weaning', t:'Ready to wean? Spontaneous breathing trial', sum:'Day 6 of ventilation for pneumonia, now improving: FiO2 40%, PEEP 5, off pressors, awake on light sedation.',
   exam:['VC VT 450, RR 14, PEEP 5, FiO2 40%', 'Follows commands, strong cough, minimal secretions', 'HR 88, BP 128/70'],
-  cxr:'Resolving right lower lobe consolidation.', pat:{C:0.05, shunt:0.08, sedation:0.4, drive:1.0}, start:{intubated:true, vent:{VT:450, RR:14, PEEP:5, FiO2:40}}, vs:{cons:[0, 0, 0.3, 0, 0], posture:'semi', dev:{ett:'trach'}},
+  cxr:'Resolving right lower lobe consolidation.', pat:{C:0.05, shunt:0.1, sedation:0.4, drive:0.7, RR0:9, A0:6.3, HR0:88, MAP0:90.7, PP:58}, start:{intubated:true, vent:{VT:450, RR:14, PEEP:5, FiO2:40}}, vs:{cons:[0, 0, 0.3, 0, 0], posture:'semi', dev:{ett:'trach'}},
   dx:{wean:true, stridorRisk:false}, img:'wean',
   key:['wake', 'sbt', 'extubate'], harm:{paralyse:'The opposite of weaning.', sedate:'Delays weaning.'},
   pearls:['Daily: spontaneous awakening trial + spontaneous breathing trial ("wake up and breathe", ABC trial).', 'Readiness: cause improving, FiO2 ≤ 40–50%, PEEP ≤ 5–8, stable without high-dose pressors, awake, cough.', 'SBT: 30–120 min on PS 5–8 / PEEP 5 (or T-piece). RSBI (RR ÷ VT in liters) < 105 predicts success.', 'Failure signs: RR > 35, SpO2 < 90%, HR or BP change > 20%, sweating, agitation, paradoxical breathing.', 'High-risk patients: extubate to NIV or HFNC.']},
 {id:'wean-fail', grp:'Weaning', t:'Failing the breathing trial', sum:'COPD patient, day 4. Put on PS 5 / PEEP 5 for an SBT 10 minutes ago.',
   exam:['RR 38, VT 220 mL (RSBI 172), SpO2 89%', 'Sweating, using accessory muscles, abdominal paradox', 'HR 128 (was 95)'],
-  cxr:'Hyperinflation, no new consolidation.', pat:{R:12, Rexp:17, C:0.08, weak:0.25, fatigue:0.5, drive:1.5, HCO3:30, co2set:50, co2gain:0.6, sedation:0}, start:{intubated:true, vent:{mode:'PS', PS:5, PEEP:5, FiO2:40}},
+  cxr:'Hyperinflation, no new consolidation.', pat:{R:12, Rexp:17, C:0.06, weak:0.25, fatigue:0.4, drive:1, anxiety:0.5, HCO3:30, co2set:30, co2gain:0, sedation:0, RR0:32, A0:14.6, VCO2:145, shunt:0.336, HR0:119, MAP0:119.3, PP:58, now:[38, 0.22]}, start:{intubated:true, vent:{mode:'PS', PS:5, PEEP:5, FiO2:40}},
   vs:{emph:0.7, hyp:0.6, posture:'semi', dev:{ett:'trach'}, acc:0.9, abd:0.7}, dx:{copd:true, bronchospasm:true, wean:true, failing:true},
   img:'wean', key:['restsupport', 'alb'], harm:{extubate:'Failed SBT: extubating now leads to re-intubation.'},
   pearls:['Rapid shallow breathing (RSBI > 105) is the classic failure pattern.', 'Return to full support to rest the muscles, look for causes (fluid, bronchospasm, weakness, secretions, delirium), retry tomorrow.', 'In COPD, extubation straight to NIV reduces re-intubation.']},

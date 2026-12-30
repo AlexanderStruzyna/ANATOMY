@@ -1,5 +1,5 @@
 // Bedside monitor (ECG, pleth, capnogram, numbers) and ventilator screen (pressure, flow, volume, loops, numbers).
-import {Sx, measure, onVent, MODES} from './phys.js?v=795';
+import {Sx, measure, onVent, MODES} from './phys.js?v=797';
 
 function fit(cv) {
   const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
@@ -158,7 +158,8 @@ export function drawVent(cv) {
   const modeName = onVent() ? v.mode : Sx.devSet.IPAP === Sx.devSet.EPAP ? 'CPAP' : 'BiPAP';
   row(0, 'Mode', modeName, '#2bc4e0');
   row(1, 'Ppeak', f1(M.Ppeak), M.Ppeak > 35 ? '#ff8a7a' : '#ffd84a');
-  row(2, 'Pplat (hold)', M.Pplat ? f1(M.Pplat) : '--', M.Pplat > 30 ? '#ff8a7a' : '#ffd84a');
+  if (VSCR.gas) { const o = Sx.o2fail ? 21 : v.FiO2; row(2, 'Oxygen in the gas', Math.round(o) + '%', o < v.FiO2 - 5 ? '#ff8a7a' : '#8ff0b0'); }   // a lesson on the gas supply: what the machine really gives
+  else row(2, 'Pplat (hold)', M.Pplat ? f1(M.Pplat) : '--', M.Pplat > 30 ? '#ff8a7a' : '#ffd84a');
   row(3, 'PEEP / total', onVent() ? `${v.mode === 'APRV' ? v.Plow : v.PEEP} / ${M.PEEPtot ? f1(M.PEEPtot) : '--'}` : Sx.devSet.EPAP + '');
   row(4, 'VTe mL', Sx.pat.kid ? f1(M.VTe * Sx.pat.kid.sz) : M.VTe + '', M.VTe < 250 ? '#ff8a7a' : '#58c8ff');
   row(5, 'RR total', M.RR + '');

@@ -6,7 +6,7 @@ export const MORE3 = [
   exam:['RR 30, SpO2 92% on 40% face mask, HR 118', 'High-pitched inspiratory stridor, suprasternal tug, voice hoarse', 'Anxious but talking in short sentences'],
   cxr:'Lungs clear; the problem is above the chest (laryngeal edema at the cords and below them).',
   labs:'Before extubation the cuff leak test showed almost no leak (under 110 mL): a warning sign.',
-  pat:{sex:'F', ht:160, upper:0.65, stridor:0.8, drive:1.5, anxiety:0.6, shunt:0.06, fatigue:0.3}, start:{dev:'nrb', devSet:{L:15}}, vs:{posture:'upright'},
+  pat:{sex:'F', ht:160, upper:0.65, stridor:0.8, drive:1, anxiety:0.6, co2set:30, co2gain:0, RR0:26.3, A0:12, VCO2:250, shunt:0.31, now:[30, 0.31], HR0:112, MAP0:103, PP:57}, start:{dev:'venturi', devSet:{F:40}}, vs:{posture:'upright'},
   dx:{postExtStridor:true, stridorRisk:true}, img:'epiglottitis',
   key:['nebepi', 'steroid', 'situp'], harm:{sedate:'Sedation with a narrowed airway can cause complete obstruction.', supine:'Lying flat worsens upper airway obstruction.', niv:'A mask does not stent the larynx and delays re-intubation if it is failing.'},
   pearls:['Post-extubation stridor affects about 1 in 20 ICU extubations; risk factors are female sex, a large tube for the airway, long intubation, traumatic intubation and high cuff pressures.', 'A failed cuff leak test (leak under 110 mL or under 12 to 24% of the tidal volume) predicts stridor: methylprednisolone 20 mg every 4 hours for 12 to 24 hours before extubation halves it.', 'Treat with nebulized epinephrine (1 mg in 5 mL), IV dexamethasone, sitting up, and heliox if available. If it is worsening, re-intubate early with a smaller tube and the difficult airway kit, ready for a surgical airway.']},
