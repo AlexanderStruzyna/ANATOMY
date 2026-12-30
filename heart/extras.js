@@ -61,16 +61,20 @@ export function build() {
   const nodeMat = basicMat(0xf0d488, {roughness:0.55, emissive:0x4a3a10});
   const nd = (id, n, at, r, sc) => { const m = addPart({id, n, c:'node'}, new THREE.SphereGeometry(r, 22, 14), nodeMat); m.position.copy(at); m.scale.set(...sc); m.renderOrder = 9; return m; };
   // the SA node lies just under the epicardium: find the outer surface of the right atrium wall outward from the RA centre
-  let saAt = SA.clone();
+  let saAt = SA.clone(), saQ = null;
   try { const dir = SA.clone().sub(L('cRA')).setY(0).normalize(), rc = new THREE.Raycaster(SA.clone().addScaledVector(dir, 12), dir.clone().negate(), 0, 24);
     const walls = S.meshes.filter(m => m.userData.cat === 'wall'); walls.forEach(m => m.updateMatrixWorld(true));
-    const hit = rc.intersectObjects(walls, false)[0]; if (hit) saAt = hit.point.clone().addScaledVector(dir, -0.08); } catch (e) {}
-  X.nodes = {sa:nd('NODE-SA', 'Sinoatrial (SA) node', saAt, 0.3, [0.85, 1.7, 0.8]), avn:nd('NODE-AV', 'Atrioventricular (AV) node', AVN, 0.24, [1.4, 0.75, 0.8])};
+    const hit = rc.intersectObjects(walls, false)[0]; if (hit) { const n = hit.face ? hit.face.normal.clone().transformDirection(hit.object.matrixWorld) : dir.clone(); if (n.dot(dir) < 0) n.negate(); saAt = hit.point.clone().addScaledVector(n, -0.055);
+      const up = V(0.18, 1, 0.12).addScaledVector(n, -V(0.18, 1, 0.12).dot(n)).normalize(); saQ = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(up, n), up, n)); } } catch (e) {}
+  X.nodes = {sa:nd('NODE-SA', 'Sinoatrial (SA) node', saAt, 0.3, saQ ? [0.62, 1.6, 0.3] : [0.85, 1.7, 0.8]), avn:nd('NODE-AV', 'Atrioventricular (AV) node', AVN, 0.24, [1.4, 0.75, 0.8])};
+
+  if (saQ) X.nodes.sa.quaternion.copy(saQ);          // a flat strip of about 10 mm in the wall, along the ridge between vena cava and atrium
 
   // ---------------------------------------------------------------- catheters and devices
   const cath = basicMat(0xf3f3ee, {roughness:0.3}), yel = basicMat(0xf2d34a), metal = basicMat(0xc9ced6, {metalness:0.85, roughness:0.25});
-  const svcTop = V(-4.4, 12.5, -0.3);
-  const venPath = [svcTop, V(-3.9, 9.9, 0.37), V(-3.7, 7.3, -0.9), V(-3.55, 5.0, -0.6), V(-3.5, 2.5, -0.2)];
+  // from the skin of the neck into the right internal jugular vein, down through it and the brachiocephalic vein
+  const neckIn = [V(-5.7, 15.9, 2.6), V(-5.0, 14.7, 0.5), V(-4.72, 13.8, -0.5), V(-4.78, 13.0, -0.52)], svcTop = V(-4.6, 12.1, -0.4);
+  const venPath = [...neckIn, svcTop, V(-4.05, 10.7, 0.3), V(-3.7, 9.4, 0.12), V(-3.65, 7.4, -0.8), V(-3.5, 6.1, -1.1), V(-3.52, 5.0, -0.6), V(-3.5, 2.5, -0.2)];
   // PA catheter: RIJ -> SVC -> RA -> tricuspid -> RV -> RVOT -> PA -> right PA (wedge)
   const paPts = [...venPath, cRA.clone().add(V(0.2, 0.3, 0.3)), L('TV').add(V(0.2, 0.1, 0.4)), cRV.clone().add(V(0.3, -1.4, 0.3)), V(1.0, -0.3, 2.6), V(0.7, 1.5, 2.5), L('PV'), V(0.4, 3.8, 1.0), V(-1.2, 4.2, -0.1), V(-2.7, 4.2, -1.3), V(-4.1, 3.4, -2.6), V(-5.4, 2.9, -3.1)];
   const paCurve = new THREE.CatmullRomCurve3(paPts, false, 'centripetal');
@@ -90,7 +94,7 @@ export function build() {
   tag(pacerG, 'Transvenous pacing lead (RV apex)'); X.pacer = pacerG;
   // central venous catheter: tip at the cavoatrial junction
   const cvcG = group('Central venous catheter');
-  cvcG.add(tube(venPath.slice(0, 4).concat([V(-3.55, 4.4, -0.55)]), 0.08, basicMat(0xeaf2f8)));
+  cvcG.add(tube(venPath.slice(0, 10).concat([V(-3.55, 4.4, -0.55)]), 0.08, basicMat(0xeaf2f8)));
   tag(cvcG, 'Central venous catheter (tip at the cavoatrial junction)'); X.cvc = cvcG;
   // IABP in the descending thoracic aorta, tip just below the left subclavian artery
   const iabpG = group('Intra-aortic balloon pump');

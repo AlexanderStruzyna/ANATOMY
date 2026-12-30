@@ -174,7 +174,7 @@ export function buildSurgery() {
   const steel = mat(0xc9ced6, {metalness:0.85, roughness:0.25});
   const lad = pick('FMA3862nsn', v => v.z - Math.abs(v.y + 0.8) * 2) || V(3, -0.8, 4.5);
   const rca = pick('FMA3802', v => -v.x - Math.abs(v.y + 1.4)) || V(-4, -1.4, 2);
-  const om = pick('FMA3895', v => v.x - Math.abs(v.y + 0.6) * 0.6) || V(5.5, -0.6, 0);
+  const om = pick('OM1', v => v.x - Math.abs(v.y + 0.6) * 0.6) || V(5.5, -0.6, 0);
   const aoA = pick('FMA3736', v => v.z - Math.abs(v.y - 4.3) * 2 - Math.abs(v.x + 1.6)) || V(-1.6, 4.3, 1.6);
   const aoB = pick('FMA3736', v => v.z - Math.abs(v.y - 3.6) * 2 - Math.abs(v.x + 0.6)) || V(-0.6, 3.6, 1.6);
   const aoTop = pick('FMA3736', v => v.z - Math.abs(v.y - 6.0) * 2) || V(-1, 6, 1.4);
