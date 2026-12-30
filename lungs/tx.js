@@ -125,6 +125,7 @@ export const TX = {
   supine:{n:'Lie flat', grp:'Position', fx() { VS.posture = 'supine'; if (DX().edema || DX().copd) { P().fatigue += 0.1; return {mid:'Flat makes orthopnea worse: the abdomen pushes the diaphragm up and venous return rises.'}; } return 'Supine: fluid layers posteriorly (a hazy veil on a supine X-ray).'; }},
   prone:{n:'Prone positioning (16 h/day)', grp:'Position', fx() {
     VS.posture = 'prone'; Sx.prone = true; Sx.proneK = 0; ramp(Sx, 'proneK', 1, 25);
+    if (DX().acp) { const low = Sx.vent.PEEP <= 14; ramp(P(), 'alveolarDead', 0.2, 25); ramp(P(), 'C', low ? 0.0323 : 0.0302, 25); ramp(P(), 'HR0', 93, 25); ramp(P(), 'MAP0', low ? 98 : 92, 25); ramp(VS, 'pah', 0.4, 25); return 'Prone: the back of the lungs opens, air spreads more evenly, dead space and CO₂ fall, and the right side of the heart pumps against less.'; }
     if (DX().ards) { return 'Prone: the dorsal lung (most of it) re-opens and ventilation becomes more even, so oxygenation improves. PROSEVA: P/F < 150 on FiO2 ≥ 60% and PEEP ≥ 5, at least 16 hours a day, lowered mortality.'; }
     if (!Sx.intubated && DX().covid) { ramp(P(), 'shunt', P().shunt * 0.8, 20); return 'Awake prone positioning on HFNC: may reduce the need for intubation in COVID-19 pneumonia.'; }
     return {mid:'Proning is a treatment for moderate to severe ARDS. Here it adds risk (tube displacement, pressure injury) without clear benefit.'}; }},

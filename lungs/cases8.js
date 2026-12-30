@@ -39,13 +39,13 @@ export const MORE8 = [
   cxr:'Dense opacities through both lungs, tube and central line in place, no pneumothorax.',
   labs:'ABG: pH 7.19, PaCO2 68, PaO2 58 on FiO2 80% (P/F 73), HCO3 25, lactate 3.9 mmol/L. Troponin slightly raised, creatinine 2.1 mg/dL (was 0.9).',
   ct:'Echocardiogram: right ventricle larger than the left (ratio 1.1), the septum flattened into a D shape and moving the wrong way in systole, small left ventricle, no clot seen. No patent foramen ovale on bubble test.',
-  pat:{sex:'M', age:54, ht:178, wt:114, C:0.028, shunt:0.3, recruit:0.08, vq:0.15, alveolarDead:0.42, sedation:0.9, ards:true, temp:38.2, HR0:112, MAP0:86, CO0:3.6, preload:0.95, VCO2:240},
-  start:{intubated:true, ett:{size:8}, vent:{mode:'VC', VT:420, RR:30, PEEP:18, FiO2:80}},
+  pat:{sex:'M', age:54, ht:178, wt:114, C:0.028, shunt:0.32, recruit:0.08, vq:0.15, alveolarDead:0.35, sedation:0.95, drive:0.2, ards:true, temp:38.2, HR0:102, MAP0:88, PP:50, CO0:3.6, preload:0.95, VCO2:284},
+  start:{intubated:true, ett:{size:8}, vent:{mode:'VC', VT:420, RR:30, PEEP:18, FiO2:80, Plim:50}},
   vs:{posture:'supine', ards:0.9, pah:0.8, dev:{ett:'trach', cvc:'rij'}},
   dx:{ards:true, infection:true, acp:true, pah:true},
   key:['prone', 'peepdown', 'inhaled', 'norepi'],
   harm:{fluids:'The right ventricle is already overfilled (CVP 19). More fluid pushes the septum further into the left ventricle and lowers the output.', peep:'PEEP beyond what recruits lung squeezes the capillaries: more dead space and more load on the right ventricle.', peepup:'PEEP beyond what recruits lung squeezes the capillaries: more dead space and more load on the right ventricle.', tpa:'There is no embolus. The vessels are narrowed by hypoxia, high CO₂, acidosis and stretched lung.'},
-  course:'Prone for 16 hours with PEEP back at 12: plateau 27, driving pressure 13, PaCO2 52, P/F 140. Inhaled nitric oxide lowers the right ventricle load while the proning takes effect, and the norepinephrine falls to 0.1. If the ventricle keeps failing despite this: VV-ECMO takes over gas exchange and lets the ventilator pressures come right down.',
+  course:'Prone for 16 hours with PEEP back at 12: plateau 25, driving pressure 13, PaCO2 52, P/F 140. Inhaled nitric oxide lowers the right ventricle load while the proning takes effect, and the norepinephrine falls to 0.1. If the ventricle keeps failing despite this: VV-ECMO takes over gas exchange and lets the ventilator pressures come right down.',
   pearls:['About 1 in 5 patients with moderate or severe ARDS gets acute cor pulmonale. Risk goes up with four things: pneumonia as the cause, P/F under 150, driving pressure 18 or more, and PaCO2 48 or more. He has three.',
     'The right ventricle is thin and built for low pressure. Four things raise the pressure it pumps against: hypoxia, high CO₂ and acidosis, lung that is over-stretched, and lung that is collapsed. Protecting it means fixing all four.',
     'A right-ventricle-protective plan: plateau under 27, driving pressure under 18, PaCO2 under 48 if you can (raise the rate, shorten the tubing dead space), PEEP that recruits without over-stretching, and early proning.',
@@ -507,8 +507,8 @@ export function makeTX8({Sx, VS, P, DX, ramp, after, setDev}) {
   const steroidLung = s => { ramp(VS, 'ggo', Math.min(VS.ggo, 0.1), s); ramp(VS, 'edema', Math.min(VS.edema, 0.08), s); ramp(P(), 'shunt', 0.05, s); ramp(P(), 'vq', 0.07, s); ramp(P(), 'C', 0.06, s); ramp(P(), 'temp', 37, s * 0.5); ramp(P(), 'drive', 1.05, s); };
   return {
     peepdown:{n:'Lower PEEP to 12 and re-measure the plateau', grp:'Ventilator', fx() { if (!Sx.intubated) return no('He is not on a ventilator.'); if (!DX().acp) return no('In ordinary ARDS, lowering PEEP usually loses recruited lung. It helps when high PEEP is over-stretching lung and loading the right ventricle.');
-      Sx.vent.PEEP = 12; ramp(P(), 'alveolarDead', 0.2, 6); ramp(P(), 'MAP0', P().MAP0 + 6, 6); ramp(VS, 'pah', 0.55, 8);
-      return 'PEEP 12: the plateau falls to 28 and the driving pressure to 14. Less over-stretched lung means open capillaries again: dead space falls, PaCO₂ falls, and the right ventricle pumps against less. The oxygen may dip a little: accept SpO₂ 88 to 92%.'; }},
+      Sx.vent.PEEP = 12; ramp(P(), 'alveolarDead', Sx.prone ? 0.2 : 0.27, 6); ramp(P(), 'C', Sx.prone ? 0.0323 : 0.03, 6); ramp(P(), 'MAP0', Sx.prone ? 98 : 94, 6); ramp(VS, 'pah', Sx.prone ? 0.4 : 0.55, 8);
+      return 'PEEP 12: the plateau falls to 26 and the driving pressure to 14. Less over-stretched lung means open capillaries again: dead space falls, PaCO₂ falls, and the right ventricle pumps against less. The oxygen may dip a little: accept SpO₂ 88 to 92%.'; }},
     bladderp:{n:'Measure bladder pressure', grp:'Test', fx() { if (!DX().acs) return no('The abdomen is soft: this would read normal (5 to 7 mmHg).'); return 'Flat, at the end of breathing out, 25 mL of saline in the bladder, zeroed at the mid-axillary line: 27 mmHg. Over 20 with a new failing organ is abdominal compartment syndrome. Abdominal perfusion pressure = MAP − bladder pressure = 40 mmHg (goal 60 or more). Repeat every 4 hours.'; }},
     decomp8:{n:'Decompress the abdomen (drain stomach, bowel and ascites; surgery if it fails)', grp:'Procedure', fx() { if (!DX().acs) return {harm:'The abdomen is not tight: nothing to decompress.'};
       ramp(P(), 'C', 0.034, 10); ramp(VS, 'abd', 0.3, 10); ramp(VS.lob, 2, 0.2, 14); ramp(VS.lob, 4, 0.2, 14); ramp(P(), 'shunt', 0.14, 14); ramp(P(), 'MAP0', 78, 10); ramp(P(), 'preload', 0.45, 10);

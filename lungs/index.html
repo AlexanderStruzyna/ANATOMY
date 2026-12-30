@@ -248,7 +248,7 @@ body.drawer aside{display:flex!important;position:fixed;top:0;right:0;bottom:0;w
 <script src="viewfav.js?v=795" data-sim="lungs" defer></script>
 <script src="bodyctl.js?v=795" data-sim="lungs" defer></script>
 <script type="module" src="mol3d.js?v=795" data-sim="lungs"></script>
-<script type="module" src="airview.js?v=797"></script><script type="module" src="pumpview.js?v=797"></script>
+<script type="module" src="airview.js?v=797"></script><script type="module" src="pumpview.js?v=797"></script><script type="module">const stub = window.__turn = {on: () => false, close() { stub.want = null; }, show: w => { stub.want = w; return import('./turnview.js?v=797').then(() => stub.want && window.__turn.show(stub.want)); }};</script>
 <script type="module" src="../ecmo.js?v=795" data-sim="lungs"></script>
 <script src="../deal.js?v=691" defer></script><script src="../tidyall.js?v=463" data-sim="lungs" defer></script>
 <script src="../scanmark.js?v=485" defer></script><script src="../realscan.js?v=566" defer></script><script src="cxrreal.js?v=795" defer></script><script src="../realbuild.js?v=485" defer></script><script src="../angio.js?v=463" defer></script><script src="../scanview.js?v=463" defer></script>
