@@ -1,7 +1,7 @@
 // Lung close-ups, set 2: pulmonary embolism, pneumonia
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-S.push({id: 'pe-organ', src: [['NIH DailyMed drug label: apixaban', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7be1f4c1-bb2f-4ded-ae9a-515d2a22f93e'], ['NIH DailyMed drug label: enoxaparin', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=45a66675-b159-42b8-9f18-ff80f28e1503']], sim: 'lungs', lv: 'Organ', title: 'Pulmonary embolism: a clot blocks the lung and strains the right heart', zin: 'alv-ards', zout: 'vent-organ',
+S.push({id: 'pe-organ', unc: 'alteplase in a lung clot, heparin by weight', src: [['NIH DailyMed drug label: apixaban', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7be1f4c1-bb2f-4ded-ae9a-515d2a22f93e'], ['NIH DailyMed drug label: enoxaparin', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=45a66675-b159-42b8-9f18-ff80f28e1503']], sim: 'lungs', lv: 'Organ', title: 'Pulmonary embolism: a clot blocks the lung and strains the right heart', zin: 'alv-ards', zout: 'vent-organ',
   kw: /embol|\bpe\b|\bdvt\b|thromb|heparin|anticoag|alteplase|tenecteplase|dead space|right (heart|ventric)|d-?dimer|enoxaparin|apixaban/i,
  
   steps: [
@@ -34,7 +34,7 @@ S.push({id: 'pe-organ', src: [['NIH DailyMed drug label: apixaban', 'https://dai
     G.readout(790, 380, 200, [['BP ' + sbp + '/' + Math.round(sbp * .62), sbp < 90 ? '#ff6060' : '#5fe08a'], ['HR ' + hr, hr > 100 ? '#ffb03a' : '#5fe08a'], ['SpO₂ ' + sp + '%', sp < 92 ? '#ffb03a' : '#5fe08a'], ['PaCO₂ ' + Math.round(40 - jam * 9), '#cfdbe4']], 17);
   }});
 
-S.push({id: 'pneumonia', src: [['CAPE COD trial: hydrocortisone in severe pneumonia, 2023', 'https://pubmed.ncbi.nlm.nih.gov/36942789/'], ['NIH DailyMed drug label: ceftriaxone', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186']], sim: 'lungs', lv: 'Cell', title: 'Pneumonia: an air sac fills with germs, white cells and fluid', zout: 'vent-organ', zin: null,
+S.push({id: 'pneumonia', src: [['CAPE COD trial: hydrocortisone in severe pneumonia, 2023', 'https://pubmed.ncbi.nlm.nih.gov/36942789/'], ['NIH DailyMed drug label: ceftriaxone', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186'], ['American Thoracic Society and IDSA guideline on pneumonia, 2019', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/']], sim: 'lungs', lv: 'Cell', title: 'Pneumonia: an air sac fills with germs, white cells and fluid', zout: 'vent-organ', zin: null,
   kw: /pneumon|infect|bacteri|consolidat|aspirat|empyema|sputum|antibiotic|ceftriaxone|azithromycin|legionella|influenza|covid|vap\b|septic/i,
  
   steps: [

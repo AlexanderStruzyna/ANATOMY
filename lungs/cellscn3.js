@@ -2,7 +2,7 @@
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
-S.push({id: 'emphysema', sim: 'lungs', lv: 'Tissue', title: 'Emphysema: the walls between the air sacs dissolve', zin: 'alv-ards', zout: 'vent-organ',
+S.push({id: 'emphysema', unc: 'albuterol dose, ipratropium dose, steroid dose', sim: 'lungs', lv: 'Tissue', title: 'Emphysema: the walls between the air sacs dissolve', zin: 'alv-ards', zout: 'vent-organ',
   kw: /emphysema|copd|alpha-?1|hyperinflat|air ?trap|lung volume reduction|pursed|bullae|bulla\b|tiotropium|barrel/i,
   src: [['GOLD report 2026, summary from the University of Minnesota', 'https://www.pharmacy.umn.edu/optimizing-copd-care-updates-2026-gold-report'], ['American Thoracic Society home oxygen guideline, 2020', 'https://pubmed.ncbi.nlm.nih.gov/33185464/'], ['LIBERATE valve trial, 2018', 'https://pubmed.ncbi.nlm.nih.gov/29787288/']],
   steps: [

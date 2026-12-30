@@ -106,7 +106,7 @@
 
   // ===========================================================================
   S({
-    id: 'cascade', src: [['Review of platelets and clotting, 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7354275/'], ['European guideline on major bleeding, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9977110/']], title: 'The clotting cascade, and where each drug cuts it', lv: 'Cell', group: 'Clotting',
+    id: 'cascade', unc: 'PCC doses', src: [['Review of platelets and clotting, 2021', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7354275/'], ['European guideline on major bleeding, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9977110/']], title: 'The clotting cascade, and where each drug cuts it', lv: 'Cell', group: 'Clotting',
     kw: /cascade|INR|PT\b|APTT|aPTT|warfarin|heparin|DOAC|apixaban|rivaroxaban|factor|thrombin|fibrin|hemophilia|hemophilia|vitamin K/i,
     steps: [
       {t: 'The spark: tissue factor', d: '<b>What you see:</b> the purple pair at the top left is <b>tissue factor</b> with <b>factor VIIa</b>. It switches on factor X (blue), which switches on a little thrombin (red, factor IIa).<br><b>Why it starts:</b> tissue factor sits on cells outside the vessels. Blood only meets it when a wall is torn. The small "a" after a number means "activated".<br><b>Good to know:</b> this first round makes only a trace of thrombin. It is a spark, not yet a clot.<br><b>How the names work:</b> the numbers show the order of discovery, not of action. The spark runs for seconds only, because a brake called TFPI stops it soon.'},
@@ -248,7 +248,7 @@
   const {chip, blocked, vessel, cells, lay, steps, bigwall, blood} = window.BSCN, TAU = Math.PI * 2;
 
   S({
-    id: 'ttp', src: [['International guideline on TTP, 2025 update', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13470878/'], ['International guideline on the diagnosis of TTP, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8146131/'], ['International advice on the care of TTP, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7880820/']], title: 'TTP: strings of vWF shredding red cells', lv: 'Tissue', group: 'Red cells',
+    id: 'ttp', unc: 'caplacizumab dose', src: [['International guideline on TTP, 2025 update', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13470878/'], ['International guideline on the diagnosis of TTP, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8146131/'], ['International advice on the care of TTP, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7880820/']], title: 'TTP: strings of vWF shredding red cells', lv: 'Tissue', group: 'Red cells',
     kw: /TTP|thrombotic thrombocytopenic|ADAMTS13|schistocyte|microangiopath|MAHA|HUS|caplacizumab|plasma exchange/i,
     steps: [
       {t: 'Normally the strings are trimmed', d: '<b>What you see:</b> the lining releases short blue strings of <b>von Willebrand factor</b>. The green enzyme <b>ADAMTS13</b> cuts them as they come out.<br><b>Why cutting is needed:</b> fresh strings are huge and catch platelets by themselves. Cut to normal size, they stick only where a wall is torn.<br><b>Good to know:</b> one enzyme does this job, and there is no backup.<br><b>Normal ADAMTS13:</b> above about 60 to 70% activity. Moderately low values (20 to 60%) are common in sepsis and liver disease and do not mean TTP.'},
@@ -506,7 +506,7 @@
   });
 
   S({
-    id: 'kshift', src: [['Review of high potassium, 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12660465/'], ['Review of high potassium, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10166290/']], title: 'Potassium: 98% of it is hiding inside cells', lv: 'Cell', group: 'Electrolytes',
+    id: 'kshift', unc: 'potassium replacement rate', src: [['Review of high potassium, 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12660465/'], ['Review of high potassium, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10166290/']], title: 'Potassium: 98% of it is hiding inside cells', lv: 'Cell', group: 'Electrolytes',
     kw: /potassium|hyperkalaem|hyperkalem|hypokalaem|hypokalem|insulin|albuterol|albuterol|Na.K.ATPase|K\+/i,
     steps: [
       {t: 'Where potassium lives', d: '<b>What you see:</b> the wall of a cell. Below it, inside the cell, are many purple potassium dots. Above it, in the blood, only a few. The level is 4.0.<br><b>Why:</b> the blue pump moves 3 sodium out and 2 potassium in, day and night. About 98% of all potassium is inside cells.<br><b>Why it matters:</b> this difference gives nerves and heart muscle their electrical charge. A small change in the blood is a big change for the heart.<br><b>In numbers:</b> the body holds about 3,500 mEq. The whole blood plasma has only about 12 to 15 mEq of it, less than one banana (about 12).'},
@@ -572,7 +572,7 @@
   });
 
   S({
-    id: 'osmo', src: [['Review of 3% saline for low sodium, 2022', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10332848/'], ['Analysis of how fast to correct sodium, 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11574719/'], ['Review of SIADH and low sodium, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10502587/']], title: 'Sodium is about water, and the brain pays for it', lv: 'Cell', group: 'Electrolytes',
+    id: 'osmo', unc: '3% saline dose', src: [['Review of 3% saline for low sodium, 2022', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10332848/'], ['Analysis of how fast to correct sodium, 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11574719/'], ['Review of SIADH and low sodium, 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10502587/']], title: 'Sodium is about water, and the brain pays for it', lv: 'Cell', group: 'Electrolytes',
     kw: /sodium|hyponatraem|hyponatrem|hypernatraem|SIADH|osmolality|ADH|vasopressin|hypertonic|osmotic demyelination/i,
     steps: [
       {t: 'Sodium measures water', d: '<b>What you see:</b> a brain that fits well in its skull. On the right a <b>collecting duct</b> of the kidney next to a blood vessel. Sodium is 140.<br><b>Why sodium is about water:</b> the number says how much sodium there is in each liter of water. If water is added, it falls, although no salt was lost.<br><b>Good to know:</b> a low sodium therefore usually means too much water, not too little salt.<br><b>Normal values:</b> sodium 135 to 145 mEq/L, osmolality 275 to 295 mOsm per kg. You can estimate osmolality: 2 times sodium + glucose divided by 18 + BUN divided by 2.8.<br><b>A false low value:</b> very high glucose pulls water into the blood. Very high fat or protein disturbs the measurement.'},
@@ -653,7 +653,7 @@
   const {chip, blocked, vessel, cells, lay, steps, bigwall, blood} = window.BSCN, TAU = Math.PI * 2;
 
   S({
-    id: 'marrow', src: [['Review of erythropoietin, 2013', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3731139/'], ['Expert consensus on vitamin B12 deficiency, 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11050313/']], title: 'Making a red cell, and what stops the line', lv: 'Tissue', group: 'Marrow',
+    id: 'marrow', unc: 'vitamin B12 dose, iron doses', src: [['Review of erythropoietin, 2013', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3731139/'], ['Expert consensus on vitamin B12 deficiency, 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11050313/']], title: 'Making a red cell, and what stops the line', lv: 'Tissue', group: 'Marrow',
     kw: /marrow|erythropoie|EPO|erythropoietin|reticulocyt|B12|folate|megaloblast|aplastic|iron|anemia|anemia/i,
     steps: [
       {t: 'The kidney gives the order', d: '<b>What you see:</b> the kidney, top left, sends green messenger molecules into the bone marrow. This is <b>erythropoietin</b>. In the marrow, young blood cells wait between the pale beams of bone.<br><b>Why the kidney:</b> its cells sense how much oxygen the blood brings. Less oxygen means more of the messenger.<br><b>At the bedside:</b> damaged kidneys send too little, so people with chronic kidney disease get anemia. It can be replaced by injection.<br><b>How the injection is used:</b> epoetin or darbepoetin in kidney disease when hemoglobin stays below 10 and iron is full. Stop raising it at 11.5. Values of 13 brought more strokes in trials.'},
@@ -747,7 +747,7 @@
   });
 
   S({
-    id: 'tls', src: [['Review of tumor lysis syndrome, 2017', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5295804/']], title: 'Tumor lysis: a million cells bursting at once', lv: 'Cell', group: 'Marrow',
+    id: 'tls', unc: 'rasburicase dose', src: [['Review of tumor lysis syndrome, 2017', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5295804/']], title: 'Tumor lysis: a million cells bursting at once', lv: 'Cell', group: 'Marrow',
     kw: /tumor lysis|tumor lysis|TLS|urate|uric acid|rasburicase|phosphate|hyperkalemia after chemo|allopurinol/i,
     steps: [
       {t: 'A tumor full of cells', d: '<b>What you see:</b> tightly packed cells of a fast-growing leukemia or lymphoma.<br><b>Why this is a risk:</b> each cell holds potassium, phosphate and DNA. As long as the cells live, none of it reaches the blood.<br><b>At the bedside:</b> the risk is highest with very high white counts, Burkitt lymphoma, acute leukemia, a high LDH and kidneys that were weak before.<br><b>Risk in numbers:</b> white cells above 100,000 in AML or 50,000 in some lymphomas, LDH more than twice normal, a tumor larger than 10 cm, creatinine above 1.4.'},
@@ -844,7 +844,7 @@
   });
 
   S({
-    id: 'sickle', src: [['American hematology guideline on sickle cell pain, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7322963/'], ['American hematology guideline on sickle cell transfusion, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6988392/'], ['Trial of the breathing trainer in sickle cell pain, 1995', 'https://pubmed.ncbi.nlm.nih.gov/7637747/'], ['NIH DailyMed drug label: hydroxyurea', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ad13dc6-a2ab-4308-96b3-7c642c92cc23']], title: 'Sickle cell: hemoglobin that crystallizes', lv: 'Cell', group: 'Red cells',
+    id: 'sickle', unc: 'opioid doses', src: [['American hematology guideline on sickle cell pain, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7322963/'], ['American hematology guideline on sickle cell transfusion, 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6988392/'], ['Trial of the breathing trainer in sickle cell pain, 1995', 'https://pubmed.ncbi.nlm.nih.gov/7637747/'], ['NIH DailyMed drug label: hydroxyurea', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4ad13dc6-a2ab-4308-96b3-7c642c92cc23']], title: 'Sickle cell: hemoglobin that crystallizes', lv: 'Cell', group: 'Red cells',
     kw: /sickle|HbS|vaso-occlusive|crisis|acute chest|exchange transfusion|hydroxyurea|hydroxyurea/i,
     steps: [
       {t: 'Hemoglobin that forms fibers', d: '<b>What you see:</b> left, sickle hemoglobin with oxygen: the molecules float apart. Right, without oxygen: they lock together into long, stiff fibers.<br><b>Why:</b> one single building block of the protein is different (valine instead of glutamate). It makes a sticky spot that shows only when the oxygen is gone.<br><b>Good to know:</b> with one changed gene (<b>sickle cell trait</b>) people are nearly always healthy. The disease needs two.<br><b>What the tests show:</b> <table class="cmp"><thead><tr><th>Person</th><th>HbS</th><th>HbA</th></tr></thead><tbody><tr><th>Healthy</th><td data-h="HbS">0</td><td data-h="HbA">About 97%</td></tr><tr><th>Trait</th><td data-h="HbS">35 to 45%</td><td data-h="HbA">55 to 65%</td></tr><tr><th>Disease (SS)</th><td data-h="HbS">80 to 95%</td><td data-h="HbA">0</td></tr></tbody></table> <b>With the trait:</b> problems only at great height, with extreme effort in heat, and with blood in the eye. It can be passed on: two carriers have a 1 in 4 chance of an ill child.'},
@@ -1098,7 +1098,7 @@
   });
 
   S({
-    id: 'dkacell', src: [['US and European consensus on diabetic emergencies, 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/'], ['2024 consensus on diabetic emergencies in detail', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900/']], title: 'Diabetic ketoacidosis, from the inside of the cell', lv: 'Cell', group: 'Acid-base',
+    id: 'dkacell', unc: '3% saline dose', src: [['US and European consensus on diabetic emergencies, 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/'], ['2024 consensus on diabetic emergencies in detail', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900/']], title: 'Diabetic ketoacidosis, from the inside of the cell', lv: 'Cell', group: 'Acid-base',
     kw: /DKA|ketoacidosis|ketone|insulin|beta-hydroxybutyrate|HHS|hyperglycaem|hyperglycem|osmotic diuresis/i,
     steps: [
       {t: 'Sugar outside, hunger inside', d: '<b>What you see:</b> the blood above the cell wall is full of sugar (yellow), 504 mg/dL. The blue-gray doors are shut and the muscle cell below gets almost none.<br><b>Why:</b> <b>insulin</b> is the key that opens these doors. Without it the cell starves in the middle of plenty, and the liver makes even more sugar because it believes that you are fasting.<br><b>At the bedside:</b> thirst, much urine and weight loss over days. In about a third of young people with type 1 diabetes this is the first sign of the disease.<br><b>How the doors work:</b> they are called GLUT4 and exist in muscle and fat. The brain and the liver have others that need no insulin.<br><b>Definition of DKA:</b> glucose 200 mg/dL or more (or known diabetes), ketones 3.0 mmol/L or more, and a pH below 7.3 or a bicarbonate below 18.'},

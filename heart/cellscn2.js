@@ -155,7 +155,7 @@ window.HeartEP4 = window.HeartEP4 || (() => { const RA = 'M150 310L185 255 235 2
     return {av: P(470, 326), sa: P(236, 200), his: P(442, 385), la: P(585, 230), ra: P(330, 200), pv: P(550, 158), lv: P(570, 600), rv: P(270, 560), scar: P(626, 636), tip: P(388, 728), acc: P(676, 420), loop: loop ? P(...loop[3]) : null, lbb: P(478, 620), pur: P(640, 700), beats: S.b, rate: hr}; }; })();
 window.HeartAF4 = (G, x, y, w, o = {}) => window.HeartEP4(G, x, y, w, Object.assign({}, o, {mode: 'af'}));
 // heart block and pacing on the opened heart (HeartEP4 above)
-S.push({id: 'conduct', sim: 'heart', lv: 'Organ', title: 'Heart block: where the signal stops', zin: 'myo-ap', zout: 'mi-organ',
+S.push({id: 'conduct', unc: 'epinephrine infusion, dopamine dose', sim: 'heart', lv: 'Organ', title: 'Heart block: where the signal stops', zin: 'myo-ap', zout: 'mi-organ',
   kw: /heart block|\bav block|atrioventricular block|mobitz|wenckebach|bundle branch|pacemaker|\bpacing\b|sick sinus|sinus pause|escape rhythm|bradycardia/i,
   src: [['ACC/AHA/HRS bradycardia and conduction delay guideline, 2018', 'https://pubmed.ncbi.nlm.nih.gov/30412709/'],
         ['AHA adult advanced life support guideline, 2025', 'https://pubmed.ncbi.nlm.nih.gov/41122884/'],

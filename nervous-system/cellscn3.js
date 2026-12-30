@@ -2,7 +2,7 @@
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
-S.push({id: 'ms-plaque', sim: 'nervous-system', own: 1, lv: 'Cell', title: 'Multiple sclerosis: the insulation is stripped, patched, then the fiber is lost', zin: null, zout: null,
+S.push({id: 'ms-plaque', unc: 'oral steroid pulse', sim: 'nervous-system', own: 1, lv: 'Cell', title: 'Multiple sclerosis: the insulation is stripped, patched, then the fiber is lost', zin: null, zout: null,
   kw: /multiple sclerosis|\bms\b|demyelin|optic neuritis|lhermitte|internuclear|plaque|ocrelizumab|natalizumab/i,
   src: [['McDonald criteria, 2024 revision', 'https://pubmed.ncbi.nlm.nih.gov/40975101/'], ['Oral or IV steroids for relapses, Cochrane 2009', 'https://pubmed.ncbi.nlm.nih.gov/19588409/'], ['Ocrelizumab trials OPERA I and II, 2017', 'https://pubmed.ncbi.nlm.nih.gov/28002679/']],
   steps: [
@@ -33,7 +33,7 @@ S.push({id: 'ms-plaque', sim: 'nervous-system', own: 1, lv: 'Cell', title: 'Mult
     G.readout(790, 170, 200, [['Signal ' + (block && tx < .5 ? 'blocked' : pat > .5 ? 'back, but slower' : bare > .4 ? 'slowed' : 'fast'), block && tx < .5 ? '#ff6060' : bare > .4 || pat > .5 ? '#ffb03a' : '#5fe08a'], [['Healthy', 'Day 1', 'Days', 'Months and years'][G.step], '#cfdbe4']], 14);
   }});
 
-S.push({id: 'dysreflexia', src: [['NIH DailyMed drug label: labetalol', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b17a7b3a-e7a5-4987-ae85-ad970e7540c7']], sim: 'nervous-system', own: 1, lv: 'Organ', title: 'Autonomic dysreflexia: a full bladder drives the pressure up', zin: 'cord-organ', zout: null,
+S.push({id: 'dysreflexia', unc: 'doses in autonomic dysreflexia', src: [['NIH DailyMed drug label: labetalol', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b17a7b3a-e7a5-4987-ae85-ad970e7540c7']], sim: 'nervous-system', own: 1, lv: 'Organ', title: 'Autonomic dysreflexia: a full bladder drives the pressure up', zin: 'cord-organ', zout: null,
   kw: /dysreflexia|\bt6\b|full bladder|neurogenic bladder|blocked catheter|nitropaste/i,
  
   steps: [

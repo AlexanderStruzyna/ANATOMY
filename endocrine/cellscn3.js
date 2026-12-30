@@ -2,7 +2,7 @@
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
-S.push({id: 'pth-cal', sim: 'endocrine', own: 1, lv: 'Organ', title: 'Parathyroid hormone and calcium: when one gland will not switch off', zin: null, zout: null,
+S.push({id: 'pth-cal', src: [['NIH DailyMed drug label: calcitonin', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26caf31f-7f7c-48a8-a1ac-35d2ceefda2b']], sim: 'endocrine', own: 1, lv: 'Organ', title: 'Parathyroid hormone and calcium: when one gland will not switch off', zin: null, zout: null,
   kw: /parathyroid|\bpth\b|hypercalc|calcium|cinacalcet|kidney stone|hungry bone/i,
  
   steps: [
