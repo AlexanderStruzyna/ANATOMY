@@ -3,7 +3,7 @@ import * as LES from './lesion3d.js?v=800';
 import * as __C from './core.js?v=800'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=806';
 import {RX, DX} from './explain.js?v=800';
-import {SCEN, GROUPS} from './scen.js?v=806';
+import {SCEN, GROUPS} from './scen.js?v=828';
 import {PT} from './patients.js?v=802';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
@@ -16,7 +16,7 @@ import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=800';
 import * as FLOW from './flow.js?v=800';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=800';
 import {IMG} from './images.js?v=800';
-import {STUDY} from './study.js?v=800';
+import {STUDY} from './study.js?v=828';
 import * as L3 from './leads3d.js?v=806';
 import {PEARL, together} from './pearls.js?v=800';
 import {LEADDIR, leadOf} from './rhythm.js?v=806';
