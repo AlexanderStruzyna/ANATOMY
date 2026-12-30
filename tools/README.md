@@ -294,6 +294,43 @@ color (a mark, a clot) stays. `vesseltree.js` gives the direction of the wall (`
 A skin that is fully solid must not be `transparent` for three.js: otherwise the depth shade (section 7 of `real3d.js`) comes from the organs under it and shows on it as fine dark scratches. The four body
 simulators switch it together with the opacity. Needle-shaped triangles hardly count in `normals()` of `tools/fine/worker-src.js`: one of them turned a point by 30 degrees and made a bright fleck.
 
+## The brain simulator (brainlook.js, brainves.js, brainbase.js, tools/brain/)
+
+What the page is made of, besides `brain.mpk` (the shape of cerebrum, cerebellum and brainstem):
+
+| file | holds | made by |
+| --- | --- | --- |
+| `brainves.js` | course and width of every named vessel, 0.001 cm steps | `emit.py` |
+| `brainnet.bin` | about 12,000 fine arteries and veins of the pia (ribbons that turn toward the eye) | `emit.py` |
+| `brainbase.js` | cranial nerves with every rootlet (table), chiasm, pituitary, sinuses (smooth bodies from simple shapes) | `mkbase.py` from `brainbase.src.js` + `nerves.py` |
+| `brainskin.bin` | distance to the closed outline: where the membrane spans a groove | `skin.py` |
+| `brainmap.bin` | which artery and which vein serve every point, so that the page does not work it out at every start | `map.mjs` |
+| `brainlook.js` | how all of this is drawn: closed vessel walls, moving blood, membrane, folds of the cerebellum | by hand |
+
+Rules:
+
+- The arteries follow the grooves they are named for (`courses.py`: landmarks; `route.py`: the easiest way between them along the grooves), the vessels of the base lie in the free space under the brain
+  (`under.py`), nerves run from the brainstem to their hole in the skull (`nerves.py`). `outside.py` lists inner parts that poke out of the brain.
+- `BL.course(e)` hands a vessel its real course. A vessel without one keeps the old line in the drawing frame, which `warp()` bends into the model. Geometry that is already in the frame of the model carries
+  `geometry.userData.real = 1`, so that `warpGeo` leaves it alone.
+- The surface is the tissue `pia` of `real3d.js` (`tex/pia_c.webp`, `pia_r.webp`, made by `tools/tex/gen.py`); `kinds` in the `SIMS` table of `real3d.js` gives a simulator its own shade of a tissue (nerves and glands here).
+- Colors are written as they show on the screen: three.js r128 without color management. The lamps turn with the camera (`LAMPS`), so the right half and the underside get the same light.
+- What a cut takes away: `BL.wedge(true)` for the pie wedge, `CLIPS` for the flat cuts. Every new material that is cut needs `clippingPlanes: CLIPS`.
+- In light mode the net shows only its thicker threads and is blended (`edge()` in `brainlook.js`).
+
+Making it anew (Python with numpy, scipy, scikit-image; `BRAIN_WORK` = a folder for 1 GB of fields; order matters):
+
+    cd tools/brain; export BRAIN_WORK=/tmp/brain-work
+    git show a27f9e7:brain-sim/brain.bin > $BRAIN_WORK/brain0.bin      # the scan before its grooves were closed
+    python3 plump.py $BRAIN_WORK/cer2.npy <half gap> <from> <to> <lip> <depth>; python3 outline.py $BRAIN_WORK/cer2.npy; python3 grooves.py
+    python3 smooth.py; python3 foldaxis.py; python3 cord.py; python3 fields.py; python3 put.py $BRAIN_WORK/{cer2,cb1,bs1}.npy       # writes brain.bin
+    python3 under.py; python3 cereb.py; python3 half.py R & python3 half.py L; wait; python3 twigs.py R & python3 twigs.py L; wait; python3 twigsc.py
+    python3 emit.py; python3 nerves.py; python3 mkbase.py; python3 skin.py
+    cd ..; node brainpack.mjs; NODE_PATH=$(npm root -g) node brain/map.mjs http://127.0.0.1:8123      # with the repository served there
+
+Then raise `?v=` of what changed in `brain-sim/index.html` (`brain.mpk` stands there three times: preload, loader, and `brain.bin` as the way out). `map.mjs --check` says whether the map still fits; if it does not, the
+page notices and works it out itself (1 to 2 s slower).
+
 ## The heart (heart3d.js, heart/valves3d.js, tools/heart/)
 
 The model in `heart/heart.bin` is built from the original scan of BodyParts3D by `tools/heart/run.sh` (about 6 minutes; the order of the steps and what

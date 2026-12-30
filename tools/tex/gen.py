@@ -19,11 +19,11 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tex'
 
 RIM = 16
 FLAT = ('clot', 'organ', 'bone', 'vessel')
-HALF = ('wall',)                                            # fine drawing in the color, a relief of half that size
+HALF = ('wall', 'pia')                                            # fine drawing in the color, a relief of half that size
 # how finely each relief is stored: a tenth of it may get lost, flat ones need more care than rough ones
-FINE = dict(muscle=76, tendon=80, bone=78, cartilage=93, fat=76, organ=88, gland=80, gut=84, mucosa=78, brain=84, vessel=90, wall=74, nerve=82, skin=70, lung=80, membrane=84, heart=88, clot=92)
+FINE = dict(muscle=76, tendon=80, bone=78, cartilage=93, fat=76, organ=88, gland=80, gut=84, mucosa=78, brain=84, pia=84, vessel=90, wall=74, nerve=82, skin=70, lung=80, membrane=84, heart=88, clot=92)
 
-LESS = dict(wall=82)                                         # quality of the color picture, 95 if not named here
+LESS = dict(wall=82, pia=84)                                         # quality of the color picture, 95 if not named here
 
 def save(kind, C, H, O, slope, qn=92):
     os.makedirs(OUT, exist_ok=True)
@@ -235,6 +235,19 @@ def brain(n=N, s=101):
     O = np.clip(np.maximum(art, capb), 0, 1)                           # arteries and capillary blush: second colour
     return C, H, O, 1.6
 
+def pia(n=1024, s=131):
+    """surface of the living brain (brain simulator, where the vessels down to 0.2 mm are real shapes): glassy smooth, with the last fine twigs of the pia,
+    each a small winding tree of its own, tiny dots where they dive into the cortex, and an uneven blush"""
+    r = rng(s); px = n / 40.0                                             # points per millimeter
+    A = colony(r, 40.0, 81, 1.08, 5.0, step=0.22, jitter=0.55, tip=0.023); V = colony(r, 40.0, 26, 2.1, 7.0, step=0.28, jitter=0.45, tip=0.028)
+    grow = lambda L: lines(n, [(x * px, y * px, w * px, 1.0) for x, y, w in L]); a = grow(A); v = grow(V)
+    e = [(x[-1] * px, y[-1] * px) for x, y, w in A if w[-1] < 0.015][::3]; d = lines(n, [(np.array([x, x + 1.0]), np.array([y, y + 0.5]), 0.05 * px, 1.0) for x, y in e])
+    cloud = field(n, power(2.6, 1, 7), s + 1); blot = field(n, power(2.2, 3, 26), s + 2); soft = field(n, power(2.4, 4, 40), s + 3)
+    H = cloud * 0.25 + soft * 0.30 + blur(a, 2.0) * 0.28 + blur(v, 2.4) * 0.34
+    C = tint(n, cloud * 0.020 + blot * 0.014, warm=blot * 0.02, red=cloud * 0.025 + blot * 0.030 + blur(a, 14) * 0.25)
+    C = C * (1 - (np.clip(np.maximum(a, d * 0.8), 0, 1) * 0.80)[..., None] * np.array([0.26, 0.74, 0.70])) * (1 - (np.clip(v, 0, 1) * 0.72)[..., None] * np.array([0.56, 0.64, 0.42]))
+    return C, H, np.zeros((n, n)), 1.1
+
 def vessel(n=N, s=111):
     """outer coat of an artery or vein as it lies in the body: a smooth wall under loose, pale connective tissue that runs
     along it in wisps, a few vasa vasorum and an uneven colour (a plain even tube reads as plastic)"""
@@ -384,7 +397,7 @@ def clot(n=N, s=171):
     return C, H, O, 1.7
 
 KINDS = dict(muscle=muscle, tendon=tendon, bone=bone, cartilage=cartilage, fat=fat, organ=organ, gland=gland, gut=gut, mucosa=mucosa,
-             brain=brain, vessel=vessel, wall=wall, nerve=nerve, skin=skin, lung=lung, membrane=membrane, heart=heart, clot=clot)
+             brain=brain, pia=pia, vessel=vessel, wall=wall, nerve=nerve, skin=skin, lung=lung, membrane=membrane, heart=heart, clot=clot)
 
 if __name__ == '__main__':
     want = sys.argv[1:] or list(KINDS)
