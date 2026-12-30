@@ -6,12 +6,13 @@ import {closer} from '../fitview.js?v=1';
 import {smooth} from '../lump.js?v=1';
 import * as THREE from './three.module.min.js';
 import * as H3 from '../heart3d.js?v=4';
+import * as VK from '../vesselkit.js?v=1';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=800';
+import {OrbitControls} from './OrbitControls.js?v=801';
 export {THREE};
 
 export const S = {parts:[], byId:{}, glands:{}, lines:{}, anchors:{}, layer:{}, listeners:{}, see:2, sex:'m', t:0, flows:[], labelsOn:true, focus:false, state:{}};
@@ -87,6 +88,8 @@ function mats() {
   MAT.uro = phys({color:0xd8b04a, roughness:0.4, clearcoat:0.4, transparent:true, opacity:0.5, depthWrite:false}, 'organ');
   MAT.male = phys({color:0xd3a0a0, roughness:0.45, clearcoat:0.3, transparent:true, opacity:0.6, depthWrite:false}, 'organ');
   MAT.art = new THREE.MeshPhysicalMaterial({color:0xb42318, roughness:0.32, clearcoat:0.7, transparent:true, opacity:0.75});
+  MAT.pa = new THREE.MeshPhysicalMaterial({color:0x4f4a96, roughness:0.35, clearcoat:0.6});     // pulmonary trunk and arteries: blue blood
+  MAT.pv = new THREE.MeshPhysicalMaterial({color:0xb04a46, roughness:0.35, clearcoat:0.6});     // pulmonary veins: red blood
   MAT.vein = new THREE.MeshPhysicalMaterial({color:0x3d3a8a, roughness:0.35, clearcoat:0.6, transparent:true, opacity:0.7});
   MAT.stalk = phys({color:0xd99aa6, roughness:0.45}, 'gland');
   MAT.duct = new THREE.MeshPhysicalMaterial({color:0xf3e6b0, roughness:0.3, clearcoat:0.6});
@@ -108,13 +111,13 @@ function glandMat(col, opacity = 1) {
 }
 // part class -> layer
 const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', eye:'bone', muscle:'muscle', brain:'brain', deep:'brain', csf:'brain', nerve:'nerve', cart2:'chest', lung:'chest', heart:'chest',
-  organ:'abd', gut:'abd', kidney:'uro', uro:'uro', male:'repro', repro:'repro', breast:'repro', art:'ves', vein:'ves', gland:'gland', para:'gland', duct:'gland'};
+  organ:'abd', gut:'abd', kidney:'uro', uro:'uro', male:'repro', repro:'repro', breast:'repro', art:'ves', vein:'ves', pa:'chest', pv:'chest', gland:'gland', para:'gland', duct:'gland'};
 
 // ---------------- setup ----------------
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=800').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=801').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -151,16 +154,16 @@ function resize() {
 
 // ---------------- loading ----------------
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=3')).json();
+  const [meta, vkt] = await Promise.all([fetch('meta.json?v=4').then(r => r.json()), VK.tree('../vascular/')]); VKT = vkt;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=800')).unpackMesh('endo.mpk?v=4', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=801')).unpackMesh('endo.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
-    try { res = await fetch('endo.bin?v=3'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
+    try { res = await fetch('endo.bin?v=4'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
     if (!res) {   // the same pack as text, for hosts that cannot serve .mpk or .bin files
-      onProgress(0.2); const b64 = (await import('./endobin.js?v=3')).default; onProgress(0.6);
-      buf = await (await import('./meshpack.js?v=800')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+      onProgress(0.2); const b64 = (await import('./endobin.js?v=4')).default; onProgress(0.6);
+      buf = await (await import('./meshpack.js?v=801')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
       if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
     }
     const total = res && +res.headers.get('content-length') || 3720000;
@@ -182,6 +185,7 @@ export async function load(onProgress) {
     S.parts.push({...p, geo:g, attr});
   }
   S.anchors = meta.anchors;
+  if (VKT) S.parts = S.parts.filter(p => !VTREE.hide.has(p.id));     // the carotid, jugular and renal artery stubs of the model: the tree draws them whole
   build(meta.lines);
   onProgress(1);
   applyLayers(); emit('loaded');
@@ -211,7 +215,9 @@ function build(lines) {
     root.add(m); S.byId[p.id] = p;
     if (p.g) (S.glands[p.g] ||= []).push(p);
   }
+  const tree = VKT ? buildVessels(lines) : null;     // the vessels as branches of one joined wall (vesselkit.js); the straight tubes below only when the tree cannot be had
   for (const [k, L] of Object.entries({...lines, ...EXTRA_LINES})) {
+    if (tree && (L.c === 'art' || L.c === 'vein')) continue;
     const pts = L.pts.map(V3), curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
     const g = new THREE.TubeGeometry(curve, Math.max(16, pts.length * 10), L.r, 10, false);
     const mat = L.c === 'stalk' ? MAT.stalk : L.c === 'nerve' ? MAT.nerve : L.c === 'art' ? MAT.art : L.c === 'bile' ? MAT.bile : MAT.vein;
@@ -221,6 +227,32 @@ function build(lines) {
     m.userData.part = p; root.add(m); S.parts.push(p); S.lines[k] = p; S.byId[k] = p;
   }
   buildNuclei(); buildParaganglia();
+}
+// The vessels around the glands: the branching tree of the vessels simulator (vesselkit.js, vascular/vessels.json), grown out of this body's own aorta,
+// subclavian, brachiocephalic, renal and splanchnic vessels (ghosts: their course places the roots, the model's meshes stay). The carotids, jugulars and renal
+// arteries of the model are short stubs and are drawn whole by the tree instead. The sticks of meta.json and EXTRA_LINES that the tree has (thyroid, adrenal,
+// phrenic, hepatic, splenic) are left to it; the pituitary vessels and the inferior suprarenal arteries are this simulator's own and join the same wall.
+let VKT = null;
+const cutAt = y => v => { const i = v.pts.findIndex(p => p[1] > y); if (i > 1) { v.pts = v.pts.slice(0, i); v.r = v.r.slice(0, i); } };
+const VTREE = {
+  draw:['cca_R', 'cca_L', 'eca_R', 'eca_L', 'ica_R', 'ica_L', 'ij_R', 'ij_L', 'iju_R', 'iju_L', 'tct_R', 'tct_L', 'stha_R', 'stha_L', 'itha_R', 'itha_L', 'sthv_R', 'sthv_L', 'ra_R', 'ra_L',
+    'msra_R', 'msra_L', 'adrv_R', 'adrv_L', 'iphr_R', 'iphr_L', 'cha', 'pha', 'gda', 'spa', 'lga', 'dpan'],
+  ghosts:['asc', 'arch', 'desc', 'bct', 'sub_R', 'sub_L', 'svc', 'bcv_R', 'bcv_L', 'ivc', 'rv_R', 'rv_L', 'celiac'],
+  hide:new Set(['FMA3941', 'FMA4058', 'FMA4754', 'FMA4762', 'FMA14752', 'FMA14753']),
+  alias:{staR:'stha_R', staL:'stha_L', itaR:'itha_R', itaL:'itha_L', mtvR:'sthv_R', mtvL:'sthv_L', advR:'adrv_R', advL:'adrv_L', msaR:'msra_R', msaL:'msra_L', ipaR:'iphr_R', ipaL:'iphr_L', splA:'spa', cha:'cha', pha:'pha', gda:'gda'},
+  edit:{ica_R:cutAt(151), ica_L:cutAt(151)}       // the carotid siphon beside the pituitary is this simulator's own line (EXTRA_LINES ica), it goes on from the tree's artery
+};
+function buildVessels(lines) {
+  const own = [];
+  for (const [k, L] of Object.entries({...lines, ...EXTRA_LINES})) if ((L.c === 'art' || L.c === 'vein') && !VTREE.alias[k]) own.push({k, n:L.n, kind:L.c, pts:L.pts, r:L.r, c:L.c});
+  let out; try { out = VK.build(THREE, VKT, {own, draw:VTREE.draw, ghosts:VTREE.ghosts, edit:VTREE.edit, bold:r => r * (1 + 0.6 * clamp((0.36 - r) / 0.3, 0, 1))}); } catch (e) { console.warn('vessel tree', e); return null; }
+  for (const {v, geo} of out) {
+    const c = v.kind === 'a' ? 'art' : 'vein', m = new THREE.Mesh(geo, c === 'art' ? MAT.art : MAT.vein);
+    const p = {id:v.k, n:v.name, c, line:true, mesh:m, g:null, sub:null, layer:'ves', centre:geo.boundingBox.getCenter(new THREE.Vector3()), size:geo.boundingBox.getSize(new THREE.Vector3()).length(), ves:v};
+    m.userData.part = p; root.add(m); S.parts.push(p); S.lines[v.k] = p; S.byId[v.k] = p;
+  }
+  for (const [old, k] of Object.entries(VTREE.alias)) if (S.byId[k] && !S.byId[old]) { S.lines[old] = S.byId[k]; S.byId[old] = S.byId[k]; }      // the old keys of the sticks still name a vessel
+  return out;
 }
 // vessels, nerves and ducts drawn from standard anatomy around the glands (cm, body coordinates: x patient's left,
 // y up, z forward), placed against the BodyParts3D organs of this body

@@ -289,6 +289,31 @@ color (a mark, a clot) stays. `vesseltree.js` gives the direction of the wall (`
 - What a person wears (tourniquet, pelvic binder, needle in the shin): `vascular/wear3d.js` lays a strap around the outline of the skin at its height.
 - Step pictures of the nerve simulator: `vline()` in `nervous-system/stageobj.js` draws a vessel with its wall and moving blood, gray and empty behind a block.
 
+### The vessels of the hormone, digestive and reproductive simulators (vesselkit.js, 2026-12-30)
+
+Until now these three drew their thyroid, adrenal, mesenteric, portal and pelvic vessels as straight tubes with blunt ends that floated beside their trunks. `vesselkit.js` (root) draws them as branches
+of one joined wall with the same planner as the vessels simulator (`vesseltree.js`: `plan`, `samples`, `tube`), grown out of the simulator's own meshes of the aorta, cava, iliac and renal vessels:
+
+- `VK.tree(base)` fetches `vascular/vessels.json` once (null when it cannot be had: every simulator then falls back to its old straight tubes, `buildVesselSticks()` and the stick loop in `build()`).
+- `VK.build(THREE, by, {own, draw, ghosts, edit, bold, snap})`: `draw` = keys of the tree drawn here, `ghosts` = keys whose course only places the roots (the simulator's own mesh stays; `v.stiff`, the
+  planner does not bend them), `own` = the simulator's hand-placed vessels `{k, n, kind 'a'|'v'|'p', pts, r, parent, dir, e, ...}`. Returns `[{v, geo}]`; `geo` carries `aC` and `r3dAx` for the wall shader.
+- The trunk of an own vessel: named (`parent: 'iia_L'`), or found: the nearest vessel of its family (arteries; veins and portal veins) whose wall one of its ends touches within `snap` cm (1.2; the
+  reproductive simulator uses 2). Another own vessel counts as a trunk only when it is clearly wider (`1.25 x`): two of one width took each other as parent and both vanished (the two hypophyseal portal
+  veins). The course is led to the trunk's middle line (`nearest`), so the planner can make a real root. `parent: null` = a free vessel (the marginal artery of the colon).
+- `v.n` is the number of samples once planned; the name lives in `v.name`.
+- Hormones (`endocrine/core.js`, `VTREE`): 32 tree vessels (carotids, jugulars, thyroid, renal, adrenal, phrenic, hepatic, splenic, gastric, pancreatic) plus the pituitary vessels and the inferior
+  suprarenal arteries of the simulator; the tree's ICA is cut at y 151 and the simulator's own carotid siphon goes on from it (`edit`). The model's stubs of the carotids, jugulars and renal arteries are
+  hidden (`VTREE.hide`); old stick keys (`staR`, `msaL` ...) still name the tree vessel (`VTREE.alias`), because `ui.js` lists use them.
+- Digestive (`digestive/core.js`, `VNAME`, `VTREE`): 54 tree vessels of the gut and the neck in place of 40 sticks, named as the cases know them (`userData.key`), and `bowelArcades()`: from the
+  superior mesenteric artery (`VKT.sma2`) a feeding artery to every second loop of the small bowel (`lm.cl_jej`, `lm.cl_ile`), which forks into an arcade 2 cm inside the loop with vasa recta into the
+  wall, and a vein back into `smv2`; about 190 vessels, 0.15 s. The paraumbilical vein is led from the umbilicus into the left portal vein.
+- Reproductive (`reproductive/core.js`, `VPARENT`, `VGHOSTS`, `VDRAW`): the 50 own vessels of `lines.js` with named trunks (the testicular artery had taken the ovarian artery, the penile arteries the
+  vaginal artery), the renal vessels from the tree for the left gonadal vein. Ligament and nerve tubes get round closed ends (`capped()`); they showed as open pipes.
+- The great vessels at the heart of the hormone and digestive models: `tools/heart/greatves.mjs` copies the pulmonary trunk, arteries and veins of `vascular/vasc.bin` (made lighter) and, for the
+  digestive model, the ascending aorta, arch, trunk, superior vena cava and brachiocephalic veins of `endo.bin`; then pack both models anew and raise their version numbers (it prints the commands).
+- `stamp.py`: a bare `import './x.js?v=..'` (no `from`) was not stamped; `tools/check_stamps.py` finds such a case.
+- Not measured on a real phone or on the Mac.
+
 ### Solid skin
 
 A skin that is fully solid must not be `transparent` for three.js: otherwise the depth shade (section 7 of `real3d.js`) comes from the organs under it and shows on it as fine dark scratches. The four body
