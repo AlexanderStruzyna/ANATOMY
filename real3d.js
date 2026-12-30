@@ -336,7 +336,7 @@
     '    vec3 blood = mix( mix( R3S( 0.660, 0.045, 0.070 ), R3S( 0.590, 0.115, 0.105 ), sm ), mix( R3S( 0.285, 0.245, 0.395 ), R3S( 0.235, 0.195, 0.345 ), big ), v );\n' +
     '    vec3 coat = mix( mix( mix( R3S( 0.790, 0.440, 0.450 ), R3S( 0.835, 0.560, 0.500 ), sm ), R3S( 0.900, 0.760, 0.675 ), big ), mix( R3S( 0.590, 0.540, 0.640 ), R3S( 0.670, 0.610, 0.680 ), big ), v );\n' +
     '    vec3 w = mix( blood, coat, m ) * ( 0.90 + 0.20 * n0 ) * pow( clamp( h / mix( 0.62, 0.24, v ), 0.35, 1.5 ), 0.3 );\n' +
-    '    float fat = smoothstep( 0.60, 0.74, 0.62 * n0 + 0.38 * n1 ) * smoothstep( 0.2, 0.6, vR3dO ) * mix( 0.85, 0.35, v ); r3vf = fat * k;\n' +
+    '    float fat = smoothstep( 0.60, mix( 0.74, 0.86, v ), 0.62 * n0 + 0.38 * n1 ) * smoothstep( 0.2, 0.6, vR3dO ) * mix( 0.85, 0.30, v ); r3vf = fat * k;\n' +
     '    w = mix( w, R3S( 0.900, 0.765, 0.500 ) * ( 0.82 + 0.3 * n2 ), fat );\n' +
     '    diffuseColor.rgb = mix( c, w, 0.86 * k ); r3vp = mix( diffuseColor.rgb * 1.15, mix( R3S( 0.950, 0.870, 0.800 ), R3S( 0.800, 0.770, 0.840 ), v ), 0.65 * k );\n' +
     '  }\n#endif\n';
@@ -586,7 +586,7 @@
     // the two would then ask each other forever ("Maximum call stack size exceeded" on every picture).
     w.toString = function () {
       if (busy) return String(s.orig); busy = true;    // asked from inside its own answer (a name that reads the hook): the hook underneath
-      try { return (s.keyFn ? s.keyFn.call(m) : String(s.orig)) + '|' + (ON ? TAG + (GEN || '') + (look() ? 'L' : 'S') + (GAMMA ? 'g' : '') + (s.K && s.K.uH ? s.K.uP ? 'b' : 'm' : '') : ''); }
+      try { return (s.keyFn ? s.keyFn.call(m) : String(s.orig)) + '|' + (ON ? TAG + (GEN || '') + (look() ? 'L' : 'S') + (GAMMA ? 'g' : '') + (s.K && s.K.uH ? s.K.uP ? 'b' : 'm' : '') + (s.K && s.K.d.ves ? 'v' : '') : ''); }
       finally { busy = false; }
     };
     s.kf = function () { return w.toString(); }; s.kf.__r3d = s;
