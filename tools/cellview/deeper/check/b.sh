@@ -1,0 +1,4 @@
+# b.sh file : lines "SOURCE @ regex @ label". SOURCE = PMCID or "dm:drug name[:title filter]" (NIH DailyMed label). Appends to tools/cellview/deeper/check/.cache/checked.tsv
+while read -r line; do [ -z "$line" ] && continue; id=${line%% @ *}; rest=${line#* @ }; re=${rest%% @ *}; lab=${rest#* @ }
+ case "$id" in dm:*) d=${id#dm:}; r=$(bash tools/cellview/deeper/check/dm.sh "${d%%:*}" "$re" 1 ${W:-70} "$( [ "$d" != "${d#*:}" ] && echo "${d#*:}")");; *) r=$(bash tools/cellview/deeper/check/g.sh $id "$re" 1 ${W:-70});; esac
+ if echo "$r" | grep -q "^  + "; then echo "OK $lab: $(echo "$r" | cut -c5-${C:-170})"; printf 'OK\t%s\t%s\n' "$id" "$lab" >> tools/cellview/deeper/check/.cache/checked.tsv; else echo "?? $lab ($id)"; printf '??\t%s\t%s\n' "$id" "$lab" >> tools/cellview/deeper/check/.cache/checked.tsv; fi; done < "$1"

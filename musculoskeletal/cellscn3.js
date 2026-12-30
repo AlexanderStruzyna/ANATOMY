@@ -2,9 +2,9 @@
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
-S.push({id: 'gout-joint', sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 'Gout: needles in the joint set off the alarm', zin: null, zout: null,
+S.push({id: 'gout-joint', src: [['NIH DailyMed drug label: allopurinol', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1ce96b87-323d-40b6-a40b-32821e00d94c']], sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 'Gout: needles in the joint set off the alarm', zin: null, zout: null,
   kw: /\bgout|urate|uric acid|podagra|tophus|tophi|allopurinol|febuxostat|colchicine/i,
-  src: [['American College of Rheumatology gout guideline, 2020', 'https://pubmed.ncbi.nlm.nih.gov/32391934/'], ['Gout and the NLRP3 inflammasome, review 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12479186/']],
+ 
   steps: [
     {t: 'More urate than the blood can hold', d: '<b>What you see:</b> the joint of the big toe, seen from the side. Urate is above 6.8, the point where it no longer dissolves.<br><b>Where it comes from:</b> mostly the <b>kidney</b> removes too little. Hydrochlorothiazide, furosemide, beer and sweet drinks raise it.<br><b>Good to know:</b> most people with high urate never get gout. Without attacks it needs no drugs.<br><b>Normal values:</b> urate 3.5 to 7.2 mg/dL in men and 2.6 to 6.0 in women before menopause.<br><b>Where it comes from:</b> two thirds from the breakdown of the body\'s own cells, one third from food (organ meats, shellfish, beer, fructose).<br><b>Drugs that lower it on the side:</b> losartan, SGLT2 drugs, fenofibrate.'},
     {t: 'Needles in silence', d: '<b>What you see:</b> fine needles lie on the cartilage. No pain.<br><b>Why the big toe:</b> it is cool there, and urate falls out more easily in the cold.<br><b>What can start an attack:</b> a night of drinking, surgery, dehydration, a knock, or <b>starting allopurinol</b>.<br><b>How they are seen:</b> under polarized light the needles shine yellow when they lie along the axis of the filter, and blue across it. The crystals of pseudogout (calcium pyrophosphate) are short rods with the opposite colors.<br><b>Where else:</b> the midfoot, ankle, knee, wrist, the elbow bursa. A first attack in the big toe makes up about half.'},
