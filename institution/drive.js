@@ -199,6 +199,10 @@ window.GuideDrive = (() => {
     };
     C.mode = mode => { const s = C.steps[C.now ?? 0]; if (mode !== '3d' && s && !s.pic) mode = '3d'; R.classList.toggle('g-3d', mode === '3d'); R.classList.toggle('g-pic', mode === 'pic'); R.classList.toggle('g-both', mode === 'both'); R.style.setProperty('--g3', '100%'); nudge(); setTimeout(nudge, 350); };
     C.replay = () => { const i = C.now; if (sim === 'surgery') return H.go(w, i, C); if (w.CaseWalk?.replay && H.go === walk.go) w.CaseWalk.replay(); else H.go(w, i, C); };
+    /** Slow motion for the beating heart (heart and vessels): the step picture, the 3D model and the strip together. The simulator opens a racing heart in slow motion by itself. */
+    { const V = sim === 'vascular' && [...d.querySelectorAll('button')].find(b => b.textContent.trim() === 'Slow motion'), W = sim === 'heart' && w.CaseWalk?.slow ? w.CaseWalk : null;
+      if (W) C.slow = { on: () => { const e = C.odd && d.querySelector('#ekspd'); return e ? +e.value < 1 : W.slowed; }, set: v => { W.slow(v); const e = d.querySelector('#ekspd'), t = v ? '0.2' : '1'; if (C.odd && e && e.value !== t) { e.value = t; e.dispatchEvent(new w.Event('change')); } } };
+      else if (V) C.slow = { on: () => V.getAttribute('aria-pressed') === 'true', set: v => { if (C.slow.on() !== v) V.click(); } }; }
     /** A view the simulator can show outside its cases (LIVE in live.js), such as a drain going in or a heart rhythm. */
     C.live = async o => { const X = window.LIVE[o.x], turn = C.turn = {}; eye?.stop(); if (C.hand) C.handsOff(); if (C.odd !== X) { C.alive(); C.now = null; if (id) w.CaseWalk?.close?.(); C.odd = X; C.mode('3d'); await C.busy; await wait(120); await X.open?.(w, d); } else C.mode('3d'); for (let i = 0; i < 14 && C.turn === turn; i++) { try { X.go(w, o.n, d); if (X.panel && (!R.classList.contains('g-do') || !d.querySelector('[data-gp]'))) dock(X); } catch (e) { if (i > 8) throw e; } await wait(700); if (!X.on || X.on(d)) return; } };   // again when the simulator was still starting
     C.alive = () => { const X = C.odd; C.odd = null; if (X?.panel) undock(X); try { X?.shut?.(w, d); } catch { /* closed already */ } };

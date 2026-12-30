@@ -146,9 +146,9 @@
     const fk0 = G.fk, rw = G._rw; G.fk = 1; G._rw = false;   // the monitor stays a flat screen   // the monitor sizes its own numbers from its box
     const c = G.ctx; c.save(); c.fillStyle = '#05080b'; c.strokeStyle = '#3a4a58'; c.lineWidth = 3; c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, 10) : c.rect(x, y, w, h); c.fill(); c.stroke();
     const tw = w * .62, row = h / 4, hr = Math.max(1, v.hr ?? 80), rr = v.rr || 14;
-    const ecg = u => { const ph = ((u * 3 * hr / 60 + G.t * hr / 60) % 1 + 1) % 1; if (v.flat) return Math.sin(u * 30) * .02; if (v.vf) return Math.sin(u * 47 + G.t * 9) * .35 + Math.sin(u * 23 - G.t * 5) * .25;
-      return ph < .05 ? Math.sin(ph / .05 * Math.PI) * .12 : ph > .16 && ph < .19 ? -.15 : ph >= .19 && ph < .22 ? 1 : ph >= .22 && ph < .25 ? -.3 : ph > .4 && ph < .55 ? Math.sin((ph - .4) / .15 * Math.PI) * .22 + (v.st || 0) : (ph > .25 && ph <= .4 ? (v.st || 0) * ease((ph - .25) / .05) : 0); };
-    const pl = u => { if (v.flat || v.vf) return 0; const ph = ((u * 3 * hr / 60 + G.t * hr / 60 - .1) % 1 + 1) % 1; return Math.max(0, Math.sin(ph * Math.PI * 1.6)) * (ph < .62 ? 1 : 0) * .8 * (v.pleth ?? 1); };
+    const own = !v.flat && !v.vf && REG.strip && cur ? REG.strip(G, hr, cur.id) : null;   // the heart simulator hands over this patient's own rhythm
+    const ecg = own ? own.ecg : u => v.flat ? Math.sin(u * 30) * .02 : v.vf ? Math.sin(u * 47 + G.t * 9) * .35 + Math.sin(u * 23 - G.t * 5) * .25 : G.beats(u * 3 + G.t - .2 * 60 / hr, hr, {st: v.st || 0});
+    const pl = own ? u => own.pleth(u) * .8 * (v.pleth ?? 1) : u => { if (v.flat || v.vf) return 0; const ph = ((u * 3 * hr / 60 + G.t * hr / 60 - .1) % 1 + 1) % 1; return Math.max(0, Math.sin(ph * Math.PI * 1.6)) * (ph < .62 ? 1 : 0) * .8 * (v.pleth ?? 1); };
     const rs = u => Math.sin((u * 3 * rr / 60 + G.t * rr / 60) * TAU) * .5;
     G.wave(x + 12, y + row * .75, tw, row * .5, ecg, '#5fe08a', 2.2);
     G.wave(x + 12, y + row * 1.9, tw, row * .6, pl, '#5fd0ff', 2.2);
@@ -364,7 +364,7 @@ html.cwsplit body{overflow:hidden}`;
 <div class="vm" role="group" aria-label="What to watch"><button type="button" class="v3" title="Small box: watch the 3D model act out the step">🧊 3D model</button><button type="button" class="vp" title="Show the animated picture of this step">🎞 Picture</button><button type="button" class="vt" title="Show the patient, the vital signs and the rest of the case menu on this half of the screen">📋 Patient, vitals</button></div>
 <div class="cww"><canvas></canvas><span class="lv"></span></div>
 <div class="ctl"><button type="button" class="bk" aria-label="Back">◀<span class="w"> Back</span></button><button type="button" class="pl" title="Play the steps automatically">▶ Auto</button><span class="dots"></span>
-<button type="button" class="lb lbx on" title="Show or hide the labels in the animation">Labels</button><span class="alhost"></span><button type="button" class="fw" title="Move the 3D model with each step (view, cut and treatment)" aria-label="3D follows">🧊<span class="w"> 3D follows</span></button><button type="button" class="rp" title="Play this step again, picture and 3D model together" aria-label="Replay">↻<span class="w"> Replay</span></button><button type="button" class="nx">Next ▶</button></div>
+<button type="button" class="lb lbx on" title="Show or hide the labels in the animation">Labels</button><span class="alhost"></span><button type="button" class="fw" title="Move the 3D model with each step (view, cut and treatment)" aria-label="3D follows">🧊<span class="w"> 3D follows</span></button><button type="button" class="slo" aria-pressed="false" title="Slow motion: the picture and the beating heart run at about a third of the real speed">Slow motion</button><button type="button" class="rp" title="Play this step again, picture and 3D model together" aria-label="Replay">↻<span class="w"> Replay</span></button><button type="button" class="nx">Next ▶</button></div>
 <div class="nar" aria-live="polite"></div><div class="grip" aria-hidden="true"></div>`;
     document.body.appendChild(pan);
     cv = pan.querySelector('canvas'); ctx = cv.getContext('2d');
@@ -403,7 +403,7 @@ html.cwsplit body{overflow:hidden}`;
     q('.fd').onclick = () => { pan.classList.toggle('fold'); q('.fd').textContent = pan.classList.contains('fold') ? '▢' : '–'; if (!pan.classList.contains('fold')) setTimeout(size, 30); };
     q('.bk').onclick = () => go(step - 1);
     q('.nx').onclick = () => go(step + 1);
-    q('.rp').onclick = replay;
+    q('.rp').onclick = replay; q('.slo').onclick = () => speed(rate === 1, true);
     q('.pl').onclick = () => { play = !play; playT = 0; q('.pl').classList.toggle('on', play); q('.pl').textContent = play ? '⏸ Pause' : '▶ Auto'; };
     q('.lb').onclick = () => { G.lab = !G.lab; q('.lb').classList.toggle('on', G.lab); };
     q('.fw').onclick = () => { follow = !follow; store('follow', follow ? '1' : '0'); q('.fw').classList.toggle('on', follow); if (follow) doSync(); else { REG.unfollow && REG.unfollow(); window.Walk3D && window.Walk3D.stop(); } ui(); };
@@ -420,19 +420,24 @@ html.cwsplit body{overflow:hidden}`;
   // {animation: width in picture units}, in REG.frame of a simulator (measured with every real step)
   let VW = W; const frame = s => { const w = fk1 > 1 && !document.documentElement.classList.contains('winside') && s && REG.frame && [REG.frame[s.anim]].map(f => typeof f === 'function' ? f(s.p || {}) : f)[0] || W; if (w === VW) return; VW = w; if (zoom) zoom.width(w); cv.parentElement.style.setProperty('--cwa', w + '/' + H); };
   let zoom = null, fk1 = 1;
+  // the time of the pictures. In slow motion it runs at SLOW of the real time; the simulator's own hook (REG.speed) slows its 3D model as well.
+  // A heart of 120 or more opens in slow motion (REG.fast) until the user has chosen.
+  const SLOW = .35; let vt = 0, vl = 0, rate = 1, chose = false;
+  const clock = () => { const n = performance.now(); if (vl) vt += (n - vl) * rate; else vt = n; vl = n; return vt; };
+  function speed(on, own) { clock(); if (own) chose = true; rate = on ? SLOW : 1; const b = pan && pan.querySelector('.slo'); if (b) { b.classList.toggle('on', !!on); b.setAttribute('aria-pressed', !!on); } try { REG.speed && REG.speed(on ? SLOW : 1); } catch (e) { console.warn('speed', e); } window.dispatchEvent(new CustomEvent('cwspeed', {detail: !!on})); }
   function size() {
     if (!cv) return; const r = {width: cv.parentElement.clientWidth, height: cv.parentElement.clientHeight}; if (r.width < 2 || r.height < 2) return;   // layout size: the box is turned sideways on phones when made bigger
     const shown = Math.min(r.width, r.height / .6), d = window.DrawView ? window.DrawView.ratio(r.width, r.height) : Math.min(2, window.devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d);
     fk1 = shown < 720 ? Math.min(1.75, (document.documentElement.classList.contains('winside') ? 1.15 : 0.95) * 720 / shown) : 1;
     if (cv.width === w && cv.height === h) return;
-    cv.width = w; cv.height = h; if (cur) try { draw(performance.now()); } catch (e) {}
+    cv.width = w; cv.height = h; if (cur) try { draw(clock()); } catch (e) {}
   }
   function load(id) {
     const w = made(id); if (!w || !w.steps?.length) return false;
-    if (zoom) zoom.reset(); cur = Object.assign({id}, w); try { window.Angio && window.Angio.addStep(cur); } catch (e) { console.warn('angiogram step', e); } step = 0; prev = null; fadeT = 1; t0 = stepT0 = performance.now(); playT = 0;
+    if (zoom) zoom.reset(); cur = Object.assign({id}, w); try { window.Angio && window.Angio.addStep(cur); } catch (e) { console.warn('angiogram step', e); } step = 0; prev = null; fadeT = 1; t0 = stepT0 = clock(); playT = 0;
     pan.querySelector('.tt').textContent = '🎬 ' + (w.title || 'Step by step');
     REG.reset && REG.reset(cur);
-    ui(); doSync(); return true;
+    ui(); doSync(); speed(chose ? rate < 1 : !!(REG.fast && REG.fast(id))); return true;
   }
   function show3d() {
     if (SPLIT.on || innerWidth > 600 || !follow || !window.__X3D) return; const c = window.__X3D.renderer.domElement, r = c.getBoundingClientRect();
@@ -440,11 +445,11 @@ html.cwsplit body{overflow:hidden}`;
   }
   function go(i) {
     if (!cur) return; i = clamp(i, 0, cur.steps.length - 1); if (i === step) return;
-    prev = cur.steps[step]; snapOn = false; fadeT = 0; step = i; stepT0 = performance.now(); playT = 0;
+    prev = cur.steps[step]; snapOn = false; fadeT = 0; step = i; stepT0 = clock(); playT = 0;
     ui(); show3d(); clearTimeout(syncTimer); window.Walk3D && window.Walk3D.hide && window.Walk3D.hide(); syncTimer = setTimeout(doSync, 60);
   }
   // play the step again from its start, in the picture and in the 3D model together
-  function replay() { if (!cur) return; prev = null; fadeT = 1; stepT0 = performance.now(); playT = 0; clearTimeout(syncTimer); doSync(); }
+  function replay() { if (!cur) return; prev = null; fadeT = 1; stepT0 = clock(); playT = 0; clearTimeout(syncTimer); doSync(); }
   function doSync() { if (!follow || !cur || !REG.sync) return; try { REG.sync(cur.steps, step, cur); } catch (e) { console.warn('casewalk sync', e); } if (REG.own3d) return; try { window.Walk3D && window.Walk3D.step(cur.steps[step], step, cur.steps.length, cur.title); } catch (e) {} }
   function ui() {
     const q = s => pan.querySelector(s), s = cur.steps[step];
@@ -463,7 +468,8 @@ html.cwsplit body{overflow:hidden}`;
       const dt = Math.min(.05, (now - (tPrev || now)) / 1000); tPrev = now;
       fadeT = Math.min(1, fadeT + dt / .55);
       if (play) { playT += dt; if (playT > 10) { if (step < cur.steps.length - 1) go(step + 1); else { play = false; const b = pan.querySelector('.pl'); b.classList.remove('on'); b.textContent = '▶ Auto'; } } }
-      draw(now); raf = requestAnimationFrame(fr);
+      const R = document.documentElement.classList; if (!(R.contains('gd') && R.contains('g-3d'))) draw(clock());   // a lesson that shows only the 3D model keeps this window out of sight: no drawing there, so the model moves smoothly
+      raf = requestAnimationFrame(fr);
     };
     tPrev = 0; raf = requestAnimationFrame(fr);
   }
@@ -543,12 +549,12 @@ html.cwsplit body{overflow:hidden}`;
     pan.classList.add('on'); pan.classList.remove('fold'); pan.querySelector('.fd').textContent = '–'; pan._pmode(); home();
     // phones held upright: the 3D model takes the top half, this box the lower half
     if (SPLIT.phone()) { SPLIT.unpin(); if (SPLIT.pin(pan, {mode: 'walk'})) { pan.style.left = pan.style.top = ''; pan.querySelector('.v3').textContent = '🎬 Steps'; } }
-    if (!cur || cur.id !== id) { if (!load(id)) { close(); return; } } else { ui(); doSync(); }
+    if (!cur || cur.id !== id) { if (!load(id)) { close(); return; } } else { ui(); doSync(); speed(rate < 1); }
     // on a phone the 3D view comes to the top, above this box, so both can be seen
     show3d();
     size(); loop(); pan.querySelector('.nx').focus({preventScroll: true});
   }
-  function close() { SPLIT.unpin('walk'); pan?.classList.remove('on'); cancelAnimationFrame(raf); play = false; const b = pan?.querySelector('.pl'); if (b) { b.classList.remove('on'); b.textContent = '▶ Auto'; } REG.closed && REG.closed(); window.Walk3D && window.Walk3D.stop(); }
+  function close() { SPLIT.unpin('walk'); pan?.classList.remove('on'); cancelAnimationFrame(raf); play = false; const b = pan?.querySelector('.pl'); if (b) { b.classList.remove('on'); b.textContent = '▶ Auto'; } if (rate < 1) try { REG.speed && REG.speed(1); } catch (e) {} REG.closed && REG.closed(); window.Walk3D && window.Walk3D.stop(); }
   // the button sits under the case title, beside "🎯 Jump to treat"
   function addBtn() {
     if (!REG.host) return;
@@ -571,5 +577,5 @@ html.cwsplit body{overflow:hidden}`;
   }
   // the case changed underneath us: close the box so it never shows the old patient
   function caseChanged(id) { if (cur && cur.id !== id && pan?.classList.contains('on')) { cur = null; close(); } }
-  window.CaseWalk = {clean: false, steps: id => REG.build ? made(id) : null, words: () => cur && G ? {title: G.head || cur.steps[step].t, rows: G.rows || []} : null, register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, get lt() { return (performance.now() - stepT0) / 1000; }, follow: () => follow};
+  window.CaseWalk = {clean: false, steps: id => REG.build ? made(id) : null, words: () => cur && G ? {title: G.head || cur.steps[step].t, rows: G.rows || []} : null, register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, slow: on => speed(!!on, true), get slowed() { return rate < 1; }, SLOW, get lt() { return (clock() - stepT0) / 1000; }, follow: () => follow};
 })();
