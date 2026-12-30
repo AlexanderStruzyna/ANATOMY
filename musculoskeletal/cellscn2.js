@@ -24,9 +24,9 @@ const joint = (G, o) => { const {ctx} = G, T = G.TAU, cx = 380, gap = 26 - o.thi
   const inGap = (x, y) => Math.abs(x - cx) < 235 ? [x, 300 + (y - 300) * (gap * .3) / 100, 1] : [x, y, 0];
   return {cx, gap, cap, inGap}; };
 
-S.push({id: 'oa-joint', unc: 'NSAID doses', sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 'Osteoarthritis: a joint wears faster than it can repair', zin: 'bone-remodel', zout: null,
+S.push({id: 'oa-joint', src: [['Correlation of pain relief with physical function in hand osteoarthritis: randomized controlled', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2875633/'], ['Trial with naproxen 500 mg twice a day', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7998670/']], sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 'Osteoarthritis: a joint wears faster than it can repair', zin: 'bone-remodel', zout: null,
   kw: /osteoarthrit|\boa\b|arthrit|cartilage|degenerat|wear|joint replacement|arthroplasty|spur|osteophyte|meniscus|nsaid/i,
-  src: [['American College of Rheumatology osteoarthritis guideline, 2019', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11488261/'], ['Joint lining in osteoarthritis, review 2017', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5289060/']],
+ 
   steps: [
     {t: 'A healthy joint', d: '<b>What you see:</b> two bones with smooth blue <b>cartilage</b> and a film of fluid. The space is 5 mm wide.<br><b>Why it glides so well:</b> cartilage is a sponge full of water. Under load it lets out a little fluid.<br><b>Good to know:</b> it has no nerves and no blood vessels. So damage does not hurt at first and hardly heals.<br><b>What cartilage is made of:</b> 70 to 80% water, held by large sugar-protein molecules in a net of collagen type II. A few cells look after a large area, which is why repair is so slow. It is 2 to 4 mm thick in the knee.'},
     {t: 'The surface gets rough', d: '<b>What you see:</b> the cartilage is dull and cracked. No pain yet.<br><b>Why:</b> an old injury, extra weight, bowed legs, age, family.<br><b>Good to know:</b> one pound of body weight puts about <b>4 pounds</b> on the knee with every step. So losing 10 pounds takes 40 off it.<br><b>How common:</b> about 1 in 3 people over 65 has knee osteoarthritis on X-rays, and half of them have symptoms.<br><b>After a torn cruciate ligament or meniscus</b> about half have osteoarthritis 10 to 20 years later, operated or not.'},
@@ -42,7 +42,7 @@ S.push({id: 'oa-joint', unc: 'NSAID doses', sim: 'musculoskeletal', own: 1, lv: 
     const mm = (5 - t * 4.2).toFixed(1); G.readout(765, 270, 225, [['Joint space ' + mm + ' mm', mm < 2.5 ? '#ff7a6a' : '#5fe08a'], ['Pain ' + Math.round(G.on(2) * 5 + inf * 3 + imp * .5) + '/10', G.on(2) > .4 ? '#ffb03a' : '#5fe08a'], ['White cells in fluid ' + (inf > .4 ? 'under 2,000' : 'under 200'), '#cfdbe4']], 14);
   }});
 
-S.push({id: 'septic-joint', unc: 'vancomycin dose', src: [['NIH DailyMed drug label: ceftriaxone', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186']], sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 'Infected joint: why hours matter', zin: 'bone-remodel', zout: null,
+S.push({id: 'septic-joint', src: [['NIH DailyMed drug label: ceftriaxone', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186'], ['Optimizing Initial Vancomycin Dosing in Hospitalized Patients Using Machine Learning Approach f', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11997519/']], sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 'Infected joint: why hours matter', zin: 'bone-remodel', zout: null,
   kw: /septic|infect|osteomyel|abscess|pus|arthrocent|joint aspirat|washout|staph|gonococ|prosthetic joint|antibiotic/i,
  
   steps: [
