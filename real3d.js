@@ -82,6 +82,7 @@
     gut:       {t: 'gut',       cm: 7.0, n: 0.5,  c: 1.0,  o: 0.85, c2: 0x8f1a1c, r: 0.3,  f: 0.8,  fs: 0.08, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.22],   cr: 0.23, cs: 0.5, thin: 0.45, ax: 1, g: [0.72, 0.48, 0.44, 0.08]},
     mucosa:    {t: 'mucosa',    cm: 3.5, n: 0.6,  c: 1.0,  o: 0.7,  c2: 0x8f1c22, r: 0.3,  f: 0.9,  fs: 0.07, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.25],   cr: 0.27, cs: 0.4},
     brain:     {t: 'brain',     cm: 5.0, n: 0.5,  c: 0.9,  o: 0.9,  c2: 0x9e1a1f, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.4],    cr: 0.22, cs: 0.4, g: [0.74, 0.44, 0.44, 0.06]},
+    pia:       {t: 'pia',       cm: 4.0, n: 0.55, c: 1.0,  o: 0.0,  c2: 0x9e1a1f, r: 0.2,  f: 0.75, fs: 0.055, w: 0.5, s: 0.8,  st: [1, 0.4, 0.4],    cr: 0.19, cs: 0.35, g: [0.74, 0.44, 0.44, 0.06]},
     vessel:    {t: 'wall',      cm: 4.0, n: 0.55,  c: 1.0,  o: 0.9,  c2: 0xd9a798, r: 0.6,  f: 0.55, fs: 0.13, w: 0.45, s: 0.8,  st: [1, 0.3, 0.25],   cr: 0.3,  cs: 0.6, thin: 0.45, fib: 1, ax: 1, ves: 1},
     nerve:     {t: 'nerve',     cm: 1.6, n: 1.0,  c: 1.0,  o: 0.6,  c2: 0xf3e6c4, r: 0.4,  f: 0.6,  fs: 0.11, w: 0.5,  s: 0.6,  st: [1, 0.75, 0.4],   cr: 0.3,  cs: 0.35, fib: 1, ax: 1},
     skin:      {t: 'skin',      cm: 3.6, n: 0.34, c: 0.9,  o: 0.5,  c2: 0xc97a70, r: 0.3,  f: 0.26, fs: 0.26, w: 0.45, s: 0.8,  st: [1, 0.33, 0.22],  cr: 0.2,  cs: 0.5, g: [0.8, 0.6, 0.54, 0.04], map: 'face'},
@@ -98,7 +99,7 @@
   // screen, how quickly it goes, and whether the picture has 512 points instead of 1024 (tools/tex/rough.py). A highlight on a
   // surface that is rough below a point has to be wider and softer, or it glitters.
   var ROUGH = {muscle: [0.5074, 0.78, 2.35, 0], tendon: [0.2576, 1.87, 2.13, 1], bone: [0.0994, 1.17, 1.67, 0], cartilage: [0.0092, 1.72, 2.9, 1], fat: [0.2079, 3.3, 1.4, 1], organ: [0.0433, 1.13, 3.64, 1],
-    gland: [0.0339, 3.1, 1.77, 0], gut: [0.0329, 2.1, 2.04, 0], mucosa: [0.2132, 1.63, 2.91, 1], brain: [0.0566, 1.39, 2.88, 1], vessel: [0.0107, 2.7, 1.54, 1], wall: [0.0201, 1.87, 1.78, 1], nerve: [0.0803, 2.16, 2.02, 1],
+    gland: [0.0339, 3.1, 1.77, 0], gut: [0.0329, 2.1, 2.04, 0], mucosa: [0.2132, 1.63, 2.91, 1], brain: [0.0566, 1.39, 2.88, 1], pia: [0.0073, 3.93, 1.17, 1], vessel: [0.0107, 2.7, 1.54, 1], wall: [0.0201, 1.87, 1.78, 1], nerve: [0.0803, 2.16, 2.02, 1],
     skin: [0.4665, 0.91, 4.78, 1], lung: [0.0327, 0.56, 2.91, 0], membrane: [0.0372, 2.61, 2.01, 1], heart: [0.0149, 1.82, 1.66, 0], clot: [0.0113, 3.81, 1.19, 1]};
 
   // exact category words the simulators already carry (userData.cat, part.c, cls ...). null = not tissue, leave alone.
