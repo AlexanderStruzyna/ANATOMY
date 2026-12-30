@@ -346,7 +346,9 @@ function updLabels() {
   for (const k of want) {
     const ob = S.vk[k]; if (!ob || !ob.mesh.visible) { if (labelEls[k]) { labelEls[k].remove(); delete labelEls[k]; } continue; }
     const isLes = lesK.has(k); let el = labelEls[k];
-    if (!el) { el = labelEls[k] = h('div', {class:'lbl ' + ob.kind + (S.hl.has(k) || isLes ? ' les' : '')}, esc(shortName(ob.name))); host.appendChild(el); }
+    if (!el) { el = labelEls[k] = h('div', {class:'lbl ' + ob.kind + (S.hl.has(k) || isLes ? ' les' : '')}); host.appendChild(el); }
+    // the descending aorta is one vessel in the model: above or below its way through the diaphragm (T12) a lesion gets the name of that part
+    const l0 = isLes && k === 'desc' && c.les.find(l => l.v === k && l.u != null), nm = l0 ? (C.vPoint(k, l0.u).y < 111 ? 'Abdominal aorta' : 'Descending thoracic aorta') : shortName(ob.name); if (el.__nm !== nm) el.textContent = el.__nm = nm;
     let p = isLes && clear.find(q => q[3] === k); if (!p) { const j = Math.floor(ob.n * 0.5); p = C.project(new THREE.Vector3(ob.P[j * 3], ob.P[j * 3 + 1], ob.P[j * 3 + 2])); }
     if (p) NM.add(el, p[0], p[1], {pri:isLes ? 0 : S.hl.has(k) ? 0.5 : 1 + 0.01 * i++});
   }

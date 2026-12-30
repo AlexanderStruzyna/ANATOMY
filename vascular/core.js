@@ -159,7 +159,6 @@ function mats() {
   MAT.graft = new THREE.MeshStandardMaterial({color:0xf0f0ea, roughness:0.8, transparent:true, opacity:0.85});
   MAT.ring = new THREE.MeshBasicMaterial({color:0x2bc4e0, transparent:true, opacity:0.95, depthTest:false});
   MAT.sewn = new THREE.MeshPhysicalMaterial({color:0x8e3a34, roughness:0.4, clearcoat:0.5, clearcoatRoughness:0.3});
-  MAT.cuff = new THREE.MeshStandardMaterial({color:0x2e5a88, roughness:0.7});
 }
 export const COL = {art:[0.62, 0.035, 0.03], artTB:[0.92, 0.1, 0.08], vein:[0.17, 0.07, 0.22], veinTB:[0.15, 0.32, 0.85], portal:[0.38, 0.16, 0.28], portalTB:[0.62, 0.3, 0.75],
   dead:[0.33, 0.24, 0.24], clot:[0.25, 0.03, 0.04], plaque:[0.9, 0.78, 0.42], hl:[0.2, 0.95, 1.0], cong:[0.15, 0.05, 0.25], spasm:[0.95, 0.55, 0.5]};

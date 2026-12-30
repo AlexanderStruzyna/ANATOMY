@@ -284,6 +284,15 @@ color (a mark, a clot) stays. `vesseltree.js` gives the direction of the wall (`
   always stay (`setIso`), because they share a wall.
 - Best view of a device (`devbest.js`): focus mode with the vessels on its way (`around`), the bones faint, the line in its own color.
 - A color of a wall that shall not be repainted: any hue other than artery red and vein blue-violet stays as it is (`F_COAT`).
+- Light mode has the same colors without pictures (`F_PALE`). A vessel has a shader of its own (the letter `v` in its name in `take()`): several simulators give nerves and vessels one common shader function.
+- Devices are no tissue: `mesh.userData.look = 'none'`. Without it a part of a device is judged by its color, and blue plastic became a vein. `look = '<tissue>'` says what a part is where its name does not.
+- What a person wears (tourniquet, pelvic binder, needle in the shin): `vascular/wear3d.js` lays a strap around the outline of the skin at its height.
+- Step pictures of the nerve simulator: `vline()` in `nervous-system/stageobj.js` draws a vessel with its wall and moving blood, gray and empty behind a block.
+
+### Solid skin
+
+A skin that is fully solid must not be `transparent` for three.js: otherwise the depth shade (section 7 of `real3d.js`) comes from the organs under it and shows on it as fine dark scratches. The four body
+simulators switch it together with the opacity. Needle-shaped triangles hardly count in `normals()` of `tools/fine/worker-src.js`: one of them turned a point by 30 degrees and made a bright fleck.
 
 ## The heart (heart3d.js, heart/valves3d.js, tools/heart/)
 
