@@ -1,21 +1,22 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
-import * as C from './core.js?v=741';
+import {names} from '../names.js?v=1';
+import * as C from './core.js?v=768';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, infoFor} from './info.js?v=741';
-import {CASES, GROUPS, caseById} from './cases.js?v=743';
-import {setWounds} from './wound.js?v=741';
+import {INFO, infoFor} from './info.js?v=768';
+import {CASES, GROUPS, caseById} from './cases.js?v=768';
+import {setWounds} from './wound.js?v=768';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
-import {DEV, DEV_GROUPS} from './devices.js?v=741';
-import {initDevBest, devBest, devExit} from './devbest.js?v=741';
-import {drawXsec, stopXsec} from './xsec.js?v=741';
-import {playDoppler, dopplerKind} from './audio.js?v=741';
-import {initTreat} from './treat.js?v=743';
-import {initQuiz} from './quiz.js?v=743';
-import {partInfo} from './parts.js?v=741';
-import {IMG, IMGV} from './images.js?v=741';
+import {DEV, DEV_GROUPS} from './devices.js?v=768';
+import {initDevBest, devBest, devExit} from './devbest.js?v=768';
+import {drawXsec, stopXsec} from './xsec.js?v=768';
+import {playDoppler, dopplerKind} from './audio.js?v=768';
+import {initTreat} from './treat.js?v=768';
+import {initQuiz} from './quiz.js?v=768';
+import {partInfo} from './parts.js?v=768';
+import {IMG, IMGV} from './images.js?v=768';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -187,14 +188,14 @@ Object.assign(REGIONS, {
 });
 const regKeys = r => r.k.flatMap(k => r.both ? [k + '_R', k + '_L', k] : [regionKey(k) || k]).filter(k => S.vk[k]).filter((k, i, a) => a.indexOf(k) === i);
 for (const [k, r] of Object.entries(REGIONS)) VIEWS['r_' + k] = r.v ? {n:r.n, b:r.v.b, d:r.v.d} : {n:r.n, auto:1, d:r.d, pad:r.pad};
-function boxOf(keys, wins) {   // bounding box of whole vessels, or of windows {v, u0, u1} along them
+function boxOf(keys, wins, least = 9) {   // bounding box of whole vessels, or of windows {v, u0, u1} along them
   const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
   const add = (ob, a, b) => { const i0 = Math.max(0, Math.floor(a * (ob.n - 1))), i1 = Math.min(ob.n - 1, Math.ceil(b * (ob.n - 1))); for (let i = i0; i <= i1; i++) for (let j = 0; j < 3; j++) { mn[j] = Math.min(mn[j], ob.P[i * 3 + j]); mx[j] = Math.max(mx[j], ob.P[i * 3 + j]); } };
   for (const k of keys || []) if (S.vk[k]) add(S.vk[k], 0, 1);
   for (const w of wins || []) if (S.vk[w.v]) add(S.vk[w.v], w.u0, w.u1);
   if (mn[0] > 1e8) return [[-30, -2, -5], [30, 165, 24]];
   const c = mn.map((v, j) => (v + mx[j]) / 2), sz = Math.max(...mx.map((v, j) => v - mn[j]));
-  const grow = Math.max(0, (9 - sz) / 2); for (let j = 0; j < 3; j++) { mn[j] = Math.min(mn[j], c[j] - grow); mx[j] = Math.max(mx[j], c[j] + grow); }
+  const grow = Math.max(0, (least - sz) / 2); for (let j = 0; j < 3; j++) { mn[j] = Math.min(mn[j], c[j] - grow); mx[j] = Math.max(mx[j], c[j] + grow); }
   return [mn, mx];
 }
 const regionKey = (k, s = 'R') => S.vk[k + '_' + s] ? k + '_' + s : S.vk[k] ? k : null;
@@ -238,21 +239,26 @@ function caseFocus(c) {
     [...ob.children].sort((x, y) => y.R[0] - x.R[0]).slice(0, ob.children.length > 8 ? 6 : 8).forEach(ch => set.add(ch.k));
     if (ob.p && ob.p.children.length <= 6) for (const sib of ob.p.children) if (sib.len < 25 && sib.kind === ob.kind) set.add(sib.k);   // neighbours at the same branch point
   }
-  const keep = ['bone']; if (c.cor || ['cardio', 'tamp'].includes(c.id) || c.focusHeart) keep.push('heart'); if (c.lobe || /pe$|^pe|pulm/.test(c.id)) keep.push('pulm', 'heart'); if (c.focusOrg) keep.push('organ');
-  const wins = (c.les || []).filter(l => S.vk[l.v]).map(l => { const ob = S.vk[l.v], hw = Math.max(5, (l.len || 3) * 1.2) / Math.max(1, ob.len); return {v:l.v, u0:Math.max(0, l.u - hw), u1:Math.min(1, l.u + hw)}; });
-  return {keys:[...set], core, keep, wins};
+  const keep = ['bone']; if (c.cor || ['cardio', 'tamp', 'tension'].includes(c.id) || c.focusHeart || c.air) keep.push('heart'); if (c.emb) keep.push('pulm'); else if (c.lobe || /pe$|^pe|pulm/.test(c.id)) keep.push('pulm', 'heart'); if (c.focusOrg) keep.push(...(Array.isArray(c.focusOrg) ? c.focusOrg : ['organ']));      // a list of organs; with ~ in front: as glass
+  if ((c.les || []).some(l => /lens|crescent/.test(l.as))) keep.push('brain');
+  // the picture shows the first lesion from near and takes in the others as long as they lie close by; a lesion marked "far" never moves the camera
+  const side = b => Math.max(...[0, 1, 2].map(j => b[1][j] - b[0][j])), join = (a, b) => [a[0].map((v, j) => Math.min(v, b[0][j])), a[1].map((v, j) => Math.max(v, b[1][j]))]; let box = c.emb ? [0, 1].map(s => [0, 1, 2].map(j => Math[s ? 'max' : 'min'](...c.emb.flatMap(e => e.p.map(p => p[j]))) + (s ? 1 : -1))) : c.air ? [[-4.6, 118.6, 9], [5.4, 131.5, 17]] : keep.includes('heart') ? [[-5.5, 117.5, 8], [7.5, 133, 17]] : null;
+  for (const l of c.les || []) { const ob = S.vk[l.v]; if (!ob || l.far || l.t === 'rev') continue; const R = ob.R[Math.round(l.u * (ob.n - 1))], hw = Math.min(11, Math.max(1.8 + 6 * R, (l.len || 3) * 0.9)) / Math.max(1, ob.len); let bb = boxOf([], [{v:l.v, u0:Math.max(0, l.u - hw), u1:Math.min(1, l.u + hw)}], 0);
+    const add = (m, r) => { bb = join(bb, [m.map((v, j) => v - r[j]), m.map((v, j) => v + r[j])]); }, P = C.vPoint(l.v, l.u).toArray(); if (l.as === 'cast') add(P, [3.4, 2.6, 2.6]); else if (/lens|crescent/.test(l.as)) add([0, 154, 1.5], [4.6, 5, 5]); else if (l.as === 'level') add(l.of ? P : [4.2, 113, 11], l.of ? [6, 6, 3] : [6.6, 6.8, 4]); else if (l.t === 'bleed') add(P.map((v, j) => v + (l.off || [0, 0, 0])[j]), (l.size || [2, 2, 2]).map(v => v * 0.95)); if (l.at && !l.as) add(l.at, l.size || [1, 1, 1]); if (l.dome) add(P, [1.7 * l.dome, 1.7 * l.dome, 1.7 * l.dome]);
+    const u = box ? join(box, bb) : bb; if (!box || side(u) <= Math.max(24, 1.4 * side(box))) box = u; }
+  return {keys:[...set], core, keep, box};
 }
 function focusOn(keys, o = {}) {
   C.setIso(keys, o.keep); UI.focus = {keys, core:o.core || keys, why:o.why || '', back:o.back};
   if (S.see !== 2) { C.setSee(2); syncSkin(); }
-  if (!o.noFrame) { const bb = boxOf(o.wins && o.wins.length ? [] : (o.core || keys), o.wins); C.frameBox(bb[0], bb[1], o.dir || [0.35, 0.15, 1], o.pad || 1.3, innerWidth > 640 ? 0.12 : 0); }
+  if (!o.noFrame) { let bb = o.box ? o.box.map(v => v.slice()) : boxOf(o.core || keys); if (o.box) { const z = Math.max(...bb[0].map((v, j) => bb[1][j] - v)); for (let j = 0; j < 3; j++) { const g = Math.max(0, 4.6 - z) / 2; bb[0][j] -= g; bb[1][j] += g; } } C.frameBox(bb[0], bb[1], o.dir || [0.35, 0.15, 1], o.pad || 1.3, innerWidth > 640 ? 0.12 : 0); }
   focusBar();
 }
 function unfocus(quiet) { C.setIso(null); UI.focus = null; focusBar();
   const c = UI.case; if (c && c.wounds && UI.wounds?.length && !quiet) { C.setSee(0); syncSkin(); } else if (c && (c.skin || Object.values(c.shock || {}).some(x => x)) && S.see === 2) { C.setSee(1); syncSkin(); } if (!quiet && UI.case) goView(UI.case.view || 'body', true); }
 UI.unfocus = q => unfocus(q); UI.goView = (k, keep) => goView(k, keep);
 UI.focusProblem = () => { const c = UI.case; if (!c) return false; const f = caseFocus(c); if (!f) return false;
-  const v = VIEWS[c.view]; focusOn(f.keys, {core:f.core, keep:f.keep, wins:f.wins, dir:v?.d, why:c.n}); return true; };
+  const v = VIEWS[c.view]; focusOn(f.keys, {core:f.core, keep:f.keep, box:f.box, dir:c.look || v?.d, why:c.n}); return true; };
 function focusBar() {
   let b = $('#focusbar');
   if (!b) { b = h('div', {id:'focusbar'}); stage.appendChild(b); }
@@ -313,7 +319,7 @@ const LBL = {
   footR:['dpa_R', 'pta_R', 'lpl_R', 'mpl_R', 'ata_R', 'pera_R', 'gsv_R', 'ssv_R', 'arcua_R', 'dvarch_R', 'latmv_R'],
 };
 for (const [id, r] of Object.entries(REGIONS)) LBL['r_' + id] = r.k.flatMap(k => [k + '_R', k]);
-const labelEls = {};
+const labelEls = {}, NM = names($('#labels')), BODY = [-28, 0, -4, 28, 172, 22];
 const shortName = n => n.replace(/^(Right|Left) /, '').replace(/ \(.*\)/, '').replace(/^./, c => c.toUpperCase());
 // Names: 'auto' (in a case only the problem vessels, placed off the lesion with a stem; otherwise the view's list),
 // 'all' (every name for the view or focus set), 'off'. Other names never sit on top of a lesion (keep-clear circle).
@@ -326,27 +332,17 @@ function updLabels() {
     else { if (UI.focus) { for (const k of UI.focus.core) want.add(k); for (const k of UI.focus.keys) if (want.size < 16) want.add(k); } else for (const k of LBL[UI.view] || LBL.body) want.add(k); for (const k of S.hl) want.add(k); }
   }
   for (const k of Object.keys(labelEls)) if (!want.has(k)) { labelEls[k].remove(); delete labelEls[k]; }
-  // screen points of each lesion: nothing else may cover them
-  const clear = []; if (c) for (const l of c.les || []) { if (!S.vk[l.v] || !S.vk[l.v].mesh.visible) continue; const q = C.project(C.vPoint(l.v, l.u)); if (q) clear.push([q[0], q[1], l]); }
-  const R = innerWidth < 640 ? 54 : 74;
-  const placed = [], order = [...[...want].filter(k => lesK.has(k)), ...[...want].filter(k => !lesK.has(k) && S.hl.has(k)), ...[...want].filter(k => !lesK.has(k) && !S.hl.has(k))];
-  for (const k of order) {
+  // the names stand left and right of the body with a line to their vessel (../names.js); a lesion stays clear of them
+  const clear = []; if (c) for (const l of c.les || []) { if (!S.vk[l.v] || !S.vk[l.v].mesh.visible) continue; const q = C.project(C.vPoint(l.v, l.u)); if (q) clear.push([q[0], q[1], innerWidth < 640 ? 26 : 40, l.v]); }
+  NM.begin(); let i = 0;
+  for (const k of want) {
     const ob = S.vk[k]; if (!ob || !ob.mesh.visible) { if (labelEls[k]) { labelEls[k].remove(); delete labelEls[k]; } continue; }
-    const isLes = lesK.has(k);
-    let el = labelEls[k];
-    if (!el) { el = labelEls[k] = h('div', {class:'lbl ' + ob.kind + (S.hl.has(k) || isLes ? ' les' : '')}, esc(shortName(ob.name)) + (isLes ? '<i class="stem"></i>' : '')); host.appendChild(el); }
-    let p, lift = 0;
-    if (isLes) {   // anchor at the lesion itself, lifted up and to the side so the lesion stays in clear view
-      const cl = clear.find(q => q[2].v === k); p = cl ? [cl[0], cl[1]] : null; lift = innerWidth < 640 ? 46 : 58;
-    }
-    if (!p) { const i = Math.floor(ob.n * 0.5); p = C.project(new THREE.Vector3(ob.P[i * 3], ob.P[i * 3 + 1], ob.P[i * 3 + 2])); }
-    if (!p || p[0] < -40 || p[1] < -10 || p[0] > stage.clientWidth + 40 || p[1] > stage.clientHeight + 10) { el.style.display = 'none'; continue; }
-    const w = el.offsetWidth || 120, bx = [p[0] - w / 2 - 3, p[1] - 30 - lift, p[0] + w / 2 + 3, p[1] - 4 - lift];
-    if (placed.some(q => bx[0] < q[2] && bx[2] > q[0] && bx[1] < q[3] && bx[3] > q[1])) { el.style.display = 'none'; continue; }
-    if (!isLes && clear.some(q => { const nx = clamp(q[0], bx[0], bx[2]), ny = clamp(q[1], bx[1], bx[3]); return (nx - q[0]) ** 2 + (ny - q[1]) ** 2 < R * R; })) { el.style.display = 'none'; continue; }
-    placed.push(bx); el.style.display = ''; el.style.transform = `translate(${p[0]}px,${p[1] - lift}px) translate(-50%,-130%)`;
-    if (isLes) { const st = el.firstElementChild; if (st) st.style.height = (lift + 4) + 'px'; }
+    const isLes = lesK.has(k); let el = labelEls[k];
+    if (!el) { el = labelEls[k] = h('div', {class:'lbl ' + ob.kind + (S.hl.has(k) || isLes ? ' les' : '')}, esc(shortName(ob.name))); host.appendChild(el); }
+    let p = isLes && clear.find(q => q[3] === k); if (!p) { const j = Math.floor(ob.n * 0.5); p = C.project(new THREE.Vector3(ob.P[j * 3], ob.P[j * 3 + 1], ob.P[j * 3 + 2])); }
+    if (p) NM.add(el, p[0], p[1], {pri:isLes ? 0 : S.hl.has(k) ? 0.5 : 1 + 0.01 * i++});
   }
+  NM.end({box:BODY, proj:(x, y, z) => C.project([x, y, z]), clear});
 }
 
 // ---------------- tools ----------------
@@ -502,10 +498,10 @@ for (const p of $$('.pop')) {
   rz.addEventListener('pointermove', e => { if (!r0) return; p.dataset.moved = 1; p.style.width = Math.max(240, r0[2] + e.clientX - r0[0]) + 'px'; p.style.maxHeight = 'none'; p.style.height = Math.max(160, r0[3] + e.clientY - r0[1]) + 'px'; });
   rz.addEventListener('pointerup', () => { r0 = null; });
 }
-function openXsec(k, u) {
+function openXsec(k, u, lesion) {
   const eb = popup('popX', 'Cross-section: ' + shortName(S.vk[k].name));
-  eb.innerHTML = '<div class="xs"><canvas></canvas></div><p class="small">Arteries hold pressure with a thick muscular media; veins have thin walls and valves and hold most of the blood volume (about 65%).</p>';
-  requestAnimationFrame(() => drawXsec(eb.querySelector('canvas'), k, u));
+  eb.innerHTML = `<div class="xs"><canvas role="img" aria-label="Slice through ${esc(S.vk[k].name)}, with its layers numbered as in the list below"></canvas></div><p class="small xh"></p><ol class="xl"></ol><p class="small">A slice as under the microscope, seen from below like a CT slice, with the wall enlarged in the circle. Arteries hold pressure with a thick muscle coat; veins have thin walls and valves and hold about 65% of the blood.</p>`;
+  requestAnimationFrame(() => drawXsec(eb.querySelector('canvas'), k, u, {lesion, head: eb.querySelector('.xh'), list: eb.querySelector('.xl')}));
 }
 
 // ---------------- bedside monitor ----------------
@@ -583,11 +579,11 @@ export function loadCase(id, opts = {}) {
   else if (c && (c.skin || Object.values(c.shock || {}).some(x => x)) && S.see === 2) { C.setSee(1); syncSkin(); }   // show mottling, swelling and bruising
   const cf = c?.cor || [1, 1, 1]; for (let i = 0; i < 3; i++) C.CORF[i] = cf[i];
   const lf = c?.lobe || [1, 1, 1, 1, 1, 1]; for (let i = 0; i < 6; i++) C.LOBEF[i] = lf[i];
-  C.setLesions(c?.les || []);
+  C.setLesions(c?.les || []); C.setSkinFindings(c?.sk);
   for (const d of c?.dev || []) C.addDevice(d, DEV[d]);
   for (const [k, sp] of Object.entries(c?.devx || {})) C.addDevice(k, sp);   // a built case's own repair (patch, bypass, graft)
-  if (c?.emb) C.addDevice('emboli', {items:c.emb.map(e => ({sphere:e, mat:'clot'}))});
-  if (c?.air) C.addDevice('air', {items:[[-1.6, 123.6, 12.4, 0.55], [-1.2, 123.0, 13.0, 0.4], [0.8, 122.0, 15.0, 0.45], [1.4, 126.8, 14.0, 0.35]].map(s => ({sphere:s, mat:'balloon'}))});
+  if (c?.emb) C.addEmboli(c.emb);
+  if (c?.air) C.addDevice('air', {items:[{bubbles:airBubbles()}]});
   if (c?.varices) addVarices();
   if (wi.length) C.applyLayers();
   S.arrest = false;
@@ -595,8 +591,11 @@ export function loadCase(id, opts = {}) {
   UI.caseHl = c?.hl || []; C.setHighlight(wi.length ? [] : UI.caseHl);   // a wound is looked at on solid skin: nothing lit through it
   $('#chip').textContent = c ? c.n : ''; document.body.classList.toggle('case', !!c);
   if (S.iso) unfocus(true);
-  if (!opts.keepView) goView(wi.length ? '_w' : c?.view || 'body');
-  if (c && !opts.keepView && !opts.noFocus && !wi.length) UI.focusProblem(); else focusBar();
+  const os = c && c.onSkin && !wi.length && (c.skv || Object.values(c.skin || {}).find(Array.isArray));      // the finding is on the skin: look at the skin there
+  S.onSkin = !!os;
+  if (os) { C.setSee(0); syncSkin(); const [hx, hy, hz] = os.length === 6 ? os.slice(3) : [6, 8, 6]; VIEWS._w = {n:'The skin', b:[[os[0] - hx, os[1] - hy, os[2] - hz], [os[0] + hx, os[1] + hy, os[2] + hz]], d:c.look || [-0.15, 0.1, 1]}; }
+  if (!opts.keepView) goView(wi.length || os ? '_w' : c?.view || 'body');
+  if (c && !opts.keepView && !opts.noFocus && !wi.length && !os) UI.focusProblem(); else focusBar();
   keyBox(); gradePulses(); renderCase(); renderPulses();
   if (c && !opts.quiet) look(c);
   else $('#look').classList.remove('on');
@@ -613,8 +612,9 @@ function buildSkinFx(sk) {
   let reg = null;
   if (sk.swell) {
     const pos = S.skin.geo.attributes.position.array;
-    const R = {legR:[[-16, 0], [0, 45]], legL:[[0, 0], [16, 45]], armR:[[-33, 82], [-18, 112]], armL:[[18, 82], [33, 112]]}[sk.swell];
-    if (R) reg = i => { const x = pos[i * 3], y = pos[i * 3 + 1]; if (x < R[0][0] || x > R[1][0] || y < R[0][1] || y > R[1][1]) return 0; const cy = (R[0][1] + R[1][1]) / 2, hy = (R[1][1] - R[0][1]) / 2; return 0.45 * Math.max(0, 1 - ((y - cy) / hy) ** 2); };
+    const R = {legR:[[-16, 0], [0, 45]], legL:[[0, 0], [16, 45]], armR:[[-33, 82], [-18, 112]], armL:[[18, 82], [33, 112]], wholeLegL:[[0.6, 1], [19, 84]], wholeArmL:[[15.5, 64], [34, 130]]}[sk.swell], whole = /^whole/.test(sk.swell), e01 = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+    if (R && whole) reg = i => { const x = pos[i * 3], y = pos[i * 3 + 1]; if (x < R[0][0] || x > R[1][0] || y < R[0][1] || y > R[1][1]) return 0; return (sk.amt || 0.9) * (0.25 + 0.75 * e01((y - R[0][1] - (sk.swell === 'wholeArmL' ? 12 : 3)) / 9)) * e01((y - R[0][1]) / 4) * e01((R[1][1] - y) / 12) * e01((x - R[0][0]) / 2.5); };      // a whole limb: tight from the ankle or wrist up to its root
+    else if (R) reg = i => { const x = pos[i * 3], y = pos[i * 3 + 1]; if (x < R[0][0] || x > R[1][0] || y < R[0][1] || y > R[1][1]) return 0; const cy = (R[0][1] + R[1][1]) / 2, hy = (R[1][1] - R[0][1]) / 2; return 0.45 * Math.max(0, 1 - ((y - cy) / hy) ** 2); };
   }
   // a lump under a wound (a collection of blood or fluid): [x, y, z, radius, height]
   const L = sk.lump, pos2 = S.skin.geo.attributes.position.array;
@@ -622,15 +622,22 @@ function buildSkinFx(sk) {
   if (reg || lump) fx.swell = i => (reg ? reg(i) : 0) + (lump ? lump(i) : 0); else delete fx.swell;
   return fx;
 }
+// air that was sucked in through the line: single bubbles in the big vein, more and more of them in the right atrium, froth in the outflow tract of the right ventricle
+function airBubbles() {
+  const way = [[...C.vPoint('ij_R', 0.7).toArray(), 0.25, 5], [...C.vPoint('svc', 0.3).toArray(), 0.5, 9], [-1.7, 124.2, 12.0, 0.9, 26], [-0.4, 122.6, 14.2, 0.9, 26], [1.2, 122.4, 15.6, 0.9, 40], [1.7, 125.0, 15.2, 0.8, 70], [1.9, 127.6, 13.8, 0.6, 34]], o = []; let q = 71; const rnd = () => { q = (q * 16807) % 2147483647; return q / 2147483647; };
+  way.forEach((w, i) => { const nx = way[Math.min(way.length - 1, i + 1)]; for (let k = 0; k < w[4]; k++) { const t = rnd(), a = rnd() * 6.2832, y = rnd() * 2 - 1, z = Math.sqrt(1 - y * y), d = w[3] * Math.cbrt(rnd()), r = (0.05 + 0.24 * rnd() ** 2.6) * (w[3] > 0.55 ? 1 : 0.8); o.push([w[0] + (nx[0] - w[0]) * t * 0.7 + Math.cos(a) * z * d, w[1] + (nx[1] - w[1]) * t * 0.7 + y * d, w[2] + (nx[2] - w[2]) * t * 0.7 + Math.sin(a) * z * d, r]); } });
+  return o;
+}
 function addVarices() {
-  // tortuous dilated veins around the lower oesophagus fed by the left gastric (coronary) vein
-  const items = [];
-  for (let j = 0; j < 5; j++) {
-    const a = j / 5 * Math.PI * 2, pts = [];
-    for (let i = 0; i <= 14; i++) { const y = 110.6 + i * 0.5, w = 0.9 + 0.25 * Math.sin(i * 1.7 + j); pts.push([0.5 + Math.cos(a + i * 0.35) * w, y, 8.9 + Math.sin(a + i * 0.35) * w * 0.8]); }
-    items.push({pts, r:0.16, mat:'cv'});
+  // four winding, knotty columns of swollen veins under the lining of the lower esophagus. The left gastric (coronary) vein feeds them: it runs up along the lesser curve of the stomach beside its artery
+  const E = S.organs.find(p => p.n === 'Esophagus')?.geo.attributes.position, items = []; if (!E) return;
+  const mid = y => { let x = 0, z = 0, w = 0, r = 0; for (let i = 0; i < E.count; i++) { const k = Math.exp(-(((E.getY(i) - y) / 0.35) ** 2)); if (k < 0.02) continue; x += E.getX(i) * k; z += E.getZ(i) * k; w += k; } x /= w; z /= w; for (let i = 0; i < E.count; i++) { const k = Math.exp(-(((E.getY(i) - y) / 0.35) ** 2)); if (k > 0.02) r += Math.hypot(E.getX(i) - x, E.getZ(i) - z) * k; } return [x, y, z, r / w]; };
+  const M = []; for (let i = 0; i <= 40; i++) M.push(mid(117.0 + i * 0.17)); const low = M[0], vein = [0.25, 0.45, 0.65, 0.85, 1].map((u, i) => { const p = C.vPoint('lga', u); return [p.x + 0.22, p.y + 0.05, p.z + 0.2, 0.15 + 0.03 * Math.sin(i * 2.1)]; });
+  vein.unshift([...C.vPoint('portal', 0.3).toArray(), 0.16]); items.push({varix:[...vein, [low[0] - 0.3, low[1] - 1.0, low[2] + 0.4, 0.19], [low[0] - 0.1, low[1] - 0.4, low[2] + low[3] * 0.8, 0.2]]});
+  for (let j = 0; j < 4; j++) {
+    const pts = [], n = 34 - j * 3; for (let i = 0; i <= n; i++) { const m = M[i], a = j / 4 * 6.2832 + 0.9 + 0.34 * Math.sin(i * 0.62 + j * 2.3) + 0.16 * Math.sin(i * 1.31 + j), e = i / n, r = (0.20 + 0.055 * Math.sin(i * 0.93 + j * 1.7) + 0.03 * Math.sin(i * 1.9 + j)) * (1 - 0.72 * e ** 3); pts.push([m[0] + Math.cos(a) * m[3] * 0.84, m[1], m[2] + Math.sin(a) * m[3] * 0.84, r]); }
+    pts.unshift([low[0] + Math.cos(j * 1.6 + 1) * low[3] * 0.7, low[1] - 0.45, low[2] + Math.sin(j * 1.6 + 1) * low[3] * 0.7, 0.18]); items.push({varix:pts});
   }
-  items.push({pts:[[0.6, 108.4, 13.2], [0.8, 109.6, 11.2], [0.6, 110.6, 9.6]], r:0.18, mat:'cv'});
   C.addDevice('varices', {items}); varicesOn = true;
 }
 function look(c) { $('#look .lt').innerHTML = `<b>${esc(c.n)}:</b> ${esc(c.sum)} <span class="small">Tap a vessel for details; open the Pulses tab to examine.</span> <button class="btn sm" id="lookstep">🎬 Step by step</button>`; $('#look').classList.add('on'); $('#lookstep').onclick = () => { $('#look').classList.remove('on'); window.VSteps?.open(c); }; }
@@ -664,7 +671,7 @@ function renderCase() {
   const row = h('div', {class:'bar'});
   row.appendChild(toolBtn('🎯 Isolate the problem', null, () => { C.setHighlight(c.hl); if (!UI.focusProblem()) goView(c.view); }));
   row.appendChild(toolBtn('👁 Whole body', null, () => { unfocus(true); goView(c.view); C.setHighlight(c.hl); }));
-  row.appendChild(toolBtn('🔍 Cross-section of the lesion', null, () => { const l = (c.les || []).find(l => l.t !== 'bleed' && l.t !== 'rev'); if (l) openXsec(l.v, l.u); }));
+  row.appendChild(toolBtn('🔍 Cross-section of the lesion', null, () => { const l = (c.les || []).find(l => l.t !== 'bleed' && l.t !== 'rev'); if (l) openXsec(l.v, l.u, true); }));
   row.appendChild(toolBtn('✋ Examine pulses', null, () => selTab('pulse')));
   row.appendChild(toolBtn('🎯 Treat this patient', null, () => { selTab('chal'); document.dispatchEvent(new CustomEvent(c.tx ? 'treatgo' : 'treatcase', {detail:c.id})); }));
   el.appendChild(row);
@@ -805,7 +812,7 @@ function boot() {
   buildTools(); buildNav(); buildGrip(); renderExplore(); renderCases(); renderPulses(); renderLines(); renderAbout();
   initDevBest({card:() => $('#popI')?.classList.contains('on') ? $('#popI') : null, sync:() => renderLines(), details:id => { selTab?.('lines'); setTimeout(() => document.querySelector(`#p-lines [data-dev="${id}"]`)?.scrollIntoView({block:'center', behavior:'smooth'}), 80); }});
   initTreat(UI); initQuiz($('#p-quiz'));
-  import('./bodymap.js?v=741').catch(e => console.warn('bodymap', e));
+  import('./bodymap.js?v=768').catch(e => console.warn('bodymap', e));
   setGlass();
   const q = new URLSearchParams(location.search);
   if (q.get('case')) loadCase(q.get('case')); else goView(q.get('view') || 'body');

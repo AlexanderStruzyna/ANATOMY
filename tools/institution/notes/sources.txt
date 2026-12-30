@@ -76,7 +76,7 @@ idaru17 | RE-VERSE AD, N Engl J Med 2017 | https://pubmed.ncbi.nlm.nih.gov/28693
 annexa24 | ANNEXA-I, N Engl J Med 2024 | https://pubmed.ncbi.nlm.nih.gov/38749032/
 cereb19 | Bleeds in the cerebellum, JAMA 2019 | https://pubmed.ncbi.nlm.nih.gov/31593272/
 enrich24 | ENRICH, N Engl J Med 2024 | https://pubmed.ncbi.nlm.nih.gov/38598795/
-sbp160 | Review of blood pressure before closure, 2024 | https://pubmed.ncbi.nlm.nih.gov/39395550/
+sbpclose24 | Review of blood pressure before closure, 2024 | https://pubmed.ncbi.nlm.nih.gov/39395550/
 sahicm24 | Review for intensive care, Intensive Care Med 2024 | https://pmc.ncbi.nlm.nih.gov/articles/PMC11078858/
 isat05 | ISAT, Lancet 2005 | https://pubmed.ncbi.nlm.nih.gov/16139655/
 isatre07 | ISAT, second treatments, Stroke 2007 | https://pubmed.ncbi.nlm.nih.gov/17395870/
@@ -131,3 +131,162 @@ depth10 | BMJ 2010 (160 patients) | https://pmc.ncbi.nlm.nih.gov/articles/PMC297
 revise24 | REVISE, NEJM 2024 (4,821 patients) | https://pubmed.ncbi.nlm.nih.gov/38875111/
 winters67 | Winters formula, Annals of Internal Medicine 1967 | https://pubmed.ncbi.nlm.nih.gov/6016545/
 acid22 | StatPearls, acid and base in the body, 2022 | https://pubmed.ncbi.nlm.nih.gov/29939584/
+berlin12 | Berlin definition of ARDS, JAMA 2012 (4,457 patients) | https://pubmed.ncbi.nlm.nih.gov/22797452/
+ardsdef24 | Global definition of ARDS, 2024 | https://pubmed.ncbi.nlm.nih.gov/37487152/
+ats24 | American Thoracic Society guideline on ARDS, 2024 | https://pubmed.ncbi.nlm.nih.gov/38032683/
+esicm23 | European guideline on ARDS, 2023 | https://pubmed.ncbi.nlm.nih.gov/37326646/
+lungsafe16 | LUNG SAFE, JAMA 2016 (459 intensive care units) | https://pubmed.ncbi.nlm.nih.gov/26903337/
+death05 | Causes of death in ARDS, Chest 2005 | https://pubmed.ncbi.nlm.nih.gov/16100134/
+baby05 | The baby lung, 2005 | https://pubmed.ncbi.nlm.nih.gov/15812622/
+peep10 | Three studies on PEEP together, JAMA 2010 | https://pubmed.ncbi.nlm.nih.gov/20197533/
+art17 | ART, JAMA 2017 (1,010 patients) | https://pubmed.ncbi.nlm.nih.gov/28973363/
+loco20 | LOCO2, NEJM 2020 (205 patients) | https://pubmed.ncbi.nlm.nih.gov/32160661/
+proseva13 | PROSEVA, NEJM 2013 (466 patients) | https://pubmed.ncbi.nlm.nih.gov/23688302/
+pronegas14 | PROSEVA, second analysis, 2014 | https://pubmed.ncbi.nlm.nih.gov/24528322/
+acurasys10 | ACURASYS, NEJM 2010 (340 patients) | https://pubmed.ncbi.nlm.nih.gov/20843245/
+rose19 | ROSE, NEJM 2019 (1,006 patients) | https://pubmed.ncbi.nlm.nih.gov/31112383/
+dexa20 | DEXA-ARDS, Lancet Respiratory Medicine 2020 | https://pubmed.ncbi.nlm.nih.gov/32043986/
+steroid06 | Steroid in late ARDS, NEJM 2006 | https://pubmed.ncbi.nlm.nih.gov/16625008/
+factt06 | FACTT, NEJM 2006 (1,000 patients) | https://pubmed.ncbi.nlm.nih.gov/16714767/
+eolia18 | EOLIA, NEJM 2018 (249 patients) | https://pubmed.ncbi.nlm.nih.gov/29791822/
+no16 | Cochrane review on nitric oxide, 2016 | https://pubmed.ncbi.nlm.nih.gov/27347773/
+hfov13 | OSCILLATE, NEJM 2013 (548 patients) | https://pubmed.ncbi.nlm.nih.gov/23339639/
+ardsfive11 | Five years after ARDS, NEJM 2011 | https://pubmed.ncbi.nlm.nih.gov/21470008/
+ssc21 | Surviving Sepsis Campaign 2021 | https://pubmed.ncbi.nlm.nih.gov/34605781/
+asthvent15 | Review on the ventilator in severe asthma, Chest 2015 | https://pubmed.ncbi.nlm.nih.gov/26033128/
+asth24 | Review on the ventilator in asthma, 2024 | https://pmc.ncbi.nlm.nih.gov/articles/PMC10856115/
+asth25 | Review on severe asthma and COPD attacks, CHEST Critical Care 2025 | https://pmc.ncbi.nlm.nih.gov/articles/PMC12054689/
+gina26 | GINA 2026, the world guideline on asthma | https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf
+tuxen87 | Study of 9 ventilated patients, 1987 | https://pubmed.ncbi.nlm.nih.gov/3662241/
+tuxpeep89 | Study of PEEP in 6 patients, 1989 | https://pubmed.ncbi.nlm.nih.gov/2665589/
+tuxen92 | Study of 88 stays in intensive care, 1992 | https://pubmed.ncbi.nlm.nih.gov/1519836/
+hidden96 | Critical Care Medicine 1996 (4 patients) | https://pubmed.ncbi.nlm.nih.gov/8625647/
+slow04 | Critical Care Medicine 2004 (12 patients) | https://pubmed.ncbi.nlm.nih.gov/15241099/
+weak96 | Study of 107 asthma attacks, 1996 | https://pubmed.ncbi.nlm.nih.gov/8630621/
+weak09 | Intensive Care Medicine 2009 (170 patients) | https://pubmed.ncbi.nlm.nih.gov/18807012/
+asthket26 | Ketamine study, 2026 (38 patients) | https://pubmed.ncbi.nlm.nih.gov/41511832/
+asthvol25 | Study of anesthetic gases, 2025 (62 patients) | https://pubmed.ncbi.nlm.nih.gov/40737011/
+heliox18 | Respiratory Care 2018 (13 patients) | https://pubmed.ncbi.nlm.nih.gov/29279363/
+asthecmo23 | CHEST 2023 (13,714 patients) | https://pubmed.ncbi.nlm.nih.gov/36191634/
+hosp16 | 97 US hospitals, 2016 (13,930 patients) | https://pubmed.ncbi.nlm.nih.gov/27070493/
+after92 | Six years after the ventilator, 1992 (145 patients) | https://pubmed.ncbi.nlm.nih.gov/1626819/
+ics00 | NEJM 2000 (30,569 people with asthma) | https://pubmed.ncbi.nlm.nih.gov/10922423/
+austin10 | BMJ 2010 (405 patients) | https://pubmed.ncbi.nlm.nih.gov/20959284/
+copdniv17 | Cochrane review 2017 (17 studies) | https://pubmed.ncbi.nlm.nih.gov/28702957/
+caos07 | CAOS, BMJ 2007 (832 patients) | https://pubmed.ncbi.nlm.nih.gov/17975254/
+alkal09 | Study of 84 patients with COPD, 2009 | https://pubmed.ncbi.nlm.nih.gov/19938966/
+waterfall93 | Study of 9 patients with COPD, 1993 | https://pubmed.ncbi.nlm.nih.gov/8420430/
+tryout05 | Critical Care Medicine 2005 (8 patients) | https://pmc.ncbi.nlm.nih.gov/articles/PMC2287196/
+missed09 | Critical Care Medicine 2009 (60 patients) | https://pubmed.ncbi.nlm.nih.gov/19886000/
+reduce13 | REDUCE, JAMA 2013 (314 patients) | https://pubmed.ncbi.nlm.nih.gov/23695200/
+crash11 | CRASH-2, when the dose was given, Lancet 2011 | https://pubmed.ncbi.nlm.nih.gov/21439633/
+carbon00 | Carbon monoxide on pure oxygen, Chest 2000 | https://pubmed.ncbi.nlm.nih.gov/10713010/
+hyperkca24 | Calcium in high potassium, Crit Care Med 2024 | https://pubmed.ncbi.nlm.nih.gov/39046789/
+dka24 | Consensus on diabetic emergencies, Diabetes Care 2024 | https://pubmed.ncbi.nlm.nih.gov/39052901/
+
+// the heart rhythm: how the wave runs, and AVNRT
+svt15 | 2015 ACC/AHA/HRS guideline on supraventricular tachycardia | https://pubmed.ncbi.nlm.nih.gov/26409259/
+als25 | 2025 AHA guidelines, adult advanced life support | https://pubmed.ncbi.nlm.nih.gov/41122884/
+ekgwide09 | AHA/ACCF/HRS recommendations for the EKG, part III: conduction | https://pubmed.ncbi.nlm.nih.gov/19228822/
+ekg26 | NIH StatPearls: Electrocardiogram | https://pubmed.ncbi.nlm.nih.gov/31747210/
+sinus26 | NIH StatPearls: Sinoatrial Node | https://pubmed.ncbi.nlm.nih.gov/29083608/
+his23 | NIH StatPearls: Bundle of His | https://pubmed.ncbi.nlm.nih.gov/30285393/
+wires26 | Front Cardiovasc Med 2026, the wiring of the human heart | https://pmc.ncbi.nlm.nih.gov/articles/PMC13727475/
+atrial87 | Am J Cardiol 1987, 41 healthy people | https://pubmed.ncbi.nlm.nih.gov/2953229/
+sleep15 | Cardiovasc Res 2015, muscle of 10 human hearts | https://pubmed.ncbi.nlm.nih.gov/26209251/
+avnrt26 | NIH StatPearls: AVNRT | https://pubmed.ncbi.nlm.nih.gov/29763111/
+dual14 | Indian Pacing Electrophysiol J 2014, a review of the two ways | https://pmc.ncbi.nlm.nih.gov/articles/PMC3893335/
+twoways06 | Am J Cardiol 2006, 203 patients | https://pubmed.ncbi.nlm.nih.gov/16442401/
+fastway97 | Am J Cardiol 1997, 42 patients | https://pubmed.ncbi.nlm.nih.gov/9230151/
+pacs12 | 24-hour recordings of 1,742 people | https://pubmed.ncbi.nlm.nih.gov/23048073/
+palp09 | JAMA 2009, a review of studies on palpitations | https://pubmed.ncbi.nlm.nih.gov/19920238/
+svtflow78 | Cardiovasc Res 1978, 10 patients measured during an attack | https://pubmed.ncbi.nlm.nih.gov/639077/
+anp87 | J Am Coll Cardiol 1987, 14 patients during an attack | https://pubmed.ncbi.nlm.nih.gov/2950154/
+revert15 | REVERT, Lancet 2015, 433 patients | https://pubmed.ncbi.nlm.nih.gov/26314489/
+adenosine91 | Drugs 1991, a review of adenosine | https://pubmed.ncbi.nlm.nih.gov/1711962/
+adenasthma05 | Br J Pharmacol 2005, adenosine and asthma | https://pubmed.ncbi.nlm.nih.gov/15980878/
+ablate11 | German Ablation Registry 2011, 3,234 patients | https://pubmed.ncbi.nlm.nih.gov/21315834/
+valsalva26 | Nine studies with 1,415 patients, Intern Emerg Med 2026 | https://pmc.ncbi.nlm.nih.gov/articles/PMC13694366/
+syringe09 | Emerg Med Australas 2009 | https://pubmed.ncbi.nlm.nih.gov/20002714/
+csm98 | Am J Cardiol 1998 | https://pubmed.ncbi.nlm.nih.gov/9604965/
+caffeine10 | Acad Emerg Med 2010, 68 patients | https://pubmed.ncbi.nlm.nih.gov/20003123/
+panic97 | Arch Intern Med 1997, 107 patients | https://pubmed.ncbi.nlm.nih.gov/9066458/
+svtst90 | Can J Cardiol 1990, 100 patients | https://pubmed.ncbi.nlm.nih.gov/2268794/
+svtpop98 | J Am Coll Cardiol 1998, a region with 50,000 people | https://pubmed.ncbi.nlm.nih.gov/9426034/
+maxrate01 | J Am Coll Cardiol 2001, 18,712 people | https://pubmed.ncbi.nlm.nih.gov/11153730/
+adencvc93 | J Am Coll Cardiol 1993, 30 patients | https://pubmed.ncbi.nlm.nih.gov/8354807/
+adenaf97 | Ann Intern Med 1997, 200 patients | https://pubmed.ncbi.nlm.nih.gov/9312997/
+adenccb17 | Cochrane review 2017 | https://pubmed.ncbi.nlm.nih.gov/29025197/
+slowccb09 | Resuscitation 2009, 206 patients | https://pubmed.ncbi.nlm.nih.gov/19261367/
+adentx90 | Circulation 1990, 28 people with a transplanted heart | https://pubmed.ncbi.nlm.nih.gov/2306833/
+adenrev97 | Am J Cardiol 1997, a review of adenosine | https://pubmed.ncbi.nlm.nih.gov/9223361/
+adenwheeze94 | J Pediatr 1994 | https://pubmed.ncbi.nlm.nih.gov/7965442/
+nasal23 | RAPID, Lancet 2023 | https://pubmed.ncbi.nlm.nih.gov/37331368/
+nasal26 | Ann Pharmacother 2026, a review of etripamil | https://pubmed.ncbi.nlm.nih.gov/42421197/
+
+// slow, fast and uneven sinus rhythms
+brady18 | 2018 ACC/AHA/HRS guideline on slow rhythms | https://pubmed.ncbi.nlm.nih.gov/30412709/
+rates07 | J Electrocardiol 2007, EKGs of 79,743 people | https://pubmed.ncbi.nlm.nih.gov/17276451/
+rest25 | Radiol Cardiothorac Imaging 2025, 161 healthy adults in the scanner | https://pubmed.ncbi.nlm.nih.gov/40471075/
+junct26 | NIH StatPearls: Junctional Rhythm | https://pubmed.ncbi.nlm.nih.gov/29939537/
+exit16 | Prog Biophys Mol Biol 2016, the ways out of the human sinus node | https://pubmed.ncbi.nlm.nih.gov/26743207/
+exit17 | Sci Transl Med 2017, the reserves of the human sinus node | https://pubmed.ncbi.nlm.nih.gov/28747516/
+exit83 | Circulation 1983, a wire next to the sinus node | https://pubmed.ncbi.nlm.nih.gov/6851052/
+scar15 | Front Physiol 2015, scar tissue in the sinus node | https://pubmed.ncbi.nlm.nih.gov/25729366/
+intrinsic95 | Am J Physiol 1995, the heart without its nerves | https://pubmed.ncbi.nlm.nih.gov/7733345/
+athlete99 | Br J Sports Med 1999, 1,000 young athletes | https://pubmed.ncbi.nlm.nih.gov/10522633/
+athlete26 | Circulation 2026, 465 endurance athletes | https://pubmed.ncbi.nlm.nih.gov/41410046/
+trained14 | Nat Commun 2014, the sinus node of trained mice | https://pubmed.ncbi.nlm.nih.gov/24825544/
+slowok16 | MESA, JAMA Intern Med 2016, people with a slow heart | https://pubmed.ncbi.nlm.nih.gov/26785103/
+holter16 | J Clin Pharmacol 2016, 1,273 healthy people over 24 hours | https://pubmed.ncbi.nlm.nih.gov/26626443/
+students77 | Am J Cardiol 1977, 50 healthy students over 24 hours | https://pubmed.ncbi.nlm.nih.gov/65912/
+syncope09 | Brain 2009, what happens in a faint | https://pubmed.ncbi.nlm.nih.gov/19587129/
+faintage22 | JACC Clin Electrophysiol 2022, 163 faints on a tilting table | https://pubmed.ncbi.nlm.nih.gov/35981805/
+tense06 | PC-Trial, J Am Coll Cardiol 2006 | https://pubmed.ncbi.nlm.nih.gov/17045903/
+donors09 | Ann Clin Lab Sci 2009, first blood donations of teenagers | https://pubmed.ncbi.nlm.nih.gov/19429799/
+issue12 | ISSUE-3, Circulation 2012 | https://pubmed.ncbi.nlm.nih.gov/22565936/
+csh06 | Arch Intern Med 2006, 272 people over 65 | https://pubmed.ncbi.nlm.nih.gov/16534037/
+slowed07 | Resuscitation 2007, 277 emergencies with a slow heart | https://pubmed.ncbi.nlm.nih.gov/17212976/
+atropine99 | Resuscitation 1999, 131 emergencies treated with atropine | https://pubmed.ncbi.nlm.nih.gov/10459592/
+atroptx04 | Transplantation 2004, atropine after a heart transplant | https://pubmed.ncbi.nlm.nih.gov/15114081/
+fill08 | Cardiovasc Ultrasound 2008, 161 people in a stress test | https://pubmed.ncbi.nlm.nih.gov/18426559/
+commit05 | COMMIT, Lancet 2005 | https://pubmed.ncbi.nlm.nih.gov/16271643/
+trauma03 | J Am Coll Surg 2003, 14,325 injured people | https://pubmed.ncbi.nlm.nih.gov/12742195/
+bloodloss13 | Resuscitation 2013, 36,504 injured people | https://pubmed.ncbi.nlm.nih.gov/22835498/
+fever86 | Arch Intern Med 1986, 27 young men with a fever | https://pubmed.ncbi.nlm.nih.gov/2424378/
+sinarr22 | NIH StatPearls: Sinus Arrhythmia | https://pubmed.ncbi.nlm.nih.gov/30725696/
+gate03 | J Physiol 2003, how breathing gates the nerves of the heart | https://pubmed.ncbi.nlm.nih.gov/12626671/
+breath96 | Circulation 1996, 7 dogs | https://pubmed.ncbi.nlm.nih.gov/8772709/
+breathwork12 | J Physiol 2012, a computer model | https://pubmed.ncbi.nlm.nih.gov/22289913/
+breathage01 | Clin Auton Res 2001, 309 healthy people | https://pubmed.ncbi.nlm.nih.gov/11570610/
+rigid03 | Diabetes Care 2003, 15 studies | https://pubmed.ncbi.nlm.nih.gov/12766130/
+apnea10 | Heart Vessels 2010, 1,394 people with sleep apnea studies | https://pubmed.ncbi.nlm.nih.gov/20091401/
+apnea25 | Sleep Breath 2025, 15 people with sleep apnea and a slow heart | https://pubmed.ncbi.nlm.nih.gov/39869151/
+exitcase26 | JACC Case Rep 2026 | https://pubmed.ncbi.nlm.nih.gov/41335055/
+sicknode13 | Am Fam Physician 2013, a review of sick sinus syndrome | https://pubmed.ncbi.nlm.nih.gov/23939447/
+sicknode14 | J Am Coll Cardiol 2014, 20,572 people | https://pubmed.ncbi.nlm.nih.gov/25104519/
+sickfate98 | Am J Cardiol 1998, 35 people without treatment | https://pubmed.ncbi.nlm.nih.gov/9832095/
+sickaf17 | Pacing Clin Electrophysiol 2017, a review | https://pubmed.ncbi.nlm.nih.gov/28155995/
+fastslow26 | Cardiovasc Ther 2026, a review of the fast and slow heart | https://pubmed.ncbi.nlm.nih.gov/43065177/
+fastslow03 | Circulation 2003, 20 people with long pauses after AF | https://pubmed.ncbi.nlm.nih.gov/12952840/
+danpace11 | DANPACE, Eur Heart J 2011 | https://pubmed.ncbi.nlm.nih.gov/21300730/
+most03 | MOST, Circulation 2003 | https://pubmed.ncbi.nlm.nih.gov/12782566/
+af23 | 2023 ACC/AHA/ACCP/HRS guideline on atrial fibrillation | https://pubmed.ncbi.nlm.nih.gov/38033089/
+faint17 | 2017 ACC/AHA/HRS guideline on fainting | https://pubmed.ncbi.nlm.nih.gov/28280231/
+jerks94 | Ann Neurol 1994, 56 people fainting on video | https://pubmed.ncbi.nlm.nih.gov/8053660/
+faintseize02 | J Am Coll Cardiol 2002, 671 people who lost consciousness | https://pubmed.ncbi.nlm.nih.gov/12103268/
+faintlife02 | Framingham Heart Study, N Engl J Med 2002 | https://pubmed.ncbi.nlm.nih.gov/12239256/
+faintscore20 | JAMA Intern Med 2020, 3,819 people after a faint | https://pubmed.ncbi.nlm.nih.gov/32202605/
+csspace07 | Europace 2007, pacemaker or not after pauses from the neck | https://pubmed.ncbi.nlm.nih.gov/17823136/
+nervetest85 | Diabetes Care 1985, nerve tests of the heart | https://pubmed.ncbi.nlm.nih.gov/4053936/
+acs25 | 2025 ACC/AHA guideline on heart attacks | https://pubmed.ncbi.nlm.nih.gov/40014670/
+normalekg01 | JAMA 2001, 391,208 heart attacks and their first EKG | https://pubmed.ncbi.nlm.nih.gov/11667934/
+proppr15 | PROPPR, JAMA 2015 | https://pubmed.ncbi.nlm.nih.gov/25647203/
+shockindex23 | Crit Care 2023, pulse and pressure in 670,728 injured people | https://pubmed.ncbi.nlm.nih.gov/36872322/
+lowbp18 | J Trauma Acute Care Surg 2018, lower pressure until the bleeding stops | https://pubmed.ncbi.nlm.nih.gov/29370058/
+bleed23 | 2023 European guideline on major bleeding after injury | https://pubmed.ncbi.nlm.nih.gov/36859355/
+warf07 | Ann Intern Med 2007, blood thinners in atrial fibrillation | https://pubmed.ncbi.nlm.nih.gov/17577005/
+apix11 | ARISTOTLE, N Engl J Med 2011 | https://pubmed.ncbi.nlm.nih.gov/21870978/
+va17 | 2017 AHA/ACC/HRS guideline on ventricular arrhythmias | https://pubmed.ncbi.nlm.nih.gov/29084731/
+patch21 | Int J Cardiol 2021, 158 people with a patch and a one-day recorder | https://pubmed.ncbi.nlm.nih.gov/33727122/
+loop17 | Int J Cardiol 2017, recorders under the skin after faints | https://pubmed.ncbi.nlm.nih.gov/28052814/

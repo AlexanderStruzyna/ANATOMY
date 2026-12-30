@@ -1,12 +1,12 @@
-import {MORE} from './cases2.js?v=742';
-import {MORE3} from './cases3.js?v=742';
-import {MORE4} from './cases4.js?v=742';
-import {MORE5} from './cases5.js?v=742';
-import {MORE7} from './cases7.js?v=742';
-import {MORE8} from './cases8.js?v=742';
-import {MORE9} from './cases9.js?v=742';
-import {DEEP8} from './casedeep8.js?v=742';
-import {MORE6} from './cases6.js?v=742';
+import {MORE} from './cases2.js?v=768';
+import {MORE3} from './cases3.js?v=768';
+import {MORE4} from './cases4.js?v=768';
+import {MORE5} from './cases5.js?v=768';
+import {MORE7} from './cases7.js?v=768';
+import {MORE8} from './cases8.js?v=768';
+import {MORE9} from './cases9.js?v=768';
+import {DEEP8} from './casedeep8.js?v=768';
+import {MORE6} from './cases6.js?v=768';
 // ICU lung cases. pat: physiology overrides; start: support at the start; vs: what the 3D lungs show;
 // dx: what the treatments act on; key: the steps the Treat tab expects (in order of priority); harm: actions that hurt here.
 // Lesions: {lobe, dir, r, ty} are placed on the lobe surface when the case loads (ty: 1 consolidation, 2 haemorrhage, 3 tumour, 4 infarct, 5 bulla, 6 cavity, 7 ground glass, 8 abscess).
@@ -75,7 +75,7 @@ export const CASES = [
   pearls:['Pleural fluid pH < 7.2, glucose low, or frank pus = complicated effusion or empyema: drain it.', 'Loculated empyema: intrapleural tPA plus DNase (MIST-2) or surgery (VATS).']},
 // ------------------------------------------------------------------ ARDS and oedema
 {id:'ards', view:'back', grp:'ARDS and edema', t:'Severe ARDS from sepsis', sum:'52-year-old man (175 cm, PBW 70 kg), septic from pneumonia, intubated overnight. Oxygenation worsening.',
-  exam:['Sedated, on VC VT 600, RR 18, PEEP 5, FiO2 80%', 'SpO2 86%, HR 118, MAP 66 on low-dose norepinephrine', 'Diffuse crackles; no signs of heart failure (echo: good LV)'],
+  exam:['Sedated, on VC VT 600, RR 18, PEEP 5, FiO2 80%', 'SpO2 88%, HR 118, MAP 66 on low-dose norepinephrine', 'Diffuse crackles; no signs of heart failure (echo: good LV)'],
   cxr:'Bilateral diffuse opacities, worse in the dependent (posterior) lung, with air bronchograms; heart size normal.',
   labs:'P/F about 70 on PEEP 5 (severe). Lactate 2.8.',
   pat:{C:0.024, shunt:0.42, recruit:0.6, ards:true, sedation:0.85, drive:1.6, temp:38.5, HR0:110, MAP0:70, preload:0.5, VCO2:240, vq:0.1}, start:{intubated:true, vent:{VT:600, RR:18, PEEP:5, FiO2:80, Plim:50}},
@@ -102,13 +102,13 @@ export const CASES = [
   exam:['RR 34, HR 132, SpO2 89% on room air, accessory muscles working', 'Quiet chest is a danger sign; pulsus paradoxus 22 mmHg', 'Peak flow 30% of best'],
   cxr:'Hyperinflated, flat diaphragms; no pneumothorax.',
   pat:{sex:'F', ht:165, R:24, Rexp:30, C:0.075, drive:1.8, anxiety:0.6, vq:0.25, wheeze:1, HR0:118}, start:{}, vs:{spasm:0.95, hyp:0.55, muc:[0.2, 0.2, 0.3, 0.2, 0.3, 0, 0, 0], posture:'upright', acc:0.9},
-  dx:{asthma:true, bronchospasm:true, ventStart:{VT:450, RR:10, PEEP:5, FiO2:60, Flow:90, Plim:55}}, img:'asthma',
+  dx:{asthma:true, bronchospasm:true, ventStart:{VT:400, RR:12, PEEP:5, FiO2:60, Flow:90, Plim:80}}, img:'asthma',
   key:['nrb', 'alb', 'ipra', 'steroid', 'mag'], harm:{sedate:'Sedating a non-intubated severe asthmatic can stop the breathing.', fluids:'Fine only if dehydrated.'},
   pearls:['A normal or rising PaCO2 in an asthma attack means fatigue: the patient is tiring.', 'If ventilated: slow rate (10–12), high inspiratory flow (80–100 L/min), short inspiration, long expiration (I:E 1:4 or more). Accept a high CO2.', 'Check auto-PEEP with an expiratory hold. If blood pressure crashes: disconnect the tube, let the trapped air out, gently compress the chest.', 'Ketamine is the induction agent of choice; heliox and inhaled anesthetics are rescue options.']},
 {id:'asthma-vent', grp:'Obstructive', t:'Ventilated asthma: breath stacking', sum:'Same patient, intubated an hour ago. Ventilator set like a "normal" patient (RR 22). Blood pressure is falling and peak pressures alarm.',
-  exam:['VC VT 500, RR 22, PEEP 5, FiO2 60%', 'BP 78/40 and falling, HR 140', 'Chest hyperexpanded, silent'],
+  exam:['VC VT 500, RR 22, PEEP 5, FiO2 60%', 'BP 76/52 and falling, HR 138, SpO2 99%', 'Chest hyperexpanded, silent'],
   cxr:'Very hyperinflated lungs, flat diaphragms.',
-  pat:{sex:'F', ht:165, R:22, Rexp:28, C:0.07, VCO2:260, alveolarDead:0.2, sedation:0.92, drive:1.0, HR0:128, preload:0.55, vq:0.2}, start:{intubated:true, vent:{VT:500, RR:22, PEEP:5, FiO2:60, Flow:50, Plim:55}},
+  pat:{sex:'F', ht:165, R:28, Rexp:86, C:0.055, VCO2:176, alveolarDead:0.1, trapDead:0.51, sedation:0.92, paralysed:true, drive:1.0, HR0:122, MAP0:101, preload:0.5, shunt:0.1}, start:{intubated:true, vent:{VT:500, RR:22, PEEP:5, FiO2:60, Flow:50, Plim:80}},
   vs:{spasm:0.9, hyp:0.85, posture:'semi', dev:{ett:'trach'}}, dx:{asthma:true, bronchospasm:true, stack:true}, img:'asthma',
   key:['bvm', 'ventslow', 'alb', 'steroid'], harm:{peepup:'Adding PEEP on top of severe auto-PEEP can trap even more air.', fluids:'A small bolus helps venous return; the real fix is letting the air out.'},
   pearls:['Expiration needs time: with a long time constant (high resistance), each breath starts before the last one is out, so volume and pressure build up (dynamic hyperinflation).', 'Look at the flow waveform: expiratory flow does not return to zero before the next breath.', 'Fix: disconnect briefly, then lower the rate, raise the inspiratory flow, shorten the inspiratory time, treat bronchospasm.']},
@@ -116,7 +116,7 @@ export const CASES = [
   exam:['RR 30, SpO2 99% on non-rebreather, drowsy', 'Pursed lips, tripod position, accessory muscles; abdomen pulls in on expiration', 'Prolonged expiration, wheeze'],
   cxr:'Hyperinflated with flat diaphragms, long narrow heart, bullae at the apices.',
   labs:'ABG: acute-on-chronic respiratory acidosis (high HCO3 from chronic compensation).',
-  pat:{R:11, Rexp:17, C:0.095, vq:0.32, alveolarDead:0.15, HCO3:32, co2set:55, co2gain:0.5, drive:1.2, RR0:18, hypoxicDrive:true, gcs:13, age:71, wheeze:0.6, secretions:0.4}, start:{dev:'nrb', devSet:{L:15}}, vs:{emph:0.85, hyp:0.75, soot:0.9, spasm:0.4, acc:0.7, abd:0.6, posture:'upright', les:[{lobe:RUL, dir:[0, 1, 0.2], r:2.6, ty:5}, {lobe:LUL, dir:[0.2, 1, 0], r:2.2, ty:5}]},
+  pat:{HR0:104, MAP0:106, R:11, Rexp:17, C:0.095, vq:0.32, alveolarDead:0.15, HCO3:32, co2set:55, co2gain:0.5, drive:1.2, RR0:18, hypoxicDrive:true, gcs:13, age:71, wheeze:0.6, secretions:0.4}, start:{dev:'nrb', devSet:{L:15}}, vs:{emph:0.85, hyp:0.75, soot:0.9, spasm:0.4, acc:0.7, abd:0.6, posture:'upright', les:[{lobe:RUL, dir:[0, 1, 0.2], r:2.6, ty:5}, {lobe:LUL, dir:[0.2, 1, 0], r:2.2, ty:5}]},
   dx:{copd:true, bronchospasm:true, infection:true}, img:'copd',
   key:['o2down', 'alb', 'niv', 'steroid', 'abx'], harm:{nrb:'High-flow oxygen in a CO2 retainer raises CO2 further.', sedate:'Sedation suppresses breathing.'},
   pearls:['Target SpO2 88–92% in CO2 retainers (BTS/GOLD).', 'NIV is indicated with pH < 7.35 and PaCO2 > 45 despite initial treatment: it halves the need for intubation and lowers mortality.', 'Prednisone 40 mg for 5 days; antibiotics if sputum is purulent.', 'Chronic compensation: HCO3 rises about 3.5–4 per 10 mmHg of chronic CO2 rise (acute: about 1 per 10).']},

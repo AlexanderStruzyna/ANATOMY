@@ -1,7 +1,7 @@
 // Short clinical and anatomical pearls shown in the info box when a structure is selected.
 // Keys are nerve keys without the _R/_L suffix (numbers and level suffixes are stripped when looking up),
 // cranial nerves as cn1..cn12, and _group defaults.
-import {TID3} from './tidbits3.js?v=690';
+import {TID3} from './tidbits3.js?v=768';
 export const TID = {
   // ----- defaults -----
   _root:'Dorsal roots are purely sensory and ventral roots purely motor (Bell-Magendie law). Root pain is sharp, shooting and follows a dermatome; a reflex drop points to the level faster than sensation does.',
@@ -213,6 +213,10 @@ export const TID = {
   n_srad:'The superficial radial nerve is purely sensory. It comes out from under brachioradialis about 9 cm above the wrist and lies just under the skin over the radius, where watches, handcuffs, casts and cephalic vein cannulas can injure it (Wartenberg syndrome).',
   n_rmb:'The recurrent (thenar motor) branch curls back around the flexor retinaculum to supply abductor pollicis brevis, opponens and superficial flexor pollicis brevis. A small cut at the base of the thumb can sever it: "the million-dollar nerve".',
   ic_ac:'Anterior cutaneous branches pierce the rectus abdominis sheath beside the midline. Entrapment there (ACNES) causes sharp, pinpoint abdominal wall pain with a positive Carnett sign (pain worse when tensing the abdomen); a local anesthetic injection is diagnostic.',
+  ic_acl:'Before it reaches the midline each anterior cutaneous branch gives off a lateral twig that runs outward under the skin. Together with the lateral cutaneous branches it closes the strip of skin that belongs to one dermatome (T10 lies at the navel).',
+  ic_lcp:'The lateral cutaneous branch comes out in the midaxillary line and divides: its front branch runs forward and its back branch runs backward over latissimus dorsi. Shingles follows the whole strip, so pain or rash can start at the side or the back before it reaches the front.',
+  mbr:'Each facet joint is supplied by the medial branches of two dorsal rami: the one of its own level and the one above. That is why a medial branch block or radiofrequency ablation for facet pain always treats two nerves for one joint.',
+  lbr:'The lateral branches supply longissimus and iliocostalis. From the lower thoracic and upper lumbar levels they run on to the skin (the superior cluneal nerves come from L1 to L3), so pain from these levels can be felt far below, over the hip and buttock.',
   n_ical:'The inferior calcaneal (Baxter) nerve is the first branch of the lateral plantar nerve. Its entrapment between abductor hallucis and quadratus plantae causes up to a fifth of chronic heel pain, easily mistaken for plantar fasciitis.',
   n_ldc:'The sural nerve ends as the lateral dorsal cutaneous nerve along the outer border of the foot to the little toe. It is purely sensory, so it is the nerve most often biopsied.',
   p_eso:'Below the lung roots the two vagus nerves break up into the esophageal plexus and rotate with the stomach: the left vagus becomes the anterior trunk and the right becomes the posterior trunk. Esophageal and gastric surgery can injure them (delayed gastric emptying).',

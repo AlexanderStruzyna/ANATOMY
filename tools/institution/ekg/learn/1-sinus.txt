@@ -1,0 +1,456 @@
+// The steps of "Learn" in the EKG section of the heart simulator, and the pages "In the heart" of the rhythm lessons. Format: README.md in this folder.
+
+=== nsr
+## A heartbeat is a wave of electricity | four | ra=Right atrium ; la=Left atrium ; rv=Right ventricle ; lv=Left ventricle
+strip: nsr live half
+You are looking into a heart that was cut open. It has four rooms: two atria on top that collect the blood, and two ventricles below that pump it out.
+Every beat starts as a small electrical signal. It runs through the muscle like a wave through the crowd in a stadium: one cell fires and wakes up its neighbor. The bright yellow band is this wave. A moment after a cell has fired, it squeezes. So the electricity always comes first, and the squeeze follows.
+ekg: The line under the heart is the EKG. Electrodes on the skin record the electricity of the whole heart as one line. When no wave is running, the line is flat. The more muscle fires at the same time, the more the line moves.
+why: A muscle cell at rest is like a charged battery. To fire means that this charge flips for a moment, because sodium rushes in from outside. Calcium follows, and it is the calcium that makes the cell squeeze.
+
+## The sinus node starts the beat | right | sa*=Sinus node ; svc=Large vein from the upper body
+strip: nsr p p-.1 p+.05 6
+High up in the right atrium, where the large vein from the upper body enters, lies a small patch of special cells: the sinus node. It is the pacemaker you were born with.
+These cells need no order from a nerve. Between two beats their charge creeps up by itself until it reaches a limit, and then they fire [sinus26]. The nerves only change the pace: adrenaline lets the charge rise faster, and the vagus nerve, the brake, lets it rise more slowly.
+ekg: You see nothing yet. The sinus node is too small to move the line. You only know that it has fired because a P wave comes next.
+why: Other parts of the heart can fire on their own too, but more slowly. The sinus node is the fastest, with 60 to 100 beats a minute at rest. Its wave reaches all the others before their own turn comes and sets them back to zero. That is why it leads.
+
+## The wave crosses the atria: the P wave | right | sa=Sinus node ; ra=Right atrium ; node=AV node
+strip: nsr p p-.02 p+.12 7
+mark: p > P wave
+From the sinus node the wave spreads over the right atrium, and a band of muscle carries it over the roof to the left atrium. It covers 60 to 120 cm in a second [wires26], so both atria have fired within about a tenth of a second.
+Then they squeeze and push the last part of the blood into the ventricles. How much this push matters depends on age. In healthy people it brought 12% of the filling at the age of 20 and 46% at the age of 80 [atrial87].
+ekg: The first small bump is the P wave. It is small because the walls of the atria are thin. In lead II it points up, because the wave runs toward that electrode, down and to the left.
+why: An old ventricle is stiffer and fills more slowly by itself, so it depends on the last push. This is why losing it, as in atrial fibrillation, can make an old person breathless and hardly bothers a young one.
+
+## The AV node makes the wave wait | node | node=AV node ; his=Bundle of His
+strip: nsr p p+.05 q-.02 8
+mark: p q PR
+A ring of tough tissue lies between the atria and the ventricles. It does not conduct, so the wave cannot jump across just anywhere. There is one door: the AV node, with the bundle of His behind it.
+Inside the node the wave slows down to 2 to 5 cm in a second. In the atria it was more than ten times faster. This costs about 0.06 to 0.08 s [wires26].
+ekg: The line is flat again. The atria are done, and the few cells of the node are too small to show. The distance from the start of the P wave to the start of the QRS is the PR interval. Normal is 0.12 to 0.20 s, which is three to five small boxes.
+why: The wait is useful. It gives the atria time to empty before the ventricles squeeze. The node is slow because its cells are thin and have few contacts to each other [wires26], so each cell needs longer to wake up the next one.
+
+## Down the fast wiring | right | his=Bundle of His ; rbb=Right bundle branch ; sept=Wall between the ventricles
+strip: nsr p q-.06 q+.025 8
+Behind the node the wave enters the bundle of His, the only bridge through the tough ring [his23]. It splits into a right and a left branch, and these split again and again into a fine net on the inner surface of both ventricles.
+This wiring is fast. In the bundle of His the wave covers 130 to 170 cm in a second, against 2 to 5 cm in the AV node [wires26].
+ekg: The line is still flat. The wiring is thin, so its signal is too weak to be seen on the skin.
+why: A sleeve of tissue insulates the wiring on its way down, like the plastic around a cable. So the signal does not leak out on the way, and it reaches all parts of the ventricles at almost the same moment. A ventricle pumps well only when all its walls squeeze together.
+
+## The ventricles fire: the QRS | four | sept=It starts here ; lv=Left ventricle ; rv=Right ventricle
+strip: nsr p q-.01 e+.02 8
+mark: q e QRS
+Now the wave breaks out into the muscle. It starts in the wall between the ventricles, runs to the tip, and then spreads through each wall from the inside to the outside. In less than a tenth of a second the whole pump has fired, and it squeezes.
+ekg: The tall, narrow spike is the QRS. It is tall because the ventricles have so much muscle. It is narrow because the wiring reaches every part quickly. Normal is less than 0.12 s, three small boxes [ekgwide09].
+why: This is one of the most useful signs on any EKG. A narrow QRS means that the beat came down the normal wiring. A wide QRS means that the wave had to creep from cell to cell somewhere: because a branch is blocked, or because the beat started in the ventricle itself.
+
+## Everything sleeps: the ST segment | four | lv=Asleep: cannot fire
+strip: nsr p e t-.09 7
+All of the ventricle is blue now: every cell has just fired and has to charge itself up again. Until then it is asleep. Whatever signal arrives, it cannot answer. In human heart muscle this takes about 0.32 to 0.36 s at a normal pace [sleep15].
+Meanwhile the ventricles squeeze and push the blood into the two large arteries.
+ekg: The line is flat again, although a lot is going on. All cells are in the same state, so there is no difference between them that could be recorded. This flat piece is the ST segment. In a heart attack a part of the wall is in another state than the rest, and the ST segment moves up or down.
+why: The sleep protects the heart. The wave cannot turn around into muscle that it has just left, so every beat ends by itself, and the pump gets time to relax and fill. When somewhere a path stays open, the wave can run in a circle. Many fast rhythms come about that way.
+
+## Waking up: the T wave | four | lv=Wakes up: outside first
+strip: nsr p t-.11 t+.12 8
+mark: t > T wave
+The cells load their charge and wake up. The outer layer of the wall was the last to fire, but it sleeps for a shorter time than the inner layer: 0.32 s against 0.36 s. So it is awake a little earlier [sleep15].
+Now the ventricles relax, and the valves to the arteries close.
+ekg: The broad, soft bump is the T wave. It is broader than the QRS because the cells wake up one after the other, without the help of the fast wiring.
+why: For a short moment some cells are awake while their neighbors still sleep. An extra beat that hits exactly this moment finds a patchwork: it can run through some parts and not through others. In a sick heart this can start a dangerous rhythm.
+
+## Rest: the ventricles fill | four | la=Blood flows down ; lv=Left ventricle fills ; rv=Right ventricle fills
+strip: nsr p t+.12 n-.18 7
+All cells are awake and ready again. The valves between the atria and the ventricles are open, and blood flows down without any squeeze. Most of the filling happens now.
+ekg: From the end of the T wave to the next P wave the line is flat. This is the baseline against which everything else is measured.
+why: When the heart beats faster, it is mainly this rest that gets shorter. At 75 beats a minute one beat has 0.8 s, at 180 it has only 0.33 s. That is why a very fast heart pumps less blood with each beat, although it works harder.
+
+## Read it from the paper | right | sa=Sinus node: rate and P wave ; node=AV node: PR interval ; his=Wiring: width of the QRS
+strip: nsr p p-.05 n+.1 9
+mark: q n R to R
+EKG paper runs at the same speed everywhere: a small box is 0.04 s, a large box is 0.2 s. So you can measure time with your eyes.
+Count the large boxes from one R wave to the next and divide 300 by that number. Here it is four boxes: 300 divided by 4 is 75 beats a minute. It works because 300 large boxes pass in one minute.
+ekg: Normal sinus rhythm means: 60 to 100 beats a minute, the same gap from beat to beat, one upright P wave in front of every QRS, PR 0.12 to 0.20 s, QRS under 0.12 s.
+why: Each of these five points tests one part of what you have just seen. The rate and the P wave test the sinus node, the PR interval tests the AV node, and the QRS tests the wiring and the muscle. If you read every strip in this order, you will find the place where the trouble is.
+
+=== sbrady
+## A healthy beat that comes slowly | four | ra=Right atrium ; la=Left atrium ; lv=Left ventricle ; rv=Right ventricle
+strip: sbrady live real
+Follow one beat from its start to its end. The atria light up first, the wave waits in the AV node, and then both ventricles fire together. That is a normal heartbeat. Only one thing is unusual: the next beat takes its time.
+The name says exactly this. Sinus means that the sinus node, the normal pacemaker, starts the beat. Bradycardia is Greek and means slow heart. So sinus bradycardia is a heart with the right leader and a slow pace.
+ekg: There is one P wave in front of every QRS, and it always has the same shape. The QRS is narrow. The gaps between the beats are even, but they are long. This heart beats 42 times a minute.
+why: Where does slow begin? Many books say under 60 beats a minute. The US guideline of 2018 says under 50 [brady18], because many healthy people have a rate between 50 and 60 at rest. Among 46,129 healthy people only 2 of 100 were slower than 48 [rates07].
+
+## How the sinus node keeps the time | sa | sa=Sinus node ; exit=Ways out: thin bridges into the muscle ; svc=Large vein from the upper body ; ra=Right atrium
+strip: nsr p p-.72 p+.14 11 cell
+mark: p > P wave
+Look at a normal beat first, from close by. The sinus node is a small crescent of pale cells just under the surface of the heart, where the large vein from the upper body enters the right atrium. A sleeve of tough tissue and fat keeps it apart from the muscle. Only a few thin bridges lead out [exit16].
+An ordinary muscle cell waits until its neighbor wakes it up. A cell of the sinus node does not wait. As soon as one beat is over, sodium and later calcium leak into it through tiny gates, and its charge creeps up by itself [sinus26]. The orange light that fills the node shows how far it has come. (In a real node all cells charge up at the same time. The rising light is only a picture for how full they are.)
+When the charge reaches its limit, the node fires, and the wave runs out over the bridges into the muscle.
+ekg: The yellow curve under the strip is this charge. It climbs to the dashed line, the node fires, and a blink later the P wave begins. On the EKG itself you see nothing of the climb, because the node is far too small. There the line is flat.
+why: The heart rate is nothing else than the speed of this climb. A steep climb makes a fast heart, a gentle climb makes a slow one. Every slow and every fast sinus rhythm is made here.
+
+## The brake: the vagus nerve | sa | vagus*=Vagus nerve: the brake ; symp=Gas pedal: the nerve that speeds it up ; sa=Sinus node: charges up slowly
+strip: sbrady p p-1.2 p+.14 11 cell
+mark: p > P wave
+Two nerves reach the node. One is the gas pedal. The other one, the vagus nerve, is the brake. It comes down from the brainstem, and at rest it is always a little bit on.
+You can see how strong it is when both nerves are switched off with medicines. Then the node runs at its own speed, about 89 beats a minute at the age of 30 and about 70 at the age of 69 [intrinsic95]. Most people are slower than that at rest, because the brake holds the node back.
+The end of the nerve releases a substance called acetylcholine. It opens gates through which potassium leaves the cells of the node, and positive charge leaves with it. So the charge starts from a lower point and climbs more slowly.
+ekg: Compare the yellow curve with the one in the step before. It begins lower, it is flatter, and it needs 1.4 seconds from beat to beat instead of 0.8. That is the whole difference between 42 and 75 beats a minute.
+why: This is why a slow heart is often a healthy one. During sleep the brake is on more firmly. In people who train a lot the node itself changes as well: among young athletes 80 of 100 had a rate under 60, among others of the same age 19 of 100 [athlete99]. In trained mice the node had fewer of the gates that let the charge climb, and it stayed slow even without its nerves [trained14].
+
+## Only the rest is longer | four | lv=Rests and fills ; rv=Rests and fills
+strip: sbrady q p-.06 n+.1 10
+mark: p q PR ; e n Rest
+Once the node has fired, everything runs at the normal speed. The wave crosses the atria, waits in the AV node and races down the wiring. That is why the PR interval and the QRS are as short as in any healthy heart.
+What is longer is the time in between. The muscle is relaxed, the valves between the atria and the ventricles are open, and blood flows in.
+ekg: Count the large boxes from one QRS to the next. There are a little more than seven. One large box is 0.2 seconds, and there are 300 of them in a minute. 300 divided by 7 is about 42 beats a minute.
+why: Now you can tell a slow sinus node from a blocked connection. When the connection between the atria and the ventricles is blocked, the sinus node keeps firing, and you find P waves with no QRS behind them. They like to hide in a T wave. Here the line between the beats is really flat. No beat was lost. The node simply has not fired yet.
+go: avb21 | Compare: a slow heart because every second beat is blocked
+
+## More blood with every beat | four | lv=Fills longer, pumps more ; rv=Fills longer, pumps more
+strip: sbrady live real pulse
+At rest the heart of a healthy adult pumps about 5 liters of blood a minute [rest25]. With 75 beats, each beat has to bring 67 mL (5,000 divided by 75). With 42 beats, each beat has to bring 119 mL (5,000 divided by 42).
+A healthy heart can do that. The rest is longer, so more blood flows in. The walls are stretched more, and muscle that is stretched more squeezes harder.
+ekg: The red line is the pressure in an artery. Every beat makes a tall wave, because a lot of blood comes at once. During the long rest the pressure sinks lower than usual, until the next beat arrives.
+why: This has a limit. A ventricle that is full does not get fuller, however long the rest lasts. From that point on every missing beat is missing blood. A stiff or weak heart reaches this limit much sooner. So 42 beats a minute can be perfect for a runner and far too few for somebody whose heart cannot stretch.
+
+## A simple faint: full brake and wide open vessels | sa | vagus*=Vagus nerve: full brake ; symp!=Gas pedal: let go ; sa=Sinus node
+strip: faint live real pulse
+The sight of blood, a needle, pain, or a long time standing in the heat can set off a reflex in the brainstem. It does two things at once. It steps on the brake of the heart, and it switches off the nerves that keep the blood vessels tight.
+The vessels of the belly and the legs become wide, and blood sinks into them. Less blood comes back to the heart, so every beat is weaker, and there are fewer beats. The blood pressure falls. When the brain gets no blood at all, it takes as little as 7 seconds until a person is unconscious [syncope09].
+In young people the heart has a larger part in this, in older people the vessels. When 163 people fainted during a test on a tilting table, the heart stood still for 3 seconds or more in 57 of 100 of the younger half and in 26 of 100 of the older half [faintage22].
+ekg: Watch the gaps and the red pressure line together. The beats move apart, and the pressure sinks. The P waves and the QRS stay normal the whole time. Then the reflex lets go, and the rate comes back by itself.
+why: This explains what helps. Lying flat with the legs raised brings the blood back to the heart. Crossing the legs and tensing the muscles at the first warning sign squeezes blood out of the legs. With this training 32 of 100 people fainted again within 14 months, without it 51 of 100 [tense06].
+
+## What can make the node slow | sa | artery=Artery of the sinus node ; vagus=Vagus nerve ; symp=Gas pedal ; sa=Sinus node
+strip: sbrady p p-1.2 p+.14 11 cell
+Some slow hearts do not fit the person: somebody who does not train, is awake, and feels weak. Then there is a reason, and you can find it by going through the parts that you see here.
+- The brake is pressed: by pain, vomiting, straining, pressure on the neck, or by breathing that stops again and again during sleep (sleep apnea).
+- A medicine works here: beta blockers sit on the switch of the gas pedal. Diltiazem and verapamil block the calcium that the node needs to fire. Digoxin makes the brake stronger.
+- The artery is closed: in about 60 of 100 people the node is fed by the right coronary artery [junct26]. The same artery feeds the lower wall of the heart, so a heart attack there often comes with a slow heart.
+- The cells work more slowly: when the body is cold, when the thyroid gland makes too little hormone, or when there is too much potassium in the blood.
+- The pressure in the skull is too high: the body raises the blood pressure to push blood into the brain, and the pressure sensors in the neck answer with the brake. This is a late alarm sign.
+- The node is worn out: with age, scar tissue grows between its cells.
+ekg: The strip looks the same in all of them. It tells you that the node is slow, but not why. The reason comes from the story, the list of medicines, the temperature, a blood test and an EKG with 12 leads.
+why: The list of medicines is always worth a look. Among 277 people who came to an emergency department with a dangerously slow heart, a medicine was the cause in 21 of 100 [slowed07].
+go: sss | See the worn out node: sick sinus syndrome
+
+## When it needs help, and what helps | sa | vagus!=Atropine: the brake is off ; symp*=Epinephrine and dopamine work here ; sa=Sinus node: charges up faster
+strip: speedup live real cell
+- <b>Look at the person first, not at the number.</b> A slow heart that causes no trouble needs no treatment. People between 45 and 84 years with a rate under 50, who took no medicine that slows the heart, did not have more heart disease and did not die earlier within 10 years [slowok16].
+- <b>It is dangerous when too little blood arrives:</b> confusion, fainting, chest pain, water in the lungs, or low blood pressure with cold skin.
+- <b>Atropine comes first.</b> The dose is 1 mg into a vein, again every 3 to 5 minutes, up to 3 mg [als25]. It covers the place where the vagus nerve acts. The brake no longer works, and the node runs at its own speed.
+- <b>It does not always work.</b> Of 131 people treated for a dangerously slow heart, about half had no answer to it [atropine99]. So the next step is prepared at the same time: a pacemaker through the skin, or a drip of epinephrine (2 to 10 mcg a minute) or dopamine (5 to 20 mcg for each kg a minute) [als25].
+- <b>After a heart transplant atropine is not given.</b> The nerves of the new heart are cut, so there is no brake to take off. In 5 of 25 people it stopped the sinus node or blocked the connection to the ventricles [atroptx04].
+ekg: Watch the yellow curve when the brake is off and the gas pedal is pressed. It gets steeper from beat to beat, and the beats move closer together.
+why: A permanent pacemaker is for people whose complaints clearly come from the slow rate, when the cause cannot be taken away. The guideline names no rate that is too slow for everybody [brady18]. The complaints decide.
+
+=== stach
+## The same beat, only faster | four | ra=Right atrium ; la=Left atrium ; lv=Left ventricle ; rv=Right ventricle
+strip: stach live half
+Every beat still takes the normal way: from the sinus node over the atria, through the AV node and down the wiring to the ventricles. But the next beat follows after less than half a second. This heart beats 128 times a minute. The picture runs at half speed so that you can follow it.
+Tachycardia is Greek and means fast heart. Sinus tachycardia means that the normal pacemaker leads, and that it is faster than 100 beats a minute.
+ekg: There is one P wave in front of every QRS, always with the same shape. The QRS is narrow, and the gaps are even. Only the long flat line between the beats is gone.
+why: This rhythm is not a disease. It is an answer. Something in the body asks for more blood, and a healthy sinus node delivers it. So the most useful question is not how to slow this heart down. It is what the body is asking for.
+
+## The gas pedal | sa | symp*=Gas pedal: the nerve that speeds it up ; vagus!=Vagus nerve: the brake is off ; sa=Sinus node: charges up fast
+strip: stach p p-.44 p+.1 11 cell
+mark: p > P wave
+You stand up, you run, you are frightened, or you lose blood. First the brake comes off: the vagus nerve stops holding the node back.
+Then the gas pedal goes down. The other nerve releases norepinephrine at the node, and the adrenal glands above the kidneys send epinephrine, also called adrenaline, with the blood. Both press the same switch on the cells, the beta receptor. It opens the gates wider that let sodium and calcium in, and the charge climbs steeply.
+ekg: The yellow curve needs less than 0.5 seconds from beat to beat. In a resting heart it needs 0.8 seconds or more.
+why: Now you know how beta blockers slow the heart. They sit on this switch, so that epinephrine cannot press it.
+
+## It climbs, it does not jump | sa | symp*=Gas pedal ; sa=Sinus node: a little faster each time
+strip: speedup live real cell
+Watch the rate go up from 75 to 128. Every gap is a little shorter than the one before. Later it comes down again in the same way.
+Nerves and hormones work like a dimmer and not like a light switch. They turn the pace up and down little by little.
+ekg: On a monitor you see the number climb over seconds or minutes, and it never stands quite still: 118, 122, 127, 124. Moving, talking or pain changes it.
+why: This is one of the best ways to tell it from AVNRT, a short circuit next to the AV node. The short circuit starts with one early beat and is at full speed at once. Then it stays at the same number like a clock, and it stops just as suddenly.
+go: svt | Compare: a short circuit that starts and stops suddenly
+
+## What gets lost is the rest | four | lv=Less time to fill ; rv=Less time to fill
+strip: stach q p-.05 n+.08 10
+mark: q t+.06 Squeeze ; t+.06 n Rest
+In every beat the ventricles squeeze, and then they rest. When the heart gets faster, both become shorter, but the rest loses much more. In 62 of 161 people who were made to work hard in a stress test, the squeeze ended up longer than the rest [fill08].
+Two things happen only in this rest. The ventricles fill with new blood. And the heart muscle gets most of its own blood, because during the squeeze the thick wall presses its small arteries shut.
+ekg: Compare the two brackets. In a heart at rest the second one is much longer than the first. Here it is the shorter one.
+why: So a fast heart has more work and less time to feed itself. Healthy arteries open wider and make up for it. When an artery of the heart is narrowed by plaque, the high rate alone can cause chest pain. And a stiff heart, which fills slowly, gets less and less blood into the ventricles.
+
+## The P wave climbs onto the T wave | right | sa*=Fires early again ; ra=Right atrium
+strip: stach q q-.02 n+.1 10
+mark: t > T wave ; n-.11 > P wave
+In a slow heart there is a long flat line between the T wave of one beat and the P wave of the next. Here it has disappeared. The next P wave sits right behind the T wave. When the heart becomes a little faster still, the P wave slides up onto the T wave.
+ekg: Look for a T wave with a bump or with two points, and compare several beats. A real P wave is in the same place every time.
+why: When the P wave hides in the T wave, it looks as if there were no P waves at all, and people take the rhythm for AVNRT. Two things help. Wait for a moment in which the rate falls by itself. Or let the person bear down as if pushing a heavy car: the brake comes on for a few beats, the gaps get longer, and the P wave comes out of its hiding place.
+
+## Why the speed helps | four | lv=Less blood in each beat, but more beats
+strip: stach live half pulse
+The amount of blood that the body gets is the amount in each beat times the number of beats. Think of somebody who has lost a lot of blood. The heart does not fill well, and each beat brings only 40 mL instead of 80. With 75 beats that would be 3 liters a minute, far too little. With 128 beats it is 5.1 liters, about what the body needs at rest [rest25].
+ekg: The red pressure waves are small and close together. At the wrist you feel this as a fast, thin pulse.
+why: So the speed makes up for what is missing. A beta blocker would take this help away and leave the problem. In 45,852 people with a heart attack, an early beta blocker into the vein led to more cardiogenic shock, a heart too weak to supply the body: 5.0 instead of 3.9 of 100 [commit05]. An electric shock does not help either. There is no short circuit that it could break, and the healthy node would go on at the same speed.
+
+## Who is pressing the pedal? | sa | symp*=Gas pedal ; sa=Sinus node
+strip: stach live half cell
+Go through the reasons one by one. They are all more important than the rhythm itself.
+- <b>Too little blood in the vessels:</b> bleeding, vomiting, diarrhea, too little to drink.
+- <b>Vessels that are too wide:</b> a serious infection (sepsis) or an allergic shock.
+- <b>Too little oxygen:</b> pneumonia, asthma, or a blood clot in the lungs.
+- <b>Too few red cells:</b> in anemia the blood has to go around faster to bring the same oxygen.
+- <b>Fever:</b> the heart makes about 8.5 more beats a minute for each 1 °C (1.8 °F) [fever86].
+- <b>A heart that pumps badly:</b> heart failure, a heart attack, or fluid that presses on it from outside.
+- <b>Pain, fear, a full bladder.</b>
+- <b>Substances:</b> too much thyroid hormone, asthma inhalers, cocaine, or the days after somebody stops drinking alcohol.
+ekg: The strip looks the same in all of them. The reason comes from the story, the temperature, the blood pressure, the oxygen, and a look at the whole person.
+why: The opposite is important as well: a normal rate does not prove that all is well. Among 489 injured people with a low blood pressure, 35 of 100 did not have a fast heart [trauma03]. Beta blockers, for example, can hide it.
+
+## How fast can a healthy node go? | four | ra=Right atrium ; lv=Left ventricle
+strip: stach live half
+The highest rate becomes lower with age. A good rule is 208 minus 0.7 times the age [maxrate01]. At the age of 20 this gives 194, at the age of 80 it gives 152.
+These numbers are for the hardest exercise. Somebody who is resting in bed rarely comes near them.
+ekg: So do this sum for the person in front of you. An even, narrow rhythm of 180 in somebody who is 80 years old and lies in bed cannot come from the sinus node. Look for a short circuit.
+why: One number deserves a second look: a rate that stays at about 150 and does not move. In atrial flutter a wave circles in the right atrium about 300 times a minute, and often every second lap reaches the ventricles. That makes exactly 150. Look for its saw teeth between the beats.
+go: flutter | Compare: atrial flutter, where every second lap gets through
+
+=== sarr
+## The heart follows the breath | sa | sa=Sinus node ; vagus=Vagus nerve: comes and goes ; ra=Right atrium
+strip: breath live real cell
+Look at the gaps between the beats. They become shorter, then longer, then shorter again, over and over. This heart does not stumble. It follows the breath. While the chest fills with air, the beats come faster. While it empties, they come more slowly.
+This is called sinus arrhythmia. Sinus means that the sinus node starts every beat. Arrhythmia means that the rhythm is not even. The word sounds like a disease, but here it is a sign of a healthy heart [sinarr22].
+ekg: Every beat has its P wave, its QRS and its T wave, and they all look alike. Only the time between the beats changes, and it changes softly, like a wave.
+why: The sinus node is not a clock made of metal. It gets orders from the brainstem all the time. In the next steps you see how an order to breathe turns into a faster heartbeat.
+
+## Breathing in: the brake lets go | sa | vagus!=Vagus nerve: silent for a moment ; sa=Sinus node: charges up faster
+strip: breath i1:p-.3 i3:n+.05 11 cell
+mark: i1:p i3:n =Breathing in
+The vagus nerve is the brake of the sinus node. The cells that send its signals sit in the brainstem, close to the cells that give the order to breathe in. While that order runs, the cells of the brake are hard to reach, as if a gate had closed in front of them [gate03]. The lung helps too: when it is stretched, it sends signals that quiet the brake [breath96].
+With less brake the charge of the node climbs faster, and the next beats come early.
+ekg: Watch the yellow curve during this breath. It gets steeper from beat to beat, and the P waves move closer together.
+why: You can feel this on yourself. Lay two fingers on your wrist and take a slow, deep breath. The beats come a little faster while you breathe in.
+
+## Breathing out: the brake comes back | sa | vagus*=Vagus nerve: the brake works again ; sa=Sinus node: charges up more slowly
+strip: breath o1:p-.6 o2:n+.05 11 cell
+mark: o1:p o2:n =Breathing out
+As soon as the breath flows out, the gate in the brainstem opens again. The brake signals run down the vagus nerve and reach the node. Potassium leaves its cells, the charge starts lower and climbs more slowly.
+The answer comes almost at once, because the vagus nerve acts within a single beat. The gas pedal needs several seconds, which is far too slow to follow a breath. So it is the brake that makes this rhythm.
+ekg: The curve becomes flatter, and the gaps become longer. The longest gap comes at the end of the breath.
+why: The faster somebody breathes, the smaller this effect becomes, because the gate hardly has time to open and to close [gate03]. With slow, deep breaths it is the largest.
+
+## Measure it | four | ra=Right atrium ; lv=Left ventricle
+strip: breath i2:q-.25 o2:n+.1 12
+mark: i2:q i2:n Shortest ; o2:q o2:n Longest
+To be called sinus arrhythmia, the gaps must differ by more than 0.12 seconds, which is three small boxes [sinarr22]. Here the shortest gap is 0.69 seconds and the longest 1.03 seconds. The difference is 0.34 seconds, almost nine small boxes.
+It can be much more than that. When 50 healthy students wore a recorder for 24 hours, half of them had gaps where one was at least twice as long as the one next to it [students77].
+ekg: Check three things. All P waves have the same shape. The PR interval stays the same. And the change is soft: short, longer, longest, shorter again.
+why: The P wave keeps its shape because every beat starts in the same place, the sinus node. If the shape changed as well, another spot in the atria would be making some of the beats.
+
+## What is it good for? | four | rv=Gets more blood while you breathe in ; lv=Sends it out to the body
+strip: breath live half pulse
+When you breathe in, fresh air flows into the lungs, and the chest also draws more blood toward the heart. If the heart beats faster in just this moment, more blood meets more fresh air.
+In an experiment with 7 dogs this worked. When the heart was made to follow the breath in this way, 51% less blood passed through the lungs without picking up oxygen [breath96]. A computer model of the human body came to another answer: the exchange of oxygen hardly gets better, but the heart does its job with the least work [breathwork12].
+ekg: Nothing here needs a treatment. The strip only shows that the brake, the nerve and the sinus node work well together.
+why: So nobody knows for sure what it is good for. Both ideas have the same core: the heart saves beats in the moments when they would bring little.
+
+## It fades with age | sa | vagus=Vagus nerve: weaker signals ; sa=Sinus node
+strip: nsr live real cell
+Now you see a heart that does not follow the breath. The gaps are all the same.
+Among 309 healthy people between young and old, the change with the breath became smaller with every year of age [breathage01]. In young athletes it is common: 52 of 100 had it on their EKG, among others of the same age only 9 of 100 [athlete99].
+It can also disappear because of a disease. High blood sugar damages nerves over the years, the vagus nerve as well. In 15 studies people with diabetes whose heart no longer answered to breathing and similar tests had a risk of death 3.45 times as high as the others [rigid03].
+ekg: You cannot see such damage on a short strip at rest. For the test the person breathes slowly and deeply, and the longest and the shortest gap are measured.
+why: So a heart that follows the breath is good news. A heart that ticks like a clock in a young person is worth a second look: fever, blood loss, a medicine or a new heart without nerves can be behind it.
+
+## Tell it from other uneven rhythms | four | ra=Right atrium ; la=Left atrium
+strip: breath live half
+- <b>Atrial fibrillation:</b> there are no P waves, and the gaps follow no pattern at all.
+- <b>Early beats:</b> one single beat comes too early, often with a P wave of another shape, and a longer gap follows.
+- <b>A wandering pacemaker:</b> the gaps change a little, but the P waves change their shape as well.
+- <b>A pause or a blocked exit of the sinus node:</b> the long gap comes suddenly and not step by step.
+ekg: There is a simple test. Ask the person to hold the breath for a few seconds. Sinus arrhythmia becomes even. The other rhythms stay as they are.
+why: The difference matters, because one of them, atrial fibrillation, can lead to a stroke and needs treatment, while this one needs nothing but an explanation.
+go: af | Compare: atrial fibrillation
+
+=== spause
+## The heart stops and starts again | four | ra=Right atrium: silent ; lv=Left ventricle: stands still
+strip: spause odd p-3.5 q+.2 9
+mark: p-3.1 p-.05 =Nothing: no P wave, no QRS, no T wave
+Everything was normal, and then nothing happened for three and a half seconds. The atria stayed dark, the ventricles stood still. After that the heart went on as if nothing had been.
+The sinus node, the normal pacemaker, has skipped its work. This is called a sinus pause or sinus arrest. The US guideline speaks of a pause when the sinus node is silent for more than 3 seconds [brady18].
+ekg: The line is flat from the end of the last T wave to the next P wave. The first thing that returns is a normal P wave, followed by a normal QRS.
+why: The missing P wave is the important sign. It tells you that the trouble sits at the very beginning, in the sinus node, and not in the connection to the ventricles.
+
+## The clock stands still | sa | vagus*=Vagus nerve: presses the brake hard ; sa=Sinus node: hardly charges up
+strip: spause odd p-3.65 p+.12 13 cell
+mark: p > P wave
+Look at the node from close by. After every beat its charge climbs by itself, and when it reaches the limit, the node fires. This time the climb does not start. The charge drops lower than usual and stays there.
+The usual reason is the vagus nerve, the brake of the node. When it is pressed very hard, so much potassium leaves the cells that the charge is held down like a ball under water. When the brake lets go, the charge climbs again, and the node fires.
+ekg: Follow the yellow curve through the pause. For seconds it stays far away from the dashed line. No limit reached means no beat.
+why: Nothing is broken here in most people. The clock was only held back. In others the node itself is worn out, and then a light touch on the brake is enough to stop it. The strip alone does not tell you which of the two it is.
+
+## The pressure falls | four | lv=Stands still: sends out nothing ; la=Left atrium
+strip: spause odd p-3.55 q+.55 10 pulse
+During the pause the arteries keep emptying into the body, but no new blood comes. So the pressure sinks and sinks until the next beat.
+What a person notices depends on the length. After a short pause most people feel nothing, or a thump, because the first beat afterwards moves a lot of blood. In a longer one the world becomes gray and dizzy. When no blood at all reaches the brain, a person is unconscious after as little as 7 seconds [syncope09].
+ekg: Watch the red line. It falls in a long slope, and the first beat after the pause lifts it up again.
+why: Somebody who is standing faints sooner than somebody who is lying down, because the blood has to climb up to the head. This is why such people often fall without any warning and get hurt.
+
+## Where is the backup? | right | sa!=Sinus node: silent ; his*=Backup: the junction fires by itself
+strip: rescue n3:p-.06 j2:q+.12 10 pulse
+mark: n3:q j1:q Pause
+The heart has reserves. The cells around the AV node and the bundle of His can fire by themselves too, 40 to 60 times a minute [junct26]. Deeper down the ventricles can do the same, only more slowly. Normally every beat of the sinus node sets them back to zero before their own turn comes.
+When the sinus node stays silent for long enough, one of them reaches its limit and fires. This is called an escape beat. You see it here: after 1.6 seconds the junction takes over, until the sinus node is back.
+ekg: The escape beat has no P wave in front of it. Its QRS is narrow, because the wave runs down the normal wiring.
+why: In the strip before, no backup came for 3.5 seconds. The same brake that silences the sinus node also reaches the junction, and so do many medicines. A long pause in which nothing steps in is a warning: the safety net has a hole.
+
+## Is it really the sinus node? | four | ra=Right atrium ; node=AV node ; lv=Left ventricle
+strip: spause odd p-4.35 q+.2 11
+mark: p-4.29 p-3.5 =Normal gap ; p-3.5 p =The pause: 4.4 times as long
+Four other things can make a gap on the strip. You find them by looking at three places: the last T wave, the flat line, and the length of the gap.
+- <b>An early beat that got stuck.</b> A spot in the atria fires too early, the AV node is still asleep, and no QRS follows. The early P wave hides in the last T wave and gives it a bump. This is very common and mostly harmless.
+- <b>A blocked connection.</b> P waves go on through the gap, but no QRS follows. Then the AV node or the wiring below it is the problem.
+- <b>A blocked exit.</b> The gap is exactly 2 or 3 times as long as a normal one. The node has fired on time, but the wave could not get out.
+- <b>A loose electrode.</b> The line is flat, but the pulse goes on.
+ekg: Here the T wave before the gap looks like all the others, the line is flat, and the gap is not a whole number of normal gaps. So the node itself was silent.
+why: The place decides about the danger and the treatment. A pause because of the brake may need nothing. A blocked connection below the AV node can need a pacemaker the same day.
+go: pacnc | Compare: a pause because an early beat got stuck
+
+## What silences the node | sa | vagus*=Vagus nerve: the brake ; artery=Artery of the sinus node ; sa=Sinus node
+strip: spause odd p-3.65 p+.12 13 cell
+- <b>Pressure on the neck.</b> A sensor in the wall of the carotid artery measures the blood pressure. When a tight collar, a razor or a turn of the head presses on it, the brainstem believes that the pressure is far too high and steps on the brake.
+- <b>Vomiting, straining, a tube in the throat, pain, the sight of blood.</b> They all use the same nerve.
+- <b>Sleep apnea.</b> The breath stops again and again during sleep. In a study of 15 people with a very slow heart from it, 11 started to sleep with a breathing mask, and in all 11 the slow beats and the long pauses had gone by day 4 [apnea25].
+- <b>Medicines.</b> Beta blockers, diltiazem, verapamil, digoxin and clonidine slow the node.
+- <b>A worn out node.</b> With age, scar tissue grows between its cells.
+- <b>The end of a fast rhythm.</b> A run of fast beats silences the node, and it needs seconds to wake up.
+ekg: Ask what the person was doing at that moment: shaving, coughing, sleeping, being suctioned. This is worth more than the strip.
+why: A reaction to pressure on the neck proves little by itself. In people over 65, 39 of 100 had a strong one, and among 80 who had never fainted, felt dizzy or fallen it was still 35 of 100 [csh06]. It counts only when the test brings back the same complaints.
+
+## Harmless or not? | four | lv=Left ventricle ; ra=Right atrium
+strip: spause odd p-3.55 q+.55 10 pulse
+Healthy people have pauses too, but long ones are rare. Of 1,273 healthy people who wore a recorder for 24 hours, 3 of 1,000 had a pause of more than 3 seconds [holter16].
+In people who train for endurance it is more common. Of 465 such athletes 25 of 100 had pauses of 2 seconds or more, and over the next 5 and a half years this did them no harm [athlete26].
+ekg: Three questions help. Was the person asleep or awake? Was there a reason for the brake? And did the person feel the pause?
+why: The same 3.5 seconds can be harmless in a sleeping runner. In somebody who is awake, shaves, faints and breaks a hip, they are the cause of everything. So the pause is always read together with its story.
+
+## When a pacemaker helps | right | wa*=Wire in the right atrium: starts the beat ; sa=Sinus node: may rest
+strip: apace live real
+- <b>No length of a pause needs a pacemaker by itself.</b> The guideline names no such number. What counts is that the complaints and the pause come at the same moment [brady18].
+- <b>First take away the cause:</b> stop the medicine, treat the sleep apnea, learn to avoid the trigger. For pauses that come only during sleep, and without other reasons, a pacemaker is not recommended [brady18].
+- <b>When faints return again and again</b> and the recorder shows that the heart stands still, a pacemaker can help people from the age of 40 on. Within 2 years 25 of 100 fainted again with a working pacemaker, and 57 of 100 with one that was switched off [issue12].
+- <b>In an emergency,</b> when the pauses do not stop: atropine, and pacing through the skin until a wire is in place [als25].
+ekg: A thin spike in front of a P wave is the signal of the pacemaker. The rest of the beat runs down the normal wiring, so the QRS stays narrow.
+why: A pacemaker helps against the slow heart, but not against the vessels that open wide in a simple faint. This is why it cannot prevent every faint.
+
+=== saexit
+## One whole beat is missing | four | ra=Right atrium ; lv=Left ventricle
+strip: saexit odd p-1.75 q+.2 9
+mark: p-.81 > Here a beat is missing
+The beats come evenly like footsteps, and then one step is left out: no P wave, no QRS, no T wave. After that the heart goes on, exactly in step, as if somebody had cut one beat out of the strip.
+This is called sinoatrial exit block. Sinoatrial means between the sinus node and the atrium. Exit block means that the way out is closed.
+ekg: The gap is as long as two normal gaps together. Keep this in mind. It is the key to the whole rhythm.
+why: The surprise is this: the sinus node has not missed anything. In the next steps you look inside and see that it fired on time.
+
+## The node sits behind a wall | sa | coat=Sleeve of tough tissue and fat ; exit=Bridges: the only ways out ; sa=Sinus node
+strip: saexit p p-.3 p+.12 10 cell
+mark: p > P wave
+First a normal beat. The sinus node is wrapped in a sleeve of tough tissue and fat. The sleeve is useful: it keeps the large mass of atrial muscle from draining the charge of the small node [scar15].
+But the wave has to get out somehow. A few thin strands of muscle lead through the sleeve like bridges over a moat [exit16]. The node fires, the wave runs over the bridges, and only when it reaches the muscle on the other side does the P wave begin.
+ekg: The node fires where the yellow curve shoots up. The P wave starts a moment later. The EKG shows only the P wave. It is blind for what happens inside the node.
+why: Several bridges are a reserve. When the favorite bridge was closed in an experiment with donated human hearts, the wave took another one [exit17]. All of them have to fail before a beat is lost.
+
+## It fires on time, but nothing gets out | sa | exit!=Closed: the wave gets stuck ; sa=Sinus node: fires on time
+strip: saexit odd p-1.75 p+.12 14 cell
+mark: p-.87 > It fires, but no P wave
+Watch the second flash. The node charges up, reaches the limit and fires, just as always. But this time the bridges do not carry the wave. It gets stuck in the sleeve, and the muscle of the atria never hears of it.
+Without a wave in the atria there is no P wave. Without a wave at the AV node there is no QRS. One whole heartbeat is lost, although the pacemaker did its work.
+ekg: The yellow curve goes on without any change through the gap. Only the strip above it is empty. The red dot marks the firing that did not get out.
+why: The bridges are thin, and scar tissue or fat can cut them. In a donated heart whose sinus node had been ill, the strands were broken by scar tissue and fat, and the wave could not leave [exit16].
+
+## The pause is exactly two gaps long | four | ra=Right atrium ; lv=Left ventricle
+strip: saexit odd p-2.5 q+.2 11
+mark: p-2.43 p-1.62 =One gap ; p-1.62 p =Two gaps
+Because the node never stopped, the next beat arrives exactly when it should. So the gap is 2 times 0.81 seconds, which makes 1.62 seconds. If two beats in a row get stuck, it is 3 times as long.
+ekg: Take the calipers. Set them on two normal P waves, and then carry this distance over the gap. The second step lands exactly on the P wave after the gap.
+why: This is how you tell it from a true pause of the sinus node. When the node itself falls silent, it starts again at any moment, and the length of the gap fits nothing. A small difference is allowed, because the breath changes the pace a little.
+go: spause | Compare: a pause in which the node itself is silent
+
+## The other kind: the way out gets slower | sa | exit=Slower with every beat, then closed ; sa=Sinus node: fires on time
+strip: saweck w1:p-.25 w3:n+.05 15 cell
+mark: w1:p w2:p ; w2:p w3:p ; w3:p w3:n-.16
+Here the bridges do not close suddenly. They get tired. The first wave needs 0.10 seconds to get out, the second 0.20, the third 0.26, and the fourth does not get out at all. After this rest the way is fresh again, and the game starts anew.
+ekg: Look at the P waves. The gaps between them get shorter, 0.90 and then 0.86 seconds, and then a gap comes that is shorter than two of them [exitcase26]. It is hard to see. Most people first notice that the beats come in small groups.
+why: Why do the gaps get shorter although the way out gets slower? The first wave loses the most additional time, 0.10 seconds more than the one before. The next loses only 0.06 seconds more. So the P waves move closer together. The AV node does the same thing in a Wenckebach block.
+go: mob1 | Compare: the same pattern in the AV node
+
+## What the heart does in the gap | four | lv=Fills longer, then a strong beat ; la=Left atrium
+strip: saexit odd p-1.75 q+.55 9 pulse
+For a moment nothing moves. The ventricles keep filling, and the next beat pushes out more than usual. Many people feel exactly this strong beat, or a short stumble. Many feel nothing at all.
+ekg: The pressure line falls a little lower than between two normal beats, and the next wave is taller. At the wrist one beat is missing.
+why: One missing beat is harmless. It becomes a problem when many in a row get stuck, because then it is the same as a long pause: dizziness, black before the eyes, a faint.
+
+## What is behind it, and what to do | sa | coat=Scar tissue and fat in the sleeve ; vagus=Vagus nerve: slows the way out ; exit=Bridges
+strip: saexit odd p-1.75 p+.12 14 cell
+- <b>Age and scars</b> are the most common reason. A node that is silent and a node that cannot get out are two faces of the same illness. When a wire was placed right beside the node of 8 people with such pauses, it was still firing in 6 of them [exit83].
+- <b>Medicines:</b> digoxin, beta blockers, diltiazem and verapamil slow the way out.
+- <b>The vagus nerve,</b> in sleep, during vomiting, or in people who train a lot.
+- <b>A heart attack</b> of the lower wall or an inflamed heart muscle.
+ekg: Look at the strips from a whole day, and at the list of medicines. In one report a 64-year-old had this block. The slowing medicines were stopped, and no pacemaker was needed [exitcase26].
+why: The treatment follows the complaints and not the strip. No complaints: take away the cause and watch. Dizziness or faints at the time of the gaps, and no cause to take away: a pacemaker [brady18].
+
+=== sss
+## Too fast, then too slow | four | ra=Right atrium ; la=Left atrium ; lv=Left ventricle
+strip: sss live real pulse
+Watch this strip for a while. A fast, uneven run stops suddenly. Then nothing happens for more than three seconds. Then slow beats come, one after the other, until the next fast run begins.
+Too fast and too slow in the same heart sounds like two diseases. It is one: the area around the sinus node is ill. This is called sick sinus syndrome. A syndrome is a group of signs that belong together. At least half of the people who have it show both, the fast and the slow part [sicknode13].
+ekg: Learn to see the three parts. First an uneven run without P waves. Then the flat pause. Then slow beats with a normal P wave in front of each QRS.
+why: People come with complaints that do not seem to fit together: a racing heart, and also dizziness and faints. One short EKG often shows only one part, or none. A recorder that runs for days or weeks catches them all.
+
+## A worn out node | sa | coat=Scar tissue between the cells ; sa=Sinus node: charges up slowly ; exit=Ways out: some are cut
+strip: sss p p-1.25 p+.14 11 cell
+mark: p > P wave
+Begin with the slow part. The node has lost working cells, and scar tissue has grown between those that are left. The more scar tissue there is in the node, the slower the heart [scar15].
+What remains charges up slowly, and the way out is longer. So the heart beats only 44 times a minute, also when the person gets up and would need more.
+ekg: The yellow curve is flat although no nerve is pressing the brake. That is the difference from the slow heart of an athlete.
+why: This is mostly a matter of age. Among 20,572 people 0.8 of 1,000 got it each year, and with every 5 years of age the risk was 1.73 times as high [sicknode14]. Operations on the heart, and diseases that store proteins or iron in the heart muscle, can damage the node earlier.
+
+## The fast part: the atria quiver | four | ra=Right atrium: quivers ; la=Left atrium: quivers ; node=AV node: lets some waves through
+strip: af live half
+Here you see the fast part alone, at half speed. The scars do not stop at the edge of the node. They run through both atria. A wave that meets scar tissue breaks into pieces, and the pieces run around in circles. The atria no longer squeeze, they quiver. This is atrial fibrillation, AF for short.
+Hundreds of small waves hit the AV node every minute. It lets some of them through, in no order. So the ventricles beat fast and unevenly.
+ekg: There are no P waves, only a restless line, and no two gaps between the QRS complexes are the same.
+why: The two problems feed each other. Up to one in five people with AF also has a sick sinus node, and fast atria change the node so that it becomes slower still [sickaf17].
+go: af | See this part in detail: atrial fibrillation
+
+## The run silences the node | sa | sa!=Sinus node: hit again and again ; ra=Right atrium: quivers
+strip: sss odd p-4.7 p+.12 15 cell
+mark: p > First P wave
+Look at the node at the moment when the run stops. During the run wave after wave broke into the node from outside. Every wave made it fire before it was ready, and set it back to zero. The gray dots on the curve show this.
+Now the run is over, and everybody waits for the sinus node. But it has been driven for so long that its cells are flooded with sodium. The pumps that carry it out also pull positive charge out of the cells. So the charge has to start from far below. A healthy node needs only a little longer than usual for this. A worn out one needs seconds.
+ekg: The yellow curve starts deep and lies flat for a long time. Only when it reaches the dashed line does the first P wave come.
+why: You can see the same thing with a tired swimmer: the faster the race, the longer the rest that is needed before the next one. The name for it is overdrive suppression, which means held down by being driven too fast.
+
+## The pause is the dangerous part | four | lv=Stands still: sends out nothing ; ra=Right atrium: silent
+strip: sss odd p-3.55 q+.55 10 pulse
+Now the heart stands still, and the pressure falls. The person was just feeling the heart race, and in the next moment everything goes gray. About half of the people with a sick sinus node faint or nearly faint [sicknode13].
+ekg: Measure the pause from the last QRS of the run to the next QRS. Here it is a little over 3 seconds.
+why: Without treatment this rarely gets better by itself. Among 35 people with complaints who were not treated at first, 57 of 100 had a serious event within the next years, and 23 of 100 fainted [sickfate98].
+
+## Why a slowing medicine alone makes it worse | sa | symp!=Beta blocker: the gas pedal is blocked ; sa=Sinus node: even slower
+strip: sss odd p-4.7 p+.12 15 cell
+The first thought is a medicine for the fast part, for example a beta blocker. It does slow the run. But it reaches the sinus node as well, which is already too slow. Then the pauses become longer, and the person faints more often.
+So there are two safe ways, and both begin with the pauses.
+- <b>A pacemaker first, then the medicine.</b> The pacemaker catches every pause. After that the medicine can slow the runs without danger.
+- <b>End the AF.</b> In an ablation small burns in the left atrium keep the runs from starting. Without runs the node is no longer silenced and can recover. In 20 people with such pauses 18 had no more runs and no more pauses about 2 years later [fastslow03]. European guidelines call this a reasonable choice [fastslow26].
+ekg: Look for the pair on every strip: where does the run end, and how long does the next beat take?
+why: This is why each long pause after a fast run deserves attention. It changes the treatment of the fast run.
+
+## What the pacemaker does, and what it does not do | right | wa*=Wire in the right atrium ; wv=Wire in the right ventricle: only waits ; sa=Sinus node
+strip: apace live real
+A thin wire lies in the right atrium. When the sinus node does not fire in time, the pacemaker sends a tiny pulse and starts the beat. The wave then runs down the normal wiring.
+- <b>It takes away the complaints.</b> It does not make life longer [sicknode13].
+- <b>Usually a second wire lies in the right ventricle,</b> in case the connection between the atria and the ventricles fails later. In 1,415 people the systems with one wire in the atrium needed a new operation about twice as often [danpace11].
+- <b>It should leave the ventricles alone when it can.</b> A beat that starts at the tip of the right ventricle spreads slowly and unevenly. In people whose ventricles were paced more than 40% of the time, treatment in the hospital for heart failure was 3 times as likely [most03].
+- <b>It does not protect against a stroke.</b> The AF comes and goes as before, and blood clots can form in the quivering atria. Whether a blood thinner is needed depends on the risk of a stroke, not on the pacemaker [af23].
+ekg: A spike in front of a P wave means that the pacemaker has started the atria. A narrow QRS behind it shows that the normal wiring did the rest.
+why: So the pacemaker solves the slow part. The fast part still needs its own treatment, and the risk of a stroke its own decision.

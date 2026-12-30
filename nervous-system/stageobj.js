@@ -1,9 +1,9 @@
 // Builders for stage3d.js: each one makes one real problem on the body (a slipped disc, pus in the canal, a swollen nerve ...).
 // OB[name](cx, ...args) -> {f focus point, R size of the close-up, labs, up(t, L, T, D, dist), paint(), off()} or a list of these.
-import * as C from './core.js?v=690';
-import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, many, glow} from './stagekit.js?v=690';
-import {SITE_U} from './lesion.js?v=690';
-import {NERVES} from './data.js?v=690';
+import * as C from './core.js?v=768';
+import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, many, glow} from './stagekit.js?v=768';
+import {SITE_U, siteU} from './lesion.js?v=768';
+import {NERVES} from './data.js?v=768';
 const {THREE, S} = C, UP = V(0, 1, 0);
 export const OB = {};
 let VES = {}; export const setVessels = v => { VES = v; };
@@ -178,7 +178,7 @@ const WHY = {inflam:'Inflamed', stretch:'Overstretched', isch:'Starved of blood'
 OB.site = (cx, kind, words) => {
   const L = cx.st.nerveVis, out = [];
   L.forEach((x, i) => {
-    const k = x.k + '_' + x.side, n = nv(k); if (!n) return; const u = SITE_U[x.k]?.[x.site] ?? .5, len = n.len, p = n.curve.getPointAt(cl(u, .01, .99)), tn = n.curve.getTangentAt(cl(u, .01, .99)), kk = /thigh|lfcn|fem|obt|sgl|pud|^lt$|phr/.test(x.site || '') ? 1.35 : Math.abs(p.x) > 21 && p.y < 84 ? .55 : p.y < 12 ? .6 : 1, hw = 2.2 * kk / len;
+    const k = x.k + '_' + x.side, n = nv(k); if (!n) return; const u = siteU(x), len = n.len, p = n.curve.getPointAt(cl(u, .01, .99)), tn = n.curve.getTangentAt(cl(u, .01, .99)), kk = /thigh|lfcn|fem|obt|sgl|pud|^lt$|phr/.test(x.site || '') ? 1.35 : Math.abs(p.x) > 21 && p.y < 84 ? .55 : p.y < 12 ? .6 : 1, hw = 2.2 * kk / len;
     const col = {inflam:0xe2503c, stretch:0xf0803a, isch:0x8a7aa8, swell:0xe2503c, cut:0xc02a20, thick:0xd8a060, block:0x6fc8e8, scar:0xc8b4a0, tox:0x9ab84a}[kind] ?? 0xe2503c, sl = sleeve(cx, k, u - hw, u + hw, {col, fat:{stretch:.1, thick:2.4, cut:.6, block:.3}[kind] ?? 1.1, lump:kind === 'thick', pinch:/band|press|cuff|cyst|hema/.test(kind), min:.13 * kk}), ups = [], labs = [];
     const side = V(tn.z, 0, -tn.x); if (side.lengthSq() < .01) side.set(1, 0, 0); side.normalize(); const fr = V(0, 0, 1).addScaledVector(tn, -tn.z).normalize(), r = Math.max(.4 * kk, (sl?.R || .2) * 1.7);
     if (kind === 'band') { const g = new THREE.Group(), m = P.fib(), T1 = [0, 1].map(j => { const h = mesh(new THREE.TorusGeometry(r, .17 * kk, 12, 30, Math.PI * .98), m, null, g); h.scale.z = 2.6; h.rotation.z = j * Math.PI; return h; }); g.quaternion.setFromUnitVectors(V(0, 0, 1), tn); g.position.copy(p); cx.g.add(g); ups.push((t, L, T, D) => { const e = 1.35 - .5 * ez(D); g.scale.set(e, e, 1); T1[0].position.y = T1[1].position.y = 0; T1[0].position.y = T * .5 * kk; T1[1].position.y = -T * .5 * kk; }); }
@@ -262,7 +262,7 @@ OB.limb = cx => { const s = cx.c.side, q = sgn(s), at = V(q * 27, 75, 13), g = [
 OB.morton = cx => { const s = cx.c.side, S1 = s === 'L' ? 'left' : 'right', f = n => box(part(`${s === 'L' ? 'Left' : 'Right'} ${n} metatarsal bone`)), a = f('third'), b = f('fourth'), at = V((a.min.x + a.max.x + b.min.x + b.max.x) / 4, a.min.y + 1.3, Math.max(a.max.z, b.max.z) - .3), n = lump(cx, 'x', at, .75, [.7, .6, 1.5], 4, .25), im = arrows(cx, at, [V(1, .1, 0).normalize(), V(-1, .1, 0).normalize()], .8, 0xff8a3a), pts = [V(at.x, at.y + .5, at.z - 5), V(at.x, at.y, at.z - 1.2), at, V(at.x, at.y, at.z + 1.2)], l = line(cx, pts, .1, 0xffc53a, {block:.75, gap:1.4, seg:60}); n.material = mat(0xe8b050, {r:.35, em:.12}); return {f:at, R:4.2, d:[sgn(s) * .2, 1, .55], labs:[lab(at, 'Thickened nerve (Morton neuroma)', {c:'r'}), lab(V(at.x, at.y + .4, at.z - 3), 'Nerve between the 3rd and 4th toes', {})], up:(t, L, T, D, d) => { n.userData.k(ez(D) * .85 + .15); im(t, D * (.5 + .5 * Math.sin(t * 2.4))); l.up(t, D, d); }}; };
 const onSkin = (x, y, z) => { const a = S.skin.geo.attributes.position, p = V(x, y, z), q = V(0, 0, 0), b = V(0, 0, 0); let d = 1e9; for (let i = 0; i < a.count; i++) { q.fromBufferAttribute(a, i); const e = q.distanceToSquared(p); if (e < d) { d = e; b.copy(q); } } return b; };
 OB.tickb = cx => { const p = onSkin(-3, 151, -3), g = new THREE.Group(), b = mesh(blobGeo(3, .06, 1, 30), mat(0x5a3a2a, {r:.3, cc:.9}), null, g); b.scale.set(.5, .32, .65); mesh(blobGeo(4, .06, 1, 20), mat(0x2a1a12), V(0, 0, .62), g).scale.set(.22, .16, .2); for (let i = 0; i < 8; i++) { const s = i < 4 ? 1 : -1, a = -.3 + (i % 4) * .28; tube([V(s * .3, 0, a), V(s * .65, .18, a * 1.3), V(s * .85, -.2, a * 1.6)], .035, mat(0x2a1a12, {bump:0}), g, 12, 6); } g.position.copy(p).add(V(0, 0, -.25)); g.lookAt(0, 151, 6); cx.g.add(g); return {f:p, R:2.6, d:[-.35, .15, -1], labs:[lab(p, 'Feeding tick at the hairline', {c:'r', on:(L, T) => T < .3})], up:(t, L, T) => { g.visible = T < .3; b.scale.setScalar(.3 + .28 * ez(L)); }}; };
-OB.bite = cx => { const p = onSkin(-9, 7, 12), m = [-.45, .45].map(d => { const q = lump(cx, 'blood', p.clone().add(V(d, 0, 0)), .2, [1, 1, 1], 3); return q; }), h = glow(0xb060ff, 4, cx.g); h.position.copy(p); return {labs:[lab(p, 'Bite', {c:'r'})], up:(t, L, T, D) => { m.forEach(q => q.userData.k(1)); h.material.opacity = .5 * D; }}; };
+OB.bite = cx => { const p = onSkin(-28, 77, 8), m = [-.45, .45].map(d => { const q = lump(cx, 'blood', p.clone().add(V(d, 0, 0)), .2, [1, 1, 1], 3); return q; }), h = glow(0xb060ff, 4, cx.g); h.position.copy(p); return {labs:[lab(p, 'Bite', {c:'r'})], up:(t, L, T, D) => { m.forEach(q => q.userData.k(1)); h.material.opacity = .5 * D; }}; };
 
 // ---------------- the whole system ----------------
 const legN = /^n_(tib|cfn|dfn|sfn|sur|mpl|lpl|saph|pldig|ddig|mcal|lsc|scb|dfnw|sci)/, armN = /^n_(med1|uln|pdig|srdd|udb|udcb|srad)/;

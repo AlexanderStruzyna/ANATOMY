@@ -5,7 +5,7 @@
    lit tissue material in a simulator's main scene and adds, in the material's own shader:
 
    1. Surface   a tiling picture of the tissue (color changes, relief, small vessels or fat) from ../tex/<tissue>_c.webp
-                and _n.webp, laid on by position, so no mesh needs texture coordinates. Three projections are blended by
+                and _r.webp, laid on by position, so no mesh needs texture coordinates. Three projections are blended by
                 the direction the surface faces. A second, coarser copy keeps the part alive when seen from a distance.
                 Muscles, tendons and nerves get their fibers along the long axis of each belly (worked out per mesh).
    2. Light     flesh lets light soak in: the edge of every shadow gets a soft warm band instead of a hard gray line.
@@ -20,7 +20,7 @@
    exactly as they were. Works with three r160 (modules) and with the brain's older build.
 
    Switches: localStorage anat.r3d = "off" (Settings on the home page), or ?r3d=0 in the address for one visit.
-   Phones can try full sharpness (3 pixels per point) with ?sharp=3, see section 10.
+   Phones are drawn at their full sharpness (3 points for each step of the page) as soon as the model rests, see section 10.
    In light mode (lite.js) only the speed part runs. If a patched shader fails to build on some device, everything is
    put back and stays off for that visit.
 
@@ -31,7 +31,7 @@
   var W = window, D = document;
   if (W.Real3D) return;
   var me = D.currentScript, BASE = W.REAL3D_BASE || (me && me.src ? me.src.replace(/[^/]*$/, '') : '../');
-  var TEXV = '7', TENV = '1';                          // bump when the pictures in ../tex or the tendon files (fine/*.ten) change
+  var TEXV = '8', TENV = '1';                          // bump when the pictures in ../tex or the tendon files (fine/*.ten) change
   var SIM = (location.pathname.replace(/[^/]*$/, '').match(/([a-z0-9-]+)\/$/i) || [])[1] || '';
   var Q = location.search || '';
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -50,10 +50,11 @@
     } catch (e) { return false; }
   })();
   function trial(r) {                                    // with the first picture; not in frames, where a page may end several simulators at once
-    if (trial.on && r || SAFE || W !== W.top) return; var off = function () { try { sessionStorage.removeItem(TRY); } catch (e) {} };
+    if (trial.on && r || SAFE || W !== W.top || SH.mark) return; var off = function () { try { sessionStorage.removeItem(TRY); } catch (e) {} };
     try { sessionStorage.setItem(TRY, String(Date.now())); } catch (e) { return; }
     if (!trial.on) W.addEventListener('pagehide', off); trial.on = true; clearTimeout(trial.t); trial.t = setTimeout(off, 12000);       // without r: once more, for the detailed shapes of section 11
   }
+  var SH = {up: false, no: false, mark: false, t0: 0, n: 0, acc: 0, last: 0, news: 0, sig: 0, area: 0, tm: 0, v: null};      // section 10
   function lite() { return !!(W.__lite && W.__lite.on); }
   function look() { return ON && !lite(); }
 
@@ -67,30 +68,38 @@
   // g   color of the bottom of a groove (times the color of the part), and how much lighter a ridge is (detailed shapes only, section 11)
   // pale takes that much of the simulator's own color out: cartilage is drawn light blue in books, in a body it is pearly white
   // map  a picture of the whole part in ../tex instead of a tile: lips, cheeks and hairline of the head, the iris (section 12)
+  // d    strength of the finer grain that steps in from close by (1 where nothing is said)
   // thin tubes thinner than about this radius (cm) lose the second color and most of the color changes: a sheath on a fine vessel reads as stripes
   var KIND = {
     muscle:    {t: 'muscle',    cm: 5.0, n: 0.95, c: 1.0,  o: 0.4,  c2: 0xd9b3a6, r: 0.5,  f: 0.55, fs: 0.10, w: 0.45, s: 0.8,  st: [1, 0.28, 0.2],   cr: 0.27, cs: 0.28, fib: 1, ax: 1, g: [0.55, 0.45, 0.46, 0.12]},
     tendon:    {t: 'tendon',    cm: 3.5, n: 0.7,  c: 0.9,  o: 0.45, c2: 0xc9ab9c, r: 0.4,  f: 0.5,  fs: 0.12, w: 0.3,  s: 0.5,  st: [1, 0.6, 0.45],   cr: 0.3,  cs: 0.35, fib: 1, ax: 1, g: [0.76, 0.64, 0.52, 0.05]},
     bone:      {t: 'bone',      cm: 8.0, n: 0.75, c: 1.0,  o: 0.8,  c2: 0x5a3d2a, r: 0.5,  f: 0.16, fs: 0.28, w: 0.15, s: 0.12, st: [1, 0.7, 0.5],    cr: 0.21, cs: 0.5, g: [0.74, 0.62, 0.48, 0.06]},
-    tooth:     {t: 'cartilage', cm: 2.0, n: 0.15, c: 0.3,  o: 0.0,  c2: 0xffffff, r: 0.1,  f: 0.8,  fs: 0.06, w: 0.3,  s: 0.3,  st: [1, 0.9, 0.8],    cr: 0.3,  cs: 0.2},
+    tooth:     {t: 'cartilage', cm: 2.0, n: 0.15, c: 0.3,  o: 0.0,  c2: 0xffffff, r: 0.1,  f: 0.8,  fs: 0.06, w: 0.3,  s: 0.3,  st: [1, 0.9, 0.8],    cr: 0.3,  cs: 0.2, d: 0.3},
     cartilage: {t: 'cartilage', cm: 4.0, n: 0.4,  c: 0.8,  o: 0.5,  c2: 0xe9d9c9, r: 0.3,  f: 0.6,  fs: 0.10, w: 0.5,  s: 0.6,  st: [0.95, 0.8, 0.75], cr: 0.3, cs: 0.4, pale: 0.62},
-    fat:       {t: 'fat',       cm: 3.2, n: 1.0,  c: 1.0,  o: 0.9,  c2: 0xb32a1e, r: 0.4,  f: 0.6,  fs: 0.10, w: 0.6,  s: 0.9,  st: [1, 0.6, 0.25],   cr: 0.22, cs: 0.5},
-    organ:     {t: 'organ',     cm: 6.0, n: 0.4,  c: 0.6,  o: 0.5,  c2: 0x3f0f14, r: 0.3,  f: 0.9,  fs: 0.07, w: 0.35, s: 0.7,  st: [1, 0.2, 0.15],   cr: 0.2,  cs: 0.35},
+    fat:       {t: 'fat',       cm: 3.2, d: 0.5, n: 1.0,  c: 1.0,  o: 0.9,  c2: 0xb32a1e, r: 0.4,  f: 0.6,  fs: 0.10, w: 0.6,  s: 0.9,  st: [1, 0.6, 0.25],   cr: 0.22, cs: 0.5},
+    organ:     {t: 'organ',     cm: 6.0, d: 0.45, n: 0.4,  c: 0.6,  o: 0.5,  c2: 0x3f0f14, r: 0.3,  f: 0.9,  fs: 0.07, w: 0.35, s: 0.7,  st: [1, 0.2, 0.15],   cr: 0.2,  cs: 0.35},
     gland:     {t: 'gland',     cm: 3.8, n: 0.75, c: 1.0,  o: 0.7,  c2: 0xe2b878, r: 0.3,  f: 0.75, fs: 0.09, w: 0.5,  s: 0.8,  st: [1, 0.45, 0.3],   cr: 0.25, cs: 0.45},
     gut:       {t: 'gut',       cm: 7.0, n: 0.5,  c: 1.0,  o: 0.85, c2: 0x8f1a1c, r: 0.3,  f: 0.8,  fs: 0.08, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.22],   cr: 0.23, cs: 0.5, thin: 0.45, ax: 1, g: [0.72, 0.48, 0.44, 0.08]},
     mucosa:    {t: 'mucosa',    cm: 3.5, n: 0.6,  c: 1.0,  o: 0.7,  c2: 0x8f1c22, r: 0.3,  f: 0.9,  fs: 0.07, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.25],   cr: 0.27, cs: 0.4},
     brain:     {t: 'brain',     cm: 5.0, n: 0.5,  c: 0.9,  o: 0.9,  c2: 0x9e1a1f, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.4],    cr: 0.22, cs: 0.4, g: [0.74, 0.44, 0.44, 0.06]},
-    vessel:    {t: 'vessel',    cm: 3.0, n: 0.8,  c: 1.0,  o: 0.3,  c2: 0xd9a798, r: 0.6,  f: 0.55, fs: 0.13, w: 0.45, s: 0.8,  st: [1, 0.3, 0.25],   cr: 0.3,  cs: 0.6, thin: 0.45},
+    vessel:    {t: 'vessel',    cm: 3.0, n: 0.8,  c: 1.0,  o: 0.3,  c2: 0xd9a798, r: 0.6,  f: 0.55, fs: 0.13, w: 0.45, s: 0.8,  st: [1, 0.3, 0.25],   cr: 0.3,  cs: 0.6, thin: 0.45, rad: 1},
     nerve:     {t: 'nerve',     cm: 1.6, n: 1.0,  c: 1.0,  o: 0.6,  c2: 0xf3e6c4, r: 0.4,  f: 0.6,  fs: 0.11, w: 0.5,  s: 0.6,  st: [1, 0.75, 0.4],   cr: 0.3,  cs: 0.35, fib: 1, ax: 1},
     skin:      {t: 'skin',      cm: 3.6, n: 0.34, c: 0.9,  o: 0.5,  c2: 0xc97a70, r: 0.3,  f: 0.26, fs: 0.26, w: 0.45, s: 0.8,  st: [1, 0.33, 0.22],  cr: 0.2,  cs: 0.5, g: [0.8, 0.6, 0.54, 0.04], map: 'face'},
     lung:      {t: 'lung',      cm: 7.0, n: 0.6,  c: 1.0,  o: 0.8,  c2: 0x3a3a44, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.35],   cr: 0.2,  cs: 0.45},
     membrane:  {t: 'membrane',  cm: 5.0, n: 0.5,  c: 0.9,  o: 0.7,  c2: 0xa32a26, r: 0.3,  f: 0.85, fs: 0.07, w: 0.5,  s: 0.6,  st: [1, 0.6, 0.5],    cr: 0.25, cs: 0.35},
     valve:     {t: 'membrane',  cm: 3.0, n: 0.3,  c: 0.6,  o: 0.2,  c2: 0xa32a26, r: 0.2,  f: 0.7,  fs: 0.08, w: 0.6,  s: 0.8,  st: [1, 0.7, 0.55],   cr: 0.3,  cs: 0.3},
-    node:      {t: 'organ',     cm: 3.0, n: 0.3,  c: 0.5,  o: 0.4,  c2: 0x8a3a34, r: 0.3,  f: 0.6,  fs: 0.10, w: 0.4,  s: 0.8,  st: [1, 0.4, 0.3],    cr: 0.2,  cs: 0.3},
-    eye:       {t: 'gut',       cm: 2.4, n: 0.04, c: 0.4,  o: 0.3,  c2: 0x9a2c26, r: 0.0,  f: 1.0,  fs: 0.05, w: 0.25, s: 0.5,  st: [1, 0.55, 0.45], cr: 0.2,  cs: 0.15, eye: 1, ax: 1, map: 'eye'},
+    node:      {t: 'organ',     cm: 3.0, d: 0.45, n: 0.3,  c: 0.5,  o: 0.4,  c2: 0x8a3a34, r: 0.3,  f: 0.6,  fs: 0.10, w: 0.4,  s: 0.8,  st: [1, 0.4, 0.3],    cr: 0.2,  cs: 0.3},
+    eye:       {t: 'gut',       cm: 2.4, n: 0.04, c: 0.4,  o: 0.3,  c2: 0x9a2c26, r: 0.0,  f: 1.0,  fs: 0.05, w: 0.25, s: 0.5,  st: [1, 0.55, 0.45], cr: 0.2,  cs: 0.15, d: 0, eye: 1, ax: 1, map: 'eye'},
     heart:     {t: 'heart',     cm: 6.0, n: 0.7,  c: 1.0,  o: 0.4,  c2: 0xe8d29c, r: 0.4,  f: 0.8,  fs: 0.08, w: 0.4,  s: 0.8,  st: [1, 0.25, 0.18],  cr: 0.23, cs: 0.45},
     clot:      {t: 'clot',      cm: 3.0, n: 0.8,  c: 1.0,  o: 0.5,  c2: 0x2a0508, r: 0.3,  f: 1.0,  fs: 0.06, w: 0.2,  s: 0.4,  st: [1, 0.1, 0.1],    cr: 0.3,  cs: 0.4}
   };
+
+  // How rough the relief of each picture is (the spread of its slopes), at which distance half of that is finer than a point of the
+  // screen, how quickly it goes, and whether the picture has 512 points instead of 1024 (tools/tex/rough.py). A highlight on a
+  // surface that is rough below a point has to be wider and softer, or it glitters.
+  var ROUGH = {muscle: [0.5074, 0.78, 2.35, 0], tendon: [0.2576, 1.87, 2.13, 1], bone: [0.0994, 1.17, 1.67, 0], cartilage: [0.0092, 1.72, 2.9, 1], fat: [0.2079, 3.3, 1.4, 1], organ: [0.0433, 1.13, 3.64, 1],
+    gland: [0.0339, 3.1, 1.77, 0], gut: [0.0329, 2.1, 2.04, 0], mucosa: [0.2132, 1.63, 2.91, 1], brain: [0.0566, 1.39, 2.88, 1], vessel: [0.0107, 2.7, 1.54, 1], nerve: [0.0803, 2.16, 2.02, 1],
+    skin: [0.4665, 0.91, 4.78, 1], lung: [0.0327, 0.56, 2.91, 0], membrane: [0.0372, 2.61, 2.01, 1], heart: [0.0149, 1.82, 1.66, 0], clot: [0.0113, 3.81, 1.19, 1]};
 
   // exact category words the simulators already carry (userData.cat, part.c, cls ...). null = not tissue, leave alone.
   var CATS = {
@@ -119,13 +128,13 @@
     vessel: 'vessel', chest: 'muscle'};
   // per simulator: other meanings of a word, and parts that keep their own surface
   var SIMS = {
-    heart: {cats: {wall: null, pap: null, node: null}},
-    lungs: {cats: {lobe: null, pleura: null}},                    // the lobes keep their own breathing surface
+    heart: {cats: {wall: 'heart', pap: 'heart', node: null}},
+    lungs: {cats: {lobe: 'lung', pleura: null}},                  // the lobes draw their lobules themselves (R3D_BARE) and take the wet film and the light
     'brain-sim': {def: 'brain', film: 0.7},
     // the body around the organs, see section 8: [lowest opacity that still counts as the normal look, layer from the inside out]
     renal: {win: {bone: [0.3, 2], cartilage: [0.3, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.25, 1], gut: [0.25, 1], gland: [0.25, 1]}},
     digestive: {win: {bone: [0.3, 2], cartilage: [0.3, 2], muscle: [0.25, 2], tendon: [0.4, 2], lung: [0.15, 1]}},
-    vascular: {win: {bone: [0.25, 2], cartilage: [0.25, 2], organ: [0.3, 1], gut: [0.3, 1], gland: [0.3, 1], brain: [0.5, 1]}},
+    vascular: {win: {bone: [0.25, 2], tooth: [0.25, 2], cartilage: [0.25, 2], organ: [0.3, 1], gut: [0.3, 1], gland: [0.3, 1], brain: [0.5, 1]}},
     endocrine: {win: {bone: [0.2, 2], cartilage: [0.2, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.4, 1], gut: [0.2, 1], gland: [0.4, 1], brain: [0.2, 1], heart: [0.4, 1], vessel: [0.6, 1], lung: [0.1, 1], fat: [0.4, 2]}}
   };
   var CFG = SIMS[SIM] || {}, WIN = !SAFE && CFG.win || null;
@@ -225,9 +234,20 @@
     blankF = new T.DataTexture(new Uint8Array([0, 128, 0, 255]), 1, 1); blankF.needsUpdate = true; blankE = new T.DataTexture(new Uint8Array([120, 80, 50, 255]), 1, 1); blankE.needsUpdate = true;
   }
   var aniso = 4;
+  // The relief of a tissue arrives as three gray pictures one above the other, each with a rim of 16 points (tools/tex/gen.py says
+  // why). They become the red, green and blue of one picture; with full and empty colors both ways of mixing are exact.
+  function weave(im) {
+    var s = im.width, n = s - 32, a = D.createElement('canvas'), b = D.createElement('canvas'), x, y, i; a.width = a.height = b.width = b.height = n; x = a.getContext('2d'); y = b.getContext('2d');
+    for (i = 0; i < 3; i++) {
+      y.globalCompositeOperation = 'copy'; y.drawImage(im, 16, i * s + 16, n, n, 0, 0, n, n);
+      y.globalCompositeOperation = 'multiply'; y.fillStyle = ['#f00', '#0f0', '#00f'][i]; y.fillRect(0, 0, n, n);
+      x.globalCompositeOperation = i ? 'lighter' : 'copy'; x.drawImage(b, 0, 0);
+    }
+    b.width = b.height = 0; if (im.close) im.close(); return a;
+  }
   function picture(url, cb) {
     function mk(src) {
-      var t = new T.Texture(src); t.wrapS = t.wrapT = T.RepeatWrapping; t.flipY = false; t.generateMipmaps = true;
+      if (/_r\.webp/.test(url)) src = weave(src); var t = new T.Texture(src); t.wrapS = t.wrapT = T.RepeatWrapping; t.flipY = false; t.generateMipmaps = true;
       t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.anisotropy = aniso; t.needsUpdate = true; cb(t);
     }
     function plain() { var im = new Image(); im.onload = function () { mk(im); }; im.onerror = function () {}; im.src = url; }
@@ -245,7 +265,7 @@
     K = STATE[key] = {key: key, d: d, n: 0,
       uC: {value: blankC}, uN: {value: blankN},
       uA: {value: [1 / d.cm, d.n, d.c, d.o]}, uB: {value: [c2[0], c2[1], c2[2], d.r]},
-      uF: {value: [d.f * film, d.fs, d.w, d.s]}, uS: {value: [d.st[0], d.st[1], d.st[2], d.pale || 0]}, uM: {value: [d.cr, d.cs, d.thin || 0, d.eye ? -1 : d.fib ? 0 : 1]}, uG: {value: d.g || [0.66, 0.54, 0.5, 0.1]}};
+      uF: {value: [d.f * film, d.fs, d.w, d.s]}, uS: {value: [d.st[0], d.st[1], d.st[2], d.pale || 0]}, uM: {value: [d.cr, d.cs, d.thin || 0, d.eye ? -1 : d.fib ? 0 : 1]}, uT: {value: key === 'muscle' ? 0 : THIN}, uG: {value: d.g || [0.66, 0.54, 0.5, 0.1]}, uV: {value: ROUGH[d.t]}, uD: {value: d.d === undefined ? 1 : d.d}};
     var T2 = PICS[d.t] || (PICS[d.t] = {users: [], c: null, n: null});
     if (d.map) { K.uH = {value: d.eye ? blankE : blankF}; K.uU = {value: [0, 0, 1, 0]}; if (d.eye) mapFor(K); else { K.uP = {value: new Float32Array(SPOTS * 4)}; K.uQ = {value: new Float32Array(SPOTS * 2)}; } }      // uP, uQ: places of the body that are redder or browner (section 12)
     T2.users.push(K);
@@ -253,7 +273,7 @@
     if (!T2.req) {
       T2.req = true;
       picture(BASE + 'tex/' + d.t + '_c.webp?v=' + TEXV, function (t) { T2.c = t; T2.users.forEach(function (k) { k.uC.value = t; }); poke(); });
-      picture(BASE + 'tex/' + d.t + '_n.webp?v=' + TEXV, function (t) { T2.n = t; T2.users.forEach(function (k) { k.uN.value = t; }); poke(); });
+      picture(BASE + 'tex/' + d.t + '_r.webp?v=' + TEXV, function (t) { T2.n = t; T2.users.forEach(function (k) { k.uN.value = t; }); poke(); });
     }
     return K;
   }
@@ -263,12 +283,20 @@
   function poke() { try { if (W.__X3D && typeof W.__X3D.redraw === 'function') W.__X3D.redraw(); } catch (e) {} }
 
   // ---------------------------------------------------------------- 3. the shader
-  var TAG = 'r3d6';
-  var V_DECL = '\nvarying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nattribute vec4 r3dAx;\nattribute vec3 r3dQ;\nattribute vec4 r3dK;\nattribute float r3dT;\nvarying float vR3dS;\nvarying vec3 vR3dK;\nvarying float vR3dL;\nvarying float vR3dR;\nvarying float vR3dE;\nuniform float r3dBk;\n#ifdef R3D_BODY\nuniform vec4 r3dSp[ ' + SPOTS + ' ];\nuniform vec2 r3dSq[ ' + SPOTS + ' ];\nvarying vec2 vR3dH;\n#endif\n';     // r3dK: section 9
+  var TAG = 'r3d8', GEN = 0;      // GEN: one more each time the look is switched. three.js keeps the shaders of a material by name; found again under the old name they came back without our pictures (brown organs)
+  var V_DECL = '\nvarying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nattribute vec4 r3dAx;\nattribute vec3 r3dQ;\nattribute vec4 r3dK;\nattribute float r3dT;\nuniform float r3dTh;\nuniform float r3dPx;\nvarying float vR3dW;\nvarying float vR3dS;\nvarying vec3 vR3dK;\nvarying float vR3dL;\nvarying float vR3dR;\nvarying float vR3dE;\nuniform float r3dBk;\n#ifdef R3D_BODY\nuniform vec4 r3dSp[ ' + SPOTS + ' ];\nuniform vec2 r3dSq[ ' + SPOTS + ' ];\nvarying vec2 vR3dH;\n#endif\n';     // r3dK: section 9
   // Under the skin: thin face muscles and nerves lie so close to it that bits of them came through. While the skin of the body
   // is shown, everything else counts as r3dBk cm deeper than it is (only for what covers what; its place in the picture stays).
-  var BACK = {value: 0}, NONE = {value: 0}, A_VIEW = '#include <project_vertex>', V_BACK = A_VIEW + '\nif ( r3dBk > 0.0 ) { vec4 r3n = projectionMatrix * vec4( mvPosition.xyz * ( 1.0 + r3dBk / max( length( mvPosition.xyz ), 0.5 ) ), 1.0 ); gl_Position.z = r3n.z / r3n.w * gl_Position.w; }\n';
-  var V_MAIN = '\nvR3dS = r3dT; vR3dK = r3dK.a < 0.5 ? r3dK.rgb : vec3( -1.0 );\n{ float r3s = length( modelMatrix[ 0 ].xyz );\n' +
+  // Thin lines. A nerve, a small artery or a tendon seen from far away is thinner than one point of the screen. The graphics chip then
+  // meets it at some points and misses it at others: a dotted line whose dots crawl along it while the model turns. So a tube is never
+  // drawn thinner than r3dPx (about one point) and becomes see-through by as much as it was widened: an even, quiet line that is as
+  // strong as the tube is thick. How thick a tube is at each point comes from the followed course (section 5) as r3dT; a simulator that
+  // knows better says so in its shader with #define R3D_RAD.
+  var THIN = 0.35, PXU = {value: 0}, WIDE = 1.15, V_THIN = '\nvR3dW = 1.0; if ( r3dPx != 0.0 ) {\n#ifdef R3D_RAD\n  float r3w = R3D_RAD;\n#else\n  float r3w = r3dT * r3dTh;\n#endif\n' +
+    '  if ( r3w > 0.0 ) { float r3m = ( r3dPx > 0.0 ? - ( modelViewMatrix * vec4( transformed, 1.0 ) ).z * r3dPx : - r3dPx ) / length( modelMatrix[ 0 ].xyz );\n' +
+    '    if ( r3w < r3m ) { transformed += objectNormal * ( r3m - r3w ); vR3dW = clamp( pow( r3w / r3m, 0.8 ), 0.3, 1.0 ); } }\n}\n';
+  var BACK = {value: 0}, NONE = {value: 0}, A_VIEW = '#include <project_vertex>', V_BACK = V_THIN + A_VIEW + '\nif ( r3dBk > 0.0 ) { vec4 r3n = projectionMatrix * vec4( mvPosition.xyz * ( 1.0 + r3dBk / max( length( mvPosition.xyz ), 0.5 ) ), 1.0 ); gl_Position.z = r3n.z / r3n.w * gl_Position.w; }\n';
+  var V_MAIN = '\nvR3dS = r3dTh > 0.0 ? 0.0 : r3dT; vR3dK = r3dK.a < 0.5 ? r3dK.rgb : vec3( -1.0 );\n{ float r3s = length( modelMatrix[ 0 ].xyz );\n' +
     '  vec3 r3a = r3dAx.xyz; float r3l = dot( r3a, r3a );\n' +
     '  r3a = r3l > 0.1 ? r3a * inversesqrt( r3l ) : vec3( 0.0, 1.0, 0.0 );\n' +
     // the frame across the fibers; along a followed course it is built from the axis that course never runs along (section 5)
@@ -283,10 +311,10 @@
     // the skin of the body: how much redder (x) and browner (y) it is here: knuckles, elbows, knees, heels; palms and soles
     '  #ifdef R3D_BODY\n  vR3dH = vec2( 0.0 ); if ( r3p.y < 141.0 ) { vec3 q = vec3( abs( r3p.x ), r3p.yz ); for ( int i = 0; i < ' + SPOTS + '; i ++ ) { vec3 d = q - r3dSp[ i ].xyz; vR3dH += r3dSq[ i ] * exp( - dot( d, d ) * r3dSp[ i ].w ); }\n' +
     '    float o = smoothstep( 0.0, 0.7, dot( vec3( normal.x * sign( r3p.x ), normal.yz ), vec3( 0.03, 0.5, 0.866 ) ) ) * smoothstep( 16.0, 18.0, q.x ) * smoothstep( 85.0, 81.0, q.y ) + smoothstep( 0.1, 0.8, - normal.y ) * smoothstep( 6.0, 3.0, q.y ); vR3dH += o * vec2( 0.20, -0.30 ); }\n    if ( r3dT > 1.5 ) vR3dH = r3dQ.xy;\n  #endif\n }\n';
-  var F_DECL = '\nuniform sampler2D r3dC;\nuniform sampler2D r3dN;\nuniform vec4 r3dA;\nuniform vec4 r3dB;\nuniform vec4 r3dF;\nuniform vec4 r3dS;\nuniform vec4 r3dM;\n' +
-    'varying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nvarying vec3 vR3dK;\nvarying float vR3dS;\nvarying float vR3dL;\nvarying float vR3dR;\nvarying float vR3dE;\nuniform vec4 r3dG;\n' +
+  var F_DECL = '\nuniform sampler2D r3dC;\nuniform sampler2D r3dN;\nuniform vec4 r3dA;\nuniform vec4 r3dB;\nuniform vec4 r3dF;\nuniform vec4 r3dS;\nuniform vec4 r3dM;\nuniform vec4 r3dV;\nuniform float r3dD;\n' +
+    'varying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nvarying vec3 vR3dK;\nvarying float vR3dW;\nvarying float vR3dS;\nvarying float vR3dL;\nvarying float vR3dR;\nvarying float vR3dE;\nuniform vec4 r3dG;\n' +
     '#if __VERSION__ >= 300\n#define R3G( s, u, x, y ) textureGrad( s, u, x, y )\n#else\n#define R3G( s, u, x, y ) texture2D( s, u )\n#endif\n' +
-    'vec3 r3dNs = vec3( 0.0, 0.0, 1.0 );\nvec3 r3dNf = vec3( 0.0, 0.0, 1.0 );\nfloat r3dOn = 0.0;\nfloat r3dFd = 1.0;\nfloat r3dVar = 0.0;\nfloat r3dSo = 0.0;\nfloat r3dHr = 0.0;\n#ifdef R3D_MAP\nuniform sampler2D r3dH;\nuniform vec4 r3dU;\n#endif\n#ifdef R3D_BODY\nvarying vec2 vR3dH;\n#endif\n' +
+    'vec3 r3dNs = vec3( 0.0, 0.0, 1.0 );\nvec3 r3dNf = vec3( 0.0, 0.0, 1.0 );\nfloat r3dOn = 0.0;\nfloat r3dFd = 1.0;\nfloat r3dFs = 0.0;\nfloat r3dLd = 0.0;\nfloat r3dLe = 0.0;\nvec3 r3dTt, r3dTa, r3dTb;\nfloat r3dVar = 0.0;\nfloat r3dSo = 0.0;\nfloat r3dHr = 0.0;\n#ifdef R3D_MAP\nuniform sampler2D r3dH;\nuniform vec4 r3dU;\n#endif\n#ifdef R3D_BODY\nvarying vec2 vR3dH;\n#endif\n' +
     // two soft lamps that stay with the camera (view space): a large one up and to the left, a small one to the right
     'vec3 r3dLamp( vec3 d, float k, float g ) {\n' +
     '  float a = dot( d, vec3( -0.45, 0.72, 0.53 ) ), b = dot( d, vec3( 0.74, 0.28, 0.61 ) );\n' +
@@ -298,18 +326,29 @@
     '  r3dOn = 1.0;\n' +
     '  r3w = abs( normalize( vR3dN ) ); r3w *= r3w; r3w *= r3w; r3w.y *= abs( r3dM.w ); r3w /= ( r3w.x + r3w.y + r3w.z + 1e-5 );\n' +
     '  vec3 r3p = vR3dP * r3dA.x;\n' +
-    '  vec3 r3dx = dFdx( r3p ), r3dy = dFdy( r3p ); if ( vR3dL > 0.5 ) { r3dx.x *= exp2( vR3dE ); r3dy.x *= exp2( vR3dE ); }\n' +
+    '  vec3 r3dx = dFdx( r3p ), r3dy = dFdy( r3p ); r3dLd = vR3dL; r3dLe = vR3dE; r3dTt = vR3dT; r3dTa = vR3dA; r3dTb = vR3dB;\n' +
+    // R3D_LAID: a simulator knows the course of the fibers itself and works it out at every point (the spiral of the heart muscle). It
+    // sets r3p, r3dx, r3dy (the place on the picture in tiles and how it changes from point to point), r3dLe and the directions
+    '  #ifdef R3D_LAID\n  r3dLd = 1.0; r3w = vec3( 0.0, 0.0, 1.0 ); R3D_LAID\n  #endif\n' +
+    '  if ( r3dLd > 0.5 ) { r3dx.x *= exp2( r3dLe ); r3dy.x *= exp2( r3dLe ); }\n' +
     '  float r3lv = 0.5 * log2( max( dot( r3dx, r3dx ), dot( r3dy, r3dy ) ) + 1e-12 ) + 10.0, r3nr = 1.0; r3dFd = 1.0 - 0.7 * smoothstep( 2.0, 6.5, r3lv );\n' +
+    // from close by a point of the picture is wider than a point of the screen, and the surface would go soft there. The same picture
+    // four times finer steps in (r3de): thinner fibers in the fibers, smaller lobules in the lobules
+    '  float r3de = 0.0; r3dFs = r3dV.x / ( 1.0 + exp2( ( r3dV.y - r3lv ) * r3dV.z ) );\n' +
+    '  #if __VERSION__ >= 300\n  r3de = 0.6 * r3dD * ( 1.0 - smoothstep( 0.0, 1.7, r3lv - r3dV.w ) ); r3dFs += r3de * r3de * r3dV.x / ( 1.0 + exp2( ( r3dV.y - r3lv - 2.04 ) * r3dV.z ) );\n  #endif\n' +
     // from far away the fine marks are smaller than a point of the screen, and on thin glass nobody sees them: not looked up there
     '  #if __VERSION__ >= 300\n  r3nr = opacity > 2.5 ? 0.0 : 1.0 - smoothstep( 4.6, 5.6, r3lv );\n  #endif\n' +
     '  vec2 r3ux = r3p.zy + vec2( 0.37, 0.11 ), r3uy = r3p.xz + vec2( 0.71, 0.53 ), r3uz = r3p.xy;\n' +
     '  vec3 r3q = r3p * r3dM.x, r3c; float r3g;\n' +
     // laid fibers: one picture on the surface instead of three from the sides. Where the fibers draw together or spread the
     // picture is taken twice or half as fine across them (vR3dE), so that they are equally thick everywhere
-    '  if ( vR3dL > 0.5 ) {\n' +
-    '    float r3k = clamp( vR3dE, -2.0, 3.0 ) + 8.0, r3kf = smoothstep( 0.3, 0.7, fract( r3k ) ), r3k0 = exp2( floor( r3k ) - 8.0 + step( 1.0, r3kf ) - vR3dE );\n' +
-    '    vec2 r3e = vec2( r3k0 * exp2( vR3dE ), 1.0 ), r3ex = r3dx.xy * vec2( r3k0, 1.0 ), r3ey = r3dy.xy * vec2( r3k0, 1.0 );\n' +
+    // R3D_BARE: where a simulator draws the detail itself (the ridges inside the heart), the pictures are not looked up; wet film and light stay
+    '  #ifdef R3D_BARE\n  if ( R3D_BARE ) { r3g = 1.0; r3c = vec3( 1.0 ); r3nx = r3ny = r3nz = vec3( 0.5, 0.5, 0.0 ); r3dFs = 0.0; } else\n  #endif\n' +
+    '  if ( r3dLd > 0.5 ) {\n' +
+    '    float r3k = clamp( r3dLe, -2.0, 3.0 ) + 8.0, r3kf = smoothstep( 0.3, 0.7, fract( r3k ) ), r3k0 = exp2( floor( r3k ) - 8.0 + step( 1.0, r3kf ) - r3dLe );\n' +
+    '    vec2 r3e = vec2( r3k0 * exp2( r3dLe ), 1.0 ), r3ex = r3dx.xy * vec2( r3k0, 1.0 ), r3ey = r3dy.xy * vec2( r3k0, 1.0 );\n' +
     '    r3nz = R3G( r3dN, r3uz * r3e, r3ex, r3ey ).rgb; r3c = R3G( r3dC, r3uz * r3e, r3ex, r3ey ).rgb * 2.0; r3g = R3G( r3dC, r3q.xy * r3e + 0.41, r3ex * r3dM.x, r3ey * r3dM.x ).g * 2.0;\n' +
+    '    if ( r3de > 0.0 ) { vec2 u = r3uz * r3e * 4.1 + 0.17, a = r3ex * 4.1, b = r3ey * 4.1; r3nz.rg += ( R3G( r3dN, u, a, b ).rg - 0.5 ) * r3de; r3c *= mix( vec3( 1.0 ), R3G( r3dC, u, a, b ).rgb * 2.0, r3de ); }\n' +
     '    if ( r3kf > 0.0 && r3kf < 1.0 ) {\n' +
     '      r3e.x *= 2.0; r3ex.x *= 2.0; r3ey.x *= 2.0;\n' +
     '      r3nz = mix( r3nz, R3G( r3dN, r3uz * r3e, r3ex, r3ey ).rgb, r3kf ); r3c = mix( r3c, R3G( r3dC, r3uz * r3e, r3ex, r3ey ).rgb * 2.0, r3kf ); r3g = mix( r3g, R3G( r3dC, r3q.xy * r3e + 0.41, r3ex * r3dM.x, r3ey * r3dM.x ).g * 2.0, r3kf );\n' +
@@ -321,12 +360,19 @@
     '      r3nx = texture2D( r3dN, r3ux ).rgb; r3ny = texture2D( r3dN, r3uy ).rgb; r3nz = texture2D( r3dN, r3uz ).rgb;\n' +
     '      r3g = mix( 1.0, ( texture2D( r3dC, r3q.zy + 0.19 ).g * r3w.x + texture2D( r3dC, r3q.xz + 0.63 ).g * r3w.y + texture2D( r3dC, r3q.xy + 0.41 ).g * r3w.z ) * 2.0, r3nr );\n' +
     '    }\n' +
+    '    if ( r3de > 0.0 && opacity < 2.5 ) {\n' +
+    '      vec3 a = r3dx * 4.1, b = r3dy * 4.1, c = vec3( 0.0 ); vec2 u;\n' +
+    '      if ( r3w.x > 0.02 ) { u = r3ux * 4.1; r3nx.rg += ( R3G( r3dN, u, a.zy, b.zy ).rg - 0.5 ) * r3de; c += ( R3G( r3dC, u, a.zy, b.zy ).rgb * 2.0 - 1.0 ) * r3w.x; }\n' +
+    '      if ( r3w.y > 0.02 ) { u = r3uy * 4.1; r3ny.rg += ( R3G( r3dN, u, a.xz, b.xz ).rg - 0.5 ) * r3de; c += ( R3G( r3dC, u, a.xz, b.xz ).rgb * 2.0 - 1.0 ) * r3w.y; }\n' +
+    '      if ( r3w.z > 0.02 ) { u = r3uz * 4.1; r3nz.rg += ( R3G( r3dN, u, a.xy, b.xy ).rg - 0.5 ) * r3de; c += ( R3G( r3dC, u, a.xy, b.xy ).rgb * 2.0 - 1.0 ) * r3w.z; }\n' +
+    '      r3c *= 1.0 + c * r3de;\n' +
+    '    }\n' +
     '    #if __VERSION__ >= 300\n    if ( r3nr < 1.0 ) { vec3 r3m = vec3( 0.5, 0.5, textureLod( r3dN, vec2( 0.5 ), 10.0 ).b ); r3nx = mix( r3m, r3nx, r3nr ); r3ny = mix( r3m, r3ny, r3nr ); r3nz = mix( r3m, r3nz, r3nr ); }\n    #endif\n' +
     '  }\n' +
     '  float r3th = 1.0, r3so = 1.0;\n' +
     // tendon in a muscle: a simulator's own share of it, or the one from section 5, where strands of red run out into the white
     '  #ifdef R3D_MAP\n    r3dSo = 0.0;\n  #elif defined( R3D_SOFT )\n    r3dSo = R3D_SOFT;\n  #else\n    if ( vR3dS > 0.02 ) { r3dSo = smoothstep( 0.3, 0.6, vR3dS + ( r3g - 1.0 ) * 0.7 + ( r3c.g - 1.0 ) * 0.25 ); diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.76, 0.70, 0.58 ), r3dSo ); }\n  #endif\n' +
-    '  r3so = 1.0 - ( vR3dL > 0.5 ? 0.72 : 0.6 ) * r3dSo; roughnessFactor *= 1.0 - 0.3 * r3dSo;\n' +
+    '  r3so = 1.0 - ( r3dLd > 0.5 ? 0.72 : 0.6 ) * r3dSo; roughnessFactor *= 1.0 - 0.3 * r3dSo;\n' +
     '  if ( r3dM.z > 0.0 ) {\n' +                        // how sharply the surface curves here, about 1 / radius of a tube, in 1 / cm
     '    vec3 r3nn = normalize( vR3dN ), r3ka = dFdx( r3nn ), r3kb = dFdy( r3nn ), r3pa = dFdx( vR3dP ), r3pb = dFdy( vR3dP );\n' +
     '    r3th = 1.0 - smoothstep( 0.6 / r3dM.z, 1.2 / r3dM.z, sqrt( ( dot( r3ka, r3ka ) + dot( r3kb, r3kb ) ) / ( dot( r3pa, r3pa ) + dot( r3pb, r3pb ) + 1e-9 ) ) );\n' +
@@ -378,12 +424,12 @@
     '  vec2 r3tx = r3nx.rg * 2.0 - 1.0, r3ty = r3ny.rg * 2.0 - 1.0, r3tz = r3nz.rg * 2.0 - 1.0;\n' +
     '  vec3 r3d = vec3( 0.0, r3tx.y, r3tx.x ) * r3w.x + vec3( r3ty.x, 0.0, r3ty.y ) * r3w.y + vec3( r3tz.x, r3tz.y, 0.0 ) * r3w.z;\n' +
     '  float r3s = r3dA.y * r3dFd;\n  #ifdef R3D_BODY\n  if ( vR3dS > 1.5 ) r3s = 0.0;\n  #endif\n' +
-    '  r3s *= 1.0 - ( vR3dL > 0.5 ? 0.55 : 0.35 ) * r3dSo;\n' +
+    '  r3s *= 1.0 - ( r3dLd > 0.5 ? 0.55 : 0.35 ) * r3dSo;\n' +
     '  #ifdef DOUBLE_SIDED\n    r3s *= gl_FrontFacing ? 1.0 : -1.0;\n  #endif\n' +
     '  #ifdef FLIP_SIDED\n    r3s = -r3s;\n  #endif\n' +
-    '  vec3 r3v = ( normalize( vR3dT ) * r3d.x + normalize( vR3dA ) * r3d.y + normalize( vR3dB ) * r3d.z ) * r3s;\n' +
+    '  vec3 r3v = ( normalize( r3dTt ) * r3d.x + normalize( r3dTa ) * r3d.y + normalize( r3dTb ) * r3d.z ) * r3s;\n' +
     '  normal = normalize( r3dNs + r3v ); r3dNf = normalize( r3dNs + r3v * 0.55 );\n' +
-    '  vec3 r3gx = dFdx( normal ), r3gy = dFdy( normal ); r3dVar = min( dot( r3gx, r3gx ) + dot( r3gy, r3gy ), 0.6 );\n' +
+    '  vec3 r3gx = dFdx( r3dNs ), r3gy = dFdy( r3dNs ); r3dVar = min( dot( r3gx, r3gx ) + dot( r3gy, r3gy ) + 0.2 * r3dFs * r3s * r3s, 0.6 );\n' +      // (taken from the smooth surface: of the relief itself it would come out in blocks of 2 x 2 points)
     '  roughnessFactor = min( 1.0, sqrt( roughnessFactor * roughnessFactor + min( r3dVar * 0.5, 0.25 ) ) );\n' +
     '}\n';
   // wet film: reflections of the two lamps, strongest at a glancing angle
@@ -397,7 +443,7 @@
   // an opacity of 3: its glass share, which are the points with an organ right behind them. An opacity of 4 is the solid share
   // once more, drawn first and only for its depth: then the costly surface is worked out for the front of a rib cage or a
   // skull alone, not for every bone behind it
-  var A_OUT = '#include <opaque_fragment>';
+  var A_OUT = '#include <opaque_fragment>', A_OUT0 = '#include <output_fragment>', T_OUT = '\ndiffuseColor.a *= vR3dW;\n';
   var W_DECL = '\nuniform highp sampler2D r3dW;\nuniform vec4 r3dWp;\nfloat r3dWin = 0.0;\n';
   var WTAPS = TOUCH ? 10 : 16, W_MAIN = '\nif ( opacity > 1.5 ) {\n' +
     '  vec2 r3wu = gl_FragCoord.xy * r3dWp.xy; float r3wz = gl_FragCoord.z, r3wd = texture2D( r3dW, r3wu ).x;\n' +
@@ -468,12 +514,13 @@
     if (look() && s.K && T && RE_MAIN.test(vs) && vs.indexOf(A_COMMON) >= 0 && fs.indexOf(A_COLOR) >= 0 && fs.indexOf(A_NORMAL) >= 0 && fs.indexOf(A_FILM) >= 0) {
       var K = s.K, u = sh.uniforms;
       if (K.uH) { u.r3dH = K.uH; u.r3dU = K.uU; } if (K.uP) { u.r3dSp = K.uP; u.r3dSq = K.uQ; }
-      u.r3dC = K.uC; u.r3dN = K.uN; u.r3dA = K.uA; u.r3dB = K.uB; u.r3dF = K.uF; u.r3dS = K.uS; u.r3dM = K.uM; u.r3dG = K.uG;
+      u.r3dC = K.uC; u.r3dN = K.uN; u.r3dA = K.uA; u.r3dB = K.uB; u.r3dF = K.uF; u.r3dS = K.uS; u.r3dM = K.uM; u.r3dG = K.uG; u.r3dV = K.uV; u.r3dD = K.uD; u.r3dTh = K.uT; u.r3dPx = PXU;
       vs = vs.replace(A_COMMON, A_COMMON + (K.uP ? '\n#define R3D_BODY 1' : '') + V_DECL).replace(RE_MAIN, function (x) { return x + V_MAIN; }).replace(A_VIEW, V_BACK); u.r3dBk = K.key === 'skin' ? NONE : BACK;
       fs = fs.replace('#define r3dOpq 1\n', '#define r3dOpq 1\n' + (K.uH ? '#define R3D_MAP 1\n' : '') + (K.uP ? '#define R3D_BODY 1\n' : '') + '#undef USE_CLEARCOAT\n#undef USE_SHEEN\n#define R3D_TONE( c ) ' + (GAMMA ? '( c )' : '( ( c ) * ( c ) )') + '\n' + F_DECL)
         .replace(A_COLOR, F_COLOR + A_COLOR).replace(A_NORMAL, F_NORMAL + A_NORMAL).replace(A_FILM, F_FILM + A_FILM);
       fs = fs.replace(/vec4 diffuseColor = vec4\(\s*diffuse,\s*opacity\s*\);/, 'vec4 diffuseColor = vec4( vR3dK.x < -0.5 ? diffuse : vR3dK * vR3dK, opacity );');
       var hk = lightHook(); if (hk && fs.indexOf(A_LIGHT) >= 0) fs = fs.replace(A_LIGHT, A_LIGHT + hk);
+      fs = fs.replace(fs.indexOf(A_OUT) >= 0 ? A_OUT : A_OUT0, function (x) { return T_OUT + x; });
       sh.vertexShader = vs; s.drawn = true;
     } else if (!look() && !BU.off && RE_MAIN.test(vs) && vs.indexOf(A_COMMON) >= 0) {      // light mode: only the color that a bundle (section 9) carries on its points
       sh.vertexShader = vs.replace(A_COMMON, A_COMMON + '\nattribute vec4 r3dK;\nvarying vec3 vR3dK;\n').replace(RE_MAIN, function (x) { return x + '\nvR3dK = r3dK.a < 0.5 ? r3dK.rgb : vec3( -1.0 );\n'; });
@@ -514,14 +561,16 @@
     // the two would then ask each other forever ("Maximum call stack size exceeded" on every picture).
     w.toString = function () {
       if (busy) return String(s.orig); busy = true;    // asked from inside its own answer (a name that reads the hook): the hook underneath
-      try { return (s.keyFn ? s.keyFn.call(m) : String(s.orig)) + '|' + (ON ? TAG + (look() ? 'L' : 'S') + (GAMMA ? 'g' : '') + (s.K && s.K.uH ? s.K.uP ? 'b' : 'm' : '') : ''); }
+      try { return (s.keyFn ? s.keyFn.call(m) : String(s.orig)) + '|' + (ON ? TAG + (GEN || '') + (look() ? 'L' : 'S') + (GAMMA ? 'g' : '') + (s.K && s.K.uH ? s.K.uP ? 'b' : 'm' : '') : ''); }
       finally { busy = false; }
     };
     s.kf = function () { return w.toString(); }; s.kf.__r3d = s;
     m.onBeforeCompile = w; m.customProgramCacheKey = s.kf;
-    s.K.n++; m.needsUpdate = true;
+    s.K.n++; m.needsUpdate = true; if (/^(nerve|vessel|tendon|gut|node)$/.test(key)) thinly(m);
     return s;
   }
+  // a solid part has no see-through: a widened line covers only a share of the 4 samples in each point of the picture
+  function thinly(m) { Object.defineProperty(m, 'alphaToCoverage', {get: function () { return this.transparent !== true && !(this.opacity > 1.5) && PXU.value !== 0; }, set: function () {}, configurable: true, enumerable: true}); }
   function unbump(m) {
     var b = m.userData && m.userData.x3b; if (!b || typeof b.ob !== 'function') return false;
     m.onBeforeCompile = b.ob; if (b.hadKey && typeof b.ok === 'function') m.customProgramCacheKey = b.ok; else delete m.customProgramCacheKey;
@@ -532,7 +581,7 @@
     if (!s.shared) {
       m.onBeforeCompile = s.orig; if (s.hadKey) m.customProgramCacheKey = s.keyFn; else delete m.customProgramCacheKey;
     }
-    delete m.__r3d; m.needsUpdate = true;
+    delete m.__r3d; m.needsUpdate = true; if (own(m, 'alphaToCoverage') && Object.getOwnPropertyDescriptor(m, 'alphaToCoverage').get) Object.defineProperty(m, 'alphaToCoverage', {value: false, writable: true, configurable: true, enumerable: true});
   }
 
   // ---------------------------------------------------------------- 5. fiber direction of each belly
@@ -582,8 +631,8 @@
     g.setAttribute('r3dT', new T.BufferAttribute(best ? best.w : new Uint8Array(P.count), 1, true));
   }
   var axQueue = [], axBusy = false;
-  function wantAxis(g, name, kind) {
-    if (g.__r3dAx || !g.attributes || !g.attributes.position) return; g.__r3dAx = 1;
+  function wantAxis(g, name, kind) {                     // kind 'rad': only how thick the tube is (vessels)
+    if (g.__r3dAx || !g.attributes || !g.attributes.position) return; g.__r3dAx = kind === 'rad' ? 3 : kind === 'muscle' ? 2 : 1;
     if (kind === 'muscle') tendon(g);
     if (kind === 'muscle' && !g.userData.fiber) g.userData.fiber = hint(name); else if (kind === 'eye') g.userData.fiber = {eye: 1};
     axQueue.push(g); if (!axBusy) { axBusy = true; setTimeout(axRun, 0); }
@@ -594,7 +643,7 @@
   function axWorker() {
     try {
       var src = 'var TRUNK = ' + JSON.stringify(TRUNK) + ';\n' + [fiberData, walk, dist, course, frame, across, put, given].map(String).join('\n') +
-        '\nonmessage = function (e) { var d = e.data, r = null; try { r = fiberData(d.a, d.n, d.ix, d.H); } catch (x) {} postMessage({id: d.id, r: r}, r ? r.filter(Boolean).map(function (v) { return v.buffer; }) : []); };';
+        '\nonmessage = function (e) { var d = e.data, r = null; try { r = fiberData(d.a, d.n, d.ix, d.H, d.o); } catch (x) {} postMessage({id: d.id, r: r}, r ? r.filter(Boolean).map(function (v) { return v.buffer; }) : []); };';
       var u = URL.createObjectURL(new Blob([src], {type: 'text/javascript'})), w = new Worker(u), up = false;
       w.onmessage = function (e) {
         if (!up) { up = true; URL.revokeObjectURL(u); }
@@ -615,18 +664,18 @@
     while (axQueue.length && performance.now() - t0 < 8 && !(axW && axOpen > 499)) {
       g = axQueue.shift(); if (!(s = source(g))) continue;
       if (axW) { s.id = ++axId; axWait[s.id] = g; axOpen++; s.a = s.a.slice(0, s.n * 3); if (s.ix) s.ix = s.ix.slice(); axW.postMessage(s, s.ix ? [s.a.buffer, s.ix.buffer] : [s.a.buffer]); continue; }
-      try { s = fiberData(s.a, s.n, s.ix, s.H); if (s) { give(g, s); did = true; } } catch (e) { try { console.warn('real3d: fibers', e); } catch (x) {} }
+      try { s = fiberData(s.a, s.n, s.ix, s.H, s.o); if (s) { give(g, s); did = true; } } catch (e) { try { console.warn('real3d: fibers', e); } catch (x) {} }
     }
     if (did) poke();
     if (axW ? axQueue.length && axOpen < 500 : axQueue.length) setTimeout(axRun, 10); else if (!axOpen) axTake();
   }
   function source(g) {
     var pos = g.attributes.position; if (!pos || pos.isInterleavedBufferAttribute || !pos.array || pos.itemSize !== 3 || !T || pos.count < 12 || pos.count > 400000) return null;
-    return {a: pos.array, n: pos.count, ix: g.index ? g.index.array : null, H: g.userData && g.userData.fiber || null};
+    return {a: pos.array, n: pos.count, ix: g.index ? g.index.array : null, H: g.userData && g.userData.fiber || null, o: g.__r3dAx === 3};
   }
-  function give(g, r) { g.setAttribute('r3dAx', new T.BufferAttribute(r[0], 4, true)); if (r[1]) g.setAttribute('r3dQ', new T.BufferAttribute(r[1], 3)); }
-  function fiberData(a, n, ix, H) {
-    var i, j, k, AX = new Int8Array(n * 4), Q = null, any = false;
+  function give(g, r) { if (r[0]) g.setAttribute('r3dAx', new T.BufferAttribute(r[0], 4, true)); if (r[1]) g.setAttribute('r3dQ', new T.BufferAttribute(r[1], 3)); if (r[2] && g.__r3dAx !== 2 && !g.attributes.r3dT) g.setAttribute('r3dT', new T.BufferAttribute(r[2], 1, true)); }
+  function fiberData(a, n, ix, H, only) {
+    var i, j, k, AX = new Int8Array(n * 4), Q = null, RR = null, any = false, slim = false;
     if (H) { Q = H.dir ? null : new Float32Array(n * 3); given(a, n, H, AX, Q); any = true; }
     else {
       // join points that share a place
@@ -650,13 +699,15 @@
       var st = new Int32Array(m + 1); for (i = 0; i < m; i++) st[i + 1] = st[i] + deg[i];
       var nb = new Int32Array(st[m]), fill = st.slice(); 
       for (t = 0; t < nt; t++) { u0 = tri[t * 3]; if (u0 < 0) continue; u1 = tri[t * 3 + 1]; u2 = tri[t * 3 + 2]; nb[fill[u0]++] = u1; nb[fill[u0]++] = u2; nb[fill[u1]++] = u0; nb[fill[u1]++] = u2; nb[fill[u2]++] = u0; nb[fill[u2]++] = u1; }
-      var G = {m: m, P: P, st: st, nb: nb, ar: ar, d: new Float64Array(m).fill(-1), AX: new Float32Array(m * 4), Q: new Float32Array(m * 3)}, seenV = new Uint8Array(m);
+      var G = {m: m, P: P, st: st, nb: nb, ar: ar, d: new Float64Array(m).fill(-1), AX: new Float32Array(m * 4), Q: new Float32Array(m * 3), R: new Float32Array(m)}, seenV = new Uint8Array(m);
       for (i = 0; i < m; i++) if (!seenV[i]) { var list = walk(G, i, seenV); if (list.length >= 8 && course(G, list)) any = true; }
       if (!any) return null;
+      RR = new Uint8Array(n); for (i = 0; i < n; i++) { x = G.R[vid[i]]; if (x > 0 && x < 0.35) { RR[i] = Math.max(1, Math.round(x / 0.35 * 255)); slim = true; } } if (!slim) RR = null;      // (0.35 = THIN)
+      if (only) return RR ? [null, null, RR] : null;
       Q = new Float32Array(n * 3);
       for (i = 0; i < n; i++) { j = vid[i]; for (k = 0; k < 4; k++) AX[i * 4 + k] = Math.round(G.AX[j * 4 + k] * 127); for (k = 0; k < 3; k++) Q[i * 3 + k] = G.Q[j * 3 + k]; }
     }
-    return [AX, Q];
+    return [AX, Q, RR];
   }
   function walk(G, s, seenV) { var L = [s], q = 0; seenV[s] = 1; while (q < L.length) { var v = L[q++]; for (var e = G.st[v]; e < G.st[v + 1]; e++) { var w = G.nb[e]; if (!seenV[w]) { seenV[w] = 1; L.push(w); } } } return L; }
   function dist(G, list, s) {              // shortest way over the surface from s to every point of the piece (binary heap); returns the farthest point
@@ -726,6 +777,8 @@
       if (l2.length && f > 0) { var c2 = mean(l2, getC), a2 = mean(l2, function (o) { return o.a; }), rs = mean(l2, function (o) { return [o.r, o.s, 0]; }), g1 = 1 - f; c1 = [c1[0] * g1 + c2[0] * f, c1[1] * g1 + c2[1] * f, c1[2] * g1 + c2[2] * f]; a1 = [a1[0] * g1 + a2[0] * f, a1[1] * g1 + a2[1] * f, a1[2] * g1 + a2[2] * f]; r1 = r1 * g1 + rs[0] * f; s1 = s1 * g1 + rs[1] * f; var al1 = Math.sqrt(a1[0] * a1[0] + a1[1] * a1[1] + a1[2] * a1[2]) || 1; a1 = [a1[0] / al1, a1[1] / al1, a1[2] / al1]; }
       G.AX[v * 4] = a1[0]; G.AX[v * 4 + 1] = a1[1]; G.AX[v * 4 + 2] = a1[2]; G.AX[v * 4 + 3] = -0.33 * (1 + ref);
       put(G, v, c1, a1, s1, Math.sqrt(rmax / Math.max(r1, rmax * 0.12)), ref);
+      // how far from the middle line: for a flat band at least 0.6 of its mean, so that only what is thin all around counts as thin
+      var ox = P[v * 3] - c1[0], oy = P[v * 3 + 1] - c1[1], oz = P[v * 3 + 2] - c1[2], oa = ox * a1[0] + oy * a1[1] + oz * a1[2]; G.R[v] = Math.max(Math.sqrt(Math.max(ox * ox + oy * oy + oz * oz - oa * oa, 0)), 0.6 * r1);
     }
     return true;
   }
@@ -769,7 +822,7 @@
   }
 
   // ---------------------------------------------------------------- 6. watching the main scene
-  var dirty = true, scanT = -1e9, SOL = [], SKN = [], EYES = [], TMP = [], checkUntil = 0, wasLook = null, seen = 0, taken = 0, UNK = {};
+  var dirty = true, scanT = -1e9, ALLM = [], SOL = [], SKN = [], EYES = [], TMP = [], checkUntil = 0, wasLook = null, seen = 0, taken = 0, UNK = {};
   function mainScene() {
     try {
       if (W.__X3D && W.__X3D.scene) return W.__X3D.scene;
@@ -780,10 +833,12 @@
   }
   function scan(sc, r) {
     var lk = look(), flip = wasLook !== null && wasLook !== lk; wasLook = lk;
+    if (flip) GEN++;
     SOL.length = SKN.length = EYES.length = 0; CTX.length = SUB.length = BU.all.length = 0; seen = 0; taken = 0;
     if (lk) blanks(); if (FI) FI.begin(); if (FA) FA.begin();
+    PTS.length = ALLM.length = 0;
     sc.traverse(function (o) {
-      if (!o.isMesh || !o.geometry) return;
+      if (!o.isMesh || !o.geometry) { if (o.isPoints && o.material) PTS.push(o); return; } if (o.frustumCulled && !o.isInstancedMesh) ALLM.push(o);
       var mm = o.material; if (!mm) return; if (FI && lk) FI.see(o); if (FA) FA.see(o);
       if (Array.isArray(mm)) for (var i = 0; i < mm.length; i++) one(o, mm[i], flip); else one(o, mm, flip);
     });
@@ -804,7 +859,7 @@
     SOL.push(m); if (o.material === m) BU.all.push(o);
     if (s.K && s.K.key === 'eye' && !(o.userData && o.userData.head)) EYES.push(o);
     if (s.K && s.K.key === 'skin' && FSIM.test(SIM) && !(o.userData && o.userData.head)) { var bs = o.geometry.boundingSphere; if (!bs) { o.geometry.computeBoundingSphere(); bs = o.geometry.boundingSphere; } if (bs.radius > 20) SKN.push(o); }
-    if (s.K && s.K.d.ax && look()) wantAxis(o.geometry, nameOf(o), s.K.key);
+    if (s.K && look()) if (s.K.d.ax) wantAxis(o.geometry, nameOf(o), s.K.key); else if (s.K.d.rad && !o.geometry.attributes.aC) wantAxis(o.geometry, '', 'rad');
   }
   var SOLID = WIN ? 0.79 : 0.995;                      // around organs that are drawn as windows, a nearly solid part is solid
   function solidNow(m) { return !!(m.userData && typeof m.userData.solid === 'function' && m.userData.solid()); }      // a simulator's own word on it
@@ -814,9 +869,9 @@
     if (!ON || sc !== mainScene() || (r.getRenderTarget && r.getRenderTarget())) return false;
     if (!findT() && look()) return false;
     var t = performance.now();
-    if ((dirty && t - scanT > 90) || t - scanT > 700 || wasLook !== look()) {
+    if ((dirty && t - scanT > 90) || t - scanT > (PC.going ? 4000 : 700) || wasLook !== look()) {      // (while the model is moved only when there is something new: a look at 1,500 parts is a hitch on a phone)
       dirty = false; scanT = t;
-      try { if (r.capabilities && r.capabilities.getMaxAnisotropy) aniso = Math.min(4, r.capabilities.getMaxAnisotropy() || 1); GAMMA = !!(T && +T.REVISION < 140 && r.outputEncoding !== undefined && r.outputEncoding !== 3001); } catch (e) {}
+      try { if (r.capabilities && r.capabilities.getMaxAnisotropy) aniso = Math.min(TOUCH ? 4 : 8, r.capabilities.getMaxAnisotropy() || 1); GAMMA = !!(T && +T.REVISION < 140 && r.outputEncoding !== undefined && r.outputEncoding !== 3001); } catch (e) {}
       scan(sc, r);
     }
     // parts that are fully solid right now are handed over as solid, for this picture only. So is a body that has been cut
@@ -863,12 +918,12 @@
   // from the copied depth, and it fades wherever the finished picture differs from the copy, which is exactly where
   // something was painted over the solid surface afterwards (a see-through rib cage, a lung drawn without depth, a glow).
   // Switches: localStorage anat.r3d.ao = "off", or ?ao=0 in the address.
-  var AO = {off: /[?&]ao=0\b/.test(Q) || ls('anat.r3d.ao') === 'off' || CFG.ao === 0, bad: false, rt: null, w: 0, h: 0, fresh: false, n: 0};
+  var AO = {off: /[?&]ao=0\b/.test(Q) || ls('anat.r3d.ao') === 'off' || CFG.ao === 0, bad: false, rt: null, w: 0, h: 0, fresh: false, n: 0, show: /[?&]ao=show\b/.test(Q) ? 1 : 0, plain: false};
   var OLD = false;                                     // three.js before its color management (r152): the brain's r128
   var FS_V = 'varying vec2 vUv;\nvoid main() { vUv = uv; gl_Position = vec4( position.xy, 0.0, 1.0 ); }';
   var G_UP = 'float r3up( vec3 e ) { return dot( e, vec3( 1.0, 0.00392156863, 0.0000153787005 ) ); }\n';
-  var AO_F = 'uniform highp sampler2D tD;\nuniform mat4 uPI;\nuniform vec4 uA;\nuniform vec4 uR;\nuniform vec2 uPx;\nvarying vec2 vUv;\n' +
-    'float dep( vec2 u ) { return texture2D( tD, u ).x; }\n' +
+  var AO_F = 'uniform highp sampler2D tD;\nuniform mat4 uPI;\nuniform vec4 uA;\nuniform vec4 uR;\nuniform vec2 uPx;\nuniform vec4 uSc;\nvarying vec2 vUv;\n' +
+    'float dep( vec2 u ) { return texture2D( tD, u * uSc.xy ).x; }\n' +
     'vec2 mid( vec2 u ) { return ( floor( u / uPx ) + 0.5 ) * uPx; }\n' +
     'vec3 vpos( vec2 u, float d ) { vec4 v = uPI * vec4( u * 2.0 - 1.0, d * 2.0 - 1.0, 1.0 ); return v.xyz / v.w; }\n' +
     'vec3 pk( float v ) { vec3 e = fract( v * vec3( 1.0, 255.0, 65025.0 ) ); e.xy -= e.yz * 0.00392156863; return e; }\n' +
@@ -903,33 +958,44 @@
     '  A = mix( 1.0, A, 1.0 - smoothstep( 2.0, 4.0, ( zf - z ) / ( span * 2.0 * uPx.y ) ) );\n' +
     '  gl_FragColor = vec4( A, pk( min( z / uA.z, 0.99999 ) ) );\n' +
     '}\n';
-  var BL_F = 'uniform sampler2D tA;\nuniform vec2 uDir;\nvarying vec2 vUv;\n' + G_UP +
+  var BL_F = 'uniform sampler2D tA;\nuniform vec2 uDir;\nuniform vec2 uHf;\nuniform vec4 uSc;\nvarying vec2 vUv;\n' + G_UP +
+    'vec4 at( vec2 u ) { return texture2D( tA, clamp( u, uHf, 1.0 - uHf ) * uSc.zw ); }\n' +
     'void main() {\n' +
-    '  vec4 c = texture2D( tA, vUv ); float k = r3up( c.gba ), s = c.r, w = 1.0;\n' +
+    '  vec4 c = at( vUv ); float k = r3up( c.gba ), s = c.r, w = 1.0;\n' +
     '  for ( int i = 1; i <= 4; i ++ ) {\n' +
     '    float fi = float( i ), g = exp( - fi * fi * 0.09 ), tol = k * ( 0.004 + 0.0025 * fi );\n' +
-    '    vec4 t = texture2D( tA, vUv + uDir * fi ); float q = g * max( 0.0, 1.0 - abs( r3up( t.gba ) - k ) / tol ); s += t.r * q; w += q;\n' +
-    '    t = texture2D( tA, vUv - uDir * fi ); q = g * max( 0.0, 1.0 - abs( r3up( t.gba ) - k ) / tol ); s += t.r * q; w += q;\n' +
+    '    vec4 t = at( vUv + uDir * fi ); float q = g * max( 0.0, 1.0 - abs( r3up( t.gba ) - k ) / tol ); s += t.r * q; w += q;\n' +
+    '    t = at( vUv - uDir * fi ); q = g * max( 0.0, 1.0 - abs( r3up( t.gba ) - k ) / tol ); s += t.r * q; w += q;\n' +
     '  }\n' +
     '  gl_FragColor = vec4( s / w, c.gba );\n' +
     '}\n';
-  var OUT_F = 'uniform sampler2D tC;\nuniform highp sampler2D tD;\nuniform highp sampler2D tD2;\nuniform sampler2D tS;\nuniform float uK;\nuniform sampler2D tA;\nuniform mat4 uPI;\nuniform vec4 uA;\nuniform vec2 uAp;\nuniform vec4 uS;\nvarying vec2 vUv;\n' + G_UP +
+  var OUT_F = 'uniform float uOp;\nuniform sampler2D tC;\nuniform highp sampler2D tD;\nuniform highp sampler2D tD2;\nuniform sampler2D tS;\nuniform float uK;\nuniform sampler2D tA;\nuniform mat4 uPI;\nuniform vec4 uA;\nuniform vec2 uAp;\nuniform vec4 uS;\nuniform vec4 uSc;\nuniform vec4 uN;\nvarying vec2 vUv;\n' + G_UP +
+    // drawn smaller than the screen (section 14): brought to full size by a curve through 16 points instead of 4, which keeps edges crisp
+    'vec3 crisp( vec2 p ) {\n' +
+    '  vec2 c = floor( p - 0.5 ) + 0.5, f = p - c, a = f * ( -0.5 + f * ( 1.0 - 0.5 * f ) ), b = f * ( 0.5 + f * ( 2.0 - 1.5 * f ) ), e = f * f * ( 0.5 * f - 0.5 ), m = 1.0 - a - e;\n' +
+    '  vec2 hi = uN.xy - 0.5, tm = min( c + b / m, hi ) * uN.zw, t0 = max( c - 1.0, 0.5 ) * uN.zw, t3 = min( c + 2.0, hi ) * uN.zw;\n' +
+    '  vec4 r = vec4( texture2D( tC, tm ).rgb, 1.0 ) * ( m.x * m.y ) + vec4( texture2D( tC, vec2( tm.x, t0.y ) ).rgb, 1.0 ) * ( m.x * a.y ) + vec4( texture2D( tC, vec2( t0.x, tm.y ) ).rgb, 1.0 ) * ( a.x * m.y )\n' +
+    '    + vec4( texture2D( tC, vec2( t3.x, tm.y ) ).rgb, 1.0 ) * ( e.x * m.y ) + vec4( texture2D( tC, vec2( tm.x, t3.y ) ).rgb, 1.0 ) * ( m.x * e.y );\n' +
+    '  return clamp( r.rgb / r.a, 0.0, 1.0 );\n' +
+    '}\n' +
     'void main() {\n' +
-    '  vec4 c = texture2D( tC, vUv ); gl_FragDepth = texture2D( tD, vUv ).x;\n' +
-    '  float ao = 1.0, d = texture2D( tD2, vUv ).x;\n' +
+    '  vec2 pt = uSc.x < 1.0 ? ( floor( vUv * uN.xy ) + 0.5 ) * uN.zw : vUv;\n' +
+    '  vec4 c = texture2D( tC, pt ), sh = c; if ( uSc.x < 1.0 ) sh.rgb = crisp( vUv * uN.xy ); gl_FragDepth = texture2D( tD, pt ).x;\n' +
+    '  float ao = 1.0, d = texture2D( tD2, pt ).x;\n' +
     '  if ( d < 0.999999 && d >= 0.05 ) {\n' +
     '    vec4 v = uPI * vec4( vUv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0 ); float k = min( - v.z / v.w / uA.z, 0.99999 );\n' +
     '    vec2 f = vUv / uAp - 0.5, b = ( floor( f ) + 0.5 ) * uAp; f = fract( f );\n' +
-    '    vec4 t00 = texture2D( tA, b ), t10 = texture2D( tA, b + vec2( uAp.x, 0.0 ) ), t01 = texture2D( tA, b + vec2( 0.0, uAp.y ) ), t11 = texture2D( tA, b + uAp );\n' +
+    '    vec2 b1 = min( b + uAp, 1.0 - 0.5 * uAp ) * uSc.zw; b = max( b, 0.5 * uAp ) * uSc.zw;\n' +
+    '    vec4 t00 = texture2D( tA, b ), t10 = texture2D( tA, vec2( b1.x, b.y ) ), t01 = texture2D( tA, vec2( b.x, b1.y ) ), t11 = texture2D( tA, b1 );\n' +
     '    vec4 wq = vec4( ( 1.0 - f.x ) * ( 1.0 - f.y ), f.x * ( 1.0 - f.y ), ( 1.0 - f.x ) * f.y, f.x * f.y ) + 0.01;\n' +
     '    wq *= max( vec4( 0.0 ), 1.0 - abs( vec4( r3up( t00.gba ), r3up( t10.gba ), r3up( t01.gba ), r3up( t11.gba ) ) - k ) / ( k * 0.005 ) );\n' +
     '    float sw = wq.x + wq.y + wq.z + wq.w;\n' +
     '    ao = mix( 1.0, dot( wq, vec4( t00.r, t10.r, t01.r, t11.r ) ) / max( sw, 0.00001 ), smoothstep( 0.0, 0.04, sw ) );\n' +
-    '    if ( uK > 0.5 ) ao = mix( ao, 1.0, smoothstep( 0.03, 0.2, distance( c.rgb, texture2D( tS, vUv ).rgb ) ) );\n' +
+    '    if ( uK > 0.5 ) ao = mix( ao, 1.0, smoothstep( 0.03, 0.2, distance( c.rgb, texture2D( tS, pt ).rgb ) ) );\n' +
     '  }\n' +
     // on pale tissue (tendon, bone, fat) light is thrown to and fro in a crease, so it stays lighter there
     '  vec3 e = uS.xyz * ( 1.0 - 0.5 * smoothstep( 0.35, 0.72, dot( c.rgb, vec3( 0.3, 0.6, 0.1 ) ) ) );\n' +
-    '  gl_FragColor = uS.w > 0.5 ? vec4( vec3( ao ), 1.0 ) : vec4( c.rgb * pow( vec3( ao ), e ), c.a );\n' +
+    '  gl_FragColor = uS.w > 0.5 ? vec4( vec3( ao ), 1.0 ) : vec4( sh.rgb * pow( vec3( ao ), e ), max( c.a, uOp ) );\n' +
     '}\n';
   function aoDrop() {
     if (AO.rt) { try { AO.rt.dispose(); if (AO.rt.depthTexture) AO.rt.depthTexture.dispose(); AO.a.dispose(); AO.b.dispose(); if (AO.snap) { AO.snap.dispose(); AO.snap.depthTexture.dispose(); } } catch (e) {} }
@@ -937,15 +1003,15 @@
   }
   function aoMake(r, w, h) {
     aoDrop(); OLD = +T.REVISION < 152;
-    var ca = r.getContext().getContextAttributes() || {}, st = !!ca.stencil, hw = Math.max(1, w >> 1), hh = Math.max(1, h >> 1);
+    var ca = r.getContext().getContextAttributes() || {}, aa = ca.antialias || r.domElement.__r3dAA, st = !!ca.stencil, hw = Math.max(1, w >> 1), hh = Math.max(1, h >> 1);
     var dt = new T.DepthTexture(w, h); dt.type = st ? T.UnsignedInt248Type : T.UnsignedIntType; dt.format = st ? T.DepthStencilFormat : T.DepthFormat;
-    var ro = {depthBuffer: true, stencilBuffer: st, depthTexture: dt, format: T.RGBAFormat, type: T.UnsignedByteType, minFilter: T.NearestFilter, magFilter: T.NearestFilter, generateMipmaps: false}, rt;
+    var ro = {depthBuffer: true, stencilBuffer: st, depthTexture: dt, format: T.RGBAFormat, type: T.UnsignedByteType, minFilter: T.LinearFilter, magFilter: T.LinearFilter, generateMipmaps: false}, rt;      // (smooth lookups only matter when it is brought to size, section 14)
     if (OLD) {                         // the brain's older three.js: its own kind of smooth-edged target, and colors are written as they are
-      rt = ca.antialias && T.WebGLMultisampleRenderTarget ? new T.WebGLMultisampleRenderTarget(w, h, ro) : new T.WebGLRenderTarget(w, h, ro);
+      rt = aa && T.WebGLMultisampleRenderTarget ? new T.WebGLMultisampleRenderTarget(w, h, ro) : new T.WebGLRenderTarget(w, h, ro);
       if (rt.isWebGLMultisampleRenderTarget) rt.samples = 4;
       if (r.outputEncoding !== undefined) rt.texture.encoding = r.outputEncoding;
     } else {
-      ro.samples = ca.antialias ? 4 : 0; ro.colorSpace = r.outputColorSpace; ro.internalFormat = 'RGBA8';
+      ro.samples = aa ? 4 : 0; ro.colorSpace = r.outputColorSpace; ro.internalFormat = 'RGBA8';
       rt = new T.WebGLRenderTarget(w, h, ro);
       rt.isXRRenderTarget = true;      // three.js then writes the same finished screen colors into it as it does on the screen itself
     }
@@ -969,11 +1035,11 @@
       var m = new T.ShaderMaterial({name: name, vertexShader: FS_V, fragmentShader: fs, uniforms: u, depthTest: !!depth, depthWrite: !!depth, toneMapped: false});
       m.blending = T.NoBlending; if (depth) m.depthFunc = T.AlwaysDepth; return m;
     }
-    AO.uPI = {value: new T.Matrix4()}; AO.uA = {value: new T.Vector4()};
+    AO.uPI = {value: new T.Matrix4()}; AO.uA = {value: new T.Vector4()}; AO.uSc = {value: new T.Vector4(1, 1, 1, 1)}; AO.uN = {value: new T.Vector4(1, 1, 1, 1)};
     AO.mAO = mat('r3dAO', '#define TAPS ' + (touch ? 9 : 13) + '\n#define TURNS ' + (touch ? '5.0' : '7.0') + '\n' + AO_F,
-      {tD: {value: null}, uPI: AO.uPI, uA: AO.uA, uR: {value: new T.Vector4(0.035, 0.15, 5.0, (CFG.aoK || 1.0) * 1.8)}, uPx: {value: new T.Vector2()}});
-    AO.mBl = mat('r3dBlur', BL_F, {tA: {value: null}, uDir: {value: new T.Vector2()}});
-    AO.mOut = mat('r3dOut', OUT_F, {tC: {value: null}, tD: {value: null}, tD2: {value: null}, tS: {value: null}, uK: {value: 0}, tA: {value: null}, uPI: AO.uPI, uA: AO.uA, uAp: {value: new T.Vector2()}, uS: {value: new T.Vector4(1.0, 1.3, 1.45, /[?&]ao=show\b/.test(Q) ? 1 : 0)}}, true);
+      {tD: {value: null}, uPI: AO.uPI, uA: AO.uA, uSc: AO.uSc, uR: {value: new T.Vector4(0.035, 0.15, 5.0, (CFG.aoK || 1.0) * 1.8)}, uPx: {value: new T.Vector2()}});
+    AO.mBl = mat('r3dBlur', BL_F, {tA: {value: null}, uDir: {value: new T.Vector2()}, uHf: {value: new T.Vector2()}, uSc: AO.uSc});
+    AO.mOut = mat('r3dOut', OUT_F, {tC: {value: null}, tD: {value: null}, tD2: {value: null}, tS: {value: null}, uK: {value: 0}, tA: {value: null}, uOp: {value: 1}, uPI: AO.uPI, uA: AO.uA, uSc: AO.uSc, uN: AO.uN, uAp: {value: new T.Vector2()}, uS: {value: new T.Vector4()}}, true);
     var g = new T.BufferGeometry();
     g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array([0, 0, 2, 0, 0, 2]), 2));
     AO.mesh = new T.Mesh(g, AO.mAO); AO.mesh.frustumCulled = false; AO.scene = new T.Scene(); AO.scene.add(AO.mesh); AO.cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -991,12 +1057,14 @@
     var gl = r.getContext(), rd = gl.getParameter(gl.READ_FRAMEBUFFER_BINDING), dr = gl.getParameter(gl.DRAW_FRAMEBUFFER_BINDING);
     if (dr !== AO.mainFb) return false;                  // not our target (a simulator drawing into its own from a callback)
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, dr); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, to || AO.snapFb);
-    gl.blitFramebuffer(0, 0, AO.w, AO.h, 0, 0, AO.w, AO.h, bits, gl.NEAREST);
+    gl.blitFramebuffer(0, 0, AO.bw, AO.bh, 0, 0, AO.bw, AO.bh, bits, gl.NEAREST);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, rd); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, dr);
     return true;
   }
+  function point(cam, h) { return /[?&]line=0\b/.test(Q) ? 0 : WIDE * (cam.isPerspectiveCamera ? 1 : -1) / Math.abs(cam.projectionMatrix.elements[5]) / h; }      // half the width of the thinnest line, one unit in front of the camera (below 0: at any distance)
   function aoOk(r, sc, cam) {
-    if (AO.off || AO.bad || !T || +T.REVISION < 120 || !look() || !T.DepthTexture) return false;
+    AO.plain = AO.off || !look();                         // without the shading, only for the smooth edges the canvas does not have (section 10)
+    if (AO.plain && !(r.domElement && r.domElement.__r3dAA) || AO.bad || !T || +T.REVISION < 120 || !T.DepthTexture) return false;
     if (!r.capabilities || !r.capabilities.isWebGL2 || r.autoClear === false || sc.overrideMaterial) return false;
     if (!cam || !(cam.isPerspectiveCamera || cam.isOrthographicCamera) || (r.xr && r.xr.isPresenting)) return false;
     if (!AO.v4) { AO.v4 = new T.Vector4(); AO.v2b = new T.Vector2(); }
@@ -1008,18 +1076,24 @@
     var sz = r.getDrawingBufferSize(AO.v2 || new T.Vector2()), w = sz.x | 0, h = sz.y | 0;
     if (w < 32 || h < 32) return inner.apply(self, args);
     if (!AO.rt || AO.w !== w || AO.h !== h) aoMake(r, w, h);
-    var raw = inner, info = r.info, ar = info.autoReset, out;
+    var raw = inner, info = r.info, ar = info.autoReset, out, k = pace(r, cam, w, h), gs = r.getDrawingBufferSize, dots = null;
+    // the part of the drawing space this picture uses (section 14), and a rim of empty points around it for whoever looks beside it
+    var ws = k < 1 ? Math.max(32, Math.round(w * k / 2) * 2) : w, hs = k < 1 ? Math.max(32, Math.round(h * k / 2) * 2) : h, aw = Math.max(1, ws >> 1), ah = Math.max(1, hs >> 1);
+    AO.bw = AO.rt.width = Math.min(w, ws + 24); AO.bh = AO.rt.height = Math.min(h, hs + 24); AO.rt.viewport.set(0, 0, ws, hs); AO.snap && AO.snap.viewport.set(0, 0, ws, hs); AO.a.viewport.set(0, 0, aw, ah); AO.b.viewport.set(0, 0, aw, ah);
+    AO.uSc.value.set(ws / w, hs / h, aw / AO.a.width, ah / AO.a.height); AO.uN.value.set(ws, hs, 1 / w, 1 / h); AO.k = ws / w;
     // a plain background color has to arrive in the off-screen copy as the screen color it is
     var bg = sc.background, cc = null, ca = 1;
     var fix = !OLD && r.outputColorSpace === 'srgb';
     if (fix && bg && bg.isColor) sc.background = AO.col.copy(bg).convertLinearToSRGB();
     else if (fix && !bg) { cc = r.getClearColor(AO.col2).clone(); ca = r.getClearAlpha(); r.setClearColor(AO.col.copy(cc).convertLinearToSRGB(), ca); }
-    var mark = AO.snapFb && !AO.noSnap && sc.children ? AO.senG : null, wn = mark && WIN && winOn(r, self, inner, sc, cam, w, h);
+    var plain = AO.plain, mark = AO.snapFb && !AO.noSnap && sc.children && !plain ? AO.senG : null, wn = mark && WIN && winOn(r, self, inner, sc, cam, w, h, hs);
     AO.snapped = false; if (mark) { sc.children.push(mark); mark.parent = sc; }
     if (AO.fresh) { var gl0 = r.getContext(), ne = 0; while (gl0.getError() && ++ne < 20); }      // old errors of something else must not count against the new buffers
-    r.setRenderTarget(AO.rt);
+    r.setRenderTarget(AO.rt); PXU.value = point(cam, hs) * Math.max(1, r.getPixelRatio() * AO.k / 2);      // (as wide on the screen with 3 points for each step of the page as with 2)
+    if (ws < w) { r.getDrawingBufferSize = function (v) { return v.set(ws, hs); }; dots = dotsTo(AO.k); }
     try { out = inner.apply(self, args); }
     finally {
+      if (ws < w) { r.getDrawingBufferSize = gs; dotsBack(dots); }
       if (mark) { var mi = sc.children.lastIndexOf(mark); if (mi >= 0) sc.children.splice(mi, 1); mark.parent = null; }
       if (wn) winOff(sc);
       r.setRenderTarget(null); if (fix && bg && bg.isColor) sc.background = bg; else if (cc) r.setClearColor(cc, ca);
@@ -1028,13 +1102,15 @@
     info.autoReset = false;
     try {
       var P = cam.projectionMatrix.elements, far = cam.far || 1000;
-      AO.uPI.value.copy(cam.projectionMatrixInverse); AO.uA.value.set(2 / P[5], cam.isOrthographicCamera ? 1 : 0, far, h / w);
-      var u = AO.mAO.uniforms; u.tD.value = sd; u.uPx.value.set(1 / w, 1 / h);
+      AO.uPI.value.copy(cam.projectionMatrixInverse); AO.uA.value.set(2 / P[5], cam.isOrthographicCamera ? 1 : 0, far, hs / ws);
+      var u = AO.mAO.uniforms; u.tD.value = sd; u.uPx.value.set(1 / ws, 1 / hs);
+      if (!plain) {
       AO.mesh.material = AO.mAO; r.setRenderTarget(AO.a); raw.call(r, AO.scene, AO.cam);
-      u = AO.mBl.uniforms; AO.mesh.material = AO.mBl;
-      u.tA.value = AO.a.texture; u.uDir.value.set(1 / AO.a.width, 0); r.setRenderTarget(AO.b); raw.call(r, AO.scene, AO.cam);
-      u.tA.value = AO.b.texture; u.uDir.value.set(0, 1 / AO.a.height); r.setRenderTarget(AO.a); raw.call(r, AO.scene, AO.cam);
-      u = AO.mOut.uniforms; u.tC.value = AO.rt.texture; u.tD.value = AO.rt.depthTexture; u.tD2.value = sd; u.tS.value = AO.snapped ? AO.snap.texture : AO.rt.texture; u.uK.value = AO.snapped ? 1 : 0; u.tA.value = AO.a.texture; u.uAp.value.set(1 / AO.a.width, 1 / AO.a.height);
+      u = AO.mBl.uniforms; AO.mesh.material = AO.mBl; u.uHf.value.set(0.5 / aw, 0.5 / ah);
+      u.tA.value = AO.a.texture; u.uDir.value.set(1 / aw, 0); r.setRenderTarget(AO.b); raw.call(r, AO.scene, AO.cam);
+      u.tA.value = AO.b.texture; u.uDir.value.set(0, 1 / ah); r.setRenderTarget(AO.a); raw.call(r, AO.scene, AO.cam);
+      }
+      u = AO.mOut.uniforms; if (plain) u.uS.value.set(0, 0, 0, 0); else u.uS.value.set(1.0, 1.3, 1.45, AO.show); u.tC.value = AO.rt.texture; u.tD.value = AO.rt.depthTexture; u.tD2.value = sd; u.tS.value = AO.snapped ? AO.snap.texture : AO.rt.texture; u.uK.value = AO.snapped ? 1 : 0; u.uOp.value = bg || r.getClearAlpha() >= 1 ? 1 : 0; u.tA.value = AO.a.texture; u.uAp.value.set(1 / aw, 1 / ah);
       AO.mesh.material = AO.mOut; r.setRenderTarget(null); raw.call(r, AO.scene, AO.cam);
       AO.n++;
       if (AO.fresh) {                                      // first picture with new buffers: did everything build and draw?
@@ -1044,12 +1120,66 @@
         if (bad) throw new Error('depth shading could not be drawn');
       }
     } catch (e) {
-      AO.bad = true; try { console.warn('real3d: depth shading switched off', e); } catch (x) {}
+      if (SH.up) sharpEnd(r, true); else AO.bad = true;    // (with full sharpness: first again without that)
+      try { console.warn('real3d: depth shading ' + (AO.bad ? 'switched off' : 'back to 2 points'), e); } catch (x) {}
       r.setRenderTarget(null); info.autoReset = ar; aoDrop();
       return inner.apply(self, args);
     } finally { info.autoReset = ar; }
     return out;
   }
+  // ---------------------------------------------------------------- 14. as sharp as the device can keep up with
+  // A phone that has become warm, an old tablet, a big window: the picture is drawn off screen anyway, so it can take a smaller
+  // part of that space, and the last step brings it to full size. Nothing is built anew for that, so the sharpness can follow
+  // the speed of the device from one picture to the next. (Before, the whole canvas was made smaller with the finger still
+  // down and larger again after it: blur, a stall, now and then an empty view, sharp again.) While the model is moving the
+  // picture goes down as far as it must for about 55 pictures a second; as soon as it stands still it is drawn at full
+  // sharpness. If a softer picture does not come faster, something else is slow, and it stays sharp.
+  // Switches: ?pace=0 always full, ?pace=0.6 always this share.
+  var PTS = [], PQ = (/[?&]pace=([\d.]+)/.exec(Q) || [])[1], PC = {fix: PQ === undefined ? 0 : +PQ || 1, t: -1e9, t0: 0, last: -1e9, going: false, L: [], R: 0, k: 1, ms: 0, go: null, calm: null, p: null};
+  function now14() { var t = D.timeline && D.timeline.currentTime; return typeof t === 'number' ? t : performance.now(); }      // the same for everything drawn in one picture
+  function level14(k) { return {k: k, ms: 0, no: 0, from: k, up: 0, good: 0, lock: 0, hold: 0, wait: 12000}; }
+  function judge(L, ms, t, lo, hi, slow) {
+    var was = L.ms, up = L.up, k = L.k; L.ms = L.up = 0;
+    if (was && ms > was * 0.95) { if (++L.no > 1) { L.k = L.from; L.no = 0; L.lock = t + L.wait; L.wait = Math.min(2e5, L.wait * 2); return; } } else L.no = 0;      // two steps down brought nothing
+    if (ms > slow) {
+      L.good = 0; if (t < L.lock) return;
+      if (up) { L.k = up; L.hold = t + 3e4; return; }                              // the last step up was one too many
+      if (k > lo + 0.005) { if (!L.no) L.from = k; L.ms = ms; L.k = Math.max(lo, k * Math.max(0.78, Math.min(0.94, Math.sqrt(17 / ms)))); }
+    } else if (ms < 17.9 && k < hi - 0.005 && t > L.hold) { if (++L.good > 5) { L.good = 0; L.up = k; L.k = Math.min(hi, k * 1.1); } } else L.good = 0;
+  }
+  function r14() { return AO.n > 0 && !AO.bad && !AO.off; }      // is it this file that draws?
+  function goal14() { var o = W.__X3D && W.__X3D.controls || W.__stage && W.__stage.ctl; if (o && o.target) return o.target; try { if (typeof ORB !== 'undefined' && ORB.tg) return ORB.tg; } catch (e) {} return null; }
+  function pace(r, cam, w, h) {
+    r.__r3dPace = performance.now(); if (PC.fix) return PC.k = Math.min(1, PC.fix);
+    var t = now14(), d = t - PC.t, R = r.getPixelRatio(), H = h / R, f = cam.isPerspectiveCamera ? cam.fov * Math.PI / 360 : 0.3, p = cam.position, q = cam.quaternion, px = 0, L, g; PC.t = t; if (!PC.t0) PC.t0 = t;
+    if (R !== PC.R) {                                    // how far each level may go, in screen points: 2 are as sharp as before, a phone can show 3
+      PC.R = R; PC.lo = R >= 1.9 ? 1.25 / R : R > 1 ? Math.max(0.7, 1.05 / R) : 0.72; PC.hi = R > 2.05 ? 2 / R : 1; PC.clo = R > 2.05 ? 1.8 / R : R >= 1.9 ? 0.8 : 1;
+      PC.go = level14(Math.max(PC.lo, Math.min(PC.hi, +ss('anat.pace') / R || PC.hi))); PC.calm = level14(1);
+    }
+    var o = goal14() || {x: p.x * 0.5, y: p.y * 0.5, z: p.z * 0.5}, far = Math.max(0.1, Math.sqrt(Math.pow(p.x - o.x, 2) + Math.pow(p.y - o.y, 2) + Math.pow(p.z - o.z, 2))), was = PC.p;
+    if (was) px = Math.max(                              // by how many points has the picture turned, come closer or slid since the last one?
+      Math.acos(Math.min(1, Math.abs(q.x * was[0] + q.y * was[1] + q.z * was[2] + q.w * was[3]))) * H, Math.abs(far - was[7]) / far * H * 0.5,
+      Math.sqrt(Math.pow(o.x - was[4], 2) + Math.pow(o.y - was[5], 2) + Math.pow(o.z - was[6], 2)) / far * H * 0.5 / Math.tan(f));
+    PC.p = [q.x, q.y, q.z, q.w, o.x, o.y, o.z, far];
+    if (px > 0.3) PC.last = t; g = t - PC.last < 160; if (g !== PC.going) { PC.going = g; PC.L.length = 0; } L = g ? PC.go : PC.calm;
+    if (d > 0 && d < 260 && !D.hidden && t - PC.t0 > (g ? 1500 : 5000)) {
+      PC.L.push(d);
+      if (PC.L.length >= (g ? 10 : 30)) {                // the two or three longest do not count: a hiccup is not a slow device
+        var a = PC.L.sort(function (x, y) { return x - y; }), n = a.length - (g ? 2 : 4), m = 0, i; for (i = 0; i < n; i++) m += a[i]; PC.ms = m /= n; PC.L = [];
+        i = L.k; if (g) judge(L, m, t, PC.lo, PC.hi, 20.5); else judge(L, m, t, PC.clo, 1, 26); if (g && L.k !== i) ss('anat.pace', String(Math.round(L.k * R * 100) / 100));
+      }
+    }
+    if (g && L.k < PC.calm.k) rest14();
+    return PC.k = L.k;
+  }
+  // simulators that only draw when something changes would keep the last moving picture: they are asked for one at rest
+  function rest14() { if (!PC.tm) PC.tm = setTimeout(function () { PC.tm = 0; if (now14() - PC.last < 170) rest14(); else if (PC.going) poke(); }, 190); }
+  // points (blood cells, smoke) are sized in points of the screen: in a smaller picture they have to be smaller as well
+  function dotsTo(k) {
+    var a = []; for (var i = 0; i < PTS.length; i++) { var m = PTS[i].material, u = m.uniforms; if (!shown(PTS[i])) continue; if (m.isPointsMaterial) { a.push(m, null, m.size); m.size *= k; } else if (u && u.uPx && typeof u.uPx.value === 'number') { a.push(u.uPx, 1, u.uPx.value); u.uPx.value *= k; } }
+    return a;
+  }
+  function dotsBack(a) { for (var i = a.length - 3; i >= 0; i -= 3) if (a[i + 1]) a[i].value = a[i + 2]; else a[i].size = a[i + 2]; }
   // ---------------------------------------------------------------- 8. the body around the organs
   // Kidney, digestive, vessels and hormones show what they are about inside a body that they draw as gray glass, so that it
   // hides nothing. Here that body is solid, with its real surface, and opens like a window only where a part of it lies in
@@ -1065,7 +1195,7 @@
   var winM1 = null, winM2 = null, winMg = null, winSc = null, winTw = null, winWall = null, winGo = null, winNo = null, winV = null, COVER = {skin: 1, fat: 1};      // skin and fat never open a window
   function shown(o) { for (; o; o = o.parent) if (!o.visible) return false; return true; }
   function blend(m) { m.transparent = false; m.blending = T.CustomBlending; m.blendSrc = T.SrcAlphaFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendSrcAlpha = T.OneFactor; m.blendDstAlpha = T.OneMinusSrcAlphaFactor; }
-  function winOn(r, self, inner, sc, cam, w, h) {
+  function winOn(r, self, inner, sc, cam, w, h, hs) {
     var i, o, m, s, u, g, w1 = 0, k, L = []; if (!cam.isPerspectiveCamera) return false; winN++; if (!winV) winV = new T.Vector3();
     for (i = 0; i < CTX.length + BU.on.length; i++) {
       o = i < CTX.length ? CTX[i] : BU.on[i - CTX.length]; m = o.material; s = m && m.__r3d; if (!s || !s.K || o.__r3dH === BU.n || !shown(o)) continue; k = WIN[s.K.key]; if (!k) continue;
@@ -1103,7 +1233,7 @@
       m = winSc.overrideMaterial = new T.MeshBasicMaterial({side: T.DoubleSide}); m.colorWrite = false; m.name = 'r3dStand';
       // vessels of the vessel simulator are drawn around their center line with the width they have right now (tube)
       m.onBeforeCompile = tube;
-      winMg = new T.ShaderMaterial({name: 'r3dMerge', vertexShader: FS_V, fragmentShader: 'uniform highp sampler2D tD;\nvarying vec2 vUv;\nvoid main() { gl_FragDepth = texture2D( tD, vUv ).x; gl_FragColor = vec4( 0.0 ); }\n', uniforms: {tD: {value: null}}, toneMapped: false}); winMg.blending = T.NoBlending; winMg.colorWrite = false;
+      winMg = new T.ShaderMaterial({name: 'r3dMerge', vertexShader: FS_V, fragmentShader: 'uniform highp sampler2D tD;\nvarying vec2 vUv;\nuniform vec4 uSc;\nvoid main() { gl_FragDepth = texture2D( tD, vUv * uSc.xy ).x; gl_FragColor = vec4( 0.0 ); }\n', uniforms: {tD: {value: null}, uSc: AO.uSc}, toneMapped: false}); winMg.blending = T.NoBlending; winMg.colorWrite = false;
     }
     function inside(rr, scene, c) {                      // draw into the copy, in the middle of the main picture
       var was = rr.getRenderTarget(), ac = rr.autoClear, ar = rr.info.autoReset; rr.autoClear = false; rr.info.autoReset = false;
@@ -1123,15 +1253,20 @@
       winMg.uniforms.tD.value = AO.rt.depthTexture; var mm = AO.mesh.material; AO.mesh.material = winMg;
       try { inside(rr, AO.scene, AO.cam); } finally { AO.mesh.material = mm; }
     };
-    winU.d.value = AO.snap.depthTexture; var rw = Math.max(4, h * 0.009); winU.p.value = [1 / w, 1 / h, rw, Math.min(WTAPS, Math.max(8, Math.round(rw)))];       // how wide the soft rim of a window is, and with how many looks around it is found
+    winU.d.value = AO.snap.depthTexture; var rw = Math.max(4, hs * 0.009); winU.p.value = [1 / w, 1 / h, rw, Math.min(WTAPS, Math.max(8, Math.round(rw)))];       // how wide the soft rim of a window is, and with how many looks around it is found
     winTw.children = L; sc.children.push(winM1, winM2, winTw); winM1.parent = winM2.parent = winTw.parent = sc; return true;
   }
   function wall(o) {
-    if (!winWall) { winWall = new T.MeshBasicMaterial({vertexColors: true, side: T.BackSide, color: 0x8a6a6a}); winWall.name = 'r3dWall'; winWall.onBeforeCompile = tube; }
+    if (!winWall) { winWall = new T.MeshBasicMaterial({vertexColors: true, side: T.BackSide, color: 0x8a6a6a}); winWall.name = 'r3dWall'; winWall.onBeforeCompile = tube; thinly(winWall); }
     if (!own(o, '__r3dW')) { o.__r3dW = Object.create(o); o.__r3dW.children = []; o.__r3dW.material = winWall; }
     return o.__r3dW;
   }
-  function tube(sh) { sh.vertexShader = sh.vertexShader.replace(A_COMMON, A_COMMON + '\nattribute vec3 aC; attribute float aG;\n').replace('#include <begin_vertex>', '#include <begin_vertex>\nif ( aG > 0.0 ) transformed = aC + ( transformed - aC ) * aG;\n'); }
+  function tube(sh) {
+    sh.uniforms.r3dPx = PXU;
+    sh.vertexShader = sh.vertexShader.replace(A_COMMON, A_COMMON + '\nattribute vec3 aC; attribute float aG;\nuniform float r3dPx;\nvarying float vR3dW;\n').replace('#include <begin_vertex>', '#include <begin_vertex>\nif ( aG > 0.0 ) transformed = aC + ( transformed - aC ) * aG;\n#define R3D_RAD ( aG > 0.0 ? length( transformed - aC ) : 0.0 )\n')
+      .replace(A_VIEW, V_THIN.replace('objectNormal', 'normalize( normal )') + A_VIEW);
+    sh.fragmentShader = sh.fragmentShader.replace(A_COMMON, A_COMMON + '\n#undef OPAQUE\nvarying float vR3dW;\n').replace(sh.fragmentShader.indexOf(A_OUT) >= 0 ? A_OUT : A_OUT0, function (x) { return T_OUT + x; });
+  }
   function marker(order, f) {                            // draws nothing; it is there to do something at its place in the drawing order
     var g = new T.BufferGeometry(), m = new T.MeshBasicMaterial({depthTest: false, depthWrite: false}); g.setAttribute('position', new T.BufferAttribute(new Float32Array(9), 3)); m.colorWrite = false; m.name = 'r3dMark';
     var o = new T.Mesh(g, m); o.name = 'r3d mark'; o.userData.ghost = true; o.frustumCulled = false; o.renderOrder = order; o.layers.mask = -1; o.matrixAutoUpdate = false; o.onBeforeRender = f; return o;
@@ -1230,7 +1365,8 @@
   function bunchLater() { if (!BU.tick && !BU.off) BU.tick = setTimeout(bunchIdle, 60); }
   function bunchIdle() {
     BU.tick = 0; var t = performance.now(), i, c; if (BU.off) return;
-    if (!axBusy && t > BU.wait) for (i = 0; i < BU.list.length && performance.now() - t < 6; i++) if ((c = BU.list[i]).want && !c.mesh) try { if (c.fine) FI.on(); bunchMake(c); } catch (e) { return bunchDrop(e); } finally { if (c.fine && FI) FI.off(); }
+    if (!axBusy && t > BU.wait && !PC.going) for (i = 0; i < BU.list.length && performance.now() - t < 6; i++)      // (not under the finger: a new bundle is up to 5 MB for the graphics chip)
+      if ((c = BU.list[i]).want && !c.mesh) try { if (c.fine) FI.on(); bunchMake(c); } catch (e) { return bunchDrop(e); } finally { if (c.fine && FI) FI.off(); }
     for (i = 0; i < BU.list.length; i++) if (BU.list[i].want && !BU.list[i].mesh) return bunchLater();
   }
   function bunchMake(c) {                                // copy the parts of one bundle together
@@ -1333,8 +1469,9 @@
   function fineStart() {
     if (fineStart.on || !look() || SAFE || FQ === '0' || !FSIM.test(SIM) || typeof Worker === 'undefined' || typeof DecompressionStream === 'undefined' || typeof WebAssembly === 'undefined') return; fineStart.on = true;
     var c = navigator.connection; if (FQ !== '1' && (c && (c.saveData || /2g/.test(c.effectiveType || '')) || W.__lite && W.__lite.soft)) return;
-    W.__r3dFine = {base: BASE, sim: SIM, touch: TOUCH, three: function () { return T; }, poke: function () { trial(); poke(); }, changed: function () { dirty = true; poke(); }, ready: function (f) { FI = f; dirty = true; poke(); }};
-    var e = D.createElement('script'); e.src = BASE + 'fine3d.js?v=4'; e.async = true; (D.head || D.documentElement).appendChild(e);
+    W.__r3dFine = {tall: tall, base: BASE, sim: SIM, touch: TOUCH, going: function () { return PC.going; }, soft: function () { var L = PC.go; return !!(L && !PC.fix && r14() && L.k > PC.lo + 0.02 && now14() >= L.lock); },      // the picture itself can still be drawn softer
+      three: function () { return T; }, poke: function () { trial(); poke(); }, changed: function () { dirty = true; poke(); }, ready: function (f) { FI = f; dirty = true; poke(); }};
+    var e = D.createElement('script'); e.src = BASE + 'fine3d.js?v=6'; e.async = true; (D.head || D.documentElement).appendChild(e);
   }
   function fineDrop(e) { var f = FI; FI = null; try { f.off(); } catch (x) {} BU.list = BU.list.filter(function (c) { return !c.fine; }); try { console.warn('real3d: light shapes only', e); } catch (x) {} }
   // ---------------------------------------------------------------- 13. simpler shapes for what is far away
@@ -1343,8 +1480,8 @@
   var FA = null;
   function farStart() {
     if (farStart.on || /[?&]far=0\b/.test(Q) || typeof Worker === 'undefined' || typeof WebAssembly === 'undefined') return; farStart.on = true;
-    W.__r3dFar = {base: BASE, k: CFG.far, three: function () { return T || findT() && T; }, busy: function () { return look() && axBusy && performance.now() < 15000; }, poke: poke, ready: function (f) { FA = f; dirty = true; poke(); }};
-    var e = D.createElement('script'); e.src = BASE + 'far3d.js?v=1'; e.async = true; (D.head || D.documentElement).appendChild(e);
+    W.__r3dFar = {tall: tall, base: BASE, k: CFG.far, wide: /[?&]line=0\b/.test(Q) ? 0 : WIDE, thin: THIN, three: function () { return T || findT() && T; }, busy: function () { return look() && axBusy && performance.now() < 15000; }, poke: poke, ready: function (f) { FA = f; dirty = true; poke(); }};
+    var e = D.createElement('script'); e.src = BASE + 'far3d.js?v=2'; e.async = true; (D.head || D.documentElement).appendChild(e);
   }
   function farDrop(e) { var f = FA; FA = null; try { f.off(); } catch (x) {} BU.list = []; dirty = true; try { console.warn('real3d: full shapes everywhere', e); } catch (x) {} }
   // ---------------------------------------------------------------- 12. the head: ears, hair, brows, lashes
@@ -1354,46 +1491,100 @@
   function headStart(r, cam) {
     if (!headUp) {
       headUp = true; if (typeof DecompressionStream === 'undefined') return;
-      W.__r3dHead = {base: BASE, touch: TOUCH, three: function () { return T; }, poke: poke, look: look, spots: SPOTS, skin: function () { return STATE.skin; }, eye: function () { return STATE.eye; }, eyes: function () { return EYES.some(shown); }, ready: function (h) { HD = h; dirty = true; poke(); }};
-      var e = D.createElement('script'); e.src = BASE + 'head3d.js?v=6'; e.async = true; (D.head || D.documentElement).appendChild(e);
+      W.__r3dHead = {tall: tall, base: BASE, touch: TOUCH, three: function () { return T; }, poke: poke, look: look, spots: SPOTS, skin: function () { return STATE.skin; }, eye: function () { return STATE.eye; }, eyes: function () { return EYES.some(shown); }, ready: function (h) { HD = h; dirty = true; poke(); }};
+      var e = D.createElement('script'); e.src = BASE + 'head3d.js?v=7'; e.async = true; (D.head || D.documentElement).appendChild(e);
       if (STATE.skin && look()) mapFor(STATE.skin);
     }
     if (HD) try { HD.pre(r, SKN, cam); } catch (e) { HD = null; try { console.warn('real3d: head left as it is', e); } catch (x) {} }
   }
-  // ---------------------------------------------------------------- 10. full sharpness on phones (a switch for now)
-  // Phones have 3 pixels per point and the simulators draw 2 at most. With the switch on, a renderer that asks for its full
-  // sharpness gets the phone's own, as long as the phone keeps up: under about 45 pictures a second it goes back to what the
-  // simulator asked for, and stays there for this visit. Off by default until it has been tried on real phones.
-  // Switch: ?sharp=3 in the address (remembered as localStorage anat.sharp), ?sharp=0 to end it.
-  var SHARP = (function () {
+  // ---------------------------------------------------------------- 10. full sharpness on phones
+  // A phone has 3 points for each step of the page, and the simulators draw 2 at most. Once the model is there and stands still,
+  // the canvas gets the phone's own number. Section 14 says how much of it a picture uses: at most the former 2 while the
+  // model moves, all of it at rest, less where the phone cannot keep up. What it costs is memory, therefore
+  //   1. where a simulator puts nothing but the finished picture on its canvas, the canvas has no smooth edges of its own: they
+  //      are made off screen anyway (section 7). That gives back about as much as the third point takes;
+  //   2. the number of points has a limit, and nothing happens before the model has loaded;
+  //   3. a mark stands in the tab during the first seconds. If the page comes back and the mark still stands, the phone has given
+  //      up over it, and it stays at 2 points for a month. The same if it loses its graphics in that time.
+  // Detail, distances, hair and thin lines go on being measured with 2 points (tall): the same shapes, only sharper.
+  // Switches: ?sharp=0 never, ?sharp=3 even after such a failure, ?sharp=1 automatic again (kept in localStorage anat.sharp).
+  var BAD10 = 'anat.sharp.bad', TRY10 = 'anat.sharp.try', SHARP = (function () {
+    var q = (/[?&]sharp=([\d.]+)/.exec(Q) || [])[1], v;
     try {
-      var q = /[?&]sharp=([\d.]+)/.exec(Q);
-      if (q) { if (+q[1] > 2) localStorage.setItem('anat.sharp', String(Math.min(3, +q[1]))); else localStorage.removeItem('anat.sharp'); }
+      if (q !== undefined) { if (+q > 2 || +q === 0) localStorage.setItem('anat.sharp', String(Math.min(3, +q))); else localStorage.removeItem('anat.sharp'); if (+q) localStorage.removeItem(BAD10); }
+      var t = +sessionStorage.getItem(TRY10) || 0, now = Date.now(); sessionStorage.removeItem(TRY10); if (t && now - t < 6e5) localStorage.setItem(BAD10, String(now));
+      v = localStorage.getItem('anat.sharp'); if (v !== null && (+v > 2 || +v === 0)) return +v;
+      if (now - (+localStorage.getItem(BAD10) || 0) < 2592e6) return 0;
     } catch (e) {}
-    var v = +ls('anat.sharp') || 0; return v > 2 ? Math.min(3, v) : 0;
+    return TOUCH && W === W.top ? 3 : 0;                 // (not in frames, where a page may end several simulators at once)
   })();
-  var SH = {slow: !!ss('anat.sharp.slow'), n: 0, acc: 0, last: 0};
-  function sharpTop() {                                  // the most this screen can show, within a memory limit
-    if (!SHARP || SH.slow || !look()) return 0;
-    var d = W.devicePixelRatio || 1; if (d < 2.05) return 0;
-    return Math.min(d, SHARP, Math.sqrt(3.4e6 / Math.max(1, W.innerWidth * W.innerHeight)));
+  function tall(r) { var p = r.getPixelRatio(); return r.domElement.height * (p > 2 ? 2 / p : 1); }      // the height of the picture, with at most 2 points for each step of the page
+  function sharpTop(r) {                                 // the most this screen can show, within the limit
+    var d = W.devicePixelRatio || 1; if (!SHARP || SH.no || d < 2.05 || !T) return 0;
+    var s = r.getSize(SH.v || (SH.v = new T.Vector2())); return Math.min(d, SHARP, Math.sqrt(2.4e6 / Math.max(1, s.x * s.y)));
   }
   function sharpSet(r, st) {                             // st.asked is what the simulator wants; full sharpness is 2 there
-    var top = st.asked >= 1.99 ? sharpTop() : 0, want = top > st.asked ? top : st.asked;
+    var top = SH.up && st.asked >= 1.99 && look() ? sharpTop(r) : 0, want = top > st.asked + 0.2 ? top : st.asked;
     if (Math.abs(want - r.getPixelRatio()) >= 0.01) st.set.call(r, want);
   }
-  function sharpTick(r, st) {                            // one main picture was drawn: is the phone keeping up?
-    if (lite()) return;
-    var t = performance.now(), dt = t - SH.last; SH.last = t;
-    if (r.getPixelRatio() <= st.asked + 0.01) { SH.n = SH.acc = 0; if (t - (st.t || 0) > 1000) { st.t = t; sharpSet(r, st); } return; }
-    if (dt > 250 || D.hidden) return;                    // pictures on demand, or the page was away: no measure
-    SH.acc += dt;
-    if (++SH.n >= 60) { var slow = SH.acc / SH.n > 22; SH.n = SH.acc = 0; if (slow) { SH.slow = true; ss('anat.sharp.slow', '1'); sharpSet(r, st); } }
+  function sharpTick(r, st) {                            // before each main picture
+    if (!SHARP || SH.no || lite()) return;
+    var t = performance.now(), dt = t - SH.last, s; SH.last = t;
+    if (SH.up) { s = r.getSize(SH.v); if (s.x * s.y !== SH.area) { SH.area = s.x * s.y; sharpSet(r, st); } return; }      // the phone was turned: as many points as fit
+    if (!SH.t0) { SH.t0 = t; if (sharpTop(r) < 2.2) { SH.no = true; return; } sharpAsk(); }
+    s = r.info.memory.textures + (r.info.programs ? r.info.programs.length : 0) * 1e4; if (s !== SH.sig) { SH.sig = s; SH.news = t; }      // still loading
+    if (dt < 250) { SH.acc += dt; if (++SH.n > 40) { SH.acc *= 0.5; SH.n *= 0.5; } }
+    if (t - SH.t0 < 4000 || t - SH.news < 1200 || PC.going || now14() - PC.last < 400 || dt < 250 && (SH.n < 20 || SH.acc / SH.n > 40)) return;
+    SH.up = true; s = r.getSize(SH.v); SH.area = s.x * s.y; sharpMark(r); sharpSet(r, st);
+  }
+  function sharpAsk() {                                  // simulators that only draw when something changes: one picture for it, when it is time
+    var n = 0; (function ask() { if (SH.up || SH.no || ++n > 60) return; if (n > 4 && !D.hidden && performance.now() - SH.last > 600) poke(); setTimeout(ask, 1000); })();
+  }
+  function sharpMark(r) {
+    var off = function () { clearTimeout(SH.tm); SH.mark = false; try { sessionStorage.removeItem(TRY10); } catch (e) {} };
+    try { sessionStorage.removeItem(TRY); sessionStorage.setItem(TRY10, String(Date.now())); } catch (e) { return; }
+    SH.mark = true; SH.tm = setTimeout(off, 15000); W.addEventListener('pagehide', off); D.addEventListener('visibilitychange', off);
+    r.domElement.addEventListener('webglcontextlost', function () { if (SH.mark) sharpEnd(r, true); });
+  }
+  function sharpEnd(r, bad) {                            // back to what the simulator asks for
+    SH.no = true; SH.up = SH.mark = false; clearTimeout(SH.tm); try { sessionStorage.removeItem(TRY10); if (bad) localStorage.setItem(BAD10, String(Date.now())); } catch (e) {}
+    if (r.__r3dSh) sharpSet(r, r.__r3dSh);
+  }
+  // the canvas of a simulator that puts nothing but the finished picture on it
+  if (TOUCH && ON && !AO.off && !lite() && /^(musculoskeletal|digestive|endocrine|renal|vascular|lungs|heart|whole)$/.test(SIM)) (function () {
+    var P = HTMLCanvasElement.prototype, get = P.getContext, done = false;
+    P.getContext = function (type, a) {
+      if (done || !a || !a.antialias || type !== 'webgl2') return get.apply(this, arguments);
+      var b = {}, k, gl; for (k in a) b[k] = a[k]; b.antialias = false; gl = get.call(this, type, b); if (gl) { done = true; this.__r3dAA = true; } return gl;
+    };
+  })();
+  // ---------------------------------------------------------------- 15. surfaces that lie close together must not flicker
+  // The depth of a point is kept in steps, and the steps are wide far from the camera and fine near its front plane. The
+  // simulators put that plane 0.05 to 1 cm in front of the eye, for close-ups. With the whole body in view, on a phone 3 to 4 m
+  // away, one step was up to 1.5 mm, and a vein on a muscle or a cut face on its organ took turns in front while the model moved.
+  // So for each picture the front plane goes to just before the nearest part that can be seen, and back after it.
+  function nearest(cam) {
+    var e = cam.matrixWorld.elements, l = Math.sqrt(e[8] * e[8] + e[9] * e[9] + e[10] * e[10]) || 1, fx = -e[8] / l, fy = -e[9] / l, fz = -e[10] / l, x = e[12], y = e[13], z = e[14], best = cam.far, stop = cam.near / 0.6, i, o, b, m, c, R, d;
+    for (i = 0; i < ALLM.length; i++) {
+      o = ALLM[i]; b = o.geometry.boundingSphere; if (!b) { o.geometry.computeBoundingSphere(); b = o.geometry.boundingSphere; if (!b) return 0; } m = o.matrixWorld.elements; c = b.center;
+      R = b.radius * Math.sqrt(Math.max(m[0] * m[0] + m[1] * m[1] + m[2] * m[2], m[4] * m[4] + m[5] * m[5] + m[6] * m[6], m[8] * m[8] + m[9] * m[9] + m[10] * m[10]));
+      d = (m[0] * c.x + m[4] * c.y + m[8] * c.z + m[12] - x) * fx + (m[1] * c.x + m[5] * c.y + m[9] * c.z + m[13] - y) * fy + (m[2] * c.x + m[6] * c.y + m[10] * c.z + m[14] - z) * fz;
+      if (!(d + R > 0)) { if (d !== d || R !== R) return 0; continue; } d -= R; if (d < best && shown(o)) { best = d; if (d <= stop) return 0; }      // (a part without a size: no guess)
+    }
+    return best * 0.6;
   }
   function draw(r, self, inner, args, sc, cam) {
+    if (!ON) return aoOk(r, sc, cam) ? aoDraw(r, self, inner, args, sc, cam) : inner.apply(self, args);
+    var nr = 0, n0 = cam && cam.near;
+    if (cam && cam.isPerspectiveCamera && (!cam.parent || cam.parent === sc) && NEARER) { cam.updateMatrixWorld(); nr = nearest(cam); if (nr > n0 * 1.2 && nr < cam.far * 0.5) { cam.near = nr; cam.updateProjectionMatrix(); } else nr = 0; }
+    try { return draw1(r, self, inner, args, sc, cam); } finally { if (nr) { cam.near = n0; cam.updateProjectionMatrix(); } }
+  }
+  var NEARER = !/[?&]near=0\b/.test(Q), TWO = null;
+  function draw1(r, self, inner, args, sc, cam) {
     var ok = aoOk(r, sc, cam); if (!BU.n++ && (WIN || !BU.off)) trial(r); if (BU.n === 3) { setTimeout(farStart, 250); setTimeout(fineStart, 900); }
-    if (!BU.off) try { bunchOn(r, sc, ok, cam); } catch (e) { bunchOff(sc); bunchDrop(e); }
+    if (!BU.off) try { bunchOn(r, sc, ok && !AO.plain, cam); } catch (e) { bunchOff(sc); bunchDrop(e); }
     if (FA) try { FA.on(r, cam); } catch (e) { farDrop(e); }
+    if (!ok) PXU.value = T && cam && r.getDrawingBufferSize && look() ? point(cam, Math.max(1, r.getDrawingBufferSize(TWO || (TWO = new T.Vector2())).y)) * Math.max(1, r.getPixelRatio() / 2) : 0;
     try { return ok ? aoDraw(r, self, inner, args, sc, cam) : inner.apply(self, args); }
     finally { if (FA) FA.off(); BU.last = BU.held.length; if (BU.on.length) bunchOff(sc); }
   }
@@ -1411,17 +1602,17 @@
     }
     var sh = null;
     if (SHARP && typeof r.setPixelRatio === 'function' && typeof r.getPixelRatio === 'function') {
-      sh = {set: r.setPixelRatio, asked: r.getPixelRatio(), t: 0};
+      sh = r.__r3dSh = {set: r.setPixelRatio, asked: r.getPixelRatio()};
       r.setPixelRatio = function (v) {
         if (typeof v !== 'number' || !(v > 0)) return sh.set.apply(this, arguments);
-        sh.asked = v; if (lite()) return sh.set.apply(this, arguments);   // light mode sets its own sharpness
+        sh.asked = v; if (lite() || !SH.up) return sh.set.apply(this, arguments);      // light mode sets its own sharpness
         try { sharpSet(r, sh); } catch (e) { return sh.set.apply(this, arguments); }
       };
     }
     r.render = function (sc, cam) {
       var go = false; try { go = pre(r, sc, cam); } catch (e) { fail(e); }
-      if (!go) return inner.apply(this, arguments);
-      if (sh) try { sharpTick(r, sh); } catch (e) {}
+      if (!go && !(!ON && r.domElement.__r3dAA && T && sc === mainScene() && !r.getRenderTarget())) return inner.apply(this, arguments);
+      if (go && sh) try { sharpTick(r, sh); } catch (e) {}
       armed = sc;
       try { return st ? inner.apply(this, arguments) : draw(r, this, inner, arguments, sc, cam); }
       finally { armed = null; try { post(r); } catch (e) {} }
@@ -1443,7 +1634,7 @@
     get on() { return ON; }, get look() { return look(); },
     set: function (v) {
       v = !!v; try { if (v) localStorage.removeItem('anat.r3d'); else localStorage.setItem('anat.r3d', 'off'); } catch (e) {}
-      if (v === ON) return; if (!v) { ON = false; restore(); } else { ON = true; dirty = true; wasLook = null; }
+      if (v === ON) return; if (!v) { ON = false; restore(); } else { ON = true; GEN++; dirty = true; wasLook = null; }
       poke();
     },
     rescan: function () { dirty = true; scanT = -1e9; },
@@ -1451,7 +1642,7 @@
     depth: function (v) { if (v === undefined) return !AO.off && !AO.bad; AO.off = !v; try { if (v) localStorage.removeItem('anat.r3d.ao'); else localStorage.setItem('anat.r3d.ao', 'off'); } catch (e) {} if (!v) aoDrop(); poke(); },
     stats: function () {
       var k = {}, o; for (o in STATE) k[o] = STATE[o].n;
-      return {on: ON, look: look(), safe: SAFE, sim: SIM, three: T ? T.REVISION : null, sharp: SHARP ? (SH.slow ? 'too slow here' : SHARP) : 'off', seen: seen, taken: taken, depth: AO.off ? 'off' : AO.bad ? 'failed' : AO.n, solidCopy: AO.noSnap ? 'off' : !!AO.snapped, fibersLeft: axQueue.length + axOpen, fiberJobs: [axQueue.length, axOpen, axBusy, !!axW], detail: FI ? FI.stats() : null, bundles: BU.off ? 'off' : [BU.list.filter(function (c) { return c.mesh; }).length, BU.last], kinds: k, pictures: Object.keys(PICS).filter(function (p) { return PICS[p].c && PICS[p].n; }), left: Object.keys(UNK)};
+      return {on: ON, look: look(), safe: SAFE, sim: SIM, three: T ? T.REVISION : null, sharp: !SHARP ? 'off' : SH.up ? 'full' : SH.no ? 'not here' : 'waiting', seen: seen, taken: taken, depth: AO.off ? 'off' : AO.bad ? 'failed' : AO.n, solidCopy: AO.noSnap ? 'off' : !!AO.snapped, pace: {share: PC.k, moving: PC.go && PC.go.k, still: PC.calm && PC.calm.k, ms: Math.round(PC.ms * 10) / 10}, fibersLeft: axQueue.length + axOpen, fiberJobs: [axQueue.length, axOpen, axBusy, !!axW], detail: FI ? FI.stats() : null, bundles: BU.off ? 'off' : [BU.list.filter(function (c) { return c.mesh; }).length, BU.last], kinds: k, pictures: Object.keys(PICS).filter(function (p) { return PICS[p].c && PICS[p].n; }), left: Object.keys(UNK)};
     },
     kindOf: kindOf, nameOf: nameOf
   };

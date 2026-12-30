@@ -63,6 +63,7 @@ for (const [sim, list] of Object.entries(window.CASEINDEX)) {
   for (const l of read(f).split('\n').map(l => l.trim())) {
     n++; if (!l || l.startsWith('//')) continue;
     if (l.startsWith('= ')) { if (!last || last[4]) bad('"= what the numbers say" stands once under its patient'); last[4] = l.slice(2); continue; }
+    if (l.startsWith('@ ')) { if (!last || last[5]) bad('"@ hr 124, bp 84/52, …" stands once under its patient'); const v = {}; for (const x of l.slice(2).split(',')) { const m = /^\s*(hr|bp|spo2|rr|temp) (\S+)\s*$/.exec(x); if (!m) bad(`the measurement "${x.trim()}": hr, bp, spo2, rr or temp and its number`); v[m[1]] = m[2] === 'none' ? null : m[1] === 'bp' ? m[2] : +m[2]; } last[4] ??= ''; last[5] = v; continue; }
     const [id, ...p] = l.split(' | ').map(x => x.trim()); if (p.length !== 4 || p.some(x => !x)) bad('id | who | what happened | history | on arrival'); if (!ids.has(id)) bad(`no case ${id}`); if (P[id]) bad(`${id} twice`); P[id] = last = p;
     const age = /^[\d.]+-(year|month|week|day|hour)-old|^newborn/i.exec(p[0])?.[0]; if (!age) bad(`who starts with the age: ${p[0].slice(0, 40)}`); if (!p[1].toLowerCase().includes(age.toLowerCase())) bad(`${id}: the story says another age than "${age}"`);
     const he = /\b(he|she|his|her|him|hers)\b/i.exec(p[1]), noun = /\b(man|woman|boy|girl|infant|baby|newborn|toddler|teenager|child|son|daughter|student)\b/i.exec(p[1]); if (!noun || he && he.index < noun.index) bad(`${id}: "${he?.[0] || p[1].slice(0, 30)}" comes before the patient is introduced`);
@@ -76,12 +77,13 @@ const { NOTES, SEQ } = await import('./notes.mjs'), { TX } = await mod('whole/mo
 for (const [ref, n] of SEQ) { const c = cells.find(x => x.ref === ref); if (!c || c.steps.length < n) throw Error(`notes.mjs: SEQ ${ref} ${n}`); }
 // notes/*.txt first (how they are written: notes/README.md), then notes.mjs; a family is everything under one # heading: number of the file * 100 + number of the heading
 // where a number comes from: notes/sources.txt, "code | short name | https://…"
-const SRC = {}, cited = new Set(); for (const l of read('tools/institution/notes/sources.txt').split('\n')) { if (!l.trim() || l.startsWith('//')) continue; const [c, t, u] = l.split(' | ').map(x => x.trim()); if (!/^\w+$/.test(c) || !/^https:/.test(u || '') || SRC[c]) throw Error(`notes/sources.txt: ${l}`); SRC[c] = [t, u]; }
+const SRC = {}, cited = new Set(); for (const l of read('tools/institution/notes/sources.txt').split('\n')) { if (!l.trim() || l.startsWith('//')) continue; const [c, t, u] = l.split(' | ').map(x => x.trim()); if (!/^[a-z]+\d\d$/.test(c) || !/^https:/.test(u || '') || SRC[c]) throw Error(`notes/sources.txt: ${l} (code: small letters, then two digits)`); SRC[c] = [t, u]; }
 // what was found and what it means (findings/*.txt, findings.mjs): for each patient the entries that fit, with the patient's own words; the entries a simulator needs stand under "_"
 { const E = readFindings(SRC, c => cited.add(c), Object.keys(window.CASEINDEX)); for (const [sim, P] of Object.entries(people)) { const L = [], at = new Map(), key = keysOf(sim, window.CASEINDEX[sim]), put = (e, name) => { const k = e.re ? name : e; if (!at.has(k)) { at.set(k, L.length); L.push([name, e.why, ...(e.ask ? [e.ask.q, e.ask.o] : [])]); } return at.get(k); };
   for (const [id, p] of Object.entries(P)) { p[4] ??= ''; p[5] = findingsOf(E, sim, p).map(x => [put(x.e, x.name), /score/.test(x.name) ? '' : x.said]); const sum = sumOf(E, sim, key[id]); if (sum) p[6] = put(sum, sum.name); } P._ = L; people[sim] = JSON.stringify(P); } }
 const lessonFiles = fs.readdirSync(at('tools/institution/skills')).filter(f => /^\w.*\.txt$/.test(f)).sort().map(f => [f, read(`tools/institution/skills/${f}`)]);
-for (const [f, t] of lessonFiles) for (const [, a, b] of t.matchAll(/\[([a-z]+\d\d)\]|^(?:\+\d+ )?num: .+ \| .+ \| .+ \| (.+)$/gm)) for (const c of (a || b).trim().split(/ +/)) { if (!SRC[c]) throw Error(`skills/${f}: no source ${c} in notes/sources.txt`); cited.add(c); }   // the sources that the skill lessons name
+const ekgFiles = ['tools/institution/ekg', 'tools/institution/ekg/learn'].flatMap(d => fs.readdirSync(at(d)).filter(f => f.endsWith('.txt')).map(f => [f, read(`${d}/${f}`)]));
+for (const [f, t] of [...lessonFiles, ...ekgFiles]) for (const [, a, b] of t.matchAll(/\[([a-z]+\d\d)\]|^(?:\+\d+ )?num: .+ \| .+ \| .+ \| (.+)$/gm)) for (const c of (a || b).trim().split(/ +/)) { if (!SRC[c]) throw Error(`skills/${f}: no source ${c} in notes/sources.txt`); cited.add(c); }   // the sources that the skill lessons name
 const VALUES = ['sbp', 'dbp', 'map', 'hr', 'rr', 'spo2', 'temp', 'glu', 'gcs', 'nih', 'age', 'is'];   // what a line "pt: condition => words" can ask about this patient
 let book = 0; const TEXT = [], fams = [], own = { why: 'why', num: 'num', err: 'err', how: 'steps', src: 'src' };
 for (const f of fs.readdirSync(at('tools/institution/notes')).filter(f => f.endsWith('.txt') && f !== 'sources.txt').sort()) {
@@ -113,18 +115,31 @@ const lines = [...TEXT, ...NOTES].map(n => {
   const when = `{re:${n.re}${n.on ? `,on:${n.on}` : ''}${n.not ? `,not:${n.not}` : ''}${n.pt?.length ? `,pt:[${n.pt.map(([c, t]) => `[({${VALUES}})=>${c},${JSON.stringify(t)}]`)}]` : ''}`, rest = JSON.stringify(o).slice(1);
   return rest === '}' ? `${when}}` : `${when},${rest}`;
 });
-const know = `// Made by tools/institution/build.mjs from notes/*.txt, notes.mjs and whole/moreinfo.js. Do not edit by hand.\nwindow.GUIDE_KNOW={seq:${JSON.stringify(Object.fromEntries(SEQ))},src:${JSON.stringify(Object.fromEntries([...cited].sort().map(c => [c, SRC[c]])))},pat:${JSON.stringify(Object.fromEntries(Object.entries(people).map(([s, x]) => [s, hash(x)])))},tx:[\n${lines.join(',\n')}\n]};\n`;
+// the medicines at work on their real proteins, in plain words (molecules.txt)
+const MOLS = {}; { let m = null; for (const [n, l] of read('tools/institution/molecules.txt').split('\n').entries()) { const stop = t => { throw Error(`molecules.txt:${n + 1}: ${t}`); }; if (!l.trim() || l[0] === '#') continue;
+  if (l.startsWith('= ')) { const [ref, name, cap] = l.slice(2).split(' | '); if (!cap || MOLS[ref]) stop('= scene-step | name | line under the picture'); if (cap.length > 125) stop('the line under the picture is too long'); m = MOLS[ref] = { n: name, cap }; continue; }
+  const [, k, v] = l.match(/^(see|on|not|for|but|like): (.+)$/) || stop('see: on: not: for: but: like:'), re = p => { const r = p.split(' | ').join('|'); try { new RegExp(r, 'i'); } catch (e) { stop(e.message); } if (/\(\?<[=!]/.test(r)) stop('no look-behind: older iPhones cannot read it'); return r; };
+  if (k === 'like') { const [p, t] = v.split(' => '); if (!t) stop('like: pattern => sentence'); (m.like ||= []).push([re(p), t]); } else if (m[k]) stop(`a second ${k}:`); else m[k] = k === 'see' ? v : re(v);
+  for (const [, c] of v.matchAll(/\[([a-z]+\d\d)\]/g)) { if (!SRC[c]) stop(`no source [${c}] in sources.txt`); cited.add(c); } } }
+const know = `// Made by tools/institution/build.mjs from notes/*.txt, notes.mjs and whole/moreinfo.js. Do not edit by hand.\nwindow.GUIDE_KNOW={seq:${JSON.stringify(Object.fromEntries(SEQ))},src:${JSON.stringify(Object.fromEntries([...cited].sort().map(c => [c, SRC[c]])))},pat:${JSON.stringify(Object.fromEntries(Object.entries(people).map(([s, x]) => [s, hash(x)])))},mol:${JSON.stringify(MOLS)},tx:[\n${lines.join(',\n')}\n]};\n`;
 // the skill lessons and the EKG course (skills/*.txt; how they are written: skills/README.md): one file for each lesson, and a list of them that joins SCHOOL_CASES
-const shelf = {}, files = {}, cellOf = new Map(cells.map(c => [c.ref, c])); (0, eval)(read('institution/cases.js')); (0, eval)(read('institution/live.js')); (0, eval)(read('institution/hands.js')); (0, eval)(read('institution/bench.js'));
+const shelf = {}, files = {}, cellOf = new Map(cells.map(c => [c.ref, c])); (0, eval)(read('institution/cases.js')); (0, eval)(read('institution/live.js')); for (const r in MOLS) if (!window.LIVE.mol.ok('lungs', r)) throw Error(`molecules.txt: no scene ${r}`); (0, eval)(read('institution/hands.js')); (0, eval)(read('institution/bench.js'));
 // the rhythm lessons of the EKG course are put together from the heart simulator's own rhythm library and ekg/*.txt (ekg.mjs)
 const { ekgWords, ekgLessons } = await import('./ekg.mjs'); fs.writeFileSync(path.join(tmp, 'rhythm.mjs'), read('heart/rhythm.js')); fs.writeFileSync(path.join(tmp, 'ekgrhythms.mjs'), read('heart/ekgrhythms.js').replace(/rhythm\.js\?v=\w+/, 'rhythm.mjs'));
-const RL = await import(pathToFileURL(path.join(tmp, 'ekgrhythms.mjs'))), rhythms = new Set(RL.EKG.map(x => x.id)), texts = [...lessonFiles]; texts.push(['ekg (made by ekg.mjs)', ekgLessons(RL, ekgWords(at('tools/institution/ekg')))]);
+const RL = await import(pathToFileURL(path.join(tmp, 'ekgrhythms.mjs'))), rhythms = new Set(RL.EKG.map(x => x.id)), texts = [...lessonFiles];
+// the steps of "Learn" (ekg/learn/*.txt, ekglearn.mjs): for the simulator, and as pages of the rhythm lessons
+const { EXTRA } = await import(pathToFileURL(path.join(tmp, 'rhythm.mjs'))), before = new Set(Object.keys(EXTRA)); fs.writeFileSync(path.join(tmp, 'ekgstory.mjs'), read('heart/ekgstory.js').replace(/rhythm\.js\?v=\w+/, 'rhythm.mjs')); await import(pathToFileURL(path.join(tmp, 'ekgstory.mjs')));
+const { learnSteps, stepsFile } = await import('./ekglearn.mjs'), learned = learnSteps(at('tools/institution/ekg/learn'), SRC, rhythms, new Set(Object.keys(EXTRA).filter(k => !before.has(k)))), steps3 = stepsFile(learned, SRC); window.LIVE.ekg.steps = Object.fromEntries(Object.entries(learned.steps).map(([k, l]) => [k, l.length]));
+texts.push(['ekg (made by ekg.mjs)', ekgLessons(RL, ekgWords(at('tools/institution/ekg')), learned.steps)]);
+// the boxes of a page stand where they were written; order: how case.js lines them up by itself, under the text
+const BOX = { table: 'table', sum: 'sums', num: 'nums', err: 'errs', why: 'why', watch: 'watch', tip: 'tip', warn: 'warn', how: 'steps' }, order = Object.values(BOX), mark = /<i data-at="\w+"><\/i>/g;
+function boxes(o) { if (!o.at) return; const at = o.at, seen = o.h.split(mark), tail = seen.slice(1).some(x => x.trim()); delete o.at; if (!['sums', 'nums', 'errs', 'table'].some(k => o[k]) || !tail && at.every((k, i) => !i || order.indexOf(at[i - 1]) < order.indexOf(k))) o.h = o.h.replace(mark, ''); else if (o.li) { o.h = `<ul>${o.li.map(x => `<li>${x}</li>`).join('')}</ul>${o.h}`; delete o.li; } if (!o.h) delete o.h; }
 const FIELD = { why: 'why', watch: 'watch', tip: 'tip', warn: 'warn', tag: 'tag' }, LISTS = { num: 'num', err: 'err', how: 'how' };
 const seat = (() => { let n = 0; const o = []; return () => { if (!o.length) { o.push(0, 1, 2, 3); for (let i = 3; i > 0; i--) { n = (n * 9301 + 49297) % 233280; const j = Math.floor(n / 233280 * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } } return o.pop(); }; })();
 for (const [f, text] of texts) {
   let D = null, s = null, stage = null, add = null, n = 0; const bad = m => { throw Error(`skills/${f}:${n}: ${m}`); };
   const pics = l => l.split(';').map(x => x.trim()).filter(Boolean).map(ref0 => { const [ref, label] = ref0.split('='); if (label === '') bad(`no name after = in ${ref0}`); look(ref); return ref0; }), look = ref => { const [x, far] = ref.split('@'); if (far) { const [s2, home] = far.split(':'); if (!window.CASEINDEX[s2] || (home && !window.CASEINDEX[s2].some(c => c[0] === home)) || (!home && !x.startsWith('x:'))) bad(`no simulator or case ${far}`); one(x, s2); return; } one(x, shelf[Object.keys(files).at(-1)].on.split(':')[0]); };
-  const one = (x, sim) => { const c = /^(.+)\/(\d+)\+?$/.exec(x); if (/^g\d+[pb]?$/.test(x)) return x; const v = /^x:(\w+)\/([\w-]+)$/.exec(x); if (v) { const L = window.LIVE[v[1]]; if (!L || (L.sims && !L.sims.includes(sim)) || !(L.ok ? L.ok(sim, v[2]) : L.n ? +v[2] < L.n : L.ids[sim]?.includes(v[2]))) bad(`no view ${x} in ${sim}`); return x; } const len = c && (cuts[c[1]] || cellOf.get(c[1]))?.steps.length; if (!len || +c[2] >= len) bad(`no picture ${x}`); return x; };
+  const one = (x, sim) => { const c = /^(.+)\/(\d+)\+?$/.exec(x); if (/^g\d+[pb]?$/.test(x)) return x; const v = /^x:(\w+)\/([\w~-]+)$/.exec(x); if (v) { const L = window.LIVE[v[1]]; if (v[2].includes('~') && !(v[1] === 'mol' && MOLS[v[2]])) bad(`no words for ${x}`); if (!L || (L.sims && !L.sims.includes(sim)) || !(L.ok ? L.ok(sim, v[2]) : L.n ? +v[2] < L.n : L.ids[sim]?.includes(v[2]))) bad(`no view ${x} in ${sim}`); return x; } const len = c && (cuts[c[1]] || cellOf.get(c[1]))?.steps.length; if (!len || +c[2] >= len) bad(`no picture ${x}`); return x; };
   const next = o => { s = { ...o, ...(stage ? { stage } : {}) }; stage = add = null; D.steps.push(s); };
   for (const line of text.split('\n')) {
     n++; const t = line.trim(); if (!t || t.startsWith('//')) continue; let m;
@@ -133,7 +148,9 @@ for (const [f, text] of texts) {
     if (!D) bad('no lesson yet'); const id = Object.keys(files).at(-1);
     if ((m = /^goal: (.+)$/.exec(t))) { shelf[id].goal = m[1]; continue; }
     if ((m = /^stands: (.+)$/.exec(t))) { if (m[1] !== shelf[id].on) bad('stands: names the case of this lesson'); shelf[id].stands = m[1]; continue; }   // ?guide=<case> opens this lesson in place of the one made from the simulator
-    if (t === '@patient') { const [sim, c] = shelf[id].on.split(':'); if (!people[sim] || !JSON.parse(people[sim])[c]) bad(`patients/${sim}.txt does not introduce ${c}`); next({ k: 'patient' }); continue; }
+    if ((m = /^@patient(?: ([\w-]+) \| (.+))?$/.exec(t))) { const [sim, own] = shelf[id].on.split(':'), c = m[1] || own, P = people[sim] && JSON.parse(people[sim])[c]; if (!P) bad(`patients/${sim}.txt does not introduce ${c}`);
+      if (!m[1]) { next({ k: 'patient' }); continue; }   // a second patient, from another case of the same simulator, with the first measurements in words
+      const vit = {}; for (const x of m[2].split(',')) { const [, a, b] = /^\s*(HR|BP|SpO2|RR|T) ([\d./]+)%?\s*$/.exec(x) || bad(`measurement ${x}`); vit[{ HR: 'hr', BP: 'bp', SpO2: 'spo2', RR: 'rr', T: 'temp' }[a]] = b; } next({ k: 'patient', of: c, pt: P.slice(0, 5), vit }); continue; }
     if ((m = /^# (.+)$/.exec(t))) { stage = m[1]; continue; }
     const [head, ...more] = t.slice(2).split('|').map(x => x.trim());
     if (t.startsWith('## ')) { const [title, p] = t.slice(3).split('|').map(x => x.trim()); next({ k: 'p', t: title, h: '', ...(p ? { pics: pics(p) } : {}) }); continue; }
@@ -157,7 +174,7 @@ for (const [f, text] of texts) {
     add1(s, t);
   }
   function add1(o, t) {
-    let m; if ((m = /^(\w+): (.+)$/.exec(t))) {
+    let m; if ((m = /^(\w+): (.+)$/.exec(t))) { if (BOX[m[1]] && !(o.at ||= []).includes(BOX[m[1]])) { o.at.push(BOX[m[1]]); o.h = `${o.h || ''}<i data-at="${BOX[m[1]]}"></i>`; }
       const p = m[2].split(' | ').map(x => x.trim());
       if (m[1] === 'num' && p.length > 1) { if (p.length !== 4) bad('num: value | what it is | why it matters | source codes'); (o.nums ||= []).push(p); return; }
       if (m[1] === 'err' && p.length > 1) { if (p.length !== 3) bad('err: mistake | why it matters | do this instead'); (o.errs ||= []).push(p); return; }
@@ -167,11 +184,12 @@ for (const [f, text] of texts) {
       if (m[1] === 'pics') { o.pics = pics(m[2]); return; } if (m[1] === 'src') { (o.src ||= []).push(m[2].split('|').map(x => x.trim())); return; }
       if (m[1] === 'table') { o.table = { head: m[2].split('|').map(x => x.trim()), rows: [] }; return; } if (m[1] === 'row') { o.table.rows.push(m[2].split('|').map(x => x.trim())); return; } }
     if (t.startsWith('- ')) { if (o.h) o.h = o.h.endsWith('</ul>') ? o.h.slice(0, -5) + `<li>${t.slice(2)}</li></ul>` : `${o.h}<ul><li>${t.slice(2)}</li></ul>`; else (o.li ||= []).push(t.slice(2)); return; }   // a list stays where it was written: under its heading or after its paragraph
+    if (o.k === 'p' && o.li && !o.h) { o.h = `<ul>${o.li.map(x => `<li>${x}</li>`).join('')}</ul>`; delete o.li; }   // a page that begins with a list: what follows stays below it
     o.h = (o.h || '') + (t.startsWith('<p>') ? t : `<p>${t}</p>`);
   }
 }
 for (const [id, D] of Object.entries(files)) { const S = shelf[id], where = `skill ${id}: `; if (!S.goal || !D.steps[0]?.stage) throw Error(where + 'needs a goal and a first stage'); let asks = 0;
-  for (const s of D.steps) { if (['ask', 'match', 'order', 'do'].includes(s.k)) asks++;
+  for (const s of D.steps) { boxes(s); for (const a of Object.values(s.add || {})) boxes(a); if (['ask', 'match', 'order', 'do'].includes(s.k)) asks++;
     if (s.k === 'ask') { if (s.o.length !== 4) throw Error(`${where}"${s.q}" needs four answers`); const i = seat(), [right, ...wrong] = s.o; s.o = wrong; s.o.splice(i, 0, right); s.a = i; const len = right[0].length; if (len > 1.8 * Math.max(...wrong.map(w => w[0].length))) console.log(`${where}the right answer of "${s.q}" is much the longest`); }
     if (s.k === 'match' && (s.pairs.length < 3 || new Set(s.pairs.map(p => p[1])).size !== s.pairs.length) || s.k === 'order' && s.items.length < 3) throw Error(`${where}"${s.q}" is too short or repeats itself`);
     if (s.k === 'match') s.pairs.forEach((p, i) => { if (!p[2] || s.pairs.some((_, j) => j !== i && !p[3]?.[j + 1] && !p[3]?.[0]) || Object.keys(p[3]).some(n => +n > s.pairs.length || +n === i + 1)) throw Error(`${where}"${p[1]}" in "${s.q}" needs a reason (+) and one for every wrong place (- or -3)`); });
@@ -198,11 +216,11 @@ for (const f of fs.readdirSync(at('tools/institution/library')).filter(f => f.en
 const lib = `// Made by tools/institution/build.mjs from tools/institution/library/*.txt. Do not edit by hand.\n// {system: [[topic, [[name, goal, steps, level], ...]], ...]}, level 1 Foundations, 2 Core, 3 Advanced; steps as in suggest.js.\nwindow.LIBRARY=${JSON.stringify(library).replace(/\],\[\["/g, '],\n[["').replace(/\],"/g, '],\n"')};\n`;
 fs.rmSync(tmp, { recursive: true });
 if (process.argv[2] === '--check') {
-  let bad = 0; for (const [f, text] of [['institution/scenes.js', out], ['institution/know.js', know], ['welcome/library.js', lib], ['institution/skills.js', list], ...lessons, ...folks]) if (!fs.existsSync(at(f)) || read(f) !== text) { console.log(`${f} is out of date: node tools/institution/build.mjs`); bad = 1; }
+  let bad = 0; for (const [f, text] of [['heart/ekgsteps.js', steps3], ['institution/scenes.js', out], ['institution/know.js', know], ['welcome/library.js', lib], ['institution/skills.js', list], ...lessons, ...folks]) if (!fs.existsSync(at(f)) || read(f) !== text) { console.log(`${f} is out of date: node tools/institution/build.mjs`); bad = 1; }
   const cut = read('whole/cutaway.js'), st = read('institution/stage.js');
   for (const f of ['cutlib.js', 'cutlib2.js']) { const v = cut.match(new RegExp(`\\./${f}\\?v=(\\w+)`))[1]; if (!st.includes(`../whole/${f}?v=${v}`)) { console.log(`institution/stage.js must import whole/${f}?v=${v}, the copy that whole/cutaway.js uses`); bad = 1; } }
   if (!bad) console.log('scenes.js, know.js and library.js are up to date');
   process.exit(bad);
 }
-fs.writeFileSync(at('institution/scenes.js'), out); fs.writeFileSync(at('institution/know.js'), know); fs.writeFileSync(at('welcome/library.js'), lib); fs.writeFileSync(at('institution/skills.js'), list); fs.rmSync(at('institution/skills'), { recursive: true, force: true }); fs.mkdirSync(at('institution/skills')); fs.mkdirSync(at('institution/patients'), { recursive: true }); for (const [f, x] of [...lessons, ...folks]) fs.writeFileSync(at(f), x);
+fs.writeFileSync(at('heart/ekgsteps.js'), steps3); fs.writeFileSync(at('institution/scenes.js'), out); fs.writeFileSync(at('institution/know.js'), know); fs.writeFileSync(at('welcome/library.js'), lib); fs.writeFileSync(at('institution/skills.js'), list); fs.rmSync(at('institution/skills'), { recursive: true, force: true }); fs.mkdirSync(at('institution/skills')); fs.mkdirSync(at('institution/patients'), { recursive: true }); for (const [f, x] of [...lessons, ...folks]) fs.writeFileSync(at(f), x);
 console.log(`${cells.length} close-ups with ${cells.reduce((a, s) => a + s.steps.length, 0)} steps, ${Object.keys(cuts).length} cutaways with ${Object.values(cuts).reduce((a, s) => a + s.steps.length, 0)} steps, ${Math.round(out.length / 1024)} KB; ${Object.values(library).flat().reduce((a, t) => a + t[1].length, 0)} modules`);

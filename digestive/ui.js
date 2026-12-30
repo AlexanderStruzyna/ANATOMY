@@ -1,17 +1,18 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
-import * as C from './core.js?v=660';
+import {names} from '../names.js?v=1';
+import * as C from './core.js?v=768';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO} from './parts.js?v=743';
-import {CASES, GROUPS, caseById} from './cases.js?v=743';
-import {TX, DEV} from './tx.js?v=743';
-import {IMG} from './images.js?v=660';
-import {initDevBest} from './devbest.js?v=660';
-import {initTreat} from './treat.js?v=743';
-import {initQuiz} from './quiz.js?v=743';
-import {DEPTH} from './casedepth.js?v=676';
-import {wallPanel, SEG_OF} from './wall.js?v=660';
-import {initTimeline} from './timeline.js?v=676';
+import {INFO} from './parts.js?v=768';
+import {CASES, GROUPS, caseById} from './cases.js?v=772';
+import {TX, DEV} from './tx.js?v=768';
+import {IMG} from './images.js?v=768';
+import {initDevBest} from './devbest.js?v=768';
+import {initTreat} from './treat.js?v=772';
+import {initQuiz} from './quiz.js?v=772';
+import {DEPTH} from './casedepth.js?v=772';
+import {wallPanel, SEG_OF} from './wall.js?v=768';
+import {initTimeline} from './timeline.js?v=768';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
@@ -193,22 +194,19 @@ function look(html) { $('#look .lt').innerHTML = html; $('#look').classList.add(
 $('#look .x').onclick = () => $('#look').classList.remove('on');
 
 // ---------------- labels ----------------
-const lab = $('#labels'); const labEls = [];
-const lesEls = [];
-const pinEl = document.createElement('div'); pinEl.className = 'lbl pin'; lab.appendChild(pinEl);
+// left and right of the body, each with a thin line to its part (../names.js)
+const lab = $('#labels'), labEls = [], lesEls = [], NM = names(lab), BODY = [-28, 0, -4, 28, 172, 22];
+const pinEl = document.createElement('div'); pinEl.className = 'lbl pin'; pinEl.style.display = 'none'; lab.appendChild(pinEl);
 function updLabels() {
-  const pq = UI.pin ? C.project(UI.pin[1]) : null;
-  if (pq) { pinEl.textContent = '◉ ' + UI.pin[0]; pinEl.style.display = ''; pinEl.style.transform = `translate(${pq[0]}px,${pq[1]}px) translate(-50%,-150%)`; } else pinEl.style.display = 'none';
-  (UI.lesLab || []).forEach((l, i) => { let e = lesEls[i]; if (!e) { e = document.createElement('div'); e.className = 'lbl les'; lab.appendChild(e); lesEls[i] = e; }
-    e.textContent = '⚠ ' + l.key; const q = UI.labelsOn && !S.cut && !(UI.pin && UI.pin[0] === l.key) ? C.project(l.c) : null;
-    if (!q) e.style.display = 'none'; else { e.style.display = ''; e.style.transform = `translate(${q[0]}px,${q[1]}px) translate(-50%,-130%)`; } });
-  for (let i = (UI.lesLab || []).length; i < lesEls.length; i++) lesEls[i].style.display = 'none';
-  if (!S.labels.length) return;
-  if (!labEls.length) for (const [t] of S.labels) { const d = document.createElement('div'); d.className = 'lbl'; d.textContent = t; lab.appendChild(d); labEls.push(d); }
-  S.labels.forEach(([t, p, layer], i) => {
-    const d = labEls[i], vis = UI.labelsOn && !UI.pin && S.layer[layer] && !S.cut && C.labelShown(t), q = vis ? C.project(p) : null;
-    if (!q) { d.style.display = 'none'; return; } d.style.display = ''; d.style.transform = `translate(${q[0]}px,${q[1]}px) translate(-50%,-130%)`;
-  });
+  const add = (e, q, pri) => { if (q) NM.add(e, q[0], q[1], {pri}); }; NM.begin();
+  if (UI.pin) { if (pinEl.dataset.t !== UI.pin[0]) { pinEl.dataset.t = UI.pin[0]; pinEl.textContent = UI.pin[0]; } add(pinEl, C.project(UI.pin[1]), 0); }
+  (UI.lesLab || []).forEach((l, i) => { let e = lesEls[i]; if (!e) { e = document.createElement('div'); e.className = 'lbl les'; e.style.display = 'none'; lab.appendChild(e); lesEls[i] = e; }
+    if (e.textContent !== '⚠ ' + l.key) e.textContent = '⚠ ' + l.key; if (UI.labelsOn && !S.cut && !(UI.pin && UI.pin[0] === l.key)) add(e, C.project(l.c), 0.1 + i * 0.01); });
+  if (S.labels.length) {
+    if (!labEls.length) for (const [t] of S.labels) { const d = document.createElement('div'); d.className = 'lbl'; d.textContent = t; d.style.display = 'none'; lab.appendChild(d); labEls.push(d); }
+    S.labels.forEach(([t, p, layer], i) => { if (UI.labelsOn && !UI.pin && S.layer[layer] && !S.cut && C.labelShown(t)) add(labEls[i], C.project(p), 1 + i * 0.01); });
+  }
+  NM.end({box:BODY, proj:(x, y, z) => C.project([x, y, z])});
 }
 
 // ---------------- popups (drag, resize, minimise) ----------------
@@ -512,7 +510,7 @@ async function boot() {
   if (q.get('tab')) selTab(q.get('tab'));
   if (q.get('info')) infoCard(q.get('info'));
   if (q.get('see')) { C.setSee(+q.get('see')); }
-  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=660').catch(e => console.warn('bodymap', e));
+  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=768').catch(e => console.warn('bodymap', e));
 }
 boot().catch(e => showErr(e.message || e));
 

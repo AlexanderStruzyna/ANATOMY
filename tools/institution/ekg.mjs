@@ -25,17 +25,19 @@ export function ekgWords(dir) {
   const W = {}; for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.txt')).sort()) {
     let o = null, part = null, n = 0; const bad = m => { throw Error(`ekg/${f}:${n}: ${m}`); };
     for (const l of fs.readFileSync(path.join(dir, f), 'utf8').split('\n').map(l => l.trim())) { n++; if (!l || l.startsWith('//')) continue;
-      if (l.startsWith('=== ')) { const [id, on, mins] = l.slice(4).split('|').map(x => x.trim()); if (!NAMES[id] || W[id] || !on || !+mins) bad('=== rhythm | heart:case | minutes'); W[id] = o = { on, mins, src: [], heart: [], patient: [], strip: [] }; part = null; continue; }
-      if (!o) bad('no rhythm yet'); const s = /^# (strip|heart|patient)$/.exec(l); if (s) { part = s[1]; continue; } if (part) { o[part].push(l); continue; }
-      const m = /^(sign|goal|feel|mech|pulse|look|do|plan|num|err|warn|tip|watch|why|find|tx|ask|seen|src): (.+)$/.exec(l) || bad(l.slice(0, 60)); if (m[1] === 'src') o.src.push(m[2]); else if (o[m[1]]) bad(`${m[1]} twice`); else o[m[1]] = m[2]; } }
+      if (l.startsWith('=== ')) { const [id, on, mins] = l.slice(4).split('|').map(x => x.trim()); if (!NAMES[id] || W[id] || !on || !+mins) bad('=== rhythm | heart:case | minutes'); W[id] = o = { on, mins, src: [], start: [], heart: [], patient: [], strip: [] }; part = null; continue; }
+      if (!o) bad('no rhythm yet'); const s = /^# (start|strip|heart|patient)$/.exec(l); if (s) { part = s[1]; continue; } if (part) { o[part].push(l); continue; }
+      const m = /^(sign|goal|feel|mech|pulse|look|do|plan|num|err|warn|tip|watch|why|find|tx|ask|seen|src|first|slip): (.+)$/.exec(l) || bad(l.slice(0, 60)); if (m[1] === 'src') o.src.push(m[2]); else if (o[m[1]]) bad(`${m[1]} twice`); else o[m[1]] = m[2]; } }
   return W;
 }
-/** The text of all lessons that have words. */
-export function ekgLessons({ EKG, GROUPS, STEPS, misread }, W) {
+/** The text of all lessons that have words. L: the steps of "Learn" (ekglearn.mjs), which become the pages of "In the heart". */
+export function ekgLessons({ EKG, GROUPS, STEPS, misread }, W, L = {}) {
   const BY = Object.fromEntries(EKG.map(x => [x.id, x])), out = []; let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280, shuffle = l => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   for (const x of EKG) { const w = W[x.id]; if (!w) continue; seed = [...x.id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 233280, 11); const id = x.id, P = s => `x:ekg/${id}${s ? '-' + s : ''}`, put = (...l) => out.push(...l.filter(Boolean)), want = i => String(x.a[i]);
-    for (const k of ['sign', 'goal', 'feel', 'mech', 'pulse', 'look', 'do', 'err', 'tx']) if (!w[k]) throw Error(`ekg/${id}: no ${k}:`); if (!w.src.length) throw Error(`ekg/${id}: no src:`);
+    const own = w.patient.some(l => l.startsWith('## '));   // the entry brings its own pages for "What you do", written out in depth
+    for (const k of own ? ['sign', 'goal', 'feel', 'mech', 'first', 'slip'] : ['sign', 'goal', 'feel', 'mech', 'pulse', 'look', 'do', 'err', 'tx']) if (!w[k]) throw Error(`ekg/${id}: no ${k}:`); if (!own && !w.src.length) throw Error(`ekg/${id}: no src:`);
     put(`=== ekg-${id} | ${x.name} | ${x.lv} | ${w.mins} | ${w.on} | ${GROUPS[x.g]}`, `goal: ${w.goal}`);
+    if (w.start.length) put('# The patient', ...w.start);
     // ---- the strip
     put('# The strip', `## First look | ${P(w.seen || '')}`, w.feel, `tip: ${x.key}`);
     const can = STEPS.map((s, i) => i).filter(i => want(i) !== 'x' && Object.keys(STEPS[i].o).filter(k => !want(i).includes(k)).length >= 3), odd = i => !want(i).includes(['n', 'r', '1', 'n', 'n'][i]), rank = [2, 4, 1, 3, 0];
@@ -46,14 +48,18 @@ export function ekgLessons({ EKG, GROUPS, STEPS, misread }, W) {
     put(`## The five steps | ${P(qrs ? 'meas' : 'half')}`, 'Read every strip in the same order, whatever you think it is.', 'table: Step | This strip | Normal', ...['Rate', 'Rhythm', 'P waves', 'PR interval', 'QRS'].map((n, i) => `row: ${n} | ${x.c[i]} | ${NORMAL[i]}`));
     put(`! Work on the strip | ekg-${id} | Hands on: the strip`, '<p>This is the live strip, with the heart above it. Drag the yellow lines and tap the beats: the heart follows.</p>', ...w.strip);
     // ---- in the heart
-    put('# In the heart', `## Why the strip looks like this | ${w.why || P('heart-slow')}`, x.why, ...w.mech.split(/\s*;\s+/).map(t => `- ${dot(t)}`));
-    put(`## What the heart and the pulse do | ${P(x.f?.block || x.f?.ect || /p/.test(want(1)) ? 'pulse-odd' : 'pulse')}`, x.heart, w.pulse, ...w.heart);
+    put('# In the heart'); const flat = t => t.startsWith('<ul>') ? t.replace(/^<ul><li>|<\/li><\/ul>$/g, '').split('</li><li>').map(q => `- ${q}`) : [t];
+    const after = [[]]; { let n = 0; for (const l of w.heart) { const m = /^@after (\d+)$/.exec(l); if (m) { n = +m[1]; if (!n || n > (L[id]?.length || 0)) throw Error(`ekg/${id}: ${l}: no such step`); } else (after[n] ||= []).push(l); } }   // "@after 5": the lines behind it (a question, a page) stand behind step 5 of "Learn"
+    if (L[id]) { L[id].forEach((s, i) => put(`## ${s.t} | ${P(`step${i + 1}`)}`, ...s.p.flatMap(flat), s.ekg && `<b>On the strip:</b> ${s.ekg}`, s.why && `why: ${s.why}`, ...(after[i + 1] || []))); put(...after[0]); }
+    else { put(`## Why the strip looks like this | ${w.why || P('heart-slow')}`, x.why, ...w.mech.split(/\s*;\s+/).map(t => `- ${dot(t)}`));
+      put(`## What the heart and the pulse do | ${P(x.f?.block || x.f?.ect || /p/.test(want(1)) ? 'pulse-odd' : 'pulse')}`, x.heart, w.pulse, ...w.heart); }
     // ---- the patient
+    if (own) put('# What you do', ...w.patient); else {
     put('# The patient', `## Find the reason | ${w.find || 'g1p;g1'}`, `Think of: ${low(x.cause)}`, ...w.look.split(/\s*;\s+/).map(t => `- ${dot(t)}`));
-    put(`## What you do | ${w.tx}`, w.plan, `how: ${w.do}`, w.num && `num: ${w.num}`, `err: ${w.err}`, w.warn && `warn: ${w.warn}`, w.watch && `watch: ${w.watch}`, w.tip && `tip: ${w.tip}`, ...w.src.flatMap(s => s.split(/\s*;\s+/)).map(s => `src: ${source(s)}`), ...w.patient);
+    put(`## What you do | ${w.tx}`, w.plan, `how: ${w.do}`, w.num && `num: ${w.num}`, `err: ${w.err}`, w.warn && `warn: ${w.warn}`, w.watch && `watch: ${w.watch}`, w.tip && `tip: ${w.tip}`, ...w.src.flatMap(s => s.split(/\s*;\s+/)).map(s => `src: ${source(s)}`), ...w.patient); }
     // ---- look-alikes
     put('# Look-alikes'); const vs = x.vs.filter(v => BY[v[0]]);
-    for (const [y, d, m] of vs) put(`## Or is it ${low(BY[y].name.replace(/ \(.*?\)/g, ''))}? | x:ekg/${y}-lad=${NAMES[y]};x:ekg/${id}-lad=${NAMES[id]}`, `<b>The difference:</b> ${low(d)}`, `<b>What is behind it:</b> ${low(m)}`, `<b>Its own sign:</b> ${low(BY[y].key)}`);
+    for (const [y, d, m] of vs) put(`## Or is it ${low(BY[y].name.replace(/ \(.*?\)/g, ''))}? | x:ekg/${y}-lad=${NAMES[y]};x:ekg/${id}-lad=${NAMES[id]}`, `<b>The difference:</b> ${low(d)}`, `table: Step | ${NAMES[id]} | ${NAMES[y]}`, ...['Rate', 'Rhythm', 'P waves', 'PR interval', 'QRS'].map((n, i) => `row: ${n} | ${x.c[i]} | ${BY[y].c[i]}`), `why: ${m}`, `tip: <b>Look for this:</b> ${low(BY[y].key)}`);
     if (vs.length >= 2) put(`~ Match each rhythm with the sign that tells it apart | Look-alikes | ${P('bare')}`, ...shuffle([[id, w.sign, dot(w.mech.split(/\s*;\s+/)[0])], ...vs.slice(0, 3)]).flatMap(([y, d, m]) => [`${NAMES[y]} => ${cap(d).replace(/\.$/, '')}`, `+ ${m}`, `- This sign means something else: ${low(m)}`]));
     // ---- name it: this rhythm and two that look like it, without their names
     const near = [...new Set([...vs.map(v => v[0]), ...shuffle(EKG.filter(y => y.g === x.g).map(y => y.id)), ...shuffle(EKG.filter(y => y.lv === 1).map(y => y.id))])].filter(y => y !== id && !same(y, id));
@@ -62,7 +68,7 @@ export function ekgLessons({ EKG, GROUPS, STEPS, misread }, W) {
       const no = y => { const a = BY[z].vs.find(v => v[0] === y)?.[1], b = BY[y].vs.find(v => v[0] === z)?.[1]; return a ? `Then you would see this: ${low(a)} Look at the strip again.` : b ? `It is close, but on this strip you see this: ${low(b)}` : `Its own sign is missing here: ${low(BY[y].key)}`; };
       put(first ? '# Name it' : '', `? ${title.shift()} | Name the rhythm | x:ekg/${z}-hide`, `+ ${NAMES[z]} || Right. ${BY[z].key}`, ...pick.map(y => `- ${NAMES[y]} || ${no(y)}`)); first = false; }
     // ---- remember
-    put('# Remember', `## ${NAMES[id]} in four lines | ${P(qrs ? 'heart-beat' : 'heart')}`, `- <b>The sign:</b> ${low(dot(w.sign))}`, `- <b>In the heart:</b> ${low(dot(x.why.split(/(?<=\.)\s/)[0]))}`, `- <b>First step:</b> ${low(dot(w.do.split(/\s*;\s+/)[0]))}`, `- <b>Easy mistake:</b> ${low(dot(w.err.split(/\s*;\s+/)[0]))}`);
+    put('# Remember', `## ${NAMES[id]} in four lines | ${P(qrs ? 'heart-beat' : 'heart')}`, `- <b>The sign:</b> ${low(dot(w.sign))}`, `- <b>In the heart:</b> ${low(dot(x.why.split(/(?<=\.)\s/)[0]))}`, `- <b>First step:</b> ${low(dot(w.first || w.do.split(/\s*;\s+/)[0]))}`, `- <b>Easy mistake:</b> ${low(dot(w.slip || w.err.split(/\s*;\s+/)[0]))}`);
   }
   return out.join('\n');
 }

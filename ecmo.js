@@ -134,7 +134,7 @@ function easeJoints(ch) {
 }
 async function loadBody(prog) {
   if (BODY) return BODY;
-  const meta = await (await fetch(URLB('vascular/meta.json?v=2'))).json(), VJ = await (await fetch(URLB('vascular/vessels.json?v=3'))).json();
+  const meta = await (await fetch(URLB('vascular/meta.json?v=2'))).json(), VJ = await (await fetch(URLB('vascular/vessels.json?v=4'))).json();
   let buf = null;
   try { buf = await (await import(URLB('vascular/meshpack.js?v=282'))).unpackMesh(URLB('vascular/vasc.mpk?v=5'), prog); } catch (e) { console.warn('ecmo pack', e); }
   if (!buf) buf = await (await fetch(URLB('vascular/vasc.bin?v=2'))).arrayBuffer();
@@ -163,7 +163,7 @@ const thin = pts => pts.filter((p, i) => !i || p.distanceTo(pts[i - 1]) > .25);
 // ================= scene =================
 function makeWorld(cv) {
   const renderer = new T.WebGLRenderer({canvas: cv, antialias: true, stencil: true, powerPreference: 'high-performance'}); renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.outputColorSpace = T.SRGBColorSpace; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
-  import(URLB('vascular/perf.js?v=282')).then(m => m.tune && m.tune(renderer)).catch(() => {});
+  import(URLB('vascular/perf.js?v=750')).then(m => m.tune && m.tune(renderer)).catch(() => {});
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, .5, 2500), controls = new Orbit(camera, cv); controls.enableDamping = true; controls.dampingFactor = .1; controls.minDistance = 8; controls.maxDistance = 700; controls.zoomToCursor = true;
   const bc = document.createElement('canvas'); bc.width = bc.height = 256; const g = bc.getContext('2d'), gr = g.createRadialGradient(128, 105, 8, 128, 128, 190); gr.addColorStop(0, '#1b2836'); gr.addColorStop(.55, '#0e151d'); gr.addColorStop(1, '#05080b'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); const bt = new T.CanvasTexture(bc); bt.colorSpace = T.SRGBColorSpace; scene.background = bt;
   const es = new T.Scene(); es.add(new T.Mesh(new T.SphereGeometry(50, 24, 12), new T.MeshBasicMaterial({color: 0x1c2024, side: T.BackSide})));

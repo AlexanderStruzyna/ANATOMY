@@ -2,6 +2,7 @@
 // (mouth and salivary glands, pharynx, bile ducts, portal and hepatic veins, gut arteries, sphincters, omentum, ligaments),
 // and shows disease on them: dilated or narrowed bowel, inflamed, ischaemic or bleeding segments, a cirrhotic or fatty
 // liver, pancreatitis, stones, ulcers, varices, ascites, free air and the tubes and devices used to treat them.
+import {closer} from '../fitview.js?v=1';
 import * as THREE from './three.module.min.js';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
@@ -16,7 +17,7 @@ function regionGeo(g, part, rid) {   // only the faces of one gut region (e.g. s
   RGEO.set(key, s); return s;
 }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=660';
+import {OrbitControls} from './OrbitControls.js?v=768';
 export {THREE};
 
 export const S = {hidden:new Set(), parts:[], meta:null, lm:{}, regions:[], layer:{}, listeners:{}, see:2, t:0, peri:0.6, fx:[], org:{}, hl:[], drawn:[], lesions:[], dev:{}, labels:[], segMode:false, cut:null};
@@ -202,7 +203,7 @@ const SEGCOL = [[0, 0, 0], [0.95, 0.45, 0.25], [0.2, 0.6, 0.95], [0.4, 0.85, 0.9
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=660').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=768').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -241,7 +242,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=3')).json(); S.meta = meta; S.lm = meta.lm; S.regions = meta.regions;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=660')).unpackMesh('gi.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=768')).unpackMesh('gi.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('gi.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -711,7 +712,7 @@ export function flyTo(target, pos, ms = 900) { fly = {t0:performance.now(), ms, 
 export function frameBox(min, max, dir = [0, 0, 1], pad = 1.3) {
   S.focusR = 0;
   const c = new THREE.Vector3().addVectors(V3(min), V3(max)).multiplyScalar(0.5); const size = V3(max).sub(V3(min)).length() * pad;
-  const d = Math.max(9, size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.2 / Math.max(0.45, camera.aspect) : 1));
+  const d = Math.max(9, closer(size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.2 / Math.max(0.45, camera.aspect) : 1), min, max, dir, pad * 1.1, camera));
   const dn = V3(dir).normalize(), pos = c.clone().addScaledVector(dn, d);
   if (S.viewShift) {   // keep the target left of an open info card: slide the view sideways
     const right = new THREE.Vector3(0, 1, 0).cross(dn).normalize(), w = 2 * d * Math.tan(camera.fov * Math.PI / 360) * camera.aspect;

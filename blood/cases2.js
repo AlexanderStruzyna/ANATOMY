@@ -11,7 +11,7 @@
   // =================== Acute care ===================
   add('Acute care', {id: 'shock_lac', n: 'Lactate 9 with a normal blood pressure', sex: 'M', age: 67,
     story: 'A 67-year-old man (retired secretary) with a week of diarrhea is brought in looking gray. Blood pressure 112/70, heart rate 118, warm peripheries, urine output nil for 8 hours. The resident is reassured by the pressure.',
-    L: {lac: 9.2, ph: 7.21, hco3: 12, pco2: 26, na: 132, k: 5.3, cl: 104, bun: 48, cr: 2.8, glu: 140, wbc: 19.4, neut: 17.2, band: 1.4, crp: 210, pct: 14, alb: 2.6, plt: 96, inr: 1.5, trop: 68},
+    L: {lac: 9.2, ph: 7.21, hco3: 12, pco2: 26, na: 132, k: 5.3, cl: 104, bun: 48, cr: 2.8, glu: 140, wbc: 19.4, neut: 88, band: 7, crp: 210, pct: 14, alb: 2.6, plt: 96, inr: 1.5, trop: 68},
     ctx: {abg: 1, sex: 'M'},
     find: ['Lactate 9.2 with a wide anion gap of 16 and a pH of 7.21', 'PaCO2 26: compensation is appropriate (expected 1.5 \u00d7 12 + 8 = 26)', 'Creatinine 2.8 with anuria', 'Procalcitonin 14 and a left shift'],
     dx: 'Sepsis with severe hypoperfusion (compensated, or cryptic, shock). A normal blood pressure does not exclude shock: the lactate and the anuria are the shock.',
@@ -132,7 +132,7 @@
 
   add('Kidney and electrolytes', {id: 'hyperca', n: 'Calcium 13.6 and very thirsty: hypercalcemia', sex: 'F', age: 66,
     story: 'A 66-year-old woman (bookkeeper) with breast cancer is constipated, confused and drinking constantly. Calcium comes back at 13.6 mg/dL.',
-    L: {ca: 13.6, ica: 1.78, alb: 3.4, phos: 2.2, cr: 1.9, bun: 36, na: 146, k: 3.4, hco3: 28, alp: 320, tp: 7.0, hgb: 10.4, rbc: 3.5},
+    L: {ca: 13.6, ica: 7.1, alb: 3.4, phos: 2.2, cr: 1.9, bun: 36, na: 146, k: 3.4, hco3: 28, alp: 320, tp: 7.0, hgb: 10.4, rbc: 3.5},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Corrected calcium 13.6 mg/dL with a suppressed phosphate', 'Acute kidney injury and hypernatremia from a calcium-driven water diuresis', 'Raised ALP: bone involvement'],
     dx: 'Hypercalcemia of malignancy, with nephrogenic diabetes insipidus and dehydration.',
@@ -174,7 +174,7 @@
   // =================== Infection ===================
   add('Infection', {id: 'malaria', n: 'Fever two weeks after coming home', sex: 'M', age: 31,
     story: 'A 31-year-old man came back from West Africa twelve days ago. Three days of fever and rigors, now jaundiced and a little confused.',
-    L: {hgb: 9.6, rbc: 3.2, plt: 42, wbc: 6.2, neut: 4.8, lymph: 1.0, retic: 2.4, tbili: 4.6, dbili: 1.2, ldh: 760, hapto: 8, glu: 56, lac: 5.2, cr: 2.0, bun: 40, ph: 7.3, hco3: 16, pco2: 32, alt: 68, crp: 180},
+    L: {hgb: 9.6, rbc: 3.2, plt: 42, wbc: 6.2, neut: 77, lymph: 16, retic: 2.4, tbili: 4.6, dbili: 1.2, ldh: 760, hapto: 8, glu: 56, lac: 5.2, cr: 2.0, bun: 40, ph: 7.3, hco3: 16, pco2: 32, alt: 68, crp: 180},
     man: ['rbc'], ctx: {abg: 1, sex: 'M'},
     find: ['Thrombocytopenia with fever after travel: think of this first', 'Hemolysis: high LDH and bilirubin, low haptoglobin, raised retic', 'Hypoglycemia, lactic acidosis and kidney injury: markers of severe disease'],
     dx: 'Severe falciparum malaria.',
@@ -184,7 +184,7 @@
 
   add('Infection', {id: 'ebv', n: 'A sore throat with 60% lymphocytes', sex: 'F', age: 19,
     story: 'A 19-year-old student has had two weeks of sore throat, fever and exhaustion. She was given amoxicillin and developed a widespread rash.',
-    L: {wbc: 16.4, lymph: 10.2, mono: 1.8, neut: 3.8, plt: 118, hgb: 12.8, alt: 180, ast: 150, alp: 190, ggt: 160, tbili: 1.6, ldh: 420, crp: 28},
+    L: {wbc: 16.4, lymph: 62, mono: 11, neut: 24, plt: 118, hgb: 12.8, alt: 180, ast: 150, alp: 190, ggt: 160, tbili: 1.6, ldh: 420, crp: 28},
     ctx: {sex: 'F'},
     find: ['Lymphocytosis with atypical (reactive) lymphocytes on the film', 'Mild thrombocytopenia and a hepatitic picture', 'Rash after amoxicillin: characteristic, and not a penicillin allergy'],
     dx: 'Infectious mononucleosis (Epstein-Barr virus).',
@@ -194,7 +194,7 @@
 
   add('Infection', {id: 'hivsero', n: 'Pancytopenia and a flu that will not go', sex: 'M', age: 27,
     story: 'A 27-year-old man has had three weeks of fever, mouth ulcers, a rash and sore glands, and the blood count is abnormal in all three lines.',
-    L: {wbc: 2.6, lymph: 0.6, neut: 1.6, plt: 96, hgb: 11.2, rbc: 3.8, alt: 62, ldh: 300, crp: 40, tp: 8.6, alb: 3.6},
+    L: {wbc: 2.6, lymph: 23, neut: 62, plt: 96, hgb: 11.2, rbc: 3.8, alt: 62, ldh: 300, crp: 40, tp: 8.6, alb: 3.6},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Lymphopenia with mild pancytopenia', 'Raised globulin fraction (total protein high with a normal albumin)', 'A seroconversion illness picture'],
     dx: 'Acute HIV seroconversion.',
@@ -204,7 +204,7 @@
 
   add('Infection', {id: 'ie_valve', n: 'Fever, anemia and a new murmur', sex: 'M', age: 46,
     story: 'A 46-year-old man who injects drugs has three weeks of fever and night sweats. A new murmur is heard and he has splinter hemorrhages.',
-    L: {hgb: 9.4, rbc: 3.2, wbc: 15.2, neut: 12.8, plt: 108, crp: 220, pct: 6, cr: 1.8, alb: 2.6, ldh: 340, hapto: 30, retic: 1.6, dd: 3.2, inr: 1.3},
+    L: {hgb: 9.4, rbc: 3.2, wbc: 15.2, neut: 84, lymph: 10, plt: 108, crp: 220, pct: 6, cr: 1.8, alb: 2.6, ldh: 340, hapto: 30, retic: 1.6, dd: 3.2, inr: 1.3},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Normocytic anemia of inflammation with a very high CRP', 'Kidney injury: immune complex glomerulonephritis is common here', 'Thrombocytopenia from consumption'],
     dx: 'Infective endocarditis.',
@@ -225,7 +225,7 @@
 
   add('Pregnancy', {id: 'afl_preg', n: 'Jaundice and hypoglycemia at 36 weeks', sex: 'F', age: 32,
     story: 'A 32-year-old woman at 36 weeks has a week of nausea and thirst and is now jaundiced and drowsy.',
-    L: {glu: 43, alt: 320, ast: 280, tbili: 6.8, dbili: 3.4, inr: 2.1, fib: 110, plt: 92, cr: 1.9, nh3: 96, uric: 8.7, alb: 2.4, wbc: 21, neut: 18, lac: 3.8},
+    L: {glu: 43, alt: 320, ast: 280, tbili: 6.8, dbili: 3.4, inr: 2.1, fib: 110, plt: 92, cr: 1.9, nh3: 96, uric: 8.7, alb: 2.4, wbc: 21, neut: 86, lymph: 9, lac: 3.8},
     ctx: {preg: 1, sex: 'F'},
     find: ['Hypoglycemia: unusual in HELLP and typical here', 'A coagulopathy with a LOW fibrinogen and a raised INR: synthetic failure, not just consumption', 'Raised ammonia and a leucocytosis', 'Kidney injury'],
     dx: 'Acute fatty liver of pregnancy.',
@@ -235,7 +235,7 @@
 
   add('Pregnancy', {id: 'preg_norm', n: 'Are these results abnormal, or just pregnant?', sex: 'F', age: 28,
     story: 'A well 28-year-old woman at 30 weeks has routine bloods that the on-call doctor finds alarming.',
-    L: {hgb: 10.6, rbc: 3.6, plt: 132, wbc: 13.6, neut: 10.8, alp: 260, cr: 0.5, bun: 7, alb: 3.0, dd: 2.2, fib: 480, na: 134, uric: 3.7, tsh: 0.3, pco2: 30, hco3: 20, ph: 7.44},
+    L: {hgb: 10.6, rbc: 3.6, plt: 132, wbc: 13.6, neut: 79, lymph: 15, alp: 260, cr: 0.5, bun: 7, alb: 3.0, dd: 2.2, fib: 480, na: 134, uric: 3.7, tsh: 0.3, pco2: 30, hco3: 20, ph: 7.44},
     man: ['rbc'], ctx: {preg: 1, abg: 1, sex: 'F'},
     find: ['Dilutional anemia: plasma volume rises more than red cell mass', 'Mild thrombocytopenia (gestational) and a physiological neutrophilia', 'Placental alkaline phosphatase, so ALP is high with a normal GGT', 'Creatinine LOW because filtration rises: a creatinine of 1.0 in pregnancy is abnormal', 'A mild compensated respiratory alkalosis is normal'],
     dx: 'Normal pregnancy physiology. Nothing here needs treating.',
@@ -246,7 +246,7 @@
   // =================== Children and young people ===================
   add('Children and young people', {id: 'itp_child', n: 'A toddler covered in bruises, otherwise well', sex: 'M', age: 4,
     story: 'A four-year-old is brought in with bruises and petechiae that appeared over two days, two weeks after a cold. He is running around the department.',
-    L: {plt: 9, mpv: 11.8, hgb: 12.4, wbc: 8.2, neut: 3.4, lymph: 4.2, inr: 1.0, aptt: 30, fib: 290, ldh: 200},
+    L: {plt: 9, mpv: 11.8, hgb: 12.4, wbc: 8.2, neut: 41, lymph: 51, inr: 1.0, aptt: 30, fib: 290, ldh: 200},
     ctx: {child: 1, sex: 'M'},
     find: ['Isolated severe thrombocytopenia: everything else is normal', 'Large platelets (high MPV): the marrow is producing, they are being destroyed', 'A well child with no organomegaly and no blasts'],
     dx: 'Acute immune thrombocytopenia of childhood, after a viral illness.',
@@ -256,7 +256,7 @@
 
   add('Children and young people', {id: 'all_child', n: 'Bone pain, pallor and a limp', sex: 'F', age: 6,
     story: 'A six-year-old has stopped walking properly, is pale, bruises easily and has had fevers for three weeks.',
-    L: {wbc: 32, blast: 68, neut: 0.6, lymph: 8, hgb: 7.2, rbc: 2.4, plt: 28, ldh: 1800, uric: 8.7, k: 4.6, phos: 1.9, ca: 8.4, cr: 0.6, alt: 60},
+    L: {wbc: 32, blast: 68, neut: 2, lymph: 25, hgb: 7.2, rbc: 2.4, plt: 28, ldh: 1800, uric: 8.7, k: 4.6, phos: 5.9, ca: 8.4, cr: 0.6, alt: 60},
     man: ['rbc'], ctx: {child: 1, sex: 'F'},
     find: ['Blasts on the film with a high white count', 'Pancytopenia of the normal lines despite the high total count', 'Very high LDH and urate: a large cell turnover already', 'Bone pain: marrow expansion'],
     dx: 'Acute lymphoblastic leukemia.',
@@ -318,7 +318,7 @@
   // =================== Hormones ===================
   add('Hormones', {id: 'thyroid_storm', n: 'Fever, atrial fibrillation and agitation', sex: 'F', age: 41,
     story: 'A 41-year-old woman (pastor) with untreated Graves disease has a chest infection and arrives with a temperature of 102.9 °F (39.4 °C), a heart rate of 168 in atrial fibrillation and florid agitation.',
-    L: {tsh: 0.01, glu: 166, k: 3.2, ca: 10.8, alp: 180, alt: 70, wbc: 14, neut: 11.4, crp: 90, na: 139, hco3: 20, lac: 3.2, trop: 70, bnp: 600},
+    L: {tsh: 0.01, glu: 166, k: 3.2, ca: 10.8, alp: 180, alt: 70, wbc: 14, neut: 81, lymph: 13, crp: 90, na: 139, hco3: 20, lac: 3.2, trop: 70, bnp: 600},
     ctx: {sex: 'F'},
     find: ['TSH undetectable with a clinical storm: the number does not grade the severity', 'Hypokalemia (can be profound in thyrotoxic periodic paralysis)', 'Mild hypercalcemia and a raised ALP from bone turnover', 'A precipitant: infection'],
     dx: 'Thyroid storm precipitated by infection.',
@@ -349,7 +349,7 @@
   // =================== The sample itself ===================
   add('The sample itself', {id: 'clumped', n: 'Platelets of 11 in someone with no bruises', sex: 'M', age: 45,
     story: 'A routine pre-operative count on a well 45-year-old man (accountant) comes back with platelets of 11. Surgery is canceled and hematology is called.',
-    L: {plt: 11, mpv: 12.4, hgb: 15.2, wbc: 7.2, neut: 4.2, inr: 1.0, aptt: 30, fib: 320, ldh: 190},
+    L: {plt: 11, mpv: 12.4, hgb: 15.2, wbc: 7.2, neut: 58, inr: 1.0, aptt: 30, fib: 320, ldh: 190},
     ctx: {sex: 'M'},
     find: ['A count of 11 with no petechiae, no bruising, no bleeding at all', 'Platelet clumps seen on the film', 'Everything else normal'],
     dx: 'EDTA-dependent pseudothrombocytopenia. An in-vitro artifact, not a disease.',

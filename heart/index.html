@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<link rel="preload" href="heart.mpk?v=5" as="fetch" crossorigin><link rel="modulepreload" href="three.module.min.js">
+<link rel="preload" href="heart.mpk?v=5" as="fetch" crossorigin><link rel="modulepreload" href="three.module.min.js"><!--mods--><link rel="modulepreload" href="./ui.js?v=768"><link rel="modulepreload" href="./core.js?v=768"><link rel="modulepreload" href="./lesion3d.js?v=768"><link rel="modulepreload" href="./rhythm.js?v=768"><link rel="modulepreload" href="./explain.js?v=768"><link rel="modulepreload" href="./scen.js?v=768"><link rel="modulepreload" href="./patients.js?v=768"><link rel="modulepreload" href="./extras.js?v=768"><link rel="modulepreload" href="./devices2.js?v=768"><link rel="modulepreload" href="./devoutline.js?v=768"><link rel="modulepreload" href="./devbest.js?v=768"><link rel="modulepreload" href="./flow.js?v=768"><link rel="modulepreload" href="./meds.js?v=768"><link rel="modulepreload" href="./images.js?v=768"><link rel="modulepreload" href="./study.js?v=768"><link rel="modulepreload" href="./leads3d.js?v=768"><link rel="modulepreload" href="./pearls.js?v=768"><link rel="modulepreload" href="./challenge.js?v=768"><link rel="modulepreload" href="./clot.js?v=768"><link rel="modulepreload" href="./sounds.js?v=768"><link rel="modulepreload" href="./drips.js?v=768"><link rel="modulepreload" href="./OrbitControls.js?v=768"><link rel="modulepreload" href="./scen2.js?v=768"><link rel="modulepreload" href="./scen3.js?v=768"><link rel="modulepreload" href="./scen4.js?v=768"><link rel="modulepreload" href="./scen5.js?v=768"><link rel="modulepreload" href="./scen6.js?v=768"><link rel="modulepreload" href="./scen7.js?v=768"><link rel="modulepreload" href="./scen-deep.js?v=768"><link rel="modulepreload" href="../names.js?v=1"><link rel="modulepreload" href="../lump.js?v=1"><link rel="modulepreload" href="./devins.js?v=768"><!--/mods-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heart simulator</title>
-<script src="../lite.js?v=467"></script><script src="../real3d.js?v=19" data-three="three.module.min.js"></script>
+<script src="../lite.js?v=750"></script><script src="../real3d.js?v=22" data-three="three.module.min.js"></script>
 <style>
 /* VOICE: calm bedside teacher for exam review learners
    IDEA: a cardiac ICU bay: the real heart on the table, the bedside monitor under it, the case notes beside it
@@ -309,7 +309,7 @@ html body .dfl{color:#9fb3c2!important}html body .dfpace{border-top-color:#2e425
 html body .dfmsg{background:#111c26!important;border-color:#2e4252!important;color:#e6edf3!important}
 html body .dfmsg.bad{background:#3a1512!important;border-color:#d7392b!important}html body .dfmsg.ok{background:#10301f!important;border-color:#1f9a5c!important}html body .dfmsg.tip{background:#10243a!important;border-color:#1f6fb8!important}
 html body .cimg img,html body #imgwin img{background:#0b1116!important}
-</style><script src="smartfind.js?v=674"></script></head>
+</style><script src="smartfind.js?v=768"></script></head>
 <body>
 <header><h1>Heart simulator</h1><p>A real 3D heart for exam review and study. Teaching model, not for clinical decisions.</p></header>
 <div class="wrap">
@@ -350,26 +350,25 @@ html body .cimg img,html body #imgwin img{background:#0b1116!important}
   </aside>
 </div>
 <div id="m12"><div class="box"><button class="x" aria-label="Close">&times;</button><div class="cap" id="m12cap"></div><canvas id="c12"></canvas></div></div>
-<script src="selglow.js?v=674"></script>
-<script src="devview.js?v=702"></script>
-<script type="module" src="cutaway.js?v=745" data-sim="heart"></script>
-<script type="module" src="ui.js?v=743"></script><script type="module" src="ekg.js?v=743"></script>
-<script src="nav.js?v=674" defer></script>
-<script src="more3d.js?v=674" defer></script><script src="anat3d.js?v=674" defer></script>
-<script src="components.js?v=674" defer></script>
-<script src="deep.js?v=674" defer></script>
+<script src="selglow.js?v=768"></script>
+<script src="devview.js?v=768"></script>
+<script type="module" src="ui.js?v=768"></script><script type="module" src="cutaway.js?v=768" data-sim="heart"></script><script type="module" src="ekg.js?v=768"></script>
+<script src="nav.js?v=768" defer></script>
+<script src="more3d.js?v=768" defer></script><script src="anat3d.js?v=768" defer></script>
+<script src="components.js?v=768" defer></script>
+<script src="deep.js?v=768" defer></script>
 <script src="partsimg.js?v=462i9" defer></script>
-<script src="partsreuse.js?v=674" defer></script>
-<script src="organparts.js?v=674" defer></script><script src="../partfocus.js?v=214" defer></script><script src="../deeplink.js?v=1" defer></script><script src="guide.js?v=674" defer></script><script src="../caseindex.js?v=676" defer></script><script src="../crosslink.js?v=562" data-sim="heart" defer></script><script src="../casetab.js?v=540" data-sim="heart" defer></script><script src="../caseimg.js?v=485" defer></script><script src="../caseimg2.js?v=485" defer></script><script src="../casekit.js?v=540" defer></script><script src="buildkit2.js?v=674" defer></script><script src="buildkit.js?v=674" defer></script><script src="buildkit4.js?v=743" defer></script><script src="buildkit3.js?v=676" defer></script><script src="../casebuild.js?v=490" data-sim="heart" data-pane="#p-cases" data-before="#csel" data-title="#cbody>h2" defer></script><script src="ddxdata.js?v=676" defer></script><script src="../ddx.js?v=215" data-sim="heart" defer></script><script src="pvardata.js?v=676" defer></script><script src="../patientvar.js?v=2" data-sim="heart" defer></script>
-<script src="qx.js?v=743" defer></script>
-<script src="exampics.js?v=674" defer></script>
-<script src="cellscn.js?v=745" defer></script><script src="cellscn2.js?v=720" defer></script><script src="cellscn3.js?v=720" defer></script><script src="cellscn4.js?v=745" defer></script><script src="animlook.js?v=674"></script><script src="../tissuefx.js?v=745" defer></script><script src="cellview.js?v=745" defer></script><script src="../walk3d.js?v=674" defer></script><script src="casewalk.js?v=745" defer></script><script src="walkheart6.js?v=674" defer></script><script src="walkheart7.js?v=674" defer></script><script src="walkheart8.js?v=674" defer></script><script src="walkheart9.js?v=674" defer></script><script src="walkheart10.js?v=674" defer></script><script src="walkmap.js?v=743" defer></script><script src="stepfit.js?v=676" defer></script><script src="walkheart.js?v=743" defer></script><script src="bloodlink.js?v=745" defer></script>
-<script src="examx.js?v=691" data-sim="heart" data-name="Heart" data-pane="#p-quiz" defer></script><script src="txfind.js?v=674" data-sel="#p-meds,#p-chal" defer></script><script src="casefind.js?v=674" data-sel="#csel,#chsel" defer></script>
-<script src="viewfav.js?v=674" data-sim="heart" defer></script>
-<script src="bodyctl.js?v=674" data-sim="heart" defer></script>
-<script src="hbox.js?v=674" defer></script><script src="pv.js?v=674" defer></script><script src="echo.js?v=674" defer></script><script src="lines.js?v=674" defer></script><script src="cath.js?v=674" defer></script>
-<script type="module" src="mol3d.js?v=674" data-sim="heart"></script>
-<script type="module" src="../ecmo.js?v=691" data-sim="heart"></script>
+<script src="partsreuse.js?v=768" defer></script>
+<script src="organparts.js?v=768" defer></script><script src="../partfocus.js?v=214" defer></script><script src="../deeplink.js?v=1" defer></script><script src="guide.js?v=768" defer></script><script src="../caseindex.js?v=676" defer></script><script src="../crosslink.js?v=562" data-sim="heart" defer></script><script src="../casetab.js?v=540" data-sim="heart" defer></script><script src="../caseimg.js?v=485" defer></script><script src="../caseimg2.js?v=485" defer></script><script src="../casekit.js?v=540" defer></script><script src="buildkit2.js?v=768" defer></script><script src="buildkit.js?v=768" defer></script><script src="buildkit4.js?v=768" defer></script><script src="buildkit3.js?v=768" defer></script><script src="../casebuild.js?v=490" data-sim="heart" data-pane="#p-cases" data-before="#csel" data-title="#cbody>h2" defer></script><script src="ddxdata.js?v=768" defer></script><script src="../ddx.js?v=215" data-sim="heart" defer></script><script src="pvardata.js?v=768" defer></script><script src="../patientvar.js?v=2" data-sim="heart" defer></script>
+<script src="qx.js?v=768" defer></script>
+<script src="exampics.js?v=768" defer></script>
+<script src="cellscn.js?v=768" defer></script><script src="cellscn2.js?v=768" defer></script><script src="cellscn3.js?v=768" defer></script><script src="cellscn4.js?v=768" defer></script><script src="animlook.js?v=768"></script><script src="../tissuefx.js?v=745" defer></script><script src="cellview.js?v=768" defer></script><script src="../walk3d.js?v=674" defer></script><script src="casewalk.js?v=768" defer></script><script src="walkheart6.js?v=768" defer></script><script src="walkheart7.js?v=768" defer></script><script src="walkheart8.js?v=768" defer></script><script src="walkheart9.js?v=768" defer></script><script src="walkheart10.js?v=768" defer></script><script src="walkmap.js?v=768" defer></script><script src="stepfit.js?v=768" defer></script><script src="walkheart.js?v=768" defer></script><script src="bloodlink.js?v=768" defer></script>
+<script src="examx.js?v=768" data-sim="heart" data-name="Heart" data-pane="#p-quiz" defer></script><script src="txfind.js?v=768" data-sel="#p-meds,#p-chal" defer></script><script src="casefind.js?v=768" data-sel="#csel,#chsel" defer></script>
+<script src="viewfav.js?v=768" data-sim="heart" defer></script>
+<script src="bodyctl.js?v=768" data-sim="heart" defer></script>
+<script src="hbox.js?v=768" defer></script><script src="pv.js?v=768" defer></script><script src="echo.js?v=768" defer></script><script src="lines.js?v=768" defer></script><script src="cath.js?v=768" defer></script>
+<script type="module" src="mol3d.js?v=768" data-sim="heart"></script>
+<script type="module" src="../ecmo.js?v=768" data-sim="heart"></script>
 <script src="../deal.js?v=691" defer></script><script src="../tidyall.js?v=463" data-sim="heart" defer></script>
 <script src="../scanmark.js?v=485" defer></script><script src="../realscan.js?v=566" defer></script><script src="../realbuild.js?v=485" defer></script><script src="../angio.js?v=463" defer></script><script src="../scanview.js?v=463" defer></script>
 </body></html>

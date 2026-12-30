@@ -343,7 +343,7 @@ Pressure bag, watch the calf
 - 7 days, like a vein catheter || Bone infection would be likely.
 - Until the patient goes home || See above.
 # Give blood
-## The right mix | g8b;g8
+## The right mix | x:mol/hgb-3=What the red cells bring, 3D;x:mol/clot-3=Threads that hold a clot, 3D;g8b;g8
 - Red cells, plasma and platelets 1 : 1 : 1, or whole blood.
 - Tranexamic acid 2 g, or 1 g and then 1 g over 8 hours, within 3 hours of the injury.
 - Calcium: 1 g with the first units. Citrate in the bags binds it.

@@ -678,13 +678,19 @@ var MeshoptSimplifier = (function () {
 // ---- one shape: the same points with fewer and fewer triangles. e: how far off (cm) each level may be. The directions of the
 // surface, its colors, tendon and fibers count too (a: values of each point, w: their weight): a change of a third of their
 // range counts as much as being off by e.
+// Thin tubes (d.r: how thick at each point) are drawn at least d.r3 x e thick at that distance, so that is the shape that counts.
+function wide(d, least) {
+  var n = d.r.length, z = d.w.length, i, x; if (!d.q) d.q = new Float32Array(d.p.length); d.q.set(d.p);
+  for (i = 0; i < n; i++) if (d.r[i] > 0 && d.r[i] < least) { x = least - d.r[i]; d.q[i * 3] += d.a[i * z] * x; d.q[i * 3 + 1] += d.a[i * z + 1] * x; d.q[i * 3 + 2] += d.a[i * z + 2] * x; }
+}
 onmessage = function (m) {
   var d = m.data, t = performance.now();
   MeshoptSimplifier.ready.then(function () {
     var L = [], cur = d.i, z = d.w.length, big = d.p.length / 3 > 65535, k, r, w, q, buf = [];
     for (k = 0; k < d.e.length; k++) {
       w = d.w.map(function (x) { return x * d.e[k] * 3; });
-      r = MeshoptSimplifier.simplifyWithAttributes(cur, d.p, 3, d.a, z, w, null, 0, d.e[k], k > 1 ? ['ErrorAbsolute', 'Permissive', 'Prune'] : ['ErrorAbsolute', 'Permissive'])[0];
+      if (d.r) wide(d, d.e[k] * d.r3);
+      r = MeshoptSimplifier.simplifyWithAttributes(cur, d.q || d.p, 3, d.a, z, w, null, 0, d.e[k], k > 1 ? ['ErrorAbsolute', 'Permissive', 'Prune'] : ['ErrorAbsolute', 'Permissive'])[0];
       if (r.length > cur.length * 0.85) { L.push(L.length ? L[L.length - 1] : null); continue; }
       cur = r; q = big ? new Uint32Array(r) : new Uint16Array(r); buf.push(q.buffer); L.push(q);
     }

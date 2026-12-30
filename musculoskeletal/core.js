@@ -1,13 +1,14 @@
 // Core viewer: loads the BodyParts3D meshes, materials, layers, picking, camera views, X-ray and cutaway.
 // Designed to extend to other body systems later: each part has a system category (c) and layers are data driven.
+import {fitDist, upright, wholeBody} from '../fitview.js?v=1';
 import * as THREE from './three.module.min.js';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE, {kick: () => { S.dirty = true; }}); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=690';
-import {WIN, setWindow as winSet, openWindow, inWindow} from './opening.js?v=690';
+import {OrbitControls} from './OrbitControls.js?v=768';
+import {WIN, setWindow as winSet, openWindow, inWindow} from './opening.js?v=768';
 export {THREE};
 
 export const LAYERS = [
@@ -202,16 +203,16 @@ export function principal(pos) {
     Ears, hair, brows, lashes and nails come from ../head3d.js. */
 const SKIN = {v:65000, t:129990, lo:[-32.9912, -1.3518, -4.4984], hi:[32.8657, 164.168, 23.9327]};
 async function fineSkin() {
-  const m = SKIN, buf = await (await import('./meshpack.js?v=690')).unpackMesh('skin.mpk?v=2'), q = new Uint16Array(buf, 0, m.v * 3), pos = new Float32Array(m.v * 3), ao = Float32Array.from(new Uint8Array(buf, m.v * 6 + m.t * 6, m.v), v => v / 255);
+  const m = SKIN, buf = await (await import('./meshpack.js?v=768')).unpackMesh('skin.mpk?v=2'), q = new Uint16Array(buf, 0, m.v * 3), pos = new Float32Array(m.v * 3), ao = Float32Array.from(new Uint8Array(buf, m.v * 6 + m.t * 6, m.v), v => v / 255);
   for (let i = 0; i < pos.length; i++) { const h = i % 3; pos[i] = m.lo[h] + q[i] * (m.hi[h] - m.lo[h]) / 65535; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('ao', new THREE.BufferAttribute(ao, 1)); g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf.slice(m.v * 6, m.v * 6 + m.t * 6)), 1)); g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere(); return g;
 }
 export async function load(onProgress) {
   const fine = fineSkin().catch(e => { console.warn('fine skin', e); return null; });
-  const meta = await (await fetch('meta.json?v=690')).json();
+  const meta = await (await fetch('meta.json?v=768')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=690')).unpackMesh('body.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=768')).unpackMesh('body.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('body.bin?v=24'); if (!res.ok) res = null; } catch (e) { res = null; }
@@ -252,7 +253,7 @@ export async function load(onProgress) {
   const sk = S.parts.find(p => p.c === 'skin'), fg = sk && await fine; if (fg) { sk.geo.dispose(); sk.geo = fg; sk.box = fg.boundingBox.clone(); sk.center = sk.box.getCenter(new THREE.Vector3()); S.fine = true; }   // the coarse skin of the pack stays when the fine one does not load
   // tendon portions of each muscle (precomputed per vertex: thin parts near the muscle ends)
   try {
-    const {default:b64, FLAT} = await import('./tendon.js?v=690');
+    const {default:b64, FLAT} = await import('./tendon.js?v=768');
     const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
     const w = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
     let o = 0;
@@ -265,7 +266,7 @@ export async function load(onProgress) {
 
 export function build(canvas) {
   renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); import('./perf.js?v=690').then(m => m.tune(renderer, () => { S.dirty = true; })).catch(() => {});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); import('./perf.js?v=768').then(m => m.tune(renderer, () => { S.dirty = true; })).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.localClippingEnabled = true;
@@ -451,27 +452,28 @@ let curRegion = null;
 export function view(dir, instant) {
   const r = curRegion || REGIONS.whole;
   const v = dir.isVector3 ? dir : new THREE.Vector3(...DIRS[dir]);
-  flyTo(r.t(), r.d * fitK(), v, instant);
+  // an upright screen: the whole body from top to bottom, any other region as close as its width allows (../fitview.js)
+  if (r === REGIONS.whole && (camera.aspect < 1 || Math.abs(v.y) < v.length() * 0.8)) { const w = wholeBody(v.toArray(), camera.fov, camera.aspect); return flyTo(new THREE.Vector3(...w.t), w.d, v, instant); }
+  flyTo(r.t(), r.box ? fitDist(r.box[0], r.box[1], v.toArray(), camera.fov, camera.aspect, 0.93) : upright(r.d, camera, r.w), v, instant);
 }
-function fitK() { const a = camera.aspect || 1; return a < 0.8 ? 1.25 / Math.max(a, 0.45) * 0.75 : 1; }
 const LM = (b, s, f, sl) => () => landmark(b, s, {f, sl});
 export const REGIONS = {
   whole:{n:'Whole body', t:() => new THREE.Vector3(0, 86, 0), d:300},
   head:{n:'Skull and face', t:LM('frontal bone','M',[0.5,0.2,0.3]), d:77},
   cspine:{n:'Neck (cervical spine)', t:LM('fourth cervical vertebra','M',[0.5,0.5,0.5]), d:69},
   chest:{n:'Chest and ribs', t:LM('body of sternum','M',[0.5,0.5,0.0]), d:133},
-  tlspine:{n:'Thoracolumbar spine', t:LM('first lumbar vertebra','M',[0.5,0.5,0.5]), d:121},
+  tlspine:{n:'Thoracolumbar spine', t:LM('first lumbar vertebra','M',[0.5,0.5,0.5]), d:121, w:0.7},
   pelvis:{n:'Pelvis and hips', t:LM('sacrum','M',[0.5,0.4,1]), d:133},
   shoulder:{n:'Shoulder', t:LM('humerus','R',[0.5,0.5,0.5],[0.9,1]), d:69},
-  arm:{n:'Upper arm', t:LM('humerus','R',[0.5,0.5,0.5],[0.3,0.7]), d:89},
+  arm:{n:'Upper arm', t:LM('humerus','R',[0.5,0.5,0.5],[0.3,0.7]), d:89, w:0.55},
   elbow:{n:'Elbow', t:LM('humerus','R',[0.5,0.5,0.5],[0,0.06]), d:57},
-  forearm:{n:'Forearm', t:LM('radius','R',[0.5,0.5,0.5],[0.3,0.7]), d:82},
+  forearm:{n:'Forearm', t:LM('radius','R',[0.5,0.5,0.5],[0.3,0.7]), d:82, w:0.55},
   wrist:{n:'Wrist', t:LM('capitate','R',[0.5,0.5,0.5]), d:40},
   hand:{n:'Hand and fingers', t:LM('third metacarpal bone','R',[0.5,0.2,0.5]), d:51},
   hip:{n:'Hip', t:LM('femur','R',[0.5,0.5,0.5],[0.85,1]), d:73},
-  thigh:{n:'Thigh', t:LM('femur','R',[0.5,0.5,0.5],[0.3,0.7]), d:121},
+  thigh:{n:'Thigh', t:LM('femur','R',[0.5,0.5,0.5],[0.3,0.7]), d:121, w:0.55},
   knee:{n:'Knee', t:LM('femur','R',[0.5,0.5,0.5],[0,0.04]), d:62},
-  leg:{n:'Lower leg', t:LM('tibia','R',[0.5,0.5,0.5],[0.3,0.7]), d:111},
+  leg:{n:'Lower leg', t:LM('tibia','R',[0.5,0.5,0.5],[0.3,0.7]), d:111, w:0.5},
   ankle:{n:'Ankle', t:LM('talus','R',[0.5,0.5,0.5]), d:48},
   foot:{n:'Foot and toes', t:LM('second metatarsal bone','R',[0.5,0.5,0.5]), d:57},
 };
@@ -655,7 +657,7 @@ export function zoneLabel(key) {
   const s = sk && z.subs.find(x => x[0] === sk); return s ? `${s[1]} (${z.n.toLowerCase()})` : z.n;
 }
 S.zoneMap = null; S.zone = null;
-export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=690')).json(); } catch (e) { S.zoneMap = {}; } }
+export async function loadZones() { try { S.zoneMap = await (await fetch('zones.json?v=768')).json(); } catch (e) { S.zoneMap = {}; } }
 export function showZone(key, dir) {
   S.zone = key || null;
   if (!key) { S.iso = null; applyLayers(); reExplode(); curRegion = null; view(dir || 'front'); emit('zone', null); return; }
@@ -666,7 +668,7 @@ export function showZone(key, dir) {
   if (!box.isEmpty()) {
     const c = box.getCenter(new THREE.Vector3()), r = box.getBoundingSphere(new THREE.Sphere()).radius;
     const d = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.0;
-    curRegion = {t:() => c.clone(), d};
+    curRegion = {t:() => c.clone(), d, box:camera.aspect < 1 ? [box.min.toArray(), box.max.toArray()] : null};
     const zk = key.split(':')[0];
     view(dir || (zk === 'armR' || zk === 'legR' ? 'front' : 'front'));
   }

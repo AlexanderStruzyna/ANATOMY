@@ -64,7 +64,7 @@
 
   add('Infection', {id: 'dengue', sc: {s: [], tx: 0, k: 'infect'}, n: 'Fever gone, but now belly pain and a rising hematocrit: severe dengue', sex: 'F', age: 34,
     story: 'A 34-year-old hotel manager came back to Orlando from a family visit in San Juan, Puerto Rico, a week ago. She had five days of high fever, pain behind the eyes and aching bones. This morning the fever was gone, but she feels worse: belly pain, vomiting, bleeding gums, cold hands. Pulse 118, BP 96/80. She had dengue as a teenager.',
-    L: {hgb: 17.2, hct: 52, rbc: 5.9, wbc: 2.1, neut: 0.8, lymph: 1.1, plt: 24, ast: 340, alt: 190, alb: 2.7, bun: 26, cr: 1.1, na: 131, lac: 3.4, hco3: 19, crp: 14, aptt: 42, inr: 1.1, fib: 210},
+    L: {hgb: 17.2, hct: 52, rbc: 5.9, wbc: 2.1, neut: 38, lymph: 52, plt: 24, ast: 340, alt: 190, alb: 2.7, bun: 26, cr: 1.1, na: 131, lac: 3.4, hco3: 19, crp: 14, aptt: 42, inr: 1.1, fib: 210},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Hematocrit 52 (usually about 40): plasma is leaking out and the red cells are left behind', 'Platelets 24 and white cells 2.1 in someone back from the tropics',
       'Albumin 2.7: it leaks out with the plasma', 'AST higher than ALT, CRP low: fits a virus, not bacterial sepsis', 'BP 96/80: the gap between the two numbers is only 16. Shock is close, although the top number looks fair'],
@@ -76,7 +76,7 @@
 
   add('Infection', {id: 'typhoid', sc: {s: [], tx: 0, k: 'infect'}, n: 'Two weeks of climbing fever after a wedding in Karachi: typhoid', sex: 'M', age: 23,
     story: 'A 23-year-old pharmacy student from Houston came home from a cousin’s wedding in Karachi three weeks ago. The fever has climbed a little each day and is now 104.2 °F (40.1 °C). He has a headache, a dry cough, no bowel movement for four days, and is dull and slow to answer. Pulse only 84. Pale pink spots on his belly, spleen just felt. He had no vaccine before the trip.',
-    L: {hgb: 11.6, wbc: 3.9, neut: 2.9, lymph: 0.9, eos: 0, plt: 112, crp: 165, pct: 2.8, ast: 128, alt: 104, alp: 150, ldh: 420, na: 130, cr: 1.1, lac: 1.9, alb: 3.1},
+    L: {hgb: 11.6, wbc: 3.9, neut: 74, lymph: 23, eos: 0, plt: 112, crp: 165, pct: 2.8, ast: 128, alt: 104, alp: 150, ldh: 420, na: 130, cr: 1.1, lac: 1.9, alb: 3.1},
     ctx: {sex: 'M'},
     find: ['White cells normal or low in a very ill patient: typhoid lives inside the immune cells', 'Eosinophils 0: common in typhoid, and rare in parasite infections', 'Mildly raised liver tests, more like a bystander than hepatitis', 'Fever of 104 °F with a pulse of 84: slower than expected', 'CRP and procalcitonin say bacteria'],
     dx: 'Typhoid fever (Salmonella Typhi), probably an extensively drug-resistant strain.',
@@ -87,7 +87,7 @@
 
   add('Infection', {id: 'rabies', sc: {s: [], tx: 0, k: 'infect'}, n: 'A bat in the bedroom at night: rabies exposure', sex: 'F', age: 9,
     story: 'A 9-year-old girl at her grandparents’ cabin in Vermont woke up to a bat flying in her room. Her grandfather opened the window and it was gone. She says she was asleep. There is one tiny scratch on her left hand. She feels fine. Her blood tests are normal. She weighs 62 lb (28 kg).',
-    L: {hgb: 12.9, wbc: 6.4, neut: 3.3, lymph: 2.5, plt: 290, crp: 1, na: 139, k: 4.1, cr: 0.5, glu: 92, alt: 18, ast: 26},
+    L: {hgb: 12.9, wbc: 6.4, neut: 52, lymph: 39, plt: 290, crp: 1, na: 139, k: 4.1, cr: 0.5, glu: 92, alt: 18, ast: 26},
     ctx: {child: 1, sex: 'F'},
     find: ['Every result is normal. No blood test can show rabies at this stage: the decision comes from the story', 'Sleeping child + bat in the room = exposure, with or without a mark', 'The bat got away, so it cannot be tested'],
     dx: 'Possible rabies exposure from a bat. She needs treatment today.',
@@ -98,7 +98,7 @@
 
   add('Infection', {id: 'ebola', sc: {s: [], tx: 0, k: 'infect'}, n: 'Aid worker with fever and vomiting ten days after an outbreak: Ebola disease', sex: 'M', age: 39,
     story: 'A 39-year-old water engineer for an aid group flew home from an Ebola outbreak in the Democratic Republic of the Congo 10 days ago. He helped carry a sick driver there. Four days ago: fever, headache and muscle pain. Since yesterday he has vomited and had watery diarrhea a dozen times. Red eyes, hiccups, oozing at a finger-prick site. Pulse 124, BP 88/54.',
-    L: {hgb: 15.8, hct: 47, wbc: 2.6, neut: 1.7, lymph: 0.6, plt: 58, ast: 1240, alt: 460, tbili: 1.3, bun: 58, cr: 3.1, k: 2.8, na: 128, ca: 7.6, mg: 1.3, glu: 66, lac: 5.8, hco3: 14, ck: 2600, inr: 1.6, aptt: 54, dd: 6.5, fib: 180, alb: 2.6, crp: 88},
+    L: {hgb: 15.8, hct: 47, wbc: 2.6, neut: 65, lymph: 23, plt: 58, ast: 1240, alt: 460, tbili: 1.3, bun: 58, cr: 3.1, k: 2.8, na: 128, ca: 7.6, mg: 1.3, glu: 66, lac: 5.8, hco3: 14, ck: 2600, inr: 1.6, aptt: 54, dd: 6.5, fib: 180, alb: 2.6, crp: 88},
     ctx: {sex: 'M'},
     find: ['Travel to an outbreak within 21 days plus fever: isolate before anything else', 'AST far above ALT: the virus hits liver and muscle (CK is high too)', 'Lymphocytes and platelets low', 'Potassium 2.8, calcium 7.6, creatinine 3.1: several liters lost by vomiting and diarrhea', 'Long clotting times and high D-dimer. Yet most die of fluid loss and organ failure, not of bleeding'],
     dx: 'Ebola disease (Zaire type) with severe fluid loss, kidney injury and early clotting failure.',
@@ -109,9 +109,9 @@
 
   add('Infection', {id: 'hydatid', sc: {s: [], tx: 0, k: 'infect'}, n: 'Sheep rancher with a full feeling and a cyst in the liver: hydatid disease', sex: 'M', age: 44,
     story: 'A 44-year-old sheep rancher in Utah grew up in the highlands of Peru, where the family dogs were fed the insides of slaughtered sheep. For a year he has felt full on the right side. Last month he had hives twice. No fever. The liver edge is smooth and low. An ultrasound done for gallstones shows a 7 cm cyst with a membrane floating inside.',
-    L: {hgb: 14.6, wbc: 8.9, neut: 4.9, lymph: 2.2, eos: 1.3, plt: 265, tbili: 1.5, dbili: 0.8, alp: 210, ggt: 170, alt: 46, ast: 38, crp: 7, alb: 4.1, inr: 1.0},
+    L: {hgb: 14.6, wbc: 8.9, neut: 55, lymph: 25, eos: 15, plt: 265, tbili: 1.5, dbili: 0.8, alp: 210, ggt: 170, alt: 46, ast: 38, crp: 7, alb: 4.1, inr: 1.0},
     ctx: {sex: 'M'},
-    find: ['Eosinophils 1.3: a worm is on the list. They are raised in only about 1 in 4 with a closed cyst, more when it leaks', 'Alkaline phosphatase and GGT up: the cyst presses on a bile duct', 'CRP nearly normal, no fever: speaks against an abscess', 'Hives: small leaks of cyst fluid'],
+    find: ['Eosinophils 15% (about 1,300 per µL, normal under 500): a worm is on the list. They are raised in only about 1 in 4 with a closed cyst, more when it leaks', 'Alkaline phosphatase and GGT up: the cyst presses on a bile duct', 'CRP nearly normal, no fever: speaks against an abscess', 'Hives: small leaks of cyst fluid'],
     dx: 'Cystic echinococcosis (hydatid cyst) of the liver, active stage, 7 cm.',
     why: 'The tiny tapeworm Echinococcus granulosus lives in the gut of dogs. Its eggs stick to fur, soil and hands. Swallowed by a sheep, or by mistake a person, the larva bores through the bowel wall and is caught in the liver. There it grows about half an inch a year into a cyst with thousands of heads in it. The body tolerates it for decades, as long as it stays closed. If it bursts: anaphylaxis, or new cysts all over the belly. What else could it be? Simple cyst (thin wall, nothing inside), amebic or bacterial abscess (fever), cystic tumor, polycystic liver, alveolar echinococcosis (grows like a cancer).',
     tx: ['hydimg', 'albend', 'pair', 'hyddog'], bad: ['hydblind', 'hydmetro'], smear: 'eos',
@@ -120,7 +120,7 @@
 
   add('Infection', {id: 'histo', sc: {s: ['marrow'], tx: 0, k: 'infect'}, n: 'Fever and falling counts on a TNF blocker: disseminated histoplasmosis', sex: 'F', age: 61,
     story: 'A 61-year-old retired school librarian from Kentucky has rheumatoid arthritis, well controlled with adalimumab, methotrexate and prednisone 5 mg. Two months ago she cleaned out an old chicken coop. For 5 weeks: fever, night sweats, 18 lb lost, a sore on her tongue. Two courses of antibiotics did nothing. Liver and spleen are large. BP 92/58.',
-    L: {hgb: 8.7, rbc: 3.0, hct: 26, mcv: 88, retic: 0.9, wbc: 1.8, neut: 1.2, lymph: 0.3, plt: 54, ferr: 9200, ldh: 1150, ast: 168, alt: 74, alp: 390, ggt: 260, tbili: 1.8, crp: 142, na: 127, k: 5.6, glu: 68, cort: 4, ca: 10.9, alb: 2.4, cr: 1.3},
+    L: {hgb: 8.7, rbc: 3.0, hct: 26, mcv: 88, retic: 0.9, wbc: 1.8, neut: 67, lymph: 17, plt: 54, ferr: 9200, ldh: 1150, ast: 168, alt: 74, alp: 390, ggt: 260, tbili: 1.8, crp: 142, na: 127, k: 5.6, glu: 68, cort: 4, ca: 10.9, alb: 2.4, cr: 1.3},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['All three cell lines are low and the marrow does not answer: something fills the marrow', 'Ferritin 9,200 and LDH 1,150: typical of this infection, and can tip over into HLH', 'Alkaline phosphatase higher than ALT: small granulomas all over the liver',
       'Sodium 127, potassium 5.6, glucose 68, cortisol 4: the adrenal glands are failing', 'The film: small yeasts packed inside monocytes'],
@@ -132,7 +132,7 @@
 
   add('Infection', {id: 'babesia', sc: {s: ['haemolysis', 'bili'], tx: 0, k: 'infect'}, n: 'Dark urine and fever on Long Island, no spleen: babesiosis', sex: 'M', age: 71,
     story: 'A 71-year-old retired ferry captain from Montauk, New York, lost his spleen in a car crash 30 years ago. He gardens and walks two dogs in the dunes. For 10 days: chills, drenching sweats, tiredness. Now his urine is the color of cola and he is short of breath on the stairs. He has not traveled. No tick was noticed. Temperature 102.9 °F (39.4 °C), pulse 112, BP 104/60.',
-    L: {hgb: 7.4, rbc: 2.4, hct: 22, mcv: 94, retic: 7.8, wbc: 5.8, neut: 4.1, lymph: 1.0, plt: 48, ldh: 1480, hapto: 5, tbili: 5.2, dbili: 1.1, ast: 142, alt: 64, cr: 2.2, bun: 44, crp: 170, lac: 2.6, na: 133},
+    L: {hgb: 7.4, rbc: 2.4, hct: 22, mcv: 94, retic: 7.8, wbc: 5.8, neut: 71, lymph: 17, plt: 48, ldh: 1480, hapto: 5, tbili: 5.2, dbili: 1.1, ast: 142, alt: 64, cr: 2.2, bun: 44, crp: 170, lac: 2.6, na: 133},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Hemolysis: LDH high, haptoglobin gone, bilirubin mostly unconjugated, reticulocytes up', 'Platelets 48 with fever in tick season', 'The film: rings inside 14% of the red cells, a few in groups of four (Maltese cross)', 'Howell-Jolly bodies: no spleen, and the spleen is what clears these cells', 'Creatinine 2.2: free hemoglobin harms the kidneys'],
     dx: 'Severe babesiosis (Babesia microti), 14% of red cells infected, in a man without a spleen.',

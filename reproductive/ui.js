@@ -1,18 +1,19 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import * as C from './core.js?v=741';
+import {names, spot} from '../names.js?v=1';
+import * as C from './core.js?v=768';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, keyFor} from './info.js?v=743';
-import {CASES, GROUPS, caseById} from './cases.js?v=743';
-import {EXAMS, REVIEW} from './exam.js?v=741';
-import {QB} from './qbank.js?v=743';
-import {IMG, IMGP} from './images.js?v=741';
-import {initTreat} from './treat.js?v=743';
-import {initLearn} from './learn.js?v=741';
-import * as PGX from './pregui.js?v=741';
-import './travel.js?v=743';
-import * as LAB from './labour.js?v=741';
-import * as TLM from './timeline.js?v=741';
+import {INFO, keyFor} from './info.js?v=768';
+import {CASES, GROUPS, caseById} from './cases.js?v=768';
+import {EXAMS, REVIEW} from './exam.js?v=768';
+import {QB} from './qbank.js?v=768';
+import {IMG, IMGP} from './images.js?v=768';
+import {initTreat} from './treat.js?v=768';
+import {initLearn} from './learn.js?v=768';
+import * as PGX from './pregui.js?v=768';
+import './travel.js?v=768';
+import * as LAB from './labour.js?v=768';
+import * as TLM from './timeline.js?v=768';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -116,42 +117,44 @@ function setLabels(ids) {
   for (const ov of S.ov) { const n = ov.userData.ov?.n2 || ov.userData.ov?.n; if (!n || typeof n !== 'string' || ov.userData.ov.t === 'xf') continue; const el = document.createElement('div'); el.className = 'lbl dev'; el.textContent = n.length > 42 ? n.slice(0, 40) + '…' : n; $('#labels').appendChild(el); labs.push({o:ov, el}); }
 }
 UI.setLabels = setLabels;
-const tmpB = new THREE.Box3(), tmpV = new THREE.Vector3();
-C.on('frame', () => {
-  // place each label just above its part, then nudge overlapping labels apart and draw a leader line back to the part
-  const placed = [], st = $('#labels');
-  // keep labels off the case note and the step-by-step bar: they count as already-placed boxes, so labels lift above them
-  if (labs.length) { const sr = st.getBoundingClientRect(); for (const ob of document.querySelectorAll('#look.on,#tlbar.on,#fxlab .fxl')) { const r = ob.getBoundingClientRect(); if (r.width) placed.push([r.left - sr.left, r.top - sr.top, r.width, r.height]); } }
-  let svg = st.querySelector('svg.lead'); if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'lead'); st.prepend(svg); }
-  let lines = '';
+const tmpB = new THREE.Box3(), tmpV = new THREE.Vector3(), NM = names($('#labels')), BODY = [-28, 0, -4, 28, 172, 22];
+// nothing picked, no case: the view is named like the plate of an atlas. [part, name, near which place [x, y, z] (null: any)]; the first ones stay when there is not room for all
+const PLATE = {
+  F:{
+    front:[['uterus', 'Uterus'], ['ovary_R', 'Ovary'], ['tube_L', 'Fallopian tube'], ['bladder_f', 'Urinary bladder'], ['FMA15571', 'Ureter', [null, 91, null]], ['FMA18807', 'External iliac artery', [null, 84.5, null]], ['FMA18885', 'External iliac vein', [null, 85, null]], ['round_R', 'Round ligament'], ['ipl_L', 'Suspensory ligament of the ovary'], ['FMA21965', 'Inguinal ligament'], ['urachus', 'Median umbilical ligament', [null, 90, null]], ['f_urethra', 'Urethra'], ['clitoris', 'Clitoris'], ['iea_L', 'Inferior epigastric artery', [null, 88, null]], ['FMA18809', 'Internal iliac artery']],
+    pelvis:[['uterus', 'Uterus'], ['ovary_R', 'Ovary'], ['ovary_L', 'Ovary (left)'], ['tube_L', 'Fallopian tube'], ['bladder_f', 'Urinary bladder'], ['broad_L', 'Broad ligament'], ['round_R', 'Round ligament'], ['FMA15571', 'Ureter', [null, 89, null]], ['ipl_R', 'Suspensory ligament of the ovary'], ['usl_L', 'Uterosacral ligament'], ['FMA18806', 'External iliac artery', [null, 86, null]], ['FMA18886', 'External iliac vein', [null, 86, null]], ['FMA16202', 'Sacrum']],
+    side:[['uterus', 'Uterus'], ['endometrium', 'Endometrium'], ['cervix', 'Cervix'], ['vagina', 'Vagina'], ['bladder_f', 'Urinary bladder'], ['f_urethra', 'Urethra'], ['FMA16202', 'Sacrum'], ['FMA16587', 'Pubic bone', [0, 78, null]], ['clitoris', 'Clitoris'], ['perineal_body', 'Perineal body'], ['FMA21930', 'External anal sphincter'], ['ovary_L', 'Ovary'], ['tube_L', 'Fallopian tube'], ['FMA15572', 'Ureter', [null, 90, null]]],
+    above:[['uterus', 'Uterus'], ['ovary_R', 'Ovary'], ['tube_L', 'Fallopian tube'], ['bladder_f', 'Urinary bladder'], ['broad_R', 'Broad ligament'], ['round_L', 'Round ligament'], ['usl_R', 'Uterosacral ligament'], ['FMA16202', 'Sacrum'], ['FMA18887', 'Internal iliac vein'], ['FMA18810', 'Internal iliac artery']],
+    perineum:[['clitoris', 'Clitoris'], ['lmaj_R', 'Labium majus'], ['lmin_L', 'Labium minus'], ['f_urethra', 'Urethral opening', [0, 60, null]], ['vagina', 'Vaginal opening', [0, 60, null]], ['perineal_body', 'Perineal body'], ['FMA21930', 'Anal sphincter'], ['bulb_L', 'Bulb of vestibule'], ['barth_R', 'Bartholin gland'], ['FMA45856', 'Puborectalis'], ['FMA45859', 'Iliococcygeus'], ['FMA16586', 'Ischial bone', [null, 60, null]]],
+    back:[['FMA16202', 'Sacrum'], ['stl_R', 'Sacrotuberous ligament'], ['ssl_L', 'Sacrospinous ligament'], ['FMA16587', 'Hip bone'], ['FMA46443', 'Coccygeus'], ['FMA21930', 'Anal sphincter'], ['sga_L', 'Superior gluteal artery'], ['iga_R', 'Inferior gluteal artery'], ['FMA15572', 'Ureter', [null, 91, null]]],
+    breast:[['nipple_L', 'Nipple and areola'], ['lobes_L', 'Glandular lobes and milk ducts'], ['coop_L3', 'Suspensory (Cooper) ligaments'], ['itp_L', 'Branches of the internal thoracic artery'], ['lta_L', 'Lateral thoracic artery'], ['FMA7487', 'Sternum'], ['FMA13323', 'Clavicle']],
+  },
+  M:{
+    front:[['FMA15900', 'Urinary bladder'], ['FMA9600', 'Prostate'], ['FMA19235', 'Vas deferens'], ['FMA7211', 'Testis'], ['FMA18257', 'Epididymis'], ['cord_L', 'Spermatic cord'], ['FMA19618', 'Corpora cavernosa'], ['FMA18247', 'Glans penis'], ['FMA15571', 'Ureter', [null, 91, null]], ['FMA18807', 'External iliac artery', [null, 84.5, null]], ['FMA18885', 'External iliac vein', [null, 85, null]], ['FMA21965', 'Inguinal ligament'], ['FMA19387', 'Seminal vesicle']],
+    side:[['FMA15900', 'Urinary bladder'], ['FMA9600', 'Prostate'], ['FMA19667', 'Urethra'], ['FMA19388', 'Seminal vesicle'], ['FMA19618', 'Corpus cavernosum'], ['FMA19617nsn', 'Corpus spongiosum'], ['FMA18247', 'Glans penis'], ['FMA7212', 'Testis'], ['FMA18257', 'Epididymis'], ['FMA16202', 'Sacrum'], ['FMA16587', 'Pubic bone', [0, 78, null]], ['FMA19236', 'Vas deferens'], ['FMA21930', 'External anal sphincter'], ['eus_m', 'External urethral sphincter']],
+    perineum:[['scrotum', 'Scrotum'], ['FMA19617nsn', 'Bulb of the penis', [0, null, 2]], ['FMA19618', 'Crus of the penis', [-3, null, null]], ['perineal_body', 'Perineal body'], ['FMA21930', 'Anal sphincter'], ['FMA45856', 'Puborectalis'], ['FMA45859', 'Iliococcygeus'], ['cowper_R', 'Bulbourethral gland']],
+    back:[['FMA16202', 'Sacrum'], ['stl_R', 'Sacrotuberous ligament'], ['ssl_L', 'Sacrospinous ligament'], ['FMA16587', 'Hip bone'], ['FMA46443', 'Coccygeus'], ['FMA21930', 'Anal sphincter'], ['FMA19387', 'Seminal vesicle'], ['sga_L', 'Superior gluteal artery'], ['iga_R', 'Inferior gluteal artery']],
+    scrotum:[['FMA7212', 'Testis'], ['FMA18257', 'Epididymis'], ['cord_L', 'Spermatic cord'], ['FMA19236', 'Vas deferens', [null, 76, null]], ['FMA19618', 'Corpora cavernosa'], ['FMA19617nsn', 'Corpus spongiosum'], ['FMA18247', 'Glans penis'], ['FMA19667', 'Urethra']],
+  },
+}; PLATE.M.pelvis = PLATE.M.above = PLATE.M.front;
+UI.names = localStorage.getItem('rep:names') !== '0'; let plate = '';
+const partOf = id => S.byId[id] || S.lineK[id];
+function buildPlate(k) {
+  for (const l of labs) if (l.plate) l.el.remove(); labs = labs.filter(l => !l.plate); const V = C.VIEWS[S.viewK || 'front'], dir = V ? V.p.map((v, i) => v - V.t[i]) : [0, 0, 1];
+  if (k) PLATE[k[0]]?.[k.slice(1)]?.forEach(([id, n, at], i) => { const o = partOf(id)?.mesh; if (!o) return; const p = spot(o, dir, at); if (!p) return; const el = document.createElement('div'); el.className = 'lbl'; el.textContent = n; el.style.display = 'none'; $('#labels').append(el); labs.push({o, el, plate:1, at:new THREE.Vector3(...p), pri:1 + i * 0.01}); });
+}
+C.on('frame', () => {                                    // names left and right of the body, each with a line to its part (../names.js)
+  // the plate goes as soon as something else has names of its own
+  const k = !UI.names || UI.caseId || S.focus || S.preg || S.ov.length || (UI.skin || 0) > 1 || labs.some(l => !l.plate) ? '' : S.sex + (S.viewK || 'front'), kk = k && k + S.parts.length + S.lines.length; if (kk !== plate) { plate = kk; buildPlate(k); }
+  NM.begin();
   for (const l of labs) {
-    let vis = true, x = l.o, top = l.o; while (x) { if (!x.visible) { vis = false; break; } top = x; x = x.parent; } if (!top.isScene) vis = false;   // removed findings lose their label
-    if (!vis) { l.el.style.display = 'none'; l.on = 0; continue; }
-    // anchor: animated findings (falling droplets) anchor on their fixed source point, never on the moving drops,
-    // so the label stays still (the box of the drops changed every frame and made the label vibrate)
-    let a, s; const stm = l.o.userData?.stream;
-    if (stm) { tmpV.copy(stm.from); l.o.localToWorld(tmpV); a = C.project(tmpV); tmpV.y += 1.2; s = C.project(tmpV); }
-    else { tmpB.setFromObject(l.o); if (tmpB.isEmpty()) { l.el.style.display = 'none'; continue; }
-      tmpB.getCenter(tmpV); a = C.project(tmpV); tmpV.y = tmpB.max.y; s = C.project(tmpV); }
-    if (!s || !a) { l.el.style.display = 'none'; l.on = 0; continue; }
-    l.el.style.display = 'block'; const w = l.el.offsetWidth, h = l.el.offsetHeight;
-    let bx = s[0] - w / 2, by = s[1] - h * 1.2 - 4;
-    for (let k = 0; k < 12; k++) { const hit = placed.find(r => bx < r[0] + r[2] + 4 && bx + w + 4 > r[0] && by < r[1] + r[3] + 3 && by + h + 3 > r[1]); if (!hit) break; by = hit[1] - h - 3; }
-    if (by < 2) {   // pushed off the top: go below whatever it hit instead
-      by = s[1] - h * 1.2 - 4;
-      for (let k = 0; k < 12; k++) { const hit = placed.find(r => bx < r[0] + r[2] + 4 && bx + w + 4 > r[0] && by < r[1] + r[3] + 3 && by + h + 3 > r[1]); if (!hit) break; by = hit[1] + hit[3] + 3; }
-      by = Math.max(2, by);
-    }
-    placed.push([bx, by, w, h]);
-    // steady the label: ignore sub-3 px wobble (breathing, pulsing tissue, rounding), glide on real moves
-    if (l.x == null || !l.on) { l.x = bx; l.y = by; l.mv = 0; }
-    else { const dx = bx - l.x, dy = by - l.y, d = Math.hypot(dx, dy);
-      if (d > 40) { l.x = bx; l.y = by; l.mv = 0; } else if (l.mv || d > 3) { l.x += dx * 0.35; l.y += dy * 0.35; l.mv = d > 0.6; } }
-    l.on = 1;
-    l.el.style.transform = `translate(${Math.round(l.x)}px,${Math.round(l.y)}px)`; bx = l.x; by = l.y;
-    if (Math.hypot(s[0] - (bx + w / 2), a[1] - (by + h)) > h * 1.5) lines += `<line x1="${a[0]}" y1="${a[1]}" x2="${bx + w / 2}" y2="${by + h}"/><circle cx="${a[0]}" cy="${a[1]}" r="2.5"/>`;
+    let vis = true, x = l.o, top = l.o; while (x) { if (!x.visible) { vis = false; break; } top = x; x = x.parent; } if (!vis || !top.isScene) continue;      // removed findings lose their name
+    if (l.at) { const a = C.project(l.at); if (a) NM.add(l.el, a[0], a[1], {pri:l.pri}); continue; }
+    // falling droplets are named at the spot they come from, never at the moving drops
+    const stm = l.o.userData?.stream; if (stm) { tmpV.copy(stm.from); l.o.localToWorld(tmpV); } else { tmpB.setFromObject(l.o); if (tmpB.isEmpty()) continue; tmpB.getCenter(tmpV); }
+    const a = C.project(tmpV); if (a) NM.add(l.el, a[0], a[1], {pri:/les|dev/.test(l.el.className) ? 0.1 : 1});
   }
-  svg.innerHTML = lines;
+  NM.end({box:BODY, proj:(x, y, z) => C.project([x, y, z])});
   drawMonitor();
 });
 
@@ -159,7 +162,7 @@ C.on('frame', () => {
 function buildBars() {
   const vb = $('#views');
   for (const [k, v] of Object.entries(C.VIEWS)) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = v.n; b.onclick = () => { if (k === 'breast' && S.sex === 'M') return; if (k === 'scrotum' && S.sex === 'F') setSex('M'); if (k === 'belly' && !S.preg) setPreg({week:32, plac:'fundal'}); C.view(k); syncTools(); }; vb.appendChild(b); }
-  $('#tools').innerHTML = `<span class="lab">Show</span><span class="seg2"><button class="btn" id="tF">♀ Female</button><button class="btn" id="tM">♂ Male</button></span><span class="seg2" id="pregSw"><button class="btn" id="tNP">Not pregnant</button><button class="btn" id="tP">🤰 Pregnant</button></span><button class="btn" id="tIso">◎ Focus: off</button><button class="btn" id="tCut">✂ Cut: none</button><button class="btn" id="tSkin">Skin: off</button><button class="btn" id="tReset">↺ Reset</button>`;
+  $('#tools').innerHTML = `<span class="lab">Show</span><span class="seg2"><button class="btn" id="tF">♀ Female</button><button class="btn" id="tM">♂ Male</button></span><span class="seg2" id="pregSw"><button class="btn" id="tNP">Not pregnant</button><button class="btn" id="tP">🤰 Pregnant</button></span><button class="btn" id="tIso">◎ Focus: off</button><button class="btn" id="tCut">✂ Cut: none</button><button class="btn" id="tSkin">Skin: off</button><button class="btn" id="tNames">🏷 Names</button><button class="btn" id="tReset">↺ Reset</button>`;
   $('#tF').onclick = () => setSex('F'); $('#tM').onclick = () => setSex('M');
   $('#tP').onclick = () => { if (S.sex !== 'F') setSex('F'); if (!S.preg || S.preg.pp) { clearCase(); setPreg({week:UI.lastWeek || 32, plac:'fundal'}); C.view('belly'); } syncTools(); };
   $('#tNP').onclick = () => { if (S.preg) { UI.lastWeek = S.preg.week; clearCase(); setPreg(null); C.view('pelvis'); } syncTools(); };
@@ -172,10 +175,12 @@ function buildBars() {
   };
   $('#tCut').onclick = () => { C.setCut((S.cut + 1) % 3); syncTools(); };
   $('#tSkin').onclick = () => { UI.skin = ((UI.skin || 0) + 1) % 3; C.setSkin(UI.skin); syncTools(); };
+  $('#tNames').onclick = () => { UI.names = !UI.names; localStorage.setItem('rep:names', UI.names ? '1' : '0'); syncTools(); };
   $('#tReset').onclick = () => resetAll();
 }
 function syncTools() {
   $('#tF').setAttribute('aria-pressed', S.sex === 'F'); $('#tM').setAttribute('aria-pressed', S.sex === 'M');
+  $('#tNames').setAttribute('aria-pressed', !!UI.names);
   $('#tCut').textContent = '✂ Cut: ' + ['none', 'midline (side)', 'front half'][S.cut]; $('#tCut').setAttribute('aria-pressed', S.cut > 0);
   $('#tSkin').textContent = 'Skin: ' + ['off', 'see-through', 'solid'][UI.skin || 0];
   const pr = !!S.preg && !S.preg.pp; $('#tP').setAttribute('aria-pressed', pr); $('#tNP').setAttribute('aria-pressed', !pr); $('#pregSw').style.display = S.sex === 'F' ? '' : 'none';
@@ -423,7 +428,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k, TXW = () => '';
-import('./tx.js?v=741').then(m => { TXN = k => m.TX[k]?.n || k; TXW = k => m.TX[k]?.why || ''; });
+import('./tx.js?v=768').then(m => { TXN = k => m.TX[k]?.n || k; TXW = k => m.TX[k]?.why || ''; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);

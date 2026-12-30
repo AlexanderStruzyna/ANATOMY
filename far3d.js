@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var W = window, H = W.__r3dFar; if (!H || W.Far3D) return;
-  var V = 1, E = [0, 0.015, 0.04, 0.1, 0.25];            // how far off a simpler shape is at most (cm), one value for each level; 0 is the shape itself
+  var V = 2, E = [0, 0.015, 0.04, 0.1, 0.25];            // how far off a simpler shape is at most (cm), one value for each level; 0 is the shape itself
   var FEW = 600;                                         // shapes with fewer corners than this (200 triangles) stay as they are
   var OWN = /^(position|normal|uv\d?|tangent|aC|aD|r3d(?!T$|Q$|Ax$).*)$/;      // these belong to the points themselves; everything else is painted on them
   var LIST = [], IN = [], QUEUE = [], WAIT = {}, id = 0, open = 0, worker = null, T = null, hide = false, err = null, news = 0, told = 0, done = 0, work = 0, tri0 = 0, tri1 = 0;
@@ -78,7 +78,15 @@
     }
     y = new Float32Array(n * C.length); w = C.map(function (c) { return c[2]; });
     C.forEach(function (c, q) { var x = c[0].array, z = c[0].itemSize, f = c[3], m = C.length; for (var i = 0, a = c[1], b = q; i < n; i++, a += z, b += m) y[b] = x[a] * f; });
-    i = new Uint32Array(s.I.array.length === s.I.count ? s.I.array : s.I.array.subarray(0, s.I.count)); WAIT[++id] = s; open++; load += s.c = i.length; worker.postMessage({id: id, i: i, p: p, a: y, w: w, e: E.slice(1), k: H.k || 1}, [i.buffer, p.buffer, y.buffer]);
+    i = new Uint32Array(s.I.array.length === s.I.count ? s.I.array : s.I.array.subarray(0, s.I.count)); WAIT[++id] = s; open++; load += s.c = i.length; y = {id: id, i: i, p: p, a: y, w: w, e: E.slice(1), r: thick(A, p, n), r3: H.wide * (H.k || 1)}; worker.postMessage(y, y.r ? [i.buffer, p.buffer, y.a.buffer, y.r.buffer] : [i.buffer, p.buffer, y.a.buffer]);
+  }
+  // Nerves, small vessels and tendons are never drawn thinner than about one point of the screen (real3d.js, section 3). The simpler
+  // versions have to fit that thicker tube: worked out from the thin one they would be flat ribbons with gaps.
+  function thick(A, p, n) {                              // how thick the tube is at each point (cm), 0: not a thin tube
+    var C = A.aC, R = A.r3dT, r, i, x, y, z, any = false; if (!A.normal || !H.wide || !(C && C.array || R && R.array)) return null; r = new Float32Array(n);
+    if (C && C.array) for (i = 0; i < n; i++) { x = p[i * 3] - C.getX(i); y = p[i * 3 + 1] - C.getY(i); z = p[i * 3 + 2] - C.getZ(i); r[i] = Math.sqrt(x * x + y * y + z * z); if (r[i] < E[4] * H.wide * (H.k || 1)) any = true; }
+    else for (x = R.array, y = R.itemSize, i = 0; i < n; i++) if (x[i * y]) { r[i] = x[i * y] / 255 * H.thin; any = true; }
+    return any ? r : null;
   }
   function start() {                                     // the worker's text is fetched and run from memory: that also works inside the app
     worker = false;
@@ -99,7 +107,7 @@
   var PX = 0.5;                                          // points of the picture (not of the page: a sharp screen has two of them in each)
   function level(b, m, r, cam, old) {                    // b: a box, m: where it stands, old: the level it had (it must be clearly better to change)
     if (hide || !b || b.min.x > b.max.x) return 0;
-    var p = cam.projectionMatrix.elements, h = r.domElement.height, c = cam.matrixWorld.elements, e = m.elements, k = Math.sqrt(e[0] * e[0] + e[1] * e[1] + e[2] * e[2]) || 1, f, l;
+    var p = cam.projectionMatrix.elements, h = H.tall ? H.tall(r) : r.domElement.height, c = cam.matrixWorld.elements, e = m.elements, k = Math.sqrt(e[0] * e[0] + e[1] * e[1] + e[2] * e[2]) || 1, f, l;
     if (p[11] === 0) f = p[5] * h / 2 * k;
     else {
       var x = c[12] - e[12], y = c[13] - e[13], z = c[14] - e[14], q = 1 / (k * k), dx = (x * e[0] + y * e[1] + z * e[2]) * q, dy = (x * e[4] + y * e[5] + z * e[6]) * q, dz = (x * e[8] + y * e[9] + z * e[10]) * q;

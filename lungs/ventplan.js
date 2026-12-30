@@ -1,7 +1,7 @@
 // Ventilator planning: the patient's body size (sex, height, weight -> predicted body weight), the reason for intubation
 // (which sets the starting ventilator settings and what to watch), and a live "how to adjust" guide that reads the
 // gas, pressures and monitor and says what to change and why, with one-tap adjustments.
-import {Sx, pbw, KNOBS, onVent, measure, estPplat} from './phys.js?v=743';
+import {Sx, pbw, KNOBS, onVent, measure, estPplat} from './phys.js?v=768';
 
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'}[c]));
@@ -64,9 +64,9 @@ export const REASONS = {
     tgt:'SpO2 88–95% (PaO2 55–80), plateau ≤ 30, driving pressure < 15, pH ≥ 7.30.',
     watch:'Inspiratory hold for the plateau; P/F ratio on the first gas (≤ 300 with bilateral opacities = ARDS); prone if P/F < 150. Hypotension as PEEP cuts venous return.'},
   obstr:{n:'Can’t ventilate: narrowed airways', ex:'Severe asthma, COPD exacerbation failing BiPAP', ml:7,
-    vent:w => ({mode:'VC', VT:r10(w * 7), RR:10, PEEP:5, FiO2:60, Flow:80, Plim:55}),
+    vent:w => ({mode:'VC', VT:r10(w * 7), RR:12, PEEP:5, FiO2:60, Flow:90, Plim:80}),
     why:'Hypercapnic (type 2) failure from airflow obstruction: rising CO2 with acidosis despite treatment and BiPAP, exhaustion, falling consciousness, or a silent chest.',
-    set:'Give time to breathe out: rate 10, high flow 80–100 L/min (short inspiration), VT 6–8 mL/kg, I:E 1:4 or longer. PEEP 5 (in COPD, up to 80% of measured auto-PEEP can ease triggering).',
+    set:'Give time to breathe out: rate 10 to 12, high flow 80–100 L/min (short inspiration), VT 6–8 mL/kg, I:E 1:4 or longer. PEEP 5 (in COPD, up to 80% of measured auto-PEEP can ease triggering).',
     tgt:'Plateau < 30, auto-PEEP < 5, accept high CO2 (pH ≥ 7.20 is fine if oxygenated). SpO2 88–92% in COPD, 92–96% in asthma.',
     watch:'Expiratory flow must reach zero before the next breath. Expiratory hold for auto-PEEP. Falling blood pressure = air trapping or tension pneumothorax: disconnect and press on the chest.'},
   hypovent:{n:'Can’t ventilate: weak or absent breathing', ex:'Myasthenic crisis, Guillain–Barré, opioid or sedative overdose, high spinal injury', ml:7,

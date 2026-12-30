@@ -1,36 +1,144 @@
 // Fast rhythms that start above the ventricles. How to write an entry: README.md in this folder.
 
-=== svt | heart:svt | 24
+=== svt | heart:svt | 40
 sign: Fast, narrow and regular as a clock, with no P wave in front of the QRS
-goal: Recognize the most common paroxysmal tachycardia, and see why a pause in the AV node ends it.
-feel: A 26-year-old woman bent down for her bag at the end of a night shift, and her heart began to race from one beat to the next. That was 40 minutes ago. She feels a pounding in her neck and is a little light-headed.
-mech: Next to the AV node there are two ways: a fast one that needs long to recover, and a slow one that is ready again early ; An early beat finds the fast way closed and creeps down the slow one ; At the bottom the fast way is open again, and the wave runs back up through it ; One lap takes a third of a second, and each lap sends one beat down to the ventricles and one up to the atria ; Both are activated almost together, so the P wave disappears in the QRS
-pulse: The atria squeeze while the valves below them are closed. The blood goes back into the neck veins, and she feels it there with every beat. The ventricles have little time to fill, so the pressure falls when she stands up.
-look: How did it start: in one beat, or over minutes? ; Look at the end of the QRS: a small extra bump in V1, or a small notch in lead II, is the hidden P wave ; Compare with an old EKG in normal rhythm ; Ask about fainting, chest pain and earlier attacks ; Keep the strip that shows the start or the end of the attack: it proves the mechanism
-plan: The loop runs through the AV node. Whatever closes the node for a few seconds ends it: a maneuver, adenosine or a shock.
-do: Unstable: synchronized cardioversion with 100 J ; Stable: modified Valsalva. Blow hard for 15 seconds half sitting, then lie flat with the legs lifted for 15 seconds ; Then adenosine 6 mg as a fast push into a large vein, with 20 mL of saline right after it, and 12 mg if it goes on ; Then diltiazem, verapamil or a beta blocker into a vein ; Record the strip while you treat ; For attacks that return: ablation of the slow way
-num: Rate 150 to 250 ; Modified Valsalva worked in 43 of 100 patients, the old way in 17 of 100 ; Adenosine is gone from the blood in less than 10 seconds
-err: Calling it sinus tachycardia because no P wave can be seen anywhere ; Adenosine given slowly or through a small vein on the hand ; Pressing both carotid arteries, or pressing one with a bruit over it
-src: svt ; als ; pm 26314489 REVERT: the modified Valsalva maneuver
-tx: g6;g6p;g6b
+goal: Recognize the most common sudden racing heart, understand the small circle behind it, and end it safely, step by step.
+first: the person before the strip. If no organ is starving: blow hard for 15 seconds, then lie flat with the legs up, and after that adenosine 6 mg as a fast push. With confusion, shock, chest pain or water in the lungs: a synchronized shock with 100 J
+slip: calling it panic or sinus tachycardia. A rate that stays at 186 in a person at rest, and that starts and stops within one beat, is neither of the two
+feel: The monitor is connected, and this line runs across the screen. Do not name it yet. Look at three things first. The spikes stand close together, so the heart is fast. The spikes are thin, so the signal still runs down through the normal wiring. And the gaps between them are all alike, as if a machine set the time. On the next pages you prove each of these three points.
+mech: A wave runs in a small circle beside the AV node, and on every lap it wakes the atria and the ventricles at the same moment
+# start
+@patient
+# strip
+## Can a healthy heart do this by itself? | x:ekg/stach-lad=Sinus tachycardia;x:ekg/svt-crr=Her strip
+Yes and no. A healthy heart also races, with fear, fever, pain or sport. Then the sinus node sets the pace, and you see it: a P wave stands in front of every QRS, and the rate goes up and down from minute to minute. Three facts speak against that in her.
+- <b>She is sitting.</b> Nothing asks her heart for this speed.
+- <b>The rate does not move.</b> It is 186 now, and it was 186 a quarter of an hour ago.
+- <b>It began within one beat.</b> A sinus node needs time to speed up, like a runner.
+num: About 190 a minute | the fastest a sinus node gets at the age of 26 | It is worked out as 208 minus 0.7 times the age. People reach it at the end of a hard run, not on a chair | maxrate01
+num: 186 a minute | the average rate during such attacks in people with an otherwise healthy heart | Hers is exactly as fast. In people who also have heart disease the attacks were slower, 155 on average | svtpop98
+num: 2 to 3 of 1,000 people | have attacks of this kind | It is not a rare illness. In the United States about 89,000 people a year have their first attack | svtpop98
 # heart
-@cell heart/reentry 0-3 | How one beat gets caught in a loop
-? Why does she feel a pounding in her neck? | Atria and ventricles together | x:ekg/svt-heart-beat
-+ The atria squeeze against closed valves and push blood back into the veins || Right. Doctors call these big waves cannon waves. They come with every beat in this rhythm.
-- The carotid arteries get more blood than normal || They get less, because each beat is small.
-- The thyroid gland is overactive || It can speed up the SA node, but it does not pound in the neck with every beat.
-- The jugular veins are squeezed by the neck muscles || The muscles of the neck are quiet. They do not beat with the heart.
+@after 5
+? An early beat meets both entrances of the AV node. Why does it take the slow way? | How the circle starts | x:ekg/svt-step5
++ The other way is still asleep and lets nothing through || Right. The fast way needs longer to wake up, about 0.36 s. The early beat arrives before that. Only the slow way is awake again and can carry it.
+- It is the shorter of the two, so the wave gets through sooner || The slow way is the longer one, and the wave also moves more slowly on it. In a normal beat the other way always wins the race.
+- A beat that comes early is weaker and needs a gentle way || A wave has no strength that could be large or small. The tissue in front of it is either awake or asleep, and this decides where it can run.
+- It started in the ventricles and runs from below to above || This early beat started in an atrium. It is on its way down when it meets the two entrances.
+@after 8
+? You see no P wave in front of the QRS. What are the atria doing? | The hidden P wave | x:ekg/svt-step8
++ They fire at the same moment as the ventricles || Right. The wave turns around between the atria and the ventricles and reaches both almost together. The large QRS covers the small P wave.
+- They stand still, because the sinus node is silent || The sinus node is silent, but it is not the only one that can wake the atria. Watch in the picture where the wave goes when it reaches the top of the fast way.
+- They tremble without any order || Then waves would reach the AV node by chance, and the gaps between the beats would be uneven. Here every gap is the same.
+- They fire in the middle of the gap between two beats || Then you would see a separate small wave there. Look at the flat piece between the T wave and the next QRS: nothing stands in it.
+@after 9
+? Why do people with this rhythm feel a pounding in the neck? | What the person feels | x:ekg/svt-step9
++ The atria squeeze against closed valves, and blood is pushed back into the neck veins || Right. Atria and ventricles squeeze together, and at that moment the valves between them are shut. The blood in the right atrium has only one way to go: back up. This happens on every beat, so the pounding is as fast and as regular as the pulse.
+- The heart sends more blood into the neck arteries with every beat than usual || It sends less. The ventricles have little time to fill, so each beat is small, and the pulse in the neck arteries is weaker than usual.
+- The thyroid gland in the neck is overactive and swells with every beat || An overactive thyroid can make the heart fast. Then the sinus node leads, and the rate goes up and down. The gland itself does not beat.
+- The muscles at the front of the neck twitch in time with the heart || These muscles get their orders from the nerves of the neck. They do not follow the heartbeat.
 # patient
-? The attack stops with a maneuver. On the strip the last thing you see is a P wave without a QRS. What does it prove? | Read the end of the attack | x:ekg/svt-meas
-+ The loop needed the AV node and ended there || Right. This is why the strip of the end is worth keeping. An atrial tachycardia rarely ends with a P wave.
-- The heart has a complete block now || One blocked beat at the end is part of the cure.
-- It was atrial fibrillation || AF has no P waves, and it would not have been regular.
-- The ventricles were the source || Then the atria would have had no part in it.
-? She has asthma and is wheezing today. The maneuver failed twice. What do you choose? | Choosing the drug | g6
-+ Diltiazem into a vein || Right. It slows the AV node and does not tighten the airways.
-- Adenosine 12 mg at once || It can set off severe tightness of the airways while she is wheezing.
-- Metoprolol into a vein || A beta blocker can also tighten the airways.
-- Digoxin into a vein || It takes hours to work.
+## What to ask, and why | g0;g5p
+Three answers point to this rhythm before you have read a single strip.
+table: Ask | The answer that fits | Why it fits
+row: How did it start and stop? | From one beat to the next, like a switch | A circle is closed or it is broken. A sinus node that is driven by fear, fever or sport speeds up and slows down over minutes
+row: What do you feel in your neck? | A fast, regular pounding | The atria squeeze against closed valves on every beat. No other answer about a racing heart points so strongly to this rhythm [palp09]
+row: What has ended it before? | Holding the breath and pushing | Pushing excites the vagus nerve. It brakes the AV node, and a circle that needs the node breaks
+Four more questions decide how you treat:
+- <b>Did you faint?</b> Then the pressure fell too far, or it was a more dangerous rhythm. Such a person needs a heart specialist soon.
+- <b>Do you have asthma?</b> Adenosine can close the airways of people with asthma.
+- <b>Which medicines do you take?</b> Dipyridamole makes adenosine stronger, and theophylline makes it weaker [adenrev97].
+- <b>Coffee, tea or an energy drink in the last four hours?</b> Caffeine sits on the docking places that adenosine needs. In a study of 68 patients the first dose worked much less often then [caffeine10].
+tip: Believe people who describe such attacks. In a study of 107 patients with this kind of rhythm, two out of three fitted the definition of panic disorder. In more than half the rhythm was missed at first, and half of these waited longer than three years until it was found [panic97]. An EKG during the attack ends the doubt.
+
+## Is she stable? Decide this before any drug | g2b;g0
+The question is not how fast the heart is. The question is whether an organ is starving because of it. So look at the person and not at the monitor.
+table: Look for | What it would mean | What you see in her
+row: Confused, or hard to wake | The brain gets too little blood | She is awake and answers in full sentences
+row: Shock: low pressure with gray, cold, sweaty skin | All organs get too little blood | Her pressure is 96/68, but her skin is warm and dry
+row: Strong pressure in the chest | The heart muscle itself gets too little blood | None
+row: Short of breath, crackles over the lungs | Blood backs up into the lungs | Her lungs are clear, and her oxygen is 98%
+None of the four is there. So there is time to begin with the gentlest treatment. If only one of them came from this rhythm, you would lose no time with drugs. A synchronized shock would end the circle at once [als25].
+why: Her pressure is lower than usual, but the number alone does not decide. A clear head and warm skin show that enough blood arrives. The same 96/68 in an old man with cold hands and chest pain would be an emergency.
+? Her pressure is 96/68, she is awake and her skin is warm. What do you do first? | The first step | g0
++ Let her blow hard for 15 seconds, then lay her flat and lift her legs || Right. No organ is starving, so there is time. This takes one minute, has almost no risk and ends about half of the attacks.
+- Give a synchronized shock with 100 J, without any delay || It would end the rhythm, but it hurts, and she would have to be put to sleep for it. It is meant for people whose brain, heart or lungs suffer right now.
+- Let amiodarone run into a vein over 10 minutes || It works slowly and can lower her pressure further. For a circle that runs through the AV node there are faster and safer ways.
+- Give 2 liters of saline into a large vein, because her pressure is low || Her veins are not empty. The blood even backs up into her neck. The pressure is low because the ventricles have no time to fill, and fluid does not change that.
+
+## Print the strip before you stop it | x:leads/svt-II-III-aVF-V1=12 leads;x:ekg/svt-near-v1
+It takes one minute to record all 12 leads, and it cannot be done later. When the attack is over her EKG will be normal, and nobody can say for sure which rhythm it was. For the treatment that can cure her, this is the most important piece of paper.
+- <b>Look at the end of the QRS.</b> A tiny extra bump in V1, or a tiny extra dip in II, III and aVF, is the hidden P wave [avnrt26].
+- <b>Compare with an EKG from another day.</b> If the bump is missing there, it is the P wave.
+- <b>Let the strip run while you treat.</b> The way in which the rhythm ends shows what kind of circle it was.
+err: Taking pressed-down ST segments for a heart attack | In such a fast rhythm they are common. Of 100 patients who were tested, 51 had them, and only 3 of these had a narrowed heart artery [svtst90]. She would get blood thinners for nothing | End the rhythm first, then record the 12 leads again. The ST segments should be back on the line. If they are not, or if pain in the chest stays, look for a problem of the heart arteries
+
+## Step 1: blow hard, then legs up | x:ekg/svt-step10=In the heart;g6
+The first treatment is not a drug. It uses a reflex that everybody has: when the blood pressure jumps up, the brain brakes the heart. The name for blowing against a closed airway is Valsalva maneuver, and with the legs up it is called modified.
+how: Sit her half up and explain what will happen ; Let her blow into a 10 mL syringe for 15 seconds, hard enough to just move the plunger ; Lay her flat at once and lift both legs halfway up for 15 seconds ; Sit her up again, wait about a minute and look at the strip ; Still fast? Do it once more
+why: Blowing raises the pressure in the chest, so less blood gets back to the heart. When she stops and lies flat with her legs up, all this blood rushes back at once, and the next beats are strong. Sensors in the walls of the neck arteries and of the aorta feel the jump in pressure. They report it to the brainstem, and the brainstem answers through the vagus nerve, the brake of the heart. The AV node gets so slow that one lap does not get through.
+num: 43 of 100 | attacks ended with the legs up | With blowing alone it was 17 of 100. The rush of blood from the legs makes the difference | revert15
+num: 50 against 19 of 100 | the same comparison in nine studies with 1,415 patients | It works in other hospitals too, and nobody was seriously harmed | valsalva26
+num: 40 mmHg | the pressure she has to blow | You need no gauge for it. The plunger of a 10 mL syringe begins to move at just this pressure | syringe09
+err: Letting her stay seated after she has blown | The blood does not rush back, the jump in pressure is small, and the reflex stays weak | Take a second person with you. The moment she stops blowing, one lowers the head of the bed and the other lifts her legs
+err: Pressing on the neck artery of an older person instead | It excites the same sensors, but an old deposit in the artery can break off and travel to the brain. In 16,000 such massages, done by all the rules, 11 patients had signs from the brain, most of them for a short time [csm98] | Use blowing with the legs up. Never press after a stroke or where you hear a blowing sound over the artery, and never on both sides at once
+
+## Step 2: adenosine, gone within seconds | x:ekg/svt-step11=In the heart;g6
+If the circle goes on after the second try, adenosine is next. The body makes this small molecule itself. In a large dose it opens gates in the cells of the AV node, and potassium flows out. The cells become so quiet that no wave gets through them for a few seconds. One lap is stopped, and the attack is over.
+how: Place a cannula in a large vein at the elbow ; Attach the shock pads and let the strip print ; Tell her what she will feel ; Push 6 mg as fast as you can and right behind it 20 mL of saline, with her arm held up ; Nothing after 1 to 2 minutes: 12 mg in the same way
+why: Blood cells and vessel walls take adenosine out of the blood within seconds. Everything about this injection follows from that: a large vein close to the heart, a fast push, a flush that drives the drug forward, and a raised arm.
+watch: The line may be flat for a few seconds. This is the effect you want. She may feel hot, short of breath and tight in the chest, and some people are very afraid for a moment. It passes in less than a minute [adenosine91]. Tell her this before you push, and stay beside her.
+
+## Adenosine: the numbers and the mistakes | g6;x:ekg/svt-step11=In the heart
+num: 6 mg, then 12 mg | the two doses for an adult, through an arm vein | The first dose is enough for most people. In one study it ended the attack in 52 of 68 | als25 caffeine10
+num: Under 10 seconds | after this time half of the drug is gone from the blood | This is why it has to be pushed so fast, and why its side effects are over so soon | adenosine91
+num: 90 of 100 | attacks ended by adenosine in the emergency room | This comes from seven studies with 622 patients. Drugs that block calcium did as well, with 93 of 100, so there is a second choice when adenosine does not fit | adenccb17
+num: 3 mg | first dose through a central line | The tip lies close to the heart, and almost nothing is lost on the way. There, 3 mg ended 77 of 100 attacks. Through an arm vein the same dose ended 37 | adencvc93
+num: 12 of 100 | had atrial fibrillation right after adenosine | In a person with an extra pathway this can get dangerously fast. That is why the pads are on and a defibrillator stands beside the bed | adenaf97
+err: Pushing it slowly, or through a small vein on the back of the hand | It is used up before it reaches the heart. The strip shows no pause at all, and somebody writes down that the drug does not work | Elbow vein, a push of one or two seconds, 20 mL right behind it. If there is no pause on the strip, the drug did not arrive
+err: Not printing the strip during the push | For a few seconds the ventricles are silent, and you can see what the atria do. If this is atrial flutter and not AVNRT, its sawtooth shows now, and only now | Press record first, then push
+err: Giving it although the rhythm is irregular and wide | This can be atrial fibrillation with an extra pathway. When the AV node is braked, more waves run down the pathway, which has no brake, and the ventricles can begin to fibrillate [svt15] | Look at the gaps and at the width of the QRS before every dose. Irregular and wide means: no drug that brakes the AV node. Give procainamide if the person is stable and a shock if not
+? Another patient has a fast, narrow, regular rhythm. After 6 mg of adenosine the QRS complexes stop for four seconds, and saw teeth appear between them. Then the fast rhythm is back. What have you learned? | Reading the pause | x:ekg/flutter-lad
++ The circle runs in the atrium, so this is atrial flutter || Right. Adenosine closed the AV node, the ventricles paused, and for four seconds you saw what the atria do. Their circle does not need the node, so the rhythm came back. Here adenosine was the test and not the cure.
+- The dose was too small, and this patient needs 12 mg to end it || The pause shows that the drug arrived and closed the node. A circle that runs through the node would have ended in this moment.
+- The drug was used up on its way and never reached the heart || Then nothing at all would have changed on the strip. Four seconds without a QRS are the full effect.
+- The drug has harmed the heart and made a new rhythm || The effect of adenosine is gone within seconds. What you saw in the pause was there before, hidden under the QRS complexes.
+
+## What if she had asthma? | x:mol/cav-3;g6
+She has no asthma. The next person with this rhythm may have it, and then the plan changes.
+Adenosine closes the airways of people with asthma, but not those of healthy people. The reason sits in the airway wall. In asthma it holds many mast cells, and adenosine makes them pour out the substances that also cause an asthma attack [adenasthma05]. In a 13-year-old with asthma the airways closed severely right after 12 mg [adenwheeze94].
+There is another way to close the same door. Most heart muscle fires with sodium, but the cells of the AV node fire with calcium. Diltiazem and verapamil close these calcium gates. The node gets slower and slower until one lap fails, and the airways are not touched.
+num: 98 of 100 | attacks ended by diltiazem or verapamil that ran in slowly | Adenosine ended 87 of 100 in the same study | slowccb09
+num: 2.5 mg a minute | the speed of diltiazem in this study, until the attack was over or 50 mg were in | These drugs also widen the vessels. Pushed fast, they make the pressure fall. Given slowly, this happened in only 1 of 102 patients | slowccb09
+err: Taking a beta blocker instead, because it also brakes the AV node | It blocks the very receptors that keep the airways open and that albuterol needs to work | Diltiazem or verapamil, slowly
+err: Giving diltiazem or verapamil to a person with a weak heart | Heart muscle needs calcium to squeeze. The pump gets weaker still, and the pressure falls [svt15] | Ask about heart failure, and look with ultrasound if you are not sure. With a weak heart a synchronized shock is the safer way
+tip: Two more groups need care with adenosine. A transplanted heart has lost its nerves, and its AV node reacts three to five times as strongly [adentx90]. Dipyridamole makes the drug act stronger too [adenrev97]. In both, begin with a small dose.
+? Another patient with this rhythm has asthma and is wheezing. Blowing with the legs up has failed twice. What do you choose? | Choosing the drug | x:mol/cav-3
++ Diltiazem, slowly into a vein || Right. It closes the calcium gates of the AV node and leaves the airways alone. Given slowly, such drugs ended 98 of 100 attacks in one study [slowccb09].
+- Adenosine, but 12 mg at once || A larger dose makes it worse. Adenosine makes the mast cells in the airway wall pour out what closes the airways, and this patient is wheezing already.
+- Metoprolol, slowly into a vein || It would brake the AV node, but it also blocks the receptors that keep the airways open. Then albuterol cannot help either.
+- Digoxin, slowly into a vein || It needs hours until it slows the AV node. This patient needs an end of the attack now.
+
+## If nothing helps, or an organ starves: the shock | x:dev/pads;g2
+A shock makes all cells of the heart fire at the same moment. Right after it everything is asleep at once, and the wave in the circle finds nobody awake in front of it. The circle is gone. The sinus node wakes up first and leads again.
+how: Give a drug that lets her sleep and feel no pain, if she is awake ; Press SYNC and look for a mark on every R wave ; Choose 100 J ; Make sure that nobody touches her ; Hold the shock button until the shock comes
+why: SYNC makes the machine wait for the next R wave. Without it the shock can fall into the T wave. At that moment one part of the ventricles is awake again and another part still asleep, and a shock can start ventricular fibrillation.
+num: 100 J | first shock for a fast, regular, narrow rhythm | Atrial fibrillation needs at least 200 J. There many waves run through both atria, and all of them have to be stopped | als25
+tip: You can do this with your own hands in the lesson <a href="case.html?case=skill-cardiovert" target="_blank" rel="noopener">Synchronized cardioversion</a>.
+
+## After the attack | x:ekg/svt-step10=The end of the attack;g7
+A short pause, and then a normal beat with its P wave. She feels it at once: the pounding is gone. Now there is time for what protects her from the next attack.
+- <b>Record the 12 leads again.</b> A short PR interval with a slurred start of the QRS (a delta wave) would show an extra pathway. Then other rules apply, and some drugs are dangerous.
+- <b>Explain what it was.</b> She did nothing wrong. She was born with two ways into the AV node, and an early beat started the circle. It was no heart attack and no panic, and her heart is healthy.
+- <b>Teach her the maneuver.</b> She can do it at home: blow hard for 15 seconds, then lie flat with the legs up.
+- <b>Offer the cure.</b> Through a vein in the groin a thin wire is led to the slow way, and its tip heats this spot. In 3,234 patients it worked in 99 of 100. In 6 of 100 the attacks came back, and fewer than 3 in 1,000 needed a pacemaker [ablate11]. She has had attacks for years, so a talk with a heart rhythm specialist is worth it.
+- <b>Name the spray.</b> Etripamil blocks calcium like diltiazem and is sprayed into the nose. It is the first drug for these attacks that people can use by themselves [nasal26]. After 30 minutes the attack was over in 64 of 100 people. With a spray without the drug it was 31 of 100 [nasal23].
+warn: She should call 911 when she faints, when she has pain in the chest or cannot get her breath, or when an attack does not stop after two tries.
+? The attack is over. The strip shows the last fast beat, a pause of one second, and then a normal beat with a P wave. What does this end tell you? | Reading the end | x:ekg/svt-step10
++ The circle needed the AV node and broke when the node was closed || Right. The rhythm ran at full speed up to the last beat, and then it was gone. Keep this strip. For the heart rhythm specialist it is worth more than any description.
+- The sinus node was racing and has now calmed down || Then the beats would have moved apart little by little, over a minute or longer. Here the last gap is as short as all the others.
+- The ventricles made the rhythm, and the atria have taken over again || Beats that start in the ventricles are wide, because they do not use the fast wiring. These were narrow up to the last one.
+- The wiring is damaged, and she will need a pacemaker || A single pause at the moment of the treatment is its effect. After it, every P wave is followed by a QRS again.
 
 === avrt | heart:svtwpw | 22
 sign: Fast, narrow and regular, with an upside-down P wave in the ST segment

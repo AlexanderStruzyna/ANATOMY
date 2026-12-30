@@ -10,8 +10,8 @@
 // three.js loads only when a cutaway is first opened (data-three gives its folder; default this folder).
 import {makeBody} from '../cutbody.js?v=330';
 import {makeWhy} from '../cutfx.js?v=330';
-import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=729';
-import {CUT2, MAP2, KW} from './cutlib2.js?v=729';
+import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=768';
+import {CUT2, MAP2, KW} from './cutlib2.js?v=768';
 const CUT = {...CUT1, ...CUT2}, MAP = {...MAP1};
 for (const [k, m] of Object.entries(MAP2)) MAP[k] = {...(MAP[k] || {}), ...m};
 let THREE, OrbitControls, CLIP;
@@ -19,7 +19,7 @@ const ME = document.querySelector('script[src*="cutaway.js"]');
 async function libs() {
   if (THREE) return;
   const base = new URL(ME?.dataset.three || './', import.meta.url).href;
-  THREE = await import(base + 'three.module.min.js'); ({OrbitControls} = await import(base + (ME?.dataset.three ? 'OrbitControls.js' : 'OrbitControls.js?v=161')));
+  THREE = await import(base + 'three.module.min.js'); ({OrbitControls} = await import(base + (ME?.dataset.three ? 'OrbitControls.js' : 'OrbitControls.js?v=162')));
   CLIP = [new THREE.Plane(new THREE.Vector3(0, 0, -1), 0)];   // keep z <= 0: everything is cut open on the front face
 }
 

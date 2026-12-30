@@ -207,3 +207,44 @@ The bones simulator draws every treatment on the real model. Which file does wha
 ### Insertion cutaways
 
 Step texts of the insertion cutaways: edit `tools/cellview/words/cuts.txt`, then run `node tools/cellview/cutwords.mjs` (writes cutlib.js, cutlib2.js and renal/cutspecs.js) and `node tools/institution/build.mjs`.
+
+## Turning, zooming and sliding a model (OrbitControls.js, perf.js)
+`tools/OrbitControls.js` is the master of the camera control; copy it into brain-sim, digestive, endocrine, heart, lungs, musculoskeletal,
+nervous-system, renal, reproductive, surgery and vascular after an edit (whole and senses use the one in surgery) and raise every `OrbitControls.js?v=`,
+also in the `cutaway.js` copies. It has the names of three.js' own control, but moves the camera once per picture by the time that has gone by, not with
+every signal of the finger. Call `controls.update()` before anything that places names over the model. `tools/perf.js` is the master of the
+sharpness copies; where real3d.js draws, its section 14 looks after the sharpness instead. `lite.js` section 6 keeps a turn or a pinch from
+counting as a tap. Switches for a test: `?pace=0` always full sharpness, `?pace=0.6` always this share, `?near=0` without the moved front plane.
+
+## True course of nerves and vessels (tools/inside/)
+
+The paths in `vascular/vessels.json` and `nervous-system/nerves.json` are measured against the original skin, bones and muscles of BodyParts3D, so that every part lies at its real depth. Needs numpy, scipy, trimesh and the STL folder of the data in `BODYPARTS3D`; work files go to `/tmp/anatomy-inside/`. Everything starts from the paths as they were before (`OLD` in `lib.py`).
+
+1. `solids.py`, `lib.py`, `solid.py`: distance to skin, bone and muscle at any point. `outer.bin` marks the outer side of the double skin and comes from `tools/fine/`.
+2. `course.py`, `hand.py`, `limb.py`, `leg.py`, `prox.py`, `trunk.py`, `face.py`, `chest.py`: courses laid by landmarks (between which muscles, on which side of which bone).
+3. `fit.py V|N`: moves each path into its layer. `join.py V|N write`: branches start on their parent. `motor.py`: branches to muscles end at the motor point. `twigs.py`: end branches.
+4. Vessels only, after step 3: `extra.py`, `lymph.py` (lymph vessels and nodes under the skin), `scan1.py`, `scan2.py`, `scan3.py` (middle line and width of the scanned great vessels), `smoothj.py in out` (even joints), then copy to `vascular/vessels.json`.
+5. `stagevess.py`: the vessels around the nerve step pictures.
+6. `audit.py V|N` lists what lies outside the skin (must be 0), what runs through bone, the sharpest bends and branches that do not touch their parent.
+
+Raise `vessels.json?v=` in `vascular/core.js` AND `ecmo.js`, `nerves.json?v=` in `nervous-system/core.js`, `stagevess.json?v=` in `nervous-system/stage3d.js` after a change.
+
+- `vesseltree.js` (root): one continuous wall for the whole tree. Branches leave their parent through a rounded edge (`lip`), and nothing ends flat.
+- `vascular/lesions3d.js`: what a disease does to a vessel. A lesion in a case says with `how` what it looks like (plaque, ulcer, calc, scar, wall, web, shelf, beads, imh, pau, aaa, popa, bare, cto, embolus, red, white, septic, chol, tear, flap, berry, sac, dil, varix, micro, spasm, small, soft, press, none) and with `dir` where it points in the body. `cross(X, w)` gives the cross-section at any place; the opened vessel in 3D and the slice in `xsec.js` are both drawn from it.
+- `vascular/blood3d.js` bleeding, hematomas, tumors; `stent3d.js` stents, grafts, catheters, balloons; `skinfx.js` findings on the skin (white, blue, black, ulcers, cords, lace, stains), worked out per point from a list `sk` in the case.
+- `teeth3d.js` with `fine/teeth.bin` (`tools/skin/teeth.py`): enamel, necks and gums for the teeth of the vessel and nerve simulators.
+
+## Look, names and first start of the 3D simulators (real3d.js, names.js, fitview.js, preload.py)
+- `names.js`: the names stand in two columns left and right of the body, each with a thin line to its place. `const N = names(host)`, then per
+  picture `N.begin(); N.add(element, x, y, {pri, to}); N.end({box, proj})`. It keeps off buttons and cards by itself; `spot(object, direction)` finds a
+  good end for the line. `fitview.js`: how far away the camera must stand so that a body or a part fills the picture, also on a phone held upright.
+- `python3 tools/preload.py` writes the list of all program files of a page into its `index.html` (between `<!--mods-->`), so that they load side by
+  side. Run it after every stamping; `--check` tells which pages are out of date. A program can now be there before the model: a part that needs the
+  model or the camera has to wait for it (bodymap.js in the bones simulator).
+- Tissue pictures: `tools/tex/gen.py` makes `tex/<kind>_c.webp` (color) and `<kind>_r.webp` (height and slope as three gray pictures, put together in
+  the browser), `tools/tex/rough.py` measures how much relief each distance loses; raise `TEXV` in real3d.js. A relief needs the slope: heights that are
+  the same for 2 x 2 points (`dFdx`) show as small blocks.
+- A simulator can tell real3d.js in its own shader: `R3D_LAID` (code that lays the picture along its own fibers), `R3D_BARE <condition>` (no tissue
+  picture there, wet film and light stay), `R3D_SOFT <0..1>`, `R3D_NOT <condition>` (leave this place alone).
+- Lungs: after a change of `lungs.bin` run `lungs/tools/marks.py` (fissures, tube radius, shade), then `meshpack.mjs`.
+- Switches for a test: `?sharp=0|1|3` full sharpness on phones, `?line=0` thin lines, `?far=0`, `?fine=0`, `?r3d=0`.

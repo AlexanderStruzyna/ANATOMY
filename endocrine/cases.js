@@ -2,11 +2,11 @@
 // numbers (v), the lab picture (labs), the pathophysiology, and the Treat game plan: ordered steps (any of the listed
 // treatments counts) with their effect on the numbers, and harmful choices with what they do.
 // Units (US conventional): glucose mg/dL, Na/K/HCO3 mEq/L, Ca = total corrected calcium mg/dL, ket = beta-hydroxybutyrate mmol/L.
-import {MORE} from './cases2.js?v=742';
-import {MORE3} from './cases3.js?v=742';
-import {MORE4} from './cases4.js?v=742';
-import {MORE5} from './cases5.js?v=742';
-import {MORE6} from './cases6.js?v=742';
+import {MORE} from './cases2.js?v=768';
+import {MORE3} from './cases3.js?v=774';
+import {MORE4} from './cases4.js?v=768';
+import {MORE5} from './cases5.js?v=774';
+import {MORE6} from './cases6.js?v=768';
 const N = {hr:78, sbp:122, dbp:76, t:36.9, rr:14, spo2:98, gcs:15, glu:97, na:139, k:4.2, ca:9.4, ph:7.40, hco3:24, ket:0.1, lac:1.0, uop:60, rh:'sinus'};
 const V = o => ({...N, ...o});
 export const CASE_GROUPS = ['Diabetes emergencies', 'Adrenal', 'Thyroid', 'Pituitary and water', 'Calcium and bone', 'Critical care endocrinology', 'Outpatient: diabetes and metabolism', 'Outpatient: thyroid', 'Outpatient: adrenal and pituitary', 'Reproductive', 'Rare and genetic'];
@@ -101,7 +101,7 @@ export const CASES = [
       {tx:['stop_anticoag'], eff:{}, why:'Stop heparin; in HIT switch to a non-heparin anticoagulant (argatroban) because the thrombotic risk persists.'}, {tx:['ct_adrenal'], eff:{}, why:'CT confirms.'}, {tx:['endo_ref'], eff:{}, why:'Lifelong replacement is usually needed.'}],
       harm:{norepi:{msg:'Pressors without steroids: poor response.', eff:{}, when:(v, done) => !done.has('hydrocort100')}}},
     goal:{hr:92, sbp:110, dbp:64, t:37.4, na:134, k:4.6, lac:1.4, uop:55}, pearl:'Unexplained shock with abdominal pain on anticoagulation or in HIT: think adrenal hemorrhage and give hydrocortisone.'},
-  {id:'waterhouse', g:'Adrenal', n:'Meningococcal sepsis with adrenal failure (Waterhouse-Friderichsen)', who:'17-year-old student', axis:['hpa', 'addison'],
+  {id:'waterhouse', g:'Adrenal', n:'Meningococcal sepsis with adrenal failure (Waterhouse-Friderichsen)', who:'17-year-old boy, student', axis:['hpa', 'addison'],
     story:'Fever and headache this morning; now a purple rash that does not blanch, cold hands, BP 70/35.', signs:['Purpura fulminans', 'Septic shock', 'Meningism may be absent'],
     labs:[['Platelets', '35'], ['Lactate', '7'], ['Cortisol', 'low for the stress']], path:'Meningococcal endotoxin causes DIC and bilateral adrenal hemorrhage: shock is from both sepsis and acute adrenal failure.',
     st:{adrenal:{scale:1.5, tone:'bleed'}}, v:V({hr:148, sbp:70, dbp:35, t:39.6, rr:30, spo2:93, gcs:12, glu:65, lac:7, uop:5, k:5.2, na:132}),
@@ -174,7 +174,7 @@ export const CASES = [
       {tx:['stop_anticoag'], eff:{}, why:'Stop and reverse anticoagulation.'}, {tx:['visual_fields', 'neurosurg'], eff:{}, why:'Neurosurgery if vision is severely affected or worsening, or consciousness falls.'}, {tx:['ns_bolus'], eff:{sbp:6}, why:'Fluids.'}],
       harm:{levo_iv:{msg:'Thyroxine before steroids risks adrenal crisis.', eff:{sbp:-8}}}},
     goal:{hr:86, sbp:118, dbp:70, na:134, glu:108}, pearl:'Every patient with apoplexy gets steroids; recovery of other hormones is variable.'},
-  {id:'siadh', img:['sclc_ct', 'sclc_ct'], g:'Pituitary and water', n:'SIADH with seizure (small cell lung cancer)', who:'66-year-old smoker', axis:['water', 'siadh'],
+  {id:'siadh', img:['sclc_ct', 'sclc_ct'], g:'Pituitary and water', n:'SIADH with seizure (small cell lung cancer)', who:'66-year-old man, smoker', axis:['water', 'siadh'],
     story:'A week of confusion and nausea; now a generalized seizure. Euvolemic.', signs:['Confusion, headache, nausea, seizures, coma (cerebral edema)', 'No edema, no dehydration (euvolemic)'],
     labs:[['Na', '114 mEq/L'], ['Serum osm', '238'], ['Urine osm', '610'], ['Urine Na', '64'], ['TSH and cortisol', 'normal']],
     path:'Ectopic ADH from the tumor: water retained -> dilutional hyponatremia. Total body sodium is roughly normal; the kidney excretes the salt to keep volume (urine Na high).',

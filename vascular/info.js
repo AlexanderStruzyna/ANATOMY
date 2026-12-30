@@ -1,7 +1,7 @@
 // What each vessel is, what it supplies or drains, and why it matters at the bedside. Keys are vessel keys without the
 // _R / _L side suffix. g = group for the Explore list.
-import {INFO2, TIDBIT} from './info2.js?v=741';
-import {INFO3} from './info3.js?v=741';
+import {INFO2, TIDBIT} from './info2.js?v=768';
+import {INFO3} from './info3.js?v=768';
 export const INFO = {
   asc:{g:'Aorta', d:'Leaves the left ventricle through the aortic valve. Its first branches are the right and left coronary arteries from the sinuses just above the valve.', c:'Type A dissection starts here (most often just above the valve): surgery is an emergency because it can tear back into the coronaries, the pericardium (tamponade) or the aortic valve (acute regurgitation).'},
   arch:{g:'Aorta', d:'Curves up, back and to the left over the left main bronchus. Gives off the brachiocephalic trunk, left common carotid and left subclavian arteries.', c:'Arch involvement in dissection threatens the brain. The ligamentum arteriosum just beyond the left subclavian is where blunt deceleration tears the aorta (traumatic transection). Arch vessel blood pressures can differ by more than 20 mmHg in dissection.'},
@@ -33,6 +33,7 @@ export const INFO = {
   spa_arch:{g:'Arm and hand', d:'Mainly from the ulnar artery, across the palm at the level of the outstretched thumb. Gives the common palmar digital arteries.', c:'Joins the radial supply: the reason one patent forearm artery can keep the whole hand alive.'},
   dpa_arch:{g:'Arm and hand', d:'Mainly from the radial artery, deep in the palm about 1 cm closer to the wrist than the superficial arch.', c:'Gives the thumb (princeps pollicis) and index finger arteries.'},
   dig:{g:'Arm and hand', d:'Digital arteries run along each side of the finger to the tip.', c:'First to suffer from vasopressors, Raynaud phenomenon, emboli and cold: dusky or black fingertips. Digital blocks with epinephrine are safe in healthy patients but avoid in severe peripheral vascular disease.'},
+  sepig:{g:'Abdomen', d:'The inner end branch of the internal thoracic artery. It enters the rectus sheath behind the seventh rib cartilage and runs down behind rectus abdominis, where it meets the inferior epigastric artery above the navel.', c:'This link between the subclavian and the external iliac artery carries blood to the legs when the aorta is narrow or blocked (coarctation, Leriche syndrome). Laparoscopy ports are placed clear of it; a tear gives a rectus sheath hematoma.'},
   ita:{g:'Chest', d:'Internal thoracic (internal mammary) artery: from the subclavian down behind the costal cartilages about 1 cm lateral to the sternum; continues as the superior epigastric artery into the rectus sheath.', c:'The left internal mammary artery (LIMA) grafted to the LAD is the best long-term bypass graft (over 90% patent at 10 years). Can be injured by sternotomy or pericardiocentesis.'},
   celiac:{g:'Abdomen', d:'First unpaired branch of the abdominal aorta at T12. Divides into the left gastric, common hepatic and splenic arteries: the foregut (stomach, liver, spleen, pancreas, duodenum to the ampulla).', c:'Median arcuate ligament syndrome compresses it. Collaterals through the pancreaticoduodenal arcades connect it with the SMA.'},
   lga:{g:'Abdomen', d:'Smallest celiac branch; runs along the lesser curve of the stomach and gives esophageal branches.', c:'Bleeding posterior gastric ulcers usually erode the gastroduodenal artery, lesser curve ulcers the left gastric. Left gastric embolization for refractory upper GI bleeding.'},
@@ -97,4 +98,4 @@ export const INFO = {
 };
 Object.assign(INFO, INFO2, INFO3);
 for (const [k, t] of Object.entries(TIDBIT)) if (INFO[k] && !INFO[k].t) INFO[k].t = t;
-export const infoFor = k => INFO[k] || INFO[k.replace(/_[RL]$/, '')] || INFO[k.replace(/\d*_[RL]$/, '')] || INFO[k.replace(/_arch_[RL]$/, '_arch')] || INFO[k.replace(/\d+$/, '')] || INFO[k.replace(/_\d+_[RL]$/, '')] || null;
+export const infoFor = k => INFO[k] || INFO[k.replace(/_[RL]$/, '')] || INFO[k.replace(/\d*_[RL]$/, '')] || INFO[k.replace(/\db_[RL]$/, '')] || INFO[k.replace(/_arch_[RL]$/, '_arch')] || INFO[k.replace(/\d+$/, '')] || INFO[k.replace(/_\d+_[RL]$/, '')] || null;

@@ -1,14 +1,14 @@
 // The case on the real body. For every case it builds the actual problem (disc, clot, tumor, swollen nerve, dying tract ...) at the
 // real place, lights up the nerves and muscles that suffer, adds a magnified view (stagemag.js) and acts out each step of the player.
 // stagecases.js says which builders (OB) a case uses. L = how far the disease has gone, T = how far treatment has gone, D = L * (1 - T).
-import * as C from './core.js?v=690';
-import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=690';
-import {MAG} from './stagemag.js?v=690';
-import {STAGE, ACT} from './stagecases.js?v=690';
-import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=690';
-import {OV} from './stageact.js?v=693';
-import {MUSC, CRANIAL} from './data.js?v=690';
-import {keyItems, nerveWord} from './stagekey.js?v=690';
+import * as C from './core.js?v=768';
+import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=768';
+import {MAG} from './stagemag.js?v=768';
+import {STAGE, ACT} from './stagecases.js?v=768';
+import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=770';
+import {OV} from './stageact.js?v=770';
+import {MUSC, CRANIAL} from './data.js?v=768';
+import {keyItems, nerveWord} from './stagekey.js?v=768';
 const {THREE, S} = C;
 let APP = null, H = {}, ST = null, VES = null, hold = false;
 const $ = s => document.querySelector(s);
@@ -24,7 +24,7 @@ function looks() {
   M.hero = new THREE.MeshPhysicalMaterial({vertexColors:true, roughness:0.4, clearcoat:0.5});
   M.hero.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, HU);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uInf; varying float vAl, vWy;').replace('#include <begin_vertex>', 'vec3 transformed = position + normal * uInf; vAl = uv.x; vWy = position.y;');
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uInf; varying float vAl, vWy;').replace('#include <begin_vertex>', 'vec3 transformed = position + normal * uInf * (uv.y > 1.5 ? 0.22 : 1.0); vAl = uv.x; vWy = position.y;');
     // vertex color = the fully diseased nerve. Sick colors have little green, healthy ones a lot, so K can blend from healthy to sick
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uK, uMode, uTime, uSig, uFire; varying float vAl, vWy; float vSick;')
       .replace('#include <color_fragment>', `float sk = 1.0 - smoothstep(0.6, 0.7, vColor.g); float kk = uK;
@@ -62,7 +62,7 @@ const SPN = /^(disc|sten|hw|epi|leak|discitis|burst|cord|ant|stab|syrinx|vmet|fi
 // ---------------- open a case ----------------
 export function start(app, c, hooks, opts = {}) {
   APP = app; H = hooks; stop(true); looks();
-  if (!VES) { if (!VES0) VES0 = fetch('stagevess.json?v=282').then(r => r.json()).then(j => { VES = j; setVessels(j); }).catch(() => { VES = {}; setVessels({}); }); VES0.then(() => { if (APP.case === c && !ST) start(app, c, hooks, opts); }); return; }
+  if (!VES) { if (!VES0) VES0 = fetch('stagevess.json?v=768').then(r => r.json()).then(j => { VES = j; setVessels(j); }).catch(() => { VES = {}; setVessels({}); }); VES0.then(() => { if (APP.case === c && !ST) start(app, c, hooks, opts); }); return; }
   const def = c.cbstage ? {...STAGE[c.id], ...c.cbstage} : STAGE[c.id];   // cbstage: a built case (buildkit.js) rewords the line if (!def) return;
   const {root} = C.get(), g = new THREE.Group(); root.add(g);
   const reg = def.o.some(o => SPN.test(o[0])) && !isHead(c) && c.id !== 'x4_lepto' || c.id === 'x4_lepto' ? 'spine' : def.o.some(o => o[0] === 'tract') && !isHead(c) && !def.o.some(o => o[0] === 'horn') || c.les.some(l => l.type === 'brain') && !/^(uncal|dejer|mg_mg|weber)$/.test(c.id) && !def.o.some(o => o[0] === 'bs') ? 'brain' : isHead(c) && !/^(mg|x5_mg|tick|botulism|op)$/.test(c.id) || def.o.some(o => o[0] === 'cnv' || o[0] === 'bs') ? 'head' : 'limb';
@@ -76,7 +76,7 @@ export function start(app, c, hooks, opts = {}) {
   opts.ready && opts.ready(); if (!opts.noView) go(opts.wide ? 'wide' : 'focus', opts.ms ?? 900); else inset();
 }
 let VES0 = null;
-export function preload() { if (!VES0) VES0 = fetch('stagevess.json?v=282').then(r => r.json()).then(j => { VES = j; setVessels(j); }).catch(() => { VES = {}; setVessels({}); }); }
+export function preload() { if (!VES0) VES0 = fetch('stagevess.json?v=768').then(r => r.json()).then(j => { VES = j; setVessels(j); }).catch(() => { VES = {}; setVessels({}); }); }
 function guess() {
   const w = ST.weak.filter(x => x.g < 4).slice(0, 80), b = new THREE.Box3(); for (const x of w) b.union(x.p.geo.boundingBox);
   if (b.isEmpty()) b.set(V(-20, 60, 0), V(20, 160, 10)); return {p:b.getCenter(V(0, 0, 0)), R:Math.min(80, b.getSize(V(0, 0, 0)).length() / 2.2), body:1};
@@ -307,8 +307,11 @@ function inset() {
 // labels stand left and right of the model with a thin line to the part, and push each other apart
 function place(pool, host, svg, items, r) {
   const n = items.length; while (pool.length < n) { const e = document.createElement('div'); e.className = 's3t'; host.append(e); const l = document.createElementNS('http://www.w3.org/2000/svg', 'path'); svg && svg.append(l); pool.push({e, l}); }
-  const L = [], R = []; items.sort((a, b) => a.y - b.y); const mid = r.x + r.w / 2;
+  const L = [], R = []; items.forEach((it, i) => { it.i = i; }); items.sort((a, b) => a.y - b.y); const mid = r.x + r.w / 2;
   items.forEach((it, i) => { const q = pool[i]; if (q.t !== it.t) { q.e.textContent = q.t = it.t; q.w = 0; } if (q.c !== it.c) { q.e.className = 's3t ' + (it.c || ''); q.c = it.c; q.w = 0; } if (q.mw !== r.mw) { q.e.style.maxWidth = r.mw + 'px'; q.mw = r.mw; q.w = 0; } q.e.style.display = ''; q.l.style.display = ''; if (!q.w) { q.w = q.e.offsetWidth; q.h = q.e.offsetHeight; } it.q = q; (it.x < mid ? (L.length <= R.length + 2 ? L : R) : (R.length <= L.length + 2 ? R : L)).push(it); });
+  // more names than room between the buttons and the caption: the last named one goes to the other side, or away if it is full there too
+  if (!r.corner) { const has = [r.y + r.h - 4, r.y + r.h - 4]; if (r.cutL) has[0] = r.cutL - 6; if (r.cut) has[1] = r.cut - 6; const need = c => c.reduce((v, it) => v + it.q.h + 5, -5), fits = (c, k, it) => need(c) + (it ? it.q.h + 5 : 0) <= has[k] - r.y - 4;
+    [L, R].forEach((c, k) => { while (c.length && !fits(c, k)) { const it = c.reduce((a, b) => b.i > a.i ? b : a), o = k ? L : R; c.splice(c.indexOf(it), 1); if (!it.no && fits(o, 1 - k, it)) { it.no = 1; o.push(it); o.sort((a, b) => a.y - b.y); } else { it.q.e.style.display = 'none'; it.q.l.style.display = 'none'; } } }); }
   for (const [col, left] of [[L, 1], [R, 0]]) { let y = r.y + 4; for (const it of col) { it.ty = Math.max(y, it.y - it.q.h / 2 - (r.up || 0)); y = it.ty + it.q.h + 5; } let b = r.y + r.h - 4; if (!left && r.cut) b = r.cut - 6; if (left && r.cutL) b = r.cutL - 6; for (let i = col.length - 1; i >= 0; i--) { const it = col[i]; if (it.ty + it.q.h > b) it.ty = b - it.q.h; b = it.ty - 5; }
     for (const it of col) { const q = it.q, gap = r.gap; let x = left ? Math.min(it.x - gap - q.w, mid - 20 - q.w) : Math.max(it.x + gap, mid + 20); if (r.bx) { if (left && r.bx[0] - 8 - q.w >= r.x + 5) x = Math.min(x, r.bx[0] - 8 - q.w); if (!left && r.bx[1] + 8 + q.w <= r.x + r.w - 5) x = Math.max(x, r.bx[1] + 8); } x = cl(x, r.x + 5, r.x + r.w - q.w - 5); q.e.style.transform = `translate(${Math.round(x)}px,${Math.round(it.ty)}px)`; const ex = left ? x + q.w : x, ey = it.ty + q.h / 2; const over = it.x > x && it.x < x + q.w; q.l.setAttribute('d', over ? '' : `M${ex.toFixed(1)} ${ey.toFixed(1)}L${it.x.toFixed(1)} ${it.y.toFixed(1)}`); } }
   // small window: the labels sit in two opposite corners, so they never cover the model
