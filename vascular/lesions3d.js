@@ -2,15 +2,15 @@
 // with their layers, the plaque, clot or torn lining inside, and the channel that is left for the blood. core.js hands over the list of lesions; a lesion says with "how" what
 // it looks like in that disease (see HOW), with "dir" where in the body it points to (x left, y up, z front). Everything is measured in cm along and across the vessel.
 import * as THREE from './three.module.min.js';
-import {place, girth, lip} from '../vesseltree.js?v=2';
-import * as BL from './blood3d.js?v=795';
+import {place, girth, lip} from '../vesseltree.js?v=3';
+import * as BL from './blood3d.js?v=800';
 export const TAU = Math.PI * 2, clamp = (x, a, b) => x < a ? a : x > b ? b : x, mix = (a, b, t) => a + (b - a) * t, ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, wrap = a => { a = (a + Math.PI) % TAU; return (a < 0 ? a + TAU : a) - Math.PI; };
 export {place};
 const bell = (x, L) => Math.abs(x) < L ? 0.5 + 0.5 * Math.cos(Math.PI * x / L) : 0, flat = (x, L, e) => ease((L - Math.abs(x)) / Math.min(e, L) + 1e-6);
 // the usual look of each kind of lesion
 const HOW = {sten: 'plaque', occl: 'embolus', clot: 'red', aneur: 'dil', dissect: 'flap', compress: 'press', comp: 'soft', spasm: 'spasm'};
 // what is opened, and what lies in it: 1 plaque, 2 scar (smooth pale lining), 3 inflamed wall, 4 layered clot against the wall, 5 blood inside the wall, 6 chalk, 7 old closed artery
-const IN = {plaque: 1, ulcer: 1, web: 2, shelf: 2, beads: 2, scar: 2, wall: 3, aaa: 4, popa: 4, imh: 5, calc: 6, cto: 7, pau: 5, flap: 0, embolus: 0, red: 0, white: 0, septic: 0, chol: 0, bare: 0, tear: 0};
+const IN = {plaque: 1, ulcer: 1, web: 2, shelf: 2, beads: 2, scar: 2, wall: 3, aaa: 4, popa: 4, imh: 5, calc: 6, cto: 7, pau: 5, flap: 0, embolus: 0, red: 0, white: 0, septic: 0, chol: 0, bare: 0, tear: 0, open: 0};      // open: a healthy vessel, opened for what lies in it (a line, a stent)
 export const CAST = {embolus: 1, red: 2, white: 3, septic: 4, chol: 5, tear: 1};
 export const SAC = {berry: 1, sac: 1}; const STEN = {plaque: 1, ulcer: 1, calc: 1, scar: 1, wall: 1, web: 1, embolus: 1};
 // a lesion that does not say how it looks: aneurysms by their place, clots by the kind of vessel
@@ -26,7 +26,7 @@ export function sick(ob, list) {
   }
   if (!q.length) return null;
   const X = {ob, q, art: ob.kind === 'a', win: []}, w0 = Math.min(ob.J ? lip(ob, 0) + 0.02 : 0.02, 0.4 * ob.len), w1 = ob.len - Math.min(ob.J ? lip(ob, 1) + 0.02 : 0.02, 0.4 * ob.len); X.go = [0, 1].map(i => !!(ob.J && ob.J[i] && ob.J[i].e >= 0 || ob.kin && ob.kin[i].length)); for (const c of q) if (STEN[c.how]) { const m = 0.8 * c.L + 0.5 * c.R; c.w = Math.max(Math.min(c.w, w1 - m), Math.min(w0 + m, 0.5 * ob.len)); }      // the rounded edge where a branch leaves its parent stays closed
-  for (const c of q) if (IN[c.how] !== undefined) { const m = 0.9 * c.R + (c.how === 'aaa' ? 0.2 * c.L : 0.25), a = Math.max(X.go[0] ? Math.min(c.w - c.L * 0.8, w0 + 0.9 * c.R) : w0, c.w - c.L - m), b = Math.min(X.go[1] ? Math.max(c.w + c.L * 0.8, w1 - 0.9 * c.R) : w1, c.w + c.L + m); if (b - a > 0.2) X.win.push([a, b]); }
+  for (const c of q) if (IN[c.how] !== undefined) { const m = c.how === 'open' ? 0.5 * c.R : 0.9 * c.R + (c.how === 'aaa' ? 0.2 * c.L : 0.25), a = Math.max(X.go[0] ? Math.min(c.w - c.L * 0.8, w0 + 0.9 * c.R) : w0, c.w - c.L - m), b = Math.min(X.go[1] ? Math.max(c.w + c.L * 0.8, w1 - 0.9 * c.R) : w1, c.w + c.L + m); if (b - a > 0.2) X.win.push([a, b]); }
   X.win.sort((a, b) => a[0] - b[0]); for (let k = 1; k < X.win.length;) if (X.win[k][0] < X.win[k - 1][1] + 0.6 * girth(ob, X.win[k][0])) { X.win[k - 1][1] = Math.max(X.win[k - 1][1], X.win[k][1]); X.win.splice(k, 1); } else k++;
   return X;
 }
@@ -145,6 +145,7 @@ vec3 clot(vec3 p) {
   float s = lQ.w, n = lf(p*s*1.7), m = mix(mix(.5, ln(p*s*8.0), lsee(p, s*8.0)), lgr(p, s*.7), .3), a = lQ.x*s*1.9 + 3.6*n + lQ.y; float l = smoothstep(.72,1.0,.5+.5*sin(a*2.2))*smoothstep(.30,.62,lf(p*s*1.1+4.0)); int k = int(lK.x+0.5); lRough = .24; lBump = .20;
   vec3 dark = mix(sr(.20,.015,.03), sr(.44,.05,.055), smoothstep(.28,.72,n)), pale = mix(sr(.62,.27,.24), sr(.80,.52,.45), m); vec3 q = mix(dark, pale, l*.62); q = mix(q, sr(.52,.10,.10), .35*smoothstep(.6,.8,m));
   if (k == 1 || k == 5) q = mix(q, mix(sr(.56,.27,.23), sr(.74,.47,.39), m), .50*smoothstep(.54,.70,lf(p*s*1.25+19.0)));      // older clot from the heart: mixed red and tan
+  if (k == 9) { lRough = .13; lBump = .03; return mix(sr(.50,.030,.035), sr(.24,.020,.075), lK.z)*(.85+.25*n); }      // blood that stands in a cut vessel
   if (k == 3) { q = mix(sr(.93,.88,.80), sr(.82,.68,.60), smoothstep(.4,.75,n)); q = mix(q, sr(.62,.24,.22), .55*smoothstep(.62,.8,lf(p*s*2.6+5.0))); }
   if (k == 4) { vec3 w = p*s*1.5 + 1.6*vec3(lf(p*s*1.1+3.0), lf(p*s*1.1+13.0), lf(p*s*1.1+23.0)); float u = smoothstep(.36,.74,lf(w+11.0)); q = mix(q, mix(sr(.60,.34,.22), sr(.80,.68,.42), smoothstep(.3,.8,ln(w*3.1)*.6+m*.5)), .72*u); q = mix(q, sr(.86,.78,.54), .5*smoothstep(.66,.80,ln(w*5.3+5.0))*u); }
   if (k == 5) { q = mix(sr(.66,.47,.24), sr(.84,.70,.42), smoothstep(.25,.8,m)); q = mix(q, sr(.92,.86,.66), .7*smoothstep(.62,.80,ln(p*s*vec3(17.0,5.0,17.0)))); q = mix(q, sr(.40,.06,.06), smoothstep(.44,.60,n)); lRough = .5; }   // grit from a plaque: yellow fat with crystals, held in clot
@@ -232,11 +233,13 @@ function carve(W) {
   for (const s of [1, -1]) for (let i = i0; i <= i1; i++) { const q = rows[i], h = q.k + s * q.h, l = inner(q.c, h), x = l[0], y = l[1], r = reach(q.c, h) * 1.004, X1 = r * Math.cos(h), Y1 = r * Math.sin(h), D = Math.max(1e-4, Math.hypot(X1 - x, Y1 - y)); for (let j = 0; j < KC; j++) { const f = j / (KC - 1); put(q, mix(x, X1, f), mix(y, Y1, f), f * D, D, 1); } }
   done(A); wet(W);
 }
+// nothing but a line or a stent in this opening: less blood, so that one sees it
+const plain = W => !W.X.q.some(c => c.how !== 'open' && c.w > W.a && c.w < W.b);
 // the surface of the blood, from cut edge to cut edge. In a dissection the false channel is darker
 function wet(W) {
-  const {rows, B, i0, i1, X} = W, ob = X.ob, o = [0, 0, 0, 0, 0, 0]; let v = 0;
+  const {rows, B, i0, i1, X} = W, ob = X.ob, o = [0, 0, 0, 0, 0, 0], thin = plain(W) ? 0.45 : 1; let v = 0;
   for (let i = i0; i <= i1; i++) {
-    const q = rows[i], p = q.p, A = inner(q.c, q.k + q.h), x0 = A[0], y0 = A[1], C = inner(q.c, q.k - q.h), x1 = C[0], y1 = C[1], u = q.pu || (q.pu = pulse(X, q.w)), fl = X.q.find(c => c.how === 'flap' && Math.abs(q.w - c.w) < c.L), n = Math.min(ob.n - 1, Math.round(q.w / ob.len * (ob.n - 1))), f = ob.flowArr[n], al = (X.art ? 0.30 + 0.34 * f : 0.62) * ease(q.h * 2.5); let L = null;
+    const q = rows[i], p = q.p, A = inner(q.c, q.k + q.h), x0 = A[0], y0 = A[1], C = inner(q.c, q.k - q.h), x1 = C[0], y1 = C[1], u = q.pu || (q.pu = pulse(X, q.w)), fl = X.q.find(c => c.how === 'flap' && Math.abs(q.w - c.w) < c.L), n = Math.min(ob.n - 1, Math.round(q.w / ob.len * (ob.n - 1))), f = ob.flowArr[n], al = (X.art ? 0.30 + 0.34 * f : 0.62) * ease(q.h * 2.5) * thin; let L = null;
     if (fl) { L = []; for (let j = 0; j <= 10; j++) { flapAt(X, fl, q.c, j / 10, o); L.push([o[0], o[1]]); } L.ph = o[4]; L.g = o[5]; }
     for (let j = 0; j < BC; j++) {
       const t = j / (BC - 1), x = mix(x0, x1, t), y = mix(y0, y1, t), a = v * 3, b = v * 4; let dark = X.art ? (1 - f) * 0.7 : 1;
@@ -282,6 +285,25 @@ function sheet(F) {
     A.Q[i4] = tear * 0.35; A.Q[i4 + 1] = q.h > 0 ? (x * Math.cos(q.k) + y * Math.sin(q.k)) - reach(q.c, q.k + q.h) * Math.cos(q.h) - 0.02 * c.R : -1; A.Q[i4 + 2] = u; A.Q[i4 + 3] = 1 / c.R; A.K[i4] = 0; A.K[i4 + 1] = 1; A.K[i4 + 2] = 0; A.K[i4 + 3] = 1; v++;
   }
   done(A);
+}
+
+// ---- cut ends: a vessel whose neighbor is not shown ends like one in a specimen, with the ring of its wall and dark blood in it ----
+// list: {ob, P: points around the end one after the other, c: middle, d: direction out of the vessel, w: way along the vessel}
+export function ends(list, G, U) {
+  UN = U; const KW = 5, KB = 7; let nw = 0, nb = 0; for (const e of list) { nw += (e.P.length + 1) * KW; nb += (e.P.length + 1) * KB; }
+  const iw = [], ib = []; let a = 0, b = 0; for (const e of list) { const n = e.P.length + 1; grid(n, KW, a, iw, true); grid(n, KB, b, ib, true); a += n * KW; b += n * KB; }
+  const A = mesh(G, nw, iw, M.flesh || (M.flesh = fleshMat('flesh', UN))), B = mesh(G, nb, ib, M.clot || (M.clot = fleshMat('clot', UN))); a = b = 0; const v = [0, 0, 0];
+  for (const e of list) {
+    const X = {ob: e.ob, art: e.ob.kind === 'a'}, n = e.P.length, u = pulse(X, e.w); let R = 0; for (const p of e.P) R += Math.hypot(p[0] - e.c[0], p[1] - e.c[1], p[2] - e.c[2]) / n; const t = X.art ? 0.15 * R + 0.014 : 0.075 * R + 0.012;
+    const put = (T, i, p, q, z, Q, K) => { for (let k = 0; k < 3; k++) { v[k] = e.c[k] + (p[k] - e.c[k]) * q + e.d[k] * z; T.pos[i * 3 + k] = v[k]; T.ctr[i * 3 + k] = e.c[k]; } T.P[i * 2] = u[0]; T.P[i * 2 + 1] = u[1]; T.Q.set(Q, i * 4); T.K.set(K, i * 4); };
+    for (let j = 0; j <= n; j++) {
+      const p = e.P[j % n];
+      for (let k = 0; k < KW; k++) { const f = k / (KW - 1); put(A, a++, p, 1 - f * t / R, (0.35 * Math.sin(Math.PI * Math.min(1, f * 1.15 + 0.12)) - 0.25 * f) * t, [t * (1 - f), t, t, 1 / R], [0, 0, 1, X.art ? 1 : 0]); }
+      for (let k = 0; k < KB; k++) { const f = k / (KB - 1); put(B, b++, p, (1 - t / R) * (1 - f) + 1e-4, -0.42 * R * (1 - Math.pow(1 - f, 2.6)) * 0.8 - 0.25 * t, [e.w, 0, 0, 1 / R], [9, 1, X.art ? 0 : 1, 0]); }
+    }
+  }
+  done(A); done(B); a = b = 0; for (const e of list) { const n = e.P.length + 1; for (const [T, K, o] of [[A, KW, a], [B, KB, b]]) { const N = T.g.attributes.normal; for (let k = 0; k < K; k++) { const x = o + k, y = o + (n - 1) * K + k, q = [N.getX(x) + N.getX(y), N.getY(x) + N.getY(y), N.getZ(x) + N.getZ(y)], l = Math.hypot(...q) || 1; N.setXYZ(x, q[0] / l, q[1] / l, q[2] / l); N.setXYZ(y, q[0] / l, q[1] / l, q[2] / l); } } a += n * KW; b += n * KB; }
+  A.m.renderOrder = B.m.renderOrder = 2; return [A.m, B.m];
 }
 
 // ---- a sac on a neck: berry aneurysms of the brain, false aneurysms, infected ones ----
@@ -419,7 +441,7 @@ export function channel(X, w, o) {
 // ---- red cells that stream through the opened stretch, faster where it is narrow ----
 const SM = 640;
 export function stream(B, G, cell, few) {
-  const L = [], o = new Float64Array(12); let want = 0; const need = []; for (const X of B.all) for (const W of X.W) { const R = W.R, sz = clamp(R * 0.17, 0.02, 0.1); let vol = 0; for (let i = W.i0; i < W.i1; i++) { const c = W.rows[i].c; vol += Math.PI * c.lr * c.lr * (W.rows[i + 1].w - W.rows[i].w); } const n = Math.min(260, vol / (30 * sz * sz * sz)); need.push([X, W, sz, n]); want += n; }
+  const L = [], o = new Float64Array(12); let want = 0; const need = []; for (const X of B.all) for (const W of X.W) { const R = W.R, sz = clamp(R * 0.17, 0.02, 0.1); let vol = 0; for (let i = W.i0; i < W.i1; i++) { const c = W.rows[i].c; vol += Math.PI * c.lr * c.lr * (W.rows[i + 1].w - W.rows[i].w); } const n = Math.min(260, vol / (30 * sz * sz * sz)) * (plain(W) ? 0.3 : 1); need.push([X, W, sz, n]); want += n; }
   if (!want) return null; const k = Math.min(1, (few ? 160 : SM) / want); for (const [X, W, sz, n] of need) { const fl = X.q.find(c => c.how === 'flap'), a = W.a + 0.02, b = W.b - 0.02, plugs = X.q.filter(c => CAST[c.how] && c.sev > 0.55).map(c => [c.w - c.L - sz, c.w + c.L + sz]); for (let i = 0; i < n * k; i++) L.push({X, W, sz, w: a + Math.random() * (b - a), a: Math.random() * TAU, r: Math.sqrt(Math.random()), f: Math.random(), fl, side: fl && Math.random() < 0.55 ? 1 : 0, plugs}); }
   const m = new THREE.InstancedMesh(cell, new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.4, emissive: 0x220000}), L.length); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(L.length * 3), 3); m.frustumCulled = false; m.renderOrder = 3; m.raycast = () => {}; m.name = 'cells'; G.add(m); return {L, m, o};
 }

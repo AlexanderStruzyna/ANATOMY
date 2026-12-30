@@ -8,7 +8,7 @@
 // atrium, right ventricle, left atrium, left ventricle. Vessel: 128 vein or 255 artery, fat beside it, height over the fat (0.4 cm/255, 64 = level with it), light, its
 // direction in two bytes (an octahedron folded flat), 0, 0.
 import {MeshoptSimplifier as S, MeshoptEncoder as E} from 'meshoptimizer';
-import {near} from '../fine/original.mjs';
+import {near} from '../fine/original.mjs'; import {read, write, places, index} from '../fine/model.mjs';
 import fs from 'fs'; import path from 'path'; import url from 'url'; import zlib from 'zlib';
 await S.ready; await E.ready; const root = path.join(path.dirname(url.fileURLToPath(import.meta.url)), '..', '..'), al4 = x => (x + 3) & ~3, at = f => path.join(root, f);
 const HEART = [2, 123.7, 12.2];                          // heart simulator + this = the body of the others
@@ -18,18 +18,6 @@ const ERR = 0.005, MID = 0.0125, INNER = 0.02, W = {n:0.02, fat:0.06, light:0.03
 const COR = {FMA3802:['Right coronary artery', 0], FMA3818:['Acute marginal branch (RCA)', 0], FMA3840nsn:['Posterior descending artery (RCA)', 0], FMA4685:['Left main coronary artery', 1], FMA3862nsn:['Left anterior descending artery', 1], FMA3895:['Circumflex artery', 2],
   D1:[0, 1], D2:[0, 1], OM1:[0, 2], OM2:[0, 2], FMA71670:[0, 1], CONUS:[0, 0], SANA:[0, 0], FMA76994:[0, 0], FMA71669:[0, 0], FMA4706:['Coronary sinus'], FMA4707:['Great cardiac vein'], FMA4713:['Middle cardiac vein'], FMA76751:[0], FMA71567:[0]};
 
-function read(sim, bin) {                                // all parts of a model as they are, bytes and all
-  const raw = JSON.parse(fs.readFileSync(at(sim + '/meta.json'))), meta = Array.isArray(raw) ? raw : raw.parts, layout = !Array.isArray(raw) ? 1 : 'w' in raw[0] ? 2 : 0, b = fs.readFileSync(at(sim + '/' + bin)); let off = 0;
-  const parts = meta.map(m => { const q = b.subarray(off, off += m.v * 6); if (layout === 2) off = al4(off); const ix = b.subarray(off, off += m.t * (m.w ? 12 : 6)); if (layout === 2) off = al4(off); const a = b.subarray(off, off += m.v * (m.a || 0)); if (layout === 1 && off % 2) off++; if (layout === 2) off = al4(off); return {m, q, ix, a}; });
-  if (off !== b.length) throw new Error(sim + ': meta does not match'); return {raw, layout, parts};
-}
-function write(sim, bin, R) {
-  const out = []; let off = 0; const put = b => { out.push(b); off += b.length; }, pad = n => { const k = Math.ceil(off / n) * n - off; if (k) put(Buffer.alloc(k)); };
-  for (const p of R.parts) { put(p.q); if (R.layout === 2) pad(4); put(p.ix); if (R.layout === 2) pad(4); if (p.m.a) { put(p.a); if (R.layout) pad(R.layout === 1 ? 2 : 4); } }
-  const meta = R.parts.map(p => p.m); fs.writeFileSync(at(sim + '/' + bin), Buffer.concat(out)); fs.writeFileSync(at(sim + '/meta.json'), JSON.stringify(R.layout === 1 ? Object.assign({}, R.raw, {parts:meta}) : meta)); return off;
-}
-const places = (p, d) => { const q = new Uint16Array(Uint8Array.from(p.q).buffer), P = new Float32Array(p.m.v * 3); for (let i = 0; i < P.length; i++) P[i] = p.m.lo[i % 3] + q[i] * (p.m.hi[i % 3] - p.m.lo[i % 3]) / 65535 + d[i % 3]; return P; };
-const index = p => Uint32Array.from(p.m.w ? new Uint32Array(Uint8Array.from(p.ix).buffer) : new Uint16Array(Uint8Array.from(p.ix).buffer));
 function normals(P, I) { const N = new Float32Array(P.length); for (let t = 0; t < I.length; t += 3) { const [a, b, c] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3], e = [0, 1, 2].map(k => P[b + k] - P[a + k]), f = [0, 1, 2].map(k => P[c + k] - P[a + k]), n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]; for (const x of [a, b, c]) for (let k = 0; k < 3; k++) N[x + k] += n[k]; }
   for (let i = 0; i < N.length; i += 3) { const l = Math.hypot(N[i], N[i + 1], N[i + 2]) || 1; for (let k = 0; k < 3; k++) N[i + k] /= l; } return N; }
 

@@ -113,7 +113,7 @@ export function info(ref) {
   if (m) { const n = (m[1] === 'c' ? CUTN : m[1] === 'k' ? KIDN : OPN)[m[2]]; return n && {ref, icon: KIND[m[1]][0], t: n, sub: KIND[m[1]][1], href: m[1] === 'o' ? '../surgery/?case=' + m[2] : ''}; }
   const s = SCN[ref]; return s && {ref, icon: KIND[s[1]][0], t: s[2].replace(/^(Cutaway|Cross-section): (.)/, (_, a, b) => b.toUpperCase()), sub: KIND[s[1]][1], href: ''};
 }
-const V = '?v=546', got = {};
+const V = '?v=800', got = {};
 const script = (src, mod, data) => got[src] || (got[src] = new Promise((ok, no) => { const s = document.createElement('script'); if (mod) s.type = 'module'; s.src = src; for (const k in data || {}) s.dataset[k] = data[k]; s.onload = ok; s.onerror = () => { delete got[src]; s.remove(); no(new Error(src)); }; document.head.append(s); }));
 const look = () => window.AnimLook ? Promise.resolve() : script('../animlook.js' + V);
 // scenes of different simulators can share an id, so each gets its simulator's name in front, with its zoom links

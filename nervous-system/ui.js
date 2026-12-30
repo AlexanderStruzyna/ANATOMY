@@ -1,25 +1,25 @@
 // Page wiring: views, maps, tools, the Cases / Exam / Explore / About tabs, picking, labels, impulses and lesions in 3D.
 import {upright, wholeBody} from '../fitview.js?v=1';
 import {names} from '../names.js?v=2';
-import * as C from './core.js?v=795';
+import * as C from './core.js?v=800';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX, RX_ORDER, KEY_MUSCLES, EXTRA_MUSCLES, CRANIAL, motorRoute, sensRoute} from './data.js?v=795';
-import {evaluate, MOD, GRADE, rxText, sensWord, family, siteU} from './lesion.js?v=795';
-import {GROUPS, CASES, byId, TX as NTX} from './cases.js?v=795';
-import {TID} from './tidbits.js?v=795';
-import {IMG, imgsFor} from './images.js?v=795';
-import {popup} from './xsec.js?v=795';
-import {CASEMORE} from './casemore.js?v=795';
-import {vitals, hasVitals, whyTx} from './casefit.js?v=795';
-import {XCATS, XP} from './examdata.js?v=795';
-import * as STG from './stage3d.js?v=795';
-import {ACT} from './stagecases.js?v=795';
+import {ROOTS, ri, ROOT_INFO, DERM_COL, CUT_COL, CUT_NERVE, MUSC, NERVES, REFLEX, RX_ORDER, KEY_MUSCLES, EXTRA_MUSCLES, CRANIAL, motorRoute, sensRoute} from './data.js?v=800';
+import {evaluate, MOD, GRADE, rxText, sensWord, family, siteU} from './lesion.js?v=800';
+import {GROUPS, CASES, byId, TX as NTX} from './cases.js?v=800';
+import {TID} from './tidbits.js?v=800';
+import {IMG, imgsFor} from './images.js?v=800';
+import {popup} from './xsec.js?v=800';
+import {CASEMORE} from './casemore.js?v=800';
+import {vitals, hasVitals, whyTx} from './casefit.js?v=800';
+import {XCATS, XP} from './examdata.js?v=800';
+import * as STG from './stage3d.js?v=800';
+import {ACT} from './stagecases.js?v=800';
 const {THREE, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null) e.append(k); return e; };
 const Q = new URLSearchParams(location.search);
 export const APP = {case:null, st:evaluate([]), map:'none', tool:'pin', labels:true, mod:'pt', xcat:'ks', xdots:true, xsel:null};
-let XPOS = null; fetch('points.json?v=795').then(r => r.json()).then(j => { XPOS = j; showDots(); }).catch(() => {});
+let XPOS = null; fetch('points.json?v=800').then(r => r.json()).then(j => { XPOS = j; showDots(); }).catch(() => {});
 window.__APP = APP;
 C.init($('#stage'));
 
@@ -66,7 +66,7 @@ export function setMap(k) {
   if (['derm', 'cut', 'def'].includes(k)) { if (!S.layer.skin) { C.setLayer('skin', true); seeOn(!APP.case?.zoster && APP.tab !== 'exam'); APP.skinAuto = 1; syncLayerBoxes(); } }
   else if (APP.skinAuto && APP.tab !== 'exam') { C.setLayer('skin', false); APP.skinAuto = 0; syncLayerBoxes(); }
   if (k === 'myo' || k === 'weak') { if (!S.layer.muscle) { C.setLayer('muscle', true); APP.musAuto = 1; } } else if (APP.musAuto) { C.setLayer('muscle', false); APP.musAuto = 0; syncLayerBoxes(); }
-  hud(); legend(); import('./keys.js?v=795').then(m => m.refreshKey(APP)).catch(() => {});
+  hud(); legend(); import('./keys.js?v=800').then(m => m.refreshKey(APP)).catch(() => {});
 }
 function paintAll() {
   const k = APP.map, D = DERMS(), CT = CUTS(), st = APP.st, sel = APP.selDerm;
@@ -105,10 +105,10 @@ function seeOn(v) { C.setSee(v); bSee.setAttribute('aria-pressed', !!v); }
 tbtn('Ghost bones', 'Make the skeleton translucent to see the cord and roots', b => { C.setGhost(!S.ghost); b.setAttribute('aria-pressed', !!S.ghost); }, false);
 const bCut = tbtn('Open the spine', 'Cut away the back of the spine to show the cord, cauda equina and roots', b => setSpineCut(!APP.cut), false);
 tbtn('Labels', 'Show names on highlighted nerves', b => { APP.labels = !APP.labels; b.setAttribute('aria-pressed', APP.labels); }, true);
-tbtn('🎨 Key', 'Color key: nerves, lesions, maps, MRC power grades, reflex grades', () => import('./keys.js?v=795').then(m => m.openKey(APP)));
+tbtn('🎨 Key', 'Color key: nerves, lesions, maps, MRC power grades, reflex grades', () => import('./keys.js?v=800').then(m => m.openKey(APP)));
 tbtn('⚡ Impulse', 'Send a motor impulse from the cord down every nerve', () => demoImpulse());
-tbtn('Cord section', 'Open the spinal cord cross-section', () => import('./xsec.js?v=795').then(m => m.openX(APP)));
-tbtn('Plexus map', 'Open the brachial and lumbosacral plexus diagram', () => import('./xsec.js?v=795').then(m => m.openP(APP)));
+tbtn('Cord section', 'Open the spinal cord cross-section', () => import('./xsec.js?v=800').then(m => m.openX(APP)));
+tbtn('Plexus map', 'Open the brachial and lumbosacral plexus diagram', () => import('./xsec.js?v=800').then(m => m.openP(APP)));
 tbtn('↺ Reset', 'Clear the case, maps and highlights and return to the whole body', () => reset());
 function setSpineCut(on) {
   APP.cut = on; bCut.setAttribute('aria-pressed', on);
@@ -144,7 +144,7 @@ $('#cutd').min = -12; $('#cutd').max = 14; $('#cutd').value = 3; $('#cutname').t
 }
 
 // ---------------- tabs ----------------
-$$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); const was = APP.tab; APP.tab = t.dataset.p; if (APP.tab === 'exam') { const near = STG.active(); stageOff(); if (near) view('body'); } else if (was === 'exam' && APP.case) stageOn(APP.case); showDots(); if (t.dataset.p === 'exam') { if (!S.layer.skin) { C.setLayer('skin', true); APP.skinAuto = 1; syncLayerBoxes(); } seeOn(false); } if (t.dataset.p === 'quiz') import('./quiz.js?v=795').then(m => m.renderQuiz(APP)); if (t.dataset.p === 'chal') import('./treat.js?v=795').then(m => m.renderTreat(APP)); hud(); });
+$$('.tab').forEach(t => t.onclick = () => { $$('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p)); const was = APP.tab; APP.tab = t.dataset.p; if (APP.tab === 'exam') { const near = STG.active(); stageOff(); if (near) view('body'); } else if (was === 'exam' && APP.case) stageOn(APP.case); showDots(); if (t.dataset.p === 'exam') { if (!S.layer.skin) { C.setLayer('skin', true); APP.skinAuto = 1; syncLayerBoxes(); } seeOn(false); } if (t.dataset.p === 'quiz') import('./quiz.js?v=800').then(m => m.renderQuiz(APP)); if (t.dataset.p === 'chal') import('./treat.js?v=800').then(m => m.renderTreat(APP)); hud(); });
 export function openTab(p) { $(`.tab[data-p="${p}"]`)?.click(); }
 
 // ---------------- cases tab ----------------
@@ -182,10 +182,10 @@ export function loadCase(id, opts = {}) {
   STG.stop(true); show3D(c); renderCaseBox(); renderExam();
   setMap('none'); if (APP.cut && !opts.keepCut) setSpineCut(false);
   if (APP.tab !== 'exam') stageOn(c, {noView:opts.noView}); else if (c.view && !opts.noView) caseView(c);
-  import('./xsec.js?v=795').then(m => m.refresh(APP));
-  if (APP.tab === 'chal') import('./treat.js?v=795').then(m => m.renderTreat(APP));
+  import('./xsec.js?v=800').then(m => m.refresh(APP));
+  if (APP.tab === 'chal') import('./treat.js?v=800').then(m => m.renderTreat(APP));
   if (opts.jump) jumpToCase();
-  import('./keys.js?v=795').then(m => m.refreshKey(APP)).catch(() => {});
+  import('./keys.js?v=800').then(m => m.refreshKey(APP)).catch(() => {});
 }
 // picking a case from the list jumps straight to its details (the box below the list), on phones and computers
 function jumpToCase() {
@@ -196,15 +196,15 @@ function renderCaseBox() {
   const c = APP.case, st = APP.st, b = $('#casebox'); b.innerHTML = ''; if (!c) return;
   b.append(el('div', {class:'bar cnav'}, el('button', {class:'btn sm', on:{click:() => { $('#caselist').scrollIntoView({block:'start', behavior:'smooth'}); }}}, '↑ All cases'),
     innerWidth <= 960 ? el('button', {class:'btn sm', on:{click:() => $('#stage').scrollIntoView({block:'start', behavior:'smooth'})}}, '👁 See the body') : null,
-    el('button', {class:'btn sm', on:{click:() => import('./keys.js?v=795').then(m => m.openKey(APP, 'mrc'))}}, '🎨 Color and MRC key')));
+    el('button', {class:'btn sm', on:{click:() => import('./keys.js?v=800').then(m => m.openKey(APP, 'mrc'))}}, '🎨 Color and MRC key')));
   b.append(el('h2', {}, c.t), el('p', {}, c.story));
-  if (c.tx) b.append(el('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', on:{click:() => { openTab('chal'); import('./treat.js?v=795').then(m => m.treatNow(APP)); }}}, '🎯 Jump to treat'));
+  if (c.tx) b.append(el('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', on:{click:() => { openTab('chal'); import('./treat.js?v=800').then(m => m.treatNow(APP)); }}}, '🎯 Jump to treat'));
   const row = el('div', {class:'bar'},
     el('button', {class:'btn go', on:{click:() => { stageOn(c); if (innerWidth <= 960) $('#stage').scrollIntoView({block:'start', behavior:'smooth'}); }}}, 'Show the lesion'),
     el('button', {class:'btn', on:{click:() => openTab('exam')}}, '🔨 Examine'),
     el('button', {class:'btn', on:{click:() => openTab('chal')}}, '🎯 Treat'),
-    c.les.some(l => l.type === 'cord' || l.type === 'roots') ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=795').then(m => m.openX(APP))}}, 'Cord section') : null,
-    c.les.some(l => l.type === 'plexus' || (l.type === 'root' && /^C|^T1/.test(l.level))) ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=795').then(m => m.openP(APP))}}, 'Plexus map') : null);
+    c.les.some(l => l.type === 'cord' || l.type === 'roots') ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=800').then(m => m.openX(APP))}}, 'Cord section') : null,
+    c.les.some(l => l.type === 'plexus' || (l.type === 'root' && /^C|^T1/.test(l.level))) ? el('button', {class:'btn', on:{click:() => import('./xsec.js?v=800').then(m => m.openP(APP))}}, 'Plexus map') : null);
   b.append(row);
   if (imgsFor('case:' + c.id).length) { const pi = el('div', {class:'pimg'}); b.append(el('h3', {}, '🩻 Real imaging'), pi); showImgs(pi, 'case:' + c.id); }
   b.append(el('h3', {}, 'What to know'), el('ul', {}, ...c.key.map(k => el('li', {}, k))));
@@ -230,7 +230,7 @@ function findings() {
 }
 function mrcMini() {
   return el('div', {class:'legend mrcmini'}, el('b', {}, 'MRC: '), ...[0, 1, 2, 3, 4, 5].map(g => el('span', {title:GRADE[g]}, el('span', {class:'grade g' + g}, String(g)), ' ' + ['none', 'flicker', 'no gravity', 'vs gravity', 'some resistance', 'normal'][g])),
-    el('button', {class:'btn sm', style:'min-height:26px', on:{click:() => import('./keys.js?v=795').then(m => m.openKey(APP, 'mrc'))}}, 'Full key'));
+    el('button', {class:'btn sm', style:'min-height:26px', on:{click:() => import('./keys.js?v=800').then(m => m.openKey(APP, 'mrc'))}}, 'Full key'));
 }
 const rxShort = g => ['0', '1+', '2+', '3+', '4+'][g];
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -330,7 +330,7 @@ const stageHooks = {
     const on = !!m || !!rash; if (on !== S.layer.skin) { C.setLayer('skin', on); APP.skinAuto = on ? 1 : 0; syncLayerBoxes(); }
     C.skinGlass(on ? 1 : 0); if (on) C.setSee(true); if (m) paintAll(); else if (rash) paintRash(rash); else paintAll(); hud(); legend();
   },
-  key:() => import('./keys.js?v=795').then(m => m.openKey(APP, '3d')),
+  key:() => import('./keys.js?v=800').then(m => m.openKey(APP, '3d')),
   top:() => { const h = $('#hud'), c = $('#chip'); return Math.max(h.offsetHeight ? h.offsetTop + h.offsetHeight : 0, c.offsetTop + c.offsetHeight); }
 };
 function paintRash([root, side, old]) {
@@ -387,7 +387,7 @@ C.on('pick', h => {
   } else if (h.cord) {
     const y = h.point.y; const seg = Object.entries(S.N.seg).reduce((b, [k, v]) => Math.abs(v.y - y) < Math.abs(b[1] - y) ? [k, v.y] : b, ['', 999])[0];
     title = 'Spinal cord: ' + seg + ' segment'; html = `<p>At this height the cord segment is <b>${seg}</b>, which lies about ${segVsVert(seg)}. The cord ends at the conus (about L1-L2); below that only roots (cauda equina).</p>`;
-    btns.push(['Cross-section here', () => import('./xsec.js?v=795').then(m => { APP.xlevel = seg; m.openX(APP); })]);
+    btns.push(['Cross-section here', () => import('./xsec.js?v=800').then(m => { APP.xlevel = seg; m.openX(APP); })]);
     tid = TID._cord; imgKey = 'cord';
     fly = () => new THREE.Box3().setFromCenterAndSize(h.point, new THREE.Vector3(8, 14, 8));
   } else if (h.part) {
@@ -435,11 +435,42 @@ function showImgs(box, key) {
   im.onclick = () => window.open(list.find(g => g.src === im.getAttribute('src'))?.page, '_blank');
   set(0);
 }
+const BRAIN_PART = [
+  [/inferior frontal/, 'Inferior frontal gyrus. In most people the left one holds Broca area, which plans speech: damage there gives slow, effortful, broken speech while understanding stays fairly good. The right one helps to stop an action and gives speech its melody.'],
+  [/occipital lobe/, 'Occipital lobe with the primary visual cortex along the calcarine sulcus. A lesion takes the opposite half of the visual field in both eyes (homonymous hemianopia), often with the center spared. Its blood comes from the posterior cerebral artery.'],
+  [/hippocampus/, 'Hippocampus: turns new experiences into lasting memories. It is among the first places to suffer when oxygen is short, and many temporal lobe seizures start here.'],
+  [/amygdala/, 'Amygdala: the alarm center. It links what is seen and heard with fear and gives memories their emotional weight.'],
+  [/pallid/, 'Globus pallidus: the output gate of the basal ganglia. Its inner part is a target of deep brain stimulation in Parkinson disease and dystonia.'],
+  [/fornix/, 'Fornix: the main cable from the hippocampus to the mammillary bodies. Damage on both sides blocks new memories.'],
+  [/anterior commissure/, 'Anterior commissure: a small cable that links the two temporal lobes and the smell pathways.'],
+  [/posterior commissure/, 'Posterior commissure: fibers of the pupillary light reflex and of upgaze cross here. Pressure on it, for example from a pineal tumor, causes the dorsal midbrain (Parinaud) syndrome.'],
+  [/septum pellucidum/, 'Septum pellucidum: the thin double wall between the front parts of the two lateral ventricles. Midline shift on a CT is usually measured here.'],
+  [/stria terminalis/, 'Stria terminalis: a fiber bundle from the amygdala to the hypothalamus, in the groove between thalamus and caudate nucleus.'],
+  [/stria medullaris/, 'Stria medullaris of the thalamus: a fine bundle along the top of the thalamus that ends in the habenula.'],
+  [/habenula/, 'Habenula: a tiny relay that turns the reward system down when something disappoints.'],
+  [/pineal/, 'Pineal gland: makes melatonin at night. A mass here presses on the midbrain and on the aqueduct: upgaze fails and CSF backs up.'],
+  [/mammillary/, 'Mammillary bodies: a relay of the memory loop (hippocampus, fornix, thalamus). They are damaged in Wernicke encephalopathy, which comes from too little thiamine.'],
+  [/tuber cinereum/, 'Tuber cinereum: the floor of the hypothalamus, from which the pituitary stalk hangs.'],
+  [/lamina terminalis/, 'Lamina terminalis: the thin front wall of the third ventricle. Sensors in it measure how concentrated the blood is and set off thirst and ADH.'],
+  [/pituitary/, 'Pituitary gland, in the sella below the optic chiasm. A growing tumor presses on the crossing fibers and takes the outer halves of both visual fields (bitemporal hemianopia).'],
+  [/brachium.*superior/, 'Fiber bundle from the optic tract to the superior colliculus and the pretectal area. It carries the pupillary light reflex.'],
+  [/brachium.*inferior/, 'Fiber bundle that carries hearing from the inferior colliculus to the medial geniculate body.'],
+  [/superior colliculus/, 'Superior colliculus: turns the eyes quickly toward something seen or heard.'],
+  [/inferior colliculus/, 'Inferior colliculus: the main hearing relay of the midbrain.'],
+  [/lateral geniculate/, 'Lateral geniculate body: the relay of vision between the optic tract and the visual cortex.'],
+  [/medial geniculate/, 'Medial geniculate body: the relay of hearing between the inferior colliculus and the auditory cortex.'],
+  [/choroid plexus/, 'Choroid plexus: makes most of the CSF, about 500 mL a day (roughly 20 mL an hour).'],
+  [/aqueduct/, 'Cerebral aqueduct: the narrowest point on the way of the CSF. A blockage here makes the lateral and third ventricles swell (obstructive hydrocephalus).'],
+  [/interventricular/, 'Interventricular foramina (of Monro): the openings from the two lateral ventricles into the third ventricle. The tip of an external ventricular drain is aimed here.'],
+  [/third ventricle/, 'Third ventricle: a narrow slit of CSF between the two thalami.'],
+  [/fourth ventricle/, 'Fourth ventricle: CSF between the brainstem and the cerebellum. From here it leaves through three openings (Luschka and Magendie) into the space around the brain and cord.'],
+];
 function partInfo(p) {
   const n = p.name.toLowerCase();
   if (p.c === 'bone') return ['Bone (BodyParts3D).', TID._bone, null];
   if (/precentral/.test(n)) return ['Primary motor cortex (Brodmann area 4). The body is mapped upside down along it: leg medially, face laterally (motor homunculus).', TID._motor, 'homunculus'];
   if (/postcentral/.test(n)) return ['Primary somatosensory cortex (areas 3, 1, 2): touch, position and pain from the opposite side of the body.', TID._sensory, 'homunculus'];
+  const own = BRAIN_PART.find(([k]) => k.test(n)); if (own && p.layer === 'brain') return [own[1], null, null];
   if (/cerebell/.test(n)) return ['Cerebellum: coordination. Lesions cause ataxia on the SAME side.', TID._cbl, null];
   if (/pons|medulla|midbrain|brainstem|mesencephal/.test(n)) return ['Brainstem: cranial nerve nuclei III to XII and every long tract pass through here.', TID._stem, 'cnbase'];
   if (/ventricle/.test(n)) return ['Ventricular system: CSF made by the choroid plexus flows from the lateral ventricles to the fourth ventricle, then into the subarachnoid space around the brain and cord.', null, null];
@@ -777,7 +808,7 @@ export function reset() {
   APP.case = null; APP.st = evaluate([]); APP.selDerm = null; C.clearPulses(); C.clearMarks(); C.clearNerveStates(); C.paintCord(null); C.highlight([]);
   S.showParts = new Set(); setMap('none'); C.setLayer('skin', false); APP.skinAuto = 0; syncLayerBoxes(); if (APP.cut) setSpineCut(false); C.setSee(false); C.setGhost(false); $$('#tools .btn[aria-pressed]').forEach(b => { if (b.textContent === 'Labels') return; if (b.id !== 'bPanel') b.setAttribute('aria-pressed', 'false'); });
   $$('#caselist .cbtn').forEach(b => b.setAttribute('aria-pressed', 'false')); $('#casebox').innerHTML = ''; renderExam(); hud(); view('body'); $('#pick').classList.remove('on');
-  import('./xsec.js?v=795').then(m => m.refresh(APP));
+  import('./xsec.js?v=800').then(m => m.refresh(APP));
 }
 renderCases(); renderAbout();
 C.load(p => $('#lbar').style.width = (p * 100) + '%').then(() => {

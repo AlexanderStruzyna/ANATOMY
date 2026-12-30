@@ -2,8 +2,8 @@
 // the same numbers that shape the vessel in 3D (lesions3d.js), so the slice agrees with the body beside it: where a plaque sits and how thick it is, the clot, the torn lining, the
 // sac, what presses from outside. It lies like a CT slice, seen from below with the front of the body up. The tissue is worked out point by point, a few rows per picture; the red
 // cells are drawn over it in every picture, faster or slower with the flow and toward the viewer or away with its direction.
-import {S, flowAt} from './core.js?v=795';
-import * as LES from './lesions3d.js?v=795';
+import {S, flowAt} from './core.js?v=800';
+import * as LES from './lesions3d.js?v=800';
 const {TAU, clamp, mix, ease, wrap} = LES;
 let raf = 0;
 // ---- quick noise ----
@@ -16,13 +16,13 @@ const cells = (x, y, k = 0) => { const i = Math.floor(x), j = Math.floor(y); F1 
 const slit = (x, y, L, W, k) => { const i = Math.floor(x), j = Math.floor(y); let m = 0; for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) { const f = hash(a + k, b) * TAU, c = Math.cos(f), s = Math.sin(f), dx = x - a - hash(b, a + k), dy = y - b - hash(a + 5, b + k), u = Math.abs(dx * c + dy * s) / L, v = Math.abs(dy * c - dx * s) / W; if (u < 1) m = Math.max(m, 1 - ease((v - 0.55 * (1 - u * u)) / 0.45)); } return m; };      // needle-shaped gaps
 
 // ---- what kind of wall it is ----
-const BRAIN = /^(mca|aca|acom|pcom|pca_|basilar|sca_|aica|pica|cra_|asa|laby|lstr|bridg|galen|iss|icerv|trol|labbe|adamk)/, DURA = /^(sss|sig|trans|tsin|strs|cav|occs|sps|ips)/, WIDE = /^(asc|arch|desc|bct|cca|sub_|cia|celiac)/;
+const BRAIN = /^(mca|mcb|aca|acb|cma_|heub|acom|pcom|pca_|pcb|basilar|pont|sca_|scb|aica|pica|achor|cra_|asa|laby|lstr|thal\d|bridg|bvr|smcv|galen|iss|icerv|trol|labbe|adamk)/, DURA = /^(sss|sig|trans|tsin|strs|cav|occs|sps|ips)/, WIDE = /^(asc|arch|desc|bct|cca|sub_|cia|celiac)/;
 const NEXT = {civ: 'artery', rv: 'artery', scv: 'bone', brach: 'bone', vert: 'bone', ica: 'tumor', eca: 'tumor', svc: 'tumor'}, BY = {tumor: 'tumor', rib: 'bone', muscle: 'muscle', band: 'band', cyst: 'cyst'};
 const C = new Float64Array(5);                           // color of a point 0 to 255, how solid it is, how high it stands
 
 function measure(k, u, snap) {
   const ob = S.vk[k], X = ob.sick || {ob, q: [{how: 'none', w: 0, L: 1, R: 1, f: 0.3, a: 0, sev: 0, l: {}}], art: ob.kind === 'a', win: []}; let w = clamp(u, 0, 1) * ob.len;
-  if (snap && ob.sick) { const c = X.q.slice().sort((a, b) => Math.abs(a.w - w) - Math.abs(b.w - w))[0]; if (Math.abs(c.w - w) < c.L + 1) w = c.w + (c.how === 'beads' ? 0.775 * c.R : 0); }
+  if (snap && ob.sick) { const c = X.q.filter(c => c.how !== 'open').sort((a, b) => Math.abs(a.w - w) - Math.abs(b.w - w))[0]; if (c && Math.abs(c.w - w) < c.L + 1) w = c.w + (c.how === 'beads' ? 0.775 * c.R : 0); }
   w = clamp(w, 0.02 * ob.len, 0.98 * ob.len);
   const q = LES.cross(X, w, {}), near = X.q.filter(c => Math.abs(w - c.w) < c.L * 1.2 + 0.2 * c.R), has = (...h) => near.find(c => h.includes(c.how)), o = LES.place(ob.L, w, new Float64Array(12)), T = [o[3], o[4], o[5]], N = [o[6], o[7], o[8]], B = [o[9], o[10], o[11]];
   // directions of the picture: front of the body up (or the top, where the vessel runs from front to back), the patient's right side on the left

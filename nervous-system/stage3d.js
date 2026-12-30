@@ -1,14 +1,14 @@
 // The case on the real body. For every case it builds the actual problem (disc, clot, tumor, swollen nerve, dying tract ...) at the
 // real place, lights up the nerves and muscles that suffer, adds a magnified view (stagemag.js) and acts out each step of the player.
 // stagecases.js says which builders (OB) a case uses. L = how far the disease has gone, T = how far treatment has gone, D = L * (1 - T).
-import * as C from './core.js?v=795';
-import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=795';
-import {MAG} from './stagemag.js?v=795';
-import {STAGE, ACT} from './stagecases.js?v=795';
-import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=795';
-import {OV} from './stageact.js?v=795';
-import {MUSC, CRANIAL} from './data.js?v=795';
-import {keyItems, nerveWord} from './stagekey.js?v=795';
+import * as C from './core.js?v=800';
+import {V, TAU, cl, ez, mix, rng, noise, mat, mesh, blobGeo, curve, tubeGeo, tube, rgb, many, glow, glowTex, drop} from './stagekit.js?v=800';
+import {MAG} from './stagemag.js?v=800';
+import {STAGE, ACT} from './stagecases.js?v=800';
+import {OB, spine, setVessels, vbY, vName, cz, part} from './stageobj.js?v=800';
+import {OV} from './stageact.js?v=800';
+import {MUSC, CRANIAL} from './data.js?v=800';
+import {keyItems, nerveWord} from './stagekey.js?v=800';
 const {THREE, S} = C;
 let APP = null, H = {}, ST = null, VES = null, hold = false;
 const $ = s => document.querySelector(s);
@@ -62,7 +62,7 @@ const SPN = /^(disc|sten|hw|epi|leak|discitis|burst|cord|ant|stab|syrinx|vmet|fi
 // ---------------- open a case ----------------
 export function start(app, c, hooks, opts = {}) {
   APP = app; H = hooks; stop(true); looks();
-  if (!VES) { if (!VES0) VES0 = fetch('stagevess.json?v=768').then(r => r.json()).then(j => { VES = j; setVessels(j); }).catch(() => { VES = {}; setVessels({}); }); VES0.then(() => { if (APP.case === c && !ST) start(app, c, hooks, opts); }); return; }
+  if (!VES) { if (!VES0) VES0 = fetch('stagevess.json?v=800').then(r => r.json()).then(j => { VES = j; setVessels(j); }).catch(() => { VES = {}; setVessels({}); }); VES0.then(() => { if (APP.case === c && !ST) start(app, c, hooks, opts); }); return; }
   const def = c.cbstage ? {...STAGE[c.id], ...c.cbstage} : STAGE[c.id];   // cbstage: a built case (buildkit.js) rewords the line if (!def) return;
   const {root} = C.get(), g = new THREE.Group(); root.add(g);
   const reg = def.o.some(o => SPN.test(o[0])) && !isHead(c) && c.id !== 'x4_lepto' || c.id === 'x4_lepto' ? 'spine' : def.o.some(o => o[0] === 'tract') && !isHead(c) && !def.o.some(o => o[0] === 'horn') || c.les.some(l => l.type === 'brain') && !/^(uncal|dejer|mg_mg|weber)$/.test(c.id) && !def.o.some(o => o[0] === 'bs') ? 'brain' : isHead(c) && !/^(mg|x5_mg|tick|botulism|op)$/.test(c.id) || def.o.some(o => o[0] === 'cnv' || o[0] === 'bs') ? 'head' : 'limb';
@@ -76,7 +76,7 @@ export function start(app, c, hooks, opts = {}) {
   opts.ready && opts.ready(); if (!opts.noView) go(opts.wide ? 'wide' : 'focus', opts.ms ?? 900); else inset();
 }
 let VES0 = null;
-export function preload() { if (!VES0) VES0 = fetch('stagevess.json?v=768').then(r => r.json()).then(j => { VES = j; setVessels(j); }).catch(() => { VES = {}; setVessels({}); }); }
+export function preload() { if (!VES0) VES0 = fetch('stagevess.json?v=800').then(r => r.json()).then(j => { VES = j; setVessels(j); }).catch(() => { VES = {}; setVessels({}); }); }
 function guess() {
   const w = ST.weak.filter(x => x.g < 4).slice(0, 80), b = new THREE.Box3(); for (const x of w) b.union(x.p.geo.boundingBox);
   if (b.isEmpty()) b.set(V(-20, 60, 0), V(20, 160, 10)); return {p:b.getCenter(V(0, 0, 0)), R:Math.min(80, b.getSize(V(0, 0, 0)).length() / 2.2), body:1};
@@ -110,7 +110,7 @@ function vis(inner) {
   const R = ST.reg, ph = ST.phase, body = R === 'limb' && ST.focus.body, close = ST.at !== 'wide', skullOff = R === 'brain' || R === 'head';
   for (const m of S.meshes) { const p = m.userData.part; let x = saved.get(m)?.mt || null, v = m.visible;
     if (p.layer === 'bone' && skullOff && m.geometry.boundingBox.min.y > 140 && !/vertebra|atlas|axis/i.test(p.name)) { x = R === 'brain' ? M.faint : M.glass; }
-    else if (p.layer === 'brain' && skullOff) { if (/gyr|wm/.test(p.c) || p.name === 'Corpus callosum') { x = M.brainGlass; if (R === 'head' && close && !ST.showBrain) v = false; } else if (p.c === 'cbl') x = M.brainGlass; else if (p.c === 'bs' && ST.showStemGlass) x = M.stem; else if (p.c === 'deep' && R === 'head') { v = v && !!ST.seeDeep; x = M.brainGlass; } else if (p.c === 'vent') v = R === 'brain' || !!ST.showVent; }
+    else if (p.layer === 'brain' && skullOff) { if (/gyr|wm/.test(p.c) || p.name === 'Corpus callosum') { x = M.brainGlass; if (R === 'head' && close && !ST.showBrain) v = false; } else if (p.c === 'cbl') x = M.brainGlass; else if (p.c === 'bs' && ST.showStemGlass) x = M.stem; else if (p.c === 'deep' && R === 'head') { v = v && !!ST.seeDeep; x = M.brainGlass; } else if (p.c === 'vent' || p.c === 'chor') v = R === 'brain' || !!ST.showVent; }
     else if (p.layer === 'brain' && R !== 'spine') { if (body && p.c === 'gyr') x = null; }
     if (p.layer === 'bone' && (body || !close && R !== 'spine') && !skullOff) x = M.bone;
     if (ST.cutv && /^(skin|muscle|bone|brain)$/.test(p.layer)) { v = true; x = saved.get(m)?.mt || m.material; }   // a real cut: everything solid, so the cut face shows skin, fat, muscle and bone

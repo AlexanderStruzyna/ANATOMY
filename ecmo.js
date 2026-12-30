@@ -135,10 +135,10 @@ function easeJoints(ch) {
 }
 async function loadBody(prog) {
   if (BODY) return BODY;
-  const meta = await (await fetch(URLB('vascular/meta.json?v=3'))).json(), VJ = await (await fetch(URLB('vascular/vessels.json?v=4'))).json();
+  const meta = await (await fetch(URLB('vascular/meta.json?v=5'))).json(), VJ = await (await fetch(URLB('vascular/vessels.json?v=5'))).json();
   let buf = null;
-  try { buf = await (await import(URLB('vascular/meshpack.js?v=795'))).unpackMesh(URLB('vascular/vasc.mpk?v=6'), prog); } catch (e) { console.warn('ecmo pack', e); }
-  if (!buf) buf = await (await fetch(URLB('vascular/vasc.bin?v=3'))).arrayBuffer();
+  try { buf = await (await import(URLB('vascular/meshpack.js?v=800'))).unpackMesh(URLB('vascular/vasc.mpk?v=8'), prog); } catch (e) { console.warn('ecmo pack', e); }
+  if (!buf) buf = await (await fetch(URLB('vascular/vasc.bin?v=5'))).arrayBuffer();
   const parts = []; let off = 0;
   for (const p of meta.parts) {
     const o0 = off; off += p.v * 6; const o1 = off; off += p.t * 6; const o2 = off; if (p.a) { off += p.v * p.a; if (off % 2) off++; }

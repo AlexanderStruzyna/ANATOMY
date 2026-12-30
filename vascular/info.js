@@ -1,7 +1,7 @@
 // What each vessel is, what it supplies or drains, and why it matters at the bedside. Keys are vessel keys without the
 // _R / _L side suffix. g = group for the Explore list.
-import {INFO2, TIDBIT} from './info2.js?v=795';
-import {INFO3} from './info3.js?v=795';
+import {INFO2, TIDBIT} from './info2.js?v=800';
+import {INFO3} from './info3.js?v=800';
 export const INFO = {
   asc:{g:'Aorta', d:'Leaves the left ventricle through the aortic valve. Its first branches are the right and left coronary arteries from the sinuses just above the valve.', c:'Type A dissection starts here (most often just above the valve): surgery is an emergency because it can tear back into the coronaries, the pericardium (tamponade) or the aortic valve (acute regurgitation).'},
   arch:{g:'Aorta', d:'Curves up, back and to the left over the left main bronchus. Gives off the brachiocephalic trunk, left common carotid and left subclavian arteries.', c:'Arch involvement in dissection threatens the brain. The ligamentum arteriosum just beyond the left subclavian is where blunt deceleration tears the aorta (traumatic transection). Arch vessel blood pressures can differ by more than 20 mmHg in dissection.'},
@@ -21,7 +21,7 @@ export const INFO = {
   mcas:{g:'Head and brain', d:'Upper division of the MCA: supplies the lateral frontal lobe including the motor and sensory strips for face and arm, and Broca\'s area on the dominant side.', c:'Superior division stroke: face and arm weakness and expressive (Broca) aphasia.'},
   mcai:{g:'Head and brain', d:'Lower division of the MCA: supplies the lateral temporal lobe and the inferior parietal lobe, including Wernicke\'s area on the dominant side.', c:'Inferior division stroke: receptive (Wernicke) aphasia or neglect, visual field cut, often little weakness.'},
   mcb:{g:'Head and brain', d:'Cortical branch of the middle cerebral artery running over the surface of the hemisphere.', c:'Small cortical branch occlusions give limited deficits matching the territory.'},
-  pca:{g:'Head and brain', d:'Terminal branch of the basilar. Wraps around the midbrain to the occipital lobe and inferior temporal lobe; supplies the thalamus through small perforators.', c:'PCA stroke: contralateral homonymous hemianopia with macular sparing; memory loss; thalamic pain syndrome.'},
+  pca:{g:'Head and brain', d:'Terminal branch of the basilar. Wraps around the midbrain and runs back above the tentorium. Its end (calcarine artery) lies in the calcarine groove, the primary visual cortex; branches feed the undersurface of the temporal lobe, and small perforators the thalamus.', c:'PCA stroke: contralateral homonymous hemianopia with macular sparing; memory loss; thalamic pain syndrome.'},
   sca:{g:'Head and brain', d:'Last branch of the basilar before it divides; supplies the top of the cerebellum and parts of the midbrain.', c:'Cerebellar infarction can swell and compress the fourth ventricle and brainstem: watch for falling GCS, may need suboccipital decompression.'},
   aica:{g:'Head and brain', d:'From the lower basilar to the front of the cerebellum and lateral pons; gives the labyrinthine artery to the inner ear.', c:'AICA stroke: vertigo, sudden hearing loss, facial weakness, ataxia.'},
   pica:{g:'Head and brain', d:'Largest branch of the vertebral artery; loops around the medulla to the underside of the cerebellum.', c:'PICA or vertebral occlusion: lateral medullary (Wallenberg) syndrome: vertigo, dysphagia, hoarseness, ipsilateral Horner and facial numbness, contralateral body pain and temperature loss.'},

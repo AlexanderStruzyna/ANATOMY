@@ -107,7 +107,7 @@ export function ghost(m, g) { const u = m.userData.u; if (u.uGhost.value === g) 
 const here = f => new URL(f, import.meta.url).href;
 export async function load(onProgress, v = '') {
   const meta = await (await fetch(here('body.json' + v))).json();
-  const {unpackMesh} = await import(here('../nervous-system/meshpack.js?v=2'));
+  const {unpackMesh} = await import(here('../nervous-system/meshpack.js?v=3'));
   const buf = await unpackMesh(here('body.mpk' + v), onProgress, meta.len); if (!buf) throw new Error('body model not available');
   let off = 0; const P = {}, root = new THREE.Group();
   for (const p of meta.parts) {
