@@ -41,6 +41,8 @@
   });
 
   // what is on screen: one picture, buttons to choose between several, or a few that play one after the other
+  // a guided case has its own switch: it follows the simulator, which opens a racing heart in slow motion by itself
+  const slower = () => { const b = el('button', {class: 'view slow gslow', title: 'Slow motion: the heart and its strip run slower than in real life', on: {click: () => { G.slow.set(!G.slow.on()); look(); }}}, 'Slow motion'), look = () => b.setAttribute('aria-pressed', String(G.slow.on())); look(); const t = setInterval(() => b.isConnected ? look() : clearInterval(t), 700); return b; };
   let now = null, reel = [], slow = C.slow !== false;   // slow motion starts on: a racing heart is hard to follow
   const slowBtn = el('button', {class: 'view slow', 'aria-pressed': String(slow), on: {click: () => { slow = !slow; slowBtn.setAttribute('aria-pressed', slow); draw?.slow?.(slow); Object.values(guests).forEach(g => g.draw?.slow?.(slow)); }}}, 'Slow motion');
   // Another body system: a picture that names a different simulator ({sim: 'lungs', home: 'normal', ...}) opens it in its own frame,
@@ -124,7 +126,7 @@
     const btns = list.map(([name, o]) => el('button', {class: 'view', 'aria-pressed': 'false', on: {click: () => { reel.forEach(clearTimeout); put(o); mark(o); }}}, name));
     const mark = o => { btns.forEach((b, i) => b.setAttribute('aria-pressed', list[i][1] === o)); seen(); };
     pick = ref => btns[list.findIndex(([, o]) => o.x === 'mol' && o.n === ref)]?.click();
-    views.replaceChildren(...btns, ...(G ? [el('button', {class: `view slow redo${list.length > 3 ? ' tight' : ''}`, 'aria-label': 'Play again', title: 'Play again', on: {click: () => { if (now?.s) { close?.up.then(S => { S.close(); paint(now); }); } else if (now?.x || now?.sim) paint(now); else G.replay(); }}}, 'Play again')] : C.slow === false ? [] : [slowBtn]));
+    views.replaceChildren(...btns, ...(G ? [el('button', {class: `view slow redo${list.length > 3 ? ' tight' : ''}`, 'aria-label': 'Play again', title: 'Play again', on: {click: () => { if (now?.s) { close?.up.then(S => { S.close(); paint(now); }); } else if (now?.x || now?.sim) paint(now); else G.replay(); }}}, 'Play again'), ...(G.slow ? [slower()] : [])] : C.slow === false ? [] : [slowBtn]));
     if (!s.play) { const o = list.length ? list[0][1] : s; put(o); return mark(o); }
     let t = 0; for (const [o, ms] of s.play) { if (t) reel.push(setTimeout(() => { put(o); mark(o); }, t)); else { put(o); mark(o); } t += ms * 1.5; }
   }
