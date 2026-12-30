@@ -3,7 +3,7 @@
 // (needle, guidewire, dilator, catheter, balloon, tunnel) and the physiology running (blood, urine, dialysate).
 // Tap a layer to read about it. Scenes and text live in cutspecs.js. Opened from the device view and the device list.
 // Shared copy (root cutaway.js, copied into each simulator folder with cutlib.js). Loaded as
-// <script type="module" src="cutaway.js?v=751" data-sim="<folder>" [data-three="../nervous-system/"]>. Exposes
+// <script type="module" src="cutaway.js?v=780" data-sim="<folder>" [data-three="../nervous-system/"]>. Exposes
 // window.__cut = {has(key), open(key), list()}; the shared device view (devview.js) adds a "🔍 Insertion cutaway" button for
 // any device that has a scene. Every sim also gets a "🔍 Insertion cutaways" button in its study dock (a list of its scenes),
 // "🔍 Insertion cutaway" chips on its own floating cards whose heading names a device (KW in cutlib2.js), and ?cut=<scene>.
@@ -19,7 +19,7 @@ const ME = document.querySelector('script[src*="cutaway.js"]');
 async function libs() {
   if (THREE) return;
   const base = new URL(ME?.dataset.three || './', import.meta.url).href;
-  THREE = await import(base + 'three.module.min.js'); ({OrbitControls} = await import(base + (ME?.dataset.three ? 'OrbitControls.js' : 'OrbitControls.js?v=162')));
+  THREE = await import(base + 'three.module.min.js'); ({OrbitControls} = await import(base + (ME?.dataset.three ? 'OrbitControls.js' : 'OrbitControls.js?v=163')));
   CLIP = [new THREE.Plane(new THREE.Vector3(0, 0, -1), 0)];   // keep z <= 0: everything is cut open on the front face
 }
 

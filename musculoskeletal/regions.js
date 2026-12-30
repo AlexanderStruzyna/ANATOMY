@@ -1,12 +1,12 @@
 // Region close-ups: fly to one joint or area, show only that part of the body, and list every structure there
 // (the real 3D bones and muscles plus the drawn cartilage, menisci, ligaments, bursae, glands, ear and nerves) to tap.
 import {upright} from '../fitview.js?v=1';
-import {names} from '../names.js?v=1';
-import * as C from './core.js?v=768';
-import * as FX from './fx.js?v=768';
-import {STRUCT} from './struct.js?v=768';
-import {LIGS, NVS} from './fx.js?v=768';
-import {moreRegions, EXTRA} from './regmore.js?v=768';
+import {names} from '../names.js?v=2';
+import * as C from './core.js?v=780';
+import * as FX from './fx.js?v=780';
+import {STRUCT} from './struct.js?v=780';
+import {LIGS, NVS} from './fx.js?v=780';
+import {moreRegions, EXTRA} from './regmore.js?v=780';
 const {THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -320,7 +320,7 @@ function buildLabels() {
 function labHost() { let h = $('#rgLabels'); if (!h) { const s = $('#stage'); if (!s) return null; h = document.createElement('div'); h.id = 'rgLabels'; s.appendChild(h); } return h; }
 const P3 = new THREE.Vector3(), BODY = [-28, 0, -8, 28, 172, 18];
 // slide the picture over so the close-up sits in the part of the view the guide card does not cover
-let shifted = null;
+let shifted = null; const sizeOf = e => window.__lite?.size ? __lite.size(e) : {w:e.clientWidth, h:e.clientHeight};      // (../lite.js: without a new layout of the page)
 function shiftView(camera, W, H) {
   const el = cur ? $('#rgCard') : $('#inset.over:not(.big)'); let sx = 0, sy = 0;   // the guide card, or the picture box of an open case
   if (el && !el.hidden && W > 0 && el.parentNode === $('#stage')) { const pr = el.offsetParent?.getBoundingClientRect(), r = el.getBoundingClientRect();
@@ -335,13 +335,13 @@ function shiftView(camera, W, H) {
 function tick() {
   requestAnimationFrame(tick);
   if (!C.get().renderer) return;      // the program can be here before the model
-  const {camera, renderer} = C.get(), cv = renderer.domElement, W = cv.clientWidth, H = cv.clientHeight;
+  const {camera, renderer} = C.get(), {w:W, h:H} = sizeOf(renderer.domElement);
   shiftView(camera, W, H); const pl = plateOf(camera); if (pl !== plate || !cur && labelsDirty) { plate = pl; if (!cur) { labelsDirty = false; buildPlate(); } if (!labs.length && NM) { NM.clear(); C.redraw(); } }
   if (cur && labelsDirty) buildLabels(); place(camera);
 }
 // also right before each picture (S.pre), with the view of that picture: placed in their own turn the names were a step behind the model
 function place(camera) {
-  if (!labs.length || !cur && !plate) return; const cv = C.get().renderer.domElement, W = cv.clientWidth, H = cv.clientHeight;
+  if (!labs.length || !cur && !plate) return; const {w:W, h:H} = sizeOf(C.get().renderer.domElement);
   const key = camera.matrixWorld.elements.map(v => v.toFixed(3)).join() + W + 'x' + H + (C.S.explode || 0) + '|' + Math.floor(performance.now() / 1500) + (camera.view ? camera.view.offsetX + ',' + camera.view.offsetY : '');
   if (!NM) NM = names(labHost()); if (key === lastKey && !NM.go) return; const at = camera.matrixWorld.elements.join(); if (at !== place.at) { place.at = at; clearTimeout(occT); occT = setTimeout(occlusion, 260); } lastKey = key;
   NM.begin();                                            // left and right of the part, each with a thin line to its place (../names.js)

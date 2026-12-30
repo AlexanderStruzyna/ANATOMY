@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><link rel="preload" href="brain.mpk?v=1" as="fetch" crossorigin><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brain simulator</title>
-<script src="../lite.js?v=750"></script><script src="../real3d.js?v=22"></script>
+<script src="../lite.js?v=780"></script><script src="../real3d.js?v=23"></script>
 
 <link href="../fonts/source-sans-3.css?v=1" rel="stylesheet">
 <style>
@@ -1315,7 +1315,7 @@ function camUpdate(){const{th,ph,r,tg}=ORB;camera.position.set(tg.x+r*Math.sin(p
 /* The hand on the model: the same control as in every other simulator (tools/OrbitControls.js). It moves the view once per picture by the
    time that has gone by, so the brain turns evenly under the finger and rolls out softly. It works on a camera of its own; the numbers stay in
    ORB, where views, flights and the step by step player set them too. home: where the view was centered before it was slid by hand. */
-let TURN=null;import('./OrbitControls.js?v=1').then(m=>{const c=new m.OrbitControls(camera.clone(),canvas);c.enableDamping=true;c.dampingFactor=0.08;c.minDistance=8;c.maxDistance=90;c.minPolarAngle=0.02;c.maxPolarAngle=Math.PI-0.02;c.zoomSpeed=1.2;c.cursor.set(0,-0.9,-0.4);c.maxTargetRadius=16;c.addEventListener('start',()=>{anim=null});TURN=c}).catch(()=>{});
+let TURN=null;import('./OrbitControls.js?v=2').then(m=>{const c=new m.OrbitControls(camera.clone(),canvas);c.enableDamping=true;c.dampingFactor=0.08;c.minDistance=8;c.maxDistance=90;c.minPolarAngle=0.02;c.maxPolarAngle=Math.PI-0.02;c.zoomSpeed=1.2;c.cursor.set(0,-0.9,-0.4);c.maxTargetRadius=16;c.addEventListener('start',()=>{anim=null});TURN=c}).catch(()=>{});
 function turnStep(){const c=TURN;if(!c)return;const{th,ph,r,tg}=ORB,p=c.object,d=V(r*Math.sin(ph)*Math.sin(th),r*Math.cos(ph),r*Math.sin(ph)*Math.cos(th));p.position.copy(tg).add(d);p.fov=camera.fov;c.target.copy(tg);c.rotateSpeed=0.006*Math.max(1,canvas.clientHeight)/(2*Math.PI);
  if(!c.update())return;const o=p.position.clone().sub(c.target),R=o.length();let a=Math.atan2(o.x,o.z)-th;a-=2*Math.PI*Math.round(a/(2*Math.PI));ORB.th=th+a;ORB.ph=clamp(Math.acos(clamp(o.y/R,-1,1)),0.02,Math.PI-0.02);ORB.r=R;
  if(tg.distanceToSquared(c.target)>1e-10){if(!ORB.home)ORB.home=tg.clone();tg.copy(c.target)}}
@@ -4085,7 +4085,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 })();
 </script>
 
-<script src="../deal.js?v=691"></script><script type="text/x-brainwait" src="../nav.js?v=625" defer></script>
+<script src="../deal.js?v=691"></script><script type="text/x-brainwait" src="../nav.js?v=780" defer></script>
 <script type="text/x-brainwait" src="components.js?v=214" defer></script>
 <script type="text/x-brainwait" src="deep.js?v=243" defer></script>
 <script type="text/x-brainwait" src="partsimg.js?v=462i9" defer></script>
@@ -4127,7 +4127,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="txclear.js?v=676" defer></script>
 <script type="text/x-brainwait" src="devscn.js?v=241" defer></script>
 <script type="text/x-brainwait" src="devinfo.js?v=564" defer></script>
-<script type="module" src="cutaway.js?v=751" data-sim="brain-sim" data-three="../nervous-system/"></script>
+<script type="module" src="cutaway.js?v=780" data-sim="brain-sim" data-three="../nervous-system/"></script>
 <script type="text/x-brainwait" src="nt.js?v=676" defer></script>
 <script type="text/x-brainwait" src="ntstroke.js?v=564" defer></script>
 <script type="text/x-brainwait" src="ntimg.js?v=483" defer></script>

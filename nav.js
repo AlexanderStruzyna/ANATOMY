@@ -107,21 +107,30 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
   // Pop-ups first: when any card, panel or popup lies over the spot where the button would sit, the button steps aside
   // (both the inline one and the floating one) so the pop-up stays readable; it comes back when the pop-up closes.
   const ok = el => el && el !== nav && !nav.contains(el) && !el.contains(nav) && el !== fl && !fl.contains(el) && el.tagName !== 'CANVAS' && el.tagName !== 'VIDEO';
+  // Looking at every element of the page for this took 11 to 44 ms twice a second, a hitch in every movement (2026-12-29). Now nine points
+  // of the button are asked what lies there: a box of 80 by 30 always covers one of them. Boxes that let a touch through (messages) do
+  // not answer to that, so they are looked up in small portions, 250 elements each time.
+  let thin = [], found = [], every = null, at = 0;
+  const seek = () => {
+    if (!every || at >= every.length) { if (every) thin = found; found = []; every = document.body.getElementsByTagName('*'); at = 0; }
+    for (const to = Math.min(every.length, at + 250); at < to; at++) { const el = every[at]; if (!el || !ok(el) || el.closest('#labels,aside *')) continue; const cs = getComputedStyle(el); if (cs.pointerEvents === 'none' && /fixed|absolute|sticky/.test(cs.position)) found.push(el); }
+  };
   const covered = r => {
     if (!r || r.width < 2) return false;
-    const pad = 4, L = r.left - pad, R = r.right + pad, T = r.top - pad, B = r.bottom + pad;
-    for (const el of document.body.getElementsByTagName('*')) {
-      if (!ok(el)) continue;
+    const pad = 4, L = r.left - pad, R = r.right + pad, T = r.top - pad, B = r.bottom + pad, W = innerWidth, H = innerHeight, S = new Set(thin);
+    const over = el => {
+      if (!ok(el)) return false;
       const cs = getComputedStyle(el);
-      if (cs.position !== 'fixed' && cs.position !== 'absolute' && cs.position !== 'sticky') continue;
-      if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.1) continue;
+      if (cs.position !== 'fixed' && cs.position !== 'absolute' && cs.position !== 'sticky') return false;
+      if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.1) return false;
       const q = el.getBoundingClientRect();
-      if (q.width < 80 || q.height < 30 || q.right <= L || q.left >= R || q.bottom <= T || q.top >= B) continue;
+      if (q.width < 80 || q.height < 30 || q.right <= L || q.left >= R || q.bottom <= T || q.top >= B) return false;
       // something you can read: a filled box, a picture or a border (not an invisible layout layer)
       const bg = cs.backgroundColor.match(/[\d.]+/g), alpha = !bg ? 0 : bg.length > 3 ? +bg[3] : 1;
-      if (alpha < 0.3 && cs.backgroundImage === 'none' && !(parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none')) continue;
-      return true;
-    }
+      return !(alpha < 0.3 && cs.backgroundImage === 'none' && !(parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none'));
+    };
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const x = L + 1 + (R - L - 2) * i / 2, y = T + 1 + (B - T - 2) * j / 2; for (const el of document.elementsFromPoint(Math.max(0, Math.min(W - 1, x)), Math.max(0, Math.min(H - 1, y)))) S.add(el); }
+    for (const el of S) if (el.isConnected && over(el)) return true;
     return false;
   };
   const flRect = () => { if (fl.classList.contains('on')) return fl.getBoundingClientRect(); const w = innerWidth <= 600 ? 44 : 120; return { left: innerWidth - 8 - w, right: innerWidth - 8, top: 8, bottom: 44, width: w }; };
@@ -157,7 +166,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
   const flc = fl.onclick; fl.onclick = e => { flc(e); fitM(); };
   addEventListener('resize', fitM); if (window.visualViewport) visualViewport.addEventListener('resize', fitM);
   document.addEventListener('click', e => { if (!nav.contains(e.target) && e.target !== fl && !fl.contains(e.target)) close(); }, true);
-  addEventListener('scroll', check, true); addEventListener('resize', check); setInterval(check, 500); setTimeout(check, 300);
+  addEventListener('scroll', check, true); addEventListener('resize', check); setInterval(() => { if (document.hidden) return; seek(); check(); }, 500); setTimeout(check, 300);
 })();
 
 // Side panel resizer for every simulator: a visible grip on the left edge of the side panel. Drag it (mouse or finger)
@@ -208,16 +217,16 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
   if (window.__fitWrap) return; window.__fitWrap = 1;
   const rule = document.createElement('style'); rule.id = 'fitwrap';
   const find = () => { for (const a of document.querySelectorAll('aside')) { const p = a.parentElement; if (p && getComputedStyle(p).display === 'grid' && p.lastElementChild === a) return p; } return null; };
-  let last = '';
+  let last = '', was = '';
   const fit = () => {
     const g = find(); if (!g || innerWidth <= 960) { if (last) { rule.textContent = ''; last = ''; } return; }
-    if (!rule.isConnected) document.head.appendChild(rule);
+    if (!rule.isConnected) document.head.appendChild(rule); const b = g.getBoundingClientRect(), k = [b.top + scrollY, b.height, innerHeight, innerWidth, g.className].join(); if (k === was) return; const keep = () => { const q = g.getBoundingClientRect(); was = [q.top + scrollY, q.height, innerHeight, innerWidth, g.className].join(); };
     g.classList.remove('__fitw'); const r = g.getBoundingClientRect(), top = r.top + scrollY, H = innerHeight;
     // only grids meant to fill the window (their height is close to it) and that spill past the bottom
-    if (r.height < H * 0.6 || r.height > H + 40 || top + r.height <= H + 1 || top > H * 0.4) { return; }
+    if (r.height < H * 0.6 || r.height > H + 40 || top + r.height <= H + 1 || top > H * 0.4) { keep(); return; }
     const h = Math.max(480, Math.floor(H - top - 8)); const css = `@media (min-width:961px){.__fitw{height:${h}px!important;min-height:0!important}}`;
     if (css !== last) { rule.textContent = css; last = css; }
-    g.classList.add('__fitw'); if (Math.abs(r.height - h) > 2) dispatchEvent(new Event('resize'));
+    g.classList.add('__fitw'); keep(); if (Math.abs(r.height - h) > 2) dispatchEvent(new Event('resize'));
   };
   let t = 0; const later = () => { clearTimeout(t); t = setTimeout(fit, 120); };
   addEventListener('resize', e => { if (e.isTrusted) later(); });
@@ -383,9 +392,11 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
 (function () {
   if (window.__readable) return;
   var KEY = 'simTextSize', STEPS = [{id: 'n', t: 'Normal', k: 1}, {id: 'l', t: 'Large', k: 1.15}, {id: 'x', t: 'Extra large', k: 1.3}];
-  var mem = 'n'; function get() { try { return localStorage.getItem(KEY) || mem; } catch (e) { return mem; } }
+  // (kept, not asked again for every changed word: innerWidth makes the browser lay out the page, 2026-12-29)
+  var mem = 'n', kept = null, narrow = null; function get() { if (kept === null) { try { kept = localStorage.getItem(KEY) || mem; } catch (e) { kept = mem; } } return kept; }
+  addEventListener('resize', function () { narrow = null; }, true); addEventListener('storage', function () { kept = null; }); addEventListener('pageshow', function () { kept = narrow = null; });
   function step() { var g = get(); return STEPS.filter(function (s) { return s.id === g; })[0] || STEPS[0]; }
-  function phone() { return Math.min(innerWidth, screen.width || innerWidth) <= 600; }
+  function phone() { if (narrow === null) narrow = Math.min(innerWidth, screen.width || innerWidth) <= 600; return narrow; }
   function minPx() { var k = step().k; return Math.round((phone() ? 13 : 11.5) * (k > 1 ? k : 1) * 2) / 2; }
   var css = document.createElement('style'); css.id = 'readcss';
   // known sideways rows in each sim (heart #tools/#views/#cuts, lungs #lens, kidney #lvbar/#travel, endocrine/vascular/nerves #views ...)
@@ -456,7 +467,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
     // late layout (3D loaded, panels shown): look for sideways rows a few more times
     [1500, 4000, 9000, 20000].forEach(function (t) { setTimeout(function () { rows(document.body); }, t); });
   }
-  function set(id) { mem = id; try { localStorage.setItem(KEY, id); } catch (e) {} all(); label(); }
+  function set(id) { mem = kept = id; try { localStorage.setItem(KEY, id); } catch (e) {} all(); label(); }
   function label() { var b = document.querySelector('#simnav .tsm b'); if (b) b.textContent = 'Aa Text size: ' + step().t; }
   // menu entry in the Simulators menu: tap to cycle Normal → Large → Extra large
   function addMenu() {
@@ -487,7 +498,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
   setInterval(function () {
     var box = document.getElementById('labels'); if (!box || document.hidden) return;
     var ls = [], kids = box.children;
-    for (var i = 0; i < kids.length; i++) { var e = kids[i]; if (e.style.display === 'none' || e.offsetParent === null) { e.classList.remove('__lbx'); continue; } ls.push(e); }
+    for (var i = 0; i < kids.length; i++) { var e = kids[i]; if (e.__nm || e.style.display === 'none' || e.offsetParent === null) { if (e.classList.contains('__lbx')) e.classList.remove('__lbx'); continue; } ls.push(e); }   // (__nm: set by ../names.js, which keeps its names apart itself)
     // pinned, selected, lesion and device labels first, then page order
     var imp = function (e) { return /\b(pin|sel|on|les|dev|hot|cur|deftag|call|warn)\b/.test(e.className) ? 0 : 1; };
     ls.sort(function (a, b) { return imp(a) - imp(b); });
@@ -579,7 +590,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
       s.__fk = o.text + '|' + s.clientWidth + '|' + (s.parentElement && s.parentElement.clientWidth);
     }
   }
-  function fit() {
+  function fit(quick) {      // quick: the look every few seconds, which leaves out a box in which nothing has been added and nothing has changed its size
     fitSelects(); var boxes = document.querySelectorAll(BOX), i, j;
     // a toolbar rule makes button rows wrap; a box that stacks its content top to bottom (bones Explore box) must not
     // wrap, or its content jumps into a second column outside the box
@@ -587,6 +598,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
     for (i = 0; i < cols.length; i++) { var cc = getComputedStyle(cols[i]); if (/flex/.test(cc.display) && /^column/.test(cc.flexDirection) && cc.flexWrap !== 'nowrap') cols[i].style.setProperty('flex-wrap', 'nowrap', 'important'); }
     for (i = 0; i < boxes.length; i++) {
       var B = boxes[i]; if (!vis(B)) continue;
+      var sig = B.clientWidth + '|' + B.scrollWidth + '|' + B.scrollHeight + '|' + B.getElementsByTagName('*').length; if (quick === true && B.__fsig === sig) continue; B.__fsig = sig;
       // buttons whose label is wider than the button: let the label wrap
       var bs = B.querySelectorAll('button,.btn,summary');
       for (j = 0; j < bs.length; j++) {
@@ -613,7 +625,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
   var t = 0; function later() { clearTimeout(t); t = setTimeout(fit, 150); }
   addEventListener('resize', later); addEventListener('click', function () { setTimeout(later, 60); }, true); addEventListener('change', later, true);
   if (window.ResizeObserver) { var ro = new ResizeObserver(later); var watch = function () { var bx = document.querySelectorAll(BOX); for (var k = 0; k < bx.length; k++) if (!bx[k].__fitro) { bx[k].__fitro = 1; ro.observe(bx[k]); } }; setInterval(watch, 2000); setTimeout(watch, 500); }
-  var go = function () { fit(); setTimeout(fit, 1500); setInterval(function () { if (!document.hidden) fit(); }, 2500); };
+  var go = function () { fit(); setTimeout(fit, 1500); setInterval(function () { if (!document.hidden) fit(true); }, 2500); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 
@@ -781,10 +793,10 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
   function fit() {
     for (const el of document.querySelectorAll('input[placeholder]')) {
       if (!el.clientWidth || /checkbox|radio|range/.test(el.type)) continue;
-      if (!full.has(el)) full.set(el, el.placeholder);
+      if (!full.has(el)) full.set(el, el.placeholder); const now = el.clientWidth + '|' + el.placeholder; if (el.__pk === now) continue;
       const cs = getComputedStyle(el), f = full.get(el); let t = f;
       for (const cut of [/\s*\(e\.g\..*$/i, /\s*[:(].*$/, /\s*(e\.g\.|such as|like)\s.*$/i, /,.*$/]) { if (!wide(el, t, cs)) break; const s = f.replace(cut, '').replace(/[\s….,;:]+$/, ''); if (s.length >= 6 && s.length < t.length) t = s; }
-      if (el.placeholder !== t) el.placeholder = t;
+      if (el.placeholder !== t) el.placeholder = t; el.__pk = el.clientWidth + '|' + el.placeholder;
     }
   }
   addEventListener('load', () => setTimeout(fit, 600)); addEventListener('resize', fit); setInterval(fit, 2500);

@@ -138,8 +138,9 @@ export class OrbitControls {
     let theta0 = 0;
     const within = d => near(d, me.minDistance, me.maxDistance);
 
+    let high = 1, highT = -1;                            // the height of the view, read once per picture: after the names were written, reading it makes the browser lay out the whole page again
     me.update = () => {
-      const t = clock(), dt = passed(t), p = object.position, h = domElement.clientHeight || 1;
+      const t = clock(), dt = passed(t), p = object.position; if (t !== highT) { highT = t; high = domElement.clientHeight || 1; } const h = high;
       if (!P.size && (roll || tail || wheel)) { const far = radius * radius * 1e-4; if (saw.distanceToSquared(p) > far || sawT.distanceToSquared(me.target) > far) { roll = tail = null; wheel = 0; } }   // the simulator has moved the camera itself: that is where it goes now (a slow sway of its own may go on beside the hand)
       theta0 = 0; gather(t, dt); look();
       theta += theta0 - PI2 * step.turnX * me.rotateSpeed / h; phi -= PI2 * step.turnY * me.rotateSpeed / h;

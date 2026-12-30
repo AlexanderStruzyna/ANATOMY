@@ -1,28 +1,28 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
-import {names} from '../names.js?v=1';
-import * as C from './core.js?v=768';
+import {names} from '../names.js?v=2';
+import * as C from './core.js?v=780';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as Ph from './phys.js?v=768';
-import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=768';
-import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=768';
-import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=768';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=768';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=768';
+import * as Ph from './phys.js?v=780';
+import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=780';
+import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=780';
+import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=780';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=780';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=780';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
-import {MEDS} from './meds.js?v=768';
-import {IMG} from './images.js?v=768';
-import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=768';
-import {initVentConsole, openVentConsole} from './ventui.js?v=768';
-import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=768';
-import {initBehave, openBehave, behTick, behReset} from './behave.js?v=768';
-import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=768';
-import {lookFor} from './focus.js?v=768';
-import {initDevBest} from './devbest.js?v=768';
-import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=768';
-import {initAlveoli, openAlveoli} from './alv.js?v=768';
-import {setFlow, flowTick, flowState} from './flow.js?v=768';
+import {MEDS} from './meds.js?v=780';
+import {IMG} from './images.js?v=780';
+import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=780';
+import {initVentConsole, openVentConsole} from './ventui.js?v=780';
+import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=780';
+import {initBehave, openBehave, behTick, behReset} from './behave.js?v=780';
+import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=780';
+import {lookFor} from './focus.js?v=780';
+import {initDevBest} from './devbest.js?v=780';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=780';
+import {initAlveoli, openAlveoli} from './alv.js?v=780';
+import {setFlow, flowTick, flowState} from './flow.js?v=780';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -642,13 +642,13 @@ function frame(now) {
   if (now - lastR < minGap) return; lastR = now;
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (!paused) simulate(dt);
+  if (!VSCR.frozen) drawVent($('#vent')); drawMonitor($('#mon'));      // (before the names: setting a font after they were written makes the browser work out all styles again)
   updateVisuals(dt, Ph.lungVolumes()); computeVQ(); flowTick(paused ? 0 : dt);
   C.tick(dt);
   updateLabels();
   uiAcc += dt;
   if (uiAcc > 0.5) { uiAcc = 0; updateLive(); updateVentNums(); $('#pos').textContent = (POSNAME[VS.posture] || '') + ' · ' + supportName(); hlTick(); txTick(); const al = Sx.alarms[0]; const a = $('#alarm'); a.className = al ? 'on ' + al.lvl : ''; a.textContent = al ? '⚠ ' + al.m : ''; }
   if (chipT > 0) { chipT -= dt; if (chipT <= 0) $('#chip').textContent = ''; }
-  if (!VSCR.frozen) drawVent($('#vent')); drawMonitor($('#mon'));
 }
 loadCase(q.get('case') || 'normal');
 initTreat(APP);
@@ -656,6 +656,6 @@ if (q.get('view')) setView(q.get('view'));
 if (['cor', 'ax', 'sagR', 'sagL'].includes(q.get('cut'))) setCut(q.get('cut'));   // ?cut=<scene> opens an insertion cutaway instead
 if (q.get('tab')) tabTo(q.get('tab'));
 if (q.get('flow')) q.get('flow').split(',').forEach(k => (k === 'air' || k === 'blood') && setFlow(k, true));
-if (q.get('beh')) setTimeout(() => import('./behave.js?v=768').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
+if (q.get('beh')) setTimeout(() => import('./behave.js?v=780').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
 if (q.get('tx')) q.get('tx').split(',').forEach(k => applyAction(k, k === 'intubate' ? {reason:q.get('reason') || suggestReasons()[0]} : {}));
 requestAnimationFrame(frame);

@@ -5,17 +5,18 @@
 import {closer} from '../fitview.js?v=1';
 import {smooth} from '../lump.js?v=1';
 import {plan, samples, tube, girth, place, STEP} from '../vesseltree.js?v=1';
-import * as LES from './lesions3d.js?v=768';
-import {envelope} from './blood3d.js?v=768';
-import * as STENT from './stent3d.js?v=768';
-import * as SK from './skinfx.js?v=768';
+import * as LES from './lesions3d.js?v=780';
+import {envelope} from './blood3d.js?v=780';
+import * as STENT from './stent3d.js?v=780';
+import * as SK from './skinfx.js?v=780';
+import {makeCells, cellGeo, CELL} from './cells.js?v=780';
 import * as THREE from './three.module.min.js';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=768';
+import {OrbitControls} from './OrbitControls.js?v=780';
 export {THREE};
 
 export const S = {parts:[], ves:[], vk:{}, layer:{}, listeners:{}, skin:null, brain:[], organs:[], heart:null, lungs:[], pa:null, pv:null,
@@ -159,7 +160,7 @@ export const COL = {art:[0.62, 0.035, 0.03], artTB:[0.92, 0.1, 0.08], vein:[0.17
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=768').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=780').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
@@ -202,7 +203,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=768')).unpackMesh('vasc.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=780')).unpackMesh('vasc.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('vasc.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -396,7 +397,7 @@ export function recompute() {
   }
   // a clotted vein carries little flow beyond the clot
   for (const l of clots) { const ob = S.vk[l.v]; const ci = Math.round(l.u * (ob.n - 1)), w = Math.max(1, (l.len || 3) / STEP / 2); for (let i = 0; i < ob.n; i++) if (Math.abs(i - ci) <= w) ob.flowArr[i] = 1 - (l.sev ?? 0.9); }
-  paintAll();
+  paintAll(); S.fv = (S.fv || 0) + 1;
   emit('state');
 }
 export function flowAt(k, u = 1) { const ob = S.vk[k]; if (!ob) return 1; return ob.flowArr[clamp(Math.round(u * (ob.n - 1)), 0, ob.n - 1)]; }
@@ -512,7 +513,7 @@ function buildLesionMeshes() {
     openMat:() => MAT.vesOpen ||= Object.assign(vesselMat(true), {opacity:MAT.ves.opacity, depthWrite:MAT.ves.depthWrite}), organ:n => S.organs.find(p => p.n === n)?.geo,
     brain:() => S.brainEnv ||= envelope(S.brain.filter(p => p.n === 'Cerebrum').map(p => p.geo)), press:o => { U.uPrD.value.set(o.d.x, o.d.y, o.d.z, o.lens ? o.T : -o.T); U.uPrU.value.set(o.up.x, o.up.y, o.up.z, o.A); U.uPrA.value.set(o.ap.x, o.ap.y, o.ap.z, o.B); U.uPrC.value.set(o.c[0], o.c[1], o.c[2], o.R); },
     near:(V, wide, on) => S.ves.filter(ob => ob.kind === 'a' && (on ? on.some(k => ob.k.startsWith(k)) : true) && (() => { for (let i = 0; i < ob.n * 3; i += 3) if (Math.hypot(ob.P[i] - V[0], ob.P[i + 1] - V[1], ob.P[i + 2] - V[2]) < wide) return true; return false; })())});
-  lesS = LES.stream(lesB, lesGroup, cellNear || (cellNear = cellGeo(true)), !!(window.__lite && window.__lite.on));
+  lesS = LES.stream(lesB, lesGroup, cellDisc ||= cellGeo(true), !!(window.__lite && window.__lite.on));
   S.les.filter(l => l.t === 'bleed' && S.vk[l.v]).forEach((l, i) => { l._mesh = lesB.pools[i].m; l._full = lesB.pools[i].b.size.slice(); });
 }
 export function lesionGroup() { return lesGroup; }
@@ -580,18 +581,10 @@ export function removeDevice(id) { if (id === 'emboli' && S.pa && S.pa.mesh) { S
 export function clearDevices() { for (const id of Object.keys(S.dev)) removeDevice(id); }
 
 // ---------------- blood flow particles ----------------
-const NP = 2600; let pm = null; const PT = [], UP = new THREE.Vector3(0, 1, 0);
+const NP = 2600; let pm = null, cellDisc = null; const PT = [], UP = new THREE.Vector3(0, 1, 0);
 let venousStarts = [], arterialEnds = {};
-// red cells are discs with a dip in the middle; from close up they are rounder
-function cellGeo(near) {
-  const X = near ? [0, 0.2, 0.4, 0.56, 0.72, 0.86, 0.95, 0.99, 1] : [0, 0.7, 1], half = x => Math.sqrt(1 - x * x) * (0.81 + 7.83 * x * x - 4.39 * x ** 4) / 7.82, P = [...X.map(x => [x, -half(x)]), ...X.slice(0, -1).reverse().map(x => [x, half(x)])];   // the measured outline of a human red cell (Evans and Fung)
-  return new THREE.LatheGeometry(P.map(p => new THREE.Vector2(p[0], p[1])), near ? 20 : 8);
-}
-let cellNear = null, cellFar = null;
 function buildParticles() {
-  pm = new THREE.InstancedMesh(cellGeo(false), new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.4, emissive:0x220000}), NP);
-  pm.instanceMatrix.setUsage(THREE.DynamicDrawUsage); pm.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(NP * 3), 3); pm.instanceColor.setUsage(THREE.DynamicDrawUsage); for (let i = 0; i < NP; i++) pm.instanceMatrix.array[i * 16 + 15] = 1; pm.frustumCulled = false; pm.renderOrder = 3;
-  root.add(pm);
+  pm = makeCells(S, root, NP, U.uT); pm.chart();
   venousStarts = S.ves.filter(ob => ob.dir === 'in' && !ob.children.some(c => c.dir === 'in') && ob.kind !== 'a');
   // where blood leaving each terminal artery comes back: the nearest venous start
   for (const ob of S.ves) if (ob.dir === 'out' && !ob.children.some(c => c.dir === 'out')) {
@@ -616,21 +609,17 @@ function spawnAny(p) {
   const x = Math.random() * S._wt; let i = 0; while (S._w[i] < x) i++;
   p.ob = S.ves[i]; p.s = Math.random() * p.ob.len;
 }
-function respawnArterial(p) { p.ob = S.vk.asc; p.s = 0; }
+function respawnArterial(p) { p.ob = null; p.wait = true; }      // back in the heart: it leaves with the next beat (stepParticles)
+const WAVE = new Float32Array(256).map((_, i) => Math.exp(-((((i + 0.5) / 256 - 0.11) / 0.09) ** 2)) * 1.6 + 0.35);      // the pulse: how much faster the blood runs at each part of a beat
 function stepParticles(dt, warm) {
-  const ph = (S.t * S.hr / 60) % 1;
-  for (const p of PT) {
-    const ob = p.ob; if (!ob) { spawnAny(p); continue; }
-    const i = clamp(Math.round(p.s / STEP), 0, ob.n - 1);
-    const f = ob.flowArr[i];
-    let v;
-    if (ob.kind === 'a') { const pdel = ((ph - (ob.dist0 + p.s) / S.pwv) % 1 + 1) % 1; const pw = Math.exp(-(((pdel - 0.11) / 0.09) ** 2)) * 1.6 + 0.35; v = 9 * pw * f * (0.35 + 0.65 * Math.min(1, ob.R[i] / 0.5)) * S.flowMul; }
-    else v = (3.5 + 3 * Math.min(1, ob.R[i] / 0.5)) * Math.max(0.05, f) * (1 - 0.85 * (ob.cong || 0)) * S.flowMul;
-    if (f < 0.04 && ob.kind === 'a') v = 0;
-    // continuity: cells speed up through a narrowing and slow down in a dilated segment (v ~ 1/area); a jet leaves a
-    // tight narrowing and tumbles (post-stenotic turbulence, the bruit); a dilated sac swirls slowly
-    const g = ob.sick ? ob.lArr[i] : ob.gArr[i];
-    if (v > 0 && f >= 0.04) { v *= clamp(1 / (g * g), 0.3, 3.2); if (g < 0.72 && ob.kind === 'a') p.turb = 1; else if (g > 1.3) p.swirl = 1; }
+  const ph = (S.t * S.hr / 60) % 1, wave = 1 / S.pwv, mul = S.flowMul; pm.chart(); if (!S.flowOn && !warm) return pm.draw(PT, false);
+  // the heart lets cells out as fast as the blood runs at that moment, so that they fill the aorta evenly (at a steady rate they would come in bunches, one for each pause between two beats)
+  const asc = S.vk.asc, out = asc.vArr[0] * mul * WAVE[ph * 256 | 0] * dt * S.speed, go = 1 - Math.exp(-out * 0.9);
+  for (let n = 0; n < NP; n++) {
+    const p = PT[n], ob = p.ob; if (!ob) { if (!p.wait) spawnAny(p); else if (Math.random() < go) { p.wait = false; p.ob = asc; p.s = Math.random() * Math.min(out, asc.len); } continue; }
+    const i = clamp(Math.round(p.s / STEP), 0, ob.n - 1); let v = ob.vArr[i] * mul;
+    if (ob.kind === 'a') { let x = ph - (ob.dist0 + p.s) * wave; x -= Math.floor(x); v *= WAVE[x * 256 | 0]; }
+    if (v > 0 && ob.eArr[i]) { if (ob.eArr[i] === 1) p.turb = 1; else p.swirl = 1; }
     if (p.turb) { p.a += p.turb * dt * 14; p.rr = clamp(p.rr + (Math.random() - 0.5) * p.turb * 0.5, 0.05, 0.95); p.turb = Math.max(0, p.turb - dt * 1.6); }
     if (p.swirl) { p.a += dt * 3.2; p.swirl = Math.max(0, p.swirl - dt * 0.8); }
     if (ob.rev) {   // reversed flow (subclavian steal): run backward and drop into the parent
@@ -640,8 +629,8 @@ function stepParticles(dt, warm) {
     }
     const s0 = p.s; p.s += v * dt * S.speed;
     // branch into children whose origin we just passed (arteries and portal branches)
-    if (ob.dir === 'out') {
-      for (const c of ob.children) if (c.dir === 'out' && !c.rev && c.tpc > s0 && c.tpc <= p.s) {
+    if (ob.dir === 'out' && (ob.fork[i] || p.s - s0 > 1)) {
+      for (const c of ob.kids) if (!c.rev && c.tpc > s0 && c.tpc <= p.s) {
         const share = (c.R[0] ** 2) * Math.max(0.02, c.flowArr[0]) / Math.max(0.05, ob.R[i] ** 2);
         if (Math.random() < Math.min(0.8, share * 1.15)) { p.ob = c; p.s = 0; break; }
       }
@@ -659,29 +648,9 @@ function stepParticles(dt, warm) {
     }
   }
   // reversed vessels are fed from their far end (the basilar side in subclavian steal)
-  for (const ob of S.ves) if (ob.rev && Math.random() < 0.6) { const p = PT[Math.floor(Math.random() * NP)]; if (p.ob && p.ob.kind === 'a' && !p.ob.rev) { p.ob = ob; p.s = ob.len; } }
-  if (warm) return;
-  drawCells();
+  for (const ob of S.revs) if (Math.random() < 0.6) { const p = PT[Math.floor(Math.random() * NP)]; if (p.ob && p.ob.kind === 'a' && !p.ob.rev) { p.ob = ob; p.s = ob.len; } }
+  if (!warm) pm.draw(PT, camera.position.distanceTo(controls.target) < 45);
 }
-// the cells glide along the smooth course of the vessel (between its samples), tumble a little and stay inside the wall. Cells in hidden vessels are not drawn at all
-function drawCells() {
-  const tb = S.colours === 'text' ? 2 : 0, M = pm.instanceMatrix.array, C = pm.instanceColor.array, t = S.t; let c = 0;
-  if (S.flowOn) for (let k = 0; k < NP; k++) {
-    const p = PT[k], ob = p.ob; if (!ob || !ob.mesh.visible || ob.sick && ob.sick.W && ob.sick.W.some(w => p.s > w.a && p.s < w.b)) continue;
-    const m = ob.n - 1, x = clamp(p.s / ob.len, 0, 1) * m, i = Math.min(m - 1, x | 0), f = x - i, j = i + 1, a = i * 3, P = ob.P, Na = ob.N[i], Nb = ob.N[j], Ba = ob.B[i], Bb = ob.B[j], Ta = ob.T[i], Tb = ob.T[j], R = (ob.R[i] + (ob.R[j] - ob.R[i]) * f) * Math.min(1, ob.kw(p.s)), g = ob.gArr[i] + (ob.gArr[j] - ob.gArr[i]) * f;
-    let size = Math.min(0.16, Math.max(0.03, R * 0.33)), r = 0, cx = 0, cy = 0; const ca = Math.cos(p.a), sa = Math.sin(p.a), sk = ob.sick; if (sk) { const y = clamp(p.s / ob.len, 0, 1) * sk.K, e = Math.min(sk.K - 1, y | 0), d = y - e, q = e * 3, L = sk.tab, lr = L[q + 2] + (L[q + 5] - L[q + 2]) * d; size = Math.min(size, lr * 0.5); cx = L[q] + (L[q + 3] - L[q]) * d; cy = L[q + 1] + (L[q + 4] - L[q + 1]) * d; r = Math.max(0, lr - size * 0.95) * p.rr; } else r = Math.min(R * g * p.rr, Math.max(0, R * g - size * 0.95));
-    const nx = Na.x + (Nb.x - Na.x) * f, ny = Na.y + (Nb.y - Na.y) * f, nz = Na.z + (Nb.z - Na.z) * f, bx = Ba.x + (Bb.x - Ba.x) * f, by = Ba.y + (Bb.y - Ba.y) * f, bz = Ba.z + (Bb.z - Ba.z) * f, ox = nx * ca + bx * sa, oy = ny * ca + by * sa, oz = nz * ca + bz * sa;
-    // the disc's axis: along the stream, tipped to and fro
-    const w = t * (0.9 + (k % 7) * 0.13) + k * 2.4, tp = 0.75, u1 = Math.cos(w) * tp, u2 = Math.sin(w) * tp; let ax = Ta.x + (Tb.x - Ta.x) * f + nx * u1 + bx * u2, ay = Ta.y + (Tb.y - Ta.y) * f + ny * u1 + by * u2, az = Ta.z + (Tb.z - Ta.z) * f + nz * u1 + bz * u2, l = 1 / Math.hypot(ax, ay, az); ax *= l; ay *= l; az *= l;
-    let ex = ay * oz - az * oy, ey = az * ox - ax * oz, ez = ax * oy - ay * ox; l = 1 / (Math.hypot(ex, ey, ez) || 1); ex *= l; ey *= l; ez *= l; const hx = ey * az - ez * ay, hy = ez * ax - ex * az, hz = ex * ay - ey * ax, q = c * 16, h = c * 3;
-    M[q] = ex * size; M[q + 1] = ey * size; M[q + 2] = ez * size; M[q + 4] = ax * size; M[q + 5] = ay * size; M[q + 6] = az * size; M[q + 8] = hx * size; M[q + 9] = hy * size; M[q + 10] = hz * size;
-    M[q + 12] = P[a] + (P[a + 3] - P[a]) * f + ox * r + nx * cx + bx * cy; M[q + 13] = P[a + 1] + (P[a + 4] - P[a + 1]) * f + oy * r + ny * cx + by * cy; M[q + 14] = P[a + 2] + (P[a + 5] - P[a + 2]) * f + oz * r + nz * cx + bz * cy;
-    const z = CELL[tb + (ob.kind === 'a' ? 0 : 1)]; C[h] = z[0]; C[h + 1] = z[1]; C[h + 2] = z[2]; c++;
-  }
-  if (!cellFar) cellFar = pm.geometry; const close = camera.position.distanceTo(controls.target) < 45; if (close && !cellNear) cellNear = cellGeo(true); const cg = close ? cellNear : cellFar; if (pm.geometry !== cg) pm.geometry = cg;
-  pm.count = c; pm.visible = c > 0; pm.instanceMatrix.needsUpdate = true; pm.instanceColor.needsUpdate = true;
-}
-const CELL = [[0.95, 0.12, 0.1], [0.42, 0.06, 0.16], [1, 0.15, 0.1], [0.25, 0.4, 1]];
 S.flowMul = 1;
 
 // ---------------- pulse points ----------------
