@@ -5,7 +5,7 @@ window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals s
 import * as Ph from './phys.js?v=800';
 import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=800';
 import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=800';
-import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=800';
+import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=803';
 import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=802';
 import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=802';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
@@ -14,7 +14,7 @@ window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c 
 import {MEDS} from './meds.js?v=800';
 import {IMG} from './images.js?v=800';
 import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=802';
-import {initVentConsole, openVentConsole} from './ventui.js?v=800';
+import {initVentConsole, openVentConsole} from './ventui.js?v=803';
 import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=800';
 import {initBehave, openBehave, behTick, behReset} from './behave.js?v=800';
 import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=800';

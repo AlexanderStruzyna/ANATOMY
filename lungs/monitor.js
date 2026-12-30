@@ -8,7 +8,7 @@ function fit(cv) {
   return {w, h, d};
 }
 // ---------------------------------------------------------------- ECG and pleth synthesis
-const ECG = {buf:[], pl:[], co:[], ph:0, last:0, sweep:0, beatT:0};
+const ECG = {buf:[], pl:[], co:[], br:[], n:0, ph:0, last:0, sweep:0, beatT:0};
 function ecgAt(t, rr) {   // t seconds since the beat; a sinus complex
   const g = (m, s, a) => a * Math.exp(-((t - m) ** 2) / (2 * s * s));
   const k = Math.min(1, rr / 0.8);
@@ -28,8 +28,8 @@ export function monitorStep(dt) {
   const amp = Math.max(0, Math.min(1, (Sx.MAP - 35) / 50)) * (isNaN(Sx.SpO2) ? 0 : 1);
   const swing = 1 - Math.min(0.45, (Sx.pat.preload * 0.6 + Sx.pat.tension * 0.6 + (Sx.PEEPi > 4 ? 0.3 : 0)) * Math.max(0, (Sx.Paw - 5) / 25) + (Sx.pat.R > 15 && !onVent() ? 0.2 * (Sx.Pmus / 20) : 0));
   pl *= amp * swing;
-  ECG.buf.push(e); ECG.pl.push(pl); ECG.co.push(Sx.capno || 0);
-  const N = 700; if (ECG.buf.length > N) { ECG.buf.shift(); ECG.pl.shift(); ECG.co.shift(); }
+  ECG.buf.push(e); ECG.pl.push(pl); ECG.co.push(Sx.capno || 0); ECG.br.push(Sx.wave.V[Sx.wave.V.length - 1] || 0); ECG.n++;
+  const N = 700; if (ECG.buf.length > N) { ECG.buf.shift(); ECG.pl.shift(); ECG.co.shift(); ECG.br.shift(); }
 }
 function trace(c, arr, x0, y0, w, h, lo, hi, col, lw = 1.6) {
   c.strokeStyle = col; c.lineWidth = lw; c.beginPath();
@@ -79,13 +79,29 @@ export function drawMonitor(cv) {
 // plain: the guided lessons name the curves and the numbers in full words and mark the parts of one breath
 // vit: a lesson adds blood pressure, heart rate and oxygen from the monitor beside the bed, where the settings of the ventilator decide them
 export const VSCR = {loops:false, frozen:false, plain:false, vit:false};
+// a patient who has no ventilator, in a lesson: the monitor beside the bed, with its names in full words
+const GIVEN = {ra:'Room air: no oxygen is given', nc:'Oxygen through soft prongs in the nose', venturi:'Oxygen through a mask with a fixed share', nrb:'Oxygen through a mask with a bag', hfnc:'Warm oxygen at high flow through the nose', bvm:'The breaths come from the bag and the mask'};
+function drawBed(c, w, h, d) {
+  const z = Math.max(1.14, Math.min(1.7, h / d / 250, w / d / 400)), th = 14.5 * d * z, lg = 20 * d * z, nh = h < 235 * d ? 0 : Math.min(h * 0.34, 118 * d * Math.min(z, 1.2)), ch = h - nh - lg, rh = ch / 3, tw = w - 8 * d;
+  const N = Math.round(Math.min(650, Math.max(260, tw / d * 0.9))), len = Math.min(ECG.buf.length, N - 12), at = a => ((a % N) + N) % N, base = ECG.n - len;   // the curves stand still, and new values run over the old ones, as on the monitor
+  const lane = (i, src, lo, hi, col, name) => { const arr = src.slice(-len), y0 = i * rh + 4 * d + th, hh = rh - 8 * d - th; c.strokeStyle = col; c.lineWidth = 2.2 * d; c.lineJoin = 'round'; c.beginPath();
+    arr.forEach((v, k) => { const x = 4 * d + tw * at(base + k) / N, y = y0 + hh - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * hh; k && at(base + k) ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke();
+    c.fillStyle = col; c.font = `600 ${10.5 * d * z}px system-ui`; c.textBaseline = 'top'; c.fillText(name, 6 * d, y0 - th); };
+  lane(0, ECG.buf, -0.45, 1.15, '#41e07a', 'Heartbeat (ECG)'); lane(1, ECG.pl, -0.05, 1.1, '#3fd5f0', 'Pulse at the finger'); lane(2, ECG.br, 0, Math.max(600, Math.ceil(Math.max(...ECG.br, 0) / 200) * 200), '#ffd84a', 'Breathing');
+  c.fillStyle = '#b9d3dd'; c.font = `${11.5 * d * z}px system-ui`; c.textBaseline = 'middle'; c.fillText(GIVEN[Sx.dev] || '', 6 * d, ch + lg / 2, tw); if (!nh) return;
+  c.fillStyle = '#0a1820'; c.fillRect(0, h - nh, w, nh);
+  const f = v => isNaN(v) ? '--' : Math.round(v) + '', ok = '#8ff0b0', bad = '#ff8a7a', none = Sx.arrest && !Sx.cpr;
+  [['Finger, oxygen', isNaN(Sx.SpO2) ? '--' : Sx.SpO2 + '%', Sx.SpO2 < 88 ? bad : ok], ['Breaths a minute', f(Sx.RRtot), Sx.RRtot > 30 ? bad : ok], ['Heart rate', Sx.arrest ? '--' : f(Sx.HR), Sx.HR > 130 ? bad : ok], ['Blood pressure', none ? '--/--' : `${f(Sx.SBP)}/${f(Sx.DBP)}`, none || Sx.MAP < 65 ? bad : ok], ['Share of oxygen', Math.round((Sx.dev === 'hfnc' ? Sx.devSet.F / 100 : Sx.FiO2) * 100) + '%', '#e9fbff'], ...(Sx.devSet?.L && /^(hfnc|nc|nrb)$/.test(Sx.dev) ? [['Liters of gas a minute', Sx.devSet.L + '', '#e9fbff']] : [])].forEach(([t, v, col], j) => {
+    const x0 = (j % 3) * w / 3 + 8 * d, bh = nh / 2, y0 = h - nh + Math.floor(j / 3) * bh + 5 * d; c.textBaseline = 'top'; c.fillStyle = '#7fb6c6'; c.font = `${Math.min(13, 11.5 * z) * d}px system-ui`; c.fillText(t, x0, y0, w / 3 - 12 * d); c.fillStyle = col; c.font = `700 ${Math.min(24 * d, bh * 0.44)}px system-ui`; c.fillText(v, x0, y0 + bh * 0.36); });
+}
 export function drawVent(cv) {
   const f0 = fit(cv), {w, h} = f0, d = f0.d, plain = VSCR.plain && onVent(), vit = plain && VSCR.vit, z = plain ? Math.max(1.14, Math.min(1.7, h / d / 250, w / d / 400)) : Math.max(1, Math.min(1.7, h / d / 240)), c = cv.getContext('2d');   // z: words grow with the screen
   c.fillStyle = '#061016'; c.fillRect(0, 0, w, h);
+  if (VSCR.plain && !onVent() && Sx.dev !== 'niv') { drawBed(c, w, h, d); return; }
   if (!onVent()) {
     c.fillStyle = '#7fa3b2'; c.font = `600 ${14 * d}px system-ui`; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText(Sx.dev === 'niv' ? 'BiPAP running (see the Ventilator tab)' : VSCR.plain ? 'The ventilator is off' : 'Ventilator on standby', w / 2, h / 2 - 10 * d);
-    c.font = `${12 * d}px system-ui`; c.fillStyle = '#5d7f8e'; c.fillText(Sx.dev === 'niv' ? 'Waveforms below are from the mask' : VSCR.plain ? (Sx.dev === 'bvm' ? 'The breaths come from the bag and the mask' : '') : 'Intubate from the Ventilator tab to start', w / 2, h / 2 + 12 * d); c.textAlign = 'left';
+    c.fillText(Sx.dev === 'niv' ? 'BiPAP running (see the Ventilator tab)' : 'Ventilator on standby', w / 2, h / 2 - 10 * d);
+    c.font = `${12 * d}px system-ui`; c.fillStyle = '#5d7f8e'; c.fillText(Sx.dev === 'niv' ? 'Waveforms below are from the mask' : 'Intubate from the Ventilator tab to start', w / 2, h / 2 + 12 * d); c.textAlign = 'left';
     if (Sx.dev !== 'niv') return;
   }
   const W = Sx.wave, below = plain && (w < h * 1.3 || w < 560 * d), nh = below ? h < (VSCR.only?.length ? 400 : 235) * d ? 0 : Math.min(h * 0.27, 104 * d * Math.min(z, 1.2)) * (vit ? 1.36 : 1) : 0, nw = below ? 0 : Math.max(Math.min(w * 0.3, (plain ? 205 : 190) * d), 120 * d), tw = w - nw - (below ? 8 : 6) * d, lg = plain && !VSCR.loops ? 17 * d * z : 0, ch = h - nh - lg, rh = ch / 3, th = plain ? 14.5 * d * z : 0;   // below: on a tall screen the numbers stand under the curves; lg: the key to the two colors; th: the name above each curve

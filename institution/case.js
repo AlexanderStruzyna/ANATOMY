@@ -12,7 +12,7 @@
   const stands = Object.keys(window.SCHOOL_CASES).find(k => window.SCHOOL_CASES[k].stands && window.SCHOOL_CASES[k].stands === ASKED.get('guide')), LESSON = stands || ASKED.get('case') || '';   // a case can have a lesson written by hand in place of the one made from the simulator
   const own = Object.hasOwn(window.SCHOOL_CASES, LESSON) ? window.SCHOOL_CASES[LESSON] : null, SKILL = own?.skill ? own : null;   // a skill lesson: written pages on one case of a simulator (skills.js)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=783', 'know.js?v=797', 'live.js?v=802', 'eye.js?v=18', 'drive.js?v=781', 'guide.js?v=796', ...(SKILL ? ['hands.js?v=797', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=783', 'know.js?v=803', 'live.js?v=804', 'eye.js?v=18', 'drive.js?v=781', 'guide.js?v=796', ...(SKILL ? ['hands.js?v=803', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {

@@ -53,7 +53,7 @@
   // the breathing muscles (lungs/pumpview.js): each picture with the patient and the setting that it belongs to
   const PUMP = { rest: 'tax', work: 'taxps', free: 'throat', help: 'taxmuch', swing: 'taxps', tired: 'carfail', flat: 'carfail', seesaw: 'carfail', nerve: 'bus', nervehelp: 'bushelp', nervesit: 'bussit' };
   // the patient on the bed and the people around it (lungs/turnview.js): each picture with the patient and the setting that it belongs to
-  const TURN = { inside: 'acpdown', opens: 'acpprone', back: 'acpdown', team: 'acpdown', slide: 'acpdown', side: 'acpdown', check: 'acpdown', turn: 'acpdown', belly: 'acpprone', swim: 'acpprone', swimr: 'acpprone', undo: 'acpprone', pads: 'acpprone', press: 'acpprone', nerve: 'acpprone', strain: 'acpprone', spine: 'acpprone', cpr: 'acpprone', face: 'acpprone', tilt: 'acpprone', awake: 'covidprone' };
+  const TURN = { inside: 'acpdown', opens: 'acpprone', back: 'acpdown', team: 'acpdown', slide: 'acpdown', side: 'acpdown', check: 'acpdown', turn: 'acpdown', belly: 'acpprone', swim: 'acpprone', swimr: 'acpprone', undo: 'acpprone', pads: 'acpprone', press: 'acpprone', nerve: 'acpprone', strain: 'acpprone', spine: 'acpprone', cpr: 'acpprone', shock: 'acpprone', face: 'acpprone', tilt: 'acpprone', awake: 'covidprone' };
   window.LIVE = {
     turn: { name: 'At the bedside, 3D', ids: { lungs: Object.keys(TURN) }, go(w, ref) { if (w.__turnWas === ref && w.__turn.on()) return; w.__turnWas = ref; const S = begin(w, VENT[TURN[ref]]); S.APP.view('front'); w.__turn.show(ref); },
       on: d => !!d.querySelector('#turnline.on'), shut(w) { w.__turnWas = null; w.__turn.close(); Object.assign(w.__sim.VSCR, { plain: false, only: null, vit: false, gas: false }); } },
@@ -69,7 +69,7 @@
     vent: { name: 'Lungs and screen', panel: '#popV', cls: 'g-vent', ids: { lungs: Object.keys(VENT) },
       go(w, ref, d) {
         const [, , look, hold, , act] = VENT[ref]; if (w.__vent === ref && this.on(d)) return; w.__vent = ref; clearInterval(w.__ventT); const S = begin(w, VENT[ref]);
-        const cut = look === 'cor' || look === 'ax'; if (cut) S.APP.focus({ cbfocus: look === 'ax' ? { cut: 'ax', d: -1, far: 0.98 } : { cut: 'cor' } }); else { S.APP.view(look || 'front'); S.APP.setFlow('air', true); } S.openVent(); this.cap(w, d, look === 'ax', act === 'prone'); if (hold) { S.Ph.hold(hold); w.__ventT = setInterval(() => S.Ph.hold(hold), 9000); }
+        const cut = look === 'cor' || look === 'ax'; if (cut) S.APP.focus({ cbfocus: look === 'ax' ? { cut: 'ax', d: -1, far: 0.98 } : { cut: 'cor' } }); else { S.APP.view(look || 'front'); S.APP.setFlow('air', true); } S.openVent(); this.cap(w, d, look === 'ax', S.VS.posture === 'prone'); if (hold) { S.Ph.hold(hold); w.__ventT = setInterval(() => S.Ph.hold(hold), 9000); }
         if (act === 'off') w.__ventT = setTimeout(() => { S.Sx.disconnected = true; w.__ventT = setTimeout(() => { S.Sx.disconnected = false; Object.assign(S.Sx.vent, slowly); }, 45000); }, 3000);   // taken off the ventilator, and after 45 seconds put back on with slow, small breaths
       },
       cap: caption,
