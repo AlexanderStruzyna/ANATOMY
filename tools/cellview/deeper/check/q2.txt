@@ -1,0 +1,30 @@
+CO2 herniation|brain herniation emergency hyperventilation PaCO2 30 35 mmHg temporizing|(PaCO2|pCO2|PCO2|CO2).{0,60}30.{0,8}35 ?mm
+atropine|bradycardia atropine 1 mg bolus repeat maximum 3 mg ACLS 2020|atropine.{0,60}1 ?mg.{0,100}3 ?mg
+magnesium torsades|torsades de pointes management magnesium sulfate 2 g bolus|2 ?g.{0,40}magnesium|magnesium sulfate.{0,30}2 ?g
+phenylephrine push|push-dose pressors phenylephrine 50-200 mcg emergency|50.{0,6}200 ?(mcg|μg)|100.{0,6}200 ?(mcg|μg)
+ketorolac|ketorolac ceiling dose 10 mg 15 mg 30 mg randomized emergency department pain|ketorolac.{0,100}(15|10) ?mg.{0,80}(30|as effective|similar)
+GCA prednisone|giant cell arteritis glucocorticoid initial dose 40-60 mg prednisone taper recommendation|40.{0,6}60 ?mg
+PCC DOAC|andexanet prothrombin complex concentrate factor Xa inhibitor reversal 2000 units 25-50 units/kg|(2,?000 ?(units|IU|U))|25.{0,6}50 ?(units|IU|U)/kg
+PCC warfarin|four-factor prothrombin complex concentrate warfarin reversal dose INR weight vitamin K 10 mg|vitamin K.{0,40}10 ?mg
+vitamin K INR|supratherapeutic INR above 10 oral vitamin K 2.5-5 mg without bleeding|2\.5.{0,8}5 ?mg
+caplacizumab|caplacizumab 10 mg intravenous before plasma exchange then 10 mg subcutaneous daily|10 ?mg.{0,80}(intravenous|IV).{0,120}subcutaneous
+B12|vitamin B12 deficiency treatment 1000 mcg intramuscular oral 1000-2000 mcg daily|1,?000.{0,10}(mcg|μg).{0,100}(intramuscular|IM)
+iron oral|ferrous sulfate 325 mg 65 mg elemental iron|325 ?mg.{0,60}65 ?mg
+Ganzoni|Ganzoni formula total iron deficit body weight target hemoglobin 2.4 500|2\.4.{0,60}500
+rasburicase|single dose rasburicase 3 mg 6 mg tumor lysis syndrome fixed dose|(3|6) ?mg.{0,80}rasburicase|rasburicase.{0,80}(3|6) ?mg
+sickle opioid|sickle cell vaso-occlusive crisis morphine 0.1 mg/kg hydromorphone analgesia within 60 minutes|0\.1 ?mg/kg
+TXA trauma|tranexamic acid trauma 1 g bolus 1 g over 8 hours 2 g prehospital|1 ?g.{0,60}8 ?h
+ATRA|acute promyelocytic leukemia ATRA 45 mg/m2 divided doses differentiation syndrome dexamethasone 10 mg twice daily|45 ?mg/m
+diff syndrome|differentiation syndrome dexamethasone 10 mg twice daily treatment|10 ?mg.{0,40}(twice|every 12|bid|b\.i\.d)
+HLH|HLH-94 dexamethasone 10 mg/m2 etoposide adult hemophagocytic lymphohistiocytosis recommendations|10 ?mg/m
+rFVIIa|recombinant factor VIIa 90 mcg/kg every 2-3 hours hemophilia inhibitors|90 ?(mcg|μg)/kg
+potassium rate|intravenous potassium replacement rate 10 mEq/h peripheral 20 mEq/h central|10 ?(mEq|mmol)/h.{0,120}20 ?(mEq|mmol)/h
+hydroxyurea leuk|hyperleukocytosis hydroxyurea 50-100 mg/kg cytoreduction|50.{0,8}100 ?mg/kg
+carvedilol|carvedilol portal hypertension 6.25 mg 12.5 mg daily Baveno|6\.25 ?mg.{0,80}12\.5 ?mg
+ascites diuretics|cirrhosis ascites spironolactone 100 mg furosemide 40 mg ratio|100 ?mg.{0,60}40 ?mg|100:40
+acetaminophen toxic|acetaminophen overdose toxic dose 150 mg/kg 7.5 g 10 g acute ingestion|150 ?mg/kg
+two-bag|two-bag acetylcysteine regimen 200 mg/kg over 4 hours 100 mg/kg over 16 hours|200 ?mg/kg.{0,60}4 ?h
+colitis steroid|acute severe ulcerative colitis intravenous methylprednisolone 60 mg hydrocortisone 100 mg|60 ?mg.{0,80}100 ?mg
+azathioprine|azathioprine autoimmune hepatitis 50 mg 1-2 mg/kg TPMT|azathioprine.{0,80}(50 ?mg|1.{0,6}2 ?mg/kg)
+PPI bleed|upper gastrointestinal bleeding pantoprazole 80 mg bolus high-dose proton pump inhibitor 40 mg twice daily|80 ?mg.{0,120}(40 ?mg|8 ?mg/h)
+charcoal|activated charcoal 1 g/kg maximum 50 g overdose|1 ?g/kg.{0,60}50 ?g|50 ?g.{0,60}1 ?g/kg

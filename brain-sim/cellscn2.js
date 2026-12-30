@@ -1,7 +1,7 @@
 // Brain close-ups, set 2: seizure at the synapse, aneurysm rupture and vasospasm
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-S.push({id: 'seizure-syn', src: [['ESETT trial: three second drugs for status epilepticus, 2019', 'https://pubmed.ncbi.nlm.nih.gov/31774955/'], ['Hidden seizures in intensive care, 2004', 'https://pubmed.ncbi.nlm.nih.gov/15159471/']], sim: 'brain-sim', lv: 'Cell', title: 'Seizure: when the brakes of the brain fail', zout: 'icp-organ', zin: 'stroke-cell',
+S.push({id: 'seizure-syn', src: [['ESETT trial: three second drugs for status epilepticus, 2019', 'https://pubmed.ncbi.nlm.nih.gov/31774955/'], ['Hidden seizures in intensive care, 2004', 'https://pubmed.ncbi.nlm.nih.gov/15159471/'], ['NIH DailyMed drug label: lorazepam', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5140798d-8571-41fb-84a4-e182aac3f64c'], ['NIH DailyMed drug label: fosphenytoin', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e1dab8ad-cbf6-4273-92fa-02629de2abde'], ['NIH DailyMed drug label: magnesium sulfate', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1bbaebd0-3f4c-467d-96fd-69cfad5a3fd3']], sim: 'brain-sim', lv: 'Cell', title: 'Seizure: when the brakes of the brain fail', zout: 'icp-organ', zin: 'stroke-cell',
   kw: /seiz|epilep|status|convuls|lorazepam|midazolam|levetiracetam|phenytoin|valproate|\bgaba|glutamate|benzodiazepine|postictal/i,
  
   steps: [

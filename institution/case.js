@@ -10,17 +10,18 @@
   };
   const ASKED = new URLSearchParams(location.search), frame = $('#frame'), card = $('#card'), report = $('#report');
   const stands = Object.keys(window.SCHOOL_CASES).find(k => window.SCHOOL_CASES[k].stands && window.SCHOOL_CASES[k].stands === ASKED.get('guide')), LESSON = stands || ASKED.get('case') || '';   // a case can have a lesson written by hand in place of the one made from the simulator
-  const own = Object.hasOwn(window.SCHOOL_CASES, LESSON) ? window.SCHOOL_CASES[LESSON] : null, SKILL = own?.skill ? own : null;   // a skill lesson: written pages on one case of a simulator (skills.js)
+  const own = Object.hasOwn(window.SCHOOL_CASES, LESSON) ? window.SCHOOL_CASES[LESSON] : null, book = !own && window.CASE_LESSONS, page0 = book && Object.hasOwn(book, ASKED.get('guide') || '') ? book[ASKED.get('guide')] : null;
+  const SKILL = own?.skill ? own : page0 ? { ...page0, skill: true, written: true, on: ASKED.get('guide'), name: 'Guided lesson' } : null;   // a skill lesson: written pages on one case of a simulator (skills.js), or a case with pages of its own (lessons/<simulator>/<case>.json)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=822', 'know.js?v=809', 'live.js?v=804', 'eye.js?v=18', 'drive.js?v=806', 'guide.js?v=796', ...(SKILL ? ['hands.js?v=808', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=830', 'know.js?v=816', 'live.js?v=804', 'eye.js?v=18', 'drive.js?v=806', 'guide.js?v=812', ...(SKILL ? ['hands.js?v=811', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {
-    document.body.classList.add('guided'); $('#where').textContent = SKILL ? SKILL.category : window.GuideCase.NAMES[GUIDE[1]]; if (!window.ANATOMY_STEP) $('header .sample').textContent = 'Practice: nothing is saved';
+    document.body.classList.add('guided'); $('#where').textContent = SKILL?.category || window.GuideCase.NAMES[GUIDE[1]]; if (!window.ANATOMY_STEP) $('header .sample').textContent = 'Practice: nothing is saved';
     card.replaceChildren(el('p', {class: 'count'}, SKILL ? SKILL.name : 'Guided lesson'), el('h1', {}, 'Getting your lesson ready'), el('p', {}, 'The 3D model is loading. The first time can take up to half a minute.'));
     frame.src = window.GuideDrive.src(GUIDE[1], GUIDE[2]);
     const folk = window.GUIDE_KNOW?.pat?.[GUIDE[1]]; let who = null;   // who the patient is (tools/institution/patients); the lesson also works without it
-    try { [G, D, who] = await Promise.all([window.GuideDrive.make(frame, GUIDE[1], GUIDE[2]), SKILL && fetch(`skills/${LESSON}.json?v=${SKILL.v}`).then(r => { if (!r.ok) throw Error('no lesson'); return r.json(); }), folk && fetch(`patients/${GUIDE[1]}.json?v=${folk}`).then(r => r.ok ? r.json() : null).catch(() => null)]); const f = i => { const [name, why, q, o] = who._[i]; return {name, why, q, o}; }; if (who?.[GUIDE[2]]) { G.pt = who[GUIDE[2]]; G.finds = (G.pt?.[5] || []).map(([i, said]) => ({...f(i), said})); if (G.pt?.[6] != null) G.sum = f(G.pt[6]); const sex = / (woman|girl|man|boy)\b/.exec(G.pt?.[0] || ''); if (sex) G.sex(/woman|girl/.test(sex[1])); } } catch (e) {
+    try { [G, D, who] = await Promise.all([window.GuideDrive.make(frame, GUIDE[1], GUIDE[2]), SKILL && fetch(SKILL.written ? `lessons/${SKILL.on.replace(':', '/')}.json?v=${SKILL.v}` : `skills/${LESSON}.json?v=${SKILL.v}`).then(r => { if (!r.ok) throw Error('no lesson'); return r.json(); }).catch(e => { if (SKILL.written) return null; throw e; }), folk && fetch(`patients/${GUIDE[1]}.json?v=${folk}`).then(r => r.ok ? r.json() : null).catch(() => null)]); const f = i => { const [name, why, q, o] = who._[i]; return {name, why, q, o}; }; if (who?.[GUIDE[2]]) { G.pt = who[GUIDE[2]]; G.finds = (G.pt?.[5] || []).map(([i, said]) => ({...f(i), said})); if (G.pt?.[6] != null) G.sum = f(G.pt[6]); const sex = / (woman|girl|man|boy)\b/.exec(G.pt?.[0] || ''); if (sex) G.sex(/woman|girl/.test(sex[1])); } } catch (e) {
       console.error(e); $('#wait').textContent = ''; card.replaceChildren(el('h1', {}, 'This lesson did not open'), el('p', {}, 'The 3D model did not load. Check your internet, then try again.'), el('button', {class: 'go', on: {click: () => location.reload()}}, 'Try again')); return;
     }
   }
@@ -151,7 +152,7 @@
   function page(...kids) { kids = kids.filter(Boolean); const S = C.steps[at], who = /^(An?|Another|Two) .{0,70}\b(man|woman|men|women|patients?|boy|girl|child|baby|infant|newborn|person|people|adult|teenager)\b/.test(S?.q || '') ? '' : S?.who ?? C.who; if (who && at < C.steps.length && !C.steps[at].pt) kids.splice(kids[0].className === 'count' ? 1 : 0, 0, el('p', {class: 'pline'}, el('b', {}, 'Your patient: '), who)); card.replaceChildren(...kids); fit(); card.focus({preventScroll: true}); $('#side').scrollTop = 0; }
   const go = to => { log[at] = Object.assign(log[at] || {}, {time: (log[at]?.time || 0) + spent}); spent = 0; at = to; render(); }, next = () => go(at + 1);
   // a guided lesson is long, so this browser remembers where it was left; nothing of it is sent anywhere
-  const KEEP = G && `lesson:${SKILL ? 'skill:' + LESSON : GUIDE[1] + ':' + GUIDE[2]}:${ASKED.get('work') || ''}:${C.steps.length}`;
+  const KEEP = G && `lesson:${SKILL?.written ? SKILL.on + '@' + SKILL.v : SKILL ? 'skill:' + LESSON : GUIDE[1] + ':' + GUIDE[2]}:${ASKED.get('work') || ''}:${C.steps.length}`;
   const keep = done => { if (KEEP) try { if (done) localStorage.removeItem(KEEP); else localStorage.setItem(KEEP, JSON.stringify({at, far, log})); } catch { /* private window */ } };
   const paras = t => (t || []).map(x => el('p', {}, x));
 
@@ -380,7 +381,7 @@
   if (!G) frame.src = C.sim;
   else try { const old = JSON.parse(localStorage.getItem(KEEP) || 'null'); if (old && old.at > 1 && old.at < C.steps.length) {
     const start = from => { if (from) { log = old.log.map(x => x || {}); far = old.far; at = old.at; } render(); };
-    if (C.steps[0].show) show(C.steps[0].show); page(el('p', {class: 'count'}, SKILL ? 'Skill lesson' : 'Guided lesson'), el('h1', {}, 'Go on where you left off?'), el('p', {}, `You were at step ${old.at + 1} of ${C.steps.length}. This is remembered on this device only.`), el('div', {class: 'ends'}, el('button', {class: 'go', on: {click: () => start(1)}}, 'Continue'), el('button', {class: 'quiet', on: {click: () => start(0)}}, 'Start from the beginning'))); return;
+    if (C.steps[0].show) show(C.steps[0].show); page(el('p', {class: 'count'}, SKILL && !SKILL.written ? 'Skill lesson' : 'Guided lesson'), el('h1', {}, 'Go on where you left off?'), el('p', {}, `You were at step ${old.at + 1} of ${C.steps.length}. This is remembered on this device only.`), el('div', {class: 'ends'}, el('button', {class: 'go', on: {click: () => start(1)}}, 'Continue'), el('button', {class: 'quiet', on: {click: () => start(0)}}, 'Start from the beginning'))); return;
   } } catch { /* private window */ }
   render();
 })();

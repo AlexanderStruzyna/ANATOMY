@@ -132,7 +132,7 @@
     lyme: [['tx_abx', {at: 'avn', title: 'Ceftriaxone breaks the wall of the Lyme bacteria in the AV node: the swelling goes down and the node conducts again'}]],
     icimyo: [null, null, ['immune8', {k: 'tcell', calm: 1}]], rejection: [null, ['immune8', {k: 'tcell', calm: 1}]], dynlvoto: [['tx_fluids', {}]], hlhs: [loop('duct', 1.8, 1.1, {open: 1, good: 1, small: 1})], devinfect: [null, null, ['lead8', {k: 'scar'}]], lvadsuction: [['tx_fluids', {}]], aefistula: [['tx_abx', {}]],
     vasoplegia: [press('Vasopressin', 'Vasopressin works on its own receptor, which still answers'), null, art('tight', {say: 'Methylene blue blocks the nitric oxide signal: the muscle can squeeze again'})],
-    septic: [press('Norepinephrine', 'Norepinephrine tightens arteries and veins, and fluid fills them')], pah: [['tx_vasodil', {drug: 'Inhaled nitric oxide', l1: 'Reaches only the open parts of the lung', l2: 'Lung arteries relax: less load on the right ventricle', l3: 'Norepinephrine keeps the coronary arteries fed'}]], rosc: [press('Norepinephrine', 'Norepinephrine keeps blood flowing to the injured brain: mean pressure over 65')],
+    septic: [press('Norepinephrine', 'Norepinephrine tightens arteries and veins, and fluid fills them')], pah: [['tx_vasodil', {drug: 'Inhaled nitric oxide', l1: 'Reaches only the open parts of the lung', l2: 'Lung arteries relax: less load on the right ventricle', l3: 'Norepinephrine keeps the coronary arteries fed'}]], rosc: [press('Norepinephrine', 'Norepinephrine keeps blood flowing to the injured brain: mean arterial pressure (MAP) over 65 mmHg')],
     mediastinitis: [null, bio('skin', {kill: 1, title: 'Back to surgery: wires, pus and dead bone out, so antibiotics can reach the rest'}), ['flap8', {title: 'Muscle or omentum fills the space and brings its own blood supply'}]],
     uremicperi: [['dial8', {title: 'Dialysis takes urea out of the blood: the inflamed sac around the heart settles'}]], ebstein: [null, ['abl8', {title: 'Catheter ablation: heat closes the extra pathway at the edge of the tricuspid valve'}]],
     pheo: [['tx_vasodil', {drug: 'Phentolamine', l1: 'Blocks alpha-1 receptors: the squeezed arterioles relax', l2: 'Blood pressure falls within minutes', l3: 'Only then is a beta-blocker added, with care', title: 'Alpha blocker first: a beta-blocker given alone would push the pressure even higher'}]], amyloid: [['tx_diuretic', {}]], hypok: [['tx_ion', {kind: 'k'}]],
@@ -146,7 +146,7 @@
   H.mgmt = {
     normal: ['valve8', {k: 'open', to: .2, l1: 'Three thin leaflets', l2: 'They open wide, then close tight'}],
     lvad: ['tx_cpr', {title: 'Unresponsive with no flow: start compressions while someone else checks the pump'}],
-    ecmo: ['organs8', {up: 1, lo: .3, lac: 6, title: 'Pump flow of 3 to 5 L/min feeds the organs again: mean pressure 65 or more'}],
+    ecmo: ['organs8', {up: 1, lo: .3, lac: 6, title: 'Pump flow of 3 to 5 L/min feeds the organs again: mean arterial pressure (MAP) 65 or more'}],
   };
   // pump step: which cases already show the four chambers in "What went wrong" and get the short axis slice with the pressure-volume loop instead
   H.pump8 = new Set(['pump', 'tamponade', 'valve', 'cardiomyo', 'shock_vol', 'pericard', 'pe_rv', 'congenital', 'pea', 'support', 'lvot7', 'trab7', 'press7', 'harl7', 'suck7']);

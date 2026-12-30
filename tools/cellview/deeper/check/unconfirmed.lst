@@ -1,0 +1,2 @@
+# Doses and limits in the longer side texts that no opened source has confirmed yet:  regex of the text => name shown on the page
+# node tools/cellview/deeper/check/marks.mjs puts "Not yet checked against a source: ..." under each close-up whose text matches. Delete a line once a source confirms it.

@@ -1098,7 +1098,8 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     for (const [k, lab] of [['zout', '− Zoom out'], ['zin', '+ Zoom in']]) if (s[k] && byId(s[k])) { const b = document.createElement('button'); b.type = 'button'; b.textContent = lab + ': ' + byId(s[k]).lv; b.title = byId(s[k]).title; b.onclick = () => load(s[k]); zm.appendChild(b); }
     const st = s.steps[step]; q('.nar').scrollTop = 0;
     q('.nar').innerHTML = '<div class="cap"></div>' + (s.tx && txOn ? `<div class="txd"><b style="color:#7fe0a0;font-size:13.5px">${esc(s.tx.on)}</b>${paras(s.tx.d)}</div>` : '') + `<b>${step + 1}/${s.steps.length} · ${esc(st.t)}</b><div style="margin-top:5px">${paras(st.d)}</div>`  +
-      (Array.isArray(s.src) ? `<div class="ctx">Key facts checked against: ${s.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener" style="color:#8ad0e8">${esc(n)}</a>`).join('; ')}</div>` : step === 0 && s.src ? `<div class="ctx">${esc(s.src)}</div>` : '');
+      (Array.isArray(s.src) ? `<div class="ctx">Key facts checked against: ${s.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener" style="color:#8ad0e8">${esc(n)}</a>`).join('; ')}</div>` : step === 0 && s.src ? `<div class="ctx">${esc(s.src)}</div>` : '') +
+      (s.unc ? `<div class="ctx" style="color:#e8c98a">Not yet checked against a source: ${esc(s.unc)}.</div>` : '');
   }
   // the words in short paragraphs; tables stay as they are
   const paras = d => d.split(/(<table.*?<\/table>)/).map(x => /^<table/.test(x) ? x : x.split(/<br>/).filter(t => t.trim()).map(t => `<div class="pa">${t}</div>`).join('')).join('');

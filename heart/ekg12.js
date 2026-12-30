@@ -5,7 +5,7 @@
 //   II V1 aVL …                   single leads are lit
 //   st                            how far each ST segment is off the line, in mm
 import {Engine, EXTRA, RHYTHMS, LEADS, ST_SETS} from './rhythm.js?v=806';
-import {SCEN} from './scen.js?v=806';
+import {SCEN} from './scen.js?v=830';
 import {BY} from './ekgrhythms.js?v=808';
 
 const D2R = Math.PI / 180, unit = a => { const n = Math.hypot(...a); return a.map(x => x / n); };

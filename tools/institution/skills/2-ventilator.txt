@@ -12,7 +12,7 @@ h: The four reasons to need one
 - <b>Not enough oxygen reaches the blood.</b> The air sacs are full of pus, water or blood, as in bad pneumonia.
 - <b>Not enough air moves.</b> The muscles are too weak or too tired, or the brain no longer tells them to breathe, for example after an overdose. The waste gas, carbon dioxide, then piles up in the blood.
 - <b>The airway is not safe.</b> A person in a coma cannot cough, so stomach contents can run into the lungs. A badly swollen throat can close completely.
-- <b>The body needs rest or control.</b> Severe shock, high pressure in the skull, or a long operation.
+- <b>The body needs rest or control.</b> Severe shock, high intracranial pressure (ICP), or a long operation.
 h: Which one is it for him?
 The last one, with a little of the second. His lungs are healthy. But the sleep medicine, the pain medicine and the muscle relaxant of a long operation still weaken his breathing, and he is cold and full of fluid.
 tip: Whenever you take over a patient on a ventilator, say the reason in one sentence. If nobody can say it, that is the first problem to solve.
@@ -189,7 +189,7 @@ Imagine him two days later. He has been lying flat, his belly is swollen, and th
 how: Start at 5 cmH2O, for almost everyone ; If the oxygen is too low, go up by 2 or 3 and wait a few minutes ; Look at three things: the finger, the blood pressure and the plateau pressure ; Keep the step if the oxygen is better and the other two are safe. If not, go back ; When he gets better, go down in the same small steps
 table: After a step up | Keep it when | Go back when
 row: Oxygen on the finger | it climbs | it stays the same, or even falls
-row: Blood pressure | it stays steady | the upper number falls by 20 or more
+row: Blood pressure | it stays steady | the systolic pressure (the upper number) falls by 20 or more
 row: Plateau pressure | it rises by less than the step | it rises by more than the step, or passes 30
 why: The last line is the clever one. If the step opens new air sacs, the breath spreads over more lung, and each part is stretched less. Then the plateau rises by less than you added. If nothing new opens, the extra pressure only stretches the sacs that were open before.
 num: 5 cmH2O | A good level for lungs without ARDS. | In 980 such patients a PEEP of 0 to 5 did as well as a PEEP of 8. More is not better by itself. | relax20
@@ -694,7 +694,7 @@ row: Under 7.20 | Act: rate up, take needless connectors and hoses off the tube,
 why: Over the next days his kidneys keep more bicarbonate, the buffer in the blood. The pH then climbs by itself, even if the carbon dioxide stays high.
 num: No agreed limit | The experts of the 2026 guideline could not settle on one pH for everybody. In the large study the goal was 7.30 to 7.45. | So 7.20 is the custom of many teams and not a proven border. Say aloud which limit you use for him. | vent26 arma00
 h: Who must not have a high carbon dioxide
-- <b>High pressure in the skull.</b> Carbon dioxide widens the vessels of the brain. More blood comes in, and the pressure climbs.
+- <b>High intracranial pressure (ICP).</b> Carbon dioxide widens the vessels of the brain. More blood comes in, and the pressure climbs.
 - <b>A failing right heart.</b> Carbon dioxide narrows the vessels in the lungs, and the right heart has to push against them.
 err: Going back to 600 mL because the carbon dioxide is 67 | The number on the paper gets better, and the lung tears a little with every breath. | Raise the rate first. A pH of 7.21 harms him less than a stretched lung.
 
@@ -841,7 +841,7 @@ row: The blood pressure crashes | Turn when the shock is under control. A low do
 row: He is too heavy | Heavy patients often gain the most, because their belly presses on the lungs from below. More hands are needed.
 row: Pressure sores | This worry is right. Face, chest, hips and knees need padding, and the head is turned every 2 to 4 hours.
 h: When you do not turn him
-An unstable spine, an open chest or belly, bleeding from the lungs that does not stop, or very high pressure in the skull.
+An unstable spine, an open chest or belly, bleeding from the lungs that does not stop, or very high intracranial pressure (ICP).
 The findings in the table come from the large study [proseva13]. How to turn a patient with five people, hand by hand, is shown in the lesson "Turning a patient prone".
 
 ? In the next room, a woman with ARDS has a PaO2/FiO2 of 118 after six hours on the best settings, with 70% oxygen and PEEP 12. Her plateau is 27, and she needs a little norepinephrine. What comes next? | Belly position | x:vent/ardsprone
@@ -1281,7 +1281,7 @@ row: Under 7.20 | Act: more medicine for the airways, no needless hoses at the t
 num: 7.25 to 7.30 | is the pH that the newest review accepts without any treatment. | Many teams go down to 7.20 when the lungs are in danger. It is a custom and not a proven border. | asth25 asth24
 why: Bicarbonate makes the pH look better for a while, but in the blood it turns into even more carbon dioxide, and she cannot breathe that out. In rare cases it buys time [asth24].
 h: Who must not have a high carbon dioxide
-- <b>High pressure in the skull,</b> for example after the heart has stopped for some minutes. Carbon dioxide widens the vessels of the brain, more blood comes in, and the pressure climbs.
+- <b>High intracranial pressure (ICP),</b> for example after the heart has stopped for some minutes. Carbon dioxide widens the vessels of the brain, more blood comes in, and the pressure climbs.
 - <b>A failing right heart.</b> Carbon dioxide narrows the vessels of the lungs, and the right heart has to push against them.
 
 ## Can it be too slow? | x:vent/asthsafe=12 breaths; x:vent/asthslow=6 breaths
@@ -2216,7 +2216,7 @@ how: Look for a reason not to stop the sleep medicine today ; Stop it completely
 table: Do not stop it today | Because
 row: Seizures, or withdrawal from alcohol | The medicine is treating them
 row: A muscle relaxant is running | He would be awake and unable to move or to call for help
-row: High pressure inside the skull | Waking up, coughing and fear can raise it further
+row: High intracranial pressure (ICP) | Waking up, coughing and fear can raise it further
 row: The heart was short of blood within the last day | The stress makes the heart work harder
 row: He was so restless that the dose had to be raised | Find out first why: pain, fear, too little air, confusion
 The steps and the reasons come from the study in which this was tested [wake08].
@@ -2973,16 +2973,16 @@ table: What speaks against it | Why | What you can do
 row: <b>A spine that is not stable</b> | The bones could move and cut the spinal cord | Do not turn. First a surgeon has to make the spine stable. This is the only reason on which everybody agrees [prone26]
 row: An open wound of the belly, or a fresh wound in the breastbone | The weight of the body lies on it | Ask the surgeon who made the wound
 row: An unstable pelvis, or a broken thigh bone | The ends of the bone move, and they bleed | Hold them first, for example with a frame from the outside
-row: High pressure inside the skull | When the head is turned, the blood leaves it less easily | With a sensor in the skull, and with the head higher than the heart, it can be tried
+row: High intracranial pressure (ICP) | When the head is turned, the blood leaves it less easily | With a sensor in the skull, and with the head higher than the heart, it can be tried
 row: Rheumatoid arthritis of the upper neck | The two highest bones of the spine can slip when the head is turned | First a stiff collar
 row: <b>A blood pressure that cannot be held</b> | It often falls for some minutes during the turn | First treat the reason. This is the problem of this man
-num: 11 to 16 mmHg | is how the pressure inside the skull rose on the belly in patients with a brain injury, and it went back afterward. Treatment usually begins above 22. | In a few patients it rose much more. So this is possible only with a sensor in the skull. | proneicp26
+num: 11 to 16 mmHg | is how the ICP rose on the belly in patients with a brain injury, and it went back afterward. Treatment usually begins above 22. | In a few patients it rose much more. So this is possible only with a sensor in the skull. | proneicp26
 
 ## What is no reason to wait | x:turn/slide=A heavy man, moved with a sheet, 3D
 And these are the worries that you will hear most often.
 table: The worry | What we know
 row: "He is too heavy" | Very heavy people gain even more. In 33 patients with a BMI of 35 or more, the P/F ratio rose from 118 to 222. In 33 slim patients it rose from 113 to 174. Problems were equally frequent [pronebmi13]
-row: "He needs norepinephrine" | So did 72 of 100 patients who were turned in the PROSEVA study. Their mean pressure only had to be 65 or more [prone20]
+row: "He needs norepinephrine" | So did 72 of 100 patients who were turned in the PROSEVA study. Their mean arterial pressure (MAP) only had to be 65 mmHg or more [prone20]
 row: "She is pregnant" | 16 women were turned when they were about 27 weeks pregnant. Their P/F ratio rose by three quarters, and in the day after the turn no child had to be born in a hurry [pronepreg22]. The belly has to hang free, and the heartbeat of the child is watched
 row: "He has drains, or a kidney machine" | For a team with practice this is no reason [prone26]
 row: "She had an operation last week" | Not in itself. Ask the surgeon, and do not guess [prone26]
@@ -2995,15 +2995,15 @@ A man fell from a roof. A bone in his neck is broken, and the operation is plann
 *2 Here the blood pressure is not the problem. Look at his neck.
 *3 One more helper does not make a broken neck stable.
 *4 Better settings help his lungs, but they do not answer the question about his neck.
-A woman with a mean pressure of 52. The norepinephrine has been raised three times in this hour => First the blood pressure, then the turn
+A woman with a mean arterial pressure (MAP) of 52 mmHg. The norepinephrine has been raised three times in this hour => First the blood pressure, then the turn
 + She has nothing left to lose when the pressure falls for some minutes. Find out what makes it fall, treat this, and turn her then.
 *1 Nothing speaks of an injury of her spine.
 *3 She would be on the bed in the wrong moment. Look at the pressure, and at how it has changed within an hour.
 *4 Her ventilator may be set perfectly. What is failing at this moment is something else.
-A man with a BMI of 45. Mean pressure 78, 70% oxygen, PEEP 12, small breaths since yesterday => The turn now, with one or two more helpers
+A man with a BMI of 45. Mean arterial pressure (MAP) 78 mmHg, 70% oxygen, PEEP 12, small breaths since yesterday => The turn now, with one or two more helpers
 + All four answers are yes. His weight is a question of hands, not a reason to wait.
 *1 His spine is healthy. Here nobody has to operate first.
-*2 A mean pressure of 78 is good.
+*2 A mean arterial pressure (MAP) of 78 mmHg is good.
 *4 His settings have been right since yesterday. This has been done already.
 A woman who got her tube 40 minutes ago. Breaths of 10 mL for each kilogram, PEEP 5, 60% oxygen => First better settings, then look again
 + Smaller breaths and a PEEP that fits come first. Some patients are far above 150 a few hours later. If she is not, she is turned today.
@@ -3012,10 +3012,10 @@ A woman who got her tube 40 minutes ago. Breaths of 10 mL for each kilogram, PEE
 *3 It is too early for this step. Look at the size of her breaths.
 # First make him safe
 ## 63 is too low for a turn | x:vent/acp=His blood pressure this morning
-One of the four answers was yes, and still something is missing. Look at the table of the last chapter: "a blood pressure that cannot be held". The number that counts here is the mean pressure. It is the average pressure that pushes the blood through his organs, all the time, in every beat and between the beats.
-sum: Mean pressure | (84 + 2 × 52) ÷ 3 = 63 mmHg | The lower number counts twice, because the heart rests longer than it squeezes. The goal is at least 65.
+One of the four answers was yes, and still something is missing. Look at the table of the last chapter: "a blood pressure that cannot be held". The number that counts here is the mean arterial pressure (MAP). It is the average pressure that pushes the blood through his organs, all the time, in every beat and between the beats.
+sum: Mean arterial pressure (MAP) | (84 + 2 × 52) ÷ 3 = 63 mmHg | The diastolic pressure (the lower number) counts twice, because the heart rests longer than it squeezes. The goal is at least 65 mmHg.
 A turn costs pressure for some minutes. The sleep medicine is raised, the large veins are bent, and the heart has to get used to a new position. Somebody who starts at 80 does not notice this. He starts at 63, and he has nothing to give away.
-num: 65 or more | was the mean pressure that a patient had to have before the turn in the PROSEVA study, with or without medicine. | So this is not a rule against patients in shock. It only says: first hold the pressure, then turn. | prone20
+num: 65 mmHg or more | was the MAP that a patient had to have before the turn in the PROSEVA study, with or without medicine. | So this is not a rule against patients in shock. It only says: first hold the pressure, then turn. | prone20
 num: 10 of 100 | is how often a low blood pressure was reported on the belly, in a review of 28 studies. | So it is not rare, even in patients who were steady before. | proneharm21
 
 ## Empty, or blocked? | lungs/pe-organ/3=A blocked way: here by a clot;lungs/vent-peep/2=A blocked way: here by too much pressure
@@ -3033,7 +3033,7 @@ err: "His pressure is low, so let us give a liter of fluid" | His right heart is
 The team lowers the PEEP from 18 to 12, two steps down with a look at the monitor after each. Open the two pictures one after the other, and compare the numbers.
 table: The number | PEEP 18 | PEEP 12 | What it means
 row: Blood pressure | 85/50 | 102/60 | More blood gets through the lungs to the left heart
-row: Mean pressure | 62 | 74 | Now he has something to give away
+row: Mean arterial pressure (MAP) | 62 | 74 | Now he has something to give away
 row: Plateau | 33 | 26 | His open air sacs are no longer stretched too far
 row: Carbon dioxide in the blood | 71 | 53 | Blood runs again past sacs that had air but no blood
 row: Finger | 89% | 89% | Nothing is lost
@@ -3047,10 +3047,10 @@ Before the turn you look at three things:
 - <b>Is the syringe or the bag full?</b> If it runs empty in the middle of the turn, his pressure falls within a minute or two, and all hands are busy.
 - <b>Which line does it run through?</b> Mark this line. It must not be bent, pulled, or closed.
 - <b>Who can raise the dose?</b> One person stands at the pump and does nothing else, or the person at the head says clearly when it is needed.
-err: Waiting until he needs no norepinephrine at all | It may take days until then, and he spends all of them on his back. | A steady dose and a mean pressure of 65 or more are enough.
+err: Waiting until he needs no norepinephrine at all | It may take days until then, and he spends all of them on his back. | A steady dose and a mean arterial pressure (MAP) of 65 mmHg or more are enough.
 
-? The PEEP is at 12 now. The blood pressure has been 102/60 for an hour with the same dose of norepinephrine, and the finger shows 89% with 80% oxygen. When do you turn him? | First make him safe | x:vent/acpdown
-+ Now: his mean pressure is 74, and it is steady || He has what he was missing this morning. Each further hour on his back is another hour in which his lungs are injured.
+? The PEEP is at 12 now. The blood pressure has been 102/60 for an hour with the same dose of norepinephrine, and the finger shows 89% with 80% oxygen. The goal for his mean arterial pressure (MAP) was 65 mmHg or more. When do you turn him? | First make him safe | x:vent/acpdown
++ Now: his MAP is 74 mmHg, and it is steady || He has what he was missing this morning. Each further hour on his back is another hour in which his lungs are injured.
 - When the finger shows 94% on his back || Turn this around. The 89% is one of the reasons why he needs the belly position. On his back he has no way to get to 94%.
 - Tomorrow morning, if the pressure is still steady || One hour with a steady pressure is enough to begin. In the study that saved lives, patients were turned as early as possible.
 - When he can do without norepinephrine || Most of the patients who were turned in the large study needed such a medicine. What counts is the pressure, not how it is held.
@@ -3258,7 +3258,7 @@ row: Blood pressure | 102/60 | 107/64 | The right heart has an easier way
 row: Pulse | 115 | 103 | The heart does not have to hurry so much
 Now you can take something back. The order matters:
 - <b>First the oxygen.</b> Turn it down in steps, until the finger rests between 92 and 96%. At 97% you would not notice if his lungs got worse. And pure oxygen for days harms the lung itself.
-- <b>Then the norepinephrine</b>, as far as the mean pressure stays at 65 or more.
+- <b>Then the norepinephrine</b>, as far as the mean arterial pressure (MAP) stays at 65 mmHg or more.
 - <b>The PEEP last</b>, and only after some hours. It holds open what the turn has opened.
 why: On the belly the front of his chest lies on the mattress and cannot move. The back of the chest is stiff by nature. So the whole chest becomes harder to fill, and you would expect a higher plateau. When it stays the same or falls, the lung must have become softer. It has opened [prone20].
 
@@ -3377,7 +3377,7 @@ The curve of the artery goes flat. The carbon dioxide falls. You feel no pulse a
 You have learned to press on the breastbone of a person who lies on the back. He lies on his belly. He has a tube in his windpipe, so he goes on getting air. Then you do not lose a minute with the turn. <b>You press on his back, at once.</b>
 why: The heart lies between the breastbone and the spine. It is squeezed when these two come closer to each other, and it does not matter from which side you push. The mattress below him has to be hard. Most air mattresses have a handle or a button that lets the air out within seconds. Find it today, not on that night.
 how: Call for help, and look at the clock ; Feel for the lower tips of the two shoulder blades, and go to the middle between them ; Put the heel of your hand onto the spine there, or up to two vertebrae lower ; Stand on a step, with straight arms: 5 to 6 cm deep, 100 to 120 times a minute, and let the chest come up each time ; Somebody else pushes a firm cushion or a fist under the breastbone, if it can be reached ; The ventilator stays on, with 100% oxygen
-num: 72 against 48 mmHg | was the upper pressure that compressions made in the same people on the belly, and on the back. In a second study it was 79 against 55. | Only 17 people took part, and all of them had already died. So we know that it moves blood. Nobody knows yet if more people live. | pronecpr21
+num: 72 against 48 mmHg | was the systolic pressure (the upper number) that compressions made in the same people on the belly, and on the back. In a second study it was 79 against 55. | Only 17 people took part, and all of them had already died. So we know that it moves blood. Nobody knows yet if more people live. | pronecpr21
 num: The 8th to 9th vertebra of the chest | is the best point to press, measured in pictures of a scanner. It lies just below the tips of the shoulder blades. | So go a little lower than your first idea tells you. Between the shoulder blades you are too high. | pronecpr25
 h: How do you know that it works?
 He still has a line in his artery, and carbon dioxide is still measured. Few patients can show you so clearly whether your hands move blood. If both numbers stay low although you press well, he has to be turned onto his back [cprsite20]. Otherwise you go on, until enough people are there to turn him quickly.
@@ -3537,7 +3537,7 @@ How to call, in four sentences: who the patient is and since when the tube is in
 - Not at all: the ratio has risen, so the belly position works for her || Perhaps you are right. But 88 is still in the most severe group, after only one hour.
 
 # All together | -
-? Before the turn a man has a mean pressure of 58. His neck veins are flat, and he has lost a lot of fluid with a high fever. What helps him most? | All together | x:turn/back
+? Before the turn a man has a mean arterial pressure (MAP) of 58 mmHg. His neck veins are flat, and he has lost a lot of fluid with a high fever. What helps him most? | All together | x:turn/back
 + Fluid first, and then you look at his pressure again || Flat veins and a loss of fluid: his heart is empty. This is the opposite of the man with the full neck veins, who would have been harmed by it.
 - A lower PEEP, because the lungs squeeze his vessels || This helped the man with the full neck veins. Look at the neck of this one.
 - No treatment, because the turn itself will raise it || During the turn the pressure tends to fall. Somebody who starts at 58 has nothing to give away.
@@ -3559,7 +3559,7 @@ How to call, in four sentences: who the patient is and since when the tube is in
 - <b>Why:</b> on the back the larger half of the lungs is pressed flat, and the blood runs past it in vain. On the belly it opens, and all air sacs share the load.
 - <b>Who:</b> a breathing tube, ARDS, and a P/F ratio below 150 although the settings are right. One of six such patients lives because of it.
 - <b>When:</b> on the first day on which this is true. Not as the last resort.
-- <b>First:</b> a mean pressure of 65 or more. If the neck veins are full, take the pressure of the ventilator away before you give fluid.
+- <b>First:</b> a mean arterial pressure (MAP) of 65 mmHg or more. If the neck veins are full, take the pressure of the ventilator away before you give fluid.
 - <b>The turn:</b> five people, one voice. To the far edge, onto the side toward the ventilator, stop, onto the belly, check, and only then let go.
 - <b>The hours:</b> at least 16. Every few hours the other cheek and the other arm. Eyes covered, no arm above the shoulder.
 - <b>If the tube is out:</b> back onto the back at once.

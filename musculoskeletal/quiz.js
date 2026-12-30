@@ -3,7 +3,7 @@
 // a reason after every pick (../deal.js QPICK), scores by track and body region, and retry of missed questions.
 import * as C from './core.js?v=800';
 import * as FX from './fx.js?v=800';
-import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=800';
+import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=830';
 import {INFO} from './anatomy.js?v=800';
 import {STRUCT} from './struct.js?v=800';
 import {BANK} from './quizbank.js?v=800';

@@ -1,0 +1,3 @@
+# g.sh PMCID 'regex' [n] : context windows from the PMC full text
+f=tools/cellview/deeper/check/.cache/pmc/$1.txt; [ -s $f ] || { curl -s "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=${1#PMC}&rettype=xml" | sed 's/<xref[^>]*>[^<]*<\/xref>//g;s/<[^>]*>/ /g;s/&#x2009;\|&#xa0;\|&#x202f;/ /g;s/&#x2265;/>=/g;s/&#x2264;/<=/g;s/&#x2013;\|&#x2212;/-/g;s/&#xb5;\|&#x3bc;/mc/g;s/&lt;/</g;s/&gt;/>/g' | python3 tools/cellview/deeper/check/norm.py > $f; sleep .4; }
+h=$(grep -oiP ".{0,${4:-110}}($2).{0,${4:-110}}" $f | head -${3:-2}); [ -n "$h" ] && echo "$h" | sed "s/^/  + /" || echo "  - NO HIT ($1, $(wc -c < $f) bytes): $2"

@@ -11,7 +11,7 @@ num: Skin pressed by a board or a collar can start to break down within 2 hours.
 err: Forcing a stiff, bent neck straight, as in ankylosing spondylitis. Support it the way it is.
 src: Joint position statement on spinal motion restriction | https://pubmed.ncbi.nlm.nih.gov/30091939/
 
-=== /MAP goal|mean arterial pressure at least 75|blood pressure support for the cord|\bMAP (85|75|of at least)/i | on: /cord|spine|spinal|cervical|\bC[1-7]\b|\bT\d|\bL\d|burst|facet|teardrop|fracture|dislocat|syndrome|tetra|para/i | name: the blood pressure goal for the spinal cord
+=== /MAP goal|mean arterial pressure (\(MAP\) )?at least 75|blood pressure support for the cord|\bMAP (85|75|of at least)/i | on: /cord|spine|spinal|cervical|\bC[1-7]\b|\bT\d|\bL\d|burst|facet|teardrop|fracture|dislocat|syndrome|tetra|para/i | name: the blood pressure goal for the spinal cord
 why: The first blow is over in a second. In the hours after it the cord swells and gets less blood, and more cells die. The injured cord can no longer hold its own flow steady, so it depends on the pressure you give it.
 how: Arterial line and urinary catheter.
 how: Low pressure after an injury is bleeding until proved otherwise. Shock from the cord itself is warm, with a slow pulse.
