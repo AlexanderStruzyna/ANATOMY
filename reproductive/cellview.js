@@ -998,7 +998,7 @@
   }
 
   // ---------- panel ----------
-  const css = `#cvpan{position:fixed;z-index:9996;left:70px;top:56px;width:min(760px,calc(100vw - 20px));height:min(640px,calc(100vh - 70px));height:min(640px,calc(100dvh - 70px));
+  const css = `#cvpan{position:fixed;z-index:9996;left:70px;top:56px;width:min(calc(100vw - 20px),clamp(760px,calc(100vw - 420px),1080px));height:min(640px,calc(100vh - 70px));height:min(640px,calc(100dvh - 70px));
 min-width:280px;min-height:300px;max-width:calc(100vw - 8px);max-height:calc(100vh - 8px);display:none;flex-direction:column;background:rgba(9,14,20,.98);color:#e6eef4;
 border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6);font:14px/1.45 system-ui,-apple-system,sans-serif;overflow:hidden;resize:both}
 #cvpan.on{display:flex}
@@ -1019,13 +1019,15 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #cvpan .nar{padding:8px 11px 11px;overflow-y:auto;max-height:34%;flex:none;border-top:1px solid #1e2d38;overscroll-behavior:contain}
 #cvpan .nar .cap.on{display:flex;flex-direction:column;gap:2px;font-weight:600;background:rgba(5,10,14,.7);border-left:3px solid #3a5566;border-radius:4px;padding:6px 9px;margin:0 0 8px}
 #cvpan .nar b{color:#7fd6e8;font-size:15px}#cvpan .nar p{margin:4px 0 0}
-#cvpan .nar .txd{margin-top:6px;background:#12301e;border-left:3px solid #5fd08a;padding:5px 8px;border-radius:4px}
+#cvpan .nar .pa{margin:0 0 9px}#cvpan .nar table{width:100%;border-collapse:collapse;margin:2px 0 11px;font-size:.95em;line-height:1.35}#cvpan .nar th,#cvpan .nar td{text-align:left;vertical-align:top;padding:5px 8px 5px 0;border-bottom:1px solid #2a3d4a;font-weight:400;overflow-wrap:break-word}#cvpan .nar thead th{color:#9fb3c2;font-size:.92em;border-bottom-color:#4a6272}#cvpan .nar tbody th{font-weight:600;color:#f0f6fa}
+@media(min-width:1000px){#cvpan.side:not(.winbig){display:none;grid-template-columns:minmax(0,1fr) minmax(300px,39%);grid-template-rows:auto minmax(0,1fr) auto}#cvpan.side.on:not(.winbig){display:grid}#cvpan.side:not(.winbig)>.hd{grid-column:1/3}#cvpan.side:not(.winbig)>.cvw{grid-column:1;grid-row:2;min-height:0}#cvpan.side:not(.winbig)>.ctl{grid-column:1;grid-row:3}#cvpan.side:not(.winbig)>.nar{grid-column:2;grid-row:2/4;max-height:none;min-height:0;border-top:0;border-left:1px solid #1e2d38}}
+#cvpan .nar .txd{margin:0 0 12px;background:#12301e;border-left:3px solid #5fd08a;padding:5px 8px;border-radius:4px}
 #cvpan .nar .ctx{font-size:12px;color:#9fb3c2;margin-top:6px}
 #cvpan .grip{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#3a5566 50%,#3a5566 60%,transparent 60%,transparent 70%,#3a5566 70%,#3a5566 80%,transparent 80%)}
 .cvchip{display:block;width:max-content;max-width:100%;margin:4px 4px 2px 0;background:#10202a;color:#e6eef4;border:1px solid #5fd08a;border-radius:14px;padding:3px 10px;font:600 12.5px system-ui,sans-serif;cursor:pointer}
 .cvchip:hover{background:#173d26}
 .sdock button.cv,.studyrow button.cv{border-color:#5fd08a}.sdock button.cv:hover,.studyrow button.cv:hover{background:#173d26}
-@media(max-width:600px){#cvpan{left:4px!important;right:4px;width:auto!important;top:auto!important;bottom:4px;height:min(80vh,640px)!important;height:min(80dvh,640px)!important;resize:none}
+@media(max-width:600px){#cvpan{left:4px!important;right:4px;width:auto!important;top:auto!important;bottom:4px;height:min(92vh,860px)!important;height:min(92dvh,860px)!important;resize:none}
 #cvpan .cvw{flex:none;aspect-ratio:var(--cva,5/3);min-height:0}#cvpan>.zm{position:static;flex-wrap:wrap;padding:7px 9px 0;flex:none}#cvpan>.zm:empty{display:none}#cvpan:not(.winbig) .hd{flex-wrap:wrap}#cvpan:not(.winbig) .hd select{order:9;flex:1 1 100%}#cvpan:not(.winbig) .hd .x{margin-left:auto}#cvpan .nar{max-height:none;flex:1 1 auto}#cvpan button{padding:6px 9px}}`;
 
   let pan, cv, ctx, G, cur = null, step = 0, sv = [], txOn = false, txv = 0, play = false, playT = 0, raf = 0, t0 = performance.now(), tPrev = 0, ctxHit = '';
@@ -1056,7 +1058,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     pan.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(step + 1); else if (e.key === 'ArrowLeft') go(step - 1); else if (e.key === 'Escape') close(); });
     if (window.DrawView) { zoom = window.DrawView.attach(cv, W, H); window.DrawView.on.push(size); }
     cv.addEventListener('click', () => { if (!zoom || zoom.tap()) go(step + 1); });
-    drag(); new ResizeObserver(size).observe(q('.cvw'));
+    drag(); new ResizeObserver(size).observe(q('.cvw')); new ResizeObserver(() => pan.classList.toggle('side', pan.clientWidth >= 820)).observe(pan);
     document.addEventListener('visibilitychange', () => { if (!document.hidden && pan.classList.contains('on')) loop(); });
   }
   let zoom = null;
@@ -1094,10 +1096,13 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     tb.hidden = !s.tx; tb.disabled = !txAvail; if (s.tx) { tb.textContent = txOn ? '✓ ' + s.tx.on : s.tx.on; tb.classList.toggle('on', txOn); tb.title = txAvail ? 'Switch the treatment on or off and watch the cells react' : 'Available from step ' + (s.tx.at + 1); }
     const zm = q('.zm'); zm.innerHTML = '';
     for (const [k, lab] of [['zout', '− Zoom out'], ['zin', '+ Zoom in']]) if (s[k] && byId(s[k])) { const b = document.createElement('button'); b.type = 'button'; b.textContent = lab + ': ' + byId(s[k]).lv; b.title = byId(s[k]).title; b.onclick = () => load(s[k]); zm.appendChild(b); }
-    const st = s.steps[step];
-    q('.nar').innerHTML = `<div class="cap"></div><b>${step + 1}/${s.steps.length} · ${esc(st.t)}</b><p>${st.d}</p>` + (s.tx && txOn ? `<div class="txd"><b style="color:#7fe0a0;font-size:13.5px">${esc(s.tx.on)}:</b> ${s.tx.d}</div>` : '') +
-      (Array.isArray(s.src) ? `<div class="ctx">Key facts checked against: ${s.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener" style="color:#8ad0e8">${esc(n)}</a>`).join('; ')}</div>` : step === 0 && s.src ? `<div class="ctx">${esc(s.src)}</div>` : '');
+    const st = s.steps[step]; q('.nar').scrollTop = 0;
+    q('.nar').innerHTML = '<div class="cap"></div>' + (s.tx && txOn ? `<div class="txd"><b style="color:#7fe0a0;font-size:13.5px">${esc(s.tx.on)}</b>${paras(s.tx.d)}</div>` : '') + `<b>${step + 1}/${s.steps.length} · ${esc(st.t)}</b><div style="margin-top:5px">${paras(st.d)}</div>`  +
+      (Array.isArray(s.src) ? `<div class="ctx">Key facts checked against: ${s.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener" style="color:#8ad0e8">${esc(n)}</a>`).join('; ')}</div>` : step === 0 && s.src ? `<div class="ctx">${esc(s.src)}</div>` : '') +
+      (s.unc ? `<div class="ctx" style="color:#e8c98a">Not yet checked against a source: ${esc(s.unc)}.</div>` : '');
   }
+  // the words in short paragraphs; tables stay as they are
+  const paras = d => d.split(/(<table.*?<\/table>)/).map(x => /^<table/.test(x) ? x : x.split(/<br>/).filter(t => t.trim()).map(t => `<div class="pa">${t}</div>`).join('')).join('');
   function loop() {
     cancelAnimationFrame(raf);
     const fr = now => {
@@ -1105,7 +1110,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
       const dt = Math.min(.05, (now - (tPrev || now)) / 1000); tPrev = now;
       for (let i = 0; i < sv.length; i++) sv[i] += ((i <= step ? 1 : 0) - sv[i]) * Math.min(1, dt * 2.6);
       txv += ((txOn ? 1 : 0) - txv) * Math.min(1, dt * 1.6);
-      if (play) { playT += dt; if (playT > 7.5) { if (step < cur.steps.length - 1) go(step + 1); else { play = false; const b = pan.querySelector('.pl'); b.classList.remove('on'); b.textContent = '▶ Auto'; } } }
+      if (play) { playT += dt; if (playT > Math.min(30, 7.5 + cur.steps[step].d.length / 80)) { if (step < cur.steps.length - 1) go(step + 1); else { play = false; const b = pan.querySelector('.pl'); b.classList.remove('on'); b.textContent = '▶ Auto'; } } }
       draw((now - t0) / 1000); raf = requestAnimationFrame(fr);
     };
     tPrev = 0; raf = requestAnimationFrame(fr);

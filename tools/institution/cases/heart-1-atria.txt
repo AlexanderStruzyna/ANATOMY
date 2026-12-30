@@ -1,0 +1,248 @@
+=== heart:holiday | 18
+# The morning after
+@patient
+
+## What his numbers tell you | x:leads/holiday-II-V1=His EKG, all 12 leads
+A racing heart looks alarming on a screen. Before you act, ask a simple question: what does this heart still manage to do?
+table: What you see | What it tells you
+row: Pulse 138, without any pattern | The upper chambers of his heart have lost their leader. The lower chambers beat whenever a signal happens to get through
+row: Pressure 122/74 | The heart still moves enough blood. This number gives you time
+row: Oxygen 97%, clear lungs | No water has backed up into his lungs
+row: He is awake, and his chest does not hurt | His brain and his heart muscle get what they need
+row: Potassium 3.4 mEq/L, magnesium 1.6 mg/dL | Both stand at the lower edge. They are part of the cause, and you can correct them today
+why: Nothing in this table shows danger. The rhythm is wrong, but he is not in trouble. This is the most important decision of the morning: nobody has to hurry, and nobody has to shock him.
+
+? His pulse is 138 and completely irregular. Which finding tells you best that there is time? | First look | x:ekg/af-pulse
++ He talks to you, his skin is warm, and his pressure is 122/74 || The person and the pressure show whether enough blood arrives. Both are good, so you can think first and act later.
+- His rhythm is called atrial fibrillation, and this is always harmless || The name of a rhythm does not tell you how a person is. The same rhythm can put a weak heart into shock.
+- He is only 32 years old, and young hearts cannot fail || A young heart has more in reserve. But age alone is no proof: you have to look at what the heart does right now.
+- His watch showed 138, and not more than 150 || No single number of beats separates safe from dangerous. What counts is whether blood still reaches the brain and the skin.
+
+# How the rhythm is lost
+## Three nights of drinking, hardly any sleep | x:mol/b1ar-2~norepi=Adrenaline at a heart cell, 3D
+Alcohol calms the brain, but the heart sees something else. While he drinks, and even more while the alcohol leaves his body again, his nerves pour out adrenaline. The same happens to a body that has not slept.
+Adrenaline docks onto the cells of the heart and tells them: beat faster, beat harder, be ready to fire. That is useful when you run away from a dog. For a heart at rest it is noise.
+At the beer festival in Munich, researchers recorded the EKG of 3,028 visitors. The more alcohol they had in their breath, the more often the heart was too fast or out of rhythm [beer17].
+
+## Water, potassium and magnesium go down the drain | blood/kshift/0=Where potassium lives, 3D
+Alcohol tells the kidneys to let go of water. That is why one has to run to the toilet all evening, and why he wakes up with a dry mouth. With the water, potassium and magnesium leave the body too.
+A heart cell is a small battery. It keeps much potassium inside and little outside. A pump in its wall does this work, and the pump needs magnesium.
+why: When both run low, the battery is no longer steady. Cells that should wait for an order begin to fire alone.
+
+## The cells of the atria rest for a shorter time | x:ekg/pac-step2=Any cell of the atria can start a beat, 3D
+After each beat a heart cell has to rest for a moment. While it rests, no new wave can run through it. This rest protects the heart: a stray spark finds only closed doors, and it dies.
+Alcohol makes this rest shorter. In a trial 100 people got either alcohol or plain fluid into a vein, up to the level at which nobody may drive any more. With alcohol the muscle around the lung veins was ready again 12 thousandths of a second earlier [alcrest21].
+why: This sounds like nothing. But a wave can only turn around and run back if it meets cells that are awake again. The shorter the rest, the more often it finds an open door.
+
+## On Monday morning one spark finds an open door | x:ekg/af-step3=One burst is enough, 3D
+Now everything comes together: nerves on edge, unsteady batteries, and doors that open too early. A few cells at the mouth of a lung vein fire a short burst.
+The wave runs into muscle that is partly awake and partly still at rest. It splits, turns around and splits again. After a second dozens of small waves chase each other through both atria, and nobody leads any more. This is <b>atrial fibrillation</b>.
+In him it is often called <b>holiday heart</b>, because so many people come with it after a weekend or a feast.
+
+## His pulse stumbles, 138 times a minute | x:ekg/afrvr-step1=The door lets too many through, 3D
+Between the upper and the lower chambers stands one door, the AV node. The small waves hit it from all sides. It lets through what it can, and the gaps follow no pattern.
+This explains what he feels. After a very short gap the heart is half empty, and the beat is weak. After a longer gap it is full, and he feels a thump in his chest. When several weak beats follow each other, he gets light-headed.
+tip: Lay two fingers on his wrist and listen to his heart at the same time. You will hear more beats than you feel.
+
+>> Put his weekend in the right order | How it happens | x:ekg/nsr-ask
+
+? Why does this rhythm need so little to start after three nights like his? | How it happens | x:ekg/nsr-ask
++ His atrial cells rest for a shorter time, so a stray beat finds a way || One early beat happens to nearly everybody. It turns into fibrillation only when it meets cells that are awake too soon, and alcohol does exactly that.
+- Alcohol has scarred his atria, so the waves run around the scars || Scars need years of heavy drinking, high pressure or illness. His heart is healthy, and in a few days it will show no trace.
+- Alcohol has thinned his blood, so his heart runs empty and races || The blood is a little thicker rather than thinner, because water is missing. That makes a pulse fast, but it stays regular.
+- Alcohol has blocked the AV node, so the atria run on alone || If this door were closed, his pulse would be slow. It is wide open, and that is why you count 138.
+
+# Look for a second reason
+## What you check, and why | g3p=His strip;g3=His heart, 3D
+Alcohol explains a lot. But the first attack of a life is also the chance to find another cause, because some of them are easy to treat.
+find: Potassium 3.4 mEq/L, magnesium 1.6 mg/dL | Both at the lower edge | Lost with the water, and with three days of drinks in place of food. Low values keep the attack going, so this is the first thing to correct.
+find: Thyroid hormone (TSH) | Normal | Too much thyroid hormone drives the heart day and night and can bring on this rhythm at any age. One blood test rules it out.
+find: Troponin | Normal | No heart muscle has died. You ask for it because a racing heart can hide a heart attack, or cause one in a narrowed artery.
+find: Drug test | Negative | Cocaine and amphetamine do to the heart what adrenaline does, only stronger. Ask without judging, or you will not get an honest answer.
+find: Ultrasound of the heart | Healthy valves, normal size | This is good news for the future. A stretched atrium or a sick valve would make new attacks very likely.
+find: EKG between the attacks | No sign of an extra wire | An inborn extra wire between atria and ventricles would change the treatment completely: then medicines that slow the AV node are dangerous.
+
+@alike What else makes a young heart race? | x:leads/holiday-II-V1=His EKG, all 12 leads
+dx: Fast sinus rhythm after a hangover | Fast but regular, with the same small P wave before every beat, and it slows down while he rests | The normal pacemaker is only driven by thirst, fear and too little sleep
+dx: A short circuit at the AV node | It starts from one beat to the next and is as regular as a clock, 150 to 250 a minute | The wave runs in one small circle, so every lap takes the same time
+dx: Atrial flutter | Regular, often close to 150, and the line between the beats looks like the teeth of a saw | One large wave runs around the right atrium, and every second lap gets through
+dx: ! Fibrillation with an extra wire | Irregular as well, but often over 200, and the beats are wide and change their shape | The extra wire has no brake, so the waves of the atria reach the ventricles unfiltered
+dx: ! Cocaine or amphetamine | Wide pupils, sweat, high pressure, sometimes chest pain | The drug keeps adrenaline at the cells and can close a coronary artery
+settle: No P waves, and gaps that follow no pattern at all, in the EKG that you record while he feels it.
+trap: Calling every fast pulse after a party a hangover. A hangover makes a pulse fast, but it does not make it irregular.
+
+# What helps him
+## First give back what is missing | x:mol/nak-4~potassium=Potassium goes back into the cells, 3D
+His heart is healthy and only irritated. So the treatment is quiet: a bed, a monitor, and what the weekend has taken away.
+how: Fluid into a vein or by mouth, a liter over some hours, because he is dry ; Potassium, until the level stands above 4 mEq/L ; Magnesium, 2 grams slowly into a vein: it also makes the AV node a little slower ; A quiet room, food and sleep ; The monitor stays on, so that you see the moment when the rhythm turns
+num: 69 of 100 | people with a new attack whose heart found its rhythm again within 48 hours, only with a slower pulse | They were as well off after four weeks as those who had been shocked at once. So waiting is a treatment, and not neglect | wait19
+num: 25 studies | agree on who gets the rhythm back alone: a first attack, a short one, a normal atrium, no heart disease | He has all four. This is why everybody in the room can be calm | sponta20
+why: Each hour without alcohol makes the rest of the cells longer again. The small waves then run into sleeping muscle and die, one after the other, until the sinus node is the only one left.
+
+## If the racing bothers him: slow the door | x:mol/b1ar-2~blocker=The place a beta blocker takes, 3D
+You do not have to end the fibrillation to make him feel better. It is enough when fewer waves get through the AV node.
+A beta blocker such as metoprolol sits down in the place where adrenaline would dock. The door gets slower, the heart has time to fill, and the thumping fades.
+num: 2.5 to 5 mg | metoprolol slowly into a vein, up to three times | It fits him well, because adrenaline is his problem. In somebody with asthma or a weak heart you would think twice | af23
+num: Under 100 to 110 | the pulse to aim for at rest | It does not have to be 70. Whoever chases a beautiful number gives too much | race10
+warn: Before any medicine that slows the AV node, look at the strip once more: narrow beats, all of the same shape. Wide beats that change their shape mean an extra wire, and then this medicine can kill.
+
+## If it is still there tomorrow | x:ekg/af-step9=Slow the pulse, or bring the rhythm back, 3D
+Most hearts like his turn back within a day. If his does not, the two days are used well: the team ends the attack before a clot can form.
+- <b>A timed shock</b> while he sleeps for a few minutes. It works at once in most people.
+- <b>A medicine for the rhythm</b>, for example flecainide. It is only allowed because his heart is healthy.
+- <b>Note the hour when it began.</b> He woke up with it, so the clock starts at the latest moment when he surely felt well. After 48 hours a shock would first need three weeks of a blood thinner, or a look into the atrium with ultrasound [af23].
+why: Blood stands almost still in a small pouch of the left atrium while the atria quiver. A clot needs time to grow there. A shock makes the atrium squeeze again, and this could push the clot out toward the brain.
+
+## Why he gets no blood thinner for good | heart/af/5=Where a clot would form, 3D
+Everybody with this rhythm needs the same question answered: how high is the risk of a stroke? You count points for things that make clots likely.
+sum: His points | heart failure 0 + high pressure 0 + age 0 + diabetes 0 + stroke 0 + sick arteries 0 = <b>0</b> | With no points at all the pills would cause more bleedings than they prevent strokes.
+A 76-year-old woman with high pressure and diabetes has the same strip and five points. She needs a blood thinner for life. The rhythm is the same, but the people are not.
+err: Starting a blood thinner "just to be safe" | He would carry the risk of bleeding every day, against a danger that is close to zero | Count the points, write them down, and tell him when to count again: when he gets high blood pressure, or when he gets older
+
+? He is comfortable now, and his pulse is 104. It began about six hours ago. His sister, who is with him, asks why you do not simply shock him. What do you say? | Treatment | x:dev/pads
++ His heart will most likely find its rhythm alone by tomorrow || Seven of ten such attacks end within two days with a slower pulse only. A shock needs a short anesthesia, and it stays possible until tomorrow.
+- A shock is not allowed as long as there is alcohol in his blood || Alcohol makes an anesthesia less safe, but it does not forbid a shock. In danger he would get one at once.
+- A shock would damage the muscle of a heart that is this young || A timed shock does not harm the muscle, at any age. The reason to wait is another one.
+- A shock does not work in atrial fibrillation || It works in most people at the first try. Whether he needs it is a different question.
+
+? Twenty hours later his rhythm is normal. Which advice fits him? | Going home | x:leads/normal-II-V1
++ No blood thinner, little or no alcohol, and an EKG if the stumbling comes back || His heart is healthy, and his points are zero. What he can change is the trigger, and what helps the next doctor is a strip of the next attack.
+- A blood thinner for the rest of his life, because the rhythm can come back || It can come back. But without any risk points the pills would do more harm than good.
+- A pacemaker, so that the heart cannot lose its rhythm again || A pacemaker helps a heart that is too slow. It cannot stop waves that start by themselves.
+- No sport for a year, so that the heart can recover || Nothing in his heart has been injured, so there is nothing that has to heal. Moving is good for him.
+
+# Going home
+## What he should know about the next party | x:ekg/pac-step9=What helps against early beats, 3D
+He asks: "Was this just bad luck?" Give him an honest answer with numbers.
+num: 3.6 | is the factor by which the odds of an attack rose in the four hours after two or more drinks | 100 people with this rhythm wore a sensor for alcohol and a recorder for the heart. One drink already doubled the odds. So it is not only the big party | drinks21
+num: 53 instead of 73 of 100 | regular drinkers got the rhythm back within six months, when they stopped, compared with going on | Hardly any medicine does better | abstain20
+table: He asks | You answer
+row: May I ever drink again? | The heart forgives a glass better than a weekend. If attacks come back, none is best
+row: And coffee? | No need to stop. In 100 adults it made no clear difference to early beats from the atria [coffee23]
+row: What do I do when it comes back? | Sit down, drink water, and have an EKG recorded while it lasts. Come at once with chest pain, fainting or short breath
+row: Do I need more tests? | His blood values once more in two weeks, and his blood pressure at every visit
+
+# Remember
+## What to take with you | x:leads/normal-II-V1=His EKG a day later
+- <b>Look at the person first.</b> Awake, warm, good pressure: there is time.
+- <b>Alcohol shortens the rest of the atrial cells.</b> A healthy heart can fibrillate after a few nights.
+- <b>Potassium, magnesium, water, sleep.</b> Most first attacks end within two days.
+- <b>Note the hour of the start.</b> It decides whether a shock is simple or needs preparation.
+- <b>No risk points, no blood thinner for good.</b> Count again when he gets older or ill.
+
+=== heart:afrvr | 20
+# Two in the morning
+@patient
+
+## What her numbers tell you | x:leads/afrvr-II-V1=Her EKG, all 12 leads
+Her pulse is fast, and her pressure is low. The question is which of the two causes the other, because the treatment depends on it.
+table: What you see | What it tells you
+row: Pulse 142, no pattern | Each beat gets about 0.4 seconds. That is too short for the heart to fill
+row: Blood pressure 98/66 mmHg | Every beat pushes out a smaller portion of blood. The low pressure is the result of the fast pulse
+row: Oxygen 98%, clear lungs, no swollen legs | No water has backed up. Her heart muscle itself has not failed
+row: She is awake and answers | Her brain still gets enough blood. There is time for medicine
+row: Troponin slightly raised | The heart works hard and gets little pause to feed itself. This is strain, and not a closed artery
+why: The left ventricle was measured, too. It pushes out 55% of its blood with each beat. This number is the ejection fraction (EF), and 55% is normal. So you may treat the fast pulse as the problem, and you may use a medicine that would be forbidden in a weak heart.
+
+? Her blood pressure is 98/66 mmHg. Why should it rise when you slow her heart? | First look | x:ekg/afrvr-ask
++ The pauses get longer, so each beat is fuller and pushes out more || Pressure comes from beats that are full. At 142 a minute many of hers are half empty.
+- The heart then needs less oxygen, and the vessels become tighter || It does need less oxygen. But that does not tighten the vessels, and it is not what brings the pressure back.
+- The atria start to squeeze again as soon as the pulse is under 100 || They go on quivering. Slowing the pulse does not give her the normal rhythm back.
+- The medicine for this purpose raises the pressure by itself || The medicines that slow the AV node lower the pressure rather than raise it. The gain comes from the heart, not from the drug.
+
+# Why at night, why her
+## Her atria have become wide and stiff | heart/af/2=Stretched, scarred muscle splits a wave
+For twenty years her left ventricle has pumped against high pressure. Its wall has become thick and stiff. To fill such a stiff chamber, the left atrium has to push harder, and in the end it stretches. Hers measures 4.6 cm, and up to about 4 cm is normal.
+Stretched muscle heals with thin threads of scar between the cells. A wave that should run straight through now has to take detours.
+why: In a young, healthy atrium a stray wave dies because it meets sleeping muscle everywhere. In a wide atrium with detours it always finds a place that is awake again. This is why the same spark does nothing in her granddaughter.
+
+## Her breathing stops many times each night | g1p@lungs:osa=The throat closes in sleep
+While she sleeps, the walls of her throat fall together. She pulls, but no air comes in. Three things then hit her heart at the same time.
+- <b>Suction.</b> She pulls against a closed throat. The pull inside her chest stretches the thin walls of the atria.
+- <b>Lack of oxygen.</b> The number falls, and the muscle gets unsteady.
+- <b>An alarm.</b> After half a minute the brain wakes her for a moment, with a wave of adrenaline.
+why: This explains the hour. Her heart did not start to race although she was asleep, but because she was asleep.
+
+## Two glasses of wine finish the job | x:ekg/pac-step2=Any cell of the atria can start a beat, 3D
+Wine in the evening makes the throat more slack, so the pauses last longer. It also lets the cells of the atria wake up sooner after each beat.
+None of these things alone would have been enough: not the years of pressure, not the wine, not the snoring. Together they were enough at two in the morning.
+
+## A spark from a lung vein, and the order is gone | x:ekg/af-step2=How the attack starts, 3D
+The veins that bring blood from the lungs open into the left atrium. A sleeve of heart muscle reaches into them, and exactly there most attacks begin. A few early beats run into her wide atrium, split at the scars, and become many small waves.
+From now on the atria only quiver. They no longer push the last portion of blood into the ventricles. A stiff heart like hers depends on this portion more than others do: up to a quarter of the blood of each beat can be missing.
+
+## Some beats never reach her wrist | x:ekg/afrvr-step4=Count at the heart and at the wrist, 3D
+Listen to her heart with the stethoscope, and feel her pulse with the other hand. You count 142 beats at the heart, but fewer at the wrist.
+When two beats follow each other very closely, the second one finds a ventricle that has hardly any blood in it. It squeezes, the valves close, you hear it, but nothing reaches the arm. The difference between both counts is called the <b>pulse deficit</b>.
+warn: A finger clip or a blood pressure cuff counts only the beats that arrive. It can show 104 while her heart beats 142 times. Trust the EKG.
+
+>> Put the story of her night in the right order | How it happens | x:ekg/nsr-ask
+
+? You count 142 beats with the stethoscope, and at the same time 118 at the wrist. What does the difference mean? | How it happens | x:ekg/afrvr-ask
++ In 24 beats a minute the heart squeezed, but almost no blood was in it || These beats came so early that there was no time to fill. They use energy and move nothing.
+- One of you has counted wrong, because both numbers must be the same || In a regular rhythm they are the same. In hers they are not, and the difference is a real finding.
+- An artery on the way to the arm is narrow and swallows every sixth beat || A narrow artery makes all beats weaker. It cannot pick out single ones.
+- The atria beat 24 times more than the ventricles, and you hear them as well || The atria fire several hundred times a minute, and you hear nothing of it, because they only quiver.
+
+# What you look for
+## The tests that decide something | g3p=Her strip;g3=Her heart, 3D
+find: Thyroid test (TSH) 1.8 mIU/L | Normal | Too much hormone could cause all of this alone, also in older people who show no other sign. It is ruled out.
+find: Kidneys (creatinine 0.9 mg/dL) | Normal | The blood thinner that she needs leaves the body partly through the kidneys. The value decides about her dose.
+find: Ultrasound: ventricle strong, atrium 4.6 cm | Strong, but wide in front of it | The strong ventricle allows diltiazem. The wide atrium tells you that the rhythm will come back sooner or later.
+find: Night study, some weeks later | Severe sleep apnea | It is a cause that can be treated. Ask about snoring in everybody with this rhythm, and ask the person who sleeps in the same bed.
+find: Sudden pain in a leg, a weak arm, lost words | None of it | A clot from the atrium goes first to the brain, the legs or the bowel. Check it now, before you touch the rhythm.
+
+@alike What else races at night in a 76-year-old? | x:leads/afrvr-II-V1=Her EKG, all 12 leads
+dx: Atrial flutter | Mostly regular, close to 150, with teeth like a saw between the beats | One large wave runs around the right atrium instead of many small ones
+dx: Fast rhythm with three kinds of P waves | Irregular too, but every beat has a P wave, and they look different. Mostly in people with bad lungs | Several places in the atria fire in turn, and the atria still squeeze
+dx: Normal rhythm with many early beats | A steady basic beat that stumbles again and again | The sinus node still leads, and single sparks come in between
+dx: ! A clot in the lung | Sudden short breath, low oxygen, one thick leg | The right heart has to press against a plug, and its stretched atrium can start to fibrillate
+dx: ! Bleeding, or an infection in the blood | Pale or hot, the pulse is fast because the body needs it | Then the fast pulse helps to keep her alive, and slowing it would be dangerous
+settle: The EKG: no P waves and no pattern in the gaps. And then the question why today.
+trap: Treating the number 142 without asking for the reason. In somebody with fever or bleeding the pulse has to be fast.
+
+# What helps her
+## Slow the heart with diltiazem | x:mol/cav-3=A relative of diltiazem in the calcium channel, 3D
+The AV node is the only door between the atria and the ventricles. Its cells work with calcium. Diltiazem plugs the holes through which calcium flows in. The door now needs more time after every wave, and fewer waves get through.
+num: 0.25 mg for each kg | of diltiazem, slowly into a vein over two minutes | She weighs 70 kg, so she gets about 18 mg. If you push it faster, the pressure falls before the pulse does | af23
+num: 14 studies, 1,732 people | in which diltiazem was compared with metoprolol | The goal was reached in time more often with diltiazem, and the pressure did not fall more often | dilt22
+num: Under 100 to 110 beats a minute | the pulse to aim for at rest | At 100 beats each beat has 0.6 seconds instead of 0.4. This is enough to fill | race10
+err: Holding diltiazem back because the systolic pressure is 98 mmHg | The low pressure comes from the fast pulse. Without treatment it stays low, and her heart gets tired | Give it slowly, with a bag of fluid ready and a cuff that measures every two minutes. If the systolic pressure falls below 90 mmHg and she feels faint, stop and prepare a shock
+err: Giving diltiazem to everybody with this strip | In a weak heart it makes heart failure worse in 33 instead of 15 of 100 people [af23] | Look for an old ultrasound report first, or hold a small probe on the chest for ten seconds
+
+## When a shock is right, and when it is not | x:ekg/afrvr-step7=The 48-hour rule, 3D
+A timed shock would give her the normal rhythm back in a second. Two questions come first.
+table: The question | In her case
+row: Is she in danger right now? | No. Awake, no chest pain, clear lungs. If this changes, she gets the shock at once
+row: Since when does it last? | She woke up at two. But her watch had warned her for days, so nobody can be sure that it is less than 48 hours
+why: While the atria quiver, blood stands still in a small pouch of the left atrium, and a clot can grow there. If the atrium squeezes again after a shock, it can throw this clot into the brain. So she first takes a blood thinner for three weeks, or a probe in the esophagus shows that the pouch is empty [af23].
+Practice it with the machine in your hands: <a href="case.html?case=skill-cardiovert" target="_blank" rel="noopener">Synchronized cardioversion</a>.
+
+## The number that decides about her future | x:ekg/af-step7=The pouch where blood stands still, 3D
+Her pulse will be better in an hour. The danger that stays for years is a stroke. How high it is depends on her, and not on the EKG. It is counted with the CHA2DS2-VASc score: one or two points for each thing that makes a stroke more likely.
+sum: Her CHA2DS2-VASc score | age 75 or older: 2 + high blood pressure: 1 + diabetes: 1 + woman: 1 = <b>5</b> | A blood thinner is recommended from 3 points in women and from 2 in men. She is far above it.
+num: 1.6 instead of 3.7 of 100 a year | strokes and blocked arteries with apixaban, compared with aspirin | 5,599 people took part. Serious bleedings were almost equally frequent: 1.4 with apixaban and 1.2 with aspirin. So aspirin is no gentle way out | averroes11
+num: 5 mg twice a day | the full dose of apixaban | The half dose is only for people who have two of three signs: 80 years or older, 60 kg (132 lb) or less, creatinine 1.5 mg/dL or more. She has none of them | af23
+err: Stopping it when the rhythm is normal again | The attacks come back, and often she will not notice them | The points decide, and hers will never get fewer
+
+? Three days later her rhythm is normal again. She asks: "Do I still need the blood thinner?" | Treatment | x:leads/normal-II-V1
++ Yes, for good. The rhythm can return unnoticed, and your five points stay || Her age, her pressure and her diabetes do not go away with the attack. They make the danger, and so they decide.
+- No. Without the irregular pulse no clot can form in your heart || That would be true if the rhythm stayed away. In a wide atrium it comes back, and often at night, when nobody notices.
+- Only until your watch has shown no alarm for four weeks || Four weeks are the time after a shock that everybody needs. For her the years after that count as well.
+- Take aspirin instead, because it bleeds less and protects as well || In the large comparison aspirin bled almost as often and prevented far fewer strokes.
+
+## Take away what feeds it | g5p@lungs:osa=A mask holds the throat open
+A pill for the pulse treats the smoke. Her fire has three sources, and she can do something about each of them.
+- <b>Sleep.</b> She gets a night study, and then a mask that holds her throat open with a little pressure. She will feel more rested. Small trials could not show fewer attacks so far [af23], so do not promise it.
+- <b>Wine.</b> When regular drinkers stopped, the rhythm came back in 53 of 100 within half a year, otherwise in 73 of 100 [abstain20].
+- <b>Blood pressure.</b> Every mmHg less takes load off the atrium that has become too wide.
+And if she suffers from the attacks: an early treatment that brings back the rhythm, with pills or with an ablation, prevented strokes and deaths in people whose rhythm had been known for less than a year: 3.9 instead of 5.0 of 100 a year [east20].
+
+# Remember
+## What to take with you | x:ekg/afrvr-pulse=Her rhythm once more
+- <b>Fast and low: which came first?</b> In her the fast pulse makes the low pressure. In fever or bleeding it is the other way round.
+- <b>Count at the heart, not at the wrist.</b> Early beats are empty and do not arrive.
+- <b>Look at the squeeze before you give diltiazem.</b>
+- <b>The CHA2DS2-VASc score decides about the blood thinner</b>, and not the EKG of today.
+- <b>Ask who snores.</b> Attacks at night have a reason.
+@bank | x:ekg/afrvr-pulse=Her rhythm once more;x:leads/afrvr-II-V1=Her EKG, all 12 leads

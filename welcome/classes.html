@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="class.css?v=691">
+<link rel="stylesheet" href="class.css?v=693">
 <title>Classes · Anatomy+</title>
-<script src="cls.js?v=696" defer></script>
-<script src="teach.js?v=1" defer></script>
-<script src="classes.js?v=3" defer></script>
+<script src="cls.js?v=697" defer></script>
+<script src="teach.js?v=3" defer></script>
+<script src="classes.js?v=4" defer></script>
 </head>
 <body>
 <header class="bar"><div class="in"><a class="brand" href="/"><img src="icon.png" alt="" width="36" height="36">Anatomy+</a><nav aria-label="Main"><a href="/">Simulators</a><a href="classes" aria-current="page">Classes</a><a href="organization">Organization</a></nav></div></header>
@@ -24,6 +24,7 @@
 <div class="head"><p class="lead" id="lead"></p><div class="row" id="classacts" hidden></div></div>
 <section class="card"><ul class="mlist far" id="on"></ul><p class="muted" id="onnone" hidden></p></section>
 <section class="card" id="offbox" hidden><h2>Not assigned yet</h2><p class="muted">Only instructors see these. Assign them when they are ready.</p><ul class="mlist" id="off"></ul></section>
+<section class="card" id="gonebox" hidden><h2>Removed modules</h2><p class="muted">Students no longer see these. Their results are kept until you erase a module for good.</p><ul class="mlist" id="gone"></ul></section>
 </div>
 <section class="next" id="next" aria-label="Next up" hidden><div><h2></h2><p></p></div><a class="go bright" href="classes">Continue</a></section>
 <div class="cols" id="cols" hidden>
@@ -33,7 +34,7 @@
 <div class="card" id="none" hidden><h2>No modules yet</h2><p id="nonep">Your instructor has not added a module yet. Until then, every simulator is open for practice on your own.</p><div class="row"><a class="go" id="nonego" href="/">Open the simulators</a></div></div>
 <section class="card" id="build" hidden><h2>Assign another module</h2><p>Choose a ready-made module by body system, or build your own from cases, simulators and quizzes. Then pick the classes or students who get it.</p><div class="row"><a class="go" id="ready" href="builder#suggest">Choose a ready-made module</a><a class="quiet" id="own" href="builder?new=1">Build your own</a></div></section>
 <section class="card" id="whobox" hidden><div class="head"><h2 id="whoh"></h2><a class="quiet" id="roster" href="students">Classes and students</a></div><div id="who"></div></section>
-<p class="foot" id="foot">Your instructor sees what you finish here, your quiz scores and first answers, and how long each step took. Practice you do on your own stays private.</p>
+<p class="foot" id="foot">Your instructor sees what you finish here, your quiz scores and first answers, every try at a post test with its answers, and how long each step took. Practice you do on your own stays private.</p>
 </main>
 </body>
 </html>

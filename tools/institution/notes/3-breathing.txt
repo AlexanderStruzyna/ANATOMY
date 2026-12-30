@@ -16,7 +16,7 @@ how: Measure the height. The size of the lungs follows height and sex, not weigh
 how: Predicted weight in kg: 50 for a man or 45.5 for a woman, plus 2.3 for each inch above 5 feet.
 how: 6 mL per kg of that weight. Down to 4 if the pressure stays high.
 how: Hold the breath at the end: plateau pressure 30 or less, and plateau minus PEEP 15 or less.
-how: Raise the rate, up to 35, to keep carbon dioxide in bounds. A pH down to about 7.2 is accepted, unless the pressure in the head is high.
+how: Raise the rate, up to 35, to keep carbon dioxide in bounds. A pH down to about 7.2 is accepted, unless the intracranial pressure (ICP) is high.
 how: Aim for a saturation of about 88 to 95%.
 num: ARDS Network, 861 patients: 31% died with 6 mL per kg, 40% with 12.
 err: Using the weight on the scale. In a heavy patient the breath becomes twice too large.

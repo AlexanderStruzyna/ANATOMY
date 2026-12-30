@@ -15,7 +15,7 @@ import {drawXsec, stopXsec} from './xsec.js?v=800';
 import {playDoppler, dopplerKind} from './audio.js?v=800';
 import {initTreat} from './treat.js?v=800';
 import {initQuiz} from './quiz.js?v=800';
-import {partInfo} from './parts.js?v=800';
+import {partInfo} from './parts.js?v=811';
 import {IMG, IMGV} from './images.js?v=800';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

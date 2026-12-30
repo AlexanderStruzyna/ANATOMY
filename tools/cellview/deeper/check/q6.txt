@@ -1,0 +1,10 @@
+apap child max|acetaminophen pediatric maximum daily dose 75 mg/kg/day not exceed 4 g|75 ?mg/kg
+apap adult toxic|acetaminophen acute overdose toxic 7.5 g 10 g adults 150 mg/kg|7\.5.{0,10}(10)? ?g
+pregabalin|neuropathic pain pregabalin 150-600 mg/day gabapentin 1200-3600 recommendations NeuPSIG|150.{0,8}600 ?mg
+amitriptyline|neuropathic pain amitriptyline 10-25 mg at night titrate 75 mg duloxetine 60 mg|amitriptyline.{0,80}(10|25).{0,10}(75|150) ?mg
+naproxen|osteoarthritis naproxen 250-500 mg twice daily ibuprofen 400 mg three times daily oral NSAID dose|naproxen.{0,60}(250|500) ?mg.{0,30}twice
+azathioprine mgkg|azathioprine 1-2 mg/kg/day autoimmune hepatitis maintenance TPMT testing|1.{0,6}2 ?mg/kg
+albuterol hyperK|hyperkalemia nebulized salbutamol 10-20 mg lowers potassium|10.{0,8}20 ?mg
+captopril AD|autonomic dysreflexia captopril 25 mg sublingual|captopril.{0,40}25 ?mg
+hydromorphone SCD|sickle cell pain crisis hydromorphone 0.015 0.02 mg/kg intravenous emergency department|0\.0(15|2) ?mg/kg
+TXA 2g|tranexamic acid 2 g bolus prehospital trauma single dose|2 ?g.{0,40}(bolus|single)

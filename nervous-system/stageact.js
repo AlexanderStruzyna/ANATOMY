@@ -3,7 +3,7 @@
 import {V, TAU, cl, ez, mix, rng, mat, mesh, blobGeo, curve, tube, many, glow} from './stagekit.js?v=800';
 import {THREE} from './core.js?v=800';
 import {OB, vessel, vbY, dY, cz, part, vName} from './stageobj.js?v=800';
-import {TX} from './cases.js?v=800';
+import {TX} from './cases.js?v=811';
 const metal = () => mat(0xc4ced8, {r:.24, metal:.25, cc:1, bump:0}), lab = (p, t, c = '') => ({p, t, c}), pts = v => v.p.map(p => V(...p));
 export const OV = {};
 const short = k => { const t = (TX[k] || '').split(/[:;(]/)[0].split(/, (?=then|with|to )/)[0].trim(); return t.length > 74 ? t.slice(0, 72).replace(/\s\S*$/, '') : t; };

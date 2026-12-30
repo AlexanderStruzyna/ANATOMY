@@ -80,11 +80,12 @@ for (const [ref, n] of SEQ) { const c = cells.find(x => x.ref === ref); if (!c |
 const SRC = {}, cited = new Set(); for (const l of read('tools/institution/notes/sources.txt').split('\n')) { if (!l.trim() || l.startsWith('//')) continue; const [c, t, u] = l.split(' | ').map(x => x.trim()); if (!/^[a-z]+\d\d$/.test(c) || !/^https:/.test(u || '') || SRC[c]) throw Error(`notes/sources.txt: ${l} (code: small letters, then two digits)`); SRC[c] = [t, u]; }
 // what was found and what it means (findings/*.txt, findings.mjs): for each patient the entries that fit, with the patient's own words; the entries a simulator needs stand under "_"
 { const E = readFindings(SRC, c => cited.add(c), Object.keys(window.CASEINDEX)); for (const [sim, P] of Object.entries(people)) { const L = [], at = new Map(), key = keysOf(sim, window.CASEINDEX[sim]), put = (e, name) => { const k = e.re ? name : e; if (!at.has(k)) { at.set(k, L.length); L.push([name, e.why, ...(e.ask ? [e.ask.q, e.ask.o] : [])]); } return at.get(k); };
-  for (const [id, p] of Object.entries(P)) { p[4] ??= ''; p[5] = findingsOf(E, sim, p).map(x => [put(x.e, x.name), /score/.test(x.name) ? '' : x.said]); const sum = sumOf(E, sim, key[id]); if (sum) p[6] = put(sum, sum.name); if (first.has(p)) { p[6] ??= null; p[7] = first.get(p); } } P._ = L; people[sim] = JSON.stringify(P); }
+  for (const [id, p] of Object.entries(P)) { p[4] ??= ''; p[5] = findingsOf(E, sim, p).map(x => [put(x.e, x.name), /\((GCS|NIHSS)\)/.test(x.name) ? '' : x.said]); const sum = sumOf(E, sim, key[id]); if (sum) p[6] = put(sum, sum.name); if (first.has(p)) { p[6] ??= null; p[7] = first.get(p); } } P._ = L; people[sim] = JSON.stringify(P); }
   for (const [p, v] of first) if (p[7] !== v) throw Error(`the measurements of "${p[0]}" did not get into the lesson`); }
 const lessonFiles = fs.readdirSync(at('tools/institution/skills')).filter(f => /^\w.*\.txt$/.test(f)).sort().map(f => [f, read(`tools/institution/skills/${f}`)]);
+const caseFiles = fs.readdirSync(at('tools/institution/cases')).filter(f => /^\w.*\.txt$/.test(f)).sort().map(f => [f, read(`tools/institution/cases/${f}`)]);   // cases with pages of their own (cases/README.md)
 const ekgFiles = ['tools/institution/ekg', 'tools/institution/ekg/learn'].flatMap(d => fs.readdirSync(at(d)).filter(f => f.endsWith('.txt')).map(f => [f, read(`${d}/${f}`)]));
-for (const [f, t] of [...lessonFiles, ...ekgFiles]) for (const [, a, b] of t.matchAll(/\[([a-z]+\d\d)\]|^(?:\+\d+ )?num: .+ \| .+ \| .+ \| (.+)$/gm)) for (const c of (a || b).trim().split(/ +/)) { if (!SRC[c]) throw Error(`skills/${f}: no source ${c} in notes/sources.txt`); cited.add(c); }   // the sources that the skill lessons name
+for (const [f, t] of [...lessonFiles, ...caseFiles, ...ekgFiles]) for (const [, a, b] of t.matchAll(/\[([a-z]+\d\d)\]|^(?:\+\d+ )?num: .+ \| .+ \| .+ \| (.+)$/gm)) for (const c of (a || b).trim().split(/ +/)) { if (!SRC[c]) throw Error(`skills/${f}: no source ${c} in notes/sources.txt`); cited.add(c); }   // the sources that the skill lessons name
 const VALUES = ['sbp', 'dbp', 'map', 'hr', 'rr', 'spo2', 'temp', 'glu', 'gcs', 'nih', 'age', 'is'];   // what a line "pt: condition => words" can ask about this patient
 let book = 0; const TEXT = [], fams = [], own = { why: 'why', num: 'num', err: 'err', how: 'steps', src: 'src' };
 for (const f of fs.readdirSync(at('tools/institution/notes')).filter(f => f.endsWith('.txt') && f !== 'sources.txt').sort()) {
@@ -127,7 +128,7 @@ const know = `// Made by tools/institution/build.mjs from notes/*.txt, notes.mjs
 const shelf = {}, files = {}, cellOf = new Map(cells.map(c => [c.ref, c])); (0, eval)(read('institution/cases.js')); (0, eval)(read('institution/live.js')); for (const r in MOLS) if (!window.LIVE.mol.ok('lungs', r)) throw Error(`molecules.txt: no scene ${r}`); (0, eval)(read('institution/hands.js')); (0, eval)(read('institution/bench.js'));
 // the rhythm lessons of the EKG course are put together from the heart simulator's own rhythm library and ekg/*.txt (ekg.mjs)
 const { ekgWords, ekgLessons } = await import('./ekg.mjs'); fs.writeFileSync(path.join(tmp, 'rhythm.mjs'), read('heart/rhythm.js')); fs.writeFileSync(path.join(tmp, 'ekgrhythms.mjs'), read('heart/ekgrhythms.js').replace(/rhythm\.js\?v=\w+/, 'rhythm.mjs'));
-const RL = await import(pathToFileURL(path.join(tmp, 'ekgrhythms.mjs'))), rhythms = new Set(RL.EKG.map(x => x.id)), texts = [...lessonFiles];
+const RL = await import(pathToFileURL(path.join(tmp, 'ekgrhythms.mjs'))), rhythms = new Set(RL.EKG.map(x => x.id)), texts = [...lessonFiles, ...caseFiles], written = {};   // written: the cases with pages of their own
 // the steps of "Learn" (ekg/learn/*.txt, ekglearn.mjs): for the simulator, and as pages of the rhythm lessons
 const { EXTRA } = await import(pathToFileURL(path.join(tmp, 'rhythm.mjs'))), before = new Set(Object.keys(EXTRA)); fs.writeFileSync(path.join(tmp, 'ekgstory.mjs'), read('heart/ekgstory.js').replace(/rhythm\.js\?v=\w+/, 'rhythm.mjs')); await import(pathToFileURL(path.join(tmp, 'ekgstory.mjs')));
 const { learnSteps, stepsFile } = await import('./ekglearn.mjs'), learned = learnSteps(at('tools/institution/ekg/learn'), SRC, rhythms, new Set(Object.keys(EXTRA).filter(k => !before.has(k)))), steps3 = stepsFile(learned, SRC); window.LIVE.ekg.steps = Object.fromEntries(Object.entries(learned.steps).map(([k, l]) => [k, l.length]));
@@ -144,6 +145,7 @@ for (const [f, text] of texts) {
   const next = o => { s = { ...o, ...(stage ? { stage } : {}), ...(guest !== undefined ? { guest } : {}) }; stage = add = null; guest = undefined; D.steps.push(s); };
   for (const line of text.split('\n')) {
     n++; const t = line.trim(); if (!t || t.startsWith('//')) continue; let m;
+    if ((m = /^=== ([a-z-]+):([\w.-]+) \| (\d+)$/.exec(t))) { const [, sim, c, mins] = m, id = `${sim}/${c}`; if (files[id]) bad('this case has its pages already'); if (!(window.CASEINDEX[sim] || []).some(x => x[0] === c)) bad(`no case ${sim}:${c}`); D = { steps: [] }; files[id] = D; shelf[id] = { on: `${sim}:${c}`, mins: +mins, written: true }; s = null; stage = null; continue; }   // a case with pages of its own
     if ((m = /^=== (.+)$/.exec(t))) { const [id, name, level, mins, on, group] = m[1].split('|').map(x => x.trim()), [sim, c] = on.split(':'); if (!/^[a-z0-9-]{1,40}$/.test(id) || window.SCHOOL_CASES?.[id] || shelf[id]) bad('name'); if (!(window.CASEINDEX[sim] || []).some(x => x[0] === c)) bad(`no case ${on}`);
       D = { steps: [] }; files[id] = D; shelf[id] = { skill: true, name, category: f.startsWith('ekg') ? 'EKG' : 'Skills and devices', group, level: +level, mins: +mins, on, ...(rhythms.has(id.replace(/^ekg-/, '')) ? { rhythm: id.slice(4) } : {}) }; s = null; stage = null; continue; }
     if (!D) bad('no lesson yet'); const id = Object.keys(files).at(-1);
@@ -160,6 +162,10 @@ for (const [f, text] of texts) {
     if (t.startsWith('> ')) { next({ k: 'order', q: head, topic: more[0], ...(more[1] ? { pics: pics(more[1]) } : {}), items: [] }); continue; }
     if (t.startsWith('! ')) { if (!window.HANDS[more[0]]) bad(`no exercise ${more[0]}`); next({ k: 'do', t: head, h: '', ex: more[0], topic: more[1] || 'Hands on' }); continue; }
     if ((m = /^@(cut|cell) (\S+)(?: (\d+)(?:-(\d+))?)?(?: \| (.+))?$/.exec(t))) { m[4] ??= m[3]; const c = m[1] === 'cut' ? cuts[m[2]] : cellOf.get(m[2]); if (!c) bad(`no scene ${m[2]}`); next({ k: m[1], ref: m[2], ...(m[3] ? { from: +m[3], to: +m[4] } : {}), ...(m[5] ? { name: m[5] } : {}) }); if (m[4] && +m[4] >= c.steps.length) bad('no such step'); continue; }
+    if ((m = /^@alike (.+?)(?: \| (.+))?$/.exec(t))) { next({ k: 'alike', t: m[1], h: '', dx: [], ...(m[2] ? { pics: pics(m[2]) } : {}) }); continue; }   // what else it could be: a table, then a match made from it
+    if (t === '@bank' || t.startsWith('@bank | ')) { const p = t.slice(8).trim(); next({ k: 'bank', ...(p ? { pics: pics(p) } : {}) }); continue; }   // the questions of the simulator's exam bank about this problem; "@bank | pictures" gives them neutral pictures in turn
+    if ((m = /^>> (.+)$/.exec(t))) { const [q, topic, p] = m[1].split('|').map(x => x.trim()), from = D.steps.findLastIndex(x => x.stage && !(x.k === 'order' && x.made)), l = D.steps.slice(from).filter(x => x.k === 'p' && !x.finds && !x.table).slice(0, 6); if (stage || l.length < 3) bad('an order made from the pages of this chapter needs three of them'); if (!topic) bad('no topic');
+      next({ k: 'order', made: 1, q, topic, ...(p ? { pics: pics(p) } : {}), items: l.map(x => x.t), from: l }); continue; }   // put the pages of this chapter in order
     if ((m = /^@walk ([\d ]+)$/.exec(t))) { next({ k: 'walk', list: m[1].trim().split(/\s+/).map(Number) }); continue; }
     if (t[0] === '@') bad(`unknown line: ${t}`);
     if (!s) bad(`words before a page: ${t}`);
@@ -173,6 +179,8 @@ for (const [f, text] of texts) {
     if (s.k === 'order') { if (t.startsWith('ref ')) { s.ref = t.slice(4); continue; } s.items.push(t.replace(/^\d+\. /, '')); continue; }
     if ((m = /^\+(\d+) (.+)$/.exec(t)) && (s.k === 'cut' || s.k === 'cell')) { add = (s.add ||= {})[m[1]] ||= {}; if (+m[1] >= (cuts[s.ref] || cellOf.get(s.ref)).steps.length) bad('no such step'); add1(add, m[2]); continue; }
     if (s.k === 'cut' || s.k === 'cell') { if (!add) bad(`which step? ${t}`); add1(add, t); continue; }
+    if (s.k === 'alike' && (m = /^(dx|settle|trap): (.+)$/.exec(t))) { if (m[1] !== 'dx') { s[m[1]] = m[2]; continue; } const [n0, c, why] = m[2].split(' | ').map(x => x.trim()), no = n0.startsWith('! '); if (!c) bad('dx: name | what gives it away | why'); s.dx.push([no ? n0.slice(2) : n0, c, no ? 1 : 0, why || '']); continue; }
+    if (s.made || s.k === 'bank') bad(`nothing can stand here: ${t}`);
     add1(s, t);
   }
   function add1(o, t) {
@@ -180,6 +188,7 @@ for (const [f, text] of texts) {
       const p = m[2].split(' | ').map(x => x.trim());
       if (m[1] === 'num' && p.length > 1) { if (p.length !== 4) bad('num: value | what it is | why it matters | source codes'); (o.nums ||= []).push(p); return; }
       if (m[1] === 'err' && p.length > 1) { if (p.length !== 3) bad('err: mistake | why it matters | do this instead'); (o.errs ||= []).push(p); return; }
+      if (m[1] === 'find') { if (p.length !== 3) bad('find: what was found | in this patient | why the body does this'); (o.finds ||= []).push(p); return; }
       if (m[1] === 'sum') { if (p.length < 2 || p.length > 3) bad('sum: what is worked out | the sum | what it means'); (o.sums ||= []).push(p); return; }
       if (m[1] === 'h') { o.h = (o.h || '') + `<h2>${m[2]}</h2>`; return; }
       if (FIELD[m[1]]) { o[FIELD[m[1]]] = (o[FIELD[m[1]]] ? o[FIELD[m[1]]] + ' ' : '') + m[2]; return; } if (LISTS[m[1]]) { o[m[1]] = m[2].split(/\s*;\s+/); return; }
@@ -190,18 +199,21 @@ for (const [f, text] of texts) {
     o.h = (o.h || '') + (t.startsWith('<p>') ? t : `<p>${t}</p>`);
   }
 }
-for (const [id, D] of Object.entries(files)) { const S = shelf[id], where = `skill ${id}: `; if (!S.goal || !D.steps[0]?.stage) throw Error(where + 'needs a goal and a first stage'); let asks = 0;
-  for (const s of D.steps) { boxes(s); for (const a of Object.values(s.add || {})) boxes(a); if (['ask', 'match', 'order', 'do'].includes(s.k)) asks++;
+const crisp = (h, n) => { const l = String(h || '').replace(/<h2>.*?<\/h2>/g, '').replace(/<\/(p|li)>/g, ' ').replace(/<[^>]+>/g, '').replace(/ ?\[[a-z]+\d\d\]/g, '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"])/); let o = l[0]; for (const x of l.slice(1)) { if (o.length + x.length >= n) break; o += ' ' + x; } return o; };
+for (const [id, D] of Object.entries(files)) { const S = shelf[id], where = S.written ? `case ${id}: ` : `skill ${id}: `; for (const s of D.steps) { if (s.made) { s.yes = s.from.map(x => crisp(x.h, 230)); s.no = s.from.map((x, i) => i ? `${crisp(x.h, 170)} Something has to lead up to that first.` : 0); if (s.yes.some(x => !x)) throw Error(`${where}a page without words in "${s.q}"`); delete s.made; delete s.from; }
+    if (s.k === 'alike' && s.dx.length < 4) throw Error(`${where}"${s.t}" needs four look-alikes`); }
+  if (!S.written && !S.goal || !D.steps[0]?.stage) throw Error(where + 'needs a goal and a first stage'); let asks = 0;
+  for (const s of D.steps) { boxes(s); for (const a of Object.values(s.add || {})) boxes(a); if (['ask', 'match', 'order', 'do', 'alike'].includes(s.k)) asks++;
     if (s.k === 'ask') { if (s.o.length !== 4) throw Error(`${where}"${s.q}" needs four answers`); const i = seat(), [right, ...wrong] = s.o; s.o = wrong; s.o.splice(i, 0, right); s.a = i; const len = right[0].length; if (len > 1.8 * Math.max(...wrong.map(w => w[0].length))) console.log(`${where}the right answer of "${s.q}" is much the longest`); }
     for (const [i, n, x] of s.here || []) { const p = s.pairs[n - 1]; if (!p || p[3]?.[i]) throw Error(`${where}"${s.q}": *${n} under number ${i}`); (p[3] ||= {})[i] = x; } delete s.here;
     if (s.k === 'match' && (s.pairs.length < 3 || new Set(s.pairs.map(p => p[1])).size !== s.pairs.length) || s.k === 'order' && s.items.length < 3) throw Error(`${where}"${s.q}" is too short or repeats itself`);
     if (s.k === 'match') s.pairs.forEach((p, i) => { if (!p[2] || s.pairs.some((_, j) => j !== i && !p[3]?.[j + 1] && !p[3]?.[0]) || Object.keys(p[3]).some(n => +n > s.pairs.length || +n === i + 1)) throw Error(`${where}"${p[1]}" in "${s.q}" needs a reason (+) and one for every wrong place (- or -3)`); });
     if (s.k === 'order') { s.no ||= []; s.no[0] ??= 0; s.items.forEach((t, i) => { if (!s.yes?.[i] || i && !s.no[i]) throw Error(`${where}"${t}" in "${s.q}" needs a reason (+) and why it cannot come earlier (-)`); }); } }
   if (asks < 4) console.log(`${where}only ${asks} questions`); S.asks = asks; }
-for (const id in files) { files[id] = JSON.stringify(files[id]); shelf[id].v = hash(files[id]); }
-const list = `// Made by tools/institution/build.mjs from tools/institution/skills/*.txt. Do not edit by hand.\n// The skill lessons and the EKG course, played by case.html?case=<name>. on: the simulator and case behind the lesson; v: its version.\nObject.assign(window.SCHOOL_CASES ||= {}, ${JSON.stringify(shelf).replace(/\},"/g, '},\n"')});\n`;
+for (const id in files) { files[id] = JSON.stringify(files[id]); shelf[id].v = hash(files[id]); if (shelf[id].written) { const { on, mins, v } = shelf[id]; if (Object.values(shelf).some(x => x.stands === on)) throw Error(`${on} has a skill lesson that stands for it`); written[on] = { v, mins }; delete shelf[id]; } }
+const list = `// Made by tools/institution/build.mjs from tools/institution/skills/*.txt. Do not edit by hand.\n// The skill lessons and the EKG course, played by case.html?case=<name>. on: the simulator and case behind the lesson; v: its version.\nObject.assign(window.SCHOOL_CASES ||= {}, ${JSON.stringify(shelf).replace(/\},"/g, '},\n"')});\n// Cases with pages of their own (tools/institution/cases/*.txt): case.html?guide=<simulator>:<case> plays institution/lessons/<simulator>/<case>.json in place of the lesson made from the simulator.\nwindow.CASE_LESSONS=${JSON.stringify(written).replace(/\},"/g, '},\n"')};\n`;
 (0, eval)(list);
-const lessons = Object.entries(files).map(([id, x]) => [`institution/skills/${id}.json`, x]), folks = Object.entries(people).map(([sim, x]) => [`institution/patients/${sim}.json`, x]);
+const lessons = Object.entries(files).map(([id, x]) => [`institution/${id.includes('/') ? 'lessons' : 'skills'}/${id}.json`, x]), folks = Object.entries(people).map(([sim, x]) => [`institution/patients/${sim}.json`, x]);
 
 // the ready-made modules in depth (library/<simulator>.txt): every case of every simulator belongs to exactly one of them
 const library = {};
@@ -225,5 +237,5 @@ if (process.argv[2] === '--check') {
   if (!bad) console.log('scenes.js, know.js and library.js are up to date');
   process.exit(bad);
 }
-fs.writeFileSync(at('heart/ekgsteps.js'), steps3); fs.writeFileSync(at('institution/scenes.js'), out); fs.writeFileSync(at('institution/know.js'), know); fs.writeFileSync(at('welcome/library.js'), lib); fs.writeFileSync(at('institution/skills.js'), list); fs.rmSync(at('institution/skills'), { recursive: true, force: true }); fs.mkdirSync(at('institution/skills')); fs.mkdirSync(at('institution/patients'), { recursive: true }); for (const [f, x] of [...lessons, ...folks]) fs.writeFileSync(at(f), x);
+fs.writeFileSync(at('heart/ekgsteps.js'), steps3); fs.writeFileSync(at('institution/scenes.js'), out); fs.writeFileSync(at('institution/know.js'), know); fs.writeFileSync(at('welcome/library.js'), lib); fs.writeFileSync(at('institution/skills.js'), list); for (const d of ['skills', 'lessons']) { fs.rmSync(at(`institution/${d}`), { recursive: true, force: true }); fs.mkdirSync(at(`institution/${d}`)); } for (const on in written) fs.mkdirSync(at(`institution/lessons/${on.split(':')[0]}`), { recursive: true }); fs.mkdirSync(at('institution/patients'), { recursive: true }); for (const [f, x] of [...lessons, ...folks]) fs.writeFileSync(at(f), x);
 console.log(`${cells.length} close-ups with ${cells.reduce((a, s) => a + s.steps.length, 0)} steps, ${Object.keys(cuts).length} cutaways with ${Object.values(cuts).reduce((a, s) => a + s.steps.length, 0)} steps, ${Math.round(out.length / 1024)} KB; ${Object.values(library).flat().reduce((a, t) => a + t[1].length, 0)} modules`);

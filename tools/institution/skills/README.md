@@ -86,6 +86,12 @@ right. The build stops when a reason is missing.
 Rules: no page opens on the picture of the page before; the right answer is not the obviously longest; every number follows a current
 national guideline or an NIH source; plain words, US drug names and units.
 
+Clinical names: a score or a pressure carries its clinical name, its abbreviation and its unit where a page or a question first uses it, and the
+short name after that: "mean arterial pressure (MAP) 72 mmHg", "intracranial pressure (ICP) 20 mmHg", "cerebral perfusion pressure (CPP)",
+"Glasgow Coma Scale (GCS) score", "NIH Stroke Scale (NIHSS) score", "systolic pressure (the upper number)". Plain words explain the name,
+they never replace it (not "the mean blood pressure", "the pressure in the skull", "the coma score"). `python3 tools/institution/names_check.py`
+lists what still breaks this rule in the lessons, the patients, the findings and the notes, and must say "0 to fix".
+
 Numbers of a ventilator lesson: read them from the simulator, never from memory (`x:vent/<state>`, wait a few seconds, read the screen). What a case
 can say about its lungs is in `pat` of lungs/cases.js: `trapDead` (trapped air makes useless space, up to a limit), `fall` (airways that fall shut while
 breathing out, as in emphysema: then a PEEP below the trapped pressure does no harm), `sedation`, `paralysed`. Weak breaths that the machine does not notice are drawn on
