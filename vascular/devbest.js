@@ -42,7 +42,7 @@ function build(id) {
   }
   if (heart && S.heart) { const b = new THREE.Box3().setFromObject(S.heart.mesh || S.heart); if (!b.isEmpty()) { pts.push(b.min.clone(), b.max.clone()); labs.push(['Heart', b.getCenter(V()).add(V(2.5, -1.5, 2))]); } }
   const dir = Math.abs(side) < 2 ? [0, 0.12, 1] : side < 0 ? [-0.45, 0.15, 1] : [0.45, 0.15, 1];
-  return {pts, labs, keys:[...keys], dir};
+  return {pts, labs, keys:[...keys], dir, heart};
 }
 // beads along each tube of the device: direction by what the line does
 function beads(id) {
@@ -71,18 +71,22 @@ C.on('frame', dt => {
     f.ms.forEach((m, j) => { const back = f.dual && j % 2; m.userData.u = ((m.userData.u + k * (back ? -1 : 1) * f.dir) % 1 + 1) % 1; m.position.copy(f.curve.getPointAt(m.userData.u)); m.material.color && back && (m.children[0].visible = true); });
   }
 });
-let ui = null;
+let ui = null, was = {see:2, iso:null, keep:null};
+// what stays in the picture: the vessels on the route, where they lead to and the big branches beside them
+function around(b) {
+  const set = new Set(b.keys); for (const k of b.keys) { const ob = S.vk[k]; if (!ob) continue; let p = ob.p; if (p) set.add(p.k); if (p && ob.kind !== 'a') while (p.p) { p = p.p; set.add(p.k); } [...ob.children].sort((x, y) => y.R[0] - x.R[0]).slice(0, 6).forEach(c => set.add(c.k)); }
+  return [...set];
+}
 export function initDevBest(hooks) { ui = hooks; window.__vasBest = name => { const id = Object.keys(DEV).find(k => DEV[k].n.startsWith(name) || k === name); return id ? (devBest(id), 'ok') : 'none'; }; }
 export function devBest(id) {
   const d = DEV[id]; if (!d) return;
   if (!S.dev[id]) { C.addDevice(id, d); ui?.sync?.(); }
-  if (S.see === 0) C.setSee(1);
-  const b = build(id); cur = id;
-  C.setHighlight(b.keys);
-  C.glow(S.dev[id]);
+  const b = build(id); if (!cur) was = {see:S.see, iso:S.iso, keep:S.isoKeep}; cur = id;
+  if (S.see !== 2) C.setSee(2); C.setIso(around(b), b.heart ? ['bone', 'heart'] : ['bone']); C.setHighlight(b.keys);      // the vessels it runs through, cut open along it, the bones as a faint outline
+  C.glow(null);
   beads(id);
   dv().show({key:id, title:d.n, note:NOTE[id] || '', fit:b.pts, dir:b.dir, labels:b.labs, card:ui?.card?.(),
     extra:[{t:'ℹ Details', fn:() => ui?.details?.(id)}],
-    onExit:() => { if (cur === id) { cur = null; C.setHighlight([]); C.glow(null); for (const f of flows) f.g.parent?.remove(f.g); flows = []; } }});
+    onExit:() => { if (cur === id) { cur = null; C.setIso(was.iso ? [...was.iso] : null, was.keep ? [...was.keep] : null); if (was.see !== S.see) C.setSee(was.see); C.setHighlight([]); C.glow(null); for (const f of flows) f.g.parent?.remove(f.g); flows = []; } }});
 }
 export function devExit(id) { if (cur === id) DVW?.exit(true); }

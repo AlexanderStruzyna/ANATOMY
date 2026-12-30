@@ -22,7 +22,7 @@ const C = new Float64Array(5);                           // color of a point 0 t
 
 function measure(k, u, snap) {
   const ob = S.vk[k], X = ob.sick || {ob, q: [{how: 'none', w: 0, L: 1, R: 1, f: 0.3, a: 0, sev: 0, l: {}}], art: ob.kind === 'a', win: []}; let w = clamp(u, 0, 1) * ob.len;
-  if (snap && ob.sick) { const c = X.q.slice().sort((a, b) => Math.abs(a.w - w) - Math.abs(b.w - w))[0]; if (Math.abs(c.w - w) < c.L + 1) w = c.w + (c.how === 'beads' ? 0.775 * c.R : 0); }
+  if (snap && ob.sick) { const c = X.q.filter(c => c.how !== 'open').sort((a, b) => Math.abs(a.w - w) - Math.abs(b.w - w))[0]; if (c && Math.abs(c.w - w) < c.L + 1) w = c.w + (c.how === 'beads' ? 0.775 * c.R : 0); }
   w = clamp(w, 0.02 * ob.len, 0.98 * ob.len);
   const q = LES.cross(X, w, {}), near = X.q.filter(c => Math.abs(w - c.w) < c.L * 1.2 + 0.2 * c.R), has = (...h) => near.find(c => h.includes(c.how)), o = LES.place(ob.L, w, new Float64Array(12)), T = [o[3], o[4], o[5]], N = [o[6], o[7], o[8]], B = [o[9], o[10], o[11]];
   // directions of the picture: front of the body up (or the top, where the vessel runs from front to back), the patient's right side on the left
