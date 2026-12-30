@@ -23,7 +23,7 @@ const GLOW = '\n totalEmissiveRadiance += vec3(0.42,0.13,0.006)*eFire.x + vec3(0
 function plus(sh, kind) {
   Object.assign(sh.uniforms, {uEM:U.uEM, uEA:U.uEA, uEV:U.uEV, uEX:U.uEX, uEC:U.uEC}); let f = sh.fragmentShader; const cut = (a, b) => { if (!f.includes(a)) console.warn('electrical map: shader text not found', a); f = f.replace(a, b); };
   if (kind === 'cap') { cut('uniform vec4 uInf;\n', 'uniform vec4 uInf;\n' + GL); cut('rough = mix(0.5, 0.3, max(fb', 'electric(col, p, 1.0-fb); rough = mix(0.5, 0.3, max(fb'); }
-  else { f = GL + f; if (kind === 'wall') cut('paceGlow = paceW(', 'electric(diffuseColor.rgb, vOP, gl_FrontFacing ? 1.0-0.7*fm : 1.0); paceGlow = paceW('); else cut('diffuseColor.rgb *= 0.9 + 0.15*vn(vOP*8.0);', 'diffuseColor.rgb *= 0.9 + 0.15*vn(vOP*8.0); electric(diffuseColor.rgb, vOP, 1.0);'); }
+  else { f = GL + f; if (kind === 'wall') cut('paceGlow = paceW(', 'electric(diffuseColor.rgb, vOP, gl_FrontFacing ? 1.0-0.7*fm : 1.0); paceGlow = paceW('); else cut('diffuseColor.rgb = ec; ', 'diffuseColor.rgb = ec; electric(diffuseColor.rgb, vOP, 1.0); '); }
   cut('#include <emissivemap_fragment>', '#include <emissivemap_fragment>' + GLOW); sh.fragmentShader = f;
 }
 

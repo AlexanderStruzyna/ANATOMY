@@ -29,7 +29,7 @@ export const OUTSIDE = `
     float blot = vn(vOP*0.55+3.0), at = cw.x + cw.z;
     mus *= mix(vec3(0.84,0.76,0.86), vec3(1.14,1.13,1.06), blot) * (0.92 + 0.16*w4);
     // the thin wall of the right atrium: ridges of muscle shine through as pale streaks, dark blood between them
-    if(cw.x > 0.05){ vec3 sd = vec3(0.34,0.46,0.82), sp = vOP + 0.35*(vec3(w1,w4,n6)-0.5); sp -= sd*dot(sp,sd)*0.86; float st = vn(sp*4.6+2.0)*0.62 + vn(sp*10.0+5.0)*0.38; mus = mix(mus, mix(h3s(0.345,0.130,0.165), h3s(0.660,0.400,0.360), smoothstep(0.42,0.80,st)), cw.x*0.72); }
+    if(cw.x > 0.05){ vec3 sd = vec3(0.34,0.46,0.82), sp = vOP + 0.35*(vec3(w1,w4,n6)-0.5); sp -= sd*dot(sp,sd)*0.86; float st = vn(sp*4.6+2.0)*0.62 + vn(sp*10.0+5.0)*0.38; mus = mix(mus, mix(h3s(0.365,0.140,0.165), h3s(0.610,0.350,0.320), smoothstep(0.36,0.86,st)), cw.x*0.60); }
     #endif
     vec2 nt = vec2(0.0), na = nt, nb = nt;
     #ifndef H3_WALL
@@ -71,7 +71,7 @@ export const VESSEL = art => `
     vec3 wall = ${art ? 'mix(h3s(0.640,0.185,0.150), h3s(0.765,0.340,0.265), 0.55*vn(vOP*vec3(3.1)+7.0))' : 'mix(h3s(0.265,0.150,0.265), h3s(0.400,0.235,0.330), 0.6*vn(vOP*vec3(2.7)+3.0))'};
     wall = mix(wall, h3s(0.86,0.70,0.62), ${art ? '0.10' : '0.07'} + 0.05*w9);      // its white outer coat and the skin over it
     float bc = 1.0-exp(-T/0.024); vec3 bed = mix(mix(h3s(0.565,0.215,0.165), h3s(0.735,0.395,0.275), 0.85*smoothstep(0.0,0.55,bc)), mix(h3s(0.865,0.610,0.340), h3s(0.925,0.760,0.460), smoothstep(0.006,0.085,T)), smoothstep(0.28,0.96,bc));
-    float k = 1.0-smoothstep(-0.012, 0.040, hh + (w4-0.5)*0.030 + (w9-0.5)*0.014);
+    float k = (1.0-smoothstep(-0.012, 0.040, hh + (w4-0.5)*0.030 + (w9-0.5)*0.014))*(1.0-0.94*uSee);      // through a glassy heart the vessels show without their bed of fat
     diffuseColor.rgb = mix(wall, bed*(0.80+0.20*w9), k*0.92)*(0.42+0.58*vAw.w); h3Fat = k*0.8;
     #ifdef R3D_NZ
     h3W = (texture(r3dNz,vOP*0.0719+0.13).yzw-0.5)*0.26 + (texture(r3dNz,vOP*0.1637+0.41).yzw-0.5)*0.22 + (texture(r3dNz,vOP*0.41+0.77).yzw-0.5)*0.16*fk;
@@ -127,13 +127,13 @@ export const VALVE = `
 `;
 
 // The great vessels where they leave the heart: the same skin and fat run up on them and thin out. vAw.x marks the cut edge of the wall (0.5) and the inside of an open end (1)
-const TUBE = {aorta:['h3s(0.845,0.665,0.565)', 'h3s(0.905,0.775,0.680)', 'h3s(0.890,0.760,0.660)', 'h3s(0.80,0.56,0.47)'], pa:['h3s(0.765,0.575,0.560)', 'h3s(0.850,0.700,0.650)', 'h3s(0.850,0.700,0.625)', 'h3s(0.66,0.42,0.42)'],
+const TUBE = {aorta:['h3s(0.845,0.665,0.565)', 'h3s(0.905,0.775,0.680)', 'h3s(0.890,0.760,0.660)', 'h3s(0.80,0.56,0.47)'], pa:['h3s(0.765,0.575,0.560)', 'h3s(0.850,0.700,0.650)', 'h3s(0.850,0.700,0.625)', 'h3s(0.755,0.550,0.525)'],
   cava:['h3s(0.375,0.285,0.420)', 'h3s(0.505,0.400,0.510)', 'h3s(0.700,0.520,0.550)', 'h3s(0.40,0.20,0.27)'], pv:['h3s(0.600,0.330,0.330)', 'h3s(0.715,0.475,0.455)', 'h3s(0.780,0.580,0.550)', 'h3s(0.55,0.27,0.27)']};
 export const GREAT = cat => { const [a, b, edge, ins] = TUBE[cat]; return `
       float fat = vAw.y*0.2; vec3 pa = dFdx(vOP), pb = dFdy(vOP); float px = length(abs(pa)+abs(pb)), fk = 1.0-smoothstep(0.02,0.07,px), w1 = vn(vOP*1.1), w4 = vn(vOP*4.0), n6 = vn(vOP*6.0); vec4 cw = vec4(0.0);
       #define H3_WALL mix(${a}, ${b}, 0.62*vn(vOP*0.8+4.0)+0.38*w4)
 ${OUTSIDE}
-      { float cutE = step(0.25, vAw.x), ins = step(0.75, vAw.x); float li = uTrim.w > 0.0 ? 0.35+0.65*vAw.z : vAw.w; vec3 lin = mix(h3s(0.115,0.020,0.025), ${ins}, li)*(0.25+0.75*li); if(!gl_FrontFacing) { cutE = 1.0; ins = 0.0; } oc = mix(oc, ${edge}*(0.86+0.22*w4), cutE); oc = mix(oc, lin, ins); oh *= 1.0-cutE; h3Fat = max(h3Fat*(1.0-cutE), 0.45*cutE); h3In = ins; }
+      { float cutE = step(0.25, vAw.x), ins = step(0.75, vAw.x); float li = uTrim.w > 0.0 ? 0.35+0.65*vAw.z : vAw.w; vec3 lin = mix(h3s(0.115,0.020,0.025), ${ins}*(0.86+0.20*w1+0.10*w4), li)*(0.25+0.75*li); if(!gl_FrontFacing) { cutE = 1.0; ins = 0.0; } oc = mix(oc, ${edge}*(0.86+0.22*w4), cutE); oc = mix(oc, lin, ins); oh *= 1.0-cutE; h3Fat = max(h3Fat*(1.0-cutE), 0.45*cutE); h3In = ins; }
       diffuseColor.rgb = oc; bumpH = oh; bumpK = 1.0; roughMod = mix(1.05, 0.9, h3Fat);
       #define R3D_SOFT max(0.30, max(h3Fat, 0.93*h3In))
       #define R3D_BARE h3In > 0.5

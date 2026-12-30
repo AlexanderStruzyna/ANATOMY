@@ -1,4 +1,4 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=780';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, mitralShape, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=780';
 import * as LES from './lesion3d.js?v=780';
 import * as __C from './core.js?v=780'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=780';
@@ -493,7 +493,7 @@ function applyState(st, first, keepRhythm) {
   const v = st.vis, ter = o => [0, o?.lad ?? 0, o?.lcx ?? 0, o?.rca ?? 0];
   target.inf = ter(v.inf); target.kin = [1, v.kin?.lad ?? 1, v.kin?.lcx ?? 1, v.kin?.rca ?? 1]; target.dil = v.dil || [0, 0, 0, 0];
   target.eff = v.eff || 0; if (v.eff) target.effb = v.blood ? 1 : 0; target.col = v.col || 0; target.rvd = v.rvd || 0; target.sept = v.sept || 0; target.qa = v.qa || 0; target.qv = v.qv || 0; target.swing = v.swing || 0;
-  S.aortic.stenosis = v.sten || 0; S.aortic.regurg = v.areg || 0; S.aortic.last = -1; U.uMSt.value = v.mst || 0; U.uMVP.value = v.mvp || 0; U.uMVR.value = st.dev.includes('mvr') ? 1 : 0; const avx = S.meshes.find(m => m.userData.cat === 'avx'); if (avx) avx.material.color.setHex(v.sten ? 0xb9ad98 : 0xeadcc4);
+  S.aortic.stenosis = v.sten || 0; S.aortic.regurg = v.areg || 0; S.aortic.last = -1; U.uMSt.value = v.mst || 0; { const torn = cur?.id === 'mrpap' && (v.mr ?? eng.mods.mr); U.uMVP.value = v.mvp || (torn ? 1 : 0); mitralShape(torn ? {lost:[0, 1]} : v.mvp > 0.5 ? {dome:0.16, thick:1.35} : v.mst > 0.3 ? {thick:1 + v.mst} : null); } U.uMVR.value = st.dev.includes('mvr') ? 1 : 0; const avx = S.meshes.find(m => m.userData.cat === 'avx'); if (avx) avx.material.color.setHex(v.sten ? 0xb9ad98 : 0xeadcc4);
   // effusion: show the pericardium filled with straw-coloured fluid
   const peri = S.meshes.find(m => m.userData.cat === 'peri'); if (peri) { peri.userData.forceShow = (v.eff || 0) > 0.1; peri.material.color.setHex(v.eff > 0.1 ? 0xe8cf86 : 0xe9d9b0); }
   if (st.layers) for (const [k, on] of Object.entries(st.layers)) S.layer[k] = on;

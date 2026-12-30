@@ -51,6 +51,10 @@ const CAP = {wall:0x8a2a22, pap:0x8a2a22, cor:0x4a0c0c, vein:0x24142e, aorta:0xe
 const DEFORM = `
 uniform float uT,uA,uV,uVr,uEff,uEffB,uCol,uQA,uQV,uRVd,uSept,uCon; uniform vec4 uDil,uKin,uVt; uniform vec3 uSwing,cRA,cRV,cLA,cLV,apex,avc,avn,sn,sc;
 attribute vec4 aw; varying vec4 vAw; varying vec3 vOP;
+#ifndef H_TER
+#define H_TER
+uniform highp sampler3D uTer; uniform vec3 uTLo;
+#endif
 uniform float uAVo,uSLo,uMRg,uTRg,uMSt,uMVP,uMVR; uniform vec3 aR,nR,aL,nL,pvC,pvN;
 // how far a valve is open (id: 0 mitral, 1 tricuspid, 2 pulmonary). A narrowed mitral valve opens less, a leaking one never quite shuts; a prosthesis holds the leaflets aside
 float valveO(float id){ return id < 0.5 ? mix(max(uAVo,uMRg)*(1.0-0.75*uMSt),1.0,uMVR) : id < 1.5 ? max(uAVo,uTRg) : uSLo; }
@@ -60,10 +64,10 @@ vec3 deform(vec3 p){
   float fade=1.0-smoothstep(4.0,7.5,length(p-avc));
   float wV=(1.0-smoothstep(-0.6,0.8,s))*fade, wA=smoothstep(-0.6,0.8,s)*fade;
   vec4 cw=chw(p);
-  int te=int(aw.y*255.0+0.5);
-  float kin=1.0; if(uKin!=vec4(1.0)){ kin = te==1?uKin.y: te==2?uKin.z: te==3?uKin.w: 1.0; } kin*=uCon;
+  // which coronary artery feeds this place: read from the field around the heart, not from the point, so that vessels, fat and muscle ridges over a wall that no longer squeezes move with it
+  float kin=1.0, vT=uVt.x; if(uKin!=vec4(1.0) || uVt.yzw!=uVt.xxx){ vec3 tw=textureLod(uTer,(p-uTLo)/14.0,0.0).rgb; float t0=max(0.0,1.0-tw.x-tw.y-tw.z); kin=dot(tw,uKin.yzw)+t0; vT=dot(tw,uVt.yzw)+t0*uVt.x; } kin*=uCon;
   // each wall contracts when the activation wave reaches it: in bundle branch block, paced or ventricular beats the walls squeeze at different times
-  float vT = te==1?uVt.y: te==2?uVt.z: te==3?uVt.w: uVt.x; vT = mix(vT, uVr, cw.y/(cw.y+cw.w+1e-4));
+  vT = mix(vT, uVr, cw.y/(cw.y+cw.w+1e-4));
   vec3 q=p;
   q += ((p-cRA)*uDil.x*cw.x + (p-cRV)*uDil.y*cw.y + (p-cLA)*uDil.z*cw.z + (p-cLV)*uDil.w*cw.w)*fade;
   // RV pressure overload: free wall bulges and the septum flattens toward the LV
@@ -92,9 +96,12 @@ bool trimmed(vec3 p){ return uTrim.w>0.0 && distance(p,uTrim.xyz)>uTrim.w; }
 `;
 // Muscle that has lost its blood supply. uTer says how much each coronary artery feeds a point, so the damage has soft borders and
 // runs through the whole thickness of a cut wall: pale and mottled in the middle, dusky dark red where it borders healthy muscle.
-const INFARCT = `uniform highp sampler3D uTer; uniform vec3 uTLo;
+const INFARCT = `#ifndef H_TER
+#define H_TER
+uniform highp sampler3D uTer; uniform vec3 uTLo;
+#endif
 vec3 infarct(vec3 col, vec3 p, vec4 I, float mot, float fine){
-  if(I.y+I.z+I.w<=0.0) return col; vec3 t = texture(uTer, (p-uTLo)/14.0).rgb; float x = dot(t, I.yzw)/max(I.y,max(I.z,I.w)), a = max(I.y,max(I.z,I.w)); x += (mot-0.5)*0.34;
+  if(I.y+I.z+I.w<=0.0) return col; vec3 t = texture(uTer, (p-uTLo)/14.0).rgb; float x = dot(t, I.yzw)/max(I.y,max(I.z,I.w)), a = max(I.y,max(I.z,I.w)); x += (mot-0.5)*0.40 + 0.13*sin(p.x*2.1+p.y*1.4+1.3*sin(p.z*2.3+p.y)) + 0.07*sin(p.y*4.3-p.x*2.9+1.7*sin(p.z*3.1));      // no straight border
   float core = smoothstep(0.5,0.78,x), edge = smoothstep(0.3,0.5,x)*(1.0-core);
   vec3 pale = mix(vec3(0.36,0.17,0.15), vec3(0.22,0.075,0.095), smoothstep(0.35,0.8,mot))*(0.8+0.4*fine);
   col = mix(col, vec3(0.13,0.018,0.028), edge*0.7*a); return mix(col, pale, core*min(1.0,0.35+0.6*a)); }
@@ -143,7 +150,7 @@ function heartMat(cat) {
     let body = `#include <color_fragment>
       float ao = vAw.w; diffuseColor.rgb *= 0.35 + 0.65*ao;` + (cat === 'wall' ? '\n if(inHole(vOP)) discard;' : GREATS.includes(cat) ? '\n if(trimmed(vOP)) discard;' : '');
     if (cat === 'wall') body += `
-      int te = int(vAw.y*255.0+0.5), ch = vCw.x > max(vCw.y,max(vCw.z,vCw.w)) ? 0 : vCw.y > max(vCw.z,vCw.w) ? 1 : vCw.z > vCw.w ? 2 : 3;
+      int ch = vCw.x > max(vCw.y,max(vCw.z,vCw.w)) ? 0 : vCw.y > max(vCw.z,vCw.w) ? 1 : vCw.z > vCw.w ? 2 : 3;
       float fat = vAw.z*0.2;   // cm
       // how much of the heart one point of the screen covers, in centimeters: detail finer than that fades out, so it cannot sparkle
       vec3 pa = dFdx(vOP), pb = dFdy(vOP); float px = length(abs(pa)+abs(pb)), fk = 1.0 - smoothstep(0.02, 0.07, px);
@@ -192,12 +199,11 @@ ${E3.ENDO}
       // infarct territory: pale, mottled, dusky edge
       if(uInf.y+uInf.z+uInf.w > 0.0) diffuseColor.rgb = mix(infarct(diffuseColor.rgb, vOP, uInf, vn(vOP*2.6)*0.65+vn(vOP*7.0)*0.35, vn(vOP*18.0)), diffuseColor.rgb, fm*0.8*(1.0-in1));   // the fat on the surface keeps its color
       vec3 tc[4]; tc[0]=vec3(0.95,0.62,0.3); tc[1]=vec3(0.3,0.5,0.95); tc[2]=vec3(0.95,0.88,0.35); tc[3]=vec3(0.92,0.3,0.3);
-      float hc = ch==0?uHiCh.x: ch==1?uHiCh.y: ch==2?uHiCh.z: uHiCh.w;
-      if(uTeach>0.5) diffuseColor.rgb = mix(diffuseColor.rgb, tc[ch]*(0.45+0.55*ao), 0.75);
-      if(hc>0.0) diffuseColor.rgb = mix(diffuseColor.rgb, tc[ch]*(0.5+0.5*ao), 0.7*hc);
-      vec3 ttc[4]; ttc[0]=vec3(1.0); ttc[1]=vec3(0.25,0.85,0.45); ttc[2]=vec3(1.0,0.65,0.15); ttc[3]=vec3(0.35,0.45,1.0);
-      float ht = te==1?uHiTe.y: te==2?uHiTe.z: te==3?uHiTe.w: 0.0;
-      if(ht>0.0) diffuseColor.rgb = mix(diffuseColor.rgb, ttc[te]*(0.5+0.5*ao), 0.7*ht);
+      vec4 cs = cw*cw*cw; cs /= cs.x+cs.y+cs.z+cs.w+1e-5; float hc = dot(uHiCh, cs); vec3 tcm = tc[0]*cs.x + tc[1]*cs.y + tc[2]*cs.z + tc[3]*cs.w;      // one chamber's color runs into the next over a few millimeters
+      if(uTeach>0.5) diffuseColor.rgb = mix(diffuseColor.rgb, tcm*(0.45+0.55*ao), 0.75);
+      if(hc>0.0) diffuseColor.rgb = mix(diffuseColor.rgb, tcm*(0.5+0.5*ao), 0.7*hc);
+      if(uHiTe.y+uHiTe.z+uHiTe.w > 0.0){ vec3 tw = texture(uTer,(vOP-uTLo)/14.0).rgb; tw *= tw; float tm = tw.x+tw.y+tw.z; vec3 ttc = (vec3(0.25,0.85,0.45)*tw.x + vec3(1.0,0.65,0.15)*tw.y + vec3(0.35,0.45,1.0)*tw.z)/(tm+1e-4);      // the areas of the three coronary arteries
+        diffuseColor.rgb = mix(diffuseColor.rgb, ttc*(0.5+0.5*ao), 0.7*dot(uHiTe.yzw,tw)/(tm+1e-4)*smoothstep(0.02,0.2,tm)); }
       paceGlow = paceW(uPaceA, 45.0, 0.12) + paceW(uPaceV, 60.0, 0.2) + paceW(uPaceL, 60.0, 0.2);`;
     else if (cat === 'pap') body += E3.RIDGE;
     else if ((cat === 'valve' || cat === 'avx') && !S.teach) body += E3.VALVE;
@@ -292,7 +298,7 @@ export async function init(stage, onProgress) {
 // how much of each chamber (right atrium, right ventricle, left atrium, left ventricle) a point of the wall belongs to: the borders between them run out softly over half a centimeter
 function chambers(aw, I) { const n = aw.length / 4; let a = new Float32Array(n * 4), k = new Uint8Array(n); for (let i = 0; i < n; i++) a[4 * i + Math.min(3, aw[4 * i])] = 1;
   for (let i = 0; i < I.length; i++) if (k[I[i]] < 250) k[I[i]]++;
-  for (let s = 0; s < 5; s++) { const b = new Float32Array(n * 4); for (let t = 0; t < I.length; t += 3) for (let q = 0; q < 4; q++) { const x = 4 * I[t] + q, y = 4 * I[t + 1] + q, z = 4 * I[t + 2] + q, m = a[x] + a[y] + a[z]; if (m) { b[x] += m; b[y] += m; b[z] += m; } } for (let i = 0; i < n; i++) { const d = 3 * (k[i] || 1); for (let q = 0; q < 4; q++) b[4 * i + q] /= d; } a = b; }
+  for (let s = 0; s < 8; s++) { const b = new Float32Array(n * 4); for (let t = 0; t < I.length; t += 3) for (let q = 0; q < 4; q++) { const x = 4 * I[t] + q, y = 4 * I[t + 1] + q, z = 4 * I[t + 2] + q, m = a[x] + a[y] + a[z]; if (m) { b[x] += m; b[y] += m; b[z] += m; } } for (let i = 0; i < n; i++) { const d = 3 * (k[i] || 1); for (let q = 0; q < 4; q++) b[4 * i + q] /= d; } a = b; }
   const o = new Uint8Array(n * 4); for (let i = 0; i < o.length; i++) o[i] = a[i] * 255; return o; }
 // the directions of a coronary vessel's wall are kept in two bytes each (an octahedron folded flat): where a branch leaves its parent both share them, so there is no edge
 function unfold(A, n) { const N = new Float32Array(n * 3);
@@ -349,7 +355,10 @@ function territories(pos, aw) {
   const N = 48, vs = 14 / N, lo = U.uTLo.value, W = new Float32Array(N * N * N * 4), ix = (v, o) => Math.max(0, Math.min(N - 1, Math.floor((v - o) / vs)));
   for (let i = 0; i < n; i++) { const j = 4 * ((ix(pos[3 * i + 2], lo.z) * N + ix(pos[3 * i + 1], lo.y)) * N + ix(pos[3 * i], lo.x)), t = aw[4 * i + 1]; if (t) W[j + t - 1]++; W[j + 3]++; }
   for (let j = 0; j < W.length; j += 4) if (W[j + 3]) { for (let k = 0; k < 3; k++) W[j + k] /= W[j + 3]; W[j + 3] = 1; }
-  for (let q = 0; q < 3; q++) for (const st of [4, 4 * N, 4 * N * N]) { const w = W.slice(); for (let i = st; i < W.length - st; i++) W[i] = w[i - st] * 0.25 + w[i] * 0.5 + w[i + st] * 0.25; }
+  { let front = []; for (let j = 0; j < W.length; j += 4) if (W[j + 3]) front.push(j); const st = [4, -4, 4 * N, -4 * N, 4 * N * N, -4 * N * N];
+    while (front.length) { const nx = new Set(); for (const j of front) for (const d of st) { const u = j + d; if (u >= 0 && u < W.length && !W[u + 3]) nx.add(u); } front = [...nx];
+      const val = front.map(u => { let a = 0, b = 0, c = 0, m = 0; for (const d of st) { const v = u + d; if (v >= 0 && v < W.length && W[v + 3] === 1) { a += W[v]; b += W[v + 1]; c += W[v + 2]; m++; } } return [a / m, b / m, c / m]; }); front.forEach((u, k) => { [W[u], W[u + 1], W[u + 2]] = val[k]; W[u + 3] = 1; }); } }
+  for (let q = 0; q < 6; q++) for (const st of [4, 4 * N, 4 * N * N]) { const w = W.slice(); for (let i = st; i < W.length - st; i++) W[i] = w[i - st] * 0.25 + w[i] * 0.5 + w[i + st] * 0.25; }
   const D = new Uint8Array(W.length); for (let j = 0; j < W.length; j += 4) { const w = W[j + 3]; if (w > 1e-9) for (let k = 0; k < 3; k++) D[j + k] = 255 * W[j + k] / w; D[j + 3] = 255; }
   const t = new THREE.Data3DTexture(D, N, N, N); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; U.uTer.value = t;
 }
@@ -375,6 +384,9 @@ function depthFirst(mesh) {
 
 // the inflow valves with their leaflets and tendon cords (valves3d.js)
 function addValves() { for (const [k, id, n] of [['tricuspid', 'FMA7234', 'Tricuspid valve'], ['mitral', 'FMA7235', 'Mitral valve'], ['pulmonary', 'FMA7246', 'Pulmonary valve']]) addPart({id, n, c:'valve'}, k === 'pulmonary' ? VL.outflow(THREE, k) : VL.inflow(THREE, k)); }
+// a sick mitral valve has another shape: floppy and billowing (prolapse), thick (rheumatic), or an edge without cords (torn papillary muscle)
+export function mitralShape(o) { const m = S.meshes.find(x => x.userData.id === 'FMA7235'), key = JSON.stringify(o || {}); if (!m || (m.userData.shape || '{}') === key) return; m.userData.shape = key;
+  const old = m.geometry, g = VL.inflow(THREE, 'mitral', o || {}); m.geometry = g; m.children.forEach(c => { if (c.geometry === old) c.geometry = g; }); old.dispose(); }
 function addAorticValve() {
   // BodyParts3D has no aortic valve, so three semilunar cusps are built inside the measured aortic root (lmk.json root): each hangs
   // from a crown-shaped line on the wall, lowest in the middle and highest at the commissures where two cusps meet, forms a
@@ -497,7 +509,7 @@ export function applyVis() {
   for (const [k, op] of [['wall', 0.26], ['pap', 0.4], ['aorta', 0.3], ['cava', 0.3], ['pa', 0.3], ['pv', 0.35]]) if (MATS[k]) {
     const m = MATS[k]; if (m.transparent !== S.see) m.needsUpdate = true; m.transparent = S.see; m.opacity = S.see ? op : 1; m.depthWrite = !S.see; }
   quiet();
-  U.uTeach.value = S.teach ? 1 : 0;
+  U.uTeach.value = S.teach ? 1 : 0; U.uSee.value = S.see ? 1 : 0;
   if (S.teachWas !== !!S.teach) { S.teachWas = !!S.teach; for (const c of PLAIN) if (MATS[c]) MATS[c].needsUpdate = true; }     // plain colors have their own shader
   for (const [cat, c] of Object.entries(TEACH)) if (MATS[cat]) MATS[cat].color.setHex(S.teach ? c : COL[cat]);
   buildCaps(); buildFluid(); placeCaps();
@@ -601,7 +613,8 @@ function buildVesTex() { vesTex = makeField(...vesIn()); }
 // The cut muscle: fibers run around the ventricle in the middle of the wall (cut across, a fine grain of flecks) and climb steeply near
 // both of its surfaces (cut along, streaks beside the edge). They are bundled in sheets with thin pale seams and dark clefts between
 // them, and small vessels cross the wall. g: 0 = middle of the wall, 1 = near a surface
-const CAPFRAG = INFARCT + TILT + `uniform vec4 uInf; uniform vec3 uRtC,uRtN;
+const CAPFRAG = INFARCT + TILT + `uniform vec4 uInf;
+uniform vec3 uRtC,uRtN;
 #ifdef R3D_NZ
 float cn(vec3 p){ vec3 i=floor(p), f=p-i; return texture(r3dNz,(i+f*f*(3.0-2.0*f)+0.5)*0.03125).x; }
 vec3 rnd3(vec3 c){ return texelFetch(r3dNz,ivec3(c)&31,0).yzw; }

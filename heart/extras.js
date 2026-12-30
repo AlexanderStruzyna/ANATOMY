@@ -55,6 +55,14 @@ export function build() {
   const nm = {sa:'Sinoatrial (SA) node', atr:'Internodal pathways / Bachmann bundle', avn:'Atrioventricular (AV) node', his:'Bundle of His', bb:'Bundle branches', purk:'Purkinje fibers'};
   cond.traverse(o => { if (o.isMesh) o.userData = {id:'COND-' + o.material.userData.k, name:nm[o.material.userData.k] + ' (drawn)', cat:'cond'}; });
   X.cond = cond;
+  // the true course of the wiring on the inner surface of the chambers (ekgwires.json, measured for the EKG section) takes the place of these straight strands as soon as it is there
+  const wires = () => fetch('ekgwires.json?v=2').then(r => r.json()).then(j => { const M = {}, seen = {};
+    for (const l of j.lines) { const k = l.k === 'his' ? 'his' : l.k === 'atr' || l.k === 'bach' ? 'atr' : l.k === 'lbb' || l.k === 'rbb' ? l.n > 6 ? 'bb' : 'purk' : ''; if (!k || l.p.length < 9) continue; const c = l.k === 'lbb' ? cLV : l.k === 'rbb' ? cRV : null, P = [];
+      for (let i = 0; i < l.p.length; i += 3) { const q = V(l.p[i] / 100, l.p[i + 1] / 100, l.p[i + 2] / 100); if (c) q.addScaledVector(c.clone().sub(q).normalize(), 0.07); P.push(q); }
+      const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P, false, 'centripetal'), Math.min(60, P.length * 4), k === 'purk' ? 0.018 : k === 'bb' ? l.n > 12 ? 0.05 : 0.032 : 0.04, 6), m = M[k] ||= {P:[], N:[], I:[]}, o = m.P.length / 3; for (const x of g.attributes.position.array) m.P.push(x); for (const x of g.attributes.normal.array) m.N.push(x); for (const x of g.index.array) m.I.push(x + o); g.dispose(); }
+    for (const o of [...cond.children]) { const k = o.material.userData.k; if (!M[k] || o.geometry.type === 'SphereGeometry') continue; if (seen[k]) { cond.remove(o); o.geometry.dispose(); continue; } seen[k] = 1; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(M[k].P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(M[k].N, 3)); g.setIndex(M[k].I); o.geometry.dispose(); o.geometry = g; }
+    window.__X3D?.redraw?.(); }).catch(e => console.warn('wiring', e));
+  (window.requestIdleCallback || (f => setTimeout(f, 1500)))(wires, {timeout:6000});
   // the SA and AV nodes as their own parts, always on and tappable (the full conduction system stays a separate layer).
   // Real nodes are small pale tan patches: the SA node is a comma-shaped strip under the epicardium where the SVC meets the
   // right atrium; the AV node sits in the floor of the right atrium (Koch's triangle), so it shows in See-through and cut views.
