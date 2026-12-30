@@ -58,6 +58,9 @@ treatments, and last what to watch.
   `throat`, `swell` and `mist` it looks into the voice box, which is cut open from side to side.
 - `x:pump/<word>` the muscles that breathe and the two nerves of the diaphragm (`lungs/pumpview.js`): rest, work, free (without a tube), help, tired, flat, nerve, nervehelp and nervesit from the front,
   swing and seesaw from the side. Red is a muscle at work, pale a muscle at rest. `PUMP` in `institution/live.js` says which patient and which setting belong to each word.
+- `x:turn/<word>` a patient at the bedside who is turned onto the belly (`lungs/turnview.js`, the body and the bed come from `bedside.js`): back, team, slide, side, check, belly, swim, swimr,
+  turn (the whole turn), undo (the way back), inside and opens (the lungs seen through the skin), pads, press (from below), nerve, strain, spine, cpr, shock, awake (a woman without a tube), face, tilt.
+  The captions name nobody, so they fit every patient.
 - `x:mol/<scene>-<step>` a medicine at work on its real protein, moving, in 3D: the molecule window of the simulators (mol3d.js) fills the picture
   (`x:mol/b2ar-2`: albuterol in its receptor). The names of the scenes and how many steps each has: `MOL` in `institution/live.js`. The line under the
   picture comes from `../molecules.txt` and is written there in plain words; the captions of the molecule window itself are too hard for a beginner.

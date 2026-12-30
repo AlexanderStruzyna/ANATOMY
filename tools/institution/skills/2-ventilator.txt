@@ -2841,95 +2841,732 @@ tip: Learn to hear the difference between "I cannot" and "I do not want to any m
 - <b>If he pulled the tube out,</b> look at him before you look at the tray.
 tip: Take one patient tomorrow morning and go through the five questions with a colleague. It takes two minutes, and it may save this person a day on the machine.
 
-=== skill-prone | Turning a patient prone | 3 | 25 | lungs:flu-ards-ecmo | Oxygen, airway and ventilator
-goal: Know why the belly position saves lives in severe ARDS, and turn a patient without losing a tube or a line.
-# The problem
-@walk 0 1 2
-## Why it works | g7b;g7
-Most of the lung lies toward the back. On the back it is pressed flat by the heart, the belly and its own wet weight. On the belly it opens. Gravity changes the blood flow much less, so blood and air meet again.
-- More even stretch, so less injury from the ventilator
-- Phlegm drains
-- The right heart has less work
-num: At least 12 hours, better 16 hours or more ; PaO2/FiO2 under 150 on at least 60% oxygen ; In the largest trial deaths at 28 days fell from 33 to 16 of 100
-src: PROSEVA trial, 2013 | https://pubmed.ncbi.nlm.nih.gov/23688302/
-? Oxygen does not get better after turning. Should you turn back and give up? | Why it works | g7
-+ No: the more even stretch protects the lung in any case || Right. In the trial, patients lived longer whether their oxygen rose or not.
-- Yes: without better oxygen there is no benefit || The benefit does not depend on the oxygen.
-- Yes: it shows that the diagnosis is wrong || Some lungs open slowly, some not at all.
-- No: but only if the blood pressure rises || Blood pressure is not the goal of the turn.
-# Who should not be turned
-## Stop and think | g3b;g3
-- Spine that is not stable
-- Open chest or fresh breastbone surgery
-- Pressure in the skull over 30
-- Bleeding from the lungs that needs treatment now
-- Late pregnancy is possible, with a gap for the belly
-- Obesity, drains, kidney filter and ECMO are not reasons against it
+=== skill-prone | Turning a patient prone | 3 | 110 | lungs:ards-acp | Oxygen, airway and ventilator
+goal: Know why some hours on the belly save lives in severe ARDS, find the patients who need it, make a man with a failing right heart safe enough, turn him with five people without losing a tube or a line, care for him for sixteen hours, and know what to do when something goes wrong.
+stands: lungs:ards-acp
+
+# Day three
+@patient
+
+## Almost everything is turned up | x:vent/acp
+Look at the screen beside his lungs. The ventilator gives him nearly all that it can give. The oxygen stands at 80%, and room air has only 21%. The <b>PEEP</b>, the pressure that stays in the lungs between two breaths and holds the air sacs open, stands at 18. Most patients begin with 5.
+And still he does not get better. Each number tells you a part of the reason.
+table: What you see | What it tells you
+row: The finger shows 89% | Too little oxygen gets from his lungs into his blood, although the air is rich in it
+row: The oxygen in a blood sample is 58 mmHg | Healthy people reach 80 to 100, and they breathe room air
+row: The plateau is 33 | This is the pressure that his air sacs have to bear at the end of each breath. The limit is 30
+row: Carbon dioxide: 68 in the blood, but only 34 in the air that he breathes out | Much of the air goes into sacs where no blood runs. It comes out again as it went in
+row: The blood pressure is 84/52, on a high dose of norepinephrine | Too little blood gets through his lungs to the left side of his heart
+sum: Oxygen in the blood ÷ share of oxygen in the air | 58 ÷ 0.80 = 73 | This is the <b>P/F ratio</b>. You will meet it all through this lesson. About 450 is healthy, and below 100 is the most severe group of ARDS.
+What is left to turn up? More oxygen would only reach the air sacs that are open already. More PEEP has just harmed his heart. Larger breaths would tear his lungs. So the next step is not a knob at all. Five people will turn him onto his belly, and there he will stay for sixteen hours.
+
+## What you will learn with him | x:turn/turn=The whole turn in slow motion, 3D
+The picture shows you the whole turn once, from beginning to end. It looks simple. But his life hangs on a tube that is held by a strip of tape, and he cannot help you. So every movement has a reason, and by the end of this lesson you will know all of them.
+- <b>Explain</b> what lying on the belly changes inside the chest, and why it saves lives.
+- <b>Decide</b> who needs it today, and who has to be made safe first.
+- <b>Lead the turn</b> with five people, without losing the tube or a line.
+- <b>Care</b> for a person who lies on the belly for sixteen hours.
+- <b>Act</b> when the tube comes out, or when the heart stops in this position.
+- <b>Help</b> a person who is awake to lie on the belly without anybody's hands.
+tip: If words such as plateau or PEEP are new to you, begin with <a href="case.html?case=skill-vent1" target="_blank" rel="noopener">The ventilator from the beginning</a>. What ARDS does to the lungs is shown step by step in <a href="case.html?case=skill-ards" target="_blank" rel="noopener">Ventilating inflamed lungs (ARDS)</a>.
+
+# Why the belly helps
+## His lungs are like a wet sponge | x:turn/inside=Inside his chest, 3D;x:scan/healthy=A healthy chest, cut across
+The picture lets you look through his skin. He lies on his back, as he has for three days. The bright part of his lungs is open, and it swells with each breath. The dark part at his back is closed. No air goes in there at all.
+Why is it the back that has closed? Put a kitchen sponge full of water on a table. The water sinks to the bottom, and the weight of the wet sponge presses its own lowest layer flat. His lungs are full of fluid, just like this sponge. And at his back everything comes together:
+- <b>The wet lung</b> above presses down on it.
+- <b>The heart</b> lies on it as well.
+- <b>The belly</b> pushes the diaphragm up into the chest. He is a very heavy man, so this push is strong.
+- <b>The shape of the chest</b> makes it worse. The lungs are narrow at the front and wide at the back.
+num: 60 of 100 parts | of the lungs lie in the back half of the chest, and only 40 in the front half. | So whoever lies on the back has the larger half of the lungs at the bottom, exactly where it is pressed flat. | prone20
+
+## Blood that finds no oxygen | lungs/alv-ards/3=One closed air sac, close up;x:scan/supine=His lungs, cut across
+Now follow the blood. The right side of the heart sends all the blood of the body through the lungs. Where it runs past an open air sac, it fills up with oxygen. Where it runs past a closed one, it finds nothing, and it leaves as dark as it came. Behind the lungs both streams flow together again. The dark one pulls the whole number down.
+Blood that takes this empty way is called a <b>shunt</b>.
+why: This is the reason why more oxygen from the wall helps him so little. The extra oxygen reaches only the sacs that are open, and the blood there is full already. The closed sacs get none of it, whether the dial stands at 50% or at 100%. Only one thing helps against a shunt: the closed part has to open.
+The pressure of the ventilator, the PEEP, can open closed air sacs. But it presses on everything at the same time, also on the sacs that are open already, and on the heart. That is what happened to him this morning. So the team needs something that opens the back of the lungs and spares the rest.
+
+## Turn him over, and the back opens | x:turn/opens=The turn, seen from inside, 3D;x:scan/prone=On his belly, cut across
+Watch the first picture for half a minute. It shows the turn again and again, from the inside. With one movement everything changes its place:
+- <b>The heart</b> lies on the breastbone now, and no longer on the lungs.
+- <b>The belly</b> hangs down into the mattress and pushes less against the back of the lungs.
+- <b>The front half</b> of the lungs is at the bottom now. A part of it closes, but this is the smaller half.
+- <b>The back half</b> lies on top. Nothing presses on it any more, and it opens.
+And the blood? You might expect that it runs down to the lowest place, as water does. But it hardly moves. Most of it still runs through the back of the lungs [prone20]. Before the turn it ran past closed air sacs there. Now it runs past open ones, and this is why his oxygen rises.
+num: 71% more blood | ran through each gram of lung at the back when six healthy people turned from the back onto the belly, although their back was on top then. | So blood in the lungs does not simply follow gravity. As long as they lay on the back, this part was squeezed. | proneflow07
+
+## The larger gain: all air sacs carry the load | x:scan/supine=On his back;x:scan/prone=On his belly;lungs/vent-peep/2=Sacs that are stretched too far
+The oxygen is what you see on the monitor. But it is not the main reason why this position saves lives.
+Think of ten people who carry a piano. If seven of them let go, the other three get hurt. On his back only the open front part of his lungs takes part. With each breath the machine pushes 420 mL into him, 30 times a minute, and this small part has to take nearly all of it. On his belly many more air sacs carry the load together.
+num: 3 times stronger | is the pull on the air sacs behind the breastbone than on those beside the spine when a person lies on the back. On the belly the pull is almost the same everywhere. | Sacs that are pulled too hard are injured. Sacs that are pulled too little fall shut after each breath, and the next breath tears them open again. This injures them as well. | prone20
+num: 44 and 46 of 100 | patients died: those whose oxygen clearly rose on the belly, and those whose oxygen did not. | There was no real difference. So never turn a patient back early only because the oxygen has not improved. | proneco03
+num: 35 against 52 of 100 | patients died: those whose carbon dioxide fell on the belly, and those whose carbon dioxide did not. | When the same breaths wash out more carbon dioxide, air and blood have found each other again. This number tells you more than the oxygen. | proneco03
+
+## His right heart gets relief | lungs/pe-organ/3=A right heart that gives way, 3D;lungs/vent-peep/2=Vessels squeezed by too much pressure
+His heart has two halves. The left one pumps the blood through the whole body, and it has a thick wall. The right one only pumps it through the lungs. This is normally easy work, so its wall is thin.
+In his lungs the way is blocked in two ways. Where the air sacs are closed, the vessels beside them get narrow, because there is no oxygen. Where the sacs are blown up too far, their walls press the finest vessels flat. So the right half pumps against a closed door. The first picture shows what this does to it. That patient has a clot in the vessels of the lungs, but the effect on the heart is the same. The right half swells, it presses on the left half beside it, and then the left half has hardly any blood to pump. That is why his pressure falls although his body is full of fluid.
+num: 22 of 100 | patients with ARDS on a ventilator had a right heart that failed like his. | The team saw it with ultrasound in 164 of 752 patients. It was more likely with pneumonia, a P/F ratio below 150, and a carbon dioxide of 48 or more. He has all three. | acp16
+num: 0.91 to 0.61 | is how far the right half shrank, compared with the left half, in 21 such patients after 18 hours on the belly. | Up to 0.6 is normal, and from 1.0 on the swelling is severe. His number this morning is 1.1. | rvprone07
+The belly position opens this door again. More lung is open, so more vessels are open. There is less carbon dioxide and more oxygen in the blood, and both make the vessels wider. And the team can turn down the pressure of the ventilator.
+
+? Half an hour after the turn another man has a carbon dioxide of 46 instead of 52, and a plateau of 25 instead of 28. The oxygen has stayed the same. What do you make of it? | Why the belly helps | x:scan/prone
++ The turn has worked: the same breath now reaches more of the lung || The breath meets less resistance, and it washes out more carbon dioxide. Both mean that more air sacs take part. In a study of 225 patients this said more about survival than the oxygen did.
+- The turn has failed: its purpose is to bring more oxygen into the blood || More oxygen is welcome, but patients whose oxygen did not rise lived just as often as the others. Look at the two numbers that did change.
+- The lung is beyond help: it would show more oxygen by now if it could still open || Some lungs need many hours before the oxygen moves. And two of the numbers here show that something in this lung has already changed.
+- He is waking up: his own breathing has pushed both of these numbers down || Then you would see breaths that he starts himself, and a restless curve. Nothing in the story speaks of that.
+
+? Why does the oxygen in the blood rise on the belly, although the ventilator gives the same air as before? | Why the belly helps | lungs/alv-ards/3
++ The air sacs at the back open, and most of the blood still runs past them || The blood hardly changes its way when the body is turned. What changes is what it meets there: open sacs instead of closed ones.
+- The blood sinks down to the front, where the air sacs have been open all the time || This sounds right, because water would do it. But measurements show that the blood in the lungs hardly follows gravity.
+- The heart beats more slowly, so that the blood has more time to take up oxygen || Blood needs less than a second at an open air sac to fill up. And at a closed one no amount of time would help.
+- The belly no longer presses on the lungs, so that each breath becomes larger || The breath stays at exactly 420 mL, because this is what is set. It is spread in a different way.
+
+# What the studies show
+## One life for every six patients | x:turn/belly=Sixteen hours a day, 3D
+The first patients with ARDS were turned onto the belly in 1976 [prone26]. Everybody could see how their oxygen rose. But for almost forty years nobody could show that more of them survived. Then a large study was planned in a new way, and its result changed intensive care. It is called PROSEVA.
+h: What was done there
+- Only <b>very sick patients</b> took part: a P/F ratio below 150, with at least 60% oxygen and a PEEP of at least 5.
+- <b>Everybody</b> got small breaths of about 6 mL for each kilogram of predicted weight.
+- One half lay on the belly for <b>at least 16 hours</b> in a row, day after day. The other half stayed on the back.
+- They <b>started early</b>: at the latest 36 hours after the tube was placed [prone26].
+num: 16 against 33 of 100 | patients had died after four weeks: on the belly, and on the back. | 466 patients took part. Only a few treatments in intensive care save so many people. | proseva13
+num: 24 against 41 of 100 | patients had died after three months. | So their lives were not only prolonged by some weeks. The gain stayed. | proseva13
+sum: How many patients have to be turned, so that one more survives? | 33 − 16 = 17 more of 100, and 100 ÷ 17 = 6 | About six. Keep this number in mind when somebody says that a turn is too much work.
+
+## Why four older studies found nothing | x:scan/prone=His lungs after hours on the belly
+Before PROSEVA, four large studies had turned patients onto the belly, and none of them could prove a gain. This is not a contradiction. Read the table from the left to the right, and look for what is different in the last row.
+table: Year and patients | Hours a day on the belly | Size of each breath, for each kilogram | Died: belly against back
+row: 2001, 304 patients | 6 to 7 | 10 mL, by the real weight | 21 against 25 of 100
+row: 2004, 791 patients | 8 | 8 mL, by the real weight | 32 against 32 of 100
+row: 2006, 136 patients | 20 | 8 mL, by the real weight | 43 against 58 of 100, but too few patients to be sure
+row: 2009, 342 patients | 20 | 8 mL, by the predicted weight | 31 against 33 of 100
+row: <b>2013, 466 patients</b> | <b>16 or more</b> | <b>6 mL, by the predicted weight</b> | <b>16 against 33 of 100</b>
+The numbers come from a review of all these studies [prone26]. The real weight makes a breath too large in everybody who is heavy, because lungs do not grow with the weight. They only fit the height.
+why: Three things have to come together. <b>Enough hours</b>, because the lung is injured again in every hour on the back. <b>Small breaths</b>, because large ones injure the lung in any position. And <b>patients who are sick enough</b>, because a lung that is almost open has little to gain.
+num: 26% less risk of dying | in the studies with at least 12 hours a day on the belly. With fewer hours no gain could be shown. | For this, 8 studies with 2,129 patients were put together. | pronemeta17
+
+## And yet most patients are never turned | x:turn/team=Five people are all it takes, 3D
+A treatment that costs nothing and saves one of six: you would think that every patient gets it.
+num: 11, then 52, then 26 of 100 | patients who needed it were turned within 12 hours: before, during, and after the years of the pandemic. | 5,944 patients in 37 hospitals in North America were counted. In the pandemic everybody learned how to do it. Then much of the habit was lost again. | proneuse26
+Ask a team why a patient was not turned, and you hear the same worries again and again: he is too heavy, his blood pressure is too low, the tube could come out, there are not enough hands tonight. Some of these are good reasons to prepare something first. Very few are reasons not to turn. The next chapter shows you how to tell them apart.
+
+? A hospital turns its patients with severe ARDS for six hours each afternoon, because more hands are there at this time. After a year no gain can be seen. What is the most likely reason? | What the studies show | x:turn/belly
++ The time is too short: the lung is hurt again in the other 18 hours || In the two older studies with 6 to 8 hours no gain was found either. The gain comes from hours in which the load is spread evenly, and these are only a quarter of the day.
+- The time of day is wrong: in the afternoon the lung opens less than at night || The lung does not know what time it is. Look at how the day is divided between the two positions.
+- The patients were too sick: the position helps only when ARDS is mild || It is the other way around. The gain was shown in patients with a P/F ratio below 150, and those are the very sick ones.
+- The position is of no use: it only makes the number on the monitor look better || In a study of 466 patients it halved the number of deaths. So ask what this hospital does in another way.
+
+# Is he the right patient?
+## Four questions | x:vent/acp=His ventilator this morning
+Before you call the team, you ask four questions. They come from the patients in whom the gain was shown.
+table: The question | Why it matters | Him, today
+row: Is it <b>ARDS</b>, and does he have a <b>breathing tube</b>? | The gain was shown in these patients. For people without a tube there are other rules, and you will find them at the end of this lesson | Yes, for three days
+row: Is the <b>P/F ratio below 150</b>? | Above that, nobody has been able to show that more patients survive | Yes. 58 ÷ 0.80 = 73
+row: Is it that low <b>although</b> he gets at least 60% oxygen and a PEEP of at least 5? | With a PEEP of 0 the ratio looks bad in many patients, and a small change is enough to help them | Yes. 80% and 18
+row: Have the <b>simple things</b> been put right first? | Small breaths, a PEEP that fits, mucus out, tube in the right place. After this some patients get better within hours, and they need no turn | Yes, all of them
+Four times yes. Both the American and the European guideline recommend the belly position for patients like him, and the European one says for how long: at least 16 hours in a row [prone26].
+err: "Let us wait and see. We can always turn him if nothing else helps" | The belly position does not repair a lung. It protects it from further injury, and this works best before the injury has happened. The patients of the study had had their tube for less than 36 hours when they were chosen [prone26]. | The first day on which all four answers are yes is the right day. For him it may have been yesterday. Today is still better than tomorrow.
+
+## Who has to stay on the back | g1@musculoskeletal:jumped-facets=A neck that is not stable, 3D
+Only a few conditions really speak against the turn. For most of them there is a way out, but it has to be prepared.
+table: What speaks against it | Why | What you can do
+row: <b>A spine that is not stable</b> | The bones could move and cut the spinal cord | Do not turn. First a surgeon has to make the spine stable. This is the only reason on which everybody agrees [prone26]
+row: An open wound of the belly, or a fresh wound in the breastbone | The weight of the body lies on it | Ask the surgeon who made the wound
+row: An unstable pelvis, or a broken thigh bone | The ends of the bone move, and they bleed | Hold them first, for example with a frame from the outside
+row: High pressure inside the skull | When the head is turned, the blood leaves it less easily | With a sensor in the skull, and with the head higher than the heart, it can be tried
+row: Rheumatoid arthritis of the upper neck | The two highest bones of the spine can slip when the head is turned | First a stiff collar
+row: <b>A blood pressure that cannot be held</b> | It often falls for some minutes during the turn | First treat the reason. This is the problem of this man
+num: 11 to 16 mmHg | is how the pressure inside the skull rose on the belly in patients with a brain injury, and it went back afterward. Treatment usually begins above 22. | In a few patients it rose much more. So this is possible only with a sensor in the skull. | proneicp26
+
+## What is no reason to wait | x:turn/slide=A heavy man, moved with a sheet, 3D
+And these are the worries that you will hear most often.
+table: The worry | What we know
+row: "He is too heavy" | Very heavy people gain even more. In 33 patients with a BMI of 35 or more, the P/F ratio rose from 118 to 222. In 33 slim patients it rose from 113 to 174. Problems were equally frequent [pronebmi13]
+row: "He needs norepinephrine" | So did 72 of 100 patients who were turned in the PROSEVA study. Their mean pressure only had to be 65 or more [prone20]
+row: "She is pregnant" | 16 women were turned when they were about 27 weeks pregnant. Their P/F ratio rose by three quarters, and in the day after the turn no child had to be born in a hurry [pronepreg22]. The belly has to hang free, and the heartbeat of the child is watched
+row: "He has drains, or a kidney machine" | For a team with practice this is no reason [prone26]
+row: "She had an operation last week" | Not in itself. Ask the surgeon, and do not guess [prone26]
+row: "Nobody here has ever done it" | This is a reason to practice, and to call a hospital that can do it. It is no reason to leave the patient on the back
+tip: Our patient has a BMI of 36. So his weight is no obstacle. It is one more reason for the turn, because on his back this belly presses on his lungs all day long.
+
+~ Four people with ARDS, a breathing tube, and a P/F ratio below 150. What does each of them need first? | Is he the right patient? | x:turn/team
+A man fell from a roof. A bone in his neck is broken, and the operation is planned for tomorrow => On the back until the spine is held
++ Nobody can hold a broken neck still enough while a body is rolled over. After the operation he can be turned.
+*2 Here the blood pressure is not the problem. Look at his neck.
+*3 One more helper does not make a broken neck stable.
+*4 Better settings help his lungs, but they do not answer the question about his neck.
+A woman with a mean pressure of 52. The norepinephrine has been raised three times in this hour => First the blood pressure, then the turn
++ She has nothing left to lose when the pressure falls for some minutes. Find out what makes it fall, treat this, and turn her then.
+*1 Nothing speaks of an injury of her spine.
+*3 She would be on the bed in the wrong moment. Look at the pressure, and at how it has changed within an hour.
+*4 Her ventilator may be set perfectly. What is failing at this moment is something else.
+A man with a BMI of 45. Mean pressure 78, 70% oxygen, PEEP 12, small breaths since yesterday => The turn now, with one or two more helpers
++ All four answers are yes. His weight is a question of hands, not a reason to wait.
+*1 His spine is healthy. Here nobody has to operate first.
+*2 A mean pressure of 78 is good.
+*4 His settings have been right since yesterday. This has been done already.
+A woman who got her tube 40 minutes ago. Breaths of 10 mL for each kilogram, PEEP 5, 60% oxygen => First better settings, then look again
++ Smaller breaths and a PEEP that fits come first. Some patients are far above 150 a few hours later. If she is not, she is turned today.
+*1 Nothing is broken here.
+*2 Nothing in this story speaks of a low pressure.
+*3 It is too early for this step. Look at the size of her breaths.
+# First make him safe
+## 63 is too low for a turn | x:vent/acp=His blood pressure this morning
+One of the four answers was yes, and still something is missing. Look at the table of the last chapter: "a blood pressure that cannot be held". The number that counts here is the mean pressure. It is the average pressure that pushes the blood through his organs, all the time, in every beat and between the beats.
+sum: Mean pressure | (84 + 2 × 52) ÷ 3 = 63 mmHg | The lower number counts twice, because the heart rests longer than it squeezes. The goal is at least 65.
+A turn costs pressure for some minutes. The sleep medicine is raised, the large veins are bent, and the heart has to get used to a new position. Somebody who starts at 80 does not notice this. He starts at 63, and he has nothing to give away.
+num: 65 or more | was the mean pressure that a patient had to have before the turn in the PROSEVA study, with or without medicine. | So this is not a rule against patients in shock. It only says: first hold the pressure, then turn. | prone20
+num: 10 of 100 | is how often a low blood pressure was reported on the belly, in a review of 28 studies. | So it is not rare, even in patients who were steady before. | proneharm21
+
+## Empty, or blocked? | lungs/pe-organ/3=A blocked way: here by a clot;lungs/vent-peep/2=A blocked way: here by too much pressure
+Before you treat a low pressure, ask why it is low. Two very different things can be behind it, and what helps one of them harms the other.
+table: Look at | The vessels are empty | The way through the lungs is blocked | Him
+row: Veins of the neck | Flat | Full | Full
+row: Pressure in front of the right heart | Low | High | 19 mmHg, and normal is 2 to 8
+row: Fluid in the last days | Less in than out | More in than out | 6 liters more in than out
+row: Ultrasound of the heart | Both halves are small and nearly empty | The right half is larger than the left | Right to left 1.1
+row: <b>What helps</b> | Fluid | Opening the way | Opening the way
+Both pictures show the same trouble with two different causes. In the first one a clot blocks the vessels of the lungs. In the second one it is the pressure of the ventilator: the air sacs are blown up so far that their walls flatten the vessels between them. This is his problem.
+err: "His pressure is low, so let us give a liter of fluid" | His right heart is overfull already. More fluid makes it swell further. It presses on the left half, and even less blood gets out into the body. | Look at the neck veins and at the ultrasound first. Fluid is for a heart that is empty.
+
+## Take the pressure off his vessels | x:vent/acp=PEEP 18;x:vent/acpdown=PEEP 12, some minutes later
+The team lowers the PEEP from 18 to 12, two steps down with a look at the monitor after each. Open the two pictures one after the other, and compare the numbers.
+table: The number | PEEP 18 | PEEP 12 | What it means
+row: Blood pressure | 85/50 | 102/60 | More blood gets through the lungs to the left heart
+row: Mean pressure | 62 | 74 | Now he has something to give away
+row: Plateau | 33 | 26 | His open air sacs are no longer stretched too far
+row: Carbon dioxide in the blood | 71 | 53 | Blood runs again past sacs that had air but no blood
+row: Finger | 89% | 89% | Nothing is lost
+The last row is the interesting one. PEEP is meant to bring oxygen, and still the finger shows the same with less of it. So the pressure of 18 had not opened the back of his lungs at all. It had only blown up the front.
+why: Too little PEEP lets air sacs fall shut. Too much of it stretches the open ones and squeezes the vessels. The right number lies in between, and it is different in each patient. The blood pressure and the plateau tell you when you have gone too far.
+tip: The numbers in this lesson come from the live simulator, so they may differ by one or two from what you read here. That is so with real patients, too.
+
+## The medicine that holds his pressure | x:mol/b1ar-2~norepi=Norepinephrine at work, 3D
+He goes on getting norepinephrine. It tightens the vessels of the body and makes the heart squeeze harder. For the right heart it does one thing more: it raises the pressure in the aorta, and from there the heart muscle itself gets its blood.
+Before the turn you look at three things:
+- <b>Is the syringe or the bag full?</b> If it runs empty in the middle of the turn, his pressure falls within a minute or two, and all hands are busy.
+- <b>Which line does it run through?</b> Mark this line. It must not be bent, pulled, or closed.
+- <b>Who can raise the dose?</b> One person stands at the pump and does nothing else, or the person at the head says clearly when it is needed.
+err: Waiting until he needs no norepinephrine at all | It may take days until then, and he spends all of them on his back. | A steady dose and a mean pressure of 65 or more are enough.
+
+? The PEEP is at 12 now. The blood pressure has been 102/60 for an hour with the same dose of norepinephrine, and the finger shows 89% with 80% oxygen. When do you turn him? | First make him safe | x:vent/acpdown
++ Now: his mean pressure is 74, and it is steady || He has what he was missing this morning. Each further hour on his back is another hour in which his lungs are injured.
+- When the finger shows 94% on his back || Turn this around. The 89% is one of the reasons why he needs the belly position. On his back he has no way to get to 94%.
+- Tomorrow morning, if the pressure is still steady || One hour with a steady pressure is enough to begin. In the study that saved lives, patients were turned as early as possible.
+- When he can do without norepinephrine || Most of the patients who were turned in the large study needed such a medicine. What counts is the pressure, not how it is held.
+
+# Before anybody touches him
+## Five people, five jobs | x:turn/team
+Look at the picture. Everybody has a place, and everybody has only one job.
+table: Place | Job
+row: <b>At the head</b> | Holds the tube with one hand and the head with the other. Gives all the commands. Lets go of the tube at no time
+row: <b>Two at the shoulders</b>, one on each side | Move the chest and the arms
+row: <b>Two at the hips</b>, one on each side | Move the hips and the legs, and watch the lines that leave at the foot of the bed
+Our patient is very heavy, so one or two more helpers stand ready at the hips. If the hospital has a lift, it can do the heavy part of the work.
+Everybody has to know beforehand what the command means. The person at the head says: "On three. One, two, three." And the team agrees: do we move on the word three, or after it? This sounds childish. But if one side pulls half a second earlier, the body twists, and the tube twists with it.
+num: 384 turns | were done by trained teams with a checklist. There was a problem in 9 of 100 turns, and only 1 of 100 had to be broken off. | 109 volunteers from all parts of the hospital had learned it in a short training. So this can be learned. You need no special talent, but you need practice and a list. | proneteam20
+
+## Which way around? | x:turn/slide=First to the far edge, 3D;x:turn/side=Then toward the ventilator, 3D
+There are two ways to roll over, and one of them is dangerous. The hoses of the ventilator are only as long as they are. If he is rolled away from the machine, they get tight, and they pull at the tube. If he is rolled <b>toward the machine</b>, his mouth comes closer to it, and the hoses get looser.
+So you decide the direction first, and everything else follows from it:
+how: Look where the ventilator stands: he will be rolled toward this side ; So he first has to be moved to the other edge of the bed, or there would be no room to roll ; Look where the line in his neck runs. If this vein is on the side on which he will lie for a moment, give the line more slack ; Check that every hose and every line is long enough for a half turn, before anybody lifts
+err: Rolling him in the middle of the bed | In the middle he has only half a mattress in front of him. After the roll he would lie on the edge, or over it. | First sideways, then over. The turn always has two parts.
+
+## The tube is his life | x:turn/face=How the tube lies, 3D;x:air/calm=The tube in the body, 3D
+Everything he breathes comes through a plastic tube as wide as your little finger. A person who is turned loses it only rarely. But it moves in almost everybody.
+num: 92 of 100 | tubes had moved after the turn onto the belly, and almost half of these by 1 cm or more. In 86 of 100 the pressure in the balloon had changed. | This was measured in 132 people who were turned for an operation on the back. The tubes tended to move outward. | pronetube13
+Why does it move, although it is taped? Because the tip follows the chin. When the chin sinks to the chest, the tip can go 2 cm deeper. When the head is bent back, it can come up by 3 cm [chin94]. And while a body is rolled over, the head never keeps quite still.
+- <b>Read the mark at the teeth</b>, say it out loud, and write it down. His is 23 cm. After the turn you will compare.
+- <b>Suction</b> the mouth, the throat and the tube. On the belly the saliva runs out of the mouth, and wet tape does not hold.
+- <b>Put on new tape</b>, and test it with a gentle pull. A hard plastic holder would press into his cheek for sixteen hours.
+- <b>Measure the pressure in the balloon.</b> It should be 20 to 30 cmH2O, so that nothing runs past it, and no more.
+- <b>Look at the last X-ray.</b> The tip should end about 5 cm above the place where the windpipe divides [tip76]. If it is too deep already, the turn can push it into one lung.
+warn: Put these things within reach of the person at the head: a bag with a PEEP valve and a mask, a new tube of the same size, a larynx mask, and suction. You will most likely not need them. But if the tube comes out, nobody has time to look for them.
+
+## Every line needs a free way | x:turn/back=Tube, hoses and lines, 3D
+Count what goes into him and what comes out of him: two wide hoses to the ventilator, a feeding tube, a line in the neck vein, a line in the artery of the wrist, a clip on the finger, five electrodes with their cables, and a urine catheter. When a body rolls over, everything that lies across it is wound around it like thread around a spool.
+One simple rule protects him from this:
+- What leaves the body <b>above the waist</b> runs toward the head of the bed.
+- What leaves the body <b>below the waist</b> runs toward the foot of the bed.
+- <b>Nothing</b> runs across the body.
+why: A line that runs along the body only turns around itself when the body rolls. A line that runs across becomes a rope, and at its end hangs a catheter that somebody has placed in a large vein.
+table: The line | What happens to it
+row: Neck vein | It goes up past his head, with slack for a half turn. What is not needed now is taken off, and the norepinephrine stays on
+row: Artery of the wrist, clip on the finger | Both stay on. You want to see his pressure and his oxygen during the whole turn
+row: Electrodes | They come off the chest when he lies on his side, and new ones go onto his back. Nobody should lie on hard buttons for sixteen hours
+row: Urine catheter | The bag is emptied. The tube runs between his legs to the foot of the bed
+row: A chest drain, if there is one | It stays open, and its box stays lower than his chest. A closed drain can trap air around the lung
+tip: Take each line in your hand once, and follow it from the skin to its end. The eye misses the loop that hangs on the bed rail. The hand does not.
+
+## Stomach, eyes and skin | x:turn/press=Where the bed will press on him, 3D;x:turn/face=His face after the turn, 3D
+Three things are easily forgotten in the hurry, and patients suffer from them long after the lungs have healed.
+h: The stomach
+Stop the tube feeding, and empty the stomach through the feeding tube. When he lies on his belly, he lies on his stomach, too.
+num: 2.3 times higher | were the odds of vomiting when patients were fed on the belly and not on the back. The odds of a new pneumonia were higher as well. | 5 studies with 319 patients. For the turn itself the stomach should be empty. Afterward he is fed again, but slowly. | pronefeed25
+h: The eyes
+In a deep sleep the lids do not close completely, and nobody blinks. The surface of the eye dries out, and then a fold in the sheet is enough to scratch it. Clean the eyes, put ointment into them, close the lids, and lay a thin clear cover over them.
+num: Ointment or a clear cover | protected the eyes better than tape that only held the lids shut. This was tested in 152 patients over seven days. | So tape alone is not enough, and it can pull at the lids. | eyecover20
+h: The skin
+Look at his front now, while you can see it: forehead, cheeks, chin, chest, hip bones, knees. Write down every red spot. Then put soft foam dressings on the places where bone lies close under the skin. The picture shows them in red.
+num: From 58 to 26 of 100 | patients with an open pressure sore: before and after a team had learned one fixed way to protect the skin, with foam dressings and close checks. | 70 patients. It does not prevent every sore, but it prevents more than half of them. | soreteam25
+
+## Deeply asleep, and quite still | x:mol/gabaa-2~sleep=The sleep medicine at work, 3D;x:mol/nachr-3=The muscle relaxant at work, 3D
+He is asleep already. For the turn the sleep is made a little deeper, and he gets a medicine against pain.
+why: One cough in the middle of the turn can push the tube out. One bite can close it. And imagine that you wake up while five people roll you over, with a tube in your throat, and you cannot say a word.
+Many patients also get a dose of a muscle relaxant. It blocks the signal between the nerve and the muscle, so that he cannot cough or press against the ventilator. In the PROSEVA study most patients got such a medicine [prone26]. But not everybody needs it, and the team decides this for each patient [prone20].
+warn: First the sleep, then the muscle relaxant, always in this order. This medicine takes away the movement and nothing else. Somebody who is awake under it hears and feels everything, and cannot show it with the smallest sign.
+Then the oxygen is turned up to 100%, at least five minutes before the turn. This fills the open part of his lungs with pure oxygen. If a hose comes off, the supply lasts a little longer. In lungs as sick as his it does not last long, so nobody should rely on it.
+
+## Say it out loud | x:turn/team=Everybody in place, 3D
+Now everybody stands in place, with empty hands. One person reads the questions, and the one who is responsible answers. It takes one minute.
+table: Question | Answer
+row: The tube? | 23 at the teeth. New tape. Suctioned
+row: The oxygen? | 100% for five minutes
+row: The stomach? | Feeding stopped. Empty
+row: The norepinephrine? | The syringe is full, and the line is free
+row: The lines? | Above the waist to the head, below the waist to the foot
+row: Eyes and skin? | Eyes covered. Foam is on
+row: The sleep? | Deep. No cough when I suction him
+row: Which way? | First to the window, then toward the ventilator. We move on the word three
+row: <b>And if the tube comes out?</b> | <b>Back onto his back at once. I have the mask in my hand</b>
+The last question is the most important one. Everybody has to know the answer before it is needed, because then nobody will have time to explain it.
+tip: Anybody in the team may say "stop" at any moment, also the youngest one. Then everybody stops, and nobody has to apologize for it.
+
+~ Each step of the preparation protects him from something. From what? | Preparation | x:turn/back
+You read the mark on the tube at the teeth, and you write it down => A tube that slips without anybody noticing
++ Without the number from before, nobody can say if 25 is new, or if it has been there all day.
+*2 Reading a number does not empty anything. Think of what this number tells you after the turn.
+*3 The mark on the tube says nothing about how long his oxygen lasts.
+*4 The mark is about the tube, not about the lines.
+You empty the stomach through the feeding tube => Food that comes up and runs into the lungs
++ On the belly the weight of his body presses on the stomach. What is not in there cannot come up.
+*1 The feeding tube and the breathing tube are two different tubes.
+*3 An empty stomach does not give him more oxygen.
+*4 The feeding tube has to be taped as well, but this is not why you empty the stomach.
+You turn the oxygen up to 100% some minutes earlier => A fall of the oxygen within seconds if a hose comes off
++ The open air sacs are filled with pure oxygen, and his blood can live on this supply for a short time.
+*1 More oxygen does not hold a tube in place.
+*2 Oxygen has nothing to do with the stomach.
+*4 The dial on the ventilator does not free a line.
+You lay every line along his body, and none across => A catheter that is torn out when the body rolls
++ A line that runs along the body turns around itself. A line that runs across is wound up and pulled.
+*1 The tube moves with the chin, not with the lines.
+*2 The lines do not press on the stomach.
+*3 This has nothing to do with how much oxygen is in his lungs.
+
 # The turn
-## Get ready | g6b;g6
-- Five people: one at the head who holds the tube and gives the commands, two on each side.
-- Stop the tube feeding and empty the stomach. 100% oxygen. Deeper sedation.
-- Tape the tube, note the depth. Lines toward the head or the foot, all in one direction.
-- Eyes closed with gel and tape. Foam on the face, the chest and the knees.
-- EKG stickers off the chest, new ones on the back after the turn.
-> Put the turn in order | Order | g7
-Check tube depth and lines, 100% oxygen, sedation deep enough
-+ Everything that can slip must be safe before anybody moves.
-Slide the patient to the edge, away from the ventilator
-+ It makes room to roll the patient toward the machine, so the tubing stays slack.
-- With the first pull something could slip out.
-Tuck the arm under, turn onto the side, stop and look at the tube
-+ On the side you can stop and still go back.
-- The patient lies in the middle of the bed and would roll over the edge.
-On the belly, head to one side
-+ The head faces the ventilator, and nothing presses on the eyes.
-- In one single swing nobody would see what happens to the tube.
-Listen to both lungs, carbon dioxide wave
-+ The tube slips easily during the turn.
-- The turn is not finished yet.
-New EKG stickers, check pressure points, belly free
-+ The belly must hang free, so that the lungs have room.
-- It matters for the next hours, but something else decides about the next minutes.
-Swimmer position; change head and arms every 2 to 4 hours
-+ It takes the pressure off the same spots and off the nerves of the arm.
-- This is the care for the hours after the turn.
-warn: If the tube comes out on the belly: bag with a mask from the side, a larynx mask can be placed. Then turn back.
-~ Match the risk to how you prevent it | Complications | g8
-Pressure sore on the face => Foam, and turn the head every 2 to 4 hours
-+ The face carries weight that it is not made for.
--2 A soft pillow under the head does not help the shoulder.
--3 Foam spreads the weight, but the weight should not lie there at all.
--4 Foam does not hold a tube in place.
-Injury of the nerves to the arm => Never both arms up, no shoulder pushed back
-+ Pulled shoulders stretch the nerves in the armpit.
--1 The arms do not carry the weight of the face.
--3 The arms do not touch the eyes.
--4 The arms do not move the tube.
-Blindness and scratched eyes => Eyes closed and free, no pressure on them
-+ Pressure on the eye stops its blood flow.
--1 It is right for the eyes, but the skin over the bones needs something else.
--2 The eyes have nothing to do with the armpit.
--4 The eyes have nothing to do with the tube.
-Tube slips into one lung => Depth and both sides checked after every turn
-+ The tube moves with the head. Chin down pushes it in, chin up pulls it out.
--1 The ears of the examiner do not relieve the skin.
--2 The lungs do not tell you how the shoulder lies.
--3 You would check the wrong place.
-? The heart stops while the patient lies on the belly. What do you do? | Emergencies | g3
-+ Start compressions between the shoulder blades while the team gets ready to turn || Right. The same rate and depth. Turn back as soon as enough hands are there.
-- Turn first, however long it takes, then compress || Minutes without blood flow while lines are untangled.
-- Give epinephrine and wait for the turn || Without compressions it stays where you put it.
-- Take the tube out, because the airway is the likely cause || Check the carbon dioxide wave first. Do not remove what may work.
-# Afterward
-@walk 8 9
-## When can you stop? | g9b;g9
-Turn onto the back every day and look: PaO2/FiO2 over 150 with 60% oxygen or less and PEEP of 10 or less, four hours after turning back. Then no more turns are needed.
-# Remember
-## What to take with you | g9
-- PaO2/FiO2 under 150: early, 16 hours, every day.
-- Five people, one voice at the head.
-- Tube depth and lines before, during and after.
-- The benefit does not depend on the oxygen number.
+## First sideways | x:turn/slide=To the far edge, 3D
+Five people, one voice. The first movement is the smallest one, and it is often forgotten.
+how: Roll up the edges of the sheet on both sides, until the rolls touch his body ; Take hold of the rolls close to him, bend your knees, and keep your back straight ; On three, move him to the edge that is farther from the ventilator ; Lay the arm on which he will roll straight along his body, with the palm against the thigh
+why: He is about to turn half around himself. For this he needs as much free mattress in front of him as his body is wide. If he stayed in the middle, he would end up on the edge.
+The hands hold the sheet, never his arms or his shoulders. A sheet spreads the pull over his whole back. A hand that pulls at a limp arm can pull the shoulder out of its joint.
+
+## Onto the side, and stop | x:turn/side=On his side, 3D;x:turn/check=The same moment, seen from the ventilator, 3D
+On three he is rolled onto his side, toward the ventilator. And now comes the most important command of the whole turn: <b>stop</b>.
+Up to this point everything can still be undone. You can go back just as easily as on. So you look now, and not at the end.
+table: Look at | What you want to see
+row: The mark at the teeth | 23, as before
+row: The carbon dioxide line | One wave with each breath
+row: The finger and the pressure of the artery | About as they were a minute ago
+row: Every line | Loose. Nothing is pulling
+While he lies on his side, one helper takes the electrodes off the chest and puts new ones onto the back. And everybody can see the skin of his back, on which he has been lying for three days. Look at it now, because the next chance comes tomorrow.
+tip: If something is not right, take your time. He can lie on his side for some minutes, as long as four hands hold him.
+
+## Onto the belly | x:turn/belly=On his belly, 3D
+On three the team lets him down slowly, until his chest lies on the mattress. The person at the head has the most difficult part. The head, the neck and the body turn like one piece of wood. Only at the very end the face is laid to one side, toward the ventilator.
+- The arm that was under his body is guided out below him. Nobody pulls at it.
+- The face lies on its side. Nothing touches the eye.
+- The tube comes out of the corner of the mouth that looks up. So it does not lie between his cheek and the mattress.
+- <b>Nobody lets go yet.</b> First the person at the head says the mark at the teeth out loud. Then somebody else reads the carbon dioxide line, the finger and the pressure. Only then the hands come off.
+why: If the head stayed behind while the body turned, two things would happen at once. The neck would be twisted, and the tube would be pulled. That is why the voice that gives the commands belongs to the person who holds the head.
+
+## Arms like a swimmer | x:turn/swim=The position of a swimmer, 3D
+Now he is laid in such a way that he can stay for hours. Think of somebody who swims the crawl: one arm is in front, the other one behind, and the face looks to the arm in front.
+- One arm is up, on the side to which his face looks. The upper arm is <b>no higher than the shoulder</b>, and the elbow is bent to a right angle.
+- The other arm lies along his body, with the palm up.
+- The shoulders do not hang down. A flat pad under the upper chest helps if they do.
+- The knees and the shins lie on a pillow, so that the toes do not press into the mattress.
+- The whole bed is tilted a little, so that the head is higher than the heart.
+why: With both arms down, the shoulders sink forward for sixteen hours. With both arms up, the nerves of both arms are stretched. The position of a swimmer is the middle way, and it can be changed from one side to the other.
+
+## The whole turn once more | x:turn/turn=The whole turn in slow motion, 3D
+Watch it again from beginning to end. The text in the picture counts six steps. You know the reasons now, so say each of them to yourself before you read it here.
+table: Step | Why it comes just here
+row: 1. To the edge farther from the ventilator | It makes the room in which he can roll
+row: 2. Onto the side, toward the ventilator | The hoses get looser, not tighter
+row: 3. Stop | This is the last place from which you can easily go back
+row: 4. On, until the chest lies on the mattress | Slowly, with head and body as one piece
+row: 5. Check before anybody lets go | If the tube has slipped, all hands are still there
+row: 6. One arm up, the other one down | It protects the shoulders and the nerves for the next hours
+
+> Put the turn in order | The turn | x:turn/team
+Read the list out loud, with everybody in place
++ Whatever is missing is found now, while he still lies safely on his back.
+Move him to the edge that is farther from the ventilator
++ This makes the room in which he can roll.
+- With the first pull something could slip. One thing has to be said before anybody moves him.
+Roll him onto his side, toward the ventilator
++ In this direction the hoses get looser.
+- He still lies in the middle of the bed. From there he would roll over the edge.
+Stop: look at the mark, the carbon dioxide line and the lines
++ From here you can still go back as easily as on.
+- He still lies flat on his back. The moment to look comes when half of the way is done.
+Take the electrodes off the chest, and put new ones onto the back
++ On his side you reach both, his chest and his back.
+- First make sure that he still gets air. The electrodes can wait for ten seconds.
+Roll on, until his chest lies on the mattress
++ Slowly, with the head and the body as one piece.
+- Something is still on his chest that he should not lie on for sixteen hours.
+Check the tube and the pressure, before anybody lets go
++ If something is wrong now, all hands are still there to turn him back.
+- He is not on his belly yet.
+Bring his arms into the position of a swimmer
++ This is about the next hours. The minutes before belonged to the tube.
+- Good for his shoulders. But something else decides about the next minute.
+
+## The first five minutes on his belly | x:vent/acpprone=His ventilator on the belly;x:turn/face=His face, 3D
+The turn is over, and everybody wants to go. Stay for five minutes. Whatever has slipped shows itself now.
+table: What you see | What it can mean | What you do
+row: The carbon dioxide line is flat | The tube is out, or a hose has come off | Look at both at once. The chapter "When something goes wrong" tells you how to go on
+row: The mark at the teeth has changed | The tube has moved | Bring it back to 23, check the balloon, and listen to both sides
+row: Only one side of the chest rises | The tube is too deep, or mucus has moved | Look at the mark, then suction
+row: The oxygen falls by some points | The part that is at the bottom now closes at once, and the back needs time to open | Stay at 100% and wait, as long as the tube and the wave are fine
+row: The blood pressure falls | The heart has to get used to it, and the sleep medicine is deeper | More norepinephrine. Is the belly free? Is the line bent?
+row: The peak pressure rises, the plateau does not | The tube is bent, or full of mucus | Look into the mouth, then suction
+num: 38 of 100 | is how often a severe fall of the oxygen was reported in the studies on this position. | So be prepared for it. By itself it is no reason to turn him back, as long as you know that the tube is in its place. | proneharm21
+
+? Before the turn the mark at a woman's teeth was 21 cm. On the belly it is 24. The right side of her chest rises well, the left one hardly at all. What do you do? | The first five minutes | x:turn/face
++ You pull the tube back to 21, and then you listen to both sides again || Three centimeters are enough for the tip to slip past the fork into the right lung. When the tube is back, the left side should rise again.
+- You put a needle into the left side, because air must have collected there || Air around a lung also makes one side silent. But something in this story has changed by three centimeters, and it explains everything without a needle.
+- You suction, because mucus must have moved into the left lung during the turn || This happens as well. But first explain the number that has changed since she lay on her back.
+- You wait, because on the belly the left lung is always the slower one || On the belly the heart lies lower, and the left lung has more room than before. Such a clear difference between the sides needs a reason.
+
+? Two minutes after the turn the carbon dioxide line is suddenly flat. The finger still shows 95%. What do you think? | The first five minutes | x:turn/swim
++ The tube is out or a hose is off, until I have proved something else || Carbon dioxide comes only from lungs that breathe. The finger shows the past: with 100% oxygen in the lungs it can stay high for a while after the last breath.
+- The lungs have opened so well that no carbon dioxide is left in them || His body makes carbon dioxide every second. Better lungs show a higher wave, not a flat line.
+- The sensor does not work in this position, and the finger proves that he is well || The sensor does not know how the patient lies. And the finger is slow: it tells you what was true some time ago.
+- The heart needs time to get used to the position, so this will pass by itself || A weak heart makes the wave smaller. It does not make it disappear while the finger still shows 95% and a pulse.
+
+# Sixteen hours
+## Use what he has won | x:vent/acpprone=His ventilator now;x:scan/prone=His lungs now
+Look at the screen half an hour later. The same small breaths, the same PEEP of 12, the same dose of norepinephrine. Only his position has changed.
+table: The number | On the back | On the belly | What it means
+row: Finger, with 80% oxygen | 89% | 97% | Blood finds open air sacs again
+row: Carbon dioxide in the blood | 53 | 48 | The same breaths wash out more
+row: Plateau | 26 | 25 | Although the chest is stiffer in this position
+row: Blood pressure | 102/60 | 107/64 | The right heart has an easier way
+row: Pulse | 115 | 103 | The heart does not have to hurry so much
+Now you can take something back. The order matters:
+- <b>First the oxygen.</b> Turn it down in steps, until the finger rests between 92 and 96%. At 97% you would not notice if his lungs got worse. And pure oxygen for days harms the lung itself.
+- <b>Then the norepinephrine</b>, as far as the mean pressure stays at 65 or more.
+- <b>The PEEP last</b>, and only after some hours. It holds open what the turn has opened.
+why: On the belly the front of his chest lies on the mattress and cannot move. The back of the chest is stiff by nature. So the whole chest becomes harder to fill, and you would expect a higher plateau. When it stays the same or falls, the lung must have become softer. It has opened [prone20].
+
+! Your turn: make him safe, turn him, and use what he wins | vent-prone | Sixteen hours
+
+## Every few hours: the other cheek, the other arm | x:turn/swim=First this way, 3D;x:turn/swimr=Some hours later, 3D
+He cannot say that his ear hurts. He cannot shift his weight, as you do all night without knowing it. So the team has to do it for him.
+how: One person takes the tube and the head, one stands at each shoulder ; Lay both arms down along the body ; Lift the shoulders, so that the head is free ; Turn the face to the other side ; Bring up the arm to which the face looks now ; Look at the mark at the teeth, the wave, both eyes and the cheek that was at the bottom
+num: Every 2 to 4 hours | is how often a group of experts advises to change head and arms. | One hospital lifted the shoulders and changed the side every 6 hours, and moved the head a little every 4 hours. The sores of the face became milder there. No study has compared the times with each other. | prone20 faceturn23
+Between two changes, a small movement is enough: tip the head by a finger's width, slide a hand under the cheek, straighten a fold. Skin dies when no blood gets into it. A few seconds without pressure let the blood back in.
+
+## Where the bed presses | x:turn/press=Seen from below, 3D
+The picture shows him from below, as if the mattress were made of glass. Where he touches it, he is yellow. Where bone lies close under the skin, he is red. These places need your eyes and your hands.
+num: 14 against 8 | patients with a new pressure sore were counted for every 1,000 days in intensive care: in the group on the belly, and in the group on the back. | This comes from the PROSEVA study. The belly position saves lives, and it costs skin. Both are true. The sores were more frequent in people over 60 and in heavy people. He is one of them. | pronesore14
+- <b>Face:</b> forehead, cheek, ear and chin. Most of the sores are here. The tube and its band must not lie between the skin and the mattress.
+- <b>Chest:</b> ribs, collarbones, and the breasts in women. They lie flat, never folded.
+- <b>Hip bones and knees:</b> soft foam, and a pillow under the shins.
+- <b>Toes:</b> they hang free over the pillow or over the end of the mattress.
+- <b>In men:</b> look that the genitals are not pinched between the legs. This is easily forgotten.
+- <b>Whatever lies under him:</b> cables, caps, syringes, folds. Slide your flat hand under him once, from the shoulder to the knee.
+err: A thick ring of rubber under the face | It takes the pressure off one place and puts all of it on a circle around it. The blood cannot get into the skin inside the ring. | A soft, flat gel pad or a foam with a gap for the tube.
+
+## The nerves of the arm | x:turn/nerve=The nerves lie loose, 3D;x:turn/strain=The nerves are pulled tight, 3D
+All the nerves of the arm come out of the neck in one bundle. They run under the collarbone and through the armpit. When you are awake and your arm falls asleep, you turn over. He does not feel it. After sixteen hours the damage can last for months, and a man who has survived ARDS cannot lift his cup.
+Open the second picture. It shows the mistake: the arm is far above the shoulder, the shoulder hangs down, and the face looks away from the arm. All three pull at the bundle in the same direction.
+num: From 23 to 4 of 100 | survivors had a serious nerve injury: before and after a hospital had changed its rules for the arms and had taught them to everybody. | 93 patients in the first wave of the pandemic, and 309 in the second. | pronenerve23
+- The upper arm never goes above the shoulder.
+- The face looks <b>toward</b> the raised arm, never away from it.
+- The shoulder does not hang. A flat pad under the chest holds it.
+- The elbow is bent, and the soft groove on its inner side is padded. A nerve runs there right under the skin.
+- The arms change every 2 to 4 hours, together with the head.
+tip: On the day when he wakes up, ask him to spread his fingers, to lift his arm, and to say where he feels your touch. A nerve injury that is found early can be treated by a specialist. One that nobody looks for is found at home.
+
+## Pads under chest and hips: yes or no? | x:turn/pads=With pads, 3D;x:turn/belly=Without pads, 3D
+Many teams lay one pad under the chest and one under the hips, so that the belly hangs free. This sounds sensible, and one third of the instructions recommends it [proneharm21]. But it has a price.
+table: | With pads | Without pads
+row: The belly | Hangs free | Lies on the mattress
+row: The oxygen | No better in the one study that measured both | The same
+row: The chest | Becomes stiffer | Moves more easily
+row: The weight | Rests on two small places | Is spread over the whole front
+row: Good for | Pregnant women, a very large belly, a fresh wound of the belly | Everybody else
+num: Almost twice the pressure on the skin | with pads: 19 in place of 11 cmH2O. | This was measured in 4 healthy people, and the oxygen in 11 patients with ARDS. So it is a small study, but nobody has shown the opposite. | pads06
+So there is no rule for everybody. Our man has a very large belly, and pads may help him. If the team uses them, they are soft and wide, and somebody looks at the skin over them every time.
+
+## The eyes and the swollen face | x:turn/face=His face, 3D
+When his family sees him after the first day, they are shocked. His face is swollen, his lids are thick, and the white of his eyes bulges like jelly. This comes from gravity: his face has been the lowest part of his body, and fluid collects there. It looks terrible, and it goes away again when he lies on his back.
+Tell the family <b>before</b> they come in. Then they see the person, and not the swelling.
+But one thing about the eyes is serious. Pressure from outside can stop the blood that feeds the retina, and then the eye goes blind.
+num: From 14 to 32 mmHg | rose the pressure inside the eye during about 14 hours on the belly, in the eye that did not even touch the bed. Normal is up to 21. | It was measured in 25 patients. Half an hour after they were back, it was almost normal again. So an eye is already under stress in this position, and nothing else may press on it. | eyepress19
+- At every change of the head, open both lids and look: is the surface clear and wet?
+- Put new ointment in, and close the lids.
+- Nothing lies on the eye: no edge of the pad, no hose, no finger clip.
+- The head lies a little higher than the heart. This lowers the pressure in the eye, too.
+
+## Head up, and food | x:turn/tilt=The whole bed tilted, 3D
+Tilt the whole bed, so that the head is higher than the feet. The mattress stays flat, because on the belly nobody can bend at the hips.
+It helps in three ways. Less fluid collects in the face. The belly slides toward the feet, away from the diaphragm. And food is less likely to come up. In a study of 20 patients the oxygen rose a little further, too, when they lay on the belly with the head up [pronetilt11].
+h: Feeding him
+Sixteen hours a day without food, for a week: he would lose the muscles that he needs to breathe. So he is fed on the belly, too. It only has to be done with care.
+- Begin again when the turn is over and all numbers are calm.
+- Start slowly, and raise the rate step by step.
+- Stop before each turn, and empty the stomach.
+- If he vomits, do not give up: a medicine that moves the stomach, or a tube that ends in the small bowel.
+num: Almost 5 times higher | were the odds that the feeding was interrupted on the belly, and the patients got fewer calories. | More of them vomited, but not clearly more of them died. So plan the feeding for the hours on the belly, too, and write down what he really gets. | pronefeed25
+
+## How long? | x:turn/opens=The back of the lungs opens, 3D
+At least sixteen hours in a row. In the PROSEVA study a turn lasted 17 hours on average, and the patients were turned on about four days [prone20].
+Why not four times four hours? Because every turn costs time, hands and risk. And because the lung opens slowly.
+num: Up to 24 hours | is how long the lungs of some patients went on getting better on the belly. | The oxygen, the carbon dioxide and the stiffness were followed in 103 patients during 231 turns, and 16 hours were not the end of the gain. | pronetime20
+num: No proven gain | from turns of more than 24 hours, in 9 studies with 1,045 patients. | More hours may help, and they may cost more skin. At the moment nobody can say for sure. | pronelong25
+In practice this makes a rhythm that fits into the day of a hospital. He is turned at four in the afternoon, while many hands are there. He lies on his belly through the night. And at eight in the morning, when the team is complete again, he is turned back.
+err: Turning him back after six hours because "the oxygen is good now" | It is good because he lies on his belly. The back of his lungs has just opened, and it closes again when the weight of the heart and of the wet lung is back. | Sixteen hours, also when the numbers look good. And especially then.
+
+? The family of a man comes to visit after his first day on the belly. His face is swollen, and the whites of his eyes bulge. His daughter is crying and asks what has gone wrong. What do you tell her? | Sixteen hours | x:turn/face
++ Fluid has collected in the lowest part of the body, and it will go down again || Then show her what you do for his eyes: ointment, closed lids, nothing that presses on them. Next time somebody tells the family before they enter the room.
+- His heart has become too weak, and the fluid cannot flow back out of the head || A weak heart makes legs and lungs swell, when a person lies on the back or sits. Think about which part of him was at the bottom for sixteen hours.
+- He has an allergy to one of the medicines, and the team will stop it at once || An allergy comes with hives, narrow airways and a falling blood pressure. Nothing here points to it.
+- The belly position does not suit him, so he will not be turned again || This would take away the treatment that is most likely to save him. The swelling has a harmless reason.
+
+? It is ten in the evening. Another man has been on his belly for six hours. His oxygen could be turned down from 80 to 50%, and all numbers are good. A colleague wants to turn him back, so that he can sleep better. What do you say? | Sixteen hours | x:vent/acpprone
++ He stays: the numbers are good because he lies this way || The lung is still opening. In the study that saved lives, everybody stayed on the belly for at least 16 hours, whether the numbers were good or bad.
+- He goes back: the aim was better oxygen, and it has been reached || The aim is to spread the load over the whole lung, and this works only as long as he lies like this.
+- He goes back: after six hours the danger for the skin becomes too great || The skin needs soft foam, and a change of the head and the arms every few hours. It does not need the end of the treatment.
+- He stays: but only until midnight, because 8 hours are enough || With 7 to 8 hours a day the older studies found no gain. Something else was needed.
+
+# When something goes wrong
+## The oxygen falls at three in the morning | x:turn/swim=He looks the same as before, 3D;x:vent/acpprone=His ventilator an hour ago
+He has been on his belly for eleven hours. The finger falls from 95 to 84% within some minutes. From the outside you see nothing: he lies there as before.
+The reasons are the same four as in every patient with a breathing tube. Only your eyes and hands have to find other ways, because you cannot see his chest.
+how: Turn the oxygen up to 100%, and call for help ; Look at the carbon dioxide line first: a wave means that the tube is in the lungs ; Then look at the pressures, and go through the table from the top to the bottom
+table: The reason | How you find it on the belly | What helps
+row: The <b>tube has moved</b> | No wave: it is out. A new mark at the teeth: it is too deep, or nearly out | Out: turn him back at once. Too deep: pull it back to 23
+row: The <b>tube is blocked</b> | The peak pressure is high, the plateau is not. The suction catheter stops | First look into the mouth: is the tube bent there? Then suction
+row: <b>Air around the lung</b> | Both pressures are high, and the blood pressure falls. One side is silent | Ultrasound at the back, where the air collects now. In danger of death: a needle at the side of the chest, or back onto the back
+row: The <b>machine</b> | A hose is off, or the oxygen supply has failed | Take him off the machine, and give breaths by hand with a bag, a PEEP valve and pure oxygen
+why: On the belly mucus runs from the back of the lungs toward the large airways. This is good for the lungs, and it is a danger for the tube. In all studies together, tubes were blocked more often on the belly than on the back [pronemeta17]. So listen for a gurgle, and suction before it closes.
+tip: The four reasons are practiced one by one in <a href="case.html?case=skill-alarms" target="_blank" rel="noopener">Alarms</a>.
+? A woman has been on her belly for five hours. Her peak pressure has risen from 30 to 52, but her plateau is still 24. The suction catheter stops after a few centimeters. What do you do first? | When something goes wrong | x:turn/face
++ You look into her mouth to see if the tube is bent there || The air meets a narrow place before it gets to the lungs. On the belly the tube often bends at the corner of the mouth, and it takes two seconds to look.
+- You turn her onto her back, because the tube has to be changed || This may become necessary. But a turn takes five people and some minutes, and the simplest reason has not been looked for yet.
+- You put a needle into the side of her chest, because air is trapped there || Air around the lung would make the lung itself stiff. Then the plateau would have risen together with the peak.
+- You lower the PEEP, because her lungs are stretched too far now || A plateau of 24 says that the lungs are not stretched too far. Something is wrong before the lungs.
+
+## The tube is out | x:air/out=A tube that has come out, 3D;x:turn/undo=Back onto the back, 3D
+The line is flat, and air hisses out of his mouth with every breath of the machine. The one sentence from the preparation counts now: <b>back onto his back at once</b>.
+how: Say it loudly: "The tube is out" ; One person calls the team that can place a tube, everybody else comes to the bed ; Turn him back with all five people, the same way as he came ; Hold the mask with two hands, and let somebody else squeeze the bag: pure oxygen, PEEP valve on ; The most experienced person places the new tube
+table: In a practice with a doll | Time
+row: The team turns the patient onto the back | 1 to 2 minutes [pronecpr21]
+row: The oxygen in lungs like his is used up | Often in less than a minute
+So there is a gap, and you have to fill it. A larynx mask is a soft cuff that lies in front of the voice box. It can be put in while he still lies on his belly.
+num: 88 to 100 of 100 | larynx masks were in place at the first try in people who lay on the belly. | 12 reports with 526 people, nearly all of them before a planned operation. In an emergency nobody has tested it. So it is a bridge for the minutes in which the team gathers, and no replacement for the turn. | pronemask10
+err: Trying to push the old tube back in | You cannot see where it goes. It ends in the esophagus, or it injures the voice box. | Take it out completely, and give oxygen with a mask.
+
+## The heart stops: press on his spine | x:turn/spine=The place for your hands, 3D;x:turn/cpr=Compressions on the belly, 3D
+The curve of the artery goes flat. The carbon dioxide falls. You feel no pulse at his neck.
+You have learned to press on the breastbone of a person who lies on the back. He lies on his belly. He has a tube in his windpipe, so he goes on getting air. Then you do not lose a minute with the turn. <b>You press on his back, at once.</b>
+why: The heart lies between the breastbone and the spine. It is squeezed when these two come closer to each other, and it does not matter from which side you push. The mattress below him has to be hard. Most air mattresses have a handle or a button that lets the air out within seconds. Find it today, not on that night.
+how: Call for help, and look at the clock ; Feel for the lower tips of the two shoulder blades, and go to the middle between them ; Put the heel of your hand onto the spine there, or up to two vertebrae lower ; Stand on a step, with straight arms: 5 to 6 cm deep, 100 to 120 times a minute, and let the chest come up each time ; Somebody else pushes a firm cushion or a fist under the breastbone, if it can be reached ; The ventilator stays on, with 100% oxygen
+num: 72 against 48 mmHg | was the upper pressure that compressions made in the same people on the belly, and on the back. In a second study it was 79 against 55. | Only 17 people took part, and all of them had already died. So we know that it moves blood. Nobody knows yet if more people live. | pronecpr21
+num: The 8th to 9th vertebra of the chest | is the best point to press, measured in pictures of a scanner. It lies just below the tips of the shoulder blades. | So go a little lower than your first idea tells you. Between the shoulder blades you are too high. | pronecpr25
+h: How do you know that it works?
+He still has a line in his artery, and carbon dioxide is still measured. Few patients can show you so clearly whether your hands move blood. If both numbers stay low although you press well, he has to be turned onto his back [cprsite20]. Otherwise you go on, until enough people are there to turn him quickly.
+warn: <b>Without a breathing tube it is different.</b> A person who lies on the belly awake and then loses the pulse is turned onto the back first, as fast as possible, and only then you press [korcpr25]. This person needs air as well, and you cannot give it in this position.
+
+## A shock on the belly | x:turn/shock=Where the pads go, 3D
+On the screen you see wild waves without order. The ventricles only quiver. This needs a shock, and he can get it as he lies.
+- <b>One pad</b> goes onto the side of the chest, below the left armpit.
+- <b>The other pad</b> goes just below the right shoulder blade. It can also go below the right armpit.
+why: The current takes the shortest way from one pad to the other. So the heart has to lie on this way. The picture shows it through his skin.
+Everything else is as you know it: the same energy, "everybody away from the bed", and right after the shock you go on pressing for two minutes.
+num: 22 against 108 seconds | passed until the first shock: when a team shocked the doll on its belly, and when the teams turned it first. | This was a practice with a doll and only one team that did not turn. But it shows how much time the turn costs. | pronecpr21
+tip: The chances are best in the first minute, because his heart still has some oxygen. How a shock works is shown in <a href="case.html?case=skill-defib" target="_blank" rel="noopener">Defibrillation</a>.
+? A man with a breathing tube lies on his belly. The curve of his artery is suddenly flat, and there is no pulse. Two people are in the room. What do you do in the first ten seconds? | When something goes wrong | x:turn/swim
++ You press on his spine, at the lower tips of the shoulder blades || He has a tube, so he still gets air. What he needs is blood that moves, and it can be moved in this position.
+- You turn him onto his back, because compressions only work on the breastbone || The heart can be squeezed from both sides. And two people cannot turn him without danger. The time would be lost.
+- You wait for three more helpers, because five people are needed for each turn || This is true for the turn. But his brain has no blood at this moment, and it cannot wait for a turn.
+- You raise the norepinephrine, because the pressure of the artery has fallen to zero || The medicine gets to the vessels only when blood moves. First somebody has to move it.
+
+? A woman without a breathing tube lies on her belly to help her lungs. When you come in, she does not answer, she does not breathe, and she has no pulse. What comes first? | When something goes wrong | x:turn/awake
++ Turn her onto her back at once, then compressions and breaths || She has no tube. On her belly you cannot give her any air, and without air compressions soon move blood that carries no oxygen.
+- Press on her spine at once, and leave her as she lies || This is right when a tube brings air into the lungs. Look for what she does not have.
+- Put a tube into her windpipe while she lies on her belly || This is hard even for experts, and it takes minutes in which no blood moves at all.
+- Turn her head to the side, and look for a pulse at the other wrist || No breath, no answer, no pulse: this is a cardiac arrest already. Looking longer costs time.
+
+# Back again
+## Eight in the morning | x:turn/undo=Back onto the back, 3D
+Sixteen hours are over. The night was quiet. The oxygen stands at 60% now, and the norepinephrine is down from 0.35 to 0.1.
+The way back has the same dangers as the way there. So it needs the same five people, the same list, and the same stop on the side. A team that thinks "now it is only back" loses tubes.
+how: Read the list out loud, and stop the feeding ; Suction mouth and tube, because a lot of mucus has collected ; Both arms down along the body ; Move him to the edge from which he can roll back ; Roll him onto his side, and stop: tube, line, wave ; New electrodes onto the chest ; Roll him on, and check before anybody lets go
+
+## The side that nobody has seen | x:turn/press=Where the bed pressed on him, 3D;x:turn/face=His face in the night, 3D
+For sixteen hours his whole front was hidden. Look at it now, from the head to the feet, before he is covered up again.
+- <b>Skin:</b> forehead, cheeks, chin, chest, hip bones, knees. Press with a finger on each red spot. If it turns pale for a moment, blood still gets in. If it stays red, the skin is injured, and this spot is protected in the next turn.
+- <b>Eyes:</b> are they clear and wet? A red or cloudy eye needs an eye doctor today.
+- <b>Mouth:</b> is the tongue swollen, or caught between the teeth?
+- <b>Lines:</b> are all of them still in their place, and is the skin around them dry?
+- <b>Tube:</b> the same mark at the teeth, and the balloon at 20 to 30 cmH2O.
+Then write down what you have seen, spot by spot. In the evening somebody else will stand here, and has to know if a red cheek is new or old.
+
+## Has it helped? Look after four hours | x:scan/prone=At the end of the night;x:scan/supine=Back on his back
+At the end of the night his numbers were better than for days.
+table: The number | Yesterday morning | After 16 hours on the belly
+row: P/F ratio | 73 | 140
+row: Plateau | 33 | 25
+row: Push for each breath (driving pressure) | 15 | 13
+row: Carbon dioxide in the blood | 68 | 52
+row: Norepinephrine | 0.35 | 0.1
+But these are the numbers <b>on the belly</b>. On his back a part of his lungs falls shut again. The question is how large this part is, and you see it only when some hours have passed. So the team waits for four hours, and then it takes a blood sample.
+num: 150 or more | has to be the P/F ratio four hours after he is back, with a PEEP of 10 or less and with 60% oxygen or less. Then he is not turned any more. | This was the rule in the PROSEVA study. No guideline names a rule of its own, so most teams use this one. | prone26
+All three have to be true at the same time. A ratio of 160 with a PEEP of 16 is a borrowed number.
+His ratio was 140 at the end of the night, on his belly. So at noon it will hardly be more. This afternoon at four, he will be turned again. In the PROSEVA study this went on for about four days [prone20].
+
+## When do you stop earlier? | x:vent/acp=The numbers that would worry you
+Sometimes the position does not suit a person, and then nobody has to endure it.
+table: You turn back earlier when | Why
+row: The tube is out, or it cannot be opened | It can only be replaced safely on the back
+row: The heart stops, and your compressions move too little blood | On the back the team can do more
+row: The blood pressure cannot be held, although the belly is free and the dose has been raised | Then the turn takes more from him than it gives
+row: The P/F ratio is more than 20% <b>worse</b> than it was on the back | This is rare. It means that more lung has closed than has opened [prone20]
+row: Heavy bleeding, or an operation that cannot wait | The position is in the way
+err: "The oxygen has not improved, so this patient is a non-responder. We will not turn her again" | Patients whose oxygen did not rise lived just as often as the others [proneco03]. What protects the lung is the even load, and you cannot see that on the finger. | Only if it gets clearly worse, stop. If it stays the same, go on.
+? It is four hours since a man was turned back. His P/F ratio is 165, with 70% oxygen and a PEEP of 14. A colleague says: "Over 150. We are done with turning." What do you say? | Back again | x:scan/supine
++ Not yet: he needs too much oxygen and too much PEEP for this number || The rule has three parts, and only one of them is fulfilled. Take the pressure away, and the ratio will fall. This evening he is turned again.
+- Yes: the ratio has been over 150 for four hours, and this is the goal || Look at what the machine has to do for this number. It is part of the rule.
+- Not yet: the ratio has to be over 300 before a patient may stay on the back || Then almost nobody would ever be done. In the large study the limit was much lower.
+- Yes: with a PEEP of 14 the lungs stay open, so the turn has nothing left to do || The pressure holds them open for the moment. This is a loan, and not yet a lung that does it alone.
+
+# Awake on the belly
+@patient covid | HR 98, BP 128/76, SpO2 84%, RR 26
+
+## The same idea, without a tube | x:turn/awake=She turns by herself, 3D;x:vent/covidflow=Her lungs on high-flow oxygen
+She gets warm, moist oxygen through her nose: 50 liters a minute, and 60% of it is oxygen. The finger rises from 84 to 94%. This is a good beginning. But her lungs are getting worse from day to day, as they often do in the second week of this illness.
+Everything you have learned about the back of the lungs is true for her as well. Only the way is different.
+table: | The man on the ventilator | This woman
+row: Who turns? | Five people | She does it herself, in half a minute
+row: Is there a tube? | Yes, and it is the greatest danger | No. The aim is that she never needs one
+row: Is she asleep? | Deeply | Awake. She can say what hurts
+row: How long? | 16 hours in a row | As long as she can bear it, again and again, day and night
+row: What can go wrong? | Tube, lines, skin, nerves | Little. But she can get tired without anybody noticing
+Ask her to turn over, and look at the finger half an hour later: it shows 97%.
+
+## What it is worth | x:vent/covidprone=Her lungs on the belly
+num: 40 against 46 of 100 | needed a breathing tube or died within four weeks: those who were asked to lie on the belly, and those who were not. | 1,121 people with COVID-19 on high-flow oxygen, in six countries. | awake21
+num: 17 against 27 of 100 | needed a tube: those who lay on the belly for 12 hours a day, and those who did it for 5 hours. | 409 people. So the hours count, awake as well as asleep. | awake24
+num: 14 studies, 3,019 people | were put together in 2025. With the belly position the odds of a breathing tube were 30% lower, and the odds of dying in the hospital were 23% lower. | The gain was clearest in those who lay on the belly for 10 hours or more a day during the first three days. | awake25
+All these people had COVID-19. The European guideline suggests the position only for them [esicm23]. For people with another pneumonia nobody has shown yet that it saves them from a tube, and large studies are under way [prone26]. It does little harm, so many teams try it. But they do not promise anything.
+
+## How to help her stay there | x:turn/awake=How she can lie, 3D
+"Please lie on your belly for ten hours a day." Nobody can do that because of one sentence. Pain in the back and boredom end it, not the lungs. So this is work for you, too.
+h: Explain it first
+Say it in a way that makes sense to her: "The largest part of your lungs is at your back. While you lie on your back, it is pressed flat. When you lie on your belly, it can open. This is the best thing you can do yourself so that you do not need a breathing tube."
+h: Prepare it
+- She goes to the bathroom first, and she has eaten an hour ago.
+- The phone, the glasses, a drink with a straw and the <b>call button</b> are where her hand can reach them.
+- The hose of the oxygen runs over the head end, so that she does not lie on it.
+- A pillow under the chest, one under the shins, a flat one or none under the head. She moves them until it feels right.
+h: Make it last
+- Begin with one or two hours, and praise every hour.
+- When she cannot bear it any more, she turns to the <b>side</b>, and not onto the back. After half an hour she tries again.
+- Many people sleep on the belly at night. Use these hours.
+- Something against back pain is allowed. A strong sleep medicine is not: she has to breathe and to call by herself.
+err: "She does not tolerate it" | This is written into the chart after ten minutes. But often it was only the hose that pressed, or the neck that hurt. | Ask what exactly is uncomfortable, change this one thing, and try again.
+
+## Do not let a good number deceive you | x:vent/covidflow=Her monitor on high-flow oxygen
+She feels well, and this is the trap of this illness. Her finger shows 94%, but this number does not tell you what it costs. So you put three numbers together: the finger, the share of oxygen, and her breaths.
+sum: Finger ÷ share of oxygen ÷ breaths a minute | 94 ÷ 0.60 ÷ 25 = 6.3 | This is called the <b>ROX index</b>. It gets lower when she needs more oxygen, and also when she breathes faster.
+table: ROX index | What it means
+row: 4.88 or more, after 2, 6 or 12 hours | Most of these people do not need a tube
+row: Below 2.85 after 2 hours | High-flow oxygen will probably fail
+row: Below 3.47 after 6 hours | The same
+row: Below 3.85 after 12 hours | The same
+The limits come from 191 people with pneumonia [rox19]. Write the number down every few hours. The direction tells you more than a single value.
+Look what it does when she gets worse: the finger still shows 92%, but now with 90% oxygen, and she takes 34 breaths a minute. 92 ÷ 0.90 ÷ 34 = 3.0. The finger has hardly moved, and the index has fallen by half.
+warn: Call the team that can place a tube <b>before</b> she is exhausted. The signs are: the index falls, she uses the muscles of her neck, she gets confused, or she is too tired to turn. Then the belly position must not be a reason to wait. A tube that is placed in a hurry is far more dangerous than one that was planned.
+? A man with COVID-19 has been on high-flow oxygen for twelve hours, and he has spent seven of them on his belly. The finger shows 93% with 85% oxygen, and he takes 32 breaths a minute. He says he is fine. What do you do? | Awake on the belly | x:turn/awake
++ You call the team now: 93 ÷ 0.85 ÷ 32 is 3.4, and this is too low after twelve hours || Below 3.85 after twelve hours, high-flow oxygen will probably fail. Now there is still time to place the tube calmly.
+- You leave him as he is: 93% is a good number, and he tells you that he feels fine || In this illness people feel well for a long time. Look at what is needed to reach the 93%.
+- You ask him to lie on his belly for five hours more, because the hours have not been enough || The position may go on while you act. But it must not be the reason for which you lose time.
+- You turn the oxygen up to 100%, so that the finger rises over 95% again || This makes the finger look better for an hour. It does not change how hard he has to work for it.
+
+# When turning is not enough
+@patient flu-ards-ecmo | HR 124, BP 92/55, SpO2 84%, RR 30
+
+## Everything has been done | x:vent/flu=The limit of the ventilator
+Small breaths, a good PEEP, a muscle relaxant, 16 hours a day on his belly. And still the finger shows 84% with pure oxygen.
+Do not think that somebody has made a mistake. In some people the lungs are so full of fluid that no position and no setting can open them. Then only one thing helps: another place where the blood gets its oxygen.
+When has this point been reached? The largest study used three signs, and one of them was enough.
+table: The sign | Him
+row: P/F ratio below 50 for more than 3 hours | No. His is 60
+row: P/F ratio below 80 for more than 6 hours | <b>Yes</b>
+row: pH below 7.25 and a carbon dioxide of 60 or more, for more than 6 hours | <b>Yes.</b> 7.18 and 78
+These signs count only when everything on the list above has been done first [eolia18]. That is why the belly position comes before this machine, and not after it.
+
+## A lung outside the body | c:ecmo/4=The large cannula in the vein;c:ecmo/5=Blood out, blood back
+A tube almost as thick as your little finger is pushed through the vein of the groin up to the heart. A pump draws the dark blood out. It runs through a box with thousands of fine fibers. Oxygen goes into the blood there, and carbon dioxide leaves it. Then the blood flows back into a large vein, red and warm. This is called <b>veno-venous ECMO</b>: out of a vein, and back into a vein.
+His own lungs have nothing to do now. The ventilator only holds them a little open, with very small breaths. They get days or weeks to heal.
+num: 35 against 46 of 100 | patients had died after 60 days: with ECMO right away, and without it. | 249 patients. The difference can still be chance. So the guidelines suggest it only for chosen patients, in centers with experience. | eolia18 ats24
+num: 46 against 28 of 100 | patients bled so much that they needed blood: with ECMO, and without it. | The blood has to be thinned, so that it does not clot in the machine. This is the price. | eolia18
+tip: How the machine works, and what its alarms mean, is shown in <a href="case.html?case=skill-vvecmo" target="_blank" rel="noopener">VV-ECMO: time for sick lungs</a>.
+
+## On the belly, with this machine | c:ecmo/5=A tube of the machine in the groin
+Can he still be turned? Yes. But now two thick tubes run out of his groin, and every minute or two all the blood of his body passes through them. If one of them slips out, he can bleed to death.
+- It takes <b>at least six people</b>: four who turn, one who does nothing but watch the machine and its tubes, and one at the head [prone20].
+- Before the turn the tubes are tied to the leg and marked at the skin, as the breathing tube is marked at the teeth.
+- During the turn one person says out loud how much blood flows. If the flow falls, a tube is bent, and everybody stops.
+num: 44 and 44 of 100 | patients had come off the machine after 60 days: those who were turned on ECMO, and those who stayed on the back. | 170 patients. There was no gain. So with this machine the turn is no longer a rule. The team decides it for each patient. | prone26
+
+## Call early | x:vent/flu=His ventilator: nothing left to turn up
+Most hospitals do not have this machine. The patient has to be taken there, or a team comes and places the tubes before the journey. Both need hours of preparation.
+err: Calling the center when nothing else is left | By then the patient is often too sick for the journey. And after a week on a hard ventilator the chances get worse. | Call when you turn a patient for the first time. The center can say no, and still it knows the name when things get worse.
+How to call, in four sentences: who the patient is and since when the tube is in. What the lungs do now: P/F ratio, plateau, PEEP, carbon dioxide, pH. What has been done, and for how long. What speaks against it: bleeding, a severe illness before, or the will of the patient.
+? A woman of 41 has had a breathing tube for two days because of ARDS. She was turned an hour ago for the first time. Her P/F ratio is 88 now, and it was 70 before. The nearest ECMO center is three hours away. When do you call? | When turning is not enough | x:turn/belly
++ Today: the call costs five minutes, and the preparation takes hours || Perhaps she gets better, and nobody has to come. But if she gets worse tonight, the center knows her already.
+- When the ratio is below 80 again for more than six hours || This is the moment at which she needs the machine. The way to it takes three hours, and the preparation comes on top.
+- When she has been turned at least four times without a gain || These would be four days. During this time her lungs are injured further, and the journey gets more dangerous.
+- Not at all: the ratio has risen, so the belly position works for her || Perhaps you are right. But 88 is still in the most severe group, after only one hour.
+
+# All together | -
+? Before the turn a man has a mean pressure of 58. His neck veins are flat, and he has lost a lot of fluid with a high fever. What helps him most? | All together | x:turn/back
++ Fluid first, and then you look at his pressure again || Flat veins and a loss of fluid: his heart is empty. This is the opposite of the man with the full neck veins, who would have been harmed by it.
+- A lower PEEP, because the lungs squeeze his vessels || This helped the man with the full neck veins. Look at the neck of this one.
+- No treatment, because the turn itself will raise it || During the turn the pressure tends to fall. Somebody who starts at 58 has nothing to give away.
+- The turn at once, with a higher dose of norepinephrine || The medicine tightens vessels that are nearly empty. It hides the reason for some minutes, and then the turn begins at the worst moment.
+
+? You come in at midnight. A woman lies on her belly. Both of her arms are stretched out far above her head, and her face looks to the left. She has been like this for five hours. What worries you most? | All together | x:turn/face
++ The nerves of both arms: they are pulled in this position || The upper arm belongs no higher than the shoulder, and only one arm is up at a time. Lay one arm down along the body now, and change again in some hours.
+- The tube: it always bends when both arms are up || The tube depends on the head and the neck. Look at which part of the body is stretched for hours here.
+- The heart: the raised arms take blood away from it || Arms that lie higher or lower do not disturb the heart. But something in the armpit does not bear the pull.
+- The lungs: with the arms up they cannot open at the back || For the lungs it makes no difference. The mistake is about something that you will see only when she wakes up.
+
+? It is day two of severe ARDS. A man was on his belly for 17 hours. Now, four hours after he came back, he has a P/F ratio of 110 with 60% oxygen and a PEEP of 10. His cheek has a red spot that stays red when you press on it. What do you do? | All together | x:turn/press
++ You protect the spot, plan the other cheek for longer, and turn him again || 110 is far below 150, so he still needs the turn. The skin gets soft foam, less time on this side, and eyes that look at it often.
+- You leave him on his back until the skin of the cheek has healed || This takes days, and in these days his lungs are injured further. A red spot can be protected. A lung cannot be replaced.
+- You turn him for six hours only, so that the cheek gets less pressure || With a few hours a day nobody has found a gain. He would have the danger of the turn without its benefit.
+- You turn him as before, because a red spot is not yet a wound || The skin that stays red is injured already. If nothing changes, it will be open tomorrow.
+
+## What to take with you | x:turn/turn=The whole turn once more, 3D
+- <b>Why:</b> on the back the larger half of the lungs is pressed flat, and the blood runs past it in vain. On the belly it opens, and all air sacs share the load.
+- <b>Who:</b> a breathing tube, ARDS, and a P/F ratio below 150 although the settings are right. One of six such patients lives because of it.
+- <b>When:</b> on the first day on which this is true. Not as the last resort.
+- <b>First:</b> a mean pressure of 65 or more. If the neck veins are full, take the pressure of the ventilator away before you give fluid.
+- <b>The turn:</b> five people, one voice. To the far edge, onto the side toward the ventilator, stop, onto the belly, check, and only then let go.
+- <b>The hours:</b> at least 16. Every few hours the other cheek and the other arm. Eyes covered, no arm above the shoulder.
+- <b>If the tube is out:</b> back onto the back at once.
+- <b>If the heart stops:</b> with a tube, press on the spine at the tips of the shoulder blades. Without a tube, turn first.
+- <b>The end:</b> four hours after he is back, a ratio of 150 or more, with a PEEP of 10 or less and 60% oxygen or less.
+- <b>Awake:</b> as many hours as possible, and count the ROX index, so that a tube does not come too late.
+tip: Look for the list of your own hospital tomorrow. If there is none, take the page "Say it out loud" from this lesson, and ask your team what is missing in it.
 
 === skill-trach | Tracheostomy: placing it and living with it | 2 | 25 | lungs:trach-block | Oxygen, airway and ventilator
 goal: Follow the tube into the windpipe, care for it every day, and know what to do when it blocks or falls out.
