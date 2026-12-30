@@ -207,6 +207,7 @@
     return null;
   }
   function kindOf(o, m) {
+    if (o.userData && o.userData.look) return o.userData.look;               // a part of a device group that is tissue says so itself
     var nm = clean(nameOf(o)), i, w = words(o, m);
     if (nm) for (i = 0; i < PRE.length; i++) if (PRE[i][0].test(nm)) return PRE[i][1];
     for (i = 0; i < w[0].length; i++) if (own(CATS, w[0][i])) return CATS[w[0][i]];
@@ -430,7 +431,7 @@
     '  #ifdef DOUBLE_SIDED\n    r3s *= gl_FrontFacing ? 1.0 : -1.0;\n  #endif\n' +
     '  #ifdef FLIP_SIDED\n    r3s = -r3s;\n  #endif\n' +
     '  vec3 r3v = ( normalize( r3dTt ) * r3d.x + normalize( r3dTa ) * r3d.y + normalize( r3dTb ) * r3d.z ) * r3s;\n' +
-    '  normal = normalize( r3dNs + r3v ); r3dNf = normalize( r3dNs + r3v * 0.55 );\n' +
+    '  normal = normalize( r3dNs + r3v ); r3dNf = normalize( r3dNs + r3v * 0.55 );\n  #ifdef R3D_WET\n  r3dNf = R3D_WET( r3dNf );\n  #endif\n' +      // a simulator with an uneven wet skin (heart)
     '  vec3 r3gx = dFdx( r3dNs ), r3gy = dFdy( r3dNs ); r3dVar = min( dot( r3gx, r3gx ) + dot( r3gy, r3gy ) + 0.2 * r3dFs * r3s * r3s, 0.6 );\n' +      // (taken from the smooth surface: of the relief itself it would come out in blocks of 2 x 2 points)
     '  roughnessFactor = min( 1.0, sqrt( roughnessFactor * roughnessFactor + min( r3dVar * 0.5, 0.25 ) ) );\n' +
     '}\n';

@@ -66,7 +66,7 @@
     A.scene.traverse(o => {
       if (!(o.isMesh || o.isLine) || (o.userData && (o.userData.selglowOv || o.userData.fx))) return;
       n++; const l = labelOf(o); if (!l || /^skin$/i.test(l)) return;
-      if (!by.has(l)) by.set(l, []); by.get(l).push(o);
+      for (const k of [l, ...(o.userData.also || [])]) { if (!by.has(k)) by.set(k, []); by.get(k).push(o); }      // also: names of smaller parts that belong to the same mesh (the tendon cords of a heart valve)
     });
     if (IDX && idxKey === 's' + n) return IDX;
     idxKey = 's' + n;

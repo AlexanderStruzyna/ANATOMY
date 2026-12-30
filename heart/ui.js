@@ -1,29 +1,29 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=780';
-import * as LES from './lesion3d.js?v=780';
-import * as __C from './core.js?v=780'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=787';
-import {RX, DX} from './explain.js?v=780';
-import {SCEN, GROUPS} from './scen.js?v=780';
-import {PT} from './patients.js?v=780';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, mitralShape, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=790';
+import * as LES from './lesion3d.js?v=790';
+import * as __C from './core.js?v=790'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=790';
+import {RX, DX} from './explain.js?v=790';
+import {SCEN, GROUPS} from './scen.js?v=790';
+import {PT} from './patients.js?v=790';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm, PT[id]]) : ''; };
-import * as EX from './extras.js?v=780';
-import * as DV2 from './devices2.js?v=780';
-import {addOutline, outlineFrame} from './devoutline.js?v=780';
-import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=780';
-import * as FLOW from './flow.js?v=780';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=780';
-import {IMG} from './images.js?v=780';
-import {STUDY} from './study.js?v=780';
-import * as L3 from './leads3d.js?v=787';
-import {PEARL, together} from './pearls.js?v=780';
-import {LEADDIR, leadOf} from './rhythm.js?v=787';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=780';
-import * as CL from './clot.js?v=780';
-import * as HS from './sounds.js?v=780';
-import * as DRP from './drips.js?v=780';
+import * as EX from './extras.js?v=790';
+import * as DV2 from './devices2.js?v=790';
+import {addOutline, outlineFrame} from './devoutline.js?v=790';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=790';
+import * as FLOW from './flow.js?v=790';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=790';
+import {IMG} from './images.js?v=790';
+import {STUDY} from './study.js?v=790';
+import * as L3 from './leads3d.js?v=790';
+import {PEARL, together} from './pearls.js?v=790';
+import {LEADDIR, leadOf} from './rhythm.js?v=790';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=790';
+import * as CL from './clot.js?v=790';
+import * as HS from './sounds.js?v=790';
+import * as DRP from './drips.js?v=790';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -31,8 +31,11 @@ let still = false, mon, playing = true, speed = 1, labelsOn = true, cur = null, 
 const LS = {open:false, tags:null};   // the Listen (heart sounds) panel
 const DESC = {
   wall:'The myocardium. The left ventricle wall is about three times thicker than the right because it pumps against systemic pressure.',
-  'Tricuspid valve':'Three leaflets between the right atrium and right ventricle, held by chordae to the papillary muscles.',
-  'Mitral valve':'Two leaflets (anterior and posterior) between the left atrium and left ventricle.',
+  'Tricuspid valve':'Three leaflets (anterior, posterior and septal) between the right atrium and the right ventricle. Tendon cords (chordae tendineae) run from three papillary muscles to the edges and the undersides of the leaflets and keep them from flipping back into the atrium.',
+  'Mitral valve':'Two leaflets between the left atrium and the left ventricle: a tall anterior one that hangs beside the way out to the aorta, and a long, low posterior one with three scallops. Tendon cords (chordae tendineae) branch from the two papillary muscles to the edges of both leaflets; two stout strut cords hold the belly of the anterior leaflet. A torn cord or papillary muscle lets a leaflet flail into the atrium.',
+  'Trabeculae carneae (left ventricle)':'Muscle ridges on the inside of the left ventricle, fine and crossing each other like a net, densest toward the apex. The upper part of the septum below the aortic valve is smooth. Blood that stands still between the ridges after a large anterior heart attack can clot.',
+  'Trabeculae carneae (right ventricle)':'Muscle ridges on the inside of the right ventricle, coarser than on the left side. One of them, the moderator band, carries the right bundle branch across the chamber. The tip of a pacing lead is anchored between these ridges. The outflow tract below the pulmonary valve is smooth.',
+  'Pectinate muscles (right atrium)':'Parallel ridges, like the teeth of a comb, that fan out from the crista terminalis over the side wall of the right atrium and into its appendage. The back wall between the two venae cavae is smooth. The wall between the ridges is thin, so catheters and pacing leads are moved gently here.',
   'Pulmonary valve':'Three semilunar cusps at the outflow of the right ventricle.',
   'Aortic valve':'Three semilunar cusps (right coronary, left coronary and non-coronary) at the exit of the left ventricle. They open in systole and snap shut at the start of diastole (the S2 sound). The coronary arteries arise from the sinuses just above the right and left cusps, so the coronaries fill in diastole. Stenosis: a crescendo-decrescendo murmur at the right upper sternal border, angina, syncope, heart failure. Regurgitation: an early diastolic murmur and a wide pulse pressure. Normal area 3 to 4 cm²; severe stenosis under 1 cm². Drawn here: the source dataset has no aortic valve.',
   'Sinoatrial (SA) node':'The natural pacemaker, a 1 to 2 cm strip of specialized muscle under the epicardium where the superior vena cava meets the right atrium. Fires 60 to 100 times a minute because it leaks sodium (the funny current, If) and drifts up to threshold by itself. Supplied by the SA nodal artery (from the RCA in about 60%). Sympathetic nerves speed it up, the vagus slows it. Disease: sinus bradycardia, sinus pauses, sick sinus syndrome; inferior MI with RCA occlusion can stop it.',
@@ -42,8 +45,26 @@ const DESC = {
   'Right coronary artery (RCA)':'Runs in the right AV groove. Supplies the RV, the SA node (about 60%) and the AV node (about 85 to 90%), and usually the PDA (right-dominant).',
   'Left main coronary artery':'Short trunk from the left aortic sinus that splits into the LAD and circumflex. Left main disease puts most of the LV at risk.',
   'Posterior descending artery (PDA)':'Runs in the posterior interventricular groove; supplies the inferior wall and back third of the septum.',
+  'First diagonal branch (D1) of the LAD':'Branch of the LAD that runs diagonally over the anterolateral wall of the left ventricle and supplies it, together with part of the anterolateral papillary muscle. An occlusion gives a high lateral MI: ST elevation in I and aVL (and V2 in the "South African flag" pattern), with reciprocal ST depression in III.',
+  'Second diagonal branch (D2) of the LAD':'A diagonal further down the LAD. Supplies the anterolateral wall of the left ventricle toward the apex. Diagonals are common sites for bifurcation lesions at PCI (two stents or a side-branch balloon).',
+  'First obtuse marginal branch (OM1) of the circumflex':'Runs from the circumflex down the lateral (obtuse) margin of the left ventricle and supplies the lateral wall. Circumflex and OM occlusions are the classic "silent" STEMI, because the 12-lead sees the lateral wall poorly: look at V7 to V9 (posterior leads) and for ST depression in V1 to V3.',
+  'Second obtuse marginal branch (OM2)':'A second marginal branch on the posterolateral wall of the left ventricle. A common graft target in bypass surgery (often a vein graft from the aorta).',
+  'Sinoatrial (SA) nodal artery':'Small artery to the sinus node, where the superior vena cava meets the right atrium. It comes from the proximal RCA in about 60% of people and from the circumflex in about 40%. A proximal occlusion can cause sinus bradycardia, sinus arrest and atrial arrhythmias.',
+  'Conus (infundibular) branch':'The first branch of the RCA (sometimes with its own opening from the aorta), curling over the right ventricular outflow tract (conus), which it supplies. It can link with the LAD (the circle of Vieussens), a natural bypass when the LAD is blocked. A separate conus opening is easy to miss at angiography.',
+  'LAD septal branches':'Leave the LAD straight down into the septum. Supply the front two-thirds of the septum with the right bundle branch and part of the left. The first large septal branch is the target of alcohol septal ablation in obstructive hypertrophic cardiomyopathy. An LAD occlusion above it can bring a new right bundle branch block.',
+  'Acute marginal branches (RCA)':'Run from the RCA over the front of the right ventricle toward the apex. An RCA occlusion above them takes out the right ventricle too: low blood pressure, clear lungs and full neck veins in an inferior MI. Record V4R, avoid nitrates and give fluid in small steps.',
+  'Posterolateral branch (RCA)':'Goes on past the crux in the left AV groove and supplies the back wall of the left ventricle. In right-dominant hearts the AV nodal artery leaves close to its start.',
+  'RCA septal branches':'Short branches of the PDA into the back third of the septum. Inside the septum they meet the septal branches of the LAD, a natural bypass when one of the two arteries closes slowly.',
+  'Great cardiac vein':'Climbs beside the LAD, turns into the left AV groove beside the circumflex and becomes the coronary sinus. Drains the front of both ventricles.',
+  'Middle cardiac vein':'Runs beside the PDA in the posterior interventricular groove and empties into the coronary sinus close to its opening. Drains the back of both ventricles and the septum.',
+  'Posterior veins of LV':'Drain the side and back wall of the left ventricle into the coronary sinus. The usual place for the left ventricular lead in cardiac resynchronization therapy (CRT).',
+  'Anterior cardiac veins':'Small veins from the front of the right ventricle. They cross the right AV groove and open straight into the right atrium, without passing through the coronary sinus.',
   'Coronary sinus':'Collects most cardiac venous blood and drains into the right atrium. Pacemaker leads for CRT pass through it to reach the LV.',
   'Superior vena cava':'Returns blood from the head, neck and arms. A central line tip should sit at the cavoatrial junction.',
+  'Right internal jugular vein':'Runs down the neck beside the carotid artery and goes on almost straight into the superior vena cava. That is why it is the usual first choice for a central line, a pulmonary artery catheter or a temporary pacing wire. On ultrasound it lies in front of and to the side of the carotid and collapses under light pressure. The height of its pulse above the sternal angle, plus 5 cm, gives the right atrial pressure in cm of water.',
+  'Left internal jugular vein':'Drains the left side of the head and neck and joins the left subclavian vein. A line from here has to turn twice before it reaches the superior vena cava, so it needs more length and can press against the wall of the vena cava. The thoracic duct empties into the angle where the two veins meet and can be injured.',
+  'Right brachiocephalic vein':'Short and nearly vertical. Formed behind the right collarbone by the internal jugular and subclavian veins.',
+  'Left brachiocephalic vein':'Crosses behind the upper breastbone, in front of the branches of the aortic arch, to join the right one as the superior vena cava. It can be injured in a sternotomy or a low tracheostomy.',
   'Inferior vena cava':'Returns blood from the lower body. Its size and collapse on ultrasound help judge volume status.',
   'Pulmonary trunk and arteries':'Carry deoxygenated blood from the RV to the lungs. A PA catheter floats through here to the wedge position.',
   'Pulmonary veins':'Four veins carry oxygenated blood from the lungs to the left atrium. A common source of AF triggers.',
@@ -93,7 +114,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=780').then(m => m.on('error', showErr));
+import('./core.js?v=790').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -475,7 +496,7 @@ function applyState(st, first, keepRhythm) {
   const v = st.vis, ter = o => [0, o?.lad ?? 0, o?.lcx ?? 0, o?.rca ?? 0];
   target.inf = ter(v.inf); target.kin = [1, v.kin?.lad ?? 1, v.kin?.lcx ?? 1, v.kin?.rca ?? 1]; target.dil = v.dil || [0, 0, 0, 0];
   target.eff = v.eff || 0; if (v.eff) target.effb = v.blood ? 1 : 0; target.col = v.col || 0; target.rvd = v.rvd || 0; target.sept = v.sept || 0; target.qa = v.qa || 0; target.qv = v.qv || 0; target.swing = v.swing || 0;
-  S.aortic.stenosis = v.sten || 0; S.aortic.regurg = v.areg || 0; S.aortic.last = -1; U.uMSt.value = v.mst || 0; U.uMVP.value = v.mvp || 0; U.uMVR.value = st.dev.includes('mvr') ? 1 : 0; const avx = S.meshes.find(m => m.userData.cat === 'avx'); if (avx) avx.material.color.setHex(v.sten ? 0xb9ad98 : 0xeadcc4);
+  S.aortic.stenosis = v.sten || 0; S.aortic.regurg = v.areg || 0; S.aortic.last = -1; U.uMSt.value = v.mst || 0; { const torn = cur?.id === 'mrpap' && (v.mr ?? eng.mods.mr); U.uMVP.value = v.mvp || (torn ? 1 : 0); mitralShape(torn ? {lost:[0, 1]} : v.mvp > 0.5 ? {dome:0.16, thick:1.35} : v.mst > 0 ? {fish:v.mst} : null); } U.uMVR.value = st.dev.includes('mvr') ? 1 : 0; const avx = S.meshes.find(m => m.userData.cat === 'avx'); if (avx) avx.material.color.setHex(v.sten ? 0xb9ad98 : 0xeadcc4);
   // effusion: show the pericardium filled with straw-coloured fluid
   const peri = S.meshes.find(m => m.userData.cat === 'peri'); if (peri) { peri.userData.forceShow = (v.eff || 0) > 0.1; peri.material.color.setHex(v.eff > 0.1 ? 0xe8cf86 : 0xe9d9b0); }
   if (st.layers) for (const [k, on] of Object.entries(st.layers)) S.layer[k] = on;

@@ -13,6 +13,14 @@ After changing a `.bin`, rebuild its `.mpk` (the script checks the result agains
 
 Then bump the `?v=` on the `.mpk` in both the sim's `core.js` and the preload link in its `index.html`.
 
+Smaller still (heart, 2026-12-30: 2.0 instead of 2.7 MB with three times the shapes):
+
+- `node meshsort.mjs ../heart heart.bin` puts triangles and points into the order the graphics chip likes best before packing (about 30 to 45 %
+  less). Only for a model where no other file keeps point numbers; the heart hands over `flow/outer.bin` as well, which is sorted along.
+- `STEP=0.001 node meshpack.mjs ...` (in cm) drops position bits that are finer than that step, part by part.
+- `unpackMesh(address | bytes, onProgress, expect)` also takes the packed bytes themselves, so `heart/heartbin.js` (the copy for a page opened
+  without a server) is now the base64 of `heart.mpk`.
+
 ## Organ parts explorer (organparts.js)
 Root `organparts.js` (copied into each sim folder; brain uses `../`) adds the 🔬 Parts button/panel and an entry in the
 Simulators menu. Data per sim: `components.js` (organs → groups → parts with description, function, clinical note and an
@@ -247,6 +255,24 @@ Raise `vessels.json?v=` in `vascular/core.js` AND `ecmo.js`, `nerves.json?v=` in
 - `vascular/blood3d.js` bleeding, hematomas, tumors; `stent3d.js` stents, grafts, catheters, balloons; `skinfx.js` findings on the skin (white, blue, black, ulcers, cords, lace, stains), worked out per point from a list `sk` in the case.
 - `teeth3d.js` with `fine/teeth.bin` (`tools/skin/teeth.py`): enamel, necks and gums for the teeth of the vessel and nerve simulators.
 
+## The heart (heart3d.js, heart/valves3d.js, tools/heart/)
+
+The model in `heart/heart.bin` is built from the original scan of BodyParts3D by `tools/heart/run.sh` (about 6 minutes; the order of the steps and what
+each one does is written there). `heart3d.js` in the root paints it and can be used by every simulator that shows a heart.
+
+- Coronary arteries and veins: middle lines of the scan (`a2.py`, `a3.py`), laid as trees of branches into the grooves (`b1.py`), tubes from
+  `vesseltree.js` (`b2.mjs`). `b3.py` grows the fat around them, `b5.py` the 1,500 fine vessels on the muscle (`fine/heartnet.bin`), `b4.py` works out
+  how deep every point lies in fat and shade. Bytes per point of the wall: fat, groove, chamber (left, right, atria), light.
+- Aorta, great veins, lung artery and lung veins: `g2.py` to `g6.py`. Every one is a wall with thickness, a lining and straight cut ends.
+- Inside: `w1.py` to `w3.py` find the four cavities, `trab.py` and `trab2.py` grow papillary muscles, muscle ridges and the comb muscles of the right
+  atrium on their real inner surface.
+- Valves: `heart/valves3d.js` works out leaflets and cords while the page starts. `mitralShape({fish, lost, dome, thick})` in `heart/core.js` gives the
+  sick shapes: a rheumatic funnel, torn heads of a papillary muscle, a floppy valve. `v2.py`, `r2.py`, `r3.py` measure where a valve hangs.
+- Bypass grafts: `graft.py` lays their course over the finished heart.
+- `window.__X3D.deform` is the beat of the wall as shader text plus its values; whatever lies on the heart rides with it.
+- `mesh.userData.also = ['old name', ...]`: further names that search and "Anatomy and physiology" may use for a part.
+- What lies inside the closed heart is not drawn (`inside()` in `heart/core.js`): a new part inside goes on the same list.
+
 ## Look, names and first start of the 3D simulators (real3d.js, names.js, fitview.js, preload.py)
 - `names.js`: the names stand in two columns left and right of the body, each with a thin line to its place. `const N = names(host)`, then per
   picture `N.begin(); N.add(element, x, y, {pri, to}); N.end({box, proj})`. It keeps off buttons and cards by itself; `spot(object, direction)` finds a
@@ -258,6 +284,8 @@ Raise `vessels.json?v=` in `vascular/core.js` AND `ecmo.js`, `nerves.json?v=` in
   the browser), `tools/tex/rough.py` measures how much relief each distance loses; raise `TEXV` in real3d.js. A relief needs the slope: heights that are
   the same for 2 x 2 points (`dFdx`) show as small blocks.
 - A simulator can tell real3d.js in its own shader: `R3D_LAID` (code that lays the picture along its own fibers), `R3D_BARE <condition>` (no tissue
-  picture there, wet film and light stay), `R3D_SOFT <0..1>`, `R3D_NOT <condition>` (leave this place alone).
+  picture there, wet film and light stay), `R3D_SOFT <0..1>`, `R3D_NOT <condition>` (leave this place alone), `R3D_WET(n)` (its own normal for the wet
+  film). A mesh that real3d.js takes for a device but is tissue (a bypass graft) names its kind with `mesh.userData.look = 'vessel'`.
+- `node --check file.js` does not find faults in module files: use `node --input-type=module --check < file.js`.
 - Lungs: after a change of `lungs.bin` run `lungs/tools/marks.py` (fissures, tube radius, shade), then `meshpack.mjs`.
 - Switches for a test: `?sharp=0|1|3` full sharpness on phones, `?line=0` thin lines, `?far=0`, `?fine=0`, `?r3d=0`.
