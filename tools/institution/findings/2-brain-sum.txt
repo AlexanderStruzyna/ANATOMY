@@ -1,4 +1,5 @@
 // "What it adds up to": one for each patient, by the group of the case in brain-sim/ddxdata.js or by its id. How this file works: README.md in this folder. The first one that fits is shown.
+@sim brain-sim
 
 # Strokes from a closed artery
 === all | on: / lica /i | name: What it adds up to
