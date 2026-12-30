@@ -1,6 +1,66 @@
 Sources of the insertion cutaways and close-ups: code | name shown | PubMed or PMC number. Then scene: codes.
 Only list a source that was opened, and that supports a fact in the text (doses, sites, depths, pressures, checks). Put in with cutwords.mjs / words.mjs.
 
+cap19 | American Thoracic Society and IDSA guideline on pneumonia, 2019 | PMC6812437
+cdiff24 | Review of the treatment of C. difficile infection, 2024 | PMC10852128
+sbpalb24 | Review of albumin in cirrhosis | PMC11643133
+varix16 | Review of bleeding from varices in cirrhosis | PMC4851858
+dmcalcitonin | NIH DailyMed drug label: calcitonin | DM26caf31f-7f7c-48a8-a1ac-35d2ceefda2b
+dmlanreotide | NIH DailyMed drug label: lanreotide | DMe240b3b9-7a07-46b5-bacc-04e915d4ebd4
+# NIH DailyMed drug labels, opened 2026-12-30 for the dose check of the longer side texts (deeper/check/)
+dmtenectepla | NIH DailyMed drug label: tenecteplase | DMe647640d-c395-4b4b-a0be-1162f9c21d84
+dmlorazepam | NIH DailyMed drug label: lorazepam | DM5140798d-8571-41fb-84a4-e182aac3f64c
+dmfosphenyto | NIH DailyMed drug label: fosphenytoin | DMe1dab8ad-cbf6-4273-92fa-02629de2abde
+dmnimodipine | NIH DailyMed drug label: nimodipine | DMe65d5108-22a2-4d87-a78d-15606f3cc9e2
+dmnicardipin | NIH DailyMed drug label: nicardipine | DM76fcb7e0-9034-4fcd-be14-ce7e9ccaee2a
+dmclevidipin | NIH DailyMed drug label: clevidipine | DMa6826aa3-fabb-4ff1-a7a3-cd4c34e3a330
+dmdonepezil | NIH DailyMed drug label: donepezil | DM98e451e1-e4d7-4439-a675-c5457ba20975
+dmticagrelor | NIH DailyMed drug label: ticagrelor | DM436d1bef-da01-7d0a-e063-6294a90abd90
+dmprasugrel | NIH DailyMed drug label: prasugrel | DM944c195a-de24-a44c-8baa-84b624b5ddcb
+dmclopidogre | NIH DailyMed drug label: clopidogrel | DMedae8df1-caf9-ff72-1304-5ae8b355f8e7
+dmadenosine | NIH DailyMed drug label: adenosine | DMd2d06ee6-c89f-49f7-9e2c-46d33ce877a9
+dmamiodarone | NIH DailyMed drug label: amiodarone | DM0a28ae25-7cc4-4ac0-a2ba-7820fb93e25c
+dmdiltiazem | NIH DailyMed drug label: diltiazem | DM8bae87a5-2137-467e-a1ad-79b2bc075e07
+dmmetoprolol | NIH DailyMed drug label: metoprolol | DMf3817543-544a-4afa-ac7c-c1b48c1307c2
+dmapixaban | NIH DailyMed drug label: apixaban | DM7be1f4c1-bb2f-4ded-ae9a-515d2a22f93e
+dmlisinopril | NIH DailyMed drug label: lisinopril | DM43e2c8d1-3704-4323-bcaf-f582572b81f7
+dmfurosemide | NIH DailyMed drug label: furosemide | DM39fd32f2-6bb7-4a65-d298-e48d26bc80c7
+dmmannitol | NIH DailyMed drug label: mannitol | DMe2444db1-9dfe-451f-a33c-9b00786464d2
+dmlevodopa | NIH DailyMed drug label: carbidopa and levodopa | DMa855cdc7-9697-4048-a400-5699b07452af
+dmmagnesium | NIH DailyMed drug label: magnesium sulfate | DM1bbaebd0-3f4c-467d-96fd-69cfad5a3fd3
+dmlabetalol | NIH DailyMed drug label: labetalol | DMb17a7b3a-e7a5-4987-ae85-ad970e7540c7
+dmmidazolam | NIH DailyMed drug label: midazolam | DM880cac48-5c0f-49a9-8aef-3c9770bf5d84
+dmenoxaparin | NIH DailyMed drug label: enoxaparin | DM45a66675-b159-42b8-9f18-ff80f28e1503
+dmheparin | NIH DailyMed drug label: heparin | DM6c181d7e-aed2-4975-30ac-d39a94cca7ec
+dmrivaroxaba | NIH DailyMed drug label: rivaroxaban | DMd0e105f6-28f3-45ee-83bd-7d458835242b
+dmceftriaxon | NIH DailyMed drug label: ceftriaxone | DM36c07ebf-b091-483e-b2c4-f0fc0c2b4186
+dmvasopressi | NIH DailyMed drug label: vasopressin | DMb5b2c367-6b7e-40be-a296-c4632f3e783f
+dmargatroban | NIH DailyMed drug label: argatroban | DMb0dedf95-8395-46bf-b94a-dcf2dd085942
+dmesmolol | NIH DailyMed drug label: esmolol | DM519cc19c-e2b6-4984-bfad-45276d4cf0e6
+dmbudesonide | NIH DailyMed drug label: budesonide | DM938cada4-d6bf-4252-836f-dd40f9eadb4d
+dmsparsentan | NIH DailyMed drug label: sparsentan | DMd7354af1-f304-f4d9-e053-2995a90ab219
+dmdesmopress | NIH DailyMed drug label: desmopressin | DM1052a869-b64d-655d-e063-6294a90ad0e2
+dmantithymoc | NIH DailyMed drug label: antithymocyte globulin | DMbbd8ab99-552e-4b81-aca4-6b0c7af8b9ae
+dmciprofloxa | NIH DailyMed drug label: ciprofloxacin | DM5723eaf9-8659-4730-b792-4e4c33690ccb
+dmhydroxyure | NIH DailyMed drug label: hydroxyurea | DM4ad13dc6-a2ab-4308-96b3-7c642c92cc23
+dmvitamin | NIH DailyMed drug label: vitamin K (phytonadione) | DM3d571642-3d3a-41ae-855e-304ae4fff459
+dmprotamine | NIH DailyMed drug label: protamine | DMc76876da-b9a8-45d0-9278-7df3288d3a06
+dmlipase | NIH DailyMed drug label: pancrelipase | DM073201aa-556d-4a70-918e-84e9616fd88d
+dmacetylcyst | NIH DailyMed drug label: acetylcysteine | DM277963a0-8ab2-4305-a688-28e47e87c584
+dmresmetirom | NIH DailyMed drug label: resmetirom | DMe67ea09f-a840-439c-86c8-f98585f978b2
+dmsemaglutid | NIH DailyMed drug label: semaglutide | DMee06186f-2aa3-4990-a760-757579d8f77b
+dmcabergolin | NIH DailyMed drug label: cabergoline | DM566c9972-90a1-4c9c-95a5-4ec9b5bfcffe
+dmbaclofen | NIH DailyMed drug label: baclofen | DM2517f71f-f452-1f56-e063-6394a90a6ef1
+dmalendronat | NIH DailyMed drug label: alendronate | DMa24fd39c-34a7-4de2-9439-781e612189ca
+dmdenosumab | NIH DailyMed drug label: denosumab | DM49e5afe9-a0c7-40c4-af9f-f287a80c5c88
+dmallopurino | NIH DailyMed drug label: allopurinol | DM1ce96b87-323d-40b6-a40b-32821e00d94c
+dmmethotrexa | NIH DailyMed drug label: methotrexate | DM2609da8f-80dc-448e-8eba-35d11488ce7f
+dmdantrolene | NIH DailyMed drug label: dantrolene | DM8f7b3ac0-604d-4c78-b545-5e0f8ea3d698
+dmdeflazacor | NIH DailyMed drug label: deflazacort | DM14569f71-573e-49fd-b80e-b3b52531b1c8
+dmoxytocin | NIH DailyMed drug label: oxytocin | DM18fe8365-86e3-414e-84dc-c98e097a2f36
+dmephedrine | NIH DailyMed drug label: ephedrine | DM7b29542f-3a32-4113-bb1c-1fbd280046e2
+dmdexamethas | NIH DailyMed drug label: dexamethasone | DM4680d517-ed5a-4137-819c-122ee962a464
+
 clabsi22 | US hospital guideline on preventing central line infections, 2022 | PMC9096710
 icucath20 | Expert guideline on lines in intensive care, 2020 | PMC7477021
 ukka25 | UK Kidney Association guideline on dialysis access, 2025 | PMC12351868
@@ -284,7 +344,44 @@ testo18 | Endocrine Society guideline on testosterone, 2018 | 29562364
 torsion19 | Review of how long a twisted testis survives, 2019 | 28953100
 ed18 | American urology guideline on erections, 2018 | 29746858
 edheart20 | Review of heart failure and erections, 2023 | PMC10746762
+crash05 | CRASH trial: steroids after head injury, 2005 | 15936423
+brainmet19 | Guideline on steroids for brain metastases, 2019 | 30629207
+edemagc16 | Review of how steroids close the leak around a tumor, 2016 | PMC5136308
+esett19 | ESETT trial: three second drugs for status epilepticus, 2019 | 31774955
+ceeg04 | Hidden seizures in intensive care, 2004 | 15159471
+shine19 | SHINE trial: glucose control in stroke, 2019 | 31334795
+decomp07 | Removing a piece of skull in large strokes, three trials, 2007 | 17303527
+lecan23 | Lecanemab trial in early Alzheimer disease, 2023 | 36449413
+aria25 | Brain swelling and bleeding with donanemab, 2025 | 40063015
+rbd19 | Dream sleep behavior and later Parkinson disease, 2019 | 30789229
+xie13 | Mouse study of waste removal in sleep, 2013 | 24136970
+sleepab18 | One night without sleep and amyloid beta, 2018 | 29632177
+sprintmind19 | SPRINT MIND: blood pressure and memory, 2019 | 30688979
 pcos23 | International guideline on PCOS, 2023 | PMC10505534
+cast91 | CAST trial: flecainide and encainide after a heart attack, 1991 | 1900101
+alcaf21 | Alcohol and new atrial fibrillation in 108,000 people, 2021 | 33438022
+alcabst20 | Trial of alcohol abstinence in atrial fibrillation, 2020 | 31893513
+capecod23 | CAPE COD trial: hydrocortisone in severe pneumonia, 2023 | 36942789
+stellar23 | STELLAR trial: sotatercept in pulmonary arterial hypertension, 2023 | 36877098
+proseva13 | PROSEVA trial: face down position in severe ARDS, 2013 | 23688302
+evra18 | EVRA trial: early vein treatment for leg ulcers, 2018 | 29688123
+giacta17 | Trial of tocilizumab in giant cell arteritis, 2017 | 28745999
+mentor19 | MENTOR trial: rituximab or cyclosporine in membranous nephropathy, 2019 | 31269364
+pexivas20 | PEXIVAS trial: plasma exchange in ANCA vasculitis, 2020 | 32053298
+bicar18 | BICAR-ICU trial: bicarbonate in severe acidosis, 2018 | 29910040
+proppr15 | PROPPR trial: plasma, platelets and red cells 1:1:1, 2015 | 25647203
+spiro95 | Trial of the breathing trainer in sickle cell pain, 1995 | 7637747
+cytopv13 | CYTO-PV trial: hematocrit goal in polycythemia vera, 2013 | 23216616
+patch16 | PATCH trial: platelets in brain hemorrhage on antiplatelet drugs, 2016 | 27178479
+haltit20 | HALT-IT trial: tranexamic acid in stomach and bowel bleeding, 2020 | 32563378
+waterfall22 | WATERFALL trial: fluid in acute pancreatitis, 2022 | 36103415
+rifax10 | Trial of rifaximin in hepatic encephalopathy, 2010 | 20335583
+maestro24 | MAESTRO-NASH trial: resmetirom, 2024 | 38324483
+select23 | SELECT trial: semaglutide and the heart in obesity, 2023 | 37952131
+letro14 | Trial of letrozole or clomiphene in PCOS, 2014 | 25006718
+woman17 | WOMAN trial: tranexamic acid after birth, 2017 | 28456509
+aspre17 | ASPRE trial: aspirin against preterm preeclampsia, 2017 | 28657417
+oviva19 | OVIVA trial: tablets or infusions for bone infection, 2019 | 30699315
 
 lungs:vent-organ: resp thorac26
 lungs:alv-normal: alveoli18 resp
@@ -293,49 +390,59 @@ lungs:vent-settings: resp ards24 asthvent
 lungs:vent-pressure: resp ards24
 lungs:vent-peep: resp ards24
 lungs:vent-alarm: resp thorac26
-lungs:vent-wake: padis25 sbt24
-lungs:alv-ards: ards24 alveoli18
+lungs:vent-wake: padis25 sbt24 dmmidazolam
+lungs:alv-ards: ards24 alveoli18 proseva13
 lungs:bronchospasm: asth24 asthvent
+lungs:pneumonia: capecod23 dmceftriaxon cap19
+lungs:pulm-htn: stellar23
 heart:myo-ap: antiarr
-heart:mi-cell: wavefront acsau25
+heart:mi-cell: wavefront acsau25 dmticagrelor dmprasugrel dmclopidogre
 heart:mi-organ: wavefront acsau25 plaquerev
-vascular:dvt-pe: virchow12 chestvte21 ddimer21
+heart:reentry: cast91 dmadenosine
+heart:af: alcaf21 alcabst20 dmamiodarone dmdiltiazem dmmetoprolol
+vascular:dvt-pe: virchow12 chestvte21 ddimer21 dmapixaban dmenoxaparin dmheparin dmrivaroxaba
 vascular:pe-organ: pe26 pens25 pepat rvfail
-vascular:sepsis-endo: ssc26 sepend
+vascular:sepsis-endo: ssc26 sepend dmvasopressi
 vascular:athero: plaquerev lipid26
-vascular:plaque-rupture: plaquerev acsau25 lipid26
-vascular:dissect-wall: aorta22 irad22
+vascular:plaque-rupture: plaquerev acsau25 lipid26 dmtenectepla
+vascular:dissect-wall: aorta22 irad22 dmnicardipin dmlabetalol dmesmolol
 vascular:dissect-organ: aorta22 irad22
 vascular:aaa-organ: aorta22
 vascular:compartment: aaosacs25 crs24
 vascular:starling: starling21
-vascular:vein-valve: cvi23 abpi21
-vascular:gca-wall: gca21
-vascular:hit-cell: hit18 hitdoac
-brain-sim:stroke-cell: stroke26 braincell
-brain-sim:bbb-tissue: edema18 edema20
+vascular:vein-valve: cvi23 abpi21 evra18
+vascular:gca-wall: gca21 giacta17
+vascular:hit-cell: hit18 hitdoac dmargatroban
+brain-sim:stroke-cell: stroke26 braincell shine19 decomp07 dmtenectepla
+brain-sim:bbb-tissue: edema18 edema20 btf17 crash05 brainmet19 edemagc16 dmmannitol
+brain-sim:seizure-syn: esett19 ceeg04 dmlorazepam dmfosphenyto dmmagnesium
+brain-sim:alz: lecan23 aria25 dmdonepezil
+brain-sim:pd-nigra: rbd19 dmlevodopa
+brain-sim:glymph: xie13 sleepab18 sprintmind19
 brain-sim:icp-organ: sibicc19 btf17 edema20
 nervous-system:axon-gbs: gbs25
 nervous-system:nmj-mg: mgcons mgcrisis25 mgdrug21
 nervous-system:cord-organ: cordmap24 cordde25
 renal:hyperk: hk25 hk23
 renal:atn: aki16
-renal:nephron-drugs: diures17
+renal:nephron-drugs: diures17 dmfurosemide
 renal:glomerulus: glom21
 renal:raas: raas24 pa25
 renal:stone: aua26 stonesep26 cirse26
 renal:dialysis: hdbasic dds19
-renal:adh-water: siad23 di22 hyposalt22
+renal:adh-water: siad23 di22 hyposalt22 dmdesmopress
 renal:rhabdo: rh26
-renal:pyelo: uti25 utisel25 ssc26
+renal:pyelo: uti25 utisel25 ssc26 dmceftriaxon dmciprofloxa
 renal:ckd: ckd24 ckdanemia
-blood:plug: platelets20 plt25
+renal:membranous: mentor19
+renal:crescent: pexivas20
+blood:plug: platelets20 plt25 patch16 dmdesmopress
 blood:cascade: platelets20 bleed23
-blood:lysis: fibrinolysis txatime ddimer21
+blood:lysis: fibrinolysis txatime ddimer21 haltit20
 blood:ttp: ttp26 ttpdx20 ttpcare20
 blood:dic: dic23
 blood:haemolysis: aiha20
-blood:buffer: acid19 dka24
+blood:buffer: acid19 dka24 bicar18
 blood:gap: acid19
 blood:kshift: hk25 hk23
 blood:hyperk: hk25 hk23
@@ -345,30 +452,32 @@ blood:marrow: epo13 b12rev24
 blood:neut: fever25 feverus18
 blood:tls: tls18
 blood:ahtr: trx16
-blood:sickle: scdpain20 scdtx20
+blood:sickle: scdpain20 scdtx20 spiro95 dmhydroxyure
 blood:g6pd: g6cpic22
 blood:bili: lft17 gilbert25 bilestone19
-blood:hit: hit18 hitdoac
+blood:hit: hit18 hitdoac dmapixaban dmrivaroxaba
 blood:sample: kpre23 pseudo25 drawo17
 blood:dkacell: dka24 dkasum24
 blood:iron: hepcidin23 altfe23
-blood:mtp: bleed23 txatime rbc23
+blood:mtp: bleed23 txatime rbc23 proppr15
 blood:myeloma: myeloma24
+blood:mpn: cytopv13
 digestive:parietal: parietal20 ppi22 ppi25
 digestive:villus: diarrhea18 nutr22 refeed20
-digestive:portal-htn: var23 ascites21
-digestive:pancreatitis: pancr24
+digestive:portal-htn: var23 ascites21 dmceftriaxon sbpalb24 varix16
+digestive:pancreatitis: pancr24 waterfall22
 digestive:ulcer-bleed: ugib21 ugib26 rbc23
-digestive:ammonia: enceph17
+digestive:ammonia: enceph17 rifax10
 digestive:apap: apap23 paracoch18
 digestive:gallstone: wseschol20 bilestone19
 digestive:sbo: wsessbo18
 digestive:ischaemia: wsesami17 wsesami22
-digestive:cdiff: cdiff21 cdiff24
+digestive:cdiff: cdiff21 cdiff24 cdiff24
 digestive:ibd: uc25 crohn25 asuc21
 digestive:appendicitis: wsesapp20 appac18
 digestive:nec: nec24
 digestive:midgut: malrot24
+digestive:masld: maestro24 dmresmetirom
 endocrine:insulin-dka: dka24 dkasum24 glut4
 endocrine:beta-cell: katp19 cpep13 sulfo16
 endocrine:thyroid: hyper23
@@ -377,19 +486,37 @@ endocrine:pit-adenoma: apoplex24 prolac23
 endocrine:storm: storm26 stormrev26
 endocrine:pheo: pheo14 pheorev
 endocrine:sodium-brain: siad23 hyposalt22 hyposp24
+endocrine:glp1: select23 dmsemaglutid
 musculoskeletal:fx-heal: fxheal19 fxsmoke openfx26
-musculoskeletal:bone-remodel: osteo23 osteocell20
+musculoskeletal:bone-remodel: osteo23 osteocell20 dmalendronat dmdenosumab
 musculoskeletal:compartment: aaosacs25 crs24 rh26
+musculoskeletal:osteomyel: oviva19
 reproductive:cycle: cycle24 mec24
 reproductive:fert: implant12
 reproductive:placenta: placenta15
-reproductive:aortocaval: aha25 ivcpos
-reproductive:oxytocin: oxytocin19
+reproductive:aortocaval: aha25 ivcpos dmephedrine
+reproductive:oxytocin: oxytocin19 dmoxytocin
 reproductive:ectopic: ectopic23
-reproductive:preeclampsia: pepost22 uspstf21 sflt24
-reproductive:pph: pph26
+reproductive:preeclampsia: pepost22 uspstf21 sflt24 aspre17 dmlabetalol
+reproductive:pph: pph26 woman17
 reproductive:previa: previa20 acogdel21 abruptio23
 reproductive:testis: sperm14 testo18
 reproductive:torsion: torsion19
 reproductive:erection: ed18 edheart20
-reproductive:pcos: pcos23
+reproductive:pcos: pcos23 letro14
+blood:tx-lung: dmfurosemide
+brain-sim:autoreg: dmclevidipin
+heart:remodel: dmmetoprolol dmlisinopril
+lungs:pe-organ: dmapixaban dmenoxaparin
+musculoskeletal:bone-tumor: dmdenosumab dmdexamethas
+musculoskeletal:gout-joint: dmallopurino
+musculoskeletal:muscle: dmdantrolene dmdeflazacor
+musculoskeletal:ra-joint: dmmethotrexa
+musculoskeletal:septic-joint: dmceftriaxon
+nervous-system:dysreflexia: dmlabetalol
+nervous-system:spastic: dmbaclofen
+renal:graft-reject: dmantithymoc
+renal:iga-neph: dmbudesonide dmsparsentan
+
+endocrine:pth-cal: dmcalcitonin
+endocrine:gh-axis: dmlanreotide

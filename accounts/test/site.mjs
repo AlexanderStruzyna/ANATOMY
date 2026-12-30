@@ -191,7 +191,12 @@ const withWork = await (await req(`/heart/?case=septic&work=${M}.${S2[3]}`, { he
 ok(withWork.includes('/welcome/track.js') && !plain.includes('track.js') && !(await (await req('/heart/?work="><script>', { headers: { cookie: la, accept: 'text/html' } })).text()).includes('track.js'), 'only a page opened as a class step counts time');
 await people({ id: await idOf('la@example.edu') }, 'DELETE'); ok(!sql(`SELECT 1 FROM stepwork WHERE moduleId = '${M}'`).length, 'removing a person removes their class work');
 await step(lb, { work: `${M}.${S2[2]}`, start: true });
-ok((await mod(ta, { id: M }, 'DELETE')).status === 200 && !sql('SELECT 1 FROM stepwork UNION SELECT 1 FROM module').length, 'removing a module removes the work on it');
+{ const lc = lb, had = sql(`SELECT 1 FROM stepwork WHERE moduleId = '${M}'`).length;
+  ok((await mod(ta, { id: M }, 'DELETE')).status === 200 && await sees(lc) === 0 && sql(`SELECT 1 FROM stepwork WHERE moduleId = '${M}'`).length === had && sql(`SELECT 1 FROM module WHERE id = '${M}'`).length === 1, 'a removed module leaves the students\' lists and keeps its results');
+  const B1 = await got('/api/modules', ta); ok(!B1.modules.some(m => m.id === M) && B1.removed.some(m => m.id === M), 'the instructor finds it under removed modules');
+  ok((await post('/api/restore', { id: M }, { cookie: tb })).status === 404 && (await post('/api/restore', { id: M }, { cookie: lc })).status === 403, 'only its own instructors can bring it back');
+  ok((await post('/api/restore', { id: M }, { cookie: ta })).status === 200 && await sees(lc) > 0, 'brought back, students see it again'); }
+ok((await mod(ta, { id: M, forever: true }, 'DELETE')).status === 200 && !sql('SELECT 1 FROM stepwork UNION SELECT 1 FROM module').length, 'erasing a module for good removes the work on it');
 const M2 = (await (await mod(ta, { ...base, name: 'Shock', steps: [steps0[0], steps0[2], steps0[4]] })).json()).id;
 
 // ---------- 4. saving ----------
