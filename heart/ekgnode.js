@@ -3,7 +3,7 @@
 // Between two beats the node charges itself up. The light in it climbs with this charge, and at the limit the node fires. The same
 // charge is drawn as a curve under the strip (trace). When the node fires is worked out from the beats of the rhythm engine (clock).
 import {THREE, S, U, get} from './core.js?v=780';
-import {fromOf} from './ekgflow.js?v=780';
+import {fromOf} from './ekgflow.js?v=787';
 
 const LAG = 0.06, AP = 0.19, V0 = -62, LIM = -42, TOP = 6;   // the node fires 0.06 s before the P wave begins. Then: seconds asleep, and in mV the lowest point, the limit and the peak
 const clamp = x => Math.max(0, Math.min(1, x)), ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -17,7 +17,7 @@ export function clock(eng, x) {
   }
   own.sort((a, b) => a.t - b.t); const gaps = own.slice(1).map((e, i) => e.t - own[i].t).sort((a, b) => a - b), T = gaps.length ? gaps[gaps.length >> 1] : 60 / Math.max(40, Math.min(100, eng.hr));
   if (x?.id === 'saexit' && !own.some(e => !e.out)) for (let i = 1; i < own.length; i++) { const d = own[i].t - own[i - 1].t, n = Math.round(d / T); for (let k = 1; k < n; k++) l.push({t:own[i - 1].t + d * k / n, own:1, out:0}); }   // it fired on time, but the way out was closed
-  const a = eng.t - 12, z = eng.t + 2; if (K === 'af' || K === 'flutter') storm(a, z); if (eng.rhythm === 'sss') for (let k = Math.floor(a / 16); k <= Math.floor(z / 16); k++) storm(k * 16, k * 16 + 6.2);
+  const a = eng.t - 12, z = eng.t + 2; if (K === 'af' || K === 'flutter') storm(a, z); for (const w of eng.fib || []) storm(w.a, w.z); if (eng.rhythm === 'sss') for (let k = Math.floor(a / 16); k <= Math.floor(z / 16); k++) storm(k * 16, k * 16 + 6.2);
   l.sort((p, q) => p.t - q.t); return {l:l.filter((e, i) => !i || e.t - l[i - 1].t > 0.1), T};
 }
 /** The state of the node at time t: v = voltage, c = share of the way to the limit, age = seconds since it fired, out = did that wave get out, d = how long it takes to get out, act = how hard the brake nerve works (0 to 1), gas = the other nerve. */

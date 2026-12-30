@@ -1,0 +1,541 @@
+// Steps for early beats from the atria, the moving pacemaker, atrial fibrillation and flutter. Format: README.md in this folder.
+
+=== pac
+## A beat that comes too early | right | ra=Right atrium ; sa=Sinus node ; low*=A spot that fires too early ; node=AV node
+strip: pac live half
+go: nsr | First see a normal beat, step by step
+Watch a few beats go by. Each one starts in the sinus node, and the gaps between them are even. Then comes a beat that does not wait for its turn. It is early, and its wave starts in another place.
+The name says the same. Premature means too early. Atrial means that the beat starts in one of the two atria. Contraction means squeeze. Together it is a premature atrial contraction, or PAC for short.
+ekg: Three things change at once. The gap is suddenly short. The P wave of the early beat has another shape. The QRS behind it is as narrow as always. The next steps show where each of these signs comes from.
+why: Is it a disease? Usually not. When the hearts of people over 50 were recorded for 24 hours, 99 of 100 had at least one such beat [pacs12]. You will find them on almost every long recording. You have to know them, because an early beat from a ventricle looks different and can mean something else.
+
+## Any cell of the atria can start a beat | right | low*=Fires before its turn ; sa=Sinus node: still charging up
+strip: pac odd p-.55 p+.05 9
+mark: p > Early P wave
+A muscle cell of the atrium normally waits until its neighbor wakes it up. But a cell that is stretched, stirred up by adrenaline or short of salts can fire without an order. By now all its neighbors are awake again, so they pass the wave on. One single spot is enough to set off both atria. What irritates such a spot?
+- <b>Stretch:</b> high blood pressure, a weak heart or a leaking valve make the atria wide.
+- <b>Adrenaline:</b> stress, pain, fever, stimulants, asthma sprays.
+- <b>Salts:</b> low potassium or magnesium. When 22 women ate food with little magnesium for some weeks, they had more early beats [lowmag02].
+- <b>Pauses in breathing at night:</b> with severe sleep apnea 21 of 100 people had five or more early beats in every hour of sleep, with no or mild sleep apnea 9 of 100 [apneapac14].
+- <b>Coffee</b> matters less than most people think. A hundred adults had 58 early beats from the atria on a day with coffee and 53 on a day without [coffee23]. A difference this small can be chance.
+ekg: The flat line in front of the early P wave is shorter than usual, because the rest of the heart was cut off.
+why: The sinus node is only the leader because it is normally the first to fire. The rule is simple: whoever fires first leads the heart for this one beat.
+
+## The P wave shows where the beat was born | right | low*=This beat starts down here ; sa=Normal beats start up here
+strip: pac odd p-.04 p+.12 10
+mark: p > Points down
+The shape of a P wave is a picture of the way that the wave takes through the atria. A normal beat starts at the top of the right atrium and runs down and to the left. That is toward the electrode on the left leg, which belongs to lead II. A wave that comes toward an electrode lifts the line, so the normal P wave points up.
+This early beat starts low in the right atrium, close to the AV node. From there the wave has to run upward, away from the leg. So the line goes down.
+ekg: Put the early P wave beside a normal one. Another shape means another starting place. If the P wave points down in the leads II, III and aVF, the atria were fired from below.
+why: This works so well that the 12 leads can serve as a map. In people with a fast rhythm from one spot in the atria, rules made from the shape of the P wave found the right place in 93% [pwave06]. If the early spot lies right beside the sinus node, the P wave looks almost normal. Then only the timing gives it away.
+
+## The way down is the normal one | node | node=AV node: the only door ; his=Normal wiring behind it
+strip: pac odd p+.04 e+.05 10
+mark: p q PR ; q e QRS
+However strange the beginning was, from here on everything is as usual. The wave reaches the AV node, the only door to the ventricles. It waits there for a moment and then runs down the fast wiring. All parts of both ventricles get it at almost the same time.
+ekg: The QRS of the early beat is narrow and looks like its neighbors. The PR interval is 0.14 s here, a little shorter than the 0.16 s of the other beats, because this wave started closer to the door and had a shorter way.
+why: This is the first question to ask about any early beat: is the QRS narrow or wide? Narrow and like its neighbors means that the beat came down through the AV node, so it was born above it. A beat that is born in a ventricle has to creep from cell to cell. That takes longer, and its QRS is wide and has another shape.
+go: pvc | Compare: an early beat that starts in a ventricle
+
+## One early beat can end in three ways | four | low*=The same spot, a little earlier ; rbb!=Right branch: still asleep ; lbb=Left branch: open
+strip: endings w:p-.02 w:e+.08 11
+mark: w:p > Early P ; w:q w:e QRS
+How the early beat ends depends on one thing: how much of the wiring has recovered from the beat before.
+- <b>A little early:</b> everything is awake again, and the QRS is narrow. This is the beat that you have just seen.
+- <b>Earlier:</b> the AV node is awake, but one of the two branches behind it still sleeps, most often the right one. The wave runs down the left branch only. The right ventricle gets it late, from cell to cell, and the QRS becomes wide. You see this now.
+- <b>Very early:</b> the AV node itself is still asleep. The wave dies there, and no QRS follows.
+ekg: The wide QRS looks like a beat from a ventricle. The proof that it is not stands in front of it: an early P wave, which often sits on the T wave of the beat before.
+why: The branches sleep longer after a long gap [ashman92]. So an early beat that follows a long gap is the most likely one to find a branch asleep. This is not a disease of the wiring [aberr23]. The branch is awake again when the next beat comes.
+go: pacnc | See the third ending, step by step
+
+## Why the pause is so short | sa | sa=Sinus node: emptied too early ; exit=The early wave comes in here
+strip: pac odd q-.7 n+.05 14 cell
+mark: q n One normal gap
+An early wave does not only run down. It also spreads through the right atrium up to the sinus node. There it enters over the thin bridges that normally let the beat out. The node is still charging up. The wave sets it off ahead of time, and after that the node has to start again from the bottom, as after any beat.
+ekg: Watch the yellow curve under the strip. It is cut off in the middle of its climb, falls to the bottom and climbs again. So the next normal beat follows one normal gap behind the early one. Put the calipers on the last beat before the early one and on the first beat behind it: the distance is shorter than two normal gaps.
+why: With an early beat from a ventricle it is usually different. Its wave often does not get back up to the sinus node in time. The node keeps its own beat, and the pause lasts until the next beat arrives on schedule, exactly two normal gaps after the last one. So a short pause speaks for an atrium, a full pause for a ventricle. It is a hint, not a proof.
+
+## A small beat, then a strong one | four | lv=Little blood, then a lot
+strip: pac live half pulse
+Between two beats the ventricles fill with blood. The early beat cuts this time short. Less blood is in the left ventricle, so the squeeze throws out less, and the pulse wave is small. If the beat comes very early, nothing reaches the wrist at all.
+The beat behind it is stronger than usual. The ventricle had its full time to fill again, and its muscle cells have more calcium in store. In strips of human heart muscle the beat after an early one was stronger, and more calcium was set free inside the cells [calcium90].
+ekg: The red curve is the pressure in an artery. You see a small wave for the early beat and a taller one for the beat after it.
+why: Now you understand what people tell you: "My heart skips a beat", or "There is a thump in my chest". No beat was left out. The small beat is not felt, the short silence behind it is, and the thump is the strong beat that follows. Explaining this takes a minute and can take away a lot of fear.
+
+## When early beats mean more | back | vein*=Mouth of a lung vein: these beats start here ; la=Left atrium, seen from behind
+strip: afstart n3:q-.1 b5:p 12
+mark: e:p > First early beat ; b1:p b5:p =A burst
+You are looking at the back of the heart. Four veins bring the blood from the lungs into the left atrium. The muscle of the atrium reaches a little way into these veins, like a sleeve. Early beats from there are special: they can come as a burst and throw both atria into atrial fibrillation. In 45 people with such attacks 69 spots were found that started them, and 65 of these lay in the lung veins [veins98].
+The number of early beats counts too. In 1,260 adults every doubling of the number raised the risk of later atrial fibrillation by 17% [pacs13]. In large studies people with frequent early beats developed it about three times as often as others, and they had a first stroke 2.5 times as often [pacs19].
+ekg: Look twice when early beats come in pairs, in short runs or every few seconds, above all in an older person.
+why: Most likely the early beats are a warning sign and not the culprit. An atrium that is old, stretched or scarred fires early, and it also tends to fibrillate. Nobody has shown so far that it prevents strokes when the beats are suppressed. So the first answer is not a medicine against the beats, but a search: record longer, measure the blood pressure, look at the heart with ultrasound.
+go: af | See how atrial fibrillation starts
+
+## What helps | right | sa=Sinus node: leads the heart ; low*=Quiet the irritated spot
+strip: pac live half
+- <b>An explanation</b> is enough for most people. The heart is healthy, and the beats do no harm.
+- <b>Take away the trigger.</b> Ask about sleep, alcohol, stress, stimulants, asthma sprays, vomiting and water pills. Check potassium and magnesium. Check the thyroid if the person loses weight, sweats or trembles.
+- <b>Look for strain on the atria</b> when the beats are frequent: blood pressure, ultrasound of the heart, and a recording over days in search of atrial fibrillation. More than 32 early beats an hour pointed to later atrial fibrillation with few false alarms [pacs13].
+- <b>Medicines</b> only when the beats bother the person a lot. None is approved for this purpose [pactrial26]. A beta blocker or verapamil can quiet early beats [veindrug99], but both also slow the heart and lower the pressure.
+ekg: Single early beats do not explain a faint, chest pain or a heart that races for minutes. If a person reports that, look for another rhythm.
+why: The beats themselves are harmless, but every medicine has a price. This is why you treat the reason first, and why it is no failure to treat nothing at all.
+
+=== pacnc
+## A pause that comes out of nowhere | right | sa=Sinus node ; node=AV node ; hira*=A spot that fires too early
+strip: pacnc live half
+go: pac | First see an early beat that is passed on
+The beats come regularly, and then one seems to be missing. Somebody who only looks at the QRS complexes may think that the sinus node has stopped, or that the AV node is blocked. In this heart neither is true. A spot in the atrium fired far too early, and its wave found the door to the ventricles still closed.
+This is called a blocked PAC, or a non-conducted PAC. PAC is short for premature atrial contraction, an early beat from an atrium. Non-conducted means that it is not passed on to the ventricles.
+ekg: The pause catches your eye, but the answer stands in front of it. Compare the T wave before the pause with the other T waves.
+why: It is easy to be fooled. A man of 66 years came with a pulse of only 42 a minute. The reason was early beats like this one. The authors warn that such a mix-up can lead to a pacemaker that nobody needs [bigblock25].
+
+## The early wave hides in the T wave | right | hira*=Fires much too early ; ra=Right atrium: awake again ; rv=Right ventricle: still asleep
+strip: pacnc odd p-.35 p+.08 11
+mark: p > Early P wave
+Follow the last normal beat. The ventricles have just fired and are still asleep (blue). Now, only 0.29 s after the start of the QRS, a spot high in the right atrium fires. The atria were the first to fire, so they are awake again, and the wave spreads over them.
+ekg: While the ventricles wake up, they draw the T wave. The small early P wave falls right on top of it, and the two add up to one bump. So the T wave before the pause is taller or more pointed than the others, or it has a notch. The other T waves of the same lead are your ruler.
+why: The EKG records all the electricity of the heart in one line. Two things that happen at the same time are drawn on top of each other. So whenever one T wave looks different from its neighbors, ask yourself what else happened at that moment.
+
+## The door is still closed | node | node!=AV node: still asleep
+strip: pacnc odd p-.02 p+.36 10
+The wave reaches the AV node. But the node has just fired for the beat before, and it needs longer to recover than the atria do. In 20 healthy people it took 0.27 s on average, in the atria 0.21 s [avrest85]. With age this time becomes longer [nodeage89], and medicines that slow the node make it longer too.
+So there is a short time in which the atria already answer and the node does not yet. The early wave hits exactly this time. It runs into sleeping cells and dies there.
+ekg: No QRS comes behind the changed T wave. The line stays flat.
+why: The node is healthy. It has to refuse a wave that comes too early, because this is how it protects the ventricles from racing. In a real block it refuses waves that come on time. Early and refused is normal. On time and refused is a disease.
+
+## Why the pause is not longer | sa | sa=Sinus node: starts again from zero ; exit=The early wave comes in here
+strip: pacnc odd p-.45 p+1 14 cell
+mark: p-.29 p+.95 Pause
+The early wave does not only run toward the door. It also runs up to the sinus node, enters it and sets it off ahead of time. The node falls back to zero and starts to climb again. One full climb later the next normal beat comes.
+ekg: From the last QRS to the next it takes 1.24 s here. A normal gap is 0.79 s, so two gaps would be 1.58 s. The pause is clearly shorter than that. Follow the yellow curve: it is cut off early, and then it climbs at its usual speed.
+why: This gives you a second way to tell it from a real block. In a real block nobody disturbs the sinus node. It keeps its time, and the pause measures exactly two normal gaps. Here the early wave has set the node back, so the pause is shorter.
+
+## Three pauses that look alike | right | hira=Early P wave: a blocked early beat ; node=P wave on time: AV block ; sa=No P wave: the sinus node
+strip: pacnc odd p-1.15 p+1.05 14
+mark: p > It came too early
+When a QRS is missing, ask one question: where is the P wave?
+- <b>It came too early</b> and hides in the T wave: a blocked early beat. The heart is healthy.
+- <b>It came on time</b>, and no QRS followed: the AV node or the wiring below it did not pass it on. This is a second-degree AV block, and it can get worse.
+- <b>There is none:</b> the sinus node took a break, or its wave did not get out.
+ekg: Set the calipers on two normal P waves and walk along the strip. A P wave on time falls on the point of the calipers. The early one falls in front of it. If you find none, look at the T wave before the pause in all 12 leads, above all in II and V1.
+why: The answer decides what happens next. A blocked early beat needs no treatment. A block below the AV node needs a pacemaker [brady18]. Blocked early beats are common, and they are known to be mistaken for an AV block [mimic93].
+go: mob2 | Compare: a P wave on time that is not passed on
+
+## What the heart and the person feel | four | lv=Fills longer, then pumps more
+strip: pacnc live half pulse
+During the pause the left ventricle goes on filling. The next beat has more blood to push and throws it out with force. Some people feel a thump, some feel a moment of silence, and most feel nothing.
+Once in a while an early beat follows every normal one, and none of them is passed on. Then the pulse is much slower than the sinus node wants. In the man of 66 years it fell to 37 a minute in this way [bigblock25]. That can make a person tired or dizzy, although the sinus node and the AV node are healthy.
+ekg: The red curve shows a long gap and then a taller wave. When every early beat is blocked, the strip looks like a slow, regular sinus rhythm. The only trace is a notch in every T wave.
+why: In this situation atropine or a pacemaker would treat the wrong thing. The heart is not slow because its leader is tired. It is slow because an irritated spot sets the leader back again and again. That spot has to become quiet.
+
+## What to do | right | hira*=Quiet the irritated spot ; sa=Sinus node: healthy ; node=AV node: healthy
+strip: pacnc live half
+- <b>Prove it.</b> Look for the early P wave in front of every pause, in more than one lead.
+- <b>Leave the pause alone.</b> It needs no atropine and no pacemaker.
+- <b>Look for what irritates the atria</b>, as with every early beat: little sleep, alcohol, low potassium or magnesium, pauses in breathing at night, high blood pressure.
+- <b>Search for atrial fibrillation</b> when there are many of them. The same early beats can start it.
+ekg: Often the same strip also shows early beats that are passed on. Compare their timing: those that come a little later get through, and only the earliest ones are blocked. That settles the question.
+why: A blocked early beat and one that is passed on are the same thing. Only a few hundredths of a second decide whether the door is open or closed. So everything that you know about early beats from the atria is also true here.
+
+=== wap
+## The starting place moves | right | sa=Sinus node ; low=Low spot, near the AV node ; hira=High spot
+strip: wap live half
+Look at the place where the yellow wave begins. Twice it is the sinus node. Then two beats come from a spot low in the right atrium, one from a spot higher up and one from the left atrium. After that the sinus node leads again.
+The name describes it. The pacemaker is the place that starts the beat. Wandering means that this place moves. Atrial means that it always stays in the atria. So this is a wandering atrial pacemaker.
+ekg: The P wave changes its shape from beat to beat. You need at least three different shapes in the same lead, each with its own narrow QRS behind it, and a rate under 100 a minute.
+why: Is the heart ill? Usually not. Among 283 older people who lived at home 6 of 100 had a rhythm with several starting places, and over the age of 90 it was 15 of 100. They did not die more often than the others [matold14].
+
+## First beat: from the sinus node | right | sa*=Starts here ; node=AV node
+strip: wap p p-.03 e+.04 9
+mark: p q PR
+This is the beat that you know. The wave starts at the top of the right atrium, runs down and to the left through both atria, passes the AV node and fires the ventricles.
+ekg: The P wave in lead II points up. From its start to the start of the QRS it takes 0.17 s. Keep this P wave in mind. It is the ruler for the next two.
+why: The wave runs toward the electrode on the left leg, and what comes toward an electrode lifts the line. As long as the starting place stays the same, every P wave looks the same.
+
+## Another beat: from below | right | low*=Starts here ; node=AV node: close by
+strip: wap p1 p-.03 e+.04 9
+mark: p q PR
+Now a spot low in the right atrium is faster than the sinus node. Two things change at once. The wave has to run upward through the atria, away from the leg. And the AV node is just next door, so the ventricles get the wave sooner.
+ekg: The P wave points down, and the PR interval is 0.13 s instead of 0.17 s. The QRS has not changed.
+why: The PR interval measures the way from the starting place to the ventricles. When the starting place moves closer, the interval becomes shorter. The AV node works as before.
+
+## And one from the left atrium | back | lefta*=Starts here ; la=Left atrium, seen from behind ; ra=Right atrium
+strip: wap p2 p-.03 e+.04 9
+mark: p q PR
+You see the heart from behind. This wave starts in the left atrium and runs to the right, against the usual direction.
+ekg: Again the P wave has a new shape. That makes three: up, down, and this one. The PR interval is 0.15 s, between the other two.
+why: Three shapes prove three places. Two different shapes would not be enough, because a single early beat from another spot also gives you two. This is why the rule asks for at least three.
+
+## Why the place moves | sa | vagus*=Vagus nerve: the brake ; sa=Sinus node: slowed down
+strip: wap p1 p-1 p+.12 12 cell
+Many cells in the atria could start a beat. The sinus node only leads because it is the fastest. At rest, in deep sleep and in people who train a lot, the vagus nerve brakes the sinus node. Then the node is hardly faster than the others, and once one of them wins the race, once another.
+In dogs the vagus nerve was stimulated while 100 electrodes watched the atria. The place where the wave appeared first jumped between three spots, and the P wave changed its shape with it [shift78].
+ekg: The changes of the P wave come together with small changes of the rate. When the person gets up and walks around, the sinus node becomes faster, and all P waves look the same again.
+why: So nothing is broken here. It is a race between runners who are almost equally fast. This is also the simplest test: let the person climb some stairs and record again.
+
+## Not atrial fibrillation | four | ra=One wave for each beat ; la=One wave for each beat
+strip: wap q p-.05 n+.05 12
+mark: e n-.17 =Flat line
+Uneven beats with changing P waves are easily mistaken for atrial fibrillation, also by the computer in the EKG machine. In one study 442 of 2,298 strips that the computer had called atrial fibrillation were something else [afwrong04].
+Look at the atria. For every beat one single wave runs through them, and then they rest. In atrial fibrillation there is no single wave and no rest.
+ekg: Ask three questions. Is there a P wave in front of every QRS? Is the line between the beats flat? Is the rate under 100? If all three answers are yes, it is a wandering pacemaker. The same picture with more than 100 beats a minute has another name and another meaning.
+why: The mix-up does harm. Atrial fibrillation often needs a blood thinner for life. Here it would prevent nothing and could cause a bleeding. In the same study 39 people were given medicines that they did not need [afwrong04].
+go: mat | Compare: the same picture, but faster than 100
+
+## Nothing to treat | right | sa=Sinus node: leads again when the rate goes up
+strip: wap live half
+- <b>The rhythm needs no treatment.</b> Every beat fills the ventricles and reaches the body.
+- <b>Look at the medicines.</b> Digoxin, beta blockers, diltiazem and verapamil slow the sinus node and can bring this rhythm out.
+- <b>Look at the lungs</b> if the person is ill. Low oxygen irritates the atria, and then the same picture may become fast.
+- <b>Look further</b> if the person faints or gets no air. This rhythm does not explain it.
+ekg: Write down what you saw: three or more shapes of the P wave, a rate under 100, a normal QRS. Then the next reader does not have to start again.
+why: A name on an EKG can frighten people. It helps to say it in plain words: "Your heartbeat starts in different places of the same room. That is a normal variation."
+
+=== mat
+## Fast and uneven, but every beat has its P wave | back | hira*=One spot ; low*=Another spot ; lefta*=A third spot
+strip: mat live half
+You see the heart from behind, because from here both atria are in view. This heart beats about 118 times a minute, and no two gaps are equal. Follow the yellow wave: once it starts at the top, once further down, once in the left atrium. Several spots in the atria fire on their own, one after the other.
+The name says it. Multifocal means many places. Atrial means that they lie in the atria. Tachycardia means a fast heart, more than 100 beats a minute. The short form is MAT.
+ekg: At least three shapes of the P wave in the same lead, uneven gaps, more than 100 beats a minute, and a flat line between the P waves [matsp23].
+why: At first sight it looks like atrial fibrillation. That mix-up is the reason to learn this rhythm. The person may be given medicines that do not help here, and the true cause is overlooked [matrev89].
+go: wap | See the slow relative: the wandering pacemaker
+
+## Three places, three P waves | four | low*=This beat starts low ; node=AV node: close by
+strip: mat p1 p-.05 e+.05 9
+mark: p q PR
+Pick one beat and look closely. This one starts low in the right atrium. The wave runs upward, so the P wave points down, and the PR interval is short because the AV node is close. The next beat may start high up or on the left. Then the P wave and the PR interval are different again.
+ekg: Go along one lead and mark every P wave. Count the shapes, not the beats. The QRS stays narrow and the same, because every beat takes the normal way down.
+why: The shape tells you the place, and the PR interval tells you how far it is from the AV node. When both change from beat to beat, no single spot leads the heart. That is why you cannot find a rhythm behind the gaps, however long you measure.
+
+## The atria rest between the beats | four | ra=Quiet between two waves ; la=Quiet between two waves
+strip: mat q e n+.05 12
+Look at the atria after the wave has passed. They are quiet until the next spot fires. In atrial fibrillation they are never quiet, because many waves run through them all the time.
+ekg: Between the T wave and the next P wave the line is flat. In atrial fibrillation it trembles without a break. Look at lead II and V1, where the P waves are easiest to see, and ask for a long strip. On a short one the P waves are easily missed.
+why: The atria still squeeze once before every beat and push blood into the ventricles. And because they empty with every beat, the rhythm itself is no reason for a blood thinner. Both are lost in atrial fibrillation.
+go: af | Compare: atria that never rest
+
+## Why sick lungs irritate the atria | right | ra=Right atrium: stretched, short of oxygen ; hira*=Irritated ; low*=Irritated
+strip: mat live half
+Most people with this rhythm have severe lung disease, above all COPD, and are acutely ill. Several things then come together in the walls of the atria:
+- too little oxygen and too much acid in the blood,
+- a flood of adrenaline, because the body fights for air,
+- low potassium and magnesium from water pills, steroids and asthma sprays,
+- a stretched right atrium, because the right heart has to push against narrow lung vessels.
+All of this lets calcium pile up inside the cells of the atria. A cell with too much calcium gives a small kick of its own after a beat. If the kick is strong enough, the cell fires again without an order [matrev89].
+ekg: You cannot see the cause on the strip. A fast, uneven rhythm with changing P waves tells you to look at the lungs, the blood gas, potassium and magnesium.
+why: Theophylline, an old lung medicine, does the same. In a woman of 75 years the rhythm came back whenever the level in the blood rose above a certain point, although this level was not yet poisonous [theo85].
+
+## What it says about the person | four | lv=Uneven filling ; rv=Pushes against the sick lungs
+strip: mat live half pulse
+Each beat has only about half a second. After a short gap the left ventricle holds little blood and the pulse wave is small, after a longer gap it is bigger. The blood pressure usually holds, because the atria still help to fill the ventricles.
+The rhythm is less dangerous than what stands behind it. Of 121 people with severe COPD on a ventilator, 20 of 23 with this rhythm died in the intensive care unit, and 23 of 98 without it [matcopd91].
+ekg: The red curve goes up and down unevenly, but every QRS has its wave. If beats without a pulse appear, the heart is too fast.
+why: The rhythm is like a smoke alarm. People do not die from it, but from the illness that sets it off [matrev89]. When you see it, do not ask first how to stop it. Ask how badly the person is doing.
+
+## Treat the lungs, not the strip | right | hira*=Quiet when oxygen and salts are right ; low*=Quiet when oxygen and salts are right ; sa=Sinus node takes over again
+strip: mat live half
+- <b>Lungs first:</b> oxygen, open the airways, treat the infection, help with breathing. Often the rhythm goes away with this alone [matrev89].
+- <b>Salts:</b> bring potassium and magnesium up. Magnesium into a vein slowed the heart of people with COPD and this rhythm [matmag98].
+- <b>If the rate is still a problem:</b> in 13 people a dose of metoprolol worked in 8 of 9, verapamil in 4 of 9, a dummy drug in 2 of 10 [matdrug88]. Metoprolol can tighten the airways, and verapamil weakens a heart that already pumps badly. So choose with care.
+- <b>No shock.</b> It does not work here [matcase23].
+- <b>No digoxin.</b> It does not help, and in these people it easily becomes poisonous [matrev89].
+ekg: Success looks like this: the rate falls, the P waves take on one shape, and the gaps become even.
+why: A shock ends a wave that runs in a circle, because it makes all cells fire at once. Here nothing runs in a circle. Irritated spots fire one after the other, and a moment after the shock they fire again.
+
+=== af
+## The atria have lost their leader | back | la=Left atrium: many waves at once ; ra=Right atrium: many waves at once
+strip: af live half
+go: nsr | First see a normal beat, step by step
+You see the heart from behind, because from here both atria are in view. In a normal beat one wave runs through them, and then they rest. Now many small waves run at the same time. They split, meet, die out and start again, 300 to 500 times a minute [af23]. The atria no longer squeeze as one room. They only quiver.
+This is atrial fibrillation, or AF for short. To fibrillate means that the muscle fibers twitch without any common order.
+ekg: Two signs are enough. There is no P wave, only a line that trembles. And the gaps between the QRS complexes have no pattern at all, however long you measure.
+why: You will meet this rhythm often. In the course of a life about 30 to 40 of 100 White people, 20 of 100 African Americans and 15 of 100 Chinese people get it [af23].
+
+## How an attack starts | back | vein*=Mouth of a lung vein ; la=Left atrium
+strip: afstart e:p-.1 b4:p+.1 12
+mark: e:p > Early beat ; b1:p b4:p =Burst
+A few normal beats have passed. Then a spot in the mouth of a lung vein fires too early, and right behind it comes a whole burst, about six beats in a second. In 45 people with attacks of AF the bursts had 340 beats a minute, and 94% of the spots lay in the lung veins [veins98].
+ekg: The start has three parts: an early P wave, often hidden in a T wave, then several P waves close together, and then no P wave at all.
+why: Why there? The muscle of the atrium reaches into the veins like a thin sleeve. It is stretched whenever the pressure in the atrium rises, its cells lie across each other, and at rest they are closer to their limit than the cells of the atrium [af23]. All three make them restless.
+go: pac | More about early beats from the atria
+
+## One burst is enough | back | la=The wave breaks into pieces ; ra=The pieces wander on
+strip: afstart b4:p-.05 c3:q 13
+A normal wave dies out by itself, because all the muscle behind it is asleep. The burst comes so fast that some parts of the atria are awake again and others are not. The wave cannot run on evenly. It breaks at the sleeping parts, turns around them and comes back to places that are just waking up. Out of one wave come many, and they keep each other alive.
+ekg: The last P waves melt into each other and become a trembling line. The QRS complexes lose their beat at the same moment.
+why: How long it lasts depends on the atrium. In a small, healthy one the waves run out of room, and the attack ends by itself. An atrium that is wide and scarred offers room and detours, and there it can go on for weeks or for good. And every attack changes the muscle a little, so that the next one starts more easily [af23].
+
+## No common wave, no P wave | four | ra=No common squeeze ; la=No common squeeze
+strip: af q e+.05 n+.02 11
+mark: e+.17 n-.05 =The line trembles
+For a P wave both atria have to fire in one common wave. Here many small waves run in all directions. On the skin most of them cancel each other out. A fine trembling of the line is all that is left.
+ekg: Look at lead V1, because its electrode lies closest to the right atrium. The trembling can be coarse and look like small P waves. Test it: a real P wave always stands at the same distance in front of its QRS. These do not.
+why: The line can also look almost flat, above all in an old atrium with many scars. Then the uneven gaps are your only sign. A narrow rhythm without any pattern and without P waves is atrial fibrillation until you have proved something else.
+
+## Why the gaps have no pattern | node | node=AV node: only a few waves get through ; his=Down to the ventricles
+strip: afstart c3:q-.1 c6:q 14
+mark: c3:q c4:q ; c4:q c5:q ; c5:q c6:q
+Waves hit the AV node from all sides now, more than five in a second. After every wave that it lets through it has to recover. Some waves come too early and die at the entrance. Others creep halfway into the node and die there, and even these put it to sleep for the next ones. When the node is awake again, it takes whatever wave comes next. That is pure chance.
+In 12 people this was measured: the more the lost waves slowed the node, the more uneven the beats were [hide90].
+ekg: Put the calipers on two R waves and move them along the strip. The next gap does not fit, and the one after it does not fit either.
+why: The node is the protector of the ventricles. If every wave came through, they would beat 300 to 500 times a minute, and no blood would move. So in AF the pulse only depends on how sleepy the AV node is. This is why a medicine that slows the node slows the pulse, although the atria go on quivering.
+go: preaf | See what happens when there is a second door
+
+## What is lost | four | la=No last push ; lv=Fills unevenly
+strip: afstart n2:q-.1 c5:q 13 pulse
+Compare the red curve before and after the start. Two things are lost at once. The atria no longer push the last part of the blood into the ventricles. In healthy people this push brought 12% of the filling at the age of 20 and 46% at the age of 80 [atrial87]. And the time to fill changes from beat to beat. A long gap gives a full ventricle and a strong beat, a short gap a weak one.
+ekg: The waves of the red curve have different heights. For the same reason a blood pressure cuff shows another number each time. Measure more than once.
+why: Uneven beats alone already cost blood. In 16 people with AF the heart pumped 5.2 liters a minute when a pacemaker kept it even, and 4.4 liters when the beats came as unevenly as before, at the same rate [uneven97]. So people get tired and short of breath on the stairs. Old, stiff hearts feel it most, and some people feel nothing at all.
+
+## Blood stands still in the pouch | pouch | clot=A clot ; pouch=Pouch of the left atrium ; la=Left atrium, seen from above
+strip: af live half
+You are looking into the left atrium from above, with its roof taken off. At its side hangs a small pouch, the left atrial appendage. When the atrium squeezes, the pouch is emptied with every beat. When it only quivers, the blood in there stands still, and blood that stands still can clot.
+Studies looked for clots in 1,288 people with AF who had no rheumatic valve disease. They found one in 222 of them, and in 201 of these 222 it lay in the pouch or came from there [pouch96].
+ekg: The strip shows nothing of this. The danger of a clot does not depend on how fast the heart beats or on what the person feels.
+why: When a piece breaks off, the left ventricle throws it into the large artery, and many of its first branches lead to the brain. This is how AF causes strokes: 2.4 times as many as in people without it [af23]. It is not the uneven beat that hurts the brain, it is the clot. So the protection is a blood thinner and not a medicine for the rhythm.
+
+## Who needs a blood thinner | pouch | clot=This is what it prevents ; pouch=Pouch of the left atrium
+strip: af live half
+Count the risk with a point score, the CHA₂DS₂-VASc score:
+- 2 points each for an age of 75 or more and for an earlier stroke.
+- 1 point each for a weak heart, high blood pressure, diabetes, disease of the arteries, an age of 65 to 74, and for women.
+A blood thinner is recommended from 2 points in men and 3 points in women. With one point less it is reasonable [af23]. It does not matter whether AF comes and goes or stays [af23].
+Apixaban, rivaroxaban, dabigatran and edoxaban are preferred to warfarin. Only with a mechanical heart valve or a narrow mitral valve from rheumatic disease is warfarin the right one [af23].
+ekg: The strip gives you the diagnosis. The person gives you the risk. Neither of them is enough alone.
+why: Behind the points stands a number: a stroke in at least 2 of 100 people every year [af23]. Warfarin prevents 64 of 100 such strokes, aspirin and similar pills only 22 [warf07]. Apixaban prevented even more than warfarin and caused fewer severe bleedings, 2.1 against 3.1 in 100 people a year [apix11].
+
+## Slow the pulse, or bring the rhythm back | node | node=Slow this door ; his=Fewer beats go down
+strip: afstart c8:q-.1 r2:q+.2 13
+mark: last:q r:q Pause
+There are two ways, and many people need both, one after the other.
+- <b>Slow the pulse.</b> The atria go on quivering, but a beta blocker, diltiazem or verapamil makes the AV node slower. In 614 people a resting pulse under 110 was as good as one under 80 [race10].
+- <b>Bring the normal rhythm back</b> with a shock, a medicine or an ablation. In 2,789 people whose AF was new, doing this early led to fewer deaths, strokes and hospital stays: 3.9 instead of 5.0 a year in 100 people [east20].
+- <b>Ablation</b> draws a ring of scars around the mouths of the lung veins, so that the early beats are locked in. Within a year the rhythm problem came back in 43 of 100 people after it, and in 68 of 100 with medicines [earlyaf21].
+ekg: Here an attack ends by itself. The trembling stops, a pause follows, and then the sinus node leads again. Of 218 people whose AF was less than 36 hours old, 150 were back in a normal rhythm within two days without a shock [wait19].
+why: The blood thinner stays, also when the rhythm is normal again, as long as the points say so. AF often comes back, and nobody may notice it.
+
+## What feeds it | back | la=Stretched and scarred ; vein*=Restless
+strip: af live half
+Over years an atrium becomes ready for AF. High blood pressure, a weak heart and leaking valves stretch it. Fat tissue, sleep apnea and age scar it. Much of this can be turned back.
+- <b>Weight:</b> heavy people who lost at least 10% of their weight had six times the chance to stay free of attacks [weight15].
+- <b>Alcohol:</b> an attack was twice as likely in the four hours after one drink and more than three times as likely after two [drinks21]. When regular drinkers stopped, AF came back in 53 of 100 within six months, otherwise in 73 of 100 [abstain20].
+- <b>Movement:</b> 210 minutes a week are the goal [af23].
+- <b>Coffee:</b> giving it up brings nothing, unless a person notices that it sets off attacks [af23].
+- <b>Sudden reasons:</b> an infection, an operation, a lung clot or too much thyroid hormone can start AF. Treat them first.
+ekg: Look for the traces of the cause on the 12 leads: tall QRS complexes from high blood pressure, signs of an old heart attack.
+why: AF is not only a fault in the electricity. It is a sign that the atrium has been under strain for a long time. That is why weight, blood pressure and sleep belong to the treatment just like the pills.
+
+=== afrvr
+## The same storm, but the door lets more through | four | ra=Many waves, as before ; la=Many waves, as before ; lv=148 beats a minute
+strip: afrvr live half
+go: af | First see how atrial fibrillation works
+In the atria nothing is new. Many small waves run through them, and there is no common squeeze. What has changed is the AV node. It recovers faster and lets more of the waves through. So the ventricles beat about 148 times a minute.
+The name is long but clear: atrial fibrillation with rapid ventricular response, or RVR for short. It means that the ventricles answer fast, more than 100 times a minute.
+ekg: Narrow, fast, uneven, without P waves. The faster it is, the more even it looks. Do not trust your eyes, use the calipers.
+why: The QRS is narrow because every beat comes down the normal wiring. If the QRS is wide, very fast and uneven, think of an extra pathway. Then medicines that slow the AV node are dangerous.
+
+## What opens the door | node | node=AV node: wide awake ; his=Every short sleep means one more beat
+strip: afrvr live slow
+Adrenaline shortens the sleep of the AV node. So everything that makes the body pour out adrenaline makes AF fast: fever, an infection in the blood, bleeding, a lack of water, pain, a lung clot, low oxygen, too much thyroid hormone, alcohol withdrawal. A forgotten beta blocker does the same, because the brake is missing.
+ekg: The strip cannot tell you which one it is. Look at the person: temperature, skin, breathing, belly, legs, the list of medicines.
+why: In somebody who is very ill the fast pulse is often an answer to a need and not the problem. Among 416 acutely ill people with AF or flutter, 41 of 100 were harmed when their rate or rhythm was treated, and 7 of 100 when it was left alone. And in only 19 of 100 did the attempt slow the pulse [illaf15]. So ask first: what else is wrong here? Then treat that.
+
+## No time to fill | four | lv=Hardly any blood in it ; la=No last push
+strip: deficit c2:q-.05 c4:q 12 pulse
+mark: x:q > No pulse
+On average a beat has 0.4 s now, instead of 0.8 s. What gets lost is mainly the time to fill. Look at the two beats that stand close together. The second one comes only 0.27 s after the first. The ventricle squeezes, but there is hardly any blood in it, and the valve to the large artery does not even open.
+ekg: There is a QRS, but no wave in the red curve. The heart has beaten, and nothing arrives at the wrist. This is called a pulse deficit.
+why: You find it with two hands: listen to the heart and feel the wrist at the same time. The difference counts. In 273 people with AF those who tired early on a treadmill missed 17 pulse waves a minute, the others 12 [pulse21]. Every beat without a pulse costs the heart muscle oxygen and brings nothing.
+
+## Count it right | front
+strip: deficit live real pulse
+With uneven gaps the shortcut "300 divided by the large boxes" gives a wrong number, because every gap says something else. Count the QRS complexes in 6 seconds, which are 30 large boxes, and multiply by 10.
+Do not rely on the pulse at the finger or on the cuff. They miss the beats that make no pulse, so the heart may be racing while the display looks harmless.
+ekg: In this strip two of ten beats make no wave in the red curve. The heart beats about 140 times a minute, and the wrist feels about 115.
+why: You decide with this number: whether the person needs a medicine now, and later whether the medicine works. A single reading jumps up and down, so always take the average.
+
+## Is the person in danger now? | four | lv=Empties half full ; rv=Empties half full
+strip: afrvr live real pulse
+Look at the person and not at the number. The rate is an emergency when the body no longer gets enough blood because of it: a low pressure with cold skin, confusion, chest pain from a hungry heart muscle, or water in the lungs.
+Then the treatment is a shock that is timed to the QRS (a synchronized cardioversion), with at least 200 J [als25], and with a sedative if there is time.
+ekg: Switch on "sync" and look for the small marks: they have to sit on the QRS complexes and not on the T waves. A shock on a T wave can throw the ventricles into fibrillation, too.
+why: Start high. With 360 J the first shock worked in 75 of 100 people, with 125 J in 34 of 100, and the skin and the heart did not suffer more [shock20]. But first ask whether the rate is the reason or only the answer. In a person who is bleeding, a shock does not bring the blood back.
+go: preaf | Compare: a wide and uneven race with an extra pathway
+
+## Slow the door with a medicine | node | node=AV node: put it to sleep for longer ; his=Fewer beats go down
+strip: af live half
+When there is no emergency, you have time. This is the same storm after treatment, with 82 beats a minute.
+- <b>Metoprolol</b> 2.5 to 5 mg into a vein over 2 minutes, up to three times [af23].
+- <b>Or diltiazem</b> 0.25 mg for each kg over 2 minutes, then 5 to 15 mg an hour [af23]. In 14 studies it slowed the heart in time more often than metoprolol, and the pressure did not fall more often [dilt22].
+- <b>With a weak heart or water in the lungs</b> no diltiazem and no verapamil. They weaken the squeeze: heart failure became worse in 33 of 100 people with diltiazem and in 15 of 100 with metoprolol. Amiodarone or digoxin is used instead [af23].
+- <b>Magnesium</b> into a vein as an addition: the goal was reached in 63 of 100 people instead of 40 [af23].
+ekg: The rhythm is still AF. Only the gaps have become longer. The first goal is a resting rate under 100 to 110.
+why: These medicines work on the AV node and not on the atria. So "under control" only means that the pulse is right. The blood in the pouch still stands still, and the question of the blood thinner is still open.
+
+## Before a shock: the 48-hour rule | pouch | clot=A clot that nobody has seen ; pouch=Pouch of the left atrium
+strip: af live half
+Why not simply shock everybody? Because a clot may have formed in the quivering atrium. When the atrium squeezes again, it can throw the clot out.
+- <b>AF for 48 hours or longer, or nobody knows since when:</b> three weeks of a blood thinner first, or a look at the pouch with an ultrasound probe in the esophagus (TEE) [af23].
+- <b>After the shock</b> at least four weeks of a blood thinner [af23].
+- <b>A clot is found:</b> no shock. Three to six weeks of a blood thinner, then look again [af23].
+ekg: The strip cannot tell you how long it has been going on. Ask when the heart began to stumble. If the answer is not certain, treat it as longer than 48 hours.
+why: Why four weeks after a rhythm that is normal again? The atrium is stunned. It fires properly, but at first it squeezes weakly, and it takes one to three months until it has fully recovered [af23]. New clots can form in this time. If the person is in danger because of the rate, do not wait. Then the shock comes first, together with the blood thinner.
+
+## When a fast heart gets tired | four | lv=Becomes weak after weeks
+strip: afrvr live half pulse
+A heart that races for weeks wears out. In animals whose hearts were driven fast by a pacemaker the squeeze was weaker after only 24 hours, and after three to five weeks they had severe heart failure. When the pacemaker was switched off, the heart recovered within one to two weeks [tachy97]. The same is seen in people.
+ekg: A weak heart and fast AF together raise a question: which of the two came first? Often you only learn it when the rate has been normal for a while.
+why: This kind of heart failure can be cured, so it must not be missed. Bring the rate down or the rhythm back, and repeat the ultrasound of the heart later. This is also why nobody should be sent home with a pulse of 130 only because it does not bother them.
+
+=== flutter
+## One wave runs around a ring | ring | tv=Ring of the tricuspid valve ; ra=Right atrium ; la=Left atrium
+strip: flut4 live slow
+go: nsr | First see a normal beat, step by step
+You are looking from below into both atria. The ventricles have been taken away. The large opening is the ring of the tricuspid valve, the door from the right atrium to the right ventricle. One single wave runs around this ring, again and again. One lap takes 0.2 s, so there are 300 laps in a minute.
+This is atrial flutter. The atria move as fast as a flag in the wind, but in good order.
+ekg: Between the QRS complexes the line looks like the teeth of a saw. All teeth are the same, and the line is never flat. (In the first three steps the heart lets only every fourth wave down to the ventricles, so that nothing covers the saw.)
+why: This order is the difference to atrial fibrillation. Flutter is one large circle. Fibrillation is many small waves without a common way. The two are relatives, and one can turn into the other.
+
+## The narrow bridge | ring | isth=The narrow bridge: every lap has to cross it ; tv=Ring of the valve: no way through
+strip: flut4 q q+.48 q+.72 12
+mark: q+.5 q+.7 One lap
+A wave can only run in a circle if it finds a ring of muscle, and if the muscle in front of it is awake again when it comes back. Here the inner edge of the way is the ring of the valve, because it does not conduct. Further out the opening of the large lower vein stands in the way. Between the two only a narrow bridge of muscle is left. It is called the isthmus, and every lap has to cross it [af23].
+ekg: Each lap draws one tooth. From one tooth to the next it is exactly one large box, 0.2 s.
+why: The bridge is the weak spot of the circle. Block it, and the wave has nowhere to go. Keep this in mind for the treatment.
+
+## Why the line looks like a saw | ring | tv=Around the ring ; la=The left atrium is fired from below ; isth=Slow over the bridge
+strip: flut4 q q+.49 q+.72 14
+mark: q+.5 q+.7 One tooth
+The wave climbs up the wall between the two atria, crosses the roof and runs down the outer wall. From the wall in the middle it also enters the left atrium and fires it from below. For the electrode on the leg this means: most of the wave runs away. So the line goes down. While the wave runs down the outer wall and over the bridge, the line rises again, and the next tooth begins.
+ekg: The teeth point down in the leads II, III and aVF. In V1 you often see small upright bumps instead, which look like P waves.
+why: A P wave is followed by a flat line, because the atria rest. Here the wave never stops. At every moment some part of the atria is firing, so there is no moment without electricity. A line that is never flat means that something runs in a circle.
+
+## Why it is 150 | node | node=AV node: lets every second wave through ; his=Down to the ventricles
+strip: flutter q q-.12 n+.05 12
+mark: q n Two laps
+The AV node is hit by 300 waves a minute. A healthy node cannot keep up with that. In 20 healthy people it began to drop beats at 150 to 200 a minute [avrest85]. So it lets one wave through and is still asleep when the next one comes. Every second wave gets through, and 300 divided by 2 is 150.
+ekg: A narrow, regular rhythm of about 150 that does not change by a single beat from one hour to the next is atrial flutter until you have proved something else.
+why: The number is no accident. The ring is about the same size in most people, so the laps take about the same time. In a wide atrium, or with a medicine against rhythm problems, the laps are slower. With 260 laps the pulse is 130. So do not only think of flutter at exactly 150.
+
+## Where the second wave hides | right | ra=Two waves for each QRS ; node=AV node: stops every second one
+strip: flutter q q-.14 n-.02 12
+mark: q-.1 > This one you see ; q+.1 > This one hides
+For every QRS there are two flutter waves, but at first sight you find only one. It stands in front of the QRS and looks like a P wave. The other one falls right behind the QRS and is taken for a part of it or for the T wave.
+ekg: Take the calipers. Measure from one bump to the same bump one beat later and halve the distance. If you find a second bump exactly in the middle, you have found the hidden wave. It is easiest in II, aVF and V1.
+why: The most common mix-up is with a fast sinus rhythm, and it matters. A fast sinus rhythm needs its cause treated, for example with fluid. Flutter needs a slower AV node, a shock or an ablation. Do not rely on the machine: of 80 strips that a computer had called flutter 27 were something else [afwrong19].
+go: stach | Compare: a fast sinus rhythm
+
+## Uncover it with adenosine | node | node!=AV node: closed for a few seconds
+strip: uncover h:q-.1 h:q+3 14
+mark: h:q+.7 h:q+1.7 =Five teeth in one second
+Adenosine closes the AV node for a few seconds. In AVNRT this breaks the circle, because the circle runs through the node. Here it does not. The wave goes on around the ring, and only the ventricles hear nothing of it.
+ekg: The QRS complexes disappear, and the saw stands alone. Now you can count: five teeth in one second are 300 in a minute. Let the strip run while you inject, because this moment is what you did it for.
+why: So here adenosine is a test and not a treatment [adendx93]. The node opens again after seconds, and the heart is as fast as before. Tell the person first that they will feel hot, short of breath and tight in the chest for a moment. Do not use it when the rhythm is wide and uneven, because then there may be an extra pathway.
+go: svt | Compare: a circle that adenosine can break
+
+## What the heart and the person feel | four | la=Too fast to push blood ; lv=Fast but even
+strip: flutter live half pulse
+At 300 a minute the atria do not move blood any more. The last push into the ventricles is lost, as in fibrillation. The ventricles beat 150 times a minute and have 0.4 s for each beat.
+But all gaps are equal, and so are all beats. The pulse is fast and regular. Some people feel their heart race, some only notice that they get short of breath earlier than usual, and some feel nothing.
+ekg: The waves of the red curve all have the same height. Compare this with atrial fibrillation, where every wave is different.
+why: Flutter often stays unnoticed for weeks, and a heart that beats 150 times a minute day and night becomes weak [tachy97]. Look for a reason, too. Flutter is more common in men, with a weak heart and with COPD [af23], and it likes to start after heart operations, because the wave can also circle around a scar.
+
+## The clot risk is there as well | pouch | pouch=Pouch of the left atrium ; la=Left atrium, seen from above
+strip: flutter live half
+The left atrium flutters along, and in its pouch the blood moves less. In 438 people a look was taken before a shock: 12 of 404 with atrial fibrillation had a clot, and none of 34 with flutter [clotfl24]. So the danger seems smaller. It is still not small: strokes happened in 4.1% of people with flutter and in 1.2% of others of the same age [af23].
+ekg: The saw looks tidy, but it says nothing about clots.
+why: Most people who have flutter have or will get fibrillation as well. After an ablation of the flutter 34 of 100 had it within about 14 months [flutabl09]. This is why the guideline uses the same rule for both: the same points, the same blood thinner, the same 48-hour rule before a shock [af23].
+
+## How to end it | ring | isth!=A line of scar closes the bridge ; tv=Ring of the valve ; ra=Waves from the sinus node pass normally
+strip: nsr live half
+You see the same view after treatment. The sinus node leads again.
+- <b>A shock</b>, timed to the QRS. One wave is easier to stop than many: on average 33 J were enough in flutter and 71 J in fibrillation [flutshock05]. The guideline starts with 200 J, so that one shock is enough [als25].
+- <b>Ablation.</b> Through a vein in the groin a thin wire is brought to the bridge. Its tip draws a line of scar from the valve to the lower vein. After that no wave can run around the ring. It worked in 91 of 100 people [flutabl09]. For many it is the first choice.
+- <b>Medicines that slow the AV node</b> are only a stopgap. They work less well than in fibrillation, because the node can only choose whole numbers: every second wave, every third or every fourth.
+ekg: Success is easy to see: the saw is gone, and one P wave stands in front of every QRS.
+why: This is the strength of knowing the mechanism. A few centimeters of scar in the right place cure the circle, while the rest of the heart stays as it is. It does not protect against atrial fibrillation, so keep looking for it.
+
+## The dangerous mistake: every wave gets through | node | node=AV node: can follow now ; his=Every wave goes down
+strip: oneone live half pulse
+Some medicines against atrial fibrillation, for example flecainide and propafenone, slow the wave in the ring from 300 laps to about 200. That sounds good, but it is a trap. The AV node could only pass every second one of 300 waves. It can follow 200. Now every wave gets through, and the ventricles race at 200 a minute.
+ekg: Very fast and regular, and the QRS is wide, because the same medicine slows the wiring. It looks like a tachycardia from a ventricle. The waves of the red pressure curve are small and low.
+why: This really happens. A woman of 60 years had 192 beats a minute at rest after flecainide into a vein [flec21]. In a man it happened although diltiazem had been given as well [flec23]. So a medicine that slows the AV node belongs to it, at least 30 minutes earlier [af23]. If it has happened and the pressure is low: a synchronized shock.
+
+=== flut4
+## The same ring, but only every fourth wave gets through | ring | tv=The wave runs around as before ; isth=The narrow bridge
+strip: flut4 live slow
+go: flutter | First see how flutter works
+In the atria nothing has changed. One wave runs around the ring of the tricuspid valve, 300 times a minute. Only the AV node behaves differently. It now stops three waves and lets the fourth one through. 300 divided by 4 is 75, so the pulse is normal.
+ekg: Between two QRS complexes you see the whole saw. This is the easiest way to learn what flutter waves look like, because nothing covers them.
+why: There are two reasons for a node that lets so little through. Either a medicine slows it, for example a beta blocker, diltiazem or digoxin. Or it is sick itself. If the person takes nothing of that kind, think of a sick node.
+
+## Count the teeth | node | node=AV node: one gets through, three do not ; his=Down to the ventricles
+strip: flut4 q q-.12 n+.05 14
+mark: q n Four laps
+Follow the waves from close by. Each one reaches the entrance of the node. Three run into sleeping cells and die. The fourth finds the node awake and goes down.
+ekg: Count the teeth from one QRS to the next, and count the one that is hidden in the QRS as well. That makes four. People also write 4:1, four to one. The gap is 0.8 s, four times 0.2 s.
+why: The share is usually an even number, 2:1 or 4:1. The usual explanation: every second wave gets lost in the upper part of the node, and again every second one in the lower part. Two times two is four.
+
+## It feels calm, but the clot risk is the same | pouch | clot=A clot can form here ; pouch=Pouch of the left atrium
+strip: flut4 live half
+With a pulse of 75 the ventricles have time to fill, and the pressure is good. Many people feel nothing at all. The flutter is found by chance, for example before an operation.
+But the atria still race, and in the pouch the blood still moves less. The calm pulse protects the heart from getting tired. It does not protect the brain from a clot.
+ekg: Do not write "normal rate, all good" under this strip. Look at the line between the beats.
+why: The point score for the stroke risk does not even ask for the pulse. It asks for the age, blood pressure, diabetes, the heart, the arteries and earlier strokes. The rule for the blood thinner is the same as in atrial fibrillation [af23].
+
+## Real saw or trembling hand | front | ra=Flutter waves come from here
+strip: flut4 live half
+A line like a saw can also come from outside: a hand that trembles, a person who shivers, a loose electrode. Three tests help:
+- <b>Look at all leads.</b> Real flutter waves are in every lead at the same moment. Trembling of one arm leaves one of the leads I, II or III clean.
+- <b>Measure.</b> Flutter waves are as even as a clock and come about 300 times a minute.
+- <b>Look at the person.</b> Hold the hand still, warm the person up, and record again.
+ekg: Also check that the saw goes on through the QRS and the T wave, always in the same step. A shaking hand does not keep time.
+why: Both mistakes happen. Real flutter is thrown away as "a bad recording", and shaking is treated with a blood thinner. A second recording costs one minute.
+go: artifact | Compare: an artifact
+
+## What to do | ring | isth=Here an ablation breaks the circle ; tv=Ring of the valve
+strip: flut4 live half
+- <b>The rate is fine already.</b> Do not slow it any further. If the pulse is under 50, or the person feels faint, look at the medicines first.
+- <b>Decide about the blood thinner</b> with the same points as in atrial fibrillation [af23].
+- <b>Plan to end the flutter.</b> An ablation of the narrow bridge worked in 91 of 100 people [flutabl09]. A shock is the other way, with the same 48-hour rule as in fibrillation.
+- <b>Tell the person</b> that the pulse can suddenly double. When adrenaline wakes up the AV node, 75 becomes 150 from one beat to the next.
+ekg: That jump from 75 to 150 is typical for flutter. A sinus node speeds up step by step. Flutter jumps, because the node can only change from four to two.
+why: Slowing the pulse treats the ventricles. The circle in the atrium goes on. This is why people with flutter are offered an ablation early, although they feel well.
+
+=== flutv
+## An even saw and uneven beats | ring | tv=The wave keeps its time ; isth=The narrow bridge
+strip: flutv live slow
+go: flutter | First see how flutter works
+One wave runs around the ring of the tricuspid valve, 300 times a minute, as even as a clock. But the QRS complexes come at uneven times. The atria keep perfect time, and the ventricles do not.
+ekg: Look at the two things one by one. The teeth of the saw are always the same distance apart. The gaps between the QRS complexes change.
+why: From far away it looks like atrial fibrillation: uneven, and no normal P waves. The difference lies between the beats. A saw that repeats itself means one circle. A line that trembles without a pattern means many waves.
+
+## Why the beats are uneven | node | node=AV node: sometimes two, sometimes three or four ; his=Down to the ventricles
+strip: flutv live slow
+Every wave reaches the AV node. How many it stops depends on how well it has recovered, and that changes with every breath, with the nerves and with the wave that came before. So once the second wave gets through, then the fourth, then the third.
+ekg: Count the teeth in front of every QRS: two, four, three. This is called variable conduction or variable block.
+why: Block sounds like a disease, but the node does what it should. It keeps 300 waves a minute away from the ventricles. It only does not do it in an even way.
+
+## The proof: whole numbers of laps | right | ra=0.2 s for each lap ; node=AV node
+strip: flutv q q-.12 n+.05 13
+mark: q n R to R
+Because every beat is started by one of the laps, every gap has to be a whole number of laps. One lap is 0.2 s. So the gaps are 0.4 s, 0.6 s or 0.8 s, and nothing in between.
+ekg: Measure three or four gaps with the calipers. If they are multiples of one large box, there is an order behind them. In atrial fibrillation you find 0.47, 0.71 and 0.52, any number at all.
+why: This works even when you can hardly see the saw. Hidden order means that something keeps time in the atria.
+go: af | Compare: gaps without any order
+
+## What it means for the person | pouch | pouch=Pouch of the left atrium ; clot=A clot can form here
+strip: flutv live half pulse
+The pulse feels uneven, as in atrial fibrillation, and strong and weak beats take turns. A pulse of about 95 is usually no problem for the heart.
+The clot risk is the same as with every flutter. It does not depend on how many waves get through. So the same points decide about the blood thinner [af23].
+ekg: The red curve shows it: after a long gap the wave is tall, after a short one it is small.
+why: Whether you write flutter or fibrillation makes no difference for the blood thinner. It makes a difference for the cure. In flutter one line of scar on the narrow bridge is enough, in 91 of 100 people [flutabl09]. In fibrillation the lung veins have to be closed off, and it comes back more often.
+
+## What to do | ring | isth=Here an ablation breaks the circle ; tv=Ring of the valve
+strip: flutv live half
+- <b>Record 12 leads</b> and look for the saw in II, III, aVF and V1. If you are not sure, slow the node for a moment with adenosine or by pressing on the neck artery (not if that artery may be narrow), and the teeth come out.
+- <b>Keep the rate under about 110 at rest</b> with a beta blocker or diltiazem, if the heart pumps well.
+- <b>Decide about the blood thinner</b> with the points.
+- <b>Offer an ablation.</b> This is the main reason why it pays to tell flutter from fibrillation.
+ekg: After treatment one of two things can be seen: a normal rhythm, or a flutter with a steady 4:1. Both are calm, but only one of them is cured.
+why: A pulse that is under control calms the monitor. The circle, the clots and the danger that every second wave gets through again remain, until the bridge is closed.

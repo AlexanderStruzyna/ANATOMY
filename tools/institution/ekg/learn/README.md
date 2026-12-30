@@ -15,16 +15,21 @@ why: Two things have now come together ...                                      
 ```
 
 - **View**: `front` (closed heart), `four` (four chambers), `right` (right heart opened), `node` (AV node from close by), `sa` (sinus node from close by: it
-  fills with light as it charges up, fires, and the wave leaves through its bridges), `left`, `ring` (both atria from below), `path` (four chambers, cut along an extra pathway). Defined in `heart/ekgstage.js`.
+  fills with light as it charges up, fires, and the wave leaves through its bridges), `left`, `ring` (both atria from below), `path` (four chambers, cut along an
+  extra pathway), `back` (closed heart from behind: both atria and the lung veins), `pouch` (left atrium without its roof, with the appendage). Defined in `heart/ekgstage.js`.
 - **Names**: `place=Text`, `place*=Text` a beat starts here, `place!=Text` the way is closed here. Places: sa node fast slow his cs ra la rv lv hira low
-  lefta rvot wall apex tv mv ap svc sept rbb lbb, in the view `sa` also exit (the bridges; `exit!=` shows a cross while a wave is stuck there) vagus symp (the two
+  lefta rvot wall apex tv mv ap svc sept rbb lbb vein (mouth of the upper left lung vein) isth (the narrow bridge of flutter) pouch clot (these two only in the view `pouch`).
+  The sinus node (`sa`) can only be seen in the views right, front and sa; the build stops when a step names it in another one. In the view `sa` also exit (the bridges; `exit!=` shows a cross while a wave is stuck there) vagus symp (the two
   nerves, drawn only when the step names them; `*=` hard at work, `!=` switched off, without a sign as the rate tells) artery coat (the sleeve), and the tips of the pacing wires: wa (right atrium) wv (right ventricle) wi wl (the two wires of a
   pacemaker for both ventricles). On a phone only the words before ":" are shown, so put the short name first.
 - **strip**: `<rhythm or story> <from> <to> <seconds>`, or `<rhythm> live [real|half|slow]` for a strip that runs. Times are marks of a beat: `p` start of
   the P wave, `q` start and `e` end of the QRS, `t` peak of the T wave, `n` the next QRS, plus or minus seconds. In a story (`heart/ekgstory.js`) the beat
   comes first: `early:p`. In a normal rhythm a letter in front picks the beat: `p` one with P wave and QRS, `q` one with QRS, `P` a P wave without QRS,
-  `odd` the beat that makes the rhythm. Behind it: `pulse`, `cell` (the charge of the sinus node as a curve under the strip), `meas`, `lad`, `v1`.
-- **mark**: `from to Words` draws a bracket with the time (`from to =Words` only the words), `at > Words` an arrow.
+  `odd` the beat that makes the rhythm, `p1` `p2` `p3` a beat that starts low, on the left or high in the atria (wap, mat). A beat without a QRS has no `n`: use `p` plus seconds.
+  Stories: avnrt faint speedup breath rescue saweck endings (one early beat, three endings) afstart (a burst from a lung vein, atrial fibrillation, and its end)
+  deficit (fast atrial fibrillation with beats that make no pulse) uncover (flutter, then adenosine) oneone (every wave of a flutter gets through). Behind it: `pulse`, `cell` (the charge of the sinus node as a curve under the strip), `meas`, `lad`, `v1`.
+- **mark**: `from to Words` draws a bracket with the time (`from to =Words` only the words), `at > Words` an arrow. Several marks in one line, with `;` between them.
+  `strip:`, `mark:`, `ekg:`, `why:` and `go:` stand only once in a step.
 - **go**: `rhythm | words`: a button to the steps of another rhythm.
 - **Sources**: `[code]` right behind a number or a claim; the codes are in `../../notes/sources.txt`. Open the source before you use it.
 

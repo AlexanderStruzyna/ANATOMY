@@ -3,8 +3,8 @@
 // When the wave reaches a point is worked out by ekgwave.js; the picture is drawn by a few extra lines in the shaders of the wall
 // (core.js calls S.plus while this map is on), so the rest of the simulator is not touched.
 import {THREE, S, U} from './core.js?v=780';
-import {N, N3, waves, unpack, depth, chamber, places} from './ekgwave.js?v=780';
-import {EXTRA} from './rhythm.js?v=780';
+import {N, N3, waves, unpack, depth, chamber, places} from './ekgwave.js?v=787';
+import {EXTRA} from './rhythm.js?v=787';
 
 const GL = `uniform highp sampler3D uEM; uniform vec4 uEA,uEV,uEX,uEC; vec2 eFire=vec2(0.0);
 float eNo(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); vec4 a=vec4(0.0,157.0,113.0,270.0)+dot(i,vec3(1.0,157.0,113.0));

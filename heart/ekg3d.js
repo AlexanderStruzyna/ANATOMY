@@ -1,7 +1,7 @@
 // What a rhythm looks like on the 3D heart, for the EKG section (ekg.js): where each beat starts, the re-entry loop it runs in,
 // where it is blocked, and a wave of light that crosses the muscle with every P wave and QRS.
 import {THREE, S, U, get, project} from './core.js?v=780';
-import {EXTRA, PACED} from './rhythm.js?v=780';
+import {EXTRA, PACED} from './rhythm.js?v=787';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 let G = null, P = null, tex = null, xTex = null, marks = [], loop = null, chaos = null, cfg = null, labels = [], hidden = false;
@@ -41,16 +41,16 @@ export const spot = k => (P ||= places())[k];
 export function show(x, hide) {
   clear(); if (!x) return; tex ||= dot(); xTex ||= dot('x'); P ||= places(); hidden = !!hide; cfg = x; G = new THREE.Group(); get().scene.add(G); if (hide) return;
   const f = x.f || {}, add = (k, p, col, size, text, map, cls) => { const s = sprite(col, size, map); s.position.copy(p); marks.push({k, s, last:-9}); if (text) label(p, text, cls); return s; };
-  if (f.src === 'sa') add('sa', P.sa, 0xffe07a, 1.5, f.block === 'sa' ? '' : 'SA node');
+  if (f.src === 'sa') add('sa', P.sa, 0xffe07a, 1.5, f.block === 'sa' ? '' : 'Sinus node');
   if (f.src === 'ra') add('ect', P.ra, 0xff9f43, 1.7, f.ect ? 'Early beat starts here' : 'Fast atrial focus');
-  if (f.src === 'wander') { add('w0', P.sa, 0xffe07a, 1.5, 'SA node'); add('w1', P.ra, 0xff9f43, 1.5, 'Atrial focus'); add('w2', P.la, 0xff9f43, 1.5); add('w3', P.hiRA, 0xff9f43, 1.5, 'Atrial focus'); }
+  if (f.src === 'wander') { add('w0', P.sa, 0xffe07a, 1.5, 'Sinus node'); add('w1', P.ra, 0xff9f43, 1.5, 'Atrial focus'); add('w2', P.la, 0xff9f43, 1.5); add('w3', P.hiRA, 0xff9f43, 1.5, 'Atrial focus'); }
   if (f.src === 'avn') add(f.ect ? 'ect' : 'q', P.his, 0xff9f43, 1.6, f.ect ? 'Early beat starts here' : 'AV junction sets the pace');
   if (f.src === 'rvot') add('ect', P.rvot, 0xff9f43, 1.9, 'Early beat starts here');
   if (f.src === 'lv') add(f.ect ? 'ect' : 'q', P.lv, 0xff9f43, 1.9, f.ect ? 'The run starts here' : 'Ventricular focus');
   if (f.src === 'multi') { add('mA', P.rvot, 0xff9f43, 1.8, 'Focus 1'); add('mB', P.lv, 0xff6fa3, 1.8, 'Focus 2'); }
   if (f.src === 'spin') add('spin', P.lv, 0xff9f43, 2.2, 'The source keeps moving');
   if (f.esc) add('esc', f.esc === 'his' ? P.his.clone().lerp(P.apex, 0.08) : P.lv, 0x5fe08a, 1.7, f.esc === 'his' ? 'Backup beat (junction)' : 'Backup beat (ventricle)');
-  if (f.block) { const at = f.block === 'his' ? P.his : P[f.block], t = {sa:'SA node fails', avn:'Blocked in the AV node', his:'Blocked below the AV node', lbb:'Left bundle blocked', rbb:'Right bundle blocked'}[f.block];
+  if (f.block) { const at = f.block === 'his' ? P.his : P[f.block], t = {sa:'Sinus node fails', avn:'Blocked in the AV node', his:'Blocked below the AV node', lbb:'Left bundle blocked', rbb:'Right bundle blocked'}[f.block];
     add('block', at.clone(), 0xffffff, 0.95, f.loop === 'flutter' ? 'AV node filters the waves' : t, f.loop === 'flutter' ? tex : xTex, 'bad'); }
   if (f.slow) add('slow', P.avn, 0xffc83a, 1.5, 'Slow through the AV node');
   if (f.path) { const c = new THREE.CatmullRomCurve3([P.ap.clone().add(V(-0.1, 0.9, -0.1)), P.ap, P.ap.clone().add(V(0.15, -0.9, 0.2))]); tube(c, 0.13, 0xff6fa3, 0.95, false); label(P.ap, 'Accessory pathway'); }
