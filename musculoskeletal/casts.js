@@ -1,8 +1,8 @@
 // Casts, splints and bandages made from the patient's own outline: the skin is cut at many places along the limb, the one loop that goes around the
 // limb is measured there, and a smooth sleeve with padding, tape turns and rounded edges is laid over it. Rows of the sleeve are drawn one after the
 // other, so a cast is seen being rolled on turn by turn (setDrawRange).
-import {THREE, S, find1, landmark} from './core.js?v=800';
-import {band, strapPath} from './pose.js?v=800';
+import {THREE, S, find1, landmark} from './core.js?v=802';
+import {band, strapPath} from './pose.js?v=802';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), NA = 72;
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };

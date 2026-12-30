@@ -129,7 +129,8 @@
     place();
   }
   window.CrossSim = {
-    open(id, name) { cur = id; if (id == null) { if (box) box.remove(); box = null; return; } try { render(links(id, name)); } catch (e) { console.warn('[crosslink]', e); } },
+    open(id, name) { cur = id; if (id == null) { if (box) box.remove(); box = null; return; } if (window.RealScan && !window.RealScan.ready) try { window.RealScan.load(); } catch (e) {}   // a case may show a real scan: fetch it now
+      try { render(links(id, name)); } catch (e) { console.warn('[crosslink]', e); } },
     links, conceptsOf, CONCEPTS
   };
 })();

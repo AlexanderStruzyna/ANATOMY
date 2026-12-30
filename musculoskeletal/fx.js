@@ -1,15 +1,15 @@
 // Injury dynamics engine: fractures, dislocations, ligament and tendon tears, swelling, markers, hardware and monitors.
 // Every effect is driven by one progression value t (0 = uninjured, 1 = full injury) plus treatment toggles.
-import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=800';
-import {STRUCT, lm, NV_ALIAS} from './struct.js?v=800';
-import {profile, cutBone, cutFlat, callus, setSpots} from './bonecut.js?v=800';
-import {dress, sling, bentArm, frogLegs, walker} from './casts.js?v=800';
-import {armPose, legPose} from './pose.js?v=800';
-import {stump} from './stump.js?v=800';
-import {implant, hipScrew, hipStem, hipPlane, cement} from './implants.js?v=800';
-import {onlyInside} from './opening.js?v=800';
-import {aid, aidLook, incision} from './aids.js?v=800';
-import {repair, repairLook} from './repairs.js?v=800';
+import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=802';
+import {STRUCT, lm, NV_ALIAS} from './struct.js?v=802';
+import {profile, cutBone, cutFlat, callus, setSpots} from './bonecut.js?v=802';
+import {dress, sling, bentArm, frogLegs, walker} from './casts.js?v=802';
+import {armPose, legPose} from './pose.js?v=802';
+import {stump} from './stump.js?v=802';
+import {implant, hipScrew, hipStem, hipPlane, cement} from './implants.js?v=802';
+import {onlyInside} from './opening.js?v=802';
+import {aid, aidLook, incision} from './aids.js?v=802';
+import {repair, repairLook} from './repairs.js?v=802';
 
 const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
