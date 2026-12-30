@@ -314,6 +314,14 @@ spiro95 | Trial of the breathing trainer in sickle cell pain, 1995 | 7637747
 cytopv13 | CYTO-PV trial: hematocrit goal in polycythemia vera, 2013 | 23216616
 patch16 | PATCH trial: platelets in brain hemorrhage on antiplatelet drugs, 2016 | 27178479
 haltit20 | HALT-IT trial: tranexamic acid in stomach and bowel bleeding, 2020 | 32563378
+waterfall22 | WATERFALL trial: fluid in acute pancreatitis, 2022 | 36103415
+rifax10 | Trial of rifaximin in hepatic encephalopathy, 2010 | 20335583
+maestro24 | MAESTRO-NASH trial: resmetirom, 2024 | 38324483
+select23 | SELECT trial: semaglutide and the heart in obesity, 2023 | 37952131
+letro14 | Trial of letrozole or clomiphene in PCOS, 2014 | 25006718
+woman17 | WOMAN trial: tranexamic acid after birth, 2017 | 28456509
+aspre17 | ASPRE trial: aspirin against preterm preeclampsia, 2017 | 28657417
+oviva19 | OVIVA trial: tablets or infusions for bone infection, 2019 | 30699315
 
 lungs:vent-organ: resp thorac26
 lungs:alv-normal: alveoli18 resp
@@ -397,9 +405,9 @@ blood:mpn: cytopv13
 digestive:parietal: parietal20 ppi22 ppi25
 digestive:villus: diarrhea18 nutr22 refeed20
 digestive:portal-htn: var23 ascites21
-digestive:pancreatitis: pancr24
+digestive:pancreatitis: pancr24 waterfall22
 digestive:ulcer-bleed: ugib21 ugib26 rbc23
-digestive:ammonia: enceph17
+digestive:ammonia: enceph17 rifax10
 digestive:apap: apap23 paracoch18
 digestive:gallstone: wseschol20 bilestone19
 digestive:sbo: wsessbo18
@@ -409,6 +417,7 @@ digestive:ibd: uc25 crohn25 asuc21
 digestive:appendicitis: wsesapp20 appac18
 digestive:nec: nec24
 digestive:midgut: malrot24
+digestive:masld: maestro24
 endocrine:insulin-dka: dka24 dkasum24 glut4
 endocrine:beta-cell: katp19 cpep13 sulfo16
 endocrine:thyroid: hyper23
@@ -417,19 +426,21 @@ endocrine:pit-adenoma: apoplex24 prolac23
 endocrine:storm: storm26 stormrev26
 endocrine:pheo: pheo14 pheorev
 endocrine:sodium-brain: siad23 hyposalt22 hyposp24
+endocrine:glp1: select23
 musculoskeletal:fx-heal: fxheal19 fxsmoke openfx26
 musculoskeletal:bone-remodel: osteo23 osteocell20
 musculoskeletal:compartment: aaosacs25 crs24 rh26
+musculoskeletal:osteomyel: oviva19
 reproductive:cycle: cycle24 mec24
 reproductive:fert: implant12
 reproductive:placenta: placenta15
 reproductive:aortocaval: aha25 ivcpos
 reproductive:oxytocin: oxytocin19
 reproductive:ectopic: ectopic23
-reproductive:preeclampsia: pepost22 uspstf21 sflt24
-reproductive:pph: pph26
+reproductive:preeclampsia: pepost22 uspstf21 sflt24 aspre17
+reproductive:pph: pph26 woman17
 reproductive:previa: previa20 acogdel21 abruptio23
 reproductive:testis: sperm14 testo18
 reproductive:torsion: torsion19
 reproductive:erection: ed18 edheart20
-reproductive:pcos: pcos23
+reproductive:pcos: pcos23 letro14
