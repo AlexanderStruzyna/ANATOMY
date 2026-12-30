@@ -2,6 +2,8 @@
 // The server (accounts/src/posttest.js) picks the questions of a post test from these files and grades the answers, so the
 // files are never sent to a browser (accounts/src/index.js answers 404 for /posttest/).
 //   node tools/posttest/build.mjs <folder of raw files>
+//   node tools/posttest/build.mjs <folder of raw files> --changed     after some lessons were rewritten: the folder holds only the raw files of
+//     those lessons (harvest.mjs <new empty folder> heart:svt heart:mat …); their bank files are written again, all others stay as they are
 // One file for each lesson: posttest/bank/<simulator>/<case>.json, posttest/bank/case/<lesson>.json, and posttest/bank/<simulator>/_bank.json
 // for the exam bank of a simulator (steps that open a simulator or a quiz). A file: {name, about?: the diagnosis of a case that does not tell it, q: [question, …]}. A question:
 //   {id, k: 'one', t: topic, q, o: [[choice, reason], …], pic?}                 the first choice is the right one
@@ -11,7 +13,7 @@
 // pic: {ekg: rhythm} a live strip, {leads: ref} the 12 leads (heart/ekg12.js), {img: address} a picture.
 import fs from 'node:fs';
 import path from 'node:path';
-const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '../..'), raw = process.argv[2], OUT = path.join(ROOT, 'posttest/bank');
+const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '../..'), raw = process.argv[2], CHANGED = process.argv.includes('--changed'), OUT = path.join(ROOT, 'posttest/bank');
 if (!raw || !fs.existsSync(raw)) { console.error('Give the folder of raw files (see harvest.mjs).'); process.exit(1); }
 
 const ENT = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ' };
@@ -65,12 +67,12 @@ function lesson(d) {
   return out;
 }
 
-fs.rmSync(OUT, { recursive: true, force: true });
+if (!CHANGED) fs.rmSync(OUT, { recursive: true, force: true });
 const count = { files: 0, one: 0, multi: 0, order: 0, match: 0, pic: 0, empty: [] };
 // a case with questions does not tell its diagnosis until the end; in the post test its questions say which case they are about
 globalThis.window = {}; (0, eval)(fs.readFileSync(path.join(ROOT, 'institution/cases.js'), 'utf8'));
 const cases = Object.fromEntries(Object.entries(window.SCHOOL_CASES).filter(([, c]) => c.diagnosis && !c.first).map(([k, c]) => [k, txt(c.diagnosis)]));
-const write = (f, name, q, about) => { if (!q.length) { count.empty.push(f); return; } fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), JSON.stringify({ name, ...(about ? { about } : {}), q })); count.files++; for (const x of q) { count[x.k]++; if (x.pic) count.pic++; } };
+const write = (f, name, q, about) => { if (!q.length) { count.empty.push(f); fs.rmSync(path.join(OUT, f), { force: true }); return; } fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), JSON.stringify({ name, ...(about ? { about } : {}), q })); count.files++; for (const x of q) { count[x.k]++; if (x.pic) count.pic++; } };
 for (const dir of fs.readdirSync(raw)) for (const f of fs.readdirSync(path.join(raw, dir))) { const d = JSON.parse(fs.readFileSync(path.join(raw, dir, f), 'utf8')); d.story = dir === 'case' && !!cases[f.replace('.json', '')]; write(`${dir}/${f}`, txt(d.name), lesson(d), dir === 'case' ? cases[f.replace('.json', '')] : null); }
 
 // the exam bank of each simulator, for steps that open the simulator itself or a quiz
