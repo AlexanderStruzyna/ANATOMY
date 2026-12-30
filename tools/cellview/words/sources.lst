@@ -284,7 +284,36 @@ testo18 | Endocrine Society guideline on testosterone, 2018 | 29562364
 torsion19 | Review of how long a twisted testis survives, 2019 | 28953100
 ed18 | American urology guideline on erections, 2018 | 29746858
 edheart20 | Review of heart failure and erections, 2023 | PMC10746762
+crash05 | CRASH trial: steroids after head injury, 2005 | 15936423
+brainmet19 | Guideline on steroids for brain metastases, 2019 | 30629207
+edemagc16 | Review of how steroids close the leak around a tumor, 2016 | PMC5136308
+esett19 | ESETT trial: three second drugs for status epilepticus, 2019 | 31774955
+ceeg04 | Hidden seizures in intensive care, 2004 | 15159471
+shine19 | SHINE trial: glucose control in stroke, 2019 | 31334795
+decomp07 | Removing a piece of skull in large strokes, three trials, 2007 | 17303527
+lecan23 | Lecanemab trial in early Alzheimer disease, 2023 | 36449413
+aria25 | Brain swelling and bleeding with donanemab, 2025 | 40063015
+rbd19 | Dream sleep behavior and later Parkinson disease, 2019 | 30789229
+xie13 | Mouse study of waste removal in sleep, 2013 | 24136970
+sleepab18 | One night without sleep and amyloid beta, 2018 | 29632177
+sprintmind19 | SPRINT MIND: blood pressure and memory, 2019 | 30688979
 pcos23 | International guideline on PCOS, 2023 | PMC10505534
+cast91 | CAST trial: flecainide and encainide after a heart attack, 1991 | 1900101
+alcaf21 | Alcohol and new atrial fibrillation in 108,000 people, 2021 | 33438022
+alcabst20 | Trial of alcohol abstinence in atrial fibrillation, 2020 | 31893513
+capecod23 | CAPE COD trial: hydrocortisone in severe pneumonia, 2023 | 36942789
+stellar23 | STELLAR trial: sotatercept in pulmonary arterial hypertension, 2023 | 36877098
+proseva13 | PROSEVA trial: face down position in severe ARDS, 2013 | 23688302
+evra18 | EVRA trial: early vein treatment for leg ulcers, 2018 | 29688123
+giacta17 | Trial of tocilizumab in giant cell arteritis, 2017 | 28745999
+mentor19 | MENTOR trial: rituximab or cyclosporine in membranous nephropathy, 2019 | 31269364
+pexivas20 | PEXIVAS trial: plasma exchange in ANCA vasculitis, 2020 | 32053298
+bicar18 | BICAR-ICU trial: bicarbonate in severe acidosis, 2018 | 29910040
+proppr15 | PROPPR trial: plasma, platelets and red cells 1:1:1, 2015 | 25647203
+spiro95 | Trial of the breathing trainer in sickle cell pain, 1995 | 7637747
+cytopv13 | CYTO-PV trial: hematocrit goal in polycythemia vera, 2013 | 23216616
+patch16 | PATCH trial: platelets in brain hemorrhage on antiplatelet drugs, 2016 | 27178479
+haltit20 | HALT-IT trial: tranexamic acid in stomach and bowel bleeding, 2020 | 32563378
 
 lungs:vent-organ: resp thorac26
 lungs:alv-normal: alveoli18 resp
@@ -294,11 +323,15 @@ lungs:vent-pressure: resp ards24
 lungs:vent-peep: resp ards24
 lungs:vent-alarm: resp thorac26
 lungs:vent-wake: padis25 sbt24
-lungs:alv-ards: ards24 alveoli18
+lungs:alv-ards: ards24 alveoli18 proseva13
 lungs:bronchospasm: asth24 asthvent
+lungs:pneumonia: capecod23
+lungs:pulm-htn: stellar23
 heart:myo-ap: antiarr
 heart:mi-cell: wavefront acsau25
 heart:mi-organ: wavefront acsau25 plaquerev
+heart:reentry: cast91
+heart:af: alcaf21 alcabst20
 vascular:dvt-pe: virchow12 chestvte21 ddimer21
 vascular:pe-organ: pe26 pens25 pepat rvfail
 vascular:sepsis-endo: ssc26 sepend
@@ -309,11 +342,15 @@ vascular:dissect-organ: aorta22 irad22
 vascular:aaa-organ: aorta22
 vascular:compartment: aaosacs25 crs24
 vascular:starling: starling21
-vascular:vein-valve: cvi23 abpi21
-vascular:gca-wall: gca21
+vascular:vein-valve: cvi23 abpi21 evra18
+vascular:gca-wall: gca21 giacta17
 vascular:hit-cell: hit18 hitdoac
-brain-sim:stroke-cell: stroke26 braincell
-brain-sim:bbb-tissue: edema18 edema20
+brain-sim:stroke-cell: stroke26 braincell shine19 decomp07
+brain-sim:bbb-tissue: edema18 edema20 btf17 crash05 brainmet19 edemagc16
+brain-sim:seizure-syn: esett19 ceeg04
+brain-sim:alz: lecan23 aria25
+brain-sim:pd-nigra: rbd19
+brain-sim:glymph: xie13 sleepab18 sprintmind19
 brain-sim:icp-organ: sibicc19 btf17 edema20
 nervous-system:axon-gbs: gbs25
 nervous-system:nmj-mg: mgcons mgcrisis25 mgdrug21
@@ -329,13 +366,15 @@ renal:adh-water: siad23 di22 hyposalt22
 renal:rhabdo: rh26
 renal:pyelo: uti25 utisel25 ssc26
 renal:ckd: ckd24 ckdanemia
-blood:plug: platelets20 plt25
+renal:membranous: mentor19
+renal:crescent: pexivas20
+blood:plug: platelets20 plt25 patch16
 blood:cascade: platelets20 bleed23
-blood:lysis: fibrinolysis txatime ddimer21
+blood:lysis: fibrinolysis txatime ddimer21 haltit20
 blood:ttp: ttp26 ttpdx20 ttpcare20
 blood:dic: dic23
 blood:haemolysis: aiha20
-blood:buffer: acid19 dka24
+blood:buffer: acid19 dka24 bicar18
 blood:gap: acid19
 blood:kshift: hk25 hk23
 blood:hyperk: hk25 hk23
@@ -345,15 +384,16 @@ blood:marrow: epo13 b12rev24
 blood:neut: fever25 feverus18
 blood:tls: tls18
 blood:ahtr: trx16
-blood:sickle: scdpain20 scdtx20
+blood:sickle: scdpain20 scdtx20 spiro95
 blood:g6pd: g6cpic22
 blood:bili: lft17 gilbert25 bilestone19
 blood:hit: hit18 hitdoac
 blood:sample: kpre23 pseudo25 drawo17
 blood:dkacell: dka24 dkasum24
 blood:iron: hepcidin23 altfe23
-blood:mtp: bleed23 txatime rbc23
+blood:mtp: bleed23 txatime rbc23 proppr15
 blood:myeloma: myeloma24
+blood:mpn: cytopv13
 digestive:parietal: parietal20 ppi22 ppi25
 digestive:villus: diarrhea18 nutr22 refeed20
 digestive:portal-htn: var23 ascites21
