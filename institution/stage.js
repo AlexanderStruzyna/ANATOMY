@@ -3,8 +3,8 @@
 //   GStage.show(ref, step, treated, file)   file: the simulator file the close-up is in (`f` in scenes.js)
 // The versions of cutlib.js and cutlib2.js must be the ones whole/cutaway.js asks for (tools/institution/build.mjs --check), because its list of
 // scenes for each simulator is extended here: this page may open them all.
-import { CUT } from '../whole/cutlib.js?v=828';
-import { CUT2, MAP2 } from '../whole/cutlib2.js?v=828';
+import { CUT } from '../whole/cutlib.js?v=830';
+import { CUT2, MAP2 } from '../whole/cutlib2.js?v=830';
 MAP2.institution = Object.fromEntries(Object.keys({ ...CUT, ...CUT2 }).map(k => [k, k]));
 const V = '?v=669', got = {}, $ = s => document.querySelector(s);
 const script = (src, attrs = {}) => got[src] ||= new Promise((ok, no) => { const s = Object.assign(document.createElement('script'), { src, onload: ok, onerror: () => { delete got[src]; s.remove(); no(Error('did not load: ' + src)); } }); for (const [k, v] of Object.entries(attrs)) s.setAttribute(k, v); document.head.append(s); });
@@ -40,7 +40,7 @@ let turn = 0, open = '', busy = Promise.resolve();
 const shut = () => { window.CellView?.close(); for (const id of ['popCut', 'popK']) document.getElementById(id)?.classList.remove('on'); open = ''; };
 async function load(ref, file) {
   const [, kind, key] = /^([ck]):(.+)$/.exec(ref) || [];
-  if (kind === 'c') { await script('../whole/cutaway.js?v=828', { type: 'module', 'data-sim': 'institution', 'data-three': '../surgery/' }); engine.c ||= window.__cutst; shut(); await window.__cut.open(key); aim(engine.c().spec); }
+  if (kind === 'c') { await script('../whole/cutaway.js?v=830', { type: 'module', 'data-sim': 'institution', 'data-three': '../surgery/' }); engine.c ||= window.__cutst; shut(); await window.__cut.open(key); aim(engine.c().spec); }
   else if (kind === 'k') { const K = await import('../renal/cutaway.js?v=800'); engine.k ||= window.__cutst; shut(); K.openCut(key, kidneyBox); aim(engine.k().spec); }
   else {
     const sim = ref.split('/')[0];
