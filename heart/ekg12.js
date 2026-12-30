@@ -6,7 +6,7 @@
 //   st                            how far each ST segment is off the line, in mm
 import {Engine, EXTRA, RHYTHMS, LEADS, ST_SETS} from './rhythm.js?v=787';
 import {SCEN} from './scen.js?v=780';
-import {BY} from './ekgrhythms.js?v=787';
+import {BY} from './ekgrhythms.js?v=788';
 
 const D2R = Math.PI / 180, unit = a => { const n = Math.hypot(...a); return a.map(x => x / n); };
 // leads that are not part of the standard twelve: direction in the horizontal plane (degrees from the patient's left), tilt, gain
