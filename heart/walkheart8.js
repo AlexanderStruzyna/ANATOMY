@@ -57,11 +57,14 @@
     }
 
     // ================================================================ pump: short axis cut plus the pressure-volume loop of this patient
+    // muscle without blood, painted on the wall of the slice: front (LAD), side (circumflex), bottom (right coronary)
+    A.wall = (G, inf) => inf && Object.values(inf).some(x => x > .02) ? (c, lvr, lvw) => { for (const [k, a, b] of [['lad', 2.75, 5.35], ['lcx', -.9, .75], ['rca', .75, 2.75]]) { const q = clamp(inf[k] || 0) * G.k(.3, 2.4); if (q < .02) continue; const g = c.createRadialGradient(0, 0, lvr, 0, 0, lvr + lvw + 8); g.addColorStop(0, `rgba(240,228,208,${.95 * Math.min(1, q + .3)})`); g.addColorStop(1, `rgba(226,204,186,${.8 * q})`); c.fillStyle = g; c.beginPath(); c.arc(0, 0, lvr + lvw + 10, a, b); c.arc(0, 0, Math.max(4, lvr - 4), b, a, true); c.closePath(); c.fill(); } } : null;
     A.pump8 = (G, p) => {
+      if (p.press && K.A8.press11) return K.A8.press11(G, p);
       bg(G); const c = G.ctx, v = p.v || {}, q = p.h || {}, hr = Math.min(170, v.hr || 75), {ph, sys} = beat(G, hr), dil = q.dil || [0, 0, 0, 0], kin = clamp(q.kin ?? 1, .05, 1);
       const sv = v.co ? v.co * 1000 / Math.max(30, v.hr || 75) : 70, small = p.kid ? 1 : 0, stop = p.still;
       if (q.eff > .05) { const e = Math.min(1.3, q.eff); c.fillStyle = rad(c, 290, 335, 235, '#e2bd62', '#b8893a'); c.beginPath(); c.ellipse(290, 335, 172 + 46 * e, 140 + 46 * e, 0, 0, TAU); c.fill(); c.strokeStyle = '#f0e2bc'; c.lineWidth = 6; c.stroke(); lbl(G, 290 + (152 + 46 * e) * .8, 335 + (128 + 46 * e) * .62, 'Fluid in the sac', 480, 560, G.k(1.5, 2.5)); }
-      ring(G, 340, 330, 1.42, {lvr: 72 * (1 + 1.1 * (dil[3] || 0)), lvw: 34 * (1 + 1.1 * (q.sept || 0)), rv: clamp((dil[1] || 0) * 2.4 + (q.rvd || 0) * .6), d: clamp((q.rvd || 0) * .9), sys: stop ? .04 : sys, kin, rkin: q.col ? .4 : 1, flow: 1});
+      ring(G, 340, 330, 1.42, {lvr: 72 * (1 + 1.1 * (dil[3] || 0)), lvw: 34 * (1 + 1.1 * (q.sept || 0)), rv: clamp((dil[1] || 0) * 2.4 + (q.rvd || 0) * .6), d: clamp((q.rvd || 0) * .9), sys: stop ? .04 : sys, kin, rkin: q.col ? .4 : 1, flow: 1, col: p.wax, wall: A.wall(G, q.inf)});
       lbl(G, 355, 320, 'Left ventricle', 470, 100, G.k(.3, 1)); lbl(G, 195, 330, 'Right ventricle', 110, 100, G.k(.3, 1));
       // loop: grey = healthy, color = this patient (drawn from pressure and stroke volume; the volumes are typical values)
       box(c, 620, 80, 365, 320); const X = u => 665 + u / 260 * 300, Y = m => 365 - m / 200 * 262; line(c, [[665, 100], [665, 365], [968, 365]], 'rgba(255,255,255,.45)', 1.5);

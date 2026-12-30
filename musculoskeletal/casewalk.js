@@ -65,9 +65,16 @@
   function ageOf(w) { const t = [w.title, ...(w.steps || []).slice(0, 2).map(s => (s.d || '') + ' ' + (s.li || []).join(' '))].join(' ').replace(/<[^>]*>/g, ' '), U = {day: 1 / 365, week: 1 / 52, month: 1 / 12, year: 1}, m = /(\d+(?:\.\d+)?)[- ](day|week|month|year)s?[- ]old|\bnewborn (?:boy|girl|baby)\b/i.exec(t); return !m ? 40 : m[1] ? +m[1] * U[m[2].toLowerCase()] : 0; }
   // middle of the healthy range by age: heart rate, systolic pressure, breaths; then the alarm limits of the monitor
   const NORM = y => y < .1 ? {hr: 135, sbp: 72, rr: 42, al: [90, 180, 28, 65, 58, 95]} : y < 1 ? {hr: 128, sbp: 88, rr: 34, al: [90, 175, 22, 55, 68, 110]} : y < 3 ? {hr: 112, sbp: 92, rr: 27, al: [75, 150, 18, 40, 72, 115]} : y < 6 ? {hr: 100, sbp: 96, rr: 23, al: [65, 135, 16, 34, 76, 120]} : y < 12 ? {hr: 88, sbp: 104, rr: 19, al: [60, 120, 12, 30, 82, 130]} : {hr: 84, sbp: 118, rr: 16, al: [50, 120, 8, 26, 90, 180]};
+  // what the patient looks like, read from the first lines of the case: woman or man, age (gray hair), and skin and hair tone. Where the case names no background the tone comes from its id, so patients differ and each stays the same.
+  function lookOf(txt, id, yrs) {
+    const t = String(txt || '').replace(/<[^>]*>/g, ' ').slice(0, 260), h = [...String(id)].reduce((a, q) => (a * 31 + q.charCodeAt(0)) >>> 0, 7), f = /\b(woman|girl|female|mother|wife|widow|she|her)\b/i.test(t.split('.')[0]) && !/^\W*\S*\s*(\d+\S*\s+)?(man|boy)\b/i.test(t);
+    const tone = /\b(black|african|kenyan|nigerian|haitian|ethiopian|jamaican)\b/i.test(t) ? 3 + h % 2 : /south asian|indian|pakistan|filipin|guatemal|hondur|mexic|latin|hispanic|navajo|native/i.test(t) ? 2 : /\bwhite\b|irish|norweg|polish/i.test(t) ? 0 : /japanese|chinese|korean|thai|vietnam|leban|iran/i.test(t) ? 1 : [0, 1, 2, 0, 3, 1, 4, 0][h % 8];
+    const hair = yrs > 74 ? '#e4e2de' : yrs > 60 ? '#a9a6a2' : tone > 2 ? '#1c1614' : ['#4b3a2e', '#2a201a', '#7a4f2c', '#1f1916', '#a8783e'][tone === 0 ? h % 5 : h % 2 ? 1 : 3];
+    return {f, skin: ['#edc4a8', '#e0b090', '#c08a62', '#8a5a3c', '#6a4430'][tone], hair, bald: !f && yrs > 48 && h % 3 === 0, beard: !f && yrs > 24 && h % 4 === 1, gown: ['#7fa6c8', '#86b3a6', '#9a9cc8', '#b7a78e'][(h >> 3) % 4]};
+  }
   // every walkthrough passes here: the patient's age goes to the pictures, and a child's numbers settle at a child's values, not an adult's
   function made(id) {
-    const w = REG.build && REG.build(id); if (!w || !w.steps) return w; const y = ageOf(w); w.yrs = y; if (y >= 12) return w; const N = NORM(y);
+    const w = REG.build && REG.build(id); if (!w || !w.steps) return w; const y = ageOf(w); w.yrs = y; const s0 = w.steps[0], look = lookOf(s0 && s0.d || w.title, id, y); for (const s of w.steps) if (s.p && (s.anim === 'patient' || s.anim === 'tx_assess') && !s.p.look) s.p = Object.assign({}, s.p, {look}); if (y >= 12) return w; const N = NORM(y);
     for (const s of w.steps) { if (!s.p) continue; if (s.anim === 'patient' || s.anim === 'tx_assess') s.p = Object.assign({}, s.p, {yrs: y});
       if (s.anim === 'trend') s.p = Object.assign({}, s.p, {series: (s.p.series || []).map(q => q.n === 'HR' && [84, 100, 80].includes(q.b) || q.n === 'HR' && q.b < N.al[0] ? Object.assign({}, q, {b: N.hr, hi: Math.max(q.hi, q.a + 10)}) : q.n === 'SBP' && [118, 100].includes(q.b) ? Object.assign({}, q, {b: N.sbp}) : q.n === 'RR' && q.b < N.al[2] ? Object.assign({}, q, {b: Math.min(N.rr, Math.max(q.a, N.al[2])), hi: Math.max(q.hi, q.a + 6)}) : q)}); }
     return w;
@@ -85,7 +92,7 @@
     c.fillStyle = '#33424f'; c.fillRect(-329, 56, 8, 58); c.fillRect(221, 56, 8, 58); c.fillStyle = '#2b3846'; rr(-354, 42, 606, 16, 5); c.fill(); c.fillStyle = '#3b4c5b'; rr(-240, 58, 420, 10, 4); c.fill();
     c.fillStyle = '#44586a'; rr(-372, -34, 14, 92, 6); c.fill(); rr(254, -6, 12, 64, 6); c.fill();
     c.fillStyle = '#d9e2ea'; rr(-354, 10, 604, 34, 10); c.fill(); c.fillStyle = '#c3cfda'; rr(-354, 32, 604, 12, 6); c.fill(); }
-    const skin = G.mix('#e0b090', '#9aa6d0', clamp(((p.spo2 ?? 97) < 90 ? (90 - p.spo2) / 18 : 0))), shade = G.mix(skin, '#7a4a38', .32), sweat = p.distress || 0;
+    const lk = p.look || {}, skin = G.mix(lk.skin || '#e0b090', '#9aa6d0', clamp(((p.spo2 ?? 97) < 90 ? (90 - p.spo2) / 18 : 0))), shade = G.mix(skin, '#7a4a38', .32), sweat = p.distress || 0;
     c.save(); if (bk !== 1) { c.translate(-22, 12); c.scale(bk * (baby ? .66 : 1), bk); c.translate(22, -12); }
     if (prone) { c.fillStyle = '#3f5468'; rr(-52, -44, 62, 56, 14); c.fill(); c.translate(0, -46); }   // belly down: the hips lie on a pad
     // legs under the blanket, with the knees and the feet showing through
@@ -104,22 +111,24 @@
     // neck
     c.fillStyle = shade; c.beginPath(); c.moveTo(-158, -60); c.lineTo(-126, -46); c.lineTo(-126, -16); c.lineTo(-160, -22); c.closePath(); c.fill();
     // torso in a gown: the chest rises with each breath
-    c.fillStyle = '#7fa6c8'; c.beginPath(); c.moveTo(-134, -2); c.lineTo(-136, -40); c.quadraticCurveTo(-96, -62 - chest, -50, -54 - chest * .8); c.quadraticCurveTo(10, -44 - chest * .3, 78, -34); c.lineTo(80, 0); c.closePath(); c.fill();
+    c.fillStyle = lk.gown || '#7fa6c8'; c.beginPath(); c.moveTo(-134, -2); c.lineTo(-136, -40); c.quadraticCurveTo(-96, -62 - chest, -50, -54 - chest * .8); c.quadraticCurveTo(10, -44 - chest * .3, 78, -34); c.lineTo(80, 0); c.closePath(); c.fill();
     c.fillStyle = 'rgba(255,255,255,.16)'; for (let i = 0; i < 9; i++) for (let j = 0; j < 2; j++) { c.beginPath(); c.arc(-110 + i * 21 + j * 10, -34 + j * 15, 1.6, 0, TAU); c.fill(); }
     c.strokeStyle = '#5c82a6'; c.lineWidth = 3; c.beginPath(); c.moveTo(-136, -40); c.quadraticCurveTo(-128, -30, -132, -14); c.stroke();
     // arm on the bed beside the body: sleeve, forearm, hand with fingers, IV line
     if (prone) { c.strokeStyle = '#6a92b6'; c.lineWidth = 22; c.beginPath(); c.moveTo(-108, -30); c.lineTo(-58, -34); c.stroke(); c.strokeStyle = skin; c.lineWidth = 15; c.beginPath(); c.moveTo(-54, -34); c.lineTo(20, -32); c.stroke(); c.fillStyle = skin; c.beginPath(); c.ellipse(32, -31, 12, 7, 0, 0, TAU); c.fill(); } else {
-    c.strokeStyle = '#6a92b6'; c.lineWidth = 24; c.beginPath(); c.moveTo(-112, -22); c.lineTo(-62, -9); c.stroke();
+    c.strokeStyle = lk.gown ? G.mix(lk.gown, '#20405a', .22) : '#6a92b6'; c.lineWidth = 24; c.beginPath(); c.moveTo(-112, -22); c.lineTo(-62, -9); c.stroke();
     c.strokeStyle = skin; c.lineWidth = 17; c.beginPath(); c.moveTo(-60, -9); c.lineTo(22, -11); c.stroke();
     c.fillStyle = skin; c.beginPath(); c.ellipse(36, -12, 13, 8, 0, 0, TAU); c.fill(); c.strokeStyle = shade; c.lineWidth = 1.5; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(38, -16 + i * 4); c.lineTo(48, -15 + i * 4); c.stroke(); }
     c.fillStyle = '#f4f7fa'; c.fillRect(-18, -20, 12, 9); c.strokeStyle = 'rgba(200,230,255,.8)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-12, -20); c.quadraticCurveTo(-30, -70, -8, -120); c.stroke(); }
     if (hk !== 1) { c.translate(-150, -6); c.scale(hk, hk); c.translate(150, 6); }
+    if (lk.f && !baby && yrs > 4) { c.fillStyle = lk.hair; c.beginPath(); c.moveTo(-206, -66); c.quadraticCurveTo(-238, -56, -236, -26); c.quadraticCurveTo(-240, -4, -214, -4); c.quadraticCurveTo(-176, 2, -146, -10); c.quadraticCurveTo(-138, -18, -150, -24); c.quadraticCurveTo(-176, -14, -196, -30); c.closePath(); c.fill(); }   // longer hair on the pillow
     // head in profile, face up: hair, ear, brow, eye, nose, lips, chin
     c.fillStyle = skin; c.beginPath(); c.moveTo(-152, -70); c.quadraticCurveTo(-146, -56, -152, -40); c.quadraticCurveTo(-160, -14, -188, -10); c.quadraticCurveTo(-222, -12, -222, -44); c.quadraticCurveTo(-220, -68, -202, -72);
     c.lineTo(-190, -75); c.lineTo(-186, -76); c.quadraticCurveTo(-180, -86, -175, -86); c.lineTo(-172, -77); c.lineTo(-167, -78); c.lineTo(-164, -75); c.lineTo(-161, -77); c.quadraticCurveTo(-153, -79, -152, -70); c.closePath(); c.fill();
-    c.fillStyle = '#4b3a2e'; c.beginPath(); c.moveTo(-200, -73); c.quadraticCurveTo(-226, -70, -225, -42); c.quadraticCurveTo(-224, -12, -190, -8); c.quadraticCurveTo(-176, -10, -172, -20); c.quadraticCurveTo(-196, -24, -200, -46); c.quadraticCurveTo(-202, -60, -192, -68); c.closePath(); c.fill();
+    if (lk.beard && yrs > 24) { c.fillStyle = G.rgba(lk.hair, .75); c.beginPath(); c.moveTo(-152, -70); c.quadraticCurveTo(-146, -56, -152, -40); c.quadraticCurveTo(-160, -18, -176, -14); c.quadraticCurveTo(-172, -34, -163, -46); c.quadraticCurveTo(-158, -56, -161, -66); c.closePath(); c.fill(); }
+    c.fillStyle = lk.hair || '#4b3a2e'; if (lk.bald) { c.beginPath(); c.moveTo(-216, -30); c.quadraticCurveTo(-218, -10, -190, -8); c.quadraticCurveTo(-176, -10, -172, -20); c.quadraticCurveTo(-190, -22, -198, -36); c.closePath(); c.fill(); } else {c.beginPath(); c.moveTo(-200, -73); c.quadraticCurveTo(-226, -70, -225, -42); c.quadraticCurveTo(-224, -12, -190, -8); c.quadraticCurveTo(-176, -10, -172, -20); c.quadraticCurveTo(-196, -24, -200, -46); c.quadraticCurveTo(-202, -60, -192, -68); c.closePath(); c.fill(); }
     c.fillStyle = shade; c.beginPath(); c.ellipse(-180, -40, 6, 9, .2, 0, TAU); c.fill(); c.strokeStyle = G.mix(skin, '#7a4a38', .55); c.lineWidth = 1.5; c.beginPath(); c.arc(-180, -40, 3.5, -1, 2); c.stroke();
-    c.strokeStyle = '#3a2c22'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-193, -70); c.lineTo(-185, -71); c.stroke();
+    c.strokeStyle = lk.hair ? G.mix(lk.hair, '#2a1c14', .35) : '#3a2c22'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-193, -70); c.lineTo(-185, -71); c.stroke();
     const shut = p.eyes === 'closed' || (G.t % 4.2) < .14; c.lineWidth = 2; c.beginPath(); if (shut) { c.moveTo(-191, -65); c.lineTo(-184, -65); c.stroke(); } else { c.fillStyle = '#f4f1ec'; c.ellipse(-188, -65, 4.5, 3, 0, 0, TAU); c.fill(); c.fillStyle = '#2a2a2a'; c.beginPath(); c.arc(-187.5, -66, 2, 0, TAU); c.fill(); }
     c.strokeStyle = '#a2565a'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(-166, -76); c.lineTo(-163, -70); c.stroke();
     // oxygen devices on the face
@@ -577,5 +586,5 @@ html.cwsplit body{overflow:hidden}`;
   }
   // the case changed underneath us: close the box so it never shows the old patient
   function caseChanged(id) { if (cur && cur.id !== id && pan?.classList.contains('on')) { cur = null; close(); } }
-  window.CaseWalk = {clean: false, steps: id => REG.build ? made(id) : null, words: () => cur && G ? {title: G.head || cur.steps[step].t, rows: G.rows || []} : null, register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, slow: on => speed(!!on, true), get slowed() { return rate < 1; }, SLOW, get lt() { return (clock() - stepT0) / 1000; }, follow: () => follow};
+  window.CaseWalk = {clean: false, steps: id => REG.build ? made(id) : null, lookOf, words: () => cur && G ? {title: G.head || cur.steps[step].t, rows: G.rows || []} : null, register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, slow: on => speed(!!on, true), get slowed() { return rate < 1; }, SLOW, get lt() { return (clock() - stepT0) / 1000; }, follow: () => follow};
 })();
