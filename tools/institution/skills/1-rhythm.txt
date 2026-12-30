@@ -85,7 +85,7 @@ src: 2025 AHA guidelines, adult advanced life support | https://cpr.heart.org/en
 ## When the pulse comes back | g9b;g9
 A sudden rise in end-tidal carbon dioxide, an arterial wave between compressions, coughing or movement: the heart is pumping again.
 - Oxygen: aim for a saturation of 90 to 98%, not 100%.
-- Mean arterial pressure at least 65 mmHg.
+- Mean arterial pressure (MAP) at least 65 mmHg.
 - 12-lead EKG at once. ST elevation: catheter lab.
 - Breaths: about 10 a minute. Too many breaths lower the blood pressure and the blood flow to the brain.
 - Not following orders: control the temperature, 89.6 to 99.5 °F (32 to 37.5 °C), for at least 36 hours, and prevent fever.
@@ -737,7 +737,7 @@ row: The pressure goes up | It helps. But it rose in 60 of 100 people whose hear
 row: Ultrasound: the walls move with each spike | The clearest sign [capecho03]
 row: He gets warm and clear in his head | This is what all of it is for
 how: Put two or three fingers into the fold of the groin ; Look at the screen and count the pulse for ten seconds: at a rate of 70 you must feel about twelve beats ; Then measure the pressure anew ; Do it again after each change, and whenever he looks worse
-num: +40 mmHg | was the rise of the upper pressure when the heart really followed. When it did not, the pressure stayed as it was. | At 82/50 this decides whether his brain gets enough blood. | falsecap24
+num: +40 mmHg | was the rise of the systolic pressure (the upper number) when the heart really followed. When it did not, the pressure stayed as it was. | At 82/50 this decides whether his brain gets enough blood. | falsecap24
 
 ? The screen shows a spike and something wide behind it, 70 times a minute. The wave of the finger clip shows 34 hills. What is true? | Mechanical capture | x:ekg/tcp-ask
 + His heart does not pump with the spikes, so check for a T wave and raise the output || The clip shows exactly the number that he had before. His own slow beats still make the pulse.
@@ -1093,7 +1093,7 @@ The brain, the heart and the vessels were without blood for minutes. When blood 
 # The first hour
 ## Targets on one card | g4b;g4
 table: What | Target | Why
-row: Mean arterial pressure | At least 65 mmHg | The injured brain cannot protect its own flow
+row: Mean arterial pressure (MAP) | At least 65 mmHg | The injured brain cannot protect its own flow
 row: Oxygen saturation | 90 to 98% | Too much oxygen feeds the second injury
 row: Carbon dioxide | 35 to 45 mmHg | Low values close the brain vessels
 row: Temperature | 89.6 to 99.5 °F (32 to 37.5 °C), at least 36 hours | Fever makes the brain injury worse
@@ -1103,7 +1103,7 @@ src: 2025 AHA guidelines, post-cardiac arrest care | https://cpr.heart.org/en/re
 Tube in place, breaths about 10 a minute
 + Airway and breathing first. Too many breaths lower the pressure and narrow the vessels of the brain.
 Blood pressure up with fluid and norepinephrine
-+ The brain and the heart need a mean pressure of 65 or more.
++ The brain and the heart need a mean arterial pressure (MAP) of 65 mmHg or more.
 - Something more basic has to be safe first.
 12-lead EKG
 + In the first minutes the strip can mislead. Record it when the pressure is stable.
@@ -1141,7 +1141,7 @@ Sedation and muscle relaxants hide seizures. Record an EEG as soon as you can in
 ## How will it end? Wait before you judge | g7b;g7
 No decision about the outlook before at least 72 hours with normal temperature and without sedation. Use several tests that point the same way: pupils and corneal reflex, EEG, evoked potentials, a blood marker of nerve cells, CT and MRI.
 ~ Match the problem to the action | Care | g7
-Mean pressure 54 after 1 liter of fluid => Norepinephrine
+Mean arterial pressure (MAP) 54 mmHg after 1 liter of fluid => Norepinephrine
 + Fluid alone was not enough. The vessels need tone.
 -2 The pressure is not mentioned. This drug would not change the number you see.
 -3 It raises the pressure, but this number comes from the lungs.
@@ -1168,7 +1168,7 @@ Temperature 101.1 °F (38.4 °C) on day 2 => Cool now, and look for an infection
 - Only an MRI on the first day can answer this || No single test can, and not this early.
 # Remember
 ## What to take with you | g7
-- Mean pressure at least 65, saturation 90 to 98%, normal carbon dioxide, no fever.
+- Mean arterial pressure (MAP) at least 65 mmHg, saturation 90 to 98%, normal carbon dioxide, no fever.
 - EKG at once, and again after 8 minutes if it was very early.
 - Not awake: temperature control for at least 36 hours and an EEG.
 - No verdict on the brain before 72 hours.

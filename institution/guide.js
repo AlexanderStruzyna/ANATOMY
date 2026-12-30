@@ -62,9 +62,9 @@ window.GuideCase = (() => {
     const at = n => D.dx.find(([x]) => x.startsWith(n.replace(/^=/, ''))), out = L.map(at), me = L.find(n => n[0] === '='), x = me && at(me);
     return { ...D, dx: D.dx.filter(d => !out.includes(d)), ...(x ? { t: x[0], k: x[1] } : L[0] === '~' ? { k: '' } : {}), ...(L.includes('no tip') ? { p: '' } : {}) };
   }
-  function lookalikes(C, rnd) {
-    const D = fit(C); if (!D || !D.dx?.length) return { asks: [], match: null, settle: null };
-    const all = D.dx.map(([n, c, bad]) => ({ n, c, bad })), asks = [], near = (list, len) => shuffle(list, rnd).sort((a, b) => Math.abs(a[0].length - len) - Math.abs(b[0].length - len)).slice(0, 3);   // wrong answers of about the same length
+  function lookalikes(C, rnd, D = fit(C)) {
+    if (!D || !D.dx?.length) return { asks: [], match: null, settle: null };
+    const all = D.dx.map(([n, c, bad, why]) => ({ n, c, bad, why })), asks = [], near = (list, len) => shuffle(list, rnd).sort((a, b) => Math.abs(a[0].length - len) - Math.abs(b[0].length - len)).slice(0, 3);   // wrong answers of about the same length
     const clue = (x, topic) => {
       const others = all.filter(o => o !== x).map(o => [o.c, `This one points to ${low(o.n)}.`]); if (others.length < 3 && D.k) others.push([D.k, `This is what settles this patient's own diagnosis: ${low(D.t)}.`]); if (others.length < 3) return null;
       const opts = shuffle([[x.c, `Yes. You would find this in ${low(x.n)}, not in this patient.${x.bad ? ' It is dangerous, so rule it out even when it seems unlikely.' : ''}${D.k ? ` What settles it here: ${dot(lowFirst(D.k))}` : ''}`, 1], ...near(others, x.c.length)], rnd); if (!fair(opts)) return null;
@@ -83,7 +83,7 @@ window.GuideCase = (() => {
     }
     for (const x of [...shuffle(danger, rnd), ...shuffle(calm, rnd)].filter(x => !/ (vs\.?|or|and) /.test(x.n))) { if (asks.filter(q => q.topic === 'Look-alikes').length > 1) break; const q = clue(x, 'Look-alikes'); if (q) asks.push(q); }
     const four = shuffle(all, rnd).slice(0, 4), m = all.length >= 4 ? { kind: 'match', topic: 'Look-alikes', q: 'Match each look-alike to the clue that gives it away', pairs: four.map((x, i) => [cap(x.n), x.c,
-      `You would find this in ${low(x.n)}, not in this patient.${x.bad ? ' It is dangerous, so rule it out even when it seems unlikely.' : ''}${i === 3 && D.k ? ` What settles it here: ${dot(lowFirst(D.k))}` : ''}`,
+      `You would find this in ${low(x.n)}, not in this patient.${x.why ? ` ${dot(x.why)}` : ''}${x.bad ? ' It is dangerous, so rule it out even when it seems unlikely.' : ''}${i === 3 && D.k ? ` What settles it here: ${dot(lowFirst(D.k))}` : ''}`,
       Object.fromEntries(four.map((y, j) => [j + 1, `You would not expect this in ${low(y.n)}. ${place(y.c) === place(x.c) ? `Its clue comes from ${place(y.c)} as well, but it says something else.` : `Look for a clue that comes from ${place(y.c)}.`}`]).filter(([j]) => j !== i + 1))]) } : null;
     return { asks, match: m, settle };
   }
@@ -147,7 +147,7 @@ window.GuideCase = (() => {
   /** What the lines "pt:" of the notes can ask about this patient: numbers, and is(/words/) about the story and the name of the case. */
   function values(C, s) {
     const b = /(\d+)\s*\/\s*(\d+)/.exec(String(s.vit?.bp || '')), words = [C.name, C.key, ...(C.pt?.slice(0, 5) || [s.html, ...(s.li || [])])].map(plain).join(' ; '), sbp = b ? +b[1] : undefined, dbp = b ? +b[2] : undefined, score = re => { const m = re.exec(words); return m ? +m.slice(1).find(Boolean) : undefined; };
-    return { sbp, dbp, map: b ? Math.round((sbp + 2 * dbp) / 3) : undefined, hr: figure(s.vit?.hr), rr: figure(s.vit?.rr), spo2: figure(s.vit?.spo2), temp: warmth(s.vit?.temp), glu: sugar(s), gcs: score(/coma score[^.\d]{0,60}(\d+)|\bGCS (\d+)/i), nih: score(/stroke score[^.\d]{0,30}(\d+)|\bNIHSS (\d+)/i), age: years(C.pt?.[0] || words), is: re => re.test(words) };
+    return { sbp, dbp, map: b ? Math.round((sbp + 2 * dbp) / 3) : undefined, hr: figure(s.vit?.hr), rr: figure(s.vit?.rr), spo2: figure(s.vit?.spo2), temp: warmth(s.vit?.temp), glu: sugar(s), gcs: score(/coma scale[^.\d]{0,60}(\d+)|\bGCS (?:score )?(?:of |is )?(\d+)/i), nih: score(/stroke scale[^.\d]{0,40}(\d+)|\bNIHSS (?:score )?(?:of |is )?(\d+)/i), age: years(C.pt?.[0] || words), is: re => re.test(words) };
   }
 
   /** The page that introduces the patient (tools/institution/patients). */
@@ -268,11 +268,11 @@ window.GuideCase = (() => {
   }
 
   // questions from a simulator's own extra material
-  // ---------- skill lessons (skills/<id>.json, written in tools/institution/skills/*.txt) ----------
+  // ---------- skill lessons (skills/<id>.json, written in tools/institution/skills/*.txt) and cases with pages of their own (lessons/<simulator>/<case>.json, written in tools/institution/cases/*.txt) ----------
   /** Turns a written lesson into the steps the player knows. Pictures: g3 (a step of the case, 3D), g3p (its animated picture), g3b (both), "c:chest/2" or "heart/hf-neuro/1+" (close-ups, + is with treatment), and "x:evdin/3" (a view of LIVE in live.js). "@vascular" or "@lungs:covid" after a picture takes it from another simulator. */
   function skill(C, D) {
     measured(C);
-    const out = []; let turn = 0;
+    const out = [], rnd = seeded(C.sim + ':' + C.id); let turn = 0;
     const pic = ref0 => { const [ref, label] = ref0.split('='), v = seen1(ref); return label ? [label, v[1]] : v; };   // "x:ekg/mob2-lad=Mobitz II": its own name on the button
     const seen1 = ref => { const [x, far] = ref.split('@'), [sim, home] = (far || '').split(':'); if (far) { const [t, o] = near(x, sim); return [t, { ...o, sim, home }]; } return near(x); };
     const near = (x, far) => { const g = /^g(\d+)([pb]?)$/.exec(x); if (g && far) return [far !== C.sim ? 'Another part of the body' : g[2] === 'p' ? 'Step picture' : C.view, { g: +g[1], m: g[2] === 'p' ? 'pic' : '3d' }]; if (g) { const i = Math.min(+g[1], C.steps.length - 1), m = !C.steps[i].pic ? '3d' : g[2] === 'p' ? 'pic' : g[2] === 'b' ? 'both' : '3d'; return [m === 'pic' ? 'Step picture' : m === 'both' ? 'Both' : C.view, { g: i, m }]; }
@@ -284,11 +284,21 @@ window.GuideCase = (() => {
     const live = new Set(D.steps.flatMap(s => [...(s.pics || []), ...Object.values(s.add || {}).flatMap(a => a.pics || [])]).filter(x => x.startsWith('x:')).map(x => x.slice(2).split(/[@=]/)[0].replace(/^ins\/(\w+)-\d$/, 'dev/$1')));   // devices this lesson shows on the body itself
     const all = l => l?.map(x => Array.isArray(x) ? all(x) : cited(x)), figs = s => ({ nums: s.nums?.map(x => [...all(x.slice(0, 3)), x[3]]), errs: all(s.errs), sums: all(s.sums) }), known = C.pt && D.steps.some(s => s.k === 'patient' && !s.of);
     const mols = l => { const M = window.GUIDE_KNOW?.mol || {}, L = (l || []).map(x => /^x:mol\/([\w~-]+)(?:=(.+))?/.exec(x)).filter(x => M[x?.[1]]?.see).map(([, r, own]) => [r, own || M[r].n, cited(M[r].see)]); return L.length ? L : undefined; };
-    const card = s => ({ kind: 'step', tag: s.tag, title: s.t, mol: mols(s.pics), html: s.h && cited(s.h), li: all(s.li), ...figs(s), why: s.why && cited(s.why), watch: s.watch && cited(s.watch), tip: s.tip && cited(s.tip), warn: s.warn && cited(s.warn), table: s.table && { head: s.table.head, rows: all(s.table.rows) }, src: s.src, how: s.num || s.err || s.how ? { num: s.num, err: s.err, steps: all(s.how) } : null, show: pics(s.pics) });
+    const card = s => ({ kind: 'step', tag: s.tag, title: s.t, mol: mols(s.pics), html: s.h && cited(s.h), li: all(s.li), finds: all(s.finds), ...figs(s), why: s.why && cited(s.why), watch: s.watch && cited(s.watch), tip: s.tip && cited(s.tip), warn: s.warn && cited(s.warn), table: s.table && { head: s.table.head, rows: all(s.table.rows) }, src: s.src, how: s.num || s.err || s.how ? { num: s.num, err: s.err, steps: all(s.how) } : null, show: pics(s.pics) });
     for (const s of D.steps) {
       if (s.guest !== undefined) guest = s.guest;
       if (s.k === 'patient') met++;
-      if (s.k === 'p') push(card(s), s.stage);
+      if (s.k === 'p' && s.finds?.length > 4) {   // many findings: three or four to a page, each page with the next picture first
+        const n = Math.ceil(s.finds.length / 4), c = card(s), size = Math.ceil(s.finds.length / n), P = c.show || [];
+        for (let i = 0; i < n; i++) push({ ...(i ? { kind: 'step', tag: c.tag } : c), title: `${s.t}, ${i + 1} of ${n}`, finds: c.finds.slice(i * size, (i + 1) * size), show: P.length ? [...P.slice(i % P.length), ...P.slice(0, i % P.length)] : null }, i ? null : s.stage);
+      }
+      else if (s.k === 'p') push(card(s), s.stage);
+      else if (s.k === 'alike') {   // what else it could be, in the words of this lesson: the table, then the match
+        const X = { t: C.name, dx: s.dx, k: s.settle, p: s.trap }, m = lookalikes(C, rnd, X).match;
+        push({ kind: 'step', tag: 'Look-alikes', title: s.t, html: s.h && cited(s.h), table: { head: ['Could be', 'What gives it away', ...(s.dx.some(x => x[3]) ? ['Why'] : [])], rows: s.dx.map(([n, c, bad, why]) => [cap(n) + (bad ? ' (do not miss)' : ''), cited(c), ...(why ? [cited(why)] : [])]) }, tip: s.settle && `<b>What settles it here:</b> ${cited(s.settle)}`, warn: s.trap && `<b>Easy to get wrong:</b> ${cited(s.trap)}`, show: pics(s.pics) }, s.stage);
+        if (m) push({ ...m, show: pics(s.pics) });
+      }
+      else if (s.k === 'bank') { const P = pics(s.pics) || []; bank(C, rnd).forEach((q, i) => push(P.length ? { ...q, show: [...P.slice(i % P.length), ...P.slice(0, i % P.length)] } : q, i ? null : s.stage)); }
       else if (s.k === 'patient' && s.of) { guest = s.pt[0]; push({ kind: 'step', ...meet(s), title: `Meet your ${nth[met - 1]} patient`, vit: gauge(s.vit, years(s.pt[0])), show: pics([`g0@${C.sim}:${s.of}`]).map(([, o]) => [C.view, o]) }, s.stage); }
       else if (s.k === 'patient') { if (known) push({ kind: 'step', ...meet(C), vit: C.steps[0].vit && gauge(C.steps[0].vit, years(C.pt[0]), sugar(C.steps[0])), show: [[C.view, { g: 0, m: '3d' }]] }, s.stage); }
       else if (s.k === 'cut' || s.k === 'cell') {
@@ -305,7 +315,8 @@ window.GuideCase = (() => {
     }
     // a page without a picture of its own opens on the 3D model at a step its neighbors do not show
     out.forEach((s, k) => { if (s.show || s.kind === 'do') return; const near = [out[k - 1], out[k + 1]].map(x => x?.show?.[0]?.[1]?.g); let i; do i = turn++ % C.steps.length; while (near.includes(i) && C.steps.length > 3); s.show = pics([C.steps[i].pic && k % 2 ? `g${i}p` : `g${i}`]); });
-    return { guide: true, skill: true, sim: C.sim, home: C.id, category: D.category, module: D.group, name: D.name, diagnosis: D.name, who: known ? C.pt[0] : undefined, slow: false, steps: out, nsteps: out.filter(s => s.kind === 'step').length, again: [...(D.rhythm ? [['This rhythm in the heart simulator', `../heart/?ekg=${D.rhythm}`]] : []), ['Open the simulator', C.sim === 'musculoskeletal' ? `../${C.sim}/#${C.id}` : `../${C.sim}/?case=${C.id}`]] };
+    if (D.written) Object.assign(D, { category: NAMES[C.sim], group: 'Guided case', name: C.name });
+    return { guide: true, skill: true, sim: C.sim, home: C.id, category: D.category, module: D.group, name: D.name, diagnosis: D.name, who: known ? C.pt[0] : undefined, slow: false, steps: out, nsteps: out.filter(s => s.kind === 'step').length, again: [...(D.rhythm ? [['This rhythm in the heart simulator', `../heart/?ekg=${D.rhythm}`]] : []), [D.written ? 'Open this case in the simulator' : 'Open the simulator', C.sim === 'musculoskeletal' ? `../${C.sim}/#${C.id}` : `../${C.sim}/?case=${C.id}`]] };
   }
 
   function own(C, rnd) {

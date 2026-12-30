@@ -567,7 +567,7 @@ like: lithium => Lithium uses the same door to get into the kidney cells. Amilor
 = ca2-3 | Acetazolamide at work | Acetazolamide blocks the protein that turns carbon dioxide into bicarbonate.
 see: This blue protein turns carbon dioxide (the white balls) and water into bicarbonate and acid, about a million times each second. In the picture, acetazolamide blocks it. The kidney then loses bicarbonate with the urine, and the blood becomes a little more acid.
 on: acetazolamide
-like: intracranial | pressure | weight loss => The lining of the brain chambers needs the same protein to make brain fluid. Blocked, it makes less, and the pressure in the skull falls.
+like: intracranial | pressure | weight loss => The lining of the brain chambers needs the same protein to make brain fluid. Blocked, it makes less, and the intracranial pressure (ICP) falls.
 like: glaucoma | eye => In the eye the same protein helps to make the fluid. Blocked, less is made, and the pressure in the eye falls.
 like: altitude => The more acid blood tells the brain stem to breathe deeper. That brings more oxygen, above all at night.
 
@@ -598,7 +598,7 @@ on: \bvasopressin | terlipressin
 like: terlipressin | hepatorenal | varices => Terlipressin tightens above all the vessels of the bowel. More blood is left for the kidneys, and the pressure in the veins around the esophagus falls.
 
 = aqp2-2 | Why salt pulls water out of the brain | Water slips through its channel in single file, always to the side with more salt.
-see: Water passes through the wall of a cell in tiny channels like this one, one molecule behind the other. (The picture shows the channel of the kidney. Brain cells have sisters of it.) The channel only opens the way. Salt decides the direction: water always goes to the side where more is dissolved. Mannitol or strong salt solution makes the blood that side. Water leaves the swollen brain, and the pressure in the skull falls within minutes.
+see: Water passes through the wall of a cell in tiny channels like this one, one molecule behind the other. (The picture shows the channel of the kidney. Brain cells have sisters of it.) The channel only opens the way. Salt decides the direction: water always goes to the side where more is dissolved. Mannitol or strong salt solution makes the blood that side. Water leaves the swollen brain, and the intracranial pressure (ICP) falls within minutes.
 on: mannitol | 3% saline | 23\.4 | hypertonic saline | hyperosmolar
 not: airway clearance | oscillating | 0\.9
 like: mannitol => Mannitol is a sugar that stays in the blood. The kidneys then wash it out together with much water, so the patient can become dry, and the blood pressure can fall.

@@ -1,33 +1,33 @@
 // What a finding means and why it is there. How this file works: README.md in this folder. The patterns are tested on the introduction of the patient (patients/*.txt).
 @sim brain-sim
 
-=== /coma score/i | sim: all | if: gcs == 15 | name: The coma score, {gcs} of 15
+=== /coma scale/i | sim: all | if: gcs == 15 | name: Glasgow Coma Scale (GCS): {gcs} of 15
 why: It adds up three things that anybody can check at the bed: do the eyes open on their own (4 points), are the answers right (5), and does the patient move when asked (6). So 15 is the best value. It does not say that the brain is healthy. A bleed, a tumor or a closed artery can sit there while the score is still 15. Its worth lies in the comparison: write the time beside it. If it is 13 an hour later, something has happened, and everybody has to know.
 
-=== /coma score/i | sim: all | if: gcs > 12 && gcs < 15 | name: The coma score, {gcs} of 15
+=== /coma scale/i | sim: all | if: gcs > 12 && gcs < 15 | name: Glasgow Coma Scale (GCS): {gcs} of 15
 why: It adds up three things that anybody can check at the bed: do the eyes open (1 to 4 points), are the answers right (1 to 5), and does the patient move when asked (1 to 6). Here one or two points are missing, mostly because the eyes open only to a voice or the answers are mixed up. That sounds like little, but a healthy person never has less than 15. Say which part is missing, not only the sum. And count again every hour, because the way down matters more than the number.
 
-=== /coma score/i | sim: all | if: gcs > 8 && gcs < 13 | name: The coma score, {gcs} of 15
+=== /coma scale/i | sim: all | if: gcs > 8 && gcs < 13 | name: Glasgow Coma Scale (GCS): {gcs} of 15
 why: It adds up three things: do the eyes open (1 to 4 points), are the answers right (1 to 5), and does the patient move when asked (1 to 6). Between 9 and 12 the patient still reacts, but hardly anything can be relied on, neither the answers nor the swallowing. This is the middle zone from which it can go quickly in either direction. So the patient is never left alone for a scan, suction and a mask are ready, and the score is counted again every few minutes to every hour.
 
-=== /coma score/i | sim: all | if: gcs < 9 | name: The coma score, {gcs} of 15
+=== /coma scale/i | sim: all | if: gcs < 9 | name: Glasgow Coma Scale (GCS): {gcs} of 15
 why: It adds up three things: do the eyes open (1 to 4 points), are there words (1 to 5), and how does the patient move (1 to 6). The lowest total is 3, because each part gives at least 1 point. At 8 or less the eyes stay closed, no word makes sense and no request is followed. That is a coma. The tongue falls back, the cough is weak, and vomit can run into the lungs. That is why a breathing tube is considered at once. Of the three parts, the movement says the most about the outlook.
 
-=== /stroke score/i | if: nih == 0 | name: The stroke score, {nih} of 42
+=== /stroke scale/i | if: nih == 0 | name: NIH Stroke Scale (NIHSS): {nih} of 42
 why: Eleven things were checked in a fixed order, such as gaze, face, arms, legs, feeling and speech, and nothing was missing. That is good news for this moment, and only for this moment. The score is blind for dizziness, for double vision, for a weak hand and for walking, so let the patient get up and take some steps. If there were signs an hour ago, they were a warning, and the cause is looked for today and not next week.
 
-=== /stroke score/i | if: nih > 0 && nih < 6 | name: The stroke score, {nih} of 42
+=== /stroke scale/i | if: nih > 0 && nih < 6 | name: NIH Stroke Scale (NIHSS): {nih} of 42
 why: Eleven things are checked in a fixed order, such as gaze, face, arms, legs, feeling and speech, and every loss gives points. 0 is normal, and up to about 5 counts as a small stroke. But "small" is only the sum. Somebody who cannot read, see to one side or use the writing hand has lost a working life with 2 or 3 points. So the question is not only "how many points?" but "what can this person no longer do?" A stroke at the back of the brain can even be deadly with 2 points, because dizziness and walking hardly count.
 
-=== /stroke score/i | if: nih > 5 && nih < 16 | name: The stroke score, {nih} of 42
+=== /stroke scale/i | if: nih > 5 && nih < 16 | name: NIH Stroke Scale (NIHSS): {nih} of 42
 why: Eleven things are checked in a fixed order, such as gaze, face, arms, legs, feeling and speech, and every loss gives points. From about 6 or 7 on it is likely that a large artery is closed. But in a study of 1,085 patients at least 1 in 5 closed arteries hid behind a lower score [nih16]. So nobody relies on the number alone, and the arteries are scanned. Later the same number shows whether the treatment works: 4 points less within a day is a clear success, 4 points more is an alarm.
 
-=== /stroke score/i | if: nih > 15 | name: The stroke score, {nih} of 42
+=== /stroke scale/i | if: nih > 15 | name: NIH Stroke Scale (NIHSS): {nih} of 42
 why: Eleven things are checked in a fixed order, such as gaze, face, arms, legs, feeling and speech, and every loss gives points. More than 15 is a severe stroke. A tiny artery cannot take away so much at once, so a large artery must be closed until the scan shows something else. Two dangers follow from the number. Without blood flow the loss will stay. And in the next days the dead part can swell so much that it presses on the healthy brain. So everything is done at the same time: the scan, the drug, and the call to the team that pulls out clots.
 
 # Eyes
 === /eyes? (are |is |were )?(turned|forced|pulled|look|looks|drawn|drift|fixed|pushed|deviat)\w*( hard| both| always| strongly| all the way)?( to| toward)? the (left|right)/i | name: Both eyes are turned to one side
-why: Each half of the brain pushes both eyes toward the other side, like two people leaning against a door from both sides. When one half fails, the other pushes alone, and the eyes turn toward the damaged side. So in a large stroke the patient "looks at the stroke" and away from the weak arm. Of all points in the stroke score this one speaks most strongly for a closed large artery [nih16]. A seizure does the opposite: the irritated half pushes too hard, and the eyes turn away from it.
+why: Each half of the brain pushes both eyes toward the other side, like two people leaning against a door from both sides. When one half fails, the other pushes alone, and the eyes turn toward the damaged side. So in a large stroke the patient "looks at the stroke" and away from the weak arm. Of all points in the NIH Stroke Scale (NIHSS) score this one speaks most strongly for a closed large artery [nih16]. A seizure does the opposite: the irritated half pushes too hard, and the eyes turn away from it.
 ask: A patient cannot move the left arm and leg. Both eyes are turned to the right. Where is the damage most likely?
 + In the right half of the brain || The eyes turn toward the damaged side, because only the healthy half still pushes. The weak limbs lie on the other side, because the nerve path for movement crosses over.
 - In the left half of the brain || Then the right arm and leg would be weak, and the eyes would turn to the other side.
@@ -77,7 +77,7 @@ why: A fine nerve widens the pupil and holds up the lid. It takes a strange deto
 why: The nerve that lifts the lid is the same one that moves the eye and makes the pupil small. If the lid hangs and the pupil is wide, something is pressing on this nerve: an aneurysm or a swollen brain. If the pupil is normal and the lid gets heavier during the day, the connection between nerve and muscle tires out.
 
 === /swollen optic nerves?|papilledema|optic nerves? (is|are) swollen/i | name: Swollen optic nerves at the back of the eye
-why: The optic nerve is wrapped in the same skin and the same fluid as the brain. When the pressure in the skull stays high for hours to days, it pushes along this sleeve into the eye, and the head of the nerve swells. It is a look at the pressure through a window. If it lasts for weeks, the nerve dies, and the patient goes blind. A normal look does not rule out a pressure that has risen just now.
+why: The optic nerve is wrapped in the same skin and the same fluid as the brain. When the intracranial pressure (ICP) stays high for hours to days, it pushes along this sleeve into the eye, and the head of the nerve swells. It is a look at the pressure through a window. If it lasts for weeks, the nerve dies, and the patient goes blind. A normal look does not rule out a pressure that has risen just now.
 
 # Speech
 === /does not speak (and|or)[^.]*(follow|understand)|neither speaks|makes no sense and/i | not: /does not open/i | name: No words, and no understanding
@@ -145,7 +145,7 @@ ask: The right hand overshoots every target, but it is strong. Where is the dama
 
 # Waking and behavior
 === /opens (her|his) eyes (only )?(when (spoken|she is spoken|he is spoken|shaken|she feels|he feels)|to (her|his) name)|drowsy|falls asleep|hard to wake|sleepy|sleepier|whimpers and hardly moves/i | name: The patient is hard to wake
-why: To be awake, we need a net of nerve cells in the brainstem and at least one working half of the brain. A small stroke on one side makes nobody sleepy. So sleepiness has other reasons: pressure in the skull, damage on both sides or in the brainstem, a seizure without shaking, or something in the blood such as low sugar, carbon dioxide, alcohol or drugs. Of all signs it is the one that must not be explained away with "it is late".
+why: To be awake, we need a net of nerve cells in the brainstem and at least one working half of the brain. A small stroke on one side makes nobody sleepy. So sleepiness has other reasons: intracranial pressure (ICP), damage on both sides or in the brainstem, a seizure without shaking, or something in the blood such as low sugar, carbon dioxide, alcohol or drugs. Of all signs it is the one that must not be explained away with "it is late".
 ask: A patient with a small stroke on one side was awake this morning. Now it takes a loud voice to wake the patient. What does this mean?
 + Something new has been added, and it has to be found now || A small stroke on one side does not make anybody sleepy. Swelling, a bleed, low sugar, a seizure or a drug can be behind it.
 - That is normal after a stroke || Tiredness is common, but somebody who can hardly be woken is more than tired.
@@ -159,7 +159,7 @@ why: The patient does not open the eyes, does not speak and does not follow a re
 why: A healthy brain would push the painful hand away. If the large brain is cut off, deeper centers take over, and the arms bend stiffly toward the chest while the legs stretch. The damage then lies above the middle of the brainstem. If the arms stretch out as well, it has moved farther down, and that is a bad sign. Say what you see: "bends the right arm to pain" helps the next person more than a word in Latin.
 
 === /stretch out (stiffly)?|stretches (his|her) arms|makes (his|her) arms stretch|arms and legs (stretch|straighten)|all four limbs are stiff|extends/i | name: The arms stretch out stiffly
-why: This is the answer of a brainstem that has lost its connection to everything above it. Without the braking signals from the brain, the muscles that hold us upright pull with full force. It shows that the pressure or the damage has reached the brainstem. If it is new, treat the pressure in the skull now and call the surgeon.
+why: This is the answer of a brainstem that has lost its connection to everything above it. Without the braking signals from the brain, the muscles that hold us upright pull with full force. It shows that the pressure or the damage has reached the brainstem. If it is new, treat the intracranial pressure (ICP) now and call the surgeon.
 
 === /confus|does not know (where|the day|what)|mixes up (day|the day)|uncertain where|disoriented|wrong(ly)? answers|slowly and wrongly|answers? (slowly|with a delay)|gives slow answers|makes no sense\./i | not: /fluently|invented|wrong words|uses wrong/i | name: Confusion or slow answers
 why: Thinking clearly needs the whole brain and a clean blood supply. So confusion rarely shows a place. It shows that something disturbs everything: infection, low oxygen, sodium or sugar, a drug or its withdrawal, pressure, pain, a full bladder. The heart of it is attention. Ask for the months backward. In an old person it is often the first and only sign of a serious illness.
@@ -175,7 +175,7 @@ why: The brain makes its own pictures when it is short of the calming signals or
 
 # Head, neck, whole body
 === /worst (headache|pain)|thunderclap|like a (blow|clap|bolt)|within (a second|seconds)[^.]*head|headache[^.]*(within (a|one) (second|minute)|struck|exploded)/i | name: A headache that is at its worst within a minute
-why: Most headaches need half an hour or more to build up. Blood that shoots out of a burst aneurysm raises the pressure in the skull within seconds, and that is how fast the pain comes. The time from zero to the maximum is more important than how bad it is. Ask: "How many seconds until it was at its worst?" A CT in the first 6 hours finds nearly all such bleeds [sah23]. Later a sample of the fluid from the back may be needed.
+why: Most headaches need half an hour or more to build up. Blood that shoots out of a burst aneurysm raises the intracranial pressure (ICP) within seconds, and that is how fast the pain comes. The time from zero to the maximum is more important than how bad it is. Ask: "How many seconds until it was at its worst?" A CT in the first 6 hours finds nearly all such bleeds [sah23]. Later a sample of the fluid from the back may be needed.
 ask: Which question separates a dangerous headache from a harmless one best?
 + "How long did it take until it was at its worst?" || A bleed reaches the peak within seconds to a minute. Migraine and tension headache climb slowly.
 - "On a scale of 0 to 10, how bad is it?" || Migraine gets a 10 as well. The number does not show how the pain began.
@@ -235,7 +235,7 @@ why: One calf thicker than the other can hide a clot in a deep vein. Such a clot
 === /(tongue|lips?|face) (is|are|swells?|has)[^.]{0,20}(swollen|swell|thick)|swollen (tongue|lips?)/i | name: A swollen tongue or lip
 why: The clot-dissolving drug and ACE inhibitors, tablets for blood pressure, both raise bradykinin. This substance makes vessels leaky, and fluid collects in soft tissue such as tongue and lips. It is not an allergy, there is no itching, and allergy drugs hardly work. The danger is the airway. Look into the mouth every 15 minutes, and call for help before the voice changes.
 
-=== /exam is (completely )?normal(?! (apart|between))|no complaints|exam is normal between|(strength|speech|vision) (is|are) normal, and (his|her) stroke score/i | not: /rest of (her|his) exam/i | name: A normal exam
+=== /exam is (completely )?normal(?! (apart|between))|no complaints|exam is normal between|(strength|speech|vision) (is|are) normal, and (his|her) NIH stroke scale/i | not: /rest of (her|his) exam/i | name: A normal exam
 why: Here the story is the finding. Between two warning strokes, after a headache like a clap of thunder or with an aneurysm that has not burst, the patient can be completely healthy during the exam. A normal exam says: at this moment every area of the brain gets enough blood. It does not say why something happened an hour ago, and it does not say that it will not happen again tonight.
 
 # What the scan shows
@@ -257,7 +257,7 @@ why: An artery runs in a groove on the inner side of the temple bone. If the bon
 why: The large arteries of the brain lie outside, in the fluid between the folds. If a bubble on one of them bursts, or if a blow tears small vessels, blood spreads in this fluid and draws the grooves in white on the CT. After a blow it is usually a thin layer on the surface. After a burst bubble it is thick and lies at the base of the brain, and the more there is, the higher the risk that the arteries tighten a few days later [sah23]. So the place of the blood is a hint at where it comes from.
 
 === /broken into (the|its|it)\b|in the fluid spaces|in its fluid spaces|blood in (its|the) (fluid spaces|chambers|ventricles)/i | name: Blood in the fluid chambers
-why: The brain makes its fluid in chambers inside it, and the fluid leaves through channels as thin as a pencil lead. A clot there works like a plug. Fluid backs up, the chambers swell, and the patient gets sleepier within hours. So blood in the chambers means: look at the coma score every hour, and have the drain ready.
+why: The brain makes its fluid in chambers inside it, and the fluid leaves through channels as thin as a pencil lead. A clot there works like a plug. Fluid backs up, the chambers swell, and the patient gets sleepier within hours. So blood in the chambers means: look at the Glasgow Coma Scale (GCS) score every hour, and have the drain ready.
 
 === /middle of the brain is pushed|pushed (over|to the other side|across)|shift of|midline shift|shifted/i | not: /away from the gap/i | name: The middle of the brain is pushed over
 why: A thin wall divides the brain into two halves. It should stand exactly in the middle. If it is pushed to one side, something on the other side needs more room than there is: a clot, swelling, a tumor. From about 5 mm on, the danger is real, and surgeons plan an operation for many bleeds of this size [sdh06]. The brain begins to slide down beside the brainstem, and there the switches for waking and breathing are.
@@ -434,7 +434,7 @@ why: One narrow artery can only harm its own area. If areas of different arterie
 why: The arteries of the brain form a ring at its base. If one supply closes slowly, the others have time to widen and take over. So a large artery can be closed completely while the patient walks and talks. But this detour depends on the blood pressure. If the pressure drops, after a tablet or while standing up quickly, the area at the end of the detour runs dry. So nobody lowers the pressure in the first days without a strong reason.
 
 === /scan of the veins|clot in a single vein|clots? in the deep veins|vein along the top of the brain is clotted|clot in the large vein/i | name: A clot in a vein of the brain
-why: The veins are the drain. If the drain is blocked, the blood backs up in front of it. Water is pressed into the tissue, small vessels burst, and the pressure in the skull rises. That explains the headache, the seizures, and signs that come and go over days. It sounds strange, but a blood thinner is given even when the scan shows some blood, because the bleeding comes from the blockage.
+why: The veins are the drain. If the drain is blocked, the blood backs up in front of it. Water is pressed into the tissue, small vessels burst, and the intracranial pressure (ICP) rises. That explains the headache, the seizures, and signs that come and go over days. It sounds strange, but a blood thinner is given even when the scan shows some blood, because the bleeding comes from the blockage.
 ask: The scan shows a clot in a brain vein and some blood in the tissue in front of it. Why is a blood thinner still given?
 + The blockage makes the blood back up and leak, so the clot has to stop growing || If the drain opens again, the pressure in the small vessels falls, and the leaking stops.
 - The blood on the scan is old and does no harm || It is fresh. The reason to treat is another one.

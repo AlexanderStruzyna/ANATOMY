@@ -5,21 +5,21 @@
 why: A small artery deep in the brain has torn. Blood runs into the tissue, and nothing holds it back except the clot that is just forming. In the first hours the bleed often goes on: the pressure from inside keeps the hole open and tears small neighbors. Less pressure means less blood through the hole, and the clot gets time to close it. But the brain around the bleed also needs blood. So the pressure is brought down into a narrow range, quickly and without a sudden drop.
 how: Measure on both arms, then every 5 minutes. An arterial line helps when the drip has to be changed often.
 how: Use a drug that starts and stops within minutes: nicardipine 5 mg an hour, turned up by 2.5 mg every 5 to 15 minutes, or clevidipine. Labetalol 10 to 20 mg as a push until the drip is ready.
-how: Aim at an upper number of 130 to 140 within the first hour, and hold it there for at least 24 hours without ups and downs.
+how: Aim at a systolic pressure (the upper number) of 130 to 140 mmHg within the first hour, and hold it there for at least 24 hours without ups and downs.
 how: Treat what drives it up at the same time: pain, a full bladder, vomiting, a tube in the throat without sleep medicine.
 how: Do the other three things of the first hour as well: undo blood thinners, keep the sugar under 180, treat fever.
-how: Check coma score, pupils and strength every 15 minutes. A new CT when anything gets worse, otherwise after 6 to 24 hours.
+how: Check Glasgow Coma Scale (GCS) score, pupils and strength every 15 minutes. A new CT when anything gets worse, otherwise after 6 to 24 hours.
 pt: sbp > 220 => <b>Blood pressure {bp}:</b> very high. Bring it down with a drip step by step, not in one fall. A sudden drop of more than 60 to 70 can harm the kidneys and the brain.
 pt: sbp >= 150 && sbp <= 220 => <b>Blood pressure {bp}:</b> this is the range in which quick treatment to 130 to 140 has been tested, and it is safe.
 pt: sbp < 150 => <b>Blood pressure {bp}:</b> already close to the goal. Hold it there and watch for a rise when the patient is moved or in pain.
-pt: gcs <= 8 => <b>Coma score {gcs}:</b> the pressure in the skull may be high. Then too low a blood pressure starves the brain. Think of the pressure that is left for the brain, not only of the upper number.
-num: 130 to 140 mmHg | The goal for the upper number, reached within one hour. | Bleeds grow mostly in the first hours, so treating late misses the point. | ich26
+pt: gcs <= 8 => <b>Glasgow Coma Scale (GCS) score {gcs}:</b> the intracranial pressure (ICP) may be high. Then too low a blood pressure starves the brain. Think of the cerebral perfusion pressure (CPP), which is the mean arterial pressure minus the ICP, and not only of the systolic pressure (the upper number).
+num: 130 to 140 mmHg | The goal for the systolic pressure, reached within one hour. | Bleeds grow mostly in the first hours, so treating late misses the point. | ich26
 num: 26 of 100 | bleeds had grown clearly after one single hour, and 38 of 100 after 20 hours. | Every bleed that grows makes the outcome worse. In this hour you can still change something. | growth97
 num: 110 to 139 was not better | than 140 to 179 in a trial that lowered the pressure very hard. | But kidney damage was more frequent: 9 instead of 4 of 100. Lower than 130 brings no gain and does harm. | atach16
 num: 4 things in 1 hour | Pressure, sugar, fever and blood thinners, all treated together by a fixed list. | In a trial with 7,000 patients this lowered the odds of a bad outcome by 14%. None of the four alone had shown it so clearly. | bundle23
 err: Lowering the pressure in jumps | Up and down is worse for the brain than a value that is a little too high. | Turn the drip in small steps, and measure every 5 minutes until the value is steady.
 err: Treating it like a stroke from a clot | There a high pressure helps and is left alone. Here it feeds the bleed. | The CT decides: blood on it means lower now, no blood means hold back.
-err: Forgetting to stop | After the goal is reached, the drip goes on, and the pressure slides to 110. | Turn the drip down when the upper number comes under 135, and write the lower limit beside the upper one.
+err: Forgetting to stop | After the goal is reached, the drip goes on, and the pressure slides to 110. | Turn the drip down when the systolic pressure comes under 135 mmHg, and write the lower limit beside the upper one.
 ask: One hour ago a brain bleed was found. The pressure was 205/110 and is now 136/78 with the drip running. A colleague wants to bring it to 115 "to be on the safe side". What do you say?
 + Hold it here: 130 to 140 is the goal || Under 130 the bleed does not stop any better. In the trial that tried it, more patients had kidney damage, and nobody did better.
 - Yes, the lower the pressure, the less it bleeds || That sounds logical, but it was tested in 1,000 patients and was not true. The brain and the kidneys also live on this pressure.
@@ -62,8 +62,8 @@ how: Call the neurosurgeon on the day of the bleed, also when the patient is sti
 how: Check every 15 to 30 minutes: is the patient sleepier, do both eyes still turn to both sides, is the breathing regular?
 how: Undo blood thinners and lower the pressure on the way to the operating room.
 how: If the fluid is backed up, a drain is placed together with the operation, not instead of it.
-pt: gcs <= 13 => <b>Coma score {gcs}:</b> already sleepier. In a bleed in this place that is a reason to operate now.
-pt: gcs >= 14 => <b>Coma score {gcs}:</b> awake now. That can change within minutes. The size of the clot decides, not how well the patient speaks.
+pt: gcs <= 13 => <b>Glasgow Coma Scale (GCS) score {gcs}:</b> already sleepier. In a bleed in this place that is a reason to operate now.
+pt: gcs >= 14 => <b>Glasgow Coma Scale (GCS) score {gcs}:</b> awake now. That can change within minutes. The size of the clot decides, not how well the patient speaks.
 num: 15 mL | The size above which the operation clearly saves lives: 75 instead of 45 of 100 patients were alive after 3 months. | That is only three teaspoons. In this narrow space it is a lot. | cereb19
 num: 12 mL or less | Here fewer patients did well after an operation: 31 instead of 62 of 100. | A small clot is taken up by the body. Then the operation would do more harm than the bleed. | cereb19
 err: Being calmed because arms and legs are strong | The cerebellum steers balance and does not make weakness. The patient vomits, sways and has a headache. | Look for swaying, eyes that jerk, and above all for growing sleepiness.
@@ -90,25 +90,25 @@ err: Waiting several days | The clot turns to jelly and swells, and the tissue a
 
 # A burst aneurysm: before it is closed
 === /^SBP below 160|SBP under 160/i | sim: brain-sim | name: the blood pressure before the aneurysm is closed
-why: An aneurysm is a thin-walled bubble on an artery of the brain. It has burst, and a clot no thicker than a scab holds the hole shut. Each jump of the blood pressure pulls at it. If it tears off, the second bleed is usually worse than the first. The only safe way is to close the bubble. Until then the pressure is kept from jumping. But after such a bleed the pressure in the skull is often high, and the brain needs a good flow. So it must not be too low either.
+why: An aneurysm is a thin-walled bubble on an artery of the brain. It has burst, and a clot no thicker than a scab holds the hole shut. Each jump of the blood pressure pulls at it. If it tears off, the second bleed is usually worse than the first. The only safe way is to close the bubble. Until then the pressure is kept from jumping. But after such a bleed the intracranial pressure (ICP) is often high, and the brain needs a good flow. So it must not be too low either.
 how: Arterial line, and a drip that can be changed within minutes: nicardipine or clevidipine.
-how: Keep the upper number under 160 and the mean pressure over 65. If there is a probe in the skull, look at the pressure that is left for the brain.
+how: Keep the systolic pressure (the upper number) under 160 mmHg and the mean arterial pressure (MAP) over 65 mmHg. If there is a probe in the skull, look at the cerebral perfusion pressure (CPP), which is the MAP minus the intracranial pressure.
 how: Treat pain, nausea, constipation and fear. Each of them can lift the pressure by 30 within seconds.
 how: A quiet, dim room, few visitors, no straining. Raise the head of the bed to 30 degrees.
 how: Hurry with the main thing: the aneurysm should be closed within 24 hours.
 pt: sbp >= 160 => <b>Blood pressure {bp}:</b> too high for a wound that is held by a scab. First pain and nausea, then the drip.
 pt: sbp < 160 && sbp >= 110 => <b>Blood pressure {bp}:</b> in the range. Keep it there, also during transport and when the tube is placed.
 pt: sbp < 110 => <b>Blood pressure {bp}:</b> too low rather than too high. The brain may get too little. Look for the reason: a stunned heart, too little fluid, or the drugs.
-num: 160 mmHg | The upper number should stay under it until the aneurysm is closed. | In studies fewer aneurysms bled again under this limit. There is no trial that drew lots, so it is a sensible limit and not a proven one. | sbpclose24 sahicm24
+num: 160 mmHg | The systolic pressure should stay under it until the aneurysm is closed. | In studies fewer aneurysms bled again under this limit. There is no trial that drew lots, so it is a sensible limit and not a proven one. | sbpclose24 sahicm24
 num: 3 to 6 of 100 | aneurysms bleed again within the first 24 hours. | The risk is highest in the first hours. This is why nobody waits for Monday. | sahicm24
 num: 24 to 72 hours | The time in which the aneurysm should be closed, better earlier than later. | After that the days begin in which the arteries narrow, and then a higher pressure is needed. With an open aneurysm that would be dangerous. | sahicm24
-err: Pushing the pressure down to 110 | With a high pressure in the skull too little blood reaches the brain, and a stroke follows the bleed. | Under 160, and not much lower than 120.
+err: Pushing the systolic pressure down to 110 mmHg | With a high intracranial pressure (ICP) too little blood reaches the brain, and a stroke follows the bleed. | Under 160, and not much lower than 120.
 err: Treating a high pressure without asking about pain | "The worst headache of my life" is a strong pain. It drives the pressure up, and the drip has to fight it. | Acetaminophen and small doses of an opioid first. Check whether the patient can still be woken well.
 err: Keeping the limit after the aneurysm has been closed | Then the danger changes: the arteries narrow, and the brain needs more pressure. | Write a new goal on the day the aneurysm is closed.
 ask: A woman with a burst aneurysm waits for its closure in two hours. She vomits, holds her head, and the pressure is 188/96. What do you do first?
 + Treat pain and nausea, and start the drip for the pressure at the same time || Pain and vomiting are lifting the pressure this very minute, and straining alone can tear the scab. The drip brings it safely under 160.
 - Wait: in two hours the aneurysm will be closed, and that solves it || In exactly these hours the risk of a second bleed is highest. Many patients do not survive it.
-- Bring the upper number down to 100 as fast as you can, to stop all bleeding || The brain is under pressure and needs flow. At 100 parts of it could die, although nothing bleeds.
+- Bring the systolic pressure (the upper number) down to 100 mmHg as fast as you can, to stop all bleeding || The brain is under pressure and needs flow. At 100 parts of it could die, although nothing bleeds.
 - Give a strong drug for sleep, so that she lies still until the procedure || Then nobody notices when she gets sleepier because of the bleed or the backed-up fluid. She needs pain relief that still lets her answer questions.
 
 === /coiling/i | sim: brain-sim | name: closing an aneurysm from inside with coils
@@ -129,10 +129,10 @@ err: Skipping the pictures after 6 months | An aneurysm that fills again makes n
 === /clipping/i | sim: brain-sim | name: closing an aneurysm from outside with a clip
 why: The surgeon opens the skull, follows the arteries between the folds of the brain, and sets a tiny metal clip across the neck of the bubble, like a clothes-pin. From then on no blood gets in. The brain has to be touched on the way, and that is the price. In return the closure is seen with the eye and usually holds for life. A clip is chosen when the bubble has a wide neck, when it sits on the middle artery of the brain near the surface, or when a large clot has to come out anyway.
 how: Operate within 24 to 72 hours, before the days on which the arteries narrow.
-how: Lower the pressure in the skull before opening: head up, fluid let out through a drain, sometimes mannitol.
+how: Lower the intracranial pressure (ICP) before opening: head up, fluid let out through a drain, sometimes mannitol.
 how: The surgeon may close the artery for a few minutes with a temporary clip. In this time the blood pressure is raised, so that the brain is fed by detours.
 how: At the end a dye or a small ultrasound shows that the bubble is empty and that the arteries beside it still flow.
-how: Afterward: coma score, face, arm and leg every hour. A new weakness can mean that a small artery has been caught.
+how: Afterward: Glasgow Coma Scale (GCS) score, face, arm and leg every hour. A new weakness can mean that a small artery has been caught.
 num: 4 instead of 17 of 100 | patients needed a second treatment after a clip, compared with coils. | A clip holds more surely. This counts most in young people who still have many years ahead. | isatre07
 num: 31 instead of 24 of 100 | patients were dead or dependent on help after one year with a clip, compared with coils. | When both ways are possible, coils are the gentler start. | isat05
 err: Seeing clip and coils as a question of taste | The shape of the neck, the place and a large clot decide. | A surgeon and a catheter specialist look at the pictures together before anything is done.
@@ -190,7 +190,7 @@ err: Forgetting it when the patient gets up | The height changes, and the fluid 
 why: Between day 4 and day 14 after the bleed the arteries of the brain can narrow. Behind the narrow place the pressure is low, and the brain there gets just enough blood to live, but not enough to work. The patient becomes sleepy, or an arm gets weak. If the pressure in front of the narrow place rises, more blood gets through. The weakness can disappear within the hour, and you can see at the bed whether it works. It is only possible when the aneurysm has been closed.
 how: First look for other reasons for the change: sodium, sugar, fever, a seizure, backed-up fluid. CT at once.
 how: Make sure that the patient is not dry. Normal saline, not large amounts of extra fluid.
-how: Start norepinephrine and raise the upper number in steps of about 20, and examine the patient after each step.
+how: Start norepinephrine and raise the systolic pressure (the upper number) in steps of about 20, and examine the patient after each step.
 how: Stop at the lowest pressure at which the weakness is gone. Most teams do not go over 200 to 220.
 how: Watch the heart: EKG, chest X-ray, urine. If nothing gets better within an hour, the patient belongs in the catheter room.
 pt: is(/heart failure|takotsubo|stunned|ejection/i) => <b>The heart is weak.</b> A high pressure makes it work against more. Echo first, and think earlier of opening the artery with a catheter.
