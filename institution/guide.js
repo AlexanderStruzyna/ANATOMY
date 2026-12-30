@@ -154,7 +154,11 @@ window.GuideCase = (() => {
   const meet = C => ({ tag: null, title: 'Meet your patient', html: '', li: null, pt: { who: C.pt[0][0].toUpperCase() + C.pt[0].slice(1), parts: [['What happened', C.pt[1]], ['Medical history', C.pt[2]], ['At the bedside', C.pt[3]]], say: C.pt[4] } });
 
   /** Measurements that patients/*.txt gives for this patient (the line "@ hr 124, bp 84/52") stand in for those the simulator starts with. */
-  const measured = C => { const s = C.steps.find(s => s.kind === 'patient') || C.steps[0]; if (C.pt?.[5] && s) s.vit = { ...s.vit, ...C.pt[5] }; };
+  const measured = C => { const s = C.steps.find(s => s.kind === 'patient') || C.steps[0], m = C.pt?.[7]; if (!m || !s) return;
+    // A simulator that has no numbers of its own for a patient repeats the ones it starts with on later pages: before the treatment the patient's own stand there too, afterwards none.
+    const was = s.vit, two = b => String(b || '').split('/').map(Number), near = v => v?.hr && v.bp && was?.hr && was.bp && Math.abs(v.hr - was.hr) < 4 && two(v.bp).every((x, i) => Math.abs(x - two(was.bp)[i]) < 5), other = was && ['hr', 'bp'].some(k => k in m && String(m[k]) !== String(was[k]));
+    if (other) for (const x of C.steps) if (x !== s && near(x.vit)) x.vit = ['patient', 'cause', 'organ', 'body', 'find', 'test'].includes(x.kind) ? { ...x.vit, ...m } : null;
+    s.vit = { ...was, ...m }; };
 
   // ---------- the lesson ----------
   function build(C) {
