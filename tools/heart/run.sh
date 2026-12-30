@@ -18,4 +18,4 @@ step python3 $H/b4.py                                      # light in the groove
 [ -n "$DRY" ] && { cmp heart0.bin $DRY && echo same; exit; }      # DRY=<heart0.bin of an earlier run>: only compare
 cp heart0.bin $R/heart/heart.bin; cp meta0.json $R/heart/meta.json; cd $R/tools
 node meshsort.mjs ../heart heart.bin $OLDPWD/outer0.bin ../heart/flow/outer.bin 0; STEP=0.001 node meshpack.mjs ../heart heart.bin
-echo "now: heart/heartbin.js = base64 of heart.mpk, and raise the numbers of heart.mpk, heart.bin, meta.json, outer.bin and heartnet.bin"
+echo "now: node ../packjs.mjs ../../heart heart.mpk heartbin.js; node borrow.mjs for the simulators that borrow this heart; and raise the numbers of heart.mpk, heart.bin, meta.json, outer.bin and heartnet.bin"

@@ -714,6 +714,7 @@ function renderGame() {
 // ---------------- monitor ----------------
 const mon = $('#mon'); const trace = []; let ph = 0, afT = 0, nextBeat = 0;
 (S.listeners.frame ||= []).unshift(dt => {               // (before the names: setting a font after they were written makes the browser work out all styles again)
+  C.heartBeat(dt, UI.vit?.hr || 76);
   const W = mon.clientWidth, H = mon.clientHeight, dpr = Math.min(2, devicePixelRatio); if (!W) return;
   if (mon.width !== Math.round(W * dpr) || mon.height !== Math.round(H * dpr)) { mon.width = Math.round(W * dpr); mon.height = Math.round(H * dpr); trace.length = 0; }
   const g = mon.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);

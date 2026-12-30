@@ -214,17 +214,17 @@ export async function load(onProgress) {
   if (!buf) {
     let res = null;
     try { res = await fetch('vasc.bin?v=3'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
-    if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
-      onProgress(0.2); const b64 = (await import('./vascbin.js?v=17')).default; onProgress(0.6);
-      const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-      res = new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')));
+    if (!res) {   // the same pack as text, for hosts that cannot serve .mpk or .bin files
+      onProgress(0.2); const b64 = (await import('./vascbin.js?v=18')).default; onProgress(0.6);
+      buf = await (await import('./meshpack.js?v=790')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+      if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
     }
-    const total = +res.headers.get('content-length') || 4355624;
-    if (res.body && res.body.getReader) {
+    const total = res && +res.headers.get('content-length') || 4355624;
+    if (res && res.body && res.body.getReader) {
       const rd = res.body.getReader(), chunks = []; let got = 0;
       for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; onProgress(Math.min(0.9, got / total)); }
       buf = new Uint8Array(got); let o = 0; for (const ch of chunks) { buf.set(ch, o); o += ch.length; } buf = buf.buffer;
-    } else buf = await res.arrayBuffer();
+    } else if (res) buf = await res.arrayBuffer();
   }
   const VJ = await (await fetch('vessels.json?v=4')).json();
   let off = 0;

@@ -195,6 +195,11 @@ export function shares(kind, I, k, rounds = 6) {
   for (let r = 0; r < rounds; r++) { const b = new Float32Array(n * k); for (let t = 0; t < I.length; t += 3) for (let q = 0; q < k; q++) { const x = I[t] * k + q, y = I[t + 1] * k + q, z = I[t + 2] * k + q, m = a[x] + a[y] + a[z]; b[x] += m; b[y] += m; b[z] += m; } for (let i = 0; i < n; i++) for (let q = 0; q < k; q++) b[i * k + q] /= 3 * (c[i] || 1); a = b; }
   return a;
 }
+// the cut wall for simulators that paint cut faces themselves (color in screen values; P: place in the heart simulator; wants their fbm and vn). The bundles of muscle run around the long axis: rings in a cut across it, grains in a cut along it
+export const CUT = `vec3 heartCut(vec3 P){
+  vec3 tip=vec3(4.741,-4.308,3.527), ax=normalize(vec3(0.228,-1.060,-0.138)-tip), r=P-tip; float h=dot(r,ax); vec3 w=r-ax*h, e=normalize(cross(ax,vec3(0.0,0.0,1.0))); float R=length(w), a=atan(dot(w,cross(ax,e)),dot(w,e));
+  vec3 s=vec3(cos(a),sin(a),0.0)*2.2; float turn=fbm(P*0.9)*3.0, f=fbm(vec3(s.xy*2.0,0.0)+vec3(0.0,0.0,R*11.0+turn)+vec3(h*9.0,0.0,h*4.0)), g=vn(vec3(s.xy*5.0,R*26.0+turn*2.0)+h*17.0), px=length(fwidth(P));
+  vec3 c=mix(vec3(0.43,0.125,0.105),vec3(0.62,0.25,0.195),smoothstep(0.28,0.72,f)); c=mix(c,vec3(0.70,0.42,0.34),0.5*smoothstep(0.66,0.80,g)*(1.0-smoothstep(0.02,0.07,px))); return c*(0.90+0.2*vn(P*2.1)); }`;
 let NOISE = null;
 export function ready(THREE, renderer) {                 // the net waits until the page has settled: from far away it cannot be seen anyway
   start(THREE); if (!NOISE) NOISE = window.Real3D && window.Real3D.noise ? window.Real3D.noise(THREE, renderer) : null;
@@ -222,10 +227,12 @@ const BEAT = `
 vec3 h3Beat(vec3 p, float v){ if(v < 0.001) return p; vec3 avc=${LV.avc}, apex=${LV.apex}, ax=normalize(avc-apex), r=p-apex, q=p; float s=dot(p-avc,${LV.avn}), fade=1.0-smoothstep(4.0,7.5,length(p-avc)), wV=(1.0-smoothstep(-0.6,0.8,s))*fade, h=dot(r,ax); vec3 rad=r-ax*h;
   float hn=clamp(h/length(avc-apex),0.0,1.0), th=v*wV*(0.16*(1.0-hn)-0.06*hn); vec3 rt=rad*cos(th)+cross(ax,rad)*sin(th); q += rt-rad; q -= v*wV*(rt*0.15 + ax*h*0.05); return q - ax*v*0.32*smoothstep(-0.6,0.9,s)*fade*(1.0-smoothstep(2.5,5.0,s)); }
 `;
+// Vessels on the far side of the heart are sunk into its wall. Where a cut takes the near side away one would look at them right through the cut wall: they step back along the line of sight, behind the wall
+const SUNK = ` if(hb.x > 0.25){ vec3 a = ${LV.avc}-${LV.apex}, u = h3P-${LV.apex}; u -= a*clamp(dot(u,a)/dot(a,a), 0.25, 0.85); transformed += normalize(transformed-cameraPosition+modelMatrix[3].xyz)*0.8*smoothstep(-0.05, -0.35, dot(normalize((modelViewMatrix*vec4(u,0.0)).xyz), -normalize((modelViewMatrix*vec4(transformed,1.0)).xyz))); }`;
 export function wear(sh, o) {
   Object.assign(sh.uniforms, U); if (NOISE) sh.uniforms.r3dNz = NOISE; const at = `vec3(${o.at.map(x => (+x).toFixed(4)).join(',')})`, P = o.beat ? `(h3Beat(position-${at}, ${o.beat})+${at})` : 'position';
   sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 hb, hc; varying vec4 vHb, vHc; varying vec3 h3P;' + (o.loss ? ' attribute float loss; varying float vLoss;' : '')).replace('void main() {', (o.beat ? BEAT : '') + 'void main() {')
-    .replace('#include <begin_vertex>', `#include <begin_vertex>\n h3P = position-${at}; vHb = hb; vHc = hc;${o.loss ? ' vLoss = loss;' : ''} vec3 h3Q = ${P}; ${o.move ? o.move.replace(/\bP\b/g, 'h3Q') : 'transformed = h3Q;'}`);
+    .replace('#include <begin_vertex>', `#include <begin_vertex>\n h3P = position-${at}; vHb = hb; vHc = hc;${o.loss ? ' vLoss = loss;' : ''} vec3 h3Q = ${P}; ${o.move ? o.move.replace(/\bP\b/g, 'h3Q') : 'transformed = h3Q;'}${o.cut ? SUNK : ''}`);
   const body = `#include <color_fragment>
     vec3 h3H = vec3(0.0), hax = normalize(${LV.avc}-${LV.apex}), hr = vOP-${LV.apex}, he = normalize(cross(hax, vec3(0.0,0.0,1.0))), h2 = cross(hax, he), pa = dFdx(vOP), pb = dFdy(vOP); float h3R = 1.0, h3So = 0.34, h3Li = 0.0, px = length(abs(pa)+abs(pb)), fk = 1.0-smoothstep(0.02,0.07,px);
     float hx = dot(hr,he), hy = dot(hr,h2), hs = max(length(hr), 0.05), hrr = max(length(vec2(hx,hy)), 0.05);      // the course of the muscle fibers, see heart/core.js
@@ -233,7 +240,7 @@ export function wear(sh, o) {
     if(vHb.x > 0.25){ vec4 vAw = vHb; float ao = vHb.w;
 ${VES(`(vHb.x > 0.75 ? ${COAT[1]} : ${COAT[0]})`, '0.08')}
       h3So = max(h3Fat, 0.7); }
-    else if(vHb.x > 0.1){ diffuseColor.rgb = mix(h3s(0.770,0.575,0.530), h3s(0.885,0.795,0.715), vn(vOP*3.0))*(0.35+0.65*vHb.w); h3So = 0.94; h3Li = 1.0; }
+    else if(vHb.x > 0.1){ diffuseColor.rgb = mix(h3s(0.700,0.480,0.440), h3s(0.830,0.700,0.610), 0.75*vn(vOP*3.0)+0.2*vn(vOP*11.0))*(0.30+0.65*vHb.w); h3So = 0.8; h3Li = 1.0; }
     else { float ao = vHb.w, w1 = vn(vOP*1.1), w4 = vn(vOP*4.0), n6 = vn(vOP*6.0), fat = vHb.y*0.2; vec4 cw = vHc/(vHc.x+vHc.y+vHc.z+vHc.w+1e-4); h3Li = gl_FrontFacing ? smoothstep(0.35, 0.65, vHb.z) : 1.0;
       if(h3Li < 0.99){
 ${OUTSIDE}

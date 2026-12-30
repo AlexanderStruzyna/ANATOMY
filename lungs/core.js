@@ -415,12 +415,11 @@ async function fetchBin(onProgress, expect) {
     if (res.ok && !/html|json|text/.test(ct)) { const buf = await readAll(res, onProgress, expect); if (buf.byteLength === expect) return buf; }
   } catch (e) { /* fall through to the packed copy */ }
   onProgress(0.25);
-  const b64 = (await import('./lungsbin.js?v=21')).default; onProgress(0.5);
+  const b64 = (await import('./lungsbin.js?v=22')).default; onProgress(0.5);
   const bin = atob(b64), raw = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) raw[i] = bin.charCodeAt(i);
-  if (typeof DecompressionStream === 'undefined') throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
-  const buf = await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); onProgress(1);
-  if (buf.byteLength !== expect) throw new Error('model data is incomplete (' + buf.byteLength + ' of ' + expect + ' bytes)');
+  const buf = await (await import('./meshpack.js?v=790')).unpackMesh(raw, null, expect); onProgress(1);
+  if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
   return buf;
 }
 async function readAll(res, onProgress, total) {

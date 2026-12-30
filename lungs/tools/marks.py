@@ -4,7 +4,7 @@
 #          draws a soft rounded groove there. Points deep between two lobes get 0 (they are only seen when a lobe is hidden).
 #   airways and vessels: how far the point is from the middle line of its tube in 0.01 cm, rounded to 0.05 (packs well). A slice draws them as open tubes with a wall of its own.
 #   cd lungs && python3 tools/marks.py && cd ../tools && node meshpack.mjs ../lungs lungs.bin
-# lungsbin.js (the copy for places that cannot fetch files) is written as well. Then raise the numbers of lungs.mpk, lungs.bin, lungsbin.js and meta.json
+# lungsbin.js (the copy for places that cannot fetch files) is made from the packed model (tools/packjs.mjs). Then raise the numbers of lungs.mpk, lungs.bin, lungsbin.js and meta.json
 # in core.js and index.html.
 import base64, gzip, json, os, sys
 import numpy as np
@@ -66,5 +66,5 @@ out = b''
 for p, q, I, A in P:
     for b in (q.tobytes(), I.tobytes(), A.tobytes()): out += b + b'\0' * (al(len(b)) - len(b))
 open(D + '/lungs.bin', 'wb').write(out); json.dump(meta, open(D + '/meta.json', 'w'), separators=(',', ':'), ensure_ascii=False)
-open(D + '/lungsbin.js', 'w').write('export default "' + base64.b64encode(gzip.compress(out, 9, mtime=0)).decode() + '";\n')
+print('now: cd tools; STEP=0.001 node meshpack.mjs ../lungs lungs.bin; node packjs.mjs ../lungs lungs.mpk lungsbin.js')
 print('lungs.bin', len(buf), '->', len(out))

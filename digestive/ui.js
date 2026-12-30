@@ -504,7 +504,7 @@ async function boot() {
   $('#load').style.display = 'none';
   initTimeline(UI, id => DEPTH[id]); Object.assign(UI, {caseFocus, caseTour, look, goView, VIEWS, DEV});
   buildTools(); renderExplore(); renderCaseList(); renderExam(); renderImages(); initTreat(UI);
-  C.on('frame', updLabels);
+  C.on('frame', updLabels); C.on('frame', dt => C.heartBeat(dt, UI.arrest ? 0 : vitNow.hr));
   const q = new URLSearchParams(location.search);
   if (q.get('case')) loadCase(q.get('case')); else { goView(q.get('view') || 'abd'); UI.setVitals(NORMAL); }
   if (q.get('tab')) selTab(q.get('tab'));
