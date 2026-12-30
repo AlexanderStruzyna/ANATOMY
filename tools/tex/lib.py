@@ -167,6 +167,43 @@ def walk(r, x, y, th, length, wander, step=4.0, pull=0.0):
     for i in range(m): a += w[i] - (a - th) * pull; t[i] = a
     return x + np.concatenate([[0], np.cumsum(np.cos(t) * step)]), y + np.concatenate([[0], np.cumsum(np.sin(t) * step)]), np.concatenate([t[:1], t])
 
+def colony(r, size, roots, gap, reach, step=0.2, jitter=0.35, tip=0.022, power=2.6):
+    """Trees that share a square (torus, side size) without touching: every tip grows toward the free places near it (space colonization, Runions 2005).
+    gap: distance between the last twigs. Returns lines (x, y, radius) in the unit of size; a root comes up out of the depth, so it starts thin."""
+    from scipy.spatial import cKDTree
+    wrap = lambda d: (d + size / 2) % size - size / 2
+    m = int(np.ceil(np.sqrt(roots))); P = [((i % m + r.random()) * size / m, (i // m + r.random()) * size / m) for i in range(m * m)]; P = [np.array(p) for p in P]; par = [-1] * len(P)
+    k = int(np.ceil(size / gap * 1.25)); g = np.stack(np.meshgrid(np.arange(k), np.arange(k)), -1).reshape(-1, 2); A = ((g + r.random(g.shape)) * size / k) % size
+    for it in range(400):
+        Q = np.array(P); d, i = cKDTree(Q % size, boxsize=size).query(A % size, distance_upper_bound=reach); keep = d > gap * 0.55; on = np.isfinite(d) & keep
+        if not on.any(): break
+        v = np.zeros_like(Q); np.add.at(v, i[on], wrap(A[on] - Q[i[on]]) / d[on][:, None]); G = np.unique(i[on]); new = 0
+        for j in G:
+            u = v[j]; l = np.hypot(*u)
+            if l < 0.2: u = r.normal(size=2); l = np.hypot(*u)
+            u = u / l + r.normal(size=2) * jitter; u /= np.hypot(*u); q = Q[j] + u * step
+            P.append(q); par.append(int(j)); new += 1
+        A = A[keep]
+        if len(P) > 40000: break
+    P = np.array(P); par = np.array(par); n = len(P); kids = [[] for _ in range(n)]
+    for i in range(n):
+        if par[i] >= 0: kids[par[i]].append(i)
+    w = np.zeros(n)
+    for i in range(n - 1, -1, -1): w[i] = tip ** power if not kids[i] else sum(w[j] for j in kids[i])
+    rad = w ** (1 / power); out = []
+    for i in range(n):
+        for j in kids[i]:
+            if par[i] >= 0 and len(kids[i]) == 1: continue
+            c = [i, j]
+            while len(kids[c[-1]]) == 1: c.append(kids[c[-1]][0])
+            X, Y = P[c].T; R = rad[c].copy(); R[0] = R[1]
+            if par[i] < 0: R *= np.clip(0.25 + np.arange(len(c)) * 0.25, 0, 1)
+            if not kids[c[-1]]: R *= np.clip(0.45 + (len(c) - 1 - np.arange(len(c))) * 0.2, 0, 1)
+            if len(c) > 3:
+                for a in (X, Y): a[1:-1] = a[1:-1] * 0.5 + (a[:-2] + a[2:]) * 0.25
+            out.append((X, Y, R))
+    return out
+
 def normal_from_height(h, strength):
     """tangent-space normal xy (encoded 0..1) from a periodic height picture; strength in pixels of slope"""
     gx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * 0.5 * strength

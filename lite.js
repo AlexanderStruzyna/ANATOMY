@@ -221,7 +221,7 @@
     r.render = function (sc, cam) {
       if (st.dry) return r.getRenderTarget() ? wet(st, _r, arguments) : undefined;
       if (st.skip) { st.skip = false; try { return _r.apply(r, arguments); } finally { st.skip = true; } }
-      if (!r.domElement.isConnected || r.getRenderTarget()) return _r.apply(r, arguments); eye(st, cam);
+      if (!r.domElement.isConnected || r.getRenderTarget()) return _r.apply(r, arguments); if (unseen(st)) { if (!st.away) st.away = [sc, cam]; return; } eye(st, cam);
       if (!on) {
         watch(st); if (!st.open) { st.open = true; st.last = [sc, cam]; st.t = now(); st.go = prep(st, sc, cam); if (st.go) st.n++; Promise.resolve().then(function () { st.open = false; }); }
         return st.go ? paint(st, arguments) : undefined;
@@ -272,6 +272,22 @@
   ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'].forEach(function (k) { addEventListener(k, finger, {capture: true, passive: true}); });
   addEventListener('click', function (e) { if (e.target && e.target.__3d && now() - dragT < 350) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 
+  // ---- 8. a model that nobody sees is not drawn (every device). A guided lesson can fill its frame with the picture of a step (class
+  // g-pic of the page) or with a molecule (g-mol, institution/drive.js). The body behind it, inside the part marked data-gs, is invisible
+  // then, but it went on costing as much as before. It is drawn again in the first picture after the class is gone.
+  var veil = false;
+  function unseen(st) {
+    if (!veil || st.n < 3) return false; if (st.veil == null) { var c = st.r.domElement; st.veil = !!(c.closest && c.closest('[data-gs]')); } return st.veil;
+  }
+  function veils() {
+    var c = document.documentElement.classList, v = c.contains('g-pic') || c.contains('g-mol'); if (v === veil) return; veil = v;
+    ALL.forEach(function (st) {
+      st.veil = null; if (v || !st.away) return; var a = st.away, n = st.n; st.away = null; st.force = true;      // views that only draw on demand would not notice
+      setTimeout(function () { if (st.n === n && st.single && !unseen(st) && st.r.domElement.isConnected) st.r.render(a[0], a[1]); }, 60);
+    });
+  }
+  try { new MutationObserver(veils).observe(document.documentElement, {attributes: true, attributeFilter: ['class']}); } catch (e) {}
+
   // ---- 7. repeating jobs wait while the model is being moved (every device). Some 25 small jobs look over the page again and again:
   // is this button covered, does that row fit, which case is open? Single ones take 5 to 40 ms on a phone, and each of those was a
   // hitch in the movement. A job that has taken longer than 1 ms now waits until the model stands still, then they run one by one
@@ -301,5 +317,6 @@
 
   var L = W.__lite = {drawn: 0, moving: moving, size: size, get on() { return on; }, soft: soft, gpu: name, pref: pref, all: ALL, start: start,
     ready: function (r, sc, cam) { return !r.__lite || prep(r.__lite, sc, cam); },   // for one-off pictures: false = ask again next frame
+    unseen: function (r) { return !!r.__lite && unseen(r.__lite); },              // hidden behind the picture of a lesson: nothing to prepare
     ok: function (r) { return !on || !r.__lite || !r.domElement.isConnected ? true : ask(r.__lite); }};
 })();
