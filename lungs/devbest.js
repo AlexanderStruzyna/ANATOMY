@@ -1,15 +1,15 @@
 // Device best view for the lungs simulator: a "🎯 Device view" chip appears whenever a tube, drain or line is in.
 // Tapping it frames the device with the anatomy needed to judge its position (ribs, carina, SVC, diaphragm...),
 // pins labels and runs moving beads (air, drainage, infusion). Uses the shared DevView overlay (devview.js).
-import * as C from './core.js?v=780';
-import {VS, LM, devGroups} from './path.js?v=780';
+import * as C from './core.js?v=800';
+import {VS, LM, devGroups} from './path.js?v=800';
 const {THREE, S} = C;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // what to show for each device: fit points, view direction, layers to switch on, labels and the moving beads
 const SPEC = {
   ett: pos => ({t:'Endotracheal tube', g:'ett-' + pos, dir:[0.55, 0.1, 1], lay:{ribs:true, medi:true},
-    note:pos === 'R' ? 'Too deep: in the right main bronchus, the left lung gets no air' : pos === 'high' ? 'Too high: cuff at the cords, leak and risk of falling out' : pos === 'eso' ? 'In the esophagus: no CO2 trace, stomach fills' : 'Tip 3–5 cm above the carina (T2–T4 on X-ray)',
+    note:pos === 'R' ? 'Too deep: in the right main bronchus, the left lung gets no air' : pos === 'high' ? 'Too high: cuff at the cords, leak and risk of falling out' : pos === 'eso' ? 'In the esophagus: no CO2 trace, stomach fills' : pos === 'out' ? 'Out of the windpipe: the tip lies above the vocal cords, no CO2 trace' : 'Tip 3–5 cm above the carina (T2–T4 on X-ray)',
     fit:() => [V(0.4, 33, 9), LM.carina, LM.hilum[0], LM.hilum[1]],
     lab:g => [['Mouth / teeth (21–23 cm mark)', V(0.4, 32, 9)], ['Vocal cords', V(LM.trTop.x, LM.trTop.y + 2.2, LM.trTop.z + 1)], ['Cuff', () => cuffOf(g)], ['Tube tip', () => g.userData.tip], ['Carina', LM.carina], ['Right main bronchus', LM.mainR], ['Left main bronchus', LM.mainL]],
     flow:'air'}),

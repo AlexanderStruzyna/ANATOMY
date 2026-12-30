@@ -7,10 +7,10 @@
 //   blood: pulmonary arteries carry dark blue blood out with every heartbeat, shared by perfusion (vq.js Q: clots and
 //          hypoxic vasoconstriction); pulmonary veins bring it back, red where the lobe is ventilated and purple where it
 //          is not (shunt).
-import * as C from './core.js?v=780';
-import {Sx} from './phys.js?v=780';
-import {VQ} from './vq.js?v=780';
-import {LOBES} from './path.js?v=780';
+import * as C from './core.js?v=800';
+import {Sx} from './phys.js?v=800';
+import {VQ} from './vq.js?v=800';
+import {LOBES} from './path.js?v=800';
 const THREE = C.THREE, U = C.U, S = C.S;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const F = {air:false, blood:false, ready:false, trees:null, pts:null, t:0, beat:0};
@@ -69,6 +69,8 @@ function place(P, i) {
   const rr = Math.min(r, 0.9) * 0.55;
   P.pos[3 * i] = x + P.off[3 * i] * rr; P.pos[3 * i + 1] = y + P.off[3 * i + 1] * rr; P.pos[3 * i + 2] = z + P.off[3 * i + 2] * rr; P.lc[i] = T.l[k];
 }
+// with a breathing tube in the picture (airview.js) no dot is shown where no air runs: beside the tube, or in the lung that it does not reach
+const seat = (P, i) => { place(P, i); if (F.hide && F.hide(P.lc[i], P.pos[3 * i], P.pos[3 * i + 1])) P.pos[3 * i + 1] = -999; };
 const setCol = (P, i, c, k = 1) => { P.col[3 * i] = c[0] * k; P.col[3 * i + 1] = c[1] * k; P.col[3 * i + 2] = c[2] * k; };
 function hide(P, i) { P.on[i] = 0; P.pos[3 * i + 1] = -999; }
 // move one particle by ds cm along its tree; returns false when it has left the tree (reached a tip or the root)
@@ -93,14 +95,14 @@ function stepAir(P, dt) {
       if (spawn > 0 && Math.random() < want) { spawn--;
         if (insp || (!exp && Math.random() < 0.5)) { P.dir[i] = 1; P.node[i] = T.kids[T.roots[0]][0] ?? T.roots[0]; P.u[i] = Math.random() * 0.5; setCol(P, i, AIR_IN); }
         else { const tp = pickTip(T, V); P.dir[i] = -1; P.node[i] = tp; P.u[i] = 1; P.lob[i] = T.l[tp]; setCol(P, i, AIR_OUT); }
-        P.on[i] = 1; place(P, i); }
+        P.on[i] = 1; seat(P, i); }
       continue;
     }
     // a dot keeps its direction for the whole breath phase: when the flow turns, it turns
     if (insp && P.dir[i] < 0) { P.dir[i] = 1; setCol(P, i, AIR_IN); } else if (exp && P.dir[i] > 0) { P.dir[i] = -1; setCol(P, i, AIR_OUT); }
     const lb = T.l[P.node[i]], vk = lb < 5 ? clamp(V[lb], 0.03, 1.3) : 1;
     if (!advance(P, i, v * dt * (0.55 + 0.45 * vk) * (0.7 + 0.6 * Math.abs(P.off[3 * i])), V)) { hide(P, i); continue; }
-    place(P, i);
+    seat(P, i);
   }
 }
 function stepBlood(PA, PV, dt) {

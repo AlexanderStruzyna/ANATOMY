@@ -154,7 +154,11 @@ window.GuideCase = (() => {
   const meet = C => ({ tag: null, title: 'Meet your patient', html: '', li: null, pt: { who: C.pt[0][0].toUpperCase() + C.pt[0].slice(1), parts: [['What happened', C.pt[1]], ['Medical history', C.pt[2]], ['At the bedside', C.pt[3]]], say: C.pt[4] } });
 
   /** Measurements that patients/*.txt gives for this patient (the line "@ hr 124, bp 84/52") stand in for those the simulator starts with. */
-  const measured = C => { const s = C.steps.find(s => s.kind === 'patient') || C.steps[0]; if (C.pt?.[5] && s) s.vit = { ...s.vit, ...C.pt[5] }; };
+  const measured = C => { const s = C.steps.find(s => s.kind === 'patient') || C.steps[0], m = C.pt?.[7]; if (!m || !s) return;
+    // A simulator that has no numbers of its own for a patient repeats the ones it starts with on later pages: before the treatment the patient's own stand there too, afterwards none.
+    const was = s.vit, two = b => String(b || '').split('/').map(Number), near = v => v?.hr && v.bp && was?.hr && was.bp && Math.abs(v.hr - was.hr) < 4 && two(v.bp).every((x, i) => Math.abs(x - two(was.bp)[i]) < 5), other = was && ['hr', 'bp'].some(k => k in m && String(m[k]) !== String(was[k]));
+    if (other) for (const x of C.steps) if (x !== s && near(x.vit)) x.vit = ['patient', 'cause', 'organ', 'body', 'find', 'test'].includes(x.kind) ? { ...x.vit, ...m } : null;
+    s.vit = { ...was, ...m }; };
 
   // ---------- the lesson ----------
   function build(C) {
@@ -275,14 +279,17 @@ window.GuideCase = (() => {
       const v = /^x:(\w+)\/([\w~-]+)$/.exec(x); if (v) { const X = window.LIVE[v[1]]; return [X.called?.(v[2]) || X.name, { x: v[1], n: v[2] }]; }
       const c = /^(.+)\/(\d+)(\+?)$/.exec(x); return [c[3] ? 'With treatment' : /^[ck]:/.test(x) ? 'Cutaway' : 'Close-up', { s: c[1], step: +c[2], ...(c[3] ? { tx: 1 } : {}) }]; };
     const pics = l => { if (!l?.length) return null; const v = l.flatMap(x => /^g\d+b$/.test(x) && !roomy() ? [x.slice(0, -1), x.slice(0, -1) + 'p'] : [x]).map(pic), seen = {}; for (const x of v) { seen[x[0]] = (seen[x[0]] || 0) + 1; } const n = {}; return v.map(([t, o]) => [seen[t] > 1 ? `${t} ${n[t] = (n[t] || 0) + 1}` : t, o]); };
-    let guest = null; const push = (s, stage) => { if (stage) { s.stage = stage; if (stage === 'Remember') guest = null; } if (guest) s.who = guest; out.push(s); };   // guest: a second patient, from the page that introduces him to the last chapter
+    const nth = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth']; let met = 0;
+    let guest = null; const push = (s, stage) => { if (stage) { s.stage = stage; if (stage === 'Remember') guest = null; } if (guest) s.who = guest; out.push(s); };   // guest: a second patient, from the page that introduces him to the next one, to a chapter that names somebody else (# Stage | who), or to the last chapter
     const live = new Set(D.steps.flatMap(s => [...(s.pics || []), ...Object.values(s.add || {}).flatMap(a => a.pics || [])]).filter(x => x.startsWith('x:')).map(x => x.slice(2).split(/[@=]/)[0].replace(/^ins\/(\w+)-\d$/, 'dev/$1')));   // devices this lesson shows on the body itself
-    const all = l => l?.map(x => Array.isArray(x) ? all(x) : cited(x)), figs = s => ({ nums: s.nums?.map(x => [...all(x.slice(0, 3)), x[3]]), errs: all(s.errs), sums: all(s.sums) }), known = C.pt && D.steps.some(s => s.k === 'patient');
+    const all = l => l?.map(x => Array.isArray(x) ? all(x) : cited(x)), figs = s => ({ nums: s.nums?.map(x => [...all(x.slice(0, 3)), x[3]]), errs: all(s.errs), sums: all(s.sums) }), known = C.pt && D.steps.some(s => s.k === 'patient' && !s.of);
     const mols = l => { const M = window.GUIDE_KNOW?.mol || {}, L = (l || []).map(x => /^x:mol\/([\w~-]+)(?:=(.+))?/.exec(x)).filter(x => M[x?.[1]]?.see).map(([, r, own]) => [r, own || M[r].n, cited(M[r].see)]); return L.length ? L : undefined; };
     const card = s => ({ kind: 'step', tag: s.tag, title: s.t, mol: mols(s.pics), html: s.h && cited(s.h), li: all(s.li), ...figs(s), why: s.why && cited(s.why), watch: s.watch && cited(s.watch), tip: s.tip && cited(s.tip), warn: s.warn && cited(s.warn), table: s.table && { head: s.table.head, rows: all(s.table.rows) }, src: s.src, how: s.num || s.err || s.how ? { num: s.num, err: s.err, steps: all(s.how) } : null, show: pics(s.pics) });
     for (const s of D.steps) {
+      if (s.guest !== undefined) guest = s.guest;
+      if (s.k === 'patient') met++;
       if (s.k === 'p') push(card(s), s.stage);
-      else if (s.k === 'patient' && s.of) { guest = s.pt[0]; push({ kind: 'step', ...meet(s), title: 'Meet your second patient', vit: gauge(s.vit, years(s.pt[0])), show: pics([`g0@${C.sim}:${s.of}`]).map(([, o]) => [C.view, o]) }, s.stage); }
+      else if (s.k === 'patient' && s.of) { guest = s.pt[0]; push({ kind: 'step', ...meet(s), title: `Meet your ${nth[met - 1]} patient`, vit: gauge(s.vit, years(s.pt[0])), show: pics([`g0@${C.sim}:${s.of}`]).map(([, o]) => [C.view, o]) }, s.stage); }
       else if (s.k === 'patient') { if (known) push({ kind: 'step', ...meet(C), vit: C.steps[0].vit && gauge(C.steps[0].vit, years(C.pt[0]), sugar(C.steps[0])), show: [[C.view, { g: 0, m: '3d' }]] }, s.stage); }
       else if (s.k === 'cut' || s.k === 'cell') {
         const c = s.k === 'cut' ? S().cuts[s.ref] : S().cells.find(x => x.ref === s.ref), from = s.from || 0, l = c.steps.slice(from, s.to === undefined ? undefined : s.to + 1);

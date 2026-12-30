@@ -1,15 +1,16 @@
 // What a finding means and why it is there. How this file works: README.md in this folder. The patterns are tested on the introduction of the patient (patients/*.txt).
+@sim brain-sim
 
-=== /coma score/i | if: gcs == 15 | name: The coma score, {gcs} of 15
+=== /coma score/i | sim: all | if: gcs == 15 | name: The coma score, {gcs} of 15
 why: It adds up three things that anybody can check at the bed: do the eyes open on their own (4 points), are the answers right (5), and does the patient move when asked (6). So 15 is the best value. It does not say that the brain is healthy. A bleed, a tumor or a closed artery can sit there while the score is still 15. Its worth lies in the comparison: write the time beside it. If it is 13 an hour later, something has happened, and everybody has to know.
 
-=== /coma score/i | if: gcs > 12 && gcs < 15 | name: The coma score, {gcs} of 15
+=== /coma score/i | sim: all | if: gcs > 12 && gcs < 15 | name: The coma score, {gcs} of 15
 why: It adds up three things that anybody can check at the bed: do the eyes open (1 to 4 points), are the answers right (1 to 5), and does the patient move when asked (1 to 6). Here one or two points are missing, mostly because the eyes open only to a voice or the answers are mixed up. That sounds like little, but a healthy person never has less than 15. Say which part is missing, not only the sum. And count again every hour, because the way down matters more than the number.
 
-=== /coma score/i | if: gcs > 8 && gcs < 13 | name: The coma score, {gcs} of 15
+=== /coma score/i | sim: all | if: gcs > 8 && gcs < 13 | name: The coma score, {gcs} of 15
 why: It adds up three things: do the eyes open (1 to 4 points), are the answers right (1 to 5), and does the patient move when asked (1 to 6). Between 9 and 12 the patient still reacts, but hardly anything can be relied on, neither the answers nor the swallowing. This is the middle zone from which it can go quickly in either direction. So the patient is never left alone for a scan, suction and a mask are ready, and the score is counted again every few minutes to every hour.
 
-=== /coma score/i | if: gcs < 9 | name: The coma score, {gcs} of 15
+=== /coma score/i | sim: all | if: gcs < 9 | name: The coma score, {gcs} of 15
 why: It adds up three things: do the eyes open (1 to 4 points), are there words (1 to 5), and how does the patient move (1 to 6). The lowest total is 3, because each part gives at least 1 point. At 8 or less the eyes stay closed, no word makes sense and no request is followed. That is a coma. The tongue falls back, the cough is weak, and vomit can run into the lungs. That is why a breathing tube is considered at once. Of the three parts, the movement says the most about the outlook.
 
 === /stroke score/i | if: nih == 0 | name: The stroke score, {nih} of 42

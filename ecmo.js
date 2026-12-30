@@ -6,7 +6,7 @@
 // three.js and the body load only when the window first opens. window.EcmoTypes = {open(id, step), close, list}; ?ecmo=<id>[&estep=n].
 import {TYPES, FILTERS, SOURCES} from './ecmodata.js?v=691';
 const URLB = f => new URL(f, import.meta.url).href;
-let T, Orbit;
+let T, Orbit, HT;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const byId = id => TYPES.find(t => t.id === id);
@@ -77,6 +77,7 @@ for (const k of SIDE) { NEED.add(k + '_R'); NEED.add(k + '_L'); }
 async function libs() {
   if (T) return;
   const base = URLB('nervous-system/'); T = await import(base + 'three.module.min.js'); ({OrbitControls: Orbit} = await import(base + 'OrbitControls.js'));
+  HT = await import(URLB('heart3d.js?v=4&own=ecmo'));      // a copy of its own: this window draws with a graphics context of its own
   V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z); H3 = (x, y, z) => V(x + HO[0], y + HO[1], z + HO[2]);
 }
 const U = {t: {value: 0}, dist: {value: 0}, beat: {value: 0}, sq: {value: 0}, edema: {value: 0}, clv: {value: null}, cut: {value: 1}, cutZ: {value: 12.35}};
@@ -95,16 +96,14 @@ function glass(m, a0, a1, key, extra = '', heart = false) {
   m.userData.a0 = {value: a0}; m.userData.a1 = {value: a1}; m.userData.k = {value: 1}; m.customProgramCacheKey = () => 'ecmo-' + key; m.depthWrite = false; return m;
 }
 const HEARTV = `{ vec3 d=transformed-uCLV; float g=exp(-dot(d,d)/14.); float r=length(d)+.001; transformed+=d/r*uDist*1.15*g; transformed-=d*g*.13*uBeat*uSq; transformed-=(transformed-uCLV)*(1.-g)*.018*uBeat; }`;
-function heartMat(side) {   // solid muscle, cut open at the plane z = cutZ; the cut wall gets its own flat color (inside faces)
+function heartMat(side) {   // the heart of the heart simulator (heart3d.js), cut open at the plane z = cutZ; it swells, squeezes and fails with the numbers of this window
   const m = new T.MeshPhysicalMaterial({color: 0xffffff, roughness: .5, clearcoat: .45, clearcoatRoughness: .4, side, envMapIntensity: .7});
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, {uDist: U.dist, uBeat: U.beat, uSq: U.sq, uCLV: U.clv, uCut: U.cut, uCZ: U.cutZ});
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp; uniform float uDist,uBeat,uSq; uniform vec3 uCLV;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\n' + HEARTV).replace('#include <project_vertex>', '#include <project_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp; uniform float uCut,uCZ;' + NOISE)
-      .replace('#include <color_fragment>', `if(uCut>.5&&vWp.z>uCZ)discard; float n=fbm(vWp*4.), fi=fbm(vec3(vWp.x*9.+vWp.y*3.,vWp.y*2.5,vWp.z*9.)); vec3 mus=mix(vec3(.24,.03,.025),vec3(.40,.075,.055),n); mus*=.8+.35*fi;
-        vec3 inn=mix(vec3(.34,.085,.07),vec3(.50,.17,.13),fi); float fat=smoothstep(.56,.7,fbm(vWp*1.3+4.)); mus=mix(mus,vec3(.66,.44,.17),fat*.4); diffuseColor.rgb=gl_FrontFacing?mus:inn;`)
-      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal=normalize(normal+(vec3(fbm(vWp*7.),fbm(vWp*7.+5.),fbm(vWp*7.+9.))-.5)*.4);');
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp; uniform float uDist,uBeat,uSq; uniform vec3 uCLV;').replace('#include <project_vertex>', '#include <project_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp; uniform float uCut,uCZ;');
+    HT.wear(sh, {at: HO, move: 'transformed=P; ' + HEARTV, cut: true});
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'void main() {\n if(uCut>.5&&vWp.z>uCZ)discard;');
   };
   m.customProgramCacheKey = () => 'ecmo-heart' + side; return m;
 }
@@ -121,7 +120,9 @@ function merge(list) {
   let nv = 0, ni = 0; for (const g of list) { nv += g.attributes.position.count; ni += g.index.count; }
   const p = new Float32Array(nv * 3), n = new Float32Array(nv * 3), ix = new Uint32Array(ni); let a = 0, b = 0;
   for (const g of list) { p.set(g.attributes.position.array, a * 3); n.set(g.attributes.normal.array, a * 3); const I = g.index.array; for (let i = 0; i < I.length; i++) ix[b + i] = I[i] + a; a += g.attributes.position.count; b += I.length; }
-  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('normal', new T.BufferAttribute(n, 3)); g.setIndex(new T.BufferAttribute(ix, 1)); return g;
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('normal', new T.BufferAttribute(n, 3)); g.setIndex(new T.BufferAttribute(ix, 1));
+  for (const k of ['hb', 'hc']) if (list.every(q => q.attributes[k])) { const c = new Uint8Array(nv * 4); let o = 0; for (const q of list) { c.set(q.attributes[k].array, o); o += q.attributes[k].array.length; } g.setAttribute(k, new T.BufferAttribute(c, 4, true)); }
+  return g;
 }
 // neighbouring vessel segments come from different sources and meet at a hard corner: round each joint over a few cm
 function relax(P, n) { let a = P.map(p => p.clone()); for (let k = 0; k < n; k++) { const b = a.map(p => p.clone()); for (let i = 1; i < a.length - 1; i++) b[i].multiplyScalar(.5).addScaledVector(a[i - 1], .25).addScaledVector(a[i + 1], .25); a = b; } return a; }
@@ -134,18 +135,18 @@ function easeJoints(ch) {
 }
 async function loadBody(prog) {
   if (BODY) return BODY;
-  const meta = await (await fetch(URLB('vascular/meta.json?v=2'))).json(), VJ = await (await fetch(URLB('vascular/vessels.json?v=4'))).json();
+  const meta = await (await fetch(URLB('vascular/meta.json?v=5'))).json(), VJ = await (await fetch(URLB('vascular/vessels.json?v=5'))).json();
   let buf = null;
-  try { buf = await (await import(URLB('vascular/meshpack.js?v=282'))).unpackMesh(URLB('vascular/vasc.mpk?v=5'), prog); } catch (e) { console.warn('ecmo pack', e); }
-  if (!buf) buf = await (await fetch(URLB('vascular/vasc.bin?v=2'))).arrayBuffer();
+  try { buf = await (await import(URLB('vascular/meshpack.js?v=800'))).unpackMesh(URLB('vascular/vasc.mpk?v=8'), prog); } catch (e) { console.warn('ecmo pack', e); }
+  if (!buf) buf = await (await fetch(URLB('vascular/vasc.bin?v=5'))).arrayBuffer();
   const parts = []; let off = 0;
   for (const p of meta.parts) {
-    const o0 = off; off += p.v * 6; const o1 = off; off += p.t * 6; if (p.a) { off += p.v * p.a; if (off % 2) off++; }
-    const want = ['skin', 'heart', 'lung', 'pa', 'pv', 'brain'].includes(p.c) || p.c === 'ves' && NEED.has(p.ves) || (p.c === 'bone' || p.c === 'cart') && p.hi[1] > 26 && !(Math.abs(p.lo[0]) > 21 && p.hi[1] < 84) || /kidney|Liver/.test(p.n);
+    const o0 = off; off += p.v * 6; const o1 = off; off += p.t * 6; const o2 = off; if (p.a) { off += p.v * p.a; if (off % 2) off++; }
+    const want = ['skin', 'heart', 'cor', 'cv', 'lung', 'pa', 'pv', 'brain'].includes(p.c) || p.c === 'ves' && NEED.has(p.ves) || (p.c === 'bone' || p.c === 'cart') && p.hi[1] > 26 && !(Math.abs(p.lo[0]) > 21 && p.hi[1] < 84) || /kidney|Liver/.test(p.n);
     if (!want) continue;
     const q = new Uint16Array(buf, o0, p.v * 3), pos = new Float32Array(p.v * 3), s = [0, 1, 2].map(k => (p.hi[k] - p.lo[k]) / 65535);
     for (let i = 0; i < p.v; i++) for (let k = 0; k < 3; k++) pos[i * 3 + k] = p.lo[k] + q[i * 3 + k] * s[k];
-    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(new T.BufferAttribute(new Uint16Array(buf.slice(o1, o1 + p.t * 6)), 1)); g.computeVertexNormals(); parts.push({...p, g});
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(new T.BufferAttribute(new Uint16Array(buf.slice(o1, o1 + p.t * 6)), 1)); g.computeVertexNormals(); if (['heart', 'cor', 'cv'].includes(p.c)) HT.dress(T, g, new Uint8Array(buf, o2, p.v * p.a), p.a); parts.push({...p, g});
   }
   const ves = {}, raw = [];
   for (const d of VJ.v) { if (!NEED.has(d.k)) continue; const pts = d.pts.map(a => V(...a)), n = Math.max(6, Math.round(pts.reduce((s, p, i) => i ? s + p.distanceTo(pts[i - 1]) : 0, 0) / .4));
@@ -164,6 +165,7 @@ const thin = pts => pts.filter((p, i) => !i || p.distanceTo(pts[i - 1]) > .25);
 function makeWorld(cv) {
   const renderer = new T.WebGLRenderer({canvas: cv, antialias: true, stencil: true, powerPreference: 'high-performance'}); renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); renderer.outputColorSpace = T.SRGBColorSpace; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
   import(URLB('vascular/perf.js?v=750')).then(m => m.tune && m.tune(renderer)).catch(() => {});
+  HT.ready(T, renderer);
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, .5, 2500), controls = new Orbit(camera, cv); controls.enableDamping = true; controls.dampingFactor = .1; controls.minDistance = 8; controls.maxDistance = 700; controls.zoomToCursor = true;
   const bc = document.createElement('canvas'); bc.width = bc.height = 256; const g = bc.getContext('2d'), gr = g.createRadialGradient(128, 105, 8, 128, 128, 190); gr.addColorStop(0, '#1b2836'); gr.addColorStop(.55, '#0e151d'); gr.addColorStop(1, '#05080b'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); const bt = new T.CanvasTexture(bc); bt.colorSpace = T.SRGBColorSpace; scene.background = bt;
   const es = new T.Scene(); es.add(new T.Mesh(new T.SphereGeometry(50, 24, 12), new T.MeshBasicMaterial({color: 0x1c2024, side: T.BackSide})));
@@ -181,7 +183,7 @@ function buildBody() {
   W.brain = add(merge(by('brain').map(p => p.g)), new T.MeshPhysicalMaterial({color: 0xd08a86, roughness: .5, clearcoat: .5, transparent: true, opacity: .92}), 8);
   W.lung = add(merge(by('lung').map(p => p.g)), glass(new T.MeshPhysicalMaterial({color: 0xe7a3a5, roughness: .55, side: T.FrontSide}), .06, .42, 'lung', 'float pt=smoothstep(.42,.62,fbm(vWp*.55+2.)); diffuseColor.a+=uEd*(.18+.42*pt); outgoingLight=mix(outgoingLight,outgoingLight*.55+vec3(.42,.25,.25),uEd*pt);'), 14);
   W.pa = add(by('pa')[0].g, glass(new T.MeshPhysicalMaterial({color: 0x5a2a60, roughness: .3, clearcoat: .8}), .2, .75, 'pa'), 10); W.pv = add(by('pv')[0].g, glass(new T.MeshPhysicalMaterial({color: 0xb02020, roughness: .3, clearcoat: .8}), .12, .6, 'pv'), 9);
-  const hg = by('heart')[0].g; W.heart = add(hg, heartMat(T.DoubleSide), 2);
+  const hg = by('heart')[0].g; W.heart = add(merge([hg, ...by('cor').map(p => p.g), ...by('cv').map(p => p.g)]), heartMat(T.DoubleSide), 2);
   // solid cut face: stencil count of the clipped wall, then a flat plane of cut muscle
   const st = (side, op) => { const m = new T.MeshBasicMaterial({colorWrite: false, depthWrite: false, depthTest: false, side, stencilWrite: true, stencilFunc: T.AlwaysStencilFunc, stencilZPass: op, stencilFail: op, stencilZFail: op});
     m.onBeforeCompile = sh => { Object.assign(sh.uniforms, {uDist: U.dist, uBeat: U.beat, uSq: U.sq, uCLV: U.clv, uCZ: U.cutZ}); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vZ; uniform float uDist,uBeat,uSq; uniform vec3 uCLV;').replace('#include <begin_vertex>', '#include <begin_vertex>\n' + HEARTV).replace('#include <project_vertex>', '#include <project_vertex>\nvZ=(modelMatrix*vec4(transformed,1.)).z;');
@@ -189,7 +191,7 @@ function buildBody() {
   W.st1 = add(hg, st(T.BackSide, T.IncrementWrapStencilOp), 2.1); W.st2 = add(hg, st(T.FrontSide, T.DecrementWrapStencilOp), 2.1);
   const cm = new T.MeshPhysicalMaterial({color: 0xffffff, roughness: .38, clearcoat: .7, clearcoatRoughness: .3, stencilWrite: true, stencilFunc: T.NotEqualStencilFunc, stencilRef: 0, stencilZPass: T.ReplaceStencilOp, stencilFail: T.ReplaceStencilOp, stencilZFail: T.ReplaceStencilOp});
   cm.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;').replace('#include <project_vertex>', '#include <project_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;' + NOISE).replace('#include <color_fragment>', 'float a=fbm(vWp*2.), fb=vn(vec3(vWp.x*14.+a*9.,vWp.y*14.-a*7.,2.)); diffuseColor.rgb=mix(vec3(.25,.03,.026),vec3(.42,.095,.07),fb*.45+a*.55);'); }; cm.customProgramCacheKey = () => 'ecmo-cap';
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;' + NOISE + HT.CUT).replace('#include <color_fragment>', `diffuseColor.rgb=pow(heartCut(vWp-vec3(${HO.map(x => x.toFixed(2)).join(',')})),vec3(2.2));`); }; cm.customProgramCacheKey = () => 'ecmo-cap';
   W.cap = add(new T.PlaneGeometry(26, 26), cm, 2.2); W.cap.position.set(2, 123.7, U.cutZ.value - .005);
   // aortic valve: three cusps that open with each beat only if the left ventricle can push them
   W.cusps = []; const av = H3(-1.0, 1.75, .15), axis = V(-.25, .9, .2).normalize(), q = new T.Quaternion().setFromUnitVectors(V(0, 1, 0), axis), avg = new T.Group(); avg.position.copy(av); avg.quaternion.copy(q);

@@ -4,15 +4,15 @@
 // Files: ekgrhythms.js (rhythms, criteria, treatment), ekgstage.js (the cut-open heart with the wave on its muscle: ekgmap.js, ekgwire.js, ekgflow.js),
 // ekglearn.js + ekgsteps.js (the steps of Learn), ekgstory.js (how a rhythm starts and stops), ekg3d.js (the see-through heart with marks, where the cut heart cannot be drawn).
 // Opens from the 📈 EKG tab or ?ekg=<rhythm id>.
-import {Engine, EXTRA} from './rhythm.js?v=780';
-import {EKG, BY, GROUPS, LEVEL, STEPS, misread} from './ekgrhythms.js?v=780';
-import * as H3 from './ekg3d.js?v=780';
-import * as ES from './ekgstage.js?v=780';
-import * as EL from './ekglearn.js?v=780';
-import {story} from './ekgstory.js?v=780';
-import {clock, trace as charge} from './ekgnode.js?v=780';
-import {twelve, twelveAt} from './ekg12.js?v=780';
-import {phasesOf, ODD} from './ekgphase.js?v=780';
+import {Engine, EXTRA} from './rhythm.js?v=800';
+import {EKG, BY, GROUPS, LEVEL, STEPS, misread} from './ekgrhythms.js?v=800';
+import * as H3 from './ekg3d.js?v=800';
+import * as ES from './ekgstage.js?v=800';
+import * as EL from './ekglearn.js?v=800';
+import {story} from './ekgstory.js?v=800';
+import {clock, trace as charge} from './ekgnode.js?v=800';
+import {twelve, twelveAt} from './ekg12.js?v=802';
+import {phasesOf, ODD} from './ekgphase.js?v=800';
 
 const $ = s => document.querySelector(s);
 const el = (tag, a, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(a || {})) { if (k === 'on') for (const [n, f] of Object.entries(v)) e.addEventListener(n, f); else if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v); }
@@ -133,7 +133,7 @@ function toPhase(k) {
   syncBar(); caption();
 }
 const QT = () => { const rr = 60 / Math.max(eng.hr, 30), m = eng.mods; return Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1); };
-const qrsW = b => b.wide ? 0.16 * Math.min(1.5, b.sw || 1) : eng.mods.lbbb ? 0.15 : eng.mods.rbbb ? 0.14 : eng.mods.delta ? 0.12 : 0.09;
+const qrsW = b => b.wide ? 0.16 * Math.min(1.5, b.sw || 1) : eng.mods.lbbb ? 0.15 : eng.mods.rbbb || b.rb ? 0.14 : eng.mods.wideQRS ? 0.14 : eng.mods.delta ? 0.12 : 0.09;
 const phasesAt = t => { const out = [], F = phasesOf(cur.id); for (const b of eng.beats) { if (b.mute || Math.abs((b.q ?? b.p ?? -99) - t) > 1.3) continue; for (const [k] of PH) if (!out.includes(k) && F[k][1] && fitsBeat(F[k], b) && t >= mark(F[k][1], b) - 0.005 && t < mark(F[k][2], b)) out.push(k); } return out; };
 
 // what the learner is looking at, in words
@@ -329,8 +329,8 @@ let LX = null, LI = 0;   // the rhythm that is being learned, and its step
 function seekPart(st) {
   const far = (b, c) => { const d = beatT(b) - beatT(c); return d < 0 ? -2 * d : d; }, tagged = (g, c) => { let r = null; for (const b of eng.beats) if (b.tag === g && (!r || far(b, c) < far(r, c))) r = b; return r; };   // the nearest beat with this name, rather one behind c than one before it
   const at = (m, c) => { const [g, k] = m.includes(':') ? m.split(':') : ['', m], b = g ? tagged(g, c) : c; return b && !(/^[qetn]/.test(k) && b.q == null) && !(/^[pP]/.test(k) && b.p == null) ? mark(k, b) : null; };
-  const l0 = () => eng.beats.filter(b => !b.mute && beatT(b) != null).sort((x, y) => beatT(x) - beatT(y)), is = (b, i, l) => st.b === 'odd' ? oddBeat(b, i, l) : st.b === 'P' ? b.p != null && b.q == null : st.b === 'p' ? b.p != null && b.q != null && !b.ect && !b.pv : st.b === 'q' ? b.q != null : b.tag === st.b;
-  for (let n = 0; n < 3000; n++) { const l = l0(); for (let i = 0; i < l.length; i++) { const b = l[i]; if (beatT(b) < eng.t - win() || !is(b, i, l)) continue; const a = at(st.a, b), z = at(st.z, b); if (a == null || z == null) continue; const room = Math.max(0.12, (win() - (z - a)) / 2), w = eng.t - z; if (w >= room - 0.02 && w < room + 0.06) return {a, z, b, at:m => at(m, b), tagged:g => tagged(g, b)}; } eng.step(0.02); }
+  const l0 = () => eng.beats.filter(b => !b.mute && beatT(b) != null).sort((x, y) => beatT(x) - beatT(y)), is = (b, i, l) => st.b === 'odd' ? oddBeat(b, i, l) : st.b === 'P' ? b.p != null && b.q == null : /^p\d$/.test(st.b) ? b.pv === +st.b[1] : st.b === 'p' ? b.p != null && b.q != null && !b.ect && !b.pv : st.b === 'q' ? b.q != null : b.tag === st.b;
+  for (let n = 0; n < 3000; n++) { const l = l0(); for (let i = 0; i < l.length; i++) { const b = l[i]; if (beatT(b) < eng.t - win() || !is(b, i, l)) continue; const z = at(st.z, b); let a = at(st.a, b); if (a == null || z == null) continue; a = Math.max(a, z - win() + 0.26); const room = Math.max(0.12, (win() - (z - a)) / 2), w = eng.t - z; if (w >= room - 0.02 && w < room + 0.06) return {a, z, b, at:m => at(m, b), tagged:g => tagged(g, b)}; } eng.step(0.02); }
   return null;
 }
 const cellOn = v => { opt.cell = !!v; document.body.classList.toggle('ekcell', !!v); };   // the charge of the sinus node, under the strip
@@ -474,9 +474,9 @@ function start() {
 //   heart (the heart large, the camera at the place that makes this rhythm), near (magnified paper and a taller strip, always with cpr cqrs cqt), hide (no name, no marks), bare (no wave names), lad (ladder), meas (times), pulse (arterial pressure below), v1 (lead V1 as well), half or slow (speed)
 //   ask (the caption lets the student count the boxes), march (it asks whether the R waves land on the thin lines), cal (the calipers are out, at rest at the left edge: a student sets them, institution/hands.js; even: away from a pause)
 //   and one thing to hold still: sa p pr q t (a moment of the beat), beat (one beat, replayed slowly), odd (the beat that makes this rhythm, replayed), still (the strip stands, the odd beat is somewhere on it),
-//   crr cpp cpr cqrs cqt (the calipers on that distance; "odd" with crr or cpp: on the pause of a strip that has one)
+//   crr cpp cpr cqrs cqt (the calipers on that distance; "odd" with crr: on the pause of a strip that has one, or from the beat before an early beat to the early beat)
 let at = '', lesson = false;   // lesson: a lesson shows this strip (institution/live.js) and brings its own words
-const GAP = ['spause', 'saexit', 'sss', 'oversense'], LOST = ['mob1', 'mob2', 'avb21', 'hgavb', 'chb', 'chbn', 'pstand', 'pacnc'];
+const GAP = ['spause', 'saexit', 'sss', 'oversense'], EARLY = ['pac', 'pacnc', 'pjc', 'pvc'], LOST = ['mob1', 'mob2', 'avb21', 'hgavb', 'chb', 'chbn', 'pstand', 'pacnc'];
 const gapTo = (b, i, l) => { const p = b.q != null && l.slice(0, i).filter(c => c.q != null).pop(); return p ? b.q - p.q : 0; };
 const oddBeat = (b, i, l) => cur.id === 'pac' ? !!b.pv : cur.id === 'pvc' ? !!b.wide : ['vpacefail', 'undersense'].includes(cur.id) ? b.q == null && b.spike != null : GAP.includes(cur.id) ? gapTo(b, i, l) > 1.5 : ['wap', 'mat'].includes(cur.id) ? b.pv === 1 || b.pv === 2 : LOST.includes(cur.id) ? b.p != null && b.q == null : cur.id === 'preaf' ? b.sw > 0.9 : !!b.ect || !!b.esc;
 // lets the engine run until the wanted beat stands in the middle of the strip, then gives that beat
@@ -498,7 +498,7 @@ function set(ref) {
   if (!on) { cur = x; mode = 'learn'; document.querySelector('.tab[data-p=ekg]')?.click(); if (!on) enter(); if (!on) return; }
   if (ref === at) return; const nth = /^step(\d+)$/.exec(w[0] || ''); document.body.classList.toggle('ekstepv', !!nth);
   if (nth) { document.body.classList.add('ekheart'); document.body.classList.remove('ekask', 'ekbig'); cal.goal = ''; EL.load().then(() => { if (!on || !lesson) return; showStep(x, EL.stepsOf(x)[nth[1] - 1], true); at = ref; }); at = ref; return; }
-  marksAt = []; const hide = has('hide'), hold = w.find(k => CAL[k]) || w.find(k => PHASE[k] || ['beat', 'odd', 'cal', 'still'].includes(k)), wide = CAL[hold] && has('odd') && GAP.includes(id);   // wide: "odd-crr" on a strip with a pause, the calipers on the pause itself
+  marksAt = []; const hide = has('hide'), hold = w.find(k => CAL[k]) || w.find(k => PHASE[k] || ['beat', 'odd', 'cal', 'still'].includes(k)), wide = CAL[hold] && has('odd') && (GAP.includes(id) || EARLY.includes(id));   // wide: "odd-crr" on a strip with a pause, the calipers on the pause itself; with an early beat: from the beat before it
   Object.assign(opt, {lab:!has('bare') && !hide, lad:has('lad'), meas:has('meas'), pulse:has('pulse'), v1:has('v1'), cal:false, beep:false}); cellOn(has('cell'));
   asking = has('ask') || has('bare'); cal.goal = ''; document.body.classList.toggle('ekask', asking); const big = has('heart'); document.body.classList.toggle('ekheart', big);
   const m2 = has('near') || ['cpr', 'cqrs', 'cqt'].includes(hold) ? 2.1 : 1; if (m2 !== mag) { mag = m2; grid = null; } document.body.classList.toggle('ekbig', mag > 1);
@@ -507,7 +507,7 @@ function set(ref) {
   if (W < 60) W = cv.getBoundingClientRect().width || 700;
   if (has('still')) { seek(oddBeat, 0.25, 0.75) || seek(b => b.q != null, 0.4, 0.7); buf.gen = -1; freeze(); sel = replay = phase = null; lookAt(null); syncBar(); caption(); return; }
   if (has('cal')) { const gap = GAP.includes(id), b = has('even') ? seek((b, i, l) => { const g = gapTo(b, i, l); return g > 0 && g < 1.3; }, 0.3, 0.7) : has('odd') ? seek(oddBeat, gap ? 0.07 : 0.55, gap ? 0.3 : 0.75) : seek(b => b.q != null && b.p != null, 0.4, 0.7); if (!b) seek(b => b.q != null, 0.4, 0.7); buf.gen = -1; freeze(); restCal(); sel = replay = phase = null; lookAt(null); syncBar(); caption(); return; }
-  const dn = b => b.q != null, z = wide && seek(oddBeat, 0.1, 0.42), b = z ? events().filter(c => c.q != null && c.q < z.q - 0.01).pop() : PHASE[hold] ? seek(b => dn(b) && (b.p != null || hold === 'q' || hold === 't'), 0.35, 0.7) || seek(dn, 0.35, 0.7) : hold === 'odd' ? seek(oddBeat, 0.3, 0.62) || seek(dn, 0.35, 0.7)
+  const dn = b => b.q != null, far = id === 'pacnc' ? 1.15 / win() : 0.1, z = wide && seek(oddBeat, far, far + 0.32), b = z ? events().filter(c => c.q != null && c.q < (z.q ?? z.p) - 0.01).pop() : PHASE[hold] ? seek(b => dn(b) && (b.p != null || hold === 'q' || hold === 't'), 0.35, 0.7) || seek(dn, 0.35, 0.7) : hold === 'odd' ? seek(oddBeat, 0.3, 0.62) || seek(dn, 0.35, 0.7)
     : hold === 'cpr' ? seek(b => dn(b) && b.p != null, 0.35, 0.7) : hold === 'cpp' ? seek(b => b.p != null, 0.45, 0.8) : seek(b => dn(b) && !b.mute, 0.4, 0.75);
   buf.gen = -1; freeze(); if (!b) { caption(); return; } if (big && !PHASE[hold]) lookAt(siteOf(x), 1); else lookAt(hold === 'sa' && x.f?.src !== 'sa' ? siteOf(x) : PHASE[hold] || (hold === 'odd' && x.f?.src && x.f.src !== 'sa' ? {ra:'ra', avn:'avn', rvot:'rvot', lv:'lv'}[x.f.src] : hold === 'odd' && x.f?.block ? 'avn' : null), big);
   if (hold === 'beat' || hold === 'odd') { sel = b; startReplay(); return; }

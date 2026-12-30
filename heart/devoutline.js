@@ -5,7 +5,7 @@
 //    stencil bit, outside the silhouette of all shown devices, so crossing leads get one clean contour);
 //  - a copy of the part in its own color with normal shading, drawn over the tissue, so it can be followed inside the heart.
 // Uses stencil bit 7, like selglow.js, and clears it before and after: the cut faces use bits 0-6.
-import {THREE, get} from './core.js?v=780';
+import {THREE, get} from './core.js?v=800';
 const BIT = 0x80, RINGS = [[2.2, 1], [4.6, 0.42], [8, 0.16]];   // [pixels out from the edge, opacity]
 const parts = [], wipes = [], all = [];   // all: [device key, mesh] of every device mesh
 let framedNow = null;
@@ -22,6 +22,10 @@ function wipe(order) {   // full-screen pass that clears the stencil bit and dra
 function overlay(o, order) { o.renderOrder = order; o.raycast = () => {}; o.frustumCulled = false; o.castShadow = o.receiveShadow = false; o.name = 'device overlay';   // 'device': anat3d.js adds no tissue relief to it
   o.userData = {ghost:true, selglowOv:true}; return o; }
 
+// Grafts lie on the surface like any other vessel: no copy through the walls, the outline only where the graft can be seen, and it rides on the beating wall with it
+const SURFACE = {cabg:1};
+function ride(m, key) { const old = m.onBeforeCompile; m.onBeforeCompile = (sh, r) => { old?.call(m, sh, r); const D = window.__X3D.deform; Object.assign(sh.uniforms, D.U); sh.vertexShader = D.glsl + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; transformed = deform(position);'); };
+  m.customProgramCacheKey = () => key; m.depthTest = true; return m; }
 function markMat() {
   return new THREE.MeshBasicMaterial({side:THREE.DoubleSide, transparent:true, depthTest:false, depthWrite:false, colorWrite:false, clippingPlanes:clip(),
     stencilWrite:true, stencilWriteMask:BIT, stencilRef:BIT, stencilFunc:THREE.AlwaysStencilFunc, stencilZPass:SET, stencilZFail:SET, stencilFail:SET});
@@ -67,8 +71,9 @@ export function addOutline(k, g, colorOf) {
   for (const m of ms) {
     const col = colorOf(m), src = Array.isArray(m.material) ? m.material[0] : m.material;
     const rg = ringGeo(m.geometry), mk = (mat, order, geo) => { const o = overlay(new THREE.Mesh(geo || m.geometry, mat), order); (m.parent || g).add(o); return o; };
-    const body = mk(bodyMat(src), src.transparent ? 22.1 : 22); body.onBeforeRender = front; body.onAfterRender = back;
-    parts.push({k, g, m, body, mark:mk(markMat(), 21.2), rings:RINGS.map((_, i) => mk(ringMat(col, i), 21.4 + i * 0.1, rg)), own:!!rg});
+    const top = SURFACE[k]; if (top && !src.userData.graft) continue;      // the stitches and clips of a graft need no outline of their own
+    const body = top ? null : mk(bodyMat(src), src.transparent ? 22.1 : 22); if (body) { body.onBeforeRender = front; body.onAfterRender = back; }
+    parts.push({k, g, m, body, mark:mk(top ? ride(markMat(), 'devmarkride') : markMat(), 21.2), rings:RINGS.map((_, i) => mk(top ? ride(ringMat(col, i), 'devringride') : ringMat(col, i), 21.4 + i * 0.1, rg)), own:!!rg});
   }
 }
 // st: {framed: device shown in its best view, hi: device just picked, tapped: device with the selection outline, off: highlights off, see: see-through}
@@ -82,9 +87,9 @@ export function outlineFrame(st) {
     const mine = p.k === main, line = !st.off && p.m.visible && p.k !== st.tapped && (!st.framed || mine);
     any ||= line; p.mark.visible = line;
     p.rings.forEach((r, i) => { r.visible = line; r.material.userData.w.value = RINGS[i][0] * (mine ? (i ? beat : 1) * 1.1 : 0.8) * (THIN[p.k] || 1); });
-    p.body.visible = p.m.visible && (!st.framed || mine) && (!st.off || mine);
-    p.body.material.opacity = p.body.material.userData.k * (mine ? (st.see || st.framed ? 0.92 : 0.7) : st.see ? 0.7 : 0.45);
-    for (const o of [p.body, p.mark, ...p.rings]) { if (o.geometry !== p.m.geometry && !(p.own && p.rings.includes(o))) o.geometry = p.m.geometry; o.position.copy(p.m.position); o.quaternion.copy(p.m.quaternion); o.scale.copy(p.m.scale); }
+    if (p.body) { p.body.visible = p.m.visible && (!st.framed || mine) && (!st.off || mine);
+    p.body.material.opacity = p.body.material.userData.k * (mine ? (st.see || st.framed ? 0.92 : 0.7) : st.see ? 0.7 : 0.45); }
+    for (const o of p.body ? [p.body, p.mark, ...p.rings] : [p.mark, ...p.rings]) { if (o.geometry !== p.m.geometry && !(p.own && p.rings.includes(o))) o.geometry = p.m.geometry; o.position.copy(p.m.position); o.quaternion.copy(p.m.quaternion); o.scale.copy(p.m.scale); }
   }
   for (const w of wipes) w.visible = any;
 }

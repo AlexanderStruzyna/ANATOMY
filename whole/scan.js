@@ -4,7 +4,7 @@
 //   xray(stage, box, marks)        front-to-back X-ray of a region: every tissue adds its own density
 //   ct(stage, plane, marks)        a cut through the body, solid inside every organ (stencil cap per part)
 // Both return a canvas. marks = [{at:[x,y,z], n}] are numbered on the picture when they lie in it.
-import {THREE} from './body.js?v=474';
+import {THREE} from './body.js?v=475';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 // CT gray (0..255) per tissue class, roughly a soft-tissue window after IV contrast

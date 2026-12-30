@@ -2062,7 +2062,7 @@ window.CASEINDEX = {
 ["cx-old-crash","79-year-old driver: heart attack, then the crash"],
 ["cx-panc-etoh","Severe pancreatitis with failing lungs, kidneys and a tense belly"],
 ["cx-anaph-trauma","Allergic collapse in the CT scanner after a crash"],
-["cx-farm","Arm torn off by a farm machine, 50 minutes from a hospital"],
+["cx-farm","Leg torn off by a farm machine, 50 minutes from a hospital"],
 ["cx-sepsis-old","Urine infection in an 84-year-old with five other problems"],
 ["cx-ped-suv","Pedestrian thrown by an SUV: head, face, chest and both legs"],
 ["cx-cold-water","Car into a winter lake: cold, water in the lungs and a broken neck"],

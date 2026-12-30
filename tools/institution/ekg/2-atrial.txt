@@ -1,264 +1,894 @@
-// Rhythms that start in the atria. How to write an entry: README.md in this folder.
+// Early beats from the atria, the moving pacemaker, atrial fibrillation and flutter, all in the deep form. Format: README.md in this folder.
 
-=== pac | heart:holiday | 20
-sign: An early narrow beat with its own P wave, then a short pause
-goal: Find the early beat, prove that it comes from the atria, and know what it can lead to.
-feel: A 32-year-old man, a paralegal, had atrial fibrillation after a weekend of heavy drinking. It stopped by itself. Two weeks later he feels single skipped beats when he lies down at night.
-mech: A spot in the atrial wall reaches its firing point before the SA node does ; The wave crosses the atria from another place, so the P wave has another shape ; The AV node and the bundle branches are ready again, so the QRS stays narrow ; The wave also runs back into the SA node and resets its clock: the next beat comes one normal gap after the early one, not at the old time ; That is why the gap around a PAC is shorter than two normal gaps
-pulse: The early beat ejects less blood, and the wrist may miss it. The beat after it has had more time to fill and is stronger. People feel that strong beat and call it a skipped beat.
-look: Ask about coffee, energy drinks, alcohol, nicotine, cold medicine and lack of sleep ; Ask about snoring and sleep apnea ; Check potassium, magnesium and thyroid when there are many ; Listen for a valve problem and look for a large atrium on an echocardiogram when they are frequent ; Look for runs of AF on a longer recording, because PACs from the lung veins can start it
-plan: Single PACs need no drug. Explain what they are, take away the triggers, and look for AF when there are many.
-do: Tell the person that nearly everyone has them ; Cut the triggers one at a time: alcohol, caffeine, nicotine, short nights ; Correct low potassium and low magnesium ; Record the rhythm for a day or longer when they are frequent or come in runs ; Offer a beta blocker only when they stay bothersome after all this
-num: In people over 50 a 24-hour recording found at least one PAC in 99 of 100 ; Very frequent PACs went with about 3 times the risk of later AF ; Typical in time: P wave early, PR 0.12 s or more
-err: Calling it a PVC without looking for the hidden P wave in the T wave before it ; Giving a drug for a harmless beat ; Missing short runs of AF in a person with very many PACs
-src: sp 32644630 Premature Atrial Contractions ; pm 23048073 PACs in the general population: 24-hour recordings of 1,742 people ; pm 30508087 Frequent PACs, AF and stroke: pooled studies ; af
-tx: g4;g4p
-# heart
-@cell heart/af 0-1 | Where early beats often start: the sleeves of the lung veins
-? Why does the beat after a PAC come earlier than you would expect? | The SA node | x:ekg/pac-meas
-+ The early wave entered the SA node and started its clock again || Right. The node counts one normal gap from the early beat. A PVC usually does not reach the node, so its pause is longer.
-- The SA node was stunned and has to wake up first || Then the pause would be longer than normal, not shorter.
-- The AV node blocks the next normal beat || A blocked beat leaves a P wave without a QRS. Here every P wave is followed by a QRS.
-- The ventricles fire by themselves to fill the gap || Then the next beat would be wide and would have no P wave.
-# patient
-? He is worried that his heart stops for a moment. What is the best explanation? | Explain it | g4
-+ A beat comes too early and is weak, and the strong next beat is the one you feel || Right. Knowing this often helps more than a tablet.
-- Your heart stops for one beat, and we have to find out why || Nothing stops. The strip shows a beat for every skip he feels.
-- Your valve closes at the wrong time, which feels like a skipped beat || The valves only follow the pressures in the heart. They do not set the rhythm.
-- You have atrial fibrillation again, only slower this time || In AF there are no P waves at all. His P waves are there.
-? What makes you look for AF in a person with PACs? | What it can lead to | g4
-+ Hundreds of PACs a day, or short runs of them || Right. Many early beats are the spark that starts AF. A longer recording finds it.
-- One PAC on a 10-second strip || That is found in healthy people of every age.
-- A PAC that is followed by a short pause || The short pause belongs to every PAC.
-- An early P wave with a shape of its own || That is what makes it a PAC, not a reason for more tests.
+=== pac | heart:holiday | 40
+sign: A beat that comes too early, with a P wave of another shape and a narrow QRS
+goal: Find the early beat, prove that it comes from an atrium, explain it so that the fear goes away, and know when to look further.
+first: explain what he feels, take away the triggers, and check potassium and magnesium. A medicine is rarely needed
+slip: taking every early beat for one from the ventricle, or giving a medicine for a beat that does no harm
+feel: He holds up his finger whenever he feels it: "Now!" In the same moment something happens on the strip. One spike comes too soon, as if the heart had tripped over a step. Behind it is a short silence, and then everything goes on as before. Look at the early spike. Is it thin or wide? And what stands right in front of it?
+mech: A spot in the wall of an atrium fires before the sinus node has finished charging
+# start
+@patient
+## Two weeks later: the heart skips | x:ekg/pac-hide=His strip today;g5
+The racing stopped by itself on Monday evening. He slept, he drank water, and since then he has not touched alcohol. Now he is back, because something else frightens him. When he lies in bed at night, he feels how his heart stops for a moment and then gives one hard thump. It happens several times in an hour. He is afraid to fall asleep.
+His pulse is 78, his pressure is 120/74, and his oxygen is 99%. He has not fainted, he has no pain, and he climbs stairs without trouble.
+He asks: "Is my heart about to stop?"
+# strip
+## How early is early? | x:ekg/pac-odd-crr=The early beat;x:ekg/pac-crr=A normal gap
+Put the calipers on two normal beats first. That is your ruler: about 0.77 s. Now lay the ruler on the beat before the early one.
+sum: The early beat | 0.52 s / 0.77 s = 0.68 | It came after two thirds of the normal gap
+sum: From the beat before it to the beat behind it | 0.52 s + 0.78 s = 1.30 s | Two normal gaps would be 1.54 s. So the pause does not make up for the early beat
+why: The second sum is a clue. The early wave has set off the sinus node, and the node has started its count again. When the pause does make up for it exactly, nobody has disturbed the node. That speaks for a beat from a ventricle.
 
-=== pacnc | heart:holiday | 18
-sign: A pause, and a bump on the T wave just before it
-goal: Find the hidden early P wave, so that a harmless pause is not called heart block.
-feel: The same 32-year-old paralegal wears a monitor for a day. At 11 p.m. the alarm reports pauses. He was watching a film and felt nothing.
-mech: The early beat starts in the atrium, only a moment after the last QRS ; The AV node has just passed a beat and is still recovering, so the wave stops there ; The atria squeeze, but no QRS follows ; The SA node has been reset by the early wave, so the pause lasts a little less than two normal gaps ; The later beats are conducted as if nothing had happened
-pulse: One pulse is missing. The next one is stronger, because the ventricles had more time to fill.
-look: Lay the T wave before the pause next to another T wave: a bump, a notch or a taller peak is the P wave ; Look for PACs elsewhere on the recording that are conducted, with the same shape ; Compare the P waves: in heart block they march on time, here one comes early ; Read the medicine list all the same, because drugs that slow the AV node make this more frequent
-plan: This is a normal AV node doing its job. It needs no pacemaker and no atropine.
-do: Prove the early P wave in more than one lead ; Name it in the report, so that the next reader does not call it block ; Treat it like any other PAC: triggers, potassium, magnesium ; Go on looking when a pause has a clean T wave before it
-num: The pause lasts less than two normal gaps ; It is the most frequent cause of an unexpected pause
-err: Calling it Mobitz II and planning a pacemaker ; Calling it a sinus pause without comparing the T waves ; Stopping a needed drug because of it
-src: sp 32644630 Premature Atrial Contractions ; brady ; ekg3
-tx: g4;g4p
+## Three kinds of early beats | x:ekg/pac-near=From an atrium;x:ekg/pvc-near=From a ventricle
+table: Look at | From an atrium (PAC) | From the AV node (PJC) | From a ventricle (PVC)
+row: P wave in front | Yes, of another shape | None, or upside down and very close | None
+row: QRS | Narrow like the others | Narrow like the others | Wide and of another shape
+row: Pause behind it | Mostly short | Mostly short | Mostly full
+how: Find the beat that comes too early ; Look at its QRS: narrow or wide? ; Look at the T wave before it: is there a bump that the other T waves do not have? ; Measure the pause
+err: Calling a wide early beat a PVC at once | Sometimes one branch of the wiring is still asleep, and a beat from an atrium becomes wide as well | Look for the early P wave in the T wave before it. If it is there, the beat came from above
 # heart
-? Why does this early beat not reach the ventricles? | The AV node | x:ekg/pacnc-heart-odd
-+ It comes so early that the AV node is still recovering || Right. Every healthy AV node does this. It protects the ventricles from beats that follow too closely.
-- The bundle of His is damaged and lets no beat through || Then normal beats would be lost as well. They are all conducted.
-- The wave is too weak to reach the AV node || A wave in the heart is not weak or strong. It arrives or it does not.
-- The ventricles are still squeezing and push it back || Electricity does not feel the pressure. A squeezing ventricle cannot push a wave back.
+@after 2
+? Where does the order for this early beat come from? | Who leads? | x:ekg/pac-step2
++ From one irritated spot in the wall of an atrium || Right. It fired before its turn. All its neighbors were awake again, so the wave spread over both atria.
+- From the brain, which speeds up the heart for one beat || The nerves change the speed of the sinus node over several beats. They cannot order a single beat.
+- From the AV node, which sends one beat back up || Then the atria would fire from below or at the same time as the ventricles. Here a P wave stands clearly in front of the QRS.
+- From the ventricles, which had filled up too quickly || The ventricles do not count their blood. And a beat that starts in them has a wide QRS.
+@after 7
+? He feels a pause and then a hard thump. Which beat is the thump? | What he feels | x:ekg/pac-step7
++ The normal beat after the pause, because the ventricle is fuller || Right. It had more time to fill, and the muscle has more calcium in store. The early beat itself is so small that he does not feel it.
+- The early beat, because it hits a heart that is not yet ready || It is the weakest beat of all. The ventricle had hardly any time to fill.
+- The P wave of the early beat, which hits the closed valves || A P wave is only electricity and the soft squeeze of the atria. That cannot be felt in the chest.
+- No beat at all, it is the silence that he feels as a thump || He feels both: the silence, and then the strong beat that ends it.
 # patient
-? A colleague reads this strip as Mobitz II and wants to call for a pacemaker. What do you point to? | Pause or block | x:ekg/pacnc-meas
-+ The P wave before the pause is early and has another shape || Right. In Mobitz II the blocked P wave comes exactly on time.
-- The PR interval of the beats before the pause is constant || That is true for both, so it does not tell them apart.
-- The QRS complexes are narrow, so it cannot be Mobitz II || Mobitz II is usually wide, but not always. So this proves nothing.
-- The man feels nothing, so it cannot be Mobitz II || Mobitz II can cause no symptoms for a while, too.
+## What to ask him, and why | g0
+table: Ask | Why you ask | What he says
+row: Have you fainted, or nearly? | Single early beats do not make people faint. Something else would be behind it | Never
+row: Does your heart race for minutes? | That would be atrial fibrillation again, or another fast rhythm | Not since that Monday
+row: Did somebody in your family die suddenly at a young age? | Some heart diseases run in families | No
+row: Coffee, energy drinks, nicotine, cold medicine, pills for losing weight? | Stimulants irritate the atria | Two energy drinks a day at work
+row: How do you sleep? | Little sleep and pauses in breathing make early beats | Five hours. He does not snore
+row: Do you sweat, tremble or lose weight? | Too much thyroid hormone | No
+why: The first three questions look for danger. The other three look for a trigger that he can take away himself. Always ask in this order.
 
-=== wap | heart:normal | 18
-sign: Three or more P wave shapes at under 100 a minute
-goal: Recognize a harmless change of the leading pacemaker and tell it from MAT and AF.
-feel: The healthy 34-year-old teacher takes part in a sleep study. At 3 a.m., deep asleep, her P waves begin to change their shape. Her heart rate is 58 to 74.
-mech: In sleep the vagus nerve slows the SA node ; Another spot, in the atrial wall or close to the AV node, is now just as fast and starts some of the beats ; Each starting place gives the P wave another shape, and a start near the AV node also makes the PR shorter ; When she wakes up the SA node speeds up and leads again
-pulse: The ventricles are reached the normal way, so every pulse is nearly the same. The gaps differ a little.
-look: Count the shapes: at least three in the same lead ; Check the rate: under 100 is wandering, over 100 is MAT ; Look for a flat line between the P waves, which rules out AF ; Ask about lung disease and digoxin in an older person
-plan: No treatment. Do not take it for AF.
-do: Write down that there are P waves, and how many shapes ; Leave a healthy person alone ; In a person with lung disease, use it as a reason to check oxygen, potassium and magnesium
-num: At least three shapes ; Rate under 100
-err: Calling it AF because the line looks busy, and starting a blood thinner ; Calling two shapes wandering: two shapes are sinus rhythm with PACs
-src: sp 29083603 Multifocal Atrial Tachycardia ; sp 31747210 Electrocardiogram ; brady
-tx: g6;g6p
-# heart
-? One of her P waves is upside down in lead II, and its PR is short. Where did this beat start? | Reading the P wave | x:ekg/wap-heart-odd
-+ Low in the atrium, close to the AV node || Right. The wave runs upward, away from lead II, and it has only a short way to the AV node.
-- High in the right atrium, in the SA node || From there the wave runs toward lead II and the P wave points up.
-- In the left ventricle || Then the QRS would be wide and would come first.
-- In the bundle branches || A beat from there has no P wave in front of it.
-# patient
-? The study report says: possible atrial fibrillation. What do you answer? | AF or not | x:ekg/wap-meas
-+ No, there is a P wave before each QRS and a flat line between them || Right. AF has no P waves at all. She needs no blood thinner and no more tests.
-- Yes, because the P waves are not all alike || Different P waves are still P waves. In AF there are none.
-- Yes, because the gaps between the beats differ || They differ a little. In AF they have no order at all.
-- It cannot be decided without a blood test || Blood tests look for a cause. The name of a rhythm is read from the strip.
+## What to examine | g3;g3p
+table: Test | What it answers | His result
+row: 12-lead EKG between the beats | Is there a sign of another heart disease? | Normal
+row: Potassium and magnesium | Are the salts too low? | On the day of the attack 3.4 mEq/L and 1.6 mg/dL, now 4.1 and 2.0
+row: Thyroid (TSH) | Is it driving the heart? | Normal
+row: Ultrasound of the heart | Are the atria wide, is a valve leaking? | Normal, done two weeks ago
+row: A recorder for several days | How many early beats, and is there fibrillation in between? | He gets one, because he has had atrial fibrillation
+num: 99 of 100 | people over 50 with at least one such beat in 24 hours | 1,742 people wore a recorder. So one early beat on a strip proves nothing at all. Only a large number is worth a thought | pacs12
+num: More than 32 in an hour | is a large number | 1,260 adults wore a recorder for a day and were followed for 15 years. Of those who stayed free of atrial fibrillation, more than 9 of 10 had fewer than this. So above it you should expect fibrillation one day | pacs13
+err: Ordering test after test because he is afraid | Every test says to him that something must be wrong | Decide once what is needed, explain why, and then stop
 
-=== mat | heart:mat | 20
-sign: Fast and irregular, with P waves in three or more shapes
-goal: Tell MAT from AF, because the treatment is a different one.
-feel: A 74-year-old woman with COPD has coughed green sputum for a week. She has used her nebulizer every hour and has taken extra theophylline. She is breathless, and her pulse is fast and irregular.
-mech: High pressure in the lung vessels stretches the right atrium ; Low oxygen, albuterol, theophylline and low magnesium make atrial cells fire on their own ; Several spots fire in turn, each with a P wave of its own shape and its own PR ; Between them the line is flat, because no wave circles in the atria ; The AV node passes nearly all of them, and some early ones are blocked
-pulse: Filling is short and uneven, so the pulse changes from beat to beat, much as in AF. The atria still squeeze, only from different places.
-look: Oxygen first: saturation, work of breathing, blood gas ; Infection in the lungs ; Theophylline level, and how much albuterol was used ; Magnesium and potassium, which are low after beta agonists and diuretics ; Heart failure, and a clot in the lung when the story does not fit
-plan: The rhythm follows the lungs. Treat the lungs, and it usually goes away.
-do: Give oxygen to a saturation of 88 to 92% when COPD holds back carbon dioxide ; Treat the flare: bronchodilators, a steroid, an antibiotic when the sputum is green ; Stop theophylline and check its level ; Give magnesium into a vein and bring potassium up ; Slow the rate only when it does harm: metoprolol if there is no wheezing, verapamil or diltiazem if the pumping function is good ; Do not shock it and do not give adenosine
-num: Rate over 100, usually 100 to 150 ; Three P wave shapes or more, in the same lead ; Magnesium 2 g into a vein is a common first dose
-err: Calling it AF and starting a blood thinner ; Cardioversion: the spots fire again at once ; A beta blocker during an attack of wheezing
-src: svt ; sp 29083603 Multifocal Atrial Tachycardia ; pm 9440591 Multifocal atrial tachycardia: a review ; pm 9462615 Magnesium into a vein in patients with COPD
-tx: g4;g4p;g5
-# heart
-@cell lungs/emphysema 0-2 | Why the lungs are the cause
-? Why does a shock not help in MAT? | The mechanism | x:ekg/mat-heart-odd
-+ Several spots fire on their own, and they fire again after the shock || Right. A shock stops a wave that runs in a circle. Here there is no circle.
-- The shock cannot reach the atria through sick lungs || It can. It would work for AF in the same patient.
-- The rate is too low for a shock || The rate is not the reason. The mechanism is.
-- The heart muscle does not answer to current when oxygen is low || It does answer. People with low oxygen are shocked with success in other rhythms.
-# patient
-? She is wheezing, with a rate of 122 and a pressure of 128/76. What comes first? | Treat the lungs | g4
-+ Oxygen, bronchodilators, and magnesium and potassium by the lab results || Right. The rate of 122 is a sign of the lung disease and falls when it is treated.
-- Metoprolol, to bring the rate under 100 as fast as possible || It can tighten the airways while she is wheezing, and it does not treat the cause.
-- Synchronized cardioversion, because she is breathless || She is breathless because of the lungs. The rhythm would come back at once.
-- Apixaban, because the rhythm is irregular || MAT is not AF. The atria still squeeze, so there is no reason for it from the rhythm alone.
-? Two doctors disagree: AF or MAT. What decides it? | AF or MAT | x:ekg/mat-meas
-+ A separate P wave before each QRS with a flat line between them || Right. Look in V1 and II, and count the shapes.
-- The rate, because MAT is always faster than AF || Both can run at 120.
-- The history of COPD, because AF does not occur in COPD || AF is frequent in COPD as well.
-- The irregular pulse at the wrist || Both give an irregular pulse.
+## Take the fear away | x:ekg/pac-step7=In the heart
+This is the most effective treatment, and it takes five minutes. Show him the strip, and let him feel his pulse at the same time.
+- <b>"Your heart does not stop."</b> It gives one beat too early. That beat is small, so you do not feel it.
+- <b>"Then it takes a short rest,</b> and the next beat is stronger. That is the thump."
+- <b>"Nearly everybody has them.</b> Most people do not notice. In bed it is quiet, you lie on your left side, and so you feel every one."
+- <b>"They do not turn into a heart attack.</b> Your heart is healthy, we have looked at it."
+why: Fear pours out adrenaline, and adrenaline makes more early beats. So a good explanation really makes fewer of them.
+? He is still worried and asks whether his heart will stop one night. What do you say? | A good answer | x:ekg/pac-step7
++ It does not stop, it gives one beat too early and then a strong one || Right. Say it in simple words, and show it on the strip. He has seen his own beat now, and that calms more than any tablet.
+- Only a specialist can tell you that, so do not worry until then || He will worry until then, every night. You have all you need to explain it now.
+- It may stop, so please do not lie on your left side any more || This is wrong, and it frightens him. On the left side the heart only lies closer to the ribs, and he feels it better.
+- We will give you a medicine, and then you will not feel it again || A medicine is not the first step. It has side effects, and it often does not take away every beat.
 
-=== af | heart:hfpef | 24
-sign: No P waves, and no pattern in the gaps
-goal: Recognize AF at any rate, and ask the two questions that matter: stroke risk and symptoms.
-feel: A 79-year-old woman, a retired church secretary, gets breathless on the stairs and sleeps on three pillows. Last week she noticed an irregular heartbeat. On a tablet that slows the AV node her rate is now 82.
-mech: Early beats, often from the sleeves of the lung veins, hit an atrium that is stretched and scarred ; The wave breaks up into many small waves that chase each other ; The atria quiver 350 to 600 times a minute and no longer squeeze ; Hundreds of impulses reach the AV node, and it passes a random few: the R waves have no order ; In the pouch of the left atrium the blood stands almost still, and a clot can form
-pulse: Without the atrial squeeze the ventricles lose the last part of their filling. A stiff heart like hers needs that part most. The filling time changes with every beat, so the pulse changes too.
-look: High blood pressure, heart failure, valve disease: do an echocardiogram ; Thyroid blood test ; Alcohol, sleep apnea, weight ; A recent operation, an infection, a clot in the lung ; How long it has lasted, and what the patient feels ; The stroke risk score in every patient, with or without symptoms
-plan: Three questions for every patient with AF: does it need slowing, does it need a blood thinner, and should the normal rhythm come back? Treat the risk factors at the same time.
-do: Count the stroke risk (CHA₂DS₂-VASc) today ; Start a direct oral anticoagulant when the score is 2 or more in men, or 3 or more in women ; Use warfarin with a mechanical valve or a tight mitral valve ; Keep the resting rate under about 100 to 110, lower if it still bothers the patient ; Talk about rhythm control early: a drug, cardioversion or ablation ; Treat blood pressure, weight, sleep apnea and alcohol
-num: Atria 350 to 600 a minute ; Early rhythm control lowered deaths, strokes and admissions by about a fifth in a large study ; Losing 10% of the body weight helps to keep the normal rhythm
-err: Thinking that a normal rate means no stroke risk ; Aspirin instead of a blood thinner to prevent stroke ; Calling it AF from the monitor alone without a 12-lead EKG
-src: af ; pm 32865375 EAST-AFNET 4: early rhythm control in AF ; pm 31893513 Alcohol and AF: a randomized study of abstinence
-tx: g5;g5p
-# heart
-@cell heart/af 0-5 | From the first spark to the clot
-? Why is her pulse sometimes strong and sometimes weak? | Beat to beat | x:ekg/af-pulse
-+ The filling time is different before every beat || Right. After a long gap the ventricle is fuller and pumps more. After a short one it is nearly empty.
-- The atria squeeze harder in some beats than in others || They do not squeeze at all in AF.
-- The valve opens only in every second beat || It opens in nearly every beat. With a closed valve there would be no pulse at all.
-- The vessels in the arm open and close with the rhythm || The change comes from the heart, not from the arm.
-# patient
-? She feels better now that the rate is 82, and asks whether she still needs the blood thinner. What do you say? | Stroke risk | g5
-+ Yes, because the atria still do not squeeze, so clots can form || Right. She is over 75, with heart failure. The stroke risk depends on these things, not on the rate.
-- No, because the rate is under 100 now || The rate does not change the clot risk.
-- No, aspirin is enough at her age || Aspirin protects poorly against strokes from AF and still causes bleeding.
-- Only on days when she feels the irregular beat || Most AF is not felt at all. The risk is there every day.
-? Which patient needs warfarin and not a direct oral anticoagulant? | Choosing the drug | g5
-+ One with a mechanical heart valve || Right. The same is true for a mitral valve that is moderately or severely narrowed by rheumatic disease.
-- One who is over 80 years old || Direct anticoagulants are also the first choice at that age, in the dose for the kidneys and the weight.
-- One who had a stroke five years ago || That raises the risk and is a reason for anticoagulation, not for warfarin.
-- One with a stent from three years ago || A direct anticoagulant works there as well.
+## Take the trigger away | x:ekg/pac-step9=In the heart;g4
+Change one thing at a time. Otherwise nobody knows what helped.
+table: Trigger | What he can do | What is known
+row: Alcohol | None for some months | In people with atrial fibrillation two or more drinks went with more than three times the odds of an attack in the next four hours [drinks21]
+row: Energy drinks | Stop them for two weeks, then see | They bring caffeine and other stimulants together
+row: Coffee | No need to stop, unless he notices a difference | In 100 adults coffee made no clear difference: 58 early beats a day with it, 53 without [coffee23]
+row: Sleep | Seven hours, at regular times | Lack of sleep means more adrenaline the next day
+row: Low potassium and magnesium | Food, water, and no vomiting after parties | 22 women ate food with little magnesium, and they had more early beats than with enough of it [lowmag02]
+why: Alcohol comes first in his case. It has already started atrial fibrillation once. The early beats are the sparks, and alcohol makes the wood dry.
 
-=== afrvr | heart:afrvr | 24
-sign: Fast, narrow and irregular, with no P waves
-goal: Decide within a minute: shock, slow it down, or treat something else first.
-feel: A 76-year-old woman, a retired pharmacist, woke at 2 a.m. with a racing heart. She has been breathless and tired since then, and her watch reported AF.
-mech: The atria quiver as in every AF ; Adrenaline, fever, bleeding or a missed tablet makes the AV node faster, so it passes more impulses ; At 140 a minute the time to fill shrinks to a third ; The atrial squeeze is missing as well, so each beat pumps less ; Days or weeks at this rate weaken the ventricle
-pulse: Some beats come so early that the ventricle is almost empty. They give a QRS but no pulse. Count at the heart and at the wrist: the difference is the pulse deficit.
-look: Is the patient unstable: low pressure, confusion, chest pain, fluid in the lungs? ; What drives it: infection, bleeding, a clot in the lung, too much thyroid hormone, alcohol, missed tablets ; When did it start? Under or over 48 hours, or unknown ; Pumping function: old reports, or ultrasound at the bedside, before diltiazem ; Is the QRS wide and changing? Then it is AF over an extra pathway, and other rules apply
-plan: Unstable because of the rhythm: shock. Stable: slow the AV node. Sick with something else, such as sepsis: treat that first, because the rate is an answer to it.
-do: Give oxygen if it is low, place an IV line, record 12 leads ; Unstable: synchronized cardioversion with 200 J or more, with sedation if there is time ; Stable with a good ejection fraction: metoprolol or diltiazem into a vein ; Weak heart or fluid in the lungs: amiodarone or digoxin, not diltiazem ; Aim for a resting rate under 100 to 110 ; Start the blood thinner by the stroke risk, and before a planned cardioversion
-num: Diltiazem 0.25 mg/kg over 2 minutes, then 5 to 15 mg an hour ; Metoprolol 2.5 to 5 mg over 2 minutes, up to three times ; Amiodarone 150 to 300 mg over an hour, then 10 to 50 mg an hour ; After 48 hours or an unknown time: 3 weeks of a blood thinner or a look into the left atrium before cardioversion, and at least 4 weeks after it
-err: Diltiazem with a weak left ventricle ; Slowing a fast rate that sepsis or bleeding needs ; A drug that blocks the AV node when the QRS is wide and its shape changes ; Cardioversion after three days without a blood thinner or a look for a clot
-src: af ; als
-tx: g7;g8;g7p
-# heart
-@cell heart/af 2-4 | The quivering atrium and the AV node
-? At the heart you count 148, at the wrist 116. Why? | Pulse deficit | x:ekg/afrvr-pulse-odd
-+ Early beats find an almost empty ventricle and send no pulse to the arm || Right. The EKG shows electricity. The pulse shows blood.
-- The artery at the wrist is narrowed in AF || A narrow artery would make every beat weak, not only some of them.
-- The monitor counts the P waves as well || There are no P waves in AF. It counts QRS complexes.
-- The atria hold the blood back in every second beat || The atria do nothing useful in AF, and the number is not every second beat.
-# patient
-? She is awake, with a pressure of 118/72 and an ejection fraction of 60%. What do you give? | Slow the rate | g7
-+ Diltiazem or metoprolol into a vein || Right. Both slow the AV node within minutes.
-- Adenosine 6 mg as a fast push || It blocks the AV node for seconds. AF goes on, and the rate comes back at once.
-- A synchronized shock now || She is stable. A shock is for a patient who is in danger from the rhythm, or a planned step after the clot question.
-- Lidocaine into a vein || Lidocaine works in the ventricles, not in the AV node or the atria.
-? Another patient has AF at 150 and pneumonia, a temperature of 102.9 °F and a pressure of 88/50. What is the first step? | Rhythm or illness | g3
-+ Fluids and antibiotics, because sepsis drives the rate || Right. A rate of 150 is unlikely to be the cause of this low pressure. Shock it if it stays harmful after that.
-- Diltiazem, because the rate is over 110 || It would lower the pressure even more.
-- A blood thinner first, and nothing for the pressure || The stroke risk matters, but not before the shock is treated.
-- A beta blocker by mouth, because it acts slowly || The output depends on the rate now. Slowing it does harm.
+## A medicine: when, and when not | x:mol/b1ar-2~blocker=A beta blocker
+Not for him. A medicine is a choice when somebody has a thousand or more a day and cannot work or sleep because of them, although the triggers are gone.
+- <b>A beta blocker</b> holds adrenaline back. It works best in people whose beats come with stress. It can make tired, cold and dizzy.
+- <b>Something new:</b> a medicine for memory problems (memantine) halved the number in 52 of 100 people, a dummy drug in 23 of 100. 241 people took part for six weeks [pactrial26]. It is a first study, and no medicine is approved for early beats of the atria so far.
+err: Flecainide for a few harmless beats | It is a strong medicine that can start dangerous rhythms in a damaged heart | Only specialists use it, for severe complaints and with a healthy heart
+? A woman of 35 years has about 40 of these beats in a day and hardly feels them. Her heart is healthy. What does she need? | Treat or leave | x:ekg/pac
++ An explanation, and nothing else || Right. 40 in a day is far below the number that means something, and she has no complaints that a medicine could take away.
+- A beta blocker, before the 40 become more || Nothing shows that this would prevent anything. She would only get the side effects.
+- A blood thinner, because of the danger of a stroke || Early beats do not leave blood standing in the atria. Without atrial fibrillation there is no reason for it.
+- A new recording every month from now on || It would find the same again and keep her worried. A new recording makes sense when something changes.
 
-=== flutter | heart:aflutter | 22
-sign: Regular and near 150, with a second flutter wave hidden between the beats
-goal: Think of flutter at every steady 150, and prove it.
-feel: A 63-year-old man, a commercial fisherman with COPD, has felt his heart race steadily for two days. He gets breathless on deck. His pulse is exactly 150 and does not change when he lies down.
-mech: One wave runs in a large circle in the right atrium, around the tricuspid valve ; It has to pass a narrow bridge of muscle between the valve and the lower vena cava, the isthmus ; One lap takes a fifth of a second, one large box: 300 laps a minute ; The AV node cannot follow and passes every second lap: 150 ; The wave never stops, so the line between the beats never rests
-pulse: Every pulse is the same, because every gap is the same. The filling time is short, and the atria no longer help.
-look: The rate itself: a steady 150 at rest is flutter until proven otherwise ; Turn the strip upside down, or cover the QRS, to see the teeth in II, III and aVF ; V1 often shows one sharp wave for each lap ; Ask how long it has lasted ; The same causes as for AF: lungs, valves, thyroid, alcohol, a scar from heart surgery ; Which drugs were given: flecainide slows the circle, and then the AV node may pass every lap
-plan: Flutter is hard to slow with drugs and easy to stop with a small shock. Burning the isthmus cures most of it.
-do: Unstable: synchronized cardioversion, starting at 200 J ; Stable: slow the AV node with diltiazem or metoprolol, if the pumping function allows it ; Treat the clot risk exactly as in AF ; Plan cardioversion, after 3 weeks of a blood thinner or a look into the left atrium when it has lasted 48 hours or longer ; Offer ablation of the isthmus early ; Go on watching for AF, which often comes later
-num: Circle about 300 a minute, ventricles about 150 ; Ablation stops typical flutter in more than 9 of 10 patients ; A blood thinner for at least 4 weeks after cardioversion
-err: Calling a steady 150 sinus tachycardia or SVT ; Skipping the blood thinner because it is only flutter ; Flecainide without a drug that slows the AV node: the ventricles can jump to over 200
-src: af ; svt ; als ; sp 31082029 Atrial Flutter
-tx: g6;g6p
-# heart
-? What happens to the strip when adenosine blocks the AV node for some seconds? | Uncover the waves | x:ekg/flutter-lad
-+ The sawtooth goes on alone, and then the QRS complexes come back || Right. The circle does not need the AV node. The pause only shows you the waves.
-- The flutter stops, and sinus rhythm returns || That happens in SVT that uses the AV node. The flutter circle is far away from it.
-- The flutter waves get slower and stop with the ventricles || The drug acts on the AV node. It does not slow the circle in the right atrium.
-- The QRS becomes wide and fast || Only when there is an extra pathway to the ventricles.
-# patient
-? He is stable, and the flutter has lasted for two days or longer. Why not simply shock him now? | Clots first | g6
-+ A clot may have formed in the left atrium, and the returning squeeze could send it to the brain || Right. First 3 weeks of a blood thinner, or a look into the atrium through the esophagus.
-- A shock does not work in flutter || It works very well, and with little energy.
-- The shock would stop his COPD drugs from working || It has nothing to do with them.
-- Flutter always goes away by itself within a week || It may last for months, and at 150 it can weaken the heart.
-? A patient takes flecainide for flutter and suddenly has a rate of 210. What happened? | Drug trap | x:ekg/flutter-meas
-+ The circle got slower, and the AV node now passes every lap || Right. That is why flecainide is given together with a drug that slows the AV node.
-- The flutter changed into sinus tachycardia || Sinus rhythm does not run at 210 at rest in an adult.
-- Flecainide made the AV node faster || Flecainide does not speed up any part of the wiring. It slows electricity.
-- The drug worked, and this is the way back to a normal rhythm || A rate of 210 is an emergency, not a step to recovery.
+## Look out for atrial fibrillation | x:ekg/pac-step8=In the heart;heart/af/1=Beats from a lung vein
+He has had it once. So he should know when to come.
+- <b>Come back</b> when your heart races or stumbles for more than a few minutes, when you faint, or when you get no air.
+- <b>Feel your pulse</b> then. Uneven without any pattern means: have a strip recorded while it lasts.
+sum: His points for a stroke | No heart failure, no high blood pressure, 32 years, no diabetes, man = 0 | No blood thinner now, not even after his attack
+num: 3 times | as often did people with frequent early beats get atrial fibrillation later | 15 studies with 16,613 people. They were 52 to 76 years old on average, so it does not hold for him in the same way | pacs19
+why: An early beat from a lung vein is the spark that starts most attacks. One spark does nothing. Many sparks in an atrium that is stretched or full of alcohol start the fire.
 
-=== flut4 | heart:aflutter | 18
-sign: Four sawtooth waves for each QRS, with a normal rate
-goal: Recognize flutter when the rate looks harmless.
-feel: The same fisherman has taken metoprolol since yesterday. His pulse is now a steady 75, and he feels well. The monitor alarm is silent.
-mech: The circle around the tricuspid valve still runs 300 times a minute ; Metoprolol slows the AV node, and it passes only every fourth lap ; 300 divided by 4 gives 75 ; Between the beats you now see the whole sawtooth: a slow slope down and a steep step up
-pulse: The pulse is regular and strong, because the ventricles have time to fill. The atria still do not help, and the blood in them moves slowly.
-look: A normal rate on the monitor hides it: look at the baseline ; Count the waves between two R waves, and add the one inside the QRS ; Compare with artifact: tremor waves are uneven, and other leads show a normal P wave ; Check that a blood thinner was started
-plan: The rate is good. The rhythm and the clot risk are still there.
-do: Record 12 leads to prove it ; Go on with the drug that slows the AV node ; Give a blood thinner by the stroke risk, as in AF ; Plan cardioversion or ablation of the isthmus
-num: 2:1 gives 150, 3:1 gives 100, 4:1 gives 75 ; Even ratios, 2:1 and 4:1, are more frequent than odd ones
-err: Writing normal sinus rhythm because the monitor shows 75 ; Stopping the blood thinner when the rate is normal
-src: af ; svt ; sp 31082029 Atrial Flutter
-tx: g6;g6p
-# heart
-? The atria run at 300 and the ventricles at 75. Where do the other waves end? | The AV node | x:ekg/flut4-heart
-+ In the AV node, which passes one wave in four || Right. The metoprolol has made it slower.
-- In the bundle branches, which are damaged || The QRS is narrow, so the branches work.
-- In the SA node, which absorbs them || The SA node has no part in it. The circle runs without it.
-- In the ventricles, which do not answer to them || The waves never arrive there.
-# patient
-? His rate is 75 and he feels well. Is he safe to go home without a blood thinner? | Stroke risk | g6
-+ No, the atria still do not squeeze, so the stroke risk is the same || Right. Score the risk as in AF, and cover the time around a cardioversion in any case.
-- Yes, because the rate is normal || The clot forms in the atria. The rate of the ventricles says nothing about them.
-- Yes, because flutter never causes a stroke || It does. The guideline treats it like AF.
-- Yes, if he takes an aspirin every day || Aspirin protects poorly here and still causes bleeding.
+## The same strip in other people | x:leads/r_pac-II-V1=In 12 leads;x:ekg/pac-odd-lad=Ladder diagram
+table: The clue | Think of | The first step
+row: 72 years old, early beats all the time, high blood pressure | A strained left atrium. Fibrillation may already come and go | A recorder for one to two weeks, and an ultrasound
+row: Water pills, vomiting or diarrhea | Low potassium and magnesium | Measure and replace both
+row: COPD, uses the spray very often | Low oxygen and too much albuterol | Treat the lungs
+row: Asleep, loud snoring, pauses | Sleep apnea | A sleep study
+row: Early beats in pairs and short runs | Fibrillation is close | A longer recording, soon
 
-=== flutv | heart:aflutter | 18
-sign: Irregular like AF, but with an even sawtooth between the beats
-goal: Tell flutter with changing conduction from AF.
-feel: On the second day the fisherman's pulse is irregular. The monitor writes AF. He feels an uneven beat but is not breathless.
-mech: The circle in the right atrium has not changed: 300 even waves a minute ; The AV node is slowed by metoprolol and passes now every second, now every fourth, now every third wave ; So the gaps differ, but each one is a multiple of the flutter wave ; In AF the gaps have no such measure
-pulse: A beat after four waves is stronger than a beat after two, because the ventricle had twice the time to fill.
-look: Take two neighboring teeth into the calipers and march them along the strip: they fit everywhere ; Look in II, III, aVF and V1 ; Check the gaps: they are two, three or four teeth long ; Ask for the last drug dose, because the ratio follows the AV node
-plan: The same plan as for flutter. The name matters, because ablation of the isthmus cures flutter and not AF.
-do: Prove the sawtooth with the calipers ; Slow the rate if it is over 110 ; Give a blood thinner by the stroke risk ; Ask for ablation of the isthmus
-num: One tooth is one large box: 0.20 s ; Gaps of 0.40, 0.60 and 0.80 s
-err: Accepting the word AF from the monitor ; Calling coarse AF flutter: there the waves change their shape and distance
-src: af ; svt ; sp 31082029 Atrial Flutter
-tx: g6;g6p
+=== pacnc | heart:holiday | 30
+sign: A pause, and in front of it a T wave that looks different from the others
+goal: Find the hidden early P wave, so that a harmless pause is not taken for a heart block.
+first: compare the T wave before the pause with the other T waves. Prove the early P wave in more than one lead and write it down
+slip: calling the pause a heart block or a stopped sinus node. Then somebody may get a pacemaker that they do not need
+feel: The strip comes from his recorder, from eleven o'clock at night. The beats come one after the other, and then there is a gap. No spike. The machine has marked it in red: "Pause." Before you believe that something is broken, look at the last thing that happened before the gap. Compare the T wave there with the T waves of the other beats. Is it really the same?
+mech: A beat from an atrium comes so early that the AV node is still recovering, and it is not passed on
+# start
+@patient
+## A week with a recorder | x:ekg/pacnc-hide=The strip from the recorder;g5
+The racing had stopped by itself. Two weeks later he felt single thumps, and because of his attack he got a small recorder to wear for seven days.
+Now the report is here. It counts 212 early beats from the atria in seven days, no atrial fibrillation, and three "pauses" of 1.2 seconds. He read the word "pause" on his phone and did not sleep. At eleven o'clock, when the pauses happened, he was watching a film and felt nothing.
+You have the strip in front of you. Can you tell him that he may sleep?
+# strip
+## Measure the pause | x:ekg/pacnc-odd-crr=The pause;x:ekg/pacnc-crr=A normal gap
+sum: The pause in normal gaps | 1.24 s / 0.79 s = 1.57 | A little more than one and a half
+table: The result | What it speaks for
+row: Clearly less than 2 | An early beat has set off the sinus node ahead of time. Look for its P wave
+row: Exactly 2 | The sinus node kept its time. Either a wave got stuck on its way out, or the AV node did not pass on a P wave that came on time
+row: More than 2, and no whole number | The sinus node itself stopped for a while
+why: Nobody can disturb the sinus node without leaving a trace. If it is early for the next beat, something has set it off, and that something has to be on the strip.
+tip: Do this sum before you look for the P wave. If the result is less than 2, you already know that you will find one.
+
+## Find the hidden P wave | x:ekg/pacnc-near-odd;x:ekg/pacnc-near
+how: Take a normal T wave of the same lead as your model ; Lay the T wave before the pause beside it ; Look for a bump, a notch or a sharper point ; Do the same in a second lead, best in V1 ; Look for other early beats on the recording that were passed on
+why: At the moment of the T wave the atria are awake again, and the small wave runs over them. The line adds both together. So the P wave is there, but it wears the T wave like a coat.
+err: Looking only at the lead that the monitor shows | In one lead the P wave may be flat and invisible | Two or three leads, best II and V1
 # heart
-? What stays the same in every beat of this rhythm? | The circle | x:ekg/flutv-lad
-+ The distance between the flutter waves || Right. The circle runs at one speed. Only the gate, the AV node, changes.
-- The distance between the R waves || It changes from beat to beat.
-- The number of flutter waves before each QRS || It changes: two, three or four.
-- The PR interval || No single wave belongs to a QRS here, so there is no PR interval to measure.
+@after 3
+? Why does this wave not reach the ventricles? | The door | x:ekg/pacnc-step3
++ It comes so early that the AV node is still asleep || Right. Only 0.29 seconds have passed since the last beat. The node needs a little more time. A moment later it would have let the wave through.
+- The bundle below the AV node is damaged by scars || Then normal beats would get lost as well. All of them are passed on.
+- A wave from this spot is too weak to get through || A wave of the heart is not weak or strong. Where it finds muscle that is awake, it runs on.
+- The ventricles squeeze and hold the wave back || Electricity does not feel the pressure in the ventricles. What stops it is a node that has not recovered yet.
+@after 5
+? The machine writes "heart block". What do you point to? | Early or on time | x:ekg/pacnc-step5
++ The P wave before the pause comes too early || Right. In a heart block the P waves keep their time, and one of them is refused. Here the wave knocked before the door could be open.
+- The QRS complexes are narrow and look alike || That is true in many heart blocks as well. It does not decide the question.
+- The pause is shorter than three seconds long || Its length does not tell you where it comes from. A block can make a pause of the same length.
+- He has not noticed anything during the pause || Many people do not notice a heart block either. What he feels does not explain the strip.
 # patient
-? Why is it worth telling this rhythm from AF? | What it changes | g6
-+ One burn line in the right atrium can cure it || Right. For AF the veins of the left atrium have to be isolated, and it comes back more often.
-- Flutter needs no blood thinner || It does, by the same score as AF.
-- Flutter must never be shocked || It answers to a shock better than AF does.
-- The AV node drugs are different || They are the same: a beta blocker, diltiazem or verapamil.
+## Show it to him | x:ekg/pacnc-step2=In the heart;g0
+He has seen the word "pause" and thinks that his heart stopped. Lay the strip on the table.
+- <b>"This is a normal beat, and this is a normal beat.</b> Now look at the hill between them. Here it has a small extra bump."
+- <b>"This bump is one of your early beats.</b> It came so early that the door to the ventricles was still closed."
+- <b>"So one pulse was left out.</b> After 1.2 seconds everything went on. Your heart did not stop."
+why: 1.2 seconds sounds dramatic when a machine marks it in red. For the body it is nothing: the pressure falls only a little, and the next beat is stronger.
+
+## Who is misled by it, and what it costs | x:ekg/mob2-near=A real block;x:ekg/pacnc-near=His strip
+table: The wrong name | What would follow | What speaks against it
+row: AV block of the second degree (Mobitz II) | A pacemaker for life | The P wave is early, and it has another shape
+row: The sinus node stops | A stay in the hospital, perhaps a pacemaker | There is a P wave, hidden in the T wave
+row: A slow heart that needs atropine | A medicine for nothing | Between the pauses the rate is normal
+num: 42 beats a minute | the pulse of a man of 66 years in whom every second beat was such a blocked early beat | He looked like somebody with a sick sinus node. The authors warn that this mix-up can lead to a pacemaker that nobody needs | bigblock25
+err: Stopping a medicine that he needs because of this pause | Medicines that slow the AV node make such pauses a little more frequent, but the pause is harmless | Treat the person and not the word in the report
+
+## What is still to be done | x:ekg/pacnc-step7=In the heart;g4
+The pause needs nothing. The early beats deserve the same questions as always.
+how: Write the finding in clear words into the report: "early beats from the atria, some of them not passed on" ; Ask about alcohol, sleep, energy drinks and cold medicine ; Check potassium and magnesium ; Tell him when to come back: racing for minutes, a faint, no air
+sum: His early beats | 212 beats in 7 days / 168 hours = 1.3 in an hour | A large number begins at about 30 in an hour [pacs13]. He is far away from that
+why: With so few early beats the danger of another attack comes from his weekends and not from this strip.
+? What does he need after this report? | After the report | g4
++ An explanation, and less alcohol than before || Right. The strip is harmless. What can bring the attack back is the next long weekend.
+- A pacemaker, before the pauses get any longer || The pauses depend on early beats and not on a sick node. They do not get longer.
+- Atropine tablets, so that the AV node opens faster || The node works as it should. Atropine would only make his heart race and his mouth dry.
+- A stay in the hospital with a monitor for a week || He has just worn a monitor for a week. It has answered the question.
+
+## When they come in every second beat | x:ekg/pacnc-step6=In the heart;x:ekg/sbrady=It looks like this
+Then the strip hides its secret even better. Every normal beat is followed by an early one that is not passed on. You see a slow and regular rhythm of about 40 a minute, and all T waves look the same, because every single one hides a P wave.
+table: What helps | Why
+row: An old EKG of the same person | There the T waves are without the bump
+row: Climb some stairs or walk | The pattern breaks, and early beats that are passed on appear
+row: Lead V1 | The P wave there is often sharp and stands out
+why: Atropine or a pacemaker would treat the wrong thing here. The leader is not tired. He is set back again and again by an irritated spot. When that becomes quiet, the pulse doubles at once.
+
+=== wap | heart:normal | 30
+sign: P waves of three or more shapes, each with its own QRS, at less than 100 a minute
+goal: Recognize a harmless change of the leader, and tell it from atrial fibrillation and from the fast rhythm of sick lungs.
+first: write down that there are P waves and how many shapes. A healthy person needs nothing else
+slip: calling it atrial fibrillation because the line looks busy, and starting a blood thinner
+feel: It is three o'clock in the morning, and she is fast asleep. The recorder draws this line. The spikes are thin, and they come at almost even distances. But the small bumps in front of them do not stay the same. One points up, the next one points down, another one is almost flat. It looks as if several hands had drawn them in turn.
+mech: The beat starts in the sinus node, then in other spots of the atria, and then in the sinus node again
+# start
+@patient
+## A night in the sleep laboratory | x:ekg/wap-hide=Her strip at 3 a.m.
+Her check-up was normal. A friend works at the university and is looking for healthy people for a study about sleep, and she takes part. She sleeps one night with electrodes on her head and on her chest.
+In the morning the report says: "Possible atrial fibrillation at 3 a.m." She feels as well as ever. Now she sits in front of you and asks whether she can still begin her new job at the school.
+# strip
+## Count the shapes, not the beats | x:ekg/wap-near;x:ekg/wap-step3=One from below
+how: Take one lead, best lead II ; Mark every P wave ; Draw each new shape once ; Three or more shapes, each with a QRS behind it: this is it ; Measure the rate: under 100
+table: The shape in lead II | Where the beat started | PR interval
+row: Points up | At the top of the right atrium, in the sinus node | 0.17 s
+row: Points down | Low in the right atrium, near the AV node | 0.13 s
+row: Small and flat | In the left atrium | 0.15 s
+why: The electrode of lead II sits on the left leg. A wave that comes toward it lifts the line, a wave that runs away from it lowers it. And the closer the start lies to the AV node, the shorter is the way, and the shorter is the PR interval.
+err: Calling it "wandering" when there are only two shapes | Two shapes also come from the sinus node and one single early spot | Look for the third one, on a longer strip
+# heart
+@after 3
+? One of her P waves points down in lead II, and its PR interval is short. Where did this beat start? | Read the P wave | x:ekg/wap-step3
++ Low in the right atrium, close to the AV node || Right. From there the wave has to run upward, away from the leg. And the way to the AV node is short.
+- High in the right atrium, in the sinus node itself || From there the wave runs down toward the leg, and the P wave points up.
+- In the wall of the left ventricle, near its tip || Then the QRS would be wide, and it would come before any P wave.
+- In one of the two branches below the AV node || A beat from there fires the ventricles first. No P wave would stand in front of it.
+@after 5
+? Why does this happen just when she is fast asleep? | The brake at night | x:ekg/wap-step5
++ The vagus nerve slows the sinus node, and other spots keep up || Right. Several places are then almost equally fast, and once one of them is first, once another. In the morning the sinus node speeds up and leads alone.
+- The heart gets less oxygen when the breathing becomes slower || A healthy sleeper has enough oxygen. Low oxygen would make the pulse fast and not slow.
+- The heart lies lower in the chest, and its nerves are stretched || Lying down does not stretch the nerves of the heart. What changes is how strongly they work.
+- The ventricles need a rest and hand the lead over to the atria || The ventricles never lead in a healthy heart. They follow, by day and by night.
+# patient
+## Is it atrial fibrillation? | x:ekg/wap-step6=In the heart;x:ekg/af-near=Atrial fibrillation
+Go through the report with her.
+table: The question | Her strip | Atrial fibrillation
+row: A P wave in front of every QRS? | Yes | No
+row: Is the line between the beats flat? | Yes | No, it trembles
+row: How different are the gaps? | A little, 0.75 to 0.90 s | Very, without any rule
+So the answer is no. The machine has seen P waves that change, and it has taken them for a trembling line.
+num: 442 of 2,298 | strips that a computer had called atrial fibrillation, and that were something else | About one in five | afwrong04
+num: 39 people | in the same study got medicines that they did not need because of the wrong name | Some of them against the rhythm, some against clots. A name on a strip is not harmless | afwrong04
+? The report says "possible atrial fibrillation". What do you write below it? | Correct a report | x:ekg/wap-meas
++ P waves in front of every QRS, three shapes, rate 70: wandering pacemaker || Right. You write down what you see, and with that everybody can check it. The word fibrillation is off the table.
+- Atrial fibrillation is confirmed, because the P waves are not all alike || Different P waves are still P waves. In fibrillation there is not a single one.
+- It cannot be decided, please repeat the night with more electrodes || The strip answers the question. One lead with clear P waves is enough.
+- Atrial fibrillation is unlikely, because she is only 34 years old || The age makes it unlikely, but it proves nothing. The P waves prove it.
+
+## What she needs: nothing | g5;x:ekg/wap-step7=In the heart
+No medicine, no further test, no change in her life. She may swim, work and have children.
+- <b>Tell her what it is:</b> "Your heartbeat does not always start in the same place at night. That is a normal variation, like a runner who changes the lead with others when all of them jog slowly."
+- <b>Tell her what it is not:</b> no fibrillation, no weak heart, no danger of a stroke.
+- <b>Give her a copy</b> of the strip and the right name for it. The next machine may make the same mistake.
+num: 6 of 100 | older people who lived at home and had a rhythm with several starting places | Over the age of 90 it was 15 of 100. They did not die more often than the others | matold14
+err: Ordering a new recording every few months, to be on the safe side | Each one can bring the same false alarm, and she learns to be afraid of her heart | Repeat it only when something new happens: racing for minutes, a faint, shortness of breath
+
+## When you should look further | g1
+The same strip can also be a hint. It depends on who lies in the bed.
+table: The clue | Think of | The first step
+row: Takes digoxin, a beta blocker, diltiazem or verapamil | The medicine slows the sinus node, and others take over | Check the dose, the kidneys, and digoxin also in the blood
+row: COPD, blue lips, coughs more than usual | Low oxygen irritates the atria | Measure the oxygen. The rhythm may soon become fast
+row: Gets dizzy or faints | This rhythm does not explain it | Look for pauses with a recorder
+row: More than 100 a minute | A tachycardia from many spots (MAT) | Look for the lungs, potassium and magnesium
+? A man of 74 years with COPD shows the same strip, and an hour later it runs at 124 a minute. What has changed? | The fast relative | x:ekg/mat
++ Several spots now fire quickly, and his lungs are probably worse || Right. It is the same picture, but more than 100 a minute. This is a sign of an acute illness. Check his oxygen first.
+- Nothing that matters, because the shapes of the P waves are the same || The shapes are the same, but the speed tells you that something is driving the atria.
+- It has turned into atrial fibrillation, so he needs a blood thinner || There are still P waves in front of every QRS. So the atria squeeze, and they do not quiver.
+- His sinus node has recovered, because it can beat fast again || Then all P waves would have one shape. Here many places take turns.
+
+=== mat | heart:mat | 45
+sign: Fast and uneven, but every QRS has a P wave, and the P waves have three or more shapes
+goal: Tell this rhythm from atrial fibrillation, and treat the sick lungs that cause it.
+first: oxygen up to 88 to 92%, open the airways, and bring potassium and magnesium up. The rhythm follows the lungs
+slip: calling it atrial fibrillation. Then the person gets a blood thinner and medicines that do not help, and the lungs wait
+feel: She sits bent forward and breathes through pursed lips, and this line runs over the monitor. It is fast, and no two gaps are alike. The machine has printed "atrial fibrillation". Do not stop at that. Look closely in front of each spike. There is a bump, every time. But look at its shape: once it is round, once it is pointed, once it hangs down.
+mech: Several spots in the atria fire one after the other, and each of them draws a P wave of its own shape
+# start
+@patient
+# strip
+## Fibrillation or not? Three questions | x:ekg/mat-near=Her strip;x:ekg/af-near=Fibrillation
+table: The question | Her strip | Atrial fibrillation
+row: Is there a P wave in front of every QRS? | Yes | No
+row: Is the line between the beats flat? | Yes, for a short moment | No, it trembles all the time
+row: Do the shapes of the P waves come back? | Yes, three shapes take turns | There are none
+how: Take a long strip in lead II and one in V1 ; Mark every P wave with a pen ; Draw the shapes side by side and count them ; Three or more in the same lead at more than 100 a minute: this is it
+num: 442 of 2,298 | strips that a computer had called atrial fibrillation, and that were something else | About one in five. The machine sees uneven beats and guesses. You look | afwrong04
+why: It pays to look twice. The two rhythms look alike, and the treatment is almost the opposite.
+# heart
+@after 3
+? How do you know that these atria still squeeze, although the beats are uneven? | P waves | x:ekg/mat-step3
++ Every QRS has a P wave, and then the line is flat again || Right. A P wave means that one wave has run through both atria. After it they rest. That is an ordinary squeeze, only from another starting place each time.
+- The QRS complexes are narrow and all look the same || This only tells you that the way down through the AV node is healthy. It says nothing about the atria.
+- The rate is above 100, and quivering atria are slower || The atria quiver 300 to 500 times a minute. And the pulse in fibrillation can have any rate.
+- The pressure is good, and without the atria it would fall || Many people have a good pressure in fibrillation as well. You see the squeeze of the atria on the strip and not on the cuff.
+@after 6
+? Why does a shock not help here? | One wave or many spots | x:ekg/mat-step6
++ Spots that are irritated fire again right after the shock || Right. A shock ends a wave that runs in a circle. Here nothing runs in a circle. What irritates the spots, the low oxygen and the medicines, is still there a second later.
+- Sick lungs are full of air, and the current cannot get through || Air does make it harder, but a strong shock still reaches the heart. In the same woman it would end atrial fibrillation.
+- The heart muscle does not answer to a shock without oxygen || It does. People with a very low oxygen are shocked with success when they have ventricular fibrillation.
+- The rate of 122 is too low, a shock works only above 150 || The rate does not decide whether a shock works. What decides is how the rhythm comes about.
+# patient
+## The rhythm is a cry for help from the lungs | g3;g0
+Read her numbers together. Each one irritates the atria a little, and all of them come from the same illness.
+table: What you find | What it means | What it does to the atria
+row: Oxygen 86%, PaO2 52 mmHg | The blood gets too little oxygen | The cells run out of energy and leak calcium
+row: Carbon dioxide 62 mmHg, pH 7.31 | She cannot breathe out enough. The blood gets acid | Acid makes the cells restless. The carbon dioxide also makes her drowsy
+row: Potassium 3.2, magnesium 1.5 | Both are low. Albuterol every hour pushes potassium out of the blood into the cells | The cells of the atria fire more easily
+row: Theophylline 22 mcg/mL | She took extra tablets. The usual upper limit is 20 | It works like adrenaline on the heart
+row: Swollen ankles | The right heart is weak, and blood backs up in front of it | The right atrium is stretched
+row: X-ray: a shadow at the bottom of the right lung | Pneumonia | It is the reason why everything got worse this week
+why: Now the treatment is clear. You do not need a medicine against the rhythm. You need to take away these six things, one after the other.
+num: 20 of 23 | people with severe COPD on a ventilator who had this rhythm and died in the intensive care unit | Without it 23 of 98 died. The rhythm did not kill them. It showed how ill they were | matcopd91
+
+## Oxygen: enough, but not too much | x:mol/hgb-2;g4
+how: Give oxygen through a mask that delivers an exact share, or through a nasal tube ; Aim for 88 to 92% ; Take a blood gas again after 30 to 60 minutes ; Is she getting more drowsy? Then help her breathe with a mask and a machine
+why: She needs oxygen, because her heart and her brain are starving. But with too much of it she keeps more carbon dioxide in her blood. The gas then puts her to sleep, and she breathes even less. Between 88 and 92% both dangers are small.
+num: 9 instead of 4 of 100 | people who died with full oxygen in the ambulance, compared with oxygen that was adjusted to 88 to 92% | 405 people with an attack of COPD took part. The only difference was how much oxygen they got | austin10
+err: Turning the oxygen up to 100% because she is so short of breath | The carbon dioxide climbs, she gets sleepy, and somebody thinks that she has calmed down | Watch the number and her face. Sleepy is a danger sign
+? Half an hour later her oxygen is 98% on the mask, and she is hard to wake. What is the first thing to do? | Too much oxygen | g4
++ Turn the oxygen down to 88 to 92%, and help her breathing at once || Right. She has collected carbon dioxide. She needs a mask that pushes air in with every breath, and if she does not wake up soon, a breathing tube.
+- Leave it, because 98% is normal and she can finally sleep || Such a sleep is not rest. Her blood is getting more acid from minute to minute.
+- Take the oxygen away completely until she is awake again || Then the oxygen falls within a minute to where it was, and the heart suffers. Less, not nothing.
+- Give metoprolol, because the fast rhythm has exhausted her || It could tighten her airways, and it would not take a single drop of carbon dioxide out of her blood.
+
+## Open the airways, treat the infection | x:mol/b2ar-2=Albuterol at work;x:mol/gr-2=The steroid at work
+how: Albuterol together with ipratropium through a nebulizer, not every hour but every 4 to 6 hours when she gets better ; Prednisone 40 mg a day for 5 days ; An antibiotic, because the mucus is green and the X-ray shows pneumonia ; A mask with a breathing machine, because her blood is acid and her carbon dioxide is high
+why: Albuterol opens the airways, but it also drives the heart. That is a price that you pay for a while. Without it she cannot breathe, and lack of oxygen irritates the atria more than the spray does.
+num: 5 days | of a steroid are enough | 314 people got it for 5 or for 14 days. After half a year equally many had had a new attack, 36 and 37 of 100 | reduce13
+num: 40 mg | prednisone a day, one tablet or a few small ones in the morning | More does not work better. It raises the sugar and washes out potassium | reduce13
+tip: How to help her breathing with a mask is shown in the lesson <a href="case.html?case=skill-niv" target="_blank" rel="noopener">Breathing support with a mask</a>.
+
+## Take away what irritates the heart | x:mol/cav-2~magnesium=Magnesium at work;g4
+how: Stop theophylline, and measure its level again ; Magnesium into a vein over 15 to 60 minutes, then check the level ; Potassium as a drink or slowly into a vein, until it is above 4 ; Look for other medicines that drive the heart
+why: Magnesium stands in the way of calcium. Less calcium gets into the cells of the atria, and they fire less on their own. In people with COPD and this rhythm it slowed the pulse, and it may help the normal rhythm to come back [matmag98]. Without enough magnesium the kidneys also lose potassium, so potassium alone does not help for long.
+num: 22 mcg/mL | is her theophylline level. The usual upper limit is 20 | Fits and deadly rhythms come mostly above 30. But this rhythm can begin much earlier: in a woman of 75 years it came back at levels that counted as harmless. So a "normal" level does not clear the medicine | theotox26 theo85
+err: Pushing potassium into the vein as fast as saline | A sudden high potassium stops the heart | A pump, a slow drip, and the monitor on
+
+## If the rate itself does harm | x:mol/b1ar-2~blocker=A beta blocker;g4
+Her pulse is 122, her pressure is 132/78, and she has no pain in the chest. So the rate can wait. If it goes above 140 for hours, or if her pressure falls, there are two medicines.
+table: Medicine | What was found | The danger for her
+row: Metoprolol | It worked in 8 of 9 people | It can tighten the airways while she wheezes
+row: Verapamil | It worked in 4 of 9 people | It lowers the pressure and weakens a tired right heart
+row: A dummy drug | It worked in 2 of 10 people | None. It shows how often the rhythm slows by itself
+The numbers come from the same small study with 13 people [matdrug88]. So nobody knows it exactly. First the lungs, magnesium and potassium, and only then one of these.
+err: Digoxin, because it is an old friend in weak hearts | It does not help in this rhythm, and with a low potassium it easily becomes poisonous [matrev89] | Leave it out
+err: A blood thinner, because the pulse is uneven | The atria squeeze with every beat, so this rhythm makes no clot in the pouch | Only for another reason. But look at the next strips, because atrial fibrillation often follows in sick lungs
+
+## The next morning | x:ekg/stach=The rhythm is becoming regular;g5
+The P waves look alike again, and the gaps are even. Her pulse is 104, her oxygen is 90%, the carbon dioxide has fallen to 50 mmHg, and she is wide awake. Nobody has treated the rhythm.
+table: What you see on the monitor | What it tells you about the lungs
+row: One shape of the P wave, 104 a minute | She is getting better
+row: Again three shapes, 125 a minute | Something is wrong: mucus, low oxygen, a missed dose
+row: No P waves at all, a trembling line | Atrial fibrillation has started. Now count the points for a stroke
+why: This is what the comparison with a smoke alarm means. When the fire is out, the alarm stops. You did not have to touch it.
+? What would be the best first thought when this rhythm comes back tomorrow? | The smoke alarm | x:ekg/mat
++ What has become worse in her lungs or her blood? || Right. Oxygen, mucus, carbon dioxide, potassium, magnesium and the list of medicines. One of them will have the answer.
+- Which stronger medicine will keep her heart quiet? || Medicines for the rhythm help little here, and most of them can harm her.
+- How soon can a specialist close the spots in the atria? || There are several spots, and they change. When the lungs are better, none of them fires.
+- Does she need a shock before the pulse gets any faster? || The spots would fire again a moment later. Nothing runs in a circle here.
+
+## The same strip in other people | g1;x:ekg/wap=The slow relative
+table: The clue | Think of | The first step
+row: Under 100 a minute, feels well | A wandering pacemaker, harmless | Nothing
+row: After a large operation, low oxygen | Fluid in the lungs, a clot in the lungs, pain | Oxygen, then find the reason
+row: Severe infection | Fever, adrenaline, acid blood | Antibiotics and fluid
+row: Takes theophylline and got a new antibiotic (ciprofloxacin) | The antibiotic slows the way out of the body, and the level rises by about a third [theocip88] | Stop theophylline, and measure the level
+row: P waves all of one shape, very fast | One single spot fires, an atrial tachycardia | See the lesson <a href="case.html?case=ekg-atach" target="_blank" rel="noopener">Atrial tachycardia</a>
+
+=== af | heart:hfpef | 55
+sign: No P waves, only a trembling line, and no pattern in the gaps
+goal: Recognize atrial fibrillation at any rate, count the danger of a stroke, and choose a treatment that fits the person.
+first: count the points for the danger of a stroke today, and start the blood thinner when they say so
+slip: thinking that a normal pulse, or a person who feels nothing, means that there is no danger of a stroke
+feel: She feels better this morning and asks whether her heart is all right again. This is her strip. The number beside it says 82, and that looks normal. Now take your eyes off the number and look at the line. A small round bump should stand in front of every spike. You find none, and the line trembles instead. And the spikes follow no rule: two stand close together, then comes a long gap.
+mech: Many small waves run through the atria instead of one, so no P wave can form
+# start
+@patient
+## One day later | g5;g0
+She got furosemide into a vein, so that the water leaves her body, and metoprolol as a tablet, so that her heart beats more slowly. The ibuprofen was stopped. During the night she lost almost 2 liters of water, and this morning she can breathe while she lies on one pillow.
+table: What you measure | Yesterday | Today
+row: Pulse | 104, uneven | 82, uneven
+row: Blood pressure | 162/88 | 138/80
+row: Breaths in a minute | 22 | 16
+row: Oxygen | 94% | 96%
+Everything has become better. So she asks: "Is my heart in order again?" This lesson is the answer to her question.
+# strip
+## How fast is a heart that keeps no time? | x:ekg/af-crr=One gap;x:ekg/af-march=The next one does not fit
+Put the calipers on two spikes. One gap on her strip measures 0.46 s, and that would be 130 beats a minute. Another one measures 0.99 s, and that would be 61. Neither is wrong, and neither helps you. When the beats are uneven, one gap says nothing.
+how: Take 6 seconds of the strip, which are 30 large boxes ; Count every QRS in it and multiply by 10 ; On a printed 12-lead EKG count the whole lowest row, which is 10 seconds, and multiply by 6
+sum: The rate from a printed EKG | 14 QRS complexes in 10 seconds x 6 = 84 | The monitor shows 82, because it also takes an average
+why: The longer you count, the less a single long or short gap can mislead you.
+err: Writing down the first number that the monitor shows | The machine takes the average of only a few beats, so in this rhythm the number jumps up and down | Watch it for a minute, or count the strip
+# heart
+@after 5
+? Why do the beats come without any pattern? | The door | x:ekg/af-step5
++ The AV node takes whatever wave arrives when it happens to be awake || Right. Waves hit the node from all sides, more than five in a second. After each one that gets through, the node sleeps for a moment, and which wave comes next is pure chance.
+- The sinus node changes its speed with every breath and every thought || In this storm the sinus node is not heard at all. And a sinus node that follows the breath gives a pattern that you can see: faster, slower, faster.
+- The ventricles fire on their own and disturb the beats from above || Beats that start in a ventricle are wide, because they creep from cell to cell. The beats on this strip are narrow.
+- The wiring of the ventricles drops every second wave that arrives || That would be a pattern again: always one gap or its double. Here you find any length at all.
+@after 6
+? The gap in front of a beat was long. What is this beat like? | Beat to beat | x:ekg/af-step6
++ Strong, because the ventricle had more time to fill with blood || Right. A full ventricle throws out more. After a short gap it is half empty, and the beat is weak. This is why the pulse feels different every time.
+- Weak, because the heart muscle got tired while it was waiting || Waiting does not tire the muscle. It rests between two beats, and this is also the time when it gets its own blood.
+- Strong, because the atria could squeeze harder than usual || In this rhythm the atria do not squeeze at all, whether the gap is long or short. They only quiver.
+- Normal, because the length of a gap changes only the strip || The strip shows when the heart fires. The time between two beats decides how much blood is in the ventricle.
+@after 7
+? Where do most clots form in this rhythm, and why there? | The clot | x:ekg/af-step7
++ In the pouch of the left atrium, because its blood hardly moves || Right. In 201 of 222 people with a clot in the left atrium it lay in the pouch or came from there [pouch96]. From there the way to the brain is open.
+- In the left ventricle, because it squeezes harder than before || A ventricle that squeezes well washes itself clean with every beat. Clots form there after a large heart attack, when a part of the wall stands still.
+- In the veins of the legs, because the pulse is so uneven || Clots in the legs come from lying still, from injuries or cancer. They travel to the lungs and not to the brain.
+- On the valves, because they open and close much too often || Healthy valves are smooth and always in moving blood. An artificial valve is different, and it needs its own blood thinner.
+# patient
+## Her number is normal. Is she all right? | x:ekg/af-pulse=Her pulse;x:ekg/nsr-pulse=A normal rhythm
+Go through it with her, point by point.
+table: What you compare | Since yesterday | What it means
+row: Her pulse | 104, now 82 | The tablet has slowed the AV node. The ventricles have more time to fill
+row: Her breathing | 22 a minute, now 16 | The water has left her lungs
+row: Her atria | They quiver, as before | They still give no push, and blood still stands in the pouch
+row: Her danger of a stroke | Unchanged | It depends on her age and her illnesses and not on the pulse
+A good answer is: "Your heart has calmed down, and that is why you breathe better. But the rhythm is still uneven, and a clot can form in it. We have to protect you from a stroke."
+why: The word "controlled" is easily misunderstood. It only means that the ventricles do not race. In the atria nothing is under control.
+err: Writing "heart rhythm normal" because the monitor says 82 | The number comes from the ventricles. The next reader stops the blood thinner or never starts it | Write what you see: atrial fibrillation, rate 82, and whether a blood thinner is given
+
+## What to ask her, and why | g0
+table: Ask | Why you ask | What she says
+row: Since when does your heart stumble? | After 48 hours a clot may already be there, and then a shock needs preparation | "A week. Maybe longer, I do not know"
+row: Did an arm, your face or your speech ever fail, even for minutes? | An earlier stroke is the strongest warning of the next one | Never
+row: Do you bleed easily? Have you seen black stool? Do you fall? | A blood thinner makes every bleeding larger. Find the source first | No. One fall last winter, on ice
+row: Which pain pills do you take? | Ibuprofen holds back salt and water, and together with a blood thinner it causes bleeding | Ibuprofen on most days
+row: Do you snore, and does somebody see you stop breathing? | These pauses stretch and irritate the atria | She has a mask for it but does not use it
+row: How much alcohol? | One drink doubles the odds of an attack in the next four hours [drinks21] | A glass of sherry on Sundays
+num: 3.5 instead of 1.5 of 1,000 | people with a serious bleeding within 14 days of taking a pill such as ibuprofen | 150,900 people with atrial fibrillation were followed in Denmark. The pills also went along with more clots. For her this means acetaminophen instead | nsaidaf14
+
+## The tests that everybody with new atrial fibrillation needs | g4;g4p
+The guideline asks for an ultrasound of the heart, a blood count, the salts and kidneys, and the thyroid [af23]. Each test answers one question.
+table: Test | The question behind it | Her result
+row: Ultrasound of the heart | Is the squeeze strong? Is a valve sick? How wide is the left atrium? | The squeeze is normal (62%). The wall is thick, and the left atrium is wide
+row: Thyroid (TSH) | Is too much thyroid hormone the cause? Then the rhythm goes away when the thyroid is treated | Normal
+row: Kidneys and potassium | Blood thinners leave the body partly through the kidneys. How much may she get? | Creatinine 1.2 mg/dL, potassium 4.6 mEq/L
+row: Blood count | Is she losing blood already? | Hemoglobin 11.6 g/dL, a little low
+why: The strip only gives you the name. These tests show what can be cured, which medicine would harm her, and how much of it she may get.
+tip: The low hemoglobin is a question of its own. Look for a lack of iron and for blood in the stool now, because a blood thinner makes a hidden bleeding worse. It is a reason to search and no reason to leave her without protection.
+
+## Count the danger of a stroke | heart/af/5=A clot in the pouch;x:ekg/af-step8=In the heart
+The score has the name CHA₂DS₂-VASc. Every letter stands for something that makes a clot more likely.
+table: Letter | The question | Her points
+row: C | Heart failure or a weak heart? | 1
+row: H | High blood pressure? | 1
+row: A₂ | 75 years or older? This counts twice | 2
+row: D | Diabetes? | 1
+row: S₂ | A stroke before? This counts twice | 0
+row: V | Narrowed arteries or an old heart attack? | 0
+row: A | 65 to 74 years? | 0, her age is already counted
+row: Sc | A woman? | 1
+sum: Her score | 1 + 1 + 2 + 1 + 1 = 6 | A blood thinner is recommended from 3 points in women and from 2 in men [af23]. She is far above it
+num: About 5 of 100 a year | people with 6 points who have a stroke or another blocked artery without a blood thinner | 10,927 people who took no warfarin were followed, and with 6 points it was 4.8 of 100 each year. One year sounds harmless. But she may live with it for ten or fifteen years, and the danger comes back every year | atriascore13
+why: Notice what is not in the score: how fast the heart beats, whether the rhythm comes and goes, and how much the person feels. None of these protects from a clot.
+
+## The blood thinner: which one, and how much | x:mol/fxa-3=A relative of apixaban at work;g5
+She gets apixaban, 5 mg in the morning and 5 mg in the evening.
+why: A clot is a net of threads. A chain of proteins has to be set off before the threads are woven, and factor Xa is one link of this chain. Apixaban blocks this link. Aspirin does something else: it keeps the platelets from sticking together. Platelets matter most in the fast blood of the arteries. In the standing blood of the pouch the threads matter more. That is why aspirin helps so little here.
+num: 1.6 instead of 3.7 of 100 a year | strokes and blocked arteries with apixaban, compared with aspirin | 5,599 people took part who could not take warfarin. Serious bleedings were almost equally frequent: 1.4 with apixaban, 1.2 with aspirin | averroes11
+num: 2.1 instead of 3.1 of 100 a year | serious bleedings with apixaban, compared with warfarin | It also prevented more strokes than warfarin, and nobody has to check the clotting time every few weeks | apix11
+num: 2 of 3 signs | needed for the half dose of 2.5 mg: age 80 or more, weight 60 kg (132 lb) or less, creatinine 1.5 mg/dL or more | She is 79, heavy, and her creatinine is 1.2. She has none of the signs, so she gets the full dose | af23
+err: Giving aspirin because it seems gentler | It bleeds almost as often and prevents far fewer strokes | A real blood thinner, or nothing. Aspirin only for another reason, such as a new stent
+err: Giving the half dose to be careful | In 13,392 people without a reason for it, too low a dose of apixaban went along with almost five times as many strokes and no fewer bleedings [doselow17]. Strokes were few, so the number is rough | Count the three signs, and give the dose that fits
+err: Stopping it when the rhythm is normal again | Atrial fibrillation comes back, often without being noticed, and her points are still there | It stays as long as the points say so [af23]
+? She is afraid of bleeding and asks for aspirin instead. What do you tell her? | Which blood thinner | x:mol/fxa-3
++ Aspirin bleeds almost as often and prevents far fewer strokes || Right. 3.7 of 100 people had a stroke or a blocked artery in a year with aspirin, and 1.6 with apixaban. The bleedings were nearly the same [averroes11].
+- Aspirin is enough as long as the pulse stays below 100 || The pulse has no influence on the clot in the pouch. That is the trap of this whole lesson.
+- Aspirin works just as well, but it has to be taken for life || It does not work as well. The clot in the pouch is made of threads, and aspirin works on the platelets.
+- Neither is needed, because the ultrasound shows a good squeeze || The good squeeze belongs to the ventricle. The clot forms in the atrium, and that only quivers.
+
+## Slow enough, but not too slow | x:mol/b1ar-2~blocker=A beta blocker;g5
+Her ventricle is thick and stiff. A stiff ventricle fills slowly, like a new balloon. If the gap between two beats is short, it stays half empty, and the blood backs up into the lungs. So a slower pulse helps her more than others.
+table: Medicine | How it slows the AV node | When it fits
+row: Metoprolol (a beta blocker) | It takes the place of adrenaline | The usual first choice, and the one she gets. Take care with asthma
+row: Diltiazem or verapamil | It closes the gates for calcium | Good when the squeeze is strong. Harmful when the heart is weak
+row: Digoxin | It makes the vagus nerve stronger, the brake of the heart | For people who move little, or together with one of the others. The dose depends on the kidneys
+num: Under 110 | a resting pulse that is slow enough for most people | In 614 people it was as good as a pulse under 80: after three years 12.9 and 14.9 of 100 had had a serious event. If she still gets short of breath, aim lower | race10
+num: 160 people | with lasting atrial fibrillation and shortness of breath, 76 years old on average | A low dose of digoxin and a beta blocker were equally good after six months. So there is a second choice when a beta blocker makes her tired | rateaf20
+err: Raising the dose until the monitor shows 50 | A stiff ventricle cannot take in much more blood, however long it waits. Fewer beats then simply mean less blood, and she gets dizzy and tired | Stop at the pulse at which she can climb her 12 steps
+
+## Bring the rhythm back, or leave it? | x:ekg/af-step9=In the heart;x:dev/pads
+A slow pulse gives her time. It does not give her back the push of the atria. So ask two questions: how much does the rhythm bother her, and how likely is it that a normal rhythm will last?
+- <b>For it:</b> her heart is stiff and needs the push. The rhythm is new. She is short of breath.
+- <b>Against it:</b> her left atrium is already wide, so the rhythm may come back.
+The plan for her: three weeks of apixaban without a missed dose, then a shock under a short sleep, then at least four more weeks of apixaban, and in her case for life because of her points. If the rhythm comes back and bothers her, an ablation can help. The guideline calls it useful for people with a stiff heart and complaints from this rhythm [af23].
+num: 3.9 instead of 5.0 of 100 a year | deaths from the heart, strokes and hospital stays when the normal rhythm was brought back early | 2,789 people took part, and the rhythm had been known for less than a year. So the first year is the time to decide | east20
+err: Shocking her today because she is in the hospital anyway | Nobody knows how long it has lasted. When the atrium squeezes again, it can throw a hidden clot into the brain | Three weeks of a blood thinner first, or a look into the pouch with an ultrasound probe in the esophagus
+? Her ventricle squeezes normally. Why does she still gain from a normal rhythm? | The stiff heart | g2;x:ekg/af-step6=In the heart
++ Her stiff ventricle needs the push of the atria to fill up || Right. In healthy people this push brings 46% of the filling at the age of 80 [atrial87]. A stiff ventricle depends on it, and in atrial fibrillation it is gone.
+- The normal rhythm makes the muscle of the ventricle softer || The wall is thick from decades of high pressure. A rhythm does not change that within days.
+- She can then stop the apixaban a few days after the shock || Her six points stay the same. The blood thinner goes on, also when the rhythm is normal.
+- A normal rhythm lowers the blood pressure in the arteries || That is the work of tablets, less salt and less weight. The gain for her lies in the filling of the heart.
+
+## What feeds the rhythm | g1;x:ekg/af-step10=In the heart
+The atrium has been under strain for years, and most of it can be changed.
+table: What strains her atria | What she can do | What it brings
+row: Weight (her body mass index is 37) | Lose at least a tenth of it, slowly | Six times the chance to stay free of attacks [weight15]
+row: High blood pressure | Tablets every day, less salt, no ibuprofen | Less pressure on the thin wall of the atrium
+row: Pauses in breathing at night | Find a mask that fits, and wear it | Better sleep and more oxygen. Small trials could not show fewer attacks so far [af23]
+row: Sitting all day | Walk, as far as she can, up to 210 minutes a week [af23] | Fewer attacks and more strength for the stairs
+why: Pills treat the result, these four treat the reason. If only the pills are given, the atrium goes on getting wider, and the rhythm becomes harder to change every year.
+
+## What she takes home | g6
+- <b>Call 911 at once</b> when your face hangs on one side, an arm falls down or your speech is slurred. Do not wait to see if it passes.
+- <b>Take apixaban twice a day,</b> and never stop it on your own. The protection is gone within a day or two.
+- <b>Black stool, blood in the urine or a hard knock on the head:</b> let somebody look at it the same day.
+- <b>For pain</b> take acetaminophen and not ibuprofen.
+- <b>Weigh yourself every morning.</b> If the weight climbs from day to day, the water is coming back.
+- <b>Feel your pulse</b> for a whole minute when you are not well. More than 110 at rest, or slow with dizziness, is a reason to call.
+? Three months later her rhythm is normal, and she feels well. What about the apixaban? | The points stay | x:ekg/nsr
++ She goes on taking it, because her six points have not changed || Right. Attacks come back, and many are not felt. The points say how dangerous the next one would be.
+- She stops it, because a normal rhythm cannot make a clot || The rhythm can change tonight, and nobody would notice it. The clot does not ask how she felt last week.
+- She takes half the dose now, as a compromise for both sides || Half the dose gives less protection, and it does not cause fewer bleedings [doselow17].
+- She changes to aspirin, which is enough for a normal rhythm || Aspirin hardly protects from this kind of clot, neither now nor in the next attack.
+
+## The same strip in other people | g1;x:ekg/af-step10=In the heart
+The strip is the same, and the person behind it is not.
+table: The clue | Think of | What changes
+row: A young man after a weekend of drinking | Alcohol and lack of sleep | Water, potassium, magnesium and time. It usually ends by itself
+row: Thin, sweating, trembling hands | Too much thyroid hormone | Treat the thyroid. A beta blocker helps at once
+row: The third day after heart surgery | Irritated, swollen atria | Slow the pulse and wait. It often goes away
+row: A mitral valve that is narrow from rheumatic fever | A very high danger of clots | Warfarin, not the newer blood thinners [af23]
+row: A pulse of 40 without any medicine for it | A sick AV node | No tablet that slows. Ask about a pacemaker
+row: A pulse that is suddenly slow and EVEN | A complete block below the atria, or too much digoxin | See the lesson <a href="case.html?case=ekg-afchb" target="_blank" rel="noopener">AF with complete block</a>
+
+=== afrvr | heart:afrvr | 55
+sign: Fast, narrow and uneven, without P waves
+goal: Decide within a minute whether this person needs a shock, a medicine that slows the heart, or first of all the treatment of something else.
+first: look at the person and decide whether an organ is starving because of the rate. If yes, a synchronized shock. If not, find the reason, then slow the AV node
+slip: treating the number on the monitor. In a person who is bleeding or has a severe infection the fast pulse is an answer, and slowing it does harm
+feel: She sits upright in bed, and this line races over the monitor. The spikes are thin and stand close together, and the number jumps between 120 and 160. At first sight the beats look even. Now lay the edge of a sheet of paper along the spikes, mark two of them and move the paper. The marks do not fit anywhere. In front of the spikes you find no bump, only a line that trembles.
+mech: Many small waves run through the atria, and an AV node that is wide awake lets too many of them through
+# start
+@patient
+# strip
+## Is it really uneven? | x:ekg/afrvr-march=The calipers do not fit;x:ekg/svt-march=For comparison: AVNRT
+The faster a heart beats, the smaller the differences look. On her strip the gaps lie between 0.24 s and 0.54 s. That is a difference of seven small boxes, and still the eye takes it for a regular rhythm.
+how: Set the calipers on two neighboring spikes ; Move them along the strip without changing them ; If they fit five times in a row, the rhythm is regular ; If not, look for P waves in front of the spikes
+table: What you find | What it is
+row: Uneven, without P waves | Atrial fibrillation
+row: Uneven, with P waves of three or more shapes | A tachycardia from many spots in the atria (MAT)
+row: Perfectly even, about 150 | Think of atrial flutter
+row: Perfectly even, 180 or more | Think of a small circle at the AV node (AVNRT)
+why: This is worth the half minute. Each of these rhythms is treated in another way. A push of adenosine ends AVNRT. In atrial fibrillation it only frightens the person.
+# heart
+@after 3
+? At her heart you count 142 beats, at her wrist only 118 in the same minute. Why? | Pulse deficit | x:ekg/afrvr-step3
++ Very early beats find an almost empty ventricle and make no pulse || Right. The muscle squeezes, but there is hardly any blood to throw out. The EKG shows electricity, and only the pulse shows blood.
+- The artery at the wrist is narrow, so that some waves get lost in it || A narrow artery would weaken every beat in the same way. It does not leave out single ones.
+- The monitor also counts the small waves of the atria as beats || They are far too small to be counted. You also counted the beats with a stethoscope, and there you hear only the ventricles.
+- The heart valves stay open in these beats and let the blood run back || The valves are healthy. They do not even open in these beats, because the pressure in the ventricle is too low.
+@after 5
+? You press the button for the shock. What must the marks on the screen sit on, and why? | The timed shock | x:ekg/afrvr-step5
++ On the QRS, because a shock on the T wave can start ventricular fibrillation || Right. During the T wave a part of the ventricles is awake and another part still asleep. A shock at this moment breaks the wave into pieces.
+- On the T wave, because the ventricles are resting then and feel no pain || The person feels the shock at any moment, which is why a short sleep comes first. And the T wave is just the dangerous time.
+- On the trembling line, because the waves of the atria have to be hit || The shock reaches all of the atria at any moment. The time is chosen to protect the ventricles.
+- It does not matter, as long as the energy is 200 J or more || The energy ends the rhythm. The timing keeps the ventricles safe. You need both.
+# patient
+## Is she in danger right now? | g2;g0
+Ask one question before you touch any medicine: is an organ starving because of this rate? Look at her and not at the monitor.
+table: Look for | What it would mean | What you see in her
+row: Confused or hard to wake | The brain gets too little blood | She is awake and tells you exactly when it began
+row: Cold, gray, sweaty skin with a low pressure | All organs get too little blood | Her pressure is 98/66, but her hands are warm
+row: Pressure in the chest | The heart muscle is starving | None
+row: Crackles over the lungs, bubbles when she breathes | Water in the lungs | Her lungs are clear, and her oxygen is 98%
+None of the four is there. So you have time for a medicine. If one of them came from this rhythm, you would give a synchronized shock with at least 200 J [als25], and nobody would lose time with a tablet or a drip.
+why: A pressure of 98/66 is low for a woman with high blood pressure. It is a warning, but not yet an emergency. The same number in a person who is gray and confused would decide for the shock.
+num: 75 instead of 34 of 100 | people whose first shock worked when it was given with 360 J and not with 125 J | 276 people took part. The skin and the heart did not suffer more from the high energy. So do not start low to be kind | shock20
+tip: How to give the shock step by step is shown in the lesson <a href="case.html?case=skill-cardiovert" target="_blank" rel="noopener">Synchronized cardioversion</a>.
+
+## What is driving it? | g1;x:ekg/afrvr-step2=In the heart
+Atrial fibrillation gives the storm. Something else opens the door. Go through the list before you slow her.
+table: Look for | How you find it | What you find in her
+row: Infection | Temperature, cough, burning urine, a red leg | None
+row: Bleeding or lack of water | Pale skin, black stool, dry mouth | Her mouth is moist, and her blood count is normal
+row: A clot in the lungs | Sudden shortness of breath, one thick leg, low oxygen | Her oxygen is 98%, both legs are slim
+row: A heart attack | Pain, changes in the ST segments | No pain. Troponin is raised a little, because the fast heart needs more than it gets
+row: Too much thyroid hormone | TSH | 1.8 mIU/L, normal
+row: Salts | Potassium, magnesium | 3.7 mEq/L and 1.7 mg/dL, both at the lower edge
+row: Alcohol, missed tablets, no sleep | Ask | Two glasses of wine every evening
+num: 41 against 7 of 100 | acutely ill people who were harmed when the rate or the rhythm was treated, and when it was left alone | 416 people had this rhythm together with another severe illness. In only 19 of 100 did the attempt slow the heart. So first treat what stands behind it | illaf15
+err: Slowing a heart that is fast because of a severe infection or a bleeding | The fast beats keep the blood moving. Without them the pressure breaks down | Fluid, antibiotics or blood first. The pulse comes down by itself, or you slow it afterward
+? Another patient has the same strip at 150, pneumonia, a temperature of 102.9 °F and a pressure of 88/50. What comes first? | Answer or cause | g3
++ Fluid and antibiotics, because the infection is driving the rate || Right. Fever and adrenaline hold the AV node open. If the pulse stays high after the fluid and does harm, you can still slow it, with care.
+- Diltiazem into a vein, because the resting rate is far above 110 || It would weaken the squeeze and open the vessels. The pressure of 88 would fall further.
+- A synchronized shock, because the upper pressure is below 90 || The pressure is low because of the infection. After a shock the atria would fibrillate again within minutes, since nothing has changed.
+- A beta blocker as a tablet, because it works slowly and gently || Slow does not mean harmless. The body lives from these fast beats now, and the tablet would take them away for hours.
+
+## Slow the door: which medicine for her? | g7;x:mol/cav-3=A relative of diltiazem at work
+The ultrasound shows a good squeeze (55%), and she has no asthma. So both first choices are open to her: diltiazem or metoprolol.
+table: The person in front of you | Good choice | Not this one
+row: A strong heart | Diltiazem or metoprolol into a vein | Digoxin alone. Diltiazem slows the pulse within 5 minutes, digoxin after 3 hours [af23]
+row: A weak heart, or water in the lungs | Amiodarone or digoxin | Diltiazem and verapamil. They weaken the squeeze
+row: Asthma or COPD with a wheeze | Diltiazem | Metoprolol can tighten the airways
+row: A wide QRS that changes its shape, very fast | A shock, or procainamide | Everything that slows the AV node
+how: Place a line in the vein, and connect the monitor and the pressure cuff ; Give diltiazem 0.25 mg for each kg over 2 minutes, for her 18 mg ; Measure the pressure every 2 minutes ; Not slow enough after 15 minutes: 0.35 mg for each kg ; When the pulse falls, go on with 5 to 15 mg an hour, or change to tablets
+why: The AV node fires with calcium. Diltiazem closes a part of these gates, so the node needs longer to wake up, and fewer waves get through. The atria go on quivering.
+sum: Her first dose | 72 kg (159 lb) x 0.25 mg = 18 mg | Slowly, over 2 minutes. A fast push makes the pressure fall
+watch: The pressure can fall for a few minutes. Hers starts at 98. Keep the legs ready to be lifted and a bag of saline connected, and stop when she gets dizzy.
+
+## The numbers behind the choice | g7;g7p
+num: 14 studies, 1,732 people | in which diltiazem was compared with metoprolol | The goal was reached in time more often with diltiazem, and the pressure did not fall more often | dilt22
+num: 33 instead of 15 of 100 | people with a weak heart whose heart failure got worse with diltiazem, compared with metoprolol | This is why you look at the squeeze first, with an old report or an ultrasound at the bedside | af23
+num: 2.5 to 5 mg | metoprolol into a vein over 2 minutes, up to three times | The other first choice. It is the better one when adrenaline is the reason, for example with too much thyroid hormone | af23
+num: 63 instead of 40 of 100 | people who reached the goal when magnesium was given as well | It also slows the AV node, costs little, and her magnesium is low anyway | af23
+num: Under 100 to 110 | the pulse to aim for at rest | It does not have to be 70. The danger lies in chasing a beautiful number with too much medicine | race10
+err: Giving diltiazem and a beta blocker into the vein one right after the other | Both slow the same node and lower the pressure. Together they can stop the beats that get through | Choose one, give the full dose, and wait until it works
+err: Giving a medicine for the AV node when the QRS is wide, changes its shape and is very fast | Then the waves run down over an extra pathway. If the node is closed, all of them take this way, and the ventricles can start to fibrillate | A shock when the person is unwell, otherwise procainamide. See the lesson <a href="case.html?case=ekg-preaf" target="_blank" rel="noopener">Pre-excited AF</a>
+? She has a second attack a year later. Now the ultrasound shows a weak heart (25%) and her lungs are full of water. Which medicine must she NOT get? | The weak heart | g7
++ Diltiazem, because it weakens the squeeze of the ventricle || Right. The calcium that it holds back is also the calcium that the ventricle needs to squeeze. Heart failure became worse in 33 of 100 such people [af23].
+- Furosemide, because it takes water out of the vessels || Water in the lungs is just what has to leave. It is one of the first medicines that she needs.
+- Amiodarone, because it only works in the ventricles || It also slows the AV node, and it is one of the choices for a weak heart.
+- Oxygen, because it makes the pulse even faster || Low oxygen drives the pulse, oxygen does not. She gets it when her number is low.
+
+## A shock today, or not? | x:ekg/afrvr-step7=In the heart;heart/af/5=A clot in the pouch
+She woke up at two in the morning, ten hours ago. That sounds like less than 48 hours. But her watch had warned her before, so nobody knows when it really began.
+table: What you know | What you may do
+row: Certainly less than 48 hours, 0 or 1 point | A shock or a medicine that brings the rhythm back, or just wait
+row: Less than 48 hours, 2 points or more | A blood thinner now. A look at the pouch first can be reasonable [af23]
+row: 48 hours or longer, or nobody knows | Three weeks of a blood thinner first, or a look at the pouch with a probe in the esophagus (TEE) [af23]
+row: The person is in danger | The shock at once, together with the blood thinner
+sum: Her points | High blood pressure 1 + age over 75 2 + diabetes 1 + woman 1 = 5 | So she needs a blood thinner for good, whatever happens to the rhythm
+num: 69 of 100 | people with a new attack whose heart found its rhythm again within 48 hours, only with a slower pulse | They came within 36 hours of the start. After four weeks they were as well off as those who had been shocked at once (91 and 94 of 100 in a normal rhythm). So waiting a day is a real choice and not neglect | wait19
+num: At least 4 weeks | of a blood thinner after every shock | The atrium is stunned after a shock and squeezes weakly for weeks. Most clots form in this time, although the strip already looks normal | af23
+err: Believing the time on the clock | People notice a rhythm when it gets fast, not when it begins | If you are not certain, treat it like more than 48 hours
+
+## Two hours later | x:ekg/af=Slower now;g8
+Her pulse is 88, her pressure is 124/76, and she breathes calmly. The rhythm is still atrial fibrillation. What is left to do?
+- <b>The blood thinner:</b> apixaban 5 mg twice a day, starting today. Her creatinine is 0.9 and she weighs 72 kg, so she gets the full dose.
+- <b>Tablets</b> that keep the pulse down, metoprolol or diltiazem.
+- <b>Magnesium and potassium</b> back to normal.
+- <b>A sleep study.</b> Her husband has seen her stop breathing. The study will later show severe sleep apnea.
+- <b>The wine.</b> When regular drinkers stopped, the rhythm came back in 53 of 100 within six months, otherwise in 73 of 100 [abstain20].
+- <b>A decision about the rhythm.</b> It is new and it bothers her. So she should get the choice: a shock in three weeks, a medicine for the rhythm, or an ablation.
+? Her pulse is 88 now and she wants to go home. What must not be forgotten? | Before she goes home | x:ekg/af
++ The blood thinner, because she has 5 points and the atria still quiver || Right. The slow pulse has made her feel well, but the blood in the pouch still stands still.
+- A second dose of diltiazem into the vein, to get below 60 || Under 110 at rest is enough. More medicine brings dizziness and falls.
+- Aspirin, because her troponin was a little higher than normal || It rose because the heart was fast for hours. This is not a blocked artery, and aspirin does not protect from the clot in the pouch.
+- A week of bed rest, until the rhythm has settled down || Lying still weakens her and makes clots in the legs more likely. She may walk.
+
+## When it goes on for weeks | x:ekg/afrvr-step8=In the heart;g5
+Some people do not feel the racing at all. They come only when they get short of breath, and then the ultrasound shows a weak heart.
+why: A heart that never rests uses up its stores of energy, and its walls get thin and wide. The good news is that this can turn back. In animals the heart recovered within one to two weeks after the racing was stopped [tachy97]. In people it can take months.
+err: Calling it a weak heart for life after the first ultrasound | It may be the result of the rate and not its cause | Bring the rate or the rhythm back to normal and repeat the ultrasound after some months
+tip: That is one more reason to teach everybody over 65 to feel the pulse for a minute from time to time. An uneven pulse is the sign, not a fast one.
+
+=== flutter | heart:aflutter | 55
+sign: Regular and stuck near 150, with a saw between the beats
+goal: Think of flutter whenever a pulse stands still at 150, prove it, and know how it is ended for good.
+first: record 12 leads and look for the saw in II, III and aVF. Slow the AV node, and ask how long it has lasted before anybody plans a shock
+slip: calling a steady 150 a fast sinus rhythm. A sinus node moves, flutter does not
+feel: He is lying down now, and you have the strip in your hand. The spikes are narrow, and the gaps between them are all the same. The monitor says 150. You talk with him, he sits up, he coughs, he lies down again. The number still says 150. Remember this feeling: no healthy heart is so stubborn. Then look at the line between the spikes. Is there any place where it is flat?
+mech: One wave runs around a ring in the right atrium 300 times a minute, and the AV node lets every second lap through
+# start
+@patient
+# strip
+## The number that does not move | x:ekg/flutter-crr=His strip;x:ekg/stach-crr=A fast sinus rhythm
+A pulse of 150 alone proves nothing. A man of his age can reach it when he runs up a hill. But he is lying in bed.
+sum: The highest rate of a healthy sinus node | 208 minus 0.7 times 63 = 164 | 150 would be more than nine tenths of his maximum, and that at rest [maxrate01]
+table: Watch for a few minutes | Sinus node | Flutter
+row: He sits up or talks | The rate rises | It stays
+row: He gets fluid or a medicine for pain | The rate falls, step by step | It stays
+row: The way it changes | Like a dimmer | Like a switch: 150, then 75 or 100
+row: In front of the QRS | One round P wave, then a flat line | A line that is never flat
+why: A sinus node listens to the body. A wave that runs around a ring listens to nobody. It needs the same time for every lap, whether the person sleeps or is afraid.
+tip: Learn this one sentence: a narrow, regular pulse of about 150 at rest is flutter until you have proved something else.
+
+## Four ways to find the saw | x:leads/r_flutter-II-III-aVF-V1=12 leads;x:ekg/flutter-near
+At two waves for each QRS most of the saw is covered. These four tricks uncover it. Try them on his EKG.
+how: Look at II, III and aVF first, there the teeth are the largest ; Turn the paper upside down, and the teeth suddenly look like a row of P waves ; Cover the QRS complexes with a strip of paper and look only at what is left ; Measure from one bump to the same bump one beat later, halve the distance and look exactly there
+why: In II, III and aVF the electrode looks at the heart from below. The wave runs away from it up the middle wall, and that draws the long slope of each tooth. In V1 the electrode sits right in front of the right atrium, and there each lap draws a small sharp bump.
+# heart
+@after 4
+? One lap takes 0.2 seconds, and the AV node lets every second wave through. How fast is the pulse? | A little arithmetic | x:ekg/flutter-step4
++ 150, because 300 laps in a minute are divided by two || Right. 60 seconds divided by 0.2 are 300 laps. Half of them get through. When you know this, you never forget the number.
+- 300, because every lap also fires both of the ventricles || Then every wave would get through. A healthy AV node cannot do that. When it does happen, the person is in great danger.
+- 100, because the node needs two laps of rest after each beat || That would be every third wave. It exists, but it is rare. Here one lap of rest is enough.
+- 75, because half of the waves are lost twice on the way down || That would be every fourth wave. It is typical when a medicine has slowed the node.
+@after 6
+? You close the AV node for some seconds with adenosine. What does the strip show? | Uncovered | x:ekg/flutter-step6
++ The saw alone for a few seconds, and after that the 150 again || Right. The circle does not need the AV node, so it goes on. The pause only lets you see it.
+- A normal rhythm, because the circle has been broken by the pause || That happens in AVNRT, where the circle runs through the node itself. Here it runs far away from the node.
+- A flat line, because the atria stop together with the ventricles || The atria do not wait for the ventricles. Only the way down is closed.
+- Slower teeth, because the medicine also slows the wave in the ring || Adenosine works on the node. The muscle of the ring conducts as fast as before.
+@after 9
+? Why does one line of scar end this rhythm? | The bridge | x:ekg/flutter-step9
++ Every lap has to cross the narrow bridge, and the scar closes it || Right. A wave that meets a wall of scar dies there, and no lap can be finished any more.
+- The scar takes away the cells that fire the first beat of each lap || Nothing fires each lap anew. One single wave keeps running. That is why it does not help to look for a spot that fires.
+- The scar makes the right atrium smaller, so the wave has no room || The atrium keeps its size. A line of a few centimeters is enough, when it lies in the right place.
+- The scar separates the atria from the ventricles, so nothing gets down || The AV node lies somewhere else and is left alone. After the treatment every P wave is followed by a QRS.
+# patient
+## Is he in danger right now? | g2;g0
+table: Look for | What it would mean | What you see in him
+row: Confused or faint | The brain gets too little blood | He tells you jokes about his boat
+row: Gray, cold, sweaty | All organs get too little blood | His skin is warm. His pressure is 104/68
+row: Pressure in the chest | The heart muscle is starving | None
+row: Water in the lungs | The heart cannot keep up | A few whistles from his COPD, but no crackles
+There is time. If one of these signs came from the rhythm, you would give a synchronized shock and start with 200 J [als25].
+why: His ventricles have only 0.4 seconds for each beat, and the atria no longer push. A healthy heart bears that for days. But he has come after two days because he gets short of breath. A few weeks like this, and the ventricle would become weak [tachy97].
+tip: Look at the veins of his neck. They flicker, faster than you can count. This is the right atrium at 300 a minute, and you see it with your own eyes.
+
+## Slow the AV node, so that he feels better | x:mol/cav-3=A relative of diltiazem at work;g5
+His ultrasound shows a good squeeze, and he wheezes a little. So diltiazem fits better than a beta blocker.
+how: Diltiazem 0.25 mg for each kg into a vein, over 2 minutes ; Check the pressure every 2 minutes, because he starts at 104 ; Not slower after 15 minutes: 0.35 mg for each kg ; Then 5 to 15 mg an hour ; Record a strip when the rate changes, because now you can see the saw
+why: This is harder than in atrial fibrillation. There the waves come at any moment, and a slower node simply catches fewer of them. Here the node has to skip a whole lap more. From 150 it can only go to 100 or to 75, and often it does not move at all.
+num: 0.25 mg for each kg, then 5 to 15 mg an hour | the dose of diltiazem | The same as in atrial fibrillation. If the pressure falls or nothing happens, do not add more and more. End the rhythm instead | af23
+err: Pushing adenosine to end the flutter | It cannot end it, because the circle does not need the AV node. And in people with asthma or COPD it can tighten the airways [adenasthma05] | For him the saw is easy to see when the rate slows. Adenosine is only a test, and he does not need it
+err: Giving flecainide or propafenone alone | The laps get slower, and then the AV node can follow every one of them. The pulse can jump to 200 (you saw it in the last step) | If one of them is used, a medicine that slows the AV node belongs to it, at least 30 minutes earlier [af23]
+? After an hour of diltiazem his pulse is still 150. What is the best next step? | When the node does not slow | g5
++ Plan to end the rhythm, with a look for a clot and then a shock || Right. Flutter resists medicines that slow the node, and it ends easily with a shock. He has had it for two days, so the question of a clot comes first.
+- Add a beta blocker to the diltiazem, into the vein as well || Two medicines for the same node can stop it completely, and they lower the pressure together. His pressure is 104 already.
+- Double the diltiazem every ten minutes until the pulse gives way || What rises with the dose is the danger for his pressure. The node may still let every second wave through.
+- Give flecainide into the vein, because it slows the wave in the ring || That is just the trap. With slower laps the node can let every single one through.
+
+## Two days: is there a clot? | heart/af/5=A clot in the pouch;x:ekg/flutter-step8=In the heart
+His atria have not squeezed for two days or more. Before anybody makes them squeeze again, the pouch of the left atrium has to be safe.
+table: The way | What happens | For whom
+row: Look first | A probe with ultrasound in the esophagus (TEE) shows the pouch. If it is empty, the shock can follow the same day | People who feel bad with it, like him
+row: Wait first | Three weeks of a blood thinner without a missed dose, then the shock | People who feel well with a slow pulse
+In both cases a blood thinner starts now and goes on for at least four weeks after the shock [af23].
+sum: His points | Heart failure 0 + high blood pressure 0 + age 63 0 + diabetes 0 + man 0 = 0 | He needs the blood thinner around the shock. Later, with 0 points, he does not need it for good
+why: After the shock the atrium is stunned. The strip looks normal, but the squeeze is weak for weeks. This is why somebody with 0 points also needs the blood thinner in this time.
+num: 0 of 34 and 12 of 404 | people with a clot before a shock, with flutter and with fibrillation | Clots seem to be rarer in flutter. But only 34 people had flutter, which is far too few to rely on it | clotfl24
+err: Sending him home without the question of the points | High blood pressure or diabetes may come next year, and every new illness adds a point | Count again at every visit, and measure his blood pressure
+
+## The shock | x:dev/pads;g6
+Flutter is one single wave, so it is easy to stop.
+how: Six hours without food ; Pads on the chest, one in front and one on the back ; Switch on "sync" and check the marks on the QRS complexes ; Let him sleep for some minutes, with somebody who watches only his breathing ; 200 J ; Record 12 leads
+num: 33 J, compared with 71 J | the energy that was enough on average, in flutter and in fibrillation | So 200 J is far more than most people need. The guideline starts there all the same, because one strong shock is kinder than three weak ones | flutshock05 als25
+watch: His breathing is the greater danger, not his heart. He has COPD and stops breathing at night. A sleeping medicine makes his throat soft and his breaths small. So oxygen, a sensor for the carbon dioxide he breathes out, a mask with a bag and suction have to be ready.
+err: Forgetting to switch on "sync" again for a second shock | Many machines go back to the other mode after each shock. A shock on a T wave can start ventricular fibrillation | Look for the marks before every single shock
+tip: All steps are in the lesson <a href="case.html?case=skill-cardiovert" target="_blank" rel="noopener">Synchronized cardioversion</a>.
+
+## The cure: closing the bridge | x:ekg/flutter-step9=In the heart;g6
+A shock ends this attack, but the ring and the bridge are still there. An ablation takes away the way back.
+how: A thin wire is brought through a vein in the groin into the right atrium ; Its tip is laid on the bridge between the valve and the lower vein ; Heat makes a line of small scars from one side to the other ; At the end the heart is paced from both sides, to prove that no wave gets across
+num: 91 of 100 | people in whom it worked | 158 studies with 10,719 people. Hardly any other rhythm problem can be cured so often | flutabl09
+num: 7 to 14 of 100 | got the flutter back later | It depended on the wire. With the larger or cooled tip it was 7 | flutabl09
+num: 2.6 of 100 | had a problem from the procedure | Tell him this number before he decides | flutabl09
+num: 34 of 100 | had atrial fibrillation later | The bridge is closed, but the strained atrium is still there. So go on feeling the pulse | flutabl09
+? The ablation has worked, and his rhythm is normal. What should he still do for the rest of his life? | After the cure | x:ekg/flutter-step9
++ Feel his pulse now and then, because fibrillation may still come || Right. About one in three had it later. The scar stops the circle, and the strain on the atria is another matter.
+- Take flecainide every day, so that the bridge stays closed || The scar is there for good. A daily medicine with its own dangers would bring him nothing.
+- Avoid every effort, so that the line of scar does not tear || The scar is as thin as a thread and does not tear. Movement is one of the best things for him.
+- Take a blood thinner for good, although he has 0 points || After the weeks around the procedure the points decide. With 0 points the bleeding would be the greater danger.
+
+## What strained his right heart | g1
+Why does a wave run around his right atrium? Because this side of his heart has worked against sick lungs for years.
+table: What strains it | What he can do | Why it helps
+row: COPD, two packs a day for 20 years | Stop smoking, use the inhalers | Narrow lung vessels are the load that the right heart pushes against
+row: Pauses in breathing at night | A sleep study, then a mask | With every pause the oxygen falls, and the vessels in the lungs get narrower
+row: Four beers every evening | Less, best none | Alcohol makes attacks of these rhythms more likely [drinks21]
+row: Weight | Lose at least a tenth | It helps the atria and the breathing
+Two more tests belong to it: the thyroid (TSH), which was normal in him, and an ultrasound of the heart. It showed a slightly wide right side.
+why: Without this part he comes back in a few years, perhaps with atrial fibrillation, and that has no single bridge that you could close.
+
+## The same strip in other people | g1;x:ekg/flutter-step7=In the heart
+table: The clue | Think of | What changes
+row: The week after heart surgery | A wave around the fresh scar | The ring may lie in another place. The specialist has to find it first
+row: Born with a heart defect, operated on as a child | Large scars in the right atrium | It is badly tolerated. Call the specialist early
+row: Takes flecainide for fibrillation, now 200 a minute with wide beats | Every wave gets through | An emergency: a synchronized shock
+row: 65 or older, high blood pressure, diabetes | Points for a stroke | A blood thinner for good, also after an ablation, as in fibrillation [af23]
+row: The line looks like a saw only in some leads, and the hand trembles | No flutter at all | Hold the hand still, put the electrodes on the shoulders, and record again
+
+=== flut4 | heart:aflutter | 30
+sign: A saw with four teeth for each QRS, at a normal pulse
+goal: Recognize flutter when the pulse looks harmless, and know what is still to be done.
+first: do not slow the pulse any further. Check the blood thinner, and plan how the flutter will be ended
+slip: writing "normal rhythm" because the monitor shows 75. The number comes from the ventricles, and the atria still race
+feel: The alarm is silent, the number is 75, and everybody walks past this monitor. Stop and look at the line. Between two spikes it should lie flat, because the atria rest there. Here it does not rest for a moment. It climbs and falls like the edge of a saw.
+mech: The wave runs around the ring as before, but the AV node lets only every fourth lap through
+# start
+@patient
+## The next day | g5
+He got diltiazem into a vein, and since last night he takes it as a capsule. This morning his pulse is 75, as even as a clock, and his pressure is 122/76. He slept well and gets enough air when he walks along the corridor.
+He is packing his bag. "Everything is fine again, isn't it?" In this lesson you find out what you have to tell him.
+# strip
+## Count the teeth | x:ekg/flut4-near;x:ekg/flut4-crr
+how: Find two neighboring spikes ; Count the teeth between them ; Add one for the tooth that is hidden behind the spike
+sum: Four teeth for each beat | 300 laps in a minute / 4 = 75 | The monitor counts the spikes. Nobody counts the teeth, except you
+table: Laps for each beat | Pulse
+row: 2 | 150
+row: 3 | 100
+row: 4 | 75
+row: 6 | 50
+why: When you know this table, a pulse of 150, 100 or 75 that never moves makes you look at the line between the beats.
+err: Taking the teeth for P waves and calling it an AV block | In a block of the AV node the atria beat 60 to 100 times a minute. Here they run at 300 | Measure from tooth to tooth: one large box, 0.2 s
+# heart
+@after 2
+? The atria run at 300 and the ventricles at 75. What happened to the other waves? | At the door | x:ekg/flut4-step2
++ They ran into the sleeping AV node and died there || Right. Three of four find the node asleep. The diltiazem has made its sleep longer.
+- They fired the ventricles too weakly to make a QRS || A wave fires the ventricles or it does not. There is no half beat. These waves never arrived there.
+- They turned around at the node and ran back up the atria || The muscle behind each wave is asleep, so it cannot turn around. The one wave in the ring is enough to draw the whole saw.
+- They were swallowed by the sinus node on their way || The sinus node lies high in the right atrium and is overrun by every lap. It has no part in this.
+# patient
+## What is better, and what is not | x:ekg/flut4-pulse;x:ekg/flut4-step3=In the heart
+table: What you compare | Yesterday | Today
+row: Pulse | 150 | 75
+row: Pressure | 104/68 | 122/76
+row: The time to fill the ventricles | 0.4 s for each beat | 0.8 s for each beat
+row: The atria | 300 laps a minute | 300 laps a minute
+row: Danger of a clot | There | Unchanged
+Tell him: "The medicine has closed the door halfway. Behind the door the storm goes on. That is why we cannot stop here."
+why: The pulse is what he feels. The atria are what makes the clot. The medicine has helped the first and not the second.
+? He has 0 points for a stroke, and he feels well. Why does he still get a blood thinner for the next weeks? | Clots | x:ekg/flut4-step3
++ His flutter will be ended soon, and then the atria squeeze again || Right. At this moment a clot in the pouch can be thrown out. So he takes it for three weeks before and at least four weeks after [af23]. Later the points decide again.
+- A normal pulse thickens the blood more than a fast one does || The pulse does not change the blood. What makes clots is blood that stands still in the pouch.
+- The diltiazem makes clots, and the blood thinner prevents that || Diltiazem only slows the node. It has no influence on clotting.
+- Everybody with a saw on the strip needs it for the whole life || Not everybody. With 0 points the danger of bleeding is greater in the long run than the gain.
+
+## His pulse can jump | x:ekg/flutter-crr=Two laps;x:ekg/flut4-crr=Four laps
+In the afternoon he climbs the stairs, and the alarm rings: 150. He sits down, and after some minutes it is 75 again.
+why: Adrenaline shortens the sleep of the AV node. It can only change by whole laps, from four to two. So the pulse doubles within one beat. A sinus node would speed up step by step.
+table: What you see | What it means | What you do
+row: 75, with effort for a short time 150 | The dose is enough at rest, but not for work | Ask how he feels. Perhaps a little more medicine until the flutter is ended
+row: Always 75 | The node is well slowed | Leave it as it is
+row: 50 or less, dizzy | Too much medicine, or a sick node | Less medicine, and record a strip
+err: Raising the dose because the alarm rang once | At rest the pulse may then fall to 50, and he gets dizzy on the ladder of his boat | Look at the whole day, and end the flutter soon. Then nobody needs the dose
+
+## How it goes on | x:ekg/flutter-step9=The bridge;g6
+He asks how long he has to live with it. The answer is good: not long.
+how: Today: apixaban, and explain why no dose may be missed ; In three weeks: a shock, or right away the ablation of the bridge ; For at least four weeks after it: go on with the blood thinner ; Then stop diltiazem, because there is nothing left to slow ; Count the points again every year
+num: 91 of 100 | people in whom closing the bridge worked | This is why it is offered early in flutter, and not only when medicines have failed | flutabl09
+? He would like to live with the medicine and leave the flutter alone, because he feels well. What speaks against it? | Leave it alone? | x:ekg/flut4-step5
++ The pulse can double with every effort, and the clot risk stays || Right. And the flutter can be cured in nine of ten people with one short procedure. That is a better offer than a tablet for life.
+- The saw destroys the tricuspid valve a little with every lap || The wave is electricity and runs around the valve. It does not wear out the valve.
+- Diltiazem loses its effect in everybody after some weeks || It keeps working. The reason lies somewhere else: it treats the pulse and not the rhythm.
+- The flutter would soon spread to both of the ventricles || The ventricles are protected by the AV node. A flutter of the atria does not wander down.
+
+## The same strip without any medicine | g1
+A woman of 81 years has this strip in her yearly check-up. She takes nothing that slows the heart.
+why: A healthy AV node lets every second wave through. If it lets only every fourth one through without any medicine, the node itself is tired. The sinus node is then often sick as well, because the same scars reach both.
+- <b>Do not give</b> a medicine that slows the node.
+- <b>Ask</b> about dizziness and faints.
+- <b>Take care with a shock.</b> When the flutter ends, the sinus node may need many seconds to wake up. Have a way to pace the heart ready.
+tip: What happens when a sick sinus node has to take over after a fast rhythm is shown in the lesson <a href="case.html?case=ekg-sss" target="_blank" rel="noopener">Sick sinus syndrome</a>.
+
+=== flutv | heart:aflutter | 30
+sign: Uneven beats like in fibrillation, but an even saw between them
+goal: Tell flutter with uneven beats from atrial fibrillation, because one of them can be cured with a single line of scar.
+first: take 12 leads, and lay the calipers on the teeth of the saw. If they fit everywhere, it is flutter
+slip: accepting the words "atrial fibrillation" from the machine because the beats are uneven
+feel: The machine has printed "atrial fibrillation" above this strip. The beats are uneven, that is true. But do not read the words, read the line. Take the calipers, lay them on two neighboring teeth and move them along. Tooth after tooth falls on the points, all the way to the end of the paper.
+mech: The wave runs around the ring as even as a clock, but the AV node lets a changing number of laps through
+# start
+@patient
+## The third day | g5
+He takes diltiazem, and the shock is planned in three weeks. This morning his pulse is uneven for the first time. He feels a stumble now and then, but he gets enough air. His pressure is 118/74.
+A colleague at the desk has seen the alarm: "Now he has atrial fibrillation as well." Is that true? The strip will tell you.
+# strip
+## Every gap is a whole number of teeth | x:ekg/flutv-crr;x:ekg/flutv-march
+Measure five gaps in a row and write them down.
+table: Gap | How many teeth of 0.2 s
+row: 0.40 s | 2
+row: 0.80 s | 4
+row: 0.40 s | 2
+row: 0.60 s | 3
+row: 0.40 s | 2
+sum: Is there a rule behind it? | 0.40, 0.60 and 0.80 are 2, 3 and 4 times 0.2 s | Never 0.47 or 0.71. In fibrillation you would find such numbers
+why: A beat can only start when a lap passes the AV node. The laps are even. So the gaps can be of different lengths, but they always consist of whole laps.
+err: Measuring only one gap | One single number fits every rhythm | Five gaps take one minute. If all of them are multiples of one large box, somebody in the atria keeps time
+# heart
+@after 3
+? What stays exactly the same in this rhythm, although the pulse is uneven? | The clock behind it | x:ekg/flutv-step3
++ The distance from one tooth of the saw to the next || Right. The wave needs the same time for every lap. Only the door opens at different times.
+- The distance from one QRS complex to the next || This changes from beat to beat: two laps, then four, then three.
+- The number of teeth in front of each QRS complex || It changes as well, and just this makes the pulse uneven.
+- The height of the pulse wave at the wrist || After a long gap it is tall, after a short one it is small, because the ventricle had more or less time to fill.
+# patient
+## Flutter or fibrillation: does it matter? | x:ekg/flutv-lad=Flutter;x:ekg/af-lad=Fibrillation
+table: The question | Flutter with uneven beats | Atrial fibrillation
+row: Slow the pulse? | Yes, with the same medicines | Yes
+row: Blood thinner? | By the same points | By the same points
+row: How it is cured | One line of scar in the right atrium | Rings of scar around the veins of the left atrium
+row: How often that works | 91 of 100 [flutabl09] | After one year 57 of 100 are free of it [earlyaf21]
+So today nothing changes for him. For his future it changes a lot.
+why: Whoever writes "atrial fibrillation" in his chart takes the simple cure away from him, because the next reader will not think of the bridge.
+num: 57 of 100 | people without a new attack one year after the ablation for fibrillation | With medicines for the rhythm it was 32 of 100. That is a real gain, but it is far from the cure that he can expect | earlyaf21
+? The machine prints "atrial fibrillation". What do you show the colleague who believes it? | Convince somebody | x:ekg/flutv-meas
++ That the calipers fall on every tooth, all along the strip || Right. In fibrillation the line trembles without any rule, and the calipers fit nowhere.
+- That the pulse is only 95, which is too slow for fibrillation || Fibrillation can have any rate. With a medicine or a tired node it is often slower than 95.
+- That the QRS is narrow, because in fibrillation it is wide || In both the beats take the normal way down, so it is narrow in both.
+- That he feels well, because fibrillation always causes complaints || Many people feel nothing in either of them. How somebody feels does not name a rhythm.
+
+## When both take turns | x:ekg/af=Fibrillation;x:ekg/flutv=Flutter
+Sometimes the calipers fit for a while, and a page later they do not. Then the wave in the ring has broken into pieces, and later it finds together again. The two rhythms are relatives, and one can turn into the other.
+- <b>Look at a long strip,</b> not only at 6 seconds.
+- <b>Look at several leads.</b> In V1 fibrillation can look like a saw for a moment, because the right atrium fires in some order there. In II the line gives it away.
+- <b>Write down both</b> when you find both. After an ablation of the bridge the fibrillation would still be there.
+num: 34 of 100 | people who had fibrillation later, although the flutter was cured | In people who had had it before, it was 53 of 100 | flutabl09
+
+## What changes today | g5;g0
+Nothing has become worse. The diltiazem has made the AV node sleepy, and it lets sometimes two and sometimes four laps pass.
+how: Record 12 leads and keep them for the specialist ; Leave the dose as it is, his pulse is about 95 ; Check that he takes the blood thinner without a gap ; Ask him when he took the last capsule. Often the pulse gets faster just before the next one
+watch: A pulse that stays above 110 at rest, or one that suddenly stands still at 150. Then the node lets every second wave through again.
+? His uneven pulse worries him. What is a good explanation? | Say it in plain words | x:ekg/flutv-pulse
++ The rhythm is the same as before, only the door now opens unevenly || Right. This is exactly what the strip shows. It also tells him that the plan stays the same.
+- Your heart has become worse, and we have to give the shock today || Nothing has become worse. A shock without three weeks of the blood thinner could throw a clot into his brain.
+- The uneven beats come from fear, and they stop when you relax || Fear can make the pulse faster. But these beats come from the wave in the ring and from the AV node.
+- The medicine does not work, so you can stop taking it right away || It works, and that is why the pulse is 95 and not 150. Without it the 150 would be back tonight.

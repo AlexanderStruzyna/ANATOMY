@@ -290,3 +290,174 @@ apix11 | ARISTOTLE, N Engl J Med 2011 | https://pubmed.ncbi.nlm.nih.gov/21870978
 va17 | 2017 AHA/ACC/HRS guideline on ventricular arrhythmias | https://pubmed.ncbi.nlm.nih.gov/29084731/
 patch21 | Int J Cardiol 2021, 158 people with a patch and a one-day recorder | https://pubmed.ncbi.nlm.nih.gov/33727122/
 loop17 | Int J Cardiol 2017, recorders under the skin after faints | https://pubmed.ncbi.nlm.nih.gov/28052814/
+pacs19 | Europace 2019, 33 studies with 198,876 people | https://pubmed.ncbi.nlm.nih.gov/30508087/
+pacs13 | Ann Intern Med 2013, 1,260 adults | https://pubmed.ncbi.nlm.nih.gov/24297188/
+pactrial26 | Circulation 2026, 241 people with 1,000 or more early beats a day | https://pubmed.ncbi.nlm.nih.gov/41853846/
+coffee23 | N Engl J Med 2023, 100 adults on days with and without coffee | https://pubmed.ncbi.nlm.nih.gov/36947466/
+lowmag02 | Am J Clin Nutr 2002, 22 women on a diet with little magnesium | https://pubmed.ncbi.nlm.nih.gov/11864862/
+apneapac14 | J Cardiol 2014, 431 people with a sleep study | https://pubmed.ncbi.nlm.nih.gov/24016621/
+veins98 | N Engl J Med 1998, 45 people with attacks of AF | https://pubmed.ncbi.nlm.nih.gov/9725923/
+veindrug99 | Circulation 1999, early beats from the lung veins | https://pubmed.ncbi.nlm.nih.gov/10545432/
+pwave06 | J Am Coll Cardiol 2006, 126 people with one fast spot in the atria | https://pubmed.ncbi.nlm.nih.gov/16949495/
+calcium90 | J Clin Invest 1990, strips of human heart muscle | https://pubmed.ncbi.nlm.nih.gov/2332508/
+ashman24 | StatPearls, Ashman phenomenon | https://pubmed.ncbi.nlm.nih.gov/32965982/
+ashman92 | J Emerg Med 1992 | https://pubmed.ncbi.nlm.nih.gov/1376740/
+aberr23 | Heart Lung Circ 2023, a review of beats on a detour | https://pubmed.ncbi.nlm.nih.gov/36967303/
+avrest85 | Eur Heart J 1985, 20 healthy people | https://pubmed.ncbi.nlm.nih.gov/4043107/
+mimic93 | J Emerg Med 1993, a review of block and its look-alikes | https://pubmed.ncbi.nlm.nih.gov/8445186/
+bigblock25 | Int Med Case Rep J 2025, a pulse of 42 from blocked early beats | https://pubmed.ncbi.nlm.nih.gov/41287759/
+shift78 | Circulation 1978, dogs with 100 electrodes on the atria | https://pubmed.ncbi.nlm.nih.gov/709760/
+matold14 | Ikaria study 2014, 283 people over 60 | https://pubmed.ncbi.nlm.nih.gov/24750225/
+matsp23 | StatPearls, multifocal atrial tachycardia | https://pubmed.ncbi.nlm.nih.gov/29083603/
+mat98 | Chest 1998, a review of MAT | https://pubmed.ncbi.nlm.nih.gov/9440591/
+matrev89 | Am Heart J 1989, a review of MAT | https://pubmed.ncbi.nlm.nih.gov/2570520/
+matdrug88 | Am J Med 1988, 13 people with MAT | https://pubmed.ncbi.nlm.nih.gov/3052051/
+matmag98 | Am J Cardiol 1998, magnesium in MAT | https://pubmed.ncbi.nlm.nih.gov/9462615/
+matcopd91 | Study of 121 people with COPD on a ventilator, 1991 | https://pubmed.ncbi.nlm.nih.gov/1933624/
+theo85 | Chest 1985, MAT with theophylline | https://pubmed.ncbi.nlm.nih.gov/4064786/
+hide90 | Am Heart J 1990, 12 people with AF | https://pubmed.ncbi.nlm.nih.gov/2389697/
+avfilter19 | Review of the AV node in AF, 2019 | https://pubmed.ncbi.nlm.nih.gov/31144331/
+pouch96 | Ann Thorac Surg 1996, clots in the left atrium | https://pubmed.ncbi.nlm.nih.gov/8572814/
+uneven97 | J Am Coll Cardiol 1997, 16 people with AF | https://pubmed.ncbi.nlm.nih.gov/9316536/
+simaf22 | Study of 12 people with AF imitated by a pacemaker, 2022 | https://pubmed.ncbi.nlm.nih.gov/36069129/
+race10 | RACE II, N Engl J Med 2010 | https://pubmed.ncbi.nlm.nih.gov/20231232/
+wait19 | RACE 7, N Engl J Med 2019 | https://pubmed.ncbi.nlm.nih.gov/30883054/
+shock20 | CHESS, Eur Heart J 2020, 276 people | https://pubmed.ncbi.nlm.nih.gov/31504412/
+east20 | EAST-AFNET 4, N Engl J Med 2020 | https://pubmed.ncbi.nlm.nih.gov/32865375/
+earlyaf21 | EARLY-AF, N Engl J Med 2021, 303 people | https://pubmed.ncbi.nlm.nih.gov/33197159/
+drinks21 | Ann Intern Med 2021, 100 people with AF | https://pubmed.ncbi.nlm.nih.gov/34461028/
+abstain20 | N Engl J Med 2020, 140 people with AF who drank | https://pubmed.ncbi.nlm.nih.gov/31893513/
+weight15 | LEGACY, J Am Coll Cardiol 2015 | https://pubmed.ncbi.nlm.nih.gov/25792361/
+dilt22 | Indian Heart J 2022, 14 studies with 1,732 people | https://pubmed.ncbi.nlm.nih.gov/36334652/
+tachy97 | J Am Coll Cardiol 1997, a review of hearts worn out by a fast rate | https://pubmed.ncbi.nlm.nih.gov/9091514/
+pulse21 | Kardiol Pol 2021, 273 people with AF | https://pubmed.ncbi.nlm.nih.gov/34506629/
+vary98 | Study of 39 people with AF, 1998 | https://pubmed.ncbi.nlm.nih.gov/9874054/
+illaf15 | Ann Emerg Med 2015, 416 acutely ill people with AF or flutter | https://pubmed.ncbi.nlm.nih.gov/25441768/
+flutsp22 | StatPearls, atrial flutter | https://pubmed.ncbi.nlm.nih.gov/31082029/
+flutabl09 | Review of 158 studies on ablation, 2009 | https://pubmed.ncbi.nlm.nih.gov/19808495/
+flutshock05 | Study of the energy for a shock in flutter and AF, 2005 | https://pubmed.ncbi.nlm.nih.gov/16133842/
+clotfl24 | Study of 438 people before a shock, 2024 | https://pubmed.ncbi.nlm.nih.gov/38192356/
+adendx93 | Adenosine to unmask flutter, 1993 | https://pubmed.ncbi.nlm.nih.gov/8485069/
+flec21 | Case report of 1:1 flutter with flecainide, 2021 | https://pubmed.ncbi.nlm.nih.gov/34703982/
+flec23 | Case report of 1:1 flutter in spite of diltiazem, 2023 | https://pubmed.ncbi.nlm.nih.gov/37464369/
+afwrong04 | Am J Med 2004, 2,298 EKGs that a computer had called AF | https://pubmed.ncbi.nlm.nih.gov/15501200/
+afwrong19 | Scand J Prim Health Care 2019, 988 EKGs read by a computer | https://pubmed.ncbi.nlm.nih.gov/31684791/
+nodeage89 | J Electrocardiol 1989, 30 healthy people from 18 to 73 years | https://pubmed.ncbi.nlm.nih.gov/2760556/
+matcase23 | HeartRhythm Case Rep 2023, treating MAT | https://pmc.ncbi.nlm.nih.gov/articles/PMC9968908/
+atriascore13 | J Am Heart Assoc 2013, 10,927 people with AF who took no warfarin | https://pubmed.ncbi.nlm.nih.gov/23782923/
+nsaidaf14 | Ann Intern Med 2014, 150,900 people with AF in Denmark | https://pubmed.ncbi.nlm.nih.gov/25402512/
+averroes11 | AVERROES, N Engl J Med 2011, 5,599 people | https://pubmed.ncbi.nlm.nih.gov/21309657/
+doselow17 | J Am Coll Cardiol 2017, 14,865 people on a blood thinner | https://pubmed.ncbi.nlm.nih.gov/28595692/
+rateaf20 | RATE-AF, JAMA 2020, 160 people | https://pubmed.ncbi.nlm.nih.gov/33351042/
+theotox26 | StatPearls 2026, poisoning with theophylline | https://pubmed.ncbi.nlm.nih.gov/30422557/
+theocip88 | Antimicrob Agents Chemother 1988, theophylline with ciprofloxacin | https://pubmed.ncbi.nlm.nih.gov/3348614/
+alarms20 | Anesth Analg 2020, a count of ventilator alarms in intensive care | https://pubmed.ncbi.nlm.nih.gov/30234538/
+alarmrev20 | Review of ventilator alarms, Respir Care 2020 | https://pubmed.ncbi.nlm.nih.gov/32457173/
+fingerlag19 | Lung 2019, 90 people whose oxygen fell during an examination of the airways | https://pubmed.ncbi.nlm.nih.gov/30474708/
+clamp23 | Test of clamps for breathing tubes on a model, 2023 | https://pubmed.ncbi.nlm.nih.gov/37386327/
+tubes08 | Test of narrowed breathing tubes, 2008 | https://pubmed.ncbi.nlm.nih.gov/18177540/
+suction22 | US guideline on suctioning, AARC 2022 | https://pubmed.ncbi.nlm.nih.gov/35078900/
+suction13 | Respir Care 2013, 9,500 times of suctioning before and after a guideline | https://pubmed.ncbi.nlm.nih.gov/23466423/
+saline23 | Review of 16 studies on salt water before suctioning, 2023 | https://pubmed.ncbi.nlm.nih.gov/37384975/
+humid12 | US guideline on warm, moist air, AARC 2012 | https://pubmed.ncbi.nlm.nih.gov/22546299/
+plugpc02 | Anesth Analg 2002, a tube that closes slowly in pressure control | https://pubmed.ncbi.nlm.nih.gov/12088967/
+tptx15 | Ann Surg 2015, 183 reported cases of tension pneumothorax and 5 larger studies | https://pubmed.ncbi.nlm.nih.gov/25563887/
+lines15 | 3SITES, N Engl J Med 2015, 3,471 central lines | https://pubmed.ncbi.nlm.nih.gov/26398070/
+lus20 | Cochrane review 2020, ultrasound or X-ray for air around the lung | https://pubmed.ncbi.nlm.nih.gov/32702777/
+needle25 | World J Emerg Surg 2025, 51 studies on needles for tension pneumothorax | https://pmc.ncbi.nlm.nih.gov/articles/PMC12087068/
+decomp26 | Review of letting air out of the chest after an injury, 2026 | https://pmc.ncbi.nlm.nih.gov/articles/PMC13844968/
+leak93 | Crit Care Med 1993, 18 breathing tubes removed for a large leak | https://pubmed.ncbi.nlm.nih.gov/8472570/
+nap11 | NAP4, a count of all serious airway accidents in the UK in one year, 2011 | https://pubmed.ncbi.nlm.nih.gov/21447489/
+selfext24 | Safe-ICU, 605 lost breathing tubes in 47 French units, 2024 | https://pubmed.ncbi.nlm.nih.gov/39089458/
+selfext25 | Crit Care 2025, 701 patients who pulled out their own tube | https://pubmed.ncbi.nlm.nih.gov/40624565/
+trip13 | Ann Intensive Care 2013, 262 trips inside a hospital | https://pubmed.ncbi.nlm.nih.gov/23587445/
+trip26 | Study of 160 trips in 9 French units, 2026 | https://pubmed.ncbi.nlm.nih.gov/42843783/
+depth95 | Acad Emerg Med 1995, the depth of the tube in 83 patients | https://pubmed.ncbi.nlm.nih.gov/7606606/
+tip76 | AJR 1976, 100 patients, where the tip belongs on the X-ray | https://pubmed.ncbi.nlm.nih.gov/183529/
+chin94 | Study of 50 adults, how the tube moves with the head, 1994 | https://pubmed.ncbi.nlm.nih.gov/7818064/
+apnea02 | Study of the sleep of 11 patients on a ventilator, 2002 | https://pubmed.ncbi.nlm.nih.gov/12406837/
+bedside24 | US guideline on checking the ventilator and the patient, AARC 2024 | https://pubmed.ncbi.nlm.nih.gov/39048148/
+wsafe23 | WEAN SAFE, 5,869 patients in 481 intensive care units, 2023 | https://pubmed.ncbi.nlm.nih.gov/36693401/
+weakdia17 | AJRCCM 2017, diaphragm and limb strength of 76 patients at their first breathing test | https://pubmed.ncbi.nlm.nih.gov/27310484/
+extfail13 | Review of the decision to take the tube out, AJRCCM 2013 | https://pubmed.ncbi.nlm.nih.gov/23641924/
+extfail11 | Crit Care Med 2011, 168 planned removals of the tube | https://pubmed.ncbi.nlm.nih.gov/21765357/
+foresee15 | Crit Care Med 2015, 225 patients, what the team had expected | https://pubmed.ncbi.nlm.nih.gov/25479115/
+effort17 | Review of 16 studies on the work of breathing in different tests, 2017 | https://pubmed.ncbi.nlm.nih.gov/27768396/
+tipex22 | TIP-EX trial, NEJM 2022 (969 patients at high risk) | https://pubmed.ncbi.nlm.nih.gov/36286317/
+sbt99 | AJRCCM 1999, tests of 30 and 120 minutes (526 patients) | https://pubmed.ncbi.nlm.nih.gov/9927366/
+screen24 | JAMA 2024, how often to check and how to test (797 patients) | https://pubmed.ncbi.nlm.nih.gov/39382222/
+fourtask04 | Study of cough, mucus and four simple tasks (88 patients), 2004 | https://pubmed.ncbi.nlm.nih.gov/14999444/
+cough21 | Review of 34 studies on the strength of the cough, 2021 | https://pubmed.ncbi.nlm.nih.gov/34641973/
+leakvol96 | Chest 1996, the leak beside the tube in 100 patients | https://pubmed.ncbi.nlm.nih.gov/8874265/
+cuffleak20 | Review of 28 studies on the leak test, 2020 | https://pubmed.ncbi.nlm.nih.gov/33160405/
+steroid07 | Lancet 2007, a steroid 12 hours before the tube comes out (761 patients) | https://pubmed.ncbi.nlm.nih.gov/17398307/
+resthour17 | Trial of one hour of rest after the test (470 patients), 2017 | https://pubmed.ncbi.nlm.nih.gov/28936675/
+resthour21 | Second trial of one hour of rest (336 patients), 2021 | https://pubmed.ncbi.nlm.nih.gov/33676997/
+fast23 | Lancet Respir Med 2023, feeding until the tube comes out (1,130 patients) | https://pubmed.ncbi.nlm.nih.gov/36693402/
+hflow16 | JAMA 2016, high-flow oxygen in people at low risk (527 patients) | https://pubmed.ncbi.nlm.nih.gov/26975498/
+nivrisk22 | Trial of the mask in people at very high risk (182 patients), 2022 | https://pubmed.ncbi.nlm.nih.gov/36400984/
+nivlate04 | NEJM 2004, the mask after trouble has begun (221 patients) | https://pubmed.ncbi.nlm.nih.gov/15190137/
+nivco09 | Lancet 2009, the mask in lung disease with high carbon dioxide (106 patients) | https://pubmed.ncbi.nlm.nih.gov/19682735/
+dysph25 | Review of trouble with swallowing after a breathing tube, 2025 | https://pubmed.ncbi.nlm.nih.gov/40524213/
+tired95 | Study of the tired diaphragm in 12 healthy people, 1995 | https://pubmed.ncbi.nlm.nih.gov/7592215/
+notired03 | AJRCCM 2003, the diaphragm before and after a failed test (19 patients) | https://pubmed.ncbi.nlm.nih.gov/12411288/
+copdwean97 | AJRCCM 1997, why people with COPD fail the test (31 patients) | https://pubmed.ncbi.nlm.nih.gov/9117025/
+wedge88 | Anesthesiology 1988, the heart in a failed test (15 patients) | https://pubmed.ncbi.nlm.nih.gov/3044189/
+wet16 | Crit Care 2016, water in the lungs in 283 breathing tests | https://pubmed.ncbi.nlm.nih.gov/27836002/
+wipo26 | Review of water in the lungs during the test, AJRCCM 2026 | https://pubmed.ncbi.nlm.nih.gov/43152628/
+bnp12 | Trial of removing water by the BNP (304 patients), 2012 | https://pubmed.ncbi.nlm.nih.gov/22997204/
+nitro10 | Crit Care 2010, nitroglycerin in 12 people with COPD who had failed three times | https://pmc.ncbi.nlm.nih.gov/articles/PMC3219995/
+sleepeeg24 | Chest 2024, sleep of 44 patients after weeks on the ventilator | https://pubmed.ncbi.nlm.nih.gov/38211699/
+dexmed16 | DahLIA trial, JAMA 2016 (71 restless patients) | https://pubmed.ncbi.nlm.nih.gov/26975647/
+earlymob09 | Lancet 2009, exercise from the first days (104 patients) | https://pubmed.ncbi.nlm.nih.gov/19446324/
+team22 | TEAM trial, NEJM 2022 (750 patients) | https://pubmed.ncbi.nlm.nih.gov/36286256/
+imt24 | IMweanT trial of a breathing muscle trainer (90 patients) | https://pubmed.ncbi.nlm.nih.gov/39565276/
+ice91 | Ann Thorac Surg 1991, 100 heart operations with and without ice | https://pubmed.ncbi.nlm.nih.gov/1929616/
+ice89 | Ann Thorac Surg 1989, the X-rays of 745 patients after a heart operation | https://pubmed.ncbi.nlm.nih.gov/2596912/
+supine01 | Study of the lung volume when lying down (24 patients), 2001 | https://pubmed.ncbi.nlm.nih.gov/11239298/
+supine21 | Study of the same test when one half is weak (84 patients), 2021 | https://pubmed.ncbi.nlm.nih.gov/33812064/
+sniff24 | Ultrasound of 103 people with a paralyzed half of the diaphragm, 2024 | https://pubmed.ncbi.nlm.nih.gov/38846144/
+hemidia18 | Study of the pull of 27 patients and 20 healthy people, 2018 | https://pubmed.ncbi.nlm.nih.gov/30068327/
+dream04 | Neurology 2004, breathing muscles in dream sleep | https://pubmed.ncbi.nlm.nih.gov/14718717/
+halfnight08 | Eur Respir J 2008, the sleep of 11 people with one weak half of the diaphragm | https://pubmed.ncbi.nlm.nih.gov/18684853/
+diarec08 | Chest 2008, how long a paralyzed diaphragm takes to recover (16 patients) | https://pubmed.ncbi.nlm.nih.gov/18198248/
+fold02 | Thorax 2002, folding a paralyzed diaphragm (21 patients) | https://pmc.ncbi.nlm.nih.gov/articles/PMC1746380/
+plex15 | Review of the swollen throat after a breathing tube, Crit Care 2015 | https://pubmed.ncbi.nlm.nih.gov/26395175/
+croup13 | Cochrane review of epinephrine mist in croup (8 studies), 2013 | https://pubmed.ncbi.nlm.nih.gov/24114291/
+strap26 | R2D2-ICU trial, JAMA 2026 (405 patients) | https://pubmed.ncbi.nlm.nih.gov/41841304/
+collar13 | JAMA 2013, two ways off the ventilator after more than three weeks (316 patients) | https://pubmed.ncbi.nlm.nih.gov/23340588/
+earlytrach25 | Review of 19 trials of an early or a late tracheostomy, 2025 | https://pubmed.ncbi.nlm.nih.gov/40187743/
+prone26 | Review of the belly position, Intensive Care Medicine 2026 | https://pubmed.ncbi.nlm.nih.gov/42474726/
+prone20 | Review of the belly position in ARDS, Intensive Care Medicine 2020 | https://pubmed.ncbi.nlm.nih.gov/33169218/
+pronemeta17 | Eight studies of the belly position put together, 2017 (2,129 patients) | https://pubmed.ncbi.nlm.nih.gov/29068269/
+proneuse26 | Who is turned, 37 hospitals in North America, 2026 (5,944 patients) | https://pubmed.ncbi.nlm.nih.gov/42171428/
+proneflow07 | Blood flow in the lungs of six healthy people on back and belly, 2007 | https://pubmed.ncbi.nlm.nih.gov/17569767/
+rvprone07 | Right heart after 18 hours on the belly, 2007 (42 patients) | https://pubmed.ncbi.nlm.nih.gov/17925425/
+acp16 | Failing right heart in ARDS, Intensive Care Medicine 2016 (752 patients) | https://pubmed.ncbi.nlm.nih.gov/26650055/
+proneco03 | Carbon dioxide after the turn and survival, 2003 (225 patients) | https://pubmed.ncbi.nlm.nih.gov/14668608/
+pronetime20 | How long the gain goes on, 2020 (103 patients) | https://pubmed.ncbi.nlm.nih.gov/32449068/
+pronelong25 | Turns of 24 hours or more, 9 studies put together, 2025 | https://pubmed.ncbi.nlm.nih.gov/41199320/
+pronesore14 | Pressure sores in PROSEVA, 2014 (466 patients) | https://pubmed.ncbi.nlm.nih.gov/24352484/
+soreteam25 | One way to protect the skin on the belly, before and after, 2025 (70 patients) | https://pubmed.ncbi.nlm.nih.gov/40326359/
+faceturn23 | Changing the side of the face every 6 hours, 2023 (18 patients) | https://pubmed.ncbi.nlm.nih.gov/37966074/
+pads06 | Pads under chest and pelvis, 2006 (11 patients, 4 healthy people) | https://pubmed.ncbi.nlm.nih.gov/16764731/
+proneharm21 | What goes wrong on the belly, 28 studies, 2021 | https://pubmed.ncbi.nlm.nih.gov/34301802/
+pronenerve23 | Nerve injuries before and after new rules, 2023 (402 survivors) | https://pubmed.ncbi.nlm.nih.gov/37644907/
+proneteam20 | 384 turns by trained teams, 2020 | https://pubmed.ncbi.nlm.nih.gov/32740251/
+pronetube13 | How far the breathing tube moves in a turn, 2013 (132 people) | https://pubmed.ncbi.nlm.nih.gov/23391343/
+eyepress19 | Pressure in the eye on the belly, 2019 (25 patients) | https://pubmed.ncbi.nlm.nih.gov/31305498/
+eyecover20 | Ointment, clear cover or tape for the eyes, 2020 (152 patients) | https://pubmed.ncbi.nlm.nih.gov/32351735/
+pronefeed25 | Tube feeding on the belly, 5 studies, 2025 (319 patients) | https://pubmed.ncbi.nlm.nih.gov/41586217/
+pronebmi13 | The belly position in very heavy people, 2013 (66 patients) | https://pubmed.ncbi.nlm.nih.gov/23450309/
+proneicp26 | Pressure in the skull on the belly, 2026 | https://pubmed.ncbi.nlm.nih.gov/42844551/
+pronepreg22 | The belly position in pregnancy, 2022 (16 women) | https://pubmed.ncbi.nlm.nih.gov/36560592/
+pronecpr21 | Compressions and shocks on the belly, systematic review, 2021 | https://pubmed.ncbi.nlm.nih.gov/34934996/
+cprsite20 | Compressions on the belly, review, 2020 | https://pubmed.ncbi.nlm.nih.gov/32707142/
+pronecpr25 | Compressions on the belly, review, 2025 | https://pubmed.ncbi.nlm.nih.gov/40142852/
+korcpr25 | Korean resuscitation guideline 2025, special situations | https://pubmed.ncbi.nlm.nih.gov/42297408/
+pronemask10 | Larynx mask in people who lie on the belly, review, 2010 (526 people) | https://pubmed.ncbi.nlm.nih.gov/20811970/
+awake21 | Awake on the belly with COVID-19, six trials, Lancet Respiratory Medicine 2021 (1,121 people) | https://pubmed.ncbi.nlm.nih.gov/34425070/
+awake25 | Awake on the belly, 14 trials put together, JAMA Internal Medicine 2025 (3,019 people) | https://pubmed.ncbi.nlm.nih.gov/40063016/
+awake24 | Awake on the belly for 12 or 5 hours a day, 2024 (409 people) | https://pubmed.ncbi.nlm.nih.gov/39088076/
+rox19 | ROX index and high-flow oxygen, 2019 (191 people) | https://pubmed.ncbi.nlm.nih.gov/30576221/
+pronetilt11 | Belly position with the head up, 2011 (20 patients) | https://pubmed.ncbi.nlm.nih.gov/21955757/

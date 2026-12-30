@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var W = window, H = W.__r3dFine; if (!H || W.Fine3D) return;
-  var V = 3, BASE = H.base + 'fine/', KEYS = null, OFF = [0, 0, 0], LIST = [], ON = [], IN = [], HERE = [], WAIT = {}, NO = {}, id = 0, open = 0, worker = null, T = null;
+  var V = 3, VL = 5, BASE = H.base + 'fine/', KEYS = null, OFF = [0, 0, 0], LIST = [], ON = [], IN = [], HERE = [], WAIT = {}, NO = {}, id = 0, open = 0, worker = null, T = null;
   var MAX = H.touch ? 9e5 : 2.4e6;                       // triangles of detail in a picture; what is kept ready may be twice that
   var NEED = H.touch ? 0.8 : 0.5;                        // how far off (in points of the screen) a light shape may be; the middle one half as much again.
                                                          // (1.2 on phones until 2026-12-29: then the detailed shape came so late that it could be seen to jump in)
@@ -20,7 +20,7 @@
   var LESS = H.touch ? 2.5e4 : 6e4, MS1 = 2;             // the same while the model is being moved: each picture has to be on time
   var aimed = -1e9, camSig = '', came = 0, carried = 0, total = 0, err = null;
 
-  fetch(BASE + H.sim + '.json?v=' + V).then(function (r) { if (!r.ok) throw new Error('no list ' + r.status); return r.json(); }).then(function (d) {
+  fetch(BASE + H.sim + '.json?v=' + VL).then(function (r) { if (!r.ok) throw new Error('no list ' + r.status); return r.json(); }).then(function (d) {
     KEYS = {}; OFF = d.off; d.parts.forEach(function (p) { var k = p[0] + '/' + p[1]; (KEYS[k] = KEYS[k] || []).push({lo: [p[2], p[3], p[4]], file: p[5], k: p[6], tri: p[7], mid: p[8], e: Math.max(p[9] / 1000, /^muscle/.test(p[5]) ? FIB : 0), name: p[10], size: [p[11], p[12], p[13]], em: p[14] / 1000}); });
     H.changed();
   }).catch(stop);
@@ -84,7 +84,7 @@
   }
   function start() {                                     // the worker's text is fetched and run from memory: that also works inside the app
     worker = false;
-    fetch(BASE + 'worker.js?v=' + V).then(function (r) { if (!r.ok) throw new Error('no worker'); return r.text(); }).then(function (x) {
+    fetch(BASE + 'worker.js?v=' + VL).then(function (r) { if (!r.ok) throw new Error('no worker'); return r.text(); }).then(function (x) {
       var u = URL.createObjectURL(new Blob([x], {type: 'text/javascript'})); worker = new Worker(u);
       worker.onmessage = function (e) { var d = e.data, s = WAIT[d.id]; delete WAIT[d.id]; open--; if (s) { if (d.err) { NO[s.s.file] = d.err; s.state = -1; } else if (s.state === 1) take(s, d); } next(); };
       worker.onerror = function (e) { if (e.preventDefault) e.preventDefault(); stop(e); };
@@ -95,7 +95,7 @@
     T = T || H.three(); if (d.far > 3) { s.state = -1; NO[s.s.name] = 'far ' + d.far.toFixed(2); return; }       // not the same shape after all
     s.full = new T.BufferAttribute(d.i, 1); s.full.of = s.g.index; if (d.j.length) { s.half = new T.BufferAttribute(d.j, 1); s.half.of = s.g.index; } s.ix = s.lod && s.half || s.full; s.m = d.m; s.w = d.g; s.n = d.p.length / 3;
     s.at = {position: new T.BufferAttribute(d.p, 3), normal: new T.BufferAttribute(d.n, 3)}; s.own = d.q ? {r3dAx: 1, r3dQ: 1} : {}; s.state = 2;
-    s.at.r3dAx = new T.BufferAttribute(d.a, 4, true); if (d.q) s.at.r3dQ = new T.BufferAttribute(d.q, 3);          // a muscle brings its own fibers, everything else its relief (a nerve or vessel gets the course of the light shape instead)
+    s.at.r3dAx = new T.BufferAttribute(d.a, 4, true); if (d.q) s.at.r3dQ = new T.BufferAttribute(d.q, 3); if (d.o) { s.own = {hb: 1, hc: 1}; s.at.hb = new T.BufferAttribute(d.o, 4, true); s.at.hc = new T.BufferAttribute(d.h, 4, true); }          // a muscle brings its own fibers, everything else its relief (a nerve or vessel gets the course of the light shape instead)
     s.t = came = performance.now(); ON.push(s); total += s.s.tri; H.poke();
   }
   function drop(s) {                                     // back to the light shape; three.js frees what a geometry holds when it is disposed of

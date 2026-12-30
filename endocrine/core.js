@@ -5,12 +5,13 @@
 import {closer} from '../fitview.js?v=1';
 import {smooth} from '../lump.js?v=1';
 import * as THREE from './three.module.min.js';
+import * as H3 from '../heart3d.js?v=4';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=780';
+import {OrbitControls} from './OrbitControls.js?v=800';
 export {THREE};
 
 export const S = {parts:[], byId:{}, glands:{}, lines:{}, anchors:{}, layer:{}, listeners:{}, see:2, sex:'m', t:0, flows:[], labelsOn:true, focus:false, state:{}};
@@ -94,6 +95,14 @@ function mats() {
   MAT.mass = phys({color:0xe9d2b6, roughness:0.5, clearcoat:0.3}, 'gland');
   MAT.blood = new THREE.MeshPhysicalMaterial({color:0x5a0a0c, roughness:0.3, clearcoat:0.8});
 }
+// the heart of the heart simulator (heart3d.js): fat in the grooves, coronary vessels sunk into it, squeezing and twisting with the pulse. c: where the middle of the shape was moved from
+const HEART = [2, 123.7, 12.2], BEAT = {value:0}; let beatAt = 0;
+function heartMat(c) {
+  const m = new THREE.MeshPhysicalMaterial({color:0xffffff, roughness:0.5, clearcoat:0.5, clearcoatRoughness:0.3, transparent:true, opacity:1}), at = c.toArray().map((x, k) => HEART[k] - x);
+  m.onBeforeCompile = sh => { sh.uniforms.uBeat = BEAT; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uBeat;'); H3.wear(sh, {at, beat:'uBeat', cut:true}); };
+  m.customProgramCacheKey = () => 'endo-h3'; return m;
+}
+export function heartBeat(dt, hr) { beatAt = (beatAt + dt * hr / 60) % 1; BEAT.value = hr > 5 ? H3.pulse(beatAt, hr) : 0; }
 function glandMat(col, opacity = 1) {
   return phys({color:col, roughness:0.48, clearcoat:0.45, clearcoatRoughness:0.35, sheen:0.3, sheenColor:new THREE.Color(0xffd8d0), emissive:0x000000, transparent:opacity < 1, opacity}, 'gland');
 }
@@ -105,12 +114,13 @@ const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', eye:'bone', muscle:'mus
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=780').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=800').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(32, 1, 0.1, 2000); camera.position.set(0, 100, 320);
   controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 100, 8); controls.enableDamping = true; controls.dampingFactor = 0.09;
+  H3.ready(THREE, renderer);
   window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:null};   // hook for the shared extra anatomy and realism module (anat3d.js)
   controls.minDistance = 1.5; controls.maxDistance = 700; controls.zoomToCursor = true;
   const es = new THREE.Scene(), dome = new THREE.SphereGeometry(50, 32, 16), cols = [];
@@ -141,24 +151,24 @@ function resize() {
 
 // ---------------- loading ----------------
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=1')).json();
+  const meta = await (await fetch('meta.json?v=3')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=780')).unpackMesh('endo.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=800')).unpackMesh('endo.mpk?v=4', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
-    try { res = await fetch('endo.bin?v=1'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
-    if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
-      onProgress(0.2); const b64 = (await import('./endobin.js')).default; onProgress(0.6);
-      const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-      res = new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')));
+    try { res = await fetch('endo.bin?v=3'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
+    if (!res) {   // the same pack as text, for hosts that cannot serve .mpk or .bin files
+      onProgress(0.2); const b64 = (await import('./endobin.js?v=3')).default; onProgress(0.6);
+      buf = await (await import('./meshpack.js?v=800')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+      if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
     }
-    const total = +res.headers.get('content-length') || 3720000;
-    if (res.body && res.body.getReader) {
+    const total = res && +res.headers.get('content-length') || 3720000;
+    if (res && res.body && res.body.getReader) {
       const rd = res.body.getReader(), chunks = []; let got = 0;
       for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; onProgress(Math.min(0.9, got / total)); }
       buf = new Uint8Array(got); let o = 0; for (const ch of chunks) { buf.set(ch, o); o += ch.length; } buf = buf.buffer;
-    } else buf = await res.arrayBuffer();
+    } else if (res) buf = await res.arrayBuffer();
   }
   let off = 0;
   for (const p of meta.parts) {
@@ -168,7 +178,7 @@ export async function load(onProgress) {
     const pos = new Float32Array(p.v * 3), s = [0, 1, 2].map(k => (p.hi[k] - p.lo[k]) / 65535);
     for (let i = 0; i < p.v; i++) for (let k = 0; k < 3; k++) pos[i * 3 + k] = p.lo[k] + q[i * 3 + k] * s[k];
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
-    g.computeVertexNormals(); g.computeBoundingBox();
+    g.computeVertexNormals(); g.computeBoundingBox(); if (p.c === 'heart') { H3.dress(THREE, g, attr, p.a); attr = null; }
     S.parts.push({...p, geo:g, attr});
   }
   S.anchors = meta.anchors;
@@ -186,13 +196,13 @@ function build(lines) {
         for (let i = 0; i < p.v; i++) (p.attr[i] ? c1 : c0).toArray(cols, i * 3);
         p.geo.setAttribute('color', new THREE.BufferAttribute(cols, 3)); mat.color.set(0xffffff); mat.vertexColors = true;
       }
-    } else if (p.c === 'organ' || p.c === 'kidney' || p.c === 'heart' || p.c === 'repro' || p.c === 'breast') {
+    } else if (p.c === 'organ' || p.c === 'kidney' || p.c === 'repro' || p.c === 'breast') {
       const col = GCOL[p.g] ?? 0xd9a08a;
       mat = p.c === 'breast' ? phys({color:col, roughness:0.6, transparent:true, opacity:0.5, depthWrite:false}, 'gland')
         : phys({color:col, roughness:0.45, clearcoat:0.35, transparent:true, opacity:p.c === 'repro' ? 0.92 : 0.6, depthWrite:p.c === 'repro'}, 'organ');
     } else mat = MAT[p.c] || MAT.organ;
     // centre the geometry on its own middle so a gland can swell or shrink in place
-    const bb = p.geo.boundingBox, c = new THREE.Vector3(); bb.getCenter(c);
+    const bb = p.geo.boundingBox, c = new THREE.Vector3(); bb.getCenter(c); if (p.c === 'heart') mat = heartMat(c);
     if (p.g) p.geo.translate(-c.x, -c.y, -c.z);
     const m = new THREE.Mesh(p.geo, mat); if (p.g) m.position.copy(c);
     m.userData.part = p; p.mesh = m; p.centre = c; p.layer = p.g && (p.c === 'gland' || p.c === 'para' || p.c === 'duct') ? 'gland' : LAYER_OF[p.c] || 'abd';
@@ -312,7 +322,7 @@ export function applyLayers() {
     } else solidify(p, false, false);
     p.mesh.visible = vis;
   }
-  MAT.skin.opacity = S.see === 1 ? 0.13 : 1; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true; MAT.skin.userData.fem = S.sex === 'f';   // hair, brows and beard of head3d.js go by it
+  MAT.skin.opacity = S.see === 1 ? 0.13 : 1; MAT.skin.transparent = S.see !== 0; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true; MAT.skin.userData.fem = S.sex === 'f';   // hair, brows and beard of head3d.js go by it
   // focus: fade everything that is not endocrine
   const k = S.focus ? 0.35 : 1;
   for (const m of [MAT.organ, MAT.gut, MAT.uro, MAT.male, MAT.muscle]) m.userData.o0 ??= m.opacity;
@@ -335,6 +345,7 @@ float cellD(vec3 p){ vec3 i=floor(p), f=fract(p); float d=8.0;
     vec3 r=o+vec3(hsh(i+o),hsh(i+o+17.13),hsh(i+o+31.7))-f; d=min(d,dot(r,r)); }
   return sqrt(d); }
 #endif
+${H3.CUT}
 vec3 cutCol(vec3 P, vec3 q, int k){
   float r=length(q), n=fbm(P*6.0), n2=fbm(P*18.0);
   float ang=atan(q.y,q.x);
@@ -371,7 +382,7 @@ vec3 cutCol(vec3 P, vec3 q, int k){
   } else if(k==10){ c=vec3(0.82,0.62,0.66)*(0.8+0.3*n2);
   } else if(k==11){ c=vec3(0.66,0.42,0.46)*(0.85+0.3*n2); if(cellD(P*20.0)<0.12) c=vec3(0.96,0.94,0.88); // brain sand (calcifications)
   } else if(k==12){ float d=cellD(P*2.2); c = d<0.08 ? vec3(0.9,0.9,0.95) : vec3(0.45,0.15,0.1)*(0.8+0.4*d); // lobules round central veins
-  } else if(k==13){ c = r>0.55 ? vec3(0.55,0.15,0.13)*(0.8+0.3*sin(ang*30.0+n*5.0)) : vec3(0.25,0.03,0.05);
+  } else if(k==13){ c = heartCut(P-vec3(2.0,123.7,12.2));
   } else if(k==20){ // bone: cortical rim, trabecular (spongy) bone with red marrow
     float tr=cellD(P*9.0); c = r>0.86 ? vec3(0.94,0.91,0.84) : (tr>0.2 ? vec3(0.9,0.85,0.74)*(0.93+0.1*n2) : vec3(0.74,0.44,0.36));
   } else if(k==21){ c=vec3(0.62,0.16,0.14)*(0.8+0.3*cellD(P*30.0)); // muscle: fascicles

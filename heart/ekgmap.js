@@ -2,9 +2,9 @@
 // this moment. Bright yellow = firing now. Blue = asleep: it has just fired and cannot answer yet. Its own red = awake and ready.
 // When the wave reaches a point is worked out by ekgwave.js; the picture is drawn by a few extra lines in the shaders of the wall
 // (core.js calls S.plus while this map is on), so the rest of the simulator is not touched.
-import {THREE, S, U} from './core.js?v=780';
-import {N, N3, waves, unpack, depth, chamber, places} from './ekgwave.js?v=780';
-import {EXTRA} from './rhythm.js?v=780';
+import {THREE, S, U} from './core.js?v=800';
+import {N, N3, waves, unpack, depth, chamber, places} from './ekgwave.js?v=800';
+import {EXTRA} from './rhythm.js?v=800';
 
 const GL = `uniform highp sampler3D uEM; uniform vec4 uEA,uEV,uEX,uEC; vec2 eFire=vec2(0.0);
 float eNo(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); vec4 a=vec4(0.0,157.0,113.0,270.0)+dot(i,vec3(1.0,157.0,113.0));
@@ -23,7 +23,7 @@ const GLOW = '\n totalEmissiveRadiance += vec3(0.42,0.13,0.006)*eFire.x + vec3(0
 function plus(sh, kind) {
   Object.assign(sh.uniforms, {uEM:U.uEM, uEA:U.uEA, uEV:U.uEV, uEX:U.uEX, uEC:U.uEC}); let f = sh.fragmentShader; const cut = (a, b) => { if (!f.includes(a)) console.warn('electrical map: shader text not found', a); f = f.replace(a, b); };
   if (kind === 'cap') { cut('uniform vec4 uInf;\n', 'uniform vec4 uInf;\n' + GL); cut('rough = mix(0.5, 0.3, max(fb', 'electric(col, p, 1.0-fb); rough = mix(0.5, 0.3, max(fb'); }
-  else { f = GL + f; if (kind === 'wall') cut('paceGlow = paceW(', 'electric(diffuseColor.rgb, vOP, gl_FrontFacing ? 1.0-0.7*fm : 1.0); paceGlow = paceW('); else cut('diffuseColor.rgb *= 0.9 + 0.15*vn(vOP*8.0);', 'diffuseColor.rgb *= 0.9 + 0.15*vn(vOP*8.0); electric(diffuseColor.rgb, vOP, 1.0);'); }
+  else { f = GL + f; if (kind === 'wall') cut('paceGlow = paceW(', 'electric(diffuseColor.rgb, vOP, gl_FrontFacing ? 1.0-0.7*fm : 1.0); paceGlow = paceW('); else cut('diffuseColor.rgb = ec; ', 'diffuseColor.rgb = ec; electric(diffuseColor.rgb, vOP, 1.0); '); }
   cut('#include <emissivemap_fragment>', '#include <emissivemap_fragment>' + GLOW); sh.fragmentShader = f;
 }
 

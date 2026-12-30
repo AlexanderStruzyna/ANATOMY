@@ -8,7 +8,7 @@
 // any device that has a scene. Every sim also gets a "🔍 Insertion cutaways" button in its study dock (a list of its scenes),
 // "🔍 Insertion cutaway" chips on its own floating cards whose heading names a device (KW in cutlib2.js), and ?cut=<scene>.
 // three.js loads only when a cutaway is first opened (data-three gives its folder; default this folder).
-import {makeBody} from '../cutbody.js?v=330';
+import {makeBody} from '../cutbody.js?v=331';
 import {makeWhy} from '../cutfx.js?v=330';
 import {CUT as CUT1, MAP as MAP1} from './cutlib.js?v=729';
 import {CUT2, MAP2, KW} from './cutlib2.js?v=729';

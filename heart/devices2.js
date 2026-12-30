@@ -2,8 +2,8 @@
 // ICD/CRT leads, defibrillator pads, aortic dissection flap, valve vegetation, VSD after MI.
 // Positions come from landmarks measured on the BodyParts3D meshes; shapes are schematic.
 import {smooth} from '../lump.js?v=1';
-import {THREE, S, get} from './core.js?v=780';
-import {OV as X} from './extras.js?v=780';
+import {THREE, S, get} from './core.js?v=800';
+import {OV as X} from './extras.js?v=800';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => V(...S.lmk[k]);
@@ -152,14 +152,9 @@ export function build() {
     m.position.copy(c).addScaledVector(n, 0.05).addScaledVector(t, 0.95); m.quaternion.setFromUnitVectors(V(0, 1, 0), n); mc.add(m); }
   tag(mc, 'Thrombus on the mechanical valve'); X.mvrclot = mc;
   // rheumatic mitral stenosis: thickened, commissure-fused leaflets form a stiff funnel with a fish-mouth orifice
-  const msf = group('Stenotic mitral funnel');
-  { const c = L('aL'), n = L('nL').normalize(); const geo = new THREE.CylinderGeometry(0.38, 1.12, 1.3, 40, 6, true), p = geo.attributes.position;
-    for (let i = 0; i < p.count; i++) { const y = p.getY(i), k = (0.65 - y) / 1.3; const f = 1 + 0.08 * Math.sin(Math.atan2(p.getZ(i), p.getX(i)) * 7 + y * 5); p.setXYZ(i, p.getX(i) * f * (1 + 0.55 * k), y, p.getZ(i) * f * (1 - 0.45 * k)); }
-    geo.computeVertexNormals(); const m = new THREE.Mesh(geo, matU(0xe9d4a8, {roughness:0.85, side:THREE.DoubleSide}));
-    m.position.copy(c).addScaledVector(n, 0.75); m.quaternion.setFromUnitVectors(V(0, 1, 0), n); msf.add(m);
-    const lip = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.09, 10, 36), matU(0xf3e6c4, {roughness:0.9})); lip.scale.set(1.55, 0.55, 1); lip.rotation.x = Math.PI / 2;
-    const lg = new THREE.Group(); lg.position.copy(c).addScaledVector(n, 1.4); lg.quaternion.setFromUnitVectors(V(0, 1, 0), n); lg.add(lip); msf.add(lg); }
-  tag(msf, 'Rheumatic mitral stenosis: fused, thickened leaflets (fish-mouth)'); X.msfunnel = msf; msf.traverse(o => { if (o.isMesh) { o.material.clippingPlanes = window.__X3D?.clip || null; o.material.color.setHex(0xcdb79a); } });
+  const msf = group('Stenotic mitral funnel');      // the valve itself takes this shape (mitralShape in core.js); what stands here only answers a tap and carries the warning tag
+  { const n = L('nL').normalize(), m = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 1.25, 1.35, 24, 1, true), new THREE.MeshBasicMaterial({colorWrite:false, depthWrite:false, transparent:true, side:THREE.DoubleSide})); m.position.copy(L('aL')).addScaledVector(n, 0.75); m.quaternion.setFromUnitVectors(V(0, 1, 0), n); msf.add(m); }
+  tag(msf, 'Rheumatic mitral stenosis: fused, thickened leaflets (fish-mouth)'); X.msfunnel = msf; msf.traverse(o => { if (o.isMesh) o.material.clippingPlanes = window.__X3D?.clip || null; });
 }
 // mechanical valve leaflets: open ~80 degrees in diastole, shut in systole; a thrombosed leaflet barely moves
 export function valveFrame(open) {
@@ -172,24 +167,27 @@ function pick(id, score) { const m = S.meshes.find(x => x.userData.id === id); i
   for (let i = 0; i < p.count; i++) { const v = V(p.getX(i), p.getY(i), p.getZ(i)), sc = score(v); if (sc > bs) { bs = sc; best = v; } } return best; }
 export function buildSurgery() {
   const steel = mat(0xc9ced6, {metalness:0.85, roughness:0.25});
-  const lad = pick('FMA3862nsn', v => v.z - Math.abs(v.y + 0.8) * 2) || V(3, -0.8, 4.5);
-  const rca = pick('FMA3802', v => -v.x - Math.abs(v.y + 1.4)) || V(-4, -1.4, 2);
-  const om = pick('FMA3895', v => v.x - Math.abs(v.y + 0.6) * 0.6) || V(5.5, -0.6, 0);
-  const aoA = pick('FMA3736', v => v.z - Math.abs(v.y - 4.3) * 2 - Math.abs(v.x + 1.6)) || V(-1.6, 4.3, 1.6);
-  const aoB = pick('FMA3736', v => v.z - Math.abs(v.y - 3.6) * 2 - Math.abs(v.x + 0.6)) || V(-0.6, 3.6, 1.6);
   const aoTop = pick('FMA3736', v => v.z - Math.abs(v.y - 6.0) * 2) || V(-1, 6, 1.4);
   const aoRoot = pick('FMA3736', v => v.z - Math.abs(v.y - 2.4) * 2) || V(-1, 2.4, 1.4);
   const out = (p, d) => p.clone().add(d);
   // CABG: left internal mammary (thoracic) artery to the LAD, saphenous vein grafts from the aorta to the RCA and an obtuse marginal
   const cg = group('CABG grafts');
-  const lima = [V(3.4, 11, 2.6), V(2.9, 8, 5.4), V(2.5, 4.6, 5.9), V(2.6, 2.0, 5.5), out(lad, V(0, 0.8, 0.7)), out(lad, V(0, 0, 0.15))];
-  cg.add(tube(lima, 0.16, mat(0xc8706a, {roughness:0.4}), 120));
-  const lc = new THREE.CatmullRomCurve3(lima); for (let i = 1; i < 6; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.12, 0.12), steel); c.position.copy(lc.getPoint(i / 7)); cg.add(c); }
-  const vein = mat(0x7d4a6a, {roughness:0.5});
-  cg.add(tube([out(aoA, V(0, 0, 0.1)), out(aoA, V(-1.2, 0.6, 1.4)), V(-4.0, 1.6, 3.6), V(-4.8, -0.2, 2.6), out(rca, V(-0.25, 0, 0.2))], 0.2, vein, 120));
-  cg.add(tube([out(aoB, V(0, 0, 0.1)), out(aoB, V(0.9, 0.8, 1.3)), V(3.4, 3.0, 3.6), V(5.6, 1.0, 2.2), out(om, V(0.25, 0.1, 0))], 0.2, vein, 120));
-  for (const p of [aoA, aoB]) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.06, 8, 20), mat(0xe8dcc8)); r.position.copy(p); r.lookAt(p.clone().add(V(0, 0, 1))); cg.add(r); }
-  tag(cg, 'Bypass grafts: LIMA to LAD (artery, pink), vein grafts from the aorta to the RCA and an obtuse marginal'); X.cabg = cg;
+  // Courses that lie on the heart and the great vessels, looked up on the surface (tools/heart/graft.py). First and last point: the wall they are sewn to.
+  const W = a => a.map(q => V(...q)), LIMA = W([[2.6,12.2,-1.95],[3.03,11.85,-1.1],[3.3,11.45,-0.22],[3.46,11.01,0.69],[3.54,10.5,1.59],[3.55,9.94,2.46],[3.51,9.29,3.29],[3.46,8.56,3.99],[3.41,7.77,4.56],[3.29,6.83,5.03],[3.19,5.85,5.2],[2.75,4.77,4.55],[2.43,3.7,4.0],[2.39,2.68,3.94],[2.49,1.7,4.18],[2.67,0.72,4.52],[2.89,-0.22,4.7],[3.08,-0.72,4.7],[3.2,-1.05,4.39]]),
+    VG1 = W([[-1.9,4.75,1.6],[-1.95,4.72,1.98],[-2.12,4.42,2.22],[-2.34,4.04,2.42],[-2.63,3.54,2.7],[-2.9,3.0,2.88],[-3.25,2.51,3.01],[-3.64,2.0,3.07],[-3.98,1.47,3.1],[-4.21,0.93,3.13],[-4.4,0.38,3.21],[-4.5,-0.2,3.22],[-4.56,-0.77,3.18],[-4.54,-1.36,3.14],[-4.3,-1.68,2.95],[-4.0,-1.88,2.73]]),
+    VG2 = W([[-1.15,5.3,1.58],[-1.1,5.36,1.95],[-0.5,5.56,2.12],[0.03,5.62,2.25],[0.62,5.53,2.43],[1.25,5.3,2.63],[1.76,4.99,2.55],[2.22,4.53,2.37],[2.65,3.98,2.23],[3.06,3.42,2.12],[3.48,2.83,2.03],[3.92,2.21,1.93],[4.39,1.6,1.81],[4.88,1.0,1.64],[5.4,0.4,1.37],[5.73,-0.15,1.0],[5.94,-0.65,0.5],[6.0,-1.12,-0.1],[5.86,-1.42,-0.55],[5.51,-1.54,-0.74]]);
+  // one graft: uneven like a real vessel (a vein bulges at its valves), wide like a hood where it is sewn on, its ends sunk into the wall so that no opening shows
+  const graft = (P, r, m, seg, o) => { const n = P.length, dir = (a, b) => b.clone().sub(a).normalize(), i0 = P[0].clone().addScaledVector(dir(P[1], P[0]), o.sunk0), i1 = P[n - 1].clone().addScaledVector(dir(P[n - 2], P[n - 1]), o.sunk1), c = new THREE.CatmullRomCurve3([i0, ...P, i1], false, 'centripetal'), g = new THREE.TubeGeometry(c, seg, r, 14, false), p = g.attributes.position, l = c.getLength(), q = new THREE.Vector3();
+    for (let i = 0; i <= seg; i++) { c.getPointAt(i / seg, q); const x = i / seg * l, a = Math.max(0, x - o.sunk0), b = Math.max(0, l - x - o.sunk1), k = (1 + 0.05 * Math.sin(x * 3.1) + 0.04 * Math.sin(x * 7.3 + 1) + (o.valves ? 0.16 * Math.exp(-((((x % 3.4) - 1.7) / 0.22) ** 2)) : 0)) * (1 + (o.hood0 || 0) * Math.exp(-a * a / 0.05) + (o.hood1 || 0) * Math.exp(-b * b / 0.07));
+      for (let j = 0; j <= 14; j++) { const h = i * 15 + j; p.setXYZ(h, q.x + (p.getX(h) - q.x) * k, q.y + (p.getY(h) - q.y) * k, q.z + (p.getZ(h) - q.z) * k); } }
+    const M = new THREE.Mesh(g, m); M.userData.curve = c; cg.add(M);
+    const seam = (at, to, R) => { const t = new THREE.Mesh(new THREE.TorusGeometry(R, 0.012, 6, 40), blue), a = t.geometry.attributes.position; for (let i = 0; i < a.count; i++) a.setZ(i, a.getZ(i) + 0.018 * Math.sin(Math.atan2(a.getY(i), a.getX(i)) * 14)); t.position.copy(at).addScaledVector(dir(at, to), 0.06); t.lookAt(to); cg.add(t); };      // the running stitch
+    if (o.hood0) seam(P[0], P[1], r * (1 + o.hood0) * 0.98); seam(P[n - 1], P[n - 2], r * (1 + (o.hood1 || 0)) * 0.98); return M; };
+  const beat = m => { m.onBeforeCompile = sh => { const D = window.__X3D.deform; Object.assign(sh.uniforms, D.U); sh.vertexShader = D.glsl + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; transformed = deform(position);'); }; m.customProgramCacheKey = () => 'beat'; m.userData.beat = true; return m; };      // it rides on the beating wall
+  const blue = beat(mat(0x2f55a8, {roughness:0.4})), vein = beat(mat(0x9c6470, {roughness:0.5})), art = beat(mat(0xc9786e, {roughness:0.5}));
+  const lm = graft(LIMA, 0.13, art, 160, {sunk0:0.12, sunk1:0.3, hood1:0.35}); graft(VG1, 0.19, vein, 130, {sunk0:0.3, sunk1:0.3, hood0:0.35, hood1:0.25, valves:1}); graft(VG2, 0.19, vein, 160, {sunk0:0.3, sunk1:0.3, hood0:0.35, hood1:0.25, valves:1});
+  for (let i = 0; i < 9; i++) { const u = 0.22 + i * 0.065, c = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.17), steel), q = lm.userData.curve.getPointAt(u), t = lm.userData.curve.getTangentAt(u), w = V(i % 2 ? 1 : -1, 0, 0.3); w.addScaledVector(t, -w.dot(t)).normalize(); c.position.copy(q).addScaledVector(w, 0.16); c.lookAt(c.position.clone().add(t)); cg.add(c); }      // clips on its side branches
+  tag(cg, 'Bypass grafts: LIMA to LAD (artery, pink), vein grafts from the aorta to the RCA and an obtuse marginal'); X.cabg = cg; cg.traverse(o => { if (o.material === vein || o.material === art) o.userData.look = 'vessel'; }); vein.userData.graft = art.userData.graft = true;      // real tissue, not a device
   // sternal wires after a median sternotomy
   const sw = group('Sternal wires');
   for (let i = 0; i < 6; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.05, 8, 32), steel); t.position.set(-2.0, -3.0 + i * 1.6, 7.7); t.rotation.set(Math.PI / 2, 0, 0); t.scale.set(1.5, 0.45, 1); sw.add(t); }

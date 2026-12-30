@@ -57,13 +57,13 @@ const bank = {}; { let sim = '', Q = [], n = 0; const bad = m => { throw Error(`
 const out = `// Made by tools/institution/build.mjs from the simulators' own scenes. Do not edit by hand.\nwindow.GUIDE_SCENES=${JSON.stringify({ cells, cuts, map, treat, short, bank, own: own1 })};\n`;
 const hash = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = h * 33 ^ t.charCodeAt(i); return (h >>> 0).toString(36); };
 // who the patient is: patients/<simulator>.txt (how it is written: patients/README.md), one file for each simulator, read when a lesson opens
-const people = {}, strangers = [];
+const people = {}, strangers = [], first = new Map();   // first: the measurements of the line "@ …", kept apart from the findings, which fill the places 5 and 6
 for (const [sim, list] of Object.entries(window.CASEINDEX)) {
   const f = `tools/institution/patients/${sim}.txt`, P = {}, ids = new Set(list.map(c => c[0])); let n = 0, last = null; if (!fs.existsSync(at(f))) { strangers.push(`${sim} ${ids.size}`); continue; } const bad = m => { throw Error(`patients/${sim}.txt:${n}: ${m}`); };
   for (const l of read(f).split('\n').map(l => l.trim())) {
     n++; if (!l || l.startsWith('//')) continue;
     if (l.startsWith('= ')) { if (!last || last[4]) bad('"= what the numbers say" stands once under its patient'); last[4] = l.slice(2); continue; }
-    if (l.startsWith('@ ')) { if (!last || last[5]) bad('"@ hr 124, bp 84/52, …" stands once under its patient'); const v = {}; for (const x of l.slice(2).split(',')) { const m = /^\s*(hr|bp|spo2|rr|temp) (\S+)\s*$/.exec(x); if (!m) bad(`the measurement "${x.trim()}": hr, bp, spo2, rr or temp and its number`); v[m[1]] = m[2] === 'none' ? null : m[1] === 'bp' ? m[2] : +m[2]; } last[4] ??= ''; last[5] = v; continue; }
+    if (l.startsWith('@ ')) { if (!last || first.has(last)) bad('"@ hr 124, bp 84/52, …" stands once under its patient'); const v = {}; for (const x of l.slice(2).split(',')) { const m = /^\s*(hr|bp|spo2|rr|temp) (\S+)\s*$/.exec(x); if (!m) bad(`the measurement "${x.trim()}": hr, bp, spo2, rr or temp and its number`); v[m[1]] = m[2] === 'none' ? null : m[1] === 'bp' ? m[2] : +m[2]; } first.set(last, v); continue; }
     const [id, ...p] = l.split(' | ').map(x => x.trim()); if (p.length !== 4 || p.some(x => !x)) bad('id | who | what happened | history | on arrival'); if (!ids.has(id)) bad(`no case ${id}`); if (P[id]) bad(`${id} twice`); P[id] = last = p;
     const age = /^[\d.]+-(year|month|week|day|hour)-old|^newborn/i.exec(p[0])?.[0]; if (!age) bad(`who starts with the age: ${p[0].slice(0, 40)}`); if (!p[1].toLowerCase().includes(age.toLowerCase())) bad(`${id}: the story says another age than "${age}"`);
     const he = /\b(he|she|his|her|him|hers)\b/i.exec(p[1]), noun = /\b(man|woman|boy|girl|infant|baby|newborn|toddler|teenager|child|son|daughter|student)\b/i.exec(p[1]); if (!noun || he && he.index < noun.index) bad(`${id}: "${he?.[0] || p[1].slice(0, 30)}" comes before the patient is introduced`);
@@ -80,7 +80,8 @@ for (const [ref, n] of SEQ) { const c = cells.find(x => x.ref === ref); if (!c |
 const SRC = {}, cited = new Set(); for (const l of read('tools/institution/notes/sources.txt').split('\n')) { if (!l.trim() || l.startsWith('//')) continue; const [c, t, u] = l.split(' | ').map(x => x.trim()); if (!/^[a-z]+\d\d$/.test(c) || !/^https:/.test(u || '') || SRC[c]) throw Error(`notes/sources.txt: ${l} (code: small letters, then two digits)`); SRC[c] = [t, u]; }
 // what was found and what it means (findings/*.txt, findings.mjs): for each patient the entries that fit, with the patient's own words; the entries a simulator needs stand under "_"
 { const E = readFindings(SRC, c => cited.add(c), Object.keys(window.CASEINDEX)); for (const [sim, P] of Object.entries(people)) { const L = [], at = new Map(), key = keysOf(sim, window.CASEINDEX[sim]), put = (e, name) => { const k = e.re ? name : e; if (!at.has(k)) { at.set(k, L.length); L.push([name, e.why, ...(e.ask ? [e.ask.q, e.ask.o] : [])]); } return at.get(k); };
-  for (const [id, p] of Object.entries(P)) { p[4] ??= ''; p[5] = findingsOf(E, sim, p).map(x => [put(x.e, x.name), /score/.test(x.name) ? '' : x.said]); const sum = sumOf(E, sim, key[id]); if (sum) p[6] = put(sum, sum.name); } P._ = L; people[sim] = JSON.stringify(P); } }
+  for (const [id, p] of Object.entries(P)) { p[4] ??= ''; p[5] = findingsOf(E, sim, p).map(x => [put(x.e, x.name), /score/.test(x.name) ? '' : x.said]); const sum = sumOf(E, sim, key[id]); if (sum) p[6] = put(sum, sum.name); if (first.has(p)) { p[6] ??= null; p[7] = first.get(p); } } P._ = L; people[sim] = JSON.stringify(P); }
+  for (const [p, v] of first) if (p[7] !== v) throw Error(`the measurements of "${p[0]}" did not get into the lesson`); }
 const lessonFiles = fs.readdirSync(at('tools/institution/skills')).filter(f => /^\w.*\.txt$/.test(f)).sort().map(f => [f, read(`tools/institution/skills/${f}`)]);
 const ekgFiles = ['tools/institution/ekg', 'tools/institution/ekg/learn'].flatMap(d => fs.readdirSync(at(d)).filter(f => f.endsWith('.txt')).map(f => [f, read(`${d}/${f}`)]));
 for (const [f, t] of [...lessonFiles, ...ekgFiles]) for (const [, a, b] of t.matchAll(/\[([a-z]+\d\d)\]|^(?:\+\d+ )?num: .+ \| .+ \| .+ \| (.+)$/gm)) for (const c of (a || b).trim().split(/ +/)) { if (!SRC[c]) throw Error(`skills/${f}: no source ${c} in notes/sources.txt`); cited.add(c); }   // the sources that the skill lessons name
@@ -137,10 +138,10 @@ function boxes(o) { if (!o.at) return; const at = o.at, seen = o.h.split(mark), 
 const FIELD = { why: 'why', watch: 'watch', tip: 'tip', warn: 'warn', tag: 'tag' }, LISTS = { num: 'num', err: 'err', how: 'how' };
 const seat = (() => { let n = 0; const o = []; return () => { if (!o.length) { o.push(0, 1, 2, 3); for (let i = 3; i > 0; i--) { n = (n * 9301 + 49297) % 233280; const j = Math.floor(n / 233280 * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } } return o.pop(); }; })();
 for (const [f, text] of texts) {
-  let D = null, s = null, stage = null, add = null, n = 0; const bad = m => { throw Error(`skills/${f}:${n}: ${m}`); };
+  let D = null, s = null, stage = null, add = null, guest, n = 0; const bad = m => { throw Error(`skills/${f}:${n}: ${m}`); };
   const pics = l => l.split(';').map(x => x.trim()).filter(Boolean).map(ref0 => { const [ref, label] = ref0.split('='); if (label === '') bad(`no name after = in ${ref0}`); look(ref); return ref0; }), look = ref => { const [x, far] = ref.split('@'); if (far) { const [s2, home] = far.split(':'); if (!window.CASEINDEX[s2] || (home && !window.CASEINDEX[s2].some(c => c[0] === home)) || (!home && !x.startsWith('x:'))) bad(`no simulator or case ${far}`); one(x, s2); return; } one(x, shelf[Object.keys(files).at(-1)].on.split(':')[0]); };
   const one = (x, sim) => { const c = /^(.+)\/(\d+)\+?$/.exec(x); if (/^g\d+[pb]?$/.test(x)) return x; const v = /^x:(\w+)\/([\w~-]+)$/.exec(x); if (v) { const L = window.LIVE[v[1]]; if (v[2].includes('~') && !(v[1] === 'mol' && MOLS[v[2]])) bad(`no words for ${x}`); if (!L || (L.sims && !L.sims.includes(sim)) || !(L.ok ? L.ok(sim, v[2]) : L.n ? +v[2] < L.n : L.ids[sim]?.includes(v[2]))) bad(`no view ${x} in ${sim}`); return x; } const len = c && (cuts[c[1]] || cellOf.get(c[1]))?.steps.length; if (!len || +c[2] >= len) bad(`no picture ${x}`); return x; };
-  const next = o => { s = { ...o, ...(stage ? { stage } : {}) }; stage = add = null; D.steps.push(s); };
+  const next = o => { s = { ...o, ...(stage ? { stage } : {}), ...(guest !== undefined ? { guest } : {}) }; stage = add = null; guest = undefined; D.steps.push(s); };
   for (const line of text.split('\n')) {
     n++; const t = line.trim(); if (!t || t.startsWith('//')) continue; let m;
     if ((m = /^=== (.+)$/.exec(t))) { const [id, name, level, mins, on, group] = m[1].split('|').map(x => x.trim()), [sim, c] = on.split(':'); if (!/^[a-z0-9-]{1,40}$/.test(id) || window.SCHOOL_CASES?.[id] || shelf[id]) bad('name'); if (!(window.CASEINDEX[sim] || []).some(x => x[0] === c)) bad(`no case ${on}`);
@@ -151,7 +152,7 @@ for (const [f, text] of texts) {
     if ((m = /^@patient(?: ([\w-]+) \| (.+))?$/.exec(t))) { const [sim, own] = shelf[id].on.split(':'), c = m[1] || own, P = people[sim] && JSON.parse(people[sim])[c]; if (!P) bad(`patients/${sim}.txt does not introduce ${c}`);
       if (!m[1]) { next({ k: 'patient' }); continue; }   // a second patient, from another case of the same simulator, with the first measurements in words
       const vit = {}; for (const x of m[2].split(',')) { const [, a, b] = /^\s*(HR|BP|SpO2|RR|T) ([\d./]+)%?\s*$/.exec(x) || bad(`measurement ${x}`); vit[{ HR: 'hr', BP: 'bp', SpO2: 'spo2', RR: 'rr', T: 'temp' }[a]] = b; } next({ k: 'patient', of: c, pt: P.slice(0, 5), vit }); continue; }
-    if ((m = /^# (.+)$/.exec(t))) { stage = m[1]; continue; }
+    if ((m = /^# (.+?)(?: \| (.+))?$/.exec(t))) { stage = m[1]; if (m[2]) guest = m[2] === '-' ? '' : m[2]; continue; }   // # Stage | who: the line "Your patient" from here on, - for nobody
     const [head, ...more] = t.slice(2).split('|').map(x => x.trim());
     if (t.startsWith('## ')) { const [title, p] = t.slice(3).split('|').map(x => x.trim()); next({ k: 'p', t: title, h: '', ...(p ? { pics: pics(p) } : {}) }); continue; }
     if (t.startsWith('? ')) { next({ k: 'ask', q: head, topic: more[0], ...(more[1] ? { pics: pics(more[1]) } : {}), o: [] }); if (!more[0]) bad('no topic'); if (/<\w|\*\*/.test(head)) bad('a question is plain text'); continue; }
@@ -165,6 +166,7 @@ for (const [f, text] of texts) {
     if (s.k === 'patient') bad('the page of the patient comes from patients/*.txt');
     if (/^(src|why|tip|warn|watch): /.test(t) && ['ask', 'match', 'order', 'do', 'walk'].includes(s.k)) { const p = D.steps.findLast(x => x.k === 'p') || bad('no page for this'); add1(p, t); continue; }   // a source or a note under a question belongs to the page before it
     if (s.k === 'ask') { const [text, why] = t.slice(2).split('||').map(x => x.trim()); if (!/^[+-] /.test(t) || !why || s.o.length > 3 || (t[0] === '+') !== !s.o.length) bad('an answer is "+ right || why", then three "- wrong || why"'); s.o.push([text, why]); continue; }
+    if (s.k === 'match' && (m = /^\*(\d) (.+)$/.exec(t))) { if (!s.pairs.length) bad('a reason stands under its item'); (s.here ||= []).push([s.pairs.length, +m[1], m[2]]); continue; }   // *3: why the answer of number 3 does not fit here
     if ((s.k === 'match' || s.k === 'order') && (m = /^([+-])(\d*) (.+)$/.exec(t))) { const i = (s.pairs || s.items).length - 1; if (i < 0 || m[1] === '+' && m[2]) bad('a reason stands under its answer');   // why this answer is right here (+), and why it is not when it is tapped for another one (-, or -3 for number 3)
       if (s.k === 'match') { const p = s.pairs[i]; if (m[1] === '+') p[2] = m[3]; else (p[3] ||= {})[+m[2] || 0] = m[3]; } else (m[1] === '+' ? s.yes ||= [] : s.no ||= [])[i] = m[3]; continue; }
     if (s.k === 'match') { const p = t.split('=>').map(x => x.trim()); if (p.length !== 2) bad('pair'); s.pairs.push(p); continue; }
@@ -191,6 +193,7 @@ for (const [f, text] of texts) {
 for (const [id, D] of Object.entries(files)) { const S = shelf[id], where = `skill ${id}: `; if (!S.goal || !D.steps[0]?.stage) throw Error(where + 'needs a goal and a first stage'); let asks = 0;
   for (const s of D.steps) { boxes(s); for (const a of Object.values(s.add || {})) boxes(a); if (['ask', 'match', 'order', 'do'].includes(s.k)) asks++;
     if (s.k === 'ask') { if (s.o.length !== 4) throw Error(`${where}"${s.q}" needs four answers`); const i = seat(), [right, ...wrong] = s.o; s.o = wrong; s.o.splice(i, 0, right); s.a = i; const len = right[0].length; if (len > 1.8 * Math.max(...wrong.map(w => w[0].length))) console.log(`${where}the right answer of "${s.q}" is much the longest`); }
+    for (const [i, n, x] of s.here || []) { const p = s.pairs[n - 1]; if (!p || p[3]?.[i]) throw Error(`${where}"${s.q}": *${n} under number ${i}`); (p[3] ||= {})[i] = x; } delete s.here;
     if (s.k === 'match' && (s.pairs.length < 3 || new Set(s.pairs.map(p => p[1])).size !== s.pairs.length) || s.k === 'order' && s.items.length < 3) throw Error(`${where}"${s.q}" is too short or repeats itself`);
     if (s.k === 'match') s.pairs.forEach((p, i) => { if (!p[2] || s.pairs.some((_, j) => j !== i && !p[3]?.[j + 1] && !p[3]?.[0]) || Object.keys(p[3]).some(n => +n > s.pairs.length || +n === i + 1)) throw Error(`${where}"${p[1]}" in "${s.q}" needs a reason (+) and one for every wrong place (- or -3)`); });
     if (s.k === 'order') { s.no ||= []; s.no[0] ??= 0; s.items.forEach((t, i) => { if (!s.yes?.[i] || i && !s.no[i]) throw Error(`${where}"${t}" in "${s.q}" needs a reason (+) and why it cannot come earlier (-)`); }); } }

@@ -15,7 +15,7 @@ export function basePatient() {
     shunt:0.03, recruit:0, vq:0.05, dead:0, // shunt fraction, recruitable fraction with PEEP, low V/Q fraction (dead space: alveolarDead)
     VCO2:200, VO2:250, Hb:14, COHb:0, metHb:0,
     HCO3:24, lact:1.0, renal:0,               // renal: slow metabolic compensation added over time
-    CO0:5.2, HR0:78, MAP0:90, SBP0:126, preload:0.4, contract:1, vasoTone:1,
+    CO0:5.2, HR0:78, MAP0:90, SBP0:126, PP:36, preload:0.4, contract:1, vasoTone:1,   // PP: what lies between the upper and the lower blood pressure, at a mean of 90
     drive:1, RR0:14, A0:7, Tifrac:0.38,      // spontaneous breathing: drive multiplier, resting rate, muscle pressure
     fatigue:0, weak:0, sedation:0, paralysed:false, pain:0, anxiety:0,
     fracR:0.55,                                // share of ventilation to the right lung
@@ -23,6 +23,7 @@ export function basePatient() {
     tension:0, tensionSide:0, autoPEEPpenalty:0,
     alveolarDead:0, // dead space from embolism (perfusion loss), raises PaCO2-EtCO2 gap
     hypoxicDrive:false, coPoison:false, ards:false,
+    now:null,                                  // [breaths a minute, liters a breath] with which a case begins, until enough breaths have been counted
   };
 }
 // volumes shown on screen: true size for a child (pat.kid.sz), unchanged for adults
@@ -81,10 +82,10 @@ export function resetSim(pat, opts = {}) {
     intubated:!!opts.intubated, ett:Object.assign({pos:'trach', depth:23, cuff:1, size:7.5, obst:0, kink:0}, opts.ett || {}), trach:!!opts.trach,
     disconnected:false, o2fail:false, V:0, Q:0, phase:'exp', tPhase:0, tLast:0, hold:null, holdRes:null, missed:0, double:0, Pprvc:Math.max(8, (opts.vent?.Pinsp) || 15), apneaT:0, backup:false, ptRun:0, missedT:[], doubleT:[], autoT:[], tEndInsp:-9, coughT:-9, pushT:-9, revT:-9, offT:-99,
     lastBreaths:[], peakLast:0, arrest:false, alarms:[], events:[], log:[]});
-  if (Sx.intubated) Sx.dev = 'vent';
+  if (Sx.intubated) Sx.dev = 'vent'; Sx.tStart = Sx.t;
   const g = opts.gas || {};
   Sx.PaCO2 = g.PaCO2 ?? 40; Sx.PaO2 = g.PaO2 ?? 90; Sx.HCO3 = pat.HCO3; Sx.lact = pat.lact; Sx.HR = pat.HR0; Sx.MAP = pat.MAP0; Sx.SBP = pat.SBP0;
-  Sx.V = Sx.endExpV = peepNow() * pat.C; Sx.effA = 4.5; Sx.held = 0; Sx.holdNext = null; Sx.rec0 = recNow();
+  Sx.V = Sx.endExpV = restV(); Sx.effA = 4.5; Sx.held = 0; Sx.holdNext = null; Sx.rec0 = recNow();
   for (const k of ['P', 'F', 'V', 'E', 'I']) Sx.wave[k] = []; Sx.wave.n = 0;
   Sx.wave.loop = []; Sx.wave.loopPrev = []; Sx.wave.miss = [];
   gasStep(30, true);
@@ -118,8 +119,10 @@ function compliance(V = Sx.V) {
   const p = Sx.pat; let c = p.C;
   const over = V - 1.6; if (over > 0) c *= 1 / (1 + over * 1.6);
   if (p.tension > 0) c *= 1 - 0.55 * p.tension;
+  if (onVent() && Sx.ett.pos === 'R') c *= 0.58;   // the whole breath goes into one lung
   return Math.max(0.008, c);
 }
+const restV = () => peepNow() * compliance(0);   // what the lungs hold at the end of a full breath out: PEEP keeps this much inside, less when they are stiff
 // behaviour modifiers from the chosen patient scenario (behave.js fills Sx.bx); defaults = calm, in sync
 export const BX0 = {drive:1, rr:1, ti:0, amp:1, pexp:0, irr:0, fight:0, cough:0, bite:0, biteOn:0, secr:0, rev:0, auto:0};
 const BX = () => Sx.bx || BX0;
@@ -267,7 +270,7 @@ function beginBreath(start, mode, since, mand) {
   // CPAP: no pressure support, the patient's own effort sets the flow
   // double triggering / breath stacking: the patient is still pulling as the last breath ends, so a second breath
   // starts before any real exhalation
-  if (start === 'pt' && Sx.t - Sx.tEndInsp < 0.7 && Sx.V - peepNow() * Sx.pat.C > 0.15) { Sx.double++; Sx.doubleT.push(Sx.t); }
+  if (start === 'pt' && Sx.t - Sx.tEndInsp < 0.7 && Sx.V - restV() > 0.15) { Sx.double++; Sx.doubleT.push(Sx.t); }
   Sx.breathType = type; Sx.phase = 'insp'; Sx.tPhase = 0; Sx.tLast = Sx.t; Sx.peakQ = 0; Sx.vtAcc = 0; Sx.trig = start;
 }
 function endInsp() {
@@ -281,7 +284,7 @@ function closeBreath() {
   if (Sx.tLast > 0) {
     const vte = Sx.vteAcc, vti = Sx.vtiLast || Sx.vtAcc;
     const eff = onVent() && (Sx.ett.pos === 'out' || Sx.ett.pos === 'eso') ? 0 : 1;
-    const leak = onVent() ? (1 - 0.6 * (1 - Sx.ett.cuff)) : 1;
+    const leak = onVent() ? (1 - 0.4 * (1 - Sx.ett.cuff) * (Sx.ett.cuff > 0.05 ? 1.5 : 1) * (1 - Math.min(1, Sx.pat.upper * 1.55))) : 1;   // an empty balloon lets a part of the breath out beside the tube, unless a swollen lining closes the gap
     Sx.vteLast = vte * eff * leak; Sx.vtiShown = vti;
     Sx.eeFlow = Sx.Q;
     Sx.lastBreaths.push({t:Sx.t, vt:vte * eff, vti, type:Sx.breathType, peak:Sx.peakLast, held:Sx.held || 0});
@@ -309,9 +312,9 @@ function endHold() {
 }
 function record(dt) {
   const w = Sx.wave, n = 800; w.n = (w.n || 0) + 1; (w.I ||= []).push(Sx.phase !== 'insp' || Sx.hold?.armed && Sx.hold.kind === 'exp' ? 0 : onVent() && Sx.trig === 'pt' ? 2 : 1); if (w.I.length > n) w.I.shift();   // n: how many values there have been; I: breath in, 1 started by the ventilator, 2 by the patient
-  w.P.push(Sx.Paw); w.F.push(Sx.Q * 60); w.V.push(Math.max(0, (Sx.V - peepNow() * Sx.pat.C)) * 1000); w.E.push(Sx.capno ?? 0);
+  w.P.push(Sx.Paw); w.F.push(Sx.Q * 60); w.V.push(Math.max(0, Sx.V - restV()) * 1000); w.E.push(Sx.capno ?? 0);
   if (w.P.length > n) { w.P.shift(); w.F.shift(); w.V.shift(); } if (w.E.length > 600) w.E.shift();
-  w.loop.push([Sx.Paw, Sx.Q * 60, Math.max(0, (Sx.V - peepNow() * Sx.pat.C)) * 1000]);
+  w.loop.push([Sx.Paw, Sx.Q * 60, Math.max(0, Sx.V - restV()) * 1000]);
   if (w.loop.length > 600) w.loop.shift();
   // capnogram: CO2 at the airway opening; rises in expiration with a slope set by airway obstruction
   const et = Sx.EtCO2;
@@ -358,15 +361,15 @@ function titrateO2(dtPhys) {
   else if (onVent()) Sx.vent.FiO2 = clamp((Sx.vent.FiO2 || 40) + (up ? 6 : -3) * k, 21, 100);
 }
 export function gasStep(dtPhys, settle) {
-  const p = Sx.pat, off = Sx.disconnected && onVent() && !settle; if (off) { dtPhys /= GT; Sx.offT = Sx.t; }   // a minute off the ventilator is shown as it is, not in fast motion
+  const p = Sx.pat, idle = /^(PS|CPAP)$/.test(Sx.vent.mode) && !Sx.backup && Sx.t - Sx.tLast > 10, off = (Sx.disconnected || idle) && onVent() && !settle; if (off) { dtPhys /= GT; Sx.offT = Sx.t; }   // a minute off the ventilator, or a pause in the breathing, is shown as it is, not in fast motion
   titrateO2(dtPhys);
   // minute and alveolar ventilation from the breaths actually delivered over the last 30 s
   const bs = Sx.lastBreaths.filter(b => Sx.t - b.t < 30);
-  const since = Sx.t - (Sx.offT ?? -99), byClock = onVent() && /^(VC|PC|PRVC|SIMV)$/.test(Sx.vent.mode), back = !off && !settle && since < 45;   // back: just put back on the ventilator, too early to count breaths
+  const since = Sx.t - (Sx.offT ?? -99), byClock = onVent() && /^(VC|PC|PRVC|SIMV)$/.test(Sx.vent.mode), back = !off && !settle && since < 45, early = p.now && !byClock && !off && Sx.t - (Sx.tStart ?? -99) < 32;   // back: just put back on the ventilator, too early to count breaths
   let VE = 0, VTavg = 0;
-  if (bs.length >= 2 && !(back && byClock)) { const span = Math.max(8, Sx.t - bs[0].t - (Sx.held || 0) + (bs[0].held || 0)); VE = bs.reduce((a, b) => a + b.vt, 0) / span * 60; VTavg = bs.reduce((a, b) => a + b.vt, 0) / bs.length; Sx.RRtot = bs.length / span * 60;
+  if (bs.length >= 2 && !(back && byClock) && !early) { const span = Math.max(8, Sx.t - bs[0].t - (Sx.held || 0) + (bs[0].held || 0)); VE = bs.reduce((a, b) => a + b.vt, 0) / span * 60; VTavg = bs.reduce((a, b) => a + b.vt, 0) / bs.length; Sx.RRtot = bs.length / span * 60;
     const k = bs.length - 1, per = (bs[k].t - bs[0].t - (bs[k].held || 0) + (bs[0].held || 0)) / k; if (k > 1 && Sx.t - bs[k].t < per * 1.7) Sx.RRtot = 60 / per; }   // counted from breath to breath, so that 14 breaths show as 14
-  else if (settle || back && (byClock || since < 15)) { const v = Sx.vent, set = byClock; Sx.RRtot = set ? v.RR : p.RR0; VTavg = set ? (v.mode === 'PC' ? v.Pinsp * compliance() : v.VT / 1000) : 0.5; VE = set ? VTavg * v.RR : 7; }   // no breath yet, or just put back on: what the ventilator is set to
+  else if (settle || early || back && (byClock || since < 15)) { const v = Sx.vent, set = byClock, [r0, v0] = p.now || [p.RR0, 0.5]; Sx.RRtot = set ? v.RR : r0; VTavg = set ? (v.mode === 'PC' ? v.Pinsp * compliance() : v.VT / 1000) : v0; VE = set ? VTavg * v.RR : p.now ? r0 * v0 : 7; }   // no breath yet, or just put back on: what the ventilator is set to
   else { VE = (Sx.VEgas ?? Sx.VE) * 0.9; Sx.RRtot = Sx.RRtot * 0.9; }
   if (Sx.dev === 'bvm') { VE = Math.max(VE, 5); VTavg = Math.max(VTavg, 0.5); }
   if (off) VE = VTavg = 0;   // no fresh air goes in, whatever the last breaths were
@@ -445,7 +448,7 @@ export function gasStep(dtPhys, settle) {
   map = clamp(map, p.kid ? 29 : 15, 160);
   Sx.HR += (clamp(hr, 25, p.kid ? 215 : 190) - Sx.HR) * (settle ? 1 : 1 - Math.exp(-dtPhys / 15));
   Sx.MAP += (map - Sx.MAP) * (settle ? 1 : 1 - Math.exp(-dtPhys / 10));
-  const pp = 36 * (Sx.MAP / 90) * (1 - 0.3 * p.tension);
+  const pp = p.PP * (Sx.MAP / 90) * (1 - 0.3 * p.tension);
   Sx.SBP = Math.round(Sx.MAP + pp * 0.66); Sx.DBP = Math.round(Sx.MAP - pp * 0.34);
   Sx.CO = clamp(p.CO0 * p.contract * Math.sqrt(Math.max(0.1, Sx.MAP / p.MAP0)) * (Sx.HR / p.HR0) ** 0.3, 0.6, 12);
   Sx.Tc = p.temp;
@@ -500,7 +503,7 @@ function alarmsEval() {
 // how much closed lung PEEP holds open, compared with the PEEP this patient came with, where the case says that it can be opened; and how far the open part is overstretched
 const recNow = () => sm(4, 16, onVent() && Sx.vent.mode === 'APRV' ? Sx.Pmean : peepNow());
 export function lungVolumes() {
-  const p = Sx.pat, base = peepNow() * p.C;
+  const p = Sx.pat, base = restV();
   const v = Math.max(0, Sx.V - base), dyn = Math.max(0, Sx.V - 0.45) * 0.0;
   let fr = p.fracR; if (onVent() && Sx.ett.pos === 'R') fr = 0.97;
   return {R:v * fr * 2, L:v * (1 - fr) * 2, base, insp:Sx.phase === 'insp' ? 1 : 0, ee:(Sx.endExpV || base),

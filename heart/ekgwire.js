@@ -2,7 +2,7 @@
 // the way over the roof to the left atrium, the AV node with its fast and its slow entrance, the bundle of His and the two bundle
 // branches with their tree of fibers. Every line knows when the wave passes each of its points, so light runs through it in time
 // with the strip: bright = firing, blue = asleep, cream = ready. Lines from ekgwires.json (tools/ekgmap/wires.mjs).
-import {THREE, S, U, get} from './core.js?v=780';
+import {THREE, S, U, get} from './core.js?v=800';
 
 export const SEG = ['atr', 'bach', 'fast', 'slow', 'node', 'his', 'lbb', 'rbb', 'path'];   // the parts that get their own times
 const SEC = {atr:1, bach:1, lbb:1, rbb:1};   // these carry seconds at each point; the others the share of the way (0 = the end toward the atria, 1 = the end toward the ventricles)

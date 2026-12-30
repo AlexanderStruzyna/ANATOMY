@@ -11,6 +11,7 @@ goal: One sentence.
 stands: lungs:normal-vent                this lesson is played wherever the guided lesson of that case would be (optional)
 
 # Stage                                  the steps along the top of the page
+# Stage | 62-year-old man, barber        the same, and from here on the line "Your patient" names this person; # Stage | -  names nobody
 @patient                                 the page that introduces the patient (from ../patients/<sim>.txt) and what the numbers on arrival say
 @patient copd | HR 112, BP 154/86, SpO2 99%, RR 30    a second patient of the lesson: another case of the simulator and the numbers on arrival. From here
                                          on, the line "Your patient" names this one.
@@ -31,6 +32,7 @@ src: name | https://...                  under a question it goes to the page be
 > Put in order | topic | pictures        one item on each line, each with its reasons below it
 + why it is right here                   shown after the right tap
 - why it is not, elsewhere               shown when it is tapped too early or for another item; -3 only when it is tapped for item 3
+*3 why the answer of number 3 is not right here   (match only) the same reason, written under the item where it is shown. Use this one: `-3` is easily written the wrong way around
 ! Title | exercise | topic               hands on: an exercise of institution/hands.js
 
 @cut c:chest 0-3 | name                  pages from an insertion cutaway, one for each step; +1 watch: ... adds to step 1
@@ -49,9 +51,16 @@ treatments, and last what to watch.
 
 - `x:vent/<state>` the ventilator screen beside the breathing lungs in one given state (`VENT` in `institution/live.js`: vc, big, small, hold, pc, ps, stiff, tight,
   trap and more; `ards…` and `asth…` are the patients of those two lessons). A button can have its own name: `x:vent/stiff=Stiff lungs;x:vent/vc=His lungs`.
-- `x:scan/<state>` a slice through the chest as on a CT scan, large and with names (healthy, ards, ards12, supine, prone). It is the live 3D model: more PEEP opens the gray
+- `x:scan/<state>` a slice through the chest as on a CT scan, large and with names (healthy, ards, ards12, supine, prone; from the front: chest, chestfull, chestok, chestcopd, chestwet). It is the live 3D model: more PEEP opens the gray
   part of the slice, and in the belly position the back opens (`lungVolumes()` in lungs/phys.js, `updateVisuals` in lungs/path.js).
   chest, chestfull, chestok and chestcopd are cut from side to side: healthy, too full of air, after the air is out, and emphysema.
+- `x:air/<state>` the breathing tube inside see-through lungs, with the air moving at each breath (`lungs/airview.js`), for the same states as `x:vent`. In `leaktest`, `leakno`,
+  `throat`, `swell` and `mist` it looks into the voice box, which is cut open from side to side.
+- `x:pump/<word>` the muscles that breathe and the two nerves of the diaphragm (`lungs/pumpview.js`): rest, work, free (without a tube), help, tired, flat, nerve, nervehelp and nervesit from the front,
+  swing and seesaw from the side. Red is a muscle at work, pale a muscle at rest. `PUMP` in `institution/live.js` says which patient and which setting belong to each word.
+- `x:turn/<word>` a patient at the bedside who is turned onto the belly (`lungs/turnview.js`, the body and the bed come from `bedside.js`): back, team, slide, side, check, belly, swim, swimr,
+  turn (the whole turn), undo (the way back), inside and opens (the lungs seen through the skin), pads, press (from below), nerve, strain, spine, cpr, shock, awake (a woman without a tube), face, tilt.
+  The captions name nobody, so they fit every patient.
 - `x:mol/<scene>-<step>` a medicine at work on its real protein, moving, in 3D: the molecule window of the simulators (mol3d.js) fills the picture
   (`x:mol/b2ar-2`: albuterol in its receptor). The names of the scenes and how many steps each has: `MOL` in `institution/live.js`. The line under the
   picture comes from `../molecules.txt` and is written there in plain words; the captions of the molecule window itself are too hard for a beginner.

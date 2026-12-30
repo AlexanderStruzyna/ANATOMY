@@ -1,6 +1,6 @@
 // Whole-patient simulator: what a test step shows beyond one line. How to read the test, this patient's numbers as a
 // table, and the pictures (scan.js) made from this patient's own body at this step.
-import {xray, ct, us} from './scan.js?v=484';
+import {xray, ct, us} from './scan.js?v=485';
 import {film, limb, trunk, bodyReady} from './realpix.js?v=485';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));

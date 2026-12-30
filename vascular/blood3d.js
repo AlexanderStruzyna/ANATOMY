@@ -3,7 +3,7 @@
 // takes the shape of a lens (outside the dura) or of a crescent over the brain (under it) and presses the brain in; blood around the arteries at the base of the brain lies on them like a cast; blood in
 // the stomach stands level. A sac on a neck is opened: layered clot against its wall, the channel, and the neck where the blood comes in. Everything is in cm. Used by lesions3d.js only.
 import * as THREE from './three.module.min.js';
-import {GL, grid, mesh, lobes, bulge, lump, seam, place, clamp, mix, ease, wrap, TAU} from './lesions3d.js?v=780';
+import {GL, grid, mesh, lobes, bulge, lump, seam, place, clamp, mix, ease, wrap, TAU} from './lesions3d.js?v=800';
 
 // ---- a tile of clot jelly: rounded lumps with cracks between them, that repeats without a seam ----
 const TN = 256, TC = 8; let TILE = null, TEX = null;
@@ -178,6 +178,8 @@ function level(b, G, ctx) {
   const top = y0 + (y1 - y0) * (b.l.fill || 0.5), A = mesh(G, n, id, look('level', ctx.U)), sh = b.l.wall || 0.35;
   for (let i = 0; i < n; i++) { const y = p.getY(i) - N.getY(i) * sh, up = y > top; A.pos[i * 3] = p.getX(i) - N.getX(i) * sh - c[0]; A.pos[i * 3 + 1] = Math.min(top, y) - c[1]; A.pos[i * 3 + 2] = p.getZ(i) - N.getZ(i) * sh - c[2]; A.Q[i * 4] = up ? 1 : 0; }
   A.g.computeVertexNormals(); for (let i = 0; i < n; i++) if (A.Q[i * 4]) { A.nor[i * 3] = 0; A.nor[i * 3 + 1] = 1; A.nor[i * 3 + 2] = 0; }
+  // the organ's own wall: only the half behind the blood is drawn, so from every side one looks into the opened organ and its edge stands around the blood
+  if (b.l.of) { const w = new THREE.Mesh(src.clone(), shared.gut ||= new THREE.MeshPhysicalMaterial({color:0xdba79a, side:THREE.BackSide, roughness:0.45, clearcoat:0.5})); w.name = 'bowel wall'; w.userData.look = 'mucosa'; w.raycast = () => {}; G.add(w); }
   A.m.name = 'hematoma'; A.m.position.set(...c); A.m.renderOrder = 1; b.size = [1, 1, 1]; return {b, m: A.m, d: 1};
 }
 

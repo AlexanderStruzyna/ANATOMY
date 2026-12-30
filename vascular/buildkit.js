@@ -40,8 +40,8 @@
     cea: {n: 'Carotid endarterectomy', al: ['cea', 'carotid endarterectomy', 'endarterectomy', 'carotid surgery', 'carotid endart', 'carotid operation'], site: 'neck', where: 'neck', clo: ['subq', 'staples', 'nylon'],
       d: 'The carotid artery is opened where it divides, the plaque is peeled out and the artery is usually closed with a patch. The cut runs along the front edge of the sternocleidomastoid muscle.',
       did: s => `had a ${sn(s)} carotid endarterectomy with a patch for a tight, symptomatic narrowing`,
-      wounds: s => [{along: [['cca_' + s, 0.52, 1], ['ica_' + s, 0, 0.32]], dir: [sx(s) * 0.82, 0, 0.57]}],
-      devx: s => ({patch: {items: [{graft: ['cca_' + s, 0.78, 1]}, {graft: ['ica_' + s, 0, 0.24]}]}}), hl: s => ['cca_' + s, 'ica_' + s, 'eca_' + s],
+      wounds: s => [{along: [['cca_' + s, 0.52, 1], ['ica_' + s, 0, 0.255]], dir: [sx(s) * 0.82, 0, 0.57]}],
+      devx: s => ({patch: {items: [{graft: ['cca_' + s, 0.78, 1]}, {graft: ['ica_' + s, 0, 0.19]}]}}), hl: s => ['cca_' + s, 'ica_' + s, 'eca_' + s],
       comps: ['none', 'hematoma', 'stroke', 'hyperperf', 'cn', 'ssi'],
       watch: ['Neuro check every hour at first: speech, face, arm and leg strength on the side opposite the operation', 'Blood pressure kept in a set range (commonly systolic 100 to 150 mmHg): too high bleeds and floods the brain, too low clots the artery', 'Neck: look and feel for swelling; ask about swallowing and voice', 'Tongue out straight, smile, voice: the nerves that cross the field'],
       pearl: 'After carotid surgery the three things to check every hour are the brain, the blood pressure and the neck.'},
@@ -283,7 +283,7 @@
         mech: 'Muscle cells that die without oxygen burst when blood returns. They release potassium (stops the heart), phosphate (pulls calcium down) and myoglobin. Myoglobin is filtered by the kidney, where it clogs the tubules as casts, releases iron that damages the tubule cells, and tightens the kidney\'s own arteries. Acid urine and low volume make all three worse.',
         down: 'The first danger is to the heart, within minutes to hours, from potassium. The second is to the kidneys over the next 1 to 3 days. Fluid given early prevents most of the kidney injury.'}),
       stroke: () => ({sum: `${pod === 0 ? 'In the recovery room' : 'Day ' + pod} after carotid endarterectomy: new weakness.`, bit: `${He} woke moving all four limbs. ${pod === 0 ? 'Forty minutes later' : 'This morning'} the ${s === 'L' ? 'right' : 'left'} arm drifts down, the ${s === 'L' ? 'right' : 'left'} side of the face droops${s === 'L' ? ' and the words come out wrong' : ' and ' + he + ' ignores that side'}.`,
-        v: V({hr: 88, sbp: 168, dbp: 94}), g2: {hr: 80, sbp: 148, dbp: 84}, les: [{t: 'occl', v: 'ica_' + s, u: 0.12, len: 3, sev: 1, coll: 0.15}, {t: 'clot', v: 'mca_' + s, u: 0.2, len: 2}], noRepairFlow: 1,
+        v: V({hr: 88, sbp: 168, dbp: 94}), g2: {hr: 80, sbp: 148, dbp: 84}, les: [{t: 'occl', v: 'ica_' + s, u: 0.1, len: 3, sev: 1, coll: 0.15}, {t: 'clot', v: 'mca_' + s, u: 0.4, len: 2}], noRepairFlow: 1,
         find: ['Weakness of the face, arm and leg on the side opposite the operation' + (s === 'L' ? '; loss of speech (the left brain)' : '; neglect of the left side (the right brain)'), 'Waking normal and then worsening points to a clot forming on the raw artery lining; a deficit present on waking points to debris or low flow during clamping', 'NIH Stroke Scale now and every 15 minutes', 'Compare with a nerve injury: a crooked tongue or lip with normal arm strength is the nerve, not the brain'],
         dx: ['Immediate bedside duplex of the carotid, or straight to the operating room without imaging in the first hours: no flow means the repair has clotted', 'CT head to rule out bleeding, with CT angiogram of the neck and brain', 'MRI diffusion later shows the size of the infarct'],
         mgmt: ['Call the surgeon and the stroke team at once: this is a time-critical emergency', 'Carotid clotted: back to the operating room to reopen, remove the clot and repair the flap or narrowing', 'Carotid open but a brain artery blocked: catheter thrombectomy; clot-busting drugs through the vein are not safe hours after neck surgery', 'Blood pressure kept up, not lowered, until flow is restored; oxygen; glucose normal', 'Head CT before any blood thinner'],
@@ -395,7 +395,7 @@
 
   // ---------------------------------------------------------------- problems in a vessel (not after surgery)
   const SITE = {
-    carotid: {n: 'Internal carotid artery (neck)', v: 'ica', u: 0.1, pair: 1, view: 'neck', reg: 'carotid', al: ['carotid', 'ica', 'internal carotid', 'neck artery'], mm: 5},
+    carotid: {n: 'Internal carotid artery (neck)', v: 'ica', u: 0.084, pair: 1, view: 'neck', reg: 'carotid', al: ['carotid', 'ica', 'internal carotid', 'neck artery'], mm: 5},
     subcl: {n: 'Subclavian artery', v: 'sub', u: 0.313, pair: 1, view: 'chest', reg: 'arm', al: ['subclavian'], mm: 8},
     brach: {n: 'Brachial artery (upper arm)', v: 'brach', u: 0.6, pair: 1, view: 'arm', reg: 'arm', al: ['brachial', 'arm artery', 'upper arm', 'arm'], mm: 4},
     asc: {n: 'Ascending aorta', v: 'asc', u: 0.514, view: 'aorta', reg: 'taa', al: ['ascending aorta', 'aortic root', 'type a'], mm: 32},
@@ -582,7 +582,7 @@
     }
     if (kind === 'dissect') {
       const mal = spec.mal === 'mal', A = Z.v === 'asc';
-      if (reg === 'carotid') return {n: `Dissection of the ${side}internal carotid artery${mal ? ' with stroke' : ''}`, g: 'Brain and neck', les: [{t: 'dissect', v: key, u: 0.3, len: 5, s: 1.15, flow: mal ? 0.25 : 0.7}, ...(mal ? [{t: 'clot', v: 'mca_' + s, u: 0.2, len: 2}] : [])], view: 'neck', hl: [key],
+      if (reg === 'carotid') return {n: `Dissection of the ${side}internal carotid artery${mal ? ' with stroke' : ''}`, g: 'Brain and neck', les: [{t: 'dissect', v: key, u: 0.244, len: 5, s: 1.15, flow: mal ? 0.25 : 0.7}, ...(mal ? [{t: 'clot', v: 'mca_' + s, u: 0.4, len: 2}] : [])], view: 'neck', hl: [key],
         sum: 'Neck pain, a small pupil and a drooping eyelid' + (mal ? ', then weakness.' : '.'), bit: `Three days after ${pt.age < 50 ? 'a chiropractic neck manipulation' : 'a long bout of coughing'}, constant pain in the ${side}side of the neck and behind the eye. The ${sn(s)} eyelid droops and the pupil is small.${mal ? ' This morning the ' + (s === 'L' ? 'right' : 'left') + ' arm went weak.' : ''}`,
         v: V({sbp: 148, dbp: 88}), find: ['Pain in the neck, face or behind the eye on one side', 'Partial Horner syndrome: drooping lid and small pupil without loss of sweating (the nerve fibers run on the carotid wall)', 'Pulsing whoosh in the ear; a lower cranial nerve palsy', mal ? 'Stroke in the territory of that carotid, hours to days after the pain began' : 'The stroke risk is highest in the first 2 weeks', 'The commonest cause of stroke under 45'],
         dx: ['CT angiogram of the neck and head: a long tapered narrowing ("string sign" or flame shape) beginning 2 cm above the fork', 'MRI with fat-suppressed images: a bright crescent of blood in the wall', mal ? 'MRI of the brain: fresh infarcts' : ''].filter(Boolean),

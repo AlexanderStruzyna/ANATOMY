@@ -11,6 +11,8 @@ import {MeshoptSimplifier as S, MeshoptEncoder as E} from 'meshoptimizer';
 import {normals, near, soft, readSTL as read, heal} from './original.mjs';
 import fs from 'fs'; import os from 'os'; import path from 'path'; import url from 'url'; import vm from 'vm'; import zlib from 'zlib'; import {spawn} from 'child_process';
 const here = path.dirname(url.fileURLToPath(import.meta.url)), root = path.join(here, '..', '..'), out = path.join(root, 'fine');
+const worker = () => fs.writeFileSync(path.join(out, 'worker.js'), fs.readFileSync(path.join(here, '..', 'node_modules/meshoptimizer/meshopt_decoder.cjs'), 'utf8') + fs.readFileSync(path.join(here, 'worker-src.js'), 'utf8'));
+if (process.argv[2] === '--worker') { worker(); process.exit(0); }          // only fine/worker.js, after a change of worker-src.js
 const [src, job] = process.argv.slice(2), STL = path.join(src || '', 'assets/BodyParts3D_data/stl/'), TMP = path.join(os.tmpdir(), 'anatomy-fine'), JOBS = 4;
 if (!src || !fs.existsSync(STL)) { console.log('usage: node fine/build.mjs <BodyParts3D folder>'); process.exit(1); }
 fs.mkdirSync(TMP, {recursive: true}); await S.ready; await E.ready;
@@ -92,7 +94,8 @@ function deeper(m, O, b) {
 function reduce(m, I, err, border) { return S.simplifyWithAttributes(I.slice(), m.p, 3, m.n, 3, [NORMAL, NORMAL, NORMAL], null, 0, err, border ? ['ErrorAbsolute', 'LockBorder'] : ['ErrorAbsolute'])[0]; }
 
 const USE = {}, CLASS = {};                              // original -> the light shapes made from it
-for (const sim in SIMS) for (const s of readSim(sim)) if (fs.existsSync(STL + s.id + '.stl')) { (USE[s.id] ||= []).push(Object.assign(s, {sim})); CLASS[s.id] ||= FAMILY[s.c] || 'other'; }
+const HEART = ['heart', 'cor', 'cv', 'wall', 'pap', 'vein', 'aorta', 'cava', 'pa', 'pv'];       // the heart is built by tools/heart/run.sh, and heart/borrow.mjs enters it into the lists of the simulators that borrow it: run that once more after this script
+for (const sim in SIMS) for (const s of readSim(sim)) if (fs.existsSync(STL + s.id + '.stl') && !(sim === 'heart' ? HEART : HEART.slice(0, 3)).includes(s.c)) { (USE[s.id] ||= []).push(Object.assign(s, {sim})); CLASS[s.id] ||= FAMILY[s.c] || 'other'; }
 const ids = Object.keys(USE).sort((a, b) => fs.statSync(STL + b + '.stl').size - fs.statSync(STL + a + '.stl').size);
 if (job !== undefined && process.env.ONLY) ids.splice(0, ids.length, ...process.env.ONLY.split(','));       // a helper by hand, for a few shapes: ONLY=FMA13336,FMA13337 node fine/build.mjs <folder> 0
 if (job !== undefined) {                                 // one of the helpers: every JOBS-th shape
@@ -122,10 +125,12 @@ if (job !== undefined) {                                 // one of the helpers: 
   }
   process.exit(0);
 }
-if (!process.env.KEEP) await Promise.all(Array.from({length: JOBS}, (_, k) => new Promise((ok, no) => spawn(process.execPath, [url.fileURLToPath(import.meta.url), src, String(k)], {stdio: 'inherit'}).on('exit', c => c ? no(new Error('helper ' + k + ' failed')) : ok()))));
+// ADD=brain07,brain08 node fine/build.mjs <folder>: only the parts of part.mjs, as one more file for each group of simulators, beside everything that is there
+const EXTRA = process.env.ADD && Object.keys(Object.assign({}, ...Object.values((await import('./part.mjs')).ADD).map(x => x.parts))); if (EXTRA) ids.splice(0, ids.length, ...EXTRA.filter(id => USE[id]));
+if (!process.env.KEEP) await Promise.all(Array.from({length: JOBS}, (_, k) => new Promise((ok, no) => spawn(process.execPath, [url.fileURLToPath(import.meta.url), src, String(k)], {stdio: 'inherit', env: {...process.env, ...(EXTRA ? {ONLY: ids.join()} : {})}}).on('exit', c => c ? no(new Error('helper ' + k + ' failed')) : ok()))));
 
 // the fibers of the muscles, laid along the bundles of the originals, and the depth of grooves (KEEP=1: everything from the last time, only packed anew)
-if (!process.env.KEEP) await new Promise((ok, no) => spawn('python3', [path.join(here, 'fibers.py'), src, TMP], {stdio: 'inherit', env: {...process.env, JOBS}}).on('exit', c => c ? no(new Error('fibers.py failed')) : ok()));
+if (!process.env.KEEP) await new Promise((ok, no) => spawn('python3', [path.join(here, 'fibers.py'), src, TMP, ...(EXTRA ? ids : [])], {stdio: 'inherit', env: {...process.env, JOBS}}).on('exit', c => c ? no(new Error('fibers.py failed')) : ok()));
 function whole(p) {                                      // a shape as it goes into its file: triangles, points with their depth, fibers
   const at = e => path.join(TMP, p.id + e), head = fs.readFileSync(at('.bin')), q = new Uint16Array(Uint8Array.from(fs.readFileSync(at('.pos'))).buffer), w = new Uint16Array(Uint8Array.from(fs.readFileSync(at('.dep'))).buffer); for (let i = 0; i < p.v; i++) q[i * 4 + 3] = w[i];
   const V = E.encodeVertexBufferLevel(new Uint8Array(q.buffer), p.v, 8, 3, 1), Q = p.fam === 'muscle' ? E.encodeVertexBufferLevel(Uint8Array.from(fs.readFileSync(at('.lay'))), p.v, 4, 3, 1) : new Uint8Array(0);
@@ -140,7 +145,17 @@ for (const p of parts) {
 }
 function split(L) { const n = L.reduce((a, p) => a + p.bytes, 0); if (n <= SIZE || L.length < 2) { files.push(L); return; } let ax = 0, best = -1; for (let j = 0; j < 3; j++) { const q = L.map(p => p.mid[j]), r = Math.max(...q) - Math.min(...q); if (r > best) { best = r; ax = j; } } L.sort((a, b) => a.mid[ax] - b.mid[ax]); let h = 0, k = 0; while (h < n / 2) h += L[k++].bytes; k = Math.max(1, Math.min(L.length - 1, k)); split(L.slice(0, k)); split(L.slice(k)); }
 for (const g of Object.keys(groups).sort()) split(groups[g]);
-fs.mkdirSync(out, {recursive: true}); for (const f of fs.readdirSync(out)) if (/\.(bin|json|ten)$/.test(f) && f !== 'head.bin') fs.unlinkSync(path.join(out, f));
+fs.mkdirSync(out, {recursive: true}); if (EXTRA) {
+  const names = process.env.ADD.split(','), G = Object.keys(groups).sort(); console.log(G.map((g, k) => g + ' ' + groups[g].map(p => p.id).join(' ') + ' -> ' + (names[k] || names.at(-1))).join('\n'));
+  // a shape that one of the simulators has already stays in its file, and the others use it from there
+  const at = {}; for (const s in SIMS) for (const l of JSON.parse(fs.readFileSync(path.join(out, s + '.json'))).parts) if (!names.includes(l[5])) for (const p of parts) for (const u of p.use) if (u[0] === s && u[1] === l[0] && u[2] === l[1] && Math.abs(u[3] - l[2]) + Math.abs(u[4] - l[3]) + Math.abs(u[5] - l[4]) < 0.01) at[p.id] = [l[5], l[6]];
+  const F = {}; G.forEach((g, k) => (F[names[k] || names.at(-1)] ||= []).push(...groups[g].filter(p => !at[p.id])));
+  for (const s in SIMS) { const f = path.join(out, s + '.json'), J = JSON.parse(fs.readFileSync(f)), old = J.parts.length; const mine = parts.filter(p => p.use.some(u => u[0] === s)); J.parts = J.parts.filter(l => !names.includes(l[5]) && !mine.some(p => at[p.id] && at[p.id][0] === l[5] && at[p.id][1] === l[6])); for (const p of mine) { const [n, k] = at[p.id] || Object.entries(F).map(([n, L]) => [n, L.indexOf(p)]).find(x => x[1] >= 0); p.use.filter(u => u[0] === s).forEach(u => J.parts.push([u[1], u[2], +u[3].toFixed(3), +u[4].toFixed(3), +u[5].toFixed(3), n, k, p.t, p.t1, Math.round(u[6] * 1000), u[8], ...u.slice(9).map(x => +x.toFixed(3)), Math.round(ERR[p.fam] * MID * 1000)])); }
+    if (mine.length) { fs.writeFileSync(f, JSON.stringify(J).replace(/\],\[/g, '],\n[')); console.log(s, old, '->', J.parts.length, 'shapes'); } }
+  for (const n in F) { const head = Buffer.alloc(8); head.writeUInt32LE(0x454e4946, 0); head.writeUInt32LE(F[n].length, 4); const gz = zlib.gzipSync(Buffer.concat([head, ...F[n].map(p => p.all)]), {level: 9}); fs.writeFileSync(path.join(out, n + '.bin'), gz); console.log(n, F[n].length, 'shapes', gz.length, 'bytes'); }
+  process.exit(0);
+}
+for (const f of fs.readdirSync(out)) if (/^(skin|muscle|bone|brain|gut|other)\d+\.bin$|\.(json|ten)$/.test(f)) fs.unlinkSync(path.join(out, f));
 let bytes = 0; const no = {};
 files.forEach(L => {
   const head = Buffer.alloc(8); head.writeUInt32LE(0x454e4946, 0); head.writeUInt32LE(L.length, 4); const name = L[0].fam + String(no[L[0].fam] = (no[L[0].fam] || 0) + 1).padStart(2, '0');
@@ -159,5 +174,5 @@ for (const sim of ['digestive', 'renal', 'endocrine', 'reproductive', 'lungs']) 
   }
   head[0][0] = body.length; const z = zlib.gzipSync(Buffer.concat([...head, ...body].map(x => Buffer.from(x.buffer, x.byteOffset, x.byteLength))), {level: 9}); fs.writeFileSync(path.join(out, sim + '.ten'), z); console.log('tendons', sim, body.length, 'of', L.length, 'muscles', z.length, 'bytes');
 }
-fs.writeFileSync(path.join(out, 'worker.js'), fs.readFileSync(path.join(here, '..', 'node_modules/meshoptimizer/meshopt_decoder.cjs'), 'utf8') + fs.readFileSync(path.join(here, 'worker-src.js'), 'utf8'));
+worker();
 console.log(files.length, 'files', (bytes / 1e6).toFixed(1), 'MB, light shapes left as they are:', left);

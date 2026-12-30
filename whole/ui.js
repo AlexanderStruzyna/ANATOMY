@@ -1,14 +1,14 @@
 // Whole-patient simulator: the page. The body (stage.js), the bedside monitor, the step player and the side menu.
 // Everything shown is computed: cases.js lists problems, sim.js runs them through the shared physiology.
-import {Stage, VIEWS} from './stage.js?v=545';
-import {THREE} from './body.js?v=474';
+import {Stage, VIEWS} from './stage.js?v=546';
+import {THREE} from './body.js?v=475';
 import {Monitor} from './monitor.js?v=676';
 import {panes} from './ui2.js?v=676';
 import {SHOT, PV, turn, sig} from './shots.js?v=676';
-import {READ, table, tidy, pictures, hasPictures} from './tests.js?v=485';
+import {READ, table, tidy, pictures, hasPictures} from './tests.js?v=486';
 import {MORE} from './more.js?v=676';
 import {TX as DTX, PB as DPB} from './moreinfo.js?v=743';
-import {info as scnInfo, open as openScene} from './scenes.js?v=546';
+import {info as scnInfo, open as openScene} from './scenes.js?v=800';
 const WB = window.WB, P = WB.P, T = WB.T, INFO = window.WB_INFO, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])), r0 = Math.round, f1 = x => (+x).toFixed(1);
 const A = window.__wb = {c: null, w: null, steps: [], i: 0, lab: true, s: null, focus: null, L: {skin: 1, muscle: 0, bone: 2, organ: 2, vessel: 2}, auto: 0};
@@ -17,7 +17,7 @@ window.__simCases = () => WB.CASES.map(c => [c.id, c.n]);
 const pname = id => P[id] ? (P[id].short || P[id].n) : id, sysOf = id => WB.SYS[P[id].sys] || WB.SYS.msk;
 const sideTxt = p => p.side && /side/.test(JSON.stringify(P[p.id].opt || {})) ? (p.side === 'R' ? ', right' : ', left') : '';
 const sevTxt = p => { const o = (P[p.id].opt || {}).sev; return Array.isArray(o) && p.sev ? ' (' + o[p.sev - 1] + ')' : ''; };
-A.plabel = p => pname(p.id) + sideTxt(p) + (p.id === 'burn' ? `, ${p.tbsa}% of the body` : p.id === 'preg' ? `, ${p.weeks} weeks` : '') + sevTxt(p);
+A.plabel = p => pname(p.id) + sideTxt(p) + (p.id === 'burn' ? `, ${p.tbsa}% of the body` : p.id === 'preg' ? `, ${p.weeks} weeks` : p.id === 'stemi' ? (p.wall === 2 ? ', lower wall and right ventricle' : ', front wall') : '') + sevTxt(p);
 
 // ---------------------------------------------------------------- the body
 let S = null;

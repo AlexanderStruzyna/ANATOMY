@@ -19,15 +19,19 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tex'
 
 RIM = 16
 FLAT = ('clot', 'organ', 'bone', 'vessel')
+HALF = ('wall',)                                            # fine drawing in the color, a relief of half that size
 # how finely each relief is stored: a tenth of it may get lost, flat ones need more care than rough ones
-FINE = dict(muscle=76, tendon=80, bone=78, cartilage=93, fat=76, organ=88, gland=80, gut=84, mucosa=78, brain=84, vessel=90, nerve=82, skin=70, lung=80, membrane=84, heart=88, clot=92)
+FINE = dict(muscle=76, tendon=80, bone=78, cartilage=93, fat=76, organ=88, gland=80, gut=84, mucosa=78, brain=84, vessel=90, wall=74, nerve=82, skin=70, lung=80, membrane=84, heart=88, clot=92)
 
-def save(kind, C, H, O, slope, qc=95, qn=92):
+LESS = dict(wall=82)                                         # quality of the color picture, 95 if not named here
+
+def save(kind, C, H, O, slope, qn=92):
     os.makedirs(OUT, exist_ok=True)
     C = np.clip(C / 2.0, 0, 1)
     nx, ny = normal_from_height(H, slope)
     R = np.stack([nx, ny, np.clip(O, 0, 1)], -1)
-    Image.fromarray((C * 255 + 0.5).astype(np.uint8)).save(os.path.join(OUT, kind + '_c.webp'), quality=qc, method=6)
+    if kind in HALF: m = R.shape[0] // 2; R = R.reshape(m, 2, m, 2, 3).mean((1, 3))
+    Image.fromarray((C * 255 + 0.5).astype(np.uint8)).save(os.path.join(OUT, kind + '_c.webp'), quality=LESS.get(kind, 95), method=6)
     R8 = (R * 255 + 0.5).astype(np.uint8)
     if kind in FLAT: Image.fromarray(R8).save(os.path.join(OUT, kind + '_n.webp'), quality=qn, method=6)
     S = np.concatenate([np.pad(R8[..., i], RIM, mode='wrap') for i in range(3)], 0)
@@ -249,6 +253,38 @@ def vessel(n=N, s=111):
     O = np.clip(blur(sheath * (0.3 + 0.7 * norm01(fine)), 0.8), 0, 1)
     return C, H, O, 1.5
 
+def wall(n=1024, s=113):
+    """outer coat of an artery or vein (3D models; "vessel" is the older picture, still used by the drawn close-ups): a felt of fine wavy strands
+    that cross each other, and the vessels of the wall itself (vasa vasorum): small arteries along the vessel, each with its vein, whose
+    branches leave at right angles, go around the vessel and end in a fine net. real3d.js adds the blood behind the coat and the fat on it"""
+    r = rng(s); up = np.pi / 2
+    felt = []
+    for i in range(620):
+        across = i % 5 == 0; th = (0.0 if across else up) + r.normal(0, 0.45 if across else 0.26) + (np.pi if r.random() < 0.5 else 0)
+        x, y, _ = walk(r, r.random() * n, r.random() * n, th, r.uniform(90, 300) if across else r.uniform(200, 760), 0.055, 5.0, 0.06)
+        felt.append((x, y, r.choice([0.35, 0.5, 0.5, 0.8, 1.2]), r.uniform(0.25, 1.0)))
+    F = lines(n, sorted(felt, key=lambda q: q[3]))
+    art, ven = [], []
+    def twig(x, y, th, rad, length, deep):
+        X, Y, T = walk(r, x, y, th, length, 0.10 if deep else 0.05, 4.0, 0.02); k = np.linspace(0, 1, len(X)); R = rad * (1 - 0.72 * k) * (1 if deep else smooth(0, 0.16, k)) + 0.12
+        art.append((X, Y, R, 0.95 - 0.13 * deep)); q = rad * 2.2 + 1.2
+        if deep < 2: j = int(len(X) * r.uniform(0.0, 0.25)); e = int(len(X) * r.uniform(0.7, 1.0)); ven.append((X[j:e] - np.sin(T[j:e]) * q, Y[j:e] + np.cos(T[j:e]) * q, R[j:e] * 1.3 * np.sqrt(np.clip(np.minimum(np.arange(e - j), np.arange(e - j)[::-1]) / 14, 0.05, 1)), 0.8 - 0.1 * deep))
+        if deep >= 3: return
+        gap = [95, 62, 40][deep]; at = r.uniform(0.3, 1) * gap; side = 1 if r.random() < 0.5 else -1
+        while at < length * 0.96:
+            i = min(len(X) - 1, int(at / 4.0)); side = -side if r.random() < 0.8 else side
+            twig(X[i], Y[i], T[i] + side * (up + r.normal(-0.15, 0.22) if deep == 0 else r.uniform(0.5, 1.1)), R[i] * r.uniform(0.5, 0.68), length * [0.24, 0.42, 0.45][deep] * r.uniform(0.6, 1.3), deep + 1); at += gap * r.uniform(0.6, 1.5)
+    for i in range(4): twig((i + r.uniform(0.25, 0.75)) * n / 4, r.random() * n, up + r.normal(0, 0.05) + (np.pi if i % 2 else 0), r.uniform(1.7, 2.5), r.uniform(640, 900), 0)
+    A = lines(n, sorted(art, key=lambda q: q[3])); V = lines(n, sorted(ven, key=lambda q: q[3])) * (1 - np.clip(A * 1.5, 0, 1))
+    cloud = field(n, power(2.4, 1, 9), s + 2); patch = field(n, power(2.2, 1, 7), s + 3); wave = warp(fibres(n, s + 5, 3, 24, 2.4, 1.0), field(n, power(2.6, 1, 4), s + 6) * 22, 0)
+    ring = np.sin(2 * np.pi * (np.mgrid[0:n, 0:n][0] / n * 58 + field(n, power(2.4, 1, 6), s + 7) * 1.3)) * smooth(-0.6, 1.2, patch)      # the circular muscle shows here and there
+    film = smooth(0.35, 2.0, patch + 0.35 * wave)
+    H = cloud * 0.46 + wave * 0.20 + blur(F, 1.6) * 0.30 + blur(A, 2.2) * 0.30 + blur(V, 2.4) * 0.24 + ring * 0.02
+    C = tint(n, cloud * 0.022 + wave * 0.012 + ring * 0.006 + (blur(F, 0.8) - F.mean()) * 0.10, warm=cloud * 0.012, red=blur(A, 5) * 0.45)
+    C = C * (1 - A[..., None] * np.array([0.14, 0.56, 0.58])[None, None, :]) * (1 - V[..., None] * np.array([0.30, 0.38, 0.20])[None, None, :])
+    O = np.clip(film * (0.22 + 0.5 * blur(F, 0.7)) + 0.10 * blur(F, 0.7), 0, 1) * (1 - 0.7 * np.clip(A + V, 0, 1))
+    return C, H, O, 1.3
+
 def nerve(n=N, s=121):
     """nerve trunk: bundles (fascicles) side by side under a thin wet sheath, faint cross bands, a few hair-thin vessels"""
     bend = field(n, power(2.6, 1, 4), s + 6)
@@ -348,7 +384,7 @@ def clot(n=N, s=171):
     return C, H, O, 1.7
 
 KINDS = dict(muscle=muscle, tendon=tendon, bone=bone, cartilage=cartilage, fat=fat, organ=organ, gland=gland, gut=gut, mucosa=mucosa,
-             brain=brain, vessel=vessel, nerve=nerve, skin=skin, lung=lung, membrane=membrane, heart=heart, clot=clot)
+             brain=brain, vessel=vessel, wall=wall, nerve=nerve, skin=skin, lung=lung, membrane=membrane, heart=heart, clot=clot)
 
 if __name__ == '__main__':
     want = sys.argv[1:] or list(KINDS)

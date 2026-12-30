@@ -4,6 +4,7 @@
 // liver, pancreatitis, stones, ulcers, varices, ascites, free air and the tubes and devices used to treat them.
 import {closer} from '../fitview.js?v=1';
 import * as THREE from './three.module.min.js';
+import * as H3 from '../heart3d.js?v=4';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
 let GLOW = null;
@@ -17,7 +18,7 @@ function regionGeo(g, part, rid) {   // only the faces of one gut region (e.g. s
   RGEO.set(key, s); return s;
 }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=780';
+import {OrbitControls} from './OrbitControls.js?v=800';
 export {THREE};
 
 export const S = {hidden:new Set(), parts:[], meta:null, lm:{}, regions:[], layer:{}, listeners:{}, see:2, t:0, peri:0.6, fx:[], org:{}, hl:[], drawn:[], lesions:[], dev:{}, labels:[], segMode:false, cut:null};
@@ -147,6 +148,14 @@ function plainMat(kind, mat) {
   mat.customProgramCacheKey = () => 'gp-' + kind;
   return mat;
 }
+// the heart of the heart simulator (heart3d.js): fat in the grooves, coronary vessels sunk into it, squeezing and twisting with the pulse
+const HEART = [2, 123.7, 12.2], BEAT = {value:0}; let beatAt = 0;
+function heartMat() {
+  const m = new THREE.MeshPhysicalMaterial({color:0xffffff, roughness:0.5, clearcoat:0.5, clearcoatRoughness:0.3});
+  m.onBeforeCompile = sh => { sh.uniforms.uBeat = BEAT; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uBeat;'); H3.wear(sh, {at:HEART, beat:'uBeat', cut:true}); };
+  m.customProgramCacheKey = () => 'gi-h3'; return m;
+}
+export function heartBeat(dt, hr) { beatAt = (beatAt + dt * hr / 60) % 1; BEAT.value = hr > 5 ? H3.pulse(beatAt, hr) : 0; }
 export const MAT = {};
 function mats() {
   MAT.skin = plainMat('skin', new THREE.MeshPhysicalMaterial({color:0xd9a88c, roughness:0.62, sheen:0.4, sheenColor:new THREE.Color(0xffd0c0), transparent:true, opacity:1}));
@@ -164,7 +173,7 @@ function mats() {
   MAT.panc = organMat(0xffffff, 'panc', {roughness:0.6, clearcoat:0.2});
   MAT.spleen = organMat(0x6d2a45, 'plain', {roughness:0.4, clearcoat:0.7});
   MAT.kid = organMat(0x8a3a2c, 'plain'); MAT.adr = organMat(0xd8a24a, 'plain'); MAT.blad = organMat(0xd8b0a0, 'plain', {opacity:0.8});
-  MAT.heart = organMat(0x9a3a32, 'plain', {opacity:0.85});
+  MAT.heart = heartMat();
   MAT.lung = new THREE.MeshPhysicalMaterial({color:0xc67c7c, roughness:0.6, transparent:true, opacity:0.18, depthWrite:false, side:THREE.DoubleSide});
   MAT.art = new THREE.MeshPhysicalMaterial({color:0xb0201a, roughness:0.32, clearcoat:0.7});
   MAT.vein = new THREE.MeshPhysicalMaterial({color:0x3c4f9c, roughness:0.35, clearcoat:0.6});
@@ -203,12 +212,13 @@ const SEGCOL = [[0, 0, 0], [0.95, 0.45, 0.25], [0.2, 0.6, 0.95], [0.4, 0.85, 0.9
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=780').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=800').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(32, 1, 0.3, 2000); camera.position.set(0, 104, 95);
   controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 104, 12); controls.enableDamping = true; controls.dampingFactor = 0.09;
+  H3.ready(THREE, renderer);
   window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:null};   // hook for the shared extra anatomy and realism module (anat3d.js)
   controls.minDistance = 3; controls.maxDistance = 600; controls.zoomToCursor = true;
   const es = new THREE.Scene(), dome = new THREE.SphereGeometry(50, 32, 16), cols = [];
@@ -239,24 +249,24 @@ function resize() {
 
 // ---------------- loading ----------------
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=3')).json(); S.meta = meta; S.lm = meta.lm; S.regions = meta.regions;
+  const meta = await (await fetch('meta.json?v=4')).json(); S.meta = meta; S.lm = meta.lm; S.regions = meta.regions;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=780')).unpackMesh('gi.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=800')).unpackMesh('gi.mpk?v=6', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
-    try { res = await fetch('gi.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
-    if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
-      onProgress(0.2); const b64 = (await import('./gibin.js')).default; onProgress(0.6);
-      const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-      res = new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')));
+    try { res = await fetch('gi.bin?v=3'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
+    if (!res) {   // the same pack as text, for hosts that cannot serve .mpk or .bin files
+      onProgress(0.2); const b64 = (await import('./gibin.js?v=2')).default; onProgress(0.6);
+      buf = await (await import('./meshpack.js?v=800')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+      if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
     }
-    const total = +res.headers.get('content-length') || 3600000;
-    if (res.body && res.body.getReader) {
+    const total = res && +res.headers.get('content-length') || 3600000;
+    if (res && res.body && res.body.getReader) {
       const rd = res.body.getReader(), chunks = []; let got = 0;
       for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; onProgress(Math.min(0.9, got / total)); }
       buf = new Uint8Array(got); let o = 0; for (const ch of chunks) { buf.set(ch, o); o += ch.length; } buf = buf.buffer;
-    } else buf = await res.arrayBuffer();
+    } else if (res) buf = await res.arrayBuffer();
   }
   let off = 0;
   for (const p of meta.parts) {
@@ -266,7 +276,7 @@ export async function load(onProgress) {
     const pos = new Float32Array(p.v * 3), s = [0, 1, 2].map(k => (p.hi[k] - p.lo[k]) / 65535);
     for (let i = 0; i < p.v; i++) for (let k = 0; k < 3; k++) pos[i * 3 + k] = p.lo[k] + q[i * 3 + k] * s[k];
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
-    g.computeVertexNormals(); g.computeBoundingBox();
+    g.computeVertexNormals(); g.computeBoundingBox(); if (p.c === 'heart') { H3.dress(THREE, g, attr, p.a); attr = null; }
     S.parts.push({...p, geo:g, attr});
   }
   computeAU(); splitSmallBowel(); buildBody(); buildDrawn(); regionCentres(); onProgress(1);
@@ -283,7 +293,7 @@ function buildBody() {
       g.setAttribute('aR', new THREE.BufferAttribute(aR, 1)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
       if (p.c === 'gut') { let aU = p.aU; if (!aU) { aU = new Float32Array(n); for (let i = 0; i < n; i++) aU[i] = p.attr[i * p.a + 1] / 255; } g.setAttribute('aU', new THREE.BufferAttribute(aU, 1)); }
       if (p.c === 'liver') { p.seg = new Uint8Array(n); for (let i = 0; i < n; i++) p.seg[i] = p.attr[i * p.a + 1]; }
-    } else if (['spleen', 'kid', 'adr', 'blad', 'heart', 'tongue'].includes(p.c)) { g.setAttribute('aR', new THREE.BufferAttribute(new Float32Array(p.v).fill(-5), 1)); }
+    } else if (['spleen', 'kid', 'adr', 'blad', 'tongue'].includes(p.c)) { g.setAttribute('aR', new THREE.BufferAttribute(new Float32Array(p.v).fill(-5), 1)); }
     if (p.c === 'pduct') mat = MAT.pduct;
     if (p.c === 'perit') { mat = MAT.perit; }
     const m = new THREE.Mesh(g, mat); m.userData.part = p; p.mesh = m; p.layer = LAYER_OF[p.c] || 'bone';
@@ -690,7 +700,7 @@ export function applyLayers() {
   const iso = S.focus && S.focus.mode === 'hide';
   for (const p of S.parts) if (p.mesh && p.c !== 'perit') p.mesh.visible = !!S.layer[p.layer] && !(p.layer === 'skin' && S.see === 2) && !S.hidden.has(p.org || p.id) && !S.hidden.has(p.c) && (!iso || keptPart(p) || (p.c === 'skin' && S.see !== 2));
   for (const m of D) m.visible = !!S.layer[m.userData.layer] && (!iso || keptDrawn(m));
-  MAT.skin.opacity = S.see === 1 ? 0.16 : 1; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true;
+  MAT.skin.opacity = S.see === 1 ? 0.16 : 1; MAT.skin.transparent = S.see !== 0; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true;
   if (S.org.perit) S.org.perit.mesh.visible = (S.ascites || 0) > 0;
 }
 export function setSee(v) { S.see = v; applyLayers(); }

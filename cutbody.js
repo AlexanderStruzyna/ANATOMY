@@ -12,7 +12,7 @@ let DATA = null;
 function load(THREE) {
   return DATA || (DATA = (async () => {
     const meta = await (await fetch(here('cutbody.json?v=330'))).json();
-    const buf = await (await import(here('nervous-system/meshpack.js?v=2'))).unpackMesh(here('cutbody.mpk?v=330'));
+    const buf = await (await import(here('nervous-system/meshpack.js?v=3'))).unpackMesh(here('cutbody.mpk?v=330'));
     if (!buf) throw new Error('body model not available');
     let off = 0; const P = {};
     for (const p of meta.parts) {
