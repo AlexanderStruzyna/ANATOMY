@@ -30,6 +30,16 @@ page and sign-in instead of Cloudflare Access.
     Everyone in a module gets the same questions (`quizSet` in `cls.js`); the first and the last quiz ask
     the same questions. Every pick gets a reason (`/deal.js`), and the first pick counts. Answers are stored by position in
     `qx.js` (-1: left open), so reordering a question bank would mislabel old answers on the results page: add new questions at the end.
+- Post tests (`src/posttest.js`, pages `posttest` and `certificate`, `strip.js` for the EKG strips): when every step of a module is finished, its line shows a green
+  circle and a Post test button. The test has 10 to 30 questions (25 unless changed) of four kinds: one answer, select all that apply, put in order, matching;
+  some with a live EKG strip, the 12 leads or a picture. Unlike the quizzes it is graded on the server: the questions come from `../posttest/bank/`
+  (one file for each lesson, made by `../tools/posttest/`), which no browser ever gets (`/posttest/` answers 404), and a page gets its own test without the answers.
+  Each try is a row of `posttest` with the questions as that person got them, so it can be read later even when the bank has changed. Its id is the number on the certificate.
+  Settings are in `module.post` (`{on, n, pass, tries, picks}`): instructors use the suggested questions (taken from the steps in turn, in a fixed mix of kinds;
+  a second try gets others) or choose their own on the Build modules page (`picks`). The best finished try counts. While tries are left, the answers page
+  says why a chosen answer is not the best one and keeps the right answers hidden; after passing, or with no tries left, and always for instructors, it shows them.
+  After lessons change, the bank is made again: `node tools/posttest/harvest.mjs <folder>` (opens every lesson in a browser, a few hours), then `node tools/posttest/build.mjs <folder>`.
+  Checks: `node test/posttest.mjs` (part of `npm test`).
 - `migrations/` is the database (Cloudflare D1). The first admin is added by hand in the D1 console:
   `INSERT INTO user (id, email, createdAt, updatedAt, role) VALUES ('<any id>', '<email in lower case>', '<ISO time>', '<ISO time>', 'admin');`
 - `AUTH_SECRET` (at least 32 random characters) is a Worker secret. Changing it signs everyone out.
