@@ -344,3 +344,10 @@ afwrong04 | Am J Med 2004, 2,298 EKGs that a computer had called AF | https://pu
 afwrong19 | Scand J Prim Health Care 2019, 988 EKGs read by a computer | https://pubmed.ncbi.nlm.nih.gov/31684791/
 nodeage89 | J Electrocardiol 1989, 30 healthy people from 18 to 73 years | https://pubmed.ncbi.nlm.nih.gov/2760556/
 matcase23 | HeartRhythm Case Rep 2023, treating MAT | https://pmc.ncbi.nlm.nih.gov/articles/PMC9968908/
+atriascore13 | J Am Heart Assoc 2013, 10,927 people with AF who took no warfarin | https://pubmed.ncbi.nlm.nih.gov/23782923/
+nsaidaf14 | Ann Intern Med 2014, 150,900 people with AF in Denmark | https://pubmed.ncbi.nlm.nih.gov/25402512/
+averroes11 | AVERROES, N Engl J Med 2011, 5,599 people | https://pubmed.ncbi.nlm.nih.gov/21309657/
+doselow17 | J Am Coll Cardiol 2017, 14,865 people on a blood thinner | https://pubmed.ncbi.nlm.nih.gov/28595692/
+rateaf20 | RATE-AF, JAMA 2020, 160 people | https://pubmed.ncbi.nlm.nih.gov/33351042/
+theotox26 | StatPearls 2026, poisoning with theophylline | https://pubmed.ncbi.nlm.nih.gov/30422557/
+theocip88 | Antimicrob Agents Chemother 1988, theophylline with ciprofloxacin | https://pubmed.ncbi.nlm.nih.gov/3348614/
