@@ -43,7 +43,7 @@
     if (p.hila) for (const [hx, hy] of HIL) { const s = hx < 210 ? -1 : 1; P.blob(hx + s * 4, hy - 6, 17, 24, 770, {w: .45, a: .46}); P.blob(hx + s * 9, hy + 15, 13, 15, 770, {w: .45, a: .4, s: 2}); }
     if (p.pa) { x.filter = 'blur(2px)'; for (const [hx, hy] of HIL) { const s = hx < 210 ? -1 : 1; P.blob(hx + s * 3, hy + 2, 13, 27, 760, {w: .18, a: .42, rot: s * .4}); P.blob(hx + s * 12, hy + 22, 8, 16, 740, {w: .2, a: .3, rot: s * .7, s: 3}); } P.blob(232, 132, 11, 16, 800, {w: .12, a: .4}); x.filter = 'none'; }
     if (p.retic) inLungs(() => { for (const cx of [102, 320]) { cloud(cx, 268, 40, 42, 22, .05, 720); for (let i = 0; i < 230; i++) { const t = r() * TAU, d = Math.sqrt(r()), X = cx + Math.cos(t) * 46 * d, Y = 262 + Math.sin(t) * 52 * d, a = r() * TAU, L = 3 + r() * 5; P.line([[X, Y], [X + Math.cos(a) * L, Y + Math.sin(a) * L]], 730, .9, .34); } } });
-    if (p.plate) inLungs(() => { for (const s of [0, 1]) { const X = s ? 322 : 104, d = s ? -1 : 1; P.line([[X - 34, 286 + s * 3], [X, 281 + s * 3], [X + 34, 288 + s * 3]], 770, 3, .62); P.line([[X - 22 * d, 300], [X + 14 * d, 297]], 760, 2.4, .5); } });
+    if (p.plate) inLungs(() => { for (const s of p.up != null ? [] : [0, 1]) { const X = s ? 322 : 104, d = s ? -1 : 1; P.line([[X - 34, 286 + s * 3], [X, 281 + s * 3], [X + 34, 288 + s * 3]], 770, 3, .62); P.line([[X - 22 * d, 300], [X + 14 * d, 297]], 760, 2.4, .5); } });
     if (p.tram) inLungs(() => { for (const cx of [108, 316]) for (let i = 0; i < 7; i++) { const X = cx - 30 + r() * 60, Y = 236 + r() * 60, a = 1 + r() * 1.2, L = 14 + r() * 12, dx = Math.cos(a) * L, dy = Math.sin(a) * L; P.line([[X, Y], [X + dx, Y + dy]], 740, 1, .42); P.line([[X + 3.5, Y - 2], [X + 3.5 + dx, Y - 2 + dy]], 740, 1, .42); if (i % 2) P.ring(X - 6, Y + 8, 4, 4, 750, 1.1, 0, .45); } });
     if (p.pleural != null) { const q = (p.pleural ? LL : RL).slice(1, 6); for (let i = 0; i < q.length - 1; i++) for (let t = 0; t < 3; t++) { const u = (t + .5) / 3, s = p.pleural ? -1 : 1; P.blob(q[i][0] + (q[i + 1][0] - q[i][0]) * u + s * 5, q[i][1] + (q[i + 1][1] - q[i][1]) * u, 7 + r() * 4, 11 + r() * 5, 830, {a: .7, s: i * 3 + t}); } }
     // pleural fluid: white from the base up, with a meniscus that climbs the side wall
@@ -52,6 +52,10 @@
       P.clip(c => path(c, side));
       for (const [dy, a] of [[0, .45], [7, .6], [16, .8]]) { x.beginPath(); x.moveTo(wall, top + dy); x.bezierCurveTo(wall + d * 10, top + dy + (in1 - top) * .7, wall + d * 44, in1 + dy - 2, mid, in1 + dy + 5); x.lineTo(mid, 352); x.lineTo(wall, 352); x.closePath(); x.fillStyle = P.col(850, a); x.filter = 'blur(2.5px)'; x.fill(); x.filter = 'none'; }
       P.end(); }
+    // one half of the diaphragm stands high (its nerve is paralyzed): a smooth white dome with the stomach's air under it on the left, and flat collapse on top
+    if (p.up != null) { const f = X => p.up ? X : 420 - X;
+      for (const [dy, bl, al] of [[-1, 4, .5], [2, 1.6, .9]]) { x.filter = `blur(${bl}px)`; x.beginPath(); x.moveTo(f(236), 366); x.lineTo(f(240), 322 + dy); x.bezierCurveTo(f(272), 296 + dy, f(296), 254 + dy, f(326), 256 + dy); x.bezierCurveTo(f(343), 257 + dy, f(353), 272 + dy, f(358), 300 + dy); x.lineTo(f(360), 346); x.bezierCurveTo(f(340), 362, f(300), 368, f(236), 366); x.closePath(); x.fillStyle = P.col(815, al); x.fill(); } x.filter = 'none';
+      if (p.up) { P.blob(320, 283, 21, 11, 560, {w: .2, a: .5, rot: .14}); P.blob(314, 281, 12, 7, 470, {w: .2, a: .4, rot: .1, s: 2}); } P.line([[f(290), 247], [f(318), 240], [f(342), 246]], 760, 2.6, .5); P.line([[f(302), 233], [f(328), 230]], 740, 1.8, .35); }
     // pneumothorax: no lung markings outside a thin white pleural line; the lung is pulled toward its hilum
     if (p.ptx != null) { const s = p.ptx, q = s ? LL : RL, [hx, hy] = HIL[s], k = 1 - (p.ptxSize || .5) * .62, inner = q.map(([a, b]) => [hx + (a - hx) * k, hy + 14 + (b - hy - 14) * (k + (1 - k) * .25)]);
       const tc = document.createElement('canvas'); tc.width = tc.height = 420; const tx = tc.getContext('2d');
@@ -79,6 +83,7 @@
   function at(p) {
     const z = k => [Z[k][0], Z[k][1]], one = v => [].concat(v)[0];
     if (p.ptx != null) return p.ptx ? [338, 110] : [78, 110];
+    if (p.up != null) return p.up ? [326, 256] : [94, 256];
     if (p.eff != null) return one(p.eff) ? [330, 318] : [84, 314];
     if (p.ett === 'deep') return [190, 152];
     if (p.cavity != null) return z(p.cavity);

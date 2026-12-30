@@ -61,27 +61,46 @@
 
   // ---------------------------------------------------------------- shared animations
   const A = REG.anims;
+  // The age of the patient, read from the story of the case (first "x-day/week/month/year-old"). Used for the drawn body, the alarm limits and the healthy numbers.
+  function ageOf(w) { const t = [w.title, ...(w.steps || []).slice(0, 2).map(s => (s.d || '') + ' ' + (s.li || []).join(' '))].join(' ').replace(/<[^>]*>/g, ' '), U = {day: 1 / 365, week: 1 / 52, month: 1 / 12, year: 1}, m = /(\d+(?:\.\d+)?)[- ](day|week|month|year)s?[- ]old|\bnewborn (?:boy|girl|baby)\b/i.exec(t); return !m ? 40 : m[1] ? +m[1] * U[m[2].toLowerCase()] : 0; }
+  // middle of the healthy range by age: heart rate, systolic pressure, breaths; then the alarm limits of the monitor
+  const NORM = y => y < .1 ? {hr: 135, sbp: 72, rr: 42, al: [90, 180, 28, 65, 58, 95]} : y < 1 ? {hr: 128, sbp: 88, rr: 34, al: [90, 175, 22, 55, 68, 110]} : y < 3 ? {hr: 112, sbp: 92, rr: 27, al: [75, 150, 18, 40, 72, 115]} : y < 6 ? {hr: 100, sbp: 96, rr: 23, al: [65, 135, 16, 34, 76, 120]} : y < 12 ? {hr: 88, sbp: 104, rr: 19, al: [60, 120, 12, 30, 82, 130]} : {hr: 84, sbp: 118, rr: 16, al: [50, 120, 8, 26, 90, 180]};
+  // every walkthrough passes here: the patient's age goes to the pictures, and a child's numbers settle at a child's values, not an adult's
+  function made(id) {
+    const w = REG.build && REG.build(id); if (!w || !w.steps) return w; const y = ageOf(w); w.yrs = y; if (y >= 12) return w; const N = NORM(y);
+    for (const s of w.steps) { if (!s.p) continue; if (s.anim === 'patient' || s.anim === 'tx_assess') s.p = Object.assign({}, s.p, {yrs: y});
+      if (s.anim === 'trend') s.p = Object.assign({}, s.p, {series: (s.p.series || []).map(q => q.n === 'HR' && [84, 100, 80].includes(q.b) || q.n === 'HR' && q.b < N.al[0] ? Object.assign({}, q, {b: N.hr, hi: Math.max(q.hi, q.a + 10)}) : q.n === 'SBP' && [118, 100].includes(q.b) ? Object.assign({}, q, {b: N.sbp}) : q.n === 'RR' && q.b < N.al[2] ? Object.assign({}, q, {b: Math.min(N.rr, Math.max(q.a, N.al[2])), hi: Math.max(q.hi, q.a + 6)}) : q)}); }
+    return w;
+  }
   // a patient in bed, side view, breathing at the case's rate, with the oxygen device on the face
   function bed(G, x, y, s, p) {
-    const c = G.ctx, br = Math.sin(G.t * TAU * (p.rr || 14) / 60), up = p.posture === 'upright' ? .55 : p.posture === 'semi' ? .3 : p.posture === 'prone' ? 0 : .05;
+    const yrs = p.yrs ?? cur?.yrs ?? 40, baby = yrs < 1.6, prone = p.posture === 'prone', [bk, hk] = baby ? [.5, 1.75] : yrs < 3 ? [.55, 1.5] : yrs < 6 ? [.66, 1.32] : yrs < 12 ? [.79, 1.16] : [1, 1];   // body size and head size of a child
+    const c = G.ctx, br = Math.sin(G.t * TAU * (p.rr || 14) / 60), up = baby ? 0 : p.posture === 'upright' ? .55 : p.posture === 'semi' ? .3 : p.posture === 'prone' ? 0 : .05;
     const rr = (x0, y0, w, h, r) => { c.beginPath(); c.roundRect ? c.roundRect(x0, y0, w, h, r) : c.rect(x0, y0, w, h); };
     c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = 'round'; c.lineCap = 'round';
+    if (baby) { c.scale(1.5, 1.5); c.translate(10, -24); }
+    if (baby) crib(c, rr, 0); else {
     // hospital bed: wheels, frame, head and foot boards, mattress
     c.fillStyle = '#1c2630'; for (const wx of [-325, 225]) { c.beginPath(); c.arc(wx, 122, 11, 0, TAU); c.fill(); } c.fillStyle = '#55687a'; for (const wx of [-325, 225]) { c.beginPath(); c.arc(wx, 122, 4, 0, TAU); c.fill(); }
     c.fillStyle = '#33424f'; c.fillRect(-329, 56, 8, 58); c.fillRect(221, 56, 8, 58); c.fillStyle = '#2b3846'; rr(-354, 42, 606, 16, 5); c.fill(); c.fillStyle = '#3b4c5b'; rr(-240, 58, 420, 10, 4); c.fill();
     c.fillStyle = '#44586a'; rr(-372, -34, 14, 92, 6); c.fill(); rr(254, -6, 12, 64, 6); c.fill();
-    c.fillStyle = '#d9e2ea'; rr(-354, 10, 604, 34, 10); c.fill(); c.fillStyle = '#c3cfda'; rr(-354, 32, 604, 12, 6); c.fill();
+    c.fillStyle = '#d9e2ea'; rr(-354, 10, 604, 34, 10); c.fill(); c.fillStyle = '#c3cfda'; rr(-354, 32, 604, 12, 6); c.fill(); }
     const skin = G.mix('#e0b090', '#9aa6d0', clamp(((p.spo2 ?? 97) < 90 ? (90 - p.spo2) / 18 : 0))), shade = G.mix(skin, '#7a4a38', .32), sweat = p.distress || 0;
+    c.save(); if (bk !== 1) { c.translate(-22, 12); c.scale(bk * (baby ? .66 : 1), bk); c.translate(22, -12); }
+    if (prone) { c.fillStyle = '#3f5468'; rr(-52, -44, 62, 56, 14); c.fill(); c.translate(0, -46); }   // belly down: the hips lie on a pad
     // legs under the blanket, with the knees and the feet showing through
     c.fillStyle = '#5f86ab'; c.beginPath(); c.moveTo(-40, 14); c.lineTo(244, 14); c.lineTo(244, -6); c.quadraticCurveTo(240, -44, 222, -40); c.quadraticCurveTo(212, -22, 190, -20); c.quadraticCurveTo(130, -20, 96, -34); c.quadraticCurveTo(50, -36, -24, -26); c.closePath(); c.fill();
     c.strokeStyle = 'rgba(20,40,60,.35)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-20, -8); c.quadraticCurveTo(70, -20, 200, -8); c.moveTo(60, 6); c.quadraticCurveTo(130, -2, 236, 6); c.stroke();
     c.fillStyle = '#7fa3c4'; c.beginPath(); c.moveTo(-40, 14); c.quadraticCurveTo(-36, -14, -24, -26); c.lineTo(-6, -25); c.quadraticCurveTo(-18, -8, -20, 14); c.closePath(); c.fill();   // folded top edge of the blanket
+    c.restore();
     // the raised back section, then the patient on it (head end at negative x)
     c.save(); c.translate(-22, 12); c.rotate(up); c.translate(-80, 0);   // the back section hinges at the hips, so the trunk always meets the legs
     if (up > .1) { c.fillStyle = '#c9d4de'; rr(-204, -3, 286, 14, 6); c.fill(); c.fillStyle = '#2b3846'; rr(-200, 10, 278, 6, 3); c.fill(); }
+    if (bk !== 1) { c.translate(80, 0); c.scale(bk, bk); c.translate(-80, 0); }
+    if (prone) { c.fillStyle = '#3f5468'; rr(-134, -44, 96, 46, 13); c.fill(); c.fillStyle = '#9fb4c6'; rr(-226, -14, 78, 16, 7); c.fill(); c.translate(0, -100); c.scale(1, -1); }   // chest pad and face cradle, the body turned over
     const chest = 6 + br * (p.vt ? 7 : 4) * (p.shallow ? .4 : 1);
     // pillow
-    c.fillStyle = '#eef2f6'; c.beginPath(); c.ellipse(-196, -9, 52, 15, -.04, 0, TAU); c.fill(); c.strokeStyle = '#cdd6de'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-236, -8); c.quadraticCurveTo(-196, -2, -152, -8); c.stroke();
+    if (!prone && !baby) { c.fillStyle = '#eef2f6'; c.beginPath(); c.ellipse(-196, -9, 52, 15, -.04, 0, TAU); c.fill(); c.strokeStyle = '#cdd6de'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-236, -8); c.quadraticCurveTo(-196, -2, -152, -8); c.stroke(); }
     // neck
     c.fillStyle = shade; c.beginPath(); c.moveTo(-158, -60); c.lineTo(-126, -46); c.lineTo(-126, -16); c.lineTo(-160, -22); c.closePath(); c.fill();
     // torso in a gown: the chest rises with each breath
@@ -89,10 +108,12 @@
     c.fillStyle = 'rgba(255,255,255,.16)'; for (let i = 0; i < 9; i++) for (let j = 0; j < 2; j++) { c.beginPath(); c.arc(-110 + i * 21 + j * 10, -34 + j * 15, 1.6, 0, TAU); c.fill(); }
     c.strokeStyle = '#5c82a6'; c.lineWidth = 3; c.beginPath(); c.moveTo(-136, -40); c.quadraticCurveTo(-128, -30, -132, -14); c.stroke();
     // arm on the bed beside the body: sleeve, forearm, hand with fingers, IV line
+    if (prone) { c.strokeStyle = '#6a92b6'; c.lineWidth = 22; c.beginPath(); c.moveTo(-108, -30); c.lineTo(-58, -34); c.stroke(); c.strokeStyle = skin; c.lineWidth = 15; c.beginPath(); c.moveTo(-54, -34); c.lineTo(20, -32); c.stroke(); c.fillStyle = skin; c.beginPath(); c.ellipse(32, -31, 12, 7, 0, 0, TAU); c.fill(); } else {
     c.strokeStyle = '#6a92b6'; c.lineWidth = 24; c.beginPath(); c.moveTo(-112, -22); c.lineTo(-62, -9); c.stroke();
     c.strokeStyle = skin; c.lineWidth = 17; c.beginPath(); c.moveTo(-60, -9); c.lineTo(22, -11); c.stroke();
     c.fillStyle = skin; c.beginPath(); c.ellipse(36, -12, 13, 8, 0, 0, TAU); c.fill(); c.strokeStyle = shade; c.lineWidth = 1.5; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(38, -16 + i * 4); c.lineTo(48, -15 + i * 4); c.stroke(); }
-    c.fillStyle = '#f4f7fa'; c.fillRect(-18, -20, 12, 9); c.strokeStyle = 'rgba(200,230,255,.8)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-12, -20); c.quadraticCurveTo(-30, -70, -8, -120); c.stroke();
+    c.fillStyle = '#f4f7fa'; c.fillRect(-18, -20, 12, 9); c.strokeStyle = 'rgba(200,230,255,.8)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-12, -20); c.quadraticCurveTo(-30, -70, -8, -120); c.stroke(); }
+    if (hk !== 1) { c.translate(-150, -6); c.scale(hk, hk); c.translate(150, 6); }
     // head in profile, face up: hair, ear, brow, eye, nose, lips, chin
     c.fillStyle = skin; c.beginPath(); c.moveTo(-152, -70); c.quadraticCurveTo(-146, -56, -152, -40); c.quadraticCurveTo(-160, -14, -188, -10); c.quadraticCurveTo(-222, -12, -222, -44); c.quadraticCurveTo(-220, -68, -202, -72);
     c.lineTo(-190, -75); c.lineTo(-186, -76); c.quadraticCurveTo(-180, -86, -175, -86); c.lineTo(-172, -77); c.lineTo(-167, -78); c.lineTo(-164, -75); c.lineTo(-161, -77); c.quadraticCurveTo(-153, -79, -152, -70); c.closePath(); c.fill();
@@ -107,13 +128,18 @@
       c.strokeStyle = 'rgba(190,220,240,.8)'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-186, -76); c.quadraticCurveTo(-200, -50, -212, -30); c.stroke();
       if (p.o2 === 'nrb') { c.fillStyle = 'rgba(190,230,255,.5)'; c.beginPath(); c.ellipse(-140, -92 - Math.max(0, br) * 2, 12 - Math.max(0, br) * 3, 20, .5, 0, TAU); c.fill(); c.stroke(); }
       c.strokeStyle = '#bfe6ff'; c.lineWidth = p.o2 === 'niv' ? 7 : 4; c.beginPath(); c.moveTo(-166, -98); c.quadraticCurveTo(-150, -150, -90, -130); c.stroke(); }
-    if (p.o2 === 'ett') { c.strokeStyle = '#e8f4ff'; c.lineWidth = 6; c.beginPath(); c.moveTo(-164, -74); c.lineTo(-160, -98); c.stroke(); c.fillStyle = '#7fb8e8'; c.fillRect(-166, -108, 12, 10); c.strokeStyle = '#cfe6f8'; c.lineWidth = 7; c.beginPath(); c.moveTo(-160, -108); c.quadraticCurveTo(-158, -140, -100, -136); c.stroke();
+    if (p.o2 === 'ett' && prone) { c.strokeStyle = '#cfe6f8'; c.lineWidth = 7; c.beginPath(); c.moveTo(-164, -76); c.quadraticCurveTo(-176, -96, -250, -92); c.stroke(); } else if (p.o2 === 'ett') { c.strokeStyle = '#e8f4ff'; c.lineWidth = 6; c.beginPath(); c.moveTo(-164, -74); c.lineTo(-160, -98); c.stroke(); c.fillStyle = '#7fb8e8'; c.fillRect(-166, -108, 12, 10); c.strokeStyle = '#cfe6f8'; c.lineWidth = 7; c.beginPath(); c.moveTo(-160, -108); c.quadraticCurveTo(-158, -140, -100, -136); c.stroke();
       c.strokeStyle = '#f4f7fa'; c.lineWidth = 3; c.beginPath(); c.moveTo(-170, -78); c.quadraticCurveTo(-176, -58, -184, -46); c.stroke(); }
     if (sweat > .3) for (let i = 0; i < 4; i++) G.dot(-214 + ((G.t * 14 + i * 9) % 22), -68 + i * 7, 2.2, '#bfe8ff', 0, .8);
     c.restore();
     // side rail in front
-    c.strokeStyle = 'rgba(150,170,190,.5)'; c.lineWidth = 4; rr(60, -22, 150, 34, 10); c.stroke(); c.beginPath(); c.moveTo(110, -22); c.lineTo(110, 12); c.moveTo(160, -22); c.lineTo(160, 12); c.stroke();
+    if (baby) crib(c, rr, 1); else c.strokeStyle = 'rgba(150,170,190,.5)', c.lineWidth = 4, rr(60, -22, 150, 34, 10), c.stroke(), c.beginPath(), c.moveTo(110, -22), c.lineTo(110, 12), c.moveTo(160, -22), c.lineTo(160, 12), c.stroke();
     c.restore();
+  }
+  // a baby's cot: a firm flat mattress on a stand, clear walls on both sides
+  function crib(c, rr, front) {
+    if (!front) { c.fillStyle = '#1c2630'; for (const wx of [-190, 90]) { c.beginPath(); c.arc(wx, 102, 9, 0, TAU); c.fill(); } c.fillStyle = '#3b4c5b'; c.fillRect(-194, 44, 8, 54); c.fillRect(86, 44, 8, 54); rr(-226, 34, 352, 14, 5); c.fill(); c.fillStyle = 'rgba(170,205,230,.13)'; rr(-226, -84, 352, 120, 12); c.fill(); c.fillStyle = '#d9e2ea'; rr(-218, 10, 336, 25, 8); c.fill(); c.fillStyle = '#f0f4f7'; rr(-214, 8, 328, 8, 4); c.fill(); }
+    else { c.fillStyle = 'rgba(190,220,240,.07)'; rr(-226, -84, 352, 120, 12); c.fill(); c.strokeStyle = 'rgba(190,220,240,.55)'; c.lineWidth = 3; c.stroke(); c.lineWidth = 6; c.beginPath(); c.moveTo(-222, -84); c.lineTo(122, -84); c.stroke(); }
   }
   // a bedside monitor with scrolling traces
   function monitor(G, x, y, w, h, v) { if (G.fx && G._rw) return G.later(() => monitor(G, x, y, w, h, v));
@@ -128,10 +154,10 @@
     G.wave(x + 12, y + row * 1.9, tw, row * .6, pl, '#5fd0ff', 2.2);
     G.wave(x + 12, y + row * 2.75, tw, row * .4, rs, '#ffe066', 2);
     const nx = x + tw + 24, fs = Math.round(h / 8.5);
-    const bad = (val, lo, hi) => val != null && (val < lo || val > hi) && Math.sin(G.t * 6) > 0;
+    const AL = NORM(v.yrs ?? cur?.yrs ?? 40).al, bad = (val, lo, hi) => val != null && (val < lo || val > hi) && Math.sin(G.t * 6) > 0;
     const num = (yy, lab, val, col, lo, hi) => { G.text(nx, yy - fs * (fk0 > 1.2 ? .68 : .55), lab, {fs: fk0 > 1.2 ? Math.max(18, fs * .42) : fs * .42, col: '#8aa0b0', al: 'left', w: 600}); const vt = val == null ? '--' : String(val); let vf = fs; c.font = `800 ${vf}px system-ui,sans-serif`; const vw = c.measureText(vt).width, vr = x + w - 8 - nx; if (vw > vr) vf = Math.floor(vf * vr / vw); G.text(nx, yy + fs * .2, vt, {raw: 1, fs: vf, col: bad(+String(val).split('/')[0], lo, hi) ? '#ff5a5a' : col, al: 'left', w: 800}); };
-    num(y + row * .55, 'HR', v.flat || v.vf ? '--' : v.hr, '#5fe08a', 50, 120); num(y + row * 1.6, 'SpO₂', v.spo2 == null ? null : v.spo2 + '%', '#5fd0ff', 92, 101);
-    num(y + row * 2.6, 'RR', v.rr, '#ffe066', 8, 26); num(y + row * 3.55, 'BP', v.bp || null, '#ff9ab0', 90, 180);
+    num(y + row * .55, 'HR', v.flat || v.vf ? '--' : v.hr, '#5fe08a', AL[0], AL[1]); num(y + row * 1.6, 'SpO₂', v.spo2 == null ? null : v.spo2 + '%', '#5fd0ff', 92, 101);
+    num(y + row * 2.6, 'RR', v.rr, '#ffe066', AL[2], AL[3]); num(y + row * 3.55, 'BP', v.bp || null, '#ff9ab0', AL[4], AL[5]);
     G.text(x + 12, y + h - 14, typeof v.temp === 'string' ? 'T ' + v.temp.split(' /')[0] : v.temp ? 'T ' + (v.temp * 1.8 + 32).toFixed(1) + ' °F' : '', {fs: fk0 > 1.2 ? Math.max(18, fs * .45) : fs * .45, col: '#c8d4de', al: 'left'});
     c.restore(); G.fk = fk0; G._rw = rw;
   }
@@ -402,7 +428,7 @@ html.cwsplit body{overflow:hidden}`;
     cv.width = w; cv.height = h; if (cur) try { draw(performance.now()); } catch (e) {}
   }
   function load(id) {
-    const w = REG.build && REG.build(id); if (!w || !w.steps?.length) return false;
+    const w = made(id); if (!w || !w.steps?.length) return false;
     if (zoom) zoom.reset(); cur = Object.assign({id}, w); try { window.Angio && window.Angio.addStep(cur); } catch (e) { console.warn('angiogram step', e); } step = 0; prev = null; fadeT = 1; t0 = stepT0 = performance.now(); playT = 0;
     pan.querySelector('.tt').textContent = '🎬 ' + (w.title || 'Step by step');
     REG.reset && REG.reset(cur);
@@ -456,6 +482,7 @@ html.cwsplit body{overflow:hidden}`;
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, H); ctx.clip();
     G.fx = !!(window.TissueFX && window.TissueFX.on); G.clean = !!window.CaseWalk.clean || small; G.rows = []; G.head = '';
     G.scene = k; G.begin(k + '|' + G.fk.toFixed(2)); G.t = (now - t0) / 1000; G.lt = lt; G.p = s.p || {}; G.foot = 0; G.step = 0; G.on = () => 1; G.only = () => 1; G.tx = 0; G.n = 1;
+    if (zoom && zoom.k === 1 && G.taken) { const q = 46 / (Math.min(cv.width / VW, cv.height / H) * cv.clientWidth / cv.width); G.taken(VW - q, H - q, q, q); }   // words keep clear of the + button
     G._rw = true; try { f(G, s.p || {}, s); } catch (e) { console.warn('casewalk anim', s.anim, e); } G._rw = false;
     if (G.fx) { ctx.restore(); ctx.save(); try { G.finish(box); } catch (e) { console.warn('casewalk finish', e); } } else try { G.post && G.post(); } catch (e) {}
     try { G.done(); } catch (e) {}
@@ -544,5 +571,5 @@ html.cwsplit body{overflow:hidden}`;
   }
   // the case changed underneath us: close the box so it never shows the old patient
   function caseChanged(id) { if (cur && cur.id !== id && pan?.classList.contains('on')) { cur = null; close(); } }
-  window.CaseWalk = {clean: false, steps: id => REG.build ? REG.build(id) : null, words: () => cur && G ? {title: G.head || cur.steps[step].t, rows: G.rows || []} : null, register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, get lt() { return (performance.now() - stepT0) / 1000; }, follow: () => follow};
+  window.CaseWalk = {clean: false, steps: id => REG.build ? made(id) : null, words: () => cur && G ? {title: G.head || cur.steps[step].t, rows: G.rows || []} : null, register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, get lt() { return (performance.now() - stepT0) / 1000; }, follow: () => follow};
 })();

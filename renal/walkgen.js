@@ -16,7 +16,7 @@
 //   norm returns {title, story, v:{hr, sbp, dbp, rr, spo2, temp}, signs:[], find:[], mech:'', dx:[], labs:[[name, value]],
 //                 tx:[{n, why, k}], pearl:'', after:{hr, sbp, ...}, text:'all words for matching', heal:true for injuries}
 //   sy (what the 3D view should do) = {k:'wide'|'cause'|'organ'|'find'|'test'|'tx'|'after', i, tx}
-// Load after casewalk.js (classic script): <script src="walkgen.js?v=800" defer></script>
+// Load after casewalk.js (classic script): <script src="walkgen.js?v=782" defer></script>
 (() => {
   if (window.WalkGen) return;
   const W = 1000, H = 600, TAU = Math.PI * 2;
