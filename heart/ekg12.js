@@ -4,9 +4,9 @@
 //   inf sep ant lat avr rv back   these leads are lit in the color of their wall (rv: V4R, back: V7 to V9, recorded instead of V4 or V4 to V6)
 //   II V1 aVL …                   single leads are lit
 //   st                            how far each ST segment is off the line, in mm
-import {Engine, EXTRA, RHYTHMS, LEADS, ST_SETS} from './rhythm.js?v=787';
-import {SCEN} from './scen.js?v=780';
-import {BY} from './ekgrhythms.js?v=787';
+import {Engine, EXTRA, RHYTHMS, LEADS, ST_SETS} from './rhythm.js?v=790';
+import {SCEN} from './scen.js?v=790';
+import {BY} from './ekgrhythms.js?v=790';
 
 const D2R = Math.PI / 180, unit = a => { const n = Math.hypot(...a); return a.map(x => x / n); };
 // leads that are not part of the standard twelve: direction in the horizontal plane (degrees from the patient's left), tilt, gain

@@ -1,7 +1,7 @@
 // vesseltree.js: a tree of vessels as one smooth wall. Every vessel is a round tube along its middle line; a side branch grows out of its parent's wall with a rounded edge,
 // a fork begins with the last ring of the trunk, and no closed end hides inside another vessel. Plain numbers in and out, no three.js needed. Used by vascular/core.js.
 // A vessel: {pts: [[x, y, z], ...], r: [radius at every point], p: parent, tp: where on the parent (0 to 1), dir: 'out' (its first point meets the parent) or 'in' (its last point does),
-//            kind: vessels of one kind may open into each other, e: how its ends look, 3 * start + end (0 round, 1 opens into some other vessel, 2 thins out in the tissue)}
+//            S: its number of sides, if not by its width, kind: vessels of one kind may open into each other, e: how its ends look, 3 * start + end (0 round, 1 opens into some other vessel, 2 thins out in the tissue)}
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x, mix = (a, b, t) => a + (b - a) * t, ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 export const STEP = 0.25;
 const hyp = (x, y, z) => Math.sqrt(x * x + y * y + z * z), far = (a, b) => hyp(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -124,7 +124,7 @@ function exit(v, i, j) {
 }
 
 // as many sides as the width asks for, always the same for one vessel, because its neighbors use its last ring
-const sides = v => { const r = Math.max(v.R[0], v.R[v.n - 1], v.R[v.n >> 1]); return r > 0.5 ? 32 : r > 0.3 ? 24 : r > 0.18 ? 17 : r > 0.1 ? 12 : r > 0.06 ? 9 : 7; };
+const sides = v => { if (v.S) return v.S; const r = Math.max(v.R[0], v.R[v.n - 1], v.R[v.n >> 1]); return r > 0.5 ? 32 : r > 0.3 ? 24 : r > 0.18 ? 17 : r > 0.1 ? 12 : r > 0.06 ? 9 : 7; };
 // where the first ring of a side branch lies on its parent's wall: for every side the way beyond the place of exit; j.top the farthest of them
 function rim(v, i) {
   const j = v.J[i]; if (!j || j.e >= 0) return null; if (j.t) return j.t; const S = sides(v), o = new Float64Array(12), t = j.t = new Float64Array(S), r = v.R[i ? v.n - 1 : 0], {D, T, c, f0} = j; place(v.L, i ? v.len - j.xe : j.xe, o);

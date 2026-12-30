@@ -2,9 +2,9 @@
 // treatment would do harm). One question at a time. A wrong pick says why it is not the best answer without giving the
 // right one away, and the others stay open; the right pick says why it is right (deal.js QPICK). Next is always there, the
 // first pick counts, score by topic, retry the missed ones. Correct answers are spread evenly across A–D.
-import {BANK} from './qbank.js?v=780';
-import {CASES} from './cases.js?v=780';
-import {TX} from './tx.js?v=780';
+import {BANK} from './qbank.js?v=790';
+import {CASES} from './cases.js?v=790';
+import {TX} from './tx.js?v=790';
 
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));

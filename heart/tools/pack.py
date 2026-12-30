@@ -1,3 +1,4 @@
+# First step only: the parts straight from the scan. Since 2026-12-30 the heart itself, its vessels and its inside are rebuilt afterwards by tools/heart/run.sh.
 import trimesh, numpy as np, json, sys, fast_simplification as fs
 D='bp3d/assets/BodyParts3D_data/stl/'
 # id, name, category, target tris

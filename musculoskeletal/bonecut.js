@@ -1,7 +1,7 @@
 // A long bone opened lengthwise toward the eye, so that a nail, a stem or screws are seen lying inside it, and the callus that grows around a break.
 // The opened half always faces the camera: the front of the bone is left out in the shader of the bone (uCut in core.js) and this module draws the
 // cut face (hard bone at both sides, marrow between them) and moves it along with every turn of the view (S.pre in core.js).
-import {THREE, S, get, boneMat, BONECAP} from './core.js?v=780';
+import {THREE, S, get, boneMat, BONECAP} from './core.js?v=790';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const NA = 40, NS = 72;
