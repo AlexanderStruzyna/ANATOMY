@@ -36,8 +36,13 @@
   send({ start: true });
 
   /** Marks the step finished. result: {score, total, detail} for a case or quiz, nothing for a simulator. True when saved (or in a preview). */
-  const done = async (result = {}) => { finished = true; if (preview) return true; let ok = await send({ done: true, ...result }); if (!ok && !off) ok = await send({ done: true, ...result }); return ok; };
-  window.ANATOMY_STEP = { id, preview, back, done };
+  // how far this browser has come in the step, for the colored circles on the modules page; a preview keeps its own, and none of it is sent
+  const KEY = (preview ? 'pstep:' : 'step:') + id;
+  const mark = (p, fin) => { try { const was = JSON.parse(localStorage.getItem(KEY) || '{}'); localStorage.setItem(KEY, JSON.stringify({ p: Math.max(was.p || 0, p), done: !!(was.done || fin) })); } catch { /* private window */ } };
+  /** Tells how far the person has come: part i of n. */
+  const at = (i, n) => { if (n > 0) mark(Math.max(0, Math.min(100, Math.round(i * 100 / n))), false); };
+  const done = async (result = {}) => { finished = true; mark(100, true); if (preview) return true; let ok = await send({ done: true, ...result }); if (!ok && !off) ok = await send({ done: true, ...result }); return ok; };
+  window.ANATOMY_STEP = { id, preview, back, done, at };
 
   // what the person sees
   const path = location.pathname;
@@ -55,6 +60,7 @@
     box.style.cssText = 'position:fixed;z-index:2147483000;left:8px;right:8px;bottom:max(10px,env(safe-area-inset-bottom));margin:0 auto;width:fit-content;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:#0a0b0d;border:1px solid #3a444d;box-shadow:0 6px 24px rgba(0,0,0,.5);color:#f3f6f8;font:500 14px/1.3 Inter,system-ui,sans-serif';
     const say = document.createElement('span'); say.textContent = preview ? 'Preview: nothing is saved' : 'Class step';
     const fin = btn(preview ? 'Back to the preview' : 'Mark as done', async () => {
+      if (preview) mark(100, true);
       if (preview || finished) { location.href = back; return; }
       fin.disabled = true; const ok = await done(); fin.disabled = false;
       if (ok) { say.textContent = 'Done. Saved for your instructor.'; fin.textContent = 'Back to modules'; fin.style.background = '#54cfe6'; fin.style.color = '#07171c'; fin.style.borderColor = '#54cfe6'; leave.hidden = true; }

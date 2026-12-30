@@ -156,7 +156,7 @@
   const go = to => { log[at] = Object.assign(log[at] || {}, {time: (log[at]?.time || 0) + spent}); spent = 0; at = to; render(); }, next = () => go(at + 1);
   // a guided lesson is long, so this browser remembers where it was left; nothing of it is sent anywhere
   const KEEP = G && `lesson:${SKILL?.written ? SKILL.on + '@' + SKILL.v : SKILL ? 'skill:' + LESSON : GUIDE[1] + ':' + GUIDE[2]}:${ASKED.get('work') || ''}:${C.steps.length}`;
-  const keep = done => { if (KEEP) try { if (done) localStorage.removeItem(KEEP); else localStorage.setItem(KEEP, JSON.stringify({at, far, log})); } catch { /* private window */ } };
+  const keep = done => { const T = window.ANATOMY_STEP; if (T?.at) { T.at(done ? C.steps.length : Math.max(far, at), C.steps.length); if (done && T.preview) T.done(); } if (KEEP) try { if (done) localStorage.removeItem(KEEP); else localStorage.setItem(KEEP, JSON.stringify({at, far, log})); } catch { /* private window */ } };
   const paras = t => (t || []).map(x => el('p', {}, x));
 
   let bench = 0;   // the clock of a hands-on page
