@@ -40,7 +40,7 @@ export const MORE5 = [
   {id:'hyperperf', g:'Brain and neck', n:'Severe headache after a carotid stent: hyperperfusion syndrome', sum:'One-sided headache, high BP and a seizure 2 days after opening a tight stenosis.',
     story:'68-year-old man (retired pharmacist) with a 95% right carotid stenosis, stented 2 days ago. Now a severe right-sided headache, blood pressure 198/104, confusion and a focal seizure of the left arm.',
     v:v({hr:96, sbp:198, dbp:104, rr:18}), g2:{hr:76, sbp:132, dbp:76},
-    devx:{stent:{items:[{stent:['ica_R', 0, 0.3], r:0.24}]}}, les:[{t:'sten', how:'none', v:'ica_R', u:0.1, len:1.5, sev:0.1}],
+    devx:{stent:{items:[{stent:['ica_R', 0, 0.248], r:0.24}]}}, les:[{t:'sten', how:'none', v:'ica_R', u:0.084, len:1.5, sev:0.1}],
     view:'brain', hl:['ica_R', 'mca_R', 'aca_R'],
     find:['A brain territory starved for years loses its ability to auto-regulate: when flow is restored the vessels stay maximally dilated and the brain is flooded', 'Headache on the operated side, very high blood pressure, seizures, focal deficit; brain swelling and hemorrhage in the worst cases', 'Highest risk: very tight stenosis, poor collaterals, recent stroke, high blood pressure after the procedure'],
     dx:['Non-contrast CT head to exclude hemorrhage', 'Transcranial Doppler shows a big rise in MCA flow velocity'],

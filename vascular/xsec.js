@@ -16,7 +16,7 @@ const cells = (x, y, k = 0) => { const i = Math.floor(x), j = Math.floor(y); F1 
 const slit = (x, y, L, W, k) => { const i = Math.floor(x), j = Math.floor(y); let m = 0; for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) { const f = hash(a + k, b) * TAU, c = Math.cos(f), s = Math.sin(f), dx = x - a - hash(b, a + k), dy = y - b - hash(a + 5, b + k), u = Math.abs(dx * c + dy * s) / L, v = Math.abs(dy * c - dx * s) / W; if (u < 1) m = Math.max(m, 1 - ease((v - 0.55 * (1 - u * u)) / 0.45)); } return m; };      // needle-shaped gaps
 
 // ---- what kind of wall it is ----
-const BRAIN = /^(mca|aca|acom|pcom|pca_|basilar|sca_|aica|pica|cra_|asa|laby|lstr|bridg|galen|iss|icerv|trol|labbe|adamk)/, DURA = /^(sss|sig|trans|tsin|strs|cav|occs|sps|ips)/, WIDE = /^(asc|arch|desc|bct|cca|sub_|cia|celiac)/;
+const BRAIN = /^(mca|mcb|aca|acb|cma_|heub|acom|pcom|pca_|pcb|basilar|pont|sca_|scb|aica|pica|achor|cra_|asa|laby|lstr|thal\d|bridg|bvr|smcv|galen|iss|icerv|trol|labbe|adamk)/, DURA = /^(sss|sig|trans|tsin|strs|cav|occs|sps|ips)/, WIDE = /^(asc|arch|desc|bct|cca|sub_|cia|celiac)/;
 const NEXT = {civ: 'artery', rv: 'artery', scv: 'bone', brach: 'bone', vert: 'bone', ica: 'tumor', eca: 'tumor', svc: 'tumor'}, BY = {tumor: 'tumor', rib: 'bone', muscle: 'muscle', band: 'band', cyst: 'cyst'};
 const C = new Float64Array(5);                           // color of a point 0 to 255, how solid it is, how high it stands
 

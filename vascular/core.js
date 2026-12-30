@@ -241,7 +241,7 @@ export async function load(onProgress) {
     if (['heart', 'cor', 'cv'].includes(p.c)) { H3.dress(THREE, g, attr, p.a); if (p.a === 9) { const t = attr; attr = new Uint8Array(p.v); for (let i = 0; i < p.v; i++) attr[i] = t[i * 9]; } }      // the first byte says which coronary artery feeds this place
     S.parts.push({...p, geo:g, attr});
   }
-  buildVessels(VJ.v);
+  buildVessels(VJ.v); S.fed = (VJ.brain || []).map(k => S.vk[k]);      // which artery feeds which place of the brain (tools/inside/brainfeed.mjs)
   buildBody();
   buildParticles();
   buildPulses();
@@ -262,9 +262,9 @@ function buildVessels(list) {
     S.ves.push(ob); S.vk[d.k] = ob;
   });
   for (const ob of S.ves) if (ob.parent && S.vk[ob.parent]) { ob.p = S.vk[ob.parent]; ob.p.children.push(ob); }
-  // one wall for the whole tree (vesseltree.js). Small vessels are drawn a little bolder so they read at body scale
+  // one wall for the whole tree (vesseltree.js). Small vessels are drawn a little bolder so they read at body scale, those of the brain nearly as thin as they are
   for (const ob of S.ves) if (ob.kind === 'v') ob.valve = VALVE[ob.k.replace(/_[LR]$/, '')] || 0;
-  plan(S.ves, r => r * (1 + 0.6 * clamp((0.36 - r) / 0.3, 0, 1)));
+  plan(S.ves, (r, v) => r * (1 + (v.cereb ? 0.18 : 0.6) * clamp((0.36 - r) / 0.3, 0, 1)));
   const v3 = a => new THREE.Vector3(a[0], a[1], a[2]);
   for (const ob of S.ves) { const s = samples(ob); ob.P = s.P; ob.T = s.T.map(v3); ob.N = s.N.map(v3); ob.B = s.B.map(v3); ob.flowArr = new Float32Array(ob.n).fill(1); ob.gArr = new Float32Array(ob.n).fill(1); if (ob.p) ob.tpc = (ob.tp ?? 1) * ob.p.len; }
   // distance from the aortic valve along the tree, for the pulse wave delay
@@ -279,7 +279,7 @@ function buildVessels(list) {
 const VALVE = {gsv:5.5, ssv:4.5, aasv:6, cfv:6, fv:7, dfv:6, popv:6.5, ptv:3.2, atv:3.2, perv:3.2, gastv:4, dfacv:4, scv:9, axv:7, brv:4.5, bas:5, ceph:5.5, mcv:4.5, radv:3.4, ulnv:3.4, mav:5, ej:7, ajv:6};
 function tubeGeo(ob, dense) {
   const t = tube(ob, dense), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(t.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(t.nor, 3)); g.setIndex(new THREE.BufferAttribute(t.idx, 1));
-  g.setAttribute('aC', new THREE.BufferAttribute(t.ctr, 3)); g.userData.si = t.way;   // place along the vessel, in samples
+  g.setAttribute('aC', new THREE.BufferAttribute(t.ctr, 3)); g.userData.si = t.way; g.userData.own = t.own; if (t.side) g.userData.side = [t.side, t.by, t.run];   // place along the vessel, in samples; its fine side branches
   finishVesselGeo(ob, g); return g;
 }
 // a sick stretch needs closer rings than a healthy vessel: its tube is built again for the case and put back afterwards. What it looks like is in lesions3d.js
@@ -294,8 +294,8 @@ function sickTubes() {
 }
 // the width of a sick wall at every point, with normals that belong to the new shape; X.w, X.h: where each point is along and around the vessel
 function swell(ob, X) {
-  const g = ob.geo, P = g.attributes.position.array, C = g.attributes.aC.array, N = g.attributes.normal.array, n = P.length / 3, si = g.userData.si, o = new Float64Array(12), Q = new Float32Array(P.length), I = g.index.array, k = ob.len / (ob.n - 1); X.G = new Float32Array(n); X.h = new Float32Array(n); let lw = -1, c = null, R = 1;
-  for (let v = 0, a = 0; v < n; v++, a += 3) {
+  const g = ob.geo, P = g.attributes.position.array, C = g.attributes.aC.array, N = g.attributes.normal.array, n = P.length / 3, si = g.userData.si, o = new Float64Array(12), Q = new Float32Array(P.length), I = g.index.array, k = ob.len / (ob.n - 1); X.G = new Float32Array(n).fill(1); X.h = new Float32Array(n); let lw = -1, c = null, R = 1;
+  Q.set(P); for (let v = 0, a = 0; v < (g.userData.own || n); v++, a += 3) {
     const w = si[v] * k; if (w !== lw) { place(ob.L, w, o); c = LES.cross(X, w, c || {}); R = girth(ob, w); lw = w; } const x = P[a] - C[a], y = P[a + 1] - C[a + 1], z = P[a + 2] - C[a + 2], h = X.h[v] = Math.atan2(x * o[9] + y * o[10] + z * o[11], x * o[6] + y * o[7] + z * o[8]), f = X.G[v] = LES.reach(c, h) / R; Q[a] = C[a] + x * f; Q[a + 1] = C[a + 1] + y * f; Q[a + 2] = C[a + 2] + z * f;
   }
   const add = (p, s, D) => { for (let i = 0; i < I.length; i += 3) { const a = I[i] * 3, b = I[i + 1] * 3, d = I[i + 2] * 3, ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], vx = p[d] - p[a], vy = p[d + 1] - p[a + 1], vz = p[d + 2] - p[a + 2], nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; for (const e of [a, b, d]) { D[e] += nx * s; D[e + 1] += ny * s; D[e + 2] += nz * s; } } };
@@ -305,7 +305,7 @@ function swell(ob, X) {
 }
 // the opening has turned toward the viewer: tell the wall
 function openWall(X) {
-  const g = X.ob.geo, a = g.attributes.aW; if (!a) return; const si = g.userData.si, k = X.ob.len / (X.ob.n - 1), o = [0, 0]; for (let v = 0; v < si.length; v++) { LES.edge(X, si[v] * k, X.h[v], o); a.array[v * 2] = o[0]; a.array[v * 2 + 1] = o[1]; } a.needsUpdate = true;
+  const g = X.ob.geo, a = g.attributes.aW; if (!a) return; const si = g.userData.si, k = X.ob.len / (X.ob.n - 1), o = [0, 0]; for (let v = 0; v < (g.userData.own || si.length); v++) { LES.edge(X, si[v] * k, X.h[v], o); a.array[v * 2] = o[0]; a.array[v * 2 + 1] = o[1]; } a.needsUpdate = true;
 }
 function finishVesselGeo(ob, g) {
   const cnt = g.attributes.position.count, si = g.userData.si;
@@ -317,6 +317,7 @@ function finishVesselGeo(ob, g) {
   // which way the vessel runs at every point, for the fibers and fine vessels in its wall (real3d.js, section 5: the axis it never runs along is the fourth value)
   const ax = new Int8Array(cnt * 4), aS = new Float32Array(cnt), P = g.attributes.position.array, C = g.attributes.aC.array, W = [0, 0, 0]; for (const t of ob.T) { W[0] += t.x ** 6; W[1] += t.y ** 6; W[2] += t.z ** 6; } const ref = W[0] <= W[1] && W[0] <= W[2] ? 0 : W[2] <= W[1] ? 2 : 1;
   for (let v = 0, a = 0; v < cnt; v++, a += 3) { const t = ob.T[clamp(Math.round(si[v]), 0, ob.n - 1)]; ax[v * 4] = t.x * 127; ax[v * 4 + 1] = t.y * 127; ax[v * 4 + 2] = t.z * 127; ax[v * 4 + 3] = -42 * (1 + ref); aS[v] = si[v] * STEP + (P[a] - C[a]) * t.x + (P[a + 1] - C[a + 1]) * t.y + (P[a + 2] - C[a + 2]) * t.z; }
+  const sd = g.userData.side; if (sd) { const o = new Float64Array(12); for (let v = g.userData.own; v < cnt; v++) { place(sd[0][sd[1][v]].L, sd[2][v], o); const x = Math.abs(o[3]), y = Math.abs(o[4]), z = Math.abs(o[5]); ax[v * 4] = o[3] * 127; ax[v * 4 + 1] = o[4] * 127; ax[v * 4 + 2] = o[5] * 127; ax[v * 4 + 3] = -42 * (1 + (x <= y && x <= z ? 0 : z <= y ? 2 : 1)); aS[v] = sd[2][v]; } }
   g.setAttribute('r3dAx', new THREE.BufferAttribute(ax, 4, true)); g.setAttribute('aS', new THREE.BufferAttribute(aS, 1));
 }
 // a point on a vessel at fraction u (0 = where blood enters)
@@ -476,14 +477,14 @@ function paintOrgans() {
     const k = clamp(f * 1.1, 0, 1); p.mesh.material.color.copy(p.baseCol).lerp(new THREE.Color(0x3a1c34), 1 - k);
   }
 }
-const TERR = {aca:[0.35, 0.65, 1.0], mca:[1.0, 0.75, 0.25], mcas:[1.0, 0.75, 0.25], mcai:[1.0, 0.6, 0.2], mcb:[1.0, 0.75, 0.25], pca:[0.45, 0.9, 0.5], sca:[0.8, 0.5, 1.0], aica:[0.8, 0.5, 1.0], pica:[0.65, 0.45, 0.95], basilar:[0.8, 0.5, 1.0], vert:[0.65, 0.45, 0.95]};
+const TERR = {acb:[0.35, 0.65, 1.0], cma:[0.35, 0.65, 1.0], pcb:[0.45, 0.9, 0.5], scb:[0.8, 0.5, 1.0], achor:[0.95, 0.5, 0.6], aca:[0.35, 0.65, 1.0], mca:[1.0, 0.75, 0.25], mcas:[1.0, 0.75, 0.25], mcai:[1.0, 0.6, 0.2], mcb:[1.0, 0.75, 0.25], pca:[0.45, 0.9, 0.5], sca:[0.8, 0.5, 1.0], aica:[0.8, 0.5, 1.0], pica:[0.65, 0.45, 0.95], basilar:[0.8, 0.5, 1.0], vert:[0.65, 0.45, 0.95]};
 function paintBrain() {
   for (const p of S.brain) {
     const c = p.geo.attributes.color, at = p.attr;
     for (let i = 0; i < c.count; i++) {
-      const ob = S.ves[at[i]]; const f = ob ? minFlow(ob.k) : 1;
+      const ob = S.fed[at[i]]; const f = ob ? minFlow(ob.k) : 1;
       let col = [0.82, 0.33, 0.40];                       // clearly pink
-      if (S.terr && ob) { const t = TERR[ob.k.replace(/\d*_[RL]$/, '')] || [0.9, 0.9, 0.9]; col = mixc(col, t, 0.7); }
+      if (S.terr && ob) { const t = TERR[ob.k.replace(/\d*_[RL]$/, '')] || TERR.basilar; col = mixc(col, t, 0.7); }
       if (f < 0.6) col = mixc(col, [0.35, 0.22, 0.3], clamp((0.6 - f) / 0.5, 0, 1));
       c.setXYZ(i, col[0], col[1], col[2]);
     }
@@ -518,7 +519,7 @@ function wallMat(ob) {
   const m = ob.seeMat ||= vesselMat(true); m.opacity = see ? 0.42 : 1; m.depthWrite = !see; return m;
 }
 function wallMats() { HELD.clear(); for (const d of Object.values(S.dev)) for (const k of d.userData.in || []) HELD.add(k); for (const ob of S.ves) { const m = wallMat(ob); if (ob.mesh.material !== m) ob.mesh.material = m; } }
-export function setHighlight(keys) { S.hl = new Set(keys || []); U.uDim.value = S.hl.size && !S.les.length ? 1 : S.hl.size ? 0.5 : 0; paintAll(); }
+export function setHighlight(keys) { S.hl = new Set(keys || []); brainLook(); U.uDim.value = S.hl.size && !S.les.length ? 1 : S.hl.size ? 0.5 : 0; paintAll(); }
 export function setColours(m) { S.colours = m; paintAll(); }
 export function setTerritories(v) { S.terr = v; paintBrain(); }
 
@@ -733,6 +734,13 @@ export function applyLayers() {
   for (const p of S.organs) if (p.mesh) p.mesh.material.opacity = iso && keep.has('~' + p.n) ? 0.29 : 0.35;      // an organ as glass, for what lies in it
   // skin: 0 solid, 1 see-through, 2 hidden
   MAT.skin.opacity = S.see === 1 ? 0.13 : 1; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true;
+  brainLook();
+}
+// the brain is solid, like a specimen with its vessels on it; it turns to glass for a vessel that runs under it or inside, and in the focus mode of a case
+const INNER = /^(mca|mcai|mcas|aca|acom|pcom|achor|pca|lstr|thal|heub|icerv|bvr|galen|strs|iss|cma|acb\d+|scb|sca|pcb\d+)(_[RL])?$/;
+function brainLook() {
+  const m = MAT.brain, g = !!S.iso || [...S.hl].some(k => INNER.test(k)) || S.les.some(l => INNER.test(l.v)); if (!m || m.userData.see === g) return; m.userData.see = g;
+  m.opacity = g ? 0.4 : 1; m.depthWrite = !g; for (const p of S.brain) p.mesh.renderOrder = g ? 4 : 1;
 }
 export function setSee(v) { S.see = v; applyLayers(); }
 export function setIso(keys, keep) { S.iso = keys ? new Set(keys) : null; S.isoKeep = keep ? new Set(keep) : null; applyLayers(); emit('iso', S.iso); }

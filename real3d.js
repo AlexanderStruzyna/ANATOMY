@@ -332,8 +332,8 @@
     '    float k = mix( smoothstep( 0.42, 0.26, g ), smoothstep( 0.85, 0.60, g ) * smoothstep( 1.0, 0.8, c.r / h * step( c.b, c.r ) * 0.95 ), v ), big = smoothstep( 0.05, 0.45, vR3dO );\n' +
     '    vec3 q = vR3dP * vec3( 1.0, 0.4, 1.0 ); float n1 = R3VN( q * 1.9 ), n2 = R3VN( q * 6.3 + 7.0 ), n0 = R3VN( q * 0.55 + 3.0 );\n' +
     '    float mu = abs( dot( normalize( vNormal ), normalize( vViewPosition ) ) );\n' +
-    '    float m = 1.0 - exp( - mix( mix( 0.95, 1.85, big ), mix( 0.44, 0.56, big ), v ) * ( 0.62 + 0.5 * n1 + 0.26 * n2 ) / max( mu, 0.13 ) );\n' +
-    '    vec3 blood = mix( R3S( 0.590, 0.130, 0.110 ), mix( R3S( 0.285, 0.245, 0.395 ), R3S( 0.235, 0.195, 0.345 ), big ), v );\n' +
+    '    float sm = smoothstep( 0.03, 0.12, vR3dO ), m = 1.0 - exp( - mix( mix( mix( 0.38, 0.95, sm ), 1.85, big ), mix( 0.44, 0.56, big ), v ) * ( 0.62 + 0.5 * n1 + 0.26 * n2 ) / max( mu, 0.13 ) );\n' +
+    '    vec3 blood = mix( mix( R3S( 0.680, 0.105, 0.095 ), R3S( 0.590, 0.130, 0.110 ), sm ), mix( R3S( 0.285, 0.245, 0.395 ), R3S( 0.235, 0.195, 0.345 ), big ), v );\n' +
     '    vec3 coat = mix( mix( R3S( 0.835, 0.575, 0.500 ), R3S( 0.900, 0.760, 0.675 ), big ), mix( R3S( 0.590, 0.540, 0.640 ), R3S( 0.670, 0.610, 0.680 ), big ), v );\n' +
     '    vec3 w = mix( blood, coat, m ) * ( 0.90 + 0.20 * n0 ) * pow( clamp( h / mix( 0.62, 0.24, v ), 0.35, 1.5 ), 0.3 );\n' +
     '    float fat = smoothstep( 0.60, 0.74, 0.62 * n0 + 0.38 * n1 ) * smoothstep( 0.2, 0.6, vR3dO ) * mix( 0.85, 0.35, v ); r3vf = fat * k;\n' +

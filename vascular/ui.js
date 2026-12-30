@@ -172,7 +172,7 @@ Object.assign(REGIONS, {
       'Bridging veins cross the subdural space from the brain surface to the sinuses; they tear with acceleration and deceleration (older people with brain atrophy, infants in shaking injury): subdural hematoma.',
       'Cerebral venous sinus thrombosis causes headache, seizures, papilledema and bleeds that do not fit an arterial territory. Deep venous thrombosis affects both thalami. Treatment is anticoagulation, even when there is hemorrhage.',
       'The cavernous sinus holds the internal carotid and cranial nerve 6, with nerves 3, 4, V1 and V2 in its wall. It drains the face through the ophthalmic veins: the danger triangle of the face.'],
-    k:['sss', 'iss', 'strs', 'galen', 'sig', 'sps', 'ips', 'cav', 'labbe', 'trol', 'bridg0', 'bridg1', 'bridg2', 'ij', 'iju', 'mastem', 'sov']},
+    k:['sss', 'iss', 'strs', 'galen', 'icerv', 'bvr', 'sig', 'sps', 'ips', 'cav', 'smcv', 'labbe', 'trol', 'bridg0', 'bridg1', 'bridg2', 'bridg3', 'bridg4', 'bridg5', 'bridg6', 'ij', 'iju', 'mastem', 'sov']},
   spine:{n:'Spinal cord blood supply', iso:1, d:[0.4, 0.1, -1],
     p:['One anterior spinal artery (from both vertebral arteries) feeds the front two thirds of the cord; two posterior spinal arteries feed the back third. Below the neck they depend on segmental feeders from the intercostal and lumbar arteries.',
       'The largest feeder, the artery of Adamkiewicz, enters from the left between T9 and T12 in most people. Covering it during aortic aneurysm repair or TEVAR, or a long period of low pressure, causes anterior spinal cord syndrome: paraplegia and loss of pain and temperature with touch and position sense spared.',
@@ -392,7 +392,9 @@ function focusVessel(ob) {
   const side = Math.abs(c[0]) > 1.2 ? Math.sign(c[0]) : 0;
   const back = c[2] < 4.5 && c[1] > 60 && c[1] < 140;   // gluteal, intercostal, scapular, occipital vessels: view from behind
   const dir = [side * 0.55, 0.22, back ? -0.95 : 0.95];
-  if (ob.cereb || /sinus|bridging|Galen|Labb|Trolard|cerebral vein|meningeal/.test(ob.name)) dir[1] = 0.45;
+  if (ob.cereb) {                                        // on the outside of the brain: straight at it; at its base: from below; between its halves or deep in it: from the side
+    const v = [c[0], c[1] - 156, c[2] - 8.5], base = /^(basilar|pont|pcom|acom|aica|pica|vert|aca|mca|achor|heub|pcb[01]|sca)(\d*)(_[RL])?$/.test(ob.k); dir[0] = base ? side * 0.25 : side ? v[0] * 1.2 : 0.9; dir[1] = base ? -1 : Math.max(-0.4, v[1] * 0.7); dir[2] = base ? 0.55 : v[2] * 0.8 + 0.2; if (!base && Math.abs(c[0]) < 1.2) { dir[0] = (Math.sign(c[0]) || 1) * -5; dir[1] = 0.6; dir[2] = 1.2; }
+  } else if (/meningeal/.test(ob.name)) dir[1] = 0.45;
   if (S.see === 0) { C.setSee(1); syncSkin(); }
   C.frameBox(mn, mx, dir, 1.35);
 }
@@ -408,7 +410,7 @@ function infoCard(ob, point, fly = true) {
   const eb = popup('popI', ob.name);
   const kids = ob.children.filter(c => c.dir === 'out').map(c => shortName(c.name));
   const trib = ob.children.filter(c => c.dir === 'in').map(c => shortName(c.name));
-  const dia = (ob.R[Math.floor(ob.n / 2)] * 20 / (ob.mesh?.userData?.big ? 1 : 1.25)).toFixed(1);
+  const dia = (ob.r[ob.r.length >> 1] * 20).toFixed(1);
   const kind = ob.kind === 'a' ? 'Artery' : ob.kind === 'p' ? 'Portal venous system' : 'Vein';
   eb.innerHTML = `<p class="small">${kind}${ob.p ? ' · ' + (ob.kind === 'a' ? 'branch of the ' : 'drains into the ') + esc(shortName(ob.p.name).toLowerCase()) : ''} · about ${dia} mm wide, ${Math.round(ob.len)} cm long in this model</p>
     ${inf.d ? `<p>${esc(inf.d)}</p>` : ''}${inf.c ? `<p><b>Clinical:</b> ${esc(inf.c)}</p>` : ''}
