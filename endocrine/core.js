@@ -12,7 +12,7 @@ import * as VK from '../vesselkit.js?v=1';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=801';
+import {OrbitControls} from './OrbitControls.js?v=803';
 export {THREE};
 
 export const S = {parts:[], byId:{}, glands:{}, lines:{}, anchors:{}, layer:{}, listeners:{}, see:2, sex:'m', t:0, flows:[], labelsOn:true, focus:false, state:{}};
@@ -117,7 +117,7 @@ const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', eye:'bone', muscle:'mus
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=801').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=803').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -157,13 +157,13 @@ export async function load(onProgress) {
   const [meta, vkt] = await Promise.all([fetch('meta.json?v=4').then(r => r.json()), VK.tree('../vascular/')]); VKT = vkt;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=801')).unpackMesh('endo.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=803')).unpackMesh('endo.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('endo.bin?v=4'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
     if (!res) {   // the same pack as text, for hosts that cannot serve .mpk or .bin files
       onProgress(0.2); const b64 = (await import('./endobin.js?v=4')).default; onProgress(0.6);
-      buf = await (await import('./meshpack.js?v=801')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+      buf = await (await import('./meshpack.js?v=803')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
       if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
     }
     const total = res && +res.headers.get('content-length') || 3720000;
@@ -446,6 +446,8 @@ vec3 P=cameraPosition+dir*t; diffuseColor.rgb=cutCol(P,(P-uC)/uH,uK);`);
 }
 const KIND_OF = {bone:20, muscle:21, brain:22, deep:22, lung:23, gut:24, organ:29, cart:25, cart2:25, art:26, vein:27, nerve:28, male:29, repro:29, uro:29, eye:29, kidney:5, heart:13, breast:29};
 function kindOf(p) { return p.g && CUTK[p.g] ? CUTK[p.g] : p.g === 'liver' ? 12 : KIND_OF[p.c] ?? 29; }
+// the glands, the kidney, the liver and the heart keep their own cut faces (above); everything else is left to the shared cutcap.js
+window.__CUTCAP = {kind:m => { const p = m.userData.part; return p && p.c && kindOf(p) < 20 ? false : null; }};
 // slice: one plane through a whole region (sella, neck, adrenals, pancreas), every structure it crosses shows a solid cut
 // face. axis 'sag' | 'cor' | 'ax', pos in cm, keep: +1 keeps the side with larger coordinates, -1 the smaller side
 const SLICES = [];
@@ -466,6 +468,7 @@ export function refreshSlice() {
   const plane = S.slicePlane, i = {sag:0, ax:1, cor:2}[S.slice.axis];
   for (const p of S.parts) {
     if (!p.mesh?.visible || p.c === 'skin' || p.c === 'csf' || p.c === 'nucleus') continue;
+    if (window.CutCap && kindOf(p) >= 20) continue;   // bone, muscle, bowel, vessels, nerves, brain: the shared cutcap.js paints their faces (with the distance to the outline)
     p.mesh.updateMatrixWorld(); const bb = new THREE.Box3().setFromObject(p.mesh, true);
     if (bb.min.getComponent(i) > S.slice.pos || bb.max.getComponent(i) < S.slice.pos) continue;
     const cap = new THREE.Mesh(p.mesh.geometry, capMat(p.mesh, plane, kindOf(p))); cap.raycast = () => {}; cap.renderOrder = 3; p.mesh.add(cap); SLICES.push({cap});
