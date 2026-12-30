@@ -331,6 +331,30 @@ Making it anew (Python with numpy, scipy, scikit-image; `BRAIN_WORK` = a folder 
 Then raise `?v=` of what changed in `brain-sim/index.html` (`brain.mpk` stands there three times: preload, loader, and `brain.bin` as the way out). `map.mjs --check` says whether the map still fits; if it does not, the
 page notices and works it out itself (1 to 2 s slower).
 
+### The inside (brainin.webp, brainin.bin, tools/brain/inside.py)
+
+The cut faces are painted from a real brain: the 7 Tesla scan of a human brain at 100 µm (Edlow et al. 2019, OpenNeuro ds002179, CC0), in its 0.5 mm copy in
+MNI space, with the FreeSurfer labels of the MNI152NLin2009cAsym template (TemplateFlow) to tell the parts apart. `inside.py` does it all (about 2.5 minutes):
+
+| step | what | where it shows |
+| --- | --- | --- |
+| fit | the scan's brain is fitted to the model part by part (cerebrum, cerebellum, brainstem: three affine fits blended over 4 mm), 2.4 to 2.8 mm mean surface distance | `inside_affine.json` |
+| levels | brightness evened out (local median), fluid, white and gray levels by Otsu on the scan itself; stored as 0 = fluid, 0.63 = white, 1 = gray | `brainin.json` |
+| slice look | every tissue voxel that touches fluid or the outside is cortex; each sulcus is thinned to its middle sheet (a real slice shows a cleft, not a pool); the ventricles are painted as white matter and the page draws its own ventricles as dark holes, so they can swell and shrink with the case | `brainin.webp`: 188 slices of 148 x 178 mm as tiles, 16 per row |
+| shapes | ventricles (dark voxels inside the label), deep nuclei, corpus callosum, hippocampi and amygdalae from the labels; smoothed, 500 to 2,400 triangles each; the aqueduct is a tube between the third and fourth ventricle; 33 landmarks (nuclei of the midbrain, commissures, foramen of Monro...) | `brainin.bin` (gzip): 20 shapes and a `marks` entry |
+
+In the page: `brainin.bin` is read at start (`BRAIN_IN`); `ventMesh()` and `deepMesh()` take the real shape when there is one (`inGeo`, `userData.real`), and the hand-placed
+small parts settle on the landmarks (`settle()` in `structs.js`, `DEEPDY` in `index.html`; the bleed sites in `ICHSITE` follow the real nuclei). The face shader in `cutreal.js`
+(`volAt`, `scanCol`) reads `brainin.webp` as a 3D texture; it is fetched 2.5 s after start or at the first cut (`?inside=0` turns it off). Mass effect: `DF()` is tabulated on a
+16 x 20 x 20 grid whenever it changes (`dspFill`) and the face samples the scan where the tissue came from, so the ventricles on the face move with the model.
+The pie wedge gets faces on both planes (`secTwo()`: the stencil copies are clipped by both planes, the second face keeps the stencil and is drawn first), and the midline (medial view) is
+painted too. The scan-to-model mapping mirrors one axis: `inside.py` turns every face so the shapes face outward (watertight, positive volume).
+
+    BRAIN_WORK=/tmp/brain-work BRAIN_MRI=/tmp/mri OUT=. python3 -I tools/brain/inside.py      # needs $BRAIN_WORK/f.npz from fields.py and the scan files in $BRAIN_MRI
+
+Scan files (in `$BRAIN_MRI`): `flash_mni_500.nii.gz` (OpenNeuro ds002179, `derivatives/.../Synthesized_FLASH25_in_MNI_v2_500um.nii.gz`) and the TemplateFlow files
+`tpl-MNI152NLin2009cAsym_res-01_{desc-brain_mask,seg-aseg_dseg}.nii.gz`. Then raise `brainin.bin?v=` in `index.html` and `brainin.webp?v=` in `cutreal.js`.
+
 ## The heart (heart3d.js, heart/valves3d.js, tools/heart/)
 
 The model in `heart/heart.bin` is built from the original scan of BodyParts3D by `tools/heart/run.sh` (about 6 minutes; the order of the steps and what

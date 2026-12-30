@@ -28,7 +28,13 @@ const ZONE=()=>mat(0xffc24d,{transparent:true,opacity:0.34,depthWrite:false,emis
 const WM=()=>mat(0xd9b3c4,{transparent:true,opacity:0.3,depthWrite:false});
 const BONE=()=>mat(0xd9ccb0,{roughness:0.8});
 const ADDED=[];
-function add(geo,material,name,info,grp,cat,opt){const m=new THREE.Mesh(geo,material);m.userData={name,info,added:true};
+/* the deep shapes now come from a real scan (brainin.bin) and lie lower than the drawn ones did; its landmarks (tools/brain/inside.py) place the small parts among them */
+const MK=(typeof BRAIN_IN!=='undefined'&&BRAIN_IN&&BRAIN_IN.marks)||null;const DDY=MK&&MK.thalamus?MK.thalamus[1]+0.10:0;
+const MOVES=[[/subthalamic/,'STN'],[/red nucleus/,'RN'],[/substantia nigra/,'SN'],[/locus coeruleus/,'LC'],[/^Hypothalamus/,'HYP'],[/^Anterior commissure/,'AC'],[/^Posterior commissure/,'PC'],[/^Interthalamic/,'MI'],[/accumbens/,'NAcc'],[/habenula/,'HB'],[/medial geniculate/,'MGN'],[/foramen of Monro/,'MON'],[/claustrum/,'CLA'],[/corona radiata/,'CR'],[/centrum semiovale/,'CS'],[/^Choroid plexus of the third/,'CP3']];
+function settle(geo,name){if(!MK)return;let key=null;for(const[re,k]of MOVES)if(re.test(name)){key=k;break}
+ if(key){const side=/^Left /.test(name)?'_L':/^Right /.test(name)?'_R':'';const p=MK[key+side]||MK[key];if(!p)return;geo.computeBoundingBox();const c=geo.boundingBox.getCenter(W(0,0,0));geo.translate(p[0]-c.x,p[1]-c.y,p[2]-c.z);return}
+ if(/external capsule|extreme capsule/.test(name)&&DDY)geo.translate(0,DDY,0)}
+function add(geo,material,name,info,grp,cat,opt){settle(geo,name);const m=new THREE.Mesh(geo,material);m.userData={name,info,added:true};
  if(opt&&opt.renderOrder)m.renderOrder=opt.renderOrder;grp.add(m);PICK.push(m);ADDED.push(m);
  try{meshEntry(m,cat,Object.assign({inner:true},opt&&opt.x||{}))}catch(e){}
  const e=XE[XE.length-1];if(e&&e.name===name){e.r=Math.max(e.r,3.2);e.lay=grp===G.cis?'cis':grp===G.zone?'zone':grp===G.deep?'deep':null;e.bsIn=!!(opt&&opt.bsIn)}
