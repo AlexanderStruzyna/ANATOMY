@@ -24,7 +24,7 @@ const joint = (G, o) => { const {ctx} = G, T = G.TAU, cx = 380, gap = 26 - o.thi
   const inGap = (x, y) => Math.abs(x - cx) < 235 ? [x, 300 + (y - 300) * (gap * .3) / 100, 1] : [x, y, 0];
   return {cx, gap, cap, inGap}; };
 
-S.push({id: 'oa-joint', sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 'Osteoarthritis: a joint wears faster than it can repair', zin: 'bone-remodel', zout: null,
+S.push({id: 'oa-joint', unc: 'NSAID doses', sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 'Osteoarthritis: a joint wears faster than it can repair', zin: 'bone-remodel', zout: null,
   kw: /osteoarthrit|\boa\b|arthrit|cartilage|degenerat|wear|joint replacement|arthroplasty|spur|osteophyte|meniscus|nsaid/i,
   src: [['American College of Rheumatology osteoarthritis guideline, 2019', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11488261/'], ['Joint lining in osteoarthritis, review 2017', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5289060/']],
   steps: [
@@ -42,7 +42,7 @@ S.push({id: 'oa-joint', sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 'Os
     const mm = (5 - t * 4.2).toFixed(1); G.readout(765, 270, 225, [['Joint space ' + mm + ' mm', mm < 2.5 ? '#ff7a6a' : '#5fe08a'], ['Pain ' + Math.round(G.on(2) * 5 + inf * 3 + imp * .5) + '/10', G.on(2) > .4 ? '#ffb03a' : '#5fe08a'], ['White cells in fluid ' + (inf > .4 ? 'under 2,000' : 'under 200'), '#cfdbe4']], 14);
   }});
 
-S.push({id: 'septic-joint', src: [['NIH DailyMed drug label: ceftriaxone', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186']], sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 'Infected joint: why hours matter', zin: 'bone-remodel', zout: null,
+S.push({id: 'septic-joint', unc: 'vancomycin dose', src: [['NIH DailyMed drug label: ceftriaxone', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186']], sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 'Infected joint: why hours matter', zin: 'bone-remodel', zout: null,
   kw: /septic|infect|osteomyel|abscess|pus|arthrocent|joint aspirat|washout|staph|gonococ|prosthetic joint|antibiotic/i,
  
   steps: [

@@ -1,6 +1,12 @@
 Sources of the insertion cutaways and close-ups: code | name shown | PubMed or PMC number. Then scene: codes.
 Only list a source that was opened, and that supports a fact in the text (doses, sites, depths, pressures, checks). Put in with cutwords.mjs / words.mjs.
 
+cap19 | American Thoracic Society and IDSA guideline on pneumonia, 2019 | PMC6812437
+cdiff24 | Review of the treatment of C. difficile infection, 2024 | PMC10852128
+sbpalb24 | Review of albumin in cirrhosis | PMC11643133
+varix16 | Review of bleeding from varices in cirrhosis | PMC4851858
+dmcalcitonin | NIH DailyMed drug label: calcitonin | DM26caf31f-7f7c-48a8-a1ac-35d2ceefda2b
+dmlanreotide | NIH DailyMed drug label: lanreotide | DMe240b3b9-7a07-46b5-bacc-04e915d4ebd4
 # NIH DailyMed drug labels, opened 2026-12-30 for the dose check of the longer side texts (deeper/check/)
 dmtenectepla | NIH DailyMed drug label: tenecteplase | DMe647640d-c395-4b4b-a0be-1162f9c21d84
 dmlorazepam | NIH DailyMed drug label: lorazepam | DM5140798d-8571-41fb-84a4-e182aac3f64c
@@ -387,7 +393,7 @@ lungs:vent-alarm: resp thorac26
 lungs:vent-wake: padis25 sbt24 dmmidazolam
 lungs:alv-ards: ards24 alveoli18 proseva13
 lungs:bronchospasm: asth24 asthvent
-lungs:pneumonia: capecod23 dmceftriaxon
+lungs:pneumonia: capecod23 dmceftriaxon cap19
 lungs:pulm-htn: stellar23
 heart:myo-ap: antiarr
 heart:mi-cell: wavefront acsau25 dmticagrelor dmprasugrel dmclopidogre
@@ -458,7 +464,7 @@ blood:myeloma: myeloma24
 blood:mpn: cytopv13
 digestive:parietal: parietal20 ppi22 ppi25
 digestive:villus: diarrhea18 nutr22 refeed20
-digestive:portal-htn: var23 ascites21 dmceftriaxon
+digestive:portal-htn: var23 ascites21 dmceftriaxon sbpalb24 varix16
 digestive:pancreatitis: pancr24 waterfall22
 digestive:ulcer-bleed: ugib21 ugib26 rbc23
 digestive:ammonia: enceph17 rifax10
@@ -466,7 +472,7 @@ digestive:apap: apap23 paracoch18
 digestive:gallstone: wseschol20 bilestone19
 digestive:sbo: wsessbo18
 digestive:ischaemia: wsesami17 wsesami22
-digestive:cdiff: cdiff21 cdiff24
+digestive:cdiff: cdiff21 cdiff24 cdiff24
 digestive:ibd: uc25 crohn25 asuc21
 digestive:appendicitis: wsesapp20 appac18
 digestive:nec: nec24
@@ -511,3 +517,6 @@ nervous-system:dysreflexia: dmlabetalol
 nervous-system:spastic: dmbaclofen
 renal:graft-reject: dmantithymoc
 renal:iga-neph: dmbudesonide dmsparsentan
+
+endocrine:pth-cal: dmcalcitonin
+endocrine:gh-axis: dmlanreotide
