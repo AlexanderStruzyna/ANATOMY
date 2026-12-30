@@ -17,6 +17,7 @@ export function passes(eng, x, qrs, qt) {
   const kindV = b => b.biv ? 'biv' : b.pace || b.tcp ? 'rva' : b.wide ? b.tdp ? ['lv', 'rvot', 'rva', 'low'][Math.floor(b.q * 7.3) & 3] : b.u === 'pvc' || x.id === 'pvc' || f.src === 'rvot' || m.rvot ? 'rvot' : b.u === 'wpw' ? 'wpw' : b.u === 'rvp' ? 'rva' : b.esc || f.esc || K === 'chb' ? 'low' : 'lv' : m.delta || b.pre ? 'wpw' : m.lbbb ? 'lbbb' : m.rbbb || b.rb ? 'rbbb' : 'his';
   let was = null;   // the last beat of the ventricles
   for (const b of L) {
+    if (b.shock) { const t = b.spike; put('A', {t, w:0.02, map:'all'}); put('V', {t, w:0.02, map:'allv'}); for (const k of ['atr', 'bach', 'fast', 'slow', 'node', 'his', 'lbb', 'rbb']) put(k, {a:t, d:0.012, apd:0.34}); continue; }   // a shock switches on every cell in the same moment
     const q = b.q, map = q != null ? kindV(b) : '', own = !b.wide || b.pre;   // own: this beat came down the wiring
     if (q != null) { put('V', {t:q, w:b.tdp ? 0.2 : qrs(b), map}); if (own) down(q, map); }
     const loop = b.loop || K === 'svt' && b.p == null && own;

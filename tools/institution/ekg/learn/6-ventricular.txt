@@ -1,0 +1,84 @@
+// Ventricular tachycardia, and the timed shock that ends it. The pages of the lesson skill-cardiovert use these steps too.
+
+=== vt
+## A circle around a scar | four | wall*=The circle starts each beat here ; ra=Has its own slow beat ; la=Has its own slow beat
+strip: vt live slow
+Most ventricular tachycardias grow out of a scar, usually from an old heart attack. A scar is not dead all the way through. Between the scar tissue thin bundles of living fibers are left, and they conduct slowly.
+In the hearts of people who were operated on for this rhythm, the wave ran through such bundles at about 25 centimeters a second [scarvt88]. That is slow for a heart.
+Now an early beat arrives. It enters a bundle at one end and creeps through. When it comes out at the other end, the healthy muscle outside is awake again. So the wave runs around the scar, enters the bundle once more, and goes on in a circle.
+Every lap switches on both ventricles. At 180 laps a minute the heart beats 180 times a minute.
+ekg: Wide beats, all alike, one right behind the other. You see hardly any flat line between them.
+why: The sinus node has a brake, the vagus nerve, and it slows down when you rest. A circle in a scar has no such brake. It keeps the same speed until something breaks it.
+
+## Why the beats are wide | left | wall*=Starts here ; sept=Reached late ; lbb=The fast wiring is not used
+strip: vt q q-.12 n+.12 6
+mark: q e QRS
+A normal beat comes down the bundle of His and spreads through the fast fibers on the inside of both ventricles. The whole muscle is switched on in less than a tenth of a second, and the QRS is narrow.
+Here the wave starts inside the muscle. It has to walk from cell to cell, and that is much slower. So it takes longer until the last corner is switched on.
+The time that the wave needs is the width of the QRS. A long way on foot gives a wide QRS.
+ekg: Measure it: more than three small boxes, 0.12 seconds or more.
+why: Treat a wide and fast rhythm as a ventricular tachycardia until you have proved the opposite [va17]. If you are wrong in this direction, little is lost. A drug that is meant for another fast rhythm can make a patient with this one collapse.
+
+## The atria do not know about it | right | sa*=Goes on at its own speed ; node=Met by waves from below ; rv=Beats 180 times
+strip: vt P p-1.1 p+1.3 10
+mark: p > P wave
+The sinus node goes on as if nothing had happened, about 80 times a minute. Its waves run through the atria and down to the AV node. There they meet the waves that come up from the ventricles, and both die.
+So two rhythms run side by side: a slow one above, a fast one below.
+Sometimes the atria squeeze while the valves below them are shut. The blood cannot go down, so it is thrown back into the veins of the neck, and you see a strong jump there. It does not come with every beat.
+ekg: The P waves hide in the wide beats. Now and then one makes a small bump where the other beats have none.
+why: If you find P waves that have nothing to do with the QRS complexes, the rhythm comes from the ventricles. No other fast and wide rhythm does this so clearly.
+
+## Little time to fill | four | lv=Pushes out little ; la=Does not help to fill it
+strip: vt live half pulse
+At 180 beats a minute one beat lasts a third of a second. The ventricle has almost no time to open and take in blood before it must squeeze again.
+Two more things make it worse. The atria do not help with the filling, because they beat at the wrong moments. And the wave walks through the muscle, so one wall is already relaxing while the other one still squeezes.
+All three together: each beat pushes out little blood, and the pressure falls.
+ekg: Look at the red line under the strip. Every beat makes only a small wave of pressure.
+why: The heart itself needs blood too, and it gets most of it while it rests between two beats. A fast rhythm takes away this rest. That is why the pump grows weaker from minute to minute.
+
+## First question: is there a pulse? | four | lv=Squeezes, or only shivers
+strip: vt live real pulse
+The strip tells you how the electricity runs. It does not tell you whether blood moves. The same wide and fast strip can belong to a person who talks to you and to a person who is dead unless you act now.
+So the first step is always with your hands: talk to the person, and feel for a pulse at the neck or in the groin for no longer than ten seconds [bls25].
+- <b>A pulse, and the person is unstable</b> (low pressure, confused, gray and cold, chest pain, water in the lungs): a shock that is timed on the R wave [als25].
+- <b>A pulse, and the person is stable:</b> a 12-lead EKG first, and there is time for a medicine.
+- <b>No pulse:</b> this is a cardiac arrest. Chest compressions and a shock without timing, at once [als25].
+ekg: Nothing on this strip answers the question.
+why: Without a pulse every second counts, and the search for the right moment of a beat only costs time. With a pulse the timing protects the person, because a shock at the wrong moment can take the pulse away.
+
+## The shock switches on every cell at once | four | ra=All cells fire together ; lv=All cells fire together
+strip: syncvt z:s-1.1 r1:q+.7 13
+mark: z:s > Shock ; z:s r1:p Pause
+Current runs from one pad to the other, straight through the chest. It does not have to walk from cell to cell. It reaches nearly all muscle cells in the same moment and makes them fire.
+Watch the heart: everything lights up together, and then everything is asleep together. The wave of the circle runs into sleeping cells on all sides. It finds nobody who can answer, and it dies.
+Then the heart is quiet. The first place that wakes up and fires by itself takes the lead again. In most hearts this is the sinus node.
+ekg: At the shock the line jumps off the paper. Then it is flat for a moment, and the first P wave appears.
+why: The shock does not start the heart. It stops everything at once and gives the sinus node the chance to be first again. That is why a pause after a shock is expected, and why the first beats can be slow.
+
+## The moment that must be avoided | four | lv=Half awake, half asleep
+strip: nsr q q-.3 n 9 near
+mark: q-.02 e =Fire here ; t-.07 t+.07 =Never here
+Look at the T wave. While it is written, the ventricles recover, and not all cells are equally fast. Some are awake again, and their neighbors are still asleep.
+A shock that falls into this moment starts new waves in the cells that are awake. The waves run around the islands of sleeping cells, break into pieces and turn into ventricular fibrillation: many small waves, and no pulse.
+Specialists use this on purpose when they test an implanted defibrillator. In 26 people a weak shock of about 20 J on the T wave, given while a pacemaker drove the heart, started ventricular fibrillation in 69 of 78 tries [tshock97].
+With <b>SYNC</b> on, the machine looks for the R wave and fires right on it. At this moment all cells of the ventricles are being switched on anyway, so none is left that could start a new wave.
+ekg: The R wave is the safe place. The T wave, about a third of a second later, is the dangerous one.
+why: The machine is only as good as its eyes. If the T wave is taller than the R wave, or if the beats change their shape all the time, it can take the T wave for the R wave. Two people went into ventricular fibrillation in this way [tsync18]. Therefore check with your own eyes that every marker sits on a QRS.
+
+## After the shock: first the electricity, then the pulse | four | lv=Squeezes again, with a pulse
+strip: syncvt z:s-.3 r4:q+.75 13 pulse
+mark: r2:q r2:q+.2 =QRS, then the pulse ; r4:q r4:q+.2 =QRS, then the pulse
+A normal strip after the shock is good news, but it is only half of the news. It shows that the wiring works again. Whether the muscle squeezes, and whether blood moves, it cannot show.
+So look at two things at the same time. Watch the screen, and feel for the pulse at the neck or in the groin. <b>Each QRS must bring one beat of the pulse.</b> Then measure the blood pressure.
+The pulse comes a little later than the QRS, because the muscle first has to build up pressure and the wave then travels to your finger.
+ekg: Compare the two lines. Behind every QRS the red line rises.
+why: Electricity gives the order, and the muscle has to carry it out. After minutes with too little blood the muscle may be too weak to do that.
+
+## A rhythm on the screen, and no pulse | four | lv=Gets the order, but does not squeeze ; his=The wave comes down as always
+strip: nopulse z:s-.3 e6:q+.5 13 pulse
+mark: e2:q > QRS ; e4:q > QRS
+This is the same shock and the same strip as before. But look at the heart and at the red line. The yellow wave runs through the muscle, and the muscle stands still. The pressure is flat.
+This is called pulseless electrical activity, PEA for short: there is electricity, but no pulse. It is a cardiac arrest. Start chest compressions at once, give epinephrine, and look for the reason. Another shock does not help, because the electricity is already in order [pea26].
+How often do screen and heart disagree? In 793 people with a cardiac arrest, ultrasound showed in 22 of 100 checks a heart that stood still although the screen showed an organized rhythm [peaecho21].
+ekg: Nothing on the strip warns you. P, QRS, T, all in place.
+why: Fingers can be wrong too. With an arterial line as the judge, they were right in only 54 of 100 pulse checks during resuscitation, and an ultrasound probe on the artery in 95 of 100 [doppler22]. If you are not sure within ten seconds, act as if there were no pulse.

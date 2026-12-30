@@ -5,13 +5,13 @@
 // ekglearn.js + ekgsteps.js (the steps of Learn), ekgstory.js (how a rhythm starts and stops), ekg3d.js (the see-through heart with marks, where the cut heart cannot be drawn).
 // Opens from the 📈 EKG tab or ?ekg=<rhythm id>.
 import {Engine, EXTRA} from './rhythm.js?v=806';
-import {EKG, BY, GROUPS, LEVEL, STEPS, misread} from './ekgrhythms.js?v=806';
+import {EKG, BY, GROUPS, LEVEL, STEPS, misread} from './ekgrhythms.js?v=808';
 import * as H3 from './ekg3d.js?v=806';
-import * as ES from './ekgstage.js?v=806';
-import * as EL from './ekglearn.js?v=806';
-import {story} from './ekgstory.js?v=806';
-import {clock, trace as charge} from './ekgnode.js?v=806';
-import {twelve, twelveAt} from './ekg12.js?v=806';
+import * as ES from './ekgstage.js?v=807';
+import * as EL from './ekglearn.js?v=807';
+import {story} from './ekgstory.js?v=807';
+import {clock, trace as charge} from './ekgnode.js?v=807';
+import {twelve, twelveAt} from './ekg12.js?v=808';
 import {phasesOf, ODD} from './ekgphase.js?v=800';
 
 const $ = s => document.querySelector(s);
@@ -148,7 +148,7 @@ function describe(b) {
   if (rr) out.push(`${s2(rr)} since the last QRS.`);
   out.push(b.stroke > 0.6 ? 'Full squeeze.' : b.stroke > 0 ? 'Weak squeeze: little time to fill.' : 'No squeeze and no pulse.'); return out.join(' ');
 }
-const tagOf = b => b.ect || b.esc || (b.pace ? b.q == null ? '' : 'Paced' : b.q == null && b.spike != null ? cur.id === 'undersense' ? 'Mistimed spike' : 'No capture' : cur.id === 'pac' && b.pv ? 'PAC' : cur.id === 'pvc' && b.wide ? 'PVC' : b.q == null && b.p != null && ['mob1', 'mob2', 'avb21', 'hgavb'].includes(cur.id) ? 'Dropped' : '');
+const tagOf = b => b.shock ? 'Shock' : b.ect || b.esc || (b.pace ? b.q == null ? '' : 'Paced' : b.q == null && b.spike != null ? cur.id === 'undersense' ? 'Mistimed spike' : 'No capture' : cur.id === 'pac' && b.pv ? 'PAC' : cur.id === 'pvc' && b.wide ? 'PVC' : b.q == null && b.p != null && ['mob1', 'mob2', 'avb21', 'hgavb'].includes(cur.id) ? 'Dropped' : '');
 let asking = false;   // a question is about this strip: the caption does not give the number away
 const perMin = d => Math.round(60 / Math.max(d, 0.05)), CALT = {crr:['R to R', d => `: ${perMin(d)} beats a minute. The thin lines march the same gap along the strip.`], cpp:['P to P', d => `: the atria at ${perMin(d)} a minute. The thin lines march the same gap along the strip.`], cpr:['PR interval', () => ', from the start of the P wave to the start of the QRS. Normal: 0.12 to 0.20 s.'], cqrs:['QRS width', () => '. Normal: under 0.12 s, three small boxes.'], cqt:['QT interval', () => ', from the start of the QRS to the end of the T wave. Normal: less than half of the R to R gap.']};
 // a question about a distance: what the student does with the lines, and how to read the number
@@ -167,6 +167,7 @@ function caption() {
   if (opt.cal && cal.a != null && cal.k) { const d = Math.abs(cal.b - cal.a), [n, say] = CALT[cal.k]; capEl.append(el('b', {}, `${n} ${d.toFixed(2)} s`), ` = ${/rr|pp/.test(cal.k) ? box(d) : (d / 0.04).toFixed(1).replace('.0', '') + ' small boxes'}${say(d)}`); return; }
   if (opt.cal && cal.a != null) { const d = Math.abs(cal.b - cal.a); capEl.append(el('b', {}, `${Math.round(d * 1000)} ms`), ` = ${(d / 0.04).toFixed(1)} small boxes, ${box(d)}. As an R to R gap: ${Math.round(60 / Math.max(d, 0.05))} a minute. The thin lines march the same gap along the strip.`); return; }
   if (frozen && !sel && at.includes('-still')) { capEl.append('The strip stands still. Tap a beat, and the heart plays it slowly.'); return; }
+  if (!frozen && innerWidth < 700 && document.documentElement.classList.contains('gd')) { capEl.append(`${mystery ? 'Read the strip and watch the heart.' : 'Tap a beat, and the heart plays it slowly.'}${paceOf(cur) < 1 && $('#ekspd')?.value !== '1' ? ' All of this runs in slow motion.' : ''}`); return; }   // on a phone every line of words takes away from the strip
   if (!frozen) { const v = paceOf(cur), say = v < 1 && $('#ekspd')?.value !== '1' ? mystery ? ' This strip runs in slow motion.' : ` This heart beats fast, so it runs in slow motion here. Choose "Real time" to see its true speed.` : ''; capEl.append((mystery ? 'Read the strip and watch the heart. Tap any beat to replay it slowly.' : 'Tap any beat to freeze it and replay it slowly on the heart. Drag along the strip to move through time.') + say); return; }
   if (phase) { if (asking) { capEl.append('Look just in front of the QRS, inside the T wave and between the beats.'); return; } const f = phase === 'x' ? [ODD[cur.id][0], '', '', ODD[cur.id][1]] : phasesOf(cur.id)[phase]; capEl.append(el('b', {}, f[0] + '. '), f[3]); return; }
   if (sel) { const l = events(), i = l.indexOf(sel); capEl.append(el('b', {}, i >= 0 ? `Beat ${i + 1} of ${l.length}: ` : 'This beat: '), mystery && !hintOn ? 'watch the atria, then the ventricles.' : describe(sel)); }
@@ -177,33 +178,42 @@ function caption() {
 const buf = {dt:0.004, N:2700, k1:null, gen:-1, L:{II:new Float32Array(2700), V1:new Float32Array(2700), art:new Float32Array(2700)}};
 function fill() {
   const {dt, N} = buf, k = Math.floor(eng.t / dt); if (buf.gen !== eng.gen || buf.k1 == null || k - buf.k1 > N || k < buf.k1) buf.k1 = k - N;
-  for (let j = buf.k1 + 1; j <= k; j++) { const t = j * dt, i = ((j % N) + N) % N; buf.L.II[i] = eng.ecg(t, 'II'); buf.L.V1[i] = eng.ecg(t, 'V1'); buf.L.art[i] = eng.art(t); }
+  const zap = eng.beats.filter(b => b.shock).map(b => b.spike), jump = (v, t) => { for (const z of zap) { const x = t - z; if (x > 0 && x < 2.5) v = (x < 0.05 ? 3.2 * Math.sin(x / 0.05 * Math.PI) : 0) + v * Math.min(1, x / 1.2) + 0.9 * Math.exp(-x / 0.3); } return v; };   // a shock: the line jumps off the paper and needs a second to come back
+  for (let j = buf.k1 + 1; j <= k; j++) { const t = j * dt, i = ((j % N) + N) % N; buf.L.II[i] = jump(eng.ecg(t, 'II'), t); buf.L.V1[i] = jump(eng.ecg(t, 'V1'), t); buf.L.art[i] = eng.art(t); }
   buf.k1 = k; buf.gen = eng.gen;
 }
 // what a step points at on its strip: a distance between two moments, or one moment. M: {a, z, t: words}
 let marksAt = [], slower = 1;
+// where the words of a step stand: row 0 at the bottom, row 1 above it
+function words(S) {
+  const {c, w, t0, mm} = S, X = t => (t - t0) * 25 * mm, f = w < 520 ? 12.5 : 14; c.font = `700 ${f}px system-ui,sans-serif`; const rows = [-99, -99], put = [];
+  for (const m of marksAt) { const a = X(m.a), z = m.z == null ? a : X(m.z), mid = (a + z) / 2, tw = c.measureText(m.t).width + 12; if (z < 0 || a > w) continue; let x = Math.max(tw / 2 + 2, Math.min(w - tw / 2 - 2, mid)), r = rows[0] < x - tw / 2 ? 0 : rows[1] < x - tw / 2 ? 1 : -1; if (r < 0) { x = rows[0] + tw / 2 + 2; r = 0; } rows[r] = x + tw / 2 + 4; put.push([m, a, z, x, r, tw]); }
+  return {put, two:rows[1] > 0};
+}
 function pointOut(S, y1) {
-  const {c, w, t0, mm} = S, X = t => (t - t0) * 25 * mm, tight = w < 520, f = tight ? 12.5 : 14; c.font = `700 ${f}px system-ui,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; const rows = [-99, -99];
-  for (const m of marksAt) { const a = X(m.a), z = m.z == null ? a : X(m.z), mid = (a + z) / 2, tw = c.measureText(m.t).width + 12; if (z < 0 || a > w) continue; let x = Math.max(tw / 2 + 2, Math.min(w - tw / 2 - 2, mid)), r = rows[0] < x - tw / 2 ? 0 : rows[1] < x - tw / 2 ? 1 : -1; if (r < 0) { x = rows[0] + tw / 2 + 2; r = 0; } rows[r] = x + tw / 2 + 4; const ty = y1 - 11 - r * 21, by = y1 - 27 - (rows[1] > 0 || r ? 21 : 0);
+  const {c} = S, {put, two} = words(S); c.textAlign = 'center'; c.textBaseline = 'middle';
+  for (const [m, a, z, x, r, tw] of put) { const ty = y1 - 11 - r * 21, by = y1 - 27 - (two ? 21 : 0);
     c.strokeStyle = '#ffe14a'; c.lineWidth = 2; c.beginPath(); if (m.z != null) { c.moveTo(a, by - 7); c.lineTo(a, by + 5); c.moveTo(a, by); c.lineTo(z, by); c.moveTo(z, by - 7); c.lineTo(z, by + 5); } else { c.moveTo(a, ty - 9); c.lineTo(a, by - 20); c.moveTo(a - 4, by - 14); c.lineTo(a, by - 21); c.lineTo(a + 4, by - 14); } c.stroke();
     c.fillStyle = 'rgba(28,24,4,.93)'; c.beginPath(); c.roundRect(x - tw / 2, ty - 10, tw, 20, 6); c.fill(); c.fillStyle = '#ffe98a'; c.fillText(m.t, x, ty + 0.5); }
 }
 let mag = 1;   // 2 = magnified paper, for measuring one beat (lessons)
-const mmOf = w => { const long = w < 520 && GAP.includes(cur.id); return Math.max(long ? 2.3 : 2.9, Math.min(5.2, w / (25 * (long ? 6.2 : w < 520 ? 4.6 : 7)))) * mag; };   // a phone: smaller paper where a whole pause has to fit
+const mmOf = w => { const long = w < 520 && (GAP.includes(cur.id) || SHOCK.includes(cur.r)); return Math.max(long ? 2.3 : 2.9, Math.min(5.2, w / (25 * (long ? 6.2 : w < 520 ? 4.6 : 7)))) * mag; };   // a phone: smaller paper where a whole pause has to fit
 const win = () => Math.min(10.4, (W || 700) / (25 * mmOf(W || 700)));
 const tAt = e => { const r = cv.getBoundingClientRect(); return eng.t - win() + (e.clientX - r.left) / r.width * win(); };
 function paper(c, w, h, mm) { c.fillStyle = '#0e1318'; c.fillRect(0, 0, w, h); for (const [s, col] of [[1, 'rgba(255,110,110,.075)'], [5, 'rgba(255,95,95,.24)']]) { c.strokeStyle = col; c.lineWidth = 1; c.beginPath(); for (let x = 0; x < w; x += mm * s) { c.moveTo(x, 0); c.lineTo(x, h); } for (let y = 0; y < h; y += mm * s) { c.moveTo(0, y); c.lineTo(w, y); } c.stroke(); } }
 // everything drawn over the paper, shared by the live strip and the still comparison strips. S: {ctx, w, mm, t0, t1, E, x}
 function marksOn(S, y0, y1) {
   const {c, t0, t1, E} = S, X = t => (t - t0) * 25 * S.mm, font = Math.max(11, Math.min(13, S.mm * 2.7));
-  c.font = `700 ${font}px system-ui,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'top'; let last = {p:-99, q:-99, t:-99};
+  c.font = `700 ${font}px system-ui,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'top'; const words = [], order = E.beats.some(b => b.tcp || b.tspk) ? {q:0, t:1, p:2} : {q:0, p:1, t:2};   // under a pacer the T wave is what counts
   const af = ['af', 'vf', 'asys'].includes(E.kind), qt = (() => { const rr = 60 / Math.max(E.hr, 30); return Math.min(0.48, 0.4 * Math.sqrt(rr)); })();
   const band = (a, b, col) => { c.fillStyle = col + '1f'; c.fillRect(X(a), y0, Math.max(1, X(b) - X(a)), y1 - y0); };
-  const txt = (s, t, k) => { const x = X(t), w = c.measureText(s).width; if (x < 4 || x > S.w - 4 || Object.values(last).some(v => Math.abs(v - x) < w / 2 + 9)) return; c.fillStyle = COL[k]; c.fillText(s, x, y0 + 3); last[k] = x; };
+  const txt = (s, t, k) => { const x = X(t); if (x > 4 && x < S.w - 4) words.push([order[k], x, c.measureText(s).width, s, k]); };
   const L = E.beats.filter(b => !b.mute && (b.q ?? b.p ?? 0) > t0 - 0.8 && (b.p ?? b.q ?? 1e9) < t1).sort((a, b) => (a.p ?? a.q) - (b.p ?? b.q));
   if (E.mods.sine || E.kind === 'tdp' || E.kind === 'pmvt' || af && E.kind !== 'af') return;
-  for (const b of L) { if (b.q != null) { band(b.q - 0.005, b.q + S.qw(b), COL.q); txt('QRS', b.q + 0.045, 'q'); } if (b.p != null) { band(b.p - 0.01, b.p + 0.11, COL.p); txt('P', b.p + 0.05, 'p'); } if (b.q != null && b.p != null && b.q - b.p > 0.13) band(b.p + 0.11, b.q - 0.005, COL.pr); }
-  if (60 / Math.max(E.hr, 30) > 0.52 && E.kind !== 'flutter') for (const b of L) if (b.q != null) { const tc = b.q + (b.wide ? qt * 0.95 : qt * 0.78); band(tc - 0.09, tc + 0.1, COL.t); txt('T', tc, 't'); }
+  const Q = L.filter(b => b.q != null), zap = E.beats.filter(b => b.shock).map(b => b.spike), crowd = b => zap.some(z => z > b.q && z < b.q + 0.5) || Q.some(c => c.q > b.q + 0.05 && c.q < b.q + 0.42), under = b => b.q == null && Q.some(c => c.wide && b.p > c.q - 0.1 && b.p < c.q + 0.34 && crowd(c));
+  for (const b of L) { if (b.q != null) { band(b.q - 0.005, b.q + S.qw(b), COL.q); if (!zap.some(z => Math.abs(z - b.q) < 0.12)) txt('QRS', b.q + 0.045, 'q'); } if (b.p != null && !under(b)) { band(b.p - 0.01, b.p + 0.11, COL.p); txt('P', b.p + 0.05, 'p'); } if (b.q != null && b.p != null && b.q - b.p > 0.13) band(b.p + 0.11, b.q - 0.005, COL.pr); }
+  if (60 / Math.max(E.hr, 30) > 0.52 && E.kind !== 'flutter') for (const b of L) if (b.q != null && !crowd(b)) { const tc = b.q + (b.wide ? qt * 0.95 : qt * 0.78); band(tc - 0.09, tc + 0.1, COL.t); txt('T', tc, 't'); }
+  const taken = []; for (const [, x, w, s, k] of words.sort((a, b) => a[0] - b[0])) { if (taken.some(([u, v]) => Math.abs(u - x) < (v + w) / 2 + 4)) continue; taken.push([x, w]); c.fillStyle = COL[k]; c.fillText(s, x, y0 + 3); }
 }
 function ladder(S, h) {
   const {c, t0, t1, E} = S, X = t => (t - t0) * 25 * S.mm, a0 = 3, a1 = h * 0.33, v0 = h * 0.67, v1 = h - 3, K = E.kind;
@@ -233,9 +243,9 @@ function measures(S, y) {
     const s = b - a > 92 ? `${d.toFixed(2)} s = ${Math.round(60 / d)}/min` : b - a > 34 ? d.toFixed(2) : ''; if (s && b - Math.max(a, 0) > c.measureText(s).width + 6) { const w = c.measureText(s).width + 6; c.fillStyle = '#0e1318'; c.fillRect(m - w / 2, y - 8, w, 16); c.fillStyle = '#fff'; c.fillText(s, m, y); } }
   let lx = -99; for (const b of q) { if (E.kind === 'tdp' || E.kind === 'pmvt') break; const x = X(b.q), s = (b.p != null ? 'PR ' + b.pr.toFixed(2) + '  ' : '') + 'QRS ' + S.qw(b).toFixed(2); if (x - lx < c.measureText(s).width + 14) continue; lx = x; c.fillStyle = '#cfe3ee'; if (x > 30 && x < S.w - 40) c.fillText(s, x, y + 14); }
 }
-function tags(S, y) {
+function tags(S, y, busy = []) {
   const {c, t0, t1, E} = S, X = t => (t - t0) * 25 * S.mm; c.font = '700 12px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; let lx = -99;
-  for (const b of E.beats) { if (b.mute) continue; const t = b.q ?? b.p ?? b.spike; if (t == null || t < t0 || t > t1) continue; const s = tagOf(b); if (!s) continue; const w = c.measureText(s).width + 10, x = Math.max(w / 2 + 2, Math.min(S.w - w / 2 - 2, X(t + 0.06))); if (x - lx < w + 4) continue; lx = x; c.fillStyle = '#3a2a08e6'; c.beginPath(); c.roundRect(x - w / 2, y - 9, w, 18, 6); c.fill(); c.fillStyle = '#ffd76a'; c.fillText(s, x, y); }
+  for (const b of E.beats) { if (b.mute) continue; const t = b.q ?? b.p ?? b.spike; if (t == null || t < t0 || t > t1) continue; const s = tagOf(b); if (!s) continue; const w = c.measureText(s).width + 10, x = Math.max(w / 2 + 2, Math.min(S.w - w / 2 - 2, X(t + 0.06))); if (x - lx < w + 4 || busy.some(p => Math.abs(p[3] - x) < (p[5] + w) / 2 + 2)) continue; lx = x; c.fillStyle = '#3a2a08e6'; c.beginPath(); c.roundRect(x - w / 2, y - 9, w, 18, 6); c.fill(); c.fillStyle = '#ffd76a'; c.fillText(s, x, y); }
 }
 function draw() {
   if (!on) return; requestAnimationFrame(draw);
@@ -254,8 +264,9 @@ function draw() {
   const mv = Math.min(mm * 10, lh * (mag > 1 ? 0.46 : 0.36));
   c.save(); c.beginPath(); c.rect(0, lad, w, eh); c.clip(); trace('II', lad + lh * 0.62, mv, '#eaf4f7', 1.9); if (two) trace('V1', lad + lh * 1.5, mv, '#eaf4f7', 1.9); c.restore();
   c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '700 13px system-ui,sans-serif'; c.fillStyle = '#9fe3f2'; c.fillText('II', 6, lad + lh * 0.62 + 18); if (two) c.fillText('V1', 6, lad + lh * 1.5 + 18);
-  if (show('lab') && !LX) tags(S, lad + eh - (show('meas') ? 34 : 12)); if (show('meas')) measures(S, lad + eh - 23); if (marksAt.length && !opt.cal) pointOut(S, lad + eh);
-  if (art) { const y = h - art; c.fillStyle = '#0b0f13'; c.fillRect(0, y, w, art); c.save(); c.beginPath(); c.rect(0, y, w, art); c.clip(); if (++artN % 12 === 1) { let a = 1e9, z = -1e9; const B = buf.L.art, {dt, N} = buf; for (let j = Math.ceil(t0 / dt); j <= buf.k1; j += 3) { const v = B[((j % N) + N) % N]; if (v < a) a = v; if (v > z) z = v; } artR = [a, z]; }
+  if (show('lab') && !LX) tags(S, lad + eh - (show('meas') ? 34 : 12), marksAt.length && !opt.cal ? words(S).put.filter(p => !p[4]) : []); if (show('meas')) measures(S, lad + eh - 23); if (marksAt.length && !opt.cal) pointOut(S, lad + eh);
+  if (art) { const y = h - art; c.fillStyle = '#0b0f13'; c.fillRect(0, y, w, art); c.save(); c.beginPath(); c.rect(0, y, w, art); c.clip(); if (++artN % 12 === 1) { let a = 1e9, z = -1e9; const B = buf.L.art, {dt, N} = buf, end = replay?.rest ? Math.min(buf.k1, replay.b / dt) : buf.k1, step = replay?.rest ? replay.a : t0, turn = eng.beats.some(b => (b.shock || b.tcp || b.tspk) && (b.spike ?? b.q) > step - 3 && (b.spike ?? b.q) < end * dt);   // a shock or a pacer changes the pressure: the number is that of the last beats
+      for (let j = Math.ceil(Math.max(t0, step, turn ? end * dt - 2.3 : 0) / dt); j <= end; j += 3) { const v = B[((j % N) + N) % N]; if (v < a) a = v; if (v > z) z = v; } artR = [a, z]; }
     const flat = artR[1] - artR[0] < 9, lo = Math.min(20, artR[0] - 6), hi = Math.max(lo + 60, artR[1] + 8), k = (art - 6) / (hi - lo); trace('art', h - 3 + lo * k, k, '#ff6b62', 1.6); c.restore(); c.fillStyle = '#ff8a82'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '600 11.5px system-ui,sans-serif'; const s = flat ? 'Pressure: no pulse' : `Pressure ${Math.round(artR[1])}/${Math.round(artR[0])}`; c.fillStyle = '#0b0f13cc'; c.fillRect(2, y + 1, c.measureText(s).width + 8, 15); c.fillStyle = '#ff8a82'; c.fillText(s, 6, y + 12); }
   if (cell) charge(S, clock(eng, cur), low, cell);
   if (lad) ladder(S, lad);
@@ -330,13 +341,13 @@ function seekPart(st) {
   const far = (b, c) => { const d = beatT(b) - beatT(c); return d < 0 ? -2 * d : d; }, tagged = (g, c) => { let r = null; for (const b of eng.beats) if (b.tag === g && (!r || far(b, c) < far(r, c))) r = b; return r; };   // the nearest beat with this name, rather one behind c than one before it
   const at = (m, c) => { const [g, k] = m.includes(':') ? m.split(':') : ['', m], b = g ? tagged(g, c) : c; return b && !(/^[qetn]/.test(k) && b.q == null) && !(/^[pP]/.test(k) && b.p == null) ? mark(k, b) : null; };
   const l0 = () => eng.beats.filter(b => !b.mute && beatT(b) != null).sort((x, y) => beatT(x) - beatT(y)), is = (b, i, l) => st.b === 'odd' ? oddBeat(b, i, l) : st.b === 'P' ? b.p != null && b.q == null : /^p\d$/.test(st.b) ? b.pv === +st.b[1] : st.b === 'p' ? b.p != null && b.q != null && !b.ect && !b.pv : st.b === 'q' ? b.q != null : b.tag === st.b;
-  for (let n = 0; n < 3000; n++) { const l = l0(); for (let i = 0; i < l.length; i++) { const b = l[i]; if (beatT(b) < eng.t - win() || !is(b, i, l)) continue; const z = at(st.z, b); let a = at(st.a, b); if (a == null || z == null) continue; a = Math.max(a, z - win() + 0.26); const room = Math.max(0.12, (win() - (z - a)) / 2), w = eng.t - z; if (w >= room - 0.02 && w < room + 0.06) return {a, z, b, at:m => at(m, b), tagged:g => tagged(g, b)}; } eng.step(0.02); }
+  for (let n = 0; n < 3000; n++) { const l = l0(); for (let i = 0; i < l.length; i++) { const b = l[i]; if (beatT(b) < eng.t - 11 || !is(b, i, l)) continue; const z = at(st.z, b); let a = at(st.a, b); if (a == null || z == null) continue; a = Math.max(a, z - win() + 0.26); const room = Math.max(0.12, (win() - (z - a)) / 2), w = eng.t - z; if (w >= room - 0.02 && w < room + 0.06) return {a, z, b, at:m => at(m, b), tagged:g => tagged(g, b)}; } eng.step(0.02); }
   return null;
 }
 const cellOn = v => { opt.cell = !!v; document.body.classList.toggle('ekcell', !!v); };   // the charge of the sinus node, under the strip
 /** Shows one step: x is the rhythm that is learned, st the step (ekglearn.js). */
 function showStep(x, st, now) {
-  const X = !st.r || st.r === x.id ? x : BY[st.r] || story(x, st.r), part = st.ph; asking = false; at = ''; mag = 1; grid = null;
+  const X = !st.r || st.r === x.id ? x : BY[st.r] || story(x, st.r), part = st.ph; asking = false; at = ''; mag = st.near ? 2.1 : 1; grid = null;
   opt.lab = true; opt.lad = !!st.lad; opt.meas = !!st.meas; opt.pulse = !!st.pulse; opt.v1 = !!st.v1; cellOn(st.cell); opt.cal = false; marksAt = [];
   if (!mine || cur !== X && !(cur.id === X.id && cur.r === X.r) || mystery) run(X, false, true); else { mystery = false; unfreeze(); }
   heart3(X, false, {view:st.v || ES.viewOf(X), labels:st.l || [], path:st.path ?? (!!X.f?.path || X.f?.loop === 'avrt'), now}); chipText(); phaseRow();
@@ -476,7 +487,7 @@ function start() {
 //   and one thing to hold still: sa p pr q t (a moment of the beat), beat (one beat, replayed slowly), odd (the beat that makes this rhythm, replayed), still (the strip stands, the odd beat is somewhere on it),
 //   crr cpp cpr cqrs cqt (the calipers on that distance; "odd" with crr: on the pause of a strip that has one, or from the beat before an early beat to the early beat)
 let at = '', lesson = false;   // lesson: a lesson shows this strip (institution/live.js) and brings its own words
-const GAP = ['spause', 'saexit', 'sss', 'oversense'], EARLY = ['pac', 'pacnc', 'pjc', 'pvc'], LOST = ['mob1', 'mob2', 'avb21', 'hgavb', 'chb', 'chbn', 'pstand', 'pacnc'];
+const GAP = ['spause', 'saexit', 'sss', 'oversense'], SHOCK = ['syncvt', 'nopulse', 'syncaf', 'slowaf'], EARLY = ['pac', 'pacnc', 'pjc', 'pvc'], LOST = ['mob1', 'mob2', 'avb21', 'hgavb', 'chb', 'chbn', 'pstand', 'pacnc'];
 const gapTo = (b, i, l) => { const p = b.q != null && l.slice(0, i).filter(c => c.q != null).pop(); return p ? b.q - p.q : 0; };
 const oddBeat = (b, i, l) => cur.id === 'pac' ? !!b.pv : cur.id === 'pvc' ? !!b.wide : ['vpacefail', 'undersense'].includes(cur.id) ? b.q == null && b.spike != null : GAP.includes(cur.id) ? gapTo(b, i, l) > 1.5 : ['wap', 'mat'].includes(cur.id) ? b.pv === 1 || b.pv === 2 : LOST.includes(cur.id) ? b.p != null && b.q == null : cur.id === 'preaf' ? b.sw > 0.9 : !!b.ect || !!b.esc;
 // lets the engine run until the wanted beat stands in the middle of the strip, then gives that beat
