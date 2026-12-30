@@ -38,7 +38,7 @@ export const MORE4 = [
   {id:'aef', g:'Aorta', n:'Aortoenteric fistula (herald bleed)', sum:'Small hematemesis in a man with an old aortic graft.',
     story:'71-year-old man (retired bus dispatcher) who had an open aortic tube graft 9 years ago. One episode of bright red hematemesis that stopped by itself; now feels well. Two hours later he vomits a large amount of blood and becomes hypotensive.',
     v:v({hr:124, sbp:82, dbp:46, rr:26, lac:5.2, uop:10, cvp:2}), g2:{hr:96, sbp:102, dbp:60, lac:2.6, uop:30},
-    les:[{t:'aneur', how:'aaa', dir:[0, 0, 1], lop:0.8, v:'desc', u:0.88, len:4, s:1.5}, {t:'bleed', as:'level', of:'Duodenum', fill:1, wall:0.12, v:'desc', u:0.9}],
+    les:[{t:'aneur', how:'aaa', dir:[0, 0, 1], lop:0.8, v:'desc', u:0.88, len:4, s:1.5}, {t:'bleed', as:'level', of:'Duodenum', fill:1, wall:0.3, v:'desc', u:0.9}],
     glob:{perf:0.7, constrict:1, veinFlat:1}, shock:{pale:0.6},
     view:'abdomen', hl:['desc'],
     find:['The graft suture line erodes into the third or fourth part of the duodenum, which lies on the aorta', 'Herald bleed: a smaller bleed that stops, hours to days before an exsanguinating one', 'Fever and back pain if the graft is infected'],

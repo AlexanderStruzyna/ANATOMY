@@ -202,9 +202,9 @@ export function init(el) {
   hookPick();
 }
 function resize() {
-  const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; STENT.PX.value = 2 * Math.tan(camera.fov * Math.PI / 360) / h;
+  const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
   renderer.setSize(w, h, false); camera.aspect = w / h;
-  camera.fov = w / h < 0.8 ? 42 : 32; camera.updateProjectionMatrix();
+  camera.fov = w / h < 0.8 ? 42 : 32; camera.updateProjectionMatrix(); STENT.PX.value = 2 * Math.tan(camera.fov * Math.PI / 360) / h;
 }
 
 // ---------------- loading ----------------
@@ -310,6 +310,10 @@ function swell(ob, X) {
 function openWall(X) {
   const g = X.ob.geo, a = g.attributes.aW; if (!a) return; const si = g.userData.si, k = X.ob.len / (X.ob.n - 1), o = [0, 0]; for (let v = 0; v < (g.userData.own || si.length); v++) { LES.edge(X, si[v] * k, X.h[v], o); a.array[v * 2] = o[0]; a.array[v * 2 + 1] = o[1]; } a.needsUpdate = true;
 }
+// a vessel that goes on from another one carries its picture on: the way along it is counted from where that one ends, and the axis for the way around is the same, if the vessel never runs along it
+const goesOn = ob => { const i = [0, 1].find(i => ob.J[i] && ob.J[i].e === 1 - i && ob.J[i].p.T); return i === undefined ? null : [ob.J[i].p, i]; };
+const run0 = ob => { if (ob.run0 === undefined) { const g = goesOn(ob); ob.run0 = !g ? 0 : g[1] ? run0(g[0]) - (ob.n - 1) * STEP : run0(g[0]) + (g[0].n - 1) * STEP; } return ob.run0; };
+const axisOf = ob => { if (ob.axis === undefined) { const g = goesOn(ob), k = g ? axisOf(g[0]) : -1; if (k >= 0 && ob.T.every(t => Math.abs(t.getComponent(k)) < 0.9)) return ob.axis = k; const W = [0, 0, 0]; for (const t of ob.T) { W[0] += t.x ** 6; W[1] += t.y ** 6; W[2] += t.z ** 6; } ob.axis = W[0] <= W[1] && W[0] <= W[2] ? 0 : W[2] <= W[1] ? 2 : 1; } return ob.axis; };
 function finishVesselGeo(ob, g) {
   const cnt = g.attributes.position.count, si = g.userData.si;
   const aD = new Float32Array(cnt), aK = new Float32Array(cnt).fill(ob.kind === 'a' ? 1 : 0);
@@ -318,8 +322,8 @@ function finishVesselGeo(ob, g) {
   g.setAttribute('aF', new THREE.BufferAttribute(new Float32Array(cnt).fill(1), 1)); g.setAttribute('aH', new THREE.BufferAttribute(new Float32Array(cnt), 1)); g.setAttribute('aG', new THREE.BufferAttribute(new Float32Array(cnt).fill(1), 1));
   g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(cnt * 3), 3));
   // which way the vessel runs at every point, for the fibers and fine vessels in its wall (real3d.js, section 5: the axis it never runs along is the fourth value)
-  const ax = new Int8Array(cnt * 4), aS = new Float32Array(cnt), P = g.attributes.position.array, C = g.attributes.aC.array, W = [0, 0, 0]; for (const t of ob.T) { W[0] += t.x ** 6; W[1] += t.y ** 6; W[2] += t.z ** 6; } const ref = W[0] <= W[1] && W[0] <= W[2] ? 0 : W[2] <= W[1] ? 2 : 1;
-  for (let v = 0, a = 0; v < cnt; v++, a += 3) { const t = ob.T[clamp(Math.round(si[v]), 0, ob.n - 1)]; ax[v * 4] = t.x * 127; ax[v * 4 + 1] = t.y * 127; ax[v * 4 + 2] = t.z * 127; ax[v * 4 + 3] = -42 * (1 + ref); aS[v] = si[v] * STEP + (P[a] - C[a]) * t.x + (P[a + 1] - C[a + 1]) * t.y + (P[a + 2] - C[a + 2]) * t.z; }
+  const ax = new Int8Array(cnt * 4), aS = new Float32Array(cnt), P = g.attributes.position.array, C = g.attributes.aC.array, ref = axisOf(ob), s0 = run0(ob);
+  for (let v = 0, a = 0; v < cnt; v++, a += 3) { const t = ob.T[clamp(Math.round(si[v]), 0, ob.n - 1)]; ax[v * 4] = t.x * 127; ax[v * 4 + 1] = t.y * 127; ax[v * 4 + 2] = t.z * 127; ax[v * 4 + 3] = -42 * (1 + ref); aS[v] = s0 + si[v] * STEP + (P[a] - C[a]) * t.x + (P[a + 1] - C[a + 1]) * t.y + (P[a + 2] - C[a + 2]) * t.z; }
   const sd = g.userData.side; if (sd) { const o = new Float64Array(12); for (let v = g.userData.own; v < cnt; v++) { place(sd[0][sd[1][v]].L, sd[2][v], o); const x = Math.abs(o[3]), y = Math.abs(o[4]), z = Math.abs(o[5]); ax[v * 4] = o[3] * 127; ax[v * 4 + 1] = o[4] * 127; ax[v * 4 + 2] = o[5] * 127; ax[v * 4 + 3] = -42 * (1 + (x <= y && x <= z ? 0 : z <= y ? 2 : 1)); aS[v] = sd[2][v]; } }
   g.setAttribute('r3dAx', new THREE.BufferAttribute(ax, 4, true)); g.setAttribute('aS', new THREE.BufferAttribute(aS, 1));
 }
@@ -359,7 +363,7 @@ function buildBody() {
     root.add(mesh);
   }
 }
-const ORGCOL = {Liver:0x7a2a22, Spleen:0x6b2340, 'Right kidney':0x8a3a2c, 'Left kidney':0x8a3a2c, Stomach:0xd59a8a, Duodenum:0xd9a07c, Jejunum:0xdc9b86, Ileum:0xd8988a,
+const ORGCOL = {Liver:0x7e4840, Spleen:0x6c3848, 'Right kidney':0x804b45, 'Left kidney':0x804b45, Stomach:0xd59a8a, Duodenum:0xd9a07c, Jejunum:0xdc9b86, Ileum:0xd8988a,
   Colon:0xc9a07a, Rectum:0xc48f78, Appendix:0xd0a080, Pancreas:0xe0b48a, Gallbladder:0x5a8a4a, 'Urinary bladder':0xe0bfa0, Esophagus:0xd08b7c};
 
 // ---------------- state: flow, congestion, colours ----------------

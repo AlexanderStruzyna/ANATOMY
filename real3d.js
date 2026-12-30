@@ -344,7 +344,7 @@
   var F_COLOR = '\nvec3 r3nx = vec3( 0.5, 0.5, 0.0 ), r3ny = r3nx, r3nz = r3nx; vec3 r3w = vec3( 0.0 );\n#ifdef R3D_NOT\nvec3 r3dC0 = diffuseColor.rgb; float r3dR0 = roughnessFactor;\n#endif\n' +      // R3D_NOT: a simulator says where a part is something else than its tissue (shorts painted on the skin)
     'if ( opacity > 0.55 ) {\n' +
     '  r3dOn = 1.0;\n' +
-    '  r3w = abs( normalize( vR3dN ) ); r3w *= r3w; r3w *= r3w; r3w.y *= abs( r3dM.w ); r3w /= ( r3w.x + r3w.y + r3w.z + 1e-5 );\n' +
+    '  r3w = abs( normalize( vR3dN ) ); r3w *= r3w; r3w *= r3w; r3w.y *= abs( r3dM.w ); r3w.xz += 1e-5; r3w /= ( r3w.x + r3w.y + r3w.z );\n' +      // (never all zero: where the surface looks along the fibers, a black dot came out)
     '  vec3 r3p = vR3dP * r3dA.x;\n' +
     '  vec3 r3dx = dFdx( r3p ), r3dy = dFdy( r3p ); r3dLd = vR3dL; r3dLe = vR3dE; r3dTt = vR3dT; r3dTa = vR3dA; r3dTb = vR3dB;\n' +
     // R3D_LAID: a simulator knows the course of the fibers itself and works it out at every point (the spiral of the heart muscle). It
