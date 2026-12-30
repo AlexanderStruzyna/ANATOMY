@@ -16,7 +16,7 @@
 //   norm returns {title, story, v:{hr, sbp, dbp, rr, spo2, temp}, signs:[], find:[], mech:'', dx:[], labs:[[name, value]],
 //                 tx:[{n, why, k}], pearl:'', after:{hr, sbp, ...}, text:'all words for matching', heal:true for injuries}
 //   sy (what the 3D view should do) = {k:'wide'|'cause'|'organ'|'find'|'test'|'tx'|'after', i, tx}
-// Load after casewalk.js (classic script): <script src="walkgen.js?v=N" defer></script>
+// Load after casewalk.js (classic script): <script src="walkgen.js?v=782" defer></script>
 (() => {
   if (window.WalkGen) return;
   const W = 1000, H = 600, TAU = Math.PI * 2;
@@ -408,14 +408,24 @@
     } else if (kind === 'nerve') { c.fillStyle = '#060b10'; c.fillRect(60, 120, 880, 360); G.wave(80, 230, 840, 60, u => u > .15 && u < .3 ? Math.sin((u - .15) / .15 * TAU) : 0, '#5fd0ff', 3); G.wave(80, 380, 840, 60 * (1 - .6 * f), u => u > .15 + .15 * f && u < .3 + .15 * f ? Math.sin((u - .15 - .15 * f) / .15 * TAU) : 0, '#ffb04a', 3);
       if (G.lab) { G.text(120, 160, 'Normal nerve', {fs: 15, al: 'left', col: '#5fd0ff'}); G.text(120, 310, 'This patient: smaller and later', {fs: 15, al: 'left', col: '#ffb04a'}); }
     } else { // blood draw into tubes, then the analyzer reading out
-      const cols = ['#c8242c', '#7a3fa0', '#2a7ac8', '#f0c020', '#5a8a5a'], big = (G.fk || 1) > 1.3, sx = big ? 40 : 160, dx = big ? 66 : 90, px = big ? 390 : 640, pw = big ? 580 : 300, rh = big ? 78 : 38, rows = (p.lines || ['Results coming']).slice(0, 4);   // on a phone the tubes move closer together and the results get the room
-      cols.forEach((col, i) => { const x = sx + i * dx, fill = clamp(f * 1.6 - i * .15); c.fillStyle = 'rgba(220,235,245,.25)'; c.fillRect(x, 160, 50, 240); c.fillStyle = col; c.fillRect(x, 160, 50, 30); c.fillStyle = '#8a1018'; c.fillRect(x + 4, 400 - 200 * fill, 42, 200 * fill); });
-      c.fillStyle = '#1c2a36'; c.fillRect(px, 140, pw, big ? 360 : 300); c.fillStyle = '#0a1418'; c.fillRect(px + 20, 160, pw - 40, rh * 4 + 8);
-      rows.forEach((l, i) => G.text(px + 30, 165 + rh * (i + .5), short(l, 60), {fs: 15, al: 'left', col: '#5fe08a', a: G.k(2 + i * .5, 2.6 + i * .5), box: [px + 24, 165 + i * rh, px + pw - 24, 164 + (i + 1) * rh]}));
+      const cols = ['#c8242c', '#7a3fa0', '#2a7ac8', '#e0ac18', '#4f8f5a'], big = (G.fk || 1) > 1.3, sx = big ? 24 : 70, dx = big ? 70 : 92, tw = big ? 50 : 56, px = big ? 390 : 570, pw = big ? 590 : 380, rh = big ? 82 : 62, rows = (p.lines || ['Results coming']).slice(0, 4);   // on a phone the tubes move closer together and the results get the room
+      const grad = (x, y, X, Y, L) => { const g = c.createLinearGradient(x, y, X, Y); L.forEach(([u, q]) => g.addColorStop(u, q)); return g; }, rk = sx + 5 * dx;
+      // the bench, then the tubes in their rack: cap, glass, blood that settles into cells and serum
+      c.fillStyle = '#22323f'; c.fillRect(0, 500, W, 100); c.fillStyle = 'rgba(190,220,240,.14)'; c.fillRect(0, 500, W, 4);
+      c.fillStyle = grad(0, 300, 0, 340, [[0, '#5a6d7d'], [1, '#33434f']]); c.beginPath(); c.roundRect(sx - 14, 282, rk - sx + 8, 22, 6); c.fill();
+      cols.forEach((col, i) => { const x = sx + i * dx, fill = clamp(f * 1.7 - i * .15), top = 118, bot = 484, y = bot - 262 * fill, sep = clamp(f * 2 - 1 - i * .1), tube = () => { c.beginPath(); c.moveTo(x, top + 50); c.lineTo(x, bot - tw / 2); c.arc(x + tw / 2, bot - tw / 2, tw / 2, Math.PI, 0, true); c.lineTo(x + tw, top + 50); c.closePath(); };
+        tube(); c.fillStyle = 'rgba(205,228,242,.2)'; c.fill(); c.save(); tube(); c.clip(); c.fillStyle = grad(x, 0, x + tw, 0, [[0, '#5a0a10'], [.35, '#b01a22'], [1, '#5c0b11']]); c.fillRect(x, y, tw, bot - y); if (i !== 1 && sep > 0) { c.globalAlpha = sep; c.fillStyle = grad(x, 0, x + tw, 0, [[0, '#a8812a'], [.35, '#f0d27a'], [1, '#a37a24']]); c.fillRect(x, y, tw, 120 * sep); } c.globalAlpha = 1; c.fillStyle = 'rgba(244,247,250,.93)'; c.fillRect(x, 348, tw, 74); c.fillStyle = '#2a3440'; for (let j = 0; j < 9; j++) c.fillRect(x + 7 + j * (tw - 14) / 9, 358, j % 3 ? 2 : 4, 34); c.fillStyle = 'rgba(42,52,64,.6)'; c.fillRect(x + 7, 402, tw - 18, 5); c.restore();
+        tube(); c.strokeStyle = 'rgba(225,240,250,.65)'; c.lineWidth = 2.5; c.stroke(); c.fillStyle = 'rgba(255,255,255,.4)'; c.fillRect(x + 7, top + 58, 5, 210); c.fillStyle = grad(x - 5, 0, x + tw + 5, 0, [[0, G.mix(col, '#000000', .45)], [.35, G.mix(col, '#ffffff', .3)], [1, G.mix(col, '#000000', .4)]]); c.beginPath(); c.roundRect(x - 5, top, tw + 10, 58, 9); c.fill(); c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 2; for (let j = 1; j < 7; j++) { c.beginPath(); c.moveTo(x - 5 + j * (tw + 10) / 7, top + 14); c.lineTo(x - 5 + j * (tw + 10) / 7, top + 54); c.stroke(); } });
+      c.fillStyle = grad(0, 300, 0, 340, [[0, '#7b8f9f'], [1, '#46586a']]); c.beginPath(); c.roundRect(sx - 14, 450, rk - sx + 8, 60, 8); c.fill();
+      // the analyzer's screen
+      const ph = rh * Math.max(3, rows.length) + 34; c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 20; c.fillStyle = grad(0, 100, 0, 100 + ph, [[0, '#4a5b69'], [1, '#24313c']]); c.beginPath(); c.roundRect(px, 118, pw, ph, 14); c.fill(); c.restore(); c.fillStyle = '#081116'; c.fillRect(px + 14, 132, pw - 28, ph - 28); c.fillStyle = 'rgba(120,220,170,.08)'; rows.forEach((l, i) => { if (i % 2 === 0) c.fillRect(px + 14, 136 + i * rh, pw - 28, rh); });
+      rows.forEach((l, i) => G.text(px + 30, 136 + rh * (i + .5), short(l, 60), {fs: 17, w: 700, al: 'left', col: '#5fe08a', a: G.k(2 + i * .5, 2.6 + i * .5), box: [px + 24, 137 + i * rh, px + pw - 22, 135 + (i + 1) * rh]}));
     }
     if (G.lab) G.title(p.title || 'The test that confirms it');
   };
 
+  // the tissue round the cell that is shown large: its neighbors, a little darker, and a small vessel with blood along the top or the bottom
+  const near = (G, col, y0, r = 46) => { const c = G.ctx; tis(G, 0, 0, W, H, col, 9); c.fillStyle = 'rgba(16,8,14,.5)'; c.fillRect(0, 0, W, H); if (y0 == null) return; G.tube(0, W, y0, r, {wall: '#b5555f', lum: '#3a1218', wt: 10}); G.flow(22, 3, u => [u * W, y0 + Math.sin(u * 30) * r * .5], .08, (x, y, i) => G.rbc(x, y, 13, G.t + i)); };
   // ---------------------------------------------------------------- treatments that casewalk.js does not already draw
   function T_(k, f) { A['tx_' + k] = f; }
   T_('surgery', (G, p) => { BG(G, '#10262c', '#04090c');
@@ -505,7 +515,7 @@
     if (G.lab) { G.label(500, 214 - 60 * f, f > .4 ? 'Antibodies let go and are cleared' : 'Antibodies on the body’s own cell', 500, 92, {}); G.title(p.title || 'Calming or clearing the immune attack: the harmful antibodies and immune cells are removed, blocked or turned down'); }
   });
   T_('reverse', (G, p) => { BG(G, '#16161c', '#06060a');
-    const f = G.k(.8, 6), c = G.ctx; G.cell(500, 640, 660, 250, {fill: '#c79a92', edge: '#7a4a4a', seed: 3, wob: .012, ny: .1}); G.flow(16, 2, u => [u * W, 110 + Math.sin(u * 22) * 50], .06, (x, y, i) => G.rbc(x, y, 18, i, '#c8242c', .75));
+    const f = G.k(.8, 6), c = G.ctx; near(G, '#94707c', 120, 112); G.cell(500, 640, 660, 250, {fill: '#c79a92', edge: '#7a4a4a', seed: 3, wob: .012, ny: .1}); G.flow(16, 2, u => [u * W, 110 + Math.sin(u * 22) * 50], .06, (x, y, i) => G.rbc(x, y, 18, i, '#c8242c', .75));
     spots(G, 500, 640, 660, 250, 9, -2.42, .212, (i, x, y, a) => { const off = clamp(f * 1.9 - .1 - i * .09); G.recep(x, y, a, 1 - clamp(off * 3), '#8fa8e8', off < .08 ? '#ff6a5a' : null); if (off < .08) return; const px = x + Math.cos(a) * (30 + 190 * off) + 46 * off * Math.sin(i * 2 + G.t * .6), py = y + Math.sin(a) * (30 + 190 * off); c.save(); c.translate(px, py); c.rotate(i + G.t * .2); const cl = clamp(off * 3 - .5); c.globalAlpha = 1; G.mol(0, 0, 12, G.mix('#ff6a5a', '#8a96a4', cl)); if (cl > 0) { c.globalAlpha = cl; for (const [w, col] of [[17, '#0f6f86'], [11, '#48dcf4']]) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.arc(0, 0, 29 + 14 * (1 - cl), .5, TAU - .5); c.stroke(); } } c.restore(); });
     if (G.lab) { G.label(500, 372, 'Receptor free again', 200, 300, {a: G.k(4, 5)}); G.title(p.title || ((p.n || 'The antidote') + ' binds or reverses the drug so its effect wears off')); }
   });
@@ -526,9 +536,9 @@
     if (G.lab) { G.label(130, 500, 'Healthy cells', 170, 566, {}); G.title(p.title || (p.ray ? 'Rays break the DNA of cells that divide too fast: they stop dividing and die' : (p.n || 'The drug') + ': cells that divide too fast stop dividing and die')); }
   });
   T_('insulin', (G, p) => { BG(G, '#151a22', '#06090d');
-    const f = G.k(.8, 6); G.cell(560, 330, 330, 210, {fill: '#c89a8a', edge: '#7a4a3a', org: 8, seed: 5});
-    for (let i = 0; i < 6; i++) { const a = -2.6 + i * .42, x = 560 + Math.cos(a) * 334, y = 330 + Math.sin(a) * 212; G.channel(x, y, {ang: a + Math.PI / 2, col: '#4aa8d8', open: clamp(f * 1.5 - i * .1)}); }
-    G.flow(10, 2, u => [40 + u * 280, 120 + u * 60], .12, (x, y) => G.dot(x, y, 10, '#ffd34a', 10)); G.text(120, 90, 'Insulin', {fs: 16, col: '#ffd34a'});
+    const f = G.k(.8, 6); near(G, '#b07a74', 62, 50); G.cell(560, 350, 330, 200, {fill: '#c89a8a', edge: '#7a4a3a', org: 8, seed: 5});
+    for (let i = 0; i < 6; i++) { const a = -2.6 + i * .42, x = 560 + Math.cos(a) * 334, y = 350 + Math.sin(a) * 202; G.channel(x, y, {ang: a + Math.PI / 2, col: '#4aa8d8', open: clamp(f * 1.5 - i * .1)}); }
+    G.flow(10, 2, u => [40 + u * 280, 78 + u * 150], .12, (x, y) => G.dot(x, y, 10, '#ffd34a', 10)); G.text(120, 210, 'Insulin', {fs: 16, w: 700, col: '#ffd34a'});
     G.swarm(Math.round(30 * (1 - f)) + 6, 4, 60, 380, 200, 180, (x, y) => G.dot(x, y, 7, '#ffffff', 6, .9)); G.swarm(Math.round(26 * f), 7, 400, 260, 300, 140, (x, y) => G.dot(x, y, 7, '#ffffff', 6, .9));
     G.swarm(Math.round(14 * f), 9, 420, 380, 260, 80, (x, y) => G.ion(x, y, 'K', '#b07aff', 9), 6);
     if (G.lab) { G.label(150, 470, 'Glucose in the blood', 260, 560, {}); G.label(700, 400, 'Glucose and potassium move into the cell', 760, 570, {}); G.title(p.title || 'Insulin opens the way for glucose into cells, switches off ketone making, and carries potassium in with it'); }
@@ -591,17 +601,19 @@
     if (G.lab) { G.label(504, 304, f > .6 ? 'The ends meet again' : 'First out to length, then in line', 420, 556, {}); G.title(p.title || 'Reduction: gentle traction pulls the pieces back into line, under pain relief or sedation'); }
   });
   T_('anticoag', (G, p) => { BG(G, '#16141c', '#06060a');
-    const f = G.k(.8, 7), r = 90, cl = 130 * (1 - (p.lysis ? f : f * .15)); G.tube(0, W, 300, r, {wall: '#a8505a', lum: '#3a0e14', wt: 9});
-    G.flow(48, 2, u => [u * W, 300 + Math.sin(u * 35 + 2) * r * .6], .03 + .1 * (p.lysis ? f : .2), (x, y, i) => { if (x > 420 && x < 420 + cl && i % 3) return; G.rbc(x, y, 14, G.t + i); });
-    G.swarm(Math.round(30 * cl / 130), 6, 420, 220, Math.max(10, cl), 160, (x, y) => G.platelet(x, y, 7, 1), 2);
-    G.flow(14, 4, u => [u * 420, 300 + Math.cos(u * 20) * 50], .14, (x, y) => G.dot(x, y, 6, '#40e0ff', 8));
+    const f = G.k(.8, 7), r = 150, cl = 130 * (1 - (p.lysis ? f : f * .15)); tis(G, 0, 0, W, H, '#8a5a5c', 5); G.tube(0, W, 300, r, {wall: '#a8505a', lum: '#3a0e14', wt: 9});
+    G.flow(48, 2, u => [u * W, 300 + Math.sin(u * 35 + 2) * r * .78], .03 + .1 * (p.lysis ? f : .2), (x, y, i) => { if (x > 420 && x < 420 + cl && i % 3) return; G.rbc(x, y, 14, G.t + i); });
+    { const w = 110 + cl, h = 96 + cl * .5, c = G.ctx; if (cl > 6) { c.save(); G.blobPath(470, 450 - h * .5, w, h * .62, 6, .13); c.fillStyle = '#5a1018'; c.fill(); c.clip(); for (let i = 0; i < 46; i++) { const x = 470 + (i * .618 % 1 - .5) * 2 * w, y = 450 - (i * .377 % 1) * h * 1.2; G.rbc(x, y, 14, i); } c.strokeStyle = 'rgba(244,226,190,.62)'; c.lineWidth = 2.6; for (let i = 0; i < 34; i++) { const x = 470 + (i * .618 % 1 - .5) * 2 * w, y = 450 - (i * .753 % 1) * h * 1.2; c.beginPath(); c.moveTo(x - 60, y + 24 * Math.sin(i)); c.quadraticCurveTo(x, y + 30 * Math.cos(i * 2), x + 60, y - 24 * Math.sin(i * 3)); c.stroke(); } c.restore(); G.swarm(Math.round(24 * cl / 130), 6, 470 - w * .8, 450 - h, w * 1.6, h * .9, (x, y) => G.platelet(x, y, 9, 1), 2); } }
+    G.flow(14, 4, u => [u * 460, 270 + Math.cos(u * 20) * 60], .14, (x, y, i) => G.mol(x, y, 11, '#40e0ff', i));
+    if (G.lab) { G.label(470, 400, p.lysis ? 'The drug cuts the fibrin threads' : 'Clot: no new threads are added', 700, 560, {}); G.label(150, 260, 'Drug', 110, 100, {}); }
     if (G.lab) G.title(p.title || (p.lysis ? 'Clot-dissolving drug: plasmin cuts the fibrin and flow returns' : 'Anticoagulant: stops new fibrin forming, so the clot stops growing and the body slowly clears it'));
   });
   T_('electrolyte', (G, p) => { BG(G, '#141a20', '#05080b');
-    const f = G.k(.8, 6), ion = p.ion || 'K'; G.cell(560, 340, 300, 200, {fill: '#c09090', edge: '#7a4a4a', org: 8});
-    G.flow(14, 3, u => [40 + u * 220, 120 + u * 80], .14, (x, y) => G.ion(x, y, ion, ion === 'K' ? '#b07aff' : ion === 'Ca' ? '#e8e8e8' : ion === 'Mg' ? '#7fe0a0' : '#ffd34a', 9));
-    G.swarm(Math.round(6 + 20 * f), 5, 360, 260, 400, 160, (x, y) => G.ion(x, y, ion, ion === 'K' ? '#b07aff' : ion === 'Ca' ? '#e8e8e8' : ion === 'Mg' ? '#7fe0a0' : '#ffd34a', 8), 6);
-    G.bar(900, 120, 34, 200, (p.down ? .9 - .55 * f : .2 + .55 * f), '#5fe08a', ion);
+    const f = G.k(.8, 6), ion = p.ion || 'K', ext = /^(Na|Ca|Cl|HCO)/.test(ion); near(G, '#a87078', 62, 50); G.cell(500, 356, 330, 196, {fill: '#c09090', edge: '#7a4a4a', org: 8});
+    G.flow(16, 3, u => p.down ? [500 + (u * 31 % 1 - .5) * 300 + 330 * u, 240 - 180 * u] : ext ? [u * W, 62 + Math.sin(u * 40) * 22] : u < .45 ? [u / .45 * 330, 62 + Math.sin(u * 40) * 16] : [330 + (u - .45) * 200, 62 + (u - .45) / .55 * 210], .14, (x, y) => G.ion(x, y, ion, ion === 'K' ? '#b07aff' : ion === 'Ca' ? '#e8e8e8' : ion === 'Mg' ? '#7fe0a0' : '#ffd34a', 9));
+    G.swarm(Math.round(p.down ? 26 - 18 * f : 6 + 20 * f), 5, ext ? 20 : 290, ext ? 30 : 270, ext ? 960 : 420, ext ? 64 : 170, (x, y) => G.ion(x, y, ion, ion === 'K' ? '#b07aff' : ion === 'Ca' ? '#e8e8e8' : ion === 'Mg' ? '#7fe0a0' : '#ffd34a', 8), 6);
+    G.bar(905, 170, 36, 230, (p.down ? .9 - .55 * f : .2 + .55 * f), '#5fe08a', ion);
+    if (G.lab) { G.label(p.down ? 640 : 250, p.down ? 180 : 62, p.down ? 'The extra leaves' : 'Given into the blood', p.down ? 700 : 190, 170, {}); G.label(ext ? 700 : 500, ext ? 62 : 420, p.down ? 'Less is left' : ext ? 'The level in the blood returns' : 'The cell fills up again', ext ? 700 : 330, ext ? 170 : 574, {a: G.k(3, 4)}); }
     if (G.lab) G.title(p.title || (p.down ? 'The level is brought down: shifted into cells or removed from the body' : 'The missing mineral is replaced, slowly and with checks, back toward normal'));
   });
   T_('rehab', (G, p) => { BG(G, '#141c20', '#05080a');
@@ -614,17 +626,17 @@
     if (G.lab) { G.label(250, 262, 'The muscle grows and pulls again', 250, 130, {}); G.title(p.title || 'Rehabilitation: guided movement and strengthening bring back motion, strength and function over weeks'); }
   });
   T_('assess', (G, p) => { BG(G, '#111b22', '#05080c');
-    window.CaseWalk && window.CaseWalk.monitor(G, 520, 80, 440, 320, p.v || {hr: 90, rr: 16, spo2: 97, bp: '120/75'});
-    stack(G, (p.items || ['Airway', 'Breathing', 'Circulation', 'Labs drawn']).slice(0, 5).map(t => '✓ ' + t), 436, 17, 88, 588, 12).forEach((b, i) => { const a = G.k(.3 + i * .6, .8 + i * .6), c = G.ctx; c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(20,40,52,.9)'; c.beginPath(); c.roundRect ? c.roundRect(30, b.y, 466, b.bh, 10) : c.rect(30, b.y, 466, b.bh); c.fill(); c.restore(); drawLines(G, b.lines, 46, b.ty, 436, b.fs, '#bff0cf', a, b.n); });
+    const c = G.ctx, ph = (G.fk || 1) > 1.3; c.fillStyle = '#14202a'; c.fillRect(0, 520, W, 80); if (window.CaseWalk && window.CaseWalk.bed) window.CaseWalk.bed(G, 752, 482, .8, Object.assign({posture: 'semi'}, p.v || {hr: 90, rr: 16, spo2: 97})); window.CaseWalk && window.CaseWalk.monitor(G, 548, 34, 424, 262, p.v || {hr: 90, rr: 16, spo2: 97, bp: '120/75'});
+    stack(G, (p.items || ['Airway', 'Breathing', 'Circulation', 'Labs drawn']).slice(0, 5).map(t => '✓ ' + t), 436, 17, ph ? 34 : 88, ph ? 566 : 588, 12).forEach((b, i) => { const a = G.k(.3 + i * .6, .8 + i * .6), c = G.ctx; c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(20,40,52,.9)'; c.beginPath(); c.roundRect ? c.roundRect(30, b.y, 466, b.bh, 10) : c.rect(30, b.y, 466, b.bh); c.fill(); c.restore(); drawLines(G, b.lines, 46, b.ty, 436, b.fs, '#bff0cf', a, b.n); });
     if (G.lab) G.title(p.title || 'First: secure the basics, monitor closely and confirm the diagnosis');
   });
   // a drug that does harm is stopped: it leaves the blood and lets go of the cells
   T_('stop', (G, p) => { BG(G, '#17181f', '#06060a');
-    const f = G.k(1, 7), c = G.ctx; G.tube(0, W, 440, 70, {wall: '#b5555f', lum: '#3a1218', wt: 10}); G.flow(26, 3, u => [u * W, 440 + Math.sin(u * 30) * 34], .08, (x, y, i) => G.rbc(x, y, 13, G.t + i));
+    const f = G.k(1, 7), c = G.ctx; near(G, '#94707c'); G.tube(0, W, 440, 70, {wall: '#b5555f', lum: '#3a1218', wt: 10}); G.flow(26, 3, u => [u * W, 440 + Math.sin(u * 30) * 34], .08, (x, y, i) => G.rbc(x, y, 13, G.t + i));
     G.flow(Math.round(26 * (1 - f)) + 1, 6, u => [u * W, 440 + Math.cos(u * 26) * 44], .08, (x, y) => G.dot(x, y, 8, '#ffb04a', 8));
     G.cell(620, 220, 190, 110, {fill: G.mix('#8a6a78', '#c89a8a', f), edge: '#6a3a4a', org: 6});
     for (let i = 0; i < 6; i++) { const a = .5 + i * .42, x = 620 + Math.cos(a) * 192, y = 220 + Math.sin(a) * 112; G.dot(x, y, 9, '#5a6a7a', 4); const off = clamp(f * 1.5 - i * .12) * 60; if (off < 58) G.dot(x + Math.cos(a) * (12 + off), y + Math.sin(a) * (12 + off), 8, '#ffb04a', 6, 1 - off / 60); }
-    c.save(); c.translate(200, 190); c.fillStyle = 'rgba(210,226,238,.9)'; c.beginPath(); c.roundRect(-52, -70, 104, 128, 14); c.fill(); c.fillStyle = '#e8eef4'; c.fillRect(-40, -92, 80, 24); c.fillStyle = '#ffb04a'; for (let i = 0; i < 9; i++) { c.beginPath(); c.arc(-28 + (i % 3) * 28, 40 - Math.floor(i / 3) * 24, 9, 0, TAU); c.fill(); }
+    c.save(); c.translate(200, 200); c.scale(1.3, 1.3); c.fillStyle = 'rgba(210,226,238,.95)'; c.beginPath(); c.roundRect(-52, -70, 104, 128, 14); c.fill(); c.fillStyle = '#e8eef4'; c.fillRect(-40, -92, 80, 24); c.fillStyle = '#ffb04a'; for (let i = 0; i < 9; i++) { c.beginPath(); c.arc(-28 + (i % 3) * 28, 40 - Math.floor(i / 3) * 24, 9, 0, TAU); c.fill(); }
     c.globalAlpha = G.k(.4, 1.4); c.strokeStyle = '#ff5a4a'; c.lineWidth = 13; c.beginPath(); c.arc(0, -6, 92, 0, TAU); c.moveTo(-64, -70); c.lineTo(64, 58); c.stroke(); c.restore();
     G.bar(900, 100, 34, 200, .9 - .82 * f, '#ffb04a', 'Drug level');
     if (G.lab) G.title(p.title || 'Stopped or held back: the drug leaves the blood, lets go of the cells, and its harm fades');
@@ -660,9 +672,10 @@
   });
   // antibodies given or learned: they catch the germ or the poison
   T_('antibody', (G, p) => { BG(G, '#141a22', '#05080c');
-    const f = G.k(.8, 7), c = G.ctx, Y = (x, y, a, al) => { c.save(); c.globalAlpha = al; c.translate(x, y); c.rotate(a); c.strokeStyle = '#7fe0ff'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 22); c.lineTo(0, 0); c.lineTo(-13, -16); c.moveTo(0, 0); c.lineTo(13, -16); c.stroke(); c.restore(); };
-    for (let k = 0; k < 4; k++) { const x = 230 + k * 180, y = 250 + (k % 2) * 130 + Math.sin(G.t * .7 + k) * 8, R = 46; c.fillStyle = G.mix('#d8503a', '#6a5058', clamp(f * 1.4 - k * .1)); c.beginPath(); c.arc(x, y, R, 0, TAU); c.fill(); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; G.dot(x + Math.cos(a) * (R + 9), y + Math.sin(a) * (R + 9), 6, '#ff9a7a', 3); }
-      for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + .2, on = clamp(f * 1.8 - i * .13 - k * .08), d = R + 34 + 170 * (1 - on); Y(x + Math.cos(a) * d, y + Math.sin(a) * d, a - Math.PI / 2, on); } }
+    const f = G.k(.8, 7), c = G.ctx; tis(G, 0, 0, W, H, '#8a5a5c', 5); G.tube(0, W, 300, 236, {wall: '#a8505a', lum: '#3a0e14', wt: 12}); G.flow(20, 2, u => [u * W, 300 + Math.sin(u * 41) * 200], .03, (x, y, i) => G.rbc(x, y, 17, G.t + i)); const Y = (x, y, a, al) => { c.save(); c.globalAlpha = al; c.translate(x, y); c.rotate(a); c.scale(1.5, 1.5); c.strokeStyle = '#7fe0ff'; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 22); c.lineTo(0, 0); c.lineTo(-13, -16); c.moveTo(0, 0); c.lineTo(13, -16); c.stroke(); c.restore(); };
+    for (let k = 0; k < 4; k++) { const x = 150 + k * 234, y = 215 + (k % 2) * 170 + Math.sin(G.t * .7 + k) * 8, R = 58, col = G.mix('#d8503a', '#6a5058', clamp(f * 1.4 - k * .1)), rg = c.createRadialGradient(x - 18, y - 22, 4, x, y, R); rg.addColorStop(0, G.mix(col, '#ffffff', .45)); rg.addColorStop(.6, col); rg.addColorStop(1, G.mix(col, '#000000', .45)); c.fillStyle = rg; c.beginPath(); c.arc(x, y, R, 0, TAU); c.fill(); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; c.strokeStyle = '#d88a70'; c.lineWidth = 5; c.beginPath(); c.moveTo(x + Math.cos(a) * R, y + Math.sin(a) * R); c.lineTo(x + Math.cos(a) * (R + 13), y + Math.sin(a) * (R + 13)); c.stroke(); G.dot(x + Math.cos(a) * (R + 15), y + Math.sin(a) * (R + 15), 8, '#ff9a7a', 3); }
+      for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + .2, on = clamp(f * 1.8 - i * .13 - k * .08), d = R + 50 + 170 * (1 - on); Y(x + Math.cos(a) * d, y + Math.sin(a) * d, a - Math.PI / 2, on); } }
+    if (G.lab) { G.label(150, 215, 'Germ or poison', 150, 66, {}); G.label(384 + 108 * Math.cos(.2), 385 + 108 * Math.sin(.2), 'Antibody', 640, 566, {a: G.k(3, 4)}); }
     if (G.lab) G.title(p.title || (p.vac ? 'Vaccine: the body learns to make its own antibodies, days before the germ arrives' : 'Antibodies catch the germ or the poison before it can reach the cells'));
   });
   // a tube inside a vessel: it opens a narrow place, or plugs a bleeding one
@@ -680,25 +693,46 @@
     if (G.lab) { G.label(500, 300 - neck, 'The narrow or blocked part is opened from inside', 760, 540, {}); G.title(p.title || (p.n || 'Opened from inside') + ': a tube in the vessel opens the way and the blood runs again'); }
   });
   // the machine that takes the picture (the picture itself is on the page with the tests)
-  T_('scan', (G, p) => { const kd = p.kind || 'ct'; BG(G, '#18222b', '#070b10');
-    const f = G.k(.5, 6), c = G.ctx, person = (x, y, k = 1) => { c.save(); c.translate(x, y); c.scale(k, k); c.fillStyle = '#e0b090'; c.beginPath(); c.arc(-190, -22, 27, 0, TAU); c.fill(); c.fillStyle = '#7fa6c8'; c.beginPath(); c.roundRect(-160, -44, 190, 44, 20); c.fill(); c.fillStyle = '#5f86ab'; c.beginPath(); c.roundRect(10, -36, 200, 36, 16); c.fill(); c.fillStyle = '#e0b090'; c.beginPath(); c.roundRect(-120, -18, 120, 14, 7); c.fill(); c.restore(); };
-    if (kd === 'us') { person(420, 430, 1.35); c.fillStyle = '#d9e2ea'; c.fillRect(130, 430, 640, 26); const x = 300 + 60 * Math.sin(G.t * .7), y = 366; c.fillStyle = '#e8eef4'; c.beginPath(); c.roundRect(x - 13, y - 74, 26, 62, 9); c.fill(); c.fillStyle = '#4a5a6a'; c.fillRect(x - 17, y - 16, 34, 12); c.strokeStyle = '#8a9aa8'; c.lineWidth = 5; c.beginPath(); c.moveTo(x, y - 74); c.bezierCurveTo(x + 20, 190, 560, 250, 700, 220); c.stroke();
-      c.fillStyle = '#0a0f14'; c.beginPath(); c.roundRect(700, 90, 250, 220, 12); c.fill(); c.save(); c.beginPath(); c.moveTo(825, 104); c.arc(825, 104, 190, .95, Math.PI - .95); c.clip(); for (let i = 0; i < 420; i++) { const a = .95 + (i * .618 % 1) * (Math.PI - 1.9), r = 20 + (i * .377 % 1) * 170; c.fillStyle = `rgba(220,230,240,${.12 + .35 * Math.abs(Math.sin(i * 5.1 + Math.floor(G.t * 7)))})`; c.fillRect(825 + Math.cos(a) * r, 104 + Math.sin(a) * r, 5, 2.5); } c.fillStyle = 'rgba(4,8,12,.9)'; c.beginPath(); c.ellipse(825 + 10 * Math.sin(G.t * .7), 210, 38, 26, .2, 0, TAU); c.fill(); c.restore(); }
-    else if (kd === 'eye') { c.fillStyle = '#e0b090'; c.fillRect(0, 60, W, 480); c.fillStyle = '#f4f1ec'; c.beginPath(); c.moveTo(60, 300); c.quadraticCurveTo(290, 110, 520, 300); c.quadraticCurveTo(290, 470, 60, 300); c.fill(); const big = 34 + 34 * f; c.fillStyle = '#6a8a4a'; c.beginPath(); c.arc(290, 296, 92, 0, TAU); c.fill(); c.fillStyle = '#0a0c10'; c.beginPath(); c.arc(290, 296, big, 0, TAU); c.fill(); G.glow(290, 296, 26 + 20 * f, '#ff9a5a', .8 * f);
+  // the scan room from above: the patient slides through the scanner (or lies under the X-ray tube or the ultrasound probe) and the picture builds up on the screen
+  const SPOT = {head: -226, neck: -188, chest: -130, heart: -130, liver: -82, gb: -76, spleen: -78, kidney: -52, adrenal: -60, pancreas: -64, abd: -40, bowel: -24, pelvis: 26, hip: 24, spine: -56, limb: 130};
+  T_('scan', (G, p) => { const kd = p.kind || 'ct'; BG(G, '#1b2833', '#080d12');
+    const f = G.k(.5, 6), c = G.ctx;
+    if (kd === 'eye') { c.fillStyle = '#e0b090'; c.fillRect(0, 60, W, 480); c.fillStyle = '#f4f1ec'; c.beginPath(); c.moveTo(60, 300); c.quadraticCurveTo(290, 110, 520, 300); c.quadraticCurveTo(290, 470, 60, 300); c.fill(); const big = 34 + 34 * f; c.fillStyle = '#6a8a4a'; c.beginPath(); c.arc(290, 296, 92, 0, TAU); c.fill(); c.fillStyle = '#0a0c10'; c.beginPath(); c.arc(290, 296, big, 0, TAU); c.fill(); G.glow(290, 296, 26 + 20 * f, '#ff9a5a', .8 * f);
       c.save(); c.globalAlpha = .28; c.fillStyle = '#fff3c0'; c.beginPath(); c.moveTo(620, 300); c.lineTo(290, 296 - big); c.lineTo(290, 296 + big); c.fill(); c.restore(); c.fillStyle = '#0a0f14'; c.beginPath(); c.arc(760, 300, 196, 0, TAU); c.fill(); const g = c.createRadialGradient(760, 300, 20, 760, 300, 186); g.addColorStop(0, '#e8783a'); g.addColorStop(1, '#8a2c14'); c.fillStyle = g; c.globalAlpha = f; c.beginPath(); c.arc(760, 300, 184, 0, TAU); c.fill(); c.fillStyle = '#ffe0a0'; c.beginPath(); c.arc(820, 292, 30, 0, TAU); c.fill(); c.lineCap = 'round'; for (const [a, l] of [[-1.9, 150], [-2.5, 170], [2.4, 165], [1.8, 140], [-1.1, 110], [1, 105]]) for (const [cl, w, o] of [['#7a1410', 8, .08], ['#d8402a', 5, -.08]]) { c.strokeStyle = cl; c.lineWidth = w; c.beginPath(); c.moveTo(820, 292); c.quadraticCurveTo(820 + Math.cos(a + o + .35) * l * .6, 292 + Math.sin(a + o + .35) * l * .6, 820 + Math.cos(a + o) * l, 292 + Math.sin(a + o) * l); c.stroke(); } c.globalAlpha = 1;
       if (G.lab) G.label(820, 292, 'Optic nerve head', 900, 560, {}); }
-    else if (kd === 'xray') { person(400, 420, 1.3); c.fillStyle = '#d9e2ea'; c.fillRect(120, 420, 620, 20); c.fillStyle = '#33424f'; c.fillRect(180, 446, 420, 14); c.fillStyle = '#c8d4de'; c.beginPath(); c.roundRect(320, 70, 130, 62, 10); c.fill(); c.fillStyle = '#8a9aa8'; c.fillRect(372, 0, 26, 74); const on = G.k(2, 2.6) * (1 - G.k(4.4, 5)); c.save(); c.globalAlpha = .1 + .35 * on; c.fillStyle = '#9fe0ff'; c.beginPath(); c.moveTo(350, 132); c.lineTo(420, 132); c.lineTo(560, 446); c.lineTo(210, 446); c.fill(); c.restore(); }
-    else { const mr = kd === 'mri', cx = 620, cy = 300; c.fillStyle = mr ? '#dfe6ec' : '#e8edf2'; c.beginPath(); if (mr) c.roundRect(cx - 170, 90, 330, 420, 40); else c.arc(cx, cy, 215, 0, TAU); c.fill(); c.fillStyle = '#0b1218'; c.beginPath(); c.ellipse(cx, cy, mr ? 92 : 104, mr ? 92 : 104, 0, 0, TAU); c.fill();
-      if (!mr) { const a = G.t * 2.4; c.strokeStyle = '#5fd0ff'; c.lineWidth = 12; c.beginPath(); c.arc(cx, cy, 126, a, a + .5); c.stroke(); c.beginPath(); c.arc(cx, cy, 126, a + Math.PI - .4, a + Math.PI + .9); c.stroke(); c.save(); c.globalAlpha = .18; c.fillStyle = '#8fe0ff'; c.beginPath(); c.moveTo(cx + Math.cos(a + .25) * 120, cy + Math.sin(a + .25) * 120); c.arc(cx, cy, 120, a + Math.PI - .4, a + Math.PI + .9); c.fill(); c.restore(); }
-      else for (let i = 0; i < 4; i++) { c.strokeStyle = `rgba(120,200,255,${.35 * (1 - ((G.t * .5 + i / 4) % 1))})`; c.lineWidth = 4; c.beginPath(); c.arc(cx, cy, 96 + 70 * ((G.t * .5 + i / 4) % 1), 0, TAU); c.stroke(); }
-      const x = 250 + 250 * f; c.fillStyle = '#c3cfda'; c.fillRect(x - 330, 372, 600, 20); c.fillStyle = '#44586a'; c.fillRect(160, 392, 60, 160); c.save(); c.beginPath(); c.rect(0, 0, cx + 100, H); c.clip(); person(x, 374, 1.05); c.restore(); c.fillStyle = mr ? '#dfe6ec' : '#e8edf2'; }
+    else { const mr = kd === 'mri', us = kd === 'us', xr = kd === 'xray', reg = p.reg || 'abd', ty = 318, k = 1.18;
+      // floor tiles, then the table with its pad and pillow
+      c.strokeStyle = 'rgba(150,180,200,.09)'; c.lineWidth = 2; for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(i * 78, 0); c.lineTo(i * 78, H); c.moveTo(0, i * 78); c.lineTo(620, i * 78); c.stroke(); }
+      const go = us || xr ? 0 : Math.min(1, f * 1.5), iso = 318, at = SPOT[reg] ?? -40, x0 = us || xr ? 318 : iso - at * k * go - (1 - go) * -70 - (1 - go) * at * k, bx = us || xr ? 306 : 70 + (iso - at * k) * .0 + x0, cx = us || xr ? 330 : x0;
+      const slab = (x, y, w, h, r, a, b) => { const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, a); g.addColorStop(.5, b); g.addColorStop(1, a); c.fillStyle = g; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
+      c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 24; c.shadowOffsetY = 8; slab(cx - 330, ty - 118, 660, 236, 26, '#6f7f8d', '#a9b7c3'); c.restore(); slab(cx - 318, ty - 104, 636, 208, 22, '#26384a', '#3c546b'); slab(cx - 326, ty - 62, 96, 124, 26, '#c9d4dd', '#f3f7fa');
+      const P = G.man(cx, ty, k, {rot: -Math.PI / 2, wide: .1, legs: .1, skin: '246,196,170'});
+      const [sx, sy] = P(reg === 'limb' ? 26 : reg === 'liver' || reg === 'gb' ? -18 : reg === 'spleen' ? 26 : 0, at);
+      if (us) { // gel, the probe with its cable, the fan of sound
+        const mx = sx + 16 * Math.sin(G.t * .8), my = sy + 10 * Math.sin(G.t * 1.1); c.fillStyle = 'rgba(150,215,255,.45)'; G.blobPath(sx, sy, 58, 40, 3, .16); c.fill(); for (let i = 0; i < 3; i++) { const u = (G.t * .7 + i / 3) % 1; c.strokeStyle = `rgba(150,225,255,${.7 * (1 - u)})`; c.lineWidth = 3; c.beginPath(); c.ellipse(mx, my, 18 + 52 * u, 14 + 40 * u, 0, 0, TAU); c.stroke(); }
+        c.strokeStyle = '#2a343e'; c.lineWidth = 11; c.lineCap = 'round'; c.beginPath(); c.moveTo(mx + 12, my - 60); c.bezierCurveTo(mx + 70, my - 190, 520, 120, 660, 90); c.stroke(); c.save(); c.translate(mx, my); c.rotate(.2); slab(-17, -78, 34, 62, 12, '#aebbc6', '#f4f8fb'); slab(-25, -26, 50, 32, 9, '#566674', '#8b9cab'); c.restore(); }
+      else if (xr) { // the lit field of the X-ray tube with its cross
+        const w = reg === 'limb' || reg === 'neck' ? 76 : 116, fl = Math.max(0, Math.sin(clamp((G.lt - 2) / .5) * Math.PI)); c.fillStyle = `rgba(255,240,170,${.2 + .5 * fl})`; c.fillRect(sx - w, sy - w, 2 * w, 2 * w); c.strokeStyle = '#ffe88a'; c.lineWidth = 3; c.strokeRect(sx - w, sy - w, 2 * w, 2 * w); c.lineWidth = 2; c.beginPath(); c.moveTo(sx - w, sy); c.lineTo(sx + w, sy); c.moveTo(sx, sy - w); c.lineTo(sx, sy + w); c.stroke();
+        slab(sx - 26, 0, 52, 96, 8, '#5d6d7b', '#a7b6c3'); c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 14; slab(sx - 62, 74, 124, 74, 14, '#b7c4cf', '#f2f6f9'); c.restore(); G.dot(sx, 111, 15, fl > .2 ? '#fff6c0' : '#33424f', fl > .2 ? 24 : 0); }
+      else { // the ring over the table: the patient goes in under it
+        const gw = mr ? 250 : 132, gx = iso - gw / 2; c.save(); c.globalAlpha = mr ? .8 : .84; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 26; const g = c.createLinearGradient(gx, 0, gx + gw, 0); for (const [u, q] of [[0, '#8e9dab'], [.16, '#e4ebf1'], [.5, '#ffffff'], [.84, '#dfe7ee'], [1, '#8796a4']]) g.addColorStop(u, q); c.fillStyle = g; c.beginPath(); c.roundRect(gx, 22, gw, 556, 34); c.fill(); c.restore();
+        // see-through window where the patient lies in the ring
+        c.save(); c.beginPath(); c.roundRect(gx + 14, ty - 122, gw - 28, 244, 18); c.clip(); c.fillStyle = '#0b131b'; c.fillRect(gx, ty - 130, gw, 260); slab(cx - 318, ty - 104, 636, 208, 22, '#1d2d3c', '#2c4054'); G.man(cx, ty, k, {rot: -Math.PI / 2, wide: .1, legs: .1, skin: '246,196,170'}); c.restore(); c.strokeStyle = 'rgba(60,80,98,.8)'; c.lineWidth = 3; c.beginPath(); c.roundRect(gx + 14, ty - 122, gw - 28, 244, 18); c.stroke();
+        if (mr) for (let i = 0; i < 5; i++) { const u = (G.t * .55 + i / 5) % 1; c.strokeStyle = `rgba(120,200,255,${.6 * (1 - u)})`; c.lineWidth = 4; c.beginPath(); c.ellipse(iso, ty, 14 + 96 * u, 20 + 96 * u, 0, 0, TAU); c.stroke(); }
+        else { const y = ty + 108 * Math.sin(G.t * 5); c.save(); c.globalCompositeOperation = 'lighter'; const q = c.createLinearGradient(iso - 16, 0, iso + 16, 0); q.addColorStop(0, 'rgba(90,200,255,0)'); q.addColorStop(.5, 'rgba(140,225,255,.75)'); q.addColorStop(1, 'rgba(90,200,255,0)'); c.fillStyle = q; c.fillRect(iso - 16, ty - 118, 32, 236); c.restore(); G.dot(iso, y, 9, '#d8f6ff', 22); }
+        c.fillStyle = '#27506a'; c.beginPath(); c.roundRect(iso - 34, 46, 68, 34, 8); c.fill(); G.dot(iso - 14, 63, 6, '#5fe08a', 8); G.dot(iso + 14, 63, 6, f < .9 ? '#ffb04a' : '#5fe08a', 8); }
+      // the screen
+      const S = 330, X = 652, Y = 96, sh = us ? clamp(f * 3) : xr ? clamp((f - .28) * 6) : clamp(f * 1.6 - .5); c.save(); c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 22; slab(X - 14, Y - 14, S + 28, S + 28, 14, '#1b242d', '#33414e'); c.restore(); slab(X + S / 2 - 26, Y + S + 14, 52, 60, 4, '#2a3641', '#4a5a68'); slab(X + S / 2 - 96, Y + S + 66, 192, 18, 9, '#2a3641', '#56677a'); c.fillStyle = '#000'; c.fillRect(X, Y, S, S);
+      let I = null; try { I = window.WalkScan && window.WalkScan.img(kd, reg, p.fnd || '', p.part); } catch (e) {}
+      G.later(() => { const c = G.ctx; if (I && I.cv && sh > 0) { c.save(); c.beginPath(); c.rect(X, Y, S, us || xr ? S : S * sh); c.clip(); c.globalAlpha = us || xr ? sh : 1; c.imageSmoothingQuality = 'high'; const z = us ? 1 + .012 * Math.sin(G.t * 1.4) : 1; c.drawImage(I.cv, X + (1 - z) * S / 2, Y, S * z, S); c.restore(); } if (!us && !xr && sh > 0 && sh < 1) { c.fillStyle = 'rgba(95,208,255,.85)'; c.fillRect(X, Y + S * sh - 2, S, 3); } });
+      if (G.lab) G.text(X + S / 2, Y + S + 122, {ct: 'CT', mri: 'MRI', us: 'Ultrasound', xray: 'X-ray'}[kd] + (sh >= 1 ? ': the picture is ready' : ': the picture builds up'), {fs: 15, col: '#cfe6f2'}); }
     if (G.lab) G.title(p.title || p.n || 'The scan');
   });
   // less water in: the watered-down blood gets its salt back
   T_('restrict', (G, p) => { BG(G, '#13202a', '#05080c');
-    const f = G.k(.8, 7), c = G.ctx, x = 190; c.fillStyle = 'rgba(200,226,240,.18)'; c.strokeStyle = '#cfe2ee'; c.lineWidth = 6; c.beginPath(); c.moveTo(x - 80, 130); c.lineTo(x - 62, 440); c.lineTo(x + 62, 440); c.lineTo(x + 80, 130); c.fill(); c.stroke();
+    const f = G.k(.8, 7), c = G.ctx, x = 190; c.save(); c.beginPath(); c.rect(360, 0, W, H); c.clip(); tis(G, 360, 0, W - 360, H, '#8a5a5c', 5); c.restore(); c.fillStyle = '#22333f'; c.fillRect(0, 440, 360, 160); c.fillStyle = 'rgba(200,226,240,.18)'; c.strokeStyle = '#cfe2ee'; c.lineWidth = 6; c.beginPath(); c.moveTo(x - 80, 130); c.lineTo(x - 62, 440); c.lineTo(x + 62, 440); c.lineTo(x + 80, 130); c.fill(); c.stroke();
     const lv = 170 + 170 * f; c.fillStyle = 'rgba(90,170,230,.75)'; c.beginPath(); c.moveTo(x - 80 + (lv - 130) * .058 + 5, lv); c.lineTo(x - 59, 436); c.lineTo(x + 59, 436); c.lineTo(x + 80 - (lv - 130) * .058 - 5, lv); c.fill(); c.strokeStyle = '#ffd34a'; c.setLineDash([12, 8]); c.beginPath(); c.moveTo(x - 100, 340); c.lineTo(x + 100, 340); c.stroke(); c.setLineDash([]);
-    G.tube(360, W, 320, 110 - 26 * f, {wall: '#b5555f', lum: '#3a1218', wt: 12}); G.flow(18, 2, u => [360 + u * 640, 320 + Math.sin(u * 24) * 60], .07, (px, y, i) => G.rbc(px, y, 14, G.t + i)); G.swarm(16, 4, 380, 250, 540, 140, (px, y) => G.ion(px, y, 'Na', '#ffd34a', 9)); G.swarm(Math.round(46 * (1 - .75 * f)), 9, 370, 240, 560, 160, (px, y) => G.dot(px, y, 6, '#7fc8ff', 3, .7));
+    G.tube(360, W, 320, 170 - 40 * f, {wall: '#b5555f', lum: '#3a1218', wt: 12}); G.flow(18, 2, u => [360 + u * 640, 320 + Math.sin(u * 24) * 96], .07, (px, y, i) => G.rbc(px, y, 14, G.t + i)); G.swarm(18, 4, 380, 220, 580, 200, (px, y) => G.ion(px, y, 'Na', '#ffd34a', 9)); G.swarm(Math.round(46 * (1 - .75 * f)), 9, 370, 210, 600, 220, (px, y) => G.dot(px, y, 6, '#7fc8ff', 3, .7));
     if (G.lab) { G.label(x, 340, 'Limit for the day', x + 20, 520, {}); G.title(p.title || 'Fluid restriction: less water in than out, so the sodium in the blood rises slowly'); }
   });
   // blue light under the skin
@@ -826,7 +860,7 @@
     if (k === 'bloodlet') p.title = short(t.n, 60) + ': blood is taken off, so there are fewer cells, or less iron, in the body';
     if (k === 'restrict' || k === 'drain' && !/catheter|nephrostomy|stent/i.test(t.n)) p.title = short(t.n, 110);
     if (/^pelvic binder/i.test(t.n)) p.title = 'Pelvic binder: the open ring closes, and there is less room for blood to collect';
-    if (k === 'scan') { p.kind = scanKind(t.n); p.title = short(t.n, 110); }
+    if (k === 'scan') { p.kind = scanKind(t.n); p.title = short(t.n, 110); if (window.WalkScan && p.kind !== 'eye') { const w = window.WalkScan.of(ctx.sim, p.kind, t.n, ctx.title || ''); p.reg = w.reg; p.fnd = w.fnd; } }
     if (k === 'lab') { p.title = short(t.n, 110); p.lines = [...t.n.replace(/\([^)]*\)/g, '').split(/,\s*(?:and )?|;\s*| and | plus | \+ /).map(x => x.trim()).filter(x => x && x.length < 34).slice(0, 3), 'Result on its way']; }
     if (k === 'stop') p.title = short(t.n, 90);
     if (k === 'temp') p.cool = /cool/i.test(t.n);
@@ -911,7 +945,7 @@
     if (bed) steps.push({t: 'How the diagnosis is made', lv: 'Tests', anim: 'findings', p: {title: 'Made from the story and the exam', signs: (c.find?.length ? c.find : c.signs).slice(0, 4).map(x => short(x, 240)), labs: []}, li: c.dx.map(x => String(x).replace(/^clinical( diagnosis)?\b[.;]?\s*/i, '')).filter(Boolean).map(x => esc(x[0].toUpperCase() + x.slice(1))), d: 'The story and the exam are enough. A test is added only when something does not fit.', sy: {k: 'test'}});
     else if (c.dx?.length) { const k = testKind(c.dx.join(' ')); steps.push({t: 'Tests that confirm it', lv: 'Tests', anim: 'tests', p: {kind: k, ...(window.WalkScan ? window.WalkScan.of(cfg.sim, k, c.title, c.dx.join(' ')) : {}), lines: labs.slice(0, 4).map(([n, val]) => n + ' ' + val), title: short(c.dx.find(l => testKind(l) === k) || c.dx[0], 180)}, li: c.dx.slice(0, 5).map(esc), sy: {k: 'test'}}); }
     // 7.. treatments
-    const ctx = {dx: c.dx, mon, mt};
+    const ctx = {sim: cfg.sim, title: c.title, dx: c.dx, mon, mt};
     // txfit.js of a simulator: the name and the reason of a shared treatment in the words of this patient ({case: {key: [name, reason]}})
     { const fit = (window.TXFIT || {})[id] || {}; for (const t of c.tx || []) { const f = fit[t.k]; if (f) { if (f[0]) t.n = f[0] + (t.also || ''); if (f[1]) t.why = f[1] + (t.more || ''); } } }
     const seenTx = new Set(); (c.tx || []).filter(t => t.n && !seenTx.has(t.n) && seenTx.add(t.n)).slice(0, 7).forEach((t, i) => steps.push(txStep(t, i, ctx)));
