@@ -10,10 +10,11 @@ const hyp = (x, y, z) => Math.sqrt(x * x + y * y + z * z), far = (a, b) => hyp(a
 // a branch stays on its parent. girth: a wall is never equally wide either, and a vein of an arm or leg bulges over each of its valves (v.valve: cm from one to the next)
 const wind = (x, y, z, k) => k === 0 ? 0.060 * Math.sin(1.55 * y + 0.9 * z + 0.4) + 0.034 * Math.sin(3.7 * z - 2.9 * y + 1.7) : k === 1 ? 0.050 * Math.sin(1.35 * x + 1.2 * z + 2.1) + 0.028 * Math.sin(3.3 * x - 2.6 * z + 0.6) : 0.060 * Math.sin(1.7 * y - 0.8 * x + 4.0) + 0.034 * Math.sin(4.1 * y + 2.3 * x + 3.2);
 // not inside the skull: there every vessel lies where it was measured, on the brain and in the grooves of the bone
+// (v.stiff: a vessel that is not bent at all, because the simulator draws it as a mesh of its own and only its course is wanted, vesselkit.js)
 const still = (x, y, z) => clamp((((x + 0.07) / 7.2) ** 2 + ((y - 156.5) / 7.4) ** 2 + ((z - 8.7) / 8.8) ** 2 - 0.85) / 0.35, 0, 1);
 // the middle line read off every 0.12 cm (centripetal Catmull-Rom); a and b are the points before the first and after the last one, so that a vessel goes on without a kink into the next.
 // W: way along it, T: direction, U: a side direction that is carried along without twisting
-function course(P, a, b) {
+function course(P, a, b, stiff) {
   const L = P.length, X = [], Y = [], Z = [], W = [0], q = new Float64Array(12), at = (i, k) => i < 0 ? (a ? a[k] : 2 * P[0][k] - P[1][k]) : i >= L ? (b ? b[k] : 2 * P[L - 1][k] - P[L - 2][k]) : P[i][k];
   for (let i = 0; i < L - 1; i++) {
     let s0 = 0, s1 = 0, s2 = 0; for (let k = 0; k < 3; k++) { s0 += (at(i, k) - at(i - 1, k)) ** 2; s1 += (at(i + 1, k) - at(i, k)) ** 2; s2 += (at(i + 2, k) - at(i + 1, k)) ** 2; }
@@ -24,7 +25,7 @@ function course(P, a, b) {
     }
     for (let j = 0; j < m; j++) { const t = j / m; X.push(q[0] + t * (q[1] + t * (q[2] + t * q[3]))); Y.push(q[4] + t * (q[5] + t * (q[6] + t * q[7]))); Z.push(q[8] + t * (q[9] + t * (q[10] + t * q[11]))); }
   }
-  X.push(P[L - 1][0]); Y.push(P[L - 1][1]); Z.push(P[L - 1][2]); const N = X.length; for (let i = 0; i < N; i++) { const x = X[i], y = Y[i], z = Z[i], f = still(x, y, z); if (!f) continue; X[i] += f * wind(x, y, z, 0); Y[i] += f * wind(x, y, z, 1); Z[i] += f * wind(x, y, z, 2); } for (let i = 1; i < N; i++) W.push(W[i - 1] + Math.max(1e-5, hyp(X[i] - X[i - 1], Y[i] - Y[i - 1], Z[i] - Z[i - 1])));
+  X.push(P[L - 1][0]); Y.push(P[L - 1][1]); Z.push(P[L - 1][2]); const N = X.length; for (let i = 0; i < N; i++) { const x = X[i], y = Y[i], z = Z[i], f = stiff ? 0 : still(x, y, z); if (!f) continue; X[i] += f * wind(x, y, z, 0); Y[i] += f * wind(x, y, z, 1); Z[i] += f * wind(x, y, z, 2); } for (let i = 1; i < N; i++) W.push(W[i - 1] + Math.max(1e-5, hyp(X[i] - X[i - 1], Y[i] - Y[i - 1], Z[i] - Z[i - 1])));
   const T = new Float64Array(N * 3); for (let i = 0; i < N; i++) {
     let x0, y0, z0, x1, y1, z1; if (i) { x0 = X[i - 1]; y0 = Y[i - 1]; z0 = Z[i - 1]; } else if (a) { const f = Math.min(1, 0.12 / (far(a, P[0]) || 1)); x0 = mix(X[0], a[0], f); y0 = mix(Y[0], a[1], f); z0 = mix(Z[0], a[2], f); } else { x0 = X[0]; y0 = Y[0]; z0 = Z[0]; }
     if (i < N - 1) { x1 = X[i + 1]; y1 = Y[i + 1]; z1 = Z[i + 1]; } else if (b) { const f = Math.min(1, 0.12 / (far(b, P[L - 1]) || 1)); x1 = mix(X[i], b[0], f); y1 = mix(Y[i], b[1], f); z1 = mix(Z[i], b[2], f); } else { x1 = X[i]; y1 = Y[i]; z1 = Z[i]; }
@@ -91,7 +92,7 @@ export function plan(list, bold = r => r) {
   for (const v of order) {
     const g = [null, null]; for (const i of [0, 1]) { const j = v.J[i]; if (j && j.e >= 0) { g[i] = beside(j.p, j.e); continue; } const K = v.kin[i]; if (!K.length) continue; const t = tip(v, i); if (K.length === 1) { g[i] = beside(K[0], K[0].dir === 'out' ? 0 : 1); continue; }
       const s = [0, 0, 0]; let q = 0, l = 0; for (const c of K) { const b = beside(c, c.dir === 'out' ? 0 : 1), d = far(b, t) || 1, r = rEnd(c, c.dir === 'out' ? 0 : 1) ** 2; q += r; l += r * d; for (let k = 0; k < 3; k++) s[k] += (b[k] - t[k]) / d * r; } const n = hyp(s[0], s[1], s[2]) || 1; if (n > 0.3 * q) g[i] = [0, 1, 2].map(k => t[k] + s[k] / n * l / q); }
-    v.L = course(v.C, g[0], g[1]); for (const i of [0, 1]) { const j = v.J[i]; if (j && j.e >= 0 && j.p.kin[j.e].length > 1) lean(v.L, i, j.p.L, j.e, j.p.R[j.e ? j.p.n - 1 : 0]); } measure(v, bold);
+    v.L = course(v.C, g[0], g[1], v.stiff); for (const i of [0, 1]) { const j = v.J[i]; if (j && j.e >= 0 && j.p.kin[j.e].length > 1) lean(v.L, i, j.p.L, j.e, j.p.R[j.e ? j.p.n - 1 : 0]); } measure(v, bold);
   }
   for (const v of order) {                       // at a fork the branches start in the direction of the trunk
     for (const i of [0, 1]) { const j = v.J[i]; if (!j || j.e < 0) continue; const L = v.L, H = j.p.L, a = j.e ? (H.N - 1) * 3 : 0, R = j.R = j.p.R[j.e ? j.p.n - 1 : 0], fl = (j.e === 1) === (i === 0) ? 1 : -1; j.many = j.p.kin[j.e].length > 1;
