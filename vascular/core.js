@@ -49,7 +49,7 @@ export const get = () => ({renderer, scene, camera, controls, root});
 // ---------------- shared uniforms and materials ----------------
 export const U = {uDim:{value:0}, uT:{value:0}, uHR:{value:72}, uPWV:{value:260}, uAmp:{value:1}, uSkinA:{value:1}, uOver:{value:1}, uMottle:{value:0}, uPale:{value:0}, uFlush:{value:0},
   uSwell:{value:1}, uBeat:{value:0}, uPP:{value:1},
-  uPrD:{value:new THREE.Vector4()}, uPrU:{value:new THREE.Vector4()}, uPrA:{value:new THREE.Vector4()}, uPrC:{value:new THREE.Vector4()}};   // blood under the skull presses the brain in: direction and thickness (+ lens, - crescent), the two half widths, the middle of the brain and its radius there
+  uPrD:{value:new THREE.Vector4(0, 0, 0, 0)}, uPrU:{value:new THREE.Vector4()}, uPrA:{value:new THREE.Vector4()}, uPrC:{value:new THREE.Vector4()}};   // blood under the skull presses the brain in: direction and thickness (+ lens, - crescent), the two half widths, the middle of the brain and its radius there
 const NOISE = `
 float hsh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
 float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
@@ -480,10 +480,10 @@ function paintOrgans() {
 const TERR = {acb:[0.35, 0.65, 1.0], cma:[0.35, 0.65, 1.0], pcb:[0.45, 0.9, 0.5], scb:[0.8, 0.5, 1.0], achor:[0.95, 0.5, 0.6], aca:[0.35, 0.65, 1.0], mca:[1.0, 0.75, 0.25], mcas:[1.0, 0.75, 0.25], mcai:[1.0, 0.6, 0.2], mcb:[1.0, 0.75, 0.25], pca:[0.45, 0.9, 0.5], sca:[0.8, 0.5, 1.0], aica:[0.8, 0.5, 1.0], pica:[0.65, 0.45, 0.95], basilar:[0.8, 0.5, 1.0], vert:[0.65, 0.45, 0.95]};
 function paintBrain() {
   for (const p of S.brain) {
-    const c = p.geo.attributes.color, at = p.attr;
+    const c = p.geo.attributes.color, at = p.attr, tone = /^(White|Corpus|.*[Oo]ptic|Cerebral ped)/.test(p.n) ? [0.84, 0.47, 0.45] : /^Pituitary/.test(p.n) ? [0.74, 0.36, 0.30] : [0.82, 0.33, 0.40];      // clearly pink, the white matter and the nerves a little paler
     for (let i = 0; i < c.count; i++) {
       const ob = S.fed[at[i]]; const f = ob ? minFlow(ob.k) : 1;
-      let col = [0.82, 0.33, 0.40];                       // clearly pink
+      let col = tone;
       if (S.terr && ob) { const t = TERR[ob.k.replace(/\d*_[RL]$/, '')] || TERR.basilar; col = mixc(col, t, 0.7); }
       if (f < 0.6) col = mixc(col, [0.35, 0.22, 0.3], clamp((0.6 - f) / 0.5, 0, 1));
       c.setXYZ(i, col[0], col[1], col[2]);
@@ -530,7 +530,7 @@ function buildLesionMeshes() {
   lesGroup = new THREE.Group(); root.add(lesGroup); const bleeds = S.les.filter(l => l.t === 'bleed' && S.vk[l.v]).map(l => { const V = vPoint(l.v, l.u), size = l.size || [2, 2, 2]; return {l, V:V.toArray(), c:V.clone().add(V3(l.off || [0, 0, 0])).toArray(), size, r:vRadius(l.v, l.u), seed:(l.u + size[0] * 0.37) % 1}; });
   U.uPrD.value.set(0, 0, 0, 0); lesB = LES.build(S.ves.filter(ob => ob.sick).map(ob => ob.sick), lesGroup, {U, vesMat:MAT.ves, finish:finishVesselGeo, bleeds, point:([k, u]) => S.vk[k] ? vPoint(k, u).toArray() : null,
     openMat:() => MAT.vesOpen ||= vesselMat(true), organ:n => S.organs.find(p => p.n === n)?.geo,
-    brain:() => S.brainEnv ||= envelope(S.brain.filter(p => p.n === 'Cerebrum').map(p => p.geo)), press:o => { U.uPrD.value.set(o.d.x, o.d.y, o.d.z, o.lens ? o.T : -o.T); U.uPrU.value.set(o.up.x, o.up.y, o.up.z, o.A); U.uPrA.value.set(o.ap.x, o.ap.y, o.ap.z, o.B); U.uPrC.value.set(o.c[0], o.c[1], o.c[2], o.R); },
+    brain:() => S.brainEnv ||= envelope(S.brain.filter(p => /gyr|lob|insula/.test(p.n)).map(p => p.geo)), press:o => { U.uPrD.value.set(o.d.x, o.d.y, o.d.z, o.lens ? o.T : -o.T); U.uPrU.value.set(o.up.x, o.up.y, o.up.z, o.A); U.uPrA.value.set(o.ap.x, o.ap.y, o.ap.z, o.B); U.uPrC.value.set(o.c[0], o.c[1], o.c[2], o.R); },
     near:(V, wide, on) => S.ves.filter(ob => ob.kind === 'a' && (on ? on.some(k => ob.k.startsWith(k)) : true) && (() => { for (let i = 0; i < ob.n * 3; i += 3) if (Math.hypot(ob.P[i] - V[0], ob.P[i + 1] - V[1], ob.P[i + 2] - V[2]) < wide) return true; return false; })())});
   lesS = LES.stream(lesB, lesGroup, cellDisc ||= cellGeo(true), !!(window.__lite && window.__lite.on));
   S.les.filter(l => l.t === 'bleed' && S.vk[l.v]).forEach((l, i) => { l._mesh = lesB.pools[i].m; l._full = lesB.pools[i].b.size.slice(); });
@@ -740,8 +740,16 @@ export function applyLayers() {
 const INNER = /^(mca|mcai|mcas|aca|acom|pcom|achor|pca|lstr|thal|heub|icerv|bvr|galen|strs|iss|cma|acb\d+|scb|sca|pcb\d+)(_[RL])?$/;
 function brainLook() {
   const m = MAT.brain, g = !!S.iso || [...S.hl].some(k => INNER.test(k)) || S.les.some(l => INNER.test(l.v)); if (!m || m.userData.see === g) return; m.userData.see = g;
-  m.opacity = g ? 0.4 : 1; m.depthWrite = !g; for (const p of S.brain) p.mesh.renderOrder = g ? 4 : 1;
+  m.opacity = g ? 0.48 : 1; g ? m.color.setRGB(1.95, 1.3, 1.4) : m.color.setScalar(1); m.depthWrite = !g; for (const p of S.brain) p.mesh.renderOrder = g ? 6.6 : 1;
+  // as glass only its outermost surface is seen, not all gyri one behind the other: after everything that may lie inside, the depth of that surface is laid down first
+  if (g && !shell) {
+    const k = new THREE.MeshBasicMaterial({transparent:true, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:4}); k.colorWrite = false; k.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform vec4 uPrD, uPrU, uPrA, uPrC;').replace('#include <begin_vertex>', '#include <begin_vertex>\n' + PRESS); };
+    shell = S.brain.map(p => { const q = new THREE.Mesh(p.geo, k); q.renderOrder = 6.5; q.raycast = () => {}; q.userData.ghost = true; p.mesh.add(q); return q; });
+  }
+  if (shell) for (const q of shell) q.visible = g;
 }
+let shell = null;
 export function setSee(v) { S.see = v; applyLayers(); }
 export function setIso(keys, keep) { S.iso = keys ? new Set(keys) : null; S.isoKeep = keep ? new Set(keep) : null; applyLayers(); emit('iso', S.iso); }
 

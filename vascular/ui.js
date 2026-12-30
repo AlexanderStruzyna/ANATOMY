@@ -241,24 +241,26 @@ function caseFocus(c) {
   }
   const keep = ['bone']; if (c.cor || ['cardio', 'tamp', 'tension'].includes(c.id) || c.focusHeart || c.air) keep.push('heart'); if (c.emb) keep.push('pulm'); else if (c.lobe || /pe$|^pe|pulm/.test(c.id)) keep.push('pulm', 'heart'); if (c.focusOrg) keep.push(...(Array.isArray(c.focusOrg) ? c.focusOrg : ['organ']));      // a list of organs; with ~ in front: as glass
   if ((c.les || []).some(l => /lens|crescent/.test(l.as))) keep.push('brain');
+  // a vessel of the brain: everything it feeds belongs to the picture, and the brain as glass around it shows the part that goes without blood
+  const inner = (c.les || []).map(l => S.vk[l.v]).filter(o => o && o.cereb && !/^(cav|sov)/.test(o.k)); if (inner.length) { if (!keep.includes('brain')) keep.push('brain'); const down = o => { for (const ch of o.children) if (ch.cereb) { set.add(ch.k); down(ch); } }; inner.forEach(down); }
   // the picture shows the first lesion from near and takes in the others as long as they lie close by; a lesion marked "far" never moves the camera
   const side = b => Math.max(...[0, 1, 2].map(j => b[1][j] - b[0][j])), join = (a, b) => [a[0].map((v, j) => Math.min(v, b[0][j])), a[1].map((v, j) => Math.max(v, b[1][j]))]; let box = c.emb ? [0, 1].map(s => [0, 1, 2].map(j => Math[s ? 'max' : 'min'](...c.emb.flatMap(e => e.p.map(p => p[j]))) + (s ? 1 : -1))) : c.air ? [[-4.6, 118.6, 9], [5.4, 131.5, 17]] : keep.includes('heart') ? [[-5.5, 117.5, 8], [7.5, 133, 17]] : null;
   for (const l of c.les || []) { const ob = S.vk[l.v]; if (!ob || l.far || l.t === 'rev') continue; const R = ob.R[Math.round(l.u * (ob.n - 1))], hw = Math.min(11, Math.max(1.8 + 6 * R, (l.len || 3) * 0.9)) / Math.max(1, ob.len); let bb = boxOf([], [{v:l.v, u0:Math.max(0, l.u - hw), u1:Math.min(1, l.u + hw)}], 0);
     const add = (m, r) => { bb = join(bb, [m.map((v, j) => v - r[j]), m.map((v, j) => v + r[j])]); }, P = C.vPoint(l.v, l.u).toArray(); if (l.as === 'cast') add(P, [3.4, 2.6, 2.6]); else if (/lens|crescent/.test(l.as)) add([0, 154, 1.5], [4.6, 5, 5]); else if (l.as === 'level') add(l.of ? P : [4.2, 113, 11], l.of ? [6, 6, 3] : [6.6, 6.8, 4]); else if (l.t === 'bleed') add(P.map((v, j) => v + (l.off || [0, 0, 0])[j]), (l.size || [2, 2, 2]).map(v => v * 0.95)); if (l.at && !l.as) add(l.at, l.size || [1, 1, 1]); if (l.dome) add(P, [1.7 * l.dome, 1.7 * l.dome, 1.7 * l.dome]);
     const u = box ? join(box, bb) : bb; if (!box || side(u) <= Math.max(24, 1.4 * side(box))) box = u; }
-  return {keys:[...set], core, keep, box};
+  return {keys:[...set], core, keep, box, room:inner.length ? 9 : 0};
 }
 function focusOn(keys, o = {}) {
   C.setIso(keys, o.keep); UI.focus = {keys, core:o.core || keys, why:o.why || '', back:o.back};
   if (S.see !== 2) { C.setSee(2); syncSkin(); }
-  if (!o.noFrame) { let bb = o.box ? o.box.map(v => v.slice()) : boxOf(o.core || keys); if (o.box) { const z = Math.max(...bb[0].map((v, j) => bb[1][j] - v)); for (let j = 0; j < 3; j++) { const g = Math.max(0, 4.6 - z) / 2; bb[0][j] -= g; bb[1][j] += g; } } C.frameBox(bb[0], bb[1], o.dir || [0.35, 0.15, 1], o.pad || 1.3, innerWidth > 640 ? 0.12 : 0); }
+  if (!o.noFrame) { let bb = o.box ? o.box.map(v => v.slice()) : boxOf(o.core || keys); if (o.box) { const z = Math.max(...bb[0].map((v, j) => bb[1][j] - v)); for (let j = 0; j < 3; j++) { const g = Math.max(0, (o.room || 4.6) - z) / 2; bb[0][j] -= g; bb[1][j] += g; } } C.frameBox(bb[0], bb[1], o.dir || [0.35, 0.15, 1], o.pad || 1.3, innerWidth > 640 ? 0.12 : 0); }
   focusBar();
 }
 function unfocus(quiet) { C.setIso(null); UI.focus = null; focusBar();
   const c = UI.case; if (c && c.wounds && UI.wounds?.length && !quiet) { C.setSee(0); syncSkin(); } else if (c && (c.skin || Object.values(c.shock || {}).some(x => x)) && S.see === 2) { C.setSee(1); syncSkin(); } if (!quiet && UI.case) goView(UI.case.view || 'body', true); }
 UI.unfocus = q => unfocus(q); UI.goView = (k, keep) => goView(k, keep);
 UI.focusProblem = () => { const c = UI.case; if (!c) return false; const f = caseFocus(c); if (!f) return false;
-  const v = VIEWS[c.view]; focusOn(f.keys, {core:f.core, keep:f.keep, box:f.box, dir:c.look || v?.d, why:c.n}); return true; };
+  const v = VIEWS[c.view]; focusOn(f.keys, {core:f.core, keep:f.keep, box:f.box, room:f.room, dir:c.look || v?.d, why:c.n}); return true; };
 function focusBar() {
   let b = $('#focusbar');
   if (!b) { b = h('div', {id:'focusbar'}); stage.appendChild(b); }
@@ -431,10 +433,16 @@ function infoCard(ob, point, fly = true) {
 }
 function nearestU(ob, p) { if (!p) return 0.5; let best = 1e9, bi = 0; for (let i = 0; i < ob.n; i++) { const d = (ob.P[i * 3] - p.x) ** 2 + (ob.P[i * 3 + 1] - p.y) ** 2 + (ob.P[i * 3 + 2] - p.z) ** 2; if (d < best) { best = d; bi = i; } } return bi / (ob.n - 1); }
 function treeOf(ob) { const s = new Set([ob.k]); const walk = o => { for (const c of o.children) if ((ob.dir === 'out') === (c.dir === 'out')) { s.add(c.k); walk(c); } }; walk(ob); return s; }
+// the arteries that feed a part of the brain, with their share of it and what flows through them now
+function fedBy(p) {
+  const n = {}; let all = 0; if (!p.attr) return ''; for (const a of p.attr) { const o = (S.fed || [])[a]; if (o) { n[o.k] = (n[o.k] || 0) + 1; all++; } }
+  const L = Object.entries(n).map(([k, c]) => [S.vk[k], c / all]).sort((a, b) => b[1] - a[1]).filter(([, f], i) => i < 4 && f > 0.06); if (!L.length) return '';
+  return `<p><b>Fed by:</b> ${L.map(([o, f]) => { const q = C.minFlow(o.k); return `${esc(shortName(o.name))} (about ${Math.max(10, Math.round(f * 10) * 10)}%${q < 0.95 ? `, <b>flow now ${Math.round(q * 100)}%</b>` : ''})`; }).join(', ')}.</p><p class="small">"Brain territories" paints every area in the color of its artery.</p>`;
+}
 function partCard(p) {
   if (p.mesh && p.c !== 'skin') C.glow(p.mesh);
   const inf = partInfo(p);
-  const live = p.c === 'organ' && p.art ? `<p class="small">Arterial supply: ${esc(shortName(S.vk[p.art]?.name || p.art))}. Flow now <b>${Math.round(C.minFlow(p.art) * 100)}%</b>.</p>` : p.c === 'heart' ? '<p class="small">The heart muscle is colored by its coronary supply: dusky = ischemic.</p>' : p.c === 'brain' ? '<p class="small">Turn on "Brain territories" to see which artery supplies each area.</p>' : '';
+  const live = p.c === 'organ' && p.art ? `<p class="small">Arterial supply: ${esc(shortName(S.vk[p.art]?.name || p.art))}. Flow now <b>${Math.round(C.minFlow(p.art) * 100)}%</b>.</p>` : p.c === 'heart' ? '<p class="small">The heart muscle is colored by its coronary supply: dusky = ischemic.</p>' : p.c === 'brain' ? fedBy(p) : '';
   const eb = popup('popI', p.n.replace(/^./, c => c.toUpperCase()));
   eb.innerHTML = `<p class="small">${esc(inf.kind)}</p>${inf.d ? `<p>${esc(inf.d)}</p>` : ''}${inf.c ? `<p><b>Clinical:</b> ${esc(inf.c)}</p>` : ''}${inf.t ? `<div class="tb"><b>Tidbit:</b> ${esc(inf.t)}</div>` : ''}${live}${figure(inf.img)}`;
   const row = h('div', {class:'bar'}); row.appendChild(toolBtn('Best view', null, () => focusPart(p))); eb.appendChild(row);

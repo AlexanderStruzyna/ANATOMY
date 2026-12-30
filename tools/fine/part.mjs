@@ -7,9 +7,15 @@
 import {MeshoptSimplifier as S, MeshoptEncoder as E} from 'meshoptimizer';
 import {normals, readSTL} from './original.mjs'; import {read, write} from './model.mjs'; import fs from 'fs';
 await S.ready; await E.ready;
-const B = {n:'Cerebrum', c:'brain'}, four = (o, t) => ({FMA72701:{...B, ...o, t}, FMA72702:{...B, ...o, t}, FMA72975:{...B, ...o, t}, FMA72976:{...B, ...o, t}});
+const V = (n, t) => ({n, c:'brain', a:1, t}), B = {n:'Cerebrum', c:'brain'}, four = (o, t) => ({FMA72701:{...B, ...o, t}, FMA72702:{...B, ...o, t}, FMA72975:{...B, ...o, t}, FMA72976:{...B, ...o, t}});
 export const ADD = {
-  vascular:{bin:'vasc.bin', parts:four({a:1}, 1400)},                 // one byte a point: the artery that feeds it, filled in by tools/inside/brain.py
+  vascular:{bin:'vasc.bin', parts:{...four({a:1}, 1400),              // one byte a point: the artery that feeds it, filled in by tools/inside/brainfeed.mjs
+    FMA61822:V('White matter of the cerebrum', 4000), FMA86464:V('Corpus callosum', 1800), FMA258714:V('Right thalamus', 700), FMA258716:V('Left thalamus', 700), FMA62008nsn:V('Hypothalamus', 900), FMA62394:V('Cerebral peduncles', 1200),
+    FMA62045:V('Optic chiasm', 500), FMA50875:V('Right optic nerve', 700), FMA50878:V('Left optic nerve', 700), FMA62382:V('Right optic tract', 450), FMA67936:V('Left optic tract', 450), FMA13889:V('Pituitary gland', 700)},
+    // the model called all of the cortex "Cerebrum"
+    names:Object.assign(...[['superior frontal gyrus', 72653], ['middle frontal gyrus', 72655], ['precentral gyrus', 72661], ['postcentral gyrus', 72665], ['supramarginal gyrus', 72667], ['angular gyrus', 72669], ['middle temporal gyrus', 72685], ['inferior temporal gyrus', 72687],
+      ['fusiform gyrus', 72689], ['parahippocampal gyrus', 72705], ['cingulate gyrus', 72717], ['superior temporal gyrus, front part', 72800], ['superior temporal gyrus, back part', 72804], ['insula', 72977], ['inferior frontal gyrus', 72701], ['occipital lobe', 72975]]
+      .map(([n, k]) => ({['FMA' + k]:'Right ' + n, ['FMA' + (k + 1)]:'Left ' + n})), {FMA72702:'Left inferior frontal gyrus (Broca area)', BP50:'Right superior parietal lobule and precuneus', BP49:'Left superior parietal lobule and precuneus', BP51:'Orbital and straight gyri', FMA67943:'Pons', FMA62004:'Medulla oblongata', FMA61993nsn:'Midbrain'})},
   endocrine:{bin:'endo.bin', parts:{FMA72701:{...B, t:1100}, FMA72702:{...B, t:1100}}},
   'nervous-system':{bin:'ns.bin', parts:{
     FMA72701:{n:'Right inferior frontal gyrus', c:'gyr', t:3500}, FMA72702:{n:'Left inferior frontal gyrus (Broca area)', c:'gyr', t:3500}, FMA72975:{n:'Right occipital lobe (visual cortex)', c:'gyr', t:4500}, FMA72976:{n:'Left occipital lobe (visual cortex)', c:'gyr', t:4500},
@@ -39,6 +45,7 @@ if (process.argv[1].endsWith('part.mjs')) {
       let k = R.parts.length; for (let j = R.parts.length - 1; j >= 0; j--) if (R.parts[j].m.c === o.c) { k = j + 1; break; }
       R.parts.splice(k, 0, {m:meta, q:Buffer.from(q.buffer), ix:Buffer.from(new Uint16Array(I).buffer), a:Buffer.alloc(v * (o.a || 0))}); n++; w += I.length / 3; if (err > 0.05) console.log('  coarse:', id, o.n, (err * 10).toFixed(2), 'mm');
     }
+    for (const p of R.parts) if (X.names && X.names[p.m.id]) p.m.n = X.names[p.m.id];
     console.log(sim, n, 'parts,', w, 'triangles; model', write(sim, X.bin, R), 'bytes');
   }
 }

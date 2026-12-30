@@ -255,6 +255,27 @@ Raise `vessels.json?v=` in `vascular/core.js` AND `ecmo.js`, `nerves.json?v=` in
 - `vascular/blood3d.js` bleeding, hematomas, tumors; `stent3d.js` stents, grafts, catheters, balloons; `skinfx.js` findings on the skin (white, blue, black, ulcers, cords, lace, stains), worked out per point from a list `sk` in the case.
 - `teeth3d.js` with `fine/teeth.bin` (`tools/skin/teeth.py`): enamel, necks and gums for the teeth of the vessel and nerve simulators.
 
+### Brain: its shapes, its arteries and veins
+
+- Parts of the brain that the models lacked (inferior frontal gyrus, occipital lobes, for the nerves also the deep parts): `node fine/part.mjs <STL folder>` puts the light copies into
+  the models, `ADD=brain07,brain08 node fine/build.mjs <STL folder>` makes the detailed shapes as files of their own (`KEEP=1`: only packed anew). `fine/model.mjs` reads and writes a model part by part.
+- `BODYPARTS3D=<STL folder> python3 inside/brain.py` lays the vessels of the head anew (5 minutes) and writes `vascular/vessels.json`: a few landmarks for each vessel (`ARTERIES`, `VEINS`), between them the
+  easiest way through the space between brain and skull, over the gyri and through the canals of the bone; then smoothed, moved off everything it touches and laid down on the surface. It prints how
+  every vessel lies. `brain.py R ica_R mca_R` only looks. Fine side branches grow by themselves.
+- `node inside/brainfeed.mjs` afterwards: every point of the brain gets the artery that feeds it, as a place in the list `brain` of `vessels.json` (lost flow and territories are painted from it).
+  Then pack: `STEP=0.001 node meshpack.mjs ../vascular vasc.bin` and `node packjs.mjs ../vascular vasc.mpk vascbin.js`.
+- In `vessels.json`: `e` = how the ends look, 3 x start + end (0 round, 1 opens into another vessel, 2 thins out); `cereb` = a vessel of the brain, drawn nearly as thin as it is;
+  `tw` = fine side branches that belong to its wall, `[where 0 to 1, radius, points, number of the side branch it leaves from]`.
+- A place on a vessel in a case (`u`) is a share of its length: when a path becomes longer, the same place has another share.
+- `meshsort.mjs` with `SKIP=muscle` for models that hold muscles (their tendon lists count points).
+
+### The wall of a vessel
+
+`real3d.js`, tissue `vessel`: picture `tex/wall_c.webp` and `wall_r.webp` (fibers around and along, fine vessels in the wall), and `F_COAT`: blood shines through, and where one looks along the wall more of
+the milky coat lies in between. Thick pale coat with flecks of fat on large arteries, red ones where they are thin, blue-violet veins. The simulator's own color decides what is artery and vein; any other
+color (a mark, a clot) stays. `vesseltree.js` gives the direction of the wall (`r3dAx`), bulges over the valves of a vein (`v.valve`) and the side branches (`tw`). In the vessel simulator walls are solid;
+only a vessel with a device in it turns to glass (`wallMats()` in `vascular/core.js`).
+
 ## The heart (heart3d.js, heart/valves3d.js, tools/heart/)
 
 The model in `heart/heart.bin` is built from the original scan of BodyParts3D by `tools/heart/run.sh` (about 6 minutes; the order of the steps and what

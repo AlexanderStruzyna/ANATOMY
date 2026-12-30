@@ -9,6 +9,8 @@ F = R + '/nervous-system/stagevess.json'; S = json.load(open(F)); n = 0
 def line(p):
     p = np.array(p, float); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; t = np.linspace(0, d[-1], 500); return np.stack([np.interp(t, d, p[:, i]) for i in range(3)], 1)
 gap = lambda a, b: max(np.linalg.norm(b - q, axis=1).min() for q in a)
+for k in ('mcas_R', 'mcai_R', 'mcas_L', 'mcai_L'):       # added 2026-12-30: the middle cerebral artery beyond its fork
+    if k not in S and k in V: S[k] = {'p': [[0, 0, 0], [0, 0, 1]], 'r': [0]}
 for k, s in S.items():
     v = V.get(k)
     if not v: print(k, 'is not a vessel any more'); continue

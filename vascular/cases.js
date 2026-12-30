@@ -246,7 +246,7 @@ export const CASES = [
     story:'29-year-old woman (college professor) on the combined pill with 5 days of worsening headache, worse lying down, blurred vision and today a seizure. Papilledema.',
     v:v({hr:92, sbp:134, dbp:80}),
     les:[{t:'clot', v:'sss', u:0.55, len:10, sev:0.95}, {t:'clot', v:'sig_R', u:0.4, len:5, sev:0.9}],
-    view:'brain', hl:['sss', 'sig_R', 'sig_L'],
+    view:'brain', look:[-0.62, 0.5, -0.8], hl:['sss', 'sig_R', 'sig_L'],
     find:['Headache (often progressive), raised intracranial pressure (papilledema, sixth nerve palsy)', 'Seizures and focal deficits from venous infarcts that may bleed', 'Risk factors: pregnancy and postpartum, estrogen, dehydration, infection, thrombophilia, cancer'],
     dx:['CT or MR venogram: empty delta sign, filling defect in the superior sagittal and right transverse/sigmoid sinuses'],
     mgmt:['Anticoagulate (LMWH, then warfarin or a DOAC) even if there is hemorrhage', 'Treat seizures, raised ICP', 'Stop estrogen'],

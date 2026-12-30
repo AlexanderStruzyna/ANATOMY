@@ -1,5 +1,5 @@
 # Arteries and veins of the brain at their true place, measured against the original scan (BodyParts3D):
-#   BODYPARTS3D=<folder with the stl files> python3 tools/inside/brain.py            writes vascular/vessels.json, about 2 minutes on 4 cores
+#   BODYPARTS3D=<folder with the stl files> python3 tools/inside/brain.py            writes vascular/vessels.json, about 5 minutes on 4 cores
 #   ... brain.py R ica_R mca_R     only looks: one side, a few vessels, and prints how they lie
 # 1. The head as cubes of 0.8 mm: brain, brainstem and cerebellum, bone, optic nerves and pituitary, each with the distance to its surface.
 # 2. Every vessel has a few landmarks (LIST). Between them it looks for the easiest way: through the space between brain and skull, close to
@@ -143,6 +143,8 @@ def relax(P, r, how='surf', ends=(1, 1), rounds=220, h=0.07, hold=None, sink=0.8
         if SIDE and how == 'surf': x = (P[:, 0] - MX) * SIDE + r * .8; P[:, 0] -= np.clip(x, 0, .02) * SIDE * W * np.clip(np.linalg.norm(P - P[0], axis=1) / .3 - .5, 0, 1) * (np.clip(np.linalg.norm(P - P[-1], axis=1) / .3 - .5, 0, 1) if ends[1] else 1)
         if k % 20 == 19: P = np.vstack([P[:1], even(P, length(P) / (n - 1))[1:-1], P[-1:]])
     return P
+def soft(P, s):                                          # smooths a line over s of its points and keeps both ends where they are
+    m = int(4 * s) + 1; P = np.asarray(P, float); m = min(m, len(P) - 1); Q = np.vstack([2 * P[0] - P[m:0:-1], P, 2 * P[-1] - P[-2:-m - 2:-1]]); return nd.gaussian_filter1d(Q, s, axis=0, mode='nearest')[m:m + len(P)]
 def thin(P, tol=0.022):                                  # the fewest points through which the simulator's line stays within tol
     P = np.asarray(P, float); keep = [0, len(P) - 1]
     while True:
@@ -229,9 +231,9 @@ VEINS = {
   'ips':  ('iju', 'bone', .11, .12, [(-1.6, 152.6, 10.75), (-1.6, 152, 10.15), (-1.55, 151.5, 9.8), (-1.85, 151, 9.1), (-2.4, 150.5, 8.6), (-3.05, 150.15, 8.5)], {}),
   'sps':  ('sig', 'bone', .08, .1, [(-1.6, 152.6, 10.75), (-2.4, 152.9, 9.7), (-3.4, 153.2, 9.1), (-4.6, 153.35, 8.5), (-5.6, 153.1, 7.7), (-5.95, 152.75, 7.1)], {}),
   'smcv': ('cav', 'surf', .06, .12, [out(7.6, 157.6), out(10.3, 157.2), out(12.4, 155.8), (-3.4, 154.6, 13.2), (-2.4, 153.9, 12.9), (-1.75, 153.3, 12.5)], {}),
-  'trol': ('sss', 'surf', .07, .13, [out(9.4, 157.5), out(8.6, 160.6), top(8.2, -2.2)], {}),
+  'trol': ('sss', 'surf', .07, .13, [out(9.4, 157.5), out(8.6, 160.6), top(8.2, -2.2)], {'from': 'smcv'}),
   'mastem': ('sig', 'lead', .045, .05, [(-5.75, 150.8, 4.2), (-6.12, 151.4, 5.2), (-5.95, 151.85, 6.2), (-5.5, 152.1, 7.3)], {}),
-  'labbe': ('sig', 'surf', .07, .13, [out(8.6, 157.2), out(7.4, 155.2), out(5.8, 153.8), (-5.6, 152.85, 5.6)], {}),
+  'labbe': ('sig', 'surf', .07, .13, [out(8.6, 157.2), out(7.4, 155.2), out(5.8, 153.8), (-5.6, 152.85, 5.6)], {'from': 'smcv'}),
   'bridg3': ('sss', 'surf', .05, .09, [out(15.8, 158.1), top(15.6, -1.4)], {}),
   'bridg0': ('sss', 'surf', .06, .11, [out(13.6, 158.7), top(13.9, -2)], {}),
   'bridg4': ('sss', 'surf', .06, .1, [out(11.7, 160), top(11.8, -1.8)], {}),
@@ -263,11 +265,14 @@ def leave(trunk, P, how, r, margin=1.3, slow=0.5, part=(0, 1)):       # where a 
     e = tuple(np.clip(np.round((q - LO) / H - .5).astype(int) - a, 0, b - a - 1)); m = MCP_Geometric(c); C, _ = m.find_costs([e]); T = np.clip(np.round((trunk - LO) / H - .5).astype(int) - a, 0, b - a - 1)
     w = np.r_[0, np.cumsum(np.linalg.norm(np.diff(trunk, axis=0), axis=1))]; k = np.array([C[tuple(slice(max(0, x - 1), x + 2) for x in t)].min() for t in T]) + slow * w / H; k[(w < max(min(.3, w[-1] / 3), part[0] * w[-1])) | (w > part[1] * w[-1])] += 1e6; i = int(k.argmin()); g = np.array(m.traceback(tuple(T[i]))); return trunk[i], LO + (g + a + .5) * H
 DONE = {}                                                # key without side: the line, dense
+FREE = 'bridg|smcv'                                      # veins that gather on the surface of the brain: they begin from almost nothing
+def girth(key, r0, r1, x): return np.interp(x, [0, .05, .22, 1], [.42 * r0, .75 * r0, r0, r1]) if re.match(FREE, key) else np.interp(x, [0, 1], [r0, r1])
 def fit(key, par, how, r0, r1, marks, o, s, vein=False):
     global SKIP
     SKIP = par if vein else None
     trunk = DONE.get(o.get('on', par)); r = (r0 + r1) / 2; P = [spot(m, s, r, o.get('stem')) for m in marks]; wide = [int(isinstance(m[0], str)) for m in marks]; way = None
     if o.get('one'): P = [np.array([MX, *p[1:]]) for p in P]
+    if o.get('from') in DONE: P[0] = DONE[o['from']][nearest(DONE[o['from']], P[0])[0]]
     if trunk is not None and not o.get('start') and not o.get('before'):
         i = -1 if vein else 0; k, d = nearest(trunk, P[i])
         if d < 0.45: P[i] = trunk[k]
@@ -277,12 +282,15 @@ def fit(key, par, how, r0, r1, marks, o, s, vein=False):
     if way is not None: seg[-1 if vein else 0] = (way if vein else way[::-1], 1)
     if lead: old = [np.array(p, float) for p in o.get('old', [])]; W = dense(np.vstack(old + P if o.get('before') else P + old if o.get('after') else P), .05)
     else: W = unloop(route(seg, how, r)); W = even(nd.gaussian_filter1d(W, 4, axis=0, mode='nearest'), .05); W[0], W[-1] = P[0], P[-1]
-    W = relax(W, [r0, r1], how, ends=(1, 1 if lead or vein or o.get('to') or o.get('fix') else 0), sink=o.get('sink', 1.1 if re.match('mcb|acb|pcb|scb|bridg|trol|labbe|smcv|cma', key) else .8), hold=o.get('hold', .12 if lead else None)); W[1:-1] = nd.gaussian_filter1d(W, 1.6, axis=0, mode='nearest')[1:-1]
+    ends, sink = (1, 1 if lead or vein or o.get('to') or o.get('fix') else 0), o.get('sink', 1.1 if re.match('mcb|acb|pcb|scb|bridg|trol|labbe|smcv|cma', key) else .8)
+    W = relax(W, [r0, r1], how, ends=ends, sink=sink, hold=o.get('hold', .12 if lead else None))
+    if how != 'lead': W = relax(soft(W, max(1.6, (1.1 * max(r0, r1) + (.09 if vein else .04)) / .07)), [r0, r1], how, ends=ends, sink=sink, rounds=45)       # a wide vessel makes no sharp turn
+    W = soft(W, 1.6)
     if o.get('one'): W[:, 0] = MX
     return W
 def twigs(key, W, r0, r1, vein, every=1.0, reach=1.9):    # fine side branches on the surface: to the left and right by turns, rather along the grooves, each forking once
     global SKIP
-    out = []; W = even(W, .05); n = len(W); w = np.arange(n) * length(W) / (n - 1); R = np.interp(w, [0, w[-1]], [r0, r1]); up = (at(B, W) > R * .3) & (at(E, W) > -.3) & (at(NB, W) > -.1); k = 0; next_ = .45; rng = np.random.default_rng(sum(map(ord, key)))
+    out = []; W = even(W, .05); n = len(W); w = np.arange(n) * length(W) / (n - 1); R = girth(key, r0, r1, w / w[-1]); up = (at(B, W) > R * .3) & (at(E, W) > -.3) & (at(NB, W) > -.1); k = 0; next_ = .14 if re.match(FREE, key) else .45; rng = np.random.default_rng(sum(map(ord, key)))
     def grow(W, i, side, L, rr, angles):                 # one of them, from the place i of the line W
         p = W[i]; t = W[min(len(W) - 1, i + 3)] - W[max(0, i - 3)]; t = t / np.linalg.norm(t) * (-1 if vein and rr > .024 else 1); c = np.cross(grad(B, p, .16)[0], t); best = None
         for a in angles:
@@ -294,15 +302,17 @@ def twigs(key, W, r0, r1, vein, every=1.0, reach=1.9):    # fine side branches o
         if best is None: return None
         P = unloop(route([(np.array([p, best[1]]), 1)], 'surf', rr, .6))
         if length(P) > 2 * L or len(P) < 5: return None
-        P = even(nd.gaussian_filter1d(even(P, .05), 2, axis=0, mode='nearest'), .05); P[0] = p; return relax(P, [rr, rr * .45], 'surf', ends=(1, 0), rounds=70, sink=1.6)
+        P = even(soft(even(P, .05), 3), .05); P[0] = p; m = len(P); x = np.arange(m) * .05; T = np.gradient(P, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1), 1e-6)[:, None]; C = np.cross(grad(B, P, .16), T)
+        f, g = rng.uniform(.95, 1.35), rng.uniform(2.1, 3); wave = rng.uniform(.05, .085) * np.sin(2 * np.pi * x / f + rng.uniform(0, 6.3)) + .022 * np.sin(2 * np.pi * x * g / f + rng.uniform(0, 6.3))
+        P = P + C * (wave * np.clip(x / .3, 0, 1))[:, None]; return relax(P, [rr, rr * .45], 'surf', ends=(1, 0), rounds=36, sink=1.6)
     SKIP = key
     while next_ < w[-1] - .35:
-        i = int(np.searchsorted(w, next_)); rr = min(.62 * R[i], .036)
+        i = int(np.searchsorted(w, next_)); rr = min(.62 * R[i] if R[i] > .035 else .75 * R[i], .036)
         P = grow(W, i, 1 if k % 2 else -1, reach * rng.uniform(.7, 1.3), rr, (55, 75, 35)) if up[i] else None
         if P is None: next_ += .2; k += 1; continue
         TAKEN.append((even(P, .06), .02, key + '~')); a = len(out); out.append((w[i] / w[-1], rr, P, -1)); m = len(P); j = int(m * rng.uniform(.38, .6)); Q = grow(P, j, 1 if rng.random() < .5 else -1, reach * rng.uniform(.4, .65), rr * .68, (50, 70)) if m > 12 else None
         if Q is not None: TAKEN.append((even(Q, .06), .015, key + '~')); out.append((j / (m - 1), rr * .68, Q, a))
-        k += 1; next_ += every * rng.uniform(.7, 1.3)
+        k += 1; next_ += (every if next_ > .3 else .5) * rng.uniform(.7, 1.3)
     SKIP = None; return out
 TWIG = 'mcb|acb|pcb|cma|pca|sca|scb|aica|pica|bridg|trol|labbe|smcv'
 def report(key, W, r0, r1):                              # how deep it lies: smallest gap to the skull, share inside the brain, largest gap to the surface of the brain
@@ -335,6 +345,7 @@ def write(M, R, L):                                      # M, R, L: the lines of
         if v is None:
             v = {'k': k, 'n': (('Right ' if side == 'R' else 'Left ') if side != 'M' else '') + NEW[b], 'kind': 'a' if dir_ == 'out' else 'v', 'side': side, 'parent': par}; V.append(v); at_[k] = v; v['e'] = 2 if dir_ == 'out' else 6
             if dir_ == 'out': v['term'] = 1
+        if b in ('trol', 'labbe'): v['e'] = 3                # opens into the vein of the Sylvian fissure at its beginning too
         if b in NAMES: v['n'] = ('Right ' if side == 'R' else 'Left ') + NAMES[b]
         v['parent'] = par; v['pts'] = [[round(float(c), 3) for c in p] for p in P]; v['r'] = [round(float(c), 4) for c in np.interp(x, np.linspace(0, 1, len(r)), r)]; done[k] = dir_
         if b not in ('ica', 'vert', 'iju', 'ophth', 'cra', 'lacr', 'peth', 'sov', 'occa', 'mastem', 'laby', 'mma', 'mmap', 'asa'): v['cereb'] = 1      # drawn nearly as thin as they are
@@ -342,7 +353,7 @@ def write(M, R, L):                                      # M, R, L: the lines of
         b = k[:-2] if k[-2:] in ('_R', '_L') else k; t = T[b]; par = t[0] if t[0] in line and k[-2:] not in ('_R', '_L') else t[0] + (k[-2:] if k[-2:] in ('_R', '_L') else '_R'); par = t[0] if t[0] in ('basilar', 'sss', 'strs', 'galen') else par
         P = thin(W, 0.02 if len(W) > 40 else 0.012)
         if b == 'asa': P = np.vstack([P, [p for p in OLD['asa']['pts'] if p[1] < P[-1][1] - .8]])
-        r = OLD['asa']['r'] if b == 'asa' else [t[2], t[3]]
+        r = OLD['asa']['r'] if b == 'asa' else girth(b, t[2], t[3], np.linspace(0, 1, 41))
         put(k, P, r, par if b not in ('ica', 'vert', 'iju', 'mma', 'occa') else OLD[k]['parent'], 'in' if b in VEINS else 'out')
     D = {k: dense(at_[k]['pts'], .04) for k in done}
     for s, q in ((1, '_R'), (-1, '_L')):                 # the perforating arteries, and the bridge between the two anterior cerebral arteries
@@ -362,7 +373,7 @@ def write(M, R, L):                                      # M, R, L: the lines of
         v['tp'] = round(best[1] / full, 4)
     for s, q, D_ in ((1, '_R', R), (-1, '_L', L)):       # the fine side branches, as part of the vessel they belong to: [where, radius, points, number of the side branch it leaves from]
         for k, t in D_.items():
-            if k[0] == '~': at_[k[1:] + q]['tw'] = [[round(float(u), 3), round(float(r), 4), [[round(float(c), 2) for c in p] for p in thin(P, .03)]] + ([a] if a >= 0 else []) for u, r, P, a in t]
+            if k[0] == '~': at_[k[1:] + q]['tw'] = [[round(float(u), 3), round(float(r), 4), [[round(float(c), 2) for c in p] for p in thin(P, .024)]] + ([a] if a >= 0 else []) for u, r, P, a in t]
     from_ = [k + q for k in OUT for q in ('_R', '_L') if k + q in at_]
     for k in from_:                                      # vessels of the scalp
         v = at_[k]; P = dense(v['pts'], .05)
