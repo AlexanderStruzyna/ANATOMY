@@ -301,6 +301,28 @@
     if (G.lab) { lbl(G, 600, 512, 'The left diaphragm splits', 870, 560, G.k(1, 2)); lbl(G, 690, 370, 'Stomach sucked up into the chest, full of gas', 880, 250, G.k(3, 4)); lbl(G, 360, 570, 'The liver protects the right side', 110, 520, G.k(1.5, 2.5)); lbl(G, 480, 400, 'Heart pushed across', 110, 300, G.k(4, 5)); }
     G.title(p.title || 'Ruptured diaphragm: each breath in pulls the stomach up and squashes the left lung');
   };
+  // the diaphragm is whole. palsy: the left half does not contract and is sucked up with each breath in. acs: a tight abdomen pushes both halves up
+  A.diaphup = (G, p) => {
+    G.bg('#16141a', '#060508');
+    const c = G.ctx, acs = p.k === 'acs', f = G.k(.6, 3), rr = acs ? 24 : 26, b = Math.sin(G.turn('chest', rr / 60) * TAU), P = c.createLinearGradient(0, 420, 0, 600);
+    G.chest({rr, dia: 0, heart: 0, r: {k: acs ? 1 - .12 * f : 1}, l: {k: 1 - (acs ? .14 : .2) * f}});
+    // dome of each half: s = -1 the patient's right (screen left). Breathing in moves a working half down and a paralyzed half up
+    const dome = s => { const lift = acs ? 62 * f : s > 0 ? 84 * f : 0, go = acs ? 3 * b : s > 0 ? -13 * b * f + 8 * b * (1 - f) : 10 * b; return 466 - lift + go; }, edge = s => { c.moveTo(500 + s * 262, 566); c.bezierCurveTo(500 + s * 246, dome(s) - 14, 500 + s * 78, dome(s) - 34, 500 + s * 16, 534 - (acs ? 26 * f : s > 0 ? 18 * f : 0)); };
+    P.addColorStop(0, '#5a2426'); P.addColorStop(1, '#2c1214');
+    for (const s of [-1, 1]) { c.save(); c.beginPath(); edge(s); c.lineTo(500 + s * 16, 620); c.lineTo(500 + s * 262, 620); c.closePath(); c.fillStyle = P; c.fill(); c.clip(); if (s < 0) G.art('liver', 366, 600 - (acs ? 40 * f : 0), 280); else if (acs) { G.art('stomach', 600, 560 - 30 * f, 170); } else G.art('stomach', 632, 588 - 74 * f - 10 * b * f, 190); if (acs) for (let i = 0; i < 7; i++) { G.blobPath(500 + s * (40 + i * 34), 590 - (i % 2) * 34 * f, 30, 24, i, .06); c.fillStyle = '#d99a8c'; c.fill(); c.strokeStyle = '#8a4a44'; c.lineWidth = 3; c.stroke(); } c.restore(); }
+    // squashed, airless base above the raised half
+    for (const s of acs ? [-1, 1] : [1]) { c.save(); c.globalAlpha *= .8 * f; c.beginPath(); edge(s); c.lineTo(500 + s * 30, 496 - (acs ? 40 : 66)); c.bezierCurveTo(500 + s * 90, dome(s) - 74, 500 + s * 220, dome(s) - 60, 500 + s * 256, 520); c.closePath(); c.fillStyle = '#5a2c3c'; c.fill(); c.restore(); }
+    for (const s of [-1, 1]) { const dead = !acs && s > 0 ? f : 0; for (const [w, q] of [[24, '#4a1714'], [18, G.mix('#b2463c', '#8d7a80', dead)], [5, G.mix('#e58a78', '#b9a8ac', dead)]]) { c.strokeStyle = q; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); edge(s); c.stroke(); } }
+    G.art('heart', 522 - (acs ? 0 : 10 * f), 392 - (acs ? 34 * f : 12 * f), 172);
+    if (!acs) for (const s of [-1, 1]) {   // the two phrenic nerves, from the neck along the sac of the heart
+      const N = u => { const v = 1 - u; return [500 + s * (v * v * v * 74 + 3 * v * v * u * 40 + 3 * v * u * u * (s > 0 ? 104 : 74) + u * u * u * 116), v * v * v * -10 + 3 * v * v * u * 170 + 3 * v * u * u * 330 + u * u * u * (dome(s) + 6)]; };
+      c.lineCap = 'round'; for (const [w, q] of [[11, '#5a4210'], [7, '#ffd95a']]) { c.strokeStyle = s > 0 && w === 7 ? G.mix('#ffd95a', '#a89a7a', 0) : q; c.lineWidth = w; c.beginPath(); for (let i = 0; i <= 40; i++) { const [x, y] = N(i / 40); if (s > 0 && w === 7 && i === 24) { c.stroke(); c.strokeStyle = G.mix('#ffd95a', '#7f776c', f); c.beginPath(); } i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
+      G.flow(4, 6 + s, u => N(s > 0 ? u * (1 - .42 * f) : u), .5, (x, y) => G.dot(x, y, 7, '#fff2b0', 14)); if (s > 0) { const [x, y] = N(.6); G.glow(x, y, 44, '#8fd0ff', .55 * f); c.strokeStyle = '#bfe6ff'; c.lineWidth = 5; c.globalAlpha = f; c.beginPath(); c.moveTo(x - 13, y - 13); c.lineTo(x + 13, y + 13); c.moveTo(x + 13, y - 13); c.lineTo(x - 13, y + 13); c.stroke(); c.globalAlpha = 1; } }
+    if (acs) { for (const x of [350, 650]) G.arrow(x, 610, x, 548, '#ffb36a', 9); if (G.lab) { lbl(G, 650, dome(1) - 6, 'Both halves pushed up', 880, 250, G.k(1, 2)); lbl(G, 640, 440, 'Lung bases squashed airless', 880, 150, G.k(2, 3)); lbl(G, 470, 585, 'Swollen bowel, high pressure', 120, 520, G.k(1.5, 2.5)); } }
+    else { G.arrow(350, 500 + 8 * b, 350, 500 + (b > 0 ? 44 : -30) * Math.abs(b), '#7fe8a0', 8); G.arrow(690, 446 - 8 * b, 690, 446 - (b > 0 ? 44 : -30) * Math.abs(b), '#ff9a7a', 8);
+      if (G.lab) { const n = [606, 246]; lbl(G, n[0] - 8, n[1] - 4, 'Left phrenic nerve hurt by cold and stretch', 870, 130, G.k(1, 2)); lbl(G, 720, dome(1) + 6, 'Left half: whole, but paralyzed. It stands high', 880, 540, G.k(1.6, 2.6)); lbl(G, 330, 480, 'Right half pulls down', 110, 540, G.k(2, 3)); lbl(G, 640, dome(1) - 46, 'Base of the left lung collapsed', 880, 270, G.k(2.6, 3.6)); } }
+    G.title(p.title || (acs ? 'The swollen abdomen pushes the whole diaphragm up' : 'The left half of the diaphragm is paralyzed: each breath in sucks it up'));
+  };
   const redcell = (G, x, y, r, col) => { const c = G.ctx, g = c.createRadialGradient(x, y, r * .08, x, y, r); g.addColorStop(0, G.mix(col, '#20040a', .35)); g.addColorStop(.4, G.mix(col, '#20040a', .12)); g.addColorStop(.72, G.mix(col, '#ffffff', .16)); g.addColorStop(.93, col); g.addColorStop(1, G.mix(col, '#20040a', .5)); G.blobPath(x, y, r, r * .93, 3, .015); c.fillStyle = g; c.fill(); c.strokeStyle = G.mix(col, '#ffffff', .3); c.lineWidth = 3; c.stroke(); };
   // hemoglobin: four folded chains, each holding a flat ring with iron in the middle
   const hemo = (G, x, y, r, sites) => { const c = G.ctx; for (let i = 0; i < 4; i++) { const sx = i % 2 ? 1 : -1, sy = i > 1 ? 1 : -1, px = x + sx * r * .5, py = y + sy * r * .46, col = i === 0 || i === 3 ? '#d98a9a' : '#a9a0dc'; G.blobPath(px, py, r * .54, r * .5, i * 2, .1); const g = c.createRadialGradient(px - r * .2, py - r * .2, 2, px, py, r * .6); g.addColorStop(0, G.mix(col, '#ffffff', .45)); g.addColorStop(1, G.mix(col, '#30102a', .3)); c.fillStyle = g; c.fill(); c.lineCap = 'round'; for (const [w, q] of [[r * .1, G.mix(col, '#30102a', .4)], [r * .055, G.mix(col, '#ffffff', .35)]]) { c.strokeStyle = q; c.lineWidth = w; c.beginPath(); for (let k = 0; k <= 40; k++) { const a = k / 40 * TAU, m = .36 + .1 * Math.sin(a * 5 + i); c.lineTo(px + Math.cos(a) * r * m, py + Math.sin(a) * r * m * .92); } c.stroke(); } const hx = x + sx * r * .56, hy = y + sy * r * .5; c.save(); c.translate(hx, hy); c.fillStyle = '#7a1a2a'; c.strokeStyle = '#ffb0a0'; c.lineWidth = 2; c.beginPath(); for (let k = 0; k < 8; k++) c.lineTo(Math.cos(k * TAU / 8) * r * .2, Math.sin(k * TAU / 8) * r * .2); c.closePath(); c.fill(); c.stroke(); c.restore(); const [sym, sc] = sites[i]; G.ion(hx, hy, sym, sc, r * .125); } };
@@ -405,7 +427,7 @@
     c.save(); c.imageSmoothingQuality = 'high'; c.drawImage(F.base, x0, y0, S, S); if (!F.plain) { c.globalAlpha = f; c.drawImage(F.cv, x0, y0, S, S); } c.restore();
     G.text(x0 + 34, y0 + 72, 'R', {fs: 24, w: 800, col: '#f2f2f2', al: 'left'});
     G.text(x0 + S / 2, y0 + S - 30, F.plain ? 'Real chest X-ray' : 'Real chest X-ray, this patient\'s findings added', {fs: 12, col: '#9fb0bd'});
-    if (G.lab && p.note) { const q = F.at || [210, 200]; G.label(x0 + q[0] * k, y0 + q[1] * k, p.note, q[0] < 210 ? 120 : 880, 300, {a: G.k(1.5, 2.5)}); }
+    if (G.lab && p.note) { const q = F.at || [210, 200]; G.label(x0 + q[0] * k, y0 + q[1] * k, p.note, p.note.length > 36 ? 500 : q[0] < 210 ? 120 : 880, p.note.length > 36 ? 42 : 300, {a: G.k(1.5, 2.5)}); }
     G.title(p.title || 'Chest X-ray');
   };
   function cxrDrawn(G, p) {
@@ -684,7 +706,9 @@
     if (m.key === 'eff' && !Array.isArray(p.eff)) p.shift = p.eff ? -1 : 1;        // a big effusion pushes the mediastinum away
     if (p.ptx != null && !p.ptxSize) p.ptxSize = m.key === 'tension' ? .95 : .6;
     const o = CXR_OWN[c.id]; if (o) for (const [k, v] of Object.entries(o)) { if (v === null) delete p[k]; else p[k] = v; }
-    p.note = (c.cxr || '').replace(/^(Do not wait for an X-ray|Not needed[^.:]*|Not done[^.:]*|Not routine[^.:]*)[.:]\s*(\(?If (taken|done):\s*)?/i, '').split(/\.(?=\s|$)|[;:]/)[0].replace(/^\(/, '').replace(/^(.{0,66}\S)\s.*$/, (s, h) => s.length > 70 ? h + ' …' : s);
+    p.note = (c.cxr || '').replace(/^(Do not wait for an X-ray|Not needed[^.:]*|Not done[^.:]*|Not routine[^.:]*)[.:]\s*(\(?If (taken|done):\s*)?/i, '').split(/\.(?=\s|$)|[;:]/)[0].replace(/^\(/, '').replace(/ \([^)]*\)/g, '').replace(/,\s*$/, '');
+    while (p.note.length > 74 && /,|\bwith\b| and /.test(p.note.slice(12))) p.note = p.note.replace(/(.{12,})(,| with\b| and ).*$/, '$1').trim();   // a long finding ends at a comma, never in the middle of a sentence
+    p.note = p.note.replace(/,\s*$/, '');
     return p;
   }
   // What the film of each case shows where the general rules above do not say it, written from the case's own X-ray
@@ -695,7 +719,7 @@
     'ici-pneumonitis': {ggo: [1, 2, 4], mass: 0}, 'amio-lung': {ggo: [0, 3], retic: 1, cons: [0]}, 'lungtx-pgd': {batwing: 1, lines: null, bigHeart: null},
     'cao-tumor': {mass: 0, cons: null}, 'trach-stenosis': {}, vcd: {}, a1at: {hyp: 1}, abpa: {hyp: 1, tram: 1, ggo: [3], cons: null}, 'ntm-mac': {tram: 1, ggo: null, cons: null, nod: {z: 'mid', n: 14, r: 3}},
     cocci: {eff: 0, effBig: .15, shift: null}, 'para-eff': {effBig: .45, shift: null}, 'trapped-lung': {effBig: .75, shift: null}, 'avm-hht': {cons: null, nod: {z: 'low', n: 1, r: 12}},
-    afe: {batwing: 1, lines: null}, organophos: {batwing: 1, lines: null, bigHeart: null}, phrenic: {lowvol: 1, plate: 1, eff: 1, effBig: .15, shift: null}, 'peds-asthma': {hyp: 1},
+    afe: {batwing: 1, lines: null}, organophos: {batwing: 1, lines: null, bigHeart: null}, phrenic: {up: 1, shift: null}, 'peds-asthma': {hyp: 1},
     gpa: {cons: [4], ggo: null, mass: null, cavity: null, nod: {z: 'all', n: 7, r: 9, cav: 1}}, hanta: {batwing: 1, lines: 1, eff: [0, 1], effBig: .15, shift: null, cons: null, bigHeart: null},
     histo: {cons: null, ggo: null, hila: 1, nod: {z: 'all', n: 40, r: 3}}, 'pleural-tb': {effBig: .5, shift: null}, lam: {hyp: 1, retic: 1, ptxSize: .35}, 'cor-pulm': {hyp: 1, pa: 1},
     'pjp-steroid': {ggo: [0, 1, 2, 3, 4], cons: null}, mycoplasma: {cons: [4], ggo: null}, 'kypho-niv': {lowvol: 1, plate: 1, pa: 1}, 'self-extub': {ett: null, cons: [2]}, pneumomed: {hyp: null}, chlorine: {hyp: 1, ggo: [2, 4]},

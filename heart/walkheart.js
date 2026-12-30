@@ -425,6 +425,22 @@
     if (p.sync) G.text(808, 292, 'SYNC: the shock lands on the R wave', {fs: 16, col: '#ffd34a'}); G.text(808, 390, p.j || '200 J biphasic', {fs: 20, w: 700, col: '#e6eef4'});
     G.title(p.title || (p.sync ? 'Synchronized cardioversion: the shock is timed to the QRS so it never lands on the vulnerable T wave' : 'Defibrillation: a big current depolarizes the whole heart at once, so organized rhythm can restart'));
   };
+  // compressions and shock with the patient on the belly: where the hands and the pads go
+  A.tx_prone = (G, p) => {
+    G.bg('#16151a', '#050506');
+    const c = G.ctx, t = G.lt % 9, zap = t > 6 && t < 6.25, after = t > 6, b = t < 5.6 ? Math.max(0, Math.sin(G.t * TAU * 1.83)) : 0, dy = 13 * b, X = 262, Y = 376;
+    c.save(); if (zap) c.translate(0, -6); CaseWalk.bed(G, 452, 470, 1.2, {posture: 'prone', o2: 'ett', rr: 10, spo2: 80}); c.restore();
+    // drape with the open wound, below the hands
+    c.fillStyle = '#2f7f78'; c.beginPath(); c.moveTo(322, 366); c.quadraticCurveTo(400, 356, 470, 376); c.lineTo(474, 436); c.lineTo(326, 436); c.closePath(); c.fill(); c.fillStyle = '#7a1c22'; c.beginPath(); c.ellipse(394, 366, 44, 9, .03, 0, TAU); c.fill(); c.strokeStyle = '#d9808a'; c.lineWidth = 3; c.stroke();
+    // pads: one under each armpit; the near one is seen
+    for (const [x, y] of [[236, 408]]) { c.save(); c.translate(x, y); c.rotate(-.06); c.beginPath(); c.roundRect(-34, -24, 68, 46, 10); c.fillStyle = '#e8eef2'; c.fill(); c.beginPath(); c.roundRect(-26, -17, 52, 32, 7); c.fillStyle = '#e0a23c'; c.fill(); c.restore(); }
+    // two arms from above, the heel of the hand on the spine
+    c.lineCap = 'round'; c.lineJoin = 'round'; if (t < 5.6) for (const [s, q] of [[-1, '#c98f70'], [1, '#e0a888']]) { c.strokeStyle = '#3f6f9a'; c.lineWidth = 48; c.beginPath(); c.moveTo(X + s * 78, 40 + dy); c.lineTo(X + s * 48, 150 + dy); c.stroke(); c.strokeStyle = q; c.lineWidth = 33; c.beginPath(); c.moveTo(X + s * 44, 166 + dy); c.lineTo(X + s * 7, Y - 32 + dy); c.stroke(); } if (t < 5.6) { c.fillStyle = '#e0a888'; c.beginPath(); c.roundRect(X - 46, Y - 34 + dy, 92, 30, 14); c.fill(); c.strokeStyle = '#a86f54'; c.lineWidth = 3; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(X - 40, Y - 27 + i * 8 + dy); c.lineTo(X - 14, Y - 27 + i * 8 + dy); c.stroke(); } G.arrow(X - 110, 250, X - 110, 320, '#7fe8a0', 9); }
+    if (zap) G.glow(X, 400, 240, '#fff6d0', .9);
+    if (G.lab) { if (t < 5.6) lbl(G, X + 24, Y - 14, 'On the spine, at the lower tips of the shoulder blades', 680, 262, G.k(.3, 1)); lbl(G, 236, 410, 'One pad under each armpit', 150, 566, G.k(1, 2)); lbl(G, 400, 366, 'Open wound: hands stay above it', 640, 566, G.k(1.6, 2.6)); }
+    G.ecg ? (after ? G.ecg(660, 70, 325, 130, ep4(G, {mode: 'nsr', hr: 80}).beats.filter(q => q.t > G.t - t + 6.8), 'After the shock') : G.screen(660, 70, 325, 130, ecgFn('vf', 200, G), 'Before')) : 0;
+    G.title(p.title || 'Arrest on the belly: compressions and shock start at once, in this position');
+  };
   A.tx_pace = (G, p) => {
     G.bg('#1b1116', '#050305');
     const c = G.ctx, k = p.kind || 'tv', E = ep4(G, {mode: 'pace', hr: 70});
@@ -642,7 +658,7 @@
     const L = t.label;
     const R = [
       [/PCI|stent|angiograph|cath lab/i, 'tx_pci', {}], [/thromboly|alteplase|tenecteplase/i, 'tx_lysis', {}],
-      [/defibrillat/i, 'tx_shock', {from: PAT(s.id) === 'tdp' ? 'tdp' : 'vf'}], [/cardioversion/i, 'tx_shock', {sync: true, from: PAT(s.id) || 'af', j: /svt|vt|sarcoid|arvc|lvaneur/i.test(s.id) ? '100 J synchronized' : '200 J synchronized'}],
+      [/^Prone CPR/i, 'tx_prone', {}], [/defibrillat/i, 'tx_shock', {from: PAT(s.id) === 'tdp' ? 'tdp' : 'vf'}], [/cardioversion/i, 'tx_shock', {sync: true, from: PAT(s.id) || 'af', j: /svt|vt|sarcoid|arvc|lvaneur/i.test(s.id) ? '100 J synchronized' : '200 J synchronized'}],
       [/transcutaneous/i, 'tx_pace', {kind: 'tc'}], [/permanent pacemaker|dual-chamber pacemaker/i, 'tx_pace', {kind: 'ppm'}], [/pacing|Increase output|epicardial/i, 'tx_pace', {kind: 'tv'}], [/Reprogram|Magnet/i, 'device', {kind: s.id}],
       [/Adenosine|Valsalva/i, 'tx_adenosine', {}], [/Atropine|Isoproterenol/i, 'tx_ratectl', {kind: 'atropine', pat: 'wenck'}],
       [/diltiazem/i, 'tx_ratectl', {kind: 'ccb'}], [/beta-?blocker|esmolol|propranolol|nadolol|Rate control/i, 'tx_ratectl', {kind: 'bb', pat: PAT(s.id) === 'af' ? 'af' : 'nsr'}],
@@ -668,7 +684,7 @@
     const sim = window.__sim, s = sim?.cur; if (!s || s.id !== id) return null;
     const v = s.vit || {}, m = mechOf(s), sd = sim.study?.(id) || {}, steps = [];
     const signs = (s.find || []).slice(0, 4);
-    steps.push({t: 'The patient', lv: 'Bedside', anim: 'patient', p: {hr: v.hr, spo2: v.spo2, rr: v.rr, bp: v.sbp ? v.sbp + '/' + v.dbp : null, posture: 'semi', o2: (v.spo2 || 98) < 92 ? 'mask' : 'none', distress: (v.sbp || 120) < 90 || (v.hr || 70) > 130 ? .6 : 0, signs: [s.title], flat: /asys/.test(PAT(id) || '') || ['pea', 'pregarrest'].includes(id), vf: PAT(id) === 'vf' || PAT(id) === 'tdp', st: PAT(id) === 'stemi' || s.st ? .3 : 0, pleth: (v.sbp || 120) < 80 ? .3 : 1},
+    steps.push({t: 'The patient', lv: 'Bedside', anim: 'patient', p: {hr: v.hr, spo2: v.spo2, rr: v.rr, bp: v.sbp ? v.sbp + '/' + v.dbp : null, posture: id === 'pronearrest' ? 'prone' : 'semi', o2: id === 'pronearrest' ? 'ett' : (v.spo2 || 98) < 92 ? 'mask' : 'none', distress: (v.sbp || 120) < 90 || (v.hr || 70) > 130 ? .6 : 0, signs: [s.title], flat: /asys/.test(PAT(id) || '') || ['pea', 'pregarrest'].includes(id), vf: PAT(id) === 'vf' || PAT(id) === 'tdp', st: PAT(id) === 'stemi' || s.st ? .3 : 0, pleth: (v.sbp || 120) < 80 ? .3 : 1},
       d: (window.__heartPT?.[id] ? '<b>' + window.__heartPT[id].who + '.</b> ' + window.__heartPT[id].story : s.sum), li: [window.__heartPT?.[id]?.ex ? 'Exam: ' + window.__heartPT[id].ex : '', `HR ${v.hr ?? '--'}, BP ${v.sbp ?? '--'}/${v.dbp ?? '--'}, SpO₂ ${v.spo2 ?? '--'}%, RR ${v.rr ?? '--'}`, v.ci != null ? `Cardiac index ${v.ci}, CVP ${v.cvp}, PAOP ${v.paop}, SvO₂ ${v.svo2}%` : ''].filter(Boolean), three: 'The 3D heart shows this patient before treatment', sync: {tx: -1, view: s.view || 'front'}});
     steps.push({t: 'What went wrong', lv: m.a === 'cor_occl' || m.a === 'ion' || m.a === 'myo_isch' ? 'Cell level' : 'Inside the heart', anim: m.a, p: m.p, d: m.d || s.sum, three: 'The 3D view moves to where it is happening', sync: {tx: -1, focus: true}});
     if (m.a === 'cor_occl' && !['stable', 'kawasaki'].includes(m.key)) { const c0 = (s.vis?.clot || [])[0] || Object.entries(s.vis?.inf || {}).sort((a, b) => b[1] - a[1])[0]?.[0] || 'lad'; const tr = TERR[c0] || TERR.lad;
@@ -739,13 +755,16 @@
     if (a === 'ion') return organ ? pump4 : w([['sn', 'Sinus node: starts each beat'], ['avn', 'AV node'], ['septum', s.id === 'tca' || s.id === 'last' ? 'Bundle branches: signal slowed' : 'Bundle branches']], s.id === 'tca' || s.id === 'last' ? "See-through heart. The yellow lines are the heart's wiring. The drug blocks sodium channels in it, so the signal travels slowly and the QRS gets wide." : "See-through heart. The yellow lines are the heart's wiring. The abnormal salt level or drug changes how every one of these cells fires.");
     if (a === 'cardiomyo') return f(k === 'hcm' ? 'lax' : '4ch', {hcm: [['septum', 'Thick septum'], ['AV', 'Narrow way out to the aorta']], amyloid: [['cLV', 'Thick, stiff walls'], ['cLA', 'Big left atrium']], arvc: [['cRV', 'Right wall replaced by fat and scar']], sarcoid: [['septum', 'Granulomas in the septum']]}[k] || [['cLV', 'Big, weak left ventricle']], {hcm: 'The thick septum crowds the way out of the left ventricle.', arvc: 'The right ventricle is thin, fatty and dilated.'}[k] || 'Cut open to compare wall thickness and squeeze.');
     if (a === 'aorta') return organ ? pump4 : {focus: 'aorta', see: false, tags: [['aorta', {A: 'Tear in the ascending aorta', B: 'Tear beyond the arch', coarct: 'Narrowed aorta'}[k] || 'Aorta']], cap: k === 'coarct' ? 'A narrow segment of the aorta: high pressure before it, low pressure after it.' : 'Blood has split the wall of the aorta into a true and a false channel.', keys: [['#d7a293', 'Aorta'], ['#ffa040', 'Tear and flap']]};
-    if (a === 'pe_rv') return organ ? f('sax', [['cRV', 'Right ventricle stretched'], ['septum', 'Septum pushed left'], ['cLV', 'Left ventricle squashed']], 'A slice across both ventricles: the overloaded right side pushes the septum into the left.') : k === 'pe' ? {view: 'peview', see: true, tags: [['pa', 'Pulmonary artery']], cap: 'See-through vessels: the clot blocks blood on its way to the lungs.', keys: [[BLUEK, 'Pulmonary arteries'], ['#8a1a1a', 'Clot']]} : f('4ch', [['cRV', 'Thick, stretched right ventricle'], ['pa', 'High lung pressure']], 'The right ventricle has to push against high pressure in the lungs.');
+    if (a === 'pe_rv') return organ ? f('sax', [['cRV', 'Right ventricle stretched'], ['septum', 'Septum pushed left'], ['cLV', 'Left ventricle squashed']], 'A slice across both ventricles: the overloaded right side pushes the septum into the left.') : k === 'pe' ? {view: 'peview', see: true, tags: [['pa', 'Pulmonary artery']], cap: 'See-through heart. The clot lies across the fork of the pulmonary artery and reaches into both lungs, so little blood gets through.', keys: [['#d9a7a0', 'Arteries inside the lungs'], ['#d8302c', 'Clot']]} : f('4ch', [['cRV', 'Thick, stretched right ventricle'], ['pa', 'High lung pressure']], 'The right ventricle has to push against high pressure in the lungs.');
     if (a === 'congenital') { if (k === 'asd') return f('4ch', [], 'Cut through the hole between the two atria. Red blood crosses from the left atrium to the right; the dark clot from a leg vein crosses the other way and heads for the brain.', [[REDK, 'Oxygen-rich blood crossing the hole'], [BLUEK, 'Oxygen-poor blood'], ['#6a1a1c', 'Clot from the leg vein']]);
       if (k === 'vsd') return f('4ch', [], 'Cut through the hole between the ventricles. With each squeeze blood jets from left to right.'); if (k === 'tof') return f('4ch', [['cRV', 'Thick right ventricle'], ['septum', 'Hole high in the septum'], ['PV', 'Narrow way to the lungs']], 'Oxygen-poor blood cannot reach the lungs easily, so some crosses to the left side.');
       return {focus: 'aorta', see: false, tags: [['aorta', 'Aorta'], ['pa', 'Pulmonary artery']], cap: k === 'pda' ? 'A leftover fetal vessel joins the aorta to the pulmonary artery.' : 'In this condition the aorta and pulmonary artery are swapped. The model shows normal anatomy for comparison.', keys: [['#d7a293', 'Aorta'], ['#c99488', 'Pulmonary artery']]}; }
     return null;
   }
+  // the arteries inside the lungs, only shown where a clot travels into them
+  const lungTree = (sim, on) => { for (const m of sim.S?.meshes || []) if (m.userData.cat === 'patree' && !!m.userData.forceShow !== on) { m.userData.forceShow = on; m.visible = on; } };
   function stage(sim, g) {
+    lungTree(sim, g.view === 'peview');
     if (g.cut) { if (sim.S.see) sim.toggleSee(false); sim.goView(g.cut); }
     else { if (sim.S.cut.on || g.view) sim.goView(g.view || 'front'); sim.toggleSee(!!g.see); if (g.focus) sim.focusOn?.(g.focus, null, true); }
     if (g.zoom) sim.zoomAt?.(g.zoom);
@@ -757,12 +776,12 @@
     const head = `Step ${i + 1} of ${n}: ${st.t}`;
     if (g) { stage(sim, g); const occ = y.tx >= 0 && /device closure/i.test(st.t);
       sim.caption?.({head, cap: occ ? 'The catheter comes up from the leg vein, through the hole. One woven metal disc opens on each side and they clamp the septum shut.' : y.tx >= 0 ? 'After this treatment. ' + g.cap : g.cap || st.three || '', keys: occ ? [['#dfe5ea', 'Closure device'], ['#4f8fd0', 'Delivery catheter'], [REDK, 'Blood still leaking']] : g.keys || (g.cond ? [...WIRE, ...FLOWK] : g.flow ? FLOWK : [[REDK, 'Coronary artery'], ['#6a5a98', 'Cardiac vein']])}); return; }
-    sim.callouts?.([]); sim.setCond?.(false); sim.caption?.({head, cap: st.three || '', keys: []});
+    lungTree(sim, false); sim.callouts?.([]); sim.setCond?.(false); sim.caption?.({head, cap: st.three || '', keys: []});
     if (y.see != null) sim.toggleSee(!!y.see);
     if (y.flow != null) sim.setFlow?.(!!y.flow);
     if (y.focus) { const f = sim.focusKey?.(); if (f) sim.focusOn?.(f, null, true); else sim.goView(s.view || 'front'); } else if (y.view) sim.goView(y.view);
   }
-  function closed() { const sim = window.__sim; sim?.callouts?.([]); sim?.caption?.(null); }
+  function closed() { const sim = window.__sim; if (sim) lungTree(sim, false); sim?.callouts?.([]); sim?.caption?.(null); }
   if (H6.anims) Object.assign(A, H6.anims({ecgFn, lbl, clamp, heart4}));
   const reg = () => window.CaseWalk && window.__sim?.cur ? (window.CaseWalk.register({sim: 'heart', frame: {pe_rv: 560, tx_surgery: 560, valve: 560, congenital: x => /pda|tga/.test(x.kind) ? 0 : 560, cardiomyo: 560, heart4: 560, fontan7: 740, suck7: 740, fiber8: 664}, host: '#cbody > h2', current: () => window.__sim?.cur?.id, build, anims: A, sync, own3d: true, reset: () => {}, closed, unfollow: closed}), true) : false;
   if (!reg()) { const t = setInterval(() => { if (reg()) clearInterval(t); }, 300); }
