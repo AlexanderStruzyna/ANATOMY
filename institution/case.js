@@ -13,7 +13,7 @@
   const own = Object.hasOwn(window.SCHOOL_CASES, LESSON) ? window.SCHOOL_CASES[LESSON] : null, book = !own && window.CASE_LESSONS, page0 = book && Object.hasOwn(book, ASKED.get('guide') || '') ? book[ASKED.get('guide')] : null;
   const SKILL = own?.skill ? own : page0 ? { ...page0, skill: true, written: true, on: ASKED.get('guide'), name: 'Guided lesson' } : null;   // a skill lesson: written pages on one case of a simulator (skills.js), or a case with pages of its own (lessons/<simulator>/<case>.json)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=830', 'know.js?v=836', 'live.js?v=804', 'eye.js?v=18', 'drive.js?v=806', 'guide.js?v=812', ...(SKILL ? ['hands.js?v=811', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=830', 'know.js?v=865', 'live.js?v=804', 'eye.js?v=18', 'drive.js?v=806', 'guide.js?v=812', ...(SKILL ? ['hands.js?v=811', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {
@@ -67,7 +67,9 @@
       close = {f, up: new Promise(ok => f.addEventListener('load', () => { const poll = setInterval(() => { if (f.contentWindow?.GStage) { clearInterval(poll); f.classList.add('ready'); ok(f.contentWindow.GStage); } }, 80); }))};
       f.addEventListener('load', () => { for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel']) f.contentWindow.addEventListener(e, active, {passive: true}); });
     }
-    close.f.classList.add('on'); close.up.then(S => { if (now !== o) return; S.show(o.s, o.step, !!o.tx, window.GUIDE_SCENES.cells.find(c => c.ref === o.s)?.f); if (S.words) words(o, () => ({ rows: S.words()?.rows })); });
+    close.f.classList.add('on'); close.up.then(S => { if (now !== o) return; const shown = S.show(o.s, o.step, !!o.tx, window.GUIDE_SCENES.cells.find(c => c.ref === o.s)?.f);
+      if (S.words) Promise.resolve(shown).then(() => { if (now === o) words(o, () => ({ rows: S.words()?.rows })); }, () => {});   // only when the new close-up is open: until then the frame still holds the values of the picture before
+    });
   }
   // What a drawn picture says (its title and its values) stands under it as real text, so that the drawing can be as large as the frame. The simulator knows the words once it has drawn the picture.
   function words(o, get, three = '', n = 0) {
@@ -83,7 +85,8 @@
     clearTimeout(capT); capT = setTimeout(() => {
       if (now !== o) return; const rows = (get()?.rows || []).map(r => Array.isArray(r) ? r[0] : r?.t ?? r).filter(Boolean).map(String), ul = $('#cap').querySelector('.said ul');
       if (rows.length && rows.join() !== was.join()) { if (!ul) return words(o, get); ul.replaceChildren(...rows.map(r => el('li', {}, r))); }
-      live(o, get, rows.length ? rows : was);
+      else if (!rows.length && was.length && ul) { ul.remove(); if (!$('#cap').textContent.trim()) $('#cap').hidden = true; }   // the picture now on the screen has no values: none of an earlier picture may stay
+      live(o, get, rows);
     }, 450);
   }
   // A picture of a guided lesson can come from another simulator (a line shown on the whole body) or from another case: it opens there, without a case unless one is named.
