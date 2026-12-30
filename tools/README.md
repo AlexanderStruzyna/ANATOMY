@@ -216,6 +216,19 @@ every signal of the finger. Call `controls.update()` before anything that places
 sharpness copies; where real3d.js draws, its section 14 looks after the sharpness instead. `lite.js` section 6 keeps a turn or a pinch from
 counting as a tap. Switches for a test: `?pace=0` always full sharpness, `?pace=0.6` always this share, `?near=0` without the moved front plane.
 
+### What a picture may cost (2026-12-30)
+A finger turning a model needs a new picture every 8 to 16 ms, so the program itself has 2 to 5 ms for each on a phone. What cost most, and the rules that came out of it:
+- **Never ask the page for a size after something was written in the same picture** (names over the model, numbers, alarms). `clientWidth`, `innerWidth`,
+  `getBoundingClientRect` and even `ctx.font = ...` on a canvas of the page make the browser lay out the whole page again. Draw monitors first, then place the
+  names; take the size of an element from `__lite.size(element)` (lite.js keeps it with a ResizeObserver).
+- **Repeating jobs** (`setInterval` of 150 ms and longer) that take more than 1 ms wait while the model is moved, at most 5 s, then run one by one (lite.js
+  section 7). `__lite.moving()` tells whether the view is moving. A job should still look only at what has changed.
+- **Bundles** (real3d.js section 9): parts whose shaders and own values are the same are drawn in one step. While pictures follow each other quickly, the bundles
+  are asked in turns (3 to 6 pictures for all), so a change of color or place can show up to 0.1 s late. Parts in a bundle are taken out of their parents for the
+  picture and put back after it. Bones, reproductive and hormones have extra lists (`SIMS.<sim>.see`, `CFG.own`). Test with `?bunch=0`.
+- **Blood cells** (`vascular/cells.js`): the course of every vessel lies in a small picture, the graphics chip places the cells; a cell is four numbers.
+- See-through parts with two sides made three.js look up their shader again twice in every picture; `twoSides()` in real3d.js keeps both ready.
+
 ## True course of nerves and vessels (tools/inside/)
 
 The paths in `vascular/vessels.json` and `nervous-system/nerves.json` are measured against the original skin, bones and muscles of BodyParts3D, so that every part lies at its real depth. Needs numpy, scipy, trimesh and the STL folder of the data in `BODYPARTS3D`; work files go to `/tmp/anatomy-inside/`. Everything starts from the paths as they were before (`OLD` in `lib.py`).
