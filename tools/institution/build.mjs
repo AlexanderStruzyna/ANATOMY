@@ -138,10 +138,10 @@ function boxes(o) { if (!o.at) return; const at = o.at, seen = o.h.split(mark), 
 const FIELD = { why: 'why', watch: 'watch', tip: 'tip', warn: 'warn', tag: 'tag' }, LISTS = { num: 'num', err: 'err', how: 'how' };
 const seat = (() => { let n = 0; const o = []; return () => { if (!o.length) { o.push(0, 1, 2, 3); for (let i = 3; i > 0; i--) { n = (n * 9301 + 49297) % 233280; const j = Math.floor(n / 233280 * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } } return o.pop(); }; })();
 for (const [f, text] of texts) {
-  let D = null, s = null, stage = null, add = null, n = 0; const bad = m => { throw Error(`skills/${f}:${n}: ${m}`); };
+  let D = null, s = null, stage = null, add = null, guest, n = 0; const bad = m => { throw Error(`skills/${f}:${n}: ${m}`); };
   const pics = l => l.split(';').map(x => x.trim()).filter(Boolean).map(ref0 => { const [ref, label] = ref0.split('='); if (label === '') bad(`no name after = in ${ref0}`); look(ref); return ref0; }), look = ref => { const [x, far] = ref.split('@'); if (far) { const [s2, home] = far.split(':'); if (!window.CASEINDEX[s2] || (home && !window.CASEINDEX[s2].some(c => c[0] === home)) || (!home && !x.startsWith('x:'))) bad(`no simulator or case ${far}`); one(x, s2); return; } one(x, shelf[Object.keys(files).at(-1)].on.split(':')[0]); };
   const one = (x, sim) => { const c = /^(.+)\/(\d+)\+?$/.exec(x); if (/^g\d+[pb]?$/.test(x)) return x; const v = /^x:(\w+)\/([\w~-]+)$/.exec(x); if (v) { const L = window.LIVE[v[1]]; if (v[2].includes('~') && !(v[1] === 'mol' && MOLS[v[2]])) bad(`no words for ${x}`); if (!L || (L.sims && !L.sims.includes(sim)) || !(L.ok ? L.ok(sim, v[2]) : L.n ? +v[2] < L.n : L.ids[sim]?.includes(v[2]))) bad(`no view ${x} in ${sim}`); return x; } const len = c && (cuts[c[1]] || cellOf.get(c[1]))?.steps.length; if (!len || +c[2] >= len) bad(`no picture ${x}`); return x; };
-  const next = o => { s = { ...o, ...(stage ? { stage } : {}) }; stage = add = null; D.steps.push(s); };
+  const next = o => { s = { ...o, ...(stage ? { stage } : {}), ...(guest !== undefined ? { guest } : {}) }; stage = add = null; guest = undefined; D.steps.push(s); };
   for (const line of text.split('\n')) {
     n++; const t = line.trim(); if (!t || t.startsWith('//')) continue; let m;
     if ((m = /^=== (.+)$/.exec(t))) { const [id, name, level, mins, on, group] = m[1].split('|').map(x => x.trim()), [sim, c] = on.split(':'); if (!/^[a-z0-9-]{1,40}$/.test(id) || window.SCHOOL_CASES?.[id] || shelf[id]) bad('name'); if (!(window.CASEINDEX[sim] || []).some(x => x[0] === c)) bad(`no case ${on}`);
@@ -152,7 +152,7 @@ for (const [f, text] of texts) {
     if ((m = /^@patient(?: ([\w-]+) \| (.+))?$/.exec(t))) { const [sim, own] = shelf[id].on.split(':'), c = m[1] || own, P = people[sim] && JSON.parse(people[sim])[c]; if (!P) bad(`patients/${sim}.txt does not introduce ${c}`);
       if (!m[1]) { next({ k: 'patient' }); continue; }   // a second patient, from another case of the same simulator, with the first measurements in words
       const vit = {}; for (const x of m[2].split(',')) { const [, a, b] = /^\s*(HR|BP|SpO2|RR|T) ([\d./]+)%?\s*$/.exec(x) || bad(`measurement ${x}`); vit[{ HR: 'hr', BP: 'bp', SpO2: 'spo2', RR: 'rr', T: 'temp' }[a]] = b; } next({ k: 'patient', of: c, pt: P.slice(0, 5), vit }); continue; }
-    if ((m = /^# (.+)$/.exec(t))) { stage = m[1]; continue; }
+    if ((m = /^# (.+?)(?: \| (.+))?$/.exec(t))) { stage = m[1]; if (m[2]) guest = m[2] === '-' ? '' : m[2]; continue; }   // # Stage | who: the line "Your patient" from here on, - for nobody
     const [head, ...more] = t.slice(2).split('|').map(x => x.trim());
     if (t.startsWith('## ')) { const [title, p] = t.slice(3).split('|').map(x => x.trim()); next({ k: 'p', t: title, h: '', ...(p ? { pics: pics(p) } : {}) }); continue; }
     if (t.startsWith('? ')) { next({ k: 'ask', q: head, topic: more[0], ...(more[1] ? { pics: pics(more[1]) } : {}), o: [] }); if (!more[0]) bad('no topic'); if (/<\w|\*\*/.test(head)) bad('a question is plain text'); continue; }

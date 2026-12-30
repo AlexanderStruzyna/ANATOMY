@@ -351,3 +351,29 @@ doselow17 | J Am Coll Cardiol 2017, 14,865 people on a blood thinner | https://p
 rateaf20 | RATE-AF, JAMA 2020, 160 people | https://pubmed.ncbi.nlm.nih.gov/33351042/
 theotox26 | StatPearls 2026, poisoning with theophylline | https://pubmed.ncbi.nlm.nih.gov/30422557/
 theocip88 | Antimicrob Agents Chemother 1988, theophylline with ciprofloxacin | https://pubmed.ncbi.nlm.nih.gov/3348614/
+alarms20 | Anesth Analg 2020, a count of ventilator alarms in intensive care | https://pubmed.ncbi.nlm.nih.gov/30234538/
+alarmrev20 | Review of ventilator alarms, Respir Care 2020 | https://pubmed.ncbi.nlm.nih.gov/32457173/
+fingerlag19 | Lung 2019, 90 people whose oxygen fell during an examination of the airways | https://pubmed.ncbi.nlm.nih.gov/30474708/
+clamp23 | Test of clamps for breathing tubes on a model, 2023 | https://pubmed.ncbi.nlm.nih.gov/37386327/
+tubes08 | Test of narrowed breathing tubes, 2008 | https://pubmed.ncbi.nlm.nih.gov/18177540/
+suction22 | US guideline on suctioning, AARC 2022 | https://pubmed.ncbi.nlm.nih.gov/35078900/
+suction13 | Respir Care 2013, 9,500 times of suctioning before and after a guideline | https://pubmed.ncbi.nlm.nih.gov/23466423/
+saline23 | Review of 16 studies on salt water before suctioning, 2023 | https://pubmed.ncbi.nlm.nih.gov/37384975/
+humid12 | US guideline on warm, moist air, AARC 2012 | https://pubmed.ncbi.nlm.nih.gov/22546299/
+plugpc02 | Anesth Analg 2002, a tube that closes slowly in pressure control | https://pubmed.ncbi.nlm.nih.gov/12088967/
+tptx15 | Ann Surg 2015, 183 reported cases of tension pneumothorax and 5 larger studies | https://pubmed.ncbi.nlm.nih.gov/25563887/
+lines15 | 3SITES, N Engl J Med 2015, 3,471 central lines | https://pubmed.ncbi.nlm.nih.gov/26398070/
+lus20 | Cochrane review 2020, ultrasound or X-ray for air around the lung | https://pubmed.ncbi.nlm.nih.gov/32702777/
+needle25 | World J Emerg Surg 2025, 51 studies on needles for tension pneumothorax | https://pmc.ncbi.nlm.nih.gov/articles/PMC12087068/
+decomp26 | Review of letting air out of the chest after an injury, 2026 | https://pmc.ncbi.nlm.nih.gov/articles/PMC13844968/
+leak93 | Crit Care Med 1993, 18 breathing tubes removed for a large leak | https://pubmed.ncbi.nlm.nih.gov/8472570/
+nap11 | NAP4, a count of all serious airway accidents in the UK in one year, 2011 | https://pubmed.ncbi.nlm.nih.gov/21447489/
+selfext24 | Safe-ICU, 605 lost breathing tubes in 47 French units, 2024 | https://pubmed.ncbi.nlm.nih.gov/39089458/
+selfext25 | Crit Care 2025, 701 patients who pulled out their own tube | https://pubmed.ncbi.nlm.nih.gov/40624565/
+trip13 | Ann Intensive Care 2013, 262 trips inside a hospital | https://pubmed.ncbi.nlm.nih.gov/23587445/
+trip26 | Study of 160 trips in 9 French units, 2026 | https://pubmed.ncbi.nlm.nih.gov/42843783/
+depth95 | Acad Emerg Med 1995, the depth of the tube in 83 patients | https://pubmed.ncbi.nlm.nih.gov/7606606/
+tip76 | AJR 1976, 100 patients, where the tip belongs on the X-ray | https://pubmed.ncbi.nlm.nih.gov/183529/
+chin94 | Study of 50 adults, how the tube moves with the head, 1994 | https://pubmed.ncbi.nlm.nih.gov/7818064/
+apnea02 | Study of the sleep of 11 patients on a ventilator, 2002 | https://pubmed.ncbi.nlm.nih.gov/12406837/
+bedside24 | US guideline on checking the ventilator and the patient, AARC 2024 | https://pubmed.ncbi.nlm.nih.gov/39048148/

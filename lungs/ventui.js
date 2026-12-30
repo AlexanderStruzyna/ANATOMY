@@ -1,8 +1,8 @@
 // Ventilator console: a pop-up that looks and works like a bedside ventilator. Screen (waveforms or loops), mode keys,
 // and rotary dials you turn by dragging (up/right = more), the mouse wheel, or the small − / + keys.
 // Off the ventilator it shows the oxygen device in use with its own dials.
-import {Sx, MODES, KNOBS, DEVICES, onVent, pbw} from './phys.js?v=795';
-import {drawVent, VSCR} from './monitor.js?v=795';
+import {Sx, MODES, KNOBS, DEVICES, onVent, pbw} from './phys.js?v=796';
+import {drawVent, VSCR} from './monitor.js?v=796';
 
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
 const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'}[c]));
@@ -47,7 +47,7 @@ function refresh() {
 }
 
 // the alarms in the words of a lesson
-const PLAIN = [[/disconnect/, 'Low pressure: a hose has come off'], [/^Low exhaled/, 'Low volume: too little air comes back'], [/^Low minute/, 'Too little air in a minute'], [/^High minute/, 'Too much air in a minute'], [/^High respiratory rate/, 'High rate'], [/auto-PEEP/, 'Air is still flowing out when the next breath starts'], [/^SpO2 (\d+)%/, 'Low oxygen: $1% on the finger'], [/^Double/, 'Two breaths on top of each other']];
+const PLAIN = [[/disconnect/, 'Low pressure: a hose has come off'], [/^High pressure limit/, 'High pressure: each breath is cut short'], [/^Leak/, 'Leak: less air comes back than goes in'], [/^Apnea/, 'No breaths of his own: the backup has taken over'], [/^EtCO2 lost/, 'No carbon dioxide comes back'], [/^Low exhaled/, 'Low volume: too little air comes back'], [/^Low minute/, 'Too little air in a minute'], [/^High minute/, 'Too much air in a minute'], [/^High respiratory rate/, 'High rate'], [/auto-PEEP/, 'Air is still flowing out when the next breath starts'], [/^SpO2 (\d+)%/, 'Low oxygen: $1% on the finger'], [/^Double/, 'Two breaths on top of each other']];
 const plainAlarm = m => { for (const [re, t] of PLAIN) { const x = re.exec(m); if (x) return t.replace('$1', x[1] ?? ''); } return m; };
 
 function build() {
