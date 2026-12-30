@@ -21,6 +21,19 @@ const BL=(()=>{
   return[0,up(-8.5),up(-7.0),up(-6.4),Math.min(o/400-0.03,up(-5.75)),o/400,1]}
  /* places every d cm along a line of points */
  function even(P,d){const o=[P[0].clone()];let w=d;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],L=a.distanceTo(b);while(w<=L){o.push(a.clone().lerp(b,w/L));w+=d}w-=L}o.push(P[P.length-1].clone());return o}
+ /* Which artery and which vein serve every point of the cortex: worked out beforehand by tools/brain/map.mjs (brainmap.bin, loaded with the model), because
+    it is the longest single job of the start. The file holds a sum over the model and all courses; if it does not fit any more, map() says null, the page
+    works it out itself, and made() keeps the answer for the tool. File: length of the text, text {sum, reg, ven, n}, then per half n bytes each: place in
+    `reg`, closeness to the next territory (0 to 255), place in `ven` */
+ let MAPH=null;const MADE={},SUM={};
+ const word=t=>{let h=7;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h};
+ function sum(A,f,h){const W={};for(let i=0;i<A.length;i++)h=(Math.imul(h,33)^(f&&i%4===3?W[A[i]]||(W[A[i]]=word(f(A[i]))):Math.round(A[i]*200)))|0;return h}
+ function map(S,base,PT,vv){let h=sum(base,0,5381);for(const A of PT)h=sum(A,r=>REG[r].key,h);h=SUM[S]=sum(vv,i=>E[i].id,h)>>>0;if(!BRAIN_MAP)return null;
+  if(!MAPH){const n=new DataView(BRAIN_MAP).getUint32(0,true);MAPH=JSON.parse(new TextDecoder().decode(new Uint8Array(BRAIN_MAP,4,n)));MAPH.at=4+n}
+  if(MAPH.sum[S]!==h){console.warn('brainmap.bin is older than the model or the vessels: run tools/brain/map.mjs');return null}
+  const n=MAPH.n[S],o=MAPH.at+(S==='L'?0:3*MAPH.n.L),g=k=>new Uint8Array(BRAIN_MAP,o+k*n,n),R=MAPH.reg.map(id=>REGI[id]),W=MAPH.ven.map(id=>EI[id].idx),r=g(0),v=g(2),reg=new Int16Array(n),ven=new Int16Array(n);
+  for(let i=0;i<n;i++){reg[i]=R[r[i]];ven[i]=W[v[i]]}return{reg,ws:g(1),ven}}
+ function made(S,reg,ws,ven){MADE[S]={reg:Array.from(reg,r=>REG[r].key+'_'+REG[r].side),ws:Array.from(ws,w=>Math.min(255,Math.round(w*32)*8)),ven:Array.from(ven,i=>E[i].id),sum:SUM[S]}}
  /* which point is nearest? A: x, y, z, number, x, y, ... The points lie in boxes (cm wide), and the boxes are searched from the inside out.
     Answer: [number, distance], the same two places every time */
  function finder(A,wide){const w=wide||1,m=A.length/4,lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(let i=0;i<A.length;i+=4)for(let k=0;k<3;k++){if(A[i+k]<lo[k])lo[k]=A[i+k];if(A[i+k]>hi[k])hi[k]=A[i+k]}
@@ -72,7 +85,7 @@ const BL=(()=>{
  function blood(m,key){m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
    sh.vertexShader='attribute vec4 aF;uniform sampler2D blS;uniform float blN;varying vec4 vBl;varying vec4 vBs;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvBl=aF;vBs=texture2D(blS,vec2((aF.x+0.5)/blN,0.5));');
    sh.fragmentShader='uniform float blK;\n'+sh.fragmentShader.replace('#include <common>','#include <common>\n'+LOOK)
-    .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\n{float bm=length(vBl.zw),bv=min(vBs.z,1.0),bd=step(1.5,vBs.z);diffuseColor.rgb*=mix(vec3(0.90,0.60,0.60),mix(vec3(0.62,0.55,0.70),vec3(0.95,0.86,0.88),bd),bv);\n if(bd>0.5&&bm>0.76){diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.60,0.50,0.55),0.42);roughnessFactor=mix(roughnessFactor,0.62,0.6);}\n if(bm<0.76){vec3 cw=mix(vec3(0.80,0.50,0.46),vec3(0.58,0.46,0.56),bv),cl=mix(vec3(0.27,0.022,0.030),vec3(0.105,0.030,0.085),bv);diffuseColor.rgb=mix(cl,cw,smoothstep(0.24,0.30,bm));roughnessFactor=mix(0.24,0.62,step(0.27,bm));}\n'+
+    .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\n{float bm=length(vBl.zw),bv=min(vBs.z,1.0),bd=step(1.5,vBs.z);diffuseColor.rgb*=mix(vec3(0.80,0.40,0.41),mix(vec3(0.60,0.52,0.62),vec3(0.66,0.58,0.60),bd),bv);\n if(bd>0.5&&bm>0.76){diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.47,0.36,0.40),0.50);roughnessFactor=mix(roughnessFactor,0.70,0.6);}\n if(bm<0.76){vec3 cw=mix(vec3(0.80,0.50,0.46),vec3(0.58,0.46,0.56),bv),cl=mix(vec3(0.27,0.022,0.030),vec3(0.105,0.030,0.085),bv);diffuseColor.rgb=mix(cl,cw,smoothstep(0.24,0.30,bm));roughnessFactor=mix(0.24,0.62,step(0.27,bm));}\n'+
      ' else if(blK*vBs.w>0.001){vec3 q=vec3((vBl.y-vBs.x)*1.55,vBl.zw*1.45+vBl.x*3.7);float s=BLN(q)*0.62+BLN(vec3((vBl.y-vBs.x*0.8125)*3.2+11.0,vBl.zw*2.3+vBl.x*5.1))*0.38;s=smoothstep(0.40,0.70,s);float k=blK*vBs.w;\n  diffuseColor.rgb=mix(diffuseColor.rgb*(1.0-0.24*k),mix(diffuseColor.rgb*1.22+mix(vec3(0.085,0.020,0.012),vec3(0.030,0.040,0.090),bv),diffuseColor.rgb,0.0),s*k+(1.0-k)*0.0);}\n}')};
   m.customProgramCacheKey=()=>'bl'+key;return m}
  const SINUS=/^(SSS\d|STR|ISS)$|^[LR]_(TSa|TSb|SIG|SPS|IPS)$/;
@@ -112,7 +125,7 @@ void main(){
   const A=new Int16Array(buf,o,3*nc);o+=6*nc;const[cn,sf,nm,ra,rb]=[0,1,2,3,4].map(k=>new Uint8Array(buf,o+k*nc,nc)),ns=np-nc;o+=5*nc;const Q=[0,1,2].map(k=>new Int8Array(buf,o+k*ns,ns));
   const H=Math.ceil(np/W),P=new Float32Array(W*H*4);for(let c=0,i=0,j=0;c<nc;c++){const n=cn[c];let x=A[c],y=A[nc+c],z=A[2*nc+c];for(let k=0;k<n;k++,i++){if(k){x+=4*Q[0][j];y+=4*Q[1][j];z+=4*Q[2][j++]}P[i*4]=x/1000;P[i*4+1]=y/1000;P[i*4+2]=z/1000;P[i*4+3]=(ra[c]+(rb[c]-ra[c])*k/(n-1||1))/3000}}
   const tx=NU.tP.value=new THREE.DataTexture(P,W,H,THREE.RGBAFormat,THREE.FloatType);tx.minFilter=tx.magFilter=THREE.NearestFilter;tx.needsUpdate=true;NU.uT.value=[W,H];
-  const mat=new THREE.ShaderMaterial({name:'pial net',uniforms:NU,vertexShader:NV,fragmentShader:NF,clipping:true,clippingPlanes:CLIPS,side:THREE.DoubleSide,alphaToCoverage:true});
+  const mat=new THREE.ShaderMaterial({name:'pial net',uniforms:NU,vertexShader:NV,fragmentShader:NF,clipping:true,clippingPlanes:CLIPS,clipIntersection:WED,side:THREE.DoubleSide,alphaToCoverage:true});
   const L=Array.from({length:6},()=>({p:[],f:[],i:[]})),use=Math.round(nc*share);let i0=0;
   for(let c=0;c<nc;c++){const n=cn[c];if(c<use){const g=L[sf[c]],id=EI[names[nm[c]]]?EI[names[nm[c]]].idx:0;let s=(c*1.37)%20;for(let k=0;k<n;k++){const i=i0+k,j=i*4;if(k)s+=Math.hypot(P[j]-P[j-4],P[j+1]-P[j-3],P[j+2]-P[j-2]);const e=k===0?-1:k===n-1?1:0,b=g.p.length/3;g.p.push(i,-1,e,i,1,e);g.f.push(id,s,id,s);if(k<n-1)g.i.push(b,b+2,b+1,b+1,b+2,b+3)}}i0+=n}
   const M=L.map((g,k)=>{const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(new Float32Array(g.p),3));q.setAttribute('aF',new THREE.BufferAttribute(new Float32Array(g.f),2));q.setIndex(new THREE.BufferAttribute(new Uint32Array(g.i),1));q.boundingSphere=new THREE.Sphere(V(0,-1,0),14);q.__far=null;      // (its numbers are no places: far3d.js must not simplify it)
@@ -120,9 +133,15 @@ void main(){
    const m=new THREE.Mesh(q,mat);m.name='pial net';m.frustumCulled=false;m.raycast=()=>{};m.userData={ghost:true,net:k};(k&1?G.vein:G.art).add(m);
    m.onBeforeRender=(r,sc,cam)=>{const rt=r.getRenderTarget(),h=rt?rt.height:r.domElement.height;NU.uPx.value=cam.isPerspectiveCamera?2*Math.tan(cam.fov*Math.PI/360)/cam.zoom/h:0;mat.uniformsNeedUpdate=true};return m});
   NET={P,base:P.slice(),np,tx,M,mat,near:null,was:false,cn,sf,nc};sync();moved()}
+ /* light mode draws without smooth edges: there a thin thread is blended in as much as it is thinner than a point (else a hard scribble), and the thinnest stay away */
+ const plainEdge=()=>window.Real3D&&typeof Real3D.look==='boolean'?!Real3D.look:!renderer.getContext().getContextAttributes().antialias;
+ function edge(){const l=plainEdge(),m=NET.mat;if(NET.light===l)return;NET.light=l;m.transparent=l;m.depthWrite=!l;m.alphaToCoverage=!l;m.needsUpdate=true;for(const o of NET.M)o.geometry.setDrawRange(0,l?Math.floor(o.geometry.index.count/3*0.6)*3:Infinity)}
  /* what the net shows with: the solid surface of its half and the named vessels on it */
- function sync(){if(!NET)return;const cx=G.cortex.visible;for(let k=0;k<6;k++){const S='LR'[k>>1],m=k<4?HEM[S].sim.mesh:CBL.mesh,o=k<4?cx:G.cbl.visible,mt=m.material,ids=k&1?['_bv2','_bv4','_TRO','_LAB']:['_mCent','_mAng','_acav1','_mPref'];
+ function sync(){if(!NET)return;edge();const cx=G.cortex.visible;for(let k=0;k<6;k++){const S='LR'[k>>1],m=k<4?HEM[S].sim.mesh:CBL.mesh,o=k<4?cx:G.cbl.visible,mt=m.material,ids=k&1?['_bv2','_bv4','_TRO','_LAB']:['_mCent','_mAng','_acav1','_mPref'];
    NET.M[k].visible=o&&m.visible&&!(mt.transparent&&mt.opacity<0.7)&&(k>3||ids.some(i=>EI[S+i].mesh.visible))}}
+ /* the pie wedge takes its vessels with it: without this they hung in the air where the brain was gone */
+ let WED=false;
+ function wedge(on){if(on===WED)return;WED=on;const L=Object.values(VM);if(NET)L.push(NET.mat);for(const m of L){if(m!==(NET&&NET.mat))m.clippingPlanes=on?CLIPS:null;m.clipIntersection=on;m.needsUpdate=true}}
  /* the brain has been pushed: every point of the net goes with the nearest point of the surface */
  function moved(){if(!NET)return;const T=[HEM.L.geo,HEM.R.geo,CBL.mesh.geometry],B=[HEM.L.base,HEM.R.base,CBL.mesh.userData.def?CBL.mesh.userData.def.base:T[2].attributes.position.array];
   let any=0;for(let k=0;k<3&&!any;k++){const a=T[k].attributes.position.array,b=B[k];for(let i=0;i<b.length;i+=291)if(Math.abs(a[i]-b[i])>0.003||Math.abs(a[i+1]-b[i+1])>0.003||Math.abs(a[i+2]-b[i+2])>0.003){any=1;break}}
@@ -180,5 +199,5 @@ void folds(){vec2 o=vBo.xy;float r2=max(dot(o,o),1e-3),r=sqrt(r2),K=20.37183,ph=
  function dress(){if(!renderer.capabilities.isWebGL2)return;for(const o of[HEM.L.sim.mesh,HEM.R.sim.mesh,CBL.mesh,BS.mesh])o.userData.look='pia';surface(HEM.L.sim.mesh,0);surface(HEM.R.sim.mesh,0);surface(CBL.mesh,1);foldAt(CBL.mesh.geometry)}
  function loadSkin(url){if(!renderer.capabilities.isWebGL2)return;const cb=CBL.mesh.geometry.attributes.position.array.slice();
   fetch(url).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>{GRID=grids(b);film(HEM.L.geo,HEM.L.base,GRID[0]);film(HEM.R.geo,HEM.R.base,GRID[1]);film(CBL.mesh.geometry,cb,GRID[2])}).catch(e=>console.warn('brain film',e))}
- return{sync,moved,loadNet,loadSkin,dress,under,get grid(){return GRID},get net(){return NET},even,finder,course,nodes,twigs,icaParts,tube,vessel,blood,step,taper,sides,U,has:id=>!!BV[id]}
+ return{map,made,MADE,sync,moved,wedge,loadNet,loadSkin,dress,under,get grid(){return GRID},get net(){return NET},even,finder,course,nodes,twigs,icaParts,tube,vessel,blood,step,taper,sides,U,has:id=>!!BV[id]}
 })();

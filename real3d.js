@@ -131,7 +131,7 @@
   var SIMS = {
     heart: {cats: {wall: 'heart', pap: 'heart', node: null}},
     lungs: {cats: {lobe: 'lung', pleura: null}},                  // the lobes draw their lobules themselves (R3D_BARE) and take the wet film and the light
-    'brain-sim': {def: 'brain', film: 0.7},
+    'brain-sim': {def: 'brain', film: 0.7, kinds: {nerve: {c2: 0xc9a794, o: 0.4, s: 0.45}, gland: {c2: 0xb07868, o: 0.3}}},
     // see-through parts that may be drawn together (section 9), from the inside out
     musculoskeletal: {see: {cartilage: 1, tendon: 2, nerve: 2, vessel: 2, organ: 3, node: 3, membrane: 4}},
     // the body around the organs, see section 8: [lowest opacity that still counts as the normal look, layer from the inside out]
@@ -265,7 +265,8 @@
   var STATE = {};                                      // per tissue: the shader values shared by all its materials
   function tissue(key) {
     var K = STATE[key]; if (K) return K;
-    var d = KIND[key], c2 = lin(d.c2), film = CFG.film === undefined ? 1 : CFG.film;
+    var d = KIND[key]; if (CFG.kinds && CFG.kinds[key]) d = Object.assign({}, d, CFG.kinds[key]);      // a simulator's own shade of a tissue
+    var c2 = lin(d.c2), film = CFG.film === undefined ? 1 : CFG.film;
     K = STATE[key] = {key: key, d: d, n: 0,
       uC: {value: blankC}, uN: {value: blankN},
       uA: {value: [1 / d.cm, d.n, d.c, d.o]}, uB: {value: [c2[0], c2[1], c2[2], d.r]},
