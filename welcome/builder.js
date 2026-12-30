@@ -124,6 +124,7 @@
     const QUIZ = { first: 'First quiz', last: 'Last quiz', practice: 'Practice quiz' };
     const quizName = s => s.set === 'practice' ? `Practice quiz: ${SIMS[s.ref][0]}` : QUIZ[s.set];
     const sq = (text, label, fn, off) => el('button', { type: 'button', class: 'sq', 'aria-label': label, disabled: off, on: { click: fn } }, text);
+    let postReady = false;
     function drawSteps() {
       $('#nosteps').hidden = steps.length > 0; $('#steps').hidden = !steps.length;
       $('#steps').replaceChildren(...steps.map((s, i) => {
@@ -136,12 +137,58 @@
           el('label', {}, mins, 'min'),
           el('div', { class: 'row' }, sq('↑', `Move ${s.name} up`, () => move(-1), i === 0), sq('↓', `Move ${s.name} down`, () => move(1), i === steps.length - 1), sq('✕', `Take ${s.name} out`, () => { steps.splice(i, 1); touch(); drawSteps(); drawFound(); })));
       }));
+      if (postReady) drawPost();   // the questions to choose from follow the steps
     }
     drawSteps();
 
+    // ---------- the post test: on or off, how long, the pass mark, the tries, and which questions ----------
+    const T = { on: true, n: 25, pass: 80, tries: 3, picks: null, ...(m?.post || {}) }, PK = { one: 'One answer', multi: 'Select all', order: 'Put in order', match: 'Matching' };
+    let pool = null, picks = new Set(T.picks || []), poolFor = '';
+    const stepsKey = () => steps.map(s => s.kind + ' ' + s.ref).join('|');
+    function drawPost() {
+      const sel = (id, label, list, now, set) => { const x = el('select', { id, on: { change: () => { set(+x.value); touch(); drawPost(); } } }, ...list.map(([v, t]) => el('option', { value: v, selected: v === now }, t))); return el('div', {}, el('label', { for: id }, label), x); };
+      const on = el('input', { type: 'checkbox', checked: T.on, on: { change: () => { T.on = on.checked; touch(); drawPost(); } } });
+      const mode = (v, t, sub) => { const i = el('input', { type: 'radio', name: 'pmode', checked: (T.picks !== null) === v, on: { change: () => { T.picks = v ? [...picks] : null; touch(); drawPost(); if (v) loadPool(); } } }); return el('label', { class: 'pickone' }, i, el('span', {}, t, el('small', {}, sub))); };
+      const kids = [el('label', { class: 'pickone' }, on, el('span', {}, 'Students take a post test when every step is finished', el('small', {}, 'The module then shows a green circle and a Post test button. A passed test gives a certificate that the student can print or send to you.')))];
+      if (T.on) {
+        kids.push(el('div', { class: 'grid3' }, sel('pn', 'Questions', [10, 15, 20, 25, 30].map(v => [v, v + ' questions']), T.n, v => { T.n = v; }),
+          sel('ppass', 'Pass mark', [50, 60, 70, 75, 80, 85, 90, 100].map(v => [v, v + '%']), T.pass, v => { T.pass = v; }),
+          sel('ptries', 'Tries', [[1, '1 try'], [2, '2 tries'], [3, '3 tries'], [5, '5 tries'], [0, 'No limit']], T.tries, v => { T.tries = v; })),
+          el('div', { class: 'picks' }, mode(false, 'Suggested questions', `${T.n} questions spread over the lessons of the module, in a mix of kinds: one answer, select all that apply, put in order and matching, with EKG strips and pictures where the lessons have them. A second try gets other questions.`),
+            mode(true, 'I choose the questions', 'Tick the questions from the list of everything the lessons of this module offer. Every student and every try gets the ones you chose.')));
+        if (T.picks !== null) kids.push(pickList());
+      }
+      $('#post').replaceChildren(el('legend', {}, 'Post test'), ...kids);
+    }
+    async function loadPool() {
+      if (!steps.length) { pool = { pool: [], suggested: [] }; poolFor = stepsKey(); return drawPost(); }
+      const key = stepsKey(); pool = null; drawPost();
+      const r = await call('POST', 'posttest/pool', { steps, n: T.n, id });
+      if (key !== stepsKey()) return;
+      pool = r.error ? { error: r.error, pool: [], suggested: [] } : r; poolFor = key;
+      if (!r.error) { const have = new Set(r.pool.map(x => x.id)); picks = new Set([...picks].filter(x => have.has(x))); if (!picks.size) picks = new Set(r.suggested); T.picks = [...picks]; }
+      drawPost();
+    }
+    function pickList() {
+      if (!pool || poolFor !== stepsKey()) { if (pool) loadPool(); return el('p', { class: 'muted', role: 'status' }, 'Getting the questions of these lessons…'); }
+      if (pool.error) return el('p', { class: 'err' }, pool.error);
+      if (!pool.pool.length) return el('p', { class: 'muted' }, 'These steps have no questions yet. Add lessons first.');
+      const count = el('p', { role: 'status' }), say = () => { count.className = picks.size < 5 || picks.size > 60 ? 'err' : 'ok'; count.textContent = `${picks.size} chosen of ${pool.pool.length}.` + (picks.size < 5 ? ' Choose at least 5.' : picks.size > 60 ? ' Choose 60 at most.' : ''); T.picks = [...picks]; };
+      const byStep = steps.map((s, i) => [s, pool.pool.filter(x => x.step === i)]).filter(x => x[1].length);
+      const out = el('div', { class: 'qpick' }, el('div', { class: 'row' }, count,
+        el('button', { type: 'button', class: 'quiet small', on: { click: () => { picks = new Set(pool.suggested); touch(); drawPost(); } } }, `Take the suggested ${pool.suggested.length}`),
+        el('button', { type: 'button', class: 'quiet small', on: { click: () => { picks = new Set(); touch(); drawPost(); } } }, 'Clear')),
+        ...byStep.map(([s, list], n) => el('details', { open: n === 0 }, el('summary', {}, el('b', {}, s.name), el('small', {}, ` ${list.filter(x => picks.has(x.id)).length} of ${list.length} chosen`)),
+          el('ul', { class: 'qlist' }, ...list.map(x => { const i = el('input', { type: 'checkbox', checked: picks.has(x.id), on: { change: e => { i.checked ? picks.add(x.id) : picks.delete(x.id); say(); touch(); e.target.closest('details').querySelector('summary small').textContent = ` ${list.filter(y => picks.has(y.id)).length} of ${list.length} chosen`; } } });
+            return el('li', {}, el('label', {}, i, el('span', {}, el('small', { class: 'tags' }, [PK[x.k], x.pic && 'with ' + (x.pic === 'EKG' ? 'an EKG' : 'a picture'), x.t].filter(Boolean).join(' · ')), x.q, el('small', {}, 'Answer: ' + x.answer)))); })))));
+      say(); return out;
+    }
+    postReady = true; drawPost();
+
     async function save() {
       fail(''); $('#save').disabled = true;
-      const body = { id, org: B.org, name: $('#name').value, category: $('#category').value, goal: $('#goal').value, opensOn: $('#opens').value || null, dueOn: $('#due').value || null, steps, to: box.get() };
+      const body = { id, org: B.org, name: $('#name').value, category: $('#category').value, goal: $('#goal').value, opensOn: $('#opens').value || null, dueOn: $('#due').value || null, steps, to: box.get(), post: { on: T.on, n: T.n, pass: T.pass, tries: T.tries, picks: T.on && T.picks !== null ? [...picks] : null } };
+      if (body.post.picks && (body.post.picks.length < 5 || body.post.picks.length > 60)) { $('#save').disabled = false; fail('Choose between 5 and 60 questions for the post test, or use the suggested ones.'); $('#post').scrollIntoView({ block: 'center' }); return false; }
       const r = await call(id ? 'PATCH' : 'POST', 'modules', body);
       $('#save').disabled = false;
       if (r.error) { fail(r.error); $('#err').scrollIntoView({ block: 'center' }); return false; }

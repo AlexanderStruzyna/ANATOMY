@@ -52,6 +52,11 @@
   const bars = list => el('div', { class: 'bars' }, ...list.map(([name, v]) => { const i = el('i', { class: v < 60 ? 'low' : null }); i.style.width = v + '%'; return el('div', { class: 'barrow' }, el('div', {}, el('span', {}, name), el('b', {}, v + '%')), el('div', { class: 'track', 'aria-hidden': 'true' }, i)); }));
   const none = t => el('p', { class: 'muted' }, t);
 
+  // the post test: the best finished try of each person counts, and its number opens the certificate with every answer
+  const hasTest = !!M.post?.on, bestTry = p => [...(p.tests || [])].sort((a, b) => b.passed - a.passed || b.score / b.total - a.score / a.total)[0];
+  const testCell = p => { const t = bestTry(p); if (!t) return 'Not taken'; const v = pct(t.score, t.total);
+    return el('a', { href: 'certificate?id=' + t.id, class: t.passed ? null : 'lowlink' }, `${v}%, ${t.passed ? 'passed' : 'not passed'}`, el('small', { class: 'muted' }, ` ${p.tests.length === 1 ? '1 try' : p.tests.length + ' tries'}`)); };
+
   const step = steps.find(s => s.id === P.get('step'));
   if (step) return report(step);
 
@@ -61,26 +66,27 @@
   let lead = n ? `${done.length} of ${n} ${n === 1 ? 'has' : 'have'} finished the module.` : cls ? 'This module is not assigned to anyone in this class.' : 'This module is not assigned to anyone yet.';
   if (both.length) { const a = mean(both.map(p => score(p, q1))), b = mean(both.map(p => score(p, q2))); const whom = both.length === 1 ? 'the 1 person who took both quizzes' : `the ${both.length} who took both quizzes`;
     lead += b > a ? ` Scores rose from ${a}% to ${b}% for ${whom}.` : b < a ? ` Scores fell from ${a}% to ${b}% for ${whom}.` : ` Scores stayed at ${a}% for ${whom}.`; }
+  if (hasTest && n) { const took = people.filter(p => bestTry(p)), ok = took.filter(p => bestTry(p).passed); lead += took.length ? ` ${ok.length} of ${took.length} who took the post test passed it (pass mark ${M.post.pass}%).` : ' Nobody has taken the post test yet.'; }
   const todo = people.filter(p => !all(p));
   const remind = 'mailto:?' + [['bcc', todo.map(p => p.email).join(',')], ['subject', `Reminder: ${M.name}`], ['body', `This is a reminder to finish the module "${M.name}"${M.dueOn ? `, due ${window.CLS.day(M.dueOn, true)}` : ''}.\n\nOpen it here: ${location.origin}/welcome/classes\n`]].map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
   $('#acts').append(el('button', { class: 'quiet', type: 'button', on: { click: sheet } }, 'Download spreadsheet'));
   const classTopics = lowest(people.reduce((t, p) => add(t, topicsOf(p)), new Map()));
   body.append(
     el('p', { class: 'lead' }, lead),
-    todo.length ? el('div', { class: 'row' }, el('a', { class: 'go', href: remind }, `Email a reminder to ${todo.length === 1 ? '1 person' : todo.length + ' people'}`), el('span', { class: 'muted' }, 'Opens your own email, addressed to everyone who has not finished.')) : null,
+    todo.length ? el('div', { class: 'row' }, el('a', { class: 'go', href: remind }, `Email a reminder to ${todo.length === 1 ? '1 person' : todo.length + ' people'}`), el('span', { class: 'muted' }, 'Opens your own email, addressed to everyone who has not finished.')) : '',
     el('div', { class: 'two' },
       el('section', { class: 'card' }, el('h2', {}, 'What to teach again'), classTopics.length ? [bars(classTopics.slice(0, 6)), none('First answers that were right, lowest first.')] : none('Topics appear once someone answers questions in a case or quiz.')),
       el('section', { class: 'card' }, el('h2', {}, 'Time on each step'), steps.length ? el('ol', { class: 'list' }, ...steps.map(s => { const ws = people.map(p => p.work[s.id]).filter(Boolean);
         return el('li', {}, el('a', { href: link({ module: M.id, step: s.id }) }, el('b', {}, s.name), el('small', {}, ws.length ? `${ws.filter(w => w.finishedAt).length} of ${n} finished, middle time ${time(median(ws.map(w => w.seconds))).toLowerCase()}` : 'Not started'))); })) : none('This module has no steps yet.'))),
-    el('section', { class: 'card' }, el('h2', {}, 'Students'), n ? table(['Student', 'Finished', 'Time spent', 'First quiz', 'Last quiz', 'Hardest topic', 'Last active'], people.map(p => {
+    el('section', { class: 'card' }, el('h2', {}, 'Students'), n ? table(['Student', 'Finished', 'Time spent', ...(hasTest ? ['Post test'] : []), 'First quiz', 'Last quiz', 'Hardest topic', 'Last active'], people.map(p => {
       const c = count(p), a = score(p, q1), b = score(p, q2), hard = lowest(topicsOf(p)).find(x => x[1] < 100), last = Object.values(p.work).map(w => w.updatedAt).sort().at(-1);
-      return [person(p), c ? `${c} of ${steps.length}` : 'Not started', time(spent(p)), a === null ? 'Not taken' : a < 60 ? { low: a + '%' } : a + '%', b === null ? 'Not taken' : b < 60 ? { low: b + '%' } : b + '%', hard ? hard[0] : 'None yet', last ? when(last) : p.lastSignIn ? 'Signed in ' + when(p.lastSignIn).toLowerCase() : 'Never signed in'];
+      return [person(p), c ? `${c} of ${steps.length}` : 'Not started', time(spent(p)), ...(hasTest ? [testCell(p)] : []), a === null ? 'Not taken' : a < 60 ? { low: a + '%' } : a + '%', b === null ? 'Not taken' : b < 60 ? { low: b + '%' } : b + '%', hard ? hard[0] : 'None yet', last ? when(last) : p.lastSignIn ? 'Signed in ' + when(p.lastSignIn).toLowerCase() : 'Never signed in'];
     })) : none('Use Assign on the Assigned modules page to choose who gets it.')));
 
   function sheet() {
     const cell = v => { let t = String(v ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
-    const head = ['Name', 'ID', 'Email', 'Steps finished', 'Minutes in all', 'First quiz %', 'Last quiz %', ...steps.flatMap(s => [`${s.name}: finished`, `${s.name}: minutes`, `${s.name}: score %`, `${s.name}: times opened`])];
-    const rows = people.map(p => [p.name, p.studentId, p.email, count(p), Math.round(spent(p) / 60), score(p, q1) ?? '', score(p, q2) ?? '', ...steps.flatMap(s => { const w = p.work[s.id]; return w ? [w.finishedAt ? w.finishedAt.slice(0, 10) : 'no', Math.round(w.seconds / 60), w.finishedAt && w.total ? pct(w.score, w.total) : '', w.tries] : ['no', 0, '', 0]; })]);
+    const head = ['Name', 'ID', 'Email', 'Steps finished', 'Minutes in all', 'First quiz %', 'Last quiz %', 'Post test %', 'Post test passed', 'Post test tries', 'Certificate number', ...steps.flatMap(s => [`${s.name}: finished`, `${s.name}: minutes`, `${s.name}: score %`, `${s.name}: times opened`])];
+    const rows = people.map(p => [p.name, p.studentId, p.email, count(p), Math.round(spent(p) / 60), score(p, q1) ?? '', score(p, q2) ?? '', ...(t => t ? [pct(t.score, t.total), t.passed ? 'yes' : 'no', p.tests.length, t.id] : ['', '', 0, ''])(bestTry(p)), ...steps.flatMap(s => { const w = p.work[s.id]; return w ? [w.finishedAt ? w.finishedAt.slice(0, 10) : 'no', Math.round(w.seconds / 60), w.finishedAt && w.total ? pct(w.score, w.total) : '', w.tries] : ['no', 0, '', 0]; })]);
     const a = el('a', { href: URL.createObjectURL(new Blob(['\ufeff' + [head, ...rows].map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' })), download: M.name.replace(/[^\w ]+/g, '').trim().replace(/ +/g, '-') + (cls ? '-' + cls.name.replace(/[^\w ]+/g, '').trim().replace(/ +/g, '-') : '') + '-results.csv' });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }
