@@ -246,3 +246,581 @@ And if she suffers from the attacks: an early treatment that brings back the rhy
 - <b>The CHA2DS2-VASc score decides about the blood thinner</b>, and not the EKG of today.
 - <b>Ask who snores.</b> Attacks at night have a reason.
 @bank | x:ekg/afrvr-pulse=Her rhythm once more;x:leads/afrvr-II-V1=Her EKG, all 12 leads
+
+=== heart:postopaf | 22
+# Day two, first walk
+@patient
+
+## What her numbers tell you | x:leads/postopaf-II-V1=Her EKG, all 12 leads
+Two days ago surgeons worked on this heart. A fast pulse can now be a harmless stumble, or the first sign of trouble under the breastbone. Her numbers help you to tell the two apart.
+table: What you see | What it tells you
+row: Pulse 138, without any pattern | Her atria no longer squeeze in order. Each beat gets too little time to fill
+row: Blood pressure 96/62 mmHg | A ventricle that was operated on is stiff. It misses the push of the atria more than a healthy one does
+row: Oxygen 98%, 14 breaths a minute | Her lungs still do their work, although you hear crackles at the bottom of both
+row: 4 lb (about 2 kg) more than before the operation | Water from the operation is still in her body. A part of it stretches her atria
+row: Hemoglobin 9.4 g/dL | Fewer red cells than normal, as expected after this operation. Her heart has to move the blood faster to bring the same oxygen
+row: Potassium 3.6 mEq/L, magnesium 1.6 mg/dL | Both stand at the lower edge
+why: She is awake, her chest does not hurt, and the EKG shows no sign of a bypass that has closed. So nobody has to shock her this minute. But a systolic pressure of 96 mmHg two days after heart surgery leaves little room. Somebody has to stay with her until the pulse is slower.
+
+? Her pulse turns fast and irregular on day two. What do you look for first, before you treat the rhythm itself? | First look | g2=Her heart, 3D
++ Signs of bleeding around the heart or of a closed bypass || Both can show themselves first as a fast pulse, and both can kill within the hour. The rhythm can wait the minute that this check takes.
+- A low potassium, because it would explain the rhythm fully || Hers is at the lower edge, and you will correct it. But it explains little by itself, and it must not stop you from looking for something worse.
+- The exact minute it began, to count the 48 hours || You will need this time later. First you make sure that nothing dangerous hides behind the fast pulse.
+- Coffee on her breakfast tray, since caffeine sets it off || In a trial caffeine did not change how often this rhythm came after an operation [af23].
+
+# Why on day two
+## Before the operation her beta blocker is stopped | x:mol/b1ar-2~blocker=The place her beta blocker used to take, 3D
+For years she took a beta blocker against her high blood pressure. This medicine sits in the docking places for adrenaline on the heart cells, so that adrenaline finds them taken. Before the operation her pressure was low, and the pill was stopped.
+A heart that has lived with a beta blocker for years has built extra docking places. When the pill is missing, adrenaline finds more of them than in a heart that never had one. So her heart went into the operation more excitable than before.
+why: A beta blocker is the best-proven protection against this rhythm. It should be continued or started before a heart operation whenever nothing speaks against it [poaf19].
+
+## The surgeon opens her left atrium and closes it again | heart/reentry/2=A wave that comes back from behind
+To repair the mitral valve, the surgeon has to reach it. The way leads through the wall of the left atrium, which is cut open and sewn shut again. Tubes for the heart-lung machine were placed through the right atrium as well.
+An electrical wave cannot cross a row of stitches. It has to run around it. And a wave that runs around an obstacle can come back to the place where it started, and find the muscle there awake again.
+why: Every fast rhythm of the atria needs such a detour. Before the operation her atria had few. Now they have several, and all of them are fresh.
+
+## By day two her heart is swollen and full | g1p=Day two after the operation;blood/tx-lung/1=Water presses into an air sac
+The body answers every operation with inflammation, the same swelling that you know from a cut in your skin. On the heart it grows over the first days, and this rhythm typically begins two to four days after the operation [poaf19]. Blood that is left in the sac around the heart irritates the atria from outside as well [palacs21].
+The second thing is water. During the operation she got a lot of fluid, and much of it went into the tissue. Now it comes back into her vessels. She weighs 4 lb more than before, you hear it as crackles at the bottom of her lungs, and it stretches the thin walls of her atria.
+why: Swollen, stretched, irritated muscle fires early beats, and it passes waves on more slowly. Both make it easier for a wave to lose its way.
+
+## On her first walk a spark sets it off | heart/af/1=Early beats from the lung veins
+Walking for the first time after an operation is work. It hurts, the heart has to pump more, and the body pours out adrenaline. Her heart meets it without its beta blocker, with extra docking places, with fewer red cells and with potassium and magnesium at the lower edge.
+A few early beats start where the lung veins open into the left atrium. In a healthy atrium they would die out. In hers they find detours and muscle that is ready again too soon, and they break into many small waves. From this moment her atria only quiver.
+It happens to one in three people after a heart operation: in one large study to 695 of 2,109 [postop16].
+
+## Her stiff ventricle misses the push of the atria | g3p=Which waves get through;g3=Her heart, 3D
+Several hundred small waves a minute reach the AV node, the only door to the ventricles. It lets through what it can: 138 beats a minute, without any pattern.
+Normally the atria squeeze just before the ventricles and push a last portion of blood into them. A healthy ventricle hardly needs this help. Hers was stopped for the operation and started again two days ago, and its wall is still swollen and stiff. It fills badly, and now it has lost the push and most of its filling time at once.
+why: This is why her pressure is 96/62 mmHg and why she is tired and short of breath. The rhythm is common. In her heart, today, it still costs a lot.
+
+>> Put her week in the right order | How it happens | x:ekg/af-hide
+
+? Why does this rhythm come two to four days after the operation, and not on the operating table? | How it happens | g1=Her heart, 3D
++ Swelling, returning water and adrenaline need days to come together || The cuts are there from the first minute. What the rhythm needs in addition builds up over the first days.
+- The stitches in the atrium only begin to hold on the second day || Stitches hold from the moment they are tied. What changes over the days is the tissue around them.
+- The anesthesia protects the heart for exactly 48 hours || No anesthetic gives such a protection, and these medicines have left the body long before.
+- A heart at rest in bed cannot lose its rhythm, a walking one can || The walk was only the last push. The same rhythm also begins in people who are still lying in the intensive care unit.
+
+# What you look for
+## What you check, and why | g5p=Her strip, measured;g5=Her heart, 3D
+find: The EKG with 12 leads | No P waves, no pattern in the gaps, and the ST segments are flat | A bypass that closes shows itself by ST segments that rise or sink, and by chest pain. Nothing points to it.
+find: The signal from her two pacing wires | Fast, disordered waves from the atria | The wires lie directly on the heart. Connected to the EKG machine, they show the atria far larger than any electrode on the skin. This settles it when the strip is unclear.
+find: Ultrasound of the heart | The repaired valve is tight, the ventricle squeezes well, and a thin rim of fluid lies around the heart | A thin rim is common on day two. A growing one squeezes the heart, so it is measured again whenever her pressure falls.
+find: The wound and her weight | The wound is dry, and she weighs 4 lb more than before | The water has to leave again. Until it does, it stretches the atria and keeps the rhythm going.
+find: Hemoglobin 9.4 g/dL, white cells 12,000/mm3 | Both as expected two days after this operation | A hemoglobin that keeps falling means bleeding. White cells that keep rising, with fever, mean infection. Each of them can set off the same rhythm.
+find: Potassium 3.6 mEq/L, magnesium 1.6 mg/dL | Both at the lower edge | Low values make rhythm problems harder to treat, so both are replaced today.
+find: Kidneys and thyroid (creatinine 1.0 mg/dL, TSH) | Both normal | Weak kidneys change the doses of many medicines. Too much thyroid hormone can cause this rhythm alone. And amiodarone is rich in iodine and can disturb the thyroid [af23], so it is good to know the value from before.
+
+@alike What else makes the pulse fast on day two? | x:leads/postopaf-II-V1=Her EKG, all 12 leads
+dx: Fast sinus rhythm from pain, fever or too little blood | Regular, with the same P wave before every beat, and it changes slowly over minutes | The normal pacemaker answers to a need. Treat the need, and it slows down
+dx: Atrial flutter | Regular or almost regular, close to 150, with teeth like a saw between the beats | One large wave circles in the right atrium, often around a cut from the operation
+dx: Fast rhythm with three kinds of P waves | Irregular too, but every beat has a P wave, and they look different. Seen in people with bad lungs | Several places in the atria fire in turn, and the atria still squeeze
+dx: ! Blood around the heart | Pressure that falls, neck veins that are full, a pulse that gets weaker with every breath in | The sac cannot stretch quickly. Blood in it takes the room that the heart needs to fill
+dx: ! A bypass that has closed | Chest pain, ST segments that rise or sink, a wall that stops moving on ultrasound | Muscle without blood gets unsteady and loses its rhythm
+dx: ! A clot in the lung | Sudden short breath, low oxygen, one thick leg | The right heart presses against a plug, and its stretched atrium starts to quiver
+settle: The EKG, and when it is unclear the signal from her pacing wires. Then the ultrasound, because the dangerous look-alikes show there.
+trap: Saying "this is only the usual rhythm after surgery" before anybody has looked at her pressure, her neck veins and the ultrasound.
+
+# What helps her
+## First take away what feeds it | x:mol/cav-2~magnesium=Magnesium at the heart cell, 3D
+A medicine for the rhythm works badly while the reasons for the rhythm are still there. So the first orders are simple ones.
+- <b>Pain.</b> Enough pain medicine that she can breathe deeply and cough. Pain is adrenaline.
+- <b>Water.</b> The extra 4 lb have to leave. The team decides how fast, because her pressure is low.
+- <b>Oxygen and blood.</b> The oxygen is watched, and the hemoglobin is measured again.
+- <b>Potassium and magnesium.</b> Both are replaced until they stand in the middle of the normal range.
+num: 26 and 28 of 100 | people got this rhythm after bypass surgery, whether potassium was replaced below 4.5 mEq/L or only below 3.6 mEq/L | 1,690 people took part, and the difference is too small to mean anything. So a high-normal potassium does not prevent this rhythm. Hers is still corrected, above all before amiodarone, which can disturb the rhythm of the ventricles when potassium or magnesium is low | tightk24
+err: Waiting for the next potassium result before anything else is done | Potassium does not bring the rhythm back, and her pressure is low now | Replace it, and treat the pulse at the same time
+
+? A colleague says: "Bring her potassium above 4.5, and the rhythm will stop." What did the largest trial find? | Treatment | x:mol/nak-4~potassium=Where potassium belongs, 3D
++ The rhythm came equally often with the high and the lower target || 26 and 28 of 100 people got it. Potassium is replaced when it is low, but it is not a treatment for this rhythm.
+- A potassium above 4.5 stopped the rhythm in two of three people || No trial has shown this. The belief is old and widespread, and that is why it was tested.
+- Potassium made the rhythm more frequent, so it is now avoided || It did no harm in the trial. It only did not help against this rhythm, and it cost time and money.
+- Only people with weak kidneys were helped by the higher target || The trial found no group that was helped. With weak kidneys, extra potassium is more dangerous, not less.
+
+## Slow the pulse: which medicine fits her today | g6p=Amiodarone at the heart cell;x:mol/ap-7=Its three gates, 3D
+After a heart operation the first choice to slow the pulse is a beta blocker [af23]. It is also exactly what her heart has been missing. But a beta blocker lowers the pressure and the force of the heart, and she has a systolic pressure of 96 mmHg and water in her lungs. With a higher pressure she would get it today.
+So the team chooses amiodarone. It slows the AV node, and it can bring the normal rhythm back.
+num: 150 to 300 mg over 1 hour | amiodarone into a vein, then 10 to 50 mg an hour for a day | In very sick people it slowed the pulse without lowering the pressure further, while diltiazem had to be stopped more often because the pressure fell | af23
+num: Under 100 beats a minute | the pulse to aim for | Then every beat has time to fill again | af23
+num: 5.1 and 5.0 days | in hospital, with a slower pulse alone or with amiodarone to bring the rhythm back | 523 people with this rhythm after heart surgery were compared. Deaths and complications were equal too. So both ways are right, and her pressure decides | postop16
+err: Never giving her a beta blocker again because she has COPD | In trials the kinds that act mainly on the heart did not make breathing tests worse [af23], and her heart needs this protection | When her pressure has recovered, she gets one of these kinds, such as metoprolol, in a small dose that is raised step by step
+watch: While amiodarone runs: her pressure, a pulse that becomes too slow, the QT interval on the EKG, and the vein, which it can irritate [af23].
+
+## If her pressure falls: a timed shock | g7p=A timed shock for her;x:dev/pads=The pads on her chest, 3D
+Amiodarone needs hours. If she gets worse before that, the plan changes at once.
+table: The sign | What it means
+row: Systolic pressure under 90 mmHg, cold skin, drowsy | Too little blood reaches her organs
+row: Chest pain or new ST changes | The heart muscle itself gets too little blood
+row: More and more crackles, falling oxygen | Blood backs up into her lungs
+Each of these means: short sedation, pads on the chest, and a shock of 200 joules that is timed to her own beat. After a heart operation the shock is given together with a rhythm medicine such as amiodarone, so that the normal rhythm holds [af23].
+why: If the rhythm has lasted longer than 48 hours and she takes no blood thinner, the team first looks into the pouch of the left atrium with an ultrasound probe in the esophagus, even if the surgeon closed the pouch during the operation [af23]. In an emergency nobody waits for that.
+Practice the shock itself: <a href="case.html?case=skill-cardiovert" target="_blank" rel="noopener">Synchronized cardioversion</a>.
+
+? One hour later her pulse is 132, her systolic pressure is 78 mmHg, and she hardly answers. What now? | Treatment | g8=Her heart, 3D
++ A timed shock under short sedation, with her pacing wires ready || She is in danger now, and only a shock works within seconds. The wires stand by in case her heart pauses afterwards.
+- A second dose of amiodarone, pushed in over ten minutes || Amiodarone can lower the pressure too [af23], and it needs hours to bring the rhythm back.
+- Metoprolol into a vein, since the pulse is still too fast || It would slow the pulse and take away force that her heart needs. Her pressure is already too low for it.
+- Wait: amiodarone needs eight to twelve hours to work || The hours are right [af23]. She does not have them: her brain already shows that it gets too little blood.
+
+## A blood thinner: the fresh wound against the clot | g4p=The pouch where blood stands still;heart/tamp/1=Blood around the heart
+While her atria quiver, blood stands still in a small pouch of the left atrium, and a clot can grow there. A blood thinner prevents this. But two days ago her heart was cut and sewn, and a blood thinner can make these places bleed into the sac around the heart.
+So the surgeon and the heart doctor decide together, and they follow the clock.
+table: When | What is done
+row: In the first 48 hours | The rhythm is watched on the monitor. Most attacks are short and end by themselves [poaf19]
+row: Still there after 48 hours, or back again | A blood thinner, as soon as the surgeon judges the risk of bleeding to be acceptable [af23]
+row: After 60 days | Her rhythm is recorded again, and her risk of a stroke is counted. Then it is decided whether she still needs it [af23]
+num: 94 and 98 of 100 | people had been free of this rhythm for a month when 60 days had passed, in the two groups of the large trial | This is why the first plan covers 60 days and not the rest of her life | postop16
+warn: Blood in the sac around the heart can also come late, and after her pacing wires are pulled. Falling pressure, full neck veins and a fast, weak pulse in somebody who takes a blood thinner are an emergency: call the surgeon and get the ultrasound.
+
+? After 50 hours her pulse is still irregular. The surgeon agrees to a blood thinner. For how long is it planned at first? | Treatment | g4=Her heart, 3D
++ For 60 days, and then her rhythm and her risk are checked again || After two months most hearts have found their rhythm again, and the wound has healed. Then the question is asked anew.
+- For the rest of her life, because her atrium was cut open || The cut heals. What decides later is whether the rhythm is still there, and how high her risk of a stroke is.
+- For 48 hours, until the pouch of the atrium is empty again || 48 hours is the time after which a clot has to be feared. It is not the time a blood thinner needs.
+- Only until she leaves the hospital, where the monitor ends || The danger does not end at the door. The rhythm can come back at home without her noticing it.
+
+## Her two wires: a look into the atria, and a safety net | g8p=Her numbers over the next hours;g6=Her heart, 3D
+At the end of the operation the surgeon fixed two thin wires to the surface of her heart and led them out through the skin. They stay for a few days, and they do two jobs.
+- <b>They show the atria.</b> Connected to an EKG lead, they record the atria from a fraction of an inch away. Waves that are too small to see on a normal EKG stand out clearly.
+- <b>They can pace.</b> Amiodarone, a beta blocker or a shock can leave the heart too slow for a while. A small box sends an impulse through the wires whenever her own beat does not come.
+warn: The wires are pulled only when the team orders it. For the hours after that, watch her pressure and her neck veins: a wire can leave a small bleeding place on the heart.
+
+? After the shock her rhythm is normal, but her pulse is only 38 and her pressure falls again. What are the two wires for now? | Devices | g7=Her heart, 3D
++ A small box paces her heart through them for now || The wires end on the heart muscle. A tiny impulse through them starts a beat, as often as the box is set to.
+- A second, weaker shock is given through them at once || A shock needs a large current through the whole heart, and it is given through pads on the chest.
+- Blood around the heart is drawn off through them || They are solid wires and not tubes. Nothing can flow through them.
+- They measure the pressure inside her left atrium || They carry only electrical signals. Pressures are measured through tubes that are filled with fluid.
+
+# Going home
+## What she should know before she leaves | x:ekg/nsr-march=A steady rhythm again
+table: She asks | You answer
+row: Why did my heart do this? | An operated heart is swollen and irritated for some days. One in three people gets this rhythm, and in most it ends when the heart has healed
+row: Will it come back? | It can. Of 100 people whose rhythm began with an illness or an operation, 41 had it again within five years [af23]. So tell every doctor that you had it
+row: What do I watch for? | A pulse that races or stumbles, new shortness of breath, swollen legs. And call 911 for a weak arm, a drooping face or lost words
+row: Why another appointment? | After 30 to 60 days your rhythm is recorded again. Then we decide together about the blood thinner [af23]
+
+## Could it have been prevented? | heart/tamp/0=A thin film of fluid in the sac
+Not for sure, but the odds can be moved.
+- <b>Keep the beta blocker.</b> If her pressure had allowed it, the pill would have stayed [poaf19].
+- <b>Amiodarone around the operation</b> is the other reasonable way for people at high risk [af23].
+- <b>A window in the sac.</b> The surgeon cuts a small opening into the back of the sac around the heart, so that blood drains into the left side of the chest. In a trial this rhythm came in 17 instead of 32 of 100 people [palacs21]. It has not been tested in operations on the mitral valve like hers [af23].
+
+# Remember
+## What to take with you | g1=Her heart, 3D
+- <b>Day two to four</b> is the time for this rhythm after heart surgery. One in three gets it.
+- <b>First rule out what kills:</b> blood around the heart, and a bypass that has closed.
+- <b>Slower pulse or normal rhythm:</b> both ways are equally good. Her pressure decides which one she gets today.
+- <b>Potassium is corrected, but it is no cure.</b>
+- <b>Blood thinner:</b> when the rhythm lasts over 48 hours or returns, when the surgeon agrees, and for 60 days at first.
+- <b>Her wires</b> show the atria and can pace. After they are pulled, watch for blood around the heart.
+
+=== heart:dtaf | 24
+# Day three, no alcohol
+@patient
+
+## What his numbers tell you | x:leads/dtaf-II-V1=His EKG, all 12 leads
+All of his numbers are too high at the same moment. That is unusual, and it is a clue. A weak heart or a bleeding pushes some numbers up and others down. When everything runs fast at once, something drives the whole body, and you look for the driver.
+table: What you see | What it tells you
+row: Pulse 148, without any pattern | His atria quiver, and the AV node passes on as many of their waves as it can. This rhythm is atrial fibrillation
+row: Blood pressure 168/96 mmHg | A heart that races this fast usually has trouble holding the pressure. His is high, so something squeezes his vessels at the same time
+row: 28 breaths a minute, oxygen 95%, clear lungs | The order to breathe fast comes from his brain. His lungs are not the reason
+row: Temperature 101.1 °F | Muscles that shake and never rest make heat. An infection makes fever too, so the temperature alone decides nothing
+row: Drenched in sweat, shaking hands | Sweat glands and muscles get the same order as the heart: more
+row: He sees insects and does not know where he is | The brain itself is overexcited. So the driver sits in his head
+why: One fact ties all of it together. He has drunk about a bottle of vodka a day for 20 years, and his last drink was three days ago. This state is delirium tremens, the most severe form of alcohol withdrawal.
+
+? A confused, sweating man with a racing pulse. What do you measure at the bed before you settle on withdrawal? | First look | g2=His heart, 3D
++ His blood sugar, measured from a drop of blood || A low sugar makes the same picture within minutes, and it is treated within minutes. A heavy drinker who eats little has small reserves.
+- The alcohol in his breath, to prove that he drinks || After three days there is none left. And withdrawal begins exactly when the alcohol is gone.
+- A long questionnaire that grades the withdrawal || It asks him about nausea, fear and headache. He cannot answer, and a score does not rule out anything dangerous.
+- His thyroid hormones, since the picture would fit || The picture does fit, and the blood is sent. But the result takes hours, and another test takes one minute.
+
+# Why the brake is gone
+## For 20 years his brain rebuilds itself around alcohol | brain-sim/seizure-syn/0=Gas and brake of a nerve cell
+Every nerve cell in the brain has a gas pedal and a brake. The gas is a messenger called glutamate, which makes the cell fire. The brake is a messenger called GABA, which keeps the cell quiet. A healthy brain holds the two in balance.
+Alcohol presses the brake. It makes the brake messenger work more strongly, and that is why a drink calms, slows and at last puts to sleep [aws17].
+A brain that gets alcohol every day does not accept this. It wants its old balance back. So it takes brakes away from the surface of its cells, and it builds in more gas pedals [aws17]. After 20 years his brain works normally only with alcohol in it. This is why he could drink a bottle of vodka a day and still go to work.
+why: Nothing of this can be seen from outside. The rebuilt brain and the alcohol hold each other in check, day after day.
+
+## A fall at work ends the supply | x:ekg/stach-ask=The first sign: a fast, regular pulse
+He falls at work and is brought to the hospital. From this hour on he gets no alcohol. Nobody plans this. It happens because nobody knows.
+The alcohol leaves his body within a day [aws17]. His brain stays as it was built: few brakes, a lot of gas, and now nothing that presses the brake.
+The first signs usually come about six hours after the last drink: shaking hands, sweat, a fast pulse, a night without sleep [aws17]. On a ward where nobody knows about the alcohol, they look like pain and worry after an accident.
+why: Seizures belong to the early signs as well. They come between 6 and 48 hours after the last drink [aws17]. He has had them twice before when he stopped.
+
+## By day three the gas runs without a brake | brain-sim/seizure-syn/2=Few brakes are left at the surface
+Delirium tremens typically begins two to three days after the last drink. Today is his day three.
+The excited nerve cells are now held back nowhere. He does not know where he is. His brain makes pictures of its own, and he sees insects on the wall. The parts of the brain that set pulse, pressure, sweat and temperature run at full speed as well.
+num: 48 to 72 hours | after the last drink is when delirium tremens begins. It can last up to two weeks | Whoever counts the days since the last drink can see it coming, and whoever knows that a person drinks can prevent it | aws17
+num: Up to 15 of 100 | people with an alcohol use disorder get seizures or delirium tremens when they stop | It is not rare. It is the dangerous end of withdrawal | aws17
+num: 1 of 100 or fewer | die when delirium tremens is found early and treated well | Left alone it is a deadly illness. So finding it early is one of the most useful things anybody can do on a ward | aws17
+
+## Adrenaline floods his body | x:mol/b1ar-2~norepi=Adrenaline at a heart cell, 3D;g2p=His heart, cut open
+The overexcited brain switches on the nerves that prepare the body for a fight. They pour out adrenaline and its relatives, far more than any fright could.
+- <b>The vessels</b> tighten: 168/96 mmHg.
+- <b>The heart</b> is driven: every cell is told to fire sooner and more often.
+- <b>Sweat glands and muscles</b> work without a pause. He is drenched, he shakes, and his temperature climbs to 101.1 °F.
+- <b>Potassium</b> moves out of the blood into the cells, because adrenaline speeds up the pump that carries it there [aws17].
+why: So the high pressure and the fever are not a second and a third illness. They are the same storm, seen in different organs.
+
+## His atria, short of magnesium, begin to quiver | g1p=Day three without alcohol;x:mol/nak-4~insulin=The pump that pulls potassium into the cells, 3D
+Two things now meet in his atria. The first is the adrenaline, which makes heart cells fire early. The second is what 20 years of drinking have done to the minerals in his blood.
+His magnesium is 1.3 mg/dL, because long, heavy drinking disturbs the way the body handles magnesium [aws17]. His potassium is 3.1 mEq/L, because adrenaline speeds up this pump, as its relative albuterol does.
+Heart cells need both minerals to come to rest properly after each beat. Without them the cells are ready to fire again too soon. Early beats from the lung veins then find muscle that is awake too early, the wave breaks into many small ones, and the atria only quiver. The AV node passes on 148 of these waves a minute.
+why: His heart muscle and his valves are healthy. The rhythm is the answer of a healthy heart to a storm and to missing minerals. This decides the whole treatment.
+
+>> Put his week in the right order | How it happens | x:ekg/afrvr-hide
+
+? What has 20 years of daily alcohol changed in his brain? | How it happens | g1=His heart, 3D
++ Its nerve cells have fewer brakes and more gas pedals || The brain rebuilt itself to stay in balance against a calming drug that came every day. Without the drug, the rebuilt brain runs away.
+- Many cells have died, so nothing holds the rest back || Dead cells cannot fire. And withdrawal passes within days to weeks, which lost cells would not explain.
+- Alcohol is stored in its fat and now floods out again || Alcohol is not stored. It can be found in the body for a day at most [aws17], and exactly that is the problem.
+- It has stopped making adrenaline and now makes too much || The adrenaline is a result. First the nerve cells lose their brake, and then they drive the body.
+
+# What you look for
+## What you check, and why | g3p=His strip, measured;g3=His heart, 3D
+find: Blood sugar | 104 mg/dL, which is normal | A low sugar gives the same confusion, sweat and racing pulse. It is the first thing to rule out, and it takes one minute.
+find: Computed tomography (CT) of his head | No bleeding | He fell, and he has a bruise on his right temple. Blood under the skull can make a person confused days after a fall, and his few platelets make bleeding more likely.
+find: The EKG with 12 leads | Atrial fibrillation at 148 a minute, no sign of a blocked artery, and a QT interval corrected for the heart rate (QTc) of 450 ms | The QT interval shows how long the ventricles need to recharge. Withdrawal can lengthen it [aws17], and so can low magnesium and several calming medicines. So you know his value before you choose a medicine.
+find: Troponin and ultrasound of the heart | Troponin is normal. The chambers have a normal size, the squeeze is strong, and the valves are healthy | No heart attack and no weak or stretched heart stands behind the rhythm. The cause lies outside the heart.
+find: Magnesium 1.3 mg/dL, potassium 3.1 mEq/L, phosphate 1.9 mg/dL | All three are low | Low magnesium and potassium make the rhythm of the atria and of the ventricles unsteady [af23]. All three are replaced and measured again.
+find: Platelets 108,000/mm3 and a mean corpuscular volume (MCV) of 104 fL | Few platelets, and red cells that are larger than normal | This is the blood count of long, heavy drinking. Red cells grow with the amount a person drinks, and a low platelet count goes with a higher risk of seizures and delirium tremens [aws17]. His blood told the story on the first day.
+find: Liver values: aspartate aminotransferase (AST) 110 U/L, alanine aminotransferase (ALT) 48 U/L, gamma-glutamyl transferase (GGT) 320 U/L | The AST is more than twice the ALT, and the GGT is high | This pattern points to a liver that alcohol has damaged [aws17]. It matters for the choice of the calming medicine, because the liver has to break it down.
+find: Thyroid-stimulating hormone (TSH) | Normal | Too much thyroid hormone can cause fever, shaking, sweat, confusion and fast atrial fibrillation as well. A normal TSH takes this off the list.
+
+@alike What else makes a man confused, hot and fast? | x:leads/dtaf-II-V1=His EKG, all 12 leads
+dx: ! Infection in the blood or of the brain's coverings | Fever with a source, a stiff neck, high white cells and a high lactate | Withdrawal and infection often come together, so blood cultures are taken in any case
+dx: ! Bleeding under the skull after the fall | A weak side, or alertness that goes up and down without following the days since the last drink | Blood presses on the brain. A CT scan of the head shows it
+dx: ! Wernicke encephalopathy | Confusion with eyes that do not move together and an unsteady walk, above all after sugar without thiamine | The brain runs out of thiamine (vitamin B1), which it needs to burn sugar
+dx: A liver that no longer cleans the blood | Yellow skin, hands that flap, a high ammonia. The person is slow and sleepy, not stormy | Poisons that the liver should remove reach the brain and dampen it
+dx: Thyroid storm or a stimulant such as cocaine | A large thyroid and a thyroid-stimulating hormone (TSH) near zero, or wide pupils and a history of the drug | Both drive the body like adrenaline, with no link to a last drink
+dx: Low blood sugar | Sweat, shaking and confusion that end minutes after sugar | The brain has no fuel. One drop of blood at the bed shows it
+settle: The count of days since the last drink, the shaking, the sweat and the things he sees. And the storm calms down when he gets a benzodiazepine.
+trap: Calling it withdrawal and then no longer looking. A drinker who fell can have withdrawal and a bleed, or withdrawal and pneumonia, at the same time.
+
+# What helps him
+## Give his brain its brake back | x:mol/gabaa-3=Diazepam at the brake of a nerve cell, 3D;g4=His heart, 3D
+The storm starts in the brain, so the treatment starts there. A benzodiazepine such as diazepam binds to the same brake that alcohol used to press. The nerve cells become quiet, and with them the nerves that pour out adrenaline. His pulse and his pressure fall without any heart medicine.
+The medicine goes into a vein, dose after dose, until he is calm. The goal is a light sleep from which a voice can wake him [dt04]. Before every dose somebody checks his breathing and how awake he is, because too much dampens both.
+num: 10 to 20 mg | diazepam is one dose of the loading method. It is repeated until the person is calm | Large doses early work better than small ones spread over days. Diazepam acts for more than a day, so it wears off slowly by itself. How closely the doses follow each other in delirium is set by the protocol of the hospital | aws17
+num: 40 to 210 mg | diazepam in total was needed by 51 people with delirium tremens, 87 mg on average | With loading their delirium lasted 7 hours on average. With the usual divided doses it lasted 34 hours. No serious problems were seen | dtload96
+num: 8 fewer seizures and 5 fewer cases of delirium | among 100 people in withdrawal who were treated with a benzodiazepine | No other class of medicine has shown both | aws97
+tip: His liver values are raised, but his liver still works. In old age and in severe liver disease diazepam piles up, and lorazepam is preferred [aws17].
+
+? His pulse is 148 and his blood pressure 168/96 mmHg. Which medicine comes first? | Treatment | x:ekg/afrvr-hide
++ Diazepam into a vein, repeated until he sleeps lightly || It gives the nerve cells their brake back. When the brain calms down, the adrenaline falls, and pulse and pressure follow.
+- Metoprolol into a vein, until the pulse is under 100 || It would make the monitor look better while the brain stays as it is. A seizure can still come, and the warning signs are hidden.
+- Haloperidol, because he sees things that are not there || It does not replace the missing brake. It lowers the threshold for seizures and lengthens the QT interval [aws17].
+- Diltiazem, which slows the AV node and spares the brain || That is exactly its weakness here. The cause sits in the brain, and the heart only follows.
+
+## Three ways to get the calming wrong | brain-sim/seizure-syn/1=What too little treatment risks: a seizure
+The medicine is the right one. Most of the harm comes from how it is given, or from what is given in its place.
+err: Giving 5 mg and waiting for the morning, to be careful | Too little leaves the storm running. Untreated withdrawal leads to seizures and delirium, and it makes the next withdrawal worse [aws26] | Give enough for a light sleep, and stay at the bed while you do it
+err: Dosing him by the score of the withdrawal questionnaire (Clinical Institute Withdrawal Assessment for Alcohol, CIWA-Ar) | The score needs his answers about nausea, fear and headache. It does not work in a person who cannot answer, and it is not safe after earlier withdrawal seizures [aws17] | Use a sedation scale such as the Richmond Agitation-Sedation Scale (RASS), and give planned doses
+err: Haloperidol alone against the insects on the wall | In the trials, people who got such medicines alone died 6.6 times as often as people who got a sedative [dt04]. They lower the threshold for seizures and lengthen the QT interval [aws17] | A benzodiazepine first. An antipsychotic is at most an addition later, when he still sees things although he has had enough benzodiazepine
+
+## Thiamine first, sugar after | x:mol/glut4-2=Sugar enters a cell, 3D
+Thiamine is vitamin B1. Every cell needs it to burn sugar, and brain cells need it most. Somebody who has lived on vodka for years has eaten little, and his stores are almost empty.
+If such a person now gets sugar, by mouth or as a drip, his cells use up the last thiamine to burn it. Parts of the brain then starve in the middle of plenty. This is Wernicke encephalopathy: confusion, eyes that no longer move together, and an unsteady walk.
+table: The four signs | Does he have it?
+row: A poor diet | Almost certainly
+row: Eye signs | Hard to test in a restless, confused man
+row: An unsteady walk | Cannot be tested while he cannot get up
+row: A changed mind or a weak memory | Yes
+Two of the four are enough for the diagnosis in a person who drinks [wernicke10]. He has two. So nobody can tell his delirium apart from a beginning Wernicke encephalopathy, and he is treated for both. The earlier thiamine is given, the faster people recover [aws17].
+num: 200 mg three times a day | thiamine, best into a vein, before any sugar | This is the dose of the European guideline. Some protocols use more, and the treatment card of this case names 500 mg. Follow the protocol of your hospital | wernicke10
+err: Hanging a drip with sugar first, because he has not eaten | The sugar uses up his last thiamine | Thiamine first. It is very safe, and every person at risk who comes to an emergency room should get it [wernicke10]
+
+## Magnesium and potassium: for his heart | g4p=Magnesium at the heart cell;x:mol/cav-2~magnesium=Magnesium stands in the way of calcium, 3D
+Both are replaced through a vein, with repeated measurements, until they are back in the normal range. As the storm calms down, a part of the potassium also comes back out of the cells by itself.
+Be clear about what this does. It steadies his heart. It does not treat the withdrawal.
+num: 63 instead of 40 of 100 | people with fast atrial fibrillation reached a slower pulse when magnesium into a vein was added to the usual medicines | Magnesium slows the AV node by standing in the way of calcium. The normal rhythm came back in 21 instead of 14 of 100. Six trials with 745 people were counted together | af23
+num: 4 trials, 317 people | have tested magnesium against alcohol withdrawal itself | They could not show whether it helps or harms. So magnesium is given for his heart and his low value, and never in place of a benzodiazepine | mgaws13
+err: Treating the numbers of the heart and calling the job done | Pulse and rhythm can improve while he is still in delirium | Judge the treatment by his brain: calm, lightly asleep, and without seizures
+watch: Low magnesium and potassium raise the risk of a dangerous rhythm of the ventricles, above all together with medicines that lengthen the QT interval [af23]. So his QT interval is measured again after the replacement.
+
+## And the pulse itself? | g6p=A beta blocker alone;g6=His heart, 3D
+Often nothing more is needed. When the brain is calm and the minerals are replaced, the adrenaline falls, the AV node lets fewer waves through, and the normal rhythm often returns by itself.
+table: The question | The answer for him
+row: A beta blocker? | Only in addition, if the pulse stays fast after he is calm. Never alone [aws97]
+row: A shock to bring the rhythm back? | Only if the rhythm itself puts him in danger: shock, chest pain from a heart that gets too little blood, or water in the lungs. While the adrenaline is high, the rhythm would soon be back
+row: A blood thinner? | Not now. It is decided later by his risk of a stroke, and against it stand a fresh fall, a bruised head and few platelets [af23]
+err: Metoprolol alone, without a benzodiazepine | The monitor looks better: pulse 112, blood pressure 130/80 mmHg. But his brain still has no brake. He can still seize, and the fast pulse that would have warned you is hidden | First the benzodiazepine. A beta blocker lowers the signs of withdrawal, but it has not been shown to prevent seizures or delirium [aws97]
+
+? Two hours later he sleeps lightly and wakes to your voice. His pulse is 104 and still irregular, his blood pressure 138/84 mmHg. What now? | Treatment | g5=His heart, 3D
++ Go on replacing magnesium and potassium, and watch || The storm is calming down, and the rhythm does not endanger him. It often ends by itself once the cause is treated.
+- A timed shock, because the rhythm has lasted for hours || He is stable, so nothing forces a shock. And with the adrenaline still high, the rhythm would soon be back.
+- Stop the diazepam, since pulse and pressure are fine now || They are fine because of the diazepam. The delirium can last for days, and his brain needs its brake for all of them.
+- Start a blood thinner today, to be on the safe side || He fell on his head three days ago, and he has few platelets. This is decided later, by his risk of a stroke.
+
+## If he gets worse | g7p=His numbers over the next hours;g7=His heart, 3D
+table: What happens | What it means, and what is done
+row: He stays wild although he has had large doses | A few people need more than a benzodiazepine can give. He moves to the intensive care unit. There a barbiturate, which works on the same brake, can be added, and his breathing can be secured [aws17]
+row: A seizure today, on day three | Withdrawal seizures come in the first 48 hours. A later one points to another cause, such as a bleed after the fall [aws17]. He gets a new CT scan of his head
+row: He becomes sleepy and breathes slowly | Too much sedation. No further dose, somebody stays with him, and his breathing is supported if needed
+row: New fever, cough or a stiff neck | An infection on top. People in delirium easily breathe in what they vomit, and pneumonia follows [aws17]
+warn: Medicines that only calm the body, such as dexmedetomidine or clonidine, lower pulse and pressure. They do not work on the brake, so they cannot prevent seizures or delirium. They are an addition and never the treatment [aws17].
+
+? On the evening of day three he has a seizure. He has had withdrawal seizures before. Why does he still need a new CT scan of his head? | Treatment | x:ekg/af-hide
++ Withdrawal seizures come within 48 hours, and this one is late || A seizure after the first two days points to another cause. He fell on his head, and he has few platelets.
+- Every seizure in an adult needs a CT scan, whatever the cause || Many do, but that is not the reason here. The reason lies in the timing and in his fall.
+- The diazepam can cause bleeding in the brain || It does not act on clotting at all. It is the medicine that protects him from seizures.
+- A CT scan shows whether the seizure came from low magnesium || No picture shows a mineral. That is what the blood test is for.
+
+# Going home
+## What he should know before he leaves | x:ekg/nsr-march=A steady rhythm again
+table: He asks | You answer
+row: Is my heart sick? | No. The blood tests and the ultrasound showed a healthy heart. It lost its rhythm because your body was in a storm and short of magnesium and potassium
+row: Will the rhythm come back? | It can. When this rhythm first shows during an illness, it returns within five years in 42 to 68 of 100 people [af23]. So your heart is checked again, and alcohol is the trigger that you can remove
+row: Can I simply stop drinking at home? | Not alone. Every withdrawal without treatment makes the next one worse [aws26], and you have now had two with seizures and one with delirium. Stop with a doctor and with medicine
+row: What do I watch for? | A racing or stumbling pulse, and shaking and sweat a few hours after the last drink. And call 911 for a weak arm, a drooping face or lost words
+
+## The question that nobody asked | g1=His heart, 3D
+He lay in a hospital bed for three days before this began. His history and his first blood count already held the answer.
+table: What was there on the first day | What it meant
+row: Seizures at two earlier attempts to stop | An earlier seizure or delirium is the strongest warning that it will happen again [aws17]
+row: Few platelets, large red cells, a low potassium | The blood count of a heavy drinker, and one that goes with seizures and delirium [aws17]
+row: Nobody asked about alcohol | By one estimate up to 42 of 100 people who are admitted to a general hospital have an alcohol use disorder [aws17]. So the question belongs to every admission
+One question at the door would have been enough: "How much alcohol do you drink, and when was your last drink?" With the answer he would have received a benzodiazepine and thiamine from the first evening.
+num: Up to 84 of 100 | seizures are prevented when a benzodiazepine is given in the first two days of withdrawal | It prevents delirium tremens as well. So the question at the door is worth more than any treatment on day three | aws17
+num: Up to 30 of 100 | people who have a withdrawal seizure go on to delirium tremens | A seizure is a warning with a deadline | aws17
+
+# Remember
+## What to take with you | heart/af/0=One wave, one squeeze: his own rhythm again
+- <b>Everything too high at once, in a confused person:</b> count the days since the last drink. Delirium tremens begins after 48 to 72 hours.
+- <b>Before you call it withdrawal:</b> blood sugar, a look for infection, and a CT scan of the head after a fall.
+- <b>The treatment is a benzodiazepine,</b> in doses large enough for a light sleep. A beta blocker or an antipsychotic alone leaves the brain without its brake.
+- <b>Thiamine before any sugar.</b>
+- <b>Magnesium and potassium</b> steady the heart. They do not treat the withdrawal.
+- <b>The fast atrial fibrillation</b> is a sign of the storm. Calm the storm, and the heart usually finds its rhythm again.
+- <b>Ask every patient about alcohol</b> on the first day. An earlier withdrawal seizure is the strongest warning.
+
+=== heart:storm | 26
+# A week of fever
+@patient
+
+## What her numbers tell you | x:leads/storm-II-V1=Her EKG, all 12 leads
+A fever and a fast pulse a week after a bladder infection: the first thought is that the infection has reached her blood. That thought is reasonable, and she will be treated for it. But several of her findings do not fit an infection alone, and together they point to a second problem.
+table: What you see | What it tells you
+row: Temperature 104.2 °F | A very high fever. In a thyroid storm the temperature is usually above 101.3 °F (38.5 °C) [storm26]. Every cell burns fuel faster and gives off the rest as heat
+row: Pulse 156, without any pattern | Fever speeds up the heart, but not this much. A pulse that is too fast for the fever is one of the main signs [storm26]. A pulse without any pattern means that her atria quiver. This rhythm is atrial fibrillation
+row: Blood pressure 148/58 mmHg | The systolic pressure of 148 mmHg is high, because her heart throws out each beat with great force. The diastolic pressure of 58 mmHg is low, because the small vessels of a hot body stand wide open and the pressure runs off between two beats. The gap between the two is the pulse pressure. Hers is 90 mmHg, the mark of a circulation in overdrive
+row: 28 breaths a minute, crackles at the bottom of both lungs | A body that burns more needs more oxygen, so she breathes fast. The crackles carry a second message: fluid is beginning to collect in her lungs, because her heart can no longer move all the blood that comes back to it
+row: Confused and restless | Her brain is driven too hard as well. A changed mind is what separates a storm from an overactive thyroid that is merely severe [storm26]
+row: Eyes that stand out, a large thyroid with a rushing sound, slightly yellow skin | The eyes and the large gland show a thyroid that has been overactive for a long time. So much blood runs through the working gland that you can hear it. The yellow skin shows that her liver suffers too
+why: One fact from her history ties all of this together. She has Graves disease, and three months ago she stopped the tablets that held her thyroid back. This state is a thyroid storm: far too much thyroid hormone at work, and organs that begin to fail under it.
+
+? Which of her findings fits an infection of the blood least? | First look | x:ekg/afrvr-still=A heart in fast atrial fibrillation
++ Her eyes that stand out and the rushing sound over her thyroid || An infection causes neither of them. They show a gland that has been overactive for a long time, and that explains her other findings as well.
+- Her temperature of 104.2 °F with sweat and trembling hands || A high fever with sweat and shaking fits an infection of the blood very well. It cannot tell the two apart.
+- Her confusion and restlessness, which have only just begun || An infection of the blood confuses many people as well. This finding shows how sick she is, and not what from.
+- Her irregular pulse of 156 a minute with 28 breaths a minute || Fever and infection drive pulse and breathing up too. The number is striking, but it fits both.
+
+# How she got here
+## An antibody switches her thyroid on for good | endocrine/storm/0=A healthy thyroid sets the pace of the heart;endocrine/thyroid/3=Graves disease: an antibody sits on the switch of the thyroid cell
+The thyroid lies in front of the windpipe. It makes thyroid hormone, and this hormone sets how fast every cell of the body works. It comes in two forms. T4 (thyroxine) is the form that travels in the blood. T3 is the form that acts inside the cells, and the body can make it from T4.
+How much hormone is made is set by the pituitary gland at the base of the brain. It sends out thyroid-stimulating hormone (TSH), and every thyroid cell carries a switch for it. When enough hormone is in the blood, the pituitary sends less TSH, and the gland slows down. The two work like a thermostat and a heater.
+In Graves disease the immune system makes an antibody that fits the same switch. It presses the switch day and night, and it does not listen to the thermostat. The gland grows and makes far more hormone than the body needs. Graves disease is the most frequent cause behind a thyroid storm, and her eyes that stand out belong to it as well [stormrev26].
+The pituitary notices the flood and stops sending TSH. Her TSH is under 0.01 mIU/L, so the lab finds almost none. The thermostat is switched off, and the heater runs on.
+why: This is why a TSH near zero together with a high free thyroxine (free T4) proves an overactive gland. The brain is trying to stop the thyroid, and the thyroid does not obey.
+
+## For nine months methimazole holds the gland back | endocrine/thyroid/2=A healthy thyroid at work: iodine is built into raw hormone
+A year ago her Graves disease was found, and she was given methimazole. To understand this tablet, look inside the gland.
+Thyroid cells stand in a ring around a store. They pull iodide out of the blood through a gate, because iodine is the raw material of thyroid hormone. An enzyme called thyroid peroxidase (TPO) builds the iodine into raw hormone, and the raw hormone waits in the store until the gland releases it.
+Methimazole blocks this enzyme [stormjp18]. No new hormone is built. The antibody still presses the switch, but the factory stands still.
+- <b>The tablet does not empty the store.</b> Hormone that is already made still leaves the gland, so the values in the blood fall slowly.
+- <b>The tablet does not remove the antibody.</b> It holds the gland back only for as long as it is taken.
+why: Keep both limits in mind. The first one explains why a storm needs more than this one tablet. The second one explains what happened three months ago.
+
+## She stops the tablets, and the hormone climbs again | endocrine/storm/1=Graves disease without treatment: more hormone, a faster heart;x:mol/tr-2=T3 in its receptor beside the genes, 3D
+Three months ago she stopped taking methimazole. Her record does not say why. The enzyme was free again, the antibody was still pressing the switch, and the gland went back to full production.
+What does the extra hormone do? T3 slips into a cell and settles in a receptor that lies beside the genes. There it switches genes on, and the cell burns more fuel and makes more heat. This is why she sweats and why her hands tremble.
+In the heart the hormone does one more thing, and for this case it is the most important one. It makes the heart answer more strongly to adrenaline [af23]. The amount of adrenaline in the blood of such a person is typically normal [stormrev26]. What has changed is how loudly the heart hears it. The label in the picture names the place: the beta receptors, which are the docking places for adrenaline on the heart cell. So the pulse of such a person is fast even at rest, and every beat is forceful.
+A body can bear this for months.
+num: 70 of 100 | people in a thyroid storm had a trigger that could be named | Tablets that were taken irregularly or stopped led the list, and an infection came second. She has both. These numbers come from 356 people in Japan | stormjp18
+
+## A bladder infection tips her over | endocrine/storm/2=A storm, drawn for a typical patient: 104.9 °F and a pulse of 158
+A week ago she got a bladder infection. For a healthy body that is a small load: some fever, a faster pulse, a few days of feeling ill. Her body was already running at its limit, and it had nothing left to answer with.
+Nobody knows exactly why one person with an overactive thyroid goes into a storm and another one with the same blood values does not [stormrev26]. What is known is that a second blow matters. An infection sets free messengers of inflammation and makes the tissues answer even more strongly, and organs that had just coped begin to fail [stormrev26].
+The lab cannot show this step. Her free T4 of 6.8 ng/dL is almost four times the upper limit of normal, but people with Graves disease who are not in a storm have such values too. No blood test separates the two [storm26]. A storm is recognized by what the organs do.
+- <b>Brain:</b> she is restless and confused.
+- <b>Heart:</b> her pulse is 156, and the first fluid collects in her lungs.
+- <b>Gut and liver:</b> she vomits, she has diarrhea, and her skin turns yellow.
+- <b>Temperature:</b> 104.2 °F.
+num: About 1 of 10 | people in a thyroid storm died in two surveys from Japan, although they were treated | Most of them died because several organs failed at once. Heart failure was the next most common cause | stormjp12
+num: 5 to 6 of 100 | died within 30 days among 110 people in Japan who were treated after a written guideline had come out | Before the guideline it had been about 11 of 100. Complete treatment that starts early makes the difference | stormjp24
+
+## Her atria begin to quiver | g1p=Her heart: many small waves in the atria
+In a healthy heart one wave starts at the sinus node, crosses both atria, and passes through the AV node to the ventricles. Every beat has one wave.
+Her atria are driven by thyroid hormone and hear adrenaline far too loudly. People with an overactive thyroid get atrial fibrillation more often than others [af23], and in a storm it is common [storm26]. Early beats start where the lung veins enter the left atrium. In atria that are driven this hard, one of them is enough to break the single wave into many small ones. From then on the atria only quiver.
+The AV node is the only bridge to the ventricles. It is driven by the same signal, so it lets through as many waves as it can: 156 a minute, at uneven times.
+Two things are lost at once. The atria no longer push the last part of the blood into the ventricles. And at 156 beats a minute the ventricles have very little time to fill. Each beat moves less blood, while her hot body asks for more than ever.
+The picture also marks a small pouch of the left atrium. In atria that only quiver, blood stands still there, and a clot can form. This comes back when a blood thinner is discussed.
+why: The rhythm is a result of the hormone. It is not a disease of her atria. This decides the treatment later: the normal rhythm is unlikely to return before the thyroid is under control, and after that it returns in most people [af23].
+
+## After days of racing, her heart muscle tires | g2p=Her four chambers, with the values of a catheter in the lung artery
+An ultrasound of her heart gives a number that changes everything that follows. Her left ventricle is widened, and it throws out only 35% of its blood with each beat. This number is the ejection fraction (EF). With an EF under 40%, some of the usual medicines for a fast pulse should no longer be given, because they weaken the squeeze further [af23].
+Early in an overactive thyroid the heart pumps more strongly than normal. But a muscle that races for days, with little time to fill and little time to rest, grows weak and wide. This is thyrotoxic cardiomyopathy. It occurs in young people too, and it can heal when the hormone is back to normal [stormrev26].
+The picture adds what a catheter in her lung artery would measure. Her cardiac output (CO) is 7.9 L/min, at the upper end of the normal range of 4 to 8 that the picture gives. Do not let this number calm you. She reaches it only because her heart beats 156 times a minute into vessels that stand wide open. What a single beat moves is worked out later, when a beta blocker slows her heart.
+The second number is the filling pressure of her left heart, 18 mmHg. Its full name is the pulmonary artery occlusion pressure (PAOP), and it is also called the wedge pressure. From 15 mmHg on, the large trials of shock counted it as raised [cshock19]. Blood is damming up in front of a left ventricle that cannot keep pace, and from there fluid is pressed into her lungs. This is the reason for the crackles at the bottom of both lungs and for the early fluid on her chest X-ray.
+warn: Here lies the trap of this case. A weak heart moves little blood with each beat, so it needs many beats. Her fast pulse harms her heart, and at the same time it holds up her circulation. The medicine that she needs most, a beta blocker, can make her collapse if it is given carelessly [storm26].
+num: Odds 9 times as high | of dying in the intensive care unit, when the heart went into shock within the first 48 hours (odds ratio 9.43) | This was found in 92 very sick people in French intensive care units, of whom 17 of 100 died there. The heart decides the outcome of a storm. The height of the thyroid values does not | storm26 stormrev26
+
+>> Put her year in the right order | How it happens | g3=Her heart, 3D
+
+? Her free thyroxine (free T4) is no higher than in many people with Graves disease who only feel driven and warm. What makes her state a storm? | How it happens | x:ekg/af-bare=A heart in atrial fibrillation
++ Her brain, heart and liver are beginning to fail || A storm is defined by what the hormone does to the organs. That is why it is recognized at the bed and not in the lab.
+- Her antibody became stronger during the infection || Nothing shows that. And no blood value, neither of the antibody nor of the hormone, separates a storm from an overactive gland.
+- Her adrenal glands pour out far more adrenaline || The amount of adrenaline in a storm is typically normal [stormrev26]. Her heart only answers to it more strongly.
+- The bacteria from her bladder have reached the thyroid || The gland is not infected. The infection is a second load on a body that was already at its limit.
+
+# What you look for
+## What you check, and why | g3p=Her strip, measured;g1=Her heart, 3D
+find: Thyroid-stimulating hormone (TSH), free thyroxine (free T4) and free triiodothyronine (free T3) | TSH under 0.01 mIU/L, free T4 6.8 ng/dL (normal is about 0.8 to 1.8), free T3 18 pg/mL (normal is about 2.3 to 4.2) | A TSH near zero with high hormones proves that the gland is overactive [stormrev26]. It does not prove the storm, and the treatment does not wait for these values.
+find: The EKG with 12 leads | Atrial fibrillation at 156 a minute. There are no P waves, and the gaps between two beats change from beat to beat | Gaps without any pattern prove the rhythm. The EKG is also searched for signs of a heart attack, because a heart attack is one of the known triggers of a storm [storm26].
+find: Ultrasound of the heart | A widened left ventricle with an ejection fraction (EF) of 35% | This is the most important test before the first heart medicine. The statements of 2026 ask for an early look at the heart to guide the treatment [storm26].
+find: Chest X-ray | Early pulmonary edema: fluid begins to collect in the lungs | It fits the crackles. Her heart is falling behind, and that counts in her point score and in every decision about fluids.
+find: Liver values: bilirubin 3.2 mg/dL and alanine aminotransferase (ALT) 140 U/L | Both are raised, and her skin is slightly yellow | The liver suffers in a storm because blood backs up into it, because it gets too little oxygen, or because of the hormone itself [storm26]. In the Japanese surveys people with a bilirubin above 3 mg/dL died more often [stormjp18]. And her liver decides which thyroid tablet she gets.
+find: Blood sugar 168 mg/dL and calcium 10.8 mg/dL | Both are a little high | Both are common in a storm [stormrev26]. Her sugar is measured again and again, because people in a storm are also at risk of a low blood sugar [storm26].
+find: Urine and blood cultures | Her bladder infection of last week is the known trigger | The trigger is treated as hard as the storm itself, here with an antibiotic [storm26]. An infection that goes on keeps the storm going.
+find: A pregnancy test | Negative | It belongs to the first blood draw of every woman who could be pregnant [storm26]. A storm in pregnancy is rare, but it is dangerous for mother and child, and the choice of the thyroid tablet depends on the result.
+
+## Count her points | g4=Her heart, 3D
+The Burch-Wartofsky Point Scale turns the picture at the bed into a number. It was published in 1993, and the statements of 2026 still print it [storm26]. Seven things are scored.
+table: What is scored | What she has | Points
+row: Temperature | 104.2 °F. From 104 °F (40 °C) on, the scale gives its highest value | 30
+row: Brain | Confused and restless. A seizure or a coma would score 30 | 20
+row: Gut and liver | Yellow skin. Vomiting and diarrhea alone would score 10 | 20
+row: Pulse | 156. From 140 on, the scale gives its highest value | 25
+row: Heart failure | Crackles at the bottom of both lungs. Lungs full of fluid would score 15 | 10
+row: Atrial fibrillation | Present | 10
+row: A trigger | Her bladder infection | 10
+sum: Her Burch-Wartofsky score | 30 + 20 + 20 + 25 + 10 + 10 + 10 = <b>125</b> | Under 25 points a storm is unlikely. From 25 to 44 a storm may be on its way. With 45 or more a storm is highly likely [storm26]. She is far above that.
+watch: The scale gives many points for fever and a fast pulse, and an infection of the blood causes both as well. So the number supports your judgment. It does not replace it [storm26].
+
+@alike What else makes a young woman hot, fast and confused? | g5=Her heart from behind, 3D
+dx: ! Infection of the blood (sepsis) | Fever and a fast pulse with a source of infection and high signs of inflammation in the blood, while the thyroid works normally | It is the closest look-alike, and in her it is also the trigger. So she is treated for both at once
+dx: ! Infection of the brain or of its coverings | Fever and confusion with a stiff neck, a new weakness on one side, or changes in the fluid around the brain | Bacteria or viruses inflame the brain itself. This needs its own urgent treatment
+dx: Cocaine or amphetamines | Severe restlessness, high blood pressure and a fast pulse after the drug was taken | These drugs drive the body like adrenaline. The thyroid values stay normal
+dx: Heatstroke | A very high temperature after heat or hard effort, often with skin that is dry | The body can no longer get rid of heat. In a storm the skin is wet with sweat
+dx: Neuroleptic malignant syndrome | A new medicine that blocks dopamine, muscles as stiff as a lead pipe, and a high creatine kinase | The medicine upsets the control of muscles and temperature in the brain
+dx: An overactive thyroid without a storm | The same thyroid values, but a clear mind and organs that still cope | The hormone is too high, and the body can still make up for it
+settle: Her known Graves disease, the stopped tablets, her eyes and her large gland with its rushing sound, a thyroid-stimulating hormone (TSH) near zero with a high free T4, and organs that begin to fail.
+trap: Treating only the infection because it explains the fever, or only the storm because it explains everything. She has both, and each one feeds the other.
+
+# What helps her
+## Five jobs at the same time | endocrine/thyroid/0=The thyroid: cells in a ring around their store of raw hormone
+No single medicine can stop a storm, because the hormone does its harm at several places at once. The gland builds new hormone. Its store holds a supply of finished hormone. T4 in the blood is still being turned into the active T3. And the heart hears adrenaline too loudly. Each place needs its own medicine, and all of them are started in the first hours [storm26].
+table: The job | The medicine | What it does
+row: Quiet the heart | A beta blocker | It takes the adrenaline signal off the heart, long before the hormone itself falls
+row: Stop the building of new hormone | Methimazole or propylthiouracil (PTU) | It blocks the enzyme that builds iodine into hormone
+row: Stop the release from the store | Iodine, at least one hour after the tablet | A large dose of iodine makes the gland hold its hormone back
+row: Slow the change of T4 into T3 | Hydrocortisone | Less of the active form reaches the cells. It also supports the adrenal glands
+row: Cool the body and treat the trigger | Acetaminophen, cooling, fluids, an antibiotic | Fever drives every organ harder, and the infection keeps the storm going
+She is treated in an intensive care unit (ICU). A confused mind and a heart that begins to fail are both reasons for it [storm26].
+num: 24 to 72 hours | is the time after which a clear improvement usually shows | You judge it by her temperature, her pulse and her mind. If nothing is better after 24 to 48 hours, look again for an untreated trigger, for tablets that she vomits, and at her heart | storm26
+num: 50 against 5 of 100 | of the sickest people died, depending on whether the guideline was left aside or followed (110 people in Japan) | Sickest means 12 points or more on the Acute Physiology and Chronic Health Evaluation (APACHE II), a score for how ill a person in intensive care is | stormjp24
+
+## Look at her heart before you slow it | g4p=A beta blocker at her AV node;g5p=Her numbers after the beta blocker
+A beta blocker is the core of the treatment [storm26]. It lies down in the docking place for adrenaline on the heart cell and gives no order. The AV node lets fewer waves through, the pulse falls, and the ventricles get time to fill.
+For a strong heart the usual choice is propranolol by mouth in high doses. In such doses it also slows the change of T4 into T3 [storm26]. The treatment card of this case names propranolol too, and it adds: an ultrasound first if possible, and esmolol if she is unstable.
+Her heart is not strong. Her ejection fraction (EF) is 35%, and fluid is collecting in her lungs. In a heart like this, adrenaline is part of what holds the output up. A beta blocker that takes it away too fast can end in a collapse of the circulation [storm26]. Such collapses and cardiac arrests have been reported after beta blockers in thyroid storm [stormbb23].
+So the statements of 2026 ask for two things: an early ultrasound of the heart, and for a weak heart a beta blocker that acts for minutes only, given into a vein in small steps [storm26]. This medicine is esmolol.
+num: 500 mcg per kg over 1 minute, then 50 to 100 mcg per kg a minute | is the dose of esmolol into a vein | Half of its effect is gone after about 9 minutes. If her pressure falls, the drip is stopped, and her heart is free again before harm is done | stormrev26
+num: 60 to 80 mg every 4 hours | is the dose of propranolol by mouth for a storm with a strong heart | A tablet that has been swallowed acts for hours and cannot be taken back. This is the reason not to begin with it in her | storm26
+num: 4 of 12 | people in a storm whose heart was already in shock died after a beta blocker that acts on the whole body, such as propranolol (Japan) | A later and larger study found about as many deaths with propranolol as with beta blockers that act on the heart only: 7.4 against 6.3 of 100. So her heart decides the choice, and no fixed rule does | stormjp18 stormrev26
+In the simulator her pulse falls from 156 to 96, and her blood pressure settles at 128/70 mmHg. The cardiac index (CI) is the blood that the heart pumps each minute for every square meter of body surface. Hers falls from 4.4 to 3.4 L/min/m². That looks like a loss, so work out what a single beat does.
+sum: Blood moved by one beat, for each square meter of body surface | Before: 4.4 L ÷ 156 beats = <b>28 mL</b>. After: 3.4 L ÷ 96 beats = <b>35 mL</b> | Each beat now moves a quarter more blood, because the ventricle has time to fill. Fewer beats that each do more: her heart works sparingly again.
+
+? Her ultrasound shows an ejection fraction (EF) of 35%, and fluid is collecting in her lungs. Her pulse is 156. How do you slow her heart? | Treatment | x:ekg/afrvr-meas=A fast atrial fibrillation, measured
++ Esmolol into a vein in small steps, with the monitor in view || It wears off within minutes. If her pressure falls, the drip is stopped, and the effect is gone before harm is done.
+- Propranolol 80 mg by mouth, the full dose for a storm || It is the usual dose for a strong heart. Hers is weak, and a tablet that has been swallowed cannot be taken back for hours.
+- No beta blocker at all, because her heart is too weak || The racing itself weakens her heart, so leaving it at 156 protects nothing. The question is how to slow it safely.
+- A timed shock now, which ends the atrial fibrillation at once || The normal rhythm is unlikely to hold while the thyroid hormone is high [af23]. And her blood pressure of 148/58 mmHg does not force a shock.
+
+## Block the factory, then give iodine | endocrine/thyroid/1=Iodide enters the thyroid cell through its gate
+Two medicines act on the gland itself, and the order in which they are given matters.
+<b>First the tablet that blocks the enzyme.</b> There are two: methimazole and propylthiouracil (PTU). PTU has been the classic choice in the United States, because in high doses it also slows the change of T4 into T3 [stormjp18]. But among 1,383 Americans in a storm, 8.5 of 100 died with PTU and 6.3 of 100 with methimazole. When the two groups were made comparable, no real difference was left [stormus23].
+For her the liver decides. PTU can injure the liver severely. Her bilirubin and her alanine aminotransferase (ALT) are both raised, and with liver values around three times the upper limit of normal the statements of 2026 favor methimazole [storm26]. The treatment card of this case names PTU, the classic choice. Follow the protocol of your hospital.
+She has vomited for a week, and a tablet that comes back up does nothing. The statements name other ways: PTU, for example, can be given through a tube into the stomach or into the rectum [storm26]. That a person cannot swallow is never a reason to leave the tablet out [stormrev26].
+<b>Then iodine.</b> A large dose of iodine makes the gland hold back its stored hormone, and for a time it also stops the building of new hormone [stormrev26].
+num: 60 to 80 mg a day | is the dose of methimazole in a storm | It is lowered to about 30 mg a day as soon as she is stable. The dose of PTU is 500 to 1,000 mg at once and then 250 mg every 4 hours | storm26
+num: At least 1 hour | must lie between the first dose of the tablet and the first iodine | Iodine is the raw material of thyroid hormone. While the enzyme is not blocked, the gland can build new hormone out of the dose | storm26
+num: 5 drops four times a day | is the dose of a saturated solution of potassium iodide (SSKI) | The drops irritate, so they are thinned in milk or juice. One drop holds 35 to 50 mg of iodide | storm26 stormrev26
+watch: The block by iodine does not last, and after some time the gland escapes from it [storm26]. So iodine is stopped as soon as she is stable, and the tablet carries on. Treatment with radioactive iodine has to wait at least 2 to 3 months after these drops [storm26].
+tip: In Graves disease the danger of iodine without a tablet is smaller than in a gland with nodules, and the Japanese guideline gives both at the same time [stormjp18]. The American and European texts keep the hour, because in a gland with nodules the extra iodine can feed new hormone [stormrev26].
+
+## The steroid, the fever and the fluids | x:mol/gr-2=A steroid in its receptor, 3D
+Three more things belong to the first hours.
+table: What she gets | Why
+row: Hydrocortisone into a vein | It slows the change of T4 into the active T3. And the adrenal glands of a body in overdrive may not make enough cortisol of their own [stormrev26]
+row: Acetaminophen and active cooling | Fever drives her pulse and the oxygen need of every organ even higher. The statements of 2026 ask for cooling and acetaminophen from the start [storm26]
+row: Fluids into a vein, in small amounts | A week of fever, sweat, vomiting and diarrhea has dried her out. But her weak heart cannot move a large load, and the fluid would end in her lungs
+row: Blood sugar checks and thiamine (vitamin B1) | People in a storm are at risk of a low blood sugar, and the statement advises vitamins such as thiamine [storm26]
+row: An antibiotic for the bladder infection | As long as the infection goes on, it keeps pushing her into the storm [storm26]
+num: 300 mg, then 100 mg every 8 hours | is the usual American dose of hydrocortisone into a vein | The European statement of 2026 uses less: 100 mg, then 50 mg four times a day. Both are in use, so follow the protocol of your hospital. Her potassium is watched closely after the steroid, as the statement asks | stormrev26 storm26
+warn: No aspirin for her fever. Aspirin pushes thyroid hormone off the proteins that carry it through the blood. The free, active part of the hormone rises, and the storm gets worse [storm26].
+
+? Two hours later her temperature is still 103.6 °F. A colleague reaches for aspirin. What do you answer? | Treatment | x:leads/storm-II-V1=Her EKG, all 12 leads
++ Give acetaminophen and cool her from the outside instead || Aspirin pushes thyroid hormone off its carrier proteins, so more free hormone reaches her cells. Acetaminophen lowers the fever without doing that.
+- Aspirin is fine as long as her stomach is protected || Her stomach is not the problem. The problem is what aspirin does to the thyroid hormone in her blood.
+- Give half the usual dose of aspirin, to be careful || Half a dose still pushes hormone off its carrier, only less of it. A fever medicine without this effect is at hand.
+- Give nothing, because the thyroid tablet will lower it || The tablet needs days to bring the hormone down. Until then the fever drives her pulse and her heart, so it is treated from the first hour.
+
+## Four ways to make her worse | x:mol/b1ar-2=The docking place for adrenaline on a heart cell, 3D
+In 2026 a report described a man of 72 in a thyroid storm. On one evening he was given aspirin for his fever and iodine drops without a thyroid tablet before them, and he got no steroid. Within 12 hours his blood pressure fell and his organs failed, and he died [stormrev26]. Each of these mistakes is easy to make, and each has a simple fix.
+err: Iodine first, because the drops are at hand | Iodine is the raw material of the hormone. While the enzyme is not blocked, the gland can build new hormone from the dose | The thyroid tablet first, and iodine at least one hour later [storm26]
+err: Aspirin for the fever | It pushes thyroid hormone off its carrier proteins, and more free hormone reaches the cells [storm26] | Acetaminophen and active cooling
+err: A full dose of propranolol for a heart that nobody has looked at | In a weak heart the fast pulse holds the circulation up. Collapse and cardiac arrest have followed beta blockers in thyroid storm [stormbb23] | An ultrasound first. For a weak heart, a short-acting beta blocker in small steps [storm26]
+err: Waiting for the thyroid values before the first dose | The values cannot prove a storm, and every hour without treatment lets the organs fail further | Start on the picture at the bed: a known overactive thyroid, a high fever, a racing heart and a trigger are enough [stormrev26]
+
+## Her rhythm: no shock now, but a blood thinner? | x:ekg/af-cal=Atrial fibrillation under the calipers: measure the gaps yourself
+Her atrial fibrillation is the loudest finding on the monitor. It is still the last problem to be solved, and it mostly solves itself.
+table: The question | The answer for her
+row: A shock to bring the normal rhythm back (synchronized cardioversion)? | Not now. The normal rhythm is unlikely to hold while the thyroid hormone is high [af23]. A shock is kept for the case that the rhythm itself puts her in danger
+row: Amiodarone to bring the rhythm back? | No. Amiodarone carries a large load of iodine, and it can itself drive a thyroid into making too much hormone [storm26]
+row: Slowing the pulse? | Yes, with the beta blocker. A slower pulse gives her ventricles time to fill and her heart muscle time to recover
+row: A blood thinner? | It is decided by her risk of a stroke, counted with the CHA2DS2-VASc score, and weighed against her risk of bleeding [storm26]
+sum: Her CHA2DS2-VASc score | heart failure: 1 + woman: 1 = <b>2</b> | With 2 points in a woman a blood thinner is reasonable, and from 3 points it is recommended. For people with an overactive thyroid and a raised risk, the guideline recommends it until the thyroid is normal and the normal rhythm holds [af23].
+num: 1 to 3 weeks | after the thyroid values were normal again, the normal rhythm came back by itself (the middle value in one study) | So nobody hurries with a shock. If the rhythm has not returned by then, a planned shock follows. In a 30-year-old woman of the 2026 review this was done two months after her storm | af23 stormrev26
+
+## If she gets worse | g2=Her heart, 3D: the ventricles fill badly
+Most people in a storm are clearly better within one to three days [storm26]. For the others the next steps are known.
+table: What happens | What is done
+row: Nothing is better after 24 to 48 hours | Look for a trigger that is still untreated. Ask whether the tablets reach her blood at all, because she vomits and has diarrhea. Look at her heart again [storm26]
+row: The hormone has to fall faster | Cholestyramine, 4 g three times a day. Thyroid hormone leaves the body with the bile, and a part of it is taken up again in the gut. Cholestyramine binds it there. This use is outside its license [storm26]
+row: Her systolic pressure falls under 90 mmHg, her hands turn cool, and she makes less than 30 mL of urine an hour | These are the signs of a heart in shock [cshock19]. A short-acting beta blocker can be stopped at once. If medicines for the heart are not enough, a machine can take over the work of heart and lungs for some days. Its name is venoarterial extracorporeal membrane oxygenation (VA-ECMO) [storm26]
+row: The medicines fail, or her liver no longer allows them | Plasma exchange washes hormone out of her blood for a short time. It is a bridge to the operation that removes the thyroid [storm26]
+watch: Shock of the heart is the turn to fear most. This is why her blood pressure, the warmth of her hands and her urine are watched from the first dose of the beta blocker on. On a catheter in the lung artery, shock shows as a cardiac index (CI) of 2.2 L/min/m² or less with a raised filling pressure [cshock19]. Hers is 4.4.
+
+? The next morning she is awake and clear. Her temperature is 100.2 °F, and her pulse is 104 and still irregular. Her free thyroxine (free T4) has hardly fallen. What does that tell you? | Treatment | x:ekg/af-heart=A heart in atrial fibrillation
++ She is improving, and the hormone value will follow over days || A storm is judged by the patient: temperature, pulse and mind. The free T4 and the free T3 are expected to fall over several days [storm26].
+- The tablet does not work, and its dose has to be doubled || Nothing shows that. She is getting better on the dose that she has, and the blood value is known to lag behind the patient.
+- The diagnosis was wrong, since the value should have fallen by now || The value was never the proof of the storm, and it is no proof against it now. What counts is what her organs do.
+- The iodine has fed the gland and must be stopped at once || She got the iodine after the tablet, and she is improving. Iodine is stopped when she is stable, and not because one value is slow.
+
+# Going home
+## What she should know before she leaves | x:ekg/nsr-cal=The rhythm she should get back: a P wave before every beat
+- <b>The tablet goes on.</b> Methimazole holds her gland back, and it does not cure Graves disease. The dose is lowered step by step, and it is never stopped without her doctor.
+- <b>A lasting solution is planned.</b> Before she leaves, the team talks with her about ending the overactive gland for good, with an operation or with radioactive iodine [storm26]. Radioactive iodine has to wait at least 2 to 3 months, because the iodine drops of these days have filled her gland [storm26].
+- <b>Her heart can recover.</b> A heart muscle that was weakened by the hormone can heal when the hormone stays normal [stormrev26]. A later ultrasound shows whether hers does.
+- <b>Her rhythm may need weeks.</b> The normal rhythm usually returns after the thyroid values are normal again. Until then she takes the beta blocker, and the blood thinner if it was started [af23].
+- <b>She knows the triggers.</b> An infection with fever, an operation, a birth, or an X-ray with contrast dye that contains iodine can set off a new storm in a person whose thyroid is not under control [storm26]. She tells every doctor about her Graves disease, and she comes back at once with fever, a racing heart or new restlessness.
+
+## The question behind this storm | endocrine/thyroid/2=Where methimazole works: the enzyme that builds iodine into hormone
+Her record says: stopped methimazole three months ago. It does not say why, and nobody has asked her yet.
+This question is not small talk. Tablets that were stopped or taken irregularly are the most common trigger of a storm [stormjp18]. If the reason stays, the next storm is on its way.
+People stop a tablet for reasons that only come out when somebody asks. They feel well again, they fear a side effect, they hope for a pregnancy, or they cannot pay for the tablets and the visits.
+num: 12 times as likely | were people without health insurance to be admitted to a hospital for an overactive thyroid, compared with people who had commercial insurance | Of those admitted without insurance, about 1 of 3 was in a storm (32 of 100). A storm is often a sign that care was out of reach | stormrev26
+why: She is a nursing student, and she knows more about medicines than most patients do. The storm still happened. So ask without blame, and solve the reason together with her before she leaves.
+
+# Remember
+## What to take with you | g1=Her heart, 3D
+- <b>A storm is recognized at the bed.</b> A person with an overactive thyroid has a high fever, a pulse that is too fast for it, a confused mind, and a gut and liver that suffer. No blood value separates a storm from a gland that is merely overactive.
+- <b>Start before the values are back.</b> About 1 of 10 dies even with treatment, and in Japan a written guideline went along with half as many deaths.
+- <b>Five jobs at once:</b> quiet the heart, stop the building of hormone, stop its release, slow the change of T4 into T3, and treat fever and trigger.
+- <b>The order matters.</b> The thyroid tablet comes first, and iodine follows at least one hour later.
+- <b>Look at the heart before the beta blocker.</b> A weak heart gets a short-acting one in small steps, with the monitor in view.
+- <b>Acetaminophen, never aspirin.</b> Aspirin frees more hormone.
+- <b>The rhythm follows the thyroid.</b> No shock while the hormone is high, and a blood thinner by her risk of a stroke.
+- <b>Ask why the tablets were stopped.</b> The answer prevents the next storm.

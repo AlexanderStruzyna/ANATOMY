@@ -490,3 +490,22 @@ procamio17 | PROCAMIO trial, procainamide or amiodarone for a fast rhythm that i
 alcrest21 | HOLIDAY study, JACC Clin Electrophysiol 2021, 100 people | https://pubmed.ncbi.nlm.nih.gov/33516710/
 beer17 | MunichBREW, Eur Heart J 2017, 3,028 visitors of a beer festival | https://pubmed.ncbi.nlm.nih.gov/28449090/
 sponta20 | Review of 25 studies on attacks that end alone, 2020 | https://pubmed.ncbi.nlm.nih.gov/33437487/
+postop16 | N Engl J Med 2016, 2,109 people before heart surgery, 523 with the rhythm compared | https://pubmed.ncbi.nlm.nih.gov/27043047/
+tightk24 | TIGHT K, JAMA 2024, 1,690 people after bypass surgery | https://pubmed.ncbi.nlm.nih.gov/39215972/
+palacs21 | PALACS, Lancet 2021, 420 people | https://pubmed.ncbi.nlm.nih.gov/34788640/
+poaf19 | Nat Rev Cardiol 2019, a review of atrial fibrillation after operations | https://pubmed.ncbi.nlm.nih.gov/30792496/
+dt04 | US guideline on alcohol withdrawal delirium, Arch Intern Med 2004 | https://pubmed.ncbi.nlm.nih.gov/15249349/
+dtload96 | Diazepam loading in delirium tremens, Alcohol Alcohol 1996, 96 people | https://pubmed.ncbi.nlm.nih.gov/8844033/
+wernicke10 | European guideline on Wernicke encephalopathy, 2010 | https://pubmed.ncbi.nlm.nih.gov/20642790/
+mgaws13 | Cochrane review of magnesium for alcohol withdrawal, 2013, 317 people | https://pubmed.ncbi.nlm.nih.gov/23740536/
+aws97 | US guideline and meta-analysis on medicines for alcohol withdrawal, JAMA 1997 | https://pubmed.ncbi.nlm.nih.gov/9214531/
+aws17 | Review of alcohol withdrawal, Acta Neurol Scand 2017 | https://pubmed.ncbi.nlm.nih.gov/27586815/
+aws26 | Review of the treatment of alcohol withdrawal, Dan Med J 2026 | https://pubmed.ncbi.nlm.nih.gov/42757599/
+storm26 | Consensus statement on thyroid storm, 2026 | https://pubmed.ncbi.nlm.nih.gov/42554462/
+stormrev26 | Review of thyroid storm, J Clin Endocrinol Metab 2026 | https://pubmed.ncbi.nlm.nih.gov/41655224/
+stormjp12 | Surveys of thyroid storm in Japan, 2012, 356 people | https://pubmed.ncbi.nlm.nih.gov/22690898/
+stormjp18 | Review of thyroid storm in Japan, Thyroid 2018 | https://pubmed.ncbi.nlm.nih.gov/28899229/
+stormjp24 | Registry of thyroid storm in Japan, 2024, 110 people | https://pubmed.ncbi.nlm.nih.gov/38454797/
+stormus23 | PTU or methimazole in thyroid storm, 2023, 1,383 people | https://pubmed.ncbi.nlm.nih.gov/37067797/
+stormbb23 | Review of collapse after beta blockers in thyroid storm, 2023 | https://pubmed.ncbi.nlm.nih.gov/37799246/
+cshock19 | Review of cardiogenic shock, J Am Heart Assoc 2019 | https://pubmed.ncbi.nlm.nih.gov/30947630/
