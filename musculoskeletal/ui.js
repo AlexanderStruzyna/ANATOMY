@@ -2,7 +2,7 @@ import * as C from './core.js?v=800';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import * as FX from './fx.js?v=800';
 import {buildIndex, search, esc, highlight} from './search.js?v=800';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=800';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=830';
 import {MSKPT} from './mskpatients.js?v=800';
 import {INFO, infoFor} from './anatomy.js?v=800';
 import {describe, story, viewsFor, sideDir} from './views.js?v=800';
@@ -473,8 +473,8 @@ function renderLayers() {
   }
 })();
 // they are run in this order, but fetched side by side
-for (const u of ['./explore.js?v=800', './drag.js?v=800', './resize.js?v=800', './exam.js?v=800', './quiz.js?v=800', './bodymap.js?v=800', './regions.js?v=800']) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = new URL(u, import.meta.url).href; document.head.append(l); }
-import('./explore.js?v=800').then(() => import('./drag.js?v=800')).then(() => import('./resize.js?v=800')).then(() => import('./exam.js?v=800')).then(() => import('./quiz.js?v=800')).then(() => import('./bodymap.js?v=800')).then(() => import('./regions.js?v=800'));
+for (const u of ['./explore.js?v=800', './drag.js?v=800', './resize.js?v=800', './exam.js?v=800', './quiz.js?v=830', './bodymap.js?v=800', './regions.js?v=800']) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = new URL(u, import.meta.url).href; document.head.append(l); }
+import('./explore.js?v=800').then(() => import('./drag.js?v=800')).then(() => import('./resize.js?v=800')).then(() => import('./exam.js?v=800')).then(() => import('./quiz.js?v=830')).then(() => import('./bodymap.js?v=800')).then(() => import('./regions.js?v=800'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {

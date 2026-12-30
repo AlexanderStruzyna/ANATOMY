@@ -1,0 +1,3 @@
+# find.sh "label" "pmc query" 'regex' : first PMC full text (top 8 by relevance) whose text matches the regex
+ids=$(curl -s -G "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi" --data-urlencode "db=pmc" --data-urlencode "retmax=8" --data-urlencode "sort=relevance" --data-urlencode "term=$2 AND open access[filter]" | grep -oP '(?<=<Id>)\d+'); sleep .35
+for i in $ids; do r=$(bash tools/cellview/deeper/check/g.sh PMC$i "$3" 1 ${W:-90}); if echo "$r" | grep -q "^  + "; then t=$(grep -oP '(?<=<article-title>).{0,90}' tools/cellview/deeper/check/.cache/pmc/PMC$i.raw 2>/dev/null | head -1); echo "OK $1 | PMC$i | $(echo "$r" | cut -c5-300)"; exit; fi; done; echo "?? $1"

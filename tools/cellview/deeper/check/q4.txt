@@ -1,0 +1,7 @@
+vitamin K INR|management of supratherapeutic INR warfarin oral vitamin K INR above 10 without bleeding CHEST|INR.{0,30}(>|above|greater than|over) ?(10|9).{0,160}(2\.5|5) ?mg
+diff syndrome|differentiation syndrome acute promyelocytic leukemia dexamethasone 10 mg twice daily prompt|10 ?mg.{0,60}(twice|12 ?h|BID|bid|b\.i\.d|two times)
+dysreflexia|autonomic dysreflexia spinal cord injury acute management nifedipine nitrates captopril|(nifedipine.{0,80}10 ?mg|captopril.{0,60}25 ?mg|nitroglycerin.{0,80}(paste|ointment).{0,80}(inch|2 ?%))
+PCC weight|factor Xa inhibitor major bleeding four-factor PCC 25-50 units/kg or fixed 2000 units guidance|(25.{0,8}50|50) ?(units|IU|U)/kg
+ketorolac adult|ketorolac 10 mg 15 mg 30 mg adults acute pain emergency department analgesic ceiling Motov|(10|15).{0,4}mg.{0,200}(similar|ceiling|as effective|no difference)
+atropine|atropine dose symptomatic bradycardia 1 mg 2020 AHA guideline update from 0.5 mg|atropine.{0,160}\b1 ?mg
+steroid IV asthma|acute severe asthma methylprednisolone 40-125 mg intravenous emergency|(40|60).{0,8}125 ?mg

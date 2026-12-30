@@ -2,7 +2,7 @@
 (() => { const S = window.CellScenes = window.CellScenes || [];
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
-S.push({id: 'gout-joint', unc: 'colchicine dose', src: [['NIH DailyMed drug label: allopurinol', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1ce96b87-323d-40b6-a40b-32821e00d94c']], sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 'Gout: needles in the joint set off the alarm', zin: null, zout: null,
+S.push({id: 'gout-joint', src: [['NIH DailyMed drug label: allopurinol', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1ce96b87-323d-40b6-a40b-32821e00d94c'], ['Colchicine: the good, the bad, the ugly and how to minimize the risks', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10986813/']], sim: 'musculoskeletal', own: 1, lv: 'Tissue', title: 'Gout: needles in the joint set off the alarm', zin: null, zout: null,
   kw: /\bgout|urate|uric acid|podagra|tophus|tophi|allopurinol|febuxostat|colchicine/i,
  
   steps: [

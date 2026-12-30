@@ -1,0 +1,8 @@
+3% bolus brain|hypertonic saline 3% bolus 250 mL raised intracranial pressure dose 2-5 mL/kg|3 ?%.{0,100}(250 ?m[lL]|2.{0,6}5 ?m[lL]/kg|5 ?m[lL]/kg)
+DKA cerebral edema|pediatric diabetic ketoacidosis cerebral edema mannitol 0.5-1 g/kg hypertonic saline 3% 2.5-5 mL/kg ISPAD|2\.5.{0,8}5 ?m[lL]/kg
+SBP age TBI|traumatic brain injury systolic blood pressure 100 mmHg 50-69 years 110 mmHg Brain Trauma Foundation fourth edition|110 ?mm ?Hg.{0,120}(15|70)|100 ?mm ?Hg.{0,60}50
+long QT potassium|long QT torsades keep potassium 4.5-5 mEq/L magnesium prevention|potassium.{0,80}(4\.5|4\.0|>4|above 4)
+hydrocortisone shock|septic shock hydrocortisone 200 mg/day norepinephrine 0.25 mcg/kg/min at least 4 hours|0\.25 ?(mcg|μg)/kg/min.{0,80}4 ?h
+ezetimibe|ezetimibe added to statin additional LDL cholesterol reduction about 20%|ezetimibe.{0,120}(1[5-9]|2[0-5]) ?%
+LDL goals|LDL cholesterol goal below 70 mg/dL very high risk below 55 mg/dL guideline|(<|below|less than) ?55 ?mg/d[lL]
+Lp(a)|lipoprotein(a) measure once in lifetime 50 mg/dL 125 nmol/L risk threshold|50 ?mg/d[lL].{0,40}125 ?nmol

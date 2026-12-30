@@ -24,25 +24,19 @@ tenecteplase (max 25 mg stroke, 50 mg heart attack); lorazepam 4 mg; fosphenytoi
 Pneumonia: amoxicillin 1 g three times a day, doxycycline 100 mg twice a day, ceftriaxone 1 to 2 g with azithromycin 500 mg a day, CURB-65 parts (PMC6812437). Fulminant C. difficile: vancomycin 500 mg four times a day with metronidazole 500 mg IV every 8 h (PMC10852128). Albumin 1.5 g/kg day 1 and 1 g/kg day 3 (PMC11643133). Octreotide 50 mcg then 50 mcg/h up to 5 days (PMC4851858). DKA insulin 0.1 unit/kg/h (PMC13284666). Labels: calcitonin 4 units/kg every 12 h; lanreotide 90 mg every 4 weeks; semaglutide 1 to 2 mg weekly; tirzepatide start 2.5 mg; fentanyl 50 to 100 mcg; levothyroxine 1.6 mcg/kg.
 Label differs, left: methimazole 10 to 30 mg a day (label 15 to 60 mg in 3 doses).
 
-## Marked on the page
-Every close-up whose text holds one of the doses below now shows "Not yet checked against a source: ..." (unconfirmed.lst + marks.mjs, 67 close-ups). Remove the line there once a source confirms the dose.
+## Third pass: a reference for every dose that was marked (Alex: "confirm the doses, find some sort of reference")
+Each marked dose was searched on PubMed Central (find.sh, queries in q1.txt to q6.txt); the passage was read and the paper added to words/sources.lst for the close-up (90 papers). No yellow "not yet checked" lines are left; unconfirmed.lst is empty and stays as the tool for future texts.
+The references are reviews, trials, protocols and a few case reports that state the dose, not always the guideline itself.
+
+Changed to match the source found:
+- Argatroban reduced start 0.5 to 1.2 -> 0.5 to 1 mcg/kg/min. Ketorolac 15 to 30 -> 10 to 15 mg (ceiling 10 mg). Hydroxyurea in leukemia 50 to 100 -> 50 to 60 mg/kg. 3% saline in a child with brain swelling 2.5 to 5 -> 3 to 5 mL/kg; brain table 250 mL -> 3 to 5 mL/kg over 10 to 15 min. Octreotide LAR 20 to 40 -> 10 to 30 mg. Nifedipine in pregnancy every 20 -> every 30 min. Pantoprazole in bleeding: then 8 mg/h for 3 days. Hydrocortisone in colitis every 6 h. Nitroglycerin paste 1 to 2 inches above the injury level. Phenylephrine 100 mcg. Gabapentin start 300 mg, pregabalin start 150 mg a day.
+- Numbers taken out because no source stated them: anakinra dose, doxazosin doses, potassium 20 mEq/h, tranexamic acid 2 g push, hydromorphone by weight (now the label dose 0.2 to 1 mg).
+
+Still without a source (not doses, not marked): normal ranges and percentages that are not trial results, prednisone thresholds for bone loss and infection, iron content figures.
 
 ## Text follows usual guideline practice, label differs (left as it is)
 - Nitrofurantoin 5 days and trimethoprim-sulfamethoxazole 3 days (labels: 7 days; 10 to 14 days).
 - Dobutamine start 2 to 5 mcg/kg/min (label: start 0.5 to 1, usual 2 to 20). Norepinephrine 0.05 mcg/kg/min start (label: 8 to 12 mcg/min, then 2 to 4).
 - Metolazone 2.5 to 5 mg with furosemide (label 5 to 20 mg alone). Allopurinol raised every 2 to 4 weeks (label weekly). Propofol 5 to 50 mcg/kg/min, dexmedetomidine 0.2 to 0.7 up to 1.5.
-
-## Not confirmed (source not reachable or passage not found)
-Brain and heart: 3% saline dose; CO2 30 to 35 mmHg in herniation; systolic limits by age in head injury; alteplase 10% bolus and 100 mg over 2 h in lung clot; aspirin 162 to 325 mg; atropine 1 mg up to 3 mg; epinephrine 2 to 10 mcg/min; dopamine 5 to 20; pulsus paradoxus above 10 mmHg; magnesium 2 g for torsades; potassium above 4 in long QT; heparin 80 then 18 units/kg; milrinone.
-Lungs: phenylephrine 100 mcg; fentanyl 25 to 100 mcg/h; dexamethasone 20/10 mg in ARDS; albuterol, ipratropium and steroid doses in asthma and COPD; betamethasone 12 mg twice.
-Vessels: hydrocortisone timing rule; LDL and Lp(a) goals; colchicine 0.5 mg; ezetimibe effect; tenecteplase 30 to 50 mg by weight with half dose from 75; fentanyl; prednisone taper in giant cell arteritis; argatroban 0.5 to 1.2 in liver disease.
-Kidney: albuterol 10 to 20 mg; furosemide stress test; diuretic equivalents; ketorolac 15 to 30 mg; dialysis potassium bath and fluid removal 13 mL/kg/h; 3% saline 100 to 150 mL; steroid schemes in nephrotic syndrome and vasculitis; tolvaptan 45/15; bicarbonate in tubular acidosis; fludrocortisone.
-Blood: PCC doses; caplacizumab; vitamin B12; iron doses and Ganzoni formula; rasburicase; opioid doses in sickle cell crisis; tranexamic acid 2 g; ATRA 45 mg/m2; HLH drugs; factor VIIa 90 mcg/kg; potassium replacement rates.
-Digestive: carvedilol; acetaminophen limits and two-bag plan; steroid doses in colitis; azathioprine.
-Hormones: methimazole, propranolol, hydrocortisone stress doses, pheochromocytoma blockers, vitamin D, octreotide LAR, pegvisomant, dextrose.
-Nerves: IVIG 2 g/kg; pyridostigmine; prednisone 1,250 mg; nitroglycerin paste, captopril; gabapentin and pregabalin ranges; amitriptyline, duloxetine.
-Bones: diclofenac gel, naproxen; vancomycin 15 to 20 mg/kg; colchicine 1.8 mg; prednisone thresholds.
-Reproductive: folic acid 400 mcg; phenylephrine; methylergonovine 0.2 mg and carboprost 0.25 mg schedules; hydralazine 5 to 10 mg; nifedipine 10 to 20 mg; betamethasone; tadalafil 48 h; letrozole 2.5 to 7.5 mg; IUD and implant durations.
-Also not checked: lab normal ranges and percentages that are not trial results.
 
 Not reachable from here: NIH Bookshelf (StatPearls), ahajournals.org, professional.heart.org.
