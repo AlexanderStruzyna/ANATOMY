@@ -1,0 +1,36 @@
+CO2 herniation|hyperventilation PaCO2 30-35 mmHg raised intracranial pressure herniation brief|30.{0,6}35 ?mm ?Hg
+atropine|atropine bradycardia 1 mg every 3-5 minutes total 3 mg|1 ?mg.{0,60}(3.{0,5}5 ?min).{0,80}3 ?mg|atropine.{0,40}1 ?mg.{0,80}max.{0,30}3 ?mg
+ketorolac|ketorolac 10 mg 15 mg 30 mg analgesic ceiling adults emergency randomized|(10|15).{0,6}mg.{0,120}(30 ?mg|ceiling)
+vitamin K INR|warfarin INR greater than 10 no bleeding oral vitamin K 2.5 to 5 mg|INR.{0,80}10.{0,100}2\.5.{0,8}5 ?mg|2\.5.{0,8}5 ?mg.{0,80}vitamin K
+PCC warfarin|warfarin major bleeding four-factor PCC 25 35 50 units/kg INR based dosing vitamin K 10 mg intravenous|vitamin K.{0,60}10 ?mg.{0,30}(IV|intraven)|10 ?mg.{0,30}(IV|intraven).{0,30}vitamin K
+rFVIIa|recombinant activated factor VII 90 mcg/kg every 2 to 3 hours bleeding hemophilia inhibitors|90 ?(mcg|μg)/kg.{0,60}(2|two).{0,12}(3|three)? ?h
+HLH adult etoposide|adult hemophagocytic lymphohistiocytosis etoposide reduced dose 50-100 mg/m2 weekly|50.{0,8}100 ?mg/m
+anakinra HLH|anakinra macrophage activation syndrome dose 2-10 mg/kg/day|(2|1).{0,8}10 ?mg/kg
+diff syndrome|differentiation syndrome dexamethasone 10 mg twice daily|dexamethasone.{0,40}10 ?mg.{0,60}(twice|12 ?h|BID|bid)
+potassium rate|hypokalemia intravenous potassium chloride rate 10 mEq/h peripheral 20 mEq/h central line|10 ?(mEq|mmol)/h|10 ?(mEq|mmol).{0,12}hour
+hydroxyurea leuk|hyperleukocytosis acute myeloid leukemia hydroxyurea 50-100 mg/kg|50.{0,10}(100|60) ?mg/kg
+methimazole|Graves hyperthyroidism methimazole starting dose 10-30 mg daily guideline|methimazole.{0,100}(10.{0,8}(20|30)) ?mg
+propranolol thyroid|hyperthyroidism beta blocker propranolol 10-40 mg three to four times daily|propranolol.{0,60}10.{0,8}40 ?mg
+hydrocortisone crisis|adrenal crisis hydrocortisone 100 mg intravenous bolus 200 mg 24 hours|100 ?mg.{0,120}200 ?mg
+hydrocortisone replace|adrenal insufficiency hydrocortisone replacement 15-25 mg daily two or three doses|15.{0,8}25 ?mg
+pheo alpha|pheochromocytoma preoperative doxazosin 2 mg titrated phenoxybenzamine 10 mg twice daily|phenoxybenzamine.{0,80}10 ?mg|doxazosin.{0,60}2 ?mg
+octreotide LAR|acromegaly octreotide LAR 20 mg every 4 weeks 40 mg lanreotide 120 mg|octreotide.{0,60}(20|10).{0,8}(40|30) ?mg
+pegvisomant|pegvisomant acromegaly dose 10-30 mg daily|10.{0,8}30 ?mg
+vitamin D kids|vitamin D deficiency rickets treatment 2000 IU daily infants 3000-6000 IU 90 days|2,?000 ?IU.{0,160}(6,?000 ?IU|90 days)
+dextrose|hypoglycemia treatment 15-20 g glucose oral 25 g intravenous dextrose 50%|25 ?g.{0,80}(dextrose|D50|50 ?%)
+IVIG|Guillain-Barre IVIG 0.4 g/kg 5 days 2 g/kg plasma exchange 200-250 mL/kg|2 ?g/kg
+pyridostigmine|myasthenia gravis pyridostigmine 30-60 mg every 4-6 hours maximum|pyridostigmine.{0,100}(30|60) ?mg
+oral steroid MS|multiple sclerosis relapse oral prednisone 1250 mg equivalent intravenous methylprednisolone 1000 mg|1,?250 ?mg
+dysreflexia|autonomic dysreflexia nitroglycerin paste nifedipine 10 mg captopril 25 mg sublingual|nifedipine.{0,60}10 ?mg|captopril.{0,40}25 ?mg
+neuropathic|neuropathic pain gabapentin 900-3600 mg pregabalin 150-600 mg duloxetine 60 mg amitriptyline|(1,?200|900).{0,8}3,?600 ?mg
+topical NSAID|diclofenac gel 1% 2 g 4 g four times daily osteoarthritis knee hand|(2|4) ?g.{0,60}(four times|4 times|qid|QID)
+vancomycin dose|vancomycin 15-20 mg/kg every 8-12 hours dosing guideline|15.{0,8}20 ?mg/kg.{0,60}8.{0,8}12 ?h
+colchicine gout|acute gout low-dose colchicine 1.2 mg followed by 0.6 mg total 1.8 mg AGREE|1\.8 ?mg
+folic acid|folic acid 400 mcg daily periconception neural tube defects prevention|(400 ?(mcg|μg)|0\.4 ?mg)
+uterotonics|postpartum hemorrhage methylergonovine 0.2 mg intramuscular every 2-4 hours carboprost 250 mcg every 15-90 minutes maximum 8 doses|0\.2 ?mg.{0,160}(250 ?(mcg|μg)|0\.25 ?mg)
+hydralazine preg|severe hypertension pregnancy hydralazine 5 mg 10 mg intravenous every 20 minutes nifedipine 10 mg oral ACOG|hydralazine.{0,60}5.{0,8}10 ?mg
+nifedipine preg|severe hypertension pregnancy immediate release nifedipine 10 mg oral repeat 20 minutes 20 mg|nifedipine.{0,60}10.{0,12}20 ?mg
+tadalafil nitrate|tadalafil nitrates 48 hours sildenafil 24 hours interaction|48 ?h
+letrozole|letrozole ovulation induction 2.5 mg to 7.5 mg cycle days 3-7 polycystic ovary syndrome|2\.5.{0,12}7\.5 ?mg
+IUD|levonorgestrel 52 mg intrauterine system 8 years efficacy extended use|8 years
+implant|etonogestrel implant extended use 5 years efficacy|(5|five) years

@@ -36,7 +36,7 @@ S.push({id: 'seizure-syn', src: [['ESETT trial: three second drugs for status ep
     G.readout(720, 420, 268, [[fire > .4 ? 'Cells fire together' : 'Cells fire one by one', fire > .4 ? '#ff7a6a' : '#5fe08a'], ['Brakes at the surface ' + Math.round(100 * br) + '%', br < .6 ? '#ffb03a' : '#5fe08a']], 15);
   }});
 
-S.push({id: 'aneurysm', unc: '3% saline dose', sim: 'brain-sim', lv: 'Organ', title: 'Aneurysm: a weak spot, a rupture and the spasm that follows', zout: 'icp-organ', zin: 'bbb-tissue',
+S.push({id: 'aneurysm', sim: 'brain-sim', lv: 'Organ', title: 'Aneurysm: a weak spot, a rupture and the spasm that follows', zout: 'icp-organ', zin: 'bbb-tissue',
   kw: /aneurysm|subarachnoid|\bsah\b|vasospasm|nimodipine|coil|clip|thunderclap|hydroceph|delayed cerebral/i,
   src: [['AHA/ASA subarachnoid hemorrhage guideline, 2023', 'https://pubmed.ncbi.nlm.nih.gov/37212182/'], ['Intensive care of aneurysm bleeding, review 2024', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11078858/']],
   steps: [

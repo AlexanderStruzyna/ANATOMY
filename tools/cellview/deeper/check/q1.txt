@@ -1,0 +1,31 @@
+3% saline hyponatremia|severe symptomatic hyponatremia hypertonic saline bolus guideline|(100|150) ?m[lL].{0,60}3 ?%|3 ?%.{0,80}(100|150) ?m[lL]
+CO2 herniation|hyperventilation intracranial pressure herniation PaCO2 30-35 management|PaCO2.{0,40}30.{0,6}35
+alteplase PE|high-risk pulmonary embolism systemic thrombolysis alteplase 100 mg over 2 hours|100 ?mg.{0,30}(2 ?h|two hours)
+alteplase arrest|pulmonary embolism cardiac arrest alteplase 50 mg bolus|50 ?mg.{0,40}bolus
+aspirin|acute coronary syndrome aspirin loading dose 162-325 mg chewed|162.{0,6}325 ?mg
+epinephrine infusion|bradycardia epinephrine infusion 2-10 mcg/min atropine|2.{0,6}10 ?(mcg|μg|mg)/min
+dopamine|symptomatic bradycardia dopamine infusion 5-20 mcg/kg/min|5.{0,6}20 ?(mcg|μg)/kg/min
+atropine|symptomatic bradycardia atropine 1 mg every 3-5 minutes maximum 3 mg|atropine.{0,80}1 ?mg.{0,80}3 ?mg
+magnesium torsades|torsades de pointes magnesium sulfate 2 g intravenous treatment|magnesium.{0,80}2 ?g
+heparin weight|unfractionated heparin weight-based nomogram 80 units/kg bolus 18 units/kg/h|80 ?(U|IU|units)/kg.{0,80}18 ?(U|IU|units)/kg
+milrinone|milrinone infusion dose 0.125-0.75 mcg/kg/min cardiogenic shock|0\.125.{0,10}0\.(375|5|75) ?(mcg|μg)/kg/min
+phenylephrine push|push dose phenylephrine 50-200 mcg peri-intubation hypotension|phenylephrine.{0,80}(50|100).{0,8}(mcg|μg)
+fentanyl infusion|ICU analgesia fentanyl infusion 25-100 mcg/h mechanically ventilated|fentanyl.{0,80}(25|0\.7).{0,12}(mcg|μg)
+dexamethasone ARDS|dexamethasone ARDS 20 mg daily 5 days 10 mg DEXA-ARDS|20 ?mg.{0,60}10 ?mg
+albuterol asthma|acute severe asthma emergency albuterol 2.5-5 mg every 20 minutes ipratropium 0.5 mg|2\.5.{0,8}5 ?mg.{0,60}20 ?min
+ipratropium|acute asthma ipratropium bromide 0.5 mg nebulized with albuterol emergency|ipratropium.{0,60}(0\.5 ?mg|500 ?(mcg|μg))
+steroid asthma|asthma exacerbation prednisone 40-50 mg 5-7 days systemic corticosteroids adults|40.{0,6}(50|60) ?mg.{0,60}(5|7) days
+prednisone COPD|COPD exacerbation prednisone 40 mg 5 days GOLD|40 ?mg.{0,60}5 days
+betamethasone|antenatal corticosteroids betamethasone 12 mg two doses 24 hours apart|12 ?mg.{0,80}24 ?h
+colchicine low|low-dose colchicine 0.5 mg daily coronary disease LoDoCo2|colchicine.{0,40}0\.5 ?mg
+tenecteplase STEMI|tenecteplase weight-based dose STEMI half dose 75 years STREAM|half.{0,30}dose.{0,80}75
+GCA prednisone|giant cell arteritis prednisone 40-60 mg taper guideline|40.{0,6}60 ?mg
+argatroban low|argatroban reduced dose 0.5 mcg/kg/min critically ill hepatic impairment|0\.5.{0,10}(1\.2|1) ?(mcg|μg)/kg/min
+furosemide stress|furosemide stress test 1.0 1.5 mg/kg 200 mL 2 hours|1\.5 ?mg/kg.{0,120}200 ?m[lL]
+diuretic equivalents|loop diuretic equivalence furosemide 40 mg bumetanide 1 mg torsemide 20 mg|bumetanide 1 ?mg|1 ?mg.{0,30}bumetanide
+ketorolac|ketorolac analgesic ceiling 10 mg 15 mg 30 mg emergency department|ketorolac.{0,80}(10|15) ?mg
+nephrotic steroid|childhood nephrotic syndrome prednisone 60 mg/m2 4-6 weeks 40 mg/m2 alternate day KDIGO|60 ?mg/m.{0,120}40 ?mg/m
+pulse steroid|ANCA vasculitis methylprednisolone pulse 500-1000 mg 3 days induction|(500|1000).{0,20}mg.{0,60}(3|three) days
+tolvaptan|tolvaptan ADPKD 45 mg 15 mg split dose titration 90 30|45.{0,12}15 ?mg
+RTA bicarbonate|renal tubular acidosis alkali therapy 1-2 mEq/kg distal 10-15 mEq/kg proximal|10.{0,6}(15|20) ?(mEq|mmol)/kg
+fludrocortisone|hyporeninemic hypoaldosteronism type 4 renal tubular acidosis fludrocortisone 0.1 mg|fludrocortisone.{0,60}0\.1
