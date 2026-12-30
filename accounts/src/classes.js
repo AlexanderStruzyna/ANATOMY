@@ -84,36 +84,44 @@ export async function classes(route, me, body, url) {
       const one = url.searchParams.get('module');
       if (one) {   // "Preview as a learner": the module as learners see it, with nobody's work
         const m = await env.DB.prepare('SELECT * FROM module WHERE id = ?').bind(one).first();
-        if (!m || !mine(w, m)) return say('That module is not there any more.', 404);
+        if (!m || m.removedAt || !mine(w, m)) return say('That module is not there any more.', 404);
         return json({ me: about, preview: true, modules: [out(m)], work: [] });
       }
       const [mods, work] = await env.DB.batch([
-        env.DB.prepare(`SELECT * FROM module m WHERE orgId IS ?2 AND (?3 OR ${FOR_ME}) ORDER BY createdAt`).bind(me.id, w.orgId, w.staff ? 1 : 0),
+        env.DB.prepare(`SELECT * FROM module m WHERE orgId IS ?2 AND removedAt IS NULL AND (?3 OR ${FOR_ME}) ORDER BY createdAt`).bind(me.id, w.orgId, w.staff ? 1 : 0),
         env.DB.prepare('SELECT moduleId, stepId, seconds, finishedAt, score, total FROM stepwork WHERE userId = ?').bind(me.id),
       ]);
       return json({ me: about, modules: mods.results.map(out), work: work.results });
     }
     case 'POST /api/step': return record(me, body);
   }
-  if (!/ \/api\/(modules|results|groups|assign)$/.test(route)) return null;
+  if (!/ \/api\/(modules|results|groups|assign|restore)$/.test(route)) return null;
   const w = await who(me);
   if (!w.staff) return say('Only instructors can do this.', 403);
   switch (route) {
     case 'GET /api/modules': {
       const s = await scope(w, url.searchParams.get('org')); if (s.error) return s.error;
-      const { results } = await env.DB.prepare('SELECT * FROM module WHERE orgId IS ? ORDER BY createdAt').bind(s.orgId).all();
+      const { results: every } = await env.DB.prepare('SELECT * FROM module WHERE orgId IS ? ORDER BY createdAt').bind(s.orgId).all();
+      const results = every.filter(m => !m.removedAt), gone = every.filter(m => m.removedAt).map(m => ({ id: m.id, name: m.name, category: m.category, steps: JSON.parse(m.steps).length, removedAt: m.removedAt }));
       // with work=1 also how far everyone is: steps finished and points, first quizzes left out because they come before the teaching
       const [people, work] = await env.DB.batch([
         env.DB.prepare(LEARNERS).bind(s.orgId),
         env.DB.prepare('SELECT userId, moduleId, stepId, finishedAt IS NOT NULL AS done, score, total, seconds, updatedAt FROM stepwork WHERE moduleId IN (SELECT id FROM module WHERE orgId IS ?) AND ?').bind(s.orgId, url.searchParams.get('work') === '1' ? 1 : 0),
       ]);
-      return json({ admin: w.admin, orgs: await orgsFor(w), org: s.orgId ?? 'none', modules: await withTargets(s.orgId, results), classes: await groupsOf(s.orgId), people: people.results.filter(p => !p.staff).map(({ staff, ...p }) => p), work: work.results });
+      return json({ admin: w.admin, orgs: await orgsFor(w), org: s.orgId ?? 'none', modules: await withTargets(s.orgId, results), removed: gone, classes: await groupsOf(s.orgId), people: people.results.filter(p => !p.staff).map(({ staff, ...p }) => p), work: work.results });
     }
     case 'POST /api/modules': case 'PATCH /api/modules': return saveModule(w, body, route.startsWith('POST'));
-    case 'DELETE /api/modules': {
-      const m = typeof body.id === 'string' && await env.DB.prepare('SELECT id, orgId FROM module WHERE id = ?').bind(body.id).first();
+    case 'DELETE /api/modules': {   // removed modules keep their results and can be brought back; "forever" erases them
+      const m = typeof body.id === 'string' && await env.DB.prepare('SELECT id, orgId, removedAt FROM module WHERE id = ?').bind(body.id).first();
       if (!m || !mine(w, m)) return say('Not found.', 404);
+      if (body.forever !== true) { if (!m.removedAt) await env.DB.prepare('UPDATE module SET removedAt = ? WHERE id = ?').bind(new Date().toISOString(), m.id).run(); return json({ ok: true }); }
       await env.DB.batch([env.DB.prepare('DELETE FROM stepwork WHERE moduleId = ?').bind(m.id), env.DB.prepare('DELETE FROM assigned WHERE moduleId = ?').bind(m.id), env.DB.prepare('DELETE FROM module WHERE id = ?').bind(m.id)]);
+      return json({ ok: true });
+    }
+    case 'POST /api/restore': {
+      const m = typeof body.id === 'string' && await env.DB.prepare('SELECT id, orgId FROM module WHERE id = ?').bind(body.id).first();
+      if (!m || !mine(w, m)) return say('That module is not there any more.', 404);
+      await env.DB.prepare('UPDATE module SET removedAt = NULL WHERE id = ?').bind(m.id).run();
       return json({ ok: true });
     }
     case 'POST /api/assign': {
@@ -132,7 +140,7 @@ export async function classes(route, me, body, url) {
     }
     case 'GET /api/results': {
       const s = await scope(w, url.searchParams.get('org')); if (s.error) return s.error;
-      const { results: mods } = await env.DB.prepare('SELECT * FROM module WHERE orgId IS ? ORDER BY createdAt').bind(s.orgId).all();
+      const { results: mods } = await env.DB.prepare('SELECT * FROM module WHERE orgId IS ? AND removedAt IS NULL ORDER BY createdAt').bind(s.orgId).all();
       const m = mods.find(x => x.id === url.searchParams.get('module')) || mods[0];
       const base = { admin: w.admin, orgs: await orgsFor(w), classes: await groupsOf(s.orgId), org: s.orgId ?? 'none', modules: mods.map(x => ({ id: x.id, name: x.name, category: x.category })) };
       if (!m) return json({ ...base, module: null, people: [] });
@@ -154,7 +162,7 @@ export async function classes(route, me, body, url) {
 async function record(me, { work, seconds = 0, start, done, score = null, total = null, detail = null }) {
   const [mid, sid] = String(work || '').split('.');
   const m = mid && sid && await env.DB.prepare('SELECT * FROM module WHERE id = ?').bind(mid).first();
-  if (!m || !JSON.parse(m.steps).some(s => s.id === sid)) return say('That step is not there any more.', 404);
+  if (!m || m.removedAt || !JSON.parse(m.steps).some(s => s.id === sid)) return say('That step is not there any more.', 404);
   const w = await who(me);
   if (m.orgId !== w.orgId) return say('This module belongs to another organization, so nothing is saved.', 403);
   if (!w.staff && !await env.DB.prepare(`SELECT 1 FROM module m WHERE m.id = ?2 AND ${FOR_ME}`).bind(me.id, mid).first()) return say('This module is not assigned to you any more, so nothing is saved.', 403);
@@ -232,7 +240,7 @@ async function saveModule(w, { id, org, name, category, goal = '', opensOn = nul
   const now = new Date().toISOString();
   if (isNew) {
     const s = await scope(w, org); if (s.error) return s.error;
-    const { n } = await env.DB.prepare('SELECT COUNT(*) AS n FROM module WHERE orgId IS ?').bind(s.orgId).first();
+    const { n } = await env.DB.prepare('SELECT COUNT(*) AS n FROM module WHERE orgId IS ? AND removedAt IS NULL').bind(s.orgId).first();
     if (n >= MAX_MODULES) return say('That is too many modules. Remove one first.', 409);
     id = newId();
     const t = to === undefined ? { run: [] } : await targets(id, s.orgId, to); if (t.error) return t.error;
