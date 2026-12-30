@@ -264,7 +264,7 @@ export async function init(stage, onProgress) {
   const rim = new THREE.DirectionalLight(0xbcd4ff, 0.7); rim.position.set(-20, 10, -25); scene.add(rim);
   root = new THREE.Group(); scene.add(root);
   capGroup = new THREE.Group(); scene.add(capGroup);
-  const [meta, lmk] = await Promise.all([fetch('meta.json?v=4').then(r => r.json()), fetch('lmk.json?v=563').then(r => r.json()), fetch('flow/outer.bin?v=1').then(r => r.ok ? r.arrayBuffer() : null).then(b => { S.outer = b && b.byteLength > 1000 ? new Uint8Array(b) : null; }).catch(() => {})]);   // outer.bin: which points of the wall are on the outside of the heart (tools/flow/outer.py)
+  const [meta, lmk] = await Promise.all([fetch('meta.json?v=4').then(r => r.json()), fetch('lmk.json?v=563').then(r => r.json()), fetch('flow/outer.bin?v=2').then(r => r.ok ? r.arrayBuffer() : null).then(b => { S.outer = b && b.byteLength > 1000 ? new Uint8Array(b) : null; }).catch(() => {})]);   // outer.bin: which points of the wall are on the outside of the heart (tools/flow/outer.py)
   S.lmk = lmk;
   for (const k of ['cRA','cRV','cLA','cLV','apex','avc','avn','sn','sc','aR','nR','aL','nL']) U[k].value.copy(V3(lmk[k]));
   U.uTrim.value.set(U.avc.value.x, U.avc.value.y, U.avc.value.z, 0); U.uRtC.value.copy(V3(lmk.root.c)); U.uRtN.value.copy(V3(lmk.AVn)).normalize();
@@ -307,7 +307,7 @@ function unfold(A, n) { const N = new Float32Array(n * 3);
   return N; }
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=781')).unpackMesh('heart.mpk?v=7', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=787')).unpackMesh('heart.mpk?v=7', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   // 1) the raw .bin (GitHub Pages, local); only trusted if it is exactly the expected size
   try {
     const res = await fetch('heart.bin?v=4');
@@ -317,15 +317,13 @@ async function fetchBin(onProgress, expect) {
       if (buf.byteLength === expect) return buf;
     }
   } catch (e) { /* fall through */ }
-  // 2) packed copy (gzip + base64) for hosts that cannot serve .bin files, such as Claude artifacts
+  // 2) the same pack as text, for hosts that cannot serve .bin or .mpk files, such as Claude artifacts
   onProgress(0.25);
-  const b64 = (await import('./heartbin.js?v=34')).default; onProgress(0.5);
+  const b64 = (await import('./heartbin.js?v=787')).default; onProgress(0.5);
   const bin = atob(b64), raw = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) raw[i] = bin.charCodeAt(i);
-  if (typeof DecompressionStream === 'undefined') throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
-  const res = new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')));
-  const buf = await res.arrayBuffer(); onProgress(1);
-  if (buf.byteLength !== expect) throw new Error('model data is incomplete (' + buf.byteLength + ' of ' + expect + ' bytes)');
+  const buf = await (await import('./meshpack.js?v=787')).unpackMesh(raw, null, expect); onProgress(1);
+  if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
   return buf;
 }
 async function readAll(res, onProgress, total) {
@@ -383,7 +381,9 @@ function depthFirst(mesh) {
 }
 
 // the inflow valves with their leaflets and tendon cords (valves3d.js)
-function addValves() { for (const [k, id, n] of [['tricuspid', 'FMA7234', 'Tricuspid valve'], ['mitral', 'FMA7235', 'Mitral valve'], ['pulmonary', 'FMA7246', 'Pulmonary valve']]) addPart({id, n, c:'valve'}, k === 'pulmonary' ? VL.outflow(THREE, k) : VL.inflow(THREE, k)); }
+function addValves() { for (const [k, id, n] of [['tricuspid', 'FMA7234', 'Tricuspid valve'], ['mitral', 'FMA7235', 'Mitral valve'], ['pulmonary', 'FMA7246', 'Pulmonary valve']]) addPart({id, n, c:'valve'}, k === 'pulmonary' ? VL.outflow(THREE, k) : VL.inflow(THREE, k));
+  const also = {FMA7235:['mitral', ['anterolateral', 'posteromedial']], FMA7234:['tricuspid', ['anterior', 'posterior', 'septal']]};      // the cords belong to the mesh of their valve; search and lesson texts find them by these names
+  for (const m of S.meshes) { const a = also[m.userData.id]; if (a) m.userData.also = a[1].map(x => `Chordae tendineae: ${a[0]} valve (${x} papillary muscle)`); } }
 // a sick mitral valve has another shape: floppy and billowing (prolapse), thick (rheumatic), or an edge without cords (torn papillary muscle)
 export function mitralShape(o) { const m = S.meshes.find(x => x.userData.id === 'FMA7235'), key = JSON.stringify(o || {}); if (!m || (m.userData.shape || '{}') === key) return; m.userData.shape = key;
   const old = m.geometry, g = VL.inflow(THREE, 'mitral', o || {}); m.geometry = g; m.children.forEach(c => { if (c.geometry === old) c.geometry = g; }); old.dispose(); }
@@ -822,7 +822,14 @@ export function tick(dt) {
   controls.update();
   dirL.position.copy(camera.position).add(new THREE.Vector3(6, 12, 4)); dirL.target.position.copy(controls.target);
   if (skip3D) { skip3D = false; return; }
-  renderer.render(scene, camera);
+  inside(); renderer.render(scene, camera);
+}
+// While the heart is whole and solid nothing of its inside can be seen. Its ridges, papillary muscles and inflow valves (a third of all triangles) then wait on a camera layer that nothing draws.
+const INSIDE = /^(TRAB|PECT|FMA72(60|61|62|66|34|35)$|FMA9352)/; let inner = null, wallOf = null, shutWas = false;
+function inside() {
+  if (!inner) { if (!S.meshes.length) return; inner = S.meshes.filter(m => INSIDE.test(m.userData.id || '')); wallOf = S.meshes.find(m => m.userData.cat === 'wall'); }
+  const m = wallOf?.material, shut = !!m && wallOf.visible && !m.transparent && m.opacity === 1 && clipPlane.constant === FAR; if (shut === shutWas) return;
+  shutWas = shut; for (const o of inner) o.layers.set(shut ? 30 : 0);
 }
 // when the device is struggling the 3D view is drawn every other frame, so the monitor traces can sweep every frame
 let skip3D = false; export function skipNextRender() { skip3D = true; }

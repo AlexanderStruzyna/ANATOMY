@@ -7,6 +7,7 @@ export async function unpackMesh(url, onProgress, expectLen) {
   if (typeof DecompressionStream === 'undefined' || typeof WebAssembly === 'undefined') return null;
   // weak signal: if no data arrives for 20 s the download is restarted (twice at most) instead of hanging forever
   let src = null;
+  if (typeof url !== 'string') src = new Uint8Array(await new Response(new Blob([url]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());      // the bytes themselves instead of an address
   for (let attempt = 0; attempt < 3 && !src; attempt++) {
     const ac = typeof AbortController !== 'undefined' ? new AbortController() : null; let timer = 0;
     const arm = () => { clearTimeout(timer); if (ac) timer = setTimeout(() => ac.abort(), 20000); };
