@@ -238,3 +238,4 @@ ol.marks li{grid-template-columns:1fr;counter-increment:m}ol.marks li>span::befo
 .qlist small{display:block;color:#4d5861;font-size:15px;overflow-wrap:anywhere}.qlist .tags{font-weight:600;color:#0b5566}
 .lowlink{color:#99400f}
 .review summary,.qpick summary{text-decoration:none}.review summary>span:last-child{flex:1 1 0;min-width:0}.qpick summary small{margin-left:8px}
+.pickone>span{min-width:0}.assign{grid-template-columns:minmax(0,1fr)}
