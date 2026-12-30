@@ -11,8 +11,8 @@ import * as VK from '../vesselkit.js?v=1';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=802';
-import {LINES, NODES} from './lines.js?v=802';
+import {OrbitControls} from './OrbitControls.js?v=803';
+import {LINES, NODES} from './lines.js?v=803';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
@@ -42,15 +42,15 @@ const U = {uT:{value:0}, uPulse:{value:0}};
 const COLS = {skin:0xd9a08a, bone:0xe6dcc6, cart:0xa9c7d2, muscle:0xa53c34, lig:0xe3dac4, uterus:0xc4646f, endo:0xa3304a, cervix:0xd98d98, vagina:0xd27f8b,
   urethra:0xd99a9a, tube:0xe29498, ovary:0xead2c4, broad:0xe8b6ae, vulva:0xcf957f, vulva2:0xc46b78, erectile:0x9b3049, gland:0xe6c98e, fat:0xe4cfa4, fibro:0xd8c8b4,
   breast:0xf0d09a, gland2:0xe39aa2, areola:0x9c5a48, testis:0xebe3dc, epid:0xc48a8e, sv:0xd9b38a, prostate:0xc47e6c, glans:0xc76c7a, spong:0xb5586e,
-  vas:0xeadcc4, bladder:0xd9a27e, ureter:0xe2c48e, kidney:0x8a3a2c, adrenal:0xd8a040, bowel:0xd39a8a, liver:0x7a2a22, spleen:0x6b2340, art:0xb3191b, vein:0x34408c,
+  vas:0xeadcc4, bladder:0xd3a394, ureter:0xe2c48e, kidney:0x8a3a2c, adrenal:0xd8a040, bowel:0xd39a8a, liver:0x7a2a22, spleen:0x6b2340, art:0xb3191b, vein:0x34408c,
   scrotum:0xb07a68, tunica:0xcfe0e6, cord:0xc67c62, fetus:0xe8ad9c, gravid:0xc8707a, placenta:0x8a2236, ucord:0xd9dde6, n:0xf2d64b, a:0xc11e1e, v:0x3946a0, duct:0xeadcc4, node:0x8fd18a, cyst:0xf0e6c8, rete:0xd8c0a8, fascia:0xe8e2d0, tunalb:0xf2ece0};
 const CUTC = {uterus:0xb04050, cervix:0xc87884, vagina:0xb86070, ovary:0xd8b0a0, testis:0xe8d8c0, prostate:0xb06a5a, bladder:0xc89070, bowel:0xb87a6e,
   erectile:0x8a2038, spong:0x9a4860, glans:0xb05a68, gravid:0xa84a58, breast:0xe8c890, kidney:0x7a3028, liver:0x6a2420, bone:0xf0d6c8, fetus:0xd89888};
 const MAT = {};
 // tissue look per class: [colour mottling, bump strength, vessel tracery, noise scale (1/cm)]
-const TEX = {_:[0.05, 0.25, 0, 2], uterus:[0.08, 0.35, 0.45, 1.3], gravid:[0.08, 0.3, 0.5, 0.8], endo:[0.15, 0.7, 0.35, 3], cervix:[0.07, 0.4, 0.2, 2.6], vagina:[0.08, 0.9, 0.2, 2.8],
+const TEX = {_:[0.05, 0.25, 0, 2], uterus:[0.06, 0.25, 0.28, 1.3], gravid:[0.08, 0.3, 0.5, 0.8], endo:[0.15, 0.7, 0.35, 3], cervix:[0.07, 0.4, 0.2, 2.6], vagina:[0.08, 0.9, 0.2, 2.8],
   tube:[0.07, 0.5, 0.35, 2.2], ovary:[0.12, 1.1, 0.12, 2.6], broad:[0.04, 0.2, 0.25, 1], testis:[0.05, 0.25, 0.5, 1.6], epid:[0.1, 1.0, 0.25, 4], sv:[0.1, 1.4, 0.15, 3.2],
-  prostate:[0.1, 0.6, 0.15, 2.6], vas:[0.04, 0.3, 0.1, 3], muscle:[0.12, 0.7, 0.05, 3.2], bone:[0.07, 0.45, 0, 1.6], cart:[0.04, 0.2, 0, 2], bladder:[0.07, 0.35, 0.4, 1.3],
+  prostate:[0.1, 0.6, 0.15, 2.6], vas:[0.04, 0.3, 0.1, 3], muscle:[0.12, 0.7, 0.05, 3.2], bone:[0.07, 0.45, 0, 1.6], cart:[0.04, 0.2, 0, 2], bladder:[0.06, 0.2, 0.3, 1.3],
   bowel:[0.08, 0.5, 0.35, 1.6], liver:[0.1, 0.25, 0.08, 1], spleen:[0.1, 0.2, 0.05, 1], kidney:[0.08, 0.3, 0.12, 1.6], ureter:[0.05, 0.3, 0.2, 3], skin:[0.05, 0.35, 0, 3],
   vulva:[0.09, 0.6, 0.12, 3], vulva2:[0.08, 0.5, 0.25, 3.4], erectile:[0.06, 0.3, 0.35, 2], glans:[0.05, 0.25, 0.2, 3], spong:[0.06, 0.3, 0.3, 2.4], scrotum:[0.1, 0.55, 0.22, 3.2],
   breast:[0.05, 0.2, 0.08, 1], gland2:[0.1, 0.9, 0.05, 2.2], areola:[0.12, 1.0, 0, 6], placenta:[0.16, 1.3, 0.45, 1.6], fetus:[0.05, 0.2, 0.12, 2], cord:[0.08, 0.6, 0.3, 2.6],
@@ -138,7 +138,7 @@ function ownMat(c) { const m = mkMat(c); return m; }   // per-mesh copy (for tin
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true, stencil:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=802').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=803').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -187,7 +187,7 @@ export async function load(onProgress) {
   const [meta, vkt] = await Promise.all([fetch('meta.json?v=2').then(r => r.json()), VK.tree('../vascular/')]); VKT = vkt;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=802')).unpackMesh('repro.mpk?v=4', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=803')).unpackMesh('repro.mpk?v=4', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('repro.bin?v=5'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }

@@ -12,7 +12,8 @@ import * as VK from '../vesselkit.js?v=1';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=803';
+import {OrbitControls} from './OrbitControls.js?v=804';
+import {thyroid} from './thyroid3d.js?v=804';
 export {THREE};
 
 export const S = {parts:[], byId:{}, glands:{}, lines:{}, anchors:{}, layer:{}, listeners:{}, see:2, sex:'m', t:0, flows:[], labelsOn:true, focus:false, state:{}};
@@ -49,18 +50,20 @@ const TEX = {
   skin:'\n#ifdef R3D_TONE\nfloat n=0.5;\n#else\nfloat n=fbm(vW*2.2);\n#endif\ndiffuseColor.rgb*=0.93+0.1*n;',
   bone:'float g=fbm(vW*4.0); diffuseColor.rgb*=0.9+0.14*g;',
   organ:'float n=fbm(vW*3.0); diffuseColor.rgb*=0.84+0.26*n;',
-  gland:'float lob=1.0-abs(fbm(vW*9.0)*2.0-1.0); float n=fbm(vW*22.0); diffuseColor.rgb*=0.78+0.22*smoothstep(0.2,0.9,lob)+0.12*n; float vs=abs(fbm(vW*4.0+2.3)-0.5); diffuseColor.rgb=mix(diffuseColor.rgb, vec3(0.42,0.06,0.07), smoothstep(0.035,0.0,vs)*0.6); float vs2=abs(fbm(vW*9.0+7.1)-0.5); diffuseColor.rgb=mix(diffuseColor.rgb, vec3(0.5,0.1,0.1), smoothstep(0.02,0.0,vs2)*0.35);',
+  gland:'float lob=1.0-abs(fbm(vW*10.0)*2.0-1.0); float n=fbm(vW*24.0); diffuseColor.rgb*=0.93-0.1*uLob+(0.05+0.18*uLob)*smoothstep(0.25,0.92,lob)+0.05*n; float vs=abs(fbm(vW*4.0+2.3)-0.5); diffuseColor.rgb=mix(diffuseColor.rgb, vec3(0.42,0.06,0.07), smoothstep(0.03,0.0,vs)*0.5); float vs2=abs(fbm(vW*9.0+7.1)-0.5); diffuseColor.rgb=mix(diffuseColor.rgb, vec3(0.5,0.1,0.1), smoothstep(0.018,0.0,vs2)*0.3);',
   brain:'float g=fbm(vW*5.0); diffuseColor.rgb*=0.8+0.3*g;',
   muscle:'\n#ifdef R3D_TONE\n diffuseColor.rgb*=0.91;\n#else\n float s=0.5+0.5*sin(vW.y*9.0+fbm(vW*3.0)*4.0); diffuseColor.rgb*=0.82+0.18*s;\n#endif\n',   // with real3d.js on, the fibers are drawn there
 };
 function surface(mat, kind) {
+  mat.userData.lob = {value:0.5};   // how coarsely lobulated the surface is (1 = the pancreas, 0.3 = the smooth thyroid)
   mat.onBeforeCompile = sh => {
+    sh.uniforms.uLob = mat.userData.lob;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;')
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;' + NOISE)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uLob;' + NOISE)
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + (TEX[kind] || ''))
       .replace('#include <normal_fragment_maps>', kind === 'gland' || kind === 'organ' ? `#include <normal_fragment_maps>
-vec3 dn = vec3(fbm(vW*14.0+1.3), fbm(vW*14.0+7.1), fbm(vW*14.0+3.7)) - 0.5; normal = normalize(normal + dn*${kind === 'gland' ? '0.5' : '0.25'});` : '#include <normal_fragment_maps>');
+vec3 dn = vec3(fbm(vW*14.0+1.3), fbm(vW*14.0+7.1), fbm(vW*14.0+3.7)) - 0.5; normal = normalize(normal + dn*${kind === 'gland' ? '(0.08+0.42*uLob)' : '0.25'});` : '#include <normal_fragment_maps>');
   };
   mat.customProgramCacheKey = () => 'endo-' + kind;
   return mat;
@@ -106,8 +109,9 @@ function heartMat(c) {
   m.customProgramCacheKey = () => 'endo-h3'; return m;
 }
 export function heartBeat(dt, hr) { beatAt = (beatAt + dt * hr / 60) % 1; BEAT.value = hr > 5 ? H3.pulse(beatAt, hr) : 0; }
+const LOB = {pancreas:1, thymus:0.6, adrenal:0.5, ovary:0.5, paraganglia:0.4, parathyroid:0.35, thyroid:0.28, pituitary:0.3, pineal:0.3, testis:0.3, hypothal:0.2};   // how lobulated each gland's surface is
 function glandMat(col, opacity = 1) {
-  return phys({color:col, roughness:0.48, clearcoat:0.45, clearcoatRoughness:0.35, sheen:0.3, sheenColor:new THREE.Color(0xffd8d0), emissive:0x000000, transparent:opacity < 1, opacity}, 'gland');
+  return phys({color:col, roughness:0.42, clearcoat:0.6, clearcoatRoughness:0.3, sheen:0.3, sheenColor:new THREE.Color(0xffd8d0), emissive:0x000000, transparent:opacity < 1, opacity}, 'gland');
 }
 // part class -> layer
 const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', eye:'bone', muscle:'muscle', brain:'brain', deep:'brain', csf:'brain', nerve:'nerve', cart2:'chest', lung:'chest', heart:'chest',
@@ -117,7 +121,7 @@ const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', eye:'bone', muscle:'mus
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=803').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=804').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -157,13 +161,13 @@ export async function load(onProgress) {
   const [meta, vkt] = await Promise.all([fetch('meta.json?v=4').then(r => r.json()), VK.tree('../vascular/')]); VKT = vkt;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=803')).unpackMesh('endo.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=804')).unpackMesh('endo.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('endo.bin?v=4'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
     if (!res) {   // the same pack as text, for hosts that cannot serve .mpk or .bin files
       onProgress(0.2); const b64 = (await import('./endobin.js?v=4')).default; onProgress(0.6);
-      buf = await (await import('./meshpack.js?v=803')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+      buf = await (await import('./meshpack.js?v=804')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
       if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
     }
     const total = res && +res.headers.get('content-length') || 3720000;
@@ -184,6 +188,7 @@ export async function load(onProgress) {
     g.computeVertexNormals(); g.computeBoundingBox(); if (p.c === 'heart') { H3.dress(THREE, g, attr, p.a); attr = null; }
     S.parts.push({...p, geo:g, attr});
   }
+  try { thyroid(THREE, S.parts); } catch (e) { console.warn('thyroid shape', e); }   // smooth real lobes and isthmus in place of the model's blobs
   S.anchors = meta.anchors;
   if (VKT) S.parts = S.parts.filter(p => !VTREE.hide.has(p.id));     // the carotid, jugular and renal artery stubs of the model: the tree draws them whole
   build(meta.lines);
@@ -194,7 +199,7 @@ function build(lines) {
   for (const p of S.parts) {
     let mat;
     if (p.c === 'gland' || p.c === 'para') {
-      const col = GCOL[p.g] ?? 0xd0a080; mat = glandMat(col);
+      const col = GCOL[p.g] ?? 0xd0a080; mat = glandMat(col); mat.userData.lob.value = LOB[p.g] ?? 0.5;
       if (p.attr && p.g === 'pituitary') {   // two-tone: anterior lobe darker pink-red, posterior lobe pale (neural tissue)
         const c0 = new THREE.Color(GCOL.pituitary), c1 = new THREE.Color(GCOL.pituitaryP), cols = new Float32Array(p.v * 3);
         for (let i = 0; i < p.v; i++) (p.attr[i] ? c1 : c0).toArray(cols, i * 3);
@@ -209,7 +214,7 @@ function build(lines) {
     const bb = p.geo.boundingBox, c = new THREE.Vector3(); bb.getCenter(c); if (p.c === 'heart') mat = heartMat(c);
     if (p.g) p.geo.translate(-c.x, -c.y, -c.z);
     const m = new THREE.Mesh(p.geo, mat); if (p.g) m.position.copy(c);
-    m.userData.part = p; p.mesh = m; p.centre = c; p.layer = p.g && (p.c === 'gland' || p.c === 'para' || p.c === 'duct') ? 'gland' : LAYER_OF[p.c] || 'abd';
+    m.userData.part = p; p.mesh = m; p.centre = c; if (/^(thyroid|parathyroid|pituitary|pineal)$/.test(p.g || '') && p.c !== 'duct') m.userData.look = 'thyroid'; /* real3d.js: the smooth fine-lobuled surface, not the pancreas's coarse lobules */ p.layer = p.g && (p.c === 'gland' || p.c === 'para' || p.c === 'duct') ? 'gland' : LAYER_OF[p.c] || 'abd';
     p.size = bb.getSize(new THREE.Vector3()).length();
     m.renderOrder = p.c === 'gland' || p.c === 'para' ? 3 : p.c === 'skin' ? 5 : 1;
     root.add(m); S.byId[p.id] = p;

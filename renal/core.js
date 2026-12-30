@@ -15,7 +15,7 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=802';
+import {OrbitControls} from './OrbitControls.js?v=803';
 export {THREE};
 
 export const S = {parts:[], byK:{}, byId:{}, listeners:{}, level:'body', layer:{}, meta:null, vis:{}, t:0, kidCut:true, kidVes:true, kidFat:true, hydroView:false};
@@ -35,7 +35,7 @@ export const get = () => ({renderer, scene, camera, controls});
 // ---------------- shared uniforms ----------------
 export const U = {uT:{value:0}, uPale:{value:0}, uCong:{value:0}, uScar:{value:0}, uPyelo:{value:0}, uInf:{value:0}, uInfA:{value:new THREE.Vector2(0.4, 1.2)},
   uNecro:{value:0}, uGn:{value:0}, uHl:{value:0}, uUrine:{value:new THREE.Color(0xe8c84a)}, uUrineA:{value:0.55}, uOx:{value:0},
-  uAp:{value:Array.from({length:15}, () => new THREE.Vector3())}, uAx:{value:Array.from({length:15}, () => new THREE.Vector3(0, 1, 0))}, uSkinA:{value:1}};
+  uAp:{value:Array.from({length:15}, () => new THREE.Vector3())}, uAx:{value:Array.from({length:15}, () => new THREE.Vector3(0, 1, 0))}, uAl:{value:Array.from({length:15}, () => 1.8)}, uSkinA:{value:1}};
 const NOISE = `
 float hsh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
 float vn(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
@@ -55,23 +55,36 @@ const SHADE = {
     col=mix(col,vec3(0.86,0.72,0.62),uPale*0.45); col=mix(col,vec3(0.22,0.05,0.2),uCong*0.65);
     float ab=smoothstep(0.78,0.9,fbm(vL*1.7+2.0)); col=mix(col,vec3(0.93,0.86,0.55),ab*uPyelo*0.9);
     float gr=smoothstep(0.35,0.7,cells(vL*2.4)); col*=1.0-uScar*0.35*gr; col=mix(col,vec3(0.62,0.5,0.45),uScar*0.35);`,
-  cortex:`float n=fbm(vL*5.0); col*=0.84+0.26*n;
-    float gl=smoothstep(0.16,0.07,cells(vL*7.5)); col=mix(col,vec3(0.62,0.05,0.06),gl*0.55*(1.0-uPale*0.6));
+  cortex:`float n=fbm(vL*5.0); col*=0.92+0.13*n;
+    float glo=smoothstep(0.2,0.1,cells(vL*22.0)); col=mix(col,vec3(0.5,0.07,0.08),glo*0.45*(1.0-uPale*0.6));   // glomeruli: fine dark-red dots
+    col*=1.0-0.07*smoothstep(0.25,0.12,cells(vL*9.0+3.0));
+    float bd=1e9, bt=0.0, bL=1.0; vec3 br=vec3(0.0), bX=vec3(1.0,0.0,0.0);   // the nearest pyramid
+    for (int i=0;i<15;i++){ vec3 w=vL-uAp[i]; float t=dot(w,uAx[i]); vec3 r=w-t*uAx[i]; float rl=length(r); if (t>-0.2 && t<uAl[i]+1.6 && rl<bd){ bd=rl; bt=t; bL=uAl[i]; br=r; bX=uAx[i]; } }
+    vec3 e1=normalize(abs(bX.z)<0.9?cross(bX,vec3(0,0,1)):cross(bX,vec3(1,0,0)));
+    float ray=sin(dot(br,e1)*30.0+fbm(vL*3.0)*3.0); float rays=smoothstep(bL-0.1,bL+0.15,bt)*(1.0-smoothstep(bL+0.7,bL+1.1,bt))*(1.0-smoothstep(1.2,1.8,bd));
+    col*=1.0+0.06*ray*rays;   // medullary rays: faint streaks running on from the pyramid into the cortex
+    float arc=1.0-smoothstep(0.0,0.05,abs(bt-bL-0.04)); col=mix(col,vec3(0.5,0.05,0.07),arc*0.5*smoothstep(0.25,0.7,fbm(vL*6.0+9.0))*(1.0-smoothstep(1.0,1.6,bd)));   // arcuate vessels along the base of the pyramid
     float pet=step(0.94,hsh(floor(vL*22.0))); col=mix(col,vec3(0.4,0.02,0.03),pet*uGn);
     col=mix(col,vec3(0.88,0.76,0.66),uPale*0.6); col=mix(col,vec3(0.25,0.05,0.22),uCong*0.6);
     float ab=smoothstep(0.74,0.86,fbm(vL*2.2+5.0)); col=mix(col,vec3(0.95,0.88,0.5),ab*uPyelo);
     float ang=atan(vL.y,vL.x-0.3); float wedge=smoothstep(0.02,0.0,abs(ang-uInfA.x)-uInfA.y*0.5);
     col=mix(col,vec3(0.94,0.87,0.68),wedge*uInf); col=mix(col,vec3(0.5,0.04,0.05),uInf*(1.0-smoothstep(0.0,0.07,abs(abs(ang-uInfA.x)-uInfA.y*0.5)))*0.85);   // pale wedge with a hemorrhagic rim
     float gr=smoothstep(0.35,0.7,cells(vL*3.0)); col*=1.0-uScar*0.3*gr; col=mix(col,vec3(0.6,0.48,0.44),uScar*0.3);`,
-  med:`vec3 A=uAp[int(vPy+0.5)], X=uAx[int(vPy+0.5)]; vec3 w=vL-A; float t=dot(w,X); vec3 r=w-t*X;
-    vec3 e1=normalize(abs(X.z)<0.9?cross(X,vec3(0,0,1)):cross(X,vec3(1,0,0))); vec3 e2=cross(X,e1);
-    float an=atan(dot(r,e2),dot(r,e1)); float st=0.5+0.5*sin(an*34.0+fbm(vL*6.0)*2.0);
-    col*=0.82+0.28*st; col*=0.9+0.15*fbm(vL*4.0);
+  med:`vec3 A=uAp[int(vPy+0.5)], X=uAx[int(vPy+0.5)]; float L=max(uAl[int(vPy+0.5)],0.3); vec3 w=vL-A; float t=dot(w,X); vec3 r=w-t*X;
+    vec3 e1=normalize(abs(X.z)<0.9?cross(X,vec3(0,0,1)):cross(X,vec3(1,0,0)));
+    float an=atan(dot(r,e1),t+0.15); float st=0.5+0.5*sin(an*160.0+fbm(vL*6.0)*2.5), st2=0.5+0.5*sin(an*420.0+fbm(vL*10.0)*3.0);   // the ducts and vessels converge on the papilla
+    col*=0.78+0.26*st+0.1*st2; col*=0.9+0.15*fbm(vL*4.0);
+    float q=clamp(t/L,0.0,1.0); col=mix(col,col*vec3(0.8,0.72,0.78),smoothstep(0.55,0.85,q)*0.45);   // outer stripe: darker, the vascular bundles
+    col=mix(col,vec3(0.58,0.24,0.2),smoothstep(0.9,1.0,q+0.08*(fbm(vL*8.0)-0.5))*0.55);   // the base blends into the cortex, unevenly
     col=mix(col,vec3(0.3,0.04,0.12),uPale*0.45+uCong*0.5);
     float ab=smoothstep(0.7,0.9,st*fbm(vL*3.0+1.0)*1.8); col=mix(col,vec3(0.95,0.9,0.55),ab*uPyelo*0.8);
     float ang=atan(vL.y,vL.x-0.3); float wedge=smoothstep(0.02,0.0,abs(ang-uInfA.x)-uInfA.y*0.5); col=mix(col,vec3(0.86,0.78,0.6),wedge*uInf*0.9);`,
-  pap:`vec3 A=uAp[int(vPy+0.5)]; float d=length(vL-A); col*=0.88+0.16*fbm(vL*6.0);
-    col=mix(col,vec3(0.12,0.08,0.06),uNecro*(1.0-smoothstep(0.15,0.55,d)));`,
+  pap:`vec3 A=uAp[int(vPy+0.5)], X=uAx[int(vPy+0.5)]; vec3 w=vL-A; float t=dot(w,X); vec3 r=w-t*X; float dd=length(w);
+    vec3 e1=normalize(abs(X.z)<0.9?cross(X,vec3(0,0,1)):cross(X,vec3(1,0,0)));
+    float an=atan(dot(r,e1),t+0.15); float st=0.5+0.5*sin(an*160.0+fbm(vL*6.0)*2.5), st2=0.5+0.5*sin(an*420.0+fbm(vL*10.0)*3.0);
+    col*=0.78+0.26*st+0.1*st2; col*=0.9+0.15*fbm(vL*4.0);
+    col=mix(col,vec3(0.72,0.56,0.54),(1.0-smoothstep(0.12,0.5,dd))*0.6);   // the papilla: pale at its tip
+    col=mix(col,vec3(0.12,0.08,0.06),uNecro*(1.0-smoothstep(0.15,0.55,dd)));`,
   cal:`col*=0.9+0.12*fbm(vL*6.0);`,
   ure:`col*=0.88+0.14*fbm(vL*2.5); float ln=0.5+0.5*sin(vL.y*2.2+fbm(vL*1.5)*4.0); col*=0.95+0.07*ln;`,
   fat:`float lob=smoothstep(0.2,0.5,cells(vL*4.5)); col*=0.85+0.2*lob;`,
@@ -93,7 +106,7 @@ function smat(kind, params) {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvL = position;' + (med ? ' vPy = aPy;' : '') + (ure ? '\n{ float ph = fract(position.y * 0.045 + uT * 0.11); float pk = exp(-pow((ph - 0.5) * 9.0, 2.0)); float rl = exp(-pow((ph - 0.62) * 7.0, 2.0)); transformed -= normal * (0.16 * pk - 0.08 * rl); }' : ''))
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vW; varying vec3 vL; ${med ? 'varying float vPy;' : ''} uniform float uT,uPale,uCong,uScar,uPyelo,uInf,uNecro,uGn,uHl; uniform vec2 uInfA; uniform vec3 uAp[15]; uniform vec3 uAx[15];` + NOISE)
+varying vec3 vW; varying vec3 vL; ${med ? 'varying float vPy;' : ''} uniform float uT,uPale,uCong,uScar,uPyelo,uInf,uNecro,uGn,uHl; uniform vec2 uInfA; uniform vec3 uAp[15]; uniform vec3 uAx[15]; uniform float uAl[15];` + NOISE)
       .replace('#include <color_fragment>', `#include <color_fragment>
 { vec3 col = diffuseColor.rgb; ${SHADE[kind] || ''} diffuseColor.rgb = col; }`);
   };
@@ -130,9 +143,9 @@ function mats() {
   MAT.adr = smat('organ', {color:0xd9a441, roughness:0.45, clearcoat:0.35});
   MAT.repro = smat('organ', {color:0xd6a28e, roughness:0.45, clearcoat:0.3});
   // close-ups
-  MAT.kcortex = smat('cortex', {color:0x9c3a2c, roughness:0.5, clearcoat:0.35, clearcoatRoughness:0.4});
+  MAT.kcortex = smat('cortex', {color:0xa3483a, roughness:0.5, clearcoat:0.35, clearcoatRoughness:0.4});
   MAT.kmed = smat('med', {color:0x7a1f22, roughness:0.48, clearcoat:0.35});
-  MAT.kpap = smat('pap', {color:0xc5736a, roughness:0.45, clearcoat:0.4});
+  MAT.kpap = smat('pap', {color:0x87383a, roughness:0.45, clearcoat:0.4});
   MAT.kcal = smat('cal', {color:0xf0d6c4, roughness:0.32, clearcoat:0.7});
   MAT.kcalw = smat('cal', {color:0xead0bc, roughness:0.32, clearcoat:0.7});
   MAT.kurine = new THREE.MeshPhysicalMaterial({color:0xe8c84a, roughness:0.08, clearcoat:1, transparent:true, opacity:0.55, depthWrite:false});
@@ -174,7 +187,7 @@ const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', muscle:'muscle', organ:
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=802').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=803').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -213,7 +226,7 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=2')).json(); S.meta = meta;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=802')).unpackMesh('renal.mpk?v=6', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=803')).unpackMesh('renal.mpk?v=6', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('renal.bin?v=3'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -242,6 +255,8 @@ export async function load(onProgress) {
     const part = {...p, geo:g}; S.parts.push(part); S.byId[p.id] = part; if (p.k) S.byK[p.k] = part;
   }
   meta.kid.pyr.forEach((P, i) => { U.uAp.value[i].fromArray(P.apex); U.uAx.value[i].fromArray(P.d); });
+  { const om = S.byId.k_om, pa = om && om.geo.attributes.position.array, ap = om && om.geo.attributes.aPy && om.geo.attributes.aPy.array, Lp = U.uAl.value;   // how long each pyramid is, apex to base
+    if (ap) { for (let i = 0; i < 15; i++) Lp[i] = 0.3; for (let i = 0; i < ap.length; i++) { const k = ap[i] | 0, P = meta.kid.pyr[k]; if (!P) continue; const t = (pa[i * 3] - P.apex[0]) * P.d[0] + (pa[i * 3 + 1] - P.apex[1]) * P.d[1] + (pa[i * 3 + 2] - P.apex[2]) * P.d[2]; if (t > Lp[k]) Lp[k] = t; } } }
   build(); onProgress(1);
   applyLayers(); setLevel('body', true); emit('loaded');
 }
