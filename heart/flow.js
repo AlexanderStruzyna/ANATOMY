@@ -59,7 +59,7 @@ function make() {
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb*0.22;'); };
   mat.customProgramCacheKey = () => 'blood-cells';
   mesh = new THREE.InstancedMesh(geo, mat, N); mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(N * 3), 3);
-  mesh.renderOrder = 9; mesh.frustumCulled = false; mesh.raycast = () => {}; mesh.visible = on; mesh.userData = {id:'FLOW', name:'Blood flow (computed)', cat:'flow'}; get().root.add(mesh);
+  mesh.renderOrder = 9; mesh.frustumCulled = false; mesh.raycast = () => {}; mesh.visible = on && look !== 'slice'; mesh.userData = {id:'FLOW', name:'Blood flow (computed)', cat:'flow'}; get().root.add(mesh);
   const tot = sides.L.n + sides.R.n;
   for (let i = 0; i < N; i++) { const sd = sides[i < N * sides.L.n / tot ? 'L' : 'R'], c = {sd, x:0, y:0, z:0, vx:0, vy:0, vz:0, a:Math.random() * 6.28, b:Math.random() * 6.28, s:0, r:0.85 + 0.3 * Math.random(), tint:(Math.random() - 0.5) * 0.16, live:true, slow:0};
     drop(c, Math.floor(Math.random() * sd.n)); c.s = 1; cells.push(c); }
@@ -154,7 +154,7 @@ const slice = {vis:false, m:null, tex:null, data:null,
         float n=a/70.0, sp=length(v); float al=smoothstep(0.08,0.2,abs(n)); vec3 c;
         if(abs(n)>1.0){ float m=fract(abs(n)*0.5+0.25)*2.0-1.0; c=mix(vec3(0.95,0.85,0.2),vec3(0.25,0.85,0.75),gn(floor(p.xy*14.0)+floor(p.z*14.0))); c=mix(c,m>0.0?vec3(1.0,0.45,0.1):vec3(0.2,0.6,1.0),0.35); }
         else c = n>0.0 ? mix(vec3(0.45,0.0,0.0),vec3(1.0,0.8,0.15),n*n+0.25*n) : mix(vec3(0.0,0.05,0.5),vec3(0.35,0.85,1.0),n*n-0.25*n);
-        vec3 pool=vec3(0.06,0.015,0.02)*(0.8+0.5*gn(floor(p.xy*30.0)+p.z)); gl_FragColor=vec4(mix(pool,c,al),mix(0.4,0.95,al)); }`});
+        vec3 pool=vec3(0.06,0.015,0.02)*(0.8+0.5*gn(floor(p.xy*30.0)+p.z)); gl_FragColor=vec4(mix(pool,c,al),mix(0.2,0.95,al)); }`});
     m.uniforms.uTrim = {value:new THREE.Vector4(...S.lmk.avc, 5.9)};
     this.m = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), m); this.m.renderOrder = 23; this.m.raycast = () => {}; this.m.frustumCulled = false; this.m.visible = this.vis; get().scene.add(this.m);
   },
