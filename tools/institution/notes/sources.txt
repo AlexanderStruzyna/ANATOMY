@@ -461,3 +461,29 @@ awake25 | Awake on the belly, 14 trials put together, JAMA Internal Medicine 202
 awake24 | Awake on the belly for 12 or 5 hours a day, 2024 (409 people) | https://pubmed.ncbi.nlm.nih.gov/39088076/
 rox19 | ROX index and high-flow oxygen, 2019 (191 people) | https://pubmed.ncbi.nlm.nih.gov/30576221/
 pronetilt11 | Belly position with the head up, 2011 (20 patients) | https://pubmed.ncbi.nlm.nih.gov/21955757/
+scarvt88 | Study of 74 hearts with this rhythm after a heart attack, Circulation 1988 | https://pubmed.ncbi.nlm.nih.gov/3342490/
+tshock97 | Shocks on the T wave during tests of implanted devices, 1997 (26 people) | https://pubmed.ncbi.nlm.nih.gov/9455753/
+tsync18 | Two people with fibrillation after a shock on the T wave, 2018 | https://pubmed.ncbi.nlm.nih.gov/29556151/
+peaecho21 | Screen and ultrasound during cardiac arrest, Resuscitation 2021 (793 people) | https://pubmed.ncbi.nlm.nih.gov/34798178/
+pea26 | StatPearls, pulseless electrical activity | https://pubmed.ncbi.nlm.nih.gov/30020721/
+doppler22 | Fingers or ultrasound to find a pulse, Resuscitation 2022 (54 people) | https://pubmed.ncbi.nlm.nih.gov/35131404/
+feel96 | Feeling for a pulse at the neck, Resuscitation 1996 | https://pubmed.ncbi.nlm.nih.gov/9025126/
+bls25 | American Red Cross, card for basic life support, 2025 | https://guidelines.redcross.org/wp-content/uploads/2025/12/BLS-ADULTS-AND-ADOLESCENTS.pdf
+shockalg25 | American Heart Association, algorithm for the timed shock, 2025 | https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Electrical-Cardioversion-250514.pdf?sc_lang=en
+falsecap24 | False capture in people paced by paramedics, 2024 (23 people) | https://pubmed.ncbi.nlm.nih.gov/38407212/
+capture26 | Signs of capture in people paced by ambulance crews, 2026 (253 people) | https://pubmed.ncbi.nlm.nih.gov/42600263/
+capecho03 | Ultrasound to see whether the heart follows the pacer, 2003 (15 people) | https://pubmed.ncbi.nlm.nih.gov/12811719/
+sfpace26 | San Francisco emergency medical services, protocol for pacing through the skin | https://www.sf.gov/file/emsa-protocol-718-transcutaneous-pacing
+tpad22 | Where the pads for pacing go, Resuscitation 2022 (20 people) | https://pubmed.ncbi.nlm.nih.gov/36410605/
+tcpain92 | Pacing through the skin in 30 healthy volunteers, 1992 | https://pubmed.ncbi.nlm.nih.gov/1443840/
+tcp26 | StatPearls, pacing through the skin | https://pubmed.ncbi.nlm.nih.gov/30137851/
+fincv13 | FinCV study of 6,906 shocks for atrial fibrillation, Europace 2013 | https://pubmed.ncbi.nlm.nih.gov/23687124/
+bradycv22 | Slow rhythms after a planned shock, Denmark, 2022 (20,725 people) | https://pubmed.ncbi.nlm.nih.gov/34666012/
+pausecv13 | The first minutes after a shock for lasting atrial fibrillation, 2013 (140 people) | https://pubmed.ncbi.nlm.nih.gov/23714087/
+ventcv24 | Dangerous rhythms in the days after 11,897 shocks, 2024 | https://pubmed.ncbi.nlm.nih.gov/39651435/
+stun03 | Review of the stunned atrium, American Heart Journal 2003 | https://pubmed.ncbi.nlm.nih.gov/12766734/
+stunshock98 | Does the shock itself stun the atrium? 1998 (13 people) | https://pubmed.ncbi.nlm.nih.gov/9581740/
+padside21 | EPIC trial, where the pads go for atrial fibrillation, Circulation 2021 (468 people) | https://pubmed.ncbi.nlm.nih.gov/34814700/
+energy24 | PROTOCOLENERGY trial, how much energy, 2024 (300 people) | https://pubmed.ncbi.nlm.nih.gov/38857688/
+synccv26 | StatPearls, synchronized cardioversion | https://pubmed.ncbi.nlm.nih.gov/29489237/
+procamio17 | PROCAMIO trial, procainamide or amiodarone for a fast rhythm that is wide, European Heart Journal 2017 (62 people) | https://pubmed.ncbi.nlm.nih.gov/27354046/

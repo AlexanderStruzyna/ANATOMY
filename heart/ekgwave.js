@@ -50,7 +50,9 @@ export function waves(G, L) {
   const A = {   // atria
     sa:() => spread([[near(P.sa, atr), 0]], sA, atr), ra:() => spread([[near(P.ra, atr), 0]], sA, atr), la:() => spread([[near(P.la, atr), 0]], sA, atr), vein:() => spread([[near(P.vein, atr), 0]], sA, atr), hira:() => spread([[near(P.hiRA, atr), 0]], sA, atr),
     avn:() => spread([[near(add(P.avn, [-0.1, 0.35, 0.05]), atr), 0]], sA, atr), ap:() => spread([[near(add(P.ap, [-0.1, 0.8, -0.1]), atr), 0]], sA, atr)};
+  A.all = () => new Float32Array(N3);   // a shock: every place at the same moment
   const V = {   // ventricles
+    allv:() => new Float32Array(N3),
     his:() => spread([...LV3(), RV1(0.007)], sV(120, 135, 36), ven), lbbb:() => spread([RV1(0)], sV(62, 150, 40), ven), rbbb:() => spread(LV3(), sV(120, 62, 40), ven),
     rvot:() => spread([[near(P.rvot, ven), 0]], sV(84, 84, 56), ven), lv:() => spread([[near(P.lv, ven), 0]], sV(84, 84, 56), ven), rva:() => spread([[near(P.rva, inR), 0]], sV(84, 84, 54), ven), low:() => spread([[near(P.sept(0.8, 0.9), inL), 0]], sV(84, 84, 54), ven),
     biv:() => spread([[near(P.rva, inR), 0], [near(P.lv, ven), 0]], sV(84, 84, 54), ven), wpw:() => spread([[near(add(P.ap, [0.15, -0.9, 0.2]), ven), 0], ...LV3().map(([v, t]) => [v, t + 0.05]), RV1(0.057)], sV(150, 175, 46), ven)};
@@ -64,5 +66,5 @@ export function waves(G, L) {
       const T = spread(seeds, () => 95, atr, null), from = near(add(P.avn, [-0.2, 1.6, -0.6]), v => atr(v) && chamber(b[v]) === 0); return Object.assign(lap(v => !atr(v) ? 0 : chamber(b[v]) === 0 ? ph[v] : ph[from] + T[v] / 0.2), {atria:true}); },
     rotor:() => Object.assign(swirl(atr, [[add(P.cRA, [-1.9, 0.6, 0.4]), [-1, 0.2, 0.2], 1], [add(P.cLA, [1.6, 0.9, -1.0]), [0.7, 0.3, -0.7], -1], [add(P.cLA, [-1.4, 0.6, -1.3]), [-0.4, 0.3, -0.9], 1], [add(P.cRA, [0.6, 2.2, 0.2]), [0.1, 1, 0.1], -1]], 1), {atria:true}),
     rotorv:() => Object.assign(swirl(ven, [[add(P.cLV, [1.8, 0.2, -0.6]), [0.8, 0.1, -0.5], 1], [add(P.cRV, [-0.6, -0.4, 1.6]), [-0.2, -0.1, 1], -1], [add(P.apex, [-0.8, 0.6, -0.6]), [0.7, -0.6, 0.4], 1]], 1), {atria:false})};
-  return name => memo[name] ||= R[name] ? R[name]() : (() => { const T = (A[name] || V[name])(), ok = A[name] ? atr : ven; let max = 0; for (const v of list) if (ok(v)) { if (T[v] > 1e8) T[v] = 0; else if (T[v] > max) max = T[v]; } return {T, max, atria:!!A[name]}; })();
+  return name => memo[name] ||= R[name] ? R[name]() : (() => { const T = (A[name] || V[name])(), ok = A[name] ? atr : ven; let max = 0; for (const v of list) if (ok(v)) { if (T[v] > 1e8) T[v] = 0; else if (T[v] > max) max = T[v]; } return {T, max:max || 1, atria:!!A[name]}; })();
 }
