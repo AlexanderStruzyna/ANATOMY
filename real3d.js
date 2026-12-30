@@ -207,6 +207,7 @@
     return null;
   }
   function kindOf(o, m) {
+    if (o.userData && o.userData.look) return o.userData.look;               // a part of a device group that is tissue says so itself
     var nm = clean(nameOf(o)), i, w = words(o, m);
     if (nm) for (i = 0; i < PRE.length; i++) if (PRE[i][0].test(nm)) return PRE[i][1];
     for (i = 0; i < w[0].length; i++) if (own(CATS, w[0][i])) return CATS[w[0][i]];

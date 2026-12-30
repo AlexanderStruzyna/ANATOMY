@@ -25,7 +25,7 @@ export const RINGS = {
     tips:[{p:[-0.73,-2.57,3.16], from:[0.9,-3.1,4.0], serve:'AP'}, {p:[-0.26,-2.14,3.1], from:[0.9,-3.1,4.0], serve:'AP'}, {p:[-1.2,-3.51,2.07], from:[0.1,-4.2,2.3], serve:'PS'}, {p:[-0.54,-3.42,1.34], from:[0.1,-4.2,2.3], serve:'PS'}, {p:[-0.71,-0.79,0.93], from:[0.2,0,1.4], serve:'SA', r:0.12}]}};
 
 export function inflow(THREE, kind, opt = {}) {
-  const V = RINGS[kind], N = V.r.length, rnd = dice(kind === 'mitral' ? 7 : 11), thick = opt.thick || 1, dome = opt.dome || 0;
+  const V = RINGS[kind], N = V.r.length, rnd = dice(kind === 'mitral' ? 7 : 11), fish = opt.fish || 0, thick = (opt.thick || 1) * (1 + 1.3 * fish), dome = opt.dome || 0;      // fish: rheumatic, 0 to 1. The commissures have grown together, so the leaflets make a stiff funnel with a slit at its end
   const ring = (T, a) => { const x = ((a / (2 * Math.PI) * N) % N + N) % N, i = Math.floor(x), f = x - i, g = k => T[(k + N) % N]; return 0.5 * (2 * g(i) + f * (g(i + 1) - g(i - 1) + f * (2 * g(i - 1) - 5 * g(i) + 4 * g(i + 1) - g(i + 2) + f * (3 * (g(i) - g(i + 1)) + g(i + 2) - g(i - 1))))); };
   const loc = p => { const d = sub(p, V.c); return [dot(d, V.x), dot(d, V.y), dot(d, V.n)]; }, out = p => [0, 1, 2].map(k => V.c[k] + V.x[k] * p[0] + V.y[k] * p[1] + V.n[k] * p[2]);
   const dir = p => [0, 1, 2].map(k => V.x[k] * p[0] + V.y[k] * p[1] + V.n[k] * p[2]);
@@ -41,9 +41,11 @@ export function inflow(THREE, kind, opt = {}) {
     let hc = V.touch * (0.42 + 0.58 * Math.sqrt(b)); for (const [p, d] of L.cleft || []) hc *= 1 - d * Math.exp(-(((s - p) / 0.035) ** 2));
     hc *= 1 + 0.10 * wave(a * 3, i); const zk = mix(H[2], 0, 0.6) + V.sink * (0.45 + 0.55 * b), flat = Math.hypot(K[0] - H[0], K[1] - H[1], zk - H[2]) * 1.05, all = flat + hc, vc = flat / all, back = unit([H[0] - K[0], H[1] - K[1], 0]), up = V.dome * Math.min(1, flat) + dome * Math.min(1.2, flat);
     const w = unit([H[0], H[1], 0]), l0 = L.lean[0] * RAD * (0.35 + 0.65 * Math.sqrt(b)), l1 = L.lean[1] * RAD;
-    return {i, s, all, vc, shut:v => { if (v < vc) { const m = v / vc, p = [mix(H[0], K[0], m), mix(H[1], K[1], m), mix(H[2], zk, Math.pow(m, 1.35)) - up * Math.sin(Math.PI * Math.pow(m, 0.8))]; return add(p, back, 0.045 * thick * m); }
-        const q = (v - vc) / (1 - vc); return add([K[0], K[1], zk + hc * q], back, 0.045 * thick + 0.10 * q * q); },
-      open:v => { let x = 0, z = 0; const n = 8; for (let k = 0; k < n; k++) { const t = v * (k + 0.5) / n, g = mix(l0, l1, sm(0, 0.8, t)) + 0.10 * wave(a * 4, i) * t; x += Math.sin(g) * all * v / n; z += Math.cos(g) * all * v / n; } return [H[0] - w[0] * x, H[1] - w[1] * x, H[2] + z]; }}; };
+    const fun = (v, gap) => { const x = Math.pow(v, 1.7), y = Math.pow(v, 0.74), M = V.meet, E = [M[0] + (K[0] - M[0]) * 0.60 + back[0] * gap, M[1] + (K[1] - M[1]) * 0.60 + back[1] * gap, H[2] * 0.4 + 1.22 + 0.20 * b + 0.05 * wave(a * 3, i)]; return [mix(H[0], E[0], x), mix(H[1], E[1], x), mix(H[2], E[2], y)]; };
+    const two = fish ? (f, gap) => v => lerp(f(v), fun(v, gap), Math.pow(fish, 0.7)) : f => f;
+    return {i, s, all, vc, shut:two(v => { if (v < vc) { const m = v / vc, p = [mix(H[0], K[0], m), mix(H[1], K[1], m), mix(H[2], zk, Math.pow(m, 1.35)) - up * Math.sin(Math.PI * Math.pow(m, 0.8))]; return add(p, back, 0.045 * thick * m); }
+        const q = (v - vc) / (1 - vc); return add([K[0], K[1], zk + hc * q], back, 0.045 * thick + 0.10 * q * q); }, 0.05),
+      open:two(v => { let x = 0, z = 0; const n = 8; for (let k = 0; k < n; k++) { const t = v * (k + 0.5) / n, g = mix(l0, l1, sm(0, 0.8, t)) + 0.10 * wave(a * 4, i) * t; x += Math.sin(g) * all * v / n; z += Math.cos(g) * all * v / n; } return [H[0] - w[0] * x, H[1] - w[1] * x, H[2] + z]; }, 0.08 + 0.17 * b)}; };
   const pos = [], nor = [], dis = [], no2 = [], aw = [], idx = [];
   const put = (p, q, n, m, t, z, l, b) => { const P = out(p), Q = out(q); pos.push(...P); dis.push(Q[0] - P[0], Q[1] - P[1], Q[2] - P[2], V.id); nor.push(...dir(n)); no2.push(...dir(m)); aw.push(t * 255, 0, z * 255, l * 255); bel.push(b); return pos.length / 3 - 1; }, bel = [];
   // ---- where cords will take hold: every 2 to 3 mm along the free edge. Between two of them the edge draws back in a pointed arch, so the leaflet runs out into each cord
@@ -53,7 +55,7 @@ export function inflow(THREE, kind, opt = {}) {
   const loose = a => { if (!opt.lost) return 0; let s = 0; for (let q = -4; q <= 4; q++) s += opt.lost.includes(near(a + q * 0.07)) ? 1 / 9 : 0; return s * s; };
   // ---- the leaflets
   const PER = opt.fine ? 6 : 4, NU = hold.length * PER, NV = opt.fine ? 20 : 14, F = [], A = []; const base = pos.length / 3;
-  for (let u = 0; u < NU; u++) { const h = (u / PER) | 0, q = u % PER / PER, h0 = hold[h], h1 = h + 1 < hold.length ? hold[h + 1] : hold[0] + 2 * Math.PI, a = h0 + (h1 - h0) * q, f = leaf(a), cut = 1.015 - (0.10 + 0.06 * Math.abs(wave(h * 1.7, 5))) * Math.pow(Math.sin(Math.PI * q), 0.55), row = []; for (let j = 0; j <= NV; j++) { const v = Math.pow(j / NV, 0.92), vv = v * cut; row.push([f.shut(vv), f.open(vv), v, f]); } F.push(row); A.push(a); }
+  for (let u = 0; u < NU; u++) { const h = (u / PER) | 0, q = u % PER / PER, h0 = hold[h], h1 = h + 1 < hold.length ? hold[h + 1] : hold[0] + 2 * Math.PI, a = h0 + (h1 - h0) * q, f = leaf(a), cut = 1.015 - (0.10 + 0.06 * Math.abs(wave(h * 1.7, 5))) * (1 - 0.7 * fish) * Math.pow(Math.sin(Math.PI * q), 0.55), row = []; for (let j = 0; j <= NV; j++) { const v = Math.pow(j / NV, 0.92), vv = v * cut; row.push([f.shut(vv), f.open(vv), v, f]); } F.push(row); A.push(a); }
   const L_ = A.map(loose);
   const G = (u, j, k) => F[(u + NU) % NU][cl(j, 0, NV)][k], nrm = (u, j, k) => { const x = sub(G(u + 1, j, k), G(u - 1, j, k)), y = sub(G(u, j + 1, k), G(u, j - 1, k)); return unit(cross(x, y)); };
   for (let side = 0; side < 2; side++) for (let u = 0; u < NU; u++) for (let j = 0; j <= NV; j++) { const [p, q, v] = F[u][j], n = nrm(u, j, 0), m = nrm(u, j, 1), rough = sm(0.62, 0.8, v), a = A[u];
@@ -73,10 +75,10 @@ export function inflow(THREE, kind, opt = {}) {
   const start = k => { const t = tips[k], q = used[k]++ * 2.4, r = t.r * Math.sqrt(cl(0.15 + (used[k] % 7) / 7)), e = unit(cross(t.d, [0.3, 0.8, 0.52])), f = cross(t.d, e); return [add(add(add(t.p, e, Math.cos(q) * r), f, Math.sin(q) * r), t.d, -0.10 - 0.25 * r), t]; };
   const lost = opt.lost || [];      // papillary heads that have torn off: their cords are gone, and the edge they held swings back into the atrium
   const torn = opt.torn;      // a stretch of the edge whose cords have snapped: [from, to] in degrees
-  const run = (list, thickStem) => { const k = best(list[(list.length / 2) | 0].a); if (lost.includes(k)) return; const [p0, t] = start(k), ends = list.map(h => under(h.a, h.v)), mc = ends.reduce((s, e) => add(s, e[0], 1 / ends.length), [0, 0, 0]), mo = ends.reduce((s, e) => add(s, e[1], 1 / ends.length), [0, 0, 0]);
+  const run = (list, stem) => { const thickStem = Math.max(stem, Math.min(0.056, stem * (1 + 0.9 * fish))); const k = best(list[(list.length / 2) | 0].a); if (lost.includes(k)) return; const [p0, t] = start(k), ends = list.map(h => under(h.a, h.v)), mc = ends.reduce((s, e) => add(s, e[0], 1 / ends.length), [0, 0, 0]), mo = ends.reduce((s, e) => add(s, e[1], 1 / ends.length), [0, 0, 0]);
     const f = list.length > 1 ? 0.42 + 0.22 * rnd() : 1, nc = lerp(p0, mc, f), no = add(lerp(p0, mo, f), t.d, -0.02), bow = unit([rnd() - 0.5, rnd() - 0.5, 0.25]), R = thickStem;
     if (list.length > 1) { const [c, o] = cord(p0, p0, nc, no, bow, 6); tube(c, o, c.map((_, i) => R * (1 + 1.5 * Math.pow(1 - i / 6, 3) - 0.12 * i / 6)), opt.fine ? 7 : 5, 0.1, 0.6); }
-    ends.forEach((e, q) => { const sunk = list[q].in ? 1 : 0, a0 = list.length > 1 ? nc : p0, b0 = list.length > 1 ? no : p0, n = 8, [c, o] = cord(a0, b0, e[0], e[1], unit([rnd() - 0.5, rnd() - 0.5, 0.25]), n), r1 = list[q].r || R * 0.62, w = c.map((_, i) => sm(0.72, 1, i / n));
+    ends.forEach((e, q) => { const sunk = list[q].in ? 1 : 0, a0 = list.length > 1 ? nc : p0, b0 = list.length > 1 ? no : p0, n = 8, [c, o] = cord(a0, b0, e[0], e[1], unit([rnd() - 0.5, rnd() - 0.5, 0.25]), n), r1 = Math.min(0.05, (list[q].r || R * 0.62) * (1 + 0.9 * fish)), w = c.map((_, i) => sm(0.72, 1, i / n));
       tube(c, o, c.map((_, i) => r1 * (list.length > 1 && !i ? 1.25 : 1) * (1 - (0.25 + 0.45 * sunk) * w[i]) * (list.length > 1 ? 1 : 1 + 1.3 * Math.pow(1 - i / n, 3))), opt.fine ? 6 : 4, list.length > 1 ? 0.6 : 0.1, 1, {w, d:e[2], k:list[q].fan || 1.8}); }); };
   // the edge: neighbors that go to the same muscle share a stem
   let grp = []; const flush = () => { if (grp.length) run(grp, 0.030 + 0.012 * rnd()); grp = []; };

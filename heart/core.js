@@ -57,7 +57,7 @@ uniform highp sampler3D uTer; uniform vec3 uTLo;
 #endif
 uniform float uAVo,uSLo,uMRg,uTRg,uMSt,uMVP,uMVR; uniform vec3 aR,nR,aL,nL,pvC,pvN;
 // how far a valve is open (id: 0 mitral, 1 tricuspid, 2 pulmonary). A narrowed mitral valve opens less, a leaking one never quite shuts; a prosthesis holds the leaflets aside
-float valveO(float id){ return id < 0.5 ? mix(max(uAVo,uMRg)*(1.0-0.75*uMSt),1.0,uMVR) : id < 1.5 ? max(uAVo,uTRg) : uSLo; }
+float valveO(float id){ return id < 0.5 ? mix(max(uAVo,uMRg),1.0,uMVR) : id < 1.5 ? max(uAVo,uTRg) : uSLo; }
 vec4 chw(vec3 p){ vec4 d=vec4(distance(p,cRA),distance(p,cRV),distance(p,cLA),distance(p,cLV)); vec4 w=exp(-d*d/7.0); return w/(w.x+w.y+w.z+w.w+1e-4); }
 vec3 deform(vec3 p){
   float s=dot(p-avc,avn);
