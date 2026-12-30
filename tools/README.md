@@ -202,7 +202,7 @@ Browsers keep every stamped file, so a changed file needs a new stamp everywhere
 ## Bones: cuts, implants, casts and repairs (musculoskeletal/)
 The bones simulator draws every treatment on the real model. Which file does what:
 - `opening.js` `setWindow({...})`: the oval opening in skin and muscles over an injury. `bonecut.js`: bones cut open along the shaft or flat at any
-  place, with real cut faces (cortex, marrow, dead, dense, cyst, pus, crack spots) and callus. `cutcap.js` (root, shared with digestive and nerves) paints the faces.
+  place, with real cut faces (cortex, marrow, dead, dense, cyst, pus, crack spots) and callus. `cutcap.js` (root, shared with digestive, nerves, reproductive and hormones) paints the faces of the slice tool (see below).
 - `implants.js`: nails, plates, screws, spine rods, joint replacements, frames, binder, traction splint. `repairs.js`: tendon, ligament and
   meniscus repairs, one entry per case. `struct.js`: drawn ligaments and menisci (bone geometry is INDEXED: read it with `soup()`).
 - `casts.js`: casts, splints, boots, slings and other garments, measured on the skin (`fromSkin` cuts a garment out of the skin itself).
@@ -217,6 +217,34 @@ The bones simulator draws every treatment on the real model. Which file does wha
 - Words of the treatments: `txguide.js` (general), `txfit.js` (own name, reason and steps for one case). `guideOf()` in `ui.js` picks them, and
   the guided lessons read them through `window.__txGuide` (institution/drive.js).
 - After any change: `python3 musculoskeletal/stamp.py <n>`, then `python3 tools/check_stamps.py`.
+
+### Cut faces of the slice tools (cutcap.js, 2026-12-30)
+
+`cutcap.js` (root) paints the cut faces of the slice tools of the bones, nerves, digestive, reproductive and hormone simulators (the lungs, heart,
+brain and kidney simulators have faces of their own). A closed part gets a true face on the plane (stencil count of the surfaces behind the plane);
+a two-sided organ material (digestive organs that move) paints its inside faces instead (`wrap()`); the rest paint their back faces.
+- Every face knows its distance to its own outline (section 3 of the file): the triangles the plane crosses give the outline, drawn into a grid of
+  up to 150 cells across the face (at least 0.6 mm a cell), two chamfer sweeps give each cell its distance, the inside is filled row by row, and
+  the grid is a texture the painting reads (`ccDT`, `ccDR`). Made again when the plane rests after a move (90 ms) or the part moved; stale while the
+  slider moves; dropped when the plane turned or moved more than 1.2 cm. `CutCap.fields()` counts the faces that have one, `CutCap.queue()` the
+  ones still waiting (each part takes about a millisecond; 12 ms of work per scan, 9 ms per picture).
+- `ccPart` carries the half width of the face, a thickness and a mode per kind: a long bone (box more than 2.2 times longer than wide, or named
+  femur, tibia, humerus...; never a rib, vertebra, skull... see `FLAT`) gets a cortex of 0.45 of its half width (at most 0.68 cm) that thins towards
+  its ends, with a cavity of yellow marrow in the middle of the shaft and red marrow in a honeycomb of spongy bone at the ends; flat and short
+  bones a thin cortex (0.6 to 1.6 mm) round spongy bone with red marrow. `ccAux` holds the middle of the face and, for a long bone, its length
+  direction in the plane (`md = 10 + f0`, f0 = where along the bone the plane crosses), so a bone cut lengthwise is painted right too.
+- Kinds (`KINDS`, `BY_C` maps a part class to a kind and two colours): organ (grain, cut vessels, capsule), bone, muscle (bundles 3 mm wide in
+  thin pale perimysium, rare septa with some fat, a thin gray-white sheath), fat (lobules in white septa under the dermis), hollow (bowel: serosa,
+  muscle coat, submucosa and lining with folds reaching into dark contents; vessel: adventitia, media, intima round blood; wall thickness by class and
+  width), lob (lobules in septa: pancreas, prostate, breast), lung, cart (glassy; a disc shows the rings of its annulus round the nucleus), nerve
+  (fascicles in epineurium), brain (a gyrus: the ribbon of gray matter round the white), cord (the butterfly of gray matter, central canal, front fissure;
+  the front of the body is given in `ccAux.zw`).
+- Colours in the shader are written as seen and passed through `ccS()` (the simulators run three.js with colour management on, so a literal vec3
+  would be read as linear and come out too light). The part's own number (`ccPart.w`) shifts the pattern so neighbouring parts do not share one.
+- Per simulator: `window.__CUTCAP.kind(mesh)` can return false (no face: the bones simulator's metal, the hormone simulator's glands, which paint
+  their own zona layers), `skip(mesh)` keeps a face away while the part has one of its own (bone cuts). The reproductive simulator keeps the part
+  object in `mesh.userData.p` (`.part` is the id); `partOf()` reads either.
+- Testing: slice, wait about a second for the fields, then shoot; one page at a time on the cloud machine.
 
 ### Insertion cutaways
 
