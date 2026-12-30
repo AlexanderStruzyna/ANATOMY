@@ -59,7 +59,15 @@
     if (p.myxoma) lump(88, -120 + 30 * (1 - sys), 32, 26, 3, '#a89058', '#f2e6c0');
     c.restore();
     if (G.lab && !p.nolab) for (const [t, x, y] of [['RA', -86, -190], ['RV', -140, 20], ['LA', 92, -190], ['LV', 98, 60]]) G.text(cx + x * s, cy + y * s, t, {fs: 15, w: 800});
+    // what is wrong gets its name, two at most, in the free corners under the heart
+    if (G.lab && p.tags) { const j = p.jets || {}, d = p.dil || [0, 0, 0, 0], T = [[p.myxoma, 'Tumor in the left atrium', 88, -100], [p.veg, 'Infected growth on the valve', p.veg === 'tv' ? -66 : 70, p.veg === 'tv' ? -30 : -40], [p.occ, 'Two discs close the hole', 26, -120], [p.asd > .02 && !p.occ, 'Hole between the atria', 2, -130], [p.vsd < 0, 'Blood crosses right to left', 0, 60], [p.vsd > .05, 'Hole between the ventricles', 0, 60],
+      [j.as, 'Aortic valve opens only a slit', 40, -20], [j.ar, 'Aortic valve leaks back', 56, -10], [j.ms, 'Mitral valve opens only a slit', 84, -30], [j.mr, 'Mitral valve leaks back', 88, -90], [p.clot, p.clot === 'lv' ? 'Clot in the ventricle' : 'Clot in the left atrium', p.clot === 'lv' ? 66 : 128, p.clot === 'lv' ? 170 : -170], [p.thick > .2, 'Thick, stiff sac', -222, 40], [p.eff > .15, 'Fluid in the sac', -232, 40], [p.sept > .5, 'Thick septum', 12, 110],
+      [d[1] > .15, 'Right ventricle stretched', -150, 90], [d[3] > .15, 'Left ventricle stretched', 130, 120], [d[2] > .15, 'Left atrium stretched', 100, -150], [j.tr, 'Tricuspid valve leaks back', -76, -90], ...(p.also || [])].filter(t => t[0]).slice(0, 2);
+      const side = T.map(t => t[2] > 0 ? 1 : 0); if (T.length > 1 && side[0] === side[1]) side[T[0][2] > T[1][2] === !!side[0] ? 1 : 0] ^= 1;
+      T.forEach((t, i) => lbl(G, cx + t[2] * s, cy + t[3] * s, t[1], side[i] ? 430 : 130, side[i] ? 566 : 540, G.k(1 + i * .8, 1.8 + i * .8))); }
   }
+  // things drawn on top of a heart asked for at 330, cy, s: moved to where heart4 really puts it
+  const on4 = (G, s, cy = 330) => { const cl = G.clean && cy > 300 && cy < 350, S = cl ? Math.max(s, .98) : s, c = G.ctx; c.translate(290, cl ? 306 : cy); c.scale(S / s, S / s); c.translate(-330, -cy); };
   // ECG strip: pattern keys
   function ecgFn(k, hr, G) {
     const run = G.turn('ecg' + k, .5 * hr / 60);   // beats that have scrolled past
@@ -117,7 +125,7 @@
     G.bg('#1a1418', '#070507');
     heart4(G, 380, 330, .9, {rate: 70});
     G.wave(680, 200, 290, 110, ecgFn('nsr', 70, G), '#5fe08a', 2.5);
-    G.text(825, 250, 'ECG: P (atria), QRS (ventricles), T (recovery)', {fs: 13, col: '#a8f0c0'});
+    G.text(825, 250, 'ECG: P (atria), QRS (ventricles), T (recovery)', {fs: 13, col: '#a8f0c0', ln: 2, box: [650, 226, 992, 300]});
     G.readout(680, 320, 290, [['CO 5 L/min = SV 70 × HR 72', '#ffd7a8'], ['CVP 2–8, PAOP 6–12 mmHg', '#cfe0ec'], ['EF 55–70%', '#cfe0ec']], 15);
     G.title(p.title || 'Each beat: the sinus node fires, the atria squeeze, the AV node pauses ~0.1 s, the ventricles squeeze, then relax and fill');
   };
@@ -160,14 +168,14 @@
     // left: the muscle itself, turning pale and losing its stripes; right: the 3D heart cut across, with the dead zone spreading outward
     c.save(); c.beginPath(); c.roundRect(24, 96, 420, 380, 22); c.clip(); if (window.MyoSheet) c.drawImage(window.MyoSheet({h: 44, seed: 5}), 90, 0, 420 / .72, 380 / .72 * .96, 24, 96, 420, 380); c.fillStyle = `rgba(196,176,164,${.62 * f})`; c.fillRect(24, 96, 420, 380);
     for (let i = 0; i < 6; i++) G.ion(70 + i * 64, 150 + 26 * Math.sin(i * 2), 'ATP', '#ffd34a', 17, 1 - f); G.swarm(Math.round(22 * f), 3, 50, 120, 370, 330, (x, y) => G.ion(x, y, 'Ca', '#9aff7a', 11), 6); c.restore();
-    G.text(234, 512, f > .6 ? 'Na/K pump fails, calcium floods in, cell swells and dies' : 'No oxygen: ATP falls within seconds', {fs: 16, col: '#ffd7a8'});
+    G.text(234, 512, f > .6 ? 'Na/K pump fails, calcium floods in, cell swells and dies' : 'No oxygen: ATP falls within seconds', {fs: 16, col: '#ffd7a8', ln: 2, box: [20, 474, 450, 566]});
     if (!G.art('heartsax', 716, 312, 500)) { c.fillStyle = '#9a2a2a'; c.beginPath(); c.arc(700, 320, 200, 0, TAU); c.fill(); }
     // the left ventricle is the thick ring at the right of the slice
     c.save(); c.translate(812, 318); c.scale(.62, .94); const g = c.createRadialGradient(0, 0, 118, 0, 0, 215); g.addColorStop(0, `rgba(238,226,206,${.95 * f})`); g.addColorStop(Math.min(.98, .15 + .8 * f), `rgba(226,206,186,${.85 * f})`); g.addColorStop(1, 'rgba(120,20,40,.25)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 205, a0, a1); c.arc(0, 0, 120, a1, a0, true); c.closePath(); c.fill(); c.restore();
     if (G.lab) { lbl(G, 812 + Math.cos((a0 + a1) / 2) * 100, 318 + Math.sin((a0 + a1) / 2) * 150, f > .7 ? 'Transmural: full thickness (STEMI)' : 'Starts under the endocardium', 700, 560, G.k(1, 2)); G.text(700, 90, 'LV wall, short axis', {fs: 14, col: '#cfe0ec'}); }
     G.title(p.title || 'Ischemia spreads from the inner wall outward like a wavefront: "time is muscle" (most is lost in the first 2–3 hours)');
   };
-  A.heart4 = (G, p) => { G.bg('#1a1418', '#070507'); heart4(G, G.clean ? 500 : 380, 330, .95, p); if (p.side) G.readout(680, 120, 300, p.side, 15); G.title(p.title || 'What it does to the heart'); };
+  A.heart4 = (G, p) => { G.bg('#1a1418', '#070507'); heart4(G, G.clean && !(G.vw < 1000) ? 500 : 380, 330, .95, Object.assign({tags: 1}, p)); if (p.side) G.readout(680, 120, 300, p.side, 15); G.title(p.title || 'What it does to the heart'); };
   A.pump = (G, p) => {
     G.bg('#16141a', '#060508');
     const f = G.k(.5, 5), k = p.kind || 'sys';
@@ -179,7 +187,7 @@
     G.wave(x0, y0, w, h * .85, u => 1 - Math.exp(-u * 4), '#5fe08a', 3);
     G.wave(x0, y0, w, h * .85, u => (1 - Math.exp(-u * 3)) * (1 - .55 * f), '#ff7a6a', 3);
     const pt = .35 + .45 * f; G.dot(x0 + w * pt, y0 - h * .85 * (1 - Math.exp(-pt * 3)) * (1 - .55 * f), 8, '#ffd34a', 10);
-    if (G.lab) { G.text(x0 + w - 40, y0 - h * .85 + 10, 'Normal', {fs: 13, col: '#a8f0c0'}); G.text(x0 + w - 40, y0 - h * .85 * .45 + 10, 'Failing', {fs: 13, col: '#ffb0a0'}); lbl(G, x0 + w * pt, y0 - h * .4, 'High filling pressure, low output → lung congestion', x0 + w / 2, 90, G.k(1.5, 2.5)); }
+    if (G.lab) { G.text(x0 + w - 40, y0 - h * .85 + 10, 'Normal', {fs: 13, col: '#a8f0c0'}); G.text(x0 + w - 40, y0 - h * .85 * .45 + 10, 'Failing', {fs: 13, col: '#ffb0a0'}); lbl(G, x0 + w * pt, y0 - h * .4, 'High pressure, low output', x0 + w / 2, 90, G.k(1.5, 2.5)); }
     const T = {sys: 'Weak muscle (low ejection fraction): each beat ejects less, the LV dilates and pressures back up into the lungs', dias: 'Stiff muscle (preserved EF): the LV cannot relax and fill, so filling pressure rises even though the squeeze is normal', stress: 'Takotsubo: a catecholamine surge stuns the apex, which balloons while the base keeps squeezing', inflam: 'Myocarditis: inflammation inside the muscle stuns it; it can recover if supported'};
     G.title(p.title || T[k] || T.sys);
   };
@@ -201,7 +209,7 @@
     const f = G.k(.5, 5), br = Math.sin(G.t * TAU * 20 / 60);
     heart4(G, 330, 330, .78, {eff: (p.eff || 1) * f, col: f, rate: 120, flow: 1 - .5 * f});
     G.wave(640, 200, 330, 70, u => { const tt = u * 3 + G.t * .4; return (Math.sin(tt * 2 * TAU) * .5 + .5) * (1 - .35 * f * (Math.sin(tt * .5 * TAU) * .5 + .5)); }, '#ff9ab0', 3);
-    G.text(805, 240, 'Arterial pressure falls >10 mmHg on breathing in', {fs: 13, col: '#ffc0d0'}); G.text(805, 262, '(pulsus paradoxus)', {fs: 13, col: '#ffc0d0'});
+    G.text(805, 262, 'Arterial pressure falls >10 mmHg on breathing in (pulsus paradoxus)', {fs: 13, col: '#ffc0d0', ln: 3, box: [625, 222, 992, 310]});
     G.readout(640, 320, 330, [['Beck\'s triad:', '#ffd34a'], ['Low BP · high JVP · quiet heart', '#e6eef4'], ['CVP = RA = PAOP (equalized)', '#cfe0ec']], 15);
     if (G.lab) lbl(G, 330 - 120 * .78, 330 + 95 * .78, 'RV collapses in diastole: it cannot fill', 330, 570, G.k(1.5, 2.5));
     G.title(p.title || 'Tamponade: fluid in the stiff pericardial sac raises the pressure around the heart until the right side cannot fill');
@@ -212,14 +220,14 @@
     heart4(G, 330, 330, .78, {eff: k === 'inflam' ? .15 : 0, thick: k === 'constrict' ? f : 0, dil: k === 'constrict' ? [.18, 0, .16, -.08] : [0, 0, 0, 0], rate: 95});
     if (k === 'inflam') G.swarm(30, 3, 90, 90, 480, 480, (x, y) => { const d = Math.hypot(x - 330, (y - 345) * 1.2); if (d > 200 && d < 260) G.wbc(x, y, 10, .9); }, 6);
     G.wave(640, 200, 330, 90, ecgFn(k === 'inflam' ? 'stemi' : 'lowv', 95, G), '#5fe08a', 2.5);
-    G.text(805, 250, k === 'inflam' ? 'Diffuse concave ST elevation + PR depression' : 'Low voltage; square-root sign on RV pressure', {fs: 13, col: '#a8f0c0'});
+    G.text(805, 250, k === 'inflam' ? 'Diffuse concave ST elevation + PR depression' : 'Low voltage; square-root sign on RV pressure', {fs: 13, col: '#a8f0c0', ln: 2, box: [625, 232, 992, 300]});
     G.title(p.title || (k === 'constrict' ? 'Constriction: a thick, scarred (sometimes calcified) pericardium stops the heart filling after early diastole' : 'Pericarditis: the two pericardial layers are inflamed and rub (friction rub); pain is sharp, better sitting forward'));
   };
   A.valve = (G, p) => {
     G.bg('#16141a', '#060508');
     const k = p.kind || 'as', f = G.k(.5, 4);
     const P = {as: {jets: {as: 1}, sept: .3}, ms: {jets: {ms: 1}, dil: [0, .05, .38, 0], qa: 1, clot: 'laa'}, ar: {jets: {ar: 1}, dil: [0, 0, .05, .36]}, mr: {jets: {mr: 1}, dil: [0, 0, .2, .1]}, tr: {jets: {tr: 1}, dil: [.38, .26, .1, 0]}, mvp: {jets: {mr: 1}, dil: [0, 0, .12, .05]}, pvt: {jets: {ms: 1}, dil: [0, .05, .3, 0], clot: 'laa'}, veg: {jets: {ar: 1}, veg: 'ao'}, tveg: {jets: {tr: 1}, veg: 'tv'}, myxoma: {myxoma: 1, dil: [0, .05, .15, 0]}}[k];
-    heart4(G, 330, 330, .8, Object.assign({rate: 80}, P, {dil: (P.dil || [0, 0, 0, 0]).map(v => v * f)}));
+    heart4(G, 330, 330, .8, Object.assign({rate: 80, tags: 1}, P, {dil: (P.dil || [0, 0, 0, 0]).map(v => v * f)}));
     const T = {as: ['Aortic stenosis: calcified cusps open only a slit', 'The LV thickens to push through (pressure overload)', 'Harsh systolic murmur to the carotids; angina, syncope, heart failure'], ms: ['Mitral stenosis (rheumatic): the valve opens only a slit', 'The LA dilates, quivers (AF) and grows clots', 'Lung congestion; opening snap and diastolic rumble'], ar: ['Aortic regurgitation: blood falls back into the LV in diastole', 'The LV dilates to hold the extra volume (volume overload)', 'Wide pulse pressure, bounding pulses, early diastolic murmur'], mr: ['Mitral regurgitation: blood squirts back into the LA in systole', 'Acute: sudden lung edema and shock (small LA)', 'Pansystolic murmur to the axilla'], tr: ['Tricuspid regurgitation: blood squirts back into the RA in systole', 'The ring is stretched, so the leaflets cannot meet', 'Neck veins pulse, the liver swells, legs and belly fill with fluid'], mvp: ['Floppy mitral leaflet bulges back into the LA', 'Mid-systolic click, then a late systolic murmur', 'Chordal rupture can make it acute'], pvt: ['A clot sticks to the mechanical valve and jams the leaflets', 'Muffled clicks; sudden breathlessness or emboli', 'Often after low or missed anticoagulation'], veg: ['Bacteria and fibrin grow on the valve: a vegetation', 'The valve is eaten away: acute regurgitation', 'Pieces break off as emboli (brain, kidneys, spleen, skin)'], tveg: ['Vegetation on the tricuspid valve (people who inject drugs, lines)', 'Septic emboli go to the lungs', 'Tricuspid regurgitation, big V waves in the JVP'], myxoma: ['A jelly-like tumor on a stalk in the LA', 'It plops into the mitral valve in diastole (tumor plop)', 'Fever, weight loss and emboli']}[k] || [];
     G.readout(640, 140, 340, T.map((t, i) => [t, i ? '#cfe0ec' : '#ffd34a']), 14);
     G.title(p.title || T[0] || 'Valve disease');
@@ -290,8 +298,8 @@
     G.bg('#16141a', '#060508');
     const k = p.kind || 'hcm', c = G.ctx;
     const P = {hcm: {sept: .7, jets: {mr: 1}}, amyloid: {sept: .6, dil: [.2, .05, .22, -.1]}, arvc: {dil: [.1, .35, 0, 0]}, sarcoid: {sept: .3}, dcm: {dil: [.06, .1, .16, .3], kin: .4}, peripartum: {dil: [.04, .06, .14, .3], kin: .4}};
-    heart4(G, 330, 330, .82, Object.assign({rate: 85}, P[k] || {}));
-    if (k === 'amyloid') G.swarm(40, 3, 120, 140, 420, 380, (x, y) => G.dot(x, y, 4, '#e8d8a0', 0, .7), 3);
+    heart4(G, 330, 330, .82, Object.assign({rate: 85, tags: 1, also: {amyloid: [[1, 'Misfolded protein in the walls', 12, 60]], arvc: [[1, 'Fat and scar in the wall', -150, 40]], sarcoid: [[1, 'Clumps of immune cells', 60, 40]]}[k]}, P[k] || {}));
+    if (k === 'amyloid') G.swarm(40, 3, 130, 170, 270, 320, (x, y) => G.dot(x, y, 4, '#e8d8a0', 0, .7), 3);
     if (k === 'arvc') G.swarm(24, 5, 80, 300, 220, 140, (x, y) => G.dot(x, y, 9, '#f0e0a0', 0, .9), 3);
     if (k === 'sarcoid') G.swarm(10, 5, 240, 260, 180, 200, (x, y) => G.wbc(x, y, 12, .9), 3);
     const L = {hcm: ['Inherited sarcomere gene variant: the septum is very thick', 'In systole it narrows the outflow; the mitral leaflet is sucked forward (SAM)', 'Worse with low preload, fast rates and inotropes; sudden death in the young'], amyloid: ['Misfolded protein (transthyretin or light chains) stiffens the walls', 'Thick walls but LOW voltage on the ECG', 'Restrictive filling; avoid big diuretic and rate-control doses'], arvc: ['Inherited desmosome defect: RV muscle replaced by fat and scar', 'Epsilon waves, T inversion V1–V3', 'VT from the RV, worse with exercise'], sarcoid: ['Granulomas infiltrate the septum and conduction system', 'Heart block first, then VT from scar', 'Steroids and often an ICD'], dcm: ['Big, weak heart (low EF)', 'Causes: ischemia, genes, alcohol, myocarditis, toxins', 'Treat with the four pillars of GDMT'], peripartum: ['Heart failure in late pregnancy or the months after', 'Low EF without another cause', 'Most recover; bromocriptine sometimes; avoid ACEi before delivery']}[k] || [];
@@ -318,18 +326,15 @@
   A.pe_rv = (G, p) => {
     G.bg('#16141a', '#060508');
     const f = G.k(.5, 5), k = p.kind || 'pe';
-    heart4(G, 330, 340, .8, {dil: [.1 * f, .25 * f, 0, -.05 * f], rvd: f, rate: 115, jets: {tr: 1}, vsd: k === 'eisen' ? -1 : 0});
-    if (k === 'pe') { G.ctx.fillStyle = '#5a0c10'; G.blobPath(330 - 55 * .8, 340 - 280 * .8, 30, 18, 2, .2); G.ctx.fill(); }
+    heart4(G, 330, 340, .8, {dil: [.1 * f, .25 * f, 0, -.05 * f], rvd: f, rate: 115, tags: 1, jets: {tr: 1}, vsd: k === 'eisen' ? -1 : 0});
     G.readout(640, 150, 340, ({pe: [['Clot in the pulmonary arteries', '#ffd34a'], ['RV afterload jumps: the thin RV dilates', '#cfe0ec'], ['Septum bows into the LV (D-shape): LV underfills', '#cfe0ec'], ['RV ischemia → spiral to shock', '#ff9a8a']], pah: [['High pulmonary vascular resistance', '#ffd34a'], ['RV hypertrophies, then dilates', '#cfe0ec'], ['Tricuspid regurgitation, raised CVP', '#cfe0ec'], ['Avoid hypoxia, acidosis, high PEEP (raise PVR)', '#ff9a8a']], eisen: [['Long-standing VSD: lung arteries remodel', '#ffd34a'], ['Right pressures exceed left', '#cfe0ec'], ['The shunt reverses (right to left): cyanosis', '#cfe0ec'], ['Avoid vasodilators that drop SVR', '#ff9a8a']]})[k], 14);
     G.title(p.title || 'The right ventricle is built for low pressure: a sudden rise in lung resistance makes it dilate and fail');
   };
   A.congenital = (G, p) => {
     G.bg('#16141a', '#060508');
-    const k = p.kind || 'asd';
+    const k = p.kind || 'asd'; if ((k === 'pda' || k === 'tga') && A.chd6) { A.chd6(G, {kind: k, mode: 'open', title: p.title || (k === 'pda' ? 'The fetal duct stays open: blood runs from the aorta into the lungs' : 'The aorta comes from the right ventricle and the lung artery from the left: two separate circuits')}); return; }   // the great vessels are what is wrong
     const P = {asd: {asd: 1, dil: [.2, .22, 0, -.04]}, vsd: {vsd: 1}, pda: {dil: [0, .05, .22, .18]}, tof: {vsd: -1, rvd: .4, jets: {as: 0}}, tga: {}}[k] || {};
-    heart4(G, 330, 330, .82, Object.assign({rate: k === 'pda' || k === 'tga' ? 140 : 90}, P));
-    const c = G.ctx;
-    if (k === 'pda') { c.strokeStyle = '#d05a8a'; c.lineWidth = 16; c.beginPath(); c.moveTo(330 + 40 * .82, 330 - 280 * .82); c.quadraticCurveTo(330, 330 - 330 * .82, 330 - 55 * .82, 330 - 280 * .82); c.stroke(); G.flow(6, 2, u => [330 + 40 * .82 - 80 * .82 * u, 330 - 280 * .82 - 40 * Math.sin(u * Math.PI)], .8, (x, y) => G.dot(x, y, 5, '#ffd34a', 6)); }
+    heart4(G, 330, 330, .82, Object.assign({rate: k === 'pda' || k === 'tga' ? 140 : 90, tags: 1, also: k === 'tof' ? [[1, 'Thick right ventricle', -150, 90]] : null}, P));
     const L = {asd: ['Hole in the atrial septum: left-to-right shunt', 'RA and RV volume overload, fixed split S2', 'A clot from the legs can cross to the brain (paradoxical embolism)'], vsd: ['Hole in the ventricular septum', 'Loud holosystolic murmur; lungs overloaded', 'Present from birth, or a sudden tear after a heart attack'], pda: ['The fetal duct stays open: aorta → pulmonary artery', 'Machinery murmur; lungs flooded, wide pulse pressure', 'Prostaglandins keep it open; NSAIDs close it'], tof: ['VSD, RV outflow obstruction, overriding aorta, RV hypertrophy', 'Tet spell: outflow spasms, blue blood shunts right to left', 'Knee-chest raises SVR and pushes blood to the lungs'], tga: ['Aorta from the RV, pulmonary artery from the LV', 'Two separate circuits: survival needs mixing (ASD, PDA)', 'Prostaglandin, septostomy, then arterial switch']}[k] || [];
     G.readout(640, 150, 340, L.map((t, i) => [t, i ? '#cfe0ec' : '#ffd34a']), 14);
     G.title(p.title || L[0] || 'Congenital heart disease');
@@ -489,16 +494,16 @@
     G.bg('#141822', '#05070c');
     const k = p.kind || 'iabp', c = G.ctx, ph = (G.t * 80 / 60) % 1, dia = ph > .45;
     heart4(G, 280, 300, .65, {dil: [0, .02, .06, .14], kin: .3, rate: 80, flow: .7});
-    if (k === 'iabp') { G.duct([[300, 110], [420, 70], [520, 120], [540, 560]], 30, {wall: '#c87070', lum: '#5a0c14'}); c.fillStyle = 'rgba(190,230,255,.85)'; c.beginPath(); c.ellipse(540, 330, dia ? 24 : 6, 120, 0, 0, TAU); c.fill(); G.text(640, 330, dia ? 'Inflates in diastole: pushes blood to the coronaries' : 'Deflates just before systole: less afterload', {fs: 14, col: '#ffd7a8', al: 'left'}); }
-    if (k === 'impella') { c.strokeStyle = '#5cff9d'; c.lineWidth = 10; c.beginPath(); c.moveTo(360, 380); c.lineTo(300, 160); c.lineTo(320, 60); c.stroke(); G.flow(10, 2, u => [360 - 60 * u, 380 - 220 * u], .8, (x, y, i) => G.rbc(x, y, 7, i)); G.text(640, 300, 'Pulls blood from the LV, pushes it into the aorta (2.5–5.5 L/min)', {fs: 14, col: '#ffd7a8', al: 'left'}); }
+    if (k === 'iabp') { G.duct([[300, 110], [420, 70], [520, 120], [540, 560]], 30, {wall: '#c87070', lum: '#5a0c14'}); c.fillStyle = 'rgba(190,230,255,.85)'; c.beginPath(); c.ellipse(540, 330, dia ? 24 : 6, 120, 0, 0, TAU); c.fill(); G.text(640, 330, dia ? 'Inflates in diastole: pushes blood to the coronaries' : 'Deflates just before systole: less afterload', {fs: 14, col: '#ffd7a8', al: 'left', ln: 4, box: [610, 240, 992, 420]}); }
+    if (k === 'impella') { c.strokeStyle = '#5cff9d'; c.lineWidth = 10; c.beginPath(); c.moveTo(360, 380); c.lineTo(300, 160); c.lineTo(320, 60); c.stroke(); G.flow(10, 2, u => [360 - 60 * u, 380 - 220 * u], .8, (x, y, i) => G.rbc(x, y, 7, i)); G.text(640, 300, 'Pulls blood from the LV, pushes it into the aorta (2.5–5.5 L/min)', {fs: 14, col: '#ffd7a8', al: 'left', ln: 4, box: [610, 220, 992, 400]}); }
     if (k === 'ecmo') A.support(G, {kind: 'ecmo'});
     G.title(p.title || {iabp: 'Intra-aortic balloon pump: counterpulsation raises coronary perfusion and lowers afterload a little', impella: 'Impella: a microaxial pump across the aortic valve unloads the LV and adds forward flow', ecmo: 'VA-ECMO: full heart and lung support while the heart recovers or a decision is made'}[k]);
   };
   A.tx_surgery = (G, p) => {
     G.bg('#16141a', '#060508');
     const f = G.k(.5, 4), k = p.kind || 'valve';
-    heart4(G, 330, 330, .82, Object.assign({rate: 80}, k === 'valve' ? {} : k === 'patch' ? {vsd: 1 - f} : k === 'asd' ? (f > .5 ? {occ: 1} : {asd: 1}) : k === 'myxoma' ? {myxoma: f < .5 ? 1 : 0} : k === 'peri' ? {thick: 1 - f} : {}));
-    const c = G.ctx; if (k === 'valve' || k === 'tavr') { c.strokeStyle = '#c8d4de'; c.lineWidth = 4; for (let i = 0; i < 8; i++) { c.beginPath(); c.moveTo(330 + (-10 + i * 6) * .82 + 25, 330 - 165 * .82); c.lineTo(330 + (-4 + i * 6) * .82 + 25, 330 - 135 * .82); c.stroke(); } G.glow(330 + 30 * .82, 330 - 150 * .82, 60 * f, '#c8d4de', .5); }
+    heart4(G, 330, 330, .82, Object.assign({rate: 80, tags: 1}, k === 'valve' ? {} : k === 'patch' ? {vsd: 1 - f} : k === 'asd' ? (f > .5 ? {occ: 1} : {asd: 1}) : k === 'myxoma' ? {myxoma: f < .5 ? 1 : 0} : k === 'peri' ? {thick: 1 - f} : {}));
+    const c = G.ctx; if (k === 'valve' || k === 'tavr') { c.save(); on4(G, .82); c.strokeStyle = '#c8d4de'; c.lineWidth = 4; for (let i = 0; i < 8; i++) { c.beginPath(); c.moveTo(330 + (-10 + i * 6) * .82 + 25, 330 - 165 * .82); c.lineTo(330 + (-4 + i * 6) * .82 + 25, 330 - 135 * .82); c.stroke(); } G.glow(330 + 30 * .82, 330 - 150 * .82, 60 * f, '#c8d4de', .5); c.restore(); }
     const T = {valve: 'Valve replacement or repair: mechanical (lifelong warfarin) or tissue valve; repair keeps the patient\'s own mitral valve', tavr: 'TAVR: a valve on a stent is pushed up from the femoral artery and expanded inside the old one', patch: 'The hole is closed with a patch; the shunt stops', asd: 'A device (two discs) is pushed up from the femoral vein and clamps the hole shut', peri: 'Pericardiectomy: the thick shell is peeled away and the heart can fill again', myxoma: 'The tumor is cut out with its stalk', cabg: 'Bypass grafts carry blood past the blockages', other: 'Definitive repair'};
     G.title(p.title || T[k] || T.valve);
   };
@@ -758,6 +763,6 @@
   }
   function closed() { const sim = window.__sim; sim?.callouts?.([]); sim?.caption?.(null); }
   if (H6.anims) Object.assign(A, H6.anims({ecgFn, lbl, clamp, heart4}));
-  const reg = () => window.CaseWalk && window.__sim?.cur ? (window.CaseWalk.register({sim: 'heart', host: '#cbody > h2', current: () => window.__sim?.cur?.id, build, anims: A, sync, own3d: true, reset: () => {}, closed, unfollow: closed}), true) : false;
+  const reg = () => window.CaseWalk && window.__sim?.cur ? (window.CaseWalk.register({sim: 'heart', frame: {pe_rv: 560, tx_surgery: 560, valve: 560, congenital: x => /pda|tga/.test(x.kind) ? 0 : 560, cardiomyo: 560, heart4: 560, fontan7: 740, suck7: 740, fiber8: 664}, host: '#cbody > h2', current: () => window.__sim?.cur?.id, build, anims: A, sync, own3d: true, reset: () => {}, closed, unfollow: closed}), true) : false;
   if (!reg()) { const t = setInterval(() => { if (reg()) clearInterval(t); }, 300); }
 })();

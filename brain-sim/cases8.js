@@ -147,7 +147,7 @@ const TAU=Math.PI*2,cl=x=>Math.max(0,Math.min(1,x)),rnd=i=>{const x=Math.sin(i*1
 const L=(...a)=>W.lbl&&W.lbl(...a);
 Object.assign(W.anims,{
  // slow, leaky caverns side by side with a dark iron ring
- b_cavern:(G,p)=>{const c=G.ctx,k=G.k(.4,3),f=G.k(2.8,6);G.bg('#241a1c','#090607');
+ b_cavern:(G,p)=>{const c=G.ctx,k=G.k(.4,3),f=G.k(2.8,6);G.bg('#241a1c','#090607');window.BrainPil&&window.BrainPil(G);
   const g=c.createRadialGradient(500,320,120,500,320,290);g.addColorStop(0,'rgba(40,20,12,.95)');g.addColorStop(.7,'rgba(58,32,16,.9)');g.addColorStop(1,'rgba(58,32,16,0)');c.globalAlpha=k;c.fillStyle=g;c.fillRect(150,40,700,540);c.globalAlpha=1;
   const P=[[500,320,72],[410,262,56],[592,268,60],[430,392,58],[566,402,62],[500,205,46],[338,332,42],[662,346,46]];
   P.forEach(([x,y,r],i)=>{const wob=1+.02*Math.sin(G.t*.8+i);G.cell(x,y,r*k*wob,r*.92*k*wob,{fill:i%3===0?'#4a0c1a':i%3===1?'#7a1626':'#5a1020',edge:'#c0707a',org:0,nuc:false});
@@ -156,7 +156,7 @@ Object.assign(W.anims,{
   L(G,430,262,'Thin-walled caverns with slow blood, no brain tissue between them',330,70,k);L(G,300,430,'Iron from old bleeds: the dark ring on MRI',250,560,G.k(1.6,2.6));L(G,740,450,'A new bleed at low pressure',800,560,f);
   G.title(p.title||'Cavernous malformation: a cluster of leaky caverns')},
  // arterial blood enters a venous sinus and is pushed back into cortical veins
- b_davf:(G,p)=>{const c=G.ctx,k=G.k(.5,3),f=p.tx?G.k(1.6,4.6):0,back=k*(1-f);G.bg('#171a24','#06070c');
+ b_davf:(G,p)=>{const c=G.ctx,k=G.k(.5,3),f=p.tx?G.k(1.6,4.6):0,back=k*(1-f);G.bg('#171a24','#06070c');W.weave&&W.weave(G,0,212);G.gyri(0,300,1000,300,{a:.62});c.fillStyle='rgba(30,60,90,.35)';c.fillRect(0,300,1000,26);
   const V=(x0,y0,x1,y1,w,col)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo((x0+x1)/2+40,(y0+y1)/2,x1,y1);c.stroke()};
   const vein=G.mix('#3a4a90','#a02c3a',back);
   for(let i=0;i<4;i++){const x=240+i*150;V(x,540,x+50,300,20+16*back,vein)}
@@ -170,7 +170,7 @@ Object.assign(W.anims,{
   if(p.tx)L(G,340,430,'Veins empty the right way again',300,575,G.k(3.6,4.6));
   G.title(p.title||(p.tx?'Closing the connection cures the fistula':'Dural fistula: arterial pressure inside a brain vein'))},
  // lymphoma cells cuffing a small vessel
- b_lymph:(G,p)=>{const c=G.ctx,k=G.k(.4,3),tx=p.tx,f=tx?G.k(1.8,5):0,kill=tx==='mtx'?.9:tx==='rit'?.6:tx==='dex'?.65:0;G.bg('#1c1626','#07050a');
+ b_lymph:(G,p)=>{const c=G.ctx,k=G.k(.4,3),tx=p.tx,f=tx?G.k(1.8,5):0,kill=tx==='mtx'?.9:tx==='rit'?.6:tx==='dex'?.65:0;G.bg('#1c1626','#07050a');window.BrainPil&&window.BrainPil(G);
   for(let i=0;i<9;i++)G.cell(90+i*105,(i%2?95:530)+18*rnd(i),30,26,{fill:'#d7a8c4',edge:'#6a4a68'});
   G.tube(0,1000,310,46,{wall:'#a04858',lum:'#3a0c14',wt:8});G.flow(12,2,u=>[u*1000,310+Math.sin(u*20)*18],.16,(x,y,i)=>G.rbc(x,y,11,i));
   const n=Math.round(64*k*(1-kill*f));for(let i=0;i<n;i++){const s=i%2?1:-1,x=80+rnd(i)*840,y=310+s*(66+rnd(i+50)*(60+50*k));G.cell(x,y,19,18,{fill:'#7a6ad0',edge:'#3a2a80',org:0})}

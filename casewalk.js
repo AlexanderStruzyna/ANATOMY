@@ -132,7 +132,7 @@
     const num = (yy, lab, val, col, lo, hi) => { G.text(nx, yy - fs * (fk0 > 1.2 ? .68 : .55), lab, {fs: fk0 > 1.2 ? Math.max(18, fs * .42) : fs * .42, col: '#8aa0b0', al: 'left', w: 600}); const vt = val == null ? '--' : String(val); let vf = fs; c.font = `800 ${vf}px system-ui,sans-serif`; const vw = c.measureText(vt).width, vr = x + w - 8 - nx; if (vw > vr) vf = Math.floor(vf * vr / vw); G.text(nx, yy + fs * .2, vt, {raw: 1, fs: vf, col: bad(+String(val).split('/')[0], lo, hi) ? '#ff5a5a' : col, al: 'left', w: 800}); };
     num(y + row * .55, 'HR', v.flat || v.vf ? '--' : v.hr, '#5fe08a', 50, 120); num(y + row * 1.6, 'SpO₂', v.spo2 == null ? null : v.spo2 + '%', '#5fd0ff', 92, 101);
     num(y + row * 2.6, 'RR', v.rr, '#ffe066', 8, 26); num(y + row * 3.55, 'BP', v.bp || null, '#ff9ab0', 90, 180);
-    G.text(x + 12, y + h - 14, v.temp ? 'T ' + (v.temp * 1.8 + 32).toFixed(1) + ' °F' : '', {fs: fk0 > 1.2 ? Math.max(18, fs * .45) : fs * .45, col: '#c8d4de', al: 'left'});
+    G.text(x + 12, y + h - 14, typeof v.temp === 'string' ? 'T ' + v.temp.split(' /')[0] : v.temp ? 'T ' + (v.temp * 1.8 + 32).toFixed(1) + ' °F' : '', {fs: fk0 > 1.2 ? Math.max(18, fs * .45) : fs * .45, col: '#c8d4de', al: 'left'});
     c.restore(); G.fk = fk0; G._rw = rw;
   }
   A.patient = (G, p) => {
@@ -294,7 +294,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #cwpan .hd .tt{flex:1;min-width:0;font:700 14.5px/1.2 system-ui,sans-serif;overflow-wrap:anywhere}
 #cwpan button{background:#1c2c38;color:#e6eef4;border:1px solid #3a5566;border-radius:8px;padding:5px 10px;font:13.5px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 #cwpan button:hover{background:#24404f}#cwpan button.on{background:#14394a;border-color:#2bc4e0}#cwpan button:disabled{opacity:.4;cursor:default}
-#cwpan .cww{position:relative;flex:0 1 auto;width:100%;aspect-ratio:5/3;max-height:64%;min-height:140px;background:#05090d}
+#cwpan .cww{position:relative;flex:0 1 auto;width:100%;aspect-ratio:var(--cwa,5/3);max-height:64%;min-height:140px;background:#05090d}
 #cwpan canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 #cwpan .lv.fade{animation:cwlv 4.5s forwards}@keyframes cwlv{0%,55%{opacity:1}100%{opacity:0}}
 #cwpan .lv{position:absolute;left:8px;top:8px;font:700 11px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#0a1218;background:#7fd6e8;border-radius:6px;padding:2px 7px}
@@ -390,6 +390,9 @@ html.cwsplit body{overflow:hidden}`;
   }
   // the canvas is only resized when its box really changed, and drawn again at once: setting its size wipes it, and on a slow
   // phone the next frame can be a while away (that was the black picture)
+  // on a phone the values stand under the picture, so a drawing that leaves its right side empty gets a narrower frame and shows larger:
+  // {animation: width in picture units}, in REG.frame of a simulator (measured with every real step)
+  let VW = W; const frame = s => { const w = fk1 > 1 && !document.documentElement.classList.contains('winside') && s && REG.frame && [REG.frame[s.anim]].map(f => typeof f === 'function' ? f(s.p || {}) : f)[0] || W; if (w === VW) return; VW = w; if (zoom) zoom.width(w); cv.parentElement.style.setProperty('--cwa', w + '/' + H); };
   let zoom = null, fk1 = 1;
   function size() {
     if (!cv) return; const r = {width: cv.parentElement.clientWidth, height: cv.parentElement.clientHeight}; if (r.width < 2 || r.height < 2) return;   // layout size: the box is turned sideways on phones when made bigger
@@ -450,7 +453,7 @@ html.cwsplit body{overflow:hidden}`;
   function drawStep(s, lt, now, box) {
     const f = REG.anims[s.anim] || REG.anims.tx_generic; if (!f) return;
     const k = cur.id + '|' + cur.steps.indexOf(s);
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, H); ctx.clip();
     G.fx = !!(window.TissueFX && window.TissueFX.on); G.clean = !!window.CaseWalk.clean || small; G.rows = []; G.head = '';
     G.scene = k; G.begin(k + '|' + G.fk.toFixed(2)); G.t = (now - t0) / 1000; G.lt = lt; G.p = s.p || {}; G.foot = 0; G.step = 0; G.on = () => 1; G.only = () => 1; G.tx = 0; G.n = 1;
     G._rw = true; try { f(G, s.p || {}, s); } catch (e) { console.warn('casewalk anim', s.anim, e); } G._rw = false;
@@ -463,8 +466,8 @@ html.cwsplit body{overflow:hidden}`;
     // a new step fades in over the last picture of the step before it
     if (prev && fadeT < 1 && !snapOn) { snap = snap || document.createElement('canvas'); snap.width = cw; snap.height = ch; snap.getContext('2d').drawImage(cv, 0, 0); snapOn = true; }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#05090d'; ctx.fillRect(0, 0, cw, ch);
-    const sc = Math.min(cw / W, ch / H), box = {x: (cw - W * sc) / 2, y: (ch - H * sc) / 2, w: W * sc, h: H * sc}; if (zoom) zoom.set(ctx, sc, box.x, box.y); else ctx.setTransform(sc, 0, 0, sc, box.x, box.y);
-    small = fk1 > 1; G.zw = zoom ? 1 / zoom.words() : 1; G.fk = fk1 * G.zw; drawStep(cur.steps[step], (now - stepT0) / 1000, now, zoom ? zoom.box(box) : box); cap();
+    frame(cur.steps[step]); const sc = Math.min(cw / VW, ch / H), box = {x: (cw - VW * sc) / 2, y: (ch - H * sc) / 2, w: VW * sc, h: H * sc}; if (zoom) zoom.set(ctx, sc, box.x, box.y); else ctx.setTransform(sc, 0, 0, sc, box.x, box.y);
+    small = fk1 > 1; G.zw = zoom ? 1 / zoom.words() : 1; G.fk = (VW < W ? Math.max(1.32, fk1 * 1.1 * VW / W) : fk1) * G.zw; const back = G.frame && G.frame(VW); drawStep(cur.steps[step], (now - stepT0) / 1000, now, zoom ? zoom.box(box) : box); if (G.frame) G.frame(back); cap();
     if (snapOn) { if (prev && fadeT < 1) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1 - ease(fadeT); ctx.drawImage(snap, 0, 0, cw, ch); ctx.restore(); } else snapOn = false; }
   }
   // Where the window stands when it opens on a computer, until the user moves it.

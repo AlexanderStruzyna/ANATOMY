@@ -64,6 +64,8 @@ pph26 | Review of the bleeding after birth guidelines, 2026 | PMC13155169
 ispd16 | ISPD guideline on peritonitis, 2016 | PMC5033625
 spcaud13 | Suprapubic catheter safety, 2013 | PMC3649592
 cirse26 | CIRSE standards for kidney drains and stents, 2026 | PMC12963180
+cathsp | StatPearls: bladder catheterization | NBK560748
+cathdiff | StatPearls: difficult Foley catheterization | NBK564404
 cauti23 | US hospital guideline on preventing catheter infections, 2023 | PMC11287483
 
 c:ij: clabsi22 icucath20
@@ -123,6 +125,8 @@ k:stentR: cirse26
 k:foley: cauti23
 k:coude: cauti23
 k:cbi: cauti23
+k:foleyF: cathsp cathdiff cauti23
+k:cbiF: cathsp cauti23
 
 Sources of the close-ups (checked 2026-12-29)
 ards24 | American Thoracic Society guideline on ARDS, 2024 | PMC10870893

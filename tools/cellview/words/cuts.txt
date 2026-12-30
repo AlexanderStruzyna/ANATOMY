@@ -949,3 +949,35 @@ Each step: "# title", then the text, then "> why". "= c:ij.0" uses the text of a
 # Water in, pink fluid out
 **What you see:** Saline (moving dots) runs into the bladder through the third channel and washes the blood out through the drain. // **How it is done:** Hang the bags about 2 to 3 feet above the bladder. Set the speed by color: light pink is right, dark red needs a faster flow. Real urine is what comes out minus what went in. // **Red flag:** Belly pain, a hard lower belly or less coming out than going in. **Stop the inflow at once**, look for a kink and wash out clots by hand. // **Common mistake:** Turning the flow up when the drain is blocked. The bladder can burst.
 > Blood clots when it stands still. The steady flow thins it and carries it away before that happens. Use saline, not plain water, because water taken up into the blood would lower the sodium.
+
+## k:foleyF
+# The way: short and almost straight
+**What you see:** The pelvis of a woman cut down the middle, belly side on the right. The bladder with urine (yellow) sits behind the pubic bone, and the uterus leans over it. The urethra runs down from the bladder. Right behind it lie the vagina and the rectum. // **Good to know:** The urethra is only about 1.5 inches (4 cm) long and has no real bend. In a man it is 7 to 9 inches (18 to 22 cm). // **Do not start with:** Blood at the opening after a pelvic injury. // **Common mistake:** Placing a catheter only because the patient leaks or cannot get up. An external catheter with gentle suction carries less risk.
+> The short way makes the catheter easy to pass, but it is just as short for germs. The openings of the vagina and the bowel are close by.
+# Position, clean, find the opening
+**What you see:** The tip of the catheter is in front of the opening. From front to back: clitoris, opening of the urethra, vagina, anus. // **How it is done:** Lay the patient on the back, knees bent and out to the sides, with good light. Hold the labia apart with one hand and keep them apart until the catheter is in. Clean from front to back with the other hand, a new swab for each wipe. Put gel on the tip of the catheter, not on the opening. A 14 French catheter is right for most women. // **Common mistake:** Letting the labia close after cleaning. The clean area is then no longer clean, so start again. // **If you cannot see it:** After menopause the opening often sits further back, on the front wall of the vagina.
+> Gel on the opening makes it shiny and hides it. Wiping from the back to the front carries bowel germs to the urethra, and the catheter then pushes them into the bladder.
+# In, through the sphincter muscle
+**What you see:** The catheter is in the middle of the urethra, inside the ring of the outer sphincter. // **How it is done:** Aim slightly upward, toward the navel, and push gently. Ask the patient to breathe out slowly or to bear down as if passing urine. // **Common mistake:** Going into the vagina. If the catheter slides in far and no urine comes, leave it there as a marker, take a new sterile catheter and aim just in front of it.
+> The first catheter blocks the wrong opening, so the second one can only find the right one. Never use the same catheter again: it carries germs from the vagina.
+# Urine comes: the tip is in the bladder
+**What you see:** The tip has just passed the exit of the bladder, and urine fills the tube. // **How it is done:** Urine comes after only about 2 inches (5 cm). Do not stop here. // **Common mistake:** Filling the balloon now. It sits about 1 inch behind the holes and is still in the urethra. // **If no urine comes:** The bladder may be empty, or you are in the vagina. Look again, and scan the bladder.
+> In a man urine appears after a long way. Here it comes almost at once, which makes it tempting to stop too early.
+# Push on, THEN fill the balloon
+**What you see:** The catheter lies well inside the bladder, and the balloon is filled above the exit. // **How it is done:** After the first urine, push at least 2 inches (5 cm) further, or up to the fork. Then put in 10 mL of sterile water. It must go in easily and without pain. // **Common mistake:** Pushing on when it hurts. Pain means the balloon is in the urethra: empty it, push further in and try again.
+> A balloon that opens in the short urethra stretches and tears the sphincter muscle. The patient can bleed now and leak urine later.
+# Pull back gently and drain
+**What you see:** The balloon rests on the exit of the bladder, and urine (moving dots) flows out. // **How it is done:** Pull until you feel light resistance. Fix the catheter to the inner thigh with some slack. Lead the tube over the leg, not under it, and hang the closed bag below the bladder, off the floor. Write down how much came out. // **Every day:** Wash the area with soap and water, and ask whether the catheter can come out.
+> A catheter that is pulled day after day stretches the short urethra and the bladder exit until urine leaks around it. A bigger balloon does not fix this. Slack in the tube does.
+
+## k:cbiF
+= k:foleyF.0
+# Position, clean, find the opening
+**What you see:** The tip of the thick catheter is in front of the opening, between the clitoris and the vagina. // **How it is done:** Lay the patient on the back, knees bent and out to the sides. Hold the labia apart and clean from front to back. For bleeding, a thick catheter with three channels is needed, 20 to 24 French (about 7 to 8 mm). Use plenty of gel on the catheter. // **Common mistake:** Choosing a thin catheter to be kind. Clots do not fit through it, and it blocks within an hour.
+> The third channel takes space away from the drain. The whole catheter must therefore be thicker, so that clots can still pass. The short, stretchy urethra of a woman usually lets it through.
+= k:foleyF.2
+= k:foleyF.3
+# Push on, THEN fill the balloon
+**What you see:** The balloon is filled and lies inside the bladder. // **How it is done:** Push the catheter in up to the fork, then fill the balloon with sterile water. Three-channel catheters often have a 30 mL balloon, so read the number printed on the port. // **Next step:** Before the flow starts, wash out the old clots by hand with a large syringe, 60 mL in and out, until no more clots come. // **Common mistake:** Starting the flow with a bladder full of clots. The water runs in but cannot get out.
+> Clots left behind keep the bladder stretched, so its bleeding vessels stay open. An empty bladder can pull together and press them shut.
+= k:cbi.6
