@@ -322,7 +322,7 @@ export function applyLayers() {
     } else solidify(p, false, false);
     p.mesh.visible = vis;
   }
-  MAT.skin.opacity = S.see === 1 ? 0.13 : 1; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true; MAT.skin.userData.fem = S.sex === 'f';   // hair, brows and beard of head3d.js go by it
+  MAT.skin.opacity = S.see === 1 ? 0.13 : 1; MAT.skin.transparent = S.see !== 0; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true; MAT.skin.userData.fem = S.sex === 'f';   // hair, brows and beard of head3d.js go by it
   // focus: fade everything that is not endocrine
   const k = S.focus ? 0.35 : 1;
   for (const m of [MAT.organ, MAT.gut, MAT.uro, MAT.male, MAT.muscle]) m.userData.o0 ??= m.opacity;

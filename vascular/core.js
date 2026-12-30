@@ -7,7 +7,7 @@ import {smooth} from '../lump.js?v=1';
 import {plan, samples, tube, girth, place, STEP} from '../vesseltree.js?v=2';
 import * as LES from './lesions3d.js?v=795';
 import {envelope} from './blood3d.js?v=795';
-import * as STENT from './stent3d.js?v=795';
+import * as STENT from './stent3d.js?v=795'; import * as WEAR from './wear3d.js?v=795';
 import * as SK from './skinfx.js?v=795';
 import {makeCells, cellGeo, CELL} from './cells.js?v=795';
 import * as H3 from '../heart3d.js?v=4';
@@ -603,11 +603,12 @@ export function addDevice(id, spec) {
       if (it.legs) for (const [lk, la, lb] of it.legs) { const o2 = S.vk[lk]; const lp = []; for (let i = Math.round(la * (o2.n - 1)); i <= Math.round(lb * (o2.n - 1)); i++) lp.push(new THREE.Vector3(o2.P[i * 3], o2.P[i * 3 + 1], o2.P[i * 3 + 2])); if (lp.length > 1) { const t = STENT.tube(lp, o2.R[0] * 0.9, true); t.userData.tube = {k:lk, u0:la, u1:lb, graft:true, r:o2.R[0] * 0.9}; g.add(t); } }
     } else if (it.filter) {
       const [k, u] = it.filter, ob = S.vk[k]; m = STENT.filter(LES.place(ob.L, u * ob.len, new Float64Array(12)), vRadius(k, u) * 0.93);
-    } else if (it.cuff) {   // tourniquet or BP cuff around a limb point
-      m = new THREE.Mesh(new THREE.TorusGeometry(it.cuff[3], it.w || 0.9, 10, 32), MAT.cuff); m.position.set(it.cuff[0], it.cuff[1], it.cuff[2]); m.rotation.x = Math.PI / 2;
+    } else if (it.cuff) {   // tourniquet or pelvic binder
+      m = WEAR[it.as](S.skin.geo, it.cuff);
     } else if (it.bubbles) { m = STENT.bubbles(it.bubbles.map(b => b.v ? [...vPoint(b.v, b.u).toArray(), b.r] : b));
     } else if (it.bypass) {   // a ringed graft sewn past a closed artery, cut open to show the clot in it
       const pts = it.bypass.map(V3); m = new THREE.Group(); m.add(STENT.ringed(pts, it.r || 0.3, it.open || [2, 14])); if (it.clot) m.add(LES.emboli([{p:it.bypass, r:(it.r || 0.3) * 0.9, thin:0.02}], U));
+    } else if (it.io) { m = WEAR.bone(S.skin.geo, S.parts.find(p => p.n === it.io).geo, it.sphere);
     } else if (it.sphere) { m = new THREE.Mesh(new THREE.SphereGeometry(it.sphere[3], 14, 10), MAT[it.mat || 'devY']); m.position.set(it.sphere[0], it.sphere[1], it.sphere[2]); }
     if (m) { if (!m.renderOrder) m.renderOrder = 3; g.add(m); parts.push(m); }
   }
@@ -755,7 +756,7 @@ export function applyLayers() {
   { const g = !!(iso && S.dev && (S.dev.air || Object.values(S.dev).some(d => d.userData.inHeart))); MAT.heart.opacity = g ? 0.2 : 1; MAT.heart.depthWrite = !g; if (S.heart?.mesh) S.heart.mesh.renderOrder = g ? 4 : 0; }      // air or a line inside the heart: its wall turns to glass
   for (const p of S.organs) if (p.mesh) p.mesh.material.opacity = iso && keep.has('~' + p.n) ? 0.29 : 0.35;      // an organ as glass, for what lies in it
   // skin: 0 solid, 1 see-through, 2 hidden
-  MAT.skin.opacity = S.see === 1 ? 0.13 : 1; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true;
+  MAT.skin.opacity = S.see === 1 ? 0.13 : 1; MAT.skin.transparent = S.see !== 0; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true;      // (solid skin is drawn with the solid parts: otherwise the soft shade in the creases of what lies under it shows on it)
   brainLook();
 }
 // the brain is solid, like a specimen with its vessels on it; it turns to glass for a vessel that runs under it or inside, and in the focus mode of a case

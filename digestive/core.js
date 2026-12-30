@@ -700,7 +700,7 @@ export function applyLayers() {
   const iso = S.focus && S.focus.mode === 'hide';
   for (const p of S.parts) if (p.mesh && p.c !== 'perit') p.mesh.visible = !!S.layer[p.layer] && !(p.layer === 'skin' && S.see === 2) && !S.hidden.has(p.org || p.id) && !S.hidden.has(p.c) && (!iso || keptPart(p) || (p.c === 'skin' && S.see !== 2));
   for (const m of D) m.visible = !!S.layer[m.userData.layer] && (!iso || keptDrawn(m));
-  MAT.skin.opacity = S.see === 1 ? 0.16 : 1; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true;
+  MAT.skin.opacity = S.see === 1 ? 0.16 : 1; MAT.skin.transparent = S.see !== 0; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true;
   if (S.org.perit) S.org.perit.mesh.visible = (S.ascites || 0) > 0;
 }
 export function setSee(v) { S.see = v; applyLayers(); }

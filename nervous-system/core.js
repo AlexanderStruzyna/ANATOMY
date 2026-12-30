@@ -328,7 +328,7 @@ export function applyLayers() {
   for (const m of S.meshes) m.visible = (!!S.layer[m.userData.part.layer] || !!S.showParts?.has(m.userData.part)) && !S.hiddenParts?.has(m.userData.part.id);
   for (const ob of S.nerveList) { const v = !!S.layer[ob.layer]; ob.mesh.visible = v; if (ob.drg) ob.drg.visible = v; }
   if (S.cord) { S.cord.visible = S.filum.visible = S.layer.cord; S.dura.visible = S.layer.cord && !S.noDura; }
-  MAT.skin.opacity = S.see ? 0.28 : 1; MAT.skin.depthWrite = !S.see; MAT.skin.needsUpdate = true;
+  MAT.skin.opacity = S.see ? 0.28 : 1; MAT.skin.transparent = !!S.see; MAT.skin.depthWrite = !S.see; MAT.skin.needsUpdate = true;      // (solid skin is drawn with the solid parts: otherwise the soft shade in the creases of what lies under it shows on it)
   for (const k of ['bone', 'cart', 'ten']) { MAT[k].opacity = S.ghost ? 0.22 : 1; MAT[k].depthWrite = !S.ghost; }
   S.stageVis && S.stageVis();   // an open case decides what is glass, hidden or solid (stage3d.js)
 }

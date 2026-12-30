@@ -273,8 +273,17 @@ Raise `vessels.json?v=` in `vascular/core.js` AND `ecmo.js`, `nerves.json?v=` in
 
 `real3d.js`, tissue `vessel`: picture `tex/wall_c.webp` and `wall_r.webp` (fibers around and along, fine vessels in the wall), and `F_COAT`: blood shines through, and where one looks along the wall more of
 the milky coat lies in between. Thick pale coat with flecks of fat on large arteries, red ones where they are thin, blue-violet veins. The simulator's own color decides what is artery and vein; any other
-color (a mark, a clot) stays. `vesseltree.js` gives the direction of the wall (`r3dAx`), bulges over the valves of a vein (`v.valve`) and the side branches (`tw`). In the vessel simulator walls are solid;
-only a vessel with a device in it turns to glass (`wallMats()` in `vascular/core.js`).
+color (a mark, a clot) stays. `vesseltree.js` gives the direction of the wall (`r3dAx`), bulges over the valves of a vein (`v.valve`) and the side branches (`tw`). Walls are solid tissue, never glass.
+
+- Forks (`lean`, `side`, `fork`, `part` in `vesseltree.js`): a branch starts with the last ring of the trunk and in its direction, moves to the side over two and a half widths and is oval meanwhile, so
+  the outer wall runs on without a shoulder. Along the middle between two branches each one ends, so nothing lies double. The picture of the wall runs on over the fork (`run0`, `axisOf` in `vascular/core.js`).
+- Roots of side branches (`rim`, `settle`): the first ring lies on the real, bent wall of the parent. It exists twice: one ring moves with the parent (`seat`), the other one with the branch.
+- What lies inside a vessel (line, sheath, stent, graft, balloon, filter) opens it like a specimen: `g.userData.open` of a device in `addDevice()` is a list of stretches `{v, u, len, how: 'open'}`, which
+  `sickTubes()` treats like a sick stretch (`lesions3d.js`, `IN.open`).
+- A vessel that stops because its neighbors are hidden gets a cut end (`cutEnds()`, `ends()` in `lesions3d.js`): the layers of the wall as a ring and dark blood. In focus mode the sister branches of a fork
+  always stay (`setIso`), because they share a wall.
+- Best view of a device (`devbest.js`): focus mode with the vessels on its way (`around`), the bones faint, the line in its own color.
+- A color of a wall that shall not be repainted: any hue other than artery red and vein blue-violet stays as it is (`F_COAT`).
 
 ## The heart (heart3d.js, heart/valves3d.js, tools/heart/)
 
