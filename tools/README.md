@@ -17,6 +17,12 @@ Smaller still (heart, 2026-12-30: 2.0 instead of 2.7 MB with three times the sha
 
 - `node meshsort.mjs ../heart heart.bin` puts triangles and points into the order the graphics chip likes best before packing (about 30 to 45 %
   less). Only for a model where no other file keeps point numbers; the heart hands over `flow/outer.bin` as well, which is sorted along.
+  The tendon shares count points too, and the sorter carries them along (2026-12-30, every model is sorted now): `TEN=../fine/lungs.ten node
+  meshsort.mjs ../lungs lungs.bin` (also renal, digestive, reproductive, endocrine) rewrites that file; the bones and nerves simulators share
+  `musculoskeletal/tendon.js`, so sort the bones first with `PERMOUT=/tmp/perm.json TENJS=../musculoskeletal/tendon.js`, then the nerves with
+  `PERMIN=/tmp/perm.json` (their muscles are the same meshes in the same order and get the same order). Then `STEP=0.001 node meshpack.mjs`,
+  `node packjs.mjs` where a `*bin.js` copy exists, and new stamps on `.mpk`, `.bin`, `*bin.js`, `tendon.js` (both simulators) and `TENV` in
+  real3d.js. The detailed shapes (`fine/`) find their part by its number of points and triangles and where it lies, so they need no change.
 - `STEP=0.001 node meshpack.mjs ...` (in cm) drops position bits that are finer than that step, part by part.
 - `unpackMesh(address | bytes, onProgress, expect)` also takes the packed bytes themselves, so `heart/heartbin.js` (the copy for a page opened
   without a server) is now the base64 of `heart.mpk`.
@@ -196,7 +202,7 @@ Browsers keep every stamped file, so a changed file needs a new stamp everywhere
 ## Bones: cuts, implants, casts and repairs (musculoskeletal/)
 The bones simulator draws every treatment on the real model. Which file does what:
 - `opening.js` `setWindow({...})`: the oval opening in skin and muscles over an injury. `bonecut.js`: bones cut open along the shaft or flat at any
-  place, with real cut faces (cortex, marrow, dead, dense, cyst, pus, crack spots) and callus. `cutcap.js` (root, shared with digestive and nerves) paints the faces.
+  place, with real cut faces (cortex, marrow, dead, dense, cyst, pus, crack spots) and callus. `cutcap.js` (root, shared with digestive, nerves, reproductive and hormones) paints the faces of the slice tool (see below).
 - `implants.js`: nails, plates, screws, spine rods, joint replacements, frames, binder, traction splint. `repairs.js`: tendon, ligament and
   meniscus repairs, one entry per case. `struct.js`: drawn ligaments and menisci (bone geometry is INDEXED: read it with `soup()`).
 - `casts.js`: casts, splints, boots, slings and other garments, measured on the skin (`fromSkin` cuts a garment out of the skin itself).
@@ -211,6 +217,34 @@ The bones simulator draws every treatment on the real model. Which file does wha
 - Words of the treatments: `txguide.js` (general), `txfit.js` (own name, reason and steps for one case). `guideOf()` in `ui.js` picks them, and
   the guided lessons read them through `window.__txGuide` (institution/drive.js).
 - After any change: `python3 musculoskeletal/stamp.py <n>`, then `python3 tools/check_stamps.py`.
+
+### Cut faces of the slice tools (cutcap.js, 2026-12-30)
+
+`cutcap.js` (root) paints the cut faces of the slice tools of the bones, nerves, digestive, reproductive and hormone simulators (the lungs, heart,
+brain and kidney simulators have faces of their own). A closed part gets a true face on the plane (stencil count of the surfaces behind the plane);
+a two-sided organ material (digestive organs that move) paints its inside faces instead (`wrap()`); the rest paint their back faces.
+- Every face knows its distance to its own outline (section 3 of the file): the triangles the plane crosses give the outline, drawn into a grid of
+  up to 150 cells across the face (at least 0.6 mm a cell), two chamfer sweeps give each cell its distance, the inside is filled row by row, and
+  the grid is a texture the painting reads (`ccDT`, `ccDR`). Made again when the plane rests after a move (90 ms) or the part moved; stale while the
+  slider moves; dropped when the plane turned or moved more than 1.2 cm. `CutCap.fields()` counts the faces that have one, `CutCap.queue()` the
+  ones still waiting (each part takes about a millisecond; 12 ms of work per scan, 9 ms per picture).
+- `ccPart` carries the half width of the face, a thickness and a mode per kind: a long bone (box more than 2.2 times longer than wide, or named
+  femur, tibia, humerus...; never a rib, vertebra, skull... see `FLAT`) gets a cortex of 0.45 of its half width (at most 0.68 cm) that thins towards
+  its ends, with a cavity of yellow marrow in the middle of the shaft and red marrow in a honeycomb of spongy bone at the ends; flat and short
+  bones a thin cortex (0.6 to 1.6 mm) round spongy bone with red marrow. `ccAux` holds the middle of the face and, for a long bone, its length
+  direction in the plane (`md = 10 + f0`, f0 = where along the bone the plane crosses), so a bone cut lengthwise is painted right too.
+- Kinds (`KINDS`, `BY_C` maps a part class to a kind and two colours): organ (grain, cut vessels, capsule), bone, muscle (bundles 3 mm wide in
+  thin pale perimysium, rare septa with some fat, a thin gray-white sheath), fat (lobules in white septa under the dermis), hollow (bowel: serosa,
+  muscle coat, submucosa and lining with folds reaching into dark contents; vessel: adventitia, media, intima round blood; wall thickness by class and
+  width), lob (lobules in septa: pancreas, prostate, breast), lung, cart (glassy; a disc shows the rings of its annulus round the nucleus), nerve
+  (fascicles in epineurium), brain (a gyrus: the ribbon of gray matter round the white), cord (the butterfly of gray matter, central canal, front fissure;
+  the front of the body is given in `ccAux.zw`).
+- Colours in the shader are written as seen and passed through `ccS()` (the simulators run three.js with colour management on, so a literal vec3
+  would be read as linear and come out too light). The part's own number (`ccPart.w`) shifts the pattern so neighbouring parts do not share one.
+- Per simulator: `window.__CUTCAP.kind(mesh)` can return false (no face: the bones simulator's metal, the hormone simulator's glands, which paint
+  their own zona layers), `skip(mesh)` keeps a face away while the part has one of its own (bone cuts). The reproductive simulator keeps the part
+  object in `mesh.userData.p` (`.part` is the id); `partOf()` reads either.
+- Testing: slice, wait about a second for the fields, then shoot; one page at a time on the cloud machine.
 
 ### Insertion cutaways
 
@@ -267,7 +301,7 @@ Raise `vessels.json?v=` in `vascular/core.js` AND `ecmo.js`, `nerves.json?v=` in
 - In `vessels.json`: `e` = how the ends look, 3 x start + end (0 round, 1 opens into another vessel, 2 thins out); `cereb` = a vessel of the brain, drawn nearly as thin as it is;
   `tw` = fine side branches that belong to its wall, `[where 0 to 1, radius, points, number of the side branch it leaves from]`.
 - A place on a vessel in a case (`u`) is a share of its length: when a path becomes longer, the same place has another share.
-- `meshsort.mjs` with `SKIP=muscle` for models that hold muscles (their tendon lists count points).
+- `meshsort.mjs` carries the tendon lists along (`TEN=`, `TENJS=`, see the top of this guide); `SKIP=muscle` is only for a quick try.
 
 ### The wall of a vessel
 
@@ -288,6 +322,31 @@ color (a mark, a clot) stays. `vesseltree.js` gives the direction of the wall (`
 - Devices are no tissue: `mesh.userData.look = 'none'`. Without it a part of a device is judged by its color, and blue plastic became a vein. `look = '<tissue>'` says what a part is where its name does not.
 - What a person wears (tourniquet, pelvic binder, needle in the shin): `vascular/wear3d.js` lays a strap around the outline of the skin at its height.
 - Step pictures of the nerve simulator: `vline()` in `nervous-system/stageobj.js` draws a vessel with its wall and moving blood, gray and empty behind a block.
+
+### The vessels of the hormone, digestive and reproductive simulators (vesselkit.js, 2026-12-30)
+
+Until now these three drew their thyroid, adrenal, mesenteric, portal and pelvic vessels as straight tubes with blunt ends that floated beside their trunks. `vesselkit.js` (root) draws them as branches
+of one joined wall with the same planner as the vessels simulator (`vesseltree.js`: `plan`, `samples`, `tube`), grown out of the simulator's own meshes of the aorta, cava, iliac and renal vessels:
+
+- `VK.tree(base)` fetches `vascular/vessels.json` once (null when it cannot be had: every simulator then falls back to its old straight tubes, `buildVesselSticks()` and the stick loop in `build()`).
+- `VK.build(THREE, by, {own, draw, ghosts, edit, bold, snap})`: `draw` = keys of the tree drawn here, `ghosts` = keys whose course only places the roots (the simulator's own mesh stays; `v.stiff`, the
+  planner does not bend them), `own` = the simulator's hand-placed vessels `{k, n, kind 'a'|'v'|'p', pts, r, parent, dir, e, ...}`. Returns `[{v, geo}]`; `geo` carries `aC` and `r3dAx` for the wall shader.
+- The trunk of an own vessel: named (`parent: 'iia_L'`), or found: the nearest vessel of its family (arteries; veins and portal veins) whose wall one of its ends touches within `snap` cm (1.2; the
+  reproductive simulator uses 2). Another own vessel counts as a trunk only when it is clearly wider (`1.25 x`): two of one width took each other as parent and both vanished (the two hypophyseal portal
+  veins). The course is led to the trunk's middle line (`nearest`), so the planner can make a real root. `parent: null` = a free vessel (the marginal artery of the colon).
+- `v.n` is the number of samples once planned; the name lives in `v.name`.
+- Hormones (`endocrine/core.js`, `VTREE`): 32 tree vessels (carotids, jugulars, thyroid, renal, adrenal, phrenic, hepatic, splenic, gastric, pancreatic) plus the pituitary vessels and the inferior
+  suprarenal arteries of the simulator; the tree's ICA is cut at y 151 and the simulator's own carotid siphon goes on from it (`edit`). The model's stubs of the carotids, jugulars and renal arteries are
+  hidden (`VTREE.hide`); old stick keys (`staR`, `msaL` ...) still name the tree vessel (`VTREE.alias`), because `ui.js` lists use them.
+- Digestive (`digestive/core.js`, `VNAME`, `VTREE`): 54 tree vessels of the gut and the neck in place of 40 sticks, named as the cases know them (`userData.key`), and `bowelArcades()`: from the
+  superior mesenteric artery (`VKT.sma2`) a feeding artery to every second loop of the small bowel (`lm.cl_jej`, `lm.cl_ile`), which forks into an arcade 2 cm inside the loop with vasa recta into the
+  wall, and a vein back into `smv2`; about 190 vessels, 0.15 s. The paraumbilical vein is led from the umbilicus into the left portal vein.
+- Reproductive (`reproductive/core.js`, `VPARENT`, `VGHOSTS`, `VDRAW`): the 50 own vessels of `lines.js` with named trunks (the testicular artery had taken the ovarian artery, the penile arteries the
+  vaginal artery), the renal vessels from the tree for the left gonadal vein. Ligament and nerve tubes get round closed ends (`capped()`); they showed as open pipes.
+- The great vessels at the heart of the hormone and digestive models: `tools/heart/greatves.mjs` copies the pulmonary trunk, arteries and veins of `vascular/vasc.bin` (made lighter) and, for the
+  digestive model, the ascending aorta, arch, trunk, superior vena cava and brachiocephalic veins of `endo.bin`; then pack both models anew and raise their version numbers (it prints the commands).
+- `stamp.py`: a bare `import './x.js?v=..'` (no `from`) was not stamped; `tools/check_stamps.py` finds such a case.
+- Not measured on a real phone or on the Mac.
 
 ### Solid skin
 
@@ -331,6 +390,30 @@ Making it anew (Python with numpy, scipy, scikit-image; `BRAIN_WORK` = a folder 
 Then raise `?v=` of what changed in `brain-sim/index.html` (`brain.mpk` stands there three times: preload, loader, and `brain.bin` as the way out). `map.mjs --check` says whether the map still fits; if it does not, the
 page notices and works it out itself (1 to 2 s slower).
 
+### The inside (brainin.webp, brainin.bin, tools/brain/inside.py)
+
+The cut faces are painted from a real brain: the 7 Tesla scan of a human brain at 100 µm (Edlow et al. 2019, OpenNeuro ds002179, CC0), in its 0.5 mm copy in
+MNI space, with the FreeSurfer labels of the MNI152NLin2009cAsym template (TemplateFlow) to tell the parts apart. `inside.py` does it all (about 2.5 minutes):
+
+| step | what | where it shows |
+| --- | --- | --- |
+| fit | the scan's brain is fitted to the model part by part (cerebrum, cerebellum, brainstem: three affine fits blended over 4 mm), 2.4 to 2.8 mm mean surface distance | `inside_affine.json` |
+| levels | brightness evened out (local median), fluid, white and gray levels by Otsu on the scan itself; stored as 0 = fluid, 0.63 = white, 1 = gray | `brainin.json` |
+| slice look | every tissue voxel that touches fluid or the outside is cortex; each sulcus is thinned to its middle sheet (a real slice shows a cleft, not a pool); the ventricles are painted as white matter and the page draws its own ventricles as dark holes, so they can swell and shrink with the case | `brainin.webp`: 188 slices of 148 x 178 mm as tiles, 16 per row |
+| shapes | ventricles (dark voxels inside the label), deep nuclei, corpus callosum, hippocampi and amygdalae from the labels; smoothed, 500 to 2,400 triangles each; the aqueduct is a tube between the third and fourth ventricle; 33 landmarks (nuclei of the midbrain, commissures, foramen of Monro...) | `brainin.bin` (gzip): 20 shapes and a `marks` entry |
+
+In the page: `brainin.bin` is read at start (`BRAIN_IN`); `ventMesh()` and `deepMesh()` take the real shape when there is one (`inGeo`, `userData.real`), and the hand-placed
+small parts settle on the landmarks (`settle()` in `structs.js`, `DEEPDY` in `index.html`; the bleed sites in `ICHSITE` follow the real nuclei). The face shader in `cutreal.js`
+(`volAt`, `scanCol`) reads `brainin.webp` as a 3D texture; it is fetched 2.5 s after start or at the first cut (`?inside=0` turns it off). Mass effect: `DF()` is tabulated on a
+16 x 20 x 20 grid whenever it changes (`dspFill`) and the face samples the scan where the tissue came from, so the ventricles on the face move with the model.
+The pie wedge gets faces on both planes (`secTwo()`: the stencil copies are clipped by both planes, the second face keeps the stencil and is drawn first), and the midline (medial view) is
+painted too. The scan-to-model mapping mirrors one axis: `inside.py` turns every face so the shapes face outward (watertight, positive volume).
+
+    BRAIN_WORK=/tmp/brain-work BRAIN_MRI=/tmp/mri OUT=. python3 -I tools/brain/inside.py      # needs $BRAIN_WORK/f.npz from fields.py and the scan files in $BRAIN_MRI
+
+Scan files (in `$BRAIN_MRI`): `flash_mni_500.nii.gz` (OpenNeuro ds002179, `derivatives/.../Synthesized_FLASH25_in_MNI_v2_500um.nii.gz`) and the TemplateFlow files
+`tpl-MNI152NLin2009cAsym_res-01_{desc-brain_mask,seg-aseg_dseg}.nii.gz`. Then raise `brainin.bin?v=` in `index.html` and `brainin.webp?v=` in `cutreal.js`.
+
 ## The heart (heart3d.js, heart/valves3d.js, tools/heart/)
 
 The model in `heart/heart.bin` is built from the original scan of BodyParts3D by `tools/heart/run.sh` (about 6 minutes; the order of the steps and what
@@ -370,7 +453,11 @@ each one does is written there). `heart3d.js` in the root paints it and can be u
   model or the camera has to wait for it (bodymap.js in the bones simulator).
 - Tissue pictures: `tools/tex/gen.py` makes `tex/<kind>_c.webp` (color) and `<kind>_r.webp` (height and slope as three gray pictures, put together in
   the browser), `tools/tex/rough.py` measures how much relief each distance loses; raise `TEXV` in real3d.js. A relief needs the slope: heights that are
-  the same for 2 x 2 points (`dFdx`) show as small blocks.
+  the same for 2 x 2 points (`dFdx`) show as small blocks. The two pictures of a tissue are fetched when a part of that tissue is first drawn
+  (`want()`, from the part's `onBeforeRender`, which steps aside after the first drawing), not when its material is made: a simulator makes every
+  part at start, also those of layers that are off, and that was 1 to 2 MB of pictures per simulator (2026-12-30).
+- `scans/base.bin` (0.5 MB, the real scan slices behind cases and test pictures) is fetched when a case opens (crosslink.js), when a scan is asked for
+  (`RealScan.walk/show/get`), or 15 s after the page is up and idle, no longer 2.5 s after start in every simulator.
 - A simulator can tell real3d.js in its own shader: `R3D_LAID` (code that lays the picture along its own fibers), `R3D_BARE <condition>` (no tissue
   picture there, wet film and light stay), `R3D_SOFT <0..1>`, `R3D_NOT <condition>` (leave this place alone), `R3D_WET(n)` (its own normal for the wet
   film). A mesh that real3d.js takes for a device but is tissue (a bypass graft) names its kind with `mesh.userData.look = 'vessel'`.

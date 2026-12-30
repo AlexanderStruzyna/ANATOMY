@@ -5,13 +5,14 @@
 import {closer} from '../fitview.js?v=1';
 import {smooth} from '../lump.js?v=1';
 import * as THREE from './three.module.min.js';
+import * as VK from '../vesselkit.js?v=1';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=800';
-import {LINES, NODES} from './lines.js?v=800';
+import {OrbitControls} from './OrbitControls.js?v=802';
+import {LINES, NODES} from './lines.js?v=802';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
@@ -137,7 +138,7 @@ function ownMat(c) { const m = mkMat(c); return m; }   // per-mesh copy (for tin
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true, stencil:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=800').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=802').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -183,13 +184,13 @@ function resize() {
 
 // ---------------- loading ----------------
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=2')).json();
+  const [meta, vkt] = await Promise.all([fetch('meta.json?v=2').then(r => r.json()), VK.tree('../vascular/')]); VKT = vkt;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=800')).unpackMesh('repro.mpk?v=3', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=802')).unpackMesh('repro.mpk?v=4', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
-    try { res = await fetch('repro.bin?v=4'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
+    try { res = await fetch('repro.bin?v=5'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
     if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
       onProgress(0.2); const b64 = (await import('./reprobin.js')).default; onProgress(0.6);
       const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
@@ -228,20 +229,45 @@ function tubeMesh(pts, r, cls, flat) {
   const n = Math.max(8, Math.round(curve.getLength() / 0.25));
   const g = new THREE.TubeGeometry(curve, n, r, 10, false);
   if (flat) { const p = g.attributes.position, c = curve.getSpacedPoints(n); for (let i = 0; i < p.count; i++) { const ring = Math.floor(i / 11); const cc = c[Math.min(ring, c.length - 1)]; p.setY(i, cc.y + (p.getY(i) - cc.y) * 0.45); } g.computeVertexNormals(); }
-  g.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count), 1));
-  return new THREE.Mesh(g, ownMat(cls));
+  const G = flat ? g : capped(g, curve, r);       // closed round ends (an open tube shows as a pipe)
+  G.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(G.attributes.position.count), 1));
+  return new THREE.Mesh(G, ownMat(cls));
+}
+function capped(g, curve, r) {
+  const parts = [g]; for (const t of [0, 1]) { const s = new THREE.SphereGeometry(r, 10, 7), p = curve.getPoint(t); s.translate(p.x, p.y, p.z); parts.push(s); }
+  let nv = 0, ni = 0; for (const q of parts) { nv += q.attributes.position.count; ni += q.index.count; }
+  const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), idx = new (nv > 65535 ? Uint32Array : Uint16Array)(ni); let ov = 0, oi = 0;
+  for (const q of parts) { pos.set(q.attributes.position.array, ov * 3); nor.set(q.attributes.normal.array, ov * 3); uv.set(q.attributes.uv.array, ov * 2); const I = q.index.array; for (let i = 0; i < I.length; i++) idx[oi + i] = I[i] + ov; ov += q.attributes.position.count; oi += I.length; }
+  const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.BufferAttribute(pos, 3)); o.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); o.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); o.setIndex(new THREE.BufferAttribute(idx, 1));
+  return o;
+}
+// the vessels: branches of one joined wall (vesselkit.js), grown out of this body's aorta, vena cava and iliac vessels (their courses from the vessels simulator place the roots)
+let VKT = null;
+const VGHOSTS = ['desc', 'ivc', 'cia_R', 'cia_L', 'eia_R', 'eia_L', 'iia_R', 'iia_L', 'civ_R', 'civ_L', 'eiv_R', 'eiv_L', 'iiv_R', 'iiv_L'];
+const VDRAW = ['ra_R', 'ra_L', 'rv_R', 'rv_L'];       // the renal vessels from the tree: the kidneys are in this model, and the left gonadal vein enters the left renal vein
+// trunks of the hand-placed vessels that lie too far from their trunk's wall to be found on their own (the course is led to the trunk's middle line)
+const VPARENT = {ova_L:'desc', ova_R:'desc', tsa_L:'desc', tsa_R:'desc', ovv_L:'rv_L', tsv_L:'rv_L', ovv_R:'ivc', tsv_R:'ivc', iea_L:'eia_L', iea_R:'eia_R', sga_L:'iia_L', sga_R:'iia_R', iga_L:'iia_L', iga_R:'iia_R',
+  obt_L:'iia_L', obt_R:'iia_R', umba_L:'iia_L', umba_R:'iia_R', ipa_L:'iia_L', ipa_R:'iia_R', mra_L:'iia_L', mra_R:'iia_R', ivesa_L:'iia_L', ivesa_R:'iia_R', uta_L:'iia_L', uta_R:'iia_R', vvp_L:'iiv_L', vvp_R:'iiv_R',
+  sepa_L:'eia_L', sepa_R:'eia_R', defa_L:'umba_L', defa_R:'umba_R', dpa_L:'ipa_L', dpa_R:'ipa_R', dpca_L:'ipa_L', dpca_R:'ipa_R'};
+function lineDone(L, m) { m.userData.line = L.k; const ob = {...L, mesh:m, layer:L.kind === 'n' ? 'nerves' : L.kind === 'lig' ? 'ligs' : L.kind === 'duct' ? 'repro' : 'vessels'}; m.userData.p = ob; S.lines.push(ob); S.lineK[L.k] = ob; root.add(m); }
+function buildVesselTree(own) {
+  for (const L of own) if (VPARENT[L.k] && L.parent == null) L.parent = VPARENT[L.k];
+  let out = null; try { out = VKT && VK.build(THREE, VKT, {own, draw:VDRAW, ghosts:VGHOSTS, snap:2}); } catch (e) { console.warn('vessel tree', e); out = null; }
+  if (!out) { for (const L of own) lineDone(L, tubeMesh(L.pts, L.r, L.cls, L.flat)); return; }
+  for (const {v, geo} of out) { geo.setAttribute('zone', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count), 1)); lineDone({...v, n:v.name, kind:v.kind, cls:v.cls || v.kind}, new THREE.Mesh(geo, ownMat(v.cls || v.kind))); }
 }
 function buildLines() {
+  const own = [];
   for (const L of LINES) {
     let pts = L.pts;
     if (L.cord) {   // continue down the spermatic cord to the testis
       const cp = S.byId['cord_' + L.cord]?.path; if (cp) pts = [...pts, ...cp.slice().reverse().slice(1).map((p, i, a) => [p[0] + (L.kind === 'v' ? 0.18 : -0.12) * Math.sign(p[0]), p[1], p[2] + 0.1])];
     }
     const cls = L.kind === 'lig' ? 'lig' : L.kind === 'duct' ? 'vas' : L.kind;
-    const m = tubeMesh(pts, L.r, cls, L.flat); m.userData.line = L.k;
-    const ob = {...L, mesh:m, layer:L.kind === 'n' ? 'nerves' : L.kind === 'lig' ? 'ligs' : L.kind === 'duct' ? 'repro' : 'vessels'}; m.userData.p = ob;
-    S.lines.push(ob); S.lineK[L.k] = ob; root.add(m);
+    if (L.kind === 'a' || L.kind === 'v') { own.push({...L, pts, cls}); continue; }
+    lineDone(L, tubeMesh(pts, L.r, cls, L.flat));
   }
+  buildVesselTree(own);
   // pampiniform plexus: a braid of small veins around each spermatic cord
   for (const side of ['L', 'R']) {
     const cp = S.byId['cord_' + side]?.path; if (!cp) continue;

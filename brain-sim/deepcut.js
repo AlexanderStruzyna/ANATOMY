@@ -104,7 +104,7 @@ function build(st){st=st||1;if(!PAL[1])pal();LVP=LVP||lvPos();const n=clipPlane.
   const B={};for(let j=0;j<N;j+=2)for(let i=0;i<N;i+=2){const k=PT[j*N+i];if(!k)continue;const a=A[k],e=(i-a[0]/a[2])**2+(j-a[1]/a[2])**2,b=B[k];if(!b||e<b[2])B[k]=[i,j,e]}
   const C={};for(const k in B){const u=-R+(B[k][0]+0.5)/N*2*R,v=-R+(B[k][1]+0.5)/N*2*R;C[k]={p:c0.clone().addScaledVector(ax,u).addScaledVector(ay,v),n:A[k][2]*4}}DC.cent=C}
  DC.tex.needsUpdate=true;return any>0}
-DC.cost=0;function sync(){if(!SEC.on||typeof secActive!=='function'||!secActive()||!G.deep.visible){DC.m1.visible=DC.m2.visible=false;DC.on=false;restore();return}
+DC.cost=0;function sync(){if(!SEC.on||typeof secActive!=='function'||!secActive()||!G.deep.visible||(window.CUTREAL&&CUTREAL.volOn&&CUTREAL.volOn.value>0)/* the scan itself shows the deep anatomy (cutreal.js) */){DC.m1.visible=DC.m2.visible=false;DC.on=false;restore();return}
  const k=clipPlane.normal.toArray().map(x=>x.toFixed(3)).join()+clipPlane.constant.toFixed(3)+'|'+['shift','uncal','central','effac','hydro','side','bulge','overdrain'].map(a=>(+ME[a]||0).toFixed(3)).join()+'|'+(typeof VSC!=='undefined'?VSC:1)+'|'+(LM?LM.length:0);
  const now=performance.now();if(k!==DC.key){if(now-DC.t>Math.max(70,DC.cost*1.5)){const first=!DC.key;DC.key=k;DC.t=now;DC.on=DC.ok=build(first?1:2);DC.fine=first;DC.cost=performance.now()-now}}else if(!DC.fine&&now-DC.t>220){DC.on=DC.ok=build(1);DC.fine=true;DC.t=performance.now()}
  /* the same slice came back (Back, then Next): the picture painted for it is still good. Without this the painted anatomy stayed off and the old blobs showed */

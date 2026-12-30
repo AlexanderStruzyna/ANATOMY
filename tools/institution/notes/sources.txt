@@ -490,3 +490,55 @@ procamio17 | PROCAMIO trial, procainamide or amiodarone for a fast rhythm that i
 alcrest21 | HOLIDAY study, JACC Clin Electrophysiol 2021, 100 people | https://pubmed.ncbi.nlm.nih.gov/33516710/
 beer17 | MunichBREW, Eur Heart J 2017, 3,028 visitors of a beer festival | https://pubmed.ncbi.nlm.nih.gov/28449090/
 sponta20 | Review of 25 studies on attacks that end alone, 2020 | https://pubmed.ncbi.nlm.nih.gov/33437487/
+postop16 | N Engl J Med 2016, 2,109 people before heart surgery, 523 with the rhythm compared | https://pubmed.ncbi.nlm.nih.gov/27043047/
+tightk24 | TIGHT K, JAMA 2024, 1,690 people after bypass surgery | https://pubmed.ncbi.nlm.nih.gov/39215972/
+palacs21 | PALACS, Lancet 2021, 420 people | https://pubmed.ncbi.nlm.nih.gov/34788640/
+poaf19 | Nat Rev Cardiol 2019, a review of atrial fibrillation after operations | https://pubmed.ncbi.nlm.nih.gov/30792496/
+dt04 | US guideline on alcohol withdrawal delirium, Arch Intern Med 2004 | https://pubmed.ncbi.nlm.nih.gov/15249349/
+dtload96 | Diazepam loading in delirium tremens, Alcohol Alcohol 1996, 96 people | https://pubmed.ncbi.nlm.nih.gov/8844033/
+wernicke10 | European guideline on Wernicke encephalopathy, 2010 | https://pubmed.ncbi.nlm.nih.gov/20642790/
+mgaws13 | Cochrane review of magnesium for alcohol withdrawal, 2013, 317 people | https://pubmed.ncbi.nlm.nih.gov/23740536/
+aws97 | US guideline and meta-analysis on medicines for alcohol withdrawal, JAMA 1997 | https://pubmed.ncbi.nlm.nih.gov/9214531/
+aws17 | Review of alcohol withdrawal, Acta Neurol Scand 2017 | https://pubmed.ncbi.nlm.nih.gov/27586815/
+aws26 | Review of the treatment of alcohol withdrawal, Dan Med J 2026 | https://pubmed.ncbi.nlm.nih.gov/42757599/
+storm26 | Consensus statement on thyroid storm, 2026 | https://pubmed.ncbi.nlm.nih.gov/42554462/
+stormrev26 | Review of thyroid storm, J Clin Endocrinol Metab 2026 | https://pubmed.ncbi.nlm.nih.gov/41655224/
+stormjp12 | Surveys of thyroid storm in Japan, 2012, 356 people | https://pubmed.ncbi.nlm.nih.gov/22690898/
+stormjp18 | Review of thyroid storm in Japan, Thyroid 2018 | https://pubmed.ncbi.nlm.nih.gov/28899229/
+stormjp24 | Registry of thyroid storm in Japan, 2024, 110 people | https://pubmed.ncbi.nlm.nih.gov/38454797/
+stormus23 | PTU or methimazole in thyroid storm, 2023, 1,383 people | https://pubmed.ncbi.nlm.nih.gov/37067797/
+stormbb23 | Review of collapse after beta blockers in thyroid storm, 2023 | https://pubmed.ncbi.nlm.nih.gov/37799246/
+cshock19 | Review of cardiogenic shock, J Am Heart Assoc 2019 | https://pubmed.ncbi.nlm.nih.gov/30947630/
+bnp02 | Breathing Not Properly study, N Engl J Med 2002, 1,586 people | https://pubmed.ncbi.nlm.nih.gov/12124404/
+vfwpw91 | European study of ventricular fibrillation in WPW, Eur Heart J 1991, 23 against 100 people | https://pubmed.ncbi.nlm.nih.gov/2044547/
+verapwpw82 | Verapamil in WPW with atrial fibrillation, Circulation 1982, 8 people | https://pubmed.ncbi.nlm.nih.gov/7053894/
+wpwrisk12 | Meta-analysis of the WPW pattern without symptoms, Circulation 2012, 1,869 people | https://pubmed.ncbi.nlm.nih.gov/22532593/
+wpwex91 | Posture, exercise and the extra pathway, Am J Cardiol 1991, 17 people | https://pubmed.ncbi.nlm.nih.gov/2035448/
+conceal84 | Concealed conduction in extra pathways, Circulation 1984, 26 people | https://pubmed.ncbi.nlm.nih.gov/6744543/
+svtanp97 | Urge to pass urine in AV nodal re-entry, Pacing Clin Electrophysiol 1997, 32 patients | https://pubmed.ncbi.nlm.nih.gov/9392809/
+svtadh91 | Why the urine flow rises in SVT, Am J Cardiol 1991, 8 patients | https://pubmed.ncbi.nlm.nih.gov/1830449/
+svtfaint92 | Fainting in SVT, Circulation 1992, 22 patients | https://pubmed.ncbi.nlm.nih.gov/1537103/
+svttrop24 | Troponin in SVT, J Emerg Med 2024, seven studies with 500 patients | https://pubmed.ncbi.nlm.nih.gov/39242347/
+avnrtrct17 | Ablation against tablets in AV nodal re-entry, Europace 2017, 61 patients | https://pubmed.ncbi.nlm.nih.gov/28431060/
+svtpreg11 | SVT in pregnancy, J Obstet Gynaecol Can 2011, a review of 38 reports | https://pubmed.ncbi.nlm.nih.gov/21272431/
+wpwreg14 | WPW registry, Circulation 2014, 2,169 patients | https://pubmed.ncbi.nlm.nih.gov/25052405/
+svtecg93 | EKGs of 242 fast narrow rhythms compared, J Am Coll Cardiol 1993 | https://pubmed.ncbi.nlm.nih.gov/8417081/
+wpwloss20 | Loss of the delta wave in young people with WPW, Heart Rhythm 2020, 1,589 patients | https://pubmed.ncbi.nlm.nih.gov/32497761/
+avrtrev98 | Review of circles over an extra pathway, Eur Heart J 1998 | https://pubmed.ncbi.nlm.nih.gov/9717020/
+adenafwpw95 | Atrial fibrillation after adenosine in WPW, a case report, Pacing Clin Electrophysiol 1995 | https://pubmed.ncbi.nlm.nih.gov/7596861/
+avrtecg10 | EKG signs that tell two circles apart, Acta Cardiol 2010, 110 patients | https://pubmed.ncbi.nlm.nih.gov/20458824/
+svtabl09 | Meta-analysis of ablation for SVT, Am J Cardiol 2009, 7,693 patients | https://pubmed.ncbi.nlm.nih.gov/19699343/
+wpwrct03 | Trial of early ablation in WPW, N Engl J Med 2003, 72 patients | https://pubmed.ncbi.nlm.nih.gov/14602878/
+ablrisk11 | Major complications of ablation, Heart Rhythm 2011, 1,676 procedures | https://pubmed.ncbi.nlm.nih.gov/21699857/
+atakr99 | Atakr ablation trial, Circulation 1999, 1,050 patients | https://pubmed.ncbi.nlm.nih.gov/9892593/
+phcopd08 | Pulmonary hypertension in COPD, a review, Eur Respir J 2008 | https://pubmed.ncbi.nlm.nih.gov/18978137/
+theo13 | Theophylline, a review, Am J Respir Crit Care Med 2013 | https://pubmed.ncbi.nlm.nih.gov/23672674/
+bruno12 | Acid and base in COPD, a review, J Biomed Biotechnol 2012 | https://pubmed.ncbi.nlm.nih.gov/22500110/
+mgk07 | Why low magnesium lowers potassium, J Am Soc Nephrol 2007 | https://pubmed.ncbi.nlm.nih.gov/17804670/
+albk89 | Nebulized albuterol and potassium, Ann Intern Med 1989, 10 patients | https://pubmed.ncbi.nlm.nih.gov/2919849/
+theok88 | Albuterol, theophylline and potassium, Br J Clin Pharmacol 1988, 14 volunteers | https://pubmed.ncbi.nlm.nih.gov/3408637/
+epik83 | Adrenaline and potassium, N Engl J Med 1983 | https://pubmed.ncbi.nlm.nih.gov/6314140/
+nivfail05 | When the mask fails in COPD, Eur Respir J 2005, 1,033 patients | https://pubmed.ncbi.nlm.nih.gov/15684302/
+gold23 | GOLD 2023, the world guideline on COPD, summary | https://pubmed.ncbi.nlm.nih.gov/36858443/
+copdecg26 | EKG marks of the right heart in COPD, J Electrocardiol 2026, 80 patients | https://pubmed.ncbi.nlm.nih.gov/42229002/
+paxis12 | The direction of the P wave in emphysema, Indian Heart J 2012 | https://pubmed.ncbi.nlm.nih.gov/22572424/

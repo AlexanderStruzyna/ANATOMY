@@ -20,12 +20,30 @@ vec2 dots(vec3 p,float s){vec3 q=p*s,i=floor(q);float a=0.,b=0.;for(int x=-1;x<=
 /* light on a wet, slightly uneven surface: g = height gradient */
 vec3 wet(vec3 c,vec3 p,vec3 g,float gloss){vec3 n=normalize(nrm-(g-nrm*dot(g,nrm)));vec3 v=normalize(cameraPosition-p);if(dot(nrm,v)<0.)n=-n;vec3 l=normalize(v+vec3(.35,.75,.25)),k=normalize(l+v);float df=.8+.24*max(dot(n,l),0.);float sp=pow(max(dot(n,k),0.),70.)*gloss+pow(max(dot(n,k),0.),14.)*gloss*.12;return c*df+vec3(1.,.93,.92)*sp;}
 #define GRAD(F,p,e) (vec3(F(p+vec3(e,0,0))-F(p-vec3(e,0,0)),F(p+vec3(0,e,0))-F(p-vec3(0,e,0)),F(p+vec3(0,0,e))-F(p-vec3(0,0,e)))/(2.*e))
+uniform sampler2D vol;uniform float volOn;uniform float imgK;uniform vec3 gLev;uniform sampler2D dspT;uniform float dspOn;
+/* the mass effect (DF in index.html) sampled on a 16 x 20 x 20 grid, 20 tiles of 16 x 20 side by side; 0.5 = no movement, 5 cm across the byte */
+vec3 dsp(vec3 p){vec3 q=clamp((p-vec3(-7.4,-11.6,-10.))/vec3(.98667,.93684,.98947),vec3(0.),vec3(15.,19.,18.999));float z=floor(q.z),fz=q.z-z;vec2 a=vec2(z*16.+q.x+.5,q.y+.5)/vec2(320.,20.),b=vec2((z+1.)*16.+q.x+.5,q.y+.5)/vec2(320.,20.);return (mix(texture2D(dspT,a).rgb,texture2D(dspT,b).rgb,fz)-.5)*5.;}
+/* the scan: 1 mm voxels in a tiled picture, slices from back to front; 0 = fluid, about .63 = white matter, 1 = gray matter */
+float volAt(vec3 p){vec3 q=clamp((p-vec3(-7.4,-11.6,-10.))*10.-.5,vec3(0.),vec3(146.999,176.999,186.999));float z0=floor(q.z),fz=q.z-z0,z1=min(z0+1.,186.999);
+ vec2 a=vec2(mod(z0,16.),floor(z0/16.))*vec2(150.,180.)+q.xy+.5,b=vec2(mod(z1,16.),floor(z1/16.))*vec2(150.,180.)+q.xy+.5;
+ return mix(texture2D(vol,a/vec2(2400.,2160.)).r,texture2D(vol,b/vec2(2400.,2160.)).r,fz)*1.159;}
 float hs(vec3 p){return fb(p*3.2);}
 float hc(vec3 p){return fb(p*1.7+vec3(2.*vn1(p*1.1)));}
 `;
   // kd: 0 cortex, 1 white matter, 2 cerebellar cortex, 3 cerebellar white matter, 4 brainstem, 5 deep gray, 6 CSF, 7 clot, 8 swelling, 9 other lesion
   const FRAG = `uniform vec3 col;uniform float grain;uniform float kd;uniform vec3 gm;uniform vec3 wm;varying vec3 vW;` + COMMON + `
+/* the real inside: gray matter, white matter and fluid of the scan at this very point, sampled where the tissue was before the mass effect moved it */
+vec3 scanCol(vec3 p,float hole,out float fl,out vec3 g){vec3 ps=p;if(dspOn>.5){ps=p-dsp(p);ps=p-dsp(ps);}
+ float v=volAt(ps),t=smoothstep(.70,.92,v);fl=1.-smoothstep(.16,.34,v);if(hole>.5)fl=1.;
+ vec3 c=mix(vec3(.90,.72,.75),vec3(.63,.39,.45),t); /* pink-white matter, pink-gray cortex, as a fresh slice under the lamp */ float f=fib(p,vec3(sign(p.x)*.9,.3,-.2),17.);c*=mix(.86+.26*f,.93+.14*fb(p*5.),t);
+ vec2 d=dots(p,2.2);c=mix(c,c*vec3(.86,.58,.62),d.y*.35*(1.-t));c=mix(c,vec3(.45,.04,.08),d.x*.7);
+ vec3 csf=hole>.5?vec3(.09,.06,.08)+vec3(.03,.05,.08)*fb(p*3.):vec3(.19,.07,.09)+vec3(.06,.03,.03)*fb(p*4.); /* a ventricle is a dark hole; a sulcus a dark wet cleft with the pia in it */ c=mix(c,csf,fl);
+ g=GRAD(volAt,ps,.08)*.04*(1.-fl*.5)+GRAD(hs,p,.05)*.02;return c;}
+float scanGray(vec3 p,float hole){vec3 ps=p;if(dspOn>.5){ps=p-dsp(p);ps=p-dsp(ps);}float v=volAt(ps),t=smoothstep(.70,.92,v),fl=1.-smoothstep(.16,.34,v);if(hole>.5)fl=1.;return mix(mix(gLev.y,gLev.z,t),gLev.x,fl);}
 void main(){vec3 p=vW,c=col;if(realK<.5){gl_FragColor=vec4(c*(1.-grain+grain*2.*fb(p*4.)),1.);return;}
+ if(volOn>.5&&kd<6.5){float fl;vec3 g;if(imgK>.5){float gr=scanGray(p,kd>5.5?1.:0.);gl_FragColor=vec4(vec3(gr*(1.-grain+grain*2.*fb(p*4.))),1.);return;}
+  c=scanCol(p,kd>5.5?1.:0.,fl,g);gl_FragColor=vec4(wet(c,p,g,mix(.24,.55,fl)),1.);return;}
+ if(volOn>.5&&kd>7.5&&kd<8.5){ /* swollen brain: the same tissue, paler, its gray and white less distinct, the clefts pressed shut */ float fl;vec3 g;c=scanCol(p,0.,fl,g);c=mix(c,vec3(.93,.82,.80),.45);c=mix(c,vec3(.80,.70,.70),fl*.6);gl_FragColor=vec4(wet(c,p,g*.5,.42),1.);return;}
  vec3 g=GRAD(hs,p,.05);float gl=.2,bump=.05;
  if(kd<.5){c*=.93+.16*fb(p*5.);c=mix(c,c*vec3(1.08,.9,.92),vn1(p*9.)*.35);vec2 d=dots(p,2.6);c=mix(c,vec3(.42,.05,.09),d.x*.6);gl=.26;}
  else if(kd<1.5){float f=fib(p,vec3(sign(p.x)*.9,.3,-.2),17.);c*=.84+.3*f;c=mix(c,c*vec3(.93,.82,.85),smoothstep(.4,.8,fb(p*1.1))*.6);vec2 d=dots(p,1.9);c=mix(c,c*vec3(.86,.58,.62),d.y*.45);c=mix(c,vec3(.45,.04,.08),d.x*.85);gl=.2;bump=.04;}
@@ -39,15 +57,46 @@ void main(){vec3 p=vW,c=col;if(realK<.5){gl_FragColor=vec4(c*(1.-grain+grain*2.*
  else if(kd<6.5){c*=.86+.25*fb(p*.9);bump=.015;gl=.5;}
  else if(kd<7.5){float k=hc(p),b=sin(k*24.);c=mix(vec3(.17,.008,.018),vec3(.42,.02,.035),smoothstep(.25,.75,k));c=mix(c,vec3(.27,.01,.025),smoothstep(.2,.9,b)*.55);c=mix(c,vec3(.6,.09,.08),smoothstep(.72,.9,vn1(p*5.))*.3);g=GRAD(hc,p,.05);bump=.1;gl=.75;}
  else if(kd<8.5){float k=fb(p*2.2);c=mix(vec3(.84,.66,.56),vec3(.88,.68,.70),k);c*=.86+.22*fib(p,vec3(sign(p.x)*.9,.3,-.2),17.);bump=.03;gl=.42;}
- else{float k=fb(p*2.6);c*=.72+.55*k;c=mix(c,vec3(.8,.66,.42)*.8,smoothstep(.62,.8,vn1(p*2.3+5.))*.45);vec2 d=dots(p,3.);c=mix(c,vec3(.45,.02,.05),d.x*.8);bump=.09;gl=.4;}
+ else{ /* a tumor, an abscess, a metastasis: gray-tan flesh with bleeding spots and yellow dead patches, tinted by the part's own color */ float k=fb(p*2.6),k2=vn1(p*5.3+3.),k3=vn1(p*9.+7.);vec3 b=mix(vec3(.60,.47,.42),vec3(.76,.62,.52),k);b=mix(b,c,.3);
+  b=mix(b,vec3(.36,.07,.08),smoothstep(.62,.78,k2)*.8);b=mix(b,vec3(.82,.72,.42),smoothstep(.66,.80,k3)*.6);vec2 d=dots(p,3.);c=mix(b,vec3(.45,.02,.05),d.x*.8);bump=.09;gl=.4;}
  gl_FragColor=vec4(wet(c,p,g*bump,gl),1.);}`;
   const kind = (rank, hex) => { if (rank === 10) return 0; if (rank === 11) return 1; if (rank === 12) return 2; if (rank === 13) return 3; if (rank === 8) return 4; if (rank === 20) return 5; if (rank === 30) return 6;
     if (rank >= 40 || rank === 6 || rank === 7) { if (hex === SECCOL.edema) return 8; const r = hex >> 16 & 255, g = hex >> 8 & 255, b = hex & 255; return r < 190 && r > 1.7 * Math.max(g, b) ? 7 : 9; } return 5; };
   const nrm = {value: new THREE.Vector3(0, 0, 1)}, gm = {value: new THREE.Color(SECCOL.gm)}, wm = {value: new THREE.Color(SECCOL.wm)};
+  // The real inside: a 7 Tesla scan of a human brain (OpenNeuro ds002179, CC0), fitted to this model and packed into brainin.webp by
+  // tools/brain/inside.py. Loaded once the page is up, or at the first cut. Until then the faces are painted as before.
+  const vol = {value: null}, volOn = {value: 0}, imgK = {value: 0}, gLev = {value: new THREE.Vector3(36, 116, 142).multiplyScalar(1 / 255)};
+  const VOLW = 2400, VOLH = 2160;
+  // The mass effect: the brain of a case is pushed by DF() (midline shift, swelling, a herniating uncus, a lesion mass). The cut faces sample the scan
+  // where the tissue came from, so the ventricles and nuclei on the face move with the model. DF is tabulated on a coarse grid whenever it changes.
+  const DSPN = [16, 20, 20], DSPD = [14.8 / 15, 17.8 / 19, 18.8 / 19], DSPA = new Uint8Array(320 * 20 * 4);
+  const dspT = {value: new THREE.DataTexture(DSPA, 320, 20, THREE.RGBAFormat, THREE.UnsignedByteType)}, dspOn = {value: 0};
+  { const t = dspT.value; t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; t.flipY = false; t.needsUpdate = true; }
+  const dspPart = (x, y, z) => (y < -3.0 && Math.abs(x) < 1.8 && z > -2.8 && z < 1.4) ? 1 : (y < -3.3 && z < -1.6) ? 2 : 0;   // brainstem, cerebellum, cerebrum
+  function dspFill() { let any = false;
+    for (let k = 0; k < 20; k++) for (let j = 0; j < 20; j++) for (let i = 0; i < 16; i++) { const x = -7.4 + i * DSPD[0], y = -11.6 + j * DSPD[1], z = -10 + k * DSPD[2]; const d = DF(x, y, z, dspPart(x, y, z), x < 0 ? -1 : 1), o = ((k * 16 + i) + j * 320) * 4;
+      for (let c = 0; c < 3; c++) { const v = Math.round(127.5 + d[c] * 51); DSPA[o + c] = v < 0 ? 0 : v > 255 ? 255 : v; if (Math.abs(d[c]) > 5e-3) any = true; } DSPA[o + 3] = 255; }
+    dspT.value.needsUpdate = true; dspOn.value = any ? 1 : 0; }
+  const DSPP = [[2, 0, 0], [-2, 0, 0], [1.5, -4.2, 1.4], [-1.5, -4.2, 1.4], [0, -7, -3], [2.5, 1, -3], [0, -4.5, -0.5]]; let dspSig = '', dspT0 = 0;
+  function dspCheck(now) { if (now - dspT0 < 150 || typeof DF !== 'function') return; dspT0 = now; let sig = '';
+    for (const q of DSPP) { const d = DF(q[0], q[1], q[2], dspPart(q[0], q[1], q[2]), q[0] < 0 ? -1 : 1); sig += (d[0] * 50 | 0) + ',' + (d[1] * 50 | 0) + ',' + (d[2] * 50 | 0) + ';'; }
+    if (typeof LM !== 'undefined' && LM.length && !LMOFF) for (const L of LM) sig += L.x.toFixed(1) + L.y.toFixed(1) + L.z.toFixed(1) + (+L.r).toFixed(2) + (+L.k).toFixed(2) + (L.lim == null ? '' : (+L.lim).toFixed(2)) + '|';
+    if (sig !== dspSig) { dspSig = sig; dspFill(); } } let volReq = false;
+  function loadVol() { if (volReq || !window.createImageBitmap || !window.fetch) return; volReq = true;
+    fetch('brainin.webp?v=1').then(r => { if (!r.ok) throw r.status; return r.blob(); }).then(b => createImageBitmap(b, {premultiplyAlpha: 'none', colorSpaceConversion: 'none'})).then(bm => {
+      const cv = document.createElement('canvas'); cv.width = VOLW; cv.height = VOLH; const cx = cv.getContext('2d', {willReadFrequently: true}); cx.drawImage(bm, 0, 0); if (bm.close) bm.close();
+      const d = cx.getImageData(0, 0, VOLW, VOLH).data, a = new Uint8Array(VOLW * VOLH); for (let i = 0, j = 0; i < a.length; i++, j += 4) a[i] = d[j];
+      const t = new THREE.DataTexture(a, VOLW, VOLH, THREE.LuminanceFormat, THREE.UnsignedByteType); t.magFilter = t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.flipY = false; t.needsUpdate = true;
+      vol.value = t; volOn.value = /[?&]inside=0/.test(location.search) ? 0 : 1; }).catch(e => { console.warn('brain inside', e); }); }
+  setTimeout(loadVol, 2500);
+  // the faces in CT, DWI or FLAIR gray (imgOn in the page): the scan's gray and white matter take the gray levels of IMGT
+  if (typeof imgOn === 'function' && typeof imgOff === 'function' && typeof IMGT !== 'undefined') { const _on = imgOn, _off = imgOff;
+    imgOn = function () { const r = _on.apply(this, arguments); try { const k = typeof imgIdx === 'function' ? imgIdx() : 0; gLev.value.set(IMGT.csf[k], IMGT.wm[k], IMGT.gm[k]).multiplyScalar(1 / 255); imgK.value = 1; } catch (e) {} return r; };
+    imgOff = function () { imgK.value = 0; return _off.apply(this, arguments); }; }
   const _sp = secPlane;
   secPlane = function (rank, hex, grain, mode) {
     const p = _sp(rank, hex, grain, mode), m = p.material; if (mode === 'mask') return p;
-    if (!m.uniforms.kd) { Object.assign(m.uniforms, {kd: {value: 0}, realK: on, nrm, gm, wm}); m.fragmentShader = FRAG; m.needsUpdate = true; }
+    if (!m.uniforms.kd) { Object.assign(m.uniforms, {kd: {value: 0}, realK: on, nrm, gm, wm, vol, volOn, imgK, gLev, dspT, dspOn}); m.fragmentShader = FRAG; m.needsUpdate = true; }
     m.uniforms.kd.value = kind(rank, hex); return p;
   };
   for (const [r, p] of SEC.planes) if (p.userData.mode !== 'mask' && p.material.uniforms) secPlane(r, p.material.uniforms.col.value.getHex(), p.material.uniforms.grain.value, p.userData.mode);
@@ -55,10 +104,12 @@ void main(){vec3 p=vW,c=col;if(realK<.5){gl_FragColor=vec4(c*(1.-grain+grain*2.*
   if (window.DEEPCUT) for (const o of [window.DEEPCUT.m1, window.DEEPCUT.m2]) { if (!o) continue; const m = o.material;
     Object.assign(m.uniforms, {realK: on, nrm}); m.vertexShader = m.vertexShader.replace('void main(){', 'varying vec3 vWc;void main(){vWc=(modelMatrix*vec4(position,1.0)).xyz;');
     m.fragmentShader = 'varying vec3 vWc;' + COMMON + m.fragmentShader.replace(/\}\s*$/, 'if(realK>.5){vec3 p=vWc,k=gl_FragColor.rgb;float fl=step(k.r,k.b*.95);vec3 g=GRAD(hs,p,.05);if(fl<.5){k*=.9+.13*fib(p,vec3(0.,-1.2,0.),19.)+.08*fb(p*7.);vec2 d=dots(p,2.2);k=mix(k,vec3(.45,.05,.09),d.x*.7);}else k*=.86+.25*fb(p);gl_FragColor.rgb=wet(k,p,g*(fl>.5?.015:.045),fl>.5?.5:.2);}}'); m.needsUpdate = true; }
-  (function sync() { nrm.value.copy(clipPlane.normal).negate(); requestAnimationFrame(sync); })();
+  (function sync(now) { nrm.value.copy(clipPlane.normal).negate(); if (SEC.on && !volReq) loadVol(); if (SEC.on && volOn.value > 0) dspCheck(now || performance.now());
+    requestAnimationFrame(sync); })();
+  if (typeof SECHM !== 'undefined' && SECHM.uniforms && !SECHM.uniforms.kd) { Object.assign(SECHM.uniforms, {kd: {value: 1}, realK: on, nrm, gm, wm, vol, volOn, imgK, gLev, dspT, dspOn}); SECHM.fragmentShader = FRAG; SECHM.needsUpdate = true; }
   // a cut exactly in the midline had no painted faces (flat pink). Move it 4 mm to the side, where gray and white matter,
   // the ventricle and the brainstem are all cut and painted.
-  { const _ac = applyCut; applyCut = function () { const el = document.getElementById('cutv'); if (on.value && CUT === 'sag' && el) { const x = +el.value * 7; if (Math.abs(x) < .64) el.value = (x < 0 ? -.66 : .66) / 7; } return _ac(); }; }
+  { const _ac = applyCut; applyCut = function () { const el = document.getElementById('cutv'); if (on.value && !(volOn.value > 0) && CUT === 'sag' && el) { const x = +el.value * 7; if (Math.abs(x) < .64) el.value = (x < 0 ? -.66 : .66) / 7; } return _ac(); }; }
   // Behind the faces: a dark sheet over the whole outline of the cut, so the gaps between the parts (the fissure between the
   // hemispheres, the cisterns around the brainstem) read as empty CSF space and never show the inside of the model behind.
   const BK = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({color: 0x0a0e13 /* the scene background: a brown-black block read as a solid part */, side: THREE.DoubleSide, depthWrite: false /* with depth it hid the cut face of an epidural clot lying in a dent of the brain */}));
@@ -84,7 +135,7 @@ void main(){vec3 p=vW,c=col;if(realK<.5){gl_FragColor=vec4(c*(1.-grain+grain*2.*
   // the cut it blacked those out as straight-edged wedges and blocks. Seen from the side it has to stay, close to the cut:
   // further back it would cover the outer surface beyond the far edge.
   const bkV = new THREE.Vector3(), BKS = {d: 2.5, k: 0};
-  (function bl() { let a = SEC.on && secActive() && on.value > 0;
+  (function bl() { let a = SEC.on && secActive() && on.value > 0; if (a && (CUT === 'wedge' || (CUT === 'sag' && Math.abs(clipPlane.constant) < .9))) a = false; /* a cut in the midline: the inner side of the other half shows through the gaps, not a black sheet */
     if (a) { try { const f = Math.abs(camera.getWorldDirection(bkV).dot(clipPlane.normal)), t = Math.min(1, Math.max(0, (f - .985) / .013)); BKS.k = t * t * (3 - 2 * t); if (BKS.k > .97) a = false; else { backing(); BK.position.copy(clipPlane.normal).multiplyScalar(BKS.k * BKS.d); } } catch (e) { a = false; } }
     BK.visible = a; requestAnimationFrame(bl); })();
   if (typeof renderSlice === 'function') { const _rs = renderSlice; renderSlice = function () { const a = BK.visible; BK.visible = false; try { return _rs.apply(this, arguments); } finally { BK.visible = a; } }; }
@@ -144,5 +195,5 @@ void main(){if(texture2D(map,vU).r<.5)discard;vec3 p=vW,c=col;if(mixK>.5){float 
   }
   (function sl() { let a = false; if (window.BLEED && BLEED.gap && BLEED.gap.children[0]) BLEED.gap.children[0].visible = !(SEC.on && secActive()); if (SEC.on && secActive()) { try { SF.aoc = SF.aoc && !!(SC && SC.kind === 'hern'); a = mixFace() || sdhFace() || edhFace(); SF.mesh.material.uniforms.mixK.value = window.MIX && MIX.isMix(SC) || SF.aoc && (PM.sdhL.visible || PM.sdhR.visible) ? 1 : 0; } catch (e) { a = false; if (window.__s3dbg) window.__s3dbg.push('sdhFace ' + e); } } SF.mesh.visible = a; requestAnimationFrame(sl); })();
   if (typeof renderSlice === 'function') { const _rs = renderSlice; renderSlice = function () { const a = SF.mesh.visible; SF.mesh.visible = false; try { return _rs.apply(this, arguments); } finally { SF.mesh.visible = a; } }; }
-  window.CUTREAL = {on() {}, set, sdh: true, back: BKS};
+  window.CUTREAL = {on() {}, set, sdh: true, back: BKS, volOn, loadVol};
 })();

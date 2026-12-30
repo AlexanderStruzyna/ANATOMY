@@ -4,6 +4,7 @@
 import { env, waitUntil } from 'cloudflare:workers';
 import { auth, keyed } from './auth.js';
 import { classes, isStaff, FOR_ME, leaveGroups } from './classes.js';
+import { posttest } from './posttest.js';
 
 // Exact addresses that need no sign-in. Keep this a list of exact names, never a "starts with" test.
 const OPEN = new Set([
@@ -65,6 +66,7 @@ async function handle(request) {
   if (path === '/' && !url.search && /^(none|same-site|cross-site)$/.test(request.headers.get('sec-fetch-site')) && request.headers.get('cache-control') !== 'max-age=0') {   // max-age=0: a reload
     const h = await home(me); if (h !== '/') return go(h);
   }
+  if (path.startsWith('/posttest/')) return say('Not found.', 404);   // the question bank with its answers: only src/posttest.js reads it
   if (/^\/welcome\/account(\.html)?\/?$/.test(path)) return go('/welcome/organization');   // the old name of that page
   if (/^\/welcome\/(admin|people)(\.html)?\/?$/.test(path) && (me.role !== 'admin' || path.includes('people'))) return go(me.role === 'admin' ? '/welcome/admin' : '/welcome/organization');
   if (/^\/welcome\/(results|builder|students)(\.html)?\/?$/.test(path) && !await isStaff(me)) return go('/welcome/classes');
@@ -243,7 +245,7 @@ async function api(request, url, path) {
     }
     case 'PUT /api/progress': return save(me, body);
   }
-  const cls = await classes(route, me, body, url);
+  const cls = await posttest(route, me, body, url) || await classes(route, me, body, url);
   if (cls) return cls;
   if (/ \/api\/(people|orgs)$/.test(route)) {
     if (me.role !== 'admin') return say('Only admins can do this.', 403);
@@ -349,6 +351,7 @@ async function removeOrg({ id }) {
     env.DB.prepare(`DELETE FROM groupmember WHERE groupId IN (SELECT id FROM classgroup WHERE orgId = ?1) AND ${none}`).bind(id),
     env.DB.prepare(`DELETE FROM classgroup WHERE orgId = ?1 AND ${none}`).bind(id),
     env.DB.prepare('DELETE FROM stepwork WHERE moduleId IN (SELECT id FROM module WHERE orgId = ?1) AND NOT EXISTS (SELECT 1 FROM user WHERE orgId = ?1)').bind(id),
+    env.DB.prepare('DELETE FROM posttest WHERE moduleId IN (SELECT id FROM module WHERE orgId = ?1) AND NOT EXISTS (SELECT 1 FROM user WHERE orgId = ?1)').bind(id),
     env.DB.prepare('DELETE FROM module WHERE orgId = ?1 AND NOT EXISTS (SELECT 1 FROM user WHERE orgId = ?1)').bind(id),
     env.DB.prepare('DELETE FROM organization WHERE id = ?1 AND NOT EXISTS (SELECT 1 FROM user WHERE orgId = ?1)').bind(id),
   ]);
@@ -377,6 +380,7 @@ async function remove(id) {
     ...leaveGroups(id),
     env.DB.prepare('DELETE FROM progress WHERE userId = ?').bind(id),
     env.DB.prepare('DELETE FROM stepwork WHERE userId = ?').bind(id),
+    env.DB.prepare('DELETE FROM posttest WHERE userId = ?').bind(id),
     env.DB.prepare('DELETE FROM session WHERE userId = ?').bind(id),
     env.DB.prepare('DELETE FROM account WHERE userId = ?').bind(id),
     env.DB.prepare('DELETE FROM verification WHERE identifier = ?').bind('sign-in-otp-' + u.email),

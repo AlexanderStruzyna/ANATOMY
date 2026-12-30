@@ -2,8 +2,8 @@
 // dura, roots, ganglia, plexuses and nerves as tubes from nerves.json, colours the skin by dermatome / cutaneous nerve /
 // deficit, colours muscles by root or weakness, and animates nerve impulses travelling along the real paths.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=800';
-import {crown} from './twigs.js?v=800';
+import {OrbitControls} from './OrbitControls.js?v=802';
+import {crown} from './twigs.js?v=802';
 export {THREE};
 
 export const S = {parts:[], byId:{}, meshes:[], nerves:{}, nerveList:[], cord:null, layer:{}, listeners:{}, skin:null, meta:null, N:null,
@@ -93,7 +93,7 @@ export const STATE_COL = {ok:null, hl:[0.25, 0.95, 1.0], les:[1.0, 0.16, 0.12], 
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=800').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=802').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
@@ -120,16 +120,16 @@ function resize() {
 
 // ---------------- loading ----------------
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=800')).json(); S.meta = meta;
+  const meta = await (await fetch('meta.json?v=802')).json(); S.meta = meta;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=800')).unpackMesh('ns.mpk?v=3', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=802')).unpackMesh('ns.mpk?v=4', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
-    try { res = await fetch('ns.bin?v=800'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
+    try { res = await fetch('ns.bin?v=802'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
     if (!res) {   // the same pack as text, for hosts that cannot serve .mpk or .bin files
-      onProgress(0.2); const b64 = (await import('./nsbin.js?v=2')).default; onProgress(0.6);
-      buf = await (await import('./meshpack.js?v=800')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+      onProgress(0.2); const b64 = (await import('./nsbin.js?v=3')).default; onProgress(0.6);
+      buf = await (await import('./meshpack.js?v=802')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
       if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
     }
     const total = res && +res.headers.get('content-length') || 10694128;
@@ -153,7 +153,7 @@ export async function load(onProgress) {
     S.parts.push(part); S.byId[p.id] = part;
   }
   build();
-  const N = await (await fetch('nerves.json?v=800')).json(); S.N = N;
+  const N = await (await fetch('nerves.json?v=802')).json(); S.N = N;
   buildNerves(N); onProgress(1);
   applyLayers(); emit('loaded');
   import('../teeth3d.js?v=1').then(m => m.teeth(THREE)).then(L => {     // the jaws of the pack are empty
@@ -165,7 +165,7 @@ export async function load(onProgress) {
 }
 // which part of every muscle is tendon: the muscles are the same meshes, in the same order, as in the bones simulator
 async function tendons() {
-  const {default:b64} = await import('../musculoskeletal/tendon.js?v=646');
+  const {default:b64} = await import('../musculoskeletal/tendon.js?v=801');
   const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
   const w = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   let o = 0;

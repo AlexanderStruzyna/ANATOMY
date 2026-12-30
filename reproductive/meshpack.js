@@ -202,6 +202,7 @@ export async function unpackMesh(url, onProgress, expectLen) {
   if (typeof DecompressionStream === 'undefined' || typeof WebAssembly === 'undefined') return null;
   // weak signal: if no data arrives for 20 s the download is restarted (twice at most) instead of hanging forever
   let src = null;
+  if (typeof url !== 'string') src = new Uint8Array(await new Response(new Blob([url]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());      // the bytes themselves instead of an address
   for (let attempt = 0; attempt < 3 && !src; attempt++) {
     const ac = typeof AbortController !== 'undefined' ? new AbortController() : null; let timer = 0;
     const arm = () => { clearTimeout(timer); if (ac) timer = setTimeout(() => ac.abort(), 20000); };
@@ -226,7 +227,7 @@ export async function unpackMesh(url, onProgress, expectLen) {
   const out = new Uint8Array(len), dv = new DataView(out.buffer); let off = 0;
   const blob = (l) => { const b = src.subarray(p, p + l); p += (l + 3) & ~3; return b; };
   for (let k = 0; k < n; k++) {
-    const v = u32(), t = u32(), a = u32(), w = u32(), drop = u32(), lI = u32(), lV = u32(), lP = u32(), lR = u32(), lA = u32();
+    const v = u32(), t = u32(), a_ = u32(), a = a_ & 255, w = u32(), drop = u32(), lI = u32(), lV = u32(), lP = u32(), lR = u32(), lA = u32();
     let lo = null, sc = null;   // layout 3: float32 positions quantised to 16 bits over the part's box
     if (layout === 3) { lo = [H.getFloat32(p, true), H.getFloat32(p + 4, true), H.getFloat32(p + 8, true)]; sc = [H.getFloat32(p + 12, true), H.getFloat32(p + 16, true), H.getFloat32(p + 20, true)]; p += 24; }
     const bI = blob(lI), bV = blob(lV), bP = blob(lP), bR = blob(lR), bA = blob(lA);
@@ -254,7 +255,10 @@ export async function unpackMesh(url, onProgress, expectLen) {
       else { dv.setUint16(off, x, true); dv.setUint16(off + 2, y, true); dv.setUint16(off + 4, z, true); off += 6; }
     }
     if (layout === 2) off = (off + 3) & ~3;
-    if (a) { out.set(bA, off); off += v * a; if (layout === 1 && off % 2) off++; if (layout === 2) off = (off + 3) & ~3; }
+    if (a) {
+      if (a_ > 255) { const s = (a + 3) & ~3, x = new Uint8Array(v * s); MeshoptDecoder.decodeVertexBuffer(x, v, s, bA); for (let i = 0; i < v; i++) { const o = off + order[i] * a; for (let j = 0; j < a; j++) out[o + j] = x[i * s + j]; } }
+      else out.set(bA, off);
+      off += v * a; if (layout === 1 && off % 2) off++; if (layout === 2) off = (off + 3) & ~3; }
   }
   if (off !== len) throw new Error('mesh pack layout mismatch ' + off + ' != ' + len);
   if (onProgress) onProgress(1);

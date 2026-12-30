@@ -32,7 +32,9 @@
     await unpack(HERE + 'scans/base.bin?v=' + V);
     RS.ready = true; window.dispatchEvent(new Event('realscan'));
   })().catch(e => { started = null; console.warn('real scans not loaded', e); }));
-  const idle = () => setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 200)))(() => RS.load(), {timeout: 4000}), 2500);
+  // fetched when a case or a test picture first needs it (RS.walk, RS.show, RS.get, crosslink.js when a case opens), else 15 s after the page
+  // is up and idle: 0.5 MB that every simulator fetched 2.5 s after its start, before its own first pictures were done
+  const idle = () => setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 200)))(() => RS.load(), {timeout: 8000}), 15000);
   if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
 
   // ------------------------------------------------------------ putting a finding into a slice

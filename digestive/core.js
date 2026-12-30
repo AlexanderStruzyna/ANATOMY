@@ -5,6 +5,7 @@
 import {closer} from '../fitview.js?v=1';
 import * as THREE from './three.module.min.js';
 import * as H3 from '../heart3d.js?v=4';
+import * as VK from '../vesselkit.js?v=1';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
 let GLOW = null;
@@ -18,7 +19,7 @@ function regionGeo(g, part, rid) {   // only the faces of one gut region (e.g. s
   RGEO.set(key, s); return s;
 }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=800';
+import {OrbitControls} from './OrbitControls.js?v=802';
 export {THREE};
 
 export const S = {hidden:new Set(), parts:[], meta:null, lm:{}, regions:[], layer:{}, listeners:{}, see:2, t:0, peri:0.6, fx:[], org:{}, hl:[], drawn:[], lesions:[], dev:{}, labels:[], segMode:false, cut:null};
@@ -177,6 +178,8 @@ function mats() {
   MAT.lung = new THREE.MeshPhysicalMaterial({color:0xc67c7c, roughness:0.6, transparent:true, opacity:0.18, depthWrite:false, side:THREE.DoubleSide});
   MAT.art = new THREE.MeshPhysicalMaterial({color:0xb0201a, roughness:0.32, clearcoat:0.7});
   MAT.vein = new THREE.MeshPhysicalMaterial({color:0x3c4f9c, roughness:0.35, clearcoat:0.6});
+  MAT.pa = new THREE.MeshPhysicalMaterial({color:0x4f4a96, roughness:0.35, clearcoat:0.6});     // pulmonary trunk and arteries: blue blood
+  MAT.pv = new THREE.MeshPhysicalMaterial({color:0xb04a46, roughness:0.35, clearcoat:0.6});     // pulmonary veins: red blood
   MAT.portal = new THREE.MeshPhysicalMaterial({color:0x7d4a96, roughness:0.35, clearcoat:0.6});
   MAT.bile = new THREE.MeshPhysicalMaterial({color:0x6fa23a, roughness:0.35, clearcoat:0.7});
   MAT.pduct = new THREE.MeshPhysicalMaterial({color:0xf2d27a, roughness:0.35, clearcoat:0.6});
@@ -212,7 +215,7 @@ const SEGCOL = [[0, 0, 0], [0.95, 0.45, 0.25], [0.2, 0.6, 0.95], [0.4, 0.85, 0.9
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=800').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=802').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -249,16 +252,16 @@ function resize() {
 
 // ---------------- loading ----------------
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=4')).json(); S.meta = meta; S.lm = meta.lm; S.regions = meta.regions;
+  const [meta, vkt] = await Promise.all([fetch('meta.json?v=5').then(r => r.json()), VK.tree('../vascular/')]); VKT = vkt; S.meta = meta; S.lm = meta.lm; S.regions = meta.regions;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=800')).unpackMesh('gi.mpk?v=6', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=802')).unpackMesh('gi.mpk?v=8', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
-    try { res = await fetch('gi.bin?v=3'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
+    try { res = await fetch('gi.bin?v=5'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
     if (!res) {   // the same pack as text, for hosts that cannot serve .mpk or .bin files
-      onProgress(0.2); const b64 = (await import('./gibin.js?v=2')).default; onProgress(0.6);
-      buf = await (await import('./meshpack.js?v=800')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+      onProgress(0.2); const b64 = (await import('./gibin.js?v=4')).default; onProgress(0.6);
+      buf = await (await import('./meshpack.js?v=802')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
       if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
     }
     const total = res && +res.headers.get('content-length') || 3600000;
@@ -279,10 +282,11 @@ export async function load(onProgress) {
     g.computeVertexNormals(); g.computeBoundingBox(); if (p.c === 'heart') { H3.dress(THREE, g, attr, p.a); attr = null; }
     S.parts.push({...p, geo:g, attr});
   }
+  if (VKT) S.parts = S.parts.filter(p => !VTREE.hide.has(p.id));     // the model's stubs of the celiac, hepatic, gastric, splenic and mesenteric vessels: the tree draws them whole
   computeAU(); splitSmallBowel(); buildBody(); buildDrawn(); regionCentres(); onProgress(1);
   applyLayers(); emit('loaded');
 }
-const LAYER_OF = {skin:'skin', eye:'mouth', bone:'bone', cart:'bone', tooth:'mouth', mouthm:'mouth', wall:'wall', floor:'wall', diaph:'chest', heart:'chest', lung:'chest', gut:'gut', liver:'liver', gb:'liver',
+const LAYER_OF = {skin:'skin', eye:'mouth', bone:'bone', cart:'bone', tooth:'mouth', mouthm:'mouth', wall:'wall', floor:'wall', diaph:'chest', heart:'chest', lung:'chest', pa:'chest', pv:'chest', gut:'gut', liver:'liver', gb:'liver',
   panc:'panc', pduct:'panc', spleen:'panc', kid:'kid', adr:'kid', blad:'kid', art:'art', vein:'vein', portal:'portal', perit:'perit'};
 function buildBody() {
   for (const p of S.parts) {
@@ -371,6 +375,120 @@ function regionCentres() {   // centre and size of every gut, liver and pancreas
 export function boxOf(obj) { const b = new THREE.Box3().setFromObject(obj); return {lo:b.min.toArray(), hi:b.max.toArray(), c:b.getCenter(new THREE.Vector3()).toArray()}; }
 export function drawnByKey(key) { return D.filter(m => m.userData.key === key); }
 
+// ---------------- the vessels of the gut: the tree of the vessels simulator (vesselkit.js) ----------------
+// what each vessel of the tree is called here: the cases, the "what feeds what" list (TRUNK) and the labels know these names
+let VKT = null;
+const VNAME = {celiac:'Celiac trunk', cha:'Common hepatic artery', pha:'Proper hepatic artery', rha:'Right hepatic artery', lha:'Left hepatic artery', cyst:'Cystic artery', gda:'Gastroduodenal artery',
+  rgea:'Gastroepiploic arcade (right and left)', lgea:'Gastroepiploic arcade (right and left)', lga:'Left gastric artery', lga2:'Lesser curvature arcade (left and right gastric)', rgast:'Lesser curvature arcade (left and right gastric)',
+  sgas:'Short gastric arteries', spa:'Splenic artery', spda:'Superior pancreaticoduodenal arteries', dpan:'Dorsal and great pancreatic arteries', sma:'Superior mesenteric artery', sma2:'Superior mesenteric artery',
+  ipda:'Inferior pancreaticoduodenal artery', mcol:'Middle colic artery', rcol:'Right colic artery', icol:'Ileocolic artery', appa:'Appendicular artery', jeja0:'Jejunal arteries', jeja1:'Jejunal arteries', jeja2:'Jejunal arteries', jeja3:'Jejunal arteries',
+  ilea0:'Ileal arteries', ilea1:'Ileal arteries', ilea2:'Ileal arteries', ima:'Inferior mesenteric artery', lcol:'Left colic artery', sigma:'Sigmoid arteries', sra:'Superior rectal artery',
+  portal:'Portal vein', rpv:'Right portal vein', lpv:'Left portal vein', smv:'Superior mesenteric vein', smv2:'Superior mesenteric vein', ileocv:'Ileocolic vein', mcv_col:'Middle colic vein', splv:'Splenic vein', imv:'Inferior mesenteric vein',
+  cca_R:'Right common carotid artery', cca_L:'Left common carotid artery', sub_R:'Right subclavian artery', sub_L:'Left subclavian artery', ij_R:'Right internal jugular vein', ij_L:'Left internal jugular vein',
+  srv:'Superior rectal vein', lgv:'Left gastric (coronary) vein', rgv:'Right gastric vein', lgev:'Left gastroepiploic vein', rgev:'Right gastroepiploic vein', sgv:'Short gastric veins', rhv:'Right hepatic vein', mhv:'Middle hepatic vein', lhv:'Left hepatic vein'};
+// ghosts: the model's own aorta and vena cava place the roots; hidden: the model's stubs of the vessels the tree draws whole
+const VTREE = {draw:[...Object.keys(VNAME).filter(k => !/^(jeja|ilea)\d/.test(k)), 'cca_R', 'cca_L', 'sub_R', 'sub_L', 'ij_R', 'ij_L'], ghosts:['desc', 'ivc', 'asc', 'arch', 'bct', 'svc', 'bcv_R', 'bcv_L'], hide:new Set(['FMA50737', 'FMA14771', 'FMA14768', 'FMA14773', 'FMA14749', 'FMA14750', 'FMA14331', 'FMA14332'])};
+// the arteries of the small bowel like real ones: from the superior mesenteric artery a feeding artery to every second loop; at the loop it forks into an
+// arcade that runs along the mesenteric border of the loop and sends straight vessels (vasa recta) into the wall; a vein runs back beside every feeding artery
+function bowelArcades(L) {
+  const own = [], A = VKT.sma2, Vn = VKT.smv2; if (!A || !Vn || !L.cl_jej || !L.cl_ile) return own;
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add = (a, b, f = 1) => [a[0] + b[0] * f, a[1] + b[1] * f, a[2] + b[2] * f], unit = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  const along = (pts, u) => { const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(...sub(pts[i], pts[i - 1]))); const w = u * cum[cum.length - 1]; let i = 1; while (i < pts.length - 1 && cum[i] < w) i++; const t = (w - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1); return add(pts[i - 1], sub(pts[i], pts[i - 1]), t); };
+  const feed = (lines, a0, a1, name, tag) => {
+    const idx = lines.map((_, k) => k).filter(k => k % 2 === 0 && lines[k].length >= 3);
+    idx.forEach((k, j) => {
+      const cl = lines[k], u = a0 + (a1 - a0) * j / Math.max(1, idx.length - 1), o = along(A.pts, u), ov = along(Vn.pts, u);
+      const mid = Math.floor(cl.length / 2), d = unit(sub(o, cl[mid]));          // toward the root of the mesentery
+      const arc = cl.map(p => add(p, d, 2.0)), hub = arc[mid], key = tag + k;   // the arcade lies 2 cm inside the loop's wall, in the mesentery
+      const side = unit([-d[2], 0, d[0]]);   // across the mesentery: the vein runs beside the artery
+      own.push({k:'fa' + key, n:name, key:name, kind:'a', pts:[o, add(add(o, sub(hub, o), 0.5), side, 0.4), hub], r:0.15, parent:'sma2', dir:'out', layer:'art'});
+      own.push({k:'fv' + key, n:name.replace('arteries', 'veins'), key:name.replace('arteries', 'veins'), kind:'p', pts:[add(hub, side, 0.45), add(add(ov, sub(hub, ov), 0.5), side, 0.85), ov], r:0.17, parent:'smv2', dir:'in', layer:'portal'});
+      for (const [h, s] of [[arc.slice(0, mid + 1).reverse(), 'a'], [arc.slice(mid), 'b']]) {
+        if (h.length < 2) continue;
+        own.push({k:'ar' + key + s, n:name + ' (arcade)', key:name, kind:'a', pts:h, r:0.085, parent:'fa' + key, dir:'out', layer:'art'});
+        for (let i = 1; i < h.length; i += 2) own.push({k:'vr' + key + s + i, n:name + ' (vasa recta)', key:name, kind:'a', pts:[h[i], add(h[i], d, -1.2)], r:0.045, parent:'ar' + key + s, dir:'out', e:2, layer:'art'});
+      }
+    });
+  };
+  feed(L.cl_jej, 0.08, 0.45, 'Jejunal arteries', 'j'); feed(L.cl_ile, 0.4, 0.92, 'Ileal arteries', 'i');
+  return own;
+}
+function buildVesselTree(own) {
+  const t0 = performance.now(); let out;
+  try { out = VK.build(THREE, VKT, {own:own.concat(bowelArcades(S.lm)), draw:VTREE.draw, ghosts:VTREE.ghosts, bold:r => r * (1 + 0.6 * clamp((0.36 - r) / 0.3, 0, 1))}); } catch (e) { console.warn('vessel tree', e); return false; }
+  S.vkMs = performance.now() - t0;
+  const groups = new Map();      // the pieces of the bowel arcades (v.key) become one mesh per name: fewer drawing calls
+  for (const {v, geo} of out) {
+    const layer = v.layer || (v.kind === 'a' ? 'art' : v.kind === 'p' ? 'portal' : 'vein');
+    if (v.key) { const G = groups.get(v.key) || {v, layer, geos:[]}; G.geos.push(geo); groups.set(v.key, G); continue; }
+    const m = new THREE.Mesh(geo, MAT[layer]); m.userData.key = VNAME[v.k] || v.name; m.userData.layer = layer; m.userData.ves = v; m.userData.full = v.name; put(m);
+  }
+  for (const [key, G] of groups) { const m = new THREE.Mesh(VK.merge(THREE, G.geos), MAT[G.layer]); m.userData.key = key; m.userData.layer = G.layer; m.userData.ves = G.v; m.userData.full = key; put(m); }
+  return true;
+}
+// the straight tubes of old, only when the tree cannot be had
+function buildVesselSticks(L, hil, gbn, gej, pyl, conf, pvr, lpvEnd, cp, cc) {
+  // ---- portal venous system ----
+  put(tubeMesh([conf, add3(conf, [-0.8, 1.4, -0.3]), add3(pvr, [0.8, -0.5, 0.1]), pvr], 0.55, MAT.portal, 'Portal vein', {layer:'portal'}));
+  put(tubeMesh([pvr, add3(pvr, [-2.4, 0.4, -0.3]), add3(V3(L.seg6).lerp(V3(L.seg7), 0.5), [2, 0, 0.8])], 0.38, MAT.portal, 'Right portal vein', {layer:'portal', taper:0.5}));
+  put(tubeMesh([pvr, add3(pvr, [1.8, 0.5, 0.3]), lpvEnd], 0.34, MAT.portal, 'Left portal vein', {layer:'portal', taper:0.7}));
+  // SMV tributaries in the mesentery and the IMV
+  const smvB = V3(L.smv_bot);
+  put(tubeMesh([smvB, add3(smvB, [-0.3, -3, 0.6]), add3(V3(L.ti), [1.2, 0.5, -0.6]), V3(L.icv)], 0.28, MAT.portal, 'Superior mesenteric vein', {layer:'portal', taper:0.6}));
+  put(tubeMesh([add3(V3(L.spv_r), [2.2, 0.2, -0.3]), add3(V3(L.dj), [0.8, 0.5, -1.4]), add3(V3(L.desc), [-1.4, 2, -0.5]), add3(V3(L.sig), [-1, 1.5, -1]), add3(V3(L.rs), [0, 0.3, 1])], 0.2, MAT.portal, 'Inferior mesenteric vein', {layer:'portal', taper:0.8}));
+  put(tubeMesh([add3(V3(L.rs), [0, 0.3, 1]), add3(V3(L.rec), [0, 0, 1.6])], 0.14, MAT.portal, 'Superior rectal vein', {layer:'portal'}));
+  // left gastric (coronary) vein: portal to oesophageal collaterals
+  put(tubeMesh([add3(conf, [0.3, 0.6, -0.1]), add3(V3(L.lesser), [-0.5, 0.2, -1.2]), add3(gej, [-0.2, -0.3, 0.6])], 0.16, MAT.portal, 'Left gastric (coronary) vein', {layer:'portal'}));
+  // paraumbilical vein: left portal vein along the ligamentum teres to the umbilicus
+  put(tubeMesh(S.lt, 0.07, MAT.portal, 'Paraumbilical veins', {layer:'portal'}));
+  // ---- hepatic veins ----
+  const top = V3(L.ivc_top), hv = add3(top, [0.2, -0.8, -0.1]);
+  put(tubeMesh([hv, add3(hv, [-2.5, -1, -0.6]), add3(V3(L.seg7).lerp(V3(L.seg6), 0.3), [1, 0, 0.6])], 0.42, MAT.vein, 'Right hepatic vein', {layer:'vein', taper:0.4}));
+  put(tubeMesh([hv, add3(hv, [-1.2, -1.4, 1.2]), V3(L.seg4).lerp(V3(L.seg5), 0.5)], 0.34, MAT.vein, 'Middle hepatic vein', {layer:'vein', taper:0.4}));
+  put(tubeMesh([hv, add3(hv, [1.8, -0.4, 1.0]), V3(L.seg2).lerp(V3(L.seg3), 0.3)], 0.3, MAT.vein, 'Left hepatic vein', {layer:'vein', taper:0.4}));
+  // ---- arteries of the gut ----
+  const chaE = V3(L.cha_top), ph_ = add3(hil, [0.6, -0.2, 0.9]);
+  put(tubeMesh([chaE, add3(chaE, [-1, 0, 0]), ph_], 0.18, MAT.art, 'Proper hepatic artery', {layer:'art'}));
+  put(tubeMesh([ph_, add3(ph_, [-2, 0.5, -0.2]), V3(L.seg5).lerp(V3(L.seg8), 0.5).lerp(hil, 0.45)], 0.13, MAT.art, 'Right hepatic artery', {layer:'art', taper:0.6}));
+  put(tubeMesh([ph_, add3(ph_, [1.5, 0.7, 0.3]), V3(L.seg3).lerp(V3(L.seg2), 0.5).lerp(hil, 0.4)], 0.12, MAT.art, 'Left hepatic artery', {layer:'art', taper:0.6}));
+  put(tubeMesh([add3(ph_, [-1.2, 0.3, -0.1]), add3(gbn, [-0.2, 0.2, 0.3]), V3(L.gb).lerp(V3(L.gb_fundus), 0.4)], 0.07, MAT.art, 'Cystic artery', {layer:'art'}));
+  const gda0 = add3(chaE, [-0.5, -0.1, 0]);
+  const gda = [gda0, add3(V3(L.d1), [0.2, -0.4, -1.0]), add3(V3(L.ph), [0.6, 0.6, 1.2])];
+  put(tubeMesh(gda, 0.12, MAT.art, 'Gastroduodenal artery', {layer:'art'}));
+  const gc = L.path_sto.map(V3);
+  const gcurve = gc.slice(2).reverse().map((p, i, a) => { const q = p.clone().lerp(V3(L.greater), 0.55); q.y -= 1.0; q.z += 0.6; return q; });
+  put(tubeMesh([gda[2], add3(V3(L.antrum), [0, -2.2, 1.2]), ...gcurve.slice(2, -1), add3(V3(L.fundus), [1.6, -2, 1])], 0.08, MAT.art, 'Gastroepiploic arcade (right and left)', {layer:'art'}));
+  put(tubeMesh([V3(L.lga_top), add3(gej, [-0.6, -0.6, 1]), add3(V3(L.lesser), [-0.3, 0, 0.9]), add3(V3(L.antrum), [-0.6, 1.6, 0.4]), add3(pyl, [0.2, 0.7, -0.2]), add3(chaE, [-1, 0, 0])], 0.09, MAT.art, 'Lesser curvature arcade (left and right gastric)', {layer:'art'}));
+  const spl = V3(L.spa_l); for (const [dy, dz] of [[1.5, 0.5], [3, 0], [4.2, 1]]) put(tubeMesh([spl, add3(spl, [-0.5, dy * 0.6, dz + 0.6]), add3(V3(L.fundus), [1.8, dy - 1.6, dz])], 0.05, MAT.art, 'Short gastric arteries', {layer:'art'}));
+  // SMA and branches
+  const sma = V3(L.sma_bot);
+  const smaT = [sma, add3(sma, [-0.4, -3, 1.0]), add3(sma, [-1.2, -7, 1.4]), add3(V3(L.ti), [1.4, 0.8, -0.2])];
+  put(tubeMesh(smaT, 0.26, MAT.art, 'Superior mesenteric artery', {layer:'art', taper:0.5}));
+  put(tubeMesh([add3(sma, [-0.1, 0.4, 0]), add3(V3(L.ph), [0.4, -1.2, -0.2]), add3(V3(L.d3), [0.2, 1, 0])], 0.06, MAT.art, 'Inferior pancreaticoduodenal artery', {layer:'art'}));
+  put(tubeMesh([add3(sma, [0, -0.3, 0.6]), add3(sma, [-0.6, -0.8, 3.2]), add3(V3(L.tc), [0, -0.8, -0.6])], 0.12, MAT.art, 'Middle colic artery', {layer:'art'}));
+  put(tubeMesh([add3(sma, [-0.5, -3.2, 1.1]), add3(V3(L.asc), [3.0, 0.8, 0.4]), add3(V3(L.asc), [1.2, 0.5, 0])], 0.1, MAT.art, 'Right colic artery', {layer:'art'}));
+  put(tubeMesh([add3(sma, [-1.2, -6.5, 1.4]), add3(V3(L.caecum), [2.4, 1.2, 0]), add3(V3(L.caecum), [0.8, 0.4, 0])], 0.1, MAT.art, 'Ileocolic artery', {layer:'art'}));
+  put(tubeMesh([add3(V3(L.caecum), [1.5, 0.6, 0]), V3(L.app).lerp(V3(L.app_tip), 0.3)], 0.04, MAT.art, 'Appendicular artery', {layer:'art'}));
+  const jp = L.path_jej, ip = L.path_ile;
+  // jejunal and ileal arteries: from the left side of the SMA (jejunal higher, ileal lower), arching through the mesentery to the
+  // mesenteric border of the real bowel loops (one per traced piece of the model), so each branch ends on the loop it feeds
+  const smaC = new THREE.CatmullRomCurve3(smaT);
+  const feed = (lines, a0, a1, key, every) => lines.forEach((ln, k) => { if (k % every) return; const t = V3(ln[Math.floor(ln.length / 2)]), o = smaC.getPointAt(a0 + (a1 - a0) * k / Math.max(1, lines.length - 1)).add(new THREE.Vector3(0.25, 0, 0));
+    const m = o.clone().lerp(t, 0.5); m.z += 0.6; put(tubeMesh([o, m, t], 0.05, MAT.art, key, {layer:'art'})); });
+  if (L.cl_jej) { feed(L.cl_jej, 0.08, 0.45, 'Jejunal arteries', 2); feed(L.cl_ile, 0.4, 0.92, 'Ileal arteries', 2); }
+  else {
+  for (let i = 1; i < jp.length; i += 3) put(tubeMesh([add3(sma, [-0.2, -1 - i * 0.12, 1]), V3(jp[i]).lerp(add3(sma, [0, -1 - i * 0.12, 1]), 0.45), V3(jp[i])], 0.05, MAT.art, 'Jejunal arteries', {layer:'art'}));
+  for (let i = 1; i < ip.length; i += 4) put(tubeMesh([add3(sma, [-0.8, -5 - i * 0.05, 1.3]), V3(ip[i]).lerp(add3(sma, [-0.8, -5, 1.3]), 0.45), V3(ip[i])], 0.05, MAT.art, 'Ileal arteries', {layer:'art'}));
+  }
+  // IMA and branches
+  const ima = V3(L.ima_bot);
+  put(tubeMesh([ima, add3(V3(L.desc), [-1.8, 3, -0.4]), add3(V3(L.desc), [-0.8, 2.5, 0])], 0.09, MAT.art, 'Left colic artery', {layer:'art'}));
+  put(tubeMesh([ima, add3(V3(L.sig), [-1.2, 1.5, -0.4]), add3(V3(L.sig), [0, 0.6, 0])], 0.08, MAT.art, 'Sigmoid arteries', {layer:'art'}));
+  put(tubeMesh([ima, add3(V3(L.rs), [0.2, 1.4, 1.4]), add3(V3(L.rec), [0, 1, 1.2])], 0.09, MAT.art, 'Superior rectal artery', {layer:'art'}));
+  // marginal artery of Drummond
+  put(tubeMesh(cp.slice(2, 24).map(p => p.clone().lerp(cc, 0.16)), 0.06, MAT.art, 'Marginal artery (of Drummond)', {layer:'art'}));
+}
+
 // ---------------- drawn structures ----------------
 const P = k => V3(S.lm[k]);
 const add3 = (a, b) => a.clone().add(V3(b));
@@ -442,70 +560,16 @@ function buildDrawn() {
   const cbd = [cj, add3(cj, [-0.15, -1.2, -0.5]), new THREE.Vector3(amp.x + 0.5, amp.y + 1.3, amp.z - 0.4), add3(amp, [0.3, 0.3, -0.1]), amp];
   put(tubeMesh(cbd, 0.24, MAT.bile, 'Common bile duct', {layer:'liver'}));
   S.cbd = cbd;
-  // ---- portal venous system ----
+  // ---- portal venous system, hepatic veins and the arteries of the gut ----
   const conf = new THREE.Vector3((L.smv_top[0] + L.spv_r[0]) / 2, (L.smv_top[1] + L.spv_r[1]) / 2 + 0.1, (L.smv_top[2] + L.spv_r[2]) / 2 - 0.2); S.conf = conf;
   const pvr = add3(hil, [-0.4, 0.2, -0.9]);
-  put(tubeMesh([conf, add3(conf, [-0.8, 1.4, -0.3]), add3(pvr, [0.8, -0.5, 0.1]), pvr], 0.55, MAT.portal, 'Portal vein', {layer:'portal'}));
-  put(tubeMesh([pvr, add3(pvr, [-2.4, 0.4, -0.3]), add3(V3(L.seg6).lerp(V3(L.seg7), 0.5), [2, 0, 0.8])], 0.38, MAT.portal, 'Right portal vein', {layer:'portal', taper:0.5}));
   const lpvEnd = new THREE.Vector3(L.seg3[0] - 1.6, hil.y + 0.6, L.seg4[2] - 0.4);
-  put(tubeMesh([pvr, add3(pvr, [1.8, 0.5, 0.3]), lpvEnd], 0.34, MAT.portal, 'Left portal vein', {layer:'portal', taper:0.7}));
-  // SMV tributaries in the mesentery and the IMV
-  const smvB = V3(L.smv_bot);
-  put(tubeMesh([smvB, add3(smvB, [-0.3, -3, 0.6]), add3(V3(L.ti), [1.2, 0.5, -0.6]), V3(L.icv)], 0.28, MAT.portal, 'Superior mesenteric vein', {layer:'portal', taper:0.6}));
-  put(tubeMesh([add3(V3(L.spv_r), [2.2, 0.2, -0.3]), add3(V3(L.dj), [0.8, 0.5, -1.4]), add3(V3(L.desc), [-1.4, 2, -0.5]), add3(V3(L.sig), [-1, 1.5, -1]), add3(V3(L.rs), [0, 0.3, 1])], 0.2, MAT.portal, 'Inferior mesenteric vein', {layer:'portal', taper:0.8}));
-  put(tubeMesh([add3(V3(L.rs), [0, 0.3, 1]), add3(V3(L.rec), [0, 0, 1.6])], 0.14, MAT.portal, 'Superior rectal vein', {layer:'portal'}));
-  // left gastric (coronary) vein: portal to oesophageal collaterals
-  put(tubeMesh([add3(conf, [0.3, 0.6, -0.1]), add3(V3(L.lesser), [-0.5, 0.2, -1.2]), add3(gej, [-0.2, -0.3, 0.6])], 0.16, MAT.portal, 'Left gastric (coronary) vein', {layer:'portal'}));
-  // paraumbilical vein: left portal vein along the ligamentum teres to the umbilicus
-  S.lt = [lpvEnd, add3(lpvEnd, [0.4, -1.5, 2.4]), add3(V3(L.umb), [0, 4, -1.8]), V3(L.umb)];
-  put(tubeMesh(S.lt, 0.07, MAT.portal, 'Paraumbilical veins', {layer:'portal'}));
-  // ---- hepatic veins ----
-  const top = V3(L.ivc_top), hv = add3(top, [0.2, -0.8, -0.1]);
-  put(tubeMesh([hv, add3(hv, [-2.5, -1, -0.6]), add3(V3(L.seg7).lerp(V3(L.seg6), 0.3), [1, 0, 0.6])], 0.42, MAT.vein, 'Right hepatic vein', {layer:'vein', taper:0.4}));
-  put(tubeMesh([hv, add3(hv, [-1.2, -1.4, 1.2]), V3(L.seg4).lerp(V3(L.seg5), 0.5)], 0.34, MAT.vein, 'Middle hepatic vein', {layer:'vein', taper:0.4}));
-  put(tubeMesh([hv, add3(hv, [1.8, -0.4, 1.0]), V3(L.seg2).lerp(V3(L.seg3), 0.3)], 0.3, MAT.vein, 'Left hepatic vein', {layer:'vein', taper:0.4}));
-  // ---- arteries of the gut ----
-  const chaE = V3(L.cha_top), ph_ = add3(hil, [0.6, -0.2, 0.9]);
-  put(tubeMesh([chaE, add3(chaE, [-1, 0, 0]), ph_], 0.18, MAT.art, 'Proper hepatic artery', {layer:'art'}));
-  put(tubeMesh([ph_, add3(ph_, [-2, 0.5, -0.2]), V3(L.seg5).lerp(V3(L.seg8), 0.5).lerp(hil, 0.45)], 0.13, MAT.art, 'Right hepatic artery', {layer:'art', taper:0.6}));
-  put(tubeMesh([ph_, add3(ph_, [1.5, 0.7, 0.3]), V3(L.seg3).lerp(V3(L.seg2), 0.5).lerp(hil, 0.4)], 0.12, MAT.art, 'Left hepatic artery', {layer:'art', taper:0.6}));
-  put(tubeMesh([add3(ph_, [-1.2, 0.3, -0.1]), add3(gbn, [-0.2, 0.2, 0.3]), V3(L.gb).lerp(V3(L.gb_fundus), 0.4)], 0.07, MAT.art, 'Cystic artery', {layer:'art'}));
-  const gda0 = add3(chaE, [-0.5, -0.1, 0]);
-  const gda = [gda0, add3(V3(L.d1), [0.2, -0.4, -1.0]), add3(V3(L.ph), [0.6, 0.6, 1.2])];
-  put(tubeMesh(gda, 0.12, MAT.art, 'Gastroduodenal artery', {layer:'art'}));
-  const gc = L.path_sto.map(V3);
-  const gcurve = gc.slice(2).reverse().map((p, i, a) => { const q = p.clone().lerp(V3(L.greater), 0.55); q.y -= 1.0; q.z += 0.6; return q; });
-  put(tubeMesh([gda[2], add3(V3(L.antrum), [0, -2.2, 1.2]), ...gcurve.slice(2, -1), add3(V3(L.fundus), [1.6, -2, 1])], 0.08, MAT.art, 'Gastroepiploic arcade (right and left)', {layer:'art'}));
-  put(tubeMesh([V3(L.lga_top), add3(gej, [-0.6, -0.6, 1]), add3(V3(L.lesser), [-0.3, 0, 0.9]), add3(V3(L.antrum), [-0.6, 1.6, 0.4]), add3(pyl, [0.2, 0.7, -0.2]), add3(chaE, [-1, 0, 0])], 0.09, MAT.art, 'Lesser curvature arcade (left and right gastric)', {layer:'art'}));
-  const spl = V3(L.spa_l); for (const [dy, dz] of [[1.5, 0.5], [3, 0], [4.2, 1]]) put(tubeMesh([spl, add3(spl, [-0.5, dy * 0.6, dz + 0.6]), add3(V3(L.fundus), [1.8, dy - 1.6, dz])], 0.05, MAT.art, 'Short gastric arteries', {layer:'art'}));
-  // SMA and branches
-  const sma = V3(L.sma_bot);
-  const smaT = [sma, add3(sma, [-0.4, -3, 1.0]), add3(sma, [-1.2, -7, 1.4]), add3(V3(L.ti), [1.4, 0.8, -0.2])];
-  put(tubeMesh(smaT, 0.26, MAT.art, 'Superior mesenteric artery', {layer:'art', taper:0.5}));
-  put(tubeMesh([add3(sma, [-0.1, 0.4, 0]), add3(V3(L.ph), [0.4, -1.2, -0.2]), add3(V3(L.d3), [0.2, 1, 0])], 0.06, MAT.art, 'Inferior pancreaticoduodenal artery', {layer:'art'}));
-  put(tubeMesh([add3(sma, [0, -0.3, 0.6]), add3(sma, [-0.6, -0.8, 3.2]), add3(V3(L.tc), [0, -0.8, -0.6])], 0.12, MAT.art, 'Middle colic artery', {layer:'art'}));
-  put(tubeMesh([add3(sma, [-0.5, -3.2, 1.1]), add3(V3(L.asc), [3.0, 0.8, 0.4]), add3(V3(L.asc), [1.2, 0.5, 0])], 0.1, MAT.art, 'Right colic artery', {layer:'art'}));
-  put(tubeMesh([add3(sma, [-1.2, -6.5, 1.4]), add3(V3(L.caecum), [2.4, 1.2, 0]), add3(V3(L.caecum), [0.8, 0.4, 0])], 0.1, MAT.art, 'Ileocolic artery', {layer:'art'}));
-  put(tubeMesh([add3(V3(L.caecum), [1.5, 0.6, 0]), V3(L.app).lerp(V3(L.app_tip), 0.3)], 0.04, MAT.art, 'Appendicular artery', {layer:'art'}));
-  const jp = L.path_jej, ip = L.path_ile;
-  // jejunal and ileal arteries: from the left side of the SMA (jejunal higher, ileal lower), arching through the mesentery to the
-  // mesenteric border of the real bowel loops (one per traced piece of the model), so each branch ends on the loop it feeds
-  const smaC = new THREE.CatmullRomCurve3(smaT);
-  const feed = (lines, a0, a1, key, every) => lines.forEach((ln, k) => { if (k % every) return; const t = V3(ln[Math.floor(ln.length / 2)]), o = smaC.getPointAt(a0 + (a1 - a0) * k / Math.max(1, lines.length - 1)).add(new THREE.Vector3(0.25, 0, 0));
-    const m = o.clone().lerp(t, 0.5); m.z += 0.6; put(tubeMesh([o, m, t], 0.05, MAT.art, key, {layer:'art'})); });
-  if (L.cl_jej) { feed(L.cl_jej, 0.08, 0.45, 'Jejunal arteries', 2); feed(L.cl_ile, 0.4, 0.92, 'Ileal arteries', 2); }
-  else {
-  for (let i = 1; i < jp.length; i += 3) put(tubeMesh([add3(sma, [-0.2, -1 - i * 0.12, 1]), V3(jp[i]).lerp(add3(sma, [0, -1 - i * 0.12, 1]), 0.45), V3(jp[i])], 0.05, MAT.art, 'Jejunal arteries', {layer:'art'}));
-  for (let i = 1; i < ip.length; i += 4) put(tubeMesh([add3(sma, [-0.8, -5 - i * 0.05, 1.3]), V3(ip[i]).lerp(add3(sma, [-0.8, -5, 1.3]), 0.45), V3(ip[i])], 0.05, MAT.art, 'Ileal arteries', {layer:'art'}));
-  }
-  // IMA and branches
-  const ima = V3(L.ima_bot);
-  put(tubeMesh([ima, add3(V3(L.desc), [-1.8, 3, -0.4]), add3(V3(L.desc), [-0.8, 2.5, 0])], 0.09, MAT.art, 'Left colic artery', {layer:'art'}));
-  put(tubeMesh([ima, add3(V3(L.sig), [-1.2, 1.5, -0.4]), add3(V3(L.sig), [0, 0.6, 0])], 0.08, MAT.art, 'Sigmoid arteries', {layer:'art'}));
-  put(tubeMesh([ima, add3(V3(L.rs), [0.2, 1.4, 1.4]), add3(V3(L.rec), [0, 1, 1.2])], 0.09, MAT.art, 'Superior rectal artery', {layer:'art'}));
-  // marginal artery of Drummond
+  S.lt = [lpvEnd, add3(lpvEnd, [0.4, -1.5, 2.4]), add3(V3(L.umb), [0, 4, -1.8]), V3(L.umb)];   // paraumbilical vein: left portal vein along the ligamentum teres to the umbilicus
   const cp = L.path_col.map(V3), cc = new THREE.Vector3(0.5, 98, 11);
-  put(tubeMesh(cp.slice(2, 24).map(p => p.clone().lerp(cc, 0.16)), 0.06, MAT.art, 'Marginal artery (of Drummond)', {layer:'art'}));
+  // the branching tree of the vessels simulator (vesselkit.js), grown out of this body's aorta and vena cava; the marginal artery and the paraumbilical veins are this simulator's own and join it
+  const own = [{k:'paraumb', n:'Paraumbilical veins', kind:'p', pts:S.lt.slice().reverse(), r:0.07, layer:'portal', parent:'lpv', dir:'in', e:2},      // from the umbilicus into the left portal vein
+    {k:'marginal', n:'Marginal artery (of Drummond)', kind:'a', pts:cp.slice(2, 24).map(p => p.clone().lerp(cc, 0.16)), r:0.06, layer:'art', parent:null, e:4}];
+  if (!(VKT && buildVesselTree(own))) buildVesselSticks(L, hil, gbn, gej, pyl, conf, pvr, lpvEnd, cp, cc);
   // ---- peritoneum: greater omentum (apron), falciform ligament and ligamentum teres ----
   const ow = 18, oh = 15, og = new THREE.PlaneGeometry(ow, oh, 30, 24), opos = og.attributes.position, gz = V3(L.greater);
   for (let i = 0; i < opos.count; i++) { const x = opos.getX(i), y = opos.getY(i); opos.setXYZ(i, x + 0.5, gz.y - 2 - (oh / 2 - y), 19.6 - 0.012 * x * x + 0.25 * Math.sin(x * 1.3 + y) + (y > oh / 2 - 3 ? -(y - oh / 2 + 3) * 0.9 : 0)); }
