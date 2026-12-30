@@ -39,8 +39,8 @@ export function readFindings(src, cite = () => {}, sims) {
 }
 /** The findings of one patient [who, what happened, history, on arrival]: first what the examination shows, then the story, the scores last; at most six. */
 export function findingsOf(E, sim, p) {
-  const t = p[3] + ' ' + p[1], num = re => { const m = re.exec(p[3]); return m ? +m[1] : undefined; }, a = /^([\d.]+)-(year|month|week|day|hour)-old/i.exec(p[0]), V = { gcs: num(/coma score[^.\d]{0,60}(\d+)/i), nih: num(/stroke score[^.\d]{0,40}(\d+)/i), age: a ? a[1] / { year: 1, month: 12, week: 52, day: 365, hour: 8760 }[a[2].toLowerCase()] : 0 };
-  const got = E.filter(e => e.re && (!e.sim || e.sim.includes(sim)) && (!e.when || e.when(V))).map(e => [e, e.re.exec(t)]).filter(([e, m]) => m && !(e.not && e.not.test(t))).map(([e, m]) => ({ e, at: m.index + (e.when && /score/.test(e.name) ? 1e6 : 0), name: e.name.replace(/\{(gcs|nih)\}/g, (x, k) => V[k]), said: clause(t, m) }));
+  const t = p[3] + ' ' + p[1], num = re => { const m = re.exec(p[3]); return m ? +m[1] : undefined; }, a = /^([\d.]+)-(year|month|week|day|hour)-old/i.exec(p[0]), V = { gcs: num(/coma scale[^.\d]{0,60}(\d+)/i), nih: num(/stroke scale[^.\d]{0,40}(\d+)/i), age: a ? a[1] / { year: 1, month: 12, week: 52, day: 365, hour: 8760 }[a[2].toLowerCase()] : 0 };
+  const got = E.filter(e => e.re && (!e.sim || e.sim.includes(sim)) && (!e.when || e.when(V))).map(e => [e, e.re.exec(t)]).filter(([e, m]) => m && !(e.not && e.not.test(t))).map(([e, m]) => ({ e, at: m.index + (e.when && /\((GCS|NIHSS)\)/.test(e.name) ? 1e6 : 0), name: e.name.replace(/\{(gcs|nih)\}/g, (x, k) => V[k]), said: clause(t, m) }));
   return got.sort((x, y) => x.at - y.at);
 }
 /** The entry "=== all" of a case. key: "<group in ddxdata.js> <id> <name of the case>" */
@@ -52,7 +52,7 @@ export function keysOf(sim, list) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [,, sim, mode = 'count', arg] = process.argv, E = readFindings(), n = new Map(), few = [], long = [], w = {}; new Function('window', fs.readFileSync(path.join(here, '../../caseindex.js'), 'utf8'))(w); const key = keysOf(sim, w.CASEINDEX[sim]), sums = new Map(E.filter(e => !e.re).map(e => [e, []])), bare = [];
   for (const l of fs.readFileSync(path.join(here, 'patients', `${sim}.txt`), 'utf8').split('\n')) {
-    if (l.startsWith('//') || l.startsWith('= ') || !l.includes(' | ')) continue; const [id, ...p] = l.split(' | ').map(x => x.trim()), got = findingsOf(E, sim, p), own = got.filter(x => !/score/.test(x.name)); for (const x of got) (n.get(x.name) || n.set(x.name, []).get(x.name)).push(`${id}: ${x.said}`);
+    if (l.startsWith('//') || l.startsWith('= ') || !l.includes(' | ')) continue; const [id, ...p] = l.split(' | ').map(x => x.trim()), got = findingsOf(E, sim, p), own = got.filter(x => !/\((GCS|NIHSS)\)/.test(x.name)); for (const x of got) (n.get(x.name) || n.set(x.name, []).get(x.name)).push(`${id}: ${x.said}`);
     if (own.length < 2) few.push(`${id} | ${own.map(x => x.name).join(', ') || 'none'} | ${p[3]}`); if (got.length > 9) long.push(`${id} ${got.length}`); const sum = sumOf(E, sim, key[id]); if (sum) sums.get(sum).push(id); else bare.push(key[id]);
     if (mode === 'case' && (!arg || arg.split(',').includes(id))) console.log(`${id} | ${got.map(x => `${x.name} <${x.said}>`).join(' || ')}`);
   }

@@ -5,16 +5,16 @@ goal: Choose, start and raise a pressor by its effect on the patient, and add th
 @cell vascular/sepsis-endo 0-2 | The leaking vessel
 @walk 4 5
 ## Pressure is not flow | g6b;g6
-A mean pressure of 65 keeps blood moving through brain and kidneys. It does not prove that the blood arrives. Look at the patient too.
+A mean arterial pressure (MAP) of 65 mmHg keeps blood moving through brain and kidneys. It does not prove that the blood arrives. Look at the patient too.
 - <b>Capillary refill:</b> press the fingertip for 10 seconds, let go. Color back in 3 seconds or less is good.
 - <b>Lactate:</b> falls when the tissue gets oxygen.
 - Clear mind, warm knees, urine over 0.5 mL/kg an hour.
-num: Mean pressure = (upper + 2 × lower) / 3 ; 92/50 gives 64
-? Pressure is 104/36. What is the mean pressure, and is it enough? | Targets | g7
-+ 59: not enough || Right. (104 + 72) / 3. A good upper number hides a low mean when the vessels are wide open.
-- 70: enough || That is the middle between the two. The heart spends two thirds of the time in the lower phase.
-- 104: more than enough || That is only the peak of each beat.
-- 36: far too low || That is only the lowest point.
+num: MAP = (systolic + 2 × diastolic) / 3 ; 92/50 gives 64 mmHg
+? Pressure is 104/36. What is the mean arterial pressure (MAP), and is it enough? | Targets | g7
++ 59 mmHg: not enough || Right. (104 + 72) / 3. A good systolic pressure (the upper number) hides a low MAP when the vessels are wide open.
+- 70 mmHg: enough || That is the middle between the two. The heart spends two thirds of the time in the lower phase.
+- 104 mmHg: more than enough || That is only the peak of each beat.
+- 36 mmHg: far too low || That is only the lowest point.
 # The drugs
 ## Who does what | x:mol/b1ar-2~norepi=Norepinephrine at work, 3D;x:mol/v2r-2~vessel=Vasopressin at work, 3D;g7p
 table: Drug | Works on | Dose | Remember
@@ -25,7 +25,7 @@ row: Angiotensin II | Vessels | 20 ng/kg/min | Last step
 row: Phenylephrine | Vessels only | 10 to 200 mcg/min | Bridge. Slows the heart
 row: Dopamine | Changes with the dose | 5 to 20 mcg/kg/min | More rhythm problems: avoid
 ~ Match the patient to the drug | Choosing | g7
-Septic shock, mean pressure 52 after fluid => Norepinephrine
+Septic shock, mean arterial pressure (MAP) 52 mmHg after fluid => Norepinephrine
 + It narrows the vessels, which are too wide in sepsis, and it helps the heart a little.
 -2 This patient gets it already. More and more of it brings little.
 -3 It would raise the pressure, but it does not open the airways and does not stop the reaction.
@@ -45,7 +45,7 @@ Septic shock, and the heart barely squeezes on ultrasound => Epinephrine or dobu
 -1 Nothing says that the heart is weak here.
 -2 Nothing says that the heart is weak here.
 -3 One of these would work, but the other would let the pressure fall further.
-? There is no central line yet. The mean pressure is 48 after 2 liters. What about norepinephrine? | Starting | g8
+? There is no central line yet. The mean arterial pressure (MAP) is 48 mmHg after 2 liters. What about norepinephrine? | Starting | g8
 + Start now through a good vein in the forearm || Right. Check the site every hour. Leaks are rare (3 to 5%) and hardly ever do harm when they are found early.
 - Wait for the central line, because the arm could die || Waiting an hour at 48 does more harm.
 - Give 2 more liters while the line is placed || The vessels are open and leak. More fluid does not close them.
@@ -53,7 +53,7 @@ Septic shock, and the heart barely squeezes on ultrasound => Epinephrine or dobu
 src: Early management of sepsis, 2026 (free at NIH) | https://pmc.ncbi.nlm.nih.gov/articles/PMC13872211/
 # Do it
 ! Titrate two pressors | drip-septic | Hands on: norepinephrine and vasopressin
-<p>Fluid is in, antibiotics are running, and the mean pressure is still too low. The clock runs ten times as fast here.</p>
+<p>Fluid is in, antibiotics are running, and the mean arterial pressure (MAP) is still too low. The clock runs ten times as fast here.</p>
 > Put the first hour in order | Order | g8
 Blood cultures and lactate
 + After the first dose of an antibiotic the germ is harder to find.
@@ -91,7 +91,7 @@ The drug has leaked and squeezes the vessels of the skin.
 @walk 9
 # Remember
 ## What to take with you | g9
-- Mean pressure 65, refill 3 seconds, lactate falling.
+- Mean arterial pressure (MAP) 65 mmHg, refill 3 seconds, lactate falling.
 - Norepinephrine first, by a forearm vein if there is no line.
 - Vasopressin at about 0.2, then hydrocortisone.
 - Rising doses: look for the cause again.
@@ -107,8 +107,8 @@ row: Warm skin | Fine | Take fluid off
 row: Cold skin | Careful with a little fluid | Weak heart shock: help the pump
 why: The body answers a weak pump by squeezing the vessels. The pressure may look normal for a while. Cold legs, a narrow pressure and a rising lactate come first.
 ? 96/78, cold hands, lactate 4.8, lungs full of fluid. Is this shock? | Recognition | g3
-+ Yes: the pressure looks better than the flow is || Right. The gap is only 18, under a quarter of the upper number. That speaks for a low output.
-- No: the upper number is above 90 || The number hides it. Look at the skin and the lactate.
++ Yes: the pressure looks better than the flow is || Right. The gap is only 18, under a quarter of the systolic pressure (the upper number). That speaks for a low output.
+- No: the systolic pressure is above 90 mmHg || The number hides it. Look at the skin and the lactate.
 - No: shock always makes the skin warm || Only when the vessels open, as in sepsis.
 - Only if the heart rate is above 120 || Many patients take beta blockers.
 # The drugs
@@ -199,7 +199,7 @@ row: Bleed in the brain | 130 to 150, smoothly | Nicardipine, clevidipine
 row: Pre-eclampsia over 160/110 | Under 160/110 within 30 to 60 minutes | Labetalol, hydralazine, nifedipine; magnesium
 ~ Match the emergency to the first drug | Drugs | g6
 Tearing back pain, 190/100, pulse 110 => Esmolol
-+ It slows the heart first, so each beat tears less at the wall. The goal is a rate of 60 to 80 and an upper pressure under 120.
++ It slows the heart first, so each beat tears less at the wall. The goal is a rate of 60 to 80 and a systolic pressure (the upper number) under 120 mmHg.
 -2 It weakens the heart, and the lungs are already full of water.
 -3 Other drugs are better known in pregnancy.
 -4 With only the beta side blocked, cocaine can narrow the vessels even more.
@@ -409,8 +409,8 @@ White foot without pulse => New way for blood to the leg, now
 -2 The leg is not mentioned here.
 -3 The leg is not mentioned here. The color of the urine is.
 ? The pulse curve is almost flat, 74/70, and the pump gives 3.6 L/min. Is this an arrest? | Reading | g12
-+ No: the pump does the work and the heart hardly opens the valve || Right. Look at the mean pressure, the flow and the patient. Use a Doppler to measure.
-- Yes: start compressions || They can move or break the pump. First look at the flow and the mean pressure.
++ No: the pump does the work and the heart hardly opens the valve || Right. Look at the mean arterial pressure (MAP), the flow and the patient. Use a Doppler to measure.
+- Yes: start compressions || They can move or break the pump. First look at the flow and the MAP.
 - Yes: a shock is needed || Look at the rhythm first.
 - No: the arterial line must be broken || It shows what is there.
 ? The heart has recovered. What do you do before the pump comes out? | Coming off | g4
@@ -441,7 +441,7 @@ Carbon dioxide 58 => Sweep up
 -2 It washes out more carbon dioxide and leaves the pressure as it is.
 -3 It washes out more carbon dioxide and hardly changes the oxygen.
 -4 The gas does not reach the line that shakes.
-Mean pressure 48, veins well filled => Pump speed up
+Mean arterial pressure (MAP) 48 mmHg, veins well filled => Pump speed up
 + More turns give more flow, and flow gives pressure.
 -1 More blood does little for this number. Something else washes it out.
 -3 A tired membrane does not get better with more blood per minute.
@@ -507,7 +507,7 @@ why: The two streams meet somewhere in the aorta. The better the heart, the lowe
 - Give 4 units of blood || It would run out just as fast.
 # Coming off
 ## Can the heart do it alone? | g10b;g10
-- Pulse of at least 24 hours, mean pressure over 60 on few drugs, lungs good enough.
+- Pulse of at least 24 hours, mean arterial pressure (MAP) over 60 mmHg on few drugs, lungs good enough.
 - Turn down to 1 to 1.5 L/min for a few minutes and look with ultrasound: squeeze over 20 to 25%, output tract velocity 10 cm or more.
 @walk 9 10
 src: ELSO guidelines | https://www.elso.org/ecmo-resources/elso-ecmo-guidelines.aspx

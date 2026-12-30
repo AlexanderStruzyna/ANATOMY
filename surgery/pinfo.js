@@ -317,7 +317,7 @@ window.SURG_PINFO = [
   [/parietal pleura/i, 'The lining on the inside of the chest wall. It feels pain, unlike the lining on the lung.', 'The space between the two linings is where air and fluid collect.'],
   [/^patch$/i, 'A piece of synthetic material or vein that widens the closed artery.', 'A patch lowers the chance of the artery narrowing again.'],
   [/polypropylene mesh/i, 'A light net that scars into the groin wall and carries the load.', 'It lies flat without tension. Stitches stay out of the bone lining at the pubis, which hurts.'],
-  [/pressure monitor wire/i, 'A thin wire that measures the pressure in the skull after surgery.', 'Pressure above 22 mmHg is treated.'],
+  [/pressure monitor wire/i, 'A thin wire that measures the intracranial pressure (ICP) after surgery.', 'Pressure above 22 mmHg is treated.'],
   [/quadratus femoris/i, 'A short, square muscle at the back of the hip. It marks the lower end of the approach.', 'An artery that feeds the femoral head runs along its upper edge.'],
   [/retrieval bag/i, 'What was cut out leaves in this bag, so that bile, stones, pus or tumor cells do not touch the wound.', 'The opening is widened if it does not slide out easily.'],
   [/short gastric/i, 'Four to six small vessels between the top of the stomach and the spleen.', 'They tear if the spleen is pulled. A tie that catches the stomach wall can cause a leak.'],

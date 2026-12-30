@@ -487,3 +487,6 @@ padside21 | EPIC trial, where the pads go for atrial fibrillation, Circulation 2
 energy24 | PROTOCOLENERGY trial, how much energy, 2024 (300 people) | https://pubmed.ncbi.nlm.nih.gov/38857688/
 synccv26 | StatPearls, synchronized cardioversion | https://pubmed.ncbi.nlm.nih.gov/29489237/
 procamio17 | PROCAMIO trial, procainamide or amiodarone for a fast rhythm that is wide, European Heart Journal 2017 (62 people) | https://pubmed.ncbi.nlm.nih.gov/27354046/
+alcrest21 | HOLIDAY study, JACC Clin Electrophysiol 2021, 100 people | https://pubmed.ncbi.nlm.nih.gov/33516710/
+beer17 | MunichBREW, Eur Heart J 2017, 3,028 visitors of a beer festival | https://pubmed.ncbi.nlm.nih.gov/28449090/
+sponta20 | Review of 25 studies on attacks that end alone, 2020 | https://pubmed.ncbi.nlm.nih.gov/33437487/

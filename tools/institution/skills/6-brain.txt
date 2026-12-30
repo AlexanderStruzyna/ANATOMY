@@ -5,12 +5,12 @@ goal: Follow the catheter into the ventricle, set the height of the drain, and k
 @cell brain-sim/icp-organ | Pressure in a closed box
 ## Three things share the skull | g3b;g3
 Brain, blood and CSF. If one grows, another has to leave. CSF and venous blood leave first. When they are used up, a few more milliliters send the pressure up steeply.
-num: Normal: 5 to 15 mmHg ; Treat above 22 mmHg ; Flow pressure (CPP) = mean pressure − ICP: 60 to 70 ; CSF made: about 20 mL an hour, 500 mL a day
-? Mean pressure 82, ICP 28. What is the flow pressure of the brain? | Numbers | g3
-+ 54: too low || Right. 82 − 28. Lower the ICP first, then raise the mean pressure if needed.
-- 110: too high || Subtract, do not add.
-- 82: fine || The skull pushes back with 28.
-- 28: far too low || That is the pressure in the skull itself.
+num: Normal intracranial pressure (ICP): 5 to 15 mmHg ; Treat above 22 mmHg ; Cerebral perfusion pressure (CPP) = mean arterial pressure (MAP) − ICP: the goal is 60 to 70 mmHg ; CSF made: about 20 mL an hour, 500 mL a day
+? The mean arterial pressure (MAP) is 82 mmHg and the intracranial pressure (ICP) is 28 mmHg. What is the cerebral perfusion pressure (CPP)? | Numbers | g3
++ 54 mmHg: too low || Right. 82 − 28. Lower the ICP first, then raise the MAP if needed.
+- 110 mmHg: too high || Subtract, do not add.
+- 82 mmHg: fine || The skull pushes back with 28 mmHg.
+- 28 mmHg: far too low || That is the ICP itself.
 # Why a drain
 ## Monitor and treatment in one | g5p;g5
 - CSF that cannot flow: blood, a cyst, swelling at the back of the head
@@ -73,7 +73,7 @@ watch: Very fast clear fluid at a great depth, sudden changes in sodium or tempe
 - Leave it, CSF will come || A catheter in the brain does nothing but harm.
 # Do it
 ! Run this drain | evd-hyd | Hands on: the drain
-<p>The catheter is in. The chamber was hung up in a hurry, much too high, and it is still clamped. The pressure in the skull is dangerous. Go one step at a time.</p>
+<p>The catheter is in. The chamber was hung up in a hurry, much too high, and it is still clamped. The intracranial pressure (ICP) is dangerous. Go one step at a time.</p>
 ! The drip has stopped | evd-stop | Hands on: find the cause
 <p>Back from the CT scanner, nothing has dripped for 40 minutes. Use the checks and the repairs on the panel. Both take time, as in real life.</p>
 ~ Match what you see to what it means | Trouble | x:evdin/7
@@ -116,19 +116,19 @@ Fluid turns cloudy, fever => Infection: cells, glucose, culture
 # Remember
 ## What to take with you | g10
 - Zero at the ear. Clamp, move, level, open.
-- 22 is the limit, 60 to 70 the flow pressure.
+- Intracranial pressure (ICP): 22 mmHg is the limit. Cerebral perfusion pressure (CPP): 60 to 70 mmHg is the goal.
 - Never flush toward the brain.
 - No drip: patient, stopcocks, tube, then the surgeon.
 
 === skill-bolt | Pressure probe in the brain and what to do with the number | 3 | 25 | brain-sim:tdif | Brain, spine and nerve blocks
-goal: Read the ICP wave and brain oxygen, and climb the ladder of treatment one step at a time.
+goal: Read the intracranial pressure (ICP) wave and brain oxygen, and climb the ladder of treatment one step at a time.
 # The problem
 @walk 0 1 2 3
 @walk 5
-? Which head injury needs a probe? | Who needs one | g7
-+ GCS of 8 or less and swelling or blood on the CT || Right. You cannot examine this patient well, and half of them will have a high pressure.
+? The Glasgow Coma Scale (GCS) score says how awake a patient is, from 3 (no response) to 15 (fully awake). Which head injury needs a pressure probe? | Who needs one | g7
++ GCS score of 8 or less and swelling or blood on the CT || Right. You cannot examine this patient well, and half of them will have a high pressure.
 - Every concussion || Watching and an exam are enough.
-- GCS 14 with a small bruise || The exam is the best monitor.
+- GCS score of 14 with a small bruise || The exam is the best monitor.
 - Everyone with a headache after a fall || First a CT, if there is a reason.
 # Step by step
 @cut c:bolt | Through the skull into the white matter
@@ -159,7 +159,7 @@ Brain oxygen has to be measured => Probe through a bolt with two channels
 - <b>P1:</b> the push of the arteries. Should be the highest.
 - <b>P2:</b> how stiff the brain is. Higher than P1: the room is used up.
 - <b>P3:</b> the aortic valve closes.
-num: ICP over 22 for 5 minutes: act ; CPP 60 to 70 ; Brain oxygen under 20 mmHg: act
+num: Intracranial pressure (ICP) over 22 mmHg for 5 minutes: act ; Cerebral perfusion pressure (CPP) 60 to 70 mmHg ; Brain oxygen under 20 mmHg: act
 > P2 rises above P1. Put the peaks in the order in which they arrive | The wave | g4
 P1: push of the arteries
 + The artery pushes first, and it should be the highest.
@@ -169,7 +169,7 @@ P2: stiffness of the brain
 P3: valve closes
 + The smallest one. The aortic valve closes at the end of the beat.
 - This happens at the end of the beat.
-? ICP 19, P2 well above P1. What does it tell you? | The wave | g5
+? The intracranial pressure (ICP) is 19 mmHg, and P2 is well above P1. What does it tell you? | The wave | g5
 + The next small rise will be large: get ready || Right. Look for what can be fixed before the number moves.
 - Nothing, because the number is under 22 || The wave warns before the number.
 - The probe is in the ventricle || The place does not change the wave this way.
@@ -179,11 +179,11 @@ P3: valve closes
 table: Step | What
 row: Everyone | Head up 30 degrees, neck straight, loose collar, no fever, sodium not low, pain relief, carbon dioxide 35 to 40
 row: 1 | Drain CSF, deeper sedation, mannitol 0.25 to 1 g/kg or strong saline
-row: 2 | Muscle relaxant, carbon dioxide 32 to 35, raise the mean pressure and see
+row: 2 | Muscle relaxant, carbon dioxide 32 to 35, raise the mean arterial pressure (MAP) and see
 row: 3 | Barbiturate, open the skull, cooling to 95 to 96.8 °F (35 to 36 °C)
 src: Management of severe TBI: SIBICC algorithm, 2019 | https://pubmed.ncbi.nlm.nih.gov/31659383/
 @walk 9 10 11
-> ICP goes up to 31. Put your moves in order | The ladder | g9
+> The intracranial pressure (ICP) goes up to 31 mmHg. Put your moves in order | The ladder | g9
 Head up, neck straight, tube ties loose
 + It costs nothing and works within a minute, because the veins of the neck drain better.
 Pain relief and sedation
@@ -222,7 +222,7 @@ Steroid => Never in head injury: more deaths
 -1 It is used in head injury every day.
 -2 It is used in head injury every day.
 -3 It is used in head injury, but only as a bridge.
-? Brain oxygen is 13, ICP 14, CPP 64. What do you check next? | Brain oxygen | g7
+? Brain oxygen is 13 mmHg, the intracranial pressure (ICP) is 14 mmHg and the cerebral perfusion pressure (CPP) is 64 mmHg. What do you check next? | Brain oxygen | g7
 + Oxygen, hemoglobin, carbon dioxide, fever and seizures || Right. The pressure is fine, so look at what the blood carries and what the brain burns.
 - Nothing, the ICP is normal || Low brain oxygen harms on its own.
 - Mannitol || There is no high pressure to lower.
@@ -230,9 +230,9 @@ Steroid => Never in head injury: more deaths
 @walk 14 16
 # Remember
 ## What to take with you | g17
-- GCS 8 or less and an abnormal CT: measure.
+- Glasgow Coma Scale (GCS) score of 8 or less and an abnormal CT: measure the pressure.
 - P2 over P1: no room left.
-- 22, 60 to 70, 20: pressure, flow pressure, brain oxygen.
+- Intracranial pressure (ICP) under 22 mmHg, cerebral perfusion pressure (CPP) 60 to 70 mmHg, brain oxygen over 20 mmHg.
 - Lowest step first. CT before you climb.
 - No steroids in head injury.
 
@@ -242,13 +242,13 @@ goal: Decide if a CT must come first, place the needle safely, and read the flui
 @walk 0 1 2
 ## Antibiotics do not wait | x:mol/pbp2a-3=An antibiotic at work, 3D;g3b;g3
 Suspected bacterial meningitis: blood cultures, dexamethasone and antibiotics at once. The needle comes as soon as possible, but nothing waits for it. The culture stays useful for a few hours after the first dose, and tests for germ material even longer.
-? Fever, stiff neck, GCS 9. The CT will take 40 minutes. What do you do? | Order | g6
+? Fever, a stiff neck and a Glasgow Coma Scale (GCS) score of 9. The CT will take 40 minutes. What do you do? | Order | g6
 + Blood cultures, dexamethasone, antibiotics now, then CT, then LP || Right. Each hour of delay raises the risk of death.
 - CT, LP, then antibiotics || This is the classic and deadly order.
-- LP at once without a CT || With a GCS this low, look for pressure first.
+- LP at once without a CT || With a GCS score this low, look for pressure first.
 - Antibiotics only after the culture is positive || That takes a day or more.
 ## Who needs a CT first? | g8p;g8
-- Awake less than usual (GCS under about 10 to 13), one-sided weakness, swollen optic disc
+- Awake less than usual (Glasgow Coma Scale, GCS, under about 10 to 13), one-sided weakness, swollen optic disc
 - New seizure, weak immune system, known mass
 warn: Do not puncture: platelets under 40,000 to 50,000, INR over 1.4, blood thinners still active, infected skin over the spot, a mass that pushes.
 # Step by step
@@ -329,21 +329,21 @@ goal: Explain why taking fluid helps a cord without blood, and drain it without 
 # The problem
 @walk 0 1 2 3
 ## One subtraction | g4b;g4
-Flow pressure of the cord = mean pressure − pressure of the CSF around it.
-num: Mean pressure 70, CSF 18: 52 ; Mean pressure 95, CSF 10: 85
+Spinal cord perfusion pressure = mean arterial pressure (MAP) − pressure of the CSF around the cord.
+num: MAP 70 mmHg, CSF 18 mmHg: 52 mmHg ; MAP 95 mmHg, CSF 10 mmHg: 85 mmHg
 why: The stent covers small arteries to the cord. Other small ways must bring the blood now. They need a high pressure at the top and a low pressure around the cord.
-? Mean pressure 74, CSF pressure 16. Which change helps the cord the most? | Numbers | g4
-+ Mean pressure to 95 and CSF to 10 || Right. From 58 to 85: both sides of the subtraction.
-- CSF to 0 as fast as possible || Bleeding in the head. The gain would be 16 only.
-- Mean pressure to 80 || A gain of 6.
-- Mean pressure to 60 to protect the stent || The cord loses its last flow.
+? Mean arterial pressure (MAP) 74 mmHg, CSF pressure 16 mmHg. Which change helps the cord the most? | Numbers | g4
++ MAP to 95 mmHg and CSF pressure to 10 mmHg || Right. From 58 to 85 mmHg: both sides of the subtraction.
+- CSF pressure to 0 mmHg as fast as possible || Bleeding in the head. The gain would be 16 mmHg only.
+- MAP to 80 mmHg || A gain of 6 mmHg.
+- MAP to 60 mmHg to protect the stent || The cord loses its last flow.
 # Step by step
 @cut c:lumbardrain | A catheter in the back
 +1 watch: The needle is wide. Blood thinners must be out of the system, as for an epidural. A bleed here can cost the legs.
 > New weakness of the legs 6 hours after a stent in the aorta. Put the steps in order | Rescue | g7
 Examine strength and feeling in both legs
 + It takes one minute, and it tells you later whether it gets better.
-Mean pressure up to 90 to 100
+Mean arterial pressure (MAP) up to 90 to 100 mmHg
 + Pressure is the fastest way to get blood to the cord.
 - It helps at once, but later you would not know whether it has helped.
 Lay flat, oxygen, hemoglobin over 10
@@ -404,7 +404,7 @@ It works in minutes with a few milliliters, the patient breathes alone, and pain
 - Has diabetes || No reason against it.
 - Is 91 years old || Often a good candidate, with a smaller dose.
 - Takes aspirin 81 mg || Aspirin alone is no reason against it.
-warn: Also not with a tight aortic valve that is severe, raised pressure in the skull, infected skin, or a patient who says no.
+warn: Also not with a tight aortic valve that is severe, raised intracranial pressure (ICP), infected skin, or a patient who says no.
 # Step by step
 @cut c:spinal | The needle finds the fluid
 +3 watch: Drug that is heavier than CSF sinks. Hip up or down decides which side gets more.
@@ -570,7 +570,7 @@ Pressure 168/112, sees sparks => Pre-eclampsia
 -3 It can cause seizures as well, but it does not depend on lying down.
 -4 It builds up over hours. It does not strike in a second.
 Worse lying, seizure, day 9 after birth => Clot in a brain vein
-+ Lying down makes the pressure in the head higher. After birth the blood clots easily.
++ Lying down makes the intracranial pressure (ICP) higher. After birth the blood clots easily.
 -1 This headache goes away lying down. Here you would expect the opposite.
 -2 The eyes and the number give you the clue here.
 -4 It builds up over days. It does not strike in a second.

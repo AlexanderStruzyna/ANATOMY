@@ -429,19 +429,19 @@ row: Look for | Bubble, clot, kink, empty bag | Long or stiff tubing, fast heart
 why: The mean hardly changes in either case. Treat the mean.
 ~ Match the finding to the cause | The curve | g4
 Arterial line 78/60, cuff 118/64, curve is flat => Air bubble or clot in the tubing
-+ Air or a clot swallows the peaks, so the curve gets flat and the upper number too low.
++ Air or a clot swallows the peaks, so the curve gets flat and the systolic pressure (the upper number) too low.
 -2 Air in the line swallows the peak. Here the peak is too high.
 -3 Air changes the shape of the curve. Here all values move together.
 -4 It could explain the curve, but not the hand.
 Arterial line 190/60, cuff 150/70, sharp peak => Underdamped tubing
-+ A long or stiff tube makes the peak ring too high. Trust the mean pressure and the cuff.
++ A long or stiff tube makes the peak ring too high. Trust the mean arterial pressure (MAP) and the cuff.
 -1 It makes the peak too high. Here the curve is flat.
--3 It changes the upper number, not the lower one.
+-3 It changes the systolic pressure (the upper number), not the lower one.
 -4 The curve is not sharp here. It is gone.
 All values 15 lower after the bed was raised => Sensor hangs in the wrong place
 + The sensor now hangs lower or higher than the heart. All values move by the same amount.
 -1 The curve would keep its shape. Here it is flat.
--2 The lower number would change as well.
+-2 The diastolic pressure (the lower number) would change as well.
 -4 The height moves the numbers. It does not take the curve away.
 Curve gone, hand is cold => Artery is closed: take it out
 + The hand needs the blood more than you need the number.
@@ -464,7 +464,7 @@ warn: Never give drugs through an arterial line. Red cap, red label. If it happe
 # Remember
 ## What to take with you | g10
 - Level with the heart, flush test, then believe the number.
-- Mean over top number.
+- Trust the mean arterial pressure (MAP) more than the systolic pressure.
 - Flat curve: bubble, clot or kink.
 - White hand: out at once.
 
@@ -517,18 +517,18 @@ Small waves again, 6 to 12: wedge
 + The balloon stops the flow, so you see through to the left atrium.
 - The balloon has not stopped in a small branch yet.
 ? The curve has been showing 28/3 for a minute and there are many extra beats. Where is the tip? | Curves | g3
-+ In the right ventricle: move on or pull back || Right. The bottom number near zero gives it away. Do not leave it there.
-- In the lung artery: fix it here || There the bottom number would be 8 to 15, with a notch.
++ In the right ventricle: move on or pull back || Right. A diastolic pressure near zero gives it away. Do not leave it there.
+- In the lung artery: fix it here || There the diastolic pressure would be 8 to 15 mmHg, with a notch.
 - In the wedge position: let the air out || The wedge has small waves, not a high peak.
 - In the right atrium: push on 10 cm || There is no high peak in the atrium.
 # Use it
 ## Four numbers for every round | g9p;g9
-num: Cardiac index = output / body surface: under 2.2 is shock ; Mixed venous saturation 65 to 75%: under 60 means the tissue is starving ; Resistance = (mean pressure − RA) / output × 80 ; Power = mean pressure × output / 451: under 0.6 W is a sign of high risk ; PAPi = (PA top − PA bottom) / RA: under 0.9 to 1 speaks for a weak right heart
-? Mean pressure 62, output 3.0 L/min. What is the cardiac power, and what does it mean? | Reading | g5
+num: Cardiac index = output / body surface: under 2.2 is shock ; Mixed venous saturation 65 to 75%: under 60 means the tissue is starving ; Resistance = (mean arterial pressure (MAP) − RA) / output × 80 ; Power = MAP × output / 451: under 0.6 W is a sign of high risk ; PAPi = (PA top − PA bottom) / RA: under 0.9 to 1 speaks for a weak right heart
+? Mean arterial pressure (MAP) 62 mmHg, output 3.0 L/min. What is the cardiac power, and what does it mean? | Reading | g5
 + 0.41 W: high risk, think of a pump early || Right. 62 × 3.0 / 451 = 0.41.
 - 0.41 W: normal, no change needed || Normal is about 1 W at rest.
 - 186 W: too high || Divide by 451.
-- It cannot be worked out without the wedge || Only mean pressure and output are needed.
+- It cannot be worked out without the wedge || Only MAP and output are needed.
 @walk 9 10
 # Dangers
 ## Three rules for the balloon | g9b;g9

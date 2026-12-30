@@ -35,8 +35,9 @@ ask: one question about a new situation
 - a wrong answer || why it is not the best, without giving away the right one      (three of these)
 ```
 
-- `pt:` is a line for this one patient ("For this patient"). Before `=>` stands a condition in JavaScript with the values of page 1: `sbp dbp map hr rr spo2 temp glu age gcs nih` (coma score, stroke score) and `is(/words/i)`, which looks in the name of the case, its group and the introduction. After it the words, with `{bp}`, `{map}`, `{temp}` … for the values, also `{map-20}`. A line whose value is missing does not appear.
+- `pt:` is a line for this one patient ("For this patient"). Before `=>` stands a condition in JavaScript with the values of page 1: `sbp dbp map hr rr spo2 temp glu age gcs nih` (Glasgow Coma Scale, NIH Stroke Scale) and `is(/words/i)`, which looks in the name of the case, its group and the introduction. After it the words, with `{bp}`, `{map}`, `{temp}` … for the values, also `{map-20}`. A line whose value is missing does not appear.
 - Sources stand in `sources.txt`: `code | short name | https://…`. Use the code in `num:` and inside a sentence as `[code]`. Open and read every source (at least its abstract) before you use it.
 - `on:` is tested on the name of the case and on its group in `<simulator>/ddxdata.js` (for example `lvo-left`, `sah`, `ich-lobar`), so one title can have several entries: aspirin after a stroke, aspirin in a heart attack.
 - Write for a complete beginner, in full sentences: say what a hard word means, and give the reason for every statement. No dashes, no arrows, no "Doctors call this …".
 - The right answer of `ask:` must not be the longest one by far, and the reason of a wrong answer must not name the right one.
+- Clinical names with abbreviation and unit where an entry first uses them: "mean arterial pressure (MAP) 72 mmHg", "intracranial pressure (ICP) 20 mmHg", "Glasgow Coma Scale (GCS) score". Plain words explain the name, they never replace it. `python3 tools/institution/names_check.py` must say "0 to fix".
