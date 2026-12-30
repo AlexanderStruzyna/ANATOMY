@@ -325,6 +325,15 @@ Over years an atrium becomes ready for AF. High blood pressure, a weak heart and
 ekg: Look for the traces of the cause on the 12 leads: tall QRS complexes from high blood pressure, signs of an old heart attack.
 why: AF is not only a fault in the electricity. It is a sign that the atrium has been under strain for a long time. That is why weight, blood pressure and sleep belong to the treatment just like the pills.
 
+## The timed shock, and an atrium that needs time | four | ra=P waves are back ; la=Its squeeze comes back later
+strip: syncaf c7:q-.1 r4:q+.7 13 pulse
+mark: z:s > Shock ; r1:p > First P wave ; r3:q r3:q+.2 =QRS, then the pulse
+The shock makes all cells fire at once. The many small waves find no cell that is awake, and they die. After a pause the sinus node leads again, and the first P wave appears.
+For AF the shock starts with at least 200 J, and it is timed on the R wave [af23]. In 276 people a first shock at the full strength of the machine worked in 75 of 100, and one of 125 J in 34 of 100 [shock20].
+The electricity of the atria is back at once. <b>Their squeeze is not.</b> Muscle that has only trembled for weeks needs time to learn to squeeze again. After less than a week of AF it comes back within about a day, after a long time of AF within about four weeks [stun03].
+ekg: Trembling line, shock, pause, then a P wave in front of every QRS. The strip looks healed, and it cannot show how weakly the atrium squeezes.
+why: As long as the atrium squeezes weakly, the blood stands still in its pouch and can clot. The danger of a stroke is greatest in the 30 days after the shock. That is why the blood thinner goes on for at least four weeks, also when the strip is normal [af23].
+
 === afrvr
 ## The same storm, but the door lets more through | four | ra=Many waves, as before ; la=Many waves, as before ; lv=148 beats a minute
 strip: afrvr live half

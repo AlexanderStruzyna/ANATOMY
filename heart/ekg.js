@@ -7,10 +7,10 @@
 import {Engine, EXTRA} from './rhythm.js?v=800';
 import {EKG, BY, GROUPS, LEVEL, STEPS, misread} from './ekgrhythms.js?v=800';
 import * as H3 from './ekg3d.js?v=800';
-import * as ES from './ekgstage.js?v=800';
-import * as EL from './ekglearn.js?v=800';
-import {story} from './ekgstory.js?v=800';
-import {clock, trace as charge} from './ekgnode.js?v=800';
+import * as ES from './ekgstage.js?v=805';
+import * as EL from './ekglearn.js?v=805';
+import {story} from './ekgstory.js?v=805';
+import {clock, trace as charge} from './ekgnode.js?v=805';
 import {twelve, twelveAt} from './ekg12.js?v=802';
 import {phasesOf, ODD} from './ekgphase.js?v=800';
 
@@ -177,14 +177,16 @@ function caption() {
 const buf = {dt:0.004, N:2700, k1:null, gen:-1, L:{II:new Float32Array(2700), V1:new Float32Array(2700), art:new Float32Array(2700)}};
 function fill() {
   const {dt, N} = buf, k = Math.floor(eng.t / dt); if (buf.gen !== eng.gen || buf.k1 == null || k - buf.k1 > N || k < buf.k1) buf.k1 = k - N;
-  for (let j = buf.k1 + 1; j <= k; j++) { const t = j * dt, i = ((j % N) + N) % N; buf.L.II[i] = eng.ecg(t, 'II'); buf.L.V1[i] = eng.ecg(t, 'V1'); buf.L.art[i] = eng.art(t); }
+  const zap = eng.beats.filter(b => b.shock).map(b => b.spike), jump = (v, t) => { for (const z of zap) { const x = t - z; if (x > 0 && x < 2.5) v = (x < 0.05 ? 3.2 * Math.sin(x / 0.05 * Math.PI) : 0) + v * Math.min(1, x / 1.2) + 0.9 * Math.exp(-x / 0.3); } return v; };   // a shock: the line jumps off the paper and needs a second to come back
+  for (let j = buf.k1 + 1; j <= k; j++) { const t = j * dt, i = ((j % N) + N) % N; buf.L.II[i] = jump(eng.ecg(t, 'II'), t); buf.L.V1[i] = jump(eng.ecg(t, 'V1'), t); buf.L.art[i] = eng.art(t); }
   buf.k1 = k; buf.gen = eng.gen;
 }
 // what a step points at on its strip: a distance between two moments, or one moment. M: {a, z, t: words}
 let marksAt = [], slower = 1;
 function pointOut(S, y1) {
-  const {c, w, t0, mm} = S, X = t => (t - t0) * 25 * mm, tight = w < 520, f = tight ? 12.5 : 14; c.font = `700 ${f}px system-ui,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; const rows = [-99, -99];
-  for (const m of marksAt) { const a = X(m.a), z = m.z == null ? a : X(m.z), mid = (a + z) / 2, tw = c.measureText(m.t).width + 12; if (z < 0 || a > w) continue; let x = Math.max(tw / 2 + 2, Math.min(w - tw / 2 - 2, mid)), r = rows[0] < x - tw / 2 ? 0 : rows[1] < x - tw / 2 ? 1 : -1; if (r < 0) { x = rows[0] + tw / 2 + 2; r = 0; } rows[r] = x + tw / 2 + 4; const ty = y1 - 11 - r * 21, by = y1 - 27 - (rows[1] > 0 || r ? 21 : 0);
+  const {c, w, t0, mm} = S, X = t => (t - t0) * 25 * mm, tight = w < 520, f = tight ? 12.5 : 14; c.font = `700 ${f}px system-ui,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; const rows = [-99, -99], put = [];
+  for (const m of marksAt) { const a = X(m.a), z = m.z == null ? a : X(m.z), mid = (a + z) / 2, tw = c.measureText(m.t).width + 12; if (z < 0 || a > w) continue; let x = Math.max(tw / 2 + 2, Math.min(w - tw / 2 - 2, mid)), r = rows[0] < x - tw / 2 ? 0 : rows[1] < x - tw / 2 ? 1 : -1; if (r < 0) { x = rows[0] + tw / 2 + 2; r = 0; } rows[r] = x + tw / 2 + 4; put.push([m, a, z, x, r, tw]); }
+  for (const [m, a, z, x, r, tw] of put) { const ty = y1 - 11 - r * 21, by = y1 - 27 - (rows[1] > 0 ? 21 : 0);
     c.strokeStyle = '#ffe14a'; c.lineWidth = 2; c.beginPath(); if (m.z != null) { c.moveTo(a, by - 7); c.lineTo(a, by + 5); c.moveTo(a, by); c.lineTo(z, by); c.moveTo(z, by - 7); c.lineTo(z, by + 5); } else { c.moveTo(a, ty - 9); c.lineTo(a, by - 20); c.moveTo(a - 4, by - 14); c.lineTo(a, by - 21); c.lineTo(a + 4, by - 14); } c.stroke();
     c.fillStyle = 'rgba(28,24,4,.93)'; c.beginPath(); c.roundRect(x - tw / 2, ty - 10, tw, 20, 6); c.fill(); c.fillStyle = '#ffe98a'; c.fillText(m.t, x, ty + 0.5); }
 }
@@ -196,14 +198,16 @@ function paper(c, w, h, mm) { c.fillStyle = '#0e1318'; c.fillRect(0, 0, w, h); f
 // everything drawn over the paper, shared by the live strip and the still comparison strips. S: {ctx, w, mm, t0, t1, E, x}
 function marksOn(S, y0, y1) {
   const {c, t0, t1, E} = S, X = t => (t - t0) * 25 * S.mm, font = Math.max(11, Math.min(13, S.mm * 2.7));
-  c.font = `700 ${font}px system-ui,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'top'; let last = {p:-99, q:-99, t:-99};
+  c.font = `700 ${font}px system-ui,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'top'; const words = [], order = E.beats.some(b => b.tcp || b.tspk) ? {q:0, t:1, p:2} : {q:0, p:1, t:2};   // under a pacer the T wave is what counts
   const af = ['af', 'vf', 'asys'].includes(E.kind), qt = (() => { const rr = 60 / Math.max(E.hr, 30); return Math.min(0.48, 0.4 * Math.sqrt(rr)); })();
   const band = (a, b, col) => { c.fillStyle = col + '1f'; c.fillRect(X(a), y0, Math.max(1, X(b) - X(a)), y1 - y0); };
-  const txt = (s, t, k) => { const x = X(t), w = c.measureText(s).width; if (x < 4 || x > S.w - 4 || Object.values(last).some(v => Math.abs(v - x) < w / 2 + 9)) return; c.fillStyle = COL[k]; c.fillText(s, x, y0 + 3); last[k] = x; };
+  const txt = (s, t, k) => { const x = X(t); if (x > 4 && x < S.w - 4) words.push([order[k], x, c.measureText(s).width, s, k]); };
   const L = E.beats.filter(b => !b.mute && (b.q ?? b.p ?? 0) > t0 - 0.8 && (b.p ?? b.q ?? 1e9) < t1).sort((a, b) => (a.p ?? a.q) - (b.p ?? b.q));
   if (E.mods.sine || E.kind === 'tdp' || E.kind === 'pmvt' || af && E.kind !== 'af') return;
-  for (const b of L) { if (b.q != null) { band(b.q - 0.005, b.q + S.qw(b), COL.q); txt('QRS', b.q + 0.045, 'q'); } if (b.p != null) { band(b.p - 0.01, b.p + 0.11, COL.p); txt('P', b.p + 0.05, 'p'); } if (b.q != null && b.p != null && b.q - b.p > 0.13) band(b.p + 0.11, b.q - 0.005, COL.pr); }
-  if (60 / Math.max(E.hr, 30) > 0.52 && E.kind !== 'flutter') for (const b of L) if (b.q != null) { const tc = b.q + (b.wide ? qt * 0.95 : qt * 0.78); band(tc - 0.09, tc + 0.1, COL.t); txt('T', tc, 't'); }
+  const Q = L.filter(b => b.q != null), zap = E.beats.filter(b => b.shock).map(b => b.spike), crowd = b => zap.some(z => z > b.q && z < b.q + 0.5) || Q.some(c => c.q > b.q + 0.05 && c.q < b.q + 0.42), under = b => b.q == null && Q.some(c => c.wide && b.p > c.q - 0.1 && b.p < c.q + 0.34 && crowd(c));
+  for (const b of L) { if (b.q != null) { band(b.q - 0.005, b.q + S.qw(b), COL.q); txt('QRS', b.q + 0.045, 'q'); } if (b.p != null && !under(b)) { band(b.p - 0.01, b.p + 0.11, COL.p); txt('P', b.p + 0.05, 'p'); } if (b.q != null && b.p != null && b.q - b.p > 0.13) band(b.p + 0.11, b.q - 0.005, COL.pr); }
+  if (60 / Math.max(E.hr, 30) > 0.52 && E.kind !== 'flutter') for (const b of L) if (b.q != null && !crowd(b)) { const tc = b.q + (b.wide ? qt * 0.95 : qt * 0.78); band(tc - 0.09, tc + 0.1, COL.t); txt('T', tc, 't'); }
+  const taken = []; for (const [, x, w, s, k] of words.sort((a, b) => a[0] - b[0])) { if (taken.some(([u, v]) => Math.abs(u - x) < (v + w) / 2 + 4)) continue; taken.push([x, w]); c.fillStyle = COL[k]; c.fillText(s, x, y0 + 3); }
 }
 function ladder(S, h) {
   const {c, t0, t1, E} = S, X = t => (t - t0) * 25 * S.mm, a0 = 3, a1 = h * 0.33, v0 = h * 0.67, v1 = h - 3, K = E.kind;
@@ -255,7 +259,7 @@ function draw() {
   c.save(); c.beginPath(); c.rect(0, lad, w, eh); c.clip(); trace('II', lad + lh * 0.62, mv, '#eaf4f7', 1.9); if (two) trace('V1', lad + lh * 1.5, mv, '#eaf4f7', 1.9); c.restore();
   c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '700 13px system-ui,sans-serif'; c.fillStyle = '#9fe3f2'; c.fillText('II', 6, lad + lh * 0.62 + 18); if (two) c.fillText('V1', 6, lad + lh * 1.5 + 18);
   if (show('lab') && !LX) tags(S, lad + eh - (show('meas') ? 34 : 12)); if (show('meas')) measures(S, lad + eh - 23); if (marksAt.length && !opt.cal) pointOut(S, lad + eh);
-  if (art) { const y = h - art; c.fillStyle = '#0b0f13'; c.fillRect(0, y, w, art); c.save(); c.beginPath(); c.rect(0, y, w, art); c.clip(); if (++artN % 12 === 1) { let a = 1e9, z = -1e9; const B = buf.L.art, {dt, N} = buf; for (let j = Math.ceil(t0 / dt); j <= buf.k1; j += 3) { const v = B[((j % N) + N) % N]; if (v < a) a = v; if (v > z) z = v; } artR = [a, z]; }
+  if (art) { const y = h - art; c.fillStyle = '#0b0f13'; c.fillRect(0, y, w, art); c.save(); c.beginPath(); c.rect(0, y, w, art); c.clip(); if (++artN % 12 === 1) { let a = 1e9, z = -1e9; const B = buf.L.art, {dt, N} = buf, end = replay?.rest ? Math.min(buf.k1, replay.b / dt) : buf.k1; for (let j = Math.ceil(Math.max(t0, replay?.rest ? replay.a : t0) / dt); j <= end; j += 3) { const v = B[((j % N) + N) % N]; if (v < a) a = v; if (v > z) z = v; } artR = [a, z]; }
     const flat = artR[1] - artR[0] < 9, lo = Math.min(20, artR[0] - 6), hi = Math.max(lo + 60, artR[1] + 8), k = (art - 6) / (hi - lo); trace('art', h - 3 + lo * k, k, '#ff6b62', 1.6); c.restore(); c.fillStyle = '#ff8a82'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '600 11.5px system-ui,sans-serif'; const s = flat ? 'Pressure: no pulse' : `Pressure ${Math.round(artR[1])}/${Math.round(artR[0])}`; c.fillStyle = '#0b0f13cc'; c.fillRect(2, y + 1, c.measureText(s).width + 8, 15); c.fillStyle = '#ff8a82'; c.fillText(s, 6, y + 12); }
   if (cell) charge(S, clock(eng, cur), low, cell);
   if (lad) ladder(S, lad);
@@ -336,7 +340,7 @@ function seekPart(st) {
 const cellOn = v => { opt.cell = !!v; document.body.classList.toggle('ekcell', !!v); };   // the charge of the sinus node, under the strip
 /** Shows one step: x is the rhythm that is learned, st the step (ekglearn.js). */
 function showStep(x, st, now) {
-  const X = !st.r || st.r === x.id ? x : BY[st.r] || story(x, st.r), part = st.ph; asking = false; at = ''; mag = 1; grid = null;
+  const X = !st.r || st.r === x.id ? x : BY[st.r] || story(x, st.r), part = st.ph; asking = false; at = ''; mag = st.near ? 2.1 : 1; grid = null;
   opt.lab = true; opt.lad = !!st.lad; opt.meas = !!st.meas; opt.pulse = !!st.pulse; opt.v1 = !!st.v1; cellOn(st.cell); opt.cal = false; marksAt = [];
   if (!mine || cur !== X && !(cur.id === X.id && cur.r === X.r) || mystery) run(X, false, true); else { mystery = false; unfreeze(); }
   heart3(X, false, {view:st.v || ES.viewOf(X), labels:st.l || [], path:st.path ?? (!!X.f?.path || X.f?.loop === 'avrt'), now}); chipText(); phaseRow();

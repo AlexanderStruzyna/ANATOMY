@@ -1,0 +1,87 @@
+// Pacing through the skin: the difference between electrical and mechanical capture. The pages of the lessons skill-cardiovert and skill-tcp use these steps too.
+
+=== tcp
+## A heart that is too slow | right | node!=Nothing gets through ; rv=34 beats a minute ; sa*=Goes on normally
+strip: chb live half pulse
+In this heart the way between the atria and the ventricles is broken. The sinus node fires, the atria answer, and then the wave stops. The ventricles are left alone.
+They do not stand still. A few cells in their wall fire by themselves, but slowly, 20 to 40 times a minute. Every squeeze is strong, there are just too few of them.
+The blood that the heart moves in a minute is the number of beats times the blood of one beat. At 34 beats the heart can fill more and squeeze harder, but this does not make up for the beats that are missing.
+ekg: P waves and QRS complexes, each with its own rhythm. The QRS complexes are far apart and wide.
+why: A backup beat has no gas pedal. It does not get faster when the person stands up or is bleeding. And it can stop without a warning. That is why the pads go on the chest early.
+
+## A push of current through the chest | front | rv=Close to the front pad ; lv=Farther away
+strip: capture s1:s-.3 s3:s+.35 8
+mark: s1:s s2:s ; s2:s s3:s
+The pads that can shock can also pace. The pacer sends small pushes of current from one pad to the other, 70 times a minute here. Each push is many times weaker than a shock, but it lasts long enough to wake up heart muscle, if enough of it reaches the heart.
+You set two things: the <b>rate</b>, how often it pushes, and the <b>output</b>, how strong each push is. The output is counted in milliamperes, mA.
+Most of the current never reaches the heart. It takes the way through skin, fat, muscle and air.
+ekg: Each push draws a tall, thin line, the spike. The spike is the current of the machine. It is not a heartbeat.
+why: The place of the pads matters. In 20 people who were paced after a planned shock, pads on the front and the back needed 93 mA, and pads on the front and the side 126 mA [tpad22]. Between front and back the heart lies right in the way of the current.
+
+## Too little current: nobody answers | four | lv=Only its own slow beats
+strip: capture o1:q-.2 o3:q+.4 12 pulse
+mark: s2:s > Spike, no answer ; o2:q+.07 > Own beat ; s4:s > Spike, no answer
+The machine pushes, and the heart does not notice. The current that arrives is too weak to make a single cell fire.
+The spikes march over the strip at 70 a minute. The heart beats at 34, just as before. The two have nothing to do with each other.
+Now raise the output step by step, 10 mA at a time, and look at the screen after every step.
+ekg: Behind a spike the line goes back to flat. There is no wide QRS, and above all there is no T wave.
+why: A cell of the heart answers fully or not at all. Below a certain strength nothing happens, and above it the whole muscle follows. This limit is different in every person. In 30 healthy volunteers it was about 80 mA [tcpain92].
+
+## The trap: a trace that only looks like a beat | four | lv=Still only its own slow beats
+strip: falsecap s2:s-.25 o4:q+.5 13 pulse
+mark: s4:s+.04 > Looks like a QRS ; o2:q+.07 > Real beat ; o3:q+.07 > Real beat
+After the spike the current leaves the skin slowly, and the line swings back. This swing can look like a QRS. A tired eye sees a spike with a beat behind it and is content.
+But look at the red line. The pulse comes 34 times a minute, only with the heart's own beats. The swings make no pulse, because no cell has fired.
+This mistake is common. Paramedics in one city had paced 23 people, and in all 23 they had written down that they felt a pulse. When the strips were read again, the heart had really followed the machine in only 4 of them [falsecap24].
+ekg: The question that uncovers it: <b>where is the T wave?</b> Muscle that has fired must recover, and recovery always draws a T wave. The trace of the current has none.
+why: The pushes of current make the muscles of the chest and the neck twitch at the rate of the machine. Under your finger at the neck this feels like a pulse. Take the groin instead, far away from the pads [sfpace26].
+
+## Electrical capture: every spike has a wide QRS and a T wave | four | rv*=The beat starts near the front pad ; lv=Follows
+strip: capture s5:s-.25 k4:q+.6 12
+mark: s6:s > No answer ; k1:q k1:e QRS ; k2:t > T wave ; k3:t > T wave
+At this output the current is strong enough. The muscle near the front pad fires, and from there the wave walks through both ventricles.
+It does not use the fast wiring, so the QRS is wide. Behind it follows a broad T wave that points the other way. Both must come after <b>every</b> spike, not only after some of them.
+This is electrical capture: the machine has taken over the electricity of the heart.
+ekg: Spike, wide QRS, broad T wave. Spike, wide QRS, broad T wave. And the heart's own slow beats are gone.
+why: They are gone because the pacer is faster. Each paced beat puts the whole muscle to sleep and also resets the cells of the backup beat, so they never get their turn.
+
+## Mechanical capture: a pulse with every spike | four | lv=Squeezes with every spike
+strip: capture s5:s-.25 k6:q+.7 13 pulse
+mark: k2:q k2:q+.2 =QRS, then the pulse ; k5:q k5:q+.2 =QRS, then the pulse
+Electrical capture means that the muscle was told to squeeze. <b>Mechanical capture means that it does squeeze</b>, and that blood moves. Only this keeps a person alive.
+You prove it in the person, not on the screen:
+- <b>The pulse in the groin</b> comes as often as the spikes, 70 times a minute here.
+- <b>The pressure</b> goes up. In the four people whose hearts really followed the machine, it rose by about 40 mmHg. In the others it did not change [falsecap24].
+- <b>The wave of the finger clip</b> or of an arterial line shows one hill for every spike.
+- <b>Ultrasound</b> of the heart is the clearest proof: you see the walls move with every spike.
+- <b>The person</b> wakes up, and the skin gets warm.
+ekg: The red line now rises behind every spike, and the pressure climbs from beat to beat.
+why: No single sign is enough. In 253 people paced by ambulance crews, a finger clip that kept time with the pacer was wrong in about 19 of 100 people whose hearts did not follow it [capture26]. So look for the T wave on the screen and for the pulse in the person, both together.
+
+## Every spike is answered, and still no pulse | four | lv=Gets the order, but does not squeeze
+strip: nomech k2:q-.25 k7:q+.5 12 pulse
+mark: k3:t > T wave ; k5:t > T wave
+On the screen everything is right: spike, wide QRS, T wave, every time. The yellow wave runs through the muscle. But the walls stand still, and the red line is flat.
+This is electrical capture without mechanical capture. The person has no pulse, so this is a cardiac arrest: start chest compressions. You may do them over the pads.
+Then look for the reason why the muscle cannot follow: too little oxygen, too much acid or potassium, too little blood in the body, a sac full of blood around the heart, air under pressure in the chest, a large clot in the lungs, a large heart attack.
+ekg: It cannot be seen on the strip. That is the point of this step.
+why: The pacer brings only the order. The work needs oxygen and energy, and something to pump. More output does not give the muscle any of these.
+
+## After a shock the heart can stay slow | right | sa=Wakes up late ; rv=Waits
+strip: slowaf c5:q-.1 b2:q+.5 13 pulse
+mark: z:s > Shock ; z:s b1:p Pause
+The shock has ended a fast rhythm. Now the sinus node should take the lead. But for weeks or months it was run over by the fast waves, and it may be tired or sick itself.
+After 6,906 shocks for atrial fibrillation the heart stood still for more than five seconds or beat slower than 40 a minute 63 times. That is about 1 of 100. Seven people needed a short resuscitation, and two needed pacing [fincv13].
+A short pause is normal, and most pauses end by themselves. Watch the screen, keep a hand on the pulse, and count.
+ekg: Shock, a flat line, then a slow P wave with a QRS. The red line falls until the first beat comes.
+why: It happens more often in old age. Within 30 days after a planned shock about 1 of 100 people aged 65 had serious trouble with a slow rhythm, and about 5 of 100 people aged 90 [bradycv22]. The shock does not make the node sick. It only uncovers what the fast rhythm had hidden.
+
+## The pads that gave the shock can pace | four | rv*=The beat starts near the front pad ; lv=Squeezes with every spike
+strip: slowaf b2:q-.3 k5:q+.7 14 pulse
+mark: b3:q > Slow beat ; s1:s > No answer yet ; k2:t > T wave ; k4:q k4:q+.2 =QRS, then the pulse
+If the rhythm stays too slow and the pressure stays low, turn the dial from DEFIB to PACER. The pads are already on the chest.
+Set the rate to 60 to 80. Raise the output until every spike has a wide QRS <b>and</b> a T wave. Then feel in the groin for a pulse with every spike.
+Leave the output a little above this limit, about 10 mA, so that the capture is not lost when the person moves or sweats.
+Timing the shock and pacing are two different things. <b>SYNC</b> looks for a beat that is there and fires on it, once. The <b>pacer</b> makes beats where they are missing, again and again.
+ekg: Slow beats, then spikes. From the second spike on, each one has its answer.
+why: Pacing through the skin hurts. Healthy volunteers gave the pain about 3 of 5 points, and one of 30 could not stand two minutes of it [tcpain92]. Give a painkiller and light sedation, and call early for a pacing wire through a vein.

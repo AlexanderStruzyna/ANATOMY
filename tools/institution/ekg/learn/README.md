@@ -26,8 +26,12 @@ why: Two things have now come together ...                                      
   the P wave, `q` start and `e` end of the QRS, `t` peak of the T wave, `n` the next QRS, plus or minus seconds. In a story (`heart/ekgstory.js`) the beat
   comes first: `early:p`. In a normal rhythm a letter in front picks the beat: `p` one with P wave and QRS, `q` one with QRS, `P` a P wave without QRS,
   `odd` the beat that makes the rhythm, `p1` `p2` `p3` a beat that starts low, on the left or high in the atria (wap, mat). A beat without a QRS has no `n`: use `p` plus seconds.
+  `s` is a spike of a pacer, or the shock itself (`z:s`).
   Stories: avnrt faint speedup breath rescue saweck endings (one early beat, three endings) afstart (a burst from a lung vein, atrial fibrillation, and its end)
-  deficit (fast atrial fibrillation with beats that make no pulse) uncover (flutter, then adenosine) oneone (every wave of a flutter gets through). Behind it: `pulse`, `cell` (the charge of the sinus node as a curve under the strip), `meas`, `lad`, `v1`.
+  deficit (fast atrial fibrillation with beats that make no pulse) uncover (flutter, then adenosine) oneone (every wave of a flutter gets through);
+  shocks: syncvt (ventricular tachycardia v1 v2 …, the shock z, beats with a pulse r1 r2 …) nopulse (the same, but the beats e1 e2 … make no pulse) syncaf (c1 …, z, r1 …) slowaf (c1 …, z, slow beats b1 b2 b3, then the pads: s1 k1 k2 …);
+  pads: capture (own beats o1 …, spikes without an answer s1 to s6, then k1 to k8 with an answer) falsecap (o1 …, spikes s1 … whose trace looks like a beat) nomech (k1 … electrical capture without a pulse).
+  Behind it: `pulse`, `cell` (the charge of the sinus node as a curve under the strip), `meas`, `lad`, `v1`, `near` (large paper, for one beat).
 - **mark**: `from to Words` draws a bracket with the time (`from to =Words` only the words), `at > Words` an arrow. Several marks in one line, with `;` between them.
   `strip:`, `mark:`, `ekg:`, `why:` and `go:` stand only once in a step.
 - **go**: `rhythm | words`: a button to the steps of another rhythm.
