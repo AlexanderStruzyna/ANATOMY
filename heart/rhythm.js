@@ -281,9 +281,9 @@ export class Engine {
     const rr = 60 / Math.max(this.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1) * (m.dig ? 0.85 : 1) * (m.shortQT ? 0.74 : 1);
     const st = this.st && this.st.v ? this.st : null;
     for (const b of this.beats) {
-      if (b.p !== null) { const x = t - b.p; if (x > -0.05 && x < 0.16) { const pa = m.peakedT ? 0.35 : 1;
-        if (b.pv) { const u = [P_LOW, P_LEFT, P_HIGH, P_VEIN][b.pv - 1]; add(u, 1.3 * g(x, 0.04, 0.022)); add(P_LA, 0.5 * pa * g(x, 0.07, 0.02)); }
-        else { add(P_RA, pa * g(x, 0.035, 0.02)); add(P_LA, pa * g(x, 0.068, 0.02)); } } }
+      if (b.p !== null) { const x = t - b.p; if (x > -0.05 && x < 0.16) { const pa = m.peakedT ? 0.35 : 1, pp = m.ppulm ? 2.3 : 1;   // ppulm: P pulmonale, a tall peaked P (over 2.5 mm in II) from a loaded right atrium
+        if (b.pv) { const u = [P_LOW, P_LEFT, P_HIGH, P_VEIN][b.pv - 1]; add(u, 1.3 * (m.ppulm ? 1.5 : 1) * g(x, 0.04, 0.022)); add(P_LA, 0.5 * pa * g(x, 0.07, 0.02)); }
+        else { add(P_RA, pa * pp * g(x, 0.035, m.ppulm ? 0.016 : 0.02)); add(P_LA, pa * g(x, 0.068, 0.02)); } } }
       if (b.q === null) continue;
       const x = t - b.q; if (x < -0.12 || x > 0.9) continue;
       const amp = b.alt * (m.lowVolt ? 0.35 : 1);
@@ -295,7 +295,8 @@ export class Engine {
       else {
         add(m.lafb ? Q_SEPT_LAF : Q_SEPT, amp * g(x, 0.012 * w, 0.006 * w));
         add(m.lafb ? Q_APEX_LAF : Q_APEX, amp * g(x, 0.03 * w, 0.009 * w));
-        add(m.lafb ? Q_LVF_LAF : Q_LVF, amp * lv * g(x, 0.047 * w, 0.0105 * w));
+        add(m.lafb ? Q_LVF_LAF : Q_LVF, amp * lv * (m.rad ? 0.4 : 1) * g(x, 0.047 * w, 0.0105 * w));
+        if (m.rad) add([-0.85, -0.6, 0.25], amp * g(x, 0.05 * w, 0.011 * w));   // rad: right axis from a loaded right ventricle (I negative, aVF positive, taller R in V1)
         add(Q_BASE, amp * (rb ? 0.4 : 1) * g(x, 0.068 * w, 0.01 * w));
         if (rb) add(Q_RBBB, amp * g(x, 0.1, 0.022));
         if (m.s1q3t3) { add([0, 0.4, 0], g(x, 0.012, 0.006)); add([-0.6, 0, 0.15], g(x, 0.072, 0.013)); }
