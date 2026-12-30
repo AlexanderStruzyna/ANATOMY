@@ -3,8 +3,8 @@ import * as LES from './lesion3d.js?v=800';
 import * as __C from './core.js?v=800'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED} from './rhythm.js?v=800';
 import {RX, DX} from './explain.js?v=800';
-import {SCEN, GROUPS} from './scen.js?v=800';
-import {PT} from './patients.js?v=800';
+import {SCEN, GROUPS} from './scen.js?v=802';
+import {PT} from './patients.js?v=802';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';

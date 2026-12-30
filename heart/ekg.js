@@ -11,7 +11,7 @@ import * as ES from './ekgstage.js?v=800';
 import * as EL from './ekglearn.js?v=800';
 import {story} from './ekgstory.js?v=800';
 import {clock, trace as charge} from './ekgnode.js?v=800';
-import {twelve, twelveAt} from './ekg12.js?v=800';
+import {twelve, twelveAt} from './ekg12.js?v=802';
 import {phasesOf, ODD} from './ekgphase.js?v=800';
 
 const $ = s => document.querySelector(s);

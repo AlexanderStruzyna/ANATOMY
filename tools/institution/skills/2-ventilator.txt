@@ -783,24 +783,24 @@ tip: Always go down the same ladder: 6, then 5, then 4 mL per kg. After each ste
 ~ Four patients with ARDS. What do you change first? | Two limits | x:vent/ardspeepin
 Breath 8 mL per kg, plateau 32, push 22 => Make the breath smaller
 + 8 mL per kg is the upper end of the range. Going to 6 lowers the plateau and the push together.
--2 The pressures are too high here. More breaths would only repeat the stretch more often.
--3 More pressure at the end of the breath would lift the plateau even further over 30.
--4 Oxygen has no effect on how far the lung is stretched.
+*2 The pressures are too high here. More breaths would only repeat the stretch more often.
+*3 More pressure at the end of the breath would lift the plateau even further over 30.
+*4 Oxygen has no effect on how far the lung is stretched.
 Breath 6 mL per kg, plateau 24, push 13, pH 7.18 => Raise the rate
 + His lung is safe. Only the acid is too high, and more breaths carry out more carbon dioxide.
--1 Even less carbon dioxide would leave, and the pH would fall further.
--3 This would not take away any acid. He needs more moving air.
--4 The oxygen dial does nothing for the pH.
+*1 Even less carbon dioxide would leave, and the pH would fall further.
+*3 This would not take away any acid. He needs more moving air.
+*4 The oxygen dial does nothing for the pH.
 Breath 6 mL per kg, plateau 21, push 13, finger 86% on 80% oxygen, PEEP 8 => Raise PEEP
 + Much of his lung is closed, and there is still room up to a plateau of 30.
--1 The stretch is already in the safe range. A smaller breath opens nothing.
--2 More breaths barely help the oxygen. The blood needs more open sacs.
--4 He needs more oxygen in the blood, not less.
+*1 The stretch is already in the safe range. A smaller breath opens nothing.
+*2 More breaths barely help the oxygen. The blood needs more open sacs.
+*4 He needs more oxygen in the blood, not less.
 Breath 6 mL per kg, plateau 25, push 12, finger 99% on 70% oxygen => Turn the oxygen down
 + 92 to 96% is enough. At 99% you would not notice when his lungs get worse.
--1 His pressures are safe. A smaller breath would only cost him pH.
--2 Nothing here says that he moves too little air.
--3 His blood already carries more oxygen than he needs.
+*1 His pressures are safe. A smaller breath would only cost him pH.
+*2 Nothing here says that he moves too little air.
+*3 His blood already carries more oxygen than he needs.
 
 # Enough oxygen
 ## 92 to 96% is the goal | x:vent/ardspeepin=80% oxygen; x:vent/ardssafe=60% oxygen
@@ -1105,24 +1105,24 @@ err: Turning the limit down until the alarm is quiet, "to protect her lungs" | E
 ~ Four patients with asthma on a ventilator. What do their numbers tell you? | Pressures | x:vent/asthin
 Peak 68, plateau 18, trapped 4 => Narrow airways, but the lungs are not too full
 + 50 of the 68 are used up on the way in. The plateau and the trapped pressure are low, so the settings are right. Now the medicines have to open the airways.
--2 Then the plateau and the trapped pressure would be high.
--3 A breath that is cut short shows a small volume and an alarm. Here nothing like that is reported.
--4 Something that presses on the lung raises the plateau. His is 18.
+*2 Then the plateau and the trapped pressure would be high.
+*3 A breath that is cut short shows a small volume and an alarm. Here nothing like that is reported.
+*4 Something that presses on the lung raises the plateau. His is 18.
 Peak 60, plateau 36, trapped 19 => Too much air stays behind after each breath
 + The plateau is high because the lungs are already full before the breath comes. The 19 prove it.
--1 These lungs are too full: plateau 36, and 19 stay behind.
--3 The numbers say nothing about a small breath. They say that too much air is inside.
--4 That would raise the plateau too, but it does not leave a trapped pressure of 19.
+*1 These lungs are too full: plateau 36, and 19 stay behind.
+*3 The numbers say nothing about a small breath. They say that too much air is inside.
+*4 That would raise the plateau too, but it does not leave a trapped pressure of 19.
 Peak 40, breath 180 mL, the alarm sounds every time => The limit is too low and ends every breath early
 + The peak stands exactly at 40, the limit of many ventilators, and the volume is tiny.
--1 The airways may well be narrow. But the first problem is that hardly any air goes in.
--2 With such small breaths little air can stay behind.
--4 First look at the limit. The peak stops exactly at 40, and that is no accident.
+*1 The airways may well be narrow. But the first problem is that hardly any air goes in.
+*2 With such small breaths little air can stay behind.
+*4 First look at the limit. The peak stops exactly at 40, and that is no accident.
 Peak 74, plateau 41, trapped 3, one side is silent => Something presses on one lung or blocks it
 + The plateau is high although little air is trapped. Together with one silent side, think of air around the lung or a tube that has slipped too deep.
--1 The plateau is 41, so the pressure does reach the lungs.
--2 Only 3 are trapped. That does not explain a plateau of 41.
--3 No small breath is reported here, and the peak is far above 40.
+*1 The plateau is 41, so the pressure does reach the lungs.
+*2 Only 3 are trapped. That does not explain a plateau of 41.
+*3 No small breath is reported here, and the peak is far above 40.
 
 # Let the air out
 ## Take her off the ventilator | x:vent/asthoff
@@ -1250,24 +1250,24 @@ This is the most important table of the lesson. She gets less than half as much 
 ~ Four patients with asthma on a ventilator. What do you change first? | New settings | x:vent/asthsafe
 Rate 20, breath 7 mL per kg, plateau 33, trapped 14 => Turn the rate down
 + The size of the breath is right, but there is no time for the way out. Fewer breaths bring the most.
--2 The breath is already inside the range of 6 to 8. A smaller one would bring little.
--3 The pressures show that the machine does get the breath in. The trouble is that it does not come out.
--4 More PEEP would lie on top of the air that is already trapped.
+*2 The breath is already inside the range of 6 to 8. A smaller one would bring little.
+*3 The pressures show that the machine does get the breath in. The trouble is that it does not come out.
+*4 More PEEP would lie on top of the air that is already trapped.
 Rate 10, breath 12 mL per kg, plateau 32, trapped 9 => Make the breath smaller
 + The rate is already slow. 12 mL per kg is far too much, also for healthy lungs.
--1 10 a minute is where you want to be. Going lower would bring little.
--3 No breath is cut off here. On the contrary, each one is much too large.
--4 His lungs are too full. PEEP would fill them further.
+*1 10 a minute is where you want to be. Going lower would bring little.
+*3 No breath is cut off here. On the contrary, each one is much too large.
+*4 His lungs are too full. PEEP would fill them further.
 Rate 12, breath 7 mL per kg set, but only 180 mL come out, the alarm sounds => Raise the pressure limit
 + The machine ends each breath as soon as the peak reaches the limit. So he hardly gets any air.
--1 With 180 mL a breath he already gets far too little air. Fewer breaths would make it worse.
--2 The breath that arrives is already much too small.
--4 PEEP lifts the peak. The limit would be reached even earlier.
+*1 With 180 mL a breath he already gets far too little air. Fewer breaths would make it worse.
+*2 The breath that arrives is already much too small.
+*4 PEEP lifts the peak. The limit would be reached even earlier.
 Rate 12, breath 7 mL per kg, plateau 18, he wakes up and pulls, but some pulls bring no breath => Try a little more PEEP
 + Trapped pressure stands between his pull and the machine. Some PEEP makes it easier to start a breath, as long as the plateau does not climb.
--1 The rate is slow, and the plateau is low. The trouble is the start of the breath.
--2 The breath has the right size. The machine just does not notice when he wants one.
--3 The breaths that he gets are complete. Nothing is cut off.
+*1 The rate is slow, and the plateau is low. The trouble is the start of the breath.
+*2 The breath has the right size. The machine just does not notice when he wants one.
+*3 The breaths that he gets are complete. Nothing is cut off.
 
 # Carbon dioxide
 ## 64 is allowed | x:vent/asthsafe
@@ -1552,24 +1552,24 @@ num: 12 against 18 of 100 | needed the tube again within a week, with the mask a
 ~ Asthma or COPD? What belongs to whom? | Two patients | x:scan/chestcopd
 The finger should show 93 to 95% => The young woman with asthma
 + A little reserve is good for her, and oxygen does not raise her carbon dioxide much.
--2 In him this would be too much. His goal is 88 to 92%.
--3 These are both together. But the goals for the oxygen are different.
--4 A healthy person has 95 to 100% without any help.
+*2 In him this would be too much. His goal is 88 to 92%.
+*3 These are both together. But the goals for the oxygen are different.
+*4 A healthy person has 95 to 100% without any help.
 A carbon dioxide of 55 is the goal, not a problem => The old man with COPD
 + His kidneys got used to it over the years. With 40 his blood would be too alkaline.
--1 Her carbon dioxide was about 40 before the attack. 64 is only allowed for a while.
--3 For one of them it is normal, for the other it is not.
--4 In a healthy person it is 35 to 45.
+*1 Her carbon dioxide was about 40 before the attack. 64 is only allowed for a while.
+*3 For one of them it is normal, for the other it is not.
+*4 In a healthy person it is 35 to 45.
 A slow rate and a long time to breathe out => Both of them
 + In both the air gets out too slowly. That is the heart of this lesson.
--1 It helps her, but not only her.
--2 It helps him, but not only him.
--4 Healthy lungs empty in 2 seconds. They do not need more time.
+*1 It helps her, but not only her.
+*2 It helps him, but not only him.
+*4 Healthy lungs empty in 2 seconds. They do not need more time.
 14 breaths of 450 mL, and the lungs are empty after 2 seconds => Neither: these are healthy lungs
 + This is how you ventilate a person without a lung disease, for example during an operation.
--1 Her lungs need 14 seconds to empty.
--2 His airways fall shut when he breathes out. He needs more time too.
--3 For both of them this would be too fast at the height of the attack.
+*1 Her lungs need 14 seconds to empty.
+*2 His airways fall shut when he breathes out. He needs more time too.
+*3 For both of them this would be too fast at the height of the attack.
 
 # Remember
 ## What to take with you | x:vent/asthsafe
@@ -2233,24 +2233,24 @@ err: "He is still weak, let us give him another day" | Another day without work 
 ~ Four patients, seven in the morning. What does each of them need first? | Ready to try | x:vent/tax
 Pneumonia, getting better, awake. 94% with 40% oxygen and a PEEP of 5. No medicine for the blood pressure => A breathing test today
 + All five answers are yes. Nothing speaks against trying, so today is the day.
--2 Look at the oxygen again. This patient needs only little help from the machine.
--3 This patient is already awake.
--4 The blood pressure is steady here, without any medicine.
+*2 Look at the oxygen again. This patient needs only little help from the machine.
+*3 This patient is already awake.
+*4 The blood pressure is steady here, without any medicine.
 Flu, awake and calm. 90% with 70% oxygen and a PEEP of 14 => More time for the lungs, with the machine
 + So much oxygen and so much pressure cannot be given without a tube. Without them a large part of this lung would close within minutes.
--1 The first five questions include the oxygen. Read how much of it is needed here.
--3 This patient is awake already.
--4 No medicine for the blood pressure is mentioned here. The problem lies in the lungs.
+*1 The first five questions include the oxygen. Read how much of it is needed here.
+*3 This patient is awake already.
+*4 No medicine for the blood pressure is mentioned here. The problem lies in the lungs.
 Overdose of pills two days ago. 98% with 30% oxygen. Propofol is running, and the eyes stay closed => A pause in the sleep medicine
 + Nobody can say if the breathing is strong enough as long as the medicine switches off the signal.
--1 In deep sleep the signal to breathe is missing, and so is the cough. The test would tell you nothing.
--2 These lungs are fine: 98% with only 30% oxygen.
--4 There is no word about the blood pressure here. Look at the eyes.
+*1 In deep sleep the signal to breathe is missing, and so is the cough. The test would tell you nothing.
+*2 These lungs are fine: 98% with only 30% oxygen.
+*4 There is no word about the blood pressure here. Look at the eyes.
 Blood poisoning. Norepinephrine runs at 0.4 mcg/kg/min, and the dose has to be raised again and again => A steady blood pressure
 + The heart and the vessels are fighting already. The work of breathing would come on top of it.
--1 The third question asks about the blood pressure. Here it is far from steady.
--2 The oxygen is not the problem that is described here.
--3 Sleep medicine is not mentioned here. Look at the drip that is.
+*1 The third question asks about the blood pressure. Here it is far from steady.
+*2 The oxygen is not the problem that is described here.
+*3 Sleep medicine is not mentioned here. Look at the drip that is.
 
 # The breathing test
 ## Two kinds of test: with a small push, or with none | x:vent/taxps=With a small push;x:vent/taxtee=Without any help
@@ -2539,24 +2539,24 @@ why: Nothing about his COPD has been healed in these three days. The load has be
 ~ Four patients fail their test. Where do you look first? | The test fails | x:pump/tired
 Her blood pressure jumped to 190/100 in the test. Now there are crackles in both lungs, and pink foam comes up the tube => At the heart: water in the lungs
 + The jump in the blood pressure, the crackles and the foam fit together. Her heart could not take the extra work.
--2 Look at the blood pressure and the foam. A weak signal does not make either of them.
--3 Trapped air makes a whistling sound and a long breath out. It does not make foam.
--4 Weak muscles make small breaths. They do not fill the lungs with foam.
+*2 Look at the blood pressure and the foam. A weak signal does not make either of them.
+*3 Trapped air makes a whistling sound and a long breath out. It does not make foam.
+*4 Weak muscles make small breaths. They do not fill the lungs with foam.
 He takes only 7 slow breaths a minute, and his eyes keep closing. A fentanyl drip ran until this morning => At the signal: a medicine still works
 + Slow breathing is the hint. If the load were too heavy, he would breathe fast.
--1 There is no crackle and no foam here. Look at how fast the breaths come.
--3 With trapped air he would struggle and breathe fast. He does the opposite.
--4 With weak muscles he would try more often. He does not even try.
+*1 There is no crackle and no foam here. Look at how fast the breaths come.
+*3 With trapped air he would struggle and breathe fast. He does the opposite.
+*4 With weak muscles he would try more often. He does not even try.
 You hear whistling when the air comes out, and the next breath begins before the flow is back at zero => At the airways: narrow, with trapped air
 + The flow line tells you that air is still on its way out when the next breath comes in.
--1 Water crackles, and it does so on the way in. Listen to when this sound comes.
--2 The breathing is fast here. The order to breathe is given.
--4 Something is wrong with the way of the air. The sound and the line both say so.
+*1 Water crackles, and it does so on the way in. Listen to when this sound comes.
+*2 The breathing is fast here. The order to breathe is given.
+*4 Something is wrong with the way of the air. The sound and the line both say so.
 Heart, lungs and fluid are fine. After a week almost without food her phosphate is 1.0 mg/dL (normal 2.5 to 4.5) => At the muscles: they have no fuel
 + Muscles need phosphate for each pull. Without it even a healthy diaphragm gets weak.
--1 The heart is named here as fine.
--2 Nothing here points to a medicine. Look at the blood test.
--3 The lungs are named here as fine.
+*1 The heart is named here as fine.
+*2 Nothing here points to a medicine. Look at the blood test.
+*3 The lungs are named here as fine.
 
 ? A woman fails her test after 25 minutes. Her blood pressure has gone from 130/75 to 185/100, and the ultrasound shows water in her lungs that was not there before. What helps her before the next test? | The test fails | x:scan/chestwet
 + Taking out the extra water, and keeping her blood pressure down in the test || Her heart could not take the extra work. With less blood to pump and less to push against, it can. Then the lungs stay dry.

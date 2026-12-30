@@ -87,7 +87,7 @@ export const SCEN2 = [
  vit:V({hr:0, sbp:20, dbp:10, spo2:80, cvp:14, ci:0, svo2:35}), lead:'II', vis:{qv:1, qa:0.5}, view:'back', show:{cond:true},
  sum:'Halfway through a T10-L3 fusion, a 63-year-old in the prone position suddenly goes into VF. The wound is open and the patient is on a Jackson table.',
  find:['VF on the monitor, arterial line flat, EtCO2 falls toward zero', 'Causes in prone spine surgery: air embolism, hemorrhage, hyperkalemia, anaphylaxis, myocardial ischemia, compression of the IVC by a poorly placed frame'],
- mgmt:['Start CPR in the prone position (hands on the spine between the scapulae, a fist under the sternum for counter-pressure) rather than delaying to turn', 'Defibrillate prone: pads placed front-back or both sides of the back', 'Turn supine when it can be done safely and quickly; pack the wound'],
+ mgmt:['Start CPR in the prone position at once (heel of the hand on the spine at the lower tips of the scapulae, about T7 to T9 and above the wound, a firm cushion or a fist under the sternum for counter-pressure) rather than delaying to turn', 'Defibrillate prone: one pad under each armpit, or one below a scapula and one on the side of the chest', 'Turn supine when it can be done safely and quickly; pack the wound'],
  watch:['Air embolism: flood the field with saline, lower the head', 'Use EtCO2 to judge CPR quality'],
  tx:[{label:'Prone CPR and defibrillation', seq:[{rhythm:'asys', t:2.0}, {rhythm:'stach', hr:110}], set:{hr:110, vit:{hr:110, sbp:92, dbp:56, spo2:95, cvp:10, ci:2.1, svo2:60}, vis:{qv:0, qa:0}}, note:'ROSC. Find the cause, close or pack the wound, and plan the next steps.'}]},
 

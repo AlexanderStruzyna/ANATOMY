@@ -1,9 +1,9 @@
 import {MORE} from './cases2.js?v=800';
-import {MORE3} from './cases3.js?v=800';
+import {MORE3} from './cases3.js?v=802';
 import {MORE4} from './cases4.js?v=800';
 import {MORE5} from './cases5.js?v=800';
 import {MORE7} from './cases7.js?v=800';
-import {MORE8} from './cases8.js?v=800';
+import {MORE8} from './cases8.js?v=802';
 import {MORE9} from './cases9.js?v=800';
 import {DEEP8} from './casedeep8.js?v=800';
 import {MORE6} from './cases6.js?v=800';
@@ -41,7 +41,7 @@ export const CASES = [
 {id:'covid', grp:'Infection', t:'Viral pneumonia (COVID-19), "happy hypoxia"', sum:'58-year-old woman (restaurant owner), day 9 of COVID-19. Walks in talking in full sentences with SpO2 84%.',
   exam:['RR 26, SpO2 84% on room air, comfortable', 'Few crackles', 'HR 98, BP 128/76'],
   cxr:'Bilateral peripheral, lower-zone ground-glass and patchy consolidation.',
-  pat:{sex:'F', ht:163, shunt:0.28, C:0.06, drive:1.25, temp:38.0, vq:0.2}, start:{}, vs:{ggo:0.9, posture:'semi'},
+  pat:{sex:'F', ht:163, shunt:0.28, C:0.06, drive:1.25, temp:38.0, vq:0.2, RR0:18, VCO2:235, HR0:82, MAP0:93, PP:50}, start:{}, vs:{ggo:0.9, posture:'semi'},
   dx:{covid:true, ards:false, infection:false}, img:'covid',
   key:['hfnc', 'steroid', 'prone'], harm:{abx:'Viral pneumonia: antibiotics only if bacterial co-infection is suspected.'},
   pearls:['Silent ("happy") hypoxia: low SpO2 with little distress because CO2 is still normal; CO2, not O2, is what drives the feeling of breathlessness.', 'Dexamethasone 6 mg for 10 days in patients needing oxygen (RECOVERY).', 'HFNC plus awake proning may avoid intubation; watch the ROX index (SpO2/FiO2 ÷ RR): < 3.85 at 12 h predicts failure.']},

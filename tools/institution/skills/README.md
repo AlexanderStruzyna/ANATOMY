@@ -32,6 +32,7 @@ src: name | https://...                  under a question it goes to the page be
 > Put in order | topic | pictures        one item on each line, each with its reasons below it
 + why it is right here                   shown after the right tap
 - why it is not, elsewhere               shown when it is tapped too early or for another item; -3 only when it is tapped for item 3
+*3 why the answer of number 3 is not right here   (match only) the same reason, written under the item where it is shown. Use this one: `-3` is easily written the wrong way around
 ! Title | exercise | topic               hands on: an exercise of institution/hands.js
 
 @cut c:chest 0-3 | name                  pages from an insertion cutaway, one for each step; +1 watch: ... adds to step 1

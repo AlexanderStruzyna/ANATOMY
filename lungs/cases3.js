@@ -60,7 +60,7 @@ export const MORE3 = [
   exam:['Sedated and paralyzed, prone, VC VT 450, RR 30, PEEP 14, FiO2 100%', 'SpO2 84%, HR 124, MAP 68 on norepinephrine', 'Plateau pressure 31, pH 7.18, PaCO2 78'],
   cxr:'White-out of both lungs with air bronchograms; no pneumothorax.',
   labs:'P/F 60 for over 6 hours. Murray score 3.5. Lactate 2.2. Influenza A PCR positive; no bacterial co-infection so far.',
-  pat:{C:0.02, shunt:0.70, recruit:0.4, ards:true, sedation:0.95, drive:1.6, temp:38.8, HR0:118, MAP0:70, preload:0.5, VCO2:280, vq:0.1, age:34}, start:{intubated:true, vent:{VT:450, RR:30, PEEP:14, FiO2:100, Plim:50}},
+  pat:{C:0.0265, shunt:0.76, recruit:0.4, ards:true, sedation:0.95, drive:0.2, temp:38.8, HR0:98, MAP0:86, PP:44, preload:0.5, VCO2:280, vq:0.1, alveolarDead:0.54, age:34}, start:{intubated:true, vent:{VT:450, RR:30, PEEP:14, FiO2:100, Plim:50}},
   vs:{ards:1, cons:[0.3, 0.2, 0.5, 0.3, 0.5], posture:'prone', dev:{ett:'trach'}},
   dx:{flu:true, ards:true, infection:true}, img:'ards',
   key:['vt6', 'paralyse', 'prone', 'ecmo'], harm:{fluids:'Leaky lungs: more fluid worsens oxygenation.', sedate:'Already deeply sedated; the problem is the lung, not the patient.'},
