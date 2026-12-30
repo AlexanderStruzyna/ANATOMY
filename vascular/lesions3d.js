@@ -3,7 +3,7 @@
 // it looks like in that disease (see HOW), with "dir" where in the body it points to (x left, y up, z front). Everything is measured in cm along and across the vessel.
 import * as THREE from './three.module.min.js';
 import {place, girth, lip} from '../vesseltree.js?v=1';
-import * as BL from './blood3d.js?v=768';
+import * as BL from './blood3d.js?v=780';
 export const TAU = Math.PI * 2, clamp = (x, a, b) => x < a ? a : x > b ? b : x, mix = (a, b, t) => a + (b - a) * t, ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, wrap = a => { a = (a + Math.PI) % TAU; return (a < 0 ? a + TAU : a) - Math.PI; };
 export {place};
 const bell = (x, L) => Math.abs(x) < L ? 0.5 + 0.5 * Math.cos(Math.PI * x / L) : 0, flat = (x, L, e) => ease((L - Math.abs(x)) / Math.min(e, L) + 1e-6);

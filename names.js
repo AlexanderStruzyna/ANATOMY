@@ -36,15 +36,20 @@ export function spot(obj, dir, at) {
 export function names(host) {
   style(); const REC = new Map(), F = {}; let list = [], svg = null, P = {}, obs = [], obsAt = 0, t0 = 0, col = [[], []], put = '';
   // as wide as its longest line, not as wide as it may be (a text of two lines would leave an empty stripe)
-  function size(r) {
-    const e = r.el; e.style.width = ''; const g = document.createRange(); g.selectNodeContents(e); let a = 1e9, b = -1e9; for (const q of g.getClientRects()) { a = Math.min(a, q.left); b = Math.max(b, q.right); }
-    const cs = getComputedStyle(e), w = Math.ceil(b - a + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2.5) + 2; if (b > a && w < e.offsetWidth) e.style.width = w + 'px'; r.w = e.offsetWidth; r.h = e.offsetHeight;
+  // All names of one picture together, first the asking, then the writing: a question after a change makes the browser lay out the page anew
+  function sizes(L) {
+    for (const r of L) r.el.style.width = '';
+    const wd = L.map(({el}) => { const g = document.createRange(); g.selectNodeContents(el); let a = 1e9, b = -1e9; for (const q of g.getClientRects()) { a = Math.min(a, q.left); b = Math.max(b, q.right); }
+      const cs = getComputedStyle(el), w = Math.ceil(b - a + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2.5) + 2; return b > a && w < el.offsetWidth ? w : 0; });
+    L.forEach((r, i) => { if (wd[i]) r.el.style.width = wd[i] + 'px'; }); for (const r of L) { r.w = r.el.offsetWidth; r.h = r.el.offsetHeight; }
   }
+  const LT = window.__lite || {}, still = () => !(LT.moving && LT.moving());       // (../lite.js)
+  let again = 0;
   function draw(k, d) { if (F[k] === d) return; F[k] = d; P[k].setAttribute('d', d); }
   function sheet() { svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'atl'); svg.setAttribute('aria-hidden', 'true'); for (const k of ['c', 'n', 's', 'd', 'sd']) { P[k] = document.createElementNS(NS, 'path'); P[k].setAttribute('class', k); svg.appendChild(P[k]); F[k] = ''; } host.prepend(svg); }
   // what lies on the picture besides the names: buttons, cards, the body map. Looked up a few times a second
   function look(W, H, now) {
-    if (now - obsAt < 350) return; obsAt = now; obs = []; const st = host.parentElement, b = host.getBoundingClientRect(); if (!st) return;
+    if (now - obsAt < (still() ? 350 : 2500)) return; obsAt = now; obs = []; const st = host.parentElement, b = host.getBoundingClientRect(); if (!st) return;
     const see = (o, deep) => { for (const e of o.children) { if (e === host || e.tagName === 'CANVAS' || e.tagName === 'SCRIPT' || e.tagName === 'STYLE' || e.classList.contains('lbl')) continue; const r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) { if (deep) see(e, deep - 1); continue; }
       const x0 = r.left - b.left, y0 = r.top - b.top, x1 = x0 + r.width, y1 = y0 + r.height; if (x1 < 0 || y1 < 0 || x0 > W || y0 > H) continue;
       const cs = getComputedStyle(e); if (cs.visibility === 'hidden' || +cs.opacity < 0.05) continue;
@@ -73,15 +78,16 @@ export function names(host) {
     add(el, x, y, o = {}) { list.push([el, x, y, o]); },
     clear() { list = []; this.end(); },
     end(v = {}) {
-      const now = performance.now(), dt = Math.min(100, now - t0); t0 = now; const W = host.clientWidth, H = host.clientHeight; if (!W || !H) return; if (!svg || !svg.isConnected) sheet();
+      const now = performance.now(), dt = Math.min(100, now - t0); t0 = now; const {w:W, h:H} = LT.size ? LT.size(host) : {w:host.clientWidth, h:host.clientHeight}; if (!W || !H) return; if (!svg || !svg.isConnected) sheet();
       if (list.length) look(W, H, now); const stop = v.clear && v.clear.length ? obs.concat(v.clear.map(q => [q[0] - q[2], q[1] - q[2], q[0] + q[2], q[1] + q[2]])) : obs;      // clear: places [x, y, r] no name may cover
       const small = W < 560, mw = Math.round(small ? Math.min(124, W * 0.33) : Math.min(200, W * 0.24)); if (put !== mw + '') { put = mw + ''; host.style.setProperty('--atw', mw + 'px'); for (const r of REC.values()) r.key = ''; }
       let x0 = 1e9, x1 = -1e9; if (v.box && v.proj) for (let i = 0; i < 8; i++) { const p = v.proj(v.box[i & 1 ? 3 : 0], v.box[i & 2 ? 4 : 1], v.box[i & 4 ? 5 : 2]); if (!p) { x0 = -1; x1 = W + 1; break; } x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); }
       if (x0 > x1) { x0 = 0; x1 = W; } const mid = Math.max(W * 0.3, Math.min(W * 0.7, (Math.max(0, x0) + Math.min(W, x1)) / 2));
       // who takes part
-      const on = new Set(), A = []; for (const [el, x, y, o] of list) { if (x < 0 || y < 0 || x > W || y > H) continue; let r = REC.get(el); if (r && r.off > now) continue; if (!r) { r = {el, side:-1, on:0}; REC.set(el, r); el.classList.add('atl'); } on.add(r); r.ax = x; r.ay = y; r.pri = o.pri === undefined ? 1 : o.pri; r.to = o.to; A.push(r); }
+      const on = new Set(), A = []; for (const [el, x, y, o] of list) { if (x < 0 || y < 0 || x > W || y > H) continue; let r = REC.get(el); if (r && r.off > now) continue; if (!r) { r = {el, side:-1, on:0}; REC.set(el, r); el.classList.add('atl'); el.__nm = true; } on.add(r); r.ax = x; r.ay = y; r.pri = o.pri === undefined ? 1 : o.pri; r.to = o.to; A.push(r); }
       for (const r of REC.values()) if (!on.has(r)) { if (r.on !== -1) { r.on = -1; r.el.style.display = 'none'; r.side = -1; } if (!r.el.isConnected) REC.delete(r.el); }
-      for (const r of A) { const k = r.el.textContent + r.el.className.replace(/ [lr]\b| __lbx\b/g, ''); if (r.key !== k || !r.w || now > r.again) { r.again = now + (r.key === k && now > 2e4 ? 6000 : 900); r.key = k; if (r.on !== 1) r.el.style.display = 'block'; size(r); } }      // measured again now and then: the page font arrives late, the text size can be changed
+      const due = now > again && still(), ask = []; if (due) again = now + (now > 2e4 ? 6000 : 900);      // measured again now and then: a font may arrive late, the text size can be changed
+      for (const r of A) { const k = r.el.textContent + r.el.className.replace(/ [lr]\b| __lbx\b/g, ''); if (r.key !== k || !r.w || due) { r.key = k; if (r.on !== 1) r.el.style.display = 'block'; ask.push(r); } } if (ask.length) sizes(ask);
       // the side: where the part is. A name keeps its side until the part is clearly on the other one; parts in the middle fill the emptier column
       const near = W * (small ? 0.06 : 0.04), load = [0, 0]; A.sort((a, b) => a.pri - b.pri);
       // where the columns stand: close to the body if it leaves room, otherwise at the edge of the picture; beside a slider or a list that takes

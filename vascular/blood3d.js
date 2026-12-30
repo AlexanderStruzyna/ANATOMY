@@ -3,7 +3,7 @@
 // takes the shape of a lens (outside the dura) or of a crescent over the brain (under it) and presses the brain in; blood around the arteries at the base of the brain lies on them like a cast; blood in
 // the stomach stands level. A sac on a neck is opened: layered clot against its wall, the channel, and the neck where the blood comes in. Everything is in cm. Used by lesions3d.js only.
 import * as THREE from './three.module.min.js';
-import {GL, grid, mesh, lobes, bulge, lump, seam, place, clamp, mix, ease, wrap, TAU} from './lesions3d.js?v=768';
+import {GL, grid, mesh, lobes, bulge, lump, seam, place, clamp, mix, ease, wrap, TAU} from './lesions3d.js?v=780';
 
 // ---- a tile of clot jelly: rounded lumps with cracks between them, that repeats without a seam ----
 const TN = 256, TC = 8; let TILE = null, TEX = null;

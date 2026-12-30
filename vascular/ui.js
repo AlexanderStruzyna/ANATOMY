@@ -1,22 +1,22 @@
 // Page wiring for the vascular simulator: views, layers, labels, picking, the bedside monitor, and the Explore,
 // Cases, Pulses, Lines and About tabs. The Treat game lives in treat.js and the quiz in quiz.js.
-import {names} from '../names.js?v=1';
-import * as C from './core.js?v=768';
+import {names} from '../names.js?v=2';
+import * as C from './core.js?v=780';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, infoFor} from './info.js?v=768';
-import {CASES, GROUPS, caseById} from './cases.js?v=768';
-import {setWounds} from './wound.js?v=768';
+import {INFO, infoFor} from './info.js?v=780';
+import {CASES, GROUPS, caseById} from './cases.js?v=780';
+import {setWounds} from './wound.js?v=780';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
-import {DEV, DEV_GROUPS} from './devices.js?v=768';
-import {initDevBest, devBest, devExit} from './devbest.js?v=768';
-import {drawXsec, stopXsec} from './xsec.js?v=768';
-import {playDoppler, dopplerKind} from './audio.js?v=768';
-import {initTreat} from './treat.js?v=768';
-import {initQuiz} from './quiz.js?v=768';
-import {partInfo} from './parts.js?v=768';
-import {IMG, IMGV} from './images.js?v=768';
+import {DEV, DEV_GROUPS} from './devices.js?v=780';
+import {initDevBest, devBest, devExit} from './devbest.js?v=780';
+import {drawXsec, stopXsec} from './xsec.js?v=780';
+import {playDoppler, dopplerKind} from './audio.js?v=780';
+import {initTreat} from './treat.js?v=780';
+import {initQuiz} from './quiz.js?v=780';
+import {partInfo} from './parts.js?v=780';
+import {IMG, IMGV} from './images.js?v=780';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -552,7 +552,7 @@ function drawMonitor(dt) {
   // alarm
   const al = $('#alarm'); let msg = '', lvl = '';
   if (S.arrest) { msg = 'NO PULSE'; lvl = 'hi'; } else if (map < 60 || v.spo2 < 85) { msg = map < 60 ? 'MAP LOW ' + map : 'SpO₂ LOW'; lvl = 'hi'; } else if (v.hr > 125 || v.sbp > 200 || v.lac > 4) { msg = v.sbp > 200 ? 'BP HIGH' : v.hr > 125 ? 'TACHYCARDIA' : 'LACTATE HIGH'; lvl = 'med'; }
-  al.className = msg ? 'on ' + lvl : ''; al.textContent = msg;
+  const ac = msg ? 'on ' + lvl : ''; if (al.className !== ac) al.className = ac; if (al.textContent !== msg) al.textContent = msg;
 }
 
 // ---------------- cases ----------------
@@ -806,13 +806,13 @@ $('#bmenu').onclick = () => document.body.classList.add('drawer');
 $('.dx').onclick = () => document.body.classList.remove('drawer');
 
 // ---------------- frame hook ----------------
-C.on('frame', dt => { updLabels(); drawMonitor(dt); });
+C.on('frame', dt => { drawMonitor(dt); updLabels(); });      // (the monitor first: setting a font after the names were written makes the browser work out all styles again)
 
 function boot() {
   buildTools(); buildNav(); buildGrip(); renderExplore(); renderCases(); renderPulses(); renderLines(); renderAbout();
   initDevBest({card:() => $('#popI')?.classList.contains('on') ? $('#popI') : null, sync:() => renderLines(), details:id => { selTab?.('lines'); setTimeout(() => document.querySelector(`#p-lines [data-dev="${id}"]`)?.scrollIntoView({block:'center', behavior:'smooth'}), 80); }});
   initTreat(UI); initQuiz($('#p-quiz'));
-  import('./bodymap.js?v=768').catch(e => console.warn('bodymap', e));
+  import('./bodymap.js?v=780').catch(e => console.warn('bodymap', e));
   setGlass();
   const q = new URLSearchParams(location.search);
   if (q.get('case')) loadCase(q.get('case')); else goView(q.get('view') || 'body');

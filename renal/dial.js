@@ -1,7 +1,7 @@
 // Dialysis tab: indications, haemodialysis, CRRT with a live circuit (settings, dose, filtration fraction, pressures and
 // alarm troubleshooting, anticoagulation), and peritoneal dialysis. "Apply to the patient" starts it in the physiology.
-import * as C from './core.js?v=769';
-import {P} from './phys.js?v=769';
+import * as C from './core.js?v=780';
+import {P} from './phys.js?v=780';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const st = {mode:'cvvhdf', qb:200, qd:1000, qrPre:1000, qrPost:0, uf:100, wt:80, hct:30, ac:'citrate', alarm:null};
@@ -64,8 +64,8 @@ function calc() {
 // animated circuit: catheter -> pump -> (citrate, pre-dilution) -> filter -> (post-dilution, calcium) -> air trap -> back
 function draw(t) {
   const cv = $('#crrtc'); if (!cv) return; requestAnimationFrame(draw);
-  if (!cv.offsetParent) return;
-  const r = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (cv.width !== Math.round(W * r) || cv.height !== Math.round(H * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
+  const {w:W, h:H} = window.__lite?.size ? __lite.size(cv) : {w:cv.clientWidth, h:cv.clientHeight}; if (!W) return;      // (0 while its tab is closed; ../lite.js knows the size without a new layout of the page)
+  const r = devicePixelRatio || 1; if (cv.width !== Math.round(W * r) || cv.height !== Math.round(H * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
   const g = cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H);
   const X = f => f * W, Y = f => f * H;
   const path = [[0.08, 0.5], [0.08, 0.18], [0.3, 0.18], [0.55, 0.18], [0.55, 0.82], [0.3, 0.82], [0.08, 0.82], [0.08, 0.5]];

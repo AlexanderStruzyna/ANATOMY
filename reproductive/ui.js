@@ -1,19 +1,19 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
-import {names, spot} from '../names.js?v=1';
-import * as C from './core.js?v=768';
+import {names, spot} from '../names.js?v=2';
+import * as C from './core.js?v=780';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, keyFor} from './info.js?v=768';
-import {CASES, GROUPS, caseById} from './cases.js?v=768';
-import {EXAMS, REVIEW} from './exam.js?v=768';
-import {QB} from './qbank.js?v=768';
-import {IMG, IMGP} from './images.js?v=768';
-import {initTreat} from './treat.js?v=768';
-import {initLearn} from './learn.js?v=768';
-import * as PGX from './pregui.js?v=768';
-import './travel.js?v=768';
-import * as LAB from './labour.js?v=768';
-import * as TLM from './timeline.js?v=768';
+import {INFO, keyFor} from './info.js?v=780';
+import {CASES, GROUPS, caseById} from './cases.js?v=780';
+import {EXAMS, REVIEW} from './exam.js?v=780';
+import {QB} from './qbank.js?v=780';
+import {IMG, IMGP} from './images.js?v=780';
+import {initTreat} from './treat.js?v=780';
+import {initLearn} from './learn.js?v=780';
+import * as PGX from './pregui.js?v=780';
+import './travel.js?v=780';
+import * as LAB from './labour.js?v=780';
+import * as TLM from './timeline.js?v=780';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -144,6 +144,7 @@ function buildPlate(k) {
   if (k) PLATE[k[0]]?.[k.slice(1)]?.forEach(([id, n, at], i) => { const o = partOf(id)?.mesh; if (!o) return; const p = spot(o, dir, at); if (!p) return; const el = document.createElement('div'); el.className = 'lbl'; el.textContent = n; el.style.display = 'none'; $('#labels').append(el); labs.push({o, el, plate:1, at:new THREE.Vector3(...p), pri:1 + i * 0.01}); });
 }
 C.on('frame', () => {                                    // names left and right of the body, each with a line to its part (../names.js)
+  drawMonitor();                                         // (first: setting a font after the names were written makes the browser work out all styles again)
   // the plate goes as soon as something else has names of its own
   const k = !UI.names || UI.caseId || S.focus || S.preg || S.ov.length || (UI.skin || 0) > 1 || labs.some(l => !l.plate) ? '' : S.sex + (S.viewK || 'front'), kk = k && k + S.parts.length + S.lines.length; if (kk !== plate) { plate = kk; buildPlate(k); }
   NM.begin();
@@ -155,7 +156,6 @@ C.on('frame', () => {                                    // names left and right
     const a = C.project(tmpV); if (a) NM.add(l.el, a[0], a[1], {pri:/les|dev/.test(l.el.className) ? 0.1 : 1});
   }
   NM.end({box:BODY, proj:(x, y, z) => C.project([x, y, z])});
-  drawMonitor();
 });
 
 // ---------------- views and tools ----------------
@@ -428,7 +428,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k, TXW = () => '';
-import('./tx.js?v=768').then(m => { TXN = k => m.TX[k]?.n || k; TXW = k => m.TX[k]?.why || ''; });
+import('./tx.js?v=780').then(m => { TXN = k => m.TX[k]?.n || k; TXW = k => m.TX[k]?.why || ''; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);
@@ -502,7 +502,7 @@ function drawMonitor() {
   big('SpO₂', arrest ? '--' : Math.round(v.spo2) + '%', '#7fd3e6', 2);
   if (ctg) big('FHR', lastF, '#ffd166', 3); else big('RR · T', `${Math.round(v.rr)} · ${(v.t * 1.8 + 32).toFixed(1)}°F`, '#cfd8e1', 3, 18);
   const al = $('#alarm'); const msg = arrest ? 'NO PULSE' : v.sbp < 90 ? 'LOW BP' : v.sbp >= 160 ? 'BP ≥ 160 (severe range)' : v.spo2 < 92 ? 'LOW SpO₂' : ctg && (lastF < 110 || lastF > 160) ? 'FETAL HR ' + lastF : v.rr <= 10 ? 'LOW RESP RATE' : '';
-  al.textContent = msg; al.className = msg ? 'on ' + (arrest || v.sbp < 90 || lastF < 100 ? 'hi' : 'med') : '';
+  const ac = msg ? 'on ' + (arrest || v.sbp < 90 || lastF < 100 ? 'hi' : 'med') : ''; if (al.textContent !== (msg || '')) al.textContent = msg || ''; if (al.className !== ac) al.className = ac;
 }
 
 // ---------------- start ----------------
