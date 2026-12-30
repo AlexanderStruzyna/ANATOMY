@@ -2,8 +2,8 @@
 // the same numbers that shape the vessel in 3D (lesions3d.js), so the slice agrees with the body beside it: where a plaque sits and how thick it is, the clot, the torn lining, the
 // sac, what presses from outside. It lies like a CT slice, seen from below with the front of the body up. The tissue is worked out point by point, a few rows per picture; the red
 // cells are drawn over it in every picture, faster or slower with the flow and toward the viewer or away with its direction.
-import {S, flowAt} from './core.js?v=795';
-import * as LES from './lesions3d.js?v=795';
+import {S, flowAt} from './core.js?v=800';
+import * as LES from './lesions3d.js?v=800';
 const {TAU, clamp, mix, ease, wrap} = LES;
 let raf = 0;
 // ---- quick noise ----
