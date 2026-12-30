@@ -110,7 +110,7 @@ function vis(inner) {
   const R = ST.reg, ph = ST.phase, body = R === 'limb' && ST.focus.body, close = ST.at !== 'wide', skullOff = R === 'brain' || R === 'head';
   for (const m of S.meshes) { const p = m.userData.part; let x = saved.get(m)?.mt || null, v = m.visible;
     if (p.layer === 'bone' && skullOff && m.geometry.boundingBox.min.y > 140 && !/vertebra|atlas|axis/i.test(p.name)) { x = R === 'brain' ? M.faint : M.glass; }
-    else if (p.layer === 'brain' && skullOff) { if (/gyr|wm/.test(p.c) || p.name === 'Corpus callosum') { x = M.brainGlass; if (R === 'head' && close && !ST.showBrain) v = false; } else if (p.c === 'cbl') x = M.brainGlass; else if (p.c === 'bs' && ST.showStemGlass) x = M.stem; else if (p.c === 'deep' && R === 'head') { v = v && !!ST.seeDeep; x = M.brainGlass; } else if (p.c === 'vent') v = R === 'brain' || !!ST.showVent; }
+    else if (p.layer === 'brain' && skullOff) { if (/gyr|wm/.test(p.c) || p.name === 'Corpus callosum') { x = M.brainGlass; if (R === 'head' && close && !ST.showBrain) v = false; } else if (p.c === 'cbl') x = M.brainGlass; else if (p.c === 'bs' && ST.showStemGlass) x = M.stem; else if (p.c === 'deep' && R === 'head') { v = v && !!ST.seeDeep; x = M.brainGlass; } else if (p.c === 'vent' || p.c === 'chor') v = R === 'brain' || !!ST.showVent; }
     else if (p.layer === 'brain' && R !== 'spine') { if (body && p.c === 'gyr') x = null; }
     if (p.layer === 'bone' && (body || !close && R !== 'spine') && !skullOff) x = M.bone;
     if (ST.cutv && /^(skin|muscle|bone|brain)$/.test(p.layer)) { v = true; x = saved.get(m)?.mt || m.material; }   // a real cut: everything solid, so the cut face shows skin, fat, muscle and bone

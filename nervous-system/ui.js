@@ -435,11 +435,42 @@ function showImgs(box, key) {
   im.onclick = () => window.open(list.find(g => g.src === im.getAttribute('src'))?.page, '_blank');
   set(0);
 }
+const BRAIN_PART = [
+  [/inferior frontal/, 'Inferior frontal gyrus. In most people the left one holds Broca area, which plans speech: damage there gives slow, effortful, broken speech while understanding stays fairly good. The right one helps to stop an action and gives speech its melody.'],
+  [/occipital lobe/, 'Occipital lobe with the primary visual cortex along the calcarine sulcus. A lesion takes the opposite half of the visual field in both eyes (homonymous hemianopia), often with the center spared. Its blood comes from the posterior cerebral artery.'],
+  [/hippocampus/, 'Hippocampus: turns new experiences into lasting memories. It is among the first places to suffer when oxygen is short, and many temporal lobe seizures start here.'],
+  [/amygdala/, 'Amygdala: the alarm center. It links what is seen and heard with fear and gives memories their emotional weight.'],
+  [/pallid/, 'Globus pallidus: the output gate of the basal ganglia. Its inner part is a target of deep brain stimulation in Parkinson disease and dystonia.'],
+  [/fornix/, 'Fornix: the main cable from the hippocampus to the mammillary bodies. Damage on both sides blocks new memories.'],
+  [/anterior commissure/, 'Anterior commissure: a small cable that links the two temporal lobes and the smell pathways.'],
+  [/posterior commissure/, 'Posterior commissure: fibers of the pupillary light reflex and of upgaze cross here. Pressure on it, for example from a pineal tumor, causes the dorsal midbrain (Parinaud) syndrome.'],
+  [/septum pellucidum/, 'Septum pellucidum: the thin double wall between the front parts of the two lateral ventricles. Midline shift on a CT is usually measured here.'],
+  [/stria terminalis/, 'Stria terminalis: a fiber bundle from the amygdala to the hypothalamus, in the groove between thalamus and caudate nucleus.'],
+  [/stria medullaris/, 'Stria medullaris of the thalamus: a fine bundle along the top of the thalamus that ends in the habenula.'],
+  [/habenula/, 'Habenula: a tiny relay that turns the reward system down when something disappoints.'],
+  [/pineal/, 'Pineal gland: makes melatonin at night. A mass here presses on the midbrain and on the aqueduct: upgaze fails and CSF backs up.'],
+  [/mammillary/, 'Mammillary bodies: a relay of the memory loop (hippocampus, fornix, thalamus). They are damaged in Wernicke encephalopathy, which comes from too little thiamine.'],
+  [/tuber cinereum/, 'Tuber cinereum: the floor of the hypothalamus, from which the pituitary stalk hangs.'],
+  [/lamina terminalis/, 'Lamina terminalis: the thin front wall of the third ventricle. Sensors in it measure how concentrated the blood is and set off thirst and ADH.'],
+  [/pituitary/, 'Pituitary gland, in the sella below the optic chiasm. A growing tumor presses on the crossing fibers and takes the outer halves of both visual fields (bitemporal hemianopia).'],
+  [/brachium.*superior/, 'Fiber bundle from the optic tract to the superior colliculus and the pretectal area. It carries the pupillary light reflex.'],
+  [/brachium.*inferior/, 'Fiber bundle that carries hearing from the inferior colliculus to the medial geniculate body.'],
+  [/superior colliculus/, 'Superior colliculus: turns the eyes quickly toward something seen or heard.'],
+  [/inferior colliculus/, 'Inferior colliculus: the main hearing relay of the midbrain.'],
+  [/lateral geniculate/, 'Lateral geniculate body: the relay of vision between the optic tract and the visual cortex.'],
+  [/medial geniculate/, 'Medial geniculate body: the relay of hearing between the inferior colliculus and the auditory cortex.'],
+  [/choroid plexus/, 'Choroid plexus: makes most of the CSF, about 500 mL a day (roughly 20 mL an hour).'],
+  [/aqueduct/, 'Cerebral aqueduct: the narrowest point on the way of the CSF. A blockage here makes the lateral and third ventricles swell (obstructive hydrocephalus).'],
+  [/interventricular/, 'Interventricular foramina (of Monro): the openings from the two lateral ventricles into the third ventricle. The tip of an external ventricular drain is aimed here.'],
+  [/third ventricle/, 'Third ventricle: a narrow slit of CSF between the two thalami.'],
+  [/fourth ventricle/, 'Fourth ventricle: CSF between the brainstem and the cerebellum. From here it leaves through three openings (Luschka and Magendie) into the space around the brain and cord.'],
+];
 function partInfo(p) {
   const n = p.name.toLowerCase();
   if (p.c === 'bone') return ['Bone (BodyParts3D).', TID._bone, null];
   if (/precentral/.test(n)) return ['Primary motor cortex (Brodmann area 4). The body is mapped upside down along it: leg medially, face laterally (motor homunculus).', TID._motor, 'homunculus'];
   if (/postcentral/.test(n)) return ['Primary somatosensory cortex (areas 3, 1, 2): touch, position and pain from the opposite side of the body.', TID._sensory, 'homunculus'];
+  const own = BRAIN_PART.find(([k]) => k.test(n)); if (own && p.layer === 'brain') return [own[1], null, null];
   if (/cerebell/.test(n)) return ['Cerebellum: coordination. Lesions cause ataxia on the SAME side.', TID._cbl, null];
   if (/pons|medulla|midbrain|brainstem|mesencephal/.test(n)) return ['Brainstem: cranial nerve nuclei III to XII and every long tract pass through here.', TID._stem, 'cnbase'];
   if (/ventricle/.test(n)) return ['Ventricular system: CSF made by the choroid plexus flows from the lateral ventricles to the fourth ventricle, then into the subarachnoid space around the brain and cord.', null, null];

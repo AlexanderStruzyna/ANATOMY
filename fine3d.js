@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var W = window, H = W.__r3dFine; if (!H || W.Fine3D) return;
-  var V = 3, VL = 4, BASE = H.base + 'fine/', KEYS = null, OFF = [0, 0, 0], LIST = [], ON = [], IN = [], HERE = [], WAIT = {}, NO = {}, id = 0, open = 0, worker = null, T = null;
+  var V = 3, VL = 5, BASE = H.base + 'fine/', KEYS = null, OFF = [0, 0, 0], LIST = [], ON = [], IN = [], HERE = [], WAIT = {}, NO = {}, id = 0, open = 0, worker = null, T = null;
   var MAX = H.touch ? 9e5 : 2.4e6;                       // triangles of detail in a picture; what is kept ready may be twice that
   var NEED = H.touch ? 0.8 : 0.5;                        // how far off (in points of the screen) a light shape may be; the middle one half as much again.
                                                          // (1.2 on phones until 2026-12-29: then the detailed shape came so late that it could be seen to jump in)

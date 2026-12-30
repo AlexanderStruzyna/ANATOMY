@@ -75,6 +75,7 @@ function mats() {
   MAT.bs = surface(new THREE.MeshPhysicalMaterial({color:0xe8c7bd, roughness:0.5, clearcoat:0.2}), 'brain');
   MAT.deep = new THREE.MeshStandardMaterial({color:0xb7857f, roughness:0.6});
   MAT.vent = new THREE.MeshStandardMaterial({color:0x7fb3d9, roughness:0.3, transparent:true, opacity:0.75});
+  MAT.chor = surface(new THREE.MeshPhysicalMaterial({color:0xb5483f, roughness:0.45, clearcoat:0.35}), 'brain');
   MAT.cn2 = surface(new THREE.MeshPhysicalMaterial({color:0xf1e6c4, roughness:0.4, clearcoat:0.4}), 'nerve');
   MAT.eye = new THREE.MeshPhysicalMaterial({color:0xf4f1ea, roughness:0.15, clearcoat:1});
   MAT.nerve = surface(new THREE.MeshPhysicalMaterial({color:0xffffff, vertexColors:true, roughness:0.38, clearcoat:0.5, clearcoatRoughness:0.35, sheen:0.3, sheenColor:new THREE.Color(0xfff2c0)}), 'nerve');
@@ -119,24 +120,24 @@ function resize() {
 
 // ---------------- loading ----------------
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=795')).json(); S.meta = meta;
+  const meta = await (await fetch('meta.json?v=796')).json(); S.meta = meta;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=795')).unpackMesh('ns.mpk?v=2', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=795')).unpackMesh('ns.mpk?v=3', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
-    try { res = await fetch('ns.bin?v=795'); if (!res.ok) res = null; } catch (e) { res = null; }
-    if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
-      onProgress(0.2); const b64 = (await import('./nsbin.js')).default; onProgress(0.6);
-      const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-      res = new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')));
+    try { res = await fetch('ns.bin?v=796'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
+    if (!res) {   // the same pack as text, for hosts that cannot serve .mpk or .bin files
+      onProgress(0.2); const b64 = (await import('./nsbin.js?v=2')).default; onProgress(0.6);
+      buf = await (await import('./meshpack.js?v=795')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+      if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
     }
-    const total = +res.headers.get('content-length') || 10237888;
-    if (res.body && res.body.getReader) {
+    const total = res && +res.headers.get('content-length') || 10694128;
+    if (res && res.body && res.body.getReader) {
       const rd = res.body.getReader(), chunks = []; let got = 0;
       for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); got += value.length; onProgress(Math.min(0.95, got / total)); }
       buf = new Uint8Array(got); let o = 0; for (const ch of chunks) { buf.set(ch, o); o += ch.length; } buf = buf.buffer;
-    } else buf = await res.arrayBuffer();
+    } else if (res) buf = await res.arrayBuffer();
   }
   let off = 0;
   for (const p of meta.parts) {
@@ -170,7 +171,7 @@ async function tendons() {
   let o = 0;
   for (const p of S.parts) if (p.c === 'muscle') { const n = p.geo.attributes.position.count; p.geo.setAttribute('aT', new THREE.BufferAttribute(Float32Array.from(w.subarray(o, o + n), x => x / 255), 1)); o += n; }
 }
-const LAYER_OF = c => ({skin:'skin', bone:'bone', cartilage:'bone', connective:'muscle', muscle:'muscle', organ:'brain', wm:'brain', cbl:'brain', bs:'brain', deep:'brain', vent:'brain', cn2:'cranial', gyr:'brain'}[c] || 'bone');
+const LAYER_OF = c => ({skin:'skin', bone:'bone', cartilage:'bone', connective:'muscle', muscle:'muscle', organ:'brain', wm:'brain', cbl:'brain', bs:'brain', deep:'brain', vent:'brain', chor:'brain', cn2:'cranial', gyr:'brain'}[c] || 'bone');
 function build() {
   for (const p of S.parts) {
     let m;
@@ -350,7 +351,7 @@ export function setCut(on, normal, d) {
   cutPlane.normal.copy(S.cut.n); cutPlane.constant = S.cut.d; xPlane.copy(cutPlane); if (!on) xPlane.constant = 1e4;
   const planes = on ? [cutPlane] : [];
   for (const m of S.meshes) if (m.userData.part.c !== 'gyr' || true) { m.material.clippingPlanes = planes; m.material.clipShadows = true; }
-  for (const k of ['skin', 'bone', 'cart', 'ten', 'brain', 'wm', 'cbl', 'bs', 'deep', 'vent']) { MAT[k].clippingPlanes = planes; MAT[k].needsUpdate = true; }
+  for (const k of ['skin', 'bone', 'cart', 'ten', 'brain', 'wm', 'cbl', 'bs', 'deep', 'vent', 'chor']) { MAT[k].clippingPlanes = planes; MAT[k].needsUpdate = true; }
   MAT.dura.clippingPlanes = planes; MAT.dura.needsUpdate = true;
 }
 
