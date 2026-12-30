@@ -77,7 +77,7 @@ for (const k of SIDE) { NEED.add(k + '_R'); NEED.add(k + '_L'); }
 async function libs() {
   if (T) return;
   const base = URLB('nervous-system/'); T = await import(base + 'three.module.min.js'); ({OrbitControls: Orbit} = await import(base + 'OrbitControls.js'));
-  HT = await import(URLB('heart3d.js?v=3&own=ecmo'));      // a copy of its own: this window draws with a graphics context of its own
+  HT = await import(URLB('heart3d.js?v=4&own=ecmo'));      // a copy of its own: this window draws with a graphics context of its own
   V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z); H3 = (x, y, z) => V(x + HO[0], y + HO[1], z + HO[2]);
 }
 const U = {t: {value: 0}, dist: {value: 0}, beat: {value: 0}, sq: {value: 0}, edema: {value: 0}, clv: {value: null}, cut: {value: 1}, cutZ: {value: 12.35}};
@@ -137,7 +137,7 @@ async function loadBody(prog) {
   if (BODY) return BODY;
   const meta = await (await fetch(URLB('vascular/meta.json?v=3'))).json(), VJ = await (await fetch(URLB('vascular/vessels.json?v=4'))).json();
   let buf = null;
-  try { buf = await (await import(URLB('vascular/meshpack.js?v=791'))).unpackMesh(URLB('vascular/vasc.mpk?v=6'), prog); } catch (e) { console.warn('ecmo pack', e); }
+  try { buf = await (await import(URLB('vascular/meshpack.js?v=795'))).unpackMesh(URLB('vascular/vasc.mpk?v=6'), prog); } catch (e) { console.warn('ecmo pack', e); }
   if (!buf) buf = await (await fetch(URLB('vascular/vasc.bin?v=3'))).arrayBuffer();
   const parts = []; let off = 0;
   for (const p of meta.parts) {

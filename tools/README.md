@@ -272,6 +272,18 @@ each one does is written there). `heart3d.js` in the root paints it and can be u
 - `window.__X3D.deform` is the beat of the wall as shader text plus its values; whatever lies on the heart rides with it.
 - `mesh.userData.also = ['old name', ...]`: further names that search and "Anatomy and physiology" may use for a part.
 - What lies inside the closed heart is not drawn (`inside()` in `heart/core.js`): a new part inside goes on the same list.
+- The vessel, lung, hormone and digestive simulators and the ECMO window borrow this heart. `node heart/borrow.mjs` (in `tools/`) takes it from `heart/heart.bin`:
+  the fine shape goes to `fine/heart01.bin` (wall and 20 coronary vessels as parts of their own, for the vessels) and `fine/heart02.bin` (one shape, for
+  the others), a light copy into the model of each simulator, and the lines into `fine/<simulator>.json`. Every point carries 8 bytes (fat, inside, light,
+  chamber; for a vessel its direction and how high it stands over the fat); the script explains them. Afterwards pack the four models with the commands
+  it prints, and raise the numbers of the `.mpk`, `.bin`, `meta.json` and backup copy in `core.js`, `index.html` and `ecmo.js`.
+- To show it: `H3.dress(THREE, geometry, bytes, a)` when the shape is loaded, `H3.wear(shader, {at, beat, move, loss, cut})` in the material,
+  `H3.ready(THREE, renderer)` once. `at` = where the zero of the heart simulator lies (body: 2, 123.7, 12.2). `beat` = 0..1 from `H3.pulse(phase, rate)`.
+  Simulators that paint cut faces take `H3.CUT` (`heartCut(place)`: fibers that turn from the outside to the inside of the wall). A second drawing window
+  needs a copy of its own (`heart3d.js?v=..&own=ecmo`), because pictures belong to one graphics context.
+- Backup copies for places that cannot fetch files (`vascbin.js`, `lungsbin.js`, `endobin.js`, `gibin.js`, `heartbin.js`) are the packed model as text:
+  `node packjs.mjs ../<simulator> <pack>.mpk <file>.js`, after every change of the `.mpk`.
+- `tools/fine/build.mjs --worker` writes only `fine/worker.js` (after a change of `tools/fine/worker-src.js`).
 
 ## Look, names and first start of the 3D simulators (real3d.js, names.js, fitview.js, preload.py)
 - `names.js`: the names stand in two columns left and right of the body, each with a thin line to its place. `const N = names(host)`, then per

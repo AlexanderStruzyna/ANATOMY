@@ -178,7 +178,10 @@ export const start = THREE => { if (!U.h3C.value) U.h3C.value = new THREE.Vector
 //   wear(sh, o)                    the look, called in onBeforeCompile of the simulator's own material. o.at: where the zero of the heart simulator lies in this one; o.beat: shader
 //                                  text for how far the ventricles are squeezed (0..1); o.move: what the simulator does to a place (text with P for the place); o.loss: the
 //                                  geometry carries how much of its blood supply every point has lost (attribute loss, 0..1)
+//                                  o.cut: true where a cut can take away the near side of the heart (see SUNK)
 //   ready(THREE, renderer)         noise and the net of fine vessels; false on slow devices, which get the plain colors
+//   near(point, meshes, r)         the coronary vessel next to a tapped place
+//   CUT                            heartCut(P), the color of the cut wall for simulators that paint cut faces themselves
 export function dress(THREE, g, A, a) {
   const n = g.attributes.position.count, B = new Uint8Array(n * 4), C = new Uint8Array(n * 4), N = g.attributes.normal.array;
   for (let i = 0; i < n; i++) { const o = i * a + a - 8; for (let k = 0; k < 4; k++) { B[i * 4 + k] = A[o + k]; if (!A[o]) C[i * 4 + k] = A[o + 4 + k]; } if (!A[o]) continue;
@@ -187,6 +190,13 @@ export function dress(THREE, g, A, a) {
 }
 // a valve that comes with the heart: only its light is known
 export const leaflet = (light, n) => { const A = new Uint8Array(n * 8); for (let i = 0; i < n; i++) { A[i * 8] = 38; A[i * 8 + 3] = light[i]; } return A; };
+// A finger is wider than a coronary vessel: a tap on the wall less than r cm beside one means the vessel
+export function near(point, meshes, r) {
+  let best = r * r, hit = null;
+  for (const m of meshes) { const g = m.geometry, p = m.worldToLocal(point.clone()), a = g.attributes.position.array; if (!g.boundingBox) g.computeBoundingBox(); if (g.boundingBox.distanceToPoint(p) > r) continue;
+    for (let i = 0; i < a.length; i += 3) { const x = a[i] - p.x, y = a[i + 1] - p.y, z = a[i + 2] - p.z, d = x * x + y * y + z * z; if (d < best) { best = d; hit = m; } } }
+  return hit;
+}
 // how far the ventricles are squeezed at a moment of the beat (0..1): they tighten within a third of a second and let go faster; at a high rate the rest between two beats gets short, not the squeeze
 export function pulse(ph, hr = 72) { const T = 60 / Math.max(20, hr), t = ph * T, a = Math.min(0.30, T * 0.42), b = Math.min(0.16, T * 0.25); return t < a ? Math.sin(t / a * Math.PI / 2) ** 2 : t < a + b ? Math.cos((t - a) / b * Math.PI / 2) ** 2 : 0; }
 // kinds (0, 1, 2 ...) at the points of a shape become soft shares: the borders between them run out over a few rows of triangles

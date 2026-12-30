@@ -5,19 +5,19 @@
 import {closer} from '../fitview.js?v=1';
 import {smooth} from '../lump.js?v=1';
 import {plan, samples, tube, girth, place, STEP} from '../vesseltree.js?v=2';
-import * as LES from './lesions3d.js?v=790';
-import {envelope} from './blood3d.js?v=790';
-import * as STENT from './stent3d.js?v=790';
-import * as SK from './skinfx.js?v=790';
-import {makeCells, cellGeo, CELL} from './cells.js?v=790';
-import * as H3 from '../heart3d.js?v=3';
+import * as LES from './lesions3d.js?v=795';
+import {envelope} from './blood3d.js?v=795';
+import * as STENT from './stent3d.js?v=795';
+import * as SK from './skinfx.js?v=795';
+import {makeCells, cellGeo, CELL} from './cells.js?v=795';
+import * as H3 from '../heart3d.js?v=4';
 import * as THREE from './three.module.min.js';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=790';
+import {OrbitControls} from './OrbitControls.js?v=795';
 export {THREE};
 
 export const S = {parts:[], ves:[], vk:{}, layer:{}, listeners:{}, skin:null, brain:[], organs:[], heart:null, lungs:[], pa:null, pv:null,
@@ -166,7 +166,7 @@ export const COL = {art:[0.62, 0.035, 0.03], artTB:[0.92, 0.1, 0.08], vein:[0.17
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=790').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=795').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
@@ -210,13 +210,13 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=3')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=790')).unpackMesh('vasc.mpk?v=6', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=795')).unpackMesh('vasc.mpk?v=6', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('vasc.bin?v=3'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
     if (!res) {   // the same pack as text, for hosts that cannot serve .mpk or .bin files
       onProgress(0.2); const b64 = (await import('./vascbin.js?v=18')).default; onProgress(0.6);
-      buf = await (await import('./meshpack.js?v=790')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+      buf = await (await import('./meshpack.js?v=795')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
       if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
     }
     const total = res && +res.headers.get('content-length') || 4355624;
@@ -764,8 +764,9 @@ function hookPick() {
     const r = el.getBoundingClientRect(); const m = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
     raycaster.setFromCamera(m, camera);
     const sacs = []; if (lesGroup && lesGroup.visible) lesGroup.traverseVisible(o => { if (o.name === 'sac' && o.userData.ves) sacs.push(o); });
-    const cands = [...S.pulseMarks.filter(x => x.visible), ...S.ves.filter(o => o.mesh.visible).map(o => o.mesh), ...sacs, ...S.parts.filter(p => p.mesh && p.mesh.visible && ['organ', 'heart', 'cor', 'brain', 'pa', 'pv'].includes(p.c)).map(p => p.mesh)];
+    const cands = [...S.pulseMarks.filter(x => x.visible), ...S.ves.filter(o => o.mesh.visible).map(o => o.mesh), ...sacs, ...S.parts.filter(p => p.mesh && p.mesh.visible && ['organ', 'heart', 'cor', 'cv', 'brain', 'pa', 'pv'].includes(p.c)).map(p => p.mesh)];
     let hit = raycaster.intersectObjects(cands, false)[0]; if (hit && hit.object.name === 'sac') hit = {point:hit.point, object:hit.object.userData.ves.mesh};
+    if (hit && hit.object.userData.part?.c === 'heart') { const v = H3.near(hit.point, S.parts.filter(p => p.mesh && p.mesh.visible && (p.c === 'cor' || p.c === 'cv')).map(p => p.mesh), Math.min(0.25, hit.distance * Math.tan(camera.fov * Math.PI / 360) * 16 / r.height)); if (v) hit = {point:hit.point, object:v}; }      // 8 pixels beside a coronary vessel
     if (!hit) {   // nothing vascular under the finger: bones, cartilage, lungs or the skin
       const more = S.parts.filter(p => p.mesh && p.mesh.visible && (['bone', 'cart', 'lung', 'eye'].includes(p.c) || (p.c === 'skin' && S.see === 0))).map(p => p.mesh);
       hit = raycaster.intersectObjects(more, false)[0];

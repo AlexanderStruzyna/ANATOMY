@@ -6,7 +6,7 @@
 #   cd lungs && python3 tools/marks.py && cd ../tools && node meshpack.mjs ../lungs lungs.bin
 # lungsbin.js (the copy for places that cannot fetch files) is made from the packed model (tools/packjs.mjs). Then raise the numbers of lungs.mpk, lungs.bin, lungsbin.js and meta.json
 # in core.js and index.html.
-import base64, gzip, json, os, sys
+import json, os, sys
 import numpy as np
 from scipy.spatial import cKDTree
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')

@@ -94,7 +94,8 @@ function deeper(m, O, b) {
 function reduce(m, I, err, border) { return S.simplifyWithAttributes(I.slice(), m.p, 3, m.n, 3, [NORMAL, NORMAL, NORMAL], null, 0, err, border ? ['ErrorAbsolute', 'LockBorder'] : ['ErrorAbsolute'])[0]; }
 
 const USE = {}, CLASS = {};                              // original -> the light shapes made from it
-for (const sim in SIMS) for (const s of readSim(sim)) if (fs.existsSync(STL + s.id + '.stl')) { (USE[s.id] ||= []).push(Object.assign(s, {sim})); CLASS[s.id] ||= FAMILY[s.c] || 'other'; }
+const HEART = ['heart', 'cor', 'cv', 'wall', 'pap', 'vein', 'aorta', 'cava', 'pa', 'pv'];       // the heart is built by tools/heart/run.sh, and heart/borrow.mjs enters it into the lists of the simulators that borrow it: run that once more after this script
+for (const sim in SIMS) for (const s of readSim(sim)) if (fs.existsSync(STL + s.id + '.stl') && !(sim === 'heart' ? HEART : HEART.slice(0, 3)).includes(s.c)) { (USE[s.id] ||= []).push(Object.assign(s, {sim})); CLASS[s.id] ||= FAMILY[s.c] || 'other'; }
 const ids = Object.keys(USE).sort((a, b) => fs.statSync(STL + b + '.stl').size - fs.statSync(STL + a + '.stl').size);
 if (job !== undefined && process.env.ONLY) ids.splice(0, ids.length, ...process.env.ONLY.split(','));       // a helper by hand, for a few shapes: ONLY=FMA13336,FMA13337 node fine/build.mjs <folder> 0
 if (job !== undefined) {                                 // one of the helpers: every JOBS-th shape
