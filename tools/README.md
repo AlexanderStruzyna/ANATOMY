@@ -17,6 +17,12 @@ Smaller still (heart, 2026-12-30: 2.0 instead of 2.7 MB with three times the sha
 
 - `node meshsort.mjs ../heart heart.bin` puts triangles and points into the order the graphics chip likes best before packing (about 30 to 45 %
   less). Only for a model where no other file keeps point numbers; the heart hands over `flow/outer.bin` as well, which is sorted along.
+  The tendon shares count points too, and the sorter carries them along (2026-12-30, every model is sorted now): `TEN=../fine/lungs.ten node
+  meshsort.mjs ../lungs lungs.bin` (also renal, digestive, reproductive, endocrine) rewrites that file; the bones and nerves simulators share
+  `musculoskeletal/tendon.js`, so sort the bones first with `PERMOUT=/tmp/perm.json TENJS=../musculoskeletal/tendon.js`, then the nerves with
+  `PERMIN=/tmp/perm.json` (their muscles are the same meshes in the same order and get the same order). Then `STEP=0.001 node meshpack.mjs`,
+  `node packjs.mjs` where a `*bin.js` copy exists, and new stamps on `.mpk`, `.bin`, `*bin.js`, `tendon.js` (both simulators) and `TENV` in
+  real3d.js. The detailed shapes (`fine/`) find their part by its number of points and triangles and where it lies, so they need no change.
 - `STEP=0.001 node meshpack.mjs ...` (in cm) drops position bits that are finer than that step, part by part.
 - `unpackMesh(address | bytes, onProgress, expect)` also takes the packed bytes themselves, so `heart/heartbin.js` (the copy for a page opened
   without a server) is now the base64 of `heart.mpk`.
@@ -267,7 +273,7 @@ Raise `vessels.json?v=` in `vascular/core.js` AND `ecmo.js`, `nerves.json?v=` in
 - In `vessels.json`: `e` = how the ends look, 3 x start + end (0 round, 1 opens into another vessel, 2 thins out); `cereb` = a vessel of the brain, drawn nearly as thin as it is;
   `tw` = fine side branches that belong to its wall, `[where 0 to 1, radius, points, number of the side branch it leaves from]`.
 - A place on a vessel in a case (`u`) is a share of its length: when a path becomes longer, the same place has another share.
-- `meshsort.mjs` with `SKIP=muscle` for models that hold muscles (their tendon lists count points).
+- `meshsort.mjs` carries the tendon lists along (`TEN=`, `TENJS=`, see the top of this guide); `SKIP=muscle` is only for a quick try.
 
 ### The wall of a vessel
 
@@ -419,7 +425,11 @@ each one does is written there). `heart3d.js` in the root paints it and can be u
   model or the camera has to wait for it (bodymap.js in the bones simulator).
 - Tissue pictures: `tools/tex/gen.py` makes `tex/<kind>_c.webp` (color) and `<kind>_r.webp` (height and slope as three gray pictures, put together in
   the browser), `tools/tex/rough.py` measures how much relief each distance loses; raise `TEXV` in real3d.js. A relief needs the slope: heights that are
-  the same for 2 x 2 points (`dFdx`) show as small blocks.
+  the same for 2 x 2 points (`dFdx`) show as small blocks. The two pictures of a tissue are fetched when a part of that tissue is first drawn
+  (`want()`, from the part's `onBeforeRender`, which steps aside after the first drawing), not when its material is made: a simulator makes every
+  part at start, also those of layers that are off, and that was 1 to 2 MB of pictures per simulator (2026-12-30).
+- `scans/base.bin` (0.5 MB, the real scan slices behind cases and test pictures) is fetched when a case opens (crosslink.js), when a scan is asked for
+  (`RealScan.walk/show/get`), or 15 s after the page is up and idle, no longer 2.5 s after start in every simulator.
 - A simulator can tell real3d.js in its own shader: `R3D_LAID` (code that lays the picture along its own fibers), `R3D_BARE <condition>` (no tissue
   picture there, wet film and light stay), `R3D_SOFT <0..1>`, `R3D_NOT <condition>` (leave this place alone), `R3D_WET(n)` (its own normal for the wet
   film). A mesh that real3d.js takes for a device but is tissue (a bypass graft) names its kind with `mesh.userData.look = 'vessel'`.

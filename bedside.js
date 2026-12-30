@@ -14,7 +14,7 @@ let DATA = null;
 
 export function skinData(THREE) {
   return DATA || (DATA = (async () => {
-    const m = SKIN, buf = await (await import(here('musculoskeletal/meshpack.js?v=795'))).unpackMesh(here('musculoskeletal/skin.mpk?v=2')); if (!buf) throw new Error('skin not available');
+    const m = SKIN, buf = await (await import(here('musculoskeletal/meshpack.js?v=802'))).unpackMesh(here('musculoskeletal/skin.mpk?v=2')); if (!buf) throw new Error('skin not available');
     const q = new Uint16Array(buf, 0, m.v * 3), pos = new Float32Array(m.v * 3), ao = Float32Array.from(new Uint8Array(buf, m.v * 6 + m.t * 6, m.v), v => v / 255);
     for (let i = 0; i < pos.length; i++) { const h = i % 3; pos[i] = m.lo[h] + q[i] * (m.hi[h] - m.lo[h]) / 65535; }
     return dress(THREE, pos, new Uint16Array(buf.slice(m.v * 6, m.v * 6 + m.t * 6)), ao);

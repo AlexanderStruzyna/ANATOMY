@@ -31,7 +31,7 @@
   var W = window, D = document;
   if (W.Real3D) return;
   var me = D.currentScript, BASE = W.REAL3D_BASE || (me && me.src ? me.src.replace(/[^/]*$/, '') : '../');
-  var TEXV = '8', TENV = '1';                          // bump when the pictures in ../tex or the tendon files (fine/*.ten) change
+  var TEXV = '8', TENV = '2';                          // bump when the pictures in ../tex or the tendon files (fine/*.ten) change
   var SIM = (location.pathname.replace(/[^/]*$/, '').match(/([a-z0-9-]+)\/$/i) || [])[1] || '';
   var Q = location.search || '';
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -275,14 +275,29 @@
     if (d.map) { K.uH = {value: d.eye ? blankE : blankF}; K.uU = {value: [0, 0, 1, 0]}; if (d.eye) mapFor(K); else { K.uP = {value: new Float32Array(SPOTS * 4)}; K.uQ = {value: new Float32Array(SPOTS * 2)}; } }      // uP, uQ: places of the body that are redder or browner (section 12)
     T2.users.push(K);
     if (T2.c) K.uC.value = T2.c; if (T2.n) K.uN.value = T2.n;
-    if (!T2.req) {
-      T2.req = true;
-      picture(BASE + 'tex/' + d.t + '_c.webp?v=' + TEXV, function (t) { T2.c = t; T2.users.forEach(function (k) { k.uC.value = t; }); poke(); });
-      picture(BASE + 'tex/' + d.t + '_r.webp?v=' + TEXV, function (t) { T2.n = t; T2.users.forEach(function (k) { k.uN.value = t; }); poke(); });
-    }
     return K;
   }
   var PICS = {};
+  // The pictures of a tissue are fetched when a part of that tissue is first drawn, not when its material is made: a simulator makes
+  // every part at start, also those of layers that are off (lungs in the kidney simulator, the brain in the hormone one), and that
+  // was 1 to 2 MB of pictures per simulator before the first picture. want() is called from a part's onBeforeRender (set in take(),
+  // and set again by the scan in one() when the simulator put its own onBeforeRender over it).
+  function want(K) {
+    var d = K.d, T2 = PICS[d.t]; if (!T2 || T2.req) return; T2.req = true; if (T2.timer) { clearTimeout(T2.timer); T2.timer = 0; }
+    picture(BASE + 'tex/' + d.t + '_c.webp?v=' + TEXV, function (t) { T2.c = t; T2.users.forEach(function (k) { k.uC.value = t; }); poke(); });
+    picture(BASE + 'tex/' + d.t + '_r.webp?v=' + TEXV, function (t) { T2.n = t; T2.users.forEach(function (k) { k.uN.value = t; }); poke(); });
+  }
+  function shownNow(o) { for (var p = o; p; p = p.parent) if (p.visible === false) return false; return true; }
+  function onDraw(o, K) {                              // a drawing of this part asks for the pictures of its tissue, once a part of it stays shown
+    var T2 = PICS[K.d.t]; if (!T2 || T2.req || (o.onBeforeRender && o.onBeforeRender.__r3dw)) return;
+    var had = own(o, 'onBeforeRender') ? o.onBeforeRender : null;
+    var w = function () {
+      if (T2.req) { if (had) o.onBeforeRender = had; else delete o.onBeforeRender; }
+      else { T2.who = o; if (!T2.timer) T2.timer = setTimeout(function () { T2.timer = 0; if (!T2.req && T2.who && shownNow(T2.who)) want(K); }, 350); }
+      if (had) return had.apply(this, arguments);      // (every part is drawn once at start before a simulator hides its layers: that does not count)
+    };
+    w.__r3dw = true; o.onBeforeRender = w;
+  }
   var SPOTS = 36;
   function mapFor(K) { if (K.mapped) return; K.mapped = true; picture(BASE + 'tex/' + K.d.map + '.webp?v=' + TEXV, function (t) { K.uH.value = t; K.uU.value[0] = 1; poke(); }); }
   function poke() { try { if (W.__X3D && typeof W.__X3D.redraw === 'function') W.__X3D.redraw(); } catch (e) {} }
@@ -589,7 +604,7 @@
     }
     var key = kindOf(o, m); if (!key) return null;
     unbump(m);                                         // the older speckle from anat3d.js steps aside
-    var s = {K: tissue(key), known: false, alpha: false, drawn: false}, busy = false;
+    var s = {K: tissue(key), known: false, alpha: false, drawn: false}, busy = false; onDraw(o, s.K);
     s.orig = m.onBeforeCompile; s.hadKey = own(m, 'customProgramCacheKey'); s.keyFn = s.hadKey ? m.customProgramCacheKey : null;
     var w = function (sh, r) { s.orig.call(this, sh, r); if (ON) { try { noise(r); quick(sh, r, look() && !!s.K); inject(sh, s, this); } catch (e) { fail(e); } } };
     w.__r3d = s;
@@ -889,6 +904,7 @@
     } else if (s) {
       if (flip) m.needsUpdate = true;
       if (!s.shared && m.userData && m.userData.x3b && look()) unbump(m);
+      if (s.K) onDraw(o, s.K);
     }
     if (WIN && o.material === m) { if (s && s.K && WIN[s.K.key] !== undefined) CTX.push(o); else if (!(s && s.K && COVER[s.K.key]) && !(o.userData && (o.userData.ghost || o.userData.selglowOv)) && o.name !== 'r3d mark') SUB.push(o); }
     if (!s) return; taken++;
