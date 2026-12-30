@@ -1,5 +1,5 @@
 // Bedside monitor (ECG, pleth, capnogram, numbers) and ventilator screen (pressure, flow, volume, loops, numbers).
-import {Sx, measure, onVent, MODES} from './phys.js?v=796';
+import {Sx, measure, onVent, MODES} from './phys.js?v=797';
 
 function fit(cv) {
   const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
