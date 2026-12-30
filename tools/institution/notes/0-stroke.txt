@@ -17,7 +17,7 @@ pt: glu >= 180 => <b>Blood sugar {glu} mg/dL:</b> it does not forbid the drug, b
 pt: is(/stopped (taking )?(her |his |the )?(blood thinner|apixaban|rivaroxaban|warfarin|dabigatran)|(apixaban|rivaroxaban|warfarin|blood thinner)[^.]{0,60}(weeks?|months?) ago/i) => <b>The blood thinner was stopped long ago.</b> None of it is left in the blood, so it does not stand in the way. It is also the reason for this stroke: without it, a clot could form in the heart.
 num: 4.5 hours | The time limit, counted from when the patient was last known well. | Later, more of the brain has died and its small vessels leak. The drug then saves less and causes more bleeding. When a special scan still shows brain to save, selected patients can be treated up to 9 hours. | stroke26 strokeed26
 num: 0.25 mg for each kg, at most 25 mg | The dose of tenecteplase, in one push. A patient of 154 lb (70 kg) gets 17.5 mg. Alteplase is 0.9 mg for each kg, at most 90 mg. | A heart attack needs about twice this dose of tenecteplase. Mixing up the two is a known and dangerous error: the brain bleeds more, and not one patient more gets better. | stroke26 strokeed26
-num: Under 185/110 before, at or under 180/105 after | The blood pressure limits for this drug. | Vessels in a stroke are damaged, and high pressure tears them. But the brain around the stroke lives on that same pressure, so do not push the upper number under 140: it does not help, and it can harm. | stroke26 strokekey26
+num: Under 185/110 before, at or under 180/105 after | The blood pressure limits for this drug. | Vessels in a stroke are damaged, and high pressure tears them. But the brain around the stroke lives on that same pressure, so do not push the systolic pressure (the upper number) under 140 mmHg: it does not help, and it can harm. | stroke26 strokekey26
 num: 10 of 100, then 5 of 100 | So many more patients recover without disability: about 10 of 100 when the drug runs within 3 hours, about 5 of 100 when it runs between 3 and 4.5 hours. | It is the same drug. Only the delay halves its effect. | emberson14
 num: 7 of 100 | had a serious bleed into the brain after alteplase, compared with 1 of 100 without it. About 2 of 100 more died of it in the first days. | Patient and family need both numbers. After 3 to 6 months more is won than lost, at every age. | emberson14
 num: 1.9 million | nerve cells die in every minute in which a large brain artery stays closed. | This is why only the sugar has to be known before the drug. All other tests are drawn, but nobody waits for them unless a bleeding problem is likely. | saver06
@@ -41,8 +41,8 @@ how: Keep the blood pressure up until the artery is open. The brain around the c
 how: When the artery is open, write down the time and agree on the pressure for the next 24 hours: at or under 180/105, and not pushed under 140.
 how: Check strength, speech and pupils, the puncture site and the pulse beyond it every 15 minutes at first.
 how: Repeat the CT after 24 hours, or at once when the patient gets worse. Only then are aspirin or a blood thinner started.
-pt: nih >= 6 => <b>Stroke score {nih}:</b> a score of 6 or more together with a closed large artery is the group in which pulling the clot out clearly helps. The weakness is severe, so there is much to win.
-pt: nih < 6 => <b>Stroke score {nih}:</b> the signs are mild. The team weighs the risk of the procedure against the chance that the signs get worse later, because the artery is still closed.
+pt: nih >= 6 => <b>NIH Stroke Scale (NIHSS) score {nih}:</b> a score of 6 or more together with a closed large artery is the group in which pulling the clot out clearly helps. The weakness is severe, so there is much to win.
+pt: nih < 6 => <b>NIH Stroke Scale (NIHSS) score {nih}:</b> the signs are mild. The team weighs the risk of the procedure against the chance that the signs get worse later, because the artery is still closed.
 pt: sbp < 185 && dbp < 110 => <b>Blood pressure {bp}:</b> do not lower it before the artery is open.
 pt: sbp >= 185 || dbp >= 110 => <b>Blood pressure {bp}:</b> bring it just under 185/110, not to normal. The brain around the clot needs it.
 pt: is(/16 hours|12 hours|8 hours ago|went to bed/i) => <b>Many hours have passed.</b> That does not decide by itself. The scan has shown that brain can still be saved, and that is what counts between 6 and 24 hours.
@@ -91,7 +91,7 @@ how: If that goes well, let the patient drink 3 ounces (90 mL) from a cup withou
 how: Coughing, choking, a wet or gurgling voice, or stopping halfway means: failed. Nothing by mouth, and a swallowing specialist sees the patient.
 how: If it goes well, start with food the patient can handle, sitting upright, and stay for the first meal.
 how: Clean the mouth at least twice a day, in everybody. What is not in the mouth cannot run into the lungs.
-pt: gcs <= 12 => <b>Coma score {gcs}:</b> too drowsy to be tested. Nothing by mouth, and test again when the patient stays awake for at least 15 minutes.
+pt: gcs <= 12 => <b>Glasgow Coma Scale (GCS) score {gcs}:</b> too drowsy to be tested. Nothing by mouth, and test again when the patient stays awake for at least 15 minutes.
 pt: is(/hoarse|slurred|chok|voice/i) => <b>The voice or the speech has changed.</b> The same nerves move the throat. Expect trouble with swallowing, and do not try it with a glass of water "just to see".
 pt: is(/face (droop|sag|hung|is weak)|(left|right) face|face, arm/i) => <b>One side of the face is weak.</b> Food collects in that cheek without being noticed. Look into the cheek after every meal.
 num: 42 of 100 | stroke patients cannot swallow safely in the first days. | It is not a rare problem of the very sick. Nearly every second patient has it, and many look fine. | swallow22
@@ -116,8 +116,8 @@ how: The first dose is 160 to 325 mg, within 24 to 48 hours after the start. Int
 how: From then on one low dose a day, usually 81 mg.
 how: After a small stroke or a warning stroke, add clopidogrel for 21 days, then go on with one drug alone.
 how: Find the source in the meantime. If the clot came from the heart, aspirin is later replaced by a blood thinner.
-pt: nih <= 3 => <b>Stroke score {nih}:</b> a small stroke or a warning stroke. Here two drugs, aspirin and clopidogrel, work better than one for the first 21 days.
-pt: nih >= 6 => <b>Stroke score {nih}:</b> a larger stroke. Aspirin alone. Two drugs together would raise the risk that the damaged area bleeds.
+pt: nih <= 3 => <b>NIH Stroke Scale (NIHSS) score {nih}:</b> a small stroke or a warning stroke. Here two drugs, aspirin and clopidogrel, work better than one for the first 21 days.
+pt: nih >= 6 => <b>NIH Stroke Scale (NIHSS) score {nih}:</b> a larger stroke. Aspirin alone. Two drugs together would raise the risk that the damaged area bleeds.
 pt: is(/atrial fibrillation/i) => <b>Atrial fibrillation:</b> aspirin protects badly against clots from the heart. It only bridges the first days. Then a blood thinner such as apixaban takes its place.
 num: 160 to 325 mg, then 81 mg a day | The first dose and the dose for later. | The first dose has to reach all platelets at once. Later the body makes about a tenth of its platelets new each day, and a small daily dose is enough for them. | stroke26 cast00
 num: 9 of 1,000 | patients fewer had another stroke or died in the hospital when aspirin was started in the first two days. | That sounds small. But it is safe, it costs a few cents, and nearly every patient with a stroke can take it. | cast00
@@ -140,8 +140,8 @@ how: Look at the size of the stroke on the scan. The larger the dead area, the l
 how: Repeat the CT before the first dose of the blood thinner if the stroke is large, or if the patient has a headache or is sleepier.
 how: Start apixaban, rivaroxaban, dabigatran or edoxaban at the full dose, and stop aspirin on the same day.
 how: Check the kidneys, the weight and the age for the right dose, and explain to patient and family why no tablet may be missed.
-pt: nih <= 7 => <b>Stroke score {nih}:</b> a small to medium stroke. The blood thinner can start within the first 4 days if the CT shows no blood.
-pt: nih > 15 => <b>Stroke score {nih}:</b> a large stroke. The dead area bleeds easily. Most teams wait 6 to 7 days and repeat the CT first.
+pt: nih <= 7 => <b>NIH Stroke Scale (NIHSS) score {nih}:</b> a small to medium stroke. The blood thinner can start within the first 4 days if the CT shows no blood.
+pt: nih > 15 => <b>NIH Stroke Scale (NIHSS) score {nih}:</b> a large stroke. The dead area bleeds easily. Most teams wait 6 to 7 days and repeat the CT first.
 pt: is(/warfarin|apixaban/i) => <b>A blood thinner was already prescribed.</b> Find out why it failed: stopped, doses missed, dose too low, or taken correctly and still a stroke. The plan depends on the answer.
 num: 4 days | An early start, within 4 days, was as safe as a start after 7 to 14 days. Bleeds into the brain: 0.6 and 0.7 of 100 patients. | For decades everybody waited one to two weeks out of fear. In that time some patients had their second stroke. | optimas24
 num: 3.3 of 100 | patients had another stroke, a bleed into the brain or a clot elsewhere within 90 days, in both groups. | So waiting longer brings no advantage in most patients. | optimas24

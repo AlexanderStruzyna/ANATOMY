@@ -577,7 +577,7 @@ err: Slowing a heart that is fast because of a severe infection or a bleeding | 
 ? Another patient has the same strip at 150, pneumonia, a temperature of 102.9 °F and a pressure of 88/50. What comes first? | Answer or cause | g3
 + Fluid and antibiotics, because the infection is driving the rate || Right. Fever and adrenaline hold the AV node open. If the pulse stays high after the fluid and does harm, you can still slow it, with care.
 - Diltiazem into a vein, because the resting rate is far above 110 || It would weaken the squeeze and open the vessels. The pressure of 88 would fall further.
-- A synchronized shock, because the upper pressure is below 90 || The pressure is low because of the infection. After a shock the atria would fibrillate again within minutes, since nothing has changed.
+- A synchronized shock, because the systolic pressure (the upper number) is below 90 mmHg || The pressure is low because of the infection. After a shock the atria would fibrillate again within minutes, since nothing has changed.
 - A beta blocker as a tablet, because it works slowly and gently || Slow does not mean harmless. The body lives from these fast beats now, and the tablet would take them away for hours.
 
 ## Slow the door: which medicine for her? | g7;x:mol/cav-3=A relative of diltiazem at work

@@ -131,7 +131,7 @@ Some slow hearts do not fit the person: somebody who does not train, is awake, a
 - A medicine works here: beta blockers sit on the switch of the gas pedal. Diltiazem and verapamil block the calcium that the node needs to fire. Digoxin makes the brake stronger.
 - The artery is closed: in about 60 of 100 people the node is fed by the right coronary artery [junct26]. The same artery feeds the lower wall of the heart, so a heart attack there often comes with a slow heart.
 - The cells work more slowly: when the body is cold, when the thyroid gland makes too little hormone, or when there is too much potassium in the blood.
-- The pressure in the skull is too high: the body raises the blood pressure to push blood into the brain, and the pressure sensors in the neck answer with the brake. This is a late alarm sign.
+- The intracranial pressure (ICP) is too high: the body raises the blood pressure to push blood into the brain, and the pressure sensors in the neck answer with the brake. This is a late alarm sign.
 - The node is worn out: with age, scar tissue grows between its cells.
 ekg: The strip looks the same in all of them. It tells you that the node is slow, but not why. The reason comes from the story, the list of medicines, the temperature, a blood test and an EKG with 12 leads.
 why: The list of medicines is always worth a look. Among 277 people who came to an emergency department with a dangerously slow heart, a medicine was the cause in 21 of 100 [slowed07].

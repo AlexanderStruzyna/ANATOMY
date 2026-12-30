@@ -1,9 +1,9 @@
 // Explanations for treatments and tests in the guided lessons. How this file works: README.md in this folder.
 
-# Pressure in the head
+# Intracranial pressure (ICP)
 === /external ventricular drain|\bEVD\b|ventriculostomy/i | not: /wean|clamp trial|cultures|send CSF|remove/i | name: a brain drain (EVD)
 why: The brain makes about 20 mL of fluid an hour, day and night. When blood or swelling blocks the way out, the ventricles fill like a blocked sink and press on the brain from inside. A thin tube into the ventricle lets the extra run out and shows the pressure at the same time.
-how: The chamber hangs at a chosen height. Fluid runs out only when the pressure in the head is higher than that.
+how: The chamber hangs at a chosen height. Fluid runs out only when the intracranial pressure (ICP) is higher than that.
 how: Put the zero mark level with the opening of the ear. Check it again after every change of the bed.
 how: Close the clamp before the patient is turned, raised or moved. Open it afterward.
 how: Every hour: pupils, alertness, amount, color, and the pressure with the drain closed.
@@ -14,19 +14,19 @@ num: A pressure above 22 mm Hg that lasts is treated.
 err: Raising the bed with the drain open. The head is now above the chamber, too much runs out, and veins on the brain can tear.
 src: Neurocritical Care Society on ventricular drains | https://pubmed.ncbi.nlm.nih.gov/26738503/
 
-=== /ICP monitor|pressure monitor in the skull|intracranial pressure monitor|\(bolt\)/i | not: /remove/i | name: a pressure probe in the skull
+=== /ICP monitor|pressure monitor in the skull|intracranial pressure monitor|\(bolt\)/i | not: /remove/i | name: the probe that measures the intracranial pressure (ICP)
 why: A patient in a coma cannot tell you that the head hurts more. The pupil changes late, when the brain is already pushed down. A thin probe shows the pressure hours earlier, and together with the arterial line it shows how much pressure is left to push blood into the brain.
-how: Perfusion pressure is the mean arterial pressure minus the pressure in the head. Set the zero of the arterial line at the ear as well.
+how: The cerebral perfusion pressure (CPP) is the mean arterial pressure (MAP) minus the intracranial pressure (ICP). Set the zero of the arterial line at the ear as well.
 how: Rising? First the simple things: head up, neck straight, tube ties loose, no pain, no fever, normal carbon dioxide.
 how: Then step by step: let out fluid if there is a drain, salt or mannitol, deeper sedation, and last an operation or barbiturates.
 how: Look at the wave. It has three peaks. When the second is taller than the first, the brain is getting stiff.
 how: A sudden rise, or one that does not come down: a new CT scan.
-num: Goal in head injury: below 22 mm Hg, with a perfusion pressure of 60 to 70.
+num: Goal in head injury: an ICP below 22 mmHg, with a CPP of 60 to 70 mmHg.
 err: Treating the number without a look at the patient, the zero point and the wave.
 src: Brain Trauma Foundation guideline | https://pubmed.ncbi.nlm.nih.gov/27654000/
 src: Step by step plan of 42 experts (SIBICC) | https://pubmed.ncbi.nlm.nih.gov/31659383/
 
-=== /hyperventilation/i | not: /absence|spell|3 minutes|central neurogenic/i | name: fast breathing to lower the brain pressure
+=== /hyperventilation/i | not: /absence|spell|3 minutes|central neurogenic/i | name: fast breathing to lower the intracranial pressure (ICP)
 why: Carbon dioxide opens the arteries of the brain. Breathe faster and it falls, the arteries tighten within a minute, and the head holds less blood. That buys a few minutes. The price is less blood for brain that is already short of it.
 how: Only with signs of herniation: a wide pupil that does not react, stiff straight arms, a slow pulse with a high pressure.
 how: Squeeze the bag about 20 times a minute in an adult instead of 10.
@@ -44,7 +44,7 @@ how: Lay the same slices side by side. Is the clot thicker, has the midline move
 how: Take the monitor, the airway tools and someone who can use them along.
 how: It grew: is the blood thinner reversed, are platelets and pressure right? Call the surgeon again.
 how: It did not: write that down, and ask when low-dose heparin against leg clots can start.
-num: A fall of 2 points on the coma scale means worse, whatever the clock says.
+num: A fall of 2 points on the Glasgow Coma Scale (GCS) means worse, whatever the clock says.
 err: Waiting for the planned scan while the patient gets sleepier.
 
 === /evacuation of (the )?pus|craniotomy and washout|empyema/i | sim: brain-sim | name: surgery for pus in the skull

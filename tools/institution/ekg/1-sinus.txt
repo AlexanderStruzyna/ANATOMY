@@ -177,7 +177,7 @@ table: What you see | What it points to | What helps
 row: Metoprolol, diltiazem, verapamil, digoxin or donepezil on the list | The medicine holds the node | Stop it. After an overdose there are antidotes: glucagon, calcium, insulin in high doses, or antibodies against digoxin
 row: Tall, pointed T waves | Too much potassium | Calcium into a vein, then bring the potassium down
 row: Pain in the chest, ST segments up in II, III and aVF | A heart attack of the lower wall. It irritates the vagus nerve | Open the artery. Atropine helps here more often than elsewhere
-row: High blood pressure, sleepy, one wide pupil | High pressure in the skull | Treat the brain. The slow pulse is an alarm and not the disease
+row: High blood pressure, sleepy, one wide pupil | High intracranial pressure (ICP) | Treat the brain. The slow pulse is an alarm and not the disease
 row: A cold body, slow thoughts, a puffy face | Too little thyroid hormone, or hours in the cold | Warm the person, give the hormone
 row: Slow only at night, loud snoring | Breathing that stops during sleep | A sleep test. No pacemaker is needed for this [brady18]
 ? A 28-year-old marathon runner has a pulse of 44 at a check-up. She feels well, and her P waves, PR and QRS are normal. What do you do? | Treat or leave | x:ekg/sbrady-step5
@@ -243,11 +243,11 @@ why: Every fast sinus rhythm has a sender. When several signs point to the same 
 + The veins of her neck are flat, although she is lying on her back || Right. When the heart is blocked, by fluid around it or by air under pressure, blood piles up in front of it and the neck veins bulge. Flat veins mean that no blood is waiting.
 - Her pulse is fast, regular and stays above 100 for a long time || The pulse is fast in both. It only shows that the body is fighting for its pressure.
 - Her oxygen meter shows 97%, although her fingers are pale and cold || The meter tells how well the blood is loaded. It says nothing about how much of it there is, or what is in its way.
-- Her upper pressure has fallen to 82, although her heart beats fast || The pressure falls in both. It tells you that it is serious and not why.
+- Her systolic pressure (the upper number) has fallen to 82, although her heart beats fast || The pressure falls in both. It tells you that it is serious and not why.
 
 ## How much has she lost? | blood/mtp/0=Blood runs out;g3
 The body defends the pressure for a long time. It makes the heart faster and the vessels narrower, so the number on the cuff looks good while the blood runs out. When the pressure falls, the reserve is used up.
-sum: Pulse divided by the upper pressure (shock index) | 132 / 82 = 1.6 | In a healthy adult it is 0.5 to 0.7. From 1.4 on it stands for severe shock [shockindex23]
+sum: Shock index: the pulse divided by the systolic pressure (the upper number) | 132 / 82 = 1.6 | In a healthy adult it is 0.5 to 0.7. From 1.4 on it stands for severe shock [shockindex23]
 num: 68 of 100 | people in need of a massive transfusion whom a high shock index pointed out | 35 studies with 670,728 injured people were put together. So it misses about one in three, and a good number does not rule it out | shockindex23
 num: 35 of 100 | injured people with a low pressure whose heart was NOT fast | Among 489 people. So the reverse does not work: a calm pulse does not prove that nobody is bleeding | trauma03
 num: 9 of 100 | bleeding patients who fit the textbook table of blood loss | This table joins pulse, pressure and liters lost into four classes. In 36,504 real patients it was right for fewer than one in ten | bloodloss13
@@ -256,11 +256,11 @@ err: Being calmed by a pressure of 110 in an injured person who is pale and rest
 
 ## Stop the bleeding, and give blood for blood | g1@digestive:bluntspl=A torn spleen;blood/mtp/0=Blood runs out;blood/mtp/1=Blood that was thinned out
 Everything else wins only time. The spleen has to stop bleeding, in the operating room or with a catheter that closes the artery. Until then she gets back what she loses.
-how: Call the surgeons and start the massive transfusion plan ; Place two large lines ; Give red cells, plasma and platelets in equal parts, or whole blood, warmed ; Give tranexamic acid 1 g over 10 minutes, as early as possible, and another 1 g over the next 8 hours ; Give calcium with the first units ; Keep her warm ; Aim for an upper pressure of 80 to 90 until the bleeding has stopped
+how: Call the surgeons and start the massive transfusion plan ; Place two large lines ; Give red cells, plasma and platelets in equal parts, or whole blood, warmed ; Give tranexamic acid 1 g over 10 minutes, as early as possible, and another 1 g over the next 8 hours ; Give calcium with the first units ; Keep her warm ; Aim for a systolic pressure (the upper number) of 80 to 90 mmHg until the bleeding has stopped
 why: Red cells carry oxygen, plasma brings the clotting proteins, and platelets close the hole. If you give only one of them, you thin out the others. Calcium is the glue between them. Donor blood contains citrate, which binds calcium, so every bag takes some away.
 num: 9 instead of 15 of 100 | people who bled to death within a day when plasma, platelets and red cells were given one to one to one | With half as much plasma and platelets it was 15 of 100. After 30 days the difference in all deaths was too small to be sure of. 680 people took part | proppr15
 num: 5.3 instead of 7.7 of 100 | deaths from bleeding when tranexamic acid was given in the first hour | It keeps the clot from being dissolved. Between hour 1 and 3 it still helped (4.8 instead of 6.1). After 3 hours it did harm (4.4 instead of 3.1). For her about one hour has passed | crash11
-num: 80 to 90 mmHg | the upper pressure to aim for until the bleeding is stopped | A higher pressure pushes the fresh clot out of the wound. In trials with a lower goal fewer people died. This does not hold with a head injury: a swollen brain needs more pressure | bleed23 lowbp18
+num: 80 to 90 mmHg | the systolic pressure to aim for until the bleeding is stopped | A higher pressure pushes the fresh clot out of the wound. In trials with a lower goal fewer people died. This does not hold with a head injury: a swollen brain needs more pressure | bleed23 lowbp18
 err: Pouring in liters of saline because the pressure is low | Saline carries no oxygen and no clotting proteins. It thins the blood, cools the body and makes the blood acid, and all three let her bleed more | Blood products early. The European guideline limits saline to 1 to 1.5 liters [bleed23]
 err: Starting norepinephrine instead of blood | The vessels are already closed as far as they can. The number rises, and the flow falls | Fill the vessels first. A pressor is only a bridge for minutes when she is about to die
 tip: How to get blood in fast is shown in the lesson <a href="case.html?case=skill-io" target="_blank" rel="noopener">Needle in the bone and fast blood</a>.
@@ -407,7 +407,7 @@ err: Calling it "just old age" because he has fallen three times | A fall withou
 
 ## The test: press on the neck, with care | g0;x:ekg/spause-step6=What silences the node
 how: Listen to both sides of the neck, and leave it if you hear a blowing sound ; Ask about a stroke, a warning stroke or a heart attack in the last three months, and leave it if the answer is yes ; Lay him flat, connect the EKG and measure the pressure from beat to beat ; Press on ONE side, below the angle of the jaw, for 5 to 10 seconds ; Watch the strip, and ask him what he feels ; Wait, then do the other side, and after that repeat it with his upper body raised
-A test counts when the heart stands still for 3 seconds or longer, or when the upper pressure falls by 50 mmHg or more, AND he feels what he felt before he fell. In him it was 5.2 seconds, the pressure fell from 134 to 78, and he said: "This is it."
+A test counts when the heart stands still for 3 seconds or longer, or when the systolic pressure (the upper number) falls by 50 mmHg or more, AND he feels what he felt before he fell. In him it was 5.2 seconds, the pressure fell from 134 to 78, and he said: "This is it."
 num: 11 of 16,000 | such tests that were followed by signs from the brain, most of them for a short time | A deposit in the artery can break off. The risk is small when the rules above are kept, and this is why you listen first | csm98
 num: 35 of 100 | people over 65 without any complaints whose test was also positive | So the test alone proves nothing. The sentence "This is it" is worth more than the number of seconds | csh06
 err: Pressing on both sides at once | Both arteries that feed the brain are squeezed while the pressure falls | One side, at most 10 seconds, with the monitor running and atropine within reach

@@ -377,7 +377,7 @@ Survival is the same. The state of the circulation decides, and what the team do
 ? Which patient should not get the slow form? | Slow or fast | g5
 + Potassium 8.1 with a wide QRS and a normal blood pressure || Right. A session removes in 2 hours what the slow form needs a day for.
 - Septic shock on norepinephrine, no urine || Here slow is right.
-- Brain injury with high pressure in the skull || Quick shifts of water would raise it more.
+- Brain injury with high intracranial pressure (ICP) || Quick shifts of water would raise it more.
 - Liver failure waiting for a transplant || The brain swells easily there. Slow.
 # Through the circuit
 ## Follow the blood | k:fem/5;renal/dialysis/0
