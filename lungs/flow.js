@@ -7,10 +7,10 @@
 //   blood: pulmonary arteries carry dark blue blood out with every heartbeat, shared by perfusion (vq.js Q: clots and
 //          hypoxic vasoconstriction); pulmonary veins bring it back, red where the lobe is ventilated and purple where it
 //          is not (shunt).
-import * as C from './core.js?v=790';
-import {Sx} from './phys.js?v=790';
-import {VQ} from './vq.js?v=790';
-import {LOBES} from './path.js?v=790';
+import * as C from './core.js?v=795';
+import {Sx} from './phys.js?v=795';
+import {VQ} from './vq.js?v=795';
+import {LOBES} from './path.js?v=795';
 const THREE = C.THREE, U = C.U, S = C.S;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const F = {air:false, blood:false, ready:false, trees:null, pts:null, t:0, beat:0};

@@ -93,12 +93,13 @@
     if (H.getUint32(0, true) !== 0x454e4946) throw new Error('not a detail file');
     function blob(l) { var r = b.subarray(p, p + l); p += (l + 3) & ~3; return r; }
     for (var k = 0; k < n; k++) {
-      var h = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return H.getUint32(p + i * 4, true); }), v = h[0], lo = [H.getFloat32(p + 28, true), H.getFloat32(p + 32, true), H.getFloat32(p + 36, true)], s = H.getFloat32(p + 40, true), c = null; p += 44;
+      var h = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return H.getUint32(p + i * 4, true); }), v = h[0], lo = [H.getFloat32(p + 28, true), H.getFloat32(p + 32, true), H.getFloat32(p + 36, true)], s = H.getFloat32(p + 40, true), c = null, o = null; p += 44;
       var I = new Uint32Array(h[1] * 3), J = new Uint32Array(h[2] * 3); D.decodeIndexBuffer(new Uint8Array(I.buffer), h[1] * 3, 4, blob(h[3])); if (h[2]) D.decodeIndexBuffer(new Uint8Array(J.buffer), h[2] * 3, 4, blob(h[4]));
       var q = new Uint16Array(v * 4); D.decodeVertexBuffer(new Uint8Array(q.buffer), v, 8, blob(h[5]));
       var P = new Float32Array(v * 3), w = new Uint16Array(v); for (var i = 0; i < v; i++) { w[i] = q[i * 4 + 3]; P[i * 3] = lo[0] + q[i * 4] * s; P[i * 3 + 1] = lo[1] + q[i * 4 + 1] * s; P[i * 3 + 2] = lo[2] + q[i * 4 + 2] * s; }
-      if (h[6]) { c = new Int16Array(v * 2); D.decodeVertexBuffer(new Uint8Array(c.buffer), v, 4, blob(h[6])); }
-      out.push({p: P, i: I, j: J, c: c, w: w});
+      if (h[6] > 0x7fffffff) { o = new Uint8Array(v * 8); D.decodeVertexBuffer(o, v, 8, blob(h[6] & 0x7fffffff)); }      // a heart: 8 bytes of its own at every point (tools/heart/borrow.mjs)
+      else if (h[6]) { c = new Int16Array(v * 2); D.decodeVertexBuffer(new Uint8Array(c.buffer), v, 4, blob(h[6])); }
+      out.push({p: P, i: I, j: J, c: c, w: w, o: o});
     }
     return out;
   }
@@ -120,17 +121,27 @@
     }
     return [A, Q];
   }
+  // the bytes of a heart: four for the look, four for the chambers. A vessel keeps its direction in the place of the chambers (an octahedron folded flat)
+  function bytes(o, N) {
+    var n = o.length / 8, A = new Uint8Array(n * 4), B = new Uint8Array(n * 4), i, k, x, y, z, t, l;
+    for (i = 0; i < n; i++) {
+      for (k = 0; k < 4; k++) { A[i * 4 + k] = o[i * 8 + k]; if (!o[i * 8]) B[i * 4 + k] = o[i * 8 + 4 + k]; } if (!o[i * 8]) continue;
+      x = (o[i * 8 + 4] - 128) / 127; y = (o[i * 8 + 5] - 128) / 127; z = 1 - Math.abs(x) - Math.abs(y); if (z < 0) { t = x; x = (1 - Math.abs(y)) * (x < 0 ? -1 : 1); y = (1 - Math.abs(t)) * (y < 0 ? -1 : 1); }
+      l = Math.sqrt(x * x + y * y + z * z) || 1; N[i * 3] = x / l; N[i * 3 + 1] = y / l; N[i * 3 + 2] = z / l;
+    }
+    return [A, B];
+  }
   function fit(f, d) {                                   // one shape, set onto a simulator's light one
-    var n = f.p.length / 3, P = new Float32Array(n * 3), N = normals(f.p, f.i), i, k, at = near(d.p, d.i), M = d.p.length / 3 > 65535 ? new Uint32Array(n * 3) : new Uint16Array(n * 3), G = new Uint8Array(n * 3), worst = 0, r, a, b;
+    var n = f.p.length / 3, P = new Float32Array(n * 3), N = normals(f.p, f.i), O = f.o ? bytes(f.o, N) : [null, null], i, k, at = near(d.p, d.i), M = d.p.length / 3 > 65535 ? new Uint32Array(n * 3) : new Uint16Array(n * 3), G = new Uint8Array(n * 3), worst = 0, r, a, b;
     for (i = 0; i < n; i++) {
       for (k = 0; k < 3; k++) P[i * 3 + k] = f.p[i * 3 + k] + d.off[k];
       r = at(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], N[i * 3], N[i * 3 + 1], N[i * 3 + 2]); worst = Math.max(worst, r.d);
       for (k = 0; k < 3; k++) M[i * 3 + k] = d.i[r.t * 3 + k]; a = Math.round(r.u * 255); b = Math.min(255 - a, Math.round(r.v * 255)); G[i * 3] = a; G[i * 3 + 1] = b; G[i * 3 + 2] = 255 - a - b;
     }
     var F = f.c ? fibers(f, N) : [new Int8Array(n * 4), null]; for (i = 0; i < n; i++) F[0][i * 4 + 3] = Math.round((0.2 + 0.6 * (f.w[i] & 255) / 63) * 127);              // the fourth value is the depth, 0.2 ridge to 0.8 groove (see section 5 of real3d.js)
-    return {p: P, n: N, i: n > 65535 ? f.i.slice() : new Uint16Array(f.i), j: n > 65535 ? f.j.slice() : new Uint16Array(f.j), m: M, g: G, a: F[0], q: F[1], far: Math.sqrt(worst)};
+    return {p: P, n: N, i: n > 65535 ? f.i.slice() : new Uint16Array(f.i), j: n > 65535 ? f.j.slice() : new Uint16Array(f.j), m: M, g: G, a: F[0], q: F[1], o: O[0], h: O[1], far: Math.sqrt(worst)};
   }
-  S.FineShapes = {normals: normals, near: near, unpack: unpack, fit: fit};
+  S.FineShapes = {normals: normals, near: near, unpack: unpack, fit: fit, bytes: bytes};
   if (typeof S.postMessage !== 'function' || typeof S.document !== 'undefined' || typeof process !== 'undefined' && process.versions && process.versions.node) return;
   var FILES = {};
   function load(u) {
@@ -143,7 +154,7 @@
     var d = e.data; if (d.drop) { delete FILES[d.drop]; return; }
     load(d.url).then(function (L) {
       if (d.k === undefined) return S.postMessage({id: d.id, n: L.length});
-      var r = fit(L[d.k], d); r.id = d.id; S.postMessage(r, [r.p, r.n, r.i, r.j, r.m, r.g, r.a, r.q].filter(Boolean).map(function (x) { return x.buffer; }));
+      var r = fit(L[d.k], d); r.id = d.id; S.postMessage(r, [r.p, r.n, r.i, r.j, r.m, r.g, r.a, r.q, r.o, r.h].filter(Boolean).map(function (x) { return x.buffer; }));
     }).catch(function (x) { S.postMessage({id: d.id, err: String(x && x.message || x)}); });
   };
 })(typeof self !== 'undefined' ? self : globalThis);

@@ -1,18 +1,18 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
 import {names} from '../names.js?v=2';
-import * as C from './core.js?v=790';
+import * as C from './core.js?v=795';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO} from './parts.js?v=790';
-import {CASES, GROUPS, caseById} from './cases.js?v=790';
-import {TX, DEV} from './tx.js?v=790';
-import {IMG} from './images.js?v=790';
-import {initDevBest} from './devbest.js?v=790';
-import {initTreat} from './treat.js?v=790';
-import {initQuiz} from './quiz.js?v=790';
-import {DEPTH} from './casedepth.js?v=790';
-import {wallPanel, SEG_OF} from './wall.js?v=790';
-import {initTimeline} from './timeline.js?v=790';
+import {INFO} from './parts.js?v=795';
+import {CASES, GROUPS, caseById} from './cases.js?v=795';
+import {TX, DEV} from './tx.js?v=795';
+import {IMG} from './images.js?v=795';
+import {initDevBest} from './devbest.js?v=795';
+import {initTreat} from './treat.js?v=795';
+import {initQuiz} from './quiz.js?v=795';
+import {DEPTH} from './casedepth.js?v=795';
+import {wallPanel, SEG_OF} from './wall.js?v=795';
+import {initTimeline} from './timeline.js?v=795';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
@@ -504,13 +504,13 @@ async function boot() {
   $('#load').style.display = 'none';
   initTimeline(UI, id => DEPTH[id]); Object.assign(UI, {caseFocus, caseTour, look, goView, VIEWS, DEV});
   buildTools(); renderExplore(); renderCaseList(); renderExam(); renderImages(); initTreat(UI);
-  C.on('frame', updLabels);
+  C.on('frame', updLabels); C.on('frame', dt => C.heartBeat(dt, UI.arrest ? 0 : vitNow.hr));
   const q = new URLSearchParams(location.search);
   if (q.get('case')) loadCase(q.get('case')); else { goView(q.get('view') || 'abd'); UI.setVitals(NORMAL); }
   if (q.get('tab')) selTab(q.get('tab'));
   if (q.get('info')) infoCard(q.get('info'));
   if (q.get('see')) { C.setSee(+q.get('see')); }
-  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=790').catch(e => console.warn('bodymap', e));
+  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=795').catch(e => console.warn('bodymap', e));
 }
 boot().catch(e => showErr(e.message || e));
 

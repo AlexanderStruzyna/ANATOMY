@@ -1,9 +1,9 @@
 // Core viewer: loads the BodyParts3D heart meshes, builds realistic materials, beats the heart with a
 // shared vertex-shader deformation field, and renders solid (stencil-capped) cutaways.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=790';
-import * as H3 from '../heart3d.js?v=2';
-import * as VL from './valves3d.js?v=790';
+import {OrbitControls} from './OrbitControls.js?v=795';
+import * as H3 from '../heart3d.js?v=4';
+import * as VL from './valves3d.js?v=795';
 export {THREE};
 
 export const LAYERS = [
@@ -167,7 +167,7 @@ ${E3.OUTSIDE}
       // pictures, so there is no seam
       vec2 lu = vec2(0.6366*(atan(hy,hx) + 0.577*log(sinh(hs*0.25))), hs*0.1924);
       vec3 ld = vec3((hx*dot(pa,h2)-hy*dot(pa,he))/(hrr*hrr), (hx*dot(pb,h2)-hy*dot(pb,he))/(hrr*hrr), 0.14425/tanh(hs*0.25)); vec2 ls2 = vec2(dot(pa,hr), dot(pb,hr))/hs;
-      #define R3D_LAID r3p = vec3(lu, 0.0); r3dx = vec3(0.6366*(ld.x+ld.z*ls2.x), ls2.x*0.1924, 0.0); r3dy = vec3(0.6366*(ld.y+ld.z*ls2.y), ls2.y*0.1924, 0.0); r3dLe = log2(hrr*0.2267); { vec3 n = normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition))), a = mat3(viewMatrix)*(hr/hs*0.866 - cross(hax,hr)/hrr*0.5); if(dot(n,vViewPosition)<0.0) n = -n; a = normalize(a - n*dot(a,n)); r3dTa = a; r3dTb = n; r3dTt = cross(a,n)*(gl_FrontFacing ? 1.0 : -1.0); }
+      ${H3.LAID}
       #define R3D_SOFT max(mix(0.34, 1.0, fm), in1*0.75)
       #define R3D_BARE in1 > 0.95
       bumpH = oh; bumpK = 1.0; h3W *= 1.0-in0;
@@ -248,7 +248,7 @@ export async function init(stage, onProgress) {
   if (!renderer.getContext()) throw new Error('WebGL is not available in this browser');
   noiseHead(); H3.start(THREE);
   renderer.debug.onShaderError = (gl, prog, vs, fs) => { const log = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || ''); emit('error', 'Graphics shader failed: ' + log.slice(0, 300)); };
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=790').then(m => m.tune(renderer, redraw)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=795').then(m => m.tune(renderer, redraw)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   renderer.localClippingEnabled = true;
   stage.prepend(renderer.domElement);
@@ -307,7 +307,7 @@ function unfold(A, n) { const N = new Float32Array(n * 3);
   return N; }
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=790')).unpackMesh('heart.mpk?v=8', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=795')).unpackMesh('heart.mpk?v=8', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   // 1) the raw .bin (GitHub Pages, local); only trusted if it is exactly the expected size
   try {
     const res = await fetch('heart.bin?v=5');
@@ -322,7 +322,7 @@ async function fetchBin(onProgress, expect) {
   const b64 = (await import('./heartbin.js?v=787')).default; onProgress(0.5);
   const bin = atob(b64), raw = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) raw[i] = bin.charCodeAt(i);
-  const buf = await (await import('./meshpack.js?v=790')).unpackMesh(raw, null, expect); onProgress(1);
+  const buf = await (await import('./meshpack.js?v=795')).unpackMesh(raw, null, expect); onProgress(1);
   if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
   return buf;
 }
@@ -844,7 +844,8 @@ export function pickAt(x, y) {
   const cands = []; root.traverse(o => { if (o.isMesh && o.userData.name && shown(o) && !(S.see && o.userData.cat === 'wall') && o.userData.cat !== 'peri') cands.push(o); });
   const hits = ray.intersectObjects(cands.filter(o => !(S.see && ['aorta','cava','pa','pv'].includes(o.userData.cat))), false)
     .filter(h => !S.cut.on || clipPlane.distanceToPoint(h.point) >= -0.02);
-  return hits[0] || null;
+  const h = hits[0]; if (h && h.object.userData.cat === 'wall') { const v = H3.near(h.point, cands.filter(o => o.userData.cat === 'cor' || o.userData.cat === 'vein'), Math.min(0.25, h.distance * Math.tan(camera.fov * Math.PI / 360) * 16 / r.height)); if (v) h.object = v; }      // 8 pixels beside a coronary vessel
+  return h || null;
 }
 export function project(v) {
   const p = v.clone().project(camera), r = renderer.domElement;

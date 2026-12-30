@@ -1,10 +1,10 @@
 // Treat tab: pick a case and a level, then manage the patient while the circulation responds.
 // Easy: the next step is suggested and the patient does not get worse. Medium: no suggestions (Hint costs a little),
 // the patient slowly worsens until you act. Extreme: faster decline, surprise complications, and harmful choices cost more.
-import * as C from './core.js?v=790';
-import {TX, TX_CATS} from './tx.js?v=790';
-import {CASES, caseById} from './cases.js?v=790';
-import {DEV} from './devices.js?v=790';
+import * as C from './core.js?v=795';
+import {TX, TX_CATS} from './tx.js?v=795';
+import {CASES, caseById} from './cases.js?v=795';
+import {DEV} from './devices.js?v=795';
 const fitN = (c, k) => window.VTXFIT?.[c.id]?.[k]?.[0] || TX[k].n, fitW = (c, k) => window.VTXFIT?.[c.id]?.[k]?.[1] || TX[k].why || '';   // txfit.js: this patient's own words
 const {S} = C;
 const $ = s => document.querySelector(s);
