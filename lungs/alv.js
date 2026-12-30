@@ -1,10 +1,10 @@
 // Alveoli close-up: one acinus (a terminal bronchiole, its alveoli and their capillaries) drawn live for the chosen lobe.
 // It breathes with the simulation and shows what the disease is doing at the level of gas exchange:
 // fluid, pus, collapse, hyaline membranes, broken walls, thick walls, overstretching, empty capillaries, CO on haemoglobin.
-import {Sx, onVent} from './phys.js?v=792';
-import {current} from './path.js?v=792';
-import {VQ} from './vq.js?v=792';
-import {LOBES} from './path.js?v=792';
+import {Sx, onVent} from './phys.js?v=796';
+import {current} from './path.js?v=796';
+import {VQ} from './vq.js?v=796';
+import {LOBES} from './path.js?v=796';
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 let pop = null, lobe = 2, cv = null, info = null, t0 = performance.now();

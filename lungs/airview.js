@@ -1,10 +1,10 @@
 // The airways alone and large: glass walls, the breathing tube inside them, and the air that moves with each breath (flow.js). It shows at a glance
 // where the tip of the tube lies, which lung gets air, and where air is lost. The lessons open it (institution/live.js, "x:air/<state>").
 // Names stand left and right of the airways (../names.js).
-import * as C from './core.js?v=790';
-import {VS, LM, devGroups} from './path.js?v=792';
-import {Sx} from './phys.js?v=792';
-import {FLOW} from './flow.js?v=792';
+import * as C from './core.js?v=795';
+import {VS, LM, devGroups} from './path.js?v=796';
+import {Sx} from './phys.js?v=796';
+import {FLOW} from './flow.js?v=796';
 import {names} from '../names.js?v=2';
 const {THREE, S, U} = C, V = (x, y, z) => new THREE.Vector3(x, y, z), GLASS = ['cart_l'], BLUE = 0xbfeaff, AMBER = 0xffb84d;
 let open = null, layer = null, line = null, N = null;

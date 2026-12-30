@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<link rel="preload" href="gi.mpk?v=5" as="fetch" crossorigin><link rel="modulepreload" href="three.module.min.js"><!--mods--><link rel="modulepreload" href="./ui.js?v=790"><link rel="modulepreload" href="../names.js?v=2"><link rel="modulepreload" href="./core.js?v=790"><link rel="modulepreload" href="./parts.js?v=790"><link rel="modulepreload" href="./cases.js?v=790"><link rel="modulepreload" href="./tx.js?v=790"><link rel="modulepreload" href="./images.js?v=790"><link rel="modulepreload" href="./devbest.js?v=790"><link rel="modulepreload" href="./treat.js?v=790"><link rel="modulepreload" href="./quiz.js?v=790"><link rel="modulepreload" href="./casedepth.js?v=790"><link rel="modulepreload" href="./wall.js?v=790"><link rel="modulepreload" href="./timeline.js?v=790"><link rel="modulepreload" href="../fitview.js?v=1"><link rel="modulepreload" href="./OrbitControls.js?v=790"><link rel="modulepreload" href="./parts2.js?v=790"><link rel="modulepreload" href="./cases2.js?v=790"><link rel="modulepreload" href="./cases3.js?v=790"><link rel="modulepreload" href="./cases4.js?v=790"><link rel="modulepreload" href="./cases5.js?v=790"><link rel="modulepreload" href="./cases6.js?v=790"><link rel="modulepreload" href="./qbank.js?v=790"><link rel="modulepreload" href="./tl1.js?v=790"><link rel="modulepreload" href="./tl2.js?v=790"><link rel="modulepreload" href="./tl3.js?v=790"><link rel="modulepreload" href="./tl4.js?v=790"><!--/mods-->
+<link rel="preload" href="gi.mpk?v=6" as="fetch" crossorigin><link rel="modulepreload" href="three.module.min.js"><!--mods--><link rel="modulepreload" href="./ui.js?v=795"><link rel="modulepreload" href="../names.js?v=2"><link rel="modulepreload" href="./core.js?v=795"><link rel="modulepreload" href="./parts.js?v=795"><link rel="modulepreload" href="./cases.js?v=795"><link rel="modulepreload" href="./tx.js?v=795"><link rel="modulepreload" href="./images.js?v=795"><link rel="modulepreload" href="./devbest.js?v=795"><link rel="modulepreload" href="./treat.js?v=795"><link rel="modulepreload" href="./quiz.js?v=795"><link rel="modulepreload" href="./casedepth.js?v=795"><link rel="modulepreload" href="./wall.js?v=795"><link rel="modulepreload" href="./timeline.js?v=795"><link rel="modulepreload" href="../fitview.js?v=1"><link rel="modulepreload" href="../heart3d.js?v=4"><link rel="modulepreload" href="./OrbitControls.js?v=795"><link rel="modulepreload" href="./parts2.js?v=795"><link rel="modulepreload" href="./cases2.js?v=795"><link rel="modulepreload" href="./cases3.js?v=795"><link rel="modulepreload" href="./cases4.js?v=795"><link rel="modulepreload" href="./cases5.js?v=795"><link rel="modulepreload" href="./cases6.js?v=795"><link rel="modulepreload" href="./qbank.js?v=795"><link rel="modulepreload" href="./tl1.js?v=795"><link rel="modulepreload" href="./tl2.js?v=795"><link rel="modulepreload" href="./tl3.js?v=795"><link rel="modulepreload" href="./tl4.js?v=795"><!--/mods-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Digestive system simulator</title>
-<script src="../lite.js?v=780"></script><script src="../real3d.js?v=24" data-three="three.module.min.js"></script>
+<script src="../lite.js?v=780"></script><script src="../real3d.js?v=25" data-three="three.module.min.js"></script>
 <style>
 /* Digestive system simulator: GI tract, liver, biliary tree and pancreas on one real-shaped body.
    Same layout as the other simulators: viewport + monitor left, tabbed panel right; stacked on phones. */
@@ -153,7 +153,7 @@ input[type=range]{accent-color:var(--acc);width:100%}
   #look{right:10px;bottom:52px;font-size:13px}
 }
 
-</style><script src="smartfind.js?v=790"></script></head>
+</style><script src="smartfind.js?v=795"></script></head>
 <body>
 <header><h1>Digestive system simulator</h1><p>Mouth to anus, liver, bile ducts and pancreas, with GI emergencies you can see and treat. Teaching model, not for clinical decisions.</p></header>
 <div class="wrap">
@@ -197,22 +197,22 @@ input[type=range]{accent-color:var(--acc);width:100%}
 <div class="pop" id="popM"><div class="eh"><span class="et">Follow a meal</span><button class="emin" aria-label="Minimize">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popW"><div class="eh"><span class="et">Gut wall up close</span><button class="emin" aria-label="Minimize">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
 <div class="pop" id="popT" style="left:auto;right:16px"><div class="eh"><span class="et">Treat</span><button class="emin" aria-label="Minimize">–</button><button class="ex" aria-label="Close">&times;</button></div><div class="eb"></div><div class="rsz" aria-hidden="true"></div></div>
-<script src="selglow.js?v=790"></script><script src="devview.js?v=790"></script>
-<script type="module" src="ui.js?v=790"></script><script type="module" src="cutaway.js?v=790" data-sim="digestive"></script>
-<script src="nav.js?v=790" defer></script>
-<script src="more3d.js?v=790" defer></script><script src="anat3d.js?v=790" defer></script><script src="../cutcap.js?v=750" defer></script>
-<script src="components.js?v=790" defer></script>
-<script src="deep.js?v=790" defer></script>
+<script src="selglow.js?v=795"></script><script src="devview.js?v=795"></script>
+<script type="module" src="ui.js?v=795"></script><script type="module" src="cutaway.js?v=795" data-sim="digestive"></script>
+<script src="nav.js?v=795" defer></script>
+<script src="more3d.js?v=795" defer></script><script src="anat3d.js?v=795" defer></script><script src="../cutcap.js?v=750" defer></script>
+<script src="components.js?v=795" defer></script>
+<script src="deep.js?v=795" defer></script>
 <script src="partsimg.js?v=462i9" defer></script>
-<script src="partsreuse.js?v=790" defer></script>
-<script src="organparts.js?v=790" defer></script><script src="../partfocus.js?v=787" defer></script><script src="../deeplink.js?v=1" defer></script><script src="../caseindex.js?v=786" defer></script><script src="../crosslink.js?v=562" data-sim="digestive" defer></script><script src="../casetab.js?v=540" data-sim="digestive" defer></script><script src="../caseimg.js?v=485" defer></script><script src="../caseimg2.js?v=485" defer></script><script src="../casekit.js?v=540" defer></script><script src="buildkit2.js?v=790" defer></script><script src="buildkit.js?v=790" defer></script><script src="../casebuild.js?v=490" data-sim="digestive" data-pane="#p-cases" data-before="#allcases" data-title="#casebox h2" defer></script><script src="ddxdata.js?v=790" defer></script><script src="../ddx.js?v=215" data-sim="digestive" defer></script><script src="pvardata.js?v=790" defer></script><script src="../patientvar.js?v=2" data-sim="digestive" defer></script>
-<script src="qx.js?v=790" defer></script>
-<script src="exampics.js?v=790" defer></script>
-<script src="cellscn.js?v=790" defer></script><script src="cellscn2.js?v=790" defer></script><script src="cellscn3.js?v=790" defer></script><script src="cellscn4.js?v=790" defer></script><script src="animlook.js?v=790"></script><script src="../tissuefx.js?v=745" defer></script><script src="cellview.js?v=790" defer></script><script src="../walkact.js?v=4" defer></script><script src="../walk3d.js?v=674" defer></script><script src="casewalk.js?v=790" defer></script><script src="../walkscan.js?v=463" defer></script><script src="../casescn.js?v=676" defer></script><script src="txfit.js?v=790" defer></script><script src="walkgen.js?v=790" defer></script><script src="bloodlink.js?v=790" defer></script><script src="guide.js?v=790" defer></script>
-<script src="examx.js?v=790" data-sim="digestive" data-name="Digestive" data-banks="qbank.js?v=692:arr" data-pane="#exQ" defer></script><script src="casefind.js?v=790" data-sel="#caselist,#tcase" data-items="button[data-c]" defer></script>
-<script src="viewfav.js?v=790" data-sim="digestive" defer></script>
-<script src="bodyctl.js?v=790" data-sim="digestive" defer></script>
-<script type="module" src="mol3d.js?v=790" data-sim="digestive"></script>
+<script src="partsreuse.js?v=795" defer></script>
+<script src="organparts.js?v=795" defer></script><script src="../partfocus.js?v=787" defer></script><script src="../deeplink.js?v=1" defer></script><script src="../caseindex.js?v=786" defer></script><script src="../crosslink.js?v=562" data-sim="digestive" defer></script><script src="../casetab.js?v=540" data-sim="digestive" defer></script><script src="../caseimg.js?v=485" defer></script><script src="../caseimg2.js?v=485" defer></script><script src="../casekit.js?v=540" defer></script><script src="buildkit2.js?v=795" defer></script><script src="buildkit.js?v=795" defer></script><script src="../casebuild.js?v=490" data-sim="digestive" data-pane="#p-cases" data-before="#allcases" data-title="#casebox h2" defer></script><script src="ddxdata.js?v=795" defer></script><script src="../ddx.js?v=215" data-sim="digestive" defer></script><script src="pvardata.js?v=795" defer></script><script src="../patientvar.js?v=2" data-sim="digestive" defer></script>
+<script src="qx.js?v=795" defer></script>
+<script src="exampics.js?v=795" defer></script>
+<script src="cellscn.js?v=795" defer></script><script src="cellscn2.js?v=795" defer></script><script src="cellscn3.js?v=795" defer></script><script src="cellscn4.js?v=795" defer></script><script src="animlook.js?v=795"></script><script src="../tissuefx.js?v=745" defer></script><script src="cellview.js?v=795" defer></script><script src="../walkact.js?v=4" defer></script><script src="../walk3d.js?v=674" defer></script><script src="casewalk.js?v=795" defer></script><script src="../walkscan.js?v=463" defer></script><script src="../casescn.js?v=676" defer></script><script src="txfit.js?v=795" defer></script><script src="walkgen.js?v=795" defer></script><script src="bloodlink.js?v=795" defer></script><script src="guide.js?v=795" defer></script>
+<script src="examx.js?v=795" data-sim="digestive" data-name="Digestive" data-banks="qbank.js?v=692:arr" data-pane="#exQ" defer></script><script src="casefind.js?v=795" data-sel="#caselist,#tcase" data-items="button[data-c]" defer></script>
+<script src="viewfav.js?v=795" data-sim="digestive" defer></script>
+<script src="bodyctl.js?v=795" data-sim="digestive" defer></script>
+<script type="module" src="mol3d.js?v=795" data-sim="digestive"></script>
 <script src="../deal.js?v=691" defer></script><script src="../tidyall.js?v=463" data-sim="digestive" defer></script>
 <script src="../scanmark.js?v=485" defer></script><script src="../realscan.js?v=566" defer></script><script src="../realbuild.js?v=485" defer></script><script src="../steppics.js?v=566" defer></script><script src="../stepscan.js?v=566" defer></script><script src="../angio.js?v=463" defer></script><script src="../scanview.js?v=463" defer></script>
 </body></html>
