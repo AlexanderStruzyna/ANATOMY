@@ -70,6 +70,7 @@
       missed.length ? [el('h2', {}, 'Look again at what you missed'), list] : el('p', {}, 'Every answer was right at the first try.'),
       el('div', { class: 'row' }, el('a', { class: 'go', href: home }, 'Back to modules')));
     try { sessionStorage.removeItem(KEY); } catch { /* private window */ }
+    if (T.preview) T.done();
     if (T.preview || was) return;
     const ok = await T.done({ score: right, total: ans.length, detail: { a: ans } });
     saved.textContent = ok ? 'Saved. Your instructor sees this score.' : 'Your score could not be saved. Check your internet, then reload this page and finish again.';

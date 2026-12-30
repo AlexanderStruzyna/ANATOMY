@@ -239,3 +239,6 @@ ol.marks li{grid-template-columns:1fr;counter-increment:m}ol.marks li>span::befo
 .lowlink{color:#99400f}
 .review summary,.qpick summary{text-decoration:none}.review summary>span:last-child{flex:1 1 0;min-width:0}.qpick summary small{margin-left:8px}
 .pickone>span{min-width:0}.assign{grid-template-columns:minmax(0,1fr)}
+.ring.low{background:conic-gradient(#c62828 var(--p),#cfd6da 0)}.ring.mid{background:conic-gradient(#d9730d var(--p),#cfd6da 0)}
+.ring.sm{width:26px;height:26px}.ring.sm::before{inset:3.5px;background:#fff}.ring.sm.full::after{left:9px;top:4px;width:6px;height:11px;border-width:0 2.4px 2.4px 0}
+button.lowlink{background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer;min-height:0}

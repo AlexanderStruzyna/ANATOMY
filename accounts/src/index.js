@@ -102,7 +102,7 @@ async function page(request, me) {
   res.headers.delete('etag'); res.headers.delete('content-length');
   // a page opened as a step of a class module also gets the script that counts time on it (see welcome/track.js)
   const tag = `<script src="/welcome/sync.js?v=8" data-u="${encodeURIComponent(me.id)}" data-rev="${rev}" data-role="${me.role === 'admin' ? 'admin' : 'member'}"></script>`
-    + (!own && WORK.test(new URL(request.url).searchParams.get('work') || '') ? '<script src="/welcome/track.js?v=3"></script>' : '');
+    + (!own && WORK.test(new URL(request.url).searchParams.get('work') || '') ? '<script src="/welcome/track.js?v=4"></script>' : '');
   return new Response(addToHead(res.body, tag), res);
 }
 
