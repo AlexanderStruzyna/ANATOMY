@@ -133,7 +133,9 @@ function toPhase(k) {
   syncBar(); caption();
 }
 const QT = () => { const rr = 60 / Math.max(eng.hr, 30), m = eng.mods; return Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1); };
-const qrsW = b => b.wide ? 0.16 * Math.min(1.5, b.sw || 1) : eng.mods.lbbb ? 0.15 : eng.mods.rbbb || b.rb ? 0.14 : eng.mods.wideQRS ? 0.14 : eng.mods.delta ? 0.12 : 0.09;
+const qrsW = b => b.wide ? 0.16 * Math.min(1.5, b.sw || 1) : eng.mods.lbbb ? 0.15 : eng.mods.rbbb || b.rb ? 0.14 : eng.mods.wideQRS ? 0.14 : eng.mods.delta ? 0.14 : 0.09;
+// With a delta wave (WPW) the QRS begins on paper 0.05 s before the beat's own time: this is where the PR interval ends and the QRS width starts.
+const qOn = b => b.q - (eng.mods.delta && !b.wide ? 0.05 : 0), prOf = b => b.pr - (eng.mods.delta && !b.wide ? 0.05 : 0);
 const phasesAt = t => { const out = [], F = phasesOf(cur.id); for (const b of eng.beats) { if (b.mute || Math.abs((b.q ?? b.p ?? -99) - t) > 1.3) continue; for (const [k] of PH) if (!out.includes(k) && F[k][1] && fitsBeat(F[k], b) && t >= mark(F[k][1], b) - 0.005 && t < mark(F[k][2], b)) out.push(k); } return out; };
 
 // what the learner is looking at, in words
@@ -143,7 +145,7 @@ function describe(b) {
   if (b.q == null) { if (b.spike != null && cur.id === 'undersense') return 'The pacemaker fired without seeing the heart’s own beat. The muscle had just fired, so nothing happens this time. A spike on a T wave can start VT or VF.';
   return b.p != null ? 'P wave with no QRS after it: the impulse was blocked, so only the atria squeeze.' : 'Pacing spike with no QRS after it: no capture, so the heart does not respond.'; }
   const name = tagOf(b); if (name) out.push(name + '.');
-  if (b.p != null) out.push(`P wave, then PR ${s2(b.pr)}${b.pr > 0.2 ? ' (long)' : ''}.`); else if (b.aspike == null) out.push(['af', 'flutter'].includes(eng.kind) ? 'No P wave in front.' : b.rp || ['junc', 'svt'].includes(eng.kind) ? 'No P wave in front: the atria are activated backward, during or just after the QRS.' : 'No P wave in front.');
+  if (b.p != null) out.push(`P wave, then PR ${s2(prOf(b))}${prOf(b) > 0.2 ? ' (long)' : prOf(b) < 0.118 ? ' (short)' : ''}.`); else if (b.aspike == null) out.push(['af', 'flutter'].includes(eng.kind) ? 'No P wave in front.' : b.rp || ['junc', 'svt'].includes(eng.kind) ? 'No P wave in front: the atria are activated backward, during or just after the QRS.' : 'No P wave in front.');
   if (!(eng.mods.sine)) out.push(`QRS about ${s2(qrsW(b))}, ${qrsW(b) >= 0.12 ? 'wide' : 'narrow'}.`);
   if (rr) out.push(`${s2(rr)} since the last QRS.`);
   out.push(b.stroke > 0.6 ? 'Full squeeze.' : b.stroke > 0 ? 'Weak squeeze: little time to fill.' : 'No squeeze and no pulse.'); return out.join(' ');
@@ -156,7 +158,7 @@ const GOAL = {crr:['drag each yellow line by its round handle onto the tall R wa
   cpr:['drag one yellow line to the place where the P wave begins, the other to the place where the QRS begins.', 'The box shows the PR interval. Normal is three to five small boxes, 0.12 to 0.20 s.'], cqrs:['drag one yellow line to the start of the QRS, the other to its end.', 'The box shows the width of the QRS. Normal is under three small boxes, 0.12 s.'], cqt:['drag one yellow line to the start of the QRS, the other to the end of the T wave.', 'The box shows the QT interval. Normal is less than half of the gap from beat to beat.']};
 function onGoal() {   // do the lines stand on the distance that is asked for?
   const [a, z] = cal.a < cal.b ? [cal.a, cal.b] : [cal.b, cal.a], hit = (x, y) => Math.abs(a - x) < 0.03 && Math.abs(z - y) < 0.03, l = eng.beats.filter(b => !b.mute), q = l.filter(b => b.q != null), p = l.filter(b => b.p != null).sort((x, y) => x.p - y.p), k = cal.goal;
-  return k === 'crr' ? q.some(b => { const n = nextQ(b); return n && hit(b.q + 0.032, n.q + 0.032); }) : k === 'cpp' ? p.some((b, i) => p[i + 1] && hit(b.p + 0.05, p[i + 1].p + 0.05)) : k === 'cpr' ? q.some(b => b.p != null && hit(b.p, b.q)) : k === 'cqrs' ? q.some(b => hit(b.q, b.q + qrsW(b))) : q.some(b => Math.abs(a - b.q) < 0.04 && z - b.q > QT() * 0.78 && z - b.q < QT() + 0.12);
+  return k === 'crr' ? q.some(b => { const n = nextQ(b); return n && hit(b.q + 0.032, n.q + 0.032); }) : k === 'cpp' ? p.some((b, i) => p[i + 1] && hit(b.p + 0.05, p[i + 1].p + 0.05)) : k === 'cpr' ? q.some(b => b.p != null && hit(b.p, qOn(b))) : k === 'cqrs' ? q.some(b => hit(qOn(b), qOn(b) + qrsW(b))) : q.some(b => Math.abs(a - b.q) < 0.04 && z - b.q > QT() * 0.78 && z - b.q < QT() + 0.12);
 }
 const NOCAL = {crr:'There are no two QRS complexes in a row to measure on this strip.', cpp:'No two P waves in a row can be seen on this strip, so there is no P to P gap to measure.', cpr:'No P wave on this strip leads to a QRS, so there is no PR interval to measure.', cqrs:'There is no QRS to measure on this strip.', cqt:'There is no QRS with a T wave to measure on this strip.'};
 function caption() {
@@ -211,7 +213,7 @@ function marksOn(S, y0, y1) {
   const L = E.beats.filter(b => !b.mute && (b.q ?? b.p ?? 0) > t0 - 0.8 && (b.p ?? b.q ?? 1e9) < t1).sort((a, b) => (a.p ?? a.q) - (b.p ?? b.q));
   if (E.mods.sine || E.kind === 'tdp' || E.kind === 'pmvt' || af && E.kind !== 'af') return;
   const Q = L.filter(b => b.q != null), zap = E.beats.filter(b => b.shock).map(b => b.spike), crowd = b => zap.some(z => z > b.q && z < b.q + 0.5) || Q.some(c => c.q > b.q + 0.05 && c.q < b.q + 0.42), under = b => b.q == null && Q.some(c => c.wide && b.p > c.q - 0.1 && b.p < c.q + 0.34 && crowd(c));
-  for (const b of L) { if (b.q != null) { band(b.q - 0.005, b.q + S.qw(b), COL.q); if (!zap.some(z => Math.abs(z - b.q) < 0.12)) txt('QRS', b.q + 0.045, 'q'); } if (b.p != null && !under(b)) { band(b.p - 0.01, b.p + 0.11, COL.p); txt('P', b.p + 0.05, 'p'); } if (b.q != null && b.p != null && b.q - b.p > 0.13) band(b.p + 0.11, b.q - 0.005, COL.pr); }
+  for (const b of L) { if (b.q != null) { band(qOn(b) - 0.005, qOn(b) + S.qw(b), COL.q); if (!zap.some(z => Math.abs(z - b.q) < 0.12)) txt('QRS', b.q + 0.045, 'q'); } if (b.p != null && !under(b)) { band(b.p - 0.01, b.p + 0.11, COL.p); txt('P', b.p + 0.05, 'p'); } if (b.q != null && b.p != null && qOn(b) - b.p > 0.13) band(b.p + 0.11, qOn(b) - 0.005, COL.pr); }
   if (60 / Math.max(E.hr, 30) > 0.52 && E.kind !== 'flutter') for (const b of L) if (b.q != null && !crowd(b)) { const tc = b.q + (b.wide ? qt * 0.95 : qt * 0.78); band(tc - 0.09, tc + 0.1, COL.t); txt('T', tc, 't'); }
   const taken = []; for (const [, x, w, s, k] of words.sort((a, b) => a[0] - b[0])) { if (taken.some(([u, v]) => Math.abs(u - x) < (v + w) / 2 + 4)) continue; taken.push([x, w]); c.fillStyle = COL[k]; c.fillText(s, x, y0 + 3); }
 }
@@ -228,6 +230,8 @@ function ladder(S, h) {
       if (b.q != null) line(b.p + 0.07, a1, b.q, v0, COL.pr, 1.7); else { const deep = ['mob2', 'hgavb', 'chb'].includes(E.rhythm) ? 0.85 : 0.5, y = a1 + (v0 - a1) * deep, x = b.p + 0.07 + 0.06 * deep * 2; line(b.p + 0.07, a1, x, y, COL.pr, 1.7); if (!hidIn(E, b)) line(x - 0.03, y, x + 0.03, y, '#ff5b4d', 3); } }
     if (b.q != null) { if (b.pre) { line(b.q - 0.04, a1, b.q, v0, '#ff6fa3', 2); line(b.q, v0, b.q + 0.09, v1, COL.q); }
       else if (b.wide) { line(b.q, v1, b.q + 0.09, v0, COL.q); star(b.q, v1 - 1, b.pace ? '#fff' : '#ff9f43'); }
+      else if (junc && E.rhythm === 'avrt') { const r = b.rp ?? 0.13, n = E.beats.find(d => d.q != null && d.q > b.q + 0.05);   // the big circle: down the node, back up the extra pathway (pink), which lies outside the node
+        line(b.q, v0, b.q + 0.07, v1, COL.q); line(b.q + 0.04, v0, b.q + r, a1, '#ff6fa3', 2); line(b.q + r, a1, b.q + r + 0.05, a0, COL.p); if (n) line(b.q + r + 0.03, a1, n.q, v0, COL.pr, 1.7); }
       else if (junc) { star(b.q - 0.03, mid, '#ff9f43'); line(b.q - 0.03, mid, b.q, v0, COL.pr, 1.7); line(b.q, v0, b.q + 0.07, v1, COL.q); if (K !== 'chb') { const r = b.rp ?? (K === 'svt' ? 0.05 : 0.08); line(b.q - 0.03, mid, b.q + r, a1, COL.pr, 1.4); line(b.q + r, a1, b.q + r + 0.06, a0, COL.p); } }
       else { if (K === 'af' && b.p == null) line(b.q - 0.11, a1, b.q, v0, COL.pr, 1.6); line(b.q, v0, b.q + 0.07, v1, COL.q); } }
     if (b.spike != null) star(b.spike, v1 - 1, '#fff'); }
@@ -239,9 +243,11 @@ const hidIn = (E, b) => E.beats.some(c => c.q != null && c.wide && b.p > c.q - 0
 function measures(S, y) {
   const {c, t0, t1, E} = S, X = t => (t - t0) * 25 * S.mm; if (['vf', 'asys'].includes(E.kind)) return;
   const q = E.beats.filter(b => b.q != null && !b.mute && b.q > t0 - 3 && b.q < t1).sort((a, b) => a.q - b.q); c.font = '600 11.5px system-ui,sans-serif'; c.textBaseline = 'middle'; c.textAlign = 'center'; c.lineWidth = 1.3;
+  let said = -99;   // where the last written gap ends: on a narrow strip (a phone, a fast rhythm) every second gap is written, so that none is left without a number
   for (let i = 1; i < q.length; i++) { const a = X(q[i - 1].q + 0.03), b = X(q[i].q + 0.03), d = q[i].q - q[i - 1].q, m = (Math.max(a, 0) + b) / 2; c.strokeStyle = '#e6edf3'; c.beginPath(); c.moveTo(a, y - 4); c.lineTo(a, y + 4); c.moveTo(a, y); c.lineTo(b, y); c.moveTo(b, y - 4); c.lineTo(b, y + 4); c.stroke();
-    const s = b - a > 92 ? `${d.toFixed(2)} s = ${Math.round(60 / d)}/min` : b - a > 34 ? d.toFixed(2) : ''; if (s && b - Math.max(a, 0) > c.measureText(s).width + 6) { const w = c.measureText(s).width + 6; c.fillStyle = '#0e1318'; c.fillRect(m - w / 2, y - 8, w, 16); c.fillStyle = '#fff'; c.fillText(s, m, y); } }
-  let lx = -99; for (const b of q) { if (E.kind === 'tdp' || E.kind === 'pmvt') break; const x = X(b.q), s = (b.p != null ? 'PR ' + b.pr.toFixed(2) + '  ' : '') + 'QRS ' + S.qw(b).toFixed(2); if (x - lx < c.measureText(s).width + 14) continue; lx = x; c.fillStyle = '#cfe3ee'; if (x > 30 && x < S.w - 40) c.fillText(s, x, y + 14); }
+    const s = b - a > 92 ? `${d.toFixed(2)} s = ${Math.round(60 / d)}/min` : b - a > 14 ? d.toFixed(2) : '', w = s ? c.measureText(s).width + 6 : 0, fits = b - a > 34 && b - Math.max(a, 0) > w;
+    if (s && (fits || m - w / 2 > Math.max(2, said + 8) && m + w / 2 < S.w - 2)) { c.fillStyle = '#0e1318'; c.fillRect(m - w / 2, y - 8, w, 16); c.fillStyle = '#fff'; c.fillText(s, m, y); said = m + w / 2; } }
+  let lx = -99; for (const b of q) { if (E.kind === 'tdp' || E.kind === 'pmvt') break; const x = X(b.q), s = (b.p != null ? 'PR ' + prOf(b).toFixed(2) + '  ' : '') + 'QRS ' + S.qw(b).toFixed(2); if (x - lx < c.measureText(s).width + 14) continue; lx = x; c.fillStyle = '#cfe3ee'; if (x > 30 && x < S.w - 40) c.fillText(s, x, y + 14); }
 }
 function tags(S, y, busy = []) {
   const {c, t0, t1, E} = S, X = t => (t - t0) * 25 * S.mm; c.font = '700 12px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; let lx = -99;
@@ -290,13 +296,13 @@ function calTo(k, b) {
   const after = (c, f) => l.filter(d => d[f] != null && d[f] > c[f] + 0.05).sort((x, y) => x[f] - y[f])[0], q = l.filter(c => c.q != null), noT = ['vf', 'asys', 'tdp', 'pmvt'].includes(eng.kind) || eng.mods.sine; let a, z;
   if (k === 'crr') { b ||= near(q.filter(c => after(c, 'q'))); const n = b && after(b, 'q'); if (!n) return false; a = b.q + 0.032; z = n.q + 0.032; }
   else if (k === 'cpp') { b ||= near(l.filter(c => c.p != null && after(c, 'p'))); const n = b && after(b, 'p'); if (!n) return false; a = b.p + 0.05; z = n.p + 0.05; }
-  else if (k === 'cpr') { b ||= near(q.filter(c => c.p != null)); if (!b || b.p == null) return false; a = b.p - 0.005; z = b.q; }
-  else { b ||= near(q); if (!b || k === 'cqt' && noT) return false; a = b.q; z = k === 'cqrs' ? b.q + qrsW(b) : b.q + (b.wide ? QT() * 0.95 : QT() * 0.78) + 0.1; }
+  else if (k === 'cpr') { b ||= near(q.filter(c => c.p != null)); if (!b || b.p == null) return false; a = b.p - 0.005; z = qOn(b); }
+  else { b ||= near(q); if (!b || k === 'cqt' && noT) return false; a = qOn(b); z = k === 'cqrs' ? a + qrsW(b) : b.q + (b.wide ? QT() * 0.95 : QT() * 0.78) + 0.1; }
   cal.a = a; cal.b = z; cal.k = k; opt.cal = true; sel = replay = phase = null; syncBar(); caption(); return true;
 }
 let lastPh = '', lastQ = -1, ac = null, artN = 0, artR = [60, 120];
 function beep(go) { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); if (!go) return; const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.12, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.09); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.1); } catch (e) {} }
-function snapCal(k) { const pts = eng.spikes(eng.t - win(), eng.t).concat(eng.beats.flatMap(b => [b.q != null && !b.mute ? b.q + 0.032 : null, b.p != null ? b.p + 0.05 : null, ...(mag > 1 ? [b.p, ...(b.q != null && !b.mute ? [b.q, b.q + qrsW(b)] : [])] : [])])).filter(t => t != null); for (const n of k ? [k] : ['a', 'b']) { let best = null; for (const t of pts) if (Math.abs(t - cal[n]) < (k ? 0.05 : 0.5) && t < eng.t && (best == null || Math.abs(t - cal[n]) < Math.abs(best - cal[n]))) best = t; if (best != null) cal[n] = best; }
+function snapCal(k) { const pts = eng.spikes(eng.t - win(), eng.t).concat(eng.beats.flatMap(b => [b.q != null && !b.mute ? b.q + 0.032 : null, b.p != null ? b.p + 0.05 : null, ...(mag > 1 ? [b.p, ...(b.q != null && !b.mute ? [qOn(b), qOn(b) + qrsW(b)] : [])] : [])])).filter(t => t != null); for (const n of k ? [k] : ['a', 'b']) { let best = null; for (const t of pts) if (Math.abs(t - cal[n]) < (k ? 0.05 : 0.5) && t < eng.t && (best == null || Math.abs(t - cal[n]) < Math.abs(best - cal[n]))) best = t; if (best != null) cal[n] = best; }
   if (!k && Math.abs(cal.a - cal.b) < 0.05) cal.b = cal.a + 0.2; }
 
 // a still strip of another rhythm, for side-by-side comparison
