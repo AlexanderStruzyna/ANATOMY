@@ -66,10 +66,11 @@ export const OUTSIDE = `
 
 // a coronary artery (art = 1) or a cardiac vein (0). The points of its wall know how high they stand over the fat (vAw.z) and how thick the fat is there (vAw.y): along that line
 // the skin of the heart runs from the fat over the vessel, so the fat thins out over its flanks and nothing looks laid on top
-export const VESSEL = art => `
+const COAT = ['mix(h3s(0.265,0.150,0.265), h3s(0.400,0.235,0.330), 0.6*vn(vOP*vec3(2.7)+3.0))', 'mix(h3s(0.640,0.185,0.150), h3s(0.765,0.340,0.265), 0.55*vn(vOP*vec3(3.1)+7.0))'];
+const VES = (coat, veil) => `
   { float px = length(abs(dFdx(vOP))+abs(dFdy(vOP))), fk = 1.0-smoothstep(0.02,0.07,px), hh = vAw.z*0.4-0.1, T = vAw.y*0.2, w4 = vn(vOP*4.0), w9 = vn(vOP*9.0);
-    vec3 wall = ${art ? 'mix(h3s(0.640,0.185,0.150), h3s(0.765,0.340,0.265), 0.55*vn(vOP*vec3(3.1)+7.0))' : 'mix(h3s(0.265,0.150,0.265), h3s(0.400,0.235,0.330), 0.6*vn(vOP*vec3(2.7)+3.0))'};
-    wall = mix(wall, h3s(0.86,0.70,0.62), ${art ? '0.10' : '0.07'} + 0.05*w9);      // its white outer coat and the skin over it
+    vec3 wall = ${coat};
+    wall = mix(wall, h3s(0.86,0.70,0.62), ${veil} + 0.05*w9);      // its white outer coat and the skin over it
     float bc = 1.0-exp(-T/0.024); vec3 bed = mix(mix(h3s(0.565,0.215,0.165), h3s(0.735,0.395,0.275), 0.85*smoothstep(0.0,0.55,bc)), mix(h3s(0.865,0.610,0.340), h3s(0.925,0.760,0.460), smoothstep(0.006,0.085,T)), smoothstep(0.28,0.96,bc));
     float k = (1.0-smoothstep(-0.012, 0.040, hh + (w4-0.5)*0.030 + (w9-0.5)*0.014))*(1.0-0.94*uSee);      // through a glassy heart the vessels show without their bed of fat
     diffuseColor.rgb = mix(wall, bed*(0.80+0.20*w9), k*0.92)*(0.42+0.58*vAw.w); h3Fat = k*0.8;
@@ -77,8 +78,8 @@ export const VESSEL = art => `
     h3W = (texture(r3dNz,vOP*0.0719+0.13).yzw-0.5)*0.26 + (texture(r3dNz,vOP*0.1637+0.41).yzw-0.5)*0.22 + (texture(r3dNz,vOP*0.41+0.77).yzw-0.5)*0.16*fk;
     #endif
     roughMod = 0.95; }
-  #define R3D_SOFT h3Fat
 `;
+export const VESSEL = art => VES(COAT[+art], art ? '0.10' : '0.07') + '  #define R3D_SOFT h3Fat\n';
 
 // The inside of the chambers, after photographs of opened hearts: brown red muscle whose ridges and clefts glisten in small points, under a thin lining that is clear over the
 // ridges and milky where the wall is smooth and on the tips of the papillary muscles; the left atrium pale, the right one in between. wants: vOP, px, fk, w1, w4, n6, eC (weights of the
@@ -139,6 +140,9 @@ ${OUTSIDE}
       #define R3D_BARE h3In > 0.5
 `; };
 
+// The muscle fibers of the outside wind around the heart as a left-handed spiral and meet in a whorl at the tip. real3d.js lays its picture along them (wants hax, hr, he, h2, hx, hy, hs, hrr, lu, ld, ls2)
+export const LAID = '#define R3D_LAID r3p = vec3(lu, 0.0); r3dx = vec3(0.6366*(ld.x+ld.z*ls2.x), ls2.x*0.1924, 0.0); r3dy = vec3(0.6366*(ld.y+ld.z*ls2.y), ls2.y*0.1924, 0.0); r3dLe = log2(hrr*0.2267); { vec3 n = normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition))), a = mat3(viewMatrix)*(hr/hs*0.866 - cross(hax,hr)/hrr*0.5); if(dot(n,vViewPosition)<0.0) n = -n; a = normalize(a - n*dot(a,n)); r3dTa = a; r3dTb = n; r3dTt = cross(a,n)*(gl_FrontFacing ? 1.0 : -1.0); }';
+
 // The fine vessels are lines in space. Seen from the middle of the heart each is a narrow band; six pictures around that point hold them all.
 export async function net(THREE, renderer, base, size) {
   if (U.h3Net.value || !renderer.capabilities.isWebGL2) return U.h3Net.value;
@@ -166,3 +170,102 @@ export async function net(THREE, renderer, base, size) {
   rt.texture.anisotropy = 4; U.h3Net.value = rt.texture; U.h3C.value.set(...CENTER, 1); return rt.texture;
 }
 export const start = THREE => { if (!U.h3C.value) U.h3C.value = new THREE.Vector4(...CENTER, 0); return U; };      // 0: not drawn yet
+
+// ---- a borrowed heart ----
+// The vessels, lungs, hormones and digestive simulators show the same heart: a light copy of its wall and its coronary vessels lies in their own models, the detailed one comes
+// from fine/heart01.bin or heart02.bin when one looks closer (fine3d.js). tools/heart/borrow.mjs makes all of them and explains the 8 bytes of every point.
+//   dress(THREE, geometry, A, a)   puts them on the geometry: A holds a bytes for every point, the last 8 are these
+//   wear(sh, o)                    the look, called in onBeforeCompile of the simulator's own material. o.at: where the zero of the heart simulator lies in this one; o.beat: shader
+//                                  text for how far the ventricles are squeezed (0..1); o.move: what the simulator does to a place (text with P for the place); o.loss: the
+//                                  geometry carries how much of its blood supply every point has lost (attribute loss, 0..1)
+//   ready(THREE, renderer)         noise and the net of fine vessels; false on slow devices, which get the plain colors
+export function dress(THREE, g, A, a) {
+  const n = g.attributes.position.count, B = new Uint8Array(n * 4), C = new Uint8Array(n * 4), N = g.attributes.normal.array;
+  for (let i = 0; i < n; i++) { const o = i * a + a - 8; for (let k = 0; k < 4; k++) { B[i * 4 + k] = A[o + k]; if (!A[o]) C[i * 4 + k] = A[o + 4 + k]; } if (!A[o]) continue;
+    let x = (A[o + 4] - 128) / 127, y = (A[o + 5] - 128) / 127, z = 1 - Math.abs(x) - Math.abs(y); if (z < 0) { const t = x; x = (1 - Math.abs(y)) * (x < 0 ? -1 : 1); y = (1 - Math.abs(t)) * (y < 0 ? -1 : 1); } const l = Math.hypot(x, y, z) || 1; N[i * 3] = x / l; N[i * 3 + 1] = y / l; N[i * 3 + 2] = z / l; }
+  g.setAttribute('hb', new THREE.BufferAttribute(B, 4, true)); g.setAttribute('hc', new THREE.BufferAttribute(C, 4, true)); return g;
+}
+// a valve that comes with the heart: only its light is known
+export const leaflet = (light, n) => { const A = new Uint8Array(n * 8); for (let i = 0; i < n; i++) { A[i * 8] = 38; A[i * 8 + 3] = light[i]; } return A; };
+// how far the ventricles are squeezed at a moment of the beat (0..1): they tighten within a third of a second and let go faster; at a high rate the rest between two beats gets short, not the squeeze
+export function pulse(ph, hr = 72) { const T = 60 / Math.max(20, hr), t = ph * T, a = Math.min(0.30, T * 0.42), b = Math.min(0.16, T * 0.25); return t < a ? Math.sin(t / a * Math.PI / 2) ** 2 : t < a + b ? Math.cos((t - a) / b * Math.PI / 2) ** 2 : 0; }
+// kinds (0, 1, 2 ...) at the points of a shape become soft shares: the borders between them run out over a few rows of triangles
+export function shares(kind, I, k, rounds = 6) {
+  const n = kind.length; let a = new Float32Array(n * k); const c = new Float32Array(n); for (let i = 0; i < n; i++) a[i * k + kind[i]] = 1; for (let i = 0; i < I.length; i++) c[I[i]]++;
+  for (let r = 0; r < rounds; r++) { const b = new Float32Array(n * k); for (let t = 0; t < I.length; t += 3) for (let q = 0; q < k; q++) { const x = I[t] * k + q, y = I[t + 1] * k + q, z = I[t + 2] * k + q, m = a[x] + a[y] + a[z]; b[x] += m; b[y] += m; b[z] += m; } for (let i = 0; i < n; i++) for (let q = 0; q < k; q++) b[i * k + q] /= 3 * (c[i] || 1); a = b; }
+  return a;
+}
+let NOISE = null;
+export function ready(THREE, renderer) {                 // the net waits until the page has settled: from far away it cannot be seen anyway
+  start(THREE); if (!NOISE) NOISE = window.Real3D && window.Real3D.noise ? window.Real3D.noise(THREE, renderer) : null;
+  if (NOISE) setTimeout(() => net(THREE, renderer, null, matchMedia('(pointer:coarse)').matches ? 512 : 768).catch(e => console.warn('heart net', e)), 4000); return !!NOISE;
+}
+const HELP = `
+#define vOP h3P
+#define vn h3vn
+#define rnd3 h3rnd
+#define lobes h3lob
+#define uSee 0.0
+#define roughMod h3R
+#ifdef R3D_NZ
+float vn(vec3 p){ vec3 i=floor(p), f=p-i; return texture(r3dNz,(i+f*f*(3.0-2.0*f)+0.5)*0.03125).x; }
+vec3 rnd3(vec3 c){ return texelFetch(r3dNz,ivec3(c)&31,0).yzw; }
+vec2 lobes(vec3 p, out vec3 g){ vec3 i=floor(p-0.5), f=p-i; float e=0.0, id=0.0; g=vec3(0.0);
+  for(int a=0;a<8;a++){ vec3 o=vec3(float(a&1), float((a>>1)&1), float((a>>2)&1)), h=rnd3(i+o), r=o+0.5+(h-0.5)*0.8-f; float l=length(r)+1e-4, w=exp(-13.0*l); e+=w; id+=h.x*w; g-=w*r/l; }
+  g/=e; return vec2(-log(e)/13.0, id/e); }
+#endif
+vec3 h3Bump(vec3 n, vec3 h, vec3 vp){ vec3 dpx=dFdx(-vp), dpy=dFdy(-vp); float dhx=h.y-h.x, dhy=h.z-h.x; vec3 r1=cross(dpy,n), r2=cross(n,dpx); float det=dot(dpx,r1); vec3 g=sign(det)*(dhx*r1+dhy*r2); return normalize(abs(det)*n - g); }
+`;
+const LV = {avc:'vec3(0.228,-1.060,-0.138)', avn:'vec3(-0.371,0.500,-0.782)', apex:'vec3(4.741,-4.308,3.527)'};
+// the squeeze of the ventricles: the wall comes in, the tip twists against the base, and the floor of the atria is pulled toward the tip
+const BEAT = `
+vec3 h3Beat(vec3 p, float v){ if(v < 0.001) return p; vec3 avc=${LV.avc}, apex=${LV.apex}, ax=normalize(avc-apex), r=p-apex, q=p; float s=dot(p-avc,${LV.avn}), fade=1.0-smoothstep(4.0,7.5,length(p-avc)), wV=(1.0-smoothstep(-0.6,0.8,s))*fade, h=dot(r,ax); vec3 rad=r-ax*h;
+  float hn=clamp(h/length(avc-apex),0.0,1.0), th=v*wV*(0.16*(1.0-hn)-0.06*hn); vec3 rt=rad*cos(th)+cross(ax,rad)*sin(th); q += rt-rad; q -= v*wV*(rt*0.15 + ax*h*0.05); return q - ax*v*0.32*smoothstep(-0.6,0.9,s)*fade*(1.0-smoothstep(2.5,5.0,s)); }
+`;
+export function wear(sh, o) {
+  Object.assign(sh.uniforms, U); if (NOISE) sh.uniforms.r3dNz = NOISE; const at = `vec3(${o.at.map(x => (+x).toFixed(4)).join(',')})`, P = o.beat ? `(h3Beat(position-${at}, ${o.beat})+${at})` : 'position';
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 hb, hc; varying vec4 vHb, vHc; varying vec3 h3P;' + (o.loss ? ' attribute float loss; varying float vLoss;' : '')).replace('void main() {', (o.beat ? BEAT : '') + 'void main() {')
+    .replace('#include <begin_vertex>', `#include <begin_vertex>\n h3P = position-${at}; vHb = hb; vHc = hc;${o.loss ? ' vLoss = loss;' : ''} vec3 h3Q = ${P}; ${o.move ? o.move.replace(/\bP\b/g, 'h3Q') : 'transformed = h3Q;'}`);
+  const body = `#include <color_fragment>
+    vec3 h3H = vec3(0.0), hax = normalize(${LV.avc}-${LV.apex}), hr = vOP-${LV.apex}, he = normalize(cross(hax, vec3(0.0,0.0,1.0))), h2 = cross(hax, he), pa = dFdx(vOP), pb = dFdy(vOP); float h3R = 1.0, h3So = 0.34, h3Li = 0.0, px = length(abs(pa)+abs(pb)), fk = 1.0-smoothstep(0.02,0.07,px);
+    float hx = dot(hr,he), hy = dot(hr,h2), hs = max(length(hr), 0.05), hrr = max(length(vec2(hx,hy)), 0.05);      // the course of the muscle fibers, see heart/core.js
+#ifdef R3D_NZ
+    if(vHb.x > 0.25){ vec4 vAw = vHb; float ao = vHb.w;
+${VES(`(vHb.x > 0.75 ? ${COAT[1]} : ${COAT[0]})`, '0.08')}
+      h3So = max(h3Fat, 0.7); }
+    else if(vHb.x > 0.1){ diffuseColor.rgb = mix(h3s(0.770,0.575,0.530), h3s(0.885,0.795,0.715), vn(vOP*3.0))*(0.35+0.65*vHb.w); h3So = 0.94; h3Li = 1.0; }
+    else { float ao = vHb.w, w1 = vn(vOP*1.1), w4 = vn(vOP*4.0), n6 = vn(vOP*6.0), fat = vHb.y*0.2; vec4 cw = vHc/(vHc.x+vHc.y+vHc.z+vHc.w+1e-4); h3Li = gl_FrontFacing ? smoothstep(0.35, 0.65, vHb.z) : 1.0;
+      if(h3Li < 0.99){
+${OUTSIDE}
+        diffuseColor.rgb = oc; h3H = oh; h3R = mix(1.05, 0.9, h3Fat); h3So = max(mix(0.34, 1.0, h3Fat), h3Li*0.75); }
+      if(h3Li > 0.01){ vec4 eC = cw; float eF = 0.12, eR = 0.0, eA = ao;
+${ENDO}
+        diffuseColor.rgb = mix(diffuseColor.rgb, ec, h3Li); h3H = mix(h3H, eh, h3Li); h3R = mix(h3R, 0.95, h3Li); h3W = mix(h3W, eW, h3Li); }
+    }
+#else
+    { float ao = vHb.w, T = vHb.y*0.2, cov = 1.0-exp(-max(T-0.004, 0.0)/0.024); vec4 cw = vHc/(vHc.x+vHc.y+vHc.z+vHc.w+1e-4);
+      vec3 mus = h3s(0.555,0.205,0.160)*cw.w + h3s(0.600,0.250,0.185)*cw.y + h3s(0.445,0.185,0.200)*cw.x + h3s(0.560,0.290,0.265)*cw.z, fc = mix(h3s(0.865,0.610,0.340), h3s(0.925,0.760,0.460), smoothstep(0.006,0.085,T));
+      vec3 c = mix(mix(mus, h3s(0.735,0.395,0.275), 0.85*smoothstep(0.0,0.55,cov)), fc, smoothstep(0.28,0.96,cov)); if(vHb.z > 0.5 && vHb.x < 0.25) c = mus;
+      if(vHb.x > 0.25){ float k = 1.0-smoothstep(-0.012,0.040,vHb.z*0.4-0.1); vec3 bed = mix(h3s(0.735,0.395,0.275), fc, smoothstep(0.28,0.96,cov)); c = mix(vHb.x > 0.75 ? h3s(0.70,0.26,0.21) : h3s(0.33,0.19,0.30), bed, k*0.9); }
+      diffuseColor.rgb = c*(0.40+0.60*ao); }
+#endif${o.loss ? `
+    if(vLoss > 0.02 && vHb.x < 0.25){   // muscle without blood: pale and mottled in the middle, dusky toward the healthy part, no straight border (as in the heart simulator)
+      #ifdef R3D_NZ
+      float mo = vn(vOP*2.6)*0.65+vn(vOP*7.0)*0.35, fi = vn(vOP*18.0);
+      #else
+      float mo = 0.5, fi = 0.5;
+      #endif
+      float x = vLoss + (mo-0.5)*0.40 + 0.13*sin(vOP.x*2.1+vOP.y*1.4+1.3*sin(vOP.z*2.3+vOP.y)), co = smoothstep(0.5,0.78,x), ed = smoothstep(0.3,0.5,x)*(1.0-co);
+      vec3 pale = mix(vec3(0.36,0.17,0.15), vec3(0.22,0.075,0.095), smoothstep(0.35,0.8,mo))*(0.8+0.4*fi), c = mix(diffuseColor.rgb, vec3(0.13,0.018,0.028), ed*0.7); diffuseColor.rgb = mix(mix(c, pale, co*0.9), diffuseColor.rgb, h3Fat*0.8); }` : ''}
+#ifdef R3D_TONE
+    vec2 lu = vec2(0.6366*(atan(hy,hx) + 0.577*log(sinh(hs*0.25))), hs*0.1924);
+    vec3 ld = vec3((hx*dot(pa,h2)-hy*dot(pa,he))/(hrr*hrr), (hx*dot(pb,h2)-hy*dot(pb,he))/(hrr*hrr), 0.14425/tanh(hs*0.25)); vec2 ls2 = vec2(dot(pa,hr), dot(pb,hr))/hs;
+    ${LAID}
+    #define R3D_SOFT h3So
+    #define R3D_BARE h3Li > 0.95
+#endif`;
+  const HEAD = NOISE && !/define R3D_NZ/.test(sh.fragmentShader) ? '#define R3D_NZ 1\nuniform highp sampler3D r3dNz;\n' : '';
+  sh.fragmentShader = HEAD + sh.fragmentShader.replace('#include <color_fragment>', body).replace('void main() {', 'varying vec4 vHb, vHc; varying vec3 h3P;' + (o.loss ? ' varying float vLoss;' : '') + HELP + PARS + 'void main() {')
+    .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor*h3R, 0.05, 1.0);')
+    .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n#ifdef R3D_NZ\n if(px < 0.12) normal = h3Bump(normal, h3H, vViewPosition);\n#endif');
+}

@@ -10,6 +10,7 @@ import {envelope} from './blood3d.js?v=790';
 import * as STENT from './stent3d.js?v=790';
 import * as SK from './skinfx.js?v=790';
 import {makeCells, cellGeo, CELL} from './cells.js?v=790';
+import * as H3 from '../heart3d.js?v=3';
 import * as THREE from './three.module.min.js';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
@@ -47,7 +48,7 @@ export const get = () => ({renderer, scene, camera, controls, root});
 
 // ---------------- shared uniforms and materials ----------------
 export const U = {uDim:{value:0}, uT:{value:0}, uHR:{value:72}, uPWV:{value:260}, uAmp:{value:1}, uSkinA:{value:1}, uOver:{value:1}, uMottle:{value:0}, uPale:{value:0}, uFlush:{value:0},
-  uSwell:{value:1}, uBeat:{value:0}, uHC:{value:new THREE.Vector3()}, uPP:{value:1},
+  uSwell:{value:1}, uBeat:{value:0}, uPP:{value:1},
   uPrD:{value:new THREE.Vector4()}, uPrU:{value:new THREE.Vector4()}, uPrA:{value:new THREE.Vector4()}, uPrC:{value:new THREE.Vector4()}};   // blood under the skull presses the brain in: direction and thickness (+ lens, - crescent), the two half widths, the middle of the brain and its radius there
 const NOISE = `
 float hsh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
@@ -105,8 +106,8 @@ function surface(mat, kind) {
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
     const skin = kind === 'skin'; if (skin) { Object.assign(sh.uniforms, SK.UF); sh.fragmentShader = sh.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + SK.ROUGH).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + SK.RELIEF); }
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uSwell, uBeat; uniform vec3 uHC;' + (skin ? '\nattribute vec4 ovc; attribute float sw; varying vec4 vOv;' : '') + (kind === 'brain' ? '\nuniform vec4 uPrD, uPrU, uPrA, uPrC;' : ''))
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (skin ? 'transformed += normal * sw * uSwell;' : kind === 'heart' ? 'transformed = uHC + (transformed - uHC) * (1.0 - 0.045*uBeat);' : kind === 'brain' ? PRESS : ''))
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uSwell;' + (skin ? '\nattribute vec4 ovc; attribute float sw; varying vec4 vOv;' : '') + (kind === 'brain' ? '\nuniform vec4 uPrD, uPrU, uPrA, uPrC;' : ''))
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (skin ? 'transformed += normal * sw * uSwell;' : kind === 'brain' ? PRESS : ''))
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.0)).xyz;' + (skin ? '\nvOv = ovc;' : ''));
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uOver,uMottle,uPale,uFlush;' + (skin ? '\nvarying vec4 vOv;' : '') + NOISE + (skin ? SK.GL + '\n#define R3D_NOT skA > .5\n' : ''))
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + ({
@@ -119,11 +120,18 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vOv.rgb, vOv.a*uOver);
 ` + SK.COLOR,
         organ:`\n#ifdef R3D_TONE\ndiffuseColor.rgb*=0.975;\n#else\nfloat n=fbm(vW*3.0); diffuseColor.rgb*=0.85+0.25*n;\n#endif\n`,
         brain:`\n#ifdef R3D_TONE\ndiffuseColor.rgb*=0.95;\n#else\nfloat g=fbm(vW*5.0); diffuseColor.rgb*=0.8+0.3*g;\n#endif\n`,
-        heart:`\n#ifdef R3D_TONE\ndiffuseColor.rgb*=0.96;\n#else\nfloat g=fbm(vW*4.0); diffuseColor.rgb*=0.82+0.28*g;\n#endif\n`,
         bone:`\n#ifdef R3D_TONE\ndiffuseColor.rgb*=0.97;\n#else\nfloat g=fbm(vW*4.0); diffuseColor.rgb*=0.9+0.14*g;\n#endif\n`}[kind] || ''));
   };
   mat.customProgramCacheKey = () => 'vas-' + kind;
   return mat;
+}
+// the heart and its coronary vessels (heart3d.js): fat in the grooves, vessels sunk into it, and with every beat the ventricles squeeze and twist
+const HEART = [2, 123.7, 12.2];
+function heartMat(o) {
+  const m = new THREE.MeshPhysicalMaterial({color:0xffffff, roughness:0.5, clearcoat:0.5, clearcoatRoughness:0.3, ...o});
+  m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uBeat;'); H3.wear(sh, {at:HEART, beat:'uBeat', loss:!!o}); };
+  m.customProgramCacheKey = () => 'vas-h3' + (o ? 'l' : '');
+  return m;
 }
 const MAT = {};
 function mats() {
@@ -132,12 +140,10 @@ function mats() {
   MAT.cart = surface(new THREE.MeshStandardMaterial({color:0xb5c2bc, roughness:0.45, transparent:true, opacity:0.4, depthWrite:false}), 'bone');
   MAT.eye = new THREE.MeshPhysicalMaterial({color:0xf4f1ea, roughness:0.15, clearcoat:1});
   MAT.brain = surface(new THREE.MeshPhysicalMaterial({color:0xffffff, vertexColors:true, roughness:0.5, clearcoat:0.25, transparent:true, opacity:0.55, depthWrite:false}), 'brain');
-  MAT.heart = surface(new THREE.MeshPhysicalMaterial({color:0xffffff, vertexColors:true, roughness:0.45, clearcoat:0.5, clearcoatRoughness:0.4, transparent:true, opacity:1}), 'heart');
+  MAT.heart = heartMat({transparent:true, opacity:1}); MAT.cor = heartMat(); MAT.cv = heartMat();
   MAT.lung = new THREE.MeshPhysicalMaterial({color:0xe8a0a8, roughness:0.6, transparent:true, opacity:0.16, depthWrite:false, side:THREE.DoubleSide});
   MAT.ves = vesselMat();
   MAT.pa = new THREE.MeshPhysicalMaterial({color:0xffffff, vertexColors:true, roughness:0.35, clearcoat:0.6, transparent:true, opacity:1});
-  MAT.cor = new THREE.MeshPhysicalMaterial({color:0xc8261c, roughness:0.35, clearcoat:0.6});
-  MAT.cv = new THREE.MeshPhysicalMaterial({color:0x5a2f5e, roughness:0.4, clearcoat:0.5});
   MAT.clot = surface(new THREE.MeshPhysicalMaterial({color:0x4a0a0c, roughness:0.75, clearcoat:0.2}), 'organ');
   MAT.blood = new THREE.MeshPhysicalMaterial({color:0x6e0b0b, roughness:0.25, clearcoat:0.8, transparent:true, opacity:0.78, depthWrite:false});
   MAT.flap = new THREE.MeshPhysicalMaterial({color:0xf2d6c8, roughness:0.4, side:THREE.DoubleSide, transparent:true, opacity:0.95});
@@ -166,6 +172,7 @@ export function init(el) {
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
   camera = new THREE.PerspectiveCamera(32, 1, 0.3, 2000); camera.position.set(0, 95, 330);
   controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 88, 8); controls.enableDamping = true; controls.dampingFactor = 0.12;
+  H3.ready(THREE, renderer);
   window.__X3D = {THREE, scene, camera, controls, renderer, S, redraw:null};   // hook for the shared extra anatomy and realism module (anat3d.js)
   controls.minDistance = 3; controls.maxDistance = 700; controls.zoomToCursor = true;
   controls.screenSpacePanning = true; controls.enablePan = true; controls.panSpeed = 1.1; controls.zoomSpeed = 1.2;   // zoom toward the pointer; right-drag or two fingers to move
@@ -200,13 +207,13 @@ function resize() {
 
 // ---------------- loading ----------------
 export async function load(onProgress) {
-  const meta = await (await fetch('meta.json?v=2')).json();
+  const meta = await (await fetch('meta.json?v=3')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=790')).unpackMesh('vasc.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=790')).unpackMesh('vasc.mpk?v=6', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
-    try { res = await fetch('vasc.bin?v=2'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
+    try { res = await fetch('vasc.bin?v=3'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
     if (!res) {   // packed copy (gzip + base64) for hosts that cannot serve .bin files
       onProgress(0.2); const b64 = (await import('./vascbin.js?v=17')).default; onProgress(0.6);
       const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
@@ -229,6 +236,7 @@ export async function load(onProgress) {
     for (let i = 0; i < p.v; i++) for (let k = 0; k < 3; k++) pos[i * 3 + k] = p.lo[k] + q[i * 3 + k] * s[k];
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
     g.computeVertexNormals(); g.computeBoundingBox();
+    if (['heart', 'cor', 'cv'].includes(p.c)) { H3.dress(THREE, g, attr, p.a); if (p.a === 9) { const t = attr; attr = new Uint8Array(p.v); for (let i = 0; i < p.v; i++) attr[i] = t[i * 9]; } }      // the first byte says which coronary artery feeds this place
     S.parts.push({...p, geo:g, attr});
   }
   buildVessels(VJ.v);
@@ -330,18 +338,13 @@ function buildBody() {
     }
     else if (p.c === 'cor') { m = MAT.cor; layer = 'heart'; }
     else if (p.c === 'cv') { m = MAT.cv; layer = 'heart'; }
-    else if (p.c === 'heart') { m = MAT.heart; layer = 'heart'; const n = p.geo.attributes.position.count; p.geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); S.heart = p; }
+    else if (p.c === 'heart') { m = MAT.heart; layer = 'heart'; p.geo.setAttribute('loss', new THREE.BufferAttribute(new Float32Array(p.v), 1)); p.terr = H3.shares(p.attr, p.geo.index.array, 3); S.heart = p; }
     else if (p.c === 'brain') { m = MAT.brain; layer = 'brain'; const n = p.geo.attributes.position.count; p.geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); S.brain.push(p); }
     else continue;
     const mesh = new THREE.Mesh(p.geo, m); mesh.userData.part = p; p.mesh = mesh; p.layer = layer;
     if (p.c === 'skin') mesh.renderOrder = 6; else if (p.c === 'lung' || p.c === 'brain') mesh.renderOrder = 4;
-    if (p.c === 'cor' || p.c === 'cv' || p.c === 'heart') {
-      // the heart beats about its centre: coronaries ride along
-      if (p.c !== 'heart') { m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uBeat; uniform vec3 uHC;').replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed = uHC + (transformed - uHC) * (1.0 - 0.045*uBeat);'); }; m.customProgramCacheKey = () => 'vas-beat-' + p.c; }
-    }
     root.add(mesh);
   }
-  if (S.heart) { const b = S.heart.geo.boundingBox; U.uHC.value.copy(b.getCenter(new THREE.Vector3())); }
 }
 const ORGCOL = {Liver:0x7a2a22, Spleen:0x6b2340, 'Right kidney':0x8a3a2c, 'Left kidney':0x8a3a2c, Stomach:0xd59a8a, Duodenum:0xd9a07c, Jejunum:0xdc9b86, Ileum:0xd8988a,
   Colon:0xc9a07a, Rectum:0xc48f78, Appendix:0xd0a080, Pancreas:0xe0b48a, Gallbladder:0x5a8a4a, 'Urinary bladder':0xe0bfa0, Esophagus:0xd08b7c};
@@ -480,9 +483,9 @@ function paintBrain() {
 }
 export const CORF = [1, 1, 1];   // RCA, LAD, LCx flow (set by cases)
 function paintHeart() {
-  const p = S.heart; if (!p) return; const c = p.geo.attributes.color;
-  for (let i = 0; i < c.count; i++) { const f = CORF[p.attr[i]]; const col = mixc([0.20, 0.09, 0.14], [0.44, 0.10, 0.075], clamp(f, 0, 1)); c.setXYZ(i, col[0], col[1], col[2]); }
-  c.needsUpdate = true;
+  const p = S.heart, L = CORF.map(f => 1 - clamp(f, 0, 1)), key = L.join(); if (!p || p.lossKey === key) return; p.lossKey = key; const a = p.geo.attributes.loss.array, w = p.terr;      // how much of its blood every place has lost
+  for (let i = 0; i < a.length; i++) a[i] = w[i * 3] * L[0] + w[i * 3 + 1] * L[1] + w[i * 3 + 2] * L[2];
+  p.geo.attributes.loss.needsUpdate = true;
 }
 export const LOBEF = [1, 1, 1, 1, 1, 1];   // pulmonary arterial flow per lobe (trunk, RUL, RML, RLL, LUL, LLL)
 function paintPulm() {

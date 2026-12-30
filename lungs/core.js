@@ -2,6 +2,7 @@
 // materials, moves everything with one shared breathing/disease deformation field, and renders solid stencil-capped slices.
 import * as THREE from './three.module.min.js';
 import {OrbitControls} from './OrbitControls.js?v=790';
+import * as H3 from '../heart3d.js?v=3';
 export {THREE};
 
 export const LAYERS = [
@@ -29,7 +30,7 @@ const v4 = () => new THREE.Vector4();
 export const U = {
   uT:{value:0}, uBr:{value:new THREE.Vector2()}, uCol:{value:new THREE.Vector2()}, uLob:{value:[0, 0, 0, 0, 0]}, uHi:{value:[0, 0, 0, 0, 0]},
   uHil:{value:[0, 1, 2, 3, 4].map(() => new THREE.Vector3())}, uHilS:{value:[new THREE.Vector3(), new THREE.Vector3()]},
-  uShift:{value:0}, uHyp:{value:0}, uTen:{value:new THREE.Vector2()}, uFlu:{value:new THREE.Vector2(-99, -99)}, uFluT:{value:new THREE.Vector2()},
+  uBt:{value:0}, uShift:{value:0}, uHyp:{value:0}, uTen:{value:new THREE.Vector2()}, uFlu:{value:new THREE.Vector2(-99, -99)}, uFluT:{value:new THREE.Vector2()},
   uG:{value:new THREE.Vector3(0, 1, 0)}, uLes:{value:Array.from({length:12}, v4)}, uLesK:{value:Array.from({length:12}, v4)},
   uDiff:{value:v4()}, uDiff2:{value:new THREE.Vector4(0, 0.35, 0, 0)}, uMuc:{value:[0, 0, 0, 0, 0, 0, 0, 0]}, uAcc:{value:0}, uInsp:{value:0},
   uTeach:{value:0}, uSee:{value:0}, uCT:{value:0}, uCut:{value:new THREE.Vector4(0, 0, -1, 0)}, uCutOn:{value:0}, uPAH:{value:0}, uSpasm:{value:0}, uVQon:{value:0}, uV:{value:[1, 1, 1, 1, 1]}, uQ:{value:[1, 1, 1, 1, 1]}, uRV:{value:0}, uQpa:{value:[1, 1, 1, 1, 1]},
@@ -73,7 +74,7 @@ vec2 vor8(vec3 p, out vec3 g12, out vec3 id){ vec3 i=floor(p-0.5), f=p-i, r1=vec
   vec2 v=vec2(sqrt(d1),sqrt(d2)); g12=r1/(v.x+1e-4)-r2/(v.y+1e-4); return v; }   // g12: how y - x changes from place to place; id: three numbers of its own for each cell
 `;
 const DEFORM = `
-uniform float uT,uShift,uHyp,uAcc,uInsp,uPAH,uSpasm,uParadox,uAbd,uTrach,uRV; uniform vec2 uBr,uCol,uTen,uFlu; uniform vec3 uG;
+uniform float uT,uBt,uShift,uHyp,uAcc,uInsp,uPAH,uSpasm,uParadox,uAbd,uTrach,uRV; uniform vec2 uBr,uCol,uTen,uFlu; uniform vec3 uG;
 uniform float uLob[5]; uniform vec3 uHil[5]; uniform vec3 uHilS[2]; uniform vec4 uFlail;
 // breathing: the base of each lung (and the diaphragm under it) moves down most, the chest wall moves out and forward
 vec3 breathe(vec3 p, float b, float sg, float wall){
@@ -265,9 +266,7 @@ function makeMat(cat) {
       ${cat === 'air' ? 'transformed -= objectNormal*uSpasm*0.11*smoothstep(0.15,0.6,gen);' : ''}
       ${cat === 'pa' ? 'transformed += objectNormal*uPAH*0.35*(1.0-smoothstep(0.1,0.45,gen));' : ''}`;
     else if (cat === 'trach') def = 'transformed = midDef(position, 0.0);';
-    else if (cat === 'heart') def = `transformed = midDef(position, 0.45); transformed.x = mix(transformed.x, 1.8, 0.16*uHyp); transformed.y -= uHyp*3.0*clamp((6.0-position.y)/11.0,0.0,1.0);   // between overfilled lungs the heart is long and narrow
-      { vec3 hc=vec3(1.6,-2.6,2.2); vec3 dd=normalize(position-hc); float w=smoothstep(-0.1,0.75,dot(dd,normalize(vec3(-0.55,-0.25,0.8))));
-        transformed += normalize(objectNormal)*uRV*1.6*w; }`;
+    else if (cat === 'heart') def = '';
     else if (cat === 'dev') def = 'transformed = position;';
     sh.vertexShader = DEFORM + 'attribute vec4 aw; varying vec4 vAw; varying vec3 vOP; varying vec3 vWP;\n' + sh.vertexShader
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n vAw = aw; vOP = position; ' + def + (TUBES.has(cat) ? `\n#ifdef R3D_INNER\n transformed -= objectNormal*aw.z*2.55*${['air', 'trach'].includes(cat) ? '0.2' : '0.13'};\n#endif\n` : ''))
@@ -292,10 +291,7 @@ function makeMat(cat) {
     else if (cat === 'pa' || cat === 'pv') body += `
       float nz=vn(vOP*5.0); diffuseColor.rgb *= 0.9+0.2*nz; diffuseColor.rgb *= 0.45+0.55*ao; ${grain('vOP*5.0', 0.4, 0.02)}
       if(uTeach>0.5) diffuseColor.rgb = ${cat === 'pa' ? 'vec3(0.25,0.42,0.95)' : 'vec3(0.92,0.25,0.22)'}*(0.5+0.5*ao);`;
-    else if (cat === 'heart') body += `
-      float nz=vn(vOP*6.0)*0.6+vn(vOP*14.0)*0.4; float fm=smoothstep(0.62,0.85,(1.0-ao)*0.9+vn(vOP*1.6+2.0)*0.3);
-      diffuseColor.rgb = mix(diffuseColor.rgb*(0.85+0.25*nz), vec3(0.78,0.6,0.28)*(0.85+0.3*vn(vOP*9.0)), fm*0.75);
-      diffuseColor.rgb *= 0.4+0.6*ao; ${grain('vOP*6.0', 0.6, 0.035)}`;
+    else if (cat === 'heart') ;                          // heart3d.js, see below
     else if (['diaph', 'icm', 'acc', 'abd'].includes(cat)) body += `
 
 #ifdef R3D_TONE
@@ -332,6 +328,9 @@ function makeMat(cat) {
         .replace('#include <color_fragment>', body)
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n if(rough2>=0.0) roughnessFactor = rough2;')
         .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n if(rk>0.0) normal = bumpN(normal, bh, rk, vViewPosition);');
+    // the heart of the heart simulator: it beats, hangs between the lungs (long and narrow when they are overfilled), and the right ventricle bulges when it has to work against high pressure
+    if (cat === 'heart') H3.wear(sh, {at:[2, -0.3, 1.6], beat:'uBt', move:`transformed = midDef(P, 0.45); transformed.x = mix(transformed.x, 1.8, 0.16*uHyp); transformed.y -= uHyp*3.0*clamp((6.0-position.y)/11.0,0.0,1.0);
+      { vec3 hc=vec3(1.6,-2.6,2.2); vec3 dd=normalize(position-hc); float w=smoothstep(-0.1,0.75,dot(dd,normalize(vec3(-0.55,-0.25,0.8)))); transformed += normalize(objectNormal)*uRV*1.6*w; }`});
   };
   m.customProgramCacheKey = () => 'lung-' + cat;
   return m;
@@ -345,6 +344,8 @@ function matFor(cat) {
   return (MATS[cat] = m);
 }
 export {matFor, makeMat, DEFORM};
+let beatAt = 0;
+export function heartBeat(dt, hr) { beatAt = (beatAt + dt * hr / 60) % 1; U.uBt.value = hr > 5 ? H3.pulse(beatAt, hr) : 0; }
 
 // ---------------------------------------------------------------- renderer, scene, loading
 let renderer, scene, camera, controls, root, dirL, envTex, capGroup;
@@ -361,7 +362,7 @@ function envMap() {
 export async function init(stage, onProgress) {
   renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, stencil:true, powerPreference:'high-performance'});
   if (!renderer.getContext()) throw new Error('WebGL is not available in this browser');
-  noiseHead();
+  noiseHead(); H3.ready(THREE, renderer);
   renderer.debug.onShaderError = (gl, prog, vs, fs) => { const log = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || ''); emit('error', 'Graphics shader failed: ' + log.slice(0, 400)); };
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=790').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
@@ -378,7 +379,7 @@ export async function init(stage, onProgress) {
   const rim = new THREE.DirectionalLight(0xbcd4ff, 0.7); rim.position.set(-30, 15, -35); scene.add(rim);
   root = new THREE.Group(); scene.add(root);
   capGroup = new THREE.Group(); scene.add(capGroup);
-  const [meta, lmk] = await Promise.all([fetch('meta.json?v=3').then(r => r.json()), fetch('lmk.json?v=2').then(r => r.json())]);
+  const [meta, lmk] = await Promise.all([fetch('meta.json?v=4').then(r => r.json()), fetch('lmk.json?v=2').then(r => r.json())]);
   S.lmk = lmk;
   for (let k = 0; k < 5; k++) U.uHil.value[k].copy(V3(lmk['hil' + k]));
   U.uHilS.value[0].copy(V3(lmk.hilumR)); U.uHilS.value[1].copy(V3(lmk.hilumL));
@@ -396,6 +397,7 @@ export async function init(stage, onProgress) {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aw', new THREE.BufferAttribute(aw, 4, true));
     g.setIndex(new THREE.BufferAttribute(I, 1)); g.computeVertexNormals(); g.computeBoundingSphere();
+    if (p.c === 'heart') H3.dress(THREE, g, p.a === 8 ? A : H3.leaflet(A, p.v), 8);
     if (p.c === 'cart' && /Thyroid/.test(p.n)) p.c = 'cart_l';
     addPart(p, g);
   }
@@ -406,9 +408,9 @@ export async function init(stage, onProgress) {
 }
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=790')).unpackMesh('lungs.mpk?v=6', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=790')).unpackMesh('lungs.mpk?v=7', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   try {
-    const res = await fetch('lungs.bin?v=3');
+    const res = await fetch('lungs.bin?v=4');
     const ct = res.headers.get('content-type') || '';
     if (res.ok && !/html|json|text/.test(ct)) { const buf = await readAll(res, onProgress, expect); if (buf.byteLength === expect) return buf; }
   } catch (e) { /* fall through to the packed copy */ }

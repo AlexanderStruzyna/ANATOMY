@@ -631,7 +631,7 @@ function simulate(dt) {
     acc += dt; let n = 0; while (acc >= 0.01 && n < 12) { Ph.step(0.01); acc -= 0.01; n++; monAcc += 0.01; if (monAcc >= 0.02) { monAcc -= 0.02; monitorStep(0.02); } }
     if (n >= 12) acc = 0;
     gasAcc += dt; if (gasAcc >= 0.25) { Ph.gasStep(gasAcc * Ph.GT * speed); gasAcc = 0; }
-    fxStep(dt * speed); medsTick(dt * speed); behTick(dt * speed); U.uT.value += dt;
+    fxStep(dt * speed); medsTick(dt * speed); behTick(dt * speed); U.uT.value += dt; C.heartBeat(dt, Sx.HR || 0);
     sbtCheck(); treatTick(dt * speed);
     // work of breathing shows on the accessory muscles
     const want = Math.max(Sx.distress, CASE?.vs?.acc ? 0.3 : 0);

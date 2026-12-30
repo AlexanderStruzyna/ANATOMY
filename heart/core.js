@@ -167,7 +167,7 @@ ${E3.OUTSIDE}
       // pictures, so there is no seam
       vec2 lu = vec2(0.6366*(atan(hy,hx) + 0.577*log(sinh(hs*0.25))), hs*0.1924);
       vec3 ld = vec3((hx*dot(pa,h2)-hy*dot(pa,he))/(hrr*hrr), (hx*dot(pb,h2)-hy*dot(pb,he))/(hrr*hrr), 0.14425/tanh(hs*0.25)); vec2 ls2 = vec2(dot(pa,hr), dot(pb,hr))/hs;
-      #define R3D_LAID r3p = vec3(lu, 0.0); r3dx = vec3(0.6366*(ld.x+ld.z*ls2.x), ls2.x*0.1924, 0.0); r3dy = vec3(0.6366*(ld.y+ld.z*ls2.y), ls2.y*0.1924, 0.0); r3dLe = log2(hrr*0.2267); { vec3 n = normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition))), a = mat3(viewMatrix)*(hr/hs*0.866 - cross(hax,hr)/hrr*0.5); if(dot(n,vViewPosition)<0.0) n = -n; a = normalize(a - n*dot(a,n)); r3dTa = a; r3dTb = n; r3dTt = cross(a,n)*(gl_FrontFacing ? 1.0 : -1.0); }
+      ${H3.LAID}
       #define R3D_SOFT max(mix(0.34, 1.0, fm), in1*0.75)
       #define R3D_BARE in1 > 0.95
       bumpH = oh; bumpK = 1.0; h3W *= 1.0-in0;

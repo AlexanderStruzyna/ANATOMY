@@ -11,6 +11,8 @@ import {MeshoptSimplifier as S, MeshoptEncoder as E} from 'meshoptimizer';
 import {normals, near, soft, readSTL as read, heal} from './original.mjs';
 import fs from 'fs'; import os from 'os'; import path from 'path'; import url from 'url'; import vm from 'vm'; import zlib from 'zlib'; import {spawn} from 'child_process';
 const here = path.dirname(url.fileURLToPath(import.meta.url)), root = path.join(here, '..', '..'), out = path.join(root, 'fine');
+const worker = () => fs.writeFileSync(path.join(out, 'worker.js'), fs.readFileSync(path.join(here, '..', 'node_modules/meshoptimizer/meshopt_decoder.cjs'), 'utf8') + fs.readFileSync(path.join(here, 'worker-src.js'), 'utf8'));
+if (process.argv[2] === '--worker') { worker(); process.exit(0); }          // only fine/worker.js, after a change of worker-src.js
 const [src, job] = process.argv.slice(2), STL = path.join(src || '', 'assets/BodyParts3D_data/stl/'), TMP = path.join(os.tmpdir(), 'anatomy-fine'), JOBS = 4;
 if (!src || !fs.existsSync(STL)) { console.log('usage: node fine/build.mjs <BodyParts3D folder>'); process.exit(1); }
 fs.mkdirSync(TMP, {recursive: true}); await S.ready; await E.ready;
@@ -140,7 +142,7 @@ for (const p of parts) {
 }
 function split(L) { const n = L.reduce((a, p) => a + p.bytes, 0); if (n <= SIZE || L.length < 2) { files.push(L); return; } let ax = 0, best = -1; for (let j = 0; j < 3; j++) { const q = L.map(p => p.mid[j]), r = Math.max(...q) - Math.min(...q); if (r > best) { best = r; ax = j; } } L.sort((a, b) => a.mid[ax] - b.mid[ax]); let h = 0, k = 0; while (h < n / 2) h += L[k++].bytes; k = Math.max(1, Math.min(L.length - 1, k)); split(L.slice(0, k)); split(L.slice(k)); }
 for (const g of Object.keys(groups).sort()) split(groups[g]);
-fs.mkdirSync(out, {recursive: true}); for (const f of fs.readdirSync(out)) if (/\.(bin|json|ten)$/.test(f) && f !== 'head.bin') fs.unlinkSync(path.join(out, f));
+fs.mkdirSync(out, {recursive: true}); for (const f of fs.readdirSync(out)) if (/^(skin|muscle|bone|brain|gut|other)\d+\.bin$|\.(json|ten)$/.test(f)) fs.unlinkSync(path.join(out, f));
 let bytes = 0; const no = {};
 files.forEach(L => {
   const head = Buffer.alloc(8); head.writeUInt32LE(0x454e4946, 0); head.writeUInt32LE(L.length, 4); const name = L[0].fam + String(no[L[0].fam] = (no[L[0].fam] || 0) + 1).padStart(2, '0');
@@ -159,5 +161,5 @@ for (const sim of ['digestive', 'renal', 'endocrine', 'reproductive', 'lungs']) 
   }
   head[0][0] = body.length; const z = zlib.gzipSync(Buffer.concat([...head, ...body].map(x => Buffer.from(x.buffer, x.byteOffset, x.byteLength))), {level: 9}); fs.writeFileSync(path.join(out, sim + '.ten'), z); console.log('tendons', sim, body.length, 'of', L.length, 'muscles', z.length, 'bytes');
 }
-fs.writeFileSync(path.join(out, 'worker.js'), fs.readFileSync(path.join(here, '..', 'node_modules/meshoptimizer/meshopt_decoder.cjs'), 'utf8') + fs.readFileSync(path.join(here, 'worker-src.js'), 'utf8'));
+worker();
 console.log(files.length, 'files', (bytes / 1e6).toFixed(1), 'MB, light shapes left as they are:', left);
