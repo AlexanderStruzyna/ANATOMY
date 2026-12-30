@@ -1,10 +1,10 @@
 import {MORE} from './cases2.js?v=795';
-import {MORE3} from './cases3.js?v=795';
+import {MORE3} from './cases3.js?v=797';
 import {MORE4} from './cases4.js?v=795';
 import {MORE5} from './cases5.js?v=795';
 import {MORE7} from './cases7.js?v=795';
-import {MORE8} from './cases8.js?v=795';
-import {MORE9} from './cases9.js?v=795';
+import {MORE8} from './cases8.js?v=797';
+import {MORE9} from './cases9.js?v=797';
 import {DEEP8} from './casedeep8.js?v=796';
 import {MORE6} from './cases6.js?v=795';
 // ICU lung cases. pat: physiology overrides; start: support at the start; vs: what the 3D lungs show;
@@ -368,13 +368,13 @@ export const CASES = [
 // ------------------------------------------------------------------ weaning
 {id:'wean', grp:'Weaning', t:'Ready to wean? Spontaneous breathing trial', sum:'Day 6 of ventilation for pneumonia, now improving: FiO2 40%, PEEP 5, off pressors, awake on light sedation.',
   exam:['VC VT 450, RR 14, PEEP 5, FiO2 40%', 'Follows commands, strong cough, minimal secretions', 'HR 88, BP 128/70'],
-  cxr:'Resolving right lower lobe consolidation.', pat:{C:0.05, shunt:0.08, sedation:0.4, drive:1.0}, start:{intubated:true, vent:{VT:450, RR:14, PEEP:5, FiO2:40}}, vs:{cons:[0, 0, 0.3, 0, 0], posture:'semi', dev:{ett:'trach'}},
+  cxr:'Resolving right lower lobe consolidation.', pat:{C:0.05, shunt:0.1, sedation:0.4, drive:0.7, RR0:9, A0:6.3, HR0:88, MAP0:90.7, PP:58}, start:{intubated:true, vent:{VT:450, RR:14, PEEP:5, FiO2:40}}, vs:{cons:[0, 0, 0.3, 0, 0], posture:'semi', dev:{ett:'trach'}},
   dx:{wean:true, stridorRisk:false}, img:'wean',
   key:['wake', 'sbt', 'extubate'], harm:{paralyse:'The opposite of weaning.', sedate:'Delays weaning.'},
   pearls:['Daily: spontaneous awakening trial + spontaneous breathing trial ("wake up and breathe", ABC trial).', 'Readiness: cause improving, FiO2 ≤ 40–50%, PEEP ≤ 5–8, stable without high-dose pressors, awake, cough.', 'SBT: 30–120 min on PS 5–8 / PEEP 5 (or T-piece). RSBI (RR ÷ VT in liters) < 105 predicts success.', 'Failure signs: RR > 35, SpO2 < 90%, HR or BP change > 20%, sweating, agitation, paradoxical breathing.', 'High-risk patients: extubate to NIV or HFNC.']},
 {id:'wean-fail', grp:'Weaning', t:'Failing the breathing trial', sum:'COPD patient, day 4. Put on PS 5 / PEEP 5 for an SBT 10 minutes ago.',
   exam:['RR 38, VT 220 mL (RSBI 172), SpO2 89%', 'Sweating, using accessory muscles, abdominal paradox', 'HR 128 (was 95)'],
-  cxr:'Hyperinflation, no new consolidation.', pat:{R:12, Rexp:17, C:0.08, weak:0.25, fatigue:0.5, drive:1.5, HCO3:30, co2set:50, co2gain:0.6, sedation:0}, start:{intubated:true, vent:{mode:'PS', PS:5, PEEP:5, FiO2:40}},
+  cxr:'Hyperinflation, no new consolidation.', pat:{R:12, Rexp:17, C:0.06, weak:0.25, fatigue:0.4, drive:1, anxiety:0.5, HCO3:30, co2set:30, co2gain:0, sedation:0, RR0:32, A0:14.6, VCO2:145, shunt:0.336, HR0:119, MAP0:119.3, PP:58, now:[38, 0.22]}, start:{intubated:true, vent:{mode:'PS', PS:5, PEEP:5, FiO2:40}},
   vs:{emph:0.7, hyp:0.6, posture:'semi', dev:{ett:'trach'}, acc:0.9, abd:0.7}, dx:{copd:true, bronchospasm:true, wean:true, failing:true},
   img:'wean', key:['restsupport', 'alb'], harm:{extubate:'Failed SBT: extubating now leads to re-intubation.'},
   pearls:['Rapid shallow breathing (RSBI > 105) is the classic failure pattern.', 'Return to full support to rest the muscles, look for causes (fluid, bronchospasm, weakness, secretions, delirium), retry tomorrow.', 'In COPD, extubation straight to NIV reduces re-intubation.']},

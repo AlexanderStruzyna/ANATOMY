@@ -1,12 +1,12 @@
 // Treatments: every action changes the physiology (numbers) and the visual state (anatomy). Effects that take hours
 // in real life run as a time-lapse (compressed to tens of seconds) and say so.
-import {Sx, pbw, baseVent} from './phys.js?v=796';
-import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=796';
-import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=796';
+import {Sx, pbw, baseVent} from './phys.js?v=797';
+import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=797';
+import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=797';
 import {makeTX7} from './cases7.js?v=795';
-import {makeTX8} from './cases8.js?v=795';
-import {makeTX9} from './cases9.js?v=795';
-import {VS} from './path.js?v=796';
+import {makeTX8} from './cases8.js?v=797';
+import {makeTX9} from './cases9.js?v=797';
+import {VS} from './path.js?v=797';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // ---------------------------------------------------------------- ramps and timers (real seconds)
@@ -120,7 +120,7 @@ export const TX = {
   ngt:{n:'Nasogastric tube', grp:'Procedure', fx() { VS.dev.ngt = true; P().abdo = 0; if (DX().vomit) DX().vomit = false; return 'NG tube decompresses the stomach (helps diaphragm movement, lowers aspiration risk). Confirm position on X-ray before feeding.'; }},
   ecmo:{n:'VV-ECMO referral', grp:'Procedure', fx() { if (!DX().ards) return {mid:'ECMO is a rescue for refractory ARDS (EOLIA criteria) and not indicated here.'}; Sx.ecmo = true; P().shunt *= 0.4; P().VCO2 *= 0.45; return 'VV-ECMO: blood is oxygenated and CO2 removed outside the body, so the ventilator can be turned down to "lung rest" settings. Rescue for severe ARDS despite optimal care (P/F < 80 or pH < 7.25 with PaCO2 ≥ 60).'; }},
   // ---- position
-  situp:{n:'Sit upright (head of bed up)', grp:'Position', fx() { VS.posture = 'upright'; P().C *= 1.06; if (DX().edema) P().preload = Math.max(0.1, P().preload - 0.1); return 'Sitting up: the diaphragm drops, FRC rises and breathing is easier. Fluid in the pleura falls to the bases.'; }},
+  situp:{n:'Sit upright (head of bed up)', grp:'Position', fx() { VS.posture = 'upright'; P().C *= 1.06; if (DX().phrenic) { ramp(P(), 'RR0', 24, 10); ramp(P(), 'A0', P().A0 * 1.75, 10); ramp(P(), 'HR0', 92, 14); ramp(P(), 'MAP0', 98, 14); ramp(P(), 'VCO2', 255, 10); ramp(VS, 'abd', 0.1, 8); return 'Sitting up: the weight of the belly no longer pushes the paralyzed left half of the diaphragm up into the chest. The breaths get larger and slower. Do his next breathing trial in this position.'; } if (DX().edema) P().preload = Math.max(0.1, P().preload - 0.1); return 'Sitting up: the diaphragm drops, FRC rises and breathing is easier. Fluid in the pleura falls to the bases.'; }},
   semi:{n:'Head of bed 30–45°', grp:'Position', fx() { VS.posture = 'semi'; return 'Head of bed 30–45°: standard for ventilated patients (reduces aspiration and ventilator-associated pneumonia).'; }},
   supine:{n:'Lie flat', grp:'Position', fx() { VS.posture = 'supine'; if (DX().edema || DX().copd) { P().fatigue += 0.1; return {mid:'Flat makes orthopnea worse: the abdomen pushes the diaphragm up and venous return rises.'}; } return 'Supine: fluid layers posteriorly (a hazy veil on a supine X-ray).'; }},
   prone:{n:'Prone positioning (16 h/day)', grp:'Position', fx() {
@@ -165,6 +165,7 @@ export const TX = {
     if (d.acei) return {mid:'Little change: this swelling is driven by bradykinin, not histamine. Giving it is reasonable whenever anaphylaxis is possible, but the airway plan must not wait for it.'};
     return {harm:'Epinephrine without an indication: tachycardia, hypertension, ischemia.'}; }},
   nebepi:{n:'Nebulized epinephrine (1 mg/mL, 5 mL)', grp:'Medication', fx() { const d = DX(); Sx.hrDrug = (Sx.hrDrug || 0) + 8; after(25, () => { Sx.hrDrug -= 8; });
+    if (d.postExtStridor) { ramp(P(), 'RR0', 17, 14); ramp(P(), 'A0', 7.5, 14); ramp(P(), 'HR0', 84, 16); ramp(P(), 'MAP0', 94, 16); ramp(P(), 'anxiety', 0.2, 10); ramp(P(), 'shunt', 0.2, 20); }
     if (d.postExtStridor || d.stridorRisk || P().upper > 0.3) { ramp(P(), 'upper', 0.15, 6); return 'Nebulized epinephrine shrinks the swollen lining of the larynx within minutes. It wears off in 1 to 2 hours: watch for the stridor to return.'; }
     return {mid:'No swelling of the upper airway to treat.'}; }},
   aspR:{n:'Needle aspiration (right), small cannula and syringe', grp:'Procedure', fx() { const d = DX();
@@ -198,7 +199,7 @@ export const TX = {
   norepi:{n:'Norepinephrine infusion', grp:'Medication', fx() { if (Sx.meds.drips.norepi) bump('norepi', 3); else setDrip('norepi', 0.08); P().vasoTone = Math.max(P().vasoTone, 1); return 'Norepinephrine now ' + Sx.meds.drips.norepi + ' mcg/kg/min (adjust in 💉 Drips). ' + 'Norepinephrine raises vascular tone (and RV perfusion pressure in PE). Target MAP 65; in septic shock 60 to 65 is the suggested first target from age 65.'; }},
   sedate:{n:'Deeper sedation (propofol + fentanyl)', grp:'Medication', fx() { if (!Sx.intubated) return {harm:'Deep sedation without a secured airway stops breathing.'}; Sx.meds.hold = false; if (!Sx.meds.drips.fentanyl) setDrip('fentanyl', 50); else bump('fentanyl', 1); if (Sx.meds.drips.propofol) bump('propofol', 2); else if (Sx.meds.drips.ketamine) bump('ketamine', 3); else setDrip('propofol', 25); return 'Deeper sedation (analgesia first, then sedative; see 💉 Drips): less effort, less dyssynchrony, less oxygen use. Lowers blood pressure. Aim for the lightest sedation that works once stable.'; }},
   paralyse:{n:'Neuromuscular blocker (cisatracurium)', grp:'Medication', fx() { if (!Sx.intubated) return {harm:'Paralysis without a secured airway is fatal.'}; Sx.meds.hold = false; if (P().sedation < 0.8) { if (Sx.meds.drips.propofol) setDrip('propofol', Math.max(40, Sx.meds.drips.propofol)); else setDrip('propofol', 40); setDrip('fentanyl', Math.max(100, Sx.meds.drips.fentanyl || 0)); } giveBolus('none', 'Cisatracurium 0.15 mg/kg IV', {map:0}); setDrip('cis', 2); P().VO2 *= 0.92; if (DX().ards) return 'Paralysis (with deep sedation): stops double triggering and big effort-driven tidal volumes. Consider early in severe ARDS (P/F < 150) with dyssynchrony; not routine (ROSE).'; return 'Paralyzed: the ventilator does all the breathing. Must be deeply sedated.'; }},
-  wake:{n:'Sedation hold (spontaneous awakening trial)', grp:'Medication', fx() { Sx.meds.hold = true; if (Sx.meds.drips.cis) setDrip('cis', 0); P().sedation = 0.1; P().paralysed = false; return 'Sedation off: is the patient awake, following commands, coughing? Daily awakening plus breathing trials ("wake up and breathe") shorten ventilation.'; }},
+  wake:{n:'Sedation hold (spontaneous awakening trial)', grp:'Medication', fx() { Sx.meds.hold = true; if (Sx.meds.drips.cis) setDrip('cis', 0); P().sedation = 0.1; P().paralysed = false; if (DX().wean && !DX().failing) { ramp(P(), 'RR0', 20.5, 10); ramp(P(), 'drive', 1, 10); } return 'Sedation off: is the patient awake, following commands, coughing? Daily awakening plus breathing trials ("wake up and breathe") shorten ventilation.'; }},
   heparin:{n:'Heparin (unfractionated) infusion', grp:'Medication', fx() { if (DX().pe) { for (const c of VS.clots) c.k = Math.max(0.6, c.k - 0.1); return 'Anticoagulation stops the clot growing; your own fibrinolysis slowly dissolves it. It does not quickly relieve a massive PE.'; } if (DX().hemoptysis || DX().hemothorax) return {harm:'Anticoagulation with active bleeding.'}; return {mid:'No indication for treatment-dose heparin here (prophylaxis only).'}; }},
   tpa:{n:'Systemic thrombolysis (alteplase 100 mg over 2 h)', grp:'Medication', fx() {
     const d = DX();

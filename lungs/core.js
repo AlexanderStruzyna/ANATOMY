@@ -35,6 +35,7 @@ export const U = {
   uDiff:{value:v4()}, uDiff2:{value:new THREE.Vector4(0, 0.35, 0, 0)}, uMuc:{value:[0, 0, 0, 0, 0, 0, 0, 0]}, uAcc:{value:0}, uInsp:{value:0},
   uTeach:{value:0}, uSee:{value:0}, uCT:{value:0}, uCut:{value:new THREE.Vector4(0, 0, -1, 0)}, uCutOn:{value:0}, uPAH:{value:0}, uSpasm:{value:0}, uVQon:{value:0}, uV:{value:[1, 1, 1, 1, 1]}, uQ:{value:[1, 1, 1, 1, 1]}, uRV:{value:0}, uQpa:{value:[1, 1, 1, 1, 1]},
   uParadox:{value:0}, uPath:{value:1}, uCons:{value:[0, 0, 0, 0, 0]}, uFlail:{value:new THREE.Vector4(0, 0, 0, 0)}, uAbd:{value:0}, uTrach:{value:0},
+  uDia:{value:new THREE.Vector4(1, 1, 0, 0)}, uDiaW:{value:new THREE.Vector2()}, uBelly:{value:0}, uRim:{value:0},      // the two halves of the diaphragm, right and left. x, y: how far each follows a breath (1 healthy, below 0 it is sucked up), z, w: how many cm it hangs too high; uDiaW: at work (1, red), idle (-1, pale); uBelly: how many cm the wall of the belly comes out (or sinks in, below 0) while air goes in
 };
 
 const COL = {lobe:0xd9a19c, trach:0xe8dfd2, air:0xe2d6c6, pa:0x6d7fb8, pv:0xb24c4c, heart:0x8a2c24, aorta:0xc0574a, cava:0x4c4677,
@@ -74,13 +75,13 @@ vec2 vor8(vec3 p, out vec3 g12, out vec3 id){ vec3 i=floor(p-0.5), f=p-i, r1=vec
   vec2 v=vec2(sqrt(d1),sqrt(d2)); g12=r1/(v.x+1e-4)-r2/(v.y+1e-4); return v; }   // g12: how y - x changes from place to place; id: three numbers of its own for each cell
 `;
 const DEFORM = `
-uniform float uT,uBt,uShift,uHyp,uAcc,uInsp,uPAH,uSpasm,uParadox,uAbd,uTrach,uRV; uniform vec2 uBr,uCol,uTen,uFlu; uniform vec3 uG;
+uniform float uT,uBt,uShift,uHyp,uAcc,uInsp,uPAH,uSpasm,uParadox,uAbd,uTrach,uRV; uniform vec2 uBr,uCol,uTen,uFlu; uniform vec3 uG; uniform vec4 uDia; uniform float uBelly,uRim;
 uniform float uLob[5]; uniform vec3 uHil[5]; uniform vec3 uHilS[2]; uniform vec4 uFlail;
 // breathing: the base of each lung (and the diaphragm under it) moves down most, the chest wall moves out and forward
 vec3 breathe(vec3 p, float b, float sg, float wall){
-  float t=clamp((13.6-p.y)/25.0,0.0,1.0);
+  float t=clamp((13.6-p.y)/25.0,0.0,1.0), ty=min(t, 1.0-0.3*uRim);      // uRim: the domes move, the rim of the diaphragm stays (it is fixed to the ribs)
   vec3 d=vec3(0.0);
-  d.y -= b*(2.2*t*t+0.25*t)*(1.0-wall*0.75);
+  d.y -= b*(2.2*ty*ty+0.25*ty)*(1.0-wall*0.75)*mix(mix(uDia.x,uDia.y,smoothstep(-2.0,2.0,p.x)),1.0,wall);
   d.x += sg*b*0.55*clamp(abs(p.x)/12.0,0.0,1.0)*(0.4+0.6*t);
   d.z += b*0.75*clamp((p.z+8.0)/17.0,0.0,1.0)*(0.5+0.5*t);
   d.y += wall*b*0.35*clamp((p.z+6.0)/15.0,0.0,1.0);
@@ -91,7 +92,8 @@ vec3 hyper(vec3 p, float sg){ float t=clamp((13.6-p.y)/25.0,0.0,1.0);
 // trapped air: overfilled lungs press the domes of the diaphragm flat and close in on the heart
 vec3 flat3(vec3 p, float sg){ float ax=abs(p.x), f=clamp((13.6-p.y)/17.0,0.0,1.0);
   float dome=(1.0-smoothstep(8.0,12.5,ax))*smoothstep(-8.5,-4.5,p.z)*(1.0-smoothstep(6.0,9.5,p.z))*(1.0-0.42*exp(-(p.x-2.5)*(p.x-2.5)/12.0));
-  return uHyp*vec3(-sg*0.8*exp(-(ax-4.0)*(ax-4.0)/9.0)*smoothstep(-9.0,-3.0,p.y)*(1.0-smoothstep(4.0,9.0,p.y)), -3.6*f*f*dome, 0.0); }
+  float up=mix(uDia.z,uDia.w,smoothstep(-2.0,2.0,p.x));     // a paralyzed half hangs too high
+  return uHyp*vec3(-sg*0.8*exp(-(ax-4.0)*(ax-4.0)/9.0)*smoothstep(-9.0,-3.0,p.y)*(1.0-smoothstep(4.0,9.0,p.y)), -3.6*f*f*dome, 0.0) + vec3(0.0, up*f*f*dome, 0.0); }
 // mediastinal shift: tension pneumothorax pushes the middle of the chest away, collapse pulls it toward the bad side
 float midW(vec3 p){ return exp(-p.x*p.x/26.0)*clamp((p.y+12.0)/8.0,0.0,1.0)*(1.0-smoothstep(12.0,19.0,p.y)); }
 vec3 lungDef(vec3 p, int lobe){
@@ -119,8 +121,9 @@ vec3 wallDef(vec3 p, float wall){
   return q;
 }
 vec3 diaphDef(vec3 p){
-  float sg = p.x<0.0?-1.0:1.0; float b = p.x<0.0?uBr.x:uBr.y; float ten = p.x<0.0?uTen.x:uTen.y;
-  vec3 q = p + breathe(p,b,sg,0.0) + hyper(p,sg) + vec3(0.0,flat3(p,sg).y,0.0);
+  float sg = p.x<0.0?-1.0:1.0; float b = mix(uBr.x,uBr.y,smoothstep(-2.0,2.0,p.x)); float ten = p.x<0.0?uTen.x:uTen.y;
+  vec3 br = breathe(p,b,sg,0.0); br *= mix(1.0, 0.12+0.88*(1.0-smoothstep(7.5,12.0,abs(p.x)))*smoothstep(-9.0,-4.0,p.z)*(1.0-smoothstep(6.0,10.0,p.z))*smoothstep(-13.0,-7.0,p.y), uRim);
+  vec3 q = p + br + hyper(p,sg) + vec3(0.0,flat3(p,sg).y,0.0);
   q.y -= ten*1.8*clamp((p.y+12.0)/10.0,0.0,1.0);
   q.x += uShift*midW(p)*0.5;
   return q;
@@ -257,7 +260,7 @@ function makeMat(cat) {
     else if (cat === 'pleura') def = 'transformed = wallDef(position, 0.0)*0.985;';
     else if (['rib', 'cart', 'icm', 'bone'].includes(cat)) def = 'transformed = wallDef(position, 1.0);';
     else if (cat === 'diaph') def = 'transformed = diaphDef(position);';
-    else if (cat === 'abd') def = 'transformed = wallDef(position, 1.0); transformed.z += (0.9*(uBr.x+uBr.y)*0.5 - uAbd*0.5*(1.0-uInsp))*smoothstep(-6.0,-14.0,position.y);';
+    else if (cat === 'abd') def = 'transformed = wallDef(position, 1.0); transformed.z += (0.9*(uBr.x*uDia.x+uBr.y*uDia.y)*0.5 - uAbd*0.5*(1.0-uInsp) + uBelly*uInsp)*smoothstep(-6.0,-14.0,position.y);';
     else if (cat === 'acc') def = 'transformed = wallDef(position, 1.0); transformed.y += uAcc*uInsp*0.35*smoothstep(8.0,16.0,position.y);';
     else if (['air', 'pa', 'pv'].includes(cat)) def = `int lc=int(aw.x*255.0+0.5); float gen=aw.y;
       if(lc<5){ transformed = lungDef(position, lc); }
@@ -300,9 +303,9 @@ function makeMat(cat) {
       float st = 0.5+0.5*sin(dot(vOP, vec3(${cat === 'diaph' ? '2.0,1.0,3.0' : '1.0,9.0,2.0'})*2.4) + 2.0*vn(vOP*2.0));
       diffuseColor.rgb *= 0.82+0.24*st; bh=vec3(st,st+dFdx(st),st+dFdy(st))*0.7; rk=0.03;
 #endif
-      ${cat === 'diaph' ? 'float tend=smoothstep(4.5,1.5,length(vOP.xz-vec2(0.5,1.0))); diffuseColor.rgb=mix(diffuseColor.rgb, vec3(0.86,0.82,0.74), tend*0.8);\n#define R3D_SOFT tend\n' : ''}
-      ${cat === 'acc' ? 'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0,0.25,0.15), uAcc*(0.35+0.45*uInsp));' : ''}
-      ${cat === 'abd' ? 'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0,0.25,0.15), uAbd*(0.3+0.5*(1.0-uInsp)));' : ''}
+      ${cat === 'diaph' ? 'float tend=smoothstep(4.5,1.5,length(vOP.xz-vec2(0.5,1.0))); diffuseColor.rgb=mix(diffuseColor.rgb, vec3(0.86,0.82,0.74), tend*0.8);\n#define R3D_SOFT tend\n float wk=mix(uDiaW.x,uDiaW.y,smoothstep(-1.2,1.2,vOP.x))*(1.0-0.85*tend); diffuseColor.rgb = wk>0.0 ? mix(diffuseColor.rgb, vec3(1.0,0.2,0.12), wk*(0.2+0.55*uInsp)) : mix(diffuseColor.rgb, vec3(0.5,0.45,0.45), -wk*0.8);\n' : ''}
+      ${cat === 'acc' ? 'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.5,0.45,0.45), uRim*0.8*(1.0-smoothstep(0.05,0.4,uAcc))); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0,0.25,0.15), uAcc*(0.35+0.45*uInsp));' : ''}
+      ${cat === 'abd' ? 'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.5,0.45,0.45), uRim*0.7*(1.0-smoothstep(0.05,0.4,uAbd))); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0,0.25,0.15), uAbd*(0.3+0.5*(1.0-uInsp)));' : ''}
       diffuseColor.rgb *= 0.45+0.55*ao;`;
     else if (['rib', 'vert', 'bone', 'cart', 'cart_l'].includes(cat)) body += `
       float nz=vn(vOP*7.0); diffuseColor.rgb *= 0.88+0.18*nz; diffuseColor.rgb *= 0.4+0.6*ao; ${grain('vOP*7.0', 0.5, 0.02)}`;
@@ -320,7 +323,7 @@ function makeMat(cat) {
       #define R3D_NOT (!gl_FrontFacing && uCutOn > 0.5)
       if(R3D_NOT){ float dd=max(dot(vWP,uCut.xyz)+uCut.w,0.0), tr=vAw.z*2.55+0.05; vec3 lin=vec3(${LINING[cat].map(v => Math.pow(v, 2.2).toFixed(3))}); if(uTeach>0.5) lin=mix(lin,diffuseColor.rgb,0.6);
         diffuseColor.rgb=lin*(0.92+0.16*vn(vOP*6.0))*(0.05+0.95*exp(-dd/(tr*1.5))); rough2=0.32; rk=0.0; }`;
-    sh.fragmentShader = HEAD + NOISE + bumpChunk() + (cat === 'lobe' ? PATH : 'uniform float uTeach,uSee,uCT; uniform float uMuc[8]; uniform float uSpasm,uAcc,uInsp,uAbd;')
+    sh.fragmentShader = HEAD + NOISE + bumpChunk() + (cat === 'lobe' ? PATH : 'uniform float uTeach,uSee,uCT; uniform float uMuc[8]; uniform float uSpasm,uAcc,uInsp,uAbd,uRim; uniform vec2 uDiaW;')
       + 'uniform float uCutOn; uniform vec4 uCut; varying vec4 vAw; varying vec3 vOP; varying vec3 vWP;\n'
       + (cat === 'lobe' ? 'uniform float uSee; uniform vec2 uFlu;\n' : '')
       + (cat === 'pleura' ? 'uniform vec2 uFlu,uFluT,uCol; uniform vec3 uG; uniform float uT;\n' : '')

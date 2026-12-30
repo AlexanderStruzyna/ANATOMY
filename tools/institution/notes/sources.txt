@@ -377,3 +377,53 @@ tip76 | AJR 1976, 100 patients, where the tip belongs on the X-ray | https://pub
 chin94 | Study of 50 adults, how the tube moves with the head, 1994 | https://pubmed.ncbi.nlm.nih.gov/7818064/
 apnea02 | Study of the sleep of 11 patients on a ventilator, 2002 | https://pubmed.ncbi.nlm.nih.gov/12406837/
 bedside24 | US guideline on checking the ventilator and the patient, AARC 2024 | https://pubmed.ncbi.nlm.nih.gov/39048148/
+wsafe23 | WEAN SAFE, 5,869 patients in 481 intensive care units, 2023 | https://pubmed.ncbi.nlm.nih.gov/36693401/
+weakdia17 | AJRCCM 2017, diaphragm and limb strength of 76 patients at their first breathing test | https://pubmed.ncbi.nlm.nih.gov/27310484/
+extfail13 | Review of the decision to take the tube out, AJRCCM 2013 | https://pubmed.ncbi.nlm.nih.gov/23641924/
+extfail11 | Crit Care Med 2011, 168 planned removals of the tube | https://pubmed.ncbi.nlm.nih.gov/21765357/
+foresee15 | Crit Care Med 2015, 225 patients, what the team had expected | https://pubmed.ncbi.nlm.nih.gov/25479115/
+effort17 | Review of 16 studies on the work of breathing in different tests, 2017 | https://pubmed.ncbi.nlm.nih.gov/27768396/
+tipex22 | TIP-EX trial, NEJM 2022 (969 patients at high risk) | https://pubmed.ncbi.nlm.nih.gov/36286317/
+sbt99 | AJRCCM 1999, tests of 30 and 120 minutes (526 patients) | https://pubmed.ncbi.nlm.nih.gov/9927366/
+screen24 | JAMA 2024, how often to check and how to test (797 patients) | https://pubmed.ncbi.nlm.nih.gov/39382222/
+fourtask04 | Study of cough, mucus and four simple tasks (88 patients), 2004 | https://pubmed.ncbi.nlm.nih.gov/14999444/
+cough21 | Review of 34 studies on the strength of the cough, 2021 | https://pubmed.ncbi.nlm.nih.gov/34641973/
+leakvol96 | Chest 1996, the leak beside the tube in 100 patients | https://pubmed.ncbi.nlm.nih.gov/8874265/
+cuffleak20 | Review of 28 studies on the leak test, 2020 | https://pubmed.ncbi.nlm.nih.gov/33160405/
+steroid07 | Lancet 2007, a steroid 12 hours before the tube comes out (761 patients) | https://pubmed.ncbi.nlm.nih.gov/17398307/
+resthour17 | Trial of one hour of rest after the test (470 patients), 2017 | https://pubmed.ncbi.nlm.nih.gov/28936675/
+resthour21 | Second trial of one hour of rest (336 patients), 2021 | https://pubmed.ncbi.nlm.nih.gov/33676997/
+fast23 | Lancet Respir Med 2023, feeding until the tube comes out (1,130 patients) | https://pubmed.ncbi.nlm.nih.gov/36693402/
+hflow16 | JAMA 2016, high-flow oxygen in people at low risk (527 patients) | https://pubmed.ncbi.nlm.nih.gov/26975498/
+nivrisk22 | Trial of the mask in people at very high risk (182 patients), 2022 | https://pubmed.ncbi.nlm.nih.gov/36400984/
+nivlate04 | NEJM 2004, the mask after trouble has begun (221 patients) | https://pubmed.ncbi.nlm.nih.gov/15190137/
+nivco09 | Lancet 2009, the mask in lung disease with high carbon dioxide (106 patients) | https://pubmed.ncbi.nlm.nih.gov/19682735/
+dysph25 | Review of trouble with swallowing after a breathing tube, 2025 | https://pubmed.ncbi.nlm.nih.gov/40524213/
+tired95 | Study of the tired diaphragm in 12 healthy people, 1995 | https://pubmed.ncbi.nlm.nih.gov/7592215/
+notired03 | AJRCCM 2003, the diaphragm before and after a failed test (19 patients) | https://pubmed.ncbi.nlm.nih.gov/12411288/
+copdwean97 | AJRCCM 1997, why people with COPD fail the test (31 patients) | https://pubmed.ncbi.nlm.nih.gov/9117025/
+wedge88 | Anesthesiology 1988, the heart in a failed test (15 patients) | https://pubmed.ncbi.nlm.nih.gov/3044189/
+wet16 | Crit Care 2016, water in the lungs in 283 breathing tests | https://pubmed.ncbi.nlm.nih.gov/27836002/
+wipo26 | Review of water in the lungs during the test, AJRCCM 2026 | https://pubmed.ncbi.nlm.nih.gov/43152628/
+bnp12 | Trial of removing water by the BNP (304 patients), 2012 | https://pubmed.ncbi.nlm.nih.gov/22997204/
+nitro10 | Crit Care 2010, nitroglycerin in 12 people with COPD who had failed three times | https://pmc.ncbi.nlm.nih.gov/articles/PMC3219995/
+sleepeeg24 | Chest 2024, sleep of 44 patients after weeks on the ventilator | https://pubmed.ncbi.nlm.nih.gov/38211699/
+dexmed16 | DahLIA trial, JAMA 2016 (71 restless patients) | https://pubmed.ncbi.nlm.nih.gov/26975647/
+earlymob09 | Lancet 2009, exercise from the first days (104 patients) | https://pubmed.ncbi.nlm.nih.gov/19446324/
+team22 | TEAM trial, NEJM 2022 (750 patients) | https://pubmed.ncbi.nlm.nih.gov/36286256/
+imt24 | IMweanT trial of a breathing muscle trainer (90 patients) | https://pubmed.ncbi.nlm.nih.gov/39565276/
+ice91 | Ann Thorac Surg 1991, 100 heart operations with and without ice | https://pubmed.ncbi.nlm.nih.gov/1929616/
+ice89 | Ann Thorac Surg 1989, the X-rays of 745 patients after a heart operation | https://pubmed.ncbi.nlm.nih.gov/2596912/
+supine01 | Study of the lung volume when lying down (24 patients), 2001 | https://pubmed.ncbi.nlm.nih.gov/11239298/
+supine21 | Study of the same test when one half is weak (84 patients), 2021 | https://pubmed.ncbi.nlm.nih.gov/33812064/
+sniff24 | Ultrasound of 103 people with a paralyzed half of the diaphragm, 2024 | https://pubmed.ncbi.nlm.nih.gov/38846144/
+hemidia18 | Study of the pull of 27 patients and 20 healthy people, 2018 | https://pubmed.ncbi.nlm.nih.gov/30068327/
+dream04 | Neurology 2004, breathing muscles in dream sleep | https://pubmed.ncbi.nlm.nih.gov/14718717/
+halfnight08 | Eur Respir J 2008, the sleep of 11 people with one weak half of the diaphragm | https://pubmed.ncbi.nlm.nih.gov/18684853/
+diarec08 | Chest 2008, how long a paralyzed diaphragm takes to recover (16 patients) | https://pubmed.ncbi.nlm.nih.gov/18198248/
+fold02 | Thorax 2002, folding a paralyzed diaphragm (21 patients) | https://pmc.ncbi.nlm.nih.gov/articles/PMC1746380/
+plex15 | Review of the swollen throat after a breathing tube, Crit Care 2015 | https://pubmed.ncbi.nlm.nih.gov/26395175/
+croup13 | Cochrane review of epinephrine mist in croup (8 studies), 2013 | https://pubmed.ncbi.nlm.nih.gov/24114291/
+strap26 | R2D2-ICU trial, JAMA 2026 (405 patients) | https://pubmed.ncbi.nlm.nih.gov/41841304/
+collar13 | JAMA 2013, two ways off the ventilator after more than three weeks (316 patients) | https://pubmed.ncbi.nlm.nih.gov/23340588/
+earlytrach25 | Review of 19 trials of an early or a late tracheostomy, 2025 | https://pubmed.ncbi.nlm.nih.gov/40187743/

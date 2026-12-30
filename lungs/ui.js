@@ -1,28 +1,28 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
 import {names} from '../names.js?v=2';
-import * as C from './core.js?v=795';
+import * as C from './core.js?v=797';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as Ph from './phys.js?v=796';
-import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=796';
-import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=796';
-import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=796';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=796';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=796';
+import * as Ph from './phys.js?v=797';
+import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=797';
+import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=797';
+import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=797';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=797';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=797';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
 import {MEDS} from './meds.js?v=795';
 import {IMG} from './images.js?v=795';
-import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=796';
-import {initVentConsole, openVentConsole} from './ventui.js?v=796';
-import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=796';
-import {initBehave, openBehave, behTick, behReset} from './behave.js?v=796';
-import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=796';
+import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=797';
+import {initVentConsole, openVentConsole} from './ventui.js?v=797';
+import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=797';
+import {initBehave, openBehave, behTick, behReset} from './behave.js?v=797';
+import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=797';
 import {lookFor} from './focus.js?v=795';
-import {initDevBest} from './devbest.js?v=796';
-import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=796';
-import {initAlveoli, openAlveoli} from './alv.js?v=796';
-import {setFlow, flowTick, flowState} from './flow.js?v=796';
+import {initDevBest} from './devbest.js?v=797';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=797';
+import {initAlveoli, openAlveoli} from './alv.js?v=797';
+import {setFlow, flowTick, flowState} from './flow.js?v=797';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -446,7 +446,9 @@ function ventAction(k) {
     case 'inspHold': Ph.hold('insp'); return {msg:'Inspiratory hold: at the end of the next breath flow stops for a moment and the pressure settles to the plateau (alveolar pressure). Read Pplat on the ventilator screen.', kind:'ok'};
     case 'expHold': Ph.hold('exp'); return {msg:'Expiratory hold: the valve closes at the end of expiration; trapped pressure equalizes and the ventilator shows total PEEP. Total − set PEEP = auto-PEEP.', kind:'ok'};
     case 'sbt': return startSBT();
-    case 'restsupport': v.mode = 'VC'; v.VT = Math.round(w * 7 / 10) * 10; v.RR = 14; v.PEEP = 5; Sx.sbt = null; Sx.pat.fatigue = Math.max(0, Sx.pat.fatigue - 0.4); VS.acc = 0.2; VS.abd = 0.1; return {msg:'Back to full support: muscles rest overnight. Look for why the trial failed, then try again tomorrow.', kind:'ok'};
+    case 'restsupport': v.mode = 'VC'; v.VT = Math.round(w * 7 / 10) * 10; v.RR = 14; v.PEEP = 5; Sx.sbt = null; Sx.pat.fatigue = Math.max(0, Sx.pat.fatigue - 0.4); VS.acc = 0.2; VS.abd = 0.1;
+      if (Sx.dx.failing) for (const [k, to] of Object.entries({RR0:14, HR0:90, MAP0:97, anxiety:0.1, A0:7, VCO2:290, shunt:0.22})) ramp(Sx.pat, k, to, 14);   // the ventilator does the work again: he calms down
+      return {msg:'Back to full support: muscles rest overnight. Look for why the trial failed, then try again tomorrow.', kind:'ok'};
   }
   return {msg:'', kind:'mid'};
 }
@@ -454,6 +456,7 @@ function startSBT() {
   if (!onVent()) return {msg:'Not ventilated.', kind:'mid'};
   const v = Sx.vent; v.mode = 'PS'; v.PS = 5; v.PEEP = 5; if (v.FiO2 > 50) v.FiO2 = 40;
   if (Sx.pat.sedation > 0.5) return {msg:'Started, but the patient is still sedated: do a sedation hold first (spontaneous awakening trial) or the trial will fail from apnea.', kind:'mid'};
+  if (Sx.dx.wean && !Sx.dx.failing) for (const [k, to] of Object.entries({HR0:96, MAP0:95, shunt:0.17, RR0:20.5, drive:1})) ramp(Sx.pat, k, to, 12);   // he does most of the work himself now
   Sx.sbt = {t0:Sx.t, hr0:Sx.HR, done:false};
   return {msg:'Spontaneous breathing trial: PS 5 / PEEP 5. Watch RR, VT, RSBI, SpO2, HR and work of breathing for 30 minutes (time-lapse: about 1 minute). Result appears on its own.', kind:'ok'};
 }
@@ -636,7 +639,7 @@ function simulate(dt) {
     sbtCheck(); treatTick(dt * speed);
     // work of breathing shows on the accessory muscles
     const want = Math.max(Sx.distress, CASE?.vs?.acc ? 0.3 : 0);
-    if (!Sx.intubated || !Sx.pat.paralysed) VS.acc = Math.max(want, Sx.distress); else VS.acc = 0;
+    if (!Sx.intubated || !Sx.pat.paralysed) VS.acc = Math.max(want, Sx.distress); else VS.acc = 0; if (VS.keep) Object.assign(VS, VS.keep);
   }
 function frame(now) {
   requestAnimationFrame(frame);
@@ -657,6 +660,6 @@ if (q.get('view')) setView(q.get('view'));
 if (['cor', 'ax', 'sagR', 'sagL'].includes(q.get('cut'))) setCut(q.get('cut'));   // ?cut=<scene> opens an insertion cutaway instead
 if (q.get('tab')) tabTo(q.get('tab'));
 if (q.get('flow')) q.get('flow').split(',').forEach(k => (k === 'air' || k === 'blood') && setFlow(k, true));
-if (q.get('beh')) setTimeout(() => import('./behave.js?v=796').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
+if (q.get('beh')) setTimeout(() => import('./behave.js?v=797').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
 if (q.get('tx')) q.get('tx').split(',').forEach(k => applyAction(k, k === 'intubate' ? {reason:q.get('reason') || suggestReasons()[0]} : {}));
 requestAnimationFrame(frame);
