@@ -486,3 +486,4 @@ stunshock98 | Does the shock itself stun the atrium? 1998 (13 people) | https://
 padside21 | EPIC trial, where the pads go for atrial fibrillation, Circulation 2021 (468 people) | https://pubmed.ncbi.nlm.nih.gov/34814700/
 energy24 | PROTOCOLENERGY trial, how much energy, 2024 (300 people) | https://pubmed.ncbi.nlm.nih.gov/38857688/
 synccv26 | StatPearls, synchronized cardioversion | https://pubmed.ncbi.nlm.nih.gov/29489237/
+procamio17 | PROCAMIO trial, procainamide or amiodarone for a fast rhythm that is wide, European Heart Journal 2017 (62 people) | https://pubmed.ncbi.nlm.nih.gov/27354046/
