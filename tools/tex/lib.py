@@ -145,6 +145,28 @@ def vessels(n, seed, trunks=5, r0=3.2, step=2.0, wander=0.22, branch=0.035, tape
                 rad *= 0.94
     return buf
 
+def lines(n, paths, ss=3):
+    """Smooth curved lines on the torus. paths: (x, y, radius, value), arrays of pixels along the line, radius a number or one per point.
+    Later lines lie over earlier ones. Returns coverage 0..1, times the value."""
+    from PIL import Image, ImageDraw
+    im = Image.new('L', (n * ss, n * ss), 0); d = ImageDraw.Draw(im)
+    for x, y, r, v in paths:
+        r = np.broadcast_to(np.asarray(r, float), x.shape); f = int(255 * v)
+        x0, x1, y0, y1 = np.floor(x.min() / n), np.floor(x.max() / n), np.floor(y.min() / n), np.floor(y.max() / n)
+        for ox in np.arange(x0 - (1 if x.min() % n < 8 else 0), x1 + 2):
+            for oy in np.arange(y0 - (1 if y.min() % n < 8 else 0), y1 + 2):
+                X = (x - ox * n) * ss; Y = (y - oy * n) * ss
+                if X.max() < 0 or Y.max() < 0 or X.min() > n * ss or Y.min() > n * ss: continue
+                for i in range(len(X) - 1): d.line([X[i], Y[i], X[i + 1], Y[i + 1]], fill=f, width=max(1, int(round(r[i] * 2 * ss))))
+    a = np.asarray(im, float) / 255
+    return a.reshape(n, ss, n, ss).mean((1, 3))
+
+def walk(r, x, y, th, length, wander, step=4.0, pull=0.0):
+    """a wandering line: start, heading, length in pixels, how much it winds; pull: how firmly it keeps its heading"""
+    m = max(3, int(length / step)); w = np.convolve(r.standard_normal(m + 8), np.ones(9) / 3.0, 'valid')[:m] * wander; t = np.empty(m); a = th
+    for i in range(m): a += w[i] - (a - th) * pull; t[i] = a
+    return x + np.concatenate([[0], np.cumsum(np.cos(t) * step)]), y + np.concatenate([[0], np.cumsum(np.sin(t) * step)]), np.concatenate([t[:1], t])
+
 def normal_from_height(h, strength):
     """tangent-space normal xy (encoded 0..1) from a periodic height picture; strength in pixels of slope"""
     gx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * 0.5 * strength

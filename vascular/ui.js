@@ -355,7 +355,7 @@ function buildTools() {
   const t = $('#tools');
   
   const sb = toolBtn(skinNames[S.see], null, () => { C.setSee((S.see + 2) % 3); syncSkin(); }); sb.id = 'skinBtn'; t.appendChild(sb);
-  t.appendChild(toolBtn('Blood flow', S.flowOn, b => { S.flowOn = !S.flowOn; b.setAttribute('aria-pressed', S.flowOn); setGlass(); }));
+  t.appendChild(toolBtn('Blood flow', S.flowOn, b => { S.flowOn = !S.flowOn; b.setAttribute('aria-pressed', S.flowOn); }));
   const NM = {auto:['🏷 Names: key', 'In a case only the problem vessels are named, off the lesion. Tap for all names.'], all:['🏷 Names: all', 'Every name for this view. Tap to hide names.'], off:['🏷 Names: off', 'No names. Tap for key names only.']};
   const nb = toolBtn(NM.auto[0], true, b => { UI.labelMode = {auto:'all', all:'off', off:'auto'}[UI.labelMode]; UI.labelsOn = UI.labelMode !== 'off'; b.textContent = NM[UI.labelMode][0]; b.title = NM[UI.labelMode][1]; b.setAttribute('aria-pressed', UI.labelsOn); }, NM.auto[1]);
   nb.id = 'namesBtn'; t.appendChild(nb);
@@ -369,7 +369,6 @@ function buildTools() {
 }
 const skinNames = ['Skin: solid', 'Skin: see-through', 'Skin: off'];
 function syncSkin() { const b = $('#skinBtn'); if (b) b.textContent = skinNames[S.see]; const cb = $('#layer-skin'); if (cb) cb.checked = S.see !== 2; }
-function setGlass() { C.setVesselGlass(S.flowOn); }   // with blood flow on, vessel walls turn partly see-through so you can watch the cells
 function keyBox() {
   const k = $('#key'); const rows = [];
   if (S.terr) rows.push('<b>Brain territories</b>', '<span><i style="background:#5aa6ff"></i>ACA</span>', '<span><i style="background:#ffbf40"></i>MCA</span>', '<span><i style="background:#73e680"></i>PCA</span>', '<span><i style="background:#c080ff"></i>Vertebrobasilar</span>');
@@ -599,7 +598,6 @@ export function loadCase(id, opts = {}) {
   keyBox(); gradePulses(); renderCase(); renderPulses();
   if (c && !opts.quiet) look(c);
   else $('#look').classList.remove('on');
-  setGlass();
   document.dispatchEvent(new CustomEvent('case', {detail:c}));
 }
 UI.loadCase = loadCase;
@@ -813,7 +811,6 @@ function boot() {
   initDevBest({card:() => $('#popI')?.classList.contains('on') ? $('#popI') : null, sync:() => renderLines(), details:id => { selTab?.('lines'); setTimeout(() => document.querySelector(`#p-lines [data-dev="${id}"]`)?.scrollIntoView({block:'center', behavior:'smooth'}), 80); }});
   initTreat(UI); initQuiz($('#p-quiz'));
   import('./bodymap.js?v=795').catch(e => console.warn('bodymap', e));
-  setGlass();
   const q = new URLSearchParams(location.search);
   if (q.get('case')) loadCase(q.get('case')); else goView(q.get('view') || 'body');
   if (q.get('view') && q.get('case')) goView(q.get('view'));

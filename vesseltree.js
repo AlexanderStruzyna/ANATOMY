@@ -6,6 +6,9 @@ const clamp = (x, a, b) => x < a ? a : x > b ? b : x, mix = (a, b, t) => a + (b 
 export const STEP = 0.25;
 const hyp = (x, y, z) => Math.sqrt(x * x + y * y + z * z), far = (a, b) => hyp(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
+// No vessel runs as straight as a pipe. The whole space is bent a little (half a millimeter to a millimeter, in waves of 1 to 4 cm), so every line in it becomes gently winding and
+// a branch stays on its parent. girth: a wall is never equally wide either, and a vein of an arm or leg bulges over each of its valves (v.valve: cm from one to the next)
+const wind = (x, y, z, k) => k === 0 ? 0.060 * Math.sin(1.55 * y + 0.9 * z + 0.4) + 0.034 * Math.sin(3.7 * z - 2.9 * y + 1.7) : k === 1 ? 0.050 * Math.sin(1.35 * x + 1.2 * z + 2.1) + 0.028 * Math.sin(3.3 * x - 2.6 * z + 0.6) : 0.060 * Math.sin(1.7 * y - 0.8 * x + 4.0) + 0.034 * Math.sin(4.1 * y + 2.3 * x + 3.2);
 // the middle line read off every 0.12 cm (centripetal Catmull-Rom); a and b are the points before the first and after the last one, so that a vessel goes on without a kink into the next.
 // W: way along it, T: direction, U: a side direction that is carried along without twisting
 function course(P, a, b) {
@@ -19,7 +22,7 @@ function course(P, a, b) {
     }
     for (let j = 0; j < m; j++) { const t = j / m; X.push(q[0] + t * (q[1] + t * (q[2] + t * q[3]))); Y.push(q[4] + t * (q[5] + t * (q[6] + t * q[7]))); Z.push(q[8] + t * (q[9] + t * (q[10] + t * q[11]))); }
   }
-  X.push(P[L - 1][0]); Y.push(P[L - 1][1]); Z.push(P[L - 1][2]); const N = X.length; for (let i = 1; i < N; i++) W.push(W[i - 1] + Math.max(1e-5, hyp(X[i] - X[i - 1], Y[i] - Y[i - 1], Z[i] - Z[i - 1])));
+  X.push(P[L - 1][0]); Y.push(P[L - 1][1]); Z.push(P[L - 1][2]); const N = X.length; for (let i = 0; i < N; i++) { const x = X[i], y = Y[i], z = Z[i]; X[i] += wind(x, y, z, 0); Y[i] += wind(x, y, z, 1); Z[i] += wind(x, y, z, 2); } for (let i = 1; i < N; i++) W.push(W[i - 1] + Math.max(1e-5, hyp(X[i] - X[i - 1], Y[i] - Y[i - 1], Z[i] - Z[i - 1])));
   const T = new Float64Array(N * 3); for (let i = 0; i < N; i++) {
     let x0, y0, z0, x1, y1, z1; if (i) { x0 = X[i - 1]; y0 = Y[i - 1]; z0 = Z[i - 1]; } else if (a) { const f = Math.min(1, 0.12 / (far(a, P[0]) || 1)); x0 = mix(X[0], a[0], f); y0 = mix(Y[0], a[1], f); z0 = mix(Z[0], a[2], f); } else { x0 = X[0]; y0 = Y[0]; z0 = Z[0]; }
     if (i < N - 1) { x1 = X[i + 1]; y1 = Y[i + 1]; z1 = Z[i + 1]; } else if (b) { const f = Math.min(1, 0.12 / (far(b, P[L - 1]) || 1)); x1 = mix(X[i], b[0], f); y1 = mix(Y[i], b[1], f); z1 = mix(Z[i], b[2], f); } else { x1 = X[i]; y1 = Y[i]; z1 = Z[i]; }
@@ -101,7 +104,7 @@ export function samples(v) { const o = new Float64Array(12), n = v.n, P = new Fl
 const plainR = (v, w) => { const x = clamp(w / v.len, 0, 1) * (v.n - 1), i = Math.min(v.n - 2, x | 0); return mix(v.R[i], v.R[i + 1], x - i); };
 const E = (v, i) => { const j = v.J[i]; if (!j || j.e < 0) return null; if (j.g === undefined) { j.g = j.R / v.R[i ? v.n - 1 : 0] - 1; j.wide = Math.min(v.len * (v.kin[1 - i].length || v.J[1 - i] ? 0.42 : 0.55), j.R * (j.many ? 1.7 : 3.5)); } return j; };
 // the width without the rounded edge of side branches (girth: the same for users of this file)
-function width(v, w) { let k = 1, j = E(v, 0); if (j) k += j.g * Math.exp(-((w / j.wide) ** 2)); j = E(v, 1); if (j) k += j.g * Math.exp(-(((v.len - w) / j.wide) ** 2)); return plainR(v, w) * k; }
+function width(v, w) { let k = 1 + 0.030 * Math.sin(w * 1.9 + v.long * 7) + 0.022 * Math.sin(w * 4.7 + v.long * 3), j = E(v, 0); if (v.valve) { const x = (w / v.valve + 0.37) % 1 * v.valve - 0.5 * v.valve, r = 1.5 * plainR(v, w); k += 0.24 * Math.exp(-((x / r) ** 2) * (x > 0 ? 1 : 0.35)); } if (j) k += j.g * Math.exp(-((w / j.wide) ** 2)); j = E(v, 1); if (j) k += j.g * Math.exp(-(((v.len - w) / j.wide) ** 2)); return plainR(v, w) * k; }
 export {width as girth};
 const edge = (y, r, f0, end) => y >= end ? 0 : f0 * (0.46 * Math.exp(-y / (0.95 * r)) + 0.54 * Math.exp(-y / (0.26 * r))) * (1 - y / end) ** 2;
 const fine = v => [Math.min(v.len * 0.45, Math.max(0.6, v.R[0] * 8)), Math.min(v.len * 0.45, Math.max(0.6, v.R[v.n - 1] * 8))];

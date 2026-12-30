@@ -63,7 +63,9 @@ function vesselMat(sick) {      // sick: a vessel with an opened stretch (lesion
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
-attribute vec3 aC; attribute float aD, aF, aG, aK, aH; varying vec3 vW; varying float vF, vH, vD; uniform float uT,uHR,uPWV,uAmp,uPP; ${sick ? 'attribute vec2 aW; varying vec2 vWn;' : ''} ${PULSE}`)
+attribute vec3 aC; attribute float aD, aF, aG, aK, aH, aS; varying vec3 vW; varying float vF, vH, vD; uniform float uT,uHR,uPWV,uAmp,uPP; ${sick ? 'attribute vec2 aW; varying vec2 vWn;' : ''} ${PULSE}
+#define R3D_TUBE vec4( aC, aS )
+`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
 float ph = fract(uT*uHR/60.0 - aD/uPWV); float pw = pwave(ph);
 float sc = aG * (1.0 + aK*uAmp*uPP*aF*0.075*pw);
@@ -95,7 +97,7 @@ vec3 dn = vec3(fbm(vW*11.0+1.3), fbm(vW*11.0+7.1), fbm(vW*11.0+3.7)) - 0.5; norm
   };
   m.envMapIntensity = 0.8;
   m.customProgramCacheKey = () => sick ? 'vas-ves-open' : 'vas-ves';
-  m.userData.solid = () => U.uDim.value < 0.01;   // for real3d.js: see-through only while a picked vessel fades the others
+  m.userData.solid = () => U.uDim.value < 0.01 && m.opacity > 0.99;   // for real3d.js: see-through only while a picked vessel fades the others
   return m;
 }
 const PRESS = `if (uPrD.w != 0.0) { vec3 q = transformed - uPrC.xyz; float r = max(length(q), 1e-3), c = dot(q/r, uPrD.xyz); if (c > -0.3) {
@@ -261,6 +263,7 @@ function buildVessels(list) {
   });
   for (const ob of S.ves) if (ob.parent && S.vk[ob.parent]) { ob.p = S.vk[ob.parent]; ob.p.children.push(ob); }
   // one wall for the whole tree (vesseltree.js). Small vessels are drawn a little bolder so they read at body scale
+  for (const ob of S.ves) if (ob.kind === 'v') ob.valve = VALVE[ob.k.replace(/_[LR]$/, '')] || 0;
   plan(S.ves, r => r * (1 + 0.6 * clamp((0.36 - r) / 0.3, 0, 1)));
   const v3 = a => new THREE.Vector3(a[0], a[1], a[2]);
   for (const ob of S.ves) { const s = samples(ob); ob.P = s.P; ob.T = s.T.map(v3); ob.N = s.N.map(v3); ob.B = s.B.map(v3); ob.flowArr = new Float32Array(ob.n).fill(1); ob.gArr = new Float32Array(ob.n).fill(1); if (ob.p) ob.tpc = (ob.tp ?? 1) * ob.p.len; }
@@ -272,6 +275,8 @@ function buildVessels(list) {
     root.add(ob.mesh);
   }
 }
+// cm from one valve to the next in the veins that have them; the wall bulges a little above each
+const VALVE = {gsv:5.5, ssv:4.5, aasv:6, cfv:6, fv:7, dfv:6, popv:6.5, ptv:3.2, atv:3.2, perv:3.2, gastv:4, dfacv:4, scv:9, axv:7, brv:4.5, bas:5, ceph:5.5, mcv:4.5, radv:3.4, ulnv:3.4, mav:5, ej:7, ajv:6};
 function tubeGeo(ob, dense) {
   const t = tube(ob, dense), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(t.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(t.nor, 3)); g.setIndex(new THREE.BufferAttribute(t.idx, 1));
   g.setAttribute('aC', new THREE.BufferAttribute(t.ctr, 3)); g.userData.si = t.way;   // place along the vessel, in samples
@@ -284,7 +289,7 @@ function sickTubes() {
     const list = S.les.filter(l => l.v === ob.k), key = JSON.stringify(list, (k, v) => k[0] === '_' ? undefined : v); if (key === (ob.sickKey || '[]')) continue; ob.sickKey = key;
     const X = ob.sick = list.length ? LES.sick(ob, list) : null, zones = X ? X.q.map(c => [c.w - c.L * 1.5 - 1.2 * c.R, c.w + c.L * 1.5 + 3 * c.R]) : []; for (const w of X ? X.win : []) zones.push([w[0] - 0.4, w[1] + 0.4]);
     if (ob.geo !== ob.geo0) ob.geo.dispose(); ob.geo = X ? tubeGeo(ob, zones) : ob.geo0; ob.mesh.geometry = ob.geo; if (X) swell(ob, X);
-    const m = X && X.win.length ? (ob.seeMat ||= Object.assign(vesselMat(true), {opacity: MAT.ves.opacity, depthWrite: MAT.ves.depthWrite})) : MAT.ves; if (ob.mesh.material !== m) ob.mesh.material = m;
+    const m = wallMat(ob); if (ob.mesh.material !== m) ob.mesh.material = m;
   }
 }
 // the width of a sick wall at every point, with normals that belong to the new shape; X.w, X.h: where each point is along and around the vessel
@@ -296,7 +301,7 @@ function swell(ob, X) {
   const add = (p, s, D) => { for (let i = 0; i < I.length; i += 3) { const a = I[i] * 3, b = I[i + 1] * 3, d = I[i + 2] * 3, ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], vx = p[d] - p[a], vy = p[d + 1] - p[a + 1], vz = p[d + 2] - p[a + 2], nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; for (const e of [a, b, d]) { D[e] += nx * s; D[e + 1] += ny * s; D[e + 2] += nz * s; } } };
   const A = new Float32Array(P.length), B = new Float32Array(P.length); add(P, 1, A); add(Q, 1, B); for (let a = 0; a < P.length; a += 3) { const la = Math.hypot(A[a], A[a + 1], A[a + 2]) || 1, lb = Math.hypot(B[a], B[a + 1], B[a + 2]) || 1, x = N[a] + B[a] / lb - A[a] / la, y = N[a + 1] + B[a + 1] / lb - A[a + 1] / la, z = N[a + 2] + B[a + 2] / lb - A[a + 2] / la, l = Math.hypot(x, y, z) || 1; N[a] = x / l; N[a + 1] = y / l; N[a + 2] = z / l; }
   if (X.win.length) { const W = new Float32Array(n * 2); for (let v = 0; v < n; v++) W[v * 2] = -1; g.setAttribute('aW', new THREE.BufferAttribute(W, 2)); }
-  const K = Math.max(2, Math.ceil(ob.len / 0.06)); X.tab = new Float32Array(K * 3 + 3); X.K = K; for (let i = 0; i <= K; i++) { LES.channel(X, i / K * ob.len, o); X.tab.set([o[0], o[1], o[2]], i * 3); } ob.lArr = new Float32Array(ob.n); for (let i = 0; i < ob.n; i++) { LES.channel(X, i / (ob.n - 1) * ob.len, o); ob.lArr[i] = o[2] / (0.84 * o[3]); }
+  const K = Math.max(2, Math.ceil(ob.len / 0.06)); X.tab = new Float32Array(K * 3 + 3); X.out = new Float32Array(K + 1); X.K = K; for (let i = 0; i <= K; i++) { LES.channel(X, i / K * ob.len, o); X.tab.set([o[0], o[1], o[2]], i * 3); c = LES.cross(X, i / K * ob.len, c || {}); X.out[i] = Math.hypot(c.x, c.y) + c.r * (1 + c.bump); } ob.lArr = new Float32Array(ob.n); for (let i = 0; i < ob.n; i++) { LES.channel(X, i / (ob.n - 1) * ob.len, o); ob.lArr[i] = o[2] / (0.84 * o[3]); }
 }
 // the opening has turned toward the viewer: tell the wall
 function openWall(X) {
@@ -309,6 +314,10 @@ function finishVesselGeo(ob, g) {
   g.setAttribute('aD', new THREE.BufferAttribute(aD, 1)); g.setAttribute('aK', new THREE.BufferAttribute(aK, 1));
   g.setAttribute('aF', new THREE.BufferAttribute(new Float32Array(cnt).fill(1), 1)); g.setAttribute('aH', new THREE.BufferAttribute(new Float32Array(cnt), 1)); g.setAttribute('aG', new THREE.BufferAttribute(new Float32Array(cnt).fill(1), 1));
   g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(cnt * 3), 3));
+  // which way the vessel runs at every point, for the fibers and fine vessels in its wall (real3d.js, section 5: the axis it never runs along is the fourth value)
+  const ax = new Int8Array(cnt * 4), aS = new Float32Array(cnt), P = g.attributes.position.array, C = g.attributes.aC.array, W = [0, 0, 0]; for (const t of ob.T) { W[0] += t.x ** 6; W[1] += t.y ** 6; W[2] += t.z ** 6; } const ref = W[0] <= W[1] && W[0] <= W[2] ? 0 : W[2] <= W[1] ? 2 : 1;
+  for (let v = 0, a = 0; v < cnt; v++, a += 3) { const t = ob.T[clamp(Math.round(si[v]), 0, ob.n - 1)]; ax[v * 4] = t.x * 127; ax[v * 4 + 1] = t.y * 127; ax[v * 4 + 2] = t.z * 127; ax[v * 4 + 3] = -42 * (1 + ref); aS[v] = si[v] * STEP + (P[a] - C[a]) * t.x + (P[a + 1] - C[a + 1]) * t.y + (P[a + 2] - C[a + 2]) * t.z; }
+  g.setAttribute('r3dAx', new THREE.BufferAttribute(ax, 4, true)); g.setAttribute('aS', new THREE.BufferAttribute(aS, 1));
 }
 // a point on a vessel at fraction u (0 = where blood enters)
 export function vPoint(k, u) { const ob = S.vk[k]; if (!ob) return new THREE.Vector3(); const i = clamp(Math.round(u * (ob.n - 1)), 0, ob.n - 1); return new THREE.Vector3(ob.P[i * 3], ob.P[i * 3 + 1], ob.P[i * 3 + 2]); }
@@ -502,7 +511,13 @@ function paintPulm() {
     c.needsUpdate = true;
   }
 }
-export function setVesselGlass(on) { for (const m of [MAT.ves, MAT.vesOpen, ...S.ves.map(ob => ob.seeMat)]) if (m) { m.opacity = on ? 0.62 : 1; m.depthWrite = !on; m.needsUpdate = true; } }
+// a vessel with a line, a balloon, a stent or a filter in it turns to glass, so that one sees how it lies there; all others keep their solid wall (the cells shine through it, cells.js)
+const HELD = new Set();
+function wallMat(ob) {
+  const see = HELD.has(ob.k), open = ob.sick && ob.sick.win.length; if (!open) return see ? MAT.vesSee ||= Object.assign(vesselMat(), {opacity:0.42, depthWrite:false}) : MAT.ves;
+  const m = ob.seeMat ||= vesselMat(true); m.opacity = see ? 0.42 : 1; m.depthWrite = !see; return m;
+}
+function wallMats() { HELD.clear(); for (const d of Object.values(S.dev)) for (const k of d.userData.in || []) HELD.add(k); for (const ob of S.ves) { const m = wallMat(ob); if (ob.mesh.material !== m) ob.mesh.material = m; } }
 export function setHighlight(keys) { S.hl = new Set(keys || []); U.uDim.value = S.hl.size && !S.les.length ? 1 : S.hl.size ? 0.5 : 0; paintAll(); }
 export function setColours(m) { S.colours = m; paintAll(); }
 export function setTerritories(v) { S.terr = v; paintBrain(); }
@@ -513,7 +528,7 @@ function buildLesionMeshes() {
   if (lesGroup) { root.remove(lesGroup); lesGroup.traverse(o => { o.geometry?.dispose(); if (o.name === 'hematoma') o.material.dispose(); }); }
   lesGroup = new THREE.Group(); root.add(lesGroup); const bleeds = S.les.filter(l => l.t === 'bleed' && S.vk[l.v]).map(l => { const V = vPoint(l.v, l.u), size = l.size || [2, 2, 2]; return {l, V:V.toArray(), c:V.clone().add(V3(l.off || [0, 0, 0])).toArray(), size, r:vRadius(l.v, l.u), seed:(l.u + size[0] * 0.37) % 1}; });
   U.uPrD.value.set(0, 0, 0, 0); lesB = LES.build(S.ves.filter(ob => ob.sick).map(ob => ob.sick), lesGroup, {U, vesMat:MAT.ves, finish:finishVesselGeo, bleeds, point:([k, u]) => S.vk[k] ? vPoint(k, u).toArray() : null,
-    openMat:() => MAT.vesOpen ||= Object.assign(vesselMat(true), {opacity:MAT.ves.opacity, depthWrite:MAT.ves.depthWrite}), organ:n => S.organs.find(p => p.n === n)?.geo,
+    openMat:() => MAT.vesOpen ||= vesselMat(true), organ:n => S.organs.find(p => p.n === n)?.geo,
     brain:() => S.brainEnv ||= envelope(S.brain.filter(p => p.n === 'Cerebrum').map(p => p.geo)), press:o => { U.uPrD.value.set(o.d.x, o.d.y, o.d.z, o.lens ? o.T : -o.T); U.uPrU.value.set(o.up.x, o.up.y, o.up.z, o.A); U.uPrA.value.set(o.ap.x, o.ap.y, o.ap.z, o.B); U.uPrC.value.set(o.c[0], o.c[1], o.c[2], o.R); },
     near:(V, wide, on) => S.ves.filter(ob => ob.kind === 'a' && (on ? on.some(k => ob.k.startsWith(k)) : true) && (() => { for (let i = 0; i < ob.n * 3; i += 3) if (Math.hypot(ob.P[i] - V[0], ob.P[i + 1] - V[1], ob.P[i + 2] - V[2]) < wide) return true; return false; })())});
   lesS = LES.stream(lesB, lesGroup, cellDisc ||= cellGeo(true), !!(window.__lite && window.__lite.on));
@@ -576,11 +591,12 @@ export function addDevice(id, spec) {
     } else if (it.sphere) { m = new THREE.Mesh(new THREE.SphereGeometry(it.sphere[3], 14, 10), MAT[it.mat || 'devY']); m.position.set(it.sphere[0], it.sphere[1], it.sphere[2]); }
     if (m) { if (!m.renderOrder) m.renderOrder = 3; g.add(m); parts.push(m); }
   }
-  root.add(g); S.dev[id] = g; return g;
+  g.userData.in = spec.items.flatMap(it => [...(it.route || []).map(r => r[0]), ...(it.legs || []).map(r => r[0]), ...[it.stent, it.graft, it.balloon, it.filter].filter(Boolean).map(r => r[0])]);
+  root.add(g); S.dev[id] = g; wallMats(); return g;
 }
 // clots in the lung arteries: the artery turns to glass as long as they are there
 export function addEmboli(list) { removeDevice('emboli'); const g = LES.emboli(list, U); g.userData.dev = 'emboli'; root.add(g); S.dev.emboli = g; if (S.pa && S.pa.mesh) { MAT.paSee ||= Object.assign(MAT.pa.clone(), {opacity:0.34, depthWrite:false}); S.pa.mesh.material = MAT.paSee; S.pa.mesh.renderOrder = 4; } }
-export function removeDevice(id) { if (id === 'emboli' && S.pa && S.pa.mesh) { S.pa.mesh.material = MAT.pa; S.pa.mesh.renderOrder = 0; } const g = S.dev[id]; if (g) { root.remove(g); g.traverse(o => o.geometry?.dispose()); delete S.dev[id]; } }
+export function removeDevice(id) { if (id === 'emboli' && S.pa && S.pa.mesh) { S.pa.mesh.material = MAT.pa; S.pa.mesh.renderOrder = 0; } const g = S.dev[id]; if (g) { root.remove(g); g.traverse(o => o.geometry?.dispose()); delete S.dev[id]; if (g.userData.in && g.userData.in.length) wallMats(); } }
 export function clearDevices() { for (const id of Object.keys(S.dev)) removeDevice(id); }
 
 // ---------------- blood flow particles ----------------
