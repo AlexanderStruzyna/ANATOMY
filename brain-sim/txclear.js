@@ -95,7 +95,7 @@ function why(k,S,mWith,given,late){const T=S.type;
  if(k==='abx')return'Antibiotics prevent or treat infection (meningitis after an open fracture or a CSF leak). Infection is not active in the model at this moment, so no number moves.';
  if(/^(ache|mem|rivas|ssri|ex|abeta|ster|ldopa|dmt|vmat|dbs)$/.test(k))return'The effect builds over months to years and is mostly in symptoms and scores, not in how the brain looks. Press ▶ or drag the timeline far forward, then use Before / after.';
  if(late)return'It was given late: by now the damage it prevents has already happened. Undo it, drag the timeline earlier, and give it sooner to see the difference.';
- return'Its benefit is in symptoms, recovery or preventing complications that the 3D brain and these numbers do not show. What it does is described above.'}
+ return'Its benefit is in symptoms, recovery or preventing complications that the 3D brain and these numbers do not show. Open More to read what it does.'}
 
 /* where to look when something did change (fix kind-specific text that was written for another disease) */
 function look(k,S){if(S.kind==='sah'&&k==='bp')return'Rebleeding comes later: the extra time is the window to secure the aneurysm.';
@@ -141,6 +141,12 @@ function card(o){const d=q('#fxBan');if(!d)return;clearTimeout(typeof FXT!=='und
   else if(a==='cmp'){const r=trCompare();const s=d.querySelector('.txs');if(s&&r)s.innerHTML=E(r)+(TREAT.cmp?' <b>(tap again for after)</b>':'')}});
  d.style.display='block'}
 
+/* right or wrong for this patient: the numbers with the treatment against the numbers without it */
+const tell=(k,v)=>{if(window.TXP)TXP.mark(k,v)};
+const LOWER=/ICP|NIHSS|core|penumbra|shift|edema|inflam|injury|damage|lactate|pus|fluid|ventricle|headache|hematoma|volume/i,HIGHER=/GCS|CPP/i;
+function worse(k,ch){if(k==='hypo')return true;let s=0;for(const d of ch){const a=parseFloat(String(d.a).replace(/[^0-9.]/g,'')),b=parseFloat(String(d.b).replace(/[^0-9.]/g,''));if(isNaN(a)||isNaN(b)||a===b||!d.l)continue;
+  if(HIGHER.test(d.l))s+=b>a?1:-1;else if(LOWER.test(d.l)&&!/penumbra/i.test(d.l))s+=b<a?1:-1}return s<0}
+const USELESS=/is not used for|nothing for (it|this one|this treatment) to|there is no spasm|no episode to treat|nothing to (lower|reverse)|no hydrocephalus at this moment|came too late|nothing left to prevent|nothing left for it to prevent|does nothing/i;
 /* ---------- 5. the treatment wrapper ---------- */
 const STACK=[];
 const EMJ={se:10,bmen:24,hsv:5,hyd:1,pres:24,ods:3,bd:2,sde:12,sih:5,hyg:7},EMTEST=/^(ct|mri|lp|cult|ceeg|exam|apnea|anc|opo|prereq|drop|glu|lpE|aed|airway|mriS|myelS|mriY|holdY)$/;
@@ -164,22 +170,22 @@ const nameOf=k=>{const b=[...document.querySelectorAll('#ivs .iv')].find(b=>b.da
  const t1=S.t;let mW=safe(()=>trMetrics(),''),mWo=null;
  if(given)safe(()=>{const post=trSnap(),LOG=S.log.slice();trLoad(TREAT.pre);S.t=t1;paint();applyMass(true);mWo=trMetrics();trLoad(post);S.log=LOG;setT(t1);mW=trMetrics()});
  const what=msgs.map(m=>m.startsWith(name+':')?m.slice(name.length+1).trim():m).join(' ');
- if(!given){card({cls:'bad',title:'✗ '+E(name)+' <small>not given</small>',sum:E(what||'Nothing changed: this step was not carried out.'),det:'',cmp:false});return r}
+ if(!given){const again=/already/i.test(what)&&isOn(k);if(!again)tell(k,'bad');card({cls:again?'flat':'bad',title:(again?'':'✕ ')+E(name)+` <small>${again?'already given':'Not given: wrong for this patient'}</small>`,sum:E(what||'Nothing changed: this step was not carried out.'),det:'',cmp:false});return r}
  const ch=diffs(mWo,mW),mean=t1!==t0?diffs(m0,mWo):[];
  const skip=t1!==t0?`<div><span class="k">Time:</span> given at ${E(T(t0))}. It takes time to work, so the clock moved to ${E(T(t1))} to show the result. Drag the timeline back to compare, or tap Undo to go back.</div>`:'';
  const wd=what?`<div><span class="k">What it does:</span> ${E(what)}</div>`:'';
  const mn=mean.length?`<div><span class="k">Meanwhile, the disease on its own</span> (happens with or without this treatment, from ${E(T(t0))} to ${E(T(t1))}): ${mean.map(fmtD).join(' · ')}</div>`:'';
  const late=S.kind==='ischemic'&&num(m0,/core (\d+)/)>30;
- if(ch.length){const lk=look(k,S);
-  card({cls:'',title:'✓ '+E(name)+` <small>${E(T(t0))}${t1!==t0?' → '+E(T(t1)):''}</small>`,
+ if(ch.length){const lk=look(k,S),wr=worse(k,ch);tell(k,wr?'bad':'ok');
+  card({cls:wr?'bad':'',title:(wr?'✕ ':'✓ ')+E(name)+` <small>${wr?'Made this patient worse. ':''}${E(T(t0))}${t1!==t0?' → '+E(T(t1)):''}</small>`,
    sum:'With vs without it at '+E(T(t1))+': '+ch.slice(0,3).map(fmtD).join(' · ')+(ch.length>3?' …':''),
    det:(ch.length>3?`<div><span class="k">All changes:</span> ${ch.map(fmtD).join(' · ')}</div>`:'')+(lk?`<div><span class="k">On the brain:</span> ${E(lk)}</div>`:'')+wd+mn+skip,cmp:true})}
- else{const y=why(k,S,mW,given,late);
+ else{const y=why(k,S,mW,given,late),nn=USELESS.test(y)&&!/^(hob|icp)$/.test(k);tell(k,nn?'bad':'ok');
   const cut=phone()&&y.length>150?y.indexOf('. ')+1:0,y1=cut>0?y.slice(0,cut):y,y2=cut>0?y.slice(cut).trim():'';
-  card({cls:'flat',title:'✓ '+E(name)+` <small>given, no visible change</small>`,
+  card({cls:nn?'bad':'flat',title:(nn?'✕ ':'✓ ')+E(name)+` <small>${nn?'Does not help at this moment':'given, no visible change'}</small>`,
    sum:'<b>Why nothing changed:</b> '+E(y1),
    det:(y2?`<div>${E(y2)}</div>`:'')+wd+mn+skip+`<div><span class="k">Now:</span> ${E(mW)}</div>`,cmp:true})}
- return r}}
+ undoBar();return r}}
 
 /* the guide forgets the steps of a treatment that was taken back; it only moves if it was showing one of them */
 function dropSteps(k){if(typeof TOUR==='undefined'||!TOUR.steps.length)return;const cur=TOUR.steps[TOUR.i];TOUR.steps=TOUR.steps.filter(s=>!(s.proc&&s.pk===k));if(!TOUR.on)return;
@@ -221,7 +227,7 @@ function without(k){const S=SC,now=S.t,evd=S.dev&&S.dev.evd?Object.assign({},S.d
 let BACK=null; /* the last treatment taken back, so it can be put back */
 function putBack(){const b=BACK;BACK=null;if(!b||!bringBack(b)){undoBar();return}undoBar();
  card({cls:'',title:'✓ Put back: '+E(b.name),sum:'Everything is as it was before you took it away.',det:'',cmp:false})}
-function takeBack(k){const S=SC;if(!S)return;safe(()=>trEndCompare());const name=nameOf(k),b=Object.assign(keepAll(),{name});
+function takeBack(k){const S=SC;if(!S)return;tell(k,'');safe(()=>trEndCompare());const name=nameOf(k),b=Object.assign(keepAll(),{name});
  let i=-1;STACK.forEach((e,j)=>{if(e.k===k)i=j});
  if(i>=0&&i===STACK.length-1){BACK=b;undo();return}
  const had=STACK.map(e=>e.k),m0=safe(()=>trMetrics(),''),now=S.t;
@@ -253,7 +259,7 @@ function undoBar(){let b=q('#txUndoBar');const iv=q('#ivs');if(!iv)return;
  const on=SC?listed():[],when=k=>Math.min(...SC.events.filter(e=>e.type===k).map(e=>e.t)),ord=k=>{let i=-1;STACK.forEach((e,j)=>{if(e.k===k)i=j});return i};
  on.sort((x,y)=>ord(y)-ord(x)||when(y)-when(x)); /* newest first */
  const N=phone()?2:3,show=ALLTX?on:on.slice(0,N);b.style.display=on.length||BACK?'block':'none';
- const h=(on.length?'<b class="gs">Given so far</b>':'')+show.map(k=>`<span class="gv"><span class="gn">✓ ${E(nameOf(k))} <small>${ord(k)<0?'before the case':E(T(when(k)))}</small></span><button type="button" class="vb sm" data-a="eff" data-k="${k}" title="What it is doing right now: the numbers with and without it">Effect</button>${REPEAT.has(k)?`<button type="button" class="vb sm" data-a="dose" data-k="${k}">＋ Dose</button>`:''}<button type="button" class="vb sm" data-a="off" data-k="${k}">↺ Undo</button></span>`).join('')
+ const h=(on.length?'<b class="gs">Given so far</b>':'')+show.map(k=>`<span class="gv${window.TXP&&TXP.get(k)==='bad'?' no':''}"><span class="gn">${window.TXP&&TXP.get(k)==='bad'?'✕':'✓'} ${E(nameOf(k))} <small>${ord(k)<0?'before the case':E(T(when(k)))}</small></span><button type="button" class="vb sm" data-a="eff" data-k="${k}" title="What it is doing right now: the numbers with and without it">Effect</button>${REPEAT.has(k)?`<button type="button" class="vb sm" data-a="dose" data-k="${k}">＋ Dose</button>`:''}<button type="button" class="vb sm" data-a="off" data-k="${k}">↺ Undo</button></span>`).join('')
   +(on.length>N?`<button type="button" class="vb sm" data-a="more">${ALLTX?'Show fewer':'Show all ('+on.length+')'}</button>`:'')+(BACK?`<button type="button" class="vb sm" data-a="back">⟳ Put ${E(BACK.name)} back</button>`:'');
  if(b.__h!==h){b.__h=h;b.innerHTML=h}}
 {const _b=buildIVs;buildIVs=function(){const r=_b.apply(this,arguments);safe(undoBar);return r}}

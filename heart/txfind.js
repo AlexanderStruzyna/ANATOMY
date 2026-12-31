@@ -1,5 +1,5 @@
 // Shared "Search treatments" box for the ANATOMY simulators.
-// Include with <script src="txfind.js?v=800" data-sel="#p-chal,#p-meds" defer></script>. Every element matching data-sel that
+// Include with <script src="txfind.js?v=903" data-sel="#p-chal,#p-meds" defer></script>. Every element matching data-sel that
 // holds 8 or more buttons gets a search box at its top; typing filters the buttons by name (and by common shorthands
 // such as "pressor", "abx", "lytic"), hides groups with no match and opens groups that have one. Lists that are built or
 // rebuilt later are picked up automatically. A container that already has its own search box is left alone.
@@ -55,7 +55,7 @@
     bar.innerHTML = '<input type="search" placeholder="🔎 Search treatments (e.g. norepi, intubate, abx)" aria-label="Search treatments" autocomplete="off"><span class="n"></span>';
     const inp = bar.querySelector('input');
     // put it above the first group of buttons, so headings and case summaries stay on top
-    const first = [...box.children].find(c => c.tagName === 'DETAILS' || c.querySelector?.('button')) || box.firstChild;
+    const first = [...box.children].find(c => !c.matches('.tkset,.tkstory,.tkbar') && (c.tagName === 'DETAILS' || c.querySelector?.('button'))) || box.firstChild;
     box.insertBefore(bar, first && first.parentNode === box ? first : box.firstChild);
     inp.addEventListener('input', () => filter(box, inp.value)); filter(box, '');
     box._txf = inp;
