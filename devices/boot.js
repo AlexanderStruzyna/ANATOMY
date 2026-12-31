@@ -69,6 +69,8 @@
     lpun: ['vkit nspine nspin1', 'Needles at the spine', '💉', 'Lumbar puncture (spinal tap)', 'Measures pressure and takes brain fluid'],
     isb: ['vkit nspine nblock', 'Nerve blocks', '💪', 'Shoulder block (interscalene)', 'Numbs shoulder and upper arm'],
     fnb: ['vkit nspine nblock', 'Nerve blocks', '🦵', 'Thigh block (femoral, fascia iliaca)', 'Takes the pain out of a broken hip'],
+    exfix: ['vkit nspine bonepin extfix', 'Pins in the bone', '🔩', 'External fixator', 'Holds a broken shin from outside'],
+    trac: ['vkit nspine bonepin trac', 'Pins in the bone', '🏋️', 'Traction pin', 'A weight pulls a broken thigh straight'],
     cvc: ['lines', 'Lines into blood vessels', '💉', 'Neck central line', 'Through the large neck vein to just above the heart']
   };
   const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
