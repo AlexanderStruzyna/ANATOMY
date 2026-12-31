@@ -4,6 +4,7 @@
 // Load after walkheart11.js and before walkmap.js.
 //  rvot12   p: kind vt | big, mode open | aden | bb | abl, hr0, hr1 (heart rate before and after), bp ['108/72', '118/72']
 //  aivr12   the slow wide rhythm after the balloon: spot in the lower wall against the sinus node. p: mode open | watch | atro
+//  brug12   Brugada syndrome: calm rhythm with the weak corner, the early beat that circles there, fibrillation (one after the other)
 //  verap12  the slow strip of the circuit beside the posterior bundle, with verapamil in its calcium channels
 (() => {
   'use strict';
@@ -130,6 +131,44 @@
       const rows = md === 'open' ? [['The balloon has opened the right coronary artery: blood runs again', OK], ['Calcium in the awakened cells drives the spot', YEL], ['Fastest leads: this is not ventricular tachycardia', PALE]] : md === 'watch' ? [['No medicine: it ends by itself within minutes', YEL]] : [['1 mg IV, every 3 to 5 min, 3 mg at most; only if the pressure is low', YEL]]; if (p.bp) rows.push([`Blood pressure ${p.bp[0]} → ${p.bp[1]}  ·  heart rate ${h0} → ${h1}`, OK]); G.readout(606, 462, 384, rows, 14);
       G.title(p.title || {open: 'After the balloon: a spot in the lower wall fires a little faster than the sinus node', watch: 'Observation: the spot calms down and the sinus node leads again', atro: 'Atropine speeds up the sinus node, and the faster one leads'}[md]);
     };
+    // ---- Brugada syndrome: the weak corner in calm rhythm, the early beat that circles there, and the fibrillation it becomes. p: hr
+    A.brug12 = (G, p) => {
+      G.bg('#1a1216', '#060406'); const c = G.ctx, T = G.lt, hr = p.hr || 96, r1 = rhythmOf(G, 'br12a', {rhythm: 'nsr', hr, mods: {brugada: true}}), r2 = rhythmOf(G, 'br12b', {rhythm: 'pmvt', hr: 225}), r3 = rhythmOf(G, 'br12c', {rhythm: 'vf', hr: 250}); if (!r1 || !r2 || !r3) return;
+      const f = field(G), im = pic(), e1 = r1.e, e2 = r2.e, n1 = e1.t;
+      if (T < (f.lt ?? 0) || f.sw == null) { f.sw = 1e9; f.vf = 0; f.lo = 0; f.q = null; f.e.clear(); } f.lt = T;
+      if (f.sw > 1e8 && T > 8) { const q = Math.max(...e1.beats.filter(b => b.q != null && b.q <= n1).map(b => b.q)); if (n1 - q > .3 && n1 - q < .42) f.sw = T; }
+      const RUN = 4, run = T - f.sw, ph = run < 0 ? 0 : run < RUN ? 1 : 2, C0 = [SPOT[0] * HX, SPOT[1] * HX];
+      // sinus beats go around the weak corner; the early beat turns around it; then the wave breaks up
+      if (ph === 0) { f.e.block((x, y) => (x - C0[0]) ** 2 + (y - C0[1]) ** 2 < 34 * 34); for (const b of e1.beats) { if (b.q != null && b.q <= n1 && (f.q == null ? b.q > n1 - .05 : b.q > f.q)) { f.q = b.q; f.e.clear(); for (const q of FAST) f.e.excite(q[0] * HX, q[1] * HX, 19); } if (b.p != null && b.p <= n1 && b.p > n1 - .08) f.sa = G.t - (n1 - b.p); } f.e.run(Math.max(0, Math.min(.2, G.t - f.t))); }
+      else { for (const b of e1.beats) if (b.p != null && b.p <= n1 && b.p > n1 - .08) f.sa = G.t - (n1 - b.p); f.e.block(ph === 1 ? (x, y) => (x - C0[0]) ** 2 + (y - C0[1]) ** 2 < 15 * 15 : null);
+        if (ph === 1) { const lap = Math.floor(run / .27); if (lap !== f.lo - 1) { f.lo = lap + 1; const a = lap * 2.1 - .6; f.e.excite(C0[0] + Math.cos(a) * 30, C0[1] + Math.sin(a) * 30, 20); f.hot = G.t; } f.e.run(Math.max(0, Math.min(.2, G.t - f.t))); }
+        else { if (!f.vf) { f.vf = 1; f.e.shatter(); for (let i = 0; i < 8; i++) f.e.run(.1, 1); } if (f.e.alive < 6) f.e.shatter(); f.e.run(Math.max(0, Math.min(.2, G.t - f.t)) * .75, 1); } }
+      f.t = G.t;
+      const m = ph === 0 ? e1.mech(n1) : ph === 1 ? {A: 0, V: .3 * e2.mech(e2.t).V} : {A: 0, V: 0}, sh = ph === 2 ? 1.5 : 0;
+      if (im) { const C = im.naturalWidth / 3, x = X0 + Math.sin(G.t * 37) * sh, y = Y0 + Math.sin(G.t * 29 + 1) * sh, cell = i => c.drawImage(im, (i % 3) * C, Math.floor(i / 3) * C, C, C, x, y, S, S), a0 = c.globalAlpha, put = (i, a) => { if (a < .012) return; c.globalAlpha = a0 * Math.min(1, a); cell(i); c.globalAlpha = a0; }, v = clamp(m.V, 0, .999) * 5, i = Math.floor(v), u = v - i; if (i > 0) { put(2 + i, 1); put(3 + i, u); } else { const a = clamp(m.A, 0, .999) * 2, j = Math.floor(a); put(j, 1); put(j + 1, a - j); put(3, u); } } else G.text(...P(.5, .5), 'Loading the picture', {fs: 18});
+      c.save(); c.globalCompositeOperation = 'screen'; c.translate(X0, Y0); c.scale(S / HX, S / HX); f.e.paint(c, ph === 2 ? .95 : .8); c.restore();
+      const K0 = P(...SPOT), z = Math.max(0, 1 - (G.t - f.hot) / .25), sa = P(.16, .17), s = Math.max(0, 1 - (G.t - f.sa) / .3);
+      if (ph < 2) { const g = c.createRadialGradient(K0[0], K0[1], 4, K0[0], K0[1], 44); g.addColorStop(0, 'rgba(170,140,255,.62)'); g.addColorStop(.75, 'rgba(150,120,240,.34)'); g.addColorStop(1, 'rgba(150,120,240,0)'); c.fillStyle = g; c.beginPath(); c.arc(K0[0], K0[1], 44, 0, TAU); c.fill(); c.save(); c.setLineDash([7, 6]); c.strokeStyle = 'rgba(214,200,255,.95)'; c.lineWidth = 2.5; c.beginPath(); c.arc(K0[0], K0[1], 38, 0, TAU); c.stroke(); c.restore(); if (ph === 1) G.glow(K0[0], K0[1], 50 + 50 * z, '#ffdf7a', .3 + .6 * z); }
+      G.glow(sa[0], sa[1], 46, '#ffe58a', .15 + .7 * s); G.dot(sa[0], sa[1], 9, '#ffd75a', 6);
+      // one strip, three stretches: calm rhythm, the fast run, the chaos
+      const span = 3.4, sw2 = f.sw + RUN, mix = (a, b, u) => a + (b - a) * u, fn = u => { const d = span * (1 - u), t = T - d, a = t < f.sw + .05 ? e1.ecg(e1.t - d, 'V1') : 0, b = t > f.sw - .05 && t < sw2 + .15 ? e2.ecg(e2.t - d, 'V1') : 0, v = t > sw2 - .15 ? r3.e.ecg(r3.e.t - d, 'V1') : 0; return t < f.sw - .05 ? a : t < f.sw + .05 ? mix(a, b, (t - f.sw + .05) / .1) : t < sw2 - .15 ? b : t < sw2 + .15 ? mix(b, v, (t - sw2 + .15) / .3) : v; };
+      G.screen(606, 84, 384, 140, u => fn(u) * .78, ph === 0 ? 'Lead V1: raised ST that slopes down, ' + hr + ' a minute' : ph === 1 ? 'Lead V1: an early beat starts a fast run' : 'Lead V1: fibrillation, no beats at all');
+      // the wall of the corner: too few sodium gates, and the charge of its inner and outer layer during one beat
+      const x = 606, y = 236, w = 384, h = G.clean ? 346 : 214, k = h / 346; box(c, x, y, w, h); G.taken(x, y, w, h);
+      G.text(x + 14, y + 20 * k, 'Wall of this corner', {al: 'left', fs: 16, w: 800, col: '#d9ccff', raw: 1}); G.text(x + w - 14, y + 20 * k, 'Fever 103 °F', {al: 'right', fs: 16, w: 800, col: '#ff9a6a', raw: 1});
+      const my = y + 62 * k; c.save(); c.beginPath(); c.roundRect(x + 1, y + 30 * k, w - 2, 74 * k, 4); c.clip(); c.fillStyle = 'rgba(110,40,54,.75)'; c.fillRect(x, my, w, 60 * k); for (let i = 0; i < 48; i++) { G.dot(x + 4 + i * 8.1, my - 6, 3.2, '#e6b98a', 2); G.dot(x + 4 + i * 8.1, my + 6, 3.2, '#d8a578', 2); }
+      [0, 1, 2, 3, 4].forEach(i => { const q = x + 46 + i * 73, on = i === 1 || i === 3, gap = on ? 9 : 1.5; for (const d of [-1, 1]) { c.fillStyle = on ? '#6fd0a8' : '#6d7682'; c.beginPath(); c.roundRect(q + d * (gap + 8) - 8, my - 18, 16, 36, 7); c.fill(); } if (on && ph < 2) G.flow(3, i + 2, v => [q + Math.sin(v * 7 + i) * 3, my - 30 * k + v * 66 * k], .5, (a, b) => G.ion(a, b, 'Na⁺', '#ffd34a', 11)); }); c.restore();
+      const gx = x + 22, gw = w - 44, gy = y + 246 * k, gh = 104 * k, X = t => gx + t / .5 * gw, Y = v => gy - v * gh, re = ph > 0 ? 1 : 0;
+      const inn = t => t < .012 ? t / .012 : t < .05 ? 1 - .16 * (t - .012) / .038 : t < .27 ? .84 - .12 * (t - .05) / .22 : .72 * (1 - sm(.27, .37, t)), ou = t => t < .02 ? .86 * Math.max(0, (t - .006) / .014) : .86 * (1 - sm(.02, .13, t)), ag = t => t < .19 ? 0 : t < .205 ? .78 * (t - .19) / .015 : .78 * (1 - sm(.24, .44, t));
+      const last = Math.max(...e1.beats.filter(b => b.q != null && b.q <= n1).map(b => b.q)), now = ph === 0 ? Math.min(.5, Math.max(0, n1 - last)) : (run % .9) / .9 * .5, N = 90, up = [], dn = [], rd = []; for (let i = 0; i <= N; i++) { const t = i / N * .5; up.push([X(t), Y(inn(t))]); dn.push([X(t), Y(ou(t))]); rd.push([X(t), Y(Math.max(ou(t), ag(t)))]); }
+      if (ph < 2) { c.save(); c.beginPath(); c.rect(gx, gy - gh - 12, Math.max(0, X(now) - gx), gh + 14); c.clip(); c.fillStyle = 'rgba(190,150,255,.32)'; c.beginPath(); up.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q[0], q[1])); for (let i = N; i >= 0; i--) c.lineTo(dn[i][0], dn[i][1]); c.fill(); c.restore(); line(c, up, '#ffb347', 3.6); line(c, dn, '#8fd0ff', 3.6); if (re) { const i0 = Math.round(.19 / .5 * N), i1 = Math.max(i0 + 1, Math.min(N, Math.round(now / .5 * N))); if (now > .19) { line(c, rd.slice(i0, i1), '#ff5a4a', 4.6); G.glow(X(.2), Y(.4), 40, '#ff5a4a', .5); } } line(c, [[X(now), gy + 6], [X(now), gy - gh - 6]], 'rgba(255,255,255,.35)', 1.5); }
+      else for (const [q, col, o] of [[.62, '#ffb347', 0], [.18, '#8fd0ff', 3]]) { const L = []; for (let i = 0; i <= N; i++) { const t = i / N * 1.4 - G.t; L.push([gx + i / N * gw, Y(q + .13 * Math.sin(t * 29 + o) + .08 * Math.sin(t * 47 + o * 2) + .05 * Math.sin(t * 71))]); } line(c, L, col, 3.2); }
+      if (G.lab) { G.text(x + 14, y + 118 * k, 'Sodium gates: too few of them open', {al: 'left', fs: 15, w: 800, col: '#ffe9a0', raw: 1}); if (ph < 2) { G.text(gx + gw, Y(.9), 'Inner layer', {al: 'right', fs: 15, w: 800, col: '#ffb347', raw: 1}); if (!re) G.text(X(.135), Y(.13), 'Outer layer', {al: 'left', fs: 15, w: 800, col: '#8fd0ff', raw: 1}); if (re && now > .19) G.text(gx + gw, Y(.58), 'Fires again', {al: 'right', fs: 15, w: 800, col: '#ff8a7a', raw: 1}); }
+        note(G, x, y, w, h, ph === 0 ? 'The outer layer recharges too early. The gap is the raised ST' : ph === 1 ? 'The inner layer sets off the outer one again: an early beat' : 'Both layers fire without order: no beat, no pulse', ph === 0 ? '#ffd7a8' : BAD);
+        lbl(G, ...P(.46, .27), 'Pulmonary valve', 250, 34, G.k(.4, 1.2)); if (ph < 2) lbl(G, ...K0, ph ? 'The early beat circles here' : 'Weak corner under the pulmonary valve', 468, 34, G.k(.8, 1.6)); else lbl(G, ...P(.66, .7), 'Many waves at once', 440, 578, sm(.2, .8, run - RUN)); if (ph !== 1) lbl(G, ...sa, ph ? 'Sinus node: nobody listens' : 'Sinus node leads: ' + hr + ' a minute', 130, 574, ph ? 1 : G.k(1.4, 2.2)); }
+      G.readout(606, 462, 384, [['A weak sodium gate and a fever: the outer layer of this corner recharges too early', YEL], ['The gap between both layers is the raised ST in V1 and V2', PALE], ['An early beat can circle there and break up into ventricular fibrillation', BAD], ['The heart is built like any healthy heart', OK]], 14);
+      G.title(p.title || 'Brugada syndrome: one weak corner of the right ventricle can throw a healthy heart into fibrillation');
+    };
     return A;
   };
   const old = H.anims; H.anims = K => { const b = old(K), a = anims(K, b); return Object.assign(b, a); };
@@ -138,6 +177,6 @@
   H.m.rvotvt = Object.assign({}, H.m.rvotvt, {a: 'rvot12', p: {kind: 'vt', mode: 'open', hr0: 168}});
   H.m.bigeminy = {a: 'rvot12', p: {kind: 'big', mode: 'open', hr0: 84}, get d() { return window.HEARTFIT?.bigeminy || ''; }};
   // first picture of a case whose mechanism (walkheart.js mechOf) stays the same: anim, parameters
-  H.pic1 = Object.assign(H.pic1 || {}, {aivr: ['aivr12', {mode: 'open', hr0: 78, sn0: 68}]});
+  H.pic1 = Object.assign(H.pic1 || {}, {aivr: ['aivr12', {mode: 'open', hr0: 78, sn0: 68}], brugada: ['brug12', {hr: 96}]});
   if (H.stage.rvotvt) H.stage.bigeminy = Object.assign({}, H.stage.rvotvt, {tags: [['PV', 'Early beats start under the pulmonary valve'], ['sn', 'Sinus node: gives the normal beats']], cap: 'See-through heart. Every early beat starts high in the right ventricle and spreads downward through the muscle.'});
 })();
