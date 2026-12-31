@@ -303,11 +303,13 @@
   // any other drug: molecules reach their target and the effect bar rises
   A.tx_generic = (G, p) => {
     G.bg('#141a22', '#06090d');
-    const f = G.k(1, 6.5), c = G.ctx, X = 520, Y = 404, RX = 405, RY = 204; G.tube(0, 1000, 86, 42, {wall: '#b5555f', lum: '#3a1218', wt: 11}); G.flow(20, 2, u => [u * 1000, 86 + Math.sin(u * 30) * 22], .08, (x, y, i) => G.rbc(x, y, 13, i)); G.flow(13, 6, u => [u * 1000, 86 + Math.cos(u * 22) * 24], .08, (x, y, i) => G.mol(x, y, 11, p.col || '#ffd34a', i));
-    G.cell(X, Y, RX, RY, {fill: p.cell || '#c0958a', edge: '#6a3a3a', org: 8, seed: 5, wob: .03}); G.flow(8, 5, u => [180 + (u * 37 % 1) * 660, 140 + u * 66], .25, (x, y, i) => G.mol(x, y, 11, p.col || '#ffd34a', i));
-    for (let i = 0; i < 7; i++) { const a = -2.62 + i * .35, on = Math.max(0, Math.min(1, f * 8 - i)); G.recep(X + Math.cos(a) * (RX + 2), Y + Math.sin(a) * (RY + 2), Math.atan2(Math.sin(a) / RY, Math.cos(a) / RX), on, '#8fa8e8', on > .5 ? p.col || '#ffd34a' : null); if (on > .9) for (let k = 0; k < 2; k++) { const u = (G.t * .3 + i * .19 + k * .5) % 1; G.dot(X + Math.cos(a) * (RX - 26) * (1 - u * .7), Y + Math.sin(a) * (RY - 24) * (1 - u * .7), 6, '#5fe08a', 6, 1 - u * .6); } }
-    G.bar(930, 380, 32, 170, f, '#5fe08a', 'Effect');
-    if (G.lab) { G.label(X + Math.cos(-2.27) * RX, Y + Math.sin(-2.27) * RY, 'Receptor / target', 110, 210, {}); G.title(p.title || (p.drug || 'The drug') + ' reaches its target'); if (p.sub) G.text(500, 580, p.sub, {fs: 15, col: '#b9c8d4'}); }
+    const f = G.k(1, 6.5), c = G.ctx, Y = 372, RX = 205, RY = 150, col = p.col || '#ffd34a'; G.tube(0, 1000, 150, 34, {wall: '#b5555f', lum: '#3a1218', wt: 9}); G.flow(16, 2, u => [u * 1000, 150 + Math.sin(u * 30) * 16], .08, (x, y, i) => G.rbc(x, y, 11, i)); G.flow(8, 6, u => [500 + u * 500, 150 + Math.cos(u * 22) * 18], .08, (x, y, i) => G.mol(x, y, 10, col, i));
+    // the same cell twice: its receptors empty, and with the drug docked and the signal running inside
+    [[250, 0], [750, f]].forEach(([X, v]) => { G.cell(X, Y, RX, RY, {fill: p.cell || '#c0958a', edge: '#6a3a3a', org: 6, seed: 5, wob: .03}); if (v) G.flow(6, 5, u => [X - 150 + (u * 37 % 1) * 300, 185 + u * 50], .25, (x, y, i) => G.mol(x, y, 10, col, i));
+      for (let i = 0; i < 5; i++) { const a = -2.3 + i * .38, on = Math.max(0, Math.min(1, v * 6 - i)); G.recep(X + Math.cos(a) * (RX + 2), Y + Math.sin(a) * (RY + 2), Math.atan2(Math.sin(a) / RY, Math.cos(a) / RX), on, '#8fa8e8', on > .5 ? col : null); if (on > .9) for (let k = 0; k < 2; k++) { const u = (G.t * .3 + i * .19 + k * .5) % 1; G.dot(X + Math.cos(a) * (RX - 24) * (1 - u * .7), Y + Math.sin(a) * (RY - 22) * (1 - u * .7), 6, '#5fe08a', 6, 1 - u * .6); } }
+      G.bar(X + RX + 14, Y - 70, 22, 140, v, '#5fe08a', 'Effect'); });
+    c.save(); c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 2; c.setLineDash([6, 8]); c.beginPath(); c.moveTo(500, 190); c.lineTo(500, 560); c.stroke(); c.restore();
+    if (G.lab) { G.text(250, 92, 'Before', {fs: 18, col: '#ffb04a', w: 800}); G.text(750, 92, 'With ' + (p.drug ? (/^[A-Z][a-z]/.test(p.drug) ? p.drug.charAt(0).toLowerCase() + p.drug.slice(1) : p.drug) : 'the drug'), {fs: 18, col: '#5fe08a', w: 800, box: [520, 70, 980, 116], top: 1}); G.text(250, 548, 'Target free: nothing changes in the cell', {fs: 14.5, col: '#ffb04a', w: 700}); G.text(750, 548, 'Drug on its target: the effect builds', {fs: 14.5, col: '#5fe08a', w: 700}); G.title(p.title || (p.drug || 'The drug') + ' reaches its target'); if (p.sub) G.text(500, 584, p.sub, {fs: 14, col: '#b9c8d4'}); }
   };
   // baroreflex and chemoreflex: the sensor on the carotid artery, the brainstem, and the nerves out to heart, vessels, kidney and lungs (shared by every simulator)
   A.reflex = (G, p) => {
