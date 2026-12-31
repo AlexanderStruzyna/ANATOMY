@@ -359,6 +359,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #cwpan .nar b.st{color:#7fd6e8;font-size:15.5px}#cwpan .nar p{margin:5px 0 0}#cwpan .nar ul{margin:5px 0 0;padding-left:20px}#cwpan .nar li{margin:2px 0}
 #cwpan .nar .tip{margin-top:7px;background:#12301e;border-left:3px solid #5fd08a;padding:5px 8px;border-radius:4px}
 #cwpan .nar .warn{margin-top:7px;background:#341818;border-left:3px solid #ff7a6a;padding:5px 8px;border-radius:4px}
+#cwpan .nar .did{margin-top:7px;background:#10232c;border-left:3px solid #2bc4e0;padding:5px 8px;border-radius:4px}#cwpan .nar .did b:first-child{color:#9fe6f4}
 #cwpan .nar .three{margin-top:7px;font-size:12.5px;color:#9fd8e8}
 #cwpan .grip{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#3a5566 50%,#3a5566 60%,transparent 60%,transparent 70%,#3a5566 70%,#3a5566 80%,transparent 80%)}
 #cwpan .vm{display:none}#cwpan.fold .cww,#cwpan.fold .nar{display:none}#cwpan.fold{height:auto!important;min-height:0}
@@ -368,10 +369,10 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #cwpan.nopic .cww{display:none}#cwpan.nopic .nar{max-height:30vh;max-height:30dvh}html.winside #cwpan .vm{display:none}html.winside #cwpan.nopic .cww{display:block}
 #cwpan .cww{flex:none;max-height:none;min-height:0}#cwpan button{padding:6px 9px}#cwpan .ctl .lbx{display:none}
 #cwpan .hd .tt{font-size:13.5px}
-#cwpan .ctl{gap:5px;padding:5px 7px}#cwpan .ctl .w{display:none}#cwpan .ctl .bk,#cwpan .ctl .fw,#cwpan .ctl .rp{min-width:38px}#cwpan .ctl .dots{min-width:48px}#cwpan .ctl .m3b{order:8;flex:1 1 100%}
+#cwpan .ctl{gap:5px;padding:5px 7px}#cwpan .ctl .w{display:none}#cwpan .ctl .bk,#cwpan .ctl .fw,#cwpan .ctl .rp{min-width:38px}#cwpan .ctl .dots{order:7;flex:1 1 100%}#cwpan .ctl .m3b{order:8;flex:1 1 100%}
 #cwpan .ctl .alhost:empty{display:none}#cwpan .ctl .alhost{order:9;flex:1 1 100%}#cwpan .nar{min-height:96px}}
 .cwunpin{position:absolute;left:6px;top:70px;z-index:60;background:rgba(10,15,21,.86);color:#e6eef4;border:1px solid #3a5566;border-radius:8px;padding:5px 9px;font:13px system-ui,sans-serif}
-#cwpan .nar .cap:empty{display:none}#cwpan .nar .cap .ch{font-weight:600;color:#fff;margin:0 0 5px}#cwpan .nar .cap .cr{display:flex;flex-direction:column;gap:2px;font-weight:600;background:rgba(5,10,14,.7);border-left:3px solid #3a5566;border-radius:4px;padding:6px 9px;margin:0 0 8px}
+#cwpan .nar .cap:empty{display:none}#cwpan .nar .cap .ch{font-weight:600;color:#fff;margin:4px 0 5px}#cwpan .nar .cap .cr{display:flex;flex-direction:column;gap:2px;font-weight:600;background:rgba(5,10,14,.7);border-left:3px solid #3a5566;border-radius:4px;padding:6px 9px;margin:0 0 8px}
 #cwpan .vm .vt{display:none}
 html.cwsplit #cwpan{min-height:0!important;left:0!important;right:0!important;top:var(--cwtop)!important;bottom:0!important;height:auto!important;max-height:none!important;border-radius:0;border-width:1px 0 0}
 html.cwsplit #cwpan .vm .vt{display:block}html.cwsplit #cwpan .grip,html.cwsplit #cwpan .fd{display:none}
@@ -390,7 +391,7 @@ html.cwsplit body{overflow:hidden}`;
 <div class="vm" role="group" aria-label="What to watch"><button type="button" class="v3" title="Small box: watch the 3D model act out the step">🧊 3D model</button><button type="button" class="vp" title="Show the animated picture of this step">🎞 Picture</button><button type="button" class="vt" title="Show the patient, the vital signs and the rest of the case menu on this half of the screen">📋 Patient, vitals</button></div>
 <div class="cww"><canvas></canvas><span class="lv"></span></div>
 <div class="ctl"><button type="button" class="bk" aria-label="Back">◀<span class="w"> Back</span></button><button type="button" class="pl" title="Play the steps automatically">▶ Auto</button><span class="dots"></span>
-<button type="button" class="lb lbx on" title="Show or hide the labels in the animation">Labels</button><span class="alhost"></span><button type="button" class="fw" title="Move the 3D model with each step (view, cut and treatment)" aria-label="3D follows">🧊<span class="w"> 3D follows</span></button><button type="button" class="slo" aria-pressed="false" title="Slow motion: the picture and the beating heart run at about a third of the real speed">Slow motion</button><button type="button" class="rp" title="Play this step again, picture and 3D model together" aria-label="Replay">↻<span class="w"> Replay</span></button><button type="button" class="nx">Next ▶</button></div>
+<button type="button" class="lb lbx on" title="Show or hide the labels in the animation">Labels</button><span class="alhost"></span><button type="button" class="fw" title="Move the 3D model with each step (view, cut and treatment)" aria-label="3D follows">🧊<span class="w"> 3D follows</span></button><button type="button" class="slo" aria-pressed="false" title="Slow motion: the picture and the beating heart run at about a third of the real speed">Slow<span class="w"> motion</span></button><button type="button" class="rp" title="Play this step again, picture and 3D model together" aria-label="Replay">↻<span class="w"> Replay</span></button><button type="button" class="nx">Next ▶</button></div>
 <div class="nar" aria-live="polite"></div><div class="grip" aria-hidden="true"></div>`;
     document.body.appendChild(pan);
     cv = pan.querySelector('canvas'); ctx = cv.getContext('2d');
@@ -483,9 +484,18 @@ html.cwsplit body{overflow:hidden}`;
     q('.dots').innerHTML = cur.steps.map((x, i) => `<i class="${i === step ? 'on' : i < step ? 'done' : ''}${x.tx ? ' tx' : ''}" title="Step ${i + 1}: ${esc(x.t)}"></i>`).join('');
     q('.dots').querySelectorAll('i').forEach((el, i) => el.onclick = () => go(i));
     q('.bk').disabled = step === 0; q('.nx').disabled = step === cur.steps.length - 1;
-    q('.nar').innerHTML = `<div class="cap"></div><b class="st">${step + 1}/${cur.steps.length} · ${esc(s.t)}</b>` + (s.d ? `<p>${s.d}</p>` : '') + (s.li?.length ? `<ul>${s.li.map(x => `<li>${x}</li>`).join('')}</ul>` : '') +
-      (s.tip ? `<div class="tip">${s.tip}</div>` : '') + (s.warn ? `<div class="warn">${s.warn}</div>` : '') + (s.three && follow ? `<div class="three">🧊 ${s.three}</div>` : '');
+    q('.nar').innerHTML = `<b class="st">${step + 1}/${cur.steps.length} · ${esc(s.t)}</b><div class="cap"></div>` + (cur.said?.[step]?.own || '') + (s.d ? `<p>${s.d}</p>` : '') + (s.li?.length ? `<ul>${s.li.map(x => `<li>${x}</li>`).join('')}</ul>` : '') +
+      (s.tip ? `<div class="tip">${s.tip}</div>` : '') + (s.warn ? `<div class="warn">${s.warn}</div>` : '') + (s.three && follow ? `<div class="three">🧊 ${s.three}</div>` : '') + (cur.said?.[step]?.auto || '');
     q('.nar').scrollTop = 0;
+  }
+  // What a treatment did, told by the simulator. It is written in the step itself, so no second window takes room from the picture.
+  // auto: the step gave the treatment (under the step's text); else the user tapped it in the menu (at the top, in place of the last one).
+  // Returns false when the player is closed or folded, and the simulator then opens its own box.
+  function say(title, html, auto) {
+    if (!cur || !pan || !pan.classList.contains('on') || pan.classList.contains('fold')) return false;
+    const all = cur.said = cur.said || {}, o = all[step] = all[step] || {}, box = `<div class="did"><b>${title}</b> ${html}</div>`;
+    if (auto) o.auto = box; else o.own = box;
+    ui(); return true;
   }
   function loop() {
     cancelAnimationFrame(raf);
@@ -603,5 +613,5 @@ html.cwsplit body{overflow:hidden}`;
   }
   // the case changed underneath us: close the box so it never shows the old patient
   function caseChanged(id) { if (cur && cur.id !== id && pan?.classList.contains('on')) { cur = null; close(); } }
-  window.CaseWalk = {clean: false, steps: id => REG.build ? made(id) : null, lookOf, words: () => cur && G ? {title: G.head || cur.steps[step].t, rows: G.rows || []} : null, register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, slow: on => speed(!!on, true), get slowed() { return rate < 1; }, SLOW, get lt() { return (clock() - stepT0) / 1000; }, follow: () => follow};
+  window.CaseWalk = {clean: false, steps: id => REG.build ? made(id) : null, lookOf, say, words: () => cur && G ? {title: G.head || cur.steps[step].t, rows: G.rows || []} : null, register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, slow: on => speed(!!on, true), get slowed() { return rate < 1; }, SLOW, get lt() { return (clock() - stepT0) / 1000; }, follow: () => follow};
 })();
