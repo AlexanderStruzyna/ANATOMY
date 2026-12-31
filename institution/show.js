@@ -125,7 +125,7 @@ function walker(frame, home, K) {
   const w = frame.contentWindow, d = frame.contentDocument, S = w.__sim, q = s => d.querySelector(s);
   const MON = 'clamp(96px,30%,210px)', MONV = 'clamp(96px,30vh,210px)';
   const css = `html,body{height:100%;margin:0;overflow:hidden!important}
-header,aside,.pop,#qtx,#views,#cuts,#cutrow,#tools,#travel,#labs,#look,#pos,#lens,#bbig,#bctrav,#chip,#lvbar,#clock,#rail,#key,#simnav,#simnavfl,#ssplit,#pgrip,#asplit,.sdock,#ventbox,#alarm,#flowkey,#m3hint,#gdcard,#gdring,#bmenu,#bmap,.blrow,#vqkey,.bcv-ctl,.bcv-big,.bcv-hide,.bcv-row,#monbox button{display:none!important}
+header,aside,.pop,#qtx,#views,#cuts,#cutrow,#tools,#travel,#labs,#look,#pos,#lens,#bbig,#bctrav,#chip,#lvbar,#clock,#rail,#key,#simnav,#simnavfl,#ssplit,#pgrip,#asplit,.sdock,#ventbox,#alarm,#flowkey,#m3hint,#gdcard,#gdring,#bmenu,#bmap,.blrow,#vqkey,.bcv-ctl,.bcv-big,.bcv-hide,.bcv-row,.tkrow,.tkbar,#monbox button{display:none!important}
 .wrap{display:block!important;height:100%!important;padding:0!important;margin:0!important;max-width:none!important}
 .stagecol{display:flex!important;flex-direction:column;height:100%!important;gap:0!important}
 #stage{flex:1 1 0!important;height:auto!important;min-height:0!important;border:0!important;border-radius:0!important}

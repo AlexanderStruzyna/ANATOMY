@@ -92,9 +92,9 @@
   fst.textContent = `#simnavfl{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:10000;display:none;
 background:rgba(12,18,24,.94);color:#e6eef4;border:1px solid #2bc4e0;border-radius:20px;padding:6px 11px;font:13.5px system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 #simnavfl.on{display:block}@media(max-width:600px){#simnavfl span{display:none}#simnavfl{padding:7px 10px;font-size:16px}
-body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
-#simnav.float{position:fixed!important;top:calc(46px + env(safe-area-inset-top,0px))!important;right:8px!important;left:auto!important;z-index:10001;width:0;height:0}
-#simnav.cov{visibility:hidden!important;pointer-events:none!important}#simnav.float>button{display:none}#simnav.float .m{top:0;right:0;left:auto}`;
+body:has(#simnavfl.on.tr) aside .tabs{padding-right:52px!important}}
+#simnav.float{position:fixed!important;z-index:10001;width:0;height:0}
+#simnav.cov{visibility:hidden!important;pointer-events:none!important}#simnav.float>button{display:none}#simnav.float .m{top:0;left:0;right:auto}`;
   document.head.appendChild(fst); document.body.appendChild(fl);
   const home = { parent: nav.parentNode, next: nav.nextSibling };
   const shown = () => {
@@ -104,8 +104,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
     const el = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2)));
     return !!el && (btn.contains(el) || el === btn);
   };
-  // Pop-ups first: when any card, panel or popup lies over the spot where the button would sit, the button steps aside
-  // (both the inline one and the floating one) so the pop-up stays readable; it comes back when the pop-up closes.
+  // Is a card, panel or popup lying over the spot where the button sits?
   const ok = el => el && el !== nav && !nav.contains(el) && !el.contains(nav) && el !== fl && !fl.contains(el) && el.tagName !== 'CANVAS' && el.tagName !== 'VIDEO';
   // Looking at every element of the page for this took 11 to 44 ms twice a second, a hitch in every movement (2026-12-29). Now nine points
   // of the button are asked what lies there: a box of 80 by 30 always covers one of them. Boxes that let a touch through (messages) do
@@ -119,7 +118,7 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
     if (!r || r.width < 2) return false;
     const pad = 4, L = r.left - pad, R = r.right + pad, T = r.top - pad, B = r.bottom + pad, W = innerWidth, H = innerHeight, S = new Set(thin);
     const over = el => {
-      if (!ok(el)) return false;
+      if (!ok(el) || el.contains(btn)) return false;
       const cs = getComputedStyle(el);
       if (cs.position !== 'fixed' && cs.position !== 'absolute' && cs.position !== 'sticky') return false;
       if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.1) return false;
@@ -133,23 +132,36 @@ body:has(#simnavfl.on) aside .tabs{padding-right:52px!important}}
     for (const el of S) if (el.isConnected && over(el)) return true;
     return false;
   };
-  const flRect = () => { if (fl.classList.contains('on')) return fl.getBoundingClientRect(); const w = innerWidth <= 600 ? 44 : 120; return { left: innerWidth - 8 - w, right: innerWidth - 8, top: 8, bottom: 44, width: w }; };
+  // Always on screen (Alex, 2026-12-30: "simulator main menu button disappears sometimes"): when a pop-up or panel lies over the button in
+  // the header, or it is scrolled away, the floating one shows instead, in the first corner where it hides no button, search box or title.
+  const spots = () => { const w = fl.offsetWidth || 120, h = fl.offsetHeight || 34, W = document.documentElement.clientWidth, H = innerHeight, r = W - 8 - w, m = (W - w) / 2, b = H - h - 8;
+    return [[r, 8], [8, 8], [m, 8], [8, b], [r, b], [m, b], [8, H * .3], [r, H * .3], [8, H * .55], [r, H * .55]].map(([x, y]) => [Math.max(4, Math.round(x)), Math.max(4, Math.round(y)), w, h]); };
+  const cost = ([x, y, w, h]) => { let c = 0; const seen = new Set();
+    for (const dx of [2, w / 2, w - 2]) for (const dy of [2, h / 2, h - 2]) { const el = document.elementsFromPoint(x + dx, y + dy).find(e => e !== fl && !fl.contains(e) && !nav.contains(e)); if (!el || seen.has(el)) continue; seen.add(el);
+      if (el.closest('button,a,input,select,textarea,summary,[role=button],[role=tab]')) c += 10; else if (el.tagName === 'CANVAS' || el === document.body || el === document.documentElement) continue; else c += [...el.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim()) ? 3 : .5; }
+    // names and numbers drawn over the 3D view let taps through, so elementsFromPoint does not see them
+    for (const e of document.querySelectorAll('#vit,#hud>*,#chip,#look,#clock,#ttl,#mon,#legend,#labels>*,.lbl')) { const q = e.getBoundingClientRect(); if (q.width && q.left < x + w && q.right > x && q.top < y + h && q.bottom > y) { c += 3; if (c > 40) break; } }
+    return c; };
+  let at0 = 0;
+  const put = () => { const L = spots(), now = cost(L[at0] || L[0]); if (now >= 3 || at0) { let best = 0, bc = 1e9; L.forEach((p, i) => { const c = cost(p) + i * .1; if (c < bc) { bc = c; best = i; } }); if (at0 !== best && bc < now - .4) at0 = best; }
+    const [x, y] = L[at0]; fl.style.left = x + 'px'; fl.style.top = y + 'px'; fl.style.right = 'auto'; fl.classList.toggle('tr', at0 === 0); };
   const check = () => {
     if (nav.classList.contains('float')) { fl.classList.add('on'); return; }
     if (nav.classList.contains('on')) { nav.classList.remove('cov'); fl.classList.remove('on'); return; }
-    const hid = covered(btn.getBoundingClientRect());
+    const seen = shown(), hid = seen && covered(btn.getBoundingClientRect());
     nav.classList.toggle('cov', hid);
-    if (hid) { fl.classList.remove('on'); return; }
-    fl.classList.toggle('on', !shown() && !covered(flRect()));
+    if (seen && !hid) { fl.classList.remove('on'); at0 = 0; return; }
+    fl.classList.add('on'); put();
   };
   fl.onclick = e => {
     e.stopPropagation();
     if (nav.classList.contains('float') && nav.classList.contains('on')) { close(); return; }
-    nav.classList.add('float', 'on'); document.body.appendChild(nav); btn.setAttribute('aria-expanded', true); soApply(); check();
+    const r = fl.getBoundingClientRect(), down = r.top < innerHeight / 2, lf = Math.max(8, Math.min(innerWidth - 262, r.right - 250));
+    home.css = nav.style.cssText; nav.classList.add('float', 'on'); nav.style.left = lf + 'px'; nav.style.right = 'auto'; nav.style.top = (down ? r.bottom + 6 : 8) + 'px'; document.body.appendChild(nav); btn.setAttribute('aria-expanded', true); soApply(); check();
   };
   const close = () => {
     nav.classList.remove('on'); btn.setAttribute('aria-expanded', false);
-    if (nav.classList.contains('float')) { nav.classList.remove('float'); home.parent.insertBefore(nav, home.next && home.next.parentNode === home.parent ? home.next : null); }
+    if (nav.classList.contains('float')) { nav.classList.remove('float'); nav.style.cssText = home.css || ''; home.parent.insertBefore(nav, home.next && home.next.parentNode === home.parent ? home.next : null); }
     check();
   };
   // the open menu always fits the screen and scrolls to its last entry (phones: it opens above every panel and sheet,

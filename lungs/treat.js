@@ -2,11 +2,11 @@
 // Easy: hints for the next step, the patient does not get worse. Medium: no hints, the patient slowly worsens
 // until you act, 8-minute limit. Extreme: faster decline, surprise complications (tube problems, pneumothorax,
 // plugs, oxygen failure, vomiting) and harmful choices count against you.
-import {WHY7} from './cases7.js?v=880';
-import {Sx, onVent, estPplat} from './phys.js?v=880';
-import {VS} from './path.js?v=872';
-import {TX, ramp} from './tx.js?v=880';
-import {CASES, VENT_ACTIONS} from './cases.js?v=880';
+import {WHY7} from './cases7.js?v=906';
+import {Sx, onVent, estPplat} from './phys.js?v=906';
+import {VS} from './path.js?v=905';
+import {TX, ramp} from './tx.js?v=906';
+import {CASES, VENT_ACTIONS} from './cases.js?v=906';
 
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -140,8 +140,20 @@ export function initTreat(app) {
 }
 
 let lvlSel = 'easy';
+// right = a key step of this case; harmful, or without effect on this patient = wrong; the rest is allowed but not what the case turns on
+export function verdict(id, r) {
+  const keys = APP.case?.key || []; if (!r || r.kind === 'pending') return '';
+  return r.kind === 'bad' ? 'bad' : keys.includes(id) || T?.ev?.e.fix.includes(id) ? 'ok' : r.kind === 'mid' ? 'no' : 'mid';
+}
+// the answer to a treatment, shown in the Treat menu while a patient is being treated (false = not treating, show it the usual way)
+export function treatSay(html, kind, id) {
+  const box = $('#trres'); if (!T || T.over || !box || !pane.getClientRects().length) return false;
+  const v = id ? verdict(id, {kind}) : kind === 'bad' ? 'bad' : 'info';
+  box.innerHTML = TK.res(v, id ? esc(nameOf(id)) : kind === 'bad' ? '⚠ Careful' : 'What happened', html, v === 'ok' && WHY[id] ? `<p>${esc(WHY[id])}</p>` : '', v === 'mid' ? {tag:'Allowed, but not a key step here'} : v === 'no' ? {tag:'Does not help this patient now'} : {});
+  return true;
+}
 function menu() {
-  T = null; pane.innerHTML = '';
+  T = null; pane.innerHTML = ''; TK.unset();
   pane.append(h('h2', {}, '🎯 Treat the patient'));
   pane.append(h('p', {class:'small'}, 'Pick a case and a level. The physiology keeps running: every choice changes the lungs, the monitor and the blood gas. Use the buttons here, the Ventilator tab and the Cases tab.'));
   const sel = {value:APP.case?.key?.length ? APP.case.id : CASES.find(c => (c.key || []).length).id};
@@ -163,19 +175,20 @@ function start(id, lvl) {
   APP.loadCase(id);
   const c = APP.case;
   T = {id, lvl, c, t:0, done:new Set(), harms:[], log:[], stableT:0, ev:null, evT:lvl === 'extreme' ? 60 + Math.random() * 50 : 1e9, evCount:0, fixedEv:[], over:false, low:0, best:score()};
-  build();
-  pane.scrollTop = 0; if (innerWidth <= 960) pane.scrollIntoView({block:'start', behavior:'smooth'});
+  build(); TK.top(pane);
 }
 
 function build() {
   const c = T.c; pane.innerHTML = '';
-  const head = h('div', {class:'bar'}); head.append(h('b', {}, esc(c.t)), h('span', {class:'small', id:'trlvl', style:'margin-left:auto'}, T.lvl.toUpperCase()));
-  pane.append(head, h('p', {class:'sum'}, esc(c.sum)));
+  const set = h('details', {class:'tkset'}, '<summary></summary>'), sg = h('div', {class:'seg'});
+  for (const k of ['easy', 'medium', 'extreme']) sg.append(h('button', {class:'btn', 'aria-pressed':k === T.lvl, onclick:() => { lvlSel = k; start(c.id, k); }}, k[0].toUpperCase() + k.slice(1)));
+  set.append(sg, h('button', {class:'btn', style:'margin-top:8px', onclick:menu}, 'Choose another patient'));
+  pane.append(set, h('h3', {}, esc(c.t)), h('p', {class:'tkstory'}, esc(c.sum)));
   pane.append(h('div', {id:'trstat', style:'margin:6px 0'}));
-  pane.append(h('div', {id:'trev'}));
+  pane.append(h('div', {class:'small tkv1', id:'trvit'}), h('div', {id:'trev'}), h('div', {id:'trres', style:'display:contents'}));
   if (T.lvl === 'easy') pane.append(h('div', {id:'trhint', class:'tid'}));
   pane.append(h('div', {id:'trtop'}));
-  pane.append(h('h3', {}, 'Your actions'));
+  pane.append(h('h3', {}, 'Treatments'), h('div', {id:'trbar'}));
   const keys = c.key.filter(k => TX[k] || VENT_ACTIONS[k]);
   let ids = Object.keys({...TX, ...VENT_ACTIONS});
   const groups = {};
@@ -189,8 +202,8 @@ function build() {
   const bar = h('div', {class:'bar', style:'margin-top:10px'});
   bar.append(h('button', {class:'btn', onclick:() => giveHint()}, '💡 Hint'), h('button', {class:'btn', onclick:() => $$tab('vent')}, '🫁 Ventilator tab'), h('button', {class:'btn', onclick:() => window.__sim?.showABG?.()}, '🩸 ABG'), h('button', {class:'btn warn', onclick:() => finish(false, 'You stopped the scenario.')}, 'Stop'));
   // Hint and the choices so far (✓ right, ✗ harmful, with the reason) sit above the action list
-  pane.querySelector('#trtop').append(bar, h('div', {class:'small chhead'}, 'Your choices so far (newest first)'), h('div', {id:'trlog', class:'small chlogl'}));
-  draw();
+  pane.querySelector('#trbar').append(bar); pane.append(h('div', {id:'trlog'}));
+  TK.setup(T.lvl); draw();
 }
 const $$tab = p => [...document.querySelectorAll('.tab')].find(t => t.dataset.p === p)?.click();
 
@@ -200,18 +213,19 @@ function onAction(d) {
   if (id.startsWith('knob-')) { log('Ventilator: ' + id.slice(5) + ' changed'); return; }
   const keys = T.c.key;
   let txt = nameOf(id);
+  const v = verdict(id, r);
   if (r.kind === 'bad') { T.harms.push(id); txt = '⚠️ ' + txt; if (T.lvl === 'extreme') { Sx.pat.shunt += 0.03; Sx.mapDrug = (Sx.mapDrug || 0) - 4; } }
   else if (keys.includes(id) && !T.done.has(id)) { T.done.add(id); txt = '✅ ' + txt; }
   else if (T.ev && T.ev.e.fix.includes(id)) txt = '🛠 ' + txt;
   else txt = '• ' + txt;
   // the reason, so the list under Hint reads like a debrief: ✓ why it helps, ✗ why it harms
   const plain = s => String(s || '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-  const why = r.kind === 'bad' ? plain(r.msg) : keys.includes(id) ? (WHY[id] || '') : '';
-  log(txt.replace(/^⚠️ /, '✗ ').replace(/^✅ /, '✓ ') + (why ? ': ' + why : ''));
-  const b = pane.querySelector(`[data-tk="${id}"]`); if (b) { b.classList.toggle('done', r.kind === 'ok'); b.classList.toggle('harm', r.kind === 'bad'); }
+  const why = v === 'bad' || v === 'no' ? plain(r.msg) : keys.includes(id) ? (WHY[id] || '') : '';
+  log(txt.replace(/^⚠️ /, '✕ ').replace(/^✅ /, '✓ ').replace(/^• /, v === 'no' ? '✕ ' : v === 'ok' ? '✓ ' : '• ') + (why ? ': ' + why : ''), v || 'mid');
+  const b = pane.querySelector(`[data-tk="${id}"]`); if (b) { b.classList.toggle('tkok', v === 'ok'); b.classList.toggle('tkbad', v === 'bad' || v === 'no'); b.classList.toggle('tkmid', v === 'mid'); }
   if (T.lvl === 'extreme' && T.harms.length >= 4) finish(false, 'Too many harmful interventions.');
 }
-function log(m) { T.log.push(`${fmtT(T.t)} ${m}`); const l = $('#trlog'); if (l) l.innerHTML = T.log.slice(-12).reverse().map(x => esc(x)).join('<br>'); }
+function log(m, k = 'mid') { T.log.push([k, `${fmtT(T.t)} ${m}`]); const l = $('#trlog'); if (l) l.innerHTML = TK.log(T.log.slice().reverse().map(([k, x]) => [k, esc(x)])); }
 const fmtT = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 
 export function treatTick(dt) {
@@ -226,10 +240,10 @@ export function treatTick(dt) {
   if (T.lvl === 'extreme') {
     if (!T.ev && T.t > T.evT && T.evCount < 2) {
       const opts = Object.entries(EVENTS).filter(([k, e]) => e.when() && !T.fixedEv.includes(k));
-      if (opts.length) { const [k, e] = opts[Math.floor(Math.random() * opts.length)]; e.start(); T.ev = {k, e, t:T.t}; T.evCount++; log('🚨 ' + e.msg); APP.note('<b>Complication:</b> ' + esc(e.msg), 'bad'); }
+      if (opts.length) { const [k, e] = opts[Math.floor(Math.random() * opts.length)]; e.start(); T.ev = {k, e, t:T.t}; T.evCount++; log('🚨 ' + e.msg, 'bad'); APP.note('<b>Complication:</b> ' + esc(e.msg), 'bad'); }
       T.evT = T.t + 70 + Math.random() * 60;
     }
-    if (T.ev && T.t - T.ev.t > 6 && T.ev.e.fixed()) { log('🛠 Complication fixed (' + fmtT(T.t - T.ev.t) + ')'); T.fixedEv.push(T.ev.k); T.ev = null; }
+    if (T.ev && T.t - T.ev.t > 6 && T.ev.e.fixed()) { log('🛠 Complication fixed (' + fmtT(T.t - T.ev.t) + ')', 'ok'); T.fixedEv.push(T.ev.k); T.ev = null; }
   }
   const s = score(); T.best = Math.max(T.best, s);
   if (s < 5) T.low += dt; else T.low = 0;
@@ -249,6 +263,7 @@ function draw() {
   st.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:13px"><span>Stability <b>${Math.round(s)}</b></span><span>Steps ${T.done.size}/${keys.length}</span><span>⏱ ${fmtT(T.t)}${LIMIT[T.lvl] ? ' / ' + fmtT(LIMIT[T.lvl]) : ''}</span></div>
     <div style="height:10px;background:#1a2a33;border-radius:6px;overflow:hidden;margin-top:4px"><div style="height:100%;width:${s}%;background:${col};transition:width .4s"></div></div>
     ${T.stableT > 0 && T.done.size === keys.length ? `<div class="small">Holding stable: ${Math.floor(T.stableT)}/15 s</div>` : ''}`;
+  const vl = $('#trvit'); if (vl) vl.textContent = `HR ${Math.round(Sx.HR)} · MAP ${Math.round(Sx.MAP)} · SpO₂ ${Math.round(Sx.SpO2)}% · RR ${Math.round(Sx.RRtot)}`;
   const ev = $('#trev'); if (ev) ev.innerHTML = T.ev ? `<div class="tid" style="border-color:#e05a4a"><b>🚨 Active problem:</b> ${esc(T.ev.e.msg)}${T.lvl !== 'extreme' ? '' : ' <span class="small">(think DOPE: Displacement, Obstruction, Pneumothorax, Equipment)</span>'}</div>` : '';
   const hint = $('#trhint');
   if (hint && T.lvl === 'easy') { const nx = keys.find(k => !T.done.has(k)); hint.innerHTML = nx ? `<b>Next step:</b> ${esc(nameOf(nx))}<br>${esc(WHY[nx] || '')}` : '<b>All key steps done.</b> Watch the numbers settle.'; }

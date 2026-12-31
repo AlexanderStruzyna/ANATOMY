@@ -87,8 +87,8 @@ function guide(){const r=q('#bvrow');if(!r||r.querySelector('[data-b=more]'))ret
  const set=()=>{const o=get('bv.more')==='1';r.classList.toggle('more',o);b.textContent=o?'Fewer view tools ▴':'More view tools ▾'};
  b.onclick=e=>{e.stopPropagation();put('bv.more',get('bv.more')==='1'?'0':'1');set()};r.appendChild(b);set()}
 /* the result card has its own Before / after: the guide's copy steps aside while that card is open */
-function twice(){const c=q('#fxBan'),h=vis(c)&&!!c.querySelector('[data-a=cmp]');for(const b of document.querySelectorAll('#tourA button'))if(/Before \/ after/.test(b.textContent))b.style.display=h?'none':''}
-function result(){const f=q('#fxBan'),t=q('#tour');
+function twice(){const c=q('.stage #fxBan'),h=vis(c)&&!!c.querySelector('[data-a=cmp]');for(const b of document.querySelectorAll('#tourA button'))if(/Before \/ after/.test(b.textContent))b.style.display=h?'none':''}
+function result(){const f=q('.stage #fxBan'),t=q('#tour');
  /* phone: the Herniation views button sits where the result card opens, so it waits until the card is closed */
  document.body.classList.toggle('tdres',!wide()&&vis(f));
  /* the "Seen from ..." note never hides under the result card: on a phone it steps up above the card */

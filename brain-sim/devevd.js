@@ -29,6 +29,11 @@
     for (const L of F) { const s = new THREE.Shape(); L.forEach((p, i) => i ? s.lineTo(p[0], p[1]) : s.moveTo(p[0], p[1])); h.push(s); } return h; }
   // spongy bone: small red marrow holes in cream bone
   function spongy() { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#ead9b4'; x.fillRect(0, 0, 128, 128); for (let i = 0; i < 90; i++) { const h = n => { const q = Math.sin((i + 1) * n) * 43758.5; return q - Math.floor(q); }; x.fillStyle = i % 3 ? '#a4503f' : '#c98f4e'; x.beginPath(); x.ellipse(h(12.9) * 128, h(78.2) * 128, 3 + h(3.1) * 4, 2 + h(5.7) * 3, h(9) * 3, 0, 7); x.fill(); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
+  // skull and scalp on a cut, in their true thickness, with fluid behind them
+  function wall(M, g) { const N = 110, a0 = -1.95, ring = o => [...Array(N + 1)].map((q, i) => g.hp(a0 - 2 * a0 * i / N, o));
+      const R = [-.02, .13, .55, .72, 1.0].map(ring), shape = Q => { const h = new THREE.Shape(); Q.forEach((p, i) => i ? h.lineTo(p.x, p.y) : h.moveTo(p.x, p.y)); return new THREE.ShapeGeometry(h); };
+      const w = M(shape(R[0]), 0x2a5f8c, {basic: 1, m: {depthTest: true, side: THREE.DoubleSide}}, 5); w.position.z = g.z - .06;
+      [[0, 1, 0xefe2c4], [1, 2, 0xffffff], [2, 3, 0xefe2c4], [3, 4, 0xc98a78]].forEach(([a, b, col], i) => { const m = M(shape(R[a].concat(R[b].slice().reverse())), col, {basic: 1, m: {opacity: 1, side: THREE.DoubleSide}}, 1330 + i); m.position.z = g.z; if (i === 1) { m.material.map = spongy(); const q = m.geometry.attributes, u = q.uv; for (let j = 0; j < u.count; j++) u.setXY(j, q.position.getX(j) / 3, q.position.getY(j) / 3); } }); }
   function rig(K, st) {
     const g = geo(), FX = K.FX, at = {}; const M = (geom, col, o = {}, ord = 1350) => { const m = new THREE.Mesh(geom, new THREE[o.basic ? 'MeshBasicMaterial' : 'MeshPhysicalMaterial'](Object.assign({color: col, transparent: true, depthTest: false, depthWrite: false}, o.basic ? {} : {roughness: .3, clearcoat: .6}, o.m))); m.renderOrder = ord; m.frustumCulled = false; m.userData.look = 'none'; FX.add(m); return m; };
     const cyl = (r, n = 18) => new THREE.CylinderGeometry(r, r, 1, n), span = (m, a, b) => { const d = b.clone().sub(a), L = d.length() || .001; m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(YUP, d.multiplyScalar(1 / L)); m.scale.set(1, L, 1); };
@@ -50,10 +55,7 @@
     const cock = M(new THREE.CylinderGeometry(.42, .42, .4, 20), 0xdde6ec, {}, 1367), arm = M(new THREE.BoxGeometry(.3, 1.3, .3), 0x35b36d, {}, 1368), bub = [...Array(6)].map(() => M(new THREE.SphereGeometry(.13, 10, 8), 0xffffff, {}, 1369)); cock.rotation.x = Math.PI / 2; cock.position.copy(stopP); arm.position.copy(stopP); const tr = M(new THREE.BoxGeometry(1.2, .6, .5), 0x5a7fb4, {m: {opacity: .85}}, 1366); tr.position.copy(stopP).add(v3(1.05, 0, 0));
     const sysP = [B0, B1, kr, conn, pole, ruler, ...tick, zl, ear, ch, riser, down, bag, bagf, cock, arm, tr, ...bub]; if (!sysOn) sysP.forEach(o => { o.visible = false; });
     // on a cut: the skull and scalp in their true thickness, and the CSF that fills every gap (the ventricles would be black holes)
-    if (/cor|tip|entry/.test(st.view)) { const N = 110, a0 = -1.95, ring = o => [...Array(N + 1)].map((q, i) => g.hp(a0 - 2 * a0 * i / N, o));
-      const R = [-.02, .13, .55, .72, 1.0].map(ring), shape = Q => { const h = new THREE.Shape(); Q.forEach((p, i) => i ? h.lineTo(p.x, p.y) : h.moveTo(p.x, p.y)); return new THREE.ShapeGeometry(h); };
-      const w = M(shape(R[0]), 0x2a5f8c, {basic: 1, m: {depthTest: true, side: THREE.DoubleSide}}, 5); w.position.z = g.z - .06;
-      [[0, 1, 0xefe2c4], [1, 2, 0xffffff], [2, 3, 0xefe2c4], [3, 4, 0xc98a78]].forEach(([a, b, col], i) => { const m = M(shape(R[a].concat(R[b].slice().reverse())), col, {basic: 1, m: {opacity: 1, side: THREE.DoubleSide}}, 1330 + i); m.position.z = g.z; if (i === 1) { m.material.map = spongy(); const q = m.geometry.attributes, u = q.uv; for (let j = 0; j < u.count; j++) u.setXY(j, q.position.getX(j) / 3, q.position.getY(j) / 3); } }); }
+    if (/cor|tip|entry/.test(st.view)) wall(M, g);
     let airP = null, vc = null, wm = null, vsig = ''; if (/cor|tip|entry/.test(st.view)) { vc = M(new THREE.BufferGeometry(), 0x3f86bd, {basic: 1, m: {opacity: 1, side: THREE.DoubleSide}}, 1336); vc.position.z = g.z + .01; wm = M(vc.geometry, 0xe0b2ba, {basic: 1, m: {opacity: 1, side: THREE.DoubleSide}}, 1335); wm.position.z = g.z + .01;
       airP = [-1, 1].map(q => { const m = M(new THREE.CircleGeometry(1, 28), 0x05070a, {basic: 1, m: {opacity: 1}}, 1337); m.position.set(q * (Math.abs(g.tip.x) + .1), g.tip.y + .75, g.z + .02); return m; });
       for (const x of [-.24, .24]) { const e = M(new THREE.CircleGeometry(1, 24), 0xe0b2ba, {basic: 1, m: {opacity: 1}}, 1334); e.scale.set(.17, .3, 1); e.position.set(x, g.tip.y + .22, g.z + .01); } }
@@ -326,6 +328,7 @@
         li: ['Call the team if the ICP rises, a headache starts or the patient gets sleepier.'], warn: 'Do not flush it and do not lower the chamber just to see it drip.',
         lb: {mon: 'Calm pressure', chamber: 'Stay at the ordered height'}, l3: {chamber: ['Stay at the ordered height', '', {good: 1}]}, say: [[9, 'The drain is ready if the pressure rises']]}]},
   ];
+  window.DEVWALK.HEAD = {geo, ventCut, wall};
   window.DEVWALK.add('evd', {i: '🚰', n: 'External ventricular drain (EVD)', norm, rig, views, mass, nums, s0, side: -1, ins, probs, src: [
     ['External ventricular drainage: a practical guide (entry point, aim, tunnel, problems), 2023', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9955739/'],
     ['Neurocritical Care Society: insertion and management of external ventricular drains, 2016', 'https://www.neurocriticalcare.org/Portals/0/Docs/Resources/EVD_FINAL.pdf'],
