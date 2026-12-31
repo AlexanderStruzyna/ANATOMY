@@ -298,18 +298,50 @@
     c.save(); c.translate(500, 206 + dy); for (const [y, col, w] of [[0, '#d9a07c', 74], [-24, '#e5b08d', 66]]) { c.beginPath(); c.roundRect(-w, y, w * 2, 26, 13); c.fillStyle = col; c.fill(); for (let i = 0; i < 4; i++) { c.beginPath(); c.roundRect(w - 26, y + 1 + i * 6, 40, 6.5, 3); c.fill(); } } for (const q of [-1, 1]) { c.beginPath(); c.moveTo(q * 6, -20); c.lineTo(q * 48, -24); c.lineTo(q * 120, -250); c.lineTo(q * 66, -250); c.closePath(); c.fillStyle = q < 0 ? '#e0a985' : '#e8b692'; c.fill(); } c.restore();
     if (d > .3) G.flow(10, 4, u => [560 + u * 380, 380 - u * 220], .9, (x, y, i) => G.rbc(x, y, 10, i));
     G.text(140, 90, '100–120 / min', {fs: 22, w: 800, col: '#ffd34a', al: 'left'}); G.text(140, 124, '5–6 cm deep, full recoil', {fs: 17, al: 'left'});
+    if (G.lab) { G.text(200, 172, 'Hands off: no blood flow to brain or heart', {fs: 14.5, col: '#ffb04a', w: 700, box: [30, 152, 370, 198], top: 1}); G.text(200, 226, 'Good compressions: about a quarter to a third of normal output', {fs: 14.5, col: '#5fe08a', w: 700, box: [30, 204, 370, 256], top: 1}); }
     if (G.lab) G.title(p.title || 'Compressions squeeze the heart between sternum and spine and push blood to the brain and heart');
   };
   // any other drug: molecules reach their target and the effect bar rises
+  // what the drug's target is and what changes, for treatments without a picture of their own: [name pattern, cell, before, with the drug, gauge, 1 = gauge rises]
+  const GEN = [
+    [/metformin/i, 'Liver cell', 'The liver releases glucose even when blood glucose is already high', 'The liver makes less glucose. On its own this does not cause low glucose', 'Glucose made by the liver'],
+    [/sglt2/i, 'Kidney tubule cell', 'SGLT2 carries filtered glucose and sodium back into the blood', 'Glucose and sodium leave in the urine, and the pressure inside the filter falls', 'Pressure in the filter'],
+    [/sulfonylurea|glipizide|glimepiride/i, 'Beta cell of the pancreas', 'Potassium channel open: little insulin is released', 'Channel closed: insulin is released whatever the glucose is, so low glucose can happen', 'Insulin release', 1],
+    [/glp-?1/i, 'Beta cell and appetite center', 'Hunger returns soon after meals and the stomach empties fast', 'Full for longer, and insulin is released only while glucose is high', 'Appetite'],
+    [/fenofibrate|omega|triglyceride/i, 'Liver cell', 'The liver ships out particles full of triglyceride', 'More fat is burned and fewer particles are shipped out', 'Triglycerides in the blood'],
+    [/burosumab|fgf23/i, 'Kidney tubule cell', 'FGF23 from the tumor makes the kidney waste phosphate', 'The antibody catches FGF23: the kidney keeps phosphate again', 'Phosphate lost in the urine'],
+    [/iodine|sski|lugol/i, 'Thyroid cell', 'The gland keeps releasing its stored hormone', 'A large iodine load blocks release within hours. Given after the thionamide, so it is not built into new hormone', 'Hormone release'],
+    [/vegf/i, 'Cell of a retinal vessel', 'VEGF makes fragile new vessels grow and leak', 'VEGF is caught: the vessels stop leaking and shrink back', 'Leak into the retina'],
+    [/g-csf|filgrastim/i, 'Marrow cell that becomes a neutrophil', 'Few neutrophils leave the marrow', 'The cells divide and mature faster: the count recovers sooner', 'Neutrophils', 1],
+    [/luspatercept|erythropoietin/i, 'Marrow cell that becomes a red cell', 'Many of these cells die before they mature', 'More of them mature into red cells: fewer transfusions', 'Hemoglobin', 1],
+    [/aspirin/i, 'Platelet', 'COX-1 makes thromboxane and platelets clump', 'COX-1 is blocked for the whole life of the platelet', 'Thromboxane'],
+    [/benzodiazepine/i, 'Nerve cell', 'Without alcohol the GABA brake is weak: tremor, fast pulse, seizures', 'The GABA-A channel opens more often: the brake is back', 'Excitability of the nerves'],
+    [/inflammation/i, 'Liver cell', 'IL-6 raises hepcidin, and iron stays locked in its stores', 'Less IL-6, less hepcidin: iron reaches the marrow again', 'Hepcidin'],
+    [/offload|reposition/i, 'Skin cell over a bone', 'Pressure above the pressure in the capillaries: no blood reaches the skin', 'Pressure taken off: blood flow returns before the skin dies', 'Pressure on the skin'],
+    [/lactulose/i, 'Lining of the colon', 'Gut bacteria make ammonia and it is absorbed', 'Acid stool holds ammonia as ammonium and carries it out', 'Ammonia in the blood'],
+    [/neostigmine/i, 'Muscle cell of the colon', 'Too little acetylcholine: the colon lies still and swells', 'Acetylcholine lasts longer and the colon contracts. The heart can slow: atropine at the bedside', 'Movement of the colon', 1],
+    [/sedation and position/i, 'Muscle of the abdominal wall', 'A tense wall and a raised head squeeze the abdomen', 'Relaxed wall and a flatter position: more room, lower pressure', 'Pressure in the abdomen'],
+    [/loperamide/i, 'Muscle cell of the gut', 'Contents rush through with no time to be absorbed', 'Opioid receptors in the gut wall slow the passage. The drug does not reach the brain', 'Stool output'],
+    [/metoclopramide/i, 'Muscle cell of the stomach', 'Dopamine holds the stomach still', 'Dopamine receptor blocked: the stomach empties. Long use can cause movement disorders', 'Stomach emptying', 1],
+    [/urso/i, 'Bile duct cell', 'Harsh bile acids injure the duct cells', 'A gentler bile acid dilutes them and more bile flows', 'Bile flow', 1],
+    [/teduglutide|glp-2/i, 'Lining cell of the gut', 'Short villi: little surface to absorb with', 'The villi grow taller: more fluid and food are absorbed', 'Absorbing surface', 1],
+    [/antitrypsin/i, 'Wall of an air sac', 'Elastase from neutrophils cuts the wall unopposed', 'Elastase is caught before it cuts', 'Elastase activity'],
+    [/dantrolene/i, 'Muscle cell', 'A calcium channel is stuck open: the muscle stiffens, burns fuel and heats up', 'Dantrolene closes the channel: the muscle relaxes and heat production falls', 'Calcium in the muscle cell'],
+    [/mirabegron|vibegron|beta-3/i, 'Muscle cell of the bladder', 'The bladder squeezes while it is still filling', 'The beta-3 receptor relaxes it: it holds more before the urge comes', 'Urgency'],
+    [/amitriptyline/i, 'Pain nerve from the bladder', 'Pain signals pass to the brain unchecked', 'More norepinephrine and serotonin at the brake in the spinal cord: fewer signals pass', 'Pain signals'],
+    [/finerenone/i, 'Kidney cell', 'Aldosterone drives inflammation and scarring', 'Its receptor is blocked: less scarring. Potassium can rise', 'Scarring signal']];
   A.tx_generic = (G, p) => {
     G.bg('#141a22', '#06090d');
-    const f = G.k(1, 6.5), c = G.ctx, Y = 372, RX = 205, RY = 150, col = p.col || '#ffd34a'; G.tube(0, 1000, 150, 34, {wall: '#b5555f', lum: '#3a1218', wt: 9}); G.flow(16, 2, u => [u * 1000, 150 + Math.sin(u * 30) * 16], .08, (x, y, i) => G.rbc(x, y, 11, i)); G.flow(8, 6, u => [500 + u * 500, 150 + Math.cos(u * 22) * 18], .08, (x, y, i) => G.mol(x, y, 10, col, i));
-    // the same cell twice: its receptors empty, and with the drug docked and the signal running inside
-    [[250, 0], [750, f]].forEach(([X, v]) => { G.cell(X, Y, RX, RY, {fill: p.cell || '#c0958a', edge: '#6a3a3a', org: 6, seed: 5, wob: .03}); if (v) G.flow(6, 5, u => [X - 150 + (u * 37 % 1) * 300, 185 + u * 50], .25, (x, y, i) => G.mol(x, y, 10, col, i));
+    const f = G.k(1, 6.5), c = G.ctx, Y = 352, RX = 195, RY = 132, col = p.col || '#ffd34a', M = GEN.find(r => r[0].test(p.drug || '')) || [0, '', 'Target free: nothing changes in the cell', 'Drug on its target: the effect builds', 'Effect', 1], up = !!M[5];
+    G.tube(0, 1000, 150, 34, {wall: '#b5555f', lum: '#3a1218', wt: 9}); G.flow(16, 2, u => [u * 1000, 150 + Math.sin(u * 30) * 16], .08, (x, y, i) => G.rbc(x, y, 11, i)); G.flow(8, 6, u => [500 + u * 500, 150 + Math.cos(u * 22) * 18], .08, (x, y, i) => G.mol(x, y, 10, col, i));
+    // the same cell twice: its target free, and with the drug on it and the named gauge moving
+    [[240, 0], [740, f]].forEach(([X, v]) => { G.cell(X, Y, RX, RY, {fill: p.cell || '#c0958a', edge: '#6a3a3a', org: 6, seed: 5, wob: .03}); if (v) G.flow(6, 5, u => [X - 150 + (u * 37 % 1) * 300, 185 + u * 40], .25, (x, y, i) => G.mol(x, y, 10, col, i));
       for (let i = 0; i < 5; i++) { const a = -2.3 + i * .38, on = Math.max(0, Math.min(1, v * 6 - i)); G.recep(X + Math.cos(a) * (RX + 2), Y + Math.sin(a) * (RY + 2), Math.atan2(Math.sin(a) / RY, Math.cos(a) / RX), on, '#8fa8e8', on > .5 ? col : null); if (on > .9) for (let k = 0; k < 2; k++) { const u = (G.t * .3 + i * .19 + k * .5) % 1; G.dot(X + Math.cos(a) * (RX - 24) * (1 - u * .7), Y + Math.sin(a) * (RY - 22) * (1 - u * .7), 6, '#5fe08a', 6, 1 - u * .6); } }
-      G.bar(X + RX + 14, Y - 70, 22, 140, v, '#5fe08a', 'Effect'); });
-    c.save(); c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 2; c.setLineDash([6, 8]); c.beginPath(); c.moveTo(500, 190); c.lineTo(500, 560); c.stroke(); c.restore();
-    if (G.lab) { G.text(250, 92, 'Before', {fs: 18, col: '#ffb04a', w: 800}); G.text(750, 92, 'With ' + (p.drug ? (/^[A-Z][a-z]/.test(p.drug) ? p.drug.charAt(0).toLowerCase() + p.drug.slice(1) : p.drug) : 'the drug'), {fs: 18, col: '#5fe08a', w: 800, box: [520, 70, 980, 116], top: 1}); G.text(250, 548, 'Target free: nothing changes in the cell', {fs: 14.5, col: '#ffb04a', w: 700}); G.text(750, 548, 'Drug on its target: the effect builds', {fs: 14.5, col: '#5fe08a', w: 700}); G.title(p.title || (p.drug || 'The drug') + ' reaches its target'); if (p.sub) G.text(500, 584, p.sub, {fs: 14, col: '#b9c8d4'}); }
+      G.bar(X + RX + 22, Y - 80, 24, 150, up ? .15 + .75 * v : .9 - .72 * v, v > .5 ? '#5fe08a' : '#ffb04a', ''); });
+    c.save(); c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 2; c.setLineDash([6, 8]); c.beginPath(); c.moveTo(500, 190); c.lineTo(500, 585); c.stroke(); c.restore();
+    if (G.lab) { G.text(240, 92, 'Before', {fs: 18, col: '#ffb04a', w: 800}); G.text(740, 92, 'With ' + (p.drug && p.drug.length < 40 && !/,/.test(p.drug) ? (/^[A-Z][a-z]/.test(p.drug) ? p.drug.charAt(0).toLowerCase() + p.drug.slice(1) : p.drug) : 'the treatment'), {fs: 18, col: '#5fe08a', w: 800, box: [520, 70, 980, 116], top: 1});
+      [240, 740].forEach((X, i) => { if (M[1]) G.text(X, Y + 84, M[1], {fs: 14, col: '#2a1410', w: 800, box: [X - 130, Y + 66, X + 130, Y + 104], top: 1}); G.text(X + RX + 34, Y + 94, M[4], {fs: 12.5, col: '#cfe0ec', box: [X + RX - 20, Y + 76, X + RX + 88, Y + 130], top: 1}); G.text(X, 540, M[2 + i], {fs: 14.5, col: i ? '#5fe08a' : '#ffb04a', w: 700, box: [X - 232, 506, X + 232, 590], top: 1}); });
+      G.title(p.title || (p.drug || 'The drug') + ' reaches its target'); }
   };
   // baroreflex and chemoreflex: the sensor on the carotid artery, the brainstem, and the nerves out to heart, vessels, kidney and lungs (shared by every simulator)
   A.reflex = (G, p) => {
