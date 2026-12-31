@@ -260,14 +260,14 @@ const css=document.createElement('style');css.textContent=`
 #devsec .dl button:hover,#devsec .dl button.on{border-color:#1fb6d6;background:#16303c}#devsec .dl button>span:nth-of-type(1){flex:1}#devsec .dl button i{font-style:normal;flex:none;width:20px;text-align:center}#devsec .dl button small{display:block;color:#8fa9b7;font-size:11.5px;margin-top:1px}
 #devsec .d3{flex:none;margin-left:3px;font-size:10px;color:#7fe0ff;border:1px solid #2d6378;border-radius:6px;padding:0 4px;align-self:center}`;document.head.appendChild(css);
 const C=document.createElement('div');C.id='devc';(document.querySelector('.stage')||document.body).appendChild(C);
-function card(id){const d=BYID[id];if(!d)return;ST.cur=id;const i=D.indexOf(d);const on=ST.shown===id;
+function card(id){const d=BYID[id];if(!d)return;if(window.DEVWALK&&window.DEVWALK.has(id)&&window.DEVWALK.open(id))return;/* devices with their own step by step pages (devwalk.js) */ST.cur=id;const i=D.indexOf(d);const on=ST.shown===id;
  C.innerHTML=`<div class="dh"><span style="font-size:17px">${d.i}</span><b>${e$(d.n)}</b><button data-a="prev" title="Previous device" aria-label="Previous device">◀</button><button data-a="next" title="Next device" aria-label="Next device">▶</button><button data-a="x" title="Close" aria-label="Close">✕</button></div>
  <div class="db"><p class="tl">${e$(d.t)}</p><div class="acts">${hasCut(d.id)?`<button data-a="cut" class="cut">▶ Watch the cutaway</button>`:''}${window.__cut&&window.__cut.has(d.id)?`<button data-a="cut3" class="cut">🔍 Insertion cutaway (3D)</button>`:''}${window.EVDREAL&&/^(evd|ld|sdd|icp)$/.test(d.id)?`<button data-a="drain" class="cut">🔧 Problems and fixes</button>`:''}${d.d3?`<button data-a="show" class="${on?'on':'go'}">${on?'✓ On the model · Hide':'👁 Show on model'}</button>`:`<span class="no3d">${d.id==='ld'||d.id==='vns'||d.id==='sjv'?'Sits outside the head (spine or neck), so it is not on the brain model.':'Shown inside the aneurysm or stroke cases (Cases tab).'}</span>`}</div>
  ${d.s.map(([k,v])=>`<span class="k">${e$(k)}</span><p>${e$(v)}</p>`).join('')}
  <div class="hint">Device ${i+1} of ${D.length}. Learning summary: always follow local protocols and the maker's instructions. Drag the top bar to move; drag the corner (top edge on a phone) to resize.</div></div>`;
  C.style.display='block';C.scrollTop=0;ST.open=true;document.querySelectorAll('#devsec .dl button').forEach(b=>b.classList.toggle('on',b.dataset.dv===id))}
 C.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a;const i=D.findIndex(d=>d.id===ST.cur);
- if(a==='x')close();else if(a==='prev'||a==='next'){const n=D[(i+(a==='next'?1:D.length-1))%D.length];if(ST.shown&&n.d3)showModel(n.id);else if(ST.shown)hideModel();card(n.id)}
+ if(a==='x')close();else if(a==='prev'||a==='next'){const n=D[(i+(a==='next'?1:D.length-1))%D.length];if(window.DEVWALK&&window.DEVWALK.has(n.id)){card(n.id);return}if(ST.shown&&n.d3)showModel(n.id);else if(ST.shown)hideModel();card(n.id)}
  else if(a==='cut'){openCut(ST.cur)}
  else if(a==='cut3'){window.__cut&&window.__cut.open(ST.cur)}
  else if(a==='drain'){window.EVDREAL&&window.EVDREAL.open(ST.cur==='evd'?'fix':'oth')}
@@ -289,7 +289,7 @@ if(pe){const sec=document.createElement('details');sec.id='devsec';
    h+=`<div class="dg">${e$(gn)}</div><div class="dl">`+it.map(d=>`<button type="button" data-dv="${d.id}" class="${ST.cur===d.id&&ST.open?'on':''}"><i>${d.i}</i><span>${e$(d.n)}<small>${e$(d.t)}</small></span><span class="d3" title="Animated cutaway">▶</span>${d.d3?'<span class="d3" title="Can be shown on the 3D model">3D</span>':''}</button>`).join('')+'</div>'}
   sec.querySelector('.dlw').innerHTML=h||'<p class="note">Nothing matches.</p>'};
  sec.querySelector('.dq').oninput=list;list();
- sec.addEventListener('click',ev=>{const b=ev.target.closest('.dl button');if(!b)return;const id=b.dataset.dv;if(BYID[id].d3)showModel(id);else hideModel();card(id);if(BYID[id].d3)toStage()});
+ sec.addEventListener('click',ev=>{const b=ev.target.closest('.dl button');if(!b)return;const id=b.dataset.dv;if(window.DEVWALK&&window.DEVWALK.has(id)&&window.DEVWALK.open(id)){toStage();return}if(BYID[id].d3)showModel(id);else hideModel();card(id);if(BYID[id].d3)toStage()});
  const anchor=[...pe.querySelectorAll('h2')].find(h=>/Show and hide/.test(h.textContent))||[...pe.querySelectorAll('h2')].find(h=>/Find a structure/.test(h.textContent));
  anchor?pe.insertBefore(sec,anchor):pe.appendChild(sec)}
 /* a new case or a view reset removes the demo device */
