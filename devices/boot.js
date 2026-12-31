@@ -56,6 +56,9 @@
     coude: ['vkit urine urine2', 'Tubes for urine', '🪝', 'Curved-tip catheter (coudé)', 'Gets past an enlarged prostate'],
     cbi: ['vkit urine urine2', 'Tubes for urine', '🔄', 'Three-way catheter with rinsing', 'Washes blood out before it clots'],
     spc: ['vkit urine urine3', 'Tubes for urine', '📍', 'Catheter through the belly wall', 'When the urethra is no way in'],
+    neph: ['vkit urine upurine upneph', 'Tubes for urine', '🫘', 'Kidney tube through the back (nephrostomy)', 'Drains a blocked kidney into a bag'],
+    dj: ['vkit urine upurine updj', 'Tubes for urine', '〰️', 'Stent in the ureter (double J)', 'Keeps the ureter open from inside'],
+    pd: ['vkit urine pdial', 'Dialysis', '💠', 'Catheter for belly dialysis (Tenckhoff)', 'The belly works as the filter'],
     cvc: ['lines', 'Lines into blood vessels', '💉', 'Neck central line', 'Through the large neck vein to just above the heart']
   };
   const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
