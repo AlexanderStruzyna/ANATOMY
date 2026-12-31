@@ -288,6 +288,15 @@ like: comfort | palliative | expected death => At the end of life the same effec
 like: buprenorphine => Buprenorphine lies in the same place but pulls the brake only halfway. The craving and the withdrawal stop, and even a high dose hardly stops the breathing. It holds on so tightly that other opioids find no room. So it is started only when withdrawal has begun, or it pushes the other opioid out and sets off withdrawal at once.
 like: knee-chest | tetralogy | hypercyanotic => In a blue spell of this heart defect, morphine calms the fast, deep breathing that keeps the spell going.
 
+= nak-1~storm | The pump that keeps the cell calm | Sodium (yellow) leaves the heart cell. The pump needs potassium from outside for its next turn.
+see: This protein sits in the wall of a heart cell and works without a break. It carries <b>sodium</b> out of the cell and <b>potassium</b> in. For each turn it needs potassium from the outside. When there is too little of it in his blood, the pump slows down. Sodium stays in the cell, calcium follows, and the cell can fire on its own.
+
+= gabaa-3~storm | A calming medicine at work | Diazepam sits at the side of the gate. More chloride (green) flows in, and the nerve cell becomes quiet.
+see: This is a gate for <b>chloride</b> in the wall of a nerve cell. When chloride (the green balls) flows in, the cell sends fewer signals. In the picture, diazepam sits at the side and lets the gate open more often. Midazolam, the medicine that he gets, belongs to the same family and uses the same place. The brain gives less alarm, and so the nerves and the adrenal glands send less of it to his heart.
+
+= b1ar-4~shield | A heart cell that hears less alarm | A beta blocker holds the receptors. Less calcium (white) comes in.
+see: This block is a piece of a heart cell, cut open. A beta blocker sits on the blue <b>receptors</b>, and the stress messengers find no place. Inside, the yellow messenger cAMP is gone, and less white <b>calcium</b> comes in through the wall. The cell needs less oxygen and fires less often on its own. The picture shows beta-1 receptors. Propranolol also holds the beta-2 receptors, which look much the same.
+
 = mor-2~naloxone | The place naloxone takes | Fentanyl lies in the opioid receptor. Naloxone pushes it out and gives no order.
 see: The violet protein is the <b>opioid receptor</b> on a nerve cell. In the picture, fentanyl lies in its middle and pulls the brake: the cells that order each breath fall silent. Naloxone fits the same place, holds on tighter, and gives no order. It pushes the opioid out, and the breathing comes back within minutes. Naloxone leaves the receptor sooner than many opioids do, so the patient can stop breathing again and must be watched.
 on: naloxone

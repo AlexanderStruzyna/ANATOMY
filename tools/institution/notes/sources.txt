@@ -844,3 +844,22 @@ fascecg17 | Michowitz, telling fascicular tachycardia from blocked branches, 244
 lewis16 | Aksu, the Lewis lead for finding P waves in wide, fast rhythms (Int J Cardiol 2016) | https://pubmed.ncbi.nlm.nih.gov/27694034/
 lewis22 | Yazaki, places of the electrodes for the Lewis lead (Intern Med 2022) | https://pubmed.ncbi.nlm.nih.gov/34744113/
 vtscore16 | Jastrzebski, the ventricular tachycardia score, 786 rhythms (Europace 2016) | https://pubmed.ncbi.nlm.nih.gov/25995387/
+stormabl26 | Catheter ablation or medicine in electrical storm, a meta-analysis of 963 patients (J Cardiovasc Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41361845/
+icdprog12 | MADIT-RIT, longer waiting and a higher limit for the ICD, 1,500 patients (N Engl J Med 2012) | https://pubmed.ncbi.nlm.nih.gov/23131066/
+hfshock08 | Poole, what ICD shocks mean in heart failure, 811 patients (N Engl J Med 2008) | https://pubmed.ncbi.nlm.nih.gov/18768944/
+icdoff26 | Switching off a heart device in heart failure, a review (Curr Heart Fail Rep 2026) | https://pubmed.ncbi.nlm.nih.gov/42593585/
+icdoff14 | Buchhalter, 150 patients who had a heart device switched off (JAMA Intern Med 2014) | https://pubmed.ncbi.nlm.nih.gov/24276835/
+icddrive21 | Driving with an ICD in Denmark, 2,741 patients (2021) | https://pubmed.ncbi.nlm.nih.gov/33954626/
+shockpain06 | How much an ICD shock hurts, 204 patients (2006) | https://pubmed.ncbi.nlm.nih.gov/16868269/
+icdcbt11 | Irvine, talks with a therapist after a new ICD, 193 patients (Psychosom Med 2011) | https://pubmed.ncbi.nlm.nih.gov/21321256/
+atpfast01 | Wathen, pacing for fast ventricular tachycardia (Circulation 2001) | https://pubmed.ncbi.nlm.nih.gov/11502705/
+potcast25 | POTCAST, a higher potassium for people with an ICD, 1,200 patients (N Engl J Med 2025) | https://pubmed.ncbi.nlm.nih.gov/40879429/
+sickday23 | Advice for sick days with loss of fluid, a consensus of 26 clinicians (Am J Kidney Dis 2023) | https://pubmed.ncbi.nlm.nih.gov/36470530/
+icdwrong24 | PRAETORIAN, wrong ICD therapy in 849 patients (2024) | https://pubmed.ncbi.nlm.nih.gov/39624908/
+slowvt12 | A ventricular tachycardia too slow for the ICD on amiodarone, case report (Med Klin Intensivmed 2012) | https://pubmed.ncbi.nlm.nih.gov/23070331/
+sglticd26 | SGLT2 inhibitors and ICD treatments, a meta-analysis (BMC Cardiovasc Disord 2026) | https://pubmed.ncbi.nlm.nih.gov/43173391/
+hf22 | AHA/ACC/HFSA guideline on heart failure 2022 | https://pubmed.ncbi.nlm.nih.gov/35363499/
+coreglab26 | Carvedilol (Coreg) tablets, US label (Waylis), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07c619c6-4a0c-445e-94fa-664a54f68a39
+amiotab25 | Amiodarone (Pacerone) tablets, US label (Upsher-Smith), 2025 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c4ec9b0-13a5-49a8-b57b-b3f64e4316a7
+icdnih26 | National Heart, Lung, and Blood Institute, living with an ICD | https://www.nhlbi.nih.gov/health/defibrillators/living-with
+icdaha26 | American Heart Association, questions after an ICD | https://www.heart.org/-/media/files/professional/quality-improvement/get-with-the-guidelines/get-with-the-guidelines-hf/clinical-tools/clinical-tools/sca-prevention-patient-education-patient-post-icd-sca-faqs-english-ucm309088.doc?la=en
