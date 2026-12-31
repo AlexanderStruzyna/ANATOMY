@@ -38,7 +38,8 @@ const MESH = {};   // name -> {g: Group, m: material}
 function group(k) {
   if (MESH[k]) return MESH[k]; const [pk, re, ti] = GR[k], got = PACK[pk] && PACK[pk].got; if (!got) return null; const m = tissue(ti, {side: k === 'skin' ? THREE.FrontSide : THREE.DoubleSide}), g = new THREE.Group(); g.name = k;
   for (const p of got) if (re.test(p.n)) { const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.BufferAttribute(p.pos, 3)); ge.setIndex(new THREE.BufferAttribute(p.ix, 1)); ge.computeVertexNormals(); ge.setAttribute('aG', new THREE.BufferAttribute(new Float32Array(p.pos.length / 3), 1)); const o = new THREE.Mesh(ge, m); o.name = p.n; g.add(o); }
-  m.userData.k1 = m.userData.c1 && m.userData.c1.clone(); m.userData.k2 = m.userData.c2 && m.userData.c2.clone(); body.add(g); return MESH[k] = {g, m, o: 1};
+  m.userData.k1 = m.userData.c1 && m.userData.c1.clone(); m.userData.k2 = m.userData.c2 && m.userData.c2.clone(); let pre = null; if (k === 'skin') { const pm = new THREE.MeshBasicMaterial({colorWrite: false}); pre = g.children.map(o => { const q = new THREE.Mesh(o.geometry, pm); q.renderOrder = 59; q.userData.pre = 1; return q; }); pre.forEach(q => g.add(q)); }   // half-solid skin: only its front layer shows
+  body.add(g); return MESH[k] = {g, m, o: 1, pre};
 }
 
 // ---------------------------------------------------------------- the view
@@ -86,7 +87,7 @@ const want = v => { const o = {}; for (const w of (v.on || 'skin:.15').split(/\s
 const packsOf = v => [...new Set(Object.keys(want(v)).map(k => { if (!GR[k]) throw new Error('unknown body part ' + k); return GR[k][0]; }))];
 let show = {};
 function look(v) { show = want(v); for (const k in show) group(k); for (const k in MESH) MESH[k].to = show[k] || 0; }
-function fade(dt) { for (const k in MESH) { const m = MESH[k], to = m.to || 0; m.o = Math.abs(m.o - to) < .01 ? to : m.o + (to - m.o) * Math.min(1, dt * 4); m.g.visible = m.o > .012; const tr = m.o < .985, M = m.m; if (M.transparent !== tr) { M.transparent = tr; M.depthWrite = !tr; M.needsUpdate = true; } M.opacity = m.o; for (const c of m.g.children) c.renderOrder = tr ? (k === 'skin' ? 60 : 20) : 0; } }
+function fade(dt) { for (const k in MESH) { const m = MESH[k], to = m.to || 0; m.o = Math.abs(m.o - to) < .01 ? to : m.o + (to - m.o) * Math.min(1, dt * 4); m.g.visible = m.o > .012; const tr = m.o < .985, M = m.m; if (M.transparent !== tr) { M.transparent = tr; M.depthWrite = !tr; M.needsUpdate = true; } M.opacity = m.o; for (const c of m.g.children) if (!c.userData.pre) c.renderOrder = tr ? (k === 'skin' ? 60 : 20) : 0; if (m.pre) m.pre.forEach(c => { c.visible = tr && m.o > .4; }); } }
 const HIL = {lungR: v3(-1.6, 129.7, 8.4), lungL: v3(1.8, 129.9, 8.3)}, BLUE = new THREE.Color('#5b4a63');
 const breath = (rr, t) => { if (!rr) return 0; const u = ((t * rr / 60) % 1 + 1) % 1; return u < .38 ? ez(u / .38) : ez(1 - (u - .38) / .52); };
 function flesh(b, lt) {

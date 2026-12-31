@@ -11,6 +11,7 @@
     trach: ['trach', 'Airway and breathing', '🫁', 'Tracheostomy tube', 'Through the front of the neck straight into the windpipe'],
     cdrain: ['chest', 'Chest', '🩺', 'Chest drain', 'Lets air, blood or fluid out from around the lung'],
     needle: ['chest', 'Chest', '📍', 'Needle decompression', 'Lets trapped air out in seconds when the chest is under pressure'],
+    ngt: ['gut', 'Stomach and bowel', '👃', 'Stomach tube through the nose', 'Food in, or air and fluid out'],
     scv: ['lines lines2', 'Lines into blood vessels', '💉', 'Central line under the collarbone', 'Clean and comfortable, but close to the lung'],
     fem: ['lines lines2', 'Lines into blood vessels', '💉', 'Groin central line', 'Quick in an emergency, for a short time'],
     picc: ['lines lines2', 'Lines into blood vessels', '💪', 'PICC (long line from the arm)', 'For weeks of treatment, at home too'],
