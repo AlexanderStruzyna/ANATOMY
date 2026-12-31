@@ -2,10 +2,10 @@
 // where the tip of the tube lies, which lung gets air, and where air is lost. The lessons open it (institution/live.js, "x:air/<state>").
 // 2. The voice box with its front wall cut away (throat, below): the vocal cords and the lining, healthy or swollen, when no tube lies between them, and
 //    the test with the empty balloon. Names stand left and right of the picture (../names.js).
-import * as C from './core.js?v=872';
-import {VS, LM, devGroups} from './path.js?v=872';
-import {Sx} from './phys.js?v=872';
-import {FLOW} from './flow.js?v=872';
+import * as C from './core.js?v=873';
+import {VS, LM, devGroups} from './path.js?v=873';
+import {Sx} from './phys.js?v=873';
+import {FLOW} from './flow.js?v=873';
 import {names} from '../names.js?v=2';
 const {THREE, S, U} = C, V = (x, y, z) => new THREE.Vector3(x, y, z), GLASS = ['cart_l'], BLUE = 0xbfeaff, AMBER = 0xffb84d;
 let open = null, layer = null, line = null, N = null;
