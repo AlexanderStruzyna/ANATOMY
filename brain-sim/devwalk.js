@@ -36,7 +36,7 @@
       const fs = Math.min(27, Math.round(17 * fk)), wrap = t => { const m = Math.max(12, Math.round(24 / Math.max(1, fk * .82))), o = ['']; for (const w of t.split(' ')) { if ((o[o.length - 1] + ' ' + w).trim().length > m && o[o.length - 1]) o.push(w); else o[o.length - 1] = (o[o.length - 1] + ' ' + w).trim(); } return o; };
       col.forEach(e => { e.w = wrap(e.t); e.h = e.w.length * (fs + 4) + 12; }); col.sort((p, q) => p.a[1] - q.a[1]);
       let y = G.top || 62; for (const e of col) { e.y = Math.max(y, e.a[2] || 0, e.a[1] - e.h / 2 - 14); y = e.y + e.h + 8; }
-      let lim = G.bot || 592; for (let i = col.length - 1; i >= 0; i--) { if (col[i].y + col[i].h > lim) col[i].y = lim - col[i].h; lim = col[i].y - 8; }
+      let lim = Math.min(G.bot || 592, al === 'right' && fk > 1.2 ? 494 : 592); for (let i = col.length - 1; i >= 0; i--) { if (col[i].y + col[i].h > lim) col[i].y = lim - col[i].h; lim = col[i].y - 8; }
       G.later(() => { const c = G.ctx; for (const e of col) { c.save(); c.font = `700 ${fs}px system-ui,sans-serif`; const w = Math.max(...e.w.map(t => c.measureText(t).width)) + 18, bx = al === 'left' ? x - 6 : x - w + 6, ex = al === 'left' ? bx + w : bx, ey = e.y + e.h / 2;
         c.strokeStyle = 'rgba(5,10,14,.75)'; c.lineWidth = 5; for (let q = 0; q < 2; q++) { c.beginPath(); c.moveTo(ex, ey); c.lineTo(e.a[0], e.a[1]); c.stroke(); c.strokeStyle = '#dff3ff'; c.lineWidth = 2; }
         c.fillStyle = '#dff3ff'; c.beginPath(); c.arc(e.a[0], e.a[1], 5, 0, 7); c.fill(); c.fillStyle = 'rgba(8,14,20,.88)'; c.strokeStyle = '#46697d'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(bx, e.y, w, e.h, 8); c.fill(); c.stroke();
