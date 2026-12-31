@@ -585,11 +585,12 @@
   A.tx_vori = (G, p) => {
     G.bg('#141a22', '#06090d'); const c = G.ctx, f = G.k(1.2, 5.5);
     [[250, 0], [750, f]].forEach(([x, u]) => { G.tube(x - 225, x + 225, 168, 40, {wall: '#b5555f', lum: '#3a1218', wt: 7}); G.flow(6, 2 + x, v => [x - 225 + v * 450, 168 + Math.sin(v * 17) * 14], .09, (a, b, i) => G.rbc(a, b, 10, i));
-      const col = G.mix('#8fd06a', '#7a7f78', u), grow = 1 - .35 * u, H = [[[x - 150, 470], [x - 90, 380], [x - 40, 300], [x - 20, 300 - 122 * grow]], [[x - 40, 300], [x + 40, 270], [x + 90, 270 - 92 * grow]], [[x - 90, 380], [x + 30, 400], [x + 130, 360], [x + 170, 360 - 60 * grow]]];
+      const col = G.mix('#8fd06a', '#7a7f78', u), grow = 1 - .35 * u, H = p.sph ? [] : [[[x - 150, 470], [x - 90, 380], [x - 40, 300], [x - 20, 300 - 122 * grow]], [[x - 40, 300], [x + 40, 270], [x + 90, 270 - 92 * grow]], [[x - 90, 380], [x + 30, 400], [x + 130, 360], [x + 170, 360 - 60 * grow]]];
       for (const P of H) { c.save(); c.lineCap = c.lineJoin = 'round'; for (const [w, cl, dash] of [[26, '#2e4a22', 0], [20, col, 0], [26, '#141a22', 1]]) { if (dash && u < .3) continue; c.strokeStyle = cl; c.lineWidth = dash ? 7 : w; c.setLineDash(dash ? [3, 30 - 14 * u] : []); c.globalAlpha = dash ? u : 1; c.beginPath(); P.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); } c.restore(); }
+      if (p.sph) for (const [sx, sy, sr] of [[-120, 300, 46], [20, 360, 58], [130, 280, 40], [-60, 430, 36]]) { c.save(); c.setLineDash(u > .3 ? [10, 4 + 10 * u] : []); c.beginPath(); c.arc(x + sx, sy, sr * (1 - .25 * u), 0, TAU); c.fillStyle = G.mix('#cfe8a0', '#8a8f86', u); c.fill(); c.strokeStyle = '#4a6a2a'; c.lineWidth = 5; c.stroke(); c.restore(); for (let i = 0; i < 9; i++) G.dot(x + sx + Math.cos(i * 2.4) * sr * .5 * (i % 3 + 1) / 3, sy + Math.sin(i * 2.4) * sr * .5 * (i % 3 + 1) / 3, 5, G.mix('#5a8a2a', '#6a6f66', u), 0, 1 - u * .5); }
       if (u > .05) G.flow(8, 6, v => [x - 190 + (v * 5 % 1) * 380, 230 + (v * 3 % 1) * 220], .12, (a, b, i) => G.mol(a, b, 8, '#9aff7a', i));
-      if (G.lab) G.text(x + 110, 470, u > .5 ? 'Membrane full of holes' : 'Threads grow into the vessel', {fs: 14, col: '#cfe0ec', box: [x + 10, 446, x + 230, 500], top: 1}); });
-    two(G, 'Before', 'With voriconazole'); cap2(G, 250, 540, 'Mold threads push through lung tissue into vessels: bleeding and dead lung beyond the block', 0); cap2(G, 750, 540, 'No ergosterol, no sound membrane: the threads stop growing and die back', 1);
+      if (G.lab) G.text(x + 110, 470, u > .5 ? 'Membrane full of holes' : p.l0 || 'Threads grow into the vessel', {fs: 14, col: '#cfe0ec', box: [x + 10, 446, x + 230, 500], top: 1}); });
+    two(G, 'Before', 'With ' + (p.name || 'voriconazole')); cap2(G, 250, 540, p.l || 'Mold threads push through lung tissue into vessels: bleeding and dead lung beyond the block', 0); cap2(G, 750, 540, p.r || 'No ergosterol, no sound membrane: the threads stop growing and die back', 1);
     G.title(p.title || 'Voriconazole stops the mold making ergosterol, so its membrane fails');
   };
   // comfort care: opioid quiets air hunger, a benzodiazepine eases fear; breathing slows and evens out
@@ -665,6 +666,76 @@
       [H, T].forEach((L, j) => L.forEach((t, i) => { const X = j ? 660 : 350, Y = 170 + i * 66, on = hot.test(t); c.fillStyle = on ? 'rgba(255,211,74,.16)' : 'rgba(255,255,255,.06)'; c.strokeStyle = on ? '#ffd34a' : 'rgba(255,255,255,.25)'; c.lineWidth = 2; c.beginPath(); c.roundRect(X, Y, 270, 50, 10); c.fill(); c.stroke(); G.text(X + 135, Y + 25, t, {fs: 15, col: on ? '#ffe9a0' : '#e6eef4', w: on ? 800 : 600}); }));
       G.text(650, 520, 'Marked: the causes most likely in a patient with lung disease', {fs: 14, col: '#ffd34a'}); }
     G.title(p.title || 'Pulse check every 2 minutes; treat the reversible causes (Hs and Ts)');
+  };
+  // a receptor row in the brain with a trace above it and one gauge: used for varenicline and caffeine
+  const rcp = (G, p, q) => { G.bg('#16162a', '#06060c'); const c = G.ctx, f = G.k(1.2, 5.5);
+    [[250, 0], [750, f]].forEach(([x, u]) => { G.screen(x - 190, 112, 300, 96, v => q.wave(v, u), q.wn, '#5fd0ff'); G.bar(x + 150, 112, 30, 150, q.b0 + (q.b1 - q.b0) * u, u > .5 ? '#5fe08a' : '#ff7a6a', q.bn);
+      c.fillStyle = '#c9a8b4'; c.beginPath(); c.roundRect(x - 190, 330, 300, 70, 20); c.fill(); for (let i = 0; i < 5; i++) { const rx = x - 150 + i * 55, on = u * 6 - i > 1; G.recep(rx, 326, -Math.PI / 2, on ? q.o1 : q.o0, '#8fa8e8', on ? q.c1 : q.c0); }
+      if (G.lab) { G.text(x - 40, 232, u > .5 ? q.t1 : q.t0, {fs: 15, col: u > .5 ? '#a8f0c0' : '#ff9a8a', w: 700}); G.text(x - 40, 368, q.where, {fs: 13.5, col: '#3a2030', w: 700}); G.text(x - 40, 432, u > .5 ? q.r1 : q.r0, {fs: 14, col: '#cfe0ec'}); } });
+    two(G, 'Before', q.head); cap2(G, 250, 540, q.l, 0); cap2(G, 750, 540, q.r, 1); G.title(p.title || q.title); };
+  A.tx_quit = (G, p) => rcp(G, p, {wave: (v, u) => { const q = (v * 3 + G.t * .12) % 1; return .12 + .3 * u + (1 - u) * .8 * Math.exp(-q * 7); }, wn: 'Dopamine reward signal', bn: 'Craving', b0: .9, b1: .3, o0: 1, o1: 1, c0: '#ff9a4a', c1: '#7fe0ff', t0: 'A spike with each cigarette, then a crash', t1: 'A steady, modest signal', where: 'Nicotine receptors in the reward center', r0: 'Nicotine switches them fully on', r1: 'Varenicline holds them half on',
+    head: 'With varenicline', l: 'Each cigarette gives a burst of reward. As it fades, craving and irritability drive the next one', r: 'Craving falls, and a cigarette finds the receptors taken, so it gives little reward', title: 'Varenicline half-switches on the nicotine receptor: craving falls and a cigarette gives less reward'});
+  A.tx_caffeine = (G, p) => rcp(G, p, {wave: (v, u) => { const q = (v * 2 + G.t * .08) % 1; return .5 + .4 * Math.sin(v * 60 + G.t * 4) * (u > .5 || q < .55 ? 1 : .04); }, wn: 'Breathing', bn: 'Pauses', b0: .85, b1: .15, o0: 1, o1: 1, c0: '#c9a0ff', c1: '#d8b080', t0: 'Breathing stops for 20 seconds or more', t1: 'Regular breathing', where: 'Breathing center in the brainstem', r0: 'Adenosine damps the breathing center', r1: 'Caffeine keeps adenosine off',
+    head: 'With caffeine', l: 'The immature breathing center falls silent: pauses, then slow heart rate and falling oxygen', r: 'The center answers carbon dioxide again: fewer pauses, less need for the ventilator', title: 'Caffeine blocks adenosine receptors in the brainstem: the breathing center stops falling asleep'});
+  // narrowed windpipe opened: tumor cored out and stented, or a scar ring cut and stretched
+  A.tx_lumen = (G, p) => {
+    G.bg('#142030', '#05090e'); const c = G.ctx, f = G.k(1.2, 5.5), tum = p.kind !== 'scar';
+    [[250, 0], [750, f]].forEach(([x, u]) => { const R = 120, r = 24 + 62 * u;
+      c.beginPath(); c.arc(x, 300, R + 16, 0, TAU); c.fillStyle = '#e8e0d0'; c.fill(); c.beginPath(); c.arc(x, 300, R, 0, TAU); c.fillStyle = tum ? '#d9a0a0' : '#e6d2c8'; c.fill();
+      if (tum) { G.blobPath(x - 22 * (1 - u), 300 + 12 * (1 - u), (R - 6) * (1 - .8 * u), (R - 12) * (1 - .8 * u), 8, .1); c.fillStyle = '#8a4a6a'; c.fill(); }
+      c.beginPath(); c.arc(x + (tum ? 58 * (1 - u) : 0), 300 - (tum ? 40 * (1 - u) : 0), tum ? r * (.7 + .3 * u) : r, 0, TAU); c.fillStyle = '#0a1018'; c.fill();
+      if (u > .6) { c.save(); c.strokeStyle = tum ? '#cfd8e0' : '#ffd34a'; c.lineWidth = tum ? 5 : 3; if (tum) { c.setLineDash([9, 6]); c.beginPath(); c.arc(x, 300, r + 4, 0, TAU); c.stroke(); } else for (let i = 0; i < 3; i++) { const a0 = i / 3 * TAU - .5; c.beginPath(); c.moveTo(x + Math.cos(a0) * r, 300 + Math.sin(a0) * r); c.lineTo(x + Math.cos(a0) * (r + 22), 300 + Math.sin(a0) * (r + 22)); c.stroke(); } c.restore(); }
+      G.flow(Math.round(3 + 9 * u), 4, v => [x + (tum ? 58 * (1 - u) : 0) + Math.cos(v * 40) * r * .5, 300 - (tum ? 40 * (1 - u) : 0) + Math.sin(v * 31) * r * .5], .3, (a, b) => G.dot(a, b, 4, '#bfe6ff', 3, .8));
+      if (G.lab) G.text(x, 470, u > .5 ? 'Air passes freely' : tum ? 'Tumor fills most of the windpipe' : 'A ring of scar leaves a pinhole', {fs: 14, col: '#cfe0ec'}); });
+    if (G.lab) lbl(G, 750 + (tum ? 60 : 78), tum ? 240 : 250, tum ? 'Stent holds it open' : 'Three cuts, then a balloon', 880, 150, G.k(3.2, 4.2));
+    two(G, 'Before', tum ? 'Cored out and stented' : 'Cut and stretched'); cap2(G, 250, 540, 'Windpipe cut across. Half the width means 16 times the resistance: noisy breathing at rest', 0); cap2(G, 750, 540, tum ? 'Relief within minutes. The stent treats the narrowing, not the tumor' : 'The ring opens without tearing the cartilage. Scars can come back', 1);
+    G.title(p.title || (tum ? 'Rigid bronchoscopy cores out the tumor and a stent holds the trachea open' : 'Radial cuts and a balloon open the scar ring without tearing the cartilage'));
+  };
+  // alpha-1 antitrypsin infusions: elastase is caught before it cuts the elastic fibers of the air sac walls
+  A.tx_augment = (G, p) => {
+    G.bg('#141a22', '#06090d'); const c = G.ctx, f = G.k(1.2, 5.5);
+    [[250, 0], [750, f]].forEach(([x, u]) => {
+      for (let j = 0; j < 4; j++) { c.save(); c.strokeStyle = '#e8c890'; c.lineWidth = 7; c.lineCap = 'round'; c.setLineDash(j % 2 ? [] : [70, 22]); c.beginPath(); for (let i = 0; i <= 40; i++) { const xx = x - 215 + i * 10.7, yy = 170 + j * 80 + Math.sin(i * .5 + j) * 14; i ? c.lineTo(xx, yy) : c.moveTo(xx, yy); } c.stroke(); c.restore(); }
+      for (let i = 0; i < 6; i++) { const px = x - 180 + i * 72 + Math.sin(G.t + i) * 6, py = 170 + (i * 3 % 4) * 80 - 6 - 34 * u, a0 = Math.PI / 2 + (u > .5 ? 0 : Math.sin(G.t * 6 + i) * .35); c.save(); c.translate(px, py); c.rotate(a0); c.fillStyle = u > .5 ? '#8a7a70' : '#ff7a4a'; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 14, .5, TAU - .5); c.closePath(); c.fill(); c.restore(); if (u > .4) G.dot(px, py + 10, 7, '#ffe066', 6); }
+      if (G.lab) G.text(x, 462, u > .5 ? 'Elastase caught: the fibers that are left stay' : 'Elastase cuts the elastic fibers', {fs: 14, col: '#cfe0ec'}); });
+    if (G.lab) { lbl(G, 250 - 180, 160, 'Elastase from neutrophils', 130, 120, G.k(.3, 1)); lbl(G, 750 - 108, 150, 'Alpha-1 antitrypsin', 640, 116, G.k(3, 4)); }
+    two(G, 'Before', 'With weekly infusions'); cap2(G, 250, 540, 'Without the protecting protein, elastase eats the walls between air sacs: emphysema at a young age', 0); cap2(G, 750, 540, 'The loss of lung slows. Walls already destroyed do not grow back', 1);
+    G.title(p.title || 'Weekly infusions put the missing protein back: elastase is neutralized again');
+  };
+  // embolization: a plug closes the shortcut between lung artery and vein, so blood passes the capillaries and picks up oxygen
+  A.tx_embol = (G, p) => {
+    G.bg('#1a1418', '#08060a'); const c = G.ctx, f = G.k(1.2, 5.5);
+    [[250, 0], [750, f]].forEach(([x, u]) => { const P = v => v < .25 ? [x - 220 + v * 4 * 110, 300] : v < .75 ? [x - 110 + (v - .25) * 2 * 220, 300 - Math.sin((v - .25) * 2 * Math.PI) * 110] : [x + 110 + (v - .75) * 4 * 110, 300], Q = v => v < .25 ? P(v) : v < .75 ? [x - 110 + (v - .25) * 2 * 220, 300 + Math.sin((v - .25) * 2 * Math.PI) * 120] : P(v);
+      c.save(); c.lineCap = c.lineJoin = 'round'; for (const [w, cl] of [[30, '#b5555f'], [20, '#3a1218']]) { c.strokeStyle = cl; c.lineWidth = w; c.beginPath(); for (let i = 0; i <= 40; i++) { const q = P(i / 40); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } c.stroke(); c.lineWidth = w * .6; c.beginPath(); for (let i = 10; i <= 30; i++) { const q = Q(i / 40); i > 10 ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } c.stroke(); } c.restore();
+      G.blobPath(x, 196, 46, 34, 5, .1); c.fillStyle = '#7a2a3a'; c.fill(); alv(G, x, 470, 44, {still: true, seed: 2});
+      G.flow(Math.round(8 * (1 - u)), 3, v => P(v), .12, (a, b, i) => G.rbc(a, b, 9, i, BLUE)); G.flow(Math.round(3 + 7 * u), 5, v => Q(v), .12, (a, b, i, v) => G.rbc(a, b, 8, i, v > .5 ? RED : BLUE));
+      if (u > .5) { c.save(); c.strokeStyle = '#cfd8e0'; c.lineWidth = 4; c.beginPath(); for (let i = 0; i < 30; i++) { const a0 = i * .9, rr = 3 + i * .35; c.lineTo(x - 78 + Math.cos(a0) * rr, 236 + Math.sin(a0) * rr); } c.stroke(); c.restore(); }
+      if (G.lab) { G.text(x - 165, 334, 'From the heart', {fs: 13, col: '#9fb0be'}); G.text(x + 165, 334, u > .5 ? 'Leaves red' : 'Leaves dark', {fs: 13, col: u > .5 ? '#ff9a9a' : '#9fa8ff'}); G.text(x, 150, 'Shortcut', {fs: 14, col: '#cfe0ec'}); G.text(x + 95, 470, 'Air sac', {fs: 13, col: '#9fb0be'}); } });
+    if (G.lab) lbl(G, 750 - 78, 236, 'Plug in the feeding artery', 630, 130, G.k(3, 4));
+    two(G, 'Before', 'After embolization'); cap2(G, 250, 548, 'Blood takes the wide shortcut past the air sacs: low oxygen, and clots or bubbles pass straight to the brain', 0); cap2(G, 750, 548, 'All blood goes through capillaries again: it is filtered and picks up oxygen', 1);
+    G.title(p.title || 'A plug in the feeding artery closes the shortcut: blood goes through capillaries again');
+  };
+  // methotrexate: fewer immune cells feed the granulomas, so they shrink over months
+  A.tx_mtx = (G, p) => {
+    G.bg('#16162a', '#06060c'); const f = G.k(1.2, 5.5);
+    [[250, 0], [750, f]].forEach(([x, u]) => { const k = 1 - .5 * u;
+      for (const [gx, gy, n] of [[-110, 220, 9], [90, 290, 11], [-40, 385, 7]]) { for (let i = 0; i < Math.round(14 * (1 - .6 * u)); i++) { const a0 = i * 2.4; G.wbc(x + gx + Math.cos(a0) * (56 + i % 3 * 8) * k, gy + Math.sin(a0) * (50 + i % 2 * 8) * k, 9, .9, '#b9a8e8'); } for (let i = 0; i < n; i++) { const a0 = i * 2.4, d = Math.sqrt(i / n) * 36 * k; G.wbc(x + gx + Math.cos(a0) * d, gy + Math.sin(a0) * d, 15 * (.75 + .25 * k), 1, '#e8cfa0'); } }
+      if (u > .05) G.flow(7, 6, v => [x - 200 + (v * 5 % 1) * 400, 150 + (v * 3 % 1) * 320], .1, (a, b, i) => G.mol(a, b, 8, '#ffe066', i));
+      if (G.lab) G.text(x, 492, u > .5 ? 'Granulomas shrink' : 'Granulomas: packed macrophages ringed by lymphocytes', {fs: 14, col: '#cfe0ec', box: [x - 220, 474, x + 220, 512], top: 1}); });
+    two(G, 'Before', 'With weekly methotrexate'); cap2(G, 250, 548, 'The balls of immune cells stiffen the lung and crowd the air sacs', 0); cap2(G, 750, 548, 'Fewer cells arrive to feed them. It takes months, and lets the steroid dose come down', 1);
+    G.title(p.title || 'Weekly methotrexate slows the immune cells that build granulomas');
+  };
+  // checkpoint antibodies: the tumor's brake on the T cell is covered, the T cell attacks
+  A.tx_immuno = (G, p) => {
+    G.bg('#16162a', '#06060c'); const c = G.ctx, f = G.k(1.2, 5.5);
+    [[250, 0], [750, f]].forEach(([x, u]) => { const k = 1 - .35 * u;
+      G.cell(x + 70, 300, 130 * k, 110 * k, {fill: '#8a4a6a', edge: '#4a1a3a', org: 5, seed: 4, wob: .04}); G.wbc(x - 130 - 6 * u, 300, 54, 1, u > .5 ? '#bfe8ff' : '#9a9aa8');
+      c.save(); c.lineCap = 'round'; c.lineWidth = 9; c.strokeStyle = '#ff9a4a'; c.beginPath(); c.moveTo(x + 70 - 130 * k, 300); c.lineTo(x + 70 - 130 * k - 22, 300); c.stroke(); c.strokeStyle = '#8fa8e8'; c.beginPath(); c.moveTo(x - 78 - 6 * u, 300); c.lineTo(x - 78 - 6 * u + (u > .5 ? 14 : 30 + 46 * (1 - k) / .35 * 0), 300); c.stroke(); c.restore();
+      if (u > .5) { yab(c, x - 52, 300, -Math.PI / 2, '#c9a0ff', 1.1); G.flow(6, 3, v => [x - 70 + v * (140 - 130 * k + 60), 300 + Math.sin(v * 9) * 46 * v], .5, (a, b) => G.dot(a, b, 5, '#ffd34a', 5)); }
+      if (G.lab) { G.text(x - 130, 384, u > .5 ? 'T cell attacks' : 'T cell switched off', {fs: 14, col: '#cfe0ec'}); G.text(x + 70, 300, 'Tumor cell', {fs: 14, col: '#f0d8e8', w: 700}); } });
+    if (G.lab) { lbl(G, 250 - 62, 300, 'PD-1 meets PD-L1: the brake', 250, 170, G.k(.3, 1)); lbl(G, 750 - 52, 290, 'Antibody covers PD-1', 750, 170, G.k(3, 4)); }
+    two(G, 'Before', 'With checkpoint antibodies'); cap2(G, 250, 540, 'The tumor presses the T cell’s own off switch and grows unnoticed', 0); cap2(G, 750, 540, 'T cells attack the tumor. They can attack healthy organs too: lungs, gut, thyroid, skin', 1);
+    G.title(p.title || 'Nivolumab and ipilimumab take the brakes off T cells (PD-1 and CTLA-4), so they attack the tumor');
   };
   A.tx_niv = (G, p) => {
     G.bg('#142030', '#05090e'); { const c = G.ctx; c.save(); c.beginPath(); c.rect(545, 215, 455, 385); c.clip(); LF(G, 600); c.restore(); }
