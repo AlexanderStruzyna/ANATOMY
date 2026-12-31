@@ -54,7 +54,7 @@ function studio() { const s = new THREE.Scene(); s.background = new THREE.Color(
 function init() {
   const X = window.__X3D, at = X ? X.renderer.domElement.parentElement : document.querySelector('#stage') || document.querySelector('.stage'); if (getComputedStyle(at).position === 'static') at.style.position = 'relative';
   const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); host = document.createElement('div'); host.id = 's3b'; at.appendChild(host);
-  R = new THREE.WebGLRenderer({antialias: true, powerPreference: 'high-performance'}); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.1; host.appendChild(R.domElement);
+  R = new THREE.WebGLRenderer({antialias: true, powerPreference: 'high-performance'}); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.1; R.localClippingEnabled = true; host.appendChild(R.domElement);
   host.insertAdjacentHTML('beforeend', '<div class="lay"><svg aria-hidden="true"></svg><div class="bx"></div><div class="br" role="status" aria-live="off"><span class="sy"></span><span class="nums" style="display:contents"></span><button type="button" class="rp">↻ Replay</button></div></div><div class="ld" hidden>Loading the 3D patient…</div>');
   lay = host.querySelector('.lay'); bar = host.querySelector('.br'); bar.querySelector('.rp').onclick = () => window.CaseWalk.replay();
   scene = new THREE.Scene(); scene.background = new THREE.Color('#0b1116'); body = new THREE.Group(); FX = new THREE.Group(); scene.add(body, FX); api.kit.FX = FX;

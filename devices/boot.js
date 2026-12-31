@@ -8,7 +8,9 @@
   const me = document.currentScript, base = me.src.replace(/boot\.js.*/, ''), V = (me.src.match(/v=(\w+)/) || [0, '1'])[1], SIM = me.dataset.sim, LIST = me.dataset.list.split(',').map(s => s.trim()).filter(Boolean);
   const CAT = {   // id: [file, group, icon, name, one line]
     ett: ['airway', 'Airway and breathing', '🫁', 'Breathing tube', 'Through the mouth into the windpipe, joined to a ventilator'],
-    trach: ['trach', 'Airway and breathing', '🫁', 'Tracheostomy tube', 'Through the front of the neck straight into the windpipe']
+    trach: ['trach', 'Airway and breathing', '🫁', 'Tracheostomy tube', 'Through the front of the neck straight into the windpipe'],
+    cdrain: ['chest', 'Chest', '🩺', 'Chest drain', 'Lets air, blood or fluid out from around the lung'],
+    needle: ['chest', 'Chest', '📍', 'Needle decompression', 'Lets trapped air out in seconds when the chest is under pressure']
   };
   const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
   const js = u => files[u] = files[u] || new Promise((ok, no) => { const s = document.createElement('script'); s.src = u + '?v=' + V; s.onload = ok; s.onerror = () => { delete files[u]; no(new Error('Could not load ' + u)); }; document.head.appendChild(s); });
