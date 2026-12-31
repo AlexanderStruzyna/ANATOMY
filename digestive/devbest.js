@@ -89,10 +89,11 @@ export function initDevBest() {
   const {camera} = C.get();
   DV = window.DevView({THREE:T, stage, canvas:cv, camera:() => camera, fly:(t, p) => { S.focusR = 0; C.flyTo(t.toArray(), p.toArray()); }, project:v => C.project(v), onSlow:v => { slow = v; }});
   const st = document.createElement('style'); st.textContent = `
-#dvChip{position:absolute;right:10px;bottom:12px;z-index:6;font:600 13px system-ui;color:#e6f6ff;background:rgba(14,34,46,.9);border:1px solid #3c90b4;border-radius:18px;padding:6px 12px;cursor:pointer;max-width:calc(100% - 20px)}
+html.wdwalk #dvChip{display:none}
+#dvChip{position:absolute;right:10px;bottom:52px;z-index:6;font:600 13px system-ui;color:#e6f6ff;background:rgba(14,34,46,.9);border:1px solid #3c90b4;border-radius:18px;padding:6px 12px;cursor:pointer;max-width:calc(100% - 20px)}
 #dvChip.new{animation:dvp 1.6s ease-in-out 4;border-color:#6fd6ff}@keyframes dvp{50%{box-shadow:0 0 0 6px rgba(111,214,255,.25)}}
 body.dgbest #labels,body.dgbest .lbls{display:none}
-@media (max-width:700px){#dvChip{font-size:12px;bottom:8px;right:6px;padding:5px 10px}}`;
+@media (max-width:700px){#dvChip{font-size:12px;bottom:50px;right:6px;padding:5px 10px}}`;
   document.head.appendChild(st);
   chip = document.createElement('button'); chip.id = 'dvChip'; chip.hidden = true; stage.appendChild(chip);
   chip.onclick = () => { const k = chip.dataset.k; seen.add(k); show(k); };
