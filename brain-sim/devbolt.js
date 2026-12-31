@@ -215,4 +215,5 @@
   W.add('pbto2', {i: '🫧', n: 'Brain oxygen probe (PbtO₂)', norm: normO, rig: rigOf(true), views, mass, nums: numO, s0, side: -1, ins: insO, probs: probO, src: [
     ['BOOST-3 trial: brain oxygen and pressure in severe head injury (goal above 20 mmHg)', 'https://pubmed.ncbi.nlm.nih.gov/35273066/'], ['International consensus on brain oxygen and pressure treatment steps (SIBICC), 2020', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7210240/'],
     ['Maker’s instructions for the Licox probe (settling time, not in a clot)', 'https://app.sales.integralife.com/neurocritical-care/advanced-monitoring/licox/ifus/integra-licox-brain-tissue-oxygen-monitoring-ref-ip1p-ifu-rev-a.pdf'], ['Safety of a bolt with several probes: one center, 2021 (faults, bleeding, oxygen test)', 'https://www.researchgate.net/publication/352897081_Safety_Profile_of_an_Intracranial_Multimodal_Monitoring_Bolt_System_for_Neurocritical_Care_A_Single-Center_Experience'], SRC.btf]});
+  W.BOLT = {rigOf, views, s0, normO, geo};   // reused by devmonx.js
 })();
