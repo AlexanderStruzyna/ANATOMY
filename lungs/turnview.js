@@ -1,8 +1,8 @@
 // Turning a patient onto the belly, seen at the bedside: a real body on a hospital bed with the breathing tube, its hoses, the lines and the team, in slow motion.
 // The lessons open it (institution/live.js, "x:turn/<word>"). Body, bed and clothes come from ../bedside.js, the screen of the ventilator is the live one of this simulator (monitor.js).
 // World: head of the patient to the left (-x), mattress at y = 0, z toward the viewer. The patient lies on the back with the right side toward the viewer and is rolled toward the viewer.
-import * as C from './core.js?v=870';
-import {drawVent} from './monitor.js?v=870';
+import * as C from './core.js?v=872';
+import {drawVent} from './monitor.js?v=872';
 import {names} from '../names.js?v=2';
 import {skinData, heavier, body, skinMat, room, hose, rbox, clothMat, stand, FLOOR, NOISE, BUMP} from '../bedside.js?v=4';
 const {THREE, S} = C, V3 = (...a) => new THREE.Vector3(...a), RAD = Math.PI / 180, sm = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t), mix = (a, b, k) => a + (b - a) * k;

@@ -1,12 +1,12 @@
-import {MORE} from './cases2.js?v=870';
-import {MORE3} from './cases3.js?v=870';
-import {MORE4} from './cases4.js?v=870';
-import {MORE5} from './cases5.js?v=870';
-import {MORE7} from './cases7.js?v=870';
-import {MORE8} from './cases8.js?v=870';
-import {MORE9} from './cases9.js?v=870';
-import {DEEP8} from './casedeep8.js?v=870';
-import {MORE6} from './cases6.js?v=870';
+import {MORE} from './cases2.js?v=872';
+import {MORE3} from './cases3.js?v=872';
+import {MORE4} from './cases4.js?v=872';
+import {MORE5} from './cases5.js?v=872';
+import {MORE7} from './cases7.js?v=872';
+import {MORE8} from './cases8.js?v=872';
+import {MORE9} from './cases9.js?v=872';
+import {DEEP8} from './casedeep8.js?v=872';
+import {MORE6} from './cases6.js?v=872';
 // ICU lung cases. pat: physiology overrides; start: support at the start; vs: what the 3D lungs show;
 // dx: what the treatments act on; key: the steps the Treat tab expects (in order of priority); harm: actions that hurt here.
 // Lesions: {lobe, dir, r, ty} are placed on the lobe surface when the case loads (ty: 1 consolidation, 2 haemorrhage, 3 tumour, 4 infarct, 5 bulla, 6 cavity, 7 ground glass, 8 abscess).
