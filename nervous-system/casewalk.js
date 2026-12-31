@@ -391,7 +391,7 @@ html.cwsplit body{overflow:hidden}`;
 <div class="vm" role="group" aria-label="What to watch"><button type="button" class="v3" title="Small box: watch the 3D model act out the step">🧊 3D model</button><button type="button" class="vp" title="Show the animated picture of this step">🎞 Picture</button><button type="button" class="vt" title="Show the patient, the vital signs and the rest of the case menu on this half of the screen">📋 Patient, vitals</button></div>
 <div class="cww"><canvas></canvas><span class="lv"></span></div>
 <div class="ctl"><button type="button" class="bk" aria-label="Back">◀<span class="w"> Back</span></button><button type="button" class="pl" title="Play the steps automatically">▶ Auto</button><span class="dots"></span>
-<button type="button" class="lb lbx on" title="Show or hide the labels in the animation">Labels</button><span class="alhost"></span><button type="button" class="fw" title="Move the 3D model with each step (view, cut and treatment)" aria-label="3D follows">🧊<span class="w"> 3D follows</span></button><button type="button" class="slo" aria-pressed="false" title="Slow motion: the picture and the beating heart run at about a third of the real speed">Slow<span class="w"> motion</span></button><button type="button" class="rp" title="Play this step again, picture and 3D model together" aria-label="Replay">↻<span class="w"> Replay</span></button><button type="button" class="nx">Next ▶</button></div>
+<button type="button" class="lb lbx on" title="Show or hide the labels in the animation">Labels</button><button type="button" class="bf lbx" hidden aria-pressed="false" title="Show this picture as it was before the treatment">Before</button><span class="alhost"></span><button type="button" class="fw" title="Move the 3D model with each step (view, cut and treatment)" aria-label="3D follows">🧊<span class="w"> 3D follows</span></button><button type="button" class="slo" aria-pressed="false" title="Slow motion: the picture and the beating heart run at about a third of the real speed">Slow<span class="w"> motion</span></button><button type="button" class="rp" title="Play this step again, picture and 3D model together" aria-label="Replay">↻<span class="w"> Replay</span></button><button type="button" class="nx">Next ▶</button></div>
 <div class="nar" aria-live="polite"></div><div class="grip" aria-hidden="true"></div>`;
     document.body.appendChild(pan);
     cv = pan.querySelector('canvas'); ctx = cv.getContext('2d');
@@ -433,6 +433,7 @@ html.cwsplit body{overflow:hidden}`;
     q('.rp').onclick = replay; q('.slo').onclick = () => speed(rate === 1, true);
     q('.pl').onclick = () => { play = !play; playT = 0; q('.pl').classList.toggle('on', play); q('.pl').textContent = play ? '⏸ Pause' : '▶ Auto'; };
     q('.lb').onclick = () => { G.lab = !G.lab; q('.lb').classList.toggle('on', G.lab); };
+    q('.bf').onclick = () => { befOn = !befOn; q('.bf').classList.toggle('on', befOn); q('.bf').setAttribute('aria-pressed', befOn); };
     q('.fw').onclick = () => { follow = !follow; store('follow', follow ? '1' : '0'); q('.fw').classList.toggle('on', follow); if (follow) doSync(); else { REG.unfollow && REG.unfollow(); window.Walk3D && window.Walk3D.stop(); } ui(); };
     q('.fw').classList.toggle('on', follow);
     pan.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(step + 1); else if (e.key === 'ArrowLeft') go(step - 1); else if (e.key === 'Escape') close(); });
@@ -533,8 +534,8 @@ html.cwsplit body{overflow:hidden}`;
   }
   // a small "Before" picture in one corner of a treatment step: the same drawing at its first moment, so the change stays visible once it has played.
   // {animation: corner 'tl' | 'tr' | 'bl' | 'br' or a function of the step's settings}; a simulator adds its own with `before` when it registers
-  const BEF = {tx_abx: 'tr', tx_fluids: 'bl', tx_diuretic: 'bl'}; let bcv = null, bkey = '';
-  const befOf = s => { const q = s && (REG.before && s.anim in REG.before ? REG.before[s.anim] : BEF[s.anim]), c = typeof q === 'function' ? q(s.p || {}) : q; if (!c) return null;
+  const SCB = {}, BEF = {tx_abx: 'tr', tx_fluids: 'bl', tx_diuretic: 'bl', tx_steroid: 'x', scene: p => p.tx ? (p.id in SCB ? SCB[p.id] : 'x') : null}; let bcv = null, bkey = '', befOn = false, befBtn = null;   // SCB: close-ups whose Before picture sits in another corner, or 0 for none
+  const befOf = s => { const q = s && (REG.before && s.anim in REG.before ? REG.before[s.anim] : BEF[s.anim]), c = typeof q === 'function' ? q(s.p || {}) : q; if (!c) return null; if (c === 'x') return [0, 0, 0, 0];   // 'x': no small picture, only the Before button
     const w = Math.min(300, VW * .32), h = w * H / W * (W / VW < 1 ? 1 : 1), top = G.clean ? 8 : 62; return [c[1] === 'l' ? 8 : VW - w - 8, c[0] === 't' ? top : H - h - (c === 'br' ? 56 : 8), w, h]; };
   function draw(now) {
     const cw = cv.width, ch = cv.height; if (!cur || cw < 2) return;
@@ -544,13 +545,16 @@ html.cwsplit body{overflow:hidden}`;
     frame(cur.steps[step]); const sc = Math.min(cw / VW, ch / H), box = {x: (cw - VW * sc) / 2, y: (ch - H * sc) / 2, w: VW * sc, h: H * sc}; if (zoom) zoom.set(ctx, sc, box.x, box.y); else ctx.setTransform(sc, 0, 0, sc, box.x, box.y);
     small = fk1 > 1; G.zw = zoom ? 1 / zoom.words() : 1; G.fk = (VW < W ? Math.max(1.32, fk1 * 1.1 * VW / W) : fk1) * G.zw; const back = G.frame && G.frame(VW);
     const S0 = cur.steps[step], lt = (now - stepT0) / 1000; G.clean = !!window.CaseWalk.clean || small; const bef = befOf(S0), key = bef ? cur.id + '|' + step + '|' + cw + '|' + ch + '|' + VW : '';
-    if (bef && key !== bkey && (!zoom || zoom.k === 1)) { const lab = G.lab; G.lab = false; G._bef = null; try { drawStep(S0, .02, now, box); } finally { G.lab = lab; }
-      bcv = bcv || document.createElement('canvas'); bcv.width = Math.max(2, Math.round(box.w * .5)); bcv.height = Math.max(2, Math.round(box.h * .5)); bcv.getContext('2d').drawImage(cv, box.x, box.y, box.w, box.h, 0, 0, bcv.width, bcv.height); bkey = key;
+    { const b = pan && pan.querySelector('.bf'); if (b && befBtn !== key) { if (befBtn !== null && !key !== !befBtn || key !== befBtn) { befOn = false; b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); } b.hidden = !bef; befBtn = key; } }
+    if (bef && key !== bkey && (!zoom || zoom.k === 1)) { const lab = G.lab; if (bef[2]) G.lab = false; G._bef = null; try { drawStep(S0, .02, now, box); } finally { G.lab = lab; }
+      bcv = bcv || document.createElement('canvas'); bcv.width = Math.max(2, Math.round(box.w)); bcv.height = Math.max(2, Math.round(box.h)); bcv.getContext('2d').drawImage(cv, box.x, box.y, box.w, box.h, 0, 0, bcv.width, bcv.height); bkey = key;
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#05090d'; ctx.fillRect(0, 0, cw, ch); ctx.restore(); }
-    const showB = bef && key === bkey && lt > 1.2; G._bef = showB ? bef : null;
+    const showB = bef && bef[2] && key === bkey && lt > 1.2 && !befOn; G._bef = showB ? bef : null;
     drawStep(S0, lt, now, zoom ? zoom.box(box) : box);
     if (showB) { const [x, y, w, h] = bef; ctx.save(); ctx.globalAlpha = Math.min(1, (lt - 1.2) / .6); ctx.fillStyle = '#05090d'; ctx.fillRect(x - 2, y - 2, w + 4, h + 4); ctx.drawImage(bcv, x, y, w, h); ctx.strokeStyle = '#ffb04a'; ctx.lineWidth = 2.5; ctx.strokeRect(x, y, w, h);
       const fs = Math.round(15 * Math.min(1.5, G.fk)); ctx.font = '800 ' + fs + 'px system-ui,sans-serif'; const tw = ctx.measureText('Before').width + 14; ctx.fillStyle = 'rgba(6,12,18,.9)'; ctx.fillRect(x, y, tw, fs + 8); ctx.fillStyle = '#ffb04a'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText('Before', x + 7, y + fs / 2 + 4); ctx.restore(); }
+    if (befOn && bef && key === bkey) { ctx.save(); ctx.drawImage(bcv, 0, 0, VW, H); ctx.strokeStyle = '#ffb04a'; ctx.lineWidth = 5; ctx.strokeRect(2.5, 2.5, VW - 5, H - 5);
+      const fs = Math.round(17 * Math.min(1.5, G.fk)); ctx.font = '800 ' + fs + 'px system-ui,sans-serif'; const tw = ctx.measureText('Before treatment').width + 18; ctx.fillStyle = 'rgba(6,12,18,.92)'; ctx.fillRect(0, 0, tw, fs + 12); ctx.fillStyle = '#ffb04a'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText('Before treatment', 9, fs / 2 + 6); ctx.restore(); }
     if (G.frame) G.frame(back); cap();
     if (snapOn) { if (prev && fadeT < 1) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1 - ease(fadeT); ctx.drawImage(snap, 0, 0, cw, ch); ctx.restore(); } else snapOn = false; }
   }
