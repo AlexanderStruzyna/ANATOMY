@@ -42,6 +42,8 @@
     swires: ['ecmo stern', 'Heart surgery', '🔗', 'Wires in the breastbone', 'Steel loops that hold the sawn bone until it has grown together'],
     mdrain: ['ecmo chest stern mdrain', 'Heart surgery', '🧃', 'Drains behind the breastbone', 'Tubes that keep blood from squeezing the heart after surgery'],
     pdrain: ['ecmo chest stern mdrain', 'Heart surgery', '🪝', 'Drain in the heart sac', 'A thin curled tube that lets fluid out from around the heart'],
+    ivcf: ['pace vkit vfilt', 'Filters, stents and grafts', '🕸️', 'Filter in the large vein (IVC filter)', 'Catches clots from the legs before they reach the lungs'],
+    evar: ['vkit vgraft', 'Filters, stents and grafts', '🩹', 'Stent graft in the belly aorta (EVAR)', 'A cloth tube with a metal frame that lines a widened main artery'],
     cvc: ['lines', 'Lines into blood vessels', '💉', 'Neck central line', 'Through the large neck vein to just above the heart']
   };
   const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
