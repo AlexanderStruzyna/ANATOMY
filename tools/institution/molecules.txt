@@ -188,6 +188,27 @@ see: This is the gate for <b>sodium</b> (the yellow balls) in the wall of a hear
 on: bicarbonate
 for: tricyclic | amitriptyline | \bTCA\b | antidepressant overdose
 
+= nav15-2~brugada | The gate his gene builds | Sodium (yellow balls) rushes in for about a thousandth of a second. Then the gate shuts by itself.
+see: The two rows of balls are the wall of a heart muscle cell. The protein in it is the gate for <b>sodium</b>, and it is built from the plan in the gene SCN5A. The yellow balls outside are sodium. When the electrical signal arrives, the gate opens, sodium streams through the hole in the middle, and the cell jumps from negative to positive. In this patient less sodium comes through. The picture shows a healthy gate.
+
+= nav15-0~test | The gate with a test medicine in it | Flecainide sits in the middle of the sodium gate. It is one of the medicines that can bring the pattern out.
+see: The sodium gate of the heart is one long protein, folded into four parts (Domain I to IV) around a hole. A medicine, <b>flecainide</b>, sits in the hole. A heart with enough gates copes with this. A heart with weak gates shows its fault on the EKG. The test uses this difference.
+
+= nav15-1~gene | What the gene SCN5A describes | The sodium gate, drawn as a ribbon. Each bend was built from the plan in the gene.
+see: This is the same sodium gate, drawn as a <b>ribbon</b> so that one can look inside. The ribbon is a chain of about 2,000 building blocks, and the gene names every one of them in order. A harmful variant puts one wrong block into the chain, or ends the chain too early. The names in the middle, such as Lys1421, mark single blocks with their number in the chain. They surround flecainide, a medicine that was in the gate when the picture was made.
+
+= nav15-5~avoid | A heart cell with blocked sodium gates | Fewer gates are free. The spark is weaker and travels more slowly.
+see: A heart muscle cell after a dose of flecainide. The medicine sits in many of the <b>sodium gates</b>. The spark still comes, but it is weaker, and it needs more time from cell to cell. Someone who was born with weak gates has nothing to spare, and the medicine can start the very rhythm that it is meant to treat.
+
+= cox2-2~fever | How the messenger of fever is made | A fat (gold) goes up the tunnel of this protein and leaves it as the parent of the fever messengers (red).
+see: This protein is called COX-2. A fat from the wall of the cell slides into its tunnel and comes out changed. From it the body makes <b>prostaglandins</b>, and one of them turns up the thermostat in the brain. Ibuprofen plugs the tunnel. Acetaminophen works in another way, mostly in the brain, but its result is similar: fewer fever messengers, and the thermostat goes back down.
+
+= na-3~flu | Oseltamivir at work | Oseltamivir sits in the scissors of the influenza virus. New viruses stay stuck to the cell that made them.
+see: This protein stands on the surface of every influenza virus and works like a pair of <b>scissors</b>. It cuts the sugar threads by which new viruses hang on the cell that made them. Oseltamivir looks like such a thread halfway through the cut. It stays in the scissors and blocks them. The viruses that are already free are not killed, but fewer new ones get away.
+
+= b1ar-0~storm | Isoproterenol in its receptor | Isoproterenol lies in the pocket of epinephrine's receptor on a heart cell.
+see: This protein, the <b>beta-1 receptor</b>, sits in the wall of the heart cells and waits for epinephrine. The medicine isoproterenol fits into the same pocket and gives the same order: let more calcium in. In most dangerous rhythms this order does harm. In Brugada syndrome the additional calcium helps the weak corner of the heart to carry the signal.
+
 = ap-7 | Amiodarone at work | Three gates in the wall of a heart cell. Amiodarone works on all three, above all on the violet one.
 see: You see three gates in the wall of a heart muscle cell: the yellow one lets sodium in and starts the beat, the blue one lets calcium in, and through the violet one potassium leaves, so that the cell can recharge. Amiodarone blocks above all the violet gate. The cell stays busy longer after each beat. A wave that runs in circles through the heart then meets cells that cannot answer yet, and it dies out. Amiodarone also sits in the other two gates, which slows the pulse.
 on: amiodarone | sotalol | dofetilide

@@ -714,3 +714,42 @@ epimis20 | Ramos-Maqueda, cardiac channelopathies misdiagnosed as epilepsy (PLoS
 fleclab26 | Flecainide acetate tablets, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee9595d5-08a1-4529-9215-ddc3c7f929c4
 proplab26 | Propranolol hydrochloride injection, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e586996d-9035-4ef4-8c8d-06e70a02577f
 sportstf26 | Gray, Task Force 9: care of athletes with cardiac channelopathies (Med Sci Sports Exerc 2026) | https://pubmed.ncbi.nlm.nih.gov/43024818/
+jwave26 | Nademanee, J-wave syndromes, an expert consensus (J Arrhythm 2026) | https://pubmed.ncbi.nlm.nih.gov/41738055/
+brugnight99 | Matsuo, the hours at which ventricular fibrillation strikes in Brugada syndrome (Eur Heart J 1999) | https://pubmed.ncbi.nlm.nih.gov/10213350/
+brugfev18 | Michowitz, fever-related events in Brugada syndrome, SABRUS survey (Heart Rhythm 2018) | https://pubmed.ncbi.nlm.nih.gov/29649615/
+tongue12 | Brigo, tongue biting in epileptic seizures and faints (Seizure 2012) | https://pubmed.ncbi.nlm.nih.gov/22770819/
+ckseiz23 | Creatine kinase after seizures and faints, meta-analysis (Neurol Res Pract 2023) | https://pubmed.ncbi.nlm.nih.gov/37821955/
+nadem97 | Nademanee, the EKG of sudden unexplained death in Thai men (Circulation 1997) | https://pubmed.ncbi.nlm.nih.gov/9355899/
+brugprev18 | Vutthikraivit, worldwide prevalence of Brugada syndrome (Acta Cardiol Sin 2018) | https://pubmed.ncbi.nlm.nih.gov/29844648/
+sadsbrug18 | Papadakis, Brugada syndrome after sudden death with a normal autopsy (J Am Coll Cardiol 2018) | https://pubmed.ncbi.nlm.nih.gov/29544603/
+brugwho19 | Milman, ethnic differences in Brugada syndrome, SABRUS survey (Heart Rhythm 2019) | https://pubmed.ncbi.nlm.nih.gov/31284050/
+brugscar15 | Nademanee, fibrosis and connexin-43 in Brugada syndrome (J Am Coll Cardiol 2015) | https://pubmed.ncbi.nlm.nih.gov/26516000/
+bravo23 | Nademanee, BRAVO registry of ablation in Brugada syndrome (Circulation 2023) | https://pubmed.ncbi.nlm.nih.gov/36960730/
+navheat99 | Dumaine, a sodium channel that fails with temperature (Circ Res 1999) | https://pubmed.ncbi.nlm.nih.gov/10532948/
+feverecg13 | Adler, how common the Brugada pattern is during fever (Heart Rhythm 2013) | https://pubmed.ncbi.nlm.nih.gov/23872691/
+feverthai16 | Rattanawong, Brugada pattern during fever in Thailand (Ann Noninvasive Electrocardiol 2016) | https://pubmed.ncbi.nlm.nih.gov/26178440/
+feverasy16 | Mizusawa, fever-induced type 1 pattern without symptoms (Heart Rhythm 2016) | https://pubmed.ncbi.nlm.nih.gov/27033637/
+vagalvf97 | Kasanuki, ventricular fibrillation and the vagus nerve (Circulation 1997) | https://pubmed.ncbi.nlm.nih.gov/9142005/
+brugpvt26 | START-BrS, how attacks begin in Brugada syndrome (JACC Clin Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41979546/
+highlead14 | Savastano, higher EKG leads in Brugada syndrome (Heart Rhythm 2014) | https://pubmed.ncbi.nlm.nih.gov/24721456/
+shanghai18 | Shanghai score for Brugada syndrome, tested (JACC Clin Electrophysiol 2018) | https://pubmed.ncbi.nlm.nih.gov/29929664/
+ajmproc19 | Ajmaline or procainamide as a test for Brugada syndrome (JACC Clin Electrophysiol 2019) | https://pubmed.ncbi.nlm.nih.gov/31000106/
+finger10 | Probst, FINGER registry of Brugada syndrome (Circulation 2010) | https://pubmed.ncbi.nlm.nih.gov/20100972/
+apaplab20 | Acetaminophen injection (Ofirmev), US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a38f63a-8852-6dab-e053-2a95a90a90d6
+osellab26 | Oseltamivir capsules, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5f6fb925-cecb-506a-e063-6294a90abf74
+fluidsa18 | Uyeki, IDSA guideline on seasonal influenza, 2018 update (Clin Infect Dis 2019) | https://pubmed.ncbi.nlm.nih.gov/30566567/
+brugiso06 | Watanabe, low-dose isoproterenol for storms in Brugada syndrome (Eur Heart J 2006) | https://pubmed.ncbi.nlm.nih.gov/16760208/
+brugstorm22 | Electrical storm in Brugada syndrome, review (Front Cardiovasc Med 2022) | https://pubmed.ncbi.nlm.nih.gov/36386327/
+brugquin04 | Belhassen, quinidine in Brugada syndrome (Circulation 2004) | https://pubmed.ncbi.nlm.nih.gov/15381640/
+quinlab23 | Quinidine sulfate tablets, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0d6341b-d880-4f0b-8844-bc788c03004a
+debut03 | Nademanee, DEBUT trial, defibrillator or beta blocker in Thailand (Circulation 2003) | https://pubmed.ncbi.nlm.nih.gov/12695290/
+brugicd13 | Sacher, 378 people with Brugada syndrome and a defibrillator (Circulation 2013) | https://pubmed.ncbi.nlm.nih.gov/23995538/
+brugabl25 | Randomized trial of epicardial ablation in Brugada syndrome (Europace 2025) | https://pubmed.ncbi.nlm.nih.gov/40401314/
+brave25 | BRAVE trial of ablation in Brugada syndrome (Heart Rhythm 2025) | https://pubmed.ncbi.nlm.nih.gov/40294736/
+brugprop18 | Ciconte, general anesthesia in Brugada syndrome (JACC Clin Electrophysiol 2018) | https://pubmed.ncbi.nlm.nih.gov/30067493/
+brugdrug09 | Postema, drugs to avoid in Brugada syndrome (Heart Rhythm 2009) | https://pubmed.ncbi.nlm.nih.gov/19716089/
+brugmeal06 | Ikeda, large meals and the Brugada pattern (J Cardiovasc Electrophysiol 2006) | https://pubmed.ncbi.nlm.nih.gov/16836706/
+induct05 | Binggeli, induction stoves and implanted defibrillators (J Cardiovasc Electrophysiol 2005) | https://pubmed.ncbi.nlm.nih.gov/15828884/
+scnvar10 | Kapplinger, SCN5A variants in 2,111 patients (Heart Rhythm 2010) | https://pubmed.ncbi.nlm.nih.gov/20129283/
+brugkids12 | Weak sodium channels in children, fever and treatment (Heart Rhythm 2012) | https://pubmed.ncbi.nlm.nih.gov/22885917/
+cordblood24 | Kume, Brugada syndrome found in stored cord blood (Pediatrics 2024) | https://pubmed.ncbi.nlm.nih.gov/38721668/
