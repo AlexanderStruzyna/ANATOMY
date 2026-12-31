@@ -48,6 +48,10 @@
     reboa: ['vkit vgraft vreboa', 'Filters, stents and grafts', '🎈', 'Balloon in the main artery (REBOA)', 'Stops deadly bleeding from inside for some minutes'],
     legst: ['vkit vgraft vlegst', 'Filters, stents and grafts', '🦵', 'Stent in the thigh artery', 'Holds the narrow leg artery open'],
     carst: ['vkit vcarot', 'Filters, stents and grafts', '🧠', 'Stent in the neck artery (carotid)', 'Keeps the main artery to the brain open'],
+    avf: ['vkit vfist', 'Filters, stents and grafts', '💪', 'Dialysis fistula in the arm', 'Artery and vein joined for dialysis'],
+    tq: ['vkit vtq', 'Bleeding control and bone access', '🩹', 'Tourniquet', 'Stops deadly bleeding from an arm or leg'],
+    pbind: ['vkit vbind', 'Bleeding control and bone access', '🩻', 'Pelvic binder', 'Holds a broken pelvis together'],
+    io: ['vkit vio', 'Bleeding control and bone access', '🦴', 'Needle into the bone', 'Fluid and drugs when no vein can be found'],
     cvc: ['lines', 'Lines into blood vessels', '💉', 'Neck central line', 'Through the large neck vein to just above the heart']
   };
   const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
