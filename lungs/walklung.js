@@ -466,6 +466,26 @@
     if (d === 'hbo') G.text(780, 536, 'CO half-life: about 300 min on room air, about 20 min here', {fs: 15, col: '#ffe9a0', box: [566, 512, 994, 562], top: 1});
     G.title(p.title || 'More oxygen in the alveoli means a bigger pressure gradient pushing it into the blood');
   };
+  // oxygen goal: the FiO2 dial is turned down while the saturation settles inside the 92 to 96% band
+  A.tx_o2goal = (G, p) => {
+    G.bg('#142030', '#05090e');
+    const c = G.ctx, f = G.k(1.2, 5), f0 = p.f0 || 80, f1 = p.f1 || 65, s0 = p.s0 || 99, s1 = p.s1 || 95, fi = f0 + (f1 - f0) * f, sp = s0 + (s1 - s0) * f;
+    // the dial: 21 to 100%, the pointer travels down
+    const dx = 235, dy = 330, R = 150, ang = v => Math.PI * .75 + (v - 21) / 79 * Math.PI * 1.5;
+    c.save(); c.lineCap = 'round'; c.strokeStyle = '#243646'; c.lineWidth = 26; c.beginPath(); c.arc(dx, dy, R, ang(21), ang(100)); c.stroke(); c.strokeStyle = '#ff8a6a'; c.globalAlpha = .55; c.beginPath(); c.arc(dx, dy, R, ang(60), ang(100)); c.stroke(); c.globalAlpha = 1; c.strokeStyle = '#7fd8ff'; c.beginPath(); c.arc(dx, dy, R, ang(21), ang(fi)); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 3; c.setLineDash([5, 6]); c.beginPath(); c.moveTo(dx + Math.cos(ang(f0)) * (R - 26), dy + Math.sin(ang(f0)) * (R - 26)); c.lineTo(dx + Math.cos(ang(f0)) * (R + 26), dy + Math.sin(ang(f0)) * (R + 26)); c.stroke(); c.setLineDash([]);
+    c.strokeStyle = '#fff'; c.lineWidth = 7; c.beginPath(); c.moveTo(dx, dy); c.lineTo(dx + Math.cos(ang(fi)) * (R - 34), dy + Math.sin(ang(fi)) * (R - 34)); c.stroke(); c.fillStyle = '#cfe0ec'; c.beginPath(); c.arc(dx, dy, 13, 0, TAU); c.fill(); c.restore();
+    // the saturation scale: 85 to 100%, the goal band in green
+    const bx = 640, by = 120, bw = 70, bh = 380, Y = v => by + bh * (1 - (v - 85) / 15);
+    c.save(); c.fillStyle = 'rgba(8,14,20,.85)'; c.fillRect(bx, by, bw, bh); c.fillStyle = 'rgba(255,138,106,.35)'; c.fillRect(bx, Y(100), bw, Y(96) - Y(100)); c.fillStyle = 'rgba(95,224,138,.45)'; c.fillRect(bx, Y(96), bw, Y(92) - Y(96)); c.fillStyle = 'rgba(255,176,74,.3)'; c.fillRect(bx, Y(92), bw, Y(85) - Y(92)); c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 1.5; c.strokeRect(bx, by, bw, bh);
+    c.fillStyle = '#fff'; c.beginPath(); c.moveTo(bx - 6, Y(sp)); c.lineTo(bx - 30, Y(sp) - 13); c.lineTo(bx - 30, Y(sp) + 13); c.closePath(); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.moveTo(bx, Y(sp)); c.lineTo(bx + bw, Y(sp)); c.stroke(); c.restore(); G.taken(bx - 40, by - 30, bw + 80, bh + 60);
+    if (G.lab) {
+      G.text(dx, dy + 62, 'FiO₂ ' + Math.round(fi) + '%', {fs: 30, col: '#7fd8ff', w: 800, raw: 1}); G.text(dx, 132, 'Oxygen dial on the ventilator', {fs: 16, col: '#cfe0ec', w: 700}); G.text(dx, dy + R + 44, 'Turned down from ' + f0 + '% in small steps', {fs: 15, col: '#cfe0ec'}); G.text(dx, dy + R + 68, 'Above 60% for long, oxygen itself injures the lung', {fs: 14, col: '#ff9a7a'});
+      G.text(bx + bw / 2, by - 18, 'SpO₂', {fs: 16, col: '#cfe0ec', w: 700, raw: 1}); for (const v of [85, 92, 96, 100]) G.text(bx + bw + 10, Y(v), v + '%', {fs: 14, col: v === 92 || v === 96 ? '#5fe08a' : '#9fb0be', al: 'left', raw: 1});
+      G.text(bx - 40, Y(sp), Math.round(sp) + '%', {fs: 22, col: '#fff', w: 800, al: 'right', raw: 1});
+      G.text(860, Y(98), 'Over 96%: more oxygen than needed', {fs: 14, col: '#ff9a7a', box: [770, Y(100), 996, Y(96)], top: 1}); G.text(860, Y(94), 'Goal 92 to 96%', {fs: 17, col: '#5fe08a', w: 800, box: [770, Y(96), 996, Y(92)], top: 1}); G.text(860, Y(88.5), 'Under 92%: too little reaches the tissues', {fs: 14, col: '#ffb04a', box: [770, Y(92), 996, Y(85)], top: 1}); }
+    G.title(p.title || 'Give only as much oxygen as he needs: turn the FiO₂ down until the SpO₂ rests between 92 and 96%');
+  };
   A.tx_niv = (G, p) => {
     G.bg('#142030', '#05090e'); { const c = G.ctx; c.save(); c.beginPath(); c.rect(545, 215, 455, 385); c.clip(); LF(G, 600); c.restore(); }
     const f = G.k(.5, 4), br = (G.t * 18 / 60) % 1, ip = br < .4;
@@ -765,7 +785,7 @@
     'trach-disp': {ett: 'trach'}, 'trach-block': {ett: 'trach'}, 'trach-bleed': {ett: 'trach'}, 'flu-ards-ecmo': {cons: [0, 1, 2, 3, 4]},
   };
   // ---------------------------------------------------------------- treatments
-  const TXA = {nc: ['tx_o2', {dev: 'nc'}], venturi: ['tx_o2', {dev: 'venturi', note: 'Fixed FiO₂: safe in CO₂ retainers'}], nrb: ['tx_o2', {dev: 'nrb'}], hfnc: ['tx_o2', {dev: 'hfnc', note: 'Warm, humid flow washes out dead space; a little PEEP'}], o2down: ['tx_o2', {dev: 'o2down', title: 'Less oxygen for CO₂ retainers: target SpO₂ 88–92% (too much worsens V/Q and the Haldane effect, CO₂ rises)'}], bvm: ['tx_o2', {dev: 'bvm', title: 'Bag-valve-mask with 100% oxygen: you breathe for the patient while you sort out the cause'}], hbo: ['tx_o2', {dev: 'hbo'}], fio2max: ['tx_vent', {kind: 'fio2'}],
+  const TXA = {o2goal: ['tx_o2goal', {}], nc: ['tx_o2', {dev: 'nc'}], venturi: ['tx_o2', {dev: 'venturi', note: 'Fixed FiO₂: safe in CO₂ retainers'}], nrb: ['tx_o2', {dev: 'nrb'}], hfnc: ['tx_o2', {dev: 'hfnc', note: 'Warm, humid flow washes out dead space; a little PEEP'}], o2down: ['tx_o2', {dev: 'o2down', title: 'Less oxygen for CO₂ retainers: target SpO₂ 88–92% (too much worsens V/Q and the Haldane effect, CO₂ rises)'}], bvm: ['tx_o2', {dev: 'bvm', title: 'Bag-valve-mask with 100% oxygen: you breathe for the patient while you sort out the cause'}], hbo: ['tx_o2', {dev: 'hbo'}], fio2max: ['tx_vent', {kind: 'fio2'}],
     niv: ['tx_niv', {}], intubate: ['tx_intubate', {}], reintubate: ['tx_intubate', {title: 'Re-intubate: the tube is out or in the esophagus (no CO₂ trace means no tube in the trachea)'}], extubate: ['tx_vent', {kind: 'sbt', title: 'Extubation: when the cause is fixed, the patient is awake, coughs, and passed a breathing trial'}], trach: ['tx_ettfix', {kind: 'cuff', title: 'Tracheostomy: a shorter airway through the neck for long ventilation; easier weaning and mouth care'}],
     suction: ['tx_suction', {}], bronch: ['tx_suction', {kind: 'bronch'}], ettback: ['tx_ettfix', {kind: 'disp', title: 'Pull the tube back until both sides move and breath sounds are equal (tip 3–5 cm above the carina, ~21–23 cm at the teeth)'}], advance: ['tx_ettfix', {kind: 'cuff', title: 'Advance the tube so the cuff sits below the cords again'}], cuff: ['tx_ettfix', {kind: 'cuff', title: 'Re-inflate the cuff to 20–30 cmH₂O: seals the airway without crushing the tracheal lining'}], biteblock: ['tx_ettfix', {kind: 'obst', title: 'Bite block and more sedation: the patient was biting the tube closed'}],
     vt6: ['tx_vent', {kind: 'lung', fill: 1}], peep: ['tx_vent', {kind: 'peep', fill: 1}], peepup: ['tx_vent', {kind: 'peep'}], ventslow: ['tx_vent', {kind: 'slow'}], sbt: ['tx_vent', {kind: 'sbt'}], restsupport: ['tx_vent', {kind: 'rest'}], wake: ['tx_antidote', {kind: 'wake', title: 'Sedation hold (spontaneous awakening trial): wake the patient daily, then try a breathing trial'}],

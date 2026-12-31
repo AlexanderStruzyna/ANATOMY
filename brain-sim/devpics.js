@@ -21,6 +21,14 @@
     return [x + w * .55, y + h - 20, y + h + 16];
   }
 
+  // a lumbar drain is judged by how much fluid leaves in an hour
+  function volume(G, x, y, w, h, s) {
+    G.later(() => { const c = G.ctx, big = (G.fk || 1) > 1.15, v = Math.round(s.rate), bad = v > 20 || v < 2, col = bad ? '#ff8a7a' : '#8fd0f4'; c.save(); c.fillStyle = '#04080b'; c.strokeStyle = '#4a6474'; c.lineWidth = 3; c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill(); c.stroke();
+      G.text(x + 14, y + 24, 'Drained this hour', {fs: big ? 21 : 15, al: 'left', col: '#a9bcc8', raw: 1}); G.text(x + w - 14, y + (big ? 60 : 32), v + ' mL', {fs: 30, al: 'right', w: 800, col, raw: 1}); const X = x + 16, W2 = w - 32, Y = y + h - 40; c.fillStyle = '#16232d'; c.fillRect(X, Y, W2, 16); c.fillStyle = 'rgba(95,224,138,.35)'; c.fillRect(X + W2 * 5 / 40, Y, W2 * 10 / 40, 16); c.fillStyle = col; c.fillRect(X, Y + 4, W2 * cl(s.rate / 40), 8); c.restore();
+      G.text(X + W2 * 10 / 40, Y + 28, 'often ordered: 5 to 15', {fs: big ? 17 : 13, col: '#8ff0b4', raw: 1}); });
+    return [x + w * .5, y + h - 4, y + h + 14];
+  }
+
   // ---------------------------------------------------------------- 1. the tip of the catheter in the ventricle, large
   P.tip = (G, s) => {
     const c = G.ctx, col = csfCol(G, s); G.bg('#e2a7a4', '#b9767c'); G.tissue(0, 0, 1000, 600, '#e4aaa4', 5, 260, .8);
@@ -96,6 +104,7 @@
     if (s.bleed > .02) { const m = mixp(E, T0, .5); G.clot(m[0] + 6, m[1], 54, 62, cl(s.bleed), 6); A.bleed = [m[0] + 24, m[1] + 10]; }
     if ((s.ins ?? 1) > .01) { const tp = [[O[0] - 34, O[1] - 60], O, E, T], bad = !/horn|contra|third/.test(s.tgt || 'horn') || (s.pull || 0) > .5; tube(G, tp, 12, s, {flow: s.drip, n: 10}); tube(G, tp.slice().reverse(), 12, s, {flow: s.drip, n: 14}); G.glow(T[0], T[1], 34, bad ? '#ff7a5a' : '#8fe0ff', .5 + .25 * Math.sin(G.t * 3)); A.cath = mixp(E, T, .45); }
     if (s.air2 > .05) { for (const x of [-44, 44]) { const p = q([x, -57]); c.save(); c.fillStyle = 'rgba(8,10,14,.92)'; c.beginPath(); c.ellipse(p[0], p[1], 26 * s.air2, 10 * s.air2, 0, 0, TAU); c.fill(); c.strokeStyle = '#cfe2ee'; c.stroke(); c.restore(); } A.air = q([44, -66]); }
+    if (s.massL > .02) { G.clot(664, 300, 88, 82, cl(s.massL), 4); A.massL = [690, 300]; }
     if (D > 4) A.sdh = [cx - 238 + D * .25, cy - 40]; A.cn = q([-70, -30]); A.cap = q([-112, -30]); A.hyp = q([0, 48]);
     G.text(40, 40, 'Patient’s right', {fs: 15, al: 'left', col: '#a9bcc8'}); G.text(960, 40, 'Patient’s left', {fs: 15, al: 'right', col: '#a9bcc8'});
     return A;
@@ -125,19 +134,19 @@
     const bx = 806, by = 452, z = .92, up = s.head ?? .3, own = Object.prototype.hasOwnProperty.call(c, 'rotate'), rot = c.rotate; let n = 0;
     c.rotate = function (a) { return rot.call(c, n++ ? a : up); }; try { window.CaseWalk.bed(G, bx, by, z, {posture: 'semi', eyes: s.eyes || 'closed', yrs: 58, rr: 14, look: {gown: '#7fa6c8'}}); } finally { if (own) c.rotate = rot; else delete c.rotate; }
     const at = (x, y) => { const X = x - 80, Y = y, cs = Math.cos(up), sn = Math.sin(up); return [bx + z * (-22 + X * cs - Y * sn), by + z * (12 + X * sn + Y * cs)]; };
-    const ear = at(-180, -40), site = at(-216, -62), PXC = 9, zero = s.zfix > .001 ? by + z * (12 - 260 * Math.sin(.12) - 40 * Math.cos(.12)) : ear[1], ch = ear[1] - s.lvl * PXC, px = 262;   // PXC: picture units for 1 cm of height
+    const ear = at(-180, -40), site = s.lum ? at(26, 26) : at(-216, -62), PXC = 9, zero = s.zfix > .001 ? by + z * (12 - 260 * Math.sin(.12) - 40 * Math.cos(.12)) : ear[1], ch = ear[1] - s.lvl * PXC, px = 262;   // PXC: picture units for 1 cm of height
     // pole, scale in cmH2O from the ear
     c.fillStyle = '#7d8b97'; c.fillRect(px - 64, 34, 9, 520); c.fillRect(px - 100, 546, 82, 9); c.fillStyle = '#e9edf0'; c.fillRect(px - 48, zero - 25 * PXC, 20, 32 * PXC);
     for (let q = -5; q <= 25; q += 5) { const y = zero - q * PXC; c.fillStyle = q ? '#33424e' : '#d8402b'; c.fillRect(px - 48, y - 1, 20, q ? 2 : 4); if (q % 10 === 0) G.text(px - 72, y, String(q), {fs: 14, al: 'right', col: q ? '#c6d3dc' : '#ff9b8a', w: 700}); }
     // level line from the ear
     c.save(); c.setLineDash([10, 7]); c.strokeStyle = '#ff6a55'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(px - 28, zero); c.lineTo(ear[0] - 6, zero); c.stroke(); c.restore(); if (Math.abs(zero - ear[1]) > 8) { G.arrow(ear[0] - 40, zero, ear[0] - 40, ear[1], '#ffd34a', 4); G.dot(ear[0], ear[1], 7, '#ffd34a', 10); }
     // the tubing: head, connector, stopcock with transducer at the zero line, chamber, bag
-    const kk = cl(s.kink || 0), dc = cl(s.disc || 0), con = [site[0] - 62, site[1] - 26], stp = [px + 52, zero + 2], low = Math.min(516, Math.max(site[1], zero) + 104), KP = [stp[0] + 74, low - 6];
+    const kk = cl(s.kink || 0), dc = cl(s.disc || 0), con = s.lum ? [site[0] - 80, site[1] + 44] : [site[0] - 62, site[1] - 26], stp = [px + 52, zero + 2], low = Math.min(516, Math.max(site[1], zero) + 104), KP = [stp[0] + 74, low - 6];
     let lineA = curve([con, [con[0] - 26, con[1] + 40], [KP[0] + 34, low - 34], KP, [stp[0] + 28, low - 46], stp]); if (kk > .02) lineA = curve([con, [con[0] - 26, con[1] + 40], [KP[0] + 34 * (1 - kk * .4), low - 34], [KP[0] + 10, KP[1] + 10 * kk], [KP[0] - 4, KP[1] + 10 * kk], [KP[0] - 14, KP[1] - 26 * kk], [stp[0] + 26, low - 56], stp]);
     if (dc > .02) lineA = lineA.map(([x, y], i) => [x - 14 * dc * cl(1 - i / 26), y + 86 * dc * cl(1 - i / 26)]);
     const riser = [stp, [px + 52, ch - 74], [px + 14, ch - 84], [px + 8, ch - 48]].reduce((a, p, i, L) => i ? a.concat(curve([L[i - 1], p], 8)) : a, []), bagTop = [px + 8, Math.min(470, Math.max(zero + 96, ch + 110))];
     const past = s.drip * (1 - dc);
-    tube(G, [[px + 8, ch + 40], bagTop], 9, s, {flow: past, n: 5, seed: 6}); tube(G, riser, 10, s, {flow: past, n: 9, seed: 4}); tube(G, lineA, 11, s, {flow: past, n: 13, seed: 2}); tube(G, curve([site, [site[0] - 34, site[1] - 34], con]), 11, s, {flow: Math.max(past, dc), n: 5, seed: 1});
+    tube(G, [[px + 8, ch + 40], bagTop], 9, s, {flow: past, n: 5, seed: 6}); tube(G, riser, 10, s, {flow: past, n: 9, seed: 4}); tube(G, lineA, 11, s, {flow: past, n: 13, seed: 2}); tube(G, curve([site, s.lum ? [site[0] - 40, site[1] + 34] : [site[0] - 34, site[1] - 34], con]), 11, s, {flow: Math.max(past, dc), n: 5, seed: 1});
     // little swing of the fluid with each heartbeat while the catheter is open
     if (s.swing > .05 && past < .03) { const u = .5 + .06 * Math.sin(G.t * 6.6) * s.swing, p = G.along(riser, u * .8); G.dot(p[0], p[1], 7, '#dff6ff', 12); }
     c.fillStyle = '#e8eef2'; c.beginPath(); c.roundRect(con[0] - 11, con[1] - 7, 22, 14, 4); c.fill();
@@ -152,7 +161,7 @@
     if (past > .02) { const u = (G.turn('drop', .5 + 1.4 * past)) % 1; G.dot(px + 8, ch - 42 + u * u * (76 - lvlf), 5.5, G.mix(col, '#ffffff', .3), 6); }
     // bag
     c.save(); c.fillStyle = 'rgba(214,230,240,.24)'; c.strokeStyle = '#c6d6e0'; c.lineWidth = 2.5; c.beginPath(); c.roundRect(px - 26, bagTop[1], 70, 76, 10); c.fill(); c.stroke(); const bf = 12 + 50 * cl(s.bag ?? .35); c.fillStyle = G.rgba(G.mix(col, '#1d5273', .2), .8); c.beginPath(); c.roundRect(px - 22, bagTop[1] + 72 - bf, 62, bf, 8); c.fill(); c.restore();
-    const mw = (G.fk || 1) > 1.15 ? 390 : 350, mo = monitor(G, 1000 - mw - 14, 66, mw, 168, s);
+    const mw = (G.fk || 1) > 1.15 ? 390 : 350, mo = (s.lum ? volume : monitor)(G, 1000 - mw - 14, 66, mw, s.lum ? 128 : 168, s);
     if (st.zoom) lens(G, s, st.zoom, {stop: stp, filter: [px - 6, ch - 57], kink: KP, air: [stp[0] + 33, stp[1]], disc: con, drip: [px + 8, ch - 8]}[st.zoom]);
     if (s.flushx > .05) G.arrow(stp[0] + 20, stp[1] + 26, stp[0] + 90, stp[1] + 26, '#7af0a0', 5, s.flushx);
     return {chamber: [px + 34, ch - 6], filter: [px + 2, ch - 57], stop: [stp[0] + 10, stp[1] - 14], trans: [stp[0] + 44, stp[1]], zero: [ear[0] - 80, zero], ear, kink: [KP[0], KP[1] + 6], disc: [con[0], con[1] + 6], bag: [px + 38, bagTop[1] + 40], drip: [px + 8, ch - 20], mon: mo, site, line: G.along(lineA, .45), clamp: mixp(site, con, .55), bed: at(-60, 0)};

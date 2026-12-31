@@ -84,5 +84,5 @@
   };
   const clamp01 = v => Math.max(0, Math.min(1, v)), old = L.anims; L.anims = K => Object.assign(old ? old(K) : {}, anims(K));
   L.m['trach-bleed'] = {k: 'blood', a: 'tif10'};
-  L.own = Object.assign(L.own || {}, {'trach-bleed:cuff': ['tif10', {k: 'press'}], 'trach-bleed:reintubate': ['tif10', {k: 'oral'}]});
+  L.own = Object.assign(L.own || {}, {'ards:o2goal': ['tx_o2goal', {f0: 80, f1: 66, s0: 97, s1: 95}], 'trach-bleed:cuff': ['tif10', {k: 'press'}], 'trach-bleed:reintubate': ['tif10', {k: 'oral'}]});
 })();
