@@ -69,8 +69,8 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
   .redo,.redo.tight{font-size:0;padding:0;width:34px;flex:none}.redo::before{content:'\21BB';font-size:18px;line-height:1}
   /* nine chapters fit on the narrowest phone: the numbers share what the open chapter leaves, so the page never slides sideways */
   nav.guide #stages li{flex:0 4 32px;min-width:26px}nav.guide #stages li:has([aria-current]){flex:0 1 auto;min-width:0}nav.guide #stages button:not([aria-current]){width:100%;padding:0;justify-content:center}
-  /* a long chapter name ends in "…" instead of pushing the page sideways, and the other numbers stay wide enough to read */
-  nav.guide #stages [aria-current]{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;line-height:36px}nav.guide #stages [aria-current] span{display:inline-grid;vertical-align:baseline;margin-right:8px;line-height:1}nav.guide #stages button:not([aria-current]) span{width:min(22px,100%);height:auto;aspect-ratio:1}
+  /* a long chapter name takes two lines instead of being cut off or pushing the page sideways, and the other numbers stay wide enough to read */
+  nav.guide #stages [aria-current]{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:7px;max-width:100%;overflow:hidden;white-space:normal;text-align:left;text-wrap:balance;font-size:13.5px;line-height:1.15;padding:2px 8px}nav.guide #stages [aria-current] span{line-height:1}nav.guide #stages button:not([aria-current]) span{width:min(22px,100%);height:auto;aspect-ratio:1}
 }
 @media (prefers-reduced-motion:reduce){#bar i{transition:none}}
 

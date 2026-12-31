@@ -4413,3 +4413,331 @@ warn: An SGLT2 inhibitor also has to pause on days with diarrhea [sickday23]. It
 - <b>"Turn it off" is a sentence to listen to.</b> First stop the pain, then talk, then he decides.
 - <b>Diarrhea and heart tablets.</b> Some pause, the beta blocker stays, and the team hears of it on the first day.
 He came with three blows in the chest and one question: "Can this be stopped?" It could. What stopped it was not a fourth shock, but salt, sleep and a shield against his own alarm.
+
+=== heart:aivr | 36
+# Wide and slow
+@patient
+
+## Seconds after the balloon | g1=His right coronary artery
+The artery that feeds the lower wall of his heart was closed by a clot, at the place that the picture marks. A balloon on a thin wire has just opened it, and blood runs again. Within seconds four messages arrive.
+table: Message | What you see or hear | What it means
+row: The pain | He says that it is going away | Starved muscle gets oxygen again
+row: The ST segments in II, III and aVF | They come down | The lower wall begins to recover
+row: The film of the artery | The dye runs to its end as fast as in a healthy artery | This speed has a name, TIMI 3. The scale goes from 0, nothing flows, to 3
+row: The monitor | Wide, strange beats, 78 a minute | This is the question of the whole case
+Three messages say that he is better. The fourth looks like an alarm. Your task is to find out whether it is one.
+How a balloon opens an artery, and how fast this has to happen, stands in <a href="case.html?guide=heart:pmvt" target="_blank" rel="noopener">the case of the police dispatcher</a>. This case is about the minutes and the days after it.
+
+## Read the man before the screen | g3p=His four chambers
+A strange rhythm is judged by what it does to the person. So look at him first. He is comfortable, and the pain is easing.
+table: Number | In him | What it says
+row: Heart rate | 78 a minute | Neither slow nor fast. Time enough to fill
+row: Blood pressure | 108/66 mmHg | On the low side for a man with high blood pressure, but enough
+row: Oxygen saturation (SpO2) | 97% | The lungs are dry
+row: Cardiac index (CI) | 2.4 liters a minute for each square meter of body. Usual: 2.5 to 4 | Just below. The lower wall is still weak
+row: Potassium and magnesium | 4.1 mEq/L and 2.0 mg/dL | Both in the usual range. No salt is missing
+sum: Mean arterial pressure (MAP) | (108 + 2 × 66) ÷ 3 = 80 mmHg | Brain and kidneys are well supplied
+sum: Blood per beat | 2.4 liters ÷ 78 beats = 31 mL for each square meter | Usual: 33 to 47. A little small. Keep this number, because it will rise later
+The cardiac index comes from the simulator. In real life nobody would put in a catheter to measure it in a man who looks so well.
+
+## Wide and fast are two questions | x:ekg/aivr-heart=Where each wide beat starts
+Many people see wide beats and think of a deadly rhythm. But width and speed tell two different things.
+- <b>Width</b> tells how the wave travels. A beat that starts in the muscle of a ventricle creeps from cell to cell. The fast wires are not used, so it takes longer than 0.12 seconds, three small boxes.
+- <b>Speed</b> tells how hard the heart is driven. A heart that beats too fast has no time to fill.
+His beats are wide, but they are not fast. This rhythm has a name of its own: accelerated idioventricular rhythm (AIVR). Take the name apart and it explains itself. "Idio" means its own, "ventricular" means from the ventricle, and "accelerated" means faster than the 20 to 40 beats that a ventricle makes as a backup.
+table: Beats from a ventricle | Rate | What it is
+row: Backup | Under 50 a minute | Nothing faster leads, so the ventricle helps out
+row: Accelerated | 50 to 110 a minute | A spot is a little faster than the sinus node. This is his rhythm
+row: Tachycardia | Above that | A racing circle or a racing spot
+The limits of 50 and 110 stand in a review of this rhythm [ivrstat23].
+sum: Time for one of his beats | 60 ÷ 78 = 0.77 seconds | At 190 a minute it would be 0.32 seconds. His heart has more than twice as long to fill
+
+## The artery is open. Is the muscle fed? | x:leads/aivr-II-III-aVF=His 12 leads now
+The film shows the large artery. It cannot show the thousands of tiny vessels behind it. Some of them may be blocked by crumbs of the clot and by swollen cells. In up to 60% of people the muscle is not fed well again, although the artery was opened in time [mvo26].
+For this question the EKG is better than the film. Look at the lead in which the ST segment stood highest, and measure it again 30 to 60 minutes after the balloon.
+num: 5.4% against 10.4% | died of the heart, had a new heart attack or a failing heart within a year. The 5.4% are the people whose ST segment came down by 70% or more | 7,654 people after a balloon. The strip tells early who needs closer care | streso24
+sum: An example with 4 mm before the balloon | 70% of 4 = 2.8 mm, so at most 4 − 2.8 = 1.2 mm may be left | Measure the same lead, with the electrodes at the same places
+watch: Do not measure ST segments in the wide beats. A beat that starts in the ventricle bends its own ST segment and T wave, with or without a heart attack. Wait for the narrow beats.
+
+? The alarm of the monitor calls out "ventricular tachycardia", and a colleague pulls the defibrillator closer. Which finding speaks most clearly against that name? | Wide and slow | g3=A heart, cut open
++ The rate of 78 a minute || Ventricular tachycardia is a fast rhythm. A wide rhythm between 50 and 110 a minute has a name of its own, and it needs another answer.
+- The blood pressure of 108/66 || Some people stay awake in a true ventricular tachycardia and keep a good pressure for hours. Pressure tells how urgent it is. It does not give the rhythm its name.
+- The oxygen saturation of 97% || The lungs can be dry in a very dangerous rhythm. This number tells about the way of the oxygen into the blood.
+- The potassium of 4.1 mEq/L || Low potassium makes attacks more likely, but a man with a normal value can have one all the same. The name comes from the strip.
+
+# Who leads?
+## Three places can lead a heart | heart/conduct/4=A backup beat
+Many cells of the heart can fire on their own. They do not vote about it. There is one rule: <b>the fastest one leads</b>. Its wave runs through the heart and sets all slower cells back to the start, before they can fire themselves.
+table: Place | Its own speed | When it leads
+row: Sinus node, in the right atrium | 60 to 100 a minute | In almost everybody, all the time
+row: Cells around the AV node | 40 to 60 a minute | When the sinus node is too slow, or its signal gets stuck
+row: Cells in the ventricles | 20 to 40 a minute | When nothing else comes from above
+So there are two ways in which a spot in the ventricle can become the leader. Either everything above it gets <b>slower</b>, or the spot itself gets <b>faster</b>. In him both happen at the same time. The next pages show how.
+The picture comes from another heart, whose signal is blocked on the way down. It shows how a beat from the ventricle spreads.
+
+## The lower wall fills with acid | vascular/plaque-rupture/3=The clot;g2=The pale wall
+His right coronary artery was shut. The muscle of the lower wall went on working for a moment, and then the oxygen was gone.
+Without oxygen a cell can burn sugar only halfway. What is left over is acid. The cell throws the acid out, and for each portion that leaves it has to let <b>sodium</b> in [nhe19]. So the starving cells slowly fill with sodium. As long as the artery is closed this goes on slowly, because the acid also piles up outside.
+why: Keep two words from this page: acid out, sodium in. They explain why the trouble starts at the very moment when help arrives.
+
+## Blood returns, and calcium comes in | g2p=Calcium floods the lower wall
+Now the balloon opens the artery. Fresh blood washes away the acid around the cells. Suddenly the way out is free, and the exchange runs at full speed. Acid rushes out and sodium rushes in. The picture shows what comes next, in green.
+The cell wants to get rid of the sodium. For this it uses a second exchanger, and that one works with <b>calcium</b>: sodium goes out, calcium comes in [nhe19]. Within seconds the cells are flooded with calcium.
+Calcium is the signal for a heart cell to pull. A cell with too much of it cannot keep still. It fires on its own, again and again, faster than the 20 to 40 beats of a backup.
+how: In mice with type 2 diabetes the flood of calcium was larger than in healthy mice, and their hearts recovered less well after the blood came back [nhedb12]. He has type 2 diabetes. Whether the same is true in people cannot be told from mice.
+So this rhythm is no sign that the balloon failed. It is a side effect of the help.
+
+## The lower wall steps on the brake | g4=Sinus node and AV node
+The lower wall of the heart has something that the front wall has much less of: many fine nerve endings that belong to the <b>vagus nerve</b>. This nerve is the brake of the heart.
+When these endings are stretched, or when the chemistry around them changes, they send a message to the brain. The answer comes back within a heartbeat: slower pulse, wider vessels, lower pressure [bjr83]. It can happen when the artery closes, and it can happen again when it opens.
+num: 6 of 10 | people with a heart attack of the lower wall got a very slow pulse and a low pressure when a medicine dissolved their clot | A small group from 1992, and four of the six had a slow sinus node. Atropine helped within a minute | infbrady92
+num: 479 against 649 pg/mL | norepinephrine, the messenger of the gas pedal, in the blood one hour after the balloon. The 479 is the value of the people with AIVR | 125 people with a recorder for 24 hours. Those with AIVR also had a slower pulse over the whole day | aivrholt05
+sum: How much less of the messenger | (649 − 479) ÷ 649 = 0.26, about a quarter less | Less gas pedal and more brake. This holds the sinus node back
+
+## The spot overtakes | x:ekg/aivr-cal=His rhythm, beat by beat
+Now put both together. The sinus node is held back by the brake. The spot in the lower wall is pushed by calcium. All it takes is a small difference.
+sum: The sinus node of the simulator | 68 a minute: 60 ÷ 68 = 0.88 seconds from wave to wave | Not ill, only a little slow
+sum: The spot in the lower wall | 78 a minute: 60 ÷ 78 = 0.77 seconds from beat to beat | It is ready 0.11 seconds earlier, each time
+A tenth of a second decides who leads. When the wave from the sinus node reaches the AV node, the ventricles have already been set off from below, and the wave finds them asleep.
+And this also tells you how it will end. The calcium is pumped out within minutes, and the spot gets slower. Or the brake is released, and the sinus node gets faster. In both cases the usual leader is back, without any medicine.
+
+>> Put the way to the wide rhythm in the right order | Who leads? | g5=A heart in 3D
+
+? In him the sinus node fires 68 times a minute and the spot in the ventricle 78 times. What has to happen before the sinus node leads again? | Who leads? | g4=Sinus node and AV node
++ It fires faster than the spot, or the spot gets slower || The fastest cell leads. So it does not matter which of the two changes, as long as the sinus node is ahead again.
+- The sinus node has to be repaired with a second balloon || The node is not broken. It fires at 68 a minute, and it was only overtaken.
+- The spot has to die, and this takes about two days || The spot is living muscle that is upset for a while. Many of its cells recover, and the rhythm goes away long before that.
+- A shock has to stop both of them, so that they restart || A shock ends a circle. Here a spot fires a little too fast, and after a shock it would simply go on.
+
+## A good sign, but not a proof | x:ekg/aivr-pulse=Each wide beat makes a pulse
+You will often hear: "Wide beats after the balloon? Good, then the artery is open." Is this true? It depends on how the artery was opened.
+table: How it was opened | What the studies say
+row: With a medicine that dissolves the clot, and nobody can see the artery | If AIVR came within 2 hours, the medicine had worked in 94 of 100. But more than half of all successes came without it. 200 people [aivrstk16]
+row: With a balloon, under X-ray | AIVR was as common with slow flow as with fast flow, 13% against 16%. 125 people [aivrholt05]
+row: Not opened at all | It can also appear while the artery is still closed, as in a man with a heart attack of the lower wall [aivrclosed21]
+So in the cath lab the rhythm tells you nothing new. The film has already shown that his artery is open. In a small hospital without a cath lab it can be a welcome hint.
+How often does it come? Studies of people who got a balloon counted 15% [aivrholt05], 19% [reperva25] and 42% [aivr09]. They watched in different ways and for different times. But in all of them this rhythm is an everyday visitor in the cath lab, and nobody should be surprised by it.
+
+# Read the strip
+## Five looks at one strip | g4p=His strip;x:ekg/aivr-meas=Measure it
+Take the calipers and go through the strip in the same order every time. Then you never have to guess.
+table: Look | In his strip | What it tells
+row: Speed | 78 a minute | Between 50 and 110. Not an attack
+row: Rhythm | The same distance from beat to beat | A spot that fires evenly
+row: P waves | They are there, but they do not belong to the wide beats | The sinus node goes on in its own time
+row: Width of the QRS complex | More than 0.12 seconds, three small boxes | The wave starts in the muscle of a ventricle
+row: Shape | Every wide beat looks like the last one | One spot, and not several
+Two of these looks, speed and P waves, give you the name. The other three tell you that you are dealing with one quiet spot and not with chaos.
+The second picture is an example at 76 a minute, so its gaps are 0.79 seconds long. Its QRS complexes measure 0.16 seconds, four small boxes.
+sum: From boxes to speed | 78 a minute is one beat every 0.77 seconds, and 0.77 ÷ 0.2 = 3.8 large boxes | Between three and four large boxes from beat to beat: this fits 75 to 100 a minute
+
+## P waves that walk through | x:ekg/aivr-march=P waves with their own clock
+Look for the small round waves before, in and after the wide beats. Mark one, then the next. They come in a steady rhythm of their own. The wide beats do the same, in a slightly faster one. Two clocks tick in one heart, and neither listens to the other. This is called AV dissociation.
+Because the two clocks are so close to each other, a P wave often seems to stand right before a wide beat, as if it had caused it. A few beats later it has slipped away.
+sum: How far a P wave slips with each beat | 0.88 − 0.77 = 0.11 seconds, almost three small boxes | Watch the distance between P wave and wide beat. If it changes, they do not belong together
+sum: After how many beats it is back at the same place | 0.88 ÷ 0.11 = 8 beats | One look at a strip of three beats is not enough. Take a long one
+tip: Print a long strip at the first wide beat, and keep it. In five minutes the rhythm may be gone, and then nobody can prove what it was.
+
+## The two beats that prove it | x:ekg/aivr-ask=Look between the wide beats
+At the start and at the end, when both leaders are equally fast, his record shows two special kinds of beats.
+- <b>The capture beat.</b> A wave from the sinus node arrives when the ventricles are just awake. For one beat it captures them. You see a P wave and then a normal, narrow beat in the middle of the wide ones.
+- <b>The fusion beat.</b> The wave from above and the wave from the spot set out at almost the same moment and meet halfway. The beat looks like a mixture, half narrow and half wide.
+Both prove the same thing: the wires of his heart are intact, and the wide beats come from a second place, in the ventricle. In a scoring system for wide fast rhythms, this proof alone counts two points, twice as much as any other sign [vtscore17].
+warn: They prove <b>where</b> the wide beats come from. They do not tell whether this is dangerous. A true ventricular tachycardia has such beats too. The speed separates the two.
+watch: The strip of the simulator shows the middle of the rhythm, so you will not find these beats in it. In a real strip look at the first and the last few seconds.
+
+## What the team finds | x:leads/aivr-II-V1-V6=His 12 leads;g6=His heart
+find: Skin and pain | Comfortable, the pain is easing | A heart in trouble makes people pale and wet. His skin and his words are the first proof that this rhythm carries him
+find: Troponin | Rising, as expected | It leaves the dead cells and is washed out when the blood comes back. A higher value in the next hours is no sign of a new attack
+find: Potassium and magnesium | 4.1 mEq/L and 2.0 mg/dL | Low values would make every spot more restless. His are fine, so nothing has to be replaced
+find: Film of the artery | TIMI 3 flow in the right coronary artery | The help has worked. This tells why the rhythm comes now
+find: The place in the groin | Dry | The catheter went in through the artery of the leg. In a man with a body mass index (BMI) of 41 kg/m² a bleed there hides deep in the tissue
+find: Medicines at home | Metformin and allopurinol, no digoxin | Too much digoxin can cause the same rhythm. This question belongs to every accelerated rhythm without a heart attack
+
+@alike Wide beats, and nobody races. What could it be? | g3=A heart, cut open
+dx: Accelerated idioventricular rhythm | Rate 50 to 110, and P waves that come and go without a link | A spot in the ventricle is a little faster than the sinus node. It needs patience
+dx: ! Slow ventricular tachycardia | Rate above 110, often in somebody who takes amiodarone | The medicine slows the circle but does not end it. The rhythm needs treatment
+dx: ! Third-degree AV block with a backup from the ventricle | Many P waves, few wide beats, usually under 40 a minute | Nothing gets through from above. The backup keeps the person alive and must never be silenced
+dx: ! High potassium | Wide, clumsy beats without P waves, in kidney failure | The whole muscle conducts slowly. Calcium is needed at once
+dx: Sinus rhythm with a bundle branch block | Exactly one P wave before each wide beat, always at the same distance | The usual leader is in charge. Only one wire is broken
+dx: A pacemaker that paces | A thin spike before each wide beat | A wire in the right ventricle starts each beat
+settle: One question settles most of it: are there P waves, and do they keep their distance to the wide beats?
+trap: Do not judge by the shape of one beat. All six can look alike in a single lead.
+
+? A woman of 74 feels faint. Her strip shows wide beats at 34 a minute. P waves come 88 times a minute, and they have no link with the wide beats. What is this? | Tell it apart | heart/conduct/0=A signal on its way down
++ A complete block with a backup || There are far more P waves than beats. The signals from above do not get through, and a spot in the ventricle keeps her alive at a slow pace. It must not be silenced.
+- Accelerated idioventricular rhythm || In that rhythm the spot in the ventricle is faster than the sinus node, and its rate lies between 50 and 110. Here it is much slower.
+- Sinus rhythm with a broken wire || Then each wide beat would follow a P wave at a fixed distance. Hers have no link at all.
+- Ventricular tachycardia || That is a fast rhythm. Hers has 34 beats a minute, and this is why she feels faint.
+
+? Between his wide beats stands one narrow beat with a P wave in front of it. What has happened? | Capture beat | x:leads/normal-II-V1=A normal EKG, two leads
++ A signal from the sinus node got through || For one beat the usual leader was ahead. This shows that the wires are intact, and that the wide beats come from another place.
+- A second spot has begun to fire in the ventricle || A beat from a second spot would be wide as well, and it would have another shape. This one is narrow.
+- The artery has closed again for a moment || That would lift the ST segments and bring the pain back. It would not make one single beat narrow.
+- The monitor has lost one of the wide beats || A lost beat leaves a gap. Here a beat is present, with a P wave of its own.
+
+# Hands off, eyes on
+## Waiting is a treatment | g5=His heart while all wait
+The right treatment has no dose. It is called observation, and it is harder than it sounds, because everybody in the room wants to do something.
+Observation means that you know what you are looking for. Say it out loud: "This is AIVR. His pressure is 108/66 and he is awake. We watch him, and we treat only if one of these things changes."
+table: What you watch | How often | What would change the plan
+row: His face and his words | All the time | Pale, wet, confused, new pain
+row: Blood pressure | Every 2 to 3 minutes while it lasts | Systolic pressure under 90 mmHg
+row: The rate of the wide beats | All the time | More than 110 a minute
+row: The shape of the wide beats | All the time | A new shape, or shapes that change
+row: The pulse at the wrist | While you look at the screen | A beat on the screen without a beat at the wrist
+Then the sinus node takes over again. In the simulator his rate is now 76, and look at what the few minutes have cost him.
+sum: Blood per beat, before and after | 31 mL and then 2.7 liters ÷ 76 beats = 36 mL for each square meter | About 15% more, although the heart beats slower
+why: Now the atria squeeze at the right moment again, just before the ventricles. This last portion is called the atrial kick. It was missing while the two clocks ran side by side.
+
+## Why a rhythm medicine can stop his heart | x:mol/nav15-3~silence=The gate that lidocaine plugs
+Lidocaine and amiodarone calm spots that fire on their own. This sounds like a good idea. But think of the rule: the fastest one leads. Who leads if you silence the spot, while the sinus node is still held back by the brake? Perhaps nobody.
+num: 1.03% against 0.41% | had a heart that stood still, with and without lidocaine given as a precaution after a heart attack | More than 6,800 people from four trials. The medicine did not lower the number of deaths, and the quality of the trials was low | lidococh15
+sum: What this means for 10,000 people | 103 − 41 = 62 more hearts that stand still | For a rhythm that would have gone away by itself
+So the rule is not "wide means lidocaine". The rule is: <b>never silence the only leader before you know who takes over.</b> It holds for this rhythm, and it holds even more for the slow backup in a complete block.
+The picture shows flecainide, a relative of lidocaine. Both sit in the same gate for sodium, and without sodium a spot cannot fire.
+
+## If the pressure falls: help the sinus node | g6p=After atropine;x:mol/m3r-2~atropine=At work
+In some people the missing atrial kick and the wide vessels are too much. The pressure falls, they get dizzy or cold. Then you do not fight the spot. You help its rival.
+<b>Atropine</b> takes the brake off. It covers the places where the vagus nerve docks on the sinus node, and the node gets faster. As soon as it is ahead of the spot, it leads.
+num: 1 mg | into a vein, again every 3 to 5 minutes if needed, 3 mg at most | In people with narrowed coronary arteries the US label limits the total to 0.03 to 0.04 mg for each kilogram, and to 2 to 3 mg in all. A racing heart needs more oxygen | atrolab26
+num: 27 of 31 | people with a heart attack and a slow sinus node had fewer wide beats, or none, after atropine | A study of 56 people from 1975. In 15 of 17 the low pressure became normal. Three of the 56 got ventricular tachycardia or fibrillation, so the pads stay on | atropmi75
+num: 17.3% against 49.3% | had a low pressure or a very slow pulse when atropine or salt water was given just before the balloon | 150 people with a heart attack of the lower wall. It is one small trial, and most teams still wait and see | atrostemi26
+sum: The limit for a man of 286 lb (130 kg) | 130 × 0.04 = 5.2 mg | More than 3 mg, so for a heavy man the fixed limit counts and not the one by weight
+In the simulator his sinus node then runs at 102 a minute and his pressure is 118/72 mmHg. This is not better than waiting. It is a price that you pay only when the pressure is too low.
+warn: Ask about a narrow-angle glaucoma and about trouble with passing water. Atropine can cause an attack of the first and close the way in the second [atrolab26].
+
+## When it is something else after all | x:dev/pads=Pads that stay on
+The rhythm is harmless, but the hour is not. The same upset muscle can also start a true attack. So name the limits before you need them.
+table: What you see | What it is now | What you do
+row: Wide beats faster than 110 to 120, pulse felt | Ventricular tachycardia | Prepare a synchronized shock. If he is awake and his pressure holds, there is time for a medicine
+row: Wide or chaotic beats, no pulse | Cardiac arrest | Chest compressions and a shock at once
+row: The wide beats stop and nothing follows | A pause | Atropine and pacing through the pads
+row: The pain comes back, and the ST segments rise | The artery may be closed again | Call the cath lab. Do not wait for the troponin
+num: 7.5% | of people had ventricular tachycardia or fibrillation after a balloon for a heart attack, and all of them within the first 8 hours | 1,050 people. This is why he is watched closely today, even if he feels healthy | norpacs26
+sum: What 7.5% means | 100 ÷ 7.5 = 13.3, about 1 in 13 people | In this study they had diabetes more often than the others. He has it, too
+How a wide rhythm with a pulse is treated is shown in <a href="case.html?guide=heart:vtpulse" target="_blank" rel="noopener">the case of the fire captain</a>.
+
+## Four mistakes of the first minutes | g6=His heart from outside
+err: Giving amiodarone or lidocaine "to be on the safe side" | It can silence the only leader while the sinus node is still slow. With lidocaine as a precaution more hearts stood still [lidococh15] | Watch, and treat only a low pressure
+err: Shocking a wide rhythm of 78 in a man who is awake | A shock ends circles. A spot goes on firing, and he has the pain for nothing | Feel the pulse, measure the pressure, and count the rate first
+err: Taking the pads off because "it is only AIVR" | True attacks come in 7.5% of people, and all of them within 8 hours in one study [norpacs26] | Leave them on until he is settled in the unit with a monitor
+err: Being glad about the rhythm and forgetting the ST segments | The rhythm does not tell whether the muscle is fed | Twelve leads after 30 to 60 minutes, and measure
+
+? Ten minutes later his wide beats run at 134 a minute. He is pale, and his pressure is 84/50 mmHg. What is right now? | A new situation | g2=Two ventricles, cut across
++ This is a tachycardia now: a synchronized shock || The rate is far above 110, and his pressure is falling. The plan for the slow rhythm no longer fits. The shock has to come in step with his beats, after a medicine that lets him sleep if there is time.
+- It is still the same harmless rhythm: go on waiting || The limits were named before. The speed and the pressure have both crossed them, and he cannot wait.
+- The sinus node needs help: 1 mg of atropine || Atropine makes a slow sinus node faster. Here the trouble is a ventricle that is far too fast, and more speed would harm him.
+- He has lost fluid: one liter of saline first || A liter takes many minutes. His pressure falls because the heart races, and the race has to end.
+
+? A colleague holds a syringe of lidocaine: "Wide beats are wide beats. Better safe than sorry." His rate is 78, his pressure 108/66. What do you answer? | Hands off | x:ekg/aivr-hide=His strip
++ "Silence this spot, and perhaps nothing beats" || At this moment the spot leads because the sinus node is slow. In trials of lidocaine as a precaution, more hearts stood still with it than without it.
+- "Good idea, but half of the dose is enough here" || Less of a medicine that can take away his only leader is still a risk without a gain. His pressure is good and the rhythm goes away by itself.
+- "Amiodarone would be better, his heart is weak" || It has the same problem. It calms the spot and also slows the sinus node, which should get faster now.
+- "First we need his potassium, then we give it" || The value is known, 4.1 mEq/L, and it is normal. Even a low value would call for potassium and not for lidocaine.
+
+# The next days
+## The small hole in the groin | vascular/aaa-organ/0=Behind the belly blood can hide
+The wide beats are gone. Now the most dangerous place is no longer in his chest. It is the hole in the artery of his leg, together with two medicines that keep platelets from sticking.
+His groin is dry. But in a man with a body mass index of 41 kg/m² a large bruise can hide below the skin. And if the artery was punctured too high, the blood runs upward behind the belly, where nobody can see it at all.
+table: Early sign of a hidden bleed | Why
+row: Pain in the back, the flank or the lower belly | Blood pushes the tissue behind the belly apart
+row: The pulse rises before the pressure falls | The body makes up for the missing blood at first
+row: He wants to sit up all the time, he is pale and restless | Less blood reaches the brain
+row: Hemoglobin falls hours later | It is a late sign. Do not wait for it
+num: 2.4% against 0.8% | had a serious bleed after a catheter through the leg or through the wrist, among people with a body mass index of 40 or more | From a registry of 47 hospitals. The wrist is the better way for a heavy man. It was not used in him, so his groin needs more looks | radobese16
+num: 6.64% against 1.07% | died in the hospital, with and without a bleed behind the belly | It is rare, about 4 in 1,000 people in this registry. But whoever has one needs help within minutes | rpbmich10
+tip: He need not lie flat for the whole night. In 28 studies with more than 9,000 people, short bed rest was as safe as long bed rest, and those who lay longest had the most back pain [bedrest23]. The team that closed the artery sets the hour.
+
+## Metformin and the dye | renal/atn/1=Kidney cells in trouble
+For the film of his arteries, dye was injected straight into an artery. The kidneys have to remove it, and the kidneys also remove metformin. If they fail for a while, metformin collects, and in rare cases acid builds up in the blood.
+The US label has rules for this moment [metflab26].
+table: What the label says | For him
+row: Stop metformin at the time of the dye, if the dye goes into an artery | This is his case. It also holds in liver disease, in heart failure and with weak kidneys
+row: Measure the kidney function again after 48 hours | His creatinine is not in the story. It is the first number to ask for
+row: Start again when the kidneys are stable | He needs to know the day. Many people never start again, because nobody told them
+Is this pause really necessary? A newer study let 142 people with diabetes take their metformin through the whole procedure. Their lactate did not rise, and nobody had an acidosis [metstop23]. It had no comparison group, so the label still holds.
+sum: When the kidneys are measured again | Dye on Monday at 3 p.m. + 48 hours = Wednesday at 3 p.m. | Write the day and the hour on the discharge plan, if he goes home earlier
+how: In these two days his glucose is measured before meals and at night. Insulin covers high values, if it is needed.
+The picture and its numbers belong to another person, whose kidney cells are badly hurt. This is what the check after 48 hours looks for.
+
+## If the big toe wakes up | musculoskeletal/gout-joint/1=Needles that wait in a joint
+He has gout. Fine needles of uric acid lie in his joints and are quiet as long as nothing disturbs them. A hospital stay is such a disturbance: little to drink, a new diet, a sick body. In the third night the toe can be red, hot and terribly painful.
+Everybody knows what helps against such pain, and for him it is the wrong tablet.
+table: Medicine | For him | Why
+row: Ibuprofen, naproxen | No | They disturb the platelets and the stomach, hold back salt, and raise the risk for the heart
+row: Colchicine, low dose | First choice, if his kidneys work well | Safe for the heart in people with gout [goutheart20]
+row: Prednisone for a few days | If colchicine is not possible | It raises his glucose. Measure more often
+row: Allopurinol | Goes on without a break | It keeps the needles from growing. A stop or a new start can wake them up
+num: 39 more | heart attacks, strokes and deaths from the heart in every 1,000 people with gout in a year, with tablets like ibuprofen instead of colchicine | 18,120 people at the start of allopurinol. It was not decided by lot | goutnsaid25
+warn: Tell him before he goes home, because he may buy ibuprofen in every supermarket. For ordinary pain acetaminophen is the better choice.
+
+## Which tablets does he really need? | x:mol/sglt2-3~gout=Sugar leaves with the urine
+Until today he took metformin and allopurinol. Now a long list is waiting. Each one needs a reason that he can repeat.
+table: Medicine | His reason | What is special in him
+row: Aspirin and a second platelet blocker | They keep the opened place open | Never stop one of them alone, not even for a dentist
+row: A strong statin | It makes the soft places in all his arteries firmer | For life
+row: Beta blocker | Only if his ventricle is weak | Not today, while his sinus node is slow. The ultrasound decides
+row: SGLT2 inhibitor | Diabetes, kidneys and heart | In people with diabetes it also made gout attacks rarer
+row: Semaglutide or a related injection | Diabetes and a body mass index of 41 kg/m² | Nausea at the start. Not in the first bad days
+num: 8.1% against 8.3% | died, had a new heart attack or a failing heart, with and without a beta blocker | 17,801 people whose left ventricle pumped normally after a heart attack, followed for 3.6 years. For them the tablet made no difference | bbnorm26
+num: 45% lower | risk of a gout attack or a new gout medicine with an SGLT2 inhibitor instead of a dummy tablet | 29,776 people in five trials, most of them with type 2 diabetes. One tablet for two of his illnesses | goutsglt23
+How long the two platelet blockers go on, and in which dose, stands in his discharge letter. It is the most important line in it.
+
+## The cigarette is a medicine case, too | vascular/athero/3=A soft place in an artery
+He smokes. Today he has felt what a closed artery is. There will hardly be a better day to talk about it, and he should not have to do it by willpower alone.
+num: 36% lower | risk of dying in people with narrowed arteries who stopped smoking, compared with those who went on | 20 studies. Few tablets reach such a number | quit03
+num: 47.3% against 32.5% | did not smoke after 24 weeks, with varenicline or with a dummy tablet, both started in the hospital after a heart attack | 302 people. They had smoked about 21 cigarettes a day for 36 years | evita16
+sum: How many need the tablet for one more who stops | 100 ÷ (47.3 − 32.5) = 6.8, about 7 people | A very good value for any medicine
+Do not say: "You have to stop." Ask: "What did you like about it, and what are you afraid of?" Then offer the tablet, a phone number for help and a date for the next talk.
+
+## Back to the docks | g5p=Day 4: the wall is soft
+He is 57 years old and lifts, pulls and climbs for his living. His first question on the second day will not be about his ejection fraction. It will be: "When can I work again?"
+num: 152 of 200 | people went back to work after a heart attack that was treated with a balloon | Older people and people with heavy manual work went back less often. The size of the heart attack made no difference | stemiwork10
+num: 1 of 71 | people is spared a new heart attack within a year by a training program for the heart, and one of 17 is spared a hospital stay | 107 trials with 26,886 people | rehab26
+table: Step | What happens
+row: The first week | He walks in the hallway, then on the stairs. The picture shows why not more: on days 3 to 7 white cells clear away the dead muscle, and the new scar is not there yet
+row: The groin | No heavy lifting until the hole is firm. The team tells him the day
+row: The next weeks | Training in a heart program, with a monitor at first
+row: Before the first day at work | A stress test that comes close to his real work: carrying, pulling, cold and wind
+row: At work | Start with lighter tasks, and a letter to the company doctor if he agrees
+For most people like him the way back is open. Say this early, because a man who believes that he is finished will not come to the training.
+
+## When this rhythm is not harmless | x:ekg/aivr-still=Day after day
+In him it lasts for minutes. In a few people the same rhythm comes without a heart attack, or it stays. Then it is another illness with the same face.
+table: Who | What it can be
+row: Somebody who takes digoxin | Too much of it in the blood. Ask about nausea and yellow vision, and measure
+row: A young person with a healthy heart | Mostly harmless. But it is counted for 24 hours
+row: Somebody who has it for most of the day | The ventricle can become weak, because it never beats in step
+row: Somebody with a disease of the right ventricle in the family | The first sign of an inherited disease [aivrarvc88]
+num: More than 73.8% | of all beats in a day: above this limit the left ventricle was weak in a group of 27 people with a long-lasting form | It recovered in most of them within 6 months after treatment. One man refused, got a fever, and died when the rhythm became very fast | aivrfreq21
+So for him one thing remains. If wide beats at this rate are still there tomorrow, the word "harmless" is no longer enough, and the search begins again.
+
+? Four hours after the balloon he complains of pain in his back. His pulse is 114, narrow and regular, and his pressure is 92/60 mmHg. His groin looks dry. What do you think of first? | The hidden bleed | g5=A heart in 3D
++ A bleed behind the belly, which the skin does not show || The hole is in the artery of the leg, and blood can run upward from there. Back pain, a rising pulse and a falling pressure come before any bruise. Help is called at once.
+- The wide rhythm, which has come back || Its beats are wide and its rate is below 110. Now they are narrow and fast. The sinus node is racing for a reason.
+- Back pain from the hard table in the cath lab || This is common, but it does not lower the pressure and does not drive the pulse to 114. Never accept a harmless reason while the pressure falls.
+- A gout attack in the spine, because he drank too little || Gout can do much, but it does not lower the blood pressure within a few hours.
+
+? A man of 63 with gout had a heart attack six days ago and takes two platelet blockers. Tonight his big toe is red and hot. His kidneys work well. What fits best? | Gout after a heart attack | musculoskeletal/gout-joint/2=A joint in the night
++ Colchicine in a low dose, started tonight || It is considered safe for the heart in people with gout. It does not disturb the platelets, and it works best when it is started early.
+- Naproxen, because it works faster than all others || With two platelet blockers it can cause a bleed in the stomach, and tablets of this kind raise the risk for the heart.
+- A pause of allopurinol until the toe is calm again || Any change of the uric acid can keep the attack going. The tablet that he already takes goes on.
+- A third platelet blocker, because a clot is likely || A clot in the foot makes it cold and pale. His toe is hot and red, and one more blocker would only bring bleeding.
+
+# Remember
+## His case in one minute | g7p=His numbers, step by step
+- <b>Who.</b> A 57-year-old longshoreman with a body mass index of 41 kg/m², type 2 diabetes, gout and high blood pressure. He smokes.
+- <b>What.</b> A heart attack of the lower wall. The right coronary artery was opened with a balloon, flow TIMI 3.
+- <b>Then.</b> Within seconds wide, regular beats at 78 a minute. Pressure 108/66 mmHg, pain easing.
+- <b>Name.</b> Accelerated idioventricular rhythm (AIVR), rate 50 to 110. P waves without a link, fusion and capture beats at the start and end.
+- <b>Done.</b> Watched. No lidocaine, no amiodarone, no shock. Atropine only if the pressure falls.
+- <b>Now.</b> Pads and monitor for the first 8 hours, twelve leads after 30 to 60 minutes, looks at the groin, kidneys after 48 hours, no ibuprofen.
+
+## What to take with you | x:ekg/aivr-heart=One spot leads for a while
+- <b>Wide</b> tells where a beat starts. <b>Fast</b> tells how dangerous it is. Count before you act.
+- The fastest place leads the heart. After the balloon, calcium speeds up a spot in the ventricle, and the vagus nerve slows down the sinus node.
+- Between 50 and 110 a minute, regular, awake, with a good pressure: watch.
+- Never silence the only leader. If help is needed, make the sinus node faster.
+- Above 110, without a pulse or with a falling pressure, it is another rhythm with another treatment.
+- The open artery is the start. The fed muscle, the groin, the kidneys and the next cigarette decide how he is doing in a year.
