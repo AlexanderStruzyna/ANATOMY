@@ -1,9 +1,9 @@
 // The breathing muscles at work: see-through lungs, the diaphragm, the neck muscles and the two nerves that drive the diaphragm. A muscle at work is red,
 // a muscle at rest is pale, and an arrow shows which way each half of the diaphragm goes while air flows in. The movement is shown larger than life.
 // The lessons open it (institution/live.js, "x:pump/<state>"). Names stand left and right of the body (../names.js).
-import * as C from './core.js?v=907';
-import {VS} from './path.js?v=907';
-import {Sx} from './phys.js?v=907';
+import * as C from './core.js?v=908';
+import {VS} from './path.js?v=908';
+import {Sx} from './phys.js?v=908';
 import {names} from '../names.js?v=2';
 const {THREE, S} = C, V = (x, y, z) => new THREE.Vector3(x, y, z), GREEN = 0x7be08c, AMBER = 0xffb84d, BLUE = 0xbfeaff;
 const NECK = ['FMA13408', 'FMA13409', 'FMA13392', 'FMA13393', 'FMA13390', 'FMA13391', 'FMA13388', 'FMA13389'], BONE = ['FMA7486', 'FMA7487', 'FMA13322', 'FMA13323'], BELLY = ['FMA13377', 'FMA13378'];

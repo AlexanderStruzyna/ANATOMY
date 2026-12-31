@@ -76,7 +76,7 @@
   function view(k) { const s = sim(); if (s && s.APP && s.APP.view) s.APP.view(k); }
   // a slice left on by an earlier step (and the CT colors that an axial slice switches on) is put away: the chest shows again
   // CT colors go off through the simulator's own button, so that the button shows the state
-  function ctOff() { const s = sim(), S = s && s.C && s.C.S; if (!S || !S.ct) return; const b = [...document.querySelectorAll('#cuts button')].find(x => /CT/.test(x.textContent)); if (b) b.click(); else if (s.C.setCT) s.C.setCT(false); }
+  function ctOff() { const s = sim(), S = s && s.C && s.C.S; if (!S || !S.ct) return; const b = [...document.querySelectorAll('#cuts button')].find(x => x.textContent.trim() === 'CT colors'); if (b) b.click(); else if (s.C.setCT) s.C.setCT(false); }
   function putAway(k) { const s = sim(), S = s && s.C && s.C.S; if (!S) return false; const on = S.cut.on || S.ct; if (S.cut.on) view(k); ctOff(); return on; }
   // ---------------------------------------------------------------- what each kind of step shows
   const LUNG = '#d9a19c', WET = '#7a1f24', AIRC = '#1d3240', ART = '#6d7fb8', VEIN = '#b24c4c', CLOT = '#4a1016', FLU = '#c9b25a', AIR = '#9fd0ff';
