@@ -41,7 +41,7 @@ const shut = () => { window.CellView?.close(); for (const id of ['popCut', 'popK
 async function load(ref, file) {
   const [, kind, key] = /^([ck]):(.+)$/.exec(ref) || [];
   if (kind === 'c') { await script('../whole/cutaway.js?v=830', { type: 'module', 'data-sim': 'institution', 'data-three': '../surgery/' }); engine.c ||= window.__cutst; shut(); await window.__cut.open(key); aim(engine.c().spec); }
-  else if (kind === 'k') { const K = await import('../renal/cutaway.js?v=802'); engine.k ||= window.__cutst; shut(); K.openCut(key, kidneyBox); aim(engine.k().spec); }
+  else if (kind === 'k') { const K = await import('../renal/cutaway.js?v=803'); engine.k ||= window.__cutst; shut(); K.openCut(key, kidneyBox); aim(engine.k().spec); }
   else {
     const sim = ref.split('/')[0];
     window.CellScenes ||= []; await script(`../${file || sim + '/cellscn.js'}${V}`);

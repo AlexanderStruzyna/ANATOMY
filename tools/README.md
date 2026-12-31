@@ -221,7 +221,7 @@ The bones simulator draws every treatment on the real model. Which file does wha
 ### Cut faces of the slice tools (cutcap.js, 2026-12-30)
 
 `cutcap.js` (root) paints the cut faces of the slice tools of the bones, nerves, digestive, reproductive and hormone simulators (the lungs, heart,
-brain and kidney simulators have faces of their own). A closed part gets a true face on the plane (stencil count of the surfaces behind the plane);
+brain and kidney simulators have faces of their own; the kidney's are described below). A closed part gets a true face on the plane (stencil count of the surfaces behind the plane);
 a two-sided organ material (digestive organs that move) paints its inside faces instead (`wrap()`); the rest paint their back faces.
 - Every face knows its distance to its own outline (section 3 of the file): the triangles the plane crosses give the outline, drawn into a grid of
   up to 150 cells across the face (at least 0.6 mm a cell), two chamfer sweeps give each cell its distance, the inside is filled row by row, and
@@ -244,7 +244,34 @@ a two-sided organ material (digestive organs that move) paints its inside faces 
 - Per simulator: `window.__CUTCAP.kind(mesh)` can return false (no face: the bones simulator's metal, the hormone simulator's glands, which paint
   their own zona layers), `skip(mesh)` keeps a face away while the part has one of its own (bone cuts). The reproductive simulator keeps the part
   object in `mesh.userData.p` (`.part` is the id); `partOf()` reads either.
+- The uterus is its own kind (`myo`, 2026-12-30): whorls of smooth muscle whose direction turns slowly across the face, paler fibrous strands
+  between the bundles, cut arcuate vessels and the serosa; the endometrium is a red `organ`, the vagina a thin `hollow` wall round a collapsed slit
+  (md 0.5), the bladder a layered wall round pale urine. The reproductive simulator paints its own back faces after dithering, so `wrap()` keeps
+  the finished colour (`ccFin`) and writes it back at the end of the shader; without that a simulator's own flat colour covers the painting.
 - Testing: slice, wait about a second for the fields, then shoot; one page at a time on the cloud machine.
+
+### The cut kidney of the kidney simulator (renal/core.js `SHADE`, 2026-12-30)
+
+The kidney close-up is cut in the coronal plane: `k_cortex` (cortex and columns), `k_om` (the outer medulla, 15 pyramids, `aPy` = the pyramid of
+each point) and `k_im` (inner medulla and papillae) are separate meshes, so the painting makes them read as one tissue. The uniforms `uAp`, `uAx`
+and `uAl` hold the apex, axis and length (apex to base, measured from `k_om` when the model loads) of every pyramid.
+- The pyramids are striped by the ducts and vessels that converge on the papilla: the stripes vary with the angle round the apex *within the face*
+  (`atan(dot(r, e1), t)`, e1 the in-plane direction across the axis); the earlier angle round the axis was 0 or pi everywhere on the face and gave no
+  stripes. The outer stripe near the base is darker (vascular bundles), the base blends unevenly into the cortex, the inner medulla is a little
+  paler than the outer (its colour 0x87383a against 0x7a1f22, not the old pale pink that showed as flat triangles) and the papilla tip is pale.
+- The cortex is granular (glomeruli as fine dark-red dots, `cells` at 22 per cm); for each point the shader finds the nearest pyramid and draws faint
+  medullary rays running on from its base and the arcuate vessels along the base. The case effects (pale ATN, congestion, abscesses, the infarct
+  wedge, scars, papillary necrosis) are unchanged.
+
+### The thyroid of the hormone simulator (endocrine/thyroid3d.js, 2026-12-30)
+
+The model's thyroid lobes were unions of blobs with lumpy seams, drawn with the coarse lobules of the pancreas. `thyroid3d.js` replaces the
+geometry of `thyR`, `thyL` and `thyI` when the model loads: each lobe is one smooth cone-shaped ovoid in the model part's own box (upper pole
+pointed and leaning out and back onto the larynx, lower pole blunt), its inner face moulded round the airway (per level and side, how far the
+trachea and the thyroid cartilage reach from the airway's middle line, plus 1.2 mm for the capsule); the isthmus is a flat bridge over the front
+of the trachea with its ends buried in the lobes. The pyramidal lobe keeps the model's mesh. Surfaces: `real3d.js` kind `thyroid` (the gland
+picture at 1.6 cm a tile, weaker relief and septa) for the thyroid, parathyroids, pituitary and pineal (`mesh.userData.look`); the simulator's own
+gland shader takes `uLob` (how coarsely lobulated: 1 the pancreas, 0.28 the thyroid; `LOB` in core.js) for the lobule lines and the bumps.
 
 ### Insertion cutaways
 

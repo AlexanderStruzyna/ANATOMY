@@ -13,18 +13,18 @@
 (function () {
   if (window.CutCap) return;
   var X, T, U, MATS = {}, CAPS = [], SOL = [], PASS = [], sten = false, plane = null, on = true, ccPl, ccReal, ccSz, uOn = {value: 0};
-  var KINDS = {organ: 0, bone: 1, muscle: 2, fat: 3, hollow: 4, lob: 5, lung: 6, cart: 7, nerve: 8, brain: 9, cord: 10};
+  var KINDS = {organ: 0, bone: 1, muscle: 2, fat: 3, hollow: 4, lob: 5, lung: 6, cart: 7, nerve: 8, brain: 9, cord: 10, myo: 11};
   var MU = ['muscle', 0x9c3f38, 0xd8b9a0], AR = ['hollow', 0xe0b0a0, 0x8a0f14], VE = ['hollow', 0x8a90c0, 0x3a1038], CA = ['cart', 0xcfd8dc, 0xaab8c0], FI = ['cart', 0xe9e4dc, 0xd3cbbe],
-    BR = ['brain', 0xd9a0a4, 0xe8c4c0], NV = ['nerve', 0xf0d890, 0xc8a860], GU = ['hollow', 0xd9938c, 0x5a2326], BL = ['hollow', 0xd8b0a0, 0xb9a040], DU = ['hollow', 0xf2d27a, 0x8a6a20], KI = ['organ', 0x8a3a2c, 0xc98a6a], AD = ['organ', 0xd8a24a, 0x7a4a2a];
+    BR = ['brain', 0xd9a0a4, 0xe8c4c0], NV = ['nerve', 0xf0d890, 0xc8a860], GU = ['hollow', 0xd9938c, 0x5a2326], BL = ['hollow', 0xd8b0a0, 0xd4c58a], DU = ['hollow', 0xf2d27a, 0x8a6a20], KI = ['organ', 0x8a3a2c, 0xc98a6a], AD = ['organ', 0xd8a24a, 0x7a4a2a];
   var BY_C = {lung: ['lung', 0xd99a96, 0x6e2a2c], bone: ['bone', 0xe9dcc0, 0x8f3f34], tooth: ['bone', 0xf2ecdc, 0xd88a80], cart: CA, cartilage: CA, cart2: CA, cart_l: CA, connective: FI, lig: FI, fascia: FI, tunalb: FI, tunica: FI, fibro: FI,
     skin: ['fat', 0xe8c77a, 0xd9a58c], scrotum: ['fat', 0xe8c77a, 0xc9927a], fat: ['fat', 0xe8c77a, 0xd9c08a],
-    wall: MU, floor: MU, muscle: MU, diaph: MU, icm: MU, abd: MU, acc: MU, mouthm: ['muscle', 0xa3483f, 0xd8b9a0], heart: ['muscle', 0x8a2f2a, 0x4a0f12], uterus: ['organ', 0xc06a70, 0x8a3a40],
+    wall: MU, floor: MU, muscle: MU, diaph: MU, icm: MU, abd: MU, acc: MU, mouthm: ['muscle', 0xa3483f, 0xd8b9a0], heart: ['muscle', 0x8a2f2a, 0x4a0f12], uterus: ['myo', 0xc47a7e, 0x7a2a34],
     gut: GU, bowel: GU, gb: ['hollow', 0x7d9a45, 0x33501a], blad: BL, bladder: BL, uro: BL, art: AR, aorta: AR, pa: AR, vein: VE, cava: VE, pv: VE, portal: ['hollow', 0xa98ab8, 0x3a1038],
     pduct: DU, duct: DU, ureter: ['hollow', 0xe0c0a8, 0x7a6a40], urethra: ['hollow', 0xe0b0a8, 0x6a4a40], vas: ['hollow', 0xe8d8c8, 0x8a7a70], tube: ['hollow', 0xe8b8b0, 0x8a4a48], sv: ['hollow', 0xd8c0b0, 0x8a7a60],
     vagina: ['hollow', 0xd89a98, 0x6a3a3c], cyst: ['hollow', 0xe8dcc8, 0xc8d0b8], vent: ['hollow', 0xd8e4ea, 0xa0b4c0],
     liver: ['organ', 0x7c2f24, 0x4a1a16], spleen: ['organ', 0x5a2238, 0x3a1424], kid: KI, kidney: KI, adr: AD, adrenal: AD,
     panc: ['lob', 0xe0b98c, 0xb98a5a], prostate: ['lob', 0xd8b0a0, 0xb08878], breast: ['lob', 0xe8c88a, 0xd8a0a0], gland2: ['lob', 0xe8c88a, 0xd8a0a0], gland: ['lob', 0xe0b8a0, 0xb89078],
-    testis: ['organ', 0xd8b89a, 0xb08a70], epid: ['organ', 0xd8b8a0, 0xa88a70], rete: ['organ', 0xd8b8a0, 0xa88a70], ovary: ['organ', 0xe8c8b8, 0xb88a80], endo: ['organ', 0xe0a0a8, 0xb87a80], cervix: ['organ', 0xe0b8b8, 0xb89090],
+    testis: ['organ', 0xd8b89a, 0xb08a70], epid: ['organ', 0xd8b8a0, 0xa88a70], rete: ['organ', 0xd8b8a0, 0xa88a70], ovary: ['organ', 0xe8c8b8, 0xb88a80], endo: ['organ', 0xc8606a, 0x8a3040], cervix: ['organ', 0xe0b8b8, 0xb89090],
     erectile: ['organ', 0x7a2a3a, 0x4a1020], spong: ['organ', 0x8a3a4a, 0x4a1020], glans: ['organ', 0xb86a70, 0x7a3a40], vulva: ['organ', 0xd8a0a0, 0xa87070], vulva2: ['organ', 0xd8a0a0, 0xa87070], areola: ['organ', 0xc89090, 0xa07070],
     male: ['organ', 0xc8a090, 0x8a6a5a], repro: ['organ', 0xd8a8a8, 0xa07a7a], eye: ['organ', 0xf0ece0, 0xc8c0b0],
     brain: BR, gyr: BR, wm: ['organ', 0xe8c4c0, 0xd9a0a4], cbl: ['lob', 0xd49a9c, 0xb87a80], bs: ['organ', 0xe0b8b0, 0xc8989a], deep: ['organ', 0xc89094, 0xb07a80], cord: ['cord', 0xe8cfc4, 0xb8908c], nerve: NV, cn2: NV, organ: ['organ', 0xb5655c, 0x7a3a34]};
@@ -103,13 +103,21 @@
         '    col = mix(ccA * (0.92 + 0.12 * w.z), ccS(vec3(0.96, 0.94, 0.88)), ep); float r = 1.0 - smoothstep(tk, tk + 0.03 + px, d); col = mix(col, ccS(vec3(0.97, 0.95, 0.9)), r * 0.8); gl = 0.2; }',
         '  else if (ccK < 9.5) {    // a gyrus: the ribbon of gray matter round the white',
         '    float gray = 1.0 - smoothstep(tk - 0.05, tk + 0.08, d + 0.06 * (ccN(sv * 4.0) - 0.5)); col = mix(ccB, ccA, gray) * (0.95 + 0.08 * ccN(sv * 10.0)); gl = 0.3; }',
-        '  else {    // the spinal cord: white matter round the gray butterfly, the central canal, the fissure at the front',
+        '  else if (ccK < 10.5) {    // the spinal cord: white matter round the gray butterfly, the central canal, the fissure at the front',
         '    vec2 f = ccAux.zw; float fl2 = length(f); f = fl2 > 1e-3 ? f / fl2 : vec2(0.0, 1.0); vec2 q = (uv - ccAux.xy) / max(R, 0.05); q = vec2(dot(q, vec2(f.y, -f.x)), dot(q, f));',
         '    float e1 = length((q - vec2(sign(q.x) * 0.28, -0.35)) / vec2(0.13, 0.4)), e2 = length((q - vec2(sign(q.x) * 0.32, 0.3)) / vec2(0.22, 0.3));',
         '    float gm = max(max(1.0 - smoothstep(0.9, 1.1, e1), 1.0 - smoothstep(0.9, 1.1, e2)), (1.0 - smoothstep(0.12, 0.16, abs(q.x))) * (1.0 - smoothstep(0.4, 0.45, abs(q.y))));',
         '    vec3 white = ccA * (0.96 + 0.06 * ccN(sv * 12.0)), gray = ccB * (0.95 + 0.1 * ccN(sv * 8.0)); col = mix(white, gray, gm);',
         '    col = mix(col, ccB * 0.5, 1.0 - smoothstep(0.03, 0.06, length(q))); col = mix(col, ccB * 0.6, (1.0 - smoothstep(0.02, 0.05, abs(q.x))) * smoothstep(0.55, 0.65, q.y));',
         '    float pm = 1.0 - smoothstep(tk, tk + 0.03 + px, d); col = mix(col, ccS(vec3(0.95, 0.93, 0.9)), pm * 0.7); gl = 0.3; }',
+        '  else {    // the uterus: interlacing bundles of smooth muscle whose direction turns from place to place (whorls), pink and firm; long pale strands of fibrous tissue, cut arcuate vessels, the serosa',
+        '    vec2 wp = sv + 0.25 * (vec2(ccN(sv * 1.1), ccN(sv * 1.1 + 7.0)) - 0.5); float ang = ccF(sv * 0.6 + 3.0) * 9.0; vec2 dv = vec2(cos(ang), sin(ang)), pv = vec2(-dv.y, dv.x);',
+        '    float fib = 0.5 + 0.5 * sin(dot(wp, pv) * 34.0 + ccN(sv * 5.0) * 5.0), fib2 = 0.5 + 0.5 * sin(dot(wp, pv) * 110.0 + ccN(sv * 9.0) * 4.0), blotch = ccF(sv * 1.7);',
+        '    col = ccA * (0.8 + 0.22 * blotch) * (0.86 + 0.12 * fib * (1.0 - tiny) + 0.05 * fib2 * (1.0 - tiny)) * (0.95 + 0.1 * ccN(sv * 18.0));',
+        '    float strand = (1.0 - smoothstep(0.0, 0.03 + px * 1.5, abs(sin(dot(wp, pv) * 4.0 + ccN(sv * 2.0) * 3.0)) * 0.3)) * smoothstep(0.5, 0.65, ccN(sv * 0.9 + 5.0)) * (1.0 - tiny);',
+        '    col = mix(col, ccS(vec3(0.92, 0.86, 0.84)), strand * 0.35);',
+        '    float vs = smoothstep(0.9, 0.93, ccN(sv * 7.0 + 11.0)); col = mix(col, ccB * 0.6, vs * 0.8);',
+        '    float cp = 1.0 - smoothstep(tk, tk + 0.02 + px, d); col = mix(col, ccS(vec3(0.95, 0.9, 0.9)), cp * 0.7); gl = 0.3; }',
         '  vec3 v = -rd; float s = sign(dot(n, v)); float ndv = abs(dot(n, v)); col *= 0.72 + 0.28 * ndv;    // wet tissue under the light',
         '  vec3 nb = normalize(n * s + 0.16 * (a * (ccN(sv * 21.0) - 0.5) + b * (ccN(sv * 21.0 + 9.0) - 0.5)));',
         '  vec3 hv = normalize(normalize(v + vec3(0.25, 0.6, 0.2)) + v); col += pow(max(dot(hv, nb), 0.0), 36.0) * gl * ccReal * (0.7 + 0.6 * ccN(sv * 5.0));'].join('\n');
@@ -189,7 +197,8 @@
       for (var n in un) sh.uniforms[n] = un[n];
       sh.vertexShader = 'varying vec3 ccW;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n ccW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       sh.fragmentShader = HEAD + ' uniform float ccOn;\n' + FN + '\n' +
-        sh.fragmentShader.replace('#include <tonemapping_fragment>', 'if (ccOn > 0.5 && !gl_FrontFacing) {\n' + BODY + '\n gl_FragColor = vec4(col, 1.0); }\n#include <tonemapping_fragment>');
+        sh.fragmentShader.replace('#include <tonemapping_fragment>', 'if (ccOn > 0.5 && !gl_FrontFacing) {\n' + BODY + '\n gl_FragColor = vec4(col, 1.0); }\n#include <tonemapping_fragment>')
+          .replace('#include <dithering_fragment>', '#include <dithering_fragment>\n vec4 ccFin = gl_FragColor;').replace(/\}\s*$/, '\n if (ccOn > 0.5 && !gl_FrontFacing) gl_FragColor = ccFin;\n}');   // a simulator's own cut colour written after this (reproductive) must not cover the painting
     };
     mat.customProgramCacheKey = function () { return pk + '|cutcap'; };
     mat.onBeforeRender = function (r, sc, ca, g, o) { setF(o, un); };   // one material serves many parts: each part's own field goes in just before it is drawn
@@ -270,7 +279,7 @@
       case 'fat': tk = 0.2; break;
       case 'hollow': md = 1;
         if (/^(art|aorta|pa)$/.test(c)) { tk = Math.min(0.05 + 0.11 * R, 0.25); md = 0; } else if (/^(vein|portal|cava|pv)$/.test(c)) { tk = Math.min(0.03 + 0.05 * R, 0.12); md = 0; }
-        else if (/blad|bladder|uro/.test(c)) tk = 0.4; else if (/^gb$/.test(c)) tk = 0.15; else if (/duct|ureter|urethra|vas|tube|cyst|sv|vent/.test(c)) { tk = Math.min(0.05 + 0.1 * R, 0.15); md = /cyst|vent/.test(c) ? 0 : 0.5; }
+        else if (/blad|bladder|uro/.test(c)) tk = 0.4; else if (/^gb$/.test(c)) tk = 0.15; else if (/duct|ureter|urethra|vas|tube|cyst|sv|vent|vagina/.test(c)) { tk = Math.min(0.05 + 0.1 * R, 0.15); md = /cyst|vent/.test(c) ? 0 : 0.5; }
         else if (/sinus|air cells|middle ear/i.test(nm)) { tk = 0.08; md = 0; } else tk = R > 1.6 ? 0.45 : 0.3;   // bowel: the colon and the stomach thicker
         tk = Math.min(tk, 0.8 * R); break;
       case 'cart': md = /disc|disk/i.test(nm) ? 1 : 0; break;
