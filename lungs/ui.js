@@ -1,28 +1,28 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
 import {names} from '../names.js?v=2';
-import * as C from './core.js?v=810';
+import * as C from './core.js?v=812';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as Ph from './phys.js?v=810';
-import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=810';
-import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=810';
-import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=810';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=810';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=810';
+import * as Ph from './phys.js?v=812';
+import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=812';
+import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=812';
+import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=812';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=812';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=812';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
-import {MEDS} from './meds.js?v=810';
-import {IMG} from './images.js?v=810';
-import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=810';
-import {initVentConsole, openVentConsole} from './ventui.js?v=810';
-import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=810';
-import {initBehave, openBehave, behTick, behReset} from './behave.js?v=810';
-import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=810';
-import {lookFor} from './focus.js?v=810';
-import {initDevBest} from './devbest.js?v=810';
-import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=810';
-import {initAlveoli, openAlveoli} from './alv.js?v=810';
-import {setFlow, flowTick, flowState} from './flow.js?v=810';
+import {MEDS} from './meds.js?v=812';
+import {IMG} from './images.js?v=812';
+import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=812';
+import {initVentConsole, openVentConsole} from './ventui.js?v=812';
+import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=812';
+import {initBehave, openBehave, behTick, behReset} from './behave.js?v=812';
+import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=812';
+import {lookFor} from './focus.js?v=812';
+import {initDevBest} from './devbest.js?v=812';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=812';
+import {initAlveoli, openAlveoli} from './alv.js?v=812';
+import {setFlow, flowTick, flowState} from './flow.js?v=812';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -664,6 +664,6 @@ if (q.get('view')) setView(q.get('view'));
 if (['cor', 'ax', 'sagR', 'sagL'].includes(q.get('cut'))) setCut(q.get('cut'));   // ?cut=<scene> opens an insertion cutaway instead
 if (q.get('tab')) tabTo(q.get('tab'));
 if (q.get('flow')) q.get('flow').split(',').forEach(k => (k === 'air' || k === 'blood') && setFlow(k, true));
-if (q.get('beh')) setTimeout(() => import('./behave.js?v=810').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
+if (q.get('beh')) setTimeout(() => import('./behave.js?v=812').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
 if (q.get('tx')) q.get('tx').split(',').forEach(k => applyAction(k, k === 'intubate' ? {reason:q.get('reason') || suggestReasons()[0]} : {}));
 requestAnimationFrame(frame);
