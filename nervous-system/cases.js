@@ -1,11 +1,11 @@
-import {MORE, TX2} from './cases2.js?v=903';
-import {MORE3, TX3} from './cases3.js?v=903';
-import {MORE4, TX4, GROUPS4} from './cases4.js?v=903';
-import {MORE5, TX5} from './cases5.js?v=903';
-import {MORE6, TX6, GROUPS6} from './cases6.js?v=903';
-import {MORE7, TX7} from './cases7.js?v=903';
-import {MORE8, TX8, GROUPS8} from './cases8.js?v=903';
-import {TX9, MORE9} from './cases9.js?v=903';
+import {MORE, TX2} from './cases2.js?v=977';
+import {MORE3, TX3} from './cases3.js?v=977';
+import {MORE4, TX4, GROUPS4} from './cases4.js?v=977';
+import {MORE5, TX5} from './cases5.js?v=977';
+import {MORE6, TX6, GROUPS6} from './cases6.js?v=977';
+import {MORE7, TX7} from './cases7.js?v=977';
+import {MORE8, TX8, GROUPS8} from './cases8.js?v=977';
+import {TX9, MORE9} from './cases9.js?v=977';
 // Clinical cases. Each case: group, title, short story, lesions for the engine (lesion.js), the 3D view to open,
 // teaching points, treatment steps for the Treat tab and quiz questions. Management follows current guidance
 // (AANS/CNS 2013 and AO Spine 2017 for acute SCI, GIRFT 2023 national pathway for cauda equina, NICE NG234 for spinal
@@ -341,3 +341,8 @@ CASES.push(...MORE4, ...MORE5, ...MORE6, ...MORE7, ...MORE8, ...MORE9);
 Object.assign(TX, TX4, TX5, TX6, TX7, TX8, TX9);
 GROUPS.splice(GROUPS.findIndex(g => g[0] === 'icu') + 1, 0, ...GROUPS4, ...GROUPS6, ...GROUPS8);
 export const byId = Object.fromEntries(CASES.map(c => [c.id, c]));
+// power grades from the exam text of casefit.js, so the colored muscles, their labels and the Bedside exam say the same (lesion.js, ownPower)
+const POWER = {gbs:{arms:3, legs:2}, central:{arms:2, sh:3, er:3, legs:4, all:1}, opll:{legs:4, all:1}, botulism:{arms:4, sh:3}, cidp:{arms:4, legs:4}, obturator:{ad:2}, musc:{el:3}, l3rad:{kn:4, ad:4, hf:4}, c5palsy:{el:4}, nmosd:{arms:2, legs:3, all:1},
+  dlrpn:{kn:2, hf:3, ad:2}, crutch:{sh:2, wr:2}, ssn:{sh:3, er:3}, hpp:{sh:2, er:2, et:2}, weber:{arms:2}, screw:{df:2, to:2}, x4_radmy:{legs:3}, x4_lstrunk:{inv:3}, x4_sternbp:{fi:3, ha:3}, x4_acts:{ha:3}, x4_lith:{df:2, to:2}, x4_phos:{arms:3, legs:3},
+  x4_wnv:{arms:0}, x4_ods:{arms:2, legs:3}, x4_lac:{arms:3, legs:3}, x4_todd:{arms:3, legs:3}, x5_statin:{sh:4, er:4, et:4}, x9_c34lig:{arms:3}, x9_contus:{el:5, wx:2}, x9_ascend:{el:1}, x9_disc:{wx:4}, x9_sdh:{kn:2, kf:2, df:2, to:2, pf:2, inv:2}, x9_ptsyr:{fi:4, all:1}, x9_fce:{legs:2}, x9_l3burst:{df:2, to:2, pf:2, inv:2}};
+for (const [id, pw] of Object.entries(POWER)) if (byId[id]?.les[0]) byId[id].les[0] = {...byId[id].les[0], pw};

@@ -1,18 +1,18 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
 import {names} from '../names.js?v=2';
-import * as C from './core.js?v=932';
+import * as C from './core.js?v=978';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=932';
-import {AXES, axisByKey} from './axes.js?v=932';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=932';
-import {TX, TX_CATS} from './tx.js?v=932';
-import {QB} from './qbank.js?v=932';
-import {IMG, GIMG} from './images.js?v=932';
-import {FX, mergeFX} from './casefx.js?v=932';
-import {mountScene} from './cellanim.js?v=932';
-import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=932';
-import {CIMG} from './cellimgs.js?v=932';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=978';
+import {AXES, axisByKey} from './axes.js?v=978';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=978';
+import {TX, TX_CATS} from './tx.js?v=978';
+import {QB} from './qbank.js?v=978';
+import {IMG, GIMG} from './images.js?v=978';
+import {FX, mergeFX} from './casefx.js?v=978';
+import {mountScene} from './cellanim.js?v=978';
+import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=978';
+import {CIMG} from './cellimgs.js?v=978';
 const {S} = C;
 for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -125,7 +125,7 @@ const CUT_LEG = {
 };
 const CUT_AX = [['cor', 'front to back'], ['sag', 'side to side'], ['ax', 'across']];
 function cutGland(g, ax) {
-  if (!CUT_LEG[g]) return;
+  if (g && !CUT_LEG[g]) return;   // no gland: close the cut
   C.setCut(g, ax, GLANDS[g]?.view); UI.cutG = ax ? g : null;
   const b = $('#bcut'); if (b) { b.setAttribute('aria-pressed', !!ax); b.textContent = ax ? '✂ Cut: ' + CUT_AX.find(a => a[0] === ax)[1] : '✂ Cut open'; }
   const gb = $('#gcut'); if (gb) gb.textContent = ax ? '✂ Cut: ' + CUT_AX.find(a => a[0] === ax)[1] : '✂ Cut open';
@@ -168,8 +168,8 @@ const SLICEV = {
 };
 const VIEWG = {head:'pituitary', neck:'thyroid', neckb:'parathyroid', chest:'thymus', adr:'adrenal', pan:'pancreas', pineal:'pineal', para:'paraganglia', pelvis:null};
 function clearSlice() { if (S.slice) C.setSlice(null); UI.calls = null; for (const b of $$('#slices .btn')) b.setAttribute('aria-pressed', false); }
-function setSliceView(k) {
-  const d = SLICEV[k]; if (!d) return;
+function setSliceView(k, at) {
+  const d0 = SLICEV[k]; if (!d0) return; const d = at == null ? d0 : {...d0, pos:at};   // at: the same slice moved onto a lesion
   if (S.cut) cutGland(null);
   for (const b of $$('#views .btn')) b.setAttribute('aria-pressed', false);
   for (const b of $$('#slices .btn')) b.setAttribute('aria-pressed', b.dataset.v === k);
@@ -872,8 +872,22 @@ function buildAbout() {
   const actCause = c => { clearTimeout(ACT.timer); ACT.phase = ''; actPhase(c, 'normal'); actFrame(c);
     ACT.timer = setTimeout(() => { if (UI.caseId === c.id) { actPhase(c, 'case'); actIso(c); } }, 3200); };
   const actHold = c => { clearTimeout(ACT.timer); actPhase(c, 'case'); };
+  // the cut step (../cutstep.js): the slice view of the gland this case is about (names come with it), or the gland itself cut open
+  const CUTV = {pituitary:'sella', hypothal:'sella', pineal:'sella', thyroid:'neckax', parathyroid:'neckax', adrenal:'adrcor', kidney:'adrcor', pancreas:'panax'};
+  const cutG = c => { const st = c.st || {}, L = caseGlands(c), g = L.filter(k => st[k]).concat(L).find(k => CUTV[k] || CUT_LEG[k]); return g || null; };
+  const cutHere = c => { const g = cutG(c), v = CUTV[g]; if (!g) return; const V3 = C.THREE.Vector3, ctr = o => new C.THREE.Box3().setFromObject(o, true).getCenter(new V3());
+    clearTimeout(ACT.timer); ACT.id = null; ACT.phase = ''; C.clearFlows(); C.setState(c.st || {}); caseView(c, true);   // no hormone streams in front of the cut face
+    const finds = (UI.finds || []).slice(), les = C.extrasOf().filter(m => m.userData.lesion); let labs = [];
+    if (v) { const d = SLICEV[v], i = {sag:0, ax:1, cor:2}[d.ax], L = les.map(m => ({m, p:ctr(m)})).filter(q => d.g.includes(q.m.userData.part?.g) && Math.abs(q.p.getComponent(i) - d.pos) < 4)[0];
+      setSliceView(v, L ? L.p.getComponent(i) : undefined); if (L) { UI.calls.unshift({t:L.m.userData.mass.lab || 'The tumor', p:L.p}); if (L.p.toArray().some((x, k) => k !== i && (x < d.box[0][k] || x > d.box[1][k]))) C.frameBox([0, 1, 2].map(k => k === i ? d.box[0][k] : Math.min(d.box[0][k], L.p.getComponent(k) - 1)), [0, 1, 2].map(k => k === i ? d.box[1][k] : Math.max(d.box[1][k], L.p.getComponent(k) + 1)), d.dir, d.pad); }
+      labs = UI.calls.map(q => ({t:q.t, p:q.p.toArray(), c:'#8fd0ff'})); }
+    else { clearSlice(); isolate([g], []); bestView(g); cutGland(g, 'cor'); UI.finds = finds.length ? finds : null; if (!finds.length) { const p = glandParts(g).find(q => !q.line && q.mesh?.visible); if (p) UI.finds = [{t:GLANDS[g].n.split(' (')[0], o:p.mesh, kind:'gl'}]; } labs = (UI.finds || []).map(f => ({t:f.t, p:ctr(f.o).toArray(), c:'#8fd0ff'})); }
+    window.CutStep.show({id:c.id, ax:'y', at:0, p:[0, 0, 0], R:0, labs}); };
+  const uncut = () => { if (!window.CutStep?.off()) return false; if (S.cut) cutGland(null); clearSlice(); $('#look').classList.remove('on'); return true; };
+  const cutLeave = () => { if (uncut() && UI.caseId) caseView(caseById(UI.caseId)); };
   window.__WALKACT = {
-    labels:kind => { const c = caseById(UI.caseId), X = c && patOf(c), out = []; if (!X || kind === 'wide') return out;
+    labels:kind => { if (kind === 'cut') return [];   // the slice view names its own cut face
+      const c = caseById(UI.caseId), X = c && patOf(c), out = []; if (!X || kind === 'wide') return out;
       const T3 = window.__X3D.THREE, seen = {};
       for (const n of X.a.nodes) { const lvC = X.p.lv[n[0]] ?? 1, k = ancOf(n), a = S.anchors[k]; if (!a) continue; seen[k] = (seen[k] || 0) + 1; if (out.length >= 5) break;
         out.push({name:n[1], col:() => ACT.phase === 'normal' ? '#7fe0a8' : lvC > 1.3 ? '#ff7a6a' : lvC < 0.7 ? '#6aa8ff' : '#7fe0a8',
@@ -889,8 +903,10 @@ function buildAbout() {
         dx:(c.labs || []).slice(0, 4).map(([n, v]) => n + ': ' + v),
         tx:(c.tx?.steps || []).map(s => ({n:TX[s.tx[0]]?.n || s.tx[0], why:s.why + (s.tx.length > 1 ? ' At the same step: ' + s.tx.slice(1).map(k => TX[k]?.n || k).join('; ') + '.' : ''), k:s.tx[0]})),
         after:{hr:Math.max(70, (c.v?.hr || 80) + (c.tx?.steps || []).reduce((a, s) => a + (s.eff?.hr || 0), 0)), sbp:Math.min(135, (c.v?.sbp || 120) + (c.tx?.steps || []).reduce((a, s) => a + (s.eff?.sbp || 0), 0))}}),
+      tune:(steps, c, raw) => { const g = raw && cutG(raw); if (window.CutStep && g) window.CutStep.add(steps, raw.id, {title:'Cut open: ' + GLANDS[g].n.split(' (')[0].toLowerCase(), d:esc(CUTV[g] ? SLICEV[CUTV[g]].info : CUT_LEG[g]), key:CUTV[g] ? ['gland', 'muscle', 'bone', 'vein'] : ['gland']}); },
+      unfollow:cutLeave, close:cutLeave,
       sync:(sy, c) => {
-        if (UI.caseId !== c.id) return;
+        if (UI.caseId !== c.id) return; if (sy.k === 'cut') { cutHere(c); return; } uncut();
         if (sy.k === 'wide') { UI.caseView = false; C.setIso(null, UI.outl); setView('body'); }
         else if (sy.k === 'cause') actCause(c);
         else if (sy.k === 'find' || sy.k === 'organ') { actHold(c); frameFind(c, sy.k === 'organ' ? 0 : sy.i || 0); }
