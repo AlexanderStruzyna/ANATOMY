@@ -2971,3 +2971,394 @@ Between fevers he is a healthy man with a small weak spot. He may work, travel, 
 - <b>A storm is calmed with isoproterenol, not with a beta blocker.</b> This is the opposite of most other storms.
 - <b>A defibrillator ends the next attack.</b> Ablation of the outflow tract makes attacks rare in people who have many of them.
 - <b>One patient is a family.</b> Relatives get an EKG, and children get one during a fever.
+
+=== heart:bigeminy | 36
+# Skip and thump
+@patient
+
+## A skip, and then a thump | x:ekg/bigem-pulse=Every second beat is an early one
+She has two words for one event. First her heart seems to skip. Then comes a thump that she can feel in her chest. Both words are exact, and both are misleading.
+- <b>The skip.</b> No beat is missing. An extra beat has come too early. The ventricles, the two large pumping chambers, had hardly filled, so this beat moved little blood, and she did not notice it. What she notices is the silence after it.
+- <b>The thump.</b> This is the next normal beat. It comes after a long pause, in which the ventricles had time to fill up. It moves more blood than usual and knocks harder.
+The picture shows it. The white line is her kind of EKG, and every second beat carries the mark PVC. The red line below is the pressure in an artery. A normal beat makes a tall wave, an early beat only a small bump.
+An early beat that starts in the ventricles is called a premature ventricular complex (PVC). When every second beat is one, the rhythm is called bigeminy, from a Latin word for "paired".
+num: 16% | of all visits to primary care in the United States involve palpitations, the feeling of one's own heartbeat | It is one of the most common complaints of all. Most causes are harmless, and the work lies in finding the few that are not | palpfp26
+
+## Her numbers today | g2p=Her four chambers at work
+She sits in a clinic and feels well between the thumps. The table shows why nobody has to hurry, and what each number rules out.
+table: Number | In her | What it says
+row: Heart rate | 84 a minute, every other beat early | A normal rate. But half of these beats are not of the normal kind
+row: Blood pressure | 124/76 mmHg | The early beats do not starve her circulation while she rests
+row: Potassium | 3.9 mEq/L. Usual: 3.5 to 5.0 | A low value makes heart cells fire on their own. It is not the reason here
+row: Magnesium | 2.0 mg/dL. Usual: 1.7 to 2.2 | The same is true for magnesium
+row: Thyroid-stimulating hormone (TSH) | 1.2 mIU/L. Usual: about 0.4 to 4 | An overactive thyroid would push this value toward zero
+row: Hemoglobin | 13.1 g/dL. Usual: 12 to 16 in women | She is not anemic. With too few red cells the heart has to beat harder and faster
+row: Ejection fraction (EF) | 60%. Usual: 55 to 70% | The share of its blood that the left ventricle pumps out with a beat. Her muscle is strong
+sum: Mean arterial pressure (MAP) | (124 + 2 × 76) ÷ 3 = 92 mmHg | The average pressure that drives blood through her organs. Usual: 70 to 100
+The picture adds numbers that only a catheter in the heart could give, such as a central venous pressure (CVP) of 6 mmHg. The simulator prints them to show a healthy circulation. Nobody would place a catheter to answer her question.
+
+## 84 beats, but how many pulses? | x:ekg/bigem-meas=Two beats, one long pause (example)
+Let two people count her heart for a minute. One listens with a stethoscope and counts 84. The other feels her wrist and may count only half as many. Both are right.
+The early beat comes when the ventricle is still nearly empty. Its small push may not reach the wrist at all. A finger clip, a watch with a light sensor and many blood pressure machines count waves of blood, so they make the same mistake as the finger.
+sum: Beats that the EKG shows | 84 a minute | In bigeminy 42 of them are normal and 42 are early
+sum: Pulses that may arrive at the wrist | 84 ÷ 2 = 42 a minute | This is the lowest value, if not one early beat can be felt. A machine would then report a slow heart
+num: 71% less | blood was moved by an early beat than by a normal one in 21 patients whose hearts were watched with ultrasound | So the "slow pulse" is a matter of filling, not of a lazy pacemaker | pvcstroke81
+A slow pulse with a normal heart rate is more than a curiosity. A recent review names it as one reason why some people with many early beats feel tired or run out of breath sooner [pvcrev26].
+how: Put the stethoscope over the heart and a finger on the wrist at the same moment. Count both for a full minute. The difference between the two is called the pulse deficit. Write down both numbers, not only one.
+tip: A watch reports 42 a minute, and the person feels fine? Record an EKG before anybody talks about a pacemaker.
+
+## At rest, after coffee, on her left side | g4=The tip of the left ventricle
+Her story names three moments. Each of them is a clue, and the clues are not equally strong.
+- <b>At rest.</b> This is the best one. When she rests, the gaps between the normal beats grow longer, and a spot that tends to fire early finds time for it. When she climbs stairs, the normal beats come faster and leave no gap.
+- <b>In bed on her left side.</b> The heart is not tied down. In this position it moves closer to the ribs, and she feels its knock more clearly. This is the usual explanation, and it is about feeling, not about danger. An overnight study of extra beats from the atria found that the position can also change their number. But the worst position was a different one in each person [bedside23].
+- <b>After coffee.</b> This is the clue she trusts most. The studies on it point in different directions, and the chapter on treatment looks at them one by one.
+num: 49 of 78 | people with PVCs and healthy hearts lost at least half of them while they walked on a treadmill (63%) | It happened above all when the PVCs came from the right outflow tract, the place where hers begin. The authors do not see it as a sign of danger | pvcsupp26
+warn: The opposite story would change everything: extra beats that begin with effort, or a faint while running. That is a reason to stop sports and to be examined soon.
+
+## Nerves, hormones, or the heart? | reproductive/cycle/3=The hormones of a regular month
+Her chart also says "anxiety" and "hot flashes". Both can make a heart pound. Both are also a trap, because a complaint that already has a name is easily left without an EKG.
+In the years before the last period, called perimenopause, the hormones no longer follow the calm order that the picture shows. They rise and fall without a plan. Many women feel their heart in these years.
+num: 50% | of 3,276 women had a moderate or high chance of palpitations around their last period, 34% and 16% | In both groups the palpitations became less frequent in the years after it. They had no link with hardened arteries | swanpalp23
+But a hot flash does not write a wide, early beat on an EKG. Her PVCs are real, whatever her hormones do.
+Is she simply too anxious? Researchers asked 34 people with PVCs to count their heartbeats without touching their pulse. Half of them had never felt their PVCs. Those who did feel them were better at this counting [pvcfeel24]. A person who notices every PVC may have a fine sense, not a weak nerve.
+why: She has lived with an unexplained thump in her chest. Showing her the strip and saying "this is what you feel" is the first treatment she gets.
+
+? She says: "My heart stops, and then it kicks." Which event is the kick? | What she feels | g3=A heart, seen from the right
++ The normal beat after the pause || The ventricles had more time to fill before this beat. It moves more blood, and she feels it as a blow.
+- The early beat itself || This beat finds the ventricles nearly empty. It moves so little blood that it often cannot be felt at the wrist.
+- The atria that squeeze against a closed valve || This can happen when an early beat and a P wave meet. It sends a wave up into the neck. It does not make a strong blow in the chest.
+- The sinus node that starts again after a stop || The sinus node did not stop. It kept its time, and its activity cannot be felt in any case. Only the squeeze of the muscle can.
+
+# One early beat
+## One spot fires too soon | heart/mi-organ/0=The place;x:mol/cav-4~leak=Calcium in one cell
+The order for a normal beat comes from the sinus node, high in the right atrium. Her extra beats have another starting point: a small spot in the right ventricular outflow tract (RVOT). This is the upper end of the right ventricle, just below the pulmonary artery, through which blood leaves for the lungs. You find both names in the picture.
+The cells of this spot look healthy, even on magnetic resonance imaging (MRI). Their fault is one of timing. They take in more calcium than they can put away. Shortly after a beat some of it leaks back, and this leak is enough to fire the cell a second time. The name for this is triggered activity [carvflec23].
+Two medicines give the mechanism away. In people with fast rhythms from this place, adenosine stopped them in 88% and a calcium blocker in 70% [outflow06]. Both weaken the same calcium signal.
+num: 69% | of 2,048 healthy adults between 25 and 41 years had at least one PVC in a day | Half of the people had two or fewer in 24 hours, and 95% had fewer than about 193. So a PVC is normal. It is her number that is not | pvcwell17
+num: 1.5 times | as often as in men the right outflow tract was the starting point in women who were treated for such beats | Nobody knows for certain why | outsex11
+The first picture shows the place. It belongs to a scene about the lungs, which is why air sacs stand beside the heart. The second picture goes inside one heart cell and shows the calcium (white).
+
+## The wave creeps through the muscle | x:ekg/bigem-heart=The early beat starts at the spot
+A normal beat travels on fast fibers, like a train on rails. It reaches both ventricles almost at once, and the EKG draws a narrow spike.
+The early beat starts beside the rails. Its wave has to crawl from muscle cell to muscle cell, first through the right ventricle, then through the left. That takes longer. On the EKG the spike, the QRS complex, becomes broad, and the T wave after it points the other way.
+sum: Width of a normal QRS | less than 0.12 s = less than 3 small boxes | One small box on EKG paper is 0.04 s
+sum: Width of the early QRS in the example | 0.16 s ÷ 0.04 = 4 small boxes | Broad, because the wave went through muscle
+There is a second effect. The right ventricle squeezes before the left one, and the wall between them is pulled to and fro. A few such beats do no harm. When there are thousands every day for years, this uneven squeeze is one of the suspected reasons why some hearts grow weak [pvcrev26].
+Watch the picture and tap an early beat. The color starts at the marked spot and spreads slowly downward.
+
+## The ventricles squeeze half empty | g2=Too little time to fill
+A ventricle is like a sink with the tap running. Between two beats it needs time to fill. Her early beat gives it hardly any.
+In the four chambers of the picture the label shows the place where the time is missing. The muscle squeezes as well as it can, but there is little in it to pump.
+num: 48 mL | less blood was moved by an early beat than by a normal one, on average, in 21 patients | A normal beat of an adult moves about 60 to 100 mL. The valve to the aorta may open only for a moment, or not at all, and then no pulse leaves the heart | pvcstroke81
+The earlier the beat comes, the emptier the ventricle is. So the same patient can have early beats that reach the wrist and others that do not.
+
+## The next normal beat is blocked | g3p=Her strip, with the times between beats
+The sinus node knows nothing of the early beat. It fires on time. But its order arrives when the muscle has just worked and is still recovering. For a moment the muscle cannot answer. The order is lost, and nothing happens until the sinus node fires again.
+The picture is her own strip. This stretch of it holds only one early beat, so the times are easy to read. Go from left to right. The strip is drawn anew each time, so a time may differ by a hundredth of a second.
+sum: The normal gap between two beats | 0.71 s | 60 ÷ 0.71 = 85 beats a minute, which fits her rate of 84
+sum: The early beat and the pause after it | 0.46 + 0.96 = 1.42 s | The first gap is too short, the second too long
+sum: Two normal gaps | 2 × 0.71 = 1.42 s | Exactly the same. The sinus node never lost its rhythm
+The long gap is called a compensatory pause, because it makes up for the beat that came too soon. When the sum fits as it does here, the early beat came from the ventricles in most cases. An early beat from the atria usually disturbs the sinus node, and the sum comes out shorter.
+
+## The pause and the thump | x:mol/actomyosin-3~thump=Calcium lets the muscle pull
+Now the ventricles have almost a full second. They fill up, and the next beat has more blood to move.
+A second effect may help. The picture shows the inside of a muscle fiber. The heads below want to grab the track above and pull. They can do it only when calcium has uncovered the track. During the pause the calcium stores fill up, so the next beat can release more calcium, and more heads take hold.
+Which of the two counts more? The studies disagree, and it is honest to say so.
+num: 18% more | blood was moved by the beat after the pause than by a normal beat, 16 mL on average | The authors measured it with ultrasound and thought that the better filling explained nearly all of it | pvcstroke81
+A computer model from 2026 came to the opposite view. In it, calcium was the driver, and the filling only shaped the result [pausebeat26].
+For her the answer is the same in both cases. The thump is a strong, healthy beat. It is the best beat of the whole minute.
+
+## The spot fires again | x:ekg/bigem-march=Normal, early, pause, and again
+Why does it not stop after one early beat? Readers of EKGs noticed long ago that a long pause is often followed by the next early beat. They called this the rule of bigeminy [bigemrule07]. The pause invites the next early beat, that beat makes the next pause, and the pattern keeps itself going until something breaks it, for example a faster pulse. Why the rule holds is still being argued about.
+What does it cost? Each pair of beats loses blood with the first and wins a little back with the second.
+sum: The balance of one pair | 16 − 48 = −32 mL | The strong beat makes up for only a third of what the early beat lost
+num: 1.3 L/min | less blood was pumped in bigeminy than in a normal rhythm in the same study | A healthy heart can spare that at rest. Hers still moves 4.7 L/min in the simulator, and 4 to 8 is usual | pvcstroke81
+A person with a weak heart, a narrow valve or a severe anemia has no such reserve. The same EKG can mean something quite different there.
+
+>> Put the way from the spot to the thump in the right order | One early beat | g5=A heart, seen from behind
+
+? On her strip the early beat follows after 0.46 s and the next normal beat after another 0.96 s. The normal gap is 0.71 s. What does this say about her sinus node? | Reading the pause | g3=A heart, seen from the right
++ It kept its time, and one of its orders was blocked || The two gaps add up to 1.42 s, twice the normal gap. The sinus node fired on time in the middle, but the muscle was still recovering from the early beat.
+- It was stopped by the early beat and had to start again || Then the pause would have its own length, and the two gaps would not add up to exactly two normal ones.
+- It has become slow, and a pacemaker should be discussed || The gaps between her normal beats are 0.70 to 0.72 s, which is about 84 a minute. A tired sinus node looks different.
+- It sent the early beat itself, a little too soon || A beat from the sinus node has a normal P wave before it and a narrow QRS. This one is broad and has none.
+
+# Counting beats
+## What is checked in her, and why | x:leads/bigeminy-II-aVF-V5=Her twelve-lead EKG;g5=Her heart, seen from behind
+find: Twelve-lead EKG | Bigeminy. The early beats point down in lead V1 and up in leads II and III | The shape tells where the early beats begin, and the normal beats between them show whether the heart itself is sick. The next page reads the address
+find: Holter monitor, 24 hours | 18% of all beats are PVCs | A short EKG holds about ten beats. Only a long recording shows how many PVCs there are, at what hours they come, and whether three or more ever follow each other
+find: Ultrasound of the heart (echocardiogram) | Normal, EF 60% | It answers two questions at once. Is there a disease that causes the PVCs? And have the PVCs already weakened the muscle?
+find: Magnetic resonance imaging (MRI) of the heart | No scar | It shows small scars and fat in the muscle that ultrasound misses. This is what separates a harmless spot from a dangerous one
+find: Potassium and magnesium | 3.9 mEq/L and 2.0 mg/dL | Both keep the charge of the heart cells steady. A low value is easy to correct, so it is looked for before any medicine is given
+find: Thyroid hormone (TSH) and hemoglobin | 1.2 mIU/L and 13.1 g/dL | An overactive thyroid and anemia both drive the heart. Treating them can end the PVCs without a heart medicine
+find: Fainting, and deaths in the family | No fainting. Her chart says nothing about the family | These two answers matter more than the number of PVCs. The question about sudden deaths before the age of 40 still has to be asked
+find: Exercise test | Not in her chart | It shows what effort does to the PVCs. In most healthy people they become fewer. If they become more, the search goes on
+
+## The address on her EKG | g3p=One beat in two leads;x:leads/bigeminy-V1-II-III=All twelve leads
+Each lead of the EKG is like a camera in its own place. When the wave runs toward a camera, the line goes up. When the wave runs away from it, the line goes down. Three cameras are enough to find her spot.
+- <b>Lead V1 stands at the front, to the right of the breastbone.</b> Her early beat points down there. The wave runs away from the front, so it began at the front: in the right ventricle.
+- <b>Leads II and III look up from below.</b> Her early beat points up in both. The wave runs toward them, so it began at the top.
+- <b>Right and at the top.</b> Together this is the right outflow tract, just below the pulmonary artery.
+A report says the same in two technical phrases. "Left bundle branch block shape" means negative in V1. "Inferior axis" means positive in leads II, III and aVF.
+Two finer signs help the specialist who plans a treatment. If the beat is taller in II than in III, the right outflow tract is more likely. If it is taller in III, or if it turns positive in the chest leads before V4, the spot may lie on the left side [pvcrev26].
+The first picture shows it best. It is the same early beat in two leads, one above the other: up in II and down in V1. In the second picture you see where the three cameras stand on the usual sheet. Most beats there are normal. The broad ones are easiest to find in the long strip at the bottom.
+
+## Her day in numbers | x:ekg/pvc-pulse=Single early beats (example)
+The Holter report gives a percentage. It is called the PVC burden, and every decision about her uses it. A percentage is easier to understand once it has been turned into beats.
+sum: All beats of a day at her rate | 84 × 60 × 24 = 120,960 | Beats a minute, times minutes in an hour, times hours in a day
+sum: PVCs in that day | 120,960 × 0.18 = about 21,800 | The heart is slower at night, so her true number is probably somewhat lower
+Experts have named two limits above which one starts to think about treatment: 10,000 PVCs a day, or 15% of all beats [pvcvary26]. She lies above both.
+But one day is only a sample.
+num: 3.6 times | as many PVCs came on the worst day as on the best one, in the typical patient among 606 who wore a patch for 14 days | All of them had a day with 10,000 or more. One in five also had a day with fewer than 1,000. A single good or bad day proves little | pvcvary26
+tip: Before a tablet is called a success or a failure, the recording should cover several days, both before and after.
+
+## What can so many do to a heart? | heart/hf-neuro/0=A strong left ventricle;heart/hf-neuro/1=A weak, stretched one
+For a long time PVCs in a healthy heart were called harmless, whatever their number. Then doctors saw patients whose weak hearts recovered once the PVCs were gone. The weakness had not caused the beats. The beats had caused the weakness. This is called PVC-induced cardiomyopathy.
+The clearest proof comes from an animal study. Seven dogs with healthy hearts got a pacemaker that added an early beat after every normal one. This is bigeminy, made on purpose.
+num: 61 to 40% | was the difference in ejection fraction between dogs without and with 12 weeks of bigeminy | When the early beats were switched off, the hearts recovered within 2 to 4 weeks. No scars were found in the muscle. So the damage is real, and it can be undone | pvcdogs11
+num: 24% | of all beats was the burden that best separated weakened hearts from strong ones among 174 patients | It is not a safe line. One patient's heart had already suffered at 10% | pvcload10
+Her 18% lies between the two. The number alone says neither "harmless" nor "dangerous". It says: look at the muscle now, and look again later.
+The two pictures show what the ultrasound looks for. In the first the ventricle is of normal size, with an EF of 62%. In the second it is stretched, and only 24% of the blood leaves it with a beat. The second one is an example of severe weakness from another case, not her future.
+
+## Why the MRI matters | x:ekg/multipvc-pulse=Two spots, two shapes (example)
+Her ultrasound was normal. Why was an MRI done as well? Because the danger does not lie in the PVCs. It lies in a scar that may hide behind them.
+In a study at several hospitals 518 people had frequent PVCs and normal routine tests. All of them went into the MRI scanner.
+num: 16% | had a hidden change in the heart muscle | Ultrasound had missed it in all of them | pvcmri20
+num: 25 of 85 against 1 of 433 | people with and without such a change had a dangerous event, most often a fast rhythm or a cardiac arrest, within about six years | Without a scar almost nothing happened. This is why the words "no scar" in her report are the best news in her chart | pvcmri20
+Four signs made a hidden change more likely. The number is how much they raised the odds.
+table: Sign | Odds | In her
+row: The PVCs start at another place than the right outflow tract | 14 times | No. Hers start there
+row: PVCs of more than one shape | 11 times | Her chart describes one shape
+row: Male sex | 4 times | She is a woman
+row: Sudden death or heart muscle disease in the family | 4 times | Not in her chart. Ask her
+The picture shows the second sign. Two spots fire, and the broad beats look different from each other. She has only one spot.
+
+@alike What else can make a heart skip? | x:ekg/pac-still=An early beat from the atria, to compare
+dx: Early beats from the atria (PAC) | The early beat is narrow, and an oddly shaped P wave stands before it | They are as common as PVCs and feel the same. The pause after them is usually shorter, because they disturb the sinus node
+dx: A dropped beat in second-degree AV block | A pause with a lone P wave, and no early beat before it | Here a beat is really missing. The cause is a weak connection between atria and ventricles, and a beta blocker can make it worse
+dx: Atrial fibrillation | No pattern at all, and no P waves | The pulse is irregular from beat to beat. It is important to find because of the risk of a stroke
+dx: ! Arrhythmogenic right ventricular cardiomyopathy (ARVC) | Negative T waves in V1 to V3 in the normal beats, faints during sports, a sudden death in the family | An inherited disease that replaces muscle by scar and fat, often in the same corner. The PVCs can look just like hers, and sports can be deadly
+dx: ! Sarcoidosis of the heart | PVCs of several shapes together with a slow or blocked rhythm in a middle-aged adult | Small islands of inflammation scar the muscle and its wiring. Early treatment can save both
+dx: Mitral valve prolapse | A click and sometimes a murmur, and a valve that bulges backward on ultrasound | The valve pulls on the muscle, and the muscle answers with PVCs. Most people with it do well
+dx: Panic attack | A fast but regular pulse, together with fear, tingling fingers and quick breathing | The heart races, it does not skip. The two can occur in the same person, because a skipping heart is frightening
+settle: An EKG during the complaint settles it. If the skips are rare, a patch or a watch that can record an EKG is worn until one has been caught.
+trap: The EKG of ten seconds was normal, so "it must be stress". PVCs come and go. A normal strip only shows that none came in those ten seconds.
+
+? A 26-year-old woman fainted during a marathon. She has PVCs that point down in V1 and up in II and III. In her normal beats the T waves are negative from V1 to V3. What is the best next step? | Look-alikes | g4=The left ventricle of a heart
++ No sports for now, and an ultrasound and an MRI soon || A faint during effort and these T waves point to a disease of the right ventricle, even if the PVCs have the usual harmless address. In a scoring system such T waves alone give 3 of the 5 points that speak for ARVC.
+- Reassure her, because PVCs from this place are harmless || The address is harmless only when the heart is healthy. A faint while running has to be explained first.
+- Start a beta blocker and let her go on with her training || A tablet can hide the warning signs. In the disease that is suspected here, hard training itself does harm.
+- Repeat the EKG in a year, because she is young || Youth does not protect her. The diseases that kill young athletes are looked for now, not next year.
+
+? A 71-year-old man feels well, but his watch has reported a pulse of 38 a minute on several evenings. What do you do first? | Pulse and heart rate | x:ekg/nsr-heart=A normal rhythm, to compare
++ Record an EKG and listen to his heart for a full minute || The watch counts waves of blood. If every second beat is early and weak, the heart beats about 76 times and the watch reports half. The EKG tells this apart from a true slow rhythm.
+- Send him to a surgeon for a pacemaker this week || A pacemaker treats a heart that is truly slow. Nobody has shown yet that his is. He also feels well, so there is time for one simple test.
+- Tell him that such watches cannot be trusted || The watch has measured something real. Its number needs an explanation, not a dismissal. A blocked rhythm would look the same on it.
+- Give him atropine to make the heart faster || This medicine is for a slow heart that makes a person sick. He is well, and the cause of the low number is unknown.
+
+# Calming it down
+## Does she need treatment at all? | x:ekg/trigem-pulse=Every third beat is early (example)
+The honest first answer is: not because of danger. Her muscle is strong, she has no scar, and she has never fainted. So the question is not "how do we save her?" but "what would make her days better, and what must we not overlook?"
+There are three good reasons to treat such early beats.
+table: Reason | What it means | In her
+row: The thumps spoil her days | An EKG has shown that what she feels really are the PVCs | Yes. This is her reason
+row: The muscle grows weak | The ejection fraction falls, and the PVCs are the likely cause | No. Hers is 60%
+row: They start a dangerous rhythm | Fast runs or a faint. This is rare in a healthy heart | No sign of it
+Waiting is a real choice, too. A hundred people with frequent PVCs and a strong heart were simply watched.
+num: 44 of 100 | lost almost all of their PVCs without any treatment, half of these 44 within about 15 months | They were like her: 52 years old on average, and 18.4% of beats were PVCs in the typical one. The burden at the start did not show who would be lucky | pvcwait19
+num: 4 of 100 | developed a weaker heart, with an EF below 50% | It was found only after 53 to 71 months. So waiting is safe as long as somebody keeps looking | pvcwait19
+The picture shows what "better" may look like. When every third beat is early in place of every second one, the rhythm is called trigeminy. There are more full pulses in each minute.
+
+## Coffee: what the studies really say | x:ekg/pvc-march=One early beat among normal ones
+She has a suspicion, and she drinks five cups a day. Many people would tell her to stop. What do we really know?
+table: Study | Who took part | What came out
+row: Text messages told people each day to drink coffee or not, 2023 | 100 adults for 14 days | 154 PVCs on a day with coffee, 102 on a day without
+row: Six weeks with coffee, with decaffeinated coffee and without caffeine, 1996 | 13 patients of a heart clinic with many PVCs | No difference in the PVCs or in what they felt
+row: People were asked about their coffee and then followed, 2021 | 386,258 people in the United Kingdom | With each daily cup the risk of a new rhythm problem was 3% lower
+The first study is the strongest, because chance decided who drank coffee on which day [coffee23]. The second is tiny, but its patients are the only ones who were like her [caffpvc96]. The third can show only that coffee drinkers do well, not that coffee protects them [caffuk21].
+The American Heart Association put it together in 2026. Coffee does make PVCs more frequent. For most people this changes nothing, because coffee drinkers have no more heart disease than others. High doses, as in energy drinks, look harmful [caffaha26].
+sum: Extra PVCs on a coffee day in the first study | 154 − 102 = 52 | A person with 102 PVCs a day does not feel the difference
+sum: The same 52, compared with her day | 52 ÷ 21,800 = 0.2% | If coffee added only this much, she would never notice. If it added half as many again, she would. Nobody has studied which is true for a person like her
+So neither "coffee is poison" nor "coffee has nothing to do with it" is a fair answer. She can find out for herself.
+
+## A fair test with her own coffee | x:ekg/bigem-still=What the patch has to count
+First comes the amount. "Five coffees" can mean very different things.
+sum: Caffeine in a small cup of 8 ounces | 188 ÷ 2 = about 94 mg | A 16-ounce cup from a coffee shop held 188 mg on average [caffcup03]
+sum: Her five cups, if they are small | 5 × 94 = 470 mg a day | If they are large, it is twice as much
+sum: What a healthy adult can take without harm | up to 400 mg a day | This is the result of a review of 381 studies [caffsafe17]. It is about four small cups
+So she drinks more than this in any case, and cutting down is good advice whatever the test shows.
+how: 1. She wears a patch for several days and drinks as usual. 2. She takes away one cup every few days, until none is left. 3. After two weeks without caffeine she wears the patch again, for the same number of days. 4. The two recordings are compared, and so are her notes about the thumps.
+num: 1 in 2 | people who stop caffeine suddenly get a headache. It begins after 12 to 24 hours, is worst on the second day and lasts 2 to 9 days | Even 100 mg a day is enough for it. This is why she goes down step by step | caffstop04
+err: Comparing one day with coffee and one day without | PVCs vary by themselves. In the typical patient the worst day had 3.6 times as many as the best one [pvcvary26] | Record several days before and several days after
+err: Forbidding coffee forever without a test | She would lose something she enjoys, perhaps for nothing | If the second recording looks like the first, she may have her coffee back, up to four small cups
+
+## The decongestant for her nose | x:mol/h1r-2~allergy=An antihistamine at its place
+Her chart says that she takes no prescribed medicines. And then it names a tablet all the same: pseudoephedrine, against her allergy. What people buy without a prescription is easily forgotten.
+Pseudoephedrine is a relative of epinephrine. It narrows the swollen vessels in the nose, and the nose opens. But it does not stay in the nose. It also speeds up the heart a little and lets heart cells take in more calcium. Too much calcium is just what makes her spot fire.
+num: 3 beats a minute | is how much pseudoephedrine sped up the heart in 24 trials with 1,285 people. The systolic pressure rose by 1 mmHg | This is little. But nobody has tested it in people with thousands of PVCs | pseudo05
+What does the package say? A person with heart disease, thyroid disease or high blood pressure should ask a doctor first. Whoever gets nervous, dizzy or sleepless should stop [lordlab26]. The letter D in the name of an allergy tablet stands for such a decongestant.
+She does not need it. For an allergy that lasts for weeks, a nasal spray with a steroid is the best single medicine [rhinitis20]. It works in the nose and hardly reaches the heart.
+The picture shows the second helper in many allergy tablets, an antihistamine. It helps against sneezing and itching. A tablet that contains only an antihistamine leaves her heart in peace.
+how: Ask about everything that needs no prescription: tablets for a cold, nose sprays, energy drinks, powders before exercise, pills to lose weight. Ask her to bring the packages.
+
+## Magnesium: small trials, little risk | x:mol/nak-3~magnesium=A pump that needs magnesium
+Her magnesium is normal, 2.0 mg/dL. So she has no lack of it. Can more of it still help?
+The blood shows only a small part of the story, because most magnesium sits inside the cells. There it helps the pumps that keep the cells charged, and it stands in the way of calcium.
+num: 76.6% | of the patients who took magnesium for 30 days lost more than 70% of their early beats. With an empty tablet 40% improved, but only by less than a third | The trial was small, 60 people, and counted early beats from the atria and the ventricles together. The dose was 260 mg of pure magnesium a day | magpvc12
+num: 17 of 45 | patients had the early beats back within 15 months | Magnesium calms, it does not cure. Most of them were helped a second time | magpvc14
+A result this good from one small trial should be repeated by others before it is trusted. But the risk is low. Loose stools are the usual trouble. The kidneys must be healthy, because they remove what is too much, and people with kidney failure were not allowed into the trial.
+For her it is a fair thing to try for a month, together with a recording before and after.
+
+## Beta blocker: look at the clock first | g4p=The tablet in the simulator
+A beta blocker blocks the signal of epinephrine on the heart. It is often the first tablet for PVCs. Yet it lowers their number clearly in fewer than one in four patients [pvcrev26]. Who are these patients?
+A team of researchers put two curves side by side, hour by hour through the day: the number of PVCs and the heart rate. Then 416 patients fell into three groups [pvcclock19].
+table: When do the PVCs come? | PVCs before | With a beta blocker
+row: More when the heart beats fast | 18.8% of beats | 9.3%. It worked in 62 of 100
+row: No link with the heart rate | 18.4% | 20.6%. It worked in nobody
+row: More when the heart beats slowly | 14.6% | 20.8%. It worked in nobody, and the PVCs became more
+The reason is easy to see. A beta blocker slows the heart. For PVCs that need a slow heart, this makes more room.
+Now think of her. She feels her thumps at rest and in bed. That points to the third group, but feeling is not counting: in a quiet room everybody notices more. The answer is already in her Holter report. It prints the PVCs and the heart rate for each hour.
+The simulator shows the good outcome. With less caffeine and the tablet her rate falls from 84 to 66, and her heart pumps a little more, because more beats are full ones. In real life this is a trial, and it may fail. The picture was drawn for fast rhythms from the atria, so it points at the AV node. In her the tablet works on the sinus node and on the spot itself.
+
+## If she tries the tablet | g5p=After the tablet: calm lines
+Suppose her PVCs do follow the fast hours. Then a tablet is worth a try, for some weeks and with a clear end.
+num: 25 to 100 mg once a day | is the starting dose of long-acting metoprolol for high blood pressure | PVCs do not stand on its label. With her normal pressure of 124/76 mmHg, one would begin low | metoxl26
+num: 1 to 2 weeks | is the time in which the dose is lowered before the tablet is stopped | A sudden stop can bring chest pain and even a heart attack in people with narrow heart arteries | metoxl26
+num: 52 people | with PVCs from the same place got atenolol or an empty tablet. Only atenolol lowered the number of PVCs. But both groups felt better, and equally so | Attention and a good explanation work, too. A tablet has to do better than that | atenpvc02
+err: Asking only "do you feel better?" | People feel better with an empty tablet as well | Repeat the recording after some weeks and compare the numbers
+err: Adding verapamil or diltiazem on top | Together with a beta blocker they can slow the heart too much | One of them at a time, never both without a specialist
+err: Giving it to a person with asthma | It can tighten the airways, and the label advises against it in general | Ask about asthma first and choose another way
+err: Going on for years although nothing has changed | She would carry tiredness and cold hands for no gain | Set the date on which the tablet is judged, and stop it step by step if it has failed
+
+## Flecainide: stronger, but with a warning | x:mol/ap-2~flecainide=Flecainide narrows the first gate
+If magnesium and a beta blocker have failed, a heart specialist may think of flecainide. It narrows the gates through which sodium rushes into the heart cells, and it calms the leak of calcium.
+In a trial 103 people with PVCs from the outflow tract took one of two tablets for 12 weeks [carvflec23].
+sum: With flecainide | 17.1% to 6.6% = a fall of 61% | (17.1 − 6.6) ÷ 17.1 = 0.61
+sum: With carvedilol, a beta blocker | 20.3% to 14.6% = a fall of 28% | (20.3 − 14.6) ÷ 20.3 = 0.28
+Why is it not the first choice, then? Because of an old and bitter lesson. In the 1980s doctors gave it to people with PVCs after a heart attack. The PVCs disappeared, and more people died.
+num: 5.1% against 2.3% | of the patients died or had a cardiac arrest, with flecainide and with an empty tablet | In muscle with a scar the medicine can start the very rhythm that it should prevent. The US label still advises against it for the less severe rhythms from the ventricles, even if a person suffers from them | fleclab26
+warn: Flecainide is only for a heart without a scar. Her MRI has shown this. Without an ultrasound and an MRI nobody can know it.
+A specialist can use it outside the label when she has understood both sides. An EKG is recorded before the first tablet and again after some days, because the QRS must not become much broader.
+
+## Ablation: taking the spot away | g3=The way in: from below, through the right atrium
+A thin wire, the catheter, goes into a vein in the groin. It is pushed up into the right atrium, through the valve and to the top of the right ventricle. There it touches the wall, point by point, and looks for the place that is active before all others when an early beat comes. This place is heated until it stops.
+num: 19% against 89% | of 330 people had their PVCs back within a year, after ablation and with tablets | All of them had PVCs from the right outflow tract, like her. In this trial ablation kept them away far better than tablets | pvcburn14
+num: 71% | of 1,185 people were still well without tablets at the later checks. Right after the procedure it was 84% | The right outflow tract was the place with the best lasting result | pvcburn15
+num: 5.2% | had a complication, and in 2.4% it was a serious one | Most often it was a bleeding or an injury where the catheter entered the vein. Nobody died | pvcburn15
+Two points belong to an honest talk with her. First, PVCs that vanish with exercise came back more often after an ablation: in 33% of the people, against 10% [pvcsupp26]. Hers may be of this kind, and an exercise test would show it. Second, a year later 61% of patients still felt their heart now and then, although their lives had become better [pvclife22].
+A recent review finds it reasonable to offer ablation as the first treatment when the spot lies here [pvcrev26]. So this is not a last resort. It is one of her choices.
+
+## Her choices side by side | x:ekg/nsr-pulse=The aim: every beat makes a pulse
+She is a lawyer and weighs evidence for a living. Give her the numbers and not a verdict.
+table: Choice | What speaks for it | What speaks against it
+row: Wait and record again | In 44 of 100 the PVCs go away by themselves | The thumps stay for now
+row: Less coffee, no decongestant | Free, safe, and good for her sleep | It may change nothing
+row: Magnesium for a month | Good results in a small trial, low risk | The effect can fade. Loose stools
+row: A beta blocker | Helps when the PVCs follow a fast pulse | Can make them worse when they follow a slow one
+row: Flecainide | The strongest of the tablets | The label warns against it. Only without a scar
+row: Ablation | The best lasting result | A procedure, and 5 in 100 have a complication
+A sensible order is this. First show her the strip and explain it. Then cut down the coffee, drop the decongestant and record again. If the thumps still trouble her, she chooses between a tablet and an ablation.
+why: All the ways are open, because nothing is urgent. It is her comfort that is being treated, so her opinion decides.
+
+? A 52-year-old man has no complaints. In a routine check his EF is 45%, and 22% of his beats are PVCs of a single shape. His heart arteries are open, and the MRI shows no scar. What is the best next step? | When to treat | g5=A heart, seen from behind
++ Treat the PVCs and measure the EF again after some months || His muscle is weak, and nothing else explains it. If the PVCs are the cause, the heart usually recovers once they are gone. After ablation, the EF of such patients rose from 38 to 50% on average.
+- Leave him alone, because he feels nothing || People without symptoms are found late, and in one large study they were the ones whose hearts had suffered more often. The weak muscle is a reason in itself.
+- Implant a defibrillator this week || This device is for a lasting danger. His EF may be normal again in a few months, so its need cannot be judged now.
+- Start flecainide without any further thought || It lowers the number well, but it can weaken a heart whose pump function is already reduced. This needs a specialist, and another way is safer.
+
+? A 33-year-old woman has PVCs mostly at night, when her pulse is about 52 a minute. After six weeks on metoprolol they have risen from 12 to 19% of her beats. What do you do? | Beta blocker | x:ekg/pvc-heart=An early beat from the ventricles
++ Lower the dose step by step, stop it, and choose another way || Her PVCs come when the heart is slow, and the tablet makes it slower. In patients of this kind it helped nobody, and the number of PVCs rose.
+- Double the dose, because it is still too weak || The dose works, for her heart has become slower. More of it would open the gaps even wider.
+- Add diltiazem to support it || The two together can slow the heart to a dangerous degree, and slowness is what feeds her PVCs.
+- Stop it from one day to the next || The direction is right, the speed is not. After weeks of treatment the body answers a sudden stop with a fast, strong heartbeat.
+
+? Suppose her nose is blocked for two months every spring. Which advice fits her best? | Allergy | g4=The left ventricle, seen inside
++ A nasal spray with a steroid, used every day || It is the best single medicine for an allergy that lasts for weeks. It works where it is sprayed, and hardly any of it reaches the heart.
+- Her usual allergy tablet, but only the one with a D || The letter stands for a decongestant. It is a relative of epinephrine and acts on the heart as well.
+- A decongestant nose spray for the whole season || After a few days of use the nose swells even more whenever the spray wears off. Then she needs it all the time.
+- A larger dose of pseudoephedrine, taken in the morning only || The higher the dose, the more the blood pressure rises. The time of day does not change what it does to the heart.
+
+# The months ahead
+## Her hormones: a cause, or a coincidence? | x:mol/er-2~estrogen=The place where estrogen works
+She asks: "Is this the menopause?" It is a fair question. She has hot flashes and thumps at the same time.
+There is a small study on it. It looked at women after their last period who had early beats from the outflow tract, and at women of the same stage without them [estropvc11].
+table: What was measured | With early beats | Without
+row: Estradiol, the strongest estrogen | 8.4 pg/mL | 36.9 pg/mL
+row: Early beats in 24 hours | 10,171 | 209
+row: The same women after 3 months of estrogen | 3,958 | Not treated
+That looks impressive. But read it the way a lawyer would. Nobody got an empty tablet, so nobody knows how many early beats would have gone away by themselves. You have seen that this happens often. The women were older than she is, too. Her own estrogen still rises and falls.
+So a hormone tablet is not a treatment for PVCs. If her hot flashes trouble her, hormones may be worth a talk for that reason, with somebody who also asks about blood clots, breast cancer and migraine. If the thumps then become fewer, that is a gift and not a plan.
+num: 34% and 16% | of women have a moderate or a high chance of palpitations in the years around the last period | In both groups they fade in the years after it. This is good news that she can be told today | swanpalp23
+
+## Sleep, sports and a working day | brain-sim/glymph/1=While she sleeps
+A skipping heart makes people careful. They sleep badly, give up sports and avoid stairs. For her there is no reason to do so.
+- <b>Sleep.</b> The hundred coffee drinkers of the big study were also asked about their nights. A short or bad night did not bring more early beats on the next day [pvcsleep26]. But on days with coffee they slept 36 minutes less [coffee23]. If her left side brings the thumps, she may simply turn over.
+- <b>Sports.</b> The exercise test that is still missing comes first. If it is normal, she may move as she likes, because her MRI shows no scar.
+- <b>Stairs instead of fear.</b> When the thumps bother her at her desk, she can get up and walk. A faster pulse leaves no gap for the early beat, and in many people it is gone after a few minutes.
+- <b>A diary.</b> For two weeks she writes down the hour, the cup of coffee and the thump. Then she stops writing. A person who listens to her heart all day will find something every day.
+num: half as many PVCs | were counted in the most active quarter of 2,048 healthy adults as in the least active quarter | This does not prove that sports remove PVCs. But it shows that moving does not breed them | pvcwell17
+The picture shows the brain at night. In deep sleep fluid washes between the cells and carries waste away. Most of what we know about this comes from animals.
+
+## When she should come sooner | x:ekg/nsvt-pulse=Several in a row (example)
+She gets a short list to take home. It names what does not fit a harmless PVC.
+table: What happens | What it may mean | What she does
+row: She faints, or nearly faints | A fast rhythm that takes away the pulse | Call 911
+row: Her heart races and does not stop | A lasting fast rhythm | Call 911 if she is dizzy, short of breath or has chest pain. Otherwise see a doctor the same day
+row: The thumps come during effort and grow with it | Another kind of PVC, a scar, or narrow heart arteries | Stop the sport and call the office
+row: She is short of breath on the stairs, or her ankles swell | The muscle may have grown weak | An ultrasound within days
+Three or more early beats in a row are called non-sustained ventricular tachycardia (NSVT). The picture shows such a run in slow motion. Look at the red line: during the run the pressure waves are small.
+num: 1.8 times as high | was the later risk of a heart attack, heart failure or a dangerous rhythm in people who had more than 20 PVCs in six minutes of exercise | 48,315 people between about 40 and 70 rode a bicycle and were followed for 12.6 years. PVCs during effort are read differently from PVCs at rest | pvcrun23
+why: People with a list call less often without need, and earlier when it counts.
+
+## What is checked again, and when | x:ekg/trigem-march=Every third beat (example)
+"Harmless" does not mean "goodbye". The four people whose hearts grew weak in the study had felt safe for more than four years [pvcwait19].
+table: What | When | What it answers
+row: Exercise test | Now, it is still missing | Do the PVCs go away with effort?
+row: A patch for several days | Before the coffee test and after it, and after each change of treatment | Has the number really changed?
+row: Ultrasound of the heart | Again after about a year, and each year while the PVCs stay frequent. Sooner with new complaints | Is the muscle still strong?
+row: Potassium and magnesium | If she has diarrhea, vomits, or gets a water pill | Has a new cause been added?
+row: The question "how are you with it?" | At every visit | Does she still want what was agreed?
+There is no fixed rule for the time between two ultrasounds. The recent review asks only for regular checks when the burden is high [pvcrev26]. Once a year is a common habit.
+num: 72 hours | of recording found 69% of the people who had a day with 10,000 PVCs or more within two weeks | A single day finds fewer. So a patch for one or two weeks tells more than the classic 24 hours | pvcvary26
+The picture shows what the next recording may bring: fewer early beats, but not none.
+
+## How to explain it to her | endocrine/hpa-organ/1=Fear is a signal to the body, too
+Fear and PVCs feed each other. A thump frightens her, the fright sends out epinephrine, and epinephrine can bring the next early beat. A good talk cuts this circle. It takes ten minutes and has no side effects.
+Lay her strip on the table. Let her put a finger on it when she feels a thump. Then answer what she really wants to know.
+table: She asks | A plain answer
+row: "Can my heart stop?" | No beat is missing. An extra beat comes too early, and the pause after it is the heart keeping its time
+row: "Is it only my nerves?" | No. You can see it on the paper. You feel it so well because you listen well
+row: "Why does nobody have to treat it?" | Because your heart is strong and has no scar. 433 people with such a finding were followed for more than five years, and one of them had a serious event
+row: "Will it go away?" | In 44 of 100 people it does, often within one or two years
+row: "What can I do myself?" | Less coffee, no decongestant, and move. Then we record again and look at it together
+The number 1 in 433 comes from the MRI study [pvcmri20], the number 44 in 100 from the study without treatment [pvcwait19].
+err: Saying "it is nothing" | She feels it thousands of times a day. She will think that nobody has listened, and go on searching | Say what it is, show it, and then say why it is not dangerous
+err: Sending her home without a next date | Then every new thump asks the old question again | Give her the date of the next recording before she leaves
+
+## Her case in one minute | g2=The core: too little time to fill
+- <b>Who.</b> A 47-year-old lawyer in the years before the last period, with hot flashes. Five coffees a day, pseudoephedrine for an allergy, no other medicines.
+- <b>What.</b> Skips and thumps, mostly at rest, after coffee and on her left side in bed. She has never fainted and has no chest pain.
+- <b>Found.</b> Ventricular bigeminy at 84 a minute, 124/76 mmHg. The early beats are negative in V1 and positive in II and III: one spot in the right outflow tract. 18% of her beats in 24 hours.
+- <b>Ruled out.</b> Potassium 3.9, magnesium 2.0, TSH 1.2, hemoglobin 13.1, EF 60%, and no scar on the MRI.
+- <b>Why.</b> Too much calcium in a few cells sets off an early beat. It finds the ventricles half empty. The pause and the strong beat after it are what she feels.
+- <b>Done.</b> Explained with her own strip. Less coffee step by step, no decongestant, a steroid spray for the nose.
+- <b>Still open.</b> The family history, an exercise test, and the hourly table of the Holter before anybody thinks of a beta blocker.
+- <b>Next.</b> A new recording over several days, then her choice: wait, a tablet or an ablation. An ultrasound again in about a year.
+
+? She has given up coffee for three weeks. A recording of one day now shows 24% PVCs, and it was 18% before. She feels no worse. What do you do? | Following her | x:ekg/nsr-heart=A normal rhythm, to compare
++ Record several days before anything is decided || The number changes from day to day, in the typical patient more than threefold. One day against one day can show a rise or a fall that is pure chance.
+- Tell her that coffee is good for her heart rhythm || The two numbers cannot carry this. The one large trial found more PVCs on days with coffee, not fewer.
+- Start flecainide on the same day || She feels no worse, and nobody knows yet whether anything has changed. The US label advises against it for rhythms of this kind.
+- Order an ablation for this week || It is one of her choices, but not an emergency. It should rest on solid numbers and on her own wish.
+
+# Remember
+## What to take with you | x:ekg/bigem-pulse=Now you can read it
+- <b>The skip is an early beat that moves little blood. The thump is the strong normal beat after the pause.</b> No beat is missing.
+- <b>Count twice.</b> In bigeminy a finger, a watch or a finger clip may count only half of the beats. A "slow pulse" needs an EKG before anybody speaks of a pacemaker.
+- <b>Read the address.</b> Negative in V1 and positive in II, III and aVF means the outflow tract of the right ventricle, the most common harmless place.
+- <b>The company decides, not the number.</b> A faint, PVCs with effort, a sudden death in the family, several shapes or T waves that are negative in V1 to V3 call for an MRI and a specialist.
+- <b>Many PVCs can weaken a healthy heart, and it can recover.</b> Look at the muscle now, and look again.
+- <b>One day is a sample.</b> Record several days before and after every change.
+- <b>Ask for tablets without a prescription.</b> A D on an allergy tablet stands for a decongestant.
+- <b>Look at the clock before a beta blocker.</b> It helps when PVCs follow a fast pulse. It can make them worse when they follow a slow one.
+- <b>Explaining is a treatment.</b> Ablation is the strongest one, and she may choose it, but she does not have to.

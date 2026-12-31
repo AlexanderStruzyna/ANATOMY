@@ -753,3 +753,42 @@ induct05 | Binggeli, induction stoves and implanted defibrillators (J Cardiovasc
 scnvar10 | Kapplinger, SCN5A variants in 2,111 patients (Heart Rhythm 2010) | https://pubmed.ncbi.nlm.nih.gov/20129283/
 brugkids12 | Weak sodium channels in children, fever and treatment (Heart Rhythm 2012) | https://pubmed.ncbi.nlm.nih.gov/22885917/
 cordblood24 | Kume, Brugada syndrome found in stored cord blood (Pediatrics 2024) | https://pubmed.ncbi.nlm.nih.gov/38721668/
+pvcrev26 | Scorza, premature ventricular contractions, a review (Eur Heart J Open 2026) | https://pubmed.ncbi.nlm.nih.gov/42927263/
+caffaha26 | Marcus, caffeine and the heart, AHA statement (Circulation 2026) | https://pubmed.ncbi.nlm.nih.gov/42473796/
+caffpvc96 | Newby, caffeine and frequent extra beats, randomized (Heart 1996) | https://pubmed.ncbi.nlm.nih.gov/8983684/
+caffuk21 | Kim, coffee and fast rhythms in 386,258 people (JAMA Intern Med 2021) | https://pubmed.ncbi.nlm.nih.gov/34279564/
+caffstop04 | Juliano, caffeine withdrawal, a review (Psychopharmacology 2004) | https://pubmed.ncbi.nlm.nih.gov/15448977/
+caffsafe17 | Wikoff, how much caffeine is safe, a review (Food Chem Toxicol 2017) | https://pubmed.ncbi.nlm.nih.gov/28438661/
+caffcup03 | McCusker, caffeine in coffee shop coffees (J Anal Toxicol 2003) | https://pubmed.ncbi.nlm.nih.gov/14607010/
+pvcwait19 | Lee, frequent PVCs without treatment (Heart 2019) | https://pubmed.ncbi.nlm.nih.gov/31142596/
+pvcvary26 | Amara, how PVC counts change from day to day (J Cardiovasc Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42348761/
+pvcload10 | Baman, PVC burden and left ventricular function (Heart Rhythm 2010) | https://pubmed.ncbi.nlm.nih.gov/20348027/
+pvcdogs11 | Huizar, bigeminy for 12 weeks in dogs (Circ Arrhythm Electrophysiol 2011) | https://pubmed.ncbi.nlm.nih.gov/21576277/
+pvcstroke81 | Cohn, extra beats and stroke volume (J Electrocardiol 1981) | https://pubmed.ncbi.nlm.nih.gov/7264499/
+pausebeat26 | Vossen, the strong beat after a PVC, a model (Biomech Model Mechanobiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42669085/
+outflow06 | Iwai, how outflow tract rhythms start (J Cardiovasc Electrophysiol 2006) | https://pubmed.ncbi.nlm.nih.gov/16800855/
+outsex11 | Tanaka, sex, age and the origin of extra beats (Circ J 2011) | https://pubmed.ncbi.nlm.nih.gov/21566341/
+pvcmri20 | Muser, heart MRI in patients with frequent PVCs (JACC Clin Electrophysiol 2020) | https://pubmed.ncbi.nlm.nih.gov/32553224/
+arvcscore13 | Hoffmayer, EKG points for ARVC against harmless PVCs (Heart Rhythm 2013) | https://pubmed.ncbi.nlm.nih.gov/23246596/
+pvcwell17 | von Rotz, PVCs in 2,048 healthy adults (Heart 2017) | https://pubmed.ncbi.nlm.nih.gov/27798051/
+pvcrun23 | van Duijvenboden, PVCs during exercise in 48,315 people (Circulation 2023) | https://pubmed.ncbi.nlm.nih.gov/37855144/
+pvcsupp26 | Juan, PVCs that vanish on the treadmill (Korean Circ J 2026) | https://pubmed.ncbi.nlm.nih.gov/43133868/
+pvcclock19 | Hamon, PVCs over the day and the answer to beta blockers (J Cardiovasc Electrophysiol 2019) | https://pubmed.ncbi.nlm.nih.gov/30964570/
+atenpvc02 | Krittayaphong, atenolol against placebo for outflow tract PVCs (Am Heart J 2002) | https://pubmed.ncbi.nlm.nih.gov/12486439/
+carvflec23 | Hwang, carvedilol against flecainide for outflow tract PVCs (J Clin Med 2023) | https://pubmed.ncbi.nlm.nih.gov/37109225/
+pvcburn14 | Ling, ablation against tablets for outflow tract PVCs (Circ Arrhythm Electrophysiol 2014) | https://pubmed.ncbi.nlm.nih.gov/24523413/
+pvcburn15 | Latchamsetty, ablation of PVCs in 1,185 patients (JACC Clin Electrophysiol 2015) | https://pubmed.ncbi.nlm.nih.gov/29759353/
+pvclife22 | Timmers, quality of life after ablation of PVCs (J Interv Card Electrophysiol 2022) | https://pubmed.ncbi.nlm.nih.gov/34855035/
+swanpalp23 | Carpenter, palpitations around menopause, SWAN study (Menopause 2023) | https://pubmed.ncbi.nlm.nih.gov/36256921/
+estropvc11 | Hu, estrogen and outflow tract PVCs after menopause (Arch Cardiovasc Dis 2011) | https://pubmed.ncbi.nlm.nih.gov/21402342/
+pvcfeel24 | Limonova, why some people feel PVCs (J Clin Med 2024) | https://pubmed.ncbi.nlm.nih.gov/39768680/
+pseudo05 | Salerno, pseudoephedrine, blood pressure and heart rate (Arch Intern Med 2005) | https://pubmed.ncbi.nlm.nih.gov/16087815/
+lordlab26 | Loratadine with pseudoephedrine, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36230417-8687-d9fd-e063-6394a90ac2e5
+rhinitis20 | Dykewicz, rhinitis, practice parameter (J Allergy Clin Immunol 2020) | https://pubmed.ncbi.nlm.nih.gov/32707227/
+magpvc12 | Falco, magnesium tablets against extra beats (Arq Bras Cardiol 2012) | https://pubmed.ncbi.nlm.nih.gov/22584491/
+magpvc14 | De Falco, magnesium for extra beats, 15 months later (Arq Bras Cardiol 2014) | https://pubmed.ncbi.nlm.nih.gov/25590926/
+pvcsleep26 | Randa, sleep and extra beats on the next day (J Electrocardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42172865/
+bedside23 | van den Broek, body position and extra beats at night (Sleep Med 2023) | https://pubmed.ncbi.nlm.nih.gov/36940516/
+palpfp26 | Greenberg, palpitations and monitoring (FP Essent 2026) | https://pubmed.ncbi.nlm.nih.gov/41838991/
+bigemrule07 | Lerma, the rule of bigeminy (J Electrocardiol 2007) | https://pubmed.ncbi.nlm.nih.gov/17069837/
+metoxl26 | Metoprolol succinate tablets, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f7730bb-74ac-488b-965a-7dcdaac9d6e4
