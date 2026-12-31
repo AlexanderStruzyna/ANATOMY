@@ -71,6 +71,8 @@
     fnb: ['vkit nspine nblock', 'Nerve blocks', '🦵', 'Thigh block (femoral, fascia iliaca)', 'Takes the pain out of a broken hip'],
     exfix: ['vkit nspine bonepin extfix', 'Pins in the bone', '🔩', 'External fixator', 'Holds a broken shin from outside'],
     trac: ['vkit nspine bonepin trac', 'Pins in the bone', '🏋️', 'Traction pin', 'A weight pulls a broken thigh straight'],
+    pumpset: ['vkit nspine glukit gluset', 'Diabetes devices', '💧', 'Insulin pump and infusion set', 'Sends insulin into the fat all day'],
+    cgm: ['vkit nspine glukit gluset', 'Diabetes devices', '📈', 'Glucose sensor (CGM)', 'Reads sugar under the skin'],
     cvc: ['lines', 'Lines into blood vessels', '💉', 'Neck central line', 'Through the large neck vein to just above the heart']
   };
   const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
