@@ -839,6 +839,6 @@
     if (y.vq) APP.vq?.(true); else APP.vq?.(false);
     if (y.focus) APP.focus?.(APP.case); else if (y.view) APP.view?.(y.view);
   }
-  const reg = () => window.CaseWalk && window.__sim?.APP ? (Object.assign(A, window.LUNG7?.anims({alv, cap, o2, lbl, clamp}) || {}), window.CaseWalk.register({sim: 'lungs', host: '#p-cases > h2', current: () => window.__sim?.APP?.case?.id, build, anims: A, sync, reset: () => { applied = []; caseAt = null; }, closed: () => { window.__sim?.APP?.vq?.(false); }}), true) : false;
+  const reg = () => window.CaseWalk && window.__sim?.APP ? (Object.assign(A, window.LUNG7?.anims({alv, cap, o2, lbl, clamp}) || {}), window.CaseWalk.register({sim: 'lungs', before: {tx_bronchodil: 'tr', tx_chesttube: p => p.side ? 'bl' : 'br', tx_anticoag: 'tr', tx_suction: 'tl'}, host: '#p-cases > h2', current: () => window.__sim?.APP?.case?.id, build, anims: A, sync, reset: () => { applied = []; caseAt = null; }, closed: () => { window.__sim?.APP?.vq?.(false); }}), true) : false;
   if (!reg()) { const t = setInterval(() => { if (reg()) clearInterval(t); }, 300); }
 })();
