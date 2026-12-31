@@ -2,8 +2,8 @@ import {MORE} from './cases2.js?v=872';
 import {MORE3} from './cases3.js?v=872';
 import {MORE4} from './cases4.js?v=872';
 import {MORE5} from './cases5.js?v=872';
-import {MORE7} from './cases7.js?v=872';
-import {MORE8} from './cases8.js?v=872';
+import {MORE7} from './cases7.js?v=880';
+import {MORE8} from './cases8.js?v=880';
 import {MORE9} from './cases9.js?v=872';
 import {DEEP8} from './casedeep8.js?v=872';
 import {MORE6} from './cases6.js?v=872';
@@ -78,11 +78,11 @@ export const CASES = [
   exam:['Sedated, on VC VT 600, RR 18, PEEP 5, FiO2 80%', 'SpO2 88%, HR 118, MAP 66 on low-dose norepinephrine', 'Diffuse crackles; no signs of heart failure (echo: good LV)'],
   cxr:'Bilateral diffuse opacities, worse in the dependent (posterior) lung, with air bronchograms; heart size normal.',
   labs:'P/F about 70 on PEEP 5 (severe). Lactate 2.8.',
-  pat:{C:0.024, shunt:0.42, recruit:0.6, ards:true, sedation:0.85, drive:1.6, temp:38.5, HR0:110, MAP0:70, preload:0.5, VCO2:240, vq:0.1}, start:{intubated:true, vent:{VT:600, RR:18, PEEP:5, FiO2:80, Plim:50}},
+  pat:{C:0.024, shunt:0.42, recruit:0.34, ards:true, sedation:0.85, drive:1.6, temp:38.5, HR0:103, MAP0:76, preload:0.5, VCO2:240, vq:0.1}, start:{intubated:true, vent:{VT:600, RR:18, PEEP:5, FiO2:80, Plim:50}},
   vs:{ards:0.9, cons:[0, 0, 0.35, 0, 0.35], posture:'supine', dev:{ett:'trach'}},
   dx:{ards:true, infection:true, ventStart:{VT:420, RR:24, PEEP:10, FiO2:100}}, img:'ards',
-  key:['vt6', 'peep', 'norepi', 'prone', 'paralyse', 'abx'], harm:{fluids:'Shock improving: extra fluid worsens lung water.', supine:'Already flat.'},
-  pearls:['Berlin definition: within 1 week, bilateral opacities, not fully explained by heart failure, P/F with PEEP ≥ 5: mild 200–300, moderate 100–200, severe ≤ 100. The 2023 global definition also allows HFNC ≥ 30 L/min and SpO2/FiO2 ≤ 315.', 'ARDSnet: VT 6 mL/kg predicted body weight (4–8), plateau ≤ 30, pH ≥ 7.30 (permissive hypercapnia), SpO2 88–95%.', 'The "baby lung": only a small part of an ARDS lung is open, so a normal tidal volume overdistends it (volutrauma).', 'Prone ≥ 16 h/day if P/F < 150 (PROSEVA). Higher PEEP for moderate–severe ARDS; recruitment maneuvers are no longer routine (ART trial).']},
+  key:['vt6', 'peep', 'norepi', 'o2goal', 'prone', 'abx', 'paralyse'], harm:{fluids:'Shock improving: extra fluid worsens lung water.', supine:'Already flat.'},
+  pearls:['Berlin definition: within 1 week, bilateral opacities, not fully explained by heart failure, P/F with PEEP ≥ 5: mild 200–300, moderate 100–200, severe ≤ 100. The 2023 global definition also allows HFNC ≥ 30 L/min and SpO2/FiO2 ≤ 315.', 'ARDS Network protocol (NIH): VT 6 mL/kg predicted body weight (4–8), plateau ≤ 30, pH ≥ 7.30 (permissive hypercapnia), SpO2 88–95% (PaO2 55–80 mmHg).', 'Oxygen target today: the 2026 ventilation guideline suggests SpO2 92–96% (PaO2 70–90 mmHg). In ARDS a goal of 88–92% was stopped early for safety (LOCO2, 2020), so stay in the upper part of the old 88–95% band and turn the FiO2 down when the reading passes 96%.', 'The "baby lung": only a small part of an ARDS lung is open, so a normal tidal volume overdistends it (volutrauma).', 'Prone ≥ 16 h/day if P/F < 150 (PROSEVA). Higher PEEP for moderate–severe ARDS; recruitment maneuvers are no longer routine (ART trial).']},
 {id:'cardiogenic', grp:'ARDS and edema', t:'Acute cardiogenic pulmonary edema (SCAPE)', sum:'74-year-old woman (retired insurance agent) woke up gasping, sitting bolt upright, pink frothy sputum. History of hypertension and heart failure.',
   exam:['RR 36, SpO2 82% on room air, BP 210/118, HR 118', 'Crackles to the mid-zones both sides, S3', 'Sweaty, can say 2–3 words'],
   cxr:'Bat-wing perihilar opacities, upper-lobe diversion, Kerley B lines, small bilateral effusions, cardiomegaly.',
