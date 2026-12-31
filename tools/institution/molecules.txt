@@ -766,6 +766,9 @@ see: Each day the kidneys filter all the sugar out of the blood, and this green 
 see: This violet protein sits in the wall of the cells that make insulin. When the blood sugar is high, its gate for potassium shuts, and that is the signal to let insulin out. In the picture, glyburide shuts the gate whether the sugar is high or not. Glipizide and glimepiride do the same. That is why they work well, and why they can drive the sugar far too low.
 on: sulfonylurea | glipizide | glimepiride | glyburide
 
+= katp-3~ball | A gate for potassium, plugged | Glyburide sits in the gate, and potassium stays inside. In pigs, fewer hits of a ball then led to fibrillation.
+see: This violet protein is a gate for <b>potassium</b>. The labels name a beta cell of the pancreas, where the tablet normally works. The same kind of gate sits in heart cells. It opens when a cell is short of energy or is stretched, and the charge that flows can disturb the rhythm. In the picture a tablet for diabetes, glyburide, plugs it. Researchers used this to find out how a ball can stop a healthy heart. It is not a treatment for a child.
+
 = dpp4-3 | Sitagliptin at work | Sitagliptin blocks the scissors that cut up GLP-1.
 see: After a meal the bowel releases GLP-1, a hormone that calls out insulin. This green protein is a pair of scissors that cuts it up within minutes. In the picture, sitagliptin blocks the scissors, and the hormone works longer. Insulin comes only when the sugar is high.
 on: sitagliptin | linagliptin | \bDPP-?4

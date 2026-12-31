@@ -29,11 +29,11 @@
     ['obstruct', /obstruct|\bstones?\b|calcul|stricture|hydroneph|volvulus|urinary retention/i], ['injury', /fracture|contusion|trauma/i], ['inflam', /itis\b|inflam/i]];
   function mechOf(title) { for (var i = 0; i < STRICT.length; i++) if (STRICT[i][1].test(title || '')) return STRICT[i][0]; return 'focus'; }
   var GLAND = /^(hypothal|pituitary|pineal|thyroid|parathyroid|adrenal|pancreas|ovar|test|gonad)/;
-  var X, T, items = [], les = [], lay, raf = 0, st = null, LVL = 0;
+  var X, T, items = [], les = [], lay, raf = 0, st = null, LVL = 0, nT = 0;
   function css() { if (document.getElementById('wacss')) return; var s = document.createElement('style'); s.id = 'wacss';
     s.textContent = '#walay{position:fixed;left:0;top:0;width:0;height:0;z-index:59;pointer-events:none}html.cwsplit #walay{z-index:9991}#walay svg{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:visible}' +
       '#walay .wl{position:fixed;max-width:min(230px,56vw);padding:5px 9px;border-radius:9px;background:rgba(8,14,20,.92);border:1.5px solid var(--c);color:#eef4f8;font:700 13px/1.25 system-ui,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.5)}' +
-      '#walay .wl small{display:block;font-weight:600;font-size:13px;color:#c9d6df}body.waon #w3lay .rg,body.waon #w3lay svg{display:none!important}body.waon #w3lay .lb{left:var(--wax)!important;top:var(--way)!important}#walay .wl em{display:block;font-style:normal;font-weight:600;font-size:13px;color:#9fb3c0}#walay .wl i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}html.cwsplit #walay .wl{padding:2px 7px;max-width:46vw}';
+      '#walay .wl small{display:block;font-weight:600;font-size:13px;color:#c9d6df}body.waon #w3lay .rg,body.waon #w3lay svg{display:none!important}body.waon #w3lay .lb{left:var(--wax)!important;top:var(--way)!important}#walay .wl em{display:block;font-style:normal;font-weight:600;font-size:13px;color:#9fb3c0}#walay .wl i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}html.cwsplit #walay .wl{padding:2px 7px;max-width:46vw}.lbl.waoff{visibility:hidden!important}';
     document.head.appendChild(s); }
   function dots(m, L) {
     var pa = m.geometry.attributes.position, na = m.geometry.attributes.normal; if (!pa || !na || !L[3]) return null;
@@ -93,8 +93,11 @@
       var lw = w.el.offsetWidth, lh = w.el.offsetHeight, side = w.x > (r.left + right) / 2, lx = side ? Math.max(r.left + 8, Math.min(right - lw - 8, w.x + 110)) : Math.max(r.left + 8, w.x - 110 - lw), ly = Math.max(ny, Math.min(r.bottom - lh - 60, w.y - lh - 30)); ny = ly + lh + 6;
       w.el.style.left = lx + 'px'; w.el.style.top = ly + 'px'; var ax = lx > w.x ? lx : lx + lw, ay = ly + lh / 2;
       w.ln.setAttribute('x1', w.x); w.ln.setAttribute('y1', w.y); w.ln.setAttribute('x2', ax); w.ln.setAttribute('y2', ay); });
+    if (++nT % 8 === 0) under(rows.filter(function (w) { return w.el.style.display !== 'none'; }).map(function (w) { return w.el.getBoundingClientRect(); }));
     if (X.redraw) X.redraw();
   }
+  // the simulator's own names that a step label covers step aside (half readable text under a box)
+  function under(R) { document.querySelectorAll('.lbl').forEach(function (e) { var q = e.getBoundingClientRect(), hit = q.width > 0 && R.some(function (r) { return q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }); if (e.classList.contains('waoff') !== hit) e.classList.toggle('waoff', hit); }); }
   function step(kind, mech, title) {
     X = window.__X3D; // lungs already recolors the affected lobe and captions it: there only the step label moves out of the way
     if (!X || !(PARTS[SIM] || window.__WALKACT || SIM === 'lungs')) return false; T = X.THREE; css();
@@ -105,6 +108,6 @@
     setTimeout(function () { if (st && st.title === title) { try { hookBuild(kind); if (PARTS[SIM]) build(mech); } catch (e) { console.warn('walkact', e); } } }, 700);
     document.body.classList.add('waon'); if (!raf) raf = requestAnimationFrame(tick); return true;
   }
-  function stop() { document.body.classList.remove('waon'); st = null; cancelAnimationFrame(raf); raf = 0; clear(); hooks.forEach(function (h) { if (h.el) h.el.remove(); if (h.ln) h.ln.remove(); }); hooks = []; LVL = 0; try { window.__WALKACT && window.__WALKACT.stop && window.__WALKACT.stop(); } catch (e) {} }
+  function stop() { document.body.classList.remove('waon'); st = null; cancelAnimationFrame(raf); raf = 0; under([]); clear(); hooks.forEach(function (h) { if (h.el) h.el.remove(); if (h.ln) h.ln.remove(); }); hooks = []; LVL = 0; try { window.__WALKACT && window.__WALKACT.stop && window.__WALKACT.stop(); } catch (e) {} }
   window.WalkAct = {step: step, stop: stop, handles: function () { return !!PARTS[SIM]; }, state: function () { return {n: items.length, les: les.length, lvl: LVL}; }};
 })();

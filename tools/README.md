@@ -233,6 +233,18 @@ The bones simulator draws every treatment on the real model. Which file does wha
   the guided lessons read them through `window.__txGuide` (institution/drive.js).
 - After any change: `python3 musculoskeletal/stamp.py <n>`, then `python3 tools/check_stamps.py`.
 
+### The step "Cut through at the problem" (cutstep.js, 2026-12-31)
+
+Step by step in the bones, digestive and hormone simulators has a step after the cause that cuts the 3D body at the problem (the nerves simulator has its own in
+`nervous-system/stage3d.js`). `cutstep.js` (root) adds the step (`sy.k = 'cut'`), names up to seven parts that the plane crosses, copies the live 3D picture into the
+step box and writes the color key; each simulator's `ui.js` moves its own slice tool there in `cutHere()` and puts everything back in `uncut()` / `cutLeave()`.
+- Load `cutstep.js` before `ui.js`: the player can open before later files have arrived, and the step would be missing.
+- Bones: `CUTAX`, `CUTR` and `CUTSAY` in `musculoskeletal/ui.js` choose plane, reach and text for a region. Digestive: `cutSpot(c)` (lesion, named region, else the
+  organ's middle). Hormones: `CUTV` per gland; cases without a gland to cut (gdm, fh, paget) have no such step.
+- `window.__CUTCAP.empty` (1 trunk, 2 skull, 3 both): the space of organs that a model does not draw is hatched gray on the cut face, not painted as fat.
+- The names on the model come from `walkact.js` (`window.__WALKACT.labels(kind)`). On phones the 3D view is lifted to z-index 9990, so the label layer must sit above it.
+- Nerves: `POWER` in `nervous-system/cases.js` sets the painted power grades of 36 cases, so that they match the exam text of the case.
+
 ### Cut faces of the slice tools (cutcap.js, 2026-12-30)
 
 `cutcap.js` (root) paints the cut faces of the slice tools of the bones, nerves, digestive, reproductive and hormone simulators (the lungs, heart,

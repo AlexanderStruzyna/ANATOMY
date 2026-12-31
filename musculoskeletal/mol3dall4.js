@@ -1,7 +1,7 @@
 // Real-structure 🧬 3D molecule scenes, batch 4 (2026-12-21): the ICU antimicrobial resistance story (KPC carbapenemase,
 // MRSA PBP2a), influenza neuraminidase, the beta-cell KATP channel behind sulfonylurea hypoglycemia, and transthyretin
 // amyloid heart disease. Template: mol3dtpl.js; structures: tools/mol3d/specs.py (batch 4).
-import {drugScene, ION} from './mol3dtpl.js?v=961';
+import {drugScene, ION} from './mol3dtpl.js?v=978';
 const PDB = (id, what) => `Real structure from the Protein Data Bank (${id}: ${what}). Scale: Å (a membrane is about 40 Å thick). Slowed hugely.`;
 const ENZ = (o) => drugScene({kind: 'enzyme', membrane: false, far: o.far ?? 190, near: o.near ?? 95, ...o});
 const MEM = (o) => drugScene({kind: 'channel', far: o.far ?? 200, ...o});
@@ -46,7 +46,7 @@ const NA = ENZ({id: 'na', title: 'Influenza neuraminidase: how oseltamivir traps
     {role: 'bed', t: 'At the bedside', d: 'Looking down into one active site.', cl: '<b>Treat every hospitalized patient</b> with suspected influenza with oseltamivir as soon as possible, <b>whatever the time since onset</b>; outpatients at high risk ideally within 48 hours. Adult dose 75 mg twice daily for 5 days; reduce in kidney failure (CrCl 30 to 60: 30 mg twice daily). Can be given through a feeding tube. Look for bacterial co-infection (S. aureus, pneumococcus). Droplet precautions.'}]});
 
 const KATP = MEM({id: 'katp', title: 'KATP channel: how glucose triggers insulin, and why sulfonylureas cause hypoglycemia (real structure)', scale: PDB('6BAA', 'pancreatic KATP channel, Kir6.2 + SUR1, with ATP and glyburide'), far: 560, near: 200, at: [0, -25, 0],
-  ligName: 'Glyburide (glyburide)', rainbow: [], ions: {name: 'K⁺', col: ION.K, r: 2.6, at: [0, 0, 0], n: 8, dir: 'out', top: 75, bot: -95, mouth: 26},
+  ligName: 'Glyburide', rainbow: [], ions: {name: 'K⁺', col: ION.K, r: 2.6, at: [0, 0, 0], n: 8, dir: 'out', top: 75, bot: -95, mouth: 26},
   agonists: [{key: 'atp', name: 'ATP', col: 0xffb23a}, {key: 'atp2', name: 'ATP', col: 0xffb23a}],
   partLabels: [['Kir6.2 (the pore)', 'Kir6.2 (the pore)'], ['SUR1 (the sensor)', 'SUR1 (the sensor)']], outside: 'Outside the beta cell', inside: 'Inside the beta cell',
   about: {what: 'An octamer: four Kir6.2 subunits form a potassium pore in the middle, and four SUR1 subunits around them sense the cell\'s energy (ATP versus MgADP).', where: 'The beta cells of the pancreatic islets (this SUR1 type). Related KATP channels with SUR2 sit in heart, smooth and skeletal muscle.',

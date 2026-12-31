@@ -202,7 +202,7 @@ export const SCEN7 = [
   {label:'Metoprolol to prevent it', set:{rhythm:'nsr', hr:64, vit:{hr:64, sbp:112, dbp:68, ci:2.7, svo2:70}}, wa:['tx_ratectl', {kind:'bb', pat:'nsr'}], note:'Works in a quarter to half of patients.'},
   {label:'Catheter ablation of the focus', set:{rhythm:'nsr', hr:70, vit:{hr:70, sbp:116, dbp:70, ci:2.9, svo2:72}}, wa:['focus7', {kind:'rvot', mode:'abl'}], note:'The catheter finds the spot that fires first and matches the ECG shape by pacing there, then heats it. The most serious risk is perforation of the thin outflow wall, about 1%.'}]},
 
-{id:'fascvt', g:AR, title:'Verapamil stops this VT: left posterior fascicular VT', rhythm:'vt', hr:172, lead:'V1', mods:{fasc:true},
+{id:'fascvt', g:AR, title:'Verapamil stops this VT: left posterior fascicular VT', rhythm:'vt', hr:172, lead:'V1', mods:{fasc:true, pdis:95},
  vit:V({hr:172, sbp:102, dbp:68, spo2:98, cvp:9, paop:13, ci:2.2, svo2:61, rr:20}), vis:{}, view:'front', show:{cond:true}, see:true,
  sum:'A 21-year-old man has had palpitations for 3 hours after an exam. The complexes are only a little wide (128 ms), and adenosine did nothing. The current circles through the posterior bundle of the left ventricle and slow neighboring tissue in a normal heart.',
  find:['ECG: right bundle branch block shape with LEFT axis: negative in II, III and aVF', 'QRS only 100 to 140 ms, so it is often mistaken for SVT with aberrancy', 'Proof of VT: P waves march on their own (AV dissociation), capture and fusion beats', 'Age 15 to 40, mostly men, normal echo', 'More than 90% use the posterior fascicle'],

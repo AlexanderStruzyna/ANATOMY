@@ -159,9 +159,9 @@ export class Engine {
       return;
     }
     if (r === 'vt' || r === 'tdp' || r === 'pmvt') {
-      if (r === 'vt' && this.nextP < this.nextBeat) { push({p:this.nextP, q:null}); this.nextP += 60 / 85; return; }
+      if (r === 'vt' && this.nextP < this.nextBeat) { push({p:this.nextP, q:null}); this.nextP += 60 / (this.mods.pdis || 85); return; }
       const poly = r !== 'vt';
-      push({q:this.nextBeat, wide:true, stroke:poly ? 0.05 : (this.mods.pulseless ? 0 : this.mods.rvot || this.mods.fasc ? 0.72 : 0.35), tdp:poly, ax:r === 'pmvt' ? rnd(0, 6.283) : null, am:rnd(0.6, 1.3)}); this.nextBeat += rr + (poly ? rnd(-.04, .04) : 0); this.nextP = this.nextBeat + 1; return;
+      push({q:this.nextBeat, wide:true, stroke:poly ? 0.05 : (this.mods.pulseless ? 0 : this.mods.rvot || this.mods.fasc ? 0.72 : 0.35), tdp:poly, ax:r === 'pmvt' ? rnd(0, 6.283) : null, am:rnd(0.6, 1.3)}); this.nextBeat += rr + (poly ? rnd(-.04, .04) : 0); if (!(this.mods.pdis && r === 'vt')) this.nextP = this.nextBeat + 1; return;   // mods.pdis: P waves march on at this rate, untouched by the VT
     }
     let pr = 0.16, q = this.nextBeat, hasP = true, drop = false, wide = false, stroke = 1, pace = 0;
     let next = rr + jit();
@@ -328,7 +328,7 @@ export class Engine {
     if (b.tdp && b.ax != null) { if (x < 0.24) add([Math.cos(b.ax), -Math.sin(b.ax) * 0.9, 0.6 * Math.sin(b.ax * 1.7)], 1.15 * b.am * Math.sin(2 * Math.PI * x / 0.24)); return; }   // ischaemic polymorphic VT: a new axis every beat, no spindle
     if (b.tdp) { const ph = t * 0.9, env = 0.35 + 0.75 * Math.abs(Math.sin(t * 1.3));
       if (x < 0.26) add([Math.cos(ph), -Math.sin(ph) * 0.9, 0.5 * Math.cos(ph * 0.7)], 1.2 * env * Math.sin(2 * Math.PI * x / 0.26)); return; }
-    const u = b.u ? VEC[b.u] : b.biv ? W_BIV : b.pace ? W_RVP : r === 'vt' ? (m.rvot ? W_PVC : m.fasc ? W_FASC : W_VT) : r === 'pvc' ? W_PVC : W_ESC;
+    const u = b.u ? VEC[b.u] : b.biv ? W_BIV : b.pace ? W_RVP : r === 'vt' ? (m.rvot ? W_PVC : m.rvlow ? W_RVP : m.fasc ? W_FASC : W_VT) : r === 'pvc' ? W_PVC : W_ESC;
     if (m.sine && !b.pace) { const P = b.per || 0.5; if (x >= 0 && x < P) add(u, Math.sin(2 * Math.PI * x / P)); return; }
     const s = (m.wideQRS && !b.pace ? 1.25 : m.fasc ? 0.78 : 1) * (b.sw || 1);
     if (b.rp) add(P_RETRO, 0.16 * g(x, b.rp, 0.018));
