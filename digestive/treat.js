@@ -1,9 +1,9 @@
 // Treat tab: pick a case and a level, then manage the patient while the body responds. Easy shows the next step and the
 // patient does not worsen. Medium: no suggestions (Hint costs a little) and the patient slowly worsens until you act.
 // Extreme: faster decline, surprise complications, harmful choices cost more. A search box finds any treatment.
-import * as C from './core.js?v=872';
-import {TX, TX_CATS, DEV} from './tx.js?v=872';
-import {CASES, caseById} from './cases.js?v=872';
+import * as C from './core.js?v=903';
+import {TX, TX_CATS, DEV} from './tx.js?v=903';
+import {CASES, caseById} from './cases.js?v=903';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -28,10 +28,10 @@ export function initTreat(UI) {
   render(null);
   function render(preset) {
     stop();
-    host.innerHTML = `<h2>Treat</h2><p class="small">Pick a patient and a level. Choose treatments in a sensible order while the patient and the 3D model respond. Easy shows the next step; Medium and Extreme have a Hint.</p>
+    host.innerHTML = `<details class="tkset" open><summary></summary><h2>Treat</h2><p class="small">Pick a patient and a level. Choose treatments in a sensible order while the patient and the 3D model respond. Easy shows the next step; Medium and Extreme have a Hint.</p>
       <select id="tcase" aria-label="Case">${CASES.filter(c => c.tx).map(c => `<option value="${c.id}">${esc(c.g)}: ${esc(c.n)}</option>`).join('')}</select>
       <div class="seg" id="tlvl">${Object.entries(LV).map(([k, v]) => `<button class="btn" data-l="${k}" aria-pressed="${k === 'medium'}">${v.n}</button>`).join('')}</div>
-      <button class="btn go" id="tstart" style="width:100%">Start</button><div id="tgame"></div>`;
+      <button class="btn go" id="tstart" style="width:100%">Start</button></details><div id="tgame"></div>`;
     if (preset) $('#tcase').value = preset; else if (UI.caseId && caseById(UI.caseId)?.tx) $('#tcase').value = UI.caseId;
     for (const b of host.querySelectorAll('#tlvl .btn')) b.onclick = () => host.querySelectorAll('#tlvl .btn').forEach(x => x.setAttribute('aria-pressed', x === b));
     $('#tstart').onclick = () => start($('#tcase').value, host.querySelector('#tlvl [aria-pressed=true]').dataset.l);
@@ -41,8 +41,8 @@ export function initTreat(UI) {
     G = {c, lvl, L:LV[lvl], t:0, stab:lvl === 'easy' ? 60 : 50, done:new Set(), log:[], over:false, used:new Set(), harm:0, hints:0, ev:null, evDone:false, good:{...c.v, ...(c.g2 || NORMAL)}, q:''};
     const offer = new Set(c.tx.steps.flat()); for (const k of Object.keys(c.tx.harm || {})) if (TX[k]) offer.add(k);
     const pool = Object.keys(TX).filter(k => !offer.has(k)); for (let i = 0; i < 10 && pool.length; i++) offer.add(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-    G.offer = offer;
-    renderGame(); timer = setInterval(tick, 1000); tick();
+    G.offer = offer; G.mk = new Map(); G.res = null; TK.setup(G.L.n);
+    renderGame(); timer = setInterval(tick, 1000); tick(); TK.top(host);
   }
   function stop() { clearInterval(timer); timer = 0; }
   function progress() { return G.done.size / G.c.tx.steps.length; }
@@ -67,17 +67,17 @@ export function initTreat(UI) {
   }
   function choose(k) {
     if (!G || G.over) return; const c = G.c, tx = TX[k];
-    G.used.add(k);
-    if (G.ev && G.ev.fix.includes(k)) { G.log.push({c:'ok', t:`✓ ${tx.n}: complication treated.`}); G.ev = null; G.stab = clamp(G.stab + 10, 0, 100); renderGame(); return; }
+    G.used.add(k); const nm = window.TXFIT?.[c.id]?.[k]?.[0] || tx.n, say = (kind, why, tag) => { G.res = {k:kind, n:nm, w:why, tag}; if (!(kind === 'mid' && G.mk.get(k))) G.mk.set(k, kind); };
+    if (G.ev && G.ev.fix.includes(k)) { G.log.push({c:'ok', t:`✓ ${tx.n}: complication treated.`}); say('ok', 'That fixed the complication.', 'Complication treated'); G.ev = null; G.stab = clamp(G.stab + 10, 0, 100); renderGame(); return; }
     const harm = c.tx.harm?.[k];
-    if (harm) { G.harm++; G.stab = clamp(G.stab - G.L.harm, 0, 100); G.log.push({c:'bad', t:`✗ ${tx.n}: ${harm}`}); flash('bad'); if (G.stab <= 0) end(false); renderGame(); return; }
+    if (harm) { G.harm++; G.stab = clamp(G.stab - G.L.harm, 0, 100); G.log.push({c:'bad', t:`✕ ${nm}: ${harm}`}); say('bad', harm); flash('bad'); if (G.stab <= 0) end(false); renderGame(); return; }
     const idx = c.tx.steps.findIndex((s, i) => !G.done.has(i) && s.includes(k));
     if (idx >= 0) {
       G.done.add(idx); G.stab = clamp(G.stab + 50 / c.tx.steps.length + 4, 0, 100);
-      { const f = window.TXFIT?.[c.id]?.[k]; G.log.push({c:'ok', t:`✓ ${f ? f[0] : tx.n}: ${f ? f[1] : tx.why}`}); } flash('ok'); UI.txVisual(k, progress());
+      { const f = window.TXFIT?.[c.id]?.[k]; G.log.push({c:'ok', t:`✓ ${f ? f[0] : tx.n}: ${f ? f[1] : tx.why}`}); say('ok', f ? f[1] : tx.why); } flash('ok'); UI.txVisual(k, progress());
       if (G.done.size === c.tx.steps.length) end(true);
-    } else if (c.tx.steps.some(s => s.includes(k))) G.log.push({c:'mid', t:`• ${tx.n}: already done.`});
-    else { const pen = G.lvl === 'easy' ? 0 : 3; G.stab = clamp(G.stab - pen, 0, 100); G.log.push({c:'mid', t:`• ${tx.n}: not what this patient needs now.${pen ? '' : ' (No penalty on Easy.)'}`}); }
+    } else if (c.tx.steps.some(s => s.includes(k))) { G.log.push({c:'mid', t:`• ${tx.n}: already done.`}); say('mid', 'This step is already done, so it adds nothing more now.', 'Already done'); }
+    else { const pen = G.lvl === 'easy' ? 0 : 3; G.stab = clamp(G.stab - pen, 0, 100); G.log.push({c:'no', t:`✕ ${tx.n}: not what this patient needs now.${pen ? '' : ' (No penalty on Easy.)'}`}); say('no', 'It does not treat what is wrong with this patient now.' + (pen ? ` Stability −${pen}.` : ' No penalty on Easy.')); }
     applyVitals(); renderGame();
   }
   function flash(kind) { const st = $('#stage'); st.style.boxShadow = `inset 0 0 0 3px ${kind === 'ok' ? '#4fcf86' : '#ef5a46'}`; setTimeout(() => { st.style.boxShadow = ''; }, 500); }
@@ -87,11 +87,11 @@ export function initTreat(UI) {
     const col = G.stab > 60 ? '#4fcf86' : G.stab > 30 ? '#f2a33a' : '#ef5a46', v = UI.vitNow();
     el.innerHTML = `<div class="qmeta"><span>${esc(G.L.n)} · ${Math.floor(G.t / 60)}:${String(G.t % 60).padStart(2, '0')}</span><span>Steps ${G.done.size}/${G.c.tx.steps.length}</span></div>
       <div class="chbar"><i style="width:${G.stab}%;background:${col}"></i></div>
-      <div class="small">HR ${Math.round(v.hr)} · BP ${Math.round(v.sbp)}/${Math.round(v.dbp)} · SpO₂ ${Math.round(v.spo2)}% · T ${v.t.toFixed(1)}</div>`;
+      <div class="small tkv1">HR ${Math.round(v.hr)} · BP ${Math.round(v.sbp)}/${Math.round(v.dbp)} · SpO₂ ${Math.round(v.spo2)}% · T ${v.t.toFixed(1)}</div>`;
   }
   function txButton(k) {
     const c = G.c, done = c.tx.steps.some((s, i) => G.done.has(i) && s.includes(k));
-    const b = h('button', {class:'btn sm' + (done ? ' done' : '') + (G.hl === k ? ' hint' : ''), title:TX[k].cat}, esc(TX[k].n)); b.onclick = () => choose(k); return b;
+    const b = h('button', {class:'btn sm' + (done ? ' done' : '') + TK.mark(G.mk.get(k)) + (G.hl === k ? ' hint' : ''), title:TX[k].cat}, esc(TX[k].n)); b.onclick = () => choose(k); return b;
   }
   function renderButtons() {
     const tb = $('#tbtns'); if (!tb || !G) return; tb.innerHTML = '';
@@ -111,21 +111,20 @@ export function initTreat(UI) {
   function renderGame() {
     const g = $('#tgame'); if (!g || !G) return; const c = G.c, ns = nextStep();
     const focused = document.activeElement?.id === 'tq';
-    g.innerHTML = `<h3>${esc(c.n)}</h3><p class="small">${esc(c.story)}</p><div id="tstat"></div>${G.ev ? `<div class="note bad">⚠ ${esc(G.ev.msg)}</div>` : ''}
+    g.innerHTML = `<h3>${esc(c.n)}</h3><p class="tkstory">${esc(c.story)}</p><div id="tstat"></div>${G.ev ? `<div class="note bad">⚠ ${esc(G.ev.msg)}</div>` : ''}
+      ${G.res ? TK.res(G.res.k, esc(G.res.n), esc(G.res.w), '', G.res.tag != null ? {tag:G.res.tag} : {}) : ''}
       ${G.lvl === 'easy' && ns >= 0 && !G.over ? `<div class="tid"><b>Next:</b> ${c.tx.steps[ns].map(k => esc(window.TXFIT?.[c.id]?.[k]?.[0] || TX[k].n)).join(' or ')}. ${esc(window.TXFIT?.[c.id]?.[c.tx.steps[ns][0]]?.[1] || TX[c.tx.steps[ns][0]].why)}</div>` : ''}
-      <div class="bar" style="margin:6px 0">${G.lvl !== 'easy' && !G.over ? '<button class="btn sm" id="thint">Hint</button>' : ''}<button class="btn sm" id="tpop">⧉ Float</button><button class="btn sm" id="tquit">${G.over ? 'New game' : 'Give up'}</button></div>
-      ${G.log.length ? `<div class="small chhead">Your choices so far (newest first)</div>` : ''}<ul class="chlog">${G.log.slice().reverse().map(l => `<li class="${l.c}">${esc(l.t)}</li>`).join('')}</ul>
-      ${G.over ? '' : `<input type="search" id="tq" placeholder="Search all treatments (e.g. octreotide, ERCP, albumin)" aria-label="Search treatments" value="${esc(G.q)}">`}
-      <div id="tbtns"></div>`;
+      <h3>Treatments</h3><div class="bar" style="margin:0 0 6px">${G.lvl !== 'easy' && !G.over ? '<button class="btn sm" id="thint">💡 Hint</button>' : ''}<button class="btn sm" id="tquit">${G.over ? 'New game' : 'Give up'}</button></div>
+      ${G.over ? '' : `<input type="search" id="tq" placeholder="Search all treatments (e.g. octreotide, ERCP, albumin)" aria-label="Search treatments" value="${esc(G.q)}">`}<div id="tbtns"></div>
+      ${TK.log(G.log.slice().reverse().map(l => [l.c, esc(l.t)]))}`;
     renderStatus(); renderButtons();
     const tq = $('#tq'); if (tq) { tq.oninput = () => { G.q = tq.value; renderButtons(); }; if (focused) { tq.focus(); tq.setSelectionRange(tq.value.length, tq.value.length); } }
-    const hb = $('#thint'); if (hb) hb.onclick = () => { const i = nextStep(); if (i < 0) return; G.hints++; G.stab = clamp(G.stab - G.L.hintCost, 0, 100); G.hl = c.tx.steps[i][0]; G.q = ''; G.log.push({c:'mid', t:`Next: ${TX[G.hl].n}. ${TX[G.hl].why}`}); renderGame(); };
+    const hb = $('#thint'); if (hb) hb.onclick = () => { const i = nextStep(); if (i < 0) return; G.hints++; G.stab = clamp(G.stab - G.L.hintCost, 0, 100); G.hl = c.tx.steps[i][0]; G.q = ''; G.log.push({c:'mid', t:`Next: ${TX[G.hl].n}. ${TX[G.hl].why}`}); G.res = {k:'info', n:'💡 Next: ' + TX[G.hl].n, w:TX[G.hl].why}; renderGame(); };
     $('#tquit').onclick = () => { if (G.over) { G = null; render(c.id); } else end(false, true); };
-    $('#tpop').onclick = () => { const pop = $('#popT'), eb = pop.querySelector('.eb'); if (g.parentElement === eb) { host.appendChild(g); pop.classList.remove('on'); } else { eb.appendChild(g); pop.querySelector('.et').textContent = 'Treat: ' + c.n; UI.popup('popT'); } };
   }
   function end(win, quit) {
     G.over = true; G.win = win; stop();
-    G.log.push({c:win ? 'ok' : 'bad', t:win ? `Stabilized in ${Math.floor(G.t / 60)}:${String(G.t % 60).padStart(2, '0')} with ${G.harm} harmful choice(s).` : quit ? 'Stopped.' : 'The patient deteriorated: stability reached zero.'});
+    G.log.push({c:win ? 'ok' : 'bad', t:win ? `Stabilized in ${Math.floor(G.t / 60)}:${String(G.t % 60).padStart(2, '0')} with ${G.harm} harmful choice(s).` : quit ? 'Stopped.' : 'The patient deteriorated: stability reached zero.'}); if (!win || quit) G.res = {k:quit ? 'info' : 'bad', n:quit ? 'Stopped' : 'The patient deteriorated', w:quit ? 'The plan for this patient is below.' : 'Stability reached zero. The plan is below.', tag:''};
     applyVitals(); renderGame();
   }
   function debrief() {
