@@ -682,3 +682,184 @@ silent11 | Goldenberg, gene carriers with a normal QT interval (J Am Coll Cardio
 live24 | Lampert, vigorous exercise in long QT syndrome (Circulation 2024) | https://pubmed.ncbi.nlm.nih.gov/39051104/
 sports25 | Kim, AHA/ACC statement on competitive sports with heart conditions (Circulation 2025) | https://pubmed.ncbi.nlm.nih.gov/39973614/
 lqtpreg07 | Seth, long QT syndrome during and after pregnancy (J Am Coll Cardiol 2007) | https://pubmed.ncbi.nlm.nih.gov/17349890/
+cpvtrev22 | Abbas, Miles and Behr, review of catecholaminergic polymorphic ventricular tachycardia (Arrhythm Electrophysiol Rev 2022) | https://pubmed.ncbi.nlm.nih.gov/36644199/
+cpvtgene02 | Priori, clinical and molecular features of patients with CPVT (Circulation 2002) | https://pubmed.ncbi.nlm.nih.gov/12093772/
+cpvtkids95 | Leenhardt, CPVT in children, 7-year follow-up of 21 patients (Circulation 1995) | https://pubmed.ncbi.nlm.nih.gov/7867192/
+cpvtrisk09 | Hayashi, incidence and risk factors of arrhythmic events in CPVT (Circulation 2009) | https://pubmed.ncbi.nlm.nih.gov/19398665/
+cpvtflec11 | van der Werf, flecainide in patients with CPVT (J Am Coll Cardiol 2011) | https://pubmed.ncbi.nlm.nih.gov/21616285/
+cpvtflec17 | Kannankeril, flecainide against placebo in CPVT, crossover trial (JAMA Cardiol 2017) | https://pubmed.ncbi.nlm.nih.gov/28492868/
+cpvtflec23 | Bergeman, flecainide and arrhythmic events in a large CPVT cohort (Circulation 2023) | https://pubmed.ncbi.nlm.nih.gov/37886885/
+cpvtflec21 | Kryshtal, how flecainide works in CPVT (Circ Res 2021) | https://pubmed.ncbi.nlm.nih.gov/33297863/
+cpvtnad16 | Leren, nadolol against beta-1 selective blockers in exercise tests in CPVT (Heart Rhythm 2016) | https://pubmed.ncbi.nlm.nih.gov/26432584/
+cpvtbb22 | Peltenburg, beta blocker types in symptomatic children with CPVT (Circulation 2022) | https://pubmed.ncbi.nlm.nih.gov/34874747/
+cpvtreg15 | Roston, CPVT in children, international registry (Circ Arrhythm Electrophysiol 2015) | https://pubmed.ncbi.nlm.nih.gov/25713214/
+cpvtlcsd15 | De Ferrari, left cardiac sympathetic denervation in CPVT (Circulation 2015) | https://pubmed.ncbi.nlm.nih.gov/26019152/
+cpvtlcsd26 | Bos, left cardiac sympathetic denervation in 162 patients with CPVT (JACC Clin Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42138682/
+cpvticd19 | van der Werf, implantable defibrillators in arrest survivors with CPVT (Eur Heart J 2019) | https://pubmed.ncbi.nlm.nih.gov/31145795/
+cpvtshock14 | Roses-Noguer, outcomes of defibrillator shocks in CPVT (Heart Rhythm 2014) | https://pubmed.ncbi.nlm.nih.gov/24120999/
+icdharm16 | Olde Nordkamp, defibrillator harm in young patients with inherited arrhythmia syndromes (Heart Rhythm 2016) | https://pubmed.ncbi.nlm.nih.gov/26385533/
+cpvtmiss19 | Giudicessi, exercise testing and missed CPVT in arrest survivors (Heart Rhythm 2019) | https://pubmed.ncbi.nlm.nih.gov/30763784/
+cpvtepi19 | Bellamy, cardiac arrest in children with CPVT and the harm of epinephrine (Pediatr Crit Care Med 2019) | https://pubmed.ncbi.nlm.nih.gov/30640888/
+cpvtfam12 | van der Werf, relatives who carry a familial RYR2 mutation (Circ Arrhythm Electrophysiol 2012) | https://pubmed.ncbi.nlm.nih.gov/22787013/
+cpvtbrady05 | Postma, CPVT: RYR2 mutations, bradycardia and follow-up (J Med Genet 2005) | https://pubmed.ncbi.nlm.nih.gov/16272262/
+pingpong11 | Baher, bidirectional ventricular tachycardia: ping pong in the His-Purkinje system (Heart Rhythm 2011) | https://pubmed.ncbi.nlm.nih.gov/21118730/
+cpvtmouse07 | Cerrone, arrhythmia mechanisms in a mouse model of CPVT (Circ Res 2007) | https://pubmed.ncbi.nlm.nih.gov/17872467/
+cpvtpmj22 | Blackwell, the Purkinje-muscle junction as the origin of ventricular arrhythmia in CPVT (JCI Insight 2022) | https://pubmed.ncbi.nlm.nih.gov/34990403/
+casq01 | Lahat, a CASQ2 mutation in recessive CPVT (Am J Hum Genet 2001) | https://pubmed.ncbi.nlm.nih.gov/11704930/
+cpvtburst26 | Naderi, burst exercise testing in CPVT (JAMA Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41949873/
+cpvtepit12 | Marjamaa, epinephrine infusion against exercise testing in CPVT (J Cardiovasc Electrophysiol 2012) | https://pubmed.ncbi.nlm.nih.gov/21954897/
+cpvtsport16 | Ostby, competitive sports in patients with CPVT (JACC Clin Electrophysiol 2016) | https://pubmed.ncbi.nlm.nih.gov/29766881/
+bidir22 | Almarzuqi, bidirectional ventricular tachycardia, review (Vasc Health Risk Manag 2022) | https://pubmed.ncbi.nlm.nih.gov/35698640/
+epimis20 | Ramos-Maqueda, cardiac channelopathies misdiagnosed as epilepsy (PLoS One 2020) | https://pubmed.ncbi.nlm.nih.gov/32298319/
+fleclab26 | Flecainide acetate tablets, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee9595d5-08a1-4529-9215-ddc3c7f929c4
+proplab26 | Propranolol hydrochloride injection, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e586996d-9035-4ef4-8c8d-06e70a02577f
+sportstf26 | Gray, Task Force 9: care of athletes with cardiac channelopathies (Med Sci Sports Exerc 2026) | https://pubmed.ncbi.nlm.nih.gov/43024818/
+jwave26 | Nademanee, J-wave syndromes, an expert consensus (J Arrhythm 2026) | https://pubmed.ncbi.nlm.nih.gov/41738055/
+brugnight99 | Matsuo, the hours at which ventricular fibrillation strikes in Brugada syndrome (Eur Heart J 1999) | https://pubmed.ncbi.nlm.nih.gov/10213350/
+brugfev18 | Michowitz, fever-related events in Brugada syndrome, SABRUS survey (Heart Rhythm 2018) | https://pubmed.ncbi.nlm.nih.gov/29649615/
+tongue12 | Brigo, tongue biting in epileptic seizures and faints (Seizure 2012) | https://pubmed.ncbi.nlm.nih.gov/22770819/
+ckseiz23 | Creatine kinase after seizures and faints, meta-analysis (Neurol Res Pract 2023) | https://pubmed.ncbi.nlm.nih.gov/37821955/
+nadem97 | Nademanee, the EKG of sudden unexplained death in Thai men (Circulation 1997) | https://pubmed.ncbi.nlm.nih.gov/9355899/
+brugprev18 | Vutthikraivit, worldwide prevalence of Brugada syndrome (Acta Cardiol Sin 2018) | https://pubmed.ncbi.nlm.nih.gov/29844648/
+sadsbrug18 | Papadakis, Brugada syndrome after sudden death with a normal autopsy (J Am Coll Cardiol 2018) | https://pubmed.ncbi.nlm.nih.gov/29544603/
+brugwho19 | Milman, ethnic differences in Brugada syndrome, SABRUS survey (Heart Rhythm 2019) | https://pubmed.ncbi.nlm.nih.gov/31284050/
+brugscar15 | Nademanee, fibrosis and connexin-43 in Brugada syndrome (J Am Coll Cardiol 2015) | https://pubmed.ncbi.nlm.nih.gov/26516000/
+bravo23 | Nademanee, BRAVO registry of ablation in Brugada syndrome (Circulation 2023) | https://pubmed.ncbi.nlm.nih.gov/36960730/
+navheat99 | Dumaine, a sodium channel that fails with temperature (Circ Res 1999) | https://pubmed.ncbi.nlm.nih.gov/10532948/
+feverecg13 | Adler, how common the Brugada pattern is during fever (Heart Rhythm 2013) | https://pubmed.ncbi.nlm.nih.gov/23872691/
+feverthai16 | Rattanawong, Brugada pattern during fever in Thailand (Ann Noninvasive Electrocardiol 2016) | https://pubmed.ncbi.nlm.nih.gov/26178440/
+feverasy16 | Mizusawa, fever-induced type 1 pattern without symptoms (Heart Rhythm 2016) | https://pubmed.ncbi.nlm.nih.gov/27033637/
+vagalvf97 | Kasanuki, ventricular fibrillation and the vagus nerve (Circulation 1997) | https://pubmed.ncbi.nlm.nih.gov/9142005/
+brugpvt26 | START-BrS, how attacks begin in Brugada syndrome (JACC Clin Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41979546/
+highlead14 | Savastano, higher EKG leads in Brugada syndrome (Heart Rhythm 2014) | https://pubmed.ncbi.nlm.nih.gov/24721456/
+shanghai18 | Shanghai score for Brugada syndrome, tested (JACC Clin Electrophysiol 2018) | https://pubmed.ncbi.nlm.nih.gov/29929664/
+ajmproc19 | Ajmaline or procainamide as a test for Brugada syndrome (JACC Clin Electrophysiol 2019) | https://pubmed.ncbi.nlm.nih.gov/31000106/
+finger10 | Probst, FINGER registry of Brugada syndrome (Circulation 2010) | https://pubmed.ncbi.nlm.nih.gov/20100972/
+apaplab20 | Acetaminophen injection (Ofirmev), US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a38f63a-8852-6dab-e053-2a95a90a90d6
+osellab26 | Oseltamivir capsules, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5f6fb925-cecb-506a-e063-6294a90abf74
+fluidsa18 | Uyeki, IDSA guideline on seasonal influenza, 2018 update (Clin Infect Dis 2019) | https://pubmed.ncbi.nlm.nih.gov/30566567/
+brugiso06 | Watanabe, low-dose isoproterenol for storms in Brugada syndrome (Eur Heart J 2006) | https://pubmed.ncbi.nlm.nih.gov/16760208/
+brugstorm22 | Electrical storm in Brugada syndrome, review (Front Cardiovasc Med 2022) | https://pubmed.ncbi.nlm.nih.gov/36386327/
+brugquin04 | Belhassen, quinidine in Brugada syndrome (Circulation 2004) | https://pubmed.ncbi.nlm.nih.gov/15381640/
+quinlab23 | Quinidine sulfate tablets, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0d6341b-d880-4f0b-8844-bc788c03004a
+debut03 | Nademanee, DEBUT trial, defibrillator or beta blocker in Thailand (Circulation 2003) | https://pubmed.ncbi.nlm.nih.gov/12695290/
+brugicd13 | Sacher, 378 people with Brugada syndrome and a defibrillator (Circulation 2013) | https://pubmed.ncbi.nlm.nih.gov/23995538/
+brugabl25 | Randomized trial of epicardial ablation in Brugada syndrome (Europace 2025) | https://pubmed.ncbi.nlm.nih.gov/40401314/
+brave25 | BRAVE trial of ablation in Brugada syndrome (Heart Rhythm 2025) | https://pubmed.ncbi.nlm.nih.gov/40294736/
+brugprop18 | Ciconte, general anesthesia in Brugada syndrome (JACC Clin Electrophysiol 2018) | https://pubmed.ncbi.nlm.nih.gov/30067493/
+brugdrug09 | Postema, drugs to avoid in Brugada syndrome (Heart Rhythm 2009) | https://pubmed.ncbi.nlm.nih.gov/19716089/
+brugmeal06 | Ikeda, large meals and the Brugada pattern (J Cardiovasc Electrophysiol 2006) | https://pubmed.ncbi.nlm.nih.gov/16836706/
+induct05 | Binggeli, induction stoves and implanted defibrillators (J Cardiovasc Electrophysiol 2005) | https://pubmed.ncbi.nlm.nih.gov/15828884/
+scnvar10 | Kapplinger, SCN5A variants in 2,111 patients (Heart Rhythm 2010) | https://pubmed.ncbi.nlm.nih.gov/20129283/
+brugkids12 | Weak sodium channels in children, fever and treatment (Heart Rhythm 2012) | https://pubmed.ncbi.nlm.nih.gov/22885917/
+cordblood24 | Kume, Brugada syndrome found in stored cord blood (Pediatrics 2024) | https://pubmed.ncbi.nlm.nih.gov/38721668/
+pvcrev26 | Scorza, premature ventricular contractions, a review (Eur Heart J Open 2026) | https://pubmed.ncbi.nlm.nih.gov/42927263/
+caffaha26 | Marcus, caffeine and the heart, AHA statement (Circulation 2026) | https://pubmed.ncbi.nlm.nih.gov/42473796/
+caffpvc96 | Newby, caffeine and frequent extra beats, randomized (Heart 1996) | https://pubmed.ncbi.nlm.nih.gov/8983684/
+caffuk21 | Kim, coffee and fast rhythms in 386,258 people (JAMA Intern Med 2021) | https://pubmed.ncbi.nlm.nih.gov/34279564/
+caffstop04 | Juliano, caffeine withdrawal, a review (Psychopharmacology 2004) | https://pubmed.ncbi.nlm.nih.gov/15448977/
+caffsafe17 | Wikoff, how much caffeine is safe, a review (Food Chem Toxicol 2017) | https://pubmed.ncbi.nlm.nih.gov/28438661/
+caffcup03 | McCusker, caffeine in coffee shop coffees (J Anal Toxicol 2003) | https://pubmed.ncbi.nlm.nih.gov/14607010/
+pvcwait19 | Lee, frequent PVCs without treatment (Heart 2019) | https://pubmed.ncbi.nlm.nih.gov/31142596/
+pvcvary26 | Amara, how PVC counts change from day to day (J Cardiovasc Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42348761/
+pvcload10 | Baman, PVC burden and left ventricular function (Heart Rhythm 2010) | https://pubmed.ncbi.nlm.nih.gov/20348027/
+pvcdogs11 | Huizar, bigeminy for 12 weeks in dogs (Circ Arrhythm Electrophysiol 2011) | https://pubmed.ncbi.nlm.nih.gov/21576277/
+pvcstroke81 | Cohn, extra beats and stroke volume (J Electrocardiol 1981) | https://pubmed.ncbi.nlm.nih.gov/7264499/
+pausebeat26 | Vossen, the strong beat after a PVC, a model (Biomech Model Mechanobiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42669085/
+outflow06 | Iwai, how outflow tract rhythms start (J Cardiovasc Electrophysiol 2006) | https://pubmed.ncbi.nlm.nih.gov/16800855/
+outsex11 | Tanaka, sex, age and the origin of extra beats (Circ J 2011) | https://pubmed.ncbi.nlm.nih.gov/21566341/
+pvcmri20 | Muser, heart MRI in patients with frequent PVCs (JACC Clin Electrophysiol 2020) | https://pubmed.ncbi.nlm.nih.gov/32553224/
+arvcscore13 | Hoffmayer, EKG points for ARVC against harmless PVCs (Heart Rhythm 2013) | https://pubmed.ncbi.nlm.nih.gov/23246596/
+pvcwell17 | von Rotz, PVCs in 2,048 healthy adults (Heart 2017) | https://pubmed.ncbi.nlm.nih.gov/27798051/
+pvcrun23 | van Duijvenboden, PVCs during exercise in 48,315 people (Circulation 2023) | https://pubmed.ncbi.nlm.nih.gov/37855144/
+pvcsupp26 | Juan, PVCs that vanish on the treadmill (Korean Circ J 2026) | https://pubmed.ncbi.nlm.nih.gov/43133868/
+pvcclock19 | Hamon, PVCs over the day and the answer to beta blockers (J Cardiovasc Electrophysiol 2019) | https://pubmed.ncbi.nlm.nih.gov/30964570/
+atenpvc02 | Krittayaphong, atenolol against placebo for outflow tract PVCs (Am Heart J 2002) | https://pubmed.ncbi.nlm.nih.gov/12486439/
+carvflec23 | Hwang, carvedilol against flecainide for outflow tract PVCs (J Clin Med 2023) | https://pubmed.ncbi.nlm.nih.gov/37109225/
+pvcburn14 | Ling, ablation against tablets for outflow tract PVCs (Circ Arrhythm Electrophysiol 2014) | https://pubmed.ncbi.nlm.nih.gov/24523413/
+pvcburn15 | Latchamsetty, ablation of PVCs in 1,185 patients (JACC Clin Electrophysiol 2015) | https://pubmed.ncbi.nlm.nih.gov/29759353/
+pvclife22 | Timmers, quality of life after ablation of PVCs (J Interv Card Electrophysiol 2022) | https://pubmed.ncbi.nlm.nih.gov/34855035/
+swanpalp23 | Carpenter, palpitations around menopause, SWAN study (Menopause 2023) | https://pubmed.ncbi.nlm.nih.gov/36256921/
+estropvc11 | Hu, estrogen and outflow tract PVCs after menopause (Arch Cardiovasc Dis 2011) | https://pubmed.ncbi.nlm.nih.gov/21402342/
+pvcfeel24 | Limonova, why some people feel PVCs (J Clin Med 2024) | https://pubmed.ncbi.nlm.nih.gov/39768680/
+pseudo05 | Salerno, pseudoephedrine, blood pressure and heart rate (Arch Intern Med 2005) | https://pubmed.ncbi.nlm.nih.gov/16087815/
+lordlab26 | Loratadine with pseudoephedrine, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36230417-8687-d9fd-e063-6394a90ac2e5
+rhinitis20 | Dykewicz, rhinitis, practice parameter (J Allergy Clin Immunol 2020) | https://pubmed.ncbi.nlm.nih.gov/32707227/
+magpvc12 | Falco, magnesium tablets against extra beats (Arq Bras Cardiol 2012) | https://pubmed.ncbi.nlm.nih.gov/22584491/
+magpvc14 | De Falco, magnesium for extra beats, 15 months later (Arq Bras Cardiol 2014) | https://pubmed.ncbi.nlm.nih.gov/25590926/
+pvcsleep26 | Randa, sleep and extra beats on the next day (J Electrocardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42172865/
+bedside23 | van den Broek, body position and extra beats at night (Sleep Med 2023) | https://pubmed.ncbi.nlm.nih.gov/36940516/
+palpfp26 | Greenberg, palpitations and monitoring (FP Essent 2026) | https://pubmed.ncbi.nlm.nih.gov/41838991/
+bigemrule07 | Lerma, the rule of bigeminy (J Electrocardiol 2007) | https://pubmed.ncbi.nlm.nih.gov/17069837/
+metoxl26 | Metoprolol succinate tablets, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f7730bb-74ac-488b-965a-7dcdaac9d6e4
+adenvt14 | Lerman, adenosine in two kinds of ventricular tachycardia (J Cardiovasc Electrophysiol 2014) | https://pubmed.ncbi.nlm.nih.gov/25132104/
+adenvt86 | Lerman, the messenger behind tachycardia during effort (Circulation 1986) | https://pubmed.ncbi.nlm.nih.gov/3015453/
+rvottrig00 | Marchlinski, triggers of outflow tract tachycardia in women and men (Am Heart J 2000) | https://pubmed.ncbi.nlm.nih.gov/10827381/
+rvotmut98 | Lerman, a changed gene in the spot only (J Clin Invest 1998) | https://pubmed.ncbi.nlm.nih.gov/9637720/
+rvotslv14 | Liu, heart muscle beyond the pulmonary valve (Circ Arrhythm Electrophysiol 2014) | https://pubmed.ncbi.nlm.nih.gov/24917663/
+rvotwall03 | Dixit, inner or outer wall of the outflow tract on the EKG (J Cardiovasc Electrophysiol 2003) | https://pubmed.ncbi.nlm.nih.gov/12625602/
+rvotvt26 | Khalaph, long attacks of outflow tract tachycardia (J Cardiovasc Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41821419/
+rvotmal05 | Noda, the rare dangerous form (J Am Coll Cardiol 2005) | https://pubmed.ncbi.nlm.nih.gov/16198845/
+outrev26 | Enriquez, outflow tract arrhythmias, a review (Arrhythm Electrophysiol Rev 2026) | https://pubmed.ncbi.nlm.nih.gov/42170353/
+idiovt23 | Ward, ventricular tachycardia in healthy hearts, a review (J Clin Med 2023) | https://pubmed.ncbi.nlm.nih.gov/36769578/
+idioabl24 | Jiang, ablation in 1,028 people with healthy hearts (BMJ Open 2024) | https://pubmed.ncbi.nlm.nih.gov/38382956/
+perfor11 | Tokuda, holes in the heart wall during ablation (Circ Arrhythm Electrophysiol 2011) | https://pubmed.ncbi.nlm.nih.gov/21753037/
+latetamp20 | Xu, blood around the heart 19 days after ablation (BMC Cardiovasc Disord 2020) | https://pubmed.ncbi.nlm.nih.gov/32758134/
+adenwct09 | Marill, adenosine in 197 wide fast rhythms (Crit Care Med 2009) | https://pubmed.ncbi.nlm.nih.gov/19623049/
+arvcekg17 | Novak, early beats in hidden ARVC and in healthy hearts (Europace 2017) | https://pubmed.ncbi.nlm.nih.gov/28431055/
+arvcmim22 | Molitor, ARVC and the diseases that look like it, a review (J Clin Med 2022) | https://pubmed.ncbi.nlm.nih.gov/35268321/
+arvcexer13 | James, exercise in people with an ARVC gene (J Am Coll Cardiol 2013) | https://pubmed.ncbi.nlm.nih.gov/23871885/
+mriarvc14 | Rastegar, MRI pitfalls in suspected ARVC (Radiographics 2014) | https://pubmed.ncbi.nlm.nih.gov/25310417/
+athvt19 | Hsu, ventricular arrhythmias in athletes, a review (Arrhythm Electrophysiol Rev 2019) | https://pubmed.ncbi.nlm.nih.gov/31114681/
+racearr25 | Kim, cardiac arrest in long-distance races (JAMA 2025) | https://pubmed.ncbi.nlm.nih.gov/40159341/
+halfmar26 | Oikonomou, the heart after a half marathon (J Funct Morphol Kinesiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42346740/
+halfrun20 | Yeo, heart and kidney tests after a 21 km run (Clin Cardiol 2020) | https://pubmed.ncbi.nlm.nih.gov/32881035/
+catrun94 | Urhausen, epinephrine during endurance runs (Eur J Appl Physiol 1994) | https://pubmed.ncbi.nlm.nih.gov/7957150/
+hrrec99 | Cole, how fast the pulse falls after exercise (N Engl J Med 1999) | https://pubmed.ncbi.nlm.nih.gov/10536127/
+vtpreg04 | Nakagawa, new ventricular arrhythmias in pregnancy (J Electrocardiol 2004) | https://pubmed.ncbi.nlm.nih.gov/15132369/
+adenlab26 | Adenosine injection, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d28ff4f3-baf4-4640-ae00-f0eb065417be
+metinj26 | Metoprolol tartrate injection, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05946833-9d66-4832-a0d8-b91b1ff01b8b
+verapinj26 | Verapamil injection, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1c993365-1b62-4524-e781-d307f28f63bc
+svttrop17 | Murer, troponin and healthy coronary arteries in supraventricular tachycardia (Cardiol J 2017) | https://pubmed.ncbi.nlm.nih.gov/28541600/
+eddrink24 | Gualberto, energy drinks, blood pressure and pulse, 17 trials (Nutr Rev 2024) | https://pubmed.ncbi.nlm.nih.gov/37695306/
+eddrink26 | Constantinou, energy drinks and rhythm problems in young people, a review (Medicina 2026) | https://pubmed.ncbi.nlm.nih.gov/42654430/
+fascchild08 | Suesaowalak, ventricular tachycardia from the left ventricle in children (J Med Assoc Thai 2008) | https://pubmed.ncbi.nlm.nih.gov/19127797/
+fasccal01 | Tsuchiya, verapamil and lidocaine on the slow part of the circuit (J Am Coll Cardiol 2001) | https://pubmed.ncbi.nlm.nih.gov/11300455/
+tendon96 | Thakur, false tendons in ventricular tachycardia of a healthy left ventricle (Circulation 1996) | https://pubmed.ncbi.nlm.nih.gov/8565167/
+tendrev26 | Xie, false tendons and ventricular rhythm problems, a review (Pacing Clin Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42948912/
+fasclong18 | Kawakami, 80 people with verapamil-sensitive ventricular tachycardia over 10 years (J Cardiovasc Electrophysiol 2018) | https://pubmed.ncbi.nlm.nih.gov/29226995/
+fascaden94 | Griffith, adenosine and verapamil in ventricular tachycardia of a healthy heart (Am J Cardiol 1994) | https://pubmed.ncbi.nlm.nih.gov/8160612/
+fascpeds26 | Li, medicines for sustained ventricular tachycardia in children (Front Pediatr 2026) | https://pubmed.ncbi.nlm.nih.gov/42780630/
+fascrev25 | Richardson, fascicular and papillary muscle arrhythmias, a review (Arrhythm Electrophysiol Rev 2025) | https://pubmed.ncbi.nlm.nih.gov/40458372/
+tmem20 | Gunaseelan, memory T waves in the emergency department (J Emerg Trauma Shock 2020) | https://pubmed.ncbi.nlm.nih.gov/33897151/
+tmem24 | Duras, T wave memory after an extra wire was removed, 180 children and young adults (Pacing Clin Electrophysiol 2024) | https://pubmed.ncbi.nlm.nih.gov/38742589/
+fasclong95 | Ohe, long-term outcome of verapamil-sensitive ventricular tachycardia, 37 people (J Am Coll Cardiol 1995) | https://pubmed.ncbi.nlm.nih.gov/7798526/
+fascweak98 | Anselme, constant fascicular tachycardia that weakened a heart (Pacing Clin Electrophysiol 1998) | https://pubmed.ncbi.nlm.nih.gov/9584309/
+fascmiss26 | Joshi, fascicular ventricular tachycardia in a man of 27 (Cureus 2026) | https://pubmed.ncbi.nlm.nih.gov/41700234/
+veraptab26 | Verapamil tablets, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e19ab8d8-dae5-489d-9805-7e7407bea06d
+fascabl19 | Creta, catheter treatment of fascicular tachycardia, 953 people (Int J Cardiol 2019) | https://pubmed.ncbi.nlm.nih.gov/30463682/
+fascabl23 | Wei, two ways of catheter treatment for fascicular tachycardia, 189 people (Europace 2023) | https://pubmed.ncbi.nlm.nih.gov/37971899/
+fascanti26 | Hassan, fascicular tachycardia after an overdose of promethazine (BMJ Case Rep 2026) | https://pubmed.ncbi.nlm.nih.gov/42637509/
+fascecg17 | Michowitz, telling fascicular tachycardia from blocked branches, 244 EKGs (Circ Arrhythm Electrophysiol 2017) | https://pubmed.ncbi.nlm.nih.gov/28899954/
+lewis16 | Aksu, the Lewis lead for finding P waves in wide, fast rhythms (Int J Cardiol 2016) | https://pubmed.ncbi.nlm.nih.gov/27694034/
+lewis22 | Yazaki, places of the electrodes for the Lewis lead (Intern Med 2022) | https://pubmed.ncbi.nlm.nih.gov/34744113/
+vtscore16 | Jastrzebski, the ventricular tachycardia score, 786 rhythms (Europace 2016) | https://pubmed.ncbi.nlm.nih.gov/25995387/
+stormabl26 | Catheter ablation or medicine in electrical storm, a meta-analysis of 963 patients (J Cardiovasc Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41361845/
+icdprog12 | MADIT-RIT, longer waiting and a higher limit for the ICD, 1,500 patients (N Engl J Med 2012) | https://pubmed.ncbi.nlm.nih.gov/23131066/
+hfshock08 | Poole, what ICD shocks mean in heart failure, 811 patients (N Engl J Med 2008) | https://pubmed.ncbi.nlm.nih.gov/18768944/
+icdoff26 | Switching off a heart device in heart failure, a review (Curr Heart Fail Rep 2026) | https://pubmed.ncbi.nlm.nih.gov/42593585/
+icdoff14 | Buchhalter, 150 patients who had a heart device switched off (JAMA Intern Med 2014) | https://pubmed.ncbi.nlm.nih.gov/24276835/
+icddrive21 | Driving with an ICD in Denmark, 2,741 patients (2021) | https://pubmed.ncbi.nlm.nih.gov/33954626/
+shockpain06 | How much an ICD shock hurts, 204 patients (2006) | https://pubmed.ncbi.nlm.nih.gov/16868269/
+icdcbt11 | Irvine, talks with a therapist after a new ICD, 193 patients (Psychosom Med 2011) | https://pubmed.ncbi.nlm.nih.gov/21321256/
+atpfast01 | Wathen, pacing for fast ventricular tachycardia (Circulation 2001) | https://pubmed.ncbi.nlm.nih.gov/11502705/
+potcast25 | POTCAST, a higher potassium for people with an ICD, 1,200 patients (N Engl J Med 2025) | https://pubmed.ncbi.nlm.nih.gov/40879429/
+sickday23 | Advice for sick days with loss of fluid, a consensus of 26 clinicians (Am J Kidney Dis 2023) | https://pubmed.ncbi.nlm.nih.gov/36470530/
+icdwrong24 | PRAETORIAN, wrong ICD therapy in 849 patients (2024) | https://pubmed.ncbi.nlm.nih.gov/39624908/
+slowvt12 | A ventricular tachycardia too slow for the ICD on amiodarone, case report (Med Klin Intensivmed 2012) | https://pubmed.ncbi.nlm.nih.gov/23070331/
+sglticd26 | SGLT2 inhibitors and ICD treatments, a meta-analysis (BMC Cardiovasc Disord 2026) | https://pubmed.ncbi.nlm.nih.gov/43173391/
+hf22 | AHA/ACC/HFSA guideline on heart failure 2022 | https://pubmed.ncbi.nlm.nih.gov/35363499/
+coreglab26 | Carvedilol (Coreg) tablets, US label (Waylis), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07c619c6-4a0c-445e-94fa-664a54f68a39
+amiotab25 | Amiodarone (Pacerone) tablets, US label (Upsher-Smith), 2025 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c4ec9b0-13a5-49a8-b57b-b3f64e4316a7
+icdnih26 | National Heart, Lung, and Blood Institute, living with an ICD | https://www.nhlbi.nih.gov/health/defibrillators/living-with
+icdaha26 | American Heart Association, questions after an ICD | https://www.heart.org/-/media/files/professional/quality-improvement/get-with-the-guidelines/get-with-the-guidelines-hf/clinical-tools/clinical-tools/sca-prevention-patient-education-patient-post-icd-sca-faqs-english-ucm309088.doc?la=en

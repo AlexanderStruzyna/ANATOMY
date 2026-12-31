@@ -188,6 +188,66 @@ see: This is the gate for <b>sodium</b> (the yellow balls) in the wall of a hear
 on: bicarbonate
 for: tricyclic | amitriptyline | \bTCA\b | antidepressant overdose
 
+= nav15-2~brugada | The gate his gene builds | Sodium (yellow balls) rushes in for about a thousandth of a second. Then the gate shuts by itself.
+see: The two rows of balls are the wall of a heart muscle cell. The protein in it is the gate for <b>sodium</b>, and it is built from the plan in the gene SCN5A. The yellow balls outside are sodium. When the electrical signal arrives, the gate opens, sodium streams through the hole in the middle, and the cell jumps from negative to positive. In this patient less sodium comes through. The picture shows a healthy gate.
+
+= nav15-0~test | The gate with a test medicine in it | Flecainide sits in the middle of the sodium gate. It is one of the medicines that can bring the pattern out.
+see: The sodium gate of the heart is one long protein, folded into four parts (Domain I to IV) around a hole. A medicine, <b>flecainide</b>, sits in the hole. A heart with enough gates copes with this. A heart with weak gates shows its fault on the EKG. The test uses this difference.
+
+= nav15-1~gene | What the gene SCN5A describes | The sodium gate, drawn as a ribbon. Each bend was built from the plan in the gene.
+see: This is the same sodium gate, drawn as a <b>ribbon</b> so that one can look inside. The ribbon is a chain of about 2,000 building blocks, and the gene names every one of them in order. A harmful variant puts one wrong block into the chain, or ends the chain too early. The names in the middle, such as Lys1421, mark single blocks with their number in the chain. They surround flecainide, a medicine that was in the gate when the picture was made.
+
+= nav15-5~avoid | A heart cell with blocked sodium gates | Fewer gates are free. The spark is weaker and travels more slowly.
+see: A heart muscle cell after a dose of flecainide. The medicine sits in many of the <b>sodium gates</b>. The spark still comes, but it is weaker, and it needs more time from cell to cell. Someone who was born with weak gates has nothing to spare, and the medicine can start the very rhythm that it is meant to treat.
+
+= cox2-2~fever | How the messenger of fever is made | A fat (gold) goes up the tunnel of this protein and leaves it as the parent of the fever messengers (red).
+see: This protein is called COX-2. A fat from the wall of the cell slides into its tunnel and comes out changed. From it the body makes <b>prostaglandins</b>, and one of them turns up the thermostat in the brain. Ibuprofen plugs the tunnel. Acetaminophen works in another way, mostly in the brain, but its result is similar: fewer fever messengers, and the thermostat goes back down.
+
+= na-3~flu | Oseltamivir at work | Oseltamivir sits in the scissors of the influenza virus. New viruses stay stuck to the cell that made them.
+see: This protein stands on the surface of every influenza virus and works like a pair of <b>scissors</b>. It cuts the sugar threads by which new viruses hang on the cell that made them. Oseltamivir looks like such a thread halfway through the cut. It stays in the scissors and blocks them. The viruses that are already free are not killed, but fewer new ones get away.
+
+= b1ar-0~storm | Isoproterenol in its receptor | Isoproterenol lies in the pocket of epinephrine's receptor on a heart cell.
+see: This protein, the <b>beta-1 receptor</b>, sits in the wall of the heart cells and waits for epinephrine. The medicine isoproterenol fits into the same pocket and gives the same order: let more calcium in. In most dangerous rhythms this order does harm. In Brugada syndrome the additional calcium helps the weak corner of the heart to carry the signal.
+
+= actomyosin-3~thump | Calcium lets the muscle pull | Calcium uncovers the track, and the heads below take hold and pull.
+see: This is the inside of a heart muscle fiber. The upper strand is the track. The heads (orange) belong to the strand below. They want to grab the track and pull, but a cable (green) covers the places where they can hold on. Calcium binds to troponin, and the cable moves aside. The more calcium comes out of its store, the more heads take hold, and the stronger the beat becomes.
+
+= cav-4~leak | Calcium inside a heart cell | Calcium (white) enters from above and frees more calcium from the store.
+see: This block is one heart muscle cell, cut open. Calcium (white) comes in through channels in the wall above. It makes the store inside the cell (the SR) release much more calcium, and the cell squeezes. Then pumps (SERCA) carry the calcium back into the store. In her spot the store is too full. After a beat some calcium leaks out again, and this can set off the next spark before its time.
+
+= b1ar-3~messenger | The messenger in a heart cell | cAMP (yellow) spreads under the wall. Calcium (white) comes in through the gates.
+see: This block is a piece of one heart muscle cell, cut open. The blue dots in its wall are the <b>beta-1 receptors</b> on which epinephrine knocks. Under the wall the messenger <b>cAMP</b> (yellow) is made and spreads into the cell. It holds the gates for calcium (white) open for longer, and it speeds up the pumps (SERCA) that fill the store. In every healthy runner this makes the beat stronger. In her one small spot it does too much.
+
+= b1ar-4~less | The same cell with less messenger | Less cAMP is made, and less calcium (white) comes in.
+see: This is the same heart cell. The yellow messenger cAMP is gone, and fewer white calcium balls come through the wall. The picture was drawn for a beta blocker, which locks the receptor. Adenosine reaches the same result on another way: it sits down on its own receptor and slows the enzyme that makes <b>cAMP</b>. The store no longer overflows, and the sparks end.
+
+= cav-0~fill | The gate for calcium | One gate for calcium in the wall of a muscle cell. It opens with every beat.
+see: This large protein sits in the wall of a muscle cell like a gate in a fence. With every beat it opens for a moment, and <b>calcium</b> (white) streams in from outside. The messenger cAMP keeps it open for longer. The label names verapamil, because this protein was photographed together with the medicine that plugs it.
+
+= cav-1~closed | Verapamil inside the gate | You look into the gate. The labeled places hold verapamil in the middle of the channel.
+see: Here you look through the protein into the channel for calcium. The labels name the places that touch <b>verapamil</b>. It hangs in the middle of the channel like a cork, and less calcium gets into the cell. In her healthy heart this can stop the attack. In a heart with a scar the same cork only weakens the squeeze.
+
+= cav-0~strip | The gate that carries the slow signal | One gate for calcium in the wall of a heart cell. In the slow strip it does the work that sodium does elsewhere.
+see: This large protein sits in the wall of a heart cell. When the signal arrives, it opens, and <b>calcium</b> (white) comes in. It opens more slowly than a gate for sodium, and less charge flows. So the signal crawls from cell to cell. The label names verapamil, because this protein was photographed together with the medicine that plugs it.
+
+= cav-1~circle | Verapamil inside the calcium gate | You look into the gate. The labels name the places that hold verapamil.
+see: You look from above into the channel for calcium. The labels name the places that touch <b>verapamil</b>. It hangs in the middle of the channel, and less calcium gets through. The slow strip needs this calcium to pass the signal on. The fast wires use sodium, so they go on as before.
+
+= b1ar-1~wake | Isoproterenol in the seat of epinephrine | You look into the receptor. The labeled places hold isoproterenol.
+see: You look through the wall of a heart cell into the <b>beta-1 receptor</b>. The labels name the places that hold isoproterenol, a relative of epinephrine. While it sits there, the cell gets the order: faster and stronger. The team uses it for some minutes to wake the spot that it is looking for. A few minutes after the drip has stopped, the effect is gone.
+
+= b1ar-5~tablet | The seat that a beta blocker takes | You look down into the receptor. Whoever sits here decides: order or no order.
+see: You look from outside into the <b>beta-1 receptor</b> of a heart cell. In the picture a relative of epinephrine sits in the seat and gives the order "faster". Metoprolol fits into the same seat, but it gives no order. While it sits there, epinephrine finds no place. This is true for her spot, and also for the rest of her heart.
+
+= nak-3~magnesium | The pump that keeps the cell charged | The pump pushes sodium out of the cell. It cannot work without magnesium.
+see: This is the sodium-potassium pump in the wall of a cell. It pushes sodium (yellow) out and brings potassium (violet) in. This keeps the cell charged and calm between two beats. The pump runs on the fuel ATP, and it can use ATP only when magnesium is attached to it. Magnesium itself is not drawn here.
+
+= h1r-2~allergy | An antihistamine at work | An allergy medicine keeps histamine out of its place.
+see: In an allergy certain cells in the nose release histamine. It lies down in this receptor, and the nose itches, runs and sneezes. A medicine now fills the place, so histamine cannot. In the picture it is doxepin, an old relative. Newer ones such as loratadine or cetirizine hardly reach the brain, so people stay awake. None of them opens a blocked nose as fast as a decongestant, but they do not drive the heart.
+
+= ap-2~flecainide | The gate that flecainide narrows | Sodium (yellow) pours in through the first gate and starts the spark.
+see: You see three gates in the wall of a heart cell. The first one (gold) has just opened, and sodium pours in. This starts the spark of every beat. Flecainide sits in this gate and narrows it, so sparks begin less easily. The medicine itself is not drawn here. In muscle with a scar the weaker spark can get stuck and run in a circle. This is why flecainide is only for a healthy heart.
+
 = ap-7 | Amiodarone at work | Three gates in the wall of a heart cell. Amiodarone works on all three, above all on the violet one.
 see: You see three gates in the wall of a heart muscle cell: the yellow one lets sodium in and starts the beat, the blue one lets calcium in, and through the violet one potassium leaves, so that the cell can recharge. Amiodarone blocks above all the violet gate. The cell stays busy longer after each beat. A wave that runs in circles through the heart then meets cells that cannot answer yet, and it dies out. Amiodarone also sits in the other two gates, which slows the pulse.
 on: amiodarone | sotalol | dofetilide
@@ -227,6 +287,15 @@ not: opioid-sparing | cut the opioid | non-opioid | opioid if needed | what else
 like: comfort | palliative | expected death => At the end of life the same effect helps: it takes away the feeling of not getting enough air.
 like: buprenorphine => Buprenorphine lies in the same place but pulls the brake only halfway. The craving and the withdrawal stop, and even a high dose hardly stops the breathing. It holds on so tightly that other opioids find no room. So it is started only when withdrawal has begun, or it pushes the other opioid out and sets off withdrawal at once.
 like: knee-chest | tetralogy | hypercyanotic => In a blue spell of this heart defect, morphine calms the fast, deep breathing that keeps the spell going.
+
+= nak-1~storm | The pump that keeps the cell calm | Sodium (yellow) leaves the heart cell. The pump needs potassium from outside for its next turn.
+see: This protein sits in the wall of a heart cell and works without a break. It carries <b>sodium</b> out of the cell and <b>potassium</b> in. For each turn it needs potassium from the outside. When there is too little of it in his blood, the pump slows down. Sodium stays in the cell, calcium follows, and the cell can fire on its own.
+
+= gabaa-3~storm | A calming medicine at work | Diazepam sits at the side of the gate. More chloride (green) flows in, and the nerve cell becomes quiet.
+see: This is a gate for <b>chloride</b> in the wall of a nerve cell. When chloride (the green balls) flows in, the cell sends fewer signals. In the picture, diazepam sits at the side and lets the gate open more often. Midazolam, the medicine that he gets, belongs to the same family and uses the same place. The brain gives less alarm, and so the nerves and the adrenal glands send less of it to his heart.
+
+= b1ar-4~shield | A heart cell that hears less alarm | A beta blocker holds the receptors. Less calcium (white) comes in.
+see: This block is a piece of a heart cell, cut open. A beta blocker sits on the blue <b>receptors</b>, and the stress messengers find no place. Inside, the yellow messenger cAMP is gone, and less white <b>calcium</b> comes in through the wall. The cell needs less oxygen and fires less often on its own. The picture shows beta-1 receptors. Propranolol also holds the beta-2 receptors, which look much the same.
 
 = mor-2~naloxone | The place naloxone takes | Fentanyl lies in the opioid receptor. Naloxone pushes it out and gives no order.
 see: The violet protein is the <b>opioid receptor</b> on a nerve cell. In the picture, fentanyl lies in its middle and pulls the brake: the cells that order each breath fall silent. Naloxone fits the same place, holds on tighter, and gives no order. It pushes the opioid out, and the breathing comes back within minutes. Naloxone leaves the receptor sooner than many opioids do, so the patient can stop breathing again and must be watched.
@@ -507,6 +576,9 @@ on: avibactam | vaborbactam | carbapenem-resistant
 see: A fungus needs a special fat, ergosterol, to keep its wall tight, and a protein like this one builds it. Fluconazole, itraconazole and voriconazole sit down on the iron in its middle. The picture shows the human relative of that protein, in the liver, with ketoconazole in it. It also shows the main problem: the liver uses this protein to break down many other medicines. While the patient takes the antifungal, those can pile up.
 on: fluconazole | itraconazole | voriconazole | isavuconazole | posaconazole | clotrimazole | topical antifungal
 like: clotrimazole | topical antifungal => As a cream, almost nothing gets into the blood, so this problem does not arise.
+
+= cyp3a4-2~tablet | The liver changes the medicine | A medicine (blue) goes in, gets an oxygen atom at the iron, and leaves in a changed form (gray).
+see: This protein sits in the cells of the bowel and the liver. Every tablet has to pass both before it reaches the heart. A medicine (blue) goes in, the iron in the middle hands it an <b>oxygen</b> atom, and it leaves in a changed form (gray) that the body can get rid of. Verapamil is one of the medicines that take this way. So a tablet needs a much larger dose than an injection.
 
 = cyp3a4-3~cushing | Blocking the factory for cortisol | Ketoconazole sits on the iron in the middle of the protein and blocks its work.
 see: The adrenal gland builds cortisol in several steps, and proteins like this one do them. In the picture, ketoconazole sits down on the iron in its middle and blocks the work. (The picture shows a relative from the liver.) Metyrapone and osilodrostat block the last step. Less cortisol is made. If too much is blocked, the patient suddenly has too little of it, so the level is checked closely.

@@ -350,7 +350,7 @@ function cutCss() {
 .cutmore{font-size:13.5px;line-height:1.45}.cutmore ul,.cutmore ol{padding-left:18px;margin:4px 0}
 @media (max-width:700px){.cutwrap{aspect-ratio:1/1}.cutlab .cl{font-size:10.5px}}`; document.head.appendChild(c); }
 }
-export async function openCut(key) {
+export async function openCut(key) { { const d = window.DEVBOOT, n = d && d.old && d.old(key); if (n) return d.open(n); }
   const k = sceneFor(key), spec = CUT[k]; if (!spec) return;
   await libs();
   cutCss();

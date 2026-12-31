@@ -37,6 +37,46 @@
     pads: ['pace pads', 'Pacing and shocks', '🔆', 'Shock and pacing pads', 'Two sticky pads that send current through the chest'],
     lvad: ['ecmo lvad', 'Machines for heart and lungs', '🔋', 'LVAD (long-term heart pump)', 'Sewn to the tip of the heart, worn at home for months or years'],
     cpb: ['ecmo cpb', 'Machines for heart and lungs', '🫀', 'Heart-lung machine', 'Carries the body while the heart is stopped and opened'],
+    tavr: ['ecmo pumps tavr', 'Heart surgery', '🔩', 'New aortic valve through the groin (TAVR)', 'A folded valve travels up the aorta and opens inside the old one'],
+    cabg: ['ecmo pace cabg', 'Heart surgery', '🫀', 'Bypass grafts on the heart (CABG)', 'New roads around blocked heart arteries, from the chest artery and a leg vein'],
+    swires: ['ecmo stern', 'Heart surgery', '🔗', 'Wires in the breastbone', 'Steel loops that hold the sawn bone until it has grown together'],
+    mdrain: ['ecmo chest stern mdrain', 'Heart surgery', '🧃', 'Drains behind the breastbone', 'Tubes that keep blood from squeezing the heart after surgery'],
+    pdrain: ['ecmo chest stern mdrain', 'Heart surgery', '🪝', 'Drain in the heart sac', 'A thin curled tube that lets fluid out from around the heart'],
+    ivcf: ['pace vkit vfilt', 'Filters, stents and grafts', '🕸️', 'Filter in the large vein (IVC filter)', 'Catches clots from the legs before they reach the lungs'],
+    evar: ['vkit vgraft', 'Filters, stents and grafts', '🩹', 'Stent graft in the belly aorta (EVAR)', 'A cloth tube with a metal frame that lines a widened main artery'],
+    tevar: ['vkit vtevar', 'Filters, stents and grafts', '🌉', 'Stent graft in the chest aorta (TEVAR)', 'Covers a tear in the main artery without opening the chest'],
+    reboa: ['vkit vgraft vreboa', 'Filters, stents and grafts', '🎈', 'Balloon in the main artery (REBOA)', 'Stops deadly bleeding from inside for some minutes'],
+    legst: ['vkit vgraft vlegst', 'Filters, stents and grafts', '🦵', 'Stent in the thigh artery', 'Holds the narrow leg artery open'],
+    carst: ['vkit vcarot', 'Filters, stents and grafts', '🧠', 'Stent in the neck artery (carotid)', 'Keeps the main artery to the brain open'],
+    avf: ['vkit vfist', 'Filters, stents and grafts', '💪', 'Dialysis fistula in the arm', 'Artery and vein joined for dialysis'],
+    tq: ['vkit vtq', 'Bleeding control and bone access', '🩹', 'Tourniquet', 'Stops deadly bleeding from an arm or leg'],
+    pbind: ['vkit vbind', 'Bleeding control and bone access', '🩻', 'Pelvic binder', 'Holds a broken pelvis together'],
+    io: ['vkit vio', 'Bleeding control and bone access', '🦴', 'Needle into the bone', 'Fluid and drugs when no vein can be found'],
+    foley: ['vkit urine', 'Tubes for urine', '💧', 'Bladder catheter (Foley)', 'Drains the bladder through the urethra'],
+    coude: ['vkit urine urine2', 'Tubes for urine', '🪝', 'Curved-tip catheter (coudé)', 'Gets past an enlarged prostate'],
+    cbi: ['vkit urine urine2', 'Tubes for urine', '🔄', 'Three-way catheter with rinsing', 'Washes blood out before it clots'],
+    spc: ['vkit urine urine3', 'Tubes for urine', '📍', 'Catheter through the belly wall', 'When the urethra is no way in'],
+    neph: ['vkit urine upurine upneph', 'Tubes for urine', '🫘', 'Kidney tube through the back (nephrostomy)', 'Drains a blocked kidney into a bag'],
+    dj: ['vkit urine upurine updj', 'Tubes for urine', '〰️', 'Stent in the ureter (double J)', 'Keeps the ureter open from inside'],
+    pd: ['vkit urine pdial', 'Dialysis', '💠', 'Catheter for belly dialysis (Tenckhoff)', 'The belly works as the filter'],
+    mtube: ['vkit btt', 'Stomach and bowel', '🎈', 'Balloon tube for bleeding veins (Minnesota tube)', 'Presses on burst veins in the esophagus'],
+    para: ['vkit bdrain bpara', 'Drains in the belly', '💛', 'Belly tap (paracentesis)', 'Takes fluid out of the belly'],
+    ldrain: ['vkit bdrain bdl', 'Drains in the belly', '💧', 'Drain in a liver abscess', 'Lets pus out of the liver'],
+    chcy: ['vkit bdrain bdl', 'Drains in the belly', '💚', 'Gallbladder drain (cholecystostomy)', 'Relieves an infected gallbladder'],
+    pancd: ['vkit bdrain bdl', 'Drains in the belly', '🟤', 'Drain for an infected pancreas', 'First step before any surgery'],
+    epid: ['vkit nspine nspin1', 'Needles at the spine', '🧵', 'Epidural catheter', 'Numbs a band of the body for days'],
+    spin: ['vkit nspine nspin1', 'Needles at the spine', '💤', 'Spinal anesthesia', 'Numbs the lower body with one small dose'],
+    lpun: ['vkit nspine nspin1', 'Needles at the spine', '💉', 'Lumbar puncture (spinal tap)', 'Measures pressure and takes brain fluid'],
+    isb: ['vkit nspine nblock', 'Nerve blocks', '💪', 'Shoulder block (interscalene)', 'Numbs shoulder and upper arm'],
+    fnb: ['vkit nspine nblock', 'Nerve blocks', '🦵', 'Thigh block (femoral, fascia iliaca)', 'Takes the pain out of a broken hip'],
+    exfix: ['vkit nspine bonepin extfix', 'Pins in the bone', '🔩', 'External fixator', 'Holds a broken shin from outside'],
+    trac: ['vkit nspine bonepin trac', 'Pins in the bone', '🏋️', 'Traction pin', 'A weight pulls a broken thigh straight'],
+    pumpset: ['vkit nspine glukit gluset', 'Diabetes devices', '💧', 'Insulin pump and infusion set', 'Sends insulin into the fat all day'],
+    cgm: ['vkit nspine glukit gluset', 'Diabetes devices', '📈', 'Glucose sensor (CGM)', 'Reads sugar under the skin'],
+    iud: ['vkit fpelv riud', 'Devices in the uterus', '🛡️', 'Intrauterine device (IUD)', 'A small T that prevents pregnancy for years'],
+    cballoon: ['vkit fpelv rcbal', 'Devices in the uterus', '🎈', 'Cervical ripening balloon', 'Opens the cervix before labor'],
+    ppballoon: ['vkit fpelv rpbal', 'Devices in the uterus', '🩸', 'Balloon after birth', 'Presses on bleeding vessels in the uterus'],
+    lepid: ['vkit nspine fpelv rlep', 'Pain relief in labor', '🤰', 'Labor epidural', 'Numbs the pain, lets her push'],
     cvc: ['lines', 'Lines into blood vessels', '💉', 'Neck central line', 'Through the large neck vein to just above the heart']
   };
   const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
@@ -89,6 +129,6 @@
   // the simulator's own rows of devices (kidneys) get a button to the new page
   setInterval(() => document.querySelectorAll('.devrow[data-row]:not([data-dvw])').forEach(r => { r.dataset.dvw = 1; const id = MAP[r.dataset.row]; if (!id || !CAT[id]) return; const b = document.createElement('button'); b.className = 'btn sm'; b.textContent = '🧰'; b.title = 'Step by step, problems and fixes'; b.setAttribute('aria-label', b.title); b.onclick = e => { e.stopPropagation(); open(id); }; r.append(b); }), 1500);
   place(); setInterval(place, 1500);
-  { const q = new URLSearchParams(location.search).get('device'); if (q) { const [id, p] = q.split(':'); const t = setInterval(() => { if (document.querySelector('#load')) { const l = document.querySelector('#load'); if (l.getClientRects().length) return; } clearInterval(t); open(id, p ? 'prob' : 'in', p); }, 500); } }
+  { let q = new URLSearchParams(location.search).get('device'); if (!q) try { q = new URL(performance.getEntriesByType('navigation')[0].name).searchParams.get('device'); } catch (e) {} if (q) { const [id, p] = q.split(':'); const t = setInterval(() => { if (document.querySelector('#load')) { const l = document.querySelector('#load'); if (l.getClientRects().length) return; } clearInterval(t); open(id, p ? 'prob' : 'in', p); }, 500); } }
   window.DEVBOOT = {CAT, ids, old: k => MAP[String(k).split(':')[0]], open, need, has: id => ids.includes(id)};
 })();
