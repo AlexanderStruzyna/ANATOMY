@@ -209,6 +209,21 @@ see: This protein stands on the surface of every influenza virus and works like 
 = b1ar-0~storm | Isoproterenol in its receptor | Isoproterenol lies in the pocket of epinephrine's receptor on a heart cell.
 see: This protein, the <b>beta-1 receptor</b>, sits in the wall of the heart cells and waits for epinephrine. The medicine isoproterenol fits into the same pocket and gives the same order: let more calcium in. In most dangerous rhythms this order does harm. In Brugada syndrome the additional calcium helps the weak corner of the heart to carry the signal.
 
+= actomyosin-3~thump | Calcium lets the muscle pull | Calcium uncovers the track, and the heads below take hold and pull.
+see: This is the inside of a heart muscle fiber. The upper strand is the track. The heads (orange) belong to the strand below. They want to grab the track and pull, but a cable (green) covers the places where they can hold on. Calcium binds to troponin, and the cable moves aside. The more calcium comes out of its store, the more heads take hold, and the stronger the beat becomes.
+
+= cav-4~leak | Calcium inside a heart cell | Calcium (white) enters from above and frees more calcium from the store.
+see: This block is one heart muscle cell, cut open. Calcium (white) comes in through channels in the wall above. It makes the store inside the cell (the SR) release much more calcium, and the cell squeezes. Then pumps (SERCA) carry the calcium back into the store. In her spot the store is too full. After a beat some calcium leaks out again, and this can set off the next spark before its time.
+
+= nak-3~magnesium | The pump that keeps the cell charged | The pump pushes sodium out of the cell. It cannot work without magnesium.
+see: This is the sodium-potassium pump in the wall of a cell. It pushes sodium (yellow) out and brings potassium (violet) in. This keeps the cell charged and calm between two beats. The pump runs on the fuel ATP, and it can use ATP only when magnesium is attached to it. Magnesium itself is not drawn here.
+
+= h1r-2~allergy | An antihistamine at work | An allergy medicine keeps histamine out of its place.
+see: In an allergy certain cells in the nose release histamine. It lies down in this receptor, and the nose itches, runs and sneezes. A medicine now fills the place, so histamine cannot. In the picture it is doxepin, an old relative. Newer ones such as loratadine or cetirizine hardly reach the brain, so people stay awake. None of them opens a blocked nose as fast as a decongestant, but they do not drive the heart.
+
+= ap-2~flecainide | The gate that flecainide narrows | Sodium (yellow) pours in through the first gate and starts the spark.
+see: You see three gates in the wall of a heart cell. The first one (gold) has just opened, and sodium pours in. This starts the spark of every beat. Flecainide sits in this gate and narrows it, so sparks begin less easily. The medicine itself is not drawn here. In muscle with a scar the weaker spark can get stuck and run in a circle. This is why flecainide is only for a healthy heart.
+
 = ap-7 | Amiodarone at work | Three gates in the wall of a heart cell. Amiodarone works on all three, above all on the violet one.
 see: You see three gates in the wall of a heart muscle cell: the yellow one lets sodium in and starts the beat, the blue one lets calcium in, and through the violet one potassium leaves, so that the cell can recharge. Amiodarone blocks above all the violet gate. The cell stays busy longer after each beat. A wave that runs in circles through the heart then meets cells that cannot answer yet, and it dies out. Amiodarone also sits in the other two gates, which slows the pulse.
 on: amiodarone | sotalol | dofetilide
