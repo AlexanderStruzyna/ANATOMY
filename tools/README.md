@@ -394,6 +394,12 @@ of one joined wall with the same planner as the vessels simulator (`vesseltree.j
 - `stamp.py`: a bare `import './x.js?v=..'` (no `from`) was not stamped; `tools/check_stamps.py` finds such a case.
 - Not measured on a real phone or on the Mac.
 
+### Sides of thin vessels and cords (vesseltree.js `sides`, anat3d.js `tubeGeo`, 2026-12-31)
+
+A seven-sided vein showed its corners on its outline in the close-ups of the hormone simulator. Thin vessels of the tree now get 9, 11 or 14 sides
+(radius up to 0.06, 0.1 and 0.18 cm; 7, 9, 12 before) and the cords of the extra parts (anat3d.js, one copy per simulator, keep them identical to the
+root file) 10, 14, 18 or 24 (8, 11, 15, 20 before). The vessels simulator draws about 9 percent more triangles (0.95 to 1.04 million at the opening view).
+
 ### Faint surroundings as glass rims (ghostglass.js, 2026-12-31)
 
 Focus mode "ghost" ("Surroundings faint": the vessel views of the digestive simulator, a tapped part in the reproductive one, the tool in the kidney one)
