@@ -394,6 +394,15 @@ of one joined wall with the same planner as the vessels simulator (`vesseltree.j
 - `stamp.py`: a bare `import './x.js?v=..'` (no `from`) was not stamped; `tools/check_stamps.py` finds such a case.
 - Not measured on a real phone or on the Mac.
 
+### Outline shells stay outside the part (endocrine/core.js `outline`, heart3d.js fallback noise, 2026-12-31)
+
+The hormone simulator's outline is a copy of the part pushed out along its normals (back faces only). On a lumpy part such as the pancreas the
+shell crosses the surface in the crevices and showed there as cyan speckles. Now a mask pass marks the part's own pixels in stencil bit 7
+(the bit selglow.js uses and clears before its own pass; the cut faces use bits 0 to 6) and the shell draws only where the bit is clear, then
+a full-screen pass clears the bit. Without a stencil buffer the old look comes back by itself.
+heart3d.js: with no noise picture (`?r3d=0`, or real3d.js in its safe mode) the heart shaders called `vn`, `rnd3` and `lobes` that only the
+R3D_NZ branch defined, so every heart material failed to compile. The `#else` branch now defines the three from a hash.
+
 ### The uterus as a flattened pear (reproductive/core.js `shapeUterus`, 2026-12-31)
 
 The packed uterus in repro.bin is a ball (4.6 wide, 5 tall, 4.9 deep). `shapeUterus()` reshapes it and the endometrium once at load, in the
