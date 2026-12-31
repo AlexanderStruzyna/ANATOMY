@@ -52,6 +52,10 @@
     tq: ['vkit vtq', 'Bleeding control and bone access', '🩹', 'Tourniquet', 'Stops deadly bleeding from an arm or leg'],
     pbind: ['vkit vbind', 'Bleeding control and bone access', '🩻', 'Pelvic binder', 'Holds a broken pelvis together'],
     io: ['vkit vio', 'Bleeding control and bone access', '🦴', 'Needle into the bone', 'Fluid and drugs when no vein can be found'],
+    foley: ['vkit urine', 'Tubes for urine', '💧', 'Bladder catheter (Foley)', 'Drains the bladder through the urethra'],
+    coude: ['vkit urine urine2', 'Tubes for urine', '🪝', 'Curved-tip catheter (coudé)', 'Gets past an enlarged prostate'],
+    cbi: ['vkit urine urine2', 'Tubes for urine', '🔄', 'Three-way catheter with rinsing', 'Washes blood out before it clots'],
+    spc: ['vkit urine urine3', 'Tubes for urine', '📍', 'Catheter through the belly wall', 'When the urethra is no way in'],
     cvc: ['lines', 'Lines into blood vessels', '💉', 'Neck central line', 'Through the large neck vein to just above the heart']
   };
   const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
