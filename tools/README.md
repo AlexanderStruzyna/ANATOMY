@@ -295,6 +295,10 @@ A finger turning a model needs a new picture every 8 to 16 ms, so the program it
 - **Bundles** (real3d.js section 9): parts whose shaders and own values are the same are drawn in one step. While pictures follow each other quickly, the bundles
   are asked in turns (3 to 6 pictures for all), so a change of color or place can show up to 0.1 s late. Parts in a bundle are taken out of their parents for the
   picture and put back after it. Bones, reproductive and hormones have extra lists (`SIMS.<sim>.see`, `CFG.own`). Test with `?bunch=0`.
+- **Windows** (real3d.js section 8, `SIMS.<sim>.win`): a part of a listed tissue that the simulator fades (opacity at or above the listed floor) is drawn solid, and opened to
+  glass only where a part that is not listed lies behind it. So list the body around the subject, never the subject: bones, muscles, tendons, cartilage in the bones
+  simulator (faded muscles show the nerves and vessels behind them in real depth, 2026-12-31); in the digestive simulator also the organs, gut and glands (the "see into
+  the lumen" look, where the stomach and liver were a pale ghost over the vessels and ducts behind them). Vessels stay off the digestive list: they are the subject there.
 - **Blood cells** (`vascular/cells.js`): the course of every vessel lies in a small picture, the graphics chip places the cells; a cell is four numbers.
 - See-through parts with two sides made three.js look up their shader again twice in every picture; `twoSides()` in real3d.js keeps both ready.
 
