@@ -110,7 +110,7 @@ const snap = async (p, f, full = true) => { if (shots) await p.screenshot({ path
 const fits = p => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 // the student who passed: green circle, certificate
 const D = await device(s1); await D.goto(B + '/welcome/classes'); await D.waitForSelector('.ptest');
-ok(await D.locator('.ring.full').count() === 1 && /Post test passed: 96%/.test(await D.textContent('.ptest')) && /See my certificate/.test(await D.textContent('.ptest a')), 'a finished module has its green circle, and a passed post test offers the certificate'); await snap(D, 'pt-classes-passed');
+ok(await D.locator('.mod > button .ring.full').count() === 1 && await D.locator('.steps .ring.full').count() > 0 && /Post test passed: 96%/.test(await D.textContent('.ptest')) && /See my certificate/.test(await D.textContent('.ptest a')), 'a finished module has its green circle, and a passed post test offers the certificate'); await snap(D, 'pt-classes-passed');
 await D.click('.ptest a'); await D.waitForSelector('.cert.passed .name');
 ok((await D.textContent('.cert .name')) === 'Dana Whitfield' && /Certificate of completion/.test(await D.textContent('.cert h1')) && /AP-\w{5}-\w{5}/.test(await D.textContent('.facts')), 'the certificate page shows the name, the result and a number'); await snap(D, 'pt-certificate');
 await D.click('#answers button'); await D.waitForSelector('.review details[open]'); await snap(D, 'pt-answers');

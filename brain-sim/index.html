@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><link rel="preload" href="brain.mpk?v=2" as="fetch" crossorigin><link rel="preload" href="brainmap.bin?v=1" as="fetch" crossorigin><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brain simulator</title>
-<script src="../lite.js?v=801"></script><script src="../real3d.js?v=28"></script>
+<script src="../lite.js?v=801"></script><script src="../real3d.js?v=30"></script>
 
 <link href="../fonts/source-sans-3.css?v=1" rel="stylesheet">
 <style>
@@ -3299,7 +3299,7 @@ function secRegister(){SEC.frame++;SEC.kids=[];for(const p of SEC.planes.values(
  if(G.vent.visible){secPlane(30,SECCOL.csf,0.02);for(const m of VENT){if(/septum/i.test(m.name||'')||!m.visible)continue;secKids(m,30,0,'gm')}}
  const L=[];G.path.traverse(o=>{if(!o.isMesh||o.userData.sec||FILLS.includes(o)||!secVisUp(o))return;if(o.geometry&&(o.geometry.userData.sdh||o.geometry.userData.lens)&&window.CUTREAL&&window.CUTREAL.sdh)return;/* its face is painted by cutreal.js */const g=o.geometry;if(!g||!g.attributes.position||g.attributes.position.count<12)return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||!m.color||m.wireframe)return;
   const nm=(o.userData&&o.userData.name)||'',xa=o===PM.hem||/subdural|epidural|subarachnoid|aneurysm|cistern|clot|sinus|thromb/i.test(nm),ed=o===PM.ede||/edema|edema/i.test(nm);if(!ed&&m.transparent&&m.opacity<0.3)return;if(!g.boundingSphere)g.computeBoundingSphere();const sc=o.getWorldScale(new THREE.Vector3());L.push([o,g.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z),ed?SECCOL.edema:m.color.getHex(),xa])});
- L.sort((a,b)=>b[1]-a[1]);L.slice(0,24).forEach(([o,r,c,xa],i)=>{/* blood over the surface is painted before the brain faces, so the part of its shell that dips inside the brain outline is covered by brain */const rk=o===PM.sdhL||o===PM.sdhR?6:40+i;secPlane(rk,c,0.05,xa||!brain.length?'':'in');secKids(o,rk,0,secSolid(o.geometry)?'cnt':'par')});
+ /* the swelling encloses the clot: its face is painted first, so that the clot's face lies on top of it, whatever their sizes (while the clot still grows, its blob's bounding sphere can be the larger) */L.forEach(x=>{x[4]=x[0]===PM.ede||/edema|edema/i.test((x[0].userData&&x[0].userData.name)||'')?1:0});L.sort((a,b)=>(b[4]-a[4])*1e3+b[1]-a[1]);L.slice(0,24).forEach(([o,r,c,xa],i)=>{/* blood over the surface is painted before the brain faces, so the part of its shell that dips inside the brain outline is covered by brain */const rk=o===PM.sdhL||o===PM.sdhR?6:40+i;secPlane(rk,c,0.05,xa||!brain.length?'':'in');secKids(o,rk,0,secSolid(o.geometry)?'cnt':'par')});
  if(brain.length){secPlane(5,0,0,'mask');for(const m of brain)secKids(m,5,0,'mask');/* the cortex mesh is open around the deep core: count the deep nuclei and ventricles as brain too, in their own pass so opposite windings cannot cancel, or bleeds there lose their cut face */secPlane(4,0,0,'mask');for(const sm of SIM.slice(4))if(secVisUp(sm.mesh))secKids(sm.mesh,4,0,'mask');for(const v of VENT)if(secVisUp(v)&&!/septum/i.test(v.name||''))secKids(v,4,0,'mask')}
  SEC.pathList=L.slice(0,24).map(x=>x[0]);
  for(const[o]of L){const m=Array.isArray(o.material)?o.material[0]:o.material;if(m&&m.transparent&&!SEC.edm.has(m)&&(o===PM.ede||/edema|edema/i.test((o.userData&&o.userData.name)||''))){SEC.edm.set(m,m.visible);m.visible=false}}
@@ -4194,8 +4194,8 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="tx3d.js?v=564"></script>
 <script type="text/x-brainwait" src="caseplus.js?v=676"></script>
 <script type="text/x-brainwait" src="tidy.js?v=606"></script>
-<script type="text/x-brainwait" src="cutreal.js?v=424"></script>
-<script type="text/x-brainwait" src="stage3d.js?v=801"></script>
+<script type="text/x-brainwait" src="cutreal.js?v=425"></script>
+<script type="text/x-brainwait" src="stage3d.js?v=802"></script>
 <script type="text/x-brainwait" src="viewmodes.js?v=640"></script>
 <script type="text/x-brainwait" src="thickview.js?v=564"></script>
 <script type="module" src="mol3d.js?v=526" data-sim="brain-sim" data-three="../nervous-system/"></script>

@@ -13,7 +13,7 @@
   const own = Object.hasOwn(window.SCHOOL_CASES, LESSON) ? window.SCHOOL_CASES[LESSON] : null, book = !own && window.CASE_LESSONS, page0 = book && Object.hasOwn(book, ASKED.get('guide') || '') ? book[ASKED.get('guide')] : null;
   const SKILL = own?.skill ? own : page0 ? { ...page0, skill: true, written: true, on: ASKED.get('guide'), name: 'Guided lesson' } : null;   // a skill lesson: written pages on one case of a simulator (skills.js), or a case with pages of its own (lessons/<simulator>/<case>.json)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=830', 'know.js?v=862', 'live.js?v=804', 'eye.js?v=18', 'drive.js?v=806', 'guide.js?v=812', ...(SKILL ? ['hands.js?v=811', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=830', 'know.js?v=867', 'live.js?v=804', 'eye.js?v=18', 'drive.js?v=806', 'guide.js?v=812', ...(SKILL ? ['hands.js?v=811', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {
@@ -156,7 +156,7 @@
   const go = to => { log[at] = Object.assign(log[at] || {}, {time: (log[at]?.time || 0) + spent}); spent = 0; at = to; render(); }, next = () => go(at + 1);
   // a guided lesson is long, so this browser remembers where it was left; nothing of it is sent anywhere
   const KEEP = G && `lesson:${SKILL?.written ? SKILL.on + '@' + SKILL.v : SKILL ? 'skill:' + LESSON : GUIDE[1] + ':' + GUIDE[2]}:${ASKED.get('work') || ''}:${C.steps.length}`;
-  const keep = done => { if (KEEP) try { if (done) localStorage.removeItem(KEEP); else localStorage.setItem(KEEP, JSON.stringify({at, far, log})); } catch { /* private window */ } };
+  const keep = done => { const T = window.ANATOMY_STEP; if (T?.at) { T.at(done ? C.steps.length : Math.max(far, at), C.steps.length); if (done && T.preview) T.done(); } if (KEEP) try { if (done) localStorage.removeItem(KEEP); else localStorage.setItem(KEEP, JSON.stringify({at, far, log})); } catch { /* private window */ } };
   const paras = t => (t || []).map(x => el('p', {}, x));
 
   let bench = 0;   // the clock of a hands-on page

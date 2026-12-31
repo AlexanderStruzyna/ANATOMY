@@ -4,11 +4,17 @@
   const preview = new URLSearchParams(location.search).get('preview');
   const D = await call('GET', 'classes' + (preview ? '?module=' + encodeURIComponent(preview) : ''));
   if (D.error) return fail(D.error);
-  if (D.preview) { $('#prev').hidden = false; $('#back').href = 'builder?id=' + encodeURIComponent(preview); $('#foot').hidden = true; }
+  if (D.preview) { $('#prev').hidden = false; $('#prev p').append(' The circles show how far you have come in this browser. '); $('#prev p').append(el('button', { type: 'button', class: 'lowlink', on: { click: () => { for (const k of Object.keys(localStorage)) if (k.startsWith('pstep:' + preview + '.')) localStorage.removeItem(k); location.reload(); } } }, 'Start the preview over')); $('#back').href = 'builder?id=' + encodeURIComponent(preview); $('#foot').hidden = true; }
   else if (D.me.staff) return window.TEACH();   // teach.js
 
   const work = new Map(D.work.map(w => [w.moduleId + '.' + w.stepId, w]));
-  const got = (m, s) => work.get(m.id + '.' + s.id), done = (m, s) => !!got(m, s)?.finishedAt;
+  // how far this browser has come in a step (track.js): for the colors of the circles, and in a preview the only record there is
+  const local = (m, s) => { try { return JSON.parse(localStorage.getItem((D.preview ? 'pstep:' : 'step:') + m.id + '.' + s.id) || '{}'); } catch { return {}; } };
+  const got = (m, s) => work.get(m.id + '.' + s.id), done = (m, s) => D.preview ? !!local(m, s).done : !!got(m, s)?.finishedAt;
+  /** The part of a step that is finished, 0 to 1: a started step shows a little, an unfinished one never looks whole. */
+  const part = (m, s) => done(m, s) ? 1 : Math.min(.95, Math.max((local(m, s).p || 0) / 100, !D.preview && got(m, s) ? .08 : 0));
+  /** A circle that fills as the work is done: red under half, orange from half, green with a tick when all is finished. */
+  const circle = (f, small, label) => { const r = el('span', { class: 'ring' + (small ? ' sm' : '') + (f >= 1 ? ' full' : f >= .5 ? ' mid' : f > 0 ? ' low' : ''), role: 'img', 'aria-label': label }); r.style.setProperty('--p', Math.round(f * 100) + '%'); return r; };
   const left = m => m.steps.filter(s => !done(m, s));
   // the post test of a module: opens when every step is finished; the best finished try is the one that counts
   const tries = m => (D.tests || []).filter(t => t.moduleId === m.id), finishedTries = m => tries(m).filter(t => t.finishedAt);
@@ -16,7 +22,7 @@
   const hasTest = m => m.post?.on, complete = m => m.steps.length > 0 && !left(m).length;
   const testHref = m => 'posttest?module=' + encodeURIComponent(m.id), cert = t => 'certificate?id=' + encodeURIComponent(t.id);
   /** The circle in front of a module's name: it fills in green as the steps are finished, and gets its tick when all are. */
-  const ring = m => { const n = m.steps.length, d = n - left(m).length, r = el('span', { class: 'ring' + (d === n ? ' full' : ''), role: 'img', 'aria-label': d === n ? 'All steps finished' : `${d} of ${n} steps finished` }); r.style.setProperty('--p', pct(d, n) + '%'); return r; };
+  const ring = m => { const n = m.steps.length, d = n - left(m).length, f = d === n ? 1 : Math.min(.97, m.steps.reduce((x, st) => x + part(m, st), 0) / n); return circle(f, false, d === n ? 'All steps finished' : `${d} of ${n} steps finished, ${Math.round(f * 100)}% of the work`); };
   /** The line under the steps: the post test button, or what is still to do before it opens, or the result. */
   const testLine = (m, can) => {
     if (!hasTest(m)) return null;
@@ -42,7 +48,7 @@
     if (d === n) { const b = hasTest(m) && best(m), q = [...m.steps].reverse().find(s => s.kind === 'quiz' && got(m, s)?.total); return b ? (b.passed ? `Post test passed, ${pct(b.score, b.total)}%` : `Post test ${pct(b.score, b.total)}%, not passed yet`) : hasTest(m) ? 'Steps finished, post test open' : 'Finished' + (q ? `, ${pct(got(m, q).score, got(m, q).total)}%` : ''); }
     return `${d} of ${n} done` + (m.dueOn ? `, due ${day(m.dueOn)}` : '');
   };
-  const stepNote = (m, s) => { const w = got(m, s); return !w?.finishedAt ? note(s) : w.total ? `${pct(w.score, w.total)}%` : 'Done, ' + time(w.seconds).toLowerCase(); };
+  const stepNote = (m, s) => { const w = got(m, s), f = part(m, s); if (D.preview) return done(m, s) ? 'Done in this preview' : f ? `${Math.round(f * 100)}% done in this preview` : note(s); return !w?.finishedAt ? f >= .1 ? `${Math.round(f * 100)}% done` : note(s) : w.total ? `${pct(w.score, w.total)}%` : 'Done, ' + time(w.seconds).toLowerCase(); };
 
   // next up: the first unfinished step of the open module that is due soonest
   const open = mods.filter(m => opened(m) && left(m).length).sort((a, b) => (a.dueOn || '9') < (b.dueOn || '9') ? -1 : (a.dueOn || '9') > (b.dueOn || '9') ? 1 : 0);
@@ -77,7 +83,7 @@
         el('button', { type: 'button', 'aria-expanded': String(isOpen), on: { click: () => { openId = isOpen ? '' : m.id; draw(); } } }, ring(m), el('b', {}, m.name), el('span', {}, status(m), el('i', { class: 'chev', 'aria-hidden': 'true' }))),
         isOpen && m.goal && el('p', { class: 'goal' }, m.goal),
         isOpen && el('ol', { class: 'steps' }, ...m.steps.map(s => {
-          const d = done(m, s), inner = [el('span', { class: 'tick' + (d ? ' done' : ''), role: 'img', 'aria-label': d ? 'Finished' : 'Not finished' }), el('span', {}, el('b', {}, s.name), el('small', {}, stepNote(m, s)))];
+          const d = done(m, s), f = part(m, s), inner = [circle(f, true, d ? 'Finished' : f ? `Started, about ${Math.round(f * 100)}% done` : 'Not started'), el('span', {}, el('b', {}, s.name), el('small', {}, stepNote(m, s)))];
           return el('li', {}, can ? el('a', { class: 'step' + (s === nextS ? ' now' : ''), href: href(m, s, D.preview) }, ...inner) : el('div', { class: 'step' }, ...inner));
         })),
         isOpen && testLine(m, can));

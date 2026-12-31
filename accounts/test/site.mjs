@@ -276,6 +276,10 @@ await L.goto(B + '/'); ok(new URL(L.url()).pathname === '/welcome/classes', 'and
 await L.locator('header a', { hasText: 'Simulators' }).click(); await L.waitForSelector('#hq'); await L.reload(); ok(new URL(L.url()).pathname === '/' && await L.locator('nav[aria-label=Classes] a').first().textContent() === 'Classes', 'the simulators stay one tap away, also after a reload');
 await L.goto(B + '/welcome/classes'); await L.waitForSelector('.steps a'); await snap(L, 'class-modules-phone');
 ok(await L.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'modules page fits a phone');
+{ // the circles: empty, red under half, orange from half (how far this browser has come in a step), green when finished
+  const key = 'step:' + new URL(await L.locator('.steps a').first().getAttribute('href'), B).searchParams.get('work'), look = async p => { await L.evaluate(([k, p]) => p === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify({ p })), [key, p]); await L.reload(); await L.waitForSelector('.steps a'); return L.locator('.steps a').first().locator('.ring').getAttribute('class'); };
+  const none = await look(null), low = await look(30), mid = await look(60), modRing = await L.locator('.mod > button .ring').first().getAttribute('class'); await snap(L, 'class-circles-phone'); await look(null);
+  ok(none === 'ring sm' && low === 'ring sm low' && mid === 'ring sm mid' && /low|mid/.test(modRing), 'a started step has a red circle, from half an orange one, and the module circle fills along'); }
 await L.click('#next a'); await L.waitForSelector('#card button.go'); await L.click('#card button.go');
 const spoke = [];
 for (let i = 0; i < 10; i++) {

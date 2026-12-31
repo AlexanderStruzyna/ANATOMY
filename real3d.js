@@ -79,6 +79,7 @@
     fat:       {t: 'fat',       cm: 3.2, d: 0.5, n: 1.0,  c: 1.0,  o: 0.9,  c2: 0xb32a1e, r: 0.4,  f: 0.6,  fs: 0.10, w: 0.6,  s: 0.9,  st: [1, 0.6, 0.25],   cr: 0.22, cs: 0.5},
     organ:     {t: 'organ',     cm: 6.0, d: 0.45, n: 0.4,  c: 0.6,  o: 0.5,  c2: 0x3f0f14, r: 0.3,  f: 0.9,  fs: 0.07, w: 0.35, s: 0.7,  st: [1, 0.2, 0.15],   cr: 0.2,  cs: 0.35},
     gland:     {t: 'gland',     cm: 3.8, n: 0.75, c: 1.0,  o: 0.7,  c2: 0xe2b878, r: 0.3,  f: 0.75, fs: 0.09, w: 0.5,  s: 0.8,  st: [1, 0.45, 0.3],   cr: 0.25, cs: 0.45},
+    thyroid:   {t: 'gland',     cm: 1.6, n: 0.3,  c: 0.5,  o: 0.3,  c2: 0xcf8a74, r: 0.2,  f: 0.9,  fs: 0.07, w: 0.5,  s: 0.8,  st: [1, 0.45, 0.3],   cr: 0.2,  cs: 0.3, d: 0.6},   // thyroid, parathyroids, pituitary: a smooth glistening capsule over fine lobules
     gut:       {t: 'gut',       cm: 7.0, n: 0.5,  c: 1.0,  o: 0.85, c2: 0x8f1a1c, r: 0.3,  f: 0.8,  fs: 0.08, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.22],   cr: 0.23, cs: 0.5, thin: 0.45, ax: 1, g: [0.72, 0.48, 0.44, 0.08]},
     mucosa:    {t: 'mucosa',    cm: 3.5, n: 0.6,  c: 1.0,  o: 0.7,  c2: 0x8f1c22, r: 0.3,  f: 0.9,  fs: 0.07, w: 0.5,  s: 0.9,  st: [1, 0.3, 0.25],   cr: 0.27, cs: 0.4},
     brain:     {t: 'brain',     cm: 5.0, n: 0.5,  c: 0.9,  o: 0.9,  c2: 0x9e1a1f, r: 0.3,  f: 0.7,  fs: 0.08, w: 0.5,  s: 0.8,  st: [1, 0.4, 0.4],    cr: 0.22, cs: 0.4, g: [0.74, 0.44, 0.44, 0.06]},
@@ -99,7 +100,7 @@
   // screen, how quickly it goes, and whether the picture has 512 points instead of 1024 (tools/tex/rough.py). A highlight on a
   // surface that is rough below a point has to be wider and softer, or it glitters.
   var ROUGH = {muscle: [0.5074, 0.78, 2.35, 0], tendon: [0.2576, 1.87, 2.13, 1], bone: [0.0994, 1.17, 1.67, 0], cartilage: [0.0092, 1.72, 2.9, 1], fat: [0.2079, 3.3, 1.4, 1], organ: [0.0433, 1.13, 3.64, 1],
-    gland: [0.0339, 3.1, 1.77, 0], gut: [0.0329, 2.1, 2.04, 0], mucosa: [0.2132, 1.63, 2.91, 1], brain: [0.0566, 1.39, 2.88, 1], pia: [0.0073, 3.93, 1.17, 1], vessel: [0.0107, 2.7, 1.54, 1], wall: [0.0201, 1.87, 1.78, 1], nerve: [0.0803, 2.16, 2.02, 1],
+    gland: [0.0339, 3.1, 1.77, 0], thyroid: [0.0339, 3.1, 1.77, 0], gut: [0.0329, 2.1, 2.04, 0], mucosa: [0.2132, 1.63, 2.91, 1], brain: [0.0566, 1.39, 2.88, 1], pia: [0.0073, 3.93, 1.17, 1], vessel: [0.0107, 2.7, 1.54, 1], wall: [0.0201, 1.87, 1.78, 1], nerve: [0.0803, 2.16, 2.02, 1],
     skin: [0.4665, 0.91, 4.78, 1], lung: [0.0327, 0.56, 2.91, 0], membrane: [0.0372, 2.61, 2.01, 1], heart: [0.0149, 1.82, 1.66, 0], clot: [0.0113, 3.81, 1.19, 1]};
 
   // exact category words the simulators already carry (userData.cat, part.c, cls ...). null = not tissue, leave alone.
@@ -133,12 +134,12 @@
     lungs: {cats: {lobe: 'lung', pleura: null}},                  // the lobes draw their lobules themselves (R3D_BARE) and take the wet film and the light
     'brain-sim': {def: 'brain', film: 0.7, kinds: {nerve: {c2: 0xb08f7c, o: 0.4, s: 0.45}, gland: {c2: 0xb07868, o: 0.3}}},
     // see-through parts that may be drawn together (section 9), from the inside out
-    musculoskeletal: {see: {cartilage: 1, tendon: 2, nerve: 2, vessel: 2, organ: 3, node: 3, membrane: 4}},
+    musculoskeletal: {see: {cartilage: 1, tendon: 2, nerve: 2, vessel: 2, organ: 3, node: 3, membrane: 4}, win: {muscle: [0.3, 2], bone: [0.3, 2], tendon: [0.3, 2], cartilage: [0.3, 2]}},
     // the body around the organs, see section 8: [lowest opacity that still counts as the normal look, layer from the inside out]
     renal: {win: {bone: [0.3, 2], cartilage: [0.3, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.25, 1], gut: [0.25, 1], gland: [0.25, 1]}},
-    digestive: {win: {bone: [0.3, 2], cartilage: [0.3, 2], muscle: [0.25, 2], tendon: [0.4, 2], lung: [0.15, 1]}},
+    digestive: {win: {bone: [0.3, 2], cartilage: [0.3, 2], muscle: [0.25, 2], tendon: [0.4, 2], lung: [0.15, 1], organ: [0.25, 1], gut: [0.25, 1], gland: [0.25, 1]}},
     vascular: {win: {bone: [0.25, 2], tooth: [0.25, 2], cartilage: [0.25, 2], organ: [0.3, 1], gut: [0.3, 1], gland: [0.3, 1], brain: [0.5, 1]}},
-    endocrine: {own: true, win: {bone: [0.2, 2], cartilage: [0.2, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.4, 1], gut: [0.2, 1], gland: [0.4, 1], brain: [0.2, 1], heart: [0.4, 1], vessel: [0.6, 1], lung: [0.1, 1], fat: [0.4, 2]}}
+    endocrine: {own: true, win: {bone: [0.2, 2], cartilage: [0.2, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.4, 1], gut: [0.2, 1], gland: [0.4, 1], thyroid: [0.4, 1], brain: [0.2, 1], heart: [0.4, 1], vessel: [0.6, 1], lung: [0.1, 1], fat: [0.4, 2]}}
   };
   var CFG = SIMS[SIM] || {}, WIN = !SAFE && CFG.win || null, SEE = !SAFE && CFG.see || null;
   if (CFG.cats) for (var ck in CFG.cats) { CATS[ck] = CFG.cats[ck]; delete BROAD[ck]; }
@@ -612,7 +613,7 @@
     // the two would then ask each other forever ("Maximum call stack size exceeded" on every picture).
     w.toString = function () {
       if (busy) return String(s.orig); busy = true;    // asked from inside its own answer (a name that reads the hook): the hook underneath
-      try { return (s.keyFn ? s.keyFn.call(m) : String(s.orig)) + '|' + (ON ? TAG + (GEN || '') + (look() ? 'L' : 'S') + (GAMMA ? 'g' : '') + (s.K && s.K.uH ? s.K.uP ? 'b' : 'm' : '') + (s.K && s.K.d.ves ? 'v' : '') : ''); }
+      try { return (s.keyFn ? s.keyFn.call(m) : String(s.orig)) + '|' + (ON ? TAG + (GEN || '') + (look() ? 'L' : 'S') + (GAMMA ? 'g' : '') + (s.K && s.K.uH ? s.K.uP ? 'b' : 'm' : '') + (s.K && s.K.d.ves ? 'v' : '') + (s.K && WIN && WIN[s.K.key] !== undefined ? 'w' : '') : ''); }
       finally { busy = false; }
     };
     s.kf = function () { return w.toString(); }; s.kf.__r3d = s;

@@ -221,7 +221,7 @@ The bones simulator draws every treatment on the real model. Which file does wha
 ### Cut faces of the slice tools (cutcap.js, 2026-12-30)
 
 `cutcap.js` (root) paints the cut faces of the slice tools of the bones, nerves, digestive, reproductive and hormone simulators (the lungs, heart,
-brain and kidney simulators have faces of their own). A closed part gets a true face on the plane (stencil count of the surfaces behind the plane);
+brain and kidney simulators have faces of their own; the kidney's are described below). A closed part gets a true face on the plane (stencil count of the surfaces behind the plane);
 a two-sided organ material (digestive organs that move) paints its inside faces instead (`wrap()`); the rest paint their back faces.
 - Every face knows its distance to its own outline (section 3 of the file): the triangles the plane crosses give the outline, drawn into a grid of
   up to 150 cells across the face (at least 0.6 mm a cell), two chamfer sweeps give each cell its distance, the inside is filled row by row, and
@@ -244,7 +244,34 @@ a two-sided organ material (digestive organs that move) paints its inside faces 
 - Per simulator: `window.__CUTCAP.kind(mesh)` can return false (no face: the bones simulator's metal, the hormone simulator's glands, which paint
   their own zona layers), `skip(mesh)` keeps a face away while the part has one of its own (bone cuts). The reproductive simulator keeps the part
   object in `mesh.userData.p` (`.part` is the id); `partOf()` reads either.
+- The uterus is its own kind (`myo`, 2026-12-30): whorls of smooth muscle whose direction turns slowly across the face, paler fibrous strands
+  between the bundles, cut arcuate vessels and the serosa; the endometrium is a red `organ`, the vagina a thin `hollow` wall round a collapsed slit
+  (md 0.5), the bladder a layered wall round pale urine. The reproductive simulator paints its own back faces after dithering, so `wrap()` keeps
+  the finished colour (`ccFin`) and writes it back at the end of the shader; without that a simulator's own flat colour covers the painting.
 - Testing: slice, wait about a second for the fields, then shoot; one page at a time on the cloud machine.
+
+### The cut kidney of the kidney simulator (renal/core.js `SHADE`, 2026-12-30)
+
+The kidney close-up is cut in the coronal plane: `k_cortex` (cortex and columns), `k_om` (the outer medulla, 15 pyramids, `aPy` = the pyramid of
+each point) and `k_im` (inner medulla and papillae) are separate meshes, so the painting makes them read as one tissue. The uniforms `uAp`, `uAx`
+and `uAl` hold the apex, axis and length (apex to base, measured from `k_om` when the model loads) of every pyramid.
+- The pyramids are striped by the ducts and vessels that converge on the papilla: the stripes vary with the angle round the apex *within the face*
+  (`atan(dot(r, e1), t)`, e1 the in-plane direction across the axis); the earlier angle round the axis was 0 or pi everywhere on the face and gave no
+  stripes. The outer stripe near the base is darker (vascular bundles), the base blends unevenly into the cortex, the inner medulla is a little
+  paler than the outer (its colour 0x87383a against 0x7a1f22, not the old pale pink that showed as flat triangles) and the papilla tip is pale.
+- The cortex is granular (glomeruli as fine dark-red dots, `cells` at 22 per cm); for each point the shader finds the nearest pyramid and draws faint
+  medullary rays running on from its base and the arcuate vessels along the base. The case effects (pale ATN, congestion, abscesses, the infarct
+  wedge, scars, papillary necrosis) are unchanged.
+
+### The thyroid of the hormone simulator (endocrine/thyroid3d.js, 2026-12-30)
+
+The model's thyroid lobes were unions of blobs with lumpy seams, drawn with the coarse lobules of the pancreas. `thyroid3d.js` replaces the
+geometry of `thyR`, `thyL` and `thyI` when the model loads: each lobe is one smooth cone-shaped ovoid in the model part's own box (upper pole
+pointed and leaning out and back onto the larynx, lower pole blunt), its inner face moulded round the airway (per level and side, how far the
+trachea and the thyroid cartilage reach from the airway's middle line, plus 1.2 mm for the capsule); the isthmus is a flat bridge over the front
+of the trachea with its ends buried in the lobes. The pyramidal lobe keeps the model's mesh. Surfaces: `real3d.js` kind `thyroid` (the gland
+picture at 1.6 cm a tile, weaker relief and septa) for the thyroid, parathyroids, pituitary and pineal (`mesh.userData.look`); the simulator's own
+gland shader takes `uLob` (how coarsely lobulated: 1 the pancreas, 0.28 the thyroid; `LOB` in core.js) for the lobule lines and the bumps.
 
 ### Insertion cutaways
 
@@ -268,6 +295,10 @@ A finger turning a model needs a new picture every 8 to 16 ms, so the program it
 - **Bundles** (real3d.js section 9): parts whose shaders and own values are the same are drawn in one step. While pictures follow each other quickly, the bundles
   are asked in turns (3 to 6 pictures for all), so a change of color or place can show up to 0.1 s late. Parts in a bundle are taken out of their parents for the
   picture and put back after it. Bones, reproductive and hormones have extra lists (`SIMS.<sim>.see`, `CFG.own`). Test with `?bunch=0`.
+- **Windows** (real3d.js section 8, `SIMS.<sim>.win`): a part of a listed tissue that the simulator fades (opacity at or above the listed floor) is drawn solid, and opened to
+  glass only where a part that is not listed lies behind it. So list the body around the subject, never the subject: bones, muscles, tendons, cartilage in the bones
+  simulator (faded muscles show the nerves and vessels behind them in real depth, 2026-12-31); in the digestive simulator also the organs, gut and glands (the "see into
+  the lumen" look, where the stomach and liver were a pale ghost over the vessels and ducts behind them). Vessels stay off the digestive list: they are the subject there.
 - **Blood cells** (`vascular/cells.js`): the course of every vessel lies in a small picture, the graphics chip places the cells; a cell is four numbers.
 - See-through parts with two sides made three.js look up their shader again twice in every picture; `twoSides()` in real3d.js keeps both ready.
 
@@ -413,6 +444,15 @@ painted too. The scan-to-model mapping mirrors one axis: `inside.py` turns every
 
 Scan files (in `$BRAIN_MRI`): `flash_mni_500.nii.gz` (OpenNeuro ds002179, `derivatives/.../Synthesized_FLASH25_in_MNI_v2_500um.nii.gz`) and the TemplateFlow files
 `tpl-MNI152NLin2009cAsym_res-01_{desc-brain_mask,seg-aseg_dseg}.nii.gz`. Then raise `brainin.bin?v=` in `index.html` and `brainin.webp?v=` in `cutreal.js`.
+
+After `inside.py`, run `python3 tools/brain/clean.py` (4 s, in place): it fills the isolated dark specks and the 1 to 4 mm gaps inside gray matter (the cut
+lenticulostriate vessels and the iron-dark voxels of the putamen and pallidum showed on the faces as a cluster of dark holes with pale rims), leaving every
+sulcus alone (its sheet of fluid reaches the outside), and paints the outside up to 8 mm from the brain with the nearest gray matter (the nearest solid
+tissue around the brainstem), so that where the model's surface bulges past the fitted scan the face shows cortex, not a ragged rim of dark blocks (2026-12-30).
+
+Painting order of the lesions (index.html `secRegister`): the swelling (`PM.ede`, "edema" in the name) is painted before every other lesion, whatever its
+size, because it encloses the clot and its face (kd 8, opaque paler brain) would otherwise cover the clot's face while the clot is still growing in an act
+(a blob's bounding sphere can be larger than the swelling's sphere at 70% of the volume). Seen as "no blood" in the ICH lessons (2026-12-30).
 
 ## The heart (heart3d.js, heart/valves3d.js, tools/heart/)
 

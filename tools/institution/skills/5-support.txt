@@ -112,7 +112,7 @@ why: The body answers a weak pump by squeezing the vessels. The pressure may loo
 - No: shock always makes the skin warm || Only when the vessels open, as in sepsis.
 - Only if the heart rate is above 120 || Many patients take beta blockers.
 # The drugs
-## Push the pump, open the way | x:mol/b1ar-2=Where dobutamine works, 3D;x:mol/pde5-3~milrinone=Milrinone at work, 3D;g8p
+## Push the pump, open the way | x:mol/b1ar-2=Where dobutamine works, 3D;x:mol/b1ar-3~milrinone=Milrinone and cAMP, 3D;g8p
 table: Drug | What it does | Dose | Watch
 row: Dobutamine | Stronger beat, opens vessels a little | 2 to 20 mcg/kg/min | Fast pulse, rhythm
 row: Milrinone | Stronger beat, opens body and lung vessels | 0.125 to 0.75 mcg/kg/min | Low pressure; half the dose in kidney failure
