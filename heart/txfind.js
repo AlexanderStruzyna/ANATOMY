@@ -55,7 +55,7 @@
     bar.innerHTML = '<input type="search" placeholder="🔎 Search treatments (e.g. norepi, intubate, abx)" aria-label="Search treatments" autocomplete="off"><span class="n"></span>';
     const inp = bar.querySelector('input');
     // put it above the first group of buttons, so headings and case summaries stay on top
-    const first = [...box.children].find(c => c.tagName === 'DETAILS' || c.querySelector?.('button')) || box.firstChild;
+    const first = [...box.children].find(c => !c.matches('.tkset,.tkstory,.tkbar') && (c.tagName === 'DETAILS' || c.querySelector?.('button'))) || box.firstChild;
     box.insertBefore(bar, first && first.parentNode === box ? first : box.firstChild);
     inp.addEventListener('input', () => filter(box, inp.value)); filter(box, '');
     box._txf = inp;

@@ -101,7 +101,7 @@ header p{margin:0;color:var(--mute);font-size:15px}
 .timeline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 .timeline input[type=range]{width:100%;accent-color:var(--bad);height:32px}
 .timeline .lbl{font-size:14px;color:var(--mute);white-space:nowrap}
-#txbar{display:flex;gap:6px;flex-wrap:wrap}#txbar:empty{display:none}
+#txbar{display:none}/* the treatments sit in the case, under the story */.mtxl{display:flex;gap:6px;flex-wrap:wrap}#mtx{margin:12px 0;scroll-margin-top:8px}#pD .ptbox{scroll-margin-top:8px}
 #mon{display:flex;gap:6px;flex-wrap:wrap}#mon:empty{display:none}
 .m{background:var(--chip);border:1px solid var(--line);border-radius:9px;padding:4px 10px;font-size:14px;line-height:1.25}.m b{font-size:16px;font-variant-numeric:tabular-nums}.m.w{border-color:var(--bad)}.m.w b{color:var(--bad)}
 aside{display:flex;flex-direction:column;min-height:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -189,7 +189,7 @@ body.isfull{overflow:hidden}
 body.pcol .wrap{grid-template-columns:minmax(0,1fr) 0!important;gap:0}body.pcol .wrap>aside{display:none!important}
 #pnlTab{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:3;background:#13202bdd;color:#d8eef5;border:1px solid #2f8fa3;border-right:0;border-radius:10px 0 0 10px;padding:12px 5px;font:600 13px/1 "Source Sans 3",sans-serif;writing-mode:vertical-rl;cursor:pointer}
 #pnlTab:hover{background:#1b3442}#stage.full #pnlTab{display:none}@media(max-width:960px){#pnlTab{display:none}}
-</style><script src="smartfind.js?v=214"></script></head><body>
+</style><script src="smartfind.js?v=214"></script><script src="../treatkit.js?v=900" data-sim="musculoskeletal"></script></head><body>
 <header><h1>Musculoskeletal injury simulator</h1><p>Real 3D bones, muscles, tendons and ligaments. Search a case, then move the slider to watch the injury happen.</p></header>
 <div class="wrap">
   <section class="stagecol">

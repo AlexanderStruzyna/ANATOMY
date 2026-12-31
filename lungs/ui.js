@@ -13,7 +13,7 @@ const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).joi
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
 import {MEDS} from './meds.js?v=872';
 import {IMG} from './images.js?v=872';
-import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=872';
+import {initTreat, treatTick, treatState, giveHint, treatCase, treatSay, verdict} from './treat.js?v=872';
 import {initVentConsole, openVentConsole} from './ventui.js?v=872';
 import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=872';
 import {initBehave, openBehave, behTick, behReset} from './behave.js?v=872';
@@ -94,9 +94,10 @@ function note(html, kind) {
   const xr = popX.el.classList.contains('on') && !popX.el.classList.contains('min') && popX.body.querySelector('.txres');
   if (xr) { xr.className = 'txres note ' + (kind === 'bad' ? 'bad' : kind === 'mid' ? '' : 'ok'); xr.innerHTML = (kind === 'bad' ? '⚠️ ' : kind === 'mid' ? '💡 ' : '✅ ') + html; return; }
   const title = kind === 'bad' ? '⚠️ Careful' : kind === 'mid' ? '💡 Think about it' : '✅ What happened';
+  if (!stepAct && treatSay(html, kind, noteK)) { popT.el.classList.remove('on'); return; }   // treating a patient: the answer stays in the menu
   if (window.CaseWalk?.say?.(title + ':', html, stepAct)) { popT.el.classList.remove('on'); return; }   // Step by step is open: it says so itself
   popT.open(title, '<p>' + html + '</p>'); }
-let stepAct = false;   // a step of Step by step gives the treatment, not the user
+let noteK = '', stepAct = false;   // a step of Step by step gives the treatment, not the user
 
 // ---------------------------------------------------------------- toolbars
 const VIEWB = [['front', 'Front'], ['back', 'Back'], ['right', 'Right side'], ['left', 'Left side'], ['top', 'From above'], ['airway', 'Airway tree'], ['hilum', 'Lung roots (hila)']];
@@ -421,7 +422,7 @@ function renderCase() {
 function txBtn(k) {
   const t = TX[k] || VENT_ACTIONS[k];
   const b = h('button', {class:'btn', 'data-tx':k}, esc(t.n));
-  b.onclick = () => { const r = applyAction(k); b.classList.toggle('done', r.kind === 'ok'); b.classList.toggle('harm', r.kind === 'bad'); };
+  b.onclick = () => { const r = applyAction(k), v = verdict(k, r); b.classList.toggle('tkok', v === 'ok'); b.classList.toggle('tkbad', v === 'bad' || v === 'no'); b.classList.toggle('tkmid', v === 'mid'); };
   return b;
 }
 function applyAction(k, opt = {}) {
@@ -430,7 +431,7 @@ function applyAction(k, opt = {}) {
   if (VENT_ACTIONS[k]) r = ventAction(k);
   else r = applyTx(k);
   const harm = CASE.harm?.[k]; if (harm && r.kind !== 'bad') r = {msg:r.msg + ' <br><b>But here:</b> ' + esc(harm), kind:'bad'};
-  note(r.msg, r.kind); document.body.classList.toggle('novent', !onVent() && Sx.dev !== 'niv'); renderVent(); C.resize();
+  noteK = k; note(r.msg, r.kind); noteK = ''; document.body.classList.toggle('novent', !onVent() && Sx.dev !== 'niv'); renderVent(); C.resize();
   window.dispatchEvent(new CustomEvent('sim-action', {detail:{id:k, r}}));
   return r;
 }
@@ -655,7 +656,7 @@ function frame(now) {
   C.tick(dt);
   updateLabels();
   uiAcc += dt;
-  if (uiAcc > 0.5) { uiAcc = 0; updateLive(); if (S.cut.on && S.cut.name === 'ax' && (VS.posture === 'prone') !== cutProne) setCut('ax', S.cut.d); updateVentNums(); $('#pos').textContent = (POSNAME[VS.posture] || '') + ' · ' + supportName(); hlTick(); txTick(); const al = Sx.alarms[0]; const a = $('#alarm'); a.className = al ? 'on ' + al.lvl : ''; a.textContent = al ? '⚠ ' + al.m : ''; const row = $('.stagecol .bcv-row'), home = row && row.getClientRects().length ? row : $('#monrow .mon'); if (home && a.parentElement !== home) home.prepend(a); }   // the alarm stands beside the Bigger and Hide buttons, not on the numbers
+  if (uiAcc > 0.5) { uiAcc = 0; updateLive(); if (S.cut.on && S.cut.name === 'ax' && (VS.posture === 'prone') !== cutProne) setCut('ax', S.cut.d); updateVentNums(); $('#pos').textContent = (POSNAME[VS.posture] || '') + ' · ' + supportName(); hlTick(); txTick(); const al = Sx.alarms[0]; const a = $('#alarm'); a.className = al ? 'on ' + al.lvl : ''; a.textContent = al ? '⚠ ' + al.m : ''; const row = $('.stagecol .tkrow'), home = row && row.getClientRects().length ? row : $('#monrow .mon'); if (home && a.parentElement !== home) home.prepend(a); }   // the alarm stands beside the Bigger and Hide buttons, not on the numbers
   if (chipT > 0) { chipT -= dt; if (chipT <= 0) $('#chip').textContent = ''; }
 }
 loadCase(q.get('case') || 'normal');

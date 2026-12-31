@@ -105,7 +105,7 @@ export function initDevBest() {
     onSlow:v => { slow = v; }});
   const st = document.createElement('style'); st.textContent = `
 html.wdwalk #dvChip{display:none}
-#dvChip{position:absolute;right:10px;bottom:52px;z-index:6;font:600 13px system-ui;color:#e6f6ff;background:rgba(14,34,46,.9);border:1px solid #3c90b4;border-radius:18px;padding:6px 12px;cursor:pointer;max-width:calc(100% - 20px)}
+#dvChip{position:absolute;right:10px;bottom:104px;z-index:6;font:600 13px system-ui;color:#e6f6ff;background:rgba(14,34,46,.9);border:1px solid #3c90b4;border-radius:18px;padding:6px 12px;cursor:pointer;max-width:calc(100% - 20px)}
 #dvChip.new{animation:dvp 1.6s ease-in-out 4;border-color:#6fd6ff}@keyframes dvp{50%{box-shadow:0 0 0 6px rgba(111,214,255,.25)}}
 body.lgbest #labels{display:none}
 @media (max-width:700px){#dvChip{font-size:12px;bottom:50px;right:6px;padding:5px 10px}}`;

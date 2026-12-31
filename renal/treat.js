@@ -28,11 +28,11 @@ export function initTreat(UI) {
   function render(preset) {
     stop();
     const cs = CASES.filter(c => c.tx);
-    host.innerHTML = `<h2>🎯 Treat</h2><p class="small">Pick a patient and a level, then choose treatments in a sensible order while the labs, ECG, urine and kidney respond. Easy lights up the next step; Medium and Extreme have a 💡 Hint.</p>
+    host.innerHTML = `<details class="tkset" open><summary></summary><h2>🎯 Treat</h2><p class="small">Pick a patient and a level, then choose treatments in a sensible order while the labs, ECG, urine and kidney respond. Easy lights up the next step; Medium and Extreme have a 💡 Hint.</p>
       <input type="search" id="tcs" placeholder="Search patients" aria-label="Search patients">
       <select id="tcase" aria-label="Patient">${GROUPS.map(g => `<optgroup label="${esc(g)}">${cs.filter(c => c.g === g).map(c => `<option value="${c.id}">${esc(c.n)}</option>`).join('')}</optgroup>`).join('')}</select>
       <div class="seg" id="tlvl">${Object.entries(LV).map(([k, v]) => `<button class="btn" data-l="${k}" aria-pressed="${k === 'medium'}">${v.n}</button>`).join('')}</div>
-      <button class="btn go" id="tstart">Start</button><div id="tgame"></div>`;
+      <button class="btn go" id="tstart">Start</button></details><div id="tgame"></div>`;
     if (preset) $('#tcase').value = preset; else if (UI.caseId && caseById(UI.caseId)?.tx) $('#tcase').value = UI.caseId;
     $('#tcs').oninput = e => { const q = e.target.value.toLowerCase(); const hit = q.trim() ? SMARTFIND.rank(q, cs, c => c.sum + ' ' + c.g, c => c.n)[0] : null; if (hit) $('#tcase').value = hit.id; for (const o of $('#tcase').options) o.hidden = q && !SMARTFIND.test(q, caseById(o.value).n + ' ' + caseById(o.value).sum); };
     host.querySelectorAll('#tlvl .btn').forEach(b => b.onclick = () => host.querySelectorAll('#tlvl .btn').forEach(x => x.setAttribute('aria-pressed', x === b)));
@@ -41,24 +41,21 @@ export function initTreat(UI) {
   }
   function start(id, lvl) {
     const c = caseById(id); UI.loadCase(id, {quiet:true}); UI.rate = LV[lvl].rate; UI.running = true;
-    G = {c, lvl, L:LV[lvl], stab:lvl === 'easy' ? 60 : 50, done:new Array(c.tx.steps.length).fill(false), used:new Map(), log:[], harm:0, hints:0, over:false, ev:null, evDone:false, t0:P.t, q:'', cat:''};
-    renderGame(); timer = setInterval(tick, 1000);
+    G = {c, lvl, L:LV[lvl], stab:lvl === 'easy' ? 60 : 50, done:new Array(c.tx.steps.length).fill(false), used:new Map(), log:[], harm:0, hints:0, over:false, ev:null, evDone:false, t0:P.t, q:'', cat:'', res:null}; TK.setup(G.L.n);
+    renderGame(); timer = setInterval(tick, 1000); TK.top(host);
   }
   function stop() { clearInterval(timer); timer = 0; }
   const nextIdx = () => G.done.findIndex(d => !d);
   function renderGame() {
     const g = $('#tgame'); const c = G.c;
-    g.innerHTML = `<div class="note" style="margin-top:8px"><b>${esc(c.n)}</b> · ${esc(G.L.n)}<br>${esc(c.story)}</div>
-      <div class="chbar" title="Stability"><i id="tstab"></i></div><div class="small" id="tstat"></div>
-      <div class="txsearch"><input type="search" id="tq" placeholder="Search treatments and tests (e.g. calcium, dialysis, catheter)" aria-label="Search treatments">${G.lvl !== 'easy' ? '<button class="btn sm" id="thint">💡 Hint</button>' : ''}</div>
-      <div class="small chhead">Your choices so far (newest first)</div><ul class="chlog" id="tlog"></ul>
+    g.innerHTML = `<h3>${esc(c.n)}</h3><p class="tkstory">${esc(c.story)}</p>
+      <div class="chbar" title="Stability"><i id="tstab"></i></div><div class="small" id="tstat"></div><div class="small tkv1" id="tvit"></div><div id="tres"></div>
+      <h3>Treatments</h3><div class="txsearch"><input type="search" id="tq" placeholder="Search treatments and tests (e.g. calcium, dialysis, catheter)" aria-label="Search treatments">${G.lvl !== 'easy' ? '<button class="btn sm" id="thint">💡 Hint</button>' : ''}</div>
       <div class="chips" id="tcat"><button class="btn" data-c="" aria-pressed="true">All</button>${TX_CATS.map(k => `<button class="btn" data-c="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join('')}</div>
-      <div class="txl" id="tlist"></div><div id="tend"></div>
-      <button class="btn sm" id="tfloat" style="margin-top:6px">⧉ Treat in a floating box</button>`;
+      <div id="tend"></div><div class="txl" id="tlist"></div><div id="tlog"></div>`;
     $('#tq').oninput = e => { G.q = e.target.value.toLowerCase(); list(); };
     $('#tcat').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; G.cat = b.dataset.c; $('#tcat').querySelectorAll('.btn').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); };
     $('#thint')?.addEventListener('click', hint);
-    $('#tfloat').onclick = floatBox;
     list(); tick(true);
   }
   function list(target) {
@@ -66,36 +63,35 @@ export function initTreat(UI) {
     const ni = nextIdx(), nextSet = ni >= 0 ? new Set(G.c.tx.steps[ni]) : new Set();
     const items = Object.entries(TX).filter(([k, t]) => (!G.cat || t.cat === G.cat) && (!G.q || SMARTFIND.test(G.q, t.n + ' ' + t.why + ' ' + t.cat)));
     el.innerHTML = items.map(([k, t]) => {
-      const u = G.used.get(k); const cls = u === 'ok' ? 'done' : u === 'harm' ? 'harm' : (G.lvl === 'easy' || G.showHint) && nextSet.has(k) ? 'hint' : '';
+      const u = G.used.get(k); const cls = u ? TK.mark(u === 'harm' ? 'bad' : u) : (G.lvl === 'easy' || G.showHint) && nextSet.has(k) ? 'hint' : '';
       return `<button class="btn ${cls}" data-t="${k}">${esc(t.n)}<small>${esc(t.cat)}</small></button>`;
     }).join('') || '<p class="small">No treatment matches.</p>';
     el.onclick = e => { const b = e.target.closest('[data-t]'); if (b) give(b.dataset.t); };
   }
   function give(k) {
-    if (!G || G.over) return; const t = TX[k], c = G.c;
+    if (!G || G.over) return; const t = TX[k], c = G.c, say = (kind, why, tag, more) => { G.res = TK.res(kind, esc(window.TXFIT?.[c.id]?.[k]?.[0] || t.n), esc(why), more, tag ? {tag} : {}); };
     t.fx?.(P, c); if (t.dev) { C.setDevices([...new Set([...(C.S.devs || []), t.dev])]); }
     const si = c.tx.steps.findIndex((s, i) => !G.done[i] && s.includes(k));
     let res;
-    if (c.tx.harm?.[k]) { G.stab -= G.L.harm; G.harm++; res = ['bad', `✗ ${t.n}: ${c.tx.harm[k]}`]; G.used.set(k, 'harm'); }
+    if (c.tx.harm?.[k]) { G.stab -= G.L.harm; G.harm++; res = ['bad', `✕ ${t.n}: ${c.tx.harm[k]}`]; G.used.set(k, 'harm'); say('bad', c.tx.harm[k]); }
     else if (si >= 0) {
       const ni = nextIdx(); G.done[si] = true; G.stab = Math.min(100, G.stab + 14); G.used.set(k, 'ok');
       res = ['ok', `✓ ${t.n}${si > ni && G.lvl !== 'easy' ? ' (good, though something more urgent was still waiting)' : ''}. ${window.TXFIT?.[c.id]?.[k]?.[1] || t.why}`];
+      say('ok', (si > ni && G.lvl !== 'easy' ? 'Good, though something more urgent was still waiting. ' : '') + (window.TXFIT?.[c.id]?.[k]?.[1] || t.why));
       if (si > ni && G.lvl !== 'easy') G.stab -= 4;
     }
-    else if (G.ev && G.ev.fix.includes(k)) { res = ['ok', `✓ ${t.n} fixed it. ${G.ev.why}`]; G.ev = null; G.stab = Math.min(100, G.stab + 8); }
-    else if (G.used.get(k) === 'ok') res = ['mid', `${t.n} again: already done.`];
-    else { res = ['mid', `${t.n}: not what this patient needs right now. ${t.why}`]; G.stab -= 3; }
+    else if (G.ev && G.ev.fix.includes(k)) { res = ['ok', `✓ ${t.n} fixed it. ${G.ev.why}`]; G.used.set(k, 'ok'); say('ok', G.ev.why, 'Complication treated'); G.ev = null; G.stab = Math.min(100, G.stab + 8); }
+    else if (G.used.get(k) === 'ok') { res = ['mid', `${t.n} again: already done.`]; say('mid', 'This is already done, so it adds nothing more now.', 'Already done'); }
+    else { res = ['no', `✕ ${t.n}: not what this patient needs right now. ${t.why}`]; G.stab -= 3; G.used.set(k, 'no'); say('no', 'This patient does not need it right now. Stability −3.', null, `<p>What it is for: ${esc(t.why)}</p>`); }
     G.log.unshift(res); G.showHint = false;
     // pictures follow the treatment
     if (G.done.every(Boolean)) { setNephState({...(c.neph || {}), gfr:1, atn:false, gn:false, ain:false, myo:false, rbc:false}); }
     if (G.lvl === 'extreme' && !G.evDone) { const ev = EVENTS.find(e => e.after.includes(k) && (!e.need || e.need(c))); if (ev && Math.random() < 0.7) { G.evDone = true; G.ev = ev; ev.fx(P); G.log.unshift(['bad', '⚠ ' + ev.msg]); } }
     refresh();
   }
-  function hint() { if (!G || G.over) return; G.hints++; G.stab -= G.L.hint; G.showHint = true; const ni = nextIdx(); if (ni >= 0) G.log.unshift(['mid', '💡 Next: ' + G.c.tx.steps[ni].map(k => TX[k].n).join(' or ')]); refresh(); }
+  function hint() { if (!G || G.over) return; G.hints++; G.stab -= G.L.hint; G.showHint = true; const ni = nextIdx(); if (ni >= 0) { const nx = G.c.tx.steps[ni]; G.log.unshift(['mid', '💡 Next: ' + nx.map(k => TX[k].n).join(' or ')]); G.res = TK.res('info', '💡 Next: ' + esc(nx.map(k => TX[k].n).join(' or ')), esc(TX[nx[0]].why)); } refresh(); }
   function refresh() {
-    list(); const pl = document.querySelector('#popT .txl'); if (pl) list(pl);
-    const lg = G.log.slice(0, 14).map(([c, m]) => `<li class="${c}">${esc(m)}</li>`).join('');
-    $('#tlog') && ($('#tlog').innerHTML = lg); const fl = document.querySelector('#popT .chlog'); if (fl) fl.innerHTML = lg;
+    list(); const r = $('#tres'), l = $('#tlog'); if (r) r.innerHTML = G.res || ''; if (l) l.innerHTML = TK.log(G.log.map(([c, m]) => [c, esc(m)]));
     tick(true);
   }
   function tick(noDecay) {
@@ -108,7 +104,8 @@ export function initTreat(UI) {
     const s = $('#tstab'); if (s) { s.style.width = G.stab + '%'; s.style.background = G.stab > 60 ? 'var(--ok)' : G.stab > 30 ? 'var(--warn)' : 'var(--bad)'; }
     const n = G.done.filter(Boolean).length;
     const txt = `Steps ${n}/${G.done.length} · stability ${Math.round(G.stab)} · ${Math.floor((P.t - G.t0) / 60)}h ${Math.round((P.t - G.t0) % 60)}m simulated`;
-    if ($('#tstat')) $('#tstat').textContent = txt; const fs = document.querySelector('#popT .small'); if (fs) fs.textContent = txt;
+    if ($('#tstat')) $('#tstat').textContent = txt;
+    const tv = $('#tvit'); if (tv) tv.textContent = `HR ${Math.round(P.hr ?? 0)} · BP ${Math.round(P.sbp ?? 0)}/${Math.round(P.dbp ?? 0)} · SpO₂ ${Math.round(P.spo2)}% · K ${(+P.k).toFixed(1)}`;
     if (G.stab <= 0 || (P.k >= 9.5 && P.membrane <= 0)) end(false);
     else if (G.done.every(Boolean) && !G.ev) end(true);
   }
@@ -122,14 +119,6 @@ export function initTreat(UI) {
       <h3>The plan</h3><ul class="chlog">${steps}</ul>${harms ? `<h3>Avoid</h3><ul class="chlog">${harms}</ul>` : ''}<div class="tid"><b>Pearl:</b> ${esc(c.pearl)}</div>
       <button class="btn go" id="tagain">Play again</button>`;
     $('#tend').innerHTML = html; $('#tagain').onclick = () => start(c.id, G.lvl);
-    const fe = document.querySelector('#popT .tend'); if (fe) fe.innerHTML = html.replace('id="tagain"', '');
-    $('#tend').scrollIntoView({behavior:'smooth', block:'nearest'});
-  }
-  // the same controls in a floating, movable box so you can treat while watching the 3D view
-  function floatBox() {
-    const eb = UI.popup('popT', '🎯 ' + G.c.n);
-    eb.innerHTML = `<div class="small"></div><div class="txsearch"><input type="search" placeholder="Search treatments" aria-label="Search treatments"></div><ul class="chlog"></ul><div class="txl"></div><div class="tend"></div>`;
-    const inp = eb.querySelector('input'); inp.value = G.q; inp.oninput = e => { G.q = e.target.value.toLowerCase(); if ($('#tq')) $('#tq').value = e.target.value; refresh(); };
-    refresh();
+    G.res = null; $('#tres').innerHTML = ''; $('#tend').scrollIntoView({behavior:'smooth', block:'nearest'});
   }
 }

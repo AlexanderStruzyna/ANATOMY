@@ -1415,15 +1415,14 @@ function chStart(id, lvl) {
   clearInterval(G.timer); const sc = SCEN.find(x => x.id === id); if (!sc || !CH[id]) return;
   if (cur?.id !== id) loadCase(id, true); else applyTx(-1);
   const r = CH[id];
-  Object.assign(G, {fx:{vis:{}, dev:[]}, on:true, id, lvl, done:new Set(), given:[], log:[], mistakes:0, wasted:0, hints:0, h:0, arrest:null, rescue:[], rdone:new Set(), evFired:false, evOn:false, over:false, won:false, t0:Date.now(), lastProg:Date.now()});
+  Object.assign(G, {fx:{vis:{}, dev:[]}, on:true, id, lvl, done:new Set(), given:[], log:[], mistakes:0, wasted:0, hints:0, h:0, arrest:null, rescue:[], rdone:new Set(), evFired:false, evOn:false, over:false, won:false, mk:new Map(), res:'', t0:Date.now(), lastProg:Date.now()});
   G.A = stateOf(sc, -1); G.B = stateOf(sc, lvl === 'extreme' && r.txX != null ? r.txX : (r.tx ?? -1));
   { const ti = lvl === 'extreme' && r.txX != null ? r.txX : r.tx, sq = sc.tx?.[ti]?.seq; if (sq && !sc.tx[ti].set.rhythm) { const l = sq[sq.length - 1]; G.B.rhythm = l.rhythm; G.B.hr = l.hr ?? G.B.hr; } }
   if (lvl === 'extreme') { const v = G.A.vit; G.A = Object.assign({}, G.A, {vit:Object.assign({}, v, v.sbp > 40 ? {sbp:Math.round(v.sbp * 0.88), dbp:Math.round(v.dbp * 0.88), spo2:Math.max(80, v.spo2 - 2)} : {})}); }
   if (lvl === 'extreme') G.timer = setInterval(chTick, 1000);
   const cs = $('#chsel'); if (cs) cs.value = id; document.querySelectorAll('#p-chal .seg .btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.lv === lvl)); const cd = $('#chdesc'); if (cd) cd.textContent = LEVELS[lvl].desc;
   chLog('▶', 'Started ' + LEVELS[lvl].name + ': ' + sc.title + '. Goal: ' + r.goal);
-  chUpdate(true); chRender();
-  explain({title:'🎯 ' + LEVELS[lvl].name + ' challenge: ' + sc.title, what:(PT[id] ? 'Your patient: ' + PT[id].who + '. ' : '') + sc.sum + ' Goal: ' + r.goal, look:sc.find.slice(0, 4), tip:LEVELS[lvl].desc + ' Pick treatments in the Treat tab or from the bar under the heart.', pearls:PEARL.case[id]?.tid?.slice(0, 2)});
+  $('#explain')?.classList.remove('on'); chUpdate(true); chRender(); TK.setup(LEVELS[lvl].name); TK.top($('#p-chal'));
 }
 function chVit() {
   const st = chSteps(), p = Math.max(G.done.size / st.length, G.fx?.rhythm && G.done.size < st.length ? 0.7 : 0), a = G.A.vit, b = G.B.vit;
@@ -1527,10 +1526,13 @@ function chAct(id, opt) {
   if (after.hr !== before.hr) ch.push('Heart rate ' + before.hr + ' → ' + after.hr);
   if (after.spo2 !== before.spo2) ch.push('SpO₂ ' + before.spo2 + ' → ' + after.spo2 + '%');
   if (after.ci !== before.ci && after.ci != null) ch.push('Cardiac index ' + before.ci + ' → ' + after.ci);
-  chLog(verdict, name + ': ' + why, cls); chRender();
+  const v = cls === 'ok' ? 'ok' : cls === 'bad' ? 'bad' : /^Not needed for/.test(why) ? 'no' : 'mid', left = st.length - G.done.size;
+  if (v !== 'mid' || !G.mk.get(id)) G.mk.set(id, v);
+  chLog(v === 'no' || v === 'bad' ? '✕' : verdict, name + ': ' + why, v === 'no' ? 'no' : cls);
+  G.res = TK.res(v, TK.esc(name), TK.esc(why), '<p>' + TK.esc(actInfo(id)) + '</p>' + (PEARL.med[id] || []).slice(0, 3).map(x => '<p>• ' + TK.esc(x) + '</p>').join(''),
+    {nums:ch.map(TK.esc).join(' · ') + (G.arrest ? '' : (ch.length ? ' · ' : '') + left + ' more ' + (left === 1 ? 'problem' : 'problems') + ' to fix'), ...(v === 'mid' ? {tag:verdict === '!' ? 'Too early' : /^Already/.test(why) ? 'Already given' : ''} : {})});
+  chRender();
   if (G.over) return chDebrief();
-  const left = st.length - G.done.size;
-  explain({title:(verdict === '✓' ? '✓ ' : verdict === '✗' ? '✗ ' : '– ') + name, what:why + ' ' + actInfo(id), look:ch.length ? ch : ['No big change in the numbers'], pearls:PEARL.med[id]?.slice(0, 3), tip:G.arrest ? 'Arrest: fix this first.' : left + ' more ' + (left === 1 ? 'problem' : 'problems') + ' to fix.'});
 }
 const s0 = (any, why) => ({any, why});
 function chTick() {
@@ -1548,30 +1550,33 @@ function chBar() { const v = chStab(), c = v > 0.66 ? 'var(--ok)' : v > 0.33 ? '
   const q = $('#qtxs'); if (q) q.textContent = G.on ? (G.over ? (G.won ? '✓ Stabilized' : '✗ Lost') : G.done.size + ' of ' + chSteps().length + ' fixed' + (G.arrest ? ' · ARREST' : G.evOn ? ' · ⚠' : '')) : ''; }
 function chDebrief() {
   const st = chSteps(), t = (Date.now() - G.t0) / 1000, stars = !G.won ? 0 : Math.max(1, 3 - (G.mistakes > 0) - (G.mistakes > 2 || G.hints > 1));
-  explain({title:G.won ? '✓ Patient stabilized ' + '★'.repeat(stars) + '☆'.repeat(3 - stars) : '✗ The patient did not survive', what:(G.won ? 'Well done. ' : 'Too many harmful choices or too long without the right treatment. ') + 'Time ' + fmtT(t) + ', ' + G.mistakes + ' harmful or out-of-order ' + (G.mistakes === 1 ? 'choice' : 'choices') + ', ' + G.wasted + ' not needed.', look:st.map((x, i) => (G.done.has(i) ? '✓ ' : '○ ') + x.any.map(actName).join(' or ') + ': ' + x.why), tip:'Try a harder level, or the same case again to beat your time.', pearls:PEARL.case[G.id]?.tid?.slice(0, 3)});
+  G.res = TK.res(G.won ? 'ok' : 'bad', G.won ? 'Patient stabilized ' + '★'.repeat(stars) + '☆'.repeat(3 - stars) : 'The patient did not survive',
+    (G.won ? '' : 'Too many harmful choices, or too long without the right treatment. ') + 'Time ' + fmtT(t) + ', ' + G.mistakes + ' harmful or out-of-order ' + (G.mistakes === 1 ? 'choice' : 'choices') + ', ' + G.wasted + ' not needed.',
+    '<p><b>The plan</b></p>' + st.map((x, i) => '<p>' + (G.done.has(i) ? '✓ ' : '○ ') + '<b>' + TK.esc(x.any.map(actName).join(' or ')) + ':</b> ' + TK.esc(x.why) + '</p>').join(''), {tag:'', whole:1});
   chRender();
 }
 function chHint() { if (!G.on || G.over) return; G.hints++;
   const st = chSteps(); let t;
   if (G.arrest) { const r = (G.rescue || []).find((x, k) => !G.rdone.has(k)); t = r ? r.why + ' Try: ' + r.any.map(actName).join(' or ') : 'Check for a pulse and keep treating the cause.'; }
   else { const i = st.findIndex((x, k) => !G.done.has(k) && !chLocked(k) && (x.after == null || G.done.has(x.after))); t = i < 0 ? 'Keep going.' : G.hints > 1 ? st[i].why + ' Try: ' + st[i].any.map(actName).join(' or ') : st[i].why.replace(/[^.]*$/, '') || st[i].why; }
-  chLog('💡', 'Hint: ' + t, 'mid'); chRender(); explain({title:'💡 Hint', what:t, tip:'A second hint names the treatment.'}); }
+  chLog('💡', 'Hint: ' + t, 'mid'); G.res = TK.res('info', '💡 Hint', TK.esc(t), '', {tag:G.hints > 1 ? '' : 'A second hint names the treatment'}); chRender(); }
 function chStop() { clearInterval(G.timer); G.on = false; chRender(); chBar(); if (cur) loadCase(cur.id, true); }
 function chRender() {
   document.body.classList.toggle('chal', !!G.on);
   const p = $('#p-chal'); if (!p) return; const box = $('#chstat'); if (!box) return; box.innerHTML = '';
-  if (!G.on) { box.append(el('p', {class:'small'}, 'Choose a level and a patient, then press Start. Give treatments from the list below and watch the heart, monitor and numbers respond.')); $('#chacts').hidden = true; qtxRender(); return; }
+  if (!G.on) { box.append(el('p', {class:'small'}, 'Choose a level and a patient, then press Start. Give treatments from the list below and watch the heart, monitor and numbers respond.')); $('#chacts').hidden = true; for (const i of ['#chres', '#chlogs']) if ($(i)) $(i).innerHTML = ''; TK.unset(); qtxRender(); return; }
   $('#chacts').hidden = false;
-  const sc = SCEN.find(x => x.id === G.id), st = chSteps();
-  box.append(el('div', {class:'chhead'}, el('b', {}, LEVELS[G.lvl].name + ' · ' + sc.title), el('span', {class:'small'}, 'Goal: ' + chRec().goal)),
+  const sc = SCEN.find(x => x.id === G.id), st = chSteps(), vt = chVit();
+  box.append(el('h3', {}, sc.title), el('p', {class:'tkstory'}, (PT[G.id] ? 'Your patient: ' + PT[G.id].who + '. ' : '') + sc.sum), el('p', {class:'small'}, el('b', {}, 'Goal: '), chRec().goal),
     el('div', {class:'chbar', title:'Patient stability'}, el('i')),
-    el('div', {class:'chmeta'}, el('span', {}, G.done.size + ' of ' + st.length + ' fixed'), el('span', {}, '✗ ' + G.mistakes), G.lvl === 'extreme' ? el('span', {id:'chtime'}, fmtT((Date.now() - G.t0) / 1000)) : null,
-      el('button', {class:'btn sm', on:{click:chHint}, disabled:G.over ? '' : null}, '💡 Hint'), el('button', {class:'btn sm', on:{click:() => chStart(G.id, G.lvl)}}, '↻ Restart'), el('button', {class:'btn sm', on:{click:chStop}}, 'Stop')));
-  // the choices so far sit right under the Hint row: ✓ right, ✗ harmful, with the reason
-  box.append(el('ul', {class:'chlog'}, G.log.slice(0, 10).map(l => el('li', {class:l.cls || ''}, el('b', {}, l.icon + ' '), l.text))));
+    el('div', {class:'chmeta'}, el('span', {}, G.done.size + ' of ' + st.length + ' fixed'), G.lvl === 'extreme' ? el('span', {id:'chtime'}, fmtT((Date.now() - G.t0) / 1000)) : null,
+      el('button', {class:'btn sm', on:{click:chHint}, disabled:G.over ? '' : null}, '💡 Hint'), el('button', {class:'btn sm', on:{click:() => chStart(G.id, G.lvl)}}, '↻ Restart'), el('button', {class:'btn sm', on:{click:chStop}}, 'Stop')),
+    el('div', {class:'small tkv1'}, 'HR ' + vt.hr + ' · BP ' + vt.sbp + '/' + vt.dbp + ' · SpO₂ ' + vt.spo2 + '%' + (vt.ci != null ? ' · CI ' + vt.ci : '')));
   if (G.arrest) box.append(el('div', {class:'combo danger'}, el('b', {}, '⚠ Cardiac arrest: ' + RHYTHMS[G.arrest].name), el('div', {}, 'Fix this first.')));
   else if (G.evOn) box.append(el('div', {class:'combo danger'}, el('b', {}, '⚠ Complication'), el('div', {}, chRec().event.msg)));
-  if (G.over) box.append(el('div', {class:'combo ' + (G.won ? 'tip' : 'danger')}, el('b', {}, G.won ? '✓ Stabilized' : '✗ Patient lost'), el('div', {}, st.map((x, i) => el('div', {}, (G.done.has(i) ? '✓ ' : '○ ') + x.any.map(actName).join(' or '))))));
+  const rs = $('#chres'); if (rs) rs.innerHTML = G.res || '';
+  const lg = $('#chlogs'); if (lg) lg.innerHTML = TK.log(G.log.map(l => [l.cls || 'mid', TK.esc(l.icon + ' ' + l.text)]));
+  document.querySelectorAll('#chacts .chbtn').forEach(b => { const k = G.mk.get(b.dataset.k); b.classList.toggle('tkok', k === 'ok'); b.classList.toggle('tkbad', k === 'bad' || k === 'no'); b.classList.toggle('tkmid', k === 'mid'); });
   chBar(); qtxRender();
 }
 const curLvl = () => document.querySelector('#p-chal .seg [aria-pressed=true]')?.dataset.lv || 'easy';
@@ -1584,18 +1589,19 @@ function buildChallenge() {
   for (const [k, L] of Object.entries(LEVELS)) lv.append(el('button', {class:'btn', 'data-lv':k, 'aria-pressed':k === 'easy', on:{click:() => { lvl = k; lv.querySelectorAll('.btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.lv === k)); desc.textContent = L.desc; }}}, L.name));
   const sel = el('select', {'aria-label':'Choose a patient', id:'chsel'});
   for (const g of GROUPS) { const list = SCEN.filter(s => s.g === g && ids.includes(s.id)); if (!list.length) continue; const og = el('optgroup', {label:g}); list.forEach(s => og.append(el('option', {value:s.id}, s.title))); sel.append(og); }
-  p.append(el('h2', {}, '🎯 Treat the patient'), el('p', {class:'small'}, 'A treatment challenge. The heart, monitor, numbers and tidbits all react to what you give.'), lv, desc,
-    el('div', {class:'bar'}, sel, el('button', {class:'btn go', on:{click:() => chStart(sel.value, curLvl())}}, '▶ Start'), el('button', {class:'btn', on:{click:() => { sel.value = ids[Math.floor(Math.random() * ids.length)]; chStart(sel.value, curLvl()); }}}, '🎲 Random')),
-    el('div', {id:'chstat'}));
+  const set = el('details', {class:'tkset', open:''}, el('summary', {})); p.append(set);
+  set.append(el('h2', {}, '🎯 Treat the patient'), el('p', {class:'small'}, 'A treatment challenge. The heart, monitor, numbers and tidbits all react to what you give.'), lv, desc,
+    el('div', {class:'bar'}, sel, el('button', {class:'btn go', on:{click:() => chStart(sel.value, curLvl())}}, '▶ Start'), el('button', {class:'btn', on:{click:() => { sel.value = ids[Math.floor(Math.random() * ids.length)]; chStart(sel.value, curLvl()); }}}, '🎲 Random')));
+  p.append(el('div', {id:'chstat'}), el('div', {id:'chres', style:'display:contents'}));
   const acts = el('div', {id:'chacts', hidden:''});
   const q = el('input', {type:'search', placeholder:'Search treatments (e.g. norepi, pacing, shock)', 'aria-label':'Search treatments', class:'chq', on:{input:() => { const t = q.value.toLowerCase(); acts.querySelectorAll('.chbtn').forEach(b => b.hidden = !!t.trim() && !SMARTFIND.test(t, b.textContent + ' ' + b.dataset.k)); acts.querySelectorAll('details').forEach(d => d.open = !!t || d.dataset.g === 'proc'); }}});
-  acts.append(el('h3', {}, 'Give a treatment'), q, el('label', {class:'chk small'}, el('input', {type:'checkbox', id:'chinfo'}), 'Read about a treatment without giving it'));
+  acts.append(el('h3', {}, 'Treatments'), q, el('label', {class:'chk small'}, el('input', {type:'checkbox', id:'chinfo'}), 'Read about a treatment without giving it'));
   const grp = (name, key, list) => { const d = el('details', {'data-g':key}, el('summary', {}, name)); const w = el('div', {class:'chgrid'});
     list.forEach(([id, label]) => w.append(el('button', {class:'btn chbtn', 'data-k':id, on:{click:() => chAct(id)}}, label))); d.append(w); if (key === 'proc') d.open = true; acts.append(d); };
   grp('Procedures and interventions', 'proc', PROC.map(x => [x[0], x[1]]));
   const pids = new Set(PROC.map(x => x[0]));   // drugs that are also procedures here (tPA, glucagon, bicarbonate...) appear once
   for (const g of MED_GROUPS) { const l = MEDS.filter(m => m.g === g && !pids.has(m.id)).map(m => [m.id, m.name]); if (l.length) grp(g, g, l); }
-  p.append(acts, el('p', {class:'small'}, 'The numbers move toward the treated state as you fix each problem. It is a teaching model of typical responses, not a physiological simulation. Doses are typical adult values from current US guidelines.'));
+  p.append(acts, el('div', {id:'chlogs'}), el('p', {class:'small'}, 'The numbers move toward the treated state as you fix each problem. It is a teaching model of typical responses, not a physiological simulation. Doses are typical adult values from current US guidelines.'));
   chRender();
 }
 // quick bar under the heart in enlarged and full-window views: case treatments, or the challenge status
