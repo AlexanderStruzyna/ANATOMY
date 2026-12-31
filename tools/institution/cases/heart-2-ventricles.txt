@@ -758,3 +758,886 @@ The paramedics hand him to the emergency team, and the emergency team to the cat
 - He leaves with two platelet medicines, a statin, dates for his blood tests and a place in rehabilitation. A defibrillator of his own is probably not needed now, because the cause was found and treated.
 
 @bank | g3
+
+=== heart:pmvt | 36
+# Three shocks
+@patient
+
+## One clot, two emergencies | g1=Her heart during a run
+Her story holds two emergencies, and one of them causes the other.
+- <b>The first is a heart attack.</b> A clot has closed an artery on the front of her heart, and the muscle behind it gets no blood. On the EKG this kind of attack lifts a stretch of the line that is named the ST segment, so its full name is ST-elevation myocardial infarction (STEMI). It does its damage over hours.
+- <b>The second is a rhythm.</b> Three times her ventricles, the two large pumping chambers, have begun to race in a disordered rhythm that moves almost no blood. It is called polymorphic ventricular tachycardia (VT): a fast rhythm that starts in the ventricles, with beats that take many shapes on the EKG. It does its damage within seconds. She loses her pulse and her consciousness, and without a shock she would not wake up again.
+The picture shows both at once. The clot sits in the artery that is labeled LAD. Below it the muscle sends out signals without order, and the sinus node, the normal pacemaker of the heart, is overridden.
+The order of the work follows from this. The rhythm is ended first, because nothing else counts while no blood flows. But a shock removes only the rhythm. The starved muscle that produces it is still there, so the next run is a matter of time. The team therefore works on two tracks at once: one person stays at the defibrillator, and everybody else moves her toward the room where the artery can be opened.
+Runs that follow each other like hers have a name of their own.
+num: 3 or more in 24 hours | lasting ventricular rhythms, at least 5 minutes apart and each ended by a shock or another treatment, are called an electrical storm | This is the definition of a European consensus statement of 2024, which the American Heart Rhythm Society endorsed. Her three runs meet it. The word tells the team that the next run has to be expected | storm24
+num: Under 1 hour | lies between two episodes in more than half of the people with a storm | So the pads stay on her chest, the defibrillator travels with her, and one person watches the monitor all the way | storm24
+num: 2 to 8% | of electrical storms are due to polymorphic VT | Most storms, 86 to 97%, show one single shape and come from an old scar. The statement adds that a storm of polymorphic VT is more likely when heart muscle is acutely starved of blood, or in inherited disorders of the ion gates of the heart. Her story names the first | storm24
+num: 329 of 5,745 | people with a STEMI who came for an emergency opening of the artery had a lasting VT or ventricular fibrillation (5.7%) | 296 hospitals in 17 countries, 2004 to 2006. In 64% of them the rhythm came before the end of the catheter procedure, as hers did. That is roughly one patient in seventeen, often enough that every team has to be ready for it | apex09
+
+## Her circulation during a run | g4p=Her rhythm in two leads;g3p=What her organs get
+The simulator shows her at the worst moment, in the middle of a run. The first picture draws her rhythm in two leads of the EKG and prints the numbers of the simulator under them. Some of them come from the monitor at her bed, and others from a catheter in her heart. The table goes through them.
+table: Number | Her value, and the usual range | What it tells you
+row: Rate of the ventricles on the strip | About 220 a minute | Her ventricles fire between three and four times every second. The next chapter shows why so fast a rhythm moves so little blood
+row: Pulse | None. The simulator prints her heart rate as 0, and its bedside monitor shows two dashes | The monitor has no beat that it can count on, and fingers at her neck feel nothing. An electrical beat is a heartbeat only when it pushes blood into the arteries
+row: Blood pressure | 20/10 mmHg | With almost no flow, the pressure in her arteries sinks toward the pressure in her veins. A brain that is fed at this pressure switches off within seconds
+row: Cardiac index (CI) | 0.2 L/min/m². Usual: 2.5 to 4 L/min/m² | The CI is her blood flow per minute for each square meter of body surface, so that small and large people can be compared
+row: Central venous pressure (CVP) | 12 mmHg | It is read in the large veins at the entrance of the right heart. Blood that is not pumped onward waits there
+row: Pulmonary artery occlusion pressure (PAOP) | 10 mmHg | A catheter in the lung artery carries a small balloon at its tip. When the balloon is blown up for a moment, the tip reads the pressure that comes back from the left heart, which is its filling pressure. Hers is not raised
+row: Mixed venous oxygen saturation (SvO2) | 30%. Usual: 60 to 75% | It is the share of oxygen that is still on the red blood pigment when the blood returns to the heart. The little blood that creeps through her tissues is stripped of nearly all it carries
+row: Oxygen saturation (SpO2) | 78% | The finger clip needs a pulse wave to measure. During a run it has none, so nobody treats by this number
+sum: What is left of her blood flow | 0.2 ÷ 2.5 = 0.08, or 8% | Her CI against the lower limit of the usual range
+The second picture follows the chain from left to right: muscle without blood, a heart without a useful beat, and four places that get nothing. The brain has no flow, the arteries are empty, the skin turns gray, and the kidneys stop making urine.
+Here her rhythm differs from ventricular fibrillation, with which it is often confused at the bedside. In fibrillation the muscle only quivers, and no beat can be told from the next. In her rhythm every beat still runs through both ventricles as one wave, and the strip shows a QRS complex for each. But each wave comes too soon and from a new direction, so the chambers neither fill nor squeeze as a whole. For her organs the result is the same. What a pressure of 20/10 mmHg means for the heart muscle itself and for the brain is worked through in the <a href="case.html?guide=heart:vf" target="_blank" rel="noopener">case of the man who collapsed on a treadmill</a>.
+
+## Between the runs: awake, with a pump at its limit | x:ekg/stach-meas=Sinus rhythm at 128 (example)
+After each shock she wakes up. Her story and the simulator describe this state with slightly different numbers, and the table gives both.
+table: Number | Her value, and the usual range | What it tells you
+row: Heart rate | 112 a minute in her story, 116 on the simulator after the third shock. Usual at rest: 60 to 100 | The sinus node leads again, but it is driven hard. This is sinus tachycardia. Every beat costs oxygen, and a part of her heart muscle has none to spend
+row: Blood pressure | 96/60 mmHg in her story, 88/56 mmHg on the simulator | For a woman who is treated for high blood pressure this is low. Her organs are used to more
+row: Cardiac index (CI) | 2.0 L/min/m². Usual: 2.5 to 4 L/min/m² | The rhythm is normal again, and the flow is still too small. The front wall of her left ventricle has no blood and takes no part in the squeeze
+row: Mixed venous oxygen saturation (SvO2) | 55%. Usual: 60 to 75% | Less blood arrives in her tissues, so they empty each portion more thoroughly than usual
+row: Oxygen saturation (SpO2) | 92% | Now that a pulse wave reaches her finger, the clip reads correctly again. A healthy adult reads 95% or more. Her lower value fits a left ventricle that does not carry the blood away from the lungs fast enough
+row: Skin | Pale and wet with sweat | The alarm hormones of the body close the small arteries of the skin and open the sweat glands. Both signs say that she is under full alarm
+sum: Her mean arterial pressure (MAP) in the story | (96 + 2 × 60) ÷ 3 = 72 mmHg | The MAP is the average pressure over one beat. The lower value counts twice, because a heart at rest is relaxed for about twice as long as it squeezes
+sum: Her MAP on the simulator | (88 + 2 × 56) ÷ 3 = 67 mmHg | The monitor of the simulator counts 70 to 105 mmHg as normal. She is at the edge in the story and below it on the simulator
+sum: The oxygen her tissues take out | (92 − 55) ÷ 92 = 0.40, or 40% | A body at rest takes about a quarter. Hers has to take far more to get by
+The picture is an example of sinus tachycardia from the EKG tab of the simulator. It runs at about 128 a minute, with 0.46 to 0.48 seconds from beat to beat. Hers is a little slower, at 112 to 116. What counts is what the two share: a P wave before every QRS complex, narrow complexes, and an even pace.
+Taken together, the numbers describe a pump at its limit. It is enough for her to be awake. It leaves no reserve for a fourth run.
+
+## What her blood says | g3=Her heart, cut across
+Five values came back from the laboratory while the team was working.
+table: Value | Hers, and the usual range | What it tells you
+row: Troponin T | 820 ng/L and rising. The upper limit is 19.2 ng/L, and for women 13.5 to 13.6 ng/L | Troponin is a building block of the squeezing machinery inside heart muscle cells. It reaches the blood only when such cells break. A rising value means that the damage goes on at this hour
+row: Potassium | 4.2 mEq/L. Usual: 3.5 to 5.0 mEq/L | Potassium sets the electrical resting state of every heart cell. Too little of it can set off dangerous rhythms by itself. Hers lies in the middle of the range
+row: Magnesium | 2.0 mg/dL. Usual: 1.7 to 2.2 mg/dL | Magnesium steadies the same cells. A low value is a classic cause of fast rhythms with changing shapes. Hers is normal
+row: Glucose | 288 mg/dL. Fasting 70 to 99 mg/dL is usual | She has type 1 diabetes, and the alarm hormones push the sugar up further. The fifth chapter shows what is done about it, and what is not
+row: Lactate | 3.8 mmol/L. Usual: 0.5 to 2.0 mmol/L | Cells that get too little oxygen burn sugar without it, and lactate is what this leaves over. Three runs without blood flow, and a weak pump between them, have left this trace
+sum: Her troponin against the limit for women | 820 ÷ 13.6 = 60 times the limit | The limits are the values that 99 of 100 healthy adults stay under. They were measured in 1,301 healthy people in the United States [tnt20]
+The two normal salts are the most useful lines of the table. When a rhythm like hers appears, many people think first of a low potassium or a low magnesium, because both can be replaced within minutes. Her values say that nothing is missing. The cause has to be looked for elsewhere, and one study did exactly that.
+num: 9 of 11 | people with polymorphic VT after a heart attack had chest pain or new EKG signs of starved muscle just before a run | One hospital, 11 patients in 2.9 years, whose runs came 1 to 13 days after the attack. Their mean potassium was 4.3 mEq/L and their mean magnesium 2.1 mg/dL, as unremarkable as hers. The authors concluded that this rhythm is not tied to the salts, to a slow pulse or to pauses, but often to muscle that is short of blood again | pmvtmi91
+Her situation is the plainest form of that finding. Her muscle is not short of blood again. It has had none for two hours.
+
+? A 58-year-old man with a heart attack has had ventricular tachycardia without a pulse at 9:10, at 9:40 and at 10:05. Each time one shock brought back a normal rhythm, and now he is awake and talks. A colleague starts to take the pads off his chest, "because the rhythm is fine again." What is the best answer? | Electrical storm | g7=A heart from the front
++ The pads stay on, because a fourth run is likely || Three lasting ventricular rhythms within 24 hours, at least 5 minutes apart and each ended by a shock, are an electrical storm [storm24]. In more than half of such patients the next episode comes less than an hour after the last one.
+- The pads may come off, because he is awake and has a pulse || Being awake describes this minute only. Each of his three runs began in a man who had been awake a moment before, and the reason for them has not been removed.
+- The pads may come off once his potassium is found to be normal || A normal potassium removes one possible cause. It says nothing about starved heart muscle, which is the usual ground for such runs during a heart attack.
+- The pads come off, and a drip of a rhythm medicine takes over || No medicine ends a run without a pulse as surely as a shock does. Medicines make the next run less likely, and the pads are there for the run that comes anyway.
+
+# Starved muscle
+## Over the years, three things wear down her arteries | g6=Her LAD, on the front wall
+A heart attack at 51 has a long history. Her story names three things that have worked on the walls of her arteries for years.
+- <b>Type 1 diabetes since childhood.</b> Her body makes no insulin, the hormone that lets sugar pass from the blood into the cells, and an insulin pump replaces it. Even with a pump, the sugar of a person with type 1 diabetes is above normal for part of most days, and hers has been so for four decades. Sugar harms the thin inner lining of the arteries. Fat and inflammatory cells settle in the harmed places and form deposits that are called plaques.
+- <b>Smoking.</b> Smoke harms the same lining, and it makes the blood clot more easily.
+- <b>High blood pressure.</b> A wall that is hit by too high a pressure with every beat grows stiff and is injured more easily. She takes lisinopril for it.
+Many people do not expect a heart attack in a woman of her age. Type 1 diabetes takes away much of the protection that women otherwise have at 51, as the second number shows.
+num: 2.87, 2.37 and 1.91 | are the odds ratios for a heart attack with smoking, with diabetes and with high blood pressure | INTERHEART compared 15,152 people after a first heart attack with 14,820 people without one, in 52 countries. An odds ratio of 2.87 means that the odds of a heart attack among smokers were 2.87 times the odds among people who had never smoked. Nine such factors together accounted for 94% of the risk in women | interheart04
+num: 2.54 | is how much more type 1 diabetes raised the rate of coronary heart disease in women than in men | 26 studies with 214,114 people. Type 1 diabetes raised the rate of new disease of the heart arteries in both sexes, and the rise in women was 2.54 times the rise in men. The authors summed up that women with type 1 diabetes carry about twice the excess risk of events in their vessels | dmwomen15
+The artery that matters today is the left anterior descending artery, or LAD. The picture shows it on the outside of the heart. It runs down the front, in the groove between the two ventricles. Its branches feed the front wall of the left ventricle and the front part of the wall between the ventricles. It usually feeds more of the main pump than either of the other two large arteries of the heart.
+
+## Two hours ago, a clot closes her LAD | g9=The clot in her LAD;x:leads/antstemi-V1-V2-V3-V4=ST elevation in V1 to V4
+Two hours before she reached the hospital, her chest pain began. A plaque in her LAD had most likely torn open at that moment. Blood that touches the inside of a plaque clots, and within minutes the clot filled the artery. The first picture marks the place. Everything that the LAD feeds beyond it has been without blood since then.
+The EKG shows where the starved muscle lies. Six of its twelve leads are glued in a row across the front of the chest and are named V1 to V6. V1 to V4 sit right over the front wall and over the wall between the ventricles. In a healthy heart the line returns to its baseline after each QRS complex and rests there for a moment before the T wave. This resting stretch is the ST segment. Muscle that is starved through its whole thickness lifts it above the baseline in the leads that look at it.
+The second picture shows this in V1 to V4. It comes from another patient of the simulator who has the same kind of heart attack. Her own twelve leads in the simulator are taken in the middle of a run, when no ST segment can be made out. Her story notes the same finding between the runs: ST elevation over the front wall.
+Two facts about this clot shape the rest of her day.
+- <b>The muscle does not die at once.</b> It dies over hours, layer by layer. So each half hour until the artery is open decides how much of her front wall will ever squeeze again. The fifth chapter puts numbers on this.
+- <b>The muscle that is still alive is the dangerous one.</b> Dead muscle is electrically silent. Starved muscle that still lives fires, but no longer in order. Her three runs come from there, as the next pages show.
+
+## The muscle behind the clot loses its electrical order | g4=Her arteries, and the clot
+A heart muscle cell works like a small battery. It spends energy to keep potassium inside itself and to keep sodium and calcium outside. When a signal arrives, gates in its wall open, the salts change sides for a moment, and the cell fires and squeezes. Then it needs a short time to sort the salts again. Until that is done it cannot fire. This is the recovery time of the cell.
+The picture looks through the wall of her heart. The clot is marked, and the muscle that this page is about lies below it.
+Without blood, the cells behind her clot run out of energy. A review of rhythm problems in starved heart muscle lists what follows [ischvf07].
+- <b>Gates for potassium open.</b> A cell that runs out of fuel opens gates through which potassium leaves. Its electrical beat becomes shorter, and so does its recovery time.
+- <b>Acid collects.</b> With no flow, the waste of the cells is not carried away. In acid surroundings the signal passes from cell to cell more slowly.
+- <b>Calcium piles up inside the cells.</b> A cell that is overloaded with calcium can fire by itself, without being asked by a neighbor. Such a beat comes too early.
+None of this happens evenly. In the middle of the starved area all cells are sick. At its edge, which is called the border zone, sick cells lie next to healthy ones that are fed by neighboring arteries. Short and normal recovery times, and fast and slow paths, meet there within a few millimeters. The review names this border as the place where the dangerous rhythms of a heart attack begin.
+So two things are now in place. The border zone is the ground: muscle in which a signal can lose its way. The early beats are the spark. In four people whose storms after a heart attack had resisted every medicine, each run was set off by early beats from one small spot in the fast wiring of the ventricles, the Purkinje fibers. The storms ended when that spot was heated through a catheter [purk03].
+
+## An early beat starts a wave that changes its path with every lap | x:ekg/pmvt-heart=The source keeps moving;x:ekg/nsvt-still=An early beat starts a run
+Both pictures color the muscle by its state. Yellow muscle fires at this moment. Blue muscle has just fired and is still recovering. Red muscle is ready again.
+The second picture is an example from the EKG tab of the simulator. It shows a short run in another rhythm: an early beat, marked at the place where it starts, sets off a row of fast beats. The consensus statement on storms pictures the start of a polymorphic VT in the same way, with early beats that fall very close to the beat before [storm24]. Three steps turn such a beat into a run.
+- <b>The early beat reaches the border zone too soon.</b> Part of the zone is still blue and cannot fire. The wave cannot pass there.
+- <b>It goes around.</b> Next to the blocked patch lies red muscle, and the wave takes this way.
+- <b>It comes back from behind.</b> By the time the wave has gone around, the blocked patch has recovered. The wave enters it from the far side and arrives where it started. From now on it runs in a circle and needs no signal from the sinus node.
+In the <a href="case.html?guide=heart:vtpulse" target="_blank" rel="noopener">case of the retired fire captain</a>, such a circle runs around the scar of an old heart attack. A scar does not move, so every lap takes the same track and every beat has the same shape. Her heart has no scar yet. All of her muscle is alive, and the patch that blocks the way changes from second to second, as cells run out of fuel in one place and recover a little in another. So her circle wanders. The review of the last page describes such rhythms as spiral waves [ischvf07], and the label in the first picture says the same in plain words: the source keeps moving.
+The EKG draws the direction in which a wave travels. A wave that runs toward an electrode draws a point upward, and a wave that runs away from it draws a point downward. A source that moves gives every beat a new direction, so every QRS complex on her strip looks different from the one before. The word polymorphic means nothing more than this: many shapes.
+One step separates her rhythm from ventricular fibrillation. If the wandering wave breaks into several, each with a circle of its own, no QRS complexes are left. Her rhythm can take this step at any second, which is one more reason to end every run at once.
+
+## At 220 beats a minute, the ventricles move almost no blood | g2=No useful squeeze;g2p=Her four chambers
+A heartbeat has two halves. In the first the ventricles squeeze and push blood out. In the second they relax and fill again. What has not flowed in cannot be pushed out.
+sum: One beat at rest, at 75 a minute | 60 ÷ 75 = 0.80 seconds | More than half of this time is used for filling
+sum: One beat during her run, at 220 a minute | 60 ÷ 220 = 0.27 seconds | A third of the time, for squeezing and filling together
+Three things come together during a run, and the first picture shows the result: a left ventricle full of blood that it does not move. The second picture draws her four chambers. The right atrium (RA) and the right ventricle (RV) send blood to the lungs, and the left atrium (LA) and the left ventricle (LV) send it to the body. Under the drawing stands her cardiac output (CO), the blood that her heart moves in a minute: 0.4 liters, where 4 to 8 liters are normal. That is a tenth of the lower limit.
+- <b>No time to fill.</b> The squeeze itself cannot be made much shorter, so the time that is lost is filling time. At 0.27 seconds for a whole beat, the next signal comes before the chambers have opened properly.
+- <b>No common squeeze.</b> A normal beat spreads through the fast wiring and reaches all of the muscle almost at once, so the walls move inward together. Her waves creep from cell to cell and start somewhere else each time. While one part squeezes, another is already relaxed again, and the blood is only pushed back and forth inside the chamber.
+- <b>No blood for the heart itself.</b> The heart muscle is fed through its own arteries, and mostly during the relaxed half of the beat, when the muscle does not press on them. A run leaves almost no relaxed half, and the pressure that should drive the blood is 20/10 mmHg.
+The third point closes a circle. During a run even the healthy parts of her heart are short of blood. The starved zone grows for those seconds, and with it the ground for the next run.
+
+## Each run and each shock raise the alarm hormones for the next | x:ekg/stach-heart=A sinus node, driven hard
+The body answers every danger with the same alarm. Nerves and the adrenal glands release two hormones, epinephrine and norepinephrine. Many people know epinephrine as adrenaline. For her body the reasons for alarm come one after another: a falling blood pressure, pain in the chest, the fear of a woman who wakes up among people who have just shocked her, and then the next fall of the pressure.
+At the heart the two hormones give three orders, and each of them is wrong for starved muscle.
+- <b>Faster.</b> The sinus node is driven up, which is why her pulse is 112 between the runs. Every beat more costs oxygen.
+- <b>Harder.</b> The healthy muscle squeezes with more force. This costs oxygen as well.
+- <b>More calcium into the cells.</b> This is the way in which the hormones make the squeeze stronger. In cells that are already overloaded with calcium it produces more early beats, and early beats are the sparks of her runs.
+So the storm feeds itself. A run lowers the pressure, the low pressure and the shock raise the hormones, and the hormones prepare the next run. The consensus statement on electrical storms describes this state of too much alarm as a trigger of new episodes [storm24], and the first study that compared treatments for storms after a heart attack saw in it the heart of the problem [storm00].
+Her skin shows the same hormones at work. They close the small arteries of the skin, which makes her pale, and they open the sweat glands.
+The picture is an example from the EKG tab of the simulator: a heart in sinus tachycardia at about 128 a minute, a little faster than hers. Every one of its beats starts at the sinus node.
+Two of the treatments in the fourth chapter follow from this page. One shields the heart from the hormones, and the other takes away pain and fear.
+
+>> Put the way from her risk factors to an electrical storm in the right order | How it happens | g5=Her heart, cut open
+
+? After each of her three shocks the monitor showed a normal rhythm for about a minute, and then the fast rhythm came back. What explains this best? | Why it returns | x:ekg/pmvt-hide=Her rhythm during a run
++ The shock resets the rhythm, and the muscle stays starved || A shock makes all cells fire at once, so the wandering wave finds no ready muscle and dies. It changes nothing about the closed artery. The border between starved and healthy cells is still there, the alarm hormones are higher than before, and the next early beat finds the same ground.
+- The shocks were too weak to end the rhythm completely || A shock that is too weak leaves the fast rhythm running. Hers ended each time, and a normal rhythm followed. So the energy was enough, and the question is why a new run starts.
+- Her potassium has fallen a little further with every shock || Her potassium was measured at 4.2 mEq/L, in the middle of the usual range. Nothing in her story points to a loss, and nothing links a shock to one.
+- The pads sit in the wrong place on her chest || Pads in a poor position make a shock fail. Each of her shocks worked. A run that starts again a minute later has its cause in the heart muscle, and not in the pads.
+
+# Reading the runs
+## What you check during a run, and why | x:ekg/pmvt-still=A run like hers;x:leads/pmvt-II-V1=Her run in twelve leads
+find: Response and pulse | She does not respond to her name or to a hand on her shoulder, and no pulse can be felt at her neck | This one finding decides what is done. A fast rhythm with a pulse leaves time for medicines. A fast rhythm without one is a cardiac arrest and is shocked at once
+find: Width of the QRS complexes | Wide. Every complex is broader than three small boxes of the EKG paper, which is 0.12 seconds | A beat that comes down the fast wiring of the heart reaches all of the ventricles quickly and draws a narrow complex. A beat that starts in the muscle has to creep from cell to cell, and that takes longer. The American guideline on ventricular rhythms uses 0.12 seconds as the line between narrow and wide [va17]
+find: Shape of the QRS complexes | No two neighbors are alike. Height, width and direction change from beat to beat | Each beat enters the ventricles from another place. This separates her rhythm from the common, monomorphic VT, in which every beat copies the one before
+find: Rate | 200 to 250 a minute. The simulator runs it at 220 | At this rate the chambers cannot fill, as the last chapter showed. The rate also tells her rhythm apart from the slow and harmless wide rhythm that she may show later, when the artery opens
+find: Regularity | Irregular. The time from one beat to the next changes all the time | A circle that wanders has no fixed lap time. An irregular wide rhythm narrows the list of possible rhythms to a few, and the page on look-alikes names them
+find: P waves | None can be made out | The atria may still follow the sinus node, but their small waves are buried under the large, fast complexes of the ventricles. Nothing is gained by searching for them during a run
+find: The same rhythm in every lead | Yes. The picture of the twelve leads shows the changing shapes in every one of them | A loose electrode or a shaking cable can draw wild lines in one lead while the others stay calm. Disorder in leads that look at the heart from different sides is real
+
+## What you check between the runs, and why | x:ekg/stach-still=Sinus tachycardia (example)
+find: The QT interval | A corrected QT interval (QTc) of 430 ms, which is normal | It decides the name of her rhythm and the choice of medicines. The page after next works through it
+find: The way a run begins | Without a long pause before the first beat | The look-alike with the long QT interval typically starts after a pause. A start without one fits starved muscle
+find: The ST segments | Still raised over the front wall | The artery is still closed. As long as this finding stays, the cause of her runs stays
+find: Pulse, pressure and skin | 112 a minute, 96/60 mmHg, pale and sweaty | Her body is under full alarm, and the alarm hormones feed the storm. They are a target of treatment
+find: Potassium and magnesium | 4.2 mEq/L and 2.0 mg/dL, both normal | A low value of either would be a cause that can be repaired within minutes. Normal values send the search back to the artery
+find: Her medicines | Insulin through a pump, and lisinopril | Some medicines lengthen the QT interval and can cause a rhythm that looks like hers, so the list is read for them. Hers holds only these two, and her QTc is normal
+find: Number and timing of the runs | Three so far, each ended by a shock | Three within 24 hours make an electrical storm. The times are written down, because they show whether the gaps are growing or shrinking
+
+## Her strip, measured | x:ekg/pmvt-meas=A strip like hers, measured;x:ekg/pmvt-cal=With calipers
+The first picture is the strip of her rhythm from the simulator, with the time written under every pair of beats. The second shows the same rhythm with calipers: two lines that can be dragged onto any two points of the strip and that show the time between them.
+Reading the numbers under the first strip takes a minute and teaches three things.
+- <b>The shortest and the longest gap.</b> On the stretch that was showing when this page was written, the gaps ran from 0.23 to 0.31 seconds. The strip keeps running, so your numbers may differ by a few hundredths of a second. A rate is 60 divided by the gap, and the two sums give the fastest and the slowest moment.
+- <b>No pattern.</b> A short gap is followed by a long one and then by two of medium length, and nothing repeats. Such a rhythm is called irregularly irregular.
+- <b>The height changes with the shape.</b> For some beats the complexes are tall. Then they shrink until they are hard to tell from the baseline, and then they grow again. The muscle does not rest during the small beats. The wave is only running across the view of this lead instead of toward it.
+sum: The fastest moment on the strip | 60 ÷ 0.23 = 261 a minute | The shortest gap
+sum: The slowest moment on the strip | 60 ÷ 0.31 = 194 a minute | The longest gap. The simulator names the rhythm with one number, 220, which lies between the two
+The calipers are for practice. Put them on two neighboring points and read the time, then move them one beat on. In a monomorphic VT the same opening fits every pair of beats. Here it fits none.
+You can let this rhythm run on the beating heart, stop it at any beat and measure it yourself in the <a href="../heart/?ekg=pmvt" target="_blank" rel="noopener">EKG tab of the simulator</a>. It opens in slow motion, because nothing can be followed at its real speed.
+
+## The QT interval between the runs decides the name | x:ekg/stach-cal=Calipers for the QT (example)
+During a run her strip cannot tell apart two rhythms that need opposite treatments. The answer lies in the quiet strip between the runs, in one measurement.
+The QT interval runs from the first movement of the QRS complex to the end of the T wave. It is the time that the ventricles need to fire and to recover. The picture shows the calipers of the simulator on an example of a fast sinus rhythm. The button "QT" sets them on these two points.
+A fast heart recovers faster, so the QT interval shortens as the rate rises. To compare people at different rates, the measured value is corrected to what it would be at 60 beats a minute. This is the corrected QT interval (QTc). The formula that is used most often is named after Bazett. It divides the measured QT by the square root of the time between two beats in seconds [qt10].
+Her story gives a QTc of 430 ms at a rate of 112. The sums show what the calipers would have read on her strip.
+sum: Time between two beats at 112 a minute | 60 ÷ 112 = 0.536 seconds | The gap that goes into the formula
+sum: Her measured QT | 430 × √0.536 = 430 × 0.73 = 315 ms | The formula turned around: the measured QT is the QTc times the square root of the gap
+num: 470 and 480 ms | are the upper limits of the QTc for men and for women | An American statement on preventing torsades de pointes in hospitals sets them at the values that 99 of 100 healthy adults stay under. Her 430 ms is well below the limit for women | qt10
+num: Over 500 ms | counts as highly abnormal in both sexes | The same statement keeps the name torsades de pointes for polymorphic rhythms with a QT interval that is clearly prolonged in this way | qt10
+num: Above about 85 a minute | the formula of Bazett gives values that are too long | At her rate of 112 the formula errs toward a longer QTc. Her true value is therefore 430 ms at most, and it is normal on any reading | qt10
+So her rhythm is polymorphic VT with a normal QT interval. Together with the raised ST segments this points to starved muscle. The next page shows the twin with the long QT interval, and why the difference changes the treatment.
+
+## Torsades de pointes: the twin with the long QT | x:ekg/tdp-meas=Torsades: the points twist
+Torsades de pointes is French for "twisting of the points". The picture shows why. The points of the QRS complexes turn upward for some beats, shrink, and then turn downward, as if the strip were twisted around its baseline. Her own strip can look just like this for some seconds. The two rhythms differ in what happens before a run.
+table: What you compare | Her rhythm | Torsades de pointes
+row: QTc between the runs | 430 ms, normal | Long, as a rule over 500 ms
+row: The start of a run | No long pause before the first beat | Short, long, short: an early beat, a pause, and a second early beat that lands on the stretched T wave
+row: Usual cause | Heart muscle that is acutely starved of blood | Medicines that lengthen the QT interval, a low potassium or magnesium, a slow pulse, or an inherited disorder
+row: Magnesium, 2 g into a vein | Little to expect, because her QT interval and her magnesium are normal | The first medicine, whatever the magnesium level is
+row: Amiodarone | Can be used | Avoided, because it lengthens the QT interval further
+row: What ends it for good | Opening the closed artery | Removing the cause, and a faster heart rate until then
+The start with a short, a long and a short gap is described in the American statement on torsades in hospitals, and so is magnesium as the first medicine at any magnesium level [qt10]. The numbers on magnesium come from the study that introduced it.
+num: 9 of 12 | people with torsades de pointes lost the rhythm within 1 to 5 minutes after one dose of 2 g of magnesium | 12 patients in a row, treated over 4 years. The other three needed a second dose 5 to 15 minutes later. Before the runs their QT intervals measured 0.54 to 0.72 seconds | mag88
+num: 0 of 5 | people with polymorphic VT and a normal QT interval were helped by two to three doses of magnesium | The same study. These five responded to the usual rhythm medicines instead. This is the group that she belongs to | mag88
+The consensus statement on electrical storms draws the same line from the other side. In a storm that is caused by a long QT interval, medicines of the class of amiodarone are to be avoided [storm24]. A team that names her rhythm correctly therefore gains twice. It spends no minutes on magnesium, and it can use amiodarone.
+The remark of the simulator on her case reads: magnesium is first-line for torsades with a long QT interval, and not for polymorphic VT from starved muscle.
+
+## Two more strips that are easily mistaken for hers | x:ekg/vt-still=One shape: monomorphic VT;x:ekg/preaf-march=AF over an extra path
+Torsades was the first look-alike. Two more deserve a picture before the table.
+- <b>First picture: one shape, again and again.</b> Monomorphic VT is as wide as her rhythm and nearly as fast, but every complex copies the one before, and the gaps are even. It comes from a fixed circle, usually around an old scar. Because its R waves are all alike, a defibrillator can find them, and a shock can be timed to them.
+- <b>Second picture: wide, fast and irregular, in a person with a pulse.</b> Some people are born with an extra strand of muscle between the atria and the ventricles. If their atria fibrillate, the signals can run down this strand at a very high rate. The complexes are wide, their width changes from beat to beat, and the rhythm is as irregular as hers. But the points of the complexes keep their direction and do not swing around the baseline. The simulator has a <a href="case.html?guide=heart:wpwaf" target="_blank" rel="noopener">case of its own on this rhythm</a>.
+Both differ from her rhythm in a point that can be checked in two seconds. Monomorphic VT is regular. The rhythm over an extra strand is irregular, but it leaves most people with a pulse.
+
+@alike What else draws wide beats that keep changing? | x:ekg/pmvt-hide=Her rhythm, for comparison
+dx: ! Torsades de pointes | The same twisting run. But between the runs the QT interval is long, as a rule over 500 ms, and each run begins after a pause | It needs magnesium first and a faster heart rate, and amiodarone would lengthen the QT interval further. The measurement between the runs is the only way to tell the two apart
+dx: Ventricular fibrillation | Waves without any QRS complex and without a baseline. No beat can be counted | It gets the same shock without the sync button. Her rhythm can break down into it at any second, which is one more reason not to wait
+dx: ! Atrial fibrillation over an extra pathway | Wide, very fast, irregular complexes in a person who as a rule still has a pulse. The width changes from beat to beat, but the points keep their direction | Medicines that slow the AV node can speed this rhythm up dangerously. An older EKG with a slurred start of the QRS complex gives it away
+dx: Monomorphic ventricular tachycardia | Wide and fast, but every complex like the one before, at even gaps | It comes from a fixed circle around a scar. With a pulse it leaves time for medicines, and a shock can be timed to its R waves
+dx: ! Shaking cables or a shivering patient | A jagged line in somebody who is awake and talking. Narrow QRS complexes can still be found inside it, at even gaps | Nothing is wrong with the heart. Fingers on the pulse settle it faster than a second look at the screen
+settle: Wide complexes that change from beat to beat in a woman without a pulse, and between the runs a normal QTc of 430 ms with raised ST segments over the front wall: this is polymorphic VT from starved muscle. She is shocked without the sync button, and the artery is opened.
+trap: Calling every run with changing shapes torsades, and giving magnesium while the closed artery waits.
+
+? A 67-year-old woman has taken sotalol for a week. Her monitor shows runs of wide beats whose points twist around the baseline, and each run begins after a pause. Between the runs her QTc is 560 ms, and she is awake and has a pulse. Which medicine comes first? | QT decides | x:ekg/tdp-hide=One of her runs
++ Magnesium, 2 g into a vein || A QTc of 560 ms and runs that begin after a pause are torsades de pointes. Magnesium is its first medicine at any magnesium level [qt10]. In the study that introduced it, one dose ended the rhythm in 9 of 12 people and a second dose in the other three [mag88]. Sotalol, which lengthens the QT interval, is stopped.
+- Amiodarone, 150 mg into a vein || Amiodarone lengthens the QT interval, and its label names torsades de pointes among its unwanted effects [amiolab25]. Her QT interval is the cause of her runs, and it already measures 560 ms.
+- A higher dose of sotalol, to suppress the runs || Sotalol is the likely cause of her long QT interval. The consensus on storms notes that it can lengthen the QT interval clearly even after a single low dose [storm24]. More of it would lengthen the interval further.
+- No medicine, because the runs stop by themselves || Torsades often ends by itself, and this makes it look harmless. But it can break down into ventricular fibrillation and cause sudden death [qt10].
+
+# Calming the storm
+## A shock without the sync button | g5p=The shock, and her numbers
+A run without a pulse is a cardiac arrest, and its treatment is a shock. She is on a monitor and the pads are already on her chest, so the shock can come within seconds. Whenever it cannot, hands go on her chest and press until the device is ready [arrestalg25].
+The picture shows the two pads, one to the right of the breastbone and one on the left side of the chest, so that the current crosses the ventricles between them. It also shows what the current does. All cells fire and then rest at once. The wandering wave finds no ready muscle anywhere and dies. In the silence that follows, the sinus node is the first to fire again and takes over.
+One setting of the device matters more for her rhythm than for any other. A defibrillator has a button named "sync". With the button on, the device looks for the tall R wave of each QRS complex, marks it, and releases the shock exactly on such a mark. This protects a heart with an orderly rhythm, because a shock that falls on the T wave can itself set off fibrillation. The lesson on <a href="case.html?case=skill-cardiovert" target="_blank" rel="noopener">synchronized cardioversion</a> shows this step by step.
+In her rhythm the complexes change their height and their direction from beat to beat, and for some beats they are barely taller than the baseline. A device in sync mode searches for a mark that it can trust, and while it searches it does not fire. The person at the device presses the button and nothing happens, while she lies without a pulse. The remark of the simulator on her case says it in one line: her rhythm cannot be synchronized, because the machine cannot find a consistent R wave. So the sync button is off, and the energy is the one for defibrillation. The picture names it: 200 J, biphasic, which means that the current runs through the chest in one direction and then back. The lesson on <a href="case.html?case=skill-defib" target="_blank" rel="noopener">defibrillation</a> explains the settings.
+The numbers in the corner of the picture show what one shock buys.
+- <b>Blood pressure:</b> from 20/10 to 88/56 mmHg.
+- <b>Oxygen saturation (SpO2):</b> from 78% to 92%.
+- <b>Cardiac index (CI):</b> from 0.2 to 2.0 L/min/m².
+sum: Her blood flow after the shock, against before | 2.0 ÷ 0.2 = 10 times | Ten times the flow within seconds, and still under the usual 2.5 to 4 L/min/m²
+
+## The rhythm is back, and the artery is still closed | g7=The sinus node leads, the clot stays
+After the third shock the simulator notes: her circulation has returned, but the rhythm will recur until the LAD is opened. Everything that the team does in the next minutes is measured against this sentence. The table sorts the measures by what each of them can do, and what it cannot.
+table: Measure | What it does | What it cannot do
+row: A shock | Ends a run within seconds | Prevent the next one
+row: Amiodarone or lidocaine | Makes heart cells slower to fire again, so that an early beat finds less ready muscle | Bring blood to the starved cells
+row: A beta blocker | Shields the heart from the alarm hormones | Be given freely while her pressure is 88/56 mmHg
+row: Medicines against pain and fear | Lower the alarm hormones at their source | Replace any of the others
+row: Potassium and magnesium kept in range | Takes away an added trigger | Help much where both are normal already, as in her
+row: Opening the LAD | Removes the cause | Be done anywhere but in the catheter laboratory
+Only the last row ends the storm. For people with polymorphic VT or ventricular fibrillation during a STEMI, the American guideline on ventricular rhythms recommends an immediate look at the arteries and the opening of the closed one [va17]. The other rows keep her alive until that is done, and none of them may delay the way there. So the medicines of the next pages are given while she is being moved, and not instead of moving her.
+
+## Amiodarone or lidocaine | x:mol/nav15-3=A sodium gate, blocked
+Two medicines are named for a run that is still there after shocks, or that keeps coming back. The consensus statement on storms gives them in this order: amiodarone, 300 mg after the third shock and 150 mg after the fifth, or lidocaine, 100 mg and then 50 mg, where amiodarone is not at hand [storm24]. Each of her runs ended with one shock, so in her the same medicines have another task. They are to make the next run less likely on the way to the catheter laboratory.
+- <b>Amiodarone</b> blocks several kinds of ion gates at once. Heart cells then take longer to recover, so an early beat more often meets muscle that cannot fire yet, and no circle starts.
+- <b>Lidocaine</b> blocks the gate through which sodium rushes into a heart cell at the start of each beat. The picture shows this gate with a relative of lidocaine, flecainide, sitting in it. Lidocaine uses the same place.
+For her, three numbers decide how the two are used.
+num: 1 of 10 | people with polymorphic VT after a heart attack were helped by lidocaine | The series of 11 patients from the first chapter. Procainamide helped 1 of 6 and bretylium none of 5. Four whose rhythm had resisted these medicines became quiet with amiodarone, and two became quiet only after an emergency operation or balloon treatment of their arteries | pmvtmi91
+num: Under 2% | of people who got amiodarone through a vein developed torsades de pointes or new ventricular fibrillation, although a longer QT interval was frequent | The label asks for the QT interval to be watched during the infusion. Her normal starting value of 430 ms leaves room for it | amiolab25
+num: 1 to 1.5 mg/kg | is the first dose of lidocaine that the consensus gives for muscle that is acutely starved of blood | It adds two cautions. Given to every heart attack patient as a prevention, lidocaine changed neither deaths nor fibrillation. And it can weaken the squeeze, which matters in a pump like hers | storm24
+Two further points belong to the bedside.
+- <b>Her pressure.</b> The label of amiodarone names a fall in blood pressure as the most common unwanted effect of the infusion [amiolab25]. At 88/56 mmHg her pressure is measured every few minutes while it runs.
+- <b>Not both without a plan.</b> Amiodarone slows the breakdown of lidocaine, and seizures from a raised lidocaine level have been reported in people who got both [amiolab25]. A team that changes from one to the other says so aloud and adjusts the dose.
+
+## Shielding the heart from the alarm hormones | g8=Her sinus node
+The second chapter ended with a circle: runs raise the alarm hormones, and the hormones prepare the next run. Beta blockers cut this circle at the heart. The hormones act there through a docking place on the cells that is called the beta receptor. A beta blocker sits in this place and gives no order. The sinus node slows, the squeeze costs less oxygen, and less calcium enters the cells, so fewer early beats arise.
+For storms after a heart attack this is the treatment with the most striking numbers.
+num: 22% against 82% | died within a week: with a block of the alarm system, against the rhythm medicines of that time | 49 people with a storm soon after a heart attack. 27 got esmolol, propranolol or a numbing of the nerve knot that carries the alarm to the heart, and 6 of them died. 22 got the rhythm medicines of the protocol of the day, and 18 died. After a year 67% against 5% were alive. The study was small, so the true gap may be smaller. Its direction is what the advice of today rests on | storm00
+num: 27 of 30 against 16 of 30 | were free of runs after 24 hours with propranolol against metoprolol, each together with amiodarone | 60 people in a storm who carried an implanted defibrillator. Propranolol blocks both kinds of beta receptor, metoprolol mainly one. The doses were 160 mg and 200 mg over 24 hours, by mouth | prop18
+The consensus statement turns both studies into advice. For a storm within three months of a heart attack, esmolol or propranolol are to be preferred to lidocaine [storm24].
+Her pressure of 88/56 mmHg stands against this. A beta blocker also weakens the squeeze of the healthy muscle, and that squeeze is all that keeps her awake.
+num: 11 more in every 1,000 | people developed cardiogenic shock when metoprolol was given into a vein early in a heart attack | COMMIT, 45,852 patients in 1,250 hospitals. The medicine also prevented 5 fibrillations and 5 new heart attacks in every 1,000, so deaths were the same in both groups. The extra cases of shock came mainly on the first two days, and the benefits appeared more slowly | commit05
+num: About 9 minutes | is the half-life of esmolol in the blood | Its label describes a start with 500 micrograms per kilogram over one minute, then 50 micrograms per kilogram a minute, raised at intervals of at least 4 minutes up to 200. If the pressure falls, the effect is usually gone within 30 minutes after the drip is slowed or stopped. The label is written for fast rhythms from the atria. In a storm esmolol is used on the strength of the studies above | esmlab25
+So for her the question is which beta blocker, and when. A drip that can be turned off within minutes fits a pressure like hers better than a dose that lasts for hours, and it is raised in small steps with the pressure measured before each one. Once the artery is open and the pressure has recovered, the hesitation falls away. The picture shows what the medicine is meant to calm: a sinus node that drives the heart at full alarm.
+
+## Taking away pain and fear | x:mol/gabaa-2~sleep=The gate that calms nerve cells
+She wakes after each shock with pain in her chest, among people who work on her in a hurry, and she understands what is happening. Her alarm hormones answer to that as surely as to the falling pressure. So calming her is a treatment of the rhythm, and not only a kindness.
+- <b>For everybody in a storm.</b> The consensus statement advises mild to moderate sedation, with a medicine of the benzodiazepine group, for all patients with a storm whose rhythm keeps returning. It names two purposes: comfort, and a lower drive from the alarm system [storm24].
+- <b>For a storm that resists medicines.</b> Then the patient can be put into a deep sleep, with a tube in the windpipe and a breathing machine.
+The picture shows where such medicines act. Nerve cells carry a gate that lets chloride flow in when GABA, the calming messenger of the brain, docks on it. Chloride makes the cell harder to excite. Benzodiazepines make the gate open more readily, and the medicines for a deep sleep hold it open, as in the picture. Quieter nerve cells in the brain send fewer alarm signals to the heart.
+num: 47% of 116 | people whose storm had resisted rhythm medicines were free of it within 15 minutes of deep sedation and stayed free for 24 hours | A study that the consensus statement reports. Those who responded also left the hospital alive more often | storm24
+num: 12 of 15 | became completely free of runs within minutes to hours of deep sedation with a breathing machine | One heart center, 2010 to 2018. Of 46 awake patients with returning ventricular rhythms, 31 settled with the usual care. The other 15 were put to sleep, and in two more of them the runs became fewer | deepsed20
+Every sedative has a price that matters for her. It can lower the blood pressure and slow the breathing. With 88/56 mmHg she gets small doses, one at a time, from somebody who watches her breathing and can take it over.
+
+? Her rhythm is normal again after the third shock, at 116 a minute, and her pressure is 88/56 mmHg. The team wants to shield her heart from the alarm hormones on the way to the catheter laboratory. Which choice fits her best? | Beta blockers | x:ekg/stach-hide=Her rhythm after the third shock
++ Esmolol as a drip, raised in small steps || Esmolol has a half-life of about 9 minutes, and a fall in pressure is usually gone within 30 minutes after the drip is slowed or stopped [esmlab25]. For a storm soon after a heart attack the consensus prefers esmolol or propranolol to lidocaine [storm24].
+- Metoprolol, 15 mg into a vein, at once || In COMMIT, up to 15 mg of metoprolol into a vein early in a heart attack led to 11 more cases of cardiogenic shock in every 1,000 patients, mainly on the first two days [commit05]. With 88/56 mmHg she is close to that state already.
+- Propranolol, 160 mg as tablets, at once || In the study with propranolol, 160 mg was the dose for a whole day, and it was given to people with an implanted defibrillator [prop18]. A tablet that has been swallowed cannot be turned off when the pressure falls.
+- No beta blocker at any time, because she has diabetes || Diabetes does not rule a beta blocker out. The label of esmolol warns that the medicine can hide the signs of a low blood sugar, so her sugar is measured instead of guessed [esmlab25].
+
+? A 64-year-old man had a heart attack five days ago. Today ventricular tachycardia has been ended by a shock four times, and amiodarone and a beta blocker are running. He is awake, he trembles, and after each shock he asks whether he is dying. What should be added now? | Calming the storm | g3=A heart, cut across
++ A benzodiazepine in small doses || The consensus advises mild to moderate sedation with a benzodiazepine for all patients in a storm whose rhythm keeps returning [storm24]. Fear drives the alarm hormones, and they prepare the next run. His breathing is watched while the medicine acts.
+- A third rhythm medicine, on top of the two that are running || Every further rhythm medicine adds unwanted effects on pressure and on the QT interval. What drives his storm at this moment is his fear, and no rhythm medicine reaches it.
+- Epinephrine, to raise his blood pressure || Epinephrine is the alarm hormone itself. In a storm it belongs to a rhythm that is still there after shocks [storm24], and not to a man who is awake and has a pulse.
+- Nothing, because a calm voice is enough || A calm voice helps and is part of the care. But four shocks in one day are more than words can carry, and the consensus counts sedation as a treatment of the storm itself [storm24].
+
+## If the storm does not stop | x:dev/impella=A pump in the ventricle;x:dev/iabp=A balloon in the aorta
+Her storm ends when her artery is opened. Not every storm does. A team that knows the next steps loses no time if hers goes on in the catheter laboratory or comes back after it.
+- <b>Deep sleep with a breathing machine.</b> The numbers stood on the page on pain and fear.
+- <b>Numbing the nerve knot of the alarm.</b> The alarm signals reach the heart through a knot of nerves low in the neck, the stellate ganglion. A local anesthetic that is injected next to it interrupts them for a time. The two numbers below come from the largest study of this block, in which the needle was guided by landmarks of the neck or by ultrasound.
+- <b>Another rhythm medicine.</b> For polymorphic VT early after a heart attack that resists beta blockers and amiodarone, the consensus names quinidine, an old medicine in tablet form [storm24].
+- <b>Removing the spark.</b> Where the same early beat starts every run, its place of origin can be found and heated through a catheter, as in the four patients of the second chapter.
+- <b>A machine that carries the circulation.</b> The two pictures show a pump that lies across the aortic valve and moves blood from the left ventricle into the aorta, and a balloon in the aorta that is blown up each time the heart relaxes and so pushes blood toward the arteries of the heart. For a circulation that fails under a ventricular rhythm, the consensus calls a heart-lung machine at the bedside, which is known as ECMO, the most attractive of these, and it adds that firm evidence for all of them in storms is missing [storm24].
+num: 92% | of 131 people in a storm had at least half as many treated episodes in the 12 hours after a block of the stellate ganglion as in the 12 hours before | 19 centers and 184 blocks, in storms that had resisted the usual treatment. In at least half of the patients the episodes stopped completely in those 12 hours | star24
+num: 1 of 184 | blocks led to a major complication | The same study. A block wears off, so it bridges the time until the cause is treated | star24
+None of this was needed for her.
+
+## Mistakes that are made in a storm like hers | g2=Her ventricles during a run
+err: Pressing the sync button for her rhythm | The device waits for an R wave that it can trust, and her complexes change with every beat. No shock comes while she has no pulse | Sync off. The energy for defibrillation is chosen, and everybody is told that this shock is not synchronized
+err: Giving magnesium and waiting for it to work | Her QT interval and her magnesium are normal. In the study that introduced magnesium it helped none of 5 people with her kind of rhythm [mag88] | Magnesium belongs to the long QT interval. Her minutes belong to the way to the catheter laboratory
+err: Keeping her in the emergency room "until the rhythm is stable" | The rhythm cannot become stable while the LAD is closed. The guideline asks for the opening of the artery in exactly this situation [va17] | She is moved with the pads on, a defibrillator at her feet and one person who does nothing but watch the monitor
+err: Metoprolol into a vein as in an old heart attack protocol | Early metoprolol caused 11 more cases of cardiogenic shock in every 1,000 patients [commit05], and her pressure is 88/56 mmHg | A drip of a beta blocker that acts for minutes, in small steps, or a start after the artery is open
+err: Leaving her awake and frightened between the shocks | Fear raises the alarm hormones, and they trigger new runs [storm24] | Small doses of a sedative, a voice that explains each step, and her breathing watched
+err: Running lidocaine on top of amiodarone without a word | Amiodarone slows the breakdown of lidocaine, and seizures have been reported [amiolab25] | One of the two. A change is said aloud, and the dose is adjusted
+
+# The open artery
+## Every half hour until the artery is open counts | heart/mi-organ/2=A model: the wall behind the clot
+Starved heart muscle dies from the inner layer of the wall outward, over hours. What has died does not squeeze again. The picture is a model of a large heart attack from a clot in the LAD, and it carries numbers of its own. The wall behind the clot no longer moves. The share of its blood that the left ventricle pushes out with each beat, the ejection fraction (EF), has fallen to about 30%, and fluid begins to collect in the air sacs of the lungs. Her story gives no EF. The model shows what the team is trying to spare her.
+The time until the artery is open has been counted in two ways, and both were tied to survival.
+num: 1.075 | is the relative risk of dying within a year for every 30 minutes of delay | 1,791 people with a STEMI who were treated with a balloon, of whom 103 died within a year. Women and people with diabetes were among those who reached treatment later. She is both | delay04
+num: 3.0%, 4.3% and 8.4% | died in the hospital when the artery was opened 30, 90 and 180 minutes after arrival | 43,801 patients in a registry of American hospitals, 2005 to 2006. The curve had no step. Even between 90 and 60 minutes, 0.8% fewer died | doorballoon09
+num: 90 minutes | from the first medical contact to the opening of the artery is the goal of the American guideline for heart attacks | It allows 120 minutes where the patient first has to be taken to another hospital | acs25
+Her three runs fell into this time. Each one stopped the transport for a shock and for a check of pulse and pressure. This is the practical meaning of the two tracks from the first chapter. The person at the defibrillator deals with the run, and the stretcher moves again as soon as she has a pulse. A team that waits in the emergency room for a stable rhythm waits for something that the closed artery will not allow.
+
+## In the catheter laboratory | g6p=The balloon opens her LAD;g9p=Her numbers over time
+A thin tube, the catheter, is pushed from an artery at the wrist or the groin up to the heart, as the label in the first picture says. Contrast dye shows where the clot blocks the LAD. A wire as thin as a hair is passed through the clot, and a folded balloon follows on the wire. Blown up for some seconds, it presses clot and plaque against the wall. A tube of fine metal mesh, the stent, stays behind and keeps the artery open. The procedure is called percutaneous coronary intervention (PCI): the repair of a heart artery through the skin.
+The round inset of the picture shows a slice of the heart with the pale muscle that the LAD feeds. With the flow back, this muscle gets oxygen again. Its cells close their gates for potassium, the acid is washed away, and the sharp edge between sick and healthy cells fades. The ground for her runs is gone. The simulator notes it in one line: with the artery open, the storm stops.
+The corner of the first picture compares the worst moment of a run with her state after the procedure. The table compares the minutes after the third shock with the same state, and the second picture draws the change over time.
+table: Number | After the third shock | After the opening of the LAD
+row: Heart rate | 116 a minute | 88 a minute
+row: Blood pressure | 88/56 mmHg | 108/66 mmHg
+row: Cardiac index (CI) | 2.0 L/min/m² | 2.5 L/min/m², the lower limit of the usual range
+row: Mixed venous oxygen saturation (SvO2) | 55% | 65%, inside the usual 60 to 75%
+row: Oxygen saturation (SpO2) | 92% | 96%
+sum: Her mean arterial pressure (MAP) after the opening | (108 + 2 × 66) ÷ 3 = 80 mmHg | Up from 67 mmHg
+sum: The oxygen her tissues take out now | (96 − 65) ÷ 96 = 0.32, or 32% | Down from 40%. More blood arrives, so less has to be taken from each portion
+Her pulse has slowed by 28 beats a minute. A heart that pumps enough needs less alarm, and with less alarm it needs less oxygen. The circle of the second chapter now turns the other way.
+
+## A slow, wide rhythm at the moment the artery opens | x:ekg/aivr-still=Wide, regular and slow
+Minutes after blood returns to starved muscle, many monitors show a rhythm that frightens a team that has just lived through a storm: wide QRS complexes, one after the other. It is called accelerated idioventricular rhythm (AIVR). A spot in the reawakened muscle of a ventricle fires a little faster than the sinus node and leads for a while. The picture shows an example, with the place where each beat starts marked on the heart.
+It differs from her runs in every point that the third chapter checked.
+table: What you check | Her runs | AIVR
+row: Rate | 200 to 250 a minute | 50 to 110 a minute, in the case of this rhythm that the simulator holds
+row: Shape | New with every beat | The same with every beat
+row: Regularity | Irregular | Regular
+row: Pulse and pressure | None | Kept, as a rule
+row: What is done | A shock at once | Watching
+num: 42% | of 503 people showed AIVR while the artery was opened in a STEMI, or in the 90 minutes after | It was the most common rhythm of all, ahead of a slow sinus rhythm (28%) and short runs of VT (26%) | aivr09
+num: 8.6% against 6.5% | died over a median of 2.9 years, with and without AIVR | The difference may be chance. People with AIVR had larger heart attacks to begin with, so the rhythm marks a large area that gets blood again. It did not mark a worse outcome | aivr09
+So the answer to wide beats after the balloon is a look at the patient and a hand on the pulse. The simulator has a <a href="case.html?guide=heart:aivr" target="_blank" rel="noopener">case of its own on this rhythm</a>, and its card warns against treating it like VT.
+
+? A 57-year-old man had a STEMI, and the balloon opened his artery two minutes ago. Now the monitor shows wide QRS complexes that all look alike, regular, at 84 a minute. He is awake and answers, and his pressure is 104/64 mmHg. What is the best next step? | After the balloon | x:ekg/aivr-hide=His monitor now
++ Watch his pulse and pressure, and wait || Wide, regular beats of one shape at 84 a minute, in a man who is awake with a good pressure, are accelerated idioventricular rhythm. It appeared in 42% of people while the artery was opened or soon after, and it did not mark a worse outcome [aivr09].
+- Shock him at once, without the sync button || A shock without synchronization is for a rhythm without a pulse. He is awake and has a pressure of 104/64 mmHg, and a shock would be painful and could set off a truly dangerous rhythm.
+- Give amiodarone, 150 mg, to end the rhythm || This rhythm is too slow to be the VT that amiodarone is given for, and it carries his circulation well. The card of the simulator for this rhythm warns against treating it like VT.
+- Give magnesium, 2 g, because the beats are wide || Magnesium is the first medicine for runs with changing shapes and a long QT interval. His beats have one shape and an even pace, and nothing here needs to be ended.
+
+## The first two days on the monitor | x:ekg/multipvc-still=Early beats from two spots
+Runs like hers crowd into the first hours of a heart attack. A large study counted how many come later, and what a late run means.
+num: 90% | of the lasting ventricular rhythms came within 48 hours after the symptoms began | The study of 5,745 people with a STEMI from the first chapter | apex09
+num: 17.2% against 33.3% | died within 90 days when the rhythm came before the end of the catheter procedure, against after it | Without any such rhythm 3.6% died. Late runs were tied to ST segments that did not settle and to a poor flow in the opened artery | apex09
+Her runs were of the early kind, with the artery still closed. A run that comes after the artery has been opened asks a new question: is the artery really open? So the cardiologist is called for every such run, and not only for the third. Until the two days are over, she stays on a monitor, and four things are watched.
+- <b>Early beats.</b> The picture shows an example from the simulator, with early beats that start in two different spots. Single early beats are common after a heart attack. More of them from hour to hour, or short runs, are reported.
+- <b>The ST segments.</b> They should come down after the opening. A new rise, or new chest pain, can mean that the stent has closed.
+- <b>Potassium.</b> The consensus statement on storms asks for it to be brought to the upper part of the normal range [storm24].
+- <b>The QT interval,</b> as long as amiodarone runs.
+A beta blocker in tablet form is started when her pressure allows it. In the large trial of the fourth chapter, the fibrillations and the new heart attacks that metoprolol prevented showed only after the first two days, when the danger of shock from it had passed [commit05].
+
+## Her own tablet, lisinopril | x:mol/ace-3=Lisinopril at work
+She has taken lisinopril for her blood pressure. The picture shows what it does. A protein in the body named ACE makes angiotensin II, a messenger that tells the small arteries to tighten. Lisinopril sits in this protein and blocks it. The arteries relax, the pressure falls, and the heart pumps against less resistance.
+After a heart attack this is more than a treatment of the pressure. The label of lisinopril lists a second purpose: fewer deaths when it is given to people with a stable circulation within 24 hours of a heart attack [lislab25]. So the question for her is not whether she gets it again, but when, and at which dose. The label answers with three limits.
+num: Within 24 hours | of a heart attack lisinopril is begun in people whose circulation is stable | The usual start is 5 mg, then 5 mg after 24 hours and 10 mg a day from the third day | lislab25
+num: 100 to 120 mmHg | is the range of systolic pressure in which the first doses are halved to 2.5 mg | The label gives this for the first 3 days after the attack | lislab25
+num: Under 90 mmHg for more than 1 hour | is the systolic pressure at which lisinopril is taken away again | A pressure that low no longer feeds the heart muscle well, and a medicine that lowers it further does harm | lislab25
+After the third shock her systolic pressure was 88 mmHg. A dose at that moment would have been a mistake. After the opening of the LAD it is 108 mmHg, which falls into the range for the low dose, and her cardiologist decides on the day. One line of the label concerns her more than most patients: together with insulin, lisinopril can lower the blood sugar more than expected [lislab25].
+
+## Her sugar | x:mol/insr-2=Insulin on its receptor
+Her glucose was 288 mg/dL on arrival. Two things explain it. She has type 1 diabetes, and the alarm hormones tell the liver to release sugar and make the cells answer less to insulin. The picture shows insulin on its receptor. From there the order goes into the cell to open the doors for sugar.
+A high sugar during a heart attack is not harmless.
+num: 1.7 | is the relative risk of dying in the hospital for people with diabetes who arrive with a glucose above 180 to 198 mg/dL, against people with diabetes and a lower glucose | A review of 15 studies. The studies counted in mmol/L, and the limit was 10 to 11 mmol/L. Her 288 mg/dL are 16 mmol/L | hyperg00
+It does not follow that the sugar should be pushed down to normal. One trial tested exactly this.
+num: 27.5% against 24.9% | of adults in intensive care died within 90 days with a target of 81 to 108 mg/dL, against a target of 180 mg/dL or less | NICE-SUGAR, 6,104 patients. The stricter target cost lives | nice09
+num: 6.8% against 0.5% | had a severe low blood sugar of 40 mg/dL or less | The same trial. A low sugar releases the alarm hormones again, and they are what her heart has to be shielded from | nice09
+So her sugar is brought down with insulin through a vein, with frequent measurements, toward 180 mg/dL or less and not toward normal. Three points need extra care in her.
+- <b>Her body makes no insulin.</b> Insulin is therefore never stopped altogether, whatever the sugar reads. What becomes of her pump in the hospital is agreed with the diabetes team.
+- <b>A beta blocker hides the warning signs.</b> A racing heart and trembling are the alarm signals of a low sugar, and a beta blocker mutes them [esmlab25]. Her sugar is measured and never judged by how she looks.
+- <b>Lisinopril adds to the effect of insulin,</b> as the last page said.
+
+? Her glucose is 288 mg/dL when she reaches the intensive care unit after the opening of her artery. Which plan fits the evidence best? | Her sugar | g6=The arteries of her heart
++ Insulin through a vein, toward 180 mg/dL or less || In NICE-SUGAR a target of 180 mg/dL or less led to fewer deaths than a target of 81 to 108 mg/dL, 24.9% against 27.5%, and to far fewer severe low sugars [nice09]. Her sugar is measured often, because a beta blocker can hide the signs of a low value.
+- Insulin through a vein, toward 81 to 108 mg/dL || This was the stricter target in NICE-SUGAR. More patients died with it, and 6.8% had a severe low blood sugar against 0.5% [nice09]. A low sugar also sets the alarm hormones free again.
+- No insulin until she eats again || Her body makes no insulin of its own. Without any insulin her sugar keeps rising and her blood turns acid, whether she eats or not.
+- No measurements while her heart is the main problem || In people with diabetes a high glucose on arrival was tied to a relative risk of 1.7 of dying in the hospital [hyperg00]. A value that is not measured can be neither treated nor kept from falling too low.
+
+## Why no defibrillator is implanted this week | g5=Her heart from behind
+She will ask, or her family will: three times her heart had to be shocked, so should a small defibrillator not be put under her skin before she goes home? Such a device is called an implantable cardioverter-defibrillator (ICD). Three trials tested the idea of protecting people early after a heart attack, and their results explain the answer.
+num: 62 against 58 | people died with and without an ICD that was implanted 6 to 40 days after a heart attack | DINAMIT, 674 people with a weak left ventricle. The ICD prevented deaths from rhythms, 12 against 29. But 50 against 29 died of causes other than a rhythm | dinamit04
+num: 116 against 117 | died with and without an ICD that was implanted 5 to 31 days after the attack | IRIS, 898 people. Again fewer died suddenly with the device, 27 against 60, and more died of the heart in other ways, 68 against 39 | iris09
+num: 1.6% against 2.4% | died of a rhythm within 90 days with and without a defibrillator vest | VEST, 2,302 people with an ejection fraction of 35% or less. The difference may be chance. The vest was worn for a median of 18 hours a day, and only 12 of the 48 people who died in the vest group were wearing it at that moment | vest18
+The trials say two things that apply to her. A device ends rhythms, but early after a heart attack many people die in ways that no shock repairs. And all three studied people with a weak left ventricle, which nobody yet knows of her.
+Her own case adds a third point. Her runs came while the artery was closed and stopped when it was opened. The cause has been removed. What is left to find out is how much of her front wall has survived. An ultrasound of the heart measures her ejection fraction now, and again some weeks later, when it is clear how much of the muscle has recovered. The report on the wearable vest notes that implanted devices are held back until 40 to 90 days after a heart attack [vest18]. The decision belongs to that later date.
+
+## Mistakes after the artery is open | g8p=Her numbers after both steps
+err: Shocking a slow, wide, regular rhythm right after the balloon, or giving amiodarone for it | It is accelerated idioventricular rhythm, which 42% of patients show and which did not mark a worse outcome [aivr09] | Pulse and pressure are checked, and the rhythm is watched until the sinus node leads again
+err: Taking her off the monitor after one quiet night | 90% of the dangerous rhythms came within 48 hours, and the late ones carried the higher risk of death [apex09] | The monitor stays for the first two days at least, and every new run is reported to the cardiologist
+err: Driving her glucose down to normal | The strict target of 81 to 108 mg/dL cost lives and caused severe low sugars in 6.8% [nice09] | Insulin through a vein toward 180 mg/dL or less, with frequent measurements
+err: Giving her full home dose of lisinopril on the first evening | With a systolic pressure of 100 to 120 mmHg the label asks for 2.5 mg, and under 90 mmHg for more than an hour it takes the medicine away [lislab25] | The pressure is read before every dose, and the first doses are low
+err: Promising her an ICD "so that this can never happen again" | Early after a heart attack an ICD did not lower the number of deaths in two trials [dinamit04] [iris09] | She is told that the cause of her runs has been removed, and that her pump will be measured again in some weeks
+
+## What you hand over | x:ekg/pmvt-march=Her rhythm, to know it again
+The team that takes her over has not seen the runs. Six things have to reach it in words.
+- <b>The diagnosis in one sentence.</b> A STEMI of the front wall with an electrical storm of polymorphic VT, three runs, each ended by one shock of 200 J without synchronization.
+- <b>Why it was not torsades.</b> A QTc of 430 ms between the runs, a potassium of 4.2 mEq/L and a magnesium of 2.0 mg/dL. Nobody has to try magnesium a second time.
+- <b>What has been done.</b> The LAD was opened and holds a stent. Which rhythm medicines, beta blockers and sedatives she got, at which dose and at which time.
+- <b>Her numbers now.</b> 88 a minute, 108/66 mmHg, SpO2 96%, CI 2.5 L/min/m².
+- <b>What to expect.</b> Slow, wide, regular beats can be watched. Fast beats with changing shapes are shocked if she has no pulse, and they are a reason to call the cardiologist at once. The pads stay within reach.
+- <b>What is open.</b> Her sugar and her insulin, the first dose of lisinopril, the ultrasound of her heart, and a talk about smoking when she is ready for it.
+The picture shows her rhythm once more. Whoever takes her over should be able to name it within two seconds.
+
+# Remember
+## What to take with you | g1=Her clot, and her rhythm
+- <b>Polymorphic VT</b> is a fast rhythm from the ventricles with wide complexes that change their shape from beat to beat. Without a pulse it is shocked at once, with the sync button off.
+- <b>Three such episodes in 24 hours</b> are an electrical storm. The pads stay on, because the next run usually comes within the hour.
+- <b>The QT interval between the runs decides the name.</b> Normal, as her 430 ms, points to starved muscle. Long, over 500 ms, means torsades de pointes, and then magnesium comes first.
+- <b>A shock ends a run and prevents none.</b> Her storm had one cause, the closed LAD, and it ended when the artery was opened.
+- <b>The alarm hormones feed a storm.</b> A beta blocker that can be turned off quickly, and a sedative in small doses, treat the rhythm.
+- <b>Little is to be expected</b> from magnesium with a normal QT interval, and from lidocaine alone.
+- <b>After the opening,</b> a slow, wide, regular rhythm is watched, the monitor stays for two days, the sugar is brought toward 180 mg/dL or less, and the question of an ICD waits for a later measurement of her pump.
+
+? A 63-year-old man has had chest pain for three hours, and his EKG shows ST elevation over the front wall. In the emergency room he has two runs of wide beats that change their shape from beat to beat. Each time he has no pulse, and each run is ended by a shock. Between the runs his QTc is 440 ms and his potassium is 4.4 mEq/L. Which statement about him is right? | The whole case | x:ekg/pmvt-hide=A run like his
++ His runs will return until the artery is open || A normal QTc, a normal potassium and ST elevation point to heart muscle without blood as the ground of his runs. For polymorphic VT during a STEMI the guideline asks for an immediate opening of the artery [va17]. Shocks and medicines carry him there.
+- His runs are torsades de pointes, and magnesium will end them || Torsades de pointes needs a long QT interval, as a rule over 500 ms [qt10]. His measures 440 ms. In the study that introduced magnesium, it helped nobody whose QT interval was normal [mag88].
+- His next shock should be given with the sync button on || The device looks for an R wave that it can trust before it fires in sync mode. His complexes change with every beat, so the shock may never come while he lies without a pulse.
+- He should stay where he is until his rhythm has been quiet for an hour || His rhythm will not stay quiet while the artery is closed, and in more than half of the people with a storm the next episode comes within an hour [storm24]. Every 30 minutes of delay also raised the risk of dying within a year [delay04].
+
+=== heart:tdp | 38
+# A run that stays
+@patient
+
+## A danger that the hospital added | g1=Her heart in the run
+She came to the hospital with an infection of her lungs, and her heart was not the problem. Three days later it is her heart that threatens her life. To help her, two things have to be understood, and they are treated in two different ways.
+- <b>The run.</b> Her ventricles, the two large pumping chambers, race at about 230 beats a minute and move almost no blood. The rhythm is called torsades de pointes (TdP). The name was coined in 1966 and is French for "twisting of the points": the points of the wide beats on the EKG turn up, then down and up again, as if the line were wound around its own middle [qt10].
+- <b>The ground it grows on.</b> Torsades starts only in a heart that needs too long to recover after each beat. The EKG shows this recovery time as the QT interval, and hers has grown far too long during her stay.
+The picture shows her heart in the run. The sinus node, the heart's own pacemaker, carries the label "overridden": it still fires, but the ventricles no longer follow it. The label over the ventricles reads "chaotic signals".
+The order of the work follows from these two parts. The run comes first. She does not respond and no pulse can be felt, so this is a cardiac arrest, and the answer to it is a shock. But a shock only stops the run. The long recovery time is still there afterward, and the next run can begin within minutes. So the second half of the work is done on the ground: magnesium, potassium, a faster heart rate if it is needed, and the end of every medicine that slows the recovery.
+Her story is a hospital story, and the next numbers show how often its first half is found there.
+num: 24% | of the patients in six critical care units of one US hospital had a corrected QT interval over 500 ms at some time. The monitors measured the interval without a break for 2 months | A long QT interval is no rare finding in sick people. It was more likely in women, with medicines that lengthen the QT interval, with low potassium, low calcium and an underactive thyroid. She has all five | qticu12
+num: 1 of 16 | cardiac arrests in these units came from torsades de pointes | Torsades is the rare end of a common finding. So the finding is searched for every day, and nobody waits for the run | qticu12
+num: Nearly 3 times | the odds of dying in the hospital for patients with a QT interval over 500 ms (odds ratio 2.99, with a wide range from 1.1 to 8.1) | The number does not say that the interval itself killed them, because a long QT interval is also a mark of sicker patients. It says that such a patient deserves a closer look | qticu12
+num: 160 to 240 a minute | is the rate of torsades de pointes | Her 230 lies at the upper end. The same statement adds that torsades often ends by itself, and that in some people it breaks down into ventricular fibrillation and sudden death | qt10
+
+## Her numbers during the run | g7p=Her run in two leads;g2p=Her four chambers
+The first picture draws her run in two leads of the EKG and prints the numbers of the simulator under it. The second looks into her four chambers and adds the amount of blood that her heart pumps in a minute. The simulator prints more than any ward monitor shows. Several of these numbers can only be measured with a catheter in the lung artery, which the story does not give her. They are the simulator's way of showing what her circulation does in this minute.
+table: Number | Her value, and the usual range | What it tells you
+row: Rate of the ventricles | 230 a minute | Almost four beats in every second. A chamber fills between two beats, and a quarter of a second is too short for that
+row: Blood pressure | 40/20 mmHg | The story reads it from an arterial line, a thin tube in an artery that measures the pressure beat by beat. The next page shows why this pressure counts as no pulse
+row: Oxygen saturation (SpO2) | 85% | The finger clip needs a pulse wave to measure, and hers is very weak. The number is uncertain, and it is not what the team treats
+row: Cardiac output (CO) | 1.1 L/min. The picture gives 4 to 8 L/min as normal | The amount of blood that her heart moves in one minute
+row: Cardiac index (CI) | 0.6 L/min/m². Usual: 2.5 to 4 L/min/m² | The cardiac output divided by her body surface, so that small and large people can be compared
+row: Central venous pressure (CVP) | 6 mmHg | The pressure in the large veins in front of the right heart. Hers is not raised, so blood does not dam up there
+row: Pulmonary artery occlusion pressure (PAOP) | 10 mmHg | The filling pressure of the left heart, read through a catheter in the lung artery. It is not raised either
+row: Systemic vascular resistance (SVR) | 1500 dyn·s/cm⁵. Usual: 800 to 1200 dyn·s/cm⁵ | How tightly her small arteries are closed. Her body has closed them as far as it can, to hold up what pressure is left
+row: Mixed venous oxygen saturation (SvO2) | 20%. Usual: 60 to 75% | The share of oxygen that is still on the red blood pigment when the blood comes back to the heart. Her tissues take nearly everything out of the little blood that reaches them
+sum: What is left of her blood flow | 0.6 ÷ 2.5 = 0.24, about a quarter | Her cardiac index, set against the lowest usual value
+sum: Her body surface, as the simulator assumes it | 1.1 ÷ 0.6 = 1.8 m² | The CO divided by the CI. It shows how the two numbers belong together
+Two of the rows separate her from a person whose heart muscle has failed. In a worn-out pump the blood waits in front of the chambers, and the CVP and the PAOP rise. Hers are low. Her muscle is sound. It is a pump that gets no time to fill, and it will work again in the second in which the rhythm is normal.
+
+## A pressure of 40/20 mmHg counts as no pulse | x:ekg/tdp-pulse=A run like this, with its pressure
+The picture comes from the EKG section of the simulator and shows a run like hers together with the pressure in the arteries, the red line at the bottom. The example prints a pressure of its own, close to 50/35 mmHg, and this number changes a little while the strip runs. Her arterial line reads 40/20 mmHg. In both, the red line hardly moves while the EKG above it swings wildly. The heart is electrically busy, and almost nothing of it arrives in the arteries.
+Her story adds that the trace of the arterial line is chaotic. A normal trace climbs steeply with every beat and falls slowly. Hers shows small, uneven bumps, because each beat throws out a different, tiny amount of blood.
+Two sums show why the team treats her as a person without a pulse, although the line still shows a number.
+sum: Her pulse pressure | 40 − 20 = 20 mmHg | This is the height of the wave that fingers would have to feel. At so low a level it cannot be felt at the neck
+sum: Her mean arterial pressure (MAP) | 20 + (40 − 20) ÷ 3 = 27 mmHg | The MAP is the average pressure over one whole beat, and it is what pushes blood through the brain. Usual: 70 to 100 mmHg
+The remark of the simulator on her case draws the conclusion: no pulse that can be felt, or a blood pressure too low to supply the brain, is treated as no pulse at all. Her brain confirms it. She does not respond, because a brain without flow stops working within seconds.
+Her breathing fits the same picture. She only gasps now and then. These gasps come from the deepest part of the brain, which gives up last, and they move little air. They are a sign of cardiac arrest and must not be taken for breathing [arrestalg25].
+warn: A number on the arterial line is not a pulse. A person who does not respond and has a mean arterial pressure (MAP) of 27 mmHg is in cardiac arrest, whatever the EKG looks like.
+
+## Where the little blood goes | g6p=Her body in the run
+The picture reads from left to right. On the left stands a medicine bottle with the label "Four drugs that stretch QT". These are the four that the hospital gave her. Her own antidepressant is a fifth, and the page after this one lists them all. In the middle beats her heart, at 230 a minute and with a low flow. On the right are the four places that feel it.
+- <b>The arteries tighten.</b> Sensors in the large arteries notice the fall in pressure, and nerves close the small arteries everywhere. This is the SVR of 1500 from the page before. A tighter system holds more pressure with less blood.
+- <b>The brain comes first.</b> The body sends what is left to the brain and to the heart itself. Even so a mean arterial pressure (MAP) of 27 mmHg is far too little, and she has lost consciousness.
+- <b>The skin waits.</b> It gets almost nothing, turns pale and cold, and a pressed fingertip takes long to turn pink again.
+- <b>The kidneys wait too.</b> They stop making urine and hold water back, as if she had lost blood.
+All four are emergency measures for minutes. None of them repairs anything. They only shift a flow that is a quarter of the usual, and the SvO2 of 20% shows how little reaches the tissues in spite of them. What helps her is the end of the run.
+
+## What three days added, one by one | g1p=The hospital added four medicines
+The picture repeats the bottle with the four medicines. Two of the three chips under it state what the next chapters work through: torsades is set off by late sparks in a heart with a long QT interval, and a run without a pulse is shocked first and gets magnesium after that. This page collects what her story holds, because none of these things would have caused her run alone.
+table: What | Since when, and what for | What it does to her heart
+row: Citalopram, 40 mg a day | For a long time, against depression | It lengthens the QT interval, and more so at higher doses [citlab26]
+row: Furosemide | At home, against swollen ankles | It drives salt and water into the urine, and potassium and magnesium leave with them [furlab26]
+row: Azithromycin and levofloxacin | In the hospital, against the pneumonia | Two antibiotics from different families. The label of each warns of a longer QT interval and of torsades [azilab26]
+row: Ondansetron | In the hospital, against nausea | It lengthens the QT interval, and more so at higher doses [ondlab26]
+row: Haloperidol into a vein | Last night, when she was confused | The label warns that giving it into a vein carries a higher risk of a long QT interval and of torsades [hallab26]
+row: Little food, and diarrhea | Since admission | Less potassium and magnesium come in, and more are lost through the bowel [storm24]
+Two older diagnoses belong on the list as well. An underactive thyroid is named in the label of haloperidol among the conditions that lengthen the QT interval. Alcohol use disorder goes with a low magnesium, because alcohol makes the kidneys lose it [magbag26].
+The table explains the layout of her treatment. A single cause can be removed in one step. Hers fill six rows, and each row needs a decision of its own. The last chapter makes these decisions one by one.
+
+## Her blood and her EKG before the run | g3=Her heart, minutes before
+The blood was drawn before the run, and two EKGs with twelve leads exist, one from the day of admission and one from this morning.
+table: Value | Hers, and the usual range | What it means for her rhythm
+row: Potassium | 3.1 mEq/L. Usual: 3.5 to 5.0 mEq/L | Heart cells need potassium outside the cell to recover in time after a beat. The next chapter shows why too little of it slows them
+row: Magnesium | 1.3 mg/dL. Usual: 1.7 to 2.2 mg/dL | Low magnesium goes with a long QT interval, with early beats and with torsades [storm24]. It also makes the kidneys lose potassium
+row: Ionized calcium | 4.1 mg/dL. Usual: about 4.6 to 5.3 mg/dL | The free, active share of the calcium in her blood. Low calcium lengthens the QT interval as well, although it has only rarely been linked to torsades [qt10]
+row: Corrected QT interval (QTc) on admission | 470 ms | The QT interval, corrected for the heart rate. Even then it lay close to the upper limit for a woman
+row: QTc this morning | 590 ms | Far beyond 500 ms, the value from which the QT interval is called highly abnormal
+sum: The rise of her QTc in three days | 590 − 470 = 120 ms | Twice the rise of 60 ms that calls for action by itself [qt10]
+sum: Her magnesium in the unit of the medicine labels | 1.3 ÷ 1.2 = 1.1 mEq/L | The label of magnesium sulfate names 1.5 to 2.5 mEq/L as normal [maglab26]. For magnesium, 1 mEq/L is about 1.2 mg/dL
+Three of the four values were known hours before the run, and each of them was a reason to act. The chapter on warning signs comes back to this.
+
+? Her arterial line shows 40/20 mmHg while the monitor draws 230 beats a minute. Which finding tells the team to treat her as a cardiac arrest? | No pulse | g7=Her heart in the run
++ No response, and no pulse that can be felt || A pressure of 40/20 mmHg gives a mean of 27 mmHg, far too little for the brain, and her unconsciousness proves it. A person who does not respond and has no pulse that can be felt is in cardiac arrest, even when a line still shows a number.
+- The monitor counts 230 beats in a minute || A rate alone decides nothing. Some people keep a pulse and stay awake for a while in a fast rhythm, and they are treated differently. The question is what the rate does to her circulation.
+- The finger clip shows a saturation of 85% || The clip needs a pulse wave to measure, and without one its number cannot be trusted. A low saturation is also found in many people whose heart pumps well, as in her pneumonia on the days before.
+- Her potassium was 3.1 mEq/L before the run || The low potassium helps to explain why the run began, and it will be replaced. It says nothing about whether blood is flowing at this moment.
+
+# Slow recharge
+## Every beat ends with a recharge | x:ekg/sbrady-still=A slow sinus rhythm (example)
+A heart muscle cell works like a battery that is emptied and filled with every beat. At rest it is charged. When the signal of a beat arrives, charged particles rush in, the cell fires, and it squeezes. Then it has to charge up again before it can fire a second time. For this, potassium leaves the cell through narrow gates in its wall.
+The picture shows an example of a slow, healthy sinus rhythm. The simulator marks two parts of each beat. The tall, narrow QRS complex is the firing of the ventricles. The low, round T wave after it is their recharge. The stretch from the start of the QRS complex to the end of the T wave is the QT interval. It tells how long the ventricles need to fire and to be ready again [qt10].
+- <b>Several kinds of gates share the recharge.</b> If one kind works badly, the others can cover for it. The statement on torsades in hospitals calls this the reserve of the heart. A person can lose part of it for years and notice nothing.
+- <b>The reserve is not the same in everybody.</b> Women have a longer QT interval than men, and they made up 70% of 332 reported cases of torsades under heart medicines [womentdp93].
+- <b>One kind of gate is the weak point.</b> It carries a current that is abbreviated IKr. Most medicines that lengthen the QT interval do so by blocking this one gate.
+The example in the picture beats at about 42 a minute, and her rhythm before the run was a sinus rhythm of 56 a minute. At either rate a normal T wave ends long before the next beat begins. In her it did not, and the next three pages show what stretched it.
+
+## Five medicines narrow the same gate | x:mol/ap-7=The recharge gate, blocked
+The picture shows three gates in the wall of a heart cell, each with its label: an orange one for sodium, a blue one for calcium and a violet one for potassium. Potassium leaves the cell through the violet gate, and this is the recharge. The label calls this gate hERG, after the gene that holds its building plan, and the label above it says what matters for her: the medicines that lengthen the QT interval bind here. The picture was drawn for heart medicines that block a gate on purpose. It names flecainide at the sodium gate and verapamil at the calcium gate, and its caption names amiodarone, which works above all on the violet one. Her five medicines were given for her mood, her nausea, her confusion and her lungs. None of them was meant for the heart. But each of them also fits into the violet gate, as an unwanted effect.
+With fewer open gates, potassium leaves more slowly, the cell stays charged the wrong way for longer, and the T wave ends later. The labels put numbers on this for two of her medicines.
+num: 12.6 ms | is the rise of the QTc that the label predicts for citalopram at 40 mg a day, her dose. At 20 mg it measured 8.5 ms in 119 healthy people, and at 60 mg 18.5 ms | The effect grows with the dose. So a lower dose is one way to give some of the reserve back | citlab26
+num: 5.6 ms | is the rise of the QTc after 8 mg of ondansetron into a vein in 58 healthy people. After 32 mg it was 19.5 ms | Again the dose decides. The label limits a single dose into a vein to 16 mg for this reason | ondlab26
+num: 54 | reports of torsades de pointes after haloperidol into a vein were found in a review of the literature and of the reports to the US drug agency. 68 of all 70 patients in the review (97%) had other risk factors as well, most often a second medicine that disturbs the rhythm | Haloperidol alone rarely does it. It does it in people like her, who already carry several reasons | halotdp10
+num: 47 | more deaths from heart causes for every 1 million courses of azithromycin than with amoxicillin, in a study of 347,795 prescriptions. In the tenth of people with the highest heart risk it was 245 | The risk of one course is small. It was not clearly different for levofloxacin, her second antibiotic | azi12
+Each of these numbers is small, and that is the trap. A rise of 6 or 13 ms worries nobody. But the effects add up in one and the same gate, and the statement on torsades in hospitals says plainly that the risk rises clearly when more than one such medicine is given at the same time [qt10]. Her QTc did not rise by 13 ms. It rose by 120.
+
+## Low potassium and magnesium tighten the block | x:mol/nkcc-3=Where furosemide works
+Her medicines explain only part of the 120 ms. The rest comes from two salts that she has lost.
+The picture shows where the loss begins. In the loop of each kidney tube a pump carries salt back from the urine into the body. Furosemide blocks this pump, like its sister bumetanide in the picture. The salt stays in the urine and pulls water with it, which is the wanted effect on her ankles. Potassium and magnesium go the same way. The label of furosemide warns of low potassium, low magnesium and low calcium, above all in people who eat poorly [furlab26]. She has eaten little for three days and has lost more through diarrhea.
+- <b>Low potassium makes the medicines stick better.</b> This sounds wrong at first, because potassium leaves the cell during the recharge. But the gate needs potassium on its outer side to work well, and a medicine blocks it more strongly when there is little. In cells in a dish, far less of the test medicine dofetilide was needed to block half of the current when the potassium outside was 1 mmol/L than when it was 8 mmol/L [kikr96].
+- <b>Low magnesium keeps the potassium low.</b> Inside the cells of the kidney, magnesium plugs the channels through which potassium escapes into the urine. With too little magnesium these channels stand open, and potassium runs out however much is given [mgk07].
+- <b>Low calcium adds a little.</b> It lengthens the flat stretch of the EKG between the QRS complex and the T wave. A lack of magnesium is among its causes [storm24].
+sum: How much stronger the block was at low potassium | 79 ÷ 2.7 = 29 times | The amount of dofetilide for a half block: 79 nmol/L at a potassium of 8 mmol/L, 2.7 nmol/L at 1 mmol/L
+So her potassium of 3.1 mEq/L did more than slow her cells a little. It made each of her five medicines a stronger blocker than it had been on the day she came in.
+
+## The QT interval grows by 120 ms | g3p=Her QT: gray before, black now
+The picture lays two beats of one chest lead over each other. The gray line is her beat before, and the black line is her beat now. The QRS complex has not changed. The T wave has moved far to the right and has grown broad, and the label says it: the T wave ends late.
+The chips under the picture give three intervals of this beat.
+- <b>PR interval, 160 ms.</b> The time from the atria to the ventricles. It is normal.
+- <b>QRS complex, 90 ms.</b> The time in which the ventricles fire. It is normal too. Her wiring conducts well.
+- <b>QT interval, 580 ms.</b> The number counts up from 400 while the picture plays, and it stops at 580. The picture gives about 400 ms as normal. This is the measured interval, not yet corrected for her heart rate. The next chapter shows how 580 ms and the 590 ms of her chart belong together.
+Only the recharge is slow. And it is not equally slow everywhere. Some layers of the heart wall have more of the blocked gates than others and recover later. For a moment at the end of each beat, recovered muscle lies next to muscle that is still busy. Her telemetry showed the sign of this: giant waves in which the T wave runs into a second wave after it, the U wave. The statement counts such distorted T and U waves among the strong warning signs of torsades [qt10].
+A long QT interval hurts nobody as long as nothing disturbs it. People live with one for years. The danger lies in what a single early beat can do with it.
+
+## After a pause, a late spark fires | g4p=A pause, then the early beat
+A cell that stays charged the wrong way for too long becomes unstable. Shortly before its recharge is complete, it can fire a second time by itself. This is called an early afterdepolarization, a second, late spark inside a beat that has not ended. If it is strong enough, it sets off the neighbors, and an early beat of the ventricles runs through the heart. On the EKG it is a premature ventricular contraction (PVC).
+The picture shows the pattern that her telemetry recorded, and the diagram under the strip follows each signal from the atria through the AV node to the ventricles.
+- <b>Short.</b> An early beat comes soon after a normal one.
+- <b>Long.</b> The heart waits after it, longer than between two normal beats. The beat that ends this pause has an even longer QT interval and a giant T wave, because the recharge takes longest after a long wait.
+- <b>Short.</b> On this giant T wave the next late spark fires. The second early beat lands in the one moment in which part of the muscle is ready and part is not.
+The statement on torsades in hospitals describes exactly this start: a first early beat, a pause, and a second early beat near the peak of the distorted T wave [qt10].
+Her slow sinus rhythm of 56 a minute belongs to the cause. A slow heart leaves long gaps, and every gap lengthens the recharge of the next beat. This is why torsades of this kind is called pause-dependent, and why a faster heart rate will be one of her treatments.
+
+## The wave turns, and the points twist | x:ekg/tdp-heart=The source keeps moving
+The second early beat cannot spread evenly. On one side it meets muscle that has recovered, and on the other it meets muscle that is still recharging and cannot answer. So the wave runs around the busy region, finds it ready a moment later, enters it from behind, and has become a circle.
+In a heart with a scar such a circle stays in one place, and every beat looks like the one before. Her heart has no scar. The regions that recover late shift from beat to beat, and the turning wave wanders with them. The label in the picture says it: the source keeps moving.
+- <b>Why the points twist.</b> An EKG lead draws a beat upward when the wave runs toward it and downward when the wave runs away. As the turning wave changes its path, the same lead sees it come and go. The points grow, shrink to almost nothing and grow again on the other side of the line. In an experiment the points turned over at the moments when the one turning wave split into two, one in each ventricle.
+- <b>Why no blood moves.</b> At 230 beats a minute the chambers have no time to fill, and the muscle does not squeeze as one.
+- <b>How it ends.</b> Often the wave runs into muscle that is busy everywhere and dies. Her earlier runs ended this way within seconds. Or the wave splits into many small ones, and the rhythm becomes ventricular fibrillation (VF), which never ends by itself [qt10].
+This run has done neither. It goes on, and she has no pulse.
+
+>> Put the way from her medicine list to the twisting run in the right order | How it happens | g2=Her heart, cut open
+
+? Before her run the monitor showed a slow sinus rhythm of 56 a minute. Why does a slow heart rate make torsades more likely in a person with a long QT interval? | Pauses | x:ekg/tdp-hide=A run like hers
++ Long gaps lengthen the recharge of the next beat || The recharge takes longest after a long wait. The beat after a pause has the longest QT interval and the largest late sparks, and the first beat of torsades typically falls on it. This is also why a faster heart rate protects her.
+- A slow heart is short of oxygen and becomes irritable || A lack of oxygen can cause dangerous rhythms, but it does so with a normal QT interval and through a blocked artery. At 56 beats a minute her heart muscle was supplied well, and its recharge was the problem.
+- The sinus node is too weak to suppress early beats || Early beats of the ventricles do not need a weak sinus node. They arise in the ventricles themselves, from cells that fire a second time late in their own beat.
+- At a slow rate her medicines pile up in the blood || The amount of a medicine in her blood depends on the dose and on her liver and kidneys, and the heart rate does not change it. What changes with the rate is the length of each recharge.
+
+# Warning signs
+## What the monitor showed before the run, and why | g4=Her heart before the run
+find: The QTc of this morning | 590 ms, against 470 ms on the day she came | It is the single most important number of her case. A QTc over 500 ms goes with two to three times the risk of torsades, and no value exists from which a run is certain [qt10]. So every reading over 500 ms is a reason to act, and none below it is a promise
+find: The shape of the T wave | Giant, broad waves in which the T wave and the U wave after it run together | The statement on torsades in hospitals counts a distorted T and U wave among the strongest warning signs, above all in the beat that follows a pause. It shows that different parts of the heart wall recover at very different times
+find: The heart rate | A sinus rhythm of 56 a minute | A slow rhythm is not harmless in a person with a long QT interval. Every long gap lengthens the recovery of the next beat
+find: Early beats | Single early beats from the ventricles, each followed by a pause | In a healthy heart they mean little. In hers each one is a late spark that was strong enough to spread, and each pause prepares the next one
+find: The way a run begins | An early beat, a pause, and a second early beat on the giant T wave of the beat after the pause | This short-long-short pattern is the signature of torsades. A run of fast beats that starts from a long QT interval in this way has only one name
+find: Short runs | Several runs of a fast, twisting rhythm that stopped by themselves | Each of them was the full rhythm. That they ended is luck and no reassurance, because the next one can last, or can break down into ventricular fibrillation
+find: Potassium, magnesium and calcium | 3.1 mEq/L, 1.3 mg/dL and 4.1 mg/dL (ionized), all three low | Each low value lengthens the recovery of the heart cells. Two of them can be replaced through a vein within the hour
+find: The medicine list | Five medicines that lengthen the QT interval, two of them started within the last days and one given last night into a vein | The risk rises clearly with more than one such medicine at a time. The list is the part of her risk that people have made, and people can take it back
+
+## Short, long, short, in numbers | x:ekg/pvc-meas=An early beat and its pause (example)
+The picture comes from the EKG section of the simulator. It shows a healthy sinus rhythm with single early beats from the ventricles, each marked "PVC". Under the strip the simulator prints the time from every beat to the next, in seconds. The strip keeps running, so the numbers on your screen can differ by a few hundredths from the ones here.
+- <b>Between two normal beats:</b> about 0.75 seconds.
+- <b>Before the early beat:</b> about 0.48 seconds. This is the first "short".
+- <b>After the early beat:</b> about 1.0 second. This is the "long".
+The long gap has a simple cause. The sinus node knows nothing of the early beat and fires on time. Its signal arrives while the ventricles are still busy with the early beat, and it is lost. The ventricles have to wait for the signal after that.
+sum: The pause against a normal gap in the example | 1.01 ÷ 0.75 = 1.3 times | A third longer than usual, and the recovery of the next beat is longer too
+sum: Her own normal gap at 56 beats a minute | 60 ÷ 56 = 1.07 seconds | Her everyday gap is already as long as the pause in the example. After one of her early beats the wait is longer still
+In the example nothing follows, because that heart recovers on time whatever the gap. In her heart the beat after the pause carries the giant T wave, and the second "short" is the early beat that falls on it.
+tip: Tap one of the beats marked "PVC" in the picture. The heart replays it slowly, and you can see that it starts in the ventricle and not at the sinus node.
+
+## Measuring a QT interval yourself | x:ekg/sbrady-cal=Calipers for the QT (example)
+The machine prints a QT interval on every EKG, and on a clean tracing its number is good. On a tracing like hers, with T and U waves that run together, the machine is often wrong, and the interval is measured by hand. The statement on torsades in hospitals describes how [qt10].
+- <b>Choose the lead.</b> Take a lead in which the T wave is at least 2 mm tall and has a clear end. Which lead this is differs from person to person.
+- <b>Find the start.</b> The interval begins where the QRS complex leaves the baseline.
+- <b>Find the end.</b> It ends where the T wave is back on the baseline. If the end is blurred, lay a ruler along the steepest part of the falling side of the T wave. The point where this line crosses the baseline counts as the end.
+- <b>Stay with one lead.</b> The interval is not the same in all twelve leads. So the same lead is used every time in one patient, and its name is written next to the number.
+- <b>Look at the QRS complex.</b> A QRS complex that has become wide lengthens the QT interval without any change in the recovery. Hers is narrow, at 90 ms, so all of her extra time lies in the recovery.
+The picture shows calipers on an example of a slow sinus rhythm. Tap "QT" in the row "Put the calipers on", and the two yellow lines jump to the start of a QRS complex and to the end of its T wave. The time between them appears on the strip. Then compare it with her 580 ms.
+sum: Her QT interval in small boxes of the EKG paper | 580 ÷ 40 = 14.5 small boxes | One small box is 40 ms, or 0.04 seconds, and one large box is five of them. Her QT interval covers almost three large boxes
+how: On her own tracing the ruler method is the one to use. Her T wave runs into the U wave, and where one ends and the other begins cannot be seen. The line along the steepest fall gives the same end point to everybody who measures.
+
+## From 580 ms on the strip to 590 ms in her chart | x:ekg/sbrady-meas=The time from beat to beat (example)
+A measured QT interval cannot be judged alone, because it changes with the heart rate. A fast heart recovers faster after each beat, and a slow heart takes its time. To compare two people, or one person on two days, the measured interval is converted to the value it would have at exactly 60 beats a minute. The result is the corrected QT interval, the QTc.
+The usual formula is named after Bazett. It divides the measured QT interval by the square root of the time from one beat to the next, in seconds [qt10]. The picture shows where this time is read: on a measured strip, the simulator prints it between every two beats. The example beats very slowly, with about 1.45 seconds between beats.
+The simulator draws her QT interval as 580 ms, and her chart gives a QTc of 590 ms for this morning. The story does not say at which heart rate the EKG of this morning was recorded. The first sum shows the rate at which the two numbers fit together.
+sum: At 62 beats a minute | 60 ÷ 62 = 0.968 seconds, √0.968 = 0.984, and 580 ÷ 0.984 = 589 ms | At this rate a QT interval of 580 ms gives the QTc of her chart, which rounds it to 590 ms
+sum: At 56 beats a minute | 60 ÷ 56 = 1.071 seconds, √1.071 = 1.035, and 580 ÷ 1.035 = 560 ms | The same 580 ms at the slower rate of her telemetry. The formula now subtracts, because the heart is slower than 60
+Both results lie far above every limit, so nothing changes for her. But the sums show why a QTc is always read together with the heart rate at which it was taken.
+num: 470 and 480 ms | are the QTc values that only one healthy man and one healthy woman in a hundred exceed | From here on the interval counts as too long. Her 470 ms on admission lay just inside this limit | qt10
+num: Over 500 ms | is called highly abnormal in both sexes | It is the line at which the statement asks for action, whatever the cause | qt10
+num: Over 85 a minute | the Bazett formula overstates the interval | Sick people in a hospital often have a fast heart. A high QTc at a rate of 110 is checked by hand, and with a second formula, before anybody is alarmed | qt10
+
+## Her risk could be counted on the first day | g6=Inside her heart
+In 2013 a group in one US hospital built a score that predicts which patients will develop a long QT interval during their stay. They followed 900 patients in a row on their cardiac care units and tested the result on 300 more [qtscore13]. The score needs nothing but the chart.
+table: Risk factor, with its points | On the day she came | This morning
+row: Age of 68 years or more (1 point) | 0: she is 61 | 0
+row: Woman (1 point) | 1 | 1
+row: A loop diuretic such as furosemide (1 point) | 1 | 1
+row: Potassium of 3.5 mEq/L or less (2 points) | The story does not give the value | 2: it is 3.1 mEq/L
+row: QTc on admission of 450 ms or more (2 points) | 2: it was 470 ms | 2
+row: Heart attack (2 points), sepsis or heart failure (3 points each) | 0: the story names none of them | 0
+row: One medicine that lengthens the QT interval (3 points) | 3: citalopram | 3
+row: Two or more such medicines (3 more points) | 0 | 3
+sum: Her score on the day she came | 1 + 1 + 2 + 3 = 7 points | Moderate risk, the group from 7 to 10 points
+sum: Her score this morning | 1 + 1 + 2 + 2 + 3 + 3 = 12 points | High risk, the group from 11 points up. The highest possible score is 21
+num: 15%, 37% and 73% | of the patients with a low, a moderate and a high score developed a long QT interval in the test group | A long interval meant a QTc over 500 ms or a rise of more than 60 ms. Three of four people with a score like hers of this morning reached it | qtscore13
+The score was built on cardiac care units, and she lies on a medical ward, so its percentages cannot simply be moved to her. Its use lies elsewhere. On the day she came, with 7 points and before any hospital medicine, the score already said: check her potassium and magnesium, repeat the EKG after every new medicine of this kind, and choose another medicine where one exists.
+
+## What you check during the run, and why | x:ekg/tdp-still=A run like hers;x:leads/tdp-II-V1=Her run in twelve leads
+find: Response | She does not react to her name or to a firm touch | A brain without blood flow switches off within seconds. This finding and the next one decide what is done, and the EKG only names the rhythm
+find: Pulse and arterial line | No pulse at the neck. The line reads 40/20 mmHg with a chaotic trace | A mean arterial pressure (MAP) of 27 mmHg cannot supply the brain. She is treated as a person without a pulse
+find: Breathing | Single gasps | Gasps are not breathing. They belong to the first minutes of a cardiac arrest
+find: Shape of the beats | Wide, and the points turn slowly from up to down and back while their height grows and shrinks | The wave that drives the ventricles keeps changing its path. This twisting gives the rhythm its name
+find: Rate | About 230 a minute | Torsades runs at 160 to 240 a minute [qt10]. Ventricular fibrillation is faster and has no beats that could be counted
+find: P waves and T waves | Neither can be found | The beats follow each other so closely that every recovery runs into the next firing. So the QT interval cannot be measured during a run. It is taken from the beats before it
+find: The other leads | The picture of the twelve leads shows the twisting in every lead | A shaking cable disturbs one or two leads. A rhythm that all twelve leads show comes from the heart
+find: The pads | Already on her chest | Somebody saw the short runs and prepared for this moment. The shock can follow within seconds
+
+## Her run, measured | x:ekg/tdp-meas=Her run, measured;x:ekg/tdp-cal=With calipers
+The first picture is a run like hers from the EKG section of the simulator. Under the strip the simulator prints the time from each point to the next, in seconds. The strip keeps running, so your numbers can differ a little.
+- <b>The gaps are short and uneven.</b> They lie between about 0.22 and 0.30 seconds. A turning wave that changes its path has no fixed lap time.
+- <b>The height comes and goes.</b> Over some ten beats the points shrink to almost nothing and grow again on the other side of the line. The narrow places are where the twist turns over.
+- <b>The chips above the strip name the rest.</b> The run starts with a late spark, no P wave stands in front of the beats, the signal does not come down through the AV node, and no clear T wave is left.
+sum: Her rate from a middle gap | 60 ÷ 0.26 = 231 a minute | The simulator gives her run as 230 a minute
+sum: The slowest and the fastest stretch | 60 ÷ 0.30 = 200 and 60 ÷ 0.22 = 273 a minute | From one beat to the next the rate swings by a third
+In the second picture you can set the calipers yourself. Tap "R to R" and move the two yellow lines from one point to the next, first in a stretch with tall points and then in a narrow place. The time between the lines appears on the strip.
+The narrow places matter for the treatment. A defibrillator in sync mode looks for a tall point in every beat, and in these stretches it finds none.
+
+## The twin with the normal QT, and a false alarm | x:ekg/pmvt-still=Changing shapes, normal QT;x:ekg/artifact-still=A shaking cable
+Two strips are taken for torsades again and again. One of them is just as dangerous and needs other medicines. The other is harmless.
+- <b>The twin.</b> The first picture shows polymorphic ventricular tachycardia (VT), a fast rhythm from the ventricles whose beats change their shape. During a run it can look exactly like hers. The difference lies in the beats before the run: the QT interval is normal, and the run starts without a pause. Its usual cause is heart muscle that gets no blood, for example behind a clot in a heart artery. The run is shocked in the same way. But what follows is different: the artery is opened, and magnesium does little. In the first study of magnesium it ended the rhythm in none of five people with a normal QT interval [mag88]. The case of <a href="case.html?guide=heart:pmvt" target="_blank" rel="noopener">the woman with three shocks</a> is about this twin.
+- <b>The false alarm.</b> The second picture shows what a shaking cable draws. A toothbrush, a shiver or a loose electrode can fill the screen with wild waves. Two things give it away. Narrow, normal beats march through the waves at even gaps. And the person is awake and has a pulse.
+Her arterial line settles the second question without anybody touching her. A false alarm leaves the pressure curve untouched. Hers collapsed to 40/20 mmHg in the same second in which the run began.
+
+@alike What else draws fast, wide beats that keep changing? | x:ekg/tdp-hide=Her rhythm, for comparison
+dx: ! Polymorphic VT with a normal QT interval | The beats before the run have a normal QT interval, and the run begins without a pause. Signs of a blocked heart artery are often present | It needs an open artery and tolerates amiodarone. Magnesium and a faster heart rate do not help it
+dx: Ventricular fibrillation | A trembling line without any beat that could be told from the next, faster than 240 a minute | It gets the same shock. But it never stops by itself, so earlier runs that ended would not fit
+dx: ! A shaking cable or a toothbrush | Wild waves in an awake person with a pulse. Normal beats can be followed through them at even gaps | No treatment at all. A shock for a false alarm can itself cause ventricular fibrillation
+dx: Ventricular tachycardia with one shape | Wide, fast beats that all look alike and come at even gaps | It comes from a fixed circle around a scar. If a pulse is present, medicines and a timed shock are possible
+dx: Atrial fibrillation over an extra pathway | Wide, very fast and irregular beats whose points keep one direction. The person is usually young and often still has a pulse | Medicines that slow the AV node make it faster. An older EKG with a short PR interval and a slurred start of the QRS complex is the clue
+settle: A slow rhythm with a QTc of 590 ms, giant T and U waves, early beats with pauses, short runs that ended, and now a twisting run at 230 a minute without a pulse: this is torsades de pointes from an acquired long QT interval. She is shocked without the sync button and then gets magnesium.
+trap: Looking only at the run. The name of this rhythm is decided by the beats before it, and whoever skips them gives the wrong medicine afterward.
+
+? A 72-year-old man on a medical ward is started on a medicine that lengthens the QT interval. His QTc was 430 ms before the first dose and is 495 ms twelve hours later. He feels well. What does this result call for? | The 60 ms rule | x:ekg/nsr-hide=A heart and its strip
++ A review of his medicines and salts today || His QTc has risen by 65 ms. A rise of 60 ms or more calls for action by itself, even below 500 ms [qt10]. The team looks for another medicine, checks for interactions, a slow rhythm, potassium and magnesium, and keeps a defibrillator close.
+- Nothing yet, because 495 ms is still under 500 ms || Two different limits exist for the QTc, and crossing one of them is enough. A look at the absolute value alone misses how far this man has moved from where he started.
+- The next EKG in one week, to follow the trend || The QT interval can change within hours after a new medicine. The statement on torsades in hospitals asks for a measurement at least every 8 to 12 hours after the start, and more often once the interval grows.
+- A shock, because a run is about to begin || A shock ends a run that is going on. It cannot prevent one, and this man is awake with a normal rhythm and a pulse. A shock on a beating heart can set off the rhythm it was meant to stop.
+
+? Her T wave runs into a U wave, and nobody can see where it ends. How is the end of her QT interval found? | Measuring | g3=Her heart before the run
++ With a line along the steepest fall of the T wave || The line follows the steepest part of the falling side of the T wave down to the baseline, and the crossing point counts as the end [qt10]. Everybody who measures this way arrives at the same point, and that is what makes two readings comparable.
+- At the very end of the U wave, to be on the safe side || This would add the whole U wave to the interval and give a number that no limit was made for. The limits of 470, 480 and 500 ms belong to an interval that ends with the T wave.
+- At the highest point of the T wave, which is easy to see || The peak is easy to find, but the recovery is not over there. An interval that ends at the peak leaves out the last and slowest part of the recovery, the very part that is stretched in torsades.
+- By copying the number that the machine has printed || The machine does well on clean tracings. On a tracing with distorted T and U waves it often places the end wrongly, and this is the tracing on which the number matters most.
+
+# Shock and magnesium
+## Why nobody waits for this run to end | g5p=If the run breaks down
+Her earlier runs stopped by themselves within seconds. It is tempting to watch this one for a moment longer, with a hand on the magnesium. Three facts forbid it.
+- <b>Her brain has no flow.</b> With a mean arterial pressure (MAP) of 27 mmHg every further second costs brain cells.
+- <b>The run can break down.</b> The picture shows what the simulator draws next if nothing is done: the twisting beats fall apart into the coarse, trembling line of ventricular fibrillation, which never ends by itself.
+- <b>The chances fall with time.</b> The three bars in the picture stand for the energy left in the heart muscle, the oxygen left in the brain and the chance that a shock still works. All three shrink while the clock runs. The simulator says under the picture that the bars are a sketch of the trend and no measured values, and it adds the rule of thumb that every minute without chest compressions and a shock costs about 7 to 10% of the survivors.
+The guidelines leave no room either. The American guideline on advanced life support of 2025 states that polymorphic VT is always unstable and is treated at once with defibrillation [als25]. The statement on torsades in hospitals asks for an immediate shock for any run that does not end by itself [qt10].
+Magnesium, the medicine of this rhythm, comes second for a simple reason of time. In the study that made it the standard, it ended torsades within 1 to 5 minutes [mag88]. A shock does it in the second it is given. The remark of the simulator says the same: magnesium alone does not reliably stop a run that has already taken the pulse away.
+She is on a monitor, and the pads are on her chest, so the shock can follow within seconds. Anywhere else, hands would go on her chest and press until the device is ready.
+
+## A shock without the sync button | g8p=The shock, and her numbers
+The picture shows the two pads, one to the right of the breastbone and one low on the left side of the chest, and the current that crosses her ventricles between them. Its text explains what the current does: all cells are made to fire together, so all of them rest together, and the turning wave finds no muscle that could carry it on. In the quiet that follows, the sinus node takes over.
+- <b>The energy.</b> The simulator's card names 120 to 200 J for a device with a biphasic current, or the highest setting of the device, and the picture uses 200 J.
+- <b>The sync button stays off.</b> In sync mode a defibrillator waits for a tall point in each beat and fires on it. In her run the points shrink to almost nothing every few beats, as the measured strip showed. A device in sync mode may search and never fire. The simulator notes for her case that this rhythm cannot be synchronized, because the machine cannot find a consistent R wave. The lesson on <a href="case.html?case=skill-defib" target="_blank" rel="noopener">defibrillation</a> practices the steps at the device.
+- <b>After the shock.</b> As a rule chest compressions begin again right after a shock, without a stop to feel for a pulse [arrestalg25]. Her arterial line gives the answer without any stop. If its curve draws a steep wave with every beat again, her heart is pumping.
+The numbers in the corner of the picture show the result.
+- <b>Rate:</b> from 230 to 58 a minute. The beats come from the sinus node again.
+- <b>Blood pressure:</b> from 40/20 to 96/58 mmHg.
+- <b>Oxygen saturation (SpO2):</b> from 85% to 92%, and now the clip has a pulse wave to measure.
+- <b>Cardiac index (CI):</b> from 0.6 to 2.2 L/min/m².
+sum: Her mean arterial pressure (MAP) after the shock | 58 + (96 − 58) ÷ 3 = 71 mmHg | Before the shock it was 27 mmHg. Her brain is supplied again
+sum: How much more blood flows after the shock | 2.2 ÷ 0.6 = 3.7 times | Still a little under the usual 2.5 to 4 L/min/m²
+
+## The pulse is back, and the QT is as long as before | x:ekg/sbrady-heart=A slow sinus rhythm (example)
+The picture shows an example of a slow sinus rhythm, the kind of rhythm that her monitor draws now, at 58 a minute. It looks calm. The simulator warns against trusting it: the shock stops the torsades and a pulse returns, but the QT interval is still very long and the rate is slow, so the rhythm will come back within minutes unless magnesium is added and the cause is removed.
+A shock changes nothing in the gates of her heart cells. Everything that caused the run is unchanged, and each part needs its own repair.
+table: What is still wrong | What repairs it | How fast
+row: Late sparks at the end of each beat | Magnesium, 2 g into a vein | Within minutes
+row: A slow heart rate with long gaps | Pacing, or the medicine isoproterenol | As soon as it runs
+row: Potassium of 3.1 mEq/L | Potassium chloride into a vein | Over hours, because it must go in slowly
+row: Magnesium of 1.3 mg/dL in the whole body | Magnesium over hours, after the first dose | Over hours to days
+row: Five medicines in the recharge gates | No further dose of any of them | Hours to days, depending on how long each one stays in the body
+The rows are in the order of their speed, and this is also the order in which the team works. The fast measures protect her for the next hour. Only the last row removes the cause, and it is the slowest.
+Until then she stays where she can be watched best. The statement on torsades in hospitals asks that such a patient lies on the unit with the closest EKG watch, that a defibrillator is ready next to her, and that she is not taken off the unit for tests [qt10]. The pads stay on her chest.
+
+## Magnesium, 2 g into a vein | g9p=Magnesium at the wall of the cell
+The picture looks at the wall of one heart cell, with its gates in green and the small curve of one beat at the right. Its text reads: magnesium stabilizes the membrane and stops afterdepolarizations. These are the late sparks of the chapter before. Magnesium does not open the blocked recharge gates. It takes away the spark that would use the long recovery to start a run. How exactly it does this is not known [qt10].
+The simulator's card gives the dose: 2 g of magnesium sulfate into a vein over 1 to 2 minutes, repeated once if a run comes back, or followed by a drip. The card adds: even if the level is normal.
+num: 9 of 12 | people with torsades and a long QT interval lost the rhythm for good after a single dose of 2 g, within 1 to 5 minutes. In the remaining three a second dose followed after 5 to 15 minutes and worked | The study is small and had no comparison group. But nothing else works this fast with so little risk, and every statement since has kept the dose | mag88
+num: Normal | was the magnesium in the blood of all eight people in whom it was measured before the dose | So a normal level is no reason to hold magnesium back. Hers is low at 1.3 mg/dL, which is one more reason to give it | mag88
+num: Unchanged | was the QT interval after the dose. Before the runs it had measured 0.54 to 0.72 seconds | Nobody should wait for the QT interval to shorten after magnesium, or doubt the dose because it has not. The effect is read from the runs and the early beats | mag88
+num: 3 to 20 mg a minute | of magnesium were given as a drip to nine of the twelve, for 7 to 48 hours, until the QT interval was under 0.50 seconds | The first dose bridges minutes. The drip bridges the hours or days until the cause is gone | mag88
+num: Over 4 mEq/L | of magnesium in the blood, the knee reflex weakens. Near 10 mEq/L it is gone, and breathing can stop | A person on a magnesium drip has the reflex tested and the breaths counted. A calcium salt for the vein is kept ready, because it counteracts magnesium | maglab26
+sum: Her dose in the unit of these limits | 2 × 8.12 = 16 mEq | The label gives 8.12 mEq for each gram of magnesium sulfate
+sum: The same dose at the usual speed limit of the label | 2,000 ÷ 150 = 13 minutes | For other uses the label allows 150 mg a minute. In torsades the dose is given within 1 to 2 minutes on purpose, because a run can begin in the next minute
+Two more points belong to the dose. Magnesium leaves the body only through the kidneys, so the drip is lowered when they work poorly, and her kidney values are looked at. And the guideline of 2025 is careful in its wording: magnesium may be considered for runs of polymorphic VT with a long QT interval that come back, while it is not recommended as a routine medicine in cardiac arrest [als25]. Her case is the one for which it is meant.
+
+## Potassium, slowly and with magnesium | x:dev/cvc=A central line, for fast potassium
+Her potassium of 3.1 mEq/L makes each of her five medicines a stronger blocker, as the chapter on the slow recharge showed. Raising it works the other way around.
+num: From 590 to 479 | fell the corrected QT interval of 12 healthy people who had been given quinidine, a medicine that lengthens it, when potassium was run into a vein. The interval was measured to the end of the U wave. At most 40 mEq raised their potassium from about 4 to about 5 mEq/L | The giant waves and the notched T waves on their EKGs disappeared as well. In people without quinidine the potassium changed nothing | kqt97
+num: Over 4.0 mEq/L | is the target on the simulator's card. The statement on torsades in hospitals adds that 4.5 to 5 mEq/L may be considered, and that little evidence supports the higher target | She is brought above 4.0 mEq/L first. Whether the team aims higher is its own decision | qt10
+num: 10 mEq an hour | and 200 mEq in a day are the limits of the label as long as the potassium is above 2.5 mEq/L | Too much potassium in the blood at one time stops the heart. Hers is 3.1 mEq/L, so this limit holds for her | kcllab26
+num: 20 mEq an hour | is the upper limit in the European statement on electrical storms, with more only in an emergency and through a central line | The picture shows such a line. Its tip lies in the large vein in front of the heart, where a strong solution is thinned at once by a wide stream of blood | storm24
+sum: Time for 40 mEq at the limit of the label | 40 ÷ 10 = 4 hours | This is why potassium was the third row of the table. It cannot be hurried
+Three rules follow for her.
+- <b>Magnesium goes first, or with it.</b> As long as her magnesium is low, her kidneys let the potassium run out again [mgk07].
+- <b>Never as a quick injection.</b> Potassium is given through a pump, with the EKG running, and the level is measured again after each portion.
+- <b>The calcium is measured again.</b> A lack of magnesium is one cause of low calcium, so her value may rise once the magnesium is replaced.
+The story does not say whether she has a central line. Without one, the potassium runs more slowly through a vein of the arm, and part of it can be given by mouth as soon as she is awake and swallows safely.
+
+## If the runs return: a faster heart | x:ekg/vpace-still=Paced beats (example)
+Sometimes the runs keep coming back although magnesium has been given twice. The third step of the simulator is made for this: the heart is made to beat faster than it would by itself. This is called overdrive pacing.
+The simulator explains why it works. A faster rate shortens the QT interval, and it removes the pauses that set off torsades. Both follow from the chapter on the slow recharge. Every run began after a long gap, and a heart that is paced has no long gaps.
+sum: The gap between two beats at her 58 a minute | 60 ÷ 58 = 1.03 seconds | The rate after the shock
+sum: The gap at 96 a minute | 60 ÷ 96 = 0.63 seconds | The rate of the simulator with this step. No pause can grow longer than the pacemaker allows
+- <b>The rate.</b> The statement on torsades in hospitals asks for a rate above 70 a minute [qt10]. The simulator's card names 90 to 110.
+- <b>With a wire.</b> A thin pacing wire is pushed through a vein into the heart. The picture shows what the monitor draws then: every beat is started by the wire and is marked "Paced", and the QRS complexes are wide.
+- <b>With a medicine.</b> Isoproterenol drives the sinus node the way epinephrine does. Its label is written for shock and names 0.5 to 5 micrograms a minute, to be lowered when the heart rate passes 110 [isolab26]. Its use in torsades goes beyond the label and rests on the statements. It can run within minutes, before a wire is in place.
+- <b>Only in the acquired form.</b> The European statement on electrical storms lists isoproterenol for the long QT interval that medicines and lost salts have caused, as in her. For the inherited form it lists beta blockers, the opposite kind of medicine [storm24]. The simulator's card says the same in four words: if acquired, not congenital.
+Isoproterenol makes the heart work harder and need more oxygen. So the same statement asks to watch the EKG for signs of a heart that gets too little blood while it runs.
+
+## The wire, and the proof that it works | g10p=A wire starts each beat;x:dev/pacer=The way of the wire
+The second picture follows the wire through the large vein above the heart, across the right atrium and through the valve into the right ventricle, where its tip rests against the wall. The first picture shows what it does there. A small electrical pulse at the tip fires the cells that touch it, and from there the wave spreads from muscle cell to muscle cell.
+Three chips under the first picture name what is checked.
+- <b>A low threshold.</b> The smallest pulse that still starts a beat should be under 1 volt. A tip that needs much more has poor contact and may stop working when she moves.
+- <b>Electrical capture.</b> Every spike of the pacemaker is followed by a wide QRS complex. It is wide because the beat does not use the fast wiring of the heart.
+- <b>Mechanical capture.</b> Every QRS complex is followed by a pulse. A complex on the screen only proves that the muscle has fired, and the pulse proves that it has pumped. The chip says to feel the pulse at the groin. In her the arterial line shows it with every beat.
+The numbers in the picture are those of the simulator with this step: the blood pressure has risen from 40/20 mmHg in the run to 118/70 mmHg, and the flow from 0.6 to 3 L/min/m².
+Placing a wire takes time and a trained person. Until it is in, the pads on her chest can pace through the skin, which works at once but hurts an awake person. The lessons on <a href="case.html?case=skill-tcp" target="_blank" rel="noopener">pacing through the skin</a> and on <a href="case.html?case=skill-tvp" target="_blank" rel="noopener">the temporary pacing wire</a> practice both.
+The pacing is needed only as long as the QT interval is long. When her medicines have left her body and her salts are replaced, the rate is turned down step by step, with the monitor watched for early beats and pauses.
+
+## What is not given, and other mistakes | g8=Her heart after the shock
+err: Giving amiodarone after the shock, as in other cardiac arrests | Amiodarone blocks the same recharge gate as her five medicines, and its label names torsades de pointes among its unwanted effects [amiolab25]. It would be a sixth medicine in the gate. The simulator warns against amiodarone and procainamide for this reason | Magnesium is the medicine after the shock. The rhythm medicines of other arrests are left out as long as the QT interval is long
+err: Switching the sync button on, because she had a pulse during the earlier runs | In sync mode the device waits for a tall point, and her run has stretches without one. It may not fire at all | The button is off for every polymorphic rhythm. The shock is given without it
+err: Giving magnesium first and waiting for its effect while she has no pulse | In the study it took 1 to 5 minutes [mag88]. A brain without flow does not have them | The shock comes first. Magnesium follows as soon as the rhythm is back
+err: Calling the case closed when the monitor shows a sinus rhythm | The shock has changed nothing in the cause. The simulator expects the next run within minutes | The pads stay on, magnesium is given, and potassium is started in the same hour
+err: Running potassium in fast to reach the target sooner | A high potassium level in the blood, even for a short time, can stop the heart. The label limits the rate to 10 mEq an hour at her level [kcllab26] | A pump, the monitor, and a new blood value after each portion
+err: Giving haloperidol or ondansetron once more when she wakes up restless and feels sick | Both sit in the recharge gate, and her QT interval is still as long as before the run | Calm words, light, a familiar person, and a medicine against nausea that leaves the QT interval alone, chosen with the pharmacist
+err: Using isoproterenol in a person whose long QT interval is inherited | The European statement lists isoproterenol for the acquired form only. For the inherited form it lists beta blockers, which do the opposite [storm24] | Pacing, and the treatment that belongs to the inherited form
+
+## Her numbers after each step | g11p=Her numbers over time
+The picture draws the three steps of the simulator on one time line: the shock, then magnesium, then pacing or isoproterenol. The three curves are her upper blood pressure, her cardiac index (CI) and her heart rate. Each curve rests at the value that the step before has reached.
+table: Step | Rate and blood pressure | Oxygen saturation (SpO2) and CI
+row: In the run | 230 a minute, 40/20 mmHg | 85%, 0.6 L/min/m²
+row: After the shock | 58 a minute, 96/58 mmHg | 92%, 2.2 L/min/m²
+row: After magnesium and potassium | 70 a minute, 112/68 mmHg | 96%, 2.6 L/min/m²
+row: With pacing or isoproterenol | 96 a minute, 118/70 mmHg | 97%, 3.0 L/min/m²
+sum: Her blood flow at the end, against the run | 3.0 ÷ 0.6 = 5 times | Back inside the usual 2.5 to 4 L/min/m²
+sum: Her mean arterial pressure (MAP) at the end | 70 + (118 − 70) ÷ 3 = 86 mmHg | In the run it was 27 mmHg
+The first step makes by far the largest difference, and this is true for every arrest of this kind. The two later steps add little to the numbers. Their worth does not show in this table at all. It is that the first row does not come back.
+The table also shows a trap. After the shock her numbers were good enough to live with, and a team that looks only at pressure and saturation would have stopped there.
+
+? Ten minutes after 2 g of magnesium her runs have stopped and the early beats are gone. A new EKG still shows a QTc of 585 ms. What does this mean? | After magnesium | x:ekg/sbrady-hide=Her monitor now
++ The magnesium works, and the cause is still there || Magnesium takes away the late sparks and leaves the recovery time as it is. In the study the QT interval did not change after the dose [mag88]. So she is protected for now, and the long interval will last until her medicines are gone and her salts are replaced.
+- The dose was too small and has to be doubled at once || The effect of magnesium is read from the runs and the early beats, and both have stopped. A second dose belongs to runs that come back, and an unchanged QT interval is no sign of a dose that was too small.
+- The magnesium has not reached her heart yet || A medicine that is given into a vein reaches the heart within one circulation of the blood, well under a minute. Her runs ended within minutes, which shows that it arrived.
+- The rhythm was something other than torsades || Runs that begin after a pause in a person with a QTc of 590 ms, and that stop after magnesium, fit torsades in every point. An interval that stays long afterward is what the study of magnesium found as well.
+
+? A 70-year-old woman with a long QT interval from medicines has had two doses of magnesium, and potassium is running. Her sinus rhythm is 52 a minute. Every few minutes a short twisting run begins after a pause, and each ends by itself. What is the next step? | Overdrive | x:ekg/tdp-hide=One of her runs
++ Pacing or isoproterenol, for a faster rate || Her runs begin after pauses, and a heart that is driven faster has none. A faster rate also shortens the QT interval. The statement on torsades in hospitals asks for a paced rate above 70 a minute [qt10].
+- Amiodarone into a vein, to suppress the early beats || Amiodarone lengthens the QT interval, and its label names torsades among its unwanted effects [amiolab25]. Her QT interval is the cause of her runs.
+- A beta blocker, so that her heart can rest || A beta blocker slows the sinus node further. Her rate of 52 a minute, with its long gaps, is part of the reason for her runs.
+- A third and a fourth dose of magnesium || Magnesium has been given twice without lasting effect, and more of it raises the level in her blood toward the range in which reflexes and breathing weaken. Her runs show another cause that can be treated directly.
+
+# Her medicines
+## Every medicine on her list gets a decision | x:mol/sert-3=Citalopram's own target
+When her rhythm is stable, the slow part of the work begins. Each of the six medicines that brought her here was given for a reason, and the reasons have not gone away. She still has pneumonia, she still has depression, and she may be confused again tonight. So no medicine is simply crossed out. Each one gets a decision and a replacement.
+The picture shows where citalopram does its wanted work, at a pump in the wall of nerve cells in the brain. The medicine in the picture is paroxetine, a sister of citalopram. The recharge gate of the heart is a different protein in a different organ, and citalopram reaches it as well.
+table: Medicine | What its label says | The question for the team
+row: Citalopram, 40 mg a day | At most 20 mg a day for people over 60 years. It is to be stopped when the QTc stays above 500 ms [citlab26] | Which treatment of her depression follows, and how fast the dose can come down
+row: Haloperidol | The injection is made for the muscle and is not approved for a vein. If it is given into a vein, the EKG is to be watched [hallab26] | What is done if she is confused again tonight
+row: Ondansetron | An EKG watch is advised for people with low potassium or magnesium, a slow heart or other medicines that lengthen the QT interval [ondlab26] | Whether she still feels sick, and what else helps
+row: Azithromycin | The risk is to be weighed in people who take other such medicines or have a low potassium or magnesium that is not corrected [azilab26] | Which antibiotics finish the treatment of her pneumonia
+row: Levofloxacin | To be avoided in people with a long QT interval or a low potassium that is not corrected [levlab26] | The same question
+row: Furosemide | It can cause low potassium, magnesium and calcium, above all in people who eat too little [furlab26] | Whether her ankles need it on days on which she hardly eats and has diarrhea
+Her citalopram deserves a second look, because it is the one medicine that she took for years and will be offered again.
+num: 20 mg a day | is the highest dose of citalopram that the label recommends for people over 60 years | She is 61 and took 40 mg, twice this dose | citlab26
+num: 23% and 30% | more citalopram was found in the blood of people of 60 years and older than in younger people after the same dose, in two studies | The body clears it more slowly with age. The same tablet is a larger dose in an older person, and its effect on the QT interval grows with the dose | citlab26
+sum: Her dose against the limit for her age | 40 ÷ 20 = 2 times | At her age the label asks for half of what she took
+The label also says that citalopram should be reduced step by step and not ended overnight, because stopping it suddenly causes symptoms of its own. Both rules stand in the same text, and in her they pull in opposite directions. This is a decision for her doctors together with a psychiatrist, and it is written down with its reasons.
+
+## Confusion at night, without haloperidol into a vein | x:mol/d2r-2=Haloperidol's own target
+The picture shows where haloperidol works in the brain: it takes the place of the messenger dopamine at its receptor and dampens signals. The medicine in the picture is risperidone, a relative. This is the wanted effect. It quiets a confused person, and it removes nothing of what made her confused.
+A confusion that begins within hours or days in a sick person is called delirium. It is a sign that something is wrong in the body. Her story does not say what was looked for last night. In a woman on her third day in the hospital the list is long, and several points on it can be treated.
+- <b>The infection itself, and too little oxygen.</b> Both disturb the brain, and both belong to her pneumonia.
+- <b>Alcohol withdrawal.</b> She has alcohol use disorder and has been in the hospital for three days. Confusion in these days can be the withdrawal, which is treated with calming medicines of the benzodiazepine family and not with haloperidol alone [dt04]. The case of <a href="case.html?guide=heart:dtaf" target="_blank" rel="noopener">the man with tremor and a racing heart</a> is about it.
+- <b>Her medicines.</b> The label of levofloxacin lists hallucinations, anxiety, sleeplessness and confusion among its unwanted effects, from hours to weeks after the first dose [levlab26].
+- <b>Her salts, her sleep, a strange room.</b> Low magnesium, nights with alarms and light, no glasses and nobody she knows.
+num: 7.9 against 8.5 | days alive without delirium or coma, out of 14, for haloperidol against a dummy medicine in 566 people with delirium in intensive care units. The difference was not significant | Haloperidol did not shorten the delirium. These were sicker patients than she is, with failing lungs or in shock, and it is the largest trial of this question | mind18
+num: 9.9% against 15.0% | of 852 hospital patients of 70 years and older became delirious, with and without a program that looked after six things: orientation, sleep, moving about, glasses, hearing aids and drinking enough | Delirium can be prevented without any medicine. She is 61 and younger than the people of this study, but nothing in the program can harm her | help99
+sum: How many people have to get the program to spare one of them a delirium | 15.0 − 9.9 = 5.1 points, and 100 ÷ 5.1 = 20 people | One in twenty, without a single tablet
+If a medicine cannot be avoided for her safety, the route and the EKG decide. A review of the reports on haloperidol into a vein concluded that a total of less than 2 mg can be given without an EKG watch in people without other risk factors [halotdp10]. She has nearly all of them. For her an EKG comes before any such medicine, and the vein is not the route.
+
+## Nausea, and two antibiotics at once | x:mol/ht3-3=Ondansetron's own target
+The picture shows ondansetron at its own target, a gate on the nerve that reports from the bowel to the brain. With the gate held shut, the message "I feel sick" does not get through. In her, the first question is whether the nausea is still there, and what causes it. A medicine that is no longer needed is the easiest one to stop.
+Her two antibiotics are the larger question, because the pneumonia has to be treated to the end.
+- <b>What the guideline lists.</b> For a person who is treated for pneumonia in the hospital and is not severely ill, the American guideline of 2019 names two standard choices in no order of preference: a beta-lactam, the family of penicillin, together with a macrolide such as azithromycin, or a fluoroquinolone such as levofloxacin alone [cap19].
+- <b>What she got.</b> A macrolide together with a fluoroquinolone. This pair is neither of the two choices. Each of the two lengthens the QT interval, and the usual partner without this effect, the beta-lactam, is missing. The story does not say why.
+- <b>What is left for a person who should take neither.</b> The same guideline names a third way for such people: a beta-lactam together with doxycycline, 100 mg twice a day. It rates the evidence for it as low.
+The choice belongs to her doctors and depends on what grew from her samples and on her allergies. The point for you is to ask the question out loud: does this patient with a QTc of 590 ms need both of these, or either?
+One more thing is known about azithromycin. Its label speaks of a long stay in the tissues. So its effect on her QT interval does not end with the last dose, and the monitor stays on after the medicine is stopped.
+
+## The monitor in the next days | x:ekg/nsr-cal=Calipers on a normal rhythm
+For the next days her QT interval is treated like a vital sign. The statement on torsades in hospitals gives the frame [qt10].
+- <b>How often.</b> The QTc is written down before a medicine of this kind is started and at least every 8 to 12 hours after the start or after a higher dose. Once it is long, it is measured more often.
+- <b>How.</b> Always in the same lead and with the same method, and the lead is noted. The picture shows the calipers of the simulator on a normal rhythm, where you can practice the measurement.
+- <b>Until when.</b> That depends on how long each medicine stays in the body, on her kidneys and her liver, and on when her QTc is back at its old value. No fixed number of days exists.
+- <b>What else is watched.</b> Early beats and pauses on the monitor, potassium and magnesium in the blood while they are replaced, and the reflexes and the breathing while magnesium runs.
+sum: How far her QTc has to fall to leave the range of highest risk | 590 − 500 = 90 ms | In the study of magnesium the drip ran until the QT interval was under 0.50 seconds [mag88]
+sum: How far it has to fall to reach her value on admission | 590 − 470 = 120 ms | Even that value was close to the limit for a woman. Without citalopram at 40 mg it may come to lie lower still
+One blood test is added that nobody thinks of in the emergency. The European statement on electrical storms counts the thyroid hormone signal, the TSH, among the first blood tests [storm24]. She has an underactive thyroid, which the first chapter named among the conditions that lengthen the QT interval. A TSH shows whether her treatment for it is enough.
+
+## What she and her family are told | g5=Her left ventricle
+What happened to her can happen again in any hospital, at any dentist and with any new prescription. She is the only person who will be present every time. So she has to know.
+- <b>What it was.</b> Her heart recovered too slowly after each beat because of several medicines and two lost salts, and a dangerous rhythm began. It was not a heart attack, and her heart muscle is sound.
+- <b>Which medicines.</b> She gets a written list of the medicines that she had, and a list of the many others that lengthen the QT interval. The statement on torsades in hospitals asks for both, and for a note in her record [qt10].
+- <b>What to say.</b> Before any new medicine, also one without a prescription, she tells the doctor or the pharmacist: "I had torsades de pointes from medicines."
+- <b>When to come at once.</b> Fainting, a racing heart with dizziness, or a seizure. Each of them can be a short run.
+- <b>When to have the potassium checked.</b> With vomiting or diarrhea that lasts longer than a day, and whenever a water tablet is started or raised.
+The family is asked two questions that sound strange after an event caused by medicines: has anybody in the family fainted repeatedly, and has anybody died suddenly and young? The reason is a number.
+num: 5 to 20% | of people with torsades from medicines turned out to have an inherited long QT interval that had never shown itself, in series of such cases | The medicine was the trigger, and the ground was inherited. Most of these series were about heart rhythm medicines, so the share in people like her is less certain | qt10
+num: About 1 in 2,500 | people have an inherited long QT interval | Many of them do not know it. If her QTc does not return to normal once the medicines are gone and her salts are replaced, she is examined for it, and her relatives with her | qt10
+
+## Mistakes in the days after | g9=Her heart, at rest again
+err: Writing citalopram 40 mg on the discharge list again, because she has always taken it | The label limits the dose to 20 mg a day over 60 years and asks to stop it when the QTc stays above 500 ms [citlab26]. Nobody decided this dose again. It was copied | The dose and the medicine are decided anew, with a psychiatrist, and the reason is written down
+err: Treating the next confused night like the last one | Her QT interval is still long, and the cause of the confusion was never looked for | A search for the cause, a quiet room, her glasses, a familiar voice. An EKG before any calming medicine
+err: Stopping the potassium when the first value reads 3.6 mEq/L | The target on the simulator's card is above 4.0 mEq/L, and as long as her magnesium is low her kidneys lose potassium again [mgk07] | Both are replaced until both are in range on two measurements
+err: Taking the monitor off when the last of the five medicines is stopped | A medicine works as long as it is in the body, and that can be days after the last dose | The monitor stays until her QTc is back near its old value
+err: Leaving the event out of her papers | The next doctor sees a woman with pneumonia who needs something for nausea, and prescribes it | The words "torsades de pointes from medicines" on the first page, with the list of what she had
+err: Skipping the question about her family | In a share of such cases the long QT interval is inherited, and then her children and siblings are at risk as well | The two questions, and a new EKG some weeks after everything is stopped
+
+## What you hand over | x:ekg/tdp-march=Her rhythm, to know it again
+The picture shows her rhythm once more, so that the next person knows it at first sight. The handover gives the rest, in this order.
+- <b>What happened.</b> A 61-year-old woman with pneumonia had a cardiac arrest from torsades de pointes on the ward, with a QTc of 590 ms. One shock of 200 J without the sync button brought back a sinus rhythm with a pulse.
+- <b>Why.</b> Five medicines that lengthen the QT interval, among them haloperidol into a vein last night, together with a potassium of 3.1 mEq/L, a magnesium of 1.3 mg/dL and a slow heart rate.
+- <b>What has been given.</b> Magnesium, 2 g, with the time of the dose. Potassium is running, with its rate and the time of the next blood test.
+- <b>What is stopped.</b> All five medicines, each with the question that is still open: her antibiotics, her depression, her nights.
+- <b>What to watch.</b> Early beats and pauses on the monitor. The QTc every 8 hours, always in the same lead. The knee reflex and the breathing if magnesium runs as a drip.
+- <b>What to do if it comes back.</b> A run without a pulse is shocked at once. The pads are on her chest and the defibrillator stands next to her. Then magnesium again, and a call for pacing.
+- <b>What she must not get.</b> Amiodarone, procainamide, and any further dose of the five.
+
+? A 58-year-old woman had torsades de pointes while she was taking ondansetron and levofloxacin. Both were stopped four weeks ago, and her potassium and magnesium are normal. A new EKG shows a QTc of 520 ms. What does this suggest? | Still long | x:ekg/nsr-hide=A heart and its strip
++ An inherited form of the long QT interval || With the medicines gone and the salts normal, an acquired long QT interval should have returned to normal. One that stays long points to an inherited form that the medicines only uncovered. In series of torsades from medicines, 5 to 20% of the people had one [qt10].
+- Medicines that are still in her body || How long a medicine works depends on how long it stays in the body. Neither of her two medicines stays for weeks, and four weeks have passed since the last dose.
+- A wrong measurement, to be repeated in a year || A measurement can be wrong, and it is repeated by hand in the same lead. But this is done today, because a QTc over 500 ms in a woman who has already had torsades cannot wait.
+- Lasting damage to the heart from the shocks || A shock does not change the gates through which heart cells recover. Her QT interval was long before any shock was given, and that is why the rhythm began.
+
+? A 66-year-old man is to start citalopram for depression. His heart, his EKG and his blood values are normal. What is the highest daily dose that the label recommends for him? | His age | x:ekg/nsr-hide=A heart and its strip
++ 20 mg || For people over 60 years the label limits citalopram to 20 mg a day. The body clears it more slowly with age, and its effect on the QT interval grows with the dose [citlab26].
+- 10 mg || The label allows more than this for his age group. A dose that is too low leaves a depression untreated, which has dangers of its own.
+- 40 mg || This is the highest dose for younger adults. In two studies people of 60 years and older had 23% and 30% more citalopram in the blood than younger people after the same dose.
+- 60 mg || The label recommends this dose for nobody. In the study of the QT interval it was tested as one and a half times the highest recommended dose and lengthened the QTc most.
+
+# Remember
+## What to take with you | g1=The run, once more
+- <b>Torsades de pointes is a twisting, fast rhythm of the ventricles that grows on a long QT interval.</b> Without the long interval before the run it is another rhythm and gets another treatment.
+- <b>The long QT interval is made, piece by piece.</b> In her: five medicines in the same recharge gate, a low potassium that makes them stick better, a low magnesium that keeps the potassium low, and a slow heart.
+- <b>The warning comes hours before the run.</b> A QTc over 500 ms, a rise of 60 ms or more, giant T and U waves, early beats with pauses, and short runs that end by themselves.
+- <b>The start has a signature.</b> Short, long, short: an early beat, a pause, and a second early beat on the T wave of the beat after the pause.
+- <b>A run without a pulse is shocked at once, without the sync button.</b> A pressure of 40/20 mmHg on an arterial line is not a pulse.
+- <b>Magnesium follows, 2 g into a vein, whatever the level.</b> It stops the late sparks and leaves the QT interval long.
+- <b>Potassium goes above 4.0 mEq/L, slowly and together with magnesium.</b> Never as a quick injection.
+- <b>If the runs return, the heart is made faster.</b> Pacing above 70 a minute, or isoproterenol in the acquired form.
+- <b>Amiodarone and procainamide are left out.</b> They lengthen the QT interval further.
+- <b>The cause is on the medicine list.</b> Every medicine on it gets a decision, and the patient gets the list.
+
+@bank | x:ekg/tdp-hide=A heart and its strip;g3=Her heart in 3D

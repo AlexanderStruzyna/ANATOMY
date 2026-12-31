@@ -70,12 +70,15 @@
   // map  a picture of the whole part in ../tex instead of a tile: lips, cheeks and hairline of the head, the iris (section 12)
   // d    strength of the finer grain that steps in from close by (1 where nothing is said)
   // thin tubes thinner than about this radius (cm) lose the second color and most of the color changes: a sheath on a fine vessel reads as stripes
+  // ring the trachea and bronchi: one ring every this many cm along the tube, the share of it that is cartilage, how deep the
+  //      gap between rings looks, and how pink the soft wall between the rings is; the back wall of the tube has no rings (section 4)
   var KIND = {
     muscle:    {t: 'muscle',    cm: 5.0, n: 0.95, c: 1.0,  o: 0.4,  c2: 0xd9b3a6, r: 0.5,  f: 0.55, fs: 0.10, w: 0.45, s: 0.8,  st: [1, 0.28, 0.2],   cr: 0.27, cs: 0.28, fib: 1, ax: 1, g: [0.55, 0.45, 0.46, 0.12]},
     tendon:    {t: 'tendon',    cm: 3.5, n: 0.7,  c: 0.9,  o: 0.45, c2: 0xc9ab9c, r: 0.4,  f: 0.5,  fs: 0.12, w: 0.3,  s: 0.5,  st: [1, 0.6, 0.45],   cr: 0.3,  cs: 0.35, fib: 1, ax: 1, g: [0.76, 0.64, 0.52, 0.05]},
     bone:      {t: 'bone',      cm: 8.0, n: 0.75, c: 1.0,  o: 0.8,  c2: 0x5a3d2a, r: 0.5,  f: 0.16, fs: 0.28, w: 0.15, s: 0.12, st: [1, 0.7, 0.5],    cr: 0.21, cs: 0.5, g: [0.74, 0.62, 0.48, 0.06]},
     tooth:     {t: 'cartilage', cm: 2.0, n: 0.15, c: 0.3,  o: 0.0,  c2: 0xffffff, r: 0.1,  f: 0.8,  fs: 0.06, w: 0.3,  s: 0.3,  st: [1, 0.9, 0.8],    cr: 0.3,  cs: 0.2, d: 0.3},
-    cartilage: {t: 'cartilage', cm: 4.0, n: 0.4,  c: 0.8,  o: 0.5,  c2: 0xe9d9c9, r: 0.3,  f: 0.6,  fs: 0.10, w: 0.5,  s: 0.6,  st: [0.95, 0.8, 0.75], cr: 0.3, cs: 0.4, pale: 0.62},
+    cartilage: {t: 'cartilage', cm: 4.0, n: 0.4,  c: 0.8,  o: 0.5,  c2: 0xe9d9c9, r: 0.3,  f: 0.5,  fs: 0.12, w: 0.5,  s: 0.6,  st: [0.95, 0.8, 0.75], cr: 0.3, cs: 0.4, pale: 0.58},
+    airway:    {t: 'cartilage', cm: 4.0, n: 0.4,  c: 0.8,  o: 0.45, c2: 0xe3c9bd, r: 0.35, f: 0.45, fs: 0.12, w: 0.5,  s: 0.6,  st: [0.95, 0.8, 0.75], cr: 0.3, cs: 0.4, pale: 0.5, fib: 1, ax: 1, ring: [0.6, 0.74, 0.16, 0.55]},
     fat:       {t: 'fat',       cm: 3.2, d: 0.5, n: 1.0,  c: 1.0,  o: 0.9,  c2: 0xb32a1e, r: 0.4,  f: 0.6,  fs: 0.10, w: 0.6,  s: 0.9,  st: [1, 0.6, 0.25],   cr: 0.22, cs: 0.5},
     organ:     {t: 'organ',     cm: 6.0, d: 0.45, n: 0.4,  c: 0.6,  o: 0.5,  c2: 0x3f0f14, r: 0.3,  f: 0.9,  fs: 0.07, w: 0.35, s: 0.7,  st: [1, 0.2, 0.15],   cr: 0.2,  cs: 0.35},
     gland:     {t: 'gland',     cm: 3.8, n: 0.75, c: 1.0,  o: 0.7,  c2: 0xe2b878, r: 0.3,  f: 0.75, fs: 0.09, w: 0.5,  s: 0.8,  st: [1, 0.45, 0.3],   cr: 0.25, cs: 0.45},
@@ -106,7 +109,7 @@
   // exact category words the simulators already carry (userData.cat, part.c, cls ...). null = not tissue, leave alone.
   var CATS = {
     bone: 'bone', rib: 'bone', vert: 'bone', tooth: 'tooth',
-    cart: 'cartilage', cart_l: 'cartilage', cart2: 'cartilage', cartilage: 'cartilage', trach: 'cartilage', air: 'cartilage',
+    cart: 'cartilage', cart_l: 'cartilage', cart2: 'cartilage', cartilage: 'cartilage', trach: 'airway', air: 'airway',
     muscle: 'muscle', acc: 'muscle', abd: 'muscle', icm: 'muscle', diaph: 'muscle', pap: 'muscle', mouthm: 'muscle', floor: 'muscle', bsph: 'muscle', bneck: 'muscle',
     lig: 'tendon', fibro: 'tendon', valve: 'valve', avx: 'valve',
     pfat: 'fat', kfat: 'fat', breast: 'fat',
@@ -131,21 +134,22 @@
   // per simulator: other meanings of a word, and parts that keep their own surface
   var SIMS = {
     heart: {cats: {wall: 'heart', pap: 'heart', node: null}},
-    lungs: {cats: {lobe: 'lung', pleura: null}},                  // the lobes draw their lobules themselves (R3D_BARE) and take the wet film and the light
+    lungs: {cats: {lobe: 'lung', pleura: null, trach: 'cartilage', air: 'cartilage'}},                  // the lobes draw their lobules themselves (R3D_BARE) and take the wet film and the light
     'brain-sim': {def: 'brain', film: 0.7, kinds: {nerve: {c2: 0xb08f7c, o: 0.4, s: 0.45}, gland: {c2: 0xb07868, o: 0.3}}},
     // see-through parts that may be drawn together (section 9), from the inside out
-    musculoskeletal: {see: {cartilage: 1, tendon: 2, nerve: 2, vessel: 2, organ: 3, node: 3, membrane: 4}, win: {muscle: [0.3, 2], bone: [0.3, 2], tendon: [0.3, 2], cartilage: [0.3, 2]}},
+    musculoskeletal: {see: {cartilage: 1, tendon: 2, nerve: 2, vessel: 2, organ: 3, node: 3, membrane: 4}, win: {muscle: [0.3, 2], bone: [0.3, 2], tendon: [0.3, 2], cartilage: [0.3, 2], airway: [0.3, 2]}},
     // the body around the organs, see section 8: [lowest opacity that still counts as the normal look, layer from the inside out]
-    renal: {win: {bone: [0.3, 2], cartilage: [0.3, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.25, 1], gut: [0.25, 1], gland: [0.25, 1]}},
-    digestive: {win: {bone: [0.3, 2], cartilage: [0.3, 2], muscle: [0.25, 2], tendon: [0.4, 2], lung: [0.15, 1], organ: [0.25, 1], gut: [0.25, 1], gland: [0.25, 1]}},
-    vascular: {win: {bone: [0.25, 2], tooth: [0.25, 2], cartilage: [0.25, 2], organ: [0.3, 1], gut: [0.3, 1], gland: [0.3, 1], brain: [0.5, 1]}},
-    endocrine: {own: true, win: {bone: [0.2, 2], cartilage: [0.2, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.4, 1], gut: [0.2, 1], gland: [0.4, 1], thyroid: [0.4, 1], brain: [0.2, 1], heart: [0.4, 1], vessel: [0.6, 1], lung: [0.1, 1], fat: [0.4, 2]}}
+    renal: {win: {bone: [0.3, 2], cartilage: [0.3, 2], airway: [0.3, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.25, 1], gut: [0.25, 1], gland: [0.25, 1]}},
+    digestive: {win: {bone: [0.3, 2], cartilage: [0.3, 2], airway: [0.3, 2], muscle: [0.25, 2], tendon: [0.4, 2], lung: [0.15, 1], organ: [0.25, 1], gut: [0.25, 1], gland: [0.25, 1]}},
+    vascular: {win: {bone: [0.25, 2], tooth: [0.25, 2], cartilage: [0.25, 2], airway: [0.25, 2], organ: [0.3, 1], gut: [0.3, 1], gland: [0.3, 1], brain: [0.5, 1]}},
+    endocrine: {own: true, win: {bone: [0.2, 2], cartilage: [0.2, 2], airway: [0.2, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.4, 1], gut: [0.2, 1], gland: [0.4, 1], thyroid: [0.4, 1], brain: [0.2, 1], heart: [0.4, 1], vessel: [0.6, 1], lung: [0.1, 1], fat: [0.4, 2]}}
   };
   var CFG = SIMS[SIM] || {}, WIN = !SAFE && CFG.win || null, SEE = !SAFE && CFG.see || null;
   if (CFG.cats) for (var ck in CFG.cats) { CATS[ck] = CFG.cats[ck]; delete BROAD[ck]; }
 
   // names. PRE is asked before the category words: things that are never tissue, whatever category they sit in.
   var PRE = [
+    [SIM === 'lungs' ? /$^/ : /trachea|\bbronch(us|i)\b|bronchial tree|(main|lobar|segmental|stem) bronch/, 'airway'],      // (the lungs draw their own rings on the airway)
     [/uterine tube|fallopian|auditory tube|bile duct/, 'gut'],
     [/tendinous|aponeuros|central tendon/, 'tendon'],
     [/(rectus|tendon|synovial|carotid|femoral|axillary|fascial|dural|nerve|optic nerve) sheath/, 'membrane'],
@@ -158,7 +162,7 @@
     [/clot|thromb|hematoma|hemorrhage|\bbleed|embol|\bblood\b/, 'clot'],
     [/tooth|teeth|incisor|\bmolar|canine|premolar|enamel/, 'tooth'],
     [/\bnodes?\b|lymph/, 'node'],
-    [/cartilage|\bdis[ck]s?\b|meniscus|labrum|trachea|bronch|larynx|epiglott|cricoid|arytenoid/, 'cartilage'],
+    [/cartilage|\bdis[ck]s?\b|meniscus|labrum|bronch|larynx|epiglott|cricoid|arytenoid/, 'cartilage'],
     [/choroid plexus/, 'brain'],
     [/arter(y|ies|ial)\b|\bveins?\b|\bvena\b|aorta|venous plexus|pampiniform|hemorrhoid/, 'vessel'],
     [/nerves?\b|plexus|ganglion|\bvag(us|al)\b/, 'nerve'],
@@ -271,7 +275,7 @@
     K = STATE[key] = {key: key, d: d, n: 0,
       uC: {value: blankC}, uN: {value: blankN},
       uA: {value: [1 / d.cm, d.n, d.c, d.o]}, uB: {value: [c2[0], c2[1], c2[2], d.r]},
-      uF: {value: [d.f * film, d.fs, d.w, d.s]}, uS: {value: [d.st[0], d.st[1], d.st[2], d.pale || 0]}, uM: {value: [d.cr, d.cs, d.thin || 0, d.eye ? -1 : d.fib ? 0 : 1]}, uT: {value: key === 'muscle' ? 0 : THIN}, uG: {value: d.g || [0.66, 0.54, 0.5, 0.1]}, uV: {value: ROUGH[d.t]}, uD: {value: d.d === undefined ? 1 : d.d}};
+      uF: {value: [d.f * film, d.fs, d.w, d.s]}, uS: {value: [d.st[0], d.st[1], d.st[2], d.pale || 0]}, uM: {value: [d.cr, d.cs, d.thin || 0, d.eye ? -1 : d.fib ? 0 : 1]}, uR: {value: d.ring || [0, 0, 0, 0]}, uT: {value: key === 'muscle' ? 0 : THIN}, uG: {value: d.g || [0.66, 0.54, 0.5, 0.1]}, uV: {value: ROUGH[d.t]}, uD: {value: d.d === undefined ? 1 : d.d}};
     var T2 = PICS[d.t] || (PICS[d.t] = {users: [], c: null, n: null});
     if (d.map) { K.uH = {value: d.eye ? blankE : blankF}; K.uU = {value: [0, 0, 1, 0]}; if (d.eye) mapFor(K); else { K.uP = {value: new Float32Array(SPOTS * 4)}; K.uQ = {value: new Float32Array(SPOTS * 2)}; } }      // uP, uQ: places of the body that are redder or browner (section 12)
     T2.users.push(K);
@@ -333,10 +337,10 @@
     // the skin of the body: how much redder (x) and browner (y) it is here: knuckles, elbows, knees, heels; palms and soles
     '  #ifdef R3D_BODY\n  vR3dH = vec2( 0.0 ); if ( r3p.y < 141.0 ) { vec3 q = vec3( abs( r3p.x ), r3p.yz ); for ( int i = 0; i < ' + SPOTS + '; i ++ ) { vec3 d = q - r3dSp[ i ].xyz; vR3dH += r3dSq[ i ] * exp( - dot( d, d ) * r3dSp[ i ].w ); }\n' +
     '    float o = smoothstep( 0.0, 0.7, dot( vec3( normal.x * sign( r3p.x ), normal.yz ), vec3( 0.03, 0.5, 0.866 ) ) ) * smoothstep( 16.0, 18.0, q.x ) * smoothstep( 85.0, 81.0, q.y ) + smoothstep( 0.1, 0.8, - normal.y ) * smoothstep( 6.0, 3.0, q.y ); vR3dH += o * vec2( 0.20, -0.30 ); }\n    if ( r3dT > 1.5 ) vR3dH = r3dQ.xy;\n  #endif\n }\n';
-  var F_DECL = '\nuniform sampler2D r3dC;\nuniform sampler2D r3dN;\nuniform vec4 r3dA;\nuniform vec4 r3dB;\nuniform vec4 r3dF;\nuniform vec4 r3dS;\nuniform vec4 r3dM;\nuniform vec4 r3dV;\nuniform float r3dD;\n' +
+  var F_DECL = '\nuniform sampler2D r3dC;\nuniform sampler2D r3dN;\nuniform vec4 r3dA;\nuniform vec4 r3dB;\nuniform vec4 r3dF;\nuniform vec4 r3dS;\nuniform vec4 r3dM;\nuniform vec4 r3dR;\nuniform vec4 r3dV;\nuniform float r3dD;\n' +
     'varying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nvarying vec3 vR3dK;\nvarying float vR3dW;\nvarying float vR3dS;\nvarying float vR3dL;\nvarying float vR3dR;\nvarying float vR3dE;\nuniform vec4 r3dG;\n' +
     '#if __VERSION__ >= 300\n#define R3G( s, u, x, y ) textureGrad( s, u, x, y )\n#else\n#define R3G( s, u, x, y ) texture2D( s, u )\n#endif\n' +
-    'vec3 r3dNs = vec3( 0.0, 0.0, 1.0 );\nvec3 r3dNf = vec3( 0.0, 0.0, 1.0 );\nfloat r3dOn = 0.0;\nfloat r3dFd = 1.0;\nfloat r3dFs = 0.0;\nfloat r3dLd = 0.0;\nfloat r3dLe = 0.0;\nvec3 r3dTt, r3dTa, r3dTb;\nfloat r3dVar = 0.0;\nfloat r3dSo = 0.0;\nfloat r3dHr = 0.0;\nvec3 r3dCg = vec3( 0.0 );\n#ifdef R3D_BODY\nfloat r3hG( float s, float w ) { return exp( -0.5 * s * s / ( w * w ) ); }\nvoid r3hL( float s, vec3 g, float w, float d, float k, float px, inout float dk, inout vec3 gr ) { float we = max( w, 0.7 * px ), f = w / we, e = r3hG( s, we ); dk += k * f * r3hG( s, we * 1.5 ); gr += d * f * ( s / ( we * we ) ) * e * g; }\nvoid r3hJ( vec3 q, vec3 n, vec3 J, vec3 A, vec3 P, float rr, vec2 c, float dors, float px, inout float dk, inout vec3 gr ) { vec3 o = q - J; float d = dot( o, A ); if ( abs( d ) > 2.6 ) return; vec3 p = o - A * d; float r = length( p ); if ( r > rr ) return; float s = dot( n, P ), f = smoothstep( rr, rr * 0.75, r ), wp = f * smoothstep( -0.3, 0.35, s );\n  r3hL( d - c.x, A, 0.03, 0.02 * wp, 0.26 * wp, px, dk, gr ); if ( c.y < 9.0 ) r3hL( d - c.y, A, 0.03, 0.017 * wp, 0.22 * wp, px, dk, gr );\n  float wd = f * smoothstep( -0.1, -0.6, s ) * dors * smoothstep( 0.07, 0.025, px ); if ( wd > 0.001 ) { float u = d / 0.16 + 0.35 * sin( 3.0 * dot( p, vec3( 0.3, 0.5, 0.8 ) ) ), e = exp( - d * d / 0.3 ) * wd * ( 0.65 + 0.35 * sin( 2.7 * u + 3.0 * dot( p, vec3( 0.8, 0.2, 0.5 ) ) ) ); dk += 0.06 * e * ( 0.5 - 0.5 * cos( 6.2832 * u ) ); gr += A * ( 0.004 * e * 39.3 * sin( 6.2832 * u ) ); } }\nvoid r3hC( float a, float b, vec3 U, vec3 V, vec3 k, vec2 lim, vec2 fade, float w, float d, float dk0, float wp, float px, inout float dk, inout vec3 gr ) { if ( b < lim.x - 0.3 || b > lim.y + 0.3 ) return; float ab = k.x + k.y * b + k.z * b * b + 0.03 * sin( 3.1 * b + 0.7 ) + 0.012 * sin( 9.7 * b ), sl = k.y + 2.0 * k.z * b + 0.093 * cos( 3.1 * b + 0.7 ) + 0.116 * cos( 9.7 * b ); float ns = inversesqrt( 1.0 + sl * sl ), s = ( a - ab ) * ns; vec3 g = ( U - V * sl ) * ns; float t = min( smoothstep( lim.x, lim.x + fade.x, b ), smoothstep( lim.y, lim.y - fade.y, b ) ) * wp; if ( t < 0.001 ) return; r3hL( s, g, w * ( 0.6 + 0.4 * t ), d * t, dk0 * t, px, dk, gr ); }\n#endif\n#ifdef R3D_MAP\nuniform sampler2D r3dH;\nuniform vec4 r3dU;\n#endif\n#ifdef R3D_BODY\nvarying vec2 vR3dH;\n#endif\n#ifdef R3D_VES\nvarying float vR3dO;\nfloat r3vf = 0.0; vec3 r3vp = vec3( 0.0 );\n#ifdef R3D_NZ\n#define R3VN( p ) texture( r3dNz, ( p ) * 0.03125 ).x\n#else\n#define R3VN( p ) 0.5\n#endif\n#endif\n' +
+    'vec3 r3dNs = vec3( 0.0, 0.0, 1.0 );\nvec3 r3dNf = vec3( 0.0, 0.0, 1.0 );\nfloat r3dOn = 0.0;\nfloat r3dFd = 1.0;\nfloat r3dFs = 0.0;\nfloat r3dLd = 0.0;\nfloat r3dLe = 0.0;\nfloat r3dRg = 0.0;\nfloat r3dRm = 0.0;\nvec3 r3dTt, r3dTa, r3dTb;\nfloat r3dVar = 0.0;\nfloat r3dSo = 0.0;\nfloat r3dHr = 0.0;\nvec3 r3dCg = vec3( 0.0 );\n#ifdef R3D_BODY\nfloat r3hG( float s, float w ) { return exp( -0.5 * s * s / ( w * w ) ); }\nvoid r3hL( float s, vec3 g, float w, float d, float k, float px, inout float dk, inout vec3 gr ) { float we = max( w, 0.7 * px ), f = w / we, e = r3hG( s, we ); dk += k * f * r3hG( s, we * 1.5 ); gr += d * f * ( s / ( we * we ) ) * e * g; }\nvoid r3hJ( vec3 q, vec3 n, vec3 J, vec3 A, vec3 P, float rr, vec2 c, float dors, float px, inout float dk, inout vec3 gr ) { vec3 o = q - J; float d = dot( o, A ); if ( abs( d ) > 2.6 ) return; vec3 p = o - A * d; float r = length( p ); if ( r > rr ) return; float s = dot( n, P ), f = smoothstep( rr, rr * 0.75, r ), wp = f * smoothstep( -0.3, 0.35, s );\n  r3hL( d - c.x, A, 0.03, 0.02 * wp, 0.26 * wp, px, dk, gr ); if ( c.y < 9.0 ) r3hL( d - c.y, A, 0.03, 0.017 * wp, 0.22 * wp, px, dk, gr );\n  float wd = f * smoothstep( -0.1, -0.6, s ) * dors * smoothstep( 0.07, 0.025, px ); if ( wd > 0.001 ) { float u = d / 0.16 + 0.35 * sin( 3.0 * dot( p, vec3( 0.3, 0.5, 0.8 ) ) ), e = exp( - d * d / 0.3 ) * wd * ( 0.65 + 0.35 * sin( 2.7 * u + 3.0 * dot( p, vec3( 0.8, 0.2, 0.5 ) ) ) ); dk += 0.06 * e * ( 0.5 - 0.5 * cos( 6.2832 * u ) ); gr += A * ( 0.004 * e * 39.3 * sin( 6.2832 * u ) ); } }\nvoid r3hC( float a, float b, vec3 U, vec3 V, vec3 k, vec2 lim, vec2 fade, float w, float d, float dk0, float wp, float px, inout float dk, inout vec3 gr ) { if ( b < lim.x - 0.3 || b > lim.y + 0.3 ) return; float ab = k.x + k.y * b + k.z * b * b + 0.03 * sin( 3.1 * b + 0.7 ) + 0.012 * sin( 9.7 * b ), sl = k.y + 2.0 * k.z * b + 0.093 * cos( 3.1 * b + 0.7 ) + 0.116 * cos( 9.7 * b ); float ns = inversesqrt( 1.0 + sl * sl ), s = ( a - ab ) * ns; vec3 g = ( U - V * sl ) * ns; float t = min( smoothstep( lim.x, lim.x + fade.x, b ), smoothstep( lim.y, lim.y - fade.y, b ) ) * wp; if ( t < 0.001 ) return; r3hL( s, g, w * ( 0.6 + 0.4 * t ), d * t, dk0 * t, px, dk, gr ); }\n#endif\n#ifdef R3D_MAP\nuniform sampler2D r3dH;\nuniform vec4 r3dU;\n#endif\n#ifdef R3D_BODY\nvarying vec2 vR3dH;\n#endif\n#ifdef R3D_VES\nvarying float vR3dO;\nfloat r3vf = 0.0; vec3 r3vp = vec3( 0.0 );\n#ifdef R3D_NZ\n#define R3VN( p ) texture( r3dNz, ( p ) * 0.03125 ).x\n#else\n#define R3VN( p ) 0.5\n#endif\n#endif\n' +
     // two soft lamps that stay with the camera (view space): a large one up and to the left, a small one to the right
     'vec3 r3dLamp( vec3 d, float k, float g ) {\n' +
     '  float a = dot( d, vec3( -0.45, 0.72, 0.53 ) ), b = dot( d, vec3( 0.74, 0.28, 0.61 ) );\n' +
@@ -424,8 +428,22 @@
     '    r3th = 1.0 - smoothstep( 0.6 / r3dM.z, 1.2 / r3dM.z, sqrt( ( dot( r3ka, r3ka ) + dot( r3kb, r3kb ) ) / ( dot( r3pa, r3pa ) + dot( r3pb, r3pb ) + 1e-9 ) ) );\n' +
     '  }\n' +
     F_COAT +
+    // the trachea and bronchi (r3dR.x: the length of one ring and its gap, cm): rounded cartilage rings along the tube (vR3dP.y runs along
+    // it), a sunken, pinker and duller soft wall between them, and a back wall (toward the spine, -z) that is all soft wall, as the rings
+    // are open there. The relief is the slope of the ring's edge, added to the normal in F_NORMAL (r3dRg)
+    '  if ( r3dR.x > 0.0 ) {\n' +
+    '    float r3ru = vR3dP.y / r3dR.x, r3re = 0.2, r3rd = 0.02; r3ru += 0.05 * sin( 2.1 * vR3dP.x + 3.7 * floor( r3ru ) + 0.8 * vR3dP.z ); float r3rf = fract( r3ru );\n' +      // (no two rings quite alike)
+    '    float r3rh = smoothstep( 0.0, r3re, r3rf ) * ( 1.0 - smoothstep( r3dR.y - r3re, r3dR.y, r3rf ) ), r3rf2 = fract( r3ru + r3rd );\n' +
+    '    float r3rh2 = smoothstep( 0.0, r3re, r3rf2 ) * ( 1.0 - smoothstep( r3dR.y - r3re, r3dR.y, r3rf2 ) );\n' +
+    '    float r3rc = 1.0 - smoothstep( 0.0, 0.07, r3rf ) * ( 1.0 - smoothstep( r3dR.y - 0.07, r3dR.y, r3rf ) );\n' +      // the soft wall itself, narrower than the rounded edges of the rings
+    '    float r3bk = smoothstep( -0.15, -0.6, dot( normalize( vNormal ), normalize( ( viewMatrix * vec4( 0.0, 0.0, 1.0, 0.0 ) ).xyz ) ) );\n' +
+    '    float r3rs = 1.0 - smoothstep( 1.5, 4.0, fwidth( r3ru ) * 60.0 );\n' +      // from far away the rings are thinner than a point of the screen
+    '    r3rh = mix( r3rh, 0.0, r3bk ); r3rh2 = mix( r3rh2, 0.0, r3bk ); r3dRm = max( r3rc, r3bk ); r3dRg = - ( r3rh2 - r3rh ) / r3rd * r3dR.z * r3rs / r3dR.x * 0.1;\n' +
+    '    r3c *= mix( 1.0, 0.86, r3dRm * r3rs ); r3so *= 1.0 - 0.3 * r3dRm; roughnessFactor = mix( roughnessFactor, min( roughnessFactor + 0.3, 1.0 ), r3dRm );\n' +
+    '  }\n' +
     '  r3c = mix( vec3( 1.0 ), r3c, r3dA.z * r3so * ( 0.4 + 0.6 * r3th ) ) * mix( 1.0, r3g, r3dM.y * r3so );\n' +
-    '  if ( r3dS.w > 0.0 ) diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 1.03, 1.0, 0.95 ) * dot( diffuseColor.rgb, vec3( 0.25, 0.6, 0.15 ) ), r3dS.w );\n' +
+    '  if ( r3dS.w > 0.0 ) diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 1.03, 1.0, 0.95 ) * dot( diffuseColor.rgb, vec3( 0.25, 0.6, 0.15 ) ), r3dS.w * ( 1.0 - 0.8 * r3dRm ) );\n' +
+    '  if ( r3dRm > 0.0 ) diffuseColor.rgb *= mix( vec3( 1.0 ), vec3( 0.95, 0.62, 0.58 ), r3dRm * r3dR.w );\n' +
     '  diffuseColor.rgb *= R3D_TONE( r3c );\n' +
     '  float r3o = r3nx.b * r3w.x + r3ny.b * r3w.y + r3nz.b * r3w.z;\n' +
     '  #ifdef R3D_VES\n  diffuseColor.rgb = mix( diffuseColor.rgb, r3vp, saturate( r3o * r3dA.w * r3so ) );\n  #else\n  diffuseColor.rgb = mix( diffuseColor.rgb, r3dB.rgb, saturate( r3o * r3dA.w * r3th * r3so ) );\n  #endif\n' +
@@ -502,6 +520,7 @@
     '  if ( r3dM.w < -0.5 ) { vec3 q = normalize( vR3dP ); normal = normalize( vR3dT * q.x + vR3dA * q.y + vR3dB * q.z ); r3dNs = normal; }\n' +      // the eyeball is a ball
     '  vec2 r3tx = r3nx.rg * 2.0 - 1.0, r3ty = r3ny.rg * 2.0 - 1.0, r3tz = r3nz.rg * 2.0 - 1.0;\n' +
     '  vec3 r3d = vec3( 0.0, r3tx.y, r3tx.x ) * r3w.x + vec3( r3ty.x, 0.0, r3ty.y ) * r3w.y + vec3( r3tz.x, r3tz.y, 0.0 ) * r3w.z;\n' +
+    '  r3d.y += r3dRg / max( r3dA.y, 0.05 );\n' +      // the edges of the rings of an airway
     '  float r3s = r3dA.y * r3dFd;\n  #ifdef R3D_BODY\n  if ( vR3dS > 1.5 ) r3s = 0.0;\n  #endif\n' +
     '  r3s *= 1.0 - ( r3dLd > 0.5 ? 0.55 : 0.35 ) * r3dSo;\n' +
     '  #ifdef DOUBLE_SIDED\n    r3s *= gl_FrontFacing ? 1.0 : -1.0;\n  #endif\n' +
@@ -598,7 +617,7 @@
       var K = s.K, u = sh.uniforms;
       if (K.d.ves && NZ.value) u.r3dNz = NZ;
       if (K.uH) { u.r3dH = K.uH; u.r3dU = K.uU; } if (K.uP) { u.r3dSp = K.uP; u.r3dSq = K.uQ; }
-      u.r3dC = K.uC; u.r3dN = K.uN; u.r3dA = K.uA; u.r3dB = K.uB; u.r3dF = K.uF; u.r3dS = K.uS; u.r3dM = K.uM; u.r3dG = K.uG; u.r3dV = K.uV; u.r3dD = K.uD; u.r3dTh = K.uT; u.r3dPx = PXU;
+      u.r3dC = K.uC; u.r3dN = K.uN; u.r3dA = K.uA; u.r3dB = K.uB; u.r3dF = K.uF; u.r3dS = K.uS; u.r3dM = K.uM; u.r3dR = K.uR; u.r3dG = K.uG; u.r3dV = K.uV; u.r3dD = K.uD; u.r3dTh = K.uT; u.r3dPx = PXU;
       vs = vs.replace(A_COMMON, A_COMMON + (K.uP ? '\n#define R3D_BODY 1' : '') + (K.d.ves ? '\n#define R3D_VES 1' : '') + V_DECL).replace(RE_MAIN, function (x) { return x + V_MAIN; }).replace(A_VIEW, V_BACK); u.r3dBk = K.key === 'skin' ? NONE : BACK;
       fs = fs.replace('#define r3dOpq 1\n', '#define r3dOpq 1\n' + (K.uH ? '#define R3D_MAP 1\n' : '') + (K.uP ? '#define R3D_BODY 1\n' : '') + (K.d.ves ? '#define R3D_VES 1\n#define R3S( r, g, b ) ' + (GAMMA ? 'vec3( r, g, b )' : 'pow( vec3( r, g, b ), vec3( 2.2 ) )') + '\n' + (fs.indexOf('r3dNz;') < 0 && NZ.value ? '#define R3D_NZ 1\nuniform highp sampler3D r3dNz;\n' : '') : '') + '#undef USE_CLEARCOAT\n#undef USE_SHEEN\n#define R3D_TONE( c ) ' + (GAMMA ? '( c )' : '( ( c ) * ( c ) )') + '\n' + F_DECL)
         .replace(A_COLOR, F_COLOR + A_COLOR).replace(A_NORMAL, F_NORMAL + A_NORMAL).replace(A_FILM, F_FILM + A_FILM);
@@ -1618,7 +1637,7 @@
   }
   // Light mode has no windows. Glass bones are all of one color, so their order among each other does not show; vessels get their
   // far wall, as in section 8, which hides whatever lies behind them. Other see-through parts are drawn one by one there.
-  var GLASS = {bone: 1, cartilage: 1};
+  var GLASS = {bone: 1, cartilage: 1, airway: 1};
   // Full look: small see-through parts of the joints (SIMS.see). They are drawn far to near inside their bundle, as three.js
   // does it with single parts, and put in order again after each 10 degrees of a turn.
   function seen9(m) { var s = m && m.__r3d; return SEE && look() && s && s.K && m.transparent === true && m.opacity < 0.995 && SEE[s.K.key] || 0; }

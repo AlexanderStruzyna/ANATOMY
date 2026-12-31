@@ -228,6 +228,15 @@ vec3 rnd3(vec3 c){ return texelFetch(r3dNz,ivec3(c)&31,0).yzw; }
 vec2 lobes(vec3 p, out vec3 g){ vec3 i=floor(p-0.5), f=p-i; float e=0.0, id=0.0; g=vec3(0.0);
   for(int a=0;a<8;a++){ vec3 o=vec3(float(a&1), float((a>>1)&1), float((a>>2)&1)), h=rnd3(i+o), r=o+0.5+(h-0.5)*0.8-f; float l=length(r)+1e-4, w=exp(-13.0*l); e+=w; id+=h.x*w; g-=w*r/l; }
   g/=e; return vec2(-log(e)/13.0, id/e); }
+#else
+// no noise picture (the realism module is off or the graphics died, real3d.js "safe"): the same three helpers from a hash, so every shader still compiles (2026-12-31)
+float h3hF(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,37.719)))*43758.5453); }
+float vn(vec3 p){ vec3 i=floor(p), f=p-i; f=f*f*(3.0-2.0*f);
+  return mix(mix(mix(h3hF(i),h3hF(i+vec3(1,0,0)),f.x),mix(h3hF(i+vec3(0,1,0)),h3hF(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3hF(i+vec3(0,0,1)),h3hF(i+vec3(1,0,1)),f.x),mix(h3hF(i+vec3(0,1,1)),h3hF(i+vec3(1,1,1)),f.x),f.y),f.z); }
+vec3 rnd3(vec3 c){ return vec3(h3hF(c), h3hF(c+11.3), h3hF(c+27.7)); }
+vec2 lobes(vec3 p, out vec3 g){ vec3 i=floor(p-0.5), f=p-i; float e=0.0, id=0.0; g=vec3(0.0);
+  for(int a=0;a<8;a++){ vec3 o=vec3(float(a&1), float((a>>1)&1), float((a>>2)&1)), h=rnd3(i+o), r=o+0.5+(h-0.5)*0.8-f; float l=length(r)+1e-4, w=exp(-13.0*l); e+=w; id+=h.x*w; g-=w*r/l; }
+  g/=e; return vec2(-log(e)/13.0, id/e); }
 #endif
 vec3 h3Bump(vec3 n, vec3 h, vec3 vp){ vec3 dpx=dFdx(-vp), dpy=dFdy(-vp); float dhx=h.y-h.x, dhy=h.z-h.x; vec3 r1=cross(dpy,n), r2=cross(n,dpx); float det=dot(dpx,r1); vec3 g=sign(det)*(dhx*r1+dhy*r2); return normalize(abs(det)*n - g); }
 `;

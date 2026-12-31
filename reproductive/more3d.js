@@ -1,20 +1,21 @@
 // Extra 3D anatomy for the reproductive simulator, pelvis (drawn by anat3d.js). Units cm; -x is the patient's right, +z front.
 window.MORE3D = {unit: 1, minDist: 8, ready: 'Right inguinal ligament', groups: [
  {id: 'peri', name: 'Pelvic peritoneum', when: 'Uterus \\(body', items: [
-  {n: 'Rectouterine pouch (pouch of Douglas)', type: 'sheet', kind: 'sheet', color: 0xf2c9b4, rows: [
-    [[-2.2, 85.4, 8.2], [0, 85.8, 7.9], [2.2, 85.4, 8.2]],
-    [[-1.7, 82.0, 6.9], [0, 81.8, 6.6], [1.7, 82.0, 6.9]],
+  {n: 'Rectouterine pouch (pouch of Douglas)', type: 'sheet', kind: 'sheath', color: 0xf2c9b4, rows: [   // 2026-12-31: rows follow the flattened uterus (core.js shapeUterus): its back, the back of the cervix, the fornix, then up the rectum
+    [[-2.2, 85.4, 10.2], [0, 85.8, 10.3], [2.2, 85.4, 10.2]],
+    [[-1.9, 83.2, 8.7], [0, 83.0, 8.6], [1.9, 83.2, 8.7]],
+    [[-1.6, 81.0, 7.0], [0, 80.8, 6.8], [1.6, 81.0, 7.0]],
     [[-1.7, 79.9, 5.9], [0, 79.6, 5.7], [1.7, 79.9, 5.9]],
     [[-1.9, 82.4, 4.9], [0, 82.6, 5.1], [1.9, 82.4, 4.9]],
     [[-2.2, 86.4, 4.5], [0, 86.8, 4.7], [2.2, 86.4, 4.5]]],
    what: 'The lowest point of the peritoneal cavity in a woman standing or lying: a pocket of peritoneum between the back of the uterus and upper vagina (posterior fornix) and the front of the rectum.', does: 'Where free fluid, blood and pus collect by gravity.', clin: 'Free fluid here on pelvic ultrasound (FAST pelvic view): ruptured ectopic pregnancy, ruptured ovarian cyst, pelvic abscess. Can be reached through the posterior vaginal fornix (culdocentesis) and felt on rectal or vaginal exam. Endometriosis often plants here (deep dyspareunia).'},
-  {n: 'Vesicouterine pouch', type: 'sheet', kind: 'sheet', color: 0xf2c9b4, rows: [
-    [[-2.2, 85.2, 12.8], [0, 85.4, 13.0], [2.2, 85.2, 12.8]],
-    [[-1.8, 83.3, 11.4], [0, 83.1, 11.2], [1.8, 83.3, 11.4]],
-    [[-2.2, 84.4, 10.4], [0, 84.6, 10.2], [2.2, 84.4, 10.4]]],
+  {n: 'Vesicouterine pouch', type: 'sheet', kind: 'sheath', color: 0xf2c9b4, rows: [   // 2026-12-31: front of the lower body, the reflection at the isthmus, then over the dome of the bladder
+    [[-2.0, 84.8, 12.3], [0, 85.0, 12.5], [2.0, 84.8, 12.3]],
+    [[-1.8, 82.9, 10.9], [0, 82.8, 10.8], [1.8, 82.9, 10.9]],
+    [[-2.3, 82.5, 12.4], [0, 82.6, 12.2], [2.3, 82.5, 12.4]]],
    what: 'Shallow peritoneal pocket between the front of the uterus and the dome of the bladder.', does: 'Lets the bladder fill and the uterus tilt without tearing the peritoneum.', clin: 'Opened at cesarean section to push the bladder down before the lower segment incision. Adhesions here make repeat cesareans harder.'}]},
  {id: 'ing', name: 'Inguinal canal', items: [
-  {n: '{S} inguinal canal', sides: ['R', 'L'], mirrorX: true, kind: 'sheet', r: 0.5, caps: false, pts: [[-6.6, 87.2, 14.3], [-5.2, 85.4, 14.9], [-3.9, 83.4, 15.5], [-2.8, 81.8, 16.0]],
+  {n: '{S} inguinal canal', sides: ['R', 'L'], mirrorX: true, kind: 'sheath', r: 0.5, caps: false, pts: [[-6.6, 87.2, 14.3], [-5.2, 85.4, 14.9], [-3.9, 83.4, 15.5], [-2.8, 81.8, 16.0]],
    what: 'Oblique tunnel about 4 cm long through the lower abdominal wall, just above the medial half of the inguinal ligament, from the deep ring to the superficial ring.', does: 'Carries the spermatic cord (or the round ligament of the uterus) and the ilioinguinal nerve.', clin: 'Indirect hernia: enters through the deep ring, lateral to the inferior epigastric artery, and can reach the scrotum. Direct hernia: pushes through the back wall medial to it (Hesselbach triangle).'},
   {n: '{S} deep inguinal ring', sides: ['R', 'L'], mirrorX: true, kind: 'ligament', r: 0.09, closed: true, caps: false, pts: [[-6.6, 87.75, 14.3], [-6.15, 87.2, 14.3], [-6.6, 86.65, 14.3], [-7.05, 87.2, 14.3]],
    what: 'Opening in the transversalis fascia about 1.5 cm above the midpoint of the inguinal ligament.', does: 'Entrance of the canal; the inferior epigastric artery runs just medial to it.', clin: 'Pressure over the deep ring controls an indirect hernia when the patient coughs (deep ring occlusion test).'},

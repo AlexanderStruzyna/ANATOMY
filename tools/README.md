@@ -394,6 +394,36 @@ of one joined wall with the same planner as the vessels simulator (`vesseltree.j
 - `stamp.py`: a bare `import './x.js?v=..'` (no `from`) was not stamped; `tools/check_stamps.py` finds such a case.
 - Not measured on a real phone or on the Mac.
 
+### Rings on the trachea and bronchi (real3d.js kind `airway`, 2026-12-31)
+
+The trachea and bronchi took the `cartilage` kind and came out as a smooth pearly hose. The new kind `airway` (same picture, warmer, less wet)
+draws the rings in the shader: `ring: [period cm, share of it that is cartilage, depth, pinkness of the soft wall]` (0.6, 0.74, 0.16, 0.55).
+The place along the tube is `vR3dP.y`, which the fiber course (section 5, `fib: 1, ax: 1`) lays along the tube; each ring is a rounded
+ridge (`r3rh`) whose edge slope goes into the normal in F_NORMAL (`r3dRg`), the narrow wall between rings (`r3dRm`) is pinker, duller and
+keeps its color (no `pale`), and where the surface faces the back of the body (world -z, `vNormal` against `viewMatrix * (0, 0, 1)`) the
+rings fade out: the back wall of the trachea is all soft wall. Rings also fade when one period is under about 15 points of the screen.
+Names decide this before the category words (PRE), since the hormone simulator's trachea carries `cart2` like the costal cartilages; the
+lungs are left out (`SIM === 'lungs'`), they band their own airway in lungs/core.js. One shared material takes one look, so the hormone
+simulator gives the trachea and bronchi their own `MAT.airway`. The heart's trachea and bronchi take the kind by name; the whole-body
+and lungs simulators were opened to check that the shader still compiles with the new uniform `r3dR`.
+
+### Outline shells stay outside the part (endocrine/core.js `outline`, heart3d.js fallback noise, 2026-12-31)
+
+The hormone simulator's outline is a copy of the part pushed out along its normals (back faces only). On a lumpy part such as the pancreas the
+shell crosses the surface in the crevices and showed there as cyan speckles. Now a mask pass marks the part's own pixels in stencil bit 7
+(the bit selglow.js uses and clears before its own pass; the cut faces use bits 0 to 6) and the shell draws only where the bit is clear, then
+a full-screen pass clears the bit. Without a stencil buffer the old look comes back by itself.
+heart3d.js: with no noise picture (`?r3d=0`, or real3d.js in its safe mode) the heart shaders called `vn`, `rnd3` and `lobes` that only the
+R3D_NZ branch defined, so every heart material failed to compile. The `#else` branch now defines the three from a hash.
+
+### The uterus as a flattened pear (reproductive/core.js `shapeUterus`, 2026-12-31)
+
+The packed uterus in repro.bin is a ball (4.6 wide, 5 tall, 4.9 deep). `shapeUterus()` reshapes it and the endometrium once at load, in the
+body's own frame (long axis (0.04, 0.74, 0.68), already leaning over the bladder): half as thick, wider at the fundus, narrower at the
+isthmus, the fundus 0.5 cm higher. The cervix junction and the corners where the tubes enter stay put, so no saved view or step moves.
+The pouches of peritoneum and the inguinal canals in reproductive/more3d.js use the new anat3d.js kind `sheath` (see-through film, 0.32),
+and the pouch rows follow the flattened body. To re-fit a row, cast a ray at the uterus mesh (`new THREE.Raycaster()`) from the midline.
+
 ### Sides of thin vessels and cords (vesseltree.js `sides`, anat3d.js `tubeGeo`, 2026-12-31)
 
 A seven-sided vein showed its corners on its outline in the close-ups of the hormone simulator. Thin vessels of the tree now get 9, 11 or 14 sides

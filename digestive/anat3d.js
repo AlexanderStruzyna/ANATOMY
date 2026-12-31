@@ -99,6 +99,7 @@
     muscle:  {c: 0xa8433d, r: 0.5, cc: 0.35, st: 18, sa: 0.2},
     fat:     {c: 0xe9c25a, r: 0.45, cc: 0.4, n: 6, na: 0.2, cell: 1},
     sheet:   {c: 0xf0d2b8, r: 0.4, cc: 0.5, o: 0.5, n: 3, na: 0.12},
+    sheath:  {c: 0xe9e2cf, r: 0.5, cc: 0.3, o: 0.32, n: 3, na: 0.1},   // a thin fascial or peritoneal film: see-through, what runs inside stays visible (2026-12-31)
     duct:    {c: 0x6e9a48, r: 0.4, cc: 0.55, n: 2, na: 0.1},
     gland:   {c: 0xc47a66, r: 0.5, cc: 0.35, n: 7, na: 0.2, cell: 1},
     cartilage:{c: 0xc7d5df, r: 0.3, cc: 0.6, o: 0.95, n: 3, na: 0.08},
@@ -114,7 +115,7 @@
     var key = kind + ':' + (color || ''); if (MATS[key]) return MATS[key];
     var k = KIND[kind] || KIND.sheet;
     var m = new T.MeshPhysicalMaterial({color: color || k.c, roughness: k.r, metalness: 0, clearcoat: k.cc, clearcoatRoughness: 0.35, sheen: 0.4, sheenColor: new T.Color(0xffffff).multiplyScalar(0.25), sheenRoughness: 0.6,
-      transparent: !!k.o, opacity: k.o || 1, depthWrite: !k.o || k.o > 0.8, side: kind === 'sheet' ? T.DoubleSide : T.FrontSide});
+      transparent: !!k.o, opacity: k.o || 1, depthWrite: !k.o || k.o > 0.8, side: kind === 'sheet' || kind === 'sheath' ? T.DoubleSide : T.FrontSide});
     var sc = 1 / (window.MORE3D && window.MORE3D.unit || 1);
     m.onBeforeCompile = function (sh) {
       sh.uniforms.x3Hl = HL;
@@ -263,7 +264,7 @@
     addUV(g); g.computeBoundingSphere();
     var mesh = new T.Mesh(g, mat(it.kind || 'nerve', it.color || (window.MORE3D.colors || {})[it.kind])); mesh.name = name;
     mesh.userData.x3d = {it: it, side: side, n: name};
-    mesh.renderOrder = it.kind === 'sheet' ? 2 : 0;
+    mesh.renderOrder = it.kind === 'sheet' || it.kind === 'sheath' ? 2 : 0;
     var parent = ctx.anchor ? ctx.anchor.parent : X.scene, h = holderFor(parent);
     // geometry is in world space; the holder follows the parent, so convert into the parent's frame
     parent.updateWorldMatrix(true, false);
