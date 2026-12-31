@@ -525,18 +525,33 @@ html.cwsplit body{overflow:hidden}`;
     G.fx = !!(window.TissueFX && window.TissueFX.on); G.clean = !!window.CaseWalk.clean || small; G.rows = []; G.head = '';
     G.scene = k; G.begin(k + '|' + G.fk.toFixed(2)); G.t = (now - t0) / 1000; G.lt = lt; G.p = s.p || {}; G.foot = 0; G.step = 0; G.on = () => 1; G.only = () => 1; G.tx = 0; G.n = 1;
     if (zoom && zoom.k === 1 && G.taken) { const q = 46 / (Math.min(cv.width / VW, cv.height / H) * cv.clientWidth / cv.width); G.taken(VW - q, H - q, q, q); }   // words keep clear of the + button
+    if (G._bef && G.taken) G.taken(G._bef[0], G._bef[1], G._bef[2], G._bef[3]);   // words keep clear of the small Before picture
     G._rw = true; try { f(G, s.p || {}, s); } catch (e) { console.warn('casewalk anim', s.anim, e); } G._rw = false;
     if (G.fx) { ctx.restore(); ctx.save(); try { G.finish(box); } catch (e) { console.warn('casewalk finish', e); } } else try { G.post && G.post(); } catch (e) {}
     try { G.done(); } catch (e) {}
     ctx.restore();
   }
+  // a small "Before" picture in one corner of a treatment step: the same drawing at its first moment, so the change stays visible once it has played.
+  // {animation: corner 'tl' | 'tr' | 'bl' | 'br' or a function of the step's settings}; a simulator adds its own with `before` when it registers
+  const BEF = {tx_abx: 'tr', tx_fluids: 'bl', tx_diuretic: 'bl'}; let bcv = null, bkey = '';
+  const befOf = s => { const q = s && (REG.before && s.anim in REG.before ? REG.before[s.anim] : BEF[s.anim]), c = typeof q === 'function' ? q(s.p || {}) : q; if (!c) return null;
+    const w = Math.min(300, VW * .32), h = w * H / W * (W / VW < 1 ? 1 : 1), top = G.clean ? 8 : 62; return [c[1] === 'l' ? 8 : VW - w - 8, c[0] === 't' ? top : H - h - (c === 'br' ? 56 : 8), w, h]; };
   function draw(now) {
     const cw = cv.width, ch = cv.height; if (!cur || cw < 2) return;
     // a new step fades in over the last picture of the step before it
     if (prev && fadeT < 1 && !snapOn) { snap = snap || document.createElement('canvas'); snap.width = cw; snap.height = ch; snap.getContext('2d').drawImage(cv, 0, 0); snapOn = true; }
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#05090d'; ctx.fillRect(0, 0, cw, ch);
     frame(cur.steps[step]); const sc = Math.min(cw / VW, ch / H), box = {x: (cw - VW * sc) / 2, y: (ch - H * sc) / 2, w: VW * sc, h: H * sc}; if (zoom) zoom.set(ctx, sc, box.x, box.y); else ctx.setTransform(sc, 0, 0, sc, box.x, box.y);
-    small = fk1 > 1; G.zw = zoom ? 1 / zoom.words() : 1; G.fk = (VW < W ? Math.max(1.32, fk1 * 1.1 * VW / W) : fk1) * G.zw; const back = G.frame && G.frame(VW); drawStep(cur.steps[step], (now - stepT0) / 1000, now, zoom ? zoom.box(box) : box); if (G.frame) G.frame(back); cap();
+    small = fk1 > 1; G.zw = zoom ? 1 / zoom.words() : 1; G.fk = (VW < W ? Math.max(1.32, fk1 * 1.1 * VW / W) : fk1) * G.zw; const back = G.frame && G.frame(VW);
+    const S0 = cur.steps[step], lt = (now - stepT0) / 1000; G.clean = !!window.CaseWalk.clean || small; const bef = befOf(S0), key = bef ? cur.id + '|' + step + '|' + cw + '|' + ch + '|' + VW : '';
+    if (bef && key !== bkey && (!zoom || zoom.k === 1)) { const lab = G.lab; G.lab = false; G._bef = null; try { drawStep(S0, .02, now, box); } finally { G.lab = lab; }
+      bcv = bcv || document.createElement('canvas'); bcv.width = Math.max(2, Math.round(box.w * .5)); bcv.height = Math.max(2, Math.round(box.h * .5)); bcv.getContext('2d').drawImage(cv, box.x, box.y, box.w, box.h, 0, 0, bcv.width, bcv.height); bkey = key;
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#05090d'; ctx.fillRect(0, 0, cw, ch); ctx.restore(); }
+    const showB = bef && key === bkey && lt > 1.2; G._bef = showB ? bef : null;
+    drawStep(S0, lt, now, zoom ? zoom.box(box) : box);
+    if (showB) { const [x, y, w, h] = bef; ctx.save(); ctx.globalAlpha = Math.min(1, (lt - 1.2) / .6); ctx.fillStyle = '#05090d'; ctx.fillRect(x - 2, y - 2, w + 4, h + 4); ctx.drawImage(bcv, x, y, w, h); ctx.strokeStyle = '#ffb04a'; ctx.lineWidth = 2.5; ctx.strokeRect(x, y, w, h);
+      const fs = Math.round(15 * Math.min(1.5, G.fk)); ctx.font = '800 ' + fs + 'px system-ui,sans-serif'; const tw = ctx.measureText('Before').width + 14; ctx.fillStyle = 'rgba(6,12,18,.9)'; ctx.fillRect(x, y, tw, fs + 8); ctx.fillStyle = '#ffb04a'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText('Before', x + 7, y + fs / 2 + 4); ctx.restore(); }
+    if (G.frame) G.frame(back); cap();
     if (snapOn) { if (prev && fadeT < 1) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1 - ease(fadeT); ctx.drawImage(snap, 0, 0, cw, ch); ctx.restore(); } else snapOn = false; }
   }
   // Where the window stands when it opens on a computer, until the user moves it.
