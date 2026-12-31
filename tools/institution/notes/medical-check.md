@@ -40,7 +40,7 @@ no source was found or read, and places where the simulator and the text could d
 - Cardiac output and mixed venous oxygen come from the simulator. The outcome chart of the simulator is left out (since pull request 614 its lines start at zero while he has no pulse).
 - Pictures of a stroke, of a growth plate, of lungs and of deep sleep belong to other people. The pages say so where it matters.
 
-## heart:tachycm
+## heart:tachycm (pull request 617)
 
 - No cited source for: the usual ranges in the tables (CVP, PAOP, cardiac index, SvO2, 33 to 47 mL per square meter and beat, TSH, ferritin, troponin T, EF),
   a healthy pulse in sleep "often under 70", the rule with two resting pulses, the blood flow of the heart muscle in the pause, the meaning of each blood test,
@@ -55,3 +55,22 @@ no source was found or read, and places where the simulator and the text could d
 - Catheter numbers, the numbers after the shock, after the ablation and after three months come from the simulator. The step picture of the ablation shows a pulse of 72, the simulator 74 (the page says so).
   The step picture with his four chambers counts with an average body (3.4 liters a minute) and is left out, because 1.9 L/min for each square meter would be more in a man of his size.
 - Pictures of lungs, kidney hormones, a thyroid, a clot, early beats and a calf vein belong to other people. The pages say so where numbers or findings could be mistaken for his.
+
+## heart:jet
+
+- No cited source for: the usual ranges of a baby (cardiac index 3 to 5, lactate under 2, color back within two seconds), "a small, stiff ventricle cannot push out more with each beat",
+  the liver as a sponge, how to record from the atrial wire, the warning about bare wires, the clues of the look-alikes, calcium through a large vein and never together with bicarbonate or phosphate,
+  a new sample every four to six hours, potassium that moves in the cold, the box 5 to 10 beats above the spot, the table of pacing faults, the hand on the wires,
+  the order of taking things away except the first line (24 hours stable, review of 2021), and the words for the parents.
+- cAMP holds the HCN channels open: general physiology, told under the molecule picture without a source. That the injured cells build more HCN channels was shown in animals (review of 2021).
+- "Five hours over 200" and "one hour against nine hours" come from small groups of children (review of 2021; 11 children, 1991).
+- Amiodarone in children: the US label says that safety and effectiveness are not established (said). 5 mg/kg over an hour is the plan of one hospital, 2 mg/kg portions the plan of another.
+- Ivabradine: 0.05 mg/kg every 12 hours comes from the trial of 2021. For her it would be outside the US label (said).
+- Dexmedetomidine and magnesium were studied as prevention during the operation. As a treatment they are less well studied (said for dexmedetomidine).
+- The aims for the salts (magnesium above 1.6 mg/dL) are those of one hospital. The list of the simulator aims for 2 to 3 mg/dL. The page names both.
+- 94 °F (34.5 °C) is the temperature of the simulator. The two studies cooled to 32 to 34 °C or to a similar range.
+- The death numbers (16 against 2 of 100) come from 114 children in one hospital. The page says that they do not show how many died because of the rhythm.
+- Pulses, pressures, cardiac index and SvO2 after each step come from the simulator.
+- The picture of amiodarone at the leaking gates follows a study of the sinus node of rabbits (PubMed 17875953, read by the animations thread).
+- That the ECMO tubes of a baby go in at the neck or at the heart has no cited source.
+- Wires, breastbone, central line, ECMO and the example strips belong to other, mostly grown-up patients. The pages say so where it matters.

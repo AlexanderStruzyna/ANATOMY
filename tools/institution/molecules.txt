@@ -221,6 +221,9 @@ see: This block is one heart muscle cell, cut open. Calcium (white) comes in thr
 = b1ar-3~messenger | The messenger in a heart cell | cAMP (yellow) spreads under the wall. Calcium (white) comes in through the gates.
 see: This block is a piece of one heart muscle cell, cut open. The blue dots in its wall are the <b>beta-1 receptors</b> on which epinephrine knocks. Under the wall the messenger <b>cAMP</b> (yellow) is made and spreads into the cell. It holds the gates for calcium (white) open for longer, and it speeds up the pumps (SERCA) that fill the store. In every healthy runner this makes the beat stronger. In her one small spot it does too much.
 
+= b1ar-3~spot | The order that speeds up the spot | Epinephrine knocks on the blue receptors. The messenger cAMP (yellow) carries the order on.
+see: This block is a piece of a heart cell, cut open. The blue dots in its wall are the <b>beta-1 receptors</b>. When epinephrine from the drip knocks on them, the messenger <b>cAMP</b> (yellow) is made under the wall. In the wiring of the heart cAMP holds the leaking gates open, the HCN channels, so the next beat comes sooner. In healthy wiring this is useful. In a swollen spot it makes a fast rhythm even faster. The gates themselves are not drawn here.
+
 = b1ar-4~less | The same cell with less messenger | Less cAMP is made, and less calcium (white) comes in.
 see: This is the same heart cell. The yellow messenger cAMP is gone, and fewer white calcium balls come through the wall. The picture was drawn for a beta blocker, which locks the receptor. Adenosine reaches the same result on another way: it sits down on its own receptor and slows the enzyme that makes <b>cAMP</b>. The store no longer overflows, and the sparks end.
 
@@ -384,6 +387,9 @@ not: minimize
 see: This is the place where a nerve gives its order to a muscle. The messenger, acetylcholine, has to sit down in two places, then the gate in the middle opens and the muscle squeezes. The two red parts are the poison of a snake. They sit in exactly these places, and the muscle no longer hears the nerve. Antivenom catches the poison that still swims in the blood. What already sits here lets go only slowly, so antivenom has to come early, and the ventilator may have to breathe for the patient for days.
 on: antivenom
 for: neurotoxic | drooping
+
+= nachr-3~calm | A muscle relaxant at work | Both places for the nerve's messenger are taken. The muscle stays limp, and shivering stops.
+see: To make a muscle shiver, a nerve sends the messenger acetylcholine. It sits down on this protein in two places, a gate opens, and the muscle squeezes. A muscle relaxant such as rocuronium takes both places first. In the picture a snake poison does it (the red parts). A cold child then no longer shivers and no longer burns oxygen for it. The relaxant takes away only the movement, and not the fear. So the medicine for sleep always comes first and runs on for as long as the relaxant works.
 
 = actomyosin-1 | Dantrolene and the muscle | Calcium (bright green) uncovers the track, and the heads below can grab it. Dantrolene keeps calcium in its store.
 see: This is the inside of a muscle. The heads below want to grab the track above and pull, but a cable covers it. When calcium (the bright green balls) comes out of its store, the cable moves aside and the heads pull. In this patient calcium pours out without an end: every muscle pulls, becomes rigid and makes an enormous heat. Dantrolene shuts the store. Less calcium comes out, the muscles let go, and the heat falls.
