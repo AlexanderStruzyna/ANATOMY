@@ -4,9 +4,9 @@
 // Tap a layer to read about it. Scenes and text live in cutspecs.js. Opened from the device view and the device list.
 import {makeBody} from '../cutbody.js?v=331';
 import {makeWhy} from '../cutfx.js?v=330';
-import {THREE, S as SIM} from './core.js?v=925';
-import {OrbitControls} from './OrbitControls.js?v=925';
-import {CUT} from './cutspecs.js?v=925';
+import {THREE, S as SIM} from './core.js?v=926';
+import {OrbitControls} from './OrbitControls.js?v=926';
+import {CUT} from './cutspecs.js?v=926';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const rich = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(/ *\/\/ */).map((p, i, a) => a.length > 1 ? `<p>${p}</p>` : p).join('');   // **bold** and // for a new paragraph (tools/cellview/words/cuts.txt)
