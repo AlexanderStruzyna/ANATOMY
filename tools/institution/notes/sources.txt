@@ -820,3 +820,27 @@ vtpreg04 | Nakagawa, new ventricular arrhythmias in pregnancy (J Electrocardiol 
 adenlab26 | Adenosine injection, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d28ff4f3-baf4-4640-ae00-f0eb065417be
 metinj26 | Metoprolol tartrate injection, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05946833-9d66-4832-a0d8-b91b1ff01b8b
 verapinj26 | Verapamil injection, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1c993365-1b62-4524-e781-d307f28f63bc
+svttrop17 | Murer, troponin and healthy coronary arteries in supraventricular tachycardia (Cardiol J 2017) | https://pubmed.ncbi.nlm.nih.gov/28541600/
+eddrink24 | Gualberto, energy drinks, blood pressure and pulse, 17 trials (Nutr Rev 2024) | https://pubmed.ncbi.nlm.nih.gov/37695306/
+eddrink26 | Constantinou, energy drinks and rhythm problems in young people, a review (Medicina 2026) | https://pubmed.ncbi.nlm.nih.gov/42654430/
+fascchild08 | Suesaowalak, ventricular tachycardia from the left ventricle in children (J Med Assoc Thai 2008) | https://pubmed.ncbi.nlm.nih.gov/19127797/
+fasccal01 | Tsuchiya, verapamil and lidocaine on the slow part of the circuit (J Am Coll Cardiol 2001) | https://pubmed.ncbi.nlm.nih.gov/11300455/
+tendon96 | Thakur, false tendons in ventricular tachycardia of a healthy left ventricle (Circulation 1996) | https://pubmed.ncbi.nlm.nih.gov/8565167/
+tendrev26 | Xie, false tendons and ventricular rhythm problems, a review (Pacing Clin Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42948912/
+fasclong18 | Kawakami, 80 people with verapamil-sensitive ventricular tachycardia over 10 years (J Cardiovasc Electrophysiol 2018) | https://pubmed.ncbi.nlm.nih.gov/29226995/
+fascaden94 | Griffith, adenosine and verapamil in ventricular tachycardia of a healthy heart (Am J Cardiol 1994) | https://pubmed.ncbi.nlm.nih.gov/8160612/
+fascpeds26 | Li, medicines for sustained ventricular tachycardia in children (Front Pediatr 2026) | https://pubmed.ncbi.nlm.nih.gov/42780630/
+fascrev25 | Richardson, fascicular and papillary muscle arrhythmias, a review (Arrhythm Electrophysiol Rev 2025) | https://pubmed.ncbi.nlm.nih.gov/40458372/
+tmem20 | Gunaseelan, memory T waves in the emergency department (J Emerg Trauma Shock 2020) | https://pubmed.ncbi.nlm.nih.gov/33897151/
+tmem24 | Duras, T wave memory after an extra wire was removed, 180 children and young adults (Pacing Clin Electrophysiol 2024) | https://pubmed.ncbi.nlm.nih.gov/38742589/
+fasclong95 | Ohe, long-term outcome of verapamil-sensitive ventricular tachycardia, 37 people (J Am Coll Cardiol 1995) | https://pubmed.ncbi.nlm.nih.gov/7798526/
+fascweak98 | Anselme, constant fascicular tachycardia that weakened a heart (Pacing Clin Electrophysiol 1998) | https://pubmed.ncbi.nlm.nih.gov/9584309/
+fascmiss26 | Joshi, fascicular ventricular tachycardia in a man of 27 (Cureus 2026) | https://pubmed.ncbi.nlm.nih.gov/41700234/
+veraptab26 | Verapamil tablets, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e19ab8d8-dae5-489d-9805-7e7407bea06d
+fascabl19 | Creta, catheter treatment of fascicular tachycardia, 953 people (Int J Cardiol 2019) | https://pubmed.ncbi.nlm.nih.gov/30463682/
+fascabl23 | Wei, two ways of catheter treatment for fascicular tachycardia, 189 people (Europace 2023) | https://pubmed.ncbi.nlm.nih.gov/37971899/
+fascanti26 | Hassan, fascicular tachycardia after an overdose of promethazine (BMJ Case Rep 2026) | https://pubmed.ncbi.nlm.nih.gov/42637509/
+fascecg17 | Michowitz, telling fascicular tachycardia from blocked branches, 244 EKGs (Circ Arrhythm Electrophysiol 2017) | https://pubmed.ncbi.nlm.nih.gov/28899954/
+lewis16 | Aksu, the Lewis lead for finding P waves in wide, fast rhythms (Int J Cardiol 2016) | https://pubmed.ncbi.nlm.nih.gov/27694034/
+lewis22 | Yazaki, places of the electrodes for the Lewis lead (Intern Med 2022) | https://pubmed.ncbi.nlm.nih.gov/34744113/
+vtscore16 | Jastrzebski, the ventricular tachycardia score, 786 rhythms (Europace 2016) | https://pubmed.ncbi.nlm.nih.gov/25995387/
