@@ -4,8 +4,8 @@
 //    the test with the empty balloon. Names stand left and right of the picture (../names.js).
 import * as C from './core.js?v=905';
 import {VS, LM, devGroups} from './path.js?v=905';
-import {Sx} from './phys.js?v=905';
-import {FLOW} from './flow.js?v=905';
+import {Sx} from './phys.js?v=906';
+import {FLOW} from './flow.js?v=906';
 import {names} from '../names.js?v=2';
 const {THREE, S, U} = C, V = (x, y, z) => new THREE.Vector3(x, y, z), GLASS = ['cart_l'], BLUE = 0xbfeaff, AMBER = 0xffb84d;
 let open = null, layer = null, line = null, N = null;

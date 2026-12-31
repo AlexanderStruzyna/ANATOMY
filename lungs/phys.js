@@ -81,7 +81,7 @@ export function resetSim(pat, opts = {}) {
   Object.assign(Sx, {pat, vent:Object.assign(baseVent(), opts.vent || {}), dev:opts.dev || 'ra', devSet:Object.assign({L:2, F:40, IPAP:12, EPAP:6}, opts.devSet || {}),
     intubated:!!opts.intubated, ett:Object.assign({pos:'trach', depth:23, cuff:1, size:7.5, obst:0, kink:0}, opts.ett || {}), trach:!!opts.trach,
     disconnected:false, o2fail:false, V:0, Q:0, phase:'exp', tPhase:0, tLast:0, hold:null, holdRes:null, missed:0, double:0, Pprvc:Math.max(8, (opts.vent?.Pinsp) || 15), apneaT:0, backup:false, ptRun:0, missedT:[], doubleT:[], autoT:[], tEndInsp:-9, coughT:-9, pushT:-9, revT:-9, offT:-99,
-    lastBreaths:[], peakLast:0, arrest:false, alarms:[], events:[], log:[]});
+    lastBreaths:[], peakLast:0, arrest:false, alarms:[], events:[], log:[], o2tgt:null});
   if (Sx.intubated) Sx.dev = 'vent'; Sx.tStart = Sx.t;
   const g = opts.gas || {};
   Sx.PaCO2 = g.PaCO2 ?? 40; Sx.PaO2 = g.PaO2 ?? 90; Sx.HCO3 = pat.HCO3; Sx.lact = pat.lact; Sx.HR = pat.HR0; Sx.MAP = pat.MAP0; Sx.SBP = pat.SBP0;
