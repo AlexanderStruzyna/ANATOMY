@@ -3318,8 +3318,12 @@ capMode=function(){};
 {const _ac=applyCut;applyCut=function(){_ac();secUpdate()}}
 {const _vr=viewReset;viewReset=function(){_vr();secUpdate()}}
 const SECQ=new THREE.Quaternion(),SECZ=V(0,0,1);
+/* the cut face belongs to the kept half and points away from it: a camera on the kept side cannot see it. Drawn anyway, the face peeped out
+ under the brain as a thin coloured ledge wherever the slice was wider than the brain nearer the camera (seen while a step flew the camera
+ from a close-up to the slice view). So the face layer is off while the camera is on the kept side; with a wedge, while it is on the kept side of both planes. */
+function secFacing(){if(!SEC.on){camera.layers.enable(SECL);return}let hid=clipPlane.distanceToPoint(camera.position)>0.02;if(hid&&SEC.two&&clipPlane2.distanceToPoint(camera.position)<=0.02)hid=false;if(hid)camera.layers.disable(SECL);else camera.layers.enable(SECL)}
 (function secLoop(){const a=secActive();if(SEC.on&&typeof SECI!=='undefined'){const was=SECI.on;seciSync();if(SECI.on&&!was)secRegister()}if(SEC.slClip&&!a&&typeof SLICE!=='undefined'&&SLICE==='off'){SEC.slClip=false;secClip(false)}if(a!==SEC.on)secUpdate();if(SEC.on){if(++SEC.tick%20===0){secRegister();secClip(true)}for(const f of FILLS)f.visible=false;
-  const n=clipPlane.normal;SECQ.setFromUnitVectors(SECZ,n);for(const p of SEC.planes.values()){p.quaternion.copy(SECQ);p.position.copy(n).multiplyScalar(-clipPlane.constant+0.004);p.updateMatrixWorld()}secTwo()}
+  const n=clipPlane.normal;SECQ.setFromUnitVectors(SECZ,n);for(const p of SEC.planes.values()){p.quaternion.copy(SECQ);p.position.copy(n).multiplyScalar(-clipPlane.constant+0.004);p.updateMatrixWorld()}secTwo()}secFacing();
  requestAnimationFrame(secLoop)})();
 /* the pie wedge: the stencil copies are clipped by both planes (inside the wedge = inside both half-spaces), and every rank gets a second face on the
    second plane. The second face keeps the stencil (the first one clears it), so it is drawn before the first and the nearer of the two wins by depth. */

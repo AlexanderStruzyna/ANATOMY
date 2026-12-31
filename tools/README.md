@@ -474,6 +474,12 @@ Painting order of the lesions (index.html `secRegister`): the swelling (`PM.ede`
 size, because it encloses the clot and its face (kd 8, opaque paler brain) would otherwise cover the clot's face while the clot is still growing in an act
 (a blob's bounding sphere can be larger than the swelling's sphere at 70% of the volume). Seen as "no blood" in the ICH lessons (2026-12-30).
 
+Which side the camera is on (index.html `secFacing`, 2026-12-31): the painted faces, the stroke overlay, the hull, the skull rings and the deep cut
+all live on layer `SECL`. A cut face belongs to the kept half and points away from it, so a camera on the kept side (`clipPlane.distanceToPoint(camera.position) > 0`)
+cannot see it; drawn anyway, the face peeped out under the brain as a thin coloured ledge wherever the slice was wider than the brain nearer the camera
+(the camera flying from the stroke close-up to the "from the feet" slice view in the left M1 case). `secFacing()` in `secLoop` turns the layer off on the
+camera while it is on the kept side (with a wedge, on the kept side of both planes). The slice thumbnails render with their own camera and keep their faces.
+
 ## The heart (heart3d.js, heart/valves3d.js, tools/heart/)
 
 The model in `heart/heart.bin` is built from the original scan of BodyParts3D by `tools/heart/run.sh` (about 6 minutes; the order of the steps and what
