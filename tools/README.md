@@ -394,6 +394,19 @@ of one joined wall with the same planner as the vessels simulator (`vesseltree.j
 - `stamp.py`: a bare `import './x.js?v=..'` (no `from`) was not stamped; `tools/check_stamps.py` finds such a case.
 - Not measured on a real phone or on the Mac.
 
+### Rings on the trachea and bronchi (real3d.js kind `airway`, 2026-12-31)
+
+The trachea and bronchi took the `cartilage` kind and came out as a smooth pearly hose. The new kind `airway` (same picture, warmer, less wet)
+draws the rings in the shader: `ring: [period cm, share of it that is cartilage, depth, pinkness of the soft wall]` (0.6, 0.74, 0.16, 0.55).
+The place along the tube is `vR3dP.y`, which the fiber course (section 5, `fib: 1, ax: 1`) lays along the tube; each ring is a rounded
+ridge (`r3rh`) whose edge slope goes into the normal in F_NORMAL (`r3dRg`), the narrow wall between rings (`r3dRm`) is pinker, duller and
+keeps its color (no `pale`), and where the surface faces the back of the body (world -z, `vNormal` against `viewMatrix * (0, 0, 1)`) the
+rings fade out: the back wall of the trachea is all soft wall. Rings also fade when one period is under about 15 points of the screen.
+Names decide this before the category words (PRE), since the hormone simulator's trachea carries `cart2` like the costal cartilages; the
+lungs are left out (`SIM === 'lungs'`), they band their own airway in lungs/core.js. One shared material takes one look, so the hormone
+simulator gives the trachea and bronchi their own `MAT.airway`. The heart's trachea and bronchi take the kind by name; the whole-body
+and lungs simulators were opened to check that the shader still compiles with the new uniform `r3dR`.
+
 ### Outline shells stay outside the part (endocrine/core.js `outline`, heart3d.js fallback noise, 2026-12-31)
 
 The hormone simulator's outline is a copy of the part pushed out along its normals (back faces only). On a lumpy part such as the pancreas the
