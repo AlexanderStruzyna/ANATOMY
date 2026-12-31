@@ -10,7 +10,8 @@
     ett: ['airway', 'Airway and breathing', '🫁', 'Breathing tube', 'Through the mouth into the windpipe, joined to a ventilator'],
     trach: ['trach', 'Airway and breathing', '🫁', 'Tracheostomy tube', 'Through the front of the neck straight into the windpipe'],
     cdrain: ['chest', 'Chest', '🩺', 'Chest drain', 'Lets air, blood or fluid out from around the lung'],
-    needle: ['chest', 'Chest', '📍', 'Needle decompression', 'Lets trapped air out in seconds when the chest is under pressure']
+    needle: ['chest', 'Chest', '📍', 'Needle decompression', 'Lets trapped air out in seconds when the chest is under pressure'],
+    cvc: ['lines', 'Lines into blood vessels', '💉', 'Neck central line', 'Through the large neck vein to just above the heart']
   };
   const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
   const js = u => files[u] = files[u] || new Promise((ok, no) => { const s = document.createElement('script'); s.src = u + '?v=' + V; s.onload = ok; s.onerror = () => { delete files[u]; no(new Error('Could not load ' + u)); }; document.head.appendChild(s); });
@@ -40,7 +41,7 @@
   async function need(id) {
     if (!window.CaseWalk) { if (!window.CellView) await js(base + '../cellview.js'); await js(base + '../casewalk.js'); hook(); }
     if (!reg) window.CaseWalk.register({sim: SIM, current: () => null, anims: {}, own3d: true});
-    await Promise.all([js(base + '../brain-sim/devwalk.js'), import(base + 'stage.js?v=' + V)]); await js(base + '../brain-sim/devpics.js'); await js(base + 'kit.js'); await js(base + CAT[id][0] + '.js');
+    await Promise.all([js(base + '../brain-sim/devwalk.js'), import(base + 'stage.js?v=' + V)]); await js(base + '../brain-sim/devpics.js'); await js(base + 'kit.js'); await window.STAGE3D.loadLines(); await js(base + CAT[id][0] + '.js');
   }
   async function open(id, tab, p) {
     if (!CAT[id]) return; note('Loading ' + CAT[id][3].toLowerCase() + '…');
