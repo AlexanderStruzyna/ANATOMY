@@ -918,3 +918,43 @@ scavideo26 | Ungaro, 48 filmed cardiac arrests in sports (Br J Sports Med 2026) 
 scaschool22 | Schattenkerk, cardiac arrest in 111 high school athletes (Br J Sports Med 2022) | https://pubmed.ncbi.nlm.nih.gov/34716143/
 pedcpr26 | Obara, CPR with and without breaths, 26,785 children in Japan (JAMA Netw Open 2026) | https://pubmed.ncbi.nlm.nih.gov/43056114/
 aedflyer24 | American Heart Association, what is an AED, 2024 | https://cpr.heart.org/-/media/CPR-Files/Training-Programs/AED-Implementation/2024-updates/KJ1728_What_Is_An_AED_Flyer_pdf.pdf?sc_lang=en
+bendop14 | Thibodeau, short of breath when bending down, 102 people (JACC Heart Fail 2014) | https://pubmed.ncbi.nlm.nih.gov/24622115/
+dogatp99 | Shen, loss of ATP in the racing heart, dog study (Circulation 1999) | https://pubmed.ncbi.nlm.nih.gov/10562269/
+tcmbiop17 | Mueller, heart muscle under the microscope, 189 people (J Am Coll Cardiol 2017) | https://pubmed.ncbi.nlm.nih.gov/28449778/
+pigcell91 | Zellner, heart cells after 3 weeks of racing, pig study (Circ Res 1991) | https://pubmed.ncbi.nlm.nih.gov/1873861/
+aicrev15 | Gopinathannair, hearts weakened by a rhythm, a review (J Am Coll Cardiol 2015) | https://pubmed.ncbi.nlm.nih.gov/26449143/
+hfsign14 | Negi, crackles and the third heart sound, 133 people (PLoS One 2014) | https://pubmed.ncbi.nlm.nih.gov/24802880/
+icon06 | Januzzi, NT-proBNP in 1,256 breathless people (Eur Heart J 2006) | https://pubmed.ncbi.nlm.nih.gov/16293638/
+aicdiag24 | Schach, fast rhythm and an unexplained weak heart, 50 people (JACC Clin Electrophysiol 2024) | https://pubmed.ncbi.nlm.nih.gov/38483417/
+tcmflut09 | Pizzale, weak hearts in lasting flutter, 111 people (Can J Cardiol 2009) | https://pubmed.ncbi.nlm.nih.gov/19668781/
+pushahf23 | Ter Maaten, salt in the urine guides the dose, 310 people (Nat Med 2023) | https://pubmed.ncbi.nlm.nih.gov/37640861/
+landflut19 | Oka, a short acting beta blocker in flutter and fibrillation, 77 people (Circ J 2019) | https://pubmed.ncbi.nlm.nih.gov/30814430/
+diltef22 | Hasbrouck, diltiazem or metoprolol in a weak heart, 125 people (Am J Emerg Med 2022) | https://pubmed.ncbi.nlm.nih.gov/35623182/
+diltmet19 | Hirschy, metoprolol or diltiazem in a weak heart, 48 people (Am J Emerg Med 2019) | https://pubmed.ncbi.nlm.nih.gov/29731345/
+hfclot22 | Wybraniec, clots in the left atrium of 3,109 people (ESC Heart Fail 2022) | https://pubmed.ncbi.nlm.nih.gov/36039813/
+eliqlab26 | Apixaban (Eliquis) tablets, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0
+lowjoule10 | Mortensen, weak shocks in flutter, pilot trial (Int J Cardiol 2010) | https://pubmed.ncbi.nlm.nih.gov/20303606/
+fluabl09 | Perez, ablation of flutter in 10,719 people (Circ Arrhythm Electrophysiol 2009) | https://pubmed.ncbi.nlm.nih.gov/19808495/
+flutdrug00 | Natale, tablets or ablation in flutter, 61 people (J Am Coll Cardiol 2000) | https://pubmed.ncbi.nlm.nih.gov/10841241/
+tcmrate21 | Oka, slowing or ending flutter in a weak heart, 47 people (Int Heart J 2021) | https://pubmed.ncbi.nlm.nih.gov/33518651/
+tcmheal25 | Bachani, recovery hour by hour and week by week, 99 people (Pacing Clin Electrophysiol 2025) | https://pubmed.ncbi.nlm.nih.gov/39654479/
+tcmsev24 | De Larochelliere, recovery after ablation of flutter, 50 people (Am J Cardiol 2024) | https://pubmed.ncbi.nlm.nih.gov/38114044/
+aicvest26 | Yogarajah, a defibrillator vest for the waiting time (J Cardiovasc Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42138356/
+danish25 | Butt, DANISH after 13 years, 1,116 people (J Am Coll Cardiol 2025) | https://pubmed.ncbi.nlm.nih.gov/41123523/
+tcmrelapse04 | Nerheim, when the fast rhythm comes back, 24 people (Circulation 2004) | https://pubmed.ncbi.nlm.nih.gov/15226218/
+entrlab26 | Sacubitril and valsartan (Entresto) tablets, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=000dc81d-ab91-450c-8eae-8eb74e72296f
+aldalab26 | Spironolactone (Aldactone) tablets, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fed2822-3a03-4b64-9857-c682fcd462bc
+farxlab26 | Dapagliflozin (Farxiga) tablets, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=72ad22ae-efe6-4cd6-a302-98aaee423d69
+stronghf22 | Mebazaa, STRONG-HF, 1,078 people (Lancet 2022) | https://pubmed.ncbi.nlm.nih.gov/36356631/
+withaf26 | Segan, WITHDRAW-AF, 60 people (Eur Heart J 2026) | https://pubmed.ncbi.nlm.nih.gov/40830055/
+defaf26 | Li, DEFINITION-AF, 50 people (JAMA Netw Open 2026) | https://pubmed.ncbi.nlm.nih.gov/42360743/
+tredhf19 | Halliday, TRED-HF, 51 people (Lancet 2019) | https://pubmed.ncbi.nlm.nih.gov/30429050/
+tcmosa19 | Stronati, relapse in 107 people (J Clin Med 2019) | https://pubmed.ncbi.nlm.nih.gov/31500364/
+schlaf22 | Arzt, breathing pauses in sleep in 3,289 people with heart failure (ESC Heart Fail 2022) | https://pubmed.ncbi.nlm.nih.gov/36052740/
+truckosa22 | Adami, sleep tests in 243 professional drivers (Sleep Breath 2022) | https://pubmed.ncbi.nlm.nih.gov/34136978/
+truckcrash16 | Burks, sleep apnea treatment and truck crashes (Sleep 2016) | https://pubmed.ncbi.nlm.nih.gov/27070139/
+watchflut25 | Avidan, flutter on a watch, 75 people (CJC Open 2025) | https://pubmed.ncbi.nlm.nih.gov/41001270/
+watchmiss26 | Ratti, a watch that called flutter normal (Future Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41607371/
+sodium22 | Ezekowitz, SODIUM-HF, 806 people (Lancet 2022) | https://pubmed.ncbi.nlm.nih.gov/35381194/
+fmcsacv26 | FMCSA, cardiovascular guidance for medical examiners | https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/docs/cardio.pdf
+ahahf26 | American Heart Association, managing heart failure symptoms | https://www.heart.org/en/health-topics/heart-failure/warning-signs-of-heart-failure/managing-heart-failure-symptoms
