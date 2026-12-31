@@ -38,7 +38,7 @@
   // a large infarct swells over days 2 to 4; the running case stops at 24 hours, so the pressure step adds that swelling here
   const X7 = S => S && S.x7 && window.CASES7 && window.CASES7.X[S.x7] || null;   // details of the cases in cases7.js
   const bigInf = S => !X7(S) && S.kind === 'ischemic' && /malignant|large core|swell|carotid T/i.test(S.title || '');
-  { const _m = massNow; massNow = function () { let o = _m(); if (SC === st.g && SC && SC.swell) { const a = st.amp, sd = /^R/.test((SC.occl || [])[0] || '') ? -1 : 1; return Object.assign({}, o, {side: sd, V: 0, E: 90 * a, effac: .5 * a, shift: 1.05 * a, uncal: cl((a - .45) / .5, 0, 1) * .8, central: cl((a - .75) / .25, 0, 1) * .4, icp: 10 + 24 * a * a, supra: 1}); }
+  { const _m = massNow; massNow = function () { if (st.demo && SC === st.g) return Object.assign({V: 0, E: 0, hydro: 0, icp: 10, shift: 0, side: 0, T: 0, uncal: 0, central: 0, tonsil: 0, upward: 0, effac: 0, duret: 0, supra: 1}, st.mass); let o = _m(); if (SC === st.g && SC && SC.swell) { const a = st.amp, sd = /^R/.test((SC.occl || [])[0] || '') ? -1 : 1; return Object.assign({}, o, {side: sd, V: 0, E: 90 * a, effac: .5 * a, shift: 1.05 * a, uncal: cl((a - .45) / .5, 0, 1) * .8, central: cl((a - .75) / .25, 0, 1) * .4, icp: 10 + 24 * a * a, supra: 1}); }
       if (!st.on || SC !== st.g || st.amp >= 1) return o;
       const a = Math.max(.001, st.amp), r = Object.assign({}, o); for (const k of MASSK) if (typeof r[k] === 'number') r[k] *= a; r.icp = 10 + (r.icp - 10) * a;
       if (r.lm) r.lm = r.lm.map(L => Object.assign({}, L, {r: L.r * Math.cbrt(a)})); return r; }; }
@@ -353,7 +353,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
     const bx = lay.querySelector('.bx'), ln = lay.querySelector('.ln'), ar = lay.querySelector('.ar'); bx.innerHTML = ''; ln.innerHTML = ''; ar.innerHTML = '';
     const max = phone() ? 5 : 15;
     // on a slice, each deep part that the cut passes through gets its own dot-and-line label (found on the cut picture itself, so it follows the shift)
-    if (!a._an) { a._an = 1; const have = (a.labels || []).filter(Boolean).map(l => (l.title || l.n || '').toLowerCase()).join('|'), sd = IC.side ? (IC.side > 0 ? 0 : 1) : 1;
+    if (!a._an && !a.noanat) { a._an = 1; const have = (a.labels || []).filter(Boolean).map(l => (l.title || l.n || '').toLowerCase()).join('|'), sd = IC.side ? (IC.side > 0 ? 0 : 1) : 1;
       const cen = k => { const C = window.DEEPCUT && window.DEEPCUT.on && window.DEEPCUT.cent; if (!C || CUT === 'none') return null; const x = C[k * 2 + sd] || C[k * 2 + 1 - sd]; return x && x.n > 60 ? x : null; };
       const AN = [[4, 'Thalamus', 'Relay station to the cortex'], [2, 'Putamen', 'Movement control'], [1, 'Caudate', 'Movement and habits'], [3, 'Globus pallidus', 'Output of the basal ganglia'], [7, 'Corpus callosum', 'Joins the two halves'], [8, 'Hippocampus', 'Memory'], [6, 'Third ventricle', 'CSF']];
       const extra = AN.filter(x => !have.includes(x[1].toLowerCase())).map((x, i) => ({n: x[1], title: x[1], t: x[2], anat: 1, cut: false, at: 2.2 + i * .25, if: () => !!cen(x[0]), p: () => { const c = cen(x[0]); return c ? c.p : v3(0, 0, 0); }}));
@@ -393,6 +393,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
   let lastBar = '';
   function strip(a, seg, lt) {
     const S = st.g, n = []; const m = withG(() => safe(() => massNow(), {})), icp = Math.round(m.icp || 10);
+    if (a.nums) n.push(...(safe(() => a.nums(lt), null) || []));
     if (!a.still) { const mass = /ich|hern|tbi|tumor/.test(S.kind);
       n.push(['Time', S.swell ? 'Day ' + Math.round(1 + st.amp * 3) : withG(() => safe(() => fmtT(S.t), ''))]);
       if (mass && m.V > .5) n.push([S.kind === 'tumor' ? 'Tumor' : 'Blood', Math.round(m.V) + ' mL']);
@@ -657,7 +658,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
   function run(steps, i) {
     const S = SC; if (!S || !steps[i]) return; st.last = [steps, i];
     if (PLAY) { PLAY = false; $('#play').textContent = '▶'; }
-    if (!st.on) st.snap = snapGet();
+    if (!st.on) st.snap = snapGet(); if (st.demo) { st.demo = false; st.mass = null; setVent(1); }
     if (typeof FLY !== 'undefined') FLY = null; if (typeof anim !== 'undefined') anim = null;
     const I = info(S); let a = safe(() => direct(I, steps[i], i, steps.length), null) || {view: V.whole(), segs: [{d: 5, t: [I.sp[1], I.sp[1]], amp: [1, 1], say: ''}], still: 1};
     clearFx(); rs = 7; st.on = true; st.act = a; st.free = false; st.g = ghost(S, a.ev); if (a.swell) st.g.swell = 1; st.t0 = performance.now(); st.drawn = 0; st.seg = null; st.prev = 0; lastBar = '';
@@ -668,9 +669,19 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
   }
   // devices and herniation arrows switch layers on by themselves: put the act's own choice back
   function look2(v) { const L = ' ' + (v.on || '') + ' '; for (const k of ['skull', 'dura', 'hern', 'labels', 'land']) if (G[k]) { const w = L.includes(' ' + k + ' '); if (G[k].visible !== w) setLayer(k, w); } if (G.dev) G.dev.visible = true; glassy(1); }
-  function redo(force) { try { paint(); applyMass(!!force); if (force) paint(); if (clipFlip) clipPlane.set(...clipFlip); } catch (e) { console.warn('stage3d', e); } st.drawn = performance.now(); }
+  function redo(force) { try { paint(); applyMass(!!force); if (st.demo) setVent(st.mass && st.mass.vent || 1); if (force) paint(); if (clipFlip) clipPlane.set(...clipFlip); } catch (e) { console.warn('stage3d', e); } st.drawn = performance.now(); }
+  // An act that belongs to no case (devwalk.js: the brain devices). The engine sees a stand-in patient; act.mass(lt) gives the state of the brain at each moment:
+  // the fields of massNow() plus vent (size of the ventricles, 1 = normal). act.S changes the stand-in (kind, type, side).
+  function demo(a) { MASSKINDS.add('device');
+    if (PLAY) { PLAY = false; $('#play').textContent = '▶'; } if (!st.on) st.snap = snapGet(); if (typeof FLY !== 'undefined') FLY = null; if (typeof anim !== 'undefined') anim = null;
+    const S = Object.assign({kind: 'device', type: 'device', title: '', t: 0, tmax: 1, unitMin: 60, unitLbl: 'Hour', events: [], log: [], occl: [], thromb: [], pid: 'device'}, a.S);
+    clearFx(); rs = 7; Object.assign(st, {last: null, on: true, demo: true, act: a, free: false, mass: a.mass ? a.mass(0) : {}, msig: '', t0: performance.now(), drawn: 0, seg: null, prev: 0, amp: 1, rough: 0}); lastBar = ''; a.still = 1; a.segs.forEach(s => { s.t = s.t || [0, 0]; s.amp = s.amp || [1, 1]; });
+    IC = {S, side: a.side || 0}; st.g = Object.assign({}, S, {cache: new Map(), reopen: {}, dev: undefined, ghost: true}); LASTSIG = '?'; VF.n++; VF.sig = '';
+    document.body.classList.add('s3on'); lay.style.display = ''; look(a.view); redo(true); if (G.flow) setLayer('flow', false); look2(a.view); if (window.CUTREAL) window.CUTREAL.on(true);
+    st.fx = safe(() => a.fx ? a.fx() : [], []) || []; mkLabels(a); st.f = freeRect(); camTo(a.view, 1.6);
+  }
   function stop(o = {}) {
-    if (!st.on) return; st.on = false; st.act = null; st.g = null; st.amp = 1; st.fx = []; clearFx(); IC = {}; VF.got = null; safe(vfClear); clipFlip = null; document.body.classList.remove('s3on'); lay.style.display = 'none';
+    if (!st.on) return; st.on = false; if (st.demo) { st.demo = false; st.mass = null; setVent(1); } st.act = null; st.g = null; st.amp = 1; st.fx = []; clearFx(); IC = {}; VF.got = null; safe(vfClear); clipFlip = null; document.body.classList.remove('s3on'); lay.style.display = 'none';
     camera.clearViewOffset(); st.key = ''; st.off = [0, 0]; const s = st.snap; st.snap = null; if (window.CUTREAL) window.CUTREAL.on(false);
     for (const e of E) if (e.kind === 'art') e.mesh.visible = true;
     LASTSIG = '?'; safe(() => { applyMass(true); paint(); }); seciStale(); DIRTY = CLDIRTY = true;
@@ -679,10 +690,11 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
   let pv = performance.now();
   (function tick(now) {
     requestAnimationFrame(tick); now = now || performance.now(); const dt = Math.min(.25, (now - pv) / 1000); pv = now; if (!st.on) return;
-    const a = st.act; if (!SC || SC.pid !== IC.S?.pid) { stop({cam: false}); return; } if (PLAY) { stop(); return; }
+    const a = st.act; if (!st.demo && (!SC || SC.pid !== IC.S?.pid)) { stop({cam: false}); return; } if (PLAY) { stop(); return; }
     const lt = (now - st.t0) / 1000, [s, k, from] = segAt(a, lt);
     if (s !== st.seg) { if (st.seg && s.view) { look(s.view); if (a.noflow && G.flow) setLayer('flow', false); camTo(s.view, 2); clearFx(); st.fx = []; st.vw = s.view; } else if (!st.seg) st.vw = a.view; st.seg = s; st.force = 1; }
-    const [t, amp] = clock(s, k);
+    const [t, amp] = st.demo ? [0, 1] : clock(s, k);
+    if (st.demo && a.mass) { const m = a.mass(lt), sig = JSON.stringify(m, (q, v) => typeof v === 'number' ? Math.round(v * 40) / 40 : v); st.mass = m; if (sig !== st.msig && now - st.drawn > Math.max(60, (st.cost || 0) * 1.6)) { st.msig = sig; st.force = 1; } }
     const moved = Math.abs(t - st.g.t) > 1e-6 || Math.abs(amp - st.amp) > 1e-4, gap = phone() ? 60 : 33;
     // while things are moving, redraw without rebuilding the shading (four times cheaper), then one full redraw when they come to rest
     if (!moved && !st.force && st.rough && now - st.drawn > 120) st.force = 1;
@@ -696,6 +708,6 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
   { const _i = intervene; intervene = function (k) { stop({cam: false}); return _i(k); }; }
   { const _s = start; start = function (o) { stop({cam: false}); IC = {}; return _s(o); }; }
   document.addEventListener('click', e => { if (st.on && e.target.closest && e.target.closest('#views button,#cut .chip,#slice .chip,#ivs .iv,.vb,#lay input')) { if (!e.target.closest('#s3lay')) stop({cam: false}); } }, true);
-  window.STAGE3D = {vitals: {read: vfRead, show: vfShow, state: VF}, track, sync: (steps, i) => { try { const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none';   /* the camera is about to move: a hover note left on the screen would point at the wrong part */
+  window.STAGE3D = {demo, kit: {FX, V, jet, stream, route, halo, cells, put, HID, lumpGeo, out, rnd, scr}, vitals: {read: vfRead, show: vfShow, state: VF}, track, sync: (steps, i) => { try { const tp = document.getElementById('tip'); if (tp) tp.style.display = 'none';   /* the camera is about to move: a hover note left on the screen would point at the wrong part */
     run(steps, i); return st.on; } catch (e) { console.warn('stage3d', e); stop(); return false; } }, stop, get on() { return st.on; }, st, info, direct, find: at, halo, seek: s => { st.t0 = performance.now() - s * 1000; st.force = 1; if (st.cam) { st.cam.k = .999; } }};
 })();
