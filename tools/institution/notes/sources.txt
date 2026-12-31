@@ -612,3 +612,26 @@ earlyvf14 | Bougouin, sudden death after fibrillation in the first phase of a he
 survive20 | American Heart Association statement on life after cardiac arrest, 2020 | https://pubmed.ncbi.nlm.nih.gov/32078390/
 postca25 | 2025 AHA guidelines, care after cardiac arrest | https://pubmed.ncbi.nlm.nih.gov/41122894/
 arrestalg25 | American Heart Association, algorithm for adult cardiac arrest, 2025 | https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-250527.pdf?sc_lang=en
+storm24 | Lenarczyk, European consensus statement on electrical storm (Europace 2024) | https://pubmed.ncbi.nlm.nih.gov/38584423/
+storm00 | Nademanee, blocking the alarm nerves against standard medicines in electrical storm (Circulation 2000) | https://pubmed.ncbi.nlm.nih.gov/10942741/
+prop18 | Chatzidou, propranolol against metoprolol in electrical storm (J Am Coll Cardiol 2018) | https://pubmed.ncbi.nlm.nih.gov/29699616/
+pmvtmi91 | Wolfe, polymorphic ventricular tachycardia after a heart attack (Circulation 1991) | https://pubmed.ncbi.nlm.nih.gov/1914096/
+apex09 | Mehta, ventricular tachycardia or fibrillation around the opening of the artery, APEX AMI (JAMA 2009) | https://pubmed.ncbi.nlm.nih.gov/19417195/
+dinamit04 | Hohnloser, DINAMIT trial of a defibrillator early after a heart attack (N Engl J Med 2004) | https://pubmed.ncbi.nlm.nih.gov/15590950/
+iris09 | Steinbeck, IRIS trial of a defibrillator early after a heart attack (N Engl J Med 2009) | https://pubmed.ncbi.nlm.nih.gov/19812399/
+vest18 | Olgin, VEST trial of a wearable defibrillator after a heart attack (N Engl J Med 2018) | https://pubmed.ncbi.nlm.nih.gov/30280654/
+deepsed20 | Bundgaard, deep sedation in a storm of ventricular rhythms (Eur Heart J Acute Cardiovasc Care 2020) | https://pubmed.ncbi.nlm.nih.gov/32193944/
+star24 | Savastano, STAR study of stellate ganglion block in electrical storm (Eur Heart J 2024) | https://pubmed.ncbi.nlm.nih.gov/38289867/
+doorballoon09 | Rathore, door-to-balloon time and deaths in hospital (BMJ 2009) | https://pubmed.ncbi.nlm.nih.gov/19454739/
+delay04 | De Luca, delay to balloon treatment and deaths within a year (Circulation 2004) | https://pubmed.ncbi.nlm.nih.gov/15007008/
+hyperg00 | Capes, high glucose on admission and death after a heart attack (Lancet 2000) | https://pubmed.ncbi.nlm.nih.gov/10711923/
+nice09 | NICE-SUGAR, strict against usual glucose control in intensive care (N Engl J Med 2009) | https://pubmed.ncbi.nlm.nih.gov/19318384/
+dmwomen15 | Huxley, type 1 diabetes in women and men (Lancet Diabetes Endocrinol 2015) | https://pubmed.ncbi.nlm.nih.gov/25660575/
+interheart04 | Yusuf, INTERHEART study of risk factors for a heart attack (Lancet 2004) | https://pubmed.ncbi.nlm.nih.gov/15364185/
+mag88 | Tzivoni, magnesium for torsades de pointes (Circulation 1988) | https://pubmed.ncbi.nlm.nih.gov/3338130/
+aivr09 | Terkelsen, accelerated idioventricular rhythm during opening of the artery (Am J Cardiol 2009) | https://pubmed.ncbi.nlm.nih.gov/19962468/
+qt10 | Drew, AHA/ACC statement on preventing torsades de pointes in hospitals (Circulation 2010) | https://pubmed.ncbi.nlm.nih.gov/20142454/
+purk03 | Bänsch, catheter ablation of electrical storm after a heart attack (Circulation 2003) | https://pubmed.ncbi.nlm.nih.gov/14662718/
+tnt20 | Fitzgerald, upper limit of troponin T in healthy US adults (Clin Chim Acta 2020) | https://pubmed.ncbi.nlm.nih.gov/32001233/
+esmlab25 | Esmolol injection, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=60b10020-f802-4fef-a487-0f11eca246c5
+lislab25 | Lisinopril tablets (Zestril), US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8
