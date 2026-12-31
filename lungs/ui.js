@@ -1,28 +1,28 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
 import {names} from '../names.js?v=2';
-import * as C from './core.js?v=872';
+import * as C from './core.js?v=905';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as Ph from './phys.js?v=872';
-import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=872';
-import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=872';
-import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=872';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=872';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=872';
+import * as Ph from './phys.js?v=905';
+import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=905';
+import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=905';
+import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=905';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=905';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=905';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
-import {MEDS} from './meds.js?v=872';
-import {IMG} from './images.js?v=872';
-import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=872';
-import {initVentConsole, openVentConsole} from './ventui.js?v=872';
-import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=872';
-import {initBehave, openBehave, behTick, behReset} from './behave.js?v=872';
-import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=872';
-import {lookFor} from './focus.js?v=872';
-import {initDevBest} from './devbest.js?v=872';
-import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=872';
-import {initAlveoli, openAlveoli} from './alv.js?v=872';
-import {setFlow, flowTick, flowState} from './flow.js?v=872';
+import {MEDS} from './meds.js?v=905';
+import {IMG} from './images.js?v=905';
+import {initTreat, treatTick, treatState, giveHint, treatCase, treatSay, verdict} from './treat.js?v=905';
+import {initVentConsole, openVentConsole} from './ventui.js?v=905';
+import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=905';
+import {initBehave, openBehave, behTick, behReset} from './behave.js?v=905';
+import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=905';
+import {lookFor} from './focus.js?v=905';
+import {initDevBest} from './devbest.js?v=905';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=905';
+import {initAlveoli, openAlveoli} from './alv.js?v=905';
+import {setFlow, flowTick, flowState} from './flow.js?v=905';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -94,9 +94,10 @@ function note(html, kind) {
   const xr = popX.el.classList.contains('on') && !popX.el.classList.contains('min') && popX.body.querySelector('.txres');
   if (xr) { xr.className = 'txres note ' + (kind === 'bad' ? 'bad' : kind === 'mid' ? '' : 'ok'); xr.innerHTML = (kind === 'bad' ? '⚠️ ' : kind === 'mid' ? '💡 ' : '✅ ') + html; return; }
   const title = kind === 'bad' ? '⚠️ Careful' : kind === 'mid' ? '💡 Think about it' : '✅ What happened';
+  if (!stepAct && treatSay(html, kind, noteK)) { popT.el.classList.remove('on'); return; }   // treating a patient: the answer stays in the menu
   if (window.CaseWalk?.say?.(title + ':', html, stepAct)) { popT.el.classList.remove('on'); return; }   // Step by step is open: it says so itself
   popT.open(title, '<p>' + html + '</p>'); }
-let stepAct = false;   // a step of Step by step gives the treatment, not the user
+let noteK = '', stepAct = false;   // a step of Step by step gives the treatment, not the user
 
 // ---------------------------------------------------------------- toolbars
 const VIEWB = [['front', 'Front'], ['back', 'Back'], ['right', 'Right side'], ['left', 'Left side'], ['top', 'From above'], ['airway', 'Airway tree'], ['hilum', 'Lung roots (hila)']];
@@ -421,7 +422,7 @@ function renderCase() {
 function txBtn(k) {
   const t = TX[k] || VENT_ACTIONS[k];
   const b = h('button', {class:'btn', 'data-tx':k}, esc(t.n));
-  b.onclick = () => { const r = applyAction(k); b.classList.toggle('done', r.kind === 'ok'); b.classList.toggle('harm', r.kind === 'bad'); };
+  b.onclick = () => { const r = applyAction(k), v = verdict(k, r); b.classList.toggle('tkok', v === 'ok'); b.classList.toggle('tkbad', v === 'bad' || v === 'no'); b.classList.toggle('tkmid', v === 'mid'); };
   return b;
 }
 function applyAction(k, opt = {}) {
@@ -430,7 +431,7 @@ function applyAction(k, opt = {}) {
   if (VENT_ACTIONS[k]) r = ventAction(k);
   else r = applyTx(k);
   const harm = CASE.harm?.[k]; if (harm && r.kind !== 'bad') r = {msg:r.msg + ' <br><b>But here:</b> ' + esc(harm), kind:'bad'};
-  note(r.msg, r.kind); document.body.classList.toggle('novent', !onVent() && Sx.dev !== 'niv'); renderVent(); C.resize();
+  noteK = k; note(r.msg, r.kind); noteK = ''; document.body.classList.toggle('novent', !onVent() && Sx.dev !== 'niv'); renderVent(); C.resize();
   window.dispatchEvent(new CustomEvent('sim-action', {detail:{id:k, r}}));
   return r;
 }
@@ -655,7 +656,7 @@ function frame(now) {
   C.tick(dt);
   updateLabels();
   uiAcc += dt;
-  if (uiAcc > 0.5) { uiAcc = 0; updateLive(); if (S.cut.on && S.cut.name === 'ax' && (VS.posture === 'prone') !== cutProne) setCut('ax', S.cut.d); updateVentNums(); $('#pos').textContent = (POSNAME[VS.posture] || '') + ' · ' + supportName(); hlTick(); txTick(); const al = Sx.alarms[0]; const a = $('#alarm'); a.className = al ? 'on ' + al.lvl : ''; a.textContent = al ? '⚠ ' + al.m : ''; const row = $('.stagecol .bcv-row'), home = row && row.getClientRects().length ? row : $('#monrow .mon'); if (home && a.parentElement !== home) home.prepend(a); }   // the alarm stands beside the Bigger and Hide buttons, not on the numbers
+  if (uiAcc > 0.5) { uiAcc = 0; updateLive(); if (S.cut.on && S.cut.name === 'ax' && (VS.posture === 'prone') !== cutProne) setCut('ax', S.cut.d); updateVentNums(); $('#pos').textContent = (POSNAME[VS.posture] || '') + ' · ' + supportName(); hlTick(); txTick(); const al = Sx.alarms[0]; const a = $('#alarm'); a.className = al ? 'on ' + al.lvl : ''; a.textContent = al ? '⚠ ' + al.m : ''; const row = $('.stagecol .tkrow'), home = row && row.getClientRects().length ? row : $('#monrow .mon'); if (home && a.parentElement !== home) home.prepend(a); }   // the alarm stands beside the Bigger and Hide buttons, not on the numbers
   if (chipT > 0) { chipT -= dt; if (chipT <= 0) $('#chip').textContent = ''; }
 }
 loadCase(q.get('case') || 'normal');
@@ -664,6 +665,6 @@ if (q.get('view')) setView(q.get('view'));
 if (['cor', 'ax', 'sagR', 'sagL'].includes(q.get('cut'))) setCut(q.get('cut'));   // ?cut=<scene> opens an insertion cutaway instead
 if (q.get('tab')) tabTo(q.get('tab'));
 if (q.get('flow')) q.get('flow').split(',').forEach(k => (k === 'air' || k === 'blood') && setFlow(k, true));
-if (q.get('beh')) setTimeout(() => import('./behave.js?v=872').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
+if (q.get('beh')) setTimeout(() => import('./behave.js?v=905').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
 if (q.get('tx')) q.get('tx').split(',').forEach(k => applyAction(k, k === 'intubate' ? {reason:q.get('reason') || suggestReasons()[0]} : {}));
 requestAnimationFrame(frame);

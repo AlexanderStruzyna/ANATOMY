@@ -1,21 +1,21 @@
-import * as C from './core.js?v=802';
+import * as C from './core.js?v=903';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as FX from './fx.js?v=802';
-import {buildIndex, search, esc, highlight} from './search.js?v=802';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=802';
-import {MSKPT} from './mskpatients.js?v=802';
-import {INFO, infoFor} from './anatomy.js?v=802';
-import {describe, story, viewsFor, sideDir} from './views.js?v=802';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=802';
-import {IMG, imgKey, imgFits} from './images.js?v=802';
-import {TXG} from './txguide.js?v=802';
-import {txPic} from './txpics.js?v=802';
-import {OIPIC} from './oipics.js?v=802';
+import * as FX from './fx.js?v=903';
+import {buildIndex, search, esc, highlight} from './search.js?v=903';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=903';
+import {MSKPT} from './mskpatients.js?v=903';
+import {INFO, infoFor} from './anatomy.js?v=903';
+import {describe, story, viewsFor, sideDir} from './views.js?v=903';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=903';
+import {IMG, imgKey, imgFits} from './images.js?v=903';
+import {TXG} from './txguide.js?v=903';
+import {txPic} from './txpics.js?v=903';
+import {OIPIC} from './oipics.js?v=903';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(!s.cbpt && OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=802';
+import {initBuilder} from './builder.js?v=903';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -174,9 +174,11 @@ function applyView(s, v, btn) {
 }
 function sec(h, v) { if (!v) return ''; const items = Array.isArray(v) ? v : [v]; return `<h4>${esc(h)}</h4>` + (items.length > 1 ? '<ul>' + items.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : `<p>${esc(items[0])}</p>`); }
 function renderDetail(s) {
+  const tgd = $('#txguide'); if (tgd?.closest('#pD')) $('.stagecol').append(tgd);   // the guide card lives in the case, which is about to be redrawn
   $('#pD').innerHTML = `<h2>${esc(s.t)}</h2><p class="sum"><span class="tag ${s.a}">${ACU[s.a] || ''}</span><span class="tag">${esc(REGION_NAMES[s.r] || '')}</span><span class="tag">${esc(TYPE_NAMES[s.k] || '')}</span> ${esc(s.sum)}</p>
    ${(() => { const p = s.cbpt || MSKPT[s.id]; return p ? `<details class="ptbox" open><summary>🧑 The patient: <b>${esc(p[0])}</b></summary><p><b>What happened:</b> ${esc(p[1])}</p><p><b>History:</b> ${esc(p[2])}</p><p><b>In this patient:</b> ${esc(p[3])}</p></details>` : ''; })()}
    ${txFor(s).length ? `<button class="btn sm jumptx" id="jumptx" style="margin:0 0 8px;padding:.3em .75em;font-size:.85em" title="Skip the reading and go straight to the treatments">🎯 Jump to treat</button>` : ''}
+   ${txFor(s).length ? `<div id="mtx"><h4>🎯 Treatments for this patient</h4><p class="note" style="margin-top:0">Tap one to see it done on the model, step by step.</p><div class="mtxl">${txFor(s).map(k => `<button class="btn" data-mtx="${k}" aria-pressed="false">${esc(txFit(k, s)?.[0] || TXN[k] || k)}</button>`).join('')}</div><div id="mtxg"></div></div>` : ''}
    <div class="bar2"><button class="btn" id="sideBtn">Show ${UI.side === 'L' ? 'right' : 'left'} side</button>${s.r ? `<button class="btn" id="refocus">Recenter view</button>` : ''}${WAY[s.view && WAY[s.view] ? s.view : s.r] ? `<button class="btn" id="restBtn">Show the rest of the body</button>` : ''}</div>
    <h4>Suggested views</h4><p class="note" style="margin-top:0">Tap a view to move the camera and change the layers. Each one explains what to look for.</p>
    <ul class="res views">${allViews(s).map((v, i) => `<li><button data-view="${i}"><span class="t">${esc(v.n)}</span><span class="s">${esc(v.cap)}</span></button></li>`).join('')}</ul>
@@ -190,9 +192,11 @@ function renderDetail(s) {
   const sb = $('#sideBtn'); if (sb) sb.onclick = () => { const ns = UI.side === 'L' ? 'R' : 'L'; openScenario({...s, side:ns}, {stay:true}); };
   UI.wayOff = false; const rb = $('#restBtn'); if (rb) rb.onclick = restBody;
   const rf = $('#refocus'); if (rf) rf.onclick = () => focusScn(s, eyeDir(s), s.zoom || 1);
-  const jb = $('#jumptx'); if (jb) jb.onclick = () => { const bar = $('#txbar'); if (!bar) return; bar.scrollIntoView({block:'nearest', behavior:'smooth'});
+  if (tgd && $('#mtxg')) $('#mtxg').append(tgd);
+  $$('[data-mtx]').forEach(b => b.onclick = () => $(`#txbar [data-tx="${b.dataset.mtx}"]`)?.click());
+  const jb = $('#jumptx'); if (jb) jb.onclick = () => { const bar = $('#txbar'), box = $('#mtx'), pt = $('#pD .ptbox'); if (!bar || !box) return; if (pt) pt.open = true; (pt || box).scrollIntoView({block:'start', behavior:'smooth'});
     if (!bar.querySelector('[data-tx][aria-pressed=true]')) bar.querySelector('[data-tx]')?.click();   // show the first treatment straight away
-    bar.animate?.([{boxShadow:'0 0 0 3px #ffd27f'}, {boxShadow:'0 0 0 0 transparent'}], {duration:1400}); };
+    box.animate?.([{boxShadow:'0 0 0 3px #ffd27f'}, {boxShadow:'0 0 0 0 transparent'}], {duration:1400}); };
   $$('[data-rel]').forEach(b => b.onclick = () => openScenario(SCENARIOS.find(x => x.id === b.dataset.rel)));
   $('#pD').scrollTop = 0;
 }
@@ -259,6 +263,7 @@ function renderTx(s) {
 }
 // ---------- treatment guide card: steps light up as the treatment animation plays ----------
 function renderGuide() {
+  $$('[data-mtx]').forEach(b => { const on = FX.state.tx.has(b.dataset.mtx); b.setAttribute('aria-pressed', on); b.classList.toggle('tkok', on); });
   const el = $('#txguide'); const k = TG.k; const g = k && guideOf(k);
   if (!g || !FX.state.tx.has(k)) { el.hidden = true; return; }
   el.hidden = false; const n = g.steps.length; const cur = TG.p >= 1 ? n : Math.min(n - 1, Math.floor(TG.p * n));
@@ -473,8 +478,8 @@ function renderLayers() {
   }
 })();
 // they are run in this order, but fetched side by side
-for (const u of ['./explore.js?v=802', './drag.js?v=802', './resize.js?v=802', './exam.js?v=802', './quiz.js?v=802', './bodymap.js?v=802', './regions.js?v=802']) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = new URL(u, import.meta.url).href; document.head.append(l); }
-import('./explore.js?v=802').then(() => import('./drag.js?v=802')).then(() => import('./resize.js?v=802')).then(() => import('./exam.js?v=802')).then(() => import('./quiz.js?v=802')).then(() => import('./bodymap.js?v=802')).then(() => import('./regions.js?v=802'));
+for (const u of ['./explore.js?v=903', './drag.js?v=903', './resize.js?v=903', './exam.js?v=903', './quiz.js?v=903', './bodymap.js?v=903', './regions.js?v=903']) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = new URL(u, import.meta.url).href; document.head.append(l); }
+import('./explore.js?v=903').then(() => import('./drag.js?v=903')).then(() => import('./resize.js?v=903')).then(() => import('./exam.js?v=903')).then(() => import('./quiz.js?v=903')).then(() => import('./bodymap.js?v=903')).then(() => import('./regions.js?v=903'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {

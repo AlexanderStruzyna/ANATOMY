@@ -47,7 +47,7 @@
     window.__cbLeave && window.__cbLeave();
     setTimeout(() => window.CrossSim && window.CrossSim.open(id), 0);
     const c = CASES.find(x => x.id === id);
-    S.caseId = c ? id : null; S.man = {}; S.given = []; S.undo = []; S.shown = {};
+    S.caseId = c ? id : null; S.man = {}; S.given = []; S.undo = []; S.shown = {}; S.said = '';
     S.raw = Object.assign({}, B.NORMAL, diffToPercent((c && c.L) || {}));
     (c && c.man || []).forEach(k => { S.man[k] = 1; });
     S.film = (c && c.smear) || 'normo';
@@ -73,7 +73,7 @@
     S.given.push({k: key, changed}); S.undo.push(before);
     calc(); renderAll(); popTx(key, changed);
   }
-  function undo() { if (!S.undo.length) return; S.raw = S.undo.pop(); S.given.pop(); calc(); renderAll(); }
+  function undo() { if (!S.undo.length) return; S.raw = S.undo.pop(); S.given.pop(); S.said = ''; calc(); renderAll(); }
 
   // ---------- movable, resizable popups ----------
   function popSetup(el) {
@@ -120,6 +120,11 @@
     if (c) h += right ? `<div class="note ok">Right call for this case.</div>` : (c.bad || []).includes(key) ? `<div class="note bad">This is one of the traps in this case.</div>` : '';
     const sc = (window.BSCENE_TX || {})[key];
     if (sc) h += `<p><button class="btn sm go" data-scn="${sc}">\u25b6 Watch what this does</button></p>`;
+    if (c && $('#p-treat').classList.contains('on')) {   // treating in the menu: the answer stays there, short, with the details behind More
+      const k = right ? 'ok' : t.harm || (c.bad || []).includes(key) ? 'bad' : 'no', nums = (changed || []).slice(0, 4).map(([x, a, b]) => `${esc(B.LAB[x].n)} ${B.fmt(x, a)} \u2192 <b>${B.fmt(x, b)}</b>`).join(' \u00b7 ');
+      S.said = TK.res(k, esc(fit ? fit[0] : t.n), esc(k === 'ok' ? (fit ? fit[1] : t.d || '') : t.note && !fit ? t.note : t.d || ''), h, {nums, tag:k === 'no' ? 'Not one of the key treatments here' : k === 'bad' && !t.harm ? 'A trap in this case' : undefined});
+      renderTreat(); $('#txsay').querySelectorAll('[data-scn]').forEach(b => { b.onclick = () => window.CellView && window.CellView.open(b.dataset.scn); }); return;
+    }
     pop($('#popT'), (t.harm && !right ? '\u26a0 ' : '') + (fit ? fit[0] : t.n), h);
     $('#popT').querySelectorAll('[data-scn]').forEach(b => { b.onclick = () => window.CellView && window.CellView.open(b.dataset.scn); });
   }
@@ -266,7 +271,7 @@
     if (c) {
       h += `<h2>${esc(c.n)}</h2><p class="small">${esc(c.g)} \u00b7 ${c.age} years old</p><p>${esc(c.story)}</p>`;
       const scn = (window.BSCENE_CASE || {})[c.id];
-      h += `<div class="bar">${scn ? `<button class="btn sm go" data-scn="${scn}">\u25b6 What's happening</button>` : ''}<button class="btn sm" id="cFind">Findings</button><button class="btn sm" id="cDx">Diagnosis</button><button class="btn sm" id="cNext">What happens next</button><button class="btn sm" id="cClear">Clear case</button></div>`;
+      h += `<div class="bar">${scn ? `<button class="btn sm go" data-scn="${scn}">\u25b6 What's happening</button>` : ''}${(c.tx || []).length ? `<button type="button" class="btn sm jumptx" id="jumptx">🎯 Jump to treat</button>` : ''}<button class="btn sm" id="cFind">Findings</button><button class="btn sm" id="cDx">Diagnosis</button><button class="btn sm" id="cNext">What happens next</button><button class="btn sm" id="cClear">Clear case</button></div>`;
       if (S.shown.find) h += `<h3>What to notice</h3><ul>${c.find.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
       if (S.shown.dx) h += `<div class="note"><b>${esc(c.dx)}</b><p>${esc(c.why)}</p></div>`;
       if (S.shown.next) h += `<h3>Hour by hour</h3><ul class="tl">${(c.next || []).map(([t, x]) => `<li><b>${esc(t)}</b>${esc(x)}</li>`).join('')}</ul>`;
@@ -286,6 +291,7 @@
     p.querySelectorAll('[data-tx]').forEach(b => { b.onclick = () => give(b.dataset.tx); });
     p.querySelectorAll('[data-scn]').forEach(b => { b.onclick = () => window.CellView && window.CellView.open(b.dataset.scn); });
     const on = (id, fn) => { const e = document.getElementById(id); if (e) e.onclick = fn; };
+    on('jumptx', () => { const t = document.querySelector('.tab[data-p=treat]'); if (t) t.click(); window.TK && TK.top($('#p-treat')); });
     on('cFind', () => { S.shown.find = 1; renderCases(); });
     on('cDx', () => { S.shown.dx = 1; renderCases(); });
     on('cNext', () => { S.shown.next = 1; renderCases(); });
@@ -313,16 +319,17 @@
     $('#mkNorm').onclick = () => { const k = $('#mkLab').value; S.undo.push(Object.assign({}, S.raw)); S.raw[k] = B.NORMAL[k]; delete S.man[k]; calc(); renderAll(); };
   }
   function renderTreat() {
-    const c = CASES.find(x => x.id === S.caseId);
+    const c = CASES.find(x => x.id === S.caseId), open = new Set([...document.querySelectorAll('#txlist details[open]')].map(d => d.dataset.g));
     const grps = [...new Set(Object.values(TX).map(t => t.grp))];
-    let h = `<h2>Treat</h2><p class="small">${Object.keys(TX).length} treatments and tests. Each one says what it changes and what it does not.</p>`;
-    if (S.given.length) h += `<h3>Given so far</h3><div class="list">${S.given.map((g, i) => `<button class="btn sm ${TX[g.k].harm && !((CASES.find(x => x.id === S.caseId) || {}).tx || []).includes(g.k) ? 'harm' : 'done'}" data-tx="${g.k}">${i + 1}. ${esc(window.BTXOF && S.caseId ? window.BTXOF(S.caseId, g.k).n : TX[g.k].n)}<small>${g.changed.length ? g.changed.map(([k, a, b]) => `${B.LAB[k].s} ${B.fmt(k, a)}\u2192${B.fmt(k, b)}`).join(', ') : 'no direct lab change'}</small></button>`).join('')}</div>
+    const vk = k => { const t = TX[k], ok = c && (c.tx || []).includes(k); return ok ? 'ok' : t.harm || c && (c.bad || []).includes(k) ? 'bad' : c && (c.tx || []).length ? 'no' : 'mid'; }, was = new Map(S.given.map(g => [g.k, vk(g.k)]));
+    let h = `<h2>${c ? esc(c.n) : 'Treat'}</h2>${c && (c.story || c.hx) ? `<p class="tkstory">${esc(c.story || c.hx)}</p>` : ''}<div id="txsay">${S.said || ''}</div>`;
+    if (S.given.length) h += `<h3>Given so far</h3><div class="list">${S.given.map((g, i) => `<button class="btn sm ${TK.mark(vk(g.k))}" data-tx="${g.k}">${i + 1}. ${esc(window.BTXOF && S.caseId ? window.BTXOF(S.caseId, g.k).n : TX[g.k].n)}<small>${g.changed.length ? g.changed.map(([k, a, b]) => `${B.LAB[k].s} ${B.fmt(k, a)}\u2192${B.fmt(k, b)}`).join(', ') : 'no direct lab change'}</small></button>`).join('')}</div>
       <div class="bar"><button class="btn sm" id="txUndo">Undo last</button><button class="btn sm" id="txReset">Back to the start</button></div>`;
-    h += `<div id="txlist">`;
+    h += `<h3>Treatments and tests</h3><p class="small">${Object.keys(TX).length} to choose from. Each one says what it changes and what it does not.</p><div id="txlist">`;
     grps.forEach(g => {
       const list = Object.values(TX).filter(t => t.grp === g);
-      h += `<details class="grp"><summary>${esc(g)} <span class="small">(${list.length})</span></summary><div class="list">` +
-        list.map(t => `<button class="btn" data-tx="${t.k}">${esc(t.n)}<small>${esc((t.d || '').slice(0, 90))}</small></button>`).join('') + `</div></details>`;
+      h += `<details class="grp" data-g="${esc(g)}"${open.has(g) ? ' open' : ''}><summary>${esc(g)} <span class="small">(${list.length})</span></summary><div class="list">` +
+        list.map(t => `<button class="btn${TK.mark(was.get(t.k))}" data-tx="${t.k}">${esc(t.n)}<small>${esc((t.d || '').slice(0, 90))}</small></button>`).join('') + `</div></details>`;
     });
     h += `</div>`;
     if (c) h += `<p class="small">Hint: this case\u2019s right answers are listed in the Cases tab once you reveal the diagnosis.</p>`;

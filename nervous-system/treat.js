@@ -2,9 +2,9 @@
 // Easy: the next step is shown on request, no time pressure. Medium: the patient slowly worsens until the next key
 // step is done, harmful choices cost points. Extreme: faster decline, surprise events that need the right response,
 // a time limit and hints cost points. The 💡 Hint button works at every level.
-import {TX, CASES, GROUPS, byId} from './cases.js?v=802';
-import {popup} from './xsec.js?v=802';
-import {whyTx} from './casefit.js?v=802';
+import {TX, CASES, GROUPS, byId} from './cases.js?v=903';
+import {popup} from './xsec.js?v=903';
+import {whyTx} from './casefit.js?v=903';
 
 const $ = s => document.querySelector(s);
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null && k !== false) e.append(k); return e; };
@@ -106,22 +106,26 @@ const pane = () => $('#p-chal');
 
 export function renderTreat(APP) {
   const p = pane(); p.innerHTML = '';
-  p.append(el('p', {class:'small'}, 'Manage a patient: choose the right tests and treatments, in order. Wrong or harmful choices cost points. The 💡 Hint button shows the next step and why.'));
+  const run = T && T.id === APP.case?.id;
+  const set = el('details', {class:'tkset'}, el('summary', {})); set.open = true;
+  set.append(el('p', {class:'small'}, 'Manage a patient: choose the right tests and treatments, in order. Wrong or harmful choices cost points. The 💡 Hint button shows the next step and why.'));
   // case picker
   const sel = el('select', {'aria-label':'Case', style:'width:100%;margin:4px 0 8px'});
   sel.append(el('option', {value:''}, 'Choose a case…'));
   for (const [g, n] of GROUPS) { const og = el('optgroup', {label:n}); for (const c of CASES.filter(c => c.g === g && c.tx)) og.append(el('option', {value:c.id}, c.t)); sel.append(og); }
   sel.value = APP.case?.id || '';
   sel.onchange = () => { if (sel.value) window.__ui.loadCase(sel.value, {keepTab:1}); };
-  p.append(sel);
-  const lv = el('div', {class:'seg', style:'margin-bottom:8px'}); for (const [k, L] of Object.entries(LEVELS)) lv.append(el('button', {class:'btn', 'aria-pressed':(APP.tlevel || 'easy') === k, on:{click:() => { APP.tlevel = k; renderTreat(APP); }}}, L.n));
-  p.append(lv);
-  p.append(el('p', {class:'small'}, {easy:'Easy: no time pressure; the patient does not get worse.', medium:'Medium: the patient slowly worsens until you do the next key step; harmful choices cost points.', extreme:'Extreme: faster decline, an 8-minute limit, surprise events that need the right response, and hints cost points.'}[APP.tlevel || 'easy']));
+  set.append(sel);
+  const lv = el('div', {class:'seg', style:'margin-bottom:8px'}); for (const [k, L] of Object.entries(LEVELS)) lv.append(el('button', {class:'btn', 'aria-pressed':(APP.tlevel || 'easy') === k, on:{click:() => { APP.tlevel = k; if (T) { stop(); T = null; } renderTreat(APP); }}}, L.n));
+  set.append(lv);
+  set.append(el('p', {class:'small'}, {easy:'Easy: no time pressure; the patient does not get worse.', medium:'Medium: the patient slowly worsens until you do the next key step; harmful choices cost points.', extreme:'Extreme: faster decline, an 8-minute limit, surprise events that need the right response, and hints cost points.'}[APP.tlevel || 'easy']));
+  p.append(set);
   const c = APP.case;
-  if (!c) { p.append(el('p', {}, 'Pick a case above, or random: '), el('button', {class:'btn', on:{click:() => { const list = CASES.filter(x => x.tx); window.__ui.loadCase(list[Math.floor(Math.random() * list.length)].id, {keepTab:1}); }}}, '🎲 Random case')); return; }
-  p.append(el('div', {class:'note'}, el('b', {}, c.t + '. '), c.story));
-  p.append(el('button', {class:'btn go', style:'margin:8px 0', on:{click:() => start(APP)}}, T && T.id === c.id && !T.done ? '↺ Restart' : '▶ Start'));
-  if (T && T.id === c.id) { p.append(el('h4', {}, 'Log')); const lg = el('div', {id:'tlogP', class:'small'}); for (const l of T.log) lg.append(logLine(l)); p.append(lg); if (T.done) p.append(debrief(APP)); }
+  if (!c) { set.append(el('p', {}, 'Pick a case above, or random: '), el('button', {class:'btn', on:{click:() => { const list = CASES.filter(x => x.tx); window.__ui.loadCase(list[Math.floor(Math.random() * list.length)].id, {keepTab:1}); }}}, '🎲 Random case')); return; }
+  p.append(el('h3', {}, c.t), el('p', {class:'tkstory'}, c.story));
+  if (!run) { p.append(el('button', {class:'btn go', style:'margin:8px 0', on:{click:() => start(APP)}}, '▶ Start')); return; }
+  TK.setup(T.L.n);
+  p.append(el('div', {id:'tgame'})); drawPop(APP);
 }
 export function treatNow(APP) { if (APP.case?.tx) start(APP); }   // the case card's 🎯 Jump to treat button
 function start(APP) {
@@ -129,19 +133,16 @@ function start(APP) {
   stop();
   const pool = new Set([...c.tx.steps, ...c.tx.ok, ...c.tx.harm]);
   const others = shuffle(Object.keys(TX).filter(k => !pool.has(k))).slice(0, Math.max(3, 12 - pool.size));
-  T = {id:c.id, lvl:APP.tlevel || 'easy', L, steps:[...c.tx.steps], ok:new Set(c.tx.ok), harm:new Set(c.tx.harm), done:false, did:new Set(), next:0, score:100, status:100, t0:Date.now(), last:Date.now(), log:[], hints:0, ev:null, evAt:0, evDone:new Set(),
+  T = {id:c.id, lvl:APP.tlevel || 'easy', L, steps:[...c.tx.steps], ok:new Set(c.tx.ok), harm:new Set(c.tx.harm), done:false, did:new Set(), next:0, score:100, status:100, t0:Date.now(), last:Date.now(), log:[], hints:0, ev:null, evAt:0, evDone:new Set(), mk:new Map(), res:'',
     actions:shuffle([...pool, ...others])};
   log('info', `Started (${L.n}). ${c.sum}.`);
   if (T.lvl === 'extreme') T.evAt = Date.now() + 25000 + Math.random() * 30000;
   T.timer = setInterval(() => tick(APP), 1000);
-  const pp = popup('popT'); pp.classList.add('on'); pp.classList.remove('min'); pp.querySelector('.et').textContent = 'Treat: ' + c.t;
-  if (!pp.dataset.tw) { pp.dataset.tw = 1; pp.addEventListener('closed', () => { if (T && !T.done) { log('info', 'Paused (panel closed). Press Start to restart.'); stop(); renderTreat(APP); } }); }
-  drawPop(APP); renderTreat(APP);
+  renderTreat(APP); TK.top(pane());
 }
 function stop() { if (T?.timer) clearInterval(T.timer); if (T) T.timer = null; }
 function log(kind, msg) { T.log.push({kind, msg, t:Math.round((Date.now() - T.t0) / 1000)}); }
 const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-function logLine(l) { const col = {good:'#7ee3a1', bad:'#ff8a7a', ok:'#cfe3ee', info:'#9fb3bf', ev:'#ffd27f', hint:'#ffe39a'}[l.kind]; return el('div', {style:`color:${col};margin:2px 0`}, el('span', {style:'opacity:.6'}, fmt(l.t) + ' '), l.msg); }
 function tick(APP) {
   if (!T || T.done) return;
   const now = Date.now(), el2 = (now - T.t0) / 1000;
@@ -158,11 +159,13 @@ function tick(APP) {
 }
 function choose(APP, k) {
   if (!T || T.done) return;
-  if (T.ev && T.ev.k === k) { log('good', `✓ ${TX[k]}. ${whyOf(k)}`); T.evDone.add(k); T.ev = null; T.did.add(k); T.status = Math.min(100, T.status + 8); return after(APP); }
-  if (T.did.has(k)) { log('info', `Already done: ${TX[k]}.`); return after(APP); }
-  if (T.harm.has(k)) { T.score -= 15; T.status = Math.max(0, T.status - (T.lvl === 'easy' ? 0 : 12)); log('bad', `✗ ${TX[k]}: ${HARM[k] || 'Not appropriate here and may cause harm.'}`); T.did.add(k); return after(APP); }
+  const say = (kind, why, tag, more) => { if (kind !== 'mid') T.mk.set(k, kind); T.res = TK.res(kind, TK.esc(TX[k]), TK.esc(why), more, tag ? {tag} : {}); };
+  if (T.ev && T.ev.k === k) { say('ok', whyOf(k), 'Answered the event'); log('good', `✓ ${TX[k]}. ${whyOf(k)}`); T.evDone.add(k); T.ev = null; T.did.add(k); T.status = Math.min(100, T.status + 8); return after(APP); }
+  if (T.did.has(k)) { say('mid', 'This is already done, so it adds nothing more now.', 'Already done'); log('info', `Already done: ${TX[k]}.`); return after(APP); }
+  if (T.harm.has(k)) { T.score -= 15; T.status = Math.max(0, T.status - (T.lvl === 'easy' ? 0 : 12)); say('bad', HARM[k] || 'Not appropriate here and may cause harm.'); log('bad', `✕ ${TX[k]}: ${HARM[k] || 'Not appropriate here and may cause harm.'}`); T.did.add(k); return after(APP); }
   const i = T.steps.indexOf(k);
   if (i >= 0) {
+    say('ok', whyOf(k), i > T.next ? 'Right, but something should come first' : '');
     if (i === T.next) { log('good', `✓ ${TX[k]}. ${whyOf(k)}`); }
     else if (i > T.next) { T.score -= T.lvl === 'easy' ? 0 : 5; log('ok', `✓ ${TX[k]}, but something should come first (${T.steps.slice(T.next, i).filter(s => !T.did.has(s)).length} step${T.steps.slice(T.next, i).length > 1 ? 's' : ''} earlier).`); }
     T.did.add(k); while (T.next < T.steps.length && T.did.has(T.steps[T.next])) T.next++;
@@ -170,22 +173,23 @@ function choose(APP, k) {
     if (T.next >= T.steps.length) return finish(APP, 'All key steps done.');
     return after(APP);
   }
-  if (T.ok.has(k)) { log('ok', `✓ Reasonable: ${TX[k]}. ${whyOf(k)}`); T.did.add(k); return after(APP); }
-  T.score -= 5; log('bad', `✗ ${TX[k]}: not indicated in this case.`); T.did.add(k); after(APP);
+  if (T.ok.has(k)) { say('ok', whyOf(k), 'Reasonable here'); log('ok', `✓ Reasonable: ${TX[k]}. ${whyOf(k)}`); T.did.add(k); return after(APP); }
+  T.score -= 5; say('no', 'It is not indicated in this case. Score −5.'); log('no', `✕ ${TX[k]}: not indicated in this case.`); T.did.add(k); after(APP);
 }
-function after(APP) { drawPop(APP); const lg = $('#tlogP'); if (lg) { lg.innerHTML = ''; for (const l of T.log) lg.append(logLine(l)); } }
+function after(APP) { drawPop(APP); }
 function hint(APP) {
   if (!T || T.done) return;
   T.hints++; if (T.L.hintCost) T.score -= T.L.hintCost;
   const k = T.ev ? T.ev.k : T.steps[T.next];
   log('hint', `💡 Next: ${TX[k]}. ${whyOf(k)}${T.L.hintCost ? ` (−${T.L.hintCost} points)` : ''}`);
-  T.hintK = k; after(APP);
+  T.hintK = k; T.res = TK.res('info', '💡 Next: ' + TK.esc(TX[k]), TK.esc(whyOf(k))); after(APP);
 }
 function finish(APP, why) {
   if (!T || T.done) return; T.done = true; stop();
   const missed = T.steps.filter(s => !T.did.has(s)); T.score -= missed.length * 10; T.score = Math.max(0, Math.min(100, T.score));
   log(missed.length ? 'bad' : 'good', why + (missed.length ? ` Missed: ${missed.map(s => TX[s]).join('; ')}.` : ''));
-  drawPop(APP); renderTreat(APP);
+  if (missed.length) T.res = TK.res('info', TK.esc(why), 'The plan for this patient is below.');
+  renderTreat(APP);
 }
 function debrief(APP) {
   const c = APP.case; const b = el('div', {class:'note', style:'margin-top:8px'});
@@ -199,7 +203,7 @@ function debrief(APP) {
   return b;
 }
 function drawPop(APP, light) {
-  const p = $('#popT'), b = p.querySelector('.eb'); if (!T) return;
+  const b = $('#tgame'); if (!T || !b) return;
   const elapsed = Math.round((Date.now() - T.t0) / 1000);
   const col = T.status > 70 ? '#7ee3a1' : T.status > 40 ? '#ffd27f' : '#ff6b5e';
   const bar = el('div', {style:'display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 8px'},
@@ -208,13 +212,14 @@ function drawPop(APP, light) {
     el('span', {style:'flex:1;min-width:120px'}, el('span', {class:'small'}, 'Patient '), el('span', {style:'display:inline-block;width:70%;height:9px;border-radius:5px;background:#22303b;vertical-align:middle'}, el('span', {style:`display:block;height:100%;width:${T.status}%;background:${col};border-radius:5px`}))));
   if (light && b.firstChild) { b.firstChild.replaceWith(bar); const evb = b.querySelector('#tev'); if (evb) evb.replaceWith(evBox()); return; }
   b.innerHTML = ''; b.append(bar, evBox());
-  if (T.done) { b.append(el('p', {}, el('b', {}, `Finished. Score ${T.score}/100.`), ' The full debrief is in the Treat tab.')); b.append(el('button', {class:'btn', on:{click:() => window.__ui.openTab('chal')}}, 'Open debrief')); return; }
-  b.append(el('p', {class:'small', style:'margin:0 0 6px'}, `Step ${Math.min(T.next + 1, T.steps.length)} of ${T.steps.length}. Choose the next action:`));
+  const rs = el('div', {}); rs.style.display = 'contents'; rs.innerHTML = T.res || ''; b.append(rs);
+  if (T.done) { b.append(debrief(APP), logBox()); return; }
+  b.append(el('p', {class:'small', style:'margin:0 0 6px'}, `Step ${Math.min(T.next + 1, T.steps.length)} of ${T.steps.length}. `), el('h3', {}, 'Treatments'), el('div', {style:'display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap'}, el('button', {class:'btn sm', on:{click:() => hint(APP)}}, '💡 Hint'), el('button', {class:'btn sm', on:{click:() => start(APP)}}, '↺ Restart'), el('button', {class:'btn sm', on:{click:() => finish(APP, 'Stopped.')}}, 'Finish')));
   const g = el('div', {style:'display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px'});
-  for (const k of T.actions) { const done = T.did.has(k), good = done && (T.steps.includes(k) || T.ok.has(k)), bad = done && !good;
-    g.append(el('button', {class:'btn sm', style:`text-align:left;white-space:normal;line-height:1.25;${good ? 'border-color:#3c8f5a;opacity:.7' : bad ? 'border-color:#a33;opacity:.6' : ''}${T.hintK === k && !done ? ';box-shadow:0 0 0 2px #ffe39a' : ''}`, on:{click:() => choose(APP, k)}}, (good ? '✓ ' : bad ? '✗ ' : '') + TX[k])); }
+  for (const k of T.actions) { const done = T.did.has(k);
+    g.append(el('button', {class:'btn sm' + TK.mark(T.mk.get(k)), 'data-k':k, style:`text-align:left;white-space:normal;line-height:1.25;${T.hintK === k && !done ? ';box-shadow:0 0 0 2px #ffe39a' : ''}`, on:{click:() => choose(APP, k)}}, TX[k])); }
   b.append(g);
-  b.append(el('div', {style:'display:flex;gap:6px;margin-top:8px;flex-wrap:wrap'}, el('button', {class:'btn', on:{click:() => hint(APP)}}, '💡 Hint'), el('button', {class:'btn', on:{click:() => finish(APP, 'Stopped.')}}, 'Finish')));
-  const last = T.log.slice(-10).reverse(); if (last.length) b.append(el('div', {class:'small chhead', style:'margin-top:8px'}, 'Your choices so far (newest first)'), el('div', {class:'small'}, ...last.map(logLine)));
+  b.append(logBox());
 }
+function logBox() { const d = el('div', {}), K = {good:'ok', ok:'ok', bad:'bad', no:'no'}; d.innerHTML = TK.log(T.log.slice().reverse().map(l => [K[l.kind] || 'mid', TK.esc(fmt(l.t) + ' ' + l.msg)])); return d; }
 function evBox() { return el('div', {id:'tev'}, T?.ev ? el('div', {class:'note', style:'border-color:#ffb347;color:#ffd27f;margin-bottom:6px'}, '⚠ ' + EVENTS[T.ev.k] + ` Respond within ${Math.max(0, 30 - Math.round((Date.now() - T.ev.at) / 1000))} s.`) : ''); }

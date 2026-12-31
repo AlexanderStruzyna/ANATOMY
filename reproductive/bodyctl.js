@@ -5,7 +5,7 @@
       It can be folded to a small ↕ button; the choice is remembered.
    2. Double-tap (or double-click) the skin to turn the skin off. In the heart the same works on the pericardium,
       in the lungs on the ribs and chest wall muscles, in the brain on the skull.
-   3. Vitals: every vitals monitor gets ▾ Hide and ⤢ Bigger buttons; hidden vitals leave a small "▴ Vitals" button.
+   3. Vitals: Hide and Bigger for the brain's vitals; every other simulator has them in ../treatkit.js (2026-12-31).
    4. Highlight off: while a picked part glows, a "Highlight off" chip clears the glow (the info card stays open).
    Module sims expose their core module as window.__simC (one line in ui.js); the brain sets window.__simAd itself
    (brain-sim/bodywire.js). Heart vitals already have their own Hide and Bigger buttons, so vit is null there. */
@@ -66,12 +66,10 @@
 #bctrav.bt-sm .bt-m{right:24px;font-size:10px}
 #bctrav.bt-sm .bt-now{max-width:72px;font-size:10px;min-height:10px}
 .bcv-ctl{position:absolute;top:4px;right:4px;z-index:5;display:flex;gap:4px}.bcv-ctl.bcv-up{top:auto;bottom:calc(100% + 3px)}.bcv-ctl.bcv-row{position:static;justify-content:flex-end;align-self:flex-end;margin:0 4px 3px auto;width:max-content}
-.bcv-ctl button,#bcvshow{all:unset;cursor:pointer;font:11px/1 system-ui,sans-serif;color:#cfe3ee;background:rgba(10,20,26,.82);border:1px solid rgba(120,160,180,.35);
+.bcv-ctl button{all:unset;cursor:pointer;font:11px/1 system-ui,sans-serif;color:#cfe3ee;background:rgba(10,20,26,.82);border:1px solid rgba(120,160,180,.35);
   border-radius:8px;padding:4px 7px;white-space:nowrap}
-.bcv-ctl button:hover,#bcvshow:hover{border-color:#2bc4e0;color:#fff}
+.bcv-ctl button:hover{border-color:#2bc4e0;color:#fff}
 .bcv-ctl button[aria-pressed="true"]{border-color:#2bc4e0;color:#bff3ff}
-#bcvshow{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:6;display:none}
-body.bcv-hide #bcvshow{display:block}body.bcv-hide .bcv-ctl{display:none}
 #bchl{all:unset;position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:7;display:none;cursor:pointer;font:12px/1 system-ui,sans-serif;
   color:#d8fbff;background:rgba(8,40,48,.88);border:1px solid #3ff0ff;border-radius:999px;padding:6px 11px;box-shadow:0 2px 10px rgba(0,0,0,.4)}
 #bchl.on{display:block}
@@ -311,63 +309,7 @@ body.bcv-hide #bcvshow{display:block}body.bcv-hide .bcv-ctl{display:none}
   function vitals() {
     if (!cfg.vit) return;
     if (cfg.vit === 'brain') return brainVitals();
-    const css2 = document.createElement('style'), S = cfg.vit, S2 = cfg.vit2 ? ',body.bcv-hide ' + cfg.vit2 : '';
-    css2.textContent = `body.bcv-hide ${S}${S2}{display:none!important}
-body.bcv-big ${S},body.bcv-big ${S} .mon{--mh:min(36vh,300px)}body.bcv-big ${S}.mon,body.bcv-big ${S} .mon{height:var(--mh)!important}
-body.bcv-big ${S} b{font-size:clamp(18px,2.4vw,28px)!important}body.bcv-big ${S} span{font-size:12px}
-${S}{position:relative}`;
-    document.head.appendChild(css2);
-    const fit = () => setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
-    const set = z => {
-      document.body.classList.toggle('bcv-hide', z === 'hide'); document.body.classList.toggle('bcv-big', z === 'big'); sset('vit', z);
-      const b = document.querySelector('.bcv-ctl .bcv-big'); if (b) { b.setAttribute('aria-pressed', z === 'big'); b.textContent = z === 'big' ? '⤡ Smaller' : '⤢ Bigger'; }
-      fit();
-    };
-    const attach = () => {
-      const box = document.querySelector(S); if (!box) return setTimeout(attach, 500);
-      if (!box.querySelector('.bcv-ctl')) {
-        const c = document.createElement('div'); c.className = 'bcv-ctl';
-        c.innerHTML = '<button class="bcv-big" aria-pressed="false" title="Make the vitals bigger">⤢ Bigger</button>' + (cfg.ownHide ? '' : '<button class="bcv-hid" title="Hide the vitals">▾ Hide</button>');
-        c.querySelector('.bcv-big').onclick = e => { e.stopPropagation(); set(document.body.classList.contains('bcv-big') ? 'norm' : 'big'); };
-        if (!cfg.ownHide) c.querySelector('.bcv-hid').onclick = e => { e.stopPropagation(); set('hide'); };
-        // MSK fills #mon with tiles that are re-rendered often: the buttons sit in a row just under it
-        if (SIM === 'musculoskeletal') { c.style.cssText = 'position:static;justify-content:flex-end;margin-top:4px'; box.after(c);
-          const vis = () => { c.style.display = box.children.length ? '' : 'none'; }; new MutationObserver(vis).observe(box, {childList: true}); vis(); }
-        else box.appendChild(c);
-      }
-      let sh = document.getElementById('bcvshow');
-      if (!sh) { sh = document.createElement('button'); sh.id = 'bcvshow'; sh.textContent = '▴ Vitals'; sh.title = 'Show the vitals again'; sh.onclick = () => set('norm');
-        const host = document.querySelector('#stage') || (window.__simC && window.__simC.get && window.__simC.get().renderer && window.__simC.get().renderer.domElement.parentElement) || document.body; host.appendChild(sh); }
-      set(sget('vit') || 'norm');
-      const c = SIM === 'musculoskeletal' ? null : box.querySelector('.bcv-ctl');
-      if (c && !c.dataset.placed) { c.dataset.placed = '1'; const go = () => placeCtl(box, c); setTimeout(go, 400); setTimeout(go, 2000); addEventListener('resize', () => setTimeout(go, 150)); setInterval(() => { if (!document.hidden) go(); }, 3000); }
-    };
-    // the Bigger / Hide buttons must not sit on top of a vital sign: try just above the monitor, else give the monitor a strip at the top
-    const over = (a, b) => a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1;
-    const placeCtl = (box, c) => {
-      if (!box.isConnected || box.offsetParent === null || c.dataset.moved) return;
-      const was = c.classList.contains('bcv-up');
-      c.classList.remove('bcv-up');
-      const scope = (box.parentElement && box.parentElement.parentElement) || box, leaves = () => [...scope.querySelectorAll('*')].filter(e => !c.contains(e) && e.childElementCount === 0 && (e.textContent || '').trim() && e.offsetParent !== null).map(e => e.getBoundingClientRect());
-      const hits = () => { const r = c.getBoundingClientRect(); return leaves().some(l => over(l, r)) || [...box.querySelectorAll('canvas')].some(k => k.offsetParent !== null && over(k.getBoundingClientRect(), r)); };
-      const btns = () => [...document.querySelectorAll('button,select,input,a')].filter(b => !c.contains(b) && b.offsetParent !== null).map(b => b.getBoundingClientRect());
-      if (hits()) {
-        c.classList.add('bcv-up');
-        const r = c.getBoundingClientRect();
-        const shown = [...c.children].every(b => { const q = b.getBoundingClientRect(), t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return t && b.contains(t); });
-        if (!shown || r.top < 0 || btns().some(b => over(b, r))) {
-          c.classList.remove('bcv-up');
-          // the monitor draws its numbers edge to edge: put the buttons at the right end of the row above it (the view buttons), or in a slim row of their own
-          const prev = box.previousElementSibling, ps = prev && getComputedStyle(prev);
-          c.dataset.moved = '1'; c.classList.add('bcv-row');
-          if (prev && /flex/.test(ps.display) && prev.querySelector('button')) { const pr = prev.getBoundingClientRect(), used = Math.max(...[...prev.children].map(k => k.getBoundingClientRect().right)); if (pr.right - used > 130) { prev.appendChild(c); c.style.marginLeft = 'auto'; } else box.before(c); }
-          else box.before(c);
-          window.dispatchEvent(new Event('resize')); return;
-        }
-      }
-      if (was !== c.classList.contains('bcv-up')) window.dispatchEvent(new Event('resize'));
-    };
-    if (document.readyState === 'loading') addEventListener('DOMContentLoaded', attach); else attach();
+    // every other simulator: ../treatkit.js puts one "❤ Vitals" row under the 3D view that folds and enlarges the monitor
   }
   // the brain shows its vitals in the Clinical tab: fold or enlarge that block
   function brainVitals() {

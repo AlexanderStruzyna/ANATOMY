@@ -3,7 +3,7 @@
 import {Stage, VIEWS} from './stage.js?v=546';
 import {THREE} from './body.js?v=475';
 import {Monitor} from './monitor.js?v=676';
-import {panes} from './ui2.js?v=676';
+import {panes} from './ui2.js?v=903';
 import {SHOT, PV, turn, sig} from './shots.js?v=676';
 import {READ, table, tidy, pictures, hasPictures} from './tests.js?v=486';
 import {MORE} from './more.js?v=811';

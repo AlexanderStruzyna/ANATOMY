@@ -1,18 +1,18 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
 import {names} from '../names.js?v=2';
-import * as C from './core.js?v=804';
+import * as C from './core.js?v=903';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=804';
-import {AXES, axisByKey} from './axes.js?v=804';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=804';
-import {TX, TX_CATS} from './tx.js?v=804';
-import {QB} from './qbank.js?v=804';
-import {IMG, GIMG} from './images.js?v=804';
-import {FX, mergeFX} from './casefx.js?v=804';
-import {mountScene} from './cellanim.js?v=804';
-import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=804';
-import {CIMG} from './cellimgs.js?v=804';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=903';
+import {AXES, axisByKey} from './axes.js?v=903';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=903';
+import {TX, TX_CATS} from './tx.js?v=903';
+import {QB} from './qbank.js?v=903';
+import {IMG, GIMG} from './images.js?v=903';
+import {FX, mergeFX} from './casefx.js?v=903';
+import {mountScene} from './cellanim.js?v=903';
+import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=903';
+import {CIMG} from './cellimgs.js?v=903';
 const {S} = C;
 for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -612,10 +612,10 @@ const LV = {easy:{n:'Easy', decay:0, harm:8, hint:0}, medium:{n:'Medium', decay:
 let G = null, timer = 0;
 function buildTreat() {
   const host = $('#p-chal');
-  host.innerHTML = `<h2>Treat</h2><p class="small">Choose a patient and a level, then pick treatments in a sensible order. Search the treatment list or filter by group. The monitor and labs respond. Easy shows the next step; Medium and Extreme let the patient worsen until you act.</p>
+  host.innerHTML = `<details class="tkset" open><summary></summary><h2>Treat</h2><p class="small">Choose a patient and a level, then pick treatments in a sensible order. Search the treatment list or filter by group. The monitor and labs respond. Easy shows the next step; Medium and Extreme let the patient worsen until you act.</p>
     <input type="search" id="tcs" placeholder="Find a case…" aria-label="Find a case"><select id="tcase" aria-label="Case"></select>
     <div class="seg" id="tlvl">${Object.entries(LV).map(([k, v]) => `<button class="btn" data-l="${k}" aria-pressed="${k === 'medium'}">${v.n}</button>`).join('')}</div>
-    <button class="btn go" id="tstart">Start</button> <label class="chk" style="display:inline-flex;margin-left:8px"><input type="checkbox" id="tcellon" checked> Show each treatment acting in the cell</label><div class="note" id="tmsg"></div><div id="tgame"></div>`;
+    <button class="btn go" id="tstart">Start</button><div class="note" id="tmsg"></div></details><div id="tgame"></div>`;
   const fill = q => { $('#tcase').innerHTML = CASES.filter(c => !q || SMARTFIND.test(q, c.n + ' ' + c.g + ' ' + (c.story || ''))).map(c => `<option value="${c.id}">${esc(c.g)}: ${esc(c.n)}</option>`).join(''); };
   fill(''); $('#tcs').oninput = () => fill($('#tcs').value.trim().toLowerCase());
   for (const b of $$('#tlvl .btn')) b.onclick = () => $$('#tlvl .btn').forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -630,33 +630,34 @@ function startTreat(id) {
   clearInterval(timer); const c = caseById(id); if (!c) return; $('#tcase').value = id;
   const lvl = $('#tlvl [aria-pressed=true]')?.dataset.l || 'medium';
   loadCase(id, {quiet:true});
-  G = {c, L:LV[lvl], lvl, v:{...c.v}, target:{...c.v}, done:new Set(), step:0, log:[], score:0, harm:0, hints:0, stab:60, t:0, over:false, used:new Set()};
+  G = {c, L:LV[lvl], lvl, v:{...c.v}, target:{...c.v}, done:new Set(), step:0, log:[], score:0, harm:0, hints:0, stab:60, t:0, over:false, used:new Set(), mk:new Map(), res:null}; TK.setup(G.L.n);
   renderGame(); timer = setInterval(tick, 1000);
   const m = $('#tmsg'); if (m) { m.className = 'note ok'; m.textContent = `Started: ${c.n} (${G.L.n}). The patient is on the monitor; choose treatments below.`; }
   const sb = $('#tstart'); if (sb) sb.textContent = 'Restart';
-  requestAnimationFrame(() => $('#tgame')?.scrollIntoView({behavior:'smooth', block:'start'}));
+  TK.top($('#p-chal'));
 }
 const isStepTx = (k) => G.c.tx.steps.findIndex((s, i) => !G.done.has(i) && s.tx.includes(k));
 function give(k) {
   if (G.over || G.used.has(k)) return; G.used.add(k);
-  const c = G.c, t = TX[k], h = c.tx.harm?.[k];
+  const c = G.c, t = TX[k], h = c.tx.harm?.[k], tc = txCell(k, c.id), cell = tc && SCENES[tc[0]] ? '<button type="button" class="btn sm go" id="tcell">▶ See it work in the cell</button>' : '';
+  const say = (kind, why, more, tag) => { G.mk.set(k, kind); G.lastWhy = t.n + ': ' + why; G.res = TK.res(kind, esc(t.n), esc(why), more, {html:cell, ...(tag ? {tag} : {})}); };
   const doneTx = new Set([...G.used].filter(x => x !== k && !(c.tx.harm?.[x])));
   for (const i of G.done) for (const x of c.tx.steps[i].tx) if (G.used.has(x)) doneTx.add(x);
   if (h && (!h.when || h.when(G.target, doneTx)) && !h.ok) {
     G.harm++; G.score -= G.L.harm; G.stab -= G.L.harm; applyEff(h.eff);
-    G.log.unshift(['bad', `✗ ${t.n}: ${h.msg}`]);
+    G.log.unshift(['bad', `✕ ${t.n}: ${h.msg}`]); say('bad', h.msg);
   } else {
     const i = isStepTx(k);
     if (i >= 0) {
       const next = [...Array(c.tx.steps.length).keys()].find(j => !G.done.has(j));
       G.done.add(i); applyEff(c.tx.steps[i].eff); const inOrder = i === next; G.score += inOrder ? 12 : 7; G.stab = Math.min(100, G.stab + 12);
-      G.log.unshift([inOrder ? 'ok' : 'mid', `✓ ${t.n}: ${c.tx.steps[i].why}${inOrder ? '' : ' (right idea; something else was more urgent first)'}`]);
-    } else if (h?.ok) G.log.unshift(['ok', `✓ ${t.n}: ${h.msg}`]);
-    else { G.score -= 2; G.log.unshift(['mid', `• ${t.n}: not needed for this patient now. ${t.w}`]); }
+      G.log.unshift([inOrder ? 'ok' : 'mid', `✓ ${t.n}: ${c.tx.steps[i].why}${inOrder ? '' : ' (right idea; something else was more urgent first)'}`]); say('ok', c.tx.steps[i].why, '', inOrder ? '' : 'Right, but something else was more urgent');
+    } else if (h?.ok) { G.log.unshift(['ok', `✓ ${t.n}: ${h.msg}`]); say('ok', h.msg); }
+    else { G.score -= 2; G.log.unshift(['no', `✕ ${t.n}: not needed for this patient now. ${t.w}`]); say('no', 'This patient does not need it now. Score −2.', `<p>What it is for: ${esc(t.w)}</p>`); }
   }
   if (G.done.size === c.tx.steps.length) finish(true);
   renderGame();
-  const tc = txCell(k, c.id); if (tc && $('#tcellon')?.checked && SCENES[tc[0]]) openCell(tc[0], {drug:tc[1], compact:true, from:t.n});
+  G.cell = cell ? () => openCell(tc[0], {drug:tc[1], compact:true, from:t.n}) : null; const cb = $('#tcell'); if (cb) cb.onclick = G.cell;
 }
 function applyEff(e = {}) { for (const [k, d] of Object.entries(e)) if (typeof d === 'number') G.target[k] = (G.target[k] ?? 0) + d; else G.target[k] = d; }
 function tick() {
@@ -674,6 +675,7 @@ function finish(win) {
   G.over = true; clearInterval(timer);
   if (win) { for (const [k, v] of Object.entries(G.c.goal || {})) G.target[k] = v; C.setState({}); timer = setInterval(() => { for (const k of Object.keys(G.target)) if (typeof G.target[k] === 'number') G.v[k] = mix(G.v[k], G.target[k], 0.25); else G.v[k] = G.target[k]; UI.vit = {...G.v}; const kv = $('#tkv'); if (kv) kv.innerHTML = kvHTML(G.v); }, 1000); }
   G.log.unshift([win ? 'ok' : 'bad', win ? `🎉 Stabilized in ${G.t} s. Score ${Math.max(0, G.score - G.hints * G.L.hint)}. Harmful choices: ${G.harm}.` : '💀 The patient deteriorated. Try again: check the order of priorities.']);
+  G.res = TK.res(win ? 'ok' : 'bad', win ? 'Patient stabilized' : 'The patient deteriorated', (G.res && win ? 'Last step: ' + esc(G.lastWhy || '') : win ? '' : 'Try again and check the order of priorities.'), '', {tag:win ? `score ${Math.max(0, G.score - G.hints * G.L.hint)}` : ''});
   renderGame();
 }
 function kvHTML(v) {
@@ -686,27 +688,27 @@ function renderGame() {
   if (!G) return; const c = G.c, host = $('#tgame');
   const next = [...Array(c.tx.steps.length).keys()].find(j => !G.done.has(j));
   const offer = new Set(c.tx.steps.flatMap(s => s.tx)); for (const k of Object.keys(c.tx.harm || {})) offer.add(k);
-  const keepQ = $('#txq')?.value || '', keepCat = $('#txcat')?.value || '';
-  host.innerHTML = `<h3>${esc(c.n)}</h3><p class="small">${esc(c.who)}. ${esc(c.story)}</p>
-    <div class="chbar" id="tstab" title="Stability"><i></i></div><div class="kv" id="tkv">${kvHTML(G.v)}</div>
+  const nOpen = !!host.querySelector('.tkset2')?.open, keepQ = $('#txq')?.value || '', keepCat = $('#txcat')?.value || '';
+  host.innerHTML = `<h3>${esc(c.n)}</h3><p class="tkstory">${esc(c.who)}. ${esc(c.story)}</p>
+    <div class="chbar" id="tstab" title="Stability"><i></i></div><details class="tkset2"${nOpen ? ' open' : ''}><summary class="small">All the numbers</summary><div class="kv" id="tkv">${kvHTML(G.v)}</div></details>
     <p class="small">Steps done ${G.done.size}/${c.tx.steps.length} · score ${G.score}${G.over ? '' : ` · ${G.L.n}`}</p>
     ${G.lvl === 'easy' && next != null && !G.over ? `<div class="note">Next: ${esc(c.tx.steps[next].tx.map(k => TX[k].n).join(' or '))}</div>` : ''}
     ${G.lvl !== 'easy' && !G.over ? `<button class="btn sm" id="thint">💡 Hint (−${G.L.hint})</button>` : ''}
-    <ul class="chlog">${G.log.slice(0, 8).map(([k, t]) => `<li class="${k}">${esc(t)}</li>`).join('')}</ul>
+    ${G.res || ''}
     <h3>Treatments, tests and actions</h3>
     <input type="search" id="txq" placeholder="Search treatments (e.g. insulin, calcium, hydrocortisone)…" aria-label="Search treatments" value="${esc(keepQ)}">
     <select id="txcat" aria-label="Treatment group"><option value="">All groups</option>${TX_CATS.map(x => `<option ${x === keepCat ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
     <div class="tx" id="txbtns"></div>
-    ${G.over ? '<button class="btn go" id="tagain">Play again</button>' : ''}`;
+    ${G.over ? '<button class="btn go" id="tagain">Play again</button>' : ''}${TK.log(G.log.map(([k, t]) => [k, esc(t)]))}`;
   const draw = () => {
     const q = $('#txq').value.trim().toLowerCase(), cat = $('#txcat').value;
     const list = Object.entries(TX).filter(([k, t]) => (!cat || t.c === cat) && (!q || SMARTFIND.test(q, t.n + ' ' + t.c + ' ' + t.d + ' ' + t.w)));
     list.sort((a, b) => (offer.has(b[0]) - offer.has(a[0])) || 0);
-    $('#txbtns').innerHTML = list.slice(0, q || cat ? 120 : 40).map(([k, t]) => `<button class="btn${G.used.has(k) ? (c.tx.harm?.[k] && !c.tx.harm[k].ok ? ' harm' : ' done') : ''}" data-t="${k}" title="${esc(t.d)}">${esc(t.n)}</button>`).join('') + (!q && !cat ? '<p class="small">Showing 40; search or pick a group to see all ' + Object.keys(TX).length + '.</p>' : '');
+    $('#txbtns').innerHTML = list.slice(0, q || cat ? 120 : 40).map(([k, t]) => `<button class="btn${G.used.has(k) ? TK.mark(G.mk.get(k)) : ''}" data-t="${k}" title="${esc(t.d)}">${esc(t.n)}</button>`).join('') + (!q && !cat ? '<p class="small">Showing 40; search or pick a group to see all ' + Object.keys(TX).length + '.</p>' : '');
     for (const b of $$('#txbtns [data-t]')) b.onclick = () => give(b.dataset.t);
   };
   $('#txq').oninput = draw; $('#txcat').onchange = draw; draw();
-  $('#thint')?.addEventListener('click', () => { G.hints++; const n = c.tx.steps[next]; G.log.unshift(['mid', '💡 ' + n.tx.map(k => TX[k].n).join(' or ')]); renderGame(); });
+  $('#thint')?.addEventListener('click', () => { G.hints++; const n = c.tx.steps[next]; G.log.unshift(['mid', '💡 ' + n.tx.map(k => TX[k].n).join(' or ')]); G.res = TK.res('info', '💡 Next: ' + esc(n.tx.map(k => TX[k].n).join(' or ')), esc(n.why || '')); renderGame(); });
   $('#tagain')?.addEventListener('click', () => startTreat(c.id));
   tick();
 }
