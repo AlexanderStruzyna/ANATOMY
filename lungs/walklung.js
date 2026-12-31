@@ -494,8 +494,16 @@
   };
   A.tx_prone = (G, p) => {
     G.bg('#142030', '#05090e');
-    const f = G.k(.5, 4.5); G.axial({turn: Math.PI * f, dens: f < .5 ? .62 : .62 - .4 * (f - .5) * 2, y: 300, k: .96, rr: 20});
-    G.text(500, 566, f < .5 ? 'Lying on the back: the back of the lungs is squashed by the heart and gut' : 'Prone: the back (more lung tissue) opens; blood flow stays similar, so V/Q improves', {fs: 17, w: 700});
+    // 0 to 2.2 s on the back with the collapsed part marked, then the turn, then the same part on top and open
+    const f = G.k(2.2, 5.2), late = G.k(5.2, 6.4), c = G.ctx, cy = 292, K = .9 * (1 - .3 * Math.sin(Math.PI * f));
+    G.axial({turn: Math.PI * f, dens: f < .5 ? .62 : .62 - .44 * (f - .5) * 2, y: cy, k: K, rr: 20});
+    // outline of the part that was airless: it turns with the chest, red while shut, green once it has opened
+    const open = f > .5 ? (f - .5) * 2 : 0, col = G.mix('#ff5c5c', '#5fe08a', open);
+    c.save(); c.translate(500, cy); c.scale(K, K); c.rotate(Math.PI * f); c.setLineDash([10, 7]); c.lineWidth = 3.5; c.strokeStyle = col; for (const m of [-1, 1]) { c.beginPath(); c.ellipse(m * 205, 96, 118, 62, m * -.22, 0, TAU); c.stroke(); } c.restore();
+    if (G.lab) {
+      if (f < .12) { lbl(G, 500 - 205 * K, cy + 96 * K, 'Collapsed and airless: blood passes through without picking up oxygen (shunt)', 300, 548, 1); G.text(500, 30, 'On the back', {fs: 19, col: '#ffb04a', w: 800}); G.text(500, 62, 'Front: open, but less lung here', {fs: 14, col: '#9fb0be'}); }
+      else if (f < 1) G.text(500, 44, 'Turning face down', {fs: 19, col: '#cfe0ec', w: 800});
+      else { G.text(500, 44, 'Face down (prone)', {fs: 19, col: '#5fe08a', w: 800}); lbl(G, 500 + 205 * K, cy - 96 * K, 'The same part, now on top: the weight is off and it opens', 720, 100, late); G.text(500, 548, 'Blood flow changes little, so the reopened lung now adds oxygen: PaO₂/FiO₂ rises', {fs: 16, w: 700, a: late}); } }
     G.title(p.title || 'Prone positioning 16 h a day in severe ARDS (PaO₂/FiO₂ under 150) improves oxygen and survival (PROSEVA)');
   };
   A.tx_position = (G, p) => {
