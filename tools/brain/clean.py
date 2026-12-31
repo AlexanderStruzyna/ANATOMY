@@ -4,7 +4,8 @@
 #    1 to 4 mm wide, which the faces painted as a cluster of dark holes with pale rims) are filled from the nearest tissue voxel.
 #    A sulcus is left alone: its sheet of fluid reaches the outside, so it belongs to the big outside component.
 # 2. The outside, up to 8 mm from the brain, takes the value of the nearest voxel of solid tissue, so that where the model's surface
-#    bulges past the fitted scan the face shows cortex, not a jagged dark rim of background blocks.
+#    bulges past the fitted scan the face shows cortex, not a jagged dark rim of background blocks. The faces of the volume stay empty.
+# Run it on the scan as inside.py wrote it (git: the version before the first clean), not on its own output: the outside would grow again.
 import os, sys, json, numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
@@ -32,6 +33,9 @@ out[keep] = np.maximum(out[keep], fillg[keep])
 # 2. the outside near the brain: the nearest gray matter (within 5 mm), else the nearest solid tissue (the brainstem's surface is white)
 near = outside & (ndi.distance_transform_edt(outside) <= 8)
 out[near] = np.where(dg[near] <= 5, fillg[near], fill[near])
+# the faces of the volume stay empty where they were: the shader repeats the last voxel beyond the volume (clamped sampling), so a filled
+# face would paint a band of tissue running off to infinity (seen once as an amber band leaving the front of the brain in an axial slice)
+face = np.zeros_like(near); face[0] = face[-1] = True; face[:, 0] = face[:, -1] = True; face[:, :, 0] = face[:, :, -1] = True; out[face & near] = 0
 print('dark specks filled: %d voxels; gray gaps closed: %d voxels; outside filled: %d voxels' % (small.sum(), keep.sum(), near.sum()))
 img2 = np.zeros_like(img)
 for zi in range(nz):
