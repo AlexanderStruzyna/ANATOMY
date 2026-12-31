@@ -486,6 +486,74 @@
       G.text(860, Y(98), 'Over 96%: more oxygen than needed', {fs: 14, col: '#ff9a7a', box: [770, Y(100), 996, Y(96)], top: 1}); G.text(860, Y(94), 'Goal 92 to 96%', {fs: 17, col: '#5fe08a', w: 800, box: [770, Y(96), 996, Y(92)], top: 1}); G.text(860, Y(88.5), 'Under 92%: too little reaches the tissues', {fs: 14, col: '#ffb04a', box: [770, Y(92), 996, Y(85)], top: 1}); }
     G.title(p.title || 'Give only as much oxygen as he needs: turn the FiO₂ down until the SpO₂ rests between 92 and 96%');
   };
+  // ---- treatments that used to share the generic drug picture: each shows the same structure before and with the treatment
+  const two = (G, l, r) => { const c = G.ctx; c.save(); c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 2; c.setLineDash([6, 8]); c.beginPath(); c.moveTo(500, 70); c.lineTo(500, 585); c.stroke(); c.restore(); if (G.lab) { G.text(250, 84, l, {fs: 18, col: '#ffb04a', w: 800}); G.text(750, 84, r, {fs: 18, col: '#5fe08a', w: 800}); } };
+  const cap2 = (G, x, y, t, good) => { if (G.lab) G.text(x, y, t, {fs: 14.5, col: good ? '#5fe08a' : '#ffb04a', w: 700, box: [x - 225, y - 22, x + 225, y + 26], top: 1}); };
+  // nitroglycerin: vein and artery widen, less blood dams up in the lungs, the air sac dries
+  A.tx_ntg = (G, p) => {
+    G.bg('#1a1418', '#08060a'); const f = G.k(1.2, 5.5);
+    [[250, 0], [750, f]].forEach(([x, u]) => { G.artery(x - 118, 200, 66, .5 - .44 * u, {cells: 10, seed: 3}); G.artery(x + 118, 200, 66, .72 - .6 * u, {cells: 10, seed: 6}); alv(G, x, 425, 72, {still: true, seed: 2, fill: .62 - .52 * u, fc: 'rgba(240,170,150,.7)'});
+      if (G.lab) { G.text(x - 118, 292, 'Vein', {fs: 14, col: '#cfe0ec'}); G.text(x + 118, 292, 'Artery', {fs: 14, col: '#cfe0ec'}); } });
+    two(G, 'Before', 'With nitroglycerin'); cap2(G, 250, 540, 'Tight vessels: blood dams up in the lungs and fluid fills the air sac', 0); cap2(G, 750, 540, 'Veins hold more blood, the heart pumps against less: the sac dries', 1);
+    G.title(p.title || 'Nitroglycerin widens veins and arteries: less blood dams up in the lungs');
+  };
+  // inhaled nitric oxide or epoprostenol: the gas reaches only the sacs that get air, so only their arteries open
+  A.tx_ino = (G, p) => {
+    G.bg('#142030', '#05090e'); const f = G.k(1.2, 5.5), nm = p.gas || 'NO';
+    [[250, 0], [750, f]].forEach(([x, u]) => { [[x - 116, 0], [x + 116, 1]].forEach(([sx, wet]) => { alv(G, sx, 220, 70, {still: true, seed: wet + 1, fill: wet ? .85 : 0, fc: 'rgba(240,170,150,.7)'});
+        const h = wet ? 9 : 9 + 15 * u; G.tube(sx - 100, sx + 100, 350, h, {wall: '#b5555f', lum: '#3a1218', wt: 6}); G.flow(wet ? 3 : Math.round(3 + 6 * u), 5 + wet, v => [sx - 100 + v * 200, 350], .12, (a, b, i, v) => G.rbc(a, b, 8, i, wet ? BLUE : G.mix(BLUE, RED, Math.min(1, v * 1.6))));
+        if (!wet && u > .05) G.swarm(Math.round(9 * u), 3, sx - 48, 180, 96, 80, (a, b) => G.ion(a, b, nm, '#9fe0ff', 9), 6);
+        if (G.lab) G.text(sx, 392, wet ? 'Flooded sac: no air, no gas' : u ? 'Working sac: artery opens' : 'Working sac', {fs: 13.5, col: '#cfe0ec', box: [sx - 108, 374, sx + 108, 420], top: 1}); }); });
+    two(G, 'Before', 'With the inhaled gas'); cap2(G, 250, 540, 'Narrow lung arteries: high pressure for the right heart, blood passes flooded sacs', 0); cap2(G, 750, 540, 'Blood is steered to the sacs that have air: more oxygen, less pressure', 1);
+    G.title(p.title || 'Inhaled pulmonary vasodilators reach only ventilated alveoli and open the arteries there');
+  };
+  // neuromuscular blocker: acetylcholine cannot reach its receptor, the muscle stops pulling against the ventilator
+  A.tx_nmb = (G, p) => {
+    G.bg('#16162a', '#06060c'); const c = G.ctx, f = G.k(1.2, 5);
+    [[250, 0], [750, f]].forEach(([x, u]) => { const tw = (1 - u) * (Math.sin(G.t * 9) > .2 ? 1 : 0);
+      G.blobPath(x, 150, 120, 36, 4, .05); c.fillStyle = '#e8d890'; c.fill(); c.strokeStyle = '#8a7430'; c.lineWidth = 3; c.stroke();
+      c.save(); const w = 330 - 46 * tw, hh = 70 + 16 * tw; c.fillStyle = '#a8434b'; c.beginPath(); c.roundRect(x - w / 2, 262, w, hh, 18); c.fill(); c.strokeStyle = 'rgba(60,10,20,.55)'; c.lineWidth = 2; for (let i = 1; i < 22; i++) { const xx = x - w / 2 + i * w / 22; c.beginPath(); c.moveTo(xx, 266); c.lineTo(xx, 258 + hh); c.stroke(); } c.restore();
+      for (let i = 0; i < 6; i++) { const rx = x - 125 + i * 50, blocked = u * 7 - i > 1; G.recep(rx, 258, -Math.PI / 2, blocked ? 1 : .2, '#8fa8e8', blocked ? '#ffd34a' : null); }
+      G.flow(9, 3 + x, v => [x - 110 + (v * 7 % 1) * 220, 186 + (v * 3 % 1) * (52 - 30 * u)], .25, (a, b) => G.dot(a, b, 5, '#7fe8a0', 4));
+      G.screen(x - 170, 400, 340, 96, v => { const q = (v * 3 + G.t * .3) % 1, base = q < .33 ? .85 : .1; return base + (1 - u) * (q > .5 && q < .62 ? .55 : q > .8 && q < .86 ? -.35 : 0); }, 'Airway pressure', '#ffe066'); });
+    if (G.lab) { lbl(G, 250, 150, 'Nerve ending releases acetylcholine', 250, 212, G.k(.3, 1)); lbl(G, 750 - 125, 250, 'Cisatracurium sits on the receptor', 750, 212, G.k(2, 3)); G.text(250, 350, 'Muscle keeps pulling', {fs: 14, col: '#cfe0ec'}); G.text(750, 350, f > .6 ? 'Muscle at rest' : 'Muscle keeps pulling', {fs: 14, col: '#cfe0ec'}); }
+    two(G, 'Before', 'With the blocker'); cap2(G, 250, 540, 'His own efforts land on the ventilator breaths: breaths stack, pressures jump', 0); cap2(G, 750, 540, 'Every breath as set, small and even. He cannot move or show pain: deep sedation first', 1);
+    G.title(p.title || 'Neuromuscular blocker: the breathing muscles stop pulling against the ventilator');
+  };
+  // tranexamic acid: plasmin can no longer cut the fibrin, so the plug on the bleeding vessel holds
+  A.tx_txa = (G, p) => {
+    G.bg('#1a1216', '#06050a'); const c = G.ctx, f = G.k(1.2, 5.5);
+    [[250, 0], [750, f]].forEach(([x, u]) => { const k = .5 + .5 * u;
+      c.save(); c.fillStyle = '#b5555f'; c.fillRect(x - 220, 214, 160, 26); c.fillRect(x + 60, 214, 160, 26); c.fillStyle = '#3a1218'; c.fillRect(x - 220, 120, 440, 94); c.restore();
+      G.flow(9, 2 + x, v => [x - 220 + v * 440, 166 + Math.sin(v * 20) * 26], .1, (a, b, i) => G.rbc(a, b, 10, i));
+      G.clot(x, 228, 92, 46, k, 3); if (u < .85) G.flow(Math.round(6 * (1 - u)), 7, v => [x + Math.sin(v * 9) * 30, 262 + v * 150], .3, (a, b, i) => G.rbc(a, b, 9, i));
+      for (let i = 0; i < 5; i++) { const a0 = -2.6 + i * .52, d = 78 + 60 * u, px = x + Math.cos(a0) * d * 1.25, py = 222 + Math.sin(a0) * d * .8 + Math.sin(G.t * 2 + i) * 4; c.save(); c.translate(px, py); c.rotate(a0 + Math.PI + (u ? 0 : Math.sin(G.t * 6 + i) * .3)); c.fillStyle = '#ff9a4a'; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 13, .5, TAU - .5); c.closePath(); c.fill(); c.restore(); if (u > .3) G.dot(px + Math.cos(a0 + Math.PI) * 9, py + Math.sin(a0 + Math.PI) * 9, 6, '#ffd34a', 6); } });
+    if (G.lab) { lbl(G, 250 - 98, 190, 'Plasmin cuts the fibrin', 120, 330, G.k(.3, 1)); lbl(G, 750 + 110, 150, 'Tranexamic acid blocks its grip', 860, 330, G.k(2.5, 3.5)); }
+    two(G, 'Before', 'With tranexamic acid'); cap2(G, 250, 540, 'The plug is eaten away as fast as it forms: the vessel keeps bleeding', 0); cap2(G, 750, 540, 'The plug holds and grows: the bleeding stops', 1);
+    G.title(p.title || 'Tranexamic acid keeps plasmin off the clot that plugs the bleeding vessel');
+  };
+  // methylene blue: the iron in hemoglobin goes from Fe3+ back to Fe2+ and carries oxygen again
+  A.tx_methb = (G, p) => {
+    G.bg('#16162a', '#06060c'); const c = G.ctx, f = G.k(1.2, 5.5);
+    [[250, 0], [750, f]].forEach(([x, u]) => { const col = G.mix('#6e4a2c', RED, u);
+      G.tube(x - 225, x + 225, 180, 70, {wall: '#b5555f', lum: '#2a1014', wt: 8}); G.flow(9, 2 + x, v => [x - 225 + v * 450, 180 + Math.sin(v * 17) * 34], .09, (a, b, i) => G.rbc(a, b, 15, i, col));
+      if (u > .02) G.flow(8, 6, v => [x - 225 + v * 450, 180 + Math.cos(v * 23) * 40], .14, (a, b, i) => G.mol(a, b, 8, '#4a7aff', i));
+      c.save(); c.beginPath(); c.arc(x, 390, 58, 0, TAU); c.fillStyle = col; c.fill(); c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,.5)'; c.stroke(); c.restore(); G.text(x, 390, u > .5 ? 'Fe²⁺' : 'Fe³⁺', {fs: 28, col: '#fff', w: 800, raw: 1});
+      if (u > .5) G.swarm(4, 3, x - 100, 330, 200, 120, (a, b) => G.ion(a, b, 'O₂', '#7fd8ff', 9), 6);
+      if (G.lab) G.text(x, 470, u > .5 ? 'Iron in hemoglobin holds oxygen again' : 'Iron in hemoglobin cannot hold oxygen', {fs: 14, col: '#cfe0ec'}); });
+    two(G, 'Before', 'With methylene blue'); cap2(G, 250, 540, 'Chocolate-brown blood; the finger probe sticks near 85% whatever oxygen you give', 0); cap2(G, 750, 540, 'Blood turns red within minutes; 1 to 2 mg/kg over 5 minutes', 1);
+    G.title(p.title || 'Methylene blue passes an electron to the iron: Fe³⁺ goes back to Fe²⁺');
+  };
+  // pain relief for broken ribs: deep breaths and a cough return, the collapsed sacs at the base open
+  A.tx_pain = (G, p) => {
+    G.bg('#142030', '#05090e'); const f = G.k(1.2, 5.5), br = .5 + .5 * Math.sin(G.t * 1.6);
+    [[250, 0], [750, f]].forEach(([x, u]) => { const amp = .22 + .7 * u;
+      G.screen(x - 170, 110, 340, 96, v => .1 + amp * (.5 + .5 * Math.sin((v * 4 + G.t * .25) * TAU)), 'Size of each breath', '#5fd0ff');
+      for (let i = 0; i < 3; i++) alv(G, x - 140 + i * 140, 345, 50 * (1 + br * (.04 + .14 * u)), {still: true, seed: i + 1, col: .75 * (1 - u)});
+      if (G.lab) G.text(x, 430, u > .5 ? 'Air sacs at the base open again' : 'Air sacs at the base have collapsed', {fs: 14, col: '#cfe0ec'}); });
+    two(G, 'Before', 'With good pain relief'); cap2(G, 250, 540, 'Each breath hurts, so breaths stay shallow and he will not cough: mucus stays, the bases close', 0); cap2(G, 750, 540, 'Deep breaths and a strong cough: the bases open, pneumonia is less likely', 1);
+    G.title(p.title || 'Good pain relief lets the patient breathe deeply and cough, which re-opens the collapsed bases');
+  };
   A.tx_niv = (G, p) => {
     G.bg('#142030', '#05090e'); { const c = G.ctx; c.save(); c.beginPath(); c.rect(545, 215, 455, 385); c.clip(); LF(G, 600); c.restore(); }
     const f = G.k(.5, 4), br = (G.t * 18 / 60) % 1, ip = br < .4;
@@ -792,12 +860,12 @@
     needleR: ['tx_chesttube', {needle: 1, side: 0}], needleL: ['tx_chesttube', {needle: 1, side: 1}], ctubeR: ['tx_chesttube', {side: 0}], ctubeL: ['tx_chesttube', {side: 1}], thoraR: ['tx_chesttube', {side: 0, kind: 'trans', title: 'Thoracentesis: a needle and catheter drain the fluid; stop at 1.5 L or if the patient coughs or gets chest tightness (re-expansion edema)'}], thoraL: ['tx_chesttube', {side: 1, kind: 'trans', title: 'Thoracentesis: a needle and catheter drain the fluid; stop at 1.5 L or if the patient coughs or gets chest tightness (re-expansion edema)'}],
     situp: ['tx_position', {kind: 'situp'}], semi: ['tx_position', {kind: 'semi'}], supine: ['tx_position', {kind: 'supine'}], gooddown: ['tx_position', {kind: 'gooddown'}], prone: ['tx_prone', {}], airpos: ['tx_position', {kind: 'gooddown', title: 'Left side down and head down (Durant): the air bubble floats up into the right ventricle apex, away from the outflow tract'}],
     alb: ['tx_bronchodil', {kind: 'b2'}], ipra: ['tx_bronchodil', {kind: 'ipra'}], mag: ['tx_bronchodil', {kind: 'mag'}], epi: ['tx_bronchodil', {kind: 'epi'}], ketamine: ['tx_bronchodil', {kind: 'ketamine'}],
-    steroid: ['tx_steroid', {}], abx: ['tx_abx', {}], lasix: ['tx_diuretic', {}], ntg: ['tx_generic', {drug: 'Nitroglycerin', col: '#ff9ad0', title: 'High-dose nitroglycerin dilates veins (less blood returning to the lungs) and arteries (the heart pumps out more easily)'}], fluids: ['tx_fluids', {}], blood: ['tx_fluids', {blood: 1, title: 'Blood transfusion: replaces the oxygen-carrying red cells that were lost'}], norepi: ['tx_pressor', {}],
-    sedate: ['tx_antidote', {kind: 'sedate', title: 'Deeper sedation (propofol + fentanyl): calmer breathing, less oxygen use, synchrony with the ventilator'}], paralyse: ['tx_generic', {drug: 'Cisatracurium', title: 'Neuromuscular blocker: stops the patient fighting the ventilator, so tidal volumes stay small and oxygen use falls (only with deep sedation)'}],
+    steroid: ['tx_steroid', {}], abx: ['tx_abx', {}], lasix: ['tx_diuretic', {}], ntg: ['tx_ntg', {drug: 'Nitroglycerin', col: '#ff9ad0', title: 'High-dose nitroglycerin dilates veins (less blood returning to the lungs) and arteries (the heart pumps out more easily)'}], fluids: ['tx_fluids', {}], blood: ['tx_fluids', {blood: 1, title: 'Blood transfusion: replaces the oxygen-carrying red cells that were lost'}], norepi: ['tx_pressor', {}],
+    sedate: ['tx_antidote', {kind: 'sedate', title: 'Deeper sedation (propofol + fentanyl): calmer breathing, less oxygen use, synchrony with the ventilator'}], paralyse: ['tx_nmb', {drug: 'Cisatracurium', title: 'Neuromuscular blocker: stops the patient fighting the ventilator, so tidal volumes stay small and oxygen use falls (only with deep sedation)'}],
     heparin: ['tx_anticoag', {kind: 'heparin'}], lmwh: ['tx_anticoag', {kind: 'lmwh'}], doac: ['tx_anticoag', {kind: 'doac'}], tpa: ['tx_anticoag', {kind: 'tpa'}], cdt: ['tx_anticoag', {kind: 'cdt'}], endart: ['tx_anticoag', {kind: 'cdt', title: 'Pulmonary endarterectomy: surgeons peel the old, scarred clot out of the pulmonary arteries (the cure for CTEPH)'}],
-    naloxone: ['tx_antidote', {kind: 'naloxone'}], hydroxo: ['tx_antidote', {kind: 'hydroxo'}], insulin: ['tx_insulin', {}], ecmo: ['tx_ecmo', {}], inhaled: ['tx_generic', {drug: 'Inhaled NO / epoprostenol', col: '#9fe0ff', title: 'Inhaled pulmonary vasodilators reach only ventilated alveoli: they open the arteries there, lowering PA pressure and improving V/Q'}],
-    descent: ['tx_o2', {dev: 'nrb', title: 'Descend: every 300–1000 m lower raises the oxygen pressure; nifedipine lowers pulmonary artery pressure'}], ivig: ['tx_generic', {drug: 'IVIG / plasma exchange', col: '#c9a0ff', title: 'IVIG floods the system with normal antibodies; plasma exchange filters out the harmful ones'}], txa: ['tx_generic', {drug: 'Tranexamic acid', col: '#ffd34a', title: 'Tranexamic acid blocks plasminogen, so clots that are plugging bleeding vessels are not broken down'}], pain: ['tx_generic', {drug: 'Analgesia (regional block)', col: '#9fe0ff', title: 'Good pain relief lets the patient breathe deeply and cough, which re-opens the collapsed bases'}],
-    ventleak: ['tx_vent', {kind: 'rest', title: 'Low PEEP, small breaths and a slow rate: less gas goes through the hole, so it can seal'}], icat: ['tx_generic', {drug: 'Icatibant', col: '#9fe0ff', title: 'Icatibant sits on the bradykinin B2 receptor. Benefit in ACE inhibitor angioedema is uncertain: the airway comes first'}], methblue: ['tx_generic', {drug: 'Methylene blue', col: '#4a7aff', title: 'Methylene blue passes an electron to the iron: Fe³⁺ goes back to Fe²⁺ and hemoglobin can carry oxygen again'}],
+    naloxone: ['tx_antidote', {kind: 'naloxone'}], hydroxo: ['tx_antidote', {kind: 'hydroxo'}], insulin: ['tx_insulin', {}], ecmo: ['tx_ecmo', {}], inhaled: ['tx_ino', {drug: 'Inhaled NO / epoprostenol', col: '#9fe0ff', title: 'Inhaled pulmonary vasodilators reach only ventilated alveoli: they open the arteries there, lowering PA pressure and improving V/Q'}],
+    descent: ['tx_o2', {dev: 'nrb', title: 'Descend: every 300–1000 m lower raises the oxygen pressure; nifedipine lowers pulmonary artery pressure'}], ivig: ['tx_generic', {drug: 'IVIG / plasma exchange', col: '#c9a0ff', title: 'IVIG floods the system with normal antibodies; plasma exchange filters out the harmful ones'}], txa: ['tx_txa', {drug: 'Tranexamic acid', col: '#ffd34a', title: 'Tranexamic acid blocks plasminogen, so clots that are plugging bleeding vessels are not broken down'}], pain: ['tx_pain', {drug: 'Analgesia (regional block)', col: '#9fe0ff', title: 'Good pain relief lets the patient breathe deeply and cough, which re-opens the collapsed bases'}],
+    ventleak: ['tx_vent', {kind: 'rest', title: 'Low PEEP, small breaths and a slow rate: less gas goes through the hole, so it can seal'}], icat: ['tx_generic', {drug: 'Icatibant', col: '#9fe0ff', title: 'Icatibant sits on the bradykinin B2 receptor. Benefit in ACE inhibitor angioedema is uncertain: the airway comes first'}], methblue: ['tx_methb', {drug: 'Methylene blue', col: '#4a7aff', title: 'Methylene blue passes an electron to the iron: Fe³⁺ goes back to Fe²⁺ and hemoglobin can carry oxygen again'}],
     vori: ['tx_generic', {drug: 'Voriconazole', col: '#9aff7a', title: 'Voriconazole stops the mold making ergosterol, so its membrane fails'}], airrepair: ['tx_generic', {drug: 'Airway repair', title: 'The torn bronchus is sewn: the leak stops and the right lung fills'}], diaphrepair: ['tx_generic', {drug: 'Diaphragm repair', title: 'The stomach goes back into the abdomen and the tear is closed: the left lung opens again'}], neckdrain: ['tx_generic', {drug: 'Neck drainage', title: 'The infected spaces are opened and washed out and the tooth is removed'}],
     comfort: ['tx_generic', {drug: 'Opioid + benzodiazepine', col: '#c9a0ff', title: 'Opioids quiet the feeling of air hunger; a benzodiazepine eases fear. Comfort first, then less support'}], glyco: ['tx_generic', {drug: 'Glycopyrrolate', col: '#9fe0ff', title: 'Glycopyrrolate dries new secretions and softens the rattle'}], palext: ['tx_position', {kind: 'semi', title: 'Support comes down in small steps, distress is treated at each one, and then the tube is removed with family close by'}],
     nebepi: ['neb10', {title: 'Nebulized epinephrine tightens the vessels in the swollen lining of the larynx: it shrinks and the airway opens'}], aspR: ['asp10', {title: 'Needle aspiration: air is drawn out through a small cannula with a syringe and a three-way tap'}], bicarb: ['alk10', {title: 'Alkaline blood and urine turn salicylate into its charged form: it leaves the brain and is trapped in the urine'}],
