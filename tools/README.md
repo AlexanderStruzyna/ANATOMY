@@ -178,6 +178,14 @@ Blood, digestive, endocrine and renal pick the "What goes wrong" pictures and th
 - Lungs: `lungs/walklung10.js` has scenes for single treatments; `LUNG7.own['case:treatment']` gives one case its own picture. A new heart case with a `course` needs one line in `H.prog`; without it the stages fall back to the four-chamber picture.
 - Animations whose rate changes while they play must use `G.turn(key, turnsPerSecond)`. Never write `(G.t * rate) % 1`: when the rate changes, every beat since the window opened is replayed at once and the heart seems to race.
 
+## Lungs step by step: the 3D chest acts out every step (lungs/stage3d.js, 2026-12-31)
+
+`walklung.js` registers the player with `own3d: true` and calls `LungStage.step(steps, i, walk)` at the end of its `sync`, after the step's treatment has been given and the view set. The stage adds what the model should do and a caption over the 3D view (`#lsCap` in `#stage`: a title, a sentence, a color key; on phones only the title and the key).
+- The patient and "How the body reacts": breathing shown larger (`VS.big`) for eight seconds.
+- "What went wrong": the disease is replayed from a clear chest. The VS disease targets are zeroed and `snapVS()` snaps the drawn state to them; 350 ms later the targets are put back and the shader eases up to them. When the simulator's own focus for the case is a slice, the slice is put away here (the imaging step still shows it) and the view is the one in `CAUSE[mech].view`, else the focus view or the case view. The cause step carries `mech: m.key`, the reaction step `comp: m.comp`.
+- Treatments: a slice or CT left on by the imaging step is cleared (`APP.view(case view)`), then per key: `turn` 0/1 rotates the whole `root` group over 2.5 s (prone, supine; `VS.posture` already flips gravity in the shader), `flush` pulses the emissive color of the aorta and pulmonary artery materials with the heart beat for a few seconds (pressors), `paralyse`/`sedate` zero the accessory muscles. The camera never flies on its own at a treatment step: a flight from the back to the front passes through the chest.
+- Captions come from `CAUSE` (by mechanism key) and `TX` (by treatment key, with a generic fallback). `LungStage.stop()` on close, reset and "3D follows" off puts the rotation, breathing size and vessel colors back.
+
 ### senses/tex/ (photo surfaces, 2026-12-28)
 
 `senses/tex/*.jpg` are real photographs used as surfaces: `fundus.jpg` (retina, Mikael Häggström, CC0), `iris.jpg`

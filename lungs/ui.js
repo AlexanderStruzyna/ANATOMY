@@ -1,28 +1,28 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
 import {names} from '../names.js?v=2';
-import * as C from './core.js?v=905';
+import * as C from './core.js?v=912';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as Ph from './phys.js?v=906';
-import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=906';
-import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=905';
-import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=906';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=906';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=906';
+import * as Ph from './phys.js?v=912';
+import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=912';
+import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=912';
+import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=912';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=912';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=912';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
-import {MEDS} from './meds.js?v=905';
-import {IMG} from './images.js?v=905';
-import {initTreat, treatTick, treatState, giveHint, treatCase, treatSay, verdict} from './treat.js?v=906';
-import {initVentConsole, openVentConsole} from './ventui.js?v=906';
-import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=906';
-import {initBehave, openBehave, behTick, behReset} from './behave.js?v=906';
-import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=906';
-import {lookFor} from './focus.js?v=905';
-import {initDevBest} from './devbest.js?v=905';
-import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=906';
-import {initAlveoli, openAlveoli} from './alv.js?v=906';
-import {setFlow, flowTick, flowState} from './flow.js?v=906';
+import {MEDS} from './meds.js?v=912';
+import {IMG} from './images.js?v=912';
+import {initTreat, treatTick, treatState, giveHint, treatCase, treatSay, verdict} from './treat.js?v=912';
+import {initVentConsole, openVentConsole} from './ventui.js?v=912';
+import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=912';
+import {initBehave, openBehave, behTick, behReset} from './behave.js?v=912';
+import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=912';
+import {lookFor} from './focus.js?v=912';
+import {initDevBest} from './devbest.js?v=912';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=912';
+import {initAlveoli, openAlveoli} from './alv.js?v=912';
+import {setFlow, flowTick, flowState} from './flow.js?v=912';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -37,7 +37,7 @@ let CASE = null, speed = 1, paused = false, showLabels = true;
 export const APP = {get case() { return CASE; }, loadCase, note, applyAction, refreshCase:() => renderCase(), casePicker};
 // used by the 🎬 Step by step walkthrough (walklung.js): apply a treatment without the chooser, move the camera, V/Q colours
 Object.assign(APP, {setFlow, flowState, TX, VENT:VENT_ACTIONS, act:k => { stepAct = true; try { return applyAction(k, k === 'intubate' || k === 'reintubate' ? {reason:suggestReasons()[0]} : {}); } finally { stepAct = false; } }, focus:c => applyFocus(c), view:k => { clearLens(); look(''); chip(''); setView(k); }, vq:on => setVQon(!!on)});
-window.__sim = {Sx, VS, APP, C, Ph, VSCR, openVent:() => openVentConsole(), flowRun:secs => { for (let t = 0; t < secs; t += 0.04) { simulate(0.04); updateVisuals(0.04, Ph.lungVolumes()); computeVQ(); flowTick(0.04); } }, showABG:(...a) => showABG(...a), run:secs => { for (let t = 0; t < secs; t += 0.1) simulate(0.1); updateLive(); updateVentNums(); },
+window.__sim = {Sx, VS, APP, C, Ph, VSCR, snapVS, lookFor, openVent:() => openVentConsole(), flowRun:secs => { for (let t = 0; t < secs; t += 0.04) { simulate(0.04); updateVisuals(0.04, Ph.lungVolumes()); computeVQ(); flowTick(0.04); } }, showABG:(...a) => showABG(...a), run:secs => { for (let t = 0; t < secs; t += 0.1) simulate(0.1); updateLive(); updateVentNums(); },
   shot:(view, q = 0.85) => { if (view) C.setView(view, true); for (let i = 0; i < 30; i++) { updateVisuals(0.1, Ph.lungVolumes()); computeVQ(); } C.tick(1); updateLabels(); C.tick(0.001); return C.get().renderer.domElement.toDataURL('image/jpeg', q); }};
 
 try {
@@ -665,6 +665,6 @@ if (q.get('view')) setView(q.get('view'));
 if (['cor', 'ax', 'sagR', 'sagL'].includes(q.get('cut'))) setCut(q.get('cut'));   // ?cut=<scene> opens an insertion cutaway instead
 if (q.get('tab')) tabTo(q.get('tab'));
 if (q.get('flow')) q.get('flow').split(',').forEach(k => (k === 'air' || k === 'blood') && setFlow(k, true));
-if (q.get('beh')) setTimeout(() => import('./behave.js?v=906').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
+if (q.get('beh')) setTimeout(() => import('./behave.js?v=912').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
 if (q.get('tx')) q.get('tx').split(',').forEach(k => applyAction(k, k === 'intubate' ? {reason:q.get('reason') || suggestReasons()[0]} : {}));
 requestAnimationFrame(frame);
