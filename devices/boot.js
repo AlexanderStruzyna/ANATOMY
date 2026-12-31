@@ -64,6 +64,11 @@
     ldrain: ['vkit bdrain bdl', 'Drains in the belly', '💧', 'Drain in a liver abscess', 'Lets pus out of the liver'],
     chcy: ['vkit bdrain bdl', 'Drains in the belly', '💚', 'Gallbladder drain (cholecystostomy)', 'Relieves an infected gallbladder'],
     pancd: ['vkit bdrain bdl', 'Drains in the belly', '🟤', 'Drain for an infected pancreas', 'First step before any surgery'],
+    epid: ['vkit nspine nspin1', 'Needles at the spine', '🧵', 'Epidural catheter', 'Numbs a band of the body for days'],
+    spin: ['vkit nspine nspin1', 'Needles at the spine', '💤', 'Spinal anesthesia', 'Numbs the lower body with one small dose'],
+    lpun: ['vkit nspine nspin1', 'Needles at the spine', '💉', 'Lumbar puncture (spinal tap)', 'Measures pressure and takes brain fluid'],
+    isb: ['vkit nspine nblock', 'Nerve blocks', '💪', 'Shoulder block (interscalene)', 'Numbs shoulder and upper arm'],
+    fnb: ['vkit nspine nblock', 'Nerve blocks', '🦵', 'Thigh block (femoral, fascia iliaca)', 'Takes the pain out of a broken hip'],
     cvc: ['lines', 'Lines into blood vessels', '💉', 'Neck central line', 'Through the large neck vein to just above the heart']
   };
   const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
