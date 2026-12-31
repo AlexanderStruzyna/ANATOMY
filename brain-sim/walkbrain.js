@@ -468,8 +468,39 @@
   // ---------------------------------------------------------------- the exam: face, eyes, pupils, arms, with the scores
   // p: droop 'L'|'R', weak 'L'|'R'|'B', gaze 'L'|'R'|'down', pr / pl pupil size in mm (patient's right / left), fixed 'L'|'R'|'B',
   //    ptosis 'L'|'R', eyes 'closed', say, neck, tremor, signs [..], gcs, nihss, tube
+  // which parts are weak, read from the exam: the settings give the base, the listed findings correct it (0 normal, about .3 mild, 1 weak)
+  const defOf = p => { const D = {face: p.droop || null, arm: {L: 0, R: 0}, leg: {L: 0, R: 0}, said: 0}, put = (o, sd, v) => { if (sd === 'B') o.L = o.R = v; else if (sd) o[sd] = v; };
+    if (p.weak) { put(D.arm, p.weak, 1); put(D.leg, p.weak, p.weak === 'B' ? 1 : .7); }
+    let ctx = p.weak && p.weak !== 'B' ? p.weak : p.droop || null;
+    for (const raw of p.signs || []) { let l = String(raw).toLowerCase();
+      if (/^normal exam|moves all (four )?limbs|^no drift|strength[^|]*normal|no focal/.test(l)) { D.face = null; D.arm = {L: 0, R: 0}; D.leg = {L: 0, R: 0}; D.said = 1; continue; }
+      if (/^(spells?\b|with a low|or |later|red flags|check|if |when |may |brief spells|three or more|each one|weeks of|days of|headache)/.test(l) || /opposite|man in a barrel|twitch|jerk/.test(l)) continue;
+      l = l.replace(/worst at the \w+/, '').replace(/\bno ([a-z ,]*?)weak\w*/g, '$1 spared').replace(/leg worst/, 'leg weak').replace(/weaker than the (arm|leg)/, 'weak, $1 mildly weak').replace(/hemi(paresis|plegia)|\bside weak/g, 'limbs weak').replace(/(quadri|tetra)(paresis|plegia)/g, 'all four limbs weak').replace(/\bnot weak/g, 'spared');
+      const m = l.match(/\b(left|right)\b/), sd = /\b(both|all four|symmetric)\b/.test(l) && !m ? 'B' : m ? (m[1] === 'left' ? 'L' : 'R') : ctx; if (m && !ctx) ctx = sd;
+      const ev = [], re = /\b(face|facial|mouth|arms?|hands?|legs?|foot|feet|limbs)\b|(nearly normal|almost normal)|(spared|normal|strong|intact)|(slight|a little|mild\w*|subtle|small drift|clumsy|less)|(weak\w*|paraly\w*|droop\w*|drifts?|cannot (?:lift|move|stand)|heavy|flaccid|no movement|plegia)/g; let q;
+      while ((q = re.exec(l))) ev.push(q[1] ? {part: /fac|mouth/.test(q[1]) ? 'face' : /arm|hand/.test(q[1]) ? 'arm' : /limbs/.test(q[1]) ? 'limbs' : 'leg', i: ev.length} : {st: q[2] ? .2 : q[3] ? 0 : q[4] ? .3 : 1, mild: !!q[4], i: ev.length});
+      ev.forEach((e, i) => { if (!e.part) return; let st = null; for (let j = i + 1; j < ev.length; j++) if (ev[j].st != null) { st = ev[j].st; break; } if (st == null) { for (let j = i - 1; j >= 0; j--) { if (ev[j].part) break; if (ev[j].st != null) st = st == null ? ev[j].st : Math.min(st, ev[j].st); } } if (st == null) return;
+        if (st > 0 && !sd) return; D.said = 1;
+        if (e.part === 'face') D.face = st >= .3 ? (sd === 'B' ? 'B' : sd) : null; else if (e.part === 'limbs') { put(D.arm, sd || 'B', st); put(D.leg, sd || 'B', st); } else put(D[e.part], st > 0 ? sd : (sd || 'B'), st); }); }
+    return D; };
+  // a small whole body under the findings: red = weak, orange = mildly weak. Seen from the front, so the patient's left is on your right
+  const bodyMap = (G, x, y, w, h, D, lab) => { const c = G.ctx, s = Math.max(1.05, Math.min(2.5, (h - 30) / 104)), cx = x + w / 2, y0 = y + 24, P = (u, v) => [cx + u * s, y0 + v * s], col = v => v >= .6 ? '#ff5c5c' : v >= .15 ? '#ffb454' : '#7f9bb0', pulse = .72 + .28 * Math.sin(G.t * 3.2);
+    c.save(); c.fillStyle = 'rgba(10,20,28,.88)'; c.strokeStyle = '#3a5566'; c.lineWidth = 1; c.fillRect(x, y, w, h); c.strokeRect(x, y, w, h); c.lineCap = 'round'; c.lineJoin = 'round';
+    const limb = (pts, v, lw) => { c.globalAlpha = v >= .15 ? pulse : 1; c.strokeStyle = col(v); c.lineWidth = lw * s; c.beginPath(); pts.forEach(([u, q], i) => { const [X, Y] = P(u, q); i ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.stroke(); c.globalAlpha = 1; };
+    for (const [m, sd] of [[-1, 'R'], [1, 'L']]) { const a = D.arm[sd], g = D.leg[sd], sag = G.k(.3, 2.2);
+      limb([[m * 6, 54], [m * (7 + g * 5 * sag), 76], [m * (8 + g * 9 * sag), 98]], g, 8.5); limb([[m * (8 + g * 9 * sag), 98], [m * (12 + g * 12 * sag), 100]], g, 5);   // a weak leg rolls outward
+      limb([[m * 14, 22], [m * (19 + a * 2), 40], [m * (22 + a * 3 * sag), 57]], a, 6.5); }
+    c.fillStyle = '#5f86ab'; c.beginPath(); c.moveTo(...P(-15, 19)); c.lineTo(...P(15, 19)); c.lineTo(...P(11, 58)); c.lineTo(...P(-11, 58)); c.closePath(); c.fill(); c.strokeStyle = '#4c7095'; c.lineWidth = 1.5; c.stroke();
+    c.fillStyle = '#7f9bb0'; c.fillRect(cx - 2.6 * s, y0 + 13 * s, 5.2 * s, 7 * s); c.beginPath(); c.arc(...P(0, 7), 7.5 * s, 0, TAU); c.fill();
+    if (D.face) for (const m of [-1, 1]) if (D.face === 'B' || (D.face === 'R') === (m < 0)) { c.globalAlpha = pulse; c.fillStyle = '#ff5c5c'; c.beginPath(); c.arc(...P(0, 7), 7.5 * s, m < 0 ? Math.PI / 2 : -Math.PI / 2, m < 0 ? Math.PI * 1.5 : Math.PI / 2); c.fill(); c.globalAlpha = 1; }
+    c.restore();
+    if (lab) { const fs = Math.round(13 * Math.min(1.25, G.fk || 1)), nm = {L: 'Left', R: 'Right'}; G.text(x + 10, y + 13, 'Where the weakness is', {fs: fs - 1, col: '#8fa0b0', al: 'left', raw: 1}); G.text(cx - 24 * s, y0 + 16 * s, 'R', {fs: 12, col: '#8fa0b0', raw: 1}); G.text(cx + 24 * s, y0 + 16 * s, 'L', {fs: 12, col: '#8fa0b0', raw: 1});
+      let any = 0; const tag = (sd, v, word, yy) => { if (v < .15) return; any = 1; const m = sd === 'R' ? -1 : 1; G.text(cx + m * 30 * s, y0 + yy * s, nm[sd] + ' ' + word + (v >= .6 ? ': weak' : ': mild'), {fs, col: col(v), w: 800, al: m < 0 ? 'right' : 'left', raw: 1}); };
+      for (const sd of ['R', 'L']) { tag(sd, D.arm[sd], 'arm', 42); tag(sd, D.leg[sd], 'leg', 80); if (D.face === sd || D.face === 'B') { any = 1; const m = sd === 'R' ? -1 : 1; G.text(cx + m * 30 * s, y0 + 7 * s, nm[sd] + ' face: weak', {fs, col: '#ff5c5c', w: 800, al: m < 0 ? 'right' : 'left', raw: 1}); } }
+      if (!any) G.text(x + w - 10, y + 13, 'Face, arms and legs: strong', {fs: fs - 1, col: '#5fe08a', w: 700, al: 'right', raw: 1}); } };
+  window.__bexD = defOf;
   A.b_exam = (G, p) => {
-    const c = G.ctx, hx = 300, hy = 225, k = G.k(.6, 3);
+    const c = G.ctx, D = defOf(p), hx = 262, hy = 225, k = G.k(.6, 3);
     G.bg('#16222c', '#070b10');
     // the patient faces you with both arms held out, palms up (drift test): gown, collarbones, upper arm, forearm, hand
     const skin = '#e8b898', shade = '#c8906e', gown = '#5f86ab', gownD = '#4c7095';
@@ -479,7 +510,7 @@
     c.fillStyle = skin; c.beginPath(); c.moveTo(hx - 46, 372); c.quadraticCurveTo(hx, 428, hx + 46, 372); c.closePath(); c.fill();   // open neckline
     c.strokeStyle = gownD; c.lineWidth = 5; c.beginPath(); c.moveTo(hx - 48, 371); c.quadraticCurveTo(hx, 432, hx + 48, 371); c.stroke();
     c.strokeStyle = shade; c.lineWidth = 2.5; c.beginPath(); c.moveTo(hx - 34, 388); c.quadraticCurveTo(hx - 16, 396, hx - 4, 392); c.moveTo(hx + 34, 388); c.quadraticCurveTo(hx + 16, 396, hx + 4, 392); c.stroke();
-    const arm = (s, weak) => { const drop = weak ? 150 * k : 0, tr = p.tremor ? Math.sin(G.t * 28 + s) * 5 : 0, x0 = hx + s * 152, y0 = 432, x1 = hx + s * 238 + tr, y1 = 296 + drop, ex = hx + s * 208, ey = 400 + drop * .45, pr = weak ? k : 0;
+    const arm = (s, weak) => { const drop = 150 * k * weak, tr = p.tremor ? Math.sin(G.t * 28 + s) * 5 : 0, x0 = hx + s * 152, y0 = 432, x1 = hx + s * 214 + tr, y1 = 296 + drop, ex = hx + s * 196, ey = 400 + drop * .45, pr = weak * k;
       c.strokeStyle = gown; c.lineWidth = 44; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + (ex - x0) * .6, y0 + (ey - y0) * .6); c.stroke(); c.strokeStyle = gownD; c.lineWidth = 3; c.beginPath(); c.arc(x0 + (ex - x0) * .6, y0 + (ey - y0) * .6, 22, 0, TAU); c.stroke();   // sleeve
       c.strokeStyle = skin; c.lineWidth = 30; c.beginPath(); c.moveTo(x0 + (ex - x0) * .62, y0 + (ey - y0) * .62); c.lineTo(ex, ey); c.stroke(); c.lineWidth = 25; c.beginPath(); c.moveTo(ex, ey); c.lineTo(x1, y1 + 16); c.stroke();
       c.strokeStyle = shade; c.lineWidth = 2; c.beginPath(); c.arc(ex, ey, 9, .4, 2.4); c.stroke();   // elbow crease
@@ -487,8 +518,8 @@
       c.save(); c.translate(x1, y1 - 2); c.rotate(s * (-.25 + pr * 1.3)); c.fillStyle = skin; c.beginPath(); c.ellipse(0, 0, 17, 20, 0, 0, TAU); c.fill();
       c.strokeStyle = skin; c.lineWidth = 7.5; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(-10 + i * 6.6, -14); c.lineTo(-13 + i * 8.6, -36 - (i === 1 || i === 2 ? 5 : 0) + pr * 8); c.stroke(); } c.lineWidth = 8.5; c.beginPath(); c.moveTo(s * 12, 2); c.lineTo(s * 27, -10); c.stroke();
       c.strokeStyle = shade; c.lineWidth = 1.6; c.beginPath(); if (pr < .5) { c.moveTo(-9, 2); c.quadraticCurveTo(0, -6, 10, 0); c.moveTo(-8, 8); c.quadraticCurveTo(0, 3, 8, 8); } else for (let i = 0; i < 4; i++) { c.moveTo(-10 + i * 6.6, -12); c.lineTo(-9 + i * 6.6, -9); } c.stroke(); c.restore();
-      if (weak) G.arrow(x1 + s * 44, 300, x1 + s * 44, 300 + drop * .9, '#ffe066', 3, k); };
-    const wk = p.weak; arm(-1, wk === 'R' || wk === 'B'); arm(1, wk === 'L' || wk === 'B');
+      if (weak > .15) G.arrow(x1 + s * (s > 0 ? 30 : 44), 300, x1 + s * (s > 0 ? 30 : 44), 300 + Math.max(40, drop * .9), weak >= .6 ? '#ff5c5c' : '#ffb454', 3, k); };
+    arm(-1, D.arm.R); arm(1, D.arm.L);
     // neck with its muscles, ears, head with a jaw, hair, brows
     c.fillStyle = shade; c.beginPath(); c.moveTo(hx - 40, 310); c.lineTo(hx + 40, 310); c.quadraticCurveTo(hx + 38, 360, hx + 50, 378); c.lineTo(hx - 50, 378); c.quadraticCurveTo(hx - 38, 360, hx - 40, 310); c.fill();
     c.strokeStyle = 'rgba(120,70,50,.35)'; c.lineWidth = 3; c.beginPath(); c.moveTo(hx - 26, 322); c.quadraticCurveTo(hx - 18, 356, hx - 6, 384); c.moveTo(hx + 26, 322); c.quadraticCurveTo(hx + 18, 356, hx + 6, 384); c.stroke();
@@ -498,7 +529,7 @@
     c.save(); headPath(); c.clip(); c.fillStyle = '#4a382c'; c.beginPath(); c.moveTo(hx - 120, hy - 40); c.quadraticCurveTo(hx - 96, hy - 92, hx - 50, hy - 84); c.quadraticCurveTo(hx, hy - 70, hx + 56, hy - 88); c.quadraticCurveTo(hx + 98, hy - 90, hx + 120, hy - 40); c.lineTo(hx + 120, hy - 160); c.lineTo(hx - 120, hy - 160); c.closePath(); c.fill();
     c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = 3; for (let i = 0; i < 7; i++) { c.beginPath(); c.moveTo(hx - 70 + i * 24, hy - 128); c.quadraticCurveTo(hx - 80 + i * 26, hy - 104, hx - 74 + i * 25, hy - 86); c.stroke(); }
     c.fillStyle = 'rgba(190,110,90,.16)'; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(hx + s * 60, hy + 44, 24, 16, 0, 0, TAU); c.fill(); } c.restore();
-    const dr0 = p.droop === 'R' ? -1 : p.droop === 'L' ? 1 : 0;
+    const dr0 = D.face === 'R' ? -1 : D.face === 'L' ? 1 : 0;
     if (p.eyes !== 'closed') for (const s of [-1, 1]) { c.strokeStyle = '#3c2c22'; c.lineWidth = 6; c.beginPath(); c.moveTo(hx + s * 22, hy - 42); c.quadraticCurveTo(hx + s * 46, hy - 52 + (p.ptosis && (p.ptosis === 'R') === (s < 0) ? 5 : 0), hx + s * 72, hy - 40); c.stroke(); }
     else for (const s of [-1, 1]) { c.strokeStyle = '#3c2c22'; c.lineWidth = 6; c.beginPath(); c.moveTo(hx + s * 22, hy - 40); c.quadraticCurveTo(hx + s * 46, hy - 46, hx + s * 72, hy - 38); c.stroke(); }
     // the fold from nose to mouth: flat on the weak side of the face
@@ -518,16 +549,17 @@
     eye(-1); eye(1);
     // nose, mouth (drooping corner), tube
     c.strokeStyle = '#b88868'; c.lineWidth = 3; c.beginPath(); c.moveTo(hx - 6, hy - 6); c.quadraticCurveTo(hx - 12, hy + 26, hx - 18, hy + 36); c.quadraticCurveTo(hx - 14, hy + 46, hx, hy + 44); c.quadraticCurveTo(hx + 14, hy + 46, hx + 18, hy + 36); c.stroke(); c.fillStyle = 'rgba(110,60,45,.55)'; c.beginPath(); c.ellipse(hx - 8, hy + 41, 4, 2.4, 0, 0, TAU); c.ellipse(hx + 8, hy + 41, 4, 2.4, 0, 0, TAU); c.fill();
-    const dr = p.droop === 'R' ? -1 : p.droop === 'L' ? 1 : 0; { const yl = hy + 74 + (dr < 0 ? 16 * k : -4), yr = hy + 74 + (dr > 0 ? 16 * k : -4); c.fillStyle = '#c0686c'; c.beginPath(); c.moveTo(hx - 40, yl); c.quadraticCurveTo(hx - 12, hy + 70, hx, hy + 76); c.quadraticCurveTo(hx + 12, hy + 70, hx + 40, yr); c.quadraticCurveTo(hx, hy + 104, hx - 40, yl); c.fill(); c.strokeStyle = '#8a3a42'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(hx - 40, yl); c.quadraticCurveTo(hx, hy + 88, hx + 40, yr); c.stroke(); }
+    const dr = dr0; { const yl = hy + 74 + (dr < 0 ? 16 * k : -4), yr = hy + 74 + (dr > 0 ? 16 * k : -4); c.fillStyle = '#c0686c'; c.beginPath(); c.moveTo(hx - 40, yl); c.quadraticCurveTo(hx - 12, hy + 70, hx, hy + 76); c.quadraticCurveTo(hx + 12, hy + 70, hx + 40, yr); c.quadraticCurveTo(hx, hy + 104, hx - 40, yl); c.fill(); c.strokeStyle = '#8a3a42'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(hx - 40, yl); c.quadraticCurveTo(hx, hy + 88, hx + 40, yr); c.stroke(); }
     if (p.tube) { c.strokeStyle = '#e8f4ff'; c.lineWidth = 9; c.beginPath(); c.moveTo(hx + 6, hy + 78); c.quadraticCurveTo(hx + 60, hy + 110, hx + 150, hy + 100); c.stroke(); }
     if (p.neck) { c.strokeStyle = '#ffe066'; c.lineWidth = 4; c.beginPath(); for (let i = 0; i < 6; i++) c.lineTo(hx - 60 + i * 24, 352 + (i % 2 ? 10 : -10)); c.stroke(); }
     if (G.lab) { G.text(hx - 150, 70, 'Patient\'s right', {fs: 13, col: '#8fa0b0'}); G.text(hx + 150, 70, 'Patient\'s left', {fs: 13, col: '#8fa0b0'});
       if (p.say) { const nar = (G.fk || 1) > 1.2, sw = Math.min(560, Math.max(230, String(p.say).length * 8.4 * (G.fk || 1) + 28)), sh = 30 + 14 * (G.fk || 1), sx = nar ? Math.max(16, hx - sw / 2) : hx + 60, sy = nar ? hy + 172 : hy + 100; c.fillStyle = 'rgba(240,244,248,.94)'; c.beginPath(); c.roundRect ? c.roundRect(sx, sy, sw, sh, 12) : c.rect(sx, sy, sw, sh); c.fill(); G.text(sx + sw / 2, sy + sh / 2 + 1, p.say, {fs: 15, col: '#18222c'}); }
       if (p.neck) G.text(hx, 404, 'Stiff neck', {fs: 14, col: '#ffe066'});
-      const fk = G.fk || 1, bx = fk > 1.2 ? 505 : 560, bw = 985 - bx, F = fitRows(G, (p.signs || []).slice(0, 6), bw - 26, 14.5, 452, 24), lh = F.lh; let yy = 96;
+      const fk = G.fk || 1, bx = fk > 1.2 ? 512 : 560, bw = 985 - bx, F = fitRows(G, (p.signs || []).slice(0, 6), bw - 26, 14.5, fk > 1.2 ? 330 : 290, 24), lh = F.lh; let yy = 96;
       F.rows.forEach((lines, i) => { const bh = lines.length * lh + 14;
         const a = G.k(.5 + i * .45, 1 + i * .45); c.save(); c.globalAlpha = a; c.fillStyle = 'rgba(10,20,28,.88)'; c.strokeStyle = '#3a5566'; c.fillRect(bx, yy, bw, bh); c.strokeRect(bx, yy, bw, bh); c.restore();
         lines.forEach((l, j) => G.text(bx + 13, yy + 7 + lh * (j + .5), l, {fs: F.fs, raw: 1, al: 'left', a, col: '#e6eef4'})); yy += bh + 10; });
+      if ((D.said || p.weak || p.droop) && !p.nomap) { const av = 596 - yy; if (av >= 120) bodyMap(G, bx, yy, bw, av, D, 1); else bodyMap(G, 12, 452, 150, 140, D, 0); }
       const sc = []; if (p.gcs != null) sc.push('GCS ' + p.gcs); if (p.nihss != null) sc.push('NIHSS ' + p.nihss); if (sc.length) G.text(hx, 560, sc.join('   ·   '), {fs: 22, col: '#ffe066', w: 800});
       title(G, p.title || 'What you find at the bedside'); }
   };
@@ -1115,8 +1147,8 @@
       if (big) o.icpAt = 3;
       const hemi = !post && sd && sd !== 'B';
       o.exam = {p: {droop: hemi ? opp(sd) : null, weak: hemi && !/pca|thal/.test(terr) ? opp(sd) : /BA|pon/.test(id0) ? 'B' : null, gaze: hemi && /mca|front/.test(terr) ? sd : null, say: hemi && sd === 'L' && /mca|front|lobar|ins/.test(terr) ? '“…” words will not come' : post ? 'slurred' : null,
-        signs: hemi ? [LR(opp(sd)).replace(/^./, c => c.toUpperCase()) + ' face and arm weak' + (terr === 'aca' ? ' (leg worst)' : ''), terr === 'pca' ? 'Cannot see the ' + LR(opp(sd)) + ' half of the visual field' : sd === 'L' ? 'Aphasia: cannot find or understand words' : 'Neglect: ignores the left side', 'Eyes look toward the damaged side', 'Sudden onset, worst at the start'] : ['Dizziness, double vision, slurred speech', 'Crossed signs: face on one side, body on the other', 'Clumsy limbs and unsteady walking', 'Reduced alertness if the basilar is blocked']},
-        d: 'The deficits map to the artery, so the exam tells you where the clot is before the scan does. The NIHSS adds them up: the higher the score, the bigger the artery.'};
+        signs: hemi ? [LR(opp(sd)).replace(/^./, c => c.toUpperCase()) + (terr === 'aca' ? ' leg weak, worst at the foot; arm mildly weak, face spared' : ' face and arm weak'), terr === 'pca' ? 'Cannot see the ' + LR(opp(sd)) + ' half of the visual field' : sd === 'L' ? 'Aphasia: cannot find or understand words' : 'Neglect: ignores the left side', 'Eyes look toward the damaged side', 'Sudden onset, worst at the start'] : ['Dizziness, double vision, slurred speech', 'Crossed signs: face on one side, body on the other', 'Clumsy limbs and unsteady walking', 'Reduced alertness if the basilar is blocked']},
+        d: 'The deficits map to the artery, so the exam tells you where the clot is before the scan does. The NIHSS adds them up. A score of 9 or more in the first 3 hours makes a blocked large artery at the front of the brain likely. A low score does not rule one out and does not mean a small problem: the scale gives few points to leg weakness, walking, balance and vision, so a stroke of the anterior cerebral artery or at the back of the brain can be disabling with a score of 5 or less.'};
       o.watch = {p: TREND.isch, d: 'Time is the treatment. About 1.9 million neurons die each minute a large artery stays blocked.'};
     } else if (K === 'ich') {
       const site = S.site || '', v = S.v0 || 20, ac = S.anticoag && S.anticoag !== 'none', pfx = /cbl/.test(site) ? 'cbl' : /pons/.test(site) ? 'pons' : null;
