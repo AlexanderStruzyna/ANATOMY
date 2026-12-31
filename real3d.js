@@ -134,10 +134,10 @@
     lungs: {cats: {lobe: 'lung', pleura: null}},                  // the lobes draw their lobules themselves (R3D_BARE) and take the wet film and the light
     'brain-sim': {def: 'brain', film: 0.7, kinds: {nerve: {c2: 0xb08f7c, o: 0.4, s: 0.45}, gland: {c2: 0xb07868, o: 0.3}}},
     // see-through parts that may be drawn together (section 9), from the inside out
-    musculoskeletal: {see: {cartilage: 1, tendon: 2, nerve: 2, vessel: 2, organ: 3, node: 3, membrane: 4}},
+    musculoskeletal: {see: {cartilage: 1, tendon: 2, nerve: 2, vessel: 2, organ: 3, node: 3, membrane: 4}, win: {muscle: [0.3, 2], bone: [0.3, 2], tendon: [0.3, 2], cartilage: [0.3, 2]}},
     // the body around the organs, see section 8: [lowest opacity that still counts as the normal look, layer from the inside out]
     renal: {win: {bone: [0.3, 2], cartilage: [0.3, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.25, 1], gut: [0.25, 1], gland: [0.25, 1]}},
-    digestive: {win: {bone: [0.3, 2], cartilage: [0.3, 2], muscle: [0.25, 2], tendon: [0.4, 2], lung: [0.15, 1]}},
+    digestive: {win: {bone: [0.3, 2], cartilage: [0.3, 2], muscle: [0.25, 2], tendon: [0.4, 2], lung: [0.15, 1], organ: [0.25, 1], gut: [0.25, 1], gland: [0.25, 1]}},
     vascular: {win: {bone: [0.25, 2], tooth: [0.25, 2], cartilage: [0.25, 2], organ: [0.3, 1], gut: [0.3, 1], gland: [0.3, 1], brain: [0.5, 1]}},
     endocrine: {own: true, win: {bone: [0.2, 2], cartilage: [0.2, 2], muscle: [0.4, 2], tendon: [0.4, 2], organ: [0.4, 1], gut: [0.2, 1], gland: [0.4, 1], thyroid: [0.4, 1], brain: [0.2, 1], heart: [0.4, 1], vessel: [0.6, 1], lung: [0.1, 1], fat: [0.4, 2]}}
   };
