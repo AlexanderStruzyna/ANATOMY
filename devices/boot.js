@@ -26,6 +26,10 @@
     aline: ['lines lines2 lines3', 'Lines into blood vessels', '📈', 'Wrist artery line', 'Shows the blood pressure beat by beat'],
     afem: ['lines lines2 lines3', 'Lines into blood vessels', '📈', 'Groin artery line', 'Blood pressure from the large leg artery'],
     sheath: ['lines lines2 lines3', 'Lines into blood vessels', '🚪', 'Groin sheath', 'The door for heart and vessel procedures'],
+    ecmovv: ['ecmo', 'Machines for heart and lungs', '🫁', 'ECMO for the lungs', 'From vein to vein, while the lungs rest'],
+    ecmova: ['ecmo', 'Machines for heart and lungs', '❤️', 'ECMO for the heart', 'From vein to artery, carries the circulation'],
+    iabp: ['ecmo pumps', 'Machines for heart and lungs', '🎈', 'Balloon pump', 'Fills and empties in the aorta with each beat'],
+    impella: ['ecmo pumps', 'Machines for heart and lungs', '🌀', 'Impella', 'A small screw pump through the aortic valve'],
     cvc: ['lines', 'Lines into blood vessels', '💉', 'Neck central line', 'Through the large neck vein to just above the heart']
   };
   const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
