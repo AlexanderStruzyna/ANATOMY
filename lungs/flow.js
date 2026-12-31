@@ -8,8 +8,8 @@
 //          hypoxic vasoconstriction); pulmonary veins bring it back, red where the lobe is ventilated and purple where it
 //          is not (shunt).
 import * as C from './core.js?v=905';
-import {Sx} from './phys.js?v=905';
-import {VQ} from './vq.js?v=905';
+import {Sx} from './phys.js?v=906';
+import {VQ} from './vq.js?v=906';
 import {LOBES} from './path.js?v=905';
 const THREE = C.THREE, U = C.U, S = C.S;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
