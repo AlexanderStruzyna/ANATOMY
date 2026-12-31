@@ -4,7 +4,7 @@ import * as __C from './core.js?v=800'; window.__simC = __C;   // shared bodyctl
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=866';
 import {RX, DX} from './explain.js?v=800';
 import {SCEN, GROUPS} from './scen.js?v=866';
-import {PT} from './patients.js?v=836';
+import {PT} from './patients.js?v=867';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';

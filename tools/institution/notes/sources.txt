@@ -542,3 +542,34 @@ nivfail05 | When the mask fails in COPD, Eur Respir J 2005, 1,033 patients | htt
 gold23 | GOLD 2023, the world guideline on COPD, summary | https://pubmed.ncbi.nlm.nih.gov/36858443/
 copdecg26 | EKG marks of the right heart in COPD, J Electrocardiol 2026, 80 patients | https://pubmed.ncbi.nlm.nih.gov/42229002/
 paxis12 | The direction of the P wave in emphysema, Indian Heart J 2012 | https://pubmed.ncbi.nlm.nih.gov/22572424/
+vtask88 | Two questions at the bedside in a wide tachycardia, Am J Med 1988, 31 patients | https://pubmed.ncbi.nlm.nih.gov/3337132/
+wctawake89 | Wide tachycardia in awake adults, JAMA 1989, 20 patients | https://pubmed.ncbi.nlm.nih.gov/2915409/
+wct88 | Wide tachycardia and how often it is misnamed, Ann Intern Med 1988, 150 patients | https://pubmed.ncbi.nlm.nih.gov/3190044/
+brugada91 | Four steps for a wide tachycardia, Circulation 1991, 554 tachycardias | https://pubmed.ncbi.nlm.nih.gov/2022022/
+avralg08 | Lead aVR in a wide tachycardia, Heart Rhythm 2008, 483 tachycardias | https://pubmed.ncbi.nlm.nih.gov/18180024/
+signs94 | Bedside signs of two separate rhythms, Circulation 1994, 26 clinicians | https://pubmed.ncbi.nlm.nih.gov/7994860/
+wctmis86 | VT mistaken for SVT, Ann Intern Med 1986, 46 episodes | https://pubmed.ncbi.nlm.nih.gov/3706928/
+verapvt87 | Verapamil given in VT, Am J Cardiol 1987, 25 patients | https://pubmed.ncbi.nlm.nih.gov/3578051/
+artif01 | Artifact mistaken for VT, Am J Med 2001, 766 physicians | https://pubmed.ncbi.nlm.nih.gov/11286946/
+chlor20 | Chlorthalidone against hydrochlorothiazide, JAMA Intern Med 2020, 730,225 people | https://pubmed.ncbi.nlm.nih.gov/32065600/
+thiaz94 | Thiazide dose, potassium-sparing tablets and cardiac arrest, N Engl J Med 1994 | https://pubmed.ncbi.nlm.nih.gov/8196728/
+thiamg18 | Thiazides and a low magnesium, Rotterdam Study 2018, 9,820 people | https://pubmed.ncbi.nlm.nih.gov/30095199/
+klow17 | Low and high potassium and the electricity of the heart, Circ Arrhythm Electrophysiol 2017 | https://pubmed.ncbi.nlm.nih.gov/28314851/
+kpvc94 | Potassium, magnesium and early beats, Framingham, Am J Cardiol 1994, 3,327 people | https://pubmed.ncbi.nlm.nih.gov/7518645/
+kruse90 | Potassium infusions in intensive care, Arch Intern Med 1990, 495 courses | https://pubmed.ncbi.nlm.nih.gov/2310280/
+kmi12 | Potassium level and deaths after a heart attack, JAMA 2012, 38,689 people | https://pubmed.ncbi.nlm.nih.gov/22235086/
+ivamio95 | Three doses of amiodarone through a vein, Circulation 1995, 342 patients | https://pubmed.ncbi.nlm.nih.gov/7586313/
+vanish16 | Ablation or more medicine for VT (VANISH), N Engl J Med 2016, 259 patients | https://pubmed.ncbi.nlm.nih.gov/27149033/
+vanish25 | Ablation or medicine first for VT (VANISH2), N Engl J Med 2025, 416 patients | https://pubmed.ncbi.nlm.nih.gov/39555820/
+optic06 | Medicines against ICD shocks (OPTIC), JAMA 2006, 412 patients | https://pubmed.ncbi.nlm.nih.gov/16403928/
+madit02 | An ICD after a heart attack with a weak ventricle (MADIT II), N Engl J Med 2002, 1,232 patients | https://pubmed.ncbi.nlm.nih.gov/11907286/
+avid97 | An ICD or a medicine after a dangerous rhythm (AVID), N Engl J Med 1997, 1,016 patients | https://pubmed.ncbi.nlm.nih.gov/9411221/
+atp04 | Pacing or a shock for fast VT (PainFREE Rx II), Circulation 2004, 634 patients | https://pubmed.ncbi.nlm.nih.gov/15492306/
+icdshock08 | ICD shocks that no dangerous rhythm called for (MADIT II), J Am Coll Cardiol 2008, 719 patients | https://pubmed.ncbi.nlm.nih.gov/18387436/
+rales99 | Spironolactone in severe heart failure (RALES), N Engl J Med 1999, 1,663 patients | https://pubmed.ncbi.nlm.nih.gov/10471456/
+icdmood23 | Anxiety and depression with an ICD, Europace 2023, 39,954 patients | https://pubmed.ncbi.nlm.nih.gov/37311667/
+drive07 | Driving with an ICD, American Heart Association and Heart Rhythm Society 2007 | https://pubmed.ncbi.nlm.nih.gov/17287391/
+amiolab25 | Amiodarone injection, US label (Fresenius Kabi), 2025 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9772ab48-2ef1-4b9f-9a27-794f3e7e5c7a
+kcllab26 | Potassium chloride injection, premixed bags, US label (Baxter), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=092ddee4-572d-4771-8d95-880cea01097e
+maglab26 | Magnesium sulfate injection 50%, US label (Henry Schein), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5176ed24-015e-43fe-9eb4-85098debf5f1
+magbag26 | Magnesium sulfate in water, premixed bags, US label (Baxter), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ea05b8f9-6e11-45c3-824a-4a78818019df
