@@ -73,6 +73,10 @@
     trac: ['vkit nspine bonepin trac', 'Pins in the bone', '🏋️', 'Traction pin', 'A weight pulls a broken thigh straight'],
     pumpset: ['vkit nspine glukit gluset', 'Diabetes devices', '💧', 'Insulin pump and infusion set', 'Sends insulin into the fat all day'],
     cgm: ['vkit nspine glukit gluset', 'Diabetes devices', '📈', 'Glucose sensor (CGM)', 'Reads sugar under the skin'],
+    iud: ['vkit fpelv riud', 'Devices in the uterus', '🛡️', 'Intrauterine device (IUD)', 'A small T that prevents pregnancy for years'],
+    cballoon: ['vkit fpelv rcbal', 'Devices in the uterus', '🎈', 'Cervical ripening balloon', 'Opens the cervix before labor'],
+    ppballoon: ['vkit fpelv rpbal', 'Devices in the uterus', '🩸', 'Balloon after birth', 'Presses on bleeding vessels in the uterus'],
+    lepid: ['vkit nspine fpelv rlep', 'Pain relief in labor', '🤰', 'Labor epidural', 'Numbs the pain, lets her push'],
     cvc: ['lines', 'Lines into blood vessels', '💉', 'Neck central line', 'Through the large neck vein to just above the heart']
   };
   const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
