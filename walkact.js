@@ -31,9 +31,9 @@
   var GLAND = /^(hypothal|pituitary|pineal|thyroid|parathyroid|adrenal|pancreas|ovar|test|gonad)/;
   var X, T, items = [], les = [], lay, raf = 0, st = null, LVL = 0;
   function css() { if (document.getElementById('wacss')) return; var s = document.createElement('style'); s.id = 'wacss';
-    s.textContent = '#walay{position:fixed;left:0;top:0;width:0;height:0;z-index:59;pointer-events:none}#walay svg{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:visible}' +
+    s.textContent = '#walay{position:fixed;left:0;top:0;width:0;height:0;z-index:59;pointer-events:none}html.cwsplit #walay{z-index:9991}#walay svg{position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:visible}' +
       '#walay .wl{position:fixed;max-width:min(230px,56vw);padding:5px 9px;border-radius:9px;background:rgba(8,14,20,.92);border:1.5px solid var(--c);color:#eef4f8;font:700 13px/1.25 system-ui,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.5)}' +
-      '#walay .wl small{display:block;font-weight:600;font-size:13px;color:#c9d6df}body.waon #w3lay .rg,body.waon #w3lay svg{display:none!important}body.waon #w3lay .lb{left:var(--wax)!important;top:var(--way)!important}#walay .wl em{display:block;font-style:normal;font-weight:600;font-size:13px;color:#9fb3c0}#walay .wl i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}';
+      '#walay .wl small{display:block;font-weight:600;font-size:13px;color:#c9d6df}body.waon #w3lay .rg,body.waon #w3lay svg{display:none!important}body.waon #w3lay .lb{left:var(--wax)!important;top:var(--way)!important}#walay .wl em{display:block;font-style:normal;font-weight:600;font-size:13px;color:#9fb3c0}#walay .wl i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}html.cwsplit #walay .wl{padding:2px 7px;max-width:46vw}';
     document.head.appendChild(s); }
   function dots(m, L) {
     var pa = m.geometry.attributes.position, na = m.geometry.attributes.normal; if (!pa || !na || !L[3]) return null;
@@ -55,7 +55,7 @@
   var hooks = [];
   function hookBuild(kind) { hooks.forEach(function (h) { if (h.el) h.el.remove(); if (h.ln) h.ln.remove(); }); hooks = [];
     var H = window.__WALKACT, L = []; try { L = (H && H.labels && H.labels(kind)) || []; } catch (e) { console.warn('walkact', e); }
-    L.slice(0, 6).forEach(function (o) { var lb = mkLabel(o.name, (typeof o.col === 'function' ? o.col() : o.col) || '#ffd34a'); hooks.push({o: o, el: lb[0], ln: lb[1]}); }); }
+    L.slice(0, document.documentElement.classList.contains('cwsplit') ? 5 : 6).forEach(function (o) { var lb = mkLabel(o.name, (typeof o.col === 'function' ? o.col() : o.col) || '#ffd34a'); hooks.push({o: o, el: lb[0], ln: lb[1]}); }); }
   function build(mech) {
     clear(); var L = LOOK[mech] || LOOK.inflam, fn = PARTS[SIM], list = fn ? fn(X.S || {}) : [], seen = new Set();
     list.forEach(function (pr) { var m = pr[0]; if (!m || !m.isMesh || seen.has(m) || items.length >= 14) return; seen.add(m);

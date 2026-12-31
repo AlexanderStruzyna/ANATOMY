@@ -1,18 +1,18 @@
 // Page wiring for the digestive simulator: views, tools, info cards (movable, resizable), Explore, Cases, Treat, Exam
 // (review and questions) and Images tabs, the bedside monitor, and how each case and treatment changes the 3D model.
 import {names} from '../names.js?v=2';
-import * as C from './core.js?v=931';
+import * as C from './core.js?v=961';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO} from './parts.js?v=931';
-import {CASES, GROUPS, caseById} from './cases.js?v=931';
-import {TX, DEV} from './tx.js?v=931';
-import {IMG} from './images.js?v=931';
-import {initDevBest} from './devbest.js?v=931';
-import {initTreat} from './treat.js?v=931';
-import {initQuiz} from './quiz.js?v=931';
-import {DEPTH} from './casedepth.js?v=931';
-import {wallPanel, SEG_OF} from './wall.js?v=931';
-import {initTimeline} from './timeline.js?v=931';
+import {INFO} from './parts.js?v=961';
+import {CASES, GROUPS, caseById} from './cases.js?v=961';
+import {TX, DEV} from './tx.js?v=961';
+import {IMG} from './images.js?v=961';
+import {initDevBest} from './devbest.js?v=961';
+import {initTreat} from './treat.js?v=961';
+import {initQuiz} from './quiz.js?v=961';
+import {DEPTH} from './casedepth.js?v=961';
+import {wallPanel, SEG_OF} from './wall.js?v=961';
+import {initTimeline} from './timeline.js?v=961';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };
@@ -372,13 +372,19 @@ function caseFocus(c, frame, opt = {}) {
   C.setFocus([...prim, ...ctx], c.keys || [], {mode:'hide', ghost:[...ctx], outline:opt.outline === false ? [] : inner || c.glass ? (c.keys || []) : [...prim, ...(c.keys || [])]});
   if (frame) { if (c.fl) C.frameOn([], [], c.dir, 4); else C.frameCase({regions:(c.hl || []).filter(r => !/artery|vein|duct|trunk|plexus/i.test(r)), ranges:caseRanges(c), keys:c.keys || [], orgs:[...fr]}, c.dir, c.pad || 1.25, c.minR || ([...fr].some(o => o === 'liv' || o === 'sto') ? 6 : 4.5)); }
 }
+// where a slice shows this case: its lesion, the named region, else the middle of the organ it is about
+function cutSpot(c) {
+  const l = UI.case === c && UI.lesLab?.[0]?.c || (c.hl || []).map(h => S.rc[h]?.c).find(Boolean); if (l) return l;
+  for (const o of [...caseOrgs(c), ...Object.keys(c.org || {}), ...caseAll(c)]) { const g = S.org[o]?.mesh?.geometry; if (!g) continue; if (!g.boundingBox) g.computeBoundingBox(); return g.boundingBox.getCenter(new C.THREE.Vector3()).toArray(); }
+  return null;
+}
 function caseTour(step) {
   const c = UI.case; if (!c) return; const L = UI.lesLab || [], d = DEPTH[c.id];
   $$('#ctour [data-t]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.t === step));
   if (step === 0) { $('#cutK').value = ''; $('#cutK').onchange(); C.setGlass(UI.glassUser || false); UI.pin = null; goView(c.view || 'abd'); caseFocus(c, true); look(`<b>Where:</b> ${esc([...(c.hl || []), ...(c.keys || [])].join(', ') || 'see the highlighted organs')}. Glowing parts are involved; the rest is faded. ${esc(c.sum)}`); }
   if (step === 1) { $('#cutK').value = ''; $('#cutK').onchange(); caseFocus(c, false); C.setGlass(true); const t = L[0]; if (t) { C.framePoint(t.c, Math.min(9, t.r * 2.2), [t.c[0] * 0.03, 0.2, 1]); UI.pin = [t.key, t.c]; } else if ((c.hl || [])[0] && S.rc[c.hl[0]]) { const r = S.rc[c.hl[0]]; C.framePoint(r.c, 6, [r.c[0] * 0.03, 0.2, 1]); UI.pin = [c.hl[0], r.c]; }
     look(`<b>Close-up:</b> ${esc(c.find.slice(0, 3).join('; '))}.`); }
-  if (step === 2) { const t = L[0]?.c || (c.hl?.[0] && S.rc[c.hl[0]]?.c); C.setFocus(null); setHidden([]); C.setGlass(false); if (t) { $('#cutK').value = 'ax'; $('#cutK').onchange(); const R = cutRange('ax'); $('#cutP').value = clamp((t[1] - 0.6 - R[0]) / (R[1] - R[0]), 0, 1); $('#cutP').oninput(); C.flyTo([t[0] * 0.4, t[1] - 2, t[2] - 1.5], [t[0] * 0.4, t[1] + 34, t[2] + 13], 900); S.focusR = 0; UI.pin = L[0] ? [L[0].key, L[0].c] : UI.pin; }
+  if (step === 2) { const t = cutSpot(c); C.setFocus(null); setHidden([]); C.setGlass(false); if (t) { $('#cutK').value = 'ax'; $('#cutK').onchange(); const R = cutRange('ax'); $('#cutP').value = clamp((t[1] - 0.6 - R[0]) / (R[1] - R[0]), 0, 1); $('#cutP').oninput(); C.flyTo([t[0] * 0.4, t[1] - 2, t[2] - 1.5], [t[0] * 0.4, t[1] + 34, t[2] + 13], 900); S.focusR = 0; UI.pin = L[0] ? [L[0].key, L[0].c] : UI.pin; }
     look(`<b>In slice:</b> a cut straight across the body at the level of the problem, like one CT slice, with every organ shown solid. ${c.img && IMG[c.img] ? 'Compare with the real image in the case panel.' : ''}`); }
   if (step === 3) look(`<b>Mechanism:</b> ${esc(d?.p || c.pearl)}`);
 }
@@ -510,7 +516,7 @@ async function boot() {
   if (q.get('tab')) selTab(q.get('tab'));
   if (q.get('info')) infoCard(q.get('info'));
   if (q.get('see')) { C.setSee(+q.get('see')); }
-  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=931').catch(e => console.warn('bodymap', e));
+  window.__sim = {C, UI, loadCase, goView, infoCard}; import('./bodymap.js?v=961').catch(e => console.warn('bodymap', e));
 }
 boot().catch(e => showErr(e.message || e));
 
@@ -520,7 +526,7 @@ boot().catch(e => showErr(e.message || e));
     if (!window.WalkGen) return setTimeout(setup, 300);
     // the cut step (../cutstep.js): the axial slice of the case, with every structure on the cut face named
     let see0 = null;   // the muscle wall comes on for the cut, so the organs lie in a closed belly (not the skin: its fat would fill the slice and hide them)
-    const cutHere = c => { caseTour(2); if (!S.cut) return; if (see0 === null) see0 = [S.layer.wall]; S.layer.wall = true; C.applyLayers(); const L = (UI.lesLab || [])[0], q = L?.c || S.rc[c.hl[0]].c, at = S.cut.pos; UI.pin = null;
+    const cutHere = c => { caseTour(2); if (!S.cut) return; if (see0 === null) see0 = [S.layer.wall]; S.layer.wall = true; C.applyLayers(); const q = cutSpot(c), at = S.cut.pos; UI.pin = null;
       window.CutStep.show({id:c.id, ax:'y', at, p:[q[0] * 0.6, at, q[2]], R:16, marks:(UI.lesLab || []).filter(l => Math.abs(l.c[1] - at) < 2.5).slice(0, 2).map(l => [l.key, [l.c[0], at, l.c[2]]])}); };
     const uncut = () => { if (see0 !== null) { S.layer.wall = see0[0]; see0 = null; C.applyLayers(); } return !!window.CutStep?.off(); };
     const cutLeave = () => { if (uncut() && UI.case) caseTour(0); };
@@ -531,7 +537,7 @@ boot().catch(e => showErr(e.message || e));
         mech:[DEPTH[c.id]?.p || '', c.sum].filter(Boolean).join(' '), find:c.find || [], signs:c.find || [], dx:c.dx || [],
         labs:Object.entries(c.lab || {}), pearl:c.pearl, after:c.g2 || {},
         tx:(c.tx?.steps || []).map(s => s.filter(k => TX[k])).filter(s => s.length).map(s => ({n:TX[s[0]].n, why:TX[s[0]].why || '', k:s[0], more:s.length > 1 ? ' At the same step: ' + s.slice(1).map(k => (window.TXFIT?.[c.id]?.[k]?.[0]) || TX[k].n).join('; ') + '.' : ''})).map(t => ({...t, why:t.why + t.more}))}),
-      tune:(steps, c, raw) => { if (window.CutStep && raw && (raw.les?.length || S.rc[raw.hl?.[0]])) window.CutStep.add(steps, raw.id, {d:'The 3D body is cut straight across at the level of the problem and seen from above. You see what lies around it: the muscle wall of the belly, the solid organs, the bowel cut open, the spine, and the vessels in front of it. Skin and fat are left out so the organs stay in view. Turn it to look at the cut from other angles.', key:['muscle', 'organ', 'gut', 'bone', 'vein']}); },
+      tune:(steps, c, raw) => { if (window.CutStep && raw && (raw.les?.length || cutSpot(raw))) window.CutStep.add(steps, raw.id, {d:'The 3D body is cut straight across at the level of the problem and seen from above. You see what lies around it: the muscle wall of the belly, the solid organs, the bowel cut open, the spine, and the vessels in front of it. Skin and fat are left out so the organs stay in view. Turn it to look at the cut from other angles.', key:['muscle', 'organ', 'gut', 'bone', 'vein']}); },
       unfollow:cutLeave, close:cutLeave,
       sync:(sy, c) => {
         if (UI.caseId !== c.id) return; if (sy.k === 'cut') { cutHere(c); return; } uncut();

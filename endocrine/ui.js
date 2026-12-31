@@ -1,18 +1,18 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
 // feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
 import {names} from '../names.js?v=2';
-import * as C from './core.js?v=932';
+import * as C from './core.js?v=961';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=932';
-import {AXES, axisByKey} from './axes.js?v=932';
-import {CASES, CASE_GROUPS, caseById} from './cases.js?v=932';
-import {TX, TX_CATS} from './tx.js?v=932';
-import {QB} from './qbank.js?v=932';
-import {IMG, GIMG} from './images.js?v=932';
-import {FX, mergeFX} from './casefx.js?v=932';
-import {mountScene} from './cellanim.js?v=932';
-import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=932';
-import {CIMG} from './cellimgs.js?v=932';
+import {GLANDS, GROUPS, HORMONES, MICRO, EXTRA_SRC} from './data.js?v=961';
+import {AXES, axisByKey} from './axes.js?v=961';
+import {CASES, CASE_GROUPS, caseById} from './cases.js?v=961';
+import {TX, TX_CATS} from './tx.js?v=961';
+import {QB} from './qbank.js?v=961';
+import {IMG, GIMG} from './images.js?v=961';
+import {FX, mergeFX} from './casefx.js?v=961';
+import {mountScene} from './cellanim.js?v=961';
+import {SCENES, SCENE_GROUPS, GLAND_SCENES, HORMONE_SCENES, sceneForCase, txCell} from './cellscenes.js?v=961';
+import {CIMG} from './cellimgs.js?v=961';
 const {S} = C;
 for (const c of CASES) { const f = FX[c.id] || {}; c.st = mergeFX(c.st || {}, f.st || {}); c.fx = {view:c.view, frame:c.frame, dir:c.dir, ...f}; }
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -125,7 +125,7 @@ const CUT_LEG = {
 };
 const CUT_AX = [['cor', 'front to back'], ['sag', 'side to side'], ['ax', 'across']];
 function cutGland(g, ax) {
-  if (!CUT_LEG[g]) return;
+  if (g && !CUT_LEG[g]) return;   // no gland: close the cut
   C.setCut(g, ax, GLANDS[g]?.view); UI.cutG = ax ? g : null;
   const b = $('#bcut'); if (b) { b.setAttribute('aria-pressed', !!ax); b.textContent = ax ? '✂ Cut: ' + CUT_AX.find(a => a[0] === ax)[1] : '✂ Cut open'; }
   const gb = $('#gcut'); if (gb) gb.textContent = ax ? '✂ Cut: ' + CUT_AX.find(a => a[0] === ax)[1] : '✂ Cut open';
