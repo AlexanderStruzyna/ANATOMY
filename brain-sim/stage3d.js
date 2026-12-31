@@ -234,9 +234,10 @@
     { const tb = document.getElementById('pnlTab'); if (tb && tb.offsetWidth && !phone()) { const q = tb.getBoundingClientRect(), x0 = q.left - s.left; if (x0 < r.r && q.right - s.left > r.r - 60 && q.bottom - s.top > r.t && q.top - s.top < r.b) r.rl = x0 - 2; } }
     r.w = r.r - r.l; r.h = r.b - r.t; r.W = s.width; r.H = s.height; return r;
   }
-  const radius = (half, f) => half * f.H / (2 * Math.tan(17 * PI / 180) * .5 * Math.max(90, Math.min(f.h * .94, f.w * (phone() ? .92 : .8))));
+  // hw = half-width of a tall, narrow subject (a spine, a whole body): it may then use the full height of the screen
+  const radius = (half, f, hw) => { const w = f.w * (phone() ? .92 : .8), h = f.h * .94, k = hw ? Math.max(half / Math.max(90, h), hw / Math.max(90, w)) : half / Math.max(90, Math.min(h, w)); return k * f.H / Math.tan(17 * PI / 180); };
   function camTo(v, d) {
-    if (st.free) return; const f = freeRect(), r1 = radius(v.half, f); FLY = null; safe(() => { ORB.spin = false; $('#spin').classList.remove('on'); });
+    if (st.free) return; const f = freeRect(), r1 = radius(v.half, f, v.hw); FLY = null; safe(() => { ORB.spin = false; $('#spin').classList.remove('on'); });
     let dth = v.th - ORB.th; while (dth > PI) dth -= 2 * PI; while (dth < -PI) dth += 2 * PI;
     st.cam = {v, k: 0, d: calm ? .01 : d || 1.5, a: [ORB.th, ORB.ph, ORB.r], b: [ORB.th + dth, cl(v.ph, .03, PI - .03), r1], t0: ORB.tg.clone(), t1: v.tg.clone()};
   }
@@ -246,7 +247,7 @@
     const key = [f.W, f.H, st.off[0].toFixed(1), st.off[1].toFixed(1)].join(); if (key !== st.key) { st.key = key; camera.setViewOffset(f.W, f.H, st.off[0], st.off[1], f.W, f.H); }
     st.f = f; st.dt = dt; const c = st.cam; if (!c || st.free) return;
     if (c.k < 1) { c.k = Math.min(1, c.k + dt / c.d); const e = ez(c.k); ORB.th = mix(c.a[0], c.b[0], e); ORB.ph = mix(c.a[1], c.b[1], e); ORB.r = mix(c.a[2], c.b[2], e); ORB.tg.lerpVectors(c.t0, c.t1, e); }
-    else { const r = radius(c.v.half, f); ORB.r += (r - ORB.r) * k; if (c.v.drift && !calm) { c.dr = (c.dr || 0) + dt; ORB.th = c.b[0] + Math.sin(c.dr * .35) * c.v.drift; } }
+    else { const r = radius(c.v.half, f, c.v.hw); ORB.r += (r - ORB.r) * k; if (c.v.drift && !calm) { c.dr = (c.dr || 0) + dt; ORB.th = c.b[0] + Math.sin(c.dr * .35) * c.v.drift; } }
   }
 
   // ---------------------------------------------------------------- moving parts
