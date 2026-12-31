@@ -1,0 +1,63 @@
+// 🧰 Devices in every simulator (except the brain, which has its own files): a list in the Explore tab, and each device in the 🎬 Step by step window.
+// <script src="../devices/boot.js?v=N" data-sim="lungs" data-list="ett,trach" defer></script>, placed right AFTER casewalk.js and before the simulator's own walk files.
+// Nothing else loads until a device is opened. All files below take this file's ?v= stamp: raise it when any of them changes (also brain-sim/devwalk.js, devpics.js, surgery/tissue.js).
+//   stage.js   the 3D patient (one real body for all simulators)      kit.js   small 3D and drawing helpers
+//   <file>.js  the devices themselves, one file per group (CAT below); pattern: airway.js
+(() => {
+  'use strict'; if (window.DEVBOOT) return;
+  const me = document.currentScript, base = me.src.replace(/boot\.js.*/, ''), V = (me.src.match(/v=(\w+)/) || [0, '1'])[1], SIM = me.dataset.sim, LIST = me.dataset.list.split(',').map(s => s.trim()).filter(Boolean);
+  const CAT = {   // id: [file, group, icon, name, one line]
+    ett: ['airway', 'Airway and breathing', '🫁', 'Breathing tube', 'Through the mouth into the windpipe, joined to a ventilator'],
+    trach: ['trach', 'Airway and breathing', '🫁', 'Tracheostomy tube', 'Through the front of the neck straight into the windpipe']
+  };
+  const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
+  const js = u => files[u] = files[u] || new Promise((ok, no) => { const s = document.createElement('script'); s.src = u + '?v=' + V; s.onload = ok; s.onerror = () => { delete files[u]; no(new Error('Could not load ' + u)); }; document.head.appendChild(s); });
+
+  // ---------------------------------------------------------------- the Step by step window learns the device walks
+  const S3 = () => window.STAGE3D && window.STAGE3D.body ? window.STAGE3D : null;
+  function mix(c) {
+    const o = Object.assign({}, c);
+    o.build = id => dev(id) ? window.DEVWALK && window.DEVWALK.build(id) : c.build ? c.build(id) : null;
+    o.sync = (s, i, w) => { if (w && dev(w.id)) { window.DEVWALK.sync(s[i]); return; } S3() && S3().stop(); c.sync && c.sync(s, i, w); };
+    o.reset = w => { if (!(w && dev(w.id))) c.reset && c.reset(w); };
+    o.closed = () => { S3() && S3().stop(); c.closed && c.closed(); };
+    o.unfollow = () => { S3() && S3().stop(); c.unfollow && c.unfollow(); };
+    return o;
+  }
+  let reg = false;
+  function hook() { const C = window.CaseWalk; if (!C || C.__dev) return !!C; C.__dev = 1; const r = C.register; C.register = c => { reg = true; return r(mix(c)); }; return true; }
+  hook();
+  // the simulators' own 3D helper must not move the model for a device step
+  const w3 = setInterval(() => { hook(); const W = window.Walk3D; if (W && W.step && !W.__dev) { W.__dev = 1; const s = W.step; W.step = function () { if (window.CaseWalk && window.CaseWalk.cur && dev(window.CaseWalk.cur.id)) return; return s.apply(this, arguments); }; clearInterval(w3); } }, 700);
+
+  // ---------------------------------------------------------------- loading and opening
+  const card = (i, d) => ({id: i, get t() { return (window.DEVWALK && window.DEVWALK.DV[i] || {}).tag || d[4]; }, get s() { return (window.DEVWALK && window.DEVWALK.DV[i] || {}).about || []; }});
+  window.DEVINFO = window.DEVINFO || {devices: ids.map(i => card(i, CAT[i])), close() {}, show() {}, open: id => open(id)};
+  let wait = null;
+  function note(t) { if (!wait) { wait = document.createElement('div'); wait.id = 'dvwait'; wait.setAttribute('role', 'status'); document.body.appendChild(wait); } wait.textContent = t || ''; wait.hidden = !t; }
+  async function need(id) {
+    if (!window.CaseWalk) { if (!window.CellView) await js(base + '../cellview.js'); await js(base + '../casewalk.js'); hook(); }
+    if (!reg) window.CaseWalk.register({sim: SIM, current: () => null, anims: {}, own3d: true});
+    await Promise.all([js(base + '../brain-sim/devwalk.js'), import(base + 'stage.js?v=' + V)]); await js(base + '../brain-sim/devpics.js'); await js(base + 'kit.js'); await js(base + CAT[id][0] + '.js');
+  }
+  async function open(id, tab, p) {
+    if (!CAT[id]) return; note('Loading ' + CAT[id][3].toLowerCase() + '…');
+    try { await need(id); note(''); window.DEVWALK.open(id, tab || 'in', p); } catch (e) { console.warn('devices', e); note('This device could not be loaded. Check the connection and tap it again.'); setTimeout(() => note(''), 5000); }
+  }
+
+  // ---------------------------------------------------------------- the list in the Explore tab
+  const css = document.createElement('style'); css.textContent = `#devsec{border:1px solid #2f6278;border-radius:12px;background:#0f1d27;margin:0 0 12px;padding:0 10px}#devsec>summary{cursor:pointer;font-weight:700;font-size:16px;padding:11px 2px;color:#eaf7fc}#devsec p{margin:0 0 8px;color:#b9c9d6;font-size:14px;line-height:1.4}#devsec h4{margin:10px 0 6px;font-size:13.5px;color:#7fd6e8}
+#devsec .dl{display:grid;gap:6px;margin-bottom:10px}#devsec .dl button{display:flex;gap:9px;align-items:flex-start;text-align:left;white-space:normal;width:100%;padding:9px 10px;border-radius:10px;border:1px solid #2b4656;background:#13242f;color:#eaf2f7;font:inherit;line-height:1.3;cursor:pointer}#devsec .dl button.on{border-color:#1fb6d6;background:#16394a}#devsec .dl button i{font-style:normal;flex:none;width:22px;text-align:center}#devsec .dl button b{display:block;font-size:14.5px}#devsec .dl button small{display:block;color:#a9bcc8;font-size:13px}
+#dvwait{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10050;background:#0f1d27;color:#eaf7fc;border:1px solid #2f6278;border-radius:10px;padding:10px 16px;font:600 15px/1.35 system-ui,sans-serif;max-width:88vw}#dvwait[hidden]{display:none}`;
+  document.head.appendChild(css);
+  let sec = null;
+  function build() {
+    sec = document.createElement('details'); sec.id = 'devsec'; sec.open = true; const G = {}; ids.forEach(id => (G[CAT[id][1]] = G[CAT[id][1]] || []).push(id));
+    sec.innerHTML = '<summary>🧰 Devices, step by step</summary><p>How each one goes in on a 3D patient, then everything that can go wrong with it and the fix.</p>' + Object.entries(G).map(([g, l]) => `<h4>${g}</h4><div class="dl">${l.map(id => `<button type="button" data-dv="${id}"><i>${CAT[id][2]}</i><span><b>${CAT[id][3]}</b><small>${CAT[id][4]}</small></span></button>`).join('')}</div>`).join('');
+    sec.addEventListener('click', e => { const b = e.target.closest('button[data-dv]'); if (b) open(b.dataset.dv); });
+  }
+  function place() { if (!ids.length) return; if (!sec) build(); if (sec.isConnected) return; const p = document.querySelector('#p-exp') || document.querySelector('aside .pane') || document.querySelector('aside'); if (p) p.prepend(sec); }
+  place(); setInterval(place, 1500);
+  { const q = new URLSearchParams(location.search).get('device'); if (q) { const [id, p] = q.split(':'); const t = setInterval(() => { if (document.querySelector('#load')) { const l = document.querySelector('#load'); if (l.getClientRects().length) return; } clearInterval(t); open(id, p ? 'prob' : 'in', p); }, 500); } }
+  window.DEVBOOT = {CAT, ids, open, need, has: id => ids.includes(id)};
+})();
