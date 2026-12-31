@@ -30,6 +30,7 @@ export function passes(eng, x, qrs, qt) {
     else if (loop) {   // round and round: down the slow entrance, through the node, up the fast one, across the wall of the atrium
       if (x.f?.loop === 'avrt') { const u = q + (b.rp || 0.14) - 0.03; put('path', {b:u - 0.03, d:0.03, apd:0.2}); put('A', {t:u, w:0.1, map:'ap'}); const n = Q.find(c => c.q > q + 0.05), z = n ? n.q : q + 60 / Math.max(eng.hr, 60); put('fast', {a:u + 0.05, d:0.03, apd:0.2}); put('slow', {a:u + 0.06, b:u + 0.085, d:0.16, apd:0.2}); put('node', {a:u + 0.08, d:Math.max(0.02, z - HV - u - 0.08), apd:0.2}); }
       else { const z = was && q - was.q < 0.6 ? was.q + 0.045 : q - 0.3; put('slow', {a:z, d:Math.max(0.05, q - 0.075 - z), apd:0.2}); put('node', {a:q - 0.075, d:0.03, apd:0.18}); put('fast', {b:q - 0.03, d:0.05, apd:0.2}); put('A', {t:q + 0.02, w:0.085, map:'avn'}); if (b.last) put('slow', {a:q + 0.045, d:0.25, stop:0.55, apd:0.2}); } }
+    else if (q != null && own && K === 'junc' && eng.mods?.pdis) put('node', {b:q - HV, d:0.05, apd:0.2});   // the atria keep their own rate: nothing goes up
     else if (q != null && own && (K === 'junc' || b.rp)) { put('node', {b:q - HV, d:0.05, apd:0.24}); put('fast', {b:q - 0.005, d:0.04, apd:0.3}); put('slow', {b:q - 0.005, d:0.2, apd:0.26}); put('A', {t:q + 0.05, w:0.085, map:'avn'}); }
     else if (q != null && own && (b.afib || ['af', 'flutter'].includes(K))) { put('fast', {a:q - HV - 0.085, d:0.03, apd:0.12}); put('node', {a:q - HV - 0.055, d:0.055, apd:0.24}); }
     if (q != null) was = b;

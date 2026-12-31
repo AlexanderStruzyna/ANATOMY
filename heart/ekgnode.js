@@ -13,7 +13,7 @@ export function clock(eng, x) {
   if (['vf', 'asys'].includes(K) && !eng.beats.some(b => b.p != null)) return {l, T:1};
   for (const b of eng.beats) {
     if (b.p != null && !b.mute) { if (fromOf(b) === 'sa') { const e = {t:b.sf ?? b.p - LAG, own:1, out:1, d:b.sf != null ? b.p - b.sf : LAG}; l.push(e); own.push(e); } else l.push({t:b.p + 0.07, own:0, out:0}); }
-    else if (b.q != null && !b.wide && (b.rp || b.loop || ['svt', 'junc'].includes(K))) l.push({t:b.q + (b.rp || 0.08) + 0.08, own:0, out:0});   // the wave comes from below
+    else if (b.q != null && !b.wide && (b.rp || b.loop || K === 'svt' || K === 'junc' && !eng.mods?.pdis)) l.push({t:b.q + (b.rp || 0.08) + 0.08, own:0, out:0});   // the wave comes from below
   }
   own.sort((a, b) => a.t - b.t); const gaps = own.slice(1).map((e, i) => e.t - own[i].t).sort((a, b) => a - b), T = gaps.length ? gaps[gaps.length >> 1] : 60 / Math.max(40, Math.min(100, eng.hr));
   if (x?.id === 'saexit' && !own.some(e => !e.out)) for (let i = 1; i < own.length; i++) { const d = own[i].t - own[i - 1].t, n = Math.round(d / T); for (let k = 1; k < n; k++) l.push({t:own[i - 1].t + d * k / n, own:1, out:0}); }   // it fired on time, but the way out was closed

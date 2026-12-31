@@ -96,9 +96,9 @@ export class Engine {
   // top and bottom of the summed pulse shapes. A steady rhythm of full beats is worked out directly. Weak, slow or dropped beats are
   // measured on the rhythm's own beat list (its stronger beats, its usual low point), so the line reaches the case's own pressures in VT or heart block too
   pulseRange() {
-    const r = this.rhythm, tard = !!this.mods.tardus, hr = Math.round(this.hr || 75), key = r + '|' + hr + '|' + tard; if (RANGE.has(key)) return RANGE.get(key);
-    const rr = 60 / Math.max(40, Math.min(hr, 180)), sh = tard ? artShapeT : x => artShape(x, rr); let mx = -1e9, mn = 1e9;
-    if (UNEVEN.has(r)) {
+    const r = this.rhythm, tard = !!this.mods.tardus, hr = Math.round(this.hr || 75), own = r === 'junc' && !!this.mods.pdis, key = r + '|' + hr + '|' + tard + own; if (RANGE.has(key)) return RANGE.get(key);
+    const rr = 60 / Math.max(40, Math.min(hr, 260)), sh = tard ? artShapeT : x => artShape(x, rr); let mx = -1e9, mn = 1e9;
+    if (UNEVEN.has(r) || own) {
       const e = Object.assign(Object.create(this), {beats:[], fib:[], t:0, nextBeat:0.3, nextP:0.2, cycle:0, flOff:0, ext:null}); while (Math.min(e.nextBeat, e.nextP) < 14) e.schedule();
       const L = e.beats.filter(b => b.q != null && b.stroke > 0).sort((a, b) => a.q - b.q), S = t => L.reduce((s, b) => s + b.stroke * sh(t - b.q), 0), hi = [], lo = [], up = (a, b) => a - b;
       L.forEach((b, i) => { if (b.q > 3.5 && L[i + 1]) { hi.push(Math.max(...[0.08, 0.1, 0.12, 0.14, 0.17].map(x => S(b.q + x)))); lo.push(S(L[i + 1].q)); } });
@@ -163,6 +163,11 @@ export class Engine {
       const poly = r !== 'vt';
       push({q:this.nextBeat, wide:true, stroke:poly ? 0.05 : (this.mods.pulseless ? 0 : this.mods.rvot || this.mods.fasc ? 0.72 : 0.35), tdp:poly, ax:r === 'pmvt' ? rnd(0, 6.283) : null, am:rnd(0.6, 1.3)}); this.nextBeat += rr + (poly ? rnd(-.04, .04) : 0); if (!(this.mods.pdis && r === 'vt')) this.nextP = this.nextBeat + 1; return;   // mods.pdis: P waves march on at this rate, untouched by the VT
     }
+    if (r === 'junc' && this.mods.pdis) {   // junctional ectopic tachycardia with the atria at their own rate (mods.pdis): P waves march through; one that lands late enough after a beat gets down and brings the next beat a little early
+      if (this.nextP <= this.nextBeat) { const p = this.nextP, l = Math.max(-1e9, ...this.beats.filter(b => b.q !== null).map(b => b.q)), q = p + 0.11, cap = p - l > 0.15 && p - l < 0.175 && q < this.nextBeat - 0.015; push({p, q:cap ? q : null, pr:0.11}); if (cap) this.nextBeat = q + rr; this.nextP += 60 / this.mods.pdis + rnd(-.008, .008); }
+      else { push({q:this.nextBeat}); this.nextBeat += rr + rnd(-.003, .003); }
+      return;
+    }
     let pr = 0.16, q = this.nextBeat, hasP = true, drop = false, wide = false, stroke = 1, pace = 0;
     let next = rr + jit();
     if (r === 'af') { hasP = false; next = rr * rnd(0.55, 1.5); stroke = Math.min(1, 0.55 + 0.45 * next / rr); }
@@ -178,7 +183,7 @@ export class Engine {
     if (r === 'pvc') { const k = this.cycle % 5; this.cycle++; if (k === 3) { push({q:q - rr * 0.35, wide:true, stroke:0.45}); push({p:q - 0.16 + 0.02, q:null}); this.nextBeat += rr; this.nextP = this.nextBeat; return; } }
     if (r === 'vpace') { hasP = false; wide = true; pace = 1; }
     let aspike = false, biv = false;
-    if (r === 'apace') { aspike = true; pr = 0.2; }
+    if (r === 'apace') { aspike = true; pr = this.mods.apr || 0.2; }   // mods.apr: a shorter wait, as in a baby
     if (r === 'ddd') { aspike = true; pr = 0.17; wide = true; pace = 1; }
     if (r === 'biv') { pr = 0.12; wide = true; pace = 1; biv = true; }
     if (r === 'vpacefail') { hasP = true; pace = 1; const k = this.cycle % 3; this.cycle++; drop = k !== 0; wide = true; }
@@ -221,7 +226,7 @@ export class Engine {
   }
   mech(t) {
     let A = 0;
-    const r = this.kind, X = EXTRA[this.rhythm], retro = r === 'junc' || r === 'svt';
+    const r = this.kind, X = EXTRA[this.rhythm], retro = (r === 'junc' && !this.mods.pdis) || r === 'svt';
     for (const b of this.beats) {
       if (b.p !== null) { const x = t - (b.p + 0.07); if (x > -0.02 && x < 0.22) A = Math.max(A, Math.sin(Math.PI * (x + 0.02) / 0.24) ** 2); }
       if (b.rp) { const x = t - (b.q + b.rp + 0.03); if (x > 0 && x < 0.2) A = Math.max(A, 0.8 * Math.sin(Math.PI * x / 0.2) ** 2); }
@@ -303,7 +308,7 @@ export class Engine {
         if (m.jwave) add(Q_J, 0.5 * g(x, 0.085, 0.017));
       }
       // retrograde P: inverted in II, III, aVF. Junctional rhythm shows it after the QRS; AVNRT hides it at the end of the QRS (pseudo r' in V1)
-      if (r === 'junc') add(P_RETRO, 0.13 * g(x, 0.1, 0.02));
+      if (r === 'junc' && !m.pdis) add(P_RETRO, 0.13 * g(x, 0.1, 0.02));
       if (r === 'svt') add(P_RETRO, 0.12 * g(x, 0.075, 0.012));
       if (b.rp) add(P_RETRO, 0.16 * g(x, b.rp, 0.018));
       // ST segment and T wave
@@ -362,7 +367,7 @@ export class Engine {
     const v = this.vit, res = 1.5 * Math.sin(2 * Math.PI * t * v.rr / 60); let s = 0;
     for (const b of this.beats) {
       if (b.p !== null) { const x = t - b.p - 0.09; let a = 3 * g(x, 0, 0.04);
-        if (this.rhythm === 'chb' || this.mods.cannon) { for (const c of this.beats) if (c.q !== null && b.p + 0.09 > c.q && b.p + 0.09 < c.q + 0.32) a *= 3.2; }
+        if (this.rhythm === 'chb' || this.mods.cannon) { if (this.beats.some(c => c.q !== null && b.p + 0.09 > c.q && b.p + 0.09 < c.q + Math.min(0.32, 27 / Math.max(this.hr, 30)))) a *= 3.2; }
         s += a; }
       if (b.q !== null) { const x = t - b.q; s += 1.2 * g(x, 0.06, 0.02) - 1.6 * g(x, 0.16, 0.05) + (this.mods.tr ? 8 : 2.4) * g(x, 0.36, 0.06) - (this.mods.tampo ? 0 : 1.6) * g(x, 0.5, 0.06); }
     }
