@@ -12,8 +12,8 @@ import * as VK from '../vesselkit.js?v=2';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=928';
-import {LINES, NODES} from './lines.js?v=928';
+import {OrbitControls} from './OrbitControls.js?v=930';
+import {LINES, NODES} from './lines.js?v=930';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
@@ -139,7 +139,7 @@ function ownMat(c) { const m = mkMat(c); return m; }   // per-mesh copy (for tin
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true, stencil:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=928').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=930').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -188,7 +188,7 @@ export async function load(onProgress) {
   const [meta, vkt] = await Promise.all([fetch('meta.json?v=2').then(r => r.json()), VK.tree('../vascular/')]); VKT = vkt;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=928')).unpackMesh('repro.mpk?v=4', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=930')).unpackMesh('repro.mpk?v=4', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('repro.bin?v=5'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -220,8 +220,29 @@ export async function load(onProgress) {
     else root.add(m);
     S.parts.push(part); S.byId[p.id] = part;
   }
-  buildLines(); buildPreg(); onProgress(1);
+  shapeUterus(); buildLines(); buildPreg(); onProgress(1);
   applyLayers(); emit('loaded');
+}
+
+// ---------------- the uterus as a flattened pear (2026-12-31) ----------------
+// The packed uterus is a ball: 4.6 cm wide, 5 tall, 4.9 from front to back. A real one is a pear flattened from front to back:
+// about 5 cm wide at the fundus, 2.5 to 3 cm thick, narrowing to the isthmus where the cervix starts. It is reshaped once at
+// load in its own frame (its long axis already leans forward over the bladder), so the cervix junction, the corners where the
+// tubes enter and every saved view stay where they were. The endometrium gets the same reshaping so it stays inside the wall.
+function shapeUterus() {
+  const U = S.byId.uterus; if (!U) return;
+  const c = U.geo.boundingBox.getCenter(new THREE.Vector3()), a = new THREE.Vector3(0.04, 0.74, 0.68).normalize(), x = new THREE.Vector3(1, 0, 0), t = new THREE.Vector3().crossVectors(a, x).normalize();
+  for (const id of ['uterus', 'endometrium']) {
+    const p = S.byId[id]; if (!p) continue; const P = p.geo.attributes.position, d = new THREE.Vector3();
+    for (let i = 0; i < P.count; i++) {
+      d.set(P.getX(i), P.getY(i), P.getZ(i)).sub(c);
+      const u = d.dot(a), v = d.dot(x), w = d.dot(t), k = Math.max(-1, Math.min(1, u / 2.5));   // k: -1 at the isthmus, +1 at the fundus
+      const u2 = u > 0 ? u * 1.18 : u, v2 = v * (0.98 + 0.16 * k), w2 = w * (0.56 + 0.06 * k);   // a little longer, wider at the top, half as thick
+      d.copy(a).multiplyScalar(u2).addScaledVector(x, v2).addScaledVector(t, w2).add(c);
+      P.setXYZ(i, d.x, d.y, d.z);
+    }
+    P.needsUpdate = true; p.geo.computeVertexNormals(); p.geo.computeBoundingBox(); p.geo.computeBoundingSphere();
+  }
 }
 
 // ---------------- tubes: vessels, nerves, ligaments, lymph nodes ----------------

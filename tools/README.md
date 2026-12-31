@@ -394,6 +394,14 @@ of one joined wall with the same planner as the vessels simulator (`vesseltree.j
 - `stamp.py`: a bare `import './x.js?v=..'` (no `from`) was not stamped; `tools/check_stamps.py` finds such a case.
 - Not measured on a real phone or on the Mac.
 
+### The uterus as a flattened pear (reproductive/core.js `shapeUterus`, 2026-12-31)
+
+The packed uterus in repro.bin is a ball (4.6 wide, 5 tall, 4.9 deep). `shapeUterus()` reshapes it and the endometrium once at load, in the
+body's own frame (long axis (0.04, 0.74, 0.68), already leaning over the bladder): half as thick, wider at the fundus, narrower at the
+isthmus, the fundus 0.5 cm higher. The cervix junction and the corners where the tubes enter stay put, so no saved view or step moves.
+The pouches of peritoneum and the inguinal canals in reproductive/more3d.js use the new anat3d.js kind `sheath` (see-through film, 0.32),
+and the pouch rows follow the flattened body. To re-fit a row, cast a ray at the uterus mesh (`new THREE.Raycaster()`) from the midline.
+
 ### Sides of thin vessels and cords (vesseltree.js `sides`, anat3d.js `tubeGeo`, 2026-12-31)
 
 A seven-sided vein showed its corners on its outline in the close-ups of the hormone simulator. Thin vessels of the tree now get 9, 11 or 14 sides
