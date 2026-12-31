@@ -163,6 +163,7 @@
     tpa: {head: 'Clot-busting drug', cap: 'The enzyme dissolves the clot over the next hours; blood flows again and the right ventricle unloads.', keys: [[CLOT, 'clot, dissolving']]},
     cdt: {head: 'Catheter into the clot', cap: 'The catheter sits in the clot and delivers the drug or breaks it up.', keys: [[CLOT, 'clot, breaking up']]},
     ecmo: {head: 'ECMO takes over the gas exchange', cap: 'Blood leaves through a big vein, is oxygenated outside the body and returned. The lungs can rest at gentle settings.', keys: []},
+    o2goal: {head: 'Oxygen turned down to a goal', cap: 'As the lung re-opens, the oxygen in each breath is lowered to keep the saturation at 92 to 96%: enough for the tissues, not so much that it injures the lung.', keys: []},
     fio2max: {head: 'Oxygen turned up', cap: 'More oxygen in each breath: the blood leaving the open lung carries more, the shunted blood still carries none.', keys: []},
     ventslow: {head: 'Long time to breathe out', cap: 'A slow rate and a fast breath in leave the lungs time to empty; the trapped air escapes and the chest deflates.', keys: [[AIR, 'trapped air, escaping']]},
     inspHold: {head: 'Inspiratory hold', cap: 'Flow stops at the end of a breath in; the pressure settles to what the alveoli feel.', keys: []},
