@@ -682,3 +682,35 @@ silent11 | Goldenberg, gene carriers with a normal QT interval (J Am Coll Cardio
 live24 | Lampert, vigorous exercise in long QT syndrome (Circulation 2024) | https://pubmed.ncbi.nlm.nih.gov/39051104/
 sports25 | Kim, AHA/ACC statement on competitive sports with heart conditions (Circulation 2025) | https://pubmed.ncbi.nlm.nih.gov/39973614/
 lqtpreg07 | Seth, long QT syndrome during and after pregnancy (J Am Coll Cardiol 2007) | https://pubmed.ncbi.nlm.nih.gov/17349890/
+cpvtrev22 | Abbas, Miles and Behr, review of catecholaminergic polymorphic ventricular tachycardia (Arrhythm Electrophysiol Rev 2022) | https://pubmed.ncbi.nlm.nih.gov/36644199/
+cpvtgene02 | Priori, clinical and molecular features of patients with CPVT (Circulation 2002) | https://pubmed.ncbi.nlm.nih.gov/12093772/
+cpvtkids95 | Leenhardt, CPVT in children, 7-year follow-up of 21 patients (Circulation 1995) | https://pubmed.ncbi.nlm.nih.gov/7867192/
+cpvtrisk09 | Hayashi, incidence and risk factors of arrhythmic events in CPVT (Circulation 2009) | https://pubmed.ncbi.nlm.nih.gov/19398665/
+cpvtflec11 | van der Werf, flecainide in patients with CPVT (J Am Coll Cardiol 2011) | https://pubmed.ncbi.nlm.nih.gov/21616285/
+cpvtflec17 | Kannankeril, flecainide against placebo in CPVT, crossover trial (JAMA Cardiol 2017) | https://pubmed.ncbi.nlm.nih.gov/28492868/
+cpvtflec23 | Bergeman, flecainide and arrhythmic events in a large CPVT cohort (Circulation 2023) | https://pubmed.ncbi.nlm.nih.gov/37886885/
+cpvtflec21 | Kryshtal, how flecainide works in CPVT (Circ Res 2021) | https://pubmed.ncbi.nlm.nih.gov/33297863/
+cpvtnad16 | Leren, nadolol against beta-1 selective blockers in exercise tests in CPVT (Heart Rhythm 2016) | https://pubmed.ncbi.nlm.nih.gov/26432584/
+cpvtbb22 | Peltenburg, beta blocker types in symptomatic children with CPVT (Circulation 2022) | https://pubmed.ncbi.nlm.nih.gov/34874747/
+cpvtreg15 | Roston, CPVT in children, international registry (Circ Arrhythm Electrophysiol 2015) | https://pubmed.ncbi.nlm.nih.gov/25713214/
+cpvtlcsd15 | De Ferrari, left cardiac sympathetic denervation in CPVT (Circulation 2015) | https://pubmed.ncbi.nlm.nih.gov/26019152/
+cpvtlcsd26 | Bos, left cardiac sympathetic denervation in 162 patients with CPVT (JACC Clin Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42138682/
+cpvticd19 | van der Werf, implantable defibrillators in arrest survivors with CPVT (Eur Heart J 2019) | https://pubmed.ncbi.nlm.nih.gov/31145795/
+cpvtshock14 | Roses-Noguer, outcomes of defibrillator shocks in CPVT (Heart Rhythm 2014) | https://pubmed.ncbi.nlm.nih.gov/24120999/
+icdharm16 | Olde Nordkamp, defibrillator harm in young patients with inherited arrhythmia syndromes (Heart Rhythm 2016) | https://pubmed.ncbi.nlm.nih.gov/26385533/
+cpvtmiss19 | Giudicessi, exercise testing and missed CPVT in arrest survivors (Heart Rhythm 2019) | https://pubmed.ncbi.nlm.nih.gov/30763784/
+cpvtepi19 | Bellamy, cardiac arrest in children with CPVT and the harm of epinephrine (Pediatr Crit Care Med 2019) | https://pubmed.ncbi.nlm.nih.gov/30640888/
+cpvtfam12 | van der Werf, relatives who carry a familial RYR2 mutation (Circ Arrhythm Electrophysiol 2012) | https://pubmed.ncbi.nlm.nih.gov/22787013/
+cpvtbrady05 | Postma, CPVT: RYR2 mutations, bradycardia and follow-up (J Med Genet 2005) | https://pubmed.ncbi.nlm.nih.gov/16272262/
+pingpong11 | Baher, bidirectional ventricular tachycardia: ping pong in the His-Purkinje system (Heart Rhythm 2011) | https://pubmed.ncbi.nlm.nih.gov/21118730/
+cpvtmouse07 | Cerrone, arrhythmia mechanisms in a mouse model of CPVT (Circ Res 2007) | https://pubmed.ncbi.nlm.nih.gov/17872467/
+cpvtpmj22 | Blackwell, the Purkinje-muscle junction as the origin of ventricular arrhythmia in CPVT (JCI Insight 2022) | https://pubmed.ncbi.nlm.nih.gov/34990403/
+casq01 | Lahat, a CASQ2 mutation in recessive CPVT (Am J Hum Genet 2001) | https://pubmed.ncbi.nlm.nih.gov/11704930/
+cpvtburst26 | Naderi, burst exercise testing in CPVT (JAMA Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41949873/
+cpvtepit12 | Marjamaa, epinephrine infusion against exercise testing in CPVT (J Cardiovasc Electrophysiol 2012) | https://pubmed.ncbi.nlm.nih.gov/21954897/
+cpvtsport16 | Ostby, competitive sports in patients with CPVT (JACC Clin Electrophysiol 2016) | https://pubmed.ncbi.nlm.nih.gov/29766881/
+bidir22 | Almarzuqi, bidirectional ventricular tachycardia, review (Vasc Health Risk Manag 2022) | https://pubmed.ncbi.nlm.nih.gov/35698640/
+epimis20 | Ramos-Maqueda, cardiac channelopathies misdiagnosed as epilepsy (PLoS One 2020) | https://pubmed.ncbi.nlm.nih.gov/32298319/
+fleclab26 | Flecainide acetate tablets, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee9595d5-08a1-4529-9215-ddc3c7f929c4
+proplab26 | Propranolol hydrochloride injection, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e586996d-9035-4ef4-8c8d-06e70a02577f
+sportstf26 | Gray, Task Force 9: care of athletes with cardiac channelopathies (Med Sci Sports Exerc 2026) | https://pubmed.ncbi.nlm.nih.gov/43024818/
