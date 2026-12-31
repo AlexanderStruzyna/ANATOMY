@@ -75,7 +75,9 @@
   }
   function view(k) { const s = sim(); if (s && s.APP && s.APP.view) s.APP.view(k); }
   // a slice left on by an earlier step (and the CT colors that an axial slice switches on) is put away: the chest shows again
-  function putAway(k) { const s = sim(), S = s && s.C && s.C.S; if (!S) return false; const on = S.cut.on || S.ct; if (S.cut.on) view(k); if (S.ct && s.C.setCT) s.C.setCT(false); return on; }
+  // CT colors go off through the simulator's own button, so that the button shows the state
+  function ctOff() { const s = sim(), S = s && s.C && s.C.S; if (!S || !S.ct) return; const b = [...document.querySelectorAll('#cuts button')].find(x => /CT/.test(x.textContent)); if (b) b.click(); else if (s.C.setCT) s.C.setCT(false); }
+  function putAway(k) { const s = sim(), S = s && s.C && s.C.S; if (!S) return false; const on = S.cut.on || S.ct; if (S.cut.on) view(k); ctOff(); return on; }
   // ---------------------------------------------------------------- what each kind of step shows
   const LUNG = '#d9a19c', WET = '#7a1f24', AIRC = '#1d3240', ART = '#6d7fb8', VEIN = '#b24c4c', CLOT = '#4a1016', FLU = '#c9b25a', AIR = '#9fd0ff';
   const CAUSE = {
@@ -204,7 +206,7 @@
       const m = s.mech || 'normal', o = CAUSE[m] || {head: s.t, cap: s.three || '', keys: []};
       // the slice of the simulator's own focus hides the chest: it is put away here and shown at the test step instead
       const f = sim().lookFor ? sim().lookFor(c.id) : null, S = sim().C && sim().C.S;
-      if (f && f.cut && !f.airway && S && S.cut.on) { view(o.view || f.view || c.view || 'front'); if (S.ct && sim().C.setCT) sim().C.setCT(false); } else if (o.view && !(f && !f.cut)) view(o.view);
+      if (f && f.cut && !f.airway && S && S.cut.on) { view(o.view || f.view || c.view || 'front'); ctOff(); } else if (o.view && !(f && !f.cut)) view(o.view);
       caption(o); replay(); return;
     }
     if (anim === 'vq') { caption({head: 'Where air and blood meet', cap: 'The simulator\'s V/Q map: each part of the lung colored by how much air it gets for the blood that flows through it.', keys: [['#3fc96a', 'air and blood matched'], ['#d9342b', 'blood past airless lung (shunt)'], ['#3a7bd5', 'air but no blood (dead space)']]}); return; }
