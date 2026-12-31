@@ -4071,3 +4071,345 @@ Then let him draw the two roads himself. Who can draw it can also explain it in 
 - <b>Only with four yes answers.</b> A healthy heart, a typical EKG, a good pressure, no beta blocker through the vein. In every other wide fast rhythm verapamil can kill.
 - <b>The outlook.</b> In 10 years none of 80 people died suddenly. Nothing, tablets or a catheter: all three are open to him.
 - <b>The card.</b> The right name in his pocket saves the next three hours.
+
+=== heart:icdshocks | 38
+# Three shocks
+@patient
+
+## Thirty seconds, three times over | g1=His heart with the device in place
+For him it is a blow from inside. For the device it is a program that runs in the same order every time. If you know the order, you can read his story like a report.
+table: What the device does | What he feels
+row: It counts. The beats come 190 times a minute, far above the limit that was set for him | A flutter in the chest. He knows by now what comes next
+row: It waits a few seconds. Many runs stop by themselves | Fear of the blow that may follow
+row: It paces. A few quick beats, a little faster than his own, should break the circle | Nothing, or a short tapping
+row: The pacing fails. The battery loads its capacitor | He gets dizzy. His pressure is 84/56 mmHg
+row: It fires, between the leads and the can below his collarbone | A kick in the chest, while he is wide awake
+Then his heart beats 88 times a minute, and everybody believes that it is over. But within the same hour it begins again, and then once more.
+num: 54 of 100 | was the average pain of a shock on a scale from 0 to 100, in 95 people who had felt one | In anxious people with more than one shock it was 75. Fear and repetition make each new shock hurt more | shockpain06
+How the device is built, and why pacing can stop a circle, is explained in <a href="case.html?guide=heart:vtpulse" target="_blank" rel="noopener">the case of the fire captain</a>. Here you learn what to do when it fires again and again.
+
+## In a run, and between the runs | g2p=His four chambers during a run
+His body jumps between two states. Write both down, because each one answers a different question.
+table: Number | During a run | What it says
+row: Heart rate | 190 a minute, regular. Between the runs 88 | A regular rhythm at this speed fits a circle around a scar
+row: Blood pressure | 84/56 mmHg | Too low. The heart has no time to fill
+row: Oxygen saturation (SpO2) | 93% | Blood is backing up toward the lungs
+row: Respiratory rate | 26 a minute | Fear, and the first water in the lungs
+row: Cardiac index (CI) | 1.8 liters a minute for each square meter of body. Usual: 2.5 to 4 | The organs get clearly less than they need
+row: Mixed venous oxygen saturation (SvO2) | 52%. Usual: 65 to 75% | The tissue takes more oxygen out of each drop, because too little blood comes by
+sum: Mean arterial pressure (MAP) during a run | (84 + 2 × 56) ÷ 3 = 65 mmHg | At the lower limit for his brain and his kidneys
+sum: Time from beat to beat | 60 ÷ 190 = 0.32 seconds | At 88 a minute it is 0.68 seconds, more than twice as long to fill
+The last two rows of the table come from the simulator. They need a catheter in the lung artery, and most patients in his place do not have one.
+
+## Three in an hour is a storm | g3=Where a circle can start
+One shock is an event. Three separate attacks within 24 hours are a diagnosis of their own: an electrical storm. The definition asks for three things [storm24]:
+- at least three attacks of a fast rhythm from the ventricles that do not stop by themselves,
+- each of them ended by somebody or something, a device, a medicine or a shock,
+- at least 5 minutes between them.
+He meets all three. The number of shocks is not what counts. If pacing had ended the attacks without any pain, it would still be a storm.
+num: 4 to 7% | of people who got their device as a precaution, like him, ever have a storm. In people who got it after a dangerous rhythm it is 10 to 30% | It is rare for him. Something must have changed in the last days | storm24
+num: More than half | of all storms have less than 1 hour between two attacks | The next one can come while you read this. This decides what is done first | storm24
+warn: A storm says that the heart itself is in trouble. In one group the risk of dying was 2.5 times higher than in people with single attacks [storm24]. So the work does not end when the shocks end.
+
+## The first five minutes | x:dev/pads=Pads, before the next attack
+No long history now. The next attack may be a minute away.
+table: What | Why
+row: Pads on his chest and back, at least 8 cm from the device | The device can fail or run out of shocks. The pads can shock and pace. Too close to the can, they may damage it
+row: Monitor, oxygen, two lines into veins | Medicines for the next hours need safe ways in
+row: All 12 leads during the next run | Only this shows whether every attack has the same shape. It is also the map for a later catheter treatment
+row: Blood: potassium, magnesium, creatinine, troponin, thyroid | Two of these values will explain his storm
+row: The device programmer, or the person who can use it | The device has recorded every second of the last hour
+row: One person who stays at his head | He should never again be alone with the next shock. A hand and a calm voice are part of the treatment
+err: Waiting outside the room until the laboratory calls | In a run his pressure is 84/56, and the ventricles can slip into fibrillation at any time | Somebody with a defibrillator stays in sight until the storm is over
+
+? He has had three separate attacks in an hour. The device ended each one with a shock. A colleague says: "Only shocks that failed would make it a storm." What is right? | Counting | g4=His heart with the lead of the device
++ It is a storm, because three separate attacks needed help || Three attacks that had to be ended within 24 hours, with at least 5 minutes between them, are enough. Whether the shocks worked does not matter.
+- It is no storm yet, because each of the shocks has worked || A storm is counted by attacks, not by failed shocks. The device did its work, and the heart still started again.
+- It is no storm yet, because it needs ten shocks in a day || Nobody has to wait for ten. The limit is three attacks, and pacing without pain counts as well.
+- It is a storm only if he has fainted at least once || How he feels is not a part of the definition. Many people stay awake during such attacks.
+# Why today?
+## The old scar was always there | g1p=The circle around his scar
+Years ago an artery at the front of his heart closed. A part of the wall died and became a scar. But not all of it. Thin strands of living muscle still run through the scar, and a signal can creep along them.
+A slow road beside a dead area: this is all that a circle needs. The picture shows it at about 170 beats a minute. In him it ran at 190. He has carried it with him ever since, day and night, and it was silent.
+The heart attack also took much of his strength. His ejection fraction (EF), the share of its blood that the ventricle pumps out with each beat, is 25%. Usual: 55 to 70%. For this reason he got the device 4 years ago, before anything had happened.
+why: Keep this in mind for the whole case. The scar explains why he <b>can</b> have a storm. It does not explain why he has it <b>today</b>. For four years the scar was the same.
+
+## Diarrhea washes the salts out | digestive/ibd/0=Small and large bowel
+Four days ago the diarrhea began. The fluid in the bowel is rich in potassium and magnesium. Normally the last part of the bowel takes much of it back. When everything rushes through, there is no time for it.
+He did what he had learned: he took all his tablets. One of them, furosemide, makes the kidneys pour out salt and water. Potassium and magnesium go with it. So he lost them at two doors at once.
+table: Value | In him | Usual
+row: Potassium | 3.1 mEq/L | 3.5 to 5.0
+row: Magnesium | 1.4 mg/dL | 1.7 to 2.2
+row: Creatinine | 1.6 mg/dL. His own usual value is 1.2 | It rises when the kidneys get too little blood
+sum: How far his creatinine has gone up | 1.6 ÷ 1.2 = 1.33 | A third more than usual. He has lost water, and the kidneys feel it
+He also takes spironolactone and sacubitril-valsartan. Both hold potassium back. That his value is low in spite of them shows how much he has lost. It is also a warning: when the diarrhea stops, the same tablets can push it too high.
+
+## Without magnesium the kidneys leak | renal/nephron-drugs/4=The last part of the kidney tube
+Now comes a trap that costs many teams a whole night. You can pour potassium into him, and it runs straight out again.
+In the last part of the kidney tubes, potassium leaves the body through small gates. Magnesium inside the cells sits in these gates like a stopper. When magnesium is missing, the stoppers are gone, and the gates stand open. In this state low potassium does not respond well to potassium alone [mgk07].
+Magnesium has a second job. It is needed by the pump that carries potassium back into every heart cell.
+tip: Remember the pair. <b>Low potassium that does not rise: look at the magnesium.</b> Both belong on the same order sheet.
+
+## The cells get restless | x:mol/nak-1~storm=The pump that keeps cells calm
+A heart cell is like a small battery. Between two beats it holds its charge, and the pumps at its wall keep it steady. With too little potassium outside, this pump slows down. Sodium and calcium collect inside. The cell recharges more slowly and less evenly, and now and then it fires on its own.
+These are early beats. For most people they are a stumble. For him each one is a match beside a barrel.
+num: 175 of 600 | people with a device like his had a dangerous rhythm, a hospital stay or died within about 3 years, when their potassium was left at the lower end of normal. With a target of 4.5 to 5.0 mEq/L it was 136 of 600 | Even a "normal" potassium of 4.0 can be too low for a heart like his. And he has 3.1 | potcast25
+
+## An early beat enters the scar | g5=His heart from the right
+One of these early beats arrives at the scar at the wrong moment. The fast way around it is still resting. The slow strands inside are open. The signal creeps through, comes out on the other side, finds the fast way ready again, and the circle is closed.
+Now it runs 190 times a minute. The sinus node has lost its command. The device sees the speed and goes to work.
+He has had early beats before. But never so many, and never with cells that recharge so unevenly.
+
+## The shock lights the next fire | heart/hf-neuro/2=The body sends its stress messengers
+Here the case turns. The shock ends the attack, and it also prepares the next one.
+A blow in the chest while awake is one of the strongest alarms there is. The nerves and the adrenal glands pour out norepinephrine and epinephrine. Around an old scar this has a special effect. New nerve endings have sprouted at its edge, and the muscle there reacts more strongly to these messengers than healthy muscle does [storm24].
+The picture shows how the messengers flood a weak heart. Its numbers belong to another patient. More messenger means more early beats. More early beats mean the next attack. The next attack means the next shock.
+sum: What feeds the storm | scar + missing salts + stress messengers | Take away one of the three, and the circle of shocks can break
+This is why his terror is not a side matter. It is one of the three things that keep the storm alive, and it can be treated within minutes.
+
+>> Put the way into his storm in the right order | Why today? | g2=A heart, cut open
+? In people with a device and a storm, a clear trigger is found in only about 13 of 100. He has one. What follows from this for him? | A trigger | g3=Sinus node and AV node
++ His storm has a cause that can be taken away today || Missing potassium and magnesium can be replaced within hours. This does not remove the scar, but it takes the match away from it.
+- His scar is harmless, because the trigger did it all || Without the scar there would be no circle. The trigger and the scar need each other.
+- The two salts are all the treatment that he needs || The salts take hours. Until then stress messengers go on feeding the storm, and they need treatment of their own.
+- His device was not needed and can now be taken out || It ended three attacks that he might not have survived. The scar stays, and so does the reason for the device.
+
+# Reading the device
+## What the team checks | x:leads/icdshocks-II-V1=His EKG during a run;g6=His heart from below
+find: Read-out of the device | Three attacks, all with the same shape, 190 a minute. Pacing failed each time, and each time a shock ended it | It tells whether the shocks were right. This question comes before every medicine
+find: Twelve leads between the runs | Sinus rhythm with old Q waves over the front wall | Q waves mark dead muscle. They show where his circle has its home. New, high ST segments would mean a fresh heart attack
+find: Potassium and magnesium | 3.1 mEq/L and 1.4 mg/dL | Both too low. This is the match that lit the fire
+find: Creatinine | 1.6 mg/dL, usually 1.2 | He is dry. It also decides how fast potassium may be given, because tired kidneys get rid of less
+find: Troponin | A little high | Three shocks and three fast runs hurt some muscle cells. One value cannot tell this from a heart attack, so it is measured again
+find: Thyroid hormone (TSH) | Normal | Too much of it makes a heart restless. Amiodarone contains iodine and can upset the gland, so this value is needed before the first dose
+find: The place where the device lies | Healthy. No redness, no swelling | An infected device can send bacteria into the blood, and a storm can be the first sign
+
+## Were these shocks right? | g4=The lead in his right ventricle
+The device has only one ear, the tip of its lead in the right ventricle. It hears how fast the ventricles beat, but it can be fooled. So somebody has to look at the stored tracings and put every shock into one of three groups.
+table: Group | What it means | What follows
+row: Right and needed | A dangerous rhythm that did not stop | Calm the heart. The device stays on
+row: Wrong | No dangerous rhythm at all: a fast rhythm from the atria, a broken wire, a signal counted twice | Stop the shocks at once, then repair or reset the device
+row: Right, but not needed | A run that would have stopped by itself, or that pacing could have ended | Set the device to wait longer and to pace more often
+In him all three belong to the first group. The tracings show the same wide beats each time, and pacing did not end them.
+num: 87 of 269 | people who had felt a shock had felt only wrong ones | They had got the device because of a weak heart, like him. Nobody should believe that a shock proves a dangerous rhythm | hfshock08
+num: 83 of 89 | wrong actions of devices with a wire in the heart were caused by a fast rhythm from the atria | This is why one of the first questions is: "Is the rhythm regular, or is it atrial fibrillation?" | icdwrong24
+
+## Why the painless way failed | g1p=The circle that pacing has to enter
+Pacing is the gentle tool. A few quick beats run into the circle and close it from both sides. In most people it works.
+num: 396 of 446 | attacks with 188 to 250 beats a minute were ended by pacing alone (89%) | In 10 attacks pacing made the rhythm faster instead. The trial counted attacks in 52 people with narrowed coronary arteries | atpfast01
+sum: How fast the device paces | 88% of 0.32 seconds = 0.28 seconds | One paced beat every 0.28 seconds
+sum: The same as a rate | 60 ÷ 0.28 = 214 a minute | A little faster than his 190. The paced beat must reach the circle before the circling signal comes back
+In him it failed three times. Nobody can say exactly why. Stress messengers make every road in the heart faster, and then the gap through which a paced beat could slip in becomes small. This fits what often happens later: once the storm is calm, pacing works again.
+tip: Ask the person with the programmer whether the pacing can be changed for the next hours. More beats in a row, or a second and third attempt before the shock, may save him the next blow.
+
+## What a magnet can do, and what it cannot | x:dev/ppm=The can below the collarbone
+Every team knows the ring magnet that hangs on the crash cart. It is laid on the skin over the can. The picture shows a pacemaker. A device that can shock lies in the same place and is a little larger. In most devices it switches off the shocks for as long as it lies there. Pacing for a slow heart goes on.
+table: Situation | Magnet? | Why
+row: Shock after shock, and the monitor shows a calm rhythm | Yes, at once | The device is wrong. Every further shock is harm without a use
+row: He is awake in a run, the pads are on, and the team wants to end it with a medicine or with pacing | Only with a doctor at the bedside | It saves him a shock while he is awake. But from now on you are his defibrillator
+row: He faints in a run | No. Take it away | Now he needs the shock, from inside or from outside
+warn: Not every model reacts in the same way, and some can be set to ignore a magnet [storm24]. The programmer is the reliable way. More about magnets stands in <a href="case.html?case=skill-ppm" target="_blank" rel="noopener">Pacemakers and ICDs at the bedside</a>.
+
+@alike A device fires. What could be behind it? | g5=A heart from the right
+dx: ! Attacks of ventricular tachycardia | Wide, regular beats of one shape, and more ventricular beats than P waves | A circle around a scar. The device is right, and the heart must be calmed
+dx: Atrial fibrillation with a very fast pulse | The stored beats come at uneven distances, and they are narrow | The device hears only the ventricles and takes the speed for danger. The pulse must be slowed, not shocked
+dx: A broken lead | Bursts of noise far too fast for any heart, often when the arm moves | The torn wire crackles, and the device counts the crackling as beats
+dx: ! A fresh heart attack | Pain, high ST segments, and a rhythm that changes its shape from beat to beat | Hungry muscle fibrillates. An artery must be opened
+dx: A shock that never happened | A kick in the chest that wakes somebody at night, but nothing is stored | The brain can replay a painful shock. It needs time and help, not a new setting
+settle: The read-out settles it. The device stores the time, the rate and the tracing of every attack.
+trap: "It fired, so it saved him." About one in three people with shocks has felt only wrong ones. Read first, then praise the device.
+
+? A woman of 58 with a device has had four shocks this morning. The monitor shows a calm sinus rhythm at 76 a minute, and during the last shock it showed the same. What comes first? | Shocks in a calm rhythm | x:dev/pads=Pads and a monitor
++ A magnet over the can, with pads on her chest || The device fires although the heart is calm. The magnet stops this for now, and the pads take over its task until it has been read out.
+- Amiodarone, because four shocks are a storm || A storm needs attacks of a dangerous rhythm. She has had none, only shocks.
+- Nothing at the moment, because the device protects her || Each wrong shock hurts, stresses the heart and can even start a dangerous rhythm.
+- A shock from outside with a higher energy || Nothing has to be ended here. Her rhythm is normal.
+? The read-out shows three attacks of the same shape at 190 a minute. What does "the same shape" tell you? | One shape | g3=A heart, cut open
++ The attacks come from one place, most likely the scar || Each lap leaves the scar by the same exit, so each beat looks the same. This also gives a catheter a clear target.
+- The device has stored one attack three times by mistake || Each attack has its own time stamp and its own shock. A device does not copy its reports.
+- A coronary artery has just closed at the front wall || Fresh hunger of the muscle usually makes beats that change their shape all the time.
+- The rhythm comes from the atria and is only wide || Then P waves would lead the beats, and he would have as many P waves as beats, or more.
+
+# Calming the storm
+## Calm him first | x:mol/gabaa-3~storm=A calming medicine at work
+He is terrified, and he waits for the next blow. The consensus statement advises mild to moderate sedation for everybody in a storm that keeps returning, with a medicine of the benzodiazepine group first [storm24]. It protects him from the pain, and it turns down the stress messengers.
+sum: Midazolam, the smallest first dose | 0.01 mg × 80 kg = 0.8 mg | His weight is not in the story, so 80 kg is an example
+sum: Midazolam, the largest first dose | 0.05 mg × 80 kg = 4 mg | It may be repeated after 5 to 15 minutes [storm24]
+With a pressure like his the team starts near the small number. The medicine can slow his breathing and lower his pressure. So somebody watches his chest, his oxygen and his eyes, and a mask with a bag lies ready.
+how: Say what you do, in short sentences. "I am staying here. We are giving you something against the fear. If the device fires again, you will feel it less." Never promise that it will not fire again.
+err: "First the rhythm, then the feelings" | The fear feeds the rhythm. Who waits with the sedation treats only half of the storm | Give the calming medicine in the first minutes, together with the magnesium
+
+## A beta blocker that covers more | x:mol/b1ar-4~shield=A heart cell that hears less alarm
+Stress messengers dock on two kinds of places in the heart, beta-1 and beta-2. In a storm propranolol works better than metoprolol, and one reason may be that it covers both.
+num: 2.67 times as many | attacks in the intensive care unit with metoprolol as with propranolol, and 2.34 times as many shocks | 60 people like him, with a device and a storm. All of them also got amiodarone | prop18
+sum: The dose from this study | 160 mg a day ÷ 4 = 40 mg every 6 hours | As tablets. The study gave it for two days
+But he already takes carvedilol. It covers both places too, and it also widens the arteries [coreglab26]. Nobody has compared it with propranolol in a storm. Many teams replace it for these days, because he needs the shield for his heart but not the wider arteries.
+warn: Replace means replace. Two beta blockers at once can stop a heart with an ejection fraction of 25%. And carvedilol must not simply be dropped either: its label warns of dangerous rhythms after a sudden stop in people with narrowed coronary arteries [coreglab26].
+tip: His pressure between the runs decides. If it stays low, his skin is cold and he is confused, no beta blocker is given until this is better.
+
+## Amiodarone, and a trap in the device | x:leads/icdshocks-V1-V6=The rhythm that amiodarone slows
+Amiodarone makes every heart cell rest longer. It is the rhythm medicine for a weak ventricle, and it runs into a vein next to the beta blocker. The dose hour by hour and the dangers of the drip stand in <a href="case.html?guide=heart:vtpulse" target="_blank" rel="noopener">the case of the fire captain</a>. For a man with a device there is one more thing to know.
+Amiodarone also makes the circle turn more slowly. That sounds good. But his device only reacts above a certain speed. If the next run comes at 150 instead of 190, the device may take it for a fast normal pulse and do nothing. He would then sit there with a low pressure, and nobody would hear an alarm.
+This has happened. A man on rising doses of amiodarone had a ventricular tachycardia so slow that his device no longer noticed it. A catheter treatment ended it for good [slowvt12].
+The label of the tablets also asks for potassium and magnesium to be corrected before amiodarone is started [amiotab25]. In a storm there is no time to wait for that, so all three run side by side, and the QT interval is measured on every new EKG.
+tip: Two questions for the person with the programmer, as soon as amiodarone runs: "At what rate does the device start to react?" and "Shall we lower this limit?"
+Amiodarone tablets can also change the energy that a shock needs. Their label asks for a check of the device at the start and during the treatment [amiotab25].
+
+## Magnesium and potassium, in this order | renal/raas/3=Aldosterone, which two tablets hold back
+Magnesium comes first, because without it the kidneys let the potassium run through. How fast each of them may run, and why neither is ever pushed, stands in <a href="case.html?guide=heart:vtpulse" target="_blank" rel="noopener">the case of the fire captain</a>. In him three things are different.
+table: What is different | What follows
+row: A device in the heart and a storm | The aim is higher than for other people: the upper end of normal [storm24]. Many teams write "4.5 to 5.0 mEq/L" on the order
+row: Creatinine 1.6 mg/dL | His kidneys get rid of less. A new value every few hours, not once a day
+row: Two medicines that hold potassium back | The label of potassium warns of dangerously high values together with such medicines [kcllab26]. Spironolactone and sacubitril-valsartan wait until his kidneys have recovered
+sum: At the usual speed limit of 10 mEq an hour | 10 × 6 hours = 60 mEq | The European statement allows up to 20 an hour in a storm [storm24]. Even then it takes hours, and several blood samples, to get near his goal
+This is why nobody can wait for the salts alone. Sedation and the beta blocker work within minutes to hours. They hold the storm down while the salts climb.
+
+## Is he too dry or too wet? | vascular/starling/1=When too much pressure pushes water out
+Two facts seem to fight each other. He has lost water for four days, and his creatinine is up. But the pressure in the lung arteries is 22 mmHg, and he breathes 26 times a minute as if he were drowning.
+table: Number | In a run | After the storm | What it says
+row: Pulmonary artery occlusion pressure (PAOP), the pressure in front of the left heart. Usual: 6 to 12 | 22 mmHg | 16 mmHg | It fell without any water tablet
+row: Oxygen saturation (SpO2) | 93% | 96% | The lungs were wet only because of the rhythm
+row: Heart rate | 190 a minute | 76 a minute | Now there is time to fill and to empty
+So the water in his lungs came from the speed. At 190 a minute the ventricle cannot take the blood in, and it waits in front of the door. The rest of his body is dry.
+err: Furosemide against the shortness of breath | It would wash out more potassium and magnesium, and it would dry him out even more | End the rhythm. Then look at his lungs again. For now he gets no furosemide
+err: Two liters of fluid because of the diarrhea | An ejection fraction of 25% cannot move that much. The water would end in his lungs | Small amounts, a quarter of a liter at a time, and listen to his lungs after each one
+
+## If it starts again tonight | g1p=The circle that must stay quiet
+A storm can come back after hours of calm. Nobody should have to invent the plan in the middle of the night. Write it down now, with names and phone numbers.
+table: Step | What it does | What is known
+row: 1. Reset the device | Longer waiting, more pacing, fewer shocks | It does not stop the attacks, but it spares him the pain
+row: 2. Deep sleep with a breathing machine | Silences the alarm in the brain | It can lower the pressure. The machine and the team must be ready first
+row: 3. Numb the nerve knot in the neck | The heart gets no more alarm through these nerves | Six attacks in 12 hours before the injection, none in the 12 hours after it, in the middle of 131 people. Their heart was as weak as his [star24]
+row: 4. The catheter | Destroys the slow strands in the scar | Not only for later. It also ends a storm that nothing else ends
+row: 5. A pump for the circulation | Carries him until step 4 | In a hospital that has it. Call them before he needs them
+What each of these steps is like stands in <a href="case.html?guide=heart:pmvt" target="_blank" rel="noopener">the case of the police dispatcher</a>. Her storm had another cause, a closed artery, but the ladder is the same.
+
+## The storm is over | g6p=His EKG after the treatment
+The attacks have stopped, and the monitor shows his own rhythm again.
+table: Number | In a run | Now | What it says
+row: Heart rate | 190 a minute | 76 a minute | The sinus node leads
+row: Blood pressure | 84/56 mmHg | 106/64 mmHg | Good for a heart like his
+row: Cardiac index (CI) | 1.8 | 2.3 liters a minute for each square meter | Still a weak heart. But it is enough at rest
+row: Mixed venous oxygen saturation (SvO2) | 52% | 62% | The tissue no longer has to scrape together the last oxygen
+sum: Blood with each beat in a run | 1,800 mL ÷ 190 = 9 mL for each square meter | Hardly a sip
+sum: Blood with each beat now | 2,300 mL ÷ 76 = 30 mL for each square meter | More than three times as much
+Look at the two sums. His heart is as weak as before. It has only been given time.
+watch: The first night: monitor, potassium every few hours, somebody who can shock. His first question after waking will be "Did it fire again?" Have the answer ready.
+
+? His potassium was 3.1 mEq/L. Six hours after the start of the bags it is still 3.2 mEq/L. What do you look at first? | Potassium that does not rise | g3=Sinus node and AV node
++ His magnesium || Without enough magnesium the kidneys let potassium run straight through. The bags then only pass by.
+- His thyroid value || It was normal, and it does not decide whether potassium stays in the body.
+- The speed, which should be doubled || At 3.1 to 3.2 mEq/L the usual limit is 10 mEq an hour. A faster drip can stop his heart, and it would still run out again.
+- His troponin || It tells about hurt muscle cells, not about lost potassium.
+? A man of 70 with a device is on amiodarone after a storm. Today he feels faint. The monitor shows wide, regular beats at 140 a minute, and the device does nothing. What is the best explanation? | A silent device | x:ekg/vt-hide=His monitor today
++ The attack is now too slow for the limit of the device || Amiodarone slows the circle. When it turns more slowly than the limit that was set, the device waits. It needs a new setting, and he needs treatment now.
+- The battery of the device is empty after the storm || One storm rarely empties a battery, and the device was read out after it. It also gives a warning before the battery ends.
+- This cannot be a dangerous rhythm, or it would have fired || The device knows only what it was told. A rhythm just below its limit can be dangerous too.
+- Amiodarone has switched the device off || No medicine can switch it off. It can only change the rhythm that the device listens to.
+
+# The weeks after
+## "Please turn it off" | nervous-system/pain-sens/1=The nerves that carry the pain
+In the middle of the storm he begged the team to switch his device off. Two wrong answers are easy: to do it at once, or to laugh it away. He has the right to have it switched off. The guidelines call this lawful and right, as long as he understands what it means [icdoff26]. But was it a decision, or was it fear?
+table: Sign | More likely fear | More likely a decision
+row: When he says it | Only in the hour of the shocks | Also on a calm day
+row: What he wants | "No more pain" | "I do not want to be saved any more"
+row: What he knows | He thinks that the device will go on like this forever | He knows that he can die of the next attack
+row: What helps | Calm, a new setting, a cure for the cause | A good talk with him and the people he trusts
+So the answer in the storm is: "I hear you. First we stop the pain. Tomorrow we sit down and talk about it, and then you decide."
+num: 118 of 150 | people who had a device switched off chose to end only the shocks. The pacing went on | Almost all of them had a disease that would soon end their life. He is not in this place today | icdoff14
+err: "You cannot do that, you would die" | It takes away his right and his trust. He will not ask again, he will only be afraid | Ask first: "What are you most afraid of?"
+
+## Teach the device to wait | x:dev/ppm=The can that is set from outside
+Many runs end by themselves if you give them a few seconds more. His device can be set anew from outside, with a head that is laid on the skin. Nothing has to be cut. The picture shows a pacemaker again. His device lies in the same place.
+table: Setting | Old habit | Better for most people like him
+row: How long it waits | 1 to 2.5 seconds | 12 seconds or more at 200 a minute, a whole minute at 170
+row: Where it starts to react | 170 a minute | 200 a minute
+row: What it tries first | A shock | Pacing, several times
+num: 1,500 | people with a device as a precaution were followed for 1.4 years. With a start at 200 a minute, deaths were 55% rarer and wrong actions of the device 79% rarer than with the old setting | With the longer waiting it was similar, but for the deaths this could still have been chance | icdprog12
+But look at him: his attacks run at 190. With a start at 200 the device would not see them at all. He needs a setting of his own, with a long wait and much pacing between 170 and 200. This is why no list replaces the specialist.
+sum: One minute at 190 | 190 × 1 = 190 beats | Long for him, but he stayed awake in every run. This makes waiting possible
+
+## Take the road out of the scar | g5=His heart from the right
+Medicines cover the circle. A catheter can remove it. It goes through a vessel in the groin into the left ventricle, finds the slow strands at the edge of the scar, and burns them. After a storm this is no longer the last way out.
+num: 963 | people with a storm from six studies. With the catheter the odds of another storm were 71% lower than with more medicine | Their average age was 68, most were men, and most had an old heart attack. He is like them | stormabl26
+Most of these studies were not decided by lot. Perhaps the healthier people got the catheter. But all signs point the same way.
+table: What he should know before he signs | For him
+row: When | After the storm is calm, in this hospital stay or soon after. Not while he is dry and his potassium is low
+row: How long | Several hours, asleep or half asleep
+row: What can go wrong | Bleeding in the groin, a stroke, fluid around the heart. The team tells him its own numbers
+row: What stays | The device. A new circle can form in the same scar
+The first choice between catheter and medicine, before any storm, stands in <a href="case.html?guide=heart:vtpulse" target="_blank" rel="noopener">the case of the fire captain</a>.
+
+## The fear that stays | nervous-system/pain-sens/3=When a signal outlives the injury
+The storm lasted an hour. The fear can last for years. Some people no longer leave the house, or sit very still, because they believe that a movement brings the shock.
+num: 24 to 87% | of people with a device report signs of fear or low mood, depending on the study | Many shocks in a row, and little knowledge about the device, make it more likely | storm24
+num: 193 | people with a new device were split into two groups. Eight talks with a trained therapist lowered the signs of a trauma over the next year | It is a treatment like a tablet. It does not mean that he is weak | icdcbt11
+What everybody on the team can do:
+- Ask him: "Do you think about the shocks when you want to sleep? Is there anything you no longer do?"
+- Tell him what happened, second by second. What has a reason is less frightening.
+- Ask his family too. They have seen it.
+- Write the talk with the psychologist into the plan, next to the catheter.
+err: "You were lucky, it saved your life" | True, but it closes the door. He hears that he is not allowed to be afraid | "It saved your life, and it was terrible. Both are true"
+
+## A plan for the next stomach bug | digestive/ibd/0=Small and large bowel
+This is the page that could have saved him from everything. He took all his tablets while he lost water. Nobody had told him that some of them have to pause.
+table: His medicine | On days with diarrhea or vomiting | Why
+row: Furosemide | Pause | It pours out even more water, potassium and magnesium
+row: Sacubitril-valsartan | Pause | Dry kidneys need the hormone that it blocks
+row: Spironolactone | Pause, after a call | In a dry kidney it can push potassium too high
+row: The beta blocker | Go on, as long as he is not dizzy | A sudden stop can set off a dangerous rhythm
+row: Amiodarone | Go on | It stays in the body for weeks anyway
+A group of 26 specialists agreed on this kind of list: water tablets and blockers of the kidney hormones pause, and they start again 24 to 48 hours after he eats and drinks normally [sickday23]. But he has a weak heart and a device. So the most important line stands on top:
+warn: More than one day of diarrhea: call the heart team, and get potassium and magnesium checked. Do not wait until the fourth day.
+tip: Write the list by hand, with him. Let him say it back: "Which tablets do I leave out? Whom do I call?"
+
+## If it fires at home | g2=His heart, cut open
+table: What happens | What he does
+row: One shock, and he feels well again | Sit down, write down the time, call the device team the same day
+row: Two shocks or more in a day | 911. It can be the next storm
+row: One shock, and he is short of breath, has chest pain or has fainted | 911
+row: He falls and does not wake up | The family calls 911 and starts chest compressions, even if the device fires
+The National Institutes of Health says the same: several strong shocks in a short time belong in an emergency room [icdnih26]. Somebody who touches him during a shock may feel a tingle or a twitch, but is not hurt [icdaha26]. So nobody has to be afraid to help him.
+Driving: many states ask for about 6 months without a dangerous rhythm [icdnih26]. For him the count starts with this storm. In 2,741 people with a device 5 had a shock at the wheel, over about 2 years [icddrive21]. It is rare. But one such second is enough, for him and for others.
+
+## What the storm says about his heart | g3=His weak left ventricle, cut open
+A storm is also a letter from the heart. In a study of 811 people with heart failure and a device, a first right shock was followed by a much higher risk of dying. Most of them did not die of a fast rhythm. They died because the heart became weaker and weaker [hfshock08].
+So after the storm the whole treatment of his heart is looked at again.
+table: Question | In him
+row: Is an artery closing again? | Troponin was only a little high, and all attacks had one shape. If there is doubt, his arteries are looked at
+row: Does he get all four groups of heart failure medicine? | He had three: beta blocker, sacubitril-valsartan, spironolactone. An SGLT2 inhibitor is missing [hf22]
+row: Would it also help against shocks? | Perhaps. In four small studies people who took one had about half as many device treatments [sglticd26]
+row: Is his heart at the end of its strength? | If storms come back in spite of everything, he should be seen in a center for pumps and transplants, early
+warn: An SGLT2 inhibitor also has to pause on days with diarrhea [sickday23]. It comes onto the same handwritten list.
+
+## His case in one minute | g2p=His four chambers during a run
+- <b>Who.</b> A 66-year-old retired steelworker. Old heart attack at the front wall, ejection fraction 25%, device for 4 years.
+- <b>What.</b> Three shocks in an hour after four days of diarrhea. 190 a minute, 84/56 mmHg in the runs.
+- <b>Read-out.</b> Three ventricular tachycardias of one shape. Pacing failed, the shocks were right.
+- <b>Cause.</b> Potassium 3.1 mEq/L, magnesium 1.4 mg/dL, creatinine 1.6 mg/dL. Furosemide taken all the time.
+- <b>Done.</b> Sedation, amiodarone, a beta blocker, magnesium, potassium. Now 76 a minute, 106/64 mmHg.
+- <b>Open.</b> Potassium toward the upper end of normal, new device settings, the catheter, the talk about his wish.
+- <b>Do not.</b> No furosemide for now, no second beta blocker, never alone without a defibrillator nearby.
+
+? Two days after the storm he is calm. He says: "I have thought about it. If it comes again, I want the shocks off." What is the best answer? | His wish | g7=A heart from behind
++ "Tell me what you fear and what you hope for" || His wish counts, and it deserves a real talk. He has to know what can be done against new storms, and what it means to live without the shocks. Then he decides.
+- "This is not possible, the device has to stay on for life" || It is possible, and it is his right. A refusal ends the talk before it has begun.
+- "Good, we will switch it off this afternoon" || Perhaps this is where it ends. But he does not know yet how much a new setting and a catheter can change.
+- "Your family has to decide this for you" || He is awake and clear. The people he trusts may be there, but the decision is his.
+? A woman of 71 with heart failure and a device calls. She has had diarrhea since yesterday and takes furosemide, valsartan and metoprolol. Which advice fits? | A sick day | g2=A heart, cut open
++ Pause the first two, keep metoprolol, test the blood || The first two dry her out or strain a dry kidney. Metoprolol protects her heart, and a sudden stop would be dangerous. The blood test shows whether salts are missing.
+- Go on with all three, because heart medicines must never pause || This is what brought the steelworker his storm. On days with a loss of fluid some of them do harm.
+- Stop all three until she feels better || A beta blocker that is stopped suddenly can set off dangerous rhythms.
+- Double the furosemide, so that no water collects in the lungs || She is losing water already. More furosemide would take her potassium and magnesium too.
+
+# Remember
+## What to take with you | g1=A heart with a scar and a device
+- <b>Three attacks in a day are a storm.</b> Not three shocks. And it says that the heart itself is in trouble.
+- <b>Read the device first.</b> A right shock needs a calmer heart. A wrong shock needs a magnet and a repair.
+- <b>Scar, missing salts, stress.</b> Take one away, and the circle of shocks can break. The scar cannot be taken away in an hour. The other two can.
+- <b>Fear is a cause.</b> Sedation belongs to the first minutes, not to the end.
+- <b>Magnesium before potassium.</b> Without it, potassium runs straight through the kidneys.
+- <b>Amiodarone slows the circle.</b> Ask whether the device can still see it.
+- <b>"Turn it off" is a sentence to listen to.</b> First stop the pain, then talk, then he decides.
+- <b>Diarrhea and heart tablets.</b> Some pause, the beta blocker stays, and the team hears of it on the first day.
+He came with three blows in the chest and one question: "Can this be stopped?" It could. What stopped it was not a fourth shock, but salt, sleep and a shield against his own alarm.
