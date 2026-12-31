@@ -239,10 +239,27 @@
   // vasopressor: alpha-1 receptors make the arteriole smooth muscle contract
   A.tx_pressor = (G, p) => {
     G.bg('#1a1418', '#08060a');
-    const f = G.k(1, 5), r = 120; G.tissue(0, 0, 1000, 600, '#5c2c36', 6, 240, .45); G.artery(500, 318, 205, .1 + .85 * f, {cells: 16});
-    G.flow(16, 2, u => { const a = u * TAU; return [500 + Math.cos(a) * (r + 136), 320 + Math.sin(a) * (r + 122)]; }, .05, (x, y) => G.dot(x, y, 6, '#ffd34a', 8));
-    G.bar(860, 120, 36, 200, .25 + .55 * f, f > .5 ? '#5fe08a' : '#ffb04a', 'MAP');
-    if (G.lab) { G.label(500 + r + 40, 330, 'Muscle cells squeeze', 780, 540, {}); G.title(p.title || (p.drug || 'Norepinephrine') + ': alpha-1 receptors squeeze the arterioles, resistance and blood pressure rise'); }
+    const c = G.ctx, f = G.k(1.6, 5.5), dock = G.k(.6, 2.6), R = 138, xa = 190, xb = 560, y = 322, drug = p.drug || 'Norepinephrine', vaso = /vasopressin/i.test(drug), rec = vaso ? 'V1' : 'alpha-1';
+    G.tissue(0, 0, 1000, 600, '#5c2c36', 6, 240, .45);
+    // before: the arteriole is slack and wide, so blood runs off easily and the pressure behind it is low
+    G.artery(xa, y, R, .04, {cells: 16, seed: 5});
+    // with the drug: the same arteriole, its muscle ring tightening as the receptors are taken
+    const ri = G.artery(xb, y, R, .04 + .86 * f, {cells: 16});
+    // receptors on the outer muscle cells; each drug molecule travels in and docks on one, and the docked receptor lights up
+    const n = 12; for (let i = 0; i < n; i++) { const a = (i + .5) / n * TAU, d = clamp(dock * 1.6 - i / n * .6), rx = xb + Math.cos(a) * (R + 4), ry = y + Math.sin(a) * (R + 4);
+      c.save(); c.translate(rx, ry); c.rotate(a + Math.PI / 2); c.strokeStyle = d >= 1 ? '#7df0ff' : '#4aa6c4'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 6); c.lineTo(0, -5); c.moveTo(0, -5); c.lineTo(-7, -14); c.moveTo(0, -5); c.lineTo(7, -14); c.stroke(); c.restore();
+      const far = R + 70 + 26 * Math.sin(i * 2.1), q = far + (R + 17 - far) * d, wob = (1 - d) * Math.sin(G.t * 2 + i) * 10; if (d >= 1) G.glow(rx, ry, 20, '#7df0ff', .35); G.dot(xb + Math.cos(a) * q + wob, y + Math.sin(a) * q + wob * .6, 6.5, '#ffd34a', 8); }
+    // MAP gauge with a scale: 40 to 100 mmHg, the goal line at 65
+    const bx = 880, by = 130, bw = 40, bh = 330, m0 = p.map0 || 54, m1 = p.map1 || 70, m = m0 + (m1 - m0) * f, Y = v => by + bh * (1 - (v - 40) / 60);
+    c.save(); c.fillStyle = 'rgba(8,14,20,.85)'; c.fillRect(bx, by, bw, bh); c.fillStyle = m >= 65 ? '#5fe08a' : '#ffb04a'; c.fillRect(bx, Y(m), bw, by + bh - Y(m)); c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 1.5; c.strokeRect(bx, by, bw, bh);
+    c.strokeStyle = '#5fe08a'; c.lineWidth = 3; c.setLineDash([7, 5]); c.beginPath(); c.moveTo(bx - 14, Y(65)); c.lineTo(bx + bw + 14, Y(65)); c.stroke(); c.setLineDash([]); c.restore(); G.taken(bx - 60, by - 30, bw + 120, bh + 70);
+    if (G.lab) {
+      for (const v of [40, 80, 100]) G.text(bx - 10, Y(v), String(v), {fs: 13, col: '#9fb0be', al: 'right', raw: 1}); G.text(bx - 18, Y(65), '65', {fs: 15, col: '#5fe08a', w: 800, al: 'right', raw: 1});
+      G.text(bx + bw / 2, by - 16, 'MAP mmHg', {fs: 14, col: '#e6eef4', w: 700, raw: 1}); if (p.map0 || p.map1) G.text(bx + bw / 2, Y(m) - 12, String(Math.round(m)), {fs: 16, col: '#fff', w: 800, raw: 1}); G.text(bx + bw / 2, by + bh + 16, m >= 65 ? 'at goal' : 'below goal', {fs: 14, col: m >= 65 ? '#5fe08a' : '#ffb04a', w: 800, raw: 1});
+      G.text(xa, y - R * 1.2 - 34, 'Before', {fs: 19, col: '#ffb04a', w: 800}); G.text(xa, y + R * 1.2 + 26, 'Slack muscle, wide opening', {fs: 15, col: '#e6eef4'}); G.text(xa, y + R * 1.2 + 48, 'blood runs off, pressure stays low', {fs: 14, col: '#9fb0be'});
+      G.text(xb, y - R * 1.2 - 34, 'With ' + drug.toLowerCase(), {fs: 19, col: '#5fe08a', w: 800}); G.text(xb, y + R * 1.2 + 26, 'Muscle ring tightens, opening narrows', {fs: 15, col: '#e6eef4'}); G.text(xb, y + R * 1.2 + 48, 'more resistance, so arterial pressure rises', {fs: 14, col: '#9fb0be'});
+      G.label(xb + Math.cos(-.9) * (R + 6), y + Math.sin(-.9) * (R + 6), drug + ' on ' + rec + ' receptors', 742, 96, {}); G.label(xb + R * .78, y + R * .3, 'Muscle cells squeeze', 770, 520, {}); }
+    G.title(p.title || drug + ': ' + rec + ' receptors squeeze the arterioles, resistance and blood pressure rise');
   };
   // loop diuretic in the nephron: water follows the salt into the urine
   A.tx_diuretic = (G, p) => {
