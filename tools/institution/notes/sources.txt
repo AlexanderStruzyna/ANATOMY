@@ -635,3 +635,20 @@ purk03 | Bänsch, catheter ablation of electrical storm after a heart attack (Ci
 tnt20 | Fitzgerald, upper limit of troponin T in healthy US adults (Clin Chim Acta 2020) | https://pubmed.ncbi.nlm.nih.gov/32001233/
 esmlab25 | Esmolol injection, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=60b10020-f802-4fef-a487-0f11eca246c5
 lislab25 | Lisinopril tablets (Zestril), US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8
+qticu12 | Pickham, long QT intervals in critical care units, QTIP study (Crit Care Med 2012) | https://pubmed.ncbi.nlm.nih.gov/22001585/
+qtscore13 | Tisdale, risk score for a long QT interval in the hospital (Circ Cardiovasc Qual Outcomes 2013), 1,200 people | https://pubmed.ncbi.nlm.nih.gov/23716032/
+womentdp93 | Makkar, women and torsades de pointes under heart medicines (JAMA 1993), 332 cases | https://pubmed.ncbi.nlm.nih.gov/8230644/
+azi12 | Ray, azithromycin and death from heart causes (N Engl J Med 2012) | https://pubmed.ncbi.nlm.nih.gov/22591294/
+halotdp10 | Meyer-Massetti, haloperidol into a vein and torsades de pointes (J Hosp Med 2010), 70 cases | https://pubmed.ncbi.nlm.nih.gov/20394022/
+mind18 | Girard, haloperidol and ziprasidone for delirium in critical illness, MIND-USA (N Engl J Med 2018), 566 people | https://pubmed.ncbi.nlm.nih.gov/30346242/
+help99 | Inouye, a program to prevent delirium in older hospital patients (N Engl J Med 1999), 852 people | https://pubmed.ncbi.nlm.nih.gov/10053175/
+kikr96 | Yang and Roden, potassium outside the cell and drug block of IKr (Circulation 1996) | https://pubmed.ncbi.nlm.nih.gov/8565156/
+kqt97 | Choy, potassium into a vein normalizes an acquired long QT interval (Circulation 1997) | https://pubmed.ncbi.nlm.nih.gov/9337183/
+cap19 | US guideline on community-acquired pneumonia in adults, ATS and IDSA 2019 | https://pubmed.ncbi.nlm.nih.gov/31573350/
+citlab26 | Citalopram tablets, US label (Aurobindo), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2632b547-2e13-447f-ac85-c774e437d6a8
+hallab26 | Haloperidol injection, US label (Fresenius Kabi), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b1ad2abd-a9d6-44e3-957b-36a73260f4f5
+ondlab26 | Ondansetron injection, US label (Hospira), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6a11f61b-2318-4382-2b91-4366e4bb53fa
+azilab26 | Azithromycin tablets, US label (Bionpharma), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=859bb02c-a4bc-46fa-9fc9-def1219b5dfb
+levlab26 | Levofloxacin injection, US label (Baxter), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70c87464-1806-480a-8ebd-3f02987ff436
+furlab26 | Furosemide injection, US label (Hospira), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=39fd32f2-6bb7-4a65-d298-e48d26bc80c7
+isolab26 | Isoproterenol injection, US label (Amphastar), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=86b2455a-0489-405e-bd0b-9f79d3c5350d
