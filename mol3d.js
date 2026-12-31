@@ -326,7 +326,7 @@ function tick() {
   for (const c of document.querySelectorAll('#cvpan .ctl, #cwpan .ctl')) {
     let b = c.querySelector('.m3b'); if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'm3b'; c.insertBefore(b, c.querySelector('.nx')); }
     const p = c.closest('#cvpan,#cwpan'); if (!p || !p.getClientRects().length) { b.style.display = 'none'; continue; }
-    const s = related(p); b.style.display = s ? '' : 'none';
+    const s = p.id === 'cwpan' && /^dev:/.test((window.CaseWalk && window.CaseWalk.cur || {}).id || '') ? null : related(p);   /* device walks: a molecule guessed from the words only misleads */ b.style.display = s ? '' : 'none';
     if (s && b.dataset.id !== s.id) { b.dataset.id = s.id; b.textContent = '🧬 3D: ' + short(s); b.title = 'See this in 3D from the real structure: ' + s.title; b.onclick = () => open(b.dataset.id); }
   }
 }
