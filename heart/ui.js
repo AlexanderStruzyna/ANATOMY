@@ -842,7 +842,7 @@ function callFrame() {
   const right = wp && wp.left > cr.left + W * 0.4 && wp.top < cr.bottom ? Math.min(W, wp.left - cr.left) : W, cap = $('#w3cap'), top = cap && !cap.hidden ? cap.offsetTop + cap.offsetHeight + 8 : 50, busy = [];
   const it = calls.map(c => { let q = c.p; if (S.cut.on) { const d = S.cut.n.dot(q) + S.cut.d; q = q.clone().addScaledVector(S.cut.n, Math.max(0, 0.1 - d)); } return Object.assign(c, {s:project(q)}); }).sort((a, b) => a.s.y - b.s.y);
   for (const c of it) { const {s, e, ln} = c; if (s.behind || s.x < 4 || s.x > right - 4 || s.y < 4 || s.y > H - 4) { e.style.display = 'none'; continue; }
-    e.style.display = ''; const w = c.w || (c.w = e.offsetWidth), h = c.h || (c.h = e.offsetHeight), side = c.side ?? (c.side = s.x < right / 2 ? -1 : 1);
+    e.style.display = ''; const w = c.w || (c.w = e.offsetWidth), h = c.h || (c.h = e.offsetHeight), side = c.side = c.side && Math.abs(s.x - right / 2) < right * .05 ? c.side : s.x < right / 2 ? -1 : 1;   // chosen anew while the camera flies in, steady once it stands near the middle
     const reach = Math.min(H * 0.3, 190); let x = side < 0 ? s.x - reach - w : s.x + reach, y = s.y - 46; x = Math.max(8, Math.min(right - w - 8, x)); y = Math.max(top, Math.min(H - h - 60, y));
     let up = false; for (let k = 0; k < 14 && busy.some(b => x < b.x + b.w + 6 && x + w + 6 > b.x && y < b.y + b.h + 6 && y + h + 6 > b.y); k++) { if (!up && y + 2 * h + 8 > H - 56) up = true; y += up ? -(h + 8) : h + 8; } busy.push({x, y, w, h});
     e.style.transform = `translate(${x}px,${y}px)`; const x0 = s.x < x ? 0 : s.x > x + w ? w : Math.max(6, Math.min(w - 6, s.x - x)), y0 = s.y > y + h ? h : s.y < y ? 0 : h / 2, dx = s.x - x - x0, dy = s.y - y - y0;

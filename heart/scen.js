@@ -635,7 +635,7 @@ export const SCEN = [
  tx:[{label:'Synchronized cardioversion, then ICD', set:{rhythm:'nsr', hr:76, dev:['icd'], vit:{hr:76, sbp:108, dbp:66, ci:2.4, svo2:64}}, note:'Sinus rhythm restored; the ICD guards against the next VT.'}]},
 
 {id:'arvc', g:'Arrhythmias', title:'Arrhythmogenic right ventricular cardiomyopathy (ARVC)', rhythm:'vt', hr:182,
- vit:V({hr:182, sbp:96, dbp:62, spo2:97, ci:2.1}), lead:'V1', mods:{invTV:true}, vis:{dil:[0.1, 0.35, 0, 0]}, view:'4ch', show:{cond:true},
+ vit:V({hr:182, sbp:96, dbp:62, spo2:97, ci:2.1}), lead:'V1', mods:{invTV:true, rvlow:true}, vis:{dil:[0.1, 0.35, 0, 0]}, view:'4ch', show:{cond:true},
  sum:'A 22-year-old runner has palpitations and near-syncope during a race. Desmosome gene mutations let RV muscle be replaced by fat and fibrous tissue, which drives VT from the right ventricle.',
  find:['VT with LBBB morphology (from the RV), often with a superior axis', 'Baseline ECG: T wave inversion V1 to V3, epsilon waves (small notch after the QRS in V1 to V3)', 'Dilated, poorly moving RV with aneurysms on MRI'],
  mgmt:['Cardioversion or amiodarone for VT', 'ICD for patients who have had VT, syncope or high risk', 'Stop competitive and high-intensity endurance exercise (it speeds disease progression); beta-blocker; screen first-degree relatives'],
