@@ -43,7 +43,9 @@ function group(k) {
 }
 
 // ---------------------------------------------------------------- the view
-let R = null, scene, cam, ctl, body, FX, lay, bar, host, keyL;
+let R = null, scene, cam, ctl, body, FX, lay, bar, host, keyL, home;
+// on phones the player pins only the inner canvas box (#cv) in the Whole patient page: go along with it
+function seat() { const v = document.documentElement.classList.contains('cwsplit') && home.querySelector('#cv'), w = v && v !== home && getComputedStyle(v).position === 'fixed' ? v : home; if (host.parentElement !== w) w.appendChild(host); }
 const st = {on: false, demo: false, act: null, t0: 0, cam: null, free: false, f: null, seg: null, fx: [], tok: 0};
 const css = `#s3b{position:absolute;inset:0;z-index:30;background:#0b0e12;display:none;overflow:hidden;font-family:"Source Sans 3",system-ui,sans-serif;border-radius:inherit}#s3b canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#s3b .lay{position:absolute;inset:0;pointer-events:none}#s3b svg{position:absolute;inset:0;width:100%;height:100%}
 #s3b .s3l{position:absolute;left:0;top:0;max-width:190px;background:rgba(8,14,20,.88);border:1px solid #35566a;border-radius:8px;padding:4px 8px;color:#dfe9f1;font-size:13px;line-height:1.25;opacity:0;transition:opacity .45s;box-sizing:border-box}#s3b .s3l b{display:block;color:#fff;font-size:13.5px}#s3b .s3l.key{border-color:#ff8a5a}#s3b .s3l.key b{color:#ffc2a3}#s3b .s3l.good{border-color:#4fbf86}#s3b .s3l.good b{color:#a9f0c8}
@@ -54,7 +56,7 @@ const phone = () => innerWidth <= 600;
 function studio() { const s = new THREE.Scene(); s.background = new THREE.Color('#4a565e'); for (const [x, y, z, w, h, i] of [[0, 3, 9, 4, 4, 9], [6, 6, 5, 2.4, 2.4, 6], [-7, 3, 4, 3, 1.4, 4], [0, -8, 3, 9, 2, 1.2], [8, -3, -4, 3, 6, 1.4], [-8, -2, -4, 3, 6, 1.1]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color: new THREE.Color(i, i * .97, i * .92), side: THREE.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); } return s; }
 function init() {
   const X = window.__X3D, at = X ? X.renderer.domElement.parentElement : document.querySelector('#stage') || document.querySelector('.stage'); if (getComputedStyle(at).position === 'static') at.style.position = 'relative';
-  const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); host = document.createElement('div'); host.id = 's3b'; at.appendChild(host);
+  const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); host = document.createElement('div'); host.id = 's3b'; at.appendChild(host); home = at;
   R = new THREE.WebGLRenderer({antialias: true, powerPreference: 'high-performance'}); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.1; R.localClippingEnabled = true; host.appendChild(R.domElement);
   host.insertAdjacentHTML('beforeend', '<div class="lay"><svg aria-hidden="true"></svg><div class="bx"></div><div class="br" role="status" aria-live="off"><span class="sy"></span><span class="nums" style="display:contents"></span><button type="button" class="rp">↻ Replay</button></div></div><div class="ld" hidden>Loading the 3D patient…</div>');
   lay = host.querySelector('.lay'); bar = host.querySelector('.br'); bar.querySelector('.rp').onclick = () => window.CaseWalk.replay();
@@ -125,7 +127,7 @@ async function demo(a) {
 }
 function stop() { st.tok++; if (!host) return; st.on = false; st.demo = false; st.act = null; st.seen = false; clearFx(); host.style.display = 'none'; pause(false); document.body.classList.remove('s3bon'); cancelAnimationFrame(raf); raf = 0; }
 let raf = 0, pv = 0;
-function loop() { if (raf) return; pv = performance.now(); const fr = () => { raf = 0; if (!st.on) return; raf = requestAnimationFrame(fr); const now = performance.now(), dt = Math.min(.25, (now - pv) / 1000); pv = now; if (document.hidden || !host.offsetParent) return; const a = st.act, lt = (now - st.t0) / 1000; let t = 0, say = ''; for (const s of a.segs) { say = s.say; t += s.d; if (lt < t) break; }
+function loop() { if (raf) return; pv = performance.now(); const fr = () => { raf = 0; if (!st.on) return; raf = requestAnimationFrame(fr); const now = performance.now(), dt = Math.min(.25, (now - pv) / 1000); pv = now; seat(); if (document.hidden || !host.offsetParent) return; const a = st.act, lt = (now - st.t0) / 1000; let t = 0, say = ''; for (const s of a.segs) { say = s.say; t += s.d; if (lt < t) break; }
   try { TG.uTime.value = now / 1000; const b = a.mass ? a.mass(lt) || {} : {}; api.state = b; flesh(b, lt); fade(dt); for (const f of st.fx) f(lt, dt); camTick(dt); cam.updateMatrixWorld(); strip(a, say, lt); drawLabels(a, lt, dt); R.render(scene, cam); } catch (e) { if (window.__s3dbg) window.__s3dbg.push(String(e && e.stack || e).slice(0, 300)); else console.warn('stage3d', e); } }; raf = requestAnimationFrame(fr); }
 
 function lumpGeo(r, sd) { const g = new THREE.IcosahedronGeometry(r, 5), a = g.attributes.position, p = v3(0, 0, 0), N = []; for (let i = 0; i < a.count; i++) { p.fromBufferAttribute(a, i); const n = p.clone().normalize(), k = 1 + .14 * Math.sin(n.x * 5 + sd) * Math.cos(n.y * 6 + sd) + .07 * Math.sin(n.z * 13 + n.x * 9); a.setXYZ(i, p.x * k, p.y * k, p.z * k); N.push(n.x, n.y, n.z); } g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); return g; }
