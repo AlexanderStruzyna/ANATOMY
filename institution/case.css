@@ -69,8 +69,8 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
   .redo,.redo.tight{font-size:0;padding:0;width:34px;flex:none}.redo::before{content:'\21BB';font-size:18px;line-height:1}
   /* nine chapters fit on the narrowest phone: the numbers share what the open chapter leaves, so the page never slides sideways */
   nav.guide #stages li{flex:0 4 32px;min-width:26px}nav.guide #stages li:has([aria-current]){flex:0 1 auto;min-width:0}nav.guide #stages button:not([aria-current]){width:100%;padding:0;justify-content:center}
-  /* a long chapter name ends in "…" instead of pushing the page sideways, and the other numbers stay wide enough to read */
-  nav.guide #stages [aria-current]{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;line-height:36px}nav.guide #stages [aria-current] span{display:inline-grid;vertical-align:baseline;margin-right:8px;line-height:1}nav.guide #stages button:not([aria-current]) span{width:min(22px,100%);height:auto;aspect-ratio:1}
+  /* a long chapter name takes two lines instead of being cut off or pushing the page sideways, and the other numbers stay wide enough to read */
+  nav.guide #stages [aria-current]{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:7px;max-width:100%;overflow:hidden;white-space:normal;text-align:left;text-wrap:balance;font-size:13.5px;line-height:1.15;padding:2px 8px}nav.guide #stages [aria-current] span{line-height:1}nav.guide #stages button:not([aria-current]) span{width:min(22px,100%);height:auto;aspect-ratio:1}
 }
 @media (prefers-reduced-motion:reduce){#bar i{transition:none}}
 
@@ -109,7 +109,7 @@ body.list h1{font-size:30px;line-height:1.2;margin:14px 0 6px}.lead{color:#c6d0d
 .hint{padding:10px 14px;border-left:3px solid #c98a00;background:#fdf8ea}.acts{display:flex;flex-wrap:wrap;gap:8px}#card .acts .view{color:#14181c;border-color:#8d99a2;background:#fff}#card .acts .view:hover{background:#eff7f9}
 .guided .live{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.guided .live div{padding:7px 10px}.guided .live dd{font-size:19px}.live .bad{color:#a3470f}
 @media(max-width:860px){.bench #card{padding-top:12px;gap:10px}.bench #card .words,.bench #card>.count,.bench #card .tasks li:not(.now){display:none}.bench #card h1{font-size:17px}.bench main{grid-template-rows:62dvh minmax(0,1fr)}.bench.dials main{grid-template-rows:50dvh minmax(0,1fr)}.bench #views{display:none}#card .tasks li{padding:7px 10px}.guided .live dt{font-size:12.5px}.guided .live dd{font-size:16px}}
-#card :is(p, li, td, .note, .num, .err, .sum) a:not(.go, .quiet) { color: #0b6b82; }
+#card :is(p, li, td, th, .note, .num, .err, .sum) a:not(.go, .quiet) { color: #0b6b82; }
 
 #card .tasks li{scroll-margin:16px 0 104px}#card .tasks li>:is(.got,.hint,.acts,.opts){grid-column:2;margin-top:8px;font-weight:400;color:#14181c}#card .tasks .got{margin-top:4px;color:#2c353c;line-height:1.5}#card .tasks li>[hidden]{display:none}#card .tasks .opts{display:grid;gap:7px}#card .tasks .opts[hidden]{display:none}#card .tasks .opt{padding:9px 12px;min-height:44px}.said:empty{display:none}
 @media(max-width:860px){#card .tasks li>:is(.got,.hint,.acts,.opts){grid-column:1/3}.bench #card .pline{display:none}.bench #card>*{order:3}.bench #card>h1{order:0;font-size:15px;color:#4d5861}.bench #card>.tasks{order:1}.bench #card>.said{order:2}.bench #card>.ends:last-child{order:9}.bench #card .tasks li.ok:has(+.now){display:grid}.bench #card:has(.tasks .ok)>h1{display:none}}
