@@ -573,3 +573,42 @@ amiolab25 | Amiodarone injection, US label (Fresenius Kabi), 2025 | https://dail
 kcllab26 | Potassium chloride injection, premixed bags, US label (Baxter), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=092ddee4-572d-4771-8d95-880cea01097e
 maglab26 | Magnesium sulfate injection 50%, US label (Henry Schein), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5176ed24-015e-43fe-9eb4-85098debf5f1
 magbag26 | Magnesium sulfate in water, premixed bags, US label (Baxter), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ea05b8f9-6e11-45c3-824a-4a78818019df
+byst15 | Hasselqvist-Ax, chest compressions before the ambulance arrives, Sweden (N Engl J Med 2015) | https://pubmed.ncbi.nlm.nih.gov/26061835/
+aed10 | Weisfeldt, shock devices used before the ambulance arrives (J Am Coll Cardiol 2010) | https://pubmed.ncbi.nlm.nih.gov/20394876/
+gym13 | Page, cardiac arrest at exercise facilities (J Am Coll Cardiol 2013) | https://pubmed.ncbi.nlm.nih.gov/23933539/
+gasp08 | Bobrow, gasping during cardiac arrest (Circulation 2008) | https://pubmed.ncbi.nlm.nih.gov/19029463/
+syncope88 | Aminoff, brain waves during induced ventricular arrhythmias (Ann Intern Med 1988) | https://pubmed.ncbi.nlm.nih.gov/3369769/
+model93 | Larsen, survival after cardiac arrest by the minutes to each step (Ann Emerg Med 1993) | https://pubmed.ncbi.nlm.nih.gov/8214853/
+casino00 | Valenzuela, shocks by security officers in casinos (N Engl J Med 2000) | https://pubmed.ncbi.nlm.nih.gov/11071670/
+japan10 | Kitamura, public shock devices in Japan (N Engl J Med 2010) | https://pubmed.ncbi.nlm.nih.gov/20237345/
+cpp90 | Paradis, coronary perfusion pressure during resuscitation (JAMA 1990) | https://pubmed.ncbi.nlm.nih.gov/2386557/
+etco15 | Sheak, end-tidal carbon dioxide and the quality of compressions (Resuscitation 2015) | https://pubmed.ncbi.nlm.nih.gov/25643651/
+etco97 | Levine, end-tidal carbon dioxide and outcome of cardiac arrest (N Engl J Med 1997) | https://pubmed.ncbi.nlm.nih.gov/9233867/
+vengas86 | Weil, venous and arterial blood gases during resuscitation (N Engl J Med 1986) | https://pubmed.ncbi.nlm.nih.gov/3088448/
+exert00 | Albert, sudden death during vigorous exertion (N Engl J Med 2000) | https://pubmed.ncbi.nlm.nih.gov/11070099/
+ischvf07 | Luqman, heart muscle without blood and ventricular fibrillation, review (Int J Cardiol 2007) | https://pubmed.ncbi.nlm.nih.gov/17166606/
+vfstemi15 | Jabbari, ventricular fibrillation before the artery is opened, Denmark (J Am Heart Assoc 2015) | https://pubmed.ncbi.nlm.nih.gov/25559012/
+vfamp85 | Weaver, height of the fibrillation waves and outcome (Ann Intern Med 1985) | https://pubmed.ncbi.nlm.nih.gov/3966746/
+refib08 | Koster, ventricular fibrillation that returns after a shock (Resuscitation 2008) | https://pubmed.ncbi.nlm.nih.gov/18556106/
+rate15 | Idris, chest compression rates and survival (Crit Care Med 2015) | https://pubmed.ncbi.nlm.nih.gov/25565457/
+depth14 | Stiell, the best depth of chest compressions (Circulation 2014) | https://pubmed.ncbi.nlm.nih.gov/25252721/
+ccf09 | Christenson, chest compression fraction and survival (Circulation 2009) | https://pubmed.ncbi.nlm.nih.gov/19752324/
+hypervent04 | Aufderheide, too many breaths during resuscitation (Circulation 2004) | https://pubmed.ncbi.nlm.nih.gov/15066941/
+pause11 | Cheskes, pauses around the shock and survival (Circulation 2011) | https://pubmed.ncbi.nlm.nih.gov/21690495/
+shockfail06 | Edelson, compression depth, pauses and the success of a shock (Resuscitation 2006) | https://pubmed.ncbi.nlm.nih.gov/16982127/
+epi18 | Perkins, PARAMEDIC2 trial of epinephrine in cardiac arrest (N Engl J Med 2018) | https://pubmed.ncbi.nlm.nih.gov/30021076/
+alps16 | Kudenchuk, amiodarone, lidocaine or placebo in cardiac arrest (N Engl J Med 2016) | https://pubmed.ncbi.nlm.nih.gov/27043165/
+dosevf22 | Cheskes, DOSE VF trial of shock strategies (N Engl J Med 2022) | https://pubmed.ncbi.nlm.nih.gov/36342151/
+arrest20 | Yannopoulos, ARREST trial of early ECMO for fibrillation that resists shocks (Lancet 2020) | https://pubmed.ncbi.nlm.nih.gov/33197396/
+ercpost21 | European Resuscitation Council and ESICM guidelines 2021, care after resuscitation | https://pubmed.ncbi.nlm.nih.gov/33765189/
+ecgrosc21 | Baldi, timing of the EKG after the pulse returns (JAMA Netw Open 2021) | https://pubmed.ncbi.nlm.nih.gov/33427885/
+angio97 | Spaulding, immediate angiography in survivors of cardiac arrest (N Engl J Med 1997) | https://pubmed.ncbi.nlm.nih.gov/9171064/
+coact19 | Lemkes, COACT trial of angiography after arrest without ST elevation (N Engl J Med 2019) | https://pubmed.ncbi.nlm.nih.gov/30883057/
+tomahawk21 | Desch, TOMAHAWK trial of angiography after arrest without ST elevation (N Engl J Med 2021) | https://pubmed.ncbi.nlm.nih.gov/34459570/
+boxbp22 | Kjaergaard, BOX trial of blood pressure targets after cardiac arrest (N Engl J Med 2022) | https://pubmed.ncbi.nlm.nih.gov/36027564/
+boxox22 | Schmidt, BOX trial of oxygen targets after cardiac arrest (N Engl J Med 2022) | https://pubmed.ncbi.nlm.nih.gov/36027567/
+ttm21 | Dankiewicz, TTM2 trial of cooling against normal temperature (N Engl J Med 2021) | https://pubmed.ncbi.nlm.nih.gov/34133859/
+earlyvf14 | Bougouin, sudden death after fibrillation in the first phase of a heart attack (Eur Heart J 2014) | https://pubmed.ncbi.nlm.nih.gov/24258072/
+survive20 | American Heart Association statement on life after cardiac arrest, 2020 | https://pubmed.ncbi.nlm.nih.gov/32078390/
+postca25 | 2025 AHA guidelines, care after cardiac arrest | https://pubmed.ncbi.nlm.nih.gov/41122894/
+arrestalg25 | American Heart Association, algorithm for adult cardiac arrest, 2025 | https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-250527.pdf?sc_lang=en
