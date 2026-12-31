@@ -46,6 +46,8 @@
     evar: ['vkit vgraft', 'Filters, stents and grafts', '🩹', 'Stent graft in the belly aorta (EVAR)', 'A cloth tube with a metal frame that lines a widened main artery'],
     tevar: ['vkit vtevar', 'Filters, stents and grafts', '🌉', 'Stent graft in the chest aorta (TEVAR)', 'Covers a tear in the main artery without opening the chest'],
     reboa: ['vkit vgraft vreboa', 'Filters, stents and grafts', '🎈', 'Balloon in the main artery (REBOA)', 'Stops deadly bleeding from inside for some minutes'],
+    legst: ['vkit vgraft vlegst', 'Filters, stents and grafts', '🦵', 'Stent in the thigh artery', 'Holds the narrow leg artery open'],
+    carst: ['vkit vcarot', 'Filters, stents and grafts', '🧠', 'Stent in the neck artery (carotid)', 'Keeps the main artery to the brain open'],
     cvc: ['lines', 'Lines into blood vessels', '💉', 'Neck central line', 'Through the large neck vein to just above the heart']
   };
   const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
