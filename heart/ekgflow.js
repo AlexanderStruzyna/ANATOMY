@@ -4,7 +4,7 @@
 //
 // A pass of a line: {a: time it enters at the end toward the atria, b: time it enters at the other end, d: seconds for the way,
 // stop: the share of the way after which it dies out, apd: seconds the line then stays asleep}. A pass of muscle: {t, w: seconds, map: name}.
-import {EXTRA} from './rhythm.js?v=903';
+import {EXTRA} from './rhythm.js?v=931';
 
 const HV = 0.045, FROM = {1:'ra', 2:'la', 3:'hira', 4:'vein'};   // from the bundle of His to the first muscle of the ventricles: 45 thousandths of a second
 /** Where the wave of a beat with a P wave starts: sa = the sinus node, or a spot in the atria. */

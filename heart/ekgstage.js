@@ -1,12 +1,12 @@
 // The cut-open heart of the EKG section: the real model with the electrical map on its muscle (ekgmap.js) and the wiring on its
 // inner surface (ekgwire.js), at the moment that the strip shows (ekgflow.js), seen from one of a few fixed places, with names
 // beside the heart and thin lines to the places they mean.
-import {THREE, S, U, get, project, setCut, applyVis, flyTo, stopFly, flying} from './core.js?v=903';
-import * as EM from './ekgmap.js?v=903';
-import * as EW from './ekgwire.js?v=903';
-import {passes, lastTwo} from './ekgflow.js?v=903';
-import * as SN from './ekgnode.js?v=903';
-import * as FLOW from './flow.js?v=903';
+import {THREE, S, U, get, project, setCut, applyVis, flyTo, stopFly, flying} from './core.js?v=931';
+import * as EM from './ekgmap.js?v=931';
+import * as EW from './ekgwire.js?v=931';
+import {passes, lastTwo} from './ekgflow.js?v=931';
+import * as SN from './ekgnode.js?v=931';
+import * as FLOW from './flow.js?v=931';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), un = v => v.clone().normalize(), L = k => V(...S.lmk[k]), sn = () => un(U.sn.value), AVN = V(-1.27, -0.69, -0.83);
 const plane = (a, b, c, up) => { const n = new THREE.Vector3().crossVectors(b.clone().sub(a), c.clone().sub(a)).normalize(); return n.dot(up) > 0 ? n.negate() : n; };

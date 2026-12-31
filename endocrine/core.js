@@ -5,15 +5,15 @@
 import {closer} from '../fitview.js?v=1';
 import {smooth} from '../lump.js?v=1';
 import * as THREE from './three.module.min.js';
-import * as H3 from '../heart3d.js?v=4';
+import * as H3 from '../heart3d.js?v=5';
 import * as VK from '../vesselkit.js?v=2';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=928';
-import {thyroid} from './thyroid3d.js?v=928';
+import {OrbitControls} from './OrbitControls.js?v=931';
+import {thyroid} from './thyroid3d.js?v=931';
 export {THREE};
 
 export const S = {parts:[], byId:{}, glands:{}, lines:{}, anchors:{}, layer:{}, listeners:{}, see:2, sex:'m', t:0, flows:[], labelsOn:true, focus:false, state:{}};
@@ -121,7 +121,7 @@ const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', eye:'bone', muscle:'mus
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=928').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=931').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -161,13 +161,13 @@ export async function load(onProgress) {
   const [meta, vkt] = await Promise.all([fetch('meta.json?v=4').then(r => r.json()), VK.tree('../vascular/')]); VKT = vkt;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=928')).unpackMesh('endo.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=931')).unpackMesh('endo.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('endo.bin?v=4'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
     if (!res) {   // the same pack as text, for hosts that cannot serve .mpk or .bin files
       onProgress(0.2); const b64 = (await import('./endobin.js?v=4')).default; onProgress(0.6);
-      buf = await (await import('./meshpack.js?v=928')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+      buf = await (await import('./meshpack.js?v=931')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
       if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
     }
     const total = res && +res.headers.get('content-length') || 3720000;
@@ -537,11 +537,25 @@ function solid0(p, keep, ghost) {
 const OUTMAT = {};
 function outMat(col) {
   if (OUTMAT[col]) return OUTMAT[col];
-  const m = new THREE.MeshBasicMaterial({color:col, side:THREE.BackSide, transparent:true, opacity:0.9, depthWrite:false});
+  // the shell only shows outside the part's own pixels (stencil bit 7, marked by OUTMASK just before): a shell pushed out along the normals of a
+  // lumpy part (the pancreas) crosses its own surface in the crevices and showed there as cyan speckles (2026-12-31). Bit 7 is shared with selglow.js, which clears it before its own pass.
+  const m = new THREE.MeshBasicMaterial({color:col, side:THREE.BackSide, transparent:true, opacity:0.9, depthWrite:false,
+    stencilWrite:true, stencilRef:0, stencilFunc:THREE.EqualStencilFunc, stencilFuncMask:0x80, stencilWriteMask:0});
   m.onBeforeCompile = sh => { sh.uniforms.uW = OW; sh.vertexShader = 'uniform float uW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += normalize(normal) * uW;'); };
   m.customProgramCacheKey = () => 'outline'; return OUTMAT[col] = m;
 }
 const OW = {value:0.1}, OUTS = [];
+const OUTMASK = new THREE.MeshBasicMaterial({colorWrite:false, depthWrite:false, depthTest:false, transparent:true, side:THREE.DoubleSide,
+  stencilWrite:true, stencilRef:0x80, stencilFunc:THREE.AlwaysStencilFunc, stencilZPass:THREE.ReplaceStencilOp, stencilFail:THREE.ReplaceStencilOp, stencilZFail:THREE.ReplaceStencilOp, stencilWriteMask:0x80, stencilFuncMask:0xff});
+let OUTCLR = null;   // full-screen pass that clears bit 7 again after the shells, so the cut-face counts and selglow.js find it clean
+function outClear() {
+  if (OUTCLR) return OUTCLR;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
+  const m = new THREE.ShaderMaterial({vertexShader:'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader:'void main(){ gl_FragColor = vec4(0.0); }',
+    transparent:true, depthTest:false, depthWrite:false, colorWrite:false, stencilWrite:true, stencilRef:0, stencilFunc:THREE.AlwaysStencilFunc,
+    stencilZPass:THREE.ReplaceStencilOp, stencilFail:THREE.ReplaceStencilOp, stencilZFail:THREE.ReplaceStencilOp, stencilWriteMask:0x80, stencilFuncMask:0xff});
+  OUTCLR = new THREE.Mesh(g, m); OUTCLR.frustumCulled = false; OUTCLR.renderOrder = 3; OUTCLR.raycast = () => {}; return OUTCLR;
+}
 export function outline(items) {
   for (const o of OUTS) o.parent?.remove(o); OUTS.length = 0;
   for (const it of items) {
@@ -549,9 +563,11 @@ export function outline(items) {
     if (!mesh?.geometry) continue;
     mesh.geometry.computeBoundingSphere();
     const r = mesh.geometry.boundingSphere.radius, sc = mesh.scale.x || 1, w = clamp(r * 0.07, 0.035, 0.32) / sc;
+    const mk = new THREE.Mesh(mesh.geometry, OUTMASK); mk.renderOrder = 1; mk.raycast = () => {}; mesh.add(mk); OUTS.push(mk);   // marks the part's own pixels
     const o = new THREE.Mesh(mesh.geometry, outMat(col)); o.onBeforeRender = () => { OW.value = w * (1 + 0.3 * Math.sin(S.t * 4)); };
     o.renderOrder = 2; o.raycast = () => {}; mesh.add(o); OUTS.push(o);
   }
+  if (OUTS.length) { scene.add(outClear()); OUTS.push(OUTCLR); }
 }
 export const extrasOf = () => extras;
 export function setSex(s) { S.sex = s; applyLayers(); emit('sex', s); }

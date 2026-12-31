@@ -2,7 +2,7 @@
 // clots, stents, and anatomical labels. Paths are placed from landmarks measured on the BodyParts3D meshes.
 import {names} from '../names.js?v=2';
 import {smooth} from '../lump.js?v=1';
-import {THREE, S, U, addPart, get, project} from './core.js?v=903';
+import {THREE, S, U, addPart, get, project} from './core.js?v=931';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => V(...S.lmk[k]);
