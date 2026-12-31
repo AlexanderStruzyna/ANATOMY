@@ -37,6 +37,7 @@
     pads: ['pace pads', 'Pacing and shocks', '🔆', 'Shock and pacing pads', 'Two sticky pads that send current through the chest'],
     lvad: ['ecmo lvad', 'Machines for heart and lungs', '🔋', 'LVAD (long-term heart pump)', 'Sewn to the tip of the heart, worn at home for months or years'],
     cpb: ['ecmo cpb', 'Machines for heart and lungs', '🫀', 'Heart-lung machine', 'Carries the body while the heart is stopped and opened'],
+    tavr: ['ecmo pumps tavr', 'Machines for heart and lungs', '🔩', 'New aortic valve through the groin (TAVR)', 'A folded valve travels up the aorta and opens inside the old one'],
     cvc: ['lines', 'Lines into blood vessels', '💉', 'Neck central line', 'Through the large neck vein to just above the heart']
   };
   const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
