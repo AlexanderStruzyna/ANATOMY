@@ -456,6 +456,11 @@ After `inside.py`, run `python3 tools/brain/clean.py` (4 s, in place): it fills 
 lenticulostriate vessels and the iron-dark voxels of the putamen and pallidum showed on the faces as a cluster of dark holes with pale rims), leaving every
 sulcus alone (its sheet of fluid reaches the outside), and paints the outside up to 8 mm from the brain with the nearest gray matter (the nearest solid
 tissue around the brainstem), so that where the model's surface bulges past the fitted scan the face shows cortex, not a ragged rim of dark blocks (2026-12-30).
+Run `clean.py` on the scan as `inside.py` wrote it (the git version before the first clean), never on its own output: the outside would grow by
+another 8 mm each time. The faces of the volume stay empty: `volAt()` in `cutreal.js` repeats the last voxel beyond the volume (clamped sampling)
+and now answers "outside" there, but a filled face would still paint a band of tissue running off the brain in a slice. The stroke overlay
+(the core and penumbra colors laid on a slice, `SECI` in index.html) is gated by the scan since 2026-12-31: its voxels are filled outward from the
+brain's points without a stop, and where the model bulged past the scan the amber penumbra ran off the frontal pole as a band while the step played.
 
 Painting order of the lesions (index.html `secRegister`): the swelling (`PM.ede`, "edema" in the name) is painted before every other lesion, whatever its
 size, because it encloses the clot and its face (kd 8, opaque paler brain) would otherwise cover the clot's face while the clot is still growing in an act

@@ -24,7 +24,7 @@ uniform sampler2D vol;uniform float volOn;uniform float imgK;uniform vec3 gLev;u
 /* the mass effect (DF in index.html) sampled on a 16 x 20 x 20 grid, 20 tiles of 16 x 20 side by side; 0.5 = no movement, 5 cm across the byte */
 vec3 dsp(vec3 p){vec3 q=clamp((p-vec3(-7.4,-11.6,-10.))/vec3(.98667,.93684,.98947),vec3(0.),vec3(15.,19.,18.999));float z=floor(q.z),fz=q.z-z;vec2 a=vec2(z*16.+q.x+.5,q.y+.5)/vec2(320.,20.),b=vec2((z+1.)*16.+q.x+.5,q.y+.5)/vec2(320.,20.);return (mix(texture2D(dspT,a).rgb,texture2D(dspT,b).rgb,fz)-.5)*5.;}
 /* the scan: 1 mm voxels in a tiled picture, slices from back to front; 0 = fluid, about .63 = white matter, 1 = gray matter */
-float volAt(vec3 p){vec3 q=clamp((p-vec3(-7.4,-11.6,-10.))*10.-.5,vec3(0.),vec3(146.999,176.999,186.999));float z0=floor(q.z),fz=q.z-z0,z1=min(z0+1.,186.999);
+float volAt(vec3 p){vec3 r=(p-vec3(-7.4,-11.6,-10.))*10.-.5;if(any(lessThan(r,vec3(-1.)))||any(greaterThan(r,vec3(148.,178.,188.))))return 0.; /* beyond the scan: outside, not the repeated last voxel */ vec3 q=clamp(r,vec3(0.),vec3(146.999,176.999,186.999));float z0=floor(q.z),fz=q.z-z0,z1=min(z0+1.,186.999);
  vec2 a=vec2(mod(z0,16.),floor(z0/16.))*vec2(150.,180.)+q.xy+.5,b=vec2(mod(z1,16.),floor(z1/16.))*vec2(150.,180.)+q.xy+.5;
  return mix(texture2D(vol,a/vec2(2400.,2160.)).r,texture2D(vol,b/vec2(2400.,2160.)).r,fz)*1.159;}
 float hs(vec3 p){return fb(p*3.2);}
@@ -83,7 +83,7 @@ void main(){vec3 p=vW,c=col;if(realK<.5){gl_FragColor=vec4(c*(1.-grain+grain*2.*
     if (typeof LM !== 'undefined' && LM.length && !LMOFF) for (const L of LM) sig += L.x.toFixed(1) + L.y.toFixed(1) + L.z.toFixed(1) + (+L.r).toFixed(2) + (+L.k).toFixed(2) + (L.lim == null ? '' : (+L.lim).toFixed(2)) + '|';
     if (sig !== dspSig) { dspSig = sig; dspFill(); } } let volReq = false;
   function loadVol() { if (volReq || !window.createImageBitmap || !window.fetch) return; volReq = true;
-    fetch('brainin.webp?v=2').then(r => { if (!r.ok) throw r.status; return r.blob(); }).then(b => createImageBitmap(b, {premultiplyAlpha: 'none', colorSpaceConversion: 'none'})).then(bm => {
+    fetch('brainin.webp?v=3').then(r => { if (!r.ok) throw r.status; return r.blob(); }).then(b => createImageBitmap(b, {premultiplyAlpha: 'none', colorSpaceConversion: 'none'})).then(bm => {
       const cv = document.createElement('canvas'); cv.width = VOLW; cv.height = VOLH; const cx = cv.getContext('2d', {willReadFrequently: true}); cx.drawImage(bm, 0, 0); if (bm.close) bm.close();
       const d = cx.getImageData(0, 0, VOLW, VOLH).data, a = new Uint8Array(VOLW * VOLH); for (let i = 0, j = 0; i < a.length; i++, j += 4) a[i] = d[j];
       const t = new THREE.DataTexture(a, VOLW, VOLH, THREE.LuminanceFormat, THREE.UnsignedByteType); t.magFilter = t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.flipY = false; t.needsUpdate = true;
@@ -107,6 +107,14 @@ void main(){vec3 p=vW,c=col;if(realK<.5){gl_FragColor=vec4(c*(1.-grain+grain*2.*
   (function sync(now) { nrm.value.copy(clipPlane.normal).negate(); if (SEC.on && !volReq) loadVol(); if (SEC.on && volOn.value > 0) dspCheck(now || performance.now());
     requestAnimationFrame(sync); })();
   if (typeof SECHM !== 'undefined' && SECHM.uniforms && !SECHM.uniforms.kd) { Object.assign(SECHM.uniforms, {kd: {value: 1}, realK: on, nrm, gm, wm, vol, volOn, imgK, gLev, dspT, dspOn}); SECHM.fragmentShader = FRAG; SECHM.needsUpdate = true; }
+  // The stroke colors (the core and the penumbra, painted on the brain's points) are laid on the cut as a blurred overlay
+  // (SECI, index.html seciTex). Its voxels are filled outward from the brain's points without a stop, so where the model
+  // bulges past the scan and its cut face is painted as dark fluid, the overlay ran off the brain as a band (an amber band
+  // leaving the frontal pole in an axial slice of an ACA stroke, while the step played). With the scan on the faces the
+  // overlay keeps to the scan's tissue: nothing on the outside, nothing in a ventricle.
+  if (typeof SECI !== 'undefined' && SECI.mesh && SECI.mesh.material && !SECI.mesh.material.uniforms.volOn) { const m = SECI.mesh.material; Object.assign(m.uniforms, {vol, volOn, dspT, dspOn});
+    m.vertexShader = 'varying vec2 vU;varying vec3 vW;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
+    m.fragmentShader = COMMON + 'uniform sampler2D map;varying vec2 vU;varying vec3 vW;void main(){vec4 c=texture2D(map,vU);if(c.a<0.03)discard;if(volOn>.5){vec3 ps=vW;if(dspOn>.5){ps=vW-dsp(vW);ps=vW-dsp(ps);}c.a*=smoothstep(.08,.24,volAt(ps));if(c.a<0.03)discard;}gl_FragColor=c;}'; m.needsUpdate = true; }
   // a cut exactly in the midline had no painted faces (flat pink). Move it 4 mm to the side, where gray and white matter,
   // the ventricle and the brainstem are all cut and painted.
   { const _ac = applyCut; applyCut = function () { const el = document.getElementById('cutv'); if (on.value && !(volOn.value > 0) && CUT === 'sag' && el) { const x = +el.value * 7; if (Math.abs(x) < .64) el.value = (x < 0 ? -.66 : .66) / 7; } return _ac(); }; }
