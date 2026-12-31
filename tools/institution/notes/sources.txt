@@ -792,3 +792,31 @@ bedside23 | van den Broek, body position and extra beats at night (Sleep Med 202
 palpfp26 | Greenberg, palpitations and monitoring (FP Essent 2026) | https://pubmed.ncbi.nlm.nih.gov/41838991/
 bigemrule07 | Lerma, the rule of bigeminy (J Electrocardiol 2007) | https://pubmed.ncbi.nlm.nih.gov/17069837/
 metoxl26 | Metoprolol succinate tablets, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f7730bb-74ac-488b-965a-7dcdaac9d6e4
+adenvt14 | Lerman, adenosine in two kinds of ventricular tachycardia (J Cardiovasc Electrophysiol 2014) | https://pubmed.ncbi.nlm.nih.gov/25132104/
+adenvt86 | Lerman, the messenger behind tachycardia during effort (Circulation 1986) | https://pubmed.ncbi.nlm.nih.gov/3015453/
+rvottrig00 | Marchlinski, triggers of outflow tract tachycardia in women and men (Am Heart J 2000) | https://pubmed.ncbi.nlm.nih.gov/10827381/
+rvotmut98 | Lerman, a changed gene in the spot only (J Clin Invest 1998) | https://pubmed.ncbi.nlm.nih.gov/9637720/
+rvotslv14 | Liu, heart muscle beyond the pulmonary valve (Circ Arrhythm Electrophysiol 2014) | https://pubmed.ncbi.nlm.nih.gov/24917663/
+rvotwall03 | Dixit, inner or outer wall of the outflow tract on the EKG (J Cardiovasc Electrophysiol 2003) | https://pubmed.ncbi.nlm.nih.gov/12625602/
+rvotvt26 | Khalaph, long attacks of outflow tract tachycardia (J Cardiovasc Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41821419/
+rvotmal05 | Noda, the rare dangerous form (J Am Coll Cardiol 2005) | https://pubmed.ncbi.nlm.nih.gov/16198845/
+outrev26 | Enriquez, outflow tract arrhythmias, a review (Arrhythm Electrophysiol Rev 2026) | https://pubmed.ncbi.nlm.nih.gov/42170353/
+idiovt23 | Ward, ventricular tachycardia in healthy hearts, a review (J Clin Med 2023) | https://pubmed.ncbi.nlm.nih.gov/36769578/
+idioabl24 | Jiang, ablation in 1,028 people with healthy hearts (BMJ Open 2024) | https://pubmed.ncbi.nlm.nih.gov/38382956/
+perfor11 | Tokuda, holes in the heart wall during ablation (Circ Arrhythm Electrophysiol 2011) | https://pubmed.ncbi.nlm.nih.gov/21753037/
+latetamp20 | Xu, blood around the heart 19 days after ablation (BMC Cardiovasc Disord 2020) | https://pubmed.ncbi.nlm.nih.gov/32758134/
+adenwct09 | Marill, adenosine in 197 wide fast rhythms (Crit Care Med 2009) | https://pubmed.ncbi.nlm.nih.gov/19623049/
+arvcekg17 | Novak, early beats in hidden ARVC and in healthy hearts (Europace 2017) | https://pubmed.ncbi.nlm.nih.gov/28431055/
+arvcmim22 | Molitor, ARVC and the diseases that look like it, a review (J Clin Med 2022) | https://pubmed.ncbi.nlm.nih.gov/35268321/
+arvcexer13 | James, exercise in people with an ARVC gene (J Am Coll Cardiol 2013) | https://pubmed.ncbi.nlm.nih.gov/23871885/
+mriarvc14 | Rastegar, MRI pitfalls in suspected ARVC (Radiographics 2014) | https://pubmed.ncbi.nlm.nih.gov/25310417/
+athvt19 | Hsu, ventricular arrhythmias in athletes, a review (Arrhythm Electrophysiol Rev 2019) | https://pubmed.ncbi.nlm.nih.gov/31114681/
+racearr25 | Kim, cardiac arrest in long-distance races (JAMA 2025) | https://pubmed.ncbi.nlm.nih.gov/40159341/
+halfmar26 | Oikonomou, the heart after a half marathon (J Funct Morphol Kinesiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42346740/
+halfrun20 | Yeo, heart and kidney tests after a 21 km run (Clin Cardiol 2020) | https://pubmed.ncbi.nlm.nih.gov/32881035/
+catrun94 | Urhausen, epinephrine during endurance runs (Eur J Appl Physiol 1994) | https://pubmed.ncbi.nlm.nih.gov/7957150/
+hrrec99 | Cole, how fast the pulse falls after exercise (N Engl J Med 1999) | https://pubmed.ncbi.nlm.nih.gov/10536127/
+vtpreg04 | Nakagawa, new ventricular arrhythmias in pregnancy (J Electrocardiol 2004) | https://pubmed.ncbi.nlm.nih.gov/15132369/
+adenlab26 | Adenosine injection, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d28ff4f3-baf4-4640-ae00-f0eb065417be
+metinj26 | Metoprolol tartrate injection, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05946833-9d66-4832-a0d8-b91b1ff01b8b
+verapinj26 | Verapamil injection, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1c993365-1b62-4524-e781-d307f28f63bc
