@@ -5423,3 +5423,299 @@ This is how you could tell it to the team that takes over.
 - One in five people with flutter or fibrillation and an EF of 40% or less has a clot. Look first, then shock.
 - The rhythm is normal at once. The muscle needs weeks to months, and that recovery is the proof.
 - The second time goes faster. He counts his pulse, he has his sleep tested, and he does not stop his tablets alone.
+
+=== heart:jet | 38
+# Eight hours after
+@patient
+
+## What was repaired eight hours ago | x:dev/swires=Through the breastbone
+She was born with four faults in her heart that belong together, the <b>tetralogy of Fallot</b>. Two of them had to be repaired. There was a large hole between the two ventricles, and the way to the lungs was too narrow. The surgeon closed the hole with a patch and widened the way with a second one. The way in leads through the breastbone. In the picture you see it on a grown-up chest.
+The lower rim of this hole is a delicate place. The wiring from the atria to the ventricles runs along it, thinner than a thread. The stitches of the patch go in right beside it. Keep this spot in mind. The next hours will be about nothing else.
+num: 2,043 | children had this repair in 20 German hospitals between 2012 and 2023 | Half of them were younger than six and a half months, like her. Fewer than 1 in 100 died in the hospital (0.78%) | tofger26
+num: 19 of 114 and 96 of 322 | had the rhythm that she has now, in two groups of children after this repair | It comes after other heart operations, too, but this repair is known for it | jettof25
+The second group in this box comes from another hospital, where nearly 3 in 10 had it [jettof18]. So nobody in this room should be surprised. They should be ready.
+
+## From 150 to 206 in half an hour | g7=Her heart, too fast
+Look at how it began. Her pulse did not jump. It climbed, step by step, like a car on a ramp.
+table: What you see | A jump within one beat | A climb over many minutes
+row: What it means | A wave has found a circle | A spot fires faster and faster
+row: How it ends | Within one beat, too | It slows down little by little
+row: In her | No | Yes, from 150 to 206 in 30 minutes
+Now the usual thought: "Babies are fast, and she has a fever." How fast is a healthy baby? In studies with 143,346 children the middle value was 145 beats a minute at the age of one month and 113 at two years [hrkids11]. At five months it lies between the two.
+sum: Her pulse above 145 | 206 − 145 = 61 beats | Even the fastest middle value of all ages is far below her number
+sum: The climb | (206 − 150) ÷ 30 minutes = about 2 beats more in each minute | Fever and pain push the pulse up as well, but hardly this far
+tip: In small children set the alarm of the monitor for a change, and not only for a limit. A pulse that climbs without a reason is an alarm.
+
+## What the numbers say about her heart | g2p=The four chambers
+In a baby the ventricles are small and stiff. They cannot push out much more with each beat. When more blood is needed, the heart gets faster. This works up to a point. Beyond it the filling is so short that each beat is nearly empty. The small line under the picture names the usual range of the cardiac index in adults. In babies it is a little higher.
+table: Number | In her | What it tells
+row: Mean arterial pressure (MAP) | 46 mmHg | The simulator warns under 50. The organs get too little pressure
+row: Central venous pressure (CVP) | 14 mmHg | Blood waits in front of the right heart
+row: Cardiac index (CI) | 2.0 L/min for each square meter. Usual: about 3 to 5 | A baby at rest needs more blood for each square meter than an adult
+row: Mixed venous oxygen saturation (SvO2) | 50% | Her body takes nearly half of the oxygen out of each round of blood
+row: Lactate | 4.4 mmol/L. Usual: under 2 | Some of her cells work without enough oxygen
+sum: Her mean arterial pressure | 38 + (62 − 38) ÷ 3 = 46 mmHg | The heart spends more time in rest than in squeeze, so the diastolic pressure counts double
+sum: The blood that one beat moves | 2.0 L ÷ 206 = about 10 mL for each square meter | Keep this 10. It will double before the end of the story
+sum: The oxygen that her body takes out | 97% − 50% = 47% | The oxygen in her arteries is fine. Too little blood brings it
+
+## Cool feet, five seconds, a large liver | g6p=Who gets blood first
+She cannot say how she feels. Her skin and her belly say it.
+- <b>Her feet are cool.</b> A body with too little blood gives up the skin first and keeps the blood for the brain and the heart.
+- <b>Five seconds until the color is back.</b> Press on her heel or her breastbone for a few seconds and let go. In a warm, healthy baby the spot is pink again within about two seconds.
+- <b>Her liver stands 3 cm below the ribs.</b> In babies the liver is a soft sponge in front of the right heart. When blood cannot get in, the sponge fills. In adults you look at the veins of the neck. In a short, round baby's neck you will not find them.
+- <b>Count her wet diapers, or the drops in the catheter bag.</b> The kidneys fall silent early.
+Together these signs have a name: <b>low cardiac output syndrome</b>. It hits up to 25 of 100 children after a heart operation [lcos24]. Often the tired muscle is the reason. In her it is the rhythm.
+warn: An oxygen saturation of 97% calms everybody in the room. It only shows that the lungs and the ventilator work. It does not show how much blood is moving.
+
+? Her pulse has climbed from 150 to 206 in half an hour. A colleague says: "She has a fever, babies do that. Give her acetaminophen, and we will look again in an hour." What is the best answer? | Eight hours after | g6=A small heart
++ Record an EKG now, with the wire on her atrium || The number is too high for a fever alone, and her pressure is falling. The EKG shows within minutes who leads her heart.
+- Agreed, a pulse over 200 is common in babies with a fever || A fever adds some beats, but a resting pulse this far above the usual one needs a reason that somebody has seen.
+- Give her a large amount of fluid and wait for the effect || Her liver is large, and her venous pressure is 14 mmHg. Too little blood in the veins is not her problem.
+- Give her more epinephrine, because her pressure is low || This medicine makes a racing heart race even more. First you have to know which rhythm it is.
+
+# A nervous spot
+## A stitch beside the wiring | g1p=The bruised spot
+The electrical wave has only one legal way from the atria to the ventricles. It runs through the atrioventricular (AV) node, a gate that makes it wait a moment, and then through a short cable, the bundle of His. In a heart with her fault this cable lies at the edge of the hole.
+During the repair the tissue was pulled, pricked and pressed there, and for a while it had no blood. For 128 minutes a machine did the work of her heart and her lungs. When the blood came back, the tissue swelled. The picture shows the patch, the stitches and the spot, and in a small window one of its cells.
+In studies this rhythm is more frequent after long hours on the machine and in the youngest children [jetrev21]. It can even come after operations far away from the AV node. So the stitch is an important part of the story, but it is not the whole story.
+
+## The cells begin to fire by themselves | x:ekg/jtach-heart=Where each beat starts
+Every cell of the wiring can beat on its own. This is a reserve for bad days. The sinus node is faster, and so the reserve stays silent.
+What makes a cell fire by itself? Tiny gates in its wall let a slow stream of charge leak in. When the charge reaches a certain level, the cell fires, and it starts again. The faster the leak, the faster the beat. These gates belong to the family of <b>HCN channels</b>.
+In hearts that have been hurt, cells build more of these gates. This was shown in animals after a heart attack, and it is thought to happen after heart operations, too [jetrev21]. The picture shows this rhythm in another heart, in slow motion. The swollen tissue around her bundle of His now leaks quickly. It fires 206 times a minute, and the sinus node has lost the lead.
+The name says exactly this. <b>Junctional</b>: from the junction between the atria and the ventricles. <b>Ectopic</b>: from the wrong place. <b>Tachycardia</b>: too fast. In short: <b>JET</b>.
+
+## Epinephrine and a fever push it | x:mol/b1ar-3~spot=Inside the cell
+Two things in this room make the leak faster.
+- <b>The epinephrine in her drip.</b> It runs at 0.08 micrograms for each kilogram and minute. It was meant to help the tired muscle. But the nervous spot hears the same order: faster.
+- <b>Her temperature of 100.6 °F.</b> After an operation with the machine most children get warm. In a warm cell all gates move faster.
+Epinephrine has relatives, and they do the same. In 594 children after heart operations the odds of this rhythm were about six times as high when dopamine was running. In babies under six months they were four times as high as in older children [jetrisk02].
+In 71 children one hospital tried seven steps one after the other. Only two of them slowed the rhythm reliably: bringing down the fever, and cold together with the medicine procainamide [jetstep97].
+why: This is why the first treatment is not a new medicine. It is less of an old one, and a lower temperature.
+
+## Three salts are too low | renal/hyperk/0=The wall of a heart cell
+Magnesium, calcium and potassium keep the wall of a heart cell quiet. The picture shows such a wall, with the potassium inside. The machine has thinned her blood, and the water tablets have washed them out. One hospital has published the numbers that it aims for in children with this rhythm [jettof25].
+table: In her blood | In her | The aim
+row: Magnesium | 1.5 mg/dL | Above 1.6 mg/dL
+row: Ionized calcium | 1.08 mmol/L | Above 1.1 mmol/L
+row: Potassium | 3.6 mEq/L | Above 4.0 mEq/L
+All three are too low, and each only by a little. That is easy to overlook. A laboratory does not always mark such a number in red.
+num: 7 of 100 against 15 of 100 | children had this rhythm, with and without magnesium during the operation | The study looked back at 1,088 operations. The dose was 25 mg for each kilogram of weight | magjet15
+In the group of 114 children those with the rhythm had lower calcium right after the operation than the others. For magnesium and potassium this study found no difference [jettof25]. So the salts are a part of the answer, and never all of it.
+
+## The ventricles outrun the atria | g2=Two leaders, one heart
+Two leaders now give orders in one heart. The nervous spot drives the ventricles at 206. The sinus node goes on driving the atria, at 148. The atria squeeze when it suits them, and often they squeeze against closed valves.
+So the ventricles lose the last push of blood just before they squeeze. This push is called the atrial kick. In a relaxed heart it is a small extra. In a small, stiff heart eight hours after an operation it is a large part of the filling.
+At the same time the pauses are short. Less time and no kick: both take blood away from the same beat.
+
+## Less blood, more alarm, a faster spot | g5p=If nobody acts
+Her body notices the low flow and does what it always does. It pours out its own epinephrine and norepinephrine. The vessels in the skin get tight, and the feet get cold. But the nervous spot hears this order as well, and it gets even faster. The filling gets even shorter, and the flow falls again.
+A review of this rhythm describes it as a downward spiral [jetrev21]. It does not stop by itself while everybody watches. The picture shows where it leads when nobody acts: a pressure of 48/30 mmHg, a pulse of 228 and a lactate of 7.0 mmol/L. In one small group of children the signs of a failing heart came when the pulse had been over 200 for five hours. In others they came much sooner.
+why: This is the reason for speed. In 11 children with this rhythm the treatment began after one hour in those who did well, and after nine hours in those who did badly [atrpace91].
+
+>> Put the way from the stitch to the cold feet in the right order | A nervous spot | g8=A heart, cut open
+
+# Two clocks
+## What the team finds | g4=From behind;g10=Cut open
+find: The way the pulse rose | From 150 to 206 within half an hour | A spot warms up. A circle would have jumped there in one beat. This is the first hint, and it costs nothing.
+find: The shape of the QRS complex | Narrow, the same as before | The wave still uses her own wiring below the AV node. So it does not come from the muscle of a ventricle.
+find: The curve of the central venous pressure (CVP) | Tall single waves, up to twice as high as the others | These are cannon waves. An atrium has squeezed against a closed valve, and the blood shot backward.
+find: The recording from the wire on her atrium | 148 waves a minute in the atria, 206 beats in the ventricles, and no link between them | More beats below than above. This settles the diagnosis.
+find: Ultrasound of the heart | The patch is tight, no fluid around the heart, small ventricles with little blood in them | It rules out a leaking patch and a squeezed heart. The ventricles are not weak. They are empty.
+find: Lactate and salts | Lactate 4.4 mmol/L, magnesium 1.5 mg/dL, ionized calcium 1.08 mmol/L, potassium 3.6 mEq/L | The first number says how urgent it is. The other three can be corrected within the hour.
+
+## The wire on the atrium | x:dev/epi=Wires on the heart
+Before the surgeon closes the chest, thin wires are fixed to the outside of the heart. They leave through the skin below the breastbone. In the picture you see the way of the wires in a grown-up. Most people know them for pacing. They can also listen.
+On the skin of a baby a P wave is tiny, and at 206 beats a minute it hides in the QRS or in the T wave. The wire lies on the atrium itself. There the P wave is as tall as a house.
+how: Tell everybody that you will use the pacing wires for a recording ; Connect the atrial wire to the cable of one chest lead, for example V1 ; Record this lead together with a normal limb lead ; Mark the tall sharp waves of the atrium, then mark the QRS complexes ; Count both, and ask whether they have a fixed distance ; Cover the bare ends of the wires again
+In 100 children who had these wires after an operation, they were used 40 times. In 14 cases the recording explained a rhythm that nobody had noticed, or that had been read wrongly from the skin [wirekids80].
+warn: A bare wire leads straight to her heart. Touch it with gloves only, and never let it touch metal. Even a weak current could make the ventricles fibrillate.
+
+## Two rows of marks | g3p=Two rows;heart/conduct/3=The opposite
+The first picture shows her rhythm as two rows of marks. The second one shows the opposite in another patient with a complete block of the AV node: more waves above than beats below. Now do it yourself. Lay a strip of paper along the recording. Mark the atrial waves in the upper row and the QRS complexes in the lower row.
+sum: Time from atrial wave to atrial wave | 60 ÷ 148 = 0.41 seconds | About two large boxes on the paper
+sum: Time from beat to beat below | 60 ÷ 206 = 0.29 seconds | One and a half large boxes
+sum: In one minute | 206 − 148 = 58 more beats below than above | If the atria were the leaders, there could never be more beats below
+From time to time an atrial wave arrives at the right moment and gets through. Then one beat comes a little early. This is called a capture beat, and it is the last proof that two clocks are running.
+In some children the waves run backward from the nervous spot into the atria. Then both rows show the same number, and the rhythm looks like a circle. In this case, and only in this case, adenosine helps to find out. It blocks the way back to the atria for a few seconds, and the two rows drift apart [jetrev21].
+
+@alike A small child, too fast after a heart operation. What could it be? | x:leads/jet-II-V1=Her 12 leads
+dx: ! JET | A climb over minutes, a narrow QRS, more beats than atrial waves. Cannon waves in the curve of the central venous pressure (CVP) | A spot in the wiring fires by itself
+dx: ! Sinus tachycardia from bleeding or a squeezed heart | One P wave before every beat. The drain suddenly runs a lot, or it suddenly runs dry | The sinus node answers a loss of blood
+dx: ! Ventricular tachycardia | A QRS that is suddenly wider than an hour ago | The beat comes from the muscle and does not use the wiring
+dx: A circle through the AV node or an extra road | A jump from one beat to the next, often over 220. One atrial wave for each beat | The wave runs around, and it breaks in one beat
+dx: Atrial flutter | Two or three atrial waves for each beat | A circle in the atrium, and the gate lets some waves through
+dx: Pain, or a baby that is waking up | The pulse goes up and down with touch and noise. It falls after a medicine for pain | Stress drives the sinus node
+settle: She has 206 beats and only 148 atrial waves in a minute, and her QRS is as narrow as before.
+trap: Calling it "sinus tachycardia with a fever" because no P wave can be seen on the skin. A P wave that you cannot see is a reason to look for it, and not a proof that it is there.
+
+? A 3-month-old boy had a hole between his ventricles closed yesterday. His pulse jumps from 140 to 250 between two beats. The recording from the wire shows one atrial wave behind every QRS. Which rhythm fits best? | Two clocks | g5=A heart from behind
++ A circle through the AV node or an extra road || It began in one beat, and the atria follow each beat from below. A running wave does this.
+- A nervous spot that warms up || A spot of this kind climbs over minutes. It does not jump from one beat to the next.
+- His own sinus node, because he has a fever || A sinus node sends its wave before the QRS, and it does not change by 110 beats at once.
+- Atrial flutter, and every second wave gets through || Then the recording would show two atrial waves for each beat. Here it shows one.
+
+? In the hall somebody charges the defibrillator for the 5-month-old girl: "Pulse 206, pressure falling, so we shock." What do you say? | Two clocks | g2=A heart, cut open
++ No shock: this spot would fire again at once || A shock can stop a running wave. This spot has a leak, and after the shock it leaks on. The bruised heart only gets one more injury.
+- Wait until her pressure is below 50, then shock || A lower pressure does not change the kind of the rhythm. The shock would be as useless then as it is now.
+- Shock, but with twice the energy from the start || More energy does not calm the spot. It only does more harm to a fresh wound.
+- First give adenosine three times, and then shock || Adenosine closes the gate of the AV node for seconds. The spot lies below this gate and does not notice it.
+
+# Cool, calm, correct
+## Many hands, one order | g8p=The first steps
+There is no large trial that says what comes first. In 2017 thirty hospitals in Germany, Austria and Switzerland answered the same questions. All of them named amiodarone as their first rhythm medicine. About the order of the steps and about the dose they disagreed [jetsurv17].
+What nearly all plans share is this order. The picture lists the first steps in her.
+table: Step | What it does | In her
+row: 1. Take the fuel away | Less epinephrine, no fever, no pain | At once
+row: 2. Fill up the salts | Magnesium, calcium, potassium | Within the hour
+row: 3. Cool | All gates in the warm spot move more slowly | At once, together with step 1
+row: 4. A rhythm medicine | Quiets the spot itself | When the pulse stays over 170
+row: 5. Pace the atria | Puts the atria back in front of the ventricles | As soon as the spot is slow enough
+row: 6. ECMO | A machine carries her until the spot has calmed down | Only when all this fails
+In one hospital simple measures alone were enough for 38 of 96 children [jettof18]. In another they were enough for 10 of 19 [jettof25]. So the simple steps are not a waste of time. But they need an end: if the pulse is still high after one or two hours, the next step follows.
+
+## Cooling: how far, how fast | x:mol/nachr-3~calm=The muscle, kept calm
+A nervous spot is a chemical machine, and cold slows chemistry. This is one of the oldest treatments of this rhythm, and it still works.
+In her a cooling mat brings the temperature from 100.6 to 94 °F (34.5 °C). The pulse falls from 206 to 178.
+num: 219 to 165 | beats a minute, in six babies cooled with bags of ice | They reached 32 to 34 °C within an hour. That is 90 to 93 °F. They stayed cold for 59 hours on average | jetcool95
+num: 65 minutes | until ten children were cold enough with mats and cold saline into a vein | Their pulse fell from 187 to 158, and in all ten the atria and the ventricles worked together again | jetcool10
+sum: Her temperature | 100.6 − 94 = 6.6 °F lower | A little less cold than in these studies. For her it is enough
+A cold baby shivers, and shivering burns oxygen and warms her up again. So she needs three things before the mat gets cold: the ventilator, a deep sleep, and a medicine that relaxes the muscles. The picture shows how the last one works.
+watch: Her temperature with a probe inside the body and not on the skin. The skin under the mat, every hour. The potassium, because it moves into the cells in the cold and comes back out when she gets warm.
+
+## Less epinephrine, but not blindly | x:dev/cvc=Where the drip runs in
+The drip speeds up the spot, and it also holds up her pressure. If you simply switch it off, the pressure may fall before the pulse does. So the dose goes down in small steps, and after each step you look at the pressure for some minutes.
+sum: How much she gets now | 0.08 × 6.4 kg = 0.5 micrograms a minute | A very small amount. In a heart of this size it is a lot
+sum: Her support score (VIS) | 0.08 × 100 = 8 points | The score adds up all such drips. Teams use it to say how much help a heart needs
+What helps her pressure instead? Calcium, because a baby's heart muscle lives on the calcium in the blood more than an adult's. A little volume, if the ventricles are empty. And above all a slower pulse.
+<b>Dexmedetomidine</b> is a medicine for calm sleep. It lowers the body's own norepinephrine, and it slows the spot a little as well.
+num: 0.37 | were the odds of this rhythm when dexmedetomidine was started during the operation, compared with 1 without it | 5 trials with 639 children. This is about preventing it. As a treatment it is less well studied | dexjet26
+num: Not established | is the safety of this medicine for long sedation of children in intensive care, says its US label | Many teams use it all the same, and they look out for a slow pulse and a low pressure | dexlab26
+
+## Magnesium first | x:mol/nak-3~magnesium=Magnesium and the pump
+Magnesium is the simplest of the three salts to give, and the one with the most studies. In a trial with 120 children the dose was 50 mg for each kilogram of weight, during the operation [magdex24].
+sum: This dose in her | 50 × 6.4 kg = 320 mg | It runs in slowly. Too fast, and the vessels open and the pressure falls. The list in the simulator aims for 2 to 3 mg/dL, higher than the hospital with the numbers that you know. Teams differ here
+sum: The potassium she lacks | 4.0 − 3.6 = 0.4 mEq/L | It goes into a large vein, slowly, with the EKG in view. Too much would stop her heart
+Calcium needs a large vein, too. If it runs beside a small one, it burns the tissue. And it must never meet bicarbonate or phosphate in the same line, because chalk or stone would form in the tube.
+err: Correcting the salts once and ticking them off | The kidneys work, the water tablets go on, and in six hours the numbers are low again | A new sample every four to six hours while the rhythm lasts
+
+## Amiodarone, slowly | g9p=The leak gets slower
+After cooling and less epinephrine her pulse is 178. That is still too fast to fill a small heart. Now a medicine that quiets the spot itself comes in: <b>amiodarone</b>. It makes each cell need more time before it can fire again. In the picture you see it in the leaking gates: the charge climbs more slowly, and the next beat comes later.
+sum: The first dose | 5 mg × 6.4 kg = 32 mg | This hospital plan gives it over a whole hour [jettof25]
+sum: In small portions | 2 mg × 6.4 kg = about 13 mg each | Another team gives it in portions like this and waits after each one [jetamio09]
+sum: The drip afterward | 5 to 15 micrograms × 6.4 kg = 32 to 96 micrograms a minute | It goes on until the rhythm is normal or slow enough to pace
+num: 18 of 40 | children had enough help from amiodarone as the first medicine | In 7 the rhythm became normal, in 11 it became slow enough for pacing. The others needed cooling as well | jetamio09
+num: 36 in 100 | children had a fall in blood pressure in the trial of this medicine, 20 in 100 a slow pulse, and 15 in 100 a block of the AV node | All of these came more often with higher doses. The US label says that its safety in children has not been established | amiokids05
+err: Pushing it in within minutes, because she is so sick | The vessels open and the heart weakens. A pressure of 62 can become 40 | 30 to 60 minutes, calcium and a little fluid ready in a syringe, somebody who watches the pressure and nothing else
+In the simulator her pulse is 154 after this step, her pressure 72/44 mmHg, and her cardiac index 2.6.
+
+## A newcomer: ivabradine | g3=Sinus node and AV node
+Do you remember the HCN gates that leak in the nervous spot? One medicine closes exactly these gates: <b>ivabradine</b>. It slows the leak and leaves the squeeze and the vessels alone.
+num: 46 of 48 against 43 of 46 | children had a normal rhythm again, with ivabradine and with amiodarone | In this trial 94 children were given one or the other by lot. Both needed about 22 hours. Amiodarone slowed the pulse one hour earlier | ivajet21
+num: 87 | children in five studies had got it by 2026 | In nearly all the rhythm became normal. About half of them got other rhythm medicines at the same time | ivajet26
+sum: The dose in these studies for her | 0.05 mg × 6.4 kg = 0.32 mg, every 12 hours | A few drops. A mistake with the decimal point would be ten times too much
+There are two catches. It exists only as a tablet or a liquid, so it goes through the feeding tube. A bowel with little blood hardly takes it up. And the US label allows it only for some children with a weak heart muscle, from six months on [corlab26]. For her it would be a use outside the label, and she is one month too young even for that.
+
+? Amiodarone has been running for ten minutes, faster than planned. Her pressure falls from 68/42 to 48/28 mmHg. The pulse is 170. What comes first? | Cool, calm, correct | x:ekg/jtach-hide=An EKG strip
++ Stop the drip, then give calcium and a little fluid || The medicine has opened the vessels. The fall usually answers to volume or calcium, and later the rest can run in slowly.
+- Give the rest quickly, so that the rhythm ends sooner || The faster it runs, the deeper the pressure falls. That is the mistake that has just been made.
+- Double the epinephrine at once || It lifts the pressure for a moment, and it drives the nervous spot at the same time.
+- Switch off the cooling mat || The cold did not cause this fall. If she gets warm now, the spot gets faster again.
+
+? She is at 94 °F, and her muscles begin to tremble. Her pulse climbs from 178 to 190. What is the best answer? | Cool, calm, correct | g7=A beating heart
++ Deepen her sleep and relax her muscles || Trembling makes heat and burns oxygen, and stress wakes up her own epinephrine. A calm, relaxed body lets the cold do its work.
+- Warm her up to a normal temperature || Then the nervous spot would be back at its old speed. The cold is the treatment, and only the trembling has to go.
+- Cool her faster and deeper || A colder body trembles even more. Without a muscle relaxant this fight cannot be won.
+- Give her acetaminophen || It lowers a fever. She has none any more, and it does not stop the trembling.
+
+# In step again
+## Pacing gives the kick back | g10p=Two wires;g4p=In step
+Her pulse is 154 now. The spot is slow enough to be overtaken. The team connects the wires on her atrium to a small box and sets it to 160 beats a minute, a little faster than the spot. Now the box leads. Each signal makes the atria squeeze, the wave waits in the AV node, and then the ventricles follow. The order is right again. The first picture shows it on her heart. In the second one, compare the rows with the ones that you know: one mark above, one mark below, in every beat.
+table: Number | Before all this | Paced at 160
+row: Blood pressure | 62/38 mmHg | 82/48 mmHg
+row: Central venous pressure (CVP) | 14 mmHg | 8 mmHg
+row: Cardiac index | 2.0 | 3.2
+row: SvO2 | 50% | 68%
+sum: The blood that one beat moves | 3.2 L ÷ 160 = 20 mL for each square meter | At the beginning it was 10. It has doubled
+Look at the last step alone. The pulse went from 154 up to 160, and still each beat moves more blood. So it was not the slower pulse this time. It was the order.
+num: 15 mmHg | was the average rise of the mean arterial pressure (MAP) right after pacing began, in 10 of 11 children with this rhythm | It was visible within seconds | atrpace91
+
+## How the box is set | x:ekg/apace-still=A signal, then a P wave
+A pacing box for children after an operation has few knobs, and each one can do harm. The strip in the picture belongs to another patient, but it shows what you want to see: a thin signal, a P wave, a normal wait, a narrow QRS.
+how: Connect the two wires of the atrium to the atrial plug and check the colors twice ; Set the rate about 5 to 10 beats above the nervous spot ; Raise the strength until every signal is followed by a P wave, then add a safety margin ; Look at the pressure curve: does each beat make a wave? ; Write the settings on the chart and lock the box
+And if the spot is still at 200? Nobody wants to pace her at 210. Then a trick is possible: the box listens to the ventricle and sends its signal to the atrium just before the next beat is due. The spot goes on leading, but the atria are back in step. This needs an experienced hand, because the time between the two has to fit. In a study even experts could not guess it well [rsync17].
+warn: The wires on her ventricles are a reserve for the case that the AV node fails. Pacing the ventricles alone at 160 would bring back the old trouble: beats without a kick.
+
+## When the signal is not followed | x:ekg/vpacefail-still=Signals without an answer
+The wires are thin, and they lie in fresh, swollen tissue. They can fail from one minute to the next. The strip in the picture shows this in a ventricle of another patient: signals, and no beat behind some of them.
+table: What you see | What has happened | What you do
+row: Signals, but no P wave behind them. The pressure falls | The wire no longer reaches the muscle | Raise the strength, check each plug
+row: No signals at all | A plug is out, or the battery is empty | Plug it in, change the battery, have a second box ready
+row: Signals in the middle of her own beats | The box does not hear her heart | Make it listen better (sensitivity)
+row: P waves follow, but no QRS behind some of them | The AV node is tired | Call for help. Now the wires on the ventricles are needed
+tip: Before each turn in bed put one hand on the wires. Most plugs come out while somebody is moving the child.
+
+## Time is on her side | x:dev/ecmo_va@vascular=ECMO, the last step
+This rhythm has one kind feature: it ends. The swelling goes down, and the spot falls silent.
+num: 30.5 hours | was the middle duration in 96 children after the same operation | Five of them had it a second time | jettof18
+num: 14 hours | was the average in 19 children in another hospital | It lasted longer when the operation had taken longer | jettof25
+num: 16 of 100 against 2 of 100 | died after this repair, with and without the rhythm, in the same 114 children | It hits the sickest children more often. So the number does not show how many died because of it | jettof25
+As long as it lasts, the ventilator and the tubes stay. That is the price. In a group of 343 children the time in intensive care doubled, from 107 to 210 hours [jeticu02].
+And if nothing helps? Then a machine takes over the work of the heart and the lungs for some days (ECMO). The picture shows it in a grown-up, through the groin. In a baby the tubes go in at the neck or at the heart itself. A 3-month-old girl with an inborn form of this rhythm was carried through like this. After six days she was free of the machine, and her heart was well [jetecmo21].
+
+## Taking things away, one by one | g6=Her own leader again
+The most common mistake now is to take everything away on the first good morning.
+how: The cold first: when she has been stable for 24 hours, warm her up slowly over hours ; Then the muscle relaxant, because a warm child no longer has to be stiff ; Then the box: turn it down for a moment and look who leads ; Then amiodarone, and the ventilator when she is awake and strong ; The wires last
+A review of this rhythm gives the first line as a rule: she is warmed up because she has been stable, and not because the rhythm is gone [jetrev21]. If the pulse climbs again while she gets warm, stop at that temperature.
+num: 24 hours | in a normal rhythm without the box: after that no child in a group of 140 needed pacing for the first time | So the wires can probably come out then, best together with the drains | wireout07
+Pulling the wires takes a second. It is done with the monitor running, and she is watched for bleeding around the heart afterward. It is rare, but it is dangerous.
+
+## What her parents see | g1=The spot you explain
+They had hoped for a quiet night after the operation. Now their daughter is cold, she does not move, and several people stand around her bed.
+In a study parents of children between 3 and 36 months were asked what helped them after such an operation. They wanted information that they could understand, a place close to their child, and somebody who told them what they could do [parents26].
+- <b>Say what happened in one sentence.</b> "The spot where the stitches are has become irritated, and it makes her heart beat too fast."
+- <b>Say why she is cold.</b> "The cold calms this spot. She sleeps deeply, and she does not feel it."
+- <b>Say what is likely.</b> "In most children it is over within two or three days."
+- <b>Give them something to do.</b> A hand on her head, a voice, a cloth that smells of home.
+- <b>Do not promise.</b> "I will tell you as soon as anything changes" is a promise you can keep.
+
+## The years after this night | g10=Her right ventricle
+The rhythm of this night leaves no trace in most children. The heart defect does.
+num: More than 90 of 100 | people are alive 30 years after this repair | Written in a study that followed 2,798 people in Korea | tofkor26
+num: 259 of 1,661 | children came back for another operation or a catheter treatment after a first complete repair | Mostly in the first year. Later about 2 in 100 each year | tofger26
+num: 14 of 100 | had a rhythm problem at some time in their life | Counted in 640 people since 1960. It happened more often when a patch had crossed the ring of the valve, as it may be in her | toflife26
+So she needs a heart doctor for life, also when she runs, climbs and laughs like all the others. At each visit somebody looks at the valve to the lungs, at the size of the right ventricle and at the EKG.
+
+? She is paced at 160. Suddenly her pressure falls to 58/34 mmHg. The monitor shows the signals of the box, but no P waves behind them. Below, the nervous spot beats at 170. What comes first? | In step again | g9=A beating heart
++ Raise the strength and check the plugs || The box sends, but the muscle does not answer. Either the signal is too weak, or it does not arrive.
+- Give the full first dose of amiodarone again || The spot is only a little faster than before. What has changed is the lost kick from the atria.
+- Set the box to 200 beats a minute || A faster signal that nobody follows does not help. First it has to reach the muscle.
+- Pace only the ventricles at 180 || Then the beats would come without a push from the atria, and the filling would be as poor as at the beginning.
+
+? Two days later the rhythm is normal, and she is warm. Her mother asks: "Will she have this all her life?" What is the best answer? | In step again | g8=A heart, cut open
++ Most likely not, but her heart will be checked for life || The irritated spot heals with the swelling. The visits are for the repaired heart, where other problems can come up years later.
+- Yes, she will need rhythm medicine for many years || This rhythm ends within days in nearly all children after an operation. The medicine goes away with it.
+- No, and she needs no more visits now || The rhythm is over, but a repaired tetralogy has to be looked at for life.
+- Nobody can say anything about it || A lot is known: how long it lasts, how rarely it comes back, and what has to be checked later.
+
+# Remember
+## Her case in one minute | g1p=Remember the spot
+This is how you could tell it to the team that comes next.
+- <b>Who:</b> a 5-month-old girl, 14 lb (6.4 kg), eight hours after the repair of a tetralogy of Fallot. 128 minutes on the heart and lung machine.
+- <b>What happened:</b> the pulse climbed from 150 to 206 within half an hour, and the pressure fell to 62/38 mmHg.
+- <b>What it is:</b> junctional ectopic tachycardia. The wire on the atrium showed 148 waves above and 206 beats below.
+- <b>What pushed it:</b> epinephrine at 0.08 micrograms for each kilogram and minute, 100.6 °F, and low magnesium, calcium and potassium.
+- <b>What was done:</b> cooled to 94 °F with a muscle relaxant and dexmedetomidine, less epinephrine, salts, amiodarone slowly, pacing of the atria at 160.
+- <b>Now:</b> 82/48 mmHg, central venous pressure (CVP) 8 mmHg, mixed venous oxygen saturation (SvO2) 68%.
+- <b>Watch for:</b> shivering, a signal without a P wave, a pressure that falls with amiodarone, a pulse that climbs while she is warmed.
+- <b>Do not:</b> shock, or stop the cold because the rhythm looks better.
+
+## What to take with you | g3p=Two clocks
+- After heart surgery in a small child a climbing pulse is a rhythm until a recording shows something else.
+- More beats below than waves above: that is JET. The wire on the atrium shows it.
+- It is a spot and not a circle. A shock and adenosine do not end it.
+- First take away what drives it: epinephrine, fever, pain, low salts.
+- Cold slows the spot, but only in a child who sleeps deeply and cannot shiver.
+- Amiodarone needs time. Too fast, and the pressure falls.
+- Pacing the atria a little faster than the spot puts both parts of the heart in step again.
+- It ends within days. The visits for her repaired heart go on for life.

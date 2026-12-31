@@ -958,3 +958,32 @@ watchmiss26 | Ratti, a watch that called flutter normal (Future Cardiol 2026) | 
 sodium22 | Ezekowitz, SODIUM-HF, 806 people (Lancet 2022) | https://pubmed.ncbi.nlm.nih.gov/35381194/
 fmcsacv26 | FMCSA, cardiovascular guidance for medical examiners | https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/docs/cardio.pdf
 ahahf26 | American Heart Association, managing heart failure symptoms | https://www.heart.org/en/health-topics/heart-failure/warning-signs-of-heart-failure/managing-heart-failure-symptoms
+tofger26 | Hofbeck, repair of tetralogy of Fallot in Germany, 2,043 children (Thorac Cardiovasc Surg 2026) | https://pubmed.ncbi.nlm.nih.gov/43139357/
+jettof25 | Durak, this rhythm after repair of tetralogy, 114 children (Children 2025) | https://pubmed.ncbi.nlm.nih.gov/41300688/
+jettof18 | Ismail, this rhythm after repair of tetralogy, 322 children under 2 years (J Cardiothorac Surg 2018) | https://pubmed.ncbi.nlm.nih.gov/29871684/
+hrkids11 | Fleming, normal heart rates of 143,346 children (Lancet 2011) | https://pubmed.ncbi.nlm.nih.gov/21411136/
+lcos24 | Burkhardt, medicines against low output after heart surgery in children (Cochrane 2024) | https://pubmed.ncbi.nlm.nih.gov/39588800/
+jetrev21 | Sasikumar, junctional ectopic tachycardia in children, a review (Ann Pediatr Cardiol 2021) | https://pubmed.ncbi.nlm.nih.gov/34667411/
+jetrisk02 | Hoffman, who gets this rhythm, 594 children (Ann Thorac Surg 2002) | https://pubmed.ncbi.nlm.nih.gov/12440616/
+jetstep97 | Walsh, a treatment plan in steps, 71 children (J Am Coll Cardiol 1997) | https://pubmed.ncbi.nlm.nih.gov/9120158/
+magjet15 | He, magnesium during the operation, 1,088 operations (Pediatr Cardiol 2015) | https://pubmed.ncbi.nlm.nih.gov/25762470/
+atrpace91 | Till, pacing of the atria in 11 children (Br Heart J 1991) | https://pubmed.ncbi.nlm.nih.gov/1931350/
+wirekids80 | Yabek, wires on the atrium in 100 children (Am J Cardiol 1980) | https://pubmed.ncbi.nlm.nih.gov/7405843/
+jetsurv17 | Entenmann, how 30 hospitals treat this rhythm (Eur J Pediatr 2017) | https://pubmed.ncbi.nlm.nih.gov/28730319/
+jetcool95 | Pfammatter, cooling with ice bags in 6 babies (Ann Thorac Surg 1995) | https://pubmed.ncbi.nlm.nih.gov/7677480/
+jetcool10 | Kelly, cooling with cold saline in 10 children (Pediatr Cardiol 2010) | https://pubmed.ncbi.nlm.nih.gov/19949786/
+dexjet26 | Singh, dexmedetomidine before this rhythm begins, 5 trials (Paediatr Anaesth 2026) | https://pubmed.ncbi.nlm.nih.gov/41949292/
+dexlab26 | Dexmedetomidine injection, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f550d2ba-49ac-4a3b-95db-692b468af479
+magdex24 | Hassan, dexmedetomidine and magnesium in 120 children (Paediatr Anaesth 2024) | https://pubmed.ncbi.nlm.nih.gov/38269418/
+jetamio09 | Kovacikova, amiodarone first, 40 children (Ann Thorac Surg 2009) | https://pubmed.ncbi.nlm.nih.gov/19632422/
+amiokids05 | Saul, amiodarone into a vein, trial with 61 children (Circulation 2005) | https://pubmed.ncbi.nlm.nih.gov/16316969/
+ivajet21 | Arvind, ivabradine or amiodarone, trial with 94 children (JACC Clin Electrophysiol 2021) | https://pubmed.ncbi.nlm.nih.gov/33812837/
+ivajet26 | Balweel, ivabradine in five studies, 87 children (BMC Cardiovasc Disord 2026) | https://pubmed.ncbi.nlm.nih.gov/41845224/
+corlab26 | Ivabradine (Corlanor), US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=92018a65-38f6-45f7-91d4-a34921b81d0d
+rsync17 | Entenmann, pacing the atria in step with this rhythm (Biomed Eng Online 2017) | https://pubmed.ncbi.nlm.nih.gov/29258517/
+jeticu02 | Dodge-Khatami, days in intensive care with this rhythm, 343 children (Eur J Cardiothorac Surg 2002) | https://pubmed.ncbi.nlm.nih.gov/11825732/
+jetecmo21 | Mudery, a 3-month-old girl on ECMO (J Investig Med High Impact Case Rep 2021) | https://pubmed.ncbi.nlm.nih.gov/34293947/
+wireout07 | Jowett, when to pull pacing wires, 140 children (Cardiol Young 2007) | https://pubmed.ncbi.nlm.nih.gov/17868500/
+parents26 | Sjoberg, ten parents at the monitor (Front Pediatr 2026) | https://pubmed.ncbi.nlm.nih.gov/42344123/
+tofkor26 | Park, 2,798 people after repair of tetralogy in Korea (Eur Heart J Qual Care 2026) | https://pubmed.ncbi.nlm.nih.gov/43094326/
+toflife26 | Warlop, rhythm problems after repair of tetralogy, 640 people (Pediatr Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41746324/
