@@ -863,3 +863,35 @@ coreglab26 | Carvedilol (Coreg) tablets, US label (Waylis), 2026 | https://daily
 amiotab25 | Amiodarone (Pacerone) tablets, US label (Upsher-Smith), 2025 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c4ec9b0-13a5-49a8-b57b-b3f64e4316a7
 icdnih26 | National Heart, Lung, and Blood Institute, living with an ICD | https://www.nhlbi.nih.gov/health/defibrillators/living-with
 icdaha26 | American Heart Association, questions after an ICD | https://www.heart.org/-/media/files/professional/quality-improvement/get-with-the-guidelines/get-with-the-guidelines-hf/clinical-tools/clinical-tools/sca-prevention-patient-education-patient-post-icd-sca-faqs-english-ucm309088.doc?la=en
+ivrstat23 | StatPearls, idioventricular rhythm, 2023 | https://pubmed.ncbi.nlm.nih.gov/32119407/
+aivrholt05 | Bonnemeier, AIVR after a balloon, 125 people with a 24-hour recorder (Ann Noninvasive Electrocardiol 2005) | https://pubmed.ncbi.nlm.nih.gov/15842430/
+aivrstk16 | Khan, AIVR after a medicine that dissolves clots, 200 people (Indian Heart J 2016) | https://pubmed.ncbi.nlm.nih.gov/27316481/
+aivrfreq21 | Wang, 27 people with frequent AIVR (BMC Cardiovasc Disord 2021) | https://pubmed.ncbi.nlm.nih.gov/34496747/
+aivrclosed21 | Cueva-Parra, AIVR before the artery was opened, case report (Arch Peru Cardiol 2021) | https://pubmed.ncbi.nlm.nih.gov/37727266/
+aivrarvc88 | AIVR as a sign of a right ventricular disease, 5 people (Br Heart J 1988) | https://pubmed.ncbi.nlm.nih.gov/3382568/
+bjr83 | Mark, the Bezold-Jarisch reflex (J Am Coll Cardiol 1983) | https://pubmed.ncbi.nlm.nih.gov/6826948/
+infbrady92 | Varriale, slow pulse when a clot dissolves, 10 people (Chest 1992) | https://pubmed.ncbi.nlm.nih.gov/1541139/
+nhe19 | Gazmuri, acid, sodium and calcium when blood returns (Molecules 2019) | https://pubmed.ncbi.nlm.nih.gov/31067690/
+nhedb12 | Anzawa, calcium in the hearts of mice with diabetes (Cardiovasc Diabetol 2012) | https://pubmed.ncbi.nlm.nih.gov/22490613/
+mvo26 | Cenko, blocked small vessels after a heart attack (Eur Heart J 2026) | https://pubmed.ncbi.nlm.nih.gov/42185090/
+streso24 | Siren, ST segments after a balloon, 7,654 people (Am Heart J 2024) | https://pubmed.ncbi.nlm.nih.gov/38109987/
+reperva25 | Rhythms after a balloon, 736 people, 2025 | https://pubmed.ncbi.nlm.nih.gov/40618073/
+norpacs26 | Kalkan, dangerous rhythms after a balloon, 1,050 people (Clin Res Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41504914/
+lidococh15 | Cochrane review 2015, lidocaine as a precaution after a heart attack | https://pubmed.ncbi.nlm.nih.gov/26295202/
+atropmi75 | Scheinman, atropine in a heart attack with a slow pulse, 56 people (Circulation 1975) | https://pubmed.ncbi.nlm.nih.gov/1157275/
+atrostemi26 | Rashed, atropine just before the balloon, 150 people (J Saudi Heart Assoc 2026) | https://pubmed.ncbi.nlm.nih.gov/42305382/
+atrolab26 | Atropine injection, US label (Hospira), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ad8916e7-206e-409e-2582-30d072845dd4
+vtscore17 | Jastrzebski, a score for wide fast rhythms (J Electrocardiol 2017) | https://pubmed.ncbi.nlm.nih.gov/28506602/
+radobese16 | McDonagh, wrist or groin at different body weights (Catheter Cardiovasc Interv 2016) | https://pubmed.ncbi.nlm.nih.gov/26010906/
+rpbmich10 | Trimarchi, bleeding behind the belly after a heart catheter, 112,340 people (JACC Cardiovasc Interv 2010) | https://pubmed.ncbi.nlm.nih.gov/20723857/
+bedrest23 | Busca, bed rest after a catheter through the leg, 28 studies (Eur J Cardiovasc Nurs 2023) | https://pubmed.ncbi.nlm.nih.gov/36256701/
+metflab26 | Metformin tablets, US label (Epic), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c1848f9-c113-4552-b6ef-715e72630ad9
+metstop23 | Chiarito, metformin without a pause, 142 people (Cardiovasc Diabetol 2023) | https://pubmed.ncbi.nlm.nih.gov/36747244/
+goutheart20 | Mouradjian, gout medicines in heart disease (Am J Cardiovasc Drugs 2020) | https://pubmed.ncbi.nlm.nih.gov/32090301/
+goutnsaid25 | Yokose, NSAID or colchicine in gout, 18,120 people (Arthritis Rheumatol 2025) | https://pubmed.ncbi.nlm.nih.gov/40415645/
+goutsglt23 | Banerjee, SGLT2 inhibitors and gout, 29,776 people (Diabetes Obes Metab 2023) | https://pubmed.ncbi.nlm.nih.gov/37334516/
+bbnorm26 | Beta blockers after a heart attack with a normal ventricle, 17,801 people (N Engl J Med 2026) | https://pubmed.ncbi.nlm.nih.gov/41211954/
+quit03 | Critchley, what stopping to smoke does in heart disease, 20 studies (JAMA 2003) | https://pubmed.ncbi.nlm.nih.gov/12837716/
+evita16 | EVITA trial, varenicline after a heart attack, 302 people (Circulation 2016) | https://pubmed.ncbi.nlm.nih.gov/26553744/
+stemiwork10 | Isaaz, back to work after a balloon, 200 people (Arch Cardiovasc Dis 2010) | https://pubmed.ncbi.nlm.nih.gov/20619241/
+rehab26 | Cochrane review 2026, exercise programs for the heart, 26,886 people | https://pubmed.ncbi.nlm.nih.gov/42754260/

@@ -170,6 +170,9 @@ see: This protein is the gate through which <b>sodium</b> (the yellow balls) rus
 on: flecainide | procainamide | mexiletine | lidocaine (?=.*(mg/kg|bolus))
 like: procainamide | lidocaine | mexiletine => Procainamide, lidocaine and mexiletine sit in the same gate.
 
+= nav15-3~silence | The gate that lidocaine plugs | A medicine sits in the gate for sodium. A spot that fires on its own falls silent.
+see: This protein is the gate through which <b>sodium</b> (the yellow balls) rushes into a heart muscle cell. That rush is the spark of each beat. The picture shows a relative (flecainide) in the gate; lidocaine sits in the same place. A spot that fires on its own falls silent. This is good when another place in the heart leads. It is bad when this spot is the only one that keeps the heart beating.
+
 = nav15-3~nerve | How a nerve is numbed | A medicine sits in the gate for sodium. The spark of the nerve stops here, and so does the pain.
 see: Each nerve fiber carries its message as a spark, and the spark needs <b>sodium</b> (the yellow balls), which rushes in through a gate like this one. A local anesthetic slips into the gate and plugs it. The spark ends at this place, and the pain never reaches the brain. The picture shows the sister gate of the heart with a relative (flecainide) in it. It also shows the danger: if too much of the medicine gets into the blood, it plugs the gates of the heart and the brain as well. That is why each dose has an upper limit.
 on: nerve block | fascia iliaca | regional block | local an(a)?esthe | lidocaine (patch|gel) | topical lidocaine | epidural(?! (steroid|blood)) | spinal or epidural | penile block | paravertebral | hematoma block | lidocaine
@@ -755,6 +758,9 @@ on: glucagon
 see: Each day the kidneys filter all the sugar out of the blood, and this green protein takes almost all of it back. In the picture, empagliflozin plugs it. Sugar and salt leave with the urine and take water with them. That lowers the blood sugar a little, but the main gain is another one: the heart and the filters of the kidney have less to carry.
 on: SGLT2 inhibitor | empagliflozin | dapagliflozin | \bSGLT2\b
 not: stop
+
+= sglt2-3~gout | Sugar leaves with the urine | An SGLT2 inhibitor plugs the pump that takes sugar back from the urine.
+see: Each day the kidneys filter all the sugar out of the blood, and this green protein takes almost all of it back. In the picture a tablet of this group (empagliflozin) plugs it. Sugar leaves with the urine, and salt and water go with it. The blood sugar falls a little, and the heart and the filters of the kidney have less to carry. In the trials people with this tablet also had fewer attacks of gout. Why this is so, is not fully known.
 
 = katp-3 | A sulfonylurea at work | Glyburide shuts the gate for potassium. The cell takes that for a meal and lets insulin out.
 see: This violet protein sits in the wall of the cells that make insulin. When the blood sugar is high, its gate for potassium shuts, and that is the signal to let insulin out. In the picture, glyburide shuts the gate whether the sugar is high or not. Glipizide and glimepiride do the same. That is why they work well, and why they can drive the sugar far too low.
