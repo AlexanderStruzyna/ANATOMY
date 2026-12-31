@@ -85,7 +85,7 @@
     pvstenosis: [valve('dome'), re('rv'), ['back8', {}]],
     lmain: [e('normal', 'stdep'), ['pump8', {note: 'Two thirds of the muscle stops'}], out(['Now', '1 year', '5 years'], ['Aspirin and a strong statin for life', 'LDL under 55 to 70 mg/dL'], {gn: 'After bypass or stent', bn: 'Untreated'})],
     prinz: [['plaque8', {k: 'spasm'}], lad('chb'), out(['Now', '2 years', '5 years'], ['Over 9 in 10 are alive after 5 years', 'A calcium channel blocker at bedtime, no smoking'], {y: 'Free of attacks (sketch)', good: [.35, .85], bad: [.35, .25]})],
-    aaoca: [['pump8', {note: 'At rest: normal'}], ['plaque8', {k: 'spasm', l1: 'Slit squeezed between the great arteries', say: 'Only at full effort'}], out(['Surgery', '3 months', '6 months'], ['Stress test before going back to sport'], {y: 'Safe exercise level (sketch)', good: [.2, .92], bad: [.2, .15], gn: 'After repair', bn: 'No repair'})],
+    aaoca: [['pump8', {note: 'At rest: normal', note2: 'The muscle gets enough blood until he runs at full effort', nonum: 1, v: {}, h: {kin: 1, dil: [0, 0, 0, 0]}}], ['plaque8', {k: 'spasm', l1: 'Slit squeezed between the great arteries', say: 'Only at full effort'}], out(['Surgery', '3 months', '6 months'], ['Stress test before going back to sport'], {y: 'Safe exercise level (sketch)', good: [.2, .92], bad: [.2, .15], gn: 'After repair', bn: 'No repair'})],
     ecpr: [vf(0, 10), organs(.08, {lac: 13}), cell('wake')],
     harlequin: [['pumpc8', {k: 'ecmo'}], lung(24), organs(.5, {lac: 4})],
     lvadsuction: [['tank8', {loss: 20, urine: 15, src: 'Vomiting', say: 'Less comes back, the pump speed stays the same'}], lad('runs'), ['sept8', {k: 'pe', say: 'The septum is pulled to the left: the right side fails'}]],

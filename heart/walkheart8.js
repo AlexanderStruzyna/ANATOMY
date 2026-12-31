@@ -74,7 +74,7 @@
       const EDV = clamp(120 * (1 + 1.5 * (dil[3] || 0)) + (kin < .7 ? 25 : 0), 45, 235), S2 = stop ? 3 : clamp(sv, 8, EDV * .8), P = loop(EDV, S2, stop ? 25 : clamp(v.sbp || 110, 25, 195), clamp(v.paop || 10, 2, 40)); c.save(); c.globalAlpha *= G.k(.5, 1.8); line(c, P, '#ff8a6a', 4, true); c.restore();
       const u = ph < .08 ? .27 + ph / .08 * .2 : ph < .38 ? .47 + (ph - .08) / .3 * .33 : ph < .48 ? .8 + (ph - .38) / .1 * .2 : (ph - .48) / .52 * .27, d = P[Math.floor((stop ? 0 : u) * (P.length - 1))]; G.dot(d[0], d[1], 7, '#ffe14a', 12);
       if (!small) G.text(960, 104, 'Gray: a healthy heart', {fs: 12, col: '#a9bcc8', al: 'right'});
-      G.readout(620, 416, 365, [[`Each beat about ${Math.round(stop ? 0 : sv)} mL` + (small ? '' : ' (normal 60 to 100)'), sv < 50 && !small || stop ? BAD : OK], [`Filling pressure (PAOP) ${v.paop ?? '--'}  ·  systolic ${v.sbp ?? '--'}`, PALE], ...(p.note ? [[p.note, YEL]] : [])], 14);
+      G.readout(620, 416, 365, p.nonum ? [[p.note || '', YEL], ...(p.note2 ? [[p.note2, PALE]] : [])] : [[`Each beat about ${Math.round(stop ? 0 : sv)} mL` + (small ? '' : ' (normal 60 to 100)'), sv < 50 && !small || stop ? BAD : OK], [`Filling pressure (PAOP) ${v.paop ?? '--'}  ·  systolic ${v.sbp ?? '--'}`, PALE], ...(p.note ? [[p.note, YEL]] : [])], 14);
       G.title(p.title);
     };
 
