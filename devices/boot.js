@@ -129,6 +129,6 @@
   // the simulator's own rows of devices (kidneys) get a button to the new page
   setInterval(() => document.querySelectorAll('.devrow[data-row]:not([data-dvw])').forEach(r => { r.dataset.dvw = 1; const id = MAP[r.dataset.row]; if (!id || !CAT[id]) return; const b = document.createElement('button'); b.className = 'btn sm'; b.textContent = '🧰'; b.title = 'Step by step, problems and fixes'; b.setAttribute('aria-label', b.title); b.onclick = e => { e.stopPropagation(); open(id); }; r.append(b); }), 1500);
   place(); setInterval(place, 1500);
-  { const q = new URLSearchParams(location.search).get('device'); if (q) { const [id, p] = q.split(':'); const t = setInterval(() => { if (document.querySelector('#load')) { const l = document.querySelector('#load'); if (l.getClientRects().length) return; } clearInterval(t); open(id, p ? 'prob' : 'in', p); }, 500); } }
+  { let q = new URLSearchParams(location.search).get('device'); if (!q) try { q = new URL(performance.getEntriesByType('navigation')[0].name).searchParams.get('device'); } catch (e) {} if (q) { const [id, p] = q.split(':'); const t = setInterval(() => { if (document.querySelector('#load')) { const l = document.querySelector('#load'); if (l.getClientRects().length) return; } clearInterval(t); open(id, p ? 'prob' : 'in', p); }, 500); } }
   window.DEVBOOT = {CAT, ids, old: k => MAP[String(k).split(':')[0]], open, need, has: id => ids.includes(id)};
 })();
