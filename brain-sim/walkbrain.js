@@ -1331,7 +1331,7 @@
   }
   window.WALKBRAIN = {build};   // the search box lists the steps of the open case
   // the 3D brain follows the steps that are about the lesion itself
-  function sync(steps, i) { if (window.STAGE3D && window.STAGE3D.sync(steps, i)) return;
+  function sync(steps, i) { if (steps[i] && steps[i].dev) return window.DEVWALK.sync(steps[i], i); if (window.STAGE3D && window.STAGE3D.sync(steps, i)) return;
     const s = steps[i]; if (s && s.sync && s.sync.best && window.__bestview && window.__bestview.focus) safe(() => window.__bestview.focus(), null); }
   // the button on a treatment step
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.wbdo'); if (!b) return; const k = b.dataset.i;
@@ -1345,7 +1345,7 @@
   // hide the button when no case is open; close the player when the case changes
   // every home-made patient has the same pid, so the injuries are part of the id: a new mix gets new steps
   const curId = () => safe(() => SC && (SC.pid === 'mymix' ? 'mymix#' + SC._mixk + SC.anticoag : SC.pid), null);
-  setInterval(() => { const id = curId(); document.querySelectorAll('#p-clin>.cwbtn').forEach(b => { b.style.display = id ? '' : 'none'; }); if (window.CaseWalk) window.CaseWalk.caseChanged(id || ''); }, 900);
-  const reg = () => window.CaseWalk ? (window.CaseWalk.register({sim: 'brain-sim', beside: '.stage' /* three across: 3D brain, the step window, the side menu with the vitals, ICP and CPP */, clear: '#pnlTab', host: '#ntbar', current: curId, build: id => build(String(id).split('#')[0]), anims: A, sync, unfollow: () => { if (window.STAGE3D) window.STAGE3D.stop(); }, reset: () => {}, closed: () => { if (window.STAGE3D) window.STAGE3D.stop(); }}), true) : false;
+  setInterval(() => { const id = curId(); document.querySelectorAll('#p-clin>.cwbtn').forEach(b => { b.style.display = id ? '' : 'none'; }); if (window.CaseWalk && !(window.CaseWalk.cur && /^dev:/.test(window.CaseWalk.cur.id))) window.CaseWalk.caseChanged(id || ''); }, 900);   // a device walk (devwalk.js) belongs to no case, so a change of case does not close it
+  const reg = () => window.CaseWalk ? (window.CaseWalk.register({sim: 'brain-sim', beside: '.stage' /* three across: 3D brain, the step window, the side menu with the vitals, ICP and CPP */, clear: '#pnlTab', host: '#ntbar', current: curId, build: id => /^dev:/.test(id) ? window.DEVWALK && window.DEVWALK.build(id) : build(String(id).split('#')[0]), anims: A, sync, unfollow: () => { if (window.STAGE3D) window.STAGE3D.stop(); }, reset: () => {}, closed: () => { if (window.STAGE3D) window.STAGE3D.stop(); }}), true) : false;
   if (!reg()) { const t = setInterval(() => { if (reg()) clearInterval(t); }, 300); }
 })();
