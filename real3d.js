@@ -336,7 +336,7 @@
   var F_DECL = '\nuniform sampler2D r3dC;\nuniform sampler2D r3dN;\nuniform vec4 r3dA;\nuniform vec4 r3dB;\nuniform vec4 r3dF;\nuniform vec4 r3dS;\nuniform vec4 r3dM;\nuniform vec4 r3dV;\nuniform float r3dD;\n' +
     'varying vec3 vR3dP;\nvarying vec3 vR3dN;\nvarying vec3 vR3dT;\nvarying vec3 vR3dA;\nvarying vec3 vR3dB;\nvarying vec3 vR3dK;\nvarying float vR3dW;\nvarying float vR3dS;\nvarying float vR3dL;\nvarying float vR3dR;\nvarying float vR3dE;\nuniform vec4 r3dG;\n' +
     '#if __VERSION__ >= 300\n#define R3G( s, u, x, y ) textureGrad( s, u, x, y )\n#else\n#define R3G( s, u, x, y ) texture2D( s, u )\n#endif\n' +
-    'vec3 r3dNs = vec3( 0.0, 0.0, 1.0 );\nvec3 r3dNf = vec3( 0.0, 0.0, 1.0 );\nfloat r3dOn = 0.0;\nfloat r3dFd = 1.0;\nfloat r3dFs = 0.0;\nfloat r3dLd = 0.0;\nfloat r3dLe = 0.0;\nvec3 r3dTt, r3dTa, r3dTb;\nfloat r3dVar = 0.0;\nfloat r3dSo = 0.0;\nfloat r3dHr = 0.0;\n#ifdef R3D_MAP\nuniform sampler2D r3dH;\nuniform vec4 r3dU;\n#endif\n#ifdef R3D_BODY\nvarying vec2 vR3dH;\n#endif\n#ifdef R3D_VES\nvarying float vR3dO;\nfloat r3vf = 0.0; vec3 r3vp = vec3( 0.0 );\n#ifdef R3D_NZ\n#define R3VN( p ) texture( r3dNz, ( p ) * 0.03125 ).x\n#else\n#define R3VN( p ) 0.5\n#endif\n#endif\n' +
+    'vec3 r3dNs = vec3( 0.0, 0.0, 1.0 );\nvec3 r3dNf = vec3( 0.0, 0.0, 1.0 );\nfloat r3dOn = 0.0;\nfloat r3dFd = 1.0;\nfloat r3dFs = 0.0;\nfloat r3dLd = 0.0;\nfloat r3dLe = 0.0;\nvec3 r3dTt, r3dTa, r3dTb;\nfloat r3dVar = 0.0;\nfloat r3dSo = 0.0;\nfloat r3dHr = 0.0;\nvec3 r3dCg = vec3( 0.0 );\n#ifdef R3D_BODY\nfloat r3hG( float s, float w ) { return exp( -0.5 * s * s / ( w * w ) ); }\nvoid r3hL( float s, vec3 g, float w, float d, float k, float px, inout float dk, inout vec3 gr ) { float we = max( w, 0.7 * px ), f = w / we, e = r3hG( s, we ); dk += k * f * r3hG( s, we * 1.5 ); gr += d * f * ( s / ( we * we ) ) * e * g; }\nvoid r3hJ( vec3 q, vec3 n, vec3 J, vec3 A, vec3 P, float rr, vec2 c, float dors, float px, inout float dk, inout vec3 gr ) { vec3 o = q - J; float d = dot( o, A ); if ( abs( d ) > 2.6 ) return; vec3 p = o - A * d; float r = length( p ); if ( r > rr ) return; float s = dot( n, P ), f = smoothstep( rr, rr * 0.75, r ), wp = f * smoothstep( -0.3, 0.35, s );\n  r3hL( d - c.x, A, 0.03, 0.02 * wp, 0.26 * wp, px, dk, gr ); if ( c.y < 9.0 ) r3hL( d - c.y, A, 0.03, 0.017 * wp, 0.22 * wp, px, dk, gr );\n  float wd = f * smoothstep( -0.1, -0.6, s ) * dors * smoothstep( 0.07, 0.025, px ); if ( wd > 0.001 ) { float u = d / 0.16 + 0.35 * sin( 3.0 * dot( p, vec3( 0.3, 0.5, 0.8 ) ) ), e = exp( - d * d / 0.3 ) * wd * ( 0.65 + 0.35 * sin( 2.7 * u + 3.0 * dot( p, vec3( 0.8, 0.2, 0.5 ) ) ) ); dk += 0.06 * e * ( 0.5 - 0.5 * cos( 6.2832 * u ) ); gr += A * ( 0.004 * e * 39.3 * sin( 6.2832 * u ) ); } }\nvoid r3hC( float a, float b, vec3 U, vec3 V, vec3 k, vec2 lim, vec2 fade, float w, float d, float dk0, float wp, float px, inout float dk, inout vec3 gr ) { if ( b < lim.x - 0.3 || b > lim.y + 0.3 ) return; float ab = k.x + k.y * b + k.z * b * b + 0.03 * sin( 3.1 * b + 0.7 ) + 0.012 * sin( 9.7 * b ), sl = k.y + 2.0 * k.z * b + 0.093 * cos( 3.1 * b + 0.7 ) + 0.116 * cos( 9.7 * b ); float ns = inversesqrt( 1.0 + sl * sl ), s = ( a - ab ) * ns; vec3 g = ( U - V * sl ) * ns; float t = min( smoothstep( lim.x, lim.x + fade.x, b ), smoothstep( lim.y, lim.y - fade.y, b ) ) * wp; if ( t < 0.001 ) return; r3hL( s, g, w * ( 0.6 + 0.4 * t ), d * t, dk0 * t, px, dk, gr ); }\n#endif\n#ifdef R3D_MAP\nuniform sampler2D r3dH;\nuniform vec4 r3dU;\n#endif\n#ifdef R3D_BODY\nvarying vec2 vR3dH;\n#endif\n#ifdef R3D_VES\nvarying float vR3dO;\nfloat r3vf = 0.0; vec3 r3vp = vec3( 0.0 );\n#ifdef R3D_NZ\n#define R3VN( p ) texture( r3dNz, ( p ) * 0.03125 ).x\n#else\n#define R3VN( p ) 0.5\n#endif\n#endif\n' +
     // two soft lamps that stay with the camera (view space): a large one up and to the left, a small one to the right
     'vec3 r3dLamp( vec3 d, float k, float g ) {\n' +
     '  float a = dot( d, vec3( -0.45, 0.72, 0.53 ) ), b = dot( d, vec3( 0.74, 0.28, 0.61 ) );\n' +
@@ -460,6 +460,38 @@
     '      vec3 b = mix( mix( mix( diffuse, vec3( 0.70, 0.30, 0.225 ), 0.6 ), vec3( 0.80, 0.55, 0.46 ), 0.65 * vR3dH.x ), vec3( 0.80, 0.66, 0.50 ), vR3dH.y );\n' +
     '      diffuseColor.rgb = b * mix( vec3( 1.0 ), vec3( 0.62, 0.40, 0.36 ), saturate( vR3dR ) ); roughnessFactor = 0.24;\n' +
     '    } else diffuseColor.rgb *= exp2( vR3dH.x * vec3( 0.03, -0.72, -0.60 ) - vR3dH.y * vec3( 0.42, 0.72, 1.0 ) );\n' +
+    // the hands: the creases of the palm (distal, proximal, thenar, two at the wrist), the flexion creases of the fingers and the folds over the
+    // knuckles. Both hands are alike (x mirrored). The palm's frame and the joints come from the model's own bones (tools/skin/head.py prints
+    // them; the finger joints lie 1 cm and 0.7 cm under the knuckle spots of fine/head.bin; tools/skin/hands.py prints these lines): origin O at the middle of the palm, U toward the
+    // middle finger, V toward the thumb, W out of the palm. A crease is a narrow groove: darker, and the surface tilts into it (r3dCg, in the
+    // body's frame, is added to the relief in F_NORMAL). px is the size of a point in cm: a groove narrower than a point is widened and faded
+    '    if ( vR3dS < 1.5 && vR3dP.y < 86.0 && vR3dP.y > 60.0 && abs( vR3dP.x ) > 18.0 ) {\n' +
+    '      vec3 q = vec3( abs( vR3dP.x ), vR3dP.yz ), nb = normalize( vR3dN ); nb.x *= sign( vR3dP.x ); float px = max( length( dFdx( vR3dP ) ), length( dFdy( vR3dP ) ) ), dk = 0.0; vec3 gr = vec3( 0.0 );\n' +
+    '      const vec3 r3hO = vec3( 25.970, 77.780, 13.380 ), r3hU = vec3( 0.124, -0.987, -0.099 ), r3hV = vec3( 0.992, 0.124, 0.001 ), r3hW = vec3( 0.011, -0.099, 0.995 );\n' +
+    '      vec3 o = q - r3hO; float a = dot( o, r3hU ), b = dot( o, r3hV ), wp = smoothstep( 0.05, 0.4, dot( nb, r3hW ) ) * smoothstep( 4.6, 4.0, a );\n' +
+    '      if ( wp > 0.001 ) {\n' +
+    '        r3hC( a, b, r3hU, r3hV, vec3( 3.6, 0.22, -0.06 ), vec2( -5.2, 1.5 ), vec2( 0.3, 0.7 ), 0.035, 0.022, 0.30, wp, px, dk, gr );\n' +      // distal palmar crease: from the ulnar edge to between the index and middle fingers
+    '        r3hC( a, b, r3hU, r3hV, vec3( 1.5, 0.5, 0.02 ), vec2( -3.0, 4.2 ), vec2( 0.9, 0.3 ), 0.035, 0.022, 0.30, wp, px, dk, gr );\n' +       // proximal palmar crease: from the radial edge, fading out toward the ulnar side
+    '        r3hC( b, a, r3hV, r3hU, vec3( 1.338, 0.492, 0.058 ), vec2( -3.9, 3.4 ), vec2( 0.8, 0.8 ), 0.04, 0.022, 0.28, wp, px, dk, gr );\n' +      // thenar crease: around the ball of the thumb, from the wrist up to the proximal crease
+    '        r3hC( a, b, r3hU, r3hV, vec3( -3.9, 0.0, -0.02 ), vec2( -2.9, 2.9 ), vec2( 0.6, 0.6 ), 0.035, 0.016, 0.20, wp, px, dk, gr );\n' +      // wrist creases
+    '        r3hC( a, b, r3hU, r3hV, vec3( -4.9, 0.0, -0.02 ), vec2( -2.7, 2.7 ), vec2( 0.8, 0.8 ), 0.035, 0.012, 0.14, wp, px, dk, gr );\n' +
+    '      }\n' +
+    '      r3hJ( q, nb, vec3( 28.429, 72.784, 13.655 ), vec3( 0.314, -0.807, 0.500 ), vec3( -0.211, 0.454, 0.865 ), 1.60, vec2( 1.7, 9.0 ), 0.3, px, dk, gr );\n' +
+    '      r3hJ( q, nb, vec3( 29.472, 69.754, 15.017 ), vec3( 0.281, -0.628, 0.726 ), vec3( -0.341, 0.642, 0.687 ), 1.60, vec2( -0.2, 0.2 ), 0.6, px, dk, gr );\n' +
+    '      r3hJ( q, nb, vec3( 29.987, 68.840, 17.064 ), vec3( 0.224, -0.397, 0.890 ), vec3( -0.525, 0.720, 0.453 ), 1.44, vec2( 0.0, 0.32 ), 0.35, px, dk, gr );\n' +
+    '      r3hJ( q, nb, vec3( 26.505, 73.085, 13.659 ), vec3( 0.157, -0.793, 0.588 ), vec3( -0.125, 0.575, 0.809 ), 1.60, vec2( 1.7, 9.0 ), 0.3, px, dk, gr );\n' +
+    '      r3hJ( q, nb, vec3( 27.213, 69.657, 15.768 ), vec3( 0.121, -0.669, 0.733 ), vec3( -0.141, 0.719, 0.680 ), 1.60, vec2( -0.2, 0.2 ), 0.6, px, dk, gr );\n' +
+    '      r3hJ( q, nb, vec3( 27.405, 68.409, 17.809 ), vec3( 0.080, -0.520, 0.850 ), vec3( -0.139, 0.839, 0.526 ), 1.44, vec2( 0.0, 0.32 ), 0.35, px, dk, gr );\n' +
+    '      r3hJ( q, nb, vec3( 24.423, 73.416, 13.793 ), vec3( 0.084, -0.818, 0.569 ), vec3( -0.057, 0.566, 0.823 ), 1.50, vec2( 1.7, 9.0 ), 0.3, px, dk, gr );\n' +
+    '      r3hJ( q, nb, vec3( 24.772, 70.179, 15.551 ), vec3( 0.061, -0.633, 0.771 ), vec3( -0.072, 0.768, 0.636 ), 1.50, vec2( -0.2, 0.2 ), 0.6, px, dk, gr );\n' +
+    '      r3hJ( q, nb, vec3( 24.848, 69.278, 17.612 ), vec3( 0.034, -0.401, 0.916 ), vec3( -0.069, 0.913, 0.402 ), 1.35, vec2( 0.0, 0.32 ), 0.35, px, dk, gr );\n' +
+    '      r3hJ( q, nb, vec3( 22.984, 74.283, 13.802 ), vec3( -0.114, -0.804, 0.583 ), vec3( 0.114, 0.573, 0.812 ), 1.35, vec2( 1.7, 9.0 ), 0.3, px, dk, gr );\n' +
+    '      r3hJ( q, nb, vec3( 22.638, 71.589, 15.319 ), vec3( -0.108, -0.681, 0.724 ), vec3( 0.155, 0.708, 0.689 ), 1.35, vec2( -0.2, 0.2 ), 0.6, px, dk, gr );\n' +
+    '      r3hJ( q, nb, vec3( 22.452, 70.574, 16.915 ), vec3( -0.098, -0.534, 0.840 ), vec3( 0.211, 0.813, 0.542 ), 1.22, vec2( 0.0, 0.32 ), 0.35, px, dk, gr );\n' +
+    '      r3hJ( q, nb, vec3( 30.494, 77.680, 14.650 ), vec3( 0.210, -0.900, 0.381 ), vec3( -0.866, 0.010, 0.500 ), 2.0, vec2( 0.5, 9.0 ), 0.3, px, dk, gr );\n' +
+    '      r3hJ( q, nb, vec3( 31.354, 75.128, 15.493 ), vec3( -0.050, -0.760, 0.648 ), vec3( -0.923, 0.283, 0.261 ), 1.8, vec2( -0.15, 0.15 ), 0.8, px, dk, gr );\n' +
+    '      diffuseColor.rgb *= 1.0 - min( dk, 0.6 ); r3dCg = vec3( gr.x * sign( vR3dP.x ), gr.yz );\n' +
+    '    }\n' +
     '    float a = length( vec3( abs( vR3dP.x ) - 10.72, vR3dP.y - 122.5, ( vR3dP.z - 21.4 ) * 0.8 ) ) + ( r3g - 1.0 ) * 1.5; diffuseColor.rgb *= mix( vec3( 1.0 ), vec3( 0.66, 0.43, 0.41 ), smoothstep( 1.42, 1.12, a ) * ( 0.8 + 0.2 * smoothstep( 0.6, 0.4, a ) ) );\n' +
     '  }\n  #endif\n' +
     '  #endif\n' +
@@ -475,6 +507,7 @@
     '  #ifdef DOUBLE_SIDED\n    r3s *= gl_FrontFacing ? 1.0 : -1.0;\n  #endif\n' +
     '  #ifdef FLIP_SIDED\n    r3s = -r3s;\n  #endif\n' +
     '  vec3 r3v = ( normalize( r3dTt ) * r3d.x + normalize( r3dTa ) * r3d.y + normalize( r3dTb ) * r3d.z ) * r3s;\n' +
+    '  #ifdef R3D_BODY\n  r3v += normalize( r3dTt ) * r3dCg.x + normalize( r3dTa ) * r3dCg.y + normalize( r3dTb ) * r3dCg.z;\n  #endif\n' +      // the creases of the hands (above)
     // a wall of living tissue is never quite round: the light runs over it in broken streaks instead of one straight line
     '  #if defined( R3D_VES ) && defined( R3D_NZ )\n  { vec3 q = vR3dP * vec3( 1.0, 0.5, 1.0 ), u = ( texture( r3dNz, q * 0.034 + 0.13 ).yzw - 0.5 ) * 0.50 + ( texture( r3dNz, q * 0.098 + 0.41 ).yzw - 0.5 ) * 0.36 + ( texture( r3dNz, q * 0.31 + 0.77 ).yzw - 0.5 ) * 0.20 * r3dFd;\n' +
     '    r3v += normalize( r3dTt ) * u.x + normalize( r3dTa ) * u.y + normalize( r3dTb ) * u.z; }\n  #endif\n' +

@@ -212,6 +212,13 @@ The bones simulator draws every treatment on the real model. Which file does wha
   `tools/skin/bones.mjs` (its head tells how; put the numbers it prints into `SKIN` in `core.js`). `../head3d.js` lays ears, hair, brows, lashes, eyes
   and nails on it and lets them follow when points of the skin move (`userData.base` = the unmoved points). A place that is no skin, such as
   the shorts, is named to `../real3d.js` with `#define R3D_NOT <condition>`; `material.userData.open(shader)` cuts the hair open together with the skin.
+- The creases of the hands (2026-12-31) are drawn by the skin shader itself (`../real3d.js`, the body block of section 12: `r3hC` a crease
+  across the palm, `r3hJ` a finger joint): the distal and proximal palmar creases, the thenar crease, two wrist creases, the flexion creases of
+  every finger joint and faint folds over the knuckles. A crease is a narrow groove: the color darkens and the surface tilts into it
+  (`r3dCg`, added to the relief in `F_NORMAL`); a groove narrower than a point of the picture is widened and faded, so nothing sparkles at a
+  distance. The palm's frame and the joints are constants in the shader, printed by `tools/skin/hands.py` from the knuckle spots of
+  `fine/head.bin` (paste them again after `head.py` made a new head.bin). The wrist creases sit at the wrist joint (the distal ends of the
+  radius and the scaphoid lie at y 81.6 to 82.2 in the bones model). Both hands are alike (x mirrored, like the spots).
 - Fields of a case (`scn-*.js`): `sect` (a flat cut with spots), `cut:['x', v]` (cut through the whole body), `open`, `wound`, `veil:[part, words]` (a part
   stays see-through until the repair), `noLig`, `hide`, `eye`, `zoom`, `rodLevels`, `txReduce`, `txn` (own name and reason of a treatment).
 - Words of the treatments: `txguide.js` (general), `txfit.js` (own name, reason and steps for one case). `guideOf()` in `ui.js` picks them, and
