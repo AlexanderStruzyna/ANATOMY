@@ -4,7 +4,7 @@
 // the aorta, the stretched left ventricle, wet lungs, the arterial line and the numbers. Text and values: ecmodata.js.
 // One shared root file (not copied into the simulators). Loaded as <script type="module" src="../ecmo.js?v=N" data-sim="heart">.
 // three.js and the body load only when the window first opens. window.EcmoTypes = {open(id, step), close, list}; ?ecmo=<id>[&estep=n].
-import {TYPES, FILTERS, SOURCES} from './ecmodata.js?v=691';
+import {TYPES, FILTERS, SOURCES} from './ecmodata.js?v=963';
 const URLB = f => new URL(f, import.meta.url).href;
 let T, Orbit, HT;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -30,7 +30,7 @@ export function solve(id, p) {
   // stretched LV: circuit pressure against a heart that can not eject, unless it is vented
   const ventK = !p.vent ? 1 : id === 'ecpella' || id === 'lava' || id === 'va-cen' ? .06 : .55;
   s.dist = va ? clamp((qa - 1.6) / 2.6) * clamp((.36 - h) / .3) * ventK : k === 'vp' ? clamp((.45 - h) / .3) * clamp(q / 4) : 0;
-  s.edema = clamp(s.dist * 1.1 - .15);
+  s.edema = Math.max(clamp(s.dist * 1.1 - .15), p.wet ? .75 : 0);
   const lung = (id === 'ecco2r' ? .52 + 1.2 * l : l) * (1 - .75 * s.edema);   // ECCO2R patients: the problem is mostly CO2, the ventilator still oxygenates
   let sv = .65, sn = .9, pa = .65, mean = .9;
   const back = va ? 0 : Math.min(q * (1 - R), Qlv * .97), backV = k === 'vav' ? Math.min(qv * (1 - R), Qlv * .97) : 0;
@@ -51,12 +51,12 @@ export function solve(id, p) {
   const cpr = va && qa < .5;
   if (cpr) { for (const key of ['cor', 'rarm', 'rbr', 'lbr', 'larm', 'gut', 'leg', 'asc']) s[key] = .45; sv = .22; sn = .45; pa = .22; }
   let drain = R + (1 - R) * sv; if (id === 'lava' && p.vent) drain = .68 * sv + .32 * sn;
-  const vaN = 4.3 * (.32 + .68 * l) * (id === 'ecco2r' ? 1.217 : 1), vaM = (p.sw ?? 3) * (id === 'ecco2r' ? .31 : .62) * q / (q + 1.2);
+  const vaN = 4.3 * (.32 + .68 * l) * (id === 'ecco2r' ? 1.217 : 1), vaM = (p.sw ?? 3) * (id === 'ecco2r' ? .31 : .62) * q / (q + 1.2) * (p.clot ? .3 : 1);   // a clotted membrane clears much less CO2
   s.co2 = cpr ? 80 : clamp(172 / (vaN + vaM), 22, 120); s.ph = clamp(7.4 - .0075 * (s.co2 - 40), 6.95, 7.55);
   s.map = cpr ? 35 : clamp(22 + 10 * Q, 25, 98); s.pp = cpr ? 18 : clamp(11.5 * qn, 0, 48) + (id === 'va-iabp' && p.vent ? 12 : 0);
   if (s.pp < 3) s.pp = 1.5; s.la = Math.round(9 + 24 * s.dist + (cpr ? 8 : 0));
   Object.assign(s, {q, qa, qv, R, qn, imp, Qlv, Q, f, sv, sn, pa, drain, lung, cpr, av: qn > .15, foot: va ? (id === 'va-cen' || id === 'va-ax' ? 1 : p.dpc ? 1 : .22) : 1,
-    chat: id === 'vva' && q < 3.6 ? 1 : 0, eff: (back + backV) / Math.max(.1, Qlv)});
+    chat: p.one || p.tamp ? 1 : 0, eff: (back + backV) / Math.max(.1, Qlv)});
   return s;
 }
 // saturation -> color of blood, realistic but with enough contrast to compare 100, 85 and 65%
@@ -69,7 +69,7 @@ let H3, V, W = null, BODY = null;
 const VW = {   // view boxes [min, max, direction]
   full: [[-60, 44, 0], [24, 163, 24], [-.12, .04, 1]], upper: [[-31, 76, 0], [27, 164, 20], [0, .04, 1]], trunk: [[-17, 74, 0], [16, 148, 20], [-.12, .03, 1]],
   chest: [[-13, 108, 0], [13, 138, 20], [-.1, .06, 1]], heart: [[-6.5, 115.5, 6], [9.5, 133.5, 18], [-.06, .05, 1]], neck: [[-19, 117, 0], [7, 149, 20], [-.35, .08, 1]],
-  groin: [[-15, 70, 0], [15, 101, 20], [0, .02, 1]], leg: [[-14, 2, 0], [15, 100, 20], [.12, .03, 1]], aorta: [[-14, 84, 0], [14, 140, 18], [-.28, .04, 1]], circuit: [[-68, 46, 0], [-34, 106, 30], [.25, .1, 1]]};
+  groin: [[-15, 70, 0], [15, 101, 20], [0, .02, 1]], leg: [[-14, 2, 0], [15, 100, 20], [.12, .03, 1]], aorta: [[-14, 84, 0], [14, 140, 18], [-.28, .04, 1]], memb: [[-60, 68, 0], [-38, 93, 26], [.2, .06, 1]], circuit: [[-68, 46, 0], [-34, 106, 30], [.25, .1, 1]]};
 const NEED = new Set(['asc', 'arch', 'desc', 'bct', 'svc', 'ivc', 'ra_R', 'ra_L', 'rv_R', 'rv_L', 'celiac', 'sma', 'ima', 'basilar', 'rhv', 'mhv', 'lhv']);
 const SIDE = ['cca', 'ica', 'vert', 'mca', 'sub', 'ax', 'brach', 'rad', 'uln', 'cia', 'eia', 'iia', 'cfa', 'sfa', 'pfa', 'pop', 'ata', 'tpt', 'pta', 'pera', 'ij', 'iju', 'bcv', 'scv', 'axv', 'brv', 'civ', 'eiv', 'iiv', 'cfv', 'fv', 'popv', 'ptv'];
 for (const k of SIDE) { NEED.add(k + '_R'); NEED.add(k + '_L'); }
@@ -298,6 +298,27 @@ function balloon() {
 }
 // moving red cells. on(state) = L/min on this path; u0/u1 can depend on the state (mixing zone)
 function path(pts, sat, o = {}) { const P = sampler(thin(pts), 160), n = o.n || 40; let L = 0; for (let i = 1; i < P.length; i++) L += P[i].distanceTo(P[i - 1]); W.paths.push({P, L, sat, on: o.on || (() => 5), u0: o.u0 || (() => 0), u1: o.u1 || (() => 1), r: o.r ?? .4, sp: o.sp || 5, sz: o.sz || .24, pulse: o.pulse, ph: [...Array(n)].map((_, i) => ({u: (i + Math.random() * .6) / n, x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() * 2 - 1, a: Math.random() * 6})) }); }
+// what a problem looks like on this body: each one is drawn only while its switch is on
+const FLAGS = ['arm', 'snare', 'tamp', 'perf', 'clot', 'wet', 'one'];
+function trouble(id, p) {
+  const D = W.dev, S = W.sites, dark = () => new T.MeshPhysicalMaterial({color: 0x3d0508, roughness: .35, clearcoat: .7}), mk = (g, m, at, ro = 4) => { const o = new T.Mesh(g, m); if (at) o.position.copy(at); o.renderOrder = ro; D.add(o); return o; };
+  let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+  if (p.tamp) {   // blood fills the sac behind and around the heart; the front half is cut away with the heart
+    const c = H3(.1, -.5, .16), rx = 6.7, ry = 6.6; const sh = mk(new T.SphereGeometry(1, 48, 24, 0, Math.PI, 0, Math.PI), new T.MeshPhysicalMaterial({color: 0x5a0a0e, roughness: .4, clearcoat: .6, side: T.DoubleSide}), c, 1.5); sh.rotation.y = Math.PI; sh.scale.set(rx, ry, 5.6);
+    const g = new T.IcosahedronGeometry(1, 3), A = g.attributes.position; for (let i = 0; i < A.count; i++) { const k = 1 + .13 * Math.sin(A.getX(i) * 5 + 1) * Math.cos(A.getY(i) * 6 + A.getZ(i) * 4); A.setXYZ(i, A.getX(i) * k, A.getY(i) * k, A.getZ(i) * k); } g.computeVertexNormals();
+    for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2, b = mk(g, dark(), V(c.x + Math.cos(a) * (rx - .55), c.y + Math.sin(a) * (ry - .5), c.z - .25 + rnd() * .3), 1.6); b.scale.set(.75 + rnd() * .35, .7 + rnd() * .35, .45); b.rotation.set(rnd() * 6, rnd() * 6, rnd() * 6); }
+    S.sac = V(c.x - rx * .72, c.y - ry * .66, c.z);
+  }
+  if (p.perf) {   // the wire goes on through the floor of the right ventricle into the sac
+    const hole = H3(-1.1, -4.3, 1.7), pts = [RAp().add(V(.1, .3, .5)), TVp(), H3(-1.2, -2.6, 1.7), hole, H3(-1.3, -5.6, 1.9), H3(-2.4, -6, 2.1)]; mk(loft(sampler(pts, 60), .13, 10), steel(), null, 6);
+    const r = mk(new T.TorusGeometry(.36, .15, 10, 24), dark(), hole, 6); r.rotation.x = Math.PI / 2; S.hole = hole; path([H3(-.9, -3, 1.5), hole, H3(-1.6, -5.4, 2), H3(-3.4, -5.2, 1.6), H3(-5, -3.4, 1.1)], x => x.sv, {n: 40, r: .3, on: () => 5, sp: 5, sz: .22});
+  }
+  if (p.clot) {   // dark clot on the face of the membrane lung and at its corners
+    const k = id === 'ecco2r' ? .72 : 1, g = new T.SphereGeometry(1, 16, 10), c = W.pt.ox; for (let i = 0; i < 26; i++) { const a = rnd() * 6.3, r = (i < 9 ? 3.6 + rnd() * 1.4 : rnd() * 3.4) * k, o = mk(g, dark(), V(c.x + Math.cos(a) * r, c.y + Math.sin(a) * r, 14 + 2.25 * k), 6.5); const z = (.45 + rnd() * .85) * k; o.scale.set(z * (1 + rnd() * .6), z, .3 * k); o.rotation.z = rnd() * 3; }
+  }
+  if (p.arm) { const P = [...run('ax_R', .25, 1), ...run('brach_R', 0, 1), ...run('rad_R', 0, .95)], q = sampler(thin(P), 120); const o = mk(loft(q, q.map((_, i) => 4.6 - 1.7 * i / 120 + .25 * Math.sin(i * .5)), 28), glass(new T.MeshStandardMaterial({color: 0xd8352c, roughness: .5}), .16, .5, 'arm'), null, 41); o.userData.arm = 1; }
+  if (p.snare) { const a = vp('ax_R', .3), b = vp('ax_R', .34), r = mk(new T.TorusGeometry(.5, .13, 12, 30), plast(0x3aa0ff), a, 12); r.quaternion.setFromUnitVectors(V(0, 0, 1), b.sub(a).normalize()); S.snare = a; }
+}
 function build(id, p) {
   W.dev.traverse(o => { if (o.geometry) o.geometry.dispose(); }); W.dev.clear(); W.lines = []; W.sats = []; W.paths = []; W.sites = {}; W.dpc = W.vent = W.iabp = null; W.built = id + '|' + (p.d ?? '') + '|' + (p.mal ?? '');
   const small = id === 'ecco2r'; circuit(small); const V1 = x => x.qv, svcEnd = vp('svc', 1), toRA = id === 'vva' ? [RAp()] : [RAp(), svcEnd.clone().add(V(0, -.7, .1))], dn = y => yU('ivc', y);
@@ -309,14 +330,15 @@ function build(id, p) {
   else {
     if (id === 'lava') { const sep = H3(-1.5, .5, -1.5); fem({ext: p.vent ? [H3(-3.0, -1.4, -.8), sep, LAp()] : [RAp()], holes: 16, r: .37}); W.sites.sep = sep; W.sites.la = LAp(); }
     else if (id === 'va-cen') { const sk = V(-4.5, 119, 23.5), rt = RAp().add(V(.1, .1, .2)); line([sk, V(-4.2, 122.5, 21), H3(-4.2, 1.6, 4), H3(-3.6, .8, 1.6), rt], .5, x => x.drain, {can: 1, holes: 6, dir: -1, hs: .5}); W.sites.drain = rt; W.sites.chest = V(-1, 124, 21.5); line(toPump(sk, V(-.3, -.6, .7).normalize(), 62), TR, x => x.drain); }
-    else fem({ext: toRA, flow: id === 'vva' ? (x => x.q * .55) : undefined});
-    if (id === 'vva') { const s = SITE.ij(); line([s.skin, ...s.in, ...run('svc', .1, 1), svcEnd.clone().add(V(-.1, -.7, .1))], .3, x => x.drain, {can: 1, holes: 6, hs: .6, dir: -1, flow: x => x.q * .45}); W.sites.jug = s.skin; W.sites.svcTip = svcEnd; const y = V(CX + 4, 55, 24.5); line([s.skin, s.skin.clone().addScaledVector(s.d, 3), V(-14, 146, 19), V(-26, 132, 21), V(-36, 104, 25), V(-42, 70, 26), y], TR, x => x.drain, {flow: x => x.q * .45}); conn(y, V(1, .4, 0), .8); W.sites.y = y; conn(s.skin.clone().addScaledVector(s.d, 2.2), s.d, .45); }
-    if (id === 'va-ax') { const a = vp('ax_R', .12), sk = a.clone().add(V(-1.6, -3.6, 8)); line([sk, a.clone().add(V(-1, -1.8, 5)), a.clone().add(V(-.3, -.4, 1.6)), a], .42, () => 1, {flow: x => x.qa}); const gr = new T.Mesh(loft(sampler([a, a.clone().add(V(-.3, -.4, 1.6)), a.clone().add(V(-1, -1.8, 5))], 30), .47, 16), new T.MeshStandardMaterial({color: 0xf4f0e6, roughness: .85})); W.dev.add(gr); W.sites.graft = a.clone().add(V(-.6, -1.2, 3.6)); W.sites.ret = a; line([W.pt.oxOut, V(CX + 11, 82, 18), V(-36, 104, 25), V(-22, 118, 25), sk.clone().add(V(-3, -4, 3)), sk], TR, () => 1); path([...run('ax_R', .12, 0), ...run('sub_R', 1, 0), ...run('bct', 1, 0)], () => 1, {n: 60, r: .28, on: x => x.qa * .8, sp: 7, sz: .19}); path([...run('ax_R', .12, 1), ...run('brach_R', 0, 1), ...run('rad_R', 0, 1)], () => 1, {n: 70, r: .1, on: x => x.qa * 1.2, sp: 6, sz: .12}); }
+    else fem({ext: toRA, flow: id === 'vva' && !p.one ? (x => x.q * .55) : undefined});
+    if (id === 'vva' && !p.one) { const s = SITE.ij(); line([s.skin, ...s.in, ...run('svc', .1, 1), svcEnd.clone().add(V(-.1, -.7, .1))], .3, x => x.drain, {can: 1, holes: 6, hs: .6, dir: -1, flow: x => x.q * .45}); W.sites.jug = s.skin; W.sites.svcTip = svcEnd; const y = V(CX + 4, 55, 24.5); line([s.skin, s.skin.clone().addScaledVector(s.d, 3), V(-14, 146, 19), V(-26, 132, 21), V(-36, 104, 25), V(-42, 70, 26), y], TR, x => x.drain, {flow: x => x.q * .45}); conn(y, V(1, .4, 0), .8); W.sites.y = y; conn(s.skin.clone().addScaledVector(s.d, 2.2), s.d, .45); }
+    if (id === 'va-ax') { const a = vp('ax_R', .12), sk = a.clone().add(V(-1.6, -3.6, 8)); line([sk, a.clone().add(V(-1, -1.8, 5)), a.clone().add(V(-.3, -.4, 1.6)), a], .42, () => 1, {flow: x => x.qa}); const gr = new T.Mesh(loft(sampler([a, a.clone().add(V(-.3, -.4, 1.6)), a.clone().add(V(-1, -1.8, 5))], 30), .47, 16), new T.MeshStandardMaterial({color: 0xf4f0e6, roughness: .85})); W.dev.add(gr); W.sites.graft = a.clone().add(V(-.6, -1.2, 3.6)); W.sites.ret = a; line([W.pt.oxOut, V(CX + 11, 82, 18), V(-36, 104, 25), V(-22, 118, 25), sk.clone().add(V(-3, -4, 3)), sk], TR, () => 1); path([...run('ax_R', .12, 0), ...run('sub_R', 1, 0), ...run('bct', 1, 0)], () => 1, {n: 60, r: .28, on: x => x.qa * .8, sp: 7, sz: .19}); path([...run('ax_R', .12, 1), ...run('brach_R', 0, 1), ...run('rad_R', 0, 1)], () => 1, {n: 70, r: p.arm ? .16 : .1, on: x => p.arm ? 5 : .9, sp: p.arm ? 9 : 4, sz: p.arm ? .17 : .12}); }
     else if (id === 'va-cen') { const a = vp('asc', .62), sk = V(2.5, 121, 23.5); line([sk, V(2.2, 126, 21), a.clone().add(V(.6, .6, 4)), a.clone().add(V(0, .1, .4))], .33, () => 1, {can: 1, flow: x => x.qa}); W.sites.ret = a; line([W.pt.oxOut, V(CX + 11, 82, 18), V(-32, 98, 26), V(-10, 110, 27), V(1, 115, 27), sk], TR, () => 1); if (p.vent) { const g = new T.Group(); W.dev.add(g); W.vent = g; line([V(-1.5, 119, 23), H3(-3.5, 2.6, 2), H3(-3.6, 1.6, -3.4), LAp(), MVp(), LVp()], .2, x => x.sn, {can: 1, dir: -1, holes: 4, hs: .4, to: g}); } }
     else art('L');
     if (id === 'ecpella') impella(); if (id === 'va-iabp') balloon();
     if (id === 'vav') { jugRet([svcEnd.clone().add(V(-.1, -1, .2))], .28, V1); W.sites.y = W.pt.oxOut.clone().add(V(4.5, 0, 2)); conn(W.sites.y, V(1, 0, .4), .85); W.sites.clamp = V(-37, 108, 24); const cl = new T.Mesh(new T.BoxGeometry(3.4, 1.8, 2.6), plast(0xf0a53a)); cl.position.copy(W.sites.clamp); W.dev.add(cl); }
   }
+  trouble(id, p);
   // the patient's own circulation
   const ivcFree = x => x.va ? Math.max(.6, x.Qlv) : 3.2;
   path([...run('civ_L', .3, 1), ...run('ivc', .1, 1), RAp()], x => x.sv, {n: 80, r: .42, on: ivcFree, sp: 4.5}); path([...run('ij_L', 0, 1), ...run('bcv_L', 0, 1), ...run('svc', .2, 1), RAp()], x => x.sv, {n: 45, r: .38, on: x => x.va ? Math.max(.5, x.Qlv * .5) : 2, sp: 4.5});
@@ -355,7 +377,10 @@ function labelSet(k) {
   if (['can', 'arm', 'bleed', 'split', 'chat'].includes(k)) {
     if (/dl|vp|ecco/.test(id)) { a(id === 'ecco2r' ? 'Dual-lumen 15.5 Fr' : id === 'vp' ? 'Dual-lumen 29 to 31 Fr' : 'Dual-lumen 27 to 31 Fr', S.jug); a(id === 'vp' ? 'Tip in the pulmonary artery' : id === 'ecco2r' ? 'Tip near the right atrium' : 'Tip in the IVC', id === 'vp' ? S.vret : S.drain); if (id === 'vv-dl') a('Return port faces the tricuspid valve', S.port); if (id === 'vp') { a('Drainage holes in the right atrium', RAp()); a('Crosses the tricuspid valve', TVp()); a('Crosses the pulmonary valve', PVp()); } }
     else { a(sizes[0], S.fvR || S.chest); a('Drainage tip', S.drain); if (S.fa) { a(sizes[1], S.fa); a('Return tip in the iliac artery', S.ret); if (cur.P.dpc) a('Distal perfusion cannula', S.dpc); } else if (S.ret && !S.graft) a(sizes[1] + ' in the aorta', S.ret); if (S.graft) { a('8 mm graft', S.graft); a('Right axillary artery', S.ret); } if (S.jug) a(id === 'vva' ? 'Jugular drainage 19 Fr' : 'Jugular return ' + (id === 'vav' ? '17 Fr' : '19 Fr'), S.jug); if (S.fvL) a('Return 19 Fr', S.fvL); if (S.vret && id !== 'vav') a('Return tip', S.vret); if (S.y) a('Y connector', S.y); if (S.clamp) a('Clamp and flow sensor', S.clamp); }
-    if (k === 'arm') a('Extra flow down the arm', vp('brach_R', .35)); }
+    if (k === 'arm') { a(cur.P.arm ? 'Extra flow down the arm: red and swollen' : 'Arm flow back to normal', vp('brach_R', .35)); if (S.snare) a('Band narrows the artery', S.snare); }
+    if (k === 'bleed' && S.sac) a('Clot squeezes the heart', S.sac); if (k === 'chat') a(cur.P.one ? 'One cannula sucks on the vein wall' : 'Suction is shared', () => vp('ivc', .55)); }
+  if (k === 'perf') { if (S.hole) { a('Wire through the right ventricle', S.hole); a('Blood fills the sac', S.sac); } else a('Hole closed, sac empty', H3(-1.1, -4.3, 1.7)); a('Drainage holes', S.drain); a('Right atrium', RAp()); }
+  if (k === 'clot') { circ(); a(cur.P.clot ? 'Dark clots block the membrane' : 'New membrane, no clots', V(W.pt.ox.x + 2.5, W.pt.ox.y - 3, 17)); a(() => 'PaCO₂ ' + Math.round(s().co2) + ' mmHg', W.pt.con); }
   if (k === 'path') { let n = 1; const N = (t, p) => { if (p) a(n++ + '. ' + t, p); }; N('Dark blood drains', S.drain); if (S.svcTip) N('and from the SVC', S.svcTip); N('Pump', W.pt.pump); N('Oxygen in, CO₂ out', W.pt.ox); if (S.vret) N(id === 'vp' ? 'Red blood to the pulmonary artery' : 'Red blood to the right atrium', S.vret); if (S.ret) N('Red blood to the ' + (id === 'va-cen' ? 'aorta' : id === 'va-ax' ? 'arm artery, then the arch' : 'artery'), S.ret); if (cur.S.va && !['ax', 'cen'].includes(cur.S.k)) a('Mixing zone', () => W.ringP); else if (!cur.S.va) { N('Lungs', H3(7, 3, -2)); N('Left heart', LVp()); N('Body', () => aoAt(.3)); } }
   if (k === 'recirc') { a('Drainage holes', S.drain); a(id === 'vv-dl' ? 'Return port' : 'Return tip', S.port || S.vret); a('Tricuspid valve', TVp()); a(() => 'Recirculation ' + pc(s().R), RAp().add(V(-2.4, 2.4, 1))); }
   if (['gas', 'gasL', 'ns'].includes(k)) { a(() => 'Right hand ' + pc(s().rarm), vp('rad_R', .9)); if (s().va) a(() => 'Left hand ' + pc(s().larm), vp('rad_L', .9)); a(() => 'Brain ' + pc((s().rbr + s().lbr) / 2), V(0, 161, 14)); a(() => 'Heart muscle ' + pc(s().cor), H3(4.6, -3, 3)); if (k !== 'ns') { a('Pre-oxygenator port', W.pt.oxIn); a('Post-oxygenator port', W.pt.oxOut); } if (s().va && !['ax', 'cen'].includes(s().k)) a('Mixing zone', () => W.ringP); }
@@ -427,13 +452,13 @@ function view(k, now) {
   if (now) { cam.position.copy(pos); W.controls.target.copy(c); W.fly = null; } else W.fly = {p0: cam.position.clone(), t0: W.controls.target.clone(), p: pos, t: c, s: performance.now()};
   pan.querySelectorAll('.tb [data-v]').forEach(x => x.classList.toggle('on', x.dataset.v === k));
 }
-function calc() { const s = solve(cur.t.id, cur.P); s.lungBase = cur.P.l; cur.S = s; const bk = cur.t.id + '|' + (cur.P.d ?? '') + '|' + (cur.P.mal ?? '') + (cur.t.id === 'lava' || cur.t.id === 'va-cen' ? '|' + cur.P.vent : ''); if (W.bk !== bk) { W.bk = bk; build(cur.t.id, cur.P); } paint(s); labelSet(cur.lab); meters(); }
+function calc() { const s = solve(cur.t.id, cur.P); s.lungBase = cur.P.l; cur.S = s; const bk = cur.t.id + '|' + FLAGS.map(k => cur.P[k] || 0).join('') + '|' + (cur.P.d ?? '') + '|' + (cur.P.mal ?? '') + (cur.t.id === 'lava' || cur.t.id === 'va-cen' ? '|' + cur.P.vent : ''); if (W.bk !== bk) { W.bk = bk; build(cur.t.id, cur.P); } paint(s); labelSet(cur.lab); meters(); }
 function load(id, step = 0) { const t = byId(id) || TYPES[0]; cur = {t, step: -1, P: {...t.p}, ans: null}; q('.hd select').value = t.id; compare(false); go(step, true); }
 function go(i, first) {
   i = clamp(i, 0, cur.t.steps.length - 1); if (i === cur.step) return; const st = cur.t.steps[i], pv = vkey; cur.step = i; cur.fixed = false; cur.P = {...cur.t.p, ...(st.p || {})}; cur.lab = st.lab; calc(); view(st.v, first && !W.seen); W.seen = true; side(); const rt = q('.rt'); rt.scrollTop = 0; if (pan.classList.contains('nw')) q('.bd').scrollTop = 0;
 }
 const isPb = s => /^(Problem|Danger)/.test(s.t);
-const CTL = {q: ['ECMO flow', 0, 6, .1, v => v.toFixed(v < 1 ? 2 : 1) + ' L/min'], h: ['Native heart strength', 0, 1, .01, v => Math.round(v * 100) + '%'], l: ['Native lung function', .03, 1, .01, v => Math.round(v * 100) + '%'], sw: ['Sweep gas', 0, 10, .5, v => v + ' L/min'], d: ['Distance between tips', 2, 18, 1, v => v + ' cm'], ven: ['Share sent to the vein', 0, .9, .05, v => Math.round(v * 100) + '%'], dpc: 'Distal perfusion cannula in place', vent: 'Left heart unloading on', mal: 'Cannula turned the wrong way'};
+const CTL = {q: ['ECMO flow', 0, 6, .1, v => v.toFixed(v < 1 ? 2 : 1) + ' L/min'], h: ['Native heart strength', 0, 1, .01, v => Math.round(v * 100) + '%'], l: ['Native lung function', .03, 1, .01, v => Math.round(v * 100) + '%'], sw: ['Sweep gas', 0, 10, .5, v => v + ' L/min'], d: ['Distance between tips', 2, 18, 1, v => v + ' cm'], ven: ['Share sent to the vein', 0, .9, .05, v => Math.round(v * 100) + '%'], dpc: 'Distal perfusion cannula in place', vent: 'Left heart unloading on', mal: 'Cannula turned the wrong way', arm: 'Too much flow down the arm', tamp: 'Blood around the heart', clot: 'Clots in the membrane lung', wet: 'Lungs flooded by too much flow', one: 'Only one drainage cannula'};
 function side() {
   const t = cur.t, st = t.steps[cur.step], n = t.steps.length, rt = q('.rt'), open = q('.rt details.try')?.open ?? !pan.classList.contains('nw');
   rt.innerHTML = `<h3>${esc(t.n)}</h3><span class="code">${esc(t.code)}</span><div class="sup"><span>❤️ Heart support: ${DOTS(t.heart)}</span><span>🫁 ${t.id === 'ecco2r' ? 'CO₂ removal only' : 'Lung support: ' + DOTS(t.lung)}</span></div><p class="one">${esc(t.one)}</p>
@@ -506,4 +531,5 @@ function ways() {
   for (const h of document.querySelectorAll('h2,h3,h4,.et,.ttl,.title')) { if (h.closest('#ecmpan,#cvpan,#cwpan,#m3pan,#expanel,#popCut,select')) continue; const tx = h.textContent.trim(); if (h.dataset.ec === tx) continue; h.dataset.ec = tx; const bar = h.closest('.eh'), host = bar || h, old = host.nextElementSibling; if (old?.classList.contains('ecchip')) old.remove(); if (/ECMO|ECPR|still hypoxic after proning/i.test(tx) && tx.length < 120) host.insertAdjacentElement('afterend', btn('ecchip', '🔴 See the ECMO types in 3D', pick(tx))); }
 }
 setInterval(() => { if (!document.hidden) ways(); }, 1200); ways();
-{ const u = new URLSearchParams(location.search); if (u.has('ecmo')) { const g = () => setTimeout(() => open(u.get('ecmo') || 'all', +u.get('estep') || 0), 900); document.readyState === 'complete' ? g() : addEventListener('load', g); } }
+{ let u = new URLSearchParams(location.search); if (!u.has('ecmo')) try { u = new URL(performance.getEntriesByType('navigation')[0].name).searchParams; } catch (e) {}   // the lungs page may already have rewritten its address
+  if (u.has('ecmo')) { const g = () => setTimeout(() => open(u.get('ecmo') || 'all', +u.get('estep') || 0), 900); document.readyState === 'complete' ? g() : addEventListener('load', g); } }
