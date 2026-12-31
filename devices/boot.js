@@ -1,16 +1,25 @@
 // 🧰 Devices in every simulator (except the brain, which has its own files): a list in the Explore tab, and each device in the 🎬 Step by step window.
-// <script src="../devices/boot.js?v=N" data-sim="lungs" data-list="ett,trach" defer></script>, placed right AFTER casewalk.js and before the simulator's own walk files.
+// <script src="../devices/boot.js?v=N" data-sim="lungs" data-list="ett,trach" defer></script>, data-map="old id:new id" links the simulator's own device views; placed right AFTER casewalk.js and before the simulator's own walk files.
 // Nothing else loads until a device is opened. All files below take this file's ?v= stamp: raise it when any of them changes (also brain-sim/devwalk.js, devpics.js, surgery/tissue.js).
 //   stage.js   the 3D patient (one real body for all simulators)      kit.js   small 3D and drawing helpers
 //   <file>.js  the devices themselves, one file per group (CAT below); pattern: airway.js
 (() => {
   'use strict'; if (window.DEVBOOT) return;
-  const me = document.currentScript, base = me.src.replace(/boot\.js.*/, ''), V = (me.src.match(/v=(\w+)/) || [0, '1'])[1], SIM = me.dataset.sim, LIST = me.dataset.list.split(',').map(s => s.trim()).filter(Boolean);
+  const me = document.currentScript, base = me.src.replace(/boot\.js.*/, ''), V = (me.src.match(/v=(\w+)/) || [0, '1'])[1], SIM = me.dataset.sim, MAP = Object.fromEntries((me.dataset.map || '').split(',').filter(Boolean).map(x => x.trim().split(':'))), LIST = me.dataset.list.split(',').map(s => s.trim()).filter(Boolean);
   const CAT = {   // id: [file, group, icon, name, one line]
     ett: ['airway', 'Airway and breathing', '🫁', 'Breathing tube', 'Through the mouth into the windpipe, joined to a ventilator'],
     trach: ['trach', 'Airway and breathing', '🫁', 'Tracheostomy tube', 'Through the front of the neck straight into the windpipe'],
     cdrain: ['chest', 'Chest', '🩺', 'Chest drain', 'Lets air, blood or fluid out from around the lung'],
     needle: ['chest', 'Chest', '📍', 'Needle decompression', 'Lets trapped air out in seconds when the chest is under pressure'],
+    scv: ['lines lines2', 'Lines into blood vessels', '💉', 'Central line under the collarbone', 'Clean and comfortable, but close to the lung'],
+    fem: ['lines lines2', 'Lines into blood vessels', '💉', 'Groin central line', 'Quick in an emergency, for a short time'],
+    picc: ['lines lines2', 'Lines into blood vessels', '💪', 'PICC (long line from the arm)', 'For weeks of treatment, at home too'],
+    tdc: ['lines lines2', 'Lines into blood vessels', '🩺', 'Tunneled dialysis catheter', 'Two channels, under the skin to the heart'],
+    fdc: ['lines lines2', 'Lines into blood vessels', '🩺', 'Groin dialysis catheter', 'Dialysis at once, for a short time'],
+    pac: ['lines lines2 lines3', 'Lines into blood vessels', '🎈', 'Lung artery catheter', 'Floats through the right heart and measures its pressures'],
+    aline: ['lines lines2 lines3', 'Lines into blood vessels', '📈', 'Wrist artery line', 'Shows the blood pressure beat by beat'],
+    afem: ['lines lines2 lines3', 'Lines into blood vessels', '📈', 'Groin artery line', 'Blood pressure from the large leg artery'],
+    sheath: ['lines lines2 lines3', 'Lines into blood vessels', '🚪', 'Groin sheath', 'The door for heart and vessel procedures'],
     cvc: ['lines', 'Lines into blood vessels', '💉', 'Neck central line', 'Through the large neck vein to just above the heart']
   };
   const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
@@ -41,7 +50,7 @@
   async function need(id) {
     if (!window.CaseWalk) { if (!window.CellView) await js(base + '../cellview.js'); await js(base + '../casewalk.js'); hook(); }
     if (!reg) window.CaseWalk.register({sim: SIM, current: () => null, anims: {}, own3d: true});
-    await Promise.all([js(base + '../brain-sim/devwalk.js'), import(base + 'stage.js?v=' + V)]); await js(base + '../brain-sim/devpics.js'); await js(base + 'kit.js'); await window.STAGE3D.loadLines(); await js(base + CAT[id][0] + '.js');
+    await Promise.all([js(base + '../brain-sim/devwalk.js'), import(base + 'stage.js?v=' + V)]); await js(base + '../brain-sim/devpics.js'); await js(base + 'kit.js'); await window.STAGE3D.loadLines(); for (const f of CAT[id][0].split(' ')) await js(base + f + '.js');
   }
   async function open(id, tab, p) {
     if (!CAT[id]) return; note('Loading ' + CAT[id][3].toLowerCase() + '…');
@@ -60,7 +69,9 @@
     sec.addEventListener('click', e => { const b = e.target.closest('button[data-dv]'); if (b) open(b.dataset.dv); });
   }
   function place() { if (!ids.length) return; if (!sec) build(); if (sec.isConnected) return; const p = document.querySelector('#p-exp') || document.querySelector('aside .pane') || document.querySelector('aside'); if (p) p.prepend(sec); }
+  // the simulator's own rows of devices (kidneys) get a button to the new page
+  setInterval(() => document.querySelectorAll('.devrow[data-row]:not([data-dvw])').forEach(r => { r.dataset.dvw = 1; const id = MAP[r.dataset.row]; if (!id || !CAT[id]) return; const b = document.createElement('button'); b.className = 'btn sm'; b.textContent = '🧰'; b.title = 'Step by step, problems and fixes'; b.setAttribute('aria-label', b.title); b.onclick = e => { e.stopPropagation(); open(id); }; r.append(b); }), 1500);
   place(); setInterval(place, 1500);
   { const q = new URLSearchParams(location.search).get('device'); if (q) { const [id, p] = q.split(':'); const t = setInterval(() => { if (document.querySelector('#load')) { const l = document.querySelector('#load'); if (l.getClientRects().length) return; } clearInterval(t); open(id, p ? 'prob' : 'in', p); }, 500); } }
-  window.DEVBOOT = {CAT, ids, open, need, has: id => ids.includes(id)};
+  window.DEVBOOT = {CAT, ids, old: k => MAP[String(k).split(':')[0]], open, need, has: id => ids.includes(id)};
 })();
