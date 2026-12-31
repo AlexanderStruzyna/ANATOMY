@@ -441,6 +441,15 @@ painted too. The scan-to-model mapping mirrors one axis: `inside.py` turns every
 Scan files (in `$BRAIN_MRI`): `flash_mni_500.nii.gz` (OpenNeuro ds002179, `derivatives/.../Synthesized_FLASH25_in_MNI_v2_500um.nii.gz`) and the TemplateFlow files
 `tpl-MNI152NLin2009cAsym_res-01_{desc-brain_mask,seg-aseg_dseg}.nii.gz`. Then raise `brainin.bin?v=` in `index.html` and `brainin.webp?v=` in `cutreal.js`.
 
+After `inside.py`, run `python3 tools/brain/clean.py` (4 s, in place): it fills the isolated dark specks and the 1 to 4 mm gaps inside gray matter (the cut
+lenticulostriate vessels and the iron-dark voxels of the putamen and pallidum showed on the faces as a cluster of dark holes with pale rims), leaving every
+sulcus alone (its sheet of fluid reaches the outside), and paints the outside up to 8 mm from the brain with the nearest gray matter (the nearest solid
+tissue around the brainstem), so that where the model's surface bulges past the fitted scan the face shows cortex, not a ragged rim of dark blocks (2026-12-30).
+
+Painting order of the lesions (index.html `secRegister`): the swelling (`PM.ede`, "edema" in the name) is painted before every other lesion, whatever its
+size, because it encloses the clot and its face (kd 8, opaque paler brain) would otherwise cover the clot's face while the clot is still growing in an act
+(a blob's bounding sphere can be larger than the swelling's sphere at 70% of the volume). Seen as "no blood" in the ICH lessons (2026-12-30).
+
 ## The heart (heart3d.js, heart/valves3d.js, tools/heart/)
 
 The model in `heart/heart.bin` is built from the original scan of BodyParts3D by `tools/heart/run.sh` (about 6 minutes; the order of the steps and what

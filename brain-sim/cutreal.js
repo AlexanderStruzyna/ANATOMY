@@ -83,7 +83,7 @@ void main(){vec3 p=vW,c=col;if(realK<.5){gl_FragColor=vec4(c*(1.-grain+grain*2.*
     if (typeof LM !== 'undefined' && LM.length && !LMOFF) for (const L of LM) sig += L.x.toFixed(1) + L.y.toFixed(1) + L.z.toFixed(1) + (+L.r).toFixed(2) + (+L.k).toFixed(2) + (L.lim == null ? '' : (+L.lim).toFixed(2)) + '|';
     if (sig !== dspSig) { dspSig = sig; dspFill(); } } let volReq = false;
   function loadVol() { if (volReq || !window.createImageBitmap || !window.fetch) return; volReq = true;
-    fetch('brainin.webp?v=1').then(r => { if (!r.ok) throw r.status; return r.blob(); }).then(b => createImageBitmap(b, {premultiplyAlpha: 'none', colorSpaceConversion: 'none'})).then(bm => {
+    fetch('brainin.webp?v=2').then(r => { if (!r.ok) throw r.status; return r.blob(); }).then(b => createImageBitmap(b, {premultiplyAlpha: 'none', colorSpaceConversion: 'none'})).then(bm => {
       const cv = document.createElement('canvas'); cv.width = VOLW; cv.height = VOLH; const cx = cv.getContext('2d', {willReadFrequently: true}); cx.drawImage(bm, 0, 0); if (bm.close) bm.close();
       const d = cx.getImageData(0, 0, VOLW, VOLH).data, a = new Uint8Array(VOLW * VOLH); for (let i = 0, j = 0; i < a.length; i++, j += 4) a[i] = d[j];
       const t = new THREE.DataTexture(a, VOLW, VOLH, THREE.LuminanceFormat, THREE.UnsignedByteType); t.magFilter = t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.flipY = false; t.needsUpdate = true;
