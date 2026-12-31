@@ -35,6 +35,7 @@
     ppm: ['pace pace2', 'Pacing and shocks', '🔋', 'Permanent pacemaker', 'A small box under the skin with wires in the heart'],
     icd: ['pace pace2', 'Pacing and shocks', '🛡️', 'ICD, also with a third wire (CRT)', 'Watches every beat and shocks a deadly rhythm'],
     pads: ['pace pads', 'Pacing and shocks', '🔆', 'Shock and pacing pads', 'Two sticky pads that send current through the chest'],
+    lvad: ['ecmo lvad', 'Machines for heart and lungs', '🔋', 'LVAD (long-term heart pump)', 'Sewn to the tip of the heart, worn at home for months or years'],
     cvc: ['lines', 'Lines into blood vessels', '💉', 'Neck central line', 'Through the large neck vein to just above the heart']
   };
   const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
