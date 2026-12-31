@@ -16,7 +16,7 @@
 //   returns [{v, geo}] for every drawn vessel: its BufferGeometry (position, normal, index, aC: the point of the middle line that every vertex belongs
 //   to, r3dAx: the direction of the wall, for the fibers of real3d.js) and the vessel itself (v.k, v.n, v.kind, v.P: a point every STEP cm,
 //   v.R: the width at each, v.len, v.p: its parent, v.tree: true when it comes from the tree, v.own: true when it is the simulator's).
-import {plan, samples, tube, STEP} from './vesseltree.js?v=4';
+import {plan, samples, tube, STEP} from './vesseltree.js?v=5';
 export {STEP};
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x, hyp = (x, y, z) => Math.sqrt(x * x + y * y + z * z);
 const KIND = {a:'a', v:'v', p:'p', art:'a', artery:'a', vein:'v', portal:'p'};

@@ -141,7 +141,7 @@
   // ---------------- geometry builders ----------------
   // a round cord: rings lie close together only where it bends (so bends are smooth and straight stretches cheap), its ends are half balls. uv as three.js gives it: x along, y around
   function tubeGeo(pts, r, r2, closed, caps) {
-    var curve = new T.CatmullRomCurve3(pts, !!closed, 'centripetal', 0.5), un = window.MORE3D.unit || 1, len = curve.getLength(), q = r / un, rad = q > 0.3 ? 20 : q > 0.14 ? 15 : q > 0.07 ? 11 : 8;
+    var curve = new T.CatmullRomCurve3(pts, !!closed, 'centripetal', 0.5), un = window.MORE3D.unit || 1, len = curve.getLength(), q = r / un, rad = q > 0.3 ? 24 : q > 0.14 ? 18 : q > 0.07 ? 14 : 10;   // 2026-12-31: more sides on thin cords, their corners showed on the outline in close-ups
     if (r2 == null) r2 = r;
     if (closed || len < 1e-4 * un) return new T.TubeGeometry(curve, Math.max(24, Math.min(260, Math.round(len / Math.max(r, 1e-3) * 1.2))), r, rad, !!closed);
     var M = Math.max(12, Math.min(900, Math.ceil(len / Math.max(r * 0.6, 0.05 * un)))), C = curve.getSpacedPoints(M), D = [], i, j, R = [0], last = 0;

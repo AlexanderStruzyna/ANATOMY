@@ -394,6 +394,21 @@ of one joined wall with the same planner as the vessels simulator (`vesseltree.j
 - `stamp.py`: a bare `import './x.js?v=..'` (no `from`) was not stamped; `tools/check_stamps.py` finds such a case.
 - Not measured on a real phone or on the Mac.
 
+### Sides of thin vessels and cords (vesseltree.js `sides`, anat3d.js `tubeGeo`, 2026-12-31)
+
+A seven-sided vein showed its corners on its outline in the close-ups of the hormone simulator. Thin vessels of the tree now get 9, 11 or 14 sides
+(radius up to 0.06, 0.1 and 0.18 cm; 7, 9, 12 before) and the cords of the extra parts (anat3d.js, one copy per simulator, keep them identical to the
+root file) 10, 14, 18 or 24 (8, 11, 15, 20 before). The vessels simulator draws about 9 percent more triangles (0.95 to 1.04 million at the opening view).
+
+### Faint surroundings as glass rims (ghostglass.js, 2026-12-31)
+
+Focus mode "ghost" ("Surroundings faint": the vessel views of the digestive simulator, a tapped part in the reproductive one, the tool in the kidney one)
+used to swap every other part's material for one flat pink-gray tint at 7 to 10 percent. Where bowel loops, liver and stomach lay behind each other the tints
+stacked into gray slabs with hard edges: the Gut arteries view showed a gray block over the pelvis. `ghostMaterial(THREE, {color, opacity, clippingPlanes})`
+in the root `ghostglass.js` is a ShaderMaterial that is clear where a surface faces the camera and visible along its rim (Fresnel, `op * (0.22 + 2.2 * f^2.6)`),
+so each organ reads as a thin shell and nothing stacks. `real3d.js` leaves a ShaderMaterial alone. The simulators keep comparing by identity (`mesh.material === GHOST`)
+and the material answers `.color` and `.opacity` like a standard one. Digestive 0.1, kidney 0.08, reproductive 0.09 (with the shared `CLIP` planes).
+
 ### Solid skin
 
 A skin that is fully solid must not be `transparent` for three.js: otherwise the depth shade (section 7 of `real3d.js`) comes from the organs under it and shows on it as fine dark scratches. The four body
