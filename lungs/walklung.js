@@ -491,9 +491,15 @@
     G.text(290, 200, 'Airway pressure', {fs: 13, col: '#ffe9a0'});
     G.wave(80, 300, 420, 60, u => { const q = (u * 2 + G.t * (k === 'slow' ? 10 : 20) / 60) % 1; const ins = k === 'slow' ? q < .1 : q < .33; return ins ? .9 : k === 'slow' ? -Math.exp(-(q - .1) * 4) * .9 : -Math.exp(-(q - .33) * (k === 'stack' ? 3 : 14)) * .9; }, '#5fd0ff', 3);
     G.text(290, 372, 'Flow (breath out must reach zero)', {fs: 13, col: '#9fe0ff'});
-    { const c = G.ctx; c.save(); c.beginPath(); c.rect(530, 60, 470, 540); c.clip(); LF(G, 600); c.restore(); } [645, 870].forEach((x, i) => alv(G, x, 310, 92 * (insp ? 1.12 : 1), {still: true, col: k === 'peep' || k === 'lung' ? (insp ? 0 : (i ? .55 * (1 - f) : 0)) : 0, seed: i, fill: p.fill ? .4 * (1 - f) : 0, fc: 'rgba(240,150,150,.6)'}));
+    { const c = G.ctx; c.save(); c.beginPath(); c.rect(530, 60, 470, 540); c.clip(); LF(G, 600); c.restore(); } // two air sacs: left as it was before the change, right with the new setting
+    const BA = {lung: [1.34, 1.1, 0, 0, 'Before: large breaths overstretch the sac', '6 mL/kg: a gentle stretch'], peep: [1.1, 1.1, .6, 0, 'Without PEEP: shuts at the end of each breath out', 'With PEEP: stays open'], slow: [1.3, 1.08, 0, 0, 'Before: air trapped, sac overfilled', 'Longer breath out: it empties'], stack: [1.08, 1.12 + .22 * f, 0, 0, 'Empties fully', 'Next breath comes too early: air stacks up'], fio2: [1.1, 1.1, 0, 0, 'Lower oxygen setting', 'On 100% oxygen']}[k];
+    [645, 870].forEach((x, i) => { const B = BA || [1.12, 1.12, 0, 0], big = B[i], shut = B[2 + i]; alv(G, x, 300, 84 * (insp ? big : k === 'slow' && !i ? 1.2 : k === 'stack' && i ? 1 + .2 * f : 1), {still: true, col: insp ? 0 : shut, seed: i, fill: p.fill ? .4 * (1 - f) : 0, fc: 'rgba(240,150,150,.6)'});
+      if (k === 'fio2') G.swarm(i ? 14 : 4, 3, x - 56, 250, 112, 100, (a, b) => G.ion(a, b, 'O₂', '#7fd8ff', 9), 6);
+      if (G.lab && BA) G.text(x, 440, B[4 + i], {fs: 14, col: (i > 0) !== (k === 'stack') ? '#5fe08a' : '#ffb04a', w: 700, box: [x - 108, 414, x + 108, 474], top: 1}); });
+    if (G.lab && BA) { G.text(645, 172, k === 'stack' ? 'Normal' : 'Before', {fs: 17, col: k === 'stack' ? '#5fe08a' : '#ffb04a', w: 800}); G.text(870, 172, k === 'stack' ? 'Stacking' : 'Now', {fs: 17, col: k === 'stack' ? '#ffb04a' : '#5fe08a', w: 800}); }
+    if (k === 'lung') { const c = G.ctx; c.save(); c.strokeStyle = '#ff8a8a'; c.lineWidth = 2; c.setLineDash([7, 5]); c.beginPath(); c.moveTo(80, 90); c.lineTo(500, 90); c.stroke(); c.restore(); if (G.lab) G.text(290, 74, 'Plateau pressure limit: 30 cmH₂O', {fs: 13, col: '#ff8a8a'}); }
     const L = {lung: 'Low tidal volume (6 mL/kg of predicted body weight), plateau ≤ 30, driving pressure < 15', peep: 'PEEP keeps the collapsed alveoli open at the end of each breath: less shunt, less shear injury', slow: 'Slow rate, short inspiration, long expiration: trapped air has time to empty (auto-PEEP falls)', fio2: '100% oxygen while you find the cause', stack: 'Breath stacking: each breath starts before the last one has emptied', sbt: 'Spontaneous breathing trial: minimal support for 30–120 min', rest: 'Back to full support to rest tired muscles'};
-    if (G.lab) G.label(660, 330, L[k] ? L[k].split(':')[0] : 'Ventilator', 720, 520, {});
+    if (G.lab) G.label(BA ? 870 : 660, 330, L[k] ? L[k].split(':')[0] : 'Ventilator', 720, 540, {});
     G.title(p.title || L[k] || L.lung);
   };
   A.tx_prone = (G, p) => {
