@@ -239,10 +239,27 @@
   // vasopressor: alpha-1 receptors make the arteriole smooth muscle contract
   A.tx_pressor = (G, p) => {
     G.bg('#1a1418', '#08060a');
-    const f = G.k(1, 5), r = 120; G.tissue(0, 0, 1000, 600, '#5c2c36', 6, 240, .45); G.artery(500, 318, 205, .1 + .85 * f, {cells: 16});
-    G.flow(16, 2, u => { const a = u * TAU; return [500 + Math.cos(a) * (r + 136), 320 + Math.sin(a) * (r + 122)]; }, .05, (x, y) => G.dot(x, y, 6, '#ffd34a', 8));
-    G.bar(860, 120, 36, 200, .25 + .55 * f, f > .5 ? '#5fe08a' : '#ffb04a', 'MAP');
-    if (G.lab) { G.label(500 + r + 40, 330, 'Muscle cells squeeze', 780, 540, {}); G.title(p.title || (p.drug || 'Norepinephrine') + ': alpha-1 receptors squeeze the arterioles, resistance and blood pressure rise'); }
+    const c = G.ctx, f = G.k(1.6, 5.5), dock = G.k(.6, 2.6), R = 138, xa = 190, xb = 560, y = 322, drug = p.drug || 'Norepinephrine', vaso = /vasopressin/i.test(drug), rec = vaso ? 'V1' : 'alpha-1';
+    G.tissue(0, 0, 1000, 600, '#5c2c36', 6, 240, .45);
+    // before: the arteriole is slack and wide, so blood runs off easily and the pressure behind it is low
+    G.artery(xa, y, R, .04, {cells: 16, seed: 5});
+    // with the drug: the same arteriole, its muscle ring tightening as the receptors are taken
+    const ri = G.artery(xb, y, R, .04 + .86 * f, {cells: 16});
+    // receptors on the outer muscle cells; each drug molecule travels in and docks on one, and the docked receptor lights up
+    const n = 12; for (let i = 0; i < n; i++) { const a = (i + .5) / n * TAU, d = clamp(dock * 1.6 - i / n * .6), rx = xb + Math.cos(a) * (R + 4), ry = y + Math.sin(a) * (R + 4);
+      c.save(); c.translate(rx, ry); c.rotate(a + Math.PI / 2); c.strokeStyle = d >= 1 ? '#7df0ff' : '#4aa6c4'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 6); c.lineTo(0, -5); c.moveTo(0, -5); c.lineTo(-7, -14); c.moveTo(0, -5); c.lineTo(7, -14); c.stroke(); c.restore();
+      const far = R + 70 + 26 * Math.sin(i * 2.1), q = far + (R + 17 - far) * d, wob = (1 - d) * Math.sin(G.t * 2 + i) * 10; if (d >= 1) G.glow(rx, ry, 20, '#7df0ff', .35); G.dot(xb + Math.cos(a) * q + wob, y + Math.sin(a) * q + wob * .6, 6.5, '#ffd34a', 8); }
+    // MAP gauge with a scale: 40 to 100 mmHg, the goal line at 65
+    const bx = 880, by = 130, bw = 40, bh = 330, m0 = p.map0 || 54, m1 = p.map1 || 70, m = m0 + (m1 - m0) * f, Y = v => by + bh * (1 - (v - 40) / 60);
+    c.save(); c.fillStyle = 'rgba(8,14,20,.85)'; c.fillRect(bx, by, bw, bh); c.fillStyle = m >= 65 ? '#5fe08a' : '#ffb04a'; c.fillRect(bx, Y(m), bw, by + bh - Y(m)); c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 1.5; c.strokeRect(bx, by, bw, bh);
+    c.strokeStyle = '#5fe08a'; c.lineWidth = 3; c.setLineDash([7, 5]); c.beginPath(); c.moveTo(bx - 14, Y(65)); c.lineTo(bx + bw + 14, Y(65)); c.stroke(); c.setLineDash([]); c.restore(); G.taken(bx - 60, by - 30, bw + 120, bh + 70);
+    if (G.lab) {
+      for (const v of [40, 80, 100]) G.text(bx - 10, Y(v), String(v), {fs: 13, col: '#9fb0be', al: 'right', raw: 1}); G.text(bx - 18, Y(65), '65', {fs: 15, col: '#5fe08a', w: 800, al: 'right', raw: 1});
+      G.text(bx + bw / 2, by - 16, 'MAP mmHg', {fs: 14, col: '#e6eef4', w: 700, raw: 1}); if (p.map0 || p.map1) G.text(bx + bw / 2, Y(m) - 12, String(Math.round(m)), {fs: 16, col: '#fff', w: 800, raw: 1}); G.text(bx + bw / 2, by + bh + 16, m >= 65 ? 'at goal' : 'below goal', {fs: 14, col: m >= 65 ? '#5fe08a' : '#ffb04a', w: 800, raw: 1});
+      G.text(xa, y - R * 1.2 - 34, 'Before', {fs: 19, col: '#ffb04a', w: 800}); G.text(xa, y + R * 1.2 + 26, 'Slack muscle, wide opening', {fs: 15, col: '#e6eef4'}); G.text(xa, y + R * 1.2 + 48, 'blood runs off, pressure stays low', {fs: 14, col: '#9fb0be'});
+      G.text(xb, y - R * 1.2 - 34, 'With ' + drug.toLowerCase(), {fs: 19, col: '#5fe08a', w: 800}); G.text(xb, y + R * 1.2 + 26, 'Muscle ring tightens, opening narrows', {fs: 15, col: '#e6eef4'}); G.text(xb, y + R * 1.2 + 48, 'more resistance, so arterial pressure rises', {fs: 14, col: '#9fb0be'});
+      G.label(xb + Math.cos(-.9) * (R + 6), y + Math.sin(-.9) * (R + 6), drug + ' on ' + rec + ' receptors', 742, 96, {}); G.label(xb + R * .78, y + R * .3, 'Muscle cells squeeze', 770, 520, {}); }
+    G.title(p.title || drug + ': ' + rec + ' receptors squeeze the arterioles, resistance and blood pressure rise');
   };
   // loop diuretic in the nephron: water follows the salt into the urine
   A.tx_diuretic = (G, p) => {
@@ -342,6 +359,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #cwpan .nar b.st{color:#7fd6e8;font-size:15.5px}#cwpan .nar p{margin:5px 0 0}#cwpan .nar ul{margin:5px 0 0;padding-left:20px}#cwpan .nar li{margin:2px 0}
 #cwpan .nar .tip{margin-top:7px;background:#12301e;border-left:3px solid #5fd08a;padding:5px 8px;border-radius:4px}
 #cwpan .nar .warn{margin-top:7px;background:#341818;border-left:3px solid #ff7a6a;padding:5px 8px;border-radius:4px}
+#cwpan .nar .did{margin-top:7px;background:#10232c;border-left:3px solid #2bc4e0;padding:5px 8px;border-radius:4px}#cwpan .nar .did b:first-child{color:#9fe6f4}
 #cwpan .nar .three{margin-top:7px;font-size:12.5px;color:#9fd8e8}
 #cwpan .grip{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#3a5566 50%,#3a5566 60%,transparent 60%,transparent 70%,#3a5566 70%,#3a5566 80%,transparent 80%)}
 #cwpan .vm{display:none}#cwpan.fold .cww,#cwpan.fold .nar{display:none}#cwpan.fold{height:auto!important;min-height:0}
@@ -351,10 +369,10 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #cwpan.nopic .cww{display:none}#cwpan.nopic .nar{max-height:30vh;max-height:30dvh}html.winside #cwpan .vm{display:none}html.winside #cwpan.nopic .cww{display:block}
 #cwpan .cww{flex:none;max-height:none;min-height:0}#cwpan button{padding:6px 9px}#cwpan .ctl .lbx{display:none}
 #cwpan .hd .tt{font-size:13.5px}
-#cwpan .ctl{gap:5px;padding:5px 7px}#cwpan .ctl .w{display:none}#cwpan .ctl .bk,#cwpan .ctl .fw,#cwpan .ctl .rp{min-width:38px}#cwpan .ctl .dots{min-width:48px}#cwpan .ctl .m3b{order:8;flex:1 1 100%}
+#cwpan .ctl{gap:5px;padding:5px 7px}#cwpan .ctl .w{display:none}#cwpan .ctl .bk,#cwpan .ctl .fw,#cwpan .ctl .rp{min-width:38px}#cwpan .ctl .dots{order:7;flex:1 1 100%}#cwpan .ctl .m3b{order:8;flex:1 1 100%}
 #cwpan .ctl .alhost:empty{display:none}#cwpan .ctl .alhost{order:9;flex:1 1 100%}#cwpan .nar{min-height:96px}}
 .cwunpin{position:absolute;left:6px;top:70px;z-index:60;background:rgba(10,15,21,.86);color:#e6eef4;border:1px solid #3a5566;border-radius:8px;padding:5px 9px;font:13px system-ui,sans-serif}
-#cwpan .nar .cap:empty{display:none}#cwpan .nar .cap .ch{font-weight:600;color:#fff;margin:0 0 5px}#cwpan .nar .cap .cr{display:flex;flex-direction:column;gap:2px;font-weight:600;background:rgba(5,10,14,.7);border-left:3px solid #3a5566;border-radius:4px;padding:6px 9px;margin:0 0 8px}
+#cwpan .nar .cap:empty{display:none}#cwpan .nar .cap .ch{font-weight:600;color:#fff;margin:4px 0 5px}#cwpan .nar .cap .cr{display:flex;flex-direction:column;gap:2px;font-weight:600;background:rgba(5,10,14,.7);border-left:3px solid #3a5566;border-radius:4px;padding:6px 9px;margin:0 0 8px}
 #cwpan .vm .vt{display:none}
 html.cwsplit #cwpan{min-height:0!important;left:0!important;right:0!important;top:var(--cwtop)!important;bottom:0!important;height:auto!important;max-height:none!important;border-radius:0;border-width:1px 0 0}
 html.cwsplit #cwpan .vm .vt{display:block}html.cwsplit #cwpan .grip,html.cwsplit #cwpan .fd{display:none}
@@ -373,7 +391,7 @@ html.cwsplit body{overflow:hidden}`;
 <div class="vm" role="group" aria-label="What to watch"><button type="button" class="v3" title="Small box: watch the 3D model act out the step">🧊 3D model</button><button type="button" class="vp" title="Show the animated picture of this step">🎞 Picture</button><button type="button" class="vt" title="Show the patient, the vital signs and the rest of the case menu on this half of the screen">📋 Patient, vitals</button></div>
 <div class="cww"><canvas></canvas><span class="lv"></span></div>
 <div class="ctl"><button type="button" class="bk" aria-label="Back">◀<span class="w"> Back</span></button><button type="button" class="pl" title="Play the steps automatically">▶ Auto</button><span class="dots"></span>
-<button type="button" class="lb lbx on" title="Show or hide the labels in the animation">Labels</button><span class="alhost"></span><button type="button" class="fw" title="Move the 3D model with each step (view, cut and treatment)" aria-label="3D follows">🧊<span class="w"> 3D follows</span></button><button type="button" class="slo" aria-pressed="false" title="Slow motion: the picture and the beating heart run at about a third of the real speed">Slow motion</button><button type="button" class="rp" title="Play this step again, picture and 3D model together" aria-label="Replay">↻<span class="w"> Replay</span></button><button type="button" class="nx">Next ▶</button></div>
+<button type="button" class="lb lbx on" title="Show or hide the labels in the animation">Labels</button><span class="alhost"></span><button type="button" class="fw" title="Move the 3D model with each step (view, cut and treatment)" aria-label="3D follows">🧊<span class="w"> 3D follows</span></button><button type="button" class="slo" aria-pressed="false" title="Slow motion: the picture and the beating heart run at about a third of the real speed">Slow<span class="w"> motion</span></button><button type="button" class="rp" title="Play this step again, picture and 3D model together" aria-label="Replay">↻<span class="w"> Replay</span></button><button type="button" class="nx">Next ▶</button></div>
 <div class="nar" aria-live="polite"></div><div class="grip" aria-hidden="true"></div>`;
     document.body.appendChild(pan);
     cv = pan.querySelector('canvas'); ctx = cv.getContext('2d');
@@ -466,9 +484,18 @@ html.cwsplit body{overflow:hidden}`;
     q('.dots').innerHTML = cur.steps.map((x, i) => `<i class="${i === step ? 'on' : i < step ? 'done' : ''}${x.tx ? ' tx' : ''}" title="Step ${i + 1}: ${esc(x.t)}"></i>`).join('');
     q('.dots').querySelectorAll('i').forEach((el, i) => el.onclick = () => go(i));
     q('.bk').disabled = step === 0; q('.nx').disabled = step === cur.steps.length - 1;
-    q('.nar').innerHTML = `<div class="cap"></div><b class="st">${step + 1}/${cur.steps.length} · ${esc(s.t)}</b>` + (s.d ? `<p>${s.d}</p>` : '') + (s.li?.length ? `<ul>${s.li.map(x => `<li>${x}</li>`).join('')}</ul>` : '') +
-      (s.tip ? `<div class="tip">${s.tip}</div>` : '') + (s.warn ? `<div class="warn">${s.warn}</div>` : '') + (s.three && follow ? `<div class="three">🧊 ${s.three}</div>` : '');
+    q('.nar').innerHTML = `<b class="st">${step + 1}/${cur.steps.length} · ${esc(s.t)}</b><div class="cap"></div>` + (cur.said?.[step]?.own || '') + (s.d ? `<p>${s.d}</p>` : '') + (s.li?.length ? `<ul>${s.li.map(x => `<li>${x}</li>`).join('')}</ul>` : '') +
+      (s.tip ? `<div class="tip">${s.tip}</div>` : '') + (s.warn ? `<div class="warn">${s.warn}</div>` : '') + (s.three && follow ? `<div class="three">🧊 ${s.three}</div>` : '') + (cur.said?.[step]?.auto || '');
     q('.nar').scrollTop = 0;
+  }
+  // What a treatment did, told by the simulator. It is written in the step itself, so no second window takes room from the picture.
+  // auto: the step gave the treatment (under the step's text); else the user tapped it in the menu (at the top, in place of the last one).
+  // Returns false when the player is closed or folded, and the simulator then opens its own box.
+  function say(title, html, auto) {
+    if (!cur || !pan || !pan.classList.contains('on') || pan.classList.contains('fold')) return false;
+    const all = cur.said = cur.said || {}, o = all[step] = all[step] || {}, box = `<div class="did"><b>${title}</b> ${html}</div>`;
+    if (auto) o.auto = box; else o.own = box;
+    ui(); return true;
   }
   function loop() {
     cancelAnimationFrame(raf);
@@ -586,5 +613,5 @@ html.cwsplit body{overflow:hidden}`;
   }
   // the case changed underneath us: close the box so it never shows the old patient
   function caseChanged(id) { if (cur && cur.id !== id && pan?.classList.contains('on')) { cur = null; close(); } }
-  window.CaseWalk = {clean: false, steps: id => REG.build ? made(id) : null, lookOf, words: () => cur && G ? {title: G.head || cur.steps[step].t, rows: G.rows || []} : null, register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, slow: on => speed(!!on, true), get slowed() { return rate < 1; }, SLOW, get lt() { return (clock() - stepT0) / 1000; }, follow: () => follow};
+  window.CaseWalk = {clean: false, steps: id => REG.build ? made(id) : null, lookOf, say, words: () => cur && G ? {title: G.head || cur.steps[step].t, rows: G.rows || []} : null, register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, slow: on => speed(!!on, true), get slowed() { return rate < 1; }, SLOW, get lt() { return (clock() - stepT0) / 1000; }, follow: () => follow};
 })();
