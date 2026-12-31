@@ -6,14 +6,14 @@ import {closer} from '../fitview.js?v=1';
 import {smooth} from '../lump.js?v=1';
 import * as THREE from './three.module.min.js';
 import * as H3 from '../heart3d.js?v=4';
-import * as VK from '../vesselkit.js?v=1';
+import * as VK from '../vesselkit.js?v=2';
 
 // selection glow (shared selglow.js): the tapped part pulses cyan with an outline ring and a see-through ghost
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=903';
-import {thyroid} from './thyroid3d.js?v=903';
+import {OrbitControls} from './OrbitControls.js?v=927';
+import {thyroid} from './thyroid3d.js?v=927';
 export {THREE};
 
 export const S = {parts:[], byId:{}, glands:{}, lines:{}, anchors:{}, layer:{}, listeners:{}, see:2, sex:'m', t:0, flows:[], labelsOn:true, focus:false, state:{}};
@@ -121,7 +121,7 @@ const LAYER_OF = {skin:'skin', bone:'bone', cart:'bone', eye:'bone', muscle:'mus
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=903').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=927').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -161,13 +161,13 @@ export async function load(onProgress) {
   const [meta, vkt] = await Promise.all([fetch('meta.json?v=4').then(r => r.json()), VK.tree('../vascular/')]); VKT = vkt;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=903')).unpackMesh('endo.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=927')).unpackMesh('endo.mpk?v=5', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('endo.bin?v=4'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
     if (!res) {   // the same pack as text, for hosts that cannot serve .mpk or .bin files
       onProgress(0.2); const b64 = (await import('./endobin.js?v=4')).default; onProgress(0.6);
-      buf = await (await import('./meshpack.js?v=903')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+      buf = await (await import('./meshpack.js?v=927')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
       if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
     }
     const total = res && +res.headers.get('content-length') || 3720000;

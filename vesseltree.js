@@ -151,7 +151,8 @@ function exit(v, i, j) {
 }
 
 // as many sides as the width asks for, always the same for one vessel, because its neighbors use its last ring
-const sides = v => { if (v.S) return v.S; const r = Math.max(v.R[0], v.R[v.n - 1], v.R[v.n >> 1]); return r > 0.5 ? 32 : r > 0.3 ? 24 : r > 0.18 ? 17 : r > 0.1 ? 12 : r > 0.06 ? 9 : 7; };
+// (2026-12-31: the thin ones got more sides, 14/11/9 for 12/9/7: a seven-sided vein showed its corners on its outline in the close-ups of the hormone simulator)
+const sides = v => { if (v.S) return v.S; const r = Math.max(v.R[0], v.R[v.n - 1], v.R[v.n >> 1]); return r > 0.5 ? 32 : r > 0.3 ? 24 : r > 0.18 ? 18 : r > 0.1 ? 14 : r > 0.06 ? 11 : 9; };
 // where the first ring of a side branch lies on its parent's wall: for every side the way beyond the place of exit; j.top the farthest of them
 function rim(v, i) {
   const j = v.J[i]; if (!j || j.e >= 0) return null; if (j.t) return j.t; const S = sides(v), o = new Float64Array(12), t = j.t = new Float64Array(S), r = v.R[i ? v.n - 1 : 0], {D, T, c, f0} = j; place(v.L, i ? v.len - j.xe : j.xe, o);
