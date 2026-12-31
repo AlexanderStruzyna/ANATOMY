@@ -26,7 +26,7 @@
   function build(id) {
     const q = parse(id); if (!q.d) return null; const w = q.p || q.d.ins; if (!w) return null;
     const lv = q.p ? ['What goes wrong', 'How you spot it', 'The fix'] : [];
-    return {title: q.p ? q.p.n : q.d.n, steps: w.steps.map((st, i) => ({t: st.t, lv: st.lv || lv[i] || 'Going in', d: st.d, li: st.li, tip: st.tip, warn: st.warn, dev: q.did, src: st, anim: 'device', p: {dev: q.did, st}}))};
+    return {ownAngio: 1, title: q.p ? q.p.n : q.d.n, steps: w.steps.map((st, i) => ({t: st.t, lv: st.lv || lv[i] || 'Going in', d: st.d, li: st.li, tip: st.tip, warn: st.warn, dev: q.did, src: st, anim: 'device', p: {dev: q.did, st}}))};
   }
   // names that stay clear of each other: left column for points on the left half, right column for the rest, joined to their point by a line
   function names(G, lb, A) {
