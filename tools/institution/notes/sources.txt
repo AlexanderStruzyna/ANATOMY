@@ -895,3 +895,26 @@ quit03 | Critchley, what stopping to smoke does in heart disease, 20 studies (JA
 evita16 | EVITA trial, varenicline after a heart attack, 302 people (Circulation 2016) | https://pubmed.ncbi.nlm.nih.gov/26553744/
 stemiwork10 | Isaaz, back to work after a balloon, 200 people (Arch Cardiovasc Dis 2010) | https://pubmed.ncbi.nlm.nih.gov/20619241/
 rehab26 | Cochrane review 2026, exercise programs for the heart, 26,886 people | https://pubmed.ncbi.nlm.nih.gov/42754260/
+commsurv13 | Maron, survival in the US commotio cordis register, 216 people (Heart Rhythm 2013) | https://pubmed.ncbi.nlm.nih.gov/23107651/
+commpig98 | Link, a ball at the weak moment of the heartbeat, pig study (N Engl J Med 1998) | https://pubmed.ncbi.nlm.nih.gov/9632447/
+commspeed03 | Link, how fast a ball must be to stop a heart, pig study (J Am Coll Cardiol 2003) | https://pubmed.ncbi.nlm.nih.gov/12570951/
+commsusc10 | Alsheikh-Ali, some hearts are more sensitive, 139 pigs (Circulation 2010) | https://pubmed.ncbi.nlm.nih.gov/21126977/
+commball02 | Link, softer baseballs, pig study (Pediatrics 2002) | https://pubmed.ncbi.nlm.nih.gov/11986449/
+commpad06 | Weinstock, twelve chest protectors, pig study (Pediatrics 2006) | https://pubmed.ncbi.nlm.nih.gov/16510614/
+commpad07 | Doerer, chest protectors in the US register (Am J Cardiol 2007) | https://pubmed.ncbi.nlm.nih.gov/17350382/
+nocsae24 | Dau, the new standard for chest protectors (Circ Arrhythm Electrophysiol 2024) | https://pubmed.ncbi.nlm.nih.gov/38390710/
+nocsaeweb26 | NOCSAE, its role in fewer cases of commotio cordis | https://nocsae.org/nocsaes-role-in-reducing-commotio-cordis-risk/
+llsafety26 | Little League, safety code (appendix B) | https://www.littleleague.org/playing-rules/appendices/appendix-b/
+commmap22 | Dickey, 56 places on a child's chest, computer model (J Biomech Eng 2022) | https://pubmed.ncbi.nlm.nih.gov/34729591/
+commkatp99 | Link, a potassium gate in commotio cordis, pig study (Circulation 1999) | https://pubmed.ncbi.nlm.nih.gov/10421603/
+commrev07 | Madias, commotio cordis, a review (J Cardiovasc Electrophysiol 2007) | https://pubmed.ncbi.nlm.nih.gov/17229310/
+commrev23 | Peng, commotio cordis, a review (Sports Med 2023) | https://pubmed.ncbi.nlm.nih.gov/37382827/
+commrev25 | Salzillo, commotio cordis, a review (Rev Cardiovasc Med 2025) | https://pubmed.ncbi.nlm.nih.gov/41089808/
+commstretch26 | Buonocunto, stretch and circling waves, computer model (J Mol Cell Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41260497/
+commsport09 | Palacio, commotio cordis in sports, a review (Sports Health 2009) | https://pubmed.ncbi.nlm.nih.gov/23015869/
+commtwice15 | Maron, one boy, hit twice (HeartRhythm Case Rep 2015) | https://pubmed.ncbi.nlm.nih.gov/28491560/
+commjapan26 | Kiyohara, cardiac arrest after a blow at schools in Japan (Acute Med Surg 2026) | https://pubmed.ncbi.nlm.nih.gov/42876952/
+scavideo26 | Ungaro, 48 filmed cardiac arrests in sports (Br J Sports Med 2026) | https://pubmed.ncbi.nlm.nih.gov/41135968/
+scaschool22 | Schattenkerk, cardiac arrest in 111 high school athletes (Br J Sports Med 2022) | https://pubmed.ncbi.nlm.nih.gov/34716143/
+pedcpr26 | Obara, CPR with and without breaths, 26,785 children in Japan (JAMA Netw Open 2026) | https://pubmed.ncbi.nlm.nih.gov/43056114/
+aedflyer24 | American Heart Association, what is an AED, 2024 | https://cpr.heart.org/-/media/CPR-Files/Training-Programs/AED-Implementation/2024-updates/KJ1728_What_Is_An_AED_Flyer_pdf.pdf?sc_lang=en
