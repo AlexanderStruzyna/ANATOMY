@@ -1,9 +1,9 @@
 import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, mitralShape, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=931';
 import * as LES from './lesion3d.js?v=931';
 import * as __C from './core.js?v=931'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=931';
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=974';
 import {RX, DX} from './explain.js?v=931';
-import {SCEN, GROUPS} from './scen.js?v=931';
+import {SCEN, GROUPS} from './scen.js?v=974';
 import {PT} from './patients.js?v=949';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
@@ -16,10 +16,10 @@ import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=931';
 import * as FLOW from './flow.js?v=931';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=931';
 import {IMG} from './images.js?v=931';
-import {STUDY} from './study.js?v=931';
-import * as L3 from './leads3d.js?v=931';
+import {STUDY} from './study.js?v=974';
+import * as L3 from './leads3d.js?v=974';
 import {PEARL, together} from './pearls.js?v=931';
-import {LEADDIR, leadOf} from './rhythm.js?v=931';
+import {LEADDIR, leadOf} from './rhythm.js?v=974';
 import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=931';
 import * as CL from './clot.js?v=931';
 import * as HS from './sounds.js?v=931';
@@ -842,7 +842,7 @@ function callFrame() {
   const right = wp && wp.left > cr.left + W * 0.4 && wp.top < cr.bottom ? Math.min(W, wp.left - cr.left) : W, cap = $('#w3cap'), top = cap && !cap.hidden ? cap.offsetTop + cap.offsetHeight + 8 : 50, busy = [];
   const it = calls.map(c => { let q = c.p; if (S.cut.on) { const d = S.cut.n.dot(q) + S.cut.d; q = q.clone().addScaledVector(S.cut.n, Math.max(0, 0.1 - d)); } return Object.assign(c, {s:project(q)}); }).sort((a, b) => a.s.y - b.s.y);
   for (const c of it) { const {s, e, ln} = c; if (s.behind || s.x < 4 || s.x > right - 4 || s.y < 4 || s.y > H - 4) { e.style.display = 'none'; continue; }
-    e.style.display = ''; const w = c.w || (c.w = e.offsetWidth), h = c.h || (c.h = e.offsetHeight), side = c.side ?? (c.side = s.x < right / 2 ? -1 : 1);
+    e.style.display = ''; const w = c.w || (c.w = e.offsetWidth), h = c.h || (c.h = e.offsetHeight), side = c.side = c.side && Math.abs(s.x - right / 2) < right * .05 ? c.side : s.x < right / 2 ? -1 : 1;   // chosen anew while the camera flies in, steady once it stands near the middle
     const reach = Math.min(H * 0.3, 190); let x = side < 0 ? s.x - reach - w : s.x + reach, y = s.y - 46; x = Math.max(8, Math.min(right - w - 8, x)); y = Math.max(top, Math.min(H - h - 60, y));
     let up = false; for (let k = 0; k < 14 && busy.some(b => x < b.x + b.w + 6 && x + w + 6 > b.x && y < b.y + b.h + 6 && y + h + 6 > b.y); k++) { if (!up && y + 2 * h + 8 > H - 56) up = true; y += up ? -(h + 8) : h + 8; } busy.push({x, y, w, h});
     e.style.transform = `translate(${x}px,${y}px)`; const x0 = s.x < x ? 0 : s.x > x + w ? w : Math.max(6, Math.min(w - 6, s.x - x)), y0 = s.y > y + h ? h : s.y < y ? 0 : h / 2, dx = s.x - x - x0, dy = s.y - y - y0;

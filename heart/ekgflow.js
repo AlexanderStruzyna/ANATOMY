@@ -4,7 +4,7 @@
 //
 // A pass of a line: {a: time it enters at the end toward the atria, b: time it enters at the other end, d: seconds for the way,
 // stop: the share of the way after which it dies out, apd: seconds the line then stays asleep}. A pass of muscle: {t, w: seconds, map: name}.
-import {EXTRA} from './rhythm.js?v=931';
+import {EXTRA} from './rhythm.js?v=974';
 
 const HV = 0.045, FROM = {1:'ra', 2:'la', 3:'hira', 4:'vein'};   // from the bundle of His to the first muscle of the ventricles: 45 thousandths of a second
 /** Where the wave of a beat with a P wave starts: sa = the sinus node, or a spot in the atria. */
@@ -14,7 +14,7 @@ export function passes(eng, x, qrs, qt) {
   const o = {A:[], V:[], atr:[], bach:[], fast:[], slow:[], node:[], his:[], lbb:[], rbb:[], path:[]}, K = eng.kind, m = eng.mods, f = x.f || {}, put = (k, v) => o[k].push(v);
   const L = eng.beats.filter(b => !b.mute).sort((a, b) => (a.p ?? a.q ?? a.spike ?? 0) - (b.p ?? b.q ?? b.spike ?? 0)), Q = L.filter(b => b.q != null).sort((a, b) => a.q - b.q);
   const down = (q, from) => { put('his', {a:q - HV, d:0.015, apd:qt * 0.8}); if (from !== 'rbbb') put('rbb', {a:q, d:1, apd:qt * 0.85}); if (from !== 'lbbb') put('lbb', {a:q, d:1, apd:qt * 0.85}); };
-  const kindV = b => b.biv ? 'biv' : b.pace || b.tcp ? 'rva' : b.wide ? b.tdp ? ['lv', 'rvot', 'rva', 'low'][Math.floor(b.q * 7.3) & 3] : b.u === 'pvc' || x.id === 'pvc' || f.src === 'rvot' || m.rvot ? 'rvot' : b.u === 'wpw' ? 'wpw' : b.u === 'rvp' ? 'rva' : b.esc || f.esc || K === 'chb' ? 'low' : 'lv' : m.delta || b.pre ? 'wpw' : m.lbbb ? 'lbbb' : m.rbbb || b.rb ? 'rbbb' : 'his';
+  const kindV = b => b.biv ? 'biv' : b.pace || b.tcp ? 'rva' : b.wide ? b.tdp ? ['lv', 'rvot', 'rva', 'low'][Math.floor(b.q * 7.3) & 3] : b.u === 'pvc' || x.id === 'pvc' || f.src === 'rvot' || m.rvot ? 'rvot' : b.u === 'wpw' ? 'wpw' : b.u === 'rvp' || m.rvlow ? 'rva' : b.esc || f.esc || K === 'chb' ? 'low' : 'lv' : m.delta || b.pre ? 'wpw' : m.lbbb ? 'lbbb' : m.rbbb || b.rb ? 'rbbb' : 'his';
   let was = null;   // the last beat of the ventricles
   for (const b of L) {
     if (b.shock) { const t = b.spike; put('A', {t, w:0.02, map:'all'}); put('V', {t, w:0.02, map:'allv'}); for (const k of ['atr', 'bach', 'fast', 'slow', 'node', 'his', 'lbb', 'rbb']) put(k, {a:t, d:0.012, apd:0.34}); continue; }   // a shock switches on every cell in the same moment

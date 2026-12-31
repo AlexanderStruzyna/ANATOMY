@@ -3,7 +3,7 @@
 // a clot forming, a beta receptor switching on its G protein). Proteins are drawn the way molecular illustrators draw
 // them: clusters of atoms-sized beads with soft studio light, rim light and fog for depth.
 // Shared copy (root mol3d.js + mol3dscn.js, copied into each simulator folder). Loaded as
-//   <script type="module" src="mol3d.js?v=N" data-sim="<folder>" [data-three="../nervous-system/"]>
+//   <script type="module" src="mol3d.js?v=974" data-sim="<folder>" [data-three="../nervous-system/"]>
 // three.js loads only when the player first opens. window.Mol3D = {open(id), list(), close()}; ?mol=<id> opens one.
 // Adds a "🧬 3D molecules" button to the study dock and to the What's happening panel. The 🎞 Realistic / ◻ Simple
 // switch (animlook.js) also applies: Simple shows flat, clearly colored diagram shapes with no fog or reflections.
@@ -13,7 +13,7 @@ import {NAK} from './mol3dnak.js?v=930';
 import {KIDNEY} from './mol3dkid.js?v=930';   // real-structure kidney scenes (engine: mol3dreal.js)
 import {ALL, SUGGEST2} from './mol3dall.js?v=930';   // real-structure scenes for every simulator (template: mol3dtpl.js)
 import {ALL2, SUGGEST3} from './mol3dall2.js?v=930';   // batch 3
-import {ALL4, SUGGEST4, KW4} from './mol3dall4.js?v=930';   // batch 4: KPC, PBP2a, neuraminidase, KATP, transthyretin
+import {ALL4, SUGGEST4, KW4} from './mol3dall4.js?v=974';   // batch 4: KPC, PBP2a, neuraminidase, KATP, transthyretin
 import {ALL5, SUGGEST5, KW5} from './mol3dall5.js?v=930';   // batch 5: more everyday US medicines
 import {PHYS, SUGGEST_PHYS} from './mol3dphys.js?v=930';   // physiology scenes: the cardiac action potential and EKG
 const SCENES = [NAK, ...KIDNEY, ...PHYS, ...ALL, ...ALL2, ...ALL4, ...ALL5, ...S1.filter(s => s.id !== 'nak')];
@@ -137,7 +137,7 @@ display:none;flex-direction:column;background:rgba(7,11,16,.98);color:#e6eef4;bo
 #m3pan canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #m3pan .lab{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #m3pan .lab div{position:absolute;transform:translate(-50%,-100%);font:600 12px/1.15 system-ui,sans-serif;color:#eaf6ff;background:rgba(6,14,20,.8);border:1px solid rgba(201,160,255,.6);border-radius:6px;padding:2px 6px;white-space:nowrap}
-#m3pan .lab div::after{content:'';position:absolute;left:50%;top:100%;width:1px;height:8px;background:rgba(201,160,255,.75)}
+#m3pan .lab div::after{content:'';position:absolute;left:var(--x,50%);top:var(--t,100%);width:1px;height:var(--h,8px);transform-origin:0 0;transform:rotate(var(--r,0deg));background:rgba(201,160,255,.75)}
 #m3pan .scale{position:absolute;left:10px;bottom:8px;font:600 11.5px system-ui,sans-serif;color:#9fb3c2;pointer-events:none}
 #m3pan .ctl{display:flex;gap:6px;align-items:center;padding:7px 9px;border-top:1px solid #1e2d38;flex-wrap:wrap}
 #m3pan .dots{display:flex;gap:4px;flex:1;justify-content:center;min-width:60px}#m3pan .dots i{width:9px;height:9px;border-radius:50%;background:#2a3d4a;cursor:pointer}#m3pan .dots i.on{background:#c9a0ff}#m3pan .dots i.done{background:#6f5a90}
@@ -264,12 +264,15 @@ function labels() {
   const el = pan.querySelector('.lab'), W = el.clientWidth, H = el.clientHeight, list = showLab ? R.labels.filter(l => !l.o.when || l.o.when(step)) : [];
   const tx = l => typeof l.text === 'function' ? l.text() : l.text, texts = list.map(tx);   // a label's text may be live (a voltage, a count)
   if (el.childElementCount !== list.length || el.dataset.k !== texts.join('|')) { el.dataset.k = texts.join('|'); el.innerHTML = texts.map(t => `<div>${esc(t)}</div>`).join(''); }
-  const used = [];
+  // every label gets a free place near its point: above it first, then higher, below or beside, with a line back to the point. No free place: hidden
+  const used = [], hh = W < 480 ? 19 : 21, free = b => !used.some(u => b[0] < u[2] + 2 && b[2] > u[0] - 2 && b[1] < u[3] + 1 && b[3] > u[1] - 1);
   list.forEach((l, i) => { const d = el.children[i]; const p = (typeof l.at === 'function' ? l.at() : l.at).clone().project(R.camera);
     if (p.z > 1 || Math.abs(p.x) > 1.05 || Math.abs(p.y) > 1.05) { d.style.display = 'none'; return; }
-    let x = (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * H - 10; const w = texts[i].length * 6.6 + 14;
-    for (let k = 0; k < 3 && used.some(u => Math.abs(u[0] - x) < (u[2] + w) / 2 && Math.abs(u[1] - y) < 20); k++) y -= 22;
-    used.push([x, y, w]); x = clamp(x, w / 2 + 2, W - w / 2 - 2); d.style.display = ''; d.style.left = x + 'px'; d.style.top = clamp(y, 22, H - 4) + 'px'; });
+    d.style.display = ''; const x = (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * H, w = d._w || (d._w = d.offsetWidth || texts[i].length * 6.6 + 14), sx = w / 2 + 14;
+    const at = c => { const bx = clamp(x + c[0], w / 2 + 2, W - w / 2 - 2), by = clamp(y + c[1], hh + 2, H - 3); return [bx - w / 2, by - hh, bx + w / 2, by]; }, C = [[0, -9], [0, -31], [0, hh + 10], [sx, hh / 2], [-sx, hh / 2], [0, -53], [0, hh + 32], [sx, -20], [-sx, -20], [sx, hh + 20], [-sx, hh + 20], [0, -75], [0, hh + 54], [0, -97], [0, hh + 76]];
+    let c = l._c && free(at(l._c)) && (l._n = (l._n || 0) + 1) % 90 ? l._c : C.find(q => free(at(q))); if (!c) { d.style.display = 'none'; l._c = null; return; } l._c = c;
+    const b = at(c), mx = (b[0] + b[2]) / 2, below = b[1] > y, ey = below ? b[1] : b[3], side = !below && b[3] > y + 1, dx = x - mx, dy = side ? 0 : y - ey; used.push(b); d.style.left = mx + 'px'; d.style.top = b[3] + 'px';
+    d.style.setProperty('--h', Math.max(0, side ? Math.abs(dx) - w / 2 : Math.hypot(dx, dy)) + 'px'); d.style.setProperty('--r', (side ? dx > 0 ? -90 : 90 : Math.atan2(-dx, dy) * 180 / Math.PI) + 'deg'); d.style.setProperty('--t', side ? '50%' : below ? '0%' : '100%'); d.style.setProperty('--x', side ? dx > 0 ? '100%' : '0%' : '50%'); });
 }
 function drag() {
   const hd = pan.querySelector('.hd'), grip = pan.querySelector('.grip'); let sx, sy, ox, oy, ow, oh, mode = '';
