@@ -134,6 +134,7 @@ function vis(inner) {
 // ---------------- a real cut through the body at the problem ----------------
 // Where the knife goes: across a limb or the trunk at the level of the problem, from ear to ear through the head, front to back through the trunk when the
 // whole body is sick. core.js clips the body and cutcap.js paints the cut faces; here the nerves and the lesion are cut by the same plane.
+window.__CUTCAP ||= {empty:1};   // no lungs or bowel in this model: cutcap.js hatches their space instead of filling it with fat
 const CPL = new THREE.Plane();
 function cutSpec() {
   const f = ST.focus.p, s = ST.sg, R = ST.reg;
@@ -364,7 +365,7 @@ const KEY = {h:0, w:0, sig:'', at:0};
 function key() {
   if (!boxes || !ST) return; const now = performance.now(); if (now - KEY.at < 350) return; KEY.at = now;
   const e = boxes.key, W = $('#stage').clientWidth, sm = W < 620, D = ST.L * (1 - ST.T), tint = !!ST.musCol || !(ST.at === 'focus' && !ST.focus.body);
-  const it = keyItems(ST, S, {MRC, D, tint, max:innerWidth < 700 ? 4 : sm ? 7 : 9, short:W < 700, far:ST.at === 'wide' && !ST.focus.body, cut:!!ST.cutv}), bb = $('#bbig'), mw = Math.round((bb && bb.offsetHeight && bb.offsetLeft > W * 0.5 ? bb.offsetLeft : W) - 16), sig = mw + '|' + it.map(x => x.c + x.t).join('|');
+  const it = keyItems(ST, S, {MRC, D, tint, max:innerWidth < 700 ? 4 : sm ? 7 : 9, short:W < 700, far:ST.at === 'wide' && !ST.focus.body, cut:!!ST.cutv, space:!!ST.cutv && (ST.cutv.ax === 'z' ? ST.cutv.R > 30 : ST.reg === 'spine' && ST.cutv.at < 138)}), bb = $('#bbig'), mw = Math.round((bb && bb.offsetHeight && bb.offsetLeft > W * 0.5 ? bb.offsetLeft : W) - 16), sig = mw + '|' + it.map(x => x.c + x.t).join('|');
   if (sig !== KEY.sig) { KEY.sig = sig; e.innerHTML = ''; e.style.maxWidth = mw + 'px'; e.style.display = it.length ? 'flex' : 'none';
     const b = document.createElement('button'); b.type = 'button'; b.textContent = '🎨 Key'; b.title = 'Open the full color and grading key'; b.onclick = () => H.key && H.key(); e.append(b);
     for (const x of it) { const s = document.createElement('span'), i = document.createElement('i'); i.className = x.s; i.style.background = x.c; s.append(i, x.t); e.append(s); } }
@@ -418,6 +419,7 @@ S.before = renderer => {
 
 // ---------------- the cut as the picture inside the step box ----------------
 const CUT = {at:-1e9, cv:null, ok:null, n:0};
+export const cutOn = id => !!ST && ST.c.id === id && ST.at === 'cut';
 export function cutPicture(id) { if (!ST || ST.c.id !== id) return null; CUT.at = performance.now(); return ST.at === 'cut' && CUT.ok === id ? CUT.cv : null; }
 function snap(renderer) {
   if (CUT.n++ % 3 && CUT.ok === ST.c.id) return; const el = renderer.domElement, k = el.width / el.clientWidth, f = free(), cv = CUT.cv || (CUT.cv = document.createElement('canvas')); if (cv.width !== 1000) { cv.width = 1000; cv.height = 600; }

@@ -856,7 +856,7 @@ window.__C = C; window.__ui = {loadCase, setMap, view, testMuscle, runReflex, re
     const v = vitals(c), m = {hr:v.hr, rr:v.rr, spo2:v.spo2, bp:v.bp, temp:v.tempF.toFixed(1) + ' °F / ' + v.temp.toFixed(1)}, sick = v.hr > 115 || v.sbp < 92 || v.rr > 24 || v.spo2 < 92;
     for (const s of steps) { if (s.anim === 'patient') Object.assign(s.p, m, {distress:sick && !/^(x6_opioid|x7_benzo|x4_hmg)$/.test(c.id) ? .6 : 0, o2:v.spo2 < 92 ? 'nc' : null, posture:v.rr > 24 && !c.les.some(l => l.type === 'cord') ? 'semi' : null}); else if (s.p?.v?.bp) s.p.v = m; }
   };
-  const cut3d = (G, p) => { const c = G.ctx, pic = STG.cutPicture(p.id); G.bg('#0c141b', '#0c141b'); if (pic) c.drawImage(pic, 0, 0, 1000, 600); if (G.lab) G.title(pic ? p.title : 'Switch on 3D follows to see the cut on the body'); };
+  const cut3d = (G, p) => { const c = G.ctx, pic = STG.cutPicture(p.id); G.bg('#0c141b', '#0c141b'); if (pic) c.drawImage(pic, 0, 0, 1000, 600); if (G.lab) G.title(pic || STG.cutOn(p.id) ? p.title : 'Switch on 3D follows to see the cut on the body'); };
   const tune = (steps, n, c) => {
     ownVitals(steps, c);
     const m = STG.magInfo(c); if (!m) return; const at = steps.findIndex(s => s.sy.k === 'cause'); if (at < 0) return;

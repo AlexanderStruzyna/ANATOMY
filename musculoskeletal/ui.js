@@ -486,10 +486,30 @@ import('./explore.js?v=903').then(() => import('./drag.js?v=903')).then(() => im
   const byIdS = id => SCENARIOS.find(x => x.id === id);
   const txOn = k => { for (const b of document.querySelectorAll('[data-tx]')) { const want = b.dataset.tx === k, on = b.getAttribute('aria-pressed') === 'true'; if (want !== on) b.click(); } };
   const xray = on => { if (!!C.S.xray !== on) { C.setXray(on); $('#bX').setAttribute('aria-pressed', on); } };
+  // the cut step (../cutstep.js): the whole limb or trunk, skin on, sliced through the injury along the plane that shows this region best
+  const CUTAX = {head:'z', cspine:'x', chest:'y', tlspine:'x', pelvis:'z', shoulder:'z', arm:'y', elbow:'x', forearm:'y', wrist:'y', hand:'y', hip:'z', thigh:'y', knee:'z', leg:'y', ankle:'x', foot:'x'};
+  const CUTR = {head:9, cspine:7, chest:14, tlspine:9, pelvis:15, shoulder:9, arm:6, elbow:6, forearm:5, wrist:4, hand:5, hip:10, thigh:9, knee:7, leg:7, ankle:6, foot:7};
+  const CUTSAY = {x:'lengthwise from front to back, seen from the side', y:'straight across, seen from above', z:'from side to side, seen from the front'};
+  let hid0 = null;
+  const cutReg = s => CUTAX[s.r] ? s.r : CUTAX[s.view] ? s.view : null;
+  const cutHere = s => {
+    const r = cutReg(s); if (!r) return; const T3 = C.THREE, ax = CUTAX[r]; txOn(null); xray(false); stopPlay(); UI.inset.on = false; if (C.S.zone) { C.S.zone = null; C.S.iso = null; }
+    setT(1); let c = FX.injuryCenter(); if (!c || !isFinite(c.x)) { c = C.REGIONS[r].t().clone(); if (UI.side === 'L' && Math.abs(c.x) > 2) c.x = -c.x; }
+    { const L = C.REGIONS[r].t(), far = {knee:0.3, hip:1, shoulder:1.2, elbow:1, ankle:1.2, pelvis:4, head:6, foot:9}[r]; if (UI.side === 'L' && Math.abs(L.x) > 2) L.x = -L.x; if (r === 'knee') L.z += 1.8; if (far) c[ax] = L[ax] + Math.max(-far, Math.min(far, c[ax] - L[ax])); }   // the plane keeps to the bones of the joint, also when the finding lies in front of or behind them
+    if (/spine/.test(r) && Math.abs(c.x) < 2.5) c.x = Math.sign(c.x) * Math.min(Math.abs(c.x), 0.4);   // near the midline, so the canal is open from end to end
+    setPreset('skinFull'); C.S.cover = false; FX.shutCuts(true); if (!hid0) { hid0 = [...C.S.hidden]; } C.S.hidden.clear();   // a bone the case hides to show the joint belongs on the cut
+    C.setWindow(null); const bb = C.bodyBox(), m = bb.getCenter(new T3.Vector3()), h = bb.getSize(new T3.Vector3()); C.setClip(true, ax, (c[ax] - m[ax]) / (h[ax] / 2)); $('#bCut').setAttribute('aria-pressed', true); C.applyLayers(); renderLayers(); renderInset();
+    const s0 = c.x < 0 ? -1 : 1; C.focusAt(c, Math.max(24, C.REGIONS[r].d * ({chest:0.55, leg:0.36, thigh:0.44, arm:0.42, forearm:0.42}[r] || (/spine|pelvis|head/.test(r) ? 0.62 : 0.5))), ax === 'y' ? new T3.Vector3(s0 * 0.2, 1, 0.55) : ax === 'z' ? new T3.Vector3(s0 * 0.22, 0.12, 1) : new T3.Vector3(1, 0.1, 0.28));
+    $('#viewcap').hidden = false; $('#viewcap').innerHTML = `<b>Cut through at the problem.</b> The body is cut ${CUTSAY[ax]}.`;
+    window.CutStep.show({id:s.id, ax, at:c[ax], p:c, R:CUTR[r], side:0});
+  };
+  const uncut = () => { if (!window.CutStep?.off()) return false; FX.shutCuts(false); if (hid0) { hid0.forEach(x => C.S.hidden.add(x)); hid0 = null; } const s = UI.scn; if (s?.cut) C.setClip(true, s.cut[0], s.cut[1]); else { C.setClip(false); $('#bCut').setAttribute('aria-pressed', false); } return true; };
+  const cutLeave = () => { if (uncut() && UI.scn) applyView(UI.scn, allViews(UI.scn)[0]); };
   const setup = () => {
     if (!window.WalkGen) return setTimeout(setup, 300);
     // labels on the injured parts of the model while Step by step plays (drawn by ../walkact.js)
     window.__WALKACT = {labels:kind => {
+      if (kind === 'cut') return window.CutStep?.labels() || [];
       const ST = FX.state, out = [], seen = new Set(), tx = ST.tx.size > 0, heal = kind === 'after';
       const add = (name, say, col, at) => { const k = name + '|' + say; if (seen.has(k) || out.length >= 6 || !at) return; seen.add(k); out.push({name, say, col, at:() => FX.posed(at())}); };
       const T3 = window.__X3D.THREE, nm = p => { const n = p.name || ''; return n.charAt(0).toUpperCase() + n.slice(1); }, mid = p => { const c = p.box.getCenter(new T3.Vector3()); return () => c; };
@@ -533,9 +553,12 @@ import('./explore.js?v=903').then(() => import('./drag.js?v=903')).then(() => im
           mechKind:s.sc || BSC[s.id] ? null : s.k === 'fracture' ? 'fracture' : s.k === 'dislocation' ? 'dislocate' : /ligament|tendon|muscle|tear|sprain/.test(s.k) ? 'tear' : null,
           where:({knee:['knee'], tlspine:['spine'], leg:['leg'], hand:['forearm'], hip:['hip'], cspine:['neck'], shoulder:['shoulder'], elbow:['elbow'], thigh:['thigh'], foot:['leg'], wrist:['forearm'], ankle:['leg'], pelvis:['pelvis'], chest:['lungs'], head:['brain'], forearm:['forearm'], arm:['arm']})[s.r],
           stages:s.k === 'fracture' ? ['Day 1', 'Week 2', 'Week 6', 'Month 3', 'Month 6'] : ['Day 1', 'Week 1', 'Week 3', 'Week 6', 'Month 3']}; },
-      tune:(steps, c, raw) => { redraw(steps, raw); window.MSK7?.tune(steps, c, raw); window.SpineScan?.tune(steps, raw); const l = steps[steps.length - 1]; if (l?.sy?.k === 'after') l.sy.last = 1; },   // last: the healed limb from the outside
+      tune:(steps, c, raw) => { redraw(steps, raw); window.MSK7?.tune(steps, c, raw); window.SpineScan?.tune(steps, raw); const l = steps[steps.length - 1]; if (l?.sy?.k === 'after') l.sy.last = 1;
+        if (window.CutStep && cutReg(raw)) window.CutStep.add(steps, raw.id, {d:`The 3D body is cut through at the injury, ${CUTSAY[CUTAX[cutReg(raw)]]}. You see what lies around it: skin, the fat under it, each muscle in cross-section, and bone with its hard shell and the marrow inside. Turn it to look at the cut from other angles.`, key:['fat', 'muscle', 'bone', ...(/chest|spine|pelvis|head|hip|shoulder/.test(cutReg(raw)) ? ['void'] : [])]}); },   // last: the healed limb from the outside
+      unfollow:cutLeave, close:cutLeave,
       sync:(sy, s) => {
         if (UI.scn?.id !== s.id) return; const V = allViews(s); if (sy.k !== 'after') stopHeal();
+        if (sy.k === 'cut') { cutHere(s); return; } if (uncut() && sy.k === 'tx') applyView(s, V[0]);
         if (sy.k === 'wide') { txOn(null); xray(false); stopPlay(); applyView(s, V[0]); setT(0); }
         else if (sy.k === 'cause') { txOn(null); xray(false); applyView(s, V[0]); setT(0); play(); }
         else if (sy.k === 'organ') { txOn(null); applyView(s, V[1] || V[0]); }

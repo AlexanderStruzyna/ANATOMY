@@ -8,6 +8,7 @@
 // wall with folds of the lining round the lumen; a vessel a wall round blood; nerves their fascicles; a gyrus its ribbon
 // of gray matter; the spinal cord its butterfly. Follows the Realistic / Simple switch (AnimLook). Needs window.__X3D.
 //   window.__CUTCAP = {kind(mesh) -> [kind, mainHex, secondHex] | null | false,   optional per-sim override (false = no cap)
+//                      empty: 1 no organs in the trunk, 2 no brain in the skull, 3 neither (that space is hatched gray instead of fat),
 //                      skip(mesh) -> true: this part has a cut face of its own just now, so none is painted on the plane}
 // Load as a classic script after the sim's module: <script src="../cutcap.js?v=N" defer></script>
 (function () {
@@ -73,7 +74,13 @@
         '  else if (ccK < 3.5) {    // skin and fat: lobules of fat in thin white septa under the dermis',
         '    vec3 w = ccW2(sv * 1.7); float sep = 1.0 - smoothstep(0.03, 0.1 + px * 2.5, w.y - w.x);',
         '    col = ccA * (0.9 + 0.2 * w.z) * (0.95 + 0.1 * ccN(sv * 9.0)); col = mix(col, ccS(vec3(0.96, 0.93, 0.87)), sep * 0.8);',
-        '    float derm = 1.0 - smoothstep(tk, tk + 0.05, d); col = mix(col, ccB, derm); col = mix(col, ccB * 0.75, (1.0 - smoothstep(0.02, 0.05, d)) * 0.7); gl = 0.22; }',
+        '    float derm = 1.0 - smoothstep(tk, tk + 0.05, d); col = mix(col, ccB, derm); col = mix(col, ccB * 0.75, (1.0 - smoothstep(0.02, 0.05, d)) * 0.7); gl = 0.22;',
+        '    if (md > 0.5 && R > 0.0) {   // the inside of the trunk (md 1, 3) and of the skull (md 2, 3) where the simulator draws no organs: a hatched gray, never fat (positions in cm of the shared body)',
+        '      vec3 q = h / ccU; float y5 = (q.y - 125.0) / 20.0, lim = mix(mix(6.0, 12.5, smoothstep(84.0, 98.0, q.y)), 17.5, smoothstep(98.0, 108.0, q.y));   // how wide the trunk is inside; behind the front of the spine there is no organ in the midline',
+        '      float zs = q.y > 93.0 ? min(4.8 + 4.6 * y5 * y5, 9.4) : mix(4.0, 9.4, smoothstep(82.0, 93.0, q.y)), mid = 1.0 - (1.0 - smoothstep(3.6, 4.6, abs(q.x))) * (1.0 - smoothstep(zs, zs + 0.8, q.z));',
+        '      float tr = md < 1.5 || md > 2.5 ? smoothstep(78.0, 80.0, q.y) * (1.0 - smoothstep(139.0, 141.0, q.y)) * (1.0 - smoothstep(lim, lim + 1.0, abs(q.x))) * mid * smoothstep(2.3, 2.7, d) : 0.0;',
+        '      float sk = md > 1.5 ? smoothstep(150.5, 152.0, q.y) * smoothstep(1.2, 1.5, d) : 0.0, vo = max(tr, sk), ha = smoothstep(0.35, 0.5, abs(fract((uv.x + uv.y) * 0.9) - 0.5)) * (1.0 - smoothstep(0.05, 0.25, px));',
+        '      col = mix(col, ccS(vec3(0.33, 0.35, 0.40) * (1.0 + 0.16 * ha)), vo); gl = mix(gl, 0.05, vo); } }',
         '  else if (ccK < 4.5) {    // hollow: a wall of layers round the lumen; bowel (md 1) with folds of the lining and dark contents, a vessel (md 0) with blood',
         '    float wall = max(tk, 0.02), bow = md, fold = bow * (0.1 + 0.25 * ccN(sv * 6.0)) * smoothstep(0.25, 0.7, R);',
         '    float inW = 1.0 - smoothstep(wall - px, wall + px, d), q = clamp(d / wall, 0.0, 1.0);',
@@ -276,7 +283,7 @@
       case 'bone': var shaft = (long || LONG.test(nm)) && R < 2.6 && !FLAT.test(nm) && !/tooth/.test(c);   // a long bone: a thick cortex and the cavity; else thin cortex round spongy bone and red marrow
         tk = /tooth/.test(c) ? 0.5 * R : shaft ? 0.45 * Math.min(R, 1.5) : Math.min(0.06 + 0.03 * R, 0.16); if (shaft) { md = 10 + Math.max(-1, Math.min(1, f0)); F.aux.set(cu, cv, axu, axv); } break;
       case 'muscle': tk = 0.03 + 0.02 * Math.min(1, Math.max(0, (R - 1) / 2)); break;
-      case 'fat': tk = 0.2; break;
+      case 'fat': tk = 0.2; md = c === 'skin' && window.__CUTCAP && window.__CUTCAP.empty || 0; break;
       case 'hollow': md = 1;
         if (/^(art|aorta|pa)$/.test(c)) { tk = Math.min(0.05 + 0.11 * R, 0.25); md = 0; } else if (/^(vein|portal|cava|pv)$/.test(c)) { tk = Math.min(0.03 + 0.05 * R, 0.12); md = 0; }
         else if (/blad|bladder|uro/.test(c)) tk = 0.4; else if (/^gb$/.test(c)) tk = 0.15; else if (/duct|ureter|urethra|vas|tube|cyst|sv|vent|vagina/.test(c)) { tk = Math.min(0.05 + 0.1 * R, 0.15); md = /cyst|vent/.test(c) ? 0 : 0.5; }
