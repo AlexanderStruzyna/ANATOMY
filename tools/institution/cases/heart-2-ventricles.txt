@@ -3854,7 +3854,7 @@ find: An older EKG in a calm rhythm | Not mentioned | If one of his bundles were
 find: Magnetic resonance imaging (MRI) of the heart | Not done so far | It finds small scars that an ultrasound misses. It is worth the time if a second attack looks different from this one
 
 ## The atria go on at 95 | g3p=Upper row atria, lower row ventricles
-Here is the strongest proof in his whole chart, and it costs nothing. Between his fast beats there are small bumps. They come at their own pace, 95 a minute. These are P waves, and each one starts a squeeze of his atria. The leads that are drawn in this lesson leave the bumps out, so that the shape of the wide beats stays clear.
+Here is the strongest proof in his whole chart, and it costs nothing. Between his fast beats there are small bumps. They come at their own pace, 95 a minute. These are P waves, and each one starts a squeeze of his atria. The leads that are drawn in this lesson show them, too: each bump stands in another place between two wide beats.
 sum: From one beat of the ventricles to the next | 60 ÷ 172 = 0.35 seconds | The lower row in the picture
 sum: From one P wave to the next | 60 ÷ 95 = 0.63 seconds | The upper row. The sinus node goes on as if nothing had happened, only a little faster from fear
 sum: Beats without a P wave of their own | 172 − 95 = 77 in every minute | If the atria gave the orders, there could never be more beats than orders
@@ -4690,7 +4690,7 @@ num: 47.3% against 32.5% | did not smoke after 24 weeks, with varenicline or wit
 sum: How many need the tablet for one more who stops | 100 ÷ (47.3 − 32.5) = 6.8, about 7 people | A very good value for any medicine
 Do not say: "You have to stop." Ask: "What did you like about it, and what are you afraid of?" Then offer the tablet, a phone number for help and a date for the next talk.
 
-## Back to the docks | g5p=Day 4: the wall is soft
+## Back to the docks | heart/remodel/1=The first week: the wall is soft
 He is 57 years old and lifts, pulls and climbs for his living. His first question on the second day will not be about his ejection fraction. It will be: "When can I work again?"
 num: 152 of 200 | people went back to work after a heart attack that was treated with a balloon | Older people and people with heavy manual work went back less often. The size of the heart attack made no difference | stemiwork10
 num: 1 of 71 | people is spared a new heart attack within a year by a training program for the heart, and one of 17 is spared a hospital stay | 107 trials with 26,886 people | rehab26
