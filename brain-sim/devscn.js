@@ -20,13 +20,14 @@ function coronal(G, o = {}) {
   if (sd) { ctx.save(); ctx.translate(cx * 2, 0); ctx.scale(-1, 1); q = base(cx, cy, k); ctx.restore(); const f = q; q = p => { const r = f([-p[0], p[1]]); return [2 * cx - r[0], r[1]]; }; } else q = base(cx, cy, k);
   if (flap > .01) { const bu = sw * 40, si = (o.sink || 0) * 30;
     // no bone here: the scalp and muscle lie on the dura; the brain bulges out through the gap, or the scalp sinks in
-    ctx.save(); ctx.globalAlpha *= Math.min(1, flap * 1.4); arc((a, u) => at(a, 52 + bu * u), a => at(a, -34)); ctx.fillStyle = '#070b10'; ctx.fill();
+    ctx.save(); ctx.globalAlpha *= Math.min(1, flap * 1.4); arc((a, u) => at(a, 52 + bu * u), a => at(a, -34)); ctx.fillStyle = '#101a22'; ctx.fill();
     ctx.save(); arc((a, u) => at(a, (bu - si) * u + 2), a => at(a, -40)); ctx.clip(); const kb = k * (1 + (bu - si) / 232); G.coronal(cx + sh * .2, cy, bu > si ? kb : k * (1 - si / 330), {S: sh / k, vl: v, vr: v, tight: bu ? .5 : 0, scalp: false}); ctx.restore();
     const band = (i, o2, col) => { arc((a, u) => at(a, o2 + (bu - si) * u), (a, u) => at(a, i + (bu - si) * u)); ctx.fillStyle = col; ctx.fill(); }; band(1, 5, '#c9d4e4'); band(5, 22, '#9c4a46'); band(22, 32, '#e0b868'); band(32, 41, '#c88a78');
     ctx.strokeStyle = 'rgba(220,120,104,.5)'; ctx.lineWidth = 1.2; for (let i = 0; i < 46; i++) { const a = lim[0] + (lim[1] - lim[0]) * (i + .5) / 46, u = Math.sin((i + .5) / 46 * Math.PI) * (bu - si); ctx.beginPath(); ctx.moveTo(...at(a, 6 + u)); ctx.lineTo(...at(a + .05, 21 + u)); ctx.stroke(); } ctx.restore(); }
   if (G.lab && o.rl !== false) { G.text(cx - Rx - 40 * s, cy - Ry - 10 * s, 'R', {fs: 18, col: '#9fb3c2'}); G.text(cx + Rx + 40 * s, cy - Ry - 10 * s, 'L', {fs: 18, col: '#9fb3c2'}); }
   return {cx, cy, Rx, Ry, s, q, vent: [q([-38, -48]), q([38, -48])], top: a => at(a, 46), at};
 }
+window.DEVCOR = coronal;   // reused by devflap.js and devstim.js
 // tube or catheter along points
 function line(G, pts, w, col, a = 1, dash) { const {ctx} = G; ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; if (dash) ctx.setLineDash(dash); ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore(); }
 function catheter(G, pts, w = 9, col = C.dev, a = 1) { line(G, pts, w + 3, 'rgba(0,0,0,.45)', a); line(G, pts, w, col, a); line(G, pts, Math.max(1.5, w * .25), 'rgba(255,255,255,.6)', a); }
