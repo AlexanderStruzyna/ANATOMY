@@ -59,6 +59,11 @@
     neph: ['vkit urine upurine upneph', 'Tubes for urine', '🫘', 'Kidney tube through the back (nephrostomy)', 'Drains a blocked kidney into a bag'],
     dj: ['vkit urine upurine updj', 'Tubes for urine', '〰️', 'Stent in the ureter (double J)', 'Keeps the ureter open from inside'],
     pd: ['vkit urine pdial', 'Dialysis', '💠', 'Catheter for belly dialysis (Tenckhoff)', 'The belly works as the filter'],
+    mtube: ['vkit btt', 'Stomach and bowel', '🎈', 'Balloon tube for bleeding veins (Minnesota tube)', 'Presses on burst veins in the esophagus'],
+    para: ['vkit bdrain bpara', 'Drains in the belly', '💛', 'Belly tap (paracentesis)', 'Takes fluid out of the belly'],
+    ldrain: ['vkit bdrain bdl', 'Drains in the belly', '💧', 'Drain in a liver abscess', 'Lets pus out of the liver'],
+    chcy: ['vkit bdrain bdl', 'Drains in the belly', '💚', 'Gallbladder drain (cholecystostomy)', 'Relieves an infected gallbladder'],
+    pancd: ['vkit bdrain bdl', 'Drains in the belly', '🟤', 'Drain for an infected pancreas', 'First step before any surgery'],
     cvc: ['lines', 'Lines into blood vessels', '💉', 'Neck central line', 'Through the large neck vein to just above the heart']
   };
   const ids = LIST.filter(id => CAT[id]), dev = id => /^dev:/.test(id || ''), files = {};
