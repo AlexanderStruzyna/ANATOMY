@@ -227,6 +227,12 @@ see: This large protein sits in the wall of a muscle cell like a gate in a fence
 = cav-1~closed | Verapamil inside the gate | You look into the gate. The labeled places hold verapamil in the middle of the channel.
 see: Here you look through the protein into the channel for calcium. The labels name the places that touch <b>verapamil</b>. It hangs in the middle of the channel like a cork, and less calcium gets into the cell. In her healthy heart this can stop the attack. In a heart with a scar the same cork only weakens the squeeze.
 
+= cav-0~strip | The gate that carries the slow signal | One gate for calcium in the wall of a heart cell. In the slow strip it does the work that sodium does elsewhere.
+see: This large protein sits in the wall of a heart cell. When the signal arrives, it opens, and <b>calcium</b> (white) comes in. It opens more slowly than a gate for sodium, and less charge flows. So the signal crawls from cell to cell. The label names verapamil, because this protein was photographed together with the medicine that plugs it.
+
+= cav-1~circle | Verapamil inside the calcium gate | You look into the gate. The labels name the places that hold verapamil.
+see: You look from above into the channel for calcium. The labels name the places that touch <b>verapamil</b>. It hangs in the middle of the channel, and less calcium gets through. The slow strip needs this calcium to pass the signal on. The fast wires use sodium, so they go on as before.
+
 = b1ar-1~wake | Isoproterenol in the seat of epinephrine | You look into the receptor. The labeled places hold isoproterenol.
 see: You look through the wall of a heart cell into the <b>beta-1 receptor</b>. The labels name the places that hold isoproterenol, a relative of epinephrine. While it sits there, the cell gets the order: faster and stronger. The team uses it for some minutes to wake the spot that it is looking for. A few minutes after the drip has stopped, the effect is gone.
 
@@ -561,6 +567,9 @@ on: avibactam | vaborbactam | carbapenem-resistant
 see: A fungus needs a special fat, ergosterol, to keep its wall tight, and a protein like this one builds it. Fluconazole, itraconazole and voriconazole sit down on the iron in its middle. The picture shows the human relative of that protein, in the liver, with ketoconazole in it. It also shows the main problem: the liver uses this protein to break down many other medicines. While the patient takes the antifungal, those can pile up.
 on: fluconazole | itraconazole | voriconazole | isavuconazole | posaconazole | clotrimazole | topical antifungal
 like: clotrimazole | topical antifungal => As a cream, almost nothing gets into the blood, so this problem does not arise.
+
+= cyp3a4-2~tablet | The liver changes the medicine | A medicine (blue) goes in, gets an oxygen atom at the iron, and leaves in a changed form (gray).
+see: This protein sits in the cells of the bowel and the liver. Every tablet has to pass both before it reaches the heart. A medicine (blue) goes in, the iron in the middle hands it an <b>oxygen</b> atom, and it leaves in a changed form (gray) that the body can get rid of. Verapamil is one of the medicines that take this way. So a tablet needs a much larger dose than an injection.
 
 = cyp3a4-3~cushing | Blocking the factory for cortisol | Ketoconazole sits on the iron in the middle of the protein and blocks its work.
 see: The adrenal gland builds cortisol in several steps, and proteins like this one do them. In the picture, ketoconazole sits down on the iron in its middle and blocks the work. (The picture shows a relative from the liver.) Metyrapone and osilodrostat block the last step. Less cortisol is made. If too much is blocked, the patient suddenly has too little of it, so the level is checked closely.
