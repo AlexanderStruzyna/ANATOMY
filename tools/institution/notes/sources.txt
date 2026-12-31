@@ -652,3 +652,33 @@ azilab26 | Azithromycin tablets, US label (Bionpharma), 2026 | https://dailymed.
 levlab26 | Levofloxacin injection, US label (Baxter), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70c87464-1806-480a-8ebd-3f02987ff436
 furlab26 | Furosemide injection, US label (Hospira), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=39fd32f2-6bb7-4a65-d298-e48d26bc80c7
 isolab26 | Isoproterenol injection, US label (Amphastar), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=86b2455a-0489-405e-bd0b-9f79d3c5350d
+faint94 | Lempert, filmed faints in healthy volunteers (Ann Neurol 1994) | https://pubmed.ncbi.nlm.nih.gov/8053660/
+lqtprev09 | Schwartz, how common long QT syndrome is (Circulation 2009) | https://pubmed.ncbi.nlm.nih.gov/19841298/
+lqtepi09 | MacCormick, long QT syndrome mistaken for epilepsy (Ann Emerg Med 2009) | https://pubmed.ncbi.nlm.nih.gov/19282063/
+drown99 | Ackerman, swimming as a trigger in long QT syndrome (Mayo Clin Proc 1999) | https://pubmed.ncbi.nlm.nih.gov/10560595/
+drown04 | Choi, genes behind drowning and near drowning (Circulation 2004) | https://pubmed.ncbi.nlm.nih.gov/15466642/
+jln06 | Schwartz, the long QT syndrome with deafness (Circulation 2006) | https://pubmed.ncbi.nlm.nih.gov/16461811/
+sound99 | Wilde, sound as a trigger in long QT syndrome type 2 (J Am Coll Cardiol 1999) | https://pubmed.ncbi.nlm.nih.gov/9973011/
+sttw95 | Moss, T waves by gene in long QT syndrome (Circulation 1995) | https://pubmed.ncbi.nlm.nih.gov/7586261/
+sttw00 | Zhang, ST and T wave patterns by gene in long QT syndrome (Circulation 2000) | https://pubmed.ncbi.nlm.nih.gov/11104743/
+arousal10 | Kim, triggers and treatment in long QT syndrome type 2 (Heart Rhythm 2010) | https://pubmed.ncbi.nlm.nih.gov/20850565/
+lqtrev12 | Schwartz, Crotti and Insolia, review of long QT syndrome (Circ Arrhythm Electrophysiol 2012) | https://pubmed.ncbi.nlm.nih.gov/22895603/
+risk03 | Priori, risk by gene and QT interval in long QT syndrome (N Engl J Med 2003) | https://pubmed.ncbi.nlm.nih.gov/12736279/
+teens06 | Hobbs, cardiac arrest and sudden death in adolescents with long QT syndrome (JAMA 2006) | https://pubmed.ncbi.nlm.nih.gov/16968849/
+lqtkids25 | Lippert, children with long QT syndrome at 12 German centers (Eur Heart J 2025) | https://pubmed.ncbi.nlm.nih.gov/40599130/
+lqtex11 | Sy, exercise test for relatives of patients with long QT syndrome (Circulation 2011) | https://pubmed.ncbi.nlm.nih.gov/22042885/
+trig01 | Schwartz, triggers by gene in long QT syndrome (Circulation 2001) | https://pubmed.ncbi.nlm.nih.gov/11136691/
+lqtbb00 | Moss, what beta blockers achieve in long QT syndrome (Circulation 2000) | https://pubmed.ncbi.nlm.nih.gov/10673253/
+lqtnow24 | Dusi, yearly reassessment of risk in long QT syndrome (Eur Heart J 2024) | https://pubmed.ncbi.nlm.nih.gov/38751064/
+bbpick14 | Abu-Zeitone, four beta blockers compared in long QT syndrome (J Am Coll Cardiol 2014) | https://pubmed.ncbi.nlm.nih.gov/25257637/
+bbpick12 | Chockalingam, propranolol, metoprolol and nadolol compared (J Am Coll Cardiol 2012) | https://pubmed.ncbi.nlm.nih.gov/23083782/
+nadlab26 | Nadolol tablets, US label (Aurobindo), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=44c5352d-89f8-4bd3-9479-1069304562ca
+gaps09 | Vincent, why beta blockers fail in long QT syndrome type 1 (Circulation 2009) | https://pubmed.ncbi.nlm.nih.gov/19118258/
+lqtk03 | Etheridge, potassium by mouth in long QT syndrome type 2 (J Am Coll Cardiol 2003) | https://pubmed.ncbi.nlm.nih.gov/14642687/
+lqticd10 | Schwartz, implanted defibrillators in long QT syndrome (Circulation 2010) | https://pubmed.ncbi.nlm.nih.gov/20837891/
+lcsd04 | Schwartz, operation on the heart's nerves in long QT syndrome (Circulation 2004) | https://pubmed.ncbi.nlm.nih.gov/15051644/
+mex19 | Bos, mexiletine in long QT syndrome type 2 (Circ Arrhythm Electrophysiol 2019) | https://pubmed.ncbi.nlm.nih.gov/31006312/
+silent11 | Goldenberg, gene carriers with a normal QT interval (J Am Coll Cardiol 2011) | https://pubmed.ncbi.nlm.nih.gov/21185501/
+live24 | Lampert, vigorous exercise in long QT syndrome (Circulation 2024) | https://pubmed.ncbi.nlm.nih.gov/39051104/
+sports25 | Kim, AHA/ACC statement on competitive sports with heart conditions (Circulation 2025) | https://pubmed.ncbi.nlm.nih.gov/39973614/
+lqtpreg07 | Seth, long QT syndrome during and after pregnancy (J Am Coll Cardiol 2007) | https://pubmed.ncbi.nlm.nih.gov/17349890/
