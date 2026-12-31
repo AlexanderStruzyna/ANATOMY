@@ -1341,7 +1341,7 @@ function camUpdate(){const{th,ph,r,tg}=ORB;camera.position.set(tg.x+r*Math.sin(p
    time that has gone by, so the brain turns evenly under the finger and rolls out softly. It works on a camera of its own; the numbers stay in
    ORB, where views, flights and the step by step player set them too. home: where the view was centered before it was slid by hand. */
 let TURN=null;import('./OrbitControls.js?v=2').then(m=>{const c=new m.OrbitControls(camera.clone(),canvas);c.enableDamping=true;c.dampingFactor=0.08;c.minDistance=8;c.maxDistance=90;c.minPolarAngle=0.02;c.maxPolarAngle=Math.PI-0.02;c.zoomSpeed=1.2;c.cursor.set(0,-0.9,-0.4);c.maxTargetRadius=16;c.addEventListener('start',()=>{anim=null});TURN=c}).catch(()=>{});
-function turnStep(){const c=TURN;if(!c)return;const{th,ph,r,tg}=ORB,p=c.object,d=V(r*Math.sin(ph)*Math.sin(th),r*Math.cos(ph),r*Math.sin(ph)*Math.cos(th));p.position.copy(tg).add(d);p.fov=camera.fov;c.target.copy(tg);c.rotateSpeed=0.006*Math.max(1,canvas.clientHeight)/(2*Math.PI);
+function turnStep(){const c=TURN;if(!c)return;{const D=window.STAGE3D&&STAGE3D.st.on&&STAGE3D.st.demo;c.maxTargetRadius=D?95:16;c.maxDistance=D?240:90}/* a device can sit in the back or the groin, far from the head */const{th,ph,r,tg}=ORB,p=c.object,d=V(r*Math.sin(ph)*Math.sin(th),r*Math.cos(ph),r*Math.sin(ph)*Math.cos(th));p.position.copy(tg).add(d);p.fov=camera.fov;c.target.copy(tg);c.rotateSpeed=0.006*Math.max(1,canvas.clientHeight)/(2*Math.PI);
  if(!c.update())return;const o=p.position.clone().sub(c.target),R=o.length();let a=Math.atan2(o.x,o.z)-th;a-=2*Math.PI*Math.round(a/(2*Math.PI));ORB.th=th+a;ORB.ph=clamp(Math.acos(clamp(o.y/R,-1,1)),0.02,Math.PI-0.02);ORB.r=R;
  if(tg.distanceToSquared(c.target)>1e-10){if(!ORB.home)ORB.home=tg.clone();tg.copy(c.target)}}
 const ptrs=new Map();let lastPinch=0,moved=0;
@@ -4212,6 +4212,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="devskin.js?v=886"></script>
 <script type="text/x-brainwait" src="devflap.js?v=887"></script>
 <script type="text/x-brainwait" src="devstim.js?v=887"></script>
+<script type="text/x-brainwait" src="devendo.js?v=888"></script>
 <script type="text/x-brainwait" src="viewmodes.js?v=640"></script>
 <script type="text/x-brainwait" src="thickview.js?v=564"></script>
 <script type="module" src="mol3d.js?v=526" data-sim="brain-sim" data-three="../nervous-system/"></script>
