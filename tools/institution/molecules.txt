@@ -215,6 +215,24 @@ see: This is the inside of a heart muscle fiber. The upper strand is the track. 
 = cav-4~leak | Calcium inside a heart cell | Calcium (white) enters from above and frees more calcium from the store.
 see: This block is one heart muscle cell, cut open. Calcium (white) comes in through channels in the wall above. It makes the store inside the cell (the SR) release much more calcium, and the cell squeezes. Then pumps (SERCA) carry the calcium back into the store. In her spot the store is too full. After a beat some calcium leaks out again, and this can set off the next spark before its time.
 
+= b1ar-3~messenger | The messenger in a heart cell | cAMP (yellow) spreads under the wall. Calcium (white) comes in through the gates.
+see: This block is a piece of one heart muscle cell, cut open. The blue dots in its wall are the <b>beta-1 receptors</b> on which epinephrine knocks. Under the wall the messenger <b>cAMP</b> (yellow) is made and spreads into the cell. It holds the gates for calcium (white) open for longer, and it speeds up the pumps (SERCA) that fill the store. In every healthy runner this makes the beat stronger. In her one small spot it does too much.
+
+= b1ar-4~less | The same cell with less messenger | Less cAMP is made, and less calcium (white) comes in.
+see: This is the same heart cell. The yellow messenger cAMP is gone, and fewer white calcium balls come through the wall. The picture was drawn for a beta blocker, which locks the receptor. Adenosine reaches the same result on another way: it sits down on its own receptor and slows the enzyme that makes <b>cAMP</b>. The store no longer overflows, and the sparks end.
+
+= cav-0~fill | The gate for calcium | One gate for calcium in the wall of a muscle cell. It opens with every beat.
+see: This large protein sits in the wall of a muscle cell like a gate in a fence. With every beat it opens for a moment, and <b>calcium</b> (white) streams in from outside. The messenger cAMP keeps it open for longer. The label names verapamil, because this protein was photographed together with the medicine that plugs it.
+
+= cav-1~closed | Verapamil inside the gate | You look into the gate. The labeled places hold verapamil in the middle of the channel.
+see: Here you look through the protein into the channel for calcium. The labels name the places that touch <b>verapamil</b>. It hangs in the middle of the channel like a cork, and less calcium gets into the cell. In her healthy heart this can stop the attack. In a heart with a scar the same cork only weakens the squeeze.
+
+= b1ar-1~wake | Isoproterenol in the seat of epinephrine | You look into the receptor. The labeled places hold isoproterenol.
+see: You look through the wall of a heart cell into the <b>beta-1 receptor</b>. The labels name the places that hold isoproterenol, a relative of epinephrine. While it sits there, the cell gets the order: faster and stronger. The team uses it for some minutes to wake the spot that it is looking for. A few minutes after the drip has stopped, the effect is gone.
+
+= b1ar-5~tablet | The seat that a beta blocker takes | You look down into the receptor. Whoever sits here decides: order or no order.
+see: You look from outside into the <b>beta-1 receptor</b> of a heart cell. In the picture a relative of epinephrine sits in the seat and gives the order "faster". Metoprolol fits into the same seat, but it gives no order. While it sits there, epinephrine finds no place. This is true for her spot, and also for the rest of her heart.
+
 = nak-3~magnesium | The pump that keeps the cell charged | The pump pushes sodium out of the cell. It cannot work without magnesium.
 see: This is the sodium-potassium pump in the wall of a cell. It pushes sodium (yellow) out and brings potassium (violet) in. This keeps the cell charged and calm between two beats. The pump runs on the fuel ATP, and it can use ATP only when magnesium is attached to it. Magnesium itself is not drawn here.
 
