@@ -37,5 +37,8 @@ export function keyItems(ST, S, o) {
   for (const h in THING) if (things.has(h)) add('#' + h, THING[h]);
   if (o.cut) { add('#e8c77a', 'Cut face: fat under the skin'); add('#9c3f38', 'Cut face: muscle'); add('#e9dcc0', 'Cut face: bone and marrow'); }
   if (ST.map) { add('#e51a14', 'Skin: feeling absent'); add('#ff9e1a', 'Skin: feeling reduced'); }
+  if (!out.length) {   // nothing sick is colored in this view: name what is there
+    const on = l => S.parts.some(p => p.layer === l && p.mesh?.visible); if (mus || on('muscle')) add('#8e3b32', 'Muscle'); if (on('bone')) add('#ddd3c1', 'Bone'); if (S.nerveList.some(b => b.mesh.visible)) add('#e3b24a', 'Nerve', 'tb'); if (on('skin') && !out.length) add('#d9a58c', 'Skin'); }
+  if (o.space && out.length) out.splice((o.max || 9) - 1), add('#5b616d', o.short ? 'Organs not drawn here' : 'Cut face: organs this model does not draw');
   return out.slice(0, o.max || 9);
 }

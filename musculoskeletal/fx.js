@@ -1,15 +1,15 @@
 // Injury dynamics engine: fractures, dislocations, ligament and tendon tears, swelling, markers, hardware and monitors.
 // Every effect is driven by one progression value t (0 = uninjured, 1 = full injury) plus treatment toggles.
-import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=903';
-import {STRUCT, lm, NV_ALIAS} from './struct.js?v=903';
-import {profile, cutBone, cutFlat, callus, setSpots} from './bonecut.js?v=903';
-import {dress, sling, bentArm, frogLegs, walker} from './casts.js?v=903';
-import {armPose, legPose} from './pose.js?v=903';
-import {stump} from './stump.js?v=903';
-import {implant, hipScrew, hipStem, hipPlane, cement} from './implants.js?v=903';
-import {onlyInside} from './opening.js?v=903';
-import {aid, aidLook, incision} from './aids.js?v=903';
-import {repair, repairLook} from './repairs.js?v=903';
+import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=978';
+import {STRUCT, lm, NV_ALIAS} from './struct.js?v=978';
+import {profile, cutBone, cutFlat, callus, setSpots} from './bonecut.js?v=978';
+import {dress, sling, bentArm, frogLegs, walker} from './casts.js?v=978';
+import {armPose, legPose} from './pose.js?v=978';
+import {stump} from './stump.js?v=978';
+import {implant, hipScrew, hipStem, hipPlane, cement} from './implants.js?v=978';
+import {onlyInside} from './opening.js?v=978';
+import {aid, aidLook, incision} from './aids.js?v=978';
+import {repair, repairLook} from './repairs.js?v=978';
 
 const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -577,7 +577,7 @@ const METALC = {ti:'#b8bfc9', ss:'#dde2e8', cocr:'#eef1f5', dark:'#2a2f36'};
 const WHOLE = {value:0};
 const METAL = (c = 'ss', rough = 0.22) => { const m = new THREE.MeshStandardMaterial({color:METALC[c] || c, roughness:rough, metalness:1, envMap:envMap(), envMapIntensity:1.25});
   m.onBeforeCompile = sh => { sh.uniforms.uWhole = WHOLE; sh.fragmentShader = 'uniform float uWhole;\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', 'if (uWhole < 0.5) {\n#include <clipping_planes_fragment>\n}'); }; m.customProgramCacheKey = () => 'metal'; return m; };
-window.__CUTCAP ||= {kind:m => m.userData.label === 'Bone cement' ? ['organ', 0xdedaca, 0xc4beaa] : /sinus$|air cells|middle ear/i.test(m.userData.label || '') ? ['hollow', 0xc4877f, 0x26100f] : m.userData.hw ? false : null, skip:m => ST.cuts.some(c => c.parts?.includes(m.userData.part))};   // no cut faces on metal
+window.__CUTCAP ||= {kind:m => m.userData.label === 'Bone cement' ? ['organ', 0xdedaca, 0xc4beaa] : /sinus$|air cells|middle ear/i.test(m.userData.label || '') ? ['hollow', 0xc4877f, 0x26100f] : m.userData.hw ? false : null, empty:3, skip:m => !SHUT && ST.cuts.some(c => c.parts?.includes(m.userData.part))};   // no cut faces on metal
 const POLY = () => new THREE.MeshStandardMaterial({color:'#f4f2ec', roughness:0.45, metalness:0, envMap:envMap(), envMapIntensity:0.4});
 const CARBON = () => new THREE.MeshStandardMaterial({color:'#1b1e22', roughness:0.35, metalness:0.2, envMap:envMap(), envMapIntensity:0.8});
 // threaded screw along from->to (from = head end)
@@ -695,6 +695,9 @@ function openBone(p, fr, f0, f1, whole) {   // whole: draw no break on the cut f
   const c = cutBone(p, fr, f0, f1, {lines}); c.p = p; c.parts = [p]; ST.cuts.push(c); return c;
 }
 function closeCuts() { for (const c of ST.cuts.splice(0)) c.off(); }
+let SHUT = false;
+/** The bones this case shows opened are closed again while the whole body is cut (the cut step), so the plane goes through them like through any other bone. */
+export const shutCuts = v => { SHUT = v; for (const c of ST.cuts) c.open(v ? 0 : 1); };
 export const cutOpen = () => ST.cuts.length > 0 || !!ST.solid;   // solid: the metal lies on the bone, nothing is looked through
 /** The labels of this case's treatments, set by ui.js: what is shown follows them. */
 export const setLabels = o => { ST.txt = o; };

@@ -10,7 +10,7 @@ export function ghostMaterial(THREE, {color = 0xd8c4bc, opacity = 0.1, clippingP
   const m = new THREE.ShaderMaterial({
     uniforms: {col: {value: new THREE.Color(color)}, op: {value: opacity}},
     vertexShader: 'varying vec3 vN, vV;\n#include <clipping_planes_pars_vertex>\n' +
-      'void main() { vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = -mv.xyz; gl_Position = projectionMatrix * mv;\n#include <clipping_planes_vertex>\n}',
+      'void main() { vN = normalize(normalMatrix * normal); vec4 mvPosition = modelViewMatrix * vec4(position, 1.0); vV = -mvPosition.xyz; gl_Position = projectionMatrix * mvPosition;\n#include <clipping_planes_vertex>\n}',
     fragmentShader: 'uniform vec3 col; uniform float op; varying vec3 vN, vV;\n#include <clipping_planes_pars_fragment>\n' +
       'void main() {\n#include <clipping_planes_fragment>\n' +
       '  float f = 1.0 - abs(dot(normalize(vN), normalize(vV)));\n' +          // 0 facing the camera, 1 at the rim

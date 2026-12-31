@@ -1,7 +1,7 @@
 // Lesion engine: turns a list of lesions (root, cord syndrome, plexus, peripheral nerve, polyneuropathy, cranial nerve,
 // brain or brainstem) into the bedside findings: sensation per skin point and modality, MRC power per muscle and side,
 // reflex grades, plantar responses and named signs. The same rules drive the 3D colours, the Exam tab and the quiz.
-import {ROOTS, ri, MUSC, NERVES, REFLEX} from './data.js?v=903';
+import {ROOTS, ri, MUSC, NERVES, REFLEX} from './data.js?v=977';
 
 export const MOD = {pt:'Pain and temperature (spinothalamic)', lt:'Light touch', vp:'Vibration and joint position (dorsal columns)'};
 const DERM_ROOT = d => d === 'S4-5' ? 'S4' : d;                   // dermatome name -> root
@@ -86,11 +86,24 @@ export function evaluate(lesions = [], opts = {}) {
       for (const x of ['Fatigable ptosis and diplopia', 'Bulbar weakness (dysarthria, dysphagia)', 'Neck flexion weakness (a marker of impending respiratory failure)', 'Reflexes and sensation normal']) sign(x); }
     if (L.signs) L.signs.forEach(sign);
   }
+  for (const L of lesions) if (L.pw) ownPower(st, L.pw);
   for (const [r, o] of Object.entries(rv)) { const f = a => !a.length ? 2 : a.some(x => x < 2) ? Math.min(...a) : Math.max(...a); st.reflex[r] = {R:f(o.R), L:f(o.L)}; }
   // sensory function per skin point: worst of all rules
   st.sens = (d, c, s, dist) => { let o = {pt:2, lt:2, vp:2}; for (const f of st.sensRules) { const r = f(d, c, s, dist); if (r) for (const k of ['pt', 'lt', 'vp']) if (r[k] != null && r[k] < o[k]) o[k] = r[k]; } return o; };
   // plantar: upgoing with any UMN lesion affecting that leg (unless absent from total paralysis in shock)
   return st;
+}
+// ---------------- the patient's own grades ----------------
+// A case whose exam text gives numbers ("Legs 2/5, arms 3/5") carries them on its first lesion: pw:{arms:3, legs:2}. They replace what the general
+// pattern worked out, on the weak side only and in muscles that are weak already; all:1 also makes the named muscles weak where the pattern left them out.
+const ARMR = /^(C5|C6|C7|C8|T1)$/, LEGR = /^(L|S)\d/;
+const REGION = {sh:/deltoid|supraspinatus/, er:/spinatus|teres minor/, el:/biceps brachii|brachialis|brachioradialis/, et:/triceps brachii/, wx:/extensor carpi/, wr:/extensor carpi|extensor digitorum$|extensor indicis|extensor digiti minimi$|extensor pollicis/,
+  fi:/flexor digitorum (superficialis|profundus)|flexor pollicis longus/, ha:/of hand|abductor pollicis brevis|adductor pollicis|opponens|flexor pollicis brevis|lumbrical/, hf:/psoas|iliacus/, ad:/adductor (longus|magnus|brevis|minimus)|gracilis|obturator externus/, kn:/rectus femoris|vastus/, kf:/biceps femoris|semitend|semimemb/,
+  df:/tibialis anterior/, to:/extensor hallucis longus|extensor digitorum longus/, inv:/tibialis posterior/, pf:/gastrocnemius|soleus/};
+function ownPower(st, pw) {
+  const weak = s => Object.values(st.motor).some(o => o[s] < 5), sides = ['R', 'L'].filter(weak);
+  for (const [k, g] of Object.entries(pw)) { if (k === 'all') continue; const re = REGION[k], rt = k === 'arms' ? ARMR : k === 'legs' ? LEGR : null;
+    for (const [m, d] of Object.entries(MUSC)) if (rt ? rt.test(d.r[0]) : re.test(m) && !(k !== 'ha' && / of (hand|foot)$/.test(m))) for (const s of sides) { const o = st.motor[m]; if (o && o[s] < 5) o[s] = g; else if (pw.all && g < 5) (st.motor[m] ||= {R:5, L:5, umnR:0, umnL:0})[s] = g; } }
 }
 // ---------------- spinal cord syndromes ----------------
 function cord(L, st, setM, setR, sign, rule) {
