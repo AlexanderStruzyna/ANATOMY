@@ -1,28 +1,28 @@
 // Glue: loads the 3D chest, runs the physiology and visuals every frame, and builds every panel.
 import {names} from '../names.js?v=2';
-import * as C from './core.js?v=810';
+import * as C from './core.js?v=872';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as Ph from './phys.js?v=810';
-import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=810';
-import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=810';
-import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=810';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=810';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=810';
+import * as Ph from './phys.js?v=872';
+import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=872';
+import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=872';
+import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=872';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=872';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=872';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
-import {MEDS} from './meds.js?v=810';
-import {IMG} from './images.js?v=810';
-import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=810';
-import {initVentConsole, openVentConsole} from './ventui.js?v=810';
-import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=810';
-import {initBehave, openBehave, behTick, behReset} from './behave.js?v=810';
-import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=810';
-import {lookFor} from './focus.js?v=810';
-import {initDevBest} from './devbest.js?v=810';
-import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=810';
-import {initAlveoli, openAlveoli} from './alv.js?v=810';
-import {setFlow, flowTick, flowState} from './flow.js?v=810';
+import {MEDS} from './meds.js?v=872';
+import {IMG} from './images.js?v=872';
+import {initTreat, treatTick, treatState, giveHint, treatCase} from './treat.js?v=872';
+import {initVentConsole, openVentConsole} from './ventui.js?v=872';
+import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=872';
+import {initBehave, openBehave, behTick, behReset} from './behave.js?v=872';
+import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=872';
+import {lookFor} from './focus.js?v=872';
+import {initDevBest} from './devbest.js?v=872';
+import {computeVQ, heartLung, setVQ, VQ} from './vq.js?v=872';
+import {initAlveoli, openAlveoli} from './alv.js?v=872';
+import {setFlow, flowTick, flowState} from './flow.js?v=872';
 const {THREE, U, S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };
@@ -36,7 +36,7 @@ window.addEventListener('error', e => errBox('Error: ' + e.message));
 let CASE = null, speed = 1, paused = false, showLabels = true;
 export const APP = {get case() { return CASE; }, loadCase, note, applyAction, refreshCase:() => renderCase(), casePicker};
 // used by the 🎬 Step by step walkthrough (walklung.js): apply a treatment without the chooser, move the camera, V/Q colours
-Object.assign(APP, {setFlow, flowState, TX, VENT:VENT_ACTIONS, act:k => applyAction(k, k === 'intubate' || k === 'reintubate' ? {reason:suggestReasons()[0]} : {}), focus:c => applyFocus(c), view:k => { clearLens(); setView(k); }, vq:on => setVQon(!!on)});
+Object.assign(APP, {setFlow, flowState, TX, VENT:VENT_ACTIONS, act:k => { stepAct = true; try { return applyAction(k, k === 'intubate' || k === 'reintubate' ? {reason:suggestReasons()[0]} : {}); } finally { stepAct = false; } }, focus:c => applyFocus(c), view:k => { clearLens(); look(''); chip(''); setView(k); }, vq:on => setVQon(!!on)});
 window.__sim = {Sx, VS, APP, C, Ph, VSCR, openVent:() => openVentConsole(), flowRun:secs => { for (let t = 0; t < secs; t += 0.04) { simulate(0.04); updateVisuals(0.04, Ph.lungVolumes()); computeVQ(); flowTick(0.04); } }, showABG:(...a) => showABG(...a), run:secs => { for (let t = 0; t < secs; t += 0.1) simulate(0.1); updateLive(); updateVentNums(); },
   shot:(view, q = 0.85) => { if (view) C.setView(view, true); for (let i = 0; i < 30; i++) { updateVisuals(0.1, Ph.lungVolumes()); computeVQ(); } C.tick(1); updateLabels(); C.tick(0.001); return C.get().renderer.domElement.toDataURL('image/jpeg', q); }};
 
@@ -93,7 +93,10 @@ export {popT, popA};
 function note(html, kind) {
   const xr = popX.el.classList.contains('on') && !popX.el.classList.contains('min') && popX.body.querySelector('.txres');
   if (xr) { xr.className = 'txres note ' + (kind === 'bad' ? 'bad' : kind === 'mid' ? '' : 'ok'); xr.innerHTML = (kind === 'bad' ? '⚠️ ' : kind === 'mid' ? '💡 ' : '✅ ') + html; return; }
-  popT.open(kind === 'bad' ? '⚠️ Careful' : kind === 'mid' ? '💡 Think about it' : '✅ What happened', '<p>' + html + '</p>'); }
+  const title = kind === 'bad' ? '⚠️ Careful' : kind === 'mid' ? '💡 Think about it' : '✅ What happened';
+  if (window.CaseWalk?.say?.(title + ':', html, stepAct)) { popT.el.classList.remove('on'); return; }   // Step by step is open: it says so itself
+  popT.open(title, '<p>' + html + '</p>'); }
+let stepAct = false;   // a step of Step by step gives the treatment, not the user
 
 // ---------------------------------------------------------------- toolbars
 const VIEWB = [['front', 'Front'], ['back', 'Back'], ['right', 'Right side'], ['left', 'Left side'], ['top', 'From above'], ['airway', 'Airway tree'], ['hilum', 'Lung roots (hila)']];
@@ -109,6 +112,7 @@ const CUTS = [['off', 'Off'], ['cor', 'Coronal'], ['ax', 'Axial (CT)'], ['sagR',
 for (const [k, n] of CUTS) $('#cuts').append(h('button', {class:'btn', 'data-k':k, 'aria-pressed':k === 'off', onclick:() => setCut(k)}, n));
 const ctBtn = h('button', {class:'btn', 'aria-pressed':'false', onclick:() => { C.setCT(!S.ct); ctBtn.setAttribute('aria-pressed', S.ct); chip(S.ct ? 'CT picture: a flat slice like the scanner shows. Air black, fat dark gray, muscle, blood and fluid gray, bone white. Solid (consolidated) lung turns gray with black air-filled bronchi.' : ''); }}, 'CT colors');
 $('#cuts').append(ctBtn);
+let cutProne = false;
 function setCut(k, d, far) {   // far: how far away, for a narrow picture in a lesson. There the slice is there at once: on the way to it a flat slice would look squashed
   $$('#cuts [data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
   $('#cutrow').classList.toggle('on', k !== 'off');
@@ -119,7 +123,7 @@ function setCut(k, d, far) {   // far: how far away, for a narrow picture in a l
   const dd = d ?? {cor:-0.5, ax:2, sagR:5.5, sagL:5.5}[k];
   C.setCut(true, new THREE.Vector3(...n), dd, k); $('#cutd').value = -dd * (k === 'ax' ? -1 : 1);
   $('#cutname').textContent = {cor:'Front ↔ back', ax:'Up ↔ down', sagR:'Middle ↔ side', sagL:'Middle ↔ side'}[k];
-  const face = VS.posture === 'prone' ? -1 : 1;   // face down: the slice is turned over with the patient, as on a scan
+  cutProne = VS.posture === 'prone'; const face = cutProne ? -1 : 1;   // face down: the slice is turned over with the patient, as on a scan
   if (k === 'ax') { cam.up.set(0, 0, face); C.flyTo(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, -1, 0.001 * face), C.defaultDist() * (far || 0.85), !!far); chip(face > 0 ? 'Axial slice seen from the feet, like a CT: patient’s right on your left, front at the top.' : 'Axial slice seen from the feet. The patient lies face down: the front is at the bottom, the back at the top.'); }
   else if (k === 'cor') C.setView('front'); else C.flyTo(new THREE.Vector3(0, 0, 0), new THREE.Vector3(k === 'sagR' ? -1 : 1, 0.05, 0.02), C.defaultDist());
   if (!S.ct && k === 'ax') ctBtn.click();
@@ -479,7 +483,7 @@ function updateLive() {
     ['EtCO2', f(Sx.EtCO2) + ' mmHg', Sx.EtCO2 > 45 ? 'hi' : Sx.EtCO2 < 30 ? 'lo' : '', '35–45'], ['Heart rate', f(Sx.HR), Sx.HR > (KD ? 160 : 110) ? 'hi' : Sx.HR < (KD ? 90 : 50) ? 'lo' : '', KD?.hr || '60–100'],
     ['Blood pressure', `${f(Sx.SBP)}/${f(Sx.DBP)} (${f(Sx.MAP)})`, Sx.MAP < (KD ? 36 : 65) ? 'lo' : Sx.MAP > 110 ? 'hi' : '', KD ? 'MAP ' + KD.map : 'MAP ≥ 65'], ['Support', supportName(), '', 'FiO2 ' + Math.round(Sx.FiO2 * 100) + '%'],
     ['Position', POSNAME[VS.posture] || VS.posture, '', ''], ['Auto-PEEP', f(M.PEEPi, 1) + ' cmH2O', M.PEEPi > 3 ? 'hi' : '', '0']];
-  t.innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td class="${r[2]}">${r[1]}</td><td>${r[3]}</td></tr>`).join('');
+  t.innerHTML = rows.map((r, i) => `<tr${i < 7 ? ' class="onmon"' : ''}><td>${r[0]}</td><td class="${r[2]}">${r[1]}</td><td>${r[3]}</td></tr>`).join('');
 }
 function supportName() { if (Sx.pat.kid && !Sx.intubated && Sx.dev !== 'ra') return {nc:'Nasal cannula', nrb:'Oxygen mask', venturi:'Oxygen', hfnc:'High flow 2 L/kg/min', niv:'CPAP ' + Sx.devSet.EPAP + ' cmH₂O', bvm:'Bag and mask'}[Sx.dev] || DEVICES[Sx.dev].n; if (Sx.dev === 'niv' && Sx.devSet.IPAP === Sx.devSet.EPAP) return 'CPAP ' + Sx.devSet.EPAP + ' cmH₂O'; if (onVent()) return 'Ventilator ' + Sx.vent.mode + (Sx.disconnected ? ' (off)' : ''); if (Sx.dev === 'niv') return `BiPAP ${Sx.devSet.IPAP}/${Sx.devSet.EPAP}`; const d = DEVICES[Sx.dev]; return d.n + (Sx.dev === 'nc' || Sx.dev === 'nrb' ? ' ' + Sx.devSet.L + ' L' : Sx.dev === 'hfnc' ? ` ${Sx.devSet.L} L ${Sx.devSet.F}%` : ''); }
 function showABG() {
@@ -651,7 +655,7 @@ function frame(now) {
   C.tick(dt);
   updateLabels();
   uiAcc += dt;
-  if (uiAcc > 0.5) { uiAcc = 0; updateLive(); updateVentNums(); $('#pos').textContent = (POSNAME[VS.posture] || '') + ' · ' + supportName(); hlTick(); txTick(); const al = Sx.alarms[0]; const a = $('#alarm'); a.className = al ? 'on ' + al.lvl : ''; a.textContent = al ? '⚠ ' + al.m : ''; }
+  if (uiAcc > 0.5) { uiAcc = 0; updateLive(); if (S.cut.on && S.cut.name === 'ax' && (VS.posture === 'prone') !== cutProne) setCut('ax', S.cut.d); updateVentNums(); $('#pos').textContent = (POSNAME[VS.posture] || '') + ' · ' + supportName(); hlTick(); txTick(); const al = Sx.alarms[0]; const a = $('#alarm'); a.className = al ? 'on ' + al.lvl : ''; a.textContent = al ? '⚠ ' + al.m : ''; const row = $('.stagecol .bcv-row'), home = row && row.getClientRects().length ? row : $('#monrow .mon'); if (home && a.parentElement !== home) home.prepend(a); }   // the alarm stands beside the Bigger and Hide buttons, not on the numbers
   if (chipT > 0) { chipT -= dt; if (chipT <= 0) $('#chip').textContent = ''; }
 }
 loadCase(q.get('case') || 'normal');
@@ -660,6 +664,6 @@ if (q.get('view')) setView(q.get('view'));
 if (['cor', 'ax', 'sagR', 'sagL'].includes(q.get('cut'))) setCut(q.get('cut'));   // ?cut=<scene> opens an insertion cutaway instead
 if (q.get('tab')) tabTo(q.get('tab'));
 if (q.get('flow')) q.get('flow').split(',').forEach(k => (k === 'air' || k === 'blood') && setFlow(k, true));
-if (q.get('beh')) setTimeout(() => import('./behave.js?v=810').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
+if (q.get('beh')) setTimeout(() => import('./behave.js?v=872').then(m => { m.setBeh(q.get('beh')); openBehave(); }), 50);
 if (q.get('tx')) q.get('tx').split(',').forEach(k => applyAction(k, k === 'intubate' ? {reason:q.get('reason') || suggestReasons()[0]} : {}));
 requestAnimationFrame(frame);

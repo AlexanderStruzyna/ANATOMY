@@ -47,6 +47,9 @@ document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest
      tablets upright       page | window
    A tapped part's info card or a tool box shares the column with the main window (two at most, one above the other).
    Drag a window by its title to float it; "⇥ Dock" on the title puts it back. The choice is remembered per window.
+   While Step by step is open its picture is the largest thing on the screen (Alex, 2026-12-30: "so hard to see everything going
+   on", "cutaway images are so small"): the window is wide, the menu shows only the open case with its tabs behind "☰ All tabs",
+   and "Hide menu" gives its room to the picture as well.
    Phones keep their own bottom sheets. Boxes: WIN (except the ECMO window, which has its own body and needs the whole
    screen), every .pop card, and the ids in ALSO. */
 const ALSO=['vstp','tlbar','defib','devmenu','dripbox','explain','imgwin','listen','picture','live12'],GAP=12;
@@ -64,6 +67,14 @@ html.wdon #pgrip,html.wdon #asplit{display:none!important}
 html.wdwalk :is(#chip,#look,#pos,#key,#w3cap,#s3cap,#s3in,#bctrav,#w3lay .lb,#w3lay svg,.focuslbl){display:none!important}
 html.wdwalk:not(.wdimg) #inset{display:none!important}
 html.wdmenu #pnlTab{display:none!important}
+.wdbar{display:none;flex:none;gap:6px;justify-content:space-between;padding:8px 10px;border-bottom:1px solid #24303c}.wdbar button,.wdback{flex:none;background:#14232b;color:#dfe8ef;border:1px solid #2a4a58;border-radius:8px;padding:5px 10px;font:13px system-ui,sans-serif;cursor:pointer;white-space:nowrap}.wdbar button:hover,.wdback:hover{border-color:#2bc4e0}
+html.wdwalk.wdmenu .wdbar{display:flex}.wdback{display:none}html.wdwalk.wdoff .wdk .wdback{display:block}
+html.wdwalk.wdmenu.wdcase:not(.wdtabs) aside :is(.tabs,.sdock,.studyrow){display:none!important}
+#cvpan.wdsplit .nar{max-height:21%!important}
+html.wdwalk.wdon .mon .mlab{display:none}html.wdon #focusbar .lg{display:none}html.wdon #focusbar .ph{display:inline}
+html.wdwalk.wdmenu aside :is(.cwbtn,.tlstart){display:none!important}
+html.wdwalk.wdon .stagecol .bar .btn{min-height:32px;padding:4px 8px;font-size:13px}html.wdwalk.wdon .stagecol .bar .lab{display:none}
+html.wdwalk.wdon body:not(.bcv-hide) #livetab tr.onmon{display:none}
 .wdin{margin-top:10px;padding:7px 10px;background:#0f1d27;border:1px solid #274352;border-radius:8px;font-size:13.5px;line-height:1.42}
 .wdin>b.h{display:block;color:#9fd8e8;font-size:13px;margin-bottom:2px}.wdin>div{margin-top:4px}.wdin b{color:#ffe08a}.wdin .small{font-size:13px;color:#b6c7d2}
 .wdin em{display:block;font-style:normal;margin-top:3px}.wdin .k{display:flex;flex-wrap:wrap;gap:3px 12px}.wdin .k>*{display:inline-flex;align-items:center}
@@ -82,26 +93,32 @@ function free(e){e.classList.remove('wdk');for(const v of['--dkl','--dkt','--dkw
 function clear(G){rule.textContent='';if(G){G.g.classList.remove('__dk');G.st&&G.st.classList.remove('__dkst');G.a.classList.remove('__dka')}}
 const ping=()=>dispatchEvent(new Event('resize'));
 const saved=k=>+get('dock:'+k)||0;
+const walkWin=()=>['tlbar','cwpan','vstp'].map(id=>document.getElementById(id)).find(w=>w&&vis(w)&&!isFold(w)&&!floats(w));   // the open Step by step window
+const walkOn=()=>!!walkWin();
+const noMenu=()=>innerWidth>960&&walkOn()&&get('dock:nomenu')==='1';
 function measure(G,full,folds){
  clear(G);const cs=getComputedStyle(G.g),r=G.g.getBoundingClientRect(),L=r.left+parseFloat(cs.paddingLeft),R=r.right-parseFloat(cs.paddingRight),inner=R-L;
  const ar=G.a.getBoundingClientRect(),sr=G.st.getBoundingClientRect(),as=getComputedStyle(G.a);
  const side=ar.width>120&&as.display!=='none'&&as.position!=='fixed'&&ar.left>=sr.right-4;
- let css='',x,w,hide=false,aw=0;
+ let css='',x,w,hide=false,aw=0;const off=full&&side&&noMenu();
  if(full){
-  if(innerWidth<=960){w=Math.round(clamp(saved('w')||innerWidth*.44,320,innerWidth-340));x=innerWidth-8-w;css=`.__dk{margin-right:${w+4}px!important}`;}
+  if(innerWidth<=960){w=Math.round(clamp(saved('w')||innerWidth*.5,320,innerWidth-340));x=innerWidth-8-w;css=`.__dk{margin-right:${w+4}px!important}`;}
   else{
-   w=Math.round(clamp(saved('w')||inner*.32,340,saved('w')?inner*.55:560));
-   if(side){aw=Math.round(clamp(saved('aw')||Math.min(ar.width,Math.max(300,inner*.27)),260,inner*.4));
-    if(inner-aw-w-2*GAP<430&&(saved('w')||saved('aw'))){w=Math.round(clamp(inner*.32,340,560));aw=Math.round(Math.min(ar.width,Math.max(300,inner*.27)))}
-    if(inner-aw-w-2*GAP<430){hide=true;w=Math.round(ar.width);x=ar.left}
+   const wk=walkOn(),W0=wk?clamp(inner*.4,340,820):clamp(inner*.32,340,560),A0=Math.min(ar.width,wk?Math.max(270,inner*.215):Math.max(300,inner*.27)),fits=()=>inner-aw-w-2*GAP>=430;
+   w=Math.round(clamp(saved('w')||W0,340,saved('w')?inner*.55:820));
+   if(off){w=Math.round(clamp(saved('wn')||inner*.5,340,inner-430));x=R-w;css=`.__dk{grid-template-columns:minmax(0,1fr)!important}.__dka{display:none!important}.__dkst{margin-right:${w+GAP}px!important}`}
+   else if(side){aw=Math.round(clamp(saved('aw')||A0,260,inner*.4));
+    if(!fits()&&(saved('w')||saved('aw'))){w=Math.round(W0);aw=Math.round(A0)}
+    if(!fits()){w=Math.round(clamp(inner*.32,340,560));aw=Math.round(Math.min(ar.width,Math.max(wk?270:300,inner*.24)))}
+    if(!fits()){hide=true;w=Math.round(wk?Math.max(ar.width,Math.min(inner*.5,inner-GAP-430)):ar.width);x=R-w;css=`.__dk{grid-template-columns:minmax(0,1fr) ${w}px!important}`}
     else{x=R-aw-GAP-w;css=`.__dk{grid-template-columns:minmax(0,1fr) ${aw}px!important;gap:${GAP}px!important}.__dkst{margin-right:${w+GAP}px!important}`}}
    else{w=Math.min(w,inner-300);x=R-w;css=`.__dkst{margin-right:${w+GAP}px!important}`}}
  }
  if(hide)css+='.__dka{visibility:hidden!important}';
  let bar=null;
- if(folds.length){const hs=folds.map(e=>{const v=e.style.getPropertyValue('--dkh');e.style.setProperty('--dkh','auto');const k=e.offsetHeight||44;e.style.setProperty('--dkh',v);return k+6}),h=hs.reduce((a,b)=>a+b,0),col=side&&!hide?'.__dka':'.__dkst';css+=innerWidth>960?`${col}{margin-bottom:${h+2}px!important}`:'';bar={h,hs,col}}
+ if(folds.length){const hs=folds.map(e=>{const v=e.style.getPropertyValue('--dkh');e.style.setProperty('--dkh','auto');const k=e.offsetHeight||44;e.style.setProperty('--dkh',v);return k+6}),h=hs.reduce((a,b)=>a+b,0),col=side&&!hide&&!off?'.__dka':'.__dkst';css+=innerWidth>960?`${col}{margin-bottom:${h+2}px!important}`:'';bar={h,hs,col}}
  rule.textContent=css;G.g.classList.add('__dk');G.st.classList.add('__dkst');G.a.classList.add('__dka');
- return{x,w,hide,aw,side,bar,R}
+ return{x,w,hide,aw,side:side&&!off,bar,R,off}
 }
 function layout(force){
  const G=grid(),all=boxes().filter(e=>vis(e)||isBig(e));
@@ -116,17 +133,17 @@ function layout(force){
  for(const e of all)if(!docked.includes(e)&&floats(e)&&room())dockBtn(e);
  const folds=L.filter(isFold),full=L.filter(e=>!isFold(e));
  document.documentElement.classList.toggle('wdon',full.length>0);
- if(!full.length)document.documentElement.classList.remove('wdmenu');
+ if(!full.length)document.documentElement.classList.remove('wdmenu','wdoff');
  if(!L.length){grips();if(lastKey){lastKey='';geo=null;clear(G);ping()}return}
  // upright tablets: the page scrolls, so bring the 3D view up beside a window that just opened
  if(innerWidth<=960&&full.length&&!document.documentElement.__wdn){const r=G.st.getBoundingClientRect();if(r.top<-60||r.top>innerHeight*.4)G.st.scrollIntoView({block:'start'})}document.documentElement.__wdn=full.length>0;
- const key=[innerWidth,innerHeight,document.body.className,L.map(e=>e.id+(isFold(e)?'-':'')).join(),saved('w'),saved('aw')].join('|');
+ const key=[innerWidth,innerHeight,document.body.className,L.map(e=>e.id+(isFold(e)?'-':'')).join(),saved('w'),saved('aw'),saved('wn'),walkOn(),noMenu()].join('|');
  const changed=key!==lastKey||force;
- if(changed){geo=measure(G,full.length>0,folds);lastKey=key;document.documentElement.classList.toggle('wdmenu',full.length>0&&geo.aw>0)}
+ if(changed){geo=measure(G,full.length>0,folds);lastKey=key;document.documentElement.classList.toggle('wdmenu',full.length>0&&geo.aw>0);document.documentElement.classList.toggle('wdoff',!!geo.off)}
  const sr=G.st.getBoundingClientRect(),ar=G.a.getBoundingClientRect(),narrow=innerWidth<=960;
  const top=narrow?8:clamp(sr.top,8,innerHeight*.4),bot=narrow?innerHeight-8:clamp(sr.bottom,innerHeight*.6,innerHeight-8),H=bot-top;
  const main=full.find(e=>e.id==='tlbar')||full.find(isMain),ord=main?[main,...full.filter(e=>e!==main)]:full;let y=top;
- ord.forEach((e,i)=>{e.classList.toggle('wdsplit',ord.length>1);const n=ord.length,h=i===n-1?bot-y:Math.round((H-8*(n-1))*(n===2&&main?(main.id==='tlbar'?.36:.58):1/n));seat(e,geo.x,y,geo.w,h);y+=h+8});
+ ord.forEach((e,i)=>{e.classList.toggle('wdsplit',ord.length>1);const n=ord.length,h=i===n-1?bot-y:Math.round((H-8*(n-1))*(n===2&&main?(main.id==='tlbar'?.28:.64):1/n));seat(e,geo.x,y,geo.w,h);y+=h+8});
  if(folds.length){const c=geo.bar.col==='.__dka'?ar:sr;let y2=narrow?innerHeight-geo.bar.h-4:Math.min(c.bottom+8,innerHeight-geo.bar.h);folds.forEach((e,i)=>{seat(e,c.left,y2,c.width,geo.bar.hs[i]-6);y2+=geo.bar.hs[i]})}
  grips(top,H);if(changed)ping();
 }
@@ -149,6 +166,17 @@ function undock(w,r){put('dock:float:'+w.id,'1');free(w);docked=docked.filter(e=
 /* While Step by step is open (any screen, docked or floating) the loose captions over the 3D view go away and their words sit in
    the window under the step's own text (Alex, 2026-12-23: "do we really need the other popups cant they just be included").
    Names pinned to real structures stay on the model. Folding or closing the window brings the captions back. */
+// the line above the case in the side menu while Step by step is open, and the way back when the menu is hidden
+function menuBar(){
+ const root=document.documentElement,w=walkWin();if(!w){root.classList.remove('wdtabs');return}
+ const tabs=q('aside .tabs');if(!tabs)return;const c=tabs.querySelector('.ctab');root.classList.toggle('wdcase',!!c&&(c.getAttribute('aria-selected')==='true'||c.classList.contains('on')));
+ let b=q('aside .wdbar');
+ if(!b){b=document.createElement('div');b.className='wdbar';b.innerHTML='<button type="button" class="wdt"></button><button type="button" class="wdh" title="Give the room of the menu to the picture">Hide menu ▸</button>';
+  b.querySelector('.wdt').onclick=()=>{root.classList.toggle('wdtabs');menuBar()};b.querySelector('.wdh').onclick=()=>{put('dock:nomenu','1');layout()}}
+ if(b.nextElementSibling!==tabs)tabs.before(b);
+ const t=b.querySelector('.wdt'),op=root.classList.contains('wdtabs');t.style.visibility=root.classList.contains('wdcase')?'':'hidden';t.setAttribute('aria-expanded',op);const s=op?'☰ Fewer tabs':'☰ All tabs';if(t.textContent!==s)t.textContent=s;
+ const hd=w.firstElementChild;if(hd&&!hd.querySelector('.wdback')){const k=document.createElement('button');k.type='button';k.className='wdback';k.textContent='☰ Menu';k.title='Show the side menu again';k.onclick=e=>{e.stopPropagation();put('dock:nomenu','0');layout()};const x=[...hd.children].find(c=>c.tagName==='BUTTON');x?hd.insertBefore(k,x):hd.appendChild(k)}
+}
 const words=t=>String(t||'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().toLowerCase();
 function captions(){
  const w=['cwpan','vstp','tlbar'].map(id=>document.getElementById(id)).find(e=>e&&vis(e)&&!isFold(e)),root=document.documentElement;root.classList.toggle('wdwalk',!!w);
@@ -177,15 +205,15 @@ const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 const gw=document.createElement('div'),ga=document.createElement('div');
 for(const[g,k]of[[gw,'w'],[ga,'aw']]){g.className='wdgrip';g.title='Drag to resize (double-click to reset)';let d=null;
  g.addEventListener('pointerdown',e=>{d={x:e.clientX,v:k==='w'?geo.w:geo.aw};g.classList.add('on');try{g.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
- g.addEventListener('pointermove',e=>{if(!d)return;setSize(k,Math.round(d.v-(e.clientX-d.x)));layout()});
+ g.addEventListener('pointermove',e=>{if(!d)return;setSize(k==='w'&&geo.off?'wn':k,Math.round(d.v-(e.clientX-d.x)));layout()});
  for(const v of['pointerup','pointercancel','lostpointercapture'])g.addEventListener(v,()=>{d=null;g.classList.remove('on')});
- g.addEventListener('dblclick',()=>{setSize(k,0);layout()})}
+ g.addEventListener('dblclick',()=>{setSize(k==='w'&&geo.off?'wn':k,0);layout()})}
 function setSize(k,v){put('dock:'+k,v)}
 function grips(t,h){const on=docked.length&&geo&&geo.w&&document.documentElement.classList.contains('wdon')&&!docked.some(isBig);
  for(const g of[gw,ga]){if(!g.isConnected&&document.body)document.body.appendChild(g);const show=on&&(g===gw?!geo.hide:geo.aw&&!geo.hide);g.style.display=show?'flex':'none';if(show){g.style.left=(g===gw?geo.x-12:geo.x+geo.w)+'px';g.style.top=t+'px';g.style.height=h+'px'}}}
 addEventListener('resize',e=>{if(e.isTrusted)layout()});addEventListener('scroll',()=>{if(docked.length)layout()},true);
 
-function tick(){for(const f of[windows,docks,captions,layout])try{f()}catch(e){console.warn(e)}}
+function tick(){for(const f of[windows,docks,captions,menuBar,layout])try{f()}catch(e){console.warn(e)}}
 setInterval(tick,300);addEventListener('click',()=>setTimeout(tick,20));
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick);else tick();
 })();
