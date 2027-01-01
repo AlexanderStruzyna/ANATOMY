@@ -1,6 +1,6 @@
 // More scenes for the 🧬 3D molecules player: heart, nerves and brain, lungs, blood, vessels, gut, hormones, muscle,
 // reproduction. Same format as mol3dscn.js; helpers come from mol3dscn2.js.
-import {clamp, ease, TAU, COL, along, win, epi, rocker, channel, drug, hexa, water, cloud, vesicle, sevenTM} from './mol3dscn2.js?v=1030';
+import {clamp, ease, TAU, COL, along, win, epi, rocker, channel, drug, hexa, water, cloud, vesicle, sevenTM} from './mol3dscn2.js?v=1031';
 
 // a synapse: two membranes facing across a cleft (top: nerve terminal, bottom: the target cell)
 function synapse(K, sc, o) {
@@ -18,7 +18,7 @@ export const SCENES3 = [
     {t: 'Where the beat starts inside the cell', d: 'Deep in a heart muscle cell, the outer membrane (a <b>T-tubule</b>, top) lies just above the <b>sarcoplasmic reticulum (SR)</b>, the cell\'s calcium store (bottom, full of Ca²⁺ held by calsequestrin).'},
     {t: 'The action potential opens L-type calcium channels', d: 'Depolarization opens <b>L-type Ca²⁺ channels</b> (blue). A small puff of Ca²⁺ enters: this is the plateau of the cardiac action potential.', cam: {pos: [-14, 14, 52], at: [-6, 8, 0]}, dur: 10},
     {t: 'That calcium opens the ryanodine receptor', d: 'The puff of Ca²⁺ opens the huge <b>ryanodine receptor (RyR2)</b> (orange) in the SR, which releases a flood of calcium (a calcium spark). The calcium binds <b>troponin C</b> on the filaments (to the right) and the cell contracts.', cam: {pos: [-4, -2, 66], at: [-4, -4, 0]}, dur: 12},
-    {t: 'Relaxation: pumping calcium away', d: '<b>SERCA</b> (green) pumps calcium back into the SR; <b>phospholamban</b> (yellow) is its brake, released by adrenaline. The <b>Na⁺/Ca²⁺ exchanger</b> (purple) sends some out of the cell. Relaxation (diastole) needs energy too.', cam: {pos: [26, 4, 70], at: [22, 2, 0]}, dur: 12},
+    {t: 'Relaxation: pumping calcium away', d: '<b>SERCA</b> (green) pumps calcium back into the SR; <b>phospholamban</b> (yellow) is its brake, released by epinephrine. The <b>Na⁺/Ca²⁺ exchanger</b> (purple) sends some out of the cell. Relaxation (diastole) needs energy too.', cam: {pos: [26, 4, 70], at: [22, 2, 0]}, dur: 12},
     {t: 'At the bedside', d: 'Most drugs that change contraction strength act on this loop.', cl: '<b>Verapamil and diltiazem</b> block L-type channels: slower rate, weaker squeeze (avoid in heart failure with reduced EF and in shock). <b>Epinephrine, dobutamine</b> and milrinone raise cAMP: more calcium in and faster SERCA (stronger beat, faster relaxation). <b>Digoxin</b> slows the exchanger indirectly so more calcium is stored. Leaky RyR2 causes <b>CPVT</b>. In skeletal muscle, RyR1 defects cause <b>malignant hyperthermia</b> (dantrolene).', cam: {pos: [0, 6, 124], at: [2, 2, 0]}},
   ],
   build(K, sc) {

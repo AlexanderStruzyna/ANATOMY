@@ -84,39 +84,52 @@
   }
 
   // ---------- 12-lead ECG ----------
-  // o: {rate, rhythm: 'sinus' | 'af' | 'flutter' | 'svt' | 'vt' | 'vf' | 'chb' | 'mob2' | 'junc' | 'paced' | 'asys', st: {lead: mV} (+ up), tinv: [leads], q: [leads],
+  // o: {rate, rhythm: 'sinus' | 'af' | 'flutter' | 'svt' | 'vt' | 'tdp' | 'pmvt' | 'sine' | 'vf' | 'chb' | 'mob2' | 'junc' | 'paced' | 'asys', st: {lead: mV} (+ up), tinv: [leads], q: [leads],
+  //     spk: pacing spikes a minute that the heart does not follow, under: the same, but a spike captures when the muscle has recovered, gap: one long pause (s), naR: sodium channel block, rvh, rad: right axis,
   //     peaked 0..1, wide 1..2.6, pr (s), prdep, lowv 0..1, alt, lvh, bbb: 'l' | 'r', qt (s at 60/min), u, osborn, delta, s1q3t3, pvc}
   const LEADS = ['I', 'II', 'III', 'aVR', 'aVL', 'aVF', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6'];
   const BASE = {I: [.1, 0, .6, -.1, .2], II: [.15, -.03, 1, -.15, .3], III: [.06, 0, .4, -.15, .1], aVR: [-.1, 0, -.8, 0, -.25], aVL: [.05, -.02, .3, -.1, .1], aVF: [.1, 0, .7, -.15, .2],
     V1: [.06, 0, .2, -1, -.08], V2: [.07, 0, .4, -1.4, .4], V3: [.08, 0, .8, -1, .45], V4: [.09, -.04, 1.4, -.5, .45], V5: [.09, -.06, 1.3, -.25, .35], V6: [.09, -.06, 1, -.15, .25]};
+  // right axis and a thick right ventricle; a ventricular tachycardia from the left ventricle (upright from V1 to V6, pointing away from II, III and aVF); an extra beat from the right ventricle
+  const RAX = {I: [.08, 0, .25, -.65, .15], II: [.15, 0, .8, -.3, .25], III: [.1, 0, 1.05, -.1, .1], aVR: [-.1, 0, .2, -.35, -.2], aVL: [.03, 0, .1, -.8, .05], aVF: [.12, 0, .9, -.15, .18]};
+  const RVH = {V1: [.06, 0, .95, -.2, -.25], V2: [.07, 0, .8, -.5, -.3], V3: [.08, 0, .8, -.7, -.2], V4: [.09, 0, .9, -.8, .15], V5: [.09, 0, .8, -.75, .2], V6: [.09, 0, .55, -.7, .2]};
+  const VTA = {I: -.45, II: -1, III: -.55, aVR: .72, aVL: .05, aVF: -.78, V1: .9, V2: 1.1, V3: 1.15, V4: 1.1, V5: .9, V6: .7}, PVA = {I: .35, II: 1.05, III: .7, aVR: -.7, aVL: -.2, aVF: .88, V1: -.9, V2: -1, V3: .3, V4: .9, V5: 1.05, V6: .95};
+  const PHS = {I: 0, II: .9, III: 1.5, aVR: 3.5, aVL: -.6, aVF: 1.2, V1: 2.6, V2: 2.2, V3: 1.8, V4: 1.2, V5: .8, V6: .4};
   const gs = (t, m, s, a) => a * Math.exp(-((t - m) * (t - m)) / (2 * s * s));
   function ecgWave(o) {
-    const rate = o.rate || 75, rr = 60 / rate, r = rng((o.seed || 'e') + 'ecg'), T = 11, beats = [], ps = [];
+    const rate = o.rate || 75, rr = 60 / rate, r = rng((o.seed || 'e') + 'ecg'), T = 11, beats = [], ps = [], sp = [], pb = new Set();
     const rh = o.rhythm || 'sinus';
     if (rh === 'af') { let t = 0.2; while (t < T) { beats.push(t); t += rr * (0.62 + r() * 0.76); } }
-    else if (rh === 'chb') { let t = 0.3; while (t < T) { beats.push(t); t += rr; } for (let p = 0.12; p < T; p += 60 / (o.prate || 88)) ps.push(p); }
+    else if (o.under) { const p1 = 60 / o.under; let n = 0.3, s = 0.72, last = -9, pc = 0;   // own beats and the blind pacemaker in the order in which they come
+      while (n < T || s < T) { if (n <= s) { if (n - last > (pc ? 0.6 : 0.3)) { beats.push(n); last = n; pc = 0; ps.push(n - 0.16); } n += rr; } else { sp.push(s); if (s - last > 0.4) { beats.push(s + 0.03); pb.add(s + 0.03); last = s; pc = 1; } s += p1; } } }
+    else if (rh === 'chb') { let t = 0.3, i = 0; while (t < T) { beats.push(t); t += o.gap && i++ === 2 ? o.gap : rr; } if (o.spk) for (let i = 0; i < beats.length; i++) for (let s = beats[i] + 60 / o.spk; s < (beats[i + 1] || T) - 0.12; s += 60 / o.spk) sp.push(s); for (let p = 0.12; p < T; p += 60 / (o.prate || 88)) ps.push(p); }
     else if (rh === 'mob2') { let t = 0.3, i = 0; while (t < T) { ps.push(t - (o.pr || 0.18)); if (i % 3 !== 2) beats.push(t); t += 60 / (o.prate || 78); i++; } }
-    else if (rh !== 'vf' && rh !== 'asys') { let t = 0.3, i = 0; while (t < T) { beats.push(t); if (o.pvc && i % o.pvc === o.pvc - 1) beats.push(-(t + rr * 0.62)); t += rr; i++; } }
+    else if (rh !== 'vf' && rh !== 'asys') { let t = 0.3, i = 0; while (t < T) { beats.push(t); if (o.pvc && i % o.pvc === o.pvc - 1) { beats.push(-(t + rr * 0.62)); t += rr; } t += rr; i++; } }   // after an early beat the next normal one is skipped: the pause
     const wide = o.wide || (o.bbb ? 1.7 : rh === 'vt' ? 2.5 : rh === 'chb' ? (o.narrow ? 1 : 1.9) : rh === 'paced' ? 2 : 1), qt = (o.qt || 0.4) * Math.sqrt(Math.min(1.3, rr)) * (1 + (wide - 1) * 0.12), pr = o.pr || 0.16;
-    const noP = ['af', 'flutter', 'svt', 'vt', 'junc', 'chb', 'mob2', 'paced'].includes(rh) || o.peaked > 0.85;
+    const noP = o.under || ['af', 'flutter', 'svt', 'vt', 'junc', 'chb', 'mob2', 'paced', 'sine'].includes(rh) || o.peaked > 0.85;
     return (lead, t) => {
-      const B = BASE[lead].slice(), up = B[2] + B[3] >= 0, lat = ['I', 'aVL', 'V5', 'V6'].includes(lead), rv = lead === 'V1' || lead === 'V2';
+      const B = ((o.rad || o.rvh) && RAX[lead] || o.rvh && RVH[lead] || BASE[lead]).slice(), up = B[2] + B[3] >= 0, lat = ['I', 'aVL', 'V5', 'V6'].includes(lead), rv = lead === 'V1' || lead === 'V2';
       let v = 0, k = (o.lowv ? 1 - o.lowv * 0.6 : 1) * (o.lvh && /V/.test(lead) ? 1.75 : 1);
       if (rh === 'vf') return 0.35 * Math.sin(t * 31 + Math.sin(t * 5.1) * 2.4 + LEADS.indexOf(lead)) * (0.6 + 0.4 * Math.sin(t * 2.3)) + 0.12 * Math.sin(t * 57);
       if (rh === 'asys') return 0.02 * Math.sin(t * 3);
+      if (rh === 'sine') { const x = t / rr * TAU, a = VTA[lead]; return a * 0.95 * (Math.sin(x) - 0.18 * Math.sin(2 * x)); }
+      if (rh === 'tdp') { const x = t / rr * TAU; return (0.2 + 0.85 * Math.abs(Math.sin(t * 1.45 + PHS[lead]))) * Math.sign(Math.sin(t * 1.45 + PHS[lead])) * Math.sin(x); }   // the points turn from up to down and back
+      if (rh === 'pmvt') { const n = Math.floor(t / rr), x = (t / rr - n) * TAU, q = Math.sin(n * 78.233 + PHS[lead] * 7) * 437.585, h = (q - Math.floor(q)) * 2 - 1, k = Math.sin(n * 31.7 + PHS[lead]); return (0.35 + 0.7 * Math.abs(h)) * (h > -0.45 ? 1 : -1) * (Math.sin(x) + 0.3 * k * Math.sin(2 * x)); }   // every beat has another shape
+      for (const s of sp) if (Math.abs(t - s) < 0.005) v += 0.75;
       if (rh === 'af') v += 0.035 * Math.sin(t * 41 + Math.sin(t * 13) * 2) * (rv ? 1.6 : 1);
-      if (rh === 'flutter') { const f = (t * 5) % 1; v += (lead === 'II' || lead === 'III' || lead === 'aVF' ? -0.2 : rv ? 0.1 : 0.04) * (f < 0.7 ? f / 0.7 : (1 - f) / 0.3) ; }
+      if (rh === 'flutter') { const f = (t * 5) % 1; v += (lead === 'II' || lead === 'III' || lead === 'aVF' ? -0.26 : rv ? 0.14 : 0.04) * (f < 0.7 ? f / 0.7 : (1 - f) / 0.3) ; }
       for (const p of ps) v += gs(t, p, 0.026, B[0]);
       for (let bi = 0; bi < beats.length; bi++) { let b = beats[bi], pv = b < 0; if (pv) b = -b; const d = t - b; if (d < -0.4 || d > 0.8) continue;
-        const w = pv ? 2.4 : wide, a = k * (o.alt && bi % 2 ? 0.6 : 1);
+        const w = pv ? 2.4 : pb.has(b) ? 2 : wide, a = k * (o.alt && bi % 2 ? 0.6 : 1);
         if (!noP && !pv) v += gs(d, -pr, 0.026, B[0] * (1 - (o.peaked || 0) * 0.8)) + (o.prdep && lead !== 'aVR' ? -o.prdep * (d > -pr + 0.03 && d < -0.03 ? 1 : 0) : 0);
         if (rh === 'paced') v += Math.abs(d + 0.03) < 0.004 ? 0.9 : 0;
         let q = B[1], R = B[2], S = B[3], Tw = B[4];
         if (o.q && o.q.includes(lead)) { q = -0.35; R *= 0.45; }
         if (o.s1q3t3) { if (lead === 'I') S = -0.45; if (lead === 'III') { q = -0.3; Tw = -0.2; } if (rv || lead === 'V3') Tw = -0.3; }
-        if (pv || rh === 'vt') { const sg = (lead === 'V1' || lead === 'aVR' || lead === 'III') ? -1 : 1; v += a * (gs(d, 0.02, 0.05, 1.1 * sg) + gs(d, 0.2, 0.08, -0.55 * sg)); continue; }
-        if (o.bbb === 'l' || rh === 'paced' || (rh === 'chb' && !o.narrow)) { if (rv || lead === 'V3') { R = 0.08; S = -1.5; Tw = 0.45; } else if (lat) { q = 0; R = 0.95; S = 0; Tw = -0.3; } }
+        if (pv || rh === 'vt') { const sg = (pv ? PVA : VTA)[lead]; v += a * (gs(d, 0.02, 0.05, 1.1 * sg) + gs(d, 0.2, 0.08, -0.55 * sg)); continue; }
+        if (o.bbb === 'l' || rh === 'paced' || pb.has(b) || (rh === 'chb' && !o.narrow)) { if (rv || lead === 'V3') { R = 0.08; S = -1.5; Tw = 0.45; } else if (lat) { q = 0; R = 0.95; S = 0; Tw = -0.3; } }
         if (o.bbb === 'r') { if (rv) { R = 0.3; S = -0.3; Tw = -0.2; } else if (lat) S = -0.4; }
+        if (o.naR) { if (lead === 'aVR') v += a * gs(d, 0.085, 0.02, 0.42); else if (lead === 'I' || lead === 'aVL') v += a * gs(d, 0.085, 0.022, -0.4); }
         if (o.delta) v += a * gs(d, -0.035, 0.02, R * 0.3);
         v += a * (gs(d, -0.026 * w, 0.009, q) + gs(d, 0, 0.011 * w, R) + gs(d, 0.03 * w, 0.012 * w, S));
         if (o.bbb === 'r' && rv) v += a * gs(d, 0.05, 0.016, 0.75);
@@ -124,7 +137,7 @@
         if ((o.bbb === 'l' || rh === 'paced') && lat) v += a * gs(d, 0.035, 0.016, 0.3);
         if (o.osborn) v += a * gs(d, 0.045 * w, 0.014, 0.28 * o.osborn * (lead === 'aVR' || lead === 'V1' ? -1 : 1));
         let st = (o.st && o.st[lead]) || 0; if (o.strain && lat) { st -= 0.1; Tw = -0.25; } if (o.lvh && lat) { st -= 0.08; Tw = -0.2; }
-        if (o.tinv && o.tinv.includes(lead)) Tw = -Math.abs(Tw) - 0.12;
+        if (o.tinv && o.tinv.includes(lead)) Tw = -Math.abs(Tw) - 0.12; else if (o.tinv && lead === 'aVR' && o.tinv.includes('II')) Tw = 0.3;   // aVR is the mirror of I and II
         if (o.peaked) Tw = Tw * (1 + o.peaked * 2.2) + (up ? 0.25 : 0.1) * o.peaked;
         if (o.flat) Tw *= 1 - o.flat;
         const ts = 0.05 * w + 0.02, te = qt - 0.11;

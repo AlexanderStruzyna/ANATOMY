@@ -6,10 +6,11 @@
 //   st                            how far each ST segment is off the line, in mm
 //   tq                            the height of the T wave and the size of the QRS of each lit lead in mm, and the one divided by the other
 //   big                           one beat of the first lit lead, enlarged, with its epsilon wave named
+//   qt                            together with big: the flat ST segment and the whole QT interval of this beat, measured in seconds
 // "lvaneur~after": the patient of this case after the first treatment that the case names
-import {Engine, EXTRA, RHYTHMS, LEADS, ST_SETS, leadOf} from './rhythm.js?v=1030';
-import {SCEN} from './scen.js?v=1030';
-import {BY} from './ekgrhythms.js?v=1030';
+import {Engine, EXTRA, RHYTHMS, LEADS, ST_SETS, leadOf} from './rhythm.js?v=1031';
+import {SCEN} from './scen.js?v=1031';
+import {BY} from './ekgrhythms.js?v=1031';
 
 const D2R = Math.PI / 180, unit = a => { const n = Math.hypot(...a); return a.map(x => x / n); };
 // leads that are not part of the standard twelve: direction in the horizontal plane (degrees from the patient's left), tilt, gain
@@ -90,14 +91,20 @@ function draw(k) {
 
   // one beat as under a magnifying glass, on its own piece of paper over the lower part of the sheet
   function enlarge(L) {
-    const bw = Math.min(W - 16, wide ? W * 0.62 : W), bh = Math.min(H * 0.56, 330), x0 = 8, y0 = H - foot - bh - 8, m = Math.min(bw / 18, bh / 17), b = beats.find(b => b.q > t0 + 0.4) || beats[0]; if (!b) return;
-    const from = b.q - 0.2, X = t => x0 + (t - from) * 25 * m, Y = v => y0 + m * 4.2 - v * m * 10, end = from + bw / (25 * m) * Math.min(1, Math.max(0, k * 2 - 1)), col = WALL[wallOf(L)]?.[1] || '#5f6b76';
+    const bw = Math.min(W - 16, wide ? W * 0.62 : W), bh = Math.min(H * 0.56, 330), x0 = 8, y0 = H - foot - bh - 8, qt = w.includes('qt'), m = Math.min(bw / (qt ? 17 : 18), bh / (qt ? 15.5 : 17)), b = beats.find(b => b.q > t0 + 0.4) || beats[0]; if (!b) return;
+    const from = b.q - 0.2, X = t => x0 + (t - from) * 25 * m, Y = v => y0 + m * (qt ? 9.4 : 4.2) - v * m * 10, end = from + bw / (25 * m) * Math.min(1, Math.max(0, k * 2 - 1)), col = WALL[wallOf(L)]?.[1] || '#5f6b76';
     c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 14; c.fillStyle = '#fbf1ec'; c.beginPath(); c.roundRect(x0, y0, bw, bh, 8); c.fill(); c.shadowBlur = 0; c.clip();
     for (const [s, cc, lw] of [[1, 'rgba(226,120,108,.3)', 0.8], [5, 'rgba(214,84,74,.55)', 1.3]]) { c.strokeStyle = cc; c.lineWidth = lw; c.beginPath(); for (let x = x0; x <= x0 + bw; x += m * s) { c.moveTo(x, y0); c.lineTo(x, y0 + bh); } for (let y = y0; y <= y0 + bh; y += m * s) { c.moveTo(x0, y); c.lineTo(x0 + bw, y); } c.stroke(); }
     c.strokeStyle = '#17171d'; c.lineWidth = 2.6; c.lineJoin = 'round'; c.beginPath(); for (let t = from; t <= end; t += 0.0015) t === from ? c.moveTo(X(t), Y(volt(E, t, L))) : c.lineTo(X(t), Y(volt(E, t, L))); c.stroke(); c.restore();
     c.strokeStyle = col; c.lineWidth = 2.5; c.beginPath(); c.roundRect(x0, y0, bw, bh, 8); c.stroke(); const f = Math.max(13, Math.min(16, m * 0.95)); c.font = `800 ${f}px system-ui,sans-serif`; c.textAlign = 'left'; c.textBaseline = 'middle';
     const tag = (s, x, y, cc) => { const tw = c.measureText(s).width; x = Math.min(x, x0 + bw - tw - 16); c.fillStyle = cc; c.beginPath(); c.roundRect(x, y - f * 0.75, tw + 12, f * 1.5, 6); c.fill(); c.fillStyle = '#fff'; c.fillText(s, x + 6, y + 0.5); };
-    tag(`${L}, enlarged`, x0 + bw, y0 + bh - f - 4, col); if (k < 1 || !E.old?.e) return;
+    tag(`${L}, enlarged`, x0 + bw, qt ? y0 + f + 2 : y0 + bh - f - 4, col);
+    if (qt && k >= 1) {   // the T wave is as wide as it is drawn in rhythm.js: 0.106 s on either side of its peak
+      let tx = 0.2; for (let x = 0.2; x < 0.5; x += 0.001) if (volt(E, b.q + x, L) > volt(E, b.q + tx, L)) tx = x; const bars = [['ST', 0.09, tx - 0.106, 1.5, '#c8102e'], ['QT', 0, tx + 0.106, 3.9, '#1457b8']], y = Y(volt(E, b.q - 0.035, L));
+      for (const [n, a, z, d, cc] of bars) { const xa = X(b.q + a), xz = X(b.q + z), yb = y + d * m; c.strokeStyle = cc; c.lineWidth = 1.2; c.setLineDash([4, 4]); c.beginPath(); for (const x of [xa, xz]) { c.moveTo(x, y - m * 0.5); c.lineTo(x, yb); } c.stroke(); c.setLineDash([]); c.lineWidth = 3; c.beginPath(); c.moveTo(xa, yb); c.lineTo(xz, yb); for (const x of [xa, xz]) { c.moveTo(x, yb - 5); c.lineTo(x, yb + 5); } c.stroke(); tag(`${n} ${(z - a).toFixed(2)} s`, xz + 8, yb, cc); }
+      return;
+    }
+    if (k < 1 || !E.old?.e) return;
     const xe = X(b.q + 0.113), ye = Y(volt(E, b.q + 0.113, L)), xt = X(b.q + 0.27), yt = Y(volt(E, b.q + 0.27, L)); c.strokeStyle = '#c8102e'; c.fillStyle = '#c8102e'; c.lineWidth = 2; c.beginPath(); c.moveTo(xe + m * 1.9, y0 + f * 1.3); c.lineTo(xe + m * 0.35, ye - m * 0.55); c.stroke(); c.beginPath(); c.arc(xe, ye - m * 0.1, m * 0.62, 0, 7); c.stroke();
     tag('Epsilon wave', xe + m * 1.6, y0 + f * 1.2, '#c8102e'); tag('T wave, upside down', xt + m * 1.2, yt + m * 1.1, '#2b2b33');
   }

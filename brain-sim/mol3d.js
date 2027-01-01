@@ -11,7 +11,7 @@ import {SCENES as S1, SUGGEST} from './mol3dscn.js?v=260';
 // mol3dscn2.js / mol3dscn3.js (17 more scenes) are held back until they are rebuilt in the real-structure style
 import {NAK} from './mol3dnak.js?v=260';
 import {KIDNEY} from './mol3dkid.js?v=260';   // real-structure kidney scenes (engine: mol3dreal.js)
-import {ALL, SUGGEST2} from './mol3dall.js?v=260';   // real-structure scenes for every simulator (template: mol3dtpl.js)
+import {ALL, SUGGEST2} from './mol3dall.js?v=1032';   // real-structure scenes for every simulator (template: mol3dtpl.js)
 import {ALL2, SUGGEST3} from './mol3dall2.js?v=260';   // batch 3
 import {ALL4, SUGGEST4, KW4} from './mol3dall4.js?v=974';   // batch 4: KPC, PBP2a, neuraminidase, KATP, transthyretin
 import {ALL5, SUGGEST5, KW5} from './mol3dall5.js?v=526';   // batch 5: more everyday US medicines

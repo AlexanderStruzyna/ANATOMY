@@ -146,11 +146,13 @@ export const ECG = {
     if (P.k <= 3.2) return 'flat';
     if (P.ca < 7.5) return 'longqt';
     if (P.ca > 12.5) return 'shortqt';
-    return 'sinus';
+    return P.af ? 'af' : 'sinus';
   },
-  label: {arrest:'Arrest', sine:'Sine wave: pre-arrest', wide:'Wide QRS, flattened P', peaked:'Peaked T waves', u:'U waves, flat T', flat:'Flat T waves', longqt:'Long QT (low calcium)', shortqt:'Short QT (high calcium)', sinus:'Sinus rhythm'}
+  label: {arrest:'Arrest', sine:'Sine wave: pre-arrest', wide:'Wide QRS, flattened P', peaked:'Peaked T waves', u:'U waves, flat T', flat:'Flat T waves', longqt:'Long QT (low calcium)', shortqt:'Short QT (high calcium)', sinus:'Sinus rhythm', af:'Atrial fibrillation'}
 };
 // one ECG sample at phase f (0..1 of a beat)
+const afAt = k => { const s = Math.sin(k * 12.9898) * 43758.5453; return k + (s - Math.floor(s) - 0.5) * 0.42; };
+export const beatPh = x => { if (!P.af || P.arrest) return ((x % 1) + 1) % 1; let k = Math.floor(x) + 1; while (afAt(k) > x) k--; return Math.min(0.999, x - afAt(k)); };   // atrial fibrillation: the beats come unevenly
 export function ecgAt(f, st) {
   const g = (x, m, w, a) => a * Math.exp(-(((x - m) / w) ** 2));
   let wq = 0.012, ta = 0.22, tw = 0.05, pa = 0.12, qt = 0.42, ua = 0;
@@ -159,6 +161,7 @@ export function ecgAt(f, st) {
   if (st === 'flat') { ta = 0.06; ua = 0.06; }
   if (st === 'u') { ta = 0.03; ua = 0.12; }
   if (st === 'longqt') qt = 0.55; if (st === 'shortqt') qt = 0.33;
+  if (P.af) pa = 0;
   if (st === 'sine') return 0.55 * Math.sin(f * Math.PI * 2);
   if (st === 'arrest') return 0.02 * Math.sin(f * 40);
   return g(f, 0.12, 0.025, pa) + g(f, 0.235, wq * 0.7, -0.12) + g(f, 0.25, wq, 1.0) + g(f, 0.27, wq * 0.8, -0.22) + g(f, 0.25 + qt * 0.62, tw * (st === 'peaked' ? 1 : 1.6), ta) + g(f, 0.25 + qt * 0.62 + 0.12, 0.04, ua);
@@ -172,7 +175,7 @@ export function drawMonitor(cv, t) {
   const st = ECG.state(), hr = P.hr || 70, sec = 4;
   g.strokeStyle = '#13261a'; g.lineWidth = 1; for (let x = 0; x < ew; x += 20) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, eh); g.stroke(); }
   g.strokeStyle = st === 'sine' || st === 'wide' || st === 'arrest' ? '#ff5a4a' : '#45e07a'; g.lineWidth = 1.6; g.beginPath();
-  for (let x = 0; x < ew; x++) { const ts = t - (ew - x) / ew * sec, f = ((ts * hr / 60) % 1 + 1) % 1; const y = eh * 0.62 - ecgAt(f, st) * eh * 0.42; x ? g.lineTo(x, y) : g.moveTo(x, y); }
+  for (let x = 0; x < ew; x++) { const ts = t - (ew - x) / ew * sec, f = beatPh(ts * hr / 60); const y = eh * 0.62 - (ecgAt(f, st) + (P.af && st !== 'sine' && st !== 'arrest' ? 0.03 * Math.sin(ts * 41) + 0.025 * Math.sin(ts * 57) : 0)) * eh * 0.42; x ? g.lineTo(x, y) : g.moveTo(x, y); }
   g.stroke();
   g.fillStyle = '#9fe6b0'; g.font = '600 11px system-ui'; g.fillText('II  ' + ECG.label[st], 6, 13);
   const box = (x, y, w, lab, val, unit, col, warn) => { g.fillStyle = warn ? '#ff8a7a' : col; g.font = '600 10.5px system-ui'; g.fillText(lab, x, y); g.font = `700 ${narrow ? 17 : 20}px system-ui`; g.fillText(val, x, y + (narrow ? 18 : 21)); if (unit) { g.font = '10px system-ui'; g.fillStyle = '#8aa'; g.fillText(unit, x, y + (narrow ? 29 : 33)); } };

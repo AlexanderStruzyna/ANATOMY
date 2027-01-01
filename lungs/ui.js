@@ -5,16 +5,16 @@ window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals s
 import * as Ph from './phys.js?v=931';
 import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=931';
 import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=931';
-import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=931';
-import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=1013';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=1013';
+import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=1032';
+import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=1032';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=1032';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
 import {MEDS} from './meds.js?v=931';
 import {IMG} from './images.js?v=931';
-import {initTreat, treatTick, treatState, giveHint, treatCase, treatSay, verdict} from './treat.js?v=1013';
-import {initVentConsole, openVentConsole} from './ventui.js?v=931';
+import {initTreat, treatTick, treatState, giveHint, treatCase, treatSay, verdict} from './treat.js?v=1032';
+import {initVentConsole, openVentConsole} from './ventui.js?v=1032';
 import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=931';
 import {initBehave, openBehave, behTick, behReset} from './behave.js?v=931';
 import {initVentPlan, openIntubate, openGuide, patientBox, patientFromCase, suggestReasons} from './ventplan.js?v=931';
@@ -356,7 +356,7 @@ function loadCase(id) {
   const c = CASES.find(x => x.id === id) || CASES[0]; CASE = c; clearFx(); behReset(); window.CaseWalk?.caseChanged(c.id);
   const pat = patientFromCase(c, Object.assign(Ph.basePatient(), JSON.parse(JSON.stringify(c.pat || {}))));
   Ph.resetSim(pat, JSON.parse(JSON.stringify(c.start || {})));
-  Sx.dx = JSON.parse(JSON.stringify(c.dx || {})); Sx.induction = null; Sx.intubReason = Sx.intubated ? suggestReasons()[0] : null; startCaseMeds(); Sx.prone = false; Sx.hrDrug = 0; Sx.mapDrug = 0; Sx.cpr = false; Sx.readyToWean = c.dx?.wean && !c.dx?.failing ? 0.3 : 0; Sx.sbt = null;
+  Sx.dx = JSON.parse(JSON.stringify(c.dx || {})); Sx.af = !!c.af; Sx.induction = null; Sx.intubReason = Sx.intubated ? suggestReasons()[0] : null; startCaseMeds(); Sx.prone = false; Sx.hrDrug = 0; Sx.mapDrug = 0; Sx.cpr = false; Sx.readyToWean = c.dx?.wean && !c.dx?.failing ? 0.3 : 0; Sx.sbt = null;
   const vs = JSON.parse(JSON.stringify(c.vs || {})); vs.les = lesionsFor(c);
   setVS(vs); snapVS();
   if (c.onStart === 'o2fail') after(3, () => { Sx.o2fail = true; });

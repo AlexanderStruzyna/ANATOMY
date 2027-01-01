@@ -48,7 +48,7 @@ export const MORE5 = [
     pearl:'The patient after carotid revascularization needs a lower BP target than before: the brain has lost its protection.',
     tx:{steps:[['ctHead'], ['esmolol', 'vasodil']], harm:{tpa:'Thrombolysis risks catastrophic hemorrhage in a hyperperfused brain.', fluids:'Raising pressure feeds the hyperperfusion.'}}},
 
-  {id:'calciphyl', g:'Limb arteries', n:'Painful black skin on the thighs in a dialysis patient: calciphylaxis', sum:'Exquisitely painful purple net-like patches turning into black ulcers.',
+  {id:'calciphyl', rh:'af', g:'Limb arteries', n:'Painful black skin on the thighs in a dialysis patient: calciphylaxis', sum:'Exquisitely painful purple net-like patches turning into black ulcers.',
     story:'52-year-old woman on hemodialysis for 6 years, on warfarin for AF and calcium-based phosphate binders. Six weeks of extremely painful violet, lace-like patches on both thighs, now with black, hard ulcers. Pulses are normal.',
     v:v({hr:96, sbp:132, dbp:78, t:37.2}), g2:{hr:80},
     les:[{t:'occl', how:'cto', v:'perf1_R', u:0.5, len:3, sev:0.8}, {t:'occl', how:'cto', v:'perf1_L', u:0.5, len:3, sev:0.8}, {t:'sten', how:'calc', v:'perf2_R', u:0.5, len:3, sev:0.6}],
@@ -84,7 +84,7 @@ export const MORE5 = [
     pearl:'Any groin abscess in someone who injects: scan it before cutting it.',
     tx:{steps:[['cultures'], ['abx'], ['duplex', 'ctA'], ['repair']], harm:{thrombin:'Thrombin injection does not treat an infected false aneurysm and may embolize.', pressure:'Compressing an infected pseudoaneurysm does not close it.'}}},
 
-  {id:'splinf', g:'Visceral', n:'Left upper abdominal pain in AF: splenic infarct', sum:'Sudden LUQ pain and left shoulder-tip pain, off anticoagulation.',
+  {id:'splinf', rh:'af', g:'Visceral', n:'Left upper abdominal pain in AF: splenic infarct', sum:'Sudden LUQ pain and left shoulder-tip pain, off anticoagulation.',
     story:'71-year-old woman (retired bus dispatcher) with atrial fibrillation who stopped apixaban a month ago after a nosebleed. Sudden left upper abdominal pain spreading to the left shoulder, worse on breathing in. Irregular pulse. CT: a wedge-shaped area of the spleen that does not enhance.',
     v:v({hr:108, sbp:142, dbp:84, t:37.6, rr:20}), g2:{hr:82, sbp:128, dbp:76},
     les:[{t:'occl', v:'spa', u:0.85, len:2, sev:1}],
