@@ -7337,4 +7337,197 @@ S.push({id: 'halfcargo', sim: 'heart', lv: 'Tissue', title: 'Half the cargo: a h
   }
 });
 
+// ---- heart:stableangina: the hill, the fixed narrowing, and what the muscle asks for (2027-01-01, for the lesson modules)
+S.push({id: 'uphill', sim: 'heart', lv: 'Organ', title: 'The hill: a narrowing that only shows when he climbs',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /stable angina|exertional|demand|rate.?pressure|treadmill|exercise test|fixed narrowing|nitroglycerin/i,
+  src: [['ISCHEMIA: opening a stable narrowing relieves the pain, it does not lengthen the life (NEJM 2020)', P('32227755')],
+    ['Why 80% of the width is 96% of the area, and what flow does below it (Gould, Am J Cardiol 1974)', P('4835753')],
+['Rate times pressure as a rough index of what the heart is using, and its limits (Int J Cardiol 1999)', P('10574399')],
+    ['The 2021 guideline on chest pain: who needs a picture of the arteries, and when', P('34756653')],
+  ],
+  steps: [{t: 'At rest, the narrowing costs him nothing', d: '<b>What you see:</b> the front artery of his heart, cut lengthwise, with a plaque that has been there for years. It is <b>80% of the width</b> gone, and the cap over it is thick, smooth and firm. Nothing about it is about to break.<br><b>Why he feels nothing sitting down:</b> the small vessels beyond the narrowing have already widened as far as they go, and at rest that is enough. The two bars are level: what the muscle asks for, and what the artery brings.<br><b>What he costs at rest:</b> 76 a minute at 146/84. Multiply the rate by the top pressure and you get about <b>11,100</b>, the rough number for what a heart is asking for. It is not a measurement of oxygen; it is a number that rises and falls with the work, and it is the one that predicts when his pain starts.<br><b>What is already spent:</b> his reserve. A healthy artery can raise its flow four or five times on demand. His has used most of that just to stay level at rest, which is exactly why there is nothing left for the hill.'},
+    {t: 'Why 80% of the width is 96% of the area', d: '<b>What you see:</b> the same place cut across instead of along. The plaque takes 80% of the <b>width</b>. Blood does not flow through a width, it flows through an <b>area</b>, and area goes with the square of what is left.<br><b>The arithmetic:</b> 20% of the width is left, and 20% squared is 4%. <b>Ninety-six per cent of the channel is gone.</b> That is why a number that sounds like a partial blockage behaves like a nearly complete one the moment demand rises.<br><b>Where the thresholds sit:</b> narrowings below about half the width change nothing. Above about 70% the flow during exercise starts to fall short, and above about 90% it falls short at rest as well. He sits in the band where rest is comfortable and effort is not.<br><b>And why it took four months to notice:</b> a plaque grows outward before it grows inward, and the artery quietly widens around it for years. By the time it shows up as a symptom it is old.'},
+    {t: 'Minute five on the hill', d: '<b>What you see:</b> the same artery, the same plaque, nothing changed in it at all, and the muscle behind it now going short. His rate is <b>128</b> and his pressure <b>182/86</b>. The number for what he is asking for climbs from 11,100 to about <b>23,300</b>: double.<br><b>And what arrives hardly moves.</b> The small vessels beyond the plaque were already open; there is no second gear. The bar on the right stays where it was while the bar beside it doubles, and the gap between them is the pain.<br><b>Where it shows first:</b> the <b>inner third</b> of the left ventricle, the layer fed last and squeezed hardest, and the layer that is fed only between beats. At 128 a minute the gap between beats is about half what it was.<br><b>On the tracing:</b> the line in <b>V4 to V6 sinks about 2 mm</b>, flat rather than sloping up. His symptoms are the same heavy tightness he gets on his own hill, which is what makes the test a true one rather than a curiosity.'},
+    {t: 'Three minutes of rest, and it is over', d: '<b>What you see:</b> he stops. Within a minute the rate falls toward 82, the pressure comes back to where it lives, and what the muscle is asking for drops below what the artery can bring. The bars are level again and the line in V5 returns to the baseline.<br><b>Nothing died.</b> His troponin stays normal, his wall moves normally afterward, and the picture is exactly as it was before he started. That is the difference between this and a heart attack: the supply never failed completely, and it was restored before anything was lost.<br><b>Why that is the definition:</b> stable angina is the same trigger, the same amount of effort, the same few minutes of rest, for months. The moment it starts coming on sooner, at rest, or takes longer to settle, it is no longer this, and it is treated as an emergency.<br><b>What it also tells you:</b> a normal tracing at rest rules nothing out. His is normal every time he sits in a waiting room.'},
+    {t: 'A tablet under the tongue', d: '<b>What you see:</b> nitroglycerin, which does almost nothing to the plaque. It is turned into nitric oxide in the vessel wall, and it works hardest on the <b>veins</b>.<br><b>What widening the veins does:</b> it leaves blood standing in them instead of returning it to the heart. Less comes back, so the heart is less full at the start of each beat, so it is smaller, so its wall tension is lower, and a smaller heart costs less oxygen to move. His pressure settles at <b>124/76</b> and what he is asking for falls from about 12,000 to about 10,200.<br><b>And a little at the other end:</b> it widens the big arteries of the heart itself and any collaterals, so a little more arrives as well. The relief usually comes within two or three minutes.<br><b>The one rule that matters:</b> never with sildenafil or tadalafil in the last day or two. Both work on the same pathway, and together they can drop a pressure to a level he does not recover from.'},
+    {t: 'A stent, and the same hill', d: '<b>What you see:</b> a stent opening the narrowing: 80% of the width down to nothing, and the channel back to full size. He climbs the same hill at the same 126 a minute with a flat line and no tightness.<br><b>What it buys him:</b> the symptom. In <b>ISCHEMIA</b>, 5,179 people with stable disease and a positive test were randomized to an early invasive approach or to medicines alone. Over a median of <b>3.2 years</b> there was no difference in death or heart attack: 145 deaths against 144. The invasive group had better relief of angina, and the more angina someone had, the more they gained.<br><b>What it does not buy him:</b> a longer life, and no protection against the next plaque, which will be a different one. Heart attacks mostly come from plaques that were not the tightest.<br><b>So what actually lengthens it:</b> stopping the cigarettes, a high-intensity statin, aspirin, controlling the pressure, and moving. The stent treats the hill; the rest treats the disease.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u;
+    G.bg('#151b24', '#070b10');
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const WALL = '#c4666a', PLQ = '#e8d8b0', LUM = '#3a0a10', PALE = '#cfa9a2', MUS = '#8e2834';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1}));
+      return h; };
+    // his artery cut lengthwise. nar = how much of the width the plaque takes, stent = how far it has been pushed back open
+    const artery = (x, y, w, h, nar, o = {}) => {
+      const k = u => 1 - nar * (1 - (o.stent || 0)) * Math.exp(-Math.pow((u - .5) / .13, 2)), half = h * .32;
+      c.fillStyle = WALL; c.beginPath(); c.roundRect(x, y, w, h, 16); c.fill();
+      c.save(); c.beginPath(); c.roundRect(x, y, w, h, 16); c.clip();
+      c.fillStyle = LUM; c.beginPath();
+      for (let i = 0; i <= 90; i++) { const u = i / 90; c.lineTo(x + u * w, y + h / 2 - half * k(u)); }
+      for (let i = 90; i >= 0; i--) { const u = i / 90; c.lineTo(x + u * w, y + h / 2 + half * k(u)); } c.closePath(); c.fill();
+      c.fillStyle = PLQ;                                                                              // the plaque, above and below
+      for (const s of [-1, 1]) { c.beginPath(); c.moveTo(x + w * .2, y + h / 2 + s * half);
+        for (let i = 0; i <= 60; i++) { const u = .2 + i / 60 * .6; c.lineTo(x + u * w, y + h / 2 + s * half * k(u)); }
+        c.lineTo(x + w * .8, y + h / 2 + s * half); c.closePath(); c.fill(); }
+      c.strokeStyle = '#fff4dc'; c.lineWidth = 3.5;                                                   // the cap over it: thick and unbroken
+      for (const s of [-1, 1]) { c.beginPath();
+        for (let i = 0; i <= 60; i++) { const u = .2 + i / 60 * .6; c.lineTo(x + u * w, y + h / 2 + s * half * k(u)); } c.stroke(); }
+      if (o.stent) { c.strokeStyle = G.rgba('#e6eef5', cl(o.stent * 1.6)); c.lineWidth = 2.6;         // the stent holding it open
+        for (let i = 0; i < 9; i++) { const u = .22 + i * .065;
+          c.beginPath(); c.moveTo(x + u * w, y + h / 2 - half * k(u)); c.lineTo(x + (u + .032) * w, y + h / 2 + half * k(u + .032));
+          c.lineTo(x + (u + .065) * w, y + h / 2 - half * k(u + .065)); c.stroke(); } }
+      const fl = o.flow ?? 1;
+      for (let i = 0; i < 12; i++) { const u = ((G.t * .18 * fl + i / 12) % 1), kk = k(u);            // the blood getting through
+        G.rbc(x + u * w, y + h / 2 + Math.sin(i * 2.1 + u * 7) * half * kk * .64, 8, i, '#c8242c', .9); }
+      c.restore();
+      c.strokeStyle = '#8e4a52'; c.lineWidth = 3; c.beginPath(); c.roundRect(x, y, w, h, 16); c.stroke();
+      return {x, y, w, h, mid: y + h / 2, nx: x + w * .5}; };
+    // the two bars: what the muscle is asking for, and what the artery brings
+    const bars = (x, y, w, h, needs, gets, prod) => {
+      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = 'rgba(140,170,190,.35)'; c.lineWidth = 1.5; c.stroke();
+      const bw = (w - 54) / 2, bh = h - 86, by = y + 52;
+      [['Asks for', needs, am], ['Brings', gets, g1]].forEach(([k, v, col], i) => { const bx = x + 18 + i * (bw + 18);
+        c.fillStyle = 'rgba(255,255,255,.07)'; c.fillRect(bx, by, bw, bh);
+        c.fillStyle = col; c.fillRect(bx, by + bh * (1 - v), bw, bh * v);
+        G.text(bx + bw / 2, by + bh + 20, k, {fs: 12, col: '#9fb3c2', raw: 1}); });
+      if (needs - gets > .05) { const gy = by + bh * (1 - needs), gh = bh * (needs - gets);           // the gap between them
+        c.strokeStyle = rd; c.lineWidth = 2; c.setLineDash([5, 4]);
+        c.strokeRect(x + 18, gy, w - 36, gh); c.setLineDash([]);
+        G.text(x + w * .74, gy + gh / 2 + 5, 'the gap', {fs: 13, col: rd, w: 700, raw: 1}); }
+      G.text(x + w / 2, y + 22, 'RATE x PRESSURE ' + prod, {fs: 12, col: am, raw: 1});
+      return {by, bh}; };
+    // the left ventricle cut across, with the inner third going pale
+    const ring = (cx, cy, R, pale, size = 1) => { R = R * size;
+      c.fillStyle = MUS; c.beginPath(); c.arc(cx, cy, R, 0, T); c.fill();
+      c.fillStyle = G.mix(MUS, PALE, .8 * pale); c.beginPath(); c.arc(cx, cy, R * .58, 0, T); c.fill();
+      c.fillStyle = '#2a0c10'; c.beginPath(); c.arc(cx, cy, R * .42, 0, T); c.fill();
+      c.strokeStyle = 'rgba(255,190,180,.16)'; c.lineWidth = 2;
+      for (let i = 0; i < 24; i++) { const a = i / 24 * T; c.beginPath();
+        c.moveTo(cx + Math.cos(a) * R * .44, cy + Math.sin(a) * R * .44); c.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); c.stroke(); }
+      c.strokeStyle = '#e08a86'; c.lineWidth = 8; c.lineCap = 'round';
+      c.beginPath(); c.arc(cx, cy, R * 1.04, -2.1, 1.1); c.stroke();
+      c.strokeStyle = '#6a1218'; c.lineWidth = 3; c.beginPath(); c.arc(cx, cy, R * 1.04, -2.1, 1.1); c.stroke();
+      for (let i = 0; i < 6; i++) { const a = -1.9 + i * .6; c.strokeStyle = '#e08a86'; c.lineWidth = 4;
+        c.beginPath(); c.moveTo(cx + Math.cos(a) * R * 1.04, cy + Math.sin(a) * R * 1.04);
+        c.lineTo(cx + Math.cos(a + .06) * R * .66, cy + Math.sin(a + .06) * R * .66); c.stroke(); }
+      return {cx, cy, R}; };
+
+    const AX = sh(14, 10), AY = sh(86, 84), AW = sh(330, 286), AH = sh(104, 96);
+    const BX = sh(366, 330), BY = sh(70, 62), BW = sh(238, 270), BH = sh(244, 248);
+    const RX = sh(132, 150), RY = sh(430, 442), RR = sh(92, 104);
+    if (n === 1) {                                          // ---- why 80% of the width is 96% of the area
+      const cut = (cx, cy, R, nar, ttl, col) => {
+        c.fillStyle = WALL; c.beginPath(); c.arc(cx, cy, R * 1.26, 0, T); c.fill();
+        c.strokeStyle = '#8e4a52'; c.lineWidth = 3; c.stroke();
+        c.fillStyle = PLQ; c.beginPath(); c.arc(cx, cy, R, 0, T); c.fill();                           // the plaque filling the ring
+        c.strokeStyle = '#fff4dc'; c.lineWidth = 3; c.stroke();
+        const ri = R * (1 - nar);
+        c.fillStyle = LUM; c.beginPath(); c.arc(cx, cy, ri, 0, T); c.fill();                          // what is left of the channel
+        for (let i = 0; i < 9; i++) { const a = hash(i) * T + G.t * .3, k = Math.sqrt(hash(i * 3 + 2)) * Math.max(0, ri - 7);
+          G.rbc(cx + Math.cos(a) * k, cy + Math.sin(a) * k, Math.min(9, ri * .34), i, '#c8242c', .95); }
+        c.strokeStyle = G.rgba('#8fd8ff', .9); c.lineWidth = 2; c.setLineDash([5, 4]);                // the width that is left
+        c.beginPath(); c.moveTo(cx - ri, cy + R * 1.5); c.lineTo(cx + ri, cy + R * 1.5); c.stroke(); c.setLineDash([]);
+        c.beginPath(); c.moveTo(cx - ri, cy + R * 1.42); c.lineTo(cx - ri, cy + R * 1.58);
+        c.moveTo(cx + ri, cy + R * 1.42); c.lineTo(cx + ri, cy + R * 1.58); c.stroke();
+        if (!G.clean) { G.text(cx, cy - R * 1.55, ttl, {fs: 14, col: col, w: 700, raw: 1}); G.taken(cx - R * 1.3, cy - R * 1.76, R * 2.6, 22);
+          G.text(cx, cy + R * 1.5 + 26, nar ? '20% of the width' : 'the whole width', {fs: 12, col: '#8fd8ff', raw: 1});
+          G.taken(cx - R * 1.3, cy + R * 1.5 + 14, R * 2.6, 20); }
+        return {cx, cy, R, ri}; };
+      const a = cut(sh(150, 160), sh(196, 206), sh(84, 92), 0, 'A HEALTHY ARTERY', g1);
+      const b = cut(sh(430, 440), sh(196, 206), sh(84, 92), .8, 'HIS ARTERY', rd);
+      LB(b.cx, b.cy, sh('Only 4% of the area is left', '4% of the area left'), sh(300, 300), sh(44, 44), {col: rd, fs: 15});
+      if (!G.clean) { panel(18, 388, 286, [['20% of the width is left.'], ['Area goes with the square'],
+          ['of it: 0.20 x 0.20 = 0.04.'], ['Four per cent.', am]], 'THE ARITHMETIC', '#8fd8ff');
+        panel(318, 388, 286, [['Under 50%: nothing changes'], ['Over 70%: effort falls short', am],
+          ['Over 90%: rest falls short too', rd], ['He sits in the middle band']], 'WHERE THE THRESHOLDS SIT', g1); }
+      else LB(a.cx, a.cy, 'All of it open', 300, 560, {col: g1, fs: 15});
+    }
+    else {
+      const st = n === 5 ? cl((since - .8) / 1.8) : 0, small = n === 4 ? 1 - cl((since - 1) / 2.4) * .16 : 1;
+      const A = artery(AX, AY, AW, AH, .8, {stent: st, flow: n === 2 ? 1.5 : 1});
+      { const br = [[A.x + A.w * .84, A.mid - 30], [A.x + A.w * .86, A.mid + 34]];                    // the small vessels beyond it
+        for (const [bx, by] of br) { const wide = n === 5 ? 9 : 13;
+          c.strokeStyle = '#c4666a'; c.lineWidth = wide; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + sh(52, 48), by + (by < A.mid ? -34 : 34)); c.stroke();
+          c.strokeStyle = LUM; c.lineWidth = wide - 6; c.beginPath();
+          c.moveTo(bx, by); c.lineTo(bx + sh(52, 48), by + (by < A.mid ? -34 : 34)); c.stroke(); } }
+      const prod = ['11,100', '', '23,300', '12,000', '10,200', '22,900'][n];
+      const nd = [.46, 0, 1, .5, .42, .96][n], gt = [.46, 0, .56, .5, .46, .96][n];
+      bars(BX, BY, BW, BH, nd, gt, prod);
+      ring(RX, RY, RR, n === 2 ? cl((since - 1) / 2.4) : 0, small);
+      if (n === 0) {
+        LB(A.nx, A.mid - AH * .2, sh('80% of the width, and the cap is thick and firm', '80% of the width gone'),
+          sh(230, 300), sh(50, 46), {col: PLQ, fs: 14});
+        LB(A.x + A.w * .92, A.mid + 50, sh('The small vessels beyond are already as wide as they go', 'Already wide open'),
+          sh(270, 300), sh(244, 556), {col: '#e08a86', fs: 14});
+        G.label2(RX, RY - RR * .5, 'The muscle behind the narrowing', 150, 560, {col: PALE});
+        if (!G.clean) panel(sh(300, 300), 396, 300, [['76 a minute, 146/84'], ['Rate x pressure about 11,100', am],
+          ['Flow is enough, with nothing to spare'], ['He feels nothing at all', '#9fb3c2']], 'SITTING IN THE DINER', g1);
+      }
+      else if (n === 2) {
+        LB(A.nx, A.mid - AH * .2, sh('Nothing in the artery has changed', 'The artery is the same'),
+          sh(230, 300), sh(50, 46), {col: PLQ, fs: 14});
+        LB(RX, RY - RR * .5, sh('The inner third goes pale', 'The inner third goes pale'),
+          sh(150, 300), sh(560, 560), {col: PALE, fs: 14});
+        if (!G.clean) panel(sh(300, 300), 396, 300, [['128 a minute, 182/86'], ['Rate x pressure about 23,300', rd],
+          ['Double the asking, the same supply'], ['V4 to V6 down 2 mm, flat', am]], 'MINUTE FIVE ON THE HILL', rd);
+      }
+      else if (n === 3) {
+        LB(RX, RY - RR * .5, sh('The muscle is fed again: nothing died', 'Nothing died'),
+          sh(180, 300), sh(560, 560), {col: g1, fs: 14});
+        if (!G.clean) panel(sh(300, 300), 396, 300, [['Three minutes of rest'], ['82 a minute, 146/84'],
+          ['Rate x pressure back to about 12,000', g1], ['Troponin normal, the wall moves', g1]], 'AT THE TOP OF THE HILL, STOPPED', g1);
+      }
+      else if (n === 4) {
+        { const vx = sh(292, 286), vy = sh(454, 462), wide = 1 - small + .3;                           // a vein, widening
+          c.strokeStyle = '#4a6fa8'; c.lineWidth = 16 + wide * 58; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(vx, vy + 70); c.quadraticCurveTo(vx + sh(90, 80), vy + 20, vx + sh(180, 150), vy + 60); c.stroke();
+          c.strokeStyle = '#16304a'; c.lineWidth = 8 + wide * 50; c.beginPath();
+          c.moveTo(vx, vy + 70); c.quadraticCurveTo(vx + sh(90, 80), vy + 20, vx + sh(180, 150), vy + 60); c.stroke();
+          for (let i = 0; i < 7; i++) { const u = ((G.t * .08 + i / 7) % 1);                           // blood standing in it
+            const px = lp(vx, vx + sh(180, 150), u), py = vy + 70 - 60 * u * (1 - u) * 2 + Math.sin(i * 2) * wide * 16;
+            G.rbc(px, py, 8, i, '#7a2a36', .9); }
+          LB(vx + sh(90, 76), vy + 44, sh('The veins widen, so less blood comes back', 'The veins widen'),
+            sh(250, 300), sh(560, 556), {col: '#8fb4e0', fs: 14}); }
+        LB(RX, RY - RR * .5, sh('A smaller heart costs less to move', 'A smaller heart costs less'),
+          sh(150, 300), sh(52, 46), {col: PALE, fs: 14});
+        if (!G.clean) panel(292, 330, 300, [['82 a minute, 124/76'], ['Rate x pressure about 10,200', g1],
+          ['Never with sildenafil or tadalafil', rd]], 'NITROGLYCERIN UNDER THE TONGUE', '#8fd8ff');
+      }
+      else if (n === 5) {
+        LB(A.nx, A.mid - AH * .2, sh('The stent holds it open: 80% to nothing', 'Stent: 80% to nothing'),
+          sh(230, 300), sh(50, 46), {col: '#e6eef5', fs: 14});
+        LB(RX, RY - RR * .5, sh('The same hill, no tightness', 'The same hill, no pain'),
+          sh(160, 300), sh(560, 560), {col: g1, fs: 14});
+        if (!G.clean) panel(sh(300, 300), 396, 300, [['5,179 people, stable disease'], ['Early stent against medicines alone'],
+          ['Over 3.2 years: 145 deaths against 144', am], ['Better relief of pain, the same survival', '#9fb3c2']], 'ISCHEMIA, 2020', '#8fd8ff');
+      }
+    }
+    // his own tracing: V5, flat until he is five minutes up the hill
+    { const hr = [76, 76, 128, 82, 82, 126][n], per = 60 / hr, beats = [];
+      for (let k = 0; k < 18; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per;
+        if (tt > 0) beats.push({t: tt, p: 1, st: n === 2 ? -.11 : 0}); }
+      G.ecg(620, 44, 356, 180, beats, G.narrow ? 'EKG V5, ' + hr + '/min'
+        : ['EKG (V5): at rest, 76 a minute, flat', 'EKG (V5): at rest, nothing to see',
+          'EKG (V5): 128 a minute, 2 mm down and flat', 'EKG (V5): 82 a minute, back on the line',
+          'EKG (V5): 82 a minute after the tablet', 'EKG (V5): the same hill, 126 a minute, flat'][n]); }
+    { const rows = [[['Pulse 76, BP 146/84'], ['Rate x pressure about 11,100', am], ['80% of the width, 96% of the area'], ['Nothing at all sitting down', '#9fb3c2']],
+      [['80% of the width is gone', am], ['4% of the area is left', rd], ['Over 70%: effort falls short'], ['Over 90%: rest falls short', '#9fb3c2']],
+      [['Pulse 128, BP 182/86', rd], ['Rate x pressure about 23,300', rd], ['V4 to V6 down 2 mm, flat', am], ['Output 12.3 L/min, SvO2 35%', '#9fb3c2']],
+      [['Pulse 82, BP 146/84', g1], ['Rate x pressure about 12,000', g1], ['The line is back on the baseline', g1], ['Troponin normal: nothing died', '#9fb3c2']],
+      [['Pulse 82, BP 124/76', g1], ['Rate x pressure about 10,200', g1], ['Output 6.2 L/min, index 2.8'], ['Never with sildenafil or tadalafil', rd]],
+      [['The same hill, 126 a minute', g1], ['No tightness, and a flat line', g1], ['The narrowing is gone'], ['Relief of pain, not a longer life', am]]][n];
+      G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }
+  }
+});
+
 })();
