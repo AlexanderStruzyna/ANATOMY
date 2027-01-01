@@ -12,9 +12,9 @@ why: Is it a disease? Usually not. When the hearts of people over 50 were record
 ## Any cell of the atria can start a beat | right | low*=Fires before its turn ; sa=Sinus node: still charging up
 strip: pac odd p-.55 p+.05 9
 mark: p > Early P wave
-A muscle cell of the atrium normally waits until its neighbor wakes it up. But a cell that is stretched, stirred up by adrenaline or short of salts can fire without an order. By now all its neighbors are awake again, so they pass the wave on. One single spot is enough to set off both atria. What irritates such a spot?
+A muscle cell of the atrium normally waits until its neighbor wakes it up. But a cell that is stretched, stirred up by epinephrine or short of salts can fire without an order. By now all its neighbors are awake again, so they pass the wave on. One single spot is enough to set off both atria. What irritates such a spot?
 - <b>Stretch:</b> high blood pressure, a weak heart or a leaking valve make the atria wide.
-- <b>Adrenaline:</b> stress, pain, fever, stimulants, asthma sprays.
+- <b>Epinephrine:</b> stress, pain, fever, stimulants, asthma sprays.
 - <b>Salts:</b> low potassium or magnesium. When 22 women ate food with little magnesium for some weeks, they had more early beats [lowmag02].
 - <b>Pauses in breathing at night:</b> with severe sleep apnea 21 of 100 people had five or more early beats in every hour of sleep, with no or mild sleep apnea 9 of 100 [apneapac14].
 - <b>Coffee</b> matters less than most people think. A hundred adults had 58 early beats from the atria on a day with coffee and 53 on a day without [coffee23]. A difference this small can be chance.
@@ -218,7 +218,7 @@ go: af | Compare: atria that never rest
 strip: mat live half
 Most people with this rhythm have severe lung disease, above all COPD, and are acutely ill. Several things then come together in the walls of the atria:
 - too little oxygen and too much acid in the blood,
-- a flood of adrenaline, because the body fights for air,
+- a flood of epinephrine, because the body fights for air,
 - low potassium and magnesium from water pills, steroids and asthma sprays,
 - a stretched right atrium, because the right heart has to push against narrow lung vessels.
 All of this lets calcium pile up inside the cells of the atria. A cell with too much calcium gives a small kick of its own after a beat. If the kick is strong enough, the cell fires again without an order [matrev89].
@@ -345,7 +345,7 @@ why: The QRS is narrow because every beat comes down the normal wiring. If the Q
 
 ## What opens the door | node | node=AV node: wide awake ; his=Every short sleep means one more beat
 strip: afrvr live slow
-Adrenaline shortens the sleep of the AV node. So everything that makes the body pour out adrenaline makes AF fast: fever, an infection in the blood, bleeding, a lack of water, pain, a lung clot, low oxygen, too much thyroid hormone, alcohol withdrawal. A forgotten beta blocker does the same, because the brake is missing.
+Epinephrine shortens the sleep of the AV node. So everything that makes the body pour out epinephrine makes AF fast: fever, an infection in the blood, bleeding, a lack of water, pain, a lung clot, low oxygen, too much thyroid hormone, alcohol withdrawal. A forgotten beta blocker does the same, because the brake is missing.
 ekg: The strip cannot tell you which one it is. Look at the person: temperature, skin, breathing, belly, legs, the list of medicines.
 why: In somebody who is very ill the fast pulse is often an answer to a need and not the problem. Among 416 acutely ill people with AF or flutter, 41 of 100 were harmed when their rate or rhythm was treated, and 7 of 100 when it was left alone. And in only 19 of 100 did the attempt slow the pulse [illaf15]. So ask first: what else is wrong here? Then treat that.
 
@@ -507,7 +507,7 @@ strip: flut4 live half
 - <b>The rate is fine already.</b> Do not slow it any further. If the pulse is under 50, or the person feels faint, look at the medicines first.
 - <b>Decide about the blood thinner</b> with the same points as in atrial fibrillation [af23].
 - <b>Plan to end the flutter.</b> An ablation of the narrow bridge worked in 91 of 100 people [flutabl09]. A shock is the other way, with the same 48-hour rule as in fibrillation.
-- <b>Tell the person</b> that the pulse can suddenly double. When adrenaline wakes up the AV node, 75 becomes 150 from one beat to the next.
+- <b>Tell the person</b> that the pulse can suddenly double. When epinephrine wakes up the AV node, 75 becomes 150 from one beat to the next.
 ekg: That jump from 75 to 150 is typical for flutter. A sinus node speeds up step by step. Flutter jumps, because the node can only change from four to two.
 why: Slowing the pulse treats the ventricles. The circle in the atrium goes on. This is why people with flutter are offered an ablation early, although they feel well.
 

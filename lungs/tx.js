@@ -4,7 +4,7 @@ import {Sx, pbw, baseVent} from './phys.js?v=931';
 import {REASONS, INDUCTION, suggestReasons, startSettings} from './ventplan.js?v=931';
 import {inductionGiven, setDrip, bump, giveBolus, DRIPS} from './drips.js?v=931';
 import {makeTX7} from './cases7.js?v=931';
-import {makeTX8} from './cases8.js?v=931';
+import {makeTX8} from './cases8.js?v=1013';
 import {makeTX9} from './cases9.js?v=931';
 import {VS} from './path.js?v=931';
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));

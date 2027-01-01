@@ -12,8 +12,9 @@ import * as VK from '../vesselkit.js?v=2';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=977';
-import {LINES, NODES} from './lines.js?v=977';
+import {OrbitControls} from './OrbitControls.js?v=995';
+import {LINES, NODES} from './lines.js?v=995';
+import {smoothBack} from './babyback.js?v=995';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
@@ -35,8 +36,8 @@ let shadowKey = null;
 let renderer, scene, camera, controls, stage, root, raycaster = new THREE.Raycaster(), clock = new THREE.Clock();
 export const get = () => ({renderer, scene, camera, controls, root});
 // cut planes: 0 none, 1 midsagittal (subject's right half removed), 2 coronal (front removed)
-const PLANES = {1:new THREE.Plane(new THREE.Vector3(1, 0, 0), 0.02), 2:new THREE.Plane(new THREE.Vector3(0, 0, -1), 9.5)};
-const CLIP = [];   // shared array every clipped material points to
+export const PLANES = {3:new THREE.Plane(new THREE.Vector3(1, 0, 0), 0), 1:new THREE.Plane(new THREE.Vector3(1, 0, 0), 0.02), 2:new THREE.Plane(new THREE.Vector3(0, 0, -1), 9.5)};
+export const CLIP = [];   // shared array every clipped material points to
 const U = {uT:{value:0}, uPulse:{value:0}};
 
 // ---------------- materials ----------------
@@ -139,7 +140,7 @@ function ownMat(c) { const m = mkMat(c); return m; }   // per-mesh copy (for tin
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true, stencil:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=977').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=995').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -188,7 +189,7 @@ export async function load(onProgress) {
   const [meta, vkt] = await Promise.all([fetch('meta.json?v=2').then(r => r.json()), VK.tree('../vascular/')]); VKT = vkt;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=977')).unpackMesh('repro.mpk?v=4', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=995')).unpackMesh('repro.mpk?v=4', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('repro.bin?v=5'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -216,7 +217,7 @@ export async function load(onProgress) {
     g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere();
     const m = new THREE.Mesh(g, ownMat(p.c)); m.userData.part = p.id; m.renderOrder = p.c === 'skin' ? 5 : ['broad', 'tunica', 'breast'].includes(p.c) ? 3 : 0;
     const part = {...p, geo:g, mesh:m, layer:p.g === 'preg' ? null : p.g}; m.userData.p = part;
-    if (p.id === 'fetus') { part.layer = null; m.visible = false; S.fetusGeo = g; }
+    if (p.id === 'fetus') { part.layer = null; m.visible = false; S.fetusGeo = smoothBack(THREE, g); }
     else root.add(m);
     S.parts.push(part); S.byId[p.id] = part;
   }
@@ -358,10 +359,10 @@ function pregFrame(P) {
   if (P.twins && !pp) return {I, ax, H, X, Z, rx:rx * 1.18, rz:rz * 1.04};
   return {I, ax, H, X, Z, rx, rz};
 }
-function wallPt(fr, d, inset = 0) {   // d: local unit direction (x lateral, y along the axis, z anterior)
+export function wallPt(fr, d, inset = 0) {   // d: local unit direction (x lateral, y along the axis, z anterior)
   const phi = Math.acos(clamp(-d.y, -1, 1)), th = Math.atan2(d.z, d.x);
   const f = Math.sin(phi) * (phi < Math.PI / 2 ? 0.5 + 0.5 * Math.sin(phi) : 1);
-  const ly = fr.H * (1 - Math.cos(phi)) / 2 - inset * Math.cos(phi) * 0.6;
+  const ly = fr.H * (1 - Math.cos(phi)) / 2 + inset * Math.cos(phi);   // inward at both ends
   const rxs = Math.max(0.01, fr.rx - inset), rzs = Math.max(0.01, fr.rz - inset);
   const p = fr.I.clone().addScaledVector(fr.X, rxs * f * Math.cos(th)).addScaledVector(fr.ax, ly).addScaledVector(fr.Z, rzs * f * Math.sin(th) * (Math.sin(th) < 0 ? 0.8 : 1));
   // the back of the uterus rests on the lumbar spine and psoas: it cannot go behind them
@@ -399,10 +400,11 @@ export function setPreg(P) {
   const capDir = (r, a) => c0.clone().multiplyScalar(Math.cos(r)).addScaledVector(tang, Math.sin(r) * Math.cos(a)).addScaledVector(bit, Math.sin(r) * Math.sin(a)).normalize();
   const hasPl = !P.pp || P.retained;
   PG.plac.visible = hasPl && P.week >= 10;
+  const low = P.plac === 'previa' ? 1.2 : 1;
   if (PG.plac.visible) {
     PG.plac.geometry.dispose();
     PG.plac.geometry = gridGeo(32, 24, (u, v) => { const top = v <= 0.5, r = (top ? v * 2 : 1 - (v - 0.5) * 2) * ang, a = u * 6.283, prof = Math.sqrt(Math.max(0, 1 - (r / ang) ** 2));
-      return wallPt(fr, capDir(r, a), thick * 0.9 + (top ? pth * (0.25 + 0.75 * prof) : 0)); });
+      return wallPt(fr, capDir(r, a), thick * 0.9 + (top ? low * pth * (0.25 + 0.75 * prof) : 0)); });
     if (P.accreta) PG.plac.material.userData.tint.value.set(0.55, 0.05, 0.15, 0.5); else PG.plac.material.userData.tint.value.set(0, 0, 0, 0);
     if (P.infarct) PG.plac.material.userData.tint.value.set(0.85, 0.8, 0.7, 0.35);
   }
@@ -434,7 +436,7 @@ export function setPreg(P) {
     let pos;
     if (trans) pos = fr.I.clone().addScaledVector(fr.ax, fr.H * 0.5).addScaledVector(fr.X, len * 0.45);
     else if (breech) pos = fr.I.clone().addScaledVector(fr.ax, Math.min(fr.H - headR - thick - 0.3, len + headR * 0.6));
-    else { pos = fr.I.clone().addScaledVector(fr.ax, headR + thick + 0.2 - descend);
+    else { pos = fr.I.clone().addScaledVector(fr.ax, headR + thick + 0.2 - descend + (P.plac === 'previa' && hasPl ? pth * 1.2 : 0));   // a placenta over the outlet keeps the head high
       // below +3 the head follows the curve of the birth canal (curve of Carus): down, then forward under the symphysis to the introitus
       const ex = P.labor ? clamp(st - 3, 0, 2) : 0; if (ex) pos.add(new THREE.Vector3(0, -2.2 * ex, 1.9 * ex));
       if (P.out) pos.add(new THREE.Vector3(0, -9 * P.out, 9 * P.out)); }
@@ -615,7 +617,7 @@ export function setFocus(objs, mode, ctx) {   // objs: outlined; ctx: kept solid
   S.focus = keep.size ? {keep, mode:mode || S.isoMode} : null;
   for (const o of OUT) o.parent?.remove(o); OUT.length = 0;
   applyLayers();
-  if (S.focus) for (const x of hi) if (!x.userData.isOut && x.geometry?.attributes.normal && x.userData.p?.c !== 'skin' && !(PG && x === PG.wall)) { const o = new THREE.Mesh(x.geometry, OUTM); o.userData.isOut = true; o.renderOrder = 1; o.raycast = () => {}; x.add(o); OUT.push(o); }
+  if (S.focus) for (const x of hi) if (!x.userData.isOut && !x.userData.cutcap && x.geometry?.attributes.normal && x.userData.p?.c !== 'skin' && !(PG && x === PG.wall)) { const o = new THREE.Mesh(x.geometry, OUTM); o.userData.isOut = true; o.renderOrder = 1; o.raycast = () => {}; x.add(o); OUT.push(o); }
   emit('focus');
 }
 export function setIsoMode(m) { S.isoMode = m; if (S.focus) { S.focus.mode = m; applyLayers(); } }

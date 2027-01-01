@@ -86,11 +86,12 @@
     // labels in a column on the free side of the 3D view, leader lines to the parts
     var pan = document.getElementById('cwpan'), pr = pan && pan.classList.contains('on') ? pan.getBoundingClientRect() : null, right = pr && pr.left > r.left + 200 ? Math.min(r.right, pr.left) : r.right;
     document.body.style.setProperty('--wax', Math.max(r.left + 8, right - 272) + 'px'); document.body.style.setProperty('--way', (r.top + (SIM === 'lungs' ? 54 : 10)) + 'px');
-    rows.sort(function (a, b) { return a.y - b.y; }); var ny = r.top + 96, show = el > 1.2 && r.width > 60;
+    rows.sort(function (a, b) { return a.y - b.y; }); var put = [], show = el > 1.2 && r.width > 60;
     rows.forEach(function (w) { var ok = show && w.vis && w.z < 1 && w.x > r.left && w.x < right && w.y > r.top && w.y < r.bottom && (k !== 'wide' || w.hook);
       w.el.style.display = ok ? '' : 'none'; w.ln.style.display = ok ? '' : 'none'; if (!ok) return;
       if (w.el._h !== w.html) { w.el._h = w.html; w.el.innerHTML = w.html; }
-      var lw = w.el.offsetWidth, lh = w.el.offsetHeight, side = w.x > (r.left + right) / 2, lx = side ? Math.max(r.left + 8, Math.min(right - lw - 8, w.x + 110)) : Math.max(r.left + 8, w.x - 110 - lw), ly = Math.max(ny, Math.min(r.bottom - lh - 60, w.y - lh - 30)); ny = ly + lh + 6;
+      var lw = w.el.offsetWidth, lh = w.el.offsetHeight, side = w.x > (r.left + right) / 2, lx = side ? Math.max(r.left + 8, Math.min(right - lw - 8, w.x + 110)) : Math.max(r.left + 8, w.x - 110 - lw), ly = Math.max(r.top + 96, Math.min(r.bottom - lh - 60, w.y - lh - 30));
+      put.forEach(function (q) { if (lx < q[1] + 6 && lx + lw > q[0] - 6 && ly < q[2]) ly = q[2]; }); put.push([lx, lx + lw, ly + lh + 6]);   // each side of the picture has its own column
       w.el.style.left = lx + 'px'; w.el.style.top = ly + 'px'; var ax = lx > w.x ? lx : lx + lw, ay = ly + lh / 2;
       w.ln.setAttribute('x1', w.x); w.ln.setAttribute('y1', w.y); w.ln.setAttribute('x2', ax); w.ln.setAttribute('y2', ay); });
     if (++nT % 8 === 0) under(rows.filter(function (w) { return w.el.style.display !== 'none'; }).map(function (w) { return w.el.getBoundingClientRect(); }));
@@ -109,5 +110,5 @@
     document.body.classList.add('waon'); if (!raf) raf = requestAnimationFrame(tick); return true;
   }
   function stop() { document.body.classList.remove('waon'); st = null; cancelAnimationFrame(raf); raf = 0; under([]); clear(); hooks.forEach(function (h) { if (h.el) h.el.remove(); if (h.ln) h.ln.remove(); }); hooks = []; LVL = 0; try { window.__WALKACT && window.__WALKACT.stop && window.__WALKACT.stop(); } catch (e) {} }
-  window.WalkAct = {step: step, stop: stop, handles: function () { return !!PARTS[SIM]; }, state: function () { return {n: items.length, les: les.length, lvl: LVL}; }};
+  window.WalkAct = {step: step, stop: stop, relabel: function (kind) { if (st && st.kind === kind) hookBuild(kind); }, handles: function () { return !!PARTS[SIM]; }, state: function () { return {n: items.length, les: les.length, lvl: LVL}; }};
 })();

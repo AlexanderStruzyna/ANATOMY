@@ -1004,3 +1004,29 @@ pmtdrug06 | O'Mara, medicines and the way back, 1,332 people (J Interv Card Elec
 pmtkit25 | Kamitani, phones, tablets and kitchen magnets near a device (J Arrhythm 2025) | https://pubmed.ncbi.nlm.nih.gov/40599725/
 fdamag21 | US Food and Drug Administration, magnets in phones and watches | https://www.fda.gov/radiation-emitting-products/cell-phones/magnets-cell-phones-and-smart-watches-may-affect-pacemakers-and-other-implanted-medical-devices
 remote25 | Bertini, 6,553 people with a link to the clinic (Heart Rhythm O2 2025) | https://pubmed.ncbi.nlm.nih.gov/40201678/
+lvafocus24 | Lorusso, a bulge of the ventricle after a heart attack, review (J Am Coll Cardiol 2024) | https://pubmed.ncbi.nlm.nih.gov/38719371/
+lvtrev26 | Alqawasmi, blood thinners for a clot in the left ventricle, review (Rev Cardiovasc Med 2026) | https://pmc.ncbi.nlm.nih.gov/articles/PMC13540028/
+rivawar25 | RIVAWAR, rivaroxaban or warfarin for a clot in the left ventricle, 261 people (JACC Adv 2025) | https://pubmed.ncbi.nlm.nih.gov/40706143/
+lvtinc24 | Sacoransky, how often a clot forms after a heart attack, 31 studies (Int J Cardiol Heart Vasc 2024) | https://pubmed.ncbi.nlm.nih.gov/38584672/
+lvtcmr18 | Bulluck, clots in the left ventricle seen with MRI, 10 studies (J Cardiovasc Magn Reson 2018) | https://pubmed.ncbi.nlm.nih.gov/30404623/
+lvtserial26 | Farouk, 131 hearts looked at four times after a heart attack (Am J Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/43251038/
+lvapci21 | You, a bulge after a heart attack of the front wall, 942 people (J Thorac Dis 2021) | https://pubmed.ncbi.nlm.nih.gov/33841961/
+lvaqrs05 | Smith, the T wave against the QRS, 57 people (Am J Emerg Med 2005) | https://pubmed.ncbi.nlm.nih.gov/15915398/
+lvaqrs15 | Klein, old bulge or new heart attack, 75 EKGs (Am J Emerg Med 2015) | https://pubmed.ncbi.nlm.nih.gov/25862248/
+wave77 | Reimer, how a heart attack grows through the wall (Circulation 1977) | https://pubmed.ncbi.nlm.nih.gov/912839/
+slip88 | Weisman, why the wall becomes thin after a heart attack (Circulation 1988) | https://pubmed.ncbi.nlm.nih.gov/2968197/
+rimway13 | Fernández-Armenta, hidden ways in the scar seen with MRI, 21 people (Circ Arrhythm Electrophysiol 2013) | https://pubmed.ncbi.nlm.nih.gov/23685537/
+vttol23 | Delasnerie, the pressure during 114 attacks of VT (PLoS One 2023) | https://pubmed.ncbi.nlm.nih.gov/37196034/
+falsean98 | Frances, 290 people with a false bulge of the left ventricle (J Am Coll Cardiol 1998) | https://pubmed.ncbi.nlm.nih.gov/9741493/
+falseneck80 | Gatewood, true or false bulge on the ultrasound, 11 people (Am J Cardiol 1980) | https://pubmed.ncbi.nlm.nih.gov/7435399/
+falsetrue06 | Cho, telling a true bulge from a false one (Cardiol Rev 2006) | https://pubmed.ncbi.nlm.nih.gov/17053370/
+oat06 | Hochman, opening a closed artery days after a heart attack, 2,166 people (N Engl J Med 2006) | https://pubmed.ncbi.nlm.nih.gov/17105759/
+stich09 | Jones, bypass with or without reshaping the ventricle, 1,000 people (N Engl J Med 2009) | https://pubmed.ncbi.nlm.nih.gov/19329820/
+augmed19 | AUGUSTUS, blood thinner with or without aspirin, 4,614 people (Circulation 2019) | https://pubmed.ncbi.nlm.nih.gov/31557056/
+bnparni19 | Myhre, BNP during treatment with sacubitril-valsartan (J Am Coll Cardiol 2019) | https://pubmed.ncbi.nlm.nih.gov/30846338/
+carvvt05 | McMurray, carvedilol and dangerous rhythms after a heart attack, 1,959 people (J Am Coll Cardiol 2005) | https://pubmed.ncbi.nlm.nih.gov/15708698/
+lvtcase25 | Elhadi, VT with a clot in the left ventricle (Br J Cardiol 2025) | https://pubmed.ncbi.nlm.nih.gov/42465130/
+cass82 | Faxon, 1,136 people with a bulge of the left ventricle (Am J Cardiol 1982) | https://pubmed.ncbi.nlm.nih.gov/6979918/
+delay10 | Nguyen, who comes late with a heart attack, 42 studies (Circ Cardiovasc Qual Outcomes 2010) | https://pubmed.ncbi.nlm.nih.gov/20123674/
+xarlab26 | Rivaroxaban tablets, US label (Janssen), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610
+cast91 | CAST, flecainide or encainide after a heart attack, 1,498 people (N Engl J Med 1991) | https://pubmed.ncbi.nlm.nih.gov/1900101/

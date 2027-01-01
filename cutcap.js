@@ -14,9 +14,9 @@
 (function () {
   if (window.CutCap) return;
   var X, T, U, MATS = {}, CAPS = [], SOL = [], PASS = [], sten = false, plane = null, on = true, ccPl, ccReal, ccSz, uOn = {value: 0};
-  var KINDS = {organ: 0, bone: 1, muscle: 2, fat: 3, hollow: 4, lob: 5, lung: 6, cart: 7, nerve: 8, brain: 9, cord: 10, myo: 11};
+  var KINDS = {organ: 0, bone: 1, muscle: 2, fat: 3, hollow: 4, lob: 5, lung: 6, cart: 7, nerve: 8, brain: 9, cord: 10, myo: 11, kidney: 12};
   var MU = ['muscle', 0x9c3f38, 0xd8b9a0], AR = ['hollow', 0xe0b0a0, 0x8a0f14], VE = ['hollow', 0x8a90c0, 0x3a1038], CA = ['cart', 0xcfd8dc, 0xaab8c0], FI = ['cart', 0xe9e4dc, 0xd3cbbe],
-    BR = ['brain', 0xd9a0a4, 0xe8c4c0], NV = ['nerve', 0xf0d890, 0xc8a860], GU = ['hollow', 0xd9938c, 0x5a2326], BL = ['hollow', 0xd8b0a0, 0xd4c58a], DU = ['hollow', 0xf2d27a, 0x8a6a20], KI = ['organ', 0x8a3a2c, 0xc98a6a], AD = ['organ', 0xd8a24a, 0x7a4a2a];
+    BR = ['brain', 0xd9a0a4, 0xe8c4c0], NV = ['nerve', 0xf0d890, 0xc8a860], GU = ['hollow', 0xd9938c, 0x5a2326], BL = ['hollow', 0xd8b0a0, 0xd4c58a], DU = ['hollow', 0xf2d27a, 0x8a6a20], KI = ['kidney', 0x9a4a38, 0x6a2220], KO = ['organ', 0x8a3a2c, 0xc98a6a], AD = ['organ', 0xd8a24a, 0x7a4a2a];
   var BY_C = {lung: ['lung', 0xd99a96, 0x6e2a2c], bone: ['bone', 0xe9dcc0, 0x8f3f34], tooth: ['bone', 0xf2ecdc, 0xd88a80], cart: CA, cartilage: CA, cart2: CA, cart_l: CA, connective: FI, lig: FI, fascia: FI, tunalb: FI, tunica: FI, fibro: FI,
     skin: ['fat', 0xe8c77a, 0xd9a58c], scrotum: ['fat', 0xe8c77a, 0xc9927a], fat: ['fat', 0xe8c77a, 0xd9c08a],
     wall: MU, floor: MU, muscle: MU, diaph: MU, icm: MU, abd: MU, acc: MU, mouthm: ['muscle', 0xa3483f, 0xd8b9a0], heart: ['muscle', 0x8a2f2a, 0x4a0f12], uterus: ['myo', 0xc47a7e, 0x7a2a34],
@@ -117,7 +117,7 @@
         '    vec3 white = ccA * (0.96 + 0.06 * ccN(sv * 12.0)), gray = ccB * (0.95 + 0.1 * ccN(sv * 8.0)); col = mix(white, gray, gm);',
         '    col = mix(col, ccB * 0.5, 1.0 - smoothstep(0.03, 0.06, length(q))); col = mix(col, ccB * 0.6, (1.0 - smoothstep(0.02, 0.05, abs(q.x))) * smoothstep(0.55, 0.65, q.y));',
         '    float pm = 1.0 - smoothstep(tk, tk + 0.03 + px, d); col = mix(col, ccS(vec3(0.95, 0.93, 0.9)), pm * 0.7); gl = 0.3; }',
-        '  else {    // the uterus: interlacing bundles of smooth muscle whose direction turns from place to place (whorls), pink and firm; long pale strands of fibrous tissue, cut arcuate vessels, the serosa',
+        '  else if (ccK < 11.5) {    // the uterus: interlacing bundles of smooth muscle whose direction turns from place to place (whorls), pink and firm; long pale strands of fibrous tissue, cut arcuate vessels, the serosa',
         '    vec2 wp = sv + 0.25 * (vec2(ccN(sv * 1.1), ccN(sv * 1.1 + 7.0)) - 0.5); float ang = ccF(sv * 0.6 + 3.0) * 9.0; vec2 dv = vec2(cos(ang), sin(ang)), pv = vec2(-dv.y, dv.x);',
         '    float fib = 0.5 + 0.5 * sin(dot(wp, pv) * 34.0 + ccN(sv * 5.0) * 5.0), fib2 = 0.5 + 0.5 * sin(dot(wp, pv) * 110.0 + ccN(sv * 9.0) * 4.0), blotch = ccF(sv * 1.7);',
         '    col = ccA * (0.8 + 0.22 * blotch) * (0.86 + 0.12 * fib * (1.0 - tiny) + 0.05 * fib2 * (1.0 - tiny)) * (0.95 + 0.1 * ccN(sv * 18.0));',
@@ -125,6 +125,21 @@
         '    col = mix(col, ccS(vec3(0.92, 0.86, 0.84)), strand * 0.35);',
         '    float vs = smoothstep(0.9, 0.93, ccN(sv * 7.0 + 11.0)); col = mix(col, ccB * 0.6, vs * 0.8);',
         '    float cp = 1.0 - smoothstep(tk, tk + 0.02 + px, d); col = mix(col, ccS(vec3(0.95, 0.9, 0.9)), cp * 0.7); gl = 0.3; }',
+        '  else {    // the kidney: capsule, a band of cortex, dark striped pyramids with columns of cortex between them, papillae, then the sinus: fat, pale calyces and cut vessels, open towards the midline (the hilum)',
+        '    vec2 c0 = ccAux.xy; float cx0 = a.x * c0.x + b.x * c0.y; vec3 M = normalize(vec3(cx0 > 0.0 ? -1.0 : 1.0, 0.0, 0.45)); vec2 mv = vec2(dot(M, a), dot(M, b)); mv /= max(length(mv), 1e-3);',
+        '    vec2 q = uv - c0; float len = length(q), along = dot(q, mv), ang = atan(q.y, q.x), hil = smoothstep(0.80, 0.93, along / max(len, 1e-3)) * smoothstep(0.1, 0.5, along) * step(0.3, length(vec2(M.x * a.x + M.z * a.z, M.x * b.x + M.z * b.z)));',
+        '    float wob = 0.1 * (ccN(sv * 2.6) - 0.5), dd = d + wob, lob = ang * 1.35 + 0.6 * ccN(vec2(ccPart.w * 9.0, ang)), w = abs(fract(lob) - 0.5) * 2.0;    // one pyramid per 45 degrees',
+        '    float cd = 0.30 * R, md2 = 0.72 * R, col0 = smoothstep(0.62, 0.74, w + 0.25 * smoothstep(cd, md2, dd));    // 1 in a column between two pyramids; the pyramids narrow towards their tips',
+        '    vec3 cort = ccA * (0.9 + 0.16 * ccF(sv * 3.0)) * (0.95 + 0.1 * ccN(sv * 26.0)), med = ccB * (0.92 + 0.14 * sin(ang * 90.0) * (1.0 - tiny)) * (0.94 + 0.12 * ccN(sv * 7.0));',
+        '    med = mix(med, ccS(vec3(0.62, 0.36, 0.33)), smoothstep(0.55, 0.95, (dd - cd) / max(md2 - cd, 0.05)) * 0.6);    // paler towards the papilla',
+        '    float pyr = smoothstep(cd - 0.05, cd + 0.05, dd) * (1.0 - col0); col = mix(cort, med, pyr);',
+        '    vec3 fw = ccW2(sv * 3.2); vec3 fat = ccS(vec3(0.93, 0.80, 0.47)) * (0.92 + 0.14 * fw.z); fat = mix(fat, ccS(vec3(0.95, 0.91, 0.82)), (1.0 - smoothstep(0.03, 0.12, fw.y - fw.x)) * 0.6);',
+        '    float cy = ccN(sv * 1.5 + 3.0); fat = mix(fat, ccS(vec3(0.93, 0.80, 0.72)), smoothstep(0.60, 0.66, cy)); fat = mix(fat, ccS(vec3(0.80, 0.66, 0.34)), smoothstep(0.70, 0.75, cy));    // calyx wall, a little urine in it',
+        '    float vv = ccN(sv * 2.2 + 21.0); fat = mix(fat, ccS(vec3(0.35, 0.06, 0.10)), smoothstep(0.76, 0.80, vv));',
+        '    float sin0 = max(smoothstep(md2 - 0.04, md2 + 0.06, dd), hil); col = mix(col, fat, sin0);',
+        '    if (ccB.b > ccB.r) { vec3 cw = ccW2(sv * 0.85), cs = ccW2(sv * 2.1 + 40.0); float e1 = cw.y - cw.x, e2 = cs.y - cs.x; vec3 f1 = mix(ccS(vec3(0.84, 0.77, 0.52)), ccS(vec3(0.42, 0.13, 0.10)), step(0.74, cw.z)), f2 = ccS(vec3(0.80, 0.70, 0.45));    // polycystic (second color bluish): packed with cysts of clear or old bloody fluid, scraps of kidney between them',
+        '      col = mix(cort * 0.85, f1, smoothstep(0.10, 0.15, e1) * (0.86 + 0.14 * smoothstep(0.15, 0.4, e1))); float gap = 1.0 - smoothstep(0.02, 0.10, e1); col = mix(col, f2, gap * smoothstep(0.16, 0.24, e2)); }',
+        '    float cp = (1.0 - smoothstep(tk, tk + 0.02 + px, d)) * (1.0 - hil); col = mix(col, ccS(vec3(0.88, 0.78, 0.74)), cp * 0.7); gl = 0.32; }',
         '  vec3 v = -rd; float s = sign(dot(n, v)); float ndv = abs(dot(n, v)); col *= 0.72 + 0.28 * ndv;    // wet tissue under the light',
         '  vec3 nb = normalize(n * s + 0.16 * (a * (ccN(sv * 21.0) - 0.5) + b * (ccN(sv * 21.0 + 9.0) - 0.5)));',
         '  vec3 hv = normalize(normalize(v + vec3(0.25, 0.6, 0.2)) + v); col += pow(max(dot(hv, nb), 0.0), 36.0) * gl * ccReal * (0.7 + 0.6 * ccN(sv * 5.0));'].join('\n');
@@ -138,11 +153,11 @@
   // (inside faces minus outside faces is 1 only where the plane runs through the solid), so overlapping parts no longer show through each other.
   var DEPTH = ['  vec2 nd = gl_FragCoord.xy / ccSz * 2.0 - 1.0; vec3 dw = vec3((nd.x + projectionMatrix[2][0]) / projectionMatrix[0][0], (nd.y + projectionMatrix[2][1]) / projectionMatrix[1][1], -1.0) * mat3(viewMatrix);',
     '  float tt = -(dot(ccPl.xyz, cameraPosition) + ccPl.w) / dot(ccPl.xyz, dw); gl_FragDepth = clamp(0.5 + 0.5 * (projectionMatrix[3][2] - projectionMatrix[2][2] * tt) / tt, 0.0, 1.0);'].join('\n');
-  var SH = null;   // the per-part uniforms every shared material reads: set just before each part is drawn (hook)
-  function hook(r, sc, ca, g, o) { setF(o && o.userData.cutcap ? o.parent : o, SH); }
+  var HL = null, SH = null;   // the per-part uniforms every shared material reads: set just before each part is drawn (hook)
+  function hook(r, sc, ca, g, o) { var m = o && o.userData.cutcap ? o.parent : o, h = m && m.userData.capHole; setF(m, SH); if (h) { HL[0].value.fromArray(h, 0); HL[1].value.fromArray(h, 3); if (h.length > 6) HL[2].value.fromArray(h, 6); else HL[2].value.set(0, 0, 0, -1); } else HL[0].value.x = 1e6; }   // capHole: a box (low corner, high corner) in which this face is left out; four more numbers n, c: only where n·point > c
   function matSolid(kind, a, b) {
-    var key = 'S' + kind + a + '.' + b; if (MATS[key]) return MATS[key]; var m = matFor(kind, a, b, false).clone(), un = matFor(kind, a, b, false).uniforms; m.uniforms = Object.assign({ccSz: ccSz}, un);
-    m.fragmentShader = 'uniform vec2 ccSz; uniform mat4 projectionMatrix;\n' + m.fragmentShader.replace('if (dot(ccPl.xyz, ccW) + ccPl.w < 0.0) discard;', 'if (dot(ccPl.xyz, ccW) + ccPl.w < 0.0) discard;\n' + DEPTH);
+    var key = 'S' + kind + a + '.' + b; if (MATS[key]) return MATS[key]; var m = matFor(kind, a, b, false).clone(), un = matFor(kind, a, b, false).uniforms; HL = HL || [{value: new T.Vector3(1e6, 0, 0)}, {value: new T.Vector3()}, {value: new T.Vector4()}]; m.uniforms = Object.assign({ccSz: ccSz, ccH0: HL[0], ccH1: HL[1], ccH2: HL[2]}, un);
+    m.fragmentShader = 'uniform vec2 ccSz; uniform mat4 projectionMatrix; uniform vec3 ccH0, ccH1; uniform vec4 ccH2;\n' + m.fragmentShader.replace('if (dot(ccPl.xyz, ccW) + ccPl.w < 0.0) discard;', 'if (dot(ccPl.xyz, ccW) + ccPl.w < 0.0) discard;\n' + DEPTH + '\n  if (ccH0.x < 1e5) { vec3 hp = cameraPosition + dw * tt; if (all(greaterThan(hp, ccH0)) && all(lessThan(hp, ccH1)) && dot(hp, ccH2.xyz) > ccH2.w) discard; }');
     m.stencilWrite = true; m.stencilFunc = T.NotEqualStencilFunc; m.stencilRef = 0; m.stencilZPass = m.stencilZFail = T.ZeroStencilOp; m.stencilFail = T.KeepStencilOp; m.onBeforeRender = hook; return MATS[key] = m;
   }
   function pass(side, op) { var m = new T.MeshBasicMaterial({colorWrite: false, depthWrite: false, depthTest: false, side: side}); m.stencilWrite = true; m.stencilFunc = T.AlwaysStencilFunc; m.stencilZPass = m.stencilZFail = op; return m; }
@@ -160,7 +175,7 @@
   function size(r) { r.getDrawingBufferSize(ccSz.value); }      // asked while the picture is being drawn: it may be smaller than the screen (real3d.js, section 14)
   function trueFace(m, k, pl) {
     var P = passes(pl), L = [P.up, P.down, matSolid(k[0], k[1], k[2]), P.zero].map(function (mt) { var c = new T.Mesh(m.geometry, mt); c.userData.cutcap = true; c.raycast = function () {}; c.matrixAutoUpdate = false; c.frustumCulled = m.frustumCulled; c.onBeforeRender = size; m.add(c); return c; });
-    if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); var b = m.geometry.boundingBox, o = {L: L, v: (b.max.x - b.min.x) * (b.max.y - b.min.y) * (b.max.z - b.min.z), on: false}; SOL.push(o);
+    if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); var b = m.geometry.boundingBox, o = {L: L, v: m.userData.capV || (b.max.x - b.min.x) * (b.max.y - b.min.y) * (b.max.z - b.min.z), on: false}; SOL.push(o);
     SOL.sort(function (p, q) { return q.v - p.v; }).forEach(function (o, i) { o.L.forEach(function (c, j) { c.renderOrder = -9000 + i * 4 + j; }); });   // big parts first, small ones over them
     return o;
   }
@@ -171,10 +186,10 @@
     m.onBeforeRender = hook; return MATS[key] = m;
   }
   function partOf(m) { var p = m.userData.part; if (p && typeof p === 'object') return p; return m.userData.p && typeof m.userData.p === 'object' ? m.userData.p : null; }   // the reproductive simulator keeps the id in .part and the part in .p
-  function classOf(m) { var p = partOf(m); return (p && (p.c || p.cat || p.k)) || ''; }
+  function classOf(m) { var p = partOf(m); var v = m.userData.ves; return (p && (p.c || p.cat || p.k)) || (v ? (v.kind === 'a' ? 'art' : v.kind === 'p' ? 'portal' : 'vein') : ''); }   // ves: a vessel of the vascular simulator
   function kindOf(m) {
     var H = window.__CUTCAP; if (H && H.kind) { var r = H.kind(m); if (r === false) return null; if (r) return r; }
-    var c = classOf(m); if (c && BY_C[c]) return BY_C[c];
+    var c = classOf(m); if (c && BY_C[c]) return BY_C[c] === KI && m.material.side === T.DoubleSide ? KO : BY_C[c];      // the layers of the kidney need its true face: on a wall seen from inside everything would look like its fatty middle
     var col = m.material.color ? m.material.color.getHex() : 0xc98b80, hsl = {}; new T.Color(col).getHSL(hsl); if (hsl.l > 0.93 || (m.material.map && hsl.l > 0.8)) col = 0xc98b80;
     var d = new T.Color(col).multiplyScalar(0.6).getHex();
     if (m.userData.lesion) return ['organ', col, d];
@@ -185,7 +200,7 @@
   // drawn solid now? (real3d.js shows a body solid that its simulator draws as thin glass)
   function solid(a) { return !(a.transparent && a.opacity < 0.3) || !!(window.Real3D && window.Real3D.solid && window.Real3D.solid(a)); }
   function eligible(m) {
-    if (!m.isMesh || m.isInstancedMesh || m.isSkinnedMesh || m.userData.cutcap || Array.isArray(m.material)) return false;
+    if (!m.isMesh || m.isInstancedMesh || m.isSkinnedMesh || m.userData.cutcap || m.userData.nocap || Array.isArray(m.material)) return false;   // nocap: the simulator paints this face itself (vascular/cutlook.js)
     var a = m.material; if (!a || a.visible === false || a.colorWrite === false || a.wireframe) return false;
     if (a.side === T.BackSide || (a.side === T.DoubleSide && !(partOf(m) && /muscle|bone|cart|skin|connective|lig|tooth/.test(classOf(m)) && !a.userData.noCap)) || a.isMeshBasicMaterial || a.isShaderMaterial || a.isMeshDepthMaterial || a.isLineBasicMaterial) return false;
     if (!solid(a)) return false;
@@ -339,7 +354,9 @@
     setInterval(function () { try { scan(); } catch (e) { console.warn('cutcap', e); } }, 220);
     return true;
   }
-  window.CutCap = {set: function (v) { on = !!v; scan(); }, scan: function () { scan(); follow(); }, count: function () { return CAPS.filter(function (c) { return c.visible; }).length; },
+  // a part whose colors have changed (ischemic, inflamed) is painted anew
+  function forget(m) { var S = m.userData._sol; if (S) { S.L.forEach(function (c) { m.remove(c); }); var i = SOL.indexOf(S); if (i >= 0) SOL.splice(i, 1); } m.userData._sol = undefined; }
+  window.CutCap = {forget: forget, look: function (c) { return BY_C[c] || null; }, set: function (v) { on = !!v; scan(); }, scan: function () { scan(); follow(); }, count: function () { return CAPS.filter(function (c) { return c.visible; }).length; },
     fields: function () { var n = 0; X.scene.traverse(function (m) { if (m.userData._fld && m.userData._fld.tex) n++; }); return n; }, field: function (m) { return m.userData._fld; }, queue: function () { return FQ.length; }};
   if (!start()) { var t = setInterval(function () { if (start()) clearInterval(t); }, 400); }
 })();

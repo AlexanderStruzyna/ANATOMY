@@ -8,10 +8,10 @@ import {Engine, EXTRA} from './rhythm.js?v=990';
 import {EKG, BY, GROUPS, LEVEL, STEPS, misread} from './ekgrhythms.js?v=990';
 import * as H3 from './ekg3d.js?v=990';
 import * as ES from './ekgstage.js?v=990';
-import * as EL from './ekglearn.js?v=990';
+import * as EL from './ekglearn.js?v=1003';
 import {story} from './ekgstory.js?v=990';
 import {clock, trace as charge} from './ekgnode.js?v=990';
-import {twelve, twelveAt} from './ekg12.js?v=990';
+import {twelve, twelveAt} from './ekg12.js?v=998';
 import {phasesOf, ODD} from './ekgphase.js?v=931';
 
 const $ = s => document.querySelector(s);

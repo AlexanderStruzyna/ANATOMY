@@ -6,7 +6,7 @@ import {phasesOf, ODD} from './ekgphase.js?v=931';
 import * as ES from './ekgstage.js?v=990';
 
 let DATA = null, SRC = {}, wait = null;
-export const load = () => wait ||= import('./ekgsteps.js?v=931').then(m => { SRC = m.SRC; return DATA = m.DATA; }).catch(e => { console.warn('EKG steps', e); wait = null; return DATA = {}; });
+export const load = () => wait ||= import('./ekgsteps.js?v=1003').then(m => { SRC = m.SRC; return DATA = m.DATA; }).catch(e => { console.warn('EKG steps', e); wait = null; return DATA = {}; });
 export const written = x => !!DATA?.[x.id];
 export const stepsOf = x => (DATA?.[x.id] || auto(x)).concat([{t:'In short', live:1, card:1, v:ES.viewOf(x)}]);
 

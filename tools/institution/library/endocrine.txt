@@ -20,7 +20,7 @@
 1|Adrenal crisis|Give hydrocortisone first and test later, and teach stress doses.|addslow acrisis periop
 2|Adrenal failure in the very sick|Recognize bleeding, infection and septic shock behind it.|adrhem waterhouse circi aps2
 1|Too much cortisol and aldosterone|Prove the hormone first, then find the source.|cushing fluticas conn liquorice
-2|Tumors that release adrenaline|Block alpha before beta, and prepare for surgery.|pheocrisis zuck cbt
+2|Tumors that release epinephrine|Block alpha before beta, and prepare for surgery.|pheocrisis zuck cbt
 3|Rare adrenal disease|Work up a chance finding, a cancer and a baby with a salt crisis.|incid acc cah ectacth nelson
 # Pituitary
 1|Pituitary tumors|Connect the hormone to the look, the vision and the treatment.|prolactinoma acro
