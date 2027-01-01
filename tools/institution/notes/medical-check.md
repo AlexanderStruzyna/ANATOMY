@@ -444,7 +444,7 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Employers and a stool: general remark on US law (reasonable accommodation), no legal source.
 - The look-alike table is general knowledge. "Above 90 on average over the day" belongs to the usual definition of an inappropriate sinus tachycardia.
 
-## heart:transplant (architect, 47, rejection two years after a heart transplant), PR 700, 2027-01-01
+## heart:transplant (architect, 47, rejection two years after a heart transplant), PR 701, 2027-01-01
 - Height 5 feet 8 inches, 168 lb and body surface 1.9 m² were chosen for this case. Liters and milliliters follow from them (2.8 × 1.9 = 5.3 L/min, 52 mL a beat at 102).
 - The ISHLT guideline of 2023 was not readable in full. Methylprednisolone 1,000 mg a day for 3 days is the usual scheme (a report of 1990 names "about 3 g per treatment"). Antithymocyte globulin when the circulation suffers or nothing improves within a day: from a JAMA review of 2026 (abstract) and a review of 2026, the exact limit is judgment.
 - Values after treatment (EF 58%, pulse 96, 128/80, cardiac index 3.2, tacrolimus 9.2, biopsy 0R after two weeks) were chosen for this case.
@@ -458,7 +458,7 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Vaccines without living viruses, no raw meat or eggs: general advice. The new guideline of 2026 allows some living vaccines in selected young patients.
 - Look-alike table, side effects, travel advice: general knowledge.
 
-## heart:antstemi (truck driver, 58, closed LAD near its beginning), PR 700, 2027-01-01
+## heart:antstemi (truck driver, 58, closed LAD near its beginning), PR 701, 2027-01-01
 - Height 180 cm and weight 111 kg come from the introduction, body surface 2.35 m² is calculated from them. The output in liters a minute is calculated with it (4.9 before, 5.9 after the stent). The simulator shows the same value since its output uses the height and weight of each patient.
 - "Usual filling pressure of the heart arteries about 70 mmHg" and "water leaves the lung vessels from about 18 mmHg on": textbook values, no source on the page.
 - Troponin T 412 ng/L after 50 minutes is early. The lesson says so, and gives no reason beyond a large injury.
