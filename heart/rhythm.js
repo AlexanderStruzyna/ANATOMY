@@ -48,7 +48,7 @@ const P_LOW = [-0.03, 0.06, 0.05], P_LEFT = [-0.06, -0.05, -0.04], P_HIGH = [0.0
 const Q_DELTA = [-0.25, -0.35, 0.65], Q_J = [0.5, -0.75, 0.25];
 const T_NORM = [0.32, -0.3, 0.17], T_INV = [-0.42, 0.4, -0.22], T_WELL = [0.25, -0.15, -0.5], T_RVS = [0.35, 0.22, -0.3];
 const T_STRAIN = [-0.3, 0.15, 0.32], T_LBBB = [-0.35, 0.12, 0.42], T_RBBB = [0.12, 0, -0.18], DIG = [-0.45, 0.32, 0.22];
-const AVR_ST = nrm([-0.7, 0.6, 0]), DEW_ST = nrm([0.25, -0.35, 0.9]), DEW_T = nrm([0.2, -0.2, 0.95]);
+const OLD_ST = nrm([-0.12, 0.05, 1]), T_OLD = [0.28, -0.3, -0.1], AVR_ST = nrm([-0.7, 0.6, 0]), DEW_ST = nrm([0.25, -0.35, 0.9]), DEW_T = nrm([0.2, -0.2, 0.95]);
 const F_AF = nrm([-0.3, -0.5, 0.8]), F_FL = nrm([0.1, 0.9, 0.45]);
 const W_RVP = nrm([0.35, 0.75, -0.6]), W_BIV = nrm([-0.6, 0.35, 0.6]), W_VT = nrm([-0.55, 0.62, 0.7]), W_PVC = nrm([0.3, -0.85, -0.55]), W_ESC = nrm([0.6, -0.25, -0.7]), W_FASC = nrm([0.3, 0.8, 0.55]);
 // ST vectors: injury current points toward the injured wall, so leads facing it show elevation and opposite leads depression
@@ -161,7 +161,7 @@ export class Engine {
     if (r === 'vt' || r === 'tdp' || r === 'pmvt') {
       if (r === 'vt' && this.nextP < this.nextBeat) { push({p:this.nextP, q:null}); this.nextP += 60 / (this.mods.pdis || 85); return; }
       const poly = r !== 'vt';
-      push({q:this.nextBeat, wide:true, stroke:poly ? 0.05 : (this.mods.pulseless ? 0 : this.mods.rvot || this.mods.fasc ? 0.72 : 0.35), tdp:poly, ax:r === 'pmvt' ? rnd(0, 6.283) : null, am:rnd(0.6, 1.3)}); this.nextBeat += rr + (poly ? rnd(-.04, .04) : 0); if (!(this.mods.pdis && r === 'vt')) this.nextP = this.nextBeat + 1; return;   // mods.pdis: P waves march on at this rate, untouched by the VT
+      push({q:this.nextBeat, wide:true, u:r === 'vt' ? (this.mods.rvot ? 'pvc' : this.mods.rvlow ? 'rvp' : this.mods.fasc ? 'fasc' : 'vt') : undefined, stroke:poly ? 0.05 : (this.mods.pulseless ? 0 : this.mods.rvot || this.mods.fasc ? 0.72 : 0.35), tdp:poly, ax:r === 'pmvt' ? rnd(0, 6.283) : null, am:rnd(0.6, 1.3)}); this.nextBeat += rr + (poly ? rnd(-.04, .04) : 0); if (!(this.mods.pdis && r === 'vt')) this.nextP = this.nextBeat + 1; return;   // mods.pdis: P waves march on at this rate, untouched by the VT
     }
     if (r === 'junc' && this.mods.pdis) {   // junctional ectopic tachycardia with the atria at their own rate (mods.pdis): P waves march through; one that lands late enough after a beat gets down and brings the next beat a little early
       if (this.nextP <= this.nextBeat) { const p = this.nextP, l = Math.max(-1e9, ...this.beats.filter(b => b.q !== null).map(b => b.q)), q = p + 0.11, cap = p - l > 0.15 && p - l < 0.175 && q < this.nextBeat - 0.015; push({p, q:cap ? q : null, pr:0.11}); if (cap) this.nextBeat = q + rr; this.nextP += 60 / this.mods.pdis + rnd(-.008, .008); }
@@ -298,8 +298,9 @@ export class Engine {
       if (m.delta) add(Q_DELTA, 0.45 * smooth(x, -0.045, 0.01) * (1 - smooth(x, 0.03, 0.065)));
       if (m.lbbb) { add(Q_LB1, amp * g(x, 0.03, 0.016)); add(Q_LB2, amp * 1.5 * g(x, 0.075, 0.03)); add(Q_LB3, amp * 0.5 * g(x, 0.115, 0.016)); }
       else {
-        add(m.lafb ? Q_SEPT_LAF : Q_SEPT, amp * g(x, 0.012 * w, 0.006 * w));
-        add(m.lafb ? Q_APEX_LAF : Q_APEX, amp * g(x, 0.03 * w, 0.009 * w));
+        // oldant: scar of an old anterior infarct (left ventricular aneurysm). No forces toward the front: QS waves in V1 to V4, with a small ST elevation and low T waves that stay
+        if (m.oldant) { add([-0.06, -0.12, -0.86], amp * g(x, 0.02, 0.011)); add([0.34, -0.66, -0.42], amp * g(x, 0.033, 0.009)); }
+        else { add(m.lafb ? Q_SEPT_LAF : Q_SEPT, amp * g(x, 0.012 * w, 0.006 * w)); add(m.lafb ? Q_APEX_LAF : Q_APEX, amp * g(x, 0.03 * w, 0.009 * w)); }
         add(m.lafb ? Q_LVF_LAF : Q_LVF, amp * lv * (m.rad ? 0.4 : 1) * g(x, 0.047 * w, 0.0105 * w));
         if (m.rad) add([-0.85, -0.6, 0.25], amp * g(x, 0.05 * w, 0.011 * w));   // rad: right axis from a loaded right ventricle (I negative, aVF positive, taller R in V1)
         add(Q_BASE, amp * (rb ? 0.4 : 1) * g(x, 0.068 * w, 0.01 * w));
@@ -314,11 +315,12 @@ export class Engine {
       // ST segment and T wave
       const tc = qt * 0.78, tw = m.peakedT ? 0.034 : 0.055, plat = smooth(x, 0.07, 0.1) * (1 - smooth(x, tc + 0.02, tc + 0.12));
       let tv = T_NORM;
-      if (m.lbbb) tv = T_LBBB; else if (m.lvh) tv = T_STRAIN; else if (m.invT) tv = T_INV; else if (m.invTV) tv = T_WELL; else if (m.s1q3t3) tv = T_RVS;
-      let ta = (m.peakedT ? 2.6 : 1) * (m.dig ? 0.45 : 1);
+      if (m.oldant) tv = T_OLD; else if (m.lbbb) tv = T_LBBB; else if (m.lvh) tv = T_STRAIN; else if (m.invT) tv = T_INV; else if (m.invTV) tv = T_WELL; else if (m.s1q3t3) tv = T_RVS;
+      let ta = (m.peakedT ? 2.6 : m.oldant ? 0.4 : 1) * (m.dig ? 0.45 : 1);
       if (rb) add(T_RBBB, plat * 0.6 + g(x, tc, tw));
       if (m.lvh || m.lbbb) add(tv, 0.45 * plat);                 // strain / secondary ST depression in the leads with tall R waves
-      if (st) { add(st.v, st.m * plat); add(st.v, st.m * 0.5 * g(x, tc, tw)); }   // injury current points at the injured wall
+      if (m.oldant) { add(OLD_ST, 0.15 * plat); add(OLD_ST, 0.05 * g(x, tc, tw)); }
+      else if (st) { add(st.v, st.m * plat); add(st.v, st.m * 0.5 * g(x, tc, tw)); }   // injury current points at the injured wall
       if (m.dig) add(DIG, 0.16 * Math.pow(Math.sin(Math.PI * Math.max(0, Math.min(1, (x - 0.07) / (tc - 0.02)))), 0.7));
       add(tv, ta * g(x, tc, tw));
       if (m.uWave) add(T_NORM, 0.25 * g(x, tc + 0.16, 0.04));
