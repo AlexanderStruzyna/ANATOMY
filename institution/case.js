@@ -13,7 +13,7 @@
   const own = Object.hasOwn(window.SCHOOL_CASES, LESSON) ? window.SCHOOL_CASES[LESSON] : null, book = !own && window.CASE_LESSONS, page0 = book && Object.hasOwn(book, ASKED.get('guide') || '') ? book[ASKED.get('guide')] : null;
   const SKILL = own?.skill ? own : page0 ? { ...page0, skill: true, written: true, on: ASKED.get('guide'), name: 'Guided lesson' } : null;   // a skill lesson: written pages on one case of a simulator (skills.js), or a case with pages of its own (lessons/<simulator>/<case>.json)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=1101', 'know.js?v=1103', 'live.js?v=1090', 'eye.js?v=18', 'drive.js?v=806', 'guide.js?v=812', ...(SKILL ? ['hands.js?v=906', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=1101', 'know.js?v=1103', 'live.js?v=1090', 'eye.js?v=1112', 'drive.js?v=1112', 'guide.js?v=812', ...(SKILL ? ['hands.js?v=906', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {
@@ -104,6 +104,7 @@
       const far = o.sim && (o.sim !== GUIDE[1] || !o.x && o.home && o.home !== GUIDE[2]) ? o.sim + ':' + (o.home || '') : '';   // another case of the same simulator needs a frame of its own as well
       for (const [k, r] of Object.entries(rooms)) if (k !== far) { r.f.classList.remove('on'); if (small) { r.f.remove(); delete rooms[k]; } }   // a phone has room for one more simulator, not for two
       clearTimeout(capT); $('#cap').hidden = true; $('#cap').className = ''; $('#wait').hidden = true; if (o.s) return closeup(o);
+      frame.contentDocument?.documentElement.classList.toggle('g-ask', C.steps[at]?.kind !== 'step');   // under a question the model keeps its captions to itself
       close?.f.classList.remove('on'); if (far) return room(o); if (o.x) return G.live(o); draw(o); const t = o.m === 'pic' ? '' : G.say(); if (t) { $('#cap').textContent = t; $('#cap').hidden = false; } if (o.m !== '3d') words(o, G.words, t); return;
     }
     const g = o.sim && o.sim !== KIND ? guest(o) : null;
@@ -113,7 +114,13 @@
   }
   // a new picture fades in, so the model is never seen jumping from one view to the next
   let fading = 0;
-  const put = o => { const same = now === o; now = o; if (!draw) return; if (same) return paint(o); clearTimeout(fading); $('#screen').classList.add('fade');
+  // from one 3D view of the patient to the next: the last picture stays and melts into the new one, without a dark moment between them
+  const plain = o => o && o.m === '3d' && !o.s && !o.x && !o.sim;
+  async function swap(o) {
+    const c = await G.snap(); if (now !== o) return; $('#screen .still')?.remove(); if (c) { c.className = 'still'; $('#screen').append(c); }
+    paint(o); await G.drawn(); if (c) { c.classList.add('melt'); setTimeout(() => c.remove(), 480); }
+  }
+  const put = o => { const same = now === o, was = now; now = o; if (!draw) return; if (same) return paint(o); if (G?.snap && plain(o) && plain(was) && !$('#screen').classList.contains('fade')) return swap(o); $('#screen .still')?.remove(); clearTimeout(fading); $('#screen').classList.add('fade');
     fading = setTimeout(() => { if (!now) return; paint(now); setTimeout(() => $('#screen').classList.remove('fade'), 260); }, 240); };
   let pick = null;   // opens a picture of this page by its molecule
   // "What you see in the picture" explains the picture that is on the screen: it changes with the buttons above the picture, and it leads to the next one of this page
