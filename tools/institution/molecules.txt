@@ -893,3 +893,6 @@ see: Estrogen lies down in this violet protein inside the cell, and a small arm 
 
 = sglt2-3~heartkid | The pump is plugged | Empagliflozin sits in the pump that carries sugar back from the urine into the blood.
 see: The filters of the kidney let sugar through, and this green protein in the next part of the tube carries it back into the blood, always together with sodium. In the picture <b>empagliflozin</b> sits in the middle of it, and the pump stands still. Sugar and sodium stay in the tube and leave with the urine. The tube feels the sodium passing by and tells the filter to work under less pressure, and this is what protects worn kidneys. The heart has a little less fluid to move.
+
+= hkatp-3~ulcer | The acid pump is plugged | An acid blocker sits in the pump that makes stomach acid (vonoprazan shown).
+see: This is the pump that pushes acid into the stomach. In the picture <b>vonoprazan</b>, a newer acid blocker, sits in its channel, and the pump stands still. <b>Pantoprazole</b> plugs the same pump, and it holds on so firmly that the cell has to build new pumps before it can make acid again. Until then the ulcer has time to keep its plug and to grow a new floor.

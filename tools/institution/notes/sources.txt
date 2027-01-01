@@ -1715,3 +1715,34 @@ finelab26 | Finerenone tablets (Kerendia), US label, 2026 | https://dailymed.nlm
 adafeet26 | American Diabetes Association, nerves and feet, 2026 | https://pubmed.ncbi.nlm.nih.gov/41358886/
 diad09 | DIAD, a heart test without complaints, 1,123 people with diabetes (JAMA 2009) | https://pubmed.ncbi.nlm.nih.gov/19366774/
 screen26 | Heart tests without complaints in diabetes, 5 studies, 3,315 people (2026) | https://pubmed.ncbi.nlm.nih.gov/42831381/
+whichbleed12 | Srygley, signs of a bleeding stomach, 18 studies (JAMA 2012) | https://pubmed.ncbi.nlm.nih.gov/22416103/
+blackstool26 | MedlinePlus, black or tarry stools | https://medlineplus.gov/ency/article/003130.htm
+bunratio26 | BUN and creatinine in bleeding, 17 studies (2026) | https://pubmed.ncbi.nlm.nih.gov/41555211/
+hranemia03 | Weiskopf, thin blood and the pulse, 95 volunteers (Transfusion 2003) | https://pubmed.ncbi.nlm.nih.gov/12559019/
+bloodloss99 | McGee, finding blood loss at the bedside, a review (JAMA 1999) | https://pubmed.ncbi.nlm.nih.gov/10086438/
+ulcernsaid06 | Lanas, pain tablets and bleeding ulcers, 2,777 patients (Gut 2006) | https://pubmed.ncbi.nlm.nih.gov/16687434/
+naproxlab26 | Naproxen sodium 220 mg, US drugstore label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1f5b5c55-44df-4872-8c74-b8a812efc32a
+heartoxy26 | Physiology, coronary circulation (StatPearls 2026) | https://pubmed.ncbi.nlm.nih.gov/29494020/
+secclass25 | A new look at 100 people with type 2 heart attacks (2025) | https://pubmed.ncbi.nlm.nih.gov/39824208/
+noantiplt26 | Gard, platelet medicines after a type 2 heart attack (Open Heart 2026) | https://pubmed.ncbi.nlm.nih.gov/43149260/
+haltit21 | HALT-IT, tranexamic acid in gut bleeding, 12,009 people (2021) | https://pubmed.ncbi.nlm.nih.gov/34663491/
+sevennine13 | Villanueva, blood below 7 or below 9, 921 people (N Engl J Med 2013) | https://pubmed.ncbi.nlm.nih.gov/23281973/
+bloodaabb25 | Blood in a heart attack, AABB guideline (Ann Intern Med 2025) | https://pubmed.ncbi.nlm.nih.gov/40825204/
+taco18 | Too much volume after transfusion, 20,845 patients (Crit Care Med 2018) | https://pubmed.ncbi.nlm.nih.gov/29300236/
+ugibacg21 | 2021 ACG guideline on upper gut and ulcer bleeding | https://pubmed.ncbi.nlm.nih.gov/33929377/
+scopesix20 | Lau, a camera within 6 or 24 hours, 516 people (N Engl J Med 2020) | https://pubmed.ncbi.nlm.nih.gov/32242355/
+scopemi12 | Endoscopy after a heart attack, a review (Cardiol J 2012) | https://pubmed.ncbi.nlm.nih.gov/23042306/
+acidclot78 | Green, acid and blood clotting (Gastroenterology 1978) | https://pubmed.ncbi.nlm.nih.gov/21830/
+ppicogent10 | COGENT, omeprazole with two platelet medicines (N Engl J Med 2010) | https://pubmed.ncbi.nlm.nih.gov/20925534/
+aspcont10 | Sung, aspirin after a bleeding ulcer, 156 people (Ann Intern Med 2010) | https://pubmed.ncbi.nlm.nih.gov/19949136/
+aspgi22 | 2022 ACG and CAG guideline, blood thinners in gut bleeding | https://pubmed.ncbi.nlm.nih.gov/35297395/
+clopiasp05 | Chan, clopidogrel or aspirin with esomeprazole (N Engl J Med 2005) | https://pubmed.ncbi.nlm.nih.gov/15659723/
+aspstop13 | Derogar, stopping aspirin after a bleeding ulcer, 118 people (2013) | https://pubmed.ncbi.nlm.nih.gov/22975385/
+naproxasp18 | Gurbel, naproxen weakens aspirin (J Thromb Thrombolysis 2018) | https://pubmed.ncbi.nlm.nih.gov/29198079/
+kneeacr20 | 2019 ACR guideline on osteoarthritis of hand, hip and knee | https://pubmed.ncbi.nlm.nih.gov/31908163/
+hpheat22 | HEAT, curing H. pylori in aspirin users, 5,352 people (Lancet 2022) | https://pubmed.ncbi.nlm.nih.gov/36335970/
+hptest26 | MedlinePlus, tests for H. pylori | https://medlineplus.gov/ency/article/007501.htm
+hpacg24 | 2024 ACG guideline on H. pylori treatment | https://pubmed.ncbi.nlm.nih.gov/39626064/
+ironold24 | Iron after bleeding in older people, 59 people (Age Ageing 2024) | https://pubmed.ncbi.nlm.nih.gov/38706390/
+ironpill14 | Bager, iron by mouth or vein after bleeding, 97 people (2014) | https://pubmed.ncbi.nlm.nih.gov/24251969/
+typetwo18 | Chapman, five years after a type 2 heart attack (Circulation 2018) | https://pubmed.ncbi.nlm.nih.gov/29150426/

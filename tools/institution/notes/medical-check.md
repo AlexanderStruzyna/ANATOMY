@@ -667,3 +667,21 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Free heels, own closed shoes, looking at the feet after each walk: usual practice.
 - The plan for the family (juice, 15 minutes, 911) is our own wording.
 - The look-alike table is general knowledge.
+
+## heart:type2mi (retired accountant, 76, secondary heart attack from a bleeding duodenal ulcer), PR 721, 2027-01-01
+- Height 175 cm and weight 78 kg were chosen (the story had none). BMI 25.5, body surface 1.95 m². The outputs are calculated with it: 6.2 L/min before, 5.7 after the blood.
+- "Secondary heart attack" is the new name of August 2026 for type 2. The wording of the fifth definition was read in search results of the societies, not in the full document.
+- The simulator does not give the hemoglobin after the blood. "About 9.8 after three bags" assumes that one bag raises it by 1 g/dL. In MINT it was 0.7 to 0.9 g/dL for each extra bag.
+- Three bags: our choice. The simulator and the guideline of 2025 give a target and no number of bags.
+- The rule "pulse = 116 − 4 × hemoglobin" comes from healthy volunteers at rest. For a man of 76 with narrow arteries it is a rough guide, and the text says so.
+- Blood below 10 g/dL as long as his heart complains: the 2025 AABB guideline calls it a conditional suggestion with low certainty. The 2021 ACG guideline names 7 for upper gut bleeding. Both are shown, and the choice for this man is our judgment.
+- Aspirin is given again on the day of the clip (guideline of 2022). The text does not stop it before the endoscopy and does not say that it must be given on arrival.
+- "One bag takes about two hours in a stable patient", "stay for the first 15 minutes", "two people check the name": usual practice, without a source.
+- Erythromycin and the QT interval: general knowledge.
+- The pause between two beats and the blood flow in the left ventricle, the pressure sum 56 − 6: general physiology.
+- Diclofenac gel in a man with a fresh ulcer: strongly advised for knees by the 2019 guideline, but the label warns as for tablets. The text sends him to his team first.
+- H. pylori: which antibiotics are not named. The 14 days and bismuth come from the 2024 guideline.
+- "Two weeks without the acid blocker" before a new test: MedlinePlus. In a man with aspirin this pause has a risk, so the text says "if his team allows this pause".
+- Five-year numbers (62.5 and 36.7 of 100) come from one Scottish center, with patients from before the new names.
+- The plan for home (when to call 911) is our own wording.
+- The look-alike table is general knowledge.
