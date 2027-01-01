@@ -13215,4 +13215,374 @@ S.push({id: 'ridgewall', sim: 'heart', lv: 'Organ', title: 'The ridged wall: the
   }
 });
 
+S.push({id: 'emptyfist', sim: 'heart', lv: 'Organ', title: 'The empty fist: a blockage made by the beat itself',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /dynamic (LVOT|outflow)|SAM|septic shock.*obstruct|epinephrine.*worse|cholangitis|vasopressin|esmolol/i,
+  src: [['One in five patients in septic shock has this blockage on echo, and it goes with an empty ventricle (Critical Care 2015)', P('26082197')],
+    ['The movement starts at a low speed: the stream pushes the leaflet, it does not suck it (JACC 2000)', P('11028493')],
+    ['Norepinephrine first in septic shock: the 2021 international guideline', P('34599691')],
+    ['Drain the blocked bile duct: the Tokyo Guidelines 2018 bundles', P('29090868')],
+  ],
+  steps: [{t: 'Years of pressure', d: '<b>What you see:</b> her heart before any of this began. Forty years of high blood pressure have made the walls evenly thick, and at the base, just under the aortic valve, the <b>septum</b> bulges into the way out. The room inside is small for her size. She has never had a symptom from it.<br><b>Why it matters:</b> this is the ground the whole thing is built on, and it is common in women in their seventies. The bulge does nothing at all until something makes the ventricle small and fierce.<br><b>Numbers:</b> the septum at the base is thicker than the rest of the wall; the chamber holds less than it should.'},
+    {t: 'Slack and leaking', d: '<b>What you see:</b> what sepsis does to her blood vessels. A blocked, infected bile duct has filled her blood with the signals of infection. The small arteries let go and open wide, the capillaries leak fluid out into the tissues, and the veins, which normally hold most of the blood and hand it back, go slack and keep it.<br><b>Why it matters:</b> her pressure is low for three separate reasons at once, and only one of them is the heart. Filling the veins is what the first litre of fluid is for.<br><b>Numbers:</b> on arrival 72/44, pulse 132, central venous pressure 4 mmHg.'},
+    {t: 'An almost empty fist', d: '<b>What you see:</b> the ventricle with little coming back into it. It fills badly, so at the end of each squeeze the walls come close to touching. The thick septum and the front <b>mitral leaflet</b>, which sit on opposite sides of the way out, are now only a few millimetres apart.<br><b>Why it matters:</b> an empty ventricle is the setting for everything that follows. The same heart, filled, has no blockage at all.<br><b>Numbers:</b> wedge pressure 17 mmHg but the ventricle still small; 21 mL leaves with each beat.'},
+    {t: 'One step up on the epinephrine', d: '<b>What you see:</b> the drug reaching the <b>beta-1</b> receptors on the muscle cells. Calcium floods in, the walls squeeze harder and faster, and the chamber empties further and sooner. Everything the drug does is exactly what it is supposed to do.<br><b>Why it matters:</b> in almost every other shock this helps. Here it is the last thing the heart needs, and the team watching the monitor sees the pressure go the wrong way each time the rate goes up.<br><b>Numbers:</b> the rate climbs to 132 and the pressure falls.'},
+    {t: 'The gate swings shut', d: '<b>What you see:</b> the middle of a beat. Blood leaves fast through the narrow gap, and that stream catches the front mitral leaflet and <b>pushes</b> it across against the septum. The way out is blocked from the middle of the beat onwards, and because the leaflet has left its partner, blood also goes backwards into the collecting chamber.<br><b>Why it matters:</b> the old teaching was that the fast stream sucks the leaflet in. It does not: the movement starts at a low speed, too low for suction, and what moves the leaflet is the push of the stream on its wide surface.<br><b>Numbers:</b> gap 84 mmHg, pulse 132, 72/44, 21 mL a beat, output 2.8 L/min, CVP 4, wedge 17.'},
+    {t: 'A dagger, not a dome', d: '<b>What you see:</b> the Doppler trace from the way out, beside the trace of a genuinely narrow aortic valve. Hers peaks <b>late</b> and comes to a point, like a dagger, because the blockage is not there at the start of the beat and builds as the chamber empties. A narrow valve gives a round dome: the obstruction is fixed and there from the first moment.<br><b>Why it matters:</b> one look at the shape of the trace tells you whether to give fluid and slow the heart, or to do the opposite.<br><b>Numbers:</b> the peak is in the last third of the beat.'},
+    {t: 'Epinephrine off, a litre in', d: '<b>What you see:</b> the drug stopped and 1,000 mL of fluid running in. The ventricle fills, the walls move apart, and the gap between the septum and the leaflet widens. The leaflet is still caught at the end of each beat, but much less.<br><b>Why it matters:</b> this is the first move and it costs nothing. A ventricle that is given something to hold stops squeezing itself shut.<br><b>Numbers:</b> pulse 114, 90/54, 33 mL a beat, output 3.8 L/min, gap down to 40 mmHg.'},
+    {t: 'Tighter arteries, no push on the heart', d: '<b>What you see:</b> <b>vasopressin</b> working on V1 receptors and <b>phenylephrine</b> on alpha-1, both on the vessel wall and neither on the heart muscle. The arteries tighten, so the pressure in the aorta rises, and that higher pressure on the far side of the way out holds it open from the outside.<br><b>Why it matters:</b> norepinephrine remains the first drug for septic shock in general. Here, where the heart is already squeezing too hard, a pressor that adds nothing to the squeeze is the right tool.<br><b>Numbers:</b> pulse 102, 108/66, 42 mL a beat, gap about 30 mmHg.'},
+    {t: 'Slower, and gentler', d: '<b>What you see:</b> a small dose of <b>esmolol</b> once she is filled. Each beat takes longer, so the ventricle has more time to fill, and each squeeze is gentler, so the stream that catches the leaflet is weaker. The leaflet stays with its partner and the way out is clear.<br><b>Why it matters:</b> a beta blocker in septic shock sounds wrong, which is why the echo has to be repeated after every change. It is given only once the ventricle is full, and it is short-acting, so it can be stopped within minutes.<br><b>Numbers:</b> pulse 84, 116/66, 56 mL a beat, output 4.7 L/min, gap about 10 mmHg.'},
+    {t: 'And the cause, at last', d: '<b>What you see:</b> where all of it started. An endoscope is passed to the opening of the bile duct, a stent is placed through the blockage, and the infected bile under pressure drains away. Over the next day the signals of infection fall and her own arteries tighten again, so the pressors come down.<br><b>Why it matters:</b> none of the heart treatment fixes anything. The source has to be drained, and in a blocked infected bile duct that is urgent, within hours, not the next morning.<br><b>Numbers:</b> antibiotics and drainage together; the pressure she needs from drugs falls as the drainage works.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); },
+      ease = u => { const x = cl(u); return x * x * (3 - 2 * x); };
+    G.bg('#141119', '#050407');
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff', vi = '#c9a1e8',
+      MUS = '#a8303d', SCAR = '#e3d7c4', VLV = '#f2e4cc';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,10,18,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = fs || 12,
+      bw = t.length * f * (G.clean ? .76 : .56) + 14, bh = f * (G.clean ? 1.5 : 1.25) + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,8,16,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const arw = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(a) * h * .6, y2 - Math.sin(a) * h * .6); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(a - .42) * h, y2 - Math.sin(a - .42) * h);
+      c.lineTo(x2 - Math.cos(a + .42) * h, y2 - Math.sin(a + .42) * h); c.closePath(); c.fill(); };
+    const caliper = (x1, y1, x2, y2, txt, col, side) => { const a = Math.atan2(y2 - y1, x2 - x1);
+      c.strokeStyle = col; c.lineWidth = 2; c.setLineDash([5, 4]);
+      c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.setLineDash([]);
+      [[x1, y1], [x2, y2]].forEach(([px, py]) => { c.beginPath();
+        c.moveTo(px - Math.sin(a) * 7, py + Math.cos(a) * 7); c.lineTo(px + Math.sin(a) * 7, py - Math.cos(a) * 7); c.stroke(); });
+      tagt((x1 + x2) / 2 + (side === 'left' ? -12 : 12), (y1 + y2) / 2 + 5, txt, col, side === 'left' ? 'right' : 'left', 12); };
+
+    const hr = [76, 132, 132, 132, 132, 132, 114, 102, 84, 84][n], per = 60 / hr, ph = (G.t - D.at) % per,
+      sysT = Math.min(.28, per * .42), inSys = ph < sysT, sq = inSys ? Math.sin(cl(ph / sysT) * Math.PI) : 0;
+    // ---- the left heart cut the long way: apex down, way out at the top left ----
+    const lax = (cx, cy, s, o) => {
+      const k = s * 2.35, ef = o.ef ?? .72, fill = o.fill ?? 1, sam = o.sam || 0,
+        sept = (o.sept ?? 24) * k, free = (o.free ?? 11) * k,
+        yB = cy - 40 * k, yA = cy + 52 * k, WB = 21 * k * fill * (1 - .3 * sq * ef),
+        Y = u => lp(yB, yA, u), X = u => cx + 3 * k * u,
+        W = u => WB * Math.pow(Math.max(0, 1 - Math.pow(u, 2.6)), .46), bump = u => Math.exp(-Math.pow((u - .2) / .17, 2)),
+        SB = (o.athl ? sept : sept * .58) * k / k,                         // the septum away from the bulge
+        BU = u => o.athl ? 0 : sept * .42 * bump(u),                       // the bulge pushes INTO the room
+        TS = u => SB * (1 - .2 * u) * (1 + .18 * sq) + BU(u),
+        TF = u => free * (1 - .08 * u) * (1 + .18 * sq),
+        CL = u => X(u) - W(u) + BU(u), CR = u => X(u) + W(u),
+        OL = u => X(u) - W(u) - SB * (1 - .2 * u) * (1 + .18 * sq), OR = u => CR(u) + TF(u);
+      const N = 26, AOL = CL(0), AOR = CL(0) + (o.athl ? 20 * k : 17 * k), CR0 = CR(0);
+      // the aorta, leaving up and a little to the left
+      const AL = 54 * k, ap = (u, side) => [lp(AOL, AOR, side) - .12 * AL * u + (side ? 3.2 : -3.2) * k * Math.sin(u * 3.1) * .9, yB - AL * u];
+      c.fillStyle = '#a6434d'; c.beginPath(); c.moveTo(...ap(0, 0));
+      for (let i = 1; i <= 10; i++) c.lineTo(...ap(i / 10, 0));
+      for (let i = 10; i >= 0; i--) c.lineTo(...ap(i / 10, 1)); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(250,190,180,.25)'; c.lineWidth = 1.4; c.stroke();
+      c.fillStyle = '#3f0a11'; c.beginPath(); c.moveTo(...ap(.05, .2));
+      for (let i = 1; i <= 10; i++) c.lineTo(...ap(.05 + i / 10.4, .2));
+      for (let i = 10; i >= 0; i--) c.lineTo(...ap(.05 + i / 10.4, .8)); c.closePath(); c.fill();
+      // the collecting chamber above the valve
+      const LAC = (AOR + CR0) / 2 + 4 * k, LAW = (CR0 - AOR) / 2 + 10 * k, LAH = 34 * k;
+      c.beginPath();
+      c.moveTo(AOR, yB); c.bezierCurveTo(LAC - LAW, yB - LAH * .35, LAC - LAW * .85, yB - LAH, LAC, yB - LAH);
+      c.bezierCurveTo(LAC + LAW * .85, yB - LAH, LAC + LAW, yB - LAH * .35, CR0 + 7 * k, yB); c.closePath();
+      c.strokeStyle = '#a8424c'; c.lineWidth = 3.4 * k * .5; c.stroke();
+      const lg = c.createRadialGradient(LAC, yB - LAH * .5, 2, LAC, yB - LAH * .4, LAW * 1.3);
+      lg.addColorStop(0, '#6d1822'); lg.addColorStop(1, '#3a0a10'); c.fillStyle = lg; c.fill();
+      for (let i = 0; i < 5; i++) G.dot(LAC + (hs(i) - .5) * LAW, yB - LAH * (.25 + .5 * hs(i + 4)), 2.6 * k * .5, 'rgba(222,80,78,.5)');
+      // the muscle
+      c.beginPath(); c.moveTo(OL(0), yB);
+      for (let i = 1; i <= N; i++) c.lineTo(OL(i / N), Y(i / N));
+      c.quadraticCurveTo(X(1), yA + 16 * k, OR(1), yA);
+      for (let i = N; i >= 0; i--) c.lineTo(OR(i / N), Y(i / N));
+      c.closePath();
+      const mg = c.createLinearGradient(cx - 50 * k, 0, cx + 44 * k, 0);
+      mg.addColorStop(0, '#9c2a36'); mg.addColorStop(.45, '#b6414b'); mg.addColorStop(1, '#7c1f29');
+      c.fillStyle = mg; c.fill();
+      c.save(); c.clip();
+      for (let i = 0; i < 44; i++) { const u = hs(i), si = hs(i + 7) < .5,
+        px = si ? lp(OL(u), CL(u), hs(i + 13)) : lp(CR(u), OR(u), hs(i + 13)), py = Y(u),
+        a = (hs(i + 3) - .5) * (o.athl ? .4 : 2.4), L = 4.5 * k;
+        c.strokeStyle = 'rgba(70,14,22,.38)'; c.lineWidth = 1.2 * k;
+        c.beginPath(); c.moveTo(px - Math.cos(a) * L, py - Math.sin(a) * L); c.lineTo(px + Math.cos(a) * L, py + Math.sin(a) * L); c.stroke(); }
+      if (o.scar) for (let i = 0; i < 14; i++) { const u = .08 + hs(i + 21) * .72, px = lp(OL(u), CL(u), .2 + .6 * hs(i + 5)), py = Y(u);
+        c.fillStyle = G.rgba(SCAR, .45); c.beginPath(); c.ellipse(px, py, 2.6 * k, 1.7 * k, hs(i) * 3, 0, T); c.fill(); }
+      c.restore();
+      c.strokeStyle = 'rgba(250,190,180,.25)'; c.lineWidth = 1.6; c.stroke();
+      // the room inside
+      c.beginPath(); c.moveTo(CL(0), yB);
+      for (let i = 1; i <= N; i++) c.lineTo(CL(i / N), Y(i / N));
+      for (let i = N; i >= 0; i--) c.lineTo(CR(i / N), Y(i / N));
+      c.closePath(); const cg = c.createRadialGradient(cx, cy - 10 * k, 3, cx, cy, 60 * k);
+      cg.addColorStop(0, '#5c0f18'); cg.addColorStop(1, '#23040a'); c.fillStyle = cg; c.fill();
+      c.strokeStyle = 'rgba(255,214,200,.55)'; c.lineWidth = 1.1 * k; c.stroke();
+      // the valves
+      const op = cl(inSys ? 1 - ph / .06 : (ph - sysT) / .06), samN = sam * (inSys ? ease(cl((ph / sysT - .12) / .3)) : 0),
+        SCx = CL(.2) + 3 * k, SCy = Y(.2), coap = [(AOR + CR0) / 2, yB + 17 * k],
+        AT = inSys ? [lp(coap[0], SCx, samN), lp(coap[1], SCy, samN)] : [AOR + 11 * k, yB + 22 * k],
+        PT = inSys ? [coap[0] + 1.5 * k, coap[1]] : [CR0 - 10 * k, yB + 19 * k];
+      const leaf = (hx, hy, tx, ty, wid) => { const a = Math.atan2(ty - hy, tx - hx);
+        c.fillStyle = VLV; c.beginPath(); c.moveTo(hx - Math.sin(a) * wid, hy + Math.cos(a) * wid);
+        c.quadraticCurveTo(lp(hx, tx, .5) - Math.sin(a) * wid * 1.5, lp(hy, ty, .5) + Math.cos(a) * wid * 1.5, tx, ty);
+        c.quadraticCurveTo(lp(hx, tx, .5) + Math.sin(a) * wid * .6, lp(hy, ty, .5) - Math.cos(a) * wid * .6, hx + Math.sin(a) * wid, hy - Math.cos(a) * wid);
+        c.closePath(); c.fill(); c.strokeStyle = 'rgba(120,92,64,.6)'; c.lineWidth = 1.2; c.stroke(); };
+      leaf(AOR, yB, AT[0], AT[1], 2.4 * k); leaf(CR0, yB, PT[0], PT[1], 2 * k);
+      c.strokeStyle = 'rgba(240,226,200,.35)'; c.lineWidth = .55 * k;                              // the cords
+      [AT, PT].forEach(tp => { c.beginPath(); c.moveTo(tp[0], tp[1]); c.lineTo(X(.52), Y(.52)); c.stroke(); });
+      [[0, -1], [1, 1]].forEach(([side, sg]) => { const base = [lp(AOL, AOR, side), yB], tip = ap(op > .5 ? .3 : .1, side);
+        c.strokeStyle = VLV; c.lineWidth = 2.2 * k; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(base[0], base[1]); c.lineTo(tip[0] + (op > .5 ? sg * 3 * k : -sg * 5 * k), tip[1]); c.stroke(); });
+      // the stream
+      if (inSys) { const nn = Math.round(15 - 9 * samN);
+        G.flow(nn, 3, u => { const q = G.along([[X(.8), Y(.8)], [X(.5), Y(.5)], [lp(CL(.24), AT[0], .5), Y(.24)],
+          [lp(AOL, AOR, .45), yB - 3 * k], ap(.5, .45), ap(1, .45)], u);
+          return [q[0] + Math.sin(u * 19) * 1.6 * k, q[1]]; }, .9, (x, y, i) => G.rbc(x, y, 3 * k, i, '#e8302e'));
+        if (samN > .3) G.flow(8, 5, u => [lp(AT[0], LAC, u), lp(AT[1], yB - LAH * .5, u) + Math.sin(u * 12) * 2.6 * k], 1,
+          (x, y, i) => G.rbc(x, y, 2.6 * k, i, '#ff8a4a'));
+        if (samN > .4) { c.strokeStyle = G.rgba(rd, .5 + .3 * Math.sin(G.t * 6)); c.lineWidth = 2.4; c.setLineDash([5, 4]);
+          c.beginPath(); c.arc(lp(CL(.2), AT[0], .5), Y(.19), 13 * k, 0, T); c.stroke(); c.setLineDash([]); } }
+      return {cx, cy, s, k, yB, yA, sepx: lp(OL(.2), CL(.2), .5), sepy: Y(.2), SCx, SCy, AT, CL, CR, OL, OR, Y, X,
+        aort: ap(.8, .5), LAC, LAH, apex: [X(1), yA + 9 * k], mid: [X(.5), Y(.5)]}; };
+
+    // ---- the vessels in sepsis: wide, leaking, slack ---------------------------
+    const vessels = (x, y, w, h) => {
+      c.save(); c.beginPath(); c.roundRect(x, y, w, h, 10); c.clip();
+      c.fillStyle = '#1b1018'; c.fillRect(x, y, w, h);
+      const ay = y + h * .22, cyy = y + h * .52, vy = y + h * .84, open = ease(cl((since - .6) / 2.4));
+      c.strokeStyle = '#b4535c'; c.lineWidth = 10 + 16 * open; c.lineCap = 'round';          // a small artery, opening
+      c.beginPath(); c.moveTo(x + 14, ay); c.lineTo(x + w - 14, ay); c.stroke();
+      c.strokeStyle = '#63121a'; c.lineWidth = 4 + 14 * open; c.stroke();
+      for (let i = 0; i < 6; i++) { const u = (G.t * .3 + i / 6) % 1; G.rbc(x + 14 + u * (w - 28), ay, 6, i, '#e8302e'); }
+      tagt(x + w / 2, ay - 22 - 8 * open, G.clean ? 'arteries wide open' : 'the small arteries let go', rd, 'center', 12);
+      c.strokeStyle = '#9b4c54'; c.lineWidth = 9; c.beginPath();                              // a capillary that leaks
+      c.moveTo(x + 14, cyy); c.lineTo(x + w - 14, cyy); c.stroke();
+      c.strokeStyle = '#4a0f16'; c.lineWidth = 4.4; c.stroke();
+      for (let i = 0; i < 9; i++) { const u = hs(i), dy = ((G.t * .5 + hs(i + 3)) % 1) * 22 * open;
+        G.dot(x + 20 + u * (w - 40), cyy + (i % 2 ? 1 : -1) * (6 + dy), 3.4, G.rgba('#ffd9a0', .8 * open * (1 - dy / 26))); }
+      tagt(x + w / 2, cyy + 42, G.clean ? 'capillaries leak' : 'the capillaries leak fluid out', am, 'center', 12);
+      c.strokeStyle = '#4a6fa8'; c.lineWidth = 14 + 20 * open; c.beginPath();                 // a vein, slack
+      c.moveTo(x + 14, vy); c.lineTo(x + w - 14, vy); c.stroke();
+      c.strokeStyle = '#16304a'; c.lineWidth = 7 + 17 * open; c.stroke();
+      for (let i = 0; i < 7; i++) { const u = ((G.t * .08 * (1 - open * .8) + i / 7) % 1);
+        G.rbc(x + 16 + u * (w - 32), vy + (hs(i) - .5) * (8 + 8 * open), 6, i + 5, '#7a2f3a'); }
+      tagt(x + w / 2, vy + 40, G.clean ? 'veins hold it back' : 'the veins go slack and keep it', bl, 'center', 12);
+      c.restore(); c.strokeStyle = 'rgba(180,200,220,.4)'; c.lineWidth = 1.6;
+      c.beginPath(); c.roundRect(x, y, w, h, 10); c.stroke(); G.taken(x, y, w, h); };
+
+    // ---- one muscle cell with the drug on its beta-1 receptors -----------------
+    const beta = (x, y, s) => {
+      c.fillStyle = '#7c1f29'; c.beginPath(); c.roundRect(x - 120 * s, y - 62 * s, 240 * s, 124 * s, 22 * s); c.fill();
+      c.strokeStyle = '#e0a0a0'; c.lineWidth = 4 * s; c.stroke();
+      for (let i = 0; i < 3; i++) { const rx = x - 74 * s + i * 74 * s, ry = y - 62 * s;       // three receptors on the wall
+        c.fillStyle = '#6fc3ff'; c.beginPath();
+        c.moveTo(rx - 13 * s, ry + 12 * s); c.lineTo(rx - 7 * s, ry - 10 * s); c.lineTo(rx + 7 * s, ry - 10 * s);
+        c.lineTo(rx + 13 * s, ry + 12 * s); c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(10,24,38,.7)'; c.lineWidth = 2; c.stroke();
+        const u = cl((since - .4 - i * .25) / 1.2);
+        G.dot(rx, ry - 34 * s + u * 20 * s, 8 * s, G.rgba('#ffd166', .4 + .6 * u));
+        if (u > .9) for (let k = 0; k < 4; k++) { const v = ((G.t * .7 + k / 4) % 1);
+          G.dot(rx + (hs(k) - .5) * 26 * s, ry + 16 * s + v * 70 * s, 5 * s, G.rgba('#ffd9a0', .8 * (1 - v))); } }
+      tagt(x, y - 104 * s, G.clean ? 'epinephrine on beta-1' : 'epinephrine on the beta-1 receptors', am, 'center', 13);
+      const st = .5 + .5 * Math.sin(G.t * 6);                                                 // the fibres pulling harder
+      c.strokeStyle = '#c8d2dc'; c.lineWidth = 5 * s; c.lineCap = 'round';
+      for (let i = 0; i < 3; i++) { const fy = y - 14 * s + i * 26 * s;
+        c.beginPath(); c.moveTo(x - 96 * s + st * 16 * s, fy); c.lineTo(x + 96 * s - st * 16 * s, fy); c.stroke(); }
+      c.fillStyle = '#5b86c4'; for (let i = 0; i < 3; i++) { const fy = y - 14 * s + i * 26 * s;
+        c.beginPath(); c.roundRect(x - 40 * s, fy - 5 * s, 80 * s, 10 * s, 5 * s); c.fill(); }
+      tagt(x, y + 92 * s, G.clean ? 'harder and faster' : 'the walls squeeze harder and faster', rd, 'center', 13); };
+
+    // ---- the Doppler trace: a dagger, or a dome --------------------------------
+    const dopp = (x, y, w, h, kind, ttl) => {
+      c.fillStyle = '#05120a'; c.beginPath(); c.roundRect(x, y, w, h, 8); c.fill();
+      c.strokeStyle = 'rgba(80,200,120,.14)'; c.lineWidth = 1;
+      for (let i = 1; i < 6; i++) { c.beginPath(); c.moveTo(x + w * i / 6, y); c.lineTo(x + w * i / 6, y + h); c.stroke(); }
+      const f = u => { const d = (u * 3) % 1;
+        return kind === 'dome' ? Math.pow(Math.sin(cl(d / .62) * Math.PI), .75) * .92
+          : d < .58 ? Math.pow(d / .58, 3.2) : d < .67 ? 1 - (d - .58) / .09 : 0; };
+      c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+      c.fillStyle = kind === 'dome' ? 'rgba(159,216,255,.3)' : 'rgba(255,214,102,.3)';
+      c.beginPath(); c.moveTo(x + 8, y + h - 12);
+      for (let i = 0; i <= 200; i++) { const u = i / 200; c.lineTo(x + 8 + u * (w - 16), y + h - 12 - f(u) * (h - 28)); }
+      c.lineTo(x + w - 8, y + h - 12); c.closePath(); c.fill();
+      c.restore();
+      G.wave(x + 8, y + h - 12, w - 16, h - 28, f, kind === 'dome' ? '#9fd8ff' : '#ffd166', 2.6);
+      c.strokeStyle = 'rgba(180,200,220,.4)'; c.lineWidth = 1.4;
+      c.beginPath(); c.roundRect(x, y, w, h, 8); c.stroke(); G.taken(x, y, w, h + 20);
+      G.text(x + w / 2, y + h + (G.clean ? 26 : 17), ttl, {fs: 13, col: '#bcd0e0', raw: 1}); };
+
+    // ---- the drain: liver, gallbladder, a blocked duct, a scope and a stent ----
+    const drain = (x, y, s, on) => {
+      const P = (px, py) => [x + px * s, y + py * s], M = (px, py) => c.moveTo(...P(px, py)),
+        L = (px, py) => c.lineTo(...P(px, py)), Q = (ax, ay, bx2, by2) => c.quadraticCurveTo(...P(ax, ay), ...P(bx2, by2));
+      c.fillStyle = '#7a5049'; c.beginPath(); M(-112, -98);                                  // the liver, two lobes
+      Q(-72, -134, -14, -126); Q(10, -140, 54, -128); Q(96, -116, 88, -80);
+      Q(52, -52, -12, -58); Q(-74, -62, -112, -98); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(40,18,16,.85)'; c.lineWidth = 2; c.stroke();
+      c.strokeStyle = 'rgba(40,18,16,.5)'; c.lineWidth = 2.4;                                 // the line between the lobes
+      c.beginPath(); M(-8, -128); Q(-14, -96, -10, -58); c.stroke();
+      tagt(...P(-62, -96), 'liver', am, 'center', 12);
+      c.fillStyle = '#4e7a3a'; c.beginPath();                                                 // the gallbladder
+      c.ellipse(...P(40, -56), 25 * s, 15 * s, .42, 0, T); c.fill();
+      c.strokeStyle = 'rgba(20,40,14,.7)'; c.lineWidth = 2; c.stroke();
+      tagt(...P(66, -30), 'gallbladder', g1, 'center', 12);
+      const DUO = [[92, -16], [58, 16], [48, 54], [66, 92], [100, 110]];                      // the duodenum, a C
+      c.strokeStyle = '#c08f6a'; c.lineWidth = 30 * s; c.lineCap = 'round'; c.lineJoin = 'round';
+      c.beginPath(); M(...DUO[0]); for (let i = 1; i < DUO.length; i++) L(...DUO[i]); c.stroke();
+      c.strokeStyle = '#5e3a24'; c.lineWidth = 19 * s; c.stroke();
+      tagt(...P(104, 74), 'duodenum', '#e0b38a', 'left', 12);
+      c.strokeStyle = '#9fbf5e'; c.lineWidth = 9 * s; c.lineCap = 'round';                    // the ducts from the liver
+      c.beginPath(); M(-46, -66); L(-14, -40); M(14, -44); L(-14, -40); c.stroke();
+      c.beginPath(); M(22, -48); L(4, -36); c.stroke();                                       // from the gallbladder
+      const CBD = [[-14, -40], [-2, -8], [12, 26], [34, 50]];
+      c.strokeStyle = '#8fae5a'; c.lineWidth = (on ? 17 : 21) * s;                             // the common bile duct
+      c.beginPath(); M(...CBD[0]); for (let i = 1; i < CBD.length; i++) L(...CBD[i]); c.stroke();
+      c.strokeStyle = on ? '#d8e88a' : '#3e4a1c'; c.lineWidth = (on ? 9 : 12) * s; c.stroke();
+      const pt = u => { const q = G.along(CBD.map(d => P(d[0], d[1])), u); return q; };
+      if (!on) { c.fillStyle = '#ded3a4'; c.beginPath(); c.ellipse(...P(31, 46), 12 * s, 10 * s, .5, 0, T); c.fill();
+        c.strokeStyle = 'rgba(60,60,30,.7)'; c.lineWidth = 2; c.stroke();
+        for (let i = 0; i < 7; i++) { const u = .1 + ((G.t * .05 + hs(i)) % 1) * .62;          // bile backed up behind it
+          const q = pt(u); G.dot(q[0] + (hs(i + 3) - .5) * 8 * s, q[1], 4 * s, G.rgba('#cfd27a', .55)); }
+        c.strokeStyle = G.rgba(rd, .45 + .3 * Math.sin(G.t * 5)); c.lineWidth = 2.6; c.setLineDash([5, 4]);
+        c.beginPath(); c.arc(...P(31, 46), 26 * s, 0, T); c.stroke(); c.setLineDash([]);
+        tagt(...P(-22, 58), 'a stone, and infected bile behind it', rd, 'right', 12); }
+      else { c.strokeStyle = '#d2dae2'; c.lineWidth = 4.5 * s;                                 // the stent across it
+        c.beginPath(); M(4, 14); L(40, 56); c.stroke();
+        for (let i = 0; i <= 5; i++) { const u = i / 5, px = lp(4, 40, u), py = lp(14, 56, u);
+          c.beginPath(); M(px - 6, py + 5); L(px + 6, py - 5); c.stroke(); }
+        for (let i = 0; i < 9; i++) { const u = ((G.t * .35 + hs(i)) % 1);                     // bile and pus running off
+          const q = pt(cl(u * 1.25)), dn = cl((u - .8) / .2);
+          G.dot(q[0] + dn * 26 * s, q[1] + dn * 30 * s, 4.6 * s, G.rgba('#e8e08a', .9 * (1 - dn * .5))); }
+        tagt(...P(-22, 58), 'a stent, and it drains', g1, 'right', 12); }
+      c.strokeStyle = '#2e3a48'; c.lineWidth = 14 * s; c.lineCap = 'round';                    // the endoscope
+      c.beginPath(); M(160, 128); Q(112, 104, 78, 74); Q(56, 58, 44, 52); c.stroke();
+      c.strokeStyle = '#8b97a6'; c.lineWidth = 6 * s; c.stroke();
+      c.fillStyle = '#cdd6de'; c.beginPath(); c.arc(...P(44, 52), 5 * s, 0, T); c.fill();
+      tagt(...P(138, 150), 'endoscope', bl, 'center', 12); };
+    const vial = (x, y, s, name, col, bad) => {
+      c.fillStyle = 'rgba(210,225,240,.18)'; c.strokeStyle = G.rgba(col, .8); c.lineWidth = 2;
+      c.beginPath(); c.roundRect(x - 15 * s, y - 26 * s, 30 * s, 52 * s, 5 * s); c.fill(); c.stroke();
+      c.fillStyle = G.rgba(col, .55); c.beginPath(); c.roundRect(x - 13 * s, y - 4 * s, 26 * s, 28 * s, 4 * s); c.fill();
+      c.fillStyle = G.rgba(col, .9); c.beginPath(); c.roundRect(x - 9 * s, y - 34 * s, 18 * s, 10 * s, 3 * s); c.fill();
+      if (bad) { c.strokeStyle = rd; c.lineWidth = 4.5 * s; c.lineCap = 'round';
+        c.beginPath(); c.arc(x, y, 30 * s, 0, T); c.stroke();
+        c.beginPath(); c.moveTo(x - 21 * s, y - 21 * s); c.lineTo(x + 21 * s, y + 21 * s); c.stroke(); }
+      tagt(x, y + 52 * s, name, bad ? rd : col, 'center', 12); };
+    const PX = sh(8, 630), PW = sh(242, 344), PY = sh(16, 252);
+    if (n === 0) {                                                        // years of pressure
+      const H = lax(374, 338, 1.45, {ef: .65, fill: 1, sept: 24, free: 13});
+      LB(H.sepx, H.Y(.34), sh('Evenly thick walls, from forty years of pressure', 'Thick walls'), 96, 500, {fs: 14, col: am});
+      LB(H.SCx + 4, H.SCy, sh('The septum bulges into the way out', 'The septum bulges'), 470, 126, {fs: 14, col: rd});
+      LB(H.mid[0], H.mid[1] + 18, sh('A small room inside', 'A small room'), 466, 520, {fs: 14, col: bl});
+      panel(PX, PY, PW, [[sh('Wall 14 mm, septum at the base 17 mm', 'Wall 14, septum 17 mm'), am],
+        [sh('Ejection fraction 65%, nothing to treat', 'EF 65%, nothing to treat'), g1],
+        [sh('The bulge does nothing while she is full', 'Harmless while she is full'), wt]], 'Her heart before the illness', am);
+    } else if (n === 1) {                                                 // slack and leaking
+      vessels(30, sh(146, 120), 554, sh(400, 440));
+      panel(PX, PY, PW, [[sh('Infected bile under pressure, signals in the blood', 'Infection in the blood'), rd],
+        [sh('Three reasons for a low pressure at once', 'Three reasons at once'), am],
+        [sh('Only one of them is the heart', 'Only one is the heart'), wt]], sh('What sepsis does to the vessels', 'Sepsis and the vessels'), rd);
+    } else if (n === 2) {                                                 // an almost empty fist
+      const H = lax(374, 338, 1.45, {ef: .82, fill: .52, sam: .34, sept: 24, free: 13});
+      caliper(H.AT[0], H.AT[1], H.SCx, H.SCy, sh('5 mm apart', '5 mm'), rd, 'left');
+      LB(H.mid[0], H.mid[1], sh('Little comes back, so it fills badly', 'Little comes back'), 96, 506, {fs: 14, col: am});
+      LB(H.apex[0], H.apex[1] - 26, sh('In systole the walls nearly touch', 'The walls nearly touch'), 470, 520, {fs: 14, col: rd});
+      panel(PX, PY, PW, [[sh('Stroke volume 21 mL, output 2.8 L/min', '21 mL, 2.8 L/min'), rd],
+        [sh('Wedge 17 mmHg and still underfilled', 'Wedge 17, still empty'), am],
+        [sh('The same heart, filled, has no blockage', 'Filled, no blockage'), wt]], sh('An empty, fierce ventricle', 'Empty and fierce'), rd);
+    } else if (n === 3) {                                                 // one step up on the epinephrine
+      beta(300, 332, 1.68);
+      vial(sh(66, 92), sh(470, 516), .95, 'epinephrine', am, 0);
+      panel(PX, PY, PW, [[sh('Calcium floods in, the squeeze is stronger', 'More calcium, harder squeeze'), am],
+        [sh('The chamber empties further and sooner', 'Empties sooner'), rd],
+        [sh('In almost every other shock this helps', 'Usually this helps'), wt]], sh('What the drug is doing right', 'The drug works as built'), am);
+    } else if (n === 4) {                                                 // the gate swings shut
+      const H = lax(374, 338, 1.45, {ef: .86, fill: .5, sam: 1, sept: 24, free: 13});
+      arw(H.SCx - 62, H.SCy + 46, H.AT[0] - 12, H.AT[1] + 8, rd, 3);
+      LB(H.AT[0], H.AT[1], sh('The stream pushes the leaflet across', 'Pushed across'), 92, 506, {fs: 14, col: rd});
+      LB(H.LAC, H.yB - H.LAH * .5, sh('So blood also goes backward', 'Backward too'), 474, 124, {fs: 14, col: vi});
+      LB(H.aort[0], H.aort[1], sh('Gap 84 mmHg across the way out', 'Gap 84 mmHg'), 470, 520, {fs: 14, col: am});
+      panel(PX, PY, PW, [[sh('Not sucked in: the movement starts slow', 'Not suction: it starts slow'), wt],
+        [sh('The push of the stream moves the leaflet', 'The stream pushes it'), rd],
+        [sh('Gap 84 mmHg, 21 mL a beat, 2.8 L/min', 'Gap 84, 21 mL, 2.8 L/min'), rd]], sh('The middle of a beat', 'Mid beat'), rd);
+    } else if (n === 5) {                                                 // a dagger, not a dome
+      dopp(22, sh(150, 132), 282, sh(236, 214), 'dag', sh('Hers: a late peak, like a dagger', 'Hers: a late dagger'));
+      dopp(314, sh(150, 132), 282, sh(236, 214), 'dome', sh('A narrow valve: a round dome', 'Narrow valve: a dome'));
+      tagt(163, sh(130, 112), sh('the blockage builds as it empties', 'builds as it empties'), am, 'center', 12);
+      tagt(455, sh(130, 112), sh('there from the first moment', 'fixed from the start'), bl, 'center', 12);
+      panel(PX, sh(446, 252), PW, [[sh('Dagger: give fluid, slow the heart', 'Dagger: fill and slow'), am],
+        [sh('Dome: a valve to open, never fluid alone', 'Dome: open the valve'), bl],
+        [sh('The height of the peak tells you neither', 'Height tells you neither'), wt]], sh('The shape decides the treatment', 'Shape decides'), wt);
+    } else if (n === 6) {                                                 // epinephrine off, a litre in
+      const H = lax(374, 338, 1.45, {ef: .76, fill: .82, sam: .4, sept: 24, free: 13});
+      vial(sh(66, 86), sh(180, 500), .9, 'epinephrine', am, 1);
+      const bx = sh(66, 520), by = sh(372, 500);                          // a litre of fluid
+      c.fillStyle = 'rgba(160,200,230,.26)'; c.strokeStyle = G.rgba(bl, .8); c.lineWidth = 2;
+      c.beginPath(); c.roundRect(bx - 22, by - 34, 44, 68, 7); c.fill(); c.stroke();
+      c.fillStyle = G.rgba(bl, .35); c.beginPath(); c.roundRect(bx - 20, by - 10, 40, 42, 6); c.fill();
+      for (let i = 0; i < 4; i++) { const u = ((G.t * .5 + i / 4) % 1); G.dot(bx, by + 34 + u * 26, 3.4, G.rgba(bl, .8 * (1 - u))); }
+      tagt(bx, by + 78, sh('1,000 mL in', '1,000 mL'), bl, 'center', 12);
+      caliper(H.AT[0], H.AT[1], H.SCx, H.SCy, sh('12 mm apart now', '12 mm'), g1, 'left');
+      LB(H.mid[0], H.mid[1] + 10, sh('Given something to hold, it stops squeezing itself shut', 'It fills, the walls move apart'), 464, 520, {fs: 14, col: g1});
+      panel(PX, PY, PW, [[sh('90/54, pulse 114, 33 mL a beat', '90/54, 114, 33 mL'), g1],
+        [sh('Output 3.8 L/min, gap down to 40 mmHg', '3.8 L/min, gap 40'), g1],
+        [sh('The first move, and it costs nothing', 'First move, costs nothing'), wt]], sh('Off the drug, and filled', 'Off the drug, filled'), g1);
+    } else if (n === 7) {                                                 // tighter arteries, no push on the heart
+      const H = lax(374, 338, 1.45, {ef: .74, fill: .88, sam: .22, sept: 24, free: 13});
+      const ax = H.aort[0], ay = H.aort[1];
+      for (let i = 0; i < 3; i++) arw(158 + i * 26, 300 - i * 10, 286 + i * 6, 182 - i * 27, g1, 3);
+      LB(ax, ay - 16, sh('Higher pressure in the aorta holds the way out open', 'Pressure above holds it open'), 96, 500, {fs: 14, col: g1});
+      vial(sh(62, 90), sh(250, 514), .9, 'vasopressin', vi, 0);
+      vial(sh(62, 300), sh(382, 514), .9, 'phenylephrine', bl, 0);
+      panel(PX, PY, PW, [[sh('V1 and alpha-1 on the vessel wall only', 'On the vessels only'), vi],
+        [sh('Nothing added to the squeeze of the muscle', 'No push on the muscle'), wt],
+        [sh('108/66, pulse 102, 42 mL, gap about 30', '108/66, 102, gap 30'), g1]], sh('Pressors that leave the heart alone', 'Vessels, not the heart'), g1);
+    } else if (n === 8) {                                                 // slower, and gentler
+      const H = lax(374, 338, 1.45, {ef: .66, fill: 1, sam: 0, sept: 24, free: 13});
+      caliper(H.AT[0], H.AT[1], H.SCx, H.SCy, sh('the way out is clear', 'clear'), g1, 'left');
+      vial(sh(66, 90), sh(470, 516), .92, 'esmolol', g1, 0);
+      LB(H.mid[0], H.mid[1] + 12, sh('A longer beat fills more; a gentler squeeze lets the leaflet be', 'Longer filling, gentler squeeze'), 468, 520, {fs: 14, col: g1});
+      panel(PX, PY, PW, [[sh('116/66, pulse 84, 56 mL a beat', '116/66, 84, 56 mL'), g1],
+        [sh('Output 4.7 L/min, gap about 10 mmHg', '4.7 L/min, gap 10'), g1],
+        [sh('Only once she is full, and it is short-acting', 'Only when full, short-acting'), wt]], sh('A beta blocker in septic shock', 'Beta blocker, carefully'), g1);
+    } else {                                                              // and the cause, at last
+      const on = since > 2.2;
+      drain(292, 336, 1.55, on);
+      panel(PX, PY, PW, [[sh('Drainage within hours, not in the morning', 'Drain within hours'), rd],
+        [sh('Antibiotics and drainage together', 'Antibiotics with it'), g1],
+        [sh('Her own arteries tighten again over a day', 'Her arteries come back'), g1]], sh('None of the heart treatment fixes this', 'The source has to go'), g1);
+    }
+    const beats = [], Mi = Math.floor((G.t - D.at) / per);
+    for (let kk = 0; kk < 30; kk++) { const tt = D.at + (Mi - kk) * per;
+      if (tt > 0) beats.push({t: tt, p: 1, tall: 1, st: -.09, tw: -.55}); }
+    G.ecg(620, 44, 356, 180, beats,
+      [sh('Sinus 76, big voltage with strain', 'Sinus 76, big voltage'), sh('Sinus tachycardia at 132', '132 a minute'),
+        sh('Sinus tachycardia at 132', '132 a minute'), sh('132 on epinephrine', '132 on the drug'),
+        sh('132, and the pressure falls', '132, pressure falls'), sh('Still 132 while the Doppler runs', 'Still 132'),
+        sh('114 after a litre', '114 after fluid'), sh('102 on vasopressin', '102 now'),
+        sh('Sinus 84 on esmolol', 'Sinus 84'), sh('Sinus 84, the duct drained', 'Sinus 84, drained')][n]);
+    const R = [[['Blood pressure at home 148/84', wt], ['Pulse 76', wt], ['Wall 14 mm, septum 17 mm', am], ['Ejection fraction 65%', g1], ['No symptoms from it', bl]],
+      [['72/44, MAP 53 mmHg', rd], ['Pulse 132', rd], ['CVP 4 mmHg', am], ['Lactate 4.8 mmol/L', rd], ['Warm hands, low pressure', bl]],
+      [['Stroke volume 21 mL', rd], ['Output 2.8 L/min', rd], ['Wedge 17, still underfilled', am], ['Walls nearly touch', am], ['Gap septum to leaflet 5 mm', rd]],
+      [['Epinephrine 0.18 mcg/kg/min', rd], ['Pulse 132, pressure 72/44', rd], ['Each step up makes it worse', rd], ['Stroke volume 21 mL', am], ['The drug is not at fault', wt]],
+      [['Gradient 84 mmHg', rd], ['72/44, pulse 132', rd], ['21 mL a beat, 2.8 L/min', rd], ['CVP 4, wedge 17', am], ['Mitral leak, a backward jet', vi]],
+      [['Hers peaks in the last third', am], ['A narrow valve peaks early', bl], ['Gradient 84 mmHg either way', wt], ['Fluid and slowing for hers', g1], ['A valve would need opening', bl]],
+      [['Epinephrine off, 1,000 mL in', g1], ['90/54, pulse 114', g1], ['33 mL a beat, 3.8 L/min', g1], ['Gradient 40 mmHg', am], ['CVP 8 mmHg', wt]],
+      [['Vasopressin 0.03 units/min', vi], ['Phenylephrine running', bl], ['108/66, pulse 102', g1], ['42 mL a beat, 4.3 L/min', g1], ['Gradient about 30 mmHg', am]],
+      [['Esmolol, a small dose', g1], ['116/66, pulse 84', g1], ['56 mL a beat, 4.7 L/min', g1], ['Gradient about 10 mmHg', g1], ['Echo repeated after each change', wt]],
+      [['Stent through the blocked duct', g1], ['Antibiotics running', g1], ['Lactate 1.4 mmol/L', g1], ['Pressors coming down', g1], ['Output 4.7 L/min', g1]]][n];
+    G.readout(620, 262, 356, G.clean ? R.slice(0, 3) : R, 15);
+  }
+});
+
 })();
