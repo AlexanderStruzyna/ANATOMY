@@ -7038,4 +7038,303 @@ S.push({id: 'quietheart', sim: 'heart', lv: 'Organ', title: 'A heart attack that
   }
 });
 
+// ---- heart:type2mi: a heart attack with no clot, because half the red cells have run into the bowel (2027-01-01, for the lesson modules)
+S.push({id: 'halfcargo', sim: 'heart', lv: 'Tissue', title: 'Half the cargo: a heart attack without a clot',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /type 2|supply.?demand|anemi|ulcer|melena|transfus|demand ischemia|naproxen|nsaid/i,
+  src: [['How the stomach protects itself, and what an NSAID takes away (Physiol Rev 2008)', P('18923189')],
+    ['A urea far out of step with the creatinine points to bleeding from above (JAMA 2012)', P('22416103')],
+    ['The 2021 college guideline on ulcer bleeding: the clip, the acid blocker, when aspirin goes back', P('33929377')],
+    ['Type 2 heart attack: starvation without a clot (Fourth Universal Definition, 2018)', P('30153967')],
+    ['MINT: transfusing to 10 rather than 8 in a heart attack with anemia (NEJM 2023)', P('37952133')],
+  ],
+  steps: [{t: 'Naproxen, acid, and a hole', d: '<b>What you see:</b> the far end of the stomach and the first inch of the duodenum, cut lengthwise. The lining is covered by a layer of <b>mucus with bicarbonate in it</b>, about a tenth of a millimetre thick, which the surface cells make and renew all day. Acid at pH 1 to 2 sits a hair away from cells that are killed by it, and the only thing between them is that layer and the blood flow that keeps the cells fed.<br><b>What naproxen does:</b> it blocks the enzyme that makes prostaglandin. Prostaglandin is what tells the lining to make mucus and bicarbonate and keeps its small vessels open. Take it away and the layer thins, the blood flow drops, and the acid reaches the cells underneath.<br><b>What the picture shows:</b> the layer has gone over a patch the width of a fingernail, the acid has dug a crater through the lining and the layer below it, and the floor of the crater has opened <b>a small artery</b> in the submucosa.<br><b>His history in one line:</b> 76 years old, aspirin for his stent, naproxen from the drugstore for his knees, and no acid blocker. That is the combination that does this.'},
+    {t: 'Black on the way out', d: '<b>What you see:</b> where the blood goes. It leaves the artery into the bowel, not outward, so there is nothing to see until it comes out the far end. On the way down, acid and then bacteria work on the hemoglobin in it, and the iron in it turns black. That is why his stools are <b>black and tarry</b> rather than red: the blood has had time, which means the bleeding is high up.<br><b>Why his urea is high:</b> blood is protein. Digested in the small bowel and absorbed, it is turned into urea by the liver, and the urea appears in his blood. His BUN is <b>58 mg/dL</b> while his creatinine is a normal <b>1.1 mg/dL</b>, a ratio of about 53. His kidneys are fine: he is absorbing his own blood.<br><b>What that ratio is worth:</b> a ratio above about 30 makes bleeding from above the small bowel several times more likely. It is a clue, not a proof, and it is weaker if the kidneys are already bad.<br><b>Two days of this</b> took his hemoglobin from 13.5 to 6.8 g/dL.'},
+    {t: 'Every cell full, half the cells gone', d: '<b>What you see:</b> the same small vessel before and now. The red cells that are left are <b>completely loaded</b>: his oxygen saturation is 96%, and a saturation of 96% is what it has always been. What has changed is how many cells there are to load. Hemoglobin 13.5 to <b>6.8 g/dL</b>.<br><b>Why the monitor looks reassuring:</b> the pulse oximeter measures the proportion of the hemoglobin in front of it that is carrying oxygen. It cannot see the hemoglobin that is not there. A normal number on that screen says nothing at all about how much oxygen is being delivered.<br><b>The number that matters:</b> oxygen delivery is the output of the heart multiplied by the hemoglobin and its saturation. Healthy, at rest, his delivery was about <b>886 mL a minute</b>. Now, even with his heart pushing 6.2 L a minute instead of 5, it is about <b>542</b>.<br><b>The heart is the organ that notices first</b>, because it is the one that already takes nearly all the oxygen out of the blood it is given and cannot take more.'},
+    {t: 'The heart goes short without a clot', d: '<b>What you see:</b> his coronary artery, with the same narrowing it has had for years. The cap over it is thick and smooth; there is <b>no crack and no clot</b>. Nothing has happened to the artery at all. What has happened is to everything else.<br><b>Three things at once:</b> less hemoglobin arriving, a pressure of 92/56 pushing it, and a rate of 124 asking for more. And the rate is the cruelest of the three: the left ventricle is fed <b>between</b> beats, not during them, and at 124 the gap between beats is about 0.18 s against about 0.36 s at 88. The muscle is asking for more at the moment its own supply line is open for half as long.<br><b>Where it shows first:</b> the <b>inner layer</b> of the left ventricle, farthest from the arteries on the surface and squeezed hardest during the beat. The picture shows that inner third going pale, and the monitor shows the line in V5 about <b>1 mm down</b>, in several leads rather than one territory.<br><b>And the blood test rises:</b> troponin 0.42 then 0.86 ng/mL. It is a real heart attack, counted as one, <b>type 2</b>: starvation without a clot. Taking him to the cath lab and opening the artery would treat the wrong thing.'},
+    {t: 'A unit of red cells, and the line comes back', d: '<b>What you see:</b> the treatment, which is not a stent. A unit of red cells runs in, then a second and a third. The vessel fills. His hemoglobin goes from 6.8 to about <b>10 g/dL</b>, his rate settles from <b>124 to 88</b>, his pressure from <b>92/56 to 118/70</b>, and the line in V5 comes back to the baseline. Oxygen delivery climbs from about 542 to about <b>741 mL a minute</b>.<br><b>Why the rate falls on its own:</b> it was high because it was the only lever he had. Give the blood back and he does not need it, and as the rate falls the filling time returns, which feeds the inner layer twice over.<br><b>How high to transfuse:</b> in a heart attack with anemia, <b>MINT</b> randomized 3,504 people to a trigger of 7 to 8 or of 10 g/dL. Death or another heart attack at 30 days: 16.9% with the restrictive trigger against 14.5% with the liberal one, which did not reach significance (p = 0.07). It does not prove that more blood is better; it does say that being strict here may not be safe, and a target around 8 to 10 is reasonable while the heart is short.<br><b>What not to do:</b> the reflexes of a type 1 heart attack. No dual antiplatelet loading, no heparin, no beta blocker until the volume is back.'},
+    {t: 'A clip on the vessel, and the layer grows back', d: '<b>What you see:</b> the endoscope has found the crater and put a <b>clip</b> across the vessel in its floor, which stops the bleeding mechanically. Beside it, the lining has begun to build its mucus layer again, because nothing is blocking the prostaglandin any more.<br><b>The acid blocker:</b> a proton pump inhibitor sits on the pump in the acid-making cells and shuts it down. That raises the pH, which matters because platelets cannot hold a plug together in acid. High-dose treatment after the clip lowers the chance of bleeding again.<br><b>The rest of the plan:</b> the naproxen stops for good. He is tested for <b>H. pylori</b> and treated if it is there. His aspirin is restarted within a few days rather than stopped, because he has a stent and the risk of stopping it is real; it goes back with the acid blocker alongside.<br><b>What to take from him:</b> a rising troponin is a finding, not a diagnosis. Ask where the supply went before you ask which artery closed. Here the answer was in his stool and his hemoglobin, not in his coronary arteries.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u;
+    G.bg('#14181f', '#070a0e');
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const MUC = '#bfe4dc', EPI = '#e0988f', SUB = '#f0cfc2', MSC = '#a9666e', BLD = '#7a1016', LUM = '#2a2118';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1}));
+      return h; };
+    // the wall of the duodenum cut lengthwise: mucus, lining with its villi, the layer under it with a small artery, then muscle.
+    // hole = how far the crater has eaten down (0 none, 1 through the artery), hx where it sits, hw how wide, muc = how much mucus is left
+    const wall = (x, y, w, o = {}) => {
+      const mucH = 13, epiH = 56, subH = 84, mscH = 58, hole = o.hole || 0, hx = o.hx ?? x + w * .5, hw = o.hw || 100,
+        mr = o.muc ?? 1, epiY = y + mucH + epiH, subY = epiY + subH, ay = epiY + subH * .46, bot = subY + mscH;
+      c.fillStyle = MSC; c.fillRect(x, subY, w, mscH);                                               // the muscle coat
+      c.strokeStyle = 'rgba(40,10,16,.28)'; c.lineWidth = 2;
+      for (let i = 0; i < 30; i++) { const px = x + 8 + i * (w / 30); c.beginPath();
+        c.moveTo(px, subY); c.lineTo(px + 9, bot); c.stroke(); }
+      c.fillStyle = SUB; c.fillRect(x, epiY, w, subH);                                               // the layer underneath
+      c.strokeStyle = 'rgba(180,120,110,.25)'; c.lineWidth = 2;                                      // its loose fibers
+      for (let i = 0; i < 22; i++) { const px = x + 10 + i * (w / 22); c.beginPath();
+        c.moveTo(px, epiY + 6); c.quadraticCurveTo(px + 14, epiY + subH * .5, px + 2, subY - 6); c.stroke(); }
+      const apt = u => [x + u * w, ay + Math.sin(u * 5.2) * 11];                                      // the small artery in it
+      const aband = (wd, col) => { c.strokeStyle = col; c.lineWidth = wd; c.lineCap = 'round'; c.beginPath();
+        for (let i = 0; i <= 60; i++) { const q = apt(i / 60); c.lineTo(q[0], q[1]); } c.stroke(); };
+      aband(14, '#b4545e'); aband(6, '#4a0c12');
+      for (let i = 0; i < 9; i++) { const u = ((G.t * .2 + i / 9) % 1), q = apt(u); G.rbc(q[0], q[1], 5, i, '#c8242c', .85); }
+      c.fillStyle = EPI; c.fillRect(x, y + mucH, w, epiH);                                            // the lining
+      for (let i = 0; i < 52; i++) { const px = x + 6 + i * (w / 52);                               // its villi, standing in the lumen
+        c.fillStyle = G.mix(EPI, '#f6c6bc', hash(i) * .5);
+        c.beginPath(); c.ellipse(px, y + mucH, (w / 52) * .42, 13 + (hash(i) - .5) * 6, 0, 0, T); c.fill(); }
+      c.fillStyle = 'rgba(120,40,46,.3)';                                                             // the gland openings
+      for (let i = 0; i < 34; i++) c.fillRect(x + 8 + i * (w / 34), y + mucH + 16, 3, 16);
+      c.fillStyle = G.rgba(MUC, .3); c.beginPath(); c.moveTo(x, y + mucH + 2);                        // the mucus layer over it all
+      for (let i = 0; i <= 120; i++) { const u = x + i / 120 * w;
+        c.lineTo(u, y + mucH + 2 - mucH * mr * (1 + .2 * Math.sin(i * .4 + G.t))); }
+      c.lineTo(x + w, y + mucH + 2); c.closePath(); c.fill();
+      if (hole > 0) { const dep = (ay + 12 - y) * hole, lip = u => Math.pow(Math.cos(u * Math.PI / 2), .42);   // the crater, eaten from the lumen down
+        const crat = () => { c.beginPath(); c.moveTo(hx - hw / 2, y - 18);
+          for (let i = 0; i <= 48; i++) { const u = -1 + i / 24, px = hx + u * hw / 2;
+            c.lineTo(px, y - 18 + (dep + 18) * lip(Math.abs(u)) + Math.sin(i * 2.3) * 2.5 * lip(Math.abs(u))); }
+          c.lineTo(hx + hw / 2, y - 18); c.closePath(); };
+        c.fillStyle = '#22160f'; crat(); c.fill();                                                    // the hole itself
+        c.save(); crat(); c.clip();
+        c.fillStyle = G.rgba('#e8c79a', .5); c.beginPath();                                           // the raw, fibrin-covered floor
+        c.ellipse(hx, y - 18 + dep + 18, hw * .44, 15, 0, 0, T); c.fill();
+        c.fillStyle = G.rgba('#c4565c', .35); c.beginPath();
+        c.ellipse(hx, y - 18 + dep + 6, hw * .5, 26, 0, 0, T); c.fill(); c.restore();
+        c.strokeStyle = '#9c4048'; c.lineWidth = 3.5; crat(); c.stroke(); }
+      return {top: y, epiY, ay, hx, bot, dep: y + (ay + 12 - y) * hole}; };
+
+    if (n === 0) {                                          // ---- naproxen, acid, and a hole
+      const dig = cl((since - .6) / 3.2), X = 8, W = sh(596, 600), Y = sh(262, 286);
+      const w0 = wall(X, Y, W, {hole: dig, hx: X + W * .4, hw: sh(116, 120), muc: 1});
+      for (let i = 0; i < 16; i++) { const u = ((G.t * .3 + i / 16) % 1);                          // acid falling on the bare patch
+        const px = X + W * .4 + (hash(i) - .5) * sh(220, 210), py = lp(Y - 150, Math.min(w0.dep - 6, w0.epiY), u);
+        G.ion(px, py, 'H', '#ff9a8a', 9, .8 * (1 - u * .3)); }
+      if (dig > .8) { const jet = cl((dig - .8) / .2);                                              // the artery in the floor of the crater
+        for (let i = 0; i < 9; i++) { const u = ((G.t * .7 + i / 9) % 1);
+          G.rbc(w0.hx + (hash(i) - .5) * 30 * u, lp(w0.ay, Y - 120 * jet, u), 7, i, '#a8121c', .9 * (1 - u * .5)); }
+        G.glow(w0.hx, w0.ay, 46, rd, .3 * jet); }
+      LB(w0.hx + sh(100, 92), Y - 4, sh('The mucus layer is gone over this patch', 'The mucus layer is gone'),
+        sh(196, 300), sh(200, 52), {col: MUC, fs: 14});
+      LB(w0.hx, w0.ay, sh('The crater has opened a small artery', 'Into a small artery'),
+        sh(250, 300), sh(560, 560), {col: rd, fs: 14});
+      G.label2(X + W * .1, Y + 2, 'Mucus with bicarbonate in it', 124, 64, {col: MUC});
+      G.label2(X + W * .82, w0.epiY - 24, 'Lining cells, renewed every few days', 432, 520, {col: EPI});
+      if (!G.clean) { const PX = 478, PY = 50;
+        c.fillStyle = '#d8dee6'; c.beginPath(); c.roundRect(PX, PY, 64, 26, 13); c.fill();           // the tablet
+        G.text(PX + 32, PY + 18, 'naproxen', {fs: 11, col: '#2a3440', w: 700, raw: 1});
+        G.arrow(PX + 32, PY + 30, PX + 32, PY + 54, '#d8dee6', 2.6, .8);
+        panel(PX - 144, PY + 58, 272, [['Blocks the enzyme that makes'], ['prostaglandin, so the lining makes'],
+          ['less mucus and less bicarbonate,'], ['and its small vessels narrow.', am]], 'WHAT THE TABLET DOES', '#d8dee6'); }
+    }
+    else if (n === 1) {                                     // ---- black on the way out
+      const gx = sh(40, 34), gy = sh(96, 96);
+      { c.fillStyle = '#c4707a'; c.beginPath();                                                      // the stomach
+        c.moveTo(gx, gy); c.bezierCurveTo(gx + 86, gy - 40, gx + 126, gy + 26, gx + 96, gy + 86);
+        c.bezierCurveTo(gx + 78, gy + 118, gx + 22, gy + 104, gx + 10, gy + 58); c.closePath(); c.fill();
+        c.strokeStyle = '#8e4a52'; c.lineWidth = 3; c.stroke();
+        G.label2(gx + 50, gy + 40, 'Stomach', 120, 52, {col: '#e8b0b6'}); }
+      const path = []; { const N = 72, A = sh(112, 116), cxp = gx + sh(168, 162), y0 = gy + 92, y1 = gy + sh(382, 404);
+        for (let i = 0; i <= N; i++) { const u = i / N, k = Math.min(1, u * 3.4);
+          path.push([cxp + Math.sin(u * Math.PI * 2.7 - .75) * A * k, lp(y0, y1, u)]); } }
+      { const seg = 150;                                                                             // the bowel, and the blood darkening in it
+        for (let i = 0; i < seg; i++) { const u = i / seg, q = G.along(path, u), q2 = G.along(path, (i + 1.4) / seg);
+          if (!q || !q2) continue; c.strokeStyle = G.mix('#c9848a', '#8a6a62', u); c.lineWidth = 26; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(q[0], q[1]); c.lineTo(q2[0], q2[1]); c.stroke();
+          c.strokeStyle = G.mix('#9e1822', '#120c0a', Math.pow(u, .7)); c.lineWidth = 15;
+          c.beginPath(); c.moveTo(q[0], q[1]); c.lineTo(q2[0], q2[1]); c.stroke();
+          if (i % 7 === 0) { const a = Math.atan2(q2[1] - q[1], q2[0] - q[0]) + 1.57;                 // the folds of the bowel
+            c.strokeStyle = 'rgba(90,40,40,.3)'; c.lineWidth = 2.4; c.beginPath();
+            c.moveTo(q[0] + Math.cos(a) * 12, q[1] + Math.sin(a) * 12);
+            c.lineTo(q[0] - Math.cos(a) * 12, q[1] - Math.sin(a) * 12); c.stroke(); } } }
+      for (let i = 0; i < 7; i++) { const u = ((since * .16 + i / 7) % 1), q = G.along(path, u);      // what is left of the red cells
+        if (q) G.rbc(q[0], q[1], 7, i, G.mix('#c01828', '#20130e', Math.pow(u, .6)), .95); }
+      LB(gx + 130, gy + 126, sh('Red where it leaves the artery', 'Red at the start'), sh(300, 300), sh(52, 48), {col: '#e06a62', fs: 14});
+      LB(gx + 340, gy + 356, sh('Black and tarry by the time it arrives', 'Black by the end'),
+        sh(300, 300), sh(560, 560), {col: '#b9a89c', fs: 14});
+      if (!G.clean) { panel(sh(392, 300), 96, 206, [['Blood is protein. Digested'], ['and absorbed, the liver turns'],
+          ['it into urea, so the urea climbs'], ['while the kidney is untouched.']], 'WHY THE UREA IS HIGH', am);
+        const X = sh(392, 300), Y = 252;
+        c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(X, Y, 206, 150, 10); c.fill(); G.taken(X, Y, 206, 150);
+        c.strokeStyle = G.rgba('#8fd8ff', .5); c.lineWidth = 1.5; c.stroke();
+        G.text(X + 12, Y + 24, 'HIS TWO NUMBERS', {al: 'left', fs: 12, col: '#8fd8ff', raw: 1});
+        G.text(X + 12, Y + 52, 'BUN', {al: 'left', fs: 13, col: '#9fb3c2', raw: 1});
+        G.text(X + 194, Y + 52, '58 mg/dL', {al: 'right', fs: 14, col: am, raw: 1});
+        G.text(X + 12, Y + 76, 'Creatinine', {al: 'left', fs: 13, col: '#9fb3c2', raw: 1});
+        G.text(X + 194, Y + 76, '1.1 mg/dL', {al: 'right', fs: 14, col: g1, raw: 1});
+        G.text(X + 12, Y + 104, 'Ratio', {al: 'left', fs: 13, col: '#9fb3c2', raw: 1});
+        G.text(X + 194, Y + 104, '53', {al: 'right', fs: 18, col: rd, w: 800, raw: 1});
+        G.text(X + 12, Y + 132, 'Above about 30: bleeding from above', {al: 'left', fs: 11, col: '#9fb3c2', raw: 1}); }
+    }
+    else if (n === 2) {                                     // ---- every cell full, half the cells gone
+      const tube = (y, hb, nc, ttl, col) => { const X = sh(20, 16), W = sh(392, 430), H = 74;
+        c.fillStyle = '#3a1418'; c.beginPath(); c.roundRect(X, y, W, H, H / 2); c.fill();
+        c.strokeStyle = '#9c4a52'; c.lineWidth = 5; c.stroke();
+        for (let i = 0; i < nc; i++) { const u = ((G.t * .12 + i / nc) % 1);
+          G.rbc(X + 16 + u * (W - 32), y + H / 2 + Math.sin(i * 2.3 + u * 5) * 17, 15, i * 3, '#d6242c', 1);
+          }
+        if (!G.clean) { G.text(X + 8, y - 10, ttl, {al: 'left', fs: 14, col: col, w: 700, raw: 1}); G.taken(X, y - 26, W, 20); }
+        G.text(X + W - 8, y - 10, 'Hb ' + hb, {al: 'right', fs: 15, col: col, w: 800, raw: 1});
+        return {X, W, H}; };
+      const a = tube(sh(132, 150), '13.5 g/dL', 14, 'HIS BLOOD BEFORE', g1);
+      const b = tube(sh(316, 350), '6.8 g/dL', 7, 'HIS BLOOD NOW', rd);
+      LB(a.X + a.W * .5, sh(132, 150) + 37, sh('Fourteen cells, every one of them full', 'Before: full vessel'),
+        sh(300, 300), sh(62, 48), {col: g1, fs: 14});
+      LB(b.X + b.W * .5, sh(316, 350) + 37, sh('Seven cells, and every one of them is full too: 96%', 'Now: half as many, still 96%'),
+        sh(280, 300), sh(560, 560), {col: rd, fs: 14});
+      if (!G.clean) { const X = 430, Y = 120, W = 170, BH = 150;
+        c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(X, Y, W, 300, 10); c.fill(); G.taken(X, Y, W, 300);
+        c.strokeStyle = G.rgba('#8fd8ff', .5); c.lineWidth = 1.5; c.stroke();
+        G.text(X + W / 2, Y + 24, 'OXYGEN DELIVERED', {fs: 12, col: '#8fd8ff', raw: 1});
+        G.text(X + W / 2, Y + 42, 'mL a minute', {fs: 11, col: '#9fb3c2', raw: 1});
+        [['Before', 886, g1], ['Now', 542, rd]].forEach(([k, v, col], i) => { const bx = X + 26 + i * 80, by = Y + 62;
+          c.fillStyle = 'rgba(255,255,255,.07)'; c.fillRect(bx, by, 52, BH);
+          c.fillStyle = col; c.fillRect(bx, by + BH * (1 - v / 900), 52, BH * (v / 900));
+          G.text(bx + 26, by + BH + 20, k, {fs: 12, col: '#9fb3c2', raw: 1});
+          G.text(bx + 26, by + BH * (1 - v / 900) - 8, String(v), {fs: 15, col: col, w: 800, raw: 1}); });
+        G.text(X + 12, Y + 258, 'Output x hemoglobin x', {al: 'left', fs: 12, col: wt, raw: 1});
+        G.text(X + 12, Y + 280, 'how full each cell is.', {al: 'left', fs: 12, col: wt, raw: 1});
+        panel(sh(16, 16), 448, 400, [['It reports the share of the hemoglobin in front'],
+          ['of it that is carrying oxygen. It cannot see the'], ['hemoglobin that has run into his bowel.']], 'WHY 96% LOOKS FINE', am); }
+    }
+    else if (n === 3) {                                     // ---- the heart goes short without a clot
+      const beat = ((since * 124 / 60) % 1);
+      { const X = sh(16, 14), Y = sh(96, 104), W = sh(300, 330), H = 96;                            // his artery, cut lengthwise
+        c.fillStyle = '#c4666a'; c.beginPath(); c.roundRect(X, Y, W, H, 14); c.fill();
+        c.save(); c.beginPath(); c.roundRect(X, Y, W, H, 14); c.clip();
+        c.fillStyle = '#3a0a10'; c.beginPath();                                                      // the channel, with the old narrowing in it
+        for (let i = 0; i <= 80; i++) { const u = i / 80, k = 1 - .66 * Math.exp(-Math.pow((u - .5) / .12, 2));
+          c.lineTo(X + u * W, Y + H / 2 - H * .3 * k); }
+        for (let i = 80; i >= 0; i--) { const u = i / 80, k = 1 - .66 * Math.exp(-Math.pow((u - .5) / .12, 2));
+          c.lineTo(X + u * W, Y + H / 2 + H * .3 * k); } c.closePath(); c.fill();
+        c.fillStyle = '#e8d8b0'; c.beginPath();                                                      // the plaque: old, smooth, firm
+        for (const s of [-1, 1]) { c.moveTo(X + W * .24, Y + H / 2 + s * H * .3);
+          for (let i = 0; i <= 60; i++) { const u = .24 + i / 60 * .52, k = 1 - .66 * Math.exp(-Math.pow((u - .5) / .12, 2));
+            c.lineTo(X + u * W, Y + H / 2 + s * H * .3 * k); }
+          c.lineTo(X + W * .76, Y + H / 2 + s * H * .3); c.closePath(); } c.fill();
+        c.strokeStyle = '#fff2d4'; c.lineWidth = 3;                                                  // the cap over it, thick and unbroken
+        for (const s of [-1, 1]) { c.beginPath();
+          for (let i = 0; i <= 60; i++) { const u = .24 + i / 60 * .52, k = 1 - .66 * Math.exp(-Math.pow((u - .5) / .12, 2));
+            c.lineTo(X + u * W, Y + H / 2 + s * H * .3 * k); } c.stroke(); }
+        for (let i = 0; i < 7; i++) { const u = ((G.t * .3 + i / 7) % 1), k = 1 - .66 * Math.exp(-Math.pow((u - .5) / .12, 2));
+          G.rbc(X + u * W, Y + H / 2 + Math.sin(i * 2.1 + u * 6) * H * .2 * k, 7, i, '#c8242c', .9); }
+        c.restore();
+        c.strokeStyle = '#8e4a52'; c.lineWidth = 3; c.beginPath(); c.roundRect(X, Y, W, H, 14); c.stroke();
+        LB(X + W * .5, Y + H * .2, sh('The same narrowing for years: no crack, no clot', 'No crack, no clot'),
+          sh(270, 300), sh(50, 46), {col: '#e8d8b0', fs: 14}); }
+      { const cx = sh(186, 190), cy = sh(400, 426), R = sh(108, 116);                               // the left ventricle cut across
+        c.fillStyle = '#8e2834'; c.beginPath(); c.arc(cx, cy, R, 0, T); c.fill();
+        c.fillStyle = G.mix('#8e2834', '#cfa9a2', .8); c.beginPath(); c.arc(cx, cy, R * .58, 0, T); c.fill();    // the inner layer, pale
+        c.fillStyle = '#2a0c10'; c.beginPath(); c.arc(cx, cy, R * .42, 0, T); c.fill();               // the cavity
+        c.strokeStyle = 'rgba(255,190,180,.16)'; c.lineWidth = 2;
+        for (let i = 0; i < 26; i++) { const a = i / 26 * T; c.beginPath();
+          c.moveTo(cx + Math.cos(a) * R * .44, cy + Math.sin(a) * R * .44); c.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); c.stroke(); }
+        c.strokeStyle = '#e08a86'; c.lineWidth = 9; c.lineCap = 'round';                              // the artery lying on the surface
+        c.beginPath(); c.arc(cx, cy, R * 1.04, -2.1, 1.1); c.stroke();
+        c.strokeStyle = '#6a1218'; c.lineWidth = 3.4; c.beginPath(); c.arc(cx, cy, R * 1.04, -2.1, 1.1); c.stroke();
+        for (let i = 0; i < 7; i++) { const a = -2.0 + i * .52; c.strokeStyle = '#e08a86'; c.lineWidth = 4.6;   // and the branches that dive in
+          c.beginPath(); c.moveTo(cx + Math.cos(a) * R * 1.04, cy + Math.sin(a) * R * 1.04);
+          c.lineTo(cx + Math.cos(a + .06) * R * .66, cy + Math.sin(a + .06) * R * .66); c.stroke(); }
+        LB(cx, cy - R * .5, sh('The inner third goes pale first', 'The inner third goes pale'),
+          sh(250, 300), sh(560, 560), {col: '#cfa9a2', fs: 14});
+        G.label2(cx - R * 1.16, cy + R * .4, 'Fed from the outside in', 62, 512, {col: '#e08a86'}); }
+      if (!G.clean) { const X = 368, Y = 96, W = 238;                                                 // how long the gap between beats is
+        c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(X, Y, W, 196, 10); c.fill(); G.taken(X, Y, W, 196);
+        c.strokeStyle = G.rgba(am, .5); c.lineWidth = 1.5; c.stroke();
+        G.text(X + 12, Y + 24, 'THE INNER LAYER IS FED', {al: 'left', fs: 12, col: am, raw: 1});
+        G.text(X + 12, Y + 42, 'BETWEEN BEATS, NOT DURING THEM', {al: 'left', fs: 11, col: am, raw: 1});
+        [['At 124 a minute', .484, .30, rd], ['At 88 a minute', .682, .32, g1]].forEach(([k, cyc, sys, col], i) => {
+          const by = Y + 72 + i * 58, bw = W - 24, sc = bw / .7;
+          G.text(X + 12, by, k, {al: 'left', fs: 12, col: '#9fb3c2', raw: 1});
+          c.fillStyle = '#6a3a44'; c.fillRect(X + 12, by + 8, sys * sc, 20);
+          c.fillStyle = col; c.fillRect(X + 12 + sys * sc, by + 8, (cyc - sys) * sc, 20);
+          G.text(X + 12 + sys * sc + (cyc - sys) * sc / 2, by + 23, ((cyc - sys) * 1000).toFixed(0) + ' ms', {fs: 12, col: '#0d1117', w: 800, raw: 1}); });
+        G.text(X + 12, Y + 188, 'The squeeze is dark, the filling is lit', {al: 'left', fs: 11, col: '#9fb3c2', raw: 1});
+        panel(368, 308, 238, [['Troponin 0.42 then 0.86 ng/mL', am], ['A real heart attack, counted as one'],
+          ['Type 2: starvation, not a clot', rd], ['Opening the artery treats the wrong thing']], 'WHAT THE BLOOD TEST SAYS', '#8fd8ff'); }
+      if (beat < .3) G.glow(sh(170, 180), sh(392, 420), sh(120, 130), rd, .1);
+    }
+    else if (n === 4) {                                     // ---- a unit of red cells, and the line comes back
+      const run = cl((since - .6) / 3.4);
+      { const bx = sh(96, 92), by = sh(70, 66);                                                       // the bag of red cells
+        c.fillStyle = '#5c0f16'; c.beginPath(); c.roundRect(bx - 42, by, 84, 110, 12); c.fill();
+        c.fillStyle = '#9c1420'; c.beginPath(); c.roundRect(bx - 42, by + 110 * (1 - (1 - run) * .8), 84, 110 * (1 - run) * .8 + 1, 12); c.fill();
+        c.strokeStyle = '#d8dee6'; c.lineWidth = 2.5; c.beginPath(); c.roundRect(bx - 42, by, 84, 110, 12); c.stroke();
+        c.fillStyle = '#d8dee6'; c.fillRect(bx - 16, by - 14, 32, 16);
+        if (!G.clean) { G.text(bx, by + 40, 'RED CELLS', {fs: 12, col: '#ffd0d0', w: 700, raw: 1});
+          G.text(bx, by + 60, 'one unit', {fs: 11, col: '#e0a0a0', raw: 1}); }
+        const line = [[bx, by + 112], [bx + 30, by + 210], [bx + 16, by + 300], [sh(120, 116), sh(400, 432)]];
+        G.duct(line, 4, {wall: '#cfd8e0', lum: '#7a1016', wt: 2});
+        for (let i = 0; i < 6; i++) { const u = ((G.t * .35 + i / 6) % 1), q = G.along(line, u);
+          if (q && run > .05) G.rbc(q[0], q[1], 6, i, '#c8242c', .95); } }
+      { const X = sh(96, 100), Y = sh(388, 420), W = sh(276, 340), H = 78;                            // the vessel filling up again
+        c.fillStyle = '#3a1418'; c.beginPath(); c.roundRect(X, Y, W, H, H / 2); c.fill();
+        c.strokeStyle = '#9c4a52'; c.lineWidth = 5; c.stroke();
+        const nc = 7 + Math.round(run * 7);
+        for (let i = 0; i < nc; i++) { const u = ((G.t * .12 + i / nc) % 1);
+          G.rbc(X + 18 + u * (W - 36), Y + H / 2 + Math.sin(i * 2.3 + u * 5) * 18, 15, i * 3, '#d6242c', 1); }
+        G.text(X + W - 8, Y - 10, 'Hb ' + (6.8 + run * 3.2).toFixed(1) + ' g/dL', {al: 'right', fs: 15, col: g1, w: 800, raw: 1});
+        LB(X + W * .5, Y + H * .5, sh('Three units: hemoglobin about 10 g/dL', 'Hemoglobin about 10'),
+          sh(280, 300), sh(560, 560), {col: g1, fs: 14}); }
+      if (!G.clean) { const X = 400, Y = 70, W = 206;
+        c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(X, Y, W, 188, 10); c.fill(); G.taken(X, Y, W, 188);
+        c.strokeStyle = G.rgba(g1, .5); c.lineWidth = 1.5; c.stroke();
+        G.text(X + 12, Y + 24, 'WHAT CHANGES WITH IT', {al: 'left', fs: 12, col: g1, raw: 1});
+        G.text(X + 128, Y + 46, 'before', {al: 'right', fs: 11, col: '#9fb3c2', raw: 1});
+        G.text(X + 194, Y + 46, 'after', {al: 'right', fs: 11, col: '#9fb3c2', raw: 1});
+        [['Hemoglobin', '6.8', '10'], ['Rate', '124', '88'], ['Pressure', '92/56', '118/70'],
+          ['Oxygen out', '542', '741'], ['ST in V5', '1 mm down', 'back']].forEach(([k, a, b], i) => { const yy = Y + 70 + i * 23;
+          G.text(X + 12, yy, k, {al: 'left', fs: 12, col: '#9fb3c2', raw: 1});
+          G.text(X + 128, yy, a, {al: 'right', fs: 12, col: wt, raw: 1});
+          G.text(X + 194, yy, b, {al: 'right', fs: 12, col: g1, raw: 1}); });
+        panel(400, 276, 206, [['3,504 people, heart attack'], ['with anemia. Trigger 7 to 8'], ['against 10: death or another'],
+          ['heart attack 16.9% against'], ['14.5%, p = 0.07.', am]], 'MINT, 2023', '#8fd8ff'); }
+    }
+    else { // n === 5                                       // ---- a clip on the vessel, and the layer grows back
+      const heal = cl((since - 1.2) / 3.6), X = 8, W = sh(374, 600), Y = sh(256, 296);
+      const w0 = wall(X, Y, W, {hole: 1 - heal * .62, hx: X + W * .42, hw: sh(104, 116), muc: .15 + heal * .85});
+      { const cx = w0.hx, cy = w0.ay;                                                                // the clip across the vessel in the floor
+        c.strokeStyle = '#dfe6ee'; c.lineWidth = 6; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(cx - 26, cy - 22); c.lineTo(cx - 8, cy + 4); c.lineTo(cx - 26, cy + 28); c.stroke();
+        c.beginPath(); c.moveTo(cx + 26, cy - 22); c.lineTo(cx + 8, cy + 4); c.lineTo(cx + 26, cy + 28); c.stroke();
+        c.strokeStyle = '#9fb3c2'; c.lineWidth = 3; c.beginPath(); c.moveTo(cx - 8, cy + 4); c.lineTo(cx + 8, cy + 4); c.stroke();
+        LB(cx, cy, sh('A clip across the vessel: the bleeding stops', 'A clip on the vessel'),
+          sh(250, 300), sh(560, 556), {col: '#dfe6ee', fs: 14}); }
+      LB(X + W * .78, Y - 2, sh('The mucus layer builds back', 'The layer builds back'), sh(240, 300), sh(52, 48), {col: MUC, fs: 14});
+      if (!G.clean) { const PX = 462, PY = 92, R = 58;                                                // an acid-making cell, and the blocker on its pump
+        c.fillStyle = '#e8b4ae'; c.beginPath(); c.ellipse(PX + R, PY + R, R, R * .88, 0, 0, T); c.fill();
+        c.strokeStyle = '#b4767a'; c.lineWidth = 3; c.stroke();
+        c.fillStyle = '#51306f'; c.beginPath(); c.ellipse(PX + R * .7, PY + R * 1.2, R * .26, R * .22, 0, 0, T); c.fill();
+        c.fillStyle = '#7ec8f0'; c.beginPath(); c.roundRect(PX + R * 1.5, PY + R * .6, 22, 44, 8); c.fill();   // the pump in its wall
+        c.fillStyle = '#ffd23c'; c.beginPath(); c.roundRect(PX + R * 1.5 + 4, PY + R * .6 - 16, 14, 18, 5); c.fill();
+        for (let i = 0; i < 4; i++) { const u = ((G.t * .3 + i / 4) % 1);                              // the acid it can no longer send out
+          G.ion(PX + R * 1.5 + 11 + u * 26, PY + R * .8 + Math.sin(i * 2) * 12, 'H', '#ff9a8a', 8, .25 * (1 - u)); }
+        G.text(PX + R, PY + R * 2.2, 'The pump, shut down', {fs: 12, col: '#8fd8ff', raw: 1});
+        G.taken(PX, PY + R * 2.1, R * 2.4, 20);
+        panel(392, 286, 214, [['The naproxen stops for good'], ['An acid blocker: platelets'], ['cannot hold a plug in acid'],
+          ['Test for H. pylori'], ['Aspirin back in a few days:', am], ['he still has a stent', am]], 'THE REST OF THE PLAN', g1); }
+    }
+    // his own tracing: V5, the line a millimetre down until the blood is back
+    { const hr = n === 4 || n === 5 ? 88 : 124, per = 60 / hr, beats = [];
+      const st = n === 5 ? 0 : n === 4 ? -.02 : -.056;
+      for (let k = 0; k < 16; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1, st: st}); }
+      G.ecg(620, 44, 356, 180, beats, G.narrow ? (hr === 124 ? 'EKG V5, 124/min' : 'EKG V5, 88/min')
+        : ['EKG (V5): 124 a minute, the line 1 mm down', 'EKG (V5): 124 a minute, nothing to see outside',
+          'EKG (V5): the line is down in most leads, not one territory', 'EKG (V5): 1 mm down, no clot behind it',
+          'EKG (V5): 88 a minute, the line coming back', 'EKG (V5): 88 a minute, back on the baseline'][n]); }
+    { const rows = [[['Hemoglobin 6.8 g/dL', rd], ['Pulse 124, BP 92/56', am], ['Aspirin and naproxen, no acid blocker'], ['Black stools for two days', '#9fb3c2']],
+      [['Hemoglobin 6.8 g/dL', rd], ['Pulse 124, BP 92/56', am], ['BUN 58 with creatinine 1.1: ratio 53'], ['Nothing red to see, only black', '#9fb3c2']],
+      [['Hemoglobin 6.8 g/dL', rd], ['Pulse 124, BP 92/56', am], ['SpO2 96%, and that is normal', g1], ['Oxygen out 886 to 542 mL/min', am]],
+      [['Hemoglobin 6.8 g/dL', rd], ['Pulse 124: filling time halved', am], ['Troponin 0.42 then 0.86'], ['Type 2: no clot to open', '#9fb3c2']],
+      [['Hemoglobin about 10 g/dL', g1], ['Pulse 88, BP 118/70', g1], ['Oxygen out 542 to 741 mL/min', g1], ['No loading doses, no heparin', am]],
+      [['Hemoglobin about 10 g/dL', g1], ['Pulse 88, BP 118/70', g1], ['Clip, acid blocker, no naproxen', g1], ['Aspirin back within days', am]]][n];
+      G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }
+  }
+});
+
 })();
