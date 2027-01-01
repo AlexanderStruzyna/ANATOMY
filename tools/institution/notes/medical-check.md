@@ -284,3 +284,33 @@ No clinician has reviewed these pages. Points without a source that was read:
 - The look-alike table (giant cell myocarditis, Lyme, ARVC, lamin gene, old heart attack) is general knowledge.
 - Race: the number 3.8 comes from a study of US women. The text says that it proves nothing in her. Please check the tone.
 - The question about methotrexate taken daily says that there is an antidote (a special form of folic acid) and that he goes to the hospital now.
+
+## heart:icimyo (realtor, 63, heart inflammation after ipilimumab and nivolumab), PR 680, 2027-01-01
+- Usual ranges (NIF, CK, AST, creatinine, TSH, CVP, cardiac index) are general knowledge. Cardiac index, SvO2 and CVP come from the simulator. 245 times the limit assumes an upper limit of 0.04 ng/mL for troponin I.
+- Her body surface (1.78 m²) is worked out with the Mosteller formula. The amounts for one beat (73, 51 and 63 mL) follow from the simulator's cardiac index and are not measured.
+- The course is the simulator's: wire, methylprednisolone, then abatacept and ruxolitinib, then her own rhythm. That the block was still there after the steroid, and the days between the steps, are my reading.
+- The borders for the breath (NIF −30, vital capacity 20 mL/kg, 30% loss) come from people with Guillain-Barré syndrome. No study with borders for this illness was found.
+- The counting test: two numbers a second, 25 or more, from studies in myasthenia gravis.
+- Magnesium, succinylcholine with a CK of 6,400, opioids and sleeping pills in weak breathing muscles: general knowledge, no source read. Ciprofloxacin: from its label.
+- Atropine does not help a wide backup: general knowledge. That her arteries are checked on the first day comes from the case text of the simulator.
+- How methylprednisolone, abatacept and ruxolitinib work in the T cell: general knowledge.
+- The Paris study (Cancer Discov 2023) treated its groups one after the other. The text says that it is a hint and no proof. Please check the sentence on the 28 published patients, of whom 12 died.
+- Steroid timing and dose (Circulation 2020): looked back, no lots drawn. Said on the page.
+- Thyroid tablet in a small dose, the pituitary gland after the end of prednisone, sugar, stomach, bones: general advice. That both infusions hit the pituitary gland more often is sourced.
+- Going back to work, sport after some months, a monitor for some weeks, dark urine as an alarm: general advice without a source.
+- Whether α-myosin is the target is left open on purpose, because two studies disagree.
+- The look-alike table is general knowledge.
+
+## heart:brady-drugs (retired cook, 80, BRASH), PR 680, 2027-01-01
+- The introduction and the simulator text said that metoprolol piles up when the kidneys fail. The US label of metoprolol succinate says that level and half-life do not differ to a clinically relevant degree in renal failure. The text now says that the usual effect of metoprolol adds to the potassium. In shock the liver may also receive less blood, which could raise the level; the lesson does not mention it.
+- Cardiac index, SvO2, CVP and all numbers after the treatment come from the simulator, where calcium, insulin with dextrose, fluid and epinephrine are one step.
+- Kidney function 51 and 21 mL/min is calculated with the 2021 CKD-EPI formula from the two creatinine values. The lesson says that the formula is too friendly while creatinine is rising.
+- That the muscle of the atria falls silent before the ventricles is general knowledge; the source (Barold 2014) says it for pacing in the atria.
+- Calcium gluconate 30 mL of 10%, 5 units of insulin for weak kidneys, a second 25 g of dextrose over 5 hours below 126 mg/dL, checks every 30 minutes and then every hour for 6 hours, lisinopril again below 5.5 mEq/L: from the review in Australian Prescriber, October 2026 (values changed from mmol/L). US hospitals may have other rules.
+- The falls of 0.8, 1.1 and 1.3 mEq/L are averages of a French trial with 10 units of insulin, simply taken from his 6.3.
+- Fluid in small portions: no volume is named. The choice of Ringer's rests on a small trial in kidney transplants (51 people).
+- The relative risks 12, 7 and 0.8 come from one hospital (188 people with potassium of 6.5 or more). His own value is a little lower.
+- Order in which the three tablets return, and the doubt about spironolactone at a slightly low ejection fraction: reading of the review and general practice, not a guideline quote.
+- The plan for days of illness: the source says that its benefit is not proven. Pausing lisinopril and spironolactone, keeping metoprolol and calling below a pulse of 50 is my wording.
+- Salt substitutes, timolol eye drops, less urine than 0.5 mL/kg per hour: general knowledge.
+- The look-alike table is general knowledge.
