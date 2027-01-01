@@ -982,3 +982,17 @@ No clinician has reviewed these pages. Points without a source that was read:
 - "Exchange the medicines before a pregnancy, ultrasound about three months later": AHA/ACC/HFSA 2022, table on pregnancy.
 - Gene test and insurance: National Human Genome Research Institute, read through a web search.
 - Driving: no numbers, rules differ between states.
+
+## heart:dynlvoto (74-year-old woman, septic shock, epinephrine shuts the way out of her heart), PR 766, 2027-01-01
+- Body surface (1.58 m²), blood with each beat (21, 33, 42, 56 mL) and the gradients after vasopressin (about 30) and esmolol (about 10) are ours. The simulator gives 84 and about 40.
+- The Surviving Sepsis guideline of 2026 was read in its summary and in a review in open access, not as the full text. The lesson quotes: 30 mL/kg in three hours, antibiotic within one hour, MAP 60 to 65 from age 65 on, no beta blockers in septic shock, help the water out after the first phase.
+- "Lower epinephrine every few minutes while norepinephrine goes on and fluid starts": usual practice, no trial. Correct for a pressure of 72/44?
+- 500 mL in about 15 minutes, twice, with a look between: usual practice.
+- Vasopressin: label doses (0.01, steps of 0.005, little experience above 0.07 units a minute). Many units use a fixed 0.03 to 0.04.
+- Esmolol without the first large dose, 50 micrograms for each kilogram a minute: ours. The lesson says openly that the guideline advises against beta blockers in septic shock and that this is an exception for the shut way out.
+- Order for stopping: norepinephrine, then vasopressin, then esmolol. Ours, fits the vasopressin label.
+- Piperacillin with tazobactam 2.25 g every six hours at a creatinine clearance of 27 mL a minute is the label dose; "first dose in full" is common teaching without a source in the lesson.
+- ERCP with a stent within about 12 hours once the circulation is steadier, the stone in a second ERCP, the gallbladder in the same stay if her heart allows it. Sedation for the ERCP in small doses with phenylephrine at hand: usual care, no source of its own.
+- Home tablets: amlodipine and hydrochlorothiazide may come back only if the way out stays free while she bears down; "pause on fever days" is careful advice.
+- The card for the next anesthesia makes an exception for anaphylaxis and cardiac arrest. Is the wording right for you?
+- "Measure the wall again after six to twelve months": common teaching.

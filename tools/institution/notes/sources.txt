@@ -2238,3 +2238,27 @@ familydcm22 | Weak hearts in families, 1,220 people and their relatives (JAMA 20
 genelaw20 | National Human Genome Research Institute, genetic discrimination | https://www.genome.gov/about-genomics/policy-issues/Genetic-Discrimination
 tiredtia09 | Tired after a small stroke or a TIA, 149 people (Stroke 2009) | https://pubmed.ncbi.nlm.nih.gov/19131658/
 befast26 | American Stroke Association, warning signs of a stroke | https://www.stroke.org/en/about-stroke/stroke-symptoms
+emptyrev16 | Slama, a blocked way out in intensive care, a review (Curr Opin Crit Care 2016) | https://pubmed.ncbi.nlm.nih.gov/27054628/
+emptybun26 | The LVOTO bundle, a review for intensive care (Anaesth Crit Care Pain Med 2026) | https://pubmed.ncbi.nlm.nih.gov/41713684/
+emptyhigh15 | Chauvet, a blocked way out early in septic shock, 218 people (Crit Care 2015) | https://pubmed.ncbi.nlm.nih.gov/26082197/
+emptyvaso20 | Vasopressin for a blocked way out in septic shock (Cardiovasc Drugs Ther 2020) | https://pubmed.ncbi.nlm.nih.gov/32488425/
+sscadult26 | Surviving Sepsis Campaign, guideline for adults 2026 (Crit Care Med 2026) | https://pubmed.ncbi.nlm.nih.gov/41869847/
+sscuse26 | Using the 2026 Surviving Sepsis Campaign guideline in practice, a review | https://pmc.ncbi.nlm.nih.gov/articles/PMC13124120/
+stressl23 | STRESS-L, a beta blocker in septic shock, 126 people (JAMA 2023) | https://pubmed.ncbi.nlm.nih.gov/37877587/
+epilactate05 | Levy, epinephrine in septic shock, a review (Crit Care 2005) | https://pubmed.ncbi.nlm.nih.gov/16356239/
+catsepi07 | CATS, epinephrine or two other medicines in septic shock, 330 people (Lancet 2007) | https://pubmed.ncbi.nlm.nih.gov/17720019/
+refillshock25 | ANDROMEDA-SHOCK-2, treatment guided by a fingertip, 1,501 people (JAMA 2025) | https://pubmed.ncbi.nlm.nih.gov/41159835/
+abxhour17 | Seymour, time to treatment in sepsis, 49,331 people (NEJM 2017) | https://pubmed.ncbi.nlm.nih.gov/28528569/
+bileflow18 | Tokyo Guidelines 2018, first treatment of infected bile | https://pubmed.ncbi.nlm.nih.gov/28941329/
+gallflow18 | Tokyo Guidelines 2018, treating an inflamed gallbladder | https://pubmed.ncbi.nlm.nih.gov/29045062/
+gallrev22 | Acute cholecystitis, a review (JAMA 2022) | https://pubmed.ncbi.nlm.nih.gov/35258527/
+septumfram09 | Framingham, a thick upper septum in 3,562 people (Echocardiography 2009) | https://pubmed.ncbi.nlm.nih.gov/19175779/
+smallheart85 | Topol, older people with a small, thick, strong heart (NEJM 1985) | https://pubmed.ncbi.nlm.nih.gov/2857050/
+sepsisheart25 | The heart in sepsis, a review (Chest 2025) | https://pubmed.ncbi.nlm.nih.gov/40912296/
+oldthick21 | Hypertrophic cardiomyopathy after 75, 1,110 people (J Am Heart Assoc 2021) | https://pubmed.ncbi.nlm.nih.gov/33506683/
+vasolab26 | Vasopressin (Vasostrict) injection, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b1147beb-743e-4c62-8927-91192447f8b8
+epishocklab26 | Epinephrine injection, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33fa2443-5c80-4967-98bb-f60d3144421c
+piptazlab26 | Piperacillin and tazobactam injection, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=20c9d676-73c9-44e5-918c-ca9f946a3699
+bileshock16 | Septic shock from infected bile ducts and late drainage, 260 people (2016) | https://pubmed.ncbi.nlm.nih.gov/27506331/
+bilelai92 | Drainage through a camera or an operation, 82 people (N Engl J Med 1992) | https://pubmed.ncbi.nlm.nih.gov/1584258/
+bilestay26 | Gallbladder operation in the same stay after infected bile ducts, 171 people (2026) | https://pubmed.ncbi.nlm.nih.gov/42029962/
