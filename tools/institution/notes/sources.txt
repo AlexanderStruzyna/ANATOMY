@@ -2074,3 +2074,11 @@ cocbeta18 | Beta blockers after cocaine, five studies (Emerg Med J 2018) | https
 stimguide24 | ASAM/AAAP guideline on stimulant use (J Addict Med 2024) | https://pubmed.ncbi.nlm.nih.gov/38669101/
 cocwatch03 | Watching for 9 to 12 hours after cocaine (N Engl J Med 2003) | https://pubmed.ncbi.nlm.nih.gov/12571258/
 cocdeath25 | Deaths with stimulants in the US, 1999 to 2023 (2025) | https://pubmed.ncbi.nlm.nih.gov/40509756/
+fourbox03 | Nohria, warm or cold, wet or dry, 452 people (J Am Coll Cardiol 2003) | https://pubmed.ncbi.nlm.nih.gov/12767667/
+dosetrial11 | Felker, how much furosemide, 308 people (N Engl J Med 2011) | https://pubmed.ncbi.nlm.nih.gov/21366472/
+advor22 | Mullens, acetazolamide in addition, 519 people (N Engl J Med 2022) | https://pubmed.ncbi.nlm.nih.gov/36027559/
+stillwet18 | Rubio-Gracia, water that stays, 1,572 people (Int J Cardiol 2018) | https://pubmed.ncbi.nlm.nih.gov/29544928/
+fourtablets25 | van Essen, medicines for a weak heart, 89 trials (J Am Coll Cardiol 2025) | https://pubmed.ncbi.nlm.nih.gov/40892608/
+strongsafe24 | Warning signs on the fast road of STRONG-HF, 542 people (J Card Fail 2024) | https://pubmed.ncbi.nlm.nih.gov/37820896/
+crtpool22 | Cleland, pacing both walls, 1,738 people (Eur J Heart Fail 2022) | https://pubmed.ncbi.nlm.nih.gov/35490339/
+fourcost26 | Milton, the price of heart failure medicines (Heart Fail Rev 2026) | https://pubmed.ncbi.nlm.nih.gov/42663770/
