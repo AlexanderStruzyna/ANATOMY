@@ -4,8 +4,8 @@ import * as __C from './core.js?v=1041'; window.__simC = __C;   // shared bodyct
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=1191';
 import './ekgrhythms.js?v=1191';   // adds the extra rhythms (bigeminy, bidirectional VT, pre-excited AF and others) that cases use
 import {RX, DX} from './explain.js?v=1191';
-import {SCEN, GROUPS} from './scen.js?v=1193';
-import {PT} from './patients.js?v=1193';
+import {SCEN, GROUPS} from './scen.js?v=1194';
+import {PT} from './patients.js?v=1194';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
