@@ -1899,4 +1899,139 @@ S.push({id: 'hearsnoise', sim: 'heart', lv: 'Tissue', title: 'A pacemaker that h
       : n === 4 ? [['Magnet on: a fixed 85 a minute', g1], ['114/66, awake, noise or no noise', g1], ['No sensing at all while it is on', am], ['On a defibrillator a magnet stops shocks instead', wt]]
       : [['New wire: 70 a minute, 118/70', g1], ['It enters the vein clear of the bones', wt], ['The old wire is capped and left', wt], ['Less sensitive programming is the other fix', am]];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+S.push({id: 'missedbeat', sim: 'heart', lv: 'Tissue', title: 'A pacemaker that misses his own beats', zin: 'myo-ap', zout: 'conduct',
+  kw: /undersens|fail.{0,14}to sense|sensitivity.{0,24}mV|R.?on.?T|spike.{0,20}T wave/i,
+  src: [['How a sensing failure is recognized and what causes it, 1993', P('8379604')],
+    ['How much the signal at a ventricular lead varies from beat to beat, 1993', P('8354808')],
+    ['The vulnerable part of the T wave, measured in people at implant, 1995', P('7586357')],
+    ['A pacing spike on the T wave starting ventricular fibrillation, 2016', P('29497660')]],
+  steps: [{t: 'What it listens for', d: '<b>What you see:</b> his pacemaker cut open on the left, and its one wire running down to the tip, screwed into the wall of his right ventricle. Each of his own beats sweeps along that wall, passes the tip and makes a signal there of <b>11 mV</b>.<br><b>The fence:</b> the device counts a signal as a beat only if it is taller than the <b>sensitivity setting, 2.8 mV</b>. Think of that number as the height of a fence.<br><b>The clock:</b> every beat it hears sets the clock back to zero. The clock is set for one second, which is 60 a minute. His own beats come every 0.83 s, so the clock never runs out and <b>no spike is ever sent</b>. A pacemaker that is working properly mostly sits and watches.'},
+    {t: 'Two weeks ago', d: '<b>What you see:</b> the muscle right around the tip turning pale. Two weeks ago he had a heart attack, and the part of the wall the tip sits in died. Dead muscle makes no electrical signal of its own, and it blocks some of what passes through it.<br><b>What changed:</b> the same beat that made <b>11 mV</b> at the tip now makes <b>2.4 mV</b>. The wire has not moved a millimeter, the chest X-ray is normal, and the impedance is unchanged.<br><b>Why this matters:</b> the fence was set when his signal was tall. Nobody moved the fence, but the thing it has to clear has shrunk.'},
+    {t: 'Under the fence', d: '<b>What you see:</b> his beat reaching the device as <b>2.4 mV</b>, under the <b>2.8 mV</b> fence. The device hears nothing at all, so the clock is never set back.<br><b>What follows:</b> the clock runs out at one second and a spike goes out, <b>60 a minute, while his own heart is beating 72</b>. The two rates drift past each other, so the spikes march through his rhythm and land in a different place each time.<br><b>The name for it:</b> <b>undersensing</b>, or failure to sense. On the strip you see spikes that come too soon after his own beats, where a pacemaker that could hear him would have stayed quiet.'},
+    {t: 'Where the spike lands', d: '<b>What you see:</b> one of his own beats stretched out in time, and a spike sliding across it.<br><b>Inside his own QRS:</b> nothing happens. Those cells are firing already.<br><b>Up to about 0.4 s after it:</b> still nothing. The muscle is in its refractory period, which is to say the cells have fired and cannot fire again yet, however hard they are pushed. The spike is drawn on the strip with no beat after it.<br><b>Later than 0.4 s:</b> the muscle is ready, and the spike starts an extra beat. It starts in the wall of the ventricle instead of the normal wiring, so it is <b>wide</b>, and it comes early. That is what he feels as the fluttering, and that is what his smartwatch called irregular.'},
+    {t: 'The one dangerous moment', d: '<b>What you see:</b> the same beat, with the last part of the <b>T wave</b> marked. In that short window the muscle is halfway back: some cells have recovered and can fire, the ones beside them have not.<br><b>Why that is dangerous:</b> a beat started in a patchy muscle can run in circles instead of sweeping across once. A spike landing there can start <b>ventricular tachycardia or ventricular fibrillation</b>. This is what <b>R on T</b> means.<br><b>Being fair about the risk:</b> it is uncommon at the low outputs modern pacemakers use, and <b>it has not happened to him</b>. It is the reason his undersensing is fixed the same day rather than watched, and the reason the pads stay on him until it is fixed.'},
+    {t: 'A lower fence', d: '<b>What you see:</b> the sensitivity changed from <b>2.8 mV to 1.0 mV</b> at the device check. The bar for the fence drops while his own beat stays the same height.<br><b>The confusing part:</b> a <b>lower number means a lower fence, so the device hears more</b>. More sensitive is a smaller number. It catches people out every time.<br><b>What follows:</b> his 2.4 mV beat now clears 1.0 mV easily. Every beat sets the clock back to zero, the clock never runs out, and the device goes quiet. He is in his own rhythm at <b>72, 124/74</b>, and the pacemaker only steps in if he drops below 60.<br><b>The cost of a low fence:</b> it can begin to hear things that are not beats, which is the opposite problem, oversensing. That is why the fence is set low enough to hear him with room to spare, and no lower.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [];
+    G.bg(n === 3 || n === 4 ? '#15121c' : '#1a0f14', '#05060a');
+    const timing = n === 3 || n === 4, grow = n === 1 ? cl((since - .8) / 2.2) : 1,
+      sig = n === 0 ? 11 : n === 1 ? lp(11, 2.4, grow) : 2.4,
+      fence = n === 5 ? lp(2.8, 1, cl((since - .8) / 2)) : 2.8, heard = sig > fence,
+      own = 60 / 72, el = G.t - D.at;
+
+    if (!timing) {
+      // ---- the chamber, the wall of the right ventricle, and the wire in it
+      c.fillStyle = '#3a0c14'; c.fillRect(0, 0, 610, 600);
+      for (let i = 0; i < 15; i++) { const u = (G.t * .05 + i / 15) % 1, x = 16 + u * 580;
+        G.rbc(x, x > 350 ? 64 + hash(i) * 280 : 290 + hash(i) * 66, 11, i, '#8e1a22', .7); }
+      const WALL = [[0, 436], [110, 414], [230, 386], [340, 378], [460, 390], [610, 412]],
+        wy = x => { for (let i = 1; i < WALL.length; i++) if (x <= WALL[i][0]) return lp(WALL[i - 1][1], WALL[i][1], (x - WALL[i - 1][0]) / (WALL[i][0] - WALL[i - 1][0])); return 412; };
+      c.beginPath(); c.moveTo(0, 600); for (const p of WALL) c.lineTo(p[0], p[1]); c.lineTo(610, 600); c.closePath();
+      const wg = c.createLinearGradient(0, 370, 0, 600); wg.addColorStop(0, '#b4505a'); wg.addColorStop(1, '#6e1c28'); c.fillStyle = wg; c.fill();
+      c.save(); c.clip();
+      for (let i = 0; i < 70; i++) { const x = hash(i) * 630, y = 384 + hash(i + 5) * 220, a = .1 + hash(i + 2) * .3;
+        c.strokeStyle = i % 3 ? 'rgba(96,20,32,.5)' : 'rgba(240,170,158,.2)'; c.lineWidth = 5 + hash(i + 1) * 5; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * 46, y + Math.sin(a) * 46); c.stroke(); }
+      if (n >= 1) { c.save(); c.fillStyle = G.rgba('#b9ab92', .8 * grow); G.blobPath(332, 454, 136 * grow, 62 * grow, 4, .2); c.fill();
+        c.strokeStyle = G.rgba('#8e8470', .85 * grow); c.lineWidth = 2; c.stroke(); c.clip();
+        for (let i = 0; i < 26; i++) { const x = 196 + hash(i) * 272, y = 396 + hash(i + 9) * 116;
+          c.strokeStyle = G.rgba(i % 2 ? '#8e8470' : '#d8cdb8', .55 * grow); c.lineWidth = 2 + hash(i + 4) * 3; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(x, y); c.lineTo(x + 34 + hash(i + 2) * 22, y + 8 - hash(i + 5) * 16); c.stroke(); } c.restore(); }
+      c.restore();
+      // his own beat sweeping along the wall, and the cells it lights
+      const ph = (el % own) / own, front = -70 + ph * 760;
+      for (let i = 0; i < 21; i++) { const x = 18 + i * 28, y = wy(x) + 28, d = x - front,
+          lit = d < 0 && d > -90 ? cl(1 - Math.abs(d + 45) / 45) : 0, scar = n >= 1 && Math.abs(x - 332) < 132 * grow;
+        c.save(); c.translate(x, y); c.fillStyle = scar ? '#c6baa2' : G.mix('#a04a54', '#ff9a8a', lit);
+        c.strokeStyle = 'rgba(28,10,14,.6)'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(-12, -15, 24, 30, 8); c.fill(); c.stroke(); c.restore(); }
+      if (front > 0 && front < 610) G.glow(front, wy(cl(front, 2, 608)) + 28, 44, '#ff9a8a', .22);
+      // the wire, its tip screwed into the wall, and the signal travelling up it
+      const TIP = [336, wy(336) + 6], LEAD = [[110, 252], [164, 292], [232, 330], [294, 356], TIP];
+      G.duct(LEAD, 9, {wall: '#cbd2d8', lum: '#6d747c', wt: 3});
+      c.save(); c.translate(TIP[0], TIP[1]); c.strokeStyle = '#e8eef4'; c.lineWidth = 4.5; c.lineCap = 'round';
+      c.beginPath(); for (let i = 0; i < 22; i++) c.lineTo(Math.sin(i * .9) * 10, i * 1.6); c.stroke(); c.restore();
+      const dt = (front - TIP[0]) / 760 * own;
+      if (dt > 0 && dt < .34) for (const o of [0, .1, .2]) { const q = (dt - o) / .3; if (q > 0 && q < 1) {
+        const Pp = G.along(LEAD, 1 - q); G.dot(Pp[0], Pp[1], 3 + sig * .42, heard ? '#5fe08a' : '#ff9a8a', 6, 1 - q * .5); } }
+      // the spike the device sends when it has heard nothing
+      if (n === 2) { const fu = (el % 1) / .22; if (fu < 1) { const Pp = G.along(LEAD, fu); G.dot(Pp[0], Pp[1], 7, '#ffd76a', 10); }
+        const ru = (el % 1) - .22; if (ru > 0 && ru < .5) { c.strokeStyle = G.rgba('#ffd76a', .8 * (1 - ru * 2)); c.lineWidth = 4;
+          c.beginPath(); c.arc(TIP[0], TIP[1], 14 + ru * 150, 0, T); c.stroke(); } }
+      // ---- inside the pacemaker: the clock it keeps and the fence it listens over
+      { const PX = 14, PY = 14, PW = 330, PH = 238, CX = PX + 68, CY = PY + 92, R = 38,
+          shown = n === 1 || heard, per = shown ? own : 1, u = (el % per) / 1;
+        c.fillStyle = 'rgba(8,14,20,.92)'; c.strokeStyle = '#9fb3c2'; c.lineWidth = 2;
+        c.beginPath(); c.roundRect(PX, PY, PW, PH, 18); c.fill(); c.stroke(); G.taken(PX - 6, PY - 6, PW + 12, PH + 14);
+        G.text(PX + PW / 2, PY + 26, 'INSIDE THE PACEMAKER', {fs: 13, col: '#9fb3c2', raw: 1});
+        c.fillStyle = 'rgba(4,8,12,.9)'; c.strokeStyle = '#9fb3c2'; c.lineWidth = 2; c.beginPath(); c.arc(CX, CY, R, 0, T); c.fill(); c.stroke();
+        for (let i = 0; i < 12; i++) { const a = i / 12 * T - Math.PI / 2; c.strokeStyle = 'rgba(159,179,194,.55)'; c.lineWidth = 2;
+          c.beginPath(); c.moveTo(CX + Math.cos(a) * (R - 8), CY + Math.sin(a) * (R - 8)); c.lineTo(CX + Math.cos(a) * (R - 3), CY + Math.sin(a) * (R - 3)); c.stroke(); }
+        c.strokeStyle = G.rgba(shown ? '#5fe08a' : '#ff7a6a', .9); c.lineWidth = 8; c.lineCap = 'round';
+        c.beginPath(); c.arc(CX, CY, R - 16, -Math.PI / 2, -Math.PI / 2 + cl(u) * T); c.stroke();
+        const a2 = -Math.PI / 2 + cl(u) * T; c.strokeStyle = '#e8eef4'; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(CX, CY); c.lineTo(CX + Math.cos(a2) * (R - 12), CY + Math.sin(a2) * (R - 12)); c.stroke();
+        c.fillStyle = '#e8eef4'; c.beginPath(); c.arc(CX, CY, 5, 0, T); c.fill();
+        if (!shown && (el % 1) < .16) G.glow(CX, CY, 72, '#ffd76a', .4);
+        if (!G.narrow) G.text(PX + 224, PY + 84, shown ? 'Every beat he makes resets it' : 'Nothing heard: it runs out and fires', {fs: 14, col: shown ? '#cfdbe4' : '#ff9a8a', w: 196});
+        const V = 12, BX = PX + 104, BW = 148;
+        for (const [i, row] of [['His beat', sig, heard ? '#5fe08a' : '#ff9a8a'], ['Fence', fence, '#ffd76a']].entries()) {
+          const y = PY + 142 + i * 30; c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(BX, y, BW, 16);
+          c.fillStyle = row[2]; c.fillRect(BX, y, BW * cl(row[1] / V), 16);
+          c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1.2; c.strokeRect(BX, y, BW, 16);
+          G.text(BX - 8, y + 13, row[0], {fs: 13, col: '#cfdbe4', al: 'right', raw: 1});
+          G.text(BX + BW + 8, y + 13, row[1].toFixed(1) + ' mV', {fs: 13, col: row[2], al: 'left', raw: 1}); }
+        G.text(PX + PW / 2, PY + 214, n === 1 ? 'The same beat now gives 2.4 mV' : heard ? 'Heard: the clock restarts' : 'Not heard: the clock runs on', {fs: 14, col: n === 1 ? am : heard ? g1 : rd, raw: 1}); }
+      if (n === 0) G.label(TIP[0], TIP[1], 'The tip, screwed into the wall', 420, 560, {fs: 14, col: '#cbd2d8'});
+      if (n === 1) G.label(336, 466, 'The muscle here died two weeks ago', 330, 576, {fs: 14, col: '#e8dcc0'});
+      if (n === 2) G.label(TIP[0], TIP[1] - 10, 'A spike every second, wanted or not', 430, 556, {fs: 14, col: '#ffd76a'});
+      if (n === 5) G.label(TIP[0], TIP[1], 'The wire and the scar are unchanged', 430, 560, {fs: 14, col: '#cbd2d8'});
+    } else {
+      // ---- one of his own beats, stretched out, with a spike sliding across it
+      const X = t => 40 + t / .8 * 530, Y0 = 272, gs = (t, m, w) => Math.exp(-(((t - m) / w) ** 2));
+      c.fillStyle = 'rgba(8,14,20,.85)'; c.strokeStyle = 'rgba(159,179,194,.35)'; c.lineWidth = 1.4;
+      c.beginPath(); c.roundRect(20, 140, 570, 260, 14); c.fill(); c.stroke();
+      G.text(305, 66, n === 4 ? 'The one dangerous moment' : 'Where each spike lands', {fs: 19, col: '#e8eef4', w: 560});
+      if (!G.narrow) G.text(305, 104, n === 4 ? 'The same beat of his, with the risky window marked. This is a risk, not something that has happened to him.' : 'One of his own beats, stretched out in time. The spike slides a little later in it each time, because 60 and 72 do not match.', {fs: 14, col: '#9fb3c2', w: 560});
+      for (const z of [[.05, .17, 'rgba(120,140,160,.22)', G.narrow ? 'His beat' : 'In his own beat'], [.17, .4, 'rgba(255,122,106,.16)', G.narrow ? 'Asleep' : 'The cells are asleep'], [.4, .8, 'rgba(95,224,138,.14)', G.narrow ? 'Ready' : 'Ready again']]) {
+        c.fillStyle = z[2]; c.fillRect(X(z[0]), 156, X(z[1]) - X(z[0]), 200);
+        G.text(n === 4 && z[0] === .17 ? (X(.17) + X(.3)) / 2 : (X(z[0]) + X(z[1])) / 2, 318, z[3], {fs: 14, col: '#cfdbe4', w: X(z[1]) - X(z[0]) - 10}); }
+      if (n === 4) { c.fillStyle = 'rgba(255,122,106,.3)'; c.fillRect(X(.3), 156, X(.4) - X(.3), 200);
+        c.save(); c.setLineDash([6, 4]); c.strokeStyle = '#ff7a6a'; c.lineWidth = 2; c.strokeRect(X(.3), 156, X(.4) - X(.3), 200); c.restore(); }
+      G.wave(40, Y0, 530, 104, u => { const t = u * .8; return -.16 * gs(t, .072, .011) + gs(t, .1, .015) - .3 * gs(t, .132, .018) + .3 * gs(t, .33, .052); }, '#5fe08a', 3);
+      for (let i = 0; i <= 4; i++) { const t = i * .2; c.strokeStyle = 'rgba(159,179,194,.5)'; c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(X(t), 356); c.lineTo(X(t), 364); c.stroke();
+        G.text(X(t), 382, i ? t.toFixed(1) + ' s' : '0', {fs: 13, col: '#9fb3c2', raw: 1}); }
+      const mt = n === 3 ? .04 + ((since * .14) % 1) * .74 : .35 + .012 * Math.sin(G.t * 2), out = mt < .17 ? 0 : mt < .4 ? 1 : 2;
+      c.save(); c.setLineDash([5, 4]); c.strokeStyle = 'rgba(255,215,106,.6)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(X(mt), 156); c.lineTo(X(mt), 356); c.stroke(); c.restore();
+      c.strokeStyle = '#ffd76a'; c.lineWidth = 3.5; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(X(mt), Y0); c.lineTo(X(mt), Y0 - 58); c.stroke();
+      G.text(X(mt), Y0 - 68, 'SPIKE', {fs: 12, col: '#ffd76a', raw: 1});
+      G.text(cl(X(mt), 160, 460), 428, n === 4 ? (G.narrow ? 'A spike here can start a run' : 'A spike in this window is the one that can start a run') : (G.narrow ? ['In his own beat: nothing', 'The cells cannot answer yet: nothing', 'The muscle is ready: a wide beat'][out] : ['It lands inside his own beat: nothing happens', 'The cells have fired and cannot answer yet: nothing happens', 'The muscle is ready: the spike starts a wide beat'][out]), {fs: 15, col: n === 4 ? rd : out === 2 ? am : '#9fb3c2', w: 340});
+      // the muscle at the tip, and what it does about the spike
+      const sp = n === 3 && out === 2 ? (G.t * 1.2) % 1 : -1;
+      for (let i = 0; i < 16; i++) { const x = 56 + i * 34, d = Math.abs(i - 8) / 8,
+          on = sp >= 0 ? cl(1 - Math.abs(sp - d) * 4) : 0, ready = n === 4 ? hash(i * 3 + 1) : 0;
+        c.save(); c.translate(x, 468); c.fillStyle = n === 4 ? (ready > .5 ? '#f09aa4' : '#5e2832') : G.mix('#8e4450', '#ff9a8a', on);
+        c.strokeStyle = 'rgba(28,10,14,.6)'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(-14, -28, 28, 56, 9); c.fill(); c.stroke();
+        if (n === 4 && ready > .5) { c.strokeStyle = G.rgba('#ffd76a', .6 + .3 * Math.sin(G.t * 3 + i)); c.lineWidth = 2.5; c.stroke(); } c.restore(); }
+      G.text(305, 528, n === 4 ? (G.narrow ? 'Some are ready, some are not' : 'The muscle at the tip: some cells are ready again, the ones beside them are not') : out === 2 ? 'The muscle at the tip answers' : 'The muscle at the tip cannot answer', {fs: 15, col: n === 4 ? am : out === 2 ? am : '#9fb3c2', w: 520});
+      if (n === 4) G.text(305, 566, G.narrow ? 'R on T: it can start VT or VF. Not seen in him.' : 'A beat started in a patchy muscle can run in circles: VT or VF. It has not happened to him.', {fs: 14, col: rd, w: 520});
+    }
+    // ---------------------------------------------------------------- the strip
+    { const t0 = D.at;
+      for (let k = 0; k < 14; k++) { const tt = t0 + (Math.floor(el / own) - k) * own; if (tt > 0) beats.push({t: tt, p: 1}); }
+      if (n >= 2 && n <= 4) for (let k = 0; k < 10; k++) { const tt = t0 + (Math.floor(el / 1) - k) * 1;
+        if (tt > 0) beats.push(((tt - t0) % own) > .4 ? {t: tt, spike: 1, wide: 1} : {t: tt, spike: 1, only: .001}); }
+      G.ecg(620, 44, 356, 180, beats, n === 0 ? 'EKG: his own beats at 72, no spikes' : n === 1 ? 'EKG: two weeks ago, still his own 72' :
+        n === 2 ? 'EKG: spikes at 60 marching through his beats' : n === 3 ? 'EKG: most spikes do nothing, one starts a wide beat' :
+        n === 4 ? 'EKG: the same strip, with the risk marked' : 'EKG: silent again, his own beats at 72'); }
+    const rows = n === 0 ? [['His own beat at the tip: 11 mV', g1], ['Fence 2.8 mV: every beat is heard', g1], ['The clock never reaches one second', wt], ['72 a minute, 124/74', wt]]
+      : n === 1 ? [['A heart attack two weeks ago', am], ['Dead muscle at the tip makes no signal', am], ['The same beat now gives 2.4 mV', rd], ['The wire has not moved: the signal shrank', wt]]
+      : n === 2 ? [['2.4 mV under a 2.8 mV fence', rd], ['Nothing heard, so the clock runs out', rd], ['Spikes at 60 while he beats 72', rd], ['Undersensing, not failure to capture', wt]]
+      : n === 3 ? [['Where the spike lands decides', am], ['In his beat, or up to 0.4 s after: nothing', wt], ['Later than 0.4 s: a wide extra beat', am], ['That is the fluttering he feels', wt]]
+      : n === 4 ? [['The risk: a spike on the T wave', rd], ['Some cells ready, some not yet', am], ['R on T can start VT or VF', rd], ['Not seen in him: pads on until it is fixed', wt]]
+      : [['Sensitivity 2.8 mV down to 1.0 mV', g1], ['His 2.4 mV beat now clears it', g1], ['Silent again: 72 a minute, 124/74', g1], ['Lower number, lower fence, hears more', wt]];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 })();
