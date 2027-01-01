@@ -1829,3 +1829,27 @@ lvtstate22 | Clot in the left ventricle, American Heart Association (2022) | htt
 rivaprev22 | Low-dose rivaroxaban against clots after a front-wall attack (2022) | https://pubmed.ncbi.nlm.nih.gov/35367170/
 tripleprev26 | Blood thinners as a precaution, 2,273 people (2026) | https://pubmed.ncbi.nlm.nih.gov/42427347/
 strokerehab26 | Stroke rehabilitation guideline, American Heart Association (2026) | https://pubmed.ncbi.nlm.nih.gov/42657476/
+mechaha21 | American Heart Association statement on tears after a heart attack (2021) | https://pubmed.ncbi.nlm.nih.gov/34126755/
+shockmr00 | SHOCK registry, 98 people in shock with a leaking mitral valve (2000) | https://pubmed.ncbi.nlm.nih.gov/10985712/
+onevessel95 | Which arteries supply the papillary muscles, 20 operations (1995) | https://pubmed.ncbi.nlm.nih.gov/7882478/
+torneat79 | 13 torn papillary muscles, examined after death (1979) | https://pubmed.ncbi.nlm.nih.gov/443647/
+tearsurg22 | Surgery for a torn papillary muscle, 214 people (2022) | https://pubmed.ncbi.nlm.nih.gov/34718501/
+acutemr93 | 42 people with a sudden, severe leak of the mitral valve (1993) | https://pubmed.ncbi.nlm.nih.gov/8269160/
+capstress98 | How high pressure breaks the finest vessels of the lung (1998) | https://pubmed.ncbi.nlm.nih.gov/9824533/
+rightlobe93 | Water only in the right upper lung from a leaking valve (1993) | https://pubmed.ncbi.nlm.nih.gov/8131490/
+rightlobe22 | A torn papillary muscle that looked like pneumonia (2022) | https://pubmed.ncbi.nlm.nih.gov/36259023/
+teerupt93 | Ultrasound from the chest and from the esophagus in torn muscles (1993) | https://pubmed.ncbi.nlm.nih.gov/8242911/
+maskcoch19 | Cochrane review 2019, air with pressure for water in the lungs, 2,664 people | https://pubmed.ncbi.nlm.nih.gov/30950507/
+ballooncalf03 | Balloon pump and the leaking mitral valve, eight calves (2003) | https://pubmed.ncbi.nlm.nih.gov/12688544/
+balloonshock13 | Balloon pump in people with a torn septum or a leaking valve (2013) | https://pubmed.ncbi.nlm.nih.gov/24035169/
+benchballoon01 | Benchmark registry, 16,909 uses of a balloon pump (2001) | https://pubmed.ncbi.nlm.nih.gov/11691523/
+nitrovalve78 | Nitroprusside during mitral valve surgery, 17 people (1978) | https://pubmed.ncbi.nlm.nih.gov/14740671/
+nitrolab26 | US label of nitroprusside | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=820eadcb-1230-4b17-a652-e69b52b3c12f
+ecmotear23 | ECMO in people operated on for a torn papillary muscle (2023) | https://pubmed.ncbi.nlm.nih.gov/37039965/
+mcsmech26 | Pumps for the circulation in torn hearts, review (2026) | https://pmc.ncbi.nlm.nih.gov/articles/PMC13794156/
+tearsts20 | 1,342 operations for a torn papillary muscle in the US (2020) | https://pubmed.ncbi.nlm.nih.gov/32376352/
+tearfix25 | Repair or new valve after a torn papillary muscle, 218 people (2025) | https://pubmed.ncbi.nlm.nih.gov/40845148/
+tearclip24 | A clip for torn papillary muscles, 23 people (2024) | https://pubmed.ncbi.nlm.nih.gov/38303542/
+tearlong08 | Mayo Clinic, 54 people after surgery for a torn papillary muscle (2008) | https://pubmed.ncbi.nlm.nih.gov/18809799/
+surgout95 | Gout after surgery, 52 people (1995) | https://pubmed.ncbi.nlm.nih.gov/7832383/
+colchlab26 | US label of colchicine | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5102af58-15b1-1516-e063-6294a90a50e3
