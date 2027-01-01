@@ -1717,7 +1717,7 @@ An EKG adds up the electrical work of all muscle cells. The QT interval begins w
 The picture shows her twelve leads, with leads II, V2 and V5 marked. On this paper one large box is 0.2 seconds wide. Count from the start of a spike to the point where the wave after it is back on the line. You arrive at about two and a half large boxes, half a second.
 Two things about this stretch carry her diagnosis.
 - <b>Its length.</b> Corrected for her heart rate, the interval is 520 ms. This corrected QT interval (QTc) makes people with different heart rates comparable, and the chapter "Proving it" does the sum.
-- <b>Its shape.</b> Her story describes T waves that are low and notched. A notched T wave has two small humps in place of one smooth hill. The drawing shows the long interval with broad, smooth T waves and leaves the notch out.
+- <b>Its shape.</b> Her story describes T waves that are low and notched. A notched T wave has two small humps in place of one smooth hill. Look at lead II in the picture, and you find both: behind each spike two low humps follow each other, hardly higher than one small box.
 Low, notched T waves are the handwriting of type 2. In families with this type the T wave in lead II was 0.13 mV high on average, about a third of the 0.37 and 0.36 mV in the two other common types [sttw95]. On EKG paper that is hardly more than one small box. A later study found a typical shape of the T wave in 88% of the carriers of types 1 and 2 [sttw00].
 A notch is read as a sign that the recharge does not end everywhere at the same moment. Some parts of the ventricles are ready while others are still at work. For a fraction of a second in every beat her heart is electrically uneven, and uneven ground is where a dangerous rhythm can start.
 
@@ -2194,7 +2194,7 @@ The picture is the example of this rhythm from the EKG section. It runs at about
 
 ## The rhythm breaks up, and he goes limp | x:leads/cpvt-II-V1-V5=His run on twelve leads
 Two spots that take turns still make an orderly rhythm. With even more epinephrine a third and a fourth spot join in. In the model, three or more spots are enough to turn the pattern into polymorphic VT, a rhythm in which no two beats look alike [pingpong11].
-The picture shows this stage in him, on all twelve leads of the EKG. Sharp waves of every height and direction follow each other 210 times a minute. A ventricle that is told to pull from changing places three and a half times a second cannot fill and cannot empty in an orderly way. His blood pressure fell to 66/38 mmHg, his skin turned gray, and in the pool his brain switched off.
+The picture shows his run on all twelve leads of the EKG, just before this happened. Follow the beats in lead II: one points up and the next one down, 210 of them in a minute, so the two spots are still passing the ball. In lead I, which looks from the left side, all of them point up, so one single lead can hide the sign. A few seconds later the last bit of order was gone. A ventricle that is told to pull from changing places three and a half times a second cannot fill and cannot empty in an orderly way. His blood pressure fell to 66/38 mmHg, his skin turned gray, and in the pool his brain switched off.
 From here the rhythm can go two ways. It can fall apart completely into ventricular fibrillation, in which nothing is pumped at all. This is how the disease kills, and it was described in the first series of children [cpvtkids95]. In the mice the many spots finally gave way to waves that circled through the muscle, and then to fibrillation [cpvtmouse07].
 Or the trigger can be taken away. When he stopped swimming, his epinephrine fell, the stores emptied to their usual level, and the gates held again. The spots fell silent one after another, and the sinus node took over. He woke up after a minute. The same chain that nearly killed him also ended the run, and every treatment in chapter 4 uses this fact.
 
@@ -2245,7 +2245,7 @@ sum: Width of the QRS in small boxes | 0.14 ÷ 0.04 = 3.5 small boxes | On EKG p
 sum: Gap between two beats in his run | 60 ÷ 210 = 0.29 seconds, about one and a half large boxes | One large box is 0.2 seconds. At this speed the beats stand almost wall to wall
 sum: From the first early beat to the run | 210 − 130 = 80 beats a minute | His danger zone begins at 130. Everything that keeps his heart rate below it keeps him out of the run. Chapter 4 comes back to this number
 Now look at what is missing. No P wave, the small wave of the atria, stands in front of these beats, because the atria did not start them. The picture names it in its row of buttons: no P wave in front.
-The last stage of his run, the one at 210 a minute, had lost this order. Its gaps and its shapes changed from beat to beat, which is what polymorphic means.
+In the last seconds of his run even this order was lost. The gaps and the shapes changed from beat to beat, which is what polymorphic means.
 
 ## What the gene test can say, and what it cannot | g1=Where his extra beats start
 A gene test reads the building plans of the proteins that are known to cause the disease. In him it found a variant in RYR2. The table shows the two main genes.
@@ -2276,7 +2276,7 @@ dx: ! Arrhythmogenic right ventricular cardiomyopathy (ARVC) | A fast rhythm at 
 dx: Epilepsy | Events at rest or in sleep as well as during activity, a slow and confused waking, and often an abnormal brain wave test, the electroencephalogram (EEG) | A seizure does not wait for a sprint. Both events of this boy came at full effort, and the EEG was normal
 dx: Reflex faint | Long standing, heat, pain or the sight of blood, with nausea and sweating as a warning | It is common and harmless. It comes while standing still or after the effort is over, not in the middle of a race
 dx: Digoxin poisoning | Beats that flip in a patient who takes digoxin, at rest, with nausea and yellow vision | The same EKG pattern from another cause [bidir22]. This boy takes no medicines
-settle: A normal EKG and a normal heart at rest, early beats that begin at 130 a minute and flip from beat to beat on the treadmill, a run of polymorphic VT at 210, and a variant in RYR2 that his mother also carries: this is CPVT.
+settle: A normal EKG and a normal heart at rest, early beats that begin at 130 a minute and flip from beat to beat on the treadmill, a run at 210 that falls into disorder, and a variant in RYR2 that his mother also carries: this is CPVT.
 trap: Taking a normal EKG and a normal ultrasound at rest as proof that the heart is healthy. In this disease both are normal by definition. Only effort shows it.
 
 ? A 9-year-old girl has fainted twice while playing tag. Her EKG at rest and her heart ultrasound are normal, and her family is told that her heart is fine. Which test is still missing? | The right test | g4=Inside a left ventricle
@@ -3054,10 +3054,10 @@ The earlier the beat comes, the emptier the ventricle is. So the same patient ca
 
 ## The next normal beat is blocked | g3p=Her strip, with the times between beats
 The sinus node has not noticed the early beat and fires on time. But its order arrives when the muscle has just worked and is still recovering, so for a moment the muscle cannot answer. The order is lost, and nothing happens until the sinus node fires again.
-The picture is her own strip. This stretch of it holds only one early beat, so the times are easy to read. Go from left to right. The strip is drawn anew each time, so a time may differ by a hundredth of a second.
-sum: The normal gap between two beats | 0.71 s | 60 ÷ 0.71 = 85 beats a minute, which fits her rate of 84
-sum: The early beat and the pause after it | 0.46 + 0.96 = 1.42 s | The first gap is too short, the second too long
-sum: Two normal gaps | 2 × 0.71 = 1.42 s | Exactly the same. The sinus node never lost its rhythm
+The picture is her own strip, with the times written above it. Go from left to right, and you meet a short gap, a long gap and a short gap again, because every second beat comes too early. The strip is drawn anew each time, so a time may differ by a hundredth of a second.
+sum: The gap that her sinus node keeps | 60 ÷ 84 = 0.71 s | You cannot read it directly on this strip, because an early beat stands between every two normal ones
+sum: The early beat and the pause after it | 0.47 + 0.96 = 1.43 s | The first gap is too short, the second too long
+sum: Two gaps of the sinus node | 2 × 0.714 = 1.43 s | The same. The sinus node never lost its rhythm
 The long gap is called a compensatory pause, because it makes up for the beat that came too soon. When the sum fits as it does here, the early beat came from the ventricles in most cases. An early beat from the atria usually disturbs the sinus node, and the sum comes out shorter.
 
 ## The pause and the thump | x:mol/actomyosin-3~thump=Calcium lets the muscle pull
@@ -3077,10 +3077,10 @@ A person with a weak heart, a narrow valve or a severe anemia has no such reserv
 
 >> Put the way from the spot to the thump in the right order | One early beat | g5=A heart, seen from behind
 
-? On her strip the early beat follows after 0.46 s and the next normal beat after another 0.96 s. The normal gap is 0.71 s. What does this say about her sinus node? | Reading the pause | g3=A heart, seen from the right
-+ It kept its time, and one of its orders was blocked || The two gaps add up to 1.42 s, twice the normal gap. The sinus node fired on time in the middle, but the muscle was still recovering from the early beat.
+? On her strip the early beat follows after 0.47 s and the next normal beat after another 0.96 s. Her sinus node fires 84 times a minute, which is every 0.71 s. What do the two gaps say about it? | Reading the pause | g3=A heart, seen from the right
++ It kept its time, and one of its orders was blocked || The two gaps add up to 1.43 s, which is twice the gap of the sinus node. The sinus node fired on time in the middle, but the muscle was still recovering from the early beat.
 - It was stopped by the early beat and had to start again || Then the pause would have its own length, and the two gaps would not add up to exactly two normal ones.
-- It has become slow, and a pacemaker should be discussed || The gaps between her normal beats are 0.70 to 0.72 s, which is about 84 a minute. A tired sinus node looks different.
+- It has become slow, and a pacemaker should be discussed || It fires 84 times a minute, which is a normal rate at rest. A tired sinus node is slow, or it stops for a while.
 - It sent the early beat itself, a little too soon || A beat from the sinus node has a normal P wave before it and a narrow QRS. This one is broad and has none.
 
 # Counting beats
@@ -3101,7 +3101,7 @@ Each lead of the EKG is like a camera in its own place. When the wave runs towar
 - <b>Right and at the top.</b> Together this is the right outflow tract, just below the pulmonary artery.
 A report says the same in two technical phrases. "Left bundle branch block shape" means negative in V1, and "inferior axis" means positive in leads II, III and aVF.
 Two finer signs help the specialist who plans a treatment. If the beat is taller in II than in III, the right outflow tract is more likely. If it is taller in III, or if it turns positive in the chest leads before V4, the spot may lie on the left side [pvcrev26].
-The first picture shows it best. It is the same early beat in two leads, one above the other: up in II and down in V1. In the second picture you see where the three cameras stand on the usual sheet. Most beats there are normal. The broad ones are easiest to find in the long strip at the bottom.
+The first picture shows it best. It is the same early beat in two leads, one above the other: up in II and down in V1. In the second picture you see where the three cameras stand on the usual sheet. Every second beat there is a broad one.
 
 ## Her day in numbers | x:ekg/pvc-pulse=Single early beats (example)
 The Holter report gives a percentage. It is called the PVC burden, and every decision about her uses it. A percentage is easier to understand once it has been turned into beats.
@@ -4175,9 +4175,9 @@ This is why his terror is not a side matter. It is one of the three things that 
 - His device was not needed and can now be taken out || It ended three attacks that he might not have survived. The scar stays, and so does the reason for the device.
 
 # Reading the device
-## What the team checks | x:leads/icdshocks-II-V1=His EKG during a run;g6=His heart from below
+## What the team checks | x:leads/icdshocks-II-V1=During a run;x:leads/icdshocks~after-V1-V2-V3-V4=After it
 find: Read-out of the device | Three attacks, all with the same shape, 190 a minute. Pacing failed each time, and each time a shock ended it | It tells whether the shocks were right, and this question comes before every medicine
-find: Twelve leads between the runs | Sinus rhythm with old Q waves over the front wall | Q waves mark dead muscle. They show where his circle has its home. New, high ST segments would mean a fresh heart attack
+find: Twelve leads between the runs | Sinus rhythm with old Q waves in V1 to V4, over the front wall | Healthy beats begin with a small upward line in these leads. In him they begin downward, because the muscle under them is dead. That is what a Q wave means, and it shows where his circle has its home. The T waves behind them point down as well. New, high ST segments would mean a fresh heart attack
 find: Potassium and magnesium | 3.1 mEq/L and 1.4 mg/dL | Both too low. This is the match that lit the fire
 find: Creatinine | 1.6 mg/dL, usually 1.2 | He is dry. The value also decides how fast potassium may be given, because tired kidneys get rid of less
 find: Troponin | A little high | Three shocks and three fast runs hurt some muscle cells. One value cannot tell this from a heart attack, so it is measured again

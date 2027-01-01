@@ -32,7 +32,7 @@ export function engineOf(id) {
   if (made.has(id)) return made.get(id); const E = new Engine(); E.t = 20;
   if (id.startsWith('r_')) { const x = BY[id.slice(2)]; if (!x) throw Error('no rhythm ' + id); const [s, d] = x.bp || [118, 72]; E.setVitals({hr:x.hr, sbp:s, dbp:d}); E.set({rhythm:x.r, hr:x.hr, mods:x.m || {}, st:{}, prefill:true}); }
   else if (id.endsWith('~after')) { const k = id.slice(0, -6), c = SCEN.find(s => s.id === k); if (!c) throw Error('no case ' + id); const a = c.tx[0].set, o = OLD[k], st = c.st && o ? Object.assign({}, ST_SETS[c.st], {m:ST_SETS[c.st].m * o.st}) : {};
-    E.setVitals(Object.assign({}, c.vit, a.vit)); E.set({rhythm:a.rhythm || c.rhythm, hr:a.hr || c.hr, st, mods:{}, prefill:true}); E.old = o; E.oldT = 0.78 * Math.min(0.48, 0.4 * Math.sqrt(60 / (a.hr || 75))); }
+    E.setVitals(Object.assign({}, c.vit, a.vit)); E.set({rhythm:a.rhythm || c.rhythm, hr:a.hr || c.hr, st, mods:o ? {} : Object.assign({}, a.mods || c.mods || {}), prefill:true}); E.old = o; E.oldT = 0.78 * Math.min(0.48, 0.4 * Math.sqrt(60 / (a.hr || 75))); }
   else { const c = SCEN.find(s => s.id === id); if (!c) throw Error('no case ' + id); E.setVitals(Object.assign({}, c.vit)); E.set({rhythm:c.rhythm, hr:c.hr ?? (EXTRA[c.rhythm] || RHYTHMS[c.rhythm]).hr, st:c.st ? ST_SETS[c.st] : {}, mods:Object.assign({}, c.mods || {}), prefill:true}); }
   for (let i = 0; i < 700; i++) E.step(0.02); made.set(id, E); return E;
 }
