@@ -2537,4 +2537,243 @@ S.push({id: 'coldheart', sim: 'heart', lv: 'Cell', title: 'A heart in the cold, 
       : [['Warm air over chest and belly', g1], ['About 2 °F an hour', g1], ['96 °F: the J wave is gone', g1], ['76 a minute, 110/66', g1]];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 
+S.push({id: 'myxheart', sim: 'heart', lv: 'Cell', title: 'Myxedema: the hormone runs out, and the heart slows', zin: 'myo-ap', zout: 'conduct',
+  kw: /myxed|hypothyroid|thyroid.{0,20}(heart|coma)|levothyroxine/i,
+  src: [['Thyroid hormone and the cardiovascular system (NEJM 2001)', P('11172193')],
+    ['Myxedema coma (StatPearls, 2025)', P('31424777')],
+    ['A diagnostic scoring system for myxedema coma (2014)', P('24518183')],
+    ['Thyroid hormone receptor at the DNA: the phospholamban gene (2010)', P('20392835')],
+    ['ATA guidelines for the treatment of hypothyroidism (2014)', P('25266247')]],
+  steps: [{t: 'The store runs dry', d: '<b>What you see:</b> her thyroid on the left, scarred and shrunken by years of Hashimoto disease, and a vessel carrying thyroxine (T4). Almost all of the T4 in blood rides on carrier proteins; only a tiny free fraction can enter a cell.<br><b>Why it took months:</b> T4 lasts about a week in the body, so when she stopped her levothyroxine the level fell slowly. The calendar below follows it: at day 10 she felt only a little slower, at day 30 constipated and cold, at day 60 there is almost nothing left.<br><b>The numbers:</b> TSH <b>98 mIU/L</b>, free T4 <b>0.2 ng/dL</b>. The pituitary is shouting at a gland that cannot answer.'},
+    {t: 'Switches in the nucleus', d: '<b>What you see:</b> one heart muscle cell. T4 is the storage form; inside the cell an enzyme takes one iodine off it and makes <b>T3</b>, the active form.<br><b>Where T3 works:</b> not on the surface. It goes into the nucleus and sits on a receptor that is already holding the DNA. With T3 on it, that receptor turns genes <b>on</b>: the calcium pump of the store (SERCA2a) and the fast form of the motor protein myosin, among others.<br><b>Her cell:</b> the receptors sit empty. An empty receptor does not simply do nothing; it actively holds those genes quiet. So she makes fewer calcium pumps and slower myosin, and every heart cell works the way the genes now tell it to.'},
+    {t: 'Calcium goes home slowly', d: '<b>What you see:</b> one unit of heart muscle. Each beat, calcium floods out of the store and the filaments pull. To relax, the calcium must be pumped back, and that pump is the one her genes have stopped making enough of.<br><b>What follows:</b> the squeeze is weaker and, more noticeably, the <b>relaxation is slow</b>. The same slow relaxation shows in her ankle: the reflex kicks normally and then creeps back, which is the classic bedside sign.<br><b>On the strip:</b> <b>46 a minute</b>, small QRS complexes, flat T waves and a long QT. The slow rate is not a block in the wiring; the sinus node itself has lost its drive.'},
+    {t: 'Fluid in the sac', d: '<b>What you see:</b> a large ring of fluid around the heart. Without thyroid hormone the small vessels leak a protein-rich fluid, and sugar chains in the tissues hold water; the same process puffs her face and hands.<br><b>Why it is not tamponade:</b> the fluid came over <b>months</b>. A sac filled that slowly stretches as it goes, so the pressure inside stays on the flat part of its curve. The chambers keep their shape, the right side still fills, and the top number of the blood pressure sinks by <b>less than 10 mmHg</b> on breathing in. The same volume arriving in an hour would kill her.<br><b>What it does do:</b> it muffles the heart sounds, and with the low voltage of myxedema it makes the QRS small in every lead. It is not drained for its size alone.'},
+    {t: 'Infection and cold', d: '<b>What you see:</b> the two things that tipped her over. In the left lung, a pneumonia. Around her, a kitchen with the heating off.<br><b>Why she could not cope:</b> a body without thyroid hormone makes very little heat of its own and has no reserve to raise. Her skin vessels are clamped tight, which is why she is <b>93.6 °F</b> and does not look flushed with the infection. Her temperature may not rise at all with a pneumonia; a normal temperature here is a warning, not a reassurance.<br><b>Her breathing:</b> <b>9 a minute</b> and shallow. The drive to breathe on a rising carbon dioxide is blunted, so the CO₂ climbs: <b>PaCO₂ 58 mmHg</b>. That, with the sodium of 124 and the glucose of 62, is why she is drowsy.'},
+    {t: 'The hormone is back', d: '<b>What you see:</b> the order of treatment, which matters. <b>Hydrocortisone goes in first.</b> If her adrenal glands are failing too, thyroid hormone speeds up the body\'s use of cortisol and can push her into an adrenal crisis. The steroid is given until adrenal failure has been ruled out; her cortisol of 9 mcg/dL in this state is not reassuring.<br><b>Then levothyroxine</b>, intravenously, because a gut this slow absorbs a tablet poorly.<br><b>Warming:</b> blankets, and <b>no hot air</b>. Warming the skin of someone whose vessels are clamped opens them all at once, and the blood pressure she was holding disappears.<br><b>What comes back:</b> over days, <b>64 a minute, 114/72</b>, cardiac index <b>2.4</b>, breathing <b>14</b>. The ring of fluid shrinks over weeks and the QRS grows taller.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step, el = since,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [],
+      sh = (a, b) => G.narrow ? b : a, T4C = '#ffd76a', T3C = '#7fe0a0', FLU = '#d8d0a0';
+    G.bg(n === 4 ? '#0c1018' : '#14101a', '#05060a');
+
+    if (n === 0) {   // ---- the gland, the carriers, and the calendar
+      c.save(); c.translate(132, 168);   // the thyroid, scarred
+      for (const sx of [-1, 1]) { c.fillStyle = '#a85a50'; c.beginPath();
+        c.ellipse(sx * 52, 0, 40, 68, sx * .18, 0, T); c.fill(); }
+      c.fillStyle = '#a85a50'; c.beginPath(); c.roundRect(-24, -18, 48, 34, 10); c.fill();
+      for (let i = 0; i < 26; i++) { const a = hash(i) * T, r = 22 + hash(i + 9) * 46, x = (hash(i + 3) > .5 ? 52 : -52) + Math.cos(a) * r * .6, y = Math.sin(a) * r;
+        c.fillStyle = hash(i + 5) > .45 ? '#d8c068' : '#8e4a46'; c.beginPath(); c.arc(x, y, 7 + hash(i + 2) * 5, 0, T); c.fill();
+        c.strokeStyle = 'rgba(60,20,20,.5)'; c.lineWidth = 1.4; c.stroke(); }
+      for (let i = 0; i < 16; i++) { const a = hash(i * 7) * T, r = 16 + hash(i * 3) * 52;
+        G.dot((hash(i + 4) > .5 ? 52 : -52) + Math.cos(a) * r * .6, Math.sin(a) * r, 5, '#8fb8ff', 4, .8); }
+      c.strokeStyle = 'rgba(40,14,14,.5)'; c.lineWidth = 3;
+      for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(-86 + i * 44, -56 + hash(i) * 20); c.lineTo(-62 + i * 44, 58 - hash(i + 1) * 20); c.stroke(); }
+      c.restore();
+      { const VS = [[4, 318], [140, 306], [300, 322], [450, 308], [610, 320]];   // T4 in the blood, nearly all of it on carriers
+        G.duct(VS, 54, {wall: '#b4565e', lum: '#3a0a12', wt: 3});
+        const left = lp(1, .34, cl(since / 5));
+        for (let i = 0; i < 6; i++) { const u = ((G.t * .08 + i / 6) % 1), Pp = G.along(VS, u);
+          c.fillStyle = 'rgba(226,216,190,.85)'; c.beginPath(); c.ellipse(Pp[0], Pp[1], 26, 15, 0, 0, T); c.fill();
+          c.strokeStyle = 'rgba(120,112,92,.8)'; c.lineWidth = 1.5; c.stroke();
+          const keep = Math.max(i < 3 ? 1 : 0, Math.round(3 * left));
+          for (let k = 0; k < keep; k++) G.dot(Pp[0] - 12 + k * 12, Pp[1], 5, T4C, 5, .95); }
+        for (let i = 0; i < 3; i++) { const u = ((G.t * .16 + i / 3) % 1), Pp = G.along(VS, u);
+          if (i / 3 < left) G.dot(Pp[0], Pp[1] + 26, 6, T4C, 7, .9); } }
+      { const days = [0, 10, 30, 60], mk = cl((since - .4) / 4);
+        for (let i = 0; i < 4; i++) { const x = 34 + i * 144, hgt = [1, .72, .34, .06][i];
+          c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(x, 420, 124, 150, 12); c.fill();
+          c.strokeStyle = mk * 3 >= i ? 'rgba(255,215,106,.8)' : 'rgba(150,170,190,.3)'; c.lineWidth = mk * 3 >= i ? 2.4 : 1.2; c.stroke();
+          G.text(x + 62, 444, 'Day ' + days[i], {fs: 14, col: '#cfdbe4', raw: 1});
+          c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(x + 44, 458, 36, 96);
+          c.fillStyle = i > 2 ? '#ff7a6a' : i > 1 ? '#ffb03a' : T4C; c.fillRect(x + 44, 458 + 96 * (1 - hgt), 36, 96 * hgt);
+          G.taken(x - 4, 414, 132, 162); } }
+      G.label(132, 168, sh('Hashimoto: the gland is scarred and cannot answer', 'The gland is scarred'), 210, 72, {fs: 14, col: '#ff9a8a'});
+      G.label(300, 322, sh('Almost all T4 rides on carrier proteins', 'T4 rides on carriers'), 330, 242, {fs: 14, col: T4C});
+      G.label2(300, 348, 'Only the free part can enter a cell', 300, 396, {fs: 13, col: T4C});
+    } else if (n === 1) {   // ---- T4 to T3, and the switch at the DNA
+      c.fillStyle = '#3a2430'; c.beginPath(); c.roundRect(20, 96, 572, 420, 44); c.fill();
+      c.strokeStyle = '#e8c0a8'; c.lineWidth = 8; c.stroke();
+      for (let b2 = 0; b2 < 2; b2++) { const y = 368 + b2 * 62;
+        c.fillStyle = '#8e4450'; c.beginPath(); c.roundRect(52, y, 210, 40, 13); c.fill();
+        for (let q = 0; q < 14; q++) { const x = 58 + q * 14.6; c.fillStyle = q % 2 ? 'rgba(28,8,12,.45)' : 'rgba(255,198,188,.16)'; c.fillRect(x, y + 3, 6, 34); } }
+      const cyc = (el * .5) % 1, ring = (x, y, r, io, col, a = 1) => { c.fillStyle = G.rgba(col, a); c.beginPath(); c.arc(x, y, r, 0, T); c.fill();
+        c.strokeStyle = G.rgba('#1a1014', a * .8); c.lineWidth = 2; c.stroke();
+        for (let i = 0; i < io; i++) { const an = -Math.PI / 2 + i * T / 4; G.dot(x + Math.cos(an) * r, y + Math.sin(an) * r, 4, '#c890ff', 3, a); } };
+      ring(70, 180, 17, 4, T4C); G.text(70, 144, 'T4', {fs: 14, col: T4C, raw: 1});
+      { c.fillStyle = '#5a7a9a'; c.beginPath(); c.roundRect(138, 158, 58, 46, 10); c.fill();
+        c.strokeStyle = '#a8c8e8'; c.lineWidth = 2; c.stroke(); G.text(167, 186, 'D2', {fs: 15, col: '#e8f4ff', raw: 1});
+        const u = cl(cyc / .3); if (u > 0 && u < 1) ring(lp(92, 138, u), 180, 17, 4, T4C, 1);
+        if (cyc > .3) { const v = cl((cyc - .3) / .35); ring(lp(200, 386, v), lp(180, 236, v), 15, 3, T3C); } }
+      ring(250, 134, 15, 3, T3C, .35); G.text(250, 102, 'T3', {fs: 14, col: T3C, raw: 1});
+      { c.fillStyle = 'rgba(106,58,82,.9)'; c.beginPath(); c.ellipse(420, 306, 150, 146, 0, 0, T); c.fill();
+        c.strokeStyle = '#c890b0'; c.lineWidth = 5; c.stroke();
+        c.strokeStyle = 'rgba(236,210,226,.75)'; c.lineWidth = 4;   // the DNA
+        for (const ph of [0, Math.PI]) { c.beginPath(); for (let i = 0; i <= 40; i++) c.lineTo(310 + i * 5.5, 300 + Math.sin(i * .38 + ph) * 26); c.stroke(); }
+        c.strokeStyle = 'rgba(236,210,226,.4)'; c.lineWidth = 2;
+        for (let i = 0; i <= 40; i += 3) { c.beginPath(); c.moveTo(310 + i * 5.5, 300 + Math.sin(i * .38) * 26); c.lineTo(310 + i * 5.5, 300 + Math.sin(i * .38 + Math.PI) * 26); c.stroke(); }
+        const on = cyc > .65;   // the receptor sits on the DNA either way; with T3 it switches the genes on
+        c.fillStyle = on ? '#3a6a52' : '#4a3a52'; c.beginPath(); c.roundRect(366, 226, 68, 48, 12); c.fill();
+        c.strokeStyle = on ? T3C : '#a890b8'; c.lineWidth = 3; c.stroke();
+        if (on) ring(400, 250, 14, 3, T3C); else { c.strokeStyle = 'rgba(200,176,216,.7)'; c.lineWidth = 2.5;
+          c.beginPath(); c.arc(400, 250, 14, 0, T); c.stroke(); }
+        for (let i = 0; i < 2; i++) { const y = 368 + i * 52, lit = on;
+          c.fillStyle = 'rgba(10,14,20,.8)'; c.beginPath(); c.roundRect(312, y, 216, 42, 10); c.fill();
+          c.strokeStyle = lit ? G.rgba(T3C, .9) : 'rgba(150,170,190,.3)'; c.lineWidth = lit ? 2.4 : 1.2; c.stroke();
+          G.dot(336, y + 21, 9, lit ? T3C : '#3a4450', lit ? 10 : 0, 1);
+          G.text(438, y + 27, ['Calcium pump', 'Fast myosin'][i], {fs: 14, col: lit ? '#dff6e6' : '#8a94a0', raw: 1}); } }
+      G.label(400, 250, sh(cyc > .65 ? 'With T3 on it, the receptor turns the genes on' : 'Her receptors sit empty, and hold the genes quiet', cyc > .65 ? 'T3 on: genes on' : 'Empty: genes quiet'), 300, 556, {fs: 14, col: cyc > .65 ? T3C : '#ff9a8a'});
+      G.label2(167, 181, 'One iodine comes off: T4 becomes T3', 150, 64, {fs: 13, col: T3C});
+      G.label2(157, 388, 'The bands this cell squeezes with', 150, 556, {fs: 13, col: '#ffd0c4'});
+    } else if (n === 2) {   // ---- calcium goes back into the store slowly
+      c.fillStyle = '#8e4450'; c.beginPath(); c.roundRect(26, 104, 566, 122, 16); c.fill();
+      for (let s = 0; s < 38; s++) { const x = 32 + s * 14.6; c.fillStyle = s % 2 ? 'rgba(28,8,12,.45)' : 'rgba(255,198,188,.16)'; c.fillRect(x, 110, 6, 110); }
+      c.fillStyle = 'rgba(166,212,250,.16)'; c.beginPath(); c.roundRect(26, 252, 566, 76, 14); c.fill();
+      c.strokeStyle = 'rgba(166,212,250,.6)'; c.lineWidth = 2.5; c.stroke();
+      G.text(308, 306, 'THE CALCIUM STORE', {fs: 13, col: '#bcd8f4', w: 300});
+      const cyc2 = (el * .42) % 1, out = cyc2 < .12, back = cl((cyc2 - .12) / .84);
+      for (let i = 0; i < 12; i++) { const u = cl(back - i * .055), y = lp(190, 262, u);
+        G.ion(62 + i * 46, out ? lp(256, 190, cl(cyc2 / .12)) : y, 'Ca', '#ffd76a', 12); }
+      for (let i = 0; i < 3; i++) { const px = 140 + i * 180;
+        c.fillStyle = '#5a7a9a'; c.beginPath(); c.roundRect(px - 24, 240, 48, 30, 8); c.fill();
+        c.strokeStyle = '#a8c8e8'; c.lineWidth = 2; c.stroke(); G.text(px, 262, 'pump', {fs: 11, col: '#e8f4ff', raw: 1}); }
+      G.screen(330, 372, 262, 128, u => { const q = (u * 1.3 + G.t * .12) % 1;
+        return q < .06 ? q / .06 : q < .88 ? 1 - (q - .06) / .82 * .98 : 0; }, 'One twitch: it lets go slowly', T4C);
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(26, 372, 282, 200, 14); c.fill();
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.stroke(); G.taken(20, 366, 294, 212);
+        G.text(167, 396, 'THE ANKLE REFLEX', {fs: 12, col: '#9fb3c2', raw: 1});
+        const kk = (el * .42) % 1, ang = kk < .07 ? kk / .07 * .6 : .6 * cl(1 - (kk - .07) / .78);
+        c.save(); c.translate(96, 414);
+        c.strokeStyle = '#b4866e'; c.lineWidth = 34; c.lineCap = 'round';   // the shin, from the knee down
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(22, 92); c.stroke();
+        c.strokeStyle = 'rgba(70,40,30,.3)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-8, 14); c.lineTo(12, 92); c.stroke();
+        c.strokeStyle = '#e8dcc4'; c.lineWidth = 8; c.beginPath(); c.moveTo(30, 48); c.lineTo(34, 86); c.stroke();   // the tendon
+        c.save(); c.translate(22, 92); c.rotate(-ang);
+        c.strokeStyle = '#c89a82'; c.lineWidth = 26; c.beginPath(); c.moveTo(0, 0); c.lineTo(62, 10); c.stroke();
+        c.fillStyle = '#c89a82'; c.beginPath(); c.ellipse(70, 12, 18, 13, 0, 0, T); c.fill();
+        c.fillStyle = 'rgba(70,40,30,.25)'; c.beginPath(); c.ellipse(74, 6, 7, 5, 0, 0, T); c.fill(); c.restore();
+        c.restore();
+        { const sw = kk < .07 ? 1 - kk / .07 : 0;   // the hammer: it taps the tendon, then rests
+          c.save(); c.translate(150 + sw * 30, 482 - sw * 34); c.rotate(-.45 + sw * .5);
+          c.strokeStyle = '#8a94a0'; c.lineWidth = 5; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(34, -34); c.lineTo(2, 2); c.stroke();
+          c.fillStyle = '#cfdbe4'; c.beginPath(); c.roundRect(-14, -4, 30, 22, 9); c.fill(); c.restore(); }
+        G.text(244, 430, kk < .12 ? 'Kick' : 'Creeps back', {fs: 15, col: kk < .12 ? T3C : '#ffb03a', raw: 1});
+        G.text(244, 456, kk < .12 ? '' : 'slowly', {fs: 15, col: '#ffb03a', raw: 1});
+        G.text(167, 556, sh('The tap, and the slow return', 'Slow to come back'), {fs: 13, col: '#cfdbe4', raw: 1}); }
+      G.label(308, 160, sh('The filaments pull while calcium is out', 'Calcium is out: it pulls'), 300, 66, {fs: 14, col: T4C});
+      G.label2(140, 255, 'Too few pumps: it takes longer to let go', 380, 340, {fs: 13, col: '#bcd8f4'});
+    } else if (n === 3) {   // ---- a large ring of fluid that the sac had time to stretch around
+      const grow = cl((since - .4) / 4), gap = 16 + grow * 34, bt = Math.sin(G.t * T * 46 / 60);
+      c.fillStyle = '#efe4cc'; c.beginPath(); c.ellipse(210, 300, 168 + gap, 196 + gap, 0, 0, T); c.fill();
+      c.fillStyle = '#c8b795'; c.beginPath(); c.ellipse(210, 300, 160 + gap, 188 + gap, 0, 0, T); c.fill();
+      c.fillStyle = FLU; c.beginPath(); c.ellipse(210, 300, 152 + gap, 180 + gap, 0, 0, T); c.fill();
+      for (let i = 0; i < 26; i++) { const a = hash(i) * T, r = .72 + hash(i + 5) * .3;
+        G.dot(210 + Math.cos(a) * (152 + gap) * r, 300 + Math.sin(a) * (180 + gap) * r, 4, '#fff6d8', 3, .5); }
+      c.fillStyle = '#8e2430'; c.beginPath(); c.ellipse(210, 300, 146, 172, 0, 0, T); c.fill();
+      { const s = 1 + bt * .02; c.save(); c.translate(210, 300); c.scale(s, 1 / s);
+        c.fillStyle = '#b4505a'; c.beginPath(); c.ellipse(0, 0, 140, 166, 0, 0, T); c.fill();
+        for (const [x, y, rx, ry, lab] of [[-62, -74, 44, 46, 'RA'], [62, -74, 42, 44, 'LA'], [-56, 54, 56, 70, 'RV'], [58, 54, 50, 64, 'LV']]) {
+          c.fillStyle = '#4a0c14'; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, T); c.fill();
+          c.strokeStyle = 'rgba(240,170,158,.35)'; c.lineWidth = 3; c.stroke();
+          G.text(x, y + 6, lab, {fs: 14, col: '#ffd0c4', raw: 1}); }
+        c.restore(); }
+      { const X = 414, Y = 470, W = 182, H = 200;   // how a sac answers fluid: slowly, or fast
+        c.fillStyle = 'rgba(8,14,20,.85)'; c.fillRect(X, Y - H, W, H); c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.strokeRect(X, Y - H, W, H);
+        G.taken(X - 4, Y - H - 30, W + 8, H + 36);
+        const fy = u => Y - H * Math.min(1, .06 + Math.pow(u, 4.4) * 1.5), fy2 = u => Y - H * Math.min(1, .06 + Math.pow(u, 1.5) * 1.6);
+        c.strokeStyle = 'rgba(180,196,212,.5)'; c.lineWidth = 2; c.setLineDash([6, 5]); c.beginPath();
+        for (let i = 0; i <= 30; i++) c.lineTo(X + W * i / 30, fy2(i / 30)); c.stroke(); c.setLineDash([]);
+        c.strokeStyle = T3C; c.lineWidth = 3; c.beginPath();
+        for (let i = 0; i <= 30; i++) c.lineTo(X + W * i / 30, fy(i / 30)); c.stroke();
+        G.dot(X + W * (.2 + grow * .48), fy(.2 + grow * .48), 8, T3C, 9, 1);
+        G.text(X + W / 2, Y - H - 12, 'PRESSURE IN THE SAC', {fs: 12, col: '#9fb3c2', w: 210});
+        G.text(X + 8, Y + 18, sh('Slowly: it stretches', 'Slow'), {fs: 13, col: T3C, al: 'left', raw: 1});
+        G.text(X + 8, Y + 38, sh('In an hour: tamponade', 'Fast: tamponade'), {fs: 13, col: '#9fb3c2', al: 'left', raw: 1}); }
+      G.label(210, 150, sh('Grown over months: the sac stretched as it came', 'Grown over months'), 230, 64, {fs: 15, col: FLU});
+      G.label2(210, 300, 'The chambers keep their shape and still fill', 170, 560, {fs: 13, col: T3C});
+    } else if (n === 4) {   // ---- what tipped her over: a pneumonia, and a cold kitchen
+      c.fillStyle = '#1a2230'; c.beginPath(); c.roundRect(382, 40, 214, 180, 10); c.fill();
+      c.strokeStyle = '#5b6b80'; c.lineWidth = 5; c.stroke();
+      c.strokeStyle = '#3c4a5c'; c.lineWidth = 4; c.beginPath(); c.moveTo(489, 40); c.lineTo(489, 220); c.moveTo(382, 130); c.lineTo(596, 130); c.stroke();
+      for (let i = 0; i < 22; i++) { const u = (G.t * .22 + hash(i)) % 1; G.dot(392 + hash(i + 3) * 194, 44 + u * 172, 3, '#dff0ff', 3, .55 * (1 - u)); }
+      c.fillStyle = 'rgba(180,220,255,.12)'; for (let i = 0; i < 3; i++) { c.beginPath(); c.ellipse(410 + i * 62, 212, 30, 9, 0, 0, T); c.fill(); }
+      G.text(489, 246, sh('The kitchen, with the heating off', 'The heating was off'), {fs: 14, col: '#9fd0ff', w: 230});
+      for (const sx of [-1, 1]) { c.fillStyle = sx < 0 ? '#9c6a74' : '#a87a84'; c.beginPath();
+        c.ellipse(186 + sx * 86, 252, 74, 134, sx * .06, 0, T); c.fill();
+        c.strokeStyle = 'rgba(40,20,26,.4)'; c.lineWidth = 2;
+        for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(186 + sx * 40, 170 + i * 42); c.lineTo(186 + sx * 150, 186 + i * 42); c.stroke(); } }
+      { c.save(); c.beginPath(); c.ellipse(100, 252, 74, 134, -.06, 0, T); c.clip();   // the consolidated left lung
+        c.fillStyle = '#6a7a50'; c.beginPath(); c.ellipse(96, 282, 62, 86, 0, 0, T); c.fill();
+        for (let i = 0; i < 40; i++) { const a = hash(i) * T, r = hash(i + 7);
+          G.dot(96 + Math.cos(a) * 58 * r, 282 + Math.sin(a) * 82 * r, 4 + hash(i + 2) * 4, '#c8d09a', 2, .5); }
+        for (let i = 0; i < 9; i++) { const a = hash(i * 5) * T, r = hash(i * 3);
+          G.germ(96 + Math.cos(a) * 54 * r, 282 + Math.sin(a) * 76 * r, 9, i, '#8fe07a'); } c.restore(); }
+      G.duct([[186, 92], [186, 150]], 26, {wall: '#dfe6ec', lum: '#8c939b', wt: 2});
+      { const br = (el * .15) % 1, dy = Math.sin(br * T) * 10;   // 9 breaths a minute, shallow
+        c.strokeStyle = '#b4565e'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath();
+        for (let i = 0; i <= 20; i++) c.lineTo(34 + i * 15.2, 402 + Math.sin(i / 20 * Math.PI) * (18 + dy)); c.stroke();
+        G.text(186, 442, sh('The diaphragm moves 9 times a minute', '9 breaths a minute'), {fs: 14, col: '#ffb03a', w: 330}); }
+      { const co = cl((since - .6) / 4); c.fillStyle = 'rgba(8,14,20,.85)'; c.beginPath(); c.roundRect(34, 470, 300, 106, 12); c.fill();
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.stroke(); G.taken(28, 464, 312, 118);
+        G.text(184, 494, 'CARBON DIOXIDE IN THE BLOOD', {fs: 12, col: '#9fb3c2', w: 290});
+        c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(52, 514, 264, 22);
+        c.fillStyle = '#ff9a6a'; c.fillRect(52, 514, 264 * (lp(40, 58, co) - 30) / 36, 22);
+        G.text(184, 560, 'PaCO₂ ' + Math.round(lp(40, 58, co)) + ' mmHg', {fs: 15, col: '#ff9a6a', w: 280}); }
+      { const w = lp(18, 7, cl((since - .6) / 4)); G.duct([[382, 320], [460, 328], [540, 318], [600, 326]], w, {wall: '#c06a70', lum: '#7a1a24', wt: 2});
+        G.text(492, 300, sh('Skin vessels clamped tight', 'Skin vessels tight'), {fs: 13, col: '#ff9a8a', w: 220});
+        G.text(492, 372, '93.6 °F', {fs: 20, col: '#9fd0ff', w: 220}); }
+      G.label(96, 282, sh('Pneumonia in the left lung', 'Pneumonia, left lung'), 120, 92, {fs: 14, col: '#c8d09a'});
+    } else {   // ---- steroid first, then the hormone, and no hot air
+      for (let i = 0; i < 2; i++) { const x = 34 + i * 190, lit = since > (i ? 2.6 : .8);
+        c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(x, 90, 168, 182, 14); c.fill();
+        c.strokeStyle = lit ? G.rgba(T3C, .9) : 'rgba(150,170,190,.3)'; c.lineWidth = lit ? 2.6 : 1.2; c.stroke(); G.taken(x - 4, 84, 176, 194);
+        G.text(x + 84, 118, ['FIRST', 'THEN'][i], {fs: 13, col: lit ? T3C : '#8a94a0', w: 160});
+        c.fillStyle = lit ? (i ? T4C : '#c8a0ff') : '#3a4450'; c.beginPath(); c.roundRect(x + 59, 138, 50, 80, 10); c.fill();
+        c.strokeStyle = '#e8dcc4'; c.lineWidth = 2; c.stroke();
+        c.fillStyle = '#e8dcc4'; c.beginPath(); c.roundRect(x + 69, 126, 30, 14, 4); c.fill();
+        G.text(x + 84, 252, ['Hydrocortisone', 'Levothyroxine'][i], {fs: 14, col: lit ? '#dff6e6' : '#8a94a0', w: 160});
+        if (lit) G.glow(x + 84, 178, 66, i ? T4C : '#c8a0ff', .18); }
+      G.arrow(208, 180, 238, 180, '#cfdbe4', 4);
+      { const shrink = cl((since - 1) / 4.4), gap = 26 - shrink * 14;
+        c.fillStyle = '#c8b795'; c.beginPath(); c.ellipse(510, 172, 56 + gap, 66 + gap, 0, 0, T); c.fill();
+        c.fillStyle = FLU; c.beginPath(); c.ellipse(510, 172, 51 + gap, 61 + gap, 0, 0, T); c.fill();
+        c.fillStyle = '#b4505a'; c.beginPath(); c.ellipse(510, 172, 48, 58, 0, 0, T); c.fill();
+        for (const [x, y, rx, ry] of [[-20, -24, 15, 16], [20, -24, 14, 15], [-19, 19, 19, 24], [20, 19, 17, 22]]) {
+          c.fillStyle = '#4a0c14'; c.beginPath(); c.ellipse(510 + x, 172 + y, rx, ry, 0, 0, T); c.fill(); }
+        G.text(510, 268, sh('The ring shrinks over weeks', 'The ring shrinks'), {fs: 13, col: FLU, w: 200}); }
+      { c.fillStyle = '#46566f'; c.beginPath(); c.roundRect(74, 398, 180, 46, 20); c.fill();   // her, under blankets
+        c.fillStyle = '#c89a82'; c.beginPath(); c.arc(56, 412, 26, 0, T); c.fill();
+        c.fillStyle = '#9a8a7a'; c.beginPath(); c.arc(56, 406, 26, Math.PI * .98, Math.PI * 2.04); c.fill();
+        c.save(); c.fillStyle = 'rgba(120,170,200,.25)'; c.strokeStyle = '#9fd0ff'; c.lineWidth = 3;
+        c.beginPath(); c.roundRect(82, 356, 232, 96, 14); c.fill(); c.stroke();
+        c.strokeStyle = 'rgba(159,208,255,.4)'; c.lineWidth = 2;
+        for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(92 + i * 46, 358); c.lineTo(92 + i * 46, 450); c.stroke(); }
+        for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(84, 380 + i * 24); c.lineTo(312, 380 + i * 24); c.stroke(); } c.restore();
+        G.text(198, 478, sh('Blankets, and warmed fluid: slowly', 'Blankets: warm her slowly'), {fs: 14, col: '#9fd0ff', w: 260}); }
+      { c.fillStyle = '#2a333f'; c.beginPath(); c.roundRect(348, 334, 96, 74, 12); c.fill();
+        c.strokeStyle = '#5b6b80'; c.lineWidth = 2; c.stroke();
+        c.strokeStyle = 'rgba(255,176,58,.5)'; c.lineWidth = 3;
+        for (let k = 0; k < 4; k++) { c.beginPath(); c.moveTo(358, 348 + k * 16); c.lineTo(434, 348 + k * 16); c.stroke(); }
+        c.strokeStyle = '#ff5a4a'; c.lineWidth = 7; c.lineCap = 'round';
+        c.beginPath(); c.arc(396, 371, 52, 0, T); c.moveTo(359, 334); c.lineTo(433, 408); c.stroke();
+        G.text(396, 444, sh('No hot air on the skin', 'No hot air'), {fs: 14, col: '#ff7a6a', w: 190}); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(452, 462, 152, 110, 12); c.fill();
+        c.strokeStyle = 'rgba(95,224,138,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(446, 456, 164, 122);
+        G.text(528, 492, '64 a minute', {fs: 16, col: g1, raw: 1}); G.text(528, 522, '114/72', {fs: 16, col: g1, raw: 1});
+        G.text(528, 552, 'CI 2.4, breathing 14', {fs: 13, col: g1, raw: 1}); }
+      G.label2(198, 402, 'Warming the skin too fast drops her pressure', 200, 524, {fs: 13, col: '#9fd0ff'});
+    }
+    // ---------------------------------------------------------------- the strip
+    { const hr = n === 5 ? 64 : 46, per = 60 / hr;
+      for (let k = 0; k < 10; k++) { const tt = D.at + (Math.floor(el / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1}); }
+      G.ecg(620, 44, 356, 180, beats, n === 5 ? 'EKG: 64 a minute, and the QRS is taller' : n === 2 ? 'EKG: 46 a minute, flat T, long QT' :
+        n === 3 ? 'EKG: a small QRS in every lead' : n === 4 ? 'EKG: 46 a minute, and no fever with it' : 'EKG: 46 a minute, low and flat'); }
+    const rows = n === 0 ? [['TSH 98 mIU/L, free T4 0.2 ng/dL', rd], ['She stopped her levothyroxine', am], ['T4 lasts about a week in the body', wt], ['Day 60: almost nothing left', am]]
+      : n === 1 ? [['T4 becomes T3 inside the cell', wt], ['T3 works at the DNA, not at the surface', wt], ['Her receptors sit empty', rd], ['Calcium pump and fast myosin stay quiet', am]]
+      : n === 2 ? [['46 a minute, 102/76', rd], ['Small QRS, flat T, long QT', am], ['Calcium goes back into the store slowly', wt], ['The ankle reflex creeps back', wt]]
+      : n === 3 ? [['A large ring of fluid in the sac', am], ['It grew over months, and the sac stretched', wt], ['The chambers keep their shape', g1], ['The top number falls under 10 mmHg', g1]]
+      : n === 4 ? [['Pneumonia in the left lung', rd], ['A cold kitchen: 93.6 °F', rd], ['Breathing 9, PaCO₂ 58 mmHg', rd], ['Sodium 124, glucose 62 mg/dL', am]]
+      : [['Hydrocortisone first, then levothyroxine', g1], ['Blankets, and no hot air', g1], ['64 a minute, 114/72, CI 2.4', g1], ['Breathing 14, and the ring shrinks', g1]];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+
 })();
